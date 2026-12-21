@@ -1,0 +1,12 @@
+{
+ "name": "Escudo Holtzman",
+ "icon": "minecraft:shield",
+ "category": "dune:survie",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "El escudo detiene balas y flechas.$(br2)Pero en el desierto su zumbido enfurece al gusano: irá a por ti. Quítatelo sobre la arena."
+  }
+ ]
+}

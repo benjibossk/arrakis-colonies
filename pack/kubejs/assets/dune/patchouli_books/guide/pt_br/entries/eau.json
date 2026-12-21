@@ -1,0 +1,16 @@
+{
+ "name": "Água",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:survie",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "A sede mata rápido em Arrakis. Sua barra de água cai mais depressa sob o sol."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Cantil$(): encha-o e beba dele.$(br2)$(l)Coletor de vento$(): clique com o botão direito de mão vazia para beber, ou com uma garrafa vazia para enchê-la. Funciona melhor à noite.$(br2)$(l)Traje destilador completo$(): devolve água aos poucos.$(br2)$(l)Literjon$(): largado por inimigos derrotados."
+  }
+ ]
+}

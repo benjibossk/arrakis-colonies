@@ -1,0 +1,22 @@
+{
+ "name": "Trommelsand und Weichsand",
+ "icon": "dune:drum_sand",
+ "category": "dune:survie",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Geh ohne Rhythmus",
+   "text": "Shai-Hulud hört gleichmäßige Schritte. Auf Sand lockt $(l)Rennen$(), $(l)Springen$() oder ein langer Marsch $(l)in gerader Linie$() ihn an.$(br2)Geh wie ein Fremen: Wechsle oft die Richtung, mach Pausen, bewege dich schleichend. Eine Meldung warnt dich, wenn deine Schritte zu gleichmäßig werden."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Die Wüste verändert sich. Um Reisende herum tauchen Flecken seltsamen Sandes auf.$(br2)$(l)Trommelsand$() (dunkler, gestreift): Jeder Schritt dröhnt wie eine Trommel, und Shai-Hulud kommt herbeigeeilt. Geh $(l)schleichend$(), um ihn lautlos zu überqueren, wie ein Fremen."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Weichsand",
+   "text": "Hell und fein, verschluckt er deine Füße: Du kommst nur sehr langsam voran und erschöpfst dich ohne Vorsicht.$(br2)Geh um ihn herum oder schleiche hindurch, um bei Kräften zu bleiben. Mit einer Schaufel lassen sich beide aufnehmen."
+  }
+ ]
+}

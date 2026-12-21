@@ -1,0 +1,420 @@
+{
+	chapter.01B94C5E4622A332.title: "생명의 물"
+	chapter.051AD8450DF572F9.title: "생명의 물"
+	chapter.10A889870D00E141.title: "프레멘: 사막의 길"
+	chapter.1B01B436390A5502.title: "생명의 물"
+	chapter.1B1EB14CED6A49FD.title: "황제의 공물"
+	chapter.1C5BAD3F170DD163.title: "깊은 사막"
+	chapter.1E9502C8EB7297D7.title: "황제의 공물"
+	chapter.204E286BFC3B345F.title: "황제의 공물"
+	chapter.20AB460CED9DB537.title: "추락"
+	chapter.2AAA17A5D31BAF5E.title: "프레멘: 사막의 길"
+	chapter.2E018DB27409472D.title: "생명의 물"
+	chapter.2E923317E523E552.title: "스파이스"
+	chapter.354724E76B83927B.title: "서약"
+	chapter.35A21CE2C4C4D7BB.title: "추락"
+	chapter.3738E7F53B8E90B3.title: "스파이스"
+	chapter.3A3528943AC46423.title: "서약"
+	chapter.3B5DD82A1C756A44.title: "추락"
+	chapter.3F9A20B121795F53.title: "황제의 공물"
+	chapter.4310E3E7A5890265.title: "아라키스 너머"
+	chapter.4426B4B1FF3CAE1C.title: "스파이스"
+	chapter.4528A19D6D858B0C.title: "생명의 물"
+	chapter.46DEB0C5635F0C93.title: "생명의 물"
+	chapter.46F6F26E123EF21C.title: "생명의 물"
+	chapter.49E8F76092D28E8E.title: "듄의 기계들"
+	chapter.4D05C899B66659FF.title: "추락"
+	chapter.50834B0D822A5620.title: "추락"
+	chapter.54B83B9C9F510958.title: "생명의 물"
+	chapter.5707320771DBEEA6.title: "황제의 공물"
+	chapter.5A68E85943B8DCCD.title: "스파이스"
+	chapter.60727AB373237DBF.title: "추락"
+	chapter.674E4FBBC1839779.title: "하코넨: 남작의 주먹"
+	chapter.675F3E24D587BD33.title: "스파이스"
+	chapter.6A3C2D121E98BBAF.title: "스파이스"
+	chapter.6AAE5B44BB1947E2.title: "강철과 플라스틸"
+	chapter.6ADD8CC0DB0289A8.title: "아트레이데스: 독이 든 영지"
+	chapter.6C269960FBEDCCB0.title: "스파이스"
+	chapter.71EB59B71CDF5D30.title: "황제의 공물"
+	chapter.768EE282C00DBEA9.title: "스파이스"
+	chapter.7B47D871FB396045.title: "추락"
+	chapter.7C3A64AA5EAD2C7B.title: "황제의 공물"
+	chapter.7FCCDA9D9F185AD3.title: "추락"
+	chapter.7FFDF3A2223D8096.title: "첫 야영지"
+	quest.005C56A9D796FE35.quest_desc: ["아라키스에는 드러난 물이 없습니다. 물은 직접 거둬들여야 합니다. 목마르지 않을 만큼 키우십시오."]
+	quest.005C56A9D796FE35.title: "이슬과 선인장"
+	quest.00FBE79AA2B45007.quest_desc: ["블라디미르 하코넨 남작이 아라키스를 되찾았습니다. 카르타그를 세우십시오: 철, 철, 그리고 더 많은 철."]
+	quest.00FBE79AA2B45007.title: "카르타그"
+	quest.01B9F9FE7723AE67.quest_desc: ["프레멘은 죽은 이의 물을 부족에게 돌려줍니다. 사막 생물의 물을 되찾으십시오."]
+	quest.01B9F9FE7723AE67.title: "데스스틸"
+	quest.024532E9FDC2ABBD.quest_desc: ["유에 박사가 가문의 실드를 꺼 버렸습니다. 하코넨과 위장한 사다우카가 아라킨을 공격합니다. 전선을 지키십시오."]
+	quest.024532E9FDC2ABBD.title: "유에의 배신"
+	quest.0269CC1CF0934562.quest_desc: ["태양은 사람을 죽입니다. 돌을 깎아 바위 속에 은신처를 지으십시오. 모래는 웜의 것입니다."]
+	quest.0269CC1CF0934562.title: "햇빛을 피해"
+	quest.02DBCB2D0ECDD331.quest_desc: ["“나는 두려워하지 않으리라. 두려움은 정신을 죽이는 것.” 베네 게세리트인 제시카 부인이 아들에게 가르칩니다."]
+	quest.02DBCB2D0ECDD331.title: "공포에 대한 기도문"
+	quest.0331FC71CE9973A2.quest_desc: ["야영지의 첫 기계들입니다. 일을 나누십시오: 채굴자 한 명, 건축가 한 명."]
+	quest.0331FC71CE9973A2.title: "안산암 합금"
+	quest.03BBD9D5BDAB3D96.quest_desc: ["비옥한 모래 덕분에 오아시스에서 멀리 떨어진 곳에서도 농사를 지을 수 있습니다."]
+	quest.03BBD9D5BDAB3D96.title: "모래 농장"
+	quest.03F61E70C8B26653.quest_desc: ["아라키스에는 드러난 물이 없습니다. 물은 직접 거둬들여야 합니다. 목마르지 않을 만큼 키우십시오."]
+	quest.03F61E70C8B26653.title: "이슬과 선인장"
+	quest.04031629292ED53D.quest_desc: ["야영지의 첫 기계들입니다. 일을 나누십시오: 채굴자 한 명, 건축가 한 명."]
+	quest.04031629292ED53D.title: "안산암 합금"
+	quest.04F5C5CAE47AF635.quest_desc: ["유에 박사가 가문의 실드를 꺼 버렸습니다. 하코넨과 위장한 사다우카가 아라킨을 공격합니다. 전선을 지키십시오."]
+	quest.04F5C5CAE47AF635.title: "유에의 배신"
+	quest.059B736CCBBD4012.quest_desc: ["절단 휠과 드릴 베어링을 해금합니다 (드릴 또는 기계식 베어링에 디플로이어 사용)."]
+	quest.059B736CCBBD4012.title: "설계도: 수확기"
+	quest.066F8D07641D1A12.quest_desc: ["제국의 다른 세계들과 이어지십시오."]
+	quest.066F8D07641D1A12.title: "긴 여정"
+	quest.07EAAC4B0EAA17CD.quest_desc: ["비옥한 모래 덕분에 오아시스에서 멀리 떨어진 곳에서도 농사를 지을 수 있습니다."]
+	quest.07EAAC4B0EAA17CD.title: "모래 농장"
+	quest.08CCA9D396E67FE5.quest_desc: ["가문의 암살 대가는 곳곳에서 하코넨 첩자의 냄새를 맡습니다. 그들을 제거하십시오."]
+	quest.08CCA9D396E67FE5.title: "서피르 하와트, 멘타트"
+	quest.0AF985884E4AA6E3.quest_desc: ["폴과 제시카처럼 오니솝터로 깊은 사막으로 달아나 프레멘과 합류하십시오."]
+	quest.0AF985884E4AA6E3.title: "사막으로의 도피"
+	quest.0B05D1923D417993.quest_desc: ["절단 휠과 드릴 베어링을 해금합니다 (드릴 또는 기계식 베어링에 디플로이어 사용)."]
+	quest.0B05D1923D417993.title: "설계도: 수확기"
+	quest.0B5E556A5D121624.quest_desc: ["팀의 전사를 위한 것입니다."]
+	quest.0B5E556A5D121624.title: "플라스틸 갑옷"
+	quest.0BF3EC14B0EEDE35.quest_desc: ["함께 윈드트랩을 지으십시오. 공기 중의 수분을 응결시키는 장치이며, 팀 야영지의 심장입니다."]
+	quest.0BF3EC14B0EEDE35.title: "윈드트랩"
+	quest.0CA5B6925F85172B.quest_desc: ["프레멘의 궁극적인 시련: 웜 타기."]
+	quest.0CA5B6925F85172B.title: "메이커 갈고리"
+	quest.0D52162F3E74981E.quest_desc: ["웜은 진동을 따라갑니다. 썸퍼가 웜을 당신에게서 멀어지게 합니다."]
+	quest.0D52162F3E74981E.title: "썸퍼"
+	quest.0D6B95299309870D.quest_desc: ["고급 자동화를 해금합니다."]
+	quest.0D6B95299309870D.title: "황동"
+	quest.0E50CC8CEA9BF570.quest_desc: ["프레멘은 죽은 이의 물을 부족에게 돌려줍니다. 사막 생물의 물을 되찾으십시오."]
+	quest.0E50CC8CEA9BF570.title: "데스스틸"
+	quest.0FDDA57E7C2A2CF6.quest_desc: ["대가문에 걸맞은 할당량입니다. 수확기와 팀 전체가 필요합니다."]
+	quest.0FDDA57E7C2A2CF6.title: "대수송단"
+	quest.0FDF8251DA4A7674.quest_desc: ["태양은 사람을 죽입니다. 돌을 깎아 바위 속에 은신처를 지으십시오. 모래는 웜의 것입니다."]
+	quest.0FDF8251DA4A7674.title: "햇빛을 피해"
+	quest.101F4B64E727276A.quest_desc: ["무엇보다 생산량입니다: 웜이 나타나도 수확기는 멈추지 않습니다."]
+	quest.101F4B64E727276A.title: "남작의 수확기"
+	quest.1231C0C63144D523.quest_desc: ["윈드트랩의 물을 작물로 옮기십시오."]
+	quest.1231C0C63144D523.title: "펌프와 탱크"
+	quest.124266623C1F95C4.quest_desc: ["아라키스에는 드러난 물이 없습니다. 물은 직접 거둬들여야 합니다. 목마르지 않을 만큼 키우십시오."]
+	quest.124266623C1F95C4.title: "이슬과 선인장"
+	quest.1246EF336B0CDF9B.quest_desc: ["비옥한 모래 덕분에 오아시스에서 멀리 떨어진 곳에서도 농사를 지을 수 있습니다."]
+	quest.1246EF336B0CDF9B.title: "모래 농장"
+	quest.12BB06B69539E688.quest_desc: ["스파이스의 독을 레버런드 마더가 변환한 생명의 물은 예지의 문을 엽니다. 부족이 당신에게 비밀 이름을 내립니다."]
+	quest.12BB06B69539E688.title: "우술, 무앗딥"
+	quest.13579F9DBF06F920.quest_desc: ["함께 윈드트랩을 지으십시오. 공기 중의 수분을 응결시키는 장치이며, 팀 야영지의 심장입니다."]
+	quest.13579F9DBF06F920.title: "윈드트랩"
+	quest.14C41FC4FA127105.quest_desc: ["함께 윈드트랩을 지으십시오. 공기 중의 수분을 응결시키는 장치이며, 팀 야영지의 심장입니다."]
+	quest.14C41FC4FA127105.title: "윈드트랩"
+	quest.15391D8DA154835A.quest_desc: ["길드가 항로를 엽니다: 행성 간 수출이 해금됩니다. 설계도로 로켓 엔진을 만들 수 있습니다 (엔진 프레임에 디플로이어 사용)."]
+	quest.15391D8DA154835A.title: "설계도: 길드 면허"
+	quest.15A832870CFAB734.quest_desc: ["프레멘의 궁극적인 시련: 웜 타기."]
+	quest.15A832870CFAB734.title: "메이커 갈고리"
+	quest.1677F71D5E17D6C1.quest_desc: ["길드가 항로를 엽니다: 행성 간 수출이 해금됩니다. 설계도로 로켓 엔진을 만들 수 있습니다 (엔진 프레임에 디플로이어 사용)."]
+	quest.1677F71D5E17D6C1.title: "설계도: 길드 면허"
+	quest.18DE78698B7ED017.quest_desc: ["웜은 진동을 따라갑니다. 썸퍼가 웜을 당신에게서 멀어지게 합니다."]
+	quest.18DE78698B7ED017.title: "썸퍼"
+	quest.18FA83493558510D.quest_desc: ["함께 윈드트랩을 지으십시오. 공기 중의 수분을 응결시키는 장치이며, 팀 야영지의 심장입니다."]
+	quest.18FA83493558510D.title: "윈드트랩"
+	quest.19D98EF1F85DFACE.quest_desc: ["스마트 프로펠러와 물리 조립기를 해금합니다. 프로펠러 또는 정밀 기구에 Create 디플로이어로 설계도를 사용하십시오. 설계도는 소모되지 않습니다."]
+	quest.19D98EF1F85DFACE.title: "설계도: 오니솝터"
+	quest.1AF0534C4DDCF9E8.quest_desc: ["깊은 사암 속의 철 노두입니다."]
+	quest.1AF0534C4DDCF9E8.title: "사막의 철"
+	quest.1B0C035FA1E56D48.quest_desc: ["함께 윈드트랩을 지으십시오. 공기 중의 수분을 응결시키는 장치이며, 팀 야영지의 심장입니다."]
+	quest.1B0C035FA1E56D48.title: "윈드트랩"
+	quest.1B2976F6E067A1C4.quest_desc: ["비옥한 모래 덕분에 오아시스에서 멀리 떨어진 곳에서도 농사를 지을 수 있습니다."]
+	quest.1B2976F6E067A1C4.title: "모래 농장"
+	quest.1B5831F074127F72.quest_desc: ["샤이훌루드와 맞섰다는 증거입니다."]
+	quest.1B5831F074127F72.title: "웜의 이빨"
+	quest.1C571F1A6C925D18.quest_desc: ["빠른 투사체는 막지만 느린 칼날은 막지 못합니다. 그리고 레이저 근처에서는 절대 켜지 마십시오."]
+	quest.1C571F1A6C925D18.title: "홀츠만 실드"
+	quest.1CC93565678715DC.quest_desc: ["길드가 항로를 엽니다: 행성 간 수출이 해금됩니다. 설계도로 로켓 엔진을 만들 수 있습니다 (엔진 프레임에 디플로이어 사용)."]
+	quest.1CC93565678715DC.title: "설계도: 길드 면허"
+	quest.1E35FD4D81854E0C.quest_desc: ["태양은 사람을 죽입니다. 돌을 깎아 바위 속에 은신처를 지으십시오. 모래는 웜의 것입니다."]
+	quest.1E35FD4D81854E0C.title: "햇빛을 피해"
+	quest.1E48D22C76C008EC.quest_desc: ["제국의 다른 세계들과 이어지십시오."]
+	quest.1E48D22C76C008EC.title: "긴 여정"
+	quest.1E6E21707B191CDB.quest_desc: ["가문의 암살 대가는 곳곳에서 하코넨 첩자의 냄새를 맡습니다. 그들을 제거하십시오."]
+	quest.1E6E21707B191CDB.title: "서피르 하와트, 멘타트"
+	quest.1F6A1C24986688C2.quest_desc: ["Create Aeronautics로 오니솝터를 조립하십시오 (설계도는 팀 책에 있습니다). 조종사 한 명, 승객 한 명."]
+	quest.1F6A1C24986688C2.title: "오니솝터"
+	quest.20235FA7C52CD6C2.quest_desc: ["야영지의 첫 기계들입니다. 일을 나누십시오: 채굴자 한 명, 건축가 한 명."]
+	quest.20235FA7C52CD6C2.title: "안산암 합금"
+	quest.20EDC41CD8F85DAF.quest_desc: ["남작의 조카는 기에디 프라임의 투기장에서 싸웁니다. 그에게 걸맞은 맹수를 처치하십시오."]
+	quest.20EDC41CD8F85DAF.title: "페이드 로타의 투기장"
+	quest.21448B87B1150A60.quest_desc: ["사막의 유일한 나무는 바위 틈 움푹한 곳에서 자랍니다. 다시 심으십시오."]
+	quest.21448B87B1150A60.title: "메스키트"
+	quest.22D0E7757C13A35C.quest_desc: ["글로수 라반이 남작을 위해 아라키스를 쥐어짭니다. 스파이스를 모조리 착취하십시오."]
+	quest.22D0E7757C13A35C.title: "야수 라반"
+	quest.23457BBEC6E89400.quest_desc: ["프레멘은 죽은 이의 물을 부족에게 돌려줍니다. 사막 생물의 물을 되찾으십시오."]
+	quest.23457BBEC6E89400.title: "데스스틸"
+	quest.234C6C4EC719FD8E.quest_desc: ["“느린 칼날은 실드를 뚫는다.” 실드와 검: 천천히 찌르는 연습을 하십시오."]
+	quest.234C6C4EC719FD8E.title: "거니 할렉의 가르침"
+	quest.23D0C1DE685A4008.quest_desc: ["무엇보다 생산량입니다: 웜이 나타나도 수확기는 멈추지 않습니다."]
+	quest.23D0C1DE685A4008.title: "남작의 수확기"
+	quest.24675060C914A5FF.quest_desc: ["글로수 라반이 남작을 위해 아라키스를 쥐어짭니다. 스파이스를 모조리 착취하십시오."]
+	quest.24675060C914A5FF.title: "야수 라반"
+	quest.25380D764051B8AB.quest_desc: ["“프레멘은 단 한 명도 살려 두지 마라.” 사막에서 약탈자들을 쓸어내십시오."]
+	quest.25380D764051B8AB.title: "사막 소탕"
+	quest.25ED37DA386A1716.quest_desc: ["죽은 이의 물은 고리가 되고, 프레멘은 이를 부의 상징으로 지닙니다. 첫 고리를 만드십시오."]
+	quest.25ED37DA386A1716.title: "물의 고리"
+	quest.2666BB2268E060A3.quest_desc: ["스파이스의 독을 레버런드 마더가 변환한 생명의 물은 예지의 문을 엽니다. 부족이 당신에게 비밀 이름을 내립니다."]
+	quest.2666BB2268E060A3.title: "우술, 무앗딥"
+	quest.26F659912D7A1040.quest_desc: ["사막의 자유로운 사람들. 시에치 타브르의 나입 스틸가는 물과 샤이훌루드의 비밀을 지킵니다. 프레멘은 아라키스를 바꿀 자, 리산 알 가입을 기다립니다. 시에치의 친구(+15)로 시작합니다."]
+	quest.26F659912D7A1040.title: "서약: 프레멘"
+	quest.2B1030004189B3ED.quest_desc: ["아라키스에는 드러난 물이 없습니다. 물은 직접 거둬들여야 합니다. 목마르지 않을 만큼 키우십시오."]
+	quest.2B1030004189B3ED.title: "이슬과 선인장"
+	quest.2B2D2F84336F4868.quest_desc: ["스마트 프로펠러와 물리 조립기를 해금합니다. 프로펠러 또는 정밀 기구에 Create 디플로이어로 설계도를 사용하십시오. 설계도는 소모되지 않습니다."]
+	quest.2B2D2F84336F4868.title: "설계도: 오니솝터"
+	quest.2CF32AD678E85758.quest_desc: ["수확기는 궤도 위에서 스파이스 모래를 거둬들입니다. 대규모 팀 프로젝트입니다."]
+	quest.2CF32AD678E85758.title: "수확기"
+	quest.2D307E9CCA6AD528.quest_desc: ["샤이훌루드와 맞섰다는 증거입니다."]
+	quest.2D307E9CCA6AD528.title: "웜의 이빨"
+	quest.2D7764EE2FA9ED85.quest_desc: ["황제가 아라키스의 스파이스를 요구합니다. 공물을 바칠 때마다 제국 세금이 0으로 초기화됩니다. 사흘 동안 공물이 없으면 사다우카가 내려옵니다. 스페이싱 길드에 바치십시오. 그 대가로 길드는 설계도를 팝니다. 설계도가 없으면 고급 기술도 없습니다. 바친 스파이스는 소모됩니다."]
+	quest.2D7764EE2FA9ED85.title: "제국 칙령"
+	quest.2E0EE629F934FF61.quest_desc: ["태양은 사람을 죽입니다. 돌을 깎아 바위 속에 은신처를 지으십시오. 모래는 웜의 것입니다."]
+	quest.2E0EE629F934FF61.title: "햇빛을 피해"
+	quest.2F1B68E2703BA843.quest_desc: ["웜은 진동을 따라갑니다. 썸퍼가 웜을 당신에게서 멀어지게 합니다."]
+	quest.2F1B68E2703BA843.title: "썸퍼"
+	quest.2FD9B57FAFEC16FB.quest_desc: ["황제가 아라키스의 스파이스를 요구합니다. 공물을 바칠 때마다 제국 세금이 0으로 초기화됩니다. 사흘 동안 공물이 없으면 사다우카가 내려옵니다. 스페이싱 길드에 바치십시오. 그 대가로 길드는 설계도를 팝니다. 설계도가 없으면 고급 기술도 없습니다. 바친 스파이스는 소모됩니다."]
+	quest.2FD9B57FAFEC16FB.title: "제국 칙령"
+	quest.313B5034F4F8E14E.quest_desc: ["스마트 프로펠러와 물리 조립기를 해금합니다. 프로펠러 또는 정밀 기구에 Create 디플로이어로 설계도를 사용하십시오. 설계도는 소모되지 않습니다."]
+	quest.313B5034F4F8E14E.title: "설계도: 오니솝터"
+	quest.314AB4A5EADC466D.quest_desc: ["웜은 진동을 따라갑니다. 썸퍼가 웜을 당신에게서 멀어지게 합니다."]
+	quest.314AB4A5EADC466D.title: "썸퍼"
+	quest.31D8F4ED2DC1FAFE.quest_desc: ["고대의 잔재는 모래폭풍 속에서 깨어납니다. 돌진하고, 짓밟고, 모노리스를 소환합니다. 계속 움직이며 함께 공격하십시오."]
+	quest.31D8F4ED2DC1FAFE.title: "모래의 수호자"
+	quest.32304257B6A3441B.quest_desc: ["황제가 아라키스의 스파이스를 요구합니다. 공물을 바칠 때마다 제국 세금이 0으로 초기화됩니다. 사흘 동안 공물이 없으면 사다우카가 내려옵니다. 스페이싱 길드에 바치십시오. 그 대가로 길드는 설계도를 팝니다. 설계도가 없으면 고급 기술도 없습니다. 바친 스파이스는 소모됩니다."]
+	quest.32304257B6A3441B.title: "제국 칙령"
+	quest.32F371D615B07934.quest_desc: ["아라키스에는 드러난 물이 없습니다. 물은 직접 거둬들여야 합니다. 목마르지 않을 만큼 키우십시오."]
+	quest.32F371D615B07934.title: "이슬과 선인장"
+	quest.339F6443DDCEE6BE.quest_desc: ["웜은 진동을 따라갑니다. 썸퍼가 웜을 당신에게서 멀어지게 합니다."]
+	quest.339F6443DDCEE6BE.title: "썸퍼"
+	quest.34285A72759DC3FC.quest_desc: ["비옥한 모래 덕분에 오아시스에서 멀리 떨어진 곳에서도 농사를 지을 수 있습니다."]
+	quest.34285A72759DC3FC.title: "모래 농장"
+	quest.352F177D20CD5E91.quest_desc: ["야영지의 첫 기계들입니다. 일을 나누십시오: 채굴자 한 명, 건축가 한 명."]
+	quest.352F177D20CD5E91.title: "안산암 합금"
+	quest.35335908BEAF13D9.quest_desc: ["레토 공작은 황제에게서 아라키스를 하사받았습니다: 독이 든 선물입니다. 서피르 하와트, 거니 할렉, 던컨 아이다호와 함께 아라킨을 지키고 프레멘의 신뢰를 얻으십시오."]
+	quest.35335908BEAF13D9.title: "서약: 아트레이데스 가문"
+	quest.3777A45EDA08D365.quest_desc: ["공작은 “사막의 세력”과의 동맹을 원합니다. 던컨은 시에치에서 살러 갑니다. 프레멘에게 물을 바치십시오."]
+	quest.3777A45EDA08D365.title: "프레멘 속의 던컨 아이다호"
+	quest.39C1A05680CFDFB3.quest_desc: ["함께 윈드트랩을 지으십시오. 공기 중의 수분을 응결시키는 장치이며, 팀 야영지의 심장입니다."]
+	quest.39C1A05680CFDFB3.title: "윈드트랩"
+	quest.39DD85FE07065CAF.quest_desc: ["제국의 다른 세계들과 이어지십시오."]
+	quest.39DD85FE07065CAF.title: "긴 여정"
+	quest.3A25AD7691D8E632.quest_desc: ["행성생태학자 리에트 카인즈는 푸른 아라키스를 꿈꾸었습니다: 윈드트랩, 식수한 사구, 시에치 저수지에 감춰진 물."]
+	quest.3A25AD7691D8E632.title: "카인즈의 꿈"
+	quest.3AA87D0305F791A8.quest_desc: ["프레멘의 궁극적인 시련: 웜 타기."]
+	quest.3AA87D0305F791A8.title: "메이커 갈고리"
+	quest.3BB4D071555FE406.quest_desc: ["태양은 사람을 죽입니다. 돌을 깎아 바위 속에 은신처를 지으십시오. 모래는 웜의 것입니다."]
+	quest.3BB4D071555FE406.title: "햇빛을 피해"
+	quest.3BBD95FC0BFB377F.quest_desc: ["남작의 조카는 기에디 프라임의 투기장에서 싸웁니다. 그에게 걸맞은 맹수를 처치하십시오."]
+	quest.3BBD95FC0BFB377F.title: "페이드 로타의 투기장"
+	quest.3C07A87C090885C8.quest_desc: ["“나는 두려워하지 않으리라. 두려움은 정신을 죽이는 것.” 베네 게세리트인 제시카 부인이 아들에게 가르칩니다."]
+	quest.3C07A87C090885C8.title: "공포에 대한 기도문"
+	quest.3C16BA786A2E6E41.quest_desc: ["레토 공작이 아라킨의 관저를 접수합니다. 함정임을 모두가 알지만, 어쨌든 성벽을 쌓으십시오."]
+	quest.3C16BA786A2E6E41.title: "아라킨"
+	quest.3C6780F40F77C32B.quest_desc: ["스마트 프로펠러와 물리 조립기를 해금합니다. 프로펠러 또는 정밀 기구에 Create 디플로이어로 설계도를 사용하십시오. 설계도는 소모되지 않습니다."]
+	quest.3C6780F40F77C32B.title: "설계도: 오니솝터"
+	quest.3CA7CD5CFFAF84DB.quest_desc: ["블라디미르 하코넨 남작이 아라키스를 되찾았습니다. 카르타그를 세우십시오: 철, 철, 그리고 더 많은 철."]
+	quest.3CA7CD5CFFAF84DB.title: "카르타그"
+	quest.3DD8777DE1F52FCE.quest_desc: ["절단 휠과 드릴 베어링을 해금합니다 (드릴 또는 기계식 베어링에 디플로이어 사용)."]
+	quest.3DD8777DE1F52FCE.title: "설계도: 수확기"
+	quest.3ED5CC27BD2F2A20.quest_desc: ["스마트 프로펠러와 물리 조립기를 해금합니다. 프로펠러 또는 정밀 기구에 Create 디플로이어로 설계도를 사용하십시오. 설계도는 소모되지 않습니다."]
+	quest.3ED5CC27BD2F2A20.title: "설계도: 오니솝터"
+	quest.3EE530727111B270.quest_desc: ["웜은 진동을 따라갑니다. 썸퍼가 웜을 당신에게서 멀어지게 합니다."]
+	quest.3EE530727111B270.title: "썸퍼"
+	quest.3F141E4CEC489F6E.quest_desc: ["제국의 다른 세계들과 이어지십시오."]
+	quest.3F141E4CEC489F6E.title: "긴 여정"
+	quest.3F4A519F0F039733.quest_desc: ["샤이훌루드와 맞섰다는 증거입니다."]
+	quest.3F4A519F0F039733.title: "웜의 이빨"
+	quest.3F7644FB24B56E86.quest_desc: ["설계도를 구매했습니다: 길드가 당신을 신뢰합니다. 이제 할당량을 맞추려면 수확기가 필요합니다."]
+	quest.3F7644FB24B56E86.title: "황제의 총애"
+	quest.4043FFA70DD8D043.quest_desc: ["야영지의 첫 기계들입니다. 일을 나누십시오: 채굴자 한 명, 건축가 한 명."]
+	quest.4043FFA70DD8D043.title: "안산암 합금"
+	quest.406DDD61C41BDD02.quest_desc: ["소년을 어른으로 만드는 시련: 썸퍼를 설치하고, 메이커를 기다리고, 갈고리를 걸어 올라타십시오. 팀 전원이 탑승했을 때 체크하십시오."]
+	quest.406DDD61C41BDD02.title: "샤이훌루드 타기"
+	quest.4090B42DAB67E5A2.quest_desc: ["반복 계약: 행성 밖으로 스파이스를 한 차례 실어 보낼 때마다 제국에서 자재를 받습니다."]
+	quest.4090B42DAB67E5A2.title: "행성 간 수출"
+	quest.40CE22BF612F9450.quest_desc: ["태양은 사람을 죽입니다. 돌을 깎아 바위 속에 은신처를 지으십시오. 모래는 웜의 것입니다."]
+	quest.40CE22BF612F9450.title: "햇빛을 피해"
+	quest.4106348254AC6E83.quest_desc: ["이 슈트는 몸의 물을 재활용합니다. 팀 전원이 착용하십시오."]
+	quest.4106348254AC6E83.title: "스틸슈트"
+	quest.4176DDC33AB02C17.quest_desc: ["길드가 그 이름에 걸맞은 우주선을 요구합니다."]
+	quest.4176DDC33AB02C17.title: "길드 강철"
+	quest.41EB244419316E85.quest_desc: ["프레멘은 죽은 이의 물을 부족에게 돌려줍니다. 사막 생물의 물을 되찾으십시오."]
+	quest.41EB244419316E85.title: "데스스틸"
+	quest.42A7888FD7787B0A.quest_desc: ["비옥한 모래 덕분에 오아시스에서 멀리 떨어진 곳에서도 농사를 지을 수 있습니다."]
+	quest.42A7888FD7787B0A.title: "모래 농장"
+	quest.4328F9310D3682A8.quest_desc: ["프레멘은 죽은 이의 물을 부족에게 돌려줍니다. 사막 생물의 물을 되찾으십시오."]
+	quest.4328F9310D3682A8.title: "데스스틸"
+	quest.4555EA74AAA056FB.quest_desc: ["태양은 사람을 죽입니다. 돌을 깎아 바위 속에 은신처를 지으십시오. 모래는 웜의 것입니다."]
+	quest.4555EA74AAA056FB.title: "햇빛을 피해"
+	quest.4577F754A0458622.quest_desc: ["비옥한 모래 덕분에 오아시스에서 멀리 떨어진 곳에서도 농사를 지을 수 있습니다."]
+	quest.4577F754A0458622.title: "모래 농장"
+	quest.46A2113649BA3F89.quest_desc: ["함께 윈드트랩을 지으십시오. 공기 중의 수분을 응결시키는 장치이며, 팀 야영지의 심장입니다."]
+	quest.46A2113649BA3F89.title: "윈드트랩"
+	quest.46E6DEFC969FCF54.quest_desc: ["비옥한 모래 덕분에 오아시스에서 멀리 떨어진 곳에서도 농사를 지을 수 있습니다."]
+	quest.46E6DEFC969FCF54.title: "모래 농장"
+	quest.4815EEBB18922B9D.quest_desc: ["사막의 유일한 나무는 바위 틈 움푹한 곳에서 자랍니다. 다시 심으십시오."]
+	quest.4815EEBB18922B9D.title: "메스키트"
+	quest.4A9277113880754A.quest_desc: ["사막의 유일한 나무는 바위 틈 움푹한 곳에서 자랍니다. 다시 심으십시오."]
+	quest.4A9277113880754A.title: "메스키트"
+	quest.4A9C7ABC1A8FB073.quest_desc: ["사막의 유일한 나무는 바위 틈 움푹한 곳에서 자랍니다. 다시 심으십시오."]
+	quest.4A9C7ABC1A8FB073.title: "메스키트"
+	quest.4AC323B3E5D0FC8C.quest_desc: ["샤이훌루드와 맞섰다는 증거입니다."]
+	quest.4AC323B3E5D0FC8C.title: "웜의 이빨"
+	quest.4B8EF0112C3DD680.quest_desc: ["아라키스에는 드러난 물이 없습니다. 물은 직접 거둬들여야 합니다. 목마르지 않을 만큼 키우십시오."]
+	quest.4B8EF0112C3DD680.title: "이슬과 선인장"
+	quest.4BA1C86E8D1278FA.quest_desc: ["웜은 진동을 따라갑니다. 썸퍼가 웜을 당신에게서 멀어지게 합니다."]
+	quest.4BA1C86E8D1278FA.title: "썸퍼"
+	quest.4BBD73448D51A9DC.quest_desc: ["레토 공작이 아라킨의 관저를 접수합니다. 함정임을 모두가 알지만, 어쨌든 성벽을 쌓으십시오."]
+	quest.4BBD73448D51A9DC.title: "아라킨"
+	quest.4BBDF8B95D80CDBA.quest_desc: ["당신의 프리깃이 아라키스에 추락했습니다. 뭉쳐 있으십시오. 듄에서는 무리로 살아남습니다. 모래를 줍고 방향을 잡으십시오."]
+	quest.4BBDF8B95D80CDBA.title: "생존자들"
+	quest.4BEA34C5B4157D43.quest_desc: ["황제가 아라키스의 스파이스를 요구합니다. 공물을 바칠 때마다 제국 세금이 0으로 초기화됩니다. 사흘 동안 공물이 없으면 사다우카가 내려옵니다. 스페이싱 길드에 바치십시오. 그 대가로 길드는 설계도를 팝니다. 설계도가 없으면 고급 기술도 없습니다. 바친 스파이스는 소모됩니다."]
+	quest.4BEA34C5B4157D43.title: "제국 칙령"
+	quest.4C0B0D9C67D8E9F0.quest_desc: ["웜이 나타나면 캐리올이 수확기를 들어 올립니다. 두 명이 필요합니다: 한 명은 수확, 한 명은 하늘에서."]
+	quest.4C0B0D9C67D8E9F0.title: "캐리올"
+	quest.5126498E34CAE2F0.quest_desc: ["프레멘의 궁극적인 시련: 웜 타기."]
+	quest.5126498E34CAE2F0.title: "메이커 갈고리"
+	quest.519063571587273D.quest_desc: ["사막의 유일한 나무는 바위 틈 움푹한 곳에서 자랍니다. 다시 심으십시오."]
+	quest.519063571587273D.title: "메스키트"
+	quest.520CD60DC2281834.quest_desc: ["길드가 항로를 엽니다: 행성 간 수출이 해금됩니다. 설계도로 로켓 엔진을 만들 수 있습니다 (엔진 프레임에 디플로이어 사용)."]
+	quest.520CD60DC2281834.title: "설계도: 길드 면허"
+	quest.5221E0609FC927F2.quest_desc: ["스마트 프로펠러와 물리 조립기를 해금합니다. 프로펠러 또는 정밀 기구에 Create 디플로이어로 설계도를 사용하십시오. 설계도는 소모되지 않습니다."]
+	quest.5221E0609FC927F2.title: "설계도: 오니솝터"
+	quest.524461CDE1B45518.quest_desc: ["“느린 칼날은 실드를 뚫는다.” 실드와 검: 천천히 찌르는 연습을 하십시오."]
+	quest.524461CDE1B45518.title: "거니 할렉의 가르침"
+	quest.52EC49A887FDB1B3.quest_desc: ["아라키스는 스파이스를 지배하는 자의 것입니다. 세 세력이 이를 놓고 다툽니다. 하나만 고르십시오: 서약이 해당 이야기를 열고 나머지는 닫힙니다. 팀과 합의하십시오… 아니면 말고."]
+	quest.52EC49A887FDB1B3.title: "세 갈래의 길"
+	quest.536456760D913428.quest_desc: ["프레멘은 죽은 이의 물을 부족에게 돌려줍니다. 사막 생물의 물을 되찾으십시오."]
+	quest.536456760D913428.title: "데스스틸"
+	quest.551480956109B486.quest_desc: ["제국의 다른 세계들과 이어지십시오."]
+	quest.551480956109B486.title: "긴 여정"
+	quest.55DC925147BE351F.quest_desc: ["아라키스에는 드러난 물이 없습니다. 물은 직접 거둬들여야 합니다. 목마르지 않을 만큼 키우십시오."]
+	quest.55DC925147BE351F.title: "이슬과 선인장"
+	quest.56770E816EBBDF82.quest_desc: ["프레멘의 궁극적인 시련: 웜 타기."]
+	quest.56770E816EBBDF82.title: "메이커 갈고리"
+	quest.57858B6E5CD51AB5.quest_desc: ["길드가 항로를 엽니다: 행성 간 수출이 해금됩니다. 설계도로 로켓 엔진을 만들 수 있습니다 (엔진 프레임에 디플로이어 사용)."]
+	quest.57858B6E5CD51AB5.title: "설계도: 길드 면허"
+	quest.5826790906A50705.quest_desc: ["행성생태학자 리에트 카인즈는 푸른 아라키스를 꿈꾸었습니다: 윈드트랩, 식수한 사구, 시에치 저수지에 감춰진 물."]
+	quest.5826790906A50705.title: "카인즈의 꿈"
+	quest.5A4591F8A987D04A.quest_desc: ["하코넨은 프레멘을 사냥감처럼 사냥합니다. 되갚아 주십시오: 페다이킨은 밤에 공격합니다."]
+	quest.5A4591F8A987D04A.title: "하코넨 급습"
+	quest.5A6784D946DCEEBC.quest_desc: ["공물을 하코넨의 검은 세계로 보내십시오. 남작은 바치는 자에게 보상합니다."]
+	quest.5A6784D946DCEEBC.title: "기에디 프라임"
+	quest.5B4FF523E460A015.quest_desc: ["사막의 자유로운 사람들. 시에치 타브르의 나입 스틸가는 물과 샤이훌루드의 비밀을 지킵니다. 프레멘은 아라키스를 바꿀 자, 리산 알 가입을 기다립니다. 시에치의 친구(+15)로 시작합니다."]
+	quest.5B4FF523E460A015.title: "서약: 프레멘"
+	quest.5B7C8C8AAA91B332.quest_desc: ["야영지의 첫 기계들입니다. 일을 나누십시오: 채굴자 한 명, 건축가 한 명."]
+	quest.5B7C8C8AAA91B332.title: "안산암 합금"
+	quest.5BB1CE67E6683B7B.quest_desc: ["프레멘의 궁극적인 시련: 웜 타기."]
+	quest.5BB1CE67E6683B7B.title: "메이커 갈고리"
+	quest.5E0F8374919E65A6.quest_desc: ["아라키스에는 드러난 물이 없습니다. 물은 직접 거둬들여야 합니다. 목마르지 않을 만큼 키우십시오."]
+	quest.5E0F8374919E65A6.title: "이슬과 선인장"
+	quest.5E39D0DAC04D90AF.quest_desc: ["제국의 다른 세계들과 이어지십시오."]
+	quest.5E39D0DAC04D90AF.title: "긴 여정"
+	quest.5F3AB40CE313C296.quest_desc: ["샤이훌루드와 맞섰다는 증거입니다."]
+	quest.5F3AB40CE313C296.title: "웜의 이빨"
+	quest.5FC9E73FBB942B0A.quest_desc: ["야영지의 첫 기계들입니다. 일을 나누십시오: 채굴자 한 명, 건축가 한 명."]
+	quest.5FC9E73FBB942B0A.title: "안산암 합금"
+	quest.602E083BF31E7A25.quest_desc: ["스파이스는 제국 전체를 움직입니다."]
+	quest.602E083BF31E7A25.title: "스파이스 연료"
+	quest.61923CE29F455CF7.quest_desc: ["소년을 어른으로 만드는 시련: 썸퍼를 설치하고, 메이커를 기다리고, 갈고리를 걸어 올라타십시오. 팀 전원이 탑승했을 때 체크하십시오."]
+	quest.61923CE29F455CF7.title: "샤이훌루드 타기"
+	quest.61D8CE4DD3CF0564.quest_desc: ["사막의 유일한 나무는 바위 틈 움푹한 곳에서 자랍니다. 다시 심으십시오."]
+	quest.61D8CE4DD3CF0564.title: "메스키트"
+	quest.623632696D95576A.quest_desc: ["남작의 뒤틀린 멘타트는 프레멘에게 물자를 파는 밀수업자들을 제거하려 합니다."]
+	quest.623632696D95576A.title: "피터 드 브리스"
+	quest.628A301BE06F2C59.quest_desc: ["블라디미르 하코넨 남작은 어떤 대가를 치르더라도 아라키스와 스파이스를 되찾으려 합니다. 프레멘이 당신을 증오하게 됩니다(-50): 그들의 상단은 더 이상 오지 않습니다."]
+	quest.628A301BE06F2C59.title: "서약: 하코넨 가문"
+	quest.62BC6806E8C29DDD.quest_desc: ["제국의 다른 세계들과 이어지십시오."]
+	quest.62BC6806E8C29DDD.title: "긴 여정"
+	quest.63857FF6B1E52720.quest_desc: ["블라디미르 하코넨 남작은 어떤 대가를 치르더라도 아라키스와 스파이스를 되찾으려 합니다. 프레멘이 당신을 증오하게 됩니다(-50): 그들의 상단은 더 이상 오지 않습니다."]
+	quest.63857FF6B1E52720.title: "서약: 하코넨 가문"
+	quest.63D3AB3F58728A63.quest_desc: ["하코넨은 프레멘을 사냥감처럼 사냥합니다. 되갚아 주십시오: 페다이킨은 밤에 공격합니다."]
+	quest.63D3AB3F58728A63.title: "하코넨 급습"
+	quest.659588CA4F030D99.quest_desc: ["야영지의 첫 기계들입니다. 일을 나누십시오: 채굴자 한 명, 건축가 한 명."]
+	quest.659588CA4F030D99.title: "안산암 합금"
+	quest.670903D5750F632A.quest_desc: ["프레멘은 죽은 이의 물을 부족에게 돌려줍니다. 사막 생물의 물을 되찾으십시오."]
+	quest.670903D5750F632A.title: "데스스틸"
+	quest.68C8825E0DA41840.quest_desc: ["남작의 뒤틀린 멘타트는 프레멘에게 물자를 파는 밀수업자들을 제거하려 합니다."]
+	quest.68C8825E0DA41840.title: "피터 드 브리스"
+	quest.6968BE64830C5B6D.quest_desc: ["프레멘은 사구 아래 묻힌 저주받은 피라미드에 대해 말합니다. 제국보다 오래된 수호자가 잠든 곳입니다. 사막의 눈을 제작해 던지십시오: 피라미드로 안내할 것입니다."]
+	quest.6968BE64830C5B6D.title: "사막의 눈"
+	quest.6B54F8183AA8A2CA.quest_desc: ["절단 휠과 드릴 베어링을 해금합니다 (드릴 또는 기계식 베어링에 디플로이어 사용)."]
+	quest.6B54F8183AA8A2CA.title: "설계도: 수확기"
+	quest.6BA6F925F3DA7668.quest_desc: ["사막의 유일한 나무는 바위 틈 움푹한 곳에서 자랍니다. 다시 심으십시오."]
+	quest.6BA6F925F3DA7668.title: "메스키트"
+	quest.6BFE56101CF141DF.quest_desc: ["황제가 아라키스의 스파이스를 요구합니다. 스페이싱 길드에 바치십시오. 그 대가로 길드는 설계도를 팝니다. 설계도가 없으면 고급 기술도 없습니다. 바친 스파이스는 소모됩니다."]
+	quest.6BFE56101CF141DF.title: "제국 칙령"
+	quest.6CDE29D3B9723201.quest_desc: ["피라미드 안, 수상한 모래가 유물을 숨기고 있습니다. 붓, 인내심, 그리고 다른 이들이 파는 동안 함정을 지켜볼 사람이 필요합니다."]
+	quest.6CDE29D3B9723201.title: "모래를 뒤져라"
+	quest.6D23015E16AA8684.quest_desc: ["태양은 사람을 죽입니다. 돌을 깎아 바위 속에 은신처를 지으십시오. 모래는 웜의 것입니다."]
+	quest.6D23015E16AA8684.title: "햇빛을 피해"
+	quest.6E8504AC70A880C7.quest_desc: ["샤이훌루드의 이빨을 깎아 만든 신성한 칼날입니다. 뽑힌 크리스나이프는 피를 보지 않고는 칼집으로 돌아가지 않습니다."]
+	quest.6E8504AC70A880C7.title: "크리스나이프"
+	quest.6EE09E697FF12AB2.quest_desc: ["반복 계약: 행성 밖으로 스파이스를 한 차례 실어 보낼 때마다 제국에서 자재를 받습니다."]
+	quest.6EE09E697FF12AB2.title: "행성 간 수출"
+	quest.6FD050087327BEE9.quest_desc: ["아라키스 사암으로 도구를 만드십시오."]
+	quest.6FD050087327BEE9.title: "임시변통 도구"
+	quest.700B4778008F7649.quest_desc: ["한 방울 한 방울이 소중합니다. 첫 리터존을 채우십시오."]
+	quest.700B4778008F7649.title: "리터존"
+	quest.709DB3EC9531103A.quest_desc: ["절단 휠과 드릴 베어링을 해금합니다 (드릴 또는 기계식 베어링에 디플로이어 사용)."]
+	quest.709DB3EC9531103A.title: "설계도: 수확기"
+	quest.70ED88E1F2B975FF.quest_desc: ["스틸가가 당신을 지켜봅니다. 프레멘에게 사람의 물은 부족의 것입니다. 시에치에 물을 가져오십시오."]
+	quest.70ED88E1F2B975FF.title: "시에치 타브르"
+	quest.724023FAEE9082D7.quest_desc: ["사막의 유일한 나무는 바위 틈 움푹한 곳에서 자랍니다. 다시 심으십시오."]
+	quest.724023FAEE9082D7.title: "메스키트"
+	quest.724A9143F35043D3.quest_desc: ["웜은 진동을 따라갑니다. 썸퍼가 웜을 당신에게서 멀어지게 합니다."]
+	quest.724A9143F35043D3.title: "썸퍼"
+	quest.7251904DABC063A1.quest_desc: ["스페이싱 길드가 항로를 엽니다: 행성 간 수출이 해금됩니다. 스파이스 없는 긴 여정은 이제 끝입니다."]
+	quest.7251904DABC063A1.title: "길드 수출 면허"
+	quest.7430BDEA390E016B.quest_desc: ["제국의 금속입니다. 광석은 여럿이 함께 정제하십시오. 시간이 걸립니다."]
+	quest.7430BDEA390E016B.title: "플라스틸"
+	quest.744BD355C84F3DB2.quest_desc: ["모래의 수호자를 깨우는 목걸이입니다. 팀 전원이 무장하고 모였을 때만 사용하십시오: 잠든 거인을 우클릭하십시오."]
+	quest.744BD355C84F3DB2.title: "사막의 목걸이"
+	quest.752100E0E2CF1AE7.quest_desc: ["황제가 아라키스의 스파이스를 요구합니다. 할당량을 채운 자는 황금 왕좌의 총애를 얻고, 채우지 못한 자는 사다우카가 다가오는 것을 보게 됩니다."]
+	quest.752100E0E2CF1AE7.title: "제국 칙령"
+	quest.75AF733DB0BF797D.quest_desc: ["샤이훌루드와 맞섰다는 증거입니다."]
+	quest.75AF733DB0BF797D.title: "웜의 이빨"
+	quest.766F9F22BD96E01E.quest_desc: ["제국의 다른 세계들과 이어지십시오."]
+	quest.766F9F22BD96E01E.title: "긴 여정"
+	quest.773ED1FE7CFDD4F4.quest_desc: ["프레멘의 궁극적인 시련: 웜 타기."]
+	quest.773ED1FE7CFDD4F4.title: "메이커 갈고리"
+	quest.7797C6A7EF09050C.quest_desc: ["대가문에 걸맞은 할당량입니다. 수확기, 캐리올, 그리고 모래 위의 팀 전원이 필요합니다."]
+	quest.7797C6A7EF09050C.title: "대수송단"
+	quest.77FBC97C0C879CB8.quest_desc: ["함께 윈드트랩을 지으십시오. 공기 중의 수분을 응결시키는 장치이며, 팀 야영지의 심장입니다."]
+	quest.77FBC97C0C879CB8.title: "윈드트랩"
+	quest.783D684761EC5511.quest_desc: ["샤이훌루드와 맞섰다는 증거입니다."]
+	quest.783D684761EC5511.title: "웜의 이빨"
+	quest.794853A4E5854B35.quest_desc: ["스파이스 분출은 언제나 웜을 부릅니다. 망보는 사람 한 명, 수확하는 사람들, 그리고 웜이 오기 전의 철수가 필요합니다."]
+	quest.794853A4E5854B35.title: "첫 수확"
+	quest.796F2F3377672667.quest_desc: ["폴과 제시카처럼 오니솝터로 깊은 사막으로 달아나 프레멘과 합류하십시오."]
+	quest.796F2F3377672667.title: "사막으로의 도피"
+	quest.7A9E5264B3593AC9.quest_desc: ["샤이훌루드의 이빨을 깎아 만든 신성한 칼날입니다. 뽑힌 크리스나이프는 피를 보지 않고는 칼집으로 돌아가지 않습니다."]
+	quest.7A9E5264B3593AC9.title: "크리스나이프"
+	quest.7AEEED8C1C884531.quest_desc: ["황제가 아라키스의 스파이스를 요구합니다. 공물을 바칠 때마다 제국 세금이 0으로 초기화됩니다. 사흘 동안 공물이 없으면 사다우카가 내려옵니다. 스페이싱 길드에 바치십시오. 그 대가로 길드는 설계도를 팝니다. 설계도가 없으면 고급 기술도 없습니다. 바친 스파이스는 소모됩니다."]
+	quest.7AEEED8C1C884531.title: "제국 칙령"
+	quest.7B979F6068F4E3C1.quest_desc: ["샤이훌루드와 맞섰다는 증거입니다."]
+	quest.7B979F6068F4E3C1.title: "웜의 이빨"
+	quest.7BBF9EDD63F363A9.quest_desc: ["길드가 항로를 엽니다: 행성 간 수출이 해금됩니다. 설계도로 로켓 엔진을 만들 수 있습니다 (엔진 프레임에 디플로이어 사용)."]
+	quest.7BBF9EDD63F363A9.title: "설계도: 길드 면허"
+	quest.7D0C3D68870EEF18.quest_desc: ["아라키스는 스파이스를 지배하는 자의 것입니다. 세 세력이 이를 놓고 다툽니다. 하나만 고르십시오: 서약이 해당 이야기를 열고 나머지는 닫힙니다. 팀과 합의하십시오… 아니면 말고."]
+	quest.7D0C3D68870EEF18.title: "세 갈래의 길"
+	quest.7D0C8107E1E85139.quest_desc: ["프레멘은 죽은 이의 물을 부족에게 돌려줍니다. 사막 생물의 물을 되찾으십시오."]
+	quest.7D0C8107E1E85139.title: "데스스틸"
+	quest.7D1570970CDE3302.quest_desc: ["프레멘의 궁극적인 시련: 웜 타기."]
+	quest.7D1570970CDE3302.title: "메이커 갈고리"
+	quest.7D8DC557A60D86B4.quest_desc: ["절단 휠과 드릴 베어링을 해금합니다 (드릴 또는 기계식 베어링에 디플로이어 사용)."]
+	quest.7D8DC557A60D86B4.title: "설계도: 수확기"
+	quest.7ECC0A40F196DB86.quest_desc: ["스틸가가 당신을 지켜봅니다. 프레멘에게 사람의 물은 부족의 것입니다. 시에치에 물을 가져오십시오."]
+	quest.7ECC0A40F196DB86.title: "시에치 타브르"
+	quest.7ECFCB3501A1D549.quest_desc: ["죽은 이의 물은 고리가 되고, 프레멘은 이를 부의 상징으로 지닙니다. 첫 고리를 만드십시오."]
+	quest.7ECFCB3501A1D549.title: "물의 고리"
+	quest.7EEEF101901E719A.quest_desc: ["조절식 버너와 윈치를 해금합니다 (블레이즈 버너 또는 로프 도르래에 디플로이어 사용)."]
+	quest.7EEEF101901E719A.title: "설계도: 캐리올"
+	quest.7F8E70B9B8C389CE.quest_desc: ["거인의 전리품을 나누십시오: 병 속의 모래폭풍과 잔재의 두개골."]
+	quest.7F8E70B9B8C389CE.title: "수호자의 유물"
+	quest.7FD12B09A3C27A69.quest_desc: ["모든 Create 산업의 기초입니다."]
+	quest.7FD12B09A3C27A69.title: "기계식 압축기"
+}

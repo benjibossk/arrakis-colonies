@@ -1,0 +1,16 @@
+{
+ "name": "Tablica Landsraadu",
+ "icon": "dunemm:spice",
+ "category": "dune:survie",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Co tydzień Landsraad wyznacza $(l)wspólny cel$() dla wszystkich graczy: pokonać Harkonnenów, odeprzeć Sardaukarów, zebrać piasek z przyprawą lub ujeżdżać Twórców.$(br2)Każda akcja liczy się dla drużyny. Gdy cel zostanie osiągnięty, każdy uczestnik otrzymuje przyprawę (im więcej pomógł, tym więcej zyskuje) i reputację."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Aby zobaczyć postęp: $(l)skradanie + prawy przycisk$() z tym przewodnikiem, razem z twoimi reputacjami.$(br2)Gracz nieobecny w chwili osiągnięcia celu otrzyma swoją część przy następnym logowaniu.$(br2)Cel zmienia się w każdy poniedziałek... prawie: Landsraad liczy w tygodniach imperialnych."
+  }
+ ]
+}

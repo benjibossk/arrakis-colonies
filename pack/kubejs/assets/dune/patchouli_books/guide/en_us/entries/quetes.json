@@ -1,16 +1,16 @@
 {
- "name": "Les quêtes",
+ "name": "Quests",
  "icon": "ftbquests:book",
  "category": "dune:coop",
  "sortnum": 6,
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Ouvre le $(l)livre de quêtes$() (clic droit, ou touche par défaut `).$(br2)La progression est partagée par toute l'équipe : chaque quête finie compte pour tous."
+   "text": "Open the $(l)quest book$() (right-click, or the default key `).$(br2)Progress is shared by the whole team: every finished quest counts for everyone."
   },
   {
    "type": "patchouli:text",
-   "text": "Les récompenses se réclament en cliquant dessus. Sur la carte (touche M), tu peux revendiquer des chunks pour ton équipe et les protéger."
+   "text": "Rewards are claimed by clicking on them. On the map (M key), you can claim chunks for your team and protect them."
   }
  ]
 }

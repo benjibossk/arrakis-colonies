@@ -1,13 +1,15 @@
 // Reputation of the three factions (Fremen, Atreides, Harkonnen) + merchant caravans
 const REP = {
-  fremen:    { nom: 'Fremen', couleur: 'gold', marchand: 'Marchand d\'eau fremen',
-               rangs: [[50, 'Fedaykin'], [25, "Frère d'eau"], [10, 'Ami du sietch'], [0, 'Étranger'], [-100, 'Ennemi du désert']] },
-  atreides:  { nom: 'Atréides', couleur: 'green', marchand: 'Intendant atréides',
-               rangs: [[50, 'Compagnon du duc'], [25, 'Soldat de la Maison'], [10, 'Allié'], [0, 'Étranger'], [-100, 'Traître']] },
-  harkonnen: { nom: 'Harkonnen', couleur: 'red', marchand: 'Contremaître harkonnen',
-               rangs: [[50, 'Bras du baron'], [25, 'Officier'], [10, 'Mercenaire'], [0, 'Étranger'], [-100, 'Cible']] }
+  fremen:    { couleur: 'gold',
+               rangs: [[50], [25], [10], [0], [-100]] },
+  atreides:  { couleur: 'green',
+               rangs: [[50], [25], [10], [0], [-100]] },
+  harkonnen: { couleur: 'red',
+               rangs: [[50], [25], [10], [0], [-100]] }
 }
-const rank = (r, f) => REP[f || 'fremen'].rangs.find(([m]) => r >= m)[1]
+// rank = index (0 best .. 4 worst) so changes compare cleanly; names come from the lang files
+const rank = (r, f) => REP[f || 'fremen'].rangs.findIndex(([m]) => r >= m)
+const rankKey = (r, f) => 'rank.' + (f || 'fremen') + '.' + rank(r, f)
 const getRep = (p, f) => p.persistentData.getInt('rep_' + (f || 'fremen'))
 
 function addRep(p, n, why, f) {
@@ -16,8 +18,8 @@ function addRep(p, n, why, f) {
   const before = getRep(p, f), after = Math.max(-100, Math.min(100, before + n))
   p.persistentData.putInt('rep_' + f, after)
   const c = n >= 0 ? 'green' : 'red'
-  p.server.runCommandSilent(`title ${p.username} actionbar {"text":"${REP[f].nom} ${n >= 0 ? '+' : ''}${n} (${why}) — ${after}","color":"${c}"}`)
-  if (rank(after, f) != rank(before, f)) p.tell(Text.of(`${REP[f].nom} : tu es maintenant « ${rank(after, f)} »`).color(REP[f].couleur))
+  p.server.runCommandSilent(`title ${p.username} actionbar ${TJ('rep.change', c, TO('faction.' + f), (n >= 0 ? '+' : '') + n, TO('why.' + why), String(after))}`)
+  if (rank(after, f) != rank(before, f)) p.tell(TR('rep.rank_up', TR('faction.' + f), TR(rankKey(after, f))).color(REP[f].couleur))
 }
 // several factions at once: { fremen: 1, atreides: 1, harkonnen: -1 }
 function addReps(p, m, why) { for (const f in m) addRep(p, m[f], why, f) }
@@ -39,12 +41,12 @@ EntityEvents.death(e => {
   const p = e.source.player
   if (!p) return
   const ent = e.entity, id = String(ent.type)
-  if (ent.tags.contains('dune_camp')) addReps(p, getFaction(p) == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'Soldat Harkonnen abattu')
-  else if (HARKONNEN.includes(id)) addReps(p, getFaction(p) == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'Harkonnen tué')
-  else if (SARDAUKAR.includes(id) || (id == 'minecraft:husk' && String(ent.name.string).includes('Sardaukar'))) addReps(p, { fremen: 3, atreides: 2, harkonnen: -1 }, 'Sardaukar tué')
-  else if (ent.tags.contains('fremen')) addReps(p, { fremen: -50, harkonnen: 5 }, 'Fremen assassiné')
-  else if (ent.tags.contains('atreides')) addReps(p, { atreides: -50, harkonnen: 5 }, 'Atréide assassiné')
-  else if (ent.tags.contains('harkonnen')) addReps(p, { harkonnen: -50, atreides: 3, fremen: 2 }, 'Harkonnen assassiné')
+  if (ent.tags.contains('dune_camp')) addReps(p, getFaction(p) == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'camp_soldier')
+  else if (HARKONNEN.includes(id)) addReps(p, getFaction(p) == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'harkonnen')
+  else if (SARDAUKAR.includes(id) || (id == 'minecraft:husk' && (ent.tags.contains('sardaukar') || String(ent.name.string).includes('Sardaukar')))) addReps(p, { fremen: 3, atreides: 2, harkonnen: -1 }, 'sardaukar')
+  else if (ent.tags.contains('fremen')) addReps(p, { fremen: -50, harkonnen: 5 }, 'fremen_murdered')
+  else if (ent.tags.contains('atreides')) addReps(p, { atreides: -50, harkonnen: 5 }, 'atreides_murdered')
+  else if (ent.tags.contains('harkonnen')) addReps(p, { harkonnen: -50, atreides: 3, fremen: 2 }, 'harkonnen_murdered')
 })
 
 // The maker hook: riding the worm pleases the Fremen
@@ -53,7 +55,7 @@ ItemEvents.rightClicked('dune:maker_hook', e => {
   e.server.scheduleInTicks(2, () => {
     if (p.vehicle && String(p.vehicle.type).startsWith('sandworm_mod:worm')) {
       const last = p.persistentData.getLong('rep_worm')
-      if (e.server.tickCount - last > 12000 || last == 0) { p.persistentData.putLong('rep_worm', e.server.tickCount); addRep(p, 5, 'ver chevauché', 'fremen'); lrAdd(p, 'ver', 1) }
+      if (e.server.tickCount - last > 12000 || last == 0) { p.persistentData.putLong('rep_worm', e.server.tickCount); addRep(p, 5, 'worm', 'fremen'); lrAdd(p, 'ver', 1) }
     }
   })
 })
@@ -63,11 +65,12 @@ ItemEvents.rightClicked('patchouli:guide_book', e => {
   const p = e.player
   if (!p.isShiftKeyDown()) return
   const f0 = getFaction(p)
-  p.tell(Text.gold(`── Réputation${f0 ? ' — serment : ' + FACTIONS[f0].nom : ''} ──`))
+  p.tell((f0 ? TR('rep.header_oath', TR('house.' + f0)) : TR('rep.header')).color('gold'))
   for (const f in REP) {
     const r = getRep(p, f)
     const next = REP[f].rangs.slice().reverse().find(([m]) => m > r)
-    p.tell(Text.of(`${REP[f].nom} : ${r} — ${rank(r, f)}${next ? ` (prochain : ${next[1]} à ${next[0]})` : ''}`).color(REP[f].couleur))
+    p.tell((next ? TR('rep.line_next', TR('faction.' + f), r, TR(rankKey(r, f)), TR('rank.' + f + '.' + REP[f].rangs.indexOf(next)), next[0])
+                 : TR('rep.line', TR('faction.' + f), r, TR(rankKey(r, f)))).color(REP[f].couleur))
   }
   landsraadInfo(p)
   e.cancel()
@@ -112,22 +115,18 @@ ServerEvents.tick(e => {
   if (s.runCommandSilent(`execute as ${p.username} at @s if entity @e[tag=${f},type=minecraft:wandering_trader,distance=..150]`) > 0) return
   const a = Math.random() * Math.PI * 2
   const x = Math.floor(p.x + Math.cos(a) * 12), z = Math.floor(p.z + Math.sin(a) * 12)
-  const nom = REP[f].marchand.replace("'", "\\'")
   s.runCommandSilent(`execute in ${p.level.dimension} positioned ${x} ${Math.floor(p.y)} ${z} positioned over motion_blocking_no_leaves run summon minecraft:wandering_trader ~ ~ ~ ` +
-    `{CustomName:'{"text":"${nom}","color":"${REP[f].couleur}"}',Tags:["${f}"],DespawnDelay:6000,Offers:{Recipes:[${offers(f, getRep(p, f))}]}}`)
-  p.tell(Text.of(`Un ${REP[f].marchand.toLowerCase()} approche. Il repart dans 5 minutes.`).color(REP[f].couleur))
+    `{CustomName:'${TJ('merchant.' + f, REP[f].couleur)}',Tags:["${f}"],DespawnDelay:6000,Offers:{Recipes:[${offers(f, getRep(p, f))}]}}`)
+  p.tell(TR('caravan.approach', TR('merchant.' + f)).color(REP[f].couleur))
 })
 
 // ── Faction oath (chosen in the quest book, chapter "The oath") ──
 // The quest reward runs /dune_serment <player> <faction>. Only one oath per player:
 // a second oath is cancelled and the quest is reset.
 const FACTIONS = {
-  fremen:    { nom: 'Fremen', couleur: 'gold', rep: { fremen: 15, atreides: 5, harkonnen: -30 },
-               txt: "Stilgar, naib du sietch Tabr, t'accepte. Ton eau est celle de la tribu." },
-  atreides:  { nom: 'Maison Atréides', couleur: 'green', rep: { fremen: 5, atreides: 15, harkonnen: -30 },
-               txt: "Le duc Leto t'accueille à Arrakeen. L'honneur avant l'épice." },
-  harkonnen: { nom: 'Maison Harkonnen', couleur: 'red', rep: { fremen: -50, atreides: -30, harkonnen: 15 },
-               txt: "Le baron Vladimir Harkonnen te reçoit à Carthag. Le désert saignera." }
+  fremen:    { couleur: 'gold', rep: { fremen: 15, atreides: 5, harkonnen: -30 }, },
+  atreides:  { couleur: 'green', rep: { fremen: 5, atreides: 15, harkonnen: -30 }, },
+  harkonnen: { couleur: 'red', rep: { fremen: -50, atreides: -30, harkonnen: 15 }, }
 }
 const QUEST_IDS = { fremen: 'D867B5A10F2B4686', atreides: '35335908BEAF13D9', harkonnen: 'F8436BEFD3854A62' } // = hid('c00s','o_<faction>') in build_quests.py
 const getFaction = p => String(p.persistentData.getString('faction'))
@@ -138,17 +137,17 @@ function serment(p, f) {
   const cur = getFaction(p)
   if (cur == f) return 1
   if (cur) {
-    p.tell(Text.red(`Tu as déjà prêté serment : ${FACTIONS[cur].nom}. On ne trahit pas deux fois sur Arrakis.`))
+    p.tell(TR('oath.already', TR('house.' + cur)).color('red'))
     p.server.runCommandSilent(`ftbquests change_progress ${p.username} reset ${QUEST_IDS[f]}`)
     return 0
   }
   p.persistentData.putString('faction', f)
   p.tags.add('faction_' + f)
   for (const k in F.rep) p.persistentData.putInt('rep_' + k, F.rep[k])
-  p.server.runCommandSilent(`title ${p.username} title {"text":"${F.nom}","color":"${F.couleur}"}`)
-  p.server.runCommandSilent(`title ${p.username} subtitle {"text":"Serment prêté"}`)
-  p.tell(Text.of(F.txt).color(F.couleur))
-  p.server.tell(Text.gray(`${p.username} a prêté serment : ${F.nom}.`))
+  p.server.runCommandSilent(`title ${p.username} title ${TJ('house.' + f, F.couleur)}`)
+  p.server.runCommandSilent(`title ${p.username} subtitle ${TJ('oath.subtitle')}`)
+  p.tell(TR('oath.' + f).color(F.couleur))
+  p.server.tell(TR('oath.announce', p.username, TR('house.' + f)).color('gray'))
   return 1
 }
 
@@ -159,18 +158,18 @@ ServerEvents.commandRegistry(e => {
       .executes(c => serment(A.PLAYER.getResult(c, 'joueur'), A.WORD.getResult(c, 'faction'))))))
   e.register(C.literal('dune_rep').requires(s => s.hasPermission(2))
     .then(C.argument('joueur', A.PLAYER.create(e)).then(C.argument('n', A.INTEGER.create(e))
-      .executes(c => { addRep(A.PLAYER.getResult(c, 'joueur'), A.INTEGER.getResult(c, 'n'), 'quête', 'fremen'); return 1 })
+      .executes(c => { addRep(A.PLAYER.getResult(c, 'joueur'), A.INTEGER.getResult(c, 'n'), 'quest', 'fremen'); return 1 })
       .then(C.argument('faction', A.WORD.create(e))
-        .executes(c => { addRep(A.PLAYER.getResult(c, 'joueur'), A.INTEGER.getResult(c, 'n'), 'quête', A.WORD.getResult(c, 'faction')); return 1 })))))
+        .executes(c => { addRep(A.PLAYER.getResult(c, 'joueur'), A.INTEGER.getResult(c, 'n'), 'quest', A.WORD.getResult(c, 'faction')); return 1 })))))
 })
 
 // Landsraad board: one team goal per (real) week, shared by all players.
 // Every contribution counts; when the goal is reached, each contributor is rewarded.
 const LR_OBJ = [
-  { id: 'harkonnen', txt: 'Abattre des soldats Harkonnen', but: 150, rep: { fremen: 5, atreides: 5 } },
-  { id: 'sardaukar', txt: 'Repousser les Sardaukar', but: 100, rep: { atreides: 8 } },
-  { id: 'epice', txt: "Récolter du sable d'épice", but: 400, rep: { harkonnen: 5, fremen: 3 } },
-  { id: 'ver', txt: 'Chevaucher les faiseurs', but: 15, rep: { fremen: 8 } }
+  { id: 'harkonnen', but: 150, rep: { fremen: 5, atreides: 5 } },
+  { id: 'sardaukar', but: 100, rep: { atreides: 8 } },
+  { id: 'epice', but: 400, rep: { harkonnen: 5, fremen: 3 } },
+  { id: 'ver', but: 15, rep: { fremen: 8 } }
 ]
 const lrWeek = () => Math.floor(Date.now() / 604800000)
 const lrObj = () => LR_OBJ[lrWeek() % LR_OBJ.length]
@@ -191,10 +190,10 @@ function lrAdd(p, obj, n) {
   who.putInt(p.username, who.getInt(p.username) + n); d.put('lr_who', who)
   const prog = Math.min(o.but, d.getInt('lr_prog') + n); d.putInt('lr_prog', prog)
   if (prog % Math.max(1, Math.floor(o.but / 10)) == 0 && prog < o.but)
-    s.players.forEach(q => q.tell(Text.of(`Landsraad : ${o.txt} — ${prog}/${o.but}`).color('aqua')))
+    s.players.forEach(q => q.tell(TR('landsraad.progress', TR('landsraad.obj.' + o.id), prog, o.but).color('aqua')))
   if (prog >= o.but) {
     d.putBoolean('lr_done', true)
-    s.players.forEach(q => q.tell(Text.gold(`Le Landsraad salue votre maison : « ${o.txt} » accompli ! Récompense aux contributeurs.`)))
+    s.players.forEach(q => q.tell(TR('landsraad.done', TR('landsraad.obj.' + o.id)).color('gold')))
     const owed = d.getCompound('lr_owed')
     who.getAllKeys().forEach(name => {
       const q = s.getPlayer(name)
@@ -208,14 +207,14 @@ function lrReward(q, o, part) {
   const n = 16 + Math.min(48, part)
   q.give(Item.of('dunemm:spice', n))
   for (const f in o.rep) q.server.runCommandSilent(`dune_rep ${q.username} ${o.rep[f]} ${f}`)
-  q.tell(Text.gold(`Récompense du Landsraad : ${n} épice.`))
+  q.tell(TR('landsraad.reward', n).color('gold'))
 }
 
 function landsraadInfo(p) {
   const d = lrData(p.server), o = lrObj()
   const jours = Math.ceil((604800000 - Date.now() % 604800000) / 86400000)
-  p.tell(Text.of(`── Landsraad (${jours} j restants) ──`).color('aqua'))
-  p.tell(Text.of(`${o.txt} : ${d.getInt('lr_prog')}/${o.but}${d.getBoolean('lr_done') ? ' ✔' : ''} — ta part : ${d.getCompound('lr_who').getInt(p.username)}`).color('aqua'))
+  p.tell(TR('landsraad.header', jours).color('aqua'))
+  p.tell(TR('landsraad.status', TR('landsraad.obj.' + o.id), d.getInt('lr_prog'), o.but, d.getBoolean('lr_done') ? ' ✔' : '', d.getCompound('lr_who').getInt(p.username)).color('aqua'))
 }
 
 EntityEvents.death(e => {

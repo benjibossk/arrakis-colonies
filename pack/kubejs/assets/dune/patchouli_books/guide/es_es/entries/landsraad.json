@@ -1,0 +1,16 @@
+{
+ "name": "Tablón del Landsraad",
+ "icon": "dunemm:spice",
+ "category": "dune:survie",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Cada semana el Landsraad fija un $(l)objetivo común$() para todos los jugadores: abatir harkonnen, repeler a los Sardaukar, recolectar arena de especia o montar hacedores.$(br2)Cada acción cuenta para el equipo. Al cumplirse el objetivo, cada colaborador recibe especia (cuanto más ayudó, más gana) y reputación."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Para ver el progreso: $(l)agáchate + clic derecho$() con esta guía, junto con tus reputaciones.$(br2)Quien esté ausente cuando se cumpla el objetivo recibe su parte en su próxima conexión.$(br2)El objetivo cambia cada lunes... o casi: el Landsraad cuenta en semanas imperiales."
+  }
+ ]
+}

@@ -39,7 +39,7 @@ By contributing, you agree to publish your work under the licences in the README
 | Java developers | NeoForge client rendering (`mods-src/dune-pillards`), performance |
 | KubeJS scripters | Events, recipes, reputation, balance |
 | Quest writers | FTB Quests chapters, short original texts |
-| Translators | English and French, then other languages |
+| Translators | Native speakers of any language (see the open translation issues) |
 | Testers | Clean installs, multiplayer sessions, clear bug reports |
 
 Starter tasks:
@@ -52,6 +52,28 @@ Starter tasks:
 - Check one recipe in game and report whether it works.
 - Play 30 minutes with two or more players and send the server tick time and mod list.
 - Check one row of the mod list: version, licence, official link.
+
+## Adding a language
+
+The pack follows the Minecraft client language. English (`en_us`) is the source and the fallback; French (`fr_fr`) is the reference translation. Every player-visible text is a key, never hard-coded in a script.
+
+For a locale `<loc>` (Minecraft code, lowercase, for example `es_es`), translate three things:
+
+1. `kubejs/assets/dune/lang/en_us.json` to `<loc>.json`: same keys, translated values. Keep `%s` placeholders and `&` codes.
+2. `config/ftbquests/quests/lang/en_us.snbt` to `<loc>.snbt`: same keys, translate only the values.
+3. `kubejs/assets/dune/patchouli_books/guide/en_us/` to `guide/<loc>/`: same files, same structure. Keep the `$(l)`, `$(br2)`, `$()` markup and the `icon`, `category`, `sortnum` fields.
+
+Keep Dune proper names and the terms of the published edition in your language. Do not translate generated character names or command names.
+
+Check your work (Python 3):
+
+```
+py -3 tools/i18n_check.py --lang <loc>
+```
+
+It reports missing or extra keys, broken placeholders and Patchouli files that differ from `en_us`. Without `--lang` it checks every locale; `--strict` also fails on warnings.
+
+The files must be identical in `server/` and `pack/`. Open a pull request with both copies and ask a native speaker to proofread it. Open translation issues carry the `translation` label.
 
 ## Reporting a bug
 

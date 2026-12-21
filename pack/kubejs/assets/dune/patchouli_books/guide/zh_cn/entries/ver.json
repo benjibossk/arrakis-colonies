@@ -1,0 +1,16 @@
+{
+ "name": "沙胡鲁德",
+ "icon": "sandworm_mod:sandworm_tooth",
+ "category": "dune:survie",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "在深沙上行走会引来沙虫。条件允许时请留在岩石上。"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "在沙地上放置的$(l)击鼓器$()能把沙虫从你身边引开。$(br2)手持$(l)造物者钩$()，靠近沙虫并右键即可骑乘。"
+  }
+ ]
+}

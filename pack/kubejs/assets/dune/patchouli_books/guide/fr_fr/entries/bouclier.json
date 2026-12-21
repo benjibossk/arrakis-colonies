@@ -1,0 +1,12 @@
+{
+ "name": "Bouclier Holtzman",
+ "icon": "minecraft:shield",
+ "category": "dune:survie",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Le bouclier arrête les balles et les flèches.$(br2)Mais dans le désert, son bourdonnement rend le ver fou : il viendra te chercher. Retire-le sur le sable."
+  }
+ ]
+}

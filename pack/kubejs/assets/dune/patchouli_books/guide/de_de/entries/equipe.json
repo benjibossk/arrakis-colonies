@@ -1,0 +1,12 @@
+{
+ "name": "Ein Team gründen",
+ "icon": "minecraft:player_head",
+ "category": "dune:coop",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Öffne dein Inventar und klicke auf $(l)Teams$() (FTB-Symbol oben links).$(br2)Gründe dein Team und lade deine Freunde im selben Fenster ein. Sie nehmen mit der angezeigten Schaltfläche an."
+  }
+ ]
+}

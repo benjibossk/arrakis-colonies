@@ -1,0 +1,22 @@
+{
+ "name": "Sabbia a tamburo e sabbia soffice",
+ "icon": "dune:drum_sand",
+ "category": "dune:survie",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Cammina senza ritmo",
+   "text": "Shai-Hulud sente i passi regolari. Sulla sabbia, $(l)correre$(), $(l)saltare$() o camminare a lungo $(l)in linea retta$() lo attira.$(br2)Cammina come un Fremen: cambia spesso direzione, fai pause, muoviti furtivo. Un messaggio ti avverte quando i tuoi passi diventano troppo regolari."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Il deserto muta. Attorno ai viandanti compaiono chiazze di sabbia strana.$(br2)$(l)Sabbia a tamburo$() (più scura, striata): ogni passo rimbomba come un tamburo e Shai-Hulud accorre. Cammina $(l)furtivo$() per attraversarla in silenzio, come un Fremen."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Sabbia soffice",
+   "text": "Chiara e fine, ti inghiotte i piedi: ti muovi lentissimo e, senza attenzione, ti sfianchi.$(br2)Aggirala, o attraversala furtivo per conservare le forze. Una pala raccoglie entrambe."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Landsraad-Tafel",
+ "icon": "dunemm:spice",
+ "category": "dune:survie",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Jede Woche setzt der Landsraad ein $(l)gemeinsames Ziel$() für alle Spieler: Harkonnen erschlagen, die Sardaukar abwehren, Spice-Sand ernten oder die Maker reiten.$(br2)Jede Tat zählt für das Team. Ist das Ziel erreicht, erhält jeder Beteiligte Spice (je mehr Hilfe, desto mehr Lohn) und Ruf."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Den Fortschritt siehst du mit $(l)Schleichen + Rechtsklick$() mit diesem Führer, zusammen mit deinem Ruf.$(br2)Wer bei Zielerreichung abwesend ist, erhält seinen Anteil beim nächsten Login.$(br2)Das Ziel wechselt jeden Montag ... fast: Der Landsraad zählt in imperialen Wochen."
+  }
+ ]
+}

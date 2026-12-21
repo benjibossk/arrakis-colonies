@@ -1,0 +1,16 @@
+{
+ "name": "Missioni",
+ "icon": "ftbquests:book",
+ "category": "dune:coop",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Apri il $(l)libro delle missioni$() (clic destro, o il tasto predefinito `).$(br2)I progressi sono condivisi da tutta la squadra: ogni missione completata vale per tutti."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Le ricompense si ritirano cliccandoci sopra. Sulla mappa (tasto M) puoi rivendicare dei chunk per la tua squadra e proteggerli."
+  }
+ ]
+}

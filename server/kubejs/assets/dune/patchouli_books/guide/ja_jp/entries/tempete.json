@@ -1,0 +1,12 @@
+{
+ "name": "コリオリの嵐",
+ "icon": "minecraft:sand",
+ "category": "dune:survie",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "空が暗くなり、チャットが警告する。$(br2)砂の上にいると、動きが鈍り視界を奪われる。スティルスーツのマスクがなければ体力を失う。屋根の下か岩場に避難せよ。"
+  }
+ ]
+}

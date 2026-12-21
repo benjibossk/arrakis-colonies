@@ -1,10 +1,10 @@
 {
   "entrainement": {
     "title": {
-      "text": "Entraînement militaire"
+      "translate": "dune.skill.troupier.entrainement.title"
     },
     "description": {
-      "text": "+2 PV max."
+      "translate": "dune.skill.troupier.entrainement.description"
     },
     "icon": {
       "type": "item",
@@ -32,10 +32,10 @@
   },
   "tir_rapide": {
     "title": {
-      "text": "Tir rapide"
+      "translate": "dune.skill.troupier.tir_rapide.title"
     },
     "description": {
-      "text": "+10 % vitesse d'attaque."
+      "translate": "dune.skill.troupier.tir_rapide.description"
     },
     "icon": {
       "type": "item",
@@ -63,10 +63,10 @@
   },
   "saut": {
     "title": {
-      "text": "Saut tactique"
+      "translate": "dune.skill.troupier.saut.title"
     },
     "description": {
-      "text": "+10 % force de saut."
+      "translate": "dune.skill.troupier.saut.description"
     },
     "icon": {
       "type": "item",
@@ -94,10 +94,10 @@
   },
   "blindage": {
     "title": {
-      "text": "Blindage léger"
+      "translate": "dune.skill.troupier.blindage.title"
     },
     "description": {
-      "text": "+2 points d'armure."
+      "translate": "dune.skill.troupier.blindage.description"
     },
     "icon": {
       "type": "item",
@@ -125,10 +125,10 @@
   },
   "precision": {
     "title": {
-      "text": "Tir de précision"
+      "translate": "dune.skill.troupier.precision.title"
     },
     "description": {
-      "text": "+1 dégât d'attaque."
+      "translate": "dune.skill.troupier.precision.description"
     },
     "icon": {
       "type": "item",
@@ -156,10 +156,10 @@
   },
   "atterrissage": {
     "title": {
-      "text": "Atterrissage"
+      "translate": "dune.skill.troupier.atterrissage.title"
     },
     "description": {
-      "text": "+4 blocs de chute sans dégâts."
+      "translate": "dune.skill.troupier.atterrissage.description"
     },
     "icon": {
       "type": "item",
@@ -187,10 +187,10 @@
   },
   "artificier": {
     "title": {
-      "text": "Artificier"
+      "translate": "dune.skill.troupier.artificier.title"
     },
     "description": {
-      "text": "Résister au souffle : +15 % résistance au recul."
+      "translate": "dune.skill.troupier.artificier.description"
     },
     "icon": {
       "type": "item",
@@ -218,10 +218,10 @@
   },
   "charge": {
     "title": {
-      "text": "Charge d'assaut"
+      "translate": "dune.skill.troupier.charge.title"
     },
     "description": {
-      "text": "+6 % vitesse de déplacement."
+      "translate": "dune.skill.troupier.charge.description"
     },
     "icon": {
       "type": "item",
@@ -249,10 +249,10 @@
   },
   "parachute": {
     "title": {
-      "text": "Saut d'ornithoptère"
+      "translate": "dune.skill.troupier.parachute.title"
     },
     "description": {
-      "text": "-30 % dégâts de chute."
+      "translate": "dune.skill.troupier.parachute.description"
     },
     "icon": {
       "type": "item",
@@ -280,10 +280,10 @@
   },
   "sardaukar": {
     "title": {
-      "text": "Rival des Sardaukar"
+      "translate": "dune.skill.troupier.sardaukar.title"
     },
     "description": {
-      "text": "+2 dégâts, +4 PV max."
+      "translate": "dune.skill.troupier.sardaukar.description"
     },
     "icon": {
       "type": "item",

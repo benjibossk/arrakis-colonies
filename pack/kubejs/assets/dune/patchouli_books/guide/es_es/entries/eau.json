@@ -1,0 +1,16 @@
+{
+ "name": "Agua",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:survie",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "La sed mata rápido en Arrakis. Tu barra de agua baja más deprisa bajo el sol."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Cantimplora$(): llénala y bebe de ella.$(br2)$(l)Atrapavientos$(): clic derecho con la mano vacía para beber, o con una botella vacía para llenarla. Funciona mejor de noche.$(br2)$(l)Destiltraje completo$(): te devuelve agua poco a poco.$(br2)$(l)Literjon$(): lo sueltan los enemigos derrotados."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Shai-Hulud",
+ "icon": "sandworm_mod:sandworm_tooth",
+ "category": "dune:survie",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Camminare sulla sabbia profonda attira il verme. Resta sulla roccia quando puoi."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Un $(l)thumper$() posato sulla sabbia richiama il verme lontano da te.$(br2)Con un $(l)uncino del Creatore$() in mano, avvicinati al verme e fai clic destro per montarlo."
+  }
+ ]
+}

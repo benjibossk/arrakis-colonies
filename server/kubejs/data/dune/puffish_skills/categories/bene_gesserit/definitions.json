@@ -1,10 +1,10 @@
 {
   "prana": {
     "title": {
-      "text": "Prana-bindu"
+      "translate": "dune.skill.bene_gesserit.prana.title"
     },
     "description": {
-      "text": "Contrôle absolu des muscles. +5 % vitesse de déplacement."
+      "translate": "dune.skill.bene_gesserit.prana.description"
     },
     "icon": {
       "type": "item",
@@ -32,10 +32,10 @@
   },
   "pas_furtif": {
     "title": {
-      "text": "Pas silencieux"
+      "translate": "dune.skill.bene_gesserit.pas_furtif.title"
     },
     "description": {
-      "text": "Marcher sans rythme. +30 % vitesse accroupi."
+      "translate": "dune.skill.bene_gesserit.pas_furtif.description"
     },
     "icon": {
       "type": "item",
@@ -63,10 +63,10 @@
   },
   "reflexes": {
     "title": {
-      "text": "Réflexes fulgurants"
+      "translate": "dune.skill.bene_gesserit.reflexes.title"
     },
     "description": {
-      "text": "+10 % vitesse d'attaque."
+      "translate": "dune.skill.bene_gesserit.reflexes.description"
     },
     "icon": {
       "type": "item",
@@ -94,10 +94,10 @@
   },
   "voix": {
     "title": {
-      "text": "La Voix"
+      "translate": "dune.skill.bene_gesserit.voix.title"
     },
     "description": {
-      "text": "Débloque la Voix : regarde une cible et dis dans le chat Arrête, Lâche, Viens, Recule ou Dors. Recharge 60 s."
+      "translate": "dune.skill.bene_gesserit.voix.description"
     },
     "icon": {
       "type": "item",
@@ -123,10 +123,10 @@
   },
   "litanie": {
     "title": {
-      "text": "Litanie contre la peur"
+      "translate": "dune.skill.bene_gesserit.litanie.title"
     },
     "description": {
-      "text": "« Je ne connaîtrai pas la peur. » +4 PV max."
+      "translate": "dune.skill.bene_gesserit.litanie.description"
     },
     "icon": {
       "type": "item",
@@ -154,10 +154,10 @@
   },
   "chute": {
     "title": {
-      "text": "Chute maîtrisée"
+      "translate": "dune.skill.bene_gesserit.chute.title"
     },
     "description": {
-      "text": "+3 blocs de chute sans dégâts."
+      "translate": "dune.skill.bene_gesserit.chute.description"
     },
     "icon": {
       "type": "item",
@@ -185,10 +185,10 @@
   },
   "danse": {
     "title": {
-      "text": "Danse de combat"
+      "translate": "dune.skill.bene_gesserit.danse.title"
     },
     "description": {
-      "text": "+15 % vitesse d'attaque."
+      "translate": "dune.skill.bene_gesserit.danse.description"
     },
     "icon": {
       "type": "item",
@@ -216,10 +216,10 @@
   },
   "metabolisme": {
     "title": {
-      "text": "Contrôle du métabolisme"
+      "translate": "dune.skill.bene_gesserit.metabolisme.title"
     },
     "description": {
-      "text": "Le corps se répare. +4 PV max."
+      "translate": "dune.skill.bene_gesserit.metabolisme.description"
     },
     "icon": {
       "type": "item",
@@ -247,10 +247,10 @@
   },
   "bond": {
     "title": {
-      "text": "Bond du sietch"
+      "translate": "dune.skill.bene_gesserit.bond.title"
     },
     "description": {
-      "text": "+10 % force de saut."
+      "translate": "dune.skill.bene_gesserit.bond.description"
     },
     "icon": {
       "type": "item",
@@ -278,10 +278,10 @@
   },
   "vitesse_rev": {
     "title": {
-      "text": "Vitesse Révérende Mère"
+      "translate": "dune.skill.bene_gesserit.vitesse_rev.title"
     },
     "description": {
-      "text": "+8 % vitesse de déplacement."
+      "translate": "dune.skill.bene_gesserit.vitesse_rev.description"
     },
     "icon": {
       "type": "item",
@@ -309,10 +309,10 @@
   },
   "kwisatz": {
     "title": {
-      "text": "Kwisatz Haderach"
+      "translate": "dune.skill.bene_gesserit.kwisatz.title"
     },
     "description": {
-      "text": "L'aboutissement. +2 dégâts, +4 PV max."
+      "translate": "dune.skill.bene_gesserit.kwisatz.description"
     },
     "icon": {
       "type": "item",

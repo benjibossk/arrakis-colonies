@@ -1,0 +1,16 @@
+{
+ "name": "물",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:survie",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "아라키스에서 갈증은 순식간에 사람을 죽입니다. 햇빛 아래에서는 물 막대가 더 빨리 줄어듭니다."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)물통$(): 채워서 마시십시오.$(br2)$(l)윈드트랩$(): 빈 손으로 우클릭하면 마시고, 빈 병으로 우클릭하면 채웁니다. 밤에 더 잘 작동합니다.$(br2)$(l)스틸슈트 풀세트$(): 물을 천천히 되돌려 줍니다.$(br2)$(l)리터존$(): 쓰러뜨린 적이 떨어뜨립니다."
+  }
+ ]
+}

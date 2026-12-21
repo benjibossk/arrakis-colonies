@@ -1,0 +1,12 @@
+{
+ "name": "霍尔茨曼护盾",
+ "icon": "minecraft:shield",
+ "category": "dune:survie",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "护盾能挡住子弹和箭矢。$(br2)但在沙漠里，它的嗡鸣会激怒沙虫：它会循声而来。踏上沙地前请将其摘下。"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Os Fremen",
+ "icon": "dunemm:crysknife",
+ "category": "dune:coop",
+ "sortnum": 10,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Os Fremen julgam seus atos.$(br2)$(l)+1$() por Harkonnen morto, $(l)+3$() por Sardaukar, $(l)+5$() por montar o verme. Matar um Fremen: $(l)-50$().$(br2)Agachar + botão direito com este guia: mostra sua reputação."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Patentes: Forasteiro, Amigo do Sietch (10), Irmão de Água (25), Fedaykin (50).$(br2)A partir de 5 pontos, $(l)caravanas Fremen$() percorrem o deserto à noite. Elas trocam água por especiaria e, conforme sua patente, ganchos, trajes destiladores e crysknives."
+  }
+ ]
+}

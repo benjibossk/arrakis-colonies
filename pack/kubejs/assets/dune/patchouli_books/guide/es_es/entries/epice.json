@@ -1,0 +1,12 @@
+{
+ "name": "La especia",
+ "icon": "minecraft:orange_dye",
+ "category": "dune:survie",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Los estallidos de especia se anuncian en el chat con sus coordenadas.$(br2)Corre a recolectar la arena de especia: un minuto después, llega el gusano."
+  }
+ ]
+}

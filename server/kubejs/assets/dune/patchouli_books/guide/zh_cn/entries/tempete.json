@@ -1,0 +1,12 @@
+{
+ "name": "科里奥利风暴",
+ "icon": "minecraft:sand",
+ "category": "dune:survie",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "天色转暗，聊天栏会发出警告。$(br2)身处沙地时，你会被减速并失明。没有蒸馏服面罩，你会损失生命。请躲到屋顶下或岩石上。"
+  }
+ ]
+}

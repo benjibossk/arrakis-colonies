@@ -1,0 +1,12 @@
+{
+ "name": "Tempête de Coriolis",
+ "icon": "minecraft:sand",
+ "category": "dune:survie",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Le ciel s'assombrit et le chat te prévient.$(br2)Dehors sur le sable, tu es ralenti et aveuglé. Sans masque de distille, tu perds de la vie. Abrite-toi sous un toit ou sur la roche."
+  }
+ ]
+}

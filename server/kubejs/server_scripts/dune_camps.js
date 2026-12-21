@@ -32,8 +32,7 @@ const actifs = s => {
 }
 
 const joueurs = s => { const l = []; s.players.forEach(p => l.push(p)); return l }
-const DIRS = ['est', 'sud-est', 'sud', 'sud-ouest', 'ouest', 'nord-ouest', 'nord', 'nord-est']
-const direction = (dx, dz) => DIRS[(Math.round(Math.atan2(dz, dx) / (Math.PI / 4)) + 8) % 8]
+const direction = (dx, dz) => TR('dir.' + ((Math.round(Math.atan2(dz, dx) / (Math.PI / 4)) + 8) % 8))
 
 // Builds the camp; all commands are relative to the centre placed on the surface.
 const construire = (s, dim, x, z, id) => {
@@ -77,7 +76,7 @@ const construire = (s, dim, x, z, id) => {
     r(`summon tacznpcs:npc ~${a} ~ ~${b} {CustomName:'{"text":"Harkonnen","color":"red"}',Tags:["harkonnen","dune_camp","${tag}"],` +
       `template:"harkonnen",PersistenceRequired:1b,attributes:[{id:"minecraft:generic.armor",base:6d}]}`)
   }
-  r(`summon tacznpcs:npc ~4 ~ ~5 {CustomName:'{"text":"Capitaine Harkonnen","color":"dark_red","bold":true}',` +
+  r(`summon tacznpcs:npc ~4 ~ ~5 {CustomName:'{"translate":"dune.npc.harkonnen_captain","color":"dark_red","bold":true}',` +
     `Tags:["harkonnen","dune_camp","harkonnen_capitaine","${tag}"],template:"harkonnen_capitaine",PersistenceRequired:1b,` +
     `attributes:[{id:"minecraft:generic.max_health",base:60d},{id:"minecraft:generic.armor",base:14d}],Health:60f}`)
   // gear afterwards: the "illagers" model draws its weapon on the 1st tick, so we replace it afterwards
@@ -136,7 +135,7 @@ ServerEvents.tick(e => {
       const d = Math.hypot(c.x - p.x, c.z - p.z)
       if (d > CAMP.alerte || p.persistentData.getString('camp_vu') == c.id) return
       p.persistentData.putString('camp_vu', c.id)
-      p.tell(Text.of(`Un camp Harkonnen est signalé à ${Math.round(d)} blocs au ${direction(c.x - p.x, c.z - p.z)}.`).color('red'))
+      p.tell(TR('camp.signalled', Math.round(d), direction(c.x - p.x, c.z - p.z)).color('red'))
       s.runCommandSilent(`execute as ${p.username} at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.6 1`)
     })
     if (p.isCreative() || String(p.persistentData.getString('faction')) == 'harkonnen') return
@@ -153,7 +152,7 @@ ServerEvents.commandRegistry(e => {
   const { commands: C, arguments: A } = e
   const go = (c, p) => {
     const r = lancerCamp(p, true)
-    c.source.sendSystemMessage(Text.of(r ? `Camp Harkonnen créé en ${r.x} ${r.z}` : 'Échec : aucun emplacement'))
+    c.source.sendSystemMessage((r ? TR('camp.admin_created', r.x, r.z) : TR('camp.admin_fail')))
     return r ? 1 : 0
   }
   e.register(C.literal('dune_camp').requires(s => s.hasPermission(2))
@@ -162,14 +161,14 @@ ServerEvents.commandRegistry(e => {
   e.register(C.literal('dune_camp_liste').requires(s => s.hasPermission(2))
     .executes(c => {
       const l = actifs(c.source.server)
-      c.source.sendSystemMessage(Text.of(l.length ? l.map(k => `${k.id} ${k.dim} ${k.x} ${k.z}`).join('\n') : 'Aucun camp actif'))
+      c.source.sendSystemMessage((l.length ? Text.of(l.map(k => `${k.id} ${k.dim} ${k.x} ${k.z}`).join('\n')) : TR('camp.admin_none')))
       return l.length
     }))
 })
 
 // Worldgen structures (sietch, fortress): the "dune_spawn" markers become NPCs when a player approaches.
 const HARK = (extra, tags, modele) => `summon tacznpcs:npc ~ ~ ~ {CustomName:'${extra}',Tags:["harkonnen","dune_camp","dune_struct_new"${tags}],template:"${modele}",PersistenceRequired:1b`
-const FREM = (nom, prof) => `summon minecraft:villager ~ ~ ~ {CustomName:'{"text":"${nom}","color":"gold"}',Tags:["fremen"],PersistenceRequired:1b,` +
+const FREM = (nom, prof) => `summon minecraft:villager ~ ~ ~ {CustomName:'${nom}',Tags:["fremen"],PersistenceRequired:1b,` +
   `VillagerData:{profession:"minecraft:${prof}",type:"minecraft:desert",level:3}}`
 ServerEvents.tick(e => {
   const s = e.server
@@ -179,14 +178,14 @@ ServerEvents.tick(e => {
     const at = `execute at ${p.username} as @e[type=marker,distance=..48,tag=`
     if (s.runCommandSilent(`${at}dune_spawn,limit=1] run return 1`) <= 0) return
     neuf = s.runCommandSilent(`${at}harkonnen_g] at @s run ${HARK('{"text":"Harkonnen","color":"red"}', '', 'harkonnen')},attributes:[{id:"minecraft:generic.armor",base:6d}]}`) > 0 || neuf
-    neuf = s.runCommandSilent(`${at}harkonnen_capitaine] at @s run ${HARK('{"text":"Capitaine Harkonnen","color":"dark_red","bold":true}', ',"harkonnen_capitaine"', 'harkonnen_capitaine')},` +
+    neuf = s.runCommandSilent(`${at}harkonnen_capitaine] at @s run ${HARK('{"translate":"dune.npc.harkonnen_captain","color":"dark_red","bold":true}', ',"harkonnen_capitaine"', 'harkonnen_capitaine')},` +
       `attributes:[{id:"minecraft:generic.max_health",base:60d},{id:"minecraft:generic.armor",base:14d}],Health:60f}`) > 0 || neuf
-    s.runCommandSilent(`${at}fremen_chef] at @s run ${FREM('Naib Fremen', 'cartographer')}`)
-    s.runCommandSilent(`${at}fremen_g] at @s run ${FREM('Fremen', 'leatherworker')}`)
+    s.runCommandSilent(`${at}fremen_chef] at @s run ${FREM('{"translate":"dune.npc.fremen_naib","color":"gold"}', 'cartographer')}`)
+    s.runCommandSilent(`${at}fremen_g] at @s run ${FREM('{"text":"Fremen","color":"gold"}', 'leatherworker')}`)
     if (s.runCommandSilent(`${at}fremen_chef] run return 1`) > 0)
-      p.tell(Text.of('Vous avez trouvé un sietch Fremen. Ici, l\'eau est sacrée.').color('gold'))
+      p.tell(TR('camp.sietch').color('gold'))
     if (s.runCommandSilent(`${at}harkonnen_capitaine] run return 1`) > 0) {
-      p.tell(Text.of('Forteresse Harkonnen ! Le capitaine garde le butin de la garnison.').color('red'))
+      p.tell(TR('camp.fortress').color('red'))
       s.runCommandSilent(`execute as ${p.username} at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.8 0.8`)
     }
     s.runCommandSilent(`${at}dune_spawn] run kill @s`)

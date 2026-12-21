@@ -1,22 +1,22 @@
 {
- "name": "Sable tambour et sable mou",
+ "name": "Drum sand and soft sand",
  "icon": "dune:drum_sand",
  "category": "dune:survie",
  "sortnum": 6,
  "pages": [
   {
    "type": "patchouli:text",
-   "title": "Marcher sans rythme",
-   "text": "Shai-Hulud entend les pas réguliers. Sur le sable, $(l)courir$(), $(l)sauter$() ou marcher longtemps $(l)tout droit$() l'attire.$(br2)Marche comme un Fremen : change souvent de direction, fais des pauses, avance accroupi. Un message te prévient quand tes pas deviennent trop réguliers."
+   "title": "Walk without rhythm",
+   "text": "Shai-Hulud hears regular steps. On sand, $(l)running$(), $(l)jumping$() or walking a long way $(l)in a straight line$() attracts it.$(br2)Walk like a Fremen: change direction often, take breaks, move while sneaking. A message warns you when your steps become too regular."
   },
   {
    "type": "patchouli:text",
-   "text": "Le désert bouge. Des plaques de sable étrange apparaissent autour des voyageurs.$(br2)$(l)Sable tambour$() (plus sombre, strié) : chaque pas résonne comme un tambour et Shai-Hulud accourt. Marche $(l)accroupi$() pour le traverser sans bruit, comme un Fremen."
+   "text": "The desert shifts. Patches of strange sand appear around travellers.$(br2)$(l)Drum sand$() (darker, streaked): every step booms like a drum and Shai-Hulud comes running. Walk $(l)sneaking$() to cross it silently, like a Fremen."
   },
   {
    "type": "patchouli:text",
-   "title": "Sable mou",
-   "text": "Pâle et fin, il avale les pieds : on y avance très lentement, et sans prudence on s'y épuise.$(br2)Contourne-le, ou passe accroupi pour garder tes forces. Une pelle les ramasse tous les deux."
+   "title": "Soft sand",
+   "text": "Pale and fine, it swallows your feet: you move very slowly, and without care you wear yourself out.$(br2)Go around it, or sneak across to keep your strength. A shovel picks up both."
   }
  ]
 }

@@ -1,0 +1,16 @@
+{
+ "name": "Les Fremen",
+ "icon": "dunemm:crysknife",
+ "category": "dune:coop",
+ "sortnum": 10,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Les Fremen jugent tes actes.$(br2)$(l)+1$() par Harkonnen tué, $(l)+3$() par Sardaukar, $(l)+5$() en chevauchant le ver. Tuer un Fremen : $(l)-50$().$(br2)Accroupi + clic droit avec ce guide : affiche ta réputation."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Rangs : Étranger, Ami du sietch (10), Frère d'eau (25), Fedaykin (50).$(br2)Dès 5 points, des $(l)caravanes fremen$() viennent la nuit dans le désert. Elles échangent de l'eau contre de l'épice, puis crochets, distilles et krys selon ton rang."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Bacheca del Landsraad",
+ "icon": "dunemm:spice",
+ "category": "dune:survie",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Ogni settimana il Landsraad fissa un $(l)obiettivo comune$() per tutti i giocatori: abbattere Harkonnen, respingere i Sardaukar, raccogliere sabbia di spezia o cavalcare i Creatori.$(br2)Ogni azione conta per la squadra. Quando l'obiettivo è raggiunto, ogni contributore riceve spezia (più ha aiutato, più guadagna) e reputazione."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Per vedere i progressi: $(l)furtivo + clic destro$() con questa guida, insieme alle tue reputazioni.$(br2)Un giocatore assente al raggiungimento dell'obiettivo riceve la sua parte al prossimo accesso.$(br2)L'obiettivo cambia ogni lunedì... o quasi: il Landsraad conta in settimane imperiali."
+  }
+ ]
+}

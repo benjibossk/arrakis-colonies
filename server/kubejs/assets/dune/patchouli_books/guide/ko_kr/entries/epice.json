@@ -1,0 +1,12 @@
+{
+ "name": "스파이스",
+ "icon": "minecraft:orange_dye",
+ "category": "dune:survie",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "스파이스 분출은 좌표와 함께 채팅으로 알려집니다.$(br2)서둘러 스파이스 모래를 수확하십시오. 약 1분 뒤 웜이 나타납니다."
+  }
+ ]
+}

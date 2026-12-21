@@ -1,0 +1,12 @@
+{
+ "name": "Scudo Holtzman",
+ "icon": "minecraft:shield",
+ "category": "dune:survie",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Lo scudo ferma proiettili e frecce.$(br2)Ma nel deserto il suo ronzio fa impazzire il verme: verrà a prenderti. Toglilo quando sei sulla sabbia."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Quests",
+ "icon": "ftbquests:book",
+ "category": "dune:coop",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Öffne das $(l)Questbuch$() (Rechtsklick oder die Standardtaste `).$(br2)Der Fortschritt gilt für das ganze Team: Jede abgeschlossene Quest zählt für alle."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Belohnungen holst du ab, indem du sie anklickst. Auf der Karte (Taste M) kannst du Chunks für dein Team beanspruchen und schützen."
+  }
+ ]
+}

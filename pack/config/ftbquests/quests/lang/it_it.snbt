@@ -1,0 +1,420 @@
+{
+	chapter.01B94C5E4622A332.title: "L'acqua è vita"
+	chapter.051AD8450DF572F9.title: "L'acqua è vita"
+	chapter.10A889870D00E141.title: "Fremen: la via del deserto"
+	chapter.1B01B436390A5502.title: "L'acqua è vita"
+	chapter.1B1EB14CED6A49FD.title: "Il tributo dell'Imperatore"
+	chapter.1C5BAD3F170DD163.title: "Deserto profondo"
+	chapter.1E9502C8EB7297D7.title: "Il tributo dell'Imperatore"
+	chapter.204E286BFC3B345F.title: "Il tributo dell'Imperatore"
+	chapter.20AB460CED9DB537.title: "Lo schianto"
+	chapter.2AAA17A5D31BAF5E.title: "Fremen: la via del deserto"
+	chapter.2E018DB27409472D.title: "L'acqua è vita"
+	chapter.2E923317E523E552.title: "La spezia"
+	chapter.354724E76B83927B.title: "Il Giuramento"
+	chapter.35A21CE2C4C4D7BB.title: "Lo schianto"
+	chapter.3738E7F53B8E90B3.title: "La spezia"
+	chapter.3A3528943AC46423.title: "Il Giuramento"
+	chapter.3B5DD82A1C756A44.title: "Lo schianto"
+	chapter.3F9A20B121795F53.title: "Il tributo dell'Imperatore"
+	chapter.4310E3E7A5890265.title: "Oltre Arrakis"
+	chapter.4426B4B1FF3CAE1C.title: "La spezia"
+	chapter.4528A19D6D858B0C.title: "L'acqua è vita"
+	chapter.46DEB0C5635F0C93.title: "L'acqua è vita"
+	chapter.46F6F26E123EF21C.title: "L'acqua è vita"
+	chapter.49E8F76092D28E8E.title: "Macchine di Dune"
+	chapter.4D05C899B66659FF.title: "Lo schianto"
+	chapter.50834B0D822A5620.title: "Lo schianto"
+	chapter.54B83B9C9F510958.title: "L'acqua è vita"
+	chapter.5707320771DBEEA6.title: "Il tributo dell'Imperatore"
+	chapter.5A68E85943B8DCCD.title: "La spezia"
+	chapter.60727AB373237DBF.title: "Lo schianto"
+	chapter.674E4FBBC1839779.title: "Harkonnen: il pugno del Barone"
+	chapter.675F3E24D587BD33.title: "La spezia"
+	chapter.6A3C2D121E98BBAF.title: "La spezia"
+	chapter.6AAE5B44BB1947E2.title: "Acciaio e plasteel"
+	chapter.6ADD8CC0DB0289A8.title: "Atreides: il feudo avvelenato"
+	chapter.6C269960FBEDCCB0.title: "La spezia"
+	chapter.71EB59B71CDF5D30.title: "Il tributo dell'Imperatore"
+	chapter.768EE282C00DBEA9.title: "La spezia"
+	chapter.7B47D871FB396045.title: "Lo schianto"
+	chapter.7C3A64AA5EAD2C7B.title: "Il tributo dell'Imperatore"
+	chapter.7FCCDA9D9F185AD3.title: "Lo schianto"
+	chapter.7FFDF3A2223D8096.title: "Il primo accampamento"
+	quest.005C56A9D796FE35.quest_desc: ["Su Arrakis non c'è acqua libera: bisogna raccoglierla. Procurati abbastanza acqua per restare idratato."]
+	quest.005C56A9D796FE35.title: "Rugiada e cactus"
+	quest.00FBE79AA2B45007.quest_desc: ["Il Barone Vladimir Harkonnen ha ripreso Arrakis. Fonda Carthag: ferro, ferro e ancora ferro."]
+	quest.00FBE79AA2B45007.title: "Carthag"
+	quest.01B9F9FE7723AE67.quest_desc: ["I Fremen restituiscono l'acqua dei morti alla tribù. Recupera quella delle creature del deserto."]
+	quest.01B9F9FE7723AE67.title: "Distillatore dei morti"
+	quest.024532E9FDC2ABBD.quest_desc: ["Il dottor Yueh ha disattivato gli scudi della Casa. Gli Harkonnen e dei Sardaukar sotto copertura attaccano Arrakeen. Tieni la linea."]
+	quest.024532E9FDC2ABBD.title: "Il tradimento di Yueh"
+	quest.0269CC1CF0934562.quest_desc: ["Il sole uccide. Taglia la pietra e costruisci un rifugio nella roccia: la sabbia appartiene al verme."]
+	quest.0269CC1CF0934562.title: "Al riparo dal sole"
+	quest.02DBCB2D0ECDD331.quest_desc: ["“Non devo temere. La paura uccide la mente.” Lady Jessica, Bene Gesserit, la insegna a suo figlio."]
+	quest.02DBCB2D0ECDD331.title: "La Litania contro la paura"
+	quest.0331FC71CE9973A2.quest_desc: ["Le prime macchine dell'accampamento. Dividetevi il lavoro: un minatore, un costruttore."]
+	quest.0331FC71CE9973A2.title: "Lega di andesite"
+	quest.03BBD9D5BDAB3D96.quest_desc: ["La sabbia fertile permette di coltivare lontano dalle oasi."]
+	quest.03BBD9D5BDAB3D96.title: "Fattoria nella sabbia"
+	quest.03F61E70C8B26653.quest_desc: ["Su Arrakis non c'è acqua libera: bisogna raccoglierla. Procurati abbastanza acqua per restare idratato."]
+	quest.03F61E70C8B26653.title: "Rugiada e cactus"
+	quest.04031629292ED53D.quest_desc: ["Le prime macchine dell'accampamento. Dividetevi il lavoro: un minatore, un costruttore."]
+	quest.04031629292ED53D.title: "Lega di andesite"
+	quest.04F5C5CAE47AF635.quest_desc: ["Il dottor Yueh ha disattivato gli scudi della Casa. Gli Harkonnen e dei Sardaukar sotto copertura attaccano Arrakeen. Tieni la linea."]
+	quest.04F5C5CAE47AF635.title: "Il tradimento di Yueh"
+	quest.059B736CCBBD4012.quest_desc: ["Sblocca la ruota da taglio e il cuscinetto per trivella (deployer su una trivella o su un cuscinetto meccanico)."]
+	quest.059B736CCBBD4012.title: "Schema: mietitrebbia"
+	quest.066F8D07641D1A12.quest_desc: ["Unisciti agli altri mondi dell'Imperium."]
+	quest.066F8D07641D1A12.title: "Il lungo viaggio"
+	quest.07EAAC4B0EAA17CD.quest_desc: ["La sabbia fertile permette di coltivare lontano dalle oasi."]
+	quest.07EAAC4B0EAA17CD.title: "Fattoria nella sabbia"
+	quest.08CCA9D396E67FE5.quest_desc: ["Il Maestro degli Assassini della Casa fiuta spie Harkonnen ovunque. Eliminale."]
+	quest.08CCA9D396E67FE5.title: "Thufir Hawat, Mentat"
+	quest.0AF985884E4AA6E3.quest_desc: ["Come Paul e Jessica, fuggi in ornitottero nel deserto profondo e unisciti ai Fremen."]
+	quest.0AF985884E4AA6E3.title: "Fuga nel deserto"
+	quest.0B05D1923D417993.quest_desc: ["Sblocca la ruota da taglio e il cuscinetto per trivella (deployer su una trivella o su un cuscinetto meccanico)."]
+	quest.0B05D1923D417993.title: "Schema: mietitrebbia"
+	quest.0B5E556A5D121624.quest_desc: ["Per il combattente della squadra."]
+	quest.0B5E556A5D121624.title: "Armatura di plasteel"
+	quest.0BF3EC14B0EEDE35.quest_desc: ["Costruite insieme una trappola del vento: condensa l'umidità dell'aria. È il cuore dell'accampamento della squadra."]
+	quest.0BF3EC14B0EEDE35.title: "La trappola del vento"
+	quest.0CA5B6925F85172B.quest_desc: ["La prova suprema dei Fremen: cavalcare il verme."]
+	quest.0CA5B6925F85172B.title: "Gli uncini del Creatore"
+	quest.0D52162F3E74981E.quest_desc: ["Il verme segue le vibrazioni. Un thumper lo allontana da te."]
+	quest.0D52162F3E74981E.title: "Il thumper"
+	quest.0D6B95299309870D.quest_desc: ["Sblocca l'automazione avanzata."]
+	quest.0D6B95299309870D.title: "Ottone"
+	quest.0E50CC8CEA9BF570.quest_desc: ["I Fremen restituiscono l'acqua dei morti alla tribù. Recupera quella delle creature del deserto."]
+	quest.0E50CC8CEA9BF570.title: "Distillatore dei morti"
+	quest.0FDDA57E7C2A2CF6.quest_desc: ["Una quota degna di una Grande Casa: serviranno la mietitrebbia e tutta la squadra."]
+	quest.0FDDA57E7C2A2CF6.title: "Il Grande Convoglio"
+	quest.0FDF8251DA4A7674.quest_desc: ["Il sole uccide. Taglia la pietra e costruisci un rifugio nella roccia: la sabbia appartiene al verme."]
+	quest.0FDF8251DA4A7674.title: "Al riparo dal sole"
+	quest.101F4B64E727276A.quest_desc: ["Rendimento prima di tutto: la mietitrebbia non si ferma mai, nemmeno quando arriva il verme."]
+	quest.101F4B64E727276A.title: "Le mietitrebbie del Barone"
+	quest.1231C0C63144D523.quest_desc: ["Porta l'acqua dalla trappola del vento ai campi."]
+	quest.1231C0C63144D523.title: "Pompa e cisterna"
+	quest.124266623C1F95C4.quest_desc: ["Su Arrakis non c'è acqua libera: bisogna raccoglierla. Procurati abbastanza acqua per restare idratato."]
+	quest.124266623C1F95C4.title: "Rugiada e cactus"
+	quest.1246EF336B0CDF9B.quest_desc: ["La sabbia fertile permette di coltivare lontano dalle oasi."]
+	quest.1246EF336B0CDF9B.title: "Fattoria nella sabbia"
+	quest.12BB06B69539E688.quest_desc: ["L'Acqua della Vita, veleno di spezia trasformato da una Reverenda Madre, apre la porta della prescienza. La tribù ti dona il tuo nome segreto."]
+	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
+	quest.13579F9DBF06F920.quest_desc: ["Costruite insieme una trappola del vento: condensa l'umidità dell'aria. È il cuore dell'accampamento della squadra."]
+	quest.13579F9DBF06F920.title: "La trappola del vento"
+	quest.14C41FC4FA127105.quest_desc: ["Costruite insieme una trappola del vento: condensa l'umidità dell'aria. È il cuore dell'accampamento della squadra."]
+	quest.14C41FC4FA127105.title: "La trappola del vento"
+	quest.15391D8DA154835A.quest_desc: ["La Gilda apre le sue rotte: l'esportazione intergalattica è sbloccata. Lo schema permette di costruire il motore a razzo (deployer su un telaio del motore)."]
+	quest.15391D8DA154835A.title: "Schema: licenza della Gilda"
+	quest.15A832870CFAB734.quest_desc: ["La prova suprema dei Fremen: cavalcare il verme."]
+	quest.15A832870CFAB734.title: "Gli uncini del Creatore"
+	quest.1677F71D5E17D6C1.quest_desc: ["La Gilda apre le sue rotte: l'esportazione intergalattica è sbloccata. Lo schema permette di costruire il motore a razzo (deployer su un telaio del motore)."]
+	quest.1677F71D5E17D6C1.title: "Schema: licenza della Gilda"
+	quest.18DE78698B7ED017.quest_desc: ["Il verme segue le vibrazioni. Un thumper lo allontana da te."]
+	quest.18DE78698B7ED017.title: "Il thumper"
+	quest.18FA83493558510D.quest_desc: ["Costruite insieme una trappola del vento: condensa l'umidità dell'aria. È il cuore dell'accampamento della squadra."]
+	quest.18FA83493558510D.title: "La trappola del vento"
+	quest.19D98EF1F85DFACE.quest_desc: ["Sblocca le eliche intelligenti e l'assemblatore fisico. Applica lo schema con un deployer Create su un'elica o su un meccanismo di precisione: lo schema non viene consumato."]
+	quest.19D98EF1F85DFACE.title: "Schema: ornitottero"
+	quest.1AF0534C4DDCF9E8.quest_desc: ["Affioramenti di ferro nell'arenaria profonda."]
+	quest.1AF0534C4DDCF9E8.title: "Ferro del deserto"
+	quest.1B0C035FA1E56D48.quest_desc: ["Costruite insieme una trappola del vento: condensa l'umidità dell'aria. È il cuore dell'accampamento della squadra."]
+	quest.1B0C035FA1E56D48.title: "La trappola del vento"
+	quest.1B2976F6E067A1C4.quest_desc: ["La sabbia fertile permette di coltivare lontano dalle oasi."]
+	quest.1B2976F6E067A1C4.title: "Fattoria nella sabbia"
+	quest.1B5831F074127F72.quest_desc: ["La prova che hai affrontato Shai-Hulud."]
+	quest.1B5831F074127F72.title: "Denti di verme"
+	quest.1C571F1A6C925D18.quest_desc: ["Ferma i proiettili veloci, non la lama lenta. E non accenderlo mai vicino a un laser."]
+	quest.1C571F1A6C925D18.title: "Scudo Holtzman"
+	quest.1CC93565678715DC.quest_desc: ["La Gilda apre le sue rotte: l'esportazione intergalattica è sbloccata. Lo schema permette di costruire il motore a razzo (deployer su un telaio del motore)."]
+	quest.1CC93565678715DC.title: "Schema: licenza della Gilda"
+	quest.1E35FD4D81854E0C.quest_desc: ["Il sole uccide. Taglia la pietra e costruisci un rifugio nella roccia: la sabbia appartiene al verme."]
+	quest.1E35FD4D81854E0C.title: "Al riparo dal sole"
+	quest.1E48D22C76C008EC.quest_desc: ["Unisciti agli altri mondi dell'Imperium."]
+	quest.1E48D22C76C008EC.title: "Il lungo viaggio"
+	quest.1E6E21707B191CDB.quest_desc: ["Il Maestro degli Assassini della Casa fiuta spie Harkonnen ovunque. Eliminale."]
+	quest.1E6E21707B191CDB.title: "Thufir Hawat, Mentat"
+	quest.1F6A1C24986688C2.quest_desc: ["Assembla l'ornitottero con Create Aeronautics (progetto nel libro della squadra). Un pilota, un passeggero."]
+	quest.1F6A1C24986688C2.title: "Ornitottero"
+	quest.20235FA7C52CD6C2.quest_desc: ["Le prime macchine dell'accampamento. Dividetevi il lavoro: un minatore, un costruttore."]
+	quest.20235FA7C52CD6C2.title: "Lega di andesite"
+	quest.20EDC41CD8F85DAF.quest_desc: ["Il nipote del Barone combatte nell'arena su Giedi Primo. Abbatti una bestia degna di lui."]
+	quest.20EDC41CD8F85DAF.title: "L'arena di Feyd-Rautha"
+	quest.21448B87B1150A60.quest_desc: ["L'unico legno del deserto cresce nelle conche rocciose. Ripiantalo."]
+	quest.21448B87B1150A60.title: "Il mesquite"
+	quest.22D0E7757C13A35C.quest_desc: ["Glossu Rabban strizza Arrakis per il Barone. Estorci la spezia, tutta."]
+	quest.22D0E7757C13A35C.title: "Rabban, la Bestia"
+	quest.23457BBEC6E89400.quest_desc: ["I Fremen restituiscono l'acqua dei morti alla tribù. Recupera quella delle creature del deserto."]
+	quest.23457BBEC6E89400.title: "Distillatore dei morti"
+	quest.234C6C4EC719FD8E.quest_desc: ["“La lama lenta penetra lo scudo.” Uno scudo e una spada: esercitati a colpire lentamente."]
+	quest.234C6C4EC719FD8E.title: "Le lezioni di Gurney Halleck"
+	quest.23D0C1DE685A4008.quest_desc: ["Rendimento prima di tutto: la mietitrebbia non si ferma mai, nemmeno quando arriva il verme."]
+	quest.23D0C1DE685A4008.title: "Le mietitrebbie del Barone"
+	quest.24675060C914A5FF.quest_desc: ["Glossu Rabban strizza Arrakis per il Barone. Estorci la spezia, tutta."]
+	quest.24675060C914A5FF.title: "Rabban, la Bestia"
+	quest.25380D764051B8AB.quest_desc: ["“Non un solo Fremen deve restare vivo.” Ripulisci il deserto dai suoi predoni."]
+	quest.25380D764051B8AB.title: "L'epurazione del deserto"
+	quest.25ED37DA386A1716.quest_desc: ["L'acqua dei morti diventa anelli, che i Fremen portano come ricchezza. Forgia il tuo primo anello."]
+	quest.25ED37DA386A1716.title: "Anelli d'acqua"
+	quest.2666BB2268E060A3.quest_desc: ["L'Acqua della Vita, veleno di spezia trasformato da una Reverenda Madre, apre la porta della prescienza. La tribù ti dona il tuo nome segreto."]
+	quest.2666BB2268E060A3.title: "Usul, Muad'Dib"
+	quest.26F659912D7A1040.quest_desc: ["Il libero popolo del deserto. Stilgar, naib del Sietch Tabr, custodisce il segreto dell'acqua e di Shai-Hulud. I Fremen attendono il Lisan al-Gaib, colui che cambierà Arrakis. Inizi come Amico del Sietch (+15)."]
+	quest.26F659912D7A1040.title: "Giuramento: i Fremen"
+	quest.2B1030004189B3ED.quest_desc: ["Su Arrakis non c'è acqua libera: bisogna raccoglierla. Procurati abbastanza acqua per restare idratato."]
+	quest.2B1030004189B3ED.title: "Rugiada e cactus"
+	quest.2B2D2F84336F4868.quest_desc: ["Sblocca le eliche intelligenti e l'assemblatore fisico. Applica lo schema con un deployer Create su un'elica o su un meccanismo di precisione: lo schema non viene consumato."]
+	quest.2B2D2F84336F4868.title: "Schema: ornitottero"
+	quest.2CF32AD678E85758.quest_desc: ["La mietitrebbia raccoglie sabbia di spezia sui suoi cingoli. Un grande progetto di squadra."]
+	quest.2CF32AD678E85758.title: "Mietitrebbia"
+	quest.2D307E9CCA6AD528.quest_desc: ["La prova che hai affrontato Shai-Hulud."]
+	quest.2D307E9CCA6AD528.title: "Denti di verme"
+	quest.2D7764EE2FA9ED85.quest_desc: ["L'Imperatore esige la spezia di Arrakis. Ogni consegna del tributo azzera la tassa imperiale: tre giorni senza tributo e i Sardaukar sbarcano. Consegnala alla Gilda Spaziale: in cambio, ti vende i suoi schemi. Senza schema, niente tecnologia avanzata. La spezia consegnata viene consumata."]
+	quest.2D7764EE2FA9ED85.title: "Il decreto imperiale"
+	quest.2E0EE629F934FF61.quest_desc: ["Il sole uccide. Taglia la pietra e costruisci un rifugio nella roccia: la sabbia appartiene al verme."]
+	quest.2E0EE629F934FF61.title: "Al riparo dal sole"
+	quest.2F1B68E2703BA843.quest_desc: ["Il verme segue le vibrazioni. Un thumper lo allontana da te."]
+	quest.2F1B68E2703BA843.title: "Il thumper"
+	quest.2FD9B57FAFEC16FB.quest_desc: ["L'Imperatore esige la spezia di Arrakis. Ogni consegna del tributo azzera la tassa imperiale: tre giorni senza tributo e i Sardaukar sbarcano. Consegnala alla Gilda Spaziale: in cambio, ti vende i suoi schemi. Senza schema, niente tecnologia avanzata. La spezia consegnata viene consumata."]
+	quest.2FD9B57FAFEC16FB.title: "Il decreto imperiale"
+	quest.313B5034F4F8E14E.quest_desc: ["Sblocca le eliche intelligenti e l'assemblatore fisico. Applica lo schema con un deployer Create su un'elica o su un meccanismo di precisione: lo schema non viene consumato."]
+	quest.313B5034F4F8E14E.title: "Schema: ornitottero"
+	quest.314AB4A5EADC466D.quest_desc: ["Il verme segue le vibrazioni. Un thumper lo allontana da te."]
+	quest.314AB4A5EADC466D.title: "Il thumper"
+	quest.31D8F4ED2DC1FAFE.quest_desc: ["L'Antico Resto si risveglia in una tempesta di sabbia. Carica, calpesta ed evoca monoliti: restate mobili, colpite insieme."]
+	quest.31D8F4ED2DC1FAFE.title: "Il Guardiano della Sabbia"
+	quest.32304257B6A3441B.quest_desc: ["L'Imperatore esige la spezia di Arrakis. Ogni consegna del tributo azzera la tassa imperiale: tre giorni senza tributo e i Sardaukar sbarcano. Consegnala alla Gilda Spaziale: in cambio, ti vende i suoi schemi. Senza schema, niente tecnologia avanzata. La spezia consegnata viene consumata."]
+	quest.32304257B6A3441B.title: "Il decreto imperiale"
+	quest.32F371D615B07934.quest_desc: ["Su Arrakis non c'è acqua libera: bisogna raccoglierla. Procurati abbastanza acqua per restare idratato."]
+	quest.32F371D615B07934.title: "Rugiada e cactus"
+	quest.339F6443DDCEE6BE.quest_desc: ["Il verme segue le vibrazioni. Un thumper lo allontana da te."]
+	quest.339F6443DDCEE6BE.title: "Il thumper"
+	quest.34285A72759DC3FC.quest_desc: ["La sabbia fertile permette di coltivare lontano dalle oasi."]
+	quest.34285A72759DC3FC.title: "Fattoria nella sabbia"
+	quest.352F177D20CD5E91.quest_desc: ["Le prime macchine dell'accampamento. Dividetevi il lavoro: un minatore, un costruttore."]
+	quest.352F177D20CD5E91.title: "Lega di andesite"
+	quest.35335908BEAF13D9.quest_desc: ["Il Duca Leto ha ricevuto Arrakis dall'Imperatore: un dono avvelenato. Con Thufir Hawat, Gurney Halleck e Duncan Idaho, difendi Arrakeen e conquista la fiducia dei Fremen."]
+	quest.35335908BEAF13D9.title: "Giuramento: Casa Atreides"
+	quest.3777A45EDA08D365.quest_desc: ["Il Duca vuole un'alleanza con la “potenza del deserto”. Duncan va a vivere al sietch: offri acqua ai Fremen."]
+	quest.3777A45EDA08D365.title: "Duncan Idaho tra i Fremen"
+	quest.39C1A05680CFDFB3.quest_desc: ["Costruite insieme una trappola del vento: condensa l'umidità dell'aria. È il cuore dell'accampamento della squadra."]
+	quest.39C1A05680CFDFB3.title: "La trappola del vento"
+	quest.39DD85FE07065CAF.quest_desc: ["Unisciti agli altri mondi dell'Imperium."]
+	quest.39DD85FE07065CAF.title: "Il lungo viaggio"
+	quest.3A25AD7691D8E632.quest_desc: ["Liet-Kynes, il planetologo, sognava un Arrakis verde: trappole del vento, dune piantumate, acqua nascosta nei bacini dei sietch."]
+	quest.3A25AD7691D8E632.title: "Il sogno di Kynes"
+	quest.3AA87D0305F791A8.quest_desc: ["La prova suprema dei Fremen: cavalcare il verme."]
+	quest.3AA87D0305F791A8.title: "Gli uncini del Creatore"
+	quest.3BB4D071555FE406.quest_desc: ["Il sole uccide. Taglia la pietra e costruisci un rifugio nella roccia: la sabbia appartiene al verme."]
+	quest.3BB4D071555FE406.title: "Al riparo dal sole"
+	quest.3BBD95FC0BFB377F.quest_desc: ["Il nipote del Barone combatte nell'arena su Giedi Primo. Abbatti una bestia degna di lui."]
+	quest.3BBD95FC0BFB377F.title: "L'arena di Feyd-Rautha"
+	quest.3C07A87C090885C8.quest_desc: ["“Non devo temere. La paura uccide la mente.” Lady Jessica, Bene Gesserit, la insegna a suo figlio."]
+	quest.3C07A87C090885C8.title: "La Litania contro la paura"
+	quest.3C16BA786A2E6E41.quest_desc: ["Il Duca Leto prende possesso della Residenza ad Arrakeen. Tutti sanno che è una trappola: alza comunque le mura."]
+	quest.3C16BA786A2E6E41.title: "Arrakeen"
+	quest.3C6780F40F77C32B.quest_desc: ["Sblocca le eliche intelligenti e l'assemblatore fisico. Applica lo schema con un deployer Create su un'elica o su un meccanismo di precisione: lo schema non viene consumato."]
+	quest.3C6780F40F77C32B.title: "Schema: ornitottero"
+	quest.3CA7CD5CFFAF84DB.quest_desc: ["Il Barone Vladimir Harkonnen ha ripreso Arrakis. Fonda Carthag: ferro, ferro e ancora ferro."]
+	quest.3CA7CD5CFFAF84DB.title: "Carthag"
+	quest.3DD8777DE1F52FCE.quest_desc: ["Sblocca la ruota da taglio e il cuscinetto per trivella (deployer su una trivella o su un cuscinetto meccanico)."]
+	quest.3DD8777DE1F52FCE.title: "Schema: mietitrebbia"
+	quest.3ED5CC27BD2F2A20.quest_desc: ["Sblocca le eliche intelligenti e l'assemblatore fisico. Applica lo schema con un deployer Create su un'elica o su un meccanismo di precisione: lo schema non viene consumato."]
+	quest.3ED5CC27BD2F2A20.title: "Schema: ornitottero"
+	quest.3EE530727111B270.quest_desc: ["Il verme segue le vibrazioni. Un thumper lo allontana da te."]
+	quest.3EE530727111B270.title: "Il thumper"
+	quest.3F141E4CEC489F6E.quest_desc: ["Unisciti agli altri mondi dell'Imperium."]
+	quest.3F141E4CEC489F6E.title: "Il lungo viaggio"
+	quest.3F4A519F0F039733.quest_desc: ["La prova che hai affrontato Shai-Hulud."]
+	quest.3F4A519F0F039733.title: "Denti di verme"
+	quest.3F7644FB24B56E86.quest_desc: ["Gli schemi sono acquistati: la Gilda si fida di te. Ora ti servirà la mietitrebbia per tenere il passo con le quote."]
+	quest.3F7644FB24B56E86.title: "Il favore dell'Imperatore"
+	quest.4043FFA70DD8D043.quest_desc: ["Le prime macchine dell'accampamento. Dividetevi il lavoro: un minatore, un costruttore."]
+	quest.4043FFA70DD8D043.title: "Lega di andesite"
+	quest.406DDD61C41BDD02.quest_desc: ["La prova che fa di un ragazzo un uomo: pianta un thumper, attendi il Creatore, aggancia gli uncini e cavalca. Spunta quando tutta la squadra ha cavalcato."]
+	quest.406DDD61C41BDD02.title: "Cavalca Shai-Hulud"
+	quest.4090B42DAB67E5A2.quest_desc: ["Contratto ripetibile: ogni carico di spezia spedito fuori mondo ti frutta materiali dall'Imperium."]
+	quest.4090B42DAB67E5A2.title: "Esportazione intergalattica"
+	quest.40CE22BF612F9450.quest_desc: ["Il sole uccide. Taglia la pietra e costruisci un rifugio nella roccia: la sabbia appartiene al verme."]
+	quest.40CE22BF612F9450.title: "Al riparo dal sole"
+	quest.4106348254AC6E83.quest_desc: ["La tuta ricicla l'acqua del corpo. Equipaggia tutta la squadra."]
+	quest.4106348254AC6E83.title: "Tuta distillante"
+	quest.4176DDC33AB02C17.quest_desc: ["La Gilda esige una nave degna di questo nome."]
+	quest.4176DDC33AB02C17.title: "Acciaio della Gilda"
+	quest.41EB244419316E85.quest_desc: ["I Fremen restituiscono l'acqua dei morti alla tribù. Recupera quella delle creature del deserto."]
+	quest.41EB244419316E85.title: "Distillatore dei morti"
+	quest.42A7888FD7787B0A.quest_desc: ["La sabbia fertile permette di coltivare lontano dalle oasi."]
+	quest.42A7888FD7787B0A.title: "Fattoria nella sabbia"
+	quest.4328F9310D3682A8.quest_desc: ["I Fremen restituiscono l'acqua dei morti alla tribù. Recupera quella delle creature del deserto."]
+	quest.4328F9310D3682A8.title: "Distillatore dei morti"
+	quest.4555EA74AAA056FB.quest_desc: ["Il sole uccide. Taglia la pietra e costruisci un rifugio nella roccia: la sabbia appartiene al verme."]
+	quest.4555EA74AAA056FB.title: "Al riparo dal sole"
+	quest.4577F754A0458622.quest_desc: ["La sabbia fertile permette di coltivare lontano dalle oasi."]
+	quest.4577F754A0458622.title: "Fattoria nella sabbia"
+	quest.46A2113649BA3F89.quest_desc: ["Costruite insieme una trappola del vento: condensa l'umidità dell'aria. È il cuore dell'accampamento della squadra."]
+	quest.46A2113649BA3F89.title: "La trappola del vento"
+	quest.46E6DEFC969FCF54.quest_desc: ["La sabbia fertile permette di coltivare lontano dalle oasi."]
+	quest.46E6DEFC969FCF54.title: "Fattoria nella sabbia"
+	quest.4815EEBB18922B9D.quest_desc: ["L'unico legno del deserto cresce nelle conche rocciose. Ripiantalo."]
+	quest.4815EEBB18922B9D.title: "Il mesquite"
+	quest.4A9277113880754A.quest_desc: ["L'unico legno del deserto cresce nelle conche rocciose. Ripiantalo."]
+	quest.4A9277113880754A.title: "Il mesquite"
+	quest.4A9C7ABC1A8FB073.quest_desc: ["L'unico legno del deserto cresce nelle conche rocciose. Ripiantalo."]
+	quest.4A9C7ABC1A8FB073.title: "Il mesquite"
+	quest.4AC323B3E5D0FC8C.quest_desc: ["La prova che hai affrontato Shai-Hulud."]
+	quest.4AC323B3E5D0FC8C.title: "Denti di verme"
+	quest.4B8EF0112C3DD680.quest_desc: ["Su Arrakis non c'è acqua libera: bisogna raccoglierla. Procurati abbastanza acqua per restare idratato."]
+	quest.4B8EF0112C3DD680.title: "Rugiada e cactus"
+	quest.4BA1C86E8D1278FA.quest_desc: ["Il verme segue le vibrazioni. Un thumper lo allontana da te."]
+	quest.4BA1C86E8D1278FA.title: "Il thumper"
+	quest.4BBD73448D51A9DC.quest_desc: ["Il Duca Leto prende possesso della Residenza ad Arrakeen. Tutti sanno che è una trappola: alza comunque le mura."]
+	quest.4BBD73448D51A9DC.title: "Arrakeen"
+	quest.4BBDF8B95D80CDBA.quest_desc: ["La tua fregata si è schiantata su Arrakis. Restate uniti: su Dune si sopravvive in gruppo. Raccogli un po' di sabbia per orientarti."]
+	quest.4BBDF8B95D80CDBA.title: "Sopravvissuti"
+	quest.4BEA34C5B4157D43.quest_desc: ["L'Imperatore esige la spezia di Arrakis. Ogni consegna del tributo azzera la tassa imperiale: tre giorni senza tributo e i Sardaukar sbarcano. Consegnala alla Gilda Spaziale: in cambio, ti vende i suoi schemi. Senza schema, niente tecnologia avanzata. La spezia consegnata viene consumata."]
+	quest.4BEA34C5B4157D43.title: "Il decreto imperiale"
+	quest.4C0B0D9C67D8E9F0.quest_desc: ["Quando arriva il verme, il carryall solleva la mietitrebbia. Servono due giocatori: uno raccoglie, uno nel cielo."]
+	quest.4C0B0D9C67D8E9F0.title: "Il carryall"
+	quest.5126498E34CAE2F0.quest_desc: ["La prova suprema dei Fremen: cavalcare il verme."]
+	quest.5126498E34CAE2F0.title: "Gli uncini del Creatore"
+	quest.519063571587273D.quest_desc: ["L'unico legno del deserto cresce nelle conche rocciose. Ripiantalo."]
+	quest.519063571587273D.title: "Il mesquite"
+	quest.520CD60DC2281834.quest_desc: ["La Gilda apre le sue rotte: l'esportazione intergalattica è sbloccata. Lo schema permette di costruire il motore a razzo (deployer su un telaio del motore)."]
+	quest.520CD60DC2281834.title: "Schema: licenza della Gilda"
+	quest.5221E0609FC927F2.quest_desc: ["Sblocca le eliche intelligenti e l'assemblatore fisico. Applica lo schema con un deployer Create su un'elica o su un meccanismo di precisione: lo schema non viene consumato."]
+	quest.5221E0609FC927F2.title: "Schema: ornitottero"
+	quest.524461CDE1B45518.quest_desc: ["“La lama lenta penetra lo scudo.” Uno scudo e una spada: esercitati a colpire lentamente."]
+	quest.524461CDE1B45518.title: "Le lezioni di Gurney Halleck"
+	quest.52EC49A887FDB1B3.quest_desc: ["Arrakis appartiene a chi controlla la spezia. Tre potenze se la contendono. Scegline UNA: il tuo giuramento apre la sua storia, le altre restano chiuse. Accordatevi come squadra... o no."]
+	quest.52EC49A887FDB1B3.title: "Tre vie"
+	quest.536456760D913428.quest_desc: ["I Fremen restituiscono l'acqua dei morti alla tribù. Recupera quella delle creature del deserto."]
+	quest.536456760D913428.title: "Distillatore dei morti"
+	quest.551480956109B486.quest_desc: ["Unisciti agli altri mondi dell'Imperium."]
+	quest.551480956109B486.title: "Il lungo viaggio"
+	quest.55DC925147BE351F.quest_desc: ["Su Arrakis non c'è acqua libera: bisogna raccoglierla. Procurati abbastanza acqua per restare idratato."]
+	quest.55DC925147BE351F.title: "Rugiada e cactus"
+	quest.56770E816EBBDF82.quest_desc: ["La prova suprema dei Fremen: cavalcare il verme."]
+	quest.56770E816EBBDF82.title: "Gli uncini del Creatore"
+	quest.57858B6E5CD51AB5.quest_desc: ["La Gilda apre le sue rotte: l'esportazione intergalattica è sbloccata. Lo schema permette di costruire il motore a razzo (deployer su un telaio del motore)."]
+	quest.57858B6E5CD51AB5.title: "Schema: licenza della Gilda"
+	quest.5826790906A50705.quest_desc: ["Liet-Kynes, il planetologo, sognava un Arrakis verde: trappole del vento, dune piantumate, acqua nascosta nei bacini dei sietch."]
+	quest.5826790906A50705.title: "Il sogno di Kynes"
+	quest.5A4591F8A987D04A.quest_desc: ["Gli Harkonnen danno la caccia ai Fremen come a selvaggina. Ricambia il favore: i Fedaykin colpiscono di notte."]
+	quest.5A4591F8A987D04A.title: "Incursione contro gli Harkonnen"
+	quest.5A6784D946DCEEBC.quest_desc: ["Invia il tributo al mondo nero degli Harkonnen. Il Barone ricompensa chi consegna."]
+	quest.5A6784D946DCEEBC.title: "Giedi Primo"
+	quest.5B4FF523E460A015.quest_desc: ["Il libero popolo del deserto. Stilgar, naib del Sietch Tabr, custodisce il segreto dell'acqua e di Shai-Hulud. I Fremen attendono il Lisan al-Gaib, colui che cambierà Arrakis. Inizi come Amico del Sietch (+15)."]
+	quest.5B4FF523E460A015.title: "Giuramento: i Fremen"
+	quest.5B7C8C8AAA91B332.quest_desc: ["Le prime macchine dell'accampamento. Dividetevi il lavoro: un minatore, un costruttore."]
+	quest.5B7C8C8AAA91B332.title: "Lega di andesite"
+	quest.5BB1CE67E6683B7B.quest_desc: ["La prova suprema dei Fremen: cavalcare il verme."]
+	quest.5BB1CE67E6683B7B.title: "Gli uncini del Creatore"
+	quest.5E0F8374919E65A6.quest_desc: ["Su Arrakis non c'è acqua libera: bisogna raccoglierla. Procurati abbastanza acqua per restare idratato."]
+	quest.5E0F8374919E65A6.title: "Rugiada e cactus"
+	quest.5E39D0DAC04D90AF.quest_desc: ["Unisciti agli altri mondi dell'Imperium."]
+	quest.5E39D0DAC04D90AF.title: "Il lungo viaggio"
+	quest.5F3AB40CE313C296.quest_desc: ["La prova che hai affrontato Shai-Hulud."]
+	quest.5F3AB40CE313C296.title: "Denti di verme"
+	quest.5FC9E73FBB942B0A.quest_desc: ["Le prime macchine dell'accampamento. Dividetevi il lavoro: un minatore, un costruttore."]
+	quest.5FC9E73FBB942B0A.title: "Lega di andesite"
+	quest.602E083BF31E7A25.quest_desc: ["La spezia alimenta l'intero Imperium."]
+	quest.602E083BF31E7A25.title: "Carburante di spezia"
+	quest.61923CE29F455CF7.quest_desc: ["La prova che fa di un ragazzo un uomo: pianta un thumper, attendi il Creatore, aggancia gli uncini e cavalca. Spunta quando tutta la squadra ha cavalcato."]
+	quest.61923CE29F455CF7.title: "Cavalca Shai-Hulud"
+	quest.61D8CE4DD3CF0564.quest_desc: ["L'unico legno del deserto cresce nelle conche rocciose. Ripiantalo."]
+	quest.61D8CE4DD3CF0564.title: "Il mesquite"
+	quest.623632696D95576A.quest_desc: ["Il Mentat contorto del Barone vuole eliminare i contrabbandieri che vendono ai Fremen."]
+	quest.623632696D95576A.title: "Piter de Vries"
+	quest.628A301BE06F2C59.quest_desc: ["Il Barone Vladimir Harkonnen vuole riprendere Arrakis e la sua spezia a qualsiasi costo. I Fremen ti odieranno (-50): le loro carovane non verranno più."]
+	quest.628A301BE06F2C59.title: "Giuramento: Casa Harkonnen"
+	quest.62BC6806E8C29DDD.quest_desc: ["Unisciti agli altri mondi dell'Imperium."]
+	quest.62BC6806E8C29DDD.title: "Il lungo viaggio"
+	quest.63857FF6B1E52720.quest_desc: ["Il Barone Vladimir Harkonnen vuole riprendere Arrakis e la sua spezia a qualsiasi costo. I Fremen ti odieranno (-50): le loro carovane non verranno più."]
+	quest.63857FF6B1E52720.title: "Giuramento: Casa Harkonnen"
+	quest.63D3AB3F58728A63.quest_desc: ["Gli Harkonnen danno la caccia ai Fremen come a selvaggina. Ricambia il favore: i Fedaykin colpiscono di notte."]
+	quest.63D3AB3F58728A63.title: "Incursione contro gli Harkonnen"
+	quest.659588CA4F030D99.quest_desc: ["Le prime macchine dell'accampamento. Dividetevi il lavoro: un minatore, un costruttore."]
+	quest.659588CA4F030D99.title: "Lega di andesite"
+	quest.670903D5750F632A.quest_desc: ["I Fremen restituiscono l'acqua dei morti alla tribù. Recupera quella delle creature del deserto."]
+	quest.670903D5750F632A.title: "Distillatore dei morti"
+	quest.68C8825E0DA41840.quest_desc: ["Il Mentat contorto del Barone vuole eliminare i contrabbandieri che vendono ai Fremen."]
+	quest.68C8825E0DA41840.title: "Piter de Vries"
+	quest.6968BE64830C5B6D.quest_desc: ["I Fremen parlano di una piramide maledetta sepolta sotto le dune, dove dorme un guardiano più antico dell'Imperium. Costruisci un Occhio del Deserto e lancialo: ti guiderà alla piramide."]
+	quest.6968BE64830C5B6D.title: "L'Occhio del Deserto"
+	quest.6B54F8183AA8A2CA.quest_desc: ["Sblocca la ruota da taglio e il cuscinetto per trivella (deployer su una trivella o su un cuscinetto meccanico)."]
+	quest.6B54F8183AA8A2CA.title: "Schema: mietitrebbia"
+	quest.6BA6F925F3DA7668.quest_desc: ["L'unico legno del deserto cresce nelle conche rocciose. Ripiantalo."]
+	quest.6BA6F925F3DA7668.title: "Il mesquite"
+	quest.6BFE56101CF141DF.quest_desc: ["L'Imperatore esige la spezia di Arrakis. Consegnala alla Gilda Spaziale: in cambio, ti vende i suoi schemi. Senza schema, niente tecnologia avanzata. La spezia consegnata viene consumata."]
+	quest.6BFE56101CF141DF.title: "Il decreto imperiale"
+	quest.6CDE29D3B9723201.quest_desc: ["Dentro la piramide, sabbia sospetta nasconde reliquie. Un pennello, pazienza e qualcuno che sorvegli le trappole mentre gli altri scavano."]
+	quest.6CDE29D3B9723201.title: "Cerca nelle sabbie"
+	quest.6D23015E16AA8684.quest_desc: ["Il sole uccide. Taglia la pietra e costruisci un rifugio nella roccia: la sabbia appartiene al verme."]
+	quest.6D23015E16AA8684.title: "Al riparo dal sole"
+	quest.6E8504AC70A880C7.quest_desc: ["La lama sacra, ricavata da un dente di Shai-Hulud. Un kris sguainato non rientra nel fodero senza aver assaggiato il sangue."]
+	quest.6E8504AC70A880C7.title: "Il kris"
+	quest.6EE09E697FF12AB2.quest_desc: ["Contratto ripetibile: ogni carico di spezia spedito fuori mondo ti frutta materiali dall'Imperium."]
+	quest.6EE09E697FF12AB2.title: "Esportazione intergalattica"
+	quest.6FD050087327BEE9.quest_desc: ["Costruisci attrezzi con l'arenaria di Arrakis."]
+	quest.6FD050087327BEE9.title: "Attrezzi di fortuna"
+	quest.700B4778008F7649.quest_desc: ["Ogni goccia conta. Riempi il tuo primo literjon."]
+	quest.700B4778008F7649.title: "Il literjon"
+	quest.709DB3EC9531103A.quest_desc: ["Sblocca la ruota da taglio e il cuscinetto per trivella (deployer su una trivella o su un cuscinetto meccanico)."]
+	quest.709DB3EC9531103A.title: "Schema: mietitrebbia"
+	quest.70ED88E1F2B975FF.quest_desc: ["Stilgar ti osserva. Tra i Fremen, l'acqua di un uomo appartiene alla tribù. Porta acqua al sietch."]
+	quest.70ED88E1F2B975FF.title: "Sietch Tabr"
+	quest.724023FAEE9082D7.quest_desc: ["L'unico legno del deserto cresce nelle conche rocciose. Ripiantalo."]
+	quest.724023FAEE9082D7.title: "Il mesquite"
+	quest.724A9143F35043D3.quest_desc: ["Il verme segue le vibrazioni. Un thumper lo allontana da te."]
+	quest.724A9143F35043D3.title: "Il thumper"
+	quest.7251904DABC063A1.quest_desc: ["La Gilda Spaziale apre le sue rotte: l'esportazione intergalattica è sbloccata. Niente più lunghi viaggi senza spezia."]
+	quest.7251904DABC063A1.title: "Licenza di esportazione della Gilda"
+	quest.7430BDEA390E016B.quest_desc: ["Il metallo dell'Imperium. Raffinate il minerale in gruppo, ci vuole del tempo."]
+	quest.7430BDEA390E016B.title: "Plasteel"
+	quest.744BD355C84F3DB2.quest_desc: ["La collana che risveglia il Guardiano della Sabbia. Usala solo quando tutta la squadra è armata e riunita: clic destro sul colosso addormentato."]
+	quest.744BD355C84F3DB2.title: "La collana del deserto"
+	quest.752100E0E2CF1AE7.quest_desc: ["L'Imperatore esige la spezia di Arrakis. Chi consegna la sua quota si guadagna il favore del Trono d'Oro; chi fallisce vede arrivare i Sardaukar."]
+	quest.752100E0E2CF1AE7.title: "Il decreto imperiale"
+	quest.75AF733DB0BF797D.quest_desc: ["La prova che hai affrontato Shai-Hulud."]
+	quest.75AF733DB0BF797D.title: "Denti di verme"
+	quest.766F9F22BD96E01E.quest_desc: ["Unisciti agli altri mondi dell'Imperium."]
+	quest.766F9F22BD96E01E.title: "Il lungo viaggio"
+	quest.773ED1FE7CFDD4F4.quest_desc: ["La prova suprema dei Fremen: cavalcare il verme."]
+	quest.773ED1FE7CFDD4F4.title: "Gli uncini del Creatore"
+	quest.7797C6A7EF09050C.quest_desc: ["Una quota degna di una Grande Casa: mietitrebbia, carryall e tutta la squadra nella sabbia."]
+	quest.7797C6A7EF09050C.title: "Il Grande Convoglio"
+	quest.77FBC97C0C879CB8.quest_desc: ["Costruite insieme una trappola del vento: condensa l'umidità dell'aria. È il cuore dell'accampamento della squadra."]
+	quest.77FBC97C0C879CB8.title: "La trappola del vento"
+	quest.783D684761EC5511.quest_desc: ["La prova che hai affrontato Shai-Hulud."]
+	quest.783D684761EC5511.title: "Denti di verme"
+	quest.794853A4E5854B35.quest_desc: ["Un'eruzione di spezia attira sempre il verme. Una vedetta, qualche raccoglitore, e andate via prima che arrivi."]
+	quest.794853A4E5854B35.title: "Primo raccolto"
+	quest.796F2F3377672667.quest_desc: ["Come Paul e Jessica, fuggi in ornitottero nel deserto profondo e unisciti ai Fremen."]
+	quest.796F2F3377672667.title: "Fuga nel deserto"
+	quest.7A9E5264B3593AC9.quest_desc: ["La lama sacra, ricavata da un dente di Shai-Hulud. Un kris sguainato non rientra nel fodero senza aver assaggiato il sangue."]
+	quest.7A9E5264B3593AC9.title: "Il kris"
+	quest.7AEEED8C1C884531.quest_desc: ["L'Imperatore esige la spezia di Arrakis. Ogni consegna del tributo azzera la tassa imperiale: tre giorni senza tributo e i Sardaukar sbarcano. Consegnala alla Gilda Spaziale: in cambio, ti vende i suoi schemi. Senza schema, niente tecnologia avanzata. La spezia consegnata viene consumata."]
+	quest.7AEEED8C1C884531.title: "Il decreto imperiale"
+	quest.7B979F6068F4E3C1.quest_desc: ["La prova che hai affrontato Shai-Hulud."]
+	quest.7B979F6068F4E3C1.title: "Denti di verme"
+	quest.7BBF9EDD63F363A9.quest_desc: ["La Gilda apre le sue rotte: l'esportazione intergalattica è sbloccata. Lo schema permette di costruire il motore a razzo (deployer su un telaio del motore)."]
+	quest.7BBF9EDD63F363A9.title: "Schema: licenza della Gilda"
+	quest.7D0C3D68870EEF18.quest_desc: ["Arrakis appartiene a chi controlla la spezia. Tre potenze se la contendono. Scegline UNA: il tuo giuramento apre la sua storia, le altre restano chiuse. Accordatevi come squadra... o no."]
+	quest.7D0C3D68870EEF18.title: "Tre vie"
+	quest.7D0C8107E1E85139.quest_desc: ["I Fremen restituiscono l'acqua dei morti alla tribù. Recupera quella delle creature del deserto."]
+	quest.7D0C8107E1E85139.title: "Distillatore dei morti"
+	quest.7D1570970CDE3302.quest_desc: ["La prova suprema dei Fremen: cavalcare il verme."]
+	quest.7D1570970CDE3302.title: "Gli uncini del Creatore"
+	quest.7D8DC557A60D86B4.quest_desc: ["Sblocca la ruota da taglio e il cuscinetto per trivella (deployer su una trivella o su un cuscinetto meccanico)."]
+	quest.7D8DC557A60D86B4.title: "Schema: mietitrebbia"
+	quest.7ECC0A40F196DB86.quest_desc: ["Stilgar ti osserva. Tra i Fremen, l'acqua di un uomo appartiene alla tribù. Porta acqua al sietch."]
+	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
+	quest.7ECFCB3501A1D549.quest_desc: ["L'acqua dei morti diventa anelli, che i Fremen portano come ricchezza. Forgia il tuo primo anello."]
+	quest.7ECFCB3501A1D549.title: "Anelli d'acqua"
+	quest.7EEEF101901E719A.quest_desc: ["Sblocca il bruciatore regolabile e il verricello (deployer su un bruciatore di blaze o su una puleggia a corda)."]
+	quest.7EEEF101901E719A.title: "Schema: carryall"
+	quest.7F8E70B9B8C389CE.quest_desc: ["Spartite il bottino del colosso: la tempesta di sabbia in bottiglia e il teschio del Resto."]
+	quest.7F8E70B9B8C389CE.title: "Reliquie del Guardiano"
+	quest.7FD12B09A3C27A69.quest_desc: ["Il fondamento di tutta l'industria Create."]
+	quest.7FD12B09A3C27A69.title: "Pressa meccanica"
+}

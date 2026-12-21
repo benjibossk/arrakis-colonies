@@ -40,7 +40,7 @@ BlockEvents.rightClicked('dune:windtrap', e => {
   if (e.hand != 'MAIN_HAND') return
   const now = p.level.time
   const last = p.persistentData.getLong('dune_windtrap') || 0
-  if (now - last < 600) { p.setStatusMessage(Text.gold('Le piège à vent condense encore…')); return }
+  if (now - last < 600) { p.setStatusMessage(TR('surv.windtrap_busy').color('gold')); return }
   const night = !p.level.isDay()
   if (e.item.id == 'minecraft:glass_bottle') {
     e.item.count--
@@ -50,7 +50,7 @@ BlockEvents.rightClicked('dune:windtrap', e => {
   } else return
   p.persistentData.putLong('dune_windtrap', now)
   p.level.playSound(null, e.block.pos, 'minecraft:item.bottle.fill', 'blocks', 1, 1)
-  p.setStatusMessage(Text.aqua(night ? 'La rosée de la nuit remplit le piège.' : "Un filet d'eau condensée."))
+  p.setStatusMessage(TR(night ? 'surv.windtrap_night' : 'surv.windtrap_day').color('aqua'))
   e.cancel()
 })
 
@@ -68,7 +68,7 @@ EntityEvents.death(e => {
   if (!HUMANOIDS.includes(String(e.entity.type))) return
   if (Math.random() < 0.35) {
     e.entity.block.popItem(Item.of('dune:literjon'))
-    killer.setStatusMessage(Text.aqua("Vous rendez l'eau du mort à la tribu."))
+    killer.setStatusMessage(TR('surv.water_return').color('aqua'))
   }
 })
 
@@ -108,10 +108,10 @@ function sandRhythm(p, t) {
     if (!p.onGround()) n += 2
   }
   st.noise = Math.max(0, st.noise + n)
-  if (st.noise >= 12 && !st.warned) { st.warned = true; p.tell(Text.yellow('Tes pas sont trop réguliers… marche sans rythme, accroupi ou en zigzag.')) }
+  if (st.noise >= 12 && !st.warned) { st.warned = true; p.tell(TR('surv.steps_regular').color('yellow')) }
   if (st.noise >= 20) {
     st.noise = 6; st.warned = false
-    p.tell(Text.red('Le sable tremble sous tes pas : Shai-Hulud a entendu ton rythme !'))
+    p.tell(TR('surv.steps_heard').color('red'))
     callWorm(p, 30)
   }
   if (st.noise < 6) st.warned = false
@@ -133,7 +133,7 @@ ServerEvents.tick(e => {
       const k = String(p.uuid)
       if (!drumCd[k] || t - drumCd[k] > 1200) {
         drumCd[k] = t
-        p.tell(Text.red('BOUM… BOUM… Le sable tambour résonne ! Accroupissez-vous pour le traverser sans bruit.'))
+        p.tell(TR('surv.drum').color('red'))
         callWorm(p, 30)
       }
     }
@@ -148,7 +148,7 @@ ServerEvents.tick(e => {
 
     // Shield on sand: the worm goes mad (about a 1 in 5 chance every 20 s)
     if (hasItem(p, 'dune:holtzman_shield') && onSand(p) && Math.random() < 0.2) {
-      p.tell(Text.red('Le sable vibre… le bouclier attire Shai-Hulud !'))
+      p.tell(TR('surv.shield_vibrates').color('red'))
       callWorm(p, 35)
     }
 
@@ -171,11 +171,11 @@ ServerEvents.tick(e => {
       const suit = String(p.getItemBySlot('head').id).startsWith('dunemm:stillsuit_')
       if (!suit) p.attack(2)
     })
-    if (duneStorm <= 0) { e.server.runCommandSilent('weather clear'); e.server.tell(Text.yellow('La tempête de Coriolis se calme.')) }
+    if (duneStorm <= 0) { e.server.runCommandSilent('weather clear'); e.server.tell(TR('surv.storm_end').color('yellow')) }
   } else if (Math.random() < 1 / 90) {
     duneStorm = 3600
     e.server.runCommandSilent('weather thunder 3600')
-    e.server.tell(Text.red('Tempête de Coriolis ! Abritez-vous ou portez un masque de distille.'))
+    e.server.tell(TR('surv.storm_start').color('red'))
   }
 
   // Spice eruption: every 5 min, near a random player on sand
@@ -190,7 +190,7 @@ ServerEvents.tick(e => {
     cmd('fill ~-2 ~-3 ~-2 ~2 ~ ~2 dunemm:spice_sand replace #minecraft:sand')
     cmd('particle minecraft:campfire_cosy_smoke ~ ~1 ~ 1.5 3 1.5 0.02 120 force')
     cmd('playsound minecraft:entity.generic.explode block @a[distance=..80] ~ ~ ~ 2 0.6')
-    e.server.tell(Text.gold(`Éruption d'épice près de ${p.username} (${x}, ${z}) ! Récoltez vite : le ver arrive.`))
+    e.server.tell(TR('surv.eruption', p.username, x, z).color('gold'))
     e.server.scheduleInTicks(1200, () => callWorm(p, 30))
   }
 })
@@ -214,7 +214,7 @@ function placeLure(st, p, dist) {
 function endRide(p, st, msg) {
   delete wormRiders[String(p.uuid)]
   p.removeEffect('minecraft:resistance')
-  if (msg) p.tell(Text.gold(msg))
+  if (msg) p.tell(TR(msg).color('gold'))
   // the lure goes straight ahead for 10 s, long enough to get away, then disappears
   if (st.lure && st.lure.isAlive()) {
     try { placeLure(st, p, 70) } catch (err) {}
@@ -227,7 +227,7 @@ ItemEvents.rightClicked('dune:maker_hook', e => {
   if (wormRiders[String(p.uuid)]) return
   const chain = p.level.getEntities().find(en => String(en.type) == 'sandworm_mod:worm_chain' &&
     en.segments.stream().anyMatch(sg => sg.distanceToEntity(p) < 10))
-  if (!chain) { p.setStatusMessage(Text.gray('Aucun faiseur à portée de crochet.')); return }
+  if (!chain) { p.setStatusMessage(TR('surv.no_worm').color('gray')); return }
   const head = chain.segments.get(chain.segments.size() - 1)
   p.startRiding(head, true)
   const lure = p.level.createEntity('minecraft:armor_stand')
@@ -238,7 +238,7 @@ ItemEvents.rightClicked('dune:maker_hook', e => {
   wormRiders[String(p.uuid)] = st
   placeLure(st, p, 25)
   p.potionEffects.add('minecraft:resistance', 100, 4, false, false)
-  p.tell(Text.gold('Les crochets mordent dans les anneaux : vous chevauchez Shai-Hulud ! ').append(Text.gray('Regardez où aller, accroupi pour sauter.')))
+  p.tell(TR('surv.ride_start').color('gold').append(TR('surv.ride_hint').color('gray')))
   p.addItemCooldown('dune:maker_hook', 100)
 })
 
@@ -248,7 +248,7 @@ ServerEvents.tick(e => {
     const st = wormRiders[id]
     const p = e.server.getPlayer(UUIDj.fromString(id))
     if (!p) { if (st.lure.isAlive()) st.lure.discard(); delete wormRiders[id]; continue }
-    if (!st.chain.isAlive() || !p.vehicle || !String(p.vehicle.type).startsWith('sandworm_mod:')) { endRide(p, st, 'Vous lâchez les crochets et roulez dans le sable. Éloignez-vous, vite !'); continue }
+    if (!st.chain.isAlive() || !p.vehicle || !String(p.vehicle.type).startsWith('sandworm_mod:')) { endRide(p, st, 'surv.ride_end'); continue }
     placeLure(st, p, 25)
     if (++st.t % 40 == 0) p.potionEffects.add('minecraft:resistance', 100, 4, false, false)
   }

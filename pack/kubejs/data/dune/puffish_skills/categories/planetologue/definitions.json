@@ -1,10 +1,10 @@
 {
   "distille": {
     "title": {
-      "text": "Distille"
+      "translate": "dune.skill.planetologue.distille.title"
     },
     "description": {
-      "text": "Conserver l'eau du corps. +2 PV max."
+      "translate": "dune.skill.planetologue.distille.description"
     },
     "icon": {
       "type": "item",
@@ -32,10 +32,10 @@
   },
   "prospection": {
     "title": {
-      "text": "Prospection"
+      "translate": "dune.skill.planetologue.prospection.title"
     },
     "description": {
-      "text": "+10 % vitesse de minage."
+      "translate": "dune.skill.planetologue.prospection.description"
     },
     "icon": {
       "type": "item",
@@ -63,10 +63,10 @@
   },
   "marcheur": {
     "title": {
-      "text": "Marcheur des sables"
+      "translate": "dune.skill.planetologue.marcheur.title"
     },
     "description": {
-      "text": "+5 % vitesse de déplacement."
+      "translate": "dune.skill.planetologue.marcheur.description"
     },
     "icon": {
       "type": "item",
@@ -94,10 +94,10 @@
   },
   "peau_tannee": {
     "title": {
-      "text": "Peau tannée"
+      "translate": "dune.skill.planetologue.peau_tannee.title"
     },
     "description": {
-      "text": "Résister à la chaleur : -25 % durée de combustion."
+      "translate": "dune.skill.planetologue.peau_tannee.description"
     },
     "icon": {
       "type": "item",
@@ -125,10 +125,10 @@
   },
   "efficacite": {
     "title": {
-      "text": "Outils affûtés"
+      "translate": "dune.skill.planetologue.efficacite.title"
     },
     "description": {
-      "text": "+2 efficacité de minage."
+      "translate": "dune.skill.planetologue.efficacite.description"
     },
     "icon": {
       "type": "item",
@@ -156,10 +156,10 @@
   },
   "dunes": {
     "title": {
-      "text": "Pas des dunes"
+      "translate": "dune.skill.planetologue.dunes.title"
     },
     "description": {
-      "text": "+0,5 bloc de hauteur de pas."
+      "translate": "dune.skill.planetologue.dunes.description"
     },
     "icon": {
       "type": "item",
@@ -187,10 +187,10 @@
   },
   "epice": {
     "title": {
-      "text": "Flair de l'épice"
+      "translate": "dune.skill.planetologue.epice.title"
     },
     "description": {
-      "text": "+1 chance (meilleurs butins)."
+      "translate": "dune.skill.planetologue.epice.description"
     },
     "icon": {
       "type": "item",
@@ -218,10 +218,10 @@
   },
   "portee": {
     "title": {
-      "text": "Bras long"
+      "translate": "dune.skill.planetologue.portee.title"
     },
     "description": {
-      "text": "+1 bloc de portée sur les blocs."
+      "translate": "dune.skill.planetologue.portee.description"
     },
     "icon": {
       "type": "item",
@@ -249,10 +249,10 @@
   },
   "soleil": {
     "title": {
-      "text": "Enfant du soleil"
+      "translate": "dune.skill.planetologue.soleil.title"
     },
     "description": {
-      "text": "-25 % durée de combustion, +2 PV max."
+      "translate": "dune.skill.planetologue.soleil.description"
     },
     "icon": {
       "type": "item",
@@ -288,10 +288,10 @@
   },
   "extraction": {
     "title": {
-      "text": "Extraction intensive"
+      "translate": "dune.skill.planetologue.extraction.title"
     },
     "description": {
-      "text": "+15 % vitesse de minage."
+      "translate": "dune.skill.planetologue.extraction.description"
     },
     "icon": {
       "type": "item",
@@ -319,10 +319,10 @@
   },
   "kynes": {
     "title": {
-      "text": "Vision de Kynes"
+      "translate": "dune.skill.planetologue.kynes.title"
     },
     "description": {
-      "text": "Arrakis fleurira. +2 chance, +4 PV max."
+      "translate": "dune.skill.planetologue.kynes.description"
     },
     "icon": {
       "type": "item",

@@ -1,0 +1,16 @@
+{
+ "name": "水",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:survie",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "アラキスでは渇きが素早く命を奪う。日なたでは水ゲージの減りが速くなる。"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)水筒$():満たして飲む。$(br2)$(l)ウィンドトラップ$():空の手で右クリックすると飲め、空き瓶なら水を汲める。夜のほうが効率がよい。$(br2)$(l)スティルスーツ(フル装備)$():少しずつ水を取り戻せる。$(br2)$(l)リッタージョン$():倒した敵が落とす。"
+  }
+ ]
+}

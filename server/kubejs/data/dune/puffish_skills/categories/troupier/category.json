@@ -1,9 +1,9 @@
 {
   "title": {
-    "text": "Troupier"
+    "translate": "dune.skill.troupier.title"
   },
   "description": {
-    "text": "Soldat de choc : armes à feu, explosifs et assaut aéroporté."
+    "translate": "dune.skill.troupier.description"
   },
   "icon": {
     "type": "item",

@@ -1,0 +1,16 @@
+{
+ "name": "Shai-Hulud",
+ "icon": "sandworm_mod:sandworm_tooth",
+ "category": "dune:survie",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Chodzenie po głębokim piasku przyciąga czerwia. Gdy możesz, trzymaj się skały."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Stukacz$() postawiony na piasku odciąga czerwia od ciebie.$(br2)Z $(l)hakiem Twórcy$() w dłoni zbliż się do czerwia i kliknij prawym przyciskiem, by go dosiąść."
+  }
+ ]
+}

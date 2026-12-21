@@ -1,0 +1,16 @@
+{
+ "name": "Acqua",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:survie",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "La sete uccide in fretta su Arrakis. La barra dell'acqua scende più veloce sotto il sole."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Borraccia$(): riempila e bevi.$(br2)$(l)Trappola del vento$(): clic destro a mano vuota per bere, o con una bottiglia vuota per riempirla. Funziona meglio di notte.$(br2)$(l)Tuta distillante completa$(): ti restituisce lentamente un po' d'acqua.$(br2)$(l)Literjon$(): lasciato dai nemici sconfitti."
+  }
+ ]
+}

@@ -1,0 +1,420 @@
+{
+	chapter.01B94C5E4622A332.title: "Wasser ist Leben"
+	chapter.051AD8450DF572F9.title: "Wasser ist Leben"
+	chapter.10A889870D00E141.title: "Fremen: Der Weg der Wüste"
+	chapter.1B01B436390A5502.title: "Wasser ist Leben"
+	chapter.1B1EB14CED6A49FD.title: "Der Tribut des Imperators"
+	chapter.1C5BAD3F170DD163.title: "Tiefwüste"
+	chapter.1E9502C8EB7297D7.title: "Der Tribut des Imperators"
+	chapter.204E286BFC3B345F.title: "Der Tribut des Imperators"
+	chapter.20AB460CED9DB537.title: "Der Absturz"
+	chapter.2AAA17A5D31BAF5E.title: "Fremen: Der Weg der Wüste"
+	chapter.2E018DB27409472D.title: "Wasser ist Leben"
+	chapter.2E923317E523E552.title: "Das Spice"
+	chapter.354724E76B83927B.title: "Der Eid"
+	chapter.35A21CE2C4C4D7BB.title: "Der Absturz"
+	chapter.3738E7F53B8E90B3.title: "Das Spice"
+	chapter.3A3528943AC46423.title: "Der Eid"
+	chapter.3B5DD82A1C756A44.title: "Der Absturz"
+	chapter.3F9A20B121795F53.title: "Der Tribut des Imperators"
+	chapter.4310E3E7A5890265.title: "Jenseits von Arrakis"
+	chapter.4426B4B1FF3CAE1C.title: "Das Spice"
+	chapter.4528A19D6D858B0C.title: "Wasser ist Leben"
+	chapter.46DEB0C5635F0C93.title: "Wasser ist Leben"
+	chapter.46F6F26E123EF21C.title: "Wasser ist Leben"
+	chapter.49E8F76092D28E8E.title: "Maschinen von Dune"
+	chapter.4D05C899B66659FF.title: "Der Absturz"
+	chapter.50834B0D822A5620.title: "Der Absturz"
+	chapter.54B83B9C9F510958.title: "Wasser ist Leben"
+	chapter.5707320771DBEEA6.title: "Der Tribut des Imperators"
+	chapter.5A68E85943B8DCCD.title: "Das Spice"
+	chapter.60727AB373237DBF.title: "Der Absturz"
+	chapter.674E4FBBC1839779.title: "Harkonnen: Die Faust des Barons"
+	chapter.675F3E24D587BD33.title: "Das Spice"
+	chapter.6A3C2D121E98BBAF.title: "Das Spice"
+	chapter.6AAE5B44BB1947E2.title: "Stahl und Plasstahl"
+	chapter.6ADD8CC0DB0289A8.title: "Atreides: Das vergiftete Lehen"
+	chapter.6C269960FBEDCCB0.title: "Das Spice"
+	chapter.71EB59B71CDF5D30.title: "Der Tribut des Imperators"
+	chapter.768EE282C00DBEA9.title: "Das Spice"
+	chapter.7B47D871FB396045.title: "Der Absturz"
+	chapter.7C3A64AA5EAD2C7B.title: "Der Tribut des Imperators"
+	chapter.7FCCDA9D9F185AD3.title: "Der Absturz"
+	chapter.7FFDF3A2223D8096.title: "Das erste Lager"
+	quest.005C56A9D796FE35.quest_desc: ["Auf Arrakis gibt es kein offenes Wasser: Man muss es ernten. Gewinne genug, um hydriert zu bleiben."]
+	quest.005C56A9D796FE35.title: "Tau und Kaktus"
+	quest.00FBE79AA2B45007.quest_desc: ["Baron Vladimir Harkonnen hat Arrakis zurückerobert. Gründe Carthag: Eisen, Eisen und noch mehr Eisen."]
+	quest.00FBE79AA2B45007.title: "Carthag"
+	quest.01B9F9FE7723AE67.quest_desc: ["Die Fremen geben das Wasser der Toten dem Stamm zurück. Gewinne auch das der Wüstenkreaturen zurück."]
+	quest.01B9F9FE7723AE67.title: "Todesdestille"
+	quest.024532E9FDC2ABBD.quest_desc: ["Doktor Yueh hat die Schilde des Hauses abgeschaltet. Die Harkonnen und verkleidete Sardaukar greifen Arrakeen an. Halte die Stellung."]
+	quest.024532E9FDC2ABBD.title: "Yuehs Verrat"
+	quest.0269CC1CF0934562.quest_desc: ["Die Sonne tötet. Behaue Stein und baue einen Unterschlupf im Fels: Der Sand gehört dem Wurm."]
+	quest.0269CC1CF0934562.title: "Aus der Sonne"
+	quest.02DBCB2D0ECDD331.quest_desc: ["„Ich darf mich nicht fürchten. Furcht tötet den Geist.“ Lady Jessica, Bene Gesserit, lehrt es ihren Sohn."]
+	quest.02DBCB2D0ECDD331.title: "Die Litanei gegen die Furcht"
+	quest.0331FC71CE9973A2.quest_desc: ["Die ersten Maschinen des Lagers. Teilt die Arbeit auf: ein Bergmann, ein Baumeister."]
+	quest.0331FC71CE9973A2.title: "Andesitlegierung"
+	quest.03BBD9D5BDAB3D96.quest_desc: ["Fruchtbarer Sand macht Ackerbau abseits der Oasen möglich."]
+	quest.03BBD9D5BDAB3D96.title: "Sandfarm"
+	quest.03F61E70C8B26653.quest_desc: ["Auf Arrakis gibt es kein offenes Wasser: Man muss es ernten. Gewinne genug, um hydriert zu bleiben."]
+	quest.03F61E70C8B26653.title: "Tau und Kaktus"
+	quest.04031629292ED53D.quest_desc: ["Die ersten Maschinen des Lagers. Teilt die Arbeit auf: ein Bergmann, ein Baumeister."]
+	quest.04031629292ED53D.title: "Andesitlegierung"
+	quest.04F5C5CAE47AF635.quest_desc: ["Doktor Yueh hat die Schilde des Hauses abgeschaltet. Die Harkonnen und verkleidete Sardaukar greifen Arrakeen an. Halte die Stellung."]
+	quest.04F5C5CAE47AF635.title: "Yuehs Verrat"
+	quest.059B736CCBBD4012.quest_desc: ["Schaltet das Schneidrad und das Bohrlager frei (Deployer an einem Bohrer oder einem mechanischen Lager)."]
+	quest.059B736CCBBD4012.title: "Bauplan: Erntemaschine"
+	quest.066F8D07641D1A12.quest_desc: ["Schließe dich den anderen Welten des Imperiums an."]
+	quest.066F8D07641D1A12.title: "Der lange Transport"
+	quest.07EAAC4B0EAA17CD.quest_desc: ["Fruchtbarer Sand macht Ackerbau abseits der Oasen möglich."]
+	quest.07EAAC4B0EAA17CD.title: "Sandfarm"
+	quest.08CCA9D396E67FE5.quest_desc: ["Der Meister der Assassinen des Hauses wittert überall Harkonnen-Spione. Schalte sie aus."]
+	quest.08CCA9D396E67FE5.title: "Thufir Hawat, Mentat"
+	quest.0AF985884E4AA6E3.quest_desc: ["Wie Paul und Jessica: Flieh per Ornithopter in die Tiefwüste und schließe dich den Fremen an."]
+	quest.0AF985884E4AA6E3.title: "Flucht in die Wüste"
+	quest.0B05D1923D417993.quest_desc: ["Schaltet das Schneidrad und das Bohrlager frei (Deployer an einem Bohrer oder einem mechanischen Lager)."]
+	quest.0B05D1923D417993.title: "Bauplan: Erntemaschine"
+	quest.0B5E556A5D121624.quest_desc: ["Für den Kämpfer des Teams."]
+	quest.0B5E556A5D121624.title: "Plasstahl-Rüstung"
+	quest.0BF3EC14B0EEDE35.quest_desc: ["Baut gemeinsam eine Windfalle: Sie kondensiert die Feuchtigkeit der Luft. Sie ist das Herz des Teamlagers."]
+	quest.0BF3EC14B0EEDE35.title: "Die Windfalle"
+	quest.0CA5B6925F85172B.quest_desc: ["Die höchste Prüfung der Fremen: den Wurm reiten."]
+	quest.0CA5B6925F85172B.title: "Die Maker-Haken"
+	quest.0D52162F3E74981E.quest_desc: ["Der Wurm folgt Vibrationen. Ein Thumper lockt ihn von dir weg."]
+	quest.0D52162F3E74981E.title: "Der Thumper"
+	quest.0D6B95299309870D.quest_desc: ["Schaltet fortgeschrittene Automatisierung frei."]
+	quest.0D6B95299309870D.title: "Messing"
+	quest.0E50CC8CEA9BF570.quest_desc: ["Die Fremen geben das Wasser der Toten dem Stamm zurück. Gewinne auch das der Wüstenkreaturen zurück."]
+	quest.0E50CC8CEA9BF570.title: "Todesdestille"
+	quest.0FDDA57E7C2A2CF6.quest_desc: ["Eine Quote, würdig eines Großen Hauses: Du brauchst die Erntemaschine und das ganze Team."]
+	quest.0FDDA57E7C2A2CF6.title: "Der große Konvoi"
+	quest.0FDF8251DA4A7674.quest_desc: ["Die Sonne tötet. Behaue Stein und baue einen Unterschlupf im Fels: Der Sand gehört dem Wurm."]
+	quest.0FDF8251DA4A7674.title: "Aus der Sonne"
+	quest.101F4B64E727276A.quest_desc: ["Ertrag über alles: Die Erntemaschine steht nie still, selbst wenn der Wurm kommt."]
+	quest.101F4B64E727276A.title: "Die Erntemaschinen des Barons"
+	quest.1231C0C63144D523.quest_desc: ["Leite das Wasser von der Windfalle zu den Feldern."]
+	quest.1231C0C63144D523.title: "Pumpe und Tank"
+	quest.124266623C1F95C4.quest_desc: ["Auf Arrakis gibt es kein offenes Wasser: Man muss es ernten. Gewinne genug, um hydriert zu bleiben."]
+	quest.124266623C1F95C4.title: "Tau und Kaktus"
+	quest.1246EF336B0CDF9B.quest_desc: ["Fruchtbarer Sand macht Ackerbau abseits der Oasen möglich."]
+	quest.1246EF336B0CDF9B.title: "Sandfarm"
+	quest.12BB06B69539E688.quest_desc: ["Das Wasser des Lebens, von einer Ehrwürdigen Mutter verwandeltes Spice-Gift, öffnet das Tor zur Präszienz. Der Stamm gibt dir deinen geheimen Namen."]
+	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
+	quest.13579F9DBF06F920.quest_desc: ["Baut gemeinsam eine Windfalle: Sie kondensiert die Feuchtigkeit der Luft. Sie ist das Herz des Teamlagers."]
+	quest.13579F9DBF06F920.title: "Die Windfalle"
+	quest.14C41FC4FA127105.quest_desc: ["Baut gemeinsam eine Windfalle: Sie kondensiert die Feuchtigkeit der Luft. Sie ist das Herz des Teamlagers."]
+	quest.14C41FC4FA127105.title: "Die Windfalle"
+	quest.15391D8DA154835A.quest_desc: ["Die Gilde öffnet ihre Routen: Der interstellare Export ist freigeschaltet. Der Bauplan erlaubt dir den Bau des Raketentriebwerks (Deployer an einem Triebwerksrahmen)."]
+	quest.15391D8DA154835A.title: "Bauplan: Gildenlizenz"
+	quest.15A832870CFAB734.quest_desc: ["Die höchste Prüfung der Fremen: den Wurm reiten."]
+	quest.15A832870CFAB734.title: "Die Maker-Haken"
+	quest.1677F71D5E17D6C1.quest_desc: ["Die Gilde öffnet ihre Routen: Der interstellare Export ist freigeschaltet. Der Bauplan erlaubt dir den Bau des Raketentriebwerks (Deployer an einem Triebwerksrahmen)."]
+	quest.1677F71D5E17D6C1.title: "Bauplan: Gildenlizenz"
+	quest.18DE78698B7ED017.quest_desc: ["Der Wurm folgt Vibrationen. Ein Thumper lockt ihn von dir weg."]
+	quest.18DE78698B7ED017.title: "Der Thumper"
+	quest.18FA83493558510D.quest_desc: ["Baut gemeinsam eine Windfalle: Sie kondensiert die Feuchtigkeit der Luft. Sie ist das Herz des Teamlagers."]
+	quest.18FA83493558510D.title: "Die Windfalle"
+	quest.19D98EF1F85DFACE.quest_desc: ["Schaltet intelligente Propeller und den Physik-Assembler frei. Wende den Bauplan mit einem Create-Deployer auf einen Propeller oder einen Präzisionsmechanismus an: Der Bauplan wird nicht verbraucht."]
+	quest.19D98EF1F85DFACE.title: "Bauplan: Ornithopter"
+	quest.1AF0534C4DDCF9E8.quest_desc: ["Eisen tritt im tiefen Sandstein zutage."]
+	quest.1AF0534C4DDCF9E8.title: "Wüsteneisen"
+	quest.1B0C035FA1E56D48.quest_desc: ["Baut gemeinsam eine Windfalle: Sie kondensiert die Feuchtigkeit der Luft. Sie ist das Herz des Teamlagers."]
+	quest.1B0C035FA1E56D48.title: "Die Windfalle"
+	quest.1B2976F6E067A1C4.quest_desc: ["Fruchtbarer Sand macht Ackerbau abseits der Oasen möglich."]
+	quest.1B2976F6E067A1C4.title: "Sandfarm"
+	quest.1B5831F074127F72.quest_desc: ["Beweis, dass du Shai-Hulud die Stirn geboten hast."]
+	quest.1B5831F074127F72.title: "Wurmzähne"
+	quest.1C571F1A6C925D18.quest_desc: ["Hält schnelle Projektile auf, nicht die langsame Klinge. Und schalte es niemals in der Nähe eines Lasers ein."]
+	quest.1C571F1A6C925D18.title: "Holtzman-Schild"
+	quest.1CC93565678715DC.quest_desc: ["Die Gilde öffnet ihre Routen: Der interstellare Export ist freigeschaltet. Der Bauplan erlaubt dir den Bau des Raketentriebwerks (Deployer an einem Triebwerksrahmen)."]
+	quest.1CC93565678715DC.title: "Bauplan: Gildenlizenz"
+	quest.1E35FD4D81854E0C.quest_desc: ["Die Sonne tötet. Behaue Stein und baue einen Unterschlupf im Fels: Der Sand gehört dem Wurm."]
+	quest.1E35FD4D81854E0C.title: "Aus der Sonne"
+	quest.1E48D22C76C008EC.quest_desc: ["Schließe dich den anderen Welten des Imperiums an."]
+	quest.1E48D22C76C008EC.title: "Der lange Transport"
+	quest.1E6E21707B191CDB.quest_desc: ["Der Meister der Assassinen des Hauses wittert überall Harkonnen-Spione. Schalte sie aus."]
+	quest.1E6E21707B191CDB.title: "Thufir Hawat, Mentat"
+	quest.1F6A1C24986688C2.quest_desc: ["Baue das Ornithopter mit Create Aeronautics zusammen (Bauplan im Teambuch). Ein Pilot, ein Passagier."]
+	quest.1F6A1C24986688C2.title: "Ornithopter"
+	quest.20235FA7C52CD6C2.quest_desc: ["Die ersten Maschinen des Lagers. Teilt die Arbeit auf: ein Bergmann, ein Baumeister."]
+	quest.20235FA7C52CD6C2.title: "Andesitlegierung"
+	quest.20EDC41CD8F85DAF.quest_desc: ["Der Neffe des Barons kämpft in der Arena auf Giedi Prime. Erschlage eine Bestie, die seiner würdig ist."]
+	quest.20EDC41CD8F85DAF.title: "Feyd-Rauthas Arena"
+	quest.21448B87B1150A60.quest_desc: ["Das einzige Holz der Wüste wächst in felsigen Mulden. Pflanze es neu."]
+	quest.21448B87B1150A60.title: "Der Mesquite"
+	quest.22D0E7757C13A35C.quest_desc: ["Glossu Rabban presst Arrakis für den Baron aus. Erpresse das Spice, alles davon."]
+	quest.22D0E7757C13A35C.title: "Rabban, die Bestie"
+	quest.23457BBEC6E89400.quest_desc: ["Die Fremen geben das Wasser der Toten dem Stamm zurück. Gewinne auch das der Wüstenkreaturen zurück."]
+	quest.23457BBEC6E89400.title: "Todesdestille"
+	quest.234C6C4EC719FD8E.quest_desc: ["„Die langsame Klinge durchdringt das Schild.“ Ein Schild und ein Schwert: Übe langsames Zuschlagen."]
+	quest.234C6C4EC719FD8E.title: "Gurney Hallecks Lektionen"
+	quest.23D0C1DE685A4008.quest_desc: ["Ertrag über alles: Die Erntemaschine steht nie still, selbst wenn der Wurm kommt."]
+	quest.23D0C1DE685A4008.title: "Die Erntemaschinen des Barons"
+	quest.24675060C914A5FF.quest_desc: ["Glossu Rabban presst Arrakis für den Baron aus. Erpresse das Spice, alles davon."]
+	quest.24675060C914A5FF.title: "Rabban, die Bestie"
+	quest.25380D764051B8AB.quest_desc: ["„Kein einziger Fremen darf am Leben bleiben.“ Säubere die Wüste von ihren Plünderern."]
+	quest.25380D764051B8AB.title: "Die Säuberung der Wüste"
+	quest.25ED37DA386A1716.quest_desc: ["Das Wasser der Toten wird zu Ringen, die die Fremen als Reichtum tragen. Schmiede deinen ersten Ring."]
+	quest.25ED37DA386A1716.title: "Wasserringe"
+	quest.2666BB2268E060A3.quest_desc: ["Das Wasser des Lebens, von einer Ehrwürdigen Mutter verwandeltes Spice-Gift, öffnet das Tor zur Präszienz. Der Stamm gibt dir deinen geheimen Namen."]
+	quest.2666BB2268E060A3.title: "Usul, Muad'Dib"
+	quest.26F659912D7A1040.quest_desc: ["Das freie Volk der Wüste. Stilgar, Naib des Sietch Tabr, hütet das Geheimnis des Wassers und Shai-Huluds. Die Fremen erwarten den Lisan al-Gaib, den, der Arrakis verändern wird. Du beginnst als Freund des Sietch (+15)."]
+	quest.26F659912D7A1040.title: "Eid: Die Fremen"
+	quest.2B1030004189B3ED.quest_desc: ["Auf Arrakis gibt es kein offenes Wasser: Man muss es ernten. Gewinne genug, um hydriert zu bleiben."]
+	quest.2B1030004189B3ED.title: "Tau und Kaktus"
+	quest.2B2D2F84336F4868.quest_desc: ["Schaltet intelligente Propeller und den Physik-Assembler frei. Wende den Bauplan mit einem Create-Deployer auf einen Propeller oder einen Präzisionsmechanismus an: Der Bauplan wird nicht verbraucht."]
+	quest.2B2D2F84336F4868.title: "Bauplan: Ornithopter"
+	quest.2CF32AD678E85758.quest_desc: ["Die Erntemaschine sammelt Spice-Sand auf ihren Ketten. Ein großes Teamprojekt."]
+	quest.2CF32AD678E85758.title: "Erntemaschine"
+	quest.2D307E9CCA6AD528.quest_desc: ["Beweis, dass du Shai-Hulud die Stirn geboten hast."]
+	quest.2D307E9CCA6AD528.title: "Wurmzähne"
+	quest.2D7764EE2FA9ED85.quest_desc: ["Der Imperator fordert das Spice von Arrakis. Jede Tributlieferung setzt die imperiale Steuer auf null zurück: Vergehen drei Tage ohne Tribut, landen die Sardaukar. Liefere ihn an die Raumgilde: Im Gegenzug verkauft sie ihre Baupläne. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."]
+	quest.2D7764EE2FA9ED85.title: "Das imperiale Dekret"
+	quest.2E0EE629F934FF61.quest_desc: ["Die Sonne tötet. Behaue Stein und baue einen Unterschlupf im Fels: Der Sand gehört dem Wurm."]
+	quest.2E0EE629F934FF61.title: "Aus der Sonne"
+	quest.2F1B68E2703BA843.quest_desc: ["Der Wurm folgt Vibrationen. Ein Thumper lockt ihn von dir weg."]
+	quest.2F1B68E2703BA843.title: "Der Thumper"
+	quest.2FD9B57FAFEC16FB.quest_desc: ["Der Imperator fordert das Spice von Arrakis. Jede Tributlieferung setzt die imperiale Steuer auf null zurück: Vergehen drei Tage ohne Tribut, landen die Sardaukar. Liefere ihn an die Raumgilde: Im Gegenzug verkauft sie ihre Baupläne. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."]
+	quest.2FD9B57FAFEC16FB.title: "Das imperiale Dekret"
+	quest.313B5034F4F8E14E.quest_desc: ["Schaltet intelligente Propeller und den Physik-Assembler frei. Wende den Bauplan mit einem Create-Deployer auf einen Propeller oder einen Präzisionsmechanismus an: Der Bauplan wird nicht verbraucht."]
+	quest.313B5034F4F8E14E.title: "Bauplan: Ornithopter"
+	quest.314AB4A5EADC466D.quest_desc: ["Der Wurm folgt Vibrationen. Ein Thumper lockt ihn von dir weg."]
+	quest.314AB4A5EADC466D.title: "Der Thumper"
+	quest.31D8F4ED2DC1FAFE.quest_desc: ["Der Uralte Überrest erwacht in einem Sandsturm. Er stürmt, stampft und beschwört Monolithen: Bleibt beweglich, schlagt gemeinsam zu."]
+	quest.31D8F4ED2DC1FAFE.title: "Der Sandwächter"
+	quest.32304257B6A3441B.quest_desc: ["Der Imperator fordert das Spice von Arrakis. Jede Tributlieferung setzt die imperiale Steuer auf null zurück: Vergehen drei Tage ohne Tribut, landen die Sardaukar. Liefere ihn an die Raumgilde: Im Gegenzug verkauft sie ihre Baupläne. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."]
+	quest.32304257B6A3441B.title: "Das imperiale Dekret"
+	quest.32F371D615B07934.quest_desc: ["Auf Arrakis gibt es kein offenes Wasser: Man muss es ernten. Gewinne genug, um hydriert zu bleiben."]
+	quest.32F371D615B07934.title: "Tau und Kaktus"
+	quest.339F6443DDCEE6BE.quest_desc: ["Der Wurm folgt Vibrationen. Ein Thumper lockt ihn von dir weg."]
+	quest.339F6443DDCEE6BE.title: "Der Thumper"
+	quest.34285A72759DC3FC.quest_desc: ["Fruchtbarer Sand macht Ackerbau abseits der Oasen möglich."]
+	quest.34285A72759DC3FC.title: "Sandfarm"
+	quest.352F177D20CD5E91.quest_desc: ["Die ersten Maschinen des Lagers. Teilt die Arbeit auf: ein Bergmann, ein Baumeister."]
+	quest.352F177D20CD5E91.title: "Andesitlegierung"
+	quest.35335908BEAF13D9.quest_desc: ["Herzog Leto erhielt Arrakis vom Imperator: ein vergiftetes Geschenk. Haltet mit Thufir Hawat, Gurney Halleck und Duncan Idaho Arrakeen und gewinnt das Vertrauen der Fremen."]
+	quest.35335908BEAF13D9.title: "Eid: Haus Atreides"
+	quest.3777A45EDA08D365.quest_desc: ["Der Herzog will ein Bündnis mit der „Wüstenmacht“. Duncan geht im Sietch leben: Biete den Fremen Wasser an."]
+	quest.3777A45EDA08D365.title: "Duncan Idaho bei den Fremen"
+	quest.39C1A05680CFDFB3.quest_desc: ["Baut gemeinsam eine Windfalle: Sie kondensiert die Feuchtigkeit der Luft. Sie ist das Herz des Teamlagers."]
+	quest.39C1A05680CFDFB3.title: "Die Windfalle"
+	quest.39DD85FE07065CAF.quest_desc: ["Schließe dich den anderen Welten des Imperiums an."]
+	quest.39DD85FE07065CAF.title: "Der lange Transport"
+	quest.3A25AD7691D8E632.quest_desc: ["Liet-Kynes, der Planetologe, träumte von einem grünen Arrakis: Windfallen, bepflanzte Dünen, in den Sietch-Becken verborgenes Wasser."]
+	quest.3A25AD7691D8E632.title: "Kynes' Traum"
+	quest.3AA87D0305F791A8.quest_desc: ["Die höchste Prüfung der Fremen: den Wurm reiten."]
+	quest.3AA87D0305F791A8.title: "Die Maker-Haken"
+	quest.3BB4D071555FE406.quest_desc: ["Die Sonne tötet. Behaue Stein und baue einen Unterschlupf im Fels: Der Sand gehört dem Wurm."]
+	quest.3BB4D071555FE406.title: "Aus der Sonne"
+	quest.3BBD95FC0BFB377F.quest_desc: ["Der Neffe des Barons kämpft in der Arena auf Giedi Prime. Erschlage eine Bestie, die seiner würdig ist."]
+	quest.3BBD95FC0BFB377F.title: "Feyd-Rauthas Arena"
+	quest.3C07A87C090885C8.quest_desc: ["„Ich darf mich nicht fürchten. Furcht tötet den Geist.“ Lady Jessica, Bene Gesserit, lehrt es ihren Sohn."]
+	quest.3C07A87C090885C8.title: "Die Litanei gegen die Furcht"
+	quest.3C16BA786A2E6E41.quest_desc: ["Herzog Leto nimmt die Residenz in Arrakeen in Besitz. Jeder weiß, dass es eine Falle ist: Errichte trotzdem die Mauern."]
+	quest.3C16BA786A2E6E41.title: "Arrakeen"
+	quest.3C6780F40F77C32B.quest_desc: ["Schaltet intelligente Propeller und den Physik-Assembler frei. Wende den Bauplan mit einem Create-Deployer auf einen Propeller oder einen Präzisionsmechanismus an: Der Bauplan wird nicht verbraucht."]
+	quest.3C6780F40F77C32B.title: "Bauplan: Ornithopter"
+	quest.3CA7CD5CFFAF84DB.quest_desc: ["Baron Vladimir Harkonnen hat Arrakis zurückerobert. Gründe Carthag: Eisen, Eisen und noch mehr Eisen."]
+	quest.3CA7CD5CFFAF84DB.title: "Carthag"
+	quest.3DD8777DE1F52FCE.quest_desc: ["Schaltet das Schneidrad und das Bohrlager frei (Deployer an einem Bohrer oder einem mechanischen Lager)."]
+	quest.3DD8777DE1F52FCE.title: "Bauplan: Erntemaschine"
+	quest.3ED5CC27BD2F2A20.quest_desc: ["Schaltet intelligente Propeller und den Physik-Assembler frei. Wende den Bauplan mit einem Create-Deployer auf einen Propeller oder einen Präzisionsmechanismus an: Der Bauplan wird nicht verbraucht."]
+	quest.3ED5CC27BD2F2A20.title: "Bauplan: Ornithopter"
+	quest.3EE530727111B270.quest_desc: ["Der Wurm folgt Vibrationen. Ein Thumper lockt ihn von dir weg."]
+	quest.3EE530727111B270.title: "Der Thumper"
+	quest.3F141E4CEC489F6E.quest_desc: ["Schließe dich den anderen Welten des Imperiums an."]
+	quest.3F141E4CEC489F6E.title: "Der lange Transport"
+	quest.3F4A519F0F039733.quest_desc: ["Beweis, dass du Shai-Hulud die Stirn geboten hast."]
+	quest.3F4A519F0F039733.title: "Wurmzähne"
+	quest.3F7644FB24B56E86.quest_desc: ["Die Baupläne sind gekauft: Die Gilde vertraut dir. Du brauchst nun die Erntemaschine, um die Quoten zu halten."]
+	quest.3F7644FB24B56E86.title: "Die Gunst des Imperators"
+	quest.4043FFA70DD8D043.quest_desc: ["Die ersten Maschinen des Lagers. Teilt die Arbeit auf: ein Bergmann, ein Baumeister."]
+	quest.4043FFA70DD8D043.title: "Andesitlegierung"
+	quest.406DDD61C41BDD02.quest_desc: ["Die Prüfung, die aus einem Jungen einen Mann macht: Stelle einen Thumper auf, warte auf den Maker, setze die Haken und reite. Hake dies ab, wenn das ganze Team geritten ist."]
+	quest.406DDD61C41BDD02.title: "Shai-Hulud reiten"
+	quest.4090B42DAB67E5A2.quest_desc: ["Wiederholbarer Auftrag: Jede Spice-Fracht, die den Planeten verlässt, bringt Materialien vom Imperium."]
+	quest.4090B42DAB67E5A2.title: "Interstellarer Export"
+	quest.40CE22BF612F9450.quest_desc: ["Die Sonne tötet. Behaue Stein und baue einen Unterschlupf im Fels: Der Sand gehört dem Wurm."]
+	quest.40CE22BF612F9450.title: "Aus der Sonne"
+	quest.4106348254AC6E83.quest_desc: ["Der Anzug recycelt das Körperwasser. Rüste das ganze Team aus."]
+	quest.4106348254AC6E83.title: "Destillanzug"
+	quest.4176DDC33AB02C17.quest_desc: ["Die Gilde verlangt ein Schiff, das seines Namens würdig ist."]
+	quest.4176DDC33AB02C17.title: "Gildenstahl"
+	quest.41EB244419316E85.quest_desc: ["Die Fremen geben das Wasser der Toten dem Stamm zurück. Gewinne auch das der Wüstenkreaturen zurück."]
+	quest.41EB244419316E85.title: "Todesdestille"
+	quest.42A7888FD7787B0A.quest_desc: ["Fruchtbarer Sand macht Ackerbau abseits der Oasen möglich."]
+	quest.42A7888FD7787B0A.title: "Sandfarm"
+	quest.4328F9310D3682A8.quest_desc: ["Die Fremen geben das Wasser der Toten dem Stamm zurück. Gewinne auch das der Wüstenkreaturen zurück."]
+	quest.4328F9310D3682A8.title: "Todesdestille"
+	quest.4555EA74AAA056FB.quest_desc: ["Die Sonne tötet. Behaue Stein und baue einen Unterschlupf im Fels: Der Sand gehört dem Wurm."]
+	quest.4555EA74AAA056FB.title: "Aus der Sonne"
+	quest.4577F754A0458622.quest_desc: ["Fruchtbarer Sand macht Ackerbau abseits der Oasen möglich."]
+	quest.4577F754A0458622.title: "Sandfarm"
+	quest.46A2113649BA3F89.quest_desc: ["Baut gemeinsam eine Windfalle: Sie kondensiert die Feuchtigkeit der Luft. Sie ist das Herz des Teamlagers."]
+	quest.46A2113649BA3F89.title: "Die Windfalle"
+	quest.46E6DEFC969FCF54.quest_desc: ["Fruchtbarer Sand macht Ackerbau abseits der Oasen möglich."]
+	quest.46E6DEFC969FCF54.title: "Sandfarm"
+	quest.4815EEBB18922B9D.quest_desc: ["Das einzige Holz der Wüste wächst in felsigen Mulden. Pflanze es neu."]
+	quest.4815EEBB18922B9D.title: "Der Mesquite"
+	quest.4A9277113880754A.quest_desc: ["Das einzige Holz der Wüste wächst in felsigen Mulden. Pflanze es neu."]
+	quest.4A9277113880754A.title: "Der Mesquite"
+	quest.4A9C7ABC1A8FB073.quest_desc: ["Das einzige Holz der Wüste wächst in felsigen Mulden. Pflanze es neu."]
+	quest.4A9C7ABC1A8FB073.title: "Der Mesquite"
+	quest.4AC323B3E5D0FC8C.quest_desc: ["Beweis, dass du Shai-Hulud die Stirn geboten hast."]
+	quest.4AC323B3E5D0FC8C.title: "Wurmzähne"
+	quest.4B8EF0112C3DD680.quest_desc: ["Auf Arrakis gibt es kein offenes Wasser: Man muss es ernten. Gewinne genug, um hydriert zu bleiben."]
+	quest.4B8EF0112C3DD680.title: "Tau und Kaktus"
+	quest.4BA1C86E8D1278FA.quest_desc: ["Der Wurm folgt Vibrationen. Ein Thumper lockt ihn von dir weg."]
+	quest.4BA1C86E8D1278FA.title: "Der Thumper"
+	quest.4BBD73448D51A9DC.quest_desc: ["Herzog Leto nimmt die Residenz in Arrakeen in Besitz. Jeder weiß, dass es eine Falle ist: Errichte trotzdem die Mauern."]
+	quest.4BBD73448D51A9DC.title: "Arrakeen"
+	quest.4BBDF8B95D80CDBA.quest_desc: ["Deine Fregatte ist auf Arrakis abgestürzt. Bleibt zusammen: Auf Dune überlebt man als Gruppe. Heb etwas Sand auf, um dich zu orientieren."]
+	quest.4BBDF8B95D80CDBA.title: "Überlebende"
+	quest.4BEA34C5B4157D43.quest_desc: ["Der Imperator fordert das Spice von Arrakis. Jede Tributlieferung setzt die imperiale Steuer auf null zurück: Vergehen drei Tage ohne Tribut, landen die Sardaukar. Liefere ihn an die Raumgilde: Im Gegenzug verkauft sie ihre Baupläne. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."]
+	quest.4BEA34C5B4157D43.title: "Das imperiale Dekret"
+	quest.4C0B0D9C67D8E9F0.quest_desc: ["Wenn der Wurm kommt, hebt der Carryall die Erntemaschine an. Dafür braucht es zwei Spieler: einen beim Ernten, einen am Himmel."]
+	quest.4C0B0D9C67D8E9F0.title: "Der Carryall"
+	quest.5126498E34CAE2F0.quest_desc: ["Die höchste Prüfung der Fremen: den Wurm reiten."]
+	quest.5126498E34CAE2F0.title: "Die Maker-Haken"
+	quest.519063571587273D.quest_desc: ["Das einzige Holz der Wüste wächst in felsigen Mulden. Pflanze es neu."]
+	quest.519063571587273D.title: "Der Mesquite"
+	quest.520CD60DC2281834.quest_desc: ["Die Gilde öffnet ihre Routen: Der interstellare Export ist freigeschaltet. Der Bauplan erlaubt dir den Bau des Raketentriebwerks (Deployer an einem Triebwerksrahmen)."]
+	quest.520CD60DC2281834.title: "Bauplan: Gildenlizenz"
+	quest.5221E0609FC927F2.quest_desc: ["Schaltet intelligente Propeller und den Physik-Assembler frei. Wende den Bauplan mit einem Create-Deployer auf einen Propeller oder einen Präzisionsmechanismus an: Der Bauplan wird nicht verbraucht."]
+	quest.5221E0609FC927F2.title: "Bauplan: Ornithopter"
+	quest.524461CDE1B45518.quest_desc: ["„Die langsame Klinge durchdringt das Schild.“ Ein Schild und ein Schwert: Übe langsames Zuschlagen."]
+	quest.524461CDE1B45518.title: "Gurney Hallecks Lektionen"
+	quest.52EC49A887FDB1B3.quest_desc: ["Arrakis gehört dem, der das Spice beherrscht. Drei Mächte streiten darum. Wähle EINE: Dein Eid öffnet ihre Geschichte, die anderen bleiben verschlossen. Einigt euch im Team… oder auch nicht."]
+	quest.52EC49A887FDB1B3.title: "Drei Wege"
+	quest.536456760D913428.quest_desc: ["Die Fremen geben das Wasser der Toten dem Stamm zurück. Gewinne auch das der Wüstenkreaturen zurück."]
+	quest.536456760D913428.title: "Todesdestille"
+	quest.551480956109B486.quest_desc: ["Schließe dich den anderen Welten des Imperiums an."]
+	quest.551480956109B486.title: "Der lange Transport"
+	quest.55DC925147BE351F.quest_desc: ["Auf Arrakis gibt es kein offenes Wasser: Man muss es ernten. Gewinne genug, um hydriert zu bleiben."]
+	quest.55DC925147BE351F.title: "Tau und Kaktus"
+	quest.56770E816EBBDF82.quest_desc: ["Die höchste Prüfung der Fremen: den Wurm reiten."]
+	quest.56770E816EBBDF82.title: "Die Maker-Haken"
+	quest.57858B6E5CD51AB5.quest_desc: ["Die Gilde öffnet ihre Routen: Der interstellare Export ist freigeschaltet. Der Bauplan erlaubt dir den Bau des Raketentriebwerks (Deployer an einem Triebwerksrahmen)."]
+	quest.57858B6E5CD51AB5.title: "Bauplan: Gildenlizenz"
+	quest.5826790906A50705.quest_desc: ["Liet-Kynes, der Planetologe, träumte von einem grünen Arrakis: Windfallen, bepflanzte Dünen, in den Sietch-Becken verborgenes Wasser."]
+	quest.5826790906A50705.title: "Kynes' Traum"
+	quest.5A4591F8A987D04A.quest_desc: ["Die Harkonnen jagen die Fremen wie Wild. Zahle es ihnen heim: Die Fedaykin schlagen nachts zu."]
+	quest.5A4591F8A987D04A.title: "Überfall auf die Harkonnen"
+	quest.5A6784D946DCEEBC.quest_desc: ["Sende den Tribut zur schwarzen Welt der Harkonnen. Der Baron belohnt, wer liefert."]
+	quest.5A6784D946DCEEBC.title: "Giedi Prime"
+	quest.5B4FF523E460A015.quest_desc: ["Das freie Volk der Wüste. Stilgar, Naib des Sietch Tabr, hütet das Geheimnis des Wassers und Shai-Huluds. Die Fremen erwarten den Lisan al-Gaib, den, der Arrakis verändern wird. Du beginnst als Freund des Sietch (+15)."]
+	quest.5B4FF523E460A015.title: "Eid: Die Fremen"
+	quest.5B7C8C8AAA91B332.quest_desc: ["Die ersten Maschinen des Lagers. Teilt die Arbeit auf: ein Bergmann, ein Baumeister."]
+	quest.5B7C8C8AAA91B332.title: "Andesitlegierung"
+	quest.5BB1CE67E6683B7B.quest_desc: ["Die höchste Prüfung der Fremen: den Wurm reiten."]
+	quest.5BB1CE67E6683B7B.title: "Die Maker-Haken"
+	quest.5E0F8374919E65A6.quest_desc: ["Auf Arrakis gibt es kein offenes Wasser: Man muss es ernten. Gewinne genug, um hydriert zu bleiben."]
+	quest.5E0F8374919E65A6.title: "Tau und Kaktus"
+	quest.5E39D0DAC04D90AF.quest_desc: ["Schließe dich den anderen Welten des Imperiums an."]
+	quest.5E39D0DAC04D90AF.title: "Der lange Transport"
+	quest.5F3AB40CE313C296.quest_desc: ["Beweis, dass du Shai-Hulud die Stirn geboten hast."]
+	quest.5F3AB40CE313C296.title: "Wurmzähne"
+	quest.5FC9E73FBB942B0A.quest_desc: ["Die ersten Maschinen des Lagers. Teilt die Arbeit auf: ein Bergmann, ein Baumeister."]
+	quest.5FC9E73FBB942B0A.title: "Andesitlegierung"
+	quest.602E083BF31E7A25.quest_desc: ["Spice treibt das gesamte Imperium an."]
+	quest.602E083BF31E7A25.title: "Spice-Treibstoff"
+	quest.61923CE29F455CF7.quest_desc: ["Die Prüfung, die aus einem Jungen einen Mann macht: Stelle einen Thumper auf, warte auf den Maker, setze die Haken und reite. Hake dies ab, wenn das ganze Team geritten ist."]
+	quest.61923CE29F455CF7.title: "Shai-Hulud reiten"
+	quest.61D8CE4DD3CF0564.quest_desc: ["Das einzige Holz der Wüste wächst in felsigen Mulden. Pflanze es neu."]
+	quest.61D8CE4DD3CF0564.title: "Der Mesquite"
+	quest.623632696D95576A.quest_desc: ["Der verdrehte Mentat des Barons will die Schmuggler beseitigen, die an die Fremen verkaufen."]
+	quest.623632696D95576A.title: "Piter de Vries"
+	quest.628A301BE06F2C59.quest_desc: ["Baron Vladimir Harkonnen will Arrakis und sein Spice um jeden Preis zurückerobern. Die Fremen werden dich hassen (-50): Ihre Karawanen kommen nicht mehr."]
+	quest.628A301BE06F2C59.title: "Eid: Haus Harkonnen"
+	quest.62BC6806E8C29DDD.quest_desc: ["Schließe dich den anderen Welten des Imperiums an."]
+	quest.62BC6806E8C29DDD.title: "Der lange Transport"
+	quest.63857FF6B1E52720.quest_desc: ["Baron Vladimir Harkonnen will Arrakis und sein Spice um jeden Preis zurückerobern. Die Fremen werden dich hassen (-50): Ihre Karawanen kommen nicht mehr."]
+	quest.63857FF6B1E52720.title: "Eid: Haus Harkonnen"
+	quest.63D3AB3F58728A63.quest_desc: ["Die Harkonnen jagen die Fremen wie Wild. Zahle es ihnen heim: Die Fedaykin schlagen nachts zu."]
+	quest.63D3AB3F58728A63.title: "Überfall auf die Harkonnen"
+	quest.659588CA4F030D99.quest_desc: ["Die ersten Maschinen des Lagers. Teilt die Arbeit auf: ein Bergmann, ein Baumeister."]
+	quest.659588CA4F030D99.title: "Andesitlegierung"
+	quest.670903D5750F632A.quest_desc: ["Die Fremen geben das Wasser der Toten dem Stamm zurück. Gewinne auch das der Wüstenkreaturen zurück."]
+	quest.670903D5750F632A.title: "Todesdestille"
+	quest.68C8825E0DA41840.quest_desc: ["Der verdrehte Mentat des Barons will die Schmuggler beseitigen, die an die Fremen verkaufen."]
+	quest.68C8825E0DA41840.title: "Piter de Vries"
+	quest.6968BE64830C5B6D.quest_desc: ["Die Fremen sprechen von einer verfluchten Pyramide unter den Dünen, in der ein Wächter schläft, der älter ist als das Imperium. Stelle ein Auge der Wüste her und wirf es: Es führt dich zur Pyramide."]
+	quest.6968BE64830C5B6D.title: "Das Auge der Wüste"
+	quest.6B54F8183AA8A2CA.quest_desc: ["Schaltet das Schneidrad und das Bohrlager frei (Deployer an einem Bohrer oder einem mechanischen Lager)."]
+	quest.6B54F8183AA8A2CA.title: "Bauplan: Erntemaschine"
+	quest.6BA6F925F3DA7668.quest_desc: ["Das einzige Holz der Wüste wächst in felsigen Mulden. Pflanze es neu."]
+	quest.6BA6F925F3DA7668.title: "Der Mesquite"
+	quest.6BFE56101CF141DF.quest_desc: ["Der Imperator fordert das Spice von Arrakis. Liefere es an die Raumgilde: Im Gegenzug verkauft sie ihre Baupläne. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."]
+	quest.6BFE56101CF141DF.title: "Das imperiale Dekret"
+	quest.6CDE29D3B9723201.quest_desc: ["Im Inneren der Pyramide verbirgt verdächtiger Sand Relikte. Ein Pinsel, Geduld und jemand, der nach Fallen Ausschau hält, während die anderen graben."]
+	quest.6CDE29D3B9723201.title: "Die Sande durchsuchen"
+	quest.6D23015E16AA8684.quest_desc: ["Die Sonne tötet. Behaue Stein und baue einen Unterschlupf im Fels: Der Sand gehört dem Wurm."]
+	quest.6D23015E16AA8684.title: "Aus der Sonne"
+	quest.6E8504AC70A880C7.quest_desc: ["Die heilige Klinge, aus einem Zahn Shai-Huluds geschnitzt. Ein gezogenes Crysmesser kehrt nicht in die Scheide zurück, ohne Blut vergossen zu haben."]
+	quest.6E8504AC70A880C7.title: "Das Crysmesser"
+	quest.6EE09E697FF12AB2.quest_desc: ["Wiederholbarer Auftrag: Jede Spice-Fracht, die den Planeten verlässt, bringt Materialien vom Imperium."]
+	quest.6EE09E697FF12AB2.title: "Interstellarer Export"
+	quest.6FD050087327BEE9.quest_desc: ["Stelle Werkzeuge aus Sandstein von Arrakis her."]
+	quest.6FD050087327BEE9.title: "Behelfswerkzeuge"
+	quest.700B4778008F7649.quest_desc: ["Jeder Tropfen zählt. Fülle deinen ersten Literjon."]
+	quest.700B4778008F7649.title: "Der Literjon"
+	quest.709DB3EC9531103A.quest_desc: ["Schaltet das Schneidrad und das Bohrlager frei (Deployer an einem Bohrer oder einem mechanischen Lager)."]
+	quest.709DB3EC9531103A.title: "Bauplan: Erntemaschine"
+	quest.70ED88E1F2B975FF.quest_desc: ["Stilgar beobachtet dich. Bei den Fremen gehört das Wasser eines Mannes dem Stamm. Bring Wasser zum Sietch."]
+	quest.70ED88E1F2B975FF.title: "Sietch Tabr"
+	quest.724023FAEE9082D7.quest_desc: ["Das einzige Holz der Wüste wächst in felsigen Mulden. Pflanze es neu."]
+	quest.724023FAEE9082D7.title: "Der Mesquite"
+	quest.724A9143F35043D3.quest_desc: ["Der Wurm folgt Vibrationen. Ein Thumper lockt ihn von dir weg."]
+	quest.724A9143F35043D3.title: "Der Thumper"
+	quest.7251904DABC063A1.quest_desc: ["Die Raumgilde öffnet ihre Routen: Der interstellare Export ist freigeschaltet. Kein langer Transport mehr ohne Spice."]
+	quest.7251904DABC063A1.title: "Gilden-Exportlizenz"
+	quest.7430BDEA390E016B.quest_desc: ["Das Metall des Imperiums. Raffiniert das Erz gemeinsam, es dauert eine Weile."]
+	quest.7430BDEA390E016B.title: "Plasstahl"
+	quest.744BD355C84F3DB2.quest_desc: ["Die Halskette, die den Sandwächter erweckt. Benutze sie erst, wenn das ganze Team bewaffnet und versammelt ist: Rechtsklick auf den schlafenden Koloss."]
+	quest.744BD355C84F3DB2.title: "Die Halskette der Wüste"
+	quest.752100E0E2CF1AE7.quest_desc: ["Der Imperator fordert das Spice von Arrakis. Wer seine Quote liefert, gewinnt die Gunst des Goldenen Throns; wer versagt, sieht die Sardaukar kommen."]
+	quest.752100E0E2CF1AE7.title: "Das imperiale Dekret"
+	quest.75AF733DB0BF797D.quest_desc: ["Beweis, dass du Shai-Hulud die Stirn geboten hast."]
+	quest.75AF733DB0BF797D.title: "Wurmzähne"
+	quest.766F9F22BD96E01E.quest_desc: ["Schließe dich den anderen Welten des Imperiums an."]
+	quest.766F9F22BD96E01E.title: "Der lange Transport"
+	quest.773ED1FE7CFDD4F4.quest_desc: ["Die höchste Prüfung der Fremen: den Wurm reiten."]
+	quest.773ED1FE7CFDD4F4.title: "Die Maker-Haken"
+	quest.7797C6A7EF09050C.quest_desc: ["Eine Quote, würdig eines Großen Hauses: Erntemaschine, Carryall und das ganze Team draußen im Sand."]
+	quest.7797C6A7EF09050C.title: "Der große Konvoi"
+	quest.77FBC97C0C879CB8.quest_desc: ["Baut gemeinsam eine Windfalle: Sie kondensiert die Feuchtigkeit der Luft. Sie ist das Herz des Teamlagers."]
+	quest.77FBC97C0C879CB8.title: "Die Windfalle"
+	quest.783D684761EC5511.quest_desc: ["Beweis, dass du Shai-Hulud die Stirn geboten hast."]
+	quest.783D684761EC5511.title: "Wurmzähne"
+	quest.794853A4E5854B35.quest_desc: ["Eine Spice-Eruption zieht stets den Wurm an. Ein Späher, einige Sammler, und weg, bevor er eintrifft."]
+	quest.794853A4E5854B35.title: "Erste Ernte"
+	quest.796F2F3377672667.quest_desc: ["Wie Paul und Jessica: Flieh per Ornithopter in die Tiefwüste und schließe dich den Fremen an."]
+	quest.796F2F3377672667.title: "Flucht in die Wüste"
+	quest.7A9E5264B3593AC9.quest_desc: ["Die heilige Klinge, aus einem Zahn Shai-Huluds geschnitzt. Ein gezogenes Crysmesser kehrt nicht in die Scheide zurück, ohne Blut vergossen zu haben."]
+	quest.7A9E5264B3593AC9.title: "Das Crysmesser"
+	quest.7AEEED8C1C884531.quest_desc: ["Der Imperator fordert das Spice von Arrakis. Jede Tributlieferung setzt die imperiale Steuer auf null zurück: Vergehen drei Tage ohne Tribut, landen die Sardaukar. Liefere ihn an die Raumgilde: Im Gegenzug verkauft sie ihre Baupläne. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."]
+	quest.7AEEED8C1C884531.title: "Das imperiale Dekret"
+	quest.7B979F6068F4E3C1.quest_desc: ["Beweis, dass du Shai-Hulud die Stirn geboten hast."]
+	quest.7B979F6068F4E3C1.title: "Wurmzähne"
+	quest.7BBF9EDD63F363A9.quest_desc: ["Die Gilde öffnet ihre Routen: Der interstellare Export ist freigeschaltet. Der Bauplan erlaubt dir den Bau des Raketentriebwerks (Deployer an einem Triebwerksrahmen)."]
+	quest.7BBF9EDD63F363A9.title: "Bauplan: Gildenlizenz"
+	quest.7D0C3D68870EEF18.quest_desc: ["Arrakis gehört dem, der das Spice beherrscht. Drei Mächte streiten darum. Wähle EINE: Dein Eid öffnet ihre Geschichte, die anderen bleiben verschlossen. Einigt euch im Team… oder auch nicht."]
+	quest.7D0C3D68870EEF18.title: "Drei Wege"
+	quest.7D0C8107E1E85139.quest_desc: ["Die Fremen geben das Wasser der Toten dem Stamm zurück. Gewinne auch das der Wüstenkreaturen zurück."]
+	quest.7D0C8107E1E85139.title: "Todesdestille"
+	quest.7D1570970CDE3302.quest_desc: ["Die höchste Prüfung der Fremen: den Wurm reiten."]
+	quest.7D1570970CDE3302.title: "Die Maker-Haken"
+	quest.7D8DC557A60D86B4.quest_desc: ["Schaltet das Schneidrad und das Bohrlager frei (Deployer an einem Bohrer oder einem mechanischen Lager)."]
+	quest.7D8DC557A60D86B4.title: "Bauplan: Erntemaschine"
+	quest.7ECC0A40F196DB86.quest_desc: ["Stilgar beobachtet dich. Bei den Fremen gehört das Wasser eines Mannes dem Stamm. Bring Wasser zum Sietch."]
+	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
+	quest.7ECFCB3501A1D549.quest_desc: ["Das Wasser der Toten wird zu Ringen, die die Fremen als Reichtum tragen. Schmiede deinen ersten Ring."]
+	quest.7ECFCB3501A1D549.title: "Wasserringe"
+	quest.7EEEF101901E719A.quest_desc: ["Schaltet den verstellbaren Brenner und die Winde frei (Deployer an einem Blaze-Brenner oder einer Seilrolle)."]
+	quest.7EEEF101901E719A.title: "Bauplan: Carryall"
+	quest.7F8E70B9B8C389CE.quest_desc: ["Teilt die Beute des Kolosses: den Sandsturm in der Flasche und den Schädel des Überrests."]
+	quest.7F8E70B9B8C389CE.title: "Relikte des Wächters"
+	quest.7FD12B09A3C27A69.quest_desc: ["Das Fundament der gesamten Create-Industrie."]
+	quest.7FD12B09A3C27A69.title: "Mechanische Presse"
+}

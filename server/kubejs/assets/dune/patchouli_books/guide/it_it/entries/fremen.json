@@ -1,0 +1,16 @@
+{
+ "name": "I Fremen",
+ "icon": "dunemm:crysknife",
+ "category": "dune:coop",
+ "sortnum": 10,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "I Fremen giudicano le tue azioni.$(br2)$(l)+1$() per ogni Harkonnen ucciso, $(l)+3$() per ogni Sardaukar, $(l)+5$() per aver cavalcato il verme. Uccidere un Fremen: $(l)-50$().$(br2)Furtivo + clic destro con questa guida: mostra la tua reputazione."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Gradi: Straniero, Amico del Sietch (10), Fratello d'acqua (25), Fedaykin (50).$(br2)Da 5 punti, le $(l)carovane Fremen$() attraversano il deserto di notte. Scambiano acqua contro spezia, poi uncini, tute distillanti e kris in base al tuo grado."
+  }
+ ]
+}

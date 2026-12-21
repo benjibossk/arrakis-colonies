@@ -1,0 +1,12 @@
+{
+ "name": "Créer une équipe",
+ "icon": "minecraft:player_head",
+ "category": "dune:coop",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Ouvre ton inventaire et clique sur le bouton $(l)Équipes$() (icône FTB en haut à gauche).$(br2)Crée ton équipe, puis invite tes amis depuis la même fenêtre. Ils acceptent avec le bouton qui apparaît."
+  }
+ ]
+}

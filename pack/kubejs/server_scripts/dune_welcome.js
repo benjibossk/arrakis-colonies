@@ -1,9 +1,9 @@
 // Arrival on Arrakis: explanatory text + starter kit (once per player)
 const GUIDE_BOOK = () => Item.of('patchouli:guide_book', '[patchouli:book="dune:guide"]')
 function showGuide(p) {
-  p.tell(Text.gold('══════ Bienvenue sur Arrakis ══════'))
-  p.tell(Text.yellow('Ouvre le Guide d\'Arrakis (clic droit) : eau, ver, épice, tempêtes, équipes. Le livre de quêtes suit ta progression.'))
-  p.tell(Text.gold('Après le crash, le chapitre « Le serment » te fera choisir ta faction : Fremen, Atréides ou Harkonnen. Chacune a son histoire.'))
+  p.tell(TR('welcome.header').color('gold'))
+  p.tell(TR('welcome.guide').color('yellow'))
+  p.tell(TR('welcome.oath').color('gold'))
 }
 
 PlayerEvents.loggedIn(e => {
@@ -14,10 +14,10 @@ PlayerEvents.loggedIn(e => {
     ;[GUIDE_BOOK(), 'ftbquests:book', 'legendarysurvivaloverhaul:canteen', '4x legendarysurvivaloverhaul:purified_water_bottle', '8x minecraft:bread', 'minecraft:torch']
       .forEach(i => p.give(i))
     e.server.runCommandSilent(`title ${p.username} title {"text":"Arrakis","color":"gold"}`)
-    e.server.runCommandSilent(`title ${p.username} subtitle {"text":"Dune, la planète des sables","color":"yellow"}`)
-    e.server.tell(Text.gold(`${p.username} vient d'arriver sur Arrakis.`))
+    e.server.runCommandSilent(`title ${p.username} subtitle ${TJ('welcome.subtitle', 'yellow')}`)
+    e.server.tell(TR('welcome.arrived', p.username).color('gold'))
   } else {
-    p.tell(Text.yellow('De retour sur Arrakis.'))
+    p.tell(TR('welcome.back').color('yellow'))
   }
 })
 

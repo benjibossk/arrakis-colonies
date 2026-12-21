@@ -1,10 +1,10 @@
 {
   "sapho": {
     "title": {
-      "text": "Jus de sapho"
+      "translate": "dune.skill.mentat.sapho.title"
     },
     "description": {
-      "text": "Éveil de l'esprit. +1 chance."
+      "translate": "dune.skill.mentat.sapho.description"
     },
     "icon": {
       "type": "item",
@@ -32,10 +32,10 @@
   },
   "calcul": {
     "title": {
-      "text": "Calcul des trajectoires"
+      "translate": "dune.skill.mentat.calcul.title"
     },
     "description": {
-      "text": "Portée d'interaction avec les entités +0,5 bloc."
+      "translate": "dune.skill.mentat.calcul.description"
     },
     "icon": {
       "type": "item",
@@ -63,10 +63,10 @@
   },
   "observation": {
     "title": {
-      "text": "Observation fine"
+      "translate": "dune.skill.mentat.observation.title"
     },
     "description": {
-      "text": "+1 chance supplémentaire."
+      "translate": "dune.skill.mentat.observation.description"
     },
     "icon": {
       "type": "item",
@@ -94,10 +94,10 @@
   },
   "poison": {
     "title": {
-      "text": "Connaissance des poisons"
+      "translate": "dune.skill.mentat.poison.title"
     },
     "description": {
-      "text": "+1 dégât d'attaque (lame enduite)."
+      "translate": "dune.skill.mentat.poison.description"
     },
     "icon": {
       "type": "item",
@@ -125,10 +125,10 @@
   },
   "chaumurky": {
     "title": {
-      "text": "Chaumurky"
+      "translate": "dune.skill.mentat.chaumurky.title"
     },
     "description": {
-      "text": "Poison dissimulé. +1,5 dégât d'attaque."
+      "translate": "dune.skill.mentat.chaumurky.description"
     },
     "icon": {
       "type": "item",
@@ -156,10 +156,10 @@
   },
   "antidote": {
     "title": {
-      "text": "Antidotes"
+      "translate": "dune.skill.mentat.antidote.title"
     },
     "description": {
-      "text": "Immunité acquise. +4 PV max."
+      "translate": "dune.skill.mentat.antidote.description"
     },
     "icon": {
       "type": "item",
@@ -187,10 +187,10 @@
   },
   "projection": {
     "title": {
-      "text": "Projection mentale"
+      "translate": "dune.skill.mentat.projection.title"
     },
     "description": {
-      "text": "Portée d'interaction avec les entités +0,5 bloc."
+      "translate": "dune.skill.mentat.projection.description"
     },
     "icon": {
       "type": "item",
@@ -218,10 +218,10 @@
   },
   "analyse": {
     "title": {
-      "text": "Analyse tactique"
+      "translate": "dune.skill.mentat.analyse.title"
     },
     "description": {
-      "text": "+10 % vitesse d'attaque."
+      "translate": "dune.skill.mentat.analyse.description"
     },
     "icon": {
       "type": "item",
@@ -249,10 +249,10 @@
   },
   "prescience": {
     "title": {
-      "text": "Prescience calculée"
+      "translate": "dune.skill.mentat.prescience.title"
     },
     "description": {
-      "text": "+2 chance."
+      "translate": "dune.skill.mentat.prescience.description"
     },
     "icon": {
       "type": "item",
@@ -280,10 +280,10 @@
   },
   "maitre_assassin": {
     "title": {
-      "text": "Maître assassin"
+      "translate": "dune.skill.mentat.maitre_assassin.title"
     },
     "description": {
-      "text": "Thufir Hawat aurait approuvé. +2 dégâts."
+      "translate": "dune.skill.mentat.maitre_assassin.description"
     },
     "icon": {
       "type": "item",

@@ -1,0 +1,16 @@
+{
+ "name": "샤이훌루드",
+ "icon": "sandworm_mod:sandworm_tooth",
+ "category": "dune:survie",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "깊은 모래 위를 걸으면 웜이 끌려옵니다. 가능하면 바위 위에 머무십시오."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "모래 위에 설치한 $(l)썸퍼$()는 웜을 당신에게서 멀리 불러냅니다.$(br2)$(l)메이커 갈고리$()를 손에 들고 웜에 다가가 우클릭하면 올라탑니다."
+  }
+ ]
+}

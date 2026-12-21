@@ -1,27 +1,27 @@
 {
- "name": "Le serment",
+ "name": "The oath",
  "icon": "minecraft:writable_book",
  "category": "dune:coop",
  "sortnum": 5,
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Après le crash, le chapitre $(l)Le serment$() du livre de quêtes te fait choisir ton camp. Le choix est définitif : un second serment est refusé.$(br2)Ton équipe partage sa progression : mettez-vous d'accord avant de jurer."
+   "text": "After the crash, the $(l)The Oath$() chapter of the quest book makes you choose your side. The choice is final: a second oath is refused.$(br2)Your team shares its progress: agree among yourselves before swearing."
   },
   {
    "type": "patchouli:text",
    "title": "Fremen",
-   "text": "Le peuple du désert. Ils gardent l'eau des morts, chevauchent Shai-Hulud et attendent le Lisan al-Gaib.$(br2)Départ : $(l)+15$() de réputation fremen, un literjon. Histoire : sietch Tabr, Stilgar, le krys, le rêve de Liet-Kynes."
+   "text": "The people of the desert. They keep the water of the dead, ride Shai-Hulud and await the Lisan al-Gaib.$(br2)Start: $(l)+15$() Fremen reputation, a literjon. Story: Sietch Tabr, Stilgar, the crysknife, Liet-Kynes' dream."
   },
   {
    "type": "patchouli:text",
-   "title": "Atréides",
-   "text": "La Maison du duc Leto, venue de Caladan recevoir le fief d'Arrakis, qui est un piège.$(br2)Départ : $(l)+5$(), une épée de plastacier. Histoire : Arrakeen, Gurney, Hawat, Duncan Idaho, la trahison de Yueh."
+   "title": "Atreides",
+   "text": "The House of Duke Leto, come from Caladan to receive the fief of Arrakis, which is a trap.$(br2)Start: $(l)+5$(), a plasteel sword. Story: Arrakeen, Gurney, Hawat, Duncan Idaho, Yueh's betrayal."
   },
   {
    "type": "patchouli:text",
    "title": "Harkonnen",
-   "text": "La Maison du baron Vladimir, maîtres de l'épice par la peur. Les Fremen te haïssent ($(l)-50$()) : pas de caravane.$(br2)Départ : un pistolet maula. Histoire : Carthag, Rabban, Piter de Vries, l'arène de Feyd-Rautha, le tribut à Giedi Prime."
+   "text": "The House of Baron Vladimir, masters of the spice through fear. The Fremen hate you ($(l)-50$()): no caravans.$(br2)Start: a maula pistol. Story: Carthag, Rabban, Piter de Vries, Feyd-Rautha's arena, the tribute to Giedi Prime."
   }
  ]
 }

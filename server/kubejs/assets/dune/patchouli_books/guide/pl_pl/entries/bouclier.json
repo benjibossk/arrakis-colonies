@@ -1,0 +1,12 @@
+{
+ "name": "Tarcza Holtzmana",
+ "icon": "minecraft:shield",
+ "category": "dune:survie",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Tarcza zatrzymuje pociski i strzały.$(br2)Ale na pustyni jej szum doprowadza czerwia do szału: przyjdzie po ciebie. Zdejmij ją na piasku."
+  }
+ ]
+}
