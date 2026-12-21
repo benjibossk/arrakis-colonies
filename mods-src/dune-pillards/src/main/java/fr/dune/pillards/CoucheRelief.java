@@ -25,7 +25,7 @@ import net.minecraft.world.entity.LivingEntity;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Pieces described in JSON, attached to the bones of the raider's humanoid model. */
+/** Pieces decrites en JSON, accrochees aux os du modele humanoide du pillard. */
 class CoucheRelief<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
     private static final String[] OS = {"head", "body", "right_arm", "left_arm", "right_leg", "left_leg"};
     private record Tissu(ModelPart part, String anim, float force, float repos) {}
@@ -101,7 +101,7 @@ class CoucheRelief<T extends LivingEntity, M extends HumanoidModel<T>> extends R
             dessiner(pose, buf.getBuffer(RenderType.eyes(lueur)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, m.young);
     }
 
-    /** Child: same proportions as AgeableListModel (head x0.75, body x0.5), otherwise the relief floats around the body. */
+    /** Enfant : memes proportions que AgeableListModel (tete x0.75, corps x0.5), sinon le relief flotte autour du corps. */
     private void dessiner(PoseStack pose, VertexConsumer vc, int light, int overlay, boolean enfant) {
         if (!enfant) {
             racine.render(pose, vc, light, overlay);
