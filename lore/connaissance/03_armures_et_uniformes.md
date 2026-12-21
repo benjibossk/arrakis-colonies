@@ -1,56 +1,56 @@
-# 3. Armures et uniformes
+# 3. Armour and uniforms
 
-F = `https://dune.fandom.com/wiki/`. Les images sont dans `../planches/`. Les remarques marquées [vu] viennent de l'examen à l'œil des images de ces planches.
+F = `https://dune.fandom.com/wiki/`. The images are in `../planches/`. Remarks marked [seen] come from examining those plates by eye.
 
-## Règle générale
-Pas de cotte de mailles, de plastron de fer ni d'or massif. Le bouclier Holtzman fait le gros de la défense [livre] : l'armure est donc une couche ajustée sous un champ, ou une distille dans le désert [déduit].
+## General rule
+No chain mail, iron breastplate or solid gold. The Holtzman shield does most of the defending [book]: armour is therefore a fitted layer under a field, or a stillsuit in the desert [deduced].
 
-## Harkonnen (planches 01 à 07)
-**Matière et forme**
-- Cuir texturé comme une carapace d'insecte. [film 2021] https://www.thewrap.com/dune-costume-designers-jacqueline-west-bob-morgan/
-- Silhouettes sombres, anguleuses, osseuses ; casques en tête d'insecte ; influence H.R. Giger ; Piter en noir brillant, façon mante religieuse. [film 2021] https://costumedesignersguild.com/?p=8742
-- Armures fabriquées à Budapest pour le second film. [film 2024] https://www.motionpictures.org/ (mars 2024)
-- Coque laquée, pectoraux séparés, ventre côtelé. [film 2024] [vu]
+## Harkonnen (plates 01 to 07)
+**Material and shape**
+- Leather textured like an insect carapace. [film 2021] https://www.thewrap.com/dune-costume-designers-jacqueline-west-bob-morgan/
+- Dark, angular, bony silhouettes; insect-head helmets; H.R. Giger influence; Piter in glossy black, praying-mantis style. [film 2021] https://costumedesignersguild.com/?p=8742
+- Armour made in Budapest for the second film. [film 2024] https://www.motionpictures.org/ (March 2024)
+- Lacquered shell, separate pectorals, ribbed belly. [film 2024] [seen]
 
-**De la tête aux pieds**
-1. Tête : crâne pâle et nu, ou dôme fermé avec plaque frontale et respirateur à valve ronde.
-2. Épaules : grosses plaques empilées à ailettes. C'est la signature de la silhouette.
-3. Torse : bretelles en X, plastron, long pan ventral, turbine au dos.
-4. Bras : brassards à lamelles horizontales, gants noirs.
-5. Jambes : genouillère, plaque de tibia, sangles.
-6. **Bottes : noires ou gris-noir, à deux sangles. Aucune botte dorée dans toutes les images examinées.** [vu]
+**Head to toe**
+1. Head: pale bare skull, or closed dome with a forehead plate and a respirator with a round valve.
+2. Shoulders: large stacked finned plates. This is the silhouette's signature.
+3. Torso: X-shaped straps, breastplate, long belly flap, turbine on the back.
+4. Arms: bracers with horizontal slats, black gloves.
+5. Legs: knee guard, shin plate, straps.
+6. **Boots: black or grey-black, with two straps. No golden boots in any of the images examined.** [seen]
 
-**Palette** : `#0B0F12` `#1E1E18` `#21262B` `#3C3C34` `#505048` `#6D6D65`. Rouge `#BE1E2D` réservé aux bannières et à de petits accents.
+**Palette**: `#0B0F12` `#1E1E18` `#21262B` `#3C3C34` `#505048` `#6D6D65`. Red `#BE1E2D` reserved for banners and small accents.
 
-**Or** : filets laiton du lourd, chevrons de ceinture de l'assaut, manchette de gantelet, et rien d'autre [jeu] [vu]. Rester sous 5 % de la surface.
+**Gold**: brass trim on the heavy, belt chevrons on the assault, gauntlet cuff, and nothing else [game] [seen]. Stay under 5% of the surface.
 
-**Interdit** : armure vanilla (fer, or, netherite) visible, même une seule pièce ; bottes ou jambières dorées ; cornes ; pointes médiévales.
+**Forbidden**: any visible vanilla armour (iron, gold, netherite), even a single piece; golden boots or greaves; horns; medieval spikes.
 
-## Atréides (planches 08 à 10)
-- Vert et noir, faucon rouge. [livre] F/House_Atreides
-- Armure massive inspirée des Templiers ; aimants au lieu de boutons. [film 2021] thewrap, lien ci-dessus
-- Influence Romanov et vert profond sur Caladan ; sable et gris sur Arrakis. [film 2021] https://www.slashfilm.com/652203/ ; costumedesignersguild
-- Sur Arrakis : gris-noir et vert sauge ; l'or seulement en galon ou en garde de rapière. [vu]
+## Atreides (plates 08 to 10)
+- Green and black, red hawk. [book] F/House_Atreides
+- Massive Templar-inspired armour; magnets instead of buttons. [film 2021] thewrap, link above
+- Romanov influence and deep green on Caladan; sand and grey on Arrakis. [film 2021] https://www.slashfilm.com/652203/ ; costumedesignersguild
+- On Arrakis: grey-black and sage green; gold only as braid or on a rapier guard. [seen]
 
-## Corrino et Sardaukar (planches 14 à 16)
-| Version | Aspect |
+## Corrino and Sardaukar (plates 14 to 16)
+| Version | Look |
 |---|---|
-| [livre] | gris et noir, garnitures d'or, F/House_Corrino |
-| [film 2021] | combinaison blanche matelassée salie, traces rouges, casque à vitre sombre et respirateur, suspenseur au dos [vu] |
-| [jeu] | gris-bleu, masque et genouillères laiton, cape rouge, Bator à panache [vu] |
+| [book] | grey and black, gold trim, F/House_Corrino |
+| [film 2021] | soiled quilted white jumpsuit, red marks, dark-visored helmet and respirator, suspensor on the back [seen] |
+| [game] | grey-blue, brass mask and knee guards, red cape, plumed Bator [seen] |
 
-- Les costumes sardaukar étaient les plus complexes, faits par FBFX à Londres. [film 2021/2024] https://www.filmindependent.org/blog/how-medieval-times-and-spanish-romanticism-inspired-the-sartorial-visuals-of-dune-part-two/
-- C'est la **seule** armée où du métal doré visible est justifié (masque, genouillères), hors tenue de cour.
+- The Sardaukar costumes were the most complex, made by FBFX in London. [film 2021/2024] https://www.filmindependent.org/blog/how-medieval-times-and-spanish-romanticism-inspired-the-sartorial-visuals-of-dune-part-two/
+- This is the **only** army where visible gilded metal is justified (mask, knee guards), court dress aside.
 
-## Fremen (planches 11 à 13)
-- Distille gris-brun, robe sable, chèche. Voir fiche 5.
-- Inspiration : Touaregs et David Lean. [film 2021] thewrap
-- Chèches d'environ 23 m de gaze sable. [film 2024] filmindependent
-- Fedaykin du jeu : bottes crème à dorées, seule famille dans ce cas. [jeu] [vu] À éviter quand même : la distille sert à se cacher. [déduit]
+## Fremen (plates 11 to 13)
+- Grey-brown stillsuit, sand robe, scarf. See sheet 5.
+- Inspiration: Tuaregs and David Lean. [film 2021] thewrap
+- Scarves of about 23 m of sand-coloured gauze. [film 2024] filmindependent
+- The game's Fedaykin: cream to golden boots, the only family in that case. [game] [seen] Still to be avoided: the stillsuit is for hiding. [deduced]
 
-## Contrebandiers (planches 17 à 19)
-- Pièces de Maisons différentes repeintes, foulard, masque à gaz, bottes lacées. [jeu] [vu]
-- La tenue « assaut » du jeu est or vif : **ne pas la copier**.
+## Smugglers (plates 17 to 19)
+- Repainted pieces from different Houses, scarf, gas mask, laced boots. [game] [seen]
+- The game's "assault" outfit is bright gold: **do not copy it**.
 
 ## Bene Gesserit
-- Robes noires, voiles ; inspirations tarot et échecs. [film 2021] thewrap
+- Black robes, veils; tarot and chess inspirations. [film 2021] thewrap

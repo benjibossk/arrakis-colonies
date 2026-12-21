@@ -8,7 +8,7 @@ StartupEvents.registry('item', e => {
   e.create('dune:maker_hook').displayName('Maker Hook').maxStackSize(1)
   e.create('dune:thumper').displayName('Thumper').maxStackSize(16)
 
-  // Drapeaux des Maisons : grand mat, etendard porte, fanion (rendu 3D par le mod dune_pillards)
+  // House flags: great mast, carried standard, pennant (3D rendering by the dune_pillards mod)
   const maisons = { harkonnen: 'Harkonnen', atreides: 'Atreides', fremen: 'Fremen', corrino: 'Corrino', contrebande: 'Smuggler' }
   Object.keys(maisons).forEach(m => {
     e.create('dune:mat_' + m).displayName(maisons[m] + ' Flagpole').maxStackSize(16)
@@ -16,7 +16,7 @@ StartupEvents.registry('item', e => {
     e.create('dune:fanion_' + m).displayName(maisons[m] + ' Pennant').maxStackSize(16)
   })
 
-  // Lames : [nom, palier, degats, vitesse, durabilite]
+  // Blades: [name, tier, damage, speed, durability]
   const lames = {
     lame_harkonnen: ['Harkonnen Cleaver', 'iron', 5, -2.8, 700],
     lame_sardaukar: ['Sardaukar Blade', 'diamond', 4, -2.4, 1200],
@@ -33,12 +33,12 @@ StartupEvents.registry('item', e => {
   e.create('dune:fusil_lasgun').displayName('Lasgun').maxStackSize(1)
 })
 
-// Piège à vent : bloc du camp, condense l'eau (logique dans server_scripts/dune_survival.js)
+// Wind trap: camp block, condenses water (logic in server_scripts/dune_survival.js)
 StartupEvents.registry('block', e => {
   e.create('dune:windtrap').displayName('Windtrap')
     .soundType('metal').hardness(3).resistance(6).requiresTool(true)
     .tagBlock('minecraft:mineable/pickaxe')
-  // Sable tambour : résonne sous les pas et appelle le ver. Sable mou : on s'y enfonce.
+  // Drum sand: resonates underfoot and calls the worm. Soft sand: you sink into it.
   e.create('dune:drum_sand').displayName('Drum Sand')
     .soundType('sand').hardness(0.6).tagBlock('minecraft:mineable/shovel')
   e.create('dune:soft_sand').displayName('Soft Sand')

@@ -1,4 +1,4 @@
-"""Planche d'apercu hors jeu : apercu_relief.py <sortie.png> <assets dune_pillards> <assets minecolonies> <maison=prefixe,...> <classe=metier,...> [yaw]"""
+"""Off-game preview sheet: apercu_relief.py <output.png> <dune_pillards assets> <minecolonies assets> <house=prefix,...> <class=job,...> [yaw]"""
 import sys, json, math
 import numpy as np
 from PIL import Image

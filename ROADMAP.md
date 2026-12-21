@@ -1,103 +1,103 @@
-# Roadmap — modpack Dune coop (MC 1.21.1 NeoForge)
+# Roadmap — Dune co-op modpack (MC 1.21.1 NeoForge)
 
-Sources : research/01 (mods), 02 (univers), 03 (stack), 04 (écarts lore), 05 (Dune: Awakening).
-Principe : réutiliser les mods existants, les améliorer en KubeJS ; Create pour toute la tech ; PvE coop.
+Sources: research/01 (mods), 02 (universe), 03 (stack), 04 (lore gaps), 05 (Dune: Awakening).
+Principle: reuse existing mods and improve them with KubeJS; Create for all the tech; PvE co-op.
 
-## Phase 1 — Socle (FAIT)
-- [x] Pack packwiz + serveur NeoForge, Create 6 + Aeronautics, Ad Astra, dunemm, Sandworms, survie (LSO)
-- [x] Dimension Arrakis 5 biomes, sans eau libre
-- [x] Objets KubeJS : tôle de plastacier, bouclier, anneaux d'eau, literjon, crochets, marteleur
-- [x] Quêtes FTB d'équipe : 8 chapitres (crash -> eau -> camp -> plastacier -> épice -> tribut -> machines -> au-delà)
-- [x] Épice = monnaie de progression : tribut impérial, schémas de la Guilde achetés en épice, export répétable
-- [x] Harkonnen : pillards retexturés/renommés, butin épice/plastacier
-- [x] Taxe impériale : 3 jours sans tribut -> raid Sardaukar
-- [~] Boards véhicules (ornithoptère, moissonneuse) : en attente de validation, puis reconstruction
+## Phase 1 — Foundation (DONE)
+- [x] packwiz pack + NeoForge server, Create 6 + Aeronautics, Ad Astra, dunemm, Sandworms, survival (LSO)
+- [x] Arrakis dimension with 5 biomes, no free-standing water
+- [x] KubeJS items: plastanium sheet, shield, water rings, literjon, hooks, thumper
+- [x] Team FTB quests: 8 chapters (crash -> water -> camp -> plastanium -> spice -> tribute -> machines -> beyond)
+- [x] Spice = progression currency: imperial tribute, Guild blueprints bought with spice, repeatable export
+- [x] Harkonnen: retextured/renamed pillagers, spice/plastanium loot
+- [x] Imperial tax: 3 days without tribute -> Sardaukar raid
+- [~] Vehicle boards (ornithopter, harvester): awaiting validation, then rebuild
 
-## Phase 2 — Survie Arrakis (prochain)
-- [x] Piège à vent fonctionnel (bloc qui produit de l'eau la nuit / selon le vent)
-- [~] Distille de la mort (literjon sur ennemis) (cadavre -> eau)
-- [x] Bouclier Holtzman actif (bloque projectiles rapides, attire le ver)
-- [x] Marteleur qui appelle le ver ; crochets pour le chevaucher et le diriger au regard (à tester en jeu)
-- [x] Bloom d'épice (événement : explosion qui fait apparaître un champ d'épice)
-- [x] Tempête de Coriolis (dégâts + visibilité)
+## Phase 2 — Surviving Arrakis (next)
+- [x] Working windtrap (block that produces water at night / depending on wind)
+- [~] Death distill (literjon on enemies) (corpse -> water)
+- [x] Active Holtzman shield (blocks fast projectiles, attracts the worm)
+- [x] Thumper that calls the worm; hooks to ride it and steer it by gaze (to be tested in game)
+- [x] Spice bloom (event: explosion that makes a spice field appear)
+- [x] Coriolis storm (damage + visibility)
 
-## Phase 3 — Factions et PNJ (Easy NPC)
-- [ ] Fremen : sietch, marchands d'eau, maître du ver (quêtes de réputation)
-- [ ] Sardaukar en PNJ Easy NPC (skin dédié) à la place des husks
-- [ ] Atréides (Arrakeen), Guilde/CHOAM (comptoir des schémas en PNJ), contrebandiers
-- [ ] Avant-postes Harkonnen (bunkers noirs) à la place des tours de pillards
-- [x] Choix de faction au départ (chapitre « Le serment ») + 3 histoires tirées des romans (Fremen, Atréides, Harkonnen)
-- [x] Réputation des 3 factions (Fremen, Atréides, Harkonnen) + caravanes de marchands par faction
+## Phase 3 — Factions and NPCs (Easy NPC)
+- [ ] Fremen: sietch, water merchants, worm master (reputation quests)
+- [ ] Sardaukar as Easy NPC NPCs (dedicated skin) instead of husks
+- [ ] Atreides (Arrakeen), Guild/CHOAM (blueprint counter as an NPC), smugglers
+- [ ] Harkonnen outposts (black bunkers) instead of pillager towers
+- [x] Faction choice at the start (chapter "The Oath") + 3 stories drawn from the novels (Fremen, Atreides, Harkonnen)
+- [x] Reputation for the 3 factions (Fremen, Atreides, Harkonnen) + merchant caravans per faction
 
-## Phase 4 — Monde et lieux
-- [ ] Structures : sietch, Arrakeen, Carthag, stations écologiques, épaves
-- [x] Sable tambour, sable mou, marche sans rythme (bled : plus tard)
-- [ ] Planètes Caladan / Giedi Prime / Kaitain habillées (structures, PNJ)
+## Phase 4 — World and places
+- [ ] Structures: sietch, Arrakeen, Carthag, ecological stations, wrecks
+- [x] Drum sand, soft sand, rhythm-free walking (bled: later)
+- [ ] Caladan / Giedi Prime / Kaitain planets dressed up (structures, NPCs)
 
-## Phase 5 — Endgame coop (inspiré Dune: Awakening)
-- [ ] Désert profond régénéré chaque semaine
-- [x] Tableau Landsraad hebdomadaire (objectifs d'équipe)
-- [ ] Rôles / écoles (Bene Gesserit, Mentat, Maître d'armes, Planétologue)
-- [x] Monnaie Solari (butin + change marchands)
-- [ ] Lasgun (+ explosion bouclier), chercheur-tueur
+## Phase 5 — Co-op endgame (inspired by Dune: Awakening)
+- [ ] Deep desert regenerated every week
+- [x] Weekly Landsraad board (team objectives)
+- [ ] Roles / schools (Bene Gesserit, Mentat, Swordmaster, Planetologist)
+- [x] Solari currency (loot + merchant change)
+- [ ] Lasgun (+ shield explosion), hunter-seeker
 
-## Inspiré de Dune: Awakening (recherche 2026-12-19)
-- [ ] Chaleur/soleil : surchauffe hors de l'ombre en désert (vérifier legendary-survival-overhaul d'abord)
-- [ ] Classes : 5 arbres (Bene Gesserit, Mentat, Ginaz, Planétologue, Troupier) via Pufferfish's Skills
-- [ ] Contrats répétables payés en Solari chez les marchands de faction
-- [ ] Taxe de base hebdo (Solari) sinon raid Sardaukar
-- [ ] Champs d'épice temporaires (spice blow) qui attirent le ver
-- [ ] Camps ennemis armés ([TACZ] NPCs) + boss désert (L_Ender's Cataclysm / EntityJS)
-- [ ] Stations écologiques : donjons à clé/puzzle
-- [ ] Tempêtes de sable (Advanced Weather), Désert profond régénéré
-- [ ] Véhicules : sandbike/buggy (Immersive Vehicles ou Create: Automotives)
+## Inspired by Dune: Awakening (research 2026-12-19)
+- [ ] Heat/sun: overheating outside shade in the desert (check legendary-survival-overhaul first)
+- [ ] Classes: 5 trees (Bene Gesserit, Mentat, Ginaz, Planetologist, Trooper) via Pufferfish's Skills
+- [ ] Repeatable contracts paid in Solari at faction merchants
+- [ ] Weekly base tax (Solari), otherwise a Sardaukar raid
+- [ ] Temporary spice fields (spice blow) that attract the worm
+- [ ] Armed enemy camps ([TACZ] NPCs) + desert boss (L_Ender's Cataclysm / EntityJS)
+- [ ] Ecological stations: key/puzzle dungeons
+- [ ] Sandstorms (Advanced Weather), regenerated Deep Desert
+- [ ] Vehicles: sandbike/buggy (Immersive Vehicles or Create: Automotives)
 
-## Phase 6 — Habillage des PNJ, bannières, partage (état au 2026-12-21)
-Légende : [x] fait et vérifié en jeu, [~] fait mais à vérifier ou incomplet, [ ] à faire.
+## Phase 6 — NPC dressing, banners, sharing (status as of 2026-12-21)
+Legend: [x] done and verified in game, [~] done but to be verified or incomplete, [ ] to do.
 
-### Habitants et gardes (mod client dune_pillards, reliefs 3D en couches)
-- [x] Village Harkonnen « Giedi » : 23/23 bâtiments, 25 habitants, noms roleplay, tenue Harkonnen 3D
-- [x] Armure Harkonnen 3D : soldat, tireur, capitaine, deux habitantes (vérifiés)
-- [x] Bottes vanilla masquées (plus de bottes dorées), bonnet de Noël disparu
-- [~] Garde Harkonnen (knight) : plaque pâle décentrée et taches rouges à corriger (agent en cours)
-- [ ] Têtes aléatoires déterministes (graine = identité) pour TOUTES les Maisons et TOUS les types : habitants h/f/enfants, gardes, soldats, tireurs, capitaines, nobles, métiers, visiteurs, pillards
-- [ ] Variation de taille légère par individu (hors enfants), si compatible hitbox et couches
-- [ ] Prénom fremen Bashar -> Bachir (agent en cours)
-- [ ] Habitants et armures des autres Maisons : Atréides, Fremen, Corrino, Contrebandiers (planches ap_*.png faites, rendu en jeu à faire)
-- [ ] Gardes NEEDS_ITEM, lames en main, soldat/capitaine tacznpcs vus de près, femmes, métiers, nobles
+### Inhabitants and guards (client mod dune_pillards, layered 3D reliefs)
+- [x] Harkonnen village "Giedi": 23/23 buildings, 25 inhabitants, roleplay names, 3D Harkonnen outfit
+- [x] 3D Harkonnen armour: soldier, shooter, captain, two female inhabitants (verified)
+- [x] Vanilla boots hidden (no more golden boots), Christmas hat gone
+- [~] Harkonnen guard (knight): off-centre pale plate and red stains to fix (agent in progress)
+- [ ] Deterministic random heads (seed = identity) for ALL Houses and ALL types: male/female/child inhabitants, guards, soldiers, shooters, captains, nobles, trades, visitors, pillagers
+- [ ] Slight per-individual size variation (except children), if compatible with hitbox and layers
+- [ ] Fremen first name Bashar -> Bachir (agent in progress)
+- [ ] Inhabitants and armour of the other Houses: Atreides, Fremen, Corrino, Smugglers (ap_*.png sheets done, in-game rendering to do)
+- [ ] NEEDS_ITEM guards, blades in hand, tacznpcs soldier/captain seen up close, women, trades, nobles
 
-### Pillards et armes
-- [x] Pillards harkonnen et sardaukar en armure 3D (6 types vérifiés)
-- [~] Armes 3D par couches : relief/arme_*.json faits, vérification arme par arme en jeu à faire
-- [ ] Autres Maisons : armes et armures
+### Pillagers and weapons
+- [x] Harkonnen and Sardaukar pillagers in 3D armour (6 types verified)
+- [~] Layered 3D weapons: relief/arme_*.json done, weapon-by-weapon in-game check to do
+- [ ] Other Houses: weapons and armour
 
-### Bannières
-- [x] Motifs dune:maison_X_toile, items mât/étendard/fanion, commandes /dune_drapeau /dune_mat /dune_reprend /dune_armer /dune_tenue
-- [x] Bannières sur les structures, reprise accroupie et pose murale codées
-- [ ] Test d'un vrai clic de joueur et de la pose murale
-- [ ] Porte-drapeaux avec soldats et raids ; drapeaux des autres Maisons
+### Banners
+- [x] Patterns dune:maison_X_toile, pole/standard/pennant items, commands /dune_drapeau /dune_mat /dune_reprend /dune_armer /dune_tenue
+- [x] Banners on structures, crouch pick-up and wall placement coded
+- [ ] Test with a real player click and wall placement
+- [ ] Standard bearers with soldiers and raids; flags of the other Houses
 
-### Lore et références
-- [x] Agent expert-lore-dune, 12 fiches de connaissance, 23 planches de référence (armes, armures, bâtiments)
-- [ ] Réponse sur les 4 mods CurseForge étudiés (rien à copier : ARR ; idées : quêtes par Maison et par version de l'histoire de Dune)
-- [ ] Quêtes FTB par Maison et par version de l'histoire (livre, films 1984/2021/2024)
+### Lore and references
+- [x] Agent expert-lore-dune, 12 knowledge sheets, 23 reference sheets (weapons, armour, buildings)
+- [ ] Answer on the 4 CurseForge mods studied (nothing to copy: ARR; ideas: quests per House and per version of the Dune story)
+- [ ] FTB quests per House and per version of the story (book, 1984/2021/2024 films)
 
-### Partage (GitHub / CurseForge)
-- [~] Dépôt de préparation D:\Dev\dune-modpack-github : copie nettoyée, README (EN/FR), CONTRIBUTING, guide IA (dossier ai/), visuels en cours
-- [ ] Mot de passe RCON en variable d'environnement (DUNE_RCON_PASSWORD) dans tools/
-- [ ] Remplacer les 5 textures de pillards dérivées de MineColonies (ARR) et 4 de villageois Minecraft
-- [ ] Trier les images de film dans lore/ (non publiables), vérifier licence des 363 plans Space Wars/Fortress
-- [ ] Décisions utilisateur : nom neutre du projet, licences (GPL-3.0 code, CC BY-SA 4.0 assets), contact, online-mode/liste blanche, ver des sables (LGPL-3.0)
-- [ ] Accord explicite de l'utilisateur AVANT création du dépôt GitHub et push
-- [ ] CurseForge : pas en l'état (licences, nom), à reprendre après nettoyage
+### Sharing (GitHub / CurseForge)
+- [~] Preparation repository D:\Dev\dune-modpack-github: cleaned copy, README (EN/FR), CONTRIBUTING, AI guide (ai/ folder), visuals in progress
+- [ ] RCON password in an environment variable (DUNE_RCON_PASSWORD) in tools/
+- [ ] Replace the 5 pillager textures derived from MineColonies (ARR) and 4 Minecraft villager textures
+- [ ] Sort the film images in lore/ (not publishable), check the licence of the 363 Space Wars/Fortress plans
+- [ ] User decisions: neutral project name, licences (GPL-3.0 code, CC BY-SA 4.0 assets), contact, online-mode/whitelist, sandworm (LGPL-3.0)
+- [ ] Explicit user agreement BEFORE creating the GitHub repository and pushing
+- [ ] CurseForge: not as it stands (licences, name), to revisit after cleanup
 
-### Divers
-- [ ] Charge serveur non mesurée ; combat colonie, épice, réputation écrits mais non vérifiés en jeu
-- [ ] Refaire PASSATION.md (périmé : dit « jamais lancé » et « rien de codé pour drapeaux ni armes »)
+### Miscellaneous
+- [ ] Server load not measured; colony combat, spice, reputation written but not verified in game
+- [ ] Rewrite PASSATION.md (outdated: says "never launched" and "nothing coded for flags or weapons")
 
-- [x] Depot public publie : https://github.com/benjibossk/arrakis-colonies (GPL-3.0 code, CC BY-SA 4.0 ressources, nom neutre Arrakis Colonies). Appel explicite aux vrais artistes, designers, mappeurs : l'IA ne fait que gagner du temps.
-- [ ] A faire : changer le mot de passe RCON du serveur reel, refaire en originaux les textures derivees de MineColonies/Minecraft, URL publique de pack.toml, test sur machine vierge, skills Blockbench (licence a verifier).
+- [x] Public repository published: https://github.com/benjibossk/arrakis-colonies (GPL-3.0 code, CC BY-SA 4.0 resources, neutral name Arrakis Colonies). Explicit call to real artists, designers and mappers: AI only saves time.
+- [ ] To do: change the real server's RCON password, redo the textures derived from MineColonies/Minecraft as originals, public URL for pack.toml, test on a clean machine, Blockbench skills (licence to check).
 
-### Ver des sables (note du 2026-12-21)
-- [ ] Remplacer la 3D du ver des sables du pack par celle de « Desert Behemoths: Sandworms! » (jellycarbonara, LGPL-3.0, modpacks autorises, GeckoLib + Lodestone + AAAParticles) si elle est meilleure : le jar du pack est `sandworm_mod` 1.2.0 (pack `sandworms-unofficial`), la page CurseForge n'annonce que 1.20.1. Comparer en jeu (captures cote a cote avec le ver DuneCraft) avant de decider.
-- [ ] Tester le declenchement : marcher ou courir dans le sable du desert doit appeler un ver au hasard qui attaque le joueur sans prevenir. Jamais verifie en jeu : tester sur Arrakis, avec et sans thumper, et regler la frequence.
+### Sandworm (note of 2026-12-21)
+- [ ] Replace the pack's sandworm 3D with the one from "Desert Behemoths: Sandworms!" (jellycarbonara, LGPL-3.0, modpacks allowed, GeckoLib + Lodestone + AAAParticles) if it is better: the pack's jar is `sandworm_mod` 1.2.0 (pack `sandworms-unofficial`), the CurseForge page only advertises 1.20.1. Compare in game (side-by-side screenshots with the DuneCraft worm) before deciding.
+- [ ] Test the trigger: walking or running on desert sand must call a random worm that attacks the player without warning. Never verified in game: test on Arrakis, with and without a thumper, and tune the frequency.

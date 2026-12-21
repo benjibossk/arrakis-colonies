@@ -1,6 +1,6 @@
-// La Voix (Bene Gesserit) : compétence Pufferfish « La Voix » -> tag dune_voix.
-// Le joueur regarde une cible (joueur ou créature, 12 blocs) et prononce l'ordre dans le chat.
-// Le vocal (Simple Voice Chat) sert au roleplay ; le chat déclenche l'effet.
+// The Voice (Bene Gesserit): Pufferfish skill "The Voice" -> dune_voix tag.
+// The player looks at a target (player or creature, 12 blocks) and speaks the order in chat.
+// Voice chat (Simple Voice Chat) is for roleplay; the chat triggers the effect.
 const VOIX_PORTEE = 12, VOIX_RECHARGE = 1200 // ticks
 const VOIX_ORDRES = [
   { mots: ['arrete', 'stop', 'immobile', 'halte'], nom: 'Arrête', fn: (c, t) => {

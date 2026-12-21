@@ -10,14 +10,14 @@ ServerEvents.recipes(e => {
     pattern: [' SSS ', 'SPEPS', 'SEBES', 'SPEPS', ' SSS '],
     key: { S: I('dune:plasteel_sheet'), P: I('create:precision_mechanism'), E: I('dunemm:spice'), B: I('minecraft:diamond_block') },
     result: { id: 'dune:holtzman_shield' } })
-  // marteleur : on utilise le bloc fonctionnel sandworm_mod:thumper (recette du mod)
+  // thumper: we use the functional block sandworm_mod:thumper (the mod's recipe)
   e.shaped('dune:windtrap', ['PBP', 'PTP', 'PSP'], { P: 'dune:plasteel_sheet', B: 'minecraft:iron_bars', T: 'create:fluid_tank', S: 'create:shaft' })
   e.shaped('dune:maker_hook', ['  P', ' S ', 'S  '], { P: 'dunemm:wormteeth', S: 'minecraft:stick' })
   e.shaped('3x dune:water_ring', [' C ', 'C C', ' C '], { C: 'minecraft:copper_ingot' })
   e.shapeless('dune:literjon', ['minecraft:glass_bottle', 'dunemm:plastic_fibers'])
 })
 
-// Armes et drapeaux des Maisons
+// House weapons and flags
 ServerEvents.recipes(e => {
   const P = 'dune:plasteel_sheet', F = 'minecraft:iron_ingot', B = 'minecraft:stick', C = 'minecraft:leather'
   const O = 'minecraft:gold_ingot', K = 'minecraft:copper_ingot'

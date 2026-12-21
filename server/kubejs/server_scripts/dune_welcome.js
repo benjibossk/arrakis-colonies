@@ -1,4 +1,4 @@
-// Arrivée sur Arrakis : texte d'explication + kit de départ (une seule fois par joueur)
+// Arrival on Arrakis: explanatory text + starter kit (once per player)
 const GUIDE_BOOK = () => Item.of('patchouli:guide_book', '[patchouli:book="dune:guide"]')
 function showGuide(p) {
   p.tell(Text.gold('══════ Bienvenue sur Arrakis ══════'))
@@ -6,7 +6,7 @@ function showGuide(p) {
   p.tell(Text.gold('Après le crash, le chapitre « Le serment » te fera choisir ta faction : Fremen, Atréides ou Harkonnen. Chacune a son histoire.'))
 }
 
-// Site du crash : épave d'ornithoptère + débris, construit une seule fois en (0,0) d'Arrakis
+// Crash site: ornithopter wreck + debris, built once at (0,0) on Arrakis
 const Heightmap = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 function crashSite(server) {
   const d = server.persistentData
@@ -16,7 +16,7 @@ function crashSite(server) {
   lvl.getChunk(0, 0); lvl.getChunk(-1, -1); lvl.getChunk(0, -1); lvl.getChunk(-1, 0)
   const y = lvl.getHeight(Heightmap.WORLD_SURFACE, 0, 0)
   const run = c => server.runCommandSilent('execute in dune:arrakis run ' + c)
-  // cratère et traînée de débris
+  // crater and debris trail
   run(`fill -6 ${y - 1} -6 6 ${y + 6} 6 air`)
   run(`fill -6 ${y - 2} -6 6 ${y - 2} 6 coarse_dirt replace sand`)
   run(`place template dune:ornithopter -3 ${y - 1} -3 clockwise_90`)
@@ -27,7 +27,7 @@ function crashSite(server) {
     run(`setblock ${x} ${h} ${z} campfire[lit=true,signal_fire=true]`) })
   ;[[4,4],[-3,-5],[9,-1]].forEach(([x, z]) => { const h = lvl.getHeight(Heightmap.WORLD_SURFACE, x, z)
     run(`setblock ${x} ${h - 1} ${z} netherrack`); run(`setblock ${x} ${h} ${z} fire`) })
-  // coffre de survie de l'épave
+  // survival chest from the wreck
   const ch = lvl.getHeight(Heightmap.WORLD_SURFACE, -6, -2)
   run(`setblock -6 ${ch} -2 chest[facing=east]{Items:[{Slot:0b,id:"minecraft:iron_ingot",count:6},{Slot:1b,id:"minecraft:copper_ingot",count:8},{Slot:2b,id:"minecraft:dried_kelp",count:16},{Slot:3b,id:"minecraft:string",count:8}]}`)
   run('forceload remove -16 -16 16 16')

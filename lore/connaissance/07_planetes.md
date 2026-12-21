@@ -1,23 +1,23 @@
-# 7. Planètes et lieux
+# 7. Planets and places
 
 F = `https://dune.fandom.com/wiki/`
 
-| Monde | Climat et matière | Idées de décor [déduit] | Source |
+| World | Climate and material | Set ideas [deduced] | Source |
 |---|---|---|---|
-| **Arrakis** (Dune) | désert total, système de Canopus, deux lunes, au moins 15 millions d'habitants en 10193 AG | roche ocre, dunes, pièges à vent | [livre] F/Arrakis |
-| **Giedi Prime** | industrielle, jour de 31,27 h, végétation presque morte, arènes | tours noires, fumée, huile, lumière blanche | [livre] F/Giedi_Prime |
-| **Caladan** | océan, pluie, riz pundi, vin, pêche | falaises, pierre grise, mousse, bois | [livre] F/Caladan |
-| **Salusa Secundus** | planète-prison dure, bêtes sauvages, extrêmes | boue, pierre sombre, camps | [livre] F/Salusa_Secundus |
-| **Kaitain** | capitale impériale, monde de paradis | palais clairs, or, jardins | [livre] F/Kaitain |
-| **Ix** | machines à la limite de l'interdit | ateliers cachés | [livre] F/Ix |
-| **Tleilax** | généticiens fermés | cuves, laboratoires | [livre] F/Tleilax |
-| **Ecaz** | bois-brouillard façonné par la pensée | bois précieux | [livre] F/Ecaz |
+| **Arrakis** (Dune) | total desert, Canopus system, two moons, at least 15 million inhabitants in 10193 AG | ochre rock, dunes, windtraps | [book] F/Arrakis |
+| **Giedi Prime** | industrial, 31.27 h day, nearly dead vegetation, arenas | black towers, smoke, oil, white light | [book] F/Giedi_Prime |
+| **Caladan** | ocean, rain, pundi rice, wine, fishing | cliffs, grey stone, moss, wood | [book] F/Caladan |
+| **Salusa Secundus** | harsh prison planet, wild beasts, extremes | mud, dark stone, camps | [book] F/Salusa_Secundus |
+| **Kaitain** | imperial capital, paradise world | bright palaces, gold, gardens | [book] F/Kaitain |
+| **Ix** | machines at the edge of the forbidden | hidden workshops | [book] F/Ix |
+| **Tleilax** | secretive geneticists | vats, laboratories | [book] F/Tleilax |
+| **Ecaz** | fog-wood shaped by thought | precious wood | [book] F/Ecaz |
 
-- Giedi Prime en noir et blanc sous un « soleil noir » : [film 2024] seulement.
-- Villes Harko et Barony : [étendu] et [jeu].
+- Giedi Prime in black and white under a "black sun": [film 2024] only.
+- Harko and Barony cities: [expanded] and [game].
 
-## Arrakis en détail
-- **Arrakeen** : première ville, siège des Atréides. **Carthag** : capitale harkonnen, à environ 200 km. [livre] F/Arrakeen, F/Carthag
-- **Mur-Bouclier** : montagnes du nord, jusqu'à 4 500 m, qui protègent des tempêtes. [livre] F/Shield_Wall
-- **Bassin de Hagga** : zone à l'intérieur du Mur-Bouclier ; départ dans Awakening. [livre] + [jeu] F/Hagga_Basin
-- **Tempête de Coriolis** : jusqu'à 700 km/h. [livre] F/Coriolis_storm
+## Arrakis in detail
+- **Arrakeen**: first city, Atreides seat. **Carthag**: Harkonnen capital, about 200 km away. [book] F/Arrakeen, F/Carthag
+- **Shield Wall**: northern mountains, up to 4,500 m, which shelter from storms. [book] F/Shield_Wall
+- **Hagga Basin**: area inside the Shield Wall; starting point in Awakening. [book] + [game] F/Hagga_Basin
+- **Coriolis storm**: up to 700 km/h. [book] F/Coriolis_storm

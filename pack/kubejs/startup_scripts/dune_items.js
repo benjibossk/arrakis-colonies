@@ -9,12 +9,12 @@ StartupEvents.registry('item', e => {
   e.create('dune:thumper').displayName('Thumper').maxStackSize(16)
 })
 
-// Piège à vent : bloc du camp, condense l'eau (logique dans server_scripts/dune_survival.js)
+// Wind trap: camp block, condenses water (logic in server_scripts/dune_survival.js)
 StartupEvents.registry('block', e => {
   e.create('dune:windtrap').displayName('Windtrap')
     .soundType('metal').hardness(3).resistance(6).requiresTool(true)
     .tagBlock('minecraft:mineable/pickaxe')
-  // Sable tambour : résonne sous les pas et appelle le ver. Sable mou : on s'y enfonce.
+  // Drum sand: resonates underfoot and calls the worm. Soft sand: you sink into it.
   e.create('dune:drum_sand').displayName('Drum Sand')
     .soundType('sand').hardness(0.6).tagBlock('minecraft:mineable/shovel')
   e.create('dune:soft_sand').displayName('Soft Sand')

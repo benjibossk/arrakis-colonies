@@ -1,4 +1,4 @@
-# NBT typé, lecture + écriture. compound = dict nom->[type,valeur]; liste = (type,[...])
+# Typed NBT, read + write. compound = dict name->[type,value]; list = (type,[...])
 import struct,io
 def load(b):
     f=io.BytesIO(b); r=f.read

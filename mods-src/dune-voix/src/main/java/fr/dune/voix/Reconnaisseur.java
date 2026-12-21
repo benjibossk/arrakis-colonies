@@ -9,7 +9,7 @@ import org.vosk.Recognizer;
 
 import java.io.IOException;
 
-/** Une session de reconnaissance (un joueur). Non thread-safe : à n'utiliser que depuis un seul thread. */
+/** A recognition session (one player). Not thread-safe: use from a single thread only. */
 public final class Reconnaisseur implements AutoCloseable {
     public static final float CONFIANCE_MIN = 0.6f;
     private final Recognizer rec;
@@ -20,7 +20,7 @@ public final class Reconnaisseur implements AutoCloseable {
         rec.setWords(true);
     }
 
-    /** PCM 48 kHz mono -> 16 kHz (moyenne de 3 échantillons = filtre passe-bas grossier). Renvoie un ordre si fin d'énoncé détectée par Vosk. */
+    /** PCM 48 kHz mono -> 16 kHz (average of 3 samples = crude low-pass filter). Returns a command if Vosk detects the end of an utterance. */
     public String accepte48k(short[] pcm48) {
         int n = pcm48.length / 3;
         short[] out = n <= buf16.length ? buf16 : new short[n];
@@ -32,14 +32,14 @@ public final class Reconnaisseur implements AutoCloseable {
         return rec.acceptWaveForm(pcm16, len) ? ordre(rec.getResult()) : null;
     }
 
-    /** Fin d'énoncé (silence) : force le résultat et réinitialise. */
+    /** End of utterance (silence): forces the result and resets. */
     public String fin() {
         String o = ordre(rec.getFinalResult());
         rec.reset();
         return o;
     }
 
-    /** Extrait le premier mot d'ordre suffisamment sûr d'un résultat JSON Vosk. */
+    /** Extracts the first sufficiently confident command word from a Vosk JSON result. */
     static String ordre(String json) {
         try {
             String j = Grammaire.depuisNatif(json);

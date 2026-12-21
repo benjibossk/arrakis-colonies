@@ -1,4 +1,4 @@
-# Lanceur client hors ligne (dossier DUNE_CLIENT_DIR) : télécharge libs/assets manquants puis lance NeoForge.
+# Offline client launcher (DUNE_CLIENT_DIR folder): downloads missing libs/assets then launches NeoForge.
 import json, os, sys, subprocess, urllib.request, hashlib, zipfile
 import os
 G = os.environ.get('DUNE_CLIENT_DIR') or sys.exit('DUNE_CLIENT_DIR absente'); JAVA = os.environ.get('JAVAW') or sys.exit('JAVAW (chemin de javaw) absente')

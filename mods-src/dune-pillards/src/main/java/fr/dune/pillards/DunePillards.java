@@ -20,7 +20,7 @@ import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
-/** Pose les tenues en relief decrites par relief/_regles.json. Relu a chaque rechargement des ressources (F3+T). */
+/** Applies the relief outfits described by relief/_regles.json. Re-read on every resource reload (F3+T). */
 @Mod(value = "dune_pillards", dist = Dist.CLIENT)
 public class DunePillards {
     static final Logger LOG = LogUtils.getLogger();
@@ -37,7 +37,7 @@ public class DunePillards {
 
     private static RenduObjets rendu;
 
-    /** Tout objet dune: dont le nom commence par un de ces mots est dessine par RenduObjets. */
+    /** Any dune: item whose name starts with one of these words is drawn by RenduObjets. */
     private static final java.util.regex.Pattern OBJETS = java.util.regex.Pattern.compile("(mat|etendard|fanion|lame|fusil)_\\w+");
 
     private static void objets(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) {
@@ -80,7 +80,7 @@ public class DunePillards {
         }
     }
 
-    /** Tenue choisie par la texture (citizen/maison/metier) et porte-drapeau pour un garde sur trois. */
+    /** Outfit chosen by texture (citizen/house/job) and flag-bearer for one guard in three. */
     @SuppressWarnings({"unchecked", "rawtypes"})
     static void habiller(LivingEntityRenderer lr, JsonObject maisons) {
         Map<String, CoucheRelief> parNom = new HashMap<>();

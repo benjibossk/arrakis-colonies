@@ -39,16 +39,16 @@ surface = {"type": "minecraft:sequence", "sequence": [
   {"type": "minecraft:condition", "if_true": biome("shield_wall"), "then_run": {"type": "minecraft:condition", "if_true": floor, "then_run": block("minecraft:smooth_red_sandstone")}},
   {"type": "minecraft:condition", "if_true": biome("salt_flats"), "then_run": {"type": "minecraft:condition", "if_true": floor, "then_run": block("minecraft:calcite")}},
   {"type": "minecraft:condition", "if_true": biome("polar_cap"), "then_run": {"type": "minecraft:condition", "if_true": floor, "then_run": block("minecraft:packed_ice")}},
-  # affleurements rocheux : là où le bruit de surface est fort, la roche perce le sable
+  # rocky outcrops: where the surface noise is strong, the rock pierces the sand
   {"type": "minecraft:condition", "if_true": biome("deep_desert", "erg"), "then_run": {"type": "minecraft:condition", "if_true": {"type": "minecraft:noise_threshold", "noise": "minecraft:surface", "min_threshold": 0.55, "max_threshold": 9}, "then_run":
     {"type": "minecraft:condition", "if_true": floor, "then_run": {"type": "minecraft:sequence", "sequence": [
       {"type": "minecraft:condition", "if_true": {"type": "minecraft:noise_threshold", "noise": "minecraft:gravel", "min_threshold": 0.0, "max_threshold": 9}, "then_run": block("minecraft:terracotta")},
       block("minecraft:smooth_sandstone")]}}}},
-  # montagnes rocheuses : falaises en pierre (minerais visibles), sommets en strates de terre cuite
+  # rocky mountains: stone cliffs (visible ores), peaks in terracotta strata
   {"type": "minecraft:condition", "if_true": {"type": "minecraft:not", "invert": biome("polar_cap", "salt_flats")}, "then_run": {"type": "minecraft:sequence", "sequence": [
     {"type": "minecraft:condition", "if_true": {"type": "minecraft:steep"}, "then_run": {"type": "minecraft:condition", "if_true": {"type": "minecraft:y_above", "anchor": {"absolute": 78}, "surface_depth_multiplier": 0, "add_stone_depth": False}, "then_run": block("minecraft:stone")}},
     {"type": "minecraft:condition", "if_true": {"type": "minecraft:y_above", "anchor": {"absolute": 100}, "surface_depth_multiplier": 1, "add_stone_depth": True}, "then_run": {"type": "minecraft:bandlands"}}]}},
-  # sable en surface (épaisseur variable), puis grès, puis pierre / deepslate (default_block)
+  # surface sand (variable thickness), then sandstone, then stone / deepslate (default_block)
   {"type": "minecraft:condition", "if_true": {"type": "minecraft:stone_depth", "offset": 4, "surface_type": "floor", "add_surface_depth": True, "secondary_depth_range": 4}, "then_run": block("minecraft:sand")},
   {"type": "minecraft:condition", "if_true": {"type": "minecraft:stone_depth", "offset": 10, "surface_type": "floor", "add_surface_depth": True, "secondary_depth_range": 6}, "then_run": block("minecraft:sandstone")},
   {"type": "minecraft:condition", "if_true": {"type": "minecraft:vertical_gradient", "random_name": "deepslate", "true_at_and_below": {"absolute": 0}, "false_at_and_above": {"absolute": 8}}, "then_run": block("minecraft:deepslate")},
@@ -67,7 +67,7 @@ w(f"{ns}/worldgen/noise_settings/arrakis.json", {"sea_level": -64, "disable_mob_
       "argument1": {"type": "minecraft:y_clamped_gradient", "from_y": 40, "to_y": 140, "from_value": 1.2, "to_value": -1.2},
       "argument2": {"type": "minecraft:add", "argument1": "minecraft:overworld/base_3d_noise",
         "argument2": {"type": "minecraft:add", "argument1": {"type": "minecraft:mul", "argument1": 0.6, "argument2": "minecraft:overworld/ridges"},
-          # pseudo-montagnes : massifs rocheux épars (bruit 2D seuillé)
+          # pseudo-mountains: scattered rocky massifs (thresholded 2D noise)
           "argument2": {"type": "minecraft:mul", "argument1": 3.0, "argument2": {"type": "minecraft:max", "argument1": 0.0, "argument2": {"type": "minecraft:add", "argument1": -0.35,
             "argument2": {"type": "minecraft:noise", "noise": "minecraft:ridge", "xz_scale": 0.7, "y_scale": 0.0}}}}}}}},
     "vein_toggle": z, "vein_ridged": z, "vein_gap": z},

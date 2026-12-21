@@ -1,5 +1,5 @@
-"""Bannieres des plans MineColonies : motif ou rouge uni -> toile de la Maison (forme vanilla). Les noires unies restent des tentures.
-usage : python -I -X utf8 tools/bannieres_plan.py <dossier de plans> <maison>"""
+"""Banners of the MineColonies plans: pattern or plain red -> House cloth (vanilla shape). Plain black ones stay as hangings.
+usage : python -I -X utf8 tools/bannieres_plan.py <plans folder> <house>"""
 import sys,os,struct,gzip,copy
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import nbtrw

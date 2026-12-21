@@ -1,5 +1,5 @@
-"""Drapeaux des Maisons : textures (tissu + embleme en surepaisseur), motifs de banniere, planche.
-Usage : python -I -X utf8 drapeaux.py <assets dune_pillards> <kubejs client> <kubejs serveur> <planche.png>"""
+"""House flags: textures (cloth + raised emblem), banner patterns, sheet.
+Usage : python -I -X utf8 drapeaux.py <dune_pillards assets> <kubejs client> <kubejs server> <sheet.png>"""
 import os, sys, json, math, glob, random
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -9,7 +9,7 @@ REF = os.environ.get('DRAPEAUX_REF', 'ref_drapeaux_*')
 
 
 def masque(w, h, dessin):
-    """Dessin en coordonnees texel, surechantillonne puis seuille : bords nets de pixel art."""
+    """Drawing in texel coordinates, supersampled then thresholded: crisp pixel-art edges."""
     i = Image.new('L', (w * SS, h * SS), 0)
     d = ImageDraw.Draw(i)
     dessin(lambda pts, v=255: d.polygon([(x * SS, y * SS) for x, y in pts], fill=v),
@@ -22,26 +22,26 @@ def sym(p, cx, pts, v=255):
     p([(cx - x, y) for x, y in pts], v)
 
 
-# ------------------------------------------------------------ emblemes (cx, cy, e = echelle)
+# ------------------------------------------------------------ emblems (cx, cy, e = scale)
 def faucon_at(cx, cy, e):
-    """Faucon stylise : ailes levees en bandes de plumes separees, tete de profil, queue en eventail."""
+    """Stylised falcon: raised wings in separate feather bands, head in profile, fanned tail."""
     def f(p, c):
         s = lambda pts, v=255: sym(p, cx, [(x * e, cy + y * e) for x, y in pts], v)
         q = lambda pts, v=255: p([(cx + x * e, cy + y * e) for x, y in pts], v)
-        # quatre plumes par aile, de la plus haute a la plus basse
+        # four feathers per wing, from the highest to the lowest
         s([(3, -3), (9, -9), (20, -19), (23, -19), (21, -13), (10, -3), (4, 2)])
         s([(4, 3.2), (11, -2), (21.5, -11.5), (22, -8), (12, 2), (4, 7)])
         s([(4, 8.2), (12, 3.2), (21, -5.5), (20, -1), (12, 6.5), (4, 11)])
         s([(4, 12.2), (12, 7.7), (18.5, 2), (16, 7), (10, 11.5), (4, 14.5)])
-        q([(-3, -4), (3, -4), (3, 13), (0, 17), (-3, 13)])          # corps
-        s([(0, 16.5), (3, 14.5), (8, 22), (4.5, 21), (3, 24), (0, 21)])  # queue
-        q([(-3, -5), (-3, -10), (0, -13), (3.5, -12), (8, -8.5), (4, -8), (3, -5)])  # tete
-        q([(1, -10.8), (2.8, -10.2), (1, -9.4)], 0)                 # oeil
+        q([(-3, -4), (3, -4), (3, 13), (0, 17), (-3, 13)])          # body
+        s([(0, 16.5), (3, 14.5), (8, 22), (4.5, 21), (3, 24), (0, 21)])  # tail
+        q([(-3, -5), (-3, -10), (0, -13), (3.5, -12), (8, -8.5), (4, -8), (3, -5)])  # head
+        q([(1, -10.8), (2.8, -10.2), (1, -9.4)], 0)                 # eye
     return f
 
 
 def faucon_ds(cx, cy, e, quoi):
-    """Armee du desert : faucon en V, cercles concentriques derriere la tete."""
+    """Desert army: V-shaped falcon, concentric circles behind the head."""
     def f(p, c):
         s = lambda pts, v=255: sym(p, cx, [(x * e, cy + y * e) for x, y in pts], v)
         q = lambda pts, v=255: p([(cx + x * e, cy + y * e) for x, y in pts], v)
@@ -57,7 +57,7 @@ def faucon_ds(cx, cy, e, quoi):
 
 
 def lion(cx, cy, e):
-    """Corrino : lion d'or de face, criniere en rayons, couronne a trois pointes."""
+    """Corrino: golden lion seen from the front, radiating mane, three-pointed crown."""
     def f(p, c):
         s = lambda pts, v=255: sym(p, cx, [(x * e, cy + y * e) for x, y in pts], v)
         q = lambda pts, v=255: p([(cx + x * e, cy + y * e) for x, y in pts], v)
@@ -70,27 +70,27 @@ def lion(cx, cy, e):
         c(cx, cy, 10.6 * e)
         c(cx, cy, 9.4 * e, 0)
         q([(-7.5, -6), (7.5, -6), (7, 2), (4, 8), (0, 10), (-4, 8), (-7, 2)])
-        s([(1.8, -2.4), (6, -3.6), (5.4, -1), (2.4, -.4)], 0)        # yeux
-        s([(0, 3), (2.6, 3), (.8, 5), (.8, 6.4), (3.4, 7.2), (0, 7.4)], 0)  # museau
-        q([(-9, -11), (-11, -20), (-5.5, -15), (0, -23), (5.5, -15), (11, -20), (9, -11)])  # couronne
+        s([(1.8, -2.4), (6, -3.6), (5.4, -1), (2.4, -.4)], 0)        # eyes
+        s([(0, 3), (2.6, 3), (.8, 5), (.8, 6.4), (3.4, 7.2), (0, 7.4)], 0)  # muzzle
+        q([(-9, -11), (-11, -20), (-5.5, -15), (0, -23), (5.5, -15), (11, -20), (9, -11)])  # crown
         q([(-8, -13.4), (8, -13.4), (8, -12.4), (-8, -12.4)], 0)
     return f
 
 
 def lames(cx, cy, e):
-    """Contrebandiers : deux krys croises sous le croissant de la premiere lune."""
+    """Smugglers: two crossed krys under the crescent of the first moon."""
     def f(p, c):
         c(cx, cy - 13 * e, 6.2 * e)
         c(cx, cy - 16 * e, 5.4 * e, 0)
         for sg in (1, -1):
             r = lambda pts, v=255: p([(cx + sg * x * e, cy + y * e) for x, y in pts], v)
-            r([(-13, 19), (-10.5, 21), (-5, 14.5), (-7.5, 12.5)])     # manche
-            r([(-10, 10), (-8.5, 9), (-2, 15.5), (-3.5, 17)])         # garde
-            r([(-7, 11.5), (-4, 14.3), (13, -2), (18, -12), (9.5, -5)])  # lame courbe
+            r([(-13, 19), (-10.5, 21), (-5, 14.5), (-7.5, 12.5)])     # handle
+            r([(-10, 10), (-8.5, 9), (-2, 15.5), (-3.5, 17)])         # guard
+            r([(-7, 11.5), (-4, 14.3), (13, -2), (18, -12), (9.5, -5)])  # curved blade
     return f
 
 
-# ------------------------------------------------------------ tissu
+# ------------------------------------------------------------ cloth
 def hexa(c): return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
 
 
@@ -101,7 +101,7 @@ def poser(im, m, c): im.paste(Image.new('RGBA', im.size, hexa(c) + (255,)), (0, 
 
 
 def tisser(im, graine, force):
-    """Trame et usure par teintes franches, sans degrade."""
+    """Weave and wear in flat tints, no gradient."""
     r = random.Random(graine)
     px = im.load()
     taches = [(r.uniform(0, im.width), r.uniform(0, im.height), r.uniform(3, 9)) for _ in range(int(force * 14))]
@@ -127,7 +127,7 @@ def franger(im, graine, prof, cote):
 
 
 def pointe(im, prof):
-    """Bas en V, comme la banniere Harkonnen."""
+    """V-shaped bottom, like the Harkonnen banner."""
     px = im.load()
     for x in range(im.width):
         lim = im.height - abs(x + .5 - im.width / 2) / (im.width / 2) * prof
@@ -136,7 +136,7 @@ def pointe(im, prof):
 
 
 def ref_hk(w, h):
-    """La banniere de reference, reduite et seuillee : masque du rouge."""
+    """The reference banner, downscaled and thresholded: red mask."""
     i = Image.open(glob.glob(REF)[0]).convert('RGB')
     r = i.split()[0].point(lambda v: 255 if v > 100 else 0)
     b = r.getbbox()
@@ -187,13 +187,13 @@ def co():
     d.rectangle([5, 0, 5, h], fill=hexa('24103a')); d.rectangle([w - 6, 0, w - 6, h], fill=hexa('24103a'))
     e = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     poser(e, masque(w, h, lion(24, 38, .98)), 'd9ad48')
-    def bas(p, c):                                      # trois griffures, rappel des Sardaukar
+    def bas(p, c):                                      # three claw marks, a nod to the Sardaukar
         for k in (-1, 0, 1):
             x = 24 + k * 9
             p([(x + 2.4, 66), (x + 4, 67), (x - 1, 95), (x - 4, 99)])
     poser(e, masque(w, h, bas), 'b3202a')
     px = im.load()
-    for x in range(w):                                  # galon dore qui suit la pointe
+    for x in range(w):                                  # golden braid following the point
         lim = h - abs(x + .5 - w / 2) / (w / 2) * 14
         for y in range(h):
             if lim - 4 < y: px[x, y] = hexa('c79a3a') + (255,)
@@ -206,7 +206,7 @@ def ct():
     im = plein(w, h, '4a3a31')
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, w, 13], fill=hexa('2c2725')); d.rectangle([0, h - 14, w, h], fill=hexa('2c2725'))
-    d.rectangle([66, 30, 84, 46], fill=hexa('6b5238'))   # piece rapportee, cousue
+    d.rectangle([66, 30, 84, 46], fill=hexa('6b5238'))   # sewn-on patch
     for x in range(66, 85, 3): d.point([(x, 30), (x, 46)], fill=hexa('c2a878'))
     for y in range(30, 47, 3): d.point([(66, y), (84, y)], fill=hexa('c2a878'))
     e = Image.new('RGBA', (w, h), (0, 0, 0, 0))
@@ -220,10 +220,10 @@ MAISONS = {'harkonnen': (hk, 'v', .35), 'atreides': (at, 'h', .3), 'fremen': (fr
 
 
 def fanion(im, e, sens):
-    """Petit fanion triangulaire : couleurs de la Maison, embleme seul."""
+    """Small triangular pennant: House colours, emblem only."""
     w, h = 48, 28
     b = e.crop((0, 0, 48, 62)) if sens == 'v' else e
-    if sens == 'v' and im.getpixel((24, 60))[0] < 90 and im.getpixel((24, 60))[2] < 60:   # Harkonnen : belier noir sur rouge
+    if sens == 'v' and im.getpixel((24, 60))[0] < 90 and im.getpixel((24, 60))[2] < 60:   # Harkonnen: black ram on red
         fond, trait = 'b01d28', '121214'
         m = masque_belier()
     else:
@@ -260,14 +260,14 @@ def main():
     for n, (f, sens, usure) in MAISONS.items():
         im, e = f()
         fa, fe = fanion(im, e, sens)
-        a = im.split()[3]                               # l'embleme ne depasse jamais du tissu use
+        a = im.split()[3]                               # the emblem never extends past the worn cloth
         e.putalpha(Image.composite(e.split()[3], Image.new('L', e.size, 0), a))
         for nom, t, u in ((n, im, usure), (n + '_embleme', e, usure / 2), ('fanion_' + n, fa, usure), ('fanion_' + n + '_embleme', fe, 0)):
             tisser(t, nom, u).save(tex / (nom + '.png'))
         infos[n] = {'sens': sens, 'taille': im.size}
         vues.append((Image.alpha_composite(im, e), Image.alpha_composite(fa, fe)))
     (assets / 'drapeaux.json').write_text(json.dumps(infos))
-    # Objets : le mod dessine lui-meme (builtin/entity)
+    # Items: the mod draws them itself (builtin/entity)
     for k in (cli, srv):
         d = k / 'assets/dune/models/item'; d.mkdir(parents=True, exist_ok=True)
         for n in MAISONS:
@@ -285,7 +285,7 @@ def main():
     s.save(planche)
 
 
-# Hampe : haut-gauche sombre, haut-droit clair, bas-gauche accent, bas-droit pierre du socle
+# Pole: top-left dark, top-right light, bottom-left accent, bottom-right base stone
 HAMPES = {'harkonnen': ('1b1b20', '3a3a42', 'a01722', '2c2a2c'), 'atreides': ('2b2a24', '8a6a3a', 'd4d6d2', '6d6a5c'), 'fremen': ('5a3b22', 'a07a4c', 'd9c9a0', 'b0824e'),
           'corrino': ('4a3a6a', 'd8b04a', 'efe6d0', 'c4b490'), 'contrebande': ('33281f', '6f5338', '8d8a80', '6b5a48')}
 
@@ -303,7 +303,7 @@ def hampes(tex):
 
 
 def motifs(cli, srv):
-    """Motifs de banniere vanilla (teintes par colorant) : tissu 20x40 en (1,1) sur 64, ici x4."""
+    """Vanilla banner patterns (tints per dye): 20x40 cloth at (1,1) on 64, here x4."""
     k = 4; w, h = 20 * k, 40 * k
     cx = w / 2
     r = ref_hk(w - 8, h - 8)
@@ -319,9 +319,9 @@ def motifs(cli, srv):
     }
     for n, m in liste.items():
         t = Image.new('RGBA', (64 * k, 64 * k), (0, 0, 0, 0))
-        for ox in (1, 22):                              # face et revers
+        for ox in (1, 22):                              # front and back
             t.paste(Image.new('RGBA', (w, h), (255, 255, 255, 255)), (ox * k, k), m)
-        # bouclier : face 12x22 en (1,1) sur 64
+        # shield: 12x22 face at (1,1) on 64
         b = Image.new('RGBA', (64 * k, 64 * k), (0, 0, 0, 0))
         mb = m.resize((10 * k, 20 * k), Image.BOX).point(lambda v: 255 if v > 110 else 0)
         b.paste(Image.new('RGBA', mb.size, (255, 255, 255, 255)), (2 * k, 2 * k), mb)
@@ -333,23 +333,23 @@ def motifs(cli, srv):
             (d / f'maison_{n}.json').write_text(json.dumps({'asset_id': f'dune:maison_{n}', 'translation_key': f'block.dune.banner.{n}'}))
 
 
-# ------------------------------------------------------------ toiles completes au format de la banniere vanilla
+# ------------------------------------------------------------ complete cloths in the vanilla banner format
 def toiles():
-    """Une toile verticale 80x160 par Maison, prete a poser sur la banniere du jeu."""
+    """One vertical 80x160 cloth per House, ready to be placed on the vanilla banner."""
     w, h = 80, 160
     r = {}
-    # Harkonnen : la banniere de reference telle quelle, belier noir et chevrons rouges
+    # Harkonnen: the reference banner as is, black ram and red chevrons
     i = plein(w, h, '121214')
     m = Image.new('L', (w, h), 0); m.paste(ref_hk(w - 8, h - 8), (4, 4))
     poser(i, m, 'b01d28'); r['harkonnen'] = i, .3
-    # Atreides : vert, bandes noires bordees d'argent, faucon blanc
+    # Atreides: green, black bands edged in silver, white falcon
     i = plein(w, h, '1f4a40'); d = ImageDraw.Draw(i)
     d.rectangle([0, 0, 2, h], fill=hexa('16362f')); d.rectangle([w - 3, 0, w, h], fill=hexa('16362f'))
     for a, b in ((8, 23), (h - 24, h - 9)):
         d.rectangle([0, a, w, b], fill=hexa('101614'))
         d.rectangle([0, a - 3, w, a - 2], fill=hexa('c9ccc4')); d.rectangle([0, b + 2, w, b + 3], fill=hexa('c9ccc4'))
     poser(i, masque(w, h, faucon_at(40, 76, 1.55)), 'd4d8d0'); r['atreides'] = i, .25
-    # Armee du desert : ocre use, cercles clairs, faucon rouille
+    # Desert army: worn ochre, light circles, rust falcon
     i = plein(w, h, '5a3f24'); d = ImageDraw.Draw(i)
     d.rectangle([4, 4, w - 5, h - 5], fill=hexa('b08a4e'))
     d.rectangle([7, 7, w - 8, h - 8], outline=hexa('9c7740'), width=2)
@@ -357,7 +357,7 @@ def toiles():
     poser(i, masque(w, h, faucon_ds(40, 74, 1.4, 'faucon')), '8a3a1c')
     for k in range(3): poser(i, masque(w, h, lambda p, c: p([(40 - 18 + k * 5, 122 + k * 9), (40, 130 + k * 9), (58 - k * 5, 122 + k * 9), (58 - k * 5, 125 + k * 9), (40, 133 + k * 9), (22 + k * 5, 125 + k * 9)])), '8a3a1c')
     r['fremen'] = i, .9
-    # Corrino : pourpre imperial, galons et lion d'or, griffures des Sardaukar
+    # Corrino: imperial purple, braids and golden lion, Sardaukar claw marks
     i = plein(w, h, '3a1a55'); d = ImageDraw.Draw(i)
     d.rectangle([0, 0, w - 1, h - 1], outline=hexa('c79a3a'), width=4)
     d.rectangle([7, 7, w - 8, h - 8], outline=hexa('24103a'), width=2)
@@ -367,7 +367,7 @@ def toiles():
             x = 41 + k * 15
             p([(x + 4, 96), (x + 7, 98), (x - 2, 141), (x - 7, 147)])
     poser(i, masque(w, h, griffes), 'b3202a'); r['corrino'] = i, .15
-    # Contrebandiers : toile brune rapiecee, krys croises sous la lune
+    # Smugglers: patched brown cloth, crossed krys under the moon
     i = plein(w, h, '4a3a31'); d = ImageDraw.Draw(i)
     d.rectangle([0, 0, w, 20], fill=hexa('2c2725')); d.rectangle([0, h - 21, w, h], fill=hexa('2c2725'))
     for x0, y0, x1, y1, c in ((52, 112, 74, 134, '6b5238'), (6, 26, 24, 42, '5b4a3c')):
@@ -384,7 +384,7 @@ def bannieres(tex, cli, srv, planche):
     for j, (n, im) in enumerate(toiles().items()):
         bord = im.getpixel((1, 80))
         t = Image.new('RGBA', (64 * k, 64 * k), (0, 0, 0, 0))
-        t.paste(Image.new('RGBA', (42 * k, 41 * k), bord), (0, 0))      # tranches de la toile
+        t.paste(Image.new('RGBA', (42 * k, 41 * k), bord), (0, 0))      # edges of the cloth
         for ox in (1, 22): t.paste(im, (ox * k, k))
         t.save(tex / f'toile_{n}.png')
         b = Image.new('RGBA', (64 * k, 64 * k), (0, 0, 0, 0))

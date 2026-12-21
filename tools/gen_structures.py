@@ -1,6 +1,6 @@
-"""Structures de worldgen d'Arrakis : sietch Fremen, forteresse Harkonnen, épave de moissonneuse.
-Écrit les templates .nbt + structure / template_pool / structure_set / tags de biomes dans le datapack.
-Les PNJ sont posés en entités minecraft:marker (Tags dune_spawn + faction) ; dune_camps.js les remplace par des PNJ.
+"""Worldgen structures of Arrakis: Fremen sietch, Harkonnen fortress, harvester wreck.
+Writes the .nbt templates + structure / template_pool / structure_set / biome tags into the datapack.
+NPCs are placed as minecraft:marker entities (Tags dune_spawn + faction); dune_camps.js replaces them with NPCs.
 Usage : python gen_structures.py <datapack_root>"""
 import json, os, sys, random
 from nbtlib import File, Compound, List, Int, String, Double
@@ -46,7 +46,7 @@ class T:
 
 A = 'minecraft:air'
 
-# ---------- Sietch Fremen : butte rocheuse creusée, entrée cachée, salle commune ----------
+# ---------- Fremen sietch: hollowed rocky butte, hidden entrance, common hall ----------
 def sietch():
     t = T(); R = 13
     rocks = ['minecraft:smooth_red_sandstone', 'minecraft:red_sandstone', 'minecraft:terracotta', 'minecraft:orange_terracotta']
@@ -56,20 +56,20 @@ def sietch():
             if d > R: continue
             h = int(14 * (1 - (d / R) ** 2) + rnd.randint(0, 2)) if d < R - .5 else 1
             for y in range(-3, h + 1): t.set(x, y, z, rnd.choice(rocks) if y > 0 else 'minecraft:red_sandstone')
-    # grande salle
+    # great hall
     t.fill(-8, 0, -8, 8, 6, 8, A)
     t.fill(-8, -1, -8, 8, -1, 8, 'minecraft:smooth_sandstone')
-    # couloir d'entrée en chicane (sud)
+    # winding entrance corridor (south)
     t.fill(-1, 0, 8, 1, 3, 11, A); t.fill(1, 0, 11, 6, 3, 13, A)
-    t.fill(-1, 0, 9, -1, 3, 9, 'minecraft:spruce_trapdoor[facing=east,half=bottom,open=true]')  # rideau
-    # citerne fermée (eau cachée, couverte de vitre)
+    t.fill(-1, 0, 9, -1, 3, 9, 'minecraft:spruce_trapdoor[facing=east,half=bottom,open=true]')  # curtain
+    # closed cistern (hidden water, covered with glass)
     t.fill(-3, -3, -3, 3, -1, 3, 'minecraft:smooth_sandstone'); t.fill(-2, -2, -2, 2, -1, 2, 'minecraft:water')
     t.fill(-2, -1, -2, 2, -1, 2, 'minecraft:cyan_stained_glass')
     t.set(0, 0, 0, 'minecraft:water_cauldron[level=3]')
-    # alcôves de couchage
+    # sleeping alcoves
     for x in (-7, -4, 4, 7):
         t.set(x, 0, -7, 'minecraft:brown_bed[facing=south,part=head]'); t.set(x, 0, -6, 'minecraft:brown_bed[facing=south,part=foot]')
-    # éclairage, tapis, stocks
+    # lighting, rugs, supplies
     for x, z in [(-7, 0), (7, 0), (0, 7), (0, -7), (-6, -6), (6, 6), (-6, 6), (6, -6)]: t.set(x, 5, z, 'minecraft:lantern[hanging=true]')
     t.fill(-5, 6, -5, 5, 6, 5, 'minecraft:red_sandstone')
     for x in range(-5, 6):
@@ -82,7 +82,7 @@ def sietch():
     for i, (x, z) in enumerate([(-4, 2), (4, 2), (-3, -4), (3, -4), (0, 4)]): t.mark(x, 0, z, 'fremen', 'fremen_chef' if i == 0 else 'fremen_g')
     t.save('sietch'); return t
 
-# ---------- Forteresse Harkonnen : enceinte noire, tours, caserne, silo d'épice ----------
+# ---------- Harkonnen fortress: black enclosure, towers, barracks, spice silo ----------
 def fort():
     t = T(); W = 14
     t.fill(-W, -1, -W, W, -1, W, 'minecraft:polished_blackstone')
@@ -94,32 +94,32 @@ def fort():
     for z in range(-W, W + 1, 2):
         for x in (-W, W): t.set(x, 5, z, 'minecraft:polished_blackstone_brick_wall')
     t.fill(-W + 1, 0, -W + 1, W - 1, 4, W - 1, A)
-    t.fill(-2, 0, W, 2, 3, W, 'minecraft:iron_bars')  # herse
+    t.fill(-2, 0, W, 2, 3, W, 'minecraft:iron_bars')  # portcullis
     t.fill(-1, 0, W, 1, 2, W, A)
     for sx in (-W, W):
-        for sz in (-W, W):  # tours d'angle
+        for sz in (-W, W):  # corner towers
             t.fill(sx - 2, 0, sz - 2, sx + 2, 9, sz + 2, 'minecraft:deepslate_bricks', hollow=True)
             t.fill(sx - 1, 1, sz - 1, sx + 1, 8, sz + 1, A)
             t.fill(sx - 2, 9, sz - 2, sx + 2, 9, sz + 2, 'minecraft:polished_blackstone')
             t.banner(sx, 10, sz, 'harkonnen'); t.set(sx + 2, 10, sz + 2, 'minecraft:lantern')
             t.mark(sx, 10, sz - 1, 'harkonnen', 'harkonnen_g')
-    # caserne
+    # barracks
     t.fill(-11, 0, -11, -2, 5, -4, 'minecraft:gray_concrete', hollow=True); t.fill(-11, 5, -11, -2, 5, -4, 'minecraft:red_concrete')
     t.fill(-7, 0, -4, -6, 2, -4, A)
     for x in range(-10, -2, 2):
         t.set(x, 1, -10, 'minecraft:red_bed[facing=south,part=head]'); t.set(x, 1, -9, 'minecraft:red_bed[facing=south,part=foot]')
     t.chest(-10, 1, -5, 'east', 'harkonnen'); t.set(-3, 3, -7, 'minecraft:redstone_lamp[lit=true]')
-    # silo d'épice
+    # spice silo
     for y in range(0, 9):
         for x in range(-3, 4):
             for z in range(-3, 4):
                 d = x * x + z * z
                 if 6 <= d <= 10: t.set(x + 7, y, z - 7, 'minecraft:orange_terracotta' if y % 3 else 'minecraft:iron_block')
     t.fill(5, 0, -9, 9, 0, -5, 'minecraft:orange_concrete_powder'); t.chest(7, 1, -7, 'north', 'harkonnen_epice')
-    # QG du capitaine
+    # captain HQ
     t.fill(2, 0, 3, 11, 6, 11, 'minecraft:blackstone_bricks', hollow=True); t.fill(6, 0, 3, 7, 2, 3, A)
     t.chest(10, 1, 10, 'west', 'harkonnen_capitaine'); t.set(4, 1, 10, 'minecraft:lectern'); t.set(6, 5, 7, 'minecraft:lantern[hanging=true]')
-    t.fill(-11, 0, 3, -3, 0, 11, 'minecraft:gray_concrete')  # aire de pose ornithoptère
+    t.fill(-11, 0, 3, -3, 0, 11, 'minecraft:gray_concrete')  # ornithopter landing pad
     t.fill(-7, 0, 7, -7, 0, 7, 'minecraft:red_concrete'); [t.set(x, 1, z, 'minecraft:lantern') for x, z in [(-11, 3), (-3, 3), (-11, 11), (-3, 11)]]
     for x, z in [(-6, -2), (0, -1), (3, 1), (-2, 6), (0, 12)]: t.mark(x, 0, z, 'harkonnen', 'harkonnen_g')
     t.mark(8, 1, 8, 'harkonnen', 'harkonnen_capitaine')
@@ -131,7 +131,7 @@ sietch(); fort()
 def w(p, o):
     os.makedirs(os.path.dirname(f'{D}/{p}'), exist_ok=True); json.dump(o, open(f'{D}/{p}', 'w'), indent=1)
 
-S = [  # nom, template, biomes, espacement, séparation, sel, adaptation
+S = [  # name, template, biomes, spacing, separation, salt, adaptation
     ('sietch', 'sietch', ['shield_wall', 'erg'], 28, 12, 51001, 'beard_box'),
     ('harkonnen_fort', 'harkonnen_fort', ['deep_desert', 'salt_flats'], 34, 14, 51002, 'beard_thin'),
     ('harvester_wreck', 'spice_harvester', ['deep_desert', 'erg'], 22, 8, 51003, 'beard_thin'),
@@ -148,7 +148,7 @@ for name, tpl, biomes, sp, sep, salt, adapt in S:
         'placement': {'type': 'minecraft:random_spread', 'spacing': sp, 'separation': sep, 'salt': salt}})
 print('ok')
 
-# ---------- tables de butin ----------
+# ---------- loot tables ----------
 def it(i, w, a, b): return {'type': 'minecraft:item', 'name': i, 'weight': w, 'functions': [{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': a, 'max': b}}]}
 LOOTS = {
     'sietch': [it('dunemm:spice', 4, 2, 8), it('minecraft:dried_kelp', 3, 3, 10), it('dune:solari', 2, 3, 12), it('minecraft:string', 2, 2, 6),

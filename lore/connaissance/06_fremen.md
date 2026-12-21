@@ -2,37 +2,37 @@
 
 F = `https://dune.fandom.com/wiki/`
 
-## Vie
-- **Sietch** : communauté dans des grottes ou des rochers. Exemple : Sietch Tabr, dont le Naib est Stilgar. [livre] F/Sietch, F/Sietch_Tabr
-- **Naib** : chef, « celui qui a juré de ne jamais être pris vivant ». [livre] F/Naib
-- Yeux d'Ibad : entièrement bleus à force d'épice. [livre] F/Spice_Melange
-- Origine : errants zensunni. [livre] F/Zensunni
+## Life
+- **Sietch**: community in caves or rocks. Example: Sietch Tabr, whose Naib is Stilgar. [book] F/Sietch, F/Sietch_Tabr
+- **Naib**: leader, "one who has sworn never to be taken alive". [book] F/Naib
+- Eyes of Ibad: entirely blue from the spice. [book] F/Spice_Melange
+- Origin: Zensunni wanderers. [book] F/Zensunni
 
-## Eau
-- L'eau du corps appartient à la tribu ; le **deathstill** la récupère sur les morts. [livre] F/Deathstill
-- **Anneaux d'eau** : jetons métalliques valant un volume d'eau, de 50 litres à 1/32 de drachme. [livre] F/Water_rings
-- Cracher devant quelqu'un est un don d'eau, donc un respect. (de mémoire, page non relue)
+## Water
+- The body's water belongs to the tribe; the **deathstill** recovers it from the dead. [book] F/Deathstill
+- **Water rings**: metal tokens worth a volume of water, from 50 litres to 1/32 of a drachm. [book] F/Water_rings
+- Spitting in front of someone is a gift of water, hence a mark of respect. (from memory, page not re-read)
 
 ## Religion
-- **Shai-Hulud** : le ver, sacré. Aussi « Vieil Homme du Désert », « Vieux Père Éternité ». [livre] F/Shai_Hulud
-- **Lisan al-Gaib** : « la voix du monde extérieur », prophète. **Mahdi** : le guide. [livre] F/Lisan_al_Gaib, F/Mahdi
-- Légendes semées par la Missionaria Protectiva du Bene Gesserit. [livre] F/Missionaria_Protectiva
-- **Eau de Vie** : fluide d'un petit ver noyé, transformé par une Révérende Mère. [livre] F/Water_of_Life
-- Le Sud très croyant opposé au Nord sceptique : accent du [film 2024], pas du roman. (à confirmer)
+- **Shai-Hulud**: the worm, sacred. Also "Old Man of the Desert", "Grandfather of the Desert". [book] F/Shai_Hulud
+- **Lisan al-Gaib**: "the voice from the outer world", prophet. **Mahdi**: the guide. [book] F/Lisan_al_Gaib, F/Mahdi
+- Legends sown by the Bene Gesserit Missionaria Protectiva. [book] F/Missionaria_Protectiva
+- **Water of Life**: fluid from a drowned little worm, transformed by a Reverend Mother. [book] F/Water_of_Life
+- The deeply believing South versus the sceptical North: an emphasis of the [film 2024], not of the novel. (to confirm)
 
-## Combat et droit
-- **Tahaddi** : défi à mort. **Amtal** : épreuve jusqu'à la limite. [livre] F/Tahaddi_challenge
-- **Ghanima** : prise de guerre, souvenir de combat. [livre] F/Ghanima
+## Combat and law
+- **Tahaddi**: challenge to the death. **Amtal**: trial to the limit. [book] F/Tahaddi_challenge
+- **Ghanima**: spoils of war, a keepsake from combat. [book] F/Ghanima
 
-## Petit vocabulaire
-| Mot | Sens |
+## Small vocabulary
+| Word | Meaning |
 |---|---|
-| Usul | la force de la base du pilier (nom de sietch de Paul) |
-| Muad'Dib | la souris du désert |
-| Sihaya | printemps du désert |
-| Faiseur | ver des sables |
-| Chakobsa | langue de chasse, langue rituelle |
-| Fedaykin | commando de la mort |
-| Kull wahad | juron d'étonnement (non sourcé ici) |
+| Usul | the strength of the base of the pillar (Paul's sietch name) |
+| Muad'Dib | the desert mouse |
+| Sihaya | desert spring |
+| Maker | sandworm |
+| Chakobsa | hunting language, ritual language |
+| Fedaykin | death commando |
+| Kull wahad | oath of astonishment (not sourced here) |
 
-Sources : F/Usul, F/Sihaya, F/Chakobsa, F/Fedaykin.
+Sources: F/Usul, F/Sihaya, F/Chakobsa, F/Fedaykin.

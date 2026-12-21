@@ -14,26 +14,26 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-/** Drapeaux des Maisons : la banniere du jeu (meme pied, meme forme, meme ondulation) avec la toile de la Maison.
- *  Repere : y vers le haut, bas du pied a l'origine, toile face a +z. */
+/** House flags: the vanilla banner (same pole, same shape, same waving) with the House's cloth.
+ *  Frame: y up, bottom of the pole at the origin, cloth facing +z. */
 final class Drapeau {
     static final Set<String> MAISONS = Set.of("harkonnen", "atreides", "fremen", "corrino", "contrebande");
     private static final ResourceLocation PIED = ResourceLocation.withDefaultNamespace("textures/entity/banner_base.png");
-    /** Hauteur d'une banniere du jeu, en blocs. */
+    /** Height of a vanilla banner, in blocks. */
     private static final float HAUT = 1.84f;
     private static final Map<String, ResourceLocation> TOILES = new HashMap<>();
     private static ModelPart modele;
 
     private Drapeau() {}
 
-    /** Les modeles sont recuits a chaque rechargement des ressources. */
+    /** The models are baked on every resource reload. */
     static void vider() { modele = null; }
 
     private static float echelle(String type) {
         return switch (type) { case "mat" -> 3f; case "fanion" -> .6f; case "porte" -> .8f; default -> 1f; };
     }
 
-    /** Hauteur du pied ajoutee sous la banniere. */
+    /** Pole height added below the banner. */
     private static float rallonge(String type) {
         return switch (type) { case "mat" -> 2f; case "porte" -> 1.72f; default -> 0; };
     }
@@ -46,7 +46,7 @@ final class Drapeau {
         ModelPart pied = modele.getChild("pole"), barre = modele.getChild("bar"), toile = modele.getChild("flag");
         float s = echelle(type), r = rallonge(type), k = s * 2 / 3;
         var bois = buf.getBuffer(RenderType.entitySolid(PIED));
-        if (r > 0) {                                             // le meme pied, etire jusqu'au sol
+        if (r > 0) {                                             // the same pole, stretched down to the ground
             float y = r / (42 / 16f);
             pose.pushPose();
             pose.translate(0, r * 12 / 42, 0);

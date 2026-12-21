@@ -1,5 +1,5 @@
-"""Remplace les bannieres d'origine deja construites (motifs Space Wars) par la toile d'une Maison.
-usage : bannieres_monde.py <dossier region> x0 z0 x1 z1 [maison]   sans maison : liste seulement. Imprime les commandes setblock."""
+"""Replaces the original banners already built (Space Wars patterns) with a House cloth.
+usage : bannieres_monde.py <region folder> x0 z0 x1 z1 [house]   without a house: list only. Prints the setblock commands."""
 import sys,os,struct,zlib,gzip,collections
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import nbtrw

@@ -1,53 +1,53 @@
-# 1. Maisons et hiérarchies
+# 1. Houses and hierarchies
 
-Étiquettes : voir `../README.md`. [livre] veut dire « attribué au roman par la source citée » ; le roman lui-même n'a pas été relu page à page.
+Labels: see `../README.md`. [book] means "attributed to the novel by the cited source"; the novel itself was not re-read page by page.
 F = `https://dune.fandom.com/wiki/`
 
-## L'ordre social
-- **Faufreluches** : système de classes rigide de l'Imperium. « A place for every man and every man in his place. » [livre] F/Faufreluches
-- **Landsraad** : assemblée des Grandes Maisons, contrepoids de l'Empereur. [livre] F/Landsraad
-- Trépied politique : Empereur, Landsraad, Guilde. La **CHOAM** tient l'économie (fiche 8). [livre] F/Spacing_Guild
-- **Kanly** : vendetta réglée par la Grande Convention. **Guerre des assassins** : forme limitée du conflit, qui épargne les passants. [livre] F/Kanly, F/War_of_Assassins
-- Monnaie : le **solari**. [livre] F/Solari
-- Datation : AG = après la Guilde. L'affaire d'Arrakis se passe en 10191 AG. [livre] F/Arrakeen
+## The social order
+- **Faufreluches**: the Imperium's rigid class system. "A place for every man and every man in his place." [book] F/Faufreluches
+- **Landsraad**: assembly of the Great Houses, counterweight to the Emperor. [book] F/Landsraad
+- Political tripod: Emperor, Landsraad, Guild. The **CHOAM** runs the economy (sheet 8). [book] F/Spacing_Guild
+- **Kanly**: vendetta regulated by the Great Convention. **War of Assassins**: a limited form of conflict that spares bystanders. [book] F/Kanly, F/War_of_Assassins
+- Currency: the **solari**. [book] F/Solari
+- Dating: AG = after the Guild. The Arrakis affair takes place in 10191 AG. [book] F/Arrakeen
 
-## Maison Harkonnen
-| Point | Fait | Canon |
+## House Harkonnen
+| Item | Fact | Canon |
 |---|---|---|
-| Siège | Giedi Prime (plus tard Gammu) | [livre] F/House_Harkonnen |
-| Chef | Baron Vladimir Harkonnen, titre de siridar-baron | [livre] |
-| Héritiers | Glossu « la Bête » Rabban, Feyd-Rautha | [livre] |
-| Mentat | Piter de Vries (mentat-assassin), puis Thufir Hawat, contraint | [livre] F/Piter_De_Vries |
-| Garde | Umman Kudu, capitaine, mort en 10191 ; puis Iakin Nefud | [livre] F/Umman_Kudu, F/Iakin_Nefud |
-| Capitale sur Arrakis | Carthag, environ 200 km au nord-est d'Arrakeen | [livre] F/Carthag |
-| Emblème | griffon, révélé dans *Heretics of Dune* (1984) | [livre] |
-| Emblème | tête de bélier : Dune Encyclopedia, repris par les jeux Westwood | [étendu] + [jeu] |
-| Emblème | forme abstraite tirée du soleil noir | [film 2021/2024] |
-| Couleurs | bleu et orange | [livre] F/House_Harkonnen (champ de fiche, passage du roman non vérifié) |
-| Couleurs | gris et noir | [film 2021/2024] F/House_Harkonnen/2021_film |
-| Physique | roux | [film 1984] |
-| Physique | glabres, blafards, dents noircies | [film 2021/2024] |
+| Seat | Giedi Prime (later Gammu) | [book] F/House_Harkonnen |
+| Leader | Baron Vladimir Harkonnen, title of siridar-baron | [book] |
+| Heirs | Glossu "the Beast" Rabban, Feyd-Rautha | [book] |
+| Mentat | Piter de Vries (mentat-assassin), then Thufir Hawat, under duress | [book] F/Piter_De_Vries |
+| Guard | Umman Kudu, captain, died in 10191; then Iakin Nefud | [book] F/Umman_Kudu, F/Iakin_Nefud |
+| Capital on Arrakis | Carthag, about 200 km north-east of Arrakeen | [book] F/Carthag |
+| Emblem | griffin, revealed in *Heretics of Dune* (1984) | [book] |
+| Emblem | ram's head: Dune Encyclopedia, taken up by the Westwood games | [expanded] + [game] |
+| Emblem | abstract shape drawn from the black sun | [film 2021/2024] |
+| Colours | blue and orange | [book] F/House_Harkonnen (infobox field, novel passage not verified) |
+| Colours | grey and black | [film 2021/2024] F/House_Harkonnen/2021_film |
+| Appearance | red-haired | [film 1984] |
+| Appearance | hairless, pallid, blackened teeth | [film 2021/2024] |
 
-- Avancement par la ruse et la trahison, pas par l'honneur. [livre + étendu] F/House_Harkonnen
-- Dans Awakening, la Maison a un Baron, un Warmaster et un Master of Assassins, mais pas de Swordmaster. [jeu] https://awakening.wiki/House_Harkonnen
-- **Pour le modpack** : l'utilisateur a fourni une bannière rouge sur noir à tête de bélier. On garde noir, gris et rouge sang [film + jeu]. Le bleu et orange du livre est plus rare et ne serait pas reconnu : à garder en clin d'œil seulement [déduit].
+- Advancement through cunning and betrayal, not honour. [book + expanded] F/House_Harkonnen
+- In Awakening, the House has a Baron, a Warmaster and a Master of Assassins, but no Swordmaster. [game] https://awakening.wiki/House_Harkonnen
+- **For the modpack**: the user supplied a red-on-black banner with a ram's head. We keep black, grey and blood red [film + game]. The book's blue and orange is rarer and would not be recognised: keep it as a nod only [deduced].
 
-## Maison Atréides
-- Siège Caladan ; Duc Leto ; Dame Jessica, concubine Bene Gesserit ; Paul, héritier. [livre] F/House_Atreides
-- **Gurney Halleck** maître de guerre, **Duncan Idaho** maître d'armes, **Thufir Hawat** mentat et maître des assassins. [livre]
-- Emblème : faucon rouge. Couleurs : vert et noir. [livre] F/House_Atreides
-- Le père de Leto est mort face à un taureau. [livre] D'où la tête de taureau, bon décor de salle de banquet. [déduit]
-- Valeurs : loyauté, honneur, soin des hommes. [livre]
+## House Atreides
+- Seat Caladan; Duke Leto; Lady Jessica, Bene Gesserit concubine; Paul, heir. [book] F/House_Atreides
+- **Gurney Halleck** warmaster, **Duncan Idaho** swordmaster, **Thufir Hawat** mentat and master of assassins. [book]
+- Emblem: red hawk. Colours: green and black. [book] F/House_Atreides
+- Leto's father died facing a bull. [book] Hence the bull's head, a good banquet-hall decoration. [deduced]
+- Values: loyalty, honour, care for one's men. [book]
 
-## Maison Corrino
-- Shaddam IV, 81e Empereur Padishah ; fille aînée Irulan ; cour à Kaitain. [livre] F/House_Corrino
-- Emblème : lion d'or. Uniforme noir et gris à garnitures d'or, casques gris et noir. [livre] F/House_Corrino
-- Bras armé : les **Sardaukar**, formés sur Salusa Secundus. [livre] F/Sardaukar
+## House Corrino
+- Shaddam IV, 81st Padishah Emperor; eldest daughter Irulan; court on Kaitain. [book] F/House_Corrino
+- Emblem: golden lion. Black and grey uniform with gold trim, grey and black helmets. [book] F/House_Corrino
+- Armed wing: the **Sardaukar**, trained on Salusa Secundus. [book] F/Sardaukar
 
 ## Fremen
-- Pas une Maison : des tribus. Chaque sietch a son **Naib**. Voir fiche 6. [livre]
+- Not a House: tribes. Each sietch has its **Naib**. See sheet 6. [book]
 
-## Contrebandiers
-- Tolérés contre un pourcentage par le Duc Leto. [livre] F/Smuggler
-- **Esmar Tuek** (mort en 10191), puis son fils **Staban Tuek**, qui recueille Gurney Halleck. [livre] F/Esmar_Tuek, F/Staban_Tuek
-- Dans Awakening : « Free Traders », avec vaisseaux et petites armées privées. Les **Kirab** sont des récupérateurs mal équipés, propres au jeu. [jeu] https://awakening.wiki/Smuggler, https://awakening.wiki/Kirab
+## Smugglers
+- Tolerated in exchange for a percentage by Duke Leto. [book] F/Smuggler
+- **Esmar Tuek** (died in 10191), then his son **Staban Tuek**, who takes in Gurney Halleck. [book] F/Esmar_Tuek, F/Staban_Tuek
+- In Awakening: "Free Traders", with ships and small private armies. The **Kirab** are poorly equipped scavengers, specific to the game. [game] https://awakening.wiki/Smuggler, https://awakening.wiki/Kirab

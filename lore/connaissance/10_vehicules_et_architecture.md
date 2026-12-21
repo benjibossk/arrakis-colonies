@@ -1,24 +1,24 @@
-# 10. Véhicules et architecture
+# 10. Vehicles and architecture
 
 F = `https://dune.fandom.com/wiki/`
 
-## Véhicules
-| Véhicule | Détails | Canon |
+## Vehicles
+| Vehicle | Details | Canon |
 |---|---|---|
-| Ornithoptère | bat des ailes, réacteurs en appoint, 6 places, 9 sans les sièges arrière | [livre] F/Ornithopter ; ailes de libellule = [film 2021] |
-| Moissonneuse | usine mobile, environ 20 personnes | [livre] F/Harvester |
-| Portant | grand transport ailé, équipage de 6 | [livre] F/Carryall |
-| Long-courrier | vaisseau géant de la Guilde | [livre] F/Heighliner ; forme de tube = [film 2021] |
-| Broyeur (crusher) | vaisseaux militaires qui s'assemblent et écrasent la cible | [livre] F/Crusher |
+| Ornithopter | flaps its wings, auxiliary jets, 6 seats, 9 without the rear seats | [book] F/Ornithopter; dragonfly wings = [film 2021] |
+| Harvester | mobile factory, about 20 people | [book] F/Harvester |
+| Carryall | large winged transport, crew of 6 | [book] F/Carryall |
+| Heighliner | giant Guild ship | [book] F/Heighliner; tube shape = [film 2021] |
+| Crusher | military craft that assemble and crush the target | [book] F/Crusher |
 
-## Architecture [déduit, sauf mention]
-| Maison | Formes | Matières Minecraft proches |
+## Architecture [deduced, unless noted]
+| House | Shapes | Nearest Minecraft materials |
 |---|---|---|
-| Harkonnen | masses noires, nervures, puits de fumée, peu de fenêtres ; noir, organique, Giger [film 2021] | ardoise polie, basalte, béton noir, rouge en bannière |
-| Atréides | pierre grise, bois, lignes nettes ; sur Arrakis ils occupent une résidence héritée [livre] | andésite, chêne sombre, vert, faucon rouge |
-| Corrino | clair, géométrique, vaste ; tombe Brion pour le [film 2024] | quartz, calcite, filets d'or |
-| Fremen | grottes, tissus, bassins d'eau cachés, joints de porte étanches | grès, terre cuite, tapis |
-| Contrebande | hangars, conteneurs, toiles | cuivre oxydé, fer, bois usé |
+| Harkonnen | black masses, ribs, smoke shafts, few windows; black, organic, Giger [film 2021] | polished slate, basalt, black concrete, red on banners |
+| Atreides | grey stone, wood, clean lines; on Arrakis they occupy an inherited residence [book] | andesite, dark oak, green, red hawk |
+| Corrino | bright, geometric, vast; Brion tomb for the [film 2024] | quartz, calcite, gold trim |
+| Fremen | caves, fabrics, hidden water basins, sealed door joints | sandstone, terracotta, carpets |
+| Smugglers | hangars, containers, tarpaulins | oxidised copper, iron, weathered wood |
 
-- Entretien sur la tombe Brion et Kublai Khan : https://www.motionpictures.org/ (mars 2024). [film 2024]
-- À Arrakeen, tout doit parler d'eau et de vent : murs épais, pièges à vent, volets anti-tempête. [déduit]
+- Interview on the Brion tomb and Kublai Khan: https://www.motionpictures.org/ (March 2024). [film 2024]
+- In Arrakeen, everything must speak of water and wind: thick walls, windtraps, storm shutters. [deduced]

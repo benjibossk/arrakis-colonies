@@ -1,5 +1,5 @@
-"""Repeint les pillards MineColonies : barbares -> Harkonnen, norrois -> Sardaukar, et renomme les textes fr/en.
-usage : pillards_dune.py <dossier textures+lang d'origine> <kubejs/assets/minecolonies> [...]"""
+"""Repaints the MineColonies raiders: barbarians -> Harkonnen, norse -> Sardaukar, and renames the fr/en texts.
+usage : pillards_dune.py <original textures+lang folder> <kubejs/assets/minecolonies> [...]"""
 import sys,os,json,random
 from PIL import Image
 src,outs=sys.argv[1],sys.argv[2:]
@@ -14,7 +14,7 @@ class T:
         for a in range(x,x+w):
             for b in range(y,y+ht): s.px(a,b,c,n)
     def box(s,u,v,w,ht,d,c):
-        """remplit les 6 faces, plus clair en haut, bords ombrés ; rend l'origine des faces"""
+        """fills the 6 faces, lighter on top, shaded edges; returns the origin of the faces"""
         F=dict(top=(u+d,v,w,d),bot=(u+d+w,v,w,d),right=(u,v+d,d,ht),front=(u+d,v+d,w,ht),left=(u+d+w,v+d,d,ht),back=(u+2*d+w,v+d,w,ht))
         for n,(x,y,fw,fh) in F.items():
             for a in range(fw):
@@ -31,18 +31,18 @@ def bande(t,F,y,c,ht=1):
     for n in('right','front','left','back'):
         x,yy,w,_=F[n]; t.rect(x,yy+y,w,ht,c)
 
-# ---------- Harkonnen : armure noire a plaques, rouge sang ----------
+# ---------- Harkonnen: black plated armour, blood red ----------
 N,G,A,RO,RV,PE,OM=map(h,('26262b','3d3d45','6a6a74','8e1b1b','e0301e','d9cfc6','a89c95'))
 P={'n':N,'k':h('121215'),'g':G,'a':A,'r':RO,'v':RV,'p':PE,'o':OM,'w':h('f2ece6')}
 def harko(chef):
     t=T(64,32)
     H=t.box(0,0,8,8,8,PE)
-    if chef:   # crane chauve et pale, yeux cernes, col haut
+    if chef:   # bald pale skull, dark-ringed eyes, high collar
         t.art(H['front'],["pppppppp","pppppppp","pppppppp","oooppooo","pkwppwkp","pppoOppp".replace('O','o'),"ppkooopp".replace('ko','oo'),"pppppppp"],P)
         for n in('right','left','back'):
             x,y,w,_=H[n]; t.rect(x,y+6,w,2,h('1a1a1e'))
         t.rect(H['front'][0],H['front'][1]+7,8,1,h('1a1a1e'))
-    else:      # casque ferme : visiere rouge, crete, grille
+    else:      # closed helmet: red visor, crest, grille
         h2=t.box(0,0,8,8,8,N)
         C=t.box(32,0,8,8,8,None)
         t.art(h2['front'],["nnggggnn","ngnaangn","kkkaakkk","kvvkkvvk","gkkaakkg","ngkkkkgn","ngkgkgkn","nngkkgnn"],P)
@@ -50,7 +50,7 @@ def harko(chef):
             t.art(h2[n],["nnnggnnn","nnggggnn","nggaaggn","ngakkagn","ngakkagn","nggaaggn","nnggggnn","kkkkkkkk"],P)
         t.art(h2['back'],["nnnaannn","nngaagnn","nngaagnn","ngkkkkgn","nggggggn","ngkkkkgn","nggggggn","kkkkkkkk"],P)
         t.rect(h2['top'][0]+3,h2['top'][1],2,8,A)
-        # arete en relief sur la couche externe
+        # raised ridge on the outer layer
         t.rect(C['top'][0]+3,C['top'][1],2,8,G); t.rect(C['back'][0]+3,C['back'][1],2,4,G); t.rect(C['front'][0]+3,C['front'][1],2,2,G)
         for n in('right','left','front','back'):
             x,y,w,_=C[n]; t.rect(x,y+7,w,1,G)
@@ -66,7 +66,7 @@ def harko(chef):
     bande(t,L,4,A); bande(t,L,5,G); bande(t,L,6,h('121215')); bande(t,L,8,G,3); bande(t,L,11,h('121215')); t.rect(L['front'][0]+1,L['front'][1]+8,2,3,A)
     return t.i
 
-# ---------- Sardaukar : combinaison ivoire, visiere sombre, or terni ----------
+# ---------- Sardaukar: ivory suit, dark visor, tarnished gold ----------
 I,I2,GR,SO,OR,VI=map(h,('d8d4c8','b3aea1','7d7a72','35343a','b08a3c','15161c'))
 Q={'i':I,'j':I2,'g':GR,'s':SO,'o':OR,'v':VI,'b':h('4a5668'),'h':h('8fa3b8')}
 def casque(t,var=0):
@@ -100,23 +100,23 @@ def archer(n):
     for u,v,w,ht,d in((32,0,9,9,8),(16,32,8,12,4),(75,32,8,12,4),(40,32,4,12,4),(48,48,4,12,4),(0,32,4,12,4),(0,48,4,12,4)):
         if (u,v)==(32,0): efface(t,32,0,26,16)
         else: t.box(u,v,w,ht,d,None)
-    remap(t,56,0,124,25,sh(SO,.8),GR)             # cape courte gris ardoise
-    t.box(59,25,9,9,8,None)                        # capuche -> supprimee, casque nu
-    remap(t,74,44,124,64,SO,I2)                    # carquois
+    remap(t,56,0,124,25,sh(SO,.8),GR)             # short slate-grey cape
+    t.box(59,25,9,9,8,None)                        # hood -> removed, bare helmet
+    remap(t,74,44,124,64,SO,I2)                    # quiver
     casque(t); corps(t,(32,48),(16,48)); return t.i
 def vierge(n):
     t=T(0,0,Image.open(f'{src}/norsemen_shieldmaiden{n}.png').convert('RGBA'))
     efface(t,32,0,32,16)
     for u,v in((16,32),): t.box(u,v,8,12,4,None)
     for u,v in((40,32),(48,48),(0,32),(0,48)): t.box(u,v,4,12,4,None)
-    for u,v,w,ht,d in((67,11,9,6,6),(67,0,8,6,5)):   # jupe : lames verticales, ourlet sombre
+    for u,v,w,ht,d in((67,11,9,6,6),(67,0,8,6,5)):   # skirt: vertical blades, dark hem
         F=t.box(u,v,w,ht,d,I)
         for k in('right','front','left','back'):
             x,y,fw,_=F[k]
             for a in range(2,fw,3): t.rect(x+a,y,1,ht-1,GR)
             t.rect(x,y+ht-1,fw,1,SO)
-    efface(t,66,48,28,16)                          # poitrine en relief
-    # bouclier : face ivoire frappee du sceau, revers sombre
+    efface(t,66,48,28,16)                          # raised chest
+    # shield: ivory face stamped with the seal, dark back
     for u in(67,94):
         t.box(u,26,1,12,12,SO)
         for fx in(u,u+13):
@@ -129,19 +129,19 @@ def vierge(n):
     casque(t,n==2); corps(t,(32,48),(16,48)); return t.i
 def chefn():
     t=T(0,0,Image.open(f'{src}/norsemen_chief.png').convert('RGBA'))
-    remap(t,64,0,128,14,h('5a431a'),h('e6c878'))   # ceinturon dore
-    efface(t,56,14,33,22)                          # barbe
-    efface(t,0,49,22,15)                           # cornes
-    efface(t,89,42,37,21); efface(t,45,36,12,10)   # heaume a cornes retire : casque peint dessous
-    remap(t,58,42,89,64,h('241012'),h('7c2a26'))   # cape pourpre sombre
+    remap(t,64,0,128,14,h('5a431a'),h('e6c878'))   # golden belt
+    efface(t,56,14,33,22)                          # beard
+    efface(t,0,49,22,15)                           # horns
+    efface(t,89,42,37,21); efface(t,45,36,12,10)   # horned helm removed: painted helmet underneath
+    remap(t,58,42,89,64,h('241012'),h('7c2a26'))   # dark purple cape
     remap(t,0,36,45,49,SO,OR); remap(t,22,49,58,64,SO,OR)
-    efface(t,0,32,128,32); efface(t,64,0,64,64)     # fourrure, ceinturon, cape viking : le relief 3D les remplace
+    efface(t,0,32,128,32); efface(t,64,0,64,64)     # fur, belt, viking cape: the 3D relief replaces them
     casque(t,1); corps(t,(40,16),(0,16),True); return t.i
 
 TX={'barbarian1':harko(False),'barbarianchief1':harko(True),'norsemen_archer1':archer(1),'norsemen_archer2':archer(2),
     'norsemen_shieldmaiden1':vierge(1),'norsemen_shieldmaiden2':vierge(2),'norsemen_chief':chefn()}
 
-# ---------- textes ----------
+# ---------- texts ----------
 NOM={'fr_fr':{'barbarian':'Soldat Harkonnen','archerbarbarian':'Tireur Harkonnen','chiefbarbarian':'Officier Harkonnen','shieldmaiden':'Garde Sardaukar','norsemenarcher':'Tireur Sardaukar','norsemenchief':'Bashar Sardaukar'},
      'en_us':{'barbarian':'Harkonnen Trooper','archerbarbarian':'Harkonnen Marksman','chiefbarbarian':'Harkonnen Officer','shieldmaiden':'Sardaukar Guard','norsemenarcher':'Sardaukar Marksman','norsemenchief':'Sardaukar Bashar'}}
 MORT={'fr_fr':'%s a été abattu par : ','en_us':'%s was slain by: '}

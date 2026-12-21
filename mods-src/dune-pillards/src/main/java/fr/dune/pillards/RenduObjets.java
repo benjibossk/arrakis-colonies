@@ -19,7 +19,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-/** Objets dessines par le mod : drapeaux (mat_, etendard_, fanion_) et armes en couches (relief/arme_<nom>.json). */
+/** Items drawn by the mod: flags (mat_, etendard_, fanion_) and layered weapons (relief/arme_<nom>.json). */
 class RenduObjets extends BlockEntityWithoutLevelRenderer {
     private record Arme(ModelPart modele, ResourceLocation texture, ResourceLocation lueur, float longueur, boolean fusil) {}
     private final Map<String, Optional<Arme>> armes = new HashMap<>();
@@ -67,7 +67,7 @@ class RenduObjets extends BlockEntityWithoutLevelRenderer {
                     pose.translate(0, -.45f, -.1f);
                     pose.scale(s, s, s);
                 }
-                default -> {                                      // en main, a la troisieme personne : hampe verticale
+                default -> {                                      // in hand, third person: vertical pole
                     pose.mulPose(Axis.XP.rotationDegrees(90 - 6));
                     pose.translate(0, -.72f, 0);
                     type = "porte";
@@ -93,10 +93,10 @@ class RenduObjets extends BlockEntityWithoutLevelRenderer {
                 pose.mulPose(Axis.XP.rotationDegrees(a.fusil ? -85 : -28));
                 float t = a.fusil ? .8f : .52f; pose.scale(t, t, t);
             }
-            // canon dans l'axe du bras (epaule en joue = vers l'avant)
+            // barrel along the arm axis (shouldered = pointing forward)
             default -> { if (a.fusil) pose.mulPose(Axis.XP.rotationDegrees(-90)); }
         }
-        pose.scale(1, -1, -1);                                    // les reliefs ont y vers le bas
+        pose.scale(1, -1, -1);                                    // the reliefs have y pointing down
         a.modele.render(pose, buf.getBuffer(RenderType.entityCutoutNoCull(a.texture)), light, overlay);
         if (a.lueur != null)
             a.modele.render(pose, buf.getBuffer(RenderType.eyes(a.lueur)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);

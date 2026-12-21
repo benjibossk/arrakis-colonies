@@ -1,4 +1,4 @@
-// Réputation des trois factions (Fremen, Atréides, Harkonnen) + caravanes de marchands
+// Reputation of the three factions (Fremen, Atreides, Harkonnen) + merchant caravans
 const REP = {
   fremen:    { nom: 'Fremen', couleur: 'gold', marchand: 'Marchand d\'eau fremen',
                rangs: [[50, 'Fedaykin'], [25, "Frère d'eau"], [10, 'Ami du sietch'], [0, 'Étranger'], [-100, 'Ennemi du désert']] },
@@ -19,11 +19,11 @@ function addRep(p, n, why, f) {
   p.server.runCommandSilent(`title ${p.username} actionbar {"text":"${REP[f].nom} ${n >= 0 ? '+' : ''}${n} (${why}) — ${after}","color":"${c}"}`)
   if (rank(after, f) != rank(before, f)) p.tell(Text.of(`${REP[f].nom} : tu es maintenant « ${rank(after, f)} »`).color(REP[f].couleur))
 }
-// plusieurs factions d'un coup : { fremen: 1, atreides: 1, harkonnen: -1 }
+// several factions at once: { fremen: 1, atreides: 1, harkonnen: -1 }
 function addReps(p, m, why) { for (const f in m) addRep(p, m[f], why, f) }
 
 const HARKONNEN = ['minecraft:pillager', 'minecraft:vindicator', 'minecraft:evoker']
-// Solaris sur les ennemis
+// Solaris on enemies
 EntityEvents.death(e => {
   if (!e.source.player) return
   const id = String(e.entity.type)
@@ -42,7 +42,7 @@ EntityEvents.death(e => {
   else if (ent.tags.contains('harkonnen')) addReps(p, { harkonnen: -50, atreides: 3, fremen: 2 }, 'Harkonnen assassiné')
 })
 
-// Le crochet de faiseur : chevaucher le ver plaît aux Fremen
+// The maker hook: riding the worm pleases the Fremen
 ItemEvents.rightClicked('dune:maker_hook', e => {
   const p = e.player
   e.server.scheduleInTicks(2, () => {
@@ -53,7 +53,7 @@ ItemEvents.rightClicked('dune:maker_hook', e => {
   })
 })
 
-// Afficher sa réputation : accroupi + clic droit avec le Guide d'Arrakis
+// Show your reputation: sneak + right-click with the Arrakis Guide
 ItemEvents.rightClicked('patchouli:guide_book', e => {
   const p = e.player
   if (!p.isShiftKeyDown()) return
@@ -68,7 +68,7 @@ ItemEvents.rightClicked('patchouli:guide_book', e => {
   e.cancel()
 })
 
-// Offres de chaque faction selon le rang du joueur qui fait venir la caravane
+// Offers of each faction according to the rank of the player who brings the caravan
 function offers(f, r) {
   const o = (bc, sid, sc, uses) => `{buy:{id:"dunemm:spice",count:${bc}},sell:{id:"${sid}",count:${sc}},maxUses:${uses},rewardExp:0b}`
   const list = [o(4, 'dune:solari', 10, 32), `{buy:{id:"dune:solari",count:12},sell:{id:"dunemm:spice",count:4},maxUses:32,rewardExp:0b}`]
@@ -91,8 +91,8 @@ function offers(f, r) {
   return list.join(',')
 }
 
-// Caravane : ≈ toutes les 10 min, près d'un joueur apprécié d'une faction (rep ≥ 5).
-// Fremen de nuit uniquement ; Atréides et Harkonnen à toute heure.
+// Caravan: roughly every 10 min, near a player liked by a faction (rep >= 5).
+// Fremen at night only; Atreides and Harkonnen at any time.
 ServerEvents.tick(e => {
   const s = e.server
   if (s.tickCount % 6000 != 0 || Math.random() > 0.5) return
@@ -113,9 +113,9 @@ ServerEvents.tick(e => {
   p.tell(Text.of(`Un ${REP[f].marchand.toLowerCase()} approche. Il repart dans 5 minutes.`).color(REP[f].couleur))
 })
 
-// ── Serment de faction (choisi dans le livre de quêtes, chapitre « Le serment ») ──
-// La récompense de quête lance /dune_serment <joueur> <faction>. Un seul serment par joueur :
-// un second serment est annulé et la quête remise à zéro.
+// ── Faction oath (chosen in the quest book, chapter "The oath") ──
+// The quest reward runs /dune_serment <player> <faction>. Only one oath per player:
+// a second oath is cancelled and the quest is reset.
 const FACTIONS = {
   fremen:    { nom: 'Fremen', couleur: 'gold', rep: { fremen: 15, atreides: 5, harkonnen: -30 },
                txt: "Stilgar, naib du sietch Tabr, t'accepte. Ton eau est celle de la tribu." },
@@ -124,7 +124,7 @@ const FACTIONS = {
   harkonnen: { nom: 'Maison Harkonnen', couleur: 'red', rep: { fremen: -50, atreides: -30, harkonnen: 15 },
                txt: "Le baron Vladimir Harkonnen te reçoit à Carthag. Le désert saignera." }
 }
-const QUEST_IDS = { fremen: 'D867B5A10F2B4686', atreides: '35335908BEAF13D9', harkonnen: 'F8436BEFD3854A62' } // = hid('c00s','o_<faction>') dans build_quests.py
+const QUEST_IDS = { fremen: 'D867B5A10F2B4686', atreides: '35335908BEAF13D9', harkonnen: 'F8436BEFD3854A62' } // = hid('c00s','o_<faction>') in build_quests.py
 const getFaction = p => String(p.persistentData.getString('faction'))
 
 function serment(p, f) {
@@ -159,8 +159,8 @@ ServerEvents.commandRegistry(e => {
         .executes(c => { addRep(A.PLAYER.getResult(c, 'joueur'), A.INTEGER.getResult(c, 'n'), 'quête', A.WORD.getResult(c, 'faction')); return 1 })))))
 })
 
-// Tableau du Landsraad : un objectif d'équipe par semaine (réelle), commun à tous les joueurs.
-// Chaque contribution compte ; à l'objectif atteint, chaque contributeur est récompensé.
+// Landsraad board: one team goal per (real) week, shared by all players.
+// Every contribution counts; when the goal is reached, each contributor is rewarded.
 const LR_OBJ = [
   { id: 'harkonnen', txt: 'Abattre des soldats Harkonnen', but: 150, rep: { fremen: 5, atreides: 5 } },
   { id: 'sardaukar', txt: 'Repousser les Sardaukar', but: 100, rep: { atreides: 8 } },

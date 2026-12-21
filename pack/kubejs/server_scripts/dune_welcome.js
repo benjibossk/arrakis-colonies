@@ -1,4 +1,4 @@
-// Arrivée sur Arrakis : texte d'explication + kit de départ (une seule fois par joueur)
+// Arrival on Arrakis: explanatory text + starter kit (once per player)
 const GUIDE_BOOK = () => Item.of('patchouli:guide_book', '[patchouli:book="dune:guide"]')
 function showGuide(p) {
   p.tell(Text.gold('══════ Bienvenue sur Arrakis ══════'))

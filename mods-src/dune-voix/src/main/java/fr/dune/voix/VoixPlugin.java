@@ -33,7 +33,7 @@ public final class VoixPlugin implements VoicechatPlugin {
 
     private VoicechatApi api;
     private volatile Model model;
-    /** Thread unique : décodage Opus + Vosk, hors du thread serveur et du thread réseau de SVC. */
+    /** Single thread: Opus decoding + Vosk, off the server thread and SVC's network thread. */
     private final ScheduledExecutorService exec = Executors.newSingleThreadScheduledExecutor(r -> {
         Thread t = new Thread(r, "dune_voix-vosk");
         t.setDaemon(true);
@@ -103,7 +103,7 @@ public final class VoixPlugin implements VoicechatPlugin {
                 sessions.put(id, s);
             }
             s.dernier = now;
-            if (opus.length == 0) { finEnonce(id, s); return; } // paquet vide = fin de prise de parole
+            if (opus.length == 0) { finEnonce(id, s); return; } // empty packet = end of speech
             s.actif = true;
             short[] pcm = s.decoder.decode(opus);
             String o = s.rec.accepte48k(pcm);

@@ -1,8 +1,8 @@
-// Tenue et armes des pillards MineColonies (Harkonnen = barbares, Sardaukar = vikings).
-// EntityEvents.spawned ne se declenche pas pour eux, d'ou ce balayage une fois par seconde.
-// - l'officier porte une cotte de mailles vanilla qui cache sa tenue : retiree, protection rendue en attribut ;
-// - les combattants de melee recoivent la lame de leur Maison ;
-// - les archers gardent leur arc (leur IA en depend) : le mod client leur dessine un fusil a la place.
+// Outfit and weapons of the MineColonies raiders (Harkonnen = barbarians, Sardaukar = vikings).
+// EntityEvents.spawned does not fire for them, hence this sweep once per second.
+// - the officer wears a vanilla chainmail that hides their outfit: removed, protection given back as an attribute;
+// - melee fighters receive their House's blade;
+// - archers keep their bow (their AI depends on it): the client mod draws a rifle on them instead.
 const OFFICIERS = ['minecolonies:chiefbarbarian', 'minecolonies:campchiefbarbarian']
 const LAMES = {
   'minecolonies:barbarian': 'dune:lame_harkonnen', 'minecolonies:campbarbarian': 'dune:lame_harkonnen',

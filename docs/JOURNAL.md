@@ -1,41 +1,41 @@
-# Journal du modpack Dune (état au 2026-12-19)
+# Dune modpack journal (status as of 2026-12-19)
 
-Les recherches sont dans `research/` (01 à 05), le plan dans `PLAN.md`, la feuille de route dans `ROADMAP.md` et le pipeline 3D dans `docs/3d-mobs-pipeline.md`.
+Research is in `research/` (01 to 05), the plan in `PLAN.md`, the roadmap in `ROADMAP.md` and the 3D pipeline in `docs/3d-mobs-pipeline.md`.
 
-## Fait et testé
-- Stack : MC 1.21.1, NeoForge 21.1.268, packwiz (`pack/`), KubeJS 7 (`server/kubejs`), FTB Quests, sandworm_mod 1.2.0 (GeckoLib), dunemm, Easy NPC, Ad Astra, Create Aeronautics.
-- Quêtes : `tools/build_quests.py` génère 8 chapitres et 35 quêtes.
-- Économie de l'épice : tribut à l'Empereur, schémas de la Guilde, export intergalactique.
-- `server/kubejs/server_scripts/dune_imperium.js` : tribut, et raid sardaukar si le tribut est impayé.
-- Pillards retexturés en Harkonnen (`tools/harkonnen_skins.py`), avec loot tables pillager, vindicator, evoker et sardaukar, et fichiers de langue.
-- Ver des sables v4 en 3D (`tools/sandworm_model.py`) : tête octogonale, 92 dents radiales, peau à écailles. Override dans `kubejs/assets/sandworm_mod`. Rendu de planche avec `tools/geo_render.py`.
-- Planches de conception des véhicules (moissonneuse, porteur, ornithoptère) : `tools/vehicle_designs.py`, `tools/boards.py`, références dans `refs/`, captures dans `shots/`.
+## Done and tested
+- Stack: MC 1.21.1, NeoForge 21.1.268, packwiz (`pack/`), KubeJS 7 (`server/kubejs`), FTB Quests, sandworm_mod 1.2.0 (GeckoLib), dunemm, Easy NPC, Ad Astra, Create Aeronautics.
+- Quests: `tools/build_quests.py` generates 8 chapters and 35 quests.
+- Spice economy: tribute to the Emperor, Guild blueprints, intergalactic export.
+- `server/kubejs/server_scripts/dune_imperium.js`: tribute, and a Sardaukar raid if the tribute is unpaid.
+- Pillagers retextured as Harkonnen (`tools/harkonnen_skins.py`), with pillager, vindicator, evoker and sardaukar loot tables, and language files.
+- Sandworm v4 in 3D (`tools/sandworm_model.py`): octagonal head, 92 radial teeth, scaled skin. Override in `kubejs/assets/sandworm_mod`. Sheet rendering with `tools/geo_render.py`.
+- Vehicle design sheets (harvester, carrier, ornithopter): `tools/vehicle_designs.py`, `tools/boards.py`, references in `refs/`, screenshots in `shots/`.
 
-## Outils 3D
-- MCP bbmodel (jasonjgardner/blockbench-mcp-plugin) déclaré dans `.mcp.json`. Sources `.bbmodel` dans `models/`.
-- Skills Blockbench dans `.claude/skills`. Lancement de la session : `start-claude-3d.cmd`.
+## 3D tools
+- bbmodel MCP (jasonjgardner/blockbench-mcp-plugin) declared in `.mcp.json`. `.bbmodel` sources in `models/`.
+- Blockbench skills in `.claude/skills`. Session launch: `start-claude-3d.cmd`.
 
-## Commandes
-- Démarrer le serveur : `cd server && java @libraries/net/neoforged/neoforge/21.1.268/win_args.txt nogui` (JDK 21).
-- Commandes RCON : `python tools/rcon.py "<cmd>"`, arrêt avec `python tools/rcon.py stop`.
-- Synchroniser le pack client : `rm -rf pack/kubejs && cp -r server/kubejs pack/kubejs && cd pack && packwiz refresh`
+## Commands
+- Start the server: `cd server && java @libraries/net/neoforged/neoforge/21.1.268/win_args.txt nogui` (JDK 21).
+- RCON commands: `python tools/rcon.py "<cmd>"`, stop with `python tools/rcon.py stop`.
+- Sync the client pack: `rm -rf pack/kubejs && cp -r server/kubejs pack/kubejs && cd pack && packwiz refresh`
 
-## Reste à faire
-- Ver : test en jeu, remodelage dans Blockbench, décider du sort du ver de dunemm.
-- Modèles Harkonnen, Sardaukar, Fremen, muad'dib et truite des sables.
-- Véhicules : validation des planches, construction Create, nettoyage des builds de test, export NBT.
-- Phases 2 à 5 de `ROADMAP.md` : piège à vent, distille, bouclier, marteleur, Coriolis, factions et réputation, structures, désert profond, Landsraad, lasgun.
-- Corriger la recette createdeco:placard (erreur de parsing JSON). Faire un playtest multijoueur complet.
+## Still to do
+- Worm: in-game test, remodel in Blockbench, decide the fate of the dunemm worm.
+- Harkonnen, Sardaukar, Fremen, muad'dib and sand trout models.
+- Vehicles: validate the sheets, Create build, clean up test builds, NBT export.
+- Phases 2 to 5 of `ROADMAP.md`: windtrap, distill, shield, thumper, Coriolis, factions and reputation, structures, deep desert, Landsraad, lasgun.
+- Fix the createdeco:placard recipe (JSON parsing error). Run a full multiplayer playtest.
 
-## 2026-12-19 — Phase 2 survie (dune_survival.js)
-Avant de coder, j'ai vérifié ce que font déjà les mods. Le marteleur vient de sandworm_mod (`sandworm_mod:thumper`, et c'est désormais la quête qui le demande ; la recette `dune:thumper` est retirée). Les distilles viennent de dunemm (`stillsuit_*`). La soif, les gourdes et le purificateur viennent de LSO. Le sable d'épice vient de dunemm.
-Ajouts : bloc `dune:windtrap` (quête windtrap) ; distille complète +1 d'hydratation toutes les 20 s ; literjon +6 d'hydratation ; literjon lâché par les humanoïdes tués ; bouclier Holtzman qui bloque les projectiles et attire le ver (`sandworm_mod:worm_chain`) sur le sable ; éruption d'épice toutes les 5 min suivie d'un ver ; crochets pour monter le ver (startRiding, à tester).
-À tester en jeu avec un joueur : hydratation LSO via AttachmentUtil, bouclier contre les balles TACZ, montée du ver. Pas encore fait : tempête de Coriolis.
-- Texture dune:windtrap (block) ; vérificateur de quêtes lit textures/block → 0 id absent.
-- Tempête de Coriolis (dune_survival.js) : ~1 par 30 min, 3 min, lenteur+cécité dehors sur le sable, 1 cœur/20 s sans masque de distille, météo orage.
-- createdeco:placard : bug interne du mod 2.1.3 (recette invalide), sans impact, ignoré.
-- Arrivée (dune_welcome.js) : 1re connexion → titre « Arrakis », guide en 9 lignes (eau, sable, bouclier, épice, tempête, coop), kit (livre de quêtes, gourde LSO, 4 eaux purifiées, 8 pains, torche), annonce. Commande /dune pour relire. Non testé avec un vrai joueur.
-- Guide Patchouli « Guide d'Arrakis » (dune:guide, 7 pages : eau, ver, bouclier, épice, tempête, équipe, quêtes) donné à l'arrivée ; /dune supprimé.
-- dune_factions.js : réputation Fremen (persistentData rep_fremen, rangs 0/10/25/50), gains Harkonnen +1 / Sardaukar +3 / ver +5 / Fremen tué -50, caravane fremen (wandering_trader tag fremen, offres selon rang, ≈ toutes les 10 min la nuit, dès 5 rep). Réputation : accroupi + clic droit avec le guide. Page « Les Fremen » dans le guide.
-- 2026-12-19 : choix de faction dans le livre de quêtes (chapitre « Le serment », exclusif via /dune_serment interne) + 3 lignes de quêtes tirées des romans : Fremen (sietch Tabr, krys, Kynes, Muad'Dib), Atréides (Arrakeen, Gurney, Hawat, Yueh, Litanie), Harkonnen (Carthag, Rabban, Piter, Feyd, Giedi Prime). 12 chapitres, 60 quêtes, chargement OK.
-- 2026-12-19 : monte du ver pilotable (crochets du faiseur → tête du ver, leurre invisible guidé par le regard, accroupi = sauter, résistance pendant la monte).
+## 2026-12-19 — Phase 2 survival (dune_survival.js)
+Before coding, I checked what the mods already do. The thumper comes from sandworm_mod (`sandworm_mod:thumper`, and the quest now asks for it; the `dune:thumper` recipe is removed). The stillsuits come from dunemm (`stillsuit_*`). Thirst, canteens and the purifier come from LSO. Spice sand comes from dunemm.
+Additions: `dune:windtrap` block (windtrap quest); complete stillsuit +1 hydration every 20 s; literjon +6 hydration; literjon dropped by killed humanoids; Holtzman shield that blocks projectiles and attracts the worm (`sandworm_mod:worm_chain`) on sand; spice eruption every 5 min followed by a worm; hooks to ride the worm (startRiding, to be tested).
+To test in game with a player: LSO hydration via AttachmentUtil, shield against TACZ bullets, riding the worm. Not done yet: Coriolis storm.
+- dune:windtrap texture (block); quest checker reads textures/block → 0 missing ids.
+- Coriolis storm (dune_survival.js): ~1 per 30 min, 3 min, slowness+blindness outside on sand, 1 heart/20 s without a stillsuit mask, thunderstorm weather.
+- createdeco:placard: internal bug in mod 2.1.3 (invalid recipe), no impact, ignored.
+- Arrival (dune_welcome.js): 1st login → "Arrakis" title, 9-line guide (water, sand, shield, spice, storm, co-op), kit (quest book, LSO canteen, 4 purified waters, 8 breads, torch), announcement. `/dune` command to reread it. Not tested with a real player.
+- Patchouli guide "Guide d'Arrakis" (dune:guide, 7 pages: water, worm, shield, spice, storm, team, quests) given on arrival; `/dune` removed.
+- dune_factions.js: Fremen reputation (persistentData rep_fremen, ranks 0/10/25/50), gains Harkonnen +1 / Sardaukar +3 / worm +5 / Fremen killed -50, Fremen caravan (wandering_trader tag fremen, offers by rank, ≈ every 10 min at night, from 5 rep). Reputation: sneak + right click with the guide. "The Fremen" page in the guide.
+- 2026-12-19: faction choice in the quest book ("The Oath" chapter, exclusive via internal /dune_serment) + 3 quest lines drawn from the novels: Fremen (Sietch Tabr, krys, Kynes, Muad'Dib), Atreides (Arrakeen, Gurney, Hawat, Yueh, Litany), Harkonnen (Carthag, Rabban, Piter, Feyd, Giedi Prime). 12 chapters, 60 quests, loads OK.
+- 2026-12-19: rideable worm (maker hooks → worm head, invisible lure guided by gaze, sneak = jump off, resistance during the ride).

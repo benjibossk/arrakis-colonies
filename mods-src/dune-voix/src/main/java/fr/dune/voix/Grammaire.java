@@ -5,11 +5,11 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-/** Grammaire fermée des ordres de la Voix (doit rester alignée sur kubejs/server_scripts/dune_voix.js). */
+/** Closed grammar of the Voice commands (must stay aligned with kubejs/server_scripts/dune_voix.js). */
 public final class Grammaire {
     private Grammaire() {}
 
-    /** Mots soumis à Vosk. Pas de doublon accentué/non accentué : les deux formes existent dans le vocabulaire et se partageraient la confiance (0,5 chacune). */
+    /** Words submitted to Vosk. No accented/unaccented duplicates: both forms exist in the vocabulary and would split the confidence (0.5 each). */
     public static final List<String> MOTS = List.of(
             "arrête", "stop", "immobile", "halte",
             "lâche", "jette", "pose",
@@ -17,7 +17,7 @@ public final class Grammaire {
             "recule", "fuis", "arrière",
             "dors", "sommeil", "tombe");
 
-    /** Mots ASCII reconnus par /dune_voix_ordre (après normalisation). */
+    /** ASCII words recognised by /dune_voix_ordre (after normalisation). */
     public static final Set<String> ORDRES = Set.of(
             "arrete", "stop", "immobile", "halte", "lache", "jette", "pose", "viens", "approche", "ici",
             "recule", "fuis", "arriere", "dors", "sommeil", "tombe");
@@ -28,7 +28,7 @@ public final class Grammaire {
         return versNatif(sb.append("\"[unk]\"]").toString());
     }
 
-    /** JNA encode les String avec le charset natif (cp1252 sous Windows) alors que Vosk attend de l'UTF-8 : on pré-encode. */
+    /** JNA encodes Strings with the native charset (cp1252 on Windows) while Vosk expects UTF-8: we pre-encode. */
     public static String versNatif(String s) {
         try {
             java.nio.charset.Charset nat = java.nio.charset.Charset.forName(com.sun.jna.Native.getDefaultStringEncoding());
@@ -37,7 +37,7 @@ public final class Grammaire {
         } catch (RuntimeException e) { return s; }
     }
 
-    /** Vosk renvoie de l'UTF-8 que JNA décode avec le charset natif : on corrige. */
+    /** Vosk returns UTF-8 that JNA decodes with the native charset: we correct it. */
     public static String depuisNatif(String s) {
         try {
             java.nio.charset.Charset nat = java.nio.charset.Charset.forName(com.sun.jna.Native.getDefaultStringEncoding());

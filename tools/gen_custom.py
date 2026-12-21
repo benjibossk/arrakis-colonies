@@ -1,5 +1,5 @@
-"""Épaves sur mesure pour Arrakis : ornithoptère écrasé, carryall abattu.
-Usage : python -P gen_custom.py <dossier structure du datapack>"""
+"""Custom wrecks for Arrakis: crashed ornithopter, downed carryall.
+Usage : python -P gen_custom.py <datapack structure folder>"""
 import sys, math, random
 sys.path.insert(0, __import__('os').path.dirname(__file__)); import structlib
 from structlib import T
@@ -7,7 +7,7 @@ from structlib import T
 structlib.OUT = sys.argv[1] if len(sys.argv) > 1 else '.'
 A = 'minecraft:air'
 
-def pick(r, *opts):  # choix pondéré : ('bloc', poids), ...
+def pick(r, *opts):  # weighted choice: ('block', weight), ...
     t = r.random() * sum(w for _, w in opts)
     for b, w in opts:
         t -= w
@@ -15,7 +15,7 @@ def pick(r, *opts):  # choix pondéré : ('bloc', poids), ...
     return opts[-1][0]
 
 def dune(t, r, cx, cz, rx, rz, h, mat='minecraft:sand'):
-    """Congère de sable elliptique (ne remplace pas ce qui existe déjà)."""
+    """Elliptical sand drift (does not replace what already exists)."""
     for x in range(int(cx - rx) - 1, int(cx + rx) + 2):
         for z in range(int(cz - rz) - 1, int(cz + rz) + 2):
             d = ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2
@@ -29,19 +29,19 @@ def ground(t, x0, z0, x1, z1):
         for z in range(z0, z1 + 1):
             if (x, 0, z) not in t.b: t.set(x, 0, z, 'minecraft:sand')
 
-# ======================= ORNITHOPTÈRE ÉCRASÉ =======================
+# ======================= CRASHED ORNITHOPTER =======================
 def ornithopter(seed, name, livery):
     r = random.Random(seed); t = T()
     HULL = livery['hull']; DARK = livery['dark']; ACC = livery['accent']
-    L = 22  # longueur, nez vers +z
+    L = 22  # length, nose toward +z
     def hull_block(): return pick(r, (HULL, 6), (livery['hull2'], 3), ('minecraft:coal_block', .4))
-    def tilt(z): return -max(0, z - 13) // 3  # le nez pique dans le sable
+    def tilt(z): return -max(0, z - 13) // 3  # the nose digs into the sand
     body = set()
     for z in range(L):
-        # demi-largeur / hauteur le long du fuselage
-        if z < 6: hw, hh = .9, 1.6           # queue fine
-        elif z < 15: hw, hh = 2.4, 3.2       # cabine passagers
-        else: hw, hh = 2.4 - (z - 15) * .32, 3.2 - (z - 15) * .3  # cockpit effilé
+        # half-width / height along the fuselage
+        if z < 6: hw, hh = .9, 1.6           # thin tail
+        elif z < 15: hw, hh = 2.4, 3.2       # passenger cabin
+        else: hw, hh = 2.4 - (z - 15) * .32, 3.2 - (z - 15) * .3  # tapered cockpit
         for x in range(-3, 4):
             for y in range(0, 5):
                 ex = (x / (hw + .4)) ** 2 + ((y - hh / 2) / (hh / 2 + .3)) ** 2
@@ -50,31 +50,31 @@ def ornithopter(seed, name, livery):
         shell = any((x + dx, y + dy, z + dz) not in body for dx, dy, dz in ((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)))
         yy = y + 2 + tilt(z)
         if not shell: t.set(x, yy, z, A); continue
-        if z >= 16 and y >= 1: st = livery['glass']                      # verrière
-        elif y == 0: st = DARK                                            # ventre
-        elif x == 0 and y >= 2: st = ACC                                  # arête dorsale
+        if z >= 16 and y >= 1: st = livery['glass']                      # canopy
+        elif y == 0: st = DARK                                            # belly
+        elif x == 0 and y >= 2: st = ACC                                  # dorsal ridge
         else: st = hull_block()
         t.set(x, yy, z, st)
-    # brèche latérale (arrachée) + intérieur
+    # side breach (torn off) + interior
     for z in range(8, 12):
         for y in range(3, 6): t.set(3 if (3, y, z) in t.b else 2, y, z, A)
     t.set(0, 2, 15, 'minecraft:spruce_stairs[facing=south]'); t.set(-1, 2, 13, 'minecraft:spruce_stairs[facing=south]')
     t.set(1, 2, 13, 'minecraft:spruce_stairs[facing=south]')
     t.chest(-1, 2, 9, 'east', livery['loot']); t.set(1, 2, 7, 'minecraft:barrel[facing=up]')
     t.set(-1, 2, 11, 'minecraft:redstone_lamp')
-    # tuyères arrière fumantes
+    # smoking rear nozzles
     for sx in (-2, 2):
         for z in range(3, 8):
             for dx, dy in ((0, 0), (0, 1), (sx // 2, 0), (sx // 2, 1)):
                 t.set(sx + dx, 2 + dy, z, 'minecraft:polished_blackstone' if z > 3 else 'minecraft:magma_block')
     t.set(2, 4, 4, 'minecraft:campfire[lit=true]'); t.set(-2, 4, 5, 'minecraft:campfire[lit=true]')
-    # ailes en libellule : 2 paires, nervures + membrane
+    # dragonfly wings: 2 pairs, veins + membrane
     def wing(side, z0, length, droop=0, broken=False):
         for i in range(length):
             x = side * (3 + i)
             y = 5 + (droop * i) // length
             if broken and i > length * .55:
-                y = 5 - (i - int(length * .55))  # aile cassée plantée dans le sable
+                y = 5 - (i - int(length * .55))  # broken wing planted in the sand
                 if y < 1: break
             w = 3 if i < length - 3 else 2 if i < length - 1 else 1
             for k in range(w):
@@ -83,14 +83,14 @@ def ornithopter(seed, name, livery):
                 t.set(x, y, z, livery['rib'] if rib else livery['membrane'])
     wing(1, 10, 15, droop=-1); wing(-1, 10, 13, broken=True)
     wing(1, 6, 13, droop=1);
-    # aile arrière gauche arrachée, gisant à côté
+    # rear left wing torn off, lying alongside
     for i in range(10):
         for k in range(2):
             t.set(-7 - i, 1, -3 + k + i // 4, livery['rib'] if k == 0 else livery['membrane'])
-    # patins d'atterrissage tordus
+    # twisted landing skids
     for sx in (-2, 2):
         for z in range(7, 14): t.set(sx, 1, z, 'minecraft:iron_bars')
-    # cratère / sillon d'impact derrière, débris, brûlures
+    # crater / impact furrow behind, debris, burn marks
     for z in range(-14, 0):
         for x in range(-2, 3):
             if r.random() < .7: t.set(x, 0, z, pick(r, ('minecraft:red_sand', 3), ('minecraft:gravel', 1), ('minecraft:sandstone', 1)))
@@ -102,8 +102,8 @@ def ornithopter(seed, name, livery):
     for _ in range(40):
         x, z = r.randint(-7, 7), r.randint(8, 26)
         if (x, 0, z) not in t.b: t.set(x, 0, z, pick(r, ('minecraft:black_concrete_powder', 1), ('minecraft:coal_block', 1), ('minecraft:red_sand', 2)))
-    dune(t, r, 0, 23, 6, 4, 4)                 # sable accumulé contre le nez
-    dune(t, r, 4, 9, 3, 6, 2)                  # congère latérale
+    dune(t, r, 0, 23, 6, 4, 4)                 # sand piled up against the nose
+    dune(t, r, 4, 9, 3, 6, 2)                  # side drift
     t.mark(-5, 1, 12, 'scavenger'); t.mark(6, 1, 3, 'scavenger')
     ground(t, -17, -16, 17, 28)
     t.save(name)
@@ -117,16 +117,16 @@ LIVERIES = {
                                   membrane='minecraft:smooth_stone_slab[type=bottom]', loot='harkonnen'),
 }
 
-# ======================= CARRYALL ABATTU =======================
+# ======================= DOWNED CARRYALL =======================
 def carryall(seed, name):
     r = random.Random(seed); t = T()
-    W, Lc = 13, 40  # demi-envergure, longueur
+    W, Lc = 13, 40  # half-span, length
     FR = 'minecraft:gray_concrete'; PL = 'minecraft:light_gray_concrete'
-    def tilt(x): return (x + W) // 9  # couché sur le flanc gauche
-    # cadre : poutres longitudinales + travées
+    def tilt(x): return (x + W) // 9  # lying on its left flank
+    # frame: longitudinal beams + bays
     for z in range(Lc):
-        if 17 <= z <= 19: continue                       # cassé en deux
-        dz = 1 if z > 19 else 0                          # partie avant décalée
+        if 17 <= z <= 19: continue                       # broken in two
+        dz = 1 if z > 19 else 0                          # front part shifted
         for x in (-W, -W // 2, 0, W // 2, W):
             y = 4 + tilt(x) - (z > 19) * (z - 19) // 6
             t.set(x + dz * 2, y, z, FR); t.set(x + dz * 2, y + 1, z, PL if x in (-W, W) else FR)
@@ -135,7 +135,7 @@ def carryall(seed, name):
                 y = 4 + tilt(x) - (z > 19) * (z - 19) // 6
                 t.set(x + dz * 2, y, z, FR)
                 if x % 3 == 0: t.set(x + dz * 2, y + 1, z, 'minecraft:iron_bars')
-    # bordé supérieur partiel (plaques arrachées)
+    # partial upper planking (plates torn off)
     panels = {}
     for z in range(Lc):
         if 16 <= z <= 20: continue
@@ -146,13 +146,13 @@ def carryall(seed, name):
                 dz = 2 if z > 19 else 0
                 y = 6 + tilt(x) - (z > 19) * (z - 19) // 6
                 t.set(x + dz, y, z, (FR if (x + W) % 8 == 0 or z % 8 == 0 else pick(r, (PL, 12), ('minecraft:light_gray_concrete_powder', 1))))
-    # cockpit avant
+    # front cockpit
     for x in range(-4, 5):
         for y in range(3, 8):
             for z in range(Lc, Lc + 5):
                 if abs(x) == 4 or y in (3, 7) or z == Lc + 4:
                     t.set(x + 2, y - (Lc - 19) // 6, z, 'minecraft:gray_stained_glass' if y >= 5 and z == Lc + 4 else FR)
-    # 4 réacteurs (2 encore en place, 1 arraché, 1 effondré)
+    # 4 thrusters (2 still in place, 1 torn off, 1 collapsed)
     def nacelle(cx, cy, cz, ln=9):
         for z in range(cz, cz + ln):
             for x in range(cx - 2, cx + 3):
@@ -161,9 +161,9 @@ def carryall(seed, name):
                     if d <= 5: t.set(x, y, z, 'minecraft:magma_block' if z == cz and d <= 1 else
                                       'minecraft:polished_blackstone' if d >= 4 else 'minecraft:waxed_oxidized_copper' if z % 3 == 0 else 'minecraft:blackstone')
     nacelle(W + 3, 6, 2); nacelle(-W - 3, 3, 4); nacelle(W + 6, 2, 26)
-    nacelle(-W - 8, 2, 30, 7)   # arraché, a roulé
+    nacelle(-W - 8, 2, 30, 7)   # torn off, rolled away
     t.set(W + 3, 9, 3, 'minecraft:campfire[lit=true]'); t.set(-W - 8, 5, 31, 'minecraft:campfire[lit=true]')
-    # pinces de levage pendantes, conteneur d'épice écrasé dessous
+    # dangling lifting clamps, crushed spice container below
     for x in range(-5, 6):
         for z in range(8, 15):
             for y in range(1, 4):
@@ -173,7 +173,7 @@ def carryall(seed, name):
     t.set(-2, 1, 10, 'minecraft:barrel[facing=up]')
     for x in (-5, 5):
         for y in range(4, 7): t.set(x, y, 11, 'minecraft:chain')
-    # débris et brûlures
+    # debris and burn marks
     for _ in range(70):
         x, z = r.randint(-W - 12, W + 12), r.randint(-8, Lc + 10)
         if (x, 1, z) not in t.b and r.random() < .6:

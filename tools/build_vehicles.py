@@ -14,7 +14,7 @@ def box(x0, x1, y0, y1, z0, z1, b, hollow=False):
 def clear(x0, x1, y0, y1, z0, z1):
     for k in [k for k in V if x0 <= k[0] <= x1 and y0 <= k[1] <= y1 and z0 <= k[2] <= z1]: del V[k]
 
-# --- Ornithoptère (libellule), origine x=0
+# --- Ornithopter (dragonfly), origin x=0
 O = 0
 box(O+0, O+8, 0, 2, -1, 1, 'minecraft:light_gray_concrete')
 box(O+9, O+10, 0, 1, -1, 1, 'minecraft:light_blue_stained_glass')
@@ -37,7 +37,7 @@ for z in (-4, 4): box(O+4, O+4, 0, 2, z, z, 'minecraft:iron_bars') if False else
 for x in (O+1, O+7):
     for z in (-1, 1): put(x, -1, z, 'minecraft:iron_bars')
 
-# --- Moissonneuse à épice, origine x=25
+# --- Spice harvester, origin x=25
 H = 25
 box(H, H+14, 1, 7, -4, 4, 'minecraft:orange_terracotta', hollow=True)
 box(H, H+14, 7, 7, -4, 4, 'create:andesite_casing')
@@ -55,7 +55,7 @@ put(H+12, 8, 0, 'simulated:physics_assembler[face=floor,facing=east]')
 put(H+8, 8, 0, 'simulated:docking_connector[facing=up]')
 for x in range(H+2, H+10, 2): put(x, 2, 0, 'minecraft:chest')
 
-# --- Porteur (carryall), origine x=55, en l'air
+# --- Carryall, origin x=55, airborne
 C, Y = 55, 6
 box(C, C+16, Y, Y+1, -1, 1, 'minecraft:gray_concrete')
 box(C+17, C+18, Y, Y+1, -1, 1, 'minecraft:light_blue_stained_glass')

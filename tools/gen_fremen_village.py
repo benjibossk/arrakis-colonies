@@ -1,13 +1,13 @@
-"""Village fremen : pools désert vanilla (surchargés) + processeur 'pas d'eau à ciel ouvert, teintes Arrakis'."""
+"""Fremen village: vanilla desert pools (overridden) + processor 'no open-air water, Arrakis tints'."""
 import json, os, sys, glob
-D = sys.argv[1] + '/data'; V = sys.argv[2]  # V = data/minecraft extrait du jar vanilla
+D = sys.argv[1] + '/data'; V = sys.argv[2]  # V = data/minecraft extracted from the vanilla jar
 def w(p, o):
     os.makedirs(os.path.dirname(f'{D}/{p}'), exist_ok=True); json.dump(o, open(f'{D}/{p}', 'w'), indent=1)
 def rule(a, b, p=1.0):
     t = {'predicate_type': 'minecraft:block_match', 'block': a} if p >= 1 else {'predicate_type': 'minecraft:random_block_match', 'block': a, 'probability': p}
     return {'input_predicate': t, 'location_predicate': {'predicate_type': 'minecraft:always_true'}, 'output_state': {'Name': b}}
 RULES = {'processor_type': 'minecraft:rule', 'rules': [
-    rule('minecraft:water', 'minecraft:cyan_stained_glass'),          # citernes cachées, jamais d'eau libre
+    rule('minecraft:water', 'minecraft:cyan_stained_glass'),          # hidden cisterns, never any open water
     rule('minecraft:smooth_sandstone', 'minecraft:smooth_red_sandstone', 0.35),
     rule('minecraft:cut_sandstone', 'minecraft:cut_red_sandstone', 0.3),
     rule('minecraft:sandstone', 'minecraft:red_sandstone', 0.25),

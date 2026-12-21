@@ -1,4 +1,4 @@
-# Rendu rapide d'une structure .nbt : vue de dessus + vue de face (couleur par bloc)
+# Quick render of a .nbt structure: top view + front view (colour per block)
 import sys, hashlib, nbtlib, numpy as np
 from PIL import Image
 C = {'stone':(125,125,125),'deepslate':(70,70,75),'black':(30,30,30),'gray':(110,110,110),'light_gray':(170,170,170),

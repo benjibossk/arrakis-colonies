@@ -1,36 +1,36 @@
-# 8. Guilde, Bene Gesserit, Mentats, CHOAM
+# 8. Guild, Bene Gesserit, Mentats, CHOAM
 
 F = `https://dune.fandom.com/wiki/`
 
-- **Jihad butlérien** : interdiction des machines pensantes. D'où des humains spécialisés. Pas d'ordinateur ni de robot « intelligent » dans les décors. [livre] F/Butlerian_Jihad
+- **Butlerian Jihad**: ban on thinking machines. Hence specialised humans. No "intelligent" computer or robot in the sets. [book] F/Butlerian_Jihad
 
-## Guilde spatiale
-- Monopole du voyage spatial et de la banque, fondatrice du calendrier. [livre] F/Spacing_Guild
-- **Navigateurs** mutés par l'épice, qui voient un chemin sûr. [livre] F/Guild_Navigator
-- **Long-courriers** géants, qui portent des flottes entières. [livre] F/Heighliner
-- Neutre : elle vend le passage à tous, contrebandiers compris. (de mémoire, page non relue)
+## Spacing Guild
+- Monopoly on space travel and banking, founder of the calendar. [book] F/Spacing_Guild
+- **Navigators** mutated by the spice, who see a safe path. [book] F/Guild_Navigator
+- Giant **Heighliners**, which carry entire fleets. [book] F/Heighliner
+- Neutral: it sells passage to everyone, smugglers included. (from memory, page not re-read)
 
 ## Bene Gesserit
-- École de femmes : contrôle du corps (prana-bindu), la **Voix**, diseuses de vérité, programme génétique du Kwisatz Haderach. [livre] F/Bene_Gesserit, F/Prana_bindu, F/Truthsayer
-- Grades : acolyte, sœur, Révérende Mère. [livre] F/Prana_bindu
-- **Missionaria Protectiva** : sème des légendes utiles chez les peuples isolés. [livre]
+- School of women: body control (prana-bindu), the **Voice**, truthsayers, the Kwisatz Haderach breeding programme. [book] F/Bene_Gesserit, F/Prana_bindu, F/Truthsayer
+- Ranks: acolyte, sister, Reverend Mother. [book] F/Prana_bindu
+- **Missionaria Protectiva**: sows useful legends among isolated peoples. [book]
 
 ## Mentats
-- Calculateurs humains, au service d'une Maison. [livre] F/Mentat
-- Jus de **sapho** : lèvres tachées de rubis. [livre] F/Sapho_juice
-- Mentat « tordu » : formé par les Tleilaxu, comme Piter. [livre]
+- Human computers, in the service of a House. [book] F/Mentat
+- **Sapho** juice: lips stained ruby. [book] F/Sapho_juice
+- "Twisted" Mentat: trained by the Tleilaxu, like Piter. [book]
 
-## Médecins Suk
-- Conditionnement impérial : ne peuvent pas tuer en principe. Tatouage en losange au front, cheveux longs tenus par un anneau d'argent. [livre] F/Suk_School, F/Imperial_conditioning
-- Le Dr Yueh trahit malgré cela, car les Harkonnen tiennent sa femme. [livre]
+## Suk doctors
+- Imperial conditioning: in principle they cannot kill. Diamond tattoo on the forehead, long hair held by a silver ring. [book] F/Suk_School, F/Imperial_conditioning
+- Dr Yueh betrays anyway, because the Harkonnen hold his wife. [book]
 
 ## CHOAM
-- Combine Honnete Ober Advancer Mercantiles : la compagnie qui contrôle le commerce. Les sièges au conseil font la richesse des Maisons. [livre] F/CHOAM
-- Guilde et Bene Gesserit en sont associés silencieux. [livre] F/CHOAM
+- Combine Honnete Ober Advancer Mercantiles: the company that controls trade. Board seats make the Houses' wealth. [book] F/CHOAM
+- The Guild and the Bene Gesserit are silent partners in it. [book] F/CHOAM
 
-## Quotidien
-- **Goûte-poison** au-dessus des tables. F/Poison_snooper
-- **Brilleurs** (globes lumineux flottants) et **suspenseurs**. F/Glowglobe, F/Suspensor
-- **Shigawire** : fil d'enregistrement et de garrot. F/Shigawire
-- **Semuta** : drogue écoutée avec de la musique. F/Semuta
-Tous [livre].
+## Daily life
+- **Poison snooper** above the tables. F/Poison_snooper
+- **Glowglobes** (floating luminous globes) and **suspensors**. F/Glowglobe, F/Suspensor
+- **Shigawire**: recording wire and garrotte. F/Shigawire
+- **Semuta**: drug listened to with music. F/Semuta
+All [book].

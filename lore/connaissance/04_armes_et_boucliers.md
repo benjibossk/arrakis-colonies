@@ -1,43 +1,43 @@
-# 4. Armes et boucliers
+# 4. Weapons and shields
 
 F = `https://dune.fandom.com/wiki/`
 
-## Le principe
-« The shield turns the fast blow, admits the slow kindjal. » [livre, cité par https://en.wikipedia.org/wiki/Technology_of_the_Dune_universe]
-Le bouclier rend les balles peu utiles : on se bat à la lame, avec un dernier geste **lent**.
+## The principle
+"The shield turns the fast blow, admits the slow kindjal." [book, quoted by https://en.wikipedia.org/wiki/Technology_of_the_Dune_universe]
+The shield makes bullets nearly useless: people fight with blades, with a final **slow** movement.
 
-## Boucliers Holtzman
-- Laissent passer ce qui va sous un seuil réglé, 6 à 9 cm/s en réglage courant. [livre] Wikipedia, même page
-- Générateur porté à la ceinture. [livre + films] F/Shield
-- **Lasgun + bouclier** : réaction de type nucléaire, de force imprévisible, qui peut tuer tireur et cible. [livre] F/Lasgun, Wikipedia
-- **Dans le désert** : le bouclier attire les vers et les rend fous. Les Fremen n'en portent pas. [livre] F/Shield, https://awakening.wiki/Holtzman_Shield
-- Couleurs : bleu lame arrêtée, rouge lame qui passe. [film 2021] [jeu : halo bleu, rouge à l'impact]
+## Holtzman shields
+- Let through whatever moves below a set threshold, 6 to 9 cm/s at the usual setting. [book] Wikipedia, same page
+- Generator worn at the belt. [book + films] F/Shield
+- **Lasgun + shield**: a nuclear-type reaction of unpredictable force, which can kill both shooter and target. [book] F/Lasgun, Wikipedia
+- **In the desert**: the shield attracts worms and drives them mad. Fremen do not wear them. [book] F/Shield, https://awakening.wiki/Holtzman_Shield
+- Colours: blue for a stopped blade, red for a blade that gets through. [film 2021] [game: blue halo, red on impact]
 
-## Fiches d'armes
-| Arme | Forme | Qui | Canon |
+## Weapon sheets
+| Weapon | Form | Who | Canon |
 |---|---|---|---|
-| **Krys** | dent de ver, environ 20 cm, blanc laiteux, manche noir à rainures | Fremen seuls | [livre] F/Crysknife |
-| **Kindjal** | double tranchant, environ 20 cm, légère courbe | nobles, soldats | [livre] F/Kindjal ; droit à crans dans le [jeu] |
-| **Slip-tip** (lame-poison) | lame fine et courte, main gauche, souvent empoisonnée | duellistes, Feyd-Rautha | [livre] F/Slip_tip |
-| **Maula** | pistolet à ressort, fléchettes empoisonnées, environ 40 m | Fremen, assassins | [livre] F/Maula_pistol |
-| **Lasgun** | rayon continu et mince | Maisons, avec prudence | [livre] F/Lasgun |
-| **Chercheur-tueur** | aiguille flottante, 5 cm au plus, pilotée de près | assassins | [livre] F/Hunter_seeker |
-| **Gom jabbar** | aiguille au méta-cyanure | Bene Gesserit | [livre] F/Gom_Jabbar |
-| **Baradye** | pistolet à colorant, pour marquer le sable | usage civil | [livre] F/Baradye_pistol |
-| **Cutteray** | version courte du lasgun, outil | ouvriers | [livre] F/Cutteray |
-| **Module étrange** (weirding module) | arme sonore | Atréides | [film 1984] **uniquement**, F/Weirding_Module |
-| **Pulse-sword** | épée à énergie | duellistes | [étendu], pas chez Frank Herbert, F/Pulse_sword |
+| **Krys** | worm tooth, about 20 cm, milky white, black grooved handle | Fremen only | [book] F/Crysknife |
+| **Kindjal** | double-edged, about 20 cm, slight curve | nobles, soldiers | [book] F/Kindjal; straight and notched in the [game] |
+| **Slip-tip** (poison blade) | thin short blade, left hand, often poisoned | duellists, Feyd-Rautha | [book] F/Slip_tip |
+| **Maula** | spring pistol, poisoned darts, about 40 m | Fremen, assassins | [book] F/Maula_pistol |
+| **Lasgun** | continuous thin beam | Houses, with caution | [book] F/Lasgun |
+| **Hunter-seeker** | floating needle, 5 cm at most, piloted from close range | assassins | [book] F/Hunter_seeker |
+| **Gom jabbar** | meta-cyanide needle | Bene Gesserit | [book] F/Gom_Jabbar |
+| **Baradye** | dye pistol, to mark the sand | civilian use | [book] F/Baradye_pistol |
+| **Cutteray** | short version of the lasgun, a tool | workers | [book] F/Cutteray |
+| **Weirding module** | sonic weapon | Atreides | [film 1984] **only**, F/Weirding_Module |
+| **Pulse-sword** | energy sword | duellists | [expanded], not Frank Herbert, F/Pulse_sword |
 
-## Usages à respecter
-- **Krys** : un étranger ne peut pas le posséder ; dégainé, il doit goûter le sang. « Non fixé », il se désagrège loin d'un corps humain ; « fixé », il se conserve. [livre] F/Crysknife
-- Pas de krys sur un soldat harkonnen, sauf trophée nommé et recherché par les Fremen. [déduit]
-- Bon risque de jeu : lasgun sur bouclier = grosse explosion ; bouclier allumé dans le désert = ver. [déduit]
+## Uses to respect
+- **Krys**: an outsider cannot own one; once drawn, it must taste blood. "Unfixed", it disintegrates away from a human body; "fixed", it keeps. [book] F/Crysknife
+- No krys on a Harkonnen soldier, except a named trophy that the Fremen are hunting. [deduced]
+- Good game risk: lasgun on a shield = huge explosion; shield switched on in the desert = worm. [deduced]
 
-## Lames par Maison (planches)
-| Maison | Lame courante | Planche |
+## Blades by House (plates)
+| House | Common blade | Plate |
 |---|---|---|
-| Harkonnen | épée droite, noire, striée, angle vif ; slip-tip pour l'élite | 07 |
-| Atréides | sabre court noir et droit, pointe biseautée ; rapière d'officier | 10 |
-| Corrino | épée à longue poignée noire tressée, poignard large | 16 |
-| Fremen | krys, maula, bâton marteleur | 13 |
-| Contrebande | couteaux et armes de récupération | 19 |
+| Harkonnen | straight black sword, ribbed, sharp angle; slip-tip for the elite | 07 |
+| Atreides | short straight black sabre, bevelled tip; officer's rapier | 10 |
+| Corrino | sword with long braided black grip, broad dagger | 16 |
+| Fremen | krys, maula, thumper stick | 13 |
+| Smugglers | knives and salvaged weapons | 19 |

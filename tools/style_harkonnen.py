@@ -1,11 +1,11 @@
-"""Fabrique le style MineColonies "Harkonnen" à partir de "Space Wars" (mêmes plans, matériaux noir/rouge).
-usage : python -I -X utf8 tools/style_harkonnen.py <minecolonies.jar> <domum.jar> <minecraft client.jar> <neoforge universal.jar> <dossier sortie>"""
+"""Builds the MineColonies "Harkonnen" style from "Space Wars" (same plans, black/red materials).
+usage : python -I -X utf8 tools/style_harkonnen.py <minecolonies.jar> <domum.jar> <minecraft client.jar> <neoforge universal.jar> <output folder>"""
 import sys,struct,zipfile,collections,gzip,json,re,os,shutil
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import nbtrw
 from bannieres_plan import toile
 MC,DO,VAN,NEO,OUT=sys.argv[1:6]; SRC='blueprints/minecolonies/spacewars/'
-# familles : préfixe source -> préfixe cible ; les suffixes de forme sont conservés
+# families: source prefix -> target prefix; the shape suffixes are kept
 STONE={'smooth_sandstone':'polished_deepslate','cut_sandstone':'polished_blackstone','sandstone':'polished_blackstone_brick',
  'smooth_red_sandstone':'red_nether_brick','cut_red_sandstone':'red_nether_brick','red_sandstone':'red_nether_brick',
  'polished_diorite':'deepslate_tile','diorite':'deepslate_tile','smooth_quartz':'polished_deepslate','quartz':'polished_deepslate',
@@ -50,7 +50,7 @@ def conv(n):
     m=re.match(r'(stripped_)?(birch|acacia|oak|spruce|jungle)_(planks|log|wood|stairs|slab|fence|fence_gate|door|trapdoor|leaves|sign|wall_sign|hanging_sign|wall_hanging_sign|button|pressure_plate)$',b)
     if m: return f"minecraft:{m[1] or ''}{WOOD[m[2]]}_{m[3]}"
     return n
-# --- contrôles : le bloc cible existe, et reste un matériau autorisé là où l'était l'original
+# --- checks: the target block exists, and remains an allowed material where the original was
 van=zipfile.ZipFile(VAN); exist={'minecraft:'+x.split('/')[-1][:-5] for x in van.namelist() if x.startswith('assets/minecraft/blockstates/')}
 do=zipfile.ZipFile(DO); exist|={'domum_ornamentum:'+x.split('/')[-1][:-5] for x in do.namelist() if x.startswith('assets/domum_ornamentum/blockstates/')}
 def tags(z,ns): return {ns+':'+x.split('tags/block/')[1][:-5]:json.loads(z.read(x))['values'] for x in z.namelist() if x.startswith(f'data/{ns}/tags/block/') and x.endswith('.json')}
@@ -63,7 +63,7 @@ def flat(t,s=()):
     return r
 MAT={t:flat(t) for t in T if t.startswith('domum') and ('materials' in t or t.split(':')[1] in('default','shingles_cover','shingles_roof','shingles_support','timber_frames_center','timber_frames_frame','framed_light_center','paper_wall_center','paper_wall_frame','timber_frames_frame'))}
 stat=collections.Counter(); perdu=collections.defaultdict(set); absent=set(); garde=collections.Counter()
-# Fortress seulement : les colombages de bois deviennent pierre noire et basalte, pas d'eau ni de verdure
+# Fortress only: the timber framing becomes black stone and basalt, no water or greenery
 FORT=False
 SEC={'scaffolding':'nether_brick_fence','dirt':'packed_mud','coarse_dirt':'packed_mud','dirt_path':'smooth_basalt','large_fern':'air','tall_grass':'air','rose_bush':'air','peony':'air','lilac':'air','sunflower':'air','water':'smooth_basalt','water_cauldron':'cauldron','vine':'air','azalea':'air','flowering_azalea':'air','grass_block':'packed_mud','short_grass':'dead_bush','fern':'dead_bush','farmland':'packed_mud','hay_block':'polished_basalt'}
 def noir(t):
@@ -91,7 +91,7 @@ def walk(t,v):
             else: walk(*x)
     elif t==9:
         for x in v[1]: walk(v[0],x)
-# escaliers et murets Domum : leurs tags refusent les matériaux qui ont déjà leur version vanilla -> premier repli autorisé
+# Domum stairs and low walls: their tags refuse materials that already have their vanilla version -> first allowed fallback
 FORME={'domum_ornamentum:vanilla_stairs_compat':'domum_ornamentum:stairs_materials','domum_ornamentum:vanilla_wall_compat':'domum_ornamentum:wall_materials'}
 REPLI={'minecraft:polished_blackstone':['minecraft:blackstone','minecraft:polished_blackstone_bricks'],'minecraft:polished_blackstone_bricks':['minecraft:polished_blackstone','minecraft:blackstone'],
  'minecraft:deepslate_tiles':['minecraft:deepslate_bricks','minecraft:polished_deepslate'],'minecraft:deepslate_bricks':['minecraft:deepslate_tiles','minecraft:polished_deepslate'],
@@ -108,7 +108,7 @@ def repli(d):
             ok=[c for c in REPLI.get(v[1],[])+['minecraft:black_concrete'] if c in MAT[tg] and c in exist]
             if ok: fait[tg.split(':')[1]+' '+v[1]+' > '+ok[0]]+=1; v[1]=ok[0]
             else: reste[v[1]]+=1
-# niveau du sol = dernière couche dont le pourtour est surtout du bloc "substitution" ; au-dessus, la roche du plan devient noire
+# ground level = last layer whose perimeter is mostly "substitution" block; above it, the plan's rock turns black
 SOL={}; ROCHE=['minecraft:blackstone','minecraft:deepslate','minecraft:smooth_basalt','minecraft:blackstone']; roches=collections.Counter()
 def sol(d,nom):
     sx,sy,sz=(d['size_'+c][1] for c in 'xyz'); lt,pal=d['palette'][1]; r=d['blocks'][1]; b=list(struct.unpack('>%dH'%(len(r)//2),r)); n=sx*sz
@@ -116,7 +116,7 @@ def sol(d,nom):
     ring=[z*sx+x for z in range(sz) for x in range(sx) if x in(0,sx-1) or z in(0,sz-1)]
     gl=max([y for y in range(sy) if sum(b[y*n+i] in sub for i in ring)*2>len(ring)],default=-1)
     a=d['optional_data'][1]['structurize'][1]['primary_offset'][1]['y'][1] if 'optional_data' in d else 0
-    if FORT and gl<0: gl=0   # Fortress : la couche 0 est la dalle, les portes sont en couche 1
+    if FORT and gl<0: gl=0   # Fortress: layer 0 is the slab, doors are in layer 1
     if FORT and re.search('/hospital',nom): gl=1
     SOL[nom]=[gl,a]
     if gl<0: return
@@ -128,7 +128,7 @@ def sol(d,nom):
     d['blocks']=(d['blocks'][0],struct.pack('>%dH'%len(b),*b))
 if os.path.exists(OUT): shutil.rmtree(OUT)
 z=zipfile.ZipFile(MC); n=0
-# hôtel de ville, logements, services et écoles : silhouettes massives du style Fortress, à la place des patios enterrés de Space Wars
+# town hall, housing, services and schools: massive silhouettes of the Fortress style, in place of the buried patios of Space Wars
 SRC2='blueprints/minecolonies/fortress/'
 PRIS=re.compile(r'(fundamentals/(alt)?(residence|hospital)|fundamentals/(townhall|cook|builder|tavern)|education/\w+?|craftsmanship/masonry/stonesmeltery|craftsmanship/carpentry/sawmill)\d\.blueprint$')
 noms=z.namelist(); f2=[f for f in noms if f.startswith(SRC2) and PRIS.match(f[len(SRC2):])]; pris={f[len(SRC2):] for f in f2}

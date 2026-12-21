@@ -15,9 +15,9 @@ neoForge {
 repositories { mavenCentral() }
 
 dependencies {
-    // API Simple Voice Chat : fournie par le jar du serveur (compileOnly)
+    // Simple Voice Chat API: provided by the server jar (compileOnly)
     compileOnly files('../../server/mods/voicechat-neoforge-1.21.1-2.6.28.jar')
-    // Vosk embarqué (jarJar). JNA est déjà fourni par Minecraft (libraries/net/java/dev/jna).
+    // Embedded Vosk (jarJar). JNA is already provided by Minecraft (libraries/net/java/dev/jna).
     compileOnly 'net.java.dev.jna:jna:5.14.0'
     implementation('com.alphacephei:vosk:0.3.45') { exclude group: 'net.java.dev.jna' }
     jarJar('com.alphacephei:vosk:[0.3.45,0.4)') { exclude group: 'net.java.dev.jna'; version { prefer '0.3.45' } }

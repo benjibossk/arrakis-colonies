@@ -1,5 +1,5 @@
-"""Habitants des Maisons : reliefs 3D par metier, vetements de base, regles du mod dune_pillards, noms.
-usage: habitants_dune.py <textures citizen/default d'origine> <assets/dune_pillards[,autre]> <assets/minecolonies[,autre]> [dossier citizennames]"""
+"""Residents of the Houses: per-job 3D reliefs, base clothing, dune_pillards mod rules, names.
+usage: habitants_dune.py <original textures citizen/default> <assets/dune_pillards[,other]> <assets/minecolonies[,other]> [citizennames folder]"""
 import sys, os, re, json, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from relief_pillards import R, MAT
@@ -13,7 +13,7 @@ MAT.update(peau_h='d9cfc6', peau_c='c99f7d', peau_f='9a6f4d', cheveu='2e211a',
   k_ivoire='d9d3bf', k_or='c49a3a', k_pourpre='4c2a5e', k_nuit='241a30', k_blanc='ece7da',
   c_cuir='6a4527', c_toile='7f7350', c_bleu='34495a', c_noir='29241f', c_cuivre='b06a3a')
 
-# a = tissu principal, b = secondaire, c = accent, m = metal, s = sombre, l = lueur, t = toile claire, p = peau, n = parure
+# a = main cloth, b = secondary, c = accent, m = metal, s = dark, l = glow, t = light canvas, p = skin, n = finery
 P = dict(
   hk=dict(a='h_noir', b='h_coque', c='h_arete', m='h_laque', s='h_sous', l='verre', t='tablier', p='peau_h', n='bordeaux'),
   at=dict(a='a_vert', b='a_beige', c='a_gris', m='acier', s='sombre', l='lueur_b', t='a_blanc', p='peau_c', n='a_laiton'),
@@ -21,7 +21,7 @@ P = dict(
   co=dict(a='k_ivoire', b='k_pourpre', c='k_or', m='ivoire2', s='k_nuit', l='lueur_b', t='k_blanc', p='peau_c', n='k_or'),
   ct=dict(a='c_cuir', b='c_toile', c='c_cuivre', m='acier', s='c_noir', l='lueur_o', t='ivoire2', p='peau_c', n='c_cuivre'))
 
-# ---------------------------------------------------------------- pieces communes
+# ---------------------------------------------------------------- shared pieces
 def bottes(r, p, haut=4.6):
     r.lr('right_leg', -2.7, 12-haut, -2.7, 5.2, haut-1, 5.4, p['s'])
     r.lr('right_leg', -2.9, 12-haut-.7, -2.9, 5.6, 1.2, 5.8, p['b'])
@@ -58,13 +58,13 @@ def tablier(r, p, m=None):
     r.b('body', -1.8, 4.6, -3.7, 3.6, 2.4, .9, p['s'])
 
 def coupe(r, n=0):
-    # 0 court, 1 mi-long peigne en arriere, 2 raie de cote, 3 chignon
+    # 0 short, 1 mid-length combed back, 2 side parting, 3 bun
     m = 'cheveu'
     r.b('head', -4.4, -8.7, -4.3, 8.8, 2.1, 8.8, m); r.b('head', -4.4, -6.7, .6, 8.8, 4, 3.8, m)
     if n == 1: r.b('head', -4.7, -7, 1.4, 9.4, 7, 3.5, m); r.b('head', -4, -9.4, -4.7, 8, 1.4, 8, m, (-4, 0, 0))
     elif n == 2: r.b('head', -4.7, -9.3, -4.8, 6.2, 2.3, 8.6, m, (0, 0, -5)); r.b('head', -4.7, -7.4, -4.6, 1.6, 2, 5, m)
     elif n == 3: r.b('head', -2, -9.4, 3.6, 4, 4, 3, m); r.lr('head', -4.8, -7.6, -3.4, 1, 3.6, 5, m)
-# ---------------------------------------------------------------- tetes et bustes propres a chaque Maison
+# ---------------------------------------------------------------- heads and busts specific to each House
 def tete(r, p, h, coiffe=True, cheveux=0):
     nez(r, p); oreilles(r, p)
     if h == 'hk':
@@ -124,7 +124,7 @@ def bas(r, p, h):
     elif h == 'co': pans(r, p['b'], p['a'], 9, 5, p['c']); cotes(r, p['a'], 8, p['c'])
     else: cotes(r, p['a'], 5); pans(r, p['b'], p['a'], 5, 3)
 
-# ---------------------------------------------------------------- metiers
+# ---------------------------------------------------------------- jobs
 def civil(r, p, h): tete(r, p, h); buste(r, p, h); ceinture(r, p); manches(r, p); bas(r, p, h)
 def ouvrier(r, p, h):
     tete(r, p, h, False); buste(r, p, h, True); tablier(r, p, 'cuir'); ceinture(r, p, True, p['m']); bottes(r, p)
@@ -158,19 +158,19 @@ def armure(r, p, h):
     r.lr('right_leg', -2.8, 1.2, -3.1, 5.2, 4, 1.2, k); r.lr('right_leg', -2.4, 5.2, -3.6, 4.6, 2, 1.6, p['m']); r.lr('right_leg', -2.7, 7.4, -3.2, 5.2, 3, 1.2, k)
 def soldat_at(r, p, tir=False):
     v, g, gf, b, s = 'a_vert', 'a_gris', 'a_grisf', 'a_beige', 'sombre'
-    # casque ferme : dessus vert, masque gris, fente noire
+    # closed helmet: green top, grey mask, black slit
     r.b('head', -5, -9.6, -4.9, 10, 3.2, 10, v); r.b('head', -3.8, -10.4, -4, 7.6, 1.2, 8.4, v); r.b('head', -.7, -10.9, -4.4, 1.4, 1.2, 9, gf)
     r.lr('head', -5.1, -6.6, -4.4, 1.1, 6.4, 9.2, g); r.b('head', -4.8, -6.6, 3.9, 9.6, 6.4, 1.3, g)
     r.b('head', -4.9, -7, -5.8, 9.8, 1.3, 1.8, gf)
     r.b('head', -4.5, -5.8, -5, 9, 1.9, .9, 'noir'); r.lr('head', -3.4, -5.2, -5.2, 2, .6, .5, 'lueur_b')
     r.b('head', -4.6, -4, -5.4, 9.2, 4.2, 1.6, g); r.b('head', -1.3, -4.6, -6.2, 2.6, 4.6, 1.4, g)
     r.lr('head', -3.9, -2.9, -5.8, 2, 2.3, .9, gf); r.lr('head', -5.9, -5, -1.4, 1.1, 3, 3, gf)
-    # torse gris a plaques horizontales
+    # grey torso with horizontal plates
     r.b('body', -4.6, -1.4, -3.4, 9.2, 2, 6.8, gf); r.b('body', -4.2, .5, -3.7, 8.4, 3.2, 1.8, g)
     for i, y in enumerate((3.9, 5.7, 7.5)): r.b('body', -3.9+i*.25, y, -3.4+i*.12, 7.8-i*.5, 1.5, 1.5, g if i % 2 else gf)
     r.lr('body', -2.6, 1.2, -4.1, 1.8, 1.6, .8, gf); r.b('body', 1.6, 1.4, -4.4, 1.6, .7, .7, 'a_blanc')
     ceinture(r, p, True, 'a_grisf')
-    # mante d'epaule en plaques et cuissardes vertes
+    # plated shoulder cape and green thigh guards
     for y, x, w, hh in ((-3.7, -4.9, 6.2, 2.4), (-1.5, -5.2, 4.4, 2.3), (.6, -4.9, 3.2, 2.1)):
         r.lr('right_arm', x, y, -3.4, w, hh, 6.8, v, (0, 0, -8), bord=gf)
     r.lr('right_arm', -3.6, 2.6, -2.6, 5, 2.4, 5.2, b)
@@ -191,12 +191,12 @@ def soldat_co(r, p, tir=False):
     if not tir: r.b('body', -4.9, 9.8, 4.6, 9.8, 9, .8, 'k_pourpre', anim='cape', force=.6, piv=(0, 9.8, 4.6), bord='k_or')
 def garde_fr(r, p):
     q, q2, s = 'f_pierre', 'f_pierre2', 'f_noir'
-    # turban en bandes, voile sous le nez, lunettes au front
+    # banded turban, veil under the nose, goggles on the forehead
     r.b('head', -4.8, -9.6, -4.7, 9.6, 1.8, 9.8, p['t'], (3, 0, 3)); r.b('head', -5.1, -8.2, -5, 10.2, 1.7, 10.2, p['a'], (0, 0, -3))
     r.lr('head', -5, -6.8, -3.8, 1.1, 6.8, 8.6, p['t']); r.b('head', -4.7, -7, 4, 9.4, 7.4, 1.3, p['t'])
     nez(r, p); r.b('head', -4.7, -2.6, -5.2, 9.4, 2.8, 4.8, p['t']); r.b('head', -4.9, -1.2, -5.5, 9.8, 1.9, 5, p['a'])
     r.lr('head', -3.6, -8.9, -5.9, 3, 2.3, 1.4, 'c_cuivre'); r.lr('head', -3, -8.4, -6.2, 1.8, 1.3, .8, s)
-    # plastron et epaulieres pierre
+    # stone breastplate and pauldrons
     r.b('body', -4.9, -1.8, -3.6, 9.8, 2.6, 7.2, p['t'], (4, 0, 0)); r.b('body', -4.3, .8, -3.7, 8.6, 3.6, 1.8, q)
     r.lr('body', -3.8, 1.4, -4.2, 3, 2.2, .9, q2); r.b('body', -3.8, 4.6, -3.4, 7.6, 1.9, 1.5, q2); r.b('body', -3.5, 6.7, -3.2, 7, 2, 1.3, q)
     r.b('body', -.7, -1, -4.4, 1.4, 11.4, .8, 'cuir', (0, 0, -40), (0, 4.6, 0)); ceinture(r, p)
@@ -270,7 +270,7 @@ METIERS = dict(ouvrier='builder miner stonemason concretemixer smelter blacksmit
 JOB = {j: c for c, l in METIERS.items() for j in l.split()}
 MAISONS = dict(harkonnen='hk', atreides='at', fremen='fr', corrino='co', contrebande='ct')
 
-# ---------------------------------------------------------------- vetement de base (peinture sous le relief)
+# ---------------------------------------------------------------- base clothing (paint under the relief)
 def base(h, cl, teinte, femme, S=1):
     p = P[h]; rnd = random.Random(h+cl+teinte); im = Image.new('RGBA', (128, 64*S)); px = im.load()
     k = ({'a': 1.0, 'b': .95, 'd': .88, 'w': 1.06} if h == 'hk' else {'a': 1.05, 'b': .68, 'd': .85, 'w': 1.2})[teinte]
@@ -315,7 +315,7 @@ NOMS = dict(
   "Brisa Cade Dessa Etta Fay Greta Hanna Isla Jett Kira Lena Mags Nell Orla Petra Rook Sable Tess Vera Wren".split(),
   "Tuekson Sans-Balise Pique-Epice Courtedune Mainlourde Brisecale Faux-Sceau Doubleaile Longue-Vue Sable-Sec Cinq-Solaris Passe-Muraille Vire-Cap Rouillard Contrevent Boucanier Demi-Lune Coupe-Vent".split()))
 
-# soldats hors MineColonies (tacznpcs, husk Sardaukar) : textures dans dune_pillards, reliefs des pillards
+# soldiers outside MineColonies (tacznpcs, Sardaukar husk): textures in dune_pillards, raiders' reliefs
 SOLDATS = {'harkonnen': {'guardsoldat': 'barbarian', 'guardcapitaine': 'chiefbarbarian'}, 'corrino': {'guardsardaukar': 'shieldmaiden'}}
 
 if __name__ == '__main__':

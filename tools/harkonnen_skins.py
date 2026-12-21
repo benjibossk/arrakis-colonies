@@ -10,10 +10,10 @@ for n in ['pillager','vindicator','evoker','ravager']:
             if a==0: continue
             h,s,v=colorsys.rgb_to_hsv(r/255,g/255,b/255)
             skin = s<0.22 and v>0.45 and n!='ravager' and y<20
-            if skin:   # peau blafarde Harkonnen
+            if skin:   # pale Harkonnen skin
                 L=int(150+v*95); px[x,y]=(L,L,int(L*0.97),a)
-            elif s>0.45 and v>0.35 and (h<0.12 or h>0.9):  # accents -> rouge sang
+            elif s>0.45 and v>0.35 and (h<0.12 or h>0.9):  # accents -> blood red
                 px[x,y]=(int(120+v*90),int(20+v*20),15,a)
-            else:      # armure noire / anthracite
+            else:      # black / anthracite armour
                 L=int(12+v*55); px[x,y]=(L,L,int(L*1.05),a)
     im.save(f'{dst}/{n}.png')

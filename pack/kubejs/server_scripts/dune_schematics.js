@@ -1,5 +1,5 @@
-// Technologies verrouillees par les schemas de la Guilde (achetes en epice, quetes "Le tribut de l'Empereur").
-// Le deployeur Create applique le schema sur la piece de base ; le schema est garde (keep_held_item).
+// Technologies locked behind the Guild schematics (bought with spice, quests "The Emperor's tribute").
+// The Create deployer applies the schematic to the base part; the schematic is kept (keep_held_item).
 ServerEvents.recipes(e => {
   const T = [
     ['ornithopter', 'create:propeller', 'aeronautics:smart_propeller'],

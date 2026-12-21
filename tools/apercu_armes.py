@@ -1,4 +1,4 @@
-"""Planche hors jeu des armes : apercu_armes.py <sortie> <assets dune_pillards> ; deux vues (profil, trois-quarts)."""
+"""Off-game sheet of the weapons: apercu_armes.py <output> <dune_pillards assets> ; two views (profile, three-quarter)."""
 import sys, json, numpy as np
 from PIL import Image
 sys.path.insert(0, __file__.rsplit('apercu_armes', 1)[0] or '.')

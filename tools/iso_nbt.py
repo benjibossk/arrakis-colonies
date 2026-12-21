@@ -1,4 +1,4 @@
-"""Rendu isométrique d'un .nbt de structure, couleurs moyennes des textures vanilla.
+"""Isometric render of a structure .nbt, average colours of the vanilla textures.
 Usage : python -P iso_nbt.py in.nbt out.png [angle 0-3]"""
 import sys, os, zipfile, io
 from nbtlib import load

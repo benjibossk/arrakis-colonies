@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-/** Choisit la tenue d'un habitant d'apres sa texture : citizen/maison/metier + sexe + numero. */
+/** Picks a resident's outfit from its texture: citizen/house/job + gender + number. */
 class CoucheChoix<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
     private static final Pattern CHEMIN = Pattern.compile("citizen/([^/]+)/(\\w+?)(?:female|male)\\d");
     private final JsonObject maisons;

@@ -1,54 +1,54 @@
-# 2. Unités et rangs
+# 2. Units and ranks
 
 F = `https://dune.fandom.com/wiki/`
 
-## Rangs attestés
-| Rang | Sens | Canon |
+## Attested ranks
+| Rank | Meaning | Canon |
 |---|---|---|
-| Levenbrech | aide d'un Bashar | [livre] F/Military_ranks |
-| Bator | sous le Burseg et le Bashar | [livre] F/Bator |
-| Bashar | officier sardaukar, un cran au-dessus de colonel | [livre] F/Bashar |
-| Caid | au-dessus du Bashar, sous le Burseg | [livre] F/Military_ranks |
-| Burseg | général commandant ; Shaddam porte un casque noir de Burseg à crête impériale | [livre] F/Burseg |
-| Supreme Bashar | sommet, époque plus tardive | [livre, suites] |
-| Captain of the Guard | capitaine de la garde d'une Maison (Umman Kudu, Nefud) | [livre] |
-| Guard-Bashar, Guard-Corporal | gradés de garde | non précisé, F/Military_ranks |
-| Swordmaster | maître d'armes, école de Ginaz | [livre] |
-| Master of Assassins | sécurité et renseignement, souvent un Mentat | [livre] |
-| Warmaster | maître de guerre (Gurney ; Rabban dans le jeu) | [livre] + [jeu] |
+| Levenbrech | aide to a Bashar | [book] F/Military_ranks |
+| Bator | below the Burseg and the Bashar | [book] F/Bator |
+| Bashar | Sardaukar officer, one step above colonel | [book] F/Bashar |
+| Caid | above the Bashar, below the Burseg | [book] F/Military_ranks |
+| Burseg | commanding general; Shaddam wears a black Burseg helmet with an imperial crest | [book] F/Burseg |
+| Supreme Bashar | top rank, later era | [book, sequels] |
+| Captain of the Guard | captain of a House's guard (Umman Kudu, Nefud) | [book] |
+| Guard-Bashar, Guard-Corporal | guard NCOs | unspecified, F/Military_ranks |
+| Swordmaster | master at arms, Ginaz school | [book] |
+| Master of Assassins | security and intelligence, often a Mentat | [book] |
+| Warmaster | master of war (Gurney; Rabban in the game) | [book] + [game] |
 
-**Le livre ne donne pas d'échelle de grades complète pour les Harkonnen ni pour les Atréides** : tout ce qui suit pour elles est un choix du mod.
+**The book gives no complete rank scale for the Harkonnen or the Atreides**: everything below for them is a mod choice.
 
 ## Sardaukar
-- Six enfants sur treize meurent avant onze ans sur Salusa Secundus. [livre] F/Sardaukar
-- Un seul vaut environ dix conscrits du Landsraad ; niveau proche d'un maître d'armes de Ginaz du 10e rang. [livre] F/Sardaukar
-- Déguisés en uniforme harkonnen pendant l'attaque d'Arrakeen. [livre] Très bon événement de jeu : un « soldat harkonnen » anormalement fort. [déduit]
-- Battus par les Fremen, qui prennent ensuite le palais et l'Empereur. [livre] F/Sardaukar
+- Six children out of thirteen die before the age of eleven on Salusa Secundus. [book] F/Sardaukar
+- One is worth about ten Landsraad conscripts; level close to a 10th-rank Ginaz swordmaster. [book] F/Sardaukar
+- Disguised in Harkonnen uniform during the attack on Arrakeen. [book] A very good game event: an abnormally strong "Harkonnen soldier". [deduced]
+- Beaten by the Fremen, who then take the palace and the Emperor. [book] F/Sardaukar
 
 ## Fedaykin
-- Commandos de la mort de Muad'Dib, volontaires. [livre] F/Fedaykin
-- Ils n'existent que sous Muad'Dib : avant lui, dire « guerrier fremen ». [déduit]
+- Muad'Dib's death commandos, volunteers. [book] F/Fedaykin
+- They exist only under Muad'Dib: before him, say "Fremen warrior". [deduced]
 
-## Échelles pour le mod [déduit]
-### Harkonnen (identique à la planche 06)
-| Rang | Tête | Torse | Accent |
+## Mod scales [deduced]
+### Harkonnen (same as plate 06)
+| Rank | Head | Torso | Accent |
 |---|---|---|---|
-| Troupier | casque à visière | plastron mat | aucun |
-| Soldat de ligne | dôme + respirateur | plastron, pan ventral, cape | gris acier |
-| Assaut | heaume grillagé | cuir croisé | petit chevron jaune terni |
-| Lourd | crâne | plastron laqué + ailettes | filet laiton, moins de 5 % |
-| Officier | crâne nu | manteau long | bordeaux |
+| Trooper | visored helmet | matte breastplate | none |
+| Line soldier | dome + respirator | breastplate, belly flap, cape | steel grey |
+| Assault | grilled helm | crossed leather | small tarnished yellow chevron |
+| Heavy | skull | lacquered breastplate + fins | brass trim, under 5% |
+| Officer | bare skull | long coat | burgundy |
 
-Le grade se lit au **brillant**, du mat au laqué, jamais à la quantité d'or.
+Rank reads through **gloss**, from matte to lacquered, never through the amount of gold.
 
-### Atréides
-Soldat (gris-noir, vert sauge) ; garde de maison (tenue de cérémonie) ; officier (galon, cape verte) ; maître d'armes (arme et cape personnelles).
+### Atreides
+Soldier (grey-black, sage green); house guard (dress uniform); officer (braid, green cape); swordmaster (personal weapon and cape).
 
 ### Corrino
-Soldat (vitre sombre) ; Levenbrech ; Bator (masque et panache noir) ; Bashar (cape rouge) ; Burseg (casque noir à crête). Le grade se lit au **masque**.
+Soldier (dark visor); Levenbrech; Bator (mask and black plume); Bashar (red cape); Burseg (black crested helmet). Rank reads through the **mask**.
 
 ### Fremen
-Guerrier ; Fedaykin ; Naib. Le rang se lit au **tissu, à la capuche et au krys**, jamais à une armure.
+Warrior; Fedaykin; Naib. Rank reads through the **fabric, the hood and the krys**, never through armour.
 
-### Contrebande
-Manœuvre ; pillard ; homme de main ; capitaine. Le rang se lit à la **qualité du matériel dépareillé**.
+### Smugglers
+Labourer; raider; henchman; captain. Rank reads through the **quality of the mismatched gear**.

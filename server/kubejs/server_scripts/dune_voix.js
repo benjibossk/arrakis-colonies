@@ -1,6 +1,6 @@
-// La Voix (Bene Gesserit) : compétence Pufferfish « La Voix » -> tag dune_voix.
-// Le joueur regarde une cible (joueur ou créature, 12 blocs) et prononce l'ordre dans le chat.
-// Déclenché par le chat, ou à la voix (Simple Voice Chat + mod serveur dune_voix / Vosk -> /dune_voix_ordre).
+// The Voice (Bene Gesserit): Pufferfish skill "The Voice" -> dune_voix tag.
+// The player looks at a target (player or creature, 12 blocks) and speaks the order in chat.
+// Triggered by chat, or by voice (Simple Voice Chat + dune_voix server mod / Vosk -> /dune_voix_ordre).
 const VOIX_PORTEE = 12, VOIX_RECHARGE = 1200 // ticks
 const VOIX_ORDRES = [
   { mots: ['arrete', 'stop', 'immobile', 'halte'], nom: 'Arrête', fn: (c, t) => {
@@ -53,7 +53,7 @@ function trouveOrdre(texte) {
   return VOIX_ORDRES.find(o => o.mots.some(m => msg.includes(' ' + m + ' ')))
 }
 
-// Logique commune chat / vocal (mod dune_voix -> /dune_voix_ordre)
+// Shared chat / voice logic (dune_voix mod -> /dune_voix_ordre)
 function lancerVoix(p, ordre) {
   const data = p.persistentData, now = p.level.time
   if (now - (data.getLong('voix_t') || 0) < VOIX_RECHARGE) {
@@ -83,7 +83,7 @@ PlayerEvents.chat(e => {
   if (ordre) lancerVoix(p, ordre)
 })
 
-// /dune_voix_ordre <joueur> <ordre> (op 2) : appelé par le mod serveur dune_voix (reconnaissance vocale Vosk)
+// /dune_voix_ordre <player> <order> (op 2): called by the dune_voix server mod (Vosk speech recognition)
 ServerEvents.commandRegistry(e => {
   const { commands: Commands, arguments: Arguments } = e
   e.register(Commands.literal('dune_voix_ordre')

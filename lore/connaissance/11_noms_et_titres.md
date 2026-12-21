@@ -1,37 +1,37 @@
-# 11. Noms et titres
+# 11. Names and titles
 
 F = `https://dune.fandom.com/wiki/`
 
-## Noms attestés
-| Groupe | Noms | Canon |
+## Attested names
+| Group | Names | Canon |
 |---|---|---|
-| Harkonnen | Vladimir, Glossu Rabban, Feyd-Rautha, Piter de Vries, Umman Kudu, Iakin Nefud | [livre] |
-| Harkonnen | Maxim Kazmir (Levenbrech), Simone von Konig, Artyom Belov, Samin Moro, général Mendek | [jeu] https://awakening.wiki/House_Harkonnen |
-| Atréides | Leto, Paul, Jessica, Gurney Halleck, Duncan Idaho, Thufir Hawat, Wellington Yueh | [livre] |
-| Corrino | Shaddam, Irulan, Hasimir Fenring | [livre] |
-| Fremen | Stilgar, Chani, Liet-Kynes, Jamis, Harah | [livre] |
-| Contrebande | Esmar Tuek, Staban Tuek, Drisq, Bannerjee | [livre] F/Smuggler |
-| Contrebande | Dissid, Remy Egusku, Kaldo Radij, Feige Treazal, Jarah Benquait | [étendu] F/Smuggler |
+| Harkonnen | Vladimir, Glossu Rabban, Feyd-Rautha, Piter de Vries, Umman Kudu, Iakin Nefud | [book] |
+| Harkonnen | Maxim Kazmir (Levenbrech), Simone von Konig, Artyom Belov, Samin Moro, General Mendek | [game] https://awakening.wiki/House_Harkonnen |
+| Atreides | Leto, Paul, Jessica, Gurney Halleck, Duncan Idaho, Thufir Hawat, Wellington Yueh | [book] |
+| Corrino | Shaddam, Irulan, Hasimir Fenring | [book] |
+| Fremen | Stilgar, Chani, Liet-Kynes, Jamis, Harah | [book] |
+| Smugglers | Esmar Tuek, Staban Tuek, Drisq, Bannerjee | [book] F/Smuggler |
+| Smugglers | Dissid, Remy Egusku, Kaldo Radij, Feige Treazal, Jarah Benquait | [expanded] F/Smuggler |
 
-## Sonorités conseillées [déduit]
-| Maison | Racines | Exemples **inventés** |
+## Recommended sounds [deduced]
+| House | Roots | **Invented** examples |
 |---|---|---|
-| Harkonnen | finnois (Härkönen, *härkä* = bœuf), slave, germanique | Vorik Rautanen, Radek Stahl, Ilmar Kotka |
-| Atréides | grec et latin | Leandros, Orestes, Callias |
-| Corrino | romain et persan | Valerian, Cassander, Ardeshir |
-| Fremen | arabe et berbère, plus un lieu | Tahir de Tabr, Idir, Zohra |
-| Contrebande | surnoms, métissage | Esmer, Staban, « Sans-Balise » |
+| Harkonnen | Finnish (Härkönen, *härkä* = ox), Slavic, Germanic | Vorik Rautanen, Radek Stahl, Ilmar Kotka |
+| Atreides | Greek and Latin | Leandros, Orestes, Callias |
+| Corrino | Roman and Persian | Valerian, Cassander, Ardeshir |
+| Fremen | Arabic and Berber, plus a place | Tahir of Tabr, Idir, Zohra |
+| Smugglers | nicknames, mixed heritage | Esmer, Staban, "Beaconless" |
 
-## Titres par Maison
-- **Harkonnen** : Baron, na-Baron (héritier), Capitaine de la garde, Maître des assassins.
-- **Atréides** : Duc, Maître de guerre, Maître d'armes, Lieutenant.
-- **Corrino** : Empereur Padishah, Burseg, Bashar, Bator, Levenbrech.
-- **Fremen** : Naib, Sayyadina, Révérende Mère, Fedaykin.
-- **Contrebande** : capitaine, passeur, courtier. [déduit]
+## Titles by House
+- **Harkonnen**: Baron, na-Baron (heir), Captain of the Guard, Master of Assassins.
+- **Atreides**: Duke, Warmaster, Swordmaster, Lieutenant.
+- **Corrino**: Padishah Emperor, Burseg, Bashar, Bator, Levenbrech.
+- **Fremen**: Naib, Sayyadina, Reverend Mother, Fedaykin.
+- **Smugglers**: captain, ferryman, broker. [deduced]
 
-## Contrôle des listes du mod (lecture seule, rien modifié)
+## Check of the mod's lists (read-only, nothing modified)
 `server/kubejs/data/minecolonies/citizennames/`
-- Sonorités globalement cohérentes pour les cinq groupes.
-- **À corriger** : le prénom fremen « Bashar » est un grade sardaukar. Remplacer par Bachir ou Idir.
-- Harkonnen : « Umman » et « Piterov » reprennent des personnages. Acceptable en hommage, à limiter.
-- Noms de personnages célèbres (Paul, Stilgar, Feyd-Rautha) : à garder pour des PNJ uniques.
+- Sounds broadly consistent for the five groups.
+- **To fix**: the Fremen first name "Bashar" is a Sardaukar rank. Replace with Bachir or Idir.
+- Harkonnen: "Umman" and "Piterov" echo characters. Acceptable as a tribute, to be limited.
+- Names of famous characters (Paul, Stilgar, Feyd-Rautha): keep for unique NPCs.

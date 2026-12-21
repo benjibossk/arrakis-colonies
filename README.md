@@ -8,7 +8,7 @@ A cooperative, desert-planet modpack for Minecraft 1.21.1 (NeoForge 21.1.268), i
 
 **NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
 
-Free and non-commercial. Work in progress, not a finished release. Version francaise : [README.fr.md](README.fr.md).
+Free and non-commercial. Work in progress, not a finished release.
 
 ## The idea
 
@@ -21,7 +21,7 @@ A PvE co-op adventure on a waterless desert planet.
 
 ## Current state
 
-![State](docs/img/etat.png)
+![State](docs/img/status.png)
 
 | Part | State |
 | --- | --- |
@@ -65,7 +65,7 @@ If a step fails, open an issue: that is the most useful report you can make.
 
 ## Helping
 
-![Contributing](docs/img/contribuer.png)
+![Contributing](docs/img/contribute.png)
 
 **We are above all looking for real artists, designers and mappers.** The project owner is not a skilled artist, has no budget to pay anyone, and AI is only a stopgap to save time: it never replaces talented people, and everything it produced here is meant to be redone or improved by them. If you draw, model, texture, build or map, you are the person this project needs most.
 

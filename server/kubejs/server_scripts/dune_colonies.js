@@ -1,5 +1,5 @@
-// Colonies MineColonies des Maisons : fondation par commande (admin)
-// /dune_colonie <x y z de l'hotel de ville> <pack> <nom>
+// MineColonies colonies of the Houses: founded by command (admin)
+// /dune_colonie <x y z of the town hall> <pack> <name>
 ServerEvents.commandRegistry(event => {
   const { commands: Commands, arguments: Arguments } = event
   event.register(
@@ -12,20 +12,20 @@ ServerEvents.commandRegistry(event => {
               Arguments.STRING.getResult(ctx, 'pack'),
               Arguments.GREEDY_STRING.getResult(ctx, 'nom'))))))
   )
-  // /dune_hutte <x y z> : remet l'extension oubliee par "structurize paste" dans le chemin du plan
+  // /dune_hutte <x y z> : puts back the extension forgotten by "structurize paste" in the plan's path
   event.register(
     Commands.literal('dune_hutte').requires(s => s.hasPermission(2))
       .then(Commands.argument('pos', Arguments.BLOCK_POS.create(event))
         .executes(ctx => duneReparerHutte(ctx, Arguments.BLOCK_POS.getResult(ctx, 'pos'))))
   )
-  // /dune_drapeau <x y z dans la colonie> <maison>
+  // /dune_drapeau <x y z in the colony> <house>
   event.register(
     Commands.literal('dune_drapeau').requires(s => s.hasPermission(2))
       .then(Commands.argument('pos', Arguments.BLOCK_POS.create(event))
         .then(Commands.argument('maison', Arguments.STRING.create(event))
           .executes(ctx => duneDrapeau(ctx, Arguments.BLOCK_POS.getResult(ctx, 'pos'), Arguments.STRING.getResult(ctx, 'maison')))))
   )
-  // /dune_mat <x y z> <mat|fanion|etendard> <maison> <angle> : plante un drapeau
+  // /dune_mat <x y z> <mast|pennant|standard> <house> <angle>: plants a flag
   event.register(
     Commands.literal('dune_mat').requires(s => s.hasPermission(2))
       .then(Commands.argument('pos', Arguments.BLOCK_POS.create(event))
@@ -43,7 +43,7 @@ ServerEvents.commandRegistry(event => {
                 return 1
               })))))
   )
-  // /dune_tenue <x y z dans la colonie> <maison> : tenues, noms et drapeau de la Maison pour toute la colonie
+  // /dune_tenue <x y z in the colony> <house> : House outfits, names and flag for the whole colony
   event.register(
     Commands.literal('dune_tenue').requires(s => s.hasPermission(2))
       .then(Commands.argument('pos', Arguments.BLOCK_POS.create(event))
@@ -78,7 +78,7 @@ function duneFonderColonie(ctx, pos, pack, nom) {
     if (DUNE_DRAPEAUX[maison]) {
       duneDrapeau(ctx, pos, maison)
       duneHabiller(colonie, maison)
-      // un grand mat de chaque cote de l'hotel de ville, hors du plan de la hutte
+      // one great mast on each side of the town hall, outside the hut's plan
       duneMat(level, 'mat', maison, pos.x + 3, pos.y, pos.z - 3, 0)
       duneMat(level, 'mat', maison, pos.x - 3, pos.y, pos.z - 3, 0)
     }
@@ -99,7 +99,7 @@ function duneReparerHutte(ctx, pos) {
     chemin = chemin.split('\\').join('/')
     if (chemin.length > 0 && !chemin.endsWith('.blueprint')) chemin += '.blueprint'
     hut.setBlueprintPath(chemin); hut.setChanged()
-    // la colonie garde sa propre copie du chemin : la corriger aussi, sinon elle ecrase celle du bloc
+    // the colony keeps its own copy of the path: fix it too, otherwise it overwrites the block's
     let bat = hut.getBuilding()
     if (bat != null) { bat.setBlueprintPath(chemin); bat.markDirty() }
     ctx.source.sendSuccess(Component.literal('Plan : ' + chemin), false)
@@ -110,7 +110,7 @@ function duneReparerHutte(ctx, pos) {
   }
 }
 
-// Drapeau de chaque Maison : la banniere du jeu, entierement couverte par la toile de la Maison
+// Flag of each House: the game's banner, entirely covered by the House cloth
 const DUNE_MAISONS = ['harkonnen', 'atreides', 'fremen', 'corrino', 'contrebande']
 const DUNE_DRAPEAUX = {}
 DUNE_MAISONS.forEach(m => { DUNE_DRAPEAUX[m] = [['dune:maison_' + m + '_toile', 'white']] })
@@ -132,7 +132,7 @@ function duneDrapeau(ctx, pos, maison) {
   }
 }
 
-// Tenue et noms de la Maison ; renomme les habitants deja la
+// House outfit and names; renames the residents already there
 function duneHabiller(colonie, maison) {
   colonie.setTextureStyle(maison)
   colonie.setNameStyle(maison)
@@ -140,15 +140,15 @@ function duneHabiller(colonie, maison) {
   let habille = c => { c.setGenderAndGenerateName(c.isFemale()); c.markDirty(0); n++
     c.getEntity().ifPresent(en => en.setCustomName(Component.literal(c.getName()))) }
   colonie.getCitizenManager().getCitizens().forEach(habille)
-  // Les visiteurs de la taverne sont tenus par un autre registre
+  // Tavern visitors are held by another registry
   colonie.getVisitorManager().getCivilianDataMap().values().forEach(habille)
   colonie.markDirty()
   return n
 }
 
-// Drapeau plante : entite item_display, le pied de la hampe au centre du bloc
+// Planted flag: item_display entity, the foot of the pole at the block centre
 function duneMat(level, type, maison, x, y, z, angle) {
-  if (type == 'etendard') {                                  // un vrai bloc : il ondule et se casse comme toute banniere
+  if (type == 'etendard') {                                  // a real block: it waves and breaks like any banner
     level.server.runCommandSilent('execute in ' + level.dimension + ' run setblock ' + x + ' ' + y + ' ' + z + ' white_banner[rotation='
       + (Math.round((angle + 180) / 22.5) & 15) + ']{patterns:[{pattern:"dune:maison_' + maison + '_toile",color:"white"}]}')
     return
@@ -157,7 +157,7 @@ function duneMat(level, type, maison, x, y, z, angle) {
     + ' {Tags:["dune_drapeau"],item_display:"none",view_range:4f,Rotation:[' + angle + 'f,0f],item:{id:"dune:' + type + '_' + maison + '",count:1}}')
 }
 
-// Reprend le drapeau le plus proche (entite, ou etendard pose en bloc) ; rend l'identifiant de l'objet, ou null
+// Picks up the nearest flag (entity, or standard placed as a block); returns the item id, or null
 function duneReprend(level, x, y, z) {
   let pres = null, bloc = null, objet = null, dist = 9
   level.getEntities().forEach(en => {
@@ -178,7 +178,7 @@ function duneReprend(level, x, y, z) {
   return objet
 }
 
-// Clic avec un drapeau : le plante, ou accroche l'etendard au mur vise. Accroupi : reprend le plus proche.
+// Click with a flag: plants it, or hangs the standard on the targeted wall. Sneaking: picks up the nearest.
 BlockEvents.rightClicked(event => {
   let id = String(event.item.id)
   if (!/^dune:(mat|fanion|etendard)_/.test(id) || String(event.hand) != 'MAIN_HAND') return
@@ -201,7 +201,7 @@ function duneMur(level, maison, x, y, z, face) {
   level.server.runCommandSilent('execute in ' + level.dimension + ' run setblock ' + x + ' ' + y + ' ' + z + ' white_wall_banner[facing='
     + face + ']{patterns:[{pattern:"dune:maison_' + maison + '_toile",color:"white"}]}')
 }
-// /dune_reprend <x y z> : la meme reprise, en commande
+// /dune_reprend <x y z> : the same pick-up, as a command
 ServerEvents.commandRegistry(event => {
   const { commands: Commands, arguments: Arguments } = event
   event.register(Commands.literal('dune_reprend').requires(s => s.hasPermission(2))
@@ -213,7 +213,7 @@ ServerEvents.commandRegistry(event => {
     })))
 })
 
-// /dune_armer <x y z> <maison> : nourrit les gardes de la colonie et donne une lame de la Maison a ceux qui n'en ont pas
+// /dune_armer <x y z> <house>: feeds the colony's guards and gives a House blade to those without one
 const DUNE_LAME_GARDE = { harkonnen: 'lame_harkonnen', atreides: 'lame_atreides', fremen: 'lame_crys', corrino: 'lame_sardaukar', contrebande: 'lame_contrebande' }
 function duneArmer(ctx, pos, maison) {
   try {

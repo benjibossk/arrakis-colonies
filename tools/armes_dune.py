@@ -1,6 +1,6 @@
-"""Armes 3D par couches (mod dune_pillards). La lame part vers -y depuis la poignee (origine), tranchant vers +z,
-epaisseur en x. Fusils : canon vers -y, crosse/poignee vers +z.
-usage: python -X utf8 armes_dune.py <assets dune_pillards> <kubejs client> <kubejs serveur>"""
+"""Layered 3D weapons (dune_pillards mod). The blade runs toward -y from the grip (origin), edge toward +z,
+thickness along x. Rifles: barrel toward -y, stock/grip toward +z.
+usage: python -X utf8 armes_dune.py <dune_pillards assets> <kubejs client> <kubejs server>"""
 import sys, json
 from pathlib import Path
 import importlib.util
@@ -15,7 +15,7 @@ B = 'body'
 
 
 def c(r, y0, y1, z0, z1, ep, mat, **k):
-    """Bloc centre en x : de y0 a y1 (vers la pointe = negatif), de z0 a z1, epaisseur ep."""
+    """Block centred on x: from y0 to y1 (toward the tip = negative), from z0 to z1, thickness ep."""
     r.b(B, -ep / 2, min(y0, y1), z0, ep, abs(y1 - y0), z1 - z0, mat, **k)
 
 
@@ -27,7 +27,7 @@ def poignee(r, haut, bas, mat, bague, ep=1.3):
 
 
 def lame(r, segs, ep, corps, fil, dos=None):
-    """segs = [(y0, y1, z0, z1)] ; fil clair cote +z, dos cote -z."""
+    """segs = [(y0, y1, z0, z1)] ; bright edge on the +z side, back on the -z side."""
     for y0, y1, z0, z1 in segs:
         c(r, y0, y1, z0, z1 - .45, ep, corps)
         c(r, y0, y1, z1 - .5, z1, ep * .45, fil)
@@ -38,9 +38,9 @@ def harkonnen(r):
     poignee(r, 3, 3, 'souple', 'sang')
     c(r, 3, 4.4, -1, 1, 2, 'noir'); c(r, 4.3, 5.4, -.5, .5, 1, 'acier')
     c(r, -3, -4.2, -2.6, 2.8, 1.9, 'noir'); c(r, -3.3, -3.9, -3, 3.2, 1.3, 'sang')
-    c(r, -4, -6.2, -3.1, -2.2, 1.2, 'noir'); c(r, -4, -5.6, 2.4, 3.3, 1.2, 'noir')       # quillons en cornes
+    c(r, -4, -6.2, -3.1, -2.2, 1.2, 'noir'); c(r, -4, -5.6, 2.4, 3.3, 1.2, 'noir')       # horn-like crossguards
     lame(r, [(-4.2, -8, -1.4, 1.5), (-8, -16, -1.6, 1.8), (-16, -21, -1.6, 2.2), (-21, -23, -1.1, 1.9), (-23, -24.6, -.5, 1.5), (-24.6, -26, .1, 1)], .8, 'lame_n', 'fil', 'lame_n2')
-    for i in range(6):                                                                    # dents au dos et au tranchant
+    for i in range(6):                                                                    # teeth on the back and the cutting edge
         y = -8.4 - i * 2.2
         c(r, y, y - 1.1, -2.7, -1.5, .7, 'lame_n2'); c(r, y - .55, y - 1.1, -3.3, -2.6, .5, 'acier')
         c(r, y - .4, y - 1.3, 1.6 + (i > 3) * .4, 2.5 + (i > 3) * .4, .35, 'fil2')
@@ -56,17 +56,17 @@ def sardaukar(r):
     for y0, y1, w in ((-7, -20, 1), (-20, -24, .85), (-24, -26.5, .6), (-26.5, -28, .3)):
         c(r, y0, y1, -w + .25, w - .25, .7, 'acier2'); c(r, y0, y1, -w, w, .3, 'fil2')
     c(r, -5, -19, -.22, .22, .95, 'gris')
-    for i in range(3): c(r, -8 - i * 1.3, -8.5 - i * 1.3, -.6, .6, .85, 'vif')                # trois griffures
+    for i in range(3): c(r, -8 - i * 1.3, -8.5 - i * 1.3, -.6, .6, .85, 'vif')                # three claw marks
 
 
 def atreides(r):
     poignee(r, 3.6, 3.6, 'vert', 'bronze')
     c(r, 3.6, 4.7, -.9, 1.3, 1.7, 'bronze'); c(r, 4.1, 5, .7, 1.7, 1.2, 'bronze')
     c(r, -3.6, -4.4, -1.6, 2.8, 1.8, 'bronze'); c(r, -3.4, -4.6, -1, 1, 2.1, 'vert2')
-    c(r, -3, 2.6, 2.3, 2.9, .7, 'bronze'); c(r, 2.2, 3, 1, 2.9, .7, 'bronze')                 # garde de main
+    c(r, -3, 2.6, 2.3, 2.9, .7, 'bronze'); c(r, 2.2, 3, 1, 2.9, .7, 'bronze')                 # hand guard
     lame(r, [(-4.4, -12, -1.1, 1.2), (-12, -18, -1.2, 1.1), (-18, -22, -1.4, 1), (-22, -24.5, -1.6, .6), (-24.5, -26, -1.7, 0), (-26, -27, -1.7, -.7)], .7, 'lame_n', 'fil2', 'lame_n2')
     c(r, -5, -17, -.5, -.05, .95, 'vert2')
-    for s in (-1, 1): c(r, -5 - .2, -6.6, min(0, s * .8), max(0, s * .8), 1, 'blanc')          # ailes du faucon
+    for s in (-1, 1): c(r, -5 - .2, -6.6, min(0, s * .8), max(0, s * .8), 1, 'blanc')          # falcon wings
 
 
 def kindjal(r):
@@ -82,14 +82,14 @@ def crys(r):
     c(r, 2.7, 3.8, -.8, .8, 1.5, 'os2'); c(r, -2.5, -3.5, -1.1, 1.1, 1.6, 'os2'); c(r, -2.7, -3.1, -1.4, 1.4, 1.9, 'cuir')
     for y0, y1, z, w in ((-3.5, -6, 0, 1.05), (-6, -9, .2, 1.05), (-9, -12, .55, .95), (-12, -14.5, 1, .75), (-14.5, -16.5, 1.55, .5), (-16.5, -18, 2.1, .25)):
         c(r, y0, y1, z - w, z + w * .55, .95, 'os_'); c(r, y0, y1, z + w * .4, z + w, .4, 'os3'); c(r, y0, y1, z - w * .3, z + w * .1, 1.15, 'os2')
-    c(r, 2.9, 5.6, .3, .8, .4, 'toile'); c(r, 3.2, 6.4, -.6, -.1, .4, 'cuir')                   # lanieres
+    c(r, 2.9, 5.6, .3, .8, .4, 'toile'); c(r, 3.2, 6.4, -.6, -.1, .4, 'cuir')                   # straps
 
 
 def contrebande(r):
     poignee(r, 3, 3, 'cuir', 'toile')
     c(r, 3, 4.2, -.8, 1.4, 1.6, 'rouille'); c(r, -3, -3.8, -2, 2.4, 1.6, 'rouille'); c(r, -3.8, -4.8, -2.4, -1.7, 1, 'rouille'); c(r, 1.6, -3, 2, 2.6, .6, 'acier')
     lame(r, [(-3.8, -8, -.9, 1.1), (-8, -12, -.7, 1.5), (-12, -16, -.8, 1.9), (-16, -19, -1.3, 1.8), (-19, -21.5, -2, 1.2), (-21.5, -23, -2.5, .2), (-23, -24, -2.7, -1)], .7, 'acier', 'fil', 'rouille')
-    c(r, -9, -10, .9, 1.7, .5, 'sombre'); c(r, -14, -14.8, 1.4, 2.1, .5, 'sombre')              # breches
+    c(r, -9, -10, .9, 1.7, .5, 'sombre'); c(r, -14, -14.8, 1.4, 2.1, .5, 'sombre')              # breaches
     c(r, -4, -6, -1, 1.2, .95, 'toile')
 
 
@@ -97,7 +97,7 @@ def maula(r):
     c(r, 1.5, -1, .2, 4.6, 1.5, 'cuir', rot=(-14, 0, 0)); c(r, 1.2, -.7, 1, 4, 1.8, 'cuir2', rot=(-14, 0, 0)); c(r, 1.7, -1.2, 4.3, 5.1, 1.8, 'bronze', rot=(-14, 0, 0))
     c(r, 2.2, -6, -1.6, .5, 1.9, 'gris'); c(r, 1.6, -5, -2, -1.4, 1.2, 'noir')
     c(r, -5.5, -11, -1.4, 0, 1.4, 'acier'); c(r, -10.6, -12, -1.7, .3, 2, 'bronze'); c(r, -11.8, -12.2, -1.1, -.3, .8, 'sombre')
-    for i in range(4): c(r, -6 - i, -6.5 - i, -1.65, .25, 1.75, 'noir')                          # ressort
+    for i in range(4): c(r, -6 - i, -6.5 - i, -1.65, .25, 1.75, 'noir')                          # spring
     c(r, -1, -1.4, .4, 1.9, .5, 'acier'); c(r, -1, -3, 1.7, 2.1, .7, 'acier'); c(r, 1, -1, -1, 0, 2.3, 'or_')
     c(r, -9.6, -10.2, -2.4, -1.6, .4, 'or2')
 
@@ -106,7 +106,7 @@ def lasgun(r):
     c(r, 1.4, -.8, .4, 4.4, 1.5, 'souple', rot=(-14, 0, 0)); c(r, 3, -9, -1.8, .8, 2.3, 'gris'); c(r, 2, -7.6, -2.4, -1.6, 1.6, 'noir')
     c(r, 3, 10, -1.2, .6, 1.5, 'noir'); c(r, 9, 11.4, -1.6, 3, 2, 'gris'); c(r, 11.2, 12, -1.8, 3.2, 2.3, 'souple'); c(r, 4, 9, .9, 1.6, 1.1, 'acier')
     c(r, -8.6, -20, -1.1, .3, 1.4, 'acier'); c(r, -9, -15, -1.7, .9, 2.1, 'noir')
-    for i in range(4): c(r, -9.6 - i * 1.4, -10.2 - i * 1.4, -1.9, 1.1, 2.4, 'lueur_o')          # anneaux Holtzman
+    for i in range(4): c(r, -9.6 - i * 1.4, -10.2 - i * 1.4, -1.9, 1.1, 2.4, 'lueur_o')          # Holtzman rings
     c(r, -19.5, -22, -1.6, .8, 2.2, 'gris'); c(r, -21.8, -22.6, -1, .2, 1.2, 'lueur_o'); c(r, -20, -21.4, -2, 1.2, 1.3, 'or_')
     c(r, -2.5, -5.5, .6, 3.6, 1.7, 'noir'); c(r, -3, -5, 1.2, 3, 2, 'lueur_o'); c(r, -2.4, -5.6, 3.4, 4, 2, 'acier')
     c(r, -1, -6, -4, -2.8, 1.4, 'sombre'); c(r, -5.8, -6.5, -4.2, -2.6, 1.8, 'acier'); c(r, -6.4, -6.7, -3.8, -3, 1, 'lueur_r')

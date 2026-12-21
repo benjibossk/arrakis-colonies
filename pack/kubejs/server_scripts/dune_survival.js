@@ -1,9 +1,9 @@
 let duneStorm = 0
-// Phase 2 — survie d'Arrakis. Ne refait pas ce que les mods font déjà :
-//  - marteleur : sandworm_mod:thumper (appelle déjà le ver)
-//  - distille : armure dunemm:stillsuit_* (on lui ajoute le recyclage d'eau)
-//  - soif / gourdes / purificateur : Legendary Survival Overhaul
-//  - sable d'épice : dunemm:spice_sand (on ajoute les éruptions)
+// Phase 2 — Arrakis survival. Does not redo what the mods already do:
+//  - thumper: sandworm_mod:thumper (already calls the worm)
+//  - stillsuit: dunemm:stillsuit_* armour (we add water recycling to it)
+//  - thirst / canteens / purifier: Legendary Survival Overhaul
+//  - spice sand: dunemm:spice_sand (we add the eruptions)
 
 const WORM = 'sandworm_mod:worm_chain'
 const SAND = ['minecraft:sand', 'minecraft:red_sand', 'dunemm:spice_sand', 'dunemm:rocksand', 'dune:drum_sand', 'dune:soft_sand']
@@ -34,7 +34,7 @@ function callWorm(player, dist) {
   player.server.runCommandSilent(`execute in ${player.level.dimension} run summon ${WORM} ${x} ${Math.floor(player.y) - 4} ${z}`)
 }
 
-// ---------- Piège à vent : boire (main vide) ou remplir une bouteille ----------
+// ---------- Wind trap: drink (empty hand) or fill a bottle ----------
 BlockEvents.rightClicked('dune:windtrap', e => {
   const p = e.player
   if (e.hand != 'MAIN_HAND') return
@@ -54,13 +54,13 @@ BlockEvents.rightClicked('dune:windtrap', e => {
   e.cancel()
 })
 
-// ---------- Literjon : redonne de l'eau ----------
+// ---------- Literjon: gives water back ----------
 ItemEvents.foodEaten('dune:literjon', e => {
   hydrate(e.player, 6)
   e.player.give('minecraft:glass_bottle')
 })
 
-// ---------- Distille de la mort : l'eau des morts revient à la tribu ----------
+// ---------- Death still: the water of the dead returns to the tribe ----------
 const HUMANOIDS = ['minecraft:zombie', 'minecraft:husk', 'minecraft:villager', 'minecraft:pillager', 'minecraft:vindicator', 'minecraft:player', 'easy_npc:humanoid', 'easy_npc:humanoid_slim']
 EntityEvents.death(e => {
   const killer = e.source.player
@@ -72,22 +72,22 @@ EntityEvents.death(e => {
   }
 })
 
-// ---------- Bouclier Holtzman : bloque les projectiles (pas les lames) ----------
+// ---------- Holtzman shield: blocks projectiles (not blades) ----------
 EntityEvents.beforeHurt(e => {
   const p = e.entity
   if (!p.isPlayer() || !hasItem(p, 'dune:holtzman_shield')) return
   const direct = e.source.immediate
   if (direct && e.source.actual && direct.id != e.source.actual.id) {
-    // projectile (flèche, balle TACZ, trident…) : la source directe n'est pas l'attaquant
+    // projectile (arrow, TACZ bullet, trident...): the direct source is not the attacker
     p.level.playSound(null, p.block.pos, 'minecraft:block.beacon.deactivate', 'players', 0.6, 2)
     e.cancel()
   }
 })
 
-// ---------- Boucles périodiques ----------
-// ---------- Marche sans rythme : le ver entend les pas réguliers ----------
-// Chaque seconde sur le sable : courir, sauter ou marcher droit au même pas fait du bruit.
-// S'arrêter, s'accroupir ou changer de direction le fait retomber. À 20, Shai-Hulud arrive.
+// ---------- Periodic loops ----------
+// ---------- Rhythmless walking: the worm hears regular steps ----------
+// Every second on sand: running, jumping or walking straight at the same pace makes noise.
+// Stopping, sneaking or changing direction lowers it. At 20, Shai-Hulud arrives.
 let rhythm = {} // uuid -> { x, z, ang, noise, warned }
 function sandRhythm(p, t) {
   const k = String(p.uuid)
@@ -103,7 +103,7 @@ function sandRhythm(p, t) {
     let turn = st.ang == null ? 0 : Math.abs(ang - st.ang)
     if (turn > Math.PI) turn = 2 * Math.PI - turn
     st.ang = ang
-    n = turn < 0.26 ? 1 : (turn > 0.5 ? -1 : 0) // tout droit : rythme ; zigzag : brouille
+    n = turn < 0.26 ? 1 : (turn > 0.5 ? -1 : 0) // straight: rhythm; zigzag: scrambles it
     if (p.isSprinting()) n += 2
     if (!p.onGround()) n += 2
   }
@@ -117,10 +117,10 @@ function sandRhythm(p, t) {
   if (st.noise < 6) st.warned = false
 }
 
-let drumCd = {} // uuid -> tick du dernier appel par sable tambour
+let drumCd = {} // uuid -> tick of the last call by drum sand
 ServerEvents.tick(e => {
   const t = e.server.tickCount
-  // Chaque seconde : sable tambour et sable mou sous les pieds
+  // Every second: drum sand and soft sand underfoot
   if (t % 20 == 0) e.server.players.forEach(p => {
     if (p.isSpectator() || p.isCreative() || p.vehicle) return
     sandRhythm(p, t)
@@ -138,21 +138,21 @@ ServerEvents.tick(e => {
       }
     }
   })
-  if (t % 400 != 0) return // toutes les 20 s
+  if (t % 400 != 0) return // every 20 s
   e.server.players.forEach(p => {
     if (p.isSpectator() || p.isCreative()) return
 
-    // Distille dunemm complète : recycle l'eau du corps
+    // Full dunemm stillsuit: recycles body water
     const suit = ['head', 'chest', 'legs', 'feet'].every(s => String(p.getItemBySlot(s).id).startsWith('dunemm:stillsuit_'))
     if (suit) hydrate(p, 1)
 
-    // Bouclier sur le sable : le ver devient fou (≈ 1 chance sur 5 toutes les 20 s)
+    // Shield on sand: the worm goes mad (about a 1 in 5 chance every 20 s)
     if (hasItem(p, 'dune:holtzman_shield') && onSand(p) && Math.random() < 0.2) {
       p.tell(Text.red('Le sable vibre… le bouclier attire Shai-Hulud !'))
       callWorm(p, 35)
     }
 
-    // Le désert se transforme : plaques de sable tambour ou de sable mou près des joueurs
+    // The desert shifts: patches of drum sand or soft sand near players
     if (onSand(p) && Math.random() < 1 / 12) {
       const a = Math.random() * Math.PI * 2, d = 12 + Math.random() * 16
       const x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
@@ -161,7 +161,7 @@ ServerEvents.tick(e => {
     }
   })
 
-  // Tempête de Coriolis : ≈ une toutes les 30 min, dure 3 min
+  // Coriolis storm: roughly one every 30 min, lasts 3 min
   if (duneStorm > 0) {
     duneStorm -= 400
     e.server.players.forEach(p => {
@@ -178,7 +178,7 @@ ServerEvents.tick(e => {
     e.server.tell(Text.red('Tempête de Coriolis ! Abritez-vous ou portez un masque de distille.'))
   }
 
-  // Éruption d'épice : toutes les 5 min, près d'un joueur au hasard sur le sable
+  // Spice eruption: every 5 min, near a random player on sand
   if (t % 6000 == 0) {
     const list = e.server.players.filter(p => onSand(p) && !p.isSpectator())
     if (list.length == 0) return
@@ -195,13 +195,13 @@ ServerEvents.tick(e => {
   }
 })
 
-// ---------- Crochets du faiseur : monter et diriger le ver ----------
-// Le mod du ver n'a pas de monture : on assoit le joueur sur la tête (worm_head_segment)
-// et on guide le ver avec un leurre invisible (armor stand marqueur) placé là où le cavalier regarde.
-// Le ver ne change de cible que si la sienne disparaît : le leurre le tient tant qu'il existe.
+// ---------- Maker hooks: mount and steer the worm ----------
+// The worm mod has no mount: we seat the player on the head (worm_head_segment)
+// and steer the worm with an invisible lure (marker armor stand) placed where the rider looks.
+// The worm only switches target if its own disappears: the lure holds it as long as it exists.
 const HM = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 const UUIDj = Java.loadClass('java.util.UUID')
-let wormRiders = {}   // uuid joueur -> { chain, lure, t }
+let wormRiders = {}   // player uuid -> { chain, lure, t }
 
 function placeLure(st, p, dist) {
   const yaw = p.yRot * Math.PI / 180
@@ -215,7 +215,7 @@ function endRide(p, st, msg) {
   delete wormRiders[String(p.uuid)]
   p.removeEffect('minecraft:resistance')
   if (msg) p.tell(Text.gold(msg))
-  // le leurre file droit devant 10 s, le temps de s'éloigner, puis disparaît
+  // the lure goes straight ahead for 10 s, long enough to get away, then disappears
   if (st.lure && st.lure.isAlive()) {
     try { placeLure(st, p, 70) } catch (err) {}
     p.server.scheduleInTicks(200, () => { if (st.lure.isAlive()) st.lure.discard(); try { st.chain.aggroTargetEntity = null } catch (err) {} })
@@ -254,5 +254,5 @@ ServerEvents.tick(e => {
   }
 })
 
-// nettoyage des leurres orphelins (redémarrage serveur)
+// cleanup of orphaned lures (server restart)
 ServerEvents.loaded(e => e.server.runCommandSilent('kill @e[type=armor_stand,tag=dune_lure]'))

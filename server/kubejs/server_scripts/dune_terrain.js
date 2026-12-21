@@ -1,6 +1,6 @@
-// Terrain des villes (admin)
-// /dune_relief <x> <z> <rayon> : hauteur naturelle min/max/mediane, sans generer les chunks
-// /dune_terrasse <x> <z> <y> <rayon> <raccord> : plateau raccorde en pente douce au relief, un chunk par tick
+// City terrain (admin)
+// /dune_relief <x> <z> <rayon> : natural height min/max/median, without generating chunks
+// /dune_terrasse <x> <z> <y> <rayon> <raccord> : plateau blended with a gentle slope into the terrain, one chunk per tick
 const $Hauteur = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 const $Pos = Java.loadClass('net.minecraft.core.BlockPos')
 let duneChantier = []
@@ -45,7 +45,7 @@ function duneTerrasser(c, a, b) {
   c.niveau.getChunk(a, b)
   for (let x = a * 16; x < a * 16 + 16; x++) for (let z = b * 16; z < b * 16 + 16; z++) {
     let dx = x - c.x, dz = z - c.z
-    // carre aux coins arrondis, bord ondule
+    // square with rounded corners, wavy edge
     let d = Math.pow(Math.pow(Math.abs(dx), 6) + Math.pow(Math.abs(dz), 6), 1 / 6) + 4 * Math.sin(dx / 13) + 4 * Math.sin(dz / 17)
     let t = Math.min(1, Math.max(0, (d - c.r - 8) / c.w))
     if (t >= 1) continue

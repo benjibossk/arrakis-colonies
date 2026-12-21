@@ -1,4 +1,4 @@
-# Rendu de la carte des quêtes (shots/quetes.png) depuis build_quests.py
+# Render of the quest map (shots/quetes.png) from build_quests.py
 import os, textwrap
 from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

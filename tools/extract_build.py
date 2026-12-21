@@ -1,7 +1,7 @@
-"""Extrait les constructions d'un monde Minecraft téléchargé vers des structures NBT.
+"""Extracts the buildings of a downloaded Minecraft world into NBT structures.
 Usage : python -I extract_build.py <world_dir> <out_prefix> [min_blocks]
-Repère le sol (couche la plus remplie), garde ce qui est au-dessus, découpe en
-composantes connexes et écrit <out_prefix>_<n>.nbt par construction."""
+Finds the ground (most filled layer), keeps what is above it, splits into
+connected components and writes <out_prefix>_<n>.nbt per building."""
 import sys, os, zlib, gzip, io, struct, collections
 from nbtlib import File, Compound, List, Int, String
 import nbtlib
@@ -81,7 +81,7 @@ for fn in os.listdir(regdir):
                 blocks[(x, y, z)] = n
 
 print('blocs non-air :', len(blocks))
-# sol : couches très remplies en bas + tout bloc "naturel"
+# ground: layers heavily filled at the bottom + any "natural" block
 lay = collections.Counter(p[1] for p in blocks)
 top = max(lay.values()); ys = sorted(lay)
 gy = ys[0] - 1
@@ -90,7 +90,7 @@ for y in ys:
     else: break
 print('sol jusqu a y =', gy)
 keep = {p: n for p, n in blocks.items() if p[1] > gy and n.split('[')[0] not in GROUND}
-# composantes connexes (26-voisinage)
+# connected components (26-neighbourhood)
 seen = set(); comps = []
 for p in keep:
     if p in seen: continue

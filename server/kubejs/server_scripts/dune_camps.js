@@ -1,18 +1,18 @@
-// Le modele tire une armure vanilla au hasard : on l'enleve, la tenue en relief la remplace (protection en attribut).
+// The model rolls a random vanilla armour: we remove it, the relief outfit replaces it (protection as an attribute).
 const VIDER = ['head', 'chest', 'legs', 'feet']
-// Camps Harkonnen : apparaissent dans le désert à 60-120 blocs d'un joueur,
-// palissade + tentes + coffre d'épice, 3-5 soldats TaCZ NPCs + un capitaine.
-// Test : /dune_camp [joueur]   (op, force un camp près du joueur, sans tirage ni contrôle du sable)
-//        /dune_camp_liste      (camps actifs)
+// Harkonnen camps: appear in the desert 60-120 blocks from a player,
+// palisade + tents + spice chest, 3-5 TaCZ NPC soldiers + a captain.
+// Test: /dune_camp [player]   (op, forces a camp near the player, no roll and no sand check)
+//       /dune_camp_liste      (active camps)
 
 const CAMP = {
-  periode: 6000,      // tentative toutes les 5 min
-  chance: 0.35,       // probabilité par tentative
-  max: 3,             // camps actifs simultanés
-  duree: 72000,       // un camp compte comme actif 1 h (ticks)
-  ecart: 250,         // distance minimale entre deux camps
-  alerte: 150,        // rayon du message « camp signalé »
-  aggro: 40           // rayon où les soldats prennent un joueur pour cible
+  periode: 6000,      // attempt every 5 min
+  chance: 0.35,       // probability per attempt
+  max: 3,             // simultaneous active camps
+  duree: 72000,       // a camp counts as active for 1 h (ticks)
+  ecart: 250,         // minimum distance between two camps
+  alerte: 150,        // radius of the "camp spotted" message
+  aggro: 40           // radius within which soldiers target a player
 }
 const ARMES = ['tacz:ak47', 'tacz:ak47', 'tacz:type_81', 'tacz:m16a1', 'tacz:glock_17', 'tacz:m1911']
 const ARME_CAPITAINE = 'tacz:m870'
@@ -35,19 +35,19 @@ const joueurs = s => { const l = []; s.players.forEach(p => l.push(p)); return l
 const DIRS = ['est', 'sud-est', 'sud', 'sud-ouest', 'ouest', 'nord-ouest', 'nord', 'nord-est']
 const direction = (dx, dz) => DIRS[(Math.round(Math.atan2(dz, dx) / (Math.PI / 4)) + 8) % 8]
 
-// Construit le camp ; toutes les commandes sont relatives au centre posé sur la surface.
+// Builds the camp; all commands are relative to the centre placed on the surface.
 const construire = (s, dim, x, z, id) => {
   const at = `execute in ${dim} positioned ${x} 320 ${z} positioned over motion_blocking_no_leaves run `
   const r = c => s.runCommandSilent(at + c)
   r('fill ~-8 ~ ~-8 ~8 ~5 ~8 air')
   r('fill ~-7 ~-1 ~-7 ~7 ~-1 ~7 smooth_sandstone')
-  r('fill ~-7 ~ ~-7 ~7 ~1 ~7 spruce_fence hollow')       // palissade 2 de haut
-  r('fill ~-1 ~ ~-7 ~1 ~1 ~-7 air')                      // entrée nord
+  r('fill ~-7 ~ ~-7 ~7 ~1 ~7 spruce_fence hollow')       // palisade 2 high
+  r('fill ~-1 ~ ~-7 ~1 ~1 ~-7 air')                      // north entrance
   ;[[-7, -7], [7, -7], [-7, 7], [7, 7]].forEach(([a, b]) => {
     r(`fill ~${a} ~ ~${b} ~${a} ~2 ~${b} spruce_log`)
     r(`setblock ~${a} ~3 ~${b} lantern`)
   })
-  // tentes : [x1, z1, x2, z2, murs, toit, ouverture(x,z)]
+  // tents: [x1, z1, x2, z2, walls, roof, opening(x,z)]
   ;[[-6, -5, -2, -1, 'red_wool', 'red_terracotta', -4, -1],
     [2, -5, 6, -1, 'black_wool', 'red_terracotta', 4, -1],
     [2, 2, 6, 6, 'red_terracotta', 'black_wool', 4, 2]].forEach(([a, b, c, d, mur, toit, ox, oz]) => {
@@ -68,7 +68,7 @@ const construire = (s, dim, x, z, id) => {
     `{Slot:13b,id:"minecraft:golden_apple",count:1}`,
     gunNbt(22, ARMES[Math.floor(Math.random() * ARMES.length)])
   ].join(',') + ']}')
-  // garnison
+  // garrison
   const n = 3 + Math.floor(Math.random() * 3)
   const pos = [[-4, -3], [4, -3], [-3, 2], [0, -5], [2, 0]]
   const tag = 'dune_camp_' + id
@@ -80,7 +80,7 @@ const construire = (s, dim, x, z, id) => {
   r(`summon tacznpcs:npc ~4 ~ ~5 {CustomName:'{"text":"Capitaine Harkonnen","color":"dark_red","bold":true}',` +
     `Tags:["harkonnen","dune_camp","harkonnen_capitaine","${tag}"],template:"harkonnen_capitaine",PersistenceRequired:1b,` +
     `attributes:[{id:"minecraft:generic.max_health",base:60d},{id:"minecraft:generic.armor",base:14d}],Health:60f}`)
-  // l'équipement après coup : le modèle « illagers » tire son arme au 1er tick, on la remplace ensuite
+  // gear afterwards: the "illagers" model draws its weapon on the 1st tick, so we replace it afterwards
   s.scheduleInTicks(5, () => {
     s.runCommandSilent(`execute as @e[tag=${tag},tag=!harkonnen_capitaine] run item replace entity @s weapon.mainhand with ${gun('tacz:ak47')}`)
     s.runCommandSilent(`execute as @e[tag=${tag},tag=!harkonnen_capitaine,limit=2,sort=random] run item replace entity @s weapon.mainhand with ${gun(ARMES[2 + Math.floor(Math.random() * 4)])}`)
@@ -90,7 +90,7 @@ const construire = (s, dim, x, z, id) => {
   return n
 }
 
-// Tente de placer un camp autour du joueur. force = ignore le contrôle du sable.
+// Tries to place a camp around the player. force = ignores the sand check.
 const lancerCamp = (p, force) => {
   const s = p.server
   const dim = String(p.level.dimension)
@@ -100,7 +100,7 @@ const lancerCamp = (p, force) => {
     const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 60
     const x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
     if (!force && camps.some(c => c.dim == dim && Math.hypot(c.x - x, c.z - z) < CAMP.ecart)) continue
-    // pas d'autre joueur à moins de 60 blocs
+    // no other player within 60 blocks
     if (joueurs(s).some(q => String(q.level.dimension) == dim && Math.hypot(q.x - x, q.z - z) < 60)) continue
     const surf = `execute in ${dim} positioned ${x} 320 ${z} positioned over motion_blocking_no_leaves `
     if (!force && s.runCommandSilent(surf + 'if block ~ ~-1 ~ #minecraft:sand') <= 0) continue
@@ -114,7 +114,7 @@ const lancerCamp = (p, force) => {
   return false
 }
 
-// Apparition périodique
+// Periodic spawning
 ServerEvents.tick(e => {
   const s = e.server
   if (s.tickCount % CAMP.periode != 0 || Math.random() > CAMP.chance) return
@@ -123,7 +123,7 @@ ServerEvents.tick(e => {
   lancerCamp(ps[Math.floor(Math.random() * ps.length)], false)
 })
 
-// Message de proximité + agressivité envers les joueurs (le modèle « illagers » n'attaque que les villageois)
+// Proximity message + aggression toward players (the "illagers" model only attacks villagers)
 ServerEvents.tick(e => {
   const s = e.server
   if (s.tickCount % 40 != 0) return
@@ -167,7 +167,7 @@ ServerEvents.commandRegistry(e => {
     }))
 })
 
-// Structures de worldgen (sietch, forteresse) : les marqueurs « dune_spawn » deviennent des PNJ quand un joueur approche.
+// Worldgen structures (sietch, fortress): the "dune_spawn" markers become NPCs when a player approaches.
 const HARK = (extra, tags, modele) => `summon tacznpcs:npc ~ ~ ~ {CustomName:'${extra}',Tags:["harkonnen","dune_camp","dune_struct_new"${tags}],template:"${modele}",PersistenceRequired:1b`
 const FREM = (nom, prof) => `summon minecraft:villager ~ ~ ~ {CustomName:'{"text":"${nom}","color":"gold"}',Tags:["fremen"],PersistenceRequired:1b,` +
   `VillagerData:{profession:"minecraft:${prof}",type:"minecraft:desert",level:3}}`

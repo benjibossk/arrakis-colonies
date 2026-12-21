@@ -13,13 +13,13 @@ import org.joml.Vector3f;
 
 import java.util.regex.Pattern;
 
-/** Un soldat sur quelques-uns porte l'etendard de sa Maison dans la main gauche ; toujours le meme (UUID). */
+/** One soldier in a few carries their House's standard in the left hand; always the same one (UUID). */
 class CouchePorteDrapeau<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
     private static final Pattern GARDE = Pattern.compile("citizen/([^/]+)/(?:knight|guard)\\w*\\d");
     private final String maison;
     private final int unSur;
 
-    /** maison nulle : lue dans la texture de l'habitant. */
+    /** null house: read from the resident's texture. */
     CouchePorteDrapeau(RenderLayerParent<T, M> parent, String maison, int unSur) {
         super(parent);
         this.maison = maison;
@@ -42,7 +42,7 @@ class CouchePorteDrapeau<T extends LivingEntity, M extends HumanoidModel<T>> ext
         var p = main.last().pose().transformPosition(new Vector3f(1.5f / 16, 10f / 16, -1.5f / 16));
         pose.pushPose();
         pose.translate(p.x, p.y, p.z);
-        pose.mulPose(Axis.XP.rotationDegrees(180 + 6));      // y vers le haut, legere inclinaison
+        pose.mulPose(Axis.XP.rotationDegrees(180 + 6));      // y up, slight tilt
         pose.translate(0, -.72f, 0);
         Drapeau.dessiner(pose, buf, light, LivingEntityRenderer.getOverlayCoords(e, 0f), "porte", m, e.getId() % 13);
         pose.popPose();

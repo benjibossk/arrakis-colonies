@@ -1,23 +1,23 @@
-# 12. Contradictions et incertitudes
+# 12. Contradictions and uncertainties
 
-| Sujet | Versions | Choix conseillé pour le mod |
+| Subject | Versions | Recommended choice for the mod |
 |---|---|---|
-| Couleurs harkonnen | bleu et orange [livre, fiche Fandom] ; gris et noir [film 2021/2024] | noir et gris, rouge en bannière |
-| Emblème harkonnen | griffon [livre, 1984] ; bélier [Encyclopédie, jeux Westwood] ; signe abstrait [film] | bélier, fourni par l'utilisateur |
-| Physique harkonnen | non fixé [livre] ; roux [film 1984] ; glabre et blafard [film 2021/2024] | crâne pâle |
-| Kindjal | courbe [livre] ; droit à crans [jeu] | courbe légère |
-| Légions sardaukar | 3 pour la prise d'Arrakeen (page du film 2021) ; 5 envoyées plus tard contre Paul (F/Sardaukar). Deux événements, donc pas forcément une contradiction | ne pas chiffrer |
-| Tenue sardaukar | gris, noir et or [livre] ; blanc sali [film] ; gris-bleu et laiton [jeu] | une seule ligne par rang, pas de mélange |
-| Pièces d'une distille de film | plus de 100 ou environ 150 selon l'article | sans effet |
-| Module étrange | [film 1984] seulement | à éviter, sauf objet rare assumé |
-| Arrakis d'Awakening | uchronie : Paul n'est jamais né, les Fremen ont disparu | ne pas prendre son histoire pour le roman |
+| Harkonnen colours | blue and orange [book, Fandom sheet]; grey and black [film 2021/2024] | black and grey, red on banners |
+| Harkonnen emblem | griffin [book, 1984]; ram [Encyclopedia, Westwood games]; abstract sign [film] | ram, supplied by the user |
+| Harkonnen appearance | not fixed [book]; red-haired [film 1984]; hairless and pallid [film 2021/2024] | pale skull |
+| Kindjal | curved [book]; straight and notched [game] | slight curve |
+| Sardaukar legions | 3 for the taking of Arrakeen (2021 film page); 5 sent later against Paul (F/Sardaukar). Two events, so not necessarily a contradiction | give no number |
+| Sardaukar outfit | grey, black and gold [book]; soiled white [film]; grey-blue and brass [game] | one line per rank, no mixing |
+| Parts of a film stillsuit | more than 100 or about 150 depending on the article | no effect |
+| Weirding module | [film 1984] only | avoid, unless an acknowledged rare item |
+| Awakening's Arrakis | alternate history: Paul was never born, the Fremen have disappeared | do not take its history for the novel |
 
-## Non confirmé
-- Le passage exact du roman sur le bleu et orange harkonnen n'a pas été retrouvé.
-- Aucune échelle de grades harkonnen ou atréides complète n'a été trouvée : celles de la fiche 2 sont inventées.
-- Une partie des pages Fandom mélange romans de Frank Herbert et romans étendus (Brian Herbert, K. J. Anderson) sans le dire. Un [livre] venu de Fandom reste donc à vérifier si l'enjeu est fort.
-- Matière exacte des bottes du film : vue à l'image (noires), pas décrite dans un article.
-- **Écrits de mémoire, sans page relue** : cracher comme don d'eau, « Kull wahad », l'emploi du passage de la Guilde par les contrebandiers, le bain de couleur orange de l'épice dans les films. À vérifier avant d'en faire un élément important.
+## Unconfirmed
+- The exact novel passage on the Harkonnen blue and orange was not found.
+- No complete Harkonnen or Atreides rank scale was found: those in sheet 2 are invented.
+- Some Fandom pages mix Frank Herbert's novels and the expanded novels (Brian Herbert, K. J. Anderson) without saying so. A [book] label coming from Fandom therefore still needs checking if the stakes are high.
+- Exact material of the film's boots: seen on screen (black), not described in an article.
+- **Written from memory, no page re-read**: spitting as a gift of water, "Kull wahad", smugglers' use of Guild passage, the orange colour wash of the spice in the films. To verify before making any of it an important element.
 
-## Pages introuvables sur Fandom
+## Pages not found on Fandom
 Fremen/2021 film, Harkonnen Military, Atreides Military, Personal Shield, Amtal rule, Swordmaster of Ginaz.

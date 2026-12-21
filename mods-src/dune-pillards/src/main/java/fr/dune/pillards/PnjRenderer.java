@@ -23,7 +23,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 
-/** Dessine en soldat ou civil d'une Maison les creatures vanilla nommees par nos scripts (Fremen, marchands, Sardaukar). */
+/** Renders as a soldier or civilian of a House the vanilla creatures named by our scripts (Fremen, merchants, Sardaukar). */
 class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
     private static PnjRenderer moi;
     private static final Map<String, Optional<ResourceLocation>> TEXTURES = new HashMap<>();
@@ -40,7 +40,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         DunePillards.habiller(moi, maisons);
     }
 
-    /** Texture d'un PNJ, ou null s'il garde son apparence normale. */
+    /** Texture of an NPC, or null if it keeps its normal appearance. */
     private static ResourceLocation texture(LivingEntity e) {
         var t = e.getType();
         boolean husk = t == EntityType.HUSK;
@@ -80,7 +80,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
             moi.render(mob, e.getYRot(), ev.getPartialTick(), ev.getPoseStack(), ev.getMultiBufferSource(), ev.getPackedLight());
             return;
         }
-        // tireurs : le serveur garde l'arc (l'IA en depend), le joueur voit un fusil
+        // shooters: the server keeps the bow (the AI depends on it), the player sees a rifle
         if (tireur(e) && ev.getRenderer().getModel() instanceof HumanoidModel<?> m) {
             if (e.getMainHandItem().getItem() instanceof BowItem) {
                 boolean harko = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().contains("barbarian");

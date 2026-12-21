@@ -1,5 +1,5 @@
-// Taxe impériale : la quête "L'ordre impérial" / "Export" remet dune_tax à 0.
-// Chaque jour de jeu, +1 pour les joueurs déjà sous décret. 2 = avertissement, 3+ = raid Sardaukar.
+// Imperial tax: the "The imperial order" / "Export" quest resets dune_tax to 0.
+// Each game day, +1 for players already under decree. 2 = warning, 3+ = Sardaukar raid.
 ServerEvents.loaded(e => {
   e.server.runCommandSilent('scoreboard objectives add dune_tax dummy "Taxe impériale (jours)"')
 })
