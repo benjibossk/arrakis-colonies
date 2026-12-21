@@ -1,6 +1,6 @@
 {
- "name": "Guide d'Arrakis",
- "landing_text": "Celui qui contrôle l'épice contrôle l'univers.$(br2)Ce guide explique comment survivre sur Arrakis. Il remplace toutes les commandes.",
+ "name": "dune.guide.name",
+ "landing_text": "dune.guide.landing",
  "use_resource_pack": true,
  "model": "patchouli:book_brown",
  "show_progress": false,

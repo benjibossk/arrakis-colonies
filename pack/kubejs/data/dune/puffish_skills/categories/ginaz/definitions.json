@@ -1,10 +1,10 @@
 {
   "serment": {
     "title": {
-      "text": "Serment de Ginaz"
+      "translate": "dune.skill.ginaz.serment.title"
     },
     "description": {
-      "text": "+1 dégât d'attaque."
+      "translate": "dune.skill.ginaz.serment.description"
     },
     "icon": {
       "type": "item",
@@ -32,10 +32,10 @@
   },
   "garde": {
     "title": {
-      "text": "Garde haute"
+      "translate": "dune.skill.ginaz.garde.title"
     },
     "description": {
-      "text": "+2 points d'armure."
+      "translate": "dune.skill.ginaz.garde.description"
     },
     "icon": {
       "type": "item",
@@ -63,10 +63,10 @@
   },
   "lame_lente": {
     "title": {
-      "text": "La lame lente"
+      "translate": "dune.skill.ginaz.lame_lente.title"
     },
     "description": {
-      "text": "Percer le bouclier Holtzman. +1 dégât."
+      "translate": "dune.skill.ginaz.lame_lente.description"
     },
     "icon": {
       "type": "item",
@@ -94,10 +94,10 @@
   },
   "endurance": {
     "title": {
-      "text": "Endurance du gladiateur"
+      "translate": "dune.skill.ginaz.endurance.title"
     },
     "description": {
-      "text": "+4 PV max."
+      "translate": "dune.skill.ginaz.endurance.description"
     },
     "icon": {
       "type": "item",
@@ -125,10 +125,10 @@
   },
   "ancrage": {
     "title": {
-      "text": "Ancrage"
+      "translate": "dune.skill.ginaz.ancrage.title"
     },
     "description": {
-      "text": "+20 % résistance au recul."
+      "translate": "dune.skill.ginaz.ancrage.description"
     },
     "icon": {
       "type": "item",
@@ -156,10 +156,10 @@
   },
   "allonge": {
     "title": {
-      "text": "Allonge"
+      "translate": "dune.skill.ginaz.allonge.title"
     },
     "description": {
-      "text": "+0,5 bloc de portée de frappe."
+      "translate": "dune.skill.ginaz.allonge.description"
     },
     "icon": {
       "type": "item",
@@ -187,10 +187,10 @@
   },
   "cuirasse": {
     "title": {
-      "text": "Cuirasse"
+      "translate": "dune.skill.ginaz.cuirasse.title"
     },
     "description": {
-      "text": "+2 armure, +1 robustesse."
+      "translate": "dune.skill.ginaz.cuirasse.description"
     },
     "icon": {
       "type": "item",
@@ -226,10 +226,10 @@
   },
   "frappe_lourde": {
     "title": {
-      "text": "Frappe lourde"
+      "translate": "dune.skill.ginaz.frappe_lourde.title"
     },
     "description": {
-      "text": "+10 % dégâts."
+      "translate": "dune.skill.ginaz.frappe_lourde.description"
     },
     "icon": {
       "type": "item",
@@ -257,10 +257,10 @@
   },
   "roc": {
     "title": {
-      "text": "Le roc"
+      "translate": "dune.skill.ginaz.roc.title"
     },
     "description": {
-      "text": "+6 PV max, +10 % résistance au recul."
+      "translate": "dune.skill.ginaz.roc.description"
     },
     "icon": {
       "type": "item",
@@ -296,10 +296,10 @@
   },
   "idaho": {
     "title": {
-      "text": "Héritage de Duncan Idaho"
+      "translate": "dune.skill.ginaz.idaho.title"
     },
     "description": {
-      "text": "+2 dégâts, +2 armure."
+      "translate": "dune.skill.ginaz.idaho.description"
     },
     "icon": {
       "type": "item",

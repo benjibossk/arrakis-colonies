@@ -30,8 +30,7 @@ const actifs = s => {
 }
 
 const joueurs = s => { const l = []; s.players.forEach(p => l.push(p)); return l }
-const DIRS = ['est', 'sud-est', 'sud', 'sud-ouest', 'ouest', 'nord-ouest', 'nord', 'nord-est']
-const direction = (dx, dz) => DIRS[(Math.round(Math.atan2(dz, dx) / (Math.PI / 4)) + 8) % 8]
+const direction = (dx, dz) => TR('dir.' + ((Math.round(Math.atan2(dz, dx) / (Math.PI / 4)) + 8) % 8))
 
 // Builds the camp; all commands are relative to the centre placed on the surface.
 const construire = (s, dim, x, z, id) => {
@@ -75,7 +74,7 @@ const construire = (s, dim, x, z, id) => {
     r(`summon tacznpcs:npc ~${a} ~ ~${b} {CustomName:'{"text":"Harkonnen","color":"red"}',Tags:["harkonnen","dune_camp","${tag}"],` +
       `templateId:"illagers",PersistenceRequired:1b}`)
   }
-  r(`summon tacznpcs:npc ~4 ~ ~5 {CustomName:'{"text":"Capitaine Harkonnen","color":"dark_red","bold":true}',` +
+  r(`summon tacznpcs:npc ~4 ~ ~5 {CustomName:'{"translate":"dune.npc.harkonnen_captain","color":"dark_red","bold":true}',` +
     `Tags:["harkonnen","dune_camp","harkonnen_capitaine","${tag}"],templateId:"illagers",PersistenceRequired:1b,` +
     `attributes:[{id:"minecraft:generic.max_health",base:60d},{id:"minecraft:generic.armor",base:8d}],Health:60f}`)
   // gear afterwards: the "illagers" model draws its weapon on the 1st tick, so we replace it afterwards
@@ -135,7 +134,7 @@ ServerEvents.tick(e => {
       const d = Math.hypot(c.x - p.x, c.z - p.z)
       if (d > CAMP.alerte || p.persistentData.getString('camp_vu') == c.id) return
       p.persistentData.putString('camp_vu', c.id)
-      p.tell(Text.of(`Un camp Harkonnen est signalé à ${Math.round(d)} blocs au ${direction(c.x - p.x, c.z - p.z)}.`).color('red'))
+      p.tell(TR('camp.signalled', Math.round(d), direction(c.x - p.x, c.z - p.z)).color('red'))
       s.runCommandSilent(`execute as ${p.username} at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.6 1`)
     })
     if (p.isCreative() || String(p.persistentData.getString('faction')) == 'harkonnen') return
@@ -152,7 +151,7 @@ ServerEvents.commandRegistry(e => {
   const { commands: C, arguments: A } = e
   const go = (c, p) => {
     const r = lancerCamp(p, true)
-    c.source.sendSystemMessage(Text.of(r ? `Camp Harkonnen créé en ${r.x} ${r.z}` : 'Échec : aucun emplacement'))
+    c.source.sendSystemMessage((r ? TR('camp.admin_created', r.x, r.z) : TR('camp.admin_fail')))
     return r ? 1 : 0
   }
   e.register(C.literal('dune_camp').requires(s => s.hasPermission(2))
@@ -161,7 +160,7 @@ ServerEvents.commandRegistry(e => {
   e.register(C.literal('dune_camp_liste').requires(s => s.hasPermission(2))
     .executes(c => {
       const l = actifs(c.source.server)
-      c.source.sendSystemMessage(Text.of(l.length ? l.map(k => `${k.id} ${k.dim} ${k.x} ${k.z}`).join('\n') : 'Aucun camp actif'))
+      c.source.sendSystemMessage((l.length ? Text.of(l.map(k => `${k.id} ${k.dim} ${k.x} ${k.z}`).join('\n')) : TR('camp.admin_none')))
       return l.length
     }))
 })

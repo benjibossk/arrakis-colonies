@@ -1,9 +1,9 @@
 {
   "title": {
-    "text": "Mentat"
+    "translate": "dune.skill.mentat.title"
   },
   "description": {
-    "text": "Ordinateur humain : précision, calcul et poisons."
+    "translate": "dune.skill.mentat.description"
   },
   "icon": {
     "type": "item",

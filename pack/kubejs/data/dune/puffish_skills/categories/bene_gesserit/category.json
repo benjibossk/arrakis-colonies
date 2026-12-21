@@ -1,9 +1,9 @@
 {
   "title": {
-    "text": "Bene Gesserit"
+    "translate": "dune.skill.bene_gesserit.title"
   },
   "description": {
-    "text": "La Voie : maîtrise du corps, vitesse et récupération."
+    "translate": "dune.skill.bene_gesserit.description"
   },
   "icon": {
     "type": "item",

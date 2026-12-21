@@ -1,9 +1,9 @@
 {
   "title": {
-    "text": "Planétologue"
+    "translate": "dune.skill.planetologue.title"
   },
   "description": {
-    "text": "Lire le désert : récolte, exploration et survie à Arrakis."
+    "translate": "dune.skill.planetologue.description"
   },
   "icon": {
     "type": "item",
