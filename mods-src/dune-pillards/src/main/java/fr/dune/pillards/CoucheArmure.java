@@ -13,7 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/** The vanilla armor (visitors' gold boots...) is not shown on anyone already wearing their House outfit. */
+/** L'armure du jeu (bottes en or des visiteurs...) ne s'affiche pas sur qui porte deja la tenue de sa Maison. */
 final class CoucheArmure<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     private static final Pattern MAISON = Pattern.compile("citizen/([^/]+)/");
     private final RenderLayer<T, M> origine;
@@ -25,7 +25,7 @@ final class CoucheArmure<T extends LivingEntity, M extends EntityModel<T>> exten
         this.maisons = maisons;
     }
 
-    /** null houses: the outfit is fixed, the vanilla armor is always hidden. */
+    /** maisons nul : la tenue est fixe, l'armure du jeu est toujours cachee. */
     @SuppressWarnings({"unchecked", "rawtypes"})
     static int poser(LivingEntityRenderer lr, JsonObject maisons) {
         try {

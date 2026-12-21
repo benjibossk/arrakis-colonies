@@ -20,7 +20,7 @@ import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
-/** Applies the relief outfits described by relief/_regles.json. Re-read on every resource reload (F3+T). */
+/** Pose les tenues en relief decrites par relief/_regles.json. Relu a chaque rechargement des ressources (F3+T). */
 @Mod(value = "dune_pillards", dist = Dist.CLIENT)
 public class DunePillards {
     static final Logger LOG = LogUtils.getLogger();
@@ -37,7 +37,7 @@ public class DunePillards {
 
     private static RenduObjets rendu;
 
-    /** Any dune: item whose name starts with one of these words is drawn by RenduObjets. */
+    /** Tout objet dune: dont le nom commence par un de ces mots est dessine par RenduObjets. */
     private static final java.util.regex.Pattern OBJETS = java.util.regex.Pattern.compile("(mat|etendard|fanion|lame|fusil)_\\w+");
 
     private static void objets(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) {
@@ -62,6 +62,9 @@ public class DunePillards {
         return ResourceLocation.fromNamespaceAndPath("dune_pillards", chemin);
     }
 
+    /** nombre de variantes de visage par Maison ; identique a tetes_dune.NV (verifie via _tetes.json) */
+    static final int NB_TETES = 20;
+
     static JsonObject lire(String nom) throws java.io.IOException {
         try (var r = Minecraft.getInstance().getResourceManager().openAsReader(id("relief/" + nom + ".json"))) {
             return JsonParser.parseReader(r).getAsJsonObject();
@@ -80,16 +83,22 @@ public class DunePillards {
         }
     }
 
-    /** Outfit chosen by texture (citizen/house/job) and flag-bearer for one guard in three. */
+    /** Tenue choisie par la texture (citizen/maison/metier) et porte-drapeau pour un garde sur trois. */
     @SuppressWarnings({"unchecked", "rawtypes"})
     static void habiller(LivingEntityRenderer lr, JsonObject maisons) {
         Map<String, CoucheRelief> parNom = new HashMap<>();
         for (var m : maisons.entrySet())
             for (var j : m.getValue().getAsJsonObject().entrySet()) {
                 String nom = j.getValue().getAsString();
-                if (!parNom.containsKey(nom)) parNom.put(nom, relief(lr, nom));
+                if (!parNom.containsKey(nom)) {
+                    parNom.put(nom, relief(lr, nom));
+                }
             }
-        lr.addLayer(new CoucheChoix(lr, maisons, parNom));
+        JsonObject tetes = null;
+        try { tetes = lire("_tetes"); } catch (Exception ex) { LOG.info("Pas de calques de tete (_tetes.json) : tenues sans variantes de visage"); }
+        if (tetes != null && tetes.get("nv").getAsInt() != NB_TETES)
+            LOG.warn("_tetes.json : nv={} different de NB_TETES={}", tetes.get("nv").getAsInt(), NB_TETES);
+        lr.addLayer(new CoucheChoix(lr, maisons, parNom, tetes, (java.util.function.Function<String, CoucheRelief>) (String n) -> relief(lr, n)));
         lr.addLayer(new CouchePorteDrapeau(lr, null, 3));
     }
 

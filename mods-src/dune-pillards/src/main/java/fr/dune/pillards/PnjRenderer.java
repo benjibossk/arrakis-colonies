@@ -23,7 +23,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 
-/** Renders as a soldier or civilian of a House the vanilla creatures named by our scripts (Fremen, merchants, Sardaukar). */
+/** Dessine en soldat ou civil d'une Maison les creatures vanilla nommees par nos scripts (Fremen, marchands, Sardaukar). */
 class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
     private static PnjRenderer moi;
     private static final Map<String, Optional<ResourceLocation>> TEXTURES = new HashMap<>();
@@ -40,7 +40,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         DunePillards.habiller(moi, maisons);
     }
 
-    /** Texture of an NPC, or null if it keeps its normal appearance. */
+    /** Texture d'un PNJ, ou null s'il garde son apparence normale. */
     private static ResourceLocation texture(LivingEntity e) {
         var t = e.getType();
         boolean husk = t == EntityType.HUSK;
@@ -53,10 +53,12 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
             cle = "dune_pillards:corrino/guardsardaukarmale1";
         } else {
             String m = nom.contains("fremen") ? "fremen" : nom.contains("atréide") ? "atreides"
-                : nom.contains("harkonnen") ? "harkonnen" : nom.contains("contreband") ? "contrebande" : null;
+                : nom.contains("harkonnen") ? "harkonnen" : nom.contains("contreband") ? "contrebande"
+                : nom.contains("bene gesserit") || nom.contains("bene-gesserit") || nom.contains("benegesserit") ? "benegesserit" : null;
             if (m == null) return null;
             boolean garde = m.equals("fremen") && t == EntityType.VILLAGER && h % 3 != 0;
-            String metier = nom.contains("naib") || nom.contains("intendant") ? "noble" : garde ? "knight" : "citizen";
+            boolean rev = m.equals("benegesserit") && (nom.contains("rév") || nom.contains("rev") || nom.contains("mère") || nom.contains("mere"));
+            String metier = nom.contains("naib") || nom.contains("intendant") || rev ? "noble" : garde ? "knight" : "citizen";
             cle = "minecolonies:" + m + "/" + metier + "male" + (garde ? 1 : 1 + h % 3) + "_" + "abdw".charAt(h / 6);
         }
         return TEXTURES.computeIfAbsent(cle, k -> {
@@ -77,10 +79,21 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         var e = ev.getEntity();
         if (moi != null && ev.getRenderer() != moi && e instanceof Mob mob && texture(e) != null) {
             ev.setCanceled(true);
+            float g = echelle(e);
+            ev.getPoseStack().pushPose();
+            ev.getPoseStack().scale(g, g, g);
             moi.render(mob, e.getYRot(), ev.getPartialTick(), ev.getPoseStack(), ev.getMultiBufferSource(), ev.getPackedLight());
+            ev.getPoseStack().popPose();
             return;
         }
-        // shooters: the server keeps the bow (the AI depends on it), the player sees a rifle
+        // taille : +/-5 % deterministe par individu (hitbox inchangee), pas pour les enfants
+        float f = echelle(e);
+        if (ev.getRenderer() != moi && f != 1f) {
+            ev.getPoseStack().pushPose();
+            ev.getPoseStack().scale(f, f, f);
+            mis = true;
+        }
+        // tireurs : le serveur garde l'arc (l'IA en depend), le joueur voit un fusil
         if (tireur(e) && ev.getRenderer().getModel() instanceof HumanoidModel<?> m) {
             if (e.getMainHandItem().getItem() instanceof BowItem) {
                 boolean harko = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().contains("barbarian");
@@ -92,7 +105,17 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         }
     }
 
+    private static boolean mis;
+
+    private static float echelle(LivingEntity e) {
+        var ns = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getNamespace();
+        boolean cible = ns.equals("minecolonies") || ns.equals("tacznpcs") || texture(e) != null;
+        if (!cible || e.isBaby() || e.getBbHeight() < 1.5f) return 1f;
+        return 0.95f + 0.1f * ((e.getUUID().hashCode() >>> 3 & 1023) / 1023f);
+    }
+
     static void apres(RenderLivingEvent.Post<?, ?> ev) {
+        if (mis) { ev.getPoseStack().popPose(); mis = false; }
         if (tireur(ev.getEntity()) && ev.getRenderer().getModel() instanceof HumanoidModel<?> m && poseAvant != null) {
             m.rightArmPose = poseAvant;
             poseAvant = null;

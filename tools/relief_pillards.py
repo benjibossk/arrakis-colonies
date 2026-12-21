@@ -1,6 +1,6 @@
-"""3D pieces placed on the MineColonies raiders (dune_pillards mod).
-usage: relief_pillards.py <assets/dune_pillards folder> [other folder...]"""
-import sys, os, json, random
+"""Pieces 3D posees sur les pillards MineColonies (mod dune_pillards).
+usage: relief_pillards.py <dossier assets/dune_pillards> [autre dossier...]"""
+import math, sys, os, json, random
 from PIL import Image
 
 MAT = dict(noir='26262b', gris='3d3d45', acier='6a6a74', rouge='8e1b1b', vif='c62a22', sombre='141417',
@@ -15,7 +15,7 @@ class R:
     def b(s, os_, x, y, z, w, h, d, mat, rot=(0, 0, 0), piv=None, anim=None, force=1.0, bord=None):
         s.p.append(dict(o=os_, x=x, y=y, z=z, w=w, h=h, d=d, m=mat, r=rot, piv=piv, a=anim, f=force, bord=bord))
     def lr(s, os_, x, y, z, w, h, d, mat, rot=(0, 0, 0), piv=None, **k):
-        """piece described on the right side (x<0) + its mirror"""
+        """piece decrite cote droit (x<0) + son miroir"""
         s.b(os_, x, y, z, w, h, d, mat, rot, piv, **k)
         g = os_.replace('right', 'left')
         k = dict(k)
@@ -24,8 +24,8 @@ class R:
         rnd = random.Random(s.nom)
         L = 128; items = []
         for q in s.p:
-            n = [max(1, round(q[k])) for k in 'whd']
-            items.append((q, n, 2*(n[0]+n[2]), n[1]+n[2]))
+            n = [max(1, math.ceil(q[k]-1e-6)) for k in 'whd']
+            items.append((q, n, 2*(n[0]+n[2])+1, n[1]+n[2]+1))
         cx = cy = lig = 0; pos = {}
         for q, n, w, h in sorted(items, key=lambda i: -i[3]):
             if cx+w > L: cx, cy, lig = 0, cy+lig, 0
@@ -71,28 +71,28 @@ class R:
         print(s.nom, len(parts), 'pieces', L, H)
 
 # ---------------------------------------------------------------- Harkonnen
-# Rules (lore/boards 01 to 06): black shell, no gold, no light iron, no red except small elite sensors;
-# distinctive sign = three shoulder blades; rank is read from the mantle, the collar and the bare skull.
+# Regles (lore/planches 01 a 06) : coque noire, ni or, ni fer clair, ni rouge hors petits capteurs d'elite ;
+# signe distinctif = trois lames d'epaule ; le grade se lit au manteau, au col et au crane nu.
 MAT.update(h_noir='1b1d21', h_coque='292c33', h_laque='394054', h_arete='565b66', h_sous='0e1013', h_cuir='3a302a',
            h_cape='201f1b', bordeaux='4e1518')
 def jambes_h(r, lourd=False):
-    r.lr('right_leg', -2.7, .4, -2.7, 5.2, 4, 5.4, 'h_noir')                       # thigh guard
+    r.lr('right_leg', -2.7, .4, -2.7, 5.2, 4, 5.4, 'h_noir')                       # cuissard
     r.lr('right_leg', -2.9, .9, -3.3, 4.6, 3, 1, 'h_coque', bord='h_arete')
     if lourd: r.lr('right_leg', -3.7, .3, -2.9, 1.2, 4.6, 5.8, 'h_laque', (0, 0, 4), bord='h_arete')
-    r.lr('right_leg', -2.2, 4, -3.7, 4.4, 2.4, 1.4, 'h_arete')                     # knee guard
+    r.lr('right_leg', -2.2, 4, -3.7, 4.4, 2.4, 1.4, 'h_arete')                     # genouillere
     r.lr('right_leg', -1.5, 4.5, -4.2, 3, 1.3, .8, 'h_noir')
-    r.lr('right_leg', -2.6, 6, -2.6, 5.2, 5, 5.2, 'h_cuir')                        # shaft
-    r.lr('right_leg', -1.9, 6.7, -3.5, 3.8, 4, 1.1, 'h_coque', bord='h_arete')     # shin
+    r.lr('right_leg', -2.6, 6, -2.6, 5.2, 5, 5.2, 'h_cuir')                        # tige
+    r.lr('right_leg', -1.9, 6.7, -3.5, 3.8, 4, 1.1, 'h_coque', bord='h_arete')     # tibia
     for y in (7.5, 9.6): r.lr('right_leg', -2.9, y, -2.9, 5.8, .8, 5.8, 'h_sous')
     r.lr('right_leg', -2.7, 10.2, -4, 5.4, 1.3, 6.7, 'h_noir'); r.lr('right_leg', -2.9, 11.3, -4.3, 5.8, .8, 7.2, 'h_sous')
 def torse_h(r, laque=False):
     c = 'h_laque' if laque else 'h_coque'
-    r.b('body', -4.5, -1.5, -3, 9, 2, 6, 'h_noir', bord='h_arete')                 # collar
-    r.lr('body', -4.7, .5, -3.6, 4.5, 4.6, 1.6, c, (0, 6, 0), bord='h_arete')      # breastplate in two halves
+    r.b('body', -4.5, -1.5, -3, 9, 2, 6, 'h_noir', bord='h_arete')                 # col
+    r.lr('body', -4.7, .5, -3.6, 4.5, 4.6, 1.6, c, (0, 6, 0), bord='h_arete')      # plastron en deux moities
     r.b('body', -.4, .4, -3.5, .8, 5, 1, 'h_sous')
     r.b('body', -4.6, 5.1, -3.1, 9.2, 1, 1.2, 'h_arete')
     for y, w in ((6, 7.6), (7.3, 7), (8.6, 6.4)): r.b('body', -w/2, y, -3, w, 1.1, 1, 'h_noir', bord='h_sous')
-    r.b('body', -4.8, 9.8, -2.9, 9.6, 1.6, 5.8, 'h_cuir')                          # belt
+    r.b('body', -4.8, 9.8, -2.9, 9.6, 1.6, 5.8, 'h_cuir')                          # ceinture
     r.b('body', -1.6, 9.5, -3.6, 3.2, 2.1, 1, 'h_arete'); r.b('body', -.9, 10.1, -3.9, 1.8, .9, .6, 'h_sous')
     r.lr('body', -5.1, 9.6, -3.4, 2.4, 3.1, 1.4, 'h_cuir', bord='h_sous')
 def dos_h(r):
@@ -106,37 +106,37 @@ def bras_h(r, os_=('right_arm', 'left_arm'), grand=0, ailette=False, pointes=Fal
             if 'left' in o: x, rz = -(x+w), -rz
             r.b(o, x, y, z, w, h, d, m, (0, 0, rz), **k)
         g = grand
-        a(-4.3-g, -3.6-g*.4, -3.3-g*.5, 5.8+g, 2.6, 6.6+g, 'h_coque', -8, bord='h_arete')   # cap
+        a(-4.3-g, -3.6-g*.4, -3.3-g*.5, 5.8+g, 2.6, 6.6+g, 'h_coque', -8, bord='h_arete')   # calotte
         a(-3.3-g, -4.3-g*.4, -2.4-g*.5, 4+g, 1.2, 4.8+g, 'h_coque', -8)
-        for i, (y, e) in enumerate(((-1.2, .9), (.4, .6), (2, .3))):                         # three blades
+        for i, (y, e) in enumerate(((-1.2, .9), (.4, .6), (2, .3))):                         # trois lames
             a(-4.6-e*.6-g*.6, y, -2.6-e*.6-g*.4, 3.6+e*.4+g*.5, 1.8, 5.2+e*1.2+g*.8, 'h_noir' if i % 2 == 0 else 'h_coque', -13+i*2, bord='h_arete')
         if ailette: a(-5.4-g, -6.6, -2.2, 1.1, 4.2, 4.4, 'h_laque', -24, bord='h_arete')
-        a(-3.5, 4.9, -2.6, 5, 3.6, 5.2, 'h_coque', bord='h_arete')                           # armband
+        a(-3.5, 4.9, -2.6, 5, 3.6, 5.2, 'h_coque', bord='h_arete')                           # brassard
         for y in (5.5, 7.1): a(-3.7, y, -2.8, 5.4, .7, 5.6, 'h_cuir')
-        a(-3.4, 8.3, -2.5, 4.8, 2, 5, 'h_noir')                                              # glove
+        a(-3.4, 8.3, -2.5, 4.8, 2, 5, 'h_noir')                                              # gant
         if pointes:
             for y in (4.6, 6.2, 7.8): a(-5, y, -.6, 1.8, .9, 1.2, 'h_arete', 20)
 def casque_h(r, fin=False, grade='ligne'):
-    r.b('head', -5.1, -8.8, -5.1, 10.2, 8.4, 10.2, 'h_coque')                      # closed dome
+    r.b('head', -5.1, -8.8, -5.1, 10.2, 8.4, 10.2, 'h_coque')                      # dome ferme
     r.b('head', -4.4, -10, -4.4, 8.8, 1.6, 8.8, 'h_coque'); r.b('head', -3.2, -10.9, -3.2, 6.4, 1.3, 6.4, 'h_coque')
-    r.b('head', -4.6, -1.8, 4.4, 9.2, 2.6, 1.4, 'h_noir', (12, 0, 0))              # neck guard
+    r.b('head', -4.6, -1.8, 4.4, 9.2, 2.6, 1.4, 'h_noir', (12, 0, 0))              # couvre-nuque
     r.b('head', -2.1, -6.8, 4.8, 4.2, 4.2, 1.2, 'h_noir'); r.b('head', -1.1, -5.8, 5.3, 2.2, 2.2, 1.1, 'h_arete')
     r.lr('head', -5.8, -5.4, -1.6, 1.1, 3.4, 3.4, 'h_noir')
-    if grade == 'assaut':                                                         # grille helm, three sensors
+    if grade == 'assaut':                                                         # heaume grillage, trois capteurs
         r.b('head', -4.3, -7.2, -5.9, 8.6, 6.8, 1.2, 'h_noir')
         for x in (-3.5, -1.7, .1, 1.9): r.b('head', x+.2, -5.2, -6.4, .9, 4.6, .8, 'h_arete')
         r.b('head', -4.7, -7.9, -6.3, 9.4, 1.3, 1.6, 'h_coque', bord='h_arete')
         for x in (-2.4, -.45, 1.5): r.b('head', x, -6.4, -6.35, .9, .8, .6, 'lueur_r')
         return
-    r.b('head', -4.3, -8, -5.8, 8.6, 4.4, 1.1, 'h_laque'); r.b('head', -3.2, -7.4, -6.4, 6.4, 3.2, 1, 'h_laque')  # domed visor
+    r.b('head', -4.3, -8, -5.8, 8.6, 4.4, 1.1, 'h_laque'); r.b('head', -3.2, -7.4, -6.4, 6.4, 3.2, 1, 'h_laque')  # visiere bombee
     r.b('head', -4.8, -3.9, -5.8, 9.6, .9, 1.4, 'h_arete')
     if fin:
-        r.b('head', -4.2, -3.1, -5.8, 8.4, 3.2, 1.2, 'h_cape')                     # veil
+        r.b('head', -4.2, -3.1, -5.8, 8.4, 3.2, 1.2, 'h_cape')                     # voile
         r.b('head', 1, -7.4, -8.6, 2.6, 2.6, 3.4, 'h_noir'); r.b('head', 1.7, -6.7, -9, 1.2, 1.2, .8, 'lueur_r')
-        r.b('head', -5.7, -9.4, 1.4, 11.4, 9.8, 4.8, 'h_cape'); r.b('head', -5, -10.8, .4, 10, 1.8, 5.2, 'h_cape')    # hood
+        r.b('head', -5.7, -9.4, 1.4, 11.4, 9.8, 4.8, 'h_cape'); r.b('head', -5, -10.8, .4, 10, 1.8, 5.2, 'h_cape')    # capuche
         r.b('body', -5.2, -1.2, -3.3, 10.4, 2.4, 6.8, 'h_cape')
         return
-    r.b('head', -2.3, -3.3, -7, 4.6, 3.5, 2.4, 'h_noir', bord='h_arete')           # valved respirator
+    r.b('head', -2.3, -3.3, -7, 4.6, 3.5, 2.4, 'h_noir', bord='h_arete')           # respirateur a valve
     r.b('head', -1.3, -2.6, -7.6, 2.6, 2.2, 1, 'h_arete'); r.b('head', -.6, -1.9, -7.9, 1.2, .9, .6, 'h_sous')
     r.b('head', -5.6, -2.2, -6, 3.6, 1.3, 1.4, 'h_sous', (0, 22, 0)); r.b('head', -6.1, -2.4, -5, 1.3, 1.4, 6, 'h_sous')
     if grade == 'lourd':
@@ -153,7 +153,7 @@ def cape_h(r, w=10, long=18, m='h_cape', doublure=None, z=3.4):
     if doublure: r.lr('body', -w/2-.1, .2, z-.5, 1.4, long-.6, .8, doublure, (4, 0, 0), (0, 0, z), anim='cape')
     r.b('body', -w/2-.3, -.7, z-1.2, w+.6, 1.6, 2, 'h_noir')
 def manteau_h(r):
-    """long officer mantle: high collar, burgundy lapels and lining"""
+    """manteau long d'officier : col haut, revers et doublure bordeaux"""
     r.b('body', -5, -3.4, 1.8, 10, 4, 1.2, 'h_noir', (-10, 0, 0), bord='h_arete')
     r.lr('body', -5.3, -2.8, -2.4, 1.1, 3.4, 5, 'h_noir', (0, 0, -8), bord='h_arete')
     r.lr('body', -2.3, .3, -4.2, 1.2, 9.4, .7, 'bordeaux', (0, 0, -7))
@@ -188,7 +188,7 @@ def casque_s(r, m, chef=False):
     r.b('head', -3.9, -10.6, -3.8, 7.8, 1.4, 8.2, m)
     r.b('head', -5.3, -7, -2.8, 1.2, 6.8, 8, m); r.b('head', 4.1, -7, -2.8, 1.2, 6.8, 8, m)
     r.b('head', -4.8, -8, 4, 9.6, 7.4, 2.2, m); r.b('head', -3.2, -7, 5.6, 6.4, 5, 1.6, 'beton')
-    r.b('head', -4.7, -7.8, -6.1, 9.4, 1.3, 1.8, m)                 # visor rim
+    r.b('head', -4.7, -7.8, -6.1, 9.4, 1.3, 1.8, m)                 # rebord de visiere
     r.lr('head', -5, -6.8, -5.8, 1.3, 5, 3.4, m); r.b('head', -4.4, -2.2, -6, 8.8, 2, 2, m)
     r.b('head', -3.8, -6.6, -5.4, 7.6, 4.6, 1, 'verre')
     r.b('head', -3, -6, -5.65, 2.6, .8, .5, 'lueur_b')
