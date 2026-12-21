@@ -2,7 +2,7 @@
 
 ![Banner](docs/img/banner.png)
 
-**[Join us on Discord](https://discord.gg/gH5Cdf4XF6)** to follow the project, ask questions, show your work or pick a task.
+**[Join us on Discord](https://discord.gg/n4HpGjGFJe)** to follow the project, ask questions, show your work or pick a task.
 
 A cooperative, desert-planet modpack for Minecraft 1.21.1 (NeoForge 21.1.268), inspired by Frank Herbert's *Dune*.
 
@@ -161,9 +161,9 @@ If a step fails, open an issue: that is the most useful report you can make.
 
 ## Helping
 
-[![What we are looking for: join the Discord](docs/img/discord_wanted.png)](https://discord.gg/gH5Cdf4XF6)
+[![What we are looking for: join the Discord](docs/img/discord_wanted.png)](https://discord.gg/n4HpGjGFJe)
 
-**Start here: [join the Discord](https://discord.gg/gH5Cdf4XF6).** Say what you like to make and we will find you a task. No GitHub experience needed.
+**Start here: [join the Discord](https://discord.gg/n4HpGjGFJe).** Say what you like to make and we will find you a task. No GitHub experience needed.
 
 ![Contributing](docs/img/contribute.png)
 
