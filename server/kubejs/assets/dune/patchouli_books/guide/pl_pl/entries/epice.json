@@ -1,0 +1,12 @@
+{
+ "name": "Przyprawa",
+ "icon": "minecraft:orange_dye",
+ "category": "dune:survie",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Wyrzuty przyprawy są ogłaszane na czacie wraz ze współrzędnymi.$(br2)Spiesz się ze zbieraniem piasku z przyprawą: mniej więcej minutę później pojawia się czerw."
+  }
+ ]
+}

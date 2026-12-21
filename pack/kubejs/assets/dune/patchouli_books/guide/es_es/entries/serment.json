@@ -1,0 +1,27 @@
+{
+ "name": "El juramento",
+ "icon": "minecraft:writable_book",
+ "category": "dune:coop",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Tras el accidente, el capítulo $(l)El Juramento$() del libro de misiones te hace elegir bando. La elección es definitiva: no se admite un segundo juramento.$(br2)Tu equipo comparte el progreso: poneos de acuerdo antes de jurar."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Fremen",
+   "text": "El pueblo del desierto. Guardan el agua de los muertos, montan a Shai-Hulud y esperan al Lisan al-Gaib.$(br2)Inicio: $(l)+15$() de reputación fremen, un literjon. Historia: sietch Tabr, Stilgar, el cuchillo krys, el sueño de Liet-Kynes."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Atreides",
+   "text": "La Casa del duque Leto, llegada de Caladan para recibir el feudo de Arrakis, que es una trampa.$(br2)Inicio: $(l)+5$(), una espada de plasacero. Historia: Arrakeen, Gurney, Hawat, Duncan Idaho, la traición de Yueh."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Harkonnen",
+   "text": "La Casa del barón Vladimir, dueños de la especia por el miedo. Los fremen te odian ($(l)-50$()): sin caravanas.$(br2)Inicio: una pistola maula. Historia: Carthag, Rabban, Piter de Vries, la arena de Feyd-Rautha, el tributo a Giedi Prime."
+  }
+ ]
+}

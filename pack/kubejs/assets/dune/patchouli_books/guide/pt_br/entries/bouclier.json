@@ -1,0 +1,12 @@
+{
+ "name": "Escudo Holtzman",
+ "icon": "minecraft:shield",
+ "category": "dune:survie",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "O escudo detém balas e flechas.$(br2)Mas no deserto seu zumbido enlouquece o verme: ele virá atrás de você. Tire-o na areia."
+  }
+ ]
+}

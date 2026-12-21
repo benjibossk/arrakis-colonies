@@ -1,0 +1,12 @@
+{
+ "name": "Tempestade de Coriolis",
+ "icon": "minecraft:sand",
+ "category": "dune:survie",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "O céu escurece e o chat avisa você.$(br2)Na areia, você fica lento e cego. Sem máscara de traje destilador, perde vida. Abrigue-se sob um teto ou na rocha."
+  }
+ ]
+}

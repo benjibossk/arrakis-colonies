@@ -1,0 +1,16 @@
+{
+ "name": "クエスト",
+ "icon": "ftbquests:book",
+ "category": "dune:coop",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "$(l)クエストブック$()を開く(右クリック、または初期設定のキー `)。$(br2)進行はチーム全体で共有される。達成したクエストは全員の成果となる。"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "報酬はクリックで受け取る。マップ(Mキー)では、チームのためにチャンクを確保して保護できる。"
+  }
+ ]
+}

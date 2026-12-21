@@ -1,0 +1,16 @@
+{
+ "name": "シャイ・フルード",
+ "icon": "sandworm_mod:sandworm_tooth",
+ "category": "dune:survie",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "深い砂の上を歩くとワームを引き寄せる。できる限り岩場にとどまれ。"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "砂に置いた$(l)サンパー$()は、ワームをあなたから引き離す。$(br2)$(l)創造主のフック$()を手に持ってワームに近づき、右クリックで騎乗する。"
+  }
+ ]
+}

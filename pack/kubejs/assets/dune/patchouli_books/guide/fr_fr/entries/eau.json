@@ -1,0 +1,16 @@
+{
+ "name": "L'eau",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:survie",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "La soif tue vite sur Arrakis. Ta barre d'eau baisse plus vite au soleil."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Gourde$() : remplis-la et bois-la.$(br2)$(l)Piège à vent$() : clic droit main vide pour boire, ou avec une bouteille vide pour la remplir. Il marche mieux la nuit.$(br2)$(l)Distille complète$() : te rend un peu d'eau en continu.$(br2)$(l)Literjon$() : sur les ennemis vaincus."
+  }
+ ]
+}

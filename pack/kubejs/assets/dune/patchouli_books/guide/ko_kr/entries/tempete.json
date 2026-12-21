@@ -1,0 +1,12 @@
+{
+ "name": "코리올리 폭풍",
+ "icon": "minecraft:sand",
+ "category": "dune:survie",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "하늘이 어두워지고 채팅이 경고합니다.$(br2)모래 위에서는 느려지고 시야를 잃습니다. 스틸슈트 마스크가 없으면 체력이 줄어듭니다. 지붕 아래나 바위 위로 대피하십시오."
+  }
+ ]
+}

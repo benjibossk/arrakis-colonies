@@ -1,0 +1,16 @@
+{
+ "name": "Shai-Hulud",
+ "icon": "sandworm_mod:sandworm_tooth",
+ "category": "dune:survie",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Andar na areia profunda atrai o verme. Fique na rocha sempre que puder."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Um $(l)thumper$() colocado na areia afasta o verme de você.$(br2)Com um $(l)gancho de Criador$() na mão, aproxime-se do verme e clique com o botão direito para montá-lo."
+  }
+ ]
+}

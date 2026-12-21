@@ -1,0 +1,16 @@
+{
+ "name": "Shai-Hulud",
+ "icon": "sandworm_mod:sandworm_tooth",
+ "category": "dune:survie",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Das Laufen auf tiefem Sand lockt den Wurm an. Bleib auf Fels, wenn du kannst."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Ein auf den Sand gestellter $(l)Thumper$() lockt den Wurm von dir weg.$(br2)Nähere dich dem Wurm mit einem $(l)Maker-Haken$() in der Hand und klicke rechts, um ihn zu besteigen."
+  }
+ ]
+}

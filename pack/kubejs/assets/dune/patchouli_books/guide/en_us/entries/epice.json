@@ -1,12 +1,12 @@
 {
- "name": "L'épice",
+ "name": "The spice",
  "icon": "minecraft:orange_dye",
  "category": "dune:survie",
  "sortnum": 3,
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Des éruptions d'épice sont annoncées dans le chat avec leurs coordonnées.$(br2)Fonce récolter le sable d'épice : environ une minute plus tard, le ver arrive."
+   "text": "Spice blows are announced in chat with their coordinates.$(br2)Rush to harvest the spice sand: about a minute later, the worm arrives."
   }
  ]
 }

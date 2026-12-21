@@ -1,0 +1,12 @@
+{
+ "name": "Tempesta di Coriolis",
+ "icon": "minecraft:sand",
+ "category": "dune:survie",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Il cielo si oscura e la chat ti avverte.$(br2)Sulla sabbia sei rallentato e accecato. Senza una maschera della tuta distillante, perdi salute. Ripara sotto un tetto o sulla roccia."
+  }
+ ]
+}

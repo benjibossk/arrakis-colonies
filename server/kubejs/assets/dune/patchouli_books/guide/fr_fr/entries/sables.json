@@ -1,0 +1,22 @@
+{
+ "name": "Sable tambour et sable mou",
+ "icon": "dune:drum_sand",
+ "category": "dune:survie",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Marcher sans rythme",
+   "text": "Shai-Hulud entend les pas réguliers. Sur le sable, $(l)courir$(), $(l)sauter$() ou marcher longtemps $(l)tout droit$() l'attire.$(br2)Marche comme un Fremen : change souvent de direction, fais des pauses, avance accroupi. Un message te prévient quand tes pas deviennent trop réguliers."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Le désert bouge. Des plaques de sable étrange apparaissent autour des voyageurs.$(br2)$(l)Sable tambour$() (plus sombre, strié) : chaque pas résonne comme un tambour et Shai-Hulud accourt. Marche $(l)accroupi$() pour le traverser sans bruit, comme un Fremen."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Sable mou",
+   "text": "Pâle et fin, il avale les pieds : on y avance très lentement, et sans prudence on s'y épuise.$(br2)Contourne-le, ou passe accroupi pour garder tes forces. Une pelle les ramasse tous les deux."
+  }
+ ]
+}

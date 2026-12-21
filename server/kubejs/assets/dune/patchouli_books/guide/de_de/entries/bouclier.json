@@ -1,0 +1,12 @@
+{
+ "name": "Holtzman-Schild",
+ "icon": "minecraft:shield",
+ "category": "dune:survie",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Das Schild hält Kugeln und Pfeile auf.$(br2)In der Wüste aber macht sein Summen den Wurm rasend: Er wird Jagd auf dich machen. Leg es im Sand ab."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Wasser",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:survie",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Durst tötet schnell auf Arrakis. Deine Wasserleiste sinkt in der Sonne schneller."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Feldflasche$(): Füll sie und trink daraus.$(br2)$(l)Windfalle$(): Rechtsklick mit leerer Hand zum Trinken, mit einer leeren Flasche zum Befüllen. Nachts arbeitet sie besser.$(br2)$(l)Kompletter Destillanzug$(): Gibt dir langsam Wasser zurück.$(br2)$(l)Literjon$(): Wird von besiegten Gegnern fallen gelassen."
+  }
+ ]
+}

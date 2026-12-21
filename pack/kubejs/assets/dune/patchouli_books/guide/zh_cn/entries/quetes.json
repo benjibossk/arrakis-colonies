@@ -1,0 +1,16 @@
+{
+ "name": "任务",
+ "icon": "ftbquests:book",
+ "category": "dune:coop",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "打开$(l)任务书$()（右键，或默认按键 `）。$(br2)进度由整个队伍共享：每个完成的任务都对所有人生效。"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "点击奖励即可领取。在地图（M 键）上，你可以为队伍认领区块并加以保护。"
+  }
+ ]
+}

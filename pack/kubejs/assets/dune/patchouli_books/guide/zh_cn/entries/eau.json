@@ -1,0 +1,16 @@
+{
+ "name": "水",
+ "icon": "legendarysurvivaloverhaul:canteen",
+ "category": "dune:survie",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "在厄拉科斯，干渴致命极快。在烈日下，你的水分条下降得更快。"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)水壶$()：装满后饮用。$(br2)$(l)捕风器$()：空手右键饮水，或手持空瓶右键装水。夜间效率更高。$(br2)$(l)完整蒸馏服$()：缓慢为你回收水分。$(br2)$(l)升水壶$()：由被击败的敌人掉落。"
+  }
+ ]
+}

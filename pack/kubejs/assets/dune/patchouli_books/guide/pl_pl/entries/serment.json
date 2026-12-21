@@ -1,0 +1,27 @@
+{
+ "name": "Przysięga",
+ "icon": "minecraft:writable_book",
+ "category": "dune:coop",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Po katastrofie rozdział $(l)Przysięga$() w księdze zadań każe ci wybrać stronę. Wybór jest ostateczny: druga przysięga zostanie odrzucona.$(br2)Drużyna dzieli postęp: ustalcie to między sobą, zanim złożycie przysięgę."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Fremen",
+   "text": "Lud pustyni. Strzegą wody zmarłych, ujeżdżają Shai-Huluda i czekają na Lisan al-Gaiba.$(br2)Start: $(l)+15$() reputacji Fremenów, literjon. Opowieść: Sietch Tabr, Stilgar, krysnóż, sen Liet-Kynesa."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Atreides",
+   "text": "Ród księcia Leto, przybyły z Caladanu, by objąć lenno Arrakis, które jest pułapką.$(br2)Start: $(l)+5$(), miecz z plastalu. Opowieść: Arrakeen, Gurney, Hawat, Duncan Idaho, zdrada Yueha."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Harkonnen",
+   "text": "Ród Barona Vladimira, władców przyprawy przez strach. Fremen cię nienawidzą ($(l)-50$()): żadnych karawan.$(br2)Start: pistolet maula. Opowieść: Carthag, Rabban, Piter de Vries, arena Feyd-Rauthy, danina dla Giedi Prime."
+  }
+ ]
+}

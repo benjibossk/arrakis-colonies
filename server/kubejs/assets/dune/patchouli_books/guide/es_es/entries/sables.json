@@ -1,0 +1,22 @@
+{
+ "name": "Arena tambor y arena blanda",
+ "icon": "dune:drum_sand",
+ "category": "dune:survie",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Camina sin ritmo",
+   "text": "Shai-Hulud oye los pasos regulares. En la arena, $(l)correr$(), $(l)saltar$() o caminar mucho $(l)en línea recta$() lo atrae.$(br2)Camina como un fremen: cambia de dirección a menudo, haz pausas, avanza agachado. Un mensaje te avisa cuando tus pasos se vuelven demasiado regulares."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "El desierto cambia. Alrededor de los viajeros aparecen manchas de arena extraña.$(br2)$(l)Arena tambor$() (más oscura, veteada): cada paso retumba como un tambor y Shai-Hulud acude veloz. Camina $(l)agachado$() para cruzarla en silencio, como un fremen."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Arena blanda",
+   "text": "Pálida y fina, se traga tus pies: avanzas muy despacio y, sin cuidado, te agotas.$(br2)Rodéala, o cruza agachado para conservar tus fuerzas. Una pala recoge ambas."
+  }
+ ]
+}

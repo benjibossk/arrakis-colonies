@@ -1,0 +1,12 @@
+{
+ "name": "홀츠만 실드",
+ "icon": "minecraft:shield",
+ "category": "dune:survie",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "실드는 총알과 화살을 막아 줍니다.$(br2)하지만 사막에서는 실드의 웅웅거림이 웜을 미치게 만들어 당신을 찾아옵니다. 모래 위에서는 실드를 벗으십시오."
+  }
+ ]
+}

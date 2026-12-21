@@ -1,0 +1,22 @@
+{
+ "name": "Areia-tambor e areia fofa",
+ "icon": "dune:drum_sand",
+ "category": "dune:survie",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Ande sem ritmo",
+   "text": "Shai-Hulud ouve passos regulares. Na areia, $(l)correr$(), $(l)pular$() ou andar muito $(l)em linha reta$() o atrai.$(br2)Ande como um Fremen: mude de direção com frequência, faça pausas, mova-se agachado. Uma mensagem avisa quando seus passos ficam regulares demais."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "O deserto muda. Manchas de areia estranha surgem ao redor dos viajantes.$(br2)$(l)Areia-tambor$() (mais escura, estriada): cada passo ressoa como um tambor e Shai-Hulud vem correndo. Ande $(l)agachado$() para atravessá-la em silêncio, como um Fremen."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Areia fofa",
+   "text": "Clara e fina, ela engole seus pés: você se move muito devagar e, sem cuidado, se esgota.$(br2)Contorne-a ou atravesse agachado para poupar suas forças. Uma pá recolhe os dois tipos."
+  }
+ ]
+}

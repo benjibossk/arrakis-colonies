@@ -1,12 +1,12 @@
 {
- "name": "Tempête de Coriolis",
+ "name": "Coriolis Storm",
  "icon": "minecraft:sand",
  "category": "dune:survie",
  "sortnum": 4,
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Le ciel s'assombrit et le chat te prévient.$(br2)Dehors sur le sable, tu es ralenti et aveuglé. Sans masque de distille, tu perds de la vie. Abrite-toi sous un toit ou sur la roche."
+   "text": "The sky darkens and the chat warns you.$(br2)Out on the sand, you are slowed and blinded. Without a stillsuit mask, you lose health. Shelter under a roof or on rock."
   }
  ]
 }

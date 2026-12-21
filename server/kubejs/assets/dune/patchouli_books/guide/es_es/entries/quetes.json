@@ -1,0 +1,16 @@
+{
+ "name": "Misiones",
+ "icon": "ftbquests:book",
+ "category": "dune:coop",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Abre el $(l)libro de misiones$() (clic derecho, o la tecla `).$(br2)El progreso es de todo el equipo: cada misión terminada cuenta para todos."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Las recompensas se reclaman haciendo clic en ellas. En el mapa (tecla M) puedes reclamar chunks para tu equipo y protegerlos."
+  }
+ ]
+}

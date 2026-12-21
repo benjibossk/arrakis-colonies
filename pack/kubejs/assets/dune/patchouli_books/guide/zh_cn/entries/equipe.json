@@ -1,0 +1,12 @@
+{
+ "name": "创建队伍",
+ "icon": "minecraft:player_head",
+ "category": "dune:coop",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "打开背包，点击$(l)队伍$()按钮（左上角的 FTB 图标）。$(br2)创建你的队伍，然后在同一窗口中邀请朋友。他们点击出现的按钮即可接受。"
+  }
+ ]
+}

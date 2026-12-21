@@ -1,0 +1,12 @@
+{
+ "name": "スパイス",
+ "icon": "minecraft:orange_dye",
+ "category": "dune:survie",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "スパイス噴出は座標付きでチャットに告知される。$(br2)急いでスパイス砂を採取せよ。約1分後、ワームが現れる。"
+  }
+ ]
+}

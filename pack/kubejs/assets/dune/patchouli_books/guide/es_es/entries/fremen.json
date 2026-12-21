@@ -1,0 +1,16 @@
+{
+ "name": "Los fremen",
+ "icon": "dunemm:crysknife",
+ "category": "dune:coop",
+ "sortnum": 10,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Los fremen juzgan tus actos.$(br2)$(l)+1$() por cada harkonnen abatido, $(l)+3$() por cada Sardaukar, $(l)+5$() por montar el gusano. Matar a un fremen: $(l)-50$().$(br2)Agáchate + clic derecho con esta guía: muestra tu reputación."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Rangos: Forastero, Amigo del sietch (10), Hermano de agua (25), Fedaykin (50).$(br2)A partir de 5 puntos, las $(l)caravanas fremen$() recorren el desierto de noche. Cambian agua por especia, y según tu rango, ganchos, destiltrajes y cuchillos krys."
+  }
+ ]
+}

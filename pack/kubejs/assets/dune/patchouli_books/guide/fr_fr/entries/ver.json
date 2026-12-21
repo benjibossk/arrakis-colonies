@@ -1,0 +1,16 @@
+{
+ "name": "Shai-Hulud",
+ "icon": "sandworm_mod:sandworm_tooth",
+ "category": "dune:survie",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Marcher sur le sable profond attire le ver. Reste sur la roche quand tu peux."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Un $(l)thumper$() posé sur le sable appelle le ver loin de toi.$(br2)Avec un $(l)crochet de faiseur$() en main, approche-toi du ver et fais clic droit pour le monter."
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "name": "Coriolis-Sturm",
+ "icon": "minecraft:sand",
+ "category": "dune:survie",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Der Himmel verdunkelt sich, und der Chat warnt dich.$(br2)Draußen im Sand wirst du verlangsamt und geblendet. Ohne Destillanzug-Maske verlierst du Leben. Such Schutz unter einem Dach oder auf Fels."
+  }
+ ]
+}

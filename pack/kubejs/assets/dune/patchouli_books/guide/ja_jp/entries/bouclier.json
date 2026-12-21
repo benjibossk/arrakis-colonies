@@ -1,0 +1,12 @@
+{
+ "name": "ホルツマン・シールド",
+ "icon": "minecraft:shield",
+ "category": "dune:survie",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "シールドは弾丸と矢を防ぐ。$(br2)だが砂漠ではその唸りがワームを狂わせ、あなたを狙って現れる。砂の上では外せ。"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "name": "Tworzenie drużyny",
+ "icon": "minecraft:player_head",
+ "category": "dune:coop",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Otwórz ekwipunek i kliknij przycisk $(l)Drużyny$() (ikona FTB w lewym górnym rogu).$(br2)Utwórz drużynę, a potem zaproś znajomych z tego samego okna. Przyjmują zaproszenie przyciskiem, który się pojawi."
+  }
+ ]
+}

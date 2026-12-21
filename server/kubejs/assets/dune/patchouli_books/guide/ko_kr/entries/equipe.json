@@ -1,0 +1,12 @@
+{
+ "name": "팀 만들기",
+ "icon": "minecraft:player_head",
+ "category": "dune:coop",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "인벤토리를 열고 $(l)팀$() 버튼(왼쪽 위의 FTB 아이콘)을 클릭하십시오.$(br2)팀을 만든 다음 같은 창에서 친구를 초대하십시오. 친구는 나타나는 버튼으로 수락합니다."
+  }
+ ]
+}

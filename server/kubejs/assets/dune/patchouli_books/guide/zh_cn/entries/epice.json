@@ -1,0 +1,12 @@
+{
+ "name": "香料",
+ "icon": "minecraft:orange_dye",
+ "category": "dune:survie",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "香料喷发会在聊天中公布坐标。$(br2)赶紧去采集香料沙：约一分钟后，沙虫就会到来。"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "name": "Tormenta Coriolis",
+ "icon": "minecraft:sand",
+ "category": "dune:survie",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "El cielo se oscurece y el chat te avisa.$(br2)En la arena, quedas ralentizado y cegado. Sin máscara de destiltraje, pierdes salud. Resguárdate bajo un techo o en la roca."
+  }
+ ]
+}

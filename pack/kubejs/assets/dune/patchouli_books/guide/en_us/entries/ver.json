@@ -6,11 +6,11 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Marcher sur le sable profond attire le ver. Reste sur la roche quand tu peux."
+   "text": "Walking on deep sand attracts the worm. Stay on rock when you can."
   },
   {
    "type": "patchouli:text",
-   "text": "Un $(l)thumper$() posé sur le sable appelle le ver loin de toi.$(br2)Avec un $(l)crochet de faiseur$() en main, approche-toi du ver et fais clic droit pour le monter."
+   "text": "A $(l)thumper$() placed on the sand calls the worm away from you.$(br2)With a $(l)maker hook$() in hand, approach the worm and right-click to mount it."
   }
  ]
 }

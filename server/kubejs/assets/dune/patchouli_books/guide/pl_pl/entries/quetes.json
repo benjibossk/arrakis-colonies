@@ -1,0 +1,16 @@
+{
+ "name": "Zadania",
+ "icon": "ftbquests:book",
+ "category": "dune:coop",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Otwórz $(l)księgę zadań$() (prawy przycisk lub domyślny klawisz `).$(br2)Postęp jest wspólny dla całej drużyny: każde ukończone zadanie liczy się dla wszystkich."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Nagrody odbiera się, klikając je. Na mapie (klawisz M) możesz zająć chunki dla swojej drużyny i je chronić."
+  }
+ ]
+}

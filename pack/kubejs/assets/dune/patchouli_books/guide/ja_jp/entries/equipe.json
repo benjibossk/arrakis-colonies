@@ -1,0 +1,12 @@
+{
+ "name": "チームの作成",
+ "icon": "minecraft:player_head",
+ "category": "dune:coop",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "インベントリを開き、$(l)チーム$()ボタン(左上のFTBアイコン)をクリックする。$(br2)チームを作成し、同じ画面から仲間を招待しよう。招待された側は表示されるボタンで承諾する。"
+  }
+ ]
+}

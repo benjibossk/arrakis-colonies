@@ -1,0 +1,12 @@
+{
+ "name": "Das Spice",
+ "icon": "minecraft:orange_dye",
+ "category": "dune:survie",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Spice-Eruptionen werden samt Koordinaten im Chat angekündigt.$(br2)Eile zum Spice-Sand und ernte ihn: Etwa eine Minute später erscheint der Wurm."
+  }
+ ]
+}

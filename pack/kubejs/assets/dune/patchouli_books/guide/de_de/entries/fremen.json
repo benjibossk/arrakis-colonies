@@ -1,0 +1,16 @@
+{
+ "name": "Die Fremen",
+ "icon": "dunemm:crysknife",
+ "category": "dune:coop",
+ "sortnum": 10,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Die Fremen urteilen nach deinen Taten.$(br2)$(l)+1$() pro getötetem Harkonnen, $(l)+3$() pro Sardaukar, $(l)+5$() fürs Reiten des Wurms. Einen Fremen zu töten: $(l)-50$().$(br2)Schleichen + Rechtsklick mit diesem Führer: zeigt deinen Ruf."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Ränge: Fremder, Freund des Sietch (10), Wasserbruder (25), Fedaykin (50).$(br2)Ab 5 Punkten ziehen nachts $(l)Fremen-Karawanen$() durch die Wüste. Sie tauschen Wasser gegen Spice, dann je nach Rang Haken, Destillanzüge und Crysmesser."
+  }
+ ]
+}

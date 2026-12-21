@@ -1,0 +1,16 @@
+{
+ "name": "Shai-Hulud",
+ "icon": "sandworm_mod:sandworm_tooth",
+ "category": "dune:survie",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Caminar sobre arena profunda atrae al gusano. Permanece sobre roca siempre que puedas."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Un $(l)thumper$() colocado en la arena aleja al gusano de ti.$(br2)Con un $(l)gancho de hacedor$() en la mano, acércate al gusano y haz clic derecho para montarlo."
+  }
+ ]
+}
