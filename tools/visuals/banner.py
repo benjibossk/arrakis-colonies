@@ -7,11 +7,11 @@ w,_=ptext(img,(x,56),'ARRAKIS',16,6,GOLD,shadow=(60,30,10))
 ptext(img,(x,150),'COLONIES',16,6,RED,shadow=(10,0,0))
 # underline pixel line
 d=ImageDraw.Draw(img); d.rectangle((x,250,x+700,254),fill=OCRE); d.rectangle((x,256,x+700,257),fill=(120,80,40))
-para(img,(x,272),"a co-op MineColonies modpack in the Dune universe",730,10,2,WHITE)
+para(img,(x,272),"found a colony, build, travel the worlds",730,10,2,WHITE)
 para(img,(x,306),"unofficial fan project",730,10,2,(190,170,140))
 tooltip(img,(x-6,350,800,448),[
  [('Houses: ',WHITE),('Harkonnen',RED),(' Atreides',GREEN)],
- [('Fremen',BLUE),(' Corrino',VIOLET),(' Smugglers',GOLD)],
+ [('Fremen',BLUE),(' Corrino',VIOLET),(' Smugglers',GOLD),(' Bene Gesserit',WHITE)],
 ],size=10,scale=2)
 cap=load('fort_bannieres.png'); cap=fit(cap,670,380,'cover')
 frame(img,cap,(880,60))
