@@ -1,0 +1,54 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "prana",
+        "pas_furtif"
+      ],
+      [
+        "prana",
+        "reflexes"
+      ],
+      [
+        "prana",
+        "litanie"
+      ],
+      [
+        "prana",
+        "voix"
+      ],
+      [
+        "pas_furtif",
+        "chute"
+      ],
+      [
+        "reflexes",
+        "danse"
+      ],
+      [
+        "litanie",
+        "metabolisme"
+      ],
+      [
+        "voix",
+        "vitesse_rev"
+      ],
+      [
+        "chute",
+        "bond"
+      ],
+      [
+        "metabolisme",
+        "bond"
+      ],
+      [
+        "danse",
+        "kwisatz"
+      ],
+      [
+        "vitesse_rev",
+        "kwisatz"
+      ]
+    ]
+  }
+}

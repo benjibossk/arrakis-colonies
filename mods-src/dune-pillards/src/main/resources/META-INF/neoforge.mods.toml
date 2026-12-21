@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All rights reserved"
+
+[[mods]]
+modId = "dune_pillards"
+version = "1.0.0"
+displayName = "Dune - Armures des pillards"
+description = "Client : pieces d'armure en relief sur les pillards MineColonies (Harkonnen et Sardaukar)."
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.dune_pillards]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.dune_pillards]]
+modId = "minecolonies"
+type = "optional"
+versionRange = "[1.1,)"
+ordering = "AFTER"
+side = "CLIENT"

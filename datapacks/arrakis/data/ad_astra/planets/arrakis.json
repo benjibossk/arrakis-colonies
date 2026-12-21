@@ -1,0 +1,9 @@
+{
+  "dimension": "dune:arrakis",
+  "gravity": 9.0,
+  "oxygen": true,
+  "solar_power": 16,
+  "solar_system": "ad_astra:solar_system",
+  "temperature": 55,
+  "tier": 1
+}

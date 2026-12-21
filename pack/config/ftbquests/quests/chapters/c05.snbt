@@ -1,0 +1,96 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "c05"
+	group: ""
+	icon: {
+		id: "aeronautics:smart_propeller"
+	}
+	id: "49E8F76092D28E8E"
+	images: [ ]
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3F7644FB24B56E86"]
+			id: "1F6A1C24986688C2"
+			rewards: [{
+				count: 16
+				id: "47DF4433563AEF11"
+				item: {
+					count: 1
+					id: "dunemm:spice_fuel"
+				}
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "0BA668F12CE50517"
+					item: { count: 1, id: "aeronautics:smart_propeller" }
+					type: "item"
+				}
+				{
+					id: "6B85B08D83EC7C4E"
+					item: { count: 1, id: "simulated:physics_assembler" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1F6A1C24986688C2"]
+			id: "2CF32AD678E85758"
+			rewards: [{
+				count: 8
+				id: "2DC3A8CE94F7A799"
+				item: {
+					count: 1
+					id: "dunemm:spice_block"
+				}
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "46CA856D49C71C27"
+					item: { count: 1, id: "offroad:rockcutting_wheel" }
+					type: "item"
+				}
+				{
+					id: "43920BF0104AF42E"
+					item: { count: 1, id: "offroad:wheel_mount" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2CF32AD678E85758"]
+			id: "4C0B0D9C67D8E9F0"
+			rewards: [{
+				count: 16
+				id: "51CDC96815553D72"
+				item: {
+					count: 1
+					id: "dunemm:spice_block"
+				}
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "6EC9F33077D24053"
+					item: { count: 1, id: "aeronautics:white_envelope" }
+					type: "item"
+				}
+				{
+					id: "5E0CEB0CC6F384F4"
+					item: { count: 1, id: "simulated:rope_winch" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+}

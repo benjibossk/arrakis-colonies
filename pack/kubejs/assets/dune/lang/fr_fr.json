@@ -1,0 +1,15 @@
+{
+  "item.dune.plasteel_sheet": "Tôle de plastacier",
+  "item.dune.solari": "Solari",
+  "item.dune.holtzman_shield": "Bouclier Holtzman",
+  "item.dune.water_ring": "Anneau d'eau",
+  "item.dune.literjon": "Literjon",
+  "item.dune.maker_hook": "Crochet de faiseur",
+  "item.dune.thumper": "Marteleur",
+  "item.dune.schematic_ornithopter": "Schéma de la Guilde : Ornithoptère",
+  "item.dune.schematic_harvester": "Schéma de la Guilde : Moissonneuse",
+  "item.dune.schematic_carryall": "Schéma de la Guilde : Porteur",
+  "item.dune.schematic_guild": "Schéma de la Guilde : Guilde spatiale",
+  "block.dune.drum_sand": "Sable tambour",
+  "block.dune.soft_sand": "Sable mou"
+}

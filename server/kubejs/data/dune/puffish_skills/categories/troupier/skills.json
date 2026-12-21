@@ -1,0 +1,53 @@
+{
+  "entrainement": {
+    "x": 0,
+    "y": 0,
+    "definition": "entrainement",
+    "root": true
+  },
+  "tir_rapide": {
+    "x": 60,
+    "y": -30,
+    "definition": "tir_rapide"
+  },
+  "saut": {
+    "x": -60,
+    "y": -30,
+    "definition": "saut"
+  },
+  "blindage": {
+    "x": -60,
+    "y": 30,
+    "definition": "blindage"
+  },
+  "precision": {
+    "x": 60,
+    "y": 30,
+    "definition": "precision"
+  },
+  "charge": {
+    "x": 120,
+    "y": -30,
+    "definition": "charge"
+  },
+  "atterrissage": {
+    "x": -120,
+    "y": -30,
+    "definition": "atterrissage"
+  },
+  "artificier": {
+    "x": -120,
+    "y": 30,
+    "definition": "artificier"
+  },
+  "parachute": {
+    "x": -180,
+    "y": 0,
+    "definition": "parachute"
+  },
+  "sardaukar": {
+    "x": 180,
+    "y": 0,
+    "definition": "sardaukar"
+  }
+}

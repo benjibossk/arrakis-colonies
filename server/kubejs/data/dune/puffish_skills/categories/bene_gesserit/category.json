@@ -1,0 +1,17 @@
+{
+  "title": {
+    "text": "Bene Gesserit"
+  },
+  "description": {
+    "text": "La Voie : maîtrise du corps, vitesse et récupération."
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "background": "textures/gui/advancements/backgrounds/end.png",
+  "unlocked_by_default": true,
+  "starting_points": 0
+}

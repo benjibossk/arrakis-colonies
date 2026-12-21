@@ -1,0 +1,58 @@
+{
+  "prana": {
+    "x": 0,
+    "y": 0,
+    "definition": "prana",
+    "root": true
+  },
+  "pas_furtif": {
+    "x": -60,
+    "y": -30,
+    "definition": "pas_furtif"
+  },
+  "reflexes": {
+    "x": 60,
+    "y": -30,
+    "definition": "reflexes"
+  },
+  "litanie": {
+    "x": -60,
+    "y": 30,
+    "definition": "litanie"
+  },
+  "voix": {
+    "x": 60,
+    "y": 30,
+    "definition": "voix"
+  },
+  "chute": {
+    "x": -120,
+    "y": -30,
+    "definition": "chute"
+  },
+  "danse": {
+    "x": 120,
+    "y": -30,
+    "definition": "danse"
+  },
+  "metabolisme": {
+    "x": -120,
+    "y": 30,
+    "definition": "metabolisme"
+  },
+  "bond": {
+    "x": -180,
+    "y": 0,
+    "definition": "bond"
+  },
+  "vitesse_rev": {
+    "x": 120,
+    "y": 30,
+    "definition": "vitesse_rev"
+  },
+  "kwisatz": {
+    "x": 180,
+    "y": 0,
+    "definition": "kwisatz"
+  }
+}

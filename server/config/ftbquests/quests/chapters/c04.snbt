@@ -1,0 +1,112 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "c04"
+	group: ""
+	icon: {
+		id: "dunemm:spice"
+	}
+	id: "675F3E24D587BD33"
+	images: [ ]
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["1C571F1A6C925D18"]
+			id: "4BA1C86E8D1278FA"
+			rewards: [{
+				id: "350EB142EEC4F293"
+				item: {
+					count: 1
+					id: "sandworm_mod:thumper"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "1D0108BD7B35FA25"
+				item: { count: 1, id: "sandworm_mod:thumper" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "794853A4E5854B35"
+			rewards: [{
+				count: 8
+				id: "06E7C1659BC687FB"
+				item: {
+					count: 1
+					id: "dunemm:spiced_ration"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "32F014170390A100"
+				item: { count: 1, id: "dunemm:spice" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["794853A4E5854B35"]
+			id: "602E083BF31E7A25"
+			rewards: [{
+				count: 4
+				id: "3B1AAAD869E70A4D"
+				item: {
+					count: 1
+					id: "dunemm:spice_lamp"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "557F919303B1C207"
+				item: { count: 1, id: "dunemm:spice_fuel" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["794853A4E5854B35"]
+			id: "783D684761EC5511"
+			rewards: [{
+				count: 2
+				id: "69C70FA42068BA9F"
+				item: {
+					count: 1
+					id: "dune:maker_hook"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "10373E9D1ABF866E"
+				item: { count: 1, id: "dunemm:wormteeth" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 1.0d
+		}
+		{
+			id: "7D1570970CDE3302"
+			rewards: [{
+				count: 4
+				id: "481EE9A4F8EC812A"
+				item: {
+					count: 1
+					id: "dunemm:spice_block"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "5854D73F52EF2A16"
+				item: { count: 1, id: "dune:maker_hook" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 1.0d
+		}
+	]
+}

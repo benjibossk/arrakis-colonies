@@ -1,0 +1,50 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "distille",
+        "prospection"
+      ],
+      [
+        "distille",
+        "marcheur"
+      ],
+      [
+        "distille",
+        "peau_tannee"
+      ],
+      [
+        "distille",
+        "epice"
+      ],
+      [
+        "prospection",
+        "efficacite"
+      ],
+      [
+        "marcheur",
+        "dunes"
+      ],
+      [
+        "peau_tannee",
+        "soleil"
+      ],
+      [
+        "epice",
+        "portee"
+      ],
+      [
+        "efficacite",
+        "extraction"
+      ],
+      [
+        "portee",
+        "kynes"
+      ],
+      [
+        "extraction",
+        "kynes"
+      ]
+    ]
+  }
+}

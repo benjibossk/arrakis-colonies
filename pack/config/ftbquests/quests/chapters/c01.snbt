@@ -1,0 +1,128 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "c01"
+	group: ""
+	icon: {
+		id: "dune:literjon"
+	}
+	id: "2E018DB27409472D"
+	images: [ ]
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			id: "700B4778008F7649"
+			rewards: [{
+				count: 4
+				id: "7EF95208E8422972"
+				item: {
+					count: 1
+					id: "minecraft:glass_bottle"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "3F19D22550D2A2D3"
+				item: { count: 1, id: "dune:literjon" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["700B4778008F7649"]
+			id: "124266623C1F95C4"
+			rewards: [{
+				id: "30604E6A312D0CC9"
+				item: {
+					count: 1
+					id: "minecraft:bucket"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "48E452842FB4E1FB"
+				item: { count: 1, id: "minecraft:cactus" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "46A2113649BA3F89"
+			rewards: [{
+				count: 4
+				id: "7E694A2FC938FC7A"
+				item: {
+					count: 1
+					id: "create:fluid_tank"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "7F9B794926E6C6B4"
+				item: { count: 1, id: "dune:windtrap" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["700B4778008F7649"]
+			id: "01B9F9FE7723AE67"
+			rewards: [{
+				count: 8
+				id: "131558E6C798DD78"
+				item: {
+					count: 1
+					id: "minecraft:glass_bottle"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "320E18BC36994A7A"
+				item: { count: 1, id: "minecraft:rotten_flesh" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			id: "4106348254AC6E83"
+			rewards: [{
+				count: 2
+				id: "7AEDE4F32B459DF6"
+				item: {
+					count: 1
+					id: "dune:literjon"
+				}
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "17BBEAF3ED0865DE"
+					item: { count: 1, id: "dunemm:stillsuit_helmet" }
+					type: "item"
+				}
+				{
+					id: "238FC9F9CC98FD69"
+					item: { count: 1, id: "dunemm:stillsuit_chestplate" }
+					type: "item"
+				}
+				{
+					id: "2C42178C12928275"
+					item: { count: 1, id: "dunemm:stillsuit_leggings" }
+					type: "item"
+				}
+				{
+					id: "64F01ED792AF1A3B"
+					item: { count: 1, id: "dunemm:stillsuit_boots" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 1.0d
+		}
+	]
+}

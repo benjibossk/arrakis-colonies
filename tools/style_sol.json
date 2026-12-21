@@ -1,0 +1,1374 @@
+{
+"mystic/enchanter2": [
+2,
+10
+],
+"mystic/netherworker1": [
+9,
+7
+],
+"mystic/enchanter1": [
+2,
+10
+],
+"mystic/graveyard2": [
+4,
+5
+],
+"mystic/mysticalsite5": [
+12,
+1
+],
+"mystic/graveyard4": [
+4,
+5
+],
+"mystic/netherworker4": [
+9,
+7
+],
+"mystic/netherworker2": [
+9,
+7
+],
+"mystic/graveyard3": [
+4,
+5
+],
+"mystic/mysticalsite2": [
+12,
+1
+],
+"mystic/netherworker3": [
+9,
+7
+],
+"mystic/mysticalsite4": [
+12,
+1
+],
+"mystic/enchanter5": [
+-1,
+10
+],
+"mystic/netherworker5": [
+9,
+7
+],
+"mystic/graveyard1": [
+4,
+5
+],
+"mystic/enchanter3": [
+2,
+10
+],
+"mystic/mysticalsite1": [
+12,
+1
+],
+"mystic/graveyard5": [
+4,
+5
+],
+"mystic/mysticalsite3": [
+12,
+1
+],
+"mystic/enchanter4": [
+2,
+10
+],
+"walls/wallstraighttower": [
+-1,
+0
+],
+"walls/walloutercornertower": [
+-1,
+0
+],
+"walls/wallgate": [
+1,
+0
+],
+"walls/wallinnercornertower": [
+0,
+0
+],
+"walls/wallstairs": [
+-1,
+0
+],
+"walls/wallstraightshort": [
+-1,
+0
+],
+"walls/wallstraightlong": [
+-1,
+0
+],
+"decorations/misc/lightglowstone": [
+0,
+0
+],
+"decorations/misc/lightwooden": [
+0,
+0
+],
+"decorations/misc/lightprismarine": [
+0,
+0
+],
+"decorations/supplies/ship": [
+-1,
+7
+],
+"decorations/supplies/supplyship": [
+-1,
+0
+],
+"decorations/supplies/camp": [
+0,
+3
+],
+"decorations/supplies/supplycamp": [
+0,
+0
+],
+"agriculture/horticulture/florist3": [
+1,
+3
+],
+"agriculture/horticulture/farmer1": [
+6,
+2
+],
+"agriculture/horticulture/plantation1": [
+6,
+1
+],
+"agriculture/horticulture/farmer5": [
+6,
+2
+],
+"agriculture/horticulture/plantation4": [
+6,
+1
+],
+"agriculture/horticulture/composter3": [
+10,
+11
+],
+"agriculture/horticulture/farmer4": [
+6,
+2
+],
+"agriculture/horticulture/plantation5": [
+6,
+1
+],
+"agriculture/horticulture/composter1": [
+10,
+11
+],
+"agriculture/horticulture/florist4": [
+1,
+3
+],
+"agriculture/horticulture/composter2": [
+10,
+11
+],
+"agriculture/horticulture/florist1": [
+1,
+3
+],
+"agriculture/horticulture/farmer2": [
+6,
+2
+],
+"agriculture/horticulture/farmer3": [
+6,
+2
+],
+"agriculture/horticulture/composter5": [
+10,
+11
+],
+"agriculture/horticulture/plantation3": [
+6,
+1
+],
+"agriculture/horticulture/florist5": [
+1,
+3
+],
+"agriculture/horticulture/composter4": [
+10,
+11
+],
+"agriculture/horticulture/florist2": [
+1,
+3
+],
+"agriculture/horticulture/plantation2": [
+6,
+1
+],
+"agriculture/husbandry/fisherman2": [
+-1,
+1
+],
+"agriculture/husbandry/shepherd1": [
+3,
+1
+],
+"agriculture/husbandry/shepherd4": [
+3,
+1
+],
+"agriculture/husbandry/chickenherder1": [
+4,
+1
+],
+"agriculture/husbandry/fisherman4": [
+-1,
+1
+],
+"agriculture/husbandry/chickenherder3": [
+4,
+1
+],
+"agriculture/husbandry/rabbithutch2": [
+7,
+1
+],
+"agriculture/husbandry/rabbithutch4": [
+7,
+1
+],
+"agriculture/husbandry/fisherman1": [
+-1,
+1
+],
+"agriculture/husbandry/swineherder5": [
+2,
+2
+],
+"agriculture/husbandry/shepherd5": [
+3,
+1
+],
+"agriculture/husbandry/swineherder1": [
+2,
+2
+],
+"agriculture/husbandry/rabbithutch5": [
+7,
+1
+],
+"agriculture/husbandry/shepherd3": [
+3,
+1
+],
+"agriculture/husbandry/beekeeper4": [
+0,
+2
+],
+"agriculture/husbandry/beekeeper2": [
+0,
+2
+],
+"agriculture/husbandry/beekeeper1": [
+0,
+2
+],
+"agriculture/husbandry/fisherman3": [
+-1,
+1
+],
+"agriculture/husbandry/cowboy2": [
+2,
+5
+],
+"agriculture/husbandry/cowboy5": [
+2,
+5
+],
+"agriculture/husbandry/cowboy3": [
+2,
+5
+],
+"agriculture/husbandry/swineherder3": [
+2,
+2
+],
+"agriculture/husbandry/shepherd2": [
+3,
+1
+],
+"agriculture/husbandry/chickenherder5": [
+4,
+1
+],
+"agriculture/husbandry/chickenherder4": [
+4,
+1
+],
+"agriculture/husbandry/fisherman5": [
+-1,
+1
+],
+"agriculture/husbandry/cowboy4": [
+2,
+5
+],
+"agriculture/husbandry/beekeeper5": [
+0,
+2
+],
+"agriculture/husbandry/rabbithutch1": [
+7,
+1
+],
+"agriculture/husbandry/cowboy1": [
+2,
+5
+],
+"agriculture/husbandry/beekeeper3": [
+0,
+2
+],
+"agriculture/husbandry/chickenherder2": [
+4,
+1
+],
+"agriculture/husbandry/rabbithutch3": [
+7,
+1
+],
+"agriculture/husbandry/swineherder4": [
+2,
+2
+],
+"agriculture/husbandry/swineherder2": [
+2,
+2
+],
+"agriculture/fields/nether_vinery_growth_facility": [
+0,
+2
+],
+"agriculture/fields/illumination_orb_fruit_cultivation_unit": [
+0,
+2
+],
+"agriculture/fields/imperial_aquatic_plant_cultivation_facility": [
+0,
+2
+],
+"agriculture/fields/vines": [
+-1,
+5
+],
+"agriculture/fields/bamboo": [
+-1,
+1
+],
+"agriculture/fields/sugarcane": [
+-1,
+5
+],
+"agriculture/fields/cactus": [
+-1,
+5
+],
+"agriculture/fields/warm_water_vegetation_cultivation_unit": [
+0,
+3
+],
+"agriculture/fields/cocoa": [
+-1,
+5
+],
+"agriculture/fields/nether_fungal_growth_facility": [
+0,
+2
+],
+"fundamentals/lumberjack2": [
+0,
+3
+],
+"fundamentals/lumberjack3": [
+0,
+3
+],
+"fundamentals/lumberjack1": [
+0,
+3
+],
+"fundamentals/lumberjack5": [
+0,
+3
+],
+"fundamentals/miner2": [
+9,
+6
+],
+"fundamentals/miner3": [
+9,
+6
+],
+"fundamentals/lumberjack4": [
+0,
+3
+],
+"fundamentals/miner5": [
+9,
+6
+],
+"fundamentals/miner1": [
+9,
+6
+],
+"fundamentals/miner4": [
+9,
+6
+],
+"infrastructure/rails/simple/simpleundergroundstraight": [
+4,
+0
+],
+"infrastructure/rails/simple/simpleundergroundramp": [
+5,
+0
+],
+"infrastructure/rails/simple/simpleundergroundentrance": [
+3,
+0
+],
+"infrastructure/rails/simple/simpleovergroundstraight": [
+0,
+0
+],
+"infrastructure/rails/simple/simpleovergroundtjumction": [
+0,
+0
+],
+"infrastructure/rails/simple/simpleovergroundcorner": [
+0,
+0
+],
+"infrastructure/rails/simple/simpleovergroundintersection": [
+0,
+0
+],
+"infrastructure/rails/simple/simpleundergroundtjumction": [
+3,
+0
+],
+"infrastructure/rails/simple/simpleundergroundintersection": [
+0,
+0
+],
+"infrastructure/rails/simple/simpleundergroundcorner": [
+4,
+0
+],
+"infrastructure/rails/premium/premiumundergroundentrance": [
+3,
+0
+],
+"infrastructure/rails/premium/premiumovergroundtjumction": [
+0,
+0
+],
+"infrastructure/rails/premium/premiumundergroundramp": [
+5,
+0
+],
+"infrastructure/rails/premium/premiumovergroundintersection": [
+0,
+0
+],
+"infrastructure/rails/premium/premiumundergroundintersection": [
+0,
+0
+],
+"infrastructure/rails/premium/premiumundergroundstraight": [
+4,
+0
+],
+"infrastructure/rails/premium/premiumundergroundtjumction": [
+3,
+0
+],
+"infrastructure/rails/premium/premiumovergroundstraight": [
+0,
+0
+],
+"infrastructure/rails/premium/premiumovergroundcorner": [
+0,
+0
+],
+"infrastructure/rails/premium/premiumundergroundcorner": [
+4,
+0
+],
+"infrastructure/rails/advanced/advancedovergroundcorner": [
+0,
+0
+],
+"infrastructure/rails/advanced/advancedovergroundintersection": [
+0,
+0
+],
+"infrastructure/rails/advanced/advancedundergroundstraight": [
+4,
+0
+],
+"infrastructure/rails/advanced/advancedundergroundtjumction": [
+3,
+0
+],
+"infrastructure/rails/advanced/advancedundergroundcorner": [
+4,
+0
+],
+"infrastructure/rails/advanced/advancedovergroundstraight": [
+0,
+0
+],
+"infrastructure/rails/advanced/advancedundergroundramp": [
+5,
+0
+],
+"infrastructure/rails/advanced/advancedundergroundentrance": [
+3,
+0
+],
+"infrastructure/rails/advanced/advancedovergroundtjumction": [
+0,
+0
+],
+"infrastructure/rails/advanced/advancedundergroundintersection": [
+0,
+0
+],
+"infrastructure/mineshafts/minermainshaft": [
+-1,
+0
+],
+"infrastructure/mineshafts/minerx2right": [
+4,
+0
+],
+"infrastructure/mineshafts/simplequarryshaft1": [
+31,
+31
+],
+"infrastructure/mineshafts/minerx4": [
+4,
+0
+],
+"infrastructure/mineshafts/minerx3leftright": [
+4,
+0
+],
+"infrastructure/mineshafts/minerx3topleft": [
+4,
+0
+],
+"infrastructure/mineshafts/minerx2left": [
+4,
+0
+],
+"infrastructure/mineshafts/mediumquarryshaft1": [
+63,
+63
+],
+"infrastructure/mineshafts/mediumquarry1": [
+-1,
+1
+],
+"infrastructure/mineshafts/simplequarry1": [
+-1,
+1
+],
+"infrastructure/mineshafts/minerx3topright": [
+4,
+0
+],
+"infrastructure/mineshafts/minerx2top": [
+4,
+0
+],
+"infrastructure/roads/woodenwalkstairs": [
+-1,
+0
+],
+"infrastructure/roads/sandstonewalkstairs": [
+-1,
+0
+],
+"infrastructure/roads/woodenwalkstraight": [
+-1,
+0
+],
+"infrastructure/roads/woodenwalkintersection": [
+-1,
+0
+],
+"infrastructure/roads/sandstonewalkstraight": [
+-1,
+0
+],
+"infrastructure/roads/sandstonewalkintersection": [
+-1,
+0
+],
+"infrastructure/fields/fieldunderground": [
+1,
+0
+],
+"infrastructure/fields/treefarm": [
+-1,
+0
+],
+"infrastructure/fields/fieldoutside": [
+0,
+0
+],
+"infrastructure/fields/treefarmraised": [
+-1,
+0
+],
+"infrastructure/fields/fieldgreenhouse": [
+-1,
+0
+],
+"craftsmanship/luxury/concretemixer2": [
+1,
+2
+],
+"craftsmanship/luxury/dyer3": [
+0,
+1
+],
+"craftsmanship/luxury/baker4": [
+0,
+1
+],
+"craftsmanship/luxury/cookery5": [
+0,
+2
+],
+"craftsmanship/luxury/alchemist4": [
+1,
+5
+],
+"craftsmanship/luxury/concretemixer1": [
+1,
+2
+],
+"craftsmanship/luxury/cookery1": [
+0,
+2
+],
+"craftsmanship/luxury/concretemixer5": [
+1,
+2
+],
+"craftsmanship/luxury/baker2": [
+0,
+1
+],
+"craftsmanship/luxury/glassblower2": [
+5,
+4
+],
+"craftsmanship/luxury/concretemixer3": [
+1,
+2
+],
+"craftsmanship/luxury/dyer2": [
+0,
+1
+],
+"craftsmanship/luxury/baker1": [
+0,
+1
+],
+"craftsmanship/luxury/dyer4": [
+0,
+1
+],
+"craftsmanship/luxury/baker5": [
+0,
+1
+],
+"craftsmanship/luxury/glassblower1": [
+5,
+4
+],
+"craftsmanship/luxury/dyer5": [
+0,
+1
+],
+"craftsmanship/luxury/dyer1": [
+0,
+1
+],
+"craftsmanship/luxury/alchemist1": [
+1,
+5
+],
+"craftsmanship/luxury/baker3": [
+0,
+1
+],
+"craftsmanship/luxury/cookery2": [
+0,
+2
+],
+"craftsmanship/luxury/alchemist2": [
+1,
+5
+],
+"craftsmanship/luxury/alchemist5": [
+1,
+5
+],
+"craftsmanship/luxury/concretemixer4": [
+1,
+2
+],
+"craftsmanship/luxury/glassblower3": [
+5,
+4
+],
+"craftsmanship/luxury/alchemist3": [
+1,
+5
+],
+"craftsmanship/luxury/cookery4": [
+0,
+2
+],
+"craftsmanship/luxury/glassblower5": [
+5,
+4
+],
+"craftsmanship/luxury/glassblower4": [
+5,
+4
+],
+"craftsmanship/luxury/cookery3": [
+0,
+2
+],
+"craftsmanship/carpentry/fletcher2": [
+0,
+1
+],
+"craftsmanship/carpentry/fletcher4": [
+0,
+1
+],
+"craftsmanship/carpentry/fletcher3": [
+0,
+1
+],
+"craftsmanship/carpentry/fletcher1": [
+0,
+1
+],
+"craftsmanship/carpentry/fletcher5": [
+0,
+1
+],
+"craftsmanship/storage/deliveryman1": [
+5,
+1
+],
+"craftsmanship/storage/warehouse1": [
+9,
+7
+],
+"craftsmanship/storage/warehouse2": [
+9,
+7
+],
+"craftsmanship/storage/deliveryman3": [
+5,
+1
+],
+"craftsmanship/storage/deliveryman4": [
+5,
+1
+],
+"craftsmanship/storage/warehouse4": [
+9,
+7
+],
+"craftsmanship/storage/deliveryman2": [
+5,
+1
+],
+"craftsmanship/storage/warehouse5": [
+9,
+7
+],
+"craftsmanship/storage/warehouse3": [
+9,
+7
+],
+"craftsmanship/storage/deliveryman5": [
+5,
+1
+],
+"craftsmanship/metallurgy/smeltery2": [
+6,
+3
+],
+"craftsmanship/metallurgy/mechanic5": [
+6,
+7
+],
+"craftsmanship/metallurgy/blacksmith2": [
+0,
+6
+],
+"craftsmanship/metallurgy/blacksmith3": [
+0,
+6
+],
+"craftsmanship/metallurgy/blacksmith5": [
+0,
+6
+],
+"craftsmanship/metallurgy/blacksmith4": [
+0,
+6
+],
+"craftsmanship/metallurgy/smeltery3": [
+6,
+3
+],
+"craftsmanship/metallurgy/smeltery4": [
+-1,
+3
+],
+"craftsmanship/metallurgy/smeltery1": [
+6,
+3
+],
+"craftsmanship/metallurgy/blacksmith1": [
+0,
+6
+],
+"craftsmanship/metallurgy/mechanic1": [
+6,
+7
+],
+"craftsmanship/metallurgy/mechanic4": [
+6,
+7
+],
+"craftsmanship/metallurgy/smeltery5": [
+-1,
+3
+],
+"craftsmanship/metallurgy/mechanic3": [
+6,
+7
+],
+"craftsmanship/metallurgy/mechanic2": [
+6,
+7
+],
+"craftsmanship/masonry/sifter4": [
+6,
+9
+],
+"craftsmanship/masonry/sifter2": [
+6,
+9
+],
+"craftsmanship/masonry/crusher1": [
+1,
+5
+],
+"craftsmanship/masonry/sifter5": [
+6,
+9
+],
+"craftsmanship/masonry/sifter3": [
+6,
+9
+],
+"craftsmanship/masonry/stonemason5": [
+-1,
+5
+],
+"craftsmanship/masonry/crusher5": [
+1,
+5
+],
+"craftsmanship/masonry/stonemason4": [
+-1,
+5
+],
+"craftsmanship/masonry/stonemason1": [
+-1,
+5
+],
+"craftsmanship/masonry/crusher3": [
+1,
+5
+],
+"craftsmanship/masonry/stonemason3": [
+-1,
+5
+],
+"craftsmanship/masonry/stonemason2": [
+-1,
+5
+],
+"craftsmanship/masonry/crusher4": [
+1,
+5
+],
+"craftsmanship/masonry/sifter1": [
+6,
+9
+],
+"craftsmanship/masonry/crusher2": [
+1,
+5
+],
+"military/stable1": [
+6,
+1
+],
+"military/gatehouse1": [
+3,
+4
+],
+"military/stable2": [
+6,
+1
+],
+"military/combatacademy4": [
+3,
+6
+],
+"military/barracks3": [
+5,
+6
+],
+"military/barracks2": [
+5,
+6
+],
+"military/stable4": [
+6,
+1
+],
+"military/archery2": [
+8,
+11
+],
+"military/guardtower4": [
+2,
+1
+],
+"military/stable3": [
+6,
+1
+],
+"military/barracks5": [
+5,
+6
+],
+"military/combatacademy2": [
+3,
+6
+],
+"military/barrackstower3": [
+-1,
+0
+],
+"military/barrackstower1": [
+-1,
+0
+],
+"military/guardtower1": [
+2,
+1
+],
+"military/combatacademy5": [
+3,
+6
+],
+"military/guardtower2": [
+2,
+1
+],
+"military/stable5": [
+5,
+1
+],
+"military/combatacademy1": [
+3,
+6
+],
+"military/barracks4": [
+5,
+6
+],
+"military/gatehouse2": [
+3,
+4
+],
+"military/barracks1": [
+5,
+6
+],
+"military/archery4": [
+8,
+11
+],
+"military/gatehouse3": [
+3,
+4
+],
+"military/guardtower5": [
+2,
+1
+],
+"military/barrackstower5": [
+-1,
+0
+],
+"military/guardtower3": [
+2,
+1
+],
+"military/archery1": [
+8,
+11
+],
+"military/barrackstower2": [
+-1,
+0
+],
+"military/archery3": [
+8,
+11
+],
+"military/barrackstower4": [
+-1,
+0
+],
+"military/archery5": [
+8,
+11
+],
+"military/combatacademy3": [
+3,
+6
+],
+"fundamentals/residence5": [
+0,
+1
+],
+"fundamentals/althospital4": [
+0,
+1
+],
+"fundamentals/townhall1": [
+0,
+1
+],
+"fundamentals/althospital3": [
+0,
+1
+],
+"fundamentals/residence4": [
+0,
+1
+],
+"fundamentals/builder4": [
+0,
+1
+],
+"fundamentals/tavern2": [
+0,
+11
+],
+"fundamentals/hospital3": [
+1,
+2
+],
+"fundamentals/townhall3": [
+0,
+1
+],
+"fundamentals/althospital1": [
+0,
+1
+],
+"fundamentals/cook5": [
+0,
+2
+],
+"fundamentals/residence2": [
+0,
+1
+],
+"fundamentals/townhall5": [
+0,
+1
+],
+"fundamentals/builder3": [
+0,
+1
+],
+"fundamentals/townhall2": [
+0,
+1
+],
+"fundamentals/hospital1": [
+1,
+2
+],
+"fundamentals/hospital2": [
+1,
+2
+],
+"fundamentals/cook3": [
+0,
+2
+],
+"fundamentals/hospital4": [
+1,
+2
+],
+"fundamentals/altresidence4": [
+0,
+1
+],
+"fundamentals/althospital5": [
+0,
+1
+],
+"fundamentals/altresidence1": [
+0,
+1
+],
+"fundamentals/altresidence3": [
+0,
+1
+],
+"fundamentals/hospital5": [
+1,
+2
+],
+"fundamentals/residence1": [
+0,
+1
+],
+"fundamentals/builder1": [
+0,
+1
+],
+"fundamentals/althospital2": [
+0,
+1
+],
+"fundamentals/cook2": [
+0,
+2
+],
+"fundamentals/builder2": [
+0,
+1
+],
+"fundamentals/cook1": [
+0,
+2
+],
+"fundamentals/altresidence5": [
+0,
+1
+],
+"fundamentals/builder5": [
+0,
+1
+],
+"fundamentals/tavern3": [
+0,
+11
+],
+"fundamentals/residence3": [
+0,
+1
+],
+"fundamentals/townhall4": [
+0,
+1
+],
+"fundamentals/tavern1": [
+10,
+11
+],
+"fundamentals/cook4": [
+0,
+2
+],
+"fundamentals/altresidence2": [
+0,
+1
+],
+"craftsmanship/carpentry/sawmill1": [
+0,
+1
+],
+"craftsmanship/carpentry/sawmill3": [
+0,
+1
+],
+"craftsmanship/carpentry/sawmill2": [
+0,
+1
+],
+"craftsmanship/carpentry/sawmill4": [
+0,
+1
+],
+"craftsmanship/carpentry/sawmill5": [
+0,
+1
+],
+"craftsmanship/masonry/stonesmeltery5": [
+0,
+1
+],
+"craftsmanship/masonry/stonesmeltery3": [
+0,
+1
+],
+"craftsmanship/masonry/stonesmeltery1": [
+0,
+1
+],
+"craftsmanship/masonry/stonesmeltery2": [
+0,
+1
+],
+"craftsmanship/masonry/stonesmeltery4": [
+0,
+1
+],
+"education/altuniversity5": [
+10,
+11
+],
+"education/university4": [
+5,
+6
+],
+"education/university1": [
+4,
+6
+],
+"education/altuniversity3": [
+0,
+11
+],
+"education/libraryalt1": [
+0,
+1
+],
+"education/altuniversity4": [
+10,
+11
+],
+"education/school3": [
+0,
+1
+],
+"education/library1": [
+0,
+1
+],
+"education/library5": [
+0,
+1
+],
+"education/libraryalt3": [
+0,
+1
+],
+"education/university2": [
+5,
+6
+],
+"education/library4": [
+0,
+1
+],
+"education/university3": [
+5,
+6
+],
+"education/library3": [
+0,
+1
+],
+"education/library2": [
+0,
+1
+],
+"education/libraryalt2": [
+0,
+1
+],
+"education/school5": [
+0,
+1
+],
+"education/school2": [
+0,
+1
+],
+"education/school4": [
+0,
+1
+],
+"education/university5": [
+5,
+6
+],
+"education/altuniversity2": [
+0,
+11
+],
+"education/altuniversity1": [
+9,
+11
+],
+"education/school1": [
+0,
+1
+],
+"education/libraryalt5": [
+0,
+1
+],
+"education/libraryalt4": [
+0,
+1
+]
+}

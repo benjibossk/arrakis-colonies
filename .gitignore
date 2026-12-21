@@ -1,0 +1,80 @@
+# À renommer en .gitignore à la racine du dépôt.
+# Un .gitignore ne protège pas un fichier déjà ajouté : lire "git status" avant chaque commit.
+
+# Secrets et configuration locale
+server/server.properties
+server/config/resourceful-config-web.json
+.env
+*.env
+.mcp.json
+.claude/
+start-claude-3d.cmd
+
+# Données de joueurs
+**/ops.json
+**/whitelist.json
+**/banned-*.json
+**/usercache.json
+**/usernamecache.json
+**/playerdata/
+
+# Jeu, chargeur, mods tiers : jamais redistribués
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+server/libraries/
+server/versions/
+server/mods/
+server/run.*
+server/user_jvm_args.txt
+
+# Mondes et données d'exécution
+# (copier d'abord server/world/datapacks/arrakis hors du monde)
+server/world*/
+.sable/
+server/journeymap/
+server/local/
+server/logs/
+server/crash-reports/
+hs_err_*.log
+*.log
+
+# Images de référence dont nous n'avons pas les droits
+refs/
+lore/refs/
+lore/planches/
+shots/
+research/userimg_*
+
+# Textures dérivées, exclues tant qu'il n'y a ni accord ni refonte
+**/assets/minecolonies/textures/entity/raiders/
+**/assets/minecraft/textures/entity/illager/
+
+# Plans dérivés de MineColonies, exclus jusqu'à confirmation de la licence
+server/blueprints/
+
+# Notes internes avec chemins ou données personnelles
+PASSATION.md
+lore/_outils/
+
+# Audio de test et modèles vocaux d'origine non vérifiée
+mods-src/dune-voix/src/test/resources/
+**/vosk-model*/
+
+# Compilation et temporaires
+build/
+.gradle/
+__pycache__/
+*.pyc
+*.bak
+tmp/
+.idea/
+.vscode/
+
+# Ajouts (nettoyage) : textures derivees de MineColonies / Minecraft / mod tiers (licences non verifiees)
+**/assets/minecolonies/textures/
+**/assets/minecraft/textures/entity/
+**/assets/sandworm_mod/
+**/assets/dune_pillards/textures/entity/citizen/
+server/config/dune_voix/model/
+server/config/resourceful-config-web.json
+.env

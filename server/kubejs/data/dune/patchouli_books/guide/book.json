@@ -1,0 +1,8 @@
+{
+ "name": "Guide d'Arrakis",
+ "landing_text": "Celui qui contrôle l'épice contrôle l'univers.$(br2)Ce guide explique comment survivre sur Arrakis. Il remplace toutes les commandes.",
+ "use_resource_pack": true,
+ "model": "patchouli:book_brown",
+ "show_progress": false,
+ "creative_tab": "minecraft:tools_and_utilities"
+}

@@ -1,0 +1,9 @@
+{
+  "dimension": "dune:giedi_prime",
+  "gravity": 11.5,
+  "oxygen": true,
+  "solar_power": 6,
+  "solar_system": "ad_astra:solar_system",
+  "temperature": 30,
+  "tier": 3
+}

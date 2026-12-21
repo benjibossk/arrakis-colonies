@@ -1,0 +1,17 @@
+{
+  "title": {
+    "text": "Maître d'armes Ginaz"
+  },
+  "description": {
+    "text": "L'école des maîtres d'armes : lame et endurance."
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:netherite_sword"
+    }
+  },
+  "background": "textures/gui/advancements/backgrounds/nether.png",
+  "unlocked_by_default": true,
+  "starting_points": 0
+}

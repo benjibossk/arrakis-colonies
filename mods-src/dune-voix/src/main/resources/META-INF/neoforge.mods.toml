@@ -1,0 +1,25 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All rights reserved"
+
+[[mods]]
+modId = "dune_voix"
+version = "1.0.0"
+displayName = "Dune - La Voix (vocal)"
+description = "Addon serveur Simple Voice Chat : reconnaissance vocale Vosk (fr) des ordres de la Voix."
+# Mod serveur uniquement : les clients sans le mod peuvent se connecter.
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.dune_voix]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "SERVER"
+
+[[dependencies.dune_voix]]
+modId = "voicechat"
+type = "required"
+versionRange = "[2.5,)"
+ordering = "NONE"
+side = "SERVER"

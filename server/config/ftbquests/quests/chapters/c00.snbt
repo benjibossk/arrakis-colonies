@@ -1,0 +1,107 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "c00"
+	group: ""
+	icon: {
+		id: "dunemm:arrakis_sandstone"
+	}
+	id: "3B5DD82A1C756A44"
+	images: [ ]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "4BBDF8B95D80CDBA"
+			rewards: [{
+				count: 8
+				id: "7FF9274F096363D3"
+				item: {
+					count: 1
+					id: "minecraft:bread"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "76C4DEF561427BCE"
+				item: { count: 1, id: "minecraft:sand" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4BBDF8B95D80CDBA"]
+			id: "2E0EE629F934FF61"
+			rewards: [{
+				id: "384B29F4D671972D"
+				item: {
+					count: 1
+					id: "dune:literjon"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "1798772A36147B2C"
+				item: { count: 1, id: "dunemm:arrakis_sandstone" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4BBDF8B95D80CDBA"]
+			id: "6FD050087327BEE9"
+			rewards: [{
+				count: 16
+				id: "14AB9D727A152F8C"
+				item: {
+					count: 1
+					id: "minecraft:torch"
+				}
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "6C5FDFD5D11EFC8C"
+					item: { count: 1, id: "dunemm:sandstone_pickaxe" }
+					type: "item"
+				}
+				{
+					id: "18FF87ED0F68F749"
+					item: { count: 1, id: "dunemm:sandstone_sword" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6FD050087327BEE9"]
+			id: "6BA6F925F3DA7668"
+			rewards: [{
+				count: 16
+				id: "722047B05241B817"
+				item: {
+					count: 1
+					id: "minecraft:bone_meal"
+				}
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "29FCD995DCE7AE3B"
+					item: { count: 1, id: "dunemm:mesquite_log" }
+					type: "item"
+				}
+				{
+					id: "1986A4316F0ACDD1"
+					item: { count: 1, id: "dunemm:mesquite_sapling" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+	]
+}

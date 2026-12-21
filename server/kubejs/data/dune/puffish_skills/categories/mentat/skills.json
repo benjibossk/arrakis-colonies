@@ -1,0 +1,53 @@
+{
+  "sapho": {
+    "x": 0,
+    "y": 0,
+    "definition": "sapho",
+    "root": true
+  },
+  "calcul": {
+    "x": 60,
+    "y": -30,
+    "definition": "calcul"
+  },
+  "observation": {
+    "x": -60,
+    "y": -30,
+    "definition": "observation"
+  },
+  "poison": {
+    "x": 60,
+    "y": 30,
+    "definition": "poison"
+  },
+  "projection": {
+    "x": 120,
+    "y": -30,
+    "definition": "projection"
+  },
+  "prescience": {
+    "x": -120,
+    "y": -30,
+    "definition": "prescience"
+  },
+  "chaumurky": {
+    "x": 120,
+    "y": 30,
+    "definition": "chaumurky"
+  },
+  "antidote": {
+    "x": -60,
+    "y": 30,
+    "definition": "antidote"
+  },
+  "analyse": {
+    "x": 180,
+    "y": 0,
+    "definition": "analyse"
+  },
+  "maitre_assassin": {
+    "x": 180,
+    "y": 60,
+    "definition": "maitre_assassin"
+  }
+}

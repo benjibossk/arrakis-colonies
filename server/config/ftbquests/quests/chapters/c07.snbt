@@ -1,0 +1,162 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "c07"
+	group: ""
+	icon: {
+		id: "cataclysm:necklace_of_the_desert"
+	}
+	id: "1C5BAD3F170DD163"
+	images: [ ]
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0B5E556A5D121624"]
+			id: "6968BE64830C5B6D"
+			rewards: [
+				{
+					count: 2
+					id: "140283FC663C65F2"
+					item: {
+						count: 1
+						id: "dune:literjon"
+					}
+					type: "item"
+				}
+				{
+					count: 32
+					id: "522CF16BFD59CD2D"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "084028A60D3EFDA4"
+				item: { count: 1, id: "cataclysm:desert_eye" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "6CDE29D3B9723201"
+			rewards: [{
+				count: 8
+				id: "42228B22823BBB62"
+				item: {
+					count: 1
+					id: "dunemm:spiced_ration"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "3DDD8A8ADCE33E3B"
+				item: { count: 1, id: "minecraft:brush" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6CDE29D3B9723201"]
+			id: "744BD355C84F3DB2"
+			rewards: [{
+				id: "31940025CBC27F36"
+				item: {
+					count: 1
+					id: "dune:holtzman_shield"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "6A2D7D103BBE4B19"
+				item: { count: 1, id: "cataclysm:necklace_of_the_desert" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "31D8F4ED2DC1FAFE"
+			rewards: [
+				{
+					count: 16
+					id: "0FCB32F44D553C91"
+					item: {
+						count: 1
+						id: "dunemm:spice_block"
+					}
+					type: "item"
+				}
+				{
+					count: 64
+					id: "64A04EECA7644E80"
+					item: {
+						count: 1
+						id: "dune:solari"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "06A8B7A21C093A66"
+					item: {
+						count: 1
+						id: "cataclysm:ancient_metal_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				entity: "cataclysm:ancient_remnant"
+				id: "0C2ADD5244B59B26"
+				type: "kill"
+				value: 1L
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["31D8F4ED2DC1FAFE"]
+			id: "7F8E70B9B8C389CE"
+			rewards: [
+				{
+					count: 64
+					id: "405136268939E4FE"
+					item: {
+						count: 1
+						id: "dunemm:spice"
+					}
+					type: "item"
+				}
+				{
+					count: 32
+					id: "30BB390307ECDECE"
+					item: {
+						count: 1
+						id: "dune:solari"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "58280964BB8876CB"
+					item: { count: 1, id: "cataclysm:sandstorm_in_a_bottle" }
+					type: "item"
+				}
+				{
+					id: "6FFBFFDD40257E8B"
+					item: { count: 1, id: "cataclysm:remnant_skull" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+	]
+}

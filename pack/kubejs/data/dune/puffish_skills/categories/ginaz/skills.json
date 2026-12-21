@@ -1,0 +1,53 @@
+{
+  "serment": {
+    "x": 0,
+    "y": 0,
+    "definition": "serment",
+    "root": true
+  },
+  "lame_lente": {
+    "x": 60,
+    "y": -30,
+    "definition": "lame_lente"
+  },
+  "garde": {
+    "x": -60,
+    "y": -30,
+    "definition": "garde"
+  },
+  "endurance": {
+    "x": -60,
+    "y": 30,
+    "definition": "endurance"
+  },
+  "allonge": {
+    "x": 60,
+    "y": 30,
+    "definition": "allonge"
+  },
+  "frappe_lourde": {
+    "x": 120,
+    "y": -30,
+    "definition": "frappe_lourde"
+  },
+  "cuirasse": {
+    "x": -120,
+    "y": -30,
+    "definition": "cuirasse"
+  },
+  "ancrage": {
+    "x": -120,
+    "y": 30,
+    "definition": "ancrage"
+  },
+  "roc": {
+    "x": -180,
+    "y": 0,
+    "definition": "roc"
+  },
+  "idaho": {
+    "x": 180,
+    "y": 0,
+    "definition": "idaho"
+  }
+}

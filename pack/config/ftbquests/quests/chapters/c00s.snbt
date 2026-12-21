@@ -1,0 +1,102 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "c00s"
+	group: ""
+	icon: {
+		id: "dunemm:crysknife"
+	}
+	id: "354724E76B83927B"
+	images: [ ]
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			id: "52EC49A887FDB1B3"
+			tasks: [{
+				id: "3EE5CCA5BB4E0E74"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "26F659912D7A1040"
+			rewards: [
+				{
+					command: "/dune_serment {p} fremen"
+					id: "7A09675FEBD7F25B"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "031BB572BC8961FE"
+					item: {
+						count: 1
+						id: "dune:literjon"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "2A970FE2FAAFC0BC"
+				type: "checkmark"
+			}]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			id: "35335908BEAF13D9"
+			rewards: [
+				{
+					command: "/dune_serment {p} atreides"
+					id: "6E1A168A61C2FED4"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "75B40DD4052880AB"
+					item: {
+						count: 1
+						id: "dunemm:plasteel_sword"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7045C28A35D8E81B"
+				type: "checkmark"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "63857FF6B1E52720"
+			rewards: [
+				{
+					command: "/dune_serment {p} harkonnen"
+					id: "201A8C69B03818EA"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "47C60D8D80DB3352"
+					item: {
+						count: 1
+						id: "dunemm:maula_pistol"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "39BF5B9B1A3A78EA"
+				type: "checkmark"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+	]
+}

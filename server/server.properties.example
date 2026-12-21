@@ -1,0 +1,10 @@
+# Exemple : copier en server.properties. Ne jamais committer le vrai fichier.
+online-mode=true
+white-list=true
+enforce-whitelist=true
+enable-rcon=false
+# Pour activer RCON : enable-rcon=true, choisir un mot de passe fort ici,
+# et exporter le MEME mot de passe dans DUNE_RCON_PASSWORD pour les scripts tools/*.py
+rcon.password=
+rcon.port=25575
+server-port=25565

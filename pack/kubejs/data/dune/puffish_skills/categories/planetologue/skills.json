@@ -1,0 +1,58 @@
+{
+  "distille": {
+    "x": 0,
+    "y": 0,
+    "definition": "distille",
+    "root": true
+  },
+  "prospection": {
+    "x": 60,
+    "y": -30,
+    "definition": "prospection"
+  },
+  "marcheur": {
+    "x": -60,
+    "y": -30,
+    "definition": "marcheur"
+  },
+  "peau_tannee": {
+    "x": -60,
+    "y": 30,
+    "definition": "peau_tannee"
+  },
+  "epice": {
+    "x": 60,
+    "y": 30,
+    "definition": "epice"
+  },
+  "efficacite": {
+    "x": 120,
+    "y": -30,
+    "definition": "efficacite"
+  },
+  "dunes": {
+    "x": -120,
+    "y": -30,
+    "definition": "dunes"
+  },
+  "soleil": {
+    "x": -120,
+    "y": 30,
+    "definition": "soleil"
+  },
+  "portee": {
+    "x": 120,
+    "y": 30,
+    "definition": "portee"
+  },
+  "extraction": {
+    "x": 180,
+    "y": -30,
+    "definition": "extraction"
+  },
+  "kynes": {
+    "x": 180,
+    "y": 30,
+    "definition": "kynes"
+  }
+}

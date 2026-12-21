@@ -1,0 +1,142 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "c045"
+	group: ""
+	icon: {
+		id: "dunemm:emperor_assignment"
+	}
+	id: "1E9502C8EB7297D7"
+	images: [ ]
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			can_repeat: true
+			id: "4BEA34C5B4157D43"
+			rewards: [
+				{
+					id: "61ADF91BB386B745"
+					item: {
+						count: 1
+						id: "dunemm:emperor_assignment"
+					}
+					type: "item"
+				}
+				{
+					command: "/scoreboard players set @a dune_tax 0"
+					id: "4668767D9979EB71"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "51663835F13AC7ED"
+				item: { count: 1, id: "dunemm:spice" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			id: "5221E0609FC927F2"
+			rewards: [{
+				id: "03AB66712F205CB6"
+				item: {
+					count: 1
+					id: "dune:schematic_ornithopter"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "73C27AA8AF5850EB"
+				item: { count: 1, id: "dunemm:spice" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -1.0d
+		}
+		{
+			can_repeat: true
+			id: "6B54F8183AA8A2CA"
+			rewards: [{
+				id: "6A4A41158AD2382E"
+				item: {
+					count: 1
+					id: "dune:schematic_harvester"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "58E699753A644E95"
+				item: { count: 1, id: "dunemm:spice" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			can_repeat: true
+			id: "7EEEF101901E719A"
+			rewards: [{
+				id: "7A6AA88659C7FE75"
+				item: {
+					count: 1
+					id: "dune:schematic_carryall"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "5479D6798BA23F7F"
+				item: { count: 1, id: "dunemm:spice_block" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["7EEEF101901E719A"]
+			id: "3F7644FB24B56E86"
+			rewards: [
+				{
+					count: 16
+					id: "18965574F3D49AEC"
+					item: {
+						count: 1
+						id: "dunemm:plasteel_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "17228B2CD1939151"
+					item: {
+						count: 1
+						id: "dune:holtzman_shield"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4C0D1531066105CC"
+					item: { count: 1, id: "dune:schematic_ornithopter" }
+					type: "item"
+				}
+				{
+					id: "5376E0F134584267"
+					item: { count: 1, id: "dune:schematic_harvester" }
+					type: "item"
+				}
+				{
+					id: "76ACB8034115E301"
+					item: { count: 1, id: "dune:schematic_carryall" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+}

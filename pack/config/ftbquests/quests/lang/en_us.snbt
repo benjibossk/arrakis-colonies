@@ -1,0 +1,420 @@
+{
+	chapter.01B94C5E4622A332.title: "L'eau, c'est la vie"
+	chapter.051AD8450DF572F9.title: "L'eau, c'est la vie"
+	chapter.10A889870D00E141.title: "Fremen : la voie du désert"
+	chapter.1B01B436390A5502.title: "L'eau, c'est la vie"
+	chapter.1B1EB14CED6A49FD.title: "Le tribut de l'Empereur"
+	chapter.1C5BAD3F170DD163.title: "Désert profond"
+	chapter.1E9502C8EB7297D7.title: "Le tribut de l'Empereur"
+	chapter.204E286BFC3B345F.title: "Le tribut de l'Empereur"
+	chapter.20AB460CED9DB537.title: "Le crash"
+	chapter.2AAA17A5D31BAF5E.title: "Fremen : la voie du désert"
+	chapter.2E018DB27409472D.title: "L'eau, c'est la vie"
+	chapter.2E923317E523E552.title: "L'épice"
+	chapter.354724E76B83927B.title: "Le serment"
+	chapter.35A21CE2C4C4D7BB.title: "Le crash"
+	chapter.3738E7F53B8E90B3.title: "L'épice"
+	chapter.3A3528943AC46423.title: "Le serment"
+	chapter.3B5DD82A1C756A44.title: "Le crash"
+	chapter.3F9A20B121795F53.title: "Le tribut de l'Empereur"
+	chapter.4310E3E7A5890265.title: "Au-delà d'Arrakis"
+	chapter.4426B4B1FF3CAE1C.title: "L'épice"
+	chapter.4528A19D6D858B0C.title: "L'eau, c'est la vie"
+	chapter.46DEB0C5635F0C93.title: "L'eau, c'est la vie"
+	chapter.46F6F26E123EF21C.title: "L'eau, c'est la vie"
+	chapter.49E8F76092D28E8E.title: "Les machines de Dune"
+	chapter.4D05C899B66659FF.title: "Le crash"
+	chapter.50834B0D822A5620.title: "Le crash"
+	chapter.54B83B9C9F510958.title: "L'eau, c'est la vie"
+	chapter.5707320771DBEEA6.title: "Le tribut de l'Empereur"
+	chapter.5A68E85943B8DCCD.title: "L'épice"
+	chapter.60727AB373237DBF.title: "Le crash"
+	chapter.674E4FBBC1839779.title: "Harkonnen : le poing du baron"
+	chapter.675F3E24D587BD33.title: "L'épice"
+	chapter.6A3C2D121E98BBAF.title: "L'épice"
+	chapter.6AAE5B44BB1947E2.title: "Acier et plastacier"
+	chapter.6ADD8CC0DB0289A8.title: "Atréides : le fief empoisonné"
+	chapter.6C269960FBEDCCB0.title: "L'épice"
+	chapter.71EB59B71CDF5D30.title: "Le tribut de l'Empereur"
+	chapter.768EE282C00DBEA9.title: "L'épice"
+	chapter.7B47D871FB396045.title: "Le crash"
+	chapter.7C3A64AA5EAD2C7B.title: "Le tribut de l'Empereur"
+	chapter.7FCCDA9D9F185AD3.title: "Le crash"
+	chapter.7FFDF3A2223D8096.title: "Le premier camp"
+	quest.005C56A9D796FE35.quest_desc: ["Pas d'eau libre sur Arrakis : il faut la récolter. Cultivez de quoi vous hydrater."]
+	quest.005C56A9D796FE35.title: "Rosée et cactus"
+	quest.00FBE79AA2B45007.quest_desc: ["Le baron Vladimir Harkonnen a repris Arrakis. Fondez Carthag : du fer, du fer, encore du fer."]
+	quest.00FBE79AA2B45007.title: "Carthag"
+	quest.01B9F9FE7723AE67.quest_desc: ["Les Fremen rendent l'eau des morts à la tribu. Récupérez celle des créatures du désert."]
+	quest.01B9F9FE7723AE67.title: "Distille de la mort"
+	quest.024532E9FDC2ABBD.quest_desc: ["Le docteur Yueh a désactivé les boucliers de la maison. Les Harkonnen et les Sardaukar déguisés attaquent Arrakeen. Tenez."]
+	quest.024532E9FDC2ABBD.title: "La trahison de Yueh"
+	quest.0269CC1CF0934562.quest_desc: ["Le soleil tue. Taillez la pierre et bâtissez un abri dans la roche : le sable appartient au ver."]
+	quest.0269CC1CF0934562.title: "À l'abri du soleil"
+	quest.02DBCB2D0ECDD331.quest_desc: ["« Je ne connaîtrai pas la peur, car la peur tue l'esprit. » Dame Jessica, Bene Gesserit, l'enseigne à son fils."]
+	quest.02DBCB2D0ECDD331.title: "La Litanie contre la peur"
+	quest.0331FC71CE9973A2.quest_desc: ["Les premières machines du camp. Répartissez-vous : un mineur, un bâtisseur."]
+	quest.0331FC71CE9973A2.title: "Alliage d'andésite"
+	quest.03BBD9D5BDAB3D96.quest_desc: ["Le sable fertile permet de cultiver hors des oasis."]
+	quest.03BBD9D5BDAB3D96.title: "Ferme de sable"
+	quest.03F61E70C8B26653.quest_desc: ["Pas d'eau libre sur Arrakis : il faut la récolter. Cultivez de quoi vous hydrater."]
+	quest.03F61E70C8B26653.title: "Rosée et cactus"
+	quest.04031629292ED53D.quest_desc: ["Les premières machines du camp. Répartissez-vous : un mineur, un bâtisseur."]
+	quest.04031629292ED53D.title: "Alliage d'andésite"
+	quest.04F5C5CAE47AF635.quest_desc: ["Le docteur Yueh a désactivé les boucliers de la maison. Les Harkonnen et les Sardaukar déguisés attaquent Arrakeen. Tenez."]
+	quest.04F5C5CAE47AF635.title: "La trahison de Yueh"
+	quest.059B736CCBBD4012.quest_desc: ["Débloque la roue de coupe et le roulement de forage (déployeur sur foreuse ou roulement mécanique)."]
+	quest.059B736CCBBD4012.title: "Schéma : moissonneuse"
+	quest.066F8D07641D1A12.quest_desc: ["Rejoignez les autres mondes de l'Imperium."]
+	quest.066F8D07641D1A12.title: "Le long-courrier"
+	quest.07EAAC4B0EAA17CD.quest_desc: ["Le sable fertile permet de cultiver hors des oasis."]
+	quest.07EAAC4B0EAA17CD.title: "Ferme de sable"
+	quest.08CCA9D396E67FE5.quest_desc: ["Le maître-assassin de la maison flaire les espions Harkonnen partout. Éliminez-les."]
+	quest.08CCA9D396E67FE5.title: "Thufir Hawat, mentat"
+	quest.0AF985884E4AA6E3.quest_desc: ["Comme Paul et Jessica, fuyez en ornithoptère vers le désert profond et rejoignez les Fremen."]
+	quest.0AF985884E4AA6E3.title: "Fuir dans le désert"
+	quest.0B05D1923D417993.quest_desc: ["Débloque la roue de coupe et le roulement de forage (déployeur sur foreuse ou roulement mécanique)."]
+	quest.0B05D1923D417993.title: "Schéma : moissonneuse"
+	quest.0B5E556A5D121624.quest_desc: ["Pour le combattant de l'équipe."]
+	quest.0B5E556A5D121624.title: "Armure de plastacier"
+	quest.0BF3EC14B0EEDE35.quest_desc: ["Construisez ensemble un piège à vent : il condense l'humidité de l'air. C'est le cœur du camp de l'équipe."]
+	quest.0BF3EC14B0EEDE35.title: "Le piège à vent"
+	quest.0CA5B6925F85172B.quest_desc: ["L'épreuve ultime des Fremen : monter le ver."]
+	quest.0CA5B6925F85172B.title: "Les crochets du faiseur"
+	quest.0D52162F3E74981E.quest_desc: ["Le ver suit les vibrations. Un marteleur l'attire loin de vous."]
+	quest.0D52162F3E74981E.title: "Le marteleur"
+	quest.0D6B95299309870D.quest_desc: ["Débloque l'automatisation avancée."]
+	quest.0D6B95299309870D.title: "Laiton"
+	quest.0E50CC8CEA9BF570.quest_desc: ["Les Fremen rendent l'eau des morts à la tribu. Récupérez celle des créatures du désert."]
+	quest.0E50CC8CEA9BF570.title: "Distille de la mort"
+	quest.0FDDA57E7C2A2CF6.quest_desc: ["Un quota digne d'une Grande Maison : il faudra la moissonneuse et toute l'équipe."]
+	quest.0FDDA57E7C2A2CF6.title: "Le grand convoi"
+	quest.0FDF8251DA4A7674.quest_desc: ["Le soleil tue. Taillez la pierre et bâtissez un abri dans la roche : le sable appartient au ver."]
+	quest.0FDF8251DA4A7674.title: "À l'abri du soleil"
+	quest.101F4B64E727276A.quest_desc: ["Le rendement avant tout : la moissonneuse ne s'arrête jamais, même quand le ver arrive."]
+	quest.101F4B64E727276A.title: "Les moissonneuses du baron"
+	quest.1231C0C63144D523.quest_desc: ["Faites circuler l'eau du piège à vent jusqu'aux cultures."]
+	quest.1231C0C63144D523.title: "Pompe et réservoir"
+	quest.124266623C1F95C4.quest_desc: ["Pas d'eau libre sur Arrakis : il faut la récolter. Cultivez de quoi vous hydrater."]
+	quest.124266623C1F95C4.title: "Rosée et cactus"
+	quest.1246EF336B0CDF9B.quest_desc: ["Le sable fertile permet de cultiver hors des oasis."]
+	quest.1246EF336B0CDF9B.title: "Ferme de sable"
+	quest.12BB06B69539E688.quest_desc: ["L'Eau de Vie, le poison de l'épice changé par une Révérende Mère, ouvre la prescience. La tribu vous donne son nom secret."]
+	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
+	quest.13579F9DBF06F920.quest_desc: ["Construisez ensemble un piège à vent : il condense l'humidité de l'air. C'est le cœur du camp de l'équipe."]
+	quest.13579F9DBF06F920.title: "Le piège à vent"
+	quest.14C41FC4FA127105.quest_desc: ["Construisez ensemble un piège à vent : il condense l'humidité de l'air. C'est le cœur du camp de l'équipe."]
+	quest.14C41FC4FA127105.title: "Le piège à vent"
+	quest.15391D8DA154835A.quest_desc: ["La Guilde ouvre ses routes : l'export intergalactique est débloqué. Le schéma permet de fabriquer le moteur de fusée (déployeur sur un cadre de moteur)."]
+	quest.15391D8DA154835A.title: "Schéma : licence de la Guilde"
+	quest.15A832870CFAB734.quest_desc: ["L'épreuve ultime des Fremen : monter le ver."]
+	quest.15A832870CFAB734.title: "Les crochets du faiseur"
+	quest.1677F71D5E17D6C1.quest_desc: ["La Guilde ouvre ses routes : l'export intergalactique est débloqué. Le schéma permet de fabriquer le moteur de fusée (déployeur sur un cadre de moteur)."]
+	quest.1677F71D5E17D6C1.title: "Schéma : licence de la Guilde"
+	quest.18DE78698B7ED017.quest_desc: ["Le ver suit les vibrations. Un marteleur l'attire loin de vous."]
+	quest.18DE78698B7ED017.title: "Le marteleur"
+	quest.18FA83493558510D.quest_desc: ["Construisez ensemble un piège à vent : il condense l'humidité de l'air. C'est le cœur du camp de l'équipe."]
+	quest.18FA83493558510D.title: "Le piège à vent"
+	quest.19D98EF1F85DFACE.quest_desc: ["Débloque les hélices intelligentes et l'assembleur physique. Appliquez le schéma avec un déployeur Create sur une hélice ou un mécanisme de précision : le schéma n'est pas consommé."]
+	quest.19D98EF1F85DFACE.title: "Schéma : ornithoptère"
+	quest.1AF0534C4DDCF9E8.quest_desc: ["Le fer affleure dans le grès profond."]
+	quest.1AF0534C4DDCF9E8.title: "Fer du désert"
+	quest.1B0C035FA1E56D48.quest_desc: ["Construisez ensemble un piège à vent : il condense l'humidité de l'air. C'est le cœur du camp de l'équipe."]
+	quest.1B0C035FA1E56D48.title: "Le piège à vent"
+	quest.1B2976F6E067A1C4.quest_desc: ["Le sable fertile permet de cultiver hors des oasis."]
+	quest.1B2976F6E067A1C4.title: "Ferme de sable"
+	quest.1B5831F074127F72.quest_desc: ["Preuve qu'on a affronté Shai-Hulud."]
+	quest.1B5831F074127F72.title: "Dents de ver"
+	quest.1C571F1A6C925D18.quest_desc: ["Arrête les projectiles rapides, pas la lame lente. Et ne l'allumez jamais près d'un laser."]
+	quest.1C571F1A6C925D18.title: "Bouclier Holtzman"
+	quest.1CC93565678715DC.quest_desc: ["La Guilde ouvre ses routes : l'export intergalactique est débloqué. Le schéma permet de fabriquer le moteur de fusée (déployeur sur un cadre de moteur)."]
+	quest.1CC93565678715DC.title: "Schéma : licence de la Guilde"
+	quest.1E35FD4D81854E0C.quest_desc: ["Le soleil tue. Taillez la pierre et bâtissez un abri dans la roche : le sable appartient au ver."]
+	quest.1E35FD4D81854E0C.title: "À l'abri du soleil"
+	quest.1E48D22C76C008EC.quest_desc: ["Rejoignez les autres mondes de l'Imperium."]
+	quest.1E48D22C76C008EC.title: "Le long-courrier"
+	quest.1E6E21707B191CDB.quest_desc: ["Le maître-assassin de la maison flaire les espions Harkonnen partout. Éliminez-les."]
+	quest.1E6E21707B191CDB.title: "Thufir Hawat, mentat"
+	quest.1F6A1C24986688C2.quest_desc: ["Assemblez l'ornithoptère avec Create Aeronautics (planche dans le livre de l'équipe). Un pilote, un passager."]
+	quest.1F6A1C24986688C2.title: "Ornithoptère"
+	quest.20235FA7C52CD6C2.quest_desc: ["Les premières machines du camp. Répartissez-vous : un mineur, un bâtisseur."]
+	quest.20235FA7C52CD6C2.title: "Alliage d'andésite"
+	quest.20EDC41CD8F85DAF.quest_desc: ["Le neveu du baron combat en arène sur Giedi Prime. Abattez une bête digne de lui."]
+	quest.20EDC41CD8F85DAF.title: "L'arène de Feyd-Rautha"
+	quest.21448B87B1150A60.quest_desc: ["Le seul bois du désert pousse dans les creux rocheux. Replantez-en."]
+	quest.21448B87B1150A60.title: "Le mesquite"
+	quest.22D0E7757C13A35C.quest_desc: ["Glossu Rabban pressure Arrakis pour le baron. Extorquez l'épice, toute l'épice."]
+	quest.22D0E7757C13A35C.title: "Rabban, la Bête"
+	quest.23457BBEC6E89400.quest_desc: ["Les Fremen rendent l'eau des morts à la tribu. Récupérez celle des créatures du désert."]
+	quest.23457BBEC6E89400.title: "Distille de la mort"
+	quest.234C6C4EC719FD8E.quest_desc: ["« La lame lente pénètre le bouclier. » Un bouclier et une épée : entraînez-vous à frapper lentement."]
+	quest.234C6C4EC719FD8E.title: "Les leçons de Gurney Halleck"
+	quest.23D0C1DE685A4008.quest_desc: ["Le rendement avant tout : la moissonneuse ne s'arrête jamais, même quand le ver arrive."]
+	quest.23D0C1DE685A4008.title: "Les moissonneuses du baron"
+	quest.24675060C914A5FF.quest_desc: ["Glossu Rabban pressure Arrakis pour le baron. Extorquez l'épice, toute l'épice."]
+	quest.24675060C914A5FF.title: "Rabban, la Bête"
+	quest.25380D764051B8AB.quest_desc: ["« Pas un Fremen ne doit rester vivant. » Nettoyez le désert de ses pillards."]
+	quest.25380D764051B8AB.title: "La purge du désert"
+	quest.25ED37DA386A1716.quest_desc: ["L'eau des morts devient des anneaux, que les Fremen portent comme une richesse. Forgez votre premier anneau."]
+	quest.25ED37DA386A1716.title: "Les anneaux d'eau"
+	quest.2666BB2268E060A3.quest_desc: ["L'Eau de Vie, le poison de l'épice changé par une Révérende Mère, ouvre la prescience. La tribu vous donne son nom secret."]
+	quest.2666BB2268E060A3.title: "Usul, Muad'Dib"
+	quest.26F659912D7A1040.quest_desc: ["Le peuple libre du désert. Stilgar, naib du sietch Tabr, garde le secret de l'eau et de Shai-Hulud. Les Fremen attendent le Lisan al-Gaib, celui qui changera Arrakis. Vous commencez Ami du sietch (+15)."]
+	quest.26F659912D7A1040.title: "Serment : les Fremen"
+	quest.2B1030004189B3ED.quest_desc: ["Pas d'eau libre sur Arrakis : il faut la récolter. Cultivez de quoi vous hydrater."]
+	quest.2B1030004189B3ED.title: "Rosée et cactus"
+	quest.2B2D2F84336F4868.quest_desc: ["Débloque les hélices intelligentes et l'assembleur physique. Appliquez le schéma avec un déployeur Create sur une hélice ou un mécanisme de précision : le schéma n'est pas consommé."]
+	quest.2B2D2F84336F4868.title: "Schéma : ornithoptère"
+	quest.2CF32AD678E85758.quest_desc: ["La moissonneuse récolte le sable d'épice sur ses chenilles. Gros chantier d'équipe."]
+	quest.2CF32AD678E85758.title: "Moissonneuse"
+	quest.2D307E9CCA6AD528.quest_desc: ["Preuve qu'on a affronté Shai-Hulud."]
+	quest.2D307E9CCA6AD528.title: "Dents de ver"
+	quest.2D7764EE2FA9ED85.quest_desc: ["L'Empereur exige l'épice d'Arrakis. Chaque livraison de tribut remet la taxe impériale à zéro : trois jours sans tribut et les Sardaukar débarquent. Livrez-la à la Guilde spatiale : en échange, elle vend ses schémas. Sans schéma, pas de technologie avancée. L'épice livrée est consommée."]
+	quest.2D7764EE2FA9ED85.title: "L'ordre impérial"
+	quest.2E0EE629F934FF61.quest_desc: ["Le soleil tue. Taillez la pierre et bâtissez un abri dans la roche : le sable appartient au ver."]
+	quest.2E0EE629F934FF61.title: "À l'abri du soleil"
+	quest.2F1B68E2703BA843.quest_desc: ["Le ver suit les vibrations. Un marteleur l'attire loin de vous."]
+	quest.2F1B68E2703BA843.title: "Le marteleur"
+	quest.2FD9B57FAFEC16FB.quest_desc: ["L'Empereur exige l'épice d'Arrakis. Chaque livraison de tribut remet la taxe impériale à zéro : trois jours sans tribut et les Sardaukar débarquent. Livrez-la à la Guilde spatiale : en échange, elle vend ses schémas. Sans schéma, pas de technologie avancée. L'épice livrée est consommée."]
+	quest.2FD9B57FAFEC16FB.title: "L'ordre impérial"
+	quest.313B5034F4F8E14E.quest_desc: ["Débloque les hélices intelligentes et l'assembleur physique. Appliquez le schéma avec un déployeur Create sur une hélice ou un mécanisme de précision : le schéma n'est pas consommé."]
+	quest.313B5034F4F8E14E.title: "Schéma : ornithoptère"
+	quest.314AB4A5EADC466D.quest_desc: ["Le ver suit les vibrations. Un marteleur l'attire loin de vous."]
+	quest.314AB4A5EADC466D.title: "Le marteleur"
+	quest.31D8F4ED2DC1FAFE.quest_desc: ["Le Remnant antique s'éveille dans une tempête de sable. Il charge, piétine et fait surgir des monolithes : restez mobiles, frappez ensemble."]
+	quest.31D8F4ED2DC1FAFE.title: "Le Gardien des sables"
+	quest.32304257B6A3441B.quest_desc: ["L'Empereur exige l'épice d'Arrakis. Chaque livraison de tribut remet la taxe impériale à zéro : trois jours sans tribut et les Sardaukar débarquent. Livrez-la à la Guilde spatiale : en échange, elle vend ses schémas. Sans schéma, pas de technologie avancée. L'épice livrée est consommée."]
+	quest.32304257B6A3441B.title: "L'ordre impérial"
+	quest.32F371D615B07934.quest_desc: ["Pas d'eau libre sur Arrakis : il faut la récolter. Cultivez de quoi vous hydrater."]
+	quest.32F371D615B07934.title: "Rosée et cactus"
+	quest.339F6443DDCEE6BE.quest_desc: ["Le ver suit les vibrations. Un marteleur l'attire loin de vous."]
+	quest.339F6443DDCEE6BE.title: "Le marteleur"
+	quest.34285A72759DC3FC.quest_desc: ["Le sable fertile permet de cultiver hors des oasis."]
+	quest.34285A72759DC3FC.title: "Ferme de sable"
+	quest.352F177D20CD5E91.quest_desc: ["Les premières machines du camp. Répartissez-vous : un mineur, un bâtisseur."]
+	quest.352F177D20CD5E91.title: "Alliage d'andésite"
+	quest.35335908BEAF13D9.quest_desc: ["Le duc Leto a reçu Arrakis de l'Empereur : un cadeau empoisonné. Avec Thufir Hawat, Gurney Halleck et Duncan Idaho, tenez Arrakeen et gagnez la confiance des Fremen."]
+	quest.35335908BEAF13D9.title: "Serment : Maison Atréides"
+	quest.3777A45EDA08D365.quest_desc: ["Le duc veut une alliance avec le « pouvoir du désert ». Duncan part vivre au sietch : offrez de l'eau aux Fremen."]
+	quest.3777A45EDA08D365.title: "Duncan Idaho chez les Fremen"
+	quest.39C1A05680CFDFB3.quest_desc: ["Construisez ensemble un piège à vent : il condense l'humidité de l'air. C'est le cœur du camp de l'équipe."]
+	quest.39C1A05680CFDFB3.title: "Le piège à vent"
+	quest.39DD85FE07065CAF.quest_desc: ["Rejoignez les autres mondes de l'Imperium."]
+	quest.39DD85FE07065CAF.title: "Le long-courrier"
+	quest.3A25AD7691D8E632.quest_desc: ["Liet-Kynes, le planétologiste, rêvait d'un Arrakis vert : pièges à vent, dunes plantées, eau cachée dans les bassins des sietch."]
+	quest.3A25AD7691D8E632.title: "Le rêve de Kynes"
+	quest.3AA87D0305F791A8.quest_desc: ["L'épreuve ultime des Fremen : monter le ver."]
+	quest.3AA87D0305F791A8.title: "Les crochets du faiseur"
+	quest.3BB4D071555FE406.quest_desc: ["Le soleil tue. Taillez la pierre et bâtissez un abri dans la roche : le sable appartient au ver."]
+	quest.3BB4D071555FE406.title: "À l'abri du soleil"
+	quest.3BBD95FC0BFB377F.quest_desc: ["Le neveu du baron combat en arène sur Giedi Prime. Abattez une bête digne de lui."]
+	quest.3BBD95FC0BFB377F.title: "L'arène de Feyd-Rautha"
+	quest.3C07A87C090885C8.quest_desc: ["« Je ne connaîtrai pas la peur, car la peur tue l'esprit. » Dame Jessica, Bene Gesserit, l'enseigne à son fils."]
+	quest.3C07A87C090885C8.title: "La Litanie contre la peur"
+	quest.3C16BA786A2E6E41.quest_desc: ["Le duc Leto prend possession de la Résidence d'Arrakeen. Tout le monde sait que c'est un piège : relevez quand même les murs."]
+	quest.3C16BA786A2E6E41.title: "Arrakeen"
+	quest.3C6780F40F77C32B.quest_desc: ["Débloque les hélices intelligentes et l'assembleur physique. Appliquez le schéma avec un déployeur Create sur une hélice ou un mécanisme de précision : le schéma n'est pas consommé."]
+	quest.3C6780F40F77C32B.title: "Schéma : ornithoptère"
+	quest.3CA7CD5CFFAF84DB.quest_desc: ["Le baron Vladimir Harkonnen a repris Arrakis. Fondez Carthag : du fer, du fer, encore du fer."]
+	quest.3CA7CD5CFFAF84DB.title: "Carthag"
+	quest.3DD8777DE1F52FCE.quest_desc: ["Débloque la roue de coupe et le roulement de forage (déployeur sur foreuse ou roulement mécanique)."]
+	quest.3DD8777DE1F52FCE.title: "Schéma : moissonneuse"
+	quest.3ED5CC27BD2F2A20.quest_desc: ["Débloque les hélices intelligentes et l'assembleur physique. Appliquez le schéma avec un déployeur Create sur une hélice ou un mécanisme de précision : le schéma n'est pas consommé."]
+	quest.3ED5CC27BD2F2A20.title: "Schéma : ornithoptère"
+	quest.3EE530727111B270.quest_desc: ["Le ver suit les vibrations. Un marteleur l'attire loin de vous."]
+	quest.3EE530727111B270.title: "Le marteleur"
+	quest.3F141E4CEC489F6E.quest_desc: ["Rejoignez les autres mondes de l'Imperium."]
+	quest.3F141E4CEC489F6E.title: "Le long-courrier"
+	quest.3F4A519F0F039733.quest_desc: ["Preuve qu'on a affronté Shai-Hulud."]
+	quest.3F4A519F0F039733.title: "Dents de ver"
+	quest.3F7644FB24B56E86.quest_desc: ["Les schémas sont achetés : la Guilde vous fait confiance. Il faudra maintenant la moissonneuse pour suivre les quotas."]
+	quest.3F7644FB24B56E86.title: "Faveur de l'Empereur"
+	quest.4043FFA70DD8D043.quest_desc: ["Les premières machines du camp. Répartissez-vous : un mineur, un bâtisseur."]
+	quest.4043FFA70DD8D043.title: "Alliage d'andésite"
+	quest.406DDD61C41BDD02.quest_desc: ["L'épreuve qui fait d'un enfant un homme : plantez un marteleur, attendez le faiseur, plantez les crochets et montez. Cochez quand toute l'équipe a chevauché."]
+	quest.406DDD61C41BDD02.title: "Monter Shai-Hulud"
+	quest.4090B42DAB67E5A2.quest_desc: ["Contrat répétable : chaque cargaison d'épice envoyée hors-monde rapporte des matériaux de l'Imperium."]
+	quest.4090B42DAB67E5A2.title: "Export intergalactique"
+	quest.40CE22BF612F9450.quest_desc: ["Le soleil tue. Taillez la pierre et bâtissez un abri dans la roche : le sable appartient au ver."]
+	quest.40CE22BF612F9450.title: "À l'abri du soleil"
+	quest.4106348254AC6E83.quest_desc: ["La combinaison recycle l'eau du corps. Équipez toute l'équipe."]
+	quest.4106348254AC6E83.title: "Distille"
+	quest.4176DDC33AB02C17.quest_desc: ["La Guilde exige un vaisseau digne de ce nom."]
+	quest.4176DDC33AB02C17.title: "Acier de la Guilde"
+	quest.41EB244419316E85.quest_desc: ["Les Fremen rendent l'eau des morts à la tribu. Récupérez celle des créatures du désert."]
+	quest.41EB244419316E85.title: "Distille de la mort"
+	quest.42A7888FD7787B0A.quest_desc: ["Le sable fertile permet de cultiver hors des oasis."]
+	quest.42A7888FD7787B0A.title: "Ferme de sable"
+	quest.4328F9310D3682A8.quest_desc: ["Les Fremen rendent l'eau des morts à la tribu. Récupérez celle des créatures du désert."]
+	quest.4328F9310D3682A8.title: "Distille de la mort"
+	quest.4555EA74AAA056FB.quest_desc: ["Le soleil tue. Taillez la pierre et bâtissez un abri dans la roche : le sable appartient au ver."]
+	quest.4555EA74AAA056FB.title: "À l'abri du soleil"
+	quest.4577F754A0458622.quest_desc: ["Le sable fertile permet de cultiver hors des oasis."]
+	quest.4577F754A0458622.title: "Ferme de sable"
+	quest.46A2113649BA3F89.quest_desc: ["Construisez ensemble un piège à vent : il condense l'humidité de l'air. C'est le cœur du camp de l'équipe."]
+	quest.46A2113649BA3F89.title: "Le piège à vent"
+	quest.46E6DEFC969FCF54.quest_desc: ["Le sable fertile permet de cultiver hors des oasis."]
+	quest.46E6DEFC969FCF54.title: "Ferme de sable"
+	quest.4815EEBB18922B9D.quest_desc: ["Le seul bois du désert pousse dans les creux rocheux. Replantez-en."]
+	quest.4815EEBB18922B9D.title: "Le mesquite"
+	quest.4A9277113880754A.quest_desc: ["Le seul bois du désert pousse dans les creux rocheux. Replantez-en."]
+	quest.4A9277113880754A.title: "Le mesquite"
+	quest.4A9C7ABC1A8FB073.quest_desc: ["Le seul bois du désert pousse dans les creux rocheux. Replantez-en."]
+	quest.4A9C7ABC1A8FB073.title: "Le mesquite"
+	quest.4AC323B3E5D0FC8C.quest_desc: ["Preuve qu'on a affronté Shai-Hulud."]
+	quest.4AC323B3E5D0FC8C.title: "Dents de ver"
+	quest.4B8EF0112C3DD680.quest_desc: ["Pas d'eau libre sur Arrakis : il faut la récolter. Cultivez de quoi vous hydrater."]
+	quest.4B8EF0112C3DD680.title: "Rosée et cactus"
+	quest.4BA1C86E8D1278FA.quest_desc: ["Le ver suit les vibrations. Un marteleur l'attire loin de vous."]
+	quest.4BA1C86E8D1278FA.title: "Le marteleur"
+	quest.4BBD73448D51A9DC.quest_desc: ["Le duc Leto prend possession de la Résidence d'Arrakeen. Tout le monde sait que c'est un piège : relevez quand même les murs."]
+	quest.4BBD73448D51A9DC.title: "Arrakeen"
+	quest.4BBDF8B95D80CDBA.quest_desc: ["Votre frégate s'est écrasée sur Arrakis. Restez groupés : sur Dune, on survit à plusieurs. Ramassez du sable pour comprendre où vous êtes."]
+	quest.4BBDF8B95D80CDBA.title: "Survivants"
+	quest.4BEA34C5B4157D43.quest_desc: ["L'Empereur exige l'épice d'Arrakis. Chaque livraison de tribut remet la taxe impériale à zéro : trois jours sans tribut et les Sardaukar débarquent. Livrez-la à la Guilde spatiale : en échange, elle vend ses schémas. Sans schéma, pas de technologie avancée. L'épice livrée est consommée."]
+	quest.4BEA34C5B4157D43.title: "L'ordre impérial"
+	quest.4C0B0D9C67D8E9F0.quest_desc: ["Quand le ver arrive, le porteur soulève la moissonneuse. Il faut deux joueurs : un à la récolte, un au ciel."]
+	quest.4C0B0D9C67D8E9F0.title: "Le porteur"
+	quest.5126498E34CAE2F0.quest_desc: ["L'épreuve ultime des Fremen : monter le ver."]
+	quest.5126498E34CAE2F0.title: "Les crochets du faiseur"
+	quest.519063571587273D.quest_desc: ["Le seul bois du désert pousse dans les creux rocheux. Replantez-en."]
+	quest.519063571587273D.title: "Le mesquite"
+	quest.520CD60DC2281834.quest_desc: ["La Guilde ouvre ses routes : l'export intergalactique est débloqué. Le schéma permet de fabriquer le moteur de fusée (déployeur sur un cadre de moteur)."]
+	quest.520CD60DC2281834.title: "Schéma : licence de la Guilde"
+	quest.5221E0609FC927F2.quest_desc: ["Débloque les hélices intelligentes et l'assembleur physique. Appliquez le schéma avec un déployeur Create sur une hélice ou un mécanisme de précision : le schéma n'est pas consommé."]
+	quest.5221E0609FC927F2.title: "Schéma : ornithoptère"
+	quest.524461CDE1B45518.quest_desc: ["« La lame lente pénètre le bouclier. » Un bouclier et une épée : entraînez-vous à frapper lentement."]
+	quest.524461CDE1B45518.title: "Les leçons de Gurney Halleck"
+	quest.52EC49A887FDB1B3.quest_desc: ["Arrakis appartient à qui contrôle l'épice. Trois puissances se la disputent. Choisissez-en UNE : votre serment ouvre son histoire, les autres resteront fermées. Mettez-vous d'accord en équipe… ou pas."]
+	quest.52EC49A887FDB1B3.title: "Trois chemins"
+	quest.536456760D913428.quest_desc: ["Les Fremen rendent l'eau des morts à la tribu. Récupérez celle des créatures du désert."]
+	quest.536456760D913428.title: "Distille de la mort"
+	quest.551480956109B486.quest_desc: ["Rejoignez les autres mondes de l'Imperium."]
+	quest.551480956109B486.title: "Le long-courrier"
+	quest.55DC925147BE351F.quest_desc: ["Pas d'eau libre sur Arrakis : il faut la récolter. Cultivez de quoi vous hydrater."]
+	quest.55DC925147BE351F.title: "Rosée et cactus"
+	quest.56770E816EBBDF82.quest_desc: ["L'épreuve ultime des Fremen : monter le ver."]
+	quest.56770E816EBBDF82.title: "Les crochets du faiseur"
+	quest.57858B6E5CD51AB5.quest_desc: ["La Guilde ouvre ses routes : l'export intergalactique est débloqué. Le schéma permet de fabriquer le moteur de fusée (déployeur sur un cadre de moteur)."]
+	quest.57858B6E5CD51AB5.title: "Schéma : licence de la Guilde"
+	quest.5826790906A50705.quest_desc: ["Liet-Kynes, le planétologiste, rêvait d'un Arrakis vert : pièges à vent, dunes plantées, eau cachée dans les bassins des sietch."]
+	quest.5826790906A50705.title: "Le rêve de Kynes"
+	quest.5A4591F8A987D04A.quest_desc: ["Les Harkonnen chassent les Fremen comme du gibier. Rendez-leur la pareille : les Fedaykin frappent la nuit."]
+	quest.5A4591F8A987D04A.title: "Razzia sur les Harkonnen"
+	quest.5A6784D946DCEEBC.quest_desc: ["Envoyez le tribut sur le monde noir des Harkonnen. Le baron récompense ceux qui rapportent."]
+	quest.5A6784D946DCEEBC.title: "Giedi Prime"
+	quest.5B4FF523E460A015.quest_desc: ["Le peuple libre du désert. Stilgar, naib du sietch Tabr, garde le secret de l'eau et de Shai-Hulud. Les Fremen attendent le Lisan al-Gaib, celui qui changera Arrakis. Vous commencez Ami du sietch (+15)."]
+	quest.5B4FF523E460A015.title: "Serment : les Fremen"
+	quest.5B7C8C8AAA91B332.quest_desc: ["Les premières machines du camp. Répartissez-vous : un mineur, un bâtisseur."]
+	quest.5B7C8C8AAA91B332.title: "Alliage d'andésite"
+	quest.5BB1CE67E6683B7B.quest_desc: ["L'épreuve ultime des Fremen : monter le ver."]
+	quest.5BB1CE67E6683B7B.title: "Les crochets du faiseur"
+	quest.5E0F8374919E65A6.quest_desc: ["Pas d'eau libre sur Arrakis : il faut la récolter. Cultivez de quoi vous hydrater."]
+	quest.5E0F8374919E65A6.title: "Rosée et cactus"
+	quest.5E39D0DAC04D90AF.quest_desc: ["Rejoignez les autres mondes de l'Imperium."]
+	quest.5E39D0DAC04D90AF.title: "Le long-courrier"
+	quest.5F3AB40CE313C296.quest_desc: ["Preuve qu'on a affronté Shai-Hulud."]
+	quest.5F3AB40CE313C296.title: "Dents de ver"
+	quest.5FC9E73FBB942B0A.quest_desc: ["Les premières machines du camp. Répartissez-vous : un mineur, un bâtisseur."]
+	quest.5FC9E73FBB942B0A.title: "Alliage d'andésite"
+	quest.602E083BF31E7A25.quest_desc: ["L'épice alimente tout l'Imperium."]
+	quest.602E083BF31E7A25.title: "Carburant d'épice"
+	quest.61923CE29F455CF7.quest_desc: ["L'épreuve qui fait d'un enfant un homme : plantez un marteleur, attendez le faiseur, plantez les crochets et montez. Cochez quand toute l'équipe a chevauché."]
+	quest.61923CE29F455CF7.title: "Monter Shai-Hulud"
+	quest.61D8CE4DD3CF0564.quest_desc: ["Le seul bois du désert pousse dans les creux rocheux. Replantez-en."]
+	quest.61D8CE4DD3CF0564.title: "Le mesquite"
+	quest.623632696D95576A.quest_desc: ["Le mentat tordu du baron veut éliminer les contrebandiers qui vendent aux Fremen."]
+	quest.623632696D95576A.title: "Piter de Vries"
+	quest.628A301BE06F2C59.quest_desc: ["Le baron Vladimir Harkonnen veut reprendre Arrakis et son épice, quel qu'en soit le prix. Les Fremen vous haïront (-50) : leurs caravanes ne viendront plus."]
+	quest.628A301BE06F2C59.title: "Serment : Maison Harkonnen"
+	quest.62BC6806E8C29DDD.quest_desc: ["Rejoignez les autres mondes de l'Imperium."]
+	quest.62BC6806E8C29DDD.title: "Le long-courrier"
+	quest.63857FF6B1E52720.quest_desc: ["Le baron Vladimir Harkonnen veut reprendre Arrakis et son épice, quel qu'en soit le prix. Les Fremen vous haïront (-50) : leurs caravanes ne viendront plus."]
+	quest.63857FF6B1E52720.title: "Serment : Maison Harkonnen"
+	quest.63D3AB3F58728A63.quest_desc: ["Les Harkonnen chassent les Fremen comme du gibier. Rendez-leur la pareille : les Fedaykin frappent la nuit."]
+	quest.63D3AB3F58728A63.title: "Razzia sur les Harkonnen"
+	quest.659588CA4F030D99.quest_desc: ["Les premières machines du camp. Répartissez-vous : un mineur, un bâtisseur."]
+	quest.659588CA4F030D99.title: "Alliage d'andésite"
+	quest.670903D5750F632A.quest_desc: ["Les Fremen rendent l'eau des morts à la tribu. Récupérez celle des créatures du désert."]
+	quest.670903D5750F632A.title: "Distille de la mort"
+	quest.68C8825E0DA41840.quest_desc: ["Le mentat tordu du baron veut éliminer les contrebandiers qui vendent aux Fremen."]
+	quest.68C8825E0DA41840.title: "Piter de Vries"
+	quest.6968BE64830C5B6D.quest_desc: ["Les Fremen parlent d'une pyramide maudite engloutie sous les dunes, où dort un gardien plus vieux que l'Imperium. Fabriquez un Œil du désert et lancez-le : il vous guidera jusqu'à elle."]
+	quest.6968BE64830C5B6D.title: "L'œil du désert"
+	quest.6B54F8183AA8A2CA.quest_desc: ["Débloque la roue de coupe et le roulement de forage (déployeur sur foreuse ou roulement mécanique)."]
+	quest.6B54F8183AA8A2CA.title: "Schéma : moissonneuse"
+	quest.6BA6F925F3DA7668.quest_desc: ["Le seul bois du désert pousse dans les creux rocheux. Replantez-en."]
+	quest.6BA6F925F3DA7668.title: "Le mesquite"
+	quest.6BFE56101CF141DF.quest_desc: ["L'Empereur exige l'épice d'Arrakis. Livrez-la à la Guilde spatiale : en échange, elle vend ses schémas. Sans schéma, pas de technologie avancée. L'épice livrée est consommée."]
+	quest.6BFE56101CF141DF.title: "L'ordre impérial"
+	quest.6CDE29D3B9723201.quest_desc: ["Dans la pyramide, le sable suspect cache des reliques. Un pinceau, de la patience, et quelqu'un pour surveiller les pièges pendant que les autres creusent."]
+	quest.6CDE29D3B9723201.title: "Fouiller les sables"
+	quest.6D23015E16AA8684.quest_desc: ["Le soleil tue. Taillez la pierre et bâtissez un abri dans la roche : le sable appartient au ver."]
+	quest.6D23015E16AA8684.title: "À l'abri du soleil"
+	quest.6E8504AC70A880C7.quest_desc: ["La lame sacrée, taillée dans une dent de Shai-Hulud. Un krys tiré ne retourne pas au fourreau sans avoir versé le sang."]
+	quest.6E8504AC70A880C7.title: "Le krys"
+	quest.6EE09E697FF12AB2.quest_desc: ["Contrat répétable : chaque cargaison d'épice envoyée hors-monde rapporte des matériaux de l'Imperium."]
+	quest.6EE09E697FF12AB2.title: "Export intergalactique"
+	quest.6FD050087327BEE9.quest_desc: ["Fabriquez des outils en grès d'Arrakis."]
+	quest.6FD050087327BEE9.title: "Outils de fortune"
+	quest.700B4778008F7649.quest_desc: ["Chaque goutte compte. Remplissez votre premier literjon."]
+	quest.700B4778008F7649.title: "Le literjon"
+	quest.709DB3EC9531103A.quest_desc: ["Débloque la roue de coupe et le roulement de forage (déployeur sur foreuse ou roulement mécanique)."]
+	quest.709DB3EC9531103A.title: "Schéma : moissonneuse"
+	quest.70ED88E1F2B975FF.quest_desc: ["Stilgar vous observe. Chez les Fremen, l'eau d'un homme appartient à la tribu. Apportez de l'eau au sietch."]
+	quest.70ED88E1F2B975FF.title: "Le sietch Tabr"
+	quest.724023FAEE9082D7.quest_desc: ["Le seul bois du désert pousse dans les creux rocheux. Replantez-en."]
+	quest.724023FAEE9082D7.title: "Le mesquite"
+	quest.724A9143F35043D3.quest_desc: ["Le ver suit les vibrations. Un marteleur l'attire loin de vous."]
+	quest.724A9143F35043D3.title: "Le marteleur"
+	quest.7251904DABC063A1.quest_desc: ["La Guilde spatiale vous ouvre ses routes : l'export intergalactique est débloqué. Plus de long-courrier sans épice."]
+	quest.7251904DABC063A1.title: "Licence d'export de la Guilde"
+	quest.7430BDEA390E016B.quest_desc: ["Le métal de l'Imperium. Raffinez le minerai à plusieurs, c'est long."]
+	quest.7430BDEA390E016B.title: "Plastacier"
+	quest.744BD355C84F3DB2.quest_desc: ["Le collier qui réveille le Gardien des sables. Ne l'utilisez qu'une fois toute l'équipe armée et rassemblée : clic droit sur le colosse endormi."]
+	quest.744BD355C84F3DB2.title: "Le collier du désert"
+	quest.752100E0E2CF1AE7.quest_desc: ["L'Empereur exige l'épice d'Arrakis. Celui qui livre son quota gagne la faveur du Trône d'or ; celui qui échoue voit venir les Sardaukar."]
+	quest.752100E0E2CF1AE7.title: "L'ordre impérial"
+	quest.75AF733DB0BF797D.quest_desc: ["Preuve qu'on a affronté Shai-Hulud."]
+	quest.75AF733DB0BF797D.title: "Dents de ver"
+	quest.766F9F22BD96E01E.quest_desc: ["Rejoignez les autres mondes de l'Imperium."]
+	quest.766F9F22BD96E01E.title: "Le long-courrier"
+	quest.773ED1FE7CFDD4F4.quest_desc: ["L'épreuve ultime des Fremen : monter le ver."]
+	quest.773ED1FE7CFDD4F4.title: "Les crochets du faiseur"
+	quest.7797C6A7EF09050C.quest_desc: ["Un quota digne d'une Grande Maison : moissonneuse, porteur, et toute l'équipe sur le sable."]
+	quest.7797C6A7EF09050C.title: "Le grand convoi"
+	quest.77FBC97C0C879CB8.quest_desc: ["Construisez ensemble un piège à vent : il condense l'humidité de l'air. C'est le cœur du camp de l'équipe."]
+	quest.77FBC97C0C879CB8.title: "Le piège à vent"
+	quest.783D684761EC5511.quest_desc: ["Preuve qu'on a affronté Shai-Hulud."]
+	quest.783D684761EC5511.title: "Dents de ver"
+	quest.794853A4E5854B35.quest_desc: ["Une éruption d'épice attire toujours le ver. Un guetteur, des récolteurs, et partez avant qu'il arrive."]
+	quest.794853A4E5854B35.title: "Première récolte"
+	quest.796F2F3377672667.quest_desc: ["Comme Paul et Jessica, fuyez en ornithoptère vers le désert profond et rejoignez les Fremen."]
+	quest.796F2F3377672667.title: "Fuir dans le désert"
+	quest.7A9E5264B3593AC9.quest_desc: ["La lame sacrée, taillée dans une dent de Shai-Hulud. Un krys tiré ne retourne pas au fourreau sans avoir versé le sang."]
+	quest.7A9E5264B3593AC9.title: "Le krys"
+	quest.7AEEED8C1C884531.quest_desc: ["L'Empereur exige l'épice d'Arrakis. Chaque livraison de tribut remet la taxe impériale à zéro : trois jours sans tribut et les Sardaukar débarquent. Livrez-la à la Guilde spatiale : en échange, elle vend ses schémas. Sans schéma, pas de technologie avancée. L'épice livrée est consommée."]
+	quest.7AEEED8C1C884531.title: "L'ordre impérial"
+	quest.7B979F6068F4E3C1.quest_desc: ["Preuve qu'on a affronté Shai-Hulud."]
+	quest.7B979F6068F4E3C1.title: "Dents de ver"
+	quest.7BBF9EDD63F363A9.quest_desc: ["La Guilde ouvre ses routes : l'export intergalactique est débloqué. Le schéma permet de fabriquer le moteur de fusée (déployeur sur un cadre de moteur)."]
+	quest.7BBF9EDD63F363A9.title: "Schéma : licence de la Guilde"
+	quest.7D0C3D68870EEF18.quest_desc: ["Arrakis appartient à qui contrôle l'épice. Trois puissances se la disputent. Choisissez-en UNE : votre serment ouvre son histoire, les autres resteront fermées. Mettez-vous d'accord en équipe… ou pas."]
+	quest.7D0C3D68870EEF18.title: "Trois chemins"
+	quest.7D0C8107E1E85139.quest_desc: ["Les Fremen rendent l'eau des morts à la tribu. Récupérez celle des créatures du désert."]
+	quest.7D0C8107E1E85139.title: "Distille de la mort"
+	quest.7D1570970CDE3302.quest_desc: ["L'épreuve ultime des Fremen : monter le ver."]
+	quest.7D1570970CDE3302.title: "Les crochets du faiseur"
+	quest.7D8DC557A60D86B4.quest_desc: ["Débloque la roue de coupe et le roulement de forage (déployeur sur foreuse ou roulement mécanique)."]
+	quest.7D8DC557A60D86B4.title: "Schéma : moissonneuse"
+	quest.7ECC0A40F196DB86.quest_desc: ["Stilgar vous observe. Chez les Fremen, l'eau d'un homme appartient à la tribu. Apportez de l'eau au sietch."]
+	quest.7ECC0A40F196DB86.title: "Le sietch Tabr"
+	quest.7ECFCB3501A1D549.quest_desc: ["L'eau des morts devient des anneaux, que les Fremen portent comme une richesse. Forgez votre premier anneau."]
+	quest.7ECFCB3501A1D549.title: "Les anneaux d'eau"
+	quest.7EEEF101901E719A.quest_desc: ["Débloque le brûleur réglable et le treuil (déployeur sur brûleur à blaze ou poulie à corde)."]
+	quest.7EEEF101901E719A.title: "Schéma : porteur"
+	quest.7F8E70B9B8C389CE.quest_desc: ["Partagez le butin du colosse : la tempête en bouteille et le crâne du Remnant."]
+	quest.7F8E70B9B8C389CE.title: "Reliques du Gardien"
+	quest.7FD12B09A3C27A69.quest_desc: ["Base de toute industrie Create."]
+	quest.7FD12B09A3C27A69.title: "Presse mécanique"
+}

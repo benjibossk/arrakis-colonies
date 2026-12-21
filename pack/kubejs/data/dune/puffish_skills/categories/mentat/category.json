@@ -1,0 +1,17 @@
+{
+  "title": {
+    "text": "Mentat"
+  },
+  "description": {
+    "text": "Ordinateur humain : précision, calcul et poisons."
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:spyglass"
+    }
+  },
+  "background": "textures/gui/advancements/backgrounds/adventure.png",
+  "unlocked_by_default": true,
+  "starting_points": 0
+}

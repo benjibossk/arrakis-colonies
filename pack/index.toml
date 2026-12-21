@@ -1,0 +1,731 @@
+hash-format = "sha256"
+
+[[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "739539b4146abfddb28d18027abc040e62af3634552c3c8092d021545f0c08fe"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/c00.snbt"
+hash = "4cbda9ab90c0c9f377d1763d229fb7f3d96ada209d36d046b6b9823ff71c0cf4"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/c00s.snbt"
+hash = "672e4c1a7e6197f0333f71296f01e2e3bd4f1c10baa0f97da1ca815e2f954696"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/c01.snbt"
+hash = "1b37e5ef19e18957015248a86328a6f703045e14a66f09557b9a1c23ea0bb515"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/c02.snbt"
+hash = "48ad0d8aa1e230a304e551d902ee5b7b086d1d5df44a4702feac8678ce52bc52"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/c03.snbt"
+hash = "66b5025d6ec64b35e86d41ddd6ef3359bae97cb5bd44b42048b93cf35c9643e7"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/c04.snbt"
+hash = "64da9f9525603b3b533548ddebd73238a388f049ad5d724140b2a59300dd78ed"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/c045.snbt"
+hash = "fabeecc4780f1ec968f01176b5146119e0fb6ef47d77c74a989375f1d0dce22c"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/c05.snbt"
+hash = "56ebce01d81963d43653740f979bf532059e04d317d7a87ba2394065c1a9e39c"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/c06.snbt"
+hash = "e54733b2cb9a17714abaf39ead164cb203147b153aa8693dbc7da45a156bffb8"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/c07.snbt"
+hash = "7305b4275c9bb9b92dda3c4c9f2ea81b4b06661027cefa4a46eab9374840887d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/cf_atreides.snbt"
+hash = "49248ec7a02ea77cc1ce1b27e3f657b163bd2b8623a2a88a7cf8e5d8d497e65c"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/cf_fremen.snbt"
+hash = "da97fb4a8f28468703f9d4e0e472fb3be18d6615bc37dc9bc12dc79a0a851726"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/cf_harkonnen.snbt"
+hash = "f450e94483c3a6a3f05ce2f5185958fb9c169b27d67ed927b2a6fd2f16994894"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "84feff37ef0027ec008ae4b215004add6c38ea64ec746087f3d5448a98b3698f"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us.snbt"
+hash = "cd4c51a9a8a03123453a4a0bac31192c132ba731c4e2b613397060fcbf62c396"
+
+[[files]]
+file = "kubejs/README.txt"
+hash = "989f3737ae4621b8ff6730bce4cbeeee756921e7e510e0c281c8a350501d98af"
+
+[[files]]
+file = "kubejs/assets/dune/lang/fr_fr.json"
+hash = "e6c8be5ce7a998578df4049588970f5430b6540159c4e42c0c265311b7b52157"
+
+[[files]]
+file = "kubejs/assets/dune/patchouli_books/guide/en_us/categories/coop.json"
+hash = "16b9b6447e23e5093905fd87134ae9ebf1ebf3173135a0fe25dd5122ad3feb66"
+
+[[files]]
+file = "kubejs/assets/dune/patchouli_books/guide/en_us/categories/survie.json"
+hash = "f55dd0b125d63b67f42020a072ef4281dba9cce8e86b079a7a321fb916466ad9"
+
+[[files]]
+file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/bouclier.json"
+hash = "1050b0c26c66338599665fc3c3224e332a3be4370f62595c8af2280bdf4a7e77"
+
+[[files]]
+file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/eau.json"
+hash = "9bbf81b89bc18922a12465c5c37362854aa7d14308d82605b8273a6ba00a0e4c"
+
+[[files]]
+file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/epice.json"
+hash = "acaffff534b092d469d74b31cce937876c6a0aa5e494d7aa16c159e43fccd87d"
+
+[[files]]
+file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/equipe.json"
+hash = "3641f43b0d2aa7130dc592c09ade700000f086490fcecb5e1b1138dd97695209"
+
+[[files]]
+file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/fremen.json"
+hash = "2f0629c42c5aae84331639aafe8c6b6525a96fedb581ce7f009b0cc27f37a0a6"
+
+[[files]]
+file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/landsraad.json"
+hash = "638421f4aed9e97a25ca2ba13ddf7fbf8144bec517eb56760bcee594aac76ffb"
+
+[[files]]
+file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/quetes.json"
+hash = "ea51e1b6044d5787391400b2f6e5c0e5fcf4d9f84f6e8b98aef1eab10f886376"
+
+[[files]]
+file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/sables.json"
+hash = "aa4516e3c880d693ad089ca48ebda95b6fc44df1e94f23a715534b34557a865a"
+
+[[files]]
+file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/serment.json"
+hash = "10cf85bb9ac5b6050a457012bcd6794cd46719a649a54f9e716310106883127d"
+
+[[files]]
+file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/tempete.json"
+hash = "fd8295d134c5b2fe06b4aa96df1c9cfc060f0bae8b4107081bcbbe7064ca5e37"
+
+[[files]]
+file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/ver.json"
+hash = "060ba7c76e88126ee9e044393050bb863231e1451d644ee2c265a8dd4e2a1864"
+
+[[files]]
+file = "kubejs/assets/dune/textures/block/drum_sand.png"
+hash = "10f2d4bacd246b97fe74e8ae9ef3b29112c9693d98e236d1d1882e12594d7721"
+
+[[files]]
+file = "kubejs/assets/dune/textures/block/soft_sand.png"
+hash = "75540854103e143da431d65ad023a2c6bc98438c55634e87198109d370c7ed9a"
+
+[[files]]
+file = "kubejs/assets/dune/textures/block/windtrap.png"
+hash = "aad7837d7859bf0621bde2475fd1e35fbcfa61444515d2fc6a167ca1aebd8221"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/holtzman_shield.png"
+hash = "70f6ecf28208ea6038dcacde2b129269acc855022c8c315afc46fab931cef4fe"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/literjon.png"
+hash = "405a9daf99aec09a8c3da5ee33903532c4b5ed74f28198e9a34914c8a7f026cb"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/maker_hook.png"
+hash = "d38893eb048bee28cfc496bc8f173f19b64afa50623b5e0e2939b979d96404ca"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/plasteel_sheet.png"
+hash = "05545626eac30969e178cb93a872f532da3365d7ebbfd1fa138cc3ae101dfc48"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/schematic_carryall.png"
+hash = "209ece91dc77ef79c2ce74ea80fc8d34df2e90ad8c7f81362d606a89287fc1b2"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/schematic_guild.png"
+hash = "159efc84c394a0e92f4413492d10a3b15e4f408463d788f0e173d906d9af1400"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/schematic_harvester.png"
+hash = "11602f6eec7f472b2a430d167eb2d195ca546f2a5ba4a8f818fe60ace29c30b6"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/schematic_ornithopter.png"
+hash = "42ff6b2f5f04cc130f2d12981b87283f52a899ab80227253507789be13617b96"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/solari.png"
+hash = "d22dd1de42e50f6f909e5c42b660188d9e280491acddb98855c23aa7946cbdc6"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/thumper.png"
+hash = "d54eb19c9f695f35aee1a00124f6a564fc51ef0e0457a9d29bf37770f8f42bf0"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/water_ring.png"
+hash = "975a2e0ed27c3e3065506e15a091a58ca1b1dd20125f75027aa5616507bfcfde"
+
+[[files]]
+file = "kubejs/assets/minecraft/lang/en_us.json"
+hash = "882e6af3232daa2958bd6c903ecab725635c74db656ea33ad901d40dbd89e196"
+
+[[files]]
+file = "kubejs/assets/minecraft/lang/fr_fr.json"
+hash = "fd2149da073db55649ec2345c72e0cd1b596d9766a0237db8b0912c60af1dfba"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/entity/illager/evoker.png"
+hash = "d77a17d3577b98f757d7490551137f63d32ab3f73dc1998f710bfd31b85be7c4"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/entity/illager/pillager.png"
+hash = "d5d63c3e7e0bdf32f117bace94bda13887ce659da85624cec49f469f37eb0e5d"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/entity/illager/ravager.png"
+hash = "aff54bc6c5ca62be274deabeb9b303b3433cb6c33ed6e6e907fcd099d0158f57"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/entity/illager/vindicator.png"
+hash = "49ad8f0d42c4e144f52c8e4220e823ffb5f07fc4b01396f05755dcabd80a30d1"
+
+[[files]]
+file = "kubejs/assets/sandworm_mod/geo/worm_segment.geo.json"
+hash = "585ac6e8fb6cccb6954f6d378a4e0bdbb35dc0e3bacd37bfcf2df2fd68305bb9"
+
+[[files]]
+file = "kubejs/assets/sandworm_mod/geo/worm_segment_head.geo.json"
+hash = "fb88da7d808fbe626eeb17d9159f102761436879de54cd81c0dc1a5868687852"
+
+[[files]]
+file = "kubejs/assets/sandworm_mod/textures/entity/worm_head_segment_texture.png"
+hash = "e34d5115573d0142e28f361689aca67c0ebd49267020b67087781cd49c5bfd43"
+
+[[files]]
+file = "kubejs/assets/sandworm_mod/textures/entity/worm_segment_texture.png"
+hash = "e34d5115573d0142e28f361689aca67c0ebd49267020b67087781cd49c5bfd43"
+
+[[files]]
+file = "kubejs/config/common.json"
+hash = "e00a67922942660d77c213379b5128a46c5abc894178b0be04006d325ff5f6b3"
+
+[[files]]
+file = "kubejs/config/web_server.json"
+hash = "0191baa05b10d5628c65bf4a0e72720abc9bb6ebcf4f678a6ff50e73da56003c"
+
+[[files]]
+file = "kubejs/data/dune/loot_table/entities/sardaukar.json"
+hash = "3a807c8fa3f89deb82009151381bb077c1d3144508b442c0506ec34fe8b258da"
+
+[[files]]
+file = "kubejs/data/dune/patchouli_books/guide/book.json"
+hash = "93380ddea061b95b63b8dad615853d9a15844ab9db870e28626e86f372baedfe"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/bene_gesserit/category.json"
+hash = "841082355f6e11b24128e413c111d75c4b307cbb6be744560841cc17f3a364be"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/bene_gesserit/connections.json"
+hash = "ef831ec7b76ec7e85b579fba6457442665fd68630c33b25459362d27a57430db"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/bene_gesserit/definitions.json"
+hash = "2f0378100921e308f0d84a039a9aacb11cf73cd4e5962dab7d526ed174484c54"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/bene_gesserit/experience.json"
+hash = "9580b0e3915acc94dc6395637fd75496ff990a43620de81e061af124afb43946"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/bene_gesserit/skills.json"
+hash = "2f55237ac17871adde4973a7b4570e43389b3a7610ffdcce3e434f0b7be6a36a"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/ginaz/category.json"
+hash = "4adc70054ae395cb6d41d9c4dc035928178711853bbfcec830c58b7c26d2e40a"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/ginaz/connections.json"
+hash = "8aa405ee396fcea5fa92dc2634784d947b41aca0b7724dfdfcb8968ea61f313b"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/ginaz/definitions.json"
+hash = "7ad00132bf9aae2714fc8ea48ce89720efc946d0d040fbec63af1bd813c59e2d"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/ginaz/experience.json"
+hash = "9580b0e3915acc94dc6395637fd75496ff990a43620de81e061af124afb43946"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/ginaz/skills.json"
+hash = "ae72cd080874b2067b7991c68618b71dcfd626a38291700349e5e183c25ac988"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/mentat/category.json"
+hash = "2b3f870327b0edc3397d1ed95bd14701d62220ee574ca439de486cabc93ab8e9"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/mentat/connections.json"
+hash = "81cb632c9774ab7e4efd9f59f25f858ee1efc001cc0c984dd9d0ae277840760c"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/mentat/definitions.json"
+hash = "06d5d4882fa068ff4f78713c96b095b874b7895d2b0064071282061b5b2d40f2"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/mentat/experience.json"
+hash = "9580b0e3915acc94dc6395637fd75496ff990a43620de81e061af124afb43946"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/mentat/skills.json"
+hash = "2afef7005ea26d74c0395a7bb8af9b34651ad52d2324c33985bcf51afe752d9d"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/planetologue/category.json"
+hash = "ae74d1e7a3666b815bcae3d0dbfde6d6557d35212248db3e035888b444e0e344"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/planetologue/connections.json"
+hash = "f31b8be0e1c1ccf44b1d1d026fc6de5a0456274f8dedc6335feabc936b917eb3"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/planetologue/definitions.json"
+hash = "199e5e4283066324efdd243097428f19e5955b350e54364a2c322db05c6afd63"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/planetologue/experience.json"
+hash = "9580b0e3915acc94dc6395637fd75496ff990a43620de81e061af124afb43946"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/planetologue/skills.json"
+hash = "f6e97a6b3c4a0bb2b75d5fa87f8b7c52c008b70d8e8a9891415086b81c4deaa0"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/troupier/category.json"
+hash = "8fd63cef20bc720baa012b88d39ff79eebcb7e21844845bc2bbcb15a4ffe6e5d"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/troupier/connections.json"
+hash = "3d926c11d36515c5631dd17d23a188e61a9ac3af453f5d9e4ebf2cc07ed41cb8"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/troupier/definitions.json"
+hash = "3126a23802d595cf3e97a767f37f9d69679b319e4ce9cb4d0f89520feb3ba29d"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/troupier/experience.json"
+hash = "9580b0e3915acc94dc6395637fd75496ff990a43620de81e061af124afb43946"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/categories/troupier/skills.json"
+hash = "b3dd00c1ddeb39037c84dee5343a8852f101886c8e7d0badfdf4902ca4a5ea4c"
+
+[[files]]
+file = "kubejs/data/dune/puffish_skills/config.json"
+hash = "e035dbde4c64b0d3651f133ba1ee6c7ab6d552b903e346f91acbacf174c88518"
+
+[[files]]
+file = "kubejs/data/minecraft/loot_table/entities/evoker.json"
+hash = "94c426eab1beb9f20f98929d89d99010680167442f88b56b10a25f449833e188"
+
+[[files]]
+file = "kubejs/data/minecraft/loot_table/entities/pillager.json"
+hash = "ea592fbba5115353f0b8bd0da309a38885230c725d80563fb31a230e947460ce"
+
+[[files]]
+file = "kubejs/data/minecraft/loot_table/entities/vindicator.json"
+hash = "6480921c32c471d9527afef1bd616977b43d290d7f9b3e193663301f1e0051ed"
+
+[[files]]
+file = "kubejs/server_scripts/dune_camps.js"
+hash = "1f8a9d44decfe3f960f33d94cb62d55fe5996e340194d36d8bbd0e1f90f75b6a"
+
+[[files]]
+file = "kubejs/server_scripts/dune_factions.js"
+hash = "d62d19f5906afa45f7d452d7437a65efb194632ba42fd46622c59d88b424db7a"
+
+[[files]]
+file = "kubejs/server_scripts/dune_imperium.js"
+hash = "d7969908a97401ce6dd0c24580671a870a2085df9020483acbfb88d06e2f6ee8"
+
+[[files]]
+file = "kubejs/server_scripts/dune_recipes.js"
+hash = "b2dc257923551c8e852d1cf6cc4b95dc772dbce2ca8fd3283e56e63c16fc074d"
+
+[[files]]
+file = "kubejs/server_scripts/dune_schematics.js"
+hash = "1dfea1476193767c21cdce3ff7687d8557ed07222b47264b4db2810a06317460"
+
+[[files]]
+file = "kubejs/server_scripts/dune_survival.js"
+hash = "46ca5b2e9b1069f72e4d4a0cf4ad828a3e64a2ddc2a24c34c4e69c5cac34c5ba"
+
+[[files]]
+file = "kubejs/server_scripts/dune_voix.js"
+hash = "86b4181db596bc6bf2d76c50f85189d379b63438a86511170737f0206eac70b0"
+
+[[files]]
+file = "kubejs/server_scripts/dune_welcome.js"
+hash = "791db59d1a109da5b47fa0e7780a82ac86eb29201e1c07f12c1411854b281ca1"
+
+[[files]]
+file = "kubejs/server_scripts/main.js"
+hash = "dae099ae3be7f033c0c190ee8c3b023b42f6b235d9d0591be5926e8435dbd67f"
+
+[[files]]
+file = "kubejs/startup_scripts/dune_items.js"
+hash = "3eed1597f5fbb8b35cd355dbac36e0eccb5a364c234112dd48a149f75b598674"
+
+[[files]]
+file = "kubejs/startup_scripts/dune_schematics.js"
+hash = "141772f0e0b88bd29c3b91b59afc5843188b450c75143ce16df820c01b8306fb"
+
+[[files]]
+file = "kubejs/startup_scripts/main.js"
+hash = "5c4659e7bb368960801ccfce24ac3493fa14aae88a7e17b2a9cdfe1931985ffe"
+
+[[files]]
+file = "mods/aaa-particles.pw.toml"
+hash = "9a81f91e288bfa2cb0cdaebe775fe0aed2348ea3b18564ec2b45658ec0abd412"
+metafile = true
+
+[[files]]
+file = "mods/ad-astra.pw.toml"
+hash = "5386763a89493ea2c4ab581e66ace9317641e4c6c5f094769b13e83b1f6be7aa"
+metafile = true
+
+[[files]]
+file = "mods/appleskin.pw.toml"
+hash = "716d930feff599bf9ce732e05979fbae8025dc8a3c13ccf4f1cb207a70883bc6"
+metafile = true
+
+[[files]]
+file = "mods/architectury-api.pw.toml"
+hash = "9412ae80a3b8633c4b8507402610c4d8ad3e27809a27a9a76263d16fa7347b2e"
+metafile = true
+
+[[files]]
+file = "mods/balm.pw.toml"
+hash = "a680f13dea4ffe89f04607877ea30ed670097500ca16ecbfaa72af8b4f547ea7"
+metafile = true
+
+[[files]]
+file = "mods/better-advanced-tooltips.pw.toml"
+hash = "03084ff4f74cedc1b8ac6c85a98842f75956fb4fa811d285d8ca7caa8d54da5d"
+metafile = true
+
+[[files]]
+file = "mods/better-combat.pw.toml"
+hash = "438170e7e704a1b8ed67bf0521dc5d77cdeeaabf6f729dba9f8dfdad75330acf"
+metafile = true
+
+[[files]]
+file = "mods/blockui.pw.toml"
+hash = "643c88ee26ec68650091c395c5c4fbd33d534a9c493e3cc05da3c793cc7ab9db"
+metafile = true
+
+[[files]]
+file = "mods/chunky.pw.toml"
+hash = "1d5cc2b6dcfd1fc3adba4566b1c29b57ff1175316678c1f22e63cbc3e28a5ba0"
+metafile = true
+
+[[files]]
+file = "mods/cloth-config.pw.toml"
+hash = "9ee624f820caf21d82e85b82e14834285db3191aa718c5eddb8df1e07f405b04"
+metafile = true
+
+[[files]]
+file = "mods/comforts.pw.toml"
+hash = "36f2f6e74b7dbeccb504572d47006582207544fa234a095093b97adfc7ecd5ac"
+metafile = true
+
+[[files]]
+file = "mods/common-storage-lib.pw.toml"
+hash = "973d189eb0bb8a514bebc50e78bdbcc5f9e7b3d4869b3a9718ca63ca3afff215"
+metafile = true
+
+[[files]]
+file = "mods/copycats.pw.toml"
+hash = "b6b702e432d0a9089ab5ccbf0c83951f6afe1315822c668659b8b04e4f3b99f7"
+metafile = true
+
+[[files]]
+file = "mods/create-aeronautics.pw.toml"
+hash = "19005d189b90d95b5b981784480f1a39bf24022535f71b9afd7175e17216a038"
+metafile = true
+
+[[files]]
+file = "mods/create-big-cannons.pw.toml"
+hash = "a0e9ff95570cd9af3374ca8b44aa095447baf94e565f46ae99819d52a9b48dc1"
+metafile = true
+
+[[files]]
+file = "mods/create-deco.pw.toml"
+hash = "67a405e6307f900d168deaa954a4309c3b44a6025e4efd7b8e774b6f9d3a69cd"
+metafile = true
+
+[[files]]
+file = "mods/create-diesel-generators.pw.toml"
+hash = "c9a4c5929341af6f88616f13151b3efdc44eb868db7d9c01ba5300ef96d9b8a3"
+metafile = true
+
+[[files]]
+file = "mods/create-ornithopter-glider.pw.toml"
+hash = "60c1fc541d1f0b66489fa9e01ca1134a4173eb7fd33063951762d466c4d920d3"
+metafile = true
+
+[[files]]
+file = "mods/create-steam-n-rails-1.21.1.pw.toml"
+hash = "80332cead695f1e3c27e99133a48709767d1106f836792bb2fc4d594b88f1a68"
+metafile = true
+
+[[files]]
+file = "mods/create.pw.toml"
+hash = "dcaf5f2e28db0b9a127d0167456832341045ddc9aec058c3d9fcf53f618d2404"
+metafile = true
+
+[[files]]
+file = "mods/createaddition.pw.toml"
+hash = "e5052e0fcba9af1e3c6c0734829b441bc5a23012108bf203ca01825ca12ff6b1"
+metafile = true
+
+[[files]]
+file = "mods/curios.pw.toml"
+hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
+metafile = true
+
+[[files]]
+file = "mods/domum-ornamentum.pw.toml"
+hash = "aad33740ad909e25fb947cf20a6e7547ff000678061478caa8cc1fa8946d2a68"
+metafile = true
+
+[[files]]
+file = "mods/easy-npc-config-ui.pw.toml"
+hash = "8179c59863e65157aa2e58f74bbb649f6bd1d6e60fd462bfd24a61ae8cca388e"
+metafile = true
+
+[[files]]
+file = "mods/easy-npc-core.pw.toml"
+hash = "e0fdc176e0cf8d980ee06c04c04a2fc539e0c44cfa0002196c2c0792511be8c8"
+metafile = true
+
+[[files]]
+file = "mods/easy-npc.pw.toml"
+hash = "b4cfe2a8e3a026f90d133d0e6c873d9a87817b830ab86991158ab063405da2f2"
+metafile = true
+
+[[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
+metafile = true
+
+[[files]]
+file = "mods/ftb-chunks-forge.pw.toml"
+hash = "fb08c651a13d41fc8512e6cddff76ff5acc06aa8bf453930c769cdfabadf1242"
+metafile = true
+
+[[files]]
+file = "mods/ftb-library-forge.pw.toml"
+hash = "7b6106fe1b2d49a4ef126c49bdc59259734ff6f0c69911aac9c45f6c1c86c4f1"
+metafile = true
+
+[[files]]
+file = "mods/ftb-quests-forge.pw.toml"
+hash = "6abc4e7eed08c05e2d63f2edbc9c47fd7c2acd2fd968e03019d0e4f40f554e76"
+metafile = true
+
+[[files]]
+file = "mods/ftb-teams-forge.pw.toml"
+hash = "d1665d3000a0857df2d4ea5d3b3a6c5e2b0a60b0c83f8c0f30f05b5305b1878f"
+metafile = true
+
+[[files]]
+file = "mods/geckolib.pw.toml"
+hash = "496f96a4d4ed8abaf356094ca3622022c1666453c32248262d7ef79973b10329"
+metafile = true
+
+[[files]]
+file = "mods/interiors.pw.toml"
+hash = "e7e6b3effe3022cf1fdb900c857111fdcbfd6b385c2d5bd28c914efaed436ecb"
+metafile = true
+
+[[files]]
+file = "mods/iris.pw.toml"
+hash = "db1c1e6382878b78e994dba1b9026935f8d1c5ca685c89d2437858e0a0dcab58"
+metafile = true
+
+[[files]]
+file = "mods/jade.pw.toml"
+hash = "0a63a47d6ca498aa5b8af8304d397f0a2a9d3d911d48e71a1b949ed9df5e14ab"
+metafile = true
+
+[[files]]
+file = "mods/jei.pw.toml"
+hash = "ceae33d762a9e4d3fda14f576fec5d00f93983cbfdee6aef27fe24e009937d78"
+metafile = true
+
+[[files]]
+file = "mods/journeymap.pw.toml"
+hash = "44220acd2c8e47d60804de0f538f7d9199305a420802201b2e93c9ce7386828f"
+metafile = true
+
+[[files]]
+file = "mods/kubejs.pw.toml"
+hash = "be9f3f981dd69822b4a3e5ab6fd677ec69a4e01dcf66c62e239b6ef65f31f0fd"
+metafile = true
+
+[[files]]
+file = "mods/l_enders-cataclysm.pw.toml"
+hash = "f262b49b1038ef9f67704e0629da6aafa84cf4f760273589f5d73530ca5d74b5"
+metafile = true
+
+[[files]]
+file = "mods/legendary-survival-overhaul.pw.toml"
+hash = "9cd0385df16239dfeed5d2e576a3bc0041cf0183318d351dda460551e056ad72"
+metafile = true
+
+[[files]]
+file = "mods/lionfish-api.pw.toml"
+hash = "64acab1580ca6edd8b1dd185e914aeee7aa551a88a7cd7f0f9370a82aaadfef6"
+metafile = true
+
+[[files]]
+file = "mods/lithostitched.pw.toml"
+hash = "c0611d8448bc043f372a008a435e14aa238ba8fca52fd1d79634424576ea9e12"
+metafile = true
+
+[[files]]
+file = "mods/lodestonelib.pw.toml"
+hash = "f5d0701055478e980b50849f199f266e6ab1940277a17ad2e5060df0d978be83"
+metafile = true
+
+[[files]]
+file = "mods/mezzconfig.pw.toml"
+hash = "76b44bb575d7012faf8a8d30cbc5ae141debca8327e536658355ab776451f5c1"
+metafile = true
+
+[[files]]
+file = "mods/minecolonies.pw.toml"
+hash = "ed4c24df86c5309cd626265fc0bd895b4e0d3dcbd476f07488b6dbbc2ca9d0c6"
+metafile = true
+
+[[files]]
+file = "mods/modernfix.pw.toml"
+hash = "8eab9f6fec8c18bea930589bb4f2c65406092f503bed2f96c5c1ad7885dfdebc"
+metafile = true
+
+[[files]]
+file = "mods/multi-piston.pw.toml"
+hash = "bc9449306cb2c32f16347779291d68e5fba67f85d7aca04b4b9cc1c033ec4083"
+metafile = true
+
+[[files]]
+file = "mods/patchouli.pw.toml"
+hash = "d7f360ebb9f009d6dc0b368cd8fa399bdff70c0f6ef931687b2a35137f72715d"
+metafile = true
+
+[[files]]
+file = "mods/playeranimator.pw.toml"
+hash = "93284ca7f2f23f0bb76d42b797cabf2aea1914ee9825bec82bf6ffe4c60dda0d"
+metafile = true
+
+[[files]]
+file = "mods/resourceful-config.pw.toml"
+hash = "27721caca5a03b743bf25888e1d984142948069dace31453f103f94f7f24d2ce"
+metafile = true
+
+[[files]]
+file = "mods/resourceful-lib.pw.toml"
+hash = "c0b066684294c33972d562e0cb08ea17b2d31bcf86cd1d6c63b8e968f0eac7a2"
+metafile = true
+
+[[files]]
+file = "mods/rhino.pw.toml"
+hash = "e55ca32b338a0e0540f4fec5170675d860566255ae0f45692a00cb4ebf2eb535"
+metafile = true
+
+[[files]]
+file = "mods/rpl.pw.toml"
+hash = "7815e5a589de0c02a62ae83590e1f75f4d0c269e48f2435ce2ac448976ddf49f"
+metafile = true
+
+[[files]]
+file = "mods/sable.pw.toml"
+hash = "fadb5c9cfe145e51992894fe57209fc8f1696ef892ee9702a24c6205f042e9b2"
+metafile = true
+
+[[files]]
+file = "mods/sandworms-unofficial.pw.toml"
+hash = "5d1cb70c1fbae14dc3a1787f43b626b10434a4c0cc1bfce9643662c6a6b35e20"
+metafile = true
+
+[[files]]
+file = "mods/simple-voice-chat.pw.toml"
+hash = "0072e26c15b5e885df169cfe7ae8268cf73d47da68b59de05c55fb1e1062e51a"
+metafile = true
+
+[[files]]
+file = "mods/skills.pw.toml"
+hash = "77e3c81c00c0a4c61aedea5e57760dac58f181788d670012e66f60614365def3"
+metafile = true
+
+[[files]]
+file = "mods/sodium.pw.toml"
+hash = "6bc897a30555022634678322b8b27e3405005767c6f30175e27520d276ec9c5d"
+metafile = true
+
+[[files]]
+file = "mods/spark.pw.toml"
+hash = "593fa7b30ab016aa45be07bd6bef3a9f160ed0f24689850d60bf84995d69b843"
+metafile = true
+
+[[files]]
+file = "mods/structurize.pw.toml"
+hash = "59df79cc45abef2df0b8de9525295328d1e2c3c1813855ef2e616998c12f0a0e"
+metafile = true
+
+[[files]]
+file = "mods/stylecolonies.pw.toml"
+hash = "f04f42b37c442cb9eaa46bb6f3577b6409c052cfb1b29d534b07aed88278fcbd"
+metafile = true
+
+[[files]]
+file = "mods/tacz-1.21.1.pw.toml"
+hash = "71944dea59c3df21fd71d4ea2d75d3e34ab159c2c39f047269e14b203416afb5"
+metafile = true
+
+[[files]]
+file = "mods/tacz-npcs.pw.toml"
+hash = "20d1c010d04a038774600e3c3f2c0cc92eabbe9229feb49144f426992217194a"
+metafile = true
+
+[[files]]
+file = "mods/timeless-and-classics-zero.pw.toml"
+hash = "ffef989771989c1bbb96b20c26f32d2a388ed16269a8cec984c09151fe1e8229"
+metafile = true
+
+[[files]]
+file = "mods/towntalk.pw.toml"
+hash = "a7074e8e499d34f5ce633dbd33f818e376dd1941ec5b1d97a33acd019df69b5a"
+metafile = true
+
+[[files]]
+file = "mods/waystones.pw.toml"
+hash = "13cf7527bae1c7fee5228544367577fb7fc56cb85d2e02dd0d2afc30857e91f7"
+metafile = true

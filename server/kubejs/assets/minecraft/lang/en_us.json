@@ -1,0 +1,8 @@
+{
+ "entity.minecraft.pillager": "Harkonnen Soldier",
+ "entity.minecraft.vindicator": "Harkonnen Executioner",
+ "entity.minecraft.evoker": "Harkonnen Mentat",
+ "entity.minecraft.ravager": "Harkonnen War Beast",
+ "event.minecraft.raid": "Harkonnen Raid",
+ "item.minecraft.ominous_banner": "Harkonnen Banner"
+}

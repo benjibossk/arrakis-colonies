@@ -1,0 +1,13 @@
+name = "Easy NPC: Config UI"
+filename = "easy_npc_config_ui-neoforge-1.21.1-7.23.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/uTGjf7vA/versions/6xJqiTBR/easy_npc_config_ui-neoforge-1.21.1-7.23.0.jar"
+hash-format = "sha512"
+hash = "9fe0ab6f0b9764e787e42202ea27b01be74367ea10161735c480a4a0fd4098871da087f46b630b196d35549503c8b8f5b93a5afdf8356ab379a0637ff6bb2001"
+
+[update]
+[update.modrinth]
+mod-id = "uTGjf7vA"
+version = "6xJqiTBR"

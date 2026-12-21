@@ -1,0 +1,17 @@
+{
+  "title": {
+    "text": "Planétologue"
+  },
+  "description": {
+    "text": "Lire le désert : récolte, exploration et survie à Arrakis."
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:sand"
+    }
+  },
+  "background": "textures/gui/advancements/backgrounds/husbandry.png",
+  "unlocked_by_default": true,
+  "starting_points": 0
+}

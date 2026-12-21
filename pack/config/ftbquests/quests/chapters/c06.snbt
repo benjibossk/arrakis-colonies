@@ -1,0 +1,137 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "c06"
+	group: ""
+	icon: {
+		id: "ad_astra:tier_1_rocket"
+	}
+	id: "4310E3E7A5890265"
+	images: [ ]
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4C0B0D9C67D8E9F0"]
+			id: "7797C6A7EF09050C"
+			rewards: [
+				{
+					id: "452EC24C91742A10"
+					item: {
+						count: 1
+						id: "dunemm:emperor_assignment"
+					}
+					type: "item"
+				}
+				{
+					count: 32
+					id: "70A04E3E41778BC2"
+					item: {
+						count: 1
+						id: "ad_astra:steel_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "274076DBE009D1DD"
+				item: { count: 1, id: "dunemm:spice_block" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7797C6A7EF09050C"]
+			id: "1CC93565678715DC"
+			rewards: [{
+				id: "29A733B04CD4CD37"
+				item: {
+					count: 1
+					id: "dune:schematic_guild"
+				}
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "7D5CFF45B23FB5E8"
+					item: { count: 1, id: "dunemm:emperor_assignment" }
+					type: "item"
+				}
+				{
+					id: "47852E41AA9E5062"
+					item: { count: 1, id: "dunemm:spice_block" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			id: "4090B42DAB67E5A2"
+			rewards: [
+				{
+					count: 8
+					id: "55DEBE55859B3C08"
+					item: {
+						count: 1
+						id: "dunemm:plasteel_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "0623DDEDFADCC706"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "73C3E532625E127B"
+					item: {
+						count: 1
+						id: "ad_astra:steel_ingot"
+					}
+					type: "item"
+				}
+				{
+					command: "/scoreboard players set @a dune_tax 0"
+					id: "427365E5BB55F517"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "1060109A96A52A7B"
+				item: { count: 1, id: "dunemm:spice" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			id: "551480956109B486"
+			rewards: [{
+				count: 16
+				id: "79BAB0D0C81A643D"
+				item: {
+					count: 1
+					id: "dunemm:spice_block"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "550504B7EE528425"
+				item: { count: 1, id: "ad_astra:tier_1_rocket" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+}

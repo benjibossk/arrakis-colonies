@@ -1,0 +1,17 @@
+{
+  "title": {
+    "text": "Troupier"
+  },
+  "description": {
+    "text": "Soldat de choc : armes à feu, explosifs et assaut aéroporté."
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:tnt"
+    }
+  },
+  "background": "textures/gui/advancements/backgrounds/stone.png",
+  "unlocked_by_default": true,
+  "starting_points": 0
+}

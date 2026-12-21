@@ -1,0 +1,50 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "entrainement",
+        "tir_rapide"
+      ],
+      [
+        "entrainement",
+        "saut"
+      ],
+      [
+        "entrainement",
+        "blindage"
+      ],
+      [
+        "entrainement",
+        "precision"
+      ],
+      [
+        "saut",
+        "atterrissage"
+      ],
+      [
+        "blindage",
+        "artificier"
+      ],
+      [
+        "tir_rapide",
+        "charge"
+      ],
+      [
+        "atterrissage",
+        "parachute"
+      ],
+      [
+        "artificier",
+        "parachute"
+      ],
+      [
+        "charge",
+        "sardaukar"
+      ],
+      [
+        "precision",
+        "sardaukar"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "serment",
+        "lame_lente"
+      ],
+      [
+        "serment",
+        "garde"
+      ],
+      [
+        "serment",
+        "endurance"
+      ],
+      [
+        "serment",
+        "allonge"
+      ],
+      [
+        "lame_lente",
+        "frappe_lourde"
+      ],
+      [
+        "garde",
+        "cuirasse"
+      ],
+      [
+        "endurance",
+        "ancrage"
+      ],
+      [
+        "cuirasse",
+        "roc"
+      ],
+      [
+        "ancrage",
+        "roc"
+      ],
+      [
+        "frappe_lourde",
+        "idaho"
+      ],
+      [
+        "allonge",
+        "idaho"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "sapho",
+        "calcul"
+      ],
+      [
+        "sapho",
+        "observation"
+      ],
+      [
+        "sapho",
+        "poison"
+      ],
+      [
+        "sapho",
+        "antidote"
+      ],
+      [
+        "calcul",
+        "projection"
+      ],
+      [
+        "observation",
+        "prescience"
+      ],
+      [
+        "poison",
+        "chaumurky"
+      ],
+      [
+        "projection",
+        "analyse"
+      ],
+      [
+        "chaumurky",
+        "analyse"
+      ],
+      [
+        "chaumurky",
+        "maitre_assassin"
+      ]
+    ]
+  }
+}

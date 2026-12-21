@@ -1,0 +1,189 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "cf_atreides"
+	group: ""
+	icon: {
+		id: "dune:holtzman_shield"
+	}
+	id: "6ADD8CC0DB0289A8"
+	images: [ ]
+	order_index: 10
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["35335908BEAF13D9"]
+			id: "3C16BA786A2E6E41"
+			rewards: [{
+				count: 4
+				id: "62C05C1BAA9579E1"
+				item: {
+					count: 1
+					id: "dunemm:plasteel_ingot"
+				}
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "00E5F412E7A82E51"
+					item: { count: 1, id: "dunemm:arrakis_sandstone" }
+					type: "item"
+				}
+				{
+					id: "29784B3CE3FD86E4"
+					item: { count: 1, id: "dunemm:mesquite_planks" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "524461CDE1B45518"
+			rewards: [{
+				id: "12D3DB595BB130C1"
+				item: {
+					count: 1
+					id: "dunemm:maula_pistol"
+				}
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "77561A98A0A5C2D4"
+					item: { count: 1, id: "dune:holtzman_shield" }
+					type: "item"
+				}
+				{
+					id: "394E0EFA8D1C11DE"
+					item: { count: 1, id: "dunemm:plasteel_sword" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "1E6E21707B191CDB"
+			rewards: [{
+				count: 16
+				id: "3DA97F180E3DBB75"
+				item: {
+					count: 1
+					id: "dunemm:spiced_ration"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				entity: "minecraft:pillager"
+				id: "5359CAA77DD15DD8"
+				type: "kill"
+				value: 15L
+			}]
+			x: 4.0d
+			y: -1.0d
+		}
+		{
+			id: "3777A45EDA08D365"
+			rewards: [
+				{
+					command: "/dune_rep {p} 15"
+					id: "1B9C5B4A080C73ED"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "58AE4AAD98CD08C9"
+					item: {
+						count: 1
+						id: "dune:thumper"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7FBD2966F0DDC365"
+				item: { count: 1, id: "dune:literjon" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["3777A45EDA08D365"]
+			id: "04F5C5CAE47AF635"
+			rewards: [{
+				id: "54C785EA0D9FD944"
+				item: {
+					count: 1
+					id: "dunemm:plasteel_chestplate"
+				}
+				type: "item"
+			}]
+			tasks: [
+				{
+					entity: "minecraft:vindicator"
+					id: "307E79229317A532"
+					type: "kill"
+					value: 10L
+				}
+				{
+					entity: "minecraft:evoker"
+					id: "131CCB7F8B42AD36"
+					type: "kill"
+					value: 2L
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "3C07A87C090885C8"
+			rewards: [{
+				count: 4
+				id: "564A1793BFE3D4AC"
+				item: {
+					count: 1
+					id: "dunemm:spice_block"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "668DE7C1517F5F59"
+				item: { count: 1, id: "dunemm:litany_of_overworld" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -1.0d
+		}
+		{
+			id: "796F2F3377672667"
+			rewards: [
+				{
+					count: 16
+					id: "1EBB292FB36D7FB2"
+					item: {
+						count: 1
+						id: "dunemm:spice_fuel"
+					}
+					type: "item"
+				}
+				{
+					command: "/dune_rep {p} 10"
+					id: "15256AEEEE5ACDA2"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [{
+				id: "12E06FBD8328DD3D"
+				item: { count: 1, id: "aeronautics:smart_propeller" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 1.0d
+		}
+	]
+}
