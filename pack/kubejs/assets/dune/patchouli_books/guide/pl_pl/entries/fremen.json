@@ -1,16 +1,16 @@
 {
- "name": "Fremen",
+ "name": "Fremeni",
  "icon": "dunemm:crysknife",
  "category": "dune:coop",
  "sortnum": 10,
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Fremen oceniają twoje czyny.$(br2)$(l)+1$() za każdego zabitego Harkonnena, $(l)+3$() za Sardaukara, $(l)+5$() za ujeżdżanie czerwia. Zabicie Fremena: $(l)-50$().$(br2)Skradanie + prawy przycisk z tym przewodnikiem: pokazuje twoją reputację."
+   "text": "Fremeni oceniają twoje czyny.$(br2)$(l)+1$() za każdego zabitego Harkonnena, $(l)+3$() za Sardaukara, $(l)+5$() za ujeżdżanie czerwia. Zabicie Fremena: $(l)-50$().$(br2)Skradanie + prawy przycisk z tym przewodnikiem: pokazuje twoją reputację."
   },
   {
    "type": "patchouli:text",
-   "text": "Rangi: Obcy, Przyjaciel Sietchu (10), Brat Wody (25), Fedaykin (50).$(br2)Od 5 punktów $(l)karawany Fremenów$() wyruszają nocą na pustynię. Wymieniają wodę na przyprawę, a potem haki, stillsuity i krysnoże, zależnie od twojej rangi."
+   "text": "Rangi: Obcy, Przyjaciel Siczy (10), Brat Wody (25), Fedaykin (50).$(br2)Od 5 punktów $(l)karawany Fremenów$() wyruszają nocą na pustynię. Wymieniają wodę na przyprawę, a potem haki, filtrfraki i krisy, zależnie od twojej rangi."
   }
  ]
 }

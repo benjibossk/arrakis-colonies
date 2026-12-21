@@ -10,7 +10,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(l)Manierka$(): napełnij ją i pij z niej.$(br2)$(l)Łapacz wiatru$(): kliknij prawym przyciskiem pustą ręką, by się napić, lub pustą butelką, by ją napełnić. Działa lepiej nocą.$(br2)$(l)Pełny stillsuit$(): powoli oddaje ci wodę.$(br2)$(l)Literjon$(): wypada z pokonanych wrogów."
+   "text": "$(l)Manierka$(): napełnij ją i pij z niej.$(br2)$(l)Łapacz wiatru$(): kliknij prawym przyciskiem pustą ręką, by się napić, lub pustą butelką, by ją napełnić. Działa lepiej nocą.$(br2)$(l)Pełny filtrfrak$(): powoli oddaje ci wodę.$(br2)$(l)Literjon$(): wypada z pokonanych wrogów."
   }
  ]
 }

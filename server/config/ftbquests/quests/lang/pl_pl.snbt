@@ -1,14 +1,14 @@
 {
 	chapter.01B94C5E4622A332.title: "Woda to życie"
 	chapter.051AD8450DF572F9.title: "Woda to życie"
-	chapter.10A889870D00E141.title: "Fremen: Droga pustyni"
+	chapter.10A889870D00E141.title: "Fremeni: Droga pustyni"
 	chapter.1B01B436390A5502.title: "Woda to życie"
 	chapter.1B1EB14CED6A49FD.title: "Danina dla Imperatora"
 	chapter.1C5BAD3F170DD163.title: "Głęboka pustynia"
 	chapter.1E9502C8EB7297D7.title: "Danina dla Imperatora"
 	chapter.204E286BFC3B345F.title: "Danina dla Imperatora"
 	chapter.20AB460CED9DB537.title: "Katastrofa"
-	chapter.2AAA17A5D31BAF5E.title: "Fremen: Droga pustyni"
+	chapter.2AAA17A5D31BAF5E.title: "Fremeni: Droga pustyni"
 	chapter.2E018DB27409472D.title: "Woda to życie"
 	chapter.2E923317E523E552.title: "Przyprawa"
 	chapter.354724E76B83927B.title: "Przysięga"
@@ -29,11 +29,11 @@
 	chapter.5707320771DBEEA6.title: "Danina dla Imperatora"
 	chapter.5A68E85943B8DCCD.title: "Przyprawa"
 	chapter.60727AB373237DBF.title: "Katastrofa"
-	chapter.674E4FBBC1839779.title: "Harkonnen: Pięść Barona"
+	chapter.674E4FBBC1839779.title: "Harkonnenowie: Pięść Barona"
 	chapter.675F3E24D587BD33.title: "Przyprawa"
 	chapter.6A3C2D121E98BBAF.title: "Przyprawa"
 	chapter.6AAE5B44BB1947E2.title: "Stal i plastal"
-	chapter.6ADD8CC0DB0289A8.title: "Atreides: Zatruty lenno"
+	chapter.6ADD8CC0DB0289A8.title: "Atreidzi: Zatrute lenno"
 	chapter.6C269960FBEDCCB0.title: "Przyprawa"
 	chapter.71EB59B71CDF5D30.title: "Danina dla Imperatora"
 	chapter.768EE282C00DBEA9.title: "Przyprawa"
@@ -45,14 +45,14 @@
 	quest.005C56A9D796FE35.title: "Rosa i kaktus"
 	quest.00FBE79AA2B45007.quest_desc: ["Baron Vladimir Harkonnen odzyskał Arrakis. Załóż Carthag: żelazo, żelazo i jeszcze więcej żelaza."]
 	quest.00FBE79AA2B45007.title: "Carthag"
-	quest.01B9F9FE7723AE67.quest_desc: ["Fremen oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
+	quest.01B9F9FE7723AE67.quest_desc: ["Fremeni oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
 	quest.01B9F9FE7723AE67.title: "Destylator zmarłych"
-	quest.024532E9FDC2ABBD.quest_desc: ["Doktor Yueh wyłączył tarcze rodu. Harkonnen i przebrani Sardaukarzy atakują Arrakeen. Utrzymaj linię."]
+	quest.024532E9FDC2ABBD.quest_desc: ["Doktor Yueh wyłączył tarcze rodu. Harkonnenowie i przebrani Sardaukarzy atakują Arrakeen. Utrzymaj linię."]
 	quest.024532E9FDC2ABBD.title: "Zdrada Yueha"
 	quest.0269CC1CF0934562.quest_desc: ["Słońce zabija. Wytnij kamień i zbuduj schronienie w skale: piasek należy do czerwia."]
 	quest.0269CC1CF0934562.title: "Z dala od słońca"
 	quest.02DBCB2D0ECDD331.quest_desc: ["„Nie wolno mi się bać. Strach zabija umysł.” Lady Jessica, Bene Gesserit, uczy tego swojego syna."]
-	quest.02DBCB2D0ECDD331.title: "Litania przeciw strachowi"
+	quest.02DBCB2D0ECDD331.title: "Litania przeciwko strachowi"
 	quest.0331FC71CE9973A2.quest_desc: ["Pierwsze maszyny obozu. Podzielcie pracę: jeden górnik, jeden budowniczy."]
 	quest.0331FC71CE9973A2.title: "Stop andezytowy"
 	quest.03BBD9D5BDAB3D96.quest_desc: ["Żyzny piasek pozwala uprawiać ziemię z dala od oaz."]
@@ -61,7 +61,7 @@
 	quest.03F61E70C8B26653.title: "Rosa i kaktus"
 	quest.04031629292ED53D.quest_desc: ["Pierwsze maszyny obozu. Podzielcie pracę: jeden górnik, jeden budowniczy."]
 	quest.04031629292ED53D.title: "Stop andezytowy"
-	quest.04F5C5CAE47AF635.quest_desc: ["Doktor Yueh wyłączył tarcze rodu. Harkonnen i przebrani Sardaukarzy atakują Arrakeen. Utrzymaj linię."]
+	quest.04F5C5CAE47AF635.quest_desc: ["Doktor Yueh wyłączył tarcze rodu. Harkonnenowie i przebrani Sardaukarzy atakują Arrakeen. Utrzymaj linię."]
 	quest.04F5C5CAE47AF635.title: "Zdrada Yueha"
 	quest.059B736CCBBD4012.quest_desc: ["Odblokowuje tarczę tnącą i łożysko wiertnicze (deployer na wiertle lub łożysku mechanicznym)."]
 	quest.059B736CCBBD4012.title: "Schemat: żniwiarka"
@@ -69,7 +69,7 @@
 	quest.066F8D07641D1A12.title: "Daleka droga"
 	quest.07EAAC4B0EAA17CD.quest_desc: ["Żyzny piasek pozwala uprawiać ziemię z dala od oaz."]
 	quest.07EAAC4B0EAA17CD.title: "Piaskowa farma"
-	quest.08CCA9D396E67FE5.quest_desc: ["Mistrz Skrytobójców rodu wszędzie wącha szpiegów Harkonnenów. Wyeliminuj ich."]
+	quest.08CCA9D396E67FE5.quest_desc: ["Mistrz skrytobójców rodu wszędzie wyczuwa szpiegów Harkonnenów. Wyeliminuj ich."]
 	quest.08CCA9D396E67FE5.title: "Thufir Hawat, Mentat"
 	quest.0AF985884E4AA6E3.quest_desc: ["Jak Paul i Jessica, uciekaj ornitopterem na głęboką pustynię i dołącz do Fremenów."]
 	quest.0AF985884E4AA6E3.title: "Ucieczka na pustynię"
@@ -85,9 +85,9 @@
 	quest.0D52162F3E74981E.title: "Stukacz"
 	quest.0D6B95299309870D.quest_desc: ["Odblokowuje zaawansowaną automatyzację."]
 	quest.0D6B95299309870D.title: "Mosiądz"
-	quest.0E50CC8CEA9BF570.quest_desc: ["Fremen oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
+	quest.0E50CC8CEA9BF570.quest_desc: ["Fremeni oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
 	quest.0E50CC8CEA9BF570.title: "Destylator zmarłych"
-	quest.0FDDA57E7C2A2CF6.quest_desc: ["Kwota godna Wielkiego Rodu: potrzeba żniwiarki i całej drużyny."]
+	quest.0FDDA57E7C2A2CF6.quest_desc: ["Kontyngent godny Wielkiego Rodu: potrzeba żniwiarki i całej drużyny."]
 	quest.0FDDA57E7C2A2CF6.title: "Wielki konwój"
 	quest.0FDF8251DA4A7674.quest_desc: ["Słońce zabija. Wytnij kamień i zbuduj schronienie w skale: piasek należy do czerwia."]
 	quest.0FDF8251DA4A7674.title: "Z dala od słońca"
@@ -115,7 +115,7 @@
 	quest.18DE78698B7ED017.title: "Stukacz"
 	quest.18FA83493558510D.quest_desc: ["Zbudujcie razem łapacz wiatru: skrapla wilgoć z powietrza. To serce obozu drużyny."]
 	quest.18FA83493558510D.title: "Łapacz wiatru"
-	quest.19D98EF1F85DFACE.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Użyj schematu deployerem Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."]
+	quest.19D98EF1F85DFACE.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Zastosuj schemat deployerem z Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."]
 	quest.19D98EF1F85DFACE.title: "Schemat: ornitopter"
 	quest.1AF0534C4DDCF9E8.quest_desc: ["Wychodnie żelaza w głębokim piaskowcu."]
 	quest.1AF0534C4DDCF9E8.title: "Pustynne żelazo"
@@ -133,9 +133,9 @@
 	quest.1E35FD4D81854E0C.title: "Z dala od słońca"
 	quest.1E48D22C76C008EC.quest_desc: ["Dołącz do innych światów Imperium."]
 	quest.1E48D22C76C008EC.title: "Daleka droga"
-	quest.1E6E21707B191CDB.quest_desc: ["Mistrz Skrytobójców rodu wszędzie wącha szpiegów Harkonnenów. Wyeliminuj ich."]
+	quest.1E6E21707B191CDB.quest_desc: ["Mistrz skrytobójców rodu wszędzie wyczuwa szpiegów Harkonnenów. Wyeliminuj ich."]
 	quest.1E6E21707B191CDB.title: "Thufir Hawat, Mentat"
-	quest.1F6A1C24986688C2.quest_desc: ["Zbuduj ornitopter z Create Aeronautics (plan w księdze drużyny). Jeden pilot, jeden pasażer."]
+	quest.1F6A1C24986688C2.quest_desc: ["Złóż ornitopter z Create Aeronautics (plan w księdze drużyny). Jeden pilot, jeden pasażer."]
 	quest.1F6A1C24986688C2.title: "Ornitopter"
 	quest.20235FA7C52CD6C2.quest_desc: ["Pierwsze maszyny obozu. Podzielcie pracę: jeden górnik, jeden budowniczy."]
 	quest.20235FA7C52CD6C2.title: "Stop andezytowy"
@@ -143,27 +143,27 @@
 	quest.20EDC41CD8F85DAF.title: "Arena Feyd-Rauthy"
 	quest.21448B87B1150A60.quest_desc: ["Jedyne drewno pustyni rośnie w skalnych zagłębieniach. Posadź je na nowo."]
 	quest.21448B87B1150A60.title: "Mesquite"
-	quest.22D0E7757C13A35C.quest_desc: ["Glossu Rabban wyciska Arrakis dla Barona. Wymuś przyprawę, całą."]
+	quest.22D0E7757C13A35C.quest_desc: ["Glossu Rabban wyciska Arrakis dla Barona. Wyciśnij z niej całą przyprawę."]
 	quest.22D0E7757C13A35C.title: "Rabban Bestia"
-	quest.23457BBEC6E89400.quest_desc: ["Fremen oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
+	quest.23457BBEC6E89400.quest_desc: ["Fremeni oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
 	quest.23457BBEC6E89400.title: "Destylator zmarłych"
 	quest.234C6C4EC719FD8E.quest_desc: ["„Powolne ostrze przenika tarczę.” Tarcza i miecz: ćwicz powolne uderzenia."]
 	quest.234C6C4EC719FD8E.title: "Lekcje Gurneya Hallecka"
 	quest.23D0C1DE685A4008.quest_desc: ["Wydajność przede wszystkim: żniwiarka nigdy nie staje, nawet gdy nadciąga czerw."]
 	quest.23D0C1DE685A4008.title: "Żniwiarki Barona"
-	quest.24675060C914A5FF.quest_desc: ["Glossu Rabban wyciska Arrakis dla Barona. Wymuś przyprawę, całą."]
+	quest.24675060C914A5FF.quest_desc: ["Glossu Rabban wyciska Arrakis dla Barona. Wyciśnij z niej całą przyprawę."]
 	quest.24675060C914A5FF.title: "Rabban Bestia"
-	quest.25380D764051B8AB.quest_desc: ["„Ani jeden Fremen nie może zostać przy życiu.” Oczyść pustynię z jej rabusiów."]
+	quest.25380D764051B8AB.quest_desc: ["„Ani jeden Fremen nie może pozostać przy życiu.” Oczyść pustynię z jej łupieżców."]
 	quest.25380D764051B8AB.title: "Czystka na pustyni"
-	quest.25ED37DA386A1716.quest_desc: ["Woda zmarłych staje się pierścieniami, które Fremen noszą jak bogactwo. Wykuj swój pierwszy pierścień."]
+	quest.25ED37DA386A1716.quest_desc: ["Woda zmarłych staje się pierścieniami, które Fremeni noszą jak bogactwo. Wykuj swój pierwszy pierścień."]
 	quest.25ED37DA386A1716.title: "Pierścienie wody"
 	quest.2666BB2268E060A3.quest_desc: ["Woda Życia, trucizna przyprawy przemieniona przez Wielebną Matkę, otwiera drzwi do prekognicji. Plemię nadaje ci tajne imię."]
 	quest.2666BB2268E060A3.title: "Usul, Muad'Dib"
-	quest.26F659912D7A1040.quest_desc: ["Wolny lud pustyni. Stilgar, naib Sietchu Tabr, strzeże tajemnicy wody i Shai-Huluda. Fremen czekają na Lisan al-Gaiba, tego, który odmieni Arrakis. Zaczynasz jako Przyjaciel Sietchu (+15)."]
-	quest.26F659912D7A1040.title: "Przysięga: Fremen"
+	quest.26F659912D7A1040.quest_desc: ["Wolny lud pustyni. Stilgar, naib Siczy Tabr, strzeże tajemnicy wody i Shai-Huluda. Fremeni czekają na Lisan al-Gaiba, tego, który odmieni Arrakis. Zaczynasz jako Przyjaciel Siczy (+15)."]
+	quest.26F659912D7A1040.title: "Przysięga: Fremeni"
 	quest.2B1030004189B3ED.quest_desc: ["Na Arrakis nie ma otwartej wody: trzeba ją pozyskiwać. Zdobądź jej dość, by się nie odwodnić."]
 	quest.2B1030004189B3ED.title: "Rosa i kaktus"
-	quest.2B2D2F84336F4868.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Użyj schematu deployerem Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."]
+	quest.2B2D2F84336F4868.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Zastosuj schemat deployerem z Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."]
 	quest.2B2D2F84336F4868.title: "Schemat: ornitopter"
 	quest.2CF32AD678E85758.quest_desc: ["Żniwiarka zbiera piasek z przyprawą na swoich gąsienicach. Duży projekt dla całej drużyny."]
 	quest.2CF32AD678E85758.title: "Żniwiarka"
@@ -177,11 +177,11 @@
 	quest.2F1B68E2703BA843.title: "Stukacz"
 	quest.2FD9B57FAFEC16FB.quest_desc: ["Imperator żąda przyprawy z Arrakis. Każda dostawa daniny zeruje podatek imperialny: bez daniny przez trzy dni lądują Sardaukarzy. Dostarcz ją Gildii Kosmicznej: w zamian sprzedaje swoje schematy. Bez schematu nie ma zaawansowanej technologii. Dostarczona przyprawa zostaje zużyta."]
 	quest.2FD9B57FAFEC16FB.title: "Dekret imperialny"
-	quest.313B5034F4F8E14E.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Użyj schematu deployerem Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."]
+	quest.313B5034F4F8E14E.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Zastosuj schemat deployerem z Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."]
 	quest.313B5034F4F8E14E.title: "Schemat: ornitopter"
 	quest.314AB4A5EADC466D.quest_desc: ["Czerw podąża za wibracjami. Stukacz odciąga go od ciebie."]
 	quest.314AB4A5EADC466D.title: "Stukacz"
-	quest.31D8F4ED2DC1FAFE.quest_desc: ["Prastary Relikt budzi się w burzy piaskowej. Szarżuje, tratuje i przyzywa monolity: zachowaj mobilność, uderzajcie razem."]
+	quest.31D8F4ED2DC1FAFE.quest_desc: ["Pradawny Relikt budzi się podczas burzy piaskowej. Szarżuje, tratuje i przyzywa monolity: zachowaj mobilność, uderzajcie razem."]
 	quest.31D8F4ED2DC1FAFE.title: "Strażnik Piasku"
 	quest.32304257B6A3441B.quest_desc: ["Imperator żąda przyprawy z Arrakis. Każda dostawa daniny zeruje podatek imperialny: bez daniny przez trzy dni lądują Sardaukarzy. Dostarcz ją Gildii Kosmicznej: w zamian sprzedaje swoje schematy. Bez schematu nie ma zaawansowanej technologii. Dostarczona przyprawa zostaje zużyta."]
 	quest.32304257B6A3441B.title: "Dekret imperialny"
@@ -194,14 +194,14 @@
 	quest.352F177D20CD5E91.quest_desc: ["Pierwsze maszyny obozu. Podzielcie pracę: jeden górnik, jeden budowniczy."]
 	quest.352F177D20CD5E91.title: "Stop andezytowy"
 	quest.35335908BEAF13D9.quest_desc: ["Książę Leto otrzymał Arrakis od Imperatora: zatruty dar. Z Thufirem Hawatem, Gurneyem Halleckiem i Duncanem Idaho utrzymaj Arrakeen i zdobądź zaufanie Fremenów."]
-	quest.35335908BEAF13D9.title: "Przysięga: Ród Atreides"
-	quest.3777A45EDA08D365.quest_desc: ["Książę pragnie sojuszu z „pustynną potęgą”. Duncan udaje się do sietchu: ofiaruj wodę Fremenom."]
+	quest.35335908BEAF13D9.title: "Przysięga: Ród Atreidów"
+	quest.3777A45EDA08D365.quest_desc: ["Książę pragnie sojuszu z „pustynną potęgą”. Duncan udaje się do siczy: ofiaruj wodę Fremenom."]
 	quest.3777A45EDA08D365.title: "Duncan Idaho wśród Fremenów"
 	quest.39C1A05680CFDFB3.quest_desc: ["Zbudujcie razem łapacz wiatru: skrapla wilgoć z powietrza. To serce obozu drużyny."]
 	quest.39C1A05680CFDFB3.title: "Łapacz wiatru"
 	quest.39DD85FE07065CAF.quest_desc: ["Dołącz do innych światów Imperium."]
 	quest.39DD85FE07065CAF.title: "Daleka droga"
-	quest.3A25AD7691D8E632.quest_desc: ["Liet-Kynes, planetolog, śnił o zielonej Arrakis: łapacze wiatru, obsadzone wydmy, woda ukryta w basenach sietchu."]
+	quest.3A25AD7691D8E632.quest_desc: ["Liet-Kynes, planetolog, śnił o zielonej Arrakis: łapacze wiatru, obsadzone wydmy, woda ukryta w basenach siczy."]
 	quest.3A25AD7691D8E632.title: "Sen Kynesa"
 	quest.3AA87D0305F791A8.quest_desc: ["Ostateczna próba Fremenów: ujeżdżanie czerwia."]
 	quest.3AA87D0305F791A8.title: "Haki Twórcy"
@@ -210,16 +210,16 @@
 	quest.3BBD95FC0BFB377F.quest_desc: ["Bratanek Barona walczy na arenie na Giedi Prime. Zabij bestię jego godną."]
 	quest.3BBD95FC0BFB377F.title: "Arena Feyd-Rauthy"
 	quest.3C07A87C090885C8.quest_desc: ["„Nie wolno mi się bać. Strach zabija umysł.” Lady Jessica, Bene Gesserit, uczy tego swojego syna."]
-	quest.3C07A87C090885C8.title: "Litania przeciw strachowi"
+	quest.3C07A87C090885C8.title: "Litania przeciwko strachowi"
 	quest.3C16BA786A2E6E41.quest_desc: ["Książę Leto obejmuje w posiadanie Rezydencję w Arrakeen. Wszyscy wiedzą, że to pułapka: wznieś mury mimo to."]
 	quest.3C16BA786A2E6E41.title: "Arrakeen"
-	quest.3C6780F40F77C32B.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Użyj schematu deployerem Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."]
+	quest.3C6780F40F77C32B.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Zastosuj schemat deployerem z Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."]
 	quest.3C6780F40F77C32B.title: "Schemat: ornitopter"
 	quest.3CA7CD5CFFAF84DB.quest_desc: ["Baron Vladimir Harkonnen odzyskał Arrakis. Załóż Carthag: żelazo, żelazo i jeszcze więcej żelaza."]
 	quest.3CA7CD5CFFAF84DB.title: "Carthag"
 	quest.3DD8777DE1F52FCE.quest_desc: ["Odblokowuje tarczę tnącą i łożysko wiertnicze (deployer na wiertle lub łożysku mechanicznym)."]
 	quest.3DD8777DE1F52FCE.title: "Schemat: żniwiarka"
-	quest.3ED5CC27BD2F2A20.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Użyj schematu deployerem Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."]
+	quest.3ED5CC27BD2F2A20.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Zastosuj schemat deployerem z Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."]
 	quest.3ED5CC27BD2F2A20.title: "Schemat: ornitopter"
 	quest.3EE530727111B270.quest_desc: ["Czerw podąża za wibracjami. Stukacz odciąga go od ciebie."]
 	quest.3EE530727111B270.title: "Stukacz"
@@ -227,25 +227,25 @@
 	quest.3F141E4CEC489F6E.title: "Daleka droga"
 	quest.3F4A519F0F039733.quest_desc: ["Dowód, że stanąłeś naprzeciw Shai-Huluda."]
 	quest.3F4A519F0F039733.title: "Zęby czerwia"
-	quest.3F7644FB24B56E86.quest_desc: ["Schematy zostały kupione: Gildia ci ufa. Teraz potrzebujesz żniwiarki, by sprostać kwotom."]
+	quest.3F7644FB24B56E86.quest_desc: ["Schematy zostały kupione: Gildia ci ufa. Teraz potrzebujesz żniwiarki, by sprostać kontyngentom."]
 	quest.3F7644FB24B56E86.title: "Łaska Imperatora"
 	quest.4043FFA70DD8D043.quest_desc: ["Pierwsze maszyny obozu. Podzielcie pracę: jeden górnik, jeden budowniczy."]
 	quest.4043FFA70DD8D043.title: "Stop andezytowy"
-	quest.406DDD61C41BDD02.quest_desc: ["Próba, która z chłopca czyni mężczyznę: postaw stukacz, poczekaj na Twórcę, zaczep haki i jedź. Zaznacz, gdy cała drużyna to zrobi."]
+	quest.406DDD61C41BDD02.quest_desc: ["Próba, która z chłopca czyni mężczyznę: postaw stukacz, poczekaj na Twórcę, zaczep haki i jedź. Odhacz zadanie, gdy cała drużyna ma to za sobą."]
 	quest.406DDD61C41BDD02.title: "Ujeżdżaj Shai-Huluda"
 	quest.4090B42DAB67E5A2.quest_desc: ["Zlecenie powtarzalne: każdy ładunek przyprawy wysłany poza planetę przynosi materiały od Imperium."]
 	quest.4090B42DAB67E5A2.title: "Eksport międzygwiezdny"
 	quest.40CE22BF612F9450.quest_desc: ["Słońce zabija. Wytnij kamień i zbuduj schronienie w skale: piasek należy do czerwia."]
 	quest.40CE22BF612F9450.title: "Z dala od słońca"
 	quest.4106348254AC6E83.quest_desc: ["Kombinezon odzyskuje wodę z ciała. Wyposaż całą drużynę."]
-	quest.4106348254AC6E83.title: "Stillsuit"
+	quest.4106348254AC6E83.title: "Filtrfrak"
 	quest.4176DDC33AB02C17.quest_desc: ["Gildia żąda statku godnego swego miana."]
 	quest.4176DDC33AB02C17.title: "Stal Gildii"
-	quest.41EB244419316E85.quest_desc: ["Fremen oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
+	quest.41EB244419316E85.quest_desc: ["Fremeni oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
 	quest.41EB244419316E85.title: "Destylator zmarłych"
 	quest.42A7888FD7787B0A.quest_desc: ["Żyzny piasek pozwala uprawiać ziemię z dala od oaz."]
 	quest.42A7888FD7787B0A.title: "Piaskowa farma"
-	quest.4328F9310D3682A8.quest_desc: ["Fremen oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
+	quest.4328F9310D3682A8.quest_desc: ["Fremeni oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
 	quest.4328F9310D3682A8.title: "Destylator zmarłych"
 	quest.4555EA74AAA056FB.quest_desc: ["Słońce zabija. Wytnij kamień i zbuduj schronienie w skale: piasek należy do czerwia."]
 	quest.4555EA74AAA056FB.title: "Z dala od słońca"
@@ -269,7 +269,7 @@
 	quest.4BA1C86E8D1278FA.title: "Stukacz"
 	quest.4BBD73448D51A9DC.quest_desc: ["Książę Leto obejmuje w posiadanie Rezydencję w Arrakeen. Wszyscy wiedzą, że to pułapka: wznieś mury mimo to."]
 	quest.4BBD73448D51A9DC.title: "Arrakeen"
-	quest.4BBDF8B95D80CDBA.quest_desc: ["Twoja fregata rozbiła się na Arrakis. Trzymajcie się razem: na Diunie przeżywa się grupowo. Podnieś garść piasku, by się rozeznać."]
+	quest.4BBDF8B95D80CDBA.quest_desc: ["Twoja fregata rozbiła się na Arrakis. Trzymajcie się razem: na Diunie przeżywa się w grupie. Podnieś garść piasku, by się rozejrzeć."]
 	quest.4BBDF8B95D80CDBA.title: "Rozbitkowie"
 	quest.4BEA34C5B4157D43.quest_desc: ["Imperator żąda przyprawy z Arrakis. Każda dostawa daniny zeruje podatek imperialny: bez daniny przez trzy dni lądują Sardaukarzy. Dostarcz ją Gildii Kosmicznej: w zamian sprzedaje swoje schematy. Bez schematu nie ma zaawansowanej technologii. Dostarczona przyprawa zostaje zużyta."]
 	quest.4BEA34C5B4157D43.title: "Dekret imperialny"
@@ -281,13 +281,13 @@
 	quest.519063571587273D.title: "Mesquite"
 	quest.520CD60DC2281834.quest_desc: ["Gildia otwiera swoje szlaki: eksport międzygwiezdny zostaje odblokowany. Schemat pozwala zbudować silnik rakietowy (deployer na ramie silnika)."]
 	quest.520CD60DC2281834.title: "Schemat: licencja Gildii"
-	quest.5221E0609FC927F2.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Użyj schematu deployerem Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."]
+	quest.5221E0609FC927F2.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Zastosuj schemat deployerem z Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."]
 	quest.5221E0609FC927F2.title: "Schemat: ornitopter"
 	quest.524461CDE1B45518.quest_desc: ["„Powolne ostrze przenika tarczę.” Tarcza i miecz: ćwicz powolne uderzenia."]
 	quest.524461CDE1B45518.title: "Lekcje Gurneya Hallecka"
 	quest.52EC49A887FDB1B3.quest_desc: ["Arrakis należy do tego, kto włada przyprawą. Walczą o nią trzy potęgi. Wybierz JEDNĄ: twoja przysięga otwiera jej historię, pozostałe zostają zamknięte. Ustalcie to w drużynie… albo nie."]
 	quest.52EC49A887FDB1B3.title: "Trzy drogi"
-	quest.536456760D913428.quest_desc: ["Fremen oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
+	quest.536456760D913428.quest_desc: ["Fremeni oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
 	quest.536456760D913428.title: "Destylator zmarłych"
 	quest.551480956109B486.quest_desc: ["Dołącz do innych światów Imperium."]
 	quest.551480956109B486.title: "Daleka droga"
@@ -297,14 +297,14 @@
 	quest.56770E816EBBDF82.title: "Haki Twórcy"
 	quest.57858B6E5CD51AB5.quest_desc: ["Gildia otwiera swoje szlaki: eksport międzygwiezdny zostaje odblokowany. Schemat pozwala zbudować silnik rakietowy (deployer na ramie silnika)."]
 	quest.57858B6E5CD51AB5.title: "Schemat: licencja Gildii"
-	quest.5826790906A50705.quest_desc: ["Liet-Kynes, planetolog, śnił o zielonej Arrakis: łapacze wiatru, obsadzone wydmy, woda ukryta w basenach sietchu."]
+	quest.5826790906A50705.quest_desc: ["Liet-Kynes, planetolog, śnił o zielonej Arrakis: łapacze wiatru, obsadzone wydmy, woda ukryta w basenach siczy."]
 	quest.5826790906A50705.title: "Sen Kynesa"
-	quest.5A4591F8A987D04A.quest_desc: ["Harkonnen polują na Fremenów jak na zwierzynę. Odpłać im tym samym: Fedaykin uderzają nocą."]
+	quest.5A4591F8A987D04A.quest_desc: ["Harkonnenowie polują na Fremenów jak na zwierzynę. Odpłać im tym samym: Fedaykini uderzają nocą."]
 	quest.5A4591F8A987D04A.title: "Najazd na Harkonnenów"
 	quest.5A6784D946DCEEBC.quest_desc: ["Wyślij daninę na czarny świat Harkonnenów. Baron nagradza tych, którzy dostarczają."]
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
-	quest.5B4FF523E460A015.quest_desc: ["Wolny lud pustyni. Stilgar, naib Sietchu Tabr, strzeże tajemnicy wody i Shai-Huluda. Fremen czekają na Lisan al-Gaiba, tego, który odmieni Arrakis. Zaczynasz jako Przyjaciel Sietchu (+15)."]
-	quest.5B4FF523E460A015.title: "Przysięga: Fremen"
+	quest.5B4FF523E460A015.quest_desc: ["Wolny lud pustyni. Stilgar, naib Siczy Tabr, strzeże tajemnicy wody i Shai-Huluda. Fremeni czekają na Lisan al-Gaiba, tego, który odmieni Arrakis. Zaczynasz jako Przyjaciel Siczy (+15)."]
+	quest.5B4FF523E460A015.title: "Przysięga: Fremeni"
 	quest.5B7C8C8AAA91B332.quest_desc: ["Pierwsze maszyny obozu. Podzielcie pracę: jeden górnik, jeden budowniczy."]
 	quest.5B7C8C8AAA91B332.title: "Stop andezytowy"
 	quest.5BB1CE67E6683B7B.quest_desc: ["Ostateczna próba Fremenów: ujeżdżanie czerwia."]
@@ -319,27 +319,27 @@
 	quest.5FC9E73FBB942B0A.title: "Stop andezytowy"
 	quest.602E083BF31E7A25.quest_desc: ["Przyprawa napędza całe Imperium."]
 	quest.602E083BF31E7A25.title: "Paliwo z przyprawy"
-	quest.61923CE29F455CF7.quest_desc: ["Próba, która z chłopca czyni mężczyznę: postaw stukacz, poczekaj na Twórcę, zaczep haki i jedź. Zaznacz, gdy cała drużyna to zrobi."]
+	quest.61923CE29F455CF7.quest_desc: ["Próba, która z chłopca czyni mężczyznę: postaw stukacz, poczekaj na Twórcę, zaczep haki i jedź. Odhacz zadanie, gdy cała drużyna ma to za sobą."]
 	quest.61923CE29F455CF7.title: "Ujeżdżaj Shai-Huluda"
 	quest.61D8CE4DD3CF0564.quest_desc: ["Jedyne drewno pustyni rośnie w skalnych zagłębieniach. Posadź je na nowo."]
 	quest.61D8CE4DD3CF0564.title: "Mesquite"
 	quest.623632696D95576A.quest_desc: ["Przewrotny Mentat Barona chce wyeliminować przemytników, którzy sprzedają Fremenom."]
 	quest.623632696D95576A.title: "Piter de Vries"
-	quest.628A301BE06F2C59.quest_desc: ["Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremen będą cię nienawidzić (-50): ich karawany już nie przybędą."]
-	quest.628A301BE06F2C59.title: "Przysięga: Ród Harkonnen"
+	quest.628A301BE06F2C59.quest_desc: ["Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremeni będą cię nienawidzić (-50): ich karawany już nie przybędą."]
+	quest.628A301BE06F2C59.title: "Przysięga: Ród Harkonnenów"
 	quest.62BC6806E8C29DDD.quest_desc: ["Dołącz do innych światów Imperium."]
 	quest.62BC6806E8C29DDD.title: "Daleka droga"
-	quest.63857FF6B1E52720.quest_desc: ["Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremen będą cię nienawidzić (-50): ich karawany już nie przybędą."]
-	quest.63857FF6B1E52720.title: "Przysięga: Ród Harkonnen"
-	quest.63D3AB3F58728A63.quest_desc: ["Harkonnen polują na Fremenów jak na zwierzynę. Odpłać im tym samym: Fedaykin uderzają nocą."]
+	quest.63857FF6B1E52720.quest_desc: ["Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremeni będą cię nienawidzić (-50): ich karawany już nie przybędą."]
+	quest.63857FF6B1E52720.title: "Przysięga: Ród Harkonnenów"
+	quest.63D3AB3F58728A63.quest_desc: ["Harkonnenowie polują na Fremenów jak na zwierzynę. Odpłać im tym samym: Fedaykini uderzają nocą."]
 	quest.63D3AB3F58728A63.title: "Najazd na Harkonnenów"
 	quest.659588CA4F030D99.quest_desc: ["Pierwsze maszyny obozu. Podzielcie pracę: jeden górnik, jeden budowniczy."]
 	quest.659588CA4F030D99.title: "Stop andezytowy"
-	quest.670903D5750F632A.quest_desc: ["Fremen oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
+	quest.670903D5750F632A.quest_desc: ["Fremeni oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
 	quest.670903D5750F632A.title: "Destylator zmarłych"
 	quest.68C8825E0DA41840.quest_desc: ["Przewrotny Mentat Barona chce wyeliminować przemytników, którzy sprzedają Fremenom."]
 	quest.68C8825E0DA41840.title: "Piter de Vries"
-	quest.6968BE64830C5B6D.quest_desc: ["Fremen mówią o przeklętej piramidzie pogrzebanej pod wydmami, gdzie śpi strażnik starszy niż Imperium. Wykonaj Oko Pustyni i rzuć je: poprowadzi cię do piramidy."]
+	quest.6968BE64830C5B6D.quest_desc: ["Fremeni mówią o przeklętej piramidzie pogrzebanej pod wydmami, gdzie śpi strażnik starszy niż Imperium. Wykonaj Oko Pustyni i rzuć je: poprowadzi cię do piramidy."]
 	quest.6968BE64830C5B6D.title: "Oko Pustyni"
 	quest.6B54F8183AA8A2CA.quest_desc: ["Odblokowuje tarczę tnącą i łożysko wiertnicze (deployer na wiertle lub łożysku mechanicznym)."]
 	quest.6B54F8183AA8A2CA.title: "Schemat: żniwiarka"
@@ -351,8 +351,8 @@
 	quest.6CDE29D3B9723201.title: "Przeszukaj piaski"
 	quest.6D23015E16AA8684.quest_desc: ["Słońce zabija. Wytnij kamień i zbuduj schronienie w skale: piasek należy do czerwia."]
 	quest.6D23015E16AA8684.title: "Z dala od słońca"
-	quest.6E8504AC70A880C7.quest_desc: ["Święte ostrze, wykute z zęba Shai-Huluda. Dobyty krysnóż nie wraca do pochwy, nie przelawszy krwi."]
-	quest.6E8504AC70A880C7.title: "Krysnóż"
+	quest.6E8504AC70A880C7.quest_desc: ["Święte ostrze wykute z zęba Shai-Huluda. Dobyty kris nie wraca do pochwy, nie przelawszy krwi."]
+	quest.6E8504AC70A880C7.title: "Kris"
 	quest.6EE09E697FF12AB2.quest_desc: ["Zlecenie powtarzalne: każdy ładunek przyprawy wysłany poza planetę przynosi materiały od Imperium."]
 	quest.6EE09E697FF12AB2.title: "Eksport międzygwiezdny"
 	quest.6FD050087327BEE9.quest_desc: ["Wykonaj narzędzia z piaskowca Arrakis."]
@@ -361,19 +361,19 @@
 	quest.700B4778008F7649.title: "Literjon"
 	quest.709DB3EC9531103A.quest_desc: ["Odblokowuje tarczę tnącą i łożysko wiertnicze (deployer na wiertle lub łożysku mechanicznym)."]
 	quest.709DB3EC9531103A.title: "Schemat: żniwiarka"
-	quest.70ED88E1F2B975FF.quest_desc: ["Stilgar cię obserwuje. U Fremenów woda człowieka należy do plemienia. Przynieś wodę do sietchu."]
-	quest.70ED88E1F2B975FF.title: "Sietch Tabr"
+	quest.70ED88E1F2B975FF.quest_desc: ["Stilgar cię obserwuje. U Fremenów woda człowieka należy do plemienia. Przynieś wodę do siczy."]
+	quest.70ED88E1F2B975FF.title: "Sicz Tabr"
 	quest.724023FAEE9082D7.quest_desc: ["Jedyne drewno pustyni rośnie w skalnych zagłębieniach. Posadź je na nowo."]
 	quest.724023FAEE9082D7.title: "Mesquite"
 	quest.724A9143F35043D3.quest_desc: ["Czerw podąża za wibracjami. Stukacz odciąga go od ciebie."]
 	quest.724A9143F35043D3.title: "Stukacz"
 	quest.7251904DABC063A1.quest_desc: ["Gildia Kosmiczna otwiera swoje szlaki: eksport międzygwiezdny zostaje odblokowany. Koniec dalekich podróży bez przyprawy."]
 	quest.7251904DABC063A1.title: "Licencja eksportowa Gildii"
-	quest.7430BDEA390E016B.quest_desc: ["Metal Imperium. Rafinujcie rudę wspólnie, to trwa."]
+	quest.7430BDEA390E016B.quest_desc: ["Metal Imperium. Rafinujcie rudę wspólnie — to trochę trwa."]
 	quest.7430BDEA390E016B.title: "Plastal"
-	quest.744BD355C84F3DB2.quest_desc: ["Naszyjnik, który budzi Strażnika Piasku. Użyj go dopiero, gdy cała drużyna będzie uzbrojona i zebrana: kliknij prawym przyciskiem śpiącego kolosa."]
+	quest.744BD355C84F3DB2.quest_desc: ["Naszyjnik, który budzi Strażnika Piasku. Użyj go dopiero, gdy cała drużyna będzie uzbrojona i zebrana: kliknij prawym przyciskiem na śpiącego kolosa."]
 	quest.744BD355C84F3DB2.title: "Naszyjnik Pustyni"
-	quest.752100E0E2CF1AE7.quest_desc: ["Imperator żąda przyprawy z Arrakis. Kto dostarczy swoją kwotę, zyska łaskę Złotego Tronu; kto zawiedzie, ujrzy nadciągających Sardaukarów."]
+	quest.752100E0E2CF1AE7.quest_desc: ["Imperator żąda przyprawy z Arrakis. Kto dostarczy swój kontyngent, zyska łaskę Złotego Tronu; kto zawiedzie, ujrzy nadciągających Sardaukarów."]
 	quest.752100E0E2CF1AE7.title: "Dekret imperialny"
 	quest.75AF733DB0BF797D.quest_desc: ["Dowód, że stanąłeś naprzeciw Shai-Huluda."]
 	quest.75AF733DB0BF797D.title: "Zęby czerwia"
@@ -381,18 +381,18 @@
 	quest.766F9F22BD96E01E.title: "Daleka droga"
 	quest.773ED1FE7CFDD4F4.quest_desc: ["Ostateczna próba Fremenów: ujeżdżanie czerwia."]
 	quest.773ED1FE7CFDD4F4.title: "Haki Twórcy"
-	quest.7797C6A7EF09050C.quest_desc: ["Kwota godna Wielkiego Rodu: żniwiarka, carryall i cała drużyna na piasku."]
+	quest.7797C6A7EF09050C.quest_desc: ["Kontyngent godny Wielkiego Rodu: żniwiarka, carryall i cała drużyna na piasku."]
 	quest.7797C6A7EF09050C.title: "Wielki konwój"
 	quest.77FBC97C0C879CB8.quest_desc: ["Zbudujcie razem łapacz wiatru: skrapla wilgoć z powietrza. To serce obozu drużyny."]
 	quest.77FBC97C0C879CB8.title: "Łapacz wiatru"
 	quest.783D684761EC5511.quest_desc: ["Dowód, że stanąłeś naprzeciw Shai-Huluda."]
 	quest.783D684761EC5511.title: "Zęby czerwia"
-	quest.794853A4E5854B35.quest_desc: ["Wyrzut przyprawy zawsze przyciąga czerwia. Wypatrujący, kilku zbieraczy i odejście, zanim się pojawi."]
+	quest.794853A4E5854B35.quest_desc: ["Wyrzut przyprawy zawsze przyciąga czerwia. Czujka, kilku zbieraczy i szybki odwrót, zanim się pojawi."]
 	quest.794853A4E5854B35.title: "Pierwsze żniwa"
 	quest.796F2F3377672667.quest_desc: ["Jak Paul i Jessica, uciekaj ornitopterem na głęboką pustynię i dołącz do Fremenów."]
 	quest.796F2F3377672667.title: "Ucieczka na pustynię"
-	quest.7A9E5264B3593AC9.quest_desc: ["Święte ostrze, wykute z zęba Shai-Huluda. Dobyty krysnóż nie wraca do pochwy, nie przelawszy krwi."]
-	quest.7A9E5264B3593AC9.title: "Krysnóż"
+	quest.7A9E5264B3593AC9.quest_desc: ["Święte ostrze wykute z zęba Shai-Huluda. Dobyty kris nie wraca do pochwy, nie przelawszy krwi."]
+	quest.7A9E5264B3593AC9.title: "Kris"
 	quest.7AEEED8C1C884531.quest_desc: ["Imperator żąda przyprawy z Arrakis. Każda dostawa daniny zeruje podatek imperialny: bez daniny przez trzy dni lądują Sardaukarzy. Dostarcz ją Gildii Kosmicznej: w zamian sprzedaje swoje schematy. Bez schematu nie ma zaawansowanej technologii. Dostarczona przyprawa zostaje zużyta."]
 	quest.7AEEED8C1C884531.title: "Dekret imperialny"
 	quest.7B979F6068F4E3C1.quest_desc: ["Dowód, że stanąłeś naprzeciw Shai-Huluda."]
@@ -401,19 +401,19 @@
 	quest.7BBF9EDD63F363A9.title: "Schemat: licencja Gildii"
 	quest.7D0C3D68870EEF18.quest_desc: ["Arrakis należy do tego, kto włada przyprawą. Walczą o nią trzy potęgi. Wybierz JEDNĄ: twoja przysięga otwiera jej historię, pozostałe zostają zamknięte. Ustalcie to w drużynie… albo nie."]
 	quest.7D0C3D68870EEF18.title: "Trzy drogi"
-	quest.7D0C8107E1E85139.quest_desc: ["Fremen oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
+	quest.7D0C8107E1E85139.quest_desc: ["Fremeni oddają wodę zmarłych plemieniu. Odzyskaj tę z pustynnych stworzeń."]
 	quest.7D0C8107E1E85139.title: "Destylator zmarłych"
 	quest.7D1570970CDE3302.quest_desc: ["Ostateczna próba Fremenów: ujeżdżanie czerwia."]
 	quest.7D1570970CDE3302.title: "Haki Twórcy"
 	quest.7D8DC557A60D86B4.quest_desc: ["Odblokowuje tarczę tnącą i łożysko wiertnicze (deployer na wiertle lub łożysku mechanicznym)."]
 	quest.7D8DC557A60D86B4.title: "Schemat: żniwiarka"
-	quest.7ECC0A40F196DB86.quest_desc: ["Stilgar cię obserwuje. U Fremenów woda człowieka należy do plemienia. Przynieś wodę do sietchu."]
-	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
-	quest.7ECFCB3501A1D549.quest_desc: ["Woda zmarłych staje się pierścieniami, które Fremen noszą jak bogactwo. Wykuj swój pierwszy pierścień."]
+	quest.7ECC0A40F196DB86.quest_desc: ["Stilgar cię obserwuje. U Fremenów woda człowieka należy do plemienia. Przynieś wodę do siczy."]
+	quest.7ECC0A40F196DB86.title: "Sicz Tabr"
+	quest.7ECFCB3501A1D549.quest_desc: ["Woda zmarłych staje się pierścieniami, które Fremeni noszą jak bogactwo. Wykuj swój pierwszy pierścień."]
 	quest.7ECFCB3501A1D549.title: "Pierścienie wody"
 	quest.7EEEF101901E719A.quest_desc: ["Odblokowuje regulowany palnik i wciągarkę (deployer na palniku blaze lub bloczku linowym)."]
 	quest.7EEEF101901E719A.title: "Schemat: carryall"
-	quest.7F8E70B9B8C389CE.quest_desc: ["Podzielcie łup kolosa: burzę piaskową w butelce i czaszkę Reliktu."]
+	quest.7F8E70B9B8C389CE.quest_desc: ["Podzielcie się łupem kolosa: burzą piaskową w butelce i czaszką Reliktu."]
 	quest.7F8E70B9B8C389CE.title: "Relikty Strażnika"
 	quest.7FD12B09A3C27A69.quest_desc: ["Fundament całego przemysłu Create."]
 	quest.7FD12B09A3C27A69.title: "Prasa mechaniczna"

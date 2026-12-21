@@ -7,7 +7,7 @@
   {
    "type": "patchouli:text",
    "title": "Idź bez rytmu",
-   "text": "Shai-Hulud słyszy równe kroki. Na piasku $(l)bieg$(), $(l)skakanie$() lub długi marsz $(l)w linii prostej$() go przyciągają.$(br2)Chodź jak Fremen: często zmieniaj kierunek, rób przerwy, poruszaj się skradając. Komunikat ostrzeże cię, gdy twoje kroki staną się zbyt równe."
+   "text": "Shai-Hulud słyszy równe kroki. Na piasku $(l)bieg$(), $(l)skakanie$() lub długi marsz $(l)w linii prostej$() go przyciągają.$(br2)Chodź jak Fremen: często zmieniaj kierunek, rób przerwy, poruszaj się, skradając. Komunikat ostrzeże cię, gdy twoje kroki staną się zbyt równe."
   },
   {
    "type": "patchouli:text",
@@ -16,7 +16,7 @@
   {
    "type": "patchouli:text",
    "title": "Miękki piasek",
-   "text": "Jasny i drobny, pochłania stopy: poruszasz się bardzo wolno, a bez uwagi opadasz z sił.$(br2)Obejdź go lub przejdź skradając się, by zachować siły. Łopata zbiera oba rodzaje."
+   "text": "Jasny i drobny, pochłania stopy: poruszasz się bardzo wolno, a bez uwagi opadasz z sił.$(br2)Obejdź go lub przejdź, skradając się, by zachować siły. Łopata zbiera oba rodzaje."
   }
  ]
 }
