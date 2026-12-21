@@ -1,5 +1,7 @@
 # Roadmap — Dune co-op modpack (MC 1.21.1 NeoForge)
 
+**Live tracking: [Arrakis Colonies roadmap project](https://github.com/users/benjibossk/projects/1)** and the [open issues](https://github.com/benjibossk/arrakis-colonies/issues). Pick anything labelled `help wanted` or `good first issue`. The checklist below is the historical overview; the issues are the source of truth for what remains.
+
 Sources: research/01 (mods), 02 (universe), 03 (stack), 04 (lore gaps), 05 (Dune: Awakening).
 Principle: reuse existing mods and improve them with KubeJS; Create for all the tech; PvE co-op.
 
