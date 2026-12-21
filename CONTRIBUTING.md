@@ -2,6 +2,8 @@
 
 Thank you for looking. This is a small, unpaid fan project with no budget. We are looking above all for real artists, designers, modellers and mappers: AI only saves us time and never replaces talented people, and its output here is a placeholder for your work. Issues and pull requests in English or French are welcome.
 
+**Not used to GitHub, or just want to talk first? [Join the Discord](https://discord.gg/gH5Cdf4XF6).** You can share your work there and we will help you get it into the pack.
+
 ## Before you start
 
 1. Pick an issue, or open one that describes your idea.
