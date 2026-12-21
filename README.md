@@ -10,37 +10,90 @@ A cooperative, desert-planet modpack for Minecraft 1.21.1 (NeoForge 21.1.268), i
 
 Free and non-commercial. Work in progress, not a finished release.
 
-## The idea
+## The vision
 
-A PvE co-op adventure on a waterless desert planet.
+A co-op (or solo) adventure where you found a colony for a Great House on a waterless desert planet, grow it with MineColonies, build machines and flying craft with Create, and travel between the worlds of the Houses. Full text: [docs/VISION.md](docs/VISION.md).
 
-- You found and run colonies with MineColonies, and build machines with Create.
-- Spice is the currency of progression: tribute, schematics bought with spice, and raids if the tribute is late.
-- Quests (FTB Quests) are organised by Great House, and follow different versions of the story of Dune (book, films), chosen at the start.
-- Raiders, inhabitants and guards wear the look of their House, drawn in 3D layers over the vanilla models.
+- **Pick a House.** It decides your spawn world, your look, your quest chapter and your skill tree (skills are per player).
+- **One world per House.** Arrakis is the hub. Caladan, Giedi Prime and Kaitain are the home worlds. Travel is by ship, and the Spacing Guild sells safe routes and portals for spice.
+- **Spice is the economy.** Tribute, schematics bought with spice, raids if the tribute is late.
+- **Machines and flight.** Create builds water, power and spice harvesting. Create Aeronautics builds ornithopters and ships.
+- **Stories.** Quests (FTB Quests) follow the books first, then the recent films and the TV series, adapted so the game stays playable.
+- **People first.** We look for real artists, designers and mappers. AI is a stopgap.
 
-## Current state
+## Current state, honestly
 
 ![State](docs/img/status.png)
 
-| Part | State |
-| --- | --- |
-| Harkonnen village "Giedi" | 23 of 23 buildings placed, 25 inhabitants |
-| Harkonnen and Sardaukar raiders with 3D armour | Checked in game |
-| Harkonnen inhabitants with 3D outfits and roleplay names | Done for Harkonnen |
-| Banners and flagpoles (pennants, standards) | Done |
-| 3D weapons built in layers | Done, one JSON per weapon [TO VERIFY: in-game check status per weapon] |
-| Colony combat, colonist work, spice blows, reputation | Written, not verified |
-| Server load with several players | Not measured |
-| Buildings for the other Houses (Atreides, Fremen, Corrino, smugglers) | Not started |
+**Almost everything finished so far is Harkonnen.** The other Houses have a first pass of 3D outfits and banners that is not yet verified in game, and nothing else. Scores below are 0 (nothing) to 3 (finished), taken from the files, not from play tests. Details and the full task list per House: [docs/GAPS.md](docs/GAPS.md).
 
-Planned features are in `ROADMAP.md`. Do not read them as finished.
+| House | Citizens | Armour | Weapons | Banners | Buildings, camps | Quests | World | Ships |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Harkonnen | 3 | 3 | 3 | 3 | 2 | 2 | 1 | 0 |
+| Atreides | 1 | 1 | 2 | 2 | 0 | 2 | 1 | 0 |
+| Fremen | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 0 |
+| Corrino / Sardaukar | 1 | 1 | 2 | 2 | 0 | 0 | 1 | 0 |
+| Smugglers | 1 | 1 | 2 | 2 | 0 | 0 | 0 | 0 |
+| Bene Gesserit | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Guild, Mentats, CHOAM, Saluskans | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-## The Houses
+Also missing everywhere: the home worlds are probably stubs, quests exist only in English, skills are not tied to Houses, and the colony loop (combat, work, spice blows, reputation) is written but not verified. Server load with several players is not measured.
 
-![Houses](docs/img/maisons.png)
+## The Houses (what exists today)
 
-Each House has its own palette, banner and gear. The visual rules are in [CONTRIBUTING.md](CONTRIBUTING.md#house-visual-charter).
+Each House has its own palette, banner and gear, drawn in 3D layers over the vanilla models. The visual rules are in [CONTRIBUTING.md](CONTRIBUTING.md#house-visual-charter). Every sheet shows the 12 colonist types, front and back.
+
+### Harkonnen (the only House that is mostly done)
+
+![Harkonnen](docs/img/houses_hk.png)
+
+Random faces: each citizen gets a variant from its UUID. We have 4 so far and are building at least 20 per House (issue 44).
+
+![Faces](docs/img/faces_hk.png)
+
+![Harkonnen armour](docs/img/armure_harkonnen.png)
+![Harkonnen fort](docs/img/fort_harkonnen.png)
+
+### Atreides
+
+![Atreides](docs/img/houses_at.png)
+
+### Fremen
+
+![Fremen](docs/img/houses_fr.png)
+
+### Corrino
+
+![Corrino](docs/img/houses_co.png)
+
+### Smugglers
+
+![Smugglers](docs/img/houses_ct.png)
+
+### Bene Gesserit (prototype, to redo)
+
+![Bene Gesserit](docs/img/houses_bg.png)
+
+### Banners and weapons
+
+![Banners](docs/img/drapeaux.png)
+![Weapons](docs/img/armes.png)
+
+## What must change in the pack
+
+The pack was assembled from general mods, so many items do not belong to the setting. The full per-mod audit is in [docs/MOD_AUDIT.md](docs/MOD_AUDIT.md) (66 mods). Main findings, not yet applied:
+
+- **Two competing Arrakis dimensions**: `dunemm:arrakis` next to `dune:arrakis`. Its ores (diamond, emerald) bypass the spice and water economy. Keep one.
+- **Ad Astra** has no disabled planets: Moon, Mars, Venus, Mercury and Glacio are reachable, with off-theme mobs. Restrict it to our worlds.
+- **Cataclysm**: about a hundred fantasy mobs and 15 structures. Remove or hide.
+- **TaCZ**: modern firearms (AK, M16, Glock) that the lore does not support. Replace by lore weapons (crysknife, maula pistol, lasgun, stunner) or remove.
+- **MineColonies**: raiders are pirates, pharaohs, amazons and norsemen, and the 13 Stylecolonies styles are fantasy or non-Dune. Replace by House raiders and Dune styles.
+- **Waystones** (free teleport) and **Diesel Generators** (oil) conflict with the economy. Remove or rework.
+- **Packaging**: our own jars (`dunemm`, `dune-pillards`, `dune-guide`) have no packwiz entry, so a packwiz install loses them. Two mods have duplicate version entries.
+- **Home worlds** use vanilla biomes, so villages, pillagers and Cataclysm structures can appear there.
+- **Missing for the vision**: Create Aeronautics and Dimensional Sable are not installed yet (tracked in the issues). Ad Astra already covers oxygen, rockets and planets, to be reconciled with them.
+
+Unverified points are marked as such in the audit. All of this is tracked as issues in the project board.
 
 ## What is in this repository
 
