@@ -12,14 +12,55 @@ Free and non-commercial. Work in progress, not a finished release.
 
 ## The vision
 
-A co-op (or solo) adventure where you found a colony for a Great House on a waterless desert planet, grow it with MineColonies, build machines and flying craft with Create, and travel between the worlds of the Houses. Full text: [docs/VISION.md](docs/VISION.md).
+> Found a colony for a Great House on Arrakis, grow it, build machines and craft, and travel between the worlds of Dune, the Minecraft way.
 
-- **Pick a House.** It decides your spawn world, your look, your quest chapter and your skill tree (skills are per player).
-- **One world per House.** Arrakis is the hub. Caladan, Giedi Prime and Kaitain are the home worlds. Travel is by ship, and the Spacing Guild sells safe routes and portals for spice.
-- **Spice is the economy.** Tribute, schematics bought with spice, raids if the tribute is late.
-- **Machines and flight.** Create builds water, power and spice harvesting. Create Aeronautics builds ornithopters and ships.
-- **Stories.** Quests (FTB Quests) follow the books first, then the recent films and the TV series, adapted so the game stays playable.
-- **People first.** We look for real artists, designers and mappers. AI is a stopgap.
+A co-op (or solo) PvE adventure. The full text, with the open questions, is in [docs/VISION.md](docs/VISION.md). Everything below the vision (state, gaps, tasks) is measured against it.
+
+![The vision](docs/img/vision.png)
+
+### Seven pillars
+
+1. **Co-op first.** A shared colony and a team. Solo works too. PvE only.
+2. **The colony is the loop.** MineColonies is the spine: citizens, guards, tribute.
+3. **House identity.** The House you pick changes your look, buildings, skills and quests.
+4. **Machines and flight.** Create for spice, water and power. Create Aeronautics for craft.
+5. **Several worlds.** Arrakis is home. Other worlds are reached by ship and through the Spacing Guild.
+6. **Minecraft reading of Dune.** Same themes, built from Minecraft rules so it stays playable.
+7. **People first.** AI saves time. It never replaces real artists, designers and mappers.
+
+### The loop
+
+Survive, found the colony, gather spice, pay tribute or trade, unlock, defend, build craft, reach a new world, do the House quest, then back to the colony.
+
+### One world per House
+
+![One world per House](docs/img/worlds.png)
+
+| House | Start world | Feel |
+| --- | --- | --- |
+| Harkonnen | Giedi Prime | Industrial, dark, hard |
+| Atreides | Caladan | Sea, green, calm start |
+| Corrino | Kaitain | Palace, politics, Sardaukar |
+| Fremen | Arrakis, sietch | Deep desert survival |
+| Smugglers | Arrakis free port **[proposal]** | Trade, fast craft |
+| Bene Gesserit | Wallach IX **[proposal]** | Knowledge, influence |
+
+**Travel.** You build a craft with Create Aeronautics, leave the surface and jump to another world. Paying the Spacing Guild in spice gives portals and safe routes. Without the Guild, flight is free but dangerous (raids, worms, storms). Worms attack ground machines and vibrations, not flying craft. Whether Create Aeronauten works with Ad Astra and our own dimensions is not tested yet.
+
+**Order of work.** Arrakis first, then Caladan and Giedi Prime, then the rest.
+
+### Decisions made (2026-12-21)
+
+1. Skills are per player.
+2. Each House spawns in its own world. Travel is by ship. The Guild can be paid for portals and safe routes.
+3. Each House has its own story (quest chapter).
+4. The books come first, adapted so it plays well. The recent films and the series are visual and event references.
+
+### Still open
+
+1. Does Create Aeronauten work with Ad Astra and our dimensions? (needs a test)
+2. Start worlds for Smugglers and Bene Gesserit.
+3. Price and rules of the Guild (spice per trip, safe route duration, risk of a free flight).
 
 ## Current state, honestly
 
