@@ -1,0 +1,342 @@
+# GAPS - what exists, what is missing, per House
+
+Audit of the repository state against the lore notes (`lore/connaissance/01..12`). Nothing here is invented: anything not covered by the lore notes is marked "not in lore notes". Items I could not confirm in the files are marked "unverified".
+
+## Legend
+
+Level of each axis: **0** nothing, **1** placeholder (exists, wrong or unchecked in game), **2** correct (usable, lore-consistent), **3** finished.
+
+Skills: **2D** = 2D artist (textures, emblems, portraits); **3D** = 3D modeller (Blockbench/GeckoLib, relief JSON layers); **MAP** = mapper/builder (structures, NBT, datapack worlds); **WRI** = scriptwriter (quests, dialogue, lang); **DEV** = Java/KubeJS developer.
+
+Lore file shorthand: L01 Houses, L02 ranks, L03 armour, L04 weapons, L05 stillsuit/Fremkit, L06 Fremen, L07 planets, L08 Guild/BG/Mentats/CHOAM/daily items, L09 spice and worms, L10 vehicles and architecture, L11 names and titles, L12 contradictions.
+
+## Where the state comes from
+
+| Area | Files checked |
+|---|---|
+| Citizen reliefs (3D layers) | `mods-src/dune-pillards/.../relief/*.json` (5 prefixes hk, at, fr, co, ct x 12 types = 60 files; 6 raider reliefs; 8 weapon reliefs), `_regles.json` |
+| Banners | `mods-src/dune-pillards/.../textures/drapeau/` (5 Houses), `tools/drapeaux.py`, `tools/bannieres_*.py` |
+| Generators | `tools/habitants_dune.py`, `armes_dune.py`, `pillards_dune.py`, `bene_gesserit.py`, `gen_fremen_village.py`, `gen_structures.py`, `build_vehicles.py`, `vehicle_designs.py`, `build_quests.py` |
+| Scripts | `pack/kubejs/server_scripts/dune_*.js` |
+| Quests | `pack/config/ftbquests/quests/chapters/` (c00..c07, c00s, c045, cf_atreides, cf_fremen, cf_harkonnen; `en_us.snbt` only) |
+| Skills | Puffish categories: bene_gesserit, ginaz, mentat, planetologue, troupier |
+| World | `datapacks/arrakis` (dimensions arrakis, caladan, giedi_prime, kaitain; 5 Arrakis biomes; 3 vehicle NBTs) |
+| Plans | `ROADMAP.md`, `PLAN.md`, `docs/VISION.md`, `docs/JOURNAL.md` |
+
+## Summary matrix
+
+| House / group | NPCs and classes | Armour | Weapons | Shields | Banners | Structures, camps | Quests | World | Vehicles, ships | Voices, names |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Harkonnen | 3 | 3 | 3 | 1 | 3 | 2 | 2 | 1 | 0 | 2 |
+| Atreides | 1 | 1 | 2 | 1 | 2 | 0 | 2 | 1 | 0 | 2 |
+| Fremen | 1 | 1 | 2 | 1 | 2 | 2 | 2 | 2 | 0 | 1 |
+| Corrino | 1 | 1 | 2 | 1 | 2 | 0 | 0 | 1 | 0 | 1 |
+| Smugglers | 1 | 1 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 1 |
+| Bene Gesserit | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| Guild | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Mentats | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CHOAM | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Sardaukar | 2 | 2 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| Saluskans | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Reading notes:
+- "NPCs and classes" = citizen reliefs for the 12 MineColonies types plus guards, not the role depth of L02.
+- "World" level 1 means a datapack dimension JSON and an Ad Astra planet entry exist for Caladan, Giedi Prime and Kaitain; I did not verify that they hold more than an empty or default generation. `VISION.md` and `JOURNAL.md` say nothing exists beyond Arrakis yet. Treat as unverified.
+- The non-Harkonnen reliefs and the `ap_*.png` armour sheets exist, but `ROADMAP.md` Phase 6 says in-game rendering is still to do. Hence level 1, not 2, for Atreides, Fremen, Corrino and Smugglers NPCs and armour.
+- No automated test or in-game check was run for this audit; levels reflect files and docs only.
+
+---
+
+## 1. Harkonnen
+
+Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colours), L02, L03 plates 01-07, L04, L10, L11.
+
+### State
+
+| Axis | Level | Evidence |
+|---|---|---|
+| NPCs and classes | 3 | 12 `hk_*` reliefs, 25 inhabitants in village "Giedi", guards mapped to barbarian / chiefbarbarian (`guardsoldat`, `guardcapitaine`) in `_regles.json` |
+| Armour | 3 | 3D Harkonnen armour done (ROADMAP Phase 6 done list) |
+| Weapons | 3 | `arme_lame_harkonnen` (black ribbed sword); lasgun/maula reliefs shared |
+| Shields | 1 | `holtzman_shield` item, `dune_survival.js`; no per-House look |
+| Banners | 3 | Full set: banner, emblem, pennant, pole, cloth; `/dune_drapeau` commands |
+| Structures, camps | 2 | Village "Giedi" 23/23 buildings; `dune_camps.js` spawns Harkonnen camps (tacz-npcs, AK47 etc.). No outposts, no Carthag |
+| Quests | 2 | Chapter `cf_harkonnen`; faction reputation `rep_harkonnen` in `dune_factions.js` |
+| World | 1 | `giedi_prime` dimension JSON (content unverified) |
+| Vehicles, ships | 0 | None |
+| Voices, names | 2 | Names in `habitants_dune.py`; no voice lines |
+
+### Missing according to the lore
+
+| # | Missing item | Lore source | Priority | Skill |
+|---|---|---|---|---|
+| 1 | Rank ladder: only trooper-to-officer is deduced; no Captain of the Guard, Master of Assassins, Warmaster, Mentat/Twisted Mentat roles | L02 "Attested" ranks | High | WRI, DEV |
+| 2 | Giedi Prime dimension content (industrial, dark, smoke) | L07 Giedi Prime; L10 architecture | High | MAP |
+| 3 | Carthag city and Arrakis outposts | L07 Carthag; ROADMAP Phase 3 and 4 | High | MAP |
+| 4 | Slip-tip and kindjal-style knives as usable items | L04 weapons table | Medium | 3D, DEV |
+| 5 | Heads: at least 20 deterministic variants per family | ROADMAP Phase 6; user request | High | 2D |
+| 6 | Hunter-seeker and lasgun as gameplay items | L04; ROADMAP Phase 5 | Medium | DEV, 3D |
+| 7 | Harkonnen vehicles (ornithopter variant, harvester) | L10 vehicles | Medium | 3D |
+| 8 | Voice lines | not in lore notes | Low | WRI |
+| 9 | Harkonnen colours settled (see contradictions) | L12 | High | WRI |
+
+---
+
+## 2. Atreides
+
+Reference: L01 (Caladan, hawk, green/black, bull's head), L02, L03 plates 08-10 (grey-black and sage green on Arrakis), L04 (short sabre, rapier), L10, L11.
+
+### State
+
+| Axis | Level | Evidence |
+|---|---|---|
+| NPCs and classes | 1 | 12 `at_*` reliefs; no guard mapping in `_regles.json` (guards fall back to citizen garde) |
+| Armour | 1 | `ap_*.png` sheets done, in-game rendering to do |
+| Weapons | 2 | `arme_lame_atreides` relief; rapier not separate (unverified) |
+| Shields | 1 | Shared item only |
+| Banners | 2 | Five textures (banner, emblem, pennant, pole, cloth) |
+| Structures, camps | 0 | None; Arrakeen unchecked in ROADMAP Phase 3/4 |
+| Quests | 2 | Chapter `cf_atreides`, reputation `rep_atreides` |
+| World | 1 | `caladan` dimension JSON (content unverified) |
+| Vehicles, ships | 0 | None |
+| Voices, names | 2 | Names in `habitants_dune.py` |
+
+### Missing according to the lore
+
+| # | Missing item | Lore source | Priority | Skill |
+|---|---|---|---|---|
+| 1 | Arrakeen residency and Atreides buildings | L07 Arrakeen; L10 architecture | High | MAP |
+| 2 | Caladan dimension (ocean, green) as start world | VISION start worlds; L07 Caladan | High | MAP |
+| 3 | In-game check and fix of Atreides NPC and armour rendering | ROADMAP Phase 6 | High | 3D |
+| 4 | Guard mapping (swordmaster, house guard, officer) | L02 deduced scale | Medium | DEV, 3D |
+| 5 | Swordmaster and rapier | L02, L04 | Medium | 3D |
+| 6 | Atreides ornithopter and vehicles | L10 | Medium | 3D |
+| 7 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
+| 8 | Standard bearers for the other Houses | ROADMAP Phase 6 | Medium | DEV |
+| 9 | Hawk / bull's head emblem consistency | L12 | Low | 2D |
+
+---
+
+## 3. Fremen
+
+Reference: L05 (stillsuit, Fremkit), L06 (sietch, Naib, water rings, deathstill), L02 (warrior, Fedaykin, Naib), L03 plates 11-13, L04 (krys, maula, thumper), L11.
+
+### State
+
+| Axis | Level | Evidence |
+|---|---|---|
+| NPCs and classes | 1 | 12 `fr_*` reliefs; no guard mapping |
+| Armour | 1 | Stillsuit and scarf sheets exist; in-game rendering to check |
+| Weapons | 2 | `arme_lame_crys`, `arme_fusil_maula` reliefs, thumper item |
+| Shields | 1 | Lore: Fremen avoid shields near worms; no distinct handling (L04) |
+| Banners | 2 | Five textures |
+| Structures, camps | 2 | `dune:fremen_village` (vanilla desert village override), biomes erg / shield_wall / salt_flats; no real sietch |
+| Quests | 2 | Chapter `cf_fremen`; Fremen reputation (ranks 0/10/25/50), caravan, maker hook |
+| World | 2 | Arrakis dimension, 5 biomes, sandworm v4, storm, windtrap |
+| Vehicles, ships | 0 | None (sandwalk not a vehicle) |
+| Voices, names | 1 | First name "Bashar" must become "Bachir" (L11, ROADMAP Phase 6) |
+
+### Missing according to the lore
+
+| # | Missing item | Lore source | Priority | Skill |
+|---|---|---|---|---|
+| 1 | Sietch structure: water rings, deathstill, communal hall | L06 | High | MAP |
+| 2 | Naib and Fedaykin roles; Fedaykin only under Muad'Dib | L02 | High | DEV, WRI |
+| 3 | Fix name "Bashar" -> "Bachir" | L11 name check | High | DEV |
+| 4 | Stillsuit parts consistent with game mechanic | L05, L12 | Medium | 3D, DEV |
+| 5 | Jubba cloak, stilltent, paracompass, sandwalk items | L05 | Medium | 3D, DEV |
+| 6 | Worm master role and Fremen merchants | ROADMAP Phase 3 | Medium | DEV |
+| 7 | Fremen vocabulary and religion in dialogue and Patchouli | L06 | Medium | WRI |
+| 8 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
+| 9 | Spitting (greeting) marked as from memory | L12 | Low | WRI |
+
+---
+
+## 4. Corrino (Imperial House)
+
+Reference: L01 (golden lion, Sardaukar from Salusa Secundus), L02 (soldier, Levenbrech, Bator, Bashar, Burseg), L03 plates 14-16 (three versions), L04 (braided-grip sword, broad dagger), L07 Kaitain, L10, L11.
+
+### State
+
+| Axis | Level | Evidence |
+|---|---|---|
+| NPCs and classes | 1 | 12 `co_*` reliefs plus `shieldmaiden`; `guardsardaukar` mapped |
+| Armour | 1 | Sheets exist, in-game rendering to check |
+| Weapons | 2 | `arme_lame_sardaukar` relief |
+| Shields | 1 | Shared item only |
+| Banners | 2 | Five textures |
+| Structures, camps | 0 | None |
+| Quests | 0 | No Corrino chapter in `chapters/` |
+| World | 1 | `kaitain` dimension JSON (content unverified) |
+| Vehicles, ships | 0 | None |
+| Voices, names | 1 | Names in generator; titles not wired |
+
+### Missing according to the lore
+
+| # | Missing item | Lore source | Priority | Skill |
+|---|---|---|---|---|
+| 1 | Corrino quest chapter and start story | VISION (Kaitain start); ROADMAP Phase 6 | High | WRI |
+| 2 | Kaitain palace dimension | L07 Kaitain; L10 architecture | High | MAP |
+| 3 | Ranks Levenbrech / Bator / Bashar / Burseg as roles (rank = mask) | L02 | Medium | DEV, 3D |
+| 4 | Three armour versions (book / film / game) selectable | L03 plates 14-16; L12 | Medium | 3D |
+| 5 | Imperial emblem (golden lion) check | L01 | Low | 2D |
+| 6 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
+
+---
+
+## 5. Smugglers
+
+Reference: L01 (Esmar and Staban Tuek, Kirab), L02 (labourer, raider, henchman, captain), L03 plates 17-19 (mismatched, no bright gold), L04 (knives), L08 (Guild passage).
+
+### State
+
+| Axis | Level | Evidence |
+|---|---|---|
+| NPCs and classes | 1 | 12 `ct_*` reliefs (prefix = contrebandiers) |
+| Armour | 1 | Sheets exist, in-game rendering to check |
+| Weapons | 2 | `arme_lame_contrebande` relief |
+| Shields | 0 | None |
+| Banners | 2 | Five textures (`contrebande`) |
+| Structures, camps | 0 | None |
+| Quests | 0 | No chapter |
+| World | 0 | Start world marked proposal only (Arrakis outskirts / free port) |
+| Vehicles, ships | 0 | None |
+| Voices, names | 1 | Names in generator |
+
+### Missing according to the lore
+
+| # | Missing item | Lore source | Priority | Skill |
+|---|---|---|---|---|
+| 1 | Decide start world and Smuggler chapter | VISION open questions | High | WRI |
+| 2 | Free port / hidden base structure | L01 Esmar Tuek; architecture not in lore notes | Medium | MAP |
+| 3 | Smuggler camp spawns in `dune_camps.js` (Harkonnen only today) | code | Medium | DEV |
+| 4 | Guild passage mechanic, marked from memory | L12 | Medium | WRI, DEV |
+| 5 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
+| 6 | Smuggler vehicles / freighters | not in lore notes | Low | 3D |
+
+---
+
+## 6. Bene Gesserit
+
+Reference: L08 (acolyte, sister, Reverend Mother, Voice, Missionaria Protectiva), L03 (black robes, veils).
+
+### State
+
+| Axis | Level | Evidence |
+|---|---|---|
+| NPCs and classes | 1 | `bene_gesserit.py` prototype GeckoLib mob; `models/bene_gesserit/` (geo, png, sheet); `bene_gesserit` skill tree (11 skills); VISION says "to redo" |
+| Armour | 0 | None |
+| Weapons | 0 | None (gom jabbar, L04, not implemented) |
+| Shields | 0 | None |
+| Banners | 0 | No BG flag texture |
+| Structures, camps | 0 | None |
+| Quests | 0 | No chapter |
+| World | 0 | Wallach IX proposal only |
+| Vehicles, ships | 0 | None |
+| Voices, names | 2 | The Voice implemented in `dune_voix.js` through the skill tag |
+
+### Missing according to the lore
+
+| # | Missing item | Lore source | Priority | Skill |
+|---|---|---|---|---|
+| 1 | Redo the BG NPC (acolyte / sister / Reverend Mother variants) | L08 | High | 3D |
+| 2 | Robes and veils armour | L03 | Medium | 3D |
+| 3 | Gom jabbar item and test scene | L04 | Medium | DEV, 3D |
+| 4 | Wallach IX start world and BG chapter | VISION proposal | Medium | MAP, WRI |
+| 5 | Missionaria Protectiva (legend seeding) as quest hook | L08 | Low | WRI |
+| 6 | BG emblem and flag | not in lore notes | Medium | 2D |
+
+---
+
+## 7. Spacing Guild, Mentats, CHOAM
+
+Reference: L08 (Navigators, Heighliners; Mentats with sapho lips; CHOAM), L10 (heighliner).
+
+### State
+
+| Group | NPCs | Other | Evidence |
+|---|---|---|---|
+| Guild | 0 | Portal and safe routes are a vision item; ship travel planned | VISION; PLAN step 7. No NPC, no flag, no heighliner model |
+| Mentats | 1 | Skill tree `mentat` (10 skills); no NPC or armour | Puffish category |
+| CHOAM | 0 | Solari currency item exists (`kubejs/data` items); no trader NPC | `solari` item; ROADMAP Phase 3 "Guild/CHOAM NPC" unchecked |
+
+### Missing according to the lore
+
+| # | Missing item | Lore source | Priority | Skill |
+|---|---|---|---|---|
+| 1 | Guild agent NPC selling travel (price open) | L08; VISION open question | High | DEV, WRI |
+| 2 | Heighliner and Navigator visuals | L08, L10 | Medium | 3D |
+| 3 | Mentat NPC (sapho lips, computation role) | L08 | Medium | 3D, DEV |
+| 4 | CHOAM trader NPC and solari economy | L08; ROADMAP Phase 3 | Medium | DEV |
+| 5 | Guild / CHOAM flags | not in lore notes | Low | 2D |
+| 6 | Suk doctor (medic type exists generically) | L08 | Low | 3D |
+
+---
+
+## 8. Sardaukar and Saluskans
+
+Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16, L07 Salusa Secundus, L12 (legions, outfit).
+
+### State
+
+| Axis | Sardaukar | Saluskans |
+|---|---|---|
+| NPCs | 2: pillagers re-skinned (norse archer / chief, 3 types) in 3D with loot tables; no Easy NPC (ROADMAP Phase 3) | 0: no entity, no text beyond lore |
+| Armour | 2: one of three versions (book / film / game) | 0 |
+| Weapons | 2: `arme_lame_sardaukar` | 0 |
+| Gameplay | 1: `dune_imperium.js` tribute and Sardaukar raid; reputation counts "Sardaukar" husks | 0 |
+| World | 0: Salusa Secundus has no dimension | 0 |
+
+### Missing according to the lore
+
+| # | Missing item | Lore source | Priority | Skill |
+|---|---|---|---|---|
+| 1 | Easy NPC Sardaukar with ranks (Bashar, Burseg etc.) | L02; ROADMAP Phase 3 | High | DEV, 3D |
+| 2 | Other two outfit versions | L03 plates 14-16; L12 | Medium | 3D |
+| 3 | Sardaukar disguised as Harkonnen event | L02 | Low | DEV, WRI |
+| 4 | Salusa Secundus world and Saluskan inhabitants | L07 | Low | MAP, 3D |
+| 5 | Decide legion count and uniform | L12 | Medium | WRI |
+
+---
+
+## Cross-cutting
+
+| Topic | State | Missing | Skill |
+|---|---|---|---|
+| Heads and variety | Reliefs are one body per type; deterministic random heads for ALL Houses, per-individual size variation: unchecked in ROADMAP Phase 6 | At least 20 heads per family (user request), seeded by citizen id; faces must differ so colonies are not repetitive | 2D, DEV |
+| Dimensions | `arrakis` plus 3 JSON stubs; 4 Ad Astra planets; whether Create Aeronautics works with Ad Astra and custom dimensions is an open question | Caladan, Giedi Prime, Kaitain content; Guild-priced travel; Wallach IX, Salusa (proposals) | MAP, DEV |
+| Ships | VISION: travel by ship, Guild sells portals and safe routes; `ornithopter`, `spice_harvester`, `carryall` NBT and voxel designs exist | Aeronautics craft for quests, heighliner, per-House vehicle skins, crusher (L10) | 3D, DEV |
+| Skills per player | 5 class trees (bene_gesserit, ginaz, mentat, planetologue, troupier); skills are per player in VISION | Not tied to Houses; per-House trees not designed. Whether class trees map to the Houses is not in lore notes | DEV, WRI |
+| Quests per House | 3 House chapters (Fremen, Atreides, Harkonnen) plus the faction choice "The Oath" (3 story lines) | Corrino, Smugglers, Bene Gesserit chapters; per story version (book / 1984 / 2021 / 2024) is unchecked in ROADMAP | WRI |
+| Translation | Quest lang only `en_us.snbt`; reputation texts, NPC and message strings in several scripts are in French | A single language policy; `fr_fr` lang for quests and Patchouli | WRI |
+| Items out of universe | Pillager textures derived from MineColonies still to replace (5 textures); `dune_camps.js` uses AK47 and tacz-npcs templateId "illagers" | Audit installed mods (TACZ guns, Create, Ad Astra, MineColonies blocks) and hide or reskin items not in the universe | DEV |
+| Sandworm | sandworm_mod 1.2.0 (GeckoLib) | Compare with "Desert Behemoths" (ROADMAP) | DEV |
+| Multiplayer | Not verified (VISION gaps) | Test with several players: reputation, skills, camps | DEV |
+
+---
+
+## Lore contradictions to settle
+
+Source: `lore/connaissance/12_contradictions_et_incertitudes.md`. Each needs a decision from the team before the matching asset is finalised.
+
+| Topic | Why it blocks | Affects |
+|---|---|---|
+| Harkonnen colours | Palette in L03 plates 01-07 vs sources | Armour, banner, NPC skins |
+| Harkonnen emblem (griffin / ram / abstract) | Three attested emblems | Banner, structures |
+| Harkonnen appearance | Book vs film | Heads, armour |
+| Kindjal | Variant disagreements | Weapon relief |
+| Sardaukar legions | Number and organisation | Easy NPC, quests |
+| Sardaukar outfit | Three versions (book / film / game) | Armour plates 14-16 |
+| Stillsuit parts | Components differ between sources | Fremen armour, mechanic |
+| Weirding module | Book vs film | Weapon, Atreides/Fremen quests |
+| Awakening alternative history | Story version | Quests per version |
+
+Items flagged as written from memory (to re-verify before shipping): spitting greeting, Kull wahad, smugglers' Guild passage, spice colour. Unconfirmed items in the same file stay "unconfirmed" until sourced.
+
+## Suggested order
+
+1. Heads and in-game verification of the Atreides, Fremen, Corrino, Smugglers NPC and armour (Phase 6 blockers, 2D + 3D).
+2. Name fix "Bashar" -> "Bachir"; settle the Harkonnen and Sardaukar contradictions.
+3. Sietch, Arrakeen, Carthag structures (mapper).
+4. Corrino, Smugglers, Bene Gesserit chapters (scriptwriter) and Guild / CHOAM NPCs (dev).
+5. Caladan, Giedi Prime, Kaitain content and Guild travel (mapper + dev).
