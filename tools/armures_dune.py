@@ -303,17 +303,19 @@ def helmet(fac):
             o.rect(7, 0, 9, 4, 'accent', 3)
             O.flanks(lambda c: (c.poly([(3, 0), (16, 0), (16, 4), (9, 4), (5, 7), (2, 5)], 'plate', 3),
                                 c.line([(5, 2), (15, 2)], 'plate', 1)))
-        elif fac == 'harkonnen':                           # black dome, copper crest, slit and drum snout
+        elif fac == 'harkonnen':                           # black dome, copper crest, green visor and wide tapered mask
             f.rect(1, 5, 15, 8, 'cloth', 0)
             f.rect(2, 6, 14, 7, 'accent', 2, 0)
             f.dots([(4, 6), (5, 6), (10, 6), (11, 6)], 'accent', 4)
-            f.poly([(3, 8), (13, 8), (14, 16), (2, 16)], 'trim', 2)
-            f.oval(4, 9, 12, 16, 'trim', 3)
-            for x, y in ((6, 10), (9, 10), (5, 12), (7, 12), (8, 12), (10, 12), (6, 14), (9, 14)):
+            f.rect(0, 8, 16, 16, 'cloth', 0, 0)
+            f.poly([(1, 8), (15, 8), (14, 12), (11, 16), (5, 16), (2, 12)], 'trim', 2)
+            f.poly([(5, 8), (11, 8), (10, 16), (6, 16)], 'trim', 3, 1, 0)
+            for x, y in ((6, 10), (8, 10), (7, 11), (9, 11), (6, 12), (8, 12), (7, 13), (9, 13)):
                 f.dots([(x, y)], 'trim', 0)
+            f.dots([(3, 11), (12, 11)], 'cloth', 0)
             H.flanks(lambda c: (c.poly([(3, 6), (12, 5), (14, 11), (12, 16), (2, 16)], 'plate', 1),
                                 c.oval(4, 6, 11, 13, 'plate', 3), c.oval(6, 8, 9, 11, 'cloth', 0),
-                                c.line([(12, 12), (15, 13)], 'trim', 2)))
+                                c.poly([(13, 8), (16, 8), (16, 13), (14, 11)], 'trim', 2)))
             b = H.on('back')
             b.oval(3, 5, 13, 15, 'plate', 3), b.oval(5, 7, 11, 13, 'cloth', 1)
             b.line([(8, 7), (8, 12)], 'plate', 3), b.line([(5, 10), (10, 10)], 'plate', 3)
@@ -393,24 +395,29 @@ def chest(fac):
     elif fac == 'harkonnen':
         f = B.on('front')
         f.poly([(0, 0), (6, 0), (8, 2), (8, 9), (4, 11), (0, 9)], 'plate', 3, 1, 1, True)
-        f.line([(1, 2), (5, 5)], 'plate', 4, True)
-        f.rect(4, 0, 12, 2, 'plate', 1)
+        f.poly([(0, 0), (5, 0), (7, 4), (4, 7), (0, 6)], 'trim', 2, 1, 1, True)   # copper yoke
+        f.rect(5, 0, 11, 2, 'plate', 1)
+        f.rect(7, 4, 9, 7, 'trim', 3), f.rect(6, 7, 10, 8, 'trim', 1, 0)
         for y in range(11, 21, 2):                         # ribbed belly
-            f.poly([(3, y), (13, y), (12, y + 2), (4, y + 2)], 'trim' if y in (13, 17) else 'plate', 2)
+            f.poly([(3, y), (13, y), (12, y + 2), (4, y + 2)], 'plate', 2)
+        f.poly([(5, 12), (11, 12), (10, 18), (6, 18)], 'trim', 2), f.line([(6, 13), (9, 13)], 'trim', 3)
         f.poly([(0, 11), (3, 11), (3, 20), (1, 21), (0, 21)], 'plate', 2, 1, 1, True)
         k = B.on('back')
         k.rect(0, 0, 16, 20, 'plate', 1)
-        k.poly([(0, 0), (3, 0), (16, 17), (16, 20), (13, 20), (0, 3)], 'plate', 3)
-        k.poly([(16, 0), (13, 0), (0, 17), (0, 20), (3, 20), (16, 3)], 'plate', 3)
-        k.oval(5, 7, 11, 13, 'trim', 2), k.oval(7, 9, 9, 11, 'cloth', 0)
+        k.poly([(0, 0), (5, 0), (5, 9), (2, 11), (0, 9)], 'plate', 3, 1, 1, True)
+        k.poly([(4, 0), (12, 0), (11, 10), (9, 12), (7, 12), (5, 10)], 'trim', 2), k.line([(8, 1), (8, 10)], 'trim', 1)
+        k.poly([(2, 13), (7, 15), (6, 17), (2, 16)], 'trim', 2, 1, 1, True)
+        k.rect(7, 13, 9, 20, 'plate', 3)
         B.flanks(lambda c: (c.rect(0, 5, 8, 20, 'plate', 1), c.tint(0, 6, 8, 20, -1, 3)))
         B.on('all').rect(0, 21, 48, 24, 'cloth', 3), B.on('front').rect(5, 20, 11, 24, 'plate', 3)
         a = A.on('all')
-        a.rect(0, 0, 32, 8, 'plate', 3), a.rect(0, 3, 32, 4, 'plate', 1, 0), a.rect(0, 6, 32, 7, 'trim', 2, 0)
-        a.rect(0, 14, 32, 21, 'plate', 2), a.tint(0, 15, 32, 20, -1, 2), a.rect(0, 18, 32, 19, 'trim', 2, 0), a.rect(0, 21, 32, 24, 'cloth', 1)
-        A.on('right').oval(0, 0, 8, 8, 'plate', 3), A.on('right').line([(2, 1), (4, 1)], 'plate', 4)
-        A.on('right').rect(2, 14, 6, 21, 'plate', 2)
-        A.t.rect(0, 0, 8, 8, 'plate', 3), A.t.oval(1, 1, 7, 7, 'plate', 4)
+        a.rect(0, 0, 32, 8, 'plate', 3), a.rect(0, 7, 32, 8, 'plate', 0, 0)
+        a.rect(0, 14, 32, 21, 'plate', 2), a.tint(0, 15, 32, 20, -1, 2), a.rect(0, 21, 32, 24, 'cloth', 1)
+        c = A.on('right')
+        c.poly([(1, 0), (7, 0), (7, 4), (4, 7), (1, 4)], 'trim', 2), c.line([(2, 1), (5, 1)], 'trim', 4)
+        c.poly([(1, 13), (7, 13), (6, 20), (2, 20)], 'trim', 2), c.line([(2, 14), (2, 18)], 'trim', 3)
+        A.on('back').rect(2, 14, 6, 20, 'trim', 1)
+        A.t.rect(0, 0, 8, 8, 'plate', 3), A.t.rect(0, 1, 5, 7, 'trim', 2)
     elif fac == 'corrino':
         b = B.on('all')
         b.rect(0, 0, 48, 20, 'plate', 2)
@@ -515,10 +522,10 @@ def boots(fac):
         f.rect(0, 17, 8, 19, 'trim', 2), f.rect(1, 19, 7, 22, 'plate', 4)
         L.on('right').rect(2, 17, 6, 19, 'accent', 2)
     elif fac == 'harkonnen':
-        f.poly([(1, 12), (7, 12), (6, 20), (2, 20)], 'plate', 3), f.rect(0, 20, 8, 22, 'trim', 2)
+        f.poly([(1, 12), (7, 12), (6, 20), (2, 20)], 'plate', 3), f.rect(0, 20, 8, 22, 'plate', 4)
         for y in (14, 17):
             L.on('right').rect(0, y, 8, y + 1, 'plate', 0, 0), L.on('left').rect(0, y, 8, y + 1, 'plate', 0, 0)
-            L.on('back').rect(0, y, 8, y + 1, 'trim', 2, 0)
+            L.on('back').rect(0, y, 8, y + 1, 'plate', 0, 0)
     elif fac == 'corrino':
         a.line([(0, 16), (31, 16)], 'trim', 2)
         f.rect(1, 17, 7, 20, 'plate', 3), f.rect(0, 20, 8, 21, 'trim', 3, 0)
@@ -554,8 +561,9 @@ def leggings(fac):
             c.rect(1, 9, 7, 14, 'plate', 4), c.rect(2, 11, 6, 12, 'plate', 1, 0), c.rect(1, 15, 7, 20, 'plate', 2)
             L.on('right').rect(3, 3, 5, 6, 'accent', 2)
         elif fac == 'harkonnen':
-            c.oval(0, 8, 8, 15, 'plate', 4), c.rect(2, 10, 6, 12, 'trim', 2), c.poly([(1, 15), (7, 15), (6, 21), (2, 21)], 'plate', 2)
-            L.on('all').rect(0, 6, 32, 7, 'trim', 1, 0)
+            c.rect(0, 7, 8, 8, 'plate', 0, 0), c.poly([(0, 8), (8, 8), (7, 14), (1, 14)], 'trim', 2), c.line([(2, 9), (5, 9)], 'trim', 4)
+            c.poly([(1, 15), (7, 15), (6, 21), (2, 21)], 'plate', 2)
+            L.on('right').poly([(1, 9), (7, 9), (6, 13), (2, 13)], 'trim', 1), L.on('right').line([(3, 1), (3, 6)], 'plate', 3)
         else:
             c.poly([(4, 8), (8, 11), (4, 15), (0, 11)], 'plate', 4), c.line([(4, 9), (4, 13)], 'trim', 2), c.line([(3, 9), (3, 13)], 'trim', 3)
             c.rect(1, 15, 7, 21, 'plate', 2), c.line([(1, 8), (6, 8)], 'trim', 3)
@@ -616,9 +624,10 @@ def ic_helmet(c, fac):
         c.poly([(7, 13), (25, 13), (24, 18), (8, 18)], 'cloth', 0)
         c.rect(9, 15, 23, 16, 'accent', 2, 0), c.dots([(12, 15), (13, 15), (18, 15), (19, 15)], 'accent', 4)
         c.poly([(14, 1), (18, 1), (17, 13), (15, 13)], 'trim', 3)
-        c.poly([(10, 18), (22, 18), (24, 30), (8, 30)], 'trim', 1)
-        c.oval(10, 19, 22, 31, 'trim', 3)
-        c.dots([(13, 21), (16, 21), (18, 21), (12, 24), (15, 24), (16, 24), (19, 24), (13, 27), (15, 27), (18, 27)], 'trim', 0)
+        c.poly([(7, 18), (25, 18), (24, 25), (19, 31), (13, 31), (8, 25)], 'trim', 2)
+        c.poly([(12, 18), (20, 18), (18, 31), (14, 31)], 'trim', 3, 1, 0)
+        c.dots([(14, 20), (16, 20), (18, 20), (13, 22), (15, 22), (17, 22), (14, 24), (16, 24), (18, 24), (15, 26), (17, 26)], 'trim', 0)
+        c.line([(9, 22), (10, 22)], 'cloth', 0, True)
     elif fac == 'corrino':
         c.poly([(16, 2), (23, 4), (27, 11), (31, 24), (26, 28), (22, 22), (10, 22), (6, 28), (1, 24), (5, 11), (9, 4)], 'plate', 3)
         c.poly([(5, 13), (9, 14), (8, 26), (6, 28), (1, 24)], 'plate', 2, 1, 1, True)
@@ -676,14 +685,16 @@ def ic_chest(c, fac):
         c.line([(2, 10), (8, 8)], 'plate', 1, True), c.rect(4, 6, 7, 8, 'accent', 3, 1, 1, True)
         stamp(c, HAWK, 18, 10, 'accent', 4)
     elif fac == 'harkonnen':
-        c.poly([(3, 10), (9, 10), (9, 24), (4, 25), (2, 18)], 'plate', 1, 1, 1, True), c.tint(2, 16, 9, 25, 1, 2, 'y', True), c.line([(3, 20), (8, 19)], 'trim', 2, True)
+        c.poly([(3, 10), (9, 10), (9, 24), (4, 25), (2, 18)], 'plate', 1, 1, 1, True)
+        c.poly([(3, 17), (8, 16), (8, 23), (4, 24)], 'trim', 2, 1, 1, True)
         c.poly([(8, 5), (24, 5), (25, 18), (22, 30), (10, 30), (7, 18)], 'plate', 1)
-        for i, y in enumerate(range(17, 29, 3)):
-            c.poly([(10, y), (22, y), (21, y + 3), (11, y + 3)], 'trim' if i % 2 else 'plate', 2)
+        for y in range(18, 30, 3):
+            c.poly([(10, y), (22, y), (21, y + 3), (11, y + 3)], 'plate', 2)
         c.poly([(8, 7), (14, 5), (16, 8), (16, 16), (12, 18), (8, 15)], 'plate', 3, 1, 1, True)
-        c.line([(9, 9), (13, 11)], 'plate', 4)
-        c.poly([(10, 1), (22, 1), (21, 7), (16, 8), (11, 7)], 'plate', 2), c.rect(13, 1, 19, 4, 'cloth', 0)
-        c.oval(1, 4, 11, 14, 'plate', 3, 1, 1, True), c.line([(3, 7), (5, 5)], 'plate', 4), c.line([(3, 11), (8, 11)], 'trim', 3, True)
+        c.poly([(8, 5), (13, 5), (15, 9), (11, 11), (8, 10)], 'trim', 3, 1, 1, True)
+        c.poly([(12, 19), (20, 19), (19, 27), (13, 27)], 'trim', 2), c.line([(14, 21), (17, 21)], 'trim', 4)
+        c.poly([(10, 1), (22, 1), (21, 6), (16, 7), (11, 6)], 'plate', 2), c.rect(13, 1, 19, 4, 'cloth', 0)
+        c.oval(1, 4, 11, 14, 'plate', 3, 1, 1, True), c.poly([(2, 6), (8, 5), (8, 10), (4, 11)], 'trim', 2, 1, 0, True), c.line([(4, 6), (6, 6)], 'trim', 4)
     elif fac == 'corrino':
         c.poly([(4, 10), (9, 9), (9, 22), (5, 23), (3, 17)], 'plate', 2, 1, 1, True), c.line([(4, 18), (8, 17)], 'trim', 3, True)
         c.poly([(8, 5), (24, 5), (23, 18), (25, 30), (7, 30), (9, 18)], 'plate', 2)
@@ -752,8 +763,8 @@ def ic_leggings(c, fac):
         c.rect(8, 23, 14, 29, 'plate', 2, 1, 1, True), c.rect(5, 9, 8, 14, 'accent', 2, 1, 1, True)
         c.rect(7, 3, 25, 6, 'trim', 1), c.rect(14, 2, 18, 7, 'trim', 4)
     elif fac == 'harkonnen':
-        c.poly([(5, 6), (14, 7), (13, 15), (6, 16)], 'plate', 3, 1, 1, True), c.line([(6, 13), (12, 13)], 'trim', 2, True)
-        c.oval(6, 15, 15, 24, 'plate', 4, 1, 1, True), c.rect(8, 18, 13, 21, 'trim', 2, 1, 1, True)
+        c.poly([(5, 6), (14, 7), (13, 15), (6, 16)], 'plate', 3, 1, 1, True)
+        c.poly([(5, 15), (15, 15), (14, 22), (10, 24), (6, 22)], 'trim', 2, 1, 1, True), c.line([(8, 17), (12, 17)], 'trim', 4)
         c.poly([(8, 24), (14, 24), (13, 30), (9, 30)], 'plate', 2, 1, 1, True)
         c.rect(7, 3, 25, 6, 'plate', 1), c.poly([(12, 3), (20, 3), (18, 12), (14, 12)], 'plate', 3), c.rect(14, 4, 18, 6, 'trim', 3)
     elif fac == 'corrino':
@@ -787,8 +798,8 @@ def ic_boot(c, fac, x, y):
         c.poly(p((1, 16), (6, 13), (9, 15), (9, 20), (1, 20)), 'plate', 4)
     elif fac == 'harkonnen':
         c.poly(p((5, 0), (10, 0), (9, 14), (6, 14)), 'plate', 4)
-        R(9, 3, 15, 5, 'plate', 3), R(9, 7, 15, 9, 'trim', 2), R(9, 11, 15, 13, 'plate', 3)
-        c.poly(p((1, 16), (6, 13), (8, 15), (8, 20), (1, 20)), 'trim', 2)
+        R(9, 3, 15, 5, 'plate', 3), R(9, 7, 15, 9, 'plate', 4), R(9, 11, 15, 13, 'plate', 3)
+        c.poly(p((1, 16), (6, 13), (8, 15), (8, 20), (1, 20)), 'plate', 3)
     elif fac == 'corrino':
         c.poly(p((5, 6), (13, 6), (12, 14), (8, 20), (1, 20), (1, 17), (5, 13)), 'plate', 3)
         R(5, 5, 15, 7, 'trim', 3), c.line(p((3, 15), (8, 18)), 'trim', 3), c.line(p((7, 9), (10, 11)), 'accent', 2), c.line(p((7, 11), (10, 13)), 'accent', 2)

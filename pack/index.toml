@@ -1042,59 +1042,59 @@ hash = "c5499cd31a6c9f856c484c043a3fb09fb0d6ac775579ccefd171618d36cf0b1c"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/atreides_officer.png"
-hash = "4019c3d41a2b6ae3928904833c715b3ee4eec73ee4a9de89be093b97b7fc018c"
+hash = "817d0c6f15105fe5b2adc40742d7a320dd7f0a90c251cf51a356415aa1642cba"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/choam_factor.png"
-hash = "4292ee1325455d56e35d77743ae12ca12cac7693df4b84d2eddcbfb16882f088"
+hash = "6fc33921c6de84cdec01b5e928fdaeb4bff01d94ea3631a6173d6abdb4b19e1a"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/fremen_naib.png"
-hash = "1568ad2d82f81008fa774f94571274be83d3d8e8e3fd2e610aa46491a4529542"
+hash = "82aef24e7dde962730ba17dc936cb721165ee8a0b7d6ebd005ac2101349f6c64"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/guild_agent.png"
-hash = "5b5f4e7ca6eceeb94cb50e464e19300ce915dca9f50b7c7f2908018a75b9d566"
+hash = "58b43ca76f6fbb44db7ca048e753e1b8ccba10ff1c69ad3a1a37604615dd3d68"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/harkonnen_officer.png"
-hash = "1d3a4702ac00442f18879276c9cff36a8c6a5a9fdea5ee99053e3a2427ab86c5"
+hash = "412a597d8b22728bbecdae9a43a06a1b474b837bd08f00f07635342a877164bd"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/planetologist.png"
-hash = "89d700b24bc2536e1adfac83fd4bb24d0163bbaf40c5dc25cd8e225083aabbef"
+hash = "0196a6f9f402b3844a37a4a866fc254c6083dd76efad2a5c329c86f04cdce1fc"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/reverend_mother.png"
-hash = "940c2ae67385ffdfec92bae5d634dbcacd02b5adb065756fe9e0e2cde4b24b46"
+hash = "42f75ec4c6d7f2c52e67a5288cfadd93e2c05bd989bb8c60681a41a7eaf39416"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/sardaukar_bashar.png"
-hash = "9168290481af6644d06cc72b88ce78edb6097b83c8b6c62e8ea00318e871022f"
+hash = "45fa4175ff3cd21bc31aafc517559b1c8a5f3ecda7c0e0f556c071f3be02d3a5"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/sister_a.png"
-hash = "09f650c06ecc9986909f65ffee48b5af0bbf0b83a8ea03da05b49da654f92cbc"
+hash = "6670c000bccdd975ed492f602792dbd1cc905ab7b11c31eab548146581a3c6de"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/sister_b.png"
-hash = "80b3c01cb1d5e75955d10e51cd234ddf2ab746de80c8fdba07545227d52dacea"
+hash = "ad072ca97e6e171904616bfd486acae24cfa9edc4903bb4bda41bc4dd417b7f8"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/smuggler_boss.png"
-hash = "764db3372e99b538e4e9be74dccf8b5098ffe9fb733341728cee1c736e7dab09"
+hash = "c3fbb59fee4bc89f5f78522ced9884c2d73a28e2bf31ce098d5edf78395f1f28"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/smuggler_contact.png"
-hash = "a7b8362f95d571341680c719c70b424c5d9e04d054fe8ed74a79aa9f3da7aa74"
+hash = "e6e11d1f47ea9df80bbe4460fa886a1eac1a60c5ad3a1f6f6a9bcb004e5d9e3c"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/water_seller.png"
-hash = "8b3496d5724fe241cf075bf8dd2e4e0b64941b296be1d2539c9b96cae5687591"
+hash = "0262be4c55e262cd5fef59063c291ef558d05621d7e9955d86bf16a3d383eeaf"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/worm_master.png"
-hash = "fd1e5cddaeb55b9d36622b67996436e5a0c131a68857482885b2f98d15ca1e7c"
+hash = "0897f4e5df6c1a6a9c36aabac347eb4784b4ca816f884c814c5dd936215bd6b2"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/shield/maison_atreides.png"
@@ -1222,19 +1222,19 @@ hash = "51868f10d802e31d47b4d11970ac36f1c6349d51db1f0f4e69c0e91cf3c82447"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/harkonnen_boots.png"
-hash = "f2ca8ff29c69eb54a013500d0291727256b31c91c145865168de164a64e3d9d0"
+hash = "1a3f8f82d87601db5353ee14efdab1d3c7ec8cf21f7b5ea44b72537d04cff909"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/harkonnen_chestplate.png"
-hash = "ff0517d79356353c83452d8d1c85cecfa1a6b8c56297a7f85eb38a9e9f55fd98"
+hash = "95b31ed4c076a6ef888858f72afaf7a83ee81b21a0d037d6bb1f0bd6d5da3a64"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/harkonnen_helmet.png"
-hash = "6da983a393094afb0476249f048506aacc65085ebbe4b95bbd26b9507af2e489"
+hash = "e1d403d197d6af89bf7dbdbcfa8a681b328ed9c3422b239e8cdf77a35ff1dade"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/harkonnen_leggings.png"
-hash = "525677cf42f313d51fd0f710641fdee28eb4c3a112bf182ea4f77c99baf2f7ed"
+hash = "8cddf7607c0797fe0abd4ee4507cfb68b575900da80184b4cb4ef82eef4af517"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/holtzman_shield.png"
@@ -1390,11 +1390,11 @@ hash = "0b64768e4eff53e12440cc8d8dc29c65088b309689b1e502893df4af15730341"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/harkonnen_layer_1.png"
-hash = "5365bd19ceea2c728560bfe3b2f5f9574c52caf36724df67db8d7c1db5e6a5ae"
+hash = "522a666cfa4e250940b5286015c1f6966134967b54e54233a9d0b0fc12b113b7"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/harkonnen_layer_2.png"
-hash = "1af1bee95e39fad5a7ebe6f1001cb53b4c60d2e93dc4e9a31a0a06e2b8ab46dd"
+hash = "ae2c814ad8eb93fd7aeb1fc9836b30ece6217a4b49494d3914b6a6bd2e91f1ac"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/smugglers_layer_1.png"
