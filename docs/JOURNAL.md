@@ -137,3 +137,11 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - `--preview` now shows each NPC on the player model, front and back.
 - Harkonnen armour: black shell with orange plates, copper yoke, perforated mask with a green visor.
 - Checked: previews of every skin and of the armour. Not tested in game.
+
+## 2026-12-22 — Carthag rebuilt
+
+- `dune:carthag` now comes from `tools/gen_places.py`, in the same language as the Harkonnen fort: battered black walls with ribs and slits of red light, a wall walk joining four eight-sided towers (rooms, ladders, roofs), a gate between two leaning pylons with a guard room above.
+- The citadel steps back in three stages under a ribbed vault, with a blade of steel and red light over the door and two smoking stacks behind. Inside: a nave with aisles, a dais, a throne against two columns of light, a war table, shelves.
+- Refinery with two spice silos you can enter and a duct to the citadel, vaulted barracks, iron landing pad, crew quarters.
+- Unchanged: size, gate side, every marker and tag (officer and guards), chests and their loot, banners, beds.
+- Checked: renders outside and inside, walk simulation from the road to every marker, room, silo, tower roof and the gate room, comparison of markers and chests with the old file. Not tested in game.

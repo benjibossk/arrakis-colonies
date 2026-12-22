@@ -12690,7 +12690,7 @@ hash = "e3f6c2640a193a642646ac375406973f22a56a0f9096e35726c20aefbc5b4181"
 
 [[files]]
 file = "kubejs/data/dune/structure/carthag.nbt"
-hash = "544aac276b4230f719871b8aad57de255ed3f71b90c8a0c5536f36fd5518f2e5"
+hash = "065461fb1bd849d4e42c50401d10198306cde8a8f02a41b8050c4e1f38fa372c"
 
 [[files]]
 file = "kubejs/data/dune/structure/ecological_station.nbt"

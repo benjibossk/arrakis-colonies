@@ -1,5 +1,5 @@
 """Worldgen structures of Arrakis: Fremen sietch, Harkonnen fortress and outposts, harvester wreck, Arrakeen.
-Arrakeen and the Kaitain pavilion now come from gen_places.py (only their worldgen files are written here).
+Arrakeen, Carthag and the Kaitain pavilion now come from gen_places.py (only their worldgen files are written here).
 Writes the .nbt templates + structure / template_pool / structure_set / biome tags into the datapack.
 NPCs are placed as minecraft:marker entities (Tags dune_spawn + faction); dune_camps.js replaces them with NPCs.
 Usage : python gen_structures.py <datapack_root>"""
@@ -188,108 +188,8 @@ def hamlet():
     t.mark(3, 0, -3, 'atreides', 'atreides_g')
     t.save('caladan_hamlet'); return t
 
-# ---------- Carthag: the Harkonnen seat, one per world. Black, low and industrial: ramparts, citadel, refinery, barracks, pad ----------
-def carthag():
-    t = T(); W = 22
-    K, KB, BA = 'minecraft:blackstone', 'minecraft:polished_blackstone_bricks', 'minecraft:polished_basalt[axis=y]'
-    DT, GR, R, IR = 'minecraft:deepslate_tiles', 'minecraft:gray_concrete', 'minecraft:red_concrete', 'minecraft:iron_block'
-    GL, SH, BAR, LAMP = 'minecraft:red_stained_glass', 'minecraft:shroomlight', 'minecraft:iron_bars', 'minecraft:lantern[hanging=true]'
-    # cleared terrace all around: without it a dune can bury the gate
-    M = W + 9
-    t.fill(-M, -2, -M, M, -2, M, 'minecraft:sandstone')
-    t.fill(-M, -1, -M, M, -1, M, 'minecraft:sand')
-    t.fill(-M, 0, -M, M, 26, M, A)
-    t.fill(-W - 3, -1, -W - 3, W + 3, -1, W + 3, 'minecraft:gravel')
-    t.fill(-W - 1, -2, -W - 1, W + 1, -2, W + 1, K)
-    t.fill(-W - 1, -1, -W - 1, W + 1, -1, W + 1, DT)
-    # rampart: battered foot outside, red light slits, solid parapet
-    for a in range(-W, W + 1):
-        for s in (-1, 1):
-            for d, h in ((W + 1, 1), (W, 7), (W - 1, 6)):
-                for x, z in ((a, s * d), (s * d, a)): t.fill(x, 0, z, x, h, z, BA if a % 6 == 0 else KB if d < W + 1 else K)
-            if a % 6 == 3:
-                for x, z in ((a, s * W), (s * W, a)): t.fill(x, 3, z, x, 4, z, GL)
-                for x, z in ((a, s * (W - 1)), (s * (W - 1), a)): t.fill(x, 3, z, x, 4, z, SH)
-    # corner bastions, tapering
-    for sx in (-W + 2, W - 2):
-        for sz in (-W + 2, W - 2):
-            for y0, y1, r in ((0, 5, 4), (6, 10, 3), (11, 13, 2)): t.fill(sx - r, y0, sz - r, sx + r, y1, sz + r, DT)
-            t.fill(sx - 2, 9, sz - 2, sx + 2, 9, sz + 2, R)
-            for i in (-3, 3):
-                for x, z in ((sx + i, sz), (sx, sz + i)): t.fill(x, 7, z, x, 8, z, GL)
-            t.set(sx, 14, sz, IR); t.fill(sx, 15, sz, sx, 17, sz, BAR); t.set(sx, 18, sz, 'minecraft:red_concrete')
-    # south gate: two pylons, half-raised portcullis
-    for x in (-5, 5):
-        t.fill(x - 2, 0, W - 3, x + 2, 11, W + 1, DT); t.fill(x - 2, 9, W - 3, x + 2, 9, W + 1, R)
-        t.fill(x, 4, W + 1, x, 7, W + 1, GL); t.fill(x, 4, W, x, 7, W, SH); t.banner(x, 12, W, 'harkonnen')
-    t.fill(-2, 0, W - 3, 2, 5, W + 1, A); t.fill(-2, 6, W - 3, 2, 9, W + 1, KB); t.fill(-2, 4, W, 2, 5, W, BAR)
-    # avenue
-    t.fill(-2, -1, -4, 2, -1, M, GR)
-    for z in range(-2, W - 3, 4):
-        for x in (-3, 3): t.set(x, -1, z, SH)
-    # citadel: stepped block leaning back, red slits, two stacks behind
-    for x1, z1, z2, y1, y2, m in ((14, -19, -5, 0, 7, KB), (11, -19, -8, 8, 12, DT), (7, -18, -11, 13, 17, KB)):
-        t.fill(-x1, y1, z1, x1, y2, z2, m); t.fill(-x1, y2, z1, x1, y2, z2, R if y2 == 12 else m)
-        for x in range(-x1 + 2, x1 - 1, 3):
-            t.fill(x, y2 - 3, z2, x, y2 - 1, z2, GL); t.fill(x, y2 - 3, z2 - 1, x, y2 - 1, z2 - 1, SH)
-    for x in (-14, -9, 9, 14): t.fill(x, 0, -4, x, 5, -4, BA); t.fill(x, 0, -3, x, 2, -3, BA)
-    for x in (-10, 10):
-        for y in range(8, 25):
-            for i in range(-2, 3):
-                for j in range(-2, 3):
-                    if 3 <= i * i + j * j <= 5: t.set(x + i, y, -16 + j, R if y in (21, 22) else BA)
-        t.set(x, 22, -16, 'minecraft:campfire[lit=true,signal_fire=true]'); t.set(x, 21, -16, 'minecraft:hay_block[axis=y]')
-    # audience hall: heavy door, basalt piers, the governor's dais
-    t.fill(-11, 0, -17, 11, 6, -7, A); t.fill(-11, -1, -17, 11, -1, -7, 'minecraft:polished_deepslate')
-    t.fill(-2, -1, -16, 2, -1, -5, R); t.fill(-2, 0, -6, 2, 4, -5, A); t.fill(-2, 4, -5, 2, 4, -5, BAR)
-    for x in (-7, 7):
-        for z in (-15, -12, -9): t.fill(x, 0, z, x, 6, z, BA)
-    for x in (-4, 4):
-        for z in (-14, -10): t.set(x, 6, z, 'minecraft:chain[axis=y]'); t.set(x, 5, z, LAMP)
-    t.fill(-4, 0, -17, 4, 0, -15, DT); t.fill(-3, 1, -17, 3, 5, -17, R); t.fill(-1, 1, -17, 1, 4, -17, 'minecraft:black_concrete')
-    t.set(0, 1, -16, 'minecraft:polished_blackstone_brick_stairs[facing=north,half=bottom]')
-    for x in (-3, 3): t.banner(x, 1, -16, 'harkonnen')
-    for x in (-10, 10): t.set(x, 0, -8, SH); t.set(x, 0, -16, SH)
-    t.chest(-10, 0, -12, 'east', 'harkonnen'); t.chest(10, 0, -12, 'west', 'harkonnen')
-    # refinery (east): two spice tanks, pipes to the citadel, loading floor
-    t.fill(8, -1, 0, 19, -1, 11, GR)
-    for cz in (3, 9):
-        for y in range(0, 9):
-            for i in range(-3, 4):
-                for j in range(-3, 4):
-                    d = i * i + j * j
-                    if d <= 10 and (d >= 6 or y in (0, 8)): t.set(15 + i, y, cz + j, IR if y in (0, 4, 8) else 'minecraft:orange_terracotta')
-        t.fill(12, 1, cz, 12, 2, cz, A); t.fill(14, 1, cz - 1, 16, 1, cz + 1, 'minecraft:orange_concrete_powder')
-        t.chest(16, 2, cz, 'west', 'harkonnen_epice' if cz == 3 else 'giedi_usine')
-    t.fill(15, 9, -5, 15, 9, 9, 'minecraft:polished_basalt[axis=z]'); t.fill(15, 7, -5, 15, 9, -5, BA)
-    for x, z in ((9, 1), (9, 2), (10, 1), (9, 10)): t.set(x, 0, z, 'minecraft:barrel[facing=up]')
-    t.set(9, 1, 1, 'minecraft:barrel[facing=up]')
-    # barracks (west)
-    t.fill(-19, 0, 0, -9, 5, 7, GR, hollow=True); t.fill(-19, 5, 0, -9, 5, 7, R); t.fill(-19, 0, 0, -9, 0, 7, DT)
-    t.fill(-9, 1, 3, -9, 3, 4, A); t.set(-8, 0, 3, 'minecraft:polished_blackstone_brick_slab[type=bottom]'); t.set(-8, 0, 4, 'minecraft:polished_blackstone_brick_slab[type=bottom]')
-    for x in range(-18, -11, 2):
-        t.set(x, 1, 1, 'minecraft:red_bed[facing=north,part=head]'); t.set(x, 1, 2, 'minecraft:red_bed[facing=north,part=foot]')
-    for x in (-17, -13): t.set(x, 4, 4, LAMP); t.fill(x, 2, 7, x, 3, 7, GL)
-    t.chest(-18, 1, 6, 'east', 'harkonnen'); t.set(-16, 1, 6, 'minecraft:grindstone[face=floor,facing=east]'); t.set(-14, 1, 6, 'minecraft:smithing_table')
-    # landing pad (south-west)
-    t.fill(-18, -1, 10, -8, -1, 18, 'minecraft:black_concrete')
-    for i in range(-3, 4):
-        t.set(-13 + i, -1, 14, R)
-        for x in (-16, -10): t.set(x, -1, 14 + i, R)
-    for x in (-18, -8):
-        for z in (10, 18): t.set(x, -1, z, SH)
-    # crew quarters (south-east): bare concrete cells
-    for x in (8, 14):
-        t.fill(x, 0, 14, x + 4, 4, 18, GR, hollow=True); t.fill(x, 0, 14, x + 4, 0, 18, DT); t.fill(x + 2, 1, 14, x + 2, 2, 14, A)
-        t.set(x + 1, 1, 17, 'minecraft:gray_bed[facing=south,part=head]'); t.set(x + 1, 1, 16, 'minecraft:gray_bed[facing=south,part=foot]')
-        t.set(x + 3, 1, 17, 'minecraft:crafting_table'); t.set(x + 2, 3, 16, LAMP); t.set(x + 2, 0, 13, 'minecraft:polished_blackstone_brick_slab[type=bottom]')
-    # people: tags of our own, the generic harkonnen_g ones are handled by the camps script
-    t.mark(0, 1, -15, 'carthag_officer')
-    for x, y, z in ((-3, 0, 17), (3, 0, 17), (-4, 0, -2), (4, 0, -2), (-6, 0, 6), (6, 0, 5), (-6, 0, 13), (6, 0, 13), (-5, 0, -13), (5, 0, -13)): t.mark(x, y, z, 'carthag_g')
-    t.save('carthag'); return t
-
 bunker(); watchtower()
-hamlet(); carthag()
+hamlet()
 
 # ---------- worldgen ----------
 def w(p, o):
