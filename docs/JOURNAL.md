@@ -58,3 +58,14 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - The water bottles of the sietch chests had no content ("Uncraftable Potion"); they now hold water.
 - Tested in survival with real clicks: the dialogue, the four errands, the wait of a day, the reward, the quest, the chest loot, a bottle filled at a windtrap of the station. Not tested: the refusal of a Harkonnen (same code as Carthag), two players at once.
 - Existing worlds: stations only appear in chunks that are not generated yet.
+
+## 2026-12-22 — Coriolis storms and the deep desert
+- `dune_storms.js` replaces the old storm of `dune_survival.js`. A small storm can hit at any time after a one minute warning. The great storm comes once a week (7 days).
+- On open sand a storm slows, blinds and hurts, more in the deep desert or during the great storm. A roof or rock is a shelter, and a stillsuit mask stops the damage.
+- The great storm changes the deep desert: up to three wrecks (carryall, ornithopters) are uncovered on flattened sand, with their guards and loot. The next great storm buries them and puts the original terrain back. `/dune_wrecks` lists them.
+- A wreck in which players have placed 8 blocks is left alone for good.
+- The `dune:deep_desert` biome never generated before (0 of 600 samples); it now covers about 10% of Arrakis.
+- Wreck sites load through chunk tickets and are shaped one chunk per tick, so the server does not freeze.
+- Operators: `/dune_storm start|great|end`.
+- Tested in game: warnings, both storms, shelter on rock, slowness, blindness and damage on sand, uncovering, burying and restored terrain, the wreck kept after 8 blocks. Not tested: a server restart while wrecks are out, the stillsuit mask during a storm, several players.
+- Existing worlds: the deep desert only appears in chunks that are not generated yet.

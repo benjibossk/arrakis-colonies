@@ -131,7 +131,7 @@ Reference: L05 (stillsuit, Fremkit), L06 (sietch, Naib, water rings, deathstill)
 | Banners | 2 | Five textures |
 | Structures, camps | 2 | `dune:fremen_village` (vanilla desert village override), biomes erg / shield_wall / salt_flats; `dune:sietch` (hall and basin) with a naib, a worm master and a water seller; `dune:ecological_station` with its planetologist |
 | Quests | 2 | Chapter `cf_fremen`; Fremen reputation (ranks 0/10/25/50), caravan, maker hook |
-| World | 2 | Arrakis dimension, 5 biomes, sandworm v4, storm, windtrap |
+| World | 2 | Arrakis dimension, 5 biomes, sandworm v4, Coriolis storms (weekly great storm that uncovers and buries wrecks in the deep desert), windtrap |
 | Vehicles, ships | 1 | No craft of their own |
 | Voices, names | 2 | The first name "Bachir" in the Fremen list is an Arabic name, not the rank "Bashar" (L11) |
 

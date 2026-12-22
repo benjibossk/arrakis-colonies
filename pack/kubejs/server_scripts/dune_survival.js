@@ -1,4 +1,3 @@
-let duneStorm = 0
 // Phase 2 — Arrakis survival. Does not redo what the mods already do:
 //  - thumper: sandworm_mod:thumper, right-click to start it (dune_immersion.js brings its worm into the active chunks)
 //  - stillsuit: dunemm:stillsuit_* armour (we add water recycling to it)
@@ -207,23 +206,6 @@ ServerEvents.tick(e => {
     }
   })
 
-  // Coriolis storm: roughly one every 30 min, lasts 3 min
-  if (duneStorm > 0) {
-    duneStorm -= 400
-    e.server.players.forEach(p => {
-      if (p.isSpectator() || p.isCreative() || !onSand(p) || !p.level.canSeeSky(p.blockPosition())) return
-      p.potionEffects.add('minecraft:slowness', 440, 1)
-      p.potionEffects.add('minecraft:blindness', 100, 0)
-      const suit = isStillsuit(p, 'head')
-      if (!suit) p.attack(2)
-    })
-    if (duneStorm <= 0) { e.server.runCommandSilent('weather clear'); tellArrakis(e.server, TR('surv.storm_end').color('yellow')) }
-  } else if (Math.random() < 1 / 90) {
-    duneStorm = 3600
-    e.server.runCommandSilent('weather thunder 3600')
-    tellArrakis(e.server, TR('surv.storm_start').color('red'))
-  }
-
   // Spice eruption: every 5 min, near a random player on sand
   if (t % 6000 == 0) {
     eruptionEpice(e)
@@ -237,7 +219,7 @@ function tellArrakis(server, msg) {
 
 // In its own function: Rhino refuses to redeclare a block const on the 2nd pass
 function eruptionEpice(e) {
-  const list = e.server.players.filter(p => onSand(p) && !p.isSpectator())
+  const list = e.server.players.filter(p => onSand(p) && !p.isSpectator() && String(p.level.dimension) === 'dune:arrakis')
   if (list.length == 0) return
   const p = list[Math.floor(Math.random() * list.length)]
   const a = Math.random() * Math.PI * 2, d = 20 + Math.random() * 20
