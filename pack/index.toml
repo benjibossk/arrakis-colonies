@@ -12654,35 +12654,35 @@ hash = "d2af905044128be0e3ff48136398801d32854c026028faf9da355b574a7c6710"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/atreides_officer.npc.snbt"
-hash = "a1ae4573dc416a8b655617ee6bae04482f7b17ae1cbdd5d4554277c61ece6736"
+hash = "151b667e26a686eeaf9ffc770bbebcb9259c571f933d9ce4a5ecb55161b01399"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/choam_factor.npc.snbt"
-hash = "c22a46ebe4a69c0d04aa3aca015703bc0d88a5b4f82e3b61257300741b1d33ea"
+hash = "7c2a4ba225f6295abb792b5b5ebd806ab4d4235d74cd03f1e2231f120e20d5d6"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/fremen_naib.npc.snbt"
-hash = "ad6fbaab19c96ccdc805c0a437f0c52ef2dddc9494c1ef0ecac0930e63dde300"
+hash = "00f57a19c8ef14e1ee9715e16e92a353c1fdfe75aad4d3e5a797b51c301da446"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/guild_agent.npc.snbt"
-hash = "c87c7c91b06b902b864691438e688409dd67f16fce4d9a226898c564d1382700"
+hash = "956dd9ea1c8723e879394ccbbcd87d05ca0f0b5c4d9fc0a23d65cb9de1cf1c69"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/reverend_mother.npc.snbt"
-hash = "a66892b131cedecd39c3c1111453b2470a28512e1542d15179438660d74f5925"
+hash = "4dfced599ee0fdf217d896c6529d0c3edcffeb10a7e41f1c144c16073be69795"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/sister_a.npc.snbt"
-hash = "ec23691405cb8a5047e82b93b373231842b89709d6184edef0d08895605dc815"
+hash = "1a1421068326098a9e2f9b9482c6ed6257ea748d8df1d1d8665375110c5369d5"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/sister_b.npc.snbt"
-hash = "b9d7e115c75e8505a7326aeed06dad5218cfbf3fc5b17188bfe6a0ed8bb64244"
+hash = "ca4e02fd98061b4621b8c27b8321a5b4c16deba7cbce6304ae640c6f128ed7c0"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/smuggler_boss.npc.snbt"
-hash = "56595b45e46386078544bf92e9cc2b95d9c7bfe6fa3827f4a5e1ddd1d792c08b"
+hash = "9e5bc4e6aba40dfc8934d42159af2acd955f04303379c6befbc686aa5f6b578c"
 
 [[files]]
 file = "kubejs/data/minecolonies/citizennames/atreides.json"
@@ -13030,7 +13030,7 @@ hash = "7a3e6a2c03674688436477499be001c959c5ccd3215ee43ceaf63caa14e91cd6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voyages.js"
-hash = "d5fa278299a23ba0ee4a5d77fef286fb41021a5b5b5b7b621748a9754671161f"
+hash = "4a2da81887ae973add429c3c0a7264982479f5c58fd61c794e8d2ad8448b1fa5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_welcome.js"

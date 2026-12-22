@@ -96,6 +96,7 @@ function dvBuild(server, key, x, z) {
     run(`summon minecraft:text_display ${x + 0.5} ${y + 3.6} ${z - 3.5} {Tags:["dune_port_label"],billboard:"center",text:'${TJ('voyage.booth', 'gold')}'}`)
     let d = server.persistentData
     d.putBoolean(`dune_port_${key}`, true)
+    d.putBoolean(`dune_port_${key}_staff`, false)
     d.putInt(`dune_port_${key}_x`, x)
     d.putInt(`dune_port_${key}_y`, y)
     d.putInt(`dune_port_${key}_z`, z)
@@ -105,6 +106,30 @@ function dvBuild(server, key, x, z) {
   }
   dvForce(server, P.dim, x, z, false)
   return ok ? { x: x, y: y, z: z } : null
+}
+
+// Staff of the booth: the Guild agent opens the same menu as the terminal, the CHOAM factor trades.
+// Placed once per spaceport, when a player is near (their chunks tick then), so older spaceports get them too.
+const DV_STAFF = { guild_agent: 2, choam_factor: -2 }
+function dvStaff(server, key, port) {
+  const flag = `dune_port_${key}_staff`
+  if (server.persistentData.getBoolean(flag)) return
+  const dim = DV_PLANETS[key].dim
+  const run = c => server.runCommandSilent(`execute in ${dim} run ${c}`)
+  let ok = true
+  Object.keys(DV_STAFF).forEach(name => {
+    const at = `${port.x + DV_STAFF[name] + 0.5} ${port.y + 1} ${port.z - 3.5}`
+    const near = `@e[type=easy_npc:humanoid,tag=dune_npc_${name},x=${port.x},y=${port.y + 1},z=${port.z - 4},distance=..8]`
+    run(`kill ${near}`)
+    run(`easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${name}.npc.snbt ${at}`)
+    // facing the arrival spot, south of the booth
+    run(`execute as ${near} at @s run tp @s ~ ~ ~ 0 0`)
+    const found = server.getLevel(dim).getEntities().find(en => en.tags.contains(`dune_npc_${name}`) &&
+      Math.abs(en.x - port.x) < 8 && Math.abs(en.z - port.z + 4) < 8)
+    if (!found) ok = false
+  })
+  if (ok) server.persistentData.putBoolean(flag, true)
+  else console.error(`[dune] booth staff of the ${key} spaceport could not be placed`)
 }
 
 // Existing spaceport, or a new one. Call from events or scheduled tasks only:
@@ -420,6 +445,8 @@ ServerEvents.tick(e => {
   if (t % 200 === 0) server.players.forEach(p => {
     const key = dvKeyOfDim(p.level.dimension)
     if (key && !dvStored(server, key) && !dvFailed[key] && !dvPort(server, key)) dvFailed[key] = true
+    const port = key ? dvStored(server, key) : null
+    if (port && dvTerminalDist(p, port) < 48) dvStaff(server, key, port)
   })
 })
 
@@ -439,6 +466,13 @@ BlockEvents.rightClicked('minecraft:lodestone', e => {
   if (!port || e.block.x !== port.x || e.block.y !== port.y + 2 || e.block.z !== port.z - 4) return
   if (String(e.hand) === 'MAIN_HAND') dvMenu(e.server, p)
   e.cancel()
+})
+
+ItemEvents.entityInteracted(e => {
+  const p = e.player
+  if (!p || !e.server || String(e.target.type) !== 'easy_npc:humanoid' || !e.target.tags.contains('dune_npc_guild_agent')) return
+  // the agent also answers away from a spaceport, but only the terminal range sells passages
+  if (String(e.hand) === 'MAIN_HAND') dvMenu(e.server, p)
 })
 
 // Spaceports and their ships cannot be dismantled (operators in creative mode excepted)

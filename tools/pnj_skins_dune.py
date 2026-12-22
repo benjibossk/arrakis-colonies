@@ -253,6 +253,43 @@ PEOPLE = dict(reverend_mother=(reverend_mother, 'Bene Gesserit Reverend Mother',
               atreides_officer=(atreides_officer, 'Atreides Officer', 'atreides'))
 
 
+SOLARI, SPICE = 'dune:solari', 'dunemm:spice'
+# CHOAM counter at the spaceports: (paid item, count, given item, count, uses between two restocks).
+# Spice pays less here than with a caravan (4 for 10 solaris), and nothing the factor sells can be sold back to him.
+CHOAM_OFFERS = [
+    (SPICE, 4, SOLARI, 8, 32),
+    ('minecraft:wheat', 24, SOLARI, 2, 16),
+    ('minecraft:leather', 8, SOLARI, 3, 16),
+    ('minecraft:glass', 32, SOLARI, 2, 16),
+    (SOLARI, 12, 'minecraft:iron_ingot', 4, 32),
+    (SOLARI, 10, 'minecraft:copper_ingot', 8, 32),
+    (SOLARI, 10, 'create:zinc_ingot', 4, 32),
+    (SOLARI, 6, 'minecraft:andesite', 16, 32),
+    (SOLARI, 10, 'minecraft:stripped_oak_log', 8, 32),
+    (SOLARI, 6, 'minecraft:coal', 6, 32),
+    (SOLARI, 10, 'dunemm:plastic_fibers', 4, 32),
+    (SOLARI, 20, 'dunemm:plasteel_ingot', 2, 16),
+    (SOLARI, 6, 'minecraft:bread', 6, 16),
+    (SOLARI, 8, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 16),
+    (SOLARI, 48, 'minecraft:diamond', 1, 8),
+]
+RESTOCK_MINUTES = 30
+
+
+def trade(offers):
+    """Click = trading screen, restocked every RESTOCK_MINUTES."""
+    recipes = ','.join(
+        f'{{buy:{{count:{n},id:"{a}"}},demand:0,maxUses:{uses},priceMultiplier:0.0f,rewardExp:0b,'
+        f'sell:{{count:{m},id:"{b}"}},specialPrice:0,uses:0,xp:0}}' for a, n, b, m, uses in offers)
+    return (
+        '  ActionData:{ActionEventSet:{ON_INTERACTION:[{Type:"OPEN_TRADING_SCREEN"}]},ActionPermissionLevel:0},\n'
+        f'  Offers:{{Inventory:{{}},Recipes:{{Recipes:[{recipes}]}}}},\n'
+        f'  TradingData:{{TradingDataSet:{{LastReset:0L,MaxUses:64,ResetsEveryMin:{RESTOCK_MINUTES},RewardedXP:0,Type:"ADVANCED"}}}},\n')
+
+
+EXTRA = {'choam_factor': trade(CHOAM_OFFERS)}
+
+
 def preset(name, label, category):
     q = json.dumps
     custom = json.dumps({'translate': 'entity.dune.npc_' + name}, separators=(',', ':'))
@@ -262,6 +299,8 @@ def preset(name, label, category):
         f' data:{{ArmorDropChances:[0f,0f,0f,0f],ArmorItems:[{{}},{{}},{{}},{{}}],CanPickUpLoot:0b,CustomName:\'{custom}\',CustomNameVisible:1b,\n'
         f'  EasyNPCVersion:3,HandDropChances:[0f,0f],HandItems:[{{}},{{}}],Invulnerable:1b,\n'
         f'  ObjectiveData:{{ObjectiveDataSet:[{{Type:"LOOK_AT_RESET"}},{{Type:"LOOK_AT_PLAYER"}},{{Type:"LOOK_AT_MOB"}}]}},PersistenceRequired:1b,\n'
+        f'{EXTRA.get(name, "")}'
+        f'  Tags:["dune_npc_{name}"],\n'
         f'  SkinData:{{Type:"RESOURCE_LOCATION",Texture:"dune:textures/entity/npc/{name}.png"}},VariantType:"STEVE",id:"easy_npc:humanoid"}}}}\n')
 
 

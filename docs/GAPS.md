@@ -43,7 +43,7 @@ Reading notes:
 - "NPCs and classes" = citizen reliefs for the 12 MineColonies types plus guards, not the role depth of L02.
 - "World" level 2 means the dimension generates its own biomes, has a spaceport and can be reached and left with the Guild. Smugglers and the Bene Gesserit have no home world, hence level 1.
 - "Vehicles, ships" counts the drivable craft (`docs/SHIPS.md`) and the House ships placed in the worlds.
-- Levels were raised on 2026-12-22 after checks in a running game with one player: colonist outfits, armour on stands, camps, oaths, travel, vehicles, night spawns. Not checked: wearing and crafting every armour piece, repeating a contract, guards of the Smugglers and Bene Gesserit receiving their weapons, camps outside Arrakis, several players at once.
+- Levels were raised on 2026-12-22 after checks in a running game with one player: colonist outfits, armour on stands, camps, oaths, travel, vehicles, night spawns. Checked later the same day: crafting and wearing all 24 armour pieces, two players at once, paid and shared passages. Not checked: repeating a contract, guards of the Smugglers and Bene Gesserit receiving their weapons, camps outside Arrakis.
 - "Shields" level 2 means the shared Holtzman shield works for any player (arrows stopped, slow blades and hunter-seekers pass, a lasgun beam explodes at both ends). There is no per-House look, and NPCs do not use it.
 - The matrix above is current. In the per-House sections below, the "State" tables were updated the same day; the "Missing" tables come from the first audit and may list items that now exist.
 
@@ -255,18 +255,18 @@ Reference: L08 (Navigators, Heighliners; Mentats with sapho lips; CHOAM), L10 (h
 
 | Group | NPCs | Other | Evidence |
 |---|---|---|---|
-| Guild | 0 | Portal and safe routes are a vision item; ship travel planned | VISION; PLAN step 7. No NPC, no flag, no heighliner model |
+| Guild | 1 | Paid passages between planets; a Guild agent at each spaceport opens the travel menu (checked in game on Giedi Prime, 2026-12-22) | No flag, no heighliner model |
 | Mentats | 1 | Skill tree `mentat` (10 skills); no NPC or armour | Puffish category |
-| CHOAM | 0 | Solari currency item exists (`kubejs/data` items); no trader NPC | `solari` item; ROADMAP Phase 3 "Guild/CHOAM NPC" unchecked |
+| CHOAM | 1 | A CHOAM factor at each spaceport buys spice and crops for solaris and sells materials (purchase checked in game, 2026-12-22) | Prices not balanced over a long game; restock not observed |
 
 ### Missing according to the lore
 
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
-| 1 | Guild agent NPC selling travel (price open) | L08; VISION open question | High | DEV, WRI |
+| 1 | Done 2026-12-22: Guild agent NPC selling travel | L08; VISION open question | High | DEV, WRI |
 | 2 | Heighliner and Navigator visuals | L08, L10 | Medium | 3D |
 | 3 | Mentat NPC (sapho lips, computation role) | L08 | Medium | 3D, DEV |
-| 4 | CHOAM trader NPC and solari economy | L08; ROADMAP Phase 3 | Medium | DEV |
+| 4 | First version done 2026-12-22: CHOAM trader NPC and solari economy (balance to follow) | L08; ROADMAP Phase 3 | Medium | DEV |
 | 5 | Guild / CHOAM flags | not in lore notes | Low | 2D |
 | 6 | Suk doctor (medic type exists generically) | L08 | Low | 3D |
 
@@ -310,7 +310,7 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 | Translation | Quests, messages, items and guide book in 11 languages | Proofreading by native speakers | WRI |
 | Items out of universe | Audit done (`docs/MOD_AUDIT.md`), TaCZ removed, illagers redrawn, Nether and End closed | Norse raiders (#27) | DEV |
 | Sandworm | sandworm_mod 1.2.0 (GeckoLib) | Compare with "Desert Behemoths" (ROADMAP) | DEV |
-| Multiplayer | Two players online at the same time (2026-12-22): own oath and reputation, colony rights through the FTB team, shared house quests, claims, and a safe arrival (no husks within 64 blocks, 20 s of protection on respawn) | Camps with several players; first arrival of a brand new player with the safe arrival | DEV |
+| Multiplayer | Two players online at the same time (2026-12-22): own oath and reputation, colony rights through the FTB team, shared house quests, claims, and a safe arrival (no husks within 64 blocks, 20 s of protection on respawn) | Camps with several players | DEV |
 
 ---
 
