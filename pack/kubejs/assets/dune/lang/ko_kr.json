@@ -474,5 +474,17 @@
   "dune.ctg.count": "카르타그를 위해 수행한 명령: %s / %s (보상까지).",
   "dune.ctg.reward": "명령 네 번에 아직 살아 있군. 이 소총을 받아라. 남작은 쓸모 있는 자를 무장시킨다.",
   "dune.camp.carthag": "하코넨 가문의 요새 카르타그에 도착했습니다.",
-  "dune.why.orders_carthag": "카르타그를 위해 수행한 명령"
+  "dune.why.orders_carthag": "카르타그를 위해 수행한 명령",
+  "dune.eco.refuse": "이 기지는 하코넨을 돕지 않는다. 사막은 오래 기억하지.",
+  "dune.eco.hello": "여기서는 물을 세고, 일한 것도 센다. 오늘 기지에 부족한 것: %s.",
+  "dune.eco.order.soil": "모판에 쓸 경작 모래 %s개",
+  "dune.eco.order.copper": "응결기에 쓸 구리 주괴 %s개",
+  "dune.eco.order.plants": "사구에 심을 메스키트 묘목 %s그루",
+  "dune.eco.order.glass": "온실에 쓸 유리 %s개",
+  "dune.eco.accepted": "좋다. 필요한 것: %s. 행성은 기다릴 수 있어도 모종은 그럴 수 없다.",
+  "dune.eco.paid": "리에트의 귀에도 들어갈 것이다. %s 솔라리, 그리고 언젠가 여기서 물을 마실 모두의 감사를 받아라.",
+  "dune.eco.count": "생태 시험 기지 의뢰: %s / %s (완료 시 보상)",
+  "dune.eco.reward": "너는 네 번이나 이 땅이 물을 머금도록 도왔다. 이 윈드트랩을 목마른 사람들이 있는 곳에 세워라.",
+  "dune.camp.ecological_station": "제국 생태 시험 기지를 발견했습니다.",
+  "dune.why.orders_eco": "생태 시험 기지 의뢰 완수"
 }

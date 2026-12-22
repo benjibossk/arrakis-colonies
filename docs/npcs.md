@@ -22,6 +22,8 @@ Nine of them have a job:
 - `harkonnen_officer` stands in the keep of Carthag (same script, table `DUNE_CITIES`): coal, spice, plasteel or an Atreides or
   Fremen captain, and a Harkonnen rifle after four orders. He refuses Atreides, Fremen and anyone in bad standing. The guards of both
   cities leave neutral visitors alone, and fight sworn enemies, players with -20 reputation or less, and whoever hits them.
+- `planetologist` works in the laboratory of every ecological station (same script, table `DUNE_CITIES`, `many: true`): fertile soil, copper,
+  desert plants or glass, one request a day. Four requests give a windtrap. Harkonnen players are turned away.
 - `sardaukar_bashar` collects the imperial tribute (`dune_imperium.js`): on click he tells how many days are left before
   the Sardaukar come, and takes 64 spice to clear the count.
 - `fremen_naib` leads a sietch (`dune_sietch.js`): what he says depends on the Fremen reputation of the player and on
@@ -57,4 +59,5 @@ As an operator, standing where the NPC should appear:
 | `water_seller` | Fremen water seller |
 | `atreides_officer` | Atreides officer |
 | `harkonnen_officer` | Harkonnen officer |
+| `planetologist` | Imperial planetologist |
 | `sardaukar_bashar` | Sardaukar Bashar |

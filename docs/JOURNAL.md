@@ -51,3 +51,10 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - City guards ignore neutral visitors. MineColonies raiders keep shooting with `NoAI`, so their own state machine is paused too (`getAI().setTickRate(0)`).
 - Tested in survival with real clicks: the four orders, the reward, the quest, the wait, dropping an order, the refusal of an Atreides, guards against an Atreides, bad reputation and a player who hits them. Not tested: a Fremen player, two players at once.
 - Existing worlds: the cities only appear in chunks that are not generated yet.
+
+## 2026-12-22 — Ecological stations
+- `dune:ecological_station`: a buried Imperial botanical testing station, scattered over Arrakis (about one per 26 chunks). A glass house with crops, cactus and a water channel, a laboratory with a covered tank, two windtraps on the terrace.
+- The planetologist gives one errand a day (soil, copper, plants, glass), 60 to 90 solari each, and a windtrap after four. No work for the Harkonnen. Quest "The Planetologist's Work" in the Fremen chapter.
+- The water bottles of the sietch chests had no content ("Uncraftable Potion"); they now hold water.
+- Tested in survival with real clicks: the dialogue, the four errands, the wait of a day, the reward, the quest, the chest loot, a bottle filled at a windtrap of the station. Not tested: the refusal of a Harkonnen (same code as Carthag), two players at once.
+- Existing worlds: stations only appear in chunks that are not generated yet.

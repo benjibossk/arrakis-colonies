@@ -42,5 +42,6 @@
   "entity.dune.sardaukar_bashar": "サルダウカーのバシャール",
   "entity.dune.sardaukar_bator": "サルダウカーのバートル",
   "entity.dune.sardaukar_levenbrech": "サルダウカーのレーヴェンブレヒ",
-  "entity.dune.npc_harkonnen_officer": "ハルコンネンの士官"
+  "entity.dune.npc_harkonnen_officer": "ハルコンネンの士官",
+  "entity.dune.npc_planetologist": "帝国惑星学者"
 }

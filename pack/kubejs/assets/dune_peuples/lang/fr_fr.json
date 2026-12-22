@@ -42,5 +42,6 @@
   "entity.dune.sardaukar_bashar": "Bashar sardaukar",
   "entity.dune.sardaukar_bator": "Bator sardaukar",
   "entity.dune.sardaukar_levenbrech": "Levenbrech sardaukar",
-  "entity.dune.npc_harkonnen_officer": "Officier harkonnen"
+  "entity.dune.npc_harkonnen_officer": "Officier harkonnen",
+  "entity.dune.npc_planetologist": "Planétologue impérial"
 }

@@ -129,7 +129,7 @@ Reference: L05 (stillsuit, Fremkit), L06 (sietch, Naib, water rings, deathstill)
 | Weapons | 2 | `arme_lame_crys`, `arme_fusil_maula` reliefs, thumper item |
 | Shields | 2 | Shared shield, checked in game. Lore: Fremen avoid shields near worms; no distinct handling (L04) |
 | Banners | 2 | Five textures |
-| Structures, camps | 2 | `dune:fremen_village` (vanilla desert village override), biomes erg / shield_wall / salt_flats; `dune:sietch` (hall and basin) with a naib, a worm master and a water seller |
+| Structures, camps | 2 | `dune:fremen_village` (vanilla desert village override), biomes erg / shield_wall / salt_flats; `dune:sietch` (hall and basin) with a naib, a worm master and a water seller; `dune:ecological_station` with its planetologist |
 | Quests | 2 | Chapter `cf_fremen`; Fremen reputation (ranks 0/10/25/50), caravan, maker hook |
 | World | 2 | Arrakis dimension, 5 biomes, sandworm v4, storm, windtrap |
 | Vehicles, ships | 1 | No craft of their own |

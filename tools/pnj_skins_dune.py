@@ -196,6 +196,26 @@ def smuggler_boss(k):
     k.rect('rleg', 'right', 0, 3, 4, 4, leather, True)     # holster
 
 
+def planetologist(k):
+    robe, under, sash, leather, skin = 'b9a67e', '5d6b5a', '3f6b4c', '4a3524', 'b98560'
+    k.head(skin, '6e6458', '2f6fd0')                       # blue within blue
+    for x in range(1, 7): k.px('head', 'front', x, 6, '7a7064')                                    # greying beard
+    for x in range(2, 6): k.px('head', 'front', x, 7, '7a7064')
+    k.wrap('body', robe)
+    k.limbs(robe, leather, under, '3a2a1d', cuff='8f7d59')
+    k.rect('body', 'front', 3, 0, 2, 9, under)             # stillsuit under the open robe
+    k.px('body', 'front', 3, 2, '2b2f2b'); k.px('body', 'front', 4, 5, '2b2f2b')
+    k.band('body', 8, 2, sash)
+    k.rect('body', 'front', 5, 10, 2, 2, leather)          # sample pouch
+    k.px('body', 'front', 1, 3, 'c9a64a')                  # imperial seal
+    k.px('body', 'front', 1, 4, 'c9a64a')
+    k.rect('head', 'back', 0, 0, 8, 8, robe, True)         # hood
+    k.rect('head', 'top', 0, 0, 8, 8, robe, True)
+    k.rect('head', 'right', 0, 0, 4, 8, robe, True)
+    k.rect('head', 'left', 4, 0, 4, 8, robe, True)
+    k.skirt(robe, 8, split=True)
+
+
 def smuggler_contact(k):
     cloak, vest, shirt, leather, skin = '3f4a4c', '6b4a2c', 'a39a84', '33241a', 'c69370'
     k.head(skin, '2a211c', '4a3a2a')
@@ -370,7 +390,8 @@ PEOPLE = dict(reverend_mother=(reverend_mother, 'Bene Gesserit Reverend Mother',
               water_seller=(water_seller, 'Fremen Water Seller', 'fremen'),
               atreides_officer=(atreides_officer, 'Atreides Officer', 'atreides'),
     harkonnen_officer=(harkonnen_officer, 'Harkonnen Officer', 'harkonnen'),
-              sardaukar_bashar=(sardaukar_bashar, 'Sardaukar Bashar', 'corrino'))
+              sardaukar_bashar=(sardaukar_bashar, 'Sardaukar Bashar', 'corrino'),
+              planetologist=(planetologist, 'Imperial Planetologist', 'fremen'))
 
 
 SOLARI, SPICE = 'dune:solari', 'dunemm:spice'

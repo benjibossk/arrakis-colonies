@@ -474,5 +474,17 @@
   "dune.ctg.count": "Orders carried out for Carthag: %s of %s before the reward.",
   "dune.ctg.reward": "Four orders and you are still alive. Take this rifle: the Baron arms those who are useful to him.",
   "dune.camp.carthag": "You have reached Carthag, the stronghold of House Harkonnen.",
-  "dune.why.orders_carthag": "Orders carried out for Carthag"
+  "dune.why.orders_carthag": "Orders carried out for Carthag",
+  "dune.eco.refuse": "This station serves no Harkonnen. The desert has a long memory.",
+  "dune.eco.hello": "Water is counted here, and so is work. What the station lacks today: %s.",
+  "dune.eco.order.soil": "%s blocks of farmsand for the beds",
+  "dune.eco.order.copper": "%s copper ingots for the condensers",
+  "dune.eco.order.plants": "%s mesquite saplings for the dunes",
+  "dune.eco.order.glass": "%s blocks of glass for the greenhouse",
+  "dune.eco.accepted": "Good. Bring us %s. The planet can wait, the seedlings cannot.",
+  "dune.eco.paid": "Liet will hear of it. %s solari, and the thanks of everyone who will drink here one day.",
+  "dune.eco.count": "Orders carried out for the ecological stations: %s of %s before the reward.",
+  "dune.eco.reward": "Four times you have helped this ground hold water. Take this windtrap and set it where people are thirsty.",
+  "dune.camp.ecological_station": "You have found an imperial ecological testing station.",
+  "dune.why.orders_eco": "Orders carried out for the ecological stations"
 }

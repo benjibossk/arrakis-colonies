@@ -474,5 +474,17 @@
   "dune.ctg.count": "已为迦太格完成的命令：%s / %s，即可获得奖励。",
   "dune.ctg.reward": "四道命令，你居然还活着。拿着这支步枪：男爵武装对他有用的人。",
   "dune.camp.carthag": "你已抵达迦太格，哈克南家族的要塞。",
-  "dune.why.orders_carthag": "为迦太格完成的命令"
+  "dune.why.orders_carthag": "为迦太格完成的命令",
+  "dune.eco.refuse": "本站不为任何哈克南人效力。沙漠的记性很好。",
+  "dune.eco.hello": "在这里，水要计数，劳动也要计数。今天站里缺的是：%s。",
+  "dune.eco.order.soil": "%s 块苗床用的耕作沙",
+  "dune.eco.order.copper": "%s 块冷凝器用的铜锭",
+  "dune.eco.order.plants": "%s 株种在沙丘上的牧豆树苗",
+  "dune.eco.order.glass": "%s 块温室用的玻璃",
+  "dune.eco.accepted": "很好。我们需要：%s。星球可以等，幼苗不能等。",
+  "dune.eco.paid": "列特会知道的。%s 索拉里，还有将来在此饮水的所有人的感激。",
+  "dune.eco.count": "已为生态站完成的委托：%s / %s，完成后可得奖励。",
+  "dune.eco.reward": "你四次帮助这片土地留住了水。带上这台捕风器，把它放在人们口渴的地方。",
+  "dune.camp.ecological_station": "你发现了一座帝国生态试验站。",
+  "dune.why.orders_eco": "为生态站完成委托"
 }

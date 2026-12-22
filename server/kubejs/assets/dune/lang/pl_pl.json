@@ -474,5 +474,17 @@
   "dune.ctg.count": "Rozkazy wykonane dla Carthag: %s z %s do nagrody.",
   "dune.ctg.reward": "Cztery rozkazy, a ty wciąż żyjesz. Weź ten karabin: Baron zbroi tych, którzy są mu przydatni.",
   "dune.camp.carthag": "Oto Carthag, twierdza rodu Harkonnenów.",
-  "dune.why.orders_carthag": "Rozkazy wykonane dla Carthag"
+  "dune.why.orders_carthag": "Rozkazy wykonane dla Carthag",
+  "dune.eco.refuse": "Ta stacja nie służy żadnym Harkonnenom. Pustynia ma długą pamięć.",
+  "dune.eco.hello": "Tu liczy się wodę i liczy się pracę. Dziś stacji brakuje: %s.",
+  "dune.eco.order.soil": "%s bloków piasku uprawnego na grządki",
+  "dune.eco.order.copper": "%s sztabek miedzi do skraplaczy",
+  "dune.eco.order.plants": "%s sadzonek mesquite na wydmy",
+  "dune.eco.order.glass": "%s bloków szkła do szklarni",
+  "dune.eco.accepted": "Dobrze. Potrzeba nam: %s. Planeta może poczekać, sadzonki nie.",
+  "dune.eco.paid": "Liet się o tym dowie. %s solari i wdzięczność wszystkich, którzy kiedyś będą tu pić.",
+  "dune.eco.count": "Zlecenia wykonane dla stacji ekologicznych: %s z %s do nagrody.",
+  "dune.eco.reward": "Cztery razy pomogłeś tej ziemi zatrzymać wodę. Weź ten łapacz wiatru i postaw go tam, gdzie ludzie są spragnieni.",
+  "dune.camp.ecological_station": "Oto imperialna ekologiczna stacja doświadczalna.",
+  "dune.why.orders_eco": "Zlecenia wykonane dla stacji ekologicznych"
 }

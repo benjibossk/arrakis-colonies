@@ -474,5 +474,17 @@
   "dune.ctg.count": "Ausgeführte Befehle für Carthag: %s von %s bis zur Belohnung.",
   "dune.ctg.reward": "Vier Befehle, und du lebst noch. Nimm dieses Gewehr: Der Baron bewaffnet, wer ihm nützt.",
   "dune.camp.carthag": "Du hast Carthag erreicht, die Festung des Hauses Harkonnen.",
-  "dune.why.orders_carthag": "Für Carthag ausgeführte Befehle"
+  "dune.why.orders_carthag": "Für Carthag ausgeführte Befehle",
+  "dune.eco.refuse": "Diese Station dient keinem Harkonnen. Die Wüste vergisst nicht.",
+  "dune.eco.hello": "Hier wird das Wasser gezählt, und die Arbeit auch. Was der Station heute fehlt: %s.",
+  "dune.eco.order.soil": "%s Blöcke Ackersand für die Beete",
+  "dune.eco.order.copper": "%s Kupferbarren für die Kondensatoren",
+  "dune.eco.order.plants": "%s Mesquite-Setzlinge für die Dünen",
+  "dune.eco.order.glass": "%s Glasblöcke für das Gewächshaus",
+  "dune.eco.accepted": "Gut. Bringt uns %s. Der Planet kann warten, die Setzlinge nicht.",
+  "dune.eco.paid": "Liet wird davon erfahren. %s Solari, und der Dank aller, die hier eines Tages trinken werden.",
+  "dune.eco.count": "Aufträge für die ökologischen Stationen: %s von %s bis zur Belohnung.",
+  "dune.eco.reward": "Viermal habt Ihr diesem Boden geholfen, Wasser zu halten. Nehmt diese Windfalle und stellt sie auf, wo Menschen Durst haben.",
+  "dune.camp.ecological_station": "Ihr habt eine kaiserliche ökologische Versuchsstation gefunden.",
+  "dune.why.orders_eco": "Aufträge für die ökologischen Stationen erfüllt"
 }

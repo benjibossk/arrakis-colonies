@@ -298,4 +298,6 @@
 	task.5C0E9A7714D2B863.title: "Wächter der tiefen Wüste"
 	quest.7F24C1E83A6D0B95.title: "Befehle aus Carthag"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Finde Carthag: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Zitadelle aus, höchstens einen pro Tag. Der vierte bringt ein Harkonnen-Gewehr ein."]
+	quest.2E91C4B70D5A8F36.title: "Das Werk des Planetologen"
+	quest.2E91C4B70D5A8F36.quest_desc: ["Findet eine ökologische Versuchsstation in der Wüste von Arrakis. Erfüllt vier Aufträge für den Planetologen darin, höchstens einen pro Tag. Der vierte bringt eine Windfalle ein."]
 }

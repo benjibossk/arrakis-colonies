@@ -28,6 +28,17 @@ const DUNE_CITIES = {
       { key: 'strike', n: 1, pay: 110 },
       { key: 'steel', item: 'dune:plasteel_sheet', n: 8, pay: 100 }
     ]
+  },
+  // Not a city: many stations, one planetologist in each. No guards, nobody to fight.
+  ecological_station: {
+    many: true, side: 'fremen', k: 'eco', officer: 'planetologist', mark: 'eco_station', posts: 'eco_g', why: 'orders_eco',
+    refuse: ['harkonnen'], prey: [], reward: 'dune:windtrap', task: '4B19E6D27C80F35A', color: 'green',
+    orders: [
+      { key: 'soil', item: 'dunemm:farmsand', n: 16, pay: 60 },
+      { key: 'copper', item: 'minecraft:copper_ingot', n: 16, pay: 70 },
+      { key: 'plants', item: 'dunemm:mesquite_sapling', n: 8, pay: 90 },
+      { key: 'glass', item: 'minecraft:glass', n: 32, pay: 60 }
+    ]
   }
 }
 const CITY_NAMES = Object.keys(DUNE_CITIES)

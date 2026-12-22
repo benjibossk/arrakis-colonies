@@ -42,5 +42,6 @@
   "entity.dune.sardaukar_bashar": "사다우카 바샤르",
   "entity.dune.sardaukar_bator": "사다우카 바토르",
   "entity.dune.sardaukar_levenbrech": "사다우카 레벤브레흐",
-  "entity.dune.npc_harkonnen_officer": "하코넨 장교"
+  "entity.dune.npc_harkonnen_officer": "하코넨 장교",
+  "entity.dune.npc_planetologist": "제국 행성학자"
 }

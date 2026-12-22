@@ -474,5 +474,17 @@
   "dune.ctg.count": "Ordini eseguiti per Carthag: %s di %s prima della ricompensa.",
   "dune.ctg.reward": "Quattro ordini e respiri ancora. Prendi questo fucile: il Barone arma chi gli è utile.",
   "dune.camp.carthag": "Hai raggiunto Carthag, la roccaforte della Casa Harkonnen.",
-  "dune.why.orders_carthag": "Ordini eseguiti per Carthag"
+  "dune.why.orders_carthag": "Ordini eseguiti per Carthag",
+  "dune.eco.refuse": "Questa stazione non serve nessun Harkonnen. Il deserto ha la memoria lunga.",
+  "dune.eco.hello": "Qui si conta l'acqua, e si conta il lavoro. Alla stazione oggi manca: %s.",
+  "dune.eco.order.soil": "%s blocchi di sabbia coltivabile per le aiuole",
+  "dune.eco.order.copper": "%s lingotti di rame per i condensatori",
+  "dune.eco.order.plants": "%s arbusti di mesquite per le dune",
+  "dune.eco.order.glass": "%s blocchi di vetro per la serra",
+  "dune.eco.accepted": "Bene. Portaci %s. Il pianeta può aspettare, i germogli no.",
+  "dune.eco.paid": "Liet lo saprà. %s solari, e la gratitudine di tutti quelli che un giorno berranno qui.",
+  "dune.eco.count": "Ordini eseguiti per le stazioni ecologiche: %s di %s prima della ricompensa.",
+  "dune.eco.reward": "Quattro volte hai aiutato questa terra a trattenere l'acqua. Prendi questa trappola del vento e mettila dove la gente ha sete.",
+  "dune.camp.ecological_station": "Hai trovato una stazione imperiale di sperimentazione ecologica.",
+  "dune.why.orders_eco": "Ordini eseguiti per le stazioni ecologiche"
 }

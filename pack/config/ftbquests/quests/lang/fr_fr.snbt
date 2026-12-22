@@ -298,4 +298,6 @@
 	task.5C0E9A7714D2B863.title: "Gardien du désert profond"
 	quest.7F24C1E83A6D0B95.title: "Les ordres de Carthag"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Trouvez Carthag : l'agent de la Guilde sur Arrakis en donne les coordonnées. Exécutez quatre ordres pour l'officier de la citadelle, un par jour au plus. Le quatrième rapporte un fusil harkonnen."]
+	quest.2E91C4B70D5A8F36.title: "L'œuvre du planétologue"
+	quest.2E91C4B70D5A8F36.quest_desc: ["Trouvez une station d'essais écologiques dans le désert d'Arrakis. Livrez quatre commandes au planétologue qui s'y trouve, une par jour au plus. La quatrième rapporte un piège à vent."]
 }

@@ -298,4 +298,6 @@
 	task.5C0E9A7714D2B863.title: "Warden of the Deep Desert"
 	quest.7F24C1E83A6D0B95.title: "Orders from Carthag"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Find Carthag: the Guild agent on Arrakis gives its coordinates. Carry out four orders for the officer in the citadel, one per day at most. The fourth earns a Harkonnen rifle."]
+	quest.2E91C4B70D5A8F36.title: "The Planetologist's Work"
+	quest.2E91C4B70D5A8F36.quest_desc: ["Find an ecological testing station in the desert of Arrakis. Carry out four orders for the planetologist inside, one per day at most. The fourth earns a windtrap."]
 }

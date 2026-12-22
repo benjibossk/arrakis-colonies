@@ -494,6 +494,6 @@ ServerEvents.tick(e => {
     }
     if (resultat(s, `${at}harkonnen_poste,limit=1] if entity @s`))
       p.tell(TR('camp.outpost').color('red'))
-    s.runCommandSilent(`${at}dune_spawn,tag=!fremen,tag=!atreides,tag=!carthag_g,tag=!carthag_officer] run kill @s`)
+    s.runCommandSilent(`${at}dune_spawn,tag=!fremen,tag=!atreides,tag=!carthag_g,tag=!carthag_officer,tag=!eco_station] run kill @s`)
   })
 })

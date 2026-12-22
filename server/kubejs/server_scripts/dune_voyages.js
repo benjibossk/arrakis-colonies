@@ -291,6 +291,7 @@ function dvMenu(server, p) {
     dvTellraw(server, p, [dvButton('voyage.home.button', 'aqua', '/dune_voyage home', TO('voyage.dest.' + dvHomeworld(p)))])
   }
   if (here === 'arrakis') CITY_NAMES.forEach(name => {   // dune_arrakeen.js
+    if (DUNE_CITIES[name].many) return
     let at = cityPos(server, name)
     if (at) p.tell(TR(DUNE_CITIES[name].k + '.where', at.x, at.z).color('aqua'))
   })

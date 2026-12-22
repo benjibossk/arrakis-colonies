@@ -584,8 +584,74 @@ def carthag():
     for x, y, z in ((-3, 0, 17), (3, 0, 17), (-4, 0, -2), (4, 0, -2), (-6, 0, 6), (6, 0, 5), (-6, 0, 13), (6, 0, 13), (-5, 0, -13), (5, 0, -13)): t.mark(x, y, z, 'carthag_g')
     t.save('carthag'); return t
 
+# Imperial botanical testing station: a laboratory dug into an outcrop, a greenhouse in front of it, windtraps at the door
+def ecological_station():
+    t = T(); C, W, F, G = 'minecraft:smooth_stone', 'minecraft:light_gray_concrete', 'minecraft:waxed_exposed_cut_copper', 'minecraft:glass'
+    rocks = ['minecraft:smooth_red_sandstone', 'minecraft:red_sandstone', 'minecraft:terracotta', 'minecraft:orange_terracotta']
+    # terrace and outcrop
+    t.fill(-11, -3, -14, 11, -1, 15, 'minecraft:smooth_sandstone')
+    t.fill(-11, 0, 0, 11, 8, 15, A)
+    for x in range(-13, 14):
+        for z in range(-19, 1):
+            d = ((x / 13) ** 2 + ((z + 8) / 11) ** 2) ** .5
+            if d <= 1 and not (z > -2 and abs(x) < 8):
+                for y in range(-3, int(10 * (1 - d * d) + rnd.randint(0, 2)) + 1): t.set(x, y, z, rnd.choice(rocks))
+    # laboratory
+    t.fill(-7, -1, -14, 7, 5, -1, W); t.fill(-6, 0, -13, 6, 4, -2, A); t.fill(-6, -1, -13, 6, -1, -2, C)
+    for x in (-7, 7): t.fill(x, 0, -1, x, 5, -1, F)
+    for x in (-6, 6):
+        for z in (-13, -8, -2): t.fill(x, 0, z, x, 4, z, F)
+    t.fill(-1, 0, -1, 1, 2, -1, A)
+    for x in (-3, 3):
+        for z in (-11, -5): t.set(x, 5, z, 'minecraft:sea_lantern')
+    # the reservoir, under glass, with a drawing hole
+    t.fill(-2, -3, -9, 2, -1, -5, C); t.fill(-1, -2, -8, 1, -2, -6, 'minecraft:water'); t.fill(-1, -1, -8, 1, -1, -6, 'minecraft:light_blue_stained_glass')
+    t.set(0, -1, -7, 'minecraft:water')
+    # benches: samples on the west side, bunks and stores on the east
+    for z, b in ((-12, 'minecraft:brewing_stand'), (-11, 'minecraft:potted_cactus'), (-10, 'minecraft:potted_dead_bush'), (-6, 'minecraft:potted_fern'), (-5, 'minecraft:potted_azalea_bush'), (-4, 'minecraft:potted_oak_sapling')):
+        t.set(-6, 0, z, 'minecraft:smooth_quartz'); t.set(-6, 1, z, b)
+    t.set(-6, 0, -9, 'minecraft:composter[level=5]'); t.set(-6, 0, -3, 'minecraft:water_cauldron[level=3]'); t.set(-6, 0, -7, 'minecraft:barrel[facing=up]')
+    for z in (-12, -10):
+        t.set(5, 0, z, 'minecraft:green_bed[facing=east,part=foot]'); t.set(6, 0, z, 'minecraft:green_bed[facing=east,part=head]')
+    t.chest(6, 0, -7, 'west', 'station'); t.chest(6, 0, -4, 'west', 'station')
+    t.set(6, 0, -6, 'minecraft:barrel[facing=up]'); t.set(6, 0, -5, 'minecraft:crafting_table'); t.set(6, 0, -3, 'minecraft:cartography_table')
+    for x in (-3, -2, 2, 3): t.fill(x, 0, -13, x, 2, -13, 'minecraft:bookshelf')
+    t.set(0, 0, -12, 'minecraft:lectern[facing=south]')
+    # greenhouse: copper ribs, glass vault
+    for z in range(0, 12):
+        rib = z in (0, 4, 7, 11); m = F if rib else G
+        for x in (-7, 7): t.set(x, 0, z, W); t.fill(x, 1, z, x, 3, z, m)
+        for x in (-6, 6): t.set(x, 4, z, m)
+        for x in (-5, 5, -4, 4): t.set(x, 5, z, m)
+        t.fill(-3, 6, z, 3, 6, z, m)
+        if rib and z: t.set(0, 5, z, 'minecraft:lantern[hanging=true]')
+    t.fill(-6, 0, 11, 6, 3, 11, G); t.fill(-5, 4, 11, 5, 4, 11, G); t.fill(-3, 5, 11, 3, 5, 11, G)
+    for x in (-2, 2): t.fill(x, 0, 11, x, 5, 11, F)
+    t.fill(-1, 3, 11, 1, 3, 11, F); t.fill(-1, 0, 11, 1, 2, 11, A)
+    t.fill(-1, -1, 0, 1, -1, 11, C)
+    # beds: irrigated crops on the left, dune grasses on the right
+    for z in range(1, 11):
+        t.set(-4, -1, z, 'minecraft:water')
+        for x in (-6, -5, -3): t.set(x, -1, z, 'minecraft:farmland[moisture=7]'); t.set(x, 0, z, f'minecraft:{"wheat" if x < -4 else "carrots"}[age={rnd.randint(3, 7)}]')
+        for x in range(3, 7):
+            t.set(x, -1, z, 'minecraft:grass_block' if z < 6 else 'minecraft:sand')
+            r = rnd.random()
+            if z < 6: t.set(x, 0, z, 'minecraft:fern' if r < .3 else 'minecraft:short_grass' if r < .75 else 'minecraft:azalea' if r < .85 else A)
+            elif r < .45: t.set(x, 0, z, 'minecraft:dead_bush')
+    t.fill(5, 0, 8, 5, 1, 8, 'minecraft:cactus')
+    for x, z in ((4, 8), (6, 8), (5, 7), (5, 9)): t.fill(x, 0, z, x, 1, z, A)
+    for x in (-2, 2): t.fill(x, -1, 1, x, -1, 10, 'minecraft:smooth_quartz')
+    # working windtraps on both sides of the door, and the mast
+    for x in (-9, 9):
+        for z in (4, 9):
+            t.fill(x, 0, z, x, 1, z, F); t.set(x, 2, z, 'dune:windtrap'); t.set(x, 3, z, 'minecraft:lightning_rod[facing=up]')
+            t.set(x, 0, z + 1, 'minecraft:water_cauldron[level=3]')
+    for x in (-3, 3): t.set(x, 0, 13, W); t.set(x, 1, 13, 'minecraft:lantern')
+    t.mark(0, 0, -10, 'eco_station')
+    t.save('ecological_station'); return t
+
 sietch(); fort(); arrakeen(); bunker(); watchtower()
-hamlet(); keep(); factory(); pavilion(); carthag()
+hamlet(); keep(); factory(); pavilion(); carthag(); ecological_station()
 
 # ---------- worldgen ----------
 def w(p, o):
@@ -604,6 +670,7 @@ S = [  # name, template, biomes, spacing, separation, salt, adaptation
     ('giedi_factory', 'giedi_factory', ['giedi_industrial', 'giedi_wastes'], 26, 10, 51009, 'beard_thin'),
     ('kaitain_pavilion', 'kaitain_pavilion', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 26, 10, 51010, 'beard_thin'),
     ('carthag', 'carthag', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], None, None, 51011, 'beard_box'),
+    ('ecological_station', 'ecological_station', ['shield_wall', 'erg'], 26, 10, 51012, 'beard_box'),
 ]
 # Both rings draw the same angle from the world seed: Carthag stands beyond Arrakeen, in the same direction, over twice as far
 RING = {'arrakeen': 12, 'carthag': 28}
@@ -628,8 +695,10 @@ for name, tpl, biomes, sp, sep, salt, adapt in S:
 print('ok')
 
 # ---------- loot tables ----------
-def it(i, w, a, b): return {'type': 'minecraft:item', 'name': i, 'weight': w, 'functions': [{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': a, 'max': b}}]}
+def it(i, w, a, b): return {'type': 'minecraft:item', 'name': i, 'weight': w, 'functions': [{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': a, 'max': b}}] + ([{'function': 'minecraft:set_potion', 'id': 'minecraft:water'}] if i == 'minecraft:potion' else [])}
 LOOTS = {
+    'station': [it('minecraft:wheat_seeds', 4, 3, 10), it('minecraft:cactus', 3, 2, 6), it('minecraft:bone_meal', 3, 4, 12), it('minecraft:oak_sapling', 2, 1, 3), it('minecraft:potion', 3, 1, 2),
+                it('minecraft:sugar_cane', 2, 2, 6), it('minecraft:melon_seeds', 2, 1, 4), it('dunemm:spice', 2, 1, 4), it('dune:solari', 2, 4, 14), it('minecraft:copper_ingot', 2, 2, 8)],
     'sietch': [it('dunemm:spice', 4, 2, 8), it('minecraft:dried_kelp', 3, 3, 10), it('dune:solari', 2, 3, 12), it('minecraft:string', 2, 2, 6),
                it('minecraft:leather', 2, 1, 4), it('minecraft:potion', 1, 1, 2), it('minecraft:iron_ingot', 1, 1, 3)],
     'harkonnen': [it('dune:solari', 4, 5, 20), it('minecraft:bread', 3, 2, 6), it('minecraft:iron_ingot', 3, 2, 6), it('minecraft:gunpowder', 2, 2, 8),

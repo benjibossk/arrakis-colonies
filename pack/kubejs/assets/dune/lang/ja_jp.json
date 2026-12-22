@@ -474,5 +474,17 @@
   "dune.ctg.count": "カルタゴのために果たした命令：%s / %s（報酬まで）。",
   "dune.ctg.reward": "四つの命令を果たし、まだ生きているとはな。この銃を取れ。男爵は役に立つ者に武器を与える。",
   "dune.camp.carthag": "ハルコンネン家の要塞、カルタゴに到着した。",
-  "dune.why.orders_carthag": "カルタゴのために果たした命令"
+  "dune.why.orders_carthag": "カルタゴのために果たした命令",
+  "dune.eco.refuse": "この施設はハルコンネンには仕えない。砂漠は忘れないぞ。",
+  "dune.eco.hello": "ここでは水を数え、働きも数える。今日足りないもの：%s。",
+  "dune.eco.order.soil": "苗床用の耕作砂 %s 個",
+  "dune.eco.order.copper": "凝結器用の銅インゴット %s 個",
+  "dune.eco.order.plants": "砂丘に植えるメスキートの苗木 %s 本",
+  "dune.eco.order.glass": "温室用のガラス %s 個",
+  "dune.eco.accepted": "よろしい。必要なのは：%s。惑星は待てるが、苗は待てない。",
+  "dune.eco.paid": "リエトの耳にも届くだろう。%s ソラリと、いつかここで水を飲む者すべての感謝を。",
+  "dune.eco.count": "生態学試験場の依頼：%s / %s（達成で報酬）",
+  "dune.eco.reward": "君は四度、この大地が水を蓄えるのを助けてくれた。このウィンドトラップを、渇いた人々のいる場所に置いてくれ。",
+  "dune.camp.ecological_station": "帝国生態学試験場を見つけた。",
+  "dune.why.orders_eco": "生態学試験場の依頼を達成"
 }

@@ -42,5 +42,6 @@
   "entity.dune.sardaukar_bashar": "萨多卡巴夏",
   "entity.dune.sardaukar_bator": "萨多卡巴托尔",
   "entity.dune.sardaukar_levenbrech": "萨多卡莱文布雷赫",
-  "entity.dune.npc_harkonnen_officer": "哈克南军官"
+  "entity.dune.npc_harkonnen_officer": "哈克南军官",
+  "entity.dune.npc_planetologist": "帝国行星学家"
 }
