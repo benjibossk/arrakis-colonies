@@ -108,3 +108,11 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - The windtrap block has recessed louvres on four sides, a water gauge and a vented roof; it is now `.notSolid()` so the inner faces are lit. The hunter-seeker keeps its flight axis.
 - Atlases live in `textures/item/obj/` and `textures/block/obj/`; the old flat icons are kept.
 - Checked: offline renders (icon at full size and 32 px, three views), CI and translation checks. Not tested in game.
+
+## 2026-12-22 — Armour sets redrawn, one silhouette per faction
+
+- `tools/armures_dune.py` rewritten: 24 icons at 32x32, each faction with its own helmet, torso, legs and boots (they were one 16x16 shape recoloured six times), and worn layers at 128x64.
+- Colours follow the factions: grey Atreides plates with a little green, black Harkonnen with copper, white and brass Sardaukar with red marks, sand robe over a stillsuit for the Fremen, patched leather and red scarf for the smugglers, black robe and ochre sash for the Bene Gesserit.
+- The helmets use the outer head layer (visor brows, hood, headcloth, veil). Names, materials and stats are unchanged.
+- `--preview FILE` draws the worn sets on a 3D player, `--icons FILE` the icons at 4x and at slot size.
+- Checked: preview sheets, `ci_checks.py`, `i18n_check.py`. Not tested in game.
