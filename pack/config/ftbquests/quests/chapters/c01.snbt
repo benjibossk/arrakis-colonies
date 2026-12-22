@@ -14,6 +14,7 @@
 			id: "700B4778008F7649"
 			rewards: [
 				{ count: 4, id: "7EF95208E8422972", item: { count: 1, id: "minecraft:glass_bottle" }, type: "item" }
+				{ count: 8, id: "5A3C71E2D94B0F68", item: { count: 1, id: "dunemm:plastic_fibers" }, type: "item" }
 			]
 			tasks: [
 				{ id: "3F19D22550D2A2D3", item: { count: 1, id: "dune:literjon" }, type: "item" }

@@ -127,7 +127,7 @@
 	quest.3FB368E30F84EE99.title: "Contratto: leva imperiale"
 	quest.4090B42DAB67E5A2.quest_desc: ["Contratto ripetibile: ogni carico di spezia spedito fuori mondo ti frutta materiali dall'Imperium."]
 	quest.4090B42DAB67E5A2.title: "Esportazione intergalattica"
-	quest.4106348254AC6E83.quest_desc: ["La tuta ricicla l'acqua del corpo. Equipaggia tutta la squadra."]
+	quest.4106348254AC6E83.quest_desc: ["La tuta ricicla l'acqua del corpo, e senza di essa il deserto aperto uccide di giorno. Spezia e due fili danno quattro fibre plastiche, e il cactus dà filo. Una tuta completa richiede 24 fibre."]
 	quest.4106348254AC6E83.title: "Tuta distillante"
 	quest.42BE5D6AA8624856.quest_desc: ["Cactus e cespuglio secco danno alghe essiccate, e i blocchi di alghe fanno gli pneumatici. Portane quattro in officina: il fabbro aggiunge un meccanismo di precisione."]
 	quest.42BE5D6AA8624856.title: "Gomma dal deserto"
@@ -207,7 +207,7 @@
 	quest.6D511415EE25B728.title: "Il patto del sietch"
 	quest.6FD050087327BEE9.quest_desc: ["Fabbricate un piccone di ferro. Arrakis non ha minerali: il ferro viene dal relitto, dalle carovane e dagli accampamenti di guerra."]
 	quest.6FD050087327BEE9.title: "Attrezzi di fortuna"
-	quest.700B4778008F7649.quest_desc: ["Ogni goccia conta. Riempi il tuo primo literjon."]
+	quest.700B4778008F7649.quest_desc: ["Ogni goccia conta. Una bottiglia di vetro e una fibra plastica danno il tuo primo literjon."]
 	quest.700B4778008F7649.title: "Il literjon"
 	quest.713ABFDFE87F8EA6.quest_desc: ["Esmar Tuek vende acqua e discrezione. Allestite il vostro nascondiglio: barili, lontano dagli sguardi."]
 	quest.713ABFDFE87F8EA6.title: "Le condizioni di Tuek"

@@ -82,7 +82,8 @@ PlayerEvents.loggedIn(e => {
     p.persistentData.putBoolean('dune_arrived', true)
     graceful(e.server, p)
     showGuide(p)
-    ;[GUIDE_BOOK(), 'ftbquests:book', 'legendarysurvivaloverhaul:canteen', '4x legendarysurvivaloverhaul:purified_water_bottle', '8x minecraft:bread', 'minecraft:torch']
+    ;[GUIDE_BOOK(), 'ftbquests:book', 'legendarysurvivaloverhaul:canteen', '4x legendarysurvivaloverhaul:purified_water_bottle', '8x minecraft:bread', 'minecraft:torch',
+      '6x dunemm:plastic_fibers'] // a literjon and a stillsuit hood before the 10 min of heat immunity run out
       .forEach(i => p.give(i))
     e.server.runCommandSilent(`title ${p.username} title {"text":"Arrakis","color":"gold"}`)
     e.server.runCommandSilent(`title ${p.username} subtitle ${TJ('welcome.subtitle', 'yellow')}`)

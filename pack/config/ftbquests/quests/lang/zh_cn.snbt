@@ -127,7 +127,7 @@
 	quest.3FB368E30F84EE99.title: "契约：帝国征收"
 	quest.4090B42DAB67E5A2.quest_desc: ["可重复契约：每批运往星外的香料货物，都能从帝国换得材料。"]
 	quest.4090B42DAB67E5A2.title: "星际出口"
-	quest.4106348254AC6E83.quest_desc: ["这套服装回收身体的水分。让全队都装备上。"]
+	quest.4106348254AC6E83.quest_desc: ["蒸馏服能回收身体的水分，没有它，白天的沙漠会要人命。一份香料和两根线可制成四份塑料纤维，仙人掌可以制线。整套需要24份纤维。"]
 	quest.4106348254AC6E83.title: "蒸馏服"
 	quest.42BE5D6AA8624856.quest_desc: ["仙人掌和枯萎的灌木可制成干海带，干海带块可作轮胎。带四块到工坊，铁匠会附赠一个精密构件。"]
 	quest.42BE5D6AA8624856.title: "沙漠橡胶"
@@ -207,7 +207,7 @@
 	quest.6D511415EE25B728.title: "与穴地的交易"
 	quest.6FD050087327BEE9.quest_desc: ["制作一把铁镐。厄拉科斯没有矿石：铁来自残骸、商队和军营。"]
 	quest.6FD050087327BEE9.title: "应急工具"
-	quest.700B4778008F7649.quest_desc: ["每一滴水都很重要。装满你的第一个升水壶。"]
+	quest.700B4778008F7649.quest_desc: ["每一滴水都很珍贵。用玻璃瓶和塑料纤维制作你的第一个升水壶。"]
 	quest.700B4778008F7649.title: "升水壶"
 	quest.713ABFDFE87F8EA6.quest_desc: ["艾斯马·图克贩卖水和守口如瓶。建起自己的藏货点：木桶，别让人看见。"]
 	quest.713ABFDFE87F8EA6.title: "图克的条件"

@@ -188,8 +188,8 @@ ServerEvents.tick(e => {
   e.server.players.forEach(p => {
     if (p.isSpectator() || p.isCreative()) return
 
-    // Full dunemm stillsuit: recycles body water
-    const suit = ['head', 'chest', 'legs', 'feet'].every(s => String(p.getItemBySlot(s).id).startsWith('dunemm:stillsuit_'))
+    // Full stillsuit (dunemm or Fremen): recycles body water
+    const suit = ['head', 'chest', 'legs', 'feet'].every(s => isStillsuit(p, s))
     if (suit) hydrate(p, 1)
 
     // Shield on sand: the worm goes mad (about a 1 in 5 chance every 20 s)
@@ -214,7 +214,7 @@ ServerEvents.tick(e => {
       if (p.isSpectator() || p.isCreative() || !onSand(p) || !p.level.canSeeSky(p.blockPosition())) return
       p.potionEffects.add('minecraft:slowness', 440, 1)
       p.potionEffects.add('minecraft:blindness', 100, 0)
-      const suit = String(p.getItemBySlot('head').id).startsWith('dunemm:stillsuit_')
+      const suit = isStillsuit(p, 'head')
       if (!suit) p.attack(2)
     })
     if (duneStorm <= 0) { e.server.runCommandSilent('weather clear'); e.server.tell(TR('surv.storm_end').color('yellow')) }
@@ -307,3 +307,9 @@ ServerEvents.tick(e => {
 
 // cleanup of orphaned lures (server restart)
 ServerEvents.loaded(e => e.server.runCommandSilent('kill @e[type=armor_stand,tag=dune_lure]'))
+
+// The Fremen armour is a stillsuit too
+function isStillsuit(p, slot) {
+  let id = String(p.getItemBySlot(slot).id)
+  return id.startsWith('dunemm:stillsuit_') || id.startsWith('dune:fremen_')
+}

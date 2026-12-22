@@ -127,7 +127,7 @@
 	quest.3FB368E30F84EE99.title: "Auftrag: Kaiserliche Abgabe"
 	quest.4090B42DAB67E5A2.quest_desc: ["Wiederholbarer Auftrag: Jede Spice-Fracht, die den Planeten verlässt, bringt Materialien vom Imperium."]
 	quest.4090B42DAB67E5A2.title: "Interstellarer Export"
-	quest.4106348254AC6E83.quest_desc: ["Der Anzug recycelt das Körperwasser. Rüste das ganze Team aus."]
+	quest.4106348254AC6E83.quest_desc: ["Der Anzug bereitet das Körperwasser wieder auf, und ohne ihn tötet die offene Wüste bei Tag. Spice und zwei Fäden ergeben vier Plastikfasern, und Kakteen ergeben Fäden. Ein ganzer Anzug braucht 24 Fasern."]
 	quest.4106348254AC6E83.title: "Destillanzug"
 	quest.42BE5D6AA8624856.quest_desc: ["Kaktus und toter Busch ergeben getrockneten Seetang, Seetangblöcke ergeben Reifen. Bring vier in die Werkstatt, der Schmied legt einen Präzisionsmechanismus dazu."]
 	quest.42BE5D6AA8624856.title: "Gummi aus der Wüste"
@@ -207,7 +207,7 @@
 	quest.6D511415EE25B728.title: "Der Handel mit dem Sietch"
 	quest.6FD050087327BEE9.quest_desc: ["Stellt eine Eisenspitzhacke her. Arrakis hat kein Erz: Eisen kommt aus dem Wrack, von Karawanen und aus Kriegslagern."]
 	quest.6FD050087327BEE9.title: "Notwerkzeug"
-	quest.700B4778008F7649.quest_desc: ["Jeder Tropfen zählt. Fülle deinen ersten Literjon."]
+	quest.700B4778008F7649.quest_desc: ["Jeder Tropfen zählt. Eine Glasflasche und eine Plastikfaser ergeben deinen ersten Literjon."]
 	quest.700B4778008F7649.title: "Der Literjon"
 	quest.713ABFDFE87F8EA6.quest_desc: ["Esmar Tuek verkauft Wasser und Verschwiegenheit. Legt ein eigenes Versteck an: Fässer, außer Sicht."]
 	quest.713ABFDFE87F8EA6.title: "Tueks Bedingungen"

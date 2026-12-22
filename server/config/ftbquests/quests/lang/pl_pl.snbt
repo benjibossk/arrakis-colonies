@@ -127,7 +127,7 @@
 	quest.3FB368E30F84EE99.title: "Kontrakt: imperialny pobór"
 	quest.4090B42DAB67E5A2.quest_desc: ["Zlecenie powtarzalne: każdy ładunek przyprawy wysłany poza planetę przynosi materiały od Imperium."]
 	quest.4090B42DAB67E5A2.title: "Eksport międzygwiezdny"
-	quest.4106348254AC6E83.quest_desc: ["Kombinezon odzyskuje wodę z ciała. Wyposaż całą drużynę."]
+	quest.4106348254AC6E83.quest_desc: ["Kombinezon odzyskuje wodę z ciała, a bez niego otwarta pustynia zabija za dnia. Przyprawa i dwie nici dają cztery włókna plastikowe, a kaktus daje nić. Pełny kombinezon wymaga 24 włókien."]
 	quest.4106348254AC6E83.title: "Filtrfrak"
 	quest.42BE5D6AA8624856.quest_desc: ["Kaktus i uschnięty krzew dają suszone wodorosty, a bloki wodorostów to opony. Przynieś cztery do warsztatu, a kowal dołoży mechanizm precyzyjny."]
 	quest.42BE5D6AA8624856.title: "Guma z pustyni"
@@ -207,7 +207,7 @@
 	quest.6D511415EE25B728.title: "Układ z siczą"
 	quest.6FD050087327BEE9.quest_desc: ["Zróbcie żelazny kilof. Arrakis nie ma rudy: żelazo pochodzi z wraku, od karawan i z obozów wojennych."]
 	quest.6FD050087327BEE9.title: "Prowizoryczne narzędzia"
-	quest.700B4778008F7649.quest_desc: ["Liczy się każda kropla. Napełnij swój pierwszy literjon."]
+	quest.700B4778008F7649.quest_desc: ["Każda kropla się liczy. Szklana butelka i włókno plastikowe dają pierwszy literjon."]
 	quest.700B4778008F7649.title: "Literjon"
 	quest.713ABFDFE87F8EA6.quest_desc: ["Esmar Tuek sprzedaje wodę i dyskrecję. Załóżcie własną skrytkę: beczki, poza zasięgiem wzroku."]
 	quest.713ABFDFE87F8EA6.title: "Warunki Tueka"

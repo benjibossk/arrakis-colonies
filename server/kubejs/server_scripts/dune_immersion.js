@@ -130,6 +130,8 @@ ServerEvents.recipes(e => {
   // Quest items with no other source early on: no amethyst on Arrakis, farmsand was only sold by Fremen caravans
   make('spyglass', 'minecraft:spyglass', ['2x minecraft:copper_ingot', 'minecraft:quartz'])
   make('farmsand', '4x dunemm:farmsand', ['4x #minecraft:sand', '2x minecraft:bone_meal', 'minecraft:dead_bush'])
+  // Spice fibres, as in the books: stillsuits and literjons had no renewable source at all
+  make('plastic_fibers', '4x dunemm:plastic_fibers', [spice, '2x minecraft:string'])
   make('water_bucket', 'minecraft:water_bucket', ['minecraft:bucket', '4x minecraft:packed_ice'])
   smelt('quartz', 'minecraft:quartz', 'minecraft:diorite')
   smelt('leather', 'minecraft:leather', 'minecraft:rotten_flesh')

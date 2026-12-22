@@ -127,7 +127,7 @@
 	quest.3FB368E30F84EE99.title: "Contract: Imperial Levy"
 	quest.4090B42DAB67E5A2.quest_desc: ["Repeatable contract: each cargo of spice shipped off-world earns materials from the Imperium."]
 	quest.4090B42DAB67E5A2.title: "Intergalactic Export"
-	quest.4106348254AC6E83.quest_desc: ["The suit recycles the body's water. Equip the whole team."]
+	quest.4106348254AC6E83.quest_desc: ["The suit recycles the body's water, and without it the open desert kills by day. Spice and two strings make four plastic fibers, and cactus makes string. A full suit takes 24 fibers."]
 	quest.4106348254AC6E83.title: "Stillsuit"
 	quest.42BE5D6AA8624856.quest_desc: ["Cactus and dead bush make dried kelp, and kelp blocks make tyres. Bring four to the workshop and the smith adds a precision mechanism."]
 	quest.42BE5D6AA8624856.title: "Rubber from the Desert"
@@ -207,7 +207,7 @@
 	quest.6D511415EE25B728.title: "The Sietch Deal"
 	quest.6FD050087327BEE9.quest_desc: ["Make an iron pickaxe. Arrakis has no ore: your iron comes from the wreck, the caravans and the war camps."]
 	quest.6FD050087327BEE9.title: "Makeshift Tools"
-	quest.700B4778008F7649.quest_desc: ["Every drop counts. Fill your first literjon."]
+	quest.700B4778008F7649.quest_desc: ["Every drop counts. A glass bottle and a plastic fiber make your first literjon."]
 	quest.700B4778008F7649.title: "The Literjon"
 	quest.713ABFDFE87F8EA6.quest_desc: ["Esmar Tuek sells water and discretion. Start your own cache: barrels, out of sight."]
 	quest.713ABFDFE87F8EA6.title: "Tuek's Terms"

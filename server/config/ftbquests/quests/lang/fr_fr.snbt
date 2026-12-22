@@ -127,7 +127,7 @@
 	quest.3FB368E30F84EE99.title: "Contrat : la levée impériale"
 	quest.4090B42DAB67E5A2.quest_desc: ["Contrat répétable : chaque cargaison d'épice expédiée hors-monde rapporte des matériaux de l'Imperium."]
 	quest.4090B42DAB67E5A2.title: "Exportation intergalactique"
-	quest.4106348254AC6E83.quest_desc: ["Le distille recycle l'eau du corps. Équipez toute l'équipe."]
+	quest.4106348254AC6E83.quest_desc: ["Le distille recycle l'eau du corps, et sans lui le désert tue en plein jour. De l'épice et deux ficelles donnent quatre fibres plastiques, et le cactus donne de la ficelle. Un distille complet demande 24 fibres."]
 	quest.4106348254AC6E83.title: "Distille"
 	quest.42BE5D6AA8624856.quest_desc: ["Cactus et buisson mort donnent du varech séché, et les blocs de varech font des pneus. Apportez-en quatre à l'atelier : le forgeron ajoute un mécanisme de précision."]
 	quest.42BE5D6AA8624856.title: "Le caoutchouc du désert"
@@ -207,7 +207,7 @@
 	quest.6D511415EE25B728.title: "Le pacte du sietch"
 	quest.6FD050087327BEE9.quest_desc: ["Fabriquez une pioche en fer. Arrakis n'a pas de minerai : le fer vient de l'épave, des caravanes et des camps de guerre."]
 	quest.6FD050087327BEE9.title: "Outils de fortune"
-	quest.700B4778008F7649.quest_desc: ["Chaque goutte compte. Remplissez votre premier literjon."]
+	quest.700B4778008F7649.quest_desc: ["Chaque goutte compte. Une fiole en verre et une fibre plastique donnent votre premier literjon."]
 	quest.700B4778008F7649.title: "Le literjon"
 	quest.713ABFDFE87F8EA6.quest_desc: ["Esmar Tuek vend de l'eau et de la discrétion. Montez votre propre cache : des tonneaux, hors de vue."]
 	quest.713ABFDFE87F8EA6.title: "Les conditions de Tuek"

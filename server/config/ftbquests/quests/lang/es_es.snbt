@@ -127,7 +127,7 @@
 	quest.3FB368E30F84EE99.title: "Contrato: leva imperial"
 	quest.4090B42DAB67E5A2.quest_desc: ["Contrato repetible: cada cargamento de especia enviado fuera del planeta aporta materiales del Imperio."]
 	quest.4090B42DAB67E5A2.title: "Exportación intergaláctica"
-	quest.4106348254AC6E83.quest_desc: ["El traje recicla el agua del cuerpo. Equipad a todo el equipo."]
+	quest.4106348254AC6E83.quest_desc: ["El traje recicla el agua del cuerpo, y sin él el desierto abierto mata de día. Especia y dos hilos dan cuatro fibras plásticas, y el cactus da hilo. Un traje completo requiere 24 fibras."]
 	quest.4106348254AC6E83.title: "Destiltraje"
 	quest.42BE5D6AA8624856.quest_desc: ["El cactus y el arbusto seco dan algas secas, y los bloques de algas sirven de neumáticos. Lleva cuatro al taller y el herrero añade un mecanismo de precisión."]
 	quest.42BE5D6AA8624856.title: "Caucho del desierto"
@@ -207,7 +207,7 @@
 	quest.6D511415EE25B728.title: "El trato del sietch"
 	quest.6FD050087327BEE9.quest_desc: ["Fabricad un pico de hierro. Arrakis no tiene mineral: el hierro sale del pecio, de las caravanas y de los campamentos de guerra."]
 	quest.6FD050087327BEE9.title: "Herramientas improvisadas"
-	quest.700B4778008F7649.quest_desc: ["Cada gota cuenta. Llena tu primer literjon."]
+	quest.700B4778008F7649.quest_desc: ["Cada gota cuenta. Un frasco de cristal y una fibra plástica dan tu primer literjon."]
 	quest.700B4778008F7649.title: "El literjon"
 	quest.713ABFDFE87F8EA6.quest_desc: ["Esmar Tuek vende agua y discreción. Montad vuestro escondite: barriles, fuera de la vista."]
 	quest.713ABFDFE87F8EA6.title: "Las condiciones de Tuek"
