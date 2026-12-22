@@ -286,4 +286,7 @@
 	reward.7A09675FEBD7F25B.title: "Juramento: Fremen"
 	reward.7B855EDD9415A4BE.title: "Casa Corrino +3 (Reputación)"
 	task.3AC52B1D6173F90E.title: "Cabalga un gusano durante 300 bloques"
+	quest.4E7A19C5D2083B6F.quest_desc: ["Acepta un contrato del jefe de los contrabandistas en el puerto espacial de Arrakis y entrega la caja sellada al contacto en otro planeta. Fuera de Caladan, las tropas pueden registrarte."]
+	quest.4E7A19C5D2083B6F.title: "Sin preguntas"
+	task.5B1D7E0A94C2F368.title: "Entregar una caja sellada"
 }

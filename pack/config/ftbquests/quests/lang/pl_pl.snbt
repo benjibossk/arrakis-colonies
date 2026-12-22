@@ -286,4 +286,7 @@
 	reward.7A09675FEBD7F25B.title: "Przysięga: Fremeni"
 	reward.7B855EDD9415A4BE.title: "Ród Corrinów +3 (Reputacja)"
 	task.3AC52B1D6173F90E.title: "Przejedź na czerwiu 300 bloków"
+	quest.4E7A19C5D2083B6F.quest_desc: ["Weź kontrakt od szefa przemytników w porcie kosmicznym na Arrakis i oddaj zapieczętowaną skrzynię łącznikowi na innej planecie. Poza Kaladanem wojsko może cię przeszukać."]
+	quest.4E7A19C5D2083B6F.title: "Bez zbędnych pytań"
+	task.5B1D7E0A94C2F368.title: "Dostarcz zapieczętowaną skrzynię"
 }

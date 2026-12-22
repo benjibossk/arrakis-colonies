@@ -286,4 +286,7 @@
 	reward.7A09675FEBD7F25B.title: "Eid: Fremen"
 	reward.7B855EDD9415A4BE.title: "Haus Corrino +3 (Ruf)"
 	task.3AC52B1D6173F90E.title: "Reite einen Wurm 300 Blöcke weit"
+	quest.4E7A19C5D2083B6F.quest_desc: ["Nimm einen Vertrag beim Schmugglerboss am Raumhafen von Arrakis an und übergib die versiegelte Kiste dem Kontakt auf einem anderen Planeten. Außerhalb von Caladan können die Truppen dich durchsuchen."]
+	quest.4E7A19C5D2083B6F.title: "Keine Fragen"
+	task.5B1D7E0A94C2F368.title: "Eine versiegelte Kiste liefern"
 }

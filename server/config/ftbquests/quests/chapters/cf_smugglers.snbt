@@ -125,5 +125,19 @@
 			x: 12.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["522E67C6FC49A3AF"]
+			icon: { id: "dune:contraband_crate" }
+			id: "4E7A19C5D2083B6F"
+			rewards: [
+				{ count: 64, id: "1C93E5B7A0D4F26B", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 10 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "2F60B8D3C71E954A", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:contraband_crate" }, id: "5B1D7E0A94C2F368", type: "custom" }
+			]
+			x: 10.0d
+			y: 2.0d
+		}
 	]
 }

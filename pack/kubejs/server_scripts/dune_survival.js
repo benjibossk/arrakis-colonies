@@ -217,11 +217,11 @@ ServerEvents.tick(e => {
       const suit = isStillsuit(p, 'head')
       if (!suit) p.attack(2)
     })
-    if (duneStorm <= 0) { e.server.runCommandSilent('weather clear'); e.server.tell(TR('surv.storm_end').color('yellow')) }
+    if (duneStorm <= 0) { e.server.runCommandSilent('weather clear'); tellArrakis(e.server, TR('surv.storm_end').color('yellow')) }
   } else if (Math.random() < 1 / 90) {
     duneStorm = 3600
     e.server.runCommandSilent('weather thunder 3600')
-    e.server.tell(TR('surv.storm_start').color('red'))
+    tellArrakis(e.server, TR('surv.storm_start').color('red'))
   }
 
   // Spice eruption: every 5 min, near a random player on sand
@@ -229,6 +229,11 @@ ServerEvents.tick(e => {
     eruptionEpice(e)
   }
 })
+
+// Storms and spice blows are Arrakis news: players on the other worlds do not hear about them
+function tellArrakis(server, msg) {
+  server.players.forEach(p => { if (String(p.level.dimension) === 'dune:arrakis') p.tell(msg) })
+}
 
 // In its own function: Rhino refuses to redeclare a block const on the 2nd pass
 function eruptionEpice(e) {
@@ -242,7 +247,7 @@ function eruptionEpice(e) {
   cmd('fill ~-2 ~-3 ~-2 ~2 ~ ~2 dunemm:spice_sand replace #minecraft:sand')
   cmd('particle minecraft:campfire_cosy_smoke ~ ~1 ~ 1.5 3 1.5 0.02 120 force')
   cmd('playsound minecraft:entity.generic.explode block @a[distance=..80] ~ ~ ~ 2 0.6')
-  e.server.tell(TR('surv.eruption', p.username, x, z).color('gold'))
+  tellArrakis(e.server, TR('surv.eruption', p.username, x, z).color('gold'))
   e.server.scheduleInTicks(1200, () => callWorm(p, 45))
 }
 

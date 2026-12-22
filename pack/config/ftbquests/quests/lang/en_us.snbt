@@ -286,4 +286,7 @@
 	reward.7A09675FEBD7F25B.title: "Oath: Fremen"
 	reward.7B855EDD9415A4BE.title: "House Corrino +3 (Reputation)"
 	task.3AC52B1D6173F90E.title: "Ride a worm for 300 blocks"
+	quest.4E7A19C5D2083B6F.quest_desc: ["Take a contract from the smuggler boss at the Arrakis spaceport, then hand the sealed crate to the contact on another planet. Off Caladan, the troops may search you."]
+	quest.4E7A19C5D2083B6F.title: "No Questions Asked"
+	task.5B1D7E0A94C2F368.title: "Deliver a sealed crate"
 }

@@ -98,6 +98,7 @@ function dvBuild(server, key, x, z) {
     d.putBoolean(`dune_port_${key}`, true)
     d.putBoolean(`dune_port_${key}_staff`, false)
     d.putBoolean(`dune_port_${key}_garrison`, false)
+    d.putBoolean(`dune_port_${key}_smugglers`, false)
     d.putInt(`dune_port_${key}_x`, x)
     d.putInt(`dune_port_${key}_y`, y)
     d.putInt(`dune_port_${key}_z`, z)
@@ -114,9 +115,17 @@ function dvBuild(server, key, x, z) {
 const DV_STAFF = { guild_agent: 2, choam_factor: -2 }
 // Same thing with its own flag, for the people only one planet has. The Bashar collects the tribute (dune_imperium.js).
 const DV_GARRISON = { kaitain: { sardaukar_bashar: 5 } }
+// [dx, dz, yaw]: next to the smugglers' ship on Arrakis, in the free corner elsewhere
+const DV_SMUGGLERS = {
+  arrakis: { smuggler_boss: [-6, 12, -90] },
+  caladan: { smuggler_contact: [-18, 18, -135] },
+  giedi: { smuggler_contact: [-18, 18, -135] },
+  kaitain: { smuggler_contact: [-18, 18, -135] }
+}
 function dvStaff(server, key, port) {
   dvPlaceStaff(server, key, port, DV_STAFF, 'staff')
   if (DV_GARRISON[key]) dvPlaceStaff(server, key, port, DV_GARRISON[key], 'garrison')
+  if (DV_SMUGGLERS[key]) dvPlaceStaff(server, key, port, DV_SMUGGLERS[key], 'smugglers')
 }
 function dvPlaceStaff(server, key, port, staff, group) {
   const flag = `dune_port_${key}_${group}`
@@ -125,14 +134,18 @@ function dvPlaceStaff(server, key, port, staff, group) {
   const run = c => server.runCommandSilent(`execute in ${dim} run ${c}`)
   let ok = true
   Object.keys(staff).forEach(name => {
-    const at = `${port.x + staff[name] + 0.5} ${port.y + 1} ${port.z - 3.5}`
-    const near = `@e[type=easy_npc:humanoid,tag=dune_npc_${name},x=${port.x},y=${port.y + 1},z=${port.z - 4},distance=..8]`
+    let spot = staff[name]
+    // a plain number is a place behind the booth, facing the arrival spot to the south
+    let dx = typeof spot === 'number' ? spot : spot[0]
+    let dz = typeof spot === 'number' ? -4 : spot[1]
+    let yaw = typeof spot === 'number' ? 0 : spot[2]
+    const at = `${port.x + dx + 0.5} ${port.y + 1} ${port.z + dz + 0.5}`
+    const near = `@e[type=easy_npc:humanoid,tag=dune_npc_${name},x=${port.x + dx},y=${port.y + 1},z=${port.z + dz},distance=..8]`
     run(`kill ${near}`)
     run(`easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${name}.npc.snbt ${at}`)
-    // facing the arrival spot, south of the booth
-    run(`execute as ${near} at @s run tp @s ~ ~ ~ 0 0`)
+    run(`execute as ${near} at @s run tp @s ~ ~ ~ ${yaw} 0`)
     const found = server.getLevel(dim).getEntities().find(en => en.tags.contains(`dune_npc_${name}`) &&
-      Math.abs(en.x - port.x) < 8 && Math.abs(en.z - port.z + 4) < 8)
+      Math.abs(en.x - port.x - dx) < 8 && Math.abs(en.z - port.z - dz) < 8)
     if (!found) ok = false
   })
   if (ok) server.persistentData.putBoolean(flag, true)

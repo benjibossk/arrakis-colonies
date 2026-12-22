@@ -286,4 +286,7 @@
 	reward.7A09675FEBD7F25B.title: "誓約:フレメン"
 	reward.7B855EDD9415A4BE.title: "コリノ家 +3 (名声)"
 	task.3AC52B1D6173F90E.title: "砂虫に300ブロック乗る"
+	quest.4E7A19C5D2083B6F.quest_desc: ["アラキスの宇宙港で密輸団のボスから契約を受け、封印された木箱を別の惑星の連絡員に渡そう。カラダン以外では、兵士に調べられることがある。"]
+	quest.4E7A19C5D2083B6F.title: "質問は無用"
+	task.5B1D7E0A94C2F368.title: "封印された木箱を届ける"
 }

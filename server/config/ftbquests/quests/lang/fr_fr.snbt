@@ -286,4 +286,7 @@
 	reward.7A09675FEBD7F25B.title: "Serment : Fremen"
 	reward.7B855EDD9415A4BE.title: "Maison Corrino +3 (Réputation)"
 	task.3AC52B1D6173F90E.title: "Chevaucher un ver sur 300 blocs"
+	quest.4E7A19C5D2083B6F.quest_desc: ["Prends un contrat auprès du chef des contrebandiers au spatioport d'Arrakis, puis remets la caisse scellée au contact sur une autre planète. Hors de Caladan, les troupes peuvent te fouiller."]
+	quest.4E7A19C5D2083B6F.title: "Sans poser de questions"
+	task.5B1D7E0A94C2F368.title: "Livrer une caisse scellée"
 }

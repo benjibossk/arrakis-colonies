@@ -286,4 +286,7 @@
 	reward.7A09675FEBD7F25B.title: "誓言：弗雷曼人"
 	reward.7B855EDD9415A4BE.title: "科瑞诺家族 +3 (声望)"
 	task.3AC52B1D6173F90E.title: "骑乘沙虫 300 格"
+	quest.4E7A19C5D2083B6F.quest_desc: ["在厄拉科斯太空港向走私头目接下合约，再把密封货箱交给另一颗星球上的联络人。除卡拉丹外，士兵可能会搜查你。"]
+	quest.4E7A19C5D2083B6F.title: "别问问题"
+	task.5B1D7E0A94C2F368.title: "运送一个密封货箱"
 }

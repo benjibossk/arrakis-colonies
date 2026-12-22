@@ -286,4 +286,7 @@
 	reward.7A09675FEBD7F25B.title: "Giuramento: Fremen"
 	reward.7B855EDD9415A4BE.title: "Casa Corrino +3 (Reputazione)"
 	task.3AC52B1D6173F90E.title: "Cavalca un verme per 300 blocchi"
+	quest.4E7A19C5D2083B6F.quest_desc: ["Accetta un contratto dal capo dei contrabbandieri allo spazioporto di Arrakis, poi consegna la cassa sigillata al contatto su un altro pianeta. Fuori da Caladan le truppe possono perquisirti."]
+	quest.4E7A19C5D2083B6F.title: "Niente domande"
+	task.5B1D7E0A94C2F368.title: "Consegna una cassa sigillata"
 }

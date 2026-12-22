@@ -6,6 +6,7 @@ StartupEvents.registry('item', e => {
   e.create('dune:literjon').displayName('Literjon').maxStackSize(16)
     .food(f => f.nutrition(1).saturation(0.5).alwaysEdible())
   e.create('dune:maker_hook').displayName('Maker Hook').maxStackSize(1)
+  e.create('dune:contraband_crate').displayName('Sealed Crate').maxStackSize(1)
   e.create('dune:thumper').displayName('Thumper').maxStackSize(16)
 
   // House flags: great mast, carried standard, pennant (3D rendering by the dune_pillards mod)

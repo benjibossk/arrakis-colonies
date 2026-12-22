@@ -286,4 +286,7 @@
 	reward.7A09675FEBD7F25B.title: "Juramento: Fremen"
 	reward.7B855EDD9415A4BE.title: "Casa Corrino +3 (Reputação)"
 	task.3AC52B1D6173F90E.title: "Monte um verme por 300 blocos"
+	quest.4E7A19C5D2083B6F.quest_desc: ["Pegue um contrato com o chefe dos contrabandistas no espaçoporto de Arrakis e entregue a caixa lacrada ao contato em outro planeta. Fora de Caladan, as tropas podem revistar você."]
+	quest.4E7A19C5D2083B6F.title: "Sem perguntas"
+	task.5B1D7E0A94C2F368.title: "Entregar uma caixa lacrada"
 }

@@ -196,6 +196,28 @@ def smuggler_boss(k):
     k.rect('rleg', 'right', 0, 3, 4, 4, leather, True)     # holster
 
 
+def smuggler_contact(k):
+    cloak, vest, shirt, leather, skin = '3f4a4c', '6b4a2c', 'a39a84', '33241a', 'c69370'
+    k.head(skin, '2a211c', '4a3a2a')
+    for x in range(1, 7): k.px('head', 'front', x, 6, '3a2d25')                                    # moustache, short beard
+    for x in range(2, 6): k.px('head', 'front', x, 7, '3a2d25')
+    k.wrap('body', cloak)
+    k.limbs(cloak, leather, '4d4438', '231812')
+    k.rect('body', 'front', 1, 0, 6, 12, vest)
+    k.rect('body', 'front', 3, 0, 2, 9, shirt)
+    for y in (2, 5, 8): k.px('body', 'front', 2, y, 'c49a4a')                                      # buttons
+    k.band('body', 9, 1, leather)
+    k.px('body', 'front', 4, 9, 'c8c8c0')
+    k.rect('body', 'front', 5, 10, 2, 2, leather)                                                  # purse
+    k.band('head', 0, 2, cloak, True)                      # hood
+    k.rect('head', 'back', 0, 0, 8, 8, cloak, True)
+    k.rect('head', 'top', 0, 0, 8, 8, cloak, True)
+    k.rect('head', 'right', 0, 0, 5, 8, cloak, True)
+    k.rect('head', 'left', 3, 0, 5, 8, cloak, True)
+    k.rect('larm', 'front', 1, 4, 2, 1, 'c49a4a')
+    k.skirt(cloak, 9, split=True)
+
+
 def fremen_naib(k):
     sand, dark, red, suit, skin = 'b59a6a', '7d6746', '8c3524', '45403a', 'a9744f'
     k.head(skin, '8f8a84', '2f5fd0', blue=True, age=True)
@@ -320,6 +342,7 @@ PEOPLE = dict(reverend_mother=(reverend_mother, 'Bene Gesserit Reverend Mother',
               guild_agent=(guild_agent, 'Spacing Guild Agent', 'guild'),
               choam_factor=(choam_factor, 'CHOAM Factor', 'choam'),
               smuggler_boss=(smuggler_boss, 'Smuggler Boss', 'smugglers'),
+              smuggler_contact=(smuggler_contact, 'Smuggler Contact', 'smugglers'),
               fremen_naib=(fremen_naib, 'Fremen Naib', 'fremen'),
               worm_master=(worm_master, 'Fremen Worm Master', 'fremen'),
               water_seller=(water_seller, 'Fremen Water Seller', 'fremen'),

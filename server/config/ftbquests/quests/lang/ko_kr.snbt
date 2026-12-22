@@ -286,4 +286,7 @@
 	reward.7A09675FEBD7F25B.title: "서약: 프레멘"
 	reward.7B855EDD9415A4BE.title: "코리노 가문 +3 (평판)"
 	task.3AC52B1D6173F90E.title: "모래벌레를 300블록 타기"
+	quest.4E7A19C5D2083B6F.quest_desc: ["아라키스 우주항의 밀수단 두목에게 계약을 받고, 봉인된 상자를 다른 행성의 연락책에게 전달하세요. 칼라단 외의 행성에서는 병사들이 수색할 수 있습니다."]
+	quest.4E7A19C5D2083B6F.title: "질문은 사절"
+	task.5B1D7E0A94C2F368.title: "봉인된 상자 배달하기"
 }

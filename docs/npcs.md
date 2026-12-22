@@ -8,11 +8,14 @@ the pack); presets are server data (`/reload` after changing them).
 Each preset gives a named, invulnerable, persistent humanoid NPC that looks at players. Each carries the tag
 `dune_npc_<name>`, which scripts use to recognise it.
 
-Six of them have a job:
+Eight of them have a job:
 
 - `choam_factor` trades (`CHOAM_OFFERS` in the generator): it buys spice, wheat, leather and glass for solaris, and
   sells building materials, food, purified water and a few rarer goods. Each offer restocks after 30 minutes.
 - `guild_agent` opens the travel menu on click (`dune_voyages.js`). Passages are still sold only at a spaceport.
+- `smuggler_boss` (Arrakis port) hands out contracts (`dune_smugglers.js`): a sealed crate against a deposit, to be
+  carried to another planet within three days. `smuggler_contact` waits at the three other ports and pays on delivery.
+  Giedi Prime and Kaitain search travellers, so a crate may cost a fight. `/dune_contract drop` gives up the contract.
 - `sardaukar_bashar` collects the imperial tribute (`dune_imperium.js`): on click he tells how many days are left before
   the Sardaukar come, and takes 64 spice to clear the count.
 - `fremen_naib` leads a sietch (`dune_sietch.js`): what he says depends on the Fremen reputation of the player and on
@@ -42,6 +45,7 @@ As an operator, standing where the NPC should appear:
 | `guild_agent` | Spacing Guild agent |
 | `choam_factor` | CHOAM factor |
 | `smuggler_boss` | Smuggler boss |
+| `smuggler_contact` | Smuggler contact, at the ports |
 | `fremen_naib` | Fremen naib |
 | `worm_master` | Fremen worm master |
 | `water_seller` | Fremen water seller |
