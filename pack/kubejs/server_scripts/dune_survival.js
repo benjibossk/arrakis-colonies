@@ -252,24 +252,69 @@ function eruptionEpice(e) {
 // The worm only switches target if its own disappears: the lure holds it as long as it exists.
 const HM = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 const UUIDj = Java.loadClass('java.util.UUID')
+const WormParts = Java.loadClass('java.util.ArrayList')
 let wormRiders = {}   // player uuid -> { chain, lure, t }
 
+// Height of the sand at x, z; null on rock, undefined while the chunk is still loading
+// (its surface would read as the bottom of the world, and the worm would dive into the void).
+function wormSand(level, x, z) {
+  const bx = Math.floor(x), bz = Math.floor(z)
+  if (!level.hasChunk(bx >> 4, bz >> 4)) return undefined
+  const y = level.getHeight(HM.MOTION_BLOCKING_NO_LEAVES, bx, bz)
+  return SAND.indexOf(String(level.getBlock(bx, y - 1, bz).id)) >= 0 ? y : null
+}
+
+// Shai-Hulud does not cross rock: when the rider looks at a cliff, the worm turns aside along it,
+// by the smallest angle that keeps sand ahead, and keeps to that side until the way is clear.
+const WORM_TURNS = [0, 25, 50, 75, 100, 130, 160]
 function placeLure(st, p, dist) {
-  const yaw = p.yRot * Math.PI / 180
-  const x = p.x - Math.sin(yaw) * dist, z = p.z + Math.cos(yaw) * dist
-  const y = p.level.getHeight(HM.WORLD_SURFACE, Math.floor(x), Math.floor(z))
-  st.lure.teleportTo(x, y, z)
-  st.chain.aggroTargetEntity = st.lure
+  const side = st.side || 1
+  for (let i = 0; i < WORM_TURNS.length; i++) {
+    for (let k = 0; k < (i ? 2 : 1); k++) {
+      let s = k ? -side : side
+      let yaw = (p.yaw + s * WORM_TURNS[i]) * Math.PI / 180
+      let dx = -Math.sin(yaw), dz = Math.cos(yaw)
+      let y = wormSand(p.level, p.x + dx * dist, p.z + dz * dist)
+      if (y === undefined || y === null) continue
+      if (wormSand(p.level, p.x + dx * dist / 2, p.z + dz * dist / 2) === null) continue
+      if (wormSand(p.level, p.x + dx * dist * 1.8, p.z + dz * dist * 1.8) === null) continue
+      if (i) st.side = s
+      st.lure.teleportTo(p.x + dx * dist, y, p.z + dz * dist)
+      st.chain.aggroTargetEntity = st.lure
+      st.still = 0
+      return
+    }
+  }
+  st.still = (st.still || 0) + 1   // nowhere to go: the lure stays, the ride ends if this lasts
+}
+
+// The rider lets go up in the air or deep under the sand: bring them to the surface unhurt (back to
+// the last sand they crossed if they are over rock), and let the rest of the worm go by before it can bite
+// (as long as the lure leads it away).
+function landRider(p, st) {
+  let y = wormSand(p.level, p.x, p.z)
+  if (typeof y != 'number' && st.sand) p.teleportTo(st.sand[0], st.sand[1], st.sand[2])
+  else if (typeof y == 'number' && p.y < y) p.teleportTo(p.x, y, p.z)
+  p.potionEffects.add('minecraft:slow_falling', 200, 0, false, false)
+  p.potionEffects.add('minecraft:resistance', 200, 4, false, false)
 }
 
 function endRide(p, st, msg) {
   delete wormRiders[String(p.uuid)]
-  p.removeEffect('minecraft:resistance')
+  if (p.isAlive()) landRider(p, st)
+  p.addItemCooldown('dune:maker_hook', 200)   // no climbing back on by holding the button
   if (msg) p.tell(TR(msg).color('gold'))
-  // the lure goes straight ahead for 10 s, long enough to get away, then disappears
+  // the lure leads the worm straight ahead for 10 s, long enough to get away, then both disappear
   if (st.lure && st.lure.isAlive()) {
     try { placeLure(st, p, 70) } catch (err) {}
-    p.server.scheduleInTicks(200, () => { if (st.lure.isAlive()) st.lure.discard(); try { st.chain.aggroTargetEntity = null } catch (err) {} })
+    p.server.scheduleInTicks(200, () => {
+      if (st.lure.isAlive()) st.lure.discard()
+      // ridden to exhaustion, the worm sinks back into the sand instead of turning on its rider
+      if (st.chain.isAlive() && !Object.keys(wormRiders).some(k => wormRiders[k].chain == st.chain)) {
+        new WormParts(st.chain.segments).forEach(sg => sg.discard())
+        st.chain.discard()
+      }
+    })
   }
 }
 
@@ -300,7 +345,10 @@ ServerEvents.tick(e => {
     const p = e.server.getPlayer(UUIDj.fromString(id))
     if (!p) { if (st.lure.isAlive()) st.lure.discard(); delete wormRiders[id]; return }
     if (!st.chain.isAlive() || !p.vehicle || !String(p.vehicle.type).startsWith('sandworm_mod:')) { endRide(p, st, 'surv.ride_end'); return }
+    let ground = wormSand(p.level, p.x, p.z)
+    if (typeof ground == 'number') st.sand = [p.x, ground, p.z]
     placeLure(st, p, 25)
+    if (st.still > 40) { p.stopRiding(); endRide(p, st, 'surv.ride_end'); return }
     if (++st.t % 40 == 0) p.potionEffects.add('minecraft:resistance', 100, 4, false, false)
   })
 })
