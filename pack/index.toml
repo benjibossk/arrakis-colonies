@@ -12253,6 +12253,102 @@ file = "kubejs/data/dune/dimension_type/kaitain.json"
 hash = "9c954ea1ee7019fdb0cf9c92d431e32ddbbbd3d9b8c95b67b39cda90992ca45c"
 
 [[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/atreides_boots.json"
+hash = "1933e9329e800841c98bd2850f0a51c08e24a91db6fca65881a3ecbd9a0e8312"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/atreides_chestplate.json"
+hash = "2401932e6ed92f70dfa79441d8026969a2461ed4445a44128bed606c46336f06"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/atreides_helmet.json"
+hash = "3eeaf484d2de7d90ab5e8df9fa47adfd7d369354eca5f4b7384269d3df541dbe"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/atreides_leggings.json"
+hash = "0cd3e889edcc9507f9bd4f097b91af8ba7c6ff405a98a167900aa345bbe406eb"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/bene_gesserit_boots.json"
+hash = "3eeaf484d2de7d90ab5e8df9fa47adfd7d369354eca5f4b7384269d3df541dbe"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/bene_gesserit_chestplate.json"
+hash = "d53d305f82b5f5f9087e9578384c69682af19dd1ae2786570115fce942c7a2d2"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/bene_gesserit_helmet.json"
+hash = "e1e174b92c128279897b6943aa22bcf9189768a9bfb4753605c7b14226fdc177"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/bene_gesserit_leggings.json"
+hash = "2183e3d5724a44c6120909540a2264f626487b2357120caaa147b2b74de800ad"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/corrino_boots.json"
+hash = "3eeaf484d2de7d90ab5e8df9fa47adfd7d369354eca5f4b7384269d3df541dbe"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/corrino_chestplate.json"
+hash = "d53d305f82b5f5f9087e9578384c69682af19dd1ae2786570115fce942c7a2d2"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/corrino_helmet.json"
+hash = "e1e174b92c128279897b6943aa22bcf9189768a9bfb4753605c7b14226fdc177"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/corrino_leggings.json"
+hash = "2183e3d5724a44c6120909540a2264f626487b2357120caaa147b2b74de800ad"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/fremen_boots.json"
+hash = "29ec1ccfd870f4ae4e0b0b4f4d50b4a7365ec8c1a16f37970d6bae1cb8f826a5"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/fremen_chestplate.json"
+hash = "b4c86d4b455f33a9ee79d5e83675767c37ce7e2393535f90c8c9ae9a3218c495"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/fremen_helmet.json"
+hash = "c7689daebe32bf93efe2d30510549d0b89a40adc685f64963d52bf431bc5a3e6"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/fremen_leggings.json"
+hash = "80919a4e5dc96e37c57a349f3cc9e9021386f6f54a03147cb6bcb63882a5a457"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/harkonnen_boots.json"
+hash = "1933e9329e800841c98bd2850f0a51c08e24a91db6fca65881a3ecbd9a0e8312"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/harkonnen_chestplate.json"
+hash = "2401932e6ed92f70dfa79441d8026969a2461ed4445a44128bed606c46336f06"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/harkonnen_helmet.json"
+hash = "3eeaf484d2de7d90ab5e8df9fa47adfd7d369354eca5f4b7384269d3df541dbe"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/harkonnen_leggings.json"
+hash = "0cd3e889edcc9507f9bd4f097b91af8ba7c6ff405a98a167900aa345bbe406eb"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/smugglers_boots.json"
+hash = "3eeaf484d2de7d90ab5e8df9fa47adfd7d369354eca5f4b7384269d3df541dbe"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/smugglers_chestplate.json"
+hash = "d53d305f82b5f5f9087e9578384c69682af19dd1ae2786570115fce942c7a2d2"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/smugglers_helmet.json"
+hash = "e1e174b92c128279897b6943aa22bcf9189768a9bfb4753605c7b14226fdc177"
+
+[[files]]
+file = "kubejs/data/dune/legendarysurvivaloverhaul/temperature/items/smugglers_leggings.json"
+hash = "2183e3d5724a44c6120909540a2264f626487b2357120caaa147b2b74de800ad"
+
+[[files]]
 file = "kubejs/data/dune/loot_table/chests/harkonnen.json"
 hash = "4142a157032b0b8c8c2d19bf3baa7a1ab285ad41acb0ff6b012b8890af4c84c3"
 
@@ -12683,6 +12779,22 @@ hash = "ca4e02fd98061b4621b8c27b8321a5b4c16deba7cbce6304ae640c6f128ed7c0"
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/smuggler_boss.npc.snbt"
 hash = "9e5bc4e6aba40dfc8934d42159af2acd955f04303379c6befbc686aa5f6b578c"
+
+[[files]]
+file = "kubejs/data/dunemm/legendarysurvivaloverhaul/temperature/items/stillsuit_boots.json"
+hash = "29ec1ccfd870f4ae4e0b0b4f4d50b4a7365ec8c1a16f37970d6bae1cb8f826a5"
+
+[[files]]
+file = "kubejs/data/dunemm/legendarysurvivaloverhaul/temperature/items/stillsuit_chestplate.json"
+hash = "b4c86d4b455f33a9ee79d5e83675767c37ce7e2393535f90c8c9ae9a3218c495"
+
+[[files]]
+file = "kubejs/data/dunemm/legendarysurvivaloverhaul/temperature/items/stillsuit_helmet.json"
+hash = "c7689daebe32bf93efe2d30510549d0b89a40adc685f64963d52bf431bc5a3e6"
+
+[[files]]
+file = "kubejs/data/dunemm/legendarysurvivaloverhaul/temperature/items/stillsuit_leggings.json"
+hash = "80919a4e5dc96e37c57a349f3cc9e9021386f6f54a03147cb6bcb63882a5a457"
 
 [[files]]
 file = "kubejs/data/minecolonies/citizennames/atreides.json"
