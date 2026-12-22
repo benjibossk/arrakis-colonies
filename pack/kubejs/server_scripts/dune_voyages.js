@@ -97,6 +97,7 @@ function dvBuild(server, key, x, z) {
     let d = server.persistentData
     d.putBoolean(`dune_port_${key}`, true)
     d.putBoolean(`dune_port_${key}_staff`, false)
+    d.putBoolean(`dune_port_${key}_garrison`, false)
     d.putInt(`dune_port_${key}_x`, x)
     d.putInt(`dune_port_${key}_y`, y)
     d.putInt(`dune_port_${key}_z`, z)
@@ -111,14 +112,20 @@ function dvBuild(server, key, x, z) {
 // Staff of the booth: the Guild agent opens the same menu as the terminal, the CHOAM factor trades.
 // Placed once per spaceport, when a player is near (their chunks tick then), so older spaceports get them too.
 const DV_STAFF = { guild_agent: 2, choam_factor: -2 }
+// Same thing with its own flag, for the people only one planet has. The Bashar collects the tribute (dune_imperium.js).
+const DV_GARRISON = { kaitain: { sardaukar_bashar: 5 } }
 function dvStaff(server, key, port) {
-  const flag = `dune_port_${key}_staff`
+  dvPlaceStaff(server, key, port, DV_STAFF, 'staff')
+  if (DV_GARRISON[key]) dvPlaceStaff(server, key, port, DV_GARRISON[key], 'garrison')
+}
+function dvPlaceStaff(server, key, port, staff, group) {
+  const flag = `dune_port_${key}_${group}`
   if (server.persistentData.getBoolean(flag)) return
   const dim = DV_PLANETS[key].dim
   const run = c => server.runCommandSilent(`execute in ${dim} run ${c}`)
   let ok = true
-  Object.keys(DV_STAFF).forEach(name => {
-    const at = `${port.x + DV_STAFF[name] + 0.5} ${port.y + 1} ${port.z - 3.5}`
+  Object.keys(staff).forEach(name => {
+    const at = `${port.x + staff[name] + 0.5} ${port.y + 1} ${port.z - 3.5}`
     const near = `@e[type=easy_npc:humanoid,tag=dune_npc_${name},x=${port.x},y=${port.y + 1},z=${port.z - 4},distance=..8]`
     run(`kill ${near}`)
     run(`easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${name}.npc.snbt ${at}`)
@@ -129,7 +136,7 @@ function dvStaff(server, key, port) {
     if (!found) ok = false
   })
   if (ok) server.persistentData.putBoolean(flag, true)
-  else console.error(`[dune] booth staff of the ${key} spaceport could not be placed`)
+  else console.error(`[dune] ${group} of the ${key} spaceport could not be placed`)
 }
 
 // Existing spaceport, or a new one. Call from events or scheduled tasks only:

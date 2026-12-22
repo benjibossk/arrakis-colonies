@@ -133,7 +133,7 @@ Reference: L05 (stillsuit, Fremkit), L06 (sietch, Naib, water rings, deathstill)
 | Quests | 2 | Chapter `cf_fremen`; Fremen reputation (ranks 0/10/25/50), caravan, maker hook |
 | World | 2 | Arrakis dimension, 5 biomes, sandworm v4, storm, windtrap |
 | Vehicles, ships | 1 | No craft of their own |
-| Voices, names | 2 | First name "Bachir" in place of the Sardaukar rank "Bashar" (L11) |
+| Voices, names | 2 | The first name "Bachir" in the Fremen list is an Arabic name, not the rank "Bashar" (L11) |
 
 ### Missing according to the lore
 
@@ -280,17 +280,17 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 
 | Axis | Sardaukar | Saluskans |
 |---|---|---|
-| NPCs | 2: pillagers re-skinned (norse archer / chief, 3 types) in 3D with loot tables; no Easy NPC (ROADMAP Phase 3) | 0: no entity, no text beyond lore |
+| NPCs | 2: pillagers re-skinned (norse archer / chief, 3 types) in 3D with loot tables; an Easy NPC Bashar at the Kaitain spaceport; Levenbrech, Bator and Bashar in the tribute raid | 0: no entity, no text beyond lore |
 | Armour | 2: one of three versions (book / film / game) | 0 |
 | Weapons | 2: `arme_lame_sardaukar` | 0 |
-| Gameplay | 1: `dune_imperium.js` tribute and Sardaukar raid; reputation counts "Sardaukar" husks | 0 |
+| Gameplay | 1: `dune_imperium.js` tribute, paid to the Bashar or through the quests, and Sardaukar raid; reputation counts Sardaukar kills | 0 |
 | World | 0: Salusa Secundus has no dimension | 0 |
 
 ### Missing according to the lore
 
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
-| 1 | Easy NPC Sardaukar with ranks (Bashar, Burseg etc.) | L02; ROADMAP Phase 3 | High | DEV, 3D |
+| 1 | Higher ranks (Colonel Bashar, Burseg) in the camps and at court | L02; ROADMAP Phase 3 | Low | DEV, 3D |
 | 2 | Other two outfit versions | L03 plates 14-16; L12 | Medium | 3D |
 | 3 | Sardaukar disguised as Harkonnen event | L02 | Low | DEV, WRI |
 | 4 | Salusa Secundus world and Saluskan inhabitants | L07 | Low | MAP, 3D |

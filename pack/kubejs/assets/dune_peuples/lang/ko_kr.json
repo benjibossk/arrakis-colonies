@@ -34,5 +34,9 @@
   "entity.dune.npc_choam_factor": "CHOAM 중개인",
   "entity.dune.npc_smuggler_boss": "밀수업자 두목",
   "entity.dune.npc_fremen_naib": "프레멘 나이브",
-  "entity.dune.npc_atreides_officer": "아트레이데스 장교"
+  "entity.dune.npc_atreides_officer": "아트레이데스 장교",
+  "entity.dune.npc_sardaukar_bashar": "사다우카 바샤르",
+  "entity.dune.sardaukar_bashar": "사다우카 바샤르",
+  "entity.dune.sardaukar_bator": "사다우카 바토르",
+  "entity.dune.sardaukar_levenbrech": "사다우카 레벤브레흐"
 }

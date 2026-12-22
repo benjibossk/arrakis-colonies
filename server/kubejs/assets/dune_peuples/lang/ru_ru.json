@@ -34,5 +34,9 @@
   "entity.dune.npc_choam_factor": "Фактор КООАМ",
   "entity.dune.npc_smuggler_boss": "Главарь контрабандистов",
   "entity.dune.npc_fremen_naib": "Наиб фрименов",
-  "entity.dune.npc_atreides_officer": "Офицер Атрейдесов"
+  "entity.dune.npc_atreides_officer": "Офицер Атрейдесов",
+  "entity.dune.npc_sardaukar_bashar": "Башар сардаукаров",
+  "entity.dune.sardaukar_bashar": "Башар сардаукаров",
+  "entity.dune.sardaukar_bator": "Батор сардаукаров",
+  "entity.dune.sardaukar_levenbrech": "Левенбрех сардаукаров"
 }

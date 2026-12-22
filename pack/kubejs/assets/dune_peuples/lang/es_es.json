@@ -34,5 +34,9 @@
   "entity.dune.npc_choam_factor": "Factor de la CHOAM",
   "entity.dune.npc_smuggler_boss": "Jefe de los contrabandistas",
   "entity.dune.npc_fremen_naib": "Naib fremen",
-  "entity.dune.npc_atreides_officer": "Oficial Atreides"
+  "entity.dune.npc_atreides_officer": "Oficial Atreides",
+  "entity.dune.npc_sardaukar_bashar": "Bashar Sardaukar",
+  "entity.dune.sardaukar_bashar": "Bashar Sardaukar",
+  "entity.dune.sardaukar_bator": "Bator Sardaukar",
+  "entity.dune.sardaukar_levenbrech": "Levenbrech Sardaukar"
 }

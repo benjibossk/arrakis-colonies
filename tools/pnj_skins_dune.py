@@ -242,6 +242,30 @@ def atreides_officer(k):
     k.skirt(green, 5, black, split=True)
 
 
+def sardaukar_bashar(k):
+    ivory, shade, grey, dark, gold, skin = 'd8d4c8', 'b3aea1', '7d7a72', '35343a', 'b08a3c', 'c79f82'
+    k.head(skin, '8d8a86', '5a6b7c')
+    k.rect('head', 'front', 6, 5, 1, 2, 'a3705a')          # duelling scar
+    k.wrap('body', ivory)
+    k.limbs(ivory, dark, grey, dark, cuff=gold)
+    k.rect('body', 'front', 0, 0, 8, 1, dark)              # high collar
+    k.rect('body', 'front', 3, 1, 2, 7, shade)             # breastplate ridge
+    for y in (2, 4, 6): k.px('body', 'front', 2, y, gold)
+    k.rect('body', 'front', 5, 2, 2, 1, gold)              # rank bars
+    k.rect('body', 'front', 5, 4, 2, 1, dark)
+    k.rect('body', 'back', 3, 1, 2, 7, shade)
+    k.band('body', 8, 2, dark)
+    k.rect('body', 'front', 3, 8, 2, 2, gold)
+    for a in ARMS:                                         # ivory pauldrons edged with gold
+        k.band(a, 0, 3, ivory, True)
+        k.rect(a, 'top', 0, 0, 4, 4, ivory, True)
+        k.band(a, 3, 1, gold, True)
+    k.band('head', 0, 2, dark, True)                       # field cap
+    k.rect('head', 'top', 0, 0, 8, 8, dark, True)
+    k.band('head', 2, 1, gold, True)
+    k.skirt(ivory, 5, dark, split=True)
+
+
 # name: (painter, label, category)
 PEOPLE = dict(reverend_mother=(reverend_mother, 'Bene Gesserit Reverend Mother', 'bene_gesserit'),
               sister_a=(sister_a, 'Bene Gesserit Sister (veiled)', 'bene_gesserit'),
@@ -250,7 +274,8 @@ PEOPLE = dict(reverend_mother=(reverend_mother, 'Bene Gesserit Reverend Mother',
               choam_factor=(choam_factor, 'CHOAM Factor', 'choam'),
               smuggler_boss=(smuggler_boss, 'Smuggler Boss', 'smugglers'),
               fremen_naib=(fremen_naib, 'Fremen Naib', 'fremen'),
-              atreides_officer=(atreides_officer, 'Atreides Officer', 'atreides'))
+              atreides_officer=(atreides_officer, 'Atreides Officer', 'atreides'),
+              sardaukar_bashar=(sardaukar_bashar, 'Sardaukar Bashar', 'corrino'))
 
 
 SOLARI, SPICE = 'dune:solari', 'dunemm:spice'
@@ -329,7 +354,7 @@ def main():
         made[name] = k
     if '--preview' in sys.argv:
         S = 8
-        sheet = Image.new('RGBA', (4 * 36 * S, 2 * 36 * S), (150, 160, 170, 255))
+        sheet = Image.new('RGBA', (4 * 36 * S, -(-len(made) // 4) * 36 * S), (150, 160, 170, 255))
         d = ImageDraw.Draw(sheet)
         for i, (name, k) in enumerate(made.items()):
             x, y = (i % 4) * 36 * S, (i // 4) * 36 * S

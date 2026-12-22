@@ -34,5 +34,9 @@
   "entity.dune.npc_choam_factor": "CHOAM-Faktor",
   "entity.dune.npc_smuggler_boss": "Schmugglerboss",
   "entity.dune.npc_fremen_naib": "Fremen-Naib",
-  "entity.dune.npc_atreides_officer": "Atreides-Offizier"
+  "entity.dune.npc_atreides_officer": "Atreides-Offizier",
+  "entity.dune.npc_sardaukar_bashar": "Sardaukar-Bashar",
+  "entity.dune.sardaukar_bashar": "Sardaukar-Bashar",
+  "entity.dune.sardaukar_bator": "Sardaukar-Bator",
+  "entity.dune.sardaukar_levenbrech": "Sardaukar-Levenbrech"
 }

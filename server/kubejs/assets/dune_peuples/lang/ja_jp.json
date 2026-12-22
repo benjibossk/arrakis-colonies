@@ -34,5 +34,9 @@
   "entity.dune.npc_choam_factor": "CHOAMの仲買人",
   "entity.dune.npc_smuggler_boss": "密輸団の頭目",
   "entity.dune.npc_fremen_naib": "フレメンのナイブ",
-  "entity.dune.npc_atreides_officer": "アトレイデス家の士官"
+  "entity.dune.npc_atreides_officer": "アトレイデス家の士官",
+  "entity.dune.npc_sardaukar_bashar": "サルダウカーのバシャール",
+  "entity.dune.sardaukar_bashar": "サルダウカーのバシャール",
+  "entity.dune.sardaukar_bator": "サルダウカーのバートル",
+  "entity.dune.sardaukar_levenbrech": "サルダウカーのレーヴェンブレヒ"
 }

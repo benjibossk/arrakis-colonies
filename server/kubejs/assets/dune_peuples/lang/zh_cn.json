@@ -26,7 +26,7 @@
   "entity.dune.pillard_atreides": "厄崔迪士兵",
   "entity.dune.pillard_fremen": "弗雷曼战士",
   "entity.dune.pillard_smugglers": "走私者",
-  "entity.dune.pillard_corrino": "萨督卡",
+  "entity.dune.pillard_corrino": "萨多卡",
   "entity.dune.npc_reverend_mother": "圣母",
   "entity.dune.npc_sister_a": "蒙面修女",
   "entity.dune.npc_sister_b": "贝尼·杰瑟里特修女",
@@ -34,5 +34,9 @@
   "entity.dune.npc_choam_factor": "宇联商会代理商",
   "entity.dune.npc_smuggler_boss": "走私者头目",
   "entity.dune.npc_fremen_naib": "弗雷曼耐布",
-  "entity.dune.npc_atreides_officer": "厄崔迪军官"
+  "entity.dune.npc_atreides_officer": "厄崔迪军官",
+  "entity.dune.npc_sardaukar_bashar": "萨多卡巴夏",
+  "entity.dune.sardaukar_bashar": "萨多卡巴夏",
+  "entity.dune.sardaukar_bator": "萨多卡巴托尔",
+  "entity.dune.sardaukar_levenbrech": "萨多卡莱文布雷赫"
 }
