@@ -206,6 +206,7 @@ import java.net.http.*;
 import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
+import java.util.regex.*;
 
 /** Downloads the mods listed in mods.txt, checks their hashes and installs NeoForge. */
 public class Install {
@@ -224,6 +225,26 @@ public class Install {
         Files.move(part, target, StandardCopyOption.REPLACE_EXISTING);
     }
 
+    /** The folder chosen in the CurseForge App settings, or null when the App is absent or unreadable. */
+    static Path curseForgeRoot(Path home) {
+        String appData = System.getenv("APPDATA");
+        List<Path> bases = new ArrayList<>();
+        if (appData != null && !appData.isBlank()) bases.add(Path.of(appData));
+        bases.add(home.resolve("Library/Application Support"));
+        bases.add(home.resolve(".config"));
+        for (Path base : bases) {
+            try {
+                String text = Files.readString(base.resolve("CurseForge/storage.json"));
+                // The settings are JSON inside a JSON string, so quotes and backslashes are escaped twice.
+                Matcher m = Pattern.compile("minecraftRoot\\\\*\":\\\\*\"([^\"]+?)\\\\*\"").matcher(text);
+                if (m.find()) return Path.of(m.group(1).replaceAll("\\\\+", "/"));
+            } catch (Exception ignored) {
+                // no App here, or a format we do not know: use the default folders
+            }
+        }
+        return null;
+    }
+
     /** Looks for a jar this computer already has: CurseForge App instances, then the Downloads folder. */
     static Path findLocal(String name, String algo, String expected) {
         Path home = Path.of(System.getProperty("user.home"));
@@ -231,6 +252,8 @@ public class Install {
         String custom = System.getenv("CURSEFORGE_INSTANCES");
         List<Path> roots = new ArrayList<>();
         if (custom != null && !custom.isBlank()) roots.add(Path.of(custom));
+        Path chosen = curseForgeRoot(home);
+        if (chosen != null) roots.add(chosen.resolve("Instances"));
         roots.add(home.resolve("curseforge/minecraft/Instances"));
         roots.add(home.resolve("Documents/curseforge/minecraft/Instances"));
         for (Path root : roots) {
@@ -310,7 +333,7 @@ Requirements: a Java 21 JDK (for example https://adoptium.net/temurin/releases/?
    installed on this computer with the CurseForge App, the first start copies dunemm
    from there and you have nothing to do. Otherwise, download it from @DUNECRAFT@
    (file for Minecraft 1.21.1 NeoForge) and leave it in Downloads or put it in mods.
-   Instances in another folder: set CURSEFORGE_INSTANCES to that folder.
+   If it does not find them: set CURSEFORGE_INSTANCES to your Instances folder.
 3. Read the Minecraft EULA (https://aka.ms/MinecraftEULA). If you accept it, set
    eula=true in eula.txt.
 4. Run start.bat (Windows) or ./start.sh (Linux, macOS). The first start downloads the
