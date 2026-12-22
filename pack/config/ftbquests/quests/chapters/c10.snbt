@@ -36,5 +36,18 @@
 			x: 2.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["341A8F633D394AB8"]
+			icon: { count: 1, id: "dune:lame_kindjal" }
+			id: "2A6E41F09B7C35D8"
+			rewards: [
+				{ count: 64, id: "61D8A3C70F5E294B", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:holtzman_shield" }, id: "5C0E9A7714D2B863", type: "custom" }
+			]
+			x: 0.0d
+			y: 2.0d
+		}
 	]
 }

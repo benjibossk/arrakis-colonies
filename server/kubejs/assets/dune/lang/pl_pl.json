@@ -119,7 +119,7 @@
   "dune.camp.pavilion": "Cesarski pawilon na Kaitain. Sardaukarzy trzymają straż.",
   "dune.npc.caladan_fisher": "Rybak z Kaladanu",
   "dune.camp.outpost": "Posterunek Harkonnenów. Strażnicy cię zauważyli.",
-  "dune.camp.fortress": "Forteca Harkonnenów! Kapitan strzeże łupów garnizonu.",
+  "dune.camp.fortress": "Forteca Harkonnenów! Jej Strażnik nosi tarczę Holtzmana i strzeże łupów garnizonu.",
   "dune.dir.0": "wschód",
   "dune.dir.1": "południowy wschód",
   "dune.dir.2": "południe",
@@ -454,5 +454,11 @@
   "dune.ark.count": "Rozkazy wykonane dla Arrakeen: %s z %s do nagrody.",
   "dune.ark.reward": "Cztery rozkazy i za każdym razem dotrzymane słowo. Weź tę tarczę: Książę zbroi swoich.",
   "dune.camp.arrakeen": "Docierasz do Arrakeen, twierdzy Rodu Atrydów.",
-  "dune.why.orders": "Rozkazy wykonane dla Arrakeen"
+  "dune.why.orders": "Rozkazy wykonane dla Arrakeen",
+  "dune.npc.harkonnen_warden": "Strażnik Głębokiej Pustyni",
+  "dune.boss.hint": "Jego tarcza zatrzymuje szybkie ciosy. Skradaj się i uderzaj powoli.",
+  "dune.boss.shield_down": "Tarcza Strażnika opadła! Uderzaj teraz, wróci za dziesięć sekund.",
+  "dune.boss.guards": "Strażnik wzywa swoich gwardzistów!",
+  "dune.boss.fallen": "Strażnik Głębokiej Pustyni poległ. Jego tarcza należy do ciebie.",
+  "dune.why.warden": "Zabicie Strażnika Głębokiej Pustyni"
 }

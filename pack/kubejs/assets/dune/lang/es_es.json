@@ -119,7 +119,7 @@
   "dune.camp.pavilion": "Pabellón imperial de Kaitain. Los Sardaukar montan guardia.",
   "dune.npc.caladan_fisher": "Pescador de Caladan",
   "dune.camp.outpost": "Puesto avanzado Harkonnen. Los guardias te han visto.",
-  "dune.camp.fortress": "¡Fortaleza harkonnen! El capitán custodia el botín de la guarnición.",
+  "dune.camp.fortress": "¡Fortaleza harkonnen! Su Guardián lleva un escudo Holtzman y custodia el botín de la guarnición.",
   "dune.dir.0": "este",
   "dune.dir.1": "sureste",
   "dune.dir.2": "sur",
@@ -454,5 +454,11 @@
   "dune.ark.count": "Órdenes cumplidas para Arrakeen: %s de %s antes de la recompensa.",
   "dune.ark.reward": "Cuatro órdenes, cuatro veces cumpliste tu palabra. Toma este escudo: el Duque arma a los suyos.",
   "dune.camp.arrakeen": "Has llegado a Arrakeen, la fortaleza de la Casa Atreides.",
-  "dune.why.orders": "Órdenes cumplidas para Arrakeen"
+  "dune.why.orders": "Órdenes cumplidas para Arrakeen",
+  "dune.npc.harkonnen_warden": "Guardián del desierto profundo",
+  "dune.boss.hint": "Su escudo detiene los golpes rápidos. Agáchate y golpea despacio.",
+  "dune.boss.shield_down": "¡El escudo del Guardián ha caído! Golpea ahora, vuelve en diez segundos.",
+  "dune.boss.guards": "¡El Guardián llama a sus guardias!",
+  "dune.boss.fallen": "El Guardián del desierto profundo ha caído. Su escudo es tuyo.",
+  "dune.why.warden": "Guardián del desierto profundo abatido"
 }

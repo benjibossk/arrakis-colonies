@@ -293,4 +293,7 @@
 	task.5B1D7E0A94C2F368.title: "Livrer une caisse scellée"
 	quest.2F7A90C31D5B6E84.title: "Les ordres d'Arrakeen"
 	quest.2F7A90C31D5B6E84.quest_desc: ["Trouve Arrakeen : l'agent de la Guilde sur Arrakis donne ses coordonnées. Accomplis quatre ordres pour l'officier de la grande salle, un par jour au plus. Le quatrième rapporte un bouclier Holtzman."]
+	quest.2A6E41F09B7C35D8.title: "Le Gardien"
+	quest.2A6E41F09B7C35D8.quest_desc: ["Trouvez une forteresse Harkonnen dans le désert profond ou sur les plaines de sel et tuez son Gardien. Son bouclier arrête les flèches et les coups rapides : accroupissez-vous pour frapper lentement. Cinq coups lents font tomber le bouclier pendant dix secondes. Venez en équipe."]
+	task.5C0E9A7714D2B863.title: "Gardien du désert profond"
 }

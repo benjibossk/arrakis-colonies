@@ -119,7 +119,7 @@
   "dune.camp.pavilion": "Pavillon impérial de Kaitain. Les Sardaukar montent la garde.",
   "dune.npc.caladan_fisher": "Pêcheur de Caladan",
   "dune.camp.outpost": "Avant-poste harkonnen. Les gardes vous ont vu.",
-  "dune.camp.fortress": "Forteresse Harkonnen ! Le capitaine garde le butin de la garnison.",
+  "dune.camp.fortress": "Forteresse Harkonnen ! Son Gardien porte un bouclier Holtzman et veille sur le butin de la garnison.",
   "dune.dir.0": "est",
   "dune.dir.1": "sud-est",
   "dune.dir.2": "sud",
@@ -454,5 +454,11 @@
   "dune.ark.count": "Ordres accomplis pour Arrakeen : %s sur %s avant la récompense.",
   "dune.ark.reward": "Quatre ordres, quatre fois ta parole tenue. Prends ce bouclier : le Duc arme les siens.",
   "dune.camp.arrakeen": "Tu as atteint Arrakeen, la place forte de la Maison Atréides.",
-  "dune.why.orders": "Ordres accomplis pour Arrakeen"
+  "dune.why.orders": "Ordres accomplis pour Arrakeen",
+  "dune.npc.harkonnen_warden": "Gardien du désert profond",
+  "dune.boss.hint": "Son bouclier arrête les coups rapides. Accroupissez-vous et frappez lentement.",
+  "dune.boss.shield_down": "Le bouclier du Gardien est tombé ! Frappez maintenant, il revient dans dix secondes.",
+  "dune.boss.guards": "Le Gardien appelle ses gardes !",
+  "dune.boss.fallen": "Le Gardien du désert profond est tombé. Son bouclier est à vous.",
+  "dune.why.warden": "Gardien du désert profond abattu"
 }

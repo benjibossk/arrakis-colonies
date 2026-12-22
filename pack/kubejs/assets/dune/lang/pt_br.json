@@ -119,7 +119,7 @@
   "dune.camp.pavilion": "Pavilhão imperial de Kaitain. Os Sardaukar montam guarda.",
   "dune.npc.caladan_fisher": "Pescador de Caladan",
   "dune.camp.outpost": "Posto avançado Harkonnen. Os guardas viram você.",
-  "dune.camp.fortress": "Fortaleza Harkonnen! O capitão guarda o espólio da guarnição.",
+  "dune.camp.fortress": "Fortaleza Harkonnen! Seu Guardião usa um escudo Holtzman e protege o espólio da guarnição.",
   "dune.dir.0": "a leste",
   "dune.dir.1": "a sudeste",
   "dune.dir.2": "ao sul",
@@ -454,5 +454,11 @@
   "dune.ark.count": "Ordens cumpridas para Arrakeen: %s de %s antes da recompensa.",
   "dune.ark.reward": "Quatro ordens, quatro vezes você cumpriu a palavra. Leve este escudo: o Duque arma os seus.",
   "dune.camp.arrakeen": "Você chegou a Arrakeen, a fortaleza da Casa Atreides.",
-  "dune.why.orders": "Ordens cumpridas para Arrakeen"
+  "dune.why.orders": "Ordens cumpridas para Arrakeen",
+  "dune.npc.harkonnen_warden": "Guardião do Deserto Profundo",
+  "dune.boss.hint": "O escudo dele detém golpes rápidos. Agache-se e golpeie devagar.",
+  "dune.boss.shield_down": "O escudo do Guardião caiu! Ataque agora, ele volta em dez segundos.",
+  "dune.boss.guards": "O Guardião chama seus guardas!",
+  "dune.boss.fallen": "O Guardião do Deserto Profundo caiu. O escudo dele é seu.",
+  "dune.why.warden": "Guardião do Deserto Profundo morto"
 }

@@ -293,4 +293,7 @@
 	task.5B1D7E0A94C2F368.title: "Entregar una caja sellada"
 	quest.2F7A90C31D5B6E84.title: "Órdenes de Arrakeen"
 	quest.2F7A90C31D5B6E84.quest_desc: ["Encuentra Arrakeen: el agente de la Cofradía en Arrakis da sus coordenadas. Cumple cuatro órdenes para el oficial de la sala, una por día como máximo. La cuarta te da un escudo Holtzman."]
+	quest.2A6E41F09B7C35D8.title: "El Guardián"
+	quest.2A6E41F09B7C35D8.quest_desc: ["Encuentra una fortaleza harkonnen en el desierto profundo o en las salinas y mata a su Guardián. Su escudo detiene las flechas y los golpes rápidos: agáchate para golpear despacio. Cinco golpes lentos derriban el escudo durante diez segundos. Venid en equipo."]
+	task.5C0E9A7714D2B863.title: "Guardián del desierto profundo"
 }

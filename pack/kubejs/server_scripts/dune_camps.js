@@ -395,7 +395,7 @@ EntityEvents.death(e => {
   const ent = e.entity
   if (!ent.tags.contains('dune_capitaine')) return
   const id = campIdDe(ent)
-  if (id == '') return                              // fortress captains of the world generation
+  if (id == '') return                              // captains of the generated sites; the Warden pays in dune_boss.js
   const s = ent.server
   if (campsFinis(s).indexOf(id) >= 0) return
   const camp = getCamps(s).find(c => c.id == id)     // read before the camp is struck off the list
@@ -473,7 +473,7 @@ ServerEvents.tick(e => {
     let sietch = sietchStaff(s, p)   // the people of a sietch (dune_sietch.js)
     let ark = arrakeenStaff(s, p)     // Arrakeen (dune_arrakeen.js)
     s.runCommandSilent(`${at}harkonnen_g] at @s run ${garde('harkonnen', '~ ~ ~', '', Math.random() < 0.7)}`)
-    s.runCommandSilent(`${at}harkonnen_capitaine] at @s run ${capitaine('harkonnen', '~ ~ ~', '')}`)
+    s.runCommandSilent(`${at}harkonnen_capitaine] at @s run ${wardenSummon('~ ~ ~')}`)
     s.runCommandSilent(`${at}harkonnen_chef] at @s run ${capitaine('harkonnen', '~ ~ ~', '')}`)
     s.runCommandSilent(`${at}corrino_g] at @s run ${garde('corrino', '~ ~ ~', '', false)}`)
     s.runCommandSilent(`${at}caladan_pecheur] at @s run ${CAMP_PECHEUR}`)

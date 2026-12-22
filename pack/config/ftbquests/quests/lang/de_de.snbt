@@ -293,4 +293,7 @@
 	task.5B1D7E0A94C2F368.title: "Eine versiegelte Kiste liefern"
 	quest.2F7A90C31D5B6E84.title: "Befehle aus Arrakeen"
 	quest.2F7A90C31D5B6E84.quest_desc: ["Finde Arrakeen: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Halle aus, höchstens einen pro Tag. Der vierte bringt einen Holtzman-Schild."]
+	quest.2A6E41F09B7C35D8.title: "Der Wächter"
+	quest.2A6E41F09B7C35D8.quest_desc: ["Finde eine Harkonnen-Festung in der tiefen Wüste oder auf den Salzebenen und töte ihren Wächter. Sein Schild hält Pfeile und schnelle Hiebe auf: Schleiche, um langsam zuzuschlagen. Fünf langsame Hiebe schalten den Schild für zehn Sekunden aus. Kommt als Team."]
+	task.5C0E9A7714D2B863.title: "Wächter der tiefen Wüste"
 }

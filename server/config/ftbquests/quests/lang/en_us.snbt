@@ -293,4 +293,7 @@
 	task.5B1D7E0A94C2F368.title: "Deliver a sealed crate"
 	quest.2F7A90C31D5B6E84.title: "Orders from Arrakeen"
 	quest.2F7A90C31D5B6E84.quest_desc: ["Find Arrakeen: the Guild agent on Arrakis gives its coordinates. Carry out four orders for the officer in the hall, one per day at most. The fourth earns a Holtzman shield."]
+	quest.2A6E41F09B7C35D8.title: "The Warden"
+	quest.2A6E41F09B7C35D8.quest_desc: ["Find a Harkonnen fortress in the deep desert or on the salt flats and kill its Warden. His shield stops arrows and fast blows: sneak to strike slowly. Five slow blows bring the shield down for ten seconds. Come as a team."]
+	task.5C0E9A7714D2B863.title: "Warden of the Deep Desert"
 }

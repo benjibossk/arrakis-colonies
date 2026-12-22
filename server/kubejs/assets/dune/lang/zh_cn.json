@@ -119,7 +119,7 @@
   "dune.camp.pavilion": "凯坦的皇家亭阁。萨多卡正在站岗。",
   "dune.npc.caladan_fisher": "卡拉丹渔民",
   "dune.camp.outpost": "哈克南前哨站。守卫已经发现了你。",
-  "dune.camp.fortress": "哈克南要塞！队长守卫着驻军的战利品。",
+  "dune.camp.fortress": "哈克南要塞！守望者身披霍尔茨曼护盾，看守着驻军的战利品。",
   "dune.dir.0": "东",
   "dune.dir.1": "东南",
   "dune.dir.2": "南",
@@ -454,5 +454,11 @@
   "dune.ark.count": "已为阿拉肯完成命令：%s / %s，全部完成后可获奖励。",
   "dune.ark.reward": "四道命令，你四次都信守承诺。收下这面护盾：公爵武装自己人。",
   "dune.camp.arrakeen": "你已抵达厄崔迪家族的据点阿拉肯。",
-  "dune.why.orders": "为阿拉肯完成命令"
+  "dune.why.orders": "为阿拉肯完成命令",
+  "dune.npc.harkonnen_warden": "深漠守望者",
+  "dune.boss.hint": "他的护盾能挡住快速攻击。潜行并缓慢出击。",
+  "dune.boss.shield_down": "守望者的护盾已失效！立即攻击，十秒后护盾将恢复。",
+  "dune.boss.guards": "守望者召来了卫兵！",
+  "dune.boss.fallen": "深漠守望者已倒下。他的护盾归你了。",
+  "dune.why.warden": "击杀深漠守望者"
 }

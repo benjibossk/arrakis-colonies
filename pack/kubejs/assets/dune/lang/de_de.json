@@ -119,7 +119,7 @@
   "dune.camp.pavilion": "Kaiserlicher Pavillon von Kaitain. Die Sardaukar halten Wache.",
   "dune.npc.caladan_fisher": "Fischer von Caladan",
   "dune.camp.outpost": "Harkonnen-Außenposten. Die Wachen haben dich gesehen.",
-  "dune.camp.fortress": "Harkonnen-Festung! Der Hauptmann bewacht die Beute der Garnison.",
+  "dune.camp.fortress": "Harkonnen-Festung! Ihr Wächter trägt einen Holtzman-Schild und bewacht die Beute der Garnison.",
   "dune.dir.0": "Osten",
   "dune.dir.1": "Südosten",
   "dune.dir.2": "Süden",
@@ -454,5 +454,11 @@
   "dune.ark.count": "Für Arrakeen ausgeführte Befehle: %s von %s bis zur Belohnung.",
   "dune.ark.reward": "Vier Befehle, viermal Wort gehalten. Nimm diesen Schild: Der Herzog rüstet die Seinen.",
   "dune.camp.arrakeen": "Du hast Arrakeen erreicht, die Festung des Hauses Atreides.",
-  "dune.why.orders": "Befehle für Arrakeen ausgeführt"
+  "dune.why.orders": "Befehle für Arrakeen ausgeführt",
+  "dune.npc.harkonnen_warden": "Wächter der tiefen Wüste",
+  "dune.boss.hint": "Sein Schild hält schnelle Hiebe auf. Schleiche und schlage langsam zu.",
+  "dune.boss.shield_down": "Der Schild des Wächters ist gefallen! Schlag jetzt zu, in zehn Sekunden kehrt er zurück.",
+  "dune.boss.guards": "Der Wächter ruft seine Garde!",
+  "dune.boss.fallen": "Der Wächter der tiefen Wüste ist gefallen. Sein Schild gehört dir.",
+  "dune.why.warden": "Wächter der tiefen Wüste getötet"
 }

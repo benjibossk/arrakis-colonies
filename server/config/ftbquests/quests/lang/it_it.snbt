@@ -293,4 +293,7 @@
 	task.5B1D7E0A94C2F368.title: "Consegna una cassa sigillata"
 	quest.2F7A90C31D5B6E84.title: "Ordini da Arrakeen"
 	quest.2F7A90C31D5B6E84.quest_desc: ["Trova Arrakeen: l'agente della Gilda su Arrakis ne dà le coordinate. Esegui quattro ordini per l'ufficiale nella sala, al massimo uno al giorno. Il quarto vale uno scudo Holtzman."]
+	quest.2A6E41F09B7C35D8.title: "Il Guardiano"
+	quest.2A6E41F09B7C35D8.quest_desc: ["Trova una fortezza Harkonnen nel deserto profondo o nelle saline e uccidi il suo Guardiano. Il suo scudo ferma le frecce e i colpi rapidi: accovacciati per colpire lentamente. Cinque colpi lenti abbattono lo scudo per dieci secondi. Venite in squadra."]
+	task.5C0E9A7714D2B863.title: "Guardiano del deserto profondo"
 }

@@ -119,7 +119,7 @@
   "dune.camp.pavilion": "카이타인의 황실 정자. 사다우카가 경비를 서고 있다.",
   "dune.npc.caladan_fisher": "칼라단 어부",
   "dune.camp.outpost": "하코넨 전초기지. 경비병에게 발각되었다.",
-  "dune.camp.fortress": "하코넨 요새입니다! 대위가 수비대의 전리품을 지키고 있습니다.",
+  "dune.camp.fortress": "하코넨 요새입니다! 감시자가 홀츠만 방어막을 두르고 수비대의 전리품을 지키고 있습니다.",
   "dune.dir.0": "동쪽",
   "dune.dir.1": "남동쪽",
   "dune.dir.2": "남쪽",
@@ -454,5 +454,11 @@
   "dune.ark.count": "아라킨을 위해 완수한 명령: %s / %s (완료 시 보상)",
   "dune.ark.reward": "네 번의 명령, 네 번 모두 약속을 지켰군. 이 방어막을 받아라. 공작께서는 자기 사람을 무장시키신다.",
   "dune.camp.arrakeen": "아트레이데스 가문의 거점 아라킨에 도착했습니다.",
-  "dune.why.orders": "아라킨의 명령 완수"
+  "dune.why.orders": "아라킨의 명령 완수",
+  "dune.npc.harkonnen_warden": "깊은 사막의 감시자",
+  "dune.boss.hint": "그의 방어막은 빠른 공격을 막습니다. 웅크리고 천천히 공격하세요.",
+  "dune.boss.shield_down": "감시자의 방어막이 꺼졌습니다! 지금 공격하세요. 10초 뒤에 돌아옵니다.",
+  "dune.boss.guards": "감시자가 경비병을 부릅니다!",
+  "dune.boss.fallen": "깊은 사막의 감시자가 쓰러졌습니다. 그의 방어막은 당신의 것입니다.",
+  "dune.why.warden": "깊은 사막의 감시자 처치"
 }

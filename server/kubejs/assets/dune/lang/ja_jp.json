@@ -119,7 +119,7 @@
   "dune.camp.pavilion": "カイタインの皇帝の離宮。サルダウカーが警備している。",
   "dune.npc.caladan_fisher": "カラダンの漁師",
   "dune.camp.outpost": "ハルコンネンの前哨基地。衛兵に見つかった。",
-  "dune.camp.fortress": "ハルコンネンの要塞だ!隊長が守備隊の戦利品を守っている。",
+  "dune.camp.fortress": "ハルコンネンの要塞だ!番人はホルツマン・シールドをまとい、守備隊の戦利品を守っている。",
   "dune.dir.0": "東",
   "dune.dir.1": "南東",
   "dune.dir.2": "南",
@@ -454,5 +454,11 @@
   "dune.ark.count": "アラキーンの命令達成数: %s / %s(達成で報酬)",
   "dune.ark.reward": "四つの命令で、四度とも約束を守ったな。この盾を受け取れ。公爵は身内を武装させる。",
   "dune.camp.arrakeen": "アトレイデス家の拠点アラキーンに到着しました。",
-  "dune.why.orders": "アラキーンの命令を遂行"
+  "dune.why.orders": "アラキーンの命令を遂行",
+  "dune.npc.harkonnen_warden": "深砂漠の番人",
+  "dune.boss.hint": "彼のシールドは速い攻撃を止める。しゃがんでゆっくり斬れ。",
+  "dune.boss.shield_down": "番人のシールドが消えた!今すぐ攻撃しろ、10秒で復活する。",
+  "dune.boss.guards": "番人が衛兵を呼んだ!",
+  "dune.boss.fallen": "深砂漠の番人は倒れた。シールドはあなたのものだ。",
+  "dune.why.warden": "深砂漠の番人を討伐"
 }

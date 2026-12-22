@@ -293,4 +293,7 @@
 	task.5B1D7E0A94C2F368.title: "Dostarcz zapieczętowaną skrzynię"
 	quest.2F7A90C31D5B6E84.title: "Rozkazy z Arrakeen"
 	quest.2F7A90C31D5B6E84.quest_desc: ["Znajdź Arrakeen: agent Gildii na Arrakis poda współrzędne. Wykonaj cztery rozkazy oficera z sali, najwyżej jeden dziennie. Za czwarty dostaniesz tarczę Holtzmana."]
+	quest.2A6E41F09B7C35D8.title: "Strażnik"
+	quest.2A6E41F09B7C35D8.quest_desc: ["Znajdź fortecę Harkonnenów na głębokiej pustyni lub na solniskach i zabij jej Strażnika. Jego tarcza zatrzymuje strzały i szybkie ciosy: skradaj się, by uderzać powoli. Pięć powolnych ciosów wyłącza tarczę na dziesięć sekund. Przyjdźcie drużyną."]
+	task.5C0E9A7714D2B863.title: "Strażnik Głębokiej Pustyni"
 }
