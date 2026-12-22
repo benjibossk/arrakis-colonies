@@ -145,3 +145,13 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - Refinery with two spice silos you can enter and a duct to the citadel, vaulted barracks, iron landing pad, crew quarters.
 - Unchanged: size, gate side, every marker and tag (officer and guards), chests and their loot, banners, beds.
 - Checked: renders outside and inside, walk simulation from the road to every marker, room, silo, tower roof and the gate room, comparison of markers and chests with the old file. Not tested in game.
+
+## 2026-12-23 — Harvest patrols
+
+- New event (`dune_harvest.js`, issue #108): every 30 to 60 minutes of play, a Harkonnen (60 %) or smuggler harvester settles in the deep desert, usually 250 to 900 blocks from a player, with five guards and a chief. Everyone on Arrakis is told where; `/dune_harvest` repeats it.
+- The hold fills over 12 minutes, 8 spice at a time, up to 144. Killing the chief takes the machine; the worm comes 45 seconds later.
+- Left alone, the crew hears worm sign after 9 minutes, leaves with its spice after 12, and the worm comes at once. Ten minutes later the sand covers the machine, unless players have built in it.
+- The crew is an ordinary camp (`dune_camps.js`): same reward, same reputation, and players of that side are not targeted.
+- The machine is placed and buried by the code of the storm wrecks (`dune_storms.js`), and storms never draw it.
+- Operators: `/dune_harvest harkonnen|smugglers|end` (`end` moves to the next step).
+- Checked: syntax, translations in 11 languages. Not tested in game.

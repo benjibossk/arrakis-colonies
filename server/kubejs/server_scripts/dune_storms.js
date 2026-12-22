@@ -20,7 +20,10 @@ const DEEP_KEEP = 8        // blocks placed by players from which a site is thei
 const DEEP_KINDS = {
   ornithopter_atreides: { w: 35, h: 7, l: 45, name: 'ornithopter' },
   ornithopter_harkonnen: { w: 35, h: 7, l: 45, name: 'ornithopter' },
-  carryall_wreck: { w: 55, h: 10, l: 61, name: 'carryall' }
+  carryall_wreck: { w: 55, h: 10, l: 61, name: 'carryall' },
+  // The machines of the harvest patrols (dune_harvest.js), never drawn by a storm
+  harvester_harkonnen: { w: 27, h: 21, l: 53, name: 'harvester', event: true },
+  harvester_smugglers: { w: 27, h: 21, l: 53, name: 'harvester', event: true }
 }
 const DEEP_NATURAL = ['minecraft:air', 'minecraft:cave_air', 'minecraft:sand', 'minecraft:red_sand', 'minecraft:sandstone',
   'minecraft:smooth_sandstone', 'minecraft:red_sandstone', 'minecraft:smooth_red_sandstone', 'minecraft:terracotta', 'minecraft:stone', 'minecraft:calcite',
@@ -125,7 +128,7 @@ function deepRenew(server) {
   let list = deepSites(server)
   list = list.filter(s => s.s !== 'seek')
   list.forEach(s => { if (s.s === 'live') s.s = 'bury' })
-  let kinds = Object.keys(DEEP_KINDS)
+  let kinds = Object.keys(DEEP_KINDS).filter(k => !DEEP_KINDS[k].event)
   for (let i = 0; i < DEEP_SITES; i++) {
     let slot = 0
     while (list.some(s => s.n === slot)) slot++
@@ -193,15 +196,17 @@ function deepNear(server, site, dist) {
 function deepSeek(server, lvl, site) {
   let players = stormPlayers(server)
   if (players.length == 0) return false
+  let others = deepSites(server).slice(), harv = harvSite(server)
+  if (harv != null) others.push(harv)
   site.t++
   let b = deepBox(site), src = lvl.getChunkSource(), looks = 0
   // Reading a biome costs next to nothing, a height does not: many draws, few looks at the relief
   for (let i = 0; i < 200 && looks < 5; i++) {
     let p = players[Math.floor(Math.random() * players.length)]
-    let a = Math.random() * Math.PI * 2, d = 600 + Math.random() * (site.t > 20 ? 4400 : 1900)
+    let a = Math.random() * Math.PI * 2, d = (site.near ? 250 : 600) + Math.random() * (site.near && site.t <= 15 ? 650 : site.t > 20 ? 4400 : 1900)
     let x = Math.floor(p.x + Math.cos(a) * d - b.w / 2), z = Math.floor(p.z + Math.sin(a) * d - b.l / 2)
     if (!deepBiome(lvl, x, z) || !deepBiome(lvl, x + b.w, z + b.l)) continue
-    if (deepList.some(o => o !== site && o.x != null && Math.abs(o.x - x) < 200 && Math.abs(o.z - z) < 200)) continue
+    if (others.some(o => o !== site && o.x != null && Math.abs(o.x - x) < 200 && Math.abs(o.z - z) < 200)) continue
     looks++
     let lo = 9999, hi = -9999
     for (let u = 0; u < 3; u++) for (let v = 0; v < 3; v++) {
