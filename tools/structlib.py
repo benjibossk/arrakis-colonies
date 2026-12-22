@@ -4,6 +4,7 @@ OUT = '.'
 class T:
     def __init__(s): s.b = {}; s.ent = []; s.nbt = {}
     def chest(s, x, y, z, facing, loot): s.b[(x, y, z)] = f'minecraft:chest[facing={facing}]'; s.nbt[(x, y, z)] = loot
+    def banner(s, x, y, z, maison, rot=0): s.b[(x, y, z)] = f'minecraft:white_banner[rotation={rot}]'; s.nbt[(x, y, z)] = '#' + maison
     def set(s, x, y, z, st): s.b[(x, y, z)] = st
     def fill(s, x1, y1, z1, x2, y2, z2, st, hollow=False):
         for x in range(min(x1, x2), max(x1, x2) + 1):
@@ -21,7 +22,8 @@ class T:
                 c = {'Name': String(nm)}
                 if pr: c['Properties'] = Compound({k: String(v) for k, v in (kv.split('=') for kv in pr[:-1].split(','))})
                 idx[st] = len(pal); pal.append(Compound(c))
-            bc = {'LootTable': String('dune:chests/' + s.nbt[(x, y, z)])} if (x, y, z) in s.nbt else None
+            v = s.nbt.get((x, y, z))
+            bc = None if not v else {'LootTable': String('dune:chests/' + v)} if v[0] != '#' else {'id': String('minecraft:banner'), 'patterns': List[Compound]([Compound({'color': String('white'), 'pattern': String(f'dune:maison_{v[1:]}_toile')})])}
             blocks.append(Compound({**({'nbt': Compound(bc)} if bc else {}), 'pos': List[Int]([Int(x - mn[0]), Int(y - mn[1]), Int(z - mn[2])]), 'state': Int(idx[st])}))
         ents = []
         for x, y, z, tags in s.ent:

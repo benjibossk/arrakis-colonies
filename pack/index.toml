@@ -12546,7 +12546,7 @@ hash = "544aac276b4230f719871b8aad57de255ed3f71b90c8a0c5536f36fd5518f2e5"
 
 [[files]]
 file = "kubejs/data/dune/structure/ecological_station.nbt"
-hash = "f3792eb81d9db6b15af254e77e5fee3cacb85cd71654c098b5e1e4f1e9cd80bf"
+hash = "c23516f52348856656b7777295d3bc2034a4c2b011f59330be3fe102a1750728"
 
 [[files]]
 file = "kubejs/data/dune/structure/giedi_factory.nbt"
@@ -12618,7 +12618,7 @@ hash = "658c3da81e72e4efc04f04d455f7c0ecd4bf6b894703ce6668abc52315516408"
 
 [[files]]
 file = "kubejs/data/dune/structure/sietch.nbt"
-hash = "593c8a0ff605957e1b47124c85c96f6f4f392e257067009d24880de94f2bf907"
+hash = "fac408f3416fe6670baa79018fda6898d7971506543e3c73c096071219bba633"
 
 [[files]]
 file = "kubejs/data/dune/structure/spaceport.nbt"

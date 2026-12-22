@@ -88,3 +88,9 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - Crews: three Atreides, four Harkonnen, three smugglers and a chief; a message on arrival (11 languages). New guard marker `atreides_patrol` in `dune_camps.js`.
 - New tool: `tools/gen_thopters.py`.
 - Checked: rendered from several sides and inside, block states against the pack, no hole in the hull of the carryall. Not tested in game: placement on dunes, the crews (the Atreides guards above all), the ladder climb, the chests.
+
+## 2026-12-22 — Sietch and ecological station carved in rock
+- `dune:sietch`: a butte in tilted strata with vertical cracks, a hidden cleft with steps; inside, a round hall under a shaft of light, a covered cistern, a gallery with a stair, sleeping alcoves, a workshop, rugs and hangings.
+- `dune:ecological_station`: the laboratory is cut in the rock behind a sloping concrete front and a deep overhanging slab; the greenhouse has copper ribs and framed glass, on a fluted terrace with steps. The four windtraps still work.
+- Same sizes, floor heights, guards, chests, banner and useful blocks as before, so no script changes. New tool: `tools/gen_places.py` (it replaces the two functions of `gen_structures.py`).
+- Checked: rendered from several sides and inside, block states against the pack, every guard, chest and bed can be reached on foot from outside. Not tested in game. Places already generated in a world keep their old look.
