@@ -457,6 +457,13 @@ ServerEvents.commandRegistry(e => {
 // Worldgen structures (sietch, fortress): the "dune_spawn" markers become NPCs when a player approaches.
 const FREM = (nom, prof) => `summon minecraft:villager ~ ~ ~ {CustomName:'${nom}',Tags:["fremen"],PersistenceRequired:1b,` +
   `VillagerData:{profession:"minecraft:${prof}",type:"minecraft:desert",level:3}}`
+// Caladan fisherfolk: they sell what the sea gives, for solaris (level 5 so that no vanilla trade is ever added)
+const CAMP_PECHEUR = 'summon minecraft:villager ~ ~ ~ {CustomName:\'{"translate":"dune.npc.caladan_fisher"}\',Tags:["caladan"],PersistenceRequired:1b,' +
+  'VillagerData:{profession:"minecraft:fisherman",type:"minecraft:taiga",level:5},Offers:{Recipes:[' +
+  [['minecraft:cooked_cod', 6, 3], ['minecraft:cooked_salmon', 4, 3], ['minecraft:dried_kelp', 12, 2], ['minecraft:fishing_rod', 1, 8]]
+    .map(o => `{buy:{id:"dune:solari",count:${o[2]}},sell:{id:"${o[0]}",count:${o[1]}},maxUses:16,rewardExp:0b}`).join(',') + ']}}'
+// marker tag -> message and colour, for the sites of the other planets
+const CAMP_SITES = [['caladan_hameau', 'hamlet', 'aqua'], ['caladan_fort', 'keep', 'aqua'], ['giedi_usine', 'factory', 'red'], ['kaitain_pavillon', 'pavilion', 'gold']]
 ServerEvents.tick(e => {
   const s = e.server
   if (s.tickCount % 40 != 20) return
@@ -467,6 +474,12 @@ ServerEvents.tick(e => {
     let ark = arrakeenStaff(s, p)     // Arrakeen (dune_arrakeen.js)
     s.runCommandSilent(`${at}harkonnen_g] at @s run ${garde('harkonnen', '~ ~ ~', '', Math.random() < 0.7)}`)
     s.runCommandSilent(`${at}harkonnen_capitaine] at @s run ${capitaine('harkonnen', '~ ~ ~', '')}`)
+    s.runCommandSilent(`${at}harkonnen_chef] at @s run ${capitaine('harkonnen', '~ ~ ~', '')}`)
+    s.runCommandSilent(`${at}corrino_g] at @s run ${garde('corrino', '~ ~ ~', '', false)}`)
+    s.runCommandSilent(`${at}caladan_pecheur] at @s run ${CAMP_PECHEUR}`)
+    CAMP_SITES.forEach(l => {
+      if (resultat(s, `${at}${l[0]},limit=1] if entity @s`)) p.tell(TR(`camp.${l[1]}`).color(l[2]))
+    })
     if (sietch)
       p.tell(TR('camp.sietch').color('gold'))
     if (ark)

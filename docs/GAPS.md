@@ -62,9 +62,9 @@ Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colo
 | Weapons | 3 | `arme_lame_harkonnen` (black ribbed sword), dart rifle and pistol, hunter-seeker; lasgun/maula reliefs shared |
 | Shields | 2 | Holtzman shield and lasgun explosion checked in game (`dune_survival.js`); no per-House look |
 | Banners | 3 | Full set: banner, emblem, pennant, pole, cloth; `/dune_drapeau` commands |
-| Structures, camps | 2 | Village "Giedi" 23/23 buildings; `dune_camps.js` spawns Harkonnen camps (our own soldiers and weapons). Black bunkers and watchtowers (`harkonnen_outpost`) and the fortress generate on Arrakis. No Carthag |
+| Structures, camps | 2 | Village "Giedi" 23/23 buildings; `dune_camps.js` spawns Harkonnen camps (our own soldiers and weapons). Black bunkers and watchtowers (`harkonnen_outpost`) and the fortress generate on Arrakis; outposts and foundries on Giedi Prime. No Carthag |
 | Quests | 2 | Chapter `cf_harkonnen`; faction reputation `rep_harkonnen` in `dune_factions.js` |
-| World | 2 | `giedi_prime` generates its own biomes, port, night patrols with a density cap |
+| World | 2 | `giedi_prime` generates its own biomes, port, night patrols with a density cap; foundries (overseer, guards, loot) and outposts generate |
 | Vehicles, ships | 2 | Sandbike, buggy, ornithopter in House colours |
 | Voices, names | 2 | Names in `habitants_dune.py`; no voice lines |
 
@@ -73,7 +73,7 @@ Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colo
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
 | 1 | Rank ladder: only trooper-to-officer is deduced; no Captain of the Guard, Master of Assassins, Warmaster, Mentat/Twisted Mentat roles | L02 "Attested" ranks | High | WRI, DEV |
-| 2 | Giedi Prime dimension content (industrial, dark, smoke) | L07 Giedi Prime; L10 architecture | High | MAP |
+| 2 | More Giedi Prime content (foundries and outposts generate since #17; next: a city, quests there) | L07 Giedi Prime; L10 architecture | High | MAP |
 | 3 | Carthag city (the Arrakis outposts are done: `harkonnen_outpost`) | L07 Carthag; ROADMAP Phase 3 and 4 | High | MAP |
 | 4 | Slip-tip knife as a usable item (the kindjal exists) | L04 weapons table | Medium | 3D, DEV |
 | 5 | Heads: at least 20 deterministic variants per family | ROADMAP Phase 6; user request | High | 2D |
@@ -98,7 +98,7 @@ Reference: L01 (Caladan, hawk, green/black, bull's head), L02, L03 plates 08-10 
 | Banners | 2 | Five textures (banner, emblem, pennant, pole, cloth) |
 | Structures, camps | 2 | Camp in `dune_camps.js`; city in `dune_arrakeen.js` |
 | Quests | 2 | Chapter `cf_atreides`, reputation `rep_atreides` |
-| World | 2 | `caladan` generates its own biomes, port; peaceful at night on purpose |
+| World | 2 | `caladan` generates its own biomes, port, fishing hamlets (traders) and Atreides keeps; peaceful at night on purpose |
 | Vehicles, ships | 2 | Sandbike, buggy, ornithopter |
 | Voices, names | 2 | Names in `habitants_dune.py` |
 
@@ -166,7 +166,7 @@ Reference: L01 (golden lion, Sardaukar from Salusa Secundus), L02 (soldier, Leve
 | Banners | 2 | Five textures |
 | Structures, camps | 2 | Sardaukar camp |
 | Quests | 2 | Chapter `cf_corrino`, repeatable contract |
-| World | 2 | `kaitain` generates its own biomes, port; peaceful at night on purpose |
+| World | 2 | `kaitain` generates its own biomes, port, imperial pavilions guarded by Sardaukar; peaceful at night on purpose |
 | Vehicles, ships | 1 | No craft of their own |
 | Voices, names | 1 | Names in generator; titles not wired |
 
@@ -175,7 +175,7 @@ Reference: L01 (golden lion, Sardaukar from Salusa Secundus), L02 (soldier, Leve
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
 | 1 | Corrino quest chapter and start story | VISION (Kaitain start); ROADMAP Phase 6 | High | WRI |
-| 2 | Kaitain palace dimension | L07 Kaitain; L10 architecture | High | MAP |
+| 2 | Kaitain palace (small pavilions generate since #17; the palace itself is missing) | L07 Kaitain; L10 architecture | High | MAP |
 | 3 | Ranks Levenbrech / Bator / Bashar / Burseg as roles (rank = mask) | L02 | Medium | DEV, 3D |
 | 4 | Three armour versions (book / film / game) selectable | L03 plates 14-16; L12 | Medium | 3D |
 | 5 | Imperial emblem (golden lion) check | L01 | Low | 2D |
@@ -303,7 +303,7 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 | Topic | State | Missing | Skill |
 |---|---|---|---|
 | Heads and variety | Reliefs are one body per type; deterministic random heads for ALL Houses, per-individual size variation: unchecked in ROADMAP Phase 6 | At least 20 heads per family (user request), seeded by citizen id; faces must differ so colonies are not repetitive | 2D, DEV |
-| Dimensions | `arrakis`, `caladan`, `giedi_prime`, `kaitain` with their own biomes and ports; Guild travel paid in Solari or spice. Create ships stay inside one planet (`docs/SHIPS.md`) | More content beyond the ports; Wallach IX, Salusa (proposals) | MAP, DEV |
+| Dimensions | `arrakis`, `caladan`, `giedi_prime`, `kaitain` with their own biomes and ports; Guild travel paid in Solari or spice. Create ships stay inside one planet (`docs/SHIPS.md`) | Quests and larger landmarks beyond the ports and the first generated structures; Wallach IX, Salusa (proposals) | MAP, DEV |
 | Ships | VISION: travel by ship, Guild sells portals and safe routes; `ornithopter`, `spice_harvester`, `carryall` NBT and voxel designs exist | Aeronautics craft for quests, heighliner, per-House vehicle skins, crusher (L10) | 3D, DEV |
 | Skills per player | 5 class trees (bene_gesserit, ginaz, mentat, planetologue, troupier); skills are per player in VISION | Not tied to Houses; per-House trees not designed. Whether class trees map to the Houses is not in lore notes | DEV, WRI |
 | Quests per House | 6 House chapters plus the faction choice "The Oath" | Per story version (book / 1984 / 2021 / 2024) is unchecked in ROADMAP |
@@ -338,4 +338,4 @@ Items flagged as written from memory (to re-verify before shipping): spitting gr
 2. Settle the Harkonnen and Sardaukar contradictions.
 3. Sietch, Arrakeen, Carthag structures (mapper).
 4. Corrino, Smugglers, Bene Gesserit chapters (scriptwriter) and Guild / CHOAM NPCs (dev).
-5. Caladan, Giedi Prime, Kaitain content and Guild travel (mapper + dev).
+5. More Caladan, Giedi Prime, Kaitain content (first structures done in #17) (mapper + dev).
