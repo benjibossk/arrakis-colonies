@@ -86,6 +86,8 @@
   "dune.surv.water_return": "Du gibst das Wasser der Toten dem Stamm zurück.",
   "dune.surv.steps_regular": "Deine Schritte sind zu gleichmäßig... geh ohne Rhythmus, schleiche oder laufe im Zickzack.",
   "dune.surv.lasgun_shield": "Lasgun-Strahl trifft Holtzman-Schild: Beide Enden explodieren!",
+  "dune.surv.worm_near": "Der Boden grollt: Ein Wurm steigt auf. Zum Felsen, schnell!",
+  "dune.surv.worm_lost": "Das Grollen verklingt. Der Fels hat dich gerettet.",
   "dune.surv.steps_heard": "Der Sand bebt unter deinen Schritten: Shai-Hulud hat deinen Rhythmus gehört!",
   "dune.surv.drum": "BUMM... BUMM... Der Trommelsand dröhnt! Schleiche, um ihn lautlos zu überqueren.",
   "dune.surv.shield_vibrates": "Der Sand vibriert... das Schild lockt Shai-Hulud an!",

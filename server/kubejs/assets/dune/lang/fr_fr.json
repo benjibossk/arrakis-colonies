@@ -86,6 +86,8 @@
   "dune.surv.water_return": "Vous rendez l'eau du mort à la tribu.",
   "dune.surv.steps_regular": "Tes pas sont trop réguliers… marche sans rythme, accroupi ou en zigzag.",
   "dune.surv.lasgun_shield": "Le rayon laser a touché un bouclier Holtzman : explosion aux deux bouts !",
+  "dune.surv.worm_near": "Le sol gronde : un ver remonte. Rejoins la roche, vite !",
+  "dune.surv.worm_lost": "Le grondement s'éloigne. La roche t'a sauvé la vie.",
   "dune.surv.steps_heard": "Le sable tremble sous tes pas : Shai-Hulud a entendu ton rythme !",
   "dune.surv.drum": "BOUM… BOUM… Le sable tambour résonne ! Accroupissez-vous pour le traverser sans bruit.",
   "dune.surv.shield_vibrates": "Le sable vibre… le bouclier attire Shai-Hulud !",

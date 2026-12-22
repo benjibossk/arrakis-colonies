@@ -86,6 +86,8 @@
   "dune.surv.water_return": "死者の水を部族に返した。",
   "dune.surv.steps_regular": "足取りが規則的すぎる…リズムを崩して歩け。スニークかジグザグで。",
   "dune.surv.lasgun_shield": "レーザー光線がホルツマン・シールドに命中:両端で爆発！",
+  "dune.surv.worm_near": "地面がうなる:ワームが上がってくる。急いで岩場へ!",
+  "dune.surv.worm_lost": "地鳴りが遠ざかる。岩場があなたを救った。",
   "dune.surv.steps_heard": "足音で砂が震える:シャイ・フルードがあなたのリズムを聞きつけた!",
   "dune.surv.drum": "ドン…ドン…ドラムサンドが鳴り響く!スニークで静かに渡れ。",
   "dune.surv.shield_vibrates": "砂が震えている…シールドがシャイ・フルードを引き寄せる!",

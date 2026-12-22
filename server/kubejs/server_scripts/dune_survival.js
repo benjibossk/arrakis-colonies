@@ -1,6 +1,6 @@
 let duneStorm = 0
 // Phase 2 — Arrakis survival. Does not redo what the mods already do:
-//  - thumper: sandworm_mod:thumper (already calls the worm)
+//  - thumper: sandworm_mod:thumper, right-click to start it (dune_immersion.js brings its worm into the active chunks)
 //  - stillsuit: dunemm:stillsuit_* armour (we add water recycling to it)
 //  - thirst / canteens / purifier: Legendary Survival Overhaul
 //  - spice sand: dunemm:spice_sand (we add the eruptions)
@@ -28,10 +28,43 @@ function hasItem(player, id) {
   return player.inventory.find(id) >= 0 || String(player.offHandItem.id) === id
 }
 
+// First solid block under the player, up to 4 blocks down: a jump does not count as leaving the sand
+function overSand(player) {
+  if (!player.level.canSeeSky(player.block.pos)) return false
+  for (let i = 1; i <= 4; i++) {
+    let id = String(player.block.offset(0, -i, 0).id)
+    if (SAND.includes(id)) return true
+    if (!id.endsWith('air')) return false
+  }
+  return false
+}
+
+// The worm never strikes at once: the ground rumbles for 6 s, then it surfaces.
+// Reaching rock (or any roof) before that saves the player.
+const WORM_DELAY = 120
+const WORM_REST = 1200 // one worm per player and per minute
+let wormPending = {} // uuid -> true while a worm is on its way or has just struck
 function callWorm(player, dist) {
-  const a = Math.random() * Math.PI * 2
-  const x = Math.floor(player.x + Math.cos(a) * dist), z = Math.floor(player.z + Math.sin(a) * dist)
-  player.server.runCommandSilent(`execute in ${player.level.dimension} run summon ${WORM} ${x} ${Math.floor(player.y) - 4} ${z}`)
+  const k = String(player.uuid), server = player.server, dim = String(player.level.dimension)
+  if (wormPending[k]) return
+  wormPending[k] = true
+  player.tell(TR('surv.worm_near').color('red'))
+  const rumble = v => {
+    let p = server.players.find(q => String(q.uuid) == k)
+    if (p) soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.warden.dig', 'hostile', v, 0.5)
+  }
+  rumble(0.6)
+  server.scheduleInTicks(40, () => rumble(1))
+  server.scheduleInTicks(80, () => rumble(1.6))
+  server.scheduleInTicks(WORM_DELAY, () => {
+    let p = server.players.find(q => String(q.uuid) == k)
+    if (!p || !p.isAlive() || p.isCreative() || p.isSpectator() || String(p.level.dimension) != dim) { delete wormPending[k]; return }
+    if (!overSand(p)) { delete wormPending[k]; p.tell(TR('surv.worm_lost').color('green')); return }
+    let a = Math.random() * Math.PI * 2
+    let x = Math.floor(p.x + Math.cos(a) * dist), z = Math.floor(p.z + Math.sin(a) * dist)
+    server.runCommandSilent(`execute in ${dim} run summon ${WORM} ${x} ${Math.floor(p.y) - 4} ${z}`)
+    server.scheduleInTicks(WORM_REST, () => { delete wormPending[k] })
+  })
 }
 
 // ---------- Wind trap: drink (empty hand) or fill a bottle ----------
@@ -106,6 +139,7 @@ function sandRhythm(p, t) {
   const st = rhythm[k] || (rhythm[k] = { x: p.x, z: p.z, ang: null, noise: 0, warned: false })
   const dx = p.x - st.x, dz = p.z - st.z, dist = Math.sqrt(dx * dx + dz * dz)
   st.x = p.x; st.z = p.z
+  if (wormPending[k]) { st.noise = 0; st.ang = null; st.warned = false; return }
   if (!onSand(p)) { st.noise = Math.max(0, st.noise - 2); st.ang = null; return }
   let n = 0
   if (dist < 0.5) n = -2
@@ -124,7 +158,7 @@ function sandRhythm(p, t) {
   if (st.noise >= 20) {
     st.noise = 6; st.warned = false
     p.tell(TR('surv.steps_heard').color('red'))
-    callWorm(p, 30)
+    callWorm(p, 45)
   }
   if (st.noise < 6) st.warned = false
 }
@@ -143,10 +177,10 @@ ServerEvents.tick(e => {
     } else if (id == 'dune:drum_sand' && !p.isCrouching()) {
       soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.note_block.basedrum', 'blocks', 2, 0.5)
       let k = String(p.uuid)
-      if (!drumCd[k] || t - drumCd[k] > 1200) {
+      if (!wormPending[k] && (!drumCd[k] || t - drumCd[k] > 1200)) {
         drumCd[k] = t
         p.tell(TR('surv.drum').color('red'))
-        callWorm(p, 30)
+        callWorm(p, 45)
       }
     }
   })
@@ -159,9 +193,9 @@ ServerEvents.tick(e => {
     if (suit) hydrate(p, 1)
 
     // Shield on sand: the worm goes mad (about a 1 in 5 chance every 20 s)
-    if (hasItem(p, 'dune:holtzman_shield') && onSand(p) && Math.random() < 0.2) {
+    if (hasItem(p, 'dune:holtzman_shield') && onSand(p) && !wormPending[String(p.uuid)] && Math.random() < 0.2) {
       p.tell(TR('surv.shield_vibrates').color('red'))
-      callWorm(p, 35)
+      callWorm(p, 45)
     }
 
     // The desert shifts: patches of drum sand or soft sand near players
@@ -209,7 +243,7 @@ function eruptionEpice(e) {
   cmd('particle minecraft:campfire_cosy_smoke ~ ~1 ~ 1.5 3 1.5 0.02 120 force')
   cmd('playsound minecraft:entity.generic.explode block @a[distance=..80] ~ ~ ~ 2 0.6')
   e.server.tell(TR('surv.eruption', p.username, x, z).color('gold'))
-  e.server.scheduleInTicks(1200, () => callWorm(p, 30))
+  e.server.scheduleInTicks(1200, () => callWorm(p, 45))
 }
 
 // ---------- Maker hooks: mount and steer the worm ----------

@@ -86,6 +86,8 @@
   "dune.surv.water_return": "Você devolve a água dos mortos à tribo.",
   "dune.surv.steps_regular": "Seus passos são regulares demais... ande sem ritmo, agache-se ou zigue-zague.",
   "dune.surv.lasgun_shield": "O raio laser atingiu um escudo Holtzman: as duas pontas explodem!",
+  "dune.surv.worm_near": "O chão ronca: um verme está subindo. Chegue à rocha, rápido!",
+  "dune.surv.worm_lost": "O ronco se afasta. A rocha salvou você.",
   "dune.surv.steps_heard": "A areia treme sob seus passos: Shai-Hulud ouviu seu ritmo!",
   "dune.surv.drum": "BUM... BUM... A areia-tambor ressoa! Agache-se para atravessá-la em silêncio.",
   "dune.surv.shield_vibrates": "A areia vibra... o escudo atrai Shai-Hulud!",

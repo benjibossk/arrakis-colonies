@@ -59,8 +59,23 @@ function immInBase(entity) {
   return claims.isManagerLoaded() && claims.getManager().getChunk(new ImmChunkPos(entity)) != null
 }
 
+// A thumper calls its worm 141 to 281 blocks away, often beyond the simulated chunks: it then slept there
+// forever and nobody saw it come. Bring it back on the same line, close enough to move.
+// thumperTarget is only set on a worm a thumper has just called (it is not saved with the entity).
+function immWakeThumperWorm(worm) {
+  const target = worm.thumperTarget
+  if (target == null || worm.level.isPositionEntityTicking(worm.blockPosition())) return
+  const dx = worm.x - target.x(), dz = worm.z - target.z(), y = worm.y
+  const len = Math.max(1, Math.sqrt(dx * dx + dz * dz))
+  for (let d of [70, 50, 30]) {
+    worm.setPos(target.x() + dx / len * d, y, target.z() + dz / len * d)
+    if (worm.level.isPositionEntityTicking(worm.blockPosition())) return
+  }
+}
+
 // Worms summoned by the survival scripts (rhythm, drum sand) are cancelled inside a base
 EntityEvents.spawned('sandworm_mod:worm_chain', e => {
+  immWakeThumperWorm(e.entity)
   if (String(e.level.dimension) === 'dune:arrakis' && immInBase(e.entity)) e.cancel()
 })
 

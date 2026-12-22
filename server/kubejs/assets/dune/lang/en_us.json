@@ -86,6 +86,8 @@
   "dune.surv.water_return": "You return the dead's water to the tribe.",
   "dune.surv.steps_regular": "Your steps are too regular... walk without rhythm, sneak or zigzag.",
   "dune.surv.lasgun_shield": "Lasgun beam meets Holtzman shield: both ends explode!",
+  "dune.surv.worm_near": "The ground rumbles: a worm is rising. Reach rock, now!",
+  "dune.surv.worm_lost": "The rumbling fades. The rock saved you.",
   "dune.surv.steps_heard": "The sand trembles under your steps: Shai-Hulud has heard your rhythm!",
   "dune.surv.drum": "BOOM... BOOM... The drum sand resounds! Sneak to cross it silently.",
   "dune.surv.shield_vibrates": "The sand vibrates... the shield draws Shai-Hulud!",

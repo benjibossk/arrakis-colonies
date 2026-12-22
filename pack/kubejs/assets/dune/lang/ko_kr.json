@@ -86,6 +86,8 @@
   "dune.surv.water_return": "죽은 이의 물을 부족에게 돌려줍니다.",
   "dune.surv.steps_regular": "발걸음이 너무 규칙적입니다... 리듬 없이 걷고, 웅크리거나 지그재그로 걸으십시오.",
   "dune.surv.lasgun_shield": "레이저 광선이 홀츠만 방어막에 닿아 양쪽 끝이 폭발합니다!",
+  "dune.surv.worm_near": "땅이 울립니다: 웜이 올라옵니다. 어서 바위로 가십시오!",
+  "dune.surv.worm_lost": "울림이 멀어집니다. 바위가 당신을 살렸습니다.",
   "dune.surv.steps_heard": "발밑의 모래가 떨립니다: 샤이훌루드가 당신의 리듬을 들었습니다!",
   "dune.surv.drum": "쿵... 쿵... 드럼 샌드가 울립니다! 웅크려서 소리 없이 건너십시오.",
   "dune.surv.shield_vibrates": "모래가 진동합니다... 실드가 샤이훌루드를 끌어들입니다!",

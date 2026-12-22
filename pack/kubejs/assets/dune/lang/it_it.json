@@ -86,6 +86,8 @@
   "dune.surv.water_return": "Restituisci l'acqua dei morti alla tribù.",
   "dune.surv.steps_regular": "I tuoi passi sono troppo regolari... cammina senza ritmo, furtivo o a zigzag.",
   "dune.surv.lasgun_shield": "Il raggio laser colpisce uno scudo Holtzman: esplodono entrambe le estremità!",
+  "dune.surv.worm_near": "Il suolo rimbomba: un verme sta salendo. Raggiungi la roccia, presto!",
+  "dune.surv.worm_lost": "Il rimbombo si allontana. La roccia ti ha salvato.",
   "dune.surv.steps_heard": "La sabbia trema sotto i tuoi passi: Shai-Hulud ha udito il tuo ritmo!",
   "dune.surv.drum": "BUM... BUM... La sabbia a tamburo risuona! Muoviti furtivo per attraversarla in silenzio.",
   "dune.surv.shield_vibrates": "La sabbia vibra... lo scudo attira Shai-Hulud!",

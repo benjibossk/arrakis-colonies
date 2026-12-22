@@ -19,7 +19,7 @@ Principle: reuse existing mods and improve them with KubeJS; Create for all the 
 - [x] Working windtrap (block that produces water at night / depending on wind)
 - [~] Death distill (literjon on enemies) (corpse -> water)
 - [x] Active Holtzman shield (blocks fast projectiles, attracts the worm)
-- [x] Thumper that calls the worm; hooks to ride it and steer it by gaze (to be tested in game)
+- [x] Thumper that calls the worm; hooks to ride it and steer it by gaze (thumper tested in game; hooks still to be tested)
 - [x] Spice bloom (event: explosion that makes a spice field appear)
 - [x] Coriolis storm (damage + visibility)
 
@@ -102,4 +102,4 @@ Legend: [x] done and verified in game, [~] done but to be verified or incomplete
 
 ### Sandworm (note of 2026-12-21)
 - [ ] Replace the pack's sandworm 3D with the one from "Desert Behemoths: Sandworms!" (jellycarbonara, LGPL-3.0, modpacks allowed, GeckoLib + Lodestone + AAAParticles) if it is better: the pack's jar is `sandworm_mod` 1.2.0 (pack `sandworms-unofficial`), the CurseForge page only advertises 1.20.1. Compare in game (side-by-side screenshots with the DuneCraft worm) before deciding.
-- [ ] Test the trigger: walking or running on desert sand must call a random worm that attacks the player without warning. Never verified in game: test on Arrakis, with and without a thumper, and tune the frequency.
+- [x] Test the trigger, on Arrakis, with and without a thumper. A regular walk calls a worm: a warning first, then about 6 s to reach rock before it surfaces 45 blocks away. A lit thumper draws a worm in about 45 s, which comes and swallows it.

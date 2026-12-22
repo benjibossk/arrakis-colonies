@@ -86,6 +86,8 @@
   "dune.surv.water_return": "Oddajesz wodę zmarłych plemieniu.",
   "dune.surv.steps_regular": "Twoje kroki są zbyt równe... idź bez rytmu, skradaj się lub zygzakuj.",
   "dune.surv.lasgun_shield": "Promień lasera trafił w tarczę Holtzmana: wybuch na obu końcach!",
+  "dune.surv.worm_near": "Ziemia dudni: czerw się wynurza. Na skałę, szybko!",
+  "dune.surv.worm_lost": "Dudnienie cichnie. Skała cię ocaliła.",
   "dune.surv.steps_heard": "Piasek drży pod twoimi krokami: Shai-Hulud usłyszał twój rytm!",
   "dune.surv.drum": "BUM... BUM... Piasek bębniący dudni! Skradaj się, by przejść po nim w ciszy.",
   "dune.surv.shield_vibrates": "Piasek wibruje... tarcza przyciąga Shai-Huluda!",
