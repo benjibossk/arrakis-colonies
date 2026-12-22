@@ -175,6 +175,8 @@
 	quest.5A4591F8A987D04A.title: "Raid on the Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Send the tribute to the Harkonnen black world. The Baron rewards those who deliver."]
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
+	quest.5A3C71E94D0B8F26.quest_desc: ["Close an envelope above the burner and wire the throttle lever to it. Smart propellers only push upwards: to move forward, use andesite propellers turned by an engine.", "Glue everything with super glue: whatever is not glued stays on the ground. Stand on the deck, then pull the assembler lever.", "Raise the throttle gently and watch out for the mesas. To land, lower it step by step: cutting it at once drops the ship."]
+	quest.5A3C71E94D0B8F26.title: "First Flight"
 	quest.602E083BF31E7A25.quest_desc: ["Spice fuels the entire Imperium."]
 	quest.602E083BF31E7A25.title: "Spice Fuel"
 	quest.61923CE29F455CF7.quest_desc: ["The trial of the Fremen: plant a thumper, wait for the Maker, set the hooks and ride 300 blocks without letting go. In a sietch, the worm master rewards those the Fremen respect."]

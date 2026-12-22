@@ -175,6 +175,8 @@
 	quest.5A4591F8A987D04A.title: "Ataque aos Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Envie o tributo ao mundo sombrio dos Harkonnen. O Barão recompensa quem entrega."]
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
+	quest.5A3C71E94D0B8F26.quest_desc: ["Feche um envelope acima do queimador e ligue a alavanca de potência a ele. As hélices inteligentes só empurram para cima: para avançar, use hélices de andesito movidas por um motor.", "Cole tudo com supercola: o que não estiver colado fica no chão. Suba no convés e puxe a alavanca do montador.", "Aumente a potência devagar e cuidado com as mesas. Para pousar, reduza aos poucos: cortar de uma vez derruba a nave."]
+	quest.5A3C71E94D0B8F26.title: "Primeiro voo"
 	quest.602E083BF31E7A25.quest_desc: ["A especiaria move todo o Imperium."]
 	quest.602E083BF31E7A25.title: "Combustível de Especiaria"
 	quest.61923CE29F455CF7.quest_desc: ["A prova dos Fremen: finque um thumper, espere o Criador, crave os ganchos e monte por 300 blocos sem se soltar. Em um sietch, o mestre do verme recompensa quem os Fremen respeitam."]

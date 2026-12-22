@@ -28,6 +28,7 @@ a dedicated server; see "Flight test" below for what that covers.
 Hold the Ponder key (W) on any of these blocks for the animated tutorial.
 
 1. Build the hull, then select it with Super Glue or Honey Glue (Honey Glue avoids unwanted links).
+   Only glued blocks leave the ground: cover the deck, the engines, the burner and the envelope.
 2. Place a Physics Assembler, hold right-click and pull its lever: the glued blocks become a
    physics contraption you can walk on. Blocks have different weights.
 3. Lift, pick one or combine:
@@ -35,8 +36,9 @@ Hold the Ponder key (W) on any of these blocks for the animated tutorial.
      powered) or a Steam Vent (needs a boiler). Burner lift weakens with altitude.
    - Levitite: keeps a contraption afloat but cannot make it climb on its own.
    - Gyroscopic Propeller Bearing: helicopter style, keeps the rotor upright.
-4. Thrust: a Propeller Bearing with at least two sail-like blocks (more sails, more thrust) or a
-   Smart / Andesite / Wooden Propeller. Reversing rotation reverses thrust.
+4. Thrust: to move forward, a Propeller Bearing with at least two sail-like blocks (more sails, more
+   thrust) or an Andesite / Wooden Propeller. Reversing rotation reverses thrust. A Smart Propeller
+   turns itself to push upwards, so it helps with lift, not with forward speed.
 5. Controls: Steering Wheel (precise rotation), Throttle Lever (analog redstone), Altitude Sensor,
    Gimbal and Velocity sensors.
 6. Extras: Docking Connectors (two lock together), Rope Winch, and the bundled Offroad wheels and
@@ -52,9 +54,24 @@ Craft: 7x7 oak deck, hollow envelope, one Hot Air Burner powered by a redstone b
 - The server averaged 6 ms per tick during the flight.
 - A craft left in the air is still there, and still moving, after a server restart.
 
-Not tested yet: assembling with the lever by hand (the test triggered the same assembly from the
-server), taking a craft apart, propellers and horizontal flight, two players on board, a craft built
-and flown in survival. Tip: use a lever rather than a redstone block to control the burner.
+Second craft, placed with commands: same 7x7 deck and envelope, a Throttle Lever on the burner, two
+Portable Engines and Andesite Propellers.
+
+- The player standing on the deck is carried along, and the craft flies straight. In the first
+  attempt it climbed away without the player: be on the deck before raising the throttle.
+- Throttle 10 climbs from y=111 to about y=286 in under 2.5 minutes; throttle 4 holds about y=274.
+- Two propellers at 32 RPM (straight from the engines): about 0.7 blocks per second. One propeller
+  geared up to 128 RPM: about 1.4 blocks per second. Gear the propellers up.
+- Some mesas are taller than that cruising altitude. Hitting one stops or turns the craft; no broken
+  block was seen in two collisions.
+- Cutting the throttle to 0 at altitude drops this heavier craft at about 10 blocks per second. It
+  stayed whole but came to rest on its side. Lower the throttle step by step instead.
+- Taking the craft apart puts it back upright as ordinary blocks, lined up with the grid.
+
+Not tested yet: pulling the assembler lever by hand (the tests triggered the same action from the
+server), steering with the wheel, two players on board, a craft built and flown in survival.
+
+The "First Flight" quest (ships chapter) sums up these steps in game.
 
 ## Dune vehicles
 

@@ -175,6 +175,8 @@
 	quest.5A4591F8A987D04A.title: "Raid contre les Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Envoyez le tribut au monde noir des Harkonnen. Le Baron récompense ceux qui livrent."]
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
+	quest.5A3C71E94D0B8F26.quest_desc: ["Fermez une enveloppe au-dessus du brûleur et reliez-y le levier de gaz. Les hélices intelligentes ne poussent que vers le haut : pour avancer, il faut des hélices en andésite entraînées par un moteur.", "Collez tout à la super-colle : ce qui n'est pas collé reste au sol. Montez sur le pont, puis tirez le levier de l'assembleur.", "Montez les gaz doucement et gare aux mesas. Pour atterrir, baissez-les par étapes : les couper d'un coup fait tomber le vaisseau."]
+	quest.5A3C71E94D0B8F26.title: "Premier vol"
 	quest.602E083BF31E7A25.quest_desc: ["L'épice alimente tout l'Imperium."]
 	quest.602E083BF31E7A25.title: "Carburant d'épice"
 	quest.61923CE29F455CF7.quest_desc: ["L'épreuve des Fremen : plantez un marteleur, attendez le Faiseur, fixez les crochets et chevauchez 300 blocs sans lâcher prise. Dans un sietch, le maître du ver récompense ceux que les Fremen respectent."]

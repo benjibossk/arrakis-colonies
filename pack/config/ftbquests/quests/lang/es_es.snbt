@@ -175,6 +175,8 @@
 	quest.5A4591F8A987D04A.title: "Incursión contra los Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Envía el tributo al mundo negro de los Harkonnen. El Barón recompensa a quienes cumplen."]
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
+	quest.5A3C71E94D0B8F26.quest_desc: ["Cierra una envoltura sobre el quemador y conéctale la palanca de potencia. Las hélices inteligentes solo empujan hacia arriba: para avanzar, usa hélices de andesita movidas por un motor.", "Pégalo todo con superpegamento: lo que no esté pegado se queda en tierra. Sube a la cubierta y tira de la palanca del ensamblador.", "Aumenta la potencia poco a poco y cuidado con las mesetas. Para aterrizar, bájala por pasos: cortarla de golpe hace caer la nave."]
+	quest.5A3C71E94D0B8F26.title: "Primer vuelo"
 	quest.602E083BF31E7A25.quest_desc: ["La especia mueve todo el Imperio."]
 	quest.602E083BF31E7A25.title: "Combustible de especia"
 	quest.61923CE29F455CF7.quest_desc: ["La prueba de los Fremen: planta un thumper, espera al Hacedor, clava los ganchos y cabalga 300 bloques sin soltarte. En un sietch, el maestro del gusano recompensa a quienes los Fremen respetan."]

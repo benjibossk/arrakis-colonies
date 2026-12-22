@@ -48,5 +48,20 @@
 			x: 4.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["1F6A1C24986688C2"]
+			id: "5A3C71E94D0B8F26"
+			rewards: [
+				{ count: 32, id: "3B7D20F58A1C6E94", item: { count: 1, id: "minecraft:charcoal" }, type: "item" }
+			]
+			tasks: [
+				{ id: "61E8A4C97F2D3B05", item: { count: 1, id: "aeronautics:adjustable_burner" }, type: "item" }
+				{ count: 16L, id: "2D94B7E06A5F1C38", item: { count: 1, id: "aeronautics:white_envelope" }, type: "item" }
+				{ id: "74C05D1BE83A9F62", item: { count: 1, id: "simulated:throttle_lever" }, type: "item" }
+				{ count: 2L, id: "18F63E9AC4D7B250", item: { count: 1, id: "aeronautics:andesite_propeller" }, type: "item" }
+			]
+			x: 0.0d
+			y: 2.0d
+		}
 	]
 }

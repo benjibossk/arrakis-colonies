@@ -175,6 +175,8 @@
 	quest.5A4591F8A987D04A.title: "Razzia contro gli Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Invia il tributo al mondo nero degli Harkonnen. Il Barone ricompensa chi consegna."]
 	quest.5A6784D946DCEEBC.title: "Giedi Primo"
+	quest.5A3C71E94D0B8F26.quest_desc: ["Chiudi un involucro sopra il bruciatore e collegagli la leva del gas. Le eliche intelligenti spingono solo verso l'alto: per avanzare servono eliche di andesite mosse da un motore.", "Incolla tutto con la supercolla: ciò che non è incollato resta a terra. Sali sul ponte, poi tira la leva dell'assemblatore.", "Aumenta il gas con dolcezza e attento alle mesa. Per atterrare, abbassalo a gradi: toglierlo di colpo fa cadere la nave."]
+	quest.5A3C71E94D0B8F26.title: "Primo volo"
 	quest.602E083BF31E7A25.quest_desc: ["La spezia alimenta l'intero Imperium."]
 	quest.602E083BF31E7A25.title: "Carburante di spezia"
 	quest.61923CE29F455CF7.quest_desc: ["La prova dei Fremen: pianta un thumper, attendi il Creatore, aggancia gli uncini e cavalca per 300 blocchi senza lasciare la presa. In un sietch, il maestro del verme ricompensa chi i Fremen rispettano."]

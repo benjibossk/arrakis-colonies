@@ -175,6 +175,8 @@
 	quest.5A4591F8A987D04A.title: "Überfall auf die Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Sende den Tribut zur schwarzen Welt der Harkonnen. Der Baron belohnt, wer liefert."]
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
+	quest.5A3C71E94D0B8F26.quest_desc: ["Schließt eine Hülle über dem Brenner und verbindet den Schubhebel mit ihm. Smarte Propeller drücken nur nach oben: Für den Vortrieb braucht ihr Andesitpropeller, die ein Motor antreibt.", "Verklebt alles mit Superkleber: Was nicht verklebt ist, bleibt am Boden. Stellt euch aufs Deck und zieht dann den Hebel des Assemblers.", "Gebt langsam Schub und achtet auf die Tafelberge. Zum Landen schrittweise verringern: Wer ihn sofort abstellt, lässt das Schiff abstürzen."]
+	quest.5A3C71E94D0B8F26.title: "Erster Flug"
 	quest.602E083BF31E7A25.quest_desc: ["Spice treibt das gesamte Imperium an."]
 	quest.602E083BF31E7A25.title: "Spice-Treibstoff"
 	quest.61923CE29F455CF7.quest_desc: ["Die Prüfung der Fremen: Stelle einen Thumper auf, warte auf den Maker, setze die Haken und reite 300 Blöcke, ohne loszulassen. In einem Sietch belohnt der Wurmmeister jene, die die Fremen achten."]
