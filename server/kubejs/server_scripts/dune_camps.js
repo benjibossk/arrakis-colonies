@@ -475,6 +475,8 @@ ServerEvents.tick(e => {
       p.tell(TR('camp.fortress').color('red'))
       s.runCommandSilent(`execute as ${p.username} at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.8 0.8`)
     }
+    if (resultat(s, `${at}harkonnen_poste,limit=1] if entity @s`))
+      p.tell(TR('camp.outpost').color('red'))
     s.runCommandSilent(`${at}dune_spawn,tag=!fremen,tag=!atreides] run kill @s`)
   })
 })

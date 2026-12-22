@@ -113,6 +113,7 @@
   "dune.camp.admin_fail": "Failed: no suitable location",
   "dune.camp.admin_none": "No active camp",
   "dune.camp.sietch": "You found a Fremen sietch. Here, water is sacred.",
+  "dune.camp.outpost": "Harkonnen outpost. The guards have seen you.",
   "dune.camp.fortress": "Harkonnen fortress! The captain guards the garrison's loot.",
   "dune.dir.0": "east",
   "dune.dir.1": "south-east",

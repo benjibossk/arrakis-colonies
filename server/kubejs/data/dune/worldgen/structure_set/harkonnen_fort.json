@@ -9,6 +9,10 @@
   "type": "minecraft:random_spread",
   "spacing": 34,
   "separation": 14,
-  "salt": 51002
+  "salt": 51002,
+  "exclusion_zone": {
+   "other_set": "dune:fremen_village",
+   "chunk_count": 7
+  }
  }
 }

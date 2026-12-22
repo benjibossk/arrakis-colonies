@@ -62,7 +62,7 @@ Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colo
 | Weapons | 3 | `arme_lame_harkonnen` (black ribbed sword), dart rifle and pistol, hunter-seeker; lasgun/maula reliefs shared |
 | Shields | 2 | Holtzman shield and lasgun explosion checked in game (`dune_survival.js`); no per-House look |
 | Banners | 3 | Full set: banner, emblem, pennant, pole, cloth; `/dune_drapeau` commands |
-| Structures, camps | 2 | Village "Giedi" 23/23 buildings; `dune_camps.js` spawns Harkonnen camps (our own soldiers and weapons). No outposts, no Carthag |
+| Structures, camps | 2 | Village "Giedi" 23/23 buildings; `dune_camps.js` spawns Harkonnen camps (our own soldiers and weapons). Black bunkers and watchtowers (`harkonnen_outpost`) and the fortress generate on Arrakis. No Carthag |
 | Quests | 2 | Chapter `cf_harkonnen`; faction reputation `rep_harkonnen` in `dune_factions.js` |
 | World | 2 | `giedi_prime` generates its own biomes, port, night patrols with a density cap |
 | Vehicles, ships | 2 | Sandbike, buggy, ornithopter in House colours |
@@ -74,7 +74,7 @@ Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colo
 |---|---|---|---|---|
 | 1 | Rank ladder: only trooper-to-officer is deduced; no Captain of the Guard, Master of Assassins, Warmaster, Mentat/Twisted Mentat roles | L02 "Attested" ranks | High | WRI, DEV |
 | 2 | Giedi Prime dimension content (industrial, dark, smoke) | L07 Giedi Prime; L10 architecture | High | MAP |
-| 3 | Carthag city and Arrakis outposts | L07 Carthag; ROADMAP Phase 3 and 4 | High | MAP |
+| 3 | Carthag city (the Arrakis outposts are done: `harkonnen_outpost`) | L07 Carthag; ROADMAP Phase 3 and 4 | High | MAP |
 | 4 | Slip-tip knife as a usable item (the kindjal exists) | L04 weapons table | Medium | 3D, DEV |
 | 5 | Heads: at least 20 deterministic variants per family | ROADMAP Phase 6; user request | High | 2D |
 | 7 | Harkonnen harvester as a drivable craft | L10 vehicles | Medium | 3D |

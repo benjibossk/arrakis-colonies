@@ -113,6 +113,7 @@
   "dune.camp.admin_fail": "Fallo: no hay ubicación adecuada",
   "dune.camp.admin_none": "Ningún campamento activo",
   "dune.camp.sietch": "Has encontrado un sietch fremen. Aquí, el agua es sagrada.",
+  "dune.camp.outpost": "Puesto avanzado Harkonnen. Los guardias te han visto.",
   "dune.camp.fortress": "¡Fortaleza harkonnen! El capitán custodia el botín de la guarnición.",
   "dune.dir.0": "este",
   "dune.dir.1": "sureste",

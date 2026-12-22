@@ -113,6 +113,7 @@
   "dune.camp.admin_fail": "失敗:適した場所がない",
   "dune.camp.admin_none": "有効な野営地はない",
   "dune.camp.sietch": "フレメンのシーチを発見した。ここでは水は神聖だ。",
+  "dune.camp.outpost": "ハルコンネンの前哨基地。衛兵に見つかった。",
   "dune.camp.fortress": "ハルコンネンの要塞だ!隊長が守備隊の戦利品を守っている。",
   "dune.dir.0": "東",
   "dune.dir.1": "南東",

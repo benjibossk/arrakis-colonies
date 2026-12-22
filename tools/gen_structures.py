@@ -1,4 +1,4 @@
-"""Worldgen structures of Arrakis: Fremen sietch, Harkonnen fortress, harvester wreck, Arrakeen.
+"""Worldgen structures of Arrakis: Fremen sietch, Harkonnen fortress and outposts, harvester wreck, Arrakeen.
 Writes the .nbt templates + structure / template_pool / structure_set / biome tags into the datapack.
 NPCs are placed as minecraft:marker entities (Tags dune_spawn + faction); dune_camps.js replaces them with NPCs.
 Usage : python gen_structures.py <datapack_root>"""
@@ -87,7 +87,7 @@ def fort():
     t = T(); W = 14
     t.fill(-W, -1, -W, W, -1, W, 'minecraft:polished_blackstone')
     t.fill(-W, -3, -W, W, -2, W, 'minecraft:stone')
-    t.fill(-W, 0, -W, W, 4, W, 'minecraft:blackstone_bricks', hollow=True)
+    t.fill(-W, 0, -W, W, 4, W, 'minecraft:polished_blackstone_bricks', hollow=True)
     t.fill(-W, 5, -W, W, 5, W, A)
     for x in range(-W, W + 1, 2):
         for z in (-W, W): t.set(x, 5, z, 'minecraft:polished_blackstone_brick_wall')
@@ -117,7 +117,7 @@ def fort():
                 if 6 <= d <= 10: t.set(x + 7, y, z - 7, 'minecraft:orange_terracotta' if y % 3 else 'minecraft:iron_block')
     t.fill(5, 0, -9, 9, 0, -5, 'minecraft:orange_concrete_powder'); t.chest(7, 1, -7, 'north', 'harkonnen_epice')
     # captain HQ
-    t.fill(2, 0, 3, 11, 6, 11, 'minecraft:blackstone_bricks', hollow=True); t.fill(6, 0, 3, 7, 2, 3, A)
+    t.fill(2, 0, 3, 11, 6, 11, 'minecraft:polished_blackstone_bricks', hollow=True); t.fill(6, 0, 3, 7, 2, 3, A)
     t.chest(10, 1, 10, 'west', 'harkonnen_capitaine'); t.set(4, 1, 10, 'minecraft:lectern'); t.set(6, 5, 7, 'minecraft:lantern[hanging=true]')
     t.fill(-11, 0, 3, -3, 0, 11, 'minecraft:gray_concrete')  # ornithopter landing pad
     t.fill(-7, 0, 7, -7, 0, 7, 'minecraft:red_concrete'); [t.set(x, 1, z, 'minecraft:lantern') for x, z in [(-11, 3), (-3, 3), (-11, 11), (-3, 11)]]
@@ -212,7 +212,83 @@ def arrakeen():
     for x, y, z in ((-4, 0, 17), (4, 0, 17), (-3, 0, -1), (3, 0, -1), (-3, 0, -8), (3, 0, -8), (8, 0, 14), (-9, 0, 12)): t.mark(x, y, z, 'atreides', 'atreides_g')
     t.save('arrakeen'); return t
 
-sietch(); fort(); arrakeen()
+# ---------- Harkonnen outposts: a low black bunker and a watchtower, garrison without a captain ----------
+B, PB, DB = 'minecraft:polished_blackstone_bricks', 'minecraft:polished_blackstone', 'minecraft:deepslate_bricks'
+
+def skirt(t, r, y, block, gap=()):  # sloped skirt: stairs rising towards the centre
+    for i in range(-r, r + 1):
+        for x, z, f in ((-r, i, 'east'), (r, i, 'west'), (i, -r, 'south'), (i, r, 'north')):
+            if (x, z) in gap: continue
+            corner = abs(x) == r and abs(z) == r
+            t.set(x, y, z, B if corner else f'{block}[facing={f},half=bottom,shape=straight]')
+
+def bunker():
+    t = T(); R = 5
+    t.fill(-7, -1, -7, 7, -1, 7, PB)
+    t.fill(-R, 0, -R, R, 2, R, B, hollow=True); t.fill(-R + 1, 0, -R + 1, R - 1, 2, R - 1, A)
+    t.fill(-R, 3, -R, R, 3, R, PB)
+    skirt(t, 6, 0, 'minecraft:deepslate_brick_stairs', gap=((-1, 6), (0, 6), (1, 6)))
+    for i in range(-R, R + 1):  # blood red band under the roof
+        for x, z in ((-R, i), (R, i), (i, -R), (i, R)): t.set(x, 2, z, 'minecraft:red_concrete' if abs(i) < R else B)
+    for i in (-3, -2, 2, 3):    # firing slits
+        for x, z in ((-R, i), (R, i), (i, -R)): t.set(x, 1, z, A)
+    for i in (-3, 3): t.set(i, 1, R, A)
+    # gate between two buttresses
+    t.fill(-1, 0, R, 1, 1, R, A); t.set(0, 2, R, 'minecraft:redstone_lamp[lit=true]')
+    for x in (-2, 2):
+        t.fill(x, 0, 6, x, 3, 6, DB); t.set(x, 4, 6, 'minecraft:lantern')
+    # roof: parapet, hatch and ladder, mast, House banner
+    for i in range(-R, R + 1, 2):
+        for x, z in ((-R, i), (R, i), (i, -R), (i, R)): t.set(x, 4, z, 'minecraft:polished_blackstone_brick_wall')
+    t.fill(-4, 0, -4, -4, 3, -4, 'minecraft:ladder[facing=south]')
+    t.fill(3, 4, -3, 3, 7, -3, 'minecraft:polished_blackstone_wall'); t.set(3, 8, -3, 'minecraft:lightning_rod[facing=up]')
+    t.fill(2, 4, -4, 4, 4, -2, DB)
+    t.banner(0, 4, 4, 'harkonnen', 0)
+    # inside: bunks, weapon bench, stores
+    for x in (1, 3):
+        t.set(x, 0, -4, 'minecraft:red_bed[facing=north,part=head]'); t.set(x, 0, -3, 'minecraft:red_bed[facing=north,part=foot]')
+    t.chest(4, 0, 0, 'west', 'harkonnen'); t.chest(-4, 0, 1, 'east', 'harkonnen')
+    t.set(-4, 0, 3, 'minecraft:smithing_table'); t.set(4, 0, 3, 'minecraft:barrel[facing=up]'); t.set(4, 1, 3, 'minecraft:barrel[facing=up]')
+    for x in (-2, 2): t.set(x, 2, 0, 'minecraft:lantern[hanging=true]')
+    t.mark(0, 0, 0, 'harkonnen', 'harkonnen_g', 'harkonnen_poste')
+    for x, y, z in ((-2, 0, 7), (2, 0, 7), (0, 4, 0), (-3, 4, 3)): t.mark(x, y, z, 'harkonnen', 'harkonnen_g')
+    t.save('harkonnen_bunker'); return t
+
+def watchtower():
+    t = T(); R = 3
+    t.fill(-6, -1, -6, 6, -1, 6, PB)
+    skirt(t, 4, 0, 'minecraft:deepslate_brick_stairs', gap=((-1, 4), (0, 4), (1, 4)))
+    t.fill(-R, 0, -R, R, 11, R, B, hollow=True); t.fill(-R + 1, 0, -R + 1, R - 1, 11, R - 1, A)
+    for x in (-R, R):
+        for z in (-R, R): t.fill(x, 0, z, x, 11, z, DB)
+    for y in (4, 8):
+        t.fill(-R + 1, y, -R + 1, R - 1, y, R - 1, PB)
+        for i in range(-R + 1, R):
+            for x, z in ((-R, i), (R, i), (i, -R), (i, R)): t.set(x, y, z, 'minecraft:red_concrete')
+    for y in (6, 10):
+        for x, z in ((-R, 0), (R, 0), (0, -R), (0, R)): t.set(x, y, z, A)
+    t.fill(0, 0, R, 0, 1, R, A)
+    # overhanging deck, held by upside down stairs
+    for i in range(-4, 5):
+        for x, z, f in ((-4, i, 'east'), (4, i, 'west'), (i, -4, 'south'), (i, 4, 'north')):
+            t.set(x, 11, z, B if abs(x) == abs(z) else f'minecraft:deepslate_brick_stairs[facing={f},half=top,shape=straight]')
+    t.fill(-5, 12, -5, 5, 12, 5, PB)
+    for i in range(-5, 6):
+        for x, z in ((-5, i), (5, i), (i, -5), (i, 5)): t.set(x, 13, z, 'minecraft:polished_blackstone_brick_wall' if i % 2 else B)
+    for x in (-3, 3):
+        for z in (-3, 3): t.fill(x, 13, z, x, 15, z, 'minecraft:polished_blackstone_wall')
+    t.fill(-4, 16, -4, 4, 16, 4, B); t.fill(-3, 17, -3, 3, 17, 3, 'minecraft:red_concrete'); t.fill(-2, 17, -2, 2, 17, 2, PB)
+    t.set(0, 15, 0, 'minecraft:lantern[hanging=true]'); t.set(0, 18, 0, DB); t.set(0, 19, 0, 'minecraft:lightning_rod[facing=up]')
+    t.fill(0, 0, -2, 0, 12, -2, 'minecraft:ladder[facing=south]')
+    t.banner(0, 18, 2, 'harkonnen', 0)
+    t.chest(2, 0, 1, 'west', 'harkonnen'); t.chest(2, 13, 0, 'west', 'harkonnen')
+    t.set(-2, 0, 1, 'minecraft:barrel[facing=up]'); t.set(-2, 0, 0, 'minecraft:barrel[facing=up]')
+    for y in (3, 7): t.set(-2, y, -2, 'minecraft:lantern[hanging=true]')
+    t.mark(0, 0, 0, 'harkonnen', 'harkonnen_g', 'harkonnen_poste')
+    for x, y, z in ((2, 0, 5), (-2, 0, 5), (2, 13, 3), (-2, 13, 3)): t.mark(x, y, z, 'harkonnen', 'harkonnen_g')
+    t.save('harkonnen_watchtower'); return t
+
+sietch(); fort(); arrakeen(); bunker(); watchtower()
 
 # ---------- worldgen ----------
 def w(p, o):
@@ -222,19 +298,26 @@ S = [  # name, template, biomes, spacing, separation, salt, adaptation
     ('sietch', 'sietch', ['shield_wall', 'erg'], 28, 12, 51001, 'beard_box'),
     ('harkonnen_fort', 'harkonnen_fort', ['deep_desert', 'salt_flats'], 34, 14, 51002, 'beard_thin'),
     ('harvester_wreck', 'spice_harvester', ['deep_desert', 'erg'], 22, 8, 51003, 'beard_thin'),
+    ('harkonnen_outpost', ('harkonnen_bunker', 'harkonnen_watchtower'), ['deep_desert', 'erg', 'salt_flats'], 24, 10, 51005, 'beard_thin'),
     # spacing None: a single one in the whole world, on a ring around the origin
     ('arrakeen', 'arrakeen', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], None, None, 51004, 'beard_thin'),
 ]
 for name, tpl, biomes, sp, sep, salt, adapt in S:
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
     w(f'worldgen/template_pool/{name}/start.json', {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
-        'element_type': 'minecraft:single_pool_element', 'location': f'dune:{tpl}', 'processors': 'minecraft:empty', 'projection': 'rigid'}}]})
+        'element_type': 'minecraft:single_pool_element', 'location': f'dune:{k}', 'processors': 'minecraft:empty', 'projection': 'rigid'}}
+        for k in ([tpl] if isinstance(tpl, str) else tpl)]})
+    # Nothing with its roof above y=200: some mesas reach the build limit, which cut buildings flat, far out of reach on foot.
+    # Arrakeen is exempt: it is unique, a refused site would leave the world without a city.
+    low = {'dimension_padding': {'bottom': 0, 'top': 120}} if name != 'arrakeen' else {}
     w(f'worldgen/structure/{name}.json', {'type': 'minecraft:jigsaw', 'biomes': f'#dune:has_structure/{name}', 'step': 'surface_structures',
         'spawn_overrides': {}, 'terrain_adaptation': adapt, 'start_pool': f'dune:{name}/start', 'size': 1,
         'start_height': {'absolute': -1 if name != 'sietch' else 0}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG',
-        'max_distance_from_center': 80, 'use_expansion_hack': False})
+        'max_distance_from_center': 80, 'use_expansion_hack': False, **low})
+    # Harkonnen buildings stay clear of the Fremen villages: they used to overlap, houses through the roof
+    clear = {'exclusion_zone': {'other_set': 'dune:fremen_village', 'chunk_count': 7}} if name.startswith('harkonnen') else {}
     w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}],
-        'placement': {'type': 'minecraft:random_spread', 'spacing': sp, 'separation': sep, 'salt': salt} if sp else
+        'placement': {'type': 'minecraft:random_spread', 'spacing': sp, 'separation': sep, 'salt': salt, **clear} if sp else
             {'type': 'minecraft:concentric_rings', 'distance': 12, 'spread': 1, 'count': 1, 'preferred_biomes': f'#dune:has_structure/{name}', 'salt': salt}})
 print('ok')
 
