@@ -1354,47 +1354,47 @@ hash = "2838319a65b272bc079333b7ed261fcb7e9757f2a52f95dab4c3b8676902ee82"
 
 [[files]]
 file = "kubejs/assets/dune_quests/lang/de_de.json"
-hash = "dd4a57c542c8f4828e55a5645d0dace4e66766934f2e757303113b750a2bab92"
+hash = "e104e49a0899d34c85b6b5b6b4faba091b5d11435a5bf143fd5cf8a477ae9091"
 
 [[files]]
 file = "kubejs/assets/dune_quests/lang/en_us.json"
-hash = "d9fa73f73119af6d99c35a2c344808edf582ad90f74fa27589dfe710ffe68213"
+hash = "0242b204234ceb5c49d9a4e7763581a0e7f32bd54d60a07f72f914232529238c"
 
 [[files]]
 file = "kubejs/assets/dune_quests/lang/es_es.json"
-hash = "400edd67d3d4147829d042774369ab43164c241ebde3a03488cb651316078541"
+hash = "c9bdc4382c85751827a6a8f1e9e000543b3f938c7c3ad15473f5e0d1dd6bb1c3"
 
 [[files]]
 file = "kubejs/assets/dune_quests/lang/fr_fr.json"
-hash = "9aa58f18695383d4d9eabfad6303bddde52e5c1c4924b35ae0d7a453b8fdefcf"
+hash = "f667a1a6b7c94a4b8e2b2fb580c7609ab4773b0cf0897060170e3ef2d1ebbeba"
 
 [[files]]
 file = "kubejs/assets/dune_quests/lang/it_it.json"
-hash = "e09fc4d567443ede74ec092d989c13d33a85e347390890b3276f1c3b057c00cb"
+hash = "2eba2c166ce705cd72aeda5fba72b1ea1f0a904a74685f766de247140487255b"
 
 [[files]]
 file = "kubejs/assets/dune_quests/lang/ja_jp.json"
-hash = "a36bd44c1f91bb00f1f02aafc1918f512b9f1f575ba4946a35bc4970342ef9d1"
+hash = "5d2cfd3acc818b1b485de743f3ebd5f0b0788c6dac4b5958f3ececf96f24e991"
 
 [[files]]
 file = "kubejs/assets/dune_quests/lang/ko_kr.json"
-hash = "e751a426c1b68c503507acdd13f7dc7f74105e87c753c5d44e6633c1f9f3906b"
+hash = "1418eb7f8b8bc1717f6ede3b263775fff3517e65a59065d6b977968648952698"
 
 [[files]]
 file = "kubejs/assets/dune_quests/lang/pl_pl.json"
-hash = "15be997f3ea8c06b62e4ff5dcafc613d9c2a0eebfb157f2e1a816d202093c218"
+hash = "aded976c39d227544a83011bd1895ef3ae1caff31d9d6ab969918269251a92c4"
 
 [[files]]
 file = "kubejs/assets/dune_quests/lang/pt_br.json"
-hash = "348a56848ac546242384e84da9327939276b99665e4a2454e501d16590c4bf60"
+hash = "610b6706b8294bc9bbd346f15b2ddc1e11b2f8b4a7f2bb8ffb2318835b5516ef"
 
 [[files]]
 file = "kubejs/assets/dune_quests/lang/ru_ru.json"
-hash = "6cf7b37bbbcb699b042b49d4a87bf7679de281c52663e2a95a05dfd9dd08defe"
+hash = "63bc820c4965f9ffd18e93a7a848349ad2772aa73cc08b9c8a30cbd8aeb55a2e"
 
 [[files]]
 file = "kubejs/assets/dune_quests/lang/zh_cn.json"
-hash = "a1574c0f24f4e6fafc4b72b13fa9b039a742a6c72f2a34ee30b1574436d5d1f2"
+hash = "0b159bba91115e9e6a4ab2fb7c7e9ca2807fc4c3c46b6f701e641aead819ae76"
 
 [[files]]
 file = "kubejs/assets/dune_voyages/lang/de_de.json"
@@ -13198,7 +13198,7 @@ hash = "3614a5f08289702c8c3628736c1af9ec7918cb457343488ec07ed43ed81f0c07"
 
 [[files]]
 file = "kubejs/server_scripts/dune_camps.js"
-hash = "3df96293272e9e75c42dc82027113cd2791655624dbe81e5afed2f805f1e0e26"
+hash = "42046810ceab8190fe8f76bb2b604bea2f515f08f590e352f7427d3893b89176"
 
 [[files]]
 file = "kubejs/server_scripts/dune_colonies.js"

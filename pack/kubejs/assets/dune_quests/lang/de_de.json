@@ -2,6 +2,7 @@
   "dune.camp.admin_made": "Lager (%s) erstellt bei %s %s",
   "dune.camp.blessing": "Die Ehrwürdige Mutter segnet deinen Weg und gibt dir Vorräte.",
   "dune.camp.broken": "Das Lager ist gefallen: %s.",
+  "dune.camp.reinforced": "Das Lager (%s) ruft Verstärkung!",
   "dune.camp.rations": "Der Hauptmann teilt Wasser und Rationen mit dir.",
   "dune.camp.spotted": "Lager der Fraktion %s gesichtet: %s Blöcke im %s.",
   "dune.faction.bene_gesserit": "Bene Gesserit",

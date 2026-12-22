@@ -2,6 +2,7 @@
   "dune.camp.admin_made": "Создан лагерь (%s) в %s %s",
   "dune.camp.blessing": "Преподобная Мать благословляет ваш путь и даёт припасы.",
   "dune.camp.broken": "Лагерь пал: %s.",
+  "dune.camp.reinforced": "Лагерь (%s) вызывает подкрепление!",
   "dune.camp.rations": "Капитан делится с вами водой и пайком.",
   "dune.camp.spotted": "Замечен лагерь (%s): %s блоков на %s.",
   "dune.faction.bene_gesserit": "Бене Гессерит",

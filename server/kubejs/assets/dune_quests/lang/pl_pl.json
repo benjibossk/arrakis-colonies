@@ -2,6 +2,7 @@
   "dune.camp.admin_made": "Utworzono obóz (%s) w %s %s",
   "dune.camp.blessing": "Matka Wielebna błogosławi twą drogę i daje ci zapasy.",
   "dune.camp.broken": "Obóz padł: %s.",
+  "dune.camp.reinforced": "Obóz (%s) wzywa posiłki!",
   "dune.camp.rations": "Kapitan dzieli się z tobą wodą i racjami.",
   "dune.camp.spotted": "Zauważono obóz (%s): %s bloków na %s.",
   "dune.faction.bene_gesserit": "Bene Gesserit",

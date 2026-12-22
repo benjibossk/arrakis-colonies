@@ -2,6 +2,7 @@
   "dune.camp.admin_made": "%s 야영지를 만들었습니다: %s %s",
   "dune.camp.blessing": "대모가 당신의 길을 축복하고 보급품을 줍니다.",
   "dune.camp.broken": "%s 야영지가 함락되었습니다.",
+  "dune.camp.reinforced": "%s 야영지가 증원을 요청합니다!",
   "dune.camp.rations": "대장이 물과 식량을 나눠 줍니다.",
   "dune.camp.spotted": "%s 야영지 발견: %s블록 거리, 방향 %s.",
   "dune.faction.bene_gesserit": "베네 게세리트",

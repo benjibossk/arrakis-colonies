@@ -2,6 +2,7 @@
   "dune.camp.admin_made": "Campamento %s creado en %s %s",
   "dune.camp.blessing": "La Reverenda Madre bendice tu camino y te da provisiones.",
   "dune.camp.broken": "El campamento %s ha caído.",
+  "dune.camp.reinforced": "¡El campamento %s pide refuerzos!",
   "dune.camp.rations": "El capitán comparte agua y raciones contigo.",
   "dune.camp.spotted": "Campamento %s avistado a %s bloques al %s.",
   "dune.faction.bene_gesserit": "Bene Gesserit",

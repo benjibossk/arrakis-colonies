@@ -3,7 +3,8 @@
 // Bene Gesserit chapter house (sisters who trade, no soldiers).
 // A camp is friendly to its own House and its allies (DUNE_SIDES in dune_factions.js). Harkonnen and
 // Corrino camps attack everyone else; Atreides, Fremen and smuggler camps only attack their enemies.
-// Killing the captain breaks the camp: reward for an outsider, and the remaining guards disperse.
+// Killing the captain breaks the camp: reward for every outsider who took part, and the remaining guards
+// disperse. A camp attacked by several players calls for reinforcements.
 // The guards are MineColonies camp raiders (they live without a colony).
 // Test: /dune_camp [player] [faction]   (op, forces a camp near the player, no roll and no sand check)
 //       /dune_camp_liste                (active camps)
@@ -15,7 +16,10 @@ const CAMP = {
   duree: 144000,      // a camp is struck after 2 h of game time (if nobody is around)
   ecart: 250,         // minimum distance between two camps
   alerte: 150,        // radius of the "camp spotted" message
-  aggro: 40           // radius within which guards target a player
+  aggro: 40,          // radius within which guards target a player
+  partage: 96,        // the spoils go to every attacker within this distance of the camp
+  renforts: 2,        // guards called for each attacker after the first
+  renfortsMax: 6      // never more reinforcements than this
 }
 
 // sword / archer / chief: MineColonies entity types; loot and reward: [item, count]
@@ -125,6 +129,10 @@ const campIdDe = ent => {
   return id
 }
 const aAttaque = (ent, p) => { const m = ent.getLastHurtByMob(); return m != null && m.isPlayer() && m.username == p.username }
+// Everyone who struck this camp and is still around, whoever lands the last blow
+const campAssaillants = (s, c) => joueurs(s).filter(q => !q.isSpectator() && String(q.level.dimension) == c.dim &&
+  Math.hypot(q.x - c.x, q.z - c.z) <= CAMP.partage && (c.rancune || []).indexOf(String(q.username)) >= 0 &&
+  !duneIsFriend(getFaction(q), c.f))
 const direction = (dx, dz) => TR('dir.' + ((Math.round(Math.atan2(dz, dx) / (Math.PI / 4)) + 8) % 8))
 
 // Does the camp of faction f treat this player as an enemy? rancune = players who struck that camp.
@@ -238,6 +246,16 @@ const construireChapitre = (s, dim, x, z, id) => {
   r(soeur('~-3 ~ ~4', false, tag))
   r(soeur('~3 ~ ~3', false, tag))
   r('setblock ~ ~ ~ water_cauldron[level=3]')   // last, see campCommandes
+}
+
+// Reinforcements: they come out between the tents. Centre column = the campfire, one block higher.
+const campRenforts = (s, c) => {
+  const r = campCommandes(s, c.dim, c.x, c.z)
+  const pos = [[-2, 2], [2, 1], [0, 3], [-2, -2], [2, -2], [0, -3]]
+  const deja = c.renforts || 0
+  const n = Math.min(CAMP.renforts, CAMP.renfortsMax - deja)
+  for (let i = 0; i < n; i++) r(garde(c.f, `~${pos[deja + i][0]} ~ ~${pos[deja + i][1]}`, `,"dune_camp_${c.id}"`, i % 2 == 1))
+  return deja + Math.max(0, n)
 }
 
 // Which faction shows up: the player's own House a little more often, so its camps can be found
@@ -364,7 +382,12 @@ EntityEvents.beforeHurt(e => {
   if (!c.rancune) c.rancune = []
   if (c.rancune.indexOf(String(tireur.username)) >= 0) return
   c.rancune.push(String(tireur.username))
+  // a second attacker, then a third: the camp calls for help
+  const avant = c.renforts || 0
+  if (!DUNE_CAMPS[c.f].chapter && campAssaillants(tireur.server, c).length > 1) c.renforts = campRenforts(tireur.server, c)
   setCamps(tireur.server, l)
+  if ((c.renforts || 0) > avant)
+    campAssaillants(tireur.server, c).forEach(q => q.tell(TR('camp.reinforced', TR('faction.' + c.f)).color(DUNE_CAMPS[c.f].color)))
 })
 
 // The captain falls (or the Reverend Mother): the camp is broken
@@ -375,15 +398,20 @@ EntityEvents.death(e => {
   if (id == '') return                              // fortress captains of the world generation
   const s = ent.server
   if (campsFinis(s).indexOf(id) >= 0) return
+  const camp = getCamps(s).find(c => c.id == id)     // read before the camp is struck off the list
   finirCamp(s, id)
-  const p = e.source.player
-  if (!p || ent.tags.contains('bene_gesserit')) return
-  const f = duneCampOf(ent), mine = getFaction(p)
-  if (duneIsFriend(mine, f)) return                 // no spoils for turning on your own
-  DUNE_CAMPS[f].reward.forEach(o => s.runCommandSilent(`give ${p.username} ${o[0]} ${o[1]}`))
-  s.runCommandSilent(`xp add ${p.username} 5 levels`)
-  if (mine != '' && DUNE_SIDES[f].enemies.indexOf(mine) >= 0) { let m = {}; m[mine] = 5; addReps(p, m, 'camp_destroyed') }
-  p.tell(TR('camp.broken', TR('faction.' + f)).color('gold'))
+  if (ent.tags.contains('bene_gesserit')) return
+  const f = duneCampOf(ent), p = e.source.player
+  const gagnants = camp ? campAssaillants(s, camp) : []
+  // no spoils for turning on your own
+  if (p && !duneIsFriend(getFaction(p), f) && !gagnants.some(q => q.username == p.username)) gagnants.push(p)
+  gagnants.forEach(q => {
+    const mine = getFaction(q)
+    DUNE_CAMPS[f].reward.forEach(o => s.runCommandSilent(`give ${q.username} ${o[0]} ${o[1]}`))
+    s.runCommandSilent(`xp add ${q.username} 5 levels`)
+    if (mine != '' && DUNE_SIDES[f].enemies.indexOf(mine) >= 0) { let m = {}; m[mine] = 5; addReps(q, m, 'camp_destroyed') }
+    q.tell(TR('camp.broken', TR('faction.' + f)).color('gold'))
+  })
 })
 
 // Friends of a camp: the captain (or the Reverend Mother) hands out rations once per camp

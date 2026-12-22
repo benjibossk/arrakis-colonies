@@ -2,6 +2,7 @@
   "dune.camp.admin_made": "已创建%s营地，坐标：%s %s",
   "dune.camp.blessing": "圣母为你的旅途祝福，并赠予补给。",
   "dune.camp.broken": "%s营地已被攻陷。",
+  "dune.camp.reinforced": "%s营地正在呼叫增援！",
   "dune.camp.rations": "队长把水和口粮分给了你。",
   "dune.camp.spotted": "发现%s营地：距离%s格，方向%s。",
   "dune.faction.bene_gesserit": "贝尼·杰瑟里特",

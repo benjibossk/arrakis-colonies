@@ -2,6 +2,7 @@
   "dune.camp.admin_made": "%sの野営地を作成しました：%s %s",
   "dune.camp.blessing": "教母は旅路を祝福し、物資を授けてくれた。",
   "dune.camp.broken": "%sの野営地は陥落した。",
+  "dune.camp.reinforced": "%sの野営地が増援を呼んでいる！",
   "dune.camp.rations": "隊長が水と糧食を分けてくれた。",
   "dune.camp.spotted": "%sの野営地を発見：%sブロック先、方角は%s。",
   "dune.faction.bene_gesserit": "ベネ・ゲセリット",
