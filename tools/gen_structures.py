@@ -672,8 +672,9 @@ S = [  # name, template, biomes, spacing, separation, salt, adaptation
     ('carthag', 'carthag', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], None, None, 51011, 'beard_box'),
     ('ecological_station', 'ecological_station', ['shield_wall', 'erg'], 26, 10, 51012, 'beard_box'),
     # whole harvesters at work, built by gen_harvesters.py
-    ('harvester_harkonnen', 'harvester_harkonnen', ['deep_desert', 'erg'], 38, 16, 51013, 'beard_thin'),
+    ('harvester_harkonnen', ('harvester_harkonnen', 'harvester_carryall'), ['deep_desert', 'erg'], 38, 16, 51013, 'beard_thin'),
     ('harvester_smugglers', 'harvester_smugglers', ['deep_desert', 'erg'], 46, 18, 51014, 'beard_thin'),
+    ('thopter_landing', ('thopter_atreides', 'thopter_harkonnen', 'thopter_smugglers'), ['deep_desert', 'erg'], 34, 14, 51015, 'beard_thin'),
 ]
 # Both rings draw the same angle from the world seed: Carthag stands beyond Arrakeen, in the same direction, over twice as far
 RING = {'arrakeen': 12, 'carthag': 28}

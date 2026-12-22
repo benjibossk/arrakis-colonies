@@ -468,7 +468,8 @@ const CAMP_PECHEUR = 'summon minecraft:villager ~ ~ ~ {CustomName:\'{"translate"
     .map(o => `{buy:{id:"dune:solari",count:${o[2]}},sell:{id:"${o[0]}",count:${o[1]}},maxUses:16,rewardExp:0b}`).join(',') + ']}}'
 // marker tag -> message and colour, for the sites of the other planets
 const CAMP_SITES = [['caladan_hameau', 'hamlet', 'aqua'], ['caladan_fort', 'keep', 'aqua'], ['giedi_usine', 'factory', 'red'], ['kaitain_pavillon', 'pavilion', 'gold'],
-  ['harkonnen_moissonneuse', 'harvester', 'red'], ['smuggler_harvester', 'smuggler_harvester', 'dark_aqua']]
+  ['harkonnen_moissonneuse', 'harvester', 'red'], ['smuggler_harvester', 'smuggler_harvester', 'dark_aqua'],
+  ['atreides_thopter', 'thopter_atreides', 'green'], ['harkonnen_thopter', 'thopter_harkonnen', 'red'], ['smuggler_thopter', 'thopter_smugglers', 'dark_aqua']]
 ServerEvents.tick(e => {
   const s = e.server
   if (s.tickCount % 40 != 20) return
@@ -480,6 +481,7 @@ ServerEvents.tick(e => {
     s.runCommandSilent(`${at}harkonnen_g] at @s run ${garde('harkonnen', '~ ~ ~', '', Math.random() < 0.7)}`)
     s.runCommandSilent(`${at}harkonnen_capitaine] at @s run ${wardenSummon('~ ~ ~')}`)
     s.runCommandSilent(`${at}harkonnen_chef] at @s run ${capitaine('harkonnen', '~ ~ ~', '')}`)
+    s.runCommandSilent(`${at}atreides_patrol] at @s run ${garde('atreides', '~ ~ ~', '', Math.random() < 0.5)}`)
     s.runCommandSilent(`${at}smuggler_g] at @s run ${garde('smugglers', '~ ~ ~', '', Math.random() < 0.6)}`)
     s.runCommandSilent(`${at}smuggler_chief] at @s run ${capitaine('smugglers', '~ ~ ~', '')}`)
     s.runCommandSilent(`${at}corrino_g] at @s run ${garde('corrino', '~ ~ ~', '', false)}`)

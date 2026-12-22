@@ -81,3 +81,10 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - The spaceport keeps its size, floor height, lodestone and arrival point. New `dune:ship_cargo_yard` fills the empty quarters on Caladan, Giedi Prime and Kaitain.
 - `dune_voyages.js`: ship sizes follow the new templates.
 - Checked: rendered outside and inside, block states against the pack, solid floor and free air at the staff, garrison and arrival spots. Not tested in game. Ports already built in a world keep their old look.
+
+## 2026-12-22 — Ornithopters on the sand, and a harvester under its carryall
+- `dune:thopter_atreides`, `dune:thopter_harkonnen`, `dune:thopter_smugglers`: whole ornithopters with an open cabin, one silhouette per House (long dragonfly with spread blades; black, spined, heavy; patched, wings folded back). They are the pool of a new structure, `dune:thopter_landing` (deep desert and erg). The wrecks of the great storm do not change.
+- `dune:harvester_carryall`: the Harkonnen harvester hooked to a carryall, a disc under four ribbed balloons. A ladder climbs to its corridor, cabin and hold. It shares the pool of `dune:harvester_harkonnen`, one time out of two.
+- Crews: three Atreides, four Harkonnen, three smugglers and a chief; a message on arrival (11 languages). New guard marker `atreides_patrol` in `dune_camps.js`.
+- New tool: `tools/gen_thopters.py`.
+- Checked: rendered from several sides and inside, block states against the pack, no hole in the hull of the carryall. Not tested in game: placement on dunes, the crews (the Atreides guards above all), the ladder climb, the chests.

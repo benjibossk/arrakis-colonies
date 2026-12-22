@@ -15,6 +15,7 @@ Checked on 2026-12-22, for issue #28. Question: does anything we publish come fr
 | `ornithopter_atreides`, `ornithopter_harkonnen` | `tools/gen_custom.py` | identical |
 | `carryall`, `ornithopter`, `spice_harvester` | `tools/build_vehicles.py`, `tools/export_nbt.py` | identical |
 | `harvester_harkonnen`, `harvester_smugglers` | `tools/gen_harvesters.py` | added later, with the script |
+| `thopter_atreides`, `thopter_harkonnen`, `thopter_smugglers`, `harvester_carryall` | `tools/gen_thopters.py` | added later, with the script (`harvester_carryall` is built on `harvester_harkonnen.nbt`: run it after `gen_harvesters.py`) |
 | `carryall_wreck` | `tools/gen_custom.py` | same wreck, 5605 of 6336 blocks equal; probably made by an earlier version of the script |
 
 `tools/gen_harvester.py` also writes a `spice_harvester.nbt`, a much larger one (10118 blocks). It is not the one we ship.
