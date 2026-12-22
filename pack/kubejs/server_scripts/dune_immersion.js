@@ -73,6 +73,16 @@ function immWakeThumperWorm(worm) {
   }
 }
 
+// A worm still hunting when its last player dies or leaves was saved with the chunk, and swallowed whoever
+// came back for their belongings within a second. A worm only lives once: when a chunk brings one back, drop it.
+for (let part of ['worm_chain', 'worm_head_segment', 'worm_segment']) {
+  EntityEvents.spawned('sandworm_mod:' + part, e => {
+    const data = e.entity.persistentData
+    if (data.getBoolean('dune_worm_seen')) e.cancel()
+    data.putBoolean('dune_worm_seen', true)
+  })
+}
+
 // Worms summoned by the survival scripts (rhythm, drum sand) are cancelled inside a base
 EntityEvents.spawned('sandworm_mod:worm_chain', e => {
   immWakeThumperWorm(e.entity)
