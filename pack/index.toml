@@ -12590,23 +12590,27 @@ hash = "1b78c608f48ddb1ca24e9aa2e6f8d5282e96a3b5325e578879997575d68b6602"
 
 [[files]]
 file = "kubejs/data/dune/structure/ship_atreides.nbt"
-hash = "28ed634e6f7b4cc42eb30c2170c6115ca2e984e3911ee53a3b48eebade46b35c"
+hash = "5534cd34cda327195059b0f0ffb09bc7f6b5fbb0b684bdb272acc310b9a662b6"
+
+[[files]]
+file = "kubejs/data/dune/structure/ship_cargo_yard.nbt"
+hash = "cf9aa8b346cd666ed9571226b42d3545730889abc30e165689f325a21dfeb307"
 
 [[files]]
 file = "kubejs/data/dune/structure/ship_corrino.nbt"
-hash = "5e94d5a2c3489b1e3d789dace7a78254086ea11ada3576d8cc6da3712bd09d4e"
+hash = "cc4b7796bc0d14a001cbfa7c228fcfc3ade81e2bff0a62fa45e18e901aa160c1"
 
 [[files]]
 file = "kubejs/data/dune/structure/ship_guild.nbt"
-hash = "c98bd09948aa57b20e08c96a9eb695ed22d72a742e3e0f94f72ddd918ed2ca5a"
+hash = "96c8d7de30e6b80579960a10597d4782a6671e56fee664b7fda787de68103c75"
 
 [[files]]
 file = "kubejs/data/dune/structure/ship_harkonnen.nbt"
-hash = "6e4b645f694c1534c70680cfb25a9bda88c96b1f6349d496578f710064cf4615"
+hash = "be5f9101c9f6b3a2b90fc36baf5306c976c87355458bf5abeac740aa6f6baa3a"
 
 [[files]]
 file = "kubejs/data/dune/structure/ship_smugglers.nbt"
-hash = "3a6a33542d1b60eec7a24859d1400f7524dc7d86a355c4fe234f4fce75fbe7a4"
+hash = "658c3da81e72e4efc04f04d455f7c0ecd4bf6b894703ce6668abc52315516408"
 
 [[files]]
 file = "kubejs/data/dune/structure/sietch.nbt"
@@ -12614,7 +12618,7 @@ hash = "593c8a0ff605957e1b47124c85c96f6f4f392e257067009d24880de94f2bf907"
 
 [[files]]
 file = "kubejs/data/dune/structure/spaceport.nbt"
-hash = "aba8a1994b5602fc26aa4eb8fe08ae068511212b30288aba64ec8ff0d54b1534"
+hash = "255995c63418343ea3f614fdb2193bea4d7ccdc81a4ae8e3b369a9aa6fa00da3"
 
 [[files]]
 file = "kubejs/data/dune/structure/spice_harvester.nbt"
@@ -13514,7 +13518,7 @@ hash = "7a3e6a2c03674688436477499be001c959c5ccd3215ee43ceaf63caa14e91cd6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voyages.js"
-hash = "34ce580dcf55fb4a832abb770a0a74fd2d0a8e94c7c6ab3b47005e8dd4072ec9"
+hash = "786888c53b96444b0bb94010625ed6c0c0efeb37325500c8574b2dffdff7ef3b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_welcome.js"

@@ -75,3 +75,9 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - Crew: four guards and a chief on each, plus one on the flank; a message on arrival (11 languages).
 - New tools: `tools/voxkit.py` (volumes, stairs on slopes, explicit fence and pane connections), `tools/gen_harvesters.py`, `tools/render_build.py` (textured render of any template, outside the game).
 - Checked: rendered from six sides and inside, block states against the pack. Not tested in game: placement on dunes, the crew, the chests.
+
+## 2026-12-22 — Spaceports and House ships redrawn
+- `tools/gen_ships.py` rewritten: Atreides (low pale wedge, swept fins), Harkonnen (black, swollen, ribbed, on claws), Corrino (gold), smugglers (patched, uneven), Guild. One silhouette per House, a ramp you can walk up, a furnished and lit cabin.
+- The spaceport keeps its size, floor height, lodestone and arrival point. New `dune:ship_cargo_yard` fills the empty quarters on Caladan, Giedi Prime and Kaitain.
+- `dune_voyages.js`: ship sizes follow the new templates.
+- Checked: rendered outside and inside, block states against the pack, solid floor and free air at the staff, garrison and arrival spots. Not tested in game. Ports already built in a world keep their old look.

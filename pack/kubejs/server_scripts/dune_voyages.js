@@ -5,11 +5,11 @@
 const DV_HALF = 27 // pad is 55 x 55 (tools/gen_ships.py)
 const DV_PLANETS = {
   arrakis: { dim: 'dune:arrakis', x: 80, z: 0, solari: 30, spice: 12, ships: ['atreides:-1:-1', 'harkonnen:1:-1', 'smugglers:-1:1', 'guild:1:1'] },
-  caladan: { dim: 'dune:caladan', x: 0, z: 0, solari: 40, spice: 16, ships: ['atreides:-1:-1', 'guild:1:1'] },
-  giedi: { dim: 'dune:giedi_prime', x: 0, z: 0, solari: 40, spice: 16, ships: ['harkonnen:1:-1', 'guild:1:1'] },
-  kaitain: { dim: 'dune:kaitain', x: 0, z: 0, solari: 80, spice: 32, ships: ['corrino:1:-1', 'guild:1:1'] }
+  caladan: { dim: 'dune:caladan', x: 0, z: 0, solari: 40, spice: 16, ships: ['atreides:-1:-1', 'guild:1:1', 'cargo_yard:1:-1', 'cargo_yard:-1:1'] },
+  giedi: { dim: 'dune:giedi_prime', x: 0, z: 0, solari: 40, spice: 16, ships: ['harkonnen:1:-1', 'guild:1:1', 'cargo_yard:-1:-1', 'cargo_yard:-1:1'] },
+  kaitain: { dim: 'dune:kaitain', x: 0, z: 0, solari: 80, spice: 32, ships: ['corrino:1:-1', 'guild:1:1', 'cargo_yard:-1:-1', 'cargo_yard:-1:1'] }
 }
-const DV_SHIP_SIZE = { harkonnen: [11, 21], atreides: [19, 23], corrino: [13, 19], smugglers: [13, 18], guild: [9, 23] }
+const DV_SHIP_SIZE = { harkonnen: [21, 23], atreides: [21, 23], corrino: [17, 21], smugglers: [16, 22], guild: [17, 23], cargo_yard: [20, 18] } // [x, z] of the templates, printed by tools/gen_ships.py
 const DV_MONEY = { solari: 'dune:solari', spice: 'dunemm:spice' }
 
 // Volatile state, keyed by player uuid
