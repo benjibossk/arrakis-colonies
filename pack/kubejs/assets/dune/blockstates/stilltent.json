@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dune:block/stilltent"
+    },
+    "facing=east": {
+      "model": "dune:block/stilltent",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dune:block/stilltent",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dune:block/stilltent",
+      "y": 270
+    }
+  }
+}

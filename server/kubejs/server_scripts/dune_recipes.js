@@ -15,6 +15,8 @@ ServerEvents.recipes(e => {
   e.shaped('dune:maker_hook', ['  P', ' S ', 'S  '], { P: 'dunemm:wormteeth', S: 'minecraft:stick' })
   e.shaped('3x dune:water_ring', [' C ', 'C C', ' C '], { C: 'minecraft:copper_ingot' })
   e.shapeless('dune:literjon', ['minecraft:glass_bottle', 'dunemm:plastic_fibers'])
+  e.shaped('dune:stilltent', ['FLF', 'LRL', 'FLF'], { F: 'dunemm:plastic_fibers', L: 'minecraft:leather', R: 'dune:water_ring' })
+  e.shapeless('dune:fremkit', ['dune:stilltent', 'dune:literjon', 'dune:literjon', 'sandworm_mod:thumper', 'minecraft:compass', 'minecraft:leather'])
 })
 
 // House weapons and flags

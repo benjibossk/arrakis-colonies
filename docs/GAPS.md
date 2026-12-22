@@ -143,7 +143,7 @@ Reference: L05 (stillsuit, Fremkit), L06 (sietch, Naib, water rings, deathstill)
 | 2 | Naib and Fedaykin roles; Fedaykin only under Muad'Dib | L02 | High | DEV, WRI |
 | 3 | Done: name "Bashar" replaced by "Bachir" | L11 name check | - | - |
 | 4 | Stillsuit parts consistent with game mechanic | L05, L12 | Medium | 3D, DEV |
-| 5 | Jubba cloak, stilltent, paracompass, sandwalk items | L05 | Medium | 3D, DEV |
+| 5 | Jubba cloak, paracompass, sandwalk items (stilltent and fremkit done) | L05 | Medium | 3D, DEV |
 | 6 | Done: worm master (trial) and water seller in every sietch | ROADMAP Phase 3 | - | - |
 | 7 | Fremen vocabulary and religion in dialogue and Patchouli | L06 | Medium | WRI |
 | 8 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |

@@ -86,6 +86,32 @@ BlockEvents.rightClicked('dune:windtrap', e => {
   e.cancel()
 })
 
+// ---------- Stilltent: seal it, rest, drink the water it took back from your breath (every 5 min) ----------
+const STILLTENT_REST = 6000
+BlockEvents.rightClicked('dune:stilltent', e => {
+  const p = e.player
+  if (e.hand != 'MAIN_HAND' || !e.item.isEmpty() || p.isCrouching()) return
+  const now = p.level.time
+  const last = p.persistentData.getLong('dune_stilltent') || 0
+  if (last > 0 && now >= last && now - last < STILLTENT_REST) { p.setStatusMessage(TR('surv.stilltent_busy').color('gold')); e.cancel(); return }
+  hydrate(p, 6)
+  p.potionEffects.add('minecraft:regeneration', 200, 0, false, false)
+  p.persistentData.putLong('dune_stilltent', now)
+  soundAt(p.level, e.block.x + 0.5, e.block.y + 0.5, e.block.z + 0.5, 'minecraft:item.armor.equip_leather', 'blocks', 1, 0.7)
+  p.setStatusMessage(TR('surv.stilltent_rest').color('aqua'))
+  e.cancel()
+})
+
+// ---------- Fremkit: right-click to unpack ----------
+ItemEvents.rightClicked('dune:fremkit', e => {
+  const p = e.player
+  e.item.count--
+  ;[['dune:stilltent', 1], ['dune:literjon', 2], ['sandworm_mod:thumper', 1], ['minecraft:compass', 1]].forEach(k => p.give(Item.of(k[0], k[1])))
+  soundAt(p.level, p.x, p.y, p.z, 'minecraft:item.bundle.drop_contents', 'players', 1, 0.8)
+  p.setStatusMessage(TR('surv.fremkit_open').color('aqua'))
+  e.cancel()
+})
+
 // ---------- Literjon: gives water back ----------
 ItemEvents.foodEaten('dune:literjon', e => {
   hydrate(e.player, 6)

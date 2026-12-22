@@ -116,3 +116,10 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - The helmets use the outer head layer (visor brows, hood, headcloth, veil). Names, materials and stats are unchanged.
 - `--preview FILE` draws the worn sets on a 3D player, `--icons FILE` the icons at 4x and at slot size.
 - Checked: preview sheets, `ci_checks.py`, `i18n_check.py`. Not tested in game.
+
+## 2026-12-22 — Stilltent, fremkit and a new crysknife
+
+- `dune:stilltent`: a ribbed shell you pitch in the sand, broad at the back and tapering to its mouth. Right-click empty-handed to rest: 6 water and ten seconds of regeneration, once every five minutes. It does not set a respawn point.
+- `dune:fremkit`: right-click to unpack a stilltent, two literjons, a thumper and a compass. Craftable, and sold by Fremen traders from rank 10.
+- The crysknife is redrawn: long milky blade in a shallow curve, dark root, grip framed in bone.
+- Checked: models rendered out of the game, scripts parsed, ci_checks and i18n_check. Not tested in game. The crysknife needs a rebuilt dune-pillards jar to show.

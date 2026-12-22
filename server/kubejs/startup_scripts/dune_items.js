@@ -6,6 +6,7 @@ StartupEvents.registry('item', e => {
   e.create('dune:literjon').displayName('Literjon').maxStackSize(16)
     .food(f => f.nutrition(1).saturation(0.5).alwaysEdible())
   e.create('dune:maker_hook').displayName('Maker Hook').maxStackSize(1)
+  e.create('dune:fremkit').displayName('Fremkit').maxStackSize(1)
   e.create('dune:contraband_crate').displayName('Sealed Crate').maxStackSize(1)
   e.create('dune:thumper').displayName('Thumper').maxStackSize(16)
 
@@ -44,6 +45,10 @@ StartupEvents.registry('block', e => {
     .soundType('metal').hardness(3).resistance(6).requiresTool(true)
     .notSolid() // recessed louvres: light must reach the inner faces
     .tagBlock('minecraft:mineable/pickaxe')
+  // Stilltent: ribbed shelter, wider than its block, so nothing to bump into (logic in server_scripts/dune_survival.js)
+  e.create('dune:stilltent', 'cardinal').displayName('Stilltent')
+    .soundType('wool').hardness(0.5).resistance(1)
+    .notSolid().noCollision().box(0, 0, 0, 16, 14, 16)
   // Drum sand: resonates underfoot and calls the worm. Soft sand: you sink into it.
   e.create('dune:drum_sand').displayName('Drum Sand')
     .soundType('sand').hardness(0.6).tagBlock('minecraft:mineable/shovel')

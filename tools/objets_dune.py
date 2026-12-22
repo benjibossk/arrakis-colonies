@@ -40,6 +40,10 @@ MAT = {
     'spice':  ((150, 58, 14), (226, 112, 26), (255, 188, 86), 'glow'),
     'blue':   ((34, 88, 170), (84, 164, 240), (206, 238, 255), 'glow'),
     'water':  ((28, 74, 108), (58, 128, 164), (142, 206, 224), 'glow'),
+    'shell':  ((34, 32, 32), (74, 70, 68), (150, 134, 120), 'shell'),
+    'shelld': ((22, 21, 21), (46, 44, 43), (84, 78, 74), 'shell'),
+    'pack':   ((38, 38, 39), (70, 71, 73), (122, 123, 126), 'cloth'),
+    'packd':  ((22, 22, 23), (44, 44, 46), (84, 85, 88), 'cloth'),
     'ruby':   ((140, 14, 10), (232, 44, 28), (255, 164, 120), 'glow'),
 }
 
@@ -66,6 +70,8 @@ def swatch(mat, w, h, face, seed):
                 t += 0.34 if y % 3 == 0 else (-0.42 if y % 3 == 2 else 0)
             elif grain == 'cloth':
                 t += 0.10 if (x + y) % 2 else -0.08
+            elif grain == 'shell':      # ribbed skin: grooves along the plate, dust on the crest
+                t += 0.16 * streak[y if w >= h else x] + (.12 if (y if w >= h else x) % 2 else -.12)
             elif grain == 'glow':
                 t += 0.75 * (1 - math.hypot((x + .5) / w * 2 - 1, (y + .5) / h * 2 - 1)) - .15
             if grain != 'glow' and min(w, h) >= 3:
@@ -196,6 +202,9 @@ class Model:
         out = {'textures': {'0': ref, 'particle': ref}, 'elements': self.elements}
         if self.kind == 'block':
             out = {'parent': 'minecraft:block/block', **out}
+            if self.display:
+                out['display'] = self.display
+                out['ambientocclusion'] = False  # wider than its block: no smooth shading from the ground around
         else:
             out['display'] = self.display
         f = base / f'models/{self.kind}/{self.name}.json'
@@ -546,8 +555,93 @@ def windtrap():
     return m
 
 
+def stilltent():
+    """Fremen stilltent: low ribbed shell, broad round back, plates lapping down to a thin nose (north)."""
+    m = Model('stilltent', kind='block', size=256)
+    steps = ((67.5, .52), (45, .42), (22.5, .37), (0, .17))      # half outline of a rib: slope, length
+
+    def rib(z0, z1, s, t, mat, flat=.86, lift=0.):
+        x, y = s, lift
+        for i, (a, length) in enumerate(steps):
+            r = math.radians(a)
+            nx, ny = x - length * s * math.cos(r), y + length * s * math.sin(r) * flat
+            mx, my, half = (x + nx) / 2, (y + ny) / 2, length * s / 2 + t * .4
+            e = t / 2 + (i % 2) * .06
+            if a == 0:
+                m.box((8 - x - .2, y - e, z0), (8 + x + .2, y + e, z1), mat, dens=1.5)
+                break
+            for q in (1, -1):
+                c = (8 + q * mx, my, 8)
+                u, v = (e, half) if a > 45 else (half, e)
+                m.box((c[0] - u, my - v, z0), (c[0] + u, my + v, z1), mat,
+                      ('z', q * 22.5 if a > 45 else -q * a, c), dens=1.5)
+            x, y = nx, ny
+
+    # each plate slides under the next one towards the back: raised dark lip, then the skin
+    plates = [(-15.6, 3.2), (-12.6, 5.6), (-9.2, 8.2), (-5.4, 11), (-1.2, 13.8), (3.4, 16.4), (8.2, 18.6), (13, 20),
+              (17.6, 20.4), (21.8, 19.4), (25.2, 17), (28, 13.4), (30.2, 8.8)]
+    for i, (z, s) in enumerate(plates):
+        z1 = plates[i + 1][0] if i + 1 < len(plates) else 31.6
+        lip = min(1.5, (z1 - z) * .42)
+        front = i < 9
+        rib(z - .3 if i else z, z1 + .4 if i + 1 < len(plates) else z1, s - .5, 1, 'shell' if i % 2 else 'shelld')
+        # the lip is as thick as the step to its smaller neighbour, so the shell has no slit
+        low = (plates[i - 1][1] if i else s - 1) if front else (plates[i + 1][1] if i + 1 < len(plates) else 5)
+        rib(*((z, z + lip) if front else (z1 - lip, z1)), (s + .7 + low - .9) / 2, s - low + 1.6, 'shell')
+    m.box((2.5, 0, 31), (13.5, 5.2, 31.9), 'shelld')             # closed back
+    m.box((5.4, 0, -15.9), (10.6, 1.6, -15), 'shelld')           # nose seal
+    for z0, z1, w in ((-13, -6, 5), (-6, 2, 11), (2, 29, 15.5)):  # ground sheet
+        m.box((8 - w, .05, z0), (8 + w, .5, z1), 'packd')
+    m.box((2, .5, 2), (14, 1.5, 24), 'canvas')                   # bedroll, seen from inside
+    m.box((4, 1.5, 19.5), (12, 3, 23), 'hide')
+    for q in (-1, 1):                                            # catch pockets and their pegs
+        for z, w in ((1, 16.2), (11, 20.4), (20, 20.2)):
+            m.box((8 + q * w - 1.1, 0, z), (8 + q * w + 1.1, 1.8, z + 3.4), 'pack')
+            m.box((8 + q * (w + 1.7) - .35, 0, z + 1.3), (8 + q * (w + 1.7) + .35, 2.4, z + 2), 'steel')
+    m.display = {'gui': {'rotation': [24, 212, 0], 'translation': [.4, -.4, 0], 'scale': [.3] * 3},
+                 'ground': {'translation': [0, 2, 0], 'scale': [.2] * 3},
+                 'fixed': {'rotation': [0, 90, 0], 'translation': [0, -1, 0], 'scale': [.34] * 3}}
+    for side in ('right', 'left'):
+        m.display[f'thirdperson_{side}hand'] = {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [.2] * 3}
+        m.display[f'firstperson_{side}hand'] = {'rotation': [0, 45, 0], 'translation': [0, 1.5, 0], 'scale': [.2] * 3}
+    return m
+
+
+def fremkit():
+    """Fremkit: tall tight pack, rolled lid, crossed side straps, ribbed panels, water tube."""
+    m = Model('fremkit', size=128)
+    m.box((3.2, 1.2, 5.6), (12.8, 14.6, 10.8), 'pack')           # main sack
+    m.box((3.9, .3, 6.2), (12.1, 1.4, 10.4), 'packd')
+    m.box((4.2, 2.2, 4.2), (11.8, 9.6, 5.7), 'pack')             # front pocket
+    m.box((4.7, 2.9, 3.7), (11.3, 6.2, 4.3), 'packd')
+    m.box((4, 9.2, 4), (12, 10.2, 5.8), 'packd')                 # its flap
+    m.box((4.4, 10.8, 5), (11.6, 14, 5.7), 'rib')                # ribbed panel
+    m.box((2.8, 14.2, 5.2), (13.2, 16.2, 11), 'packd')           # lid
+    m.drum((0, 17.3, 8.2), 1.9, 2.2, 13.8, 'pack', 'x', 16)      # roll on top
+    for x in (4.2, 11):
+        m.drum((0, 17.3, 8.2), 2.12, x, x + .9, 'hide', 'x', 16)
+        m.box((x, 1, 3.45), (x + .9, 14.4, 3.75), 'hide')        # front straps with buckles
+        m.box((x - .2, 10.2, 3.2), (x + 1.1, 11.3, 3.6), 'steel')
+        m.box((x, 14.2, 3.4), (x + .9, 16.6, 5.3), 'hide')
+    for q in (-1, 1):
+        x = 8 + q * 5.5
+        m.box((x - .9, 2, 6.2), (x + .9, 8, 10.2), 'packd')      # side pockets
+        m.box((x - 1.05, 7.4, 6), (x + 1.05, 8.4, 10.4), 'pack')
+        m.box((8 + q * 4.75, 10.4, 5.7), (8 + q * 5.05, 11.2, 10.9), 'hide')
+        m.rod((8 + q * 3, 13.6, 11), (8 + q * 3, 9.6, 12.6), .7, 'packd', 'x', 1.6)     # shoulder straps
+        m.rod((8 + q * 3, 9.8, 12.6), (8 + q * 3, 4.6, 12.6), .7, 'packd', 'x', 1.6)
+        m.rod((8 + q * 3, 4.8, 12.6), (8 + q * 3, 2.4, 10.8), .55, 'hide', 'x', 1)
+    m.drum((13.5, 0, 8.2), 1.05, 7.6, 11.6, 'steel')             # literjon in the pocket
+    m.drum((13.5, 0, 8.2), .55, 11.6, 12.6, 'black')
+    m.rod((2.6, 8.4, 5.6), (2.6, 14, 5.6), .5, 'black', 'x')     # water tube
+    m.box((2.2, 13.6, 5.2), (3.1, 14.6, 6.1), 'water')
+    show(m, (14, 206, 0), .8, hand='object', size=.55)
+    return m
+
+
 OBJECTS = {f.__name__: f for f in (thumper, literjon, maker_hook, plasteel_sheet, holtzman_shield, water_ring,
-                                   contraband_crate, solari, spice_fuel, spice, hunter_seeker, windtrap)}
+                                   contraband_crate, solari, spice_fuel, spice, hunter_seeker, windtrap,
+                                   stilltent, fremkit)}
 OBJECTS.update({'schematic_' + k: (lambda k=k: schematic(k)) for k in BLUEPRINTS})
 
 

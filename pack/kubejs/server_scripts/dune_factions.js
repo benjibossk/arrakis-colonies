@@ -128,6 +128,7 @@ function offers(f, r) {
   if (f == 'fremen') {
     list.push(o(3, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 16), o(8, 'dune:literjon', 1, 8), o(4, 'dunemm:farmsand', 4, 8))
     if (r >= 10) list.push(o(16, 'dune:maker_hook', 1, 2), o(12, 'sandworm_mod:thumper', 1, 2))
+    if (r >= 10) list.push(o(30, 'dune:fremkit', 1, 1))
     if (r >= 25) ['helmet', 'chestplate', 'leggings', 'boots'].forEach(s => list.push(o(20, 'dunemm:stillsuit_' + s, 1, 1)))
     if (r >= 50) list.push(o(32, 'dunemm:crysknife', 1, 1))
   } else if (f == 'atreides') {
