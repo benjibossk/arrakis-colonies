@@ -159,25 +159,53 @@ function offers(f, r) {
   return list.join(',')
 }
 
-// Caravan: roughly every 10 min, near a player liked by a faction (rep >= 5).
-// Fremen at night only; Atreides and Harkonnen at any time.
+// Worlds a faction's merchants never travel to: Fremen stay on Arrakis, nobody trades on enemy ground
+const CARAVAN_BANNED = {
+  'dune:caladan': ['fremen', 'harkonnen', 'corrino'],
+  'dune:giedi_prime': ['fremen', 'atreides', 'smugglers'],
+  'dune:kaitain': ['fremen', 'smugglers']
+}
+function caravanMayCome(p, f) {
+  const banned = CARAVAN_BANNED[String(p.level.dimension)]
+  if (banned && banned.indexOf(f) >= 0) return false
+  // Fremen cross the open sand at night only
+  return f != 'fremen' || p.server.overworld().dayTime() % 24000 > 13000
+}
+function sendCaravan(p, f) {
+  const a = Math.random() * Math.PI * 2
+  const x = Math.floor(p.x + Math.cos(a) * 12), z = Math.floor(p.z + Math.sin(a) * 12)
+  p.server.runCommandSilent(`execute in ${p.level.dimension} positioned ${x} ${Math.floor(p.y)} ${z} positioned over motion_blocking_no_leaves run summon minecraft:wandering_trader ~ ~ ~ ` +
+    `{CustomName:'${TJ('merchant.' + f, REP[f].couleur)}',Tags:["${f}"],DespawnDelay:6000,Offers:{Recipes:[${offers(f, getRep(p, f))}]}}`)
+  p.tell(TR('caravan.approach', TR('merchant.' + f)).color(REP[f].couleur))
+}
+
+// Caravan: roughly every 10 min, near a player liked by a faction (rep >= 5)
 ServerEvents.tick(e => {
   const s = e.server
   if (s.tickCount % 6000 != 0 || Math.random() > 0.5) return
-  const night = s.overworld().dayTime() % 24000 > 13000
   const choix = []
   s.players.forEach(p => {
     if (p.isSpectator()) return
-    for (let f in REP) if (getRep(p, f) >= 5 && (f != 'fremen' || night || p.level.dimension != 'minecraft:overworld')) choix.push([p, f])
+    for (let f in REP) if (getRep(p, f) >= 5 && caravanMayCome(p, f)) choix.push([p, f])
   })
   if (choix.length == 0) return
   const [p, f] = choix[Math.floor(Math.random() * choix.length)]
   if (resultat(s, `execute as ${p.username} at @s if entity @e[tag=${f},type=minecraft:wandering_trader,distance=..150]`)) return
-  const a = Math.random() * Math.PI * 2
-  const x = Math.floor(p.x + Math.cos(a) * 12), z = Math.floor(p.z + Math.sin(a) * 12)
-  s.runCommandSilent(`execute in ${p.level.dimension} positioned ${x} ${Math.floor(p.y)} ${z} positioned over motion_blocking_no_leaves run summon minecraft:wandering_trader ~ ~ ~ ` +
-    `{CustomName:'${TJ('merchant.' + f, REP[f].couleur)}',Tags:["${f}"],DespawnDelay:6000,Offers:{Recipes:[${offers(f, getRep(p, f))}]}}`)
-  p.tell(TR('caravan.approach', TR('merchant.' + f)).color(REP[f].couleur))
+  sendCaravan(p, f)
+})
+
+// Operators: /dune_caravan <faction> <player>, for events and tests (no rule applied)
+ServerEvents.commandRegistry(e => {
+  const { commands: C, arguments: A } = e
+  let root = C.literal('dune_caravan').requires(s => s.hasPermission(2))
+  Object.keys(REP).forEach(f => {
+    root = root.then(C.literal(f).then(C.argument('player', A.PLAYER.create(e)).executes(c => {
+      const p = A.PLAYER.getResult(c, 'player')
+      p.server.scheduleInTicks(1, () => sendCaravan(p, f))
+      return 1
+    })))
+  })
+  e.register(root)
 })
 
 // ── Faction oath (chosen in the quest book, chapter "The oath") ──
