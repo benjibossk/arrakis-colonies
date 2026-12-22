@@ -12530,7 +12530,7 @@ hash = "4bb4cca6a1b04a935442a6e266dc2b004aeba2673300c64e6bd289e9ddf6a522"
 
 [[files]]
 file = "kubejs/data/dune/structure/caladan_keep.nbt"
-hash = "7c5e8eca40da223c856649534a10a6c5355a13d915fa81c5b4d733646c806cd1"
+hash = "a594cfbd51f1e07b01164cb4bd1f5841c0008e70f86a084be4d439821a7d7692"
 
 [[files]]
 file = "kubejs/data/dune/structure/carryall.nbt"
@@ -12550,7 +12550,7 @@ hash = "c23516f52348856656b7777295d3bc2034a4c2b011f59330be3fe102a1750728"
 
 [[files]]
 file = "kubejs/data/dune/structure/giedi_factory.nbt"
-hash = "a4cf80ab7de26b586764d77fa83ae4088d71339991e5d384a1ab436b0d9df7dd"
+hash = "f99ca9993361d3ac541a49e5134146853dee84a4aeeb08cf1e6eb5c28d782e25"
 
 [[files]]
 file = "kubejs/data/dune/structure/harkonnen_bunker.nbt"
@@ -12558,7 +12558,7 @@ hash = "2b1fb18b678f4f0d9305d1beb3bf9666d4ce7c18afbd8a0280ec43bdf94b3778"
 
 [[files]]
 file = "kubejs/data/dune/structure/harkonnen_fort.nbt"
-hash = "6f3a575b920de05f28fcc13fa4478a24768deed89ca532d40fcc93721c172a25"
+hash = "87ed4df6491d863656ec88b9e66750594bdc4fdf19ad41559a9daebdc58f4eed"
 
 [[files]]
 file = "kubejs/data/dune/structure/harkonnen_watchtower.nbt"

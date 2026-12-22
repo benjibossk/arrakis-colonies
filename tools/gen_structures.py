@@ -46,49 +46,6 @@ class T:
 
 A = 'minecraft:air'
 
-# ---------- Harkonnen fortress: black enclosure, towers, barracks, spice silo ----------
-def fort():
-    t = T(); W = 14
-    t.fill(-W, -1, -W, W, -1, W, 'minecraft:polished_blackstone')
-    t.fill(-W, -3, -W, W, -2, W, 'minecraft:stone')
-    t.fill(-W, 0, -W, W, 4, W, 'minecraft:polished_blackstone_bricks', hollow=True)
-    t.fill(-W, 5, -W, W, 5, W, A)
-    for x in range(-W, W + 1, 2):
-        for z in (-W, W): t.set(x, 5, z, 'minecraft:polished_blackstone_brick_wall')
-    for z in range(-W, W + 1, 2):
-        for x in (-W, W): t.set(x, 5, z, 'minecraft:polished_blackstone_brick_wall')
-    t.fill(-W + 1, 0, -W + 1, W - 1, 4, W - 1, A)
-    t.fill(-2, 0, W, 2, 3, W, 'minecraft:iron_bars')  # portcullis
-    t.fill(-1, 0, W, 1, 2, W, A)
-    for sx in (-W, W):
-        for sz in (-W, W):  # corner towers
-            t.fill(sx - 2, 0, sz - 2, sx + 2, 9, sz + 2, 'minecraft:deepslate_bricks', hollow=True)
-            t.fill(sx - 1, 1, sz - 1, sx + 1, 8, sz + 1, A)
-            t.fill(sx - 2, 9, sz - 2, sx + 2, 9, sz + 2, 'minecraft:polished_blackstone')
-            t.banner(sx, 10, sz, 'harkonnen'); t.set(sx + 2, 10, sz + 2, 'minecraft:lantern')
-            t.mark(sx, 10, sz - 1, 'harkonnen', 'harkonnen_g')
-    # barracks
-    t.fill(-11, 0, -11, -2, 5, -4, 'minecraft:gray_concrete', hollow=True); t.fill(-11, 5, -11, -2, 5, -4, 'minecraft:red_concrete')
-    t.fill(-7, 0, -4, -6, 2, -4, A)
-    for x in range(-10, -2, 2):
-        t.set(x, 1, -10, 'minecraft:red_bed[facing=south,part=head]'); t.set(x, 1, -9, 'minecraft:red_bed[facing=south,part=foot]')
-    t.chest(-10, 1, -5, 'east', 'harkonnen'); t.set(-3, 3, -7, 'minecraft:redstone_lamp[lit=true]')
-    # spice silo
-    for y in range(0, 9):
-        for x in range(-3, 4):
-            for z in range(-3, 4):
-                d = x * x + z * z
-                if 6 <= d <= 10: t.set(x + 7, y, z - 7, 'minecraft:orange_terracotta' if y % 3 else 'minecraft:iron_block')
-    t.fill(5, 0, -9, 9, 0, -5, 'minecraft:orange_concrete_powder'); t.chest(7, 1, -7, 'north', 'harkonnen_epice')
-    # captain HQ
-    t.fill(2, 0, 3, 11, 6, 11, 'minecraft:polished_blackstone_bricks', hollow=True); t.fill(6, 0, 3, 7, 2, 3, A)
-    t.chest(10, 1, 10, 'west', 'harkonnen_capitaine'); t.set(4, 1, 10, 'minecraft:lectern'); t.set(6, 5, 7, 'minecraft:lantern[hanging=true]')
-    t.fill(-11, 0, 3, -3, 0, 11, 'minecraft:gray_concrete')  # ornithopter landing pad
-    t.fill(-7, 0, 7, -7, 0, 7, 'minecraft:red_concrete'); [t.set(x, 1, z, 'minecraft:lantern') for x, z in [(-11, 3), (-3, 3), (-11, 11), (-3, 11)]]
-    for x, z in [(-6, -2), (0, -1), (3, 1), (-2, 6), (0, 12)]: t.mark(x, 0, z, 'harkonnen', 'harkonnen_g')
-    t.mark(8, 1, 8, 'harkonnen', 'harkonnen_capitaine')
-    t.save('harkonnen_fort'); return t
-
 # ---------- Arrakeen: the Atreides Residency, one per world. Walled court, landing pad, stepped keep, great hall ----------
 def arrakeen():
     t = T(); W = 20
@@ -317,96 +274,6 @@ def hamlet():
     t.mark(3, 0, -3, 'atreides', 'atreides_g')
     t.save('caladan_hamlet'); return t
 
-def keep():
-    t = T(); SB, R = 'minecraft:stone_bricks', 4
-    t.fill(-10, -1, -10, 10, -1, 10, SB)
-    # curtain wall with a gate to the south
-    for i in range(-10, 11):
-        for x, z in ((-10, i), (10, i), (i, -10), (i, 10)):
-            t.fill(x, 0, z, x, 3, z, 'minecraft:mossy_stone_bricks' if rnd.random() < 0.25 else SB)
-            if i % 2 == 0: t.set(x, 4, z, SB)
-    t.fill(-9, 0, -9, 9, 0, 9, A); t.fill(-1, 0, 10, 1, 2, 10, A)
-    for x in (-10, 10):
-        for z in (-10, 10):
-            t.fill(x - 1, 0, z - 1, x + 1, 5, z + 1, SB); t.fill(x - 1, 6, z - 1, x + 1, 6, z + 1, 'minecraft:stone_brick_wall'); t.set(x, 6, z, 'minecraft:lantern')
-    # tower
-    t.fill(-R, 0, -R, R, 13, R, SB, hollow=True); t.fill(-R + 1, 0, -R + 1, R - 1, 13, R - 1, A)
-    for x in (-R, R):
-        for z in (-R, R): t.fill(x, 0, z, x, 13, z, 'minecraft:polished_andesite')
-    for y in (4, 9): t.fill(-R + 1, y, -R + 1, R - 1, y, R - 1, 'minecraft:spruce_planks')
-    for y in (2, 6, 7, 11):
-        for x, z, c in ((-R, 0, 'north=true,south=true'), (R, 0, 'north=true,south=true'), (0, -R, 'east=true,west=true'), (0, R, 'east=true,west=true')):
-            t.set(x, y, z, f'minecraft:blue_stained_glass_pane[{c}]')
-    t.fill(0, 0, R, 0, 1, R, A)
-    t.fill(-R - 1, 14, -R - 1, R + 1, 14, R + 1, SB)
-    for i in range(-R, R + 1):
-        for x, z, f in ((-R - 1, i, 'east'), (R + 1, i, 'west'), (i, -R - 1, 'south'), (i, R + 1, 'north')):
-            t.set(x, 13, z, f'minecraft:stone_brick_stairs[facing={f},half=top,shape=straight]')
-    for i in range(-R - 1, R + 2):
-        for x, z in ((-R - 1, i), (R + 1, i), (i, -R - 1), (i, R + 1)):
-            t.set(x, 15, z, SB)
-            if i % 2: t.set(x, 16, z, SB)
-    t.fill(0, 0, -R + 1, 0, 14, -R + 1, 'minecraft:ladder[facing=south]')
-    t.banner(0, 15, 0, 'atreides', 0); t.banner(-3, 0, 9, 'atreides', 8); t.banner(3, 0, 9, 'atreides', 8)
-    # hall, dormitory, stores
-    t.fill(2, 0, -1, 2, 0, 1, 'minecraft:spruce_slab[type=top]')
-    for x, z in ((-3, -3), (3, -3)):
-        for y in (0, 5, 10): t.set(x, y, z, 'minecraft:lantern')
-    for x in (-3, -1, 2):
-        t.set(x, 5, 2, 'minecraft:blue_bed[facing=south,part=foot]'); t.set(x, 5, 3, 'minecraft:blue_bed[facing=south,part=head]')
-    t.chest(3, 5, 0, 'west', 'caladan'); t.chest(3, 10, 0, 'west', 'caladan')
-    t.set(-3, 0, 1, 'minecraft:smithing_table'); t.set(-3, 0, 2, 'minecraft:barrel[facing=up]')
-    # yard: training targets, hay
-    t.set(-8, 0, -6, 'minecraft:target'); t.set(-8, 0, -3, 'minecraft:target')
-    t.set(7, 0, -7, 'minecraft:hay_block[axis=y]'); t.set(8, 0, -7, 'minecraft:hay_block[axis=x]')
-    t.mark(0, 0, 0, 'caladan_fort')
-    for x, y, z in ((-2, 0, 7), (2, 0, 7), (-7, 0, 0), (7, 0, 0), (2, 15, 2), (-2, 5, 0)): t.mark(x, y, z, 'atreides', 'atreides_g')
-    t.save('caladan_keep'); return t
-
-def factory():
-    t = T(); X, Z = 10, 7
-    t.fill(-X - 3, -1, -Z - 3, X + 3, -1, Z + 3, PB)
-    t.fill(-X, 0, -Z, X, 7, Z, B, hollow=True); t.fill(-X + 1, 0, -Z + 1, X - 1, 7, Z - 1, A)
-    for x in range(-X, X + 1, 4):          # buttresses and tall slit windows between them
-        for z, o in ((-Z, -1), (Z, 1)):
-            t.fill(x, 0, z + o, x, 6, z + o, DB); t.set(x, 7, z + o, 'minecraft:deepslate_brick_slab[type=bottom]')
-        if x < X and x + 2 != 0:
-            for z in (-Z, Z): t.fill(x + 2, 2, z, x + 2, 5, z, 'minecraft:red_stained_glass')
-    for x in range(-X, X + 1):
-        for z in (-Z, Z): t.set(x, 7, z, 'minecraft:red_concrete')
-    for z in range(-Z, Z + 1):
-        for x in (-X, X): t.set(x, 7, z, 'minecraft:red_concrete')
-    t.fill(-X, 8, -Z, X, 8, Z, PB); t.fill(-X + 2, 9, -Z + 2, X - 2, 9, Z - 2, DB)
-    for i in range(-X, X + 1, 2):
-        for z in (-Z, Z): t.set(i, 9, z, 'minecraft:polished_blackstone_brick_wall')
-    # gate to the south
-    t.fill(-1, 0, Z, 1, 3, Z, A)
-    t.fill(-1, 4, Z, 1, 4, Z, 'minecraft:redstone_lamp[lit=true]')
-    # three smoking stacks behind
-    for x, h in ((-6, 19), (0, 24), (6, 17)):
-        t.fill(x - 1, 0, -Z - 1, x + 1, h, -Z + 1, DB)
-        t.fill(x, 9, -Z, x, h, -Z, A); t.set(x, h - 1, -Z, 'minecraft:hay_block[axis=y]')
-        t.set(x, h, -Z, 'minecraft:campfire[lit=true,signal_fire=true]')
-        for y in (h - 3, h): 
-            for dx in (-1, 0, 1):
-                for dz in (-1, 0, 1):
-                    if dx or dz: t.set(x + dx, y, -Z + dz, 'minecraft:red_concrete' if y < h else B)
-    # smelting line: lava pit behind bars, blast furnaces, conveyor
-    t.fill(-5, 0, -4, 5, 1, -2, B); t.fill(-4, 1, -3, 4, 1, -3, 'minecraft:lava[level=0]')
-    for x in range(-5, 6): t.set(x, 2, -2, 'minecraft:iron_bars[east=true,west=true]')
-    for x in (-8, -7, 7, 8): t.fill(x, 0, -5, x, 1, -5, 'minecraft:blast_furnace[facing=south,lit=true]')
-    for x in range(-8, 9): t.set(x, 0, 1, 'minecraft:smooth_stone_slab[type=double]' if x % 4 else 'minecraft:iron_block')
-    t.fill(-1, 0, 1, 1, 0, 1, A)
-    for x in (-8, 8):
-        for z in (3, 5): t.fill(x, 0, z, x, 1, z, 'minecraft:barrel[facing=up]')
-    for x in (-6, 0, 6):
-        for z in (0, 4): t.fill(x, 6, z, x, 7, z, 'minecraft:chain[axis=y]'); t.set(x, 5, z, 'minecraft:lantern[hanging=true]')
-    t.chest(-9, 0, 0, 'east', 'giedi_usine'); t.chest(9, 0, 0, 'west', 'giedi_usine'); t.chest(9, 0, 4, 'west', 'harkonnen_capitaine')
-    t.banner(-3, 0, Z + 2, 'harkonnen', 0); t.banner(3, 0, Z + 2, 'harkonnen', 0)
-    t.mark(0, 0, 3, 'giedi_usine', 'harkonnen_chef')
-    for x, z in ((-2, Z + 2), (2, Z + 2), (-6, 3), (6, 3), (-3, 0), (4, 0)): t.mark(x, 0, z, 'harkonnen', 'harkonnen_g')
-    t.save('giedi_factory'); return t
-
 def pavilion():
     t = T(); Q, G = 'minecraft:smooth_quartz', 'minecraft:gold_block'
     # formal garden: lawn, hedges, two pools
@@ -548,8 +415,8 @@ def carthag():
     for x, y, z in ((-3, 0, 17), (3, 0, 17), (-4, 0, -2), (4, 0, -2), (-6, 0, 6), (6, 0, 5), (-6, 0, 13), (6, 0, 13), (-5, 0, -13), (5, 0, -13)): t.mark(x, y, z, 'carthag_g')
     t.save('carthag'); return t
 
-fort(); arrakeen(); bunker(); watchtower()
-hamlet(); keep(); factory(); pavilion(); carthag()
+arrakeen(); bunker(); watchtower()
+hamlet(); pavilion(); carthag()
 
 # ---------- worldgen ----------
 def w(p, o):

@@ -94,3 +94,10 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - `dune:ecological_station`: the laboratory is cut in the rock behind a sloping concrete front and a deep overhanging slab; the greenhouse has copper ribs and framed glass, on a fluted terrace with steps. The four windtraps still work.
 - Same sizes, floor heights, guards, chests, banner and useful blocks as before, so no script changes. New tool: `tools/gen_places.py` (it replaces the two functions of `gen_structures.py`).
 - Checked: rendered from several sides and inside, block states against the pack, every guard, chest and bed can be reached on foot from outside. Not tested in game. Places already generated in a world keep their old look.
+
+## 2026-12-22 — Harkonnen fort, Caladan keep and Giedi factory rebuilt
+- `dune:harkonnen_fort`: black ribbed walls that lean inwards, four crowned towers with red slits, a gate with a portcullis; in the court, a drum-shaped command tower, a spice silo, barracks with bunks and lockers.
+- `dune:caladan_keep`: layered blue-grey stone, stepped bastions with slate-blue caps, a round keep with tall panes, a hall, a bedroom floor and a study.
+- `dune:giedi_factory`: a long hall between two drums, three ribbed furnace towers that burn at the top, a round machine in the middle, work bays, gantries and lava mouths behind bars.
+- Same sizes, floor heights, guards, chests and banners as before (compared one by one), so no script changes. The three functions moved from `gen_structures.py` to `gen_places.py`.
+- Checked: rendered from several sides and inside, block states against the pack, every guard and chest can be reached on foot. Not tested in game. Places already generated in a world keep their old look.
