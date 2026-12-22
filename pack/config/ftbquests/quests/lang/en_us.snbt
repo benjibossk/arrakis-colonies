@@ -177,7 +177,7 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
 	quest.602E083BF31E7A25.quest_desc: ["Spice fuels the entire Imperium."]
 	quest.602E083BF31E7A25.title: "Spice Fuel"
-	quest.61923CE29F455CF7.quest_desc: ["The trial that makes a boy a man: plant a thumper, wait for the Maker, set the hooks and ride. Check this off when the whole team has ridden."]
+	quest.61923CE29F455CF7.quest_desc: ["The trial of the Fremen: plant a thumper, wait for the Maker, set the hooks and ride 300 blocks without letting go. In a sietch, the worm master rewards those the Fremen respect."]
 	quest.61923CE29F455CF7.title: "Ride Shai-Hulud"
 	quest.623632696D95576A.quest_desc: ["The Baron's twisted Mentat wants an end to the smugglers who sell to the Fremen. Find their camp and cut them down."]
 	quest.623632696D95576A.title: "Piter de Vries"
@@ -285,4 +285,5 @@
 	reward.756D9A5CEFC07995.title: "House Atreides +3 (Reputation)"
 	reward.7A09675FEBD7F25B.title: "Oath: Fremen"
 	reward.7B855EDD9415A4BE.title: "House Corrino +3 (Reputation)"
+	task.3AC52B1D6173F90E.title: "Ride a worm for 300 blocks"
 }

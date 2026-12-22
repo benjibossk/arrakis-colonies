@@ -177,7 +177,7 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
 	quest.602E083BF31E7A25.quest_desc: ["La especia mueve todo el Imperio."]
 	quest.602E083BF31E7A25.title: "Combustible de especia"
-	quest.61923CE29F455CF7.quest_desc: ["La prueba que convierte a un niño en hombre: planta un thumper, espera al Hacedor, clava los ganchos y cabalga. Marca esto cuando todo el equipo haya montado."]
+	quest.61923CE29F455CF7.quest_desc: ["La prueba de los Fremen: planta un thumper, espera al Hacedor, clava los ganchos y cabalga 300 bloques sin soltarte. En un sietch, el maestro del gusano recompensa a quienes los Fremen respetan."]
 	quest.61923CE29F455CF7.title: "Montar a Shai-Hulud"
 	quest.623632696D95576A.quest_desc: ["El retorcido mentat del Barón quiere acabar con los contrabandistas que venden a los Fremen. Hallad su campamento y abatidlos."]
 	quest.623632696D95576A.title: "Piter de Vries"
@@ -285,4 +285,5 @@
 	reward.756D9A5CEFC07995.title: "Casa Atreides +3 (Reputación)"
 	reward.7A09675FEBD7F25B.title: "Juramento: Fremen"
 	reward.7B855EDD9415A4BE.title: "Casa Corrino +3 (Reputación)"
+	task.3AC52B1D6173F90E.title: "Cabalga un gusano durante 300 bloques"
 }

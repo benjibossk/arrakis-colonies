@@ -223,6 +223,53 @@ def fremen_naib(k):
             for j in range(12): k.im.putpixel((fx+i, fy+j), (0, 0, 0, 0))
 
 
+def worm_master(k):
+    rust, dark, suit, strap, steel, skin = '8a5a3a', '5c3a25', '3b3733', '2a201a', 'aab0b4', '8f5f42'
+    k.head(skin, '2a211b', '2f5fd0', blue=True, age=True)
+    k.rect('head', 'front', 1, 6, 6, 2, '3a2f27')          # short beard
+    k.rect('head', 'front', 3, 6, 2, 1, '7a4038')
+    k.rect('head', 'front', 6, 3, 1, 3, 'c08a70')          # sand scar
+    for x, y in ((3, 4), (3, 5), (2, 6)): k.px('head', 'front', x, y, '1d1b19')
+    k.wrap('body', suit)
+    k.limbs(suit, strap, suit, dark)
+    k.folds('body', '282521', (2, 5), 1, 11)
+    for y in (3, 6): k.rect('body', 'front', 2, y, 4, 1, '6b6258')
+    for i in range(8): k.px('body', 'front', i, 1+i, strap, True)   # harness across the chest
+    k.band('body', 9, 1, strap, True)
+    k.rect('body', 'front', 3, 9, 2, 1, steel, True)
+    k.rect('body', 'back', 0, 0, 8, 12, rust, True)
+    k.folds('body', dark, (0, 7), 2, 11, 'back', True)
+    for i in range(8):                                     # two maker hooks crossed on the back
+        k.px('body', 'back', i, 2+i, steel, True)
+        k.px('body', 'back', 7-i, 2+i, steel, True)
+    for x, y in ((0, 1), (1, 1), (7, 1), (6, 1)): k.px('body', 'back', x, y, steel, True)
+    for a in ARMS:
+        k.band(a, 0, 4, rust, True)
+        k.band(a, 4, 1, dark, True)
+        k.rect(a, 'top', 0, 0, 4, 4, rust, True)
+        k.band(a, 9, 1, strap, True)
+    k.hood(rust, dark)
+
+
+def water_seller(k):
+    cloth, shade, blue, skin, hide = 'c9b58c', '9a8661', '2f6f8f', 'a9744f', '6a4a30'
+    k.head(skin, '2b1d14', '2f5fd0', blue=True)
+    k.wrap('body', cloth)
+    k.limbs(cloth, skin, shade, hide, cuff=blue)
+    k.folds('body', shade, (1, 4, 6), 1, 11)
+    k.folds('body', shade, (2, 5), 1, 11, 'back')
+    for i in range(8): k.px('body', 'front', 7-i, 1+i, hide, True)  # strap of the water skins
+    k.band('body', 8, 1, blue, True)
+    k.rect('body', 'front', 0, 9, 2, 3, hide, True)        # water skins at the belt
+    k.rect('body', 'front', 5, 9, 2, 3, hide, True)
+    for x in (0, 5): k.px('body', 'front', x, 9, '9fd6e8', True)
+    k.rect('body', 'back', 1, 2, 6, 6, hide, True)         # literjon on the back
+    k.rect('body', 'back', 2, 3, 4, 4, blue, True)
+    k.rect('body', 'back', 2, 3, 1, 2, '9fd6e8', True)
+    k.hood(cloth, blue, shade)
+    k.skirt(cloth, 11, blue)
+
+
 def atreides_officer(k):
     green, dark, black, gold, red, skin = '2f5540', '1f3a2c', '17191a', 'd4af46', 'a8262a', 'cc9a78'
     k.head(skin, '2a1b12', '46603a')
@@ -274,6 +321,8 @@ PEOPLE = dict(reverend_mother=(reverend_mother, 'Bene Gesserit Reverend Mother',
               choam_factor=(choam_factor, 'CHOAM Factor', 'choam'),
               smuggler_boss=(smuggler_boss, 'Smuggler Boss', 'smugglers'),
               fremen_naib=(fremen_naib, 'Fremen Naib', 'fremen'),
+              worm_master=(worm_master, 'Fremen Worm Master', 'fremen'),
+              water_seller=(water_seller, 'Fremen Water Seller', 'fremen'),
               atreides_officer=(atreides_officer, 'Atreides Officer', 'atreides'),
               sardaukar_bashar=(sardaukar_bashar, 'Sardaukar Bashar', 'corrino'))
 
@@ -298,6 +347,14 @@ CHOAM_OFFERS = [
     (SOLARI, 8, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 16),
     (SOLARI, 48, 'minecraft:diamond', 1, 8),
 ]
+# Water seller of a sietch: water is dear, spice is what the Fremen take.
+WATER_OFFERS = [
+    (SPICE, 3, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 32),
+    (SPICE, 8, 'dune:literjon', 1, 8),
+    (SOLARI, 7, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 16),
+    (SPICE, 4, 'dunemm:farmsand', 4, 16),
+    ('minecraft:leather', 6, 'legendarysurvivaloverhaul:purified_water_bottle', 1, 16),
+]
 RESTOCK_MINUTES = 30
 
 
@@ -312,7 +369,7 @@ def trade(offers):
         f'  TradingData:{{TradingDataSet:{{LastReset:0L,MaxUses:64,ResetsEveryMin:{RESTOCK_MINUTES},RewardedXP:0,Type:"ADVANCED"}}}},\n')
 
 
-EXTRA = {'choam_factor': trade(CHOAM_OFFERS)}
+EXTRA = {'choam_factor': trade(CHOAM_OFFERS), 'water_seller': trade(WATER_OFFERS)}
 
 
 def preset(name, label, category):

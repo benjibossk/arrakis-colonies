@@ -177,7 +177,7 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
 	quest.602E083BF31E7A25.quest_desc: ["L'épice alimente tout l'Imperium."]
 	quest.602E083BF31E7A25.title: "Carburant d'épice"
-	quest.61923CE29F455CF7.quest_desc: ["L'épreuve qui fait d'un garçon un homme : plantez un marteleur, attendez le Faiseur, fixez les crochets et chevauchez. Cochez cette quête quand toute l'équipe a chevauché."]
+	quest.61923CE29F455CF7.quest_desc: ["L'épreuve des Fremen : plantez un marteleur, attendez le Faiseur, fixez les crochets et chevauchez 300 blocs sans lâcher prise. Dans un sietch, le maître du ver récompense ceux que les Fremen respectent."]
 	quest.61923CE29F455CF7.title: "Chevaucher Shai-Hulud"
 	quest.623632696D95576A.quest_desc: ["Le mentat tordu du Baron veut en finir avec les contrebandiers qui vendent aux Fremen. Trouvez leur camp et abattez-les."]
 	quest.623632696D95576A.title: "Piter de Vries"
@@ -285,4 +285,5 @@
 	reward.756D9A5CEFC07995.title: "Maison Atréides +3 (Réputation)"
 	reward.7A09675FEBD7F25B.title: "Serment : Fremen"
 	reward.7B855EDD9415A4BE.title: "Maison Corrino +3 (Réputation)"
+	task.3AC52B1D6173F90E.title: "Chevaucher un ver sur 300 blocs"
 }

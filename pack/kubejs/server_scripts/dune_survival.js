@@ -288,6 +288,33 @@ function placeLure(st, p, dist) {
   st.still = (st.still || 0) + 1   // nowhere to go: the lure stays, the ride ends if this lasts
 }
 
+// Left to itself the worm leaps, then dives 26 blocks under the sand before it turns back up, and the
+// rider sees nothing but black. Its hooks hold it at the surface: every 2 ticks we correct its speed
+// so that the head glides over the sand towards the lure (stage 1 = the worm mod does not steer).
+const WormVec = Java.loadClass('net.minecraft.world.phys.Vec3')
+const WORM_CRUISE = 0.95      // blocks per tick
+const WORM_HEAD_ABOVE = 2     // height of the head above the sand
+function glideWorm(st, p) {
+  const h = p.vehicle
+  const last = st.head
+  st.head = [h.x, h.y, h.z]
+  if (!last) return
+  const vx = (h.x - last[0]) / 2, vy = (h.y - last[1]) / 2, vz = (h.z - last[2]) / 2
+  const dx = st.lure.x - h.x, dz = st.lure.z - h.z
+  const d = Math.max(1, Math.sqrt(dx * dx + dz * dz))
+  // the highest sand under the head and just ahead, so that it climbs the dunes instead of piercing them
+  let top = undefined
+  for (let k = 0; k <= 12; k += 4) {
+    let y = wormSand(p.level, h.x + dx / d * k, h.z + dz / d * k)
+    if (typeof y == 'number' && (top === undefined || y > top)) top = y
+  }
+  if (top === undefined) top = st.sand ? st.sand[1] : h.y
+  const climb = Math.max(-0.5, Math.min(0.8, (top + WORM_HEAD_ABOVE - h.y) * 0.12))
+  st.chain.stage = 1
+  st.chain.applyAcceleration(new WormVec(
+    (dx / d * WORM_CRUISE - vx) * 0.25, (climb - vy) * 0.5 + 0.06, (dz / d * WORM_CRUISE - vz) * 0.25))
+}
+
 // The rider lets go up in the air or deep under the sand: bring them to the surface unhurt (back to
 // the last sand they crossed if they are over rock), and let the rest of the worm go by before it can bite
 // (as long as the lure leads it away).
@@ -304,6 +331,7 @@ function endRide(p, st, msg) {
   if (p.isAlive()) landRider(p, st)
   p.addItemCooldown('dune:maker_hook', 200)   // no climbing back on by holding the button
   if (msg) p.tell(TR(msg).color('gold'))
+  trialRideEnd(p, st)
   // the lure leads the worm straight ahead for 10 s, long enough to get away, then both disappear
   if (st.lure && st.lure.isAlive()) {
     try { placeLure(st, p, 70) } catch (err) {}
@@ -349,6 +377,8 @@ ServerEvents.tick(e => {
     if (typeof ground == 'number') st.sand = [p.x, ground, p.z]
     placeLure(st, p, 25)
     if (st.still > 40) { p.stopRiding(); endRide(p, st, 'surv.ride_end'); return }
+    glideWorm(st, p)
+    trialRide(p, st)   // dune_sietch.js
     if (++st.t % 40 == 0) p.potionEffects.add('minecraft:resistance', 100, 4, false, false)
   })
 })

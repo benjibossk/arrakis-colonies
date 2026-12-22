@@ -177,7 +177,7 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
 	quest.602E083BF31E7A25.quest_desc: ["Spice treibt das gesamte Imperium an."]
 	quest.602E083BF31E7A25.title: "Spice-Treibstoff"
-	quest.61923CE29F455CF7.quest_desc: ["Die Prüfung, die aus einem Jungen einen Mann macht: Stelle einen Thumper auf, warte auf den Maker, setze die Haken und reite. Hake dies ab, wenn das ganze Team geritten ist."]
+	quest.61923CE29F455CF7.quest_desc: ["Die Prüfung der Fremen: Stelle einen Thumper auf, warte auf den Maker, setze die Haken und reite 300 Blöcke, ohne loszulassen. In einem Sietch belohnt der Wurmmeister jene, die die Fremen achten."]
 	quest.61923CE29F455CF7.title: "Shai-Hulud reiten"
 	quest.623632696D95576A.quest_desc: ["Der verdrehte Mentat des Barons will die Schmuggler loswerden, die an die Fremen verkaufen. Findet ihr Lager und streckt sie nieder."]
 	quest.623632696D95576A.title: "Piter de Vries"
@@ -285,4 +285,5 @@
 	reward.756D9A5CEFC07995.title: "Haus Atreides +3 (Ruf)"
 	reward.7A09675FEBD7F25B.title: "Eid: Fremen"
 	reward.7B855EDD9415A4BE.title: "Haus Corrino +3 (Ruf)"
+	task.3AC52B1D6173F90E.title: "Reite einen Wurm 300 Blöcke weit"
 }

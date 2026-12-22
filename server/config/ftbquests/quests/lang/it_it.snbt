@@ -177,7 +177,7 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Primo"
 	quest.602E083BF31E7A25.quest_desc: ["La spezia alimenta l'intero Imperium."]
 	quest.602E083BF31E7A25.title: "Carburante di spezia"
-	quest.61923CE29F455CF7.quest_desc: ["La prova che fa di un ragazzo un uomo: pianta un thumper, attendi il Creatore, aggancia gli uncini e cavalca. Spunta quando tutta la squadra ha cavalcato."]
+	quest.61923CE29F455CF7.quest_desc: ["La prova dei Fremen: pianta un thumper, attendi il Creatore, aggancia gli uncini e cavalca per 300 blocchi senza lasciare la presa. In un sietch, il maestro del verme ricompensa chi i Fremen rispettano."]
 	quest.61923CE29F455CF7.title: "Cavalca Shai-Hulud"
 	quest.623632696D95576A.quest_desc: ["Il mentat distorto del Barone vuole farla finita con i contrabbandieri che vendono ai Fremen. Trovate il loro accampamento e abbatteteli."]
 	quest.623632696D95576A.title: "Piter de Vries"
@@ -285,4 +285,5 @@
 	reward.756D9A5CEFC07995.title: "Casa Atreides +3 (Reputazione)"
 	reward.7A09675FEBD7F25B.title: "Giuramento: Fremen"
 	reward.7B855EDD9415A4BE.title: "Casa Corrino +3 (Reputazione)"
+	task.3AC52B1D6173F90E.title: "Cavalca un verme per 300 blocchi"
 }

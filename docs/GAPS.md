@@ -129,7 +129,7 @@ Reference: L05 (stillsuit, Fremkit), L06 (sietch, Naib, water rings, deathstill)
 | Weapons | 2 | `arme_lame_crys`, `arme_fusil_maula` reliefs, thumper item |
 | Shields | 2 | Shared shield, checked in game. Lore: Fremen avoid shields near worms; no distinct handling (L04) |
 | Banners | 2 | Five textures |
-| Structures, camps | 2 | `dune:fremen_village` (vanilla desert village override), biomes erg / shield_wall / salt_flats; no real sietch |
+| Structures, camps | 2 | `dune:fremen_village` (vanilla desert village override), biomes erg / shield_wall / salt_flats; `dune:sietch` (hall and basin) with a naib, a worm master and a water seller |
 | Quests | 2 | Chapter `cf_fremen`; Fremen reputation (ranks 0/10/25/50), caravan, maker hook |
 | World | 2 | Arrakis dimension, 5 biomes, sandworm v4, storm, windtrap |
 | Vehicles, ships | 1 | No craft of their own |
@@ -139,12 +139,12 @@ Reference: L05 (stillsuit, Fremkit), L06 (sietch, Naib, water rings, deathstill)
 
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
-| 1 | Sietch structure: water rings, deathstill, communal hall | L06 | High | MAP |
+| 1 | Sietch: hall and basin done; water rings and deathstill missing | L06 | High | MAP |
 | 2 | Naib and Fedaykin roles; Fedaykin only under Muad'Dib | L02 | High | DEV, WRI |
 | 3 | Done: name "Bashar" replaced by "Bachir" | L11 name check | - | - |
 | 4 | Stillsuit parts consistent with game mechanic | L05, L12 | Medium | 3D, DEV |
 | 5 | Jubba cloak, stilltent, paracompass, sandwalk items | L05 | Medium | 3D, DEV |
-| 6 | Worm master role and Fremen merchants | ROADMAP Phase 3 | Medium | DEV |
+| 6 | Done: worm master (trial) and water seller in every sietch | ROADMAP Phase 3 | - | - |
 | 7 | Fremen vocabulary and religion in dialogue and Patchouli | L06 | Medium | WRI |
 | 8 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
 | 9 | Spitting (greeting) marked as from memory | L12 | Low | WRI |

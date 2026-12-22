@@ -177,7 +177,7 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
 	quest.602E083BF31E7A25.quest_desc: ["Przyprawa napędza całe Imperium."]
 	quest.602E083BF31E7A25.title: "Paliwo z przyprawy"
-	quest.61923CE29F455CF7.quest_desc: ["Próba, która z chłopca czyni mężczyznę: postaw stukacz, poczekaj na Twórcę, zaczep haki i jedź. Odhacz zadanie, gdy cała drużyna ma to za sobą."]
+	quest.61923CE29F455CF7.quest_desc: ["Próba Fremenów: postaw stukacz, poczekaj na Twórcę, zaczep haki i przejedź 300 bloków bez puszczania. W siczy mistrz czerwia nagradza tych, których Fremeni szanują."]
 	quest.61923CE29F455CF7.title: "Ujeżdżaj Shai-Huluda"
 	quest.623632696D95576A.quest_desc: ["Spaczony mentat Barona chce skończyć z przemytnikami handlującymi z Fremenami. Znajdźcie ich obóz i wybijcie ich."]
 	quest.623632696D95576A.title: "Piter de Vries"
@@ -285,4 +285,5 @@
 	reward.756D9A5CEFC07995.title: "Ród Atreidów +3 (Reputacja)"
 	reward.7A09675FEBD7F25B.title: "Przysięga: Fremeni"
 	reward.7B855EDD9415A4BE.title: "Ród Corrinów +3 (Reputacja)"
+	task.3AC52B1D6173F90E.title: "Przejedź na czerwiu 300 bloków"
 }

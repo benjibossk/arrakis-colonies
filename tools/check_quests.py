@@ -124,7 +124,7 @@ def check_book(copy):
                 elif t['type'] == 'dimension':
                     if t['dimension'] not in dimensions:
                         errors.append('%s: unknown dimension %s' % (qw, t['dimension']))
-                elif t['type'] != 'checkmark':
+                elif t['type'] not in ('checkmark', 'custom'):
                     errors.append('%s: unchecked task type %s' % (qw, t['type']))
             for r in quest['rewards']:
                 claim(r['id'], qw + ' reward')

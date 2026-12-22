@@ -69,7 +69,7 @@
 				{ command: "/dune_rep {p} 10 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "362078AEE2B7101A", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
-				{ id: "3AC52B1D6173F90E", type: "checkmark" }
+				{ id: "3AC52B1D6173F90E", icon: { count: 1, id: "dune:maker_hook" }, type: "custom" }
 			]
 			x: 6.0d
 			y: 1.0d

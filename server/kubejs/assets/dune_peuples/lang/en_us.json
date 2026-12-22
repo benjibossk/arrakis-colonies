@@ -33,6 +33,8 @@
   "entity.dune.npc_guild_agent": "Guild Agent",
   "entity.dune.npc_choam_factor": "CHOAM Factor",
   "entity.dune.npc_smuggler_boss": "Smuggler Boss",
+  "entity.dune.npc_worm_master": "Worm Master",
+  "entity.dune.npc_water_seller": "Water Seller",
   "entity.dune.npc_fremen_naib": "Fremen Naib",
   "entity.dune.npc_atreides_officer": "Atreides Officer",
   "entity.dune.npc_sardaukar_bashar": "Sardaukar Bashar",

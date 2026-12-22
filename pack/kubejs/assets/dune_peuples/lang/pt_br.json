@@ -33,6 +33,8 @@
   "entity.dune.npc_guild_agent": "Agente da Guilda",
   "entity.dune.npc_choam_factor": "Feitor da CHOAM",
   "entity.dune.npc_smuggler_boss": "Chefe dos contrabandistas",
+  "entity.dune.npc_worm_master": "Mestre do verme",
+  "entity.dune.npc_water_seller": "Vendedor de água",
   "entity.dune.npc_fremen_naib": "Naib fremen",
   "entity.dune.npc_atreides_officer": "Oficial Atreides",
   "entity.dune.npc_sardaukar_bashar": "Bashar Sardaukar",

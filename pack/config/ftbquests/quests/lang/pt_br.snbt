@@ -177,7 +177,7 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
 	quest.602E083BF31E7A25.quest_desc: ["A especiaria move todo o Imperium."]
 	quest.602E083BF31E7A25.title: "Combustível de Especiaria"
-	quest.61923CE29F455CF7.quest_desc: ["A prova que faz de um menino um homem: finque um thumper, espere o Criador, crave os ganchos e monte. Marque quando toda a equipe tiver montado."]
+	quest.61923CE29F455CF7.quest_desc: ["A prova dos Fremen: finque um thumper, espere o Criador, crave os ganchos e monte por 300 blocos sem se soltar. Em um sietch, o mestre do verme recompensa quem os Fremen respeitam."]
 	quest.61923CE29F455CF7.title: "Monte Shai-Hulud"
 	quest.623632696D95576A.quest_desc: ["O mentat distorcido do Barão quer acabar com os contrabandistas que vendem aos Fremen. Achem o acampamento e derrubem-nos."]
 	quest.623632696D95576A.title: "Piter de Vries"
@@ -285,4 +285,5 @@
 	reward.756D9A5CEFC07995.title: "Casa Atreides +3 (Reputação)"
 	reward.7A09675FEBD7F25B.title: "Juramento: Fremen"
 	reward.7B855EDD9415A4BE.title: "Casa Corrino +3 (Reputação)"
+	task.3AC52B1D6173F90E.title: "Monte um verme por 300 blocos"
 }
