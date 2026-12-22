@@ -1204,6 +1204,7 @@ def carthag():
     drum(v, 9, 17, 1.5, 5, 6, lambda *_: DTIL, rings=(), fins=0); v.set(9, 7, 17, slab(STEEL)); v.fill(12, 5, 16, 15, 5, 16, M + 'polished_basalt[axis=x]'); v.set(15, 5, 17, STEEL[0]); v.fill(12, 5, 17, 12, 6, 17, CD + 'support')
 
     # people: tags of our own, the generic harkonnen_g ones are handled by the camps script
+    for x in (-3, 3): v.set(x, -1, 17, PDEEP[0]); v.set(x, 0, 17, AIR)  # the gate guards stand here, not inside the wall's footing
     v.mark(0, 1, -15, 'carthag_officer')
     for x, y, z in ((-3, 0, 17), (3, 0, 17), (-4, 0, -2), (4, 0, -2), (-6, 0, 6), (6, 0, 5), (-6, 0, 13), (6, 0, 13), (-5, 0, -13), (5, 0, -13)): v.mark(x, y, z, 'carthag_g')
     for k in [k for k in v.b if max(abs(k[0]), abs(k[2])) > W or not -2 <= k[1] <= 26]: del v.b[k]
