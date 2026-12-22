@@ -69,3 +69,9 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - Operators: `/dune_storm start|great|end`.
 - Tested in game: warnings, both storms, shelter on rock, slowness, blindness and damage on sand, uncovering, burying and restored terrain, the wreck kept after 8 blocks. Not tested: a server restart while wrecks are out, the stillsuit mask during a storm, several players.
 - Existing worlds: the deep desert only appears in chunks that are not generated yet.
+
+## 2026-12-22 — Whole spice harvesters
+- `dune:harvester_harkonnen` and `dune:harvester_smugglers` (27 x 21 x 53): complete machines on four track groups, on the open sand of Arrakis, rarer than the old wreck, which stays. Mouth with a toothed drum, control cabin, spice hold, machine room with bunks, bridge, rear ramp. The smugglers' one is patched with copper, planks and mud, under a sail.
+- Crew: four guards and a chief on each, plus one on the flank; a message on arrival (11 languages).
+- New tools: `tools/voxkit.py` (volumes, stairs on slopes, explicit fence and pane connections), `tools/gen_harvesters.py`, `tools/render_build.py` (textured render of any template, outside the game).
+- Checked: rendered from six sides and inside, block states against the pack. Not tested in game: placement on dunes, the crew, the chests.

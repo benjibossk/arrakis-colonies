@@ -116,6 +116,8 @@
   "dune.camp.hamlet": "卡拉丹的渔村。这里用索拉里交易。",
   "dune.camp.keep": "厄崔迪要塞。公爵的士兵守卫着海岸。",
   "dune.camp.factory": "哈克南铸造厂!监工和守卫发现了你。",
+  "dune.camp.harvester": "哈克南采集车正在作业!车组发现了你。",
+  "dune.camp.smuggler_harvester": "走私者的采集车,用废铁拼补而成。他们不会分享香料。",
   "dune.camp.pavilion": "凯坦的皇家亭阁。萨多卡正在站岗。",
   "dune.npc.caladan_fisher": "卡拉丹渔民",
   "dune.camp.outpost": "哈克南前哨站。守卫已经发现了你。",

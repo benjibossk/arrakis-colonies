@@ -671,6 +671,9 @@ S = [  # name, template, biomes, spacing, separation, salt, adaptation
     ('kaitain_pavilion', 'kaitain_pavilion', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 26, 10, 51010, 'beard_thin'),
     ('carthag', 'carthag', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], None, None, 51011, 'beard_box'),
     ('ecological_station', 'ecological_station', ['shield_wall', 'erg'], 26, 10, 51012, 'beard_box'),
+    # whole harvesters at work, built by gen_harvesters.py
+    ('harvester_harkonnen', 'harvester_harkonnen', ['deep_desert', 'erg'], 38, 16, 51013, 'beard_thin'),
+    ('harvester_smugglers', 'harvester_smugglers', ['deep_desert', 'erg'], 46, 18, 51014, 'beard_thin'),
 ]
 # Both rings draw the same angle from the world seed: Carthag stands beyond Arrakeen, in the same direction, over twice as far
 RING = {'arrakeen': 12, 'carthag': 28}
@@ -688,7 +691,7 @@ for name, tpl, biomes, sp, sep, salt, adapt in S:
         'start_height': {'absolute': -1 if name != 'sietch' else 0}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG',
         'max_distance_from_center': 80, 'use_expansion_hack': False, **low})
     # Harkonnen buildings stay clear of the Fremen villages: they used to overlap, houses through the roof
-    clear = {'exclusion_zone': {'other_set': 'dune:fremen_village', 'chunk_count': 7}} if name.startswith('harkonnen') else {}
+    clear = {'exclusion_zone': {'other_set': 'dune:fremen_village', 'chunk_count': 7}} if name.startswith(('harkonnen', 'harvester_harkonnen')) else {}
     w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}],
         'placement': {'type': 'minecraft:random_spread', 'spacing': sp, 'separation': sep, 'salt': salt, **clear} if sp else
             {'type': 'minecraft:concentric_rings', 'distance': RING[name], 'spread': 1, 'count': 1, 'preferred_biomes': f'#dune:has_structure/{name}', 'salt': salt}})
