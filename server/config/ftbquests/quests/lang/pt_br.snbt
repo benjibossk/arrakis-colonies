@@ -289,4 +289,6 @@
 	quest.4E7A19C5D2083B6F.quest_desc: ["Pegue um contrato com o chefe dos contrabandistas no espaçoporto de Arrakis e entregue a caixa lacrada ao contato em outro planeta. Fora de Caladan, as tropas podem revistar você."]
 	quest.4E7A19C5D2083B6F.title: "Sem perguntas"
 	task.5B1D7E0A94C2F368.title: "Entregar uma caixa lacrada"
+	quest.2F7A90C31D5B6E84.title: "Ordens de Arrakeen"
+	quest.2F7A90C31D5B6E84.quest_desc: ["Encontre Arrakeen: o agente da Guilda em Arrakis informa as coordenadas. Cumpra quatro ordens para o oficial no salão, no máximo uma por dia. A quarta rende um escudo Holtzman."]
 }

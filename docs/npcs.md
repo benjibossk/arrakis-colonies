@@ -8,7 +8,7 @@ the pack); presets are server data (`/reload` after changing them).
 Each preset gives a named, invulnerable, persistent humanoid NPC that looks at players. Each carries the tag
 `dune_npc_<name>`, which scripts use to recognise it.
 
-Eight of them have a job:
+Nine of them have a job:
 
 - `choam_factor` trades (`CHOAM_OFFERS` in the generator): it buys spice, wheat, leather and glass for solaris, and
   sells building materials, food, purified water and a few rarer goods. Each offer restocks after 30 minutes.
@@ -16,6 +16,9 @@ Eight of them have a job:
 - `smuggler_boss` (Arrakis port) hands out contracts (`dune_smugglers.js`): a sealed crate against a deposit, to be
   carried to another planet within three days. `smuggler_contact` waits at the three other ports and pays on delivery.
   Giedi Prime and Kaitain search travellers, so a crate may cost a fight. `/dune_contract drop` gives up the contract.
+- `atreides_officer` stands in the great hall of Arrakeen (`dune_arrakeen.js`) and gives one order a day: bread, spice,
+  plasteel or a Harkonnen captain. He pays solaris and reputation, and a Holtzman shield after four orders. The city is
+  a structure (`dune:arrakeen`); the Guild agent on Arrakis gives its coordinates. `/dune_orders drop` gives up the order.
 - `sardaukar_bashar` collects the imperial tribute (`dune_imperium.js`): on click he tells how many days are left before
   the Sardaukar come, and takes 64 spice to clear the count.
 - `fremen_naib` leads a sietch (`dune_sietch.js`): what he says depends on the Fremen reputation of the player and on

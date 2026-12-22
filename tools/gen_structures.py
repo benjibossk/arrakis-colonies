@@ -1,4 +1,4 @@
-"""Worldgen structures of Arrakis: Fremen sietch, Harkonnen fortress, harvester wreck.
+"""Worldgen structures of Arrakis: Fremen sietch, Harkonnen fortress, harvester wreck, Arrakeen.
 Writes the .nbt templates + structure / template_pool / structure_set / biome tags into the datapack.
 NPCs are placed as minecraft:marker entities (Tags dune_spawn + faction); dune_camps.js replaces them with NPCs.
 Usage : python gen_structures.py <datapack_root>"""
@@ -125,16 +125,105 @@ def fort():
     t.mark(8, 1, 8, 'harkonnen', 'harkonnen_capitaine')
     t.save('harkonnen_fort'); return t
 
-sietch(); fort()
+# ---------- Arrakeen: the Atreides Residency, one per world. Walled court, landing pad, stepped keep, great hall ----------
+def arrakeen():
+    t = T(); W = 20
+    SM, CUT, BR, CH = 'minecraft:smooth_sandstone', 'minecraft:cut_sandstone', 'minecraft:sandstone', 'minecraft:chiseled_sandstone'
+    G, GC = 'minecraft:green_terracotta', 'minecraft:green_carpet'
+    LAMP = 'minecraft:lantern[hanging=true]'
+    t.fill(-W - 1, -2, -W - 1, W + 1, -2, W + 1, BR)  # shallow on purpose: terrain adaptation levels the ground one block above the lowest layer
+    t.fill(-W - 1, -1, -W - 1, W + 1, -1, W + 1, SM)
+    t.fill(-W - 1, 0, -W - 1, W + 1, 20, W + 1, A)
+    # curtain wall, two blocks thick, with a rampart walk
+    for a in range(-W, W + 1):
+        for b in (-W, -W + 1, W - 1, W):
+            for x, z in ((a, b), (b, a)):
+                t.fill(x, 0, z, x, 5, z, CUT if a % 5 else SM); t.set(x, 4, z, G)
+        if a % 2 == 0:
+            for x, z in ((a, -W), (a, W), (-W, a), (W, a)): t.set(x, 6, z, BR)
+    # corner towers
+    for sx in (-W + 1, W - 1):
+        for sz in (-W + 1, W - 1):
+            t.fill(sx - 2, 0, sz - 2, sx + 2, 10, sz + 2, CUT)
+            t.fill(sx - 2, 9, sz - 2, sx + 2, 9, sz + 2, G)
+            for i in (-2, 0, 2):
+                for x, z in ((sx + i, sz - 2), (sx + i, sz + 2), (sx - 2, sz + i), (sx + 2, sz + i)): t.set(x, 11, z, BR)
+            t.banner(sx, 11, sz, 'atreides', 0 if sz > 0 else 8)
+    # gate (south): 5 wide, 5 high, between two pylons
+    for x in (-5, 5):
+        t.fill(x - 1, 0, W - 2, x + 1, 9, W + 1, SM); t.fill(x - 1, 7, W - 2, x + 1, 7, W + 1, G)
+        t.set(x, 10, W, 'minecraft:lantern')
+        t.fill(x, 3, W + 1, x, 6, W + 1, 'minecraft:green_concrete')
+    t.fill(-3, 6, W - 1, 3, 7, W, CUT); t.fill(-2, 0, W - 1, 2, 4, W, A); t.fill(-1, 5, W - 1, 1, 5, W, A)
+    t.set(0, 7, W, CH)
+    # avenue from the gate to the keep
+    t.fill(-2, -1, -3, 2, -1, W + 1, CUT)
+    for z in range(-2, W - 1, 4):
+        for x in (-3, 3): t.set(x, 0, z, 'minecraft:sandstone_wall[up=true]'); t.set(x, 1, z, 'minecraft:lantern')
+    # keep: three receding tiers
+    for x1, z1, z2, y1, y2 in ((12, -17, -3, 0, 8), (9, -16, -5, 9, 13), (5, -14, -8, 14, 18)):
+        t.fill(-x1, y1, z1, x1, y2, z2, CUT)
+        t.fill(-x1, y2, z1, x1, y2, z2, SM)
+        t.fill(-x1, y2 - 1, z2, x1, y2 - 1, z2, G)
+        for x in range(-x1, x1 + 1, 2): t.set(x, y2 + 1, z2, BR); t.set(x, y2 + 1, z1, BR)
+        for z in range(z1, z2 + 1, 2): t.set(-x1, y2 + 1, z, BR); t.set(x1, y2 + 1, z, BR)
+        for x in range(-x1, x1 + 1, 6 if x1 == 12 else x1): t.fill(x, y1, z2 + 1, x, y2, z2 + 1, SM)  # buttresses
+    # great hall
+    t.fill(-10, 0, -15, 10, 6, -5, A)
+    t.fill(-10, -1, -15, 10, -1, -5, 'minecraft:polished_andesite')
+    t.fill(-2, 0, -4, 2, 4, -2, A); t.fill(-1, 5, -4, 1, 5, -3, A)
+    t.fill(0, 0, -11, 0, 0, -2, GC); t.fill(-1, 0, -11, -1, 0, -2, GC); t.fill(1, 0, -11, 1, 0, -2, GC)
+    for x in (-7, -4, 4, 7):
+        for z in (-13, -9, -6): t.fill(x, 0, z, x, 6, z, SM); t.set(x, 3, z, G)
+    for x in (-9, -5, 0, 5, 9):
+        for z in (-12, -7): t.set(x, 6, z, LAMP)
+    for x in (-10, 10):  # slit windows, east and west
+        for z in (-13, -10, -7): t.fill(x + (1 if x > 0 else -1), 2, z, x + (2 if x > 0 else -2), 4, z, 'minecraft:light_gray_stained_glass')
+    # dais, council table, the old Duke's bull above it
+    t.fill(-5, 0, -15, 5, 0, -12, SM); t.fill(-2, 1, -14, 2, 1, -13, A)
+    t.fill(-1, 0, -11, 1, 0, -11, 'minecraft:smooth_sandstone_stairs[facing=north,half=bottom]')
+    t.fill(-1, 3, -15, 1, 4, -15, 'minecraft:black_terracotta'); t.fill(-1, 3, -14, 1, 3, -14, 'minecraft:brown_terracotta')
+    for x, f in ((-2, 'west'), (2, 'east')): t.set(x, 4, -15, 'minecraft:bone_block[axis=x]'); t.set(x, 5, -15, 'minecraft:bone_block[axis=y]')
+    for x in (-4, 4): t.banner(x, 1, -15, 'atreides', 0); t.set(x, 1, -12, 'minecraft:lantern')
+    for x in (-9, 9):
+        t.fill(x, 0, -12, x, 0, -7, 'minecraft:dark_oak_slab[type=top]'); t.set(x, 1, -10, 'minecraft:lantern')
+    t.set(9, 0, -14, 'minecraft:cartography_table'); t.set(-9, 0, -14, 'minecraft:lectern[facing=south]'); t.set(-10, 0, -14, 'minecraft:bookshelf')
+    # hawk colours on the facade
+    for x in (-9, -5, 5, 9): t.fill(x, 2, -2, x, 6, -2, 'minecraft:green_concrete'); t.set(x, 5, -2, 'minecraft:black_concrete')
+    # court, west: date palms and a covered basin
+    for cx, cz in ((-13, 3), (-13, 13), (-8, 8)):
+        t.fill(cx - 1, -1, cz - 1, cx + 1, -1, cz + 1, 'minecraft:moss_block'); h = 6 + (cx + cz) % 2
+        t.fill(cx, 0, cz, cx, h, cz, 'minecraft:jungle_log[axis=y]')
+        L = 'minecraft:azalea_leaves[persistent=true]'; t.set(cx, h + 1, cz, L)
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            for i, dy in ((1, 1), (2, 0), (3, -1)): t.set(cx + dx * i, h + dy, cz + dz * i, L)
+        for dx in (-1, 1):
+            for dz in (-1, 1): t.set(cx + dx, h, cz + dz, L)
+    t.fill(-16, -1, 6, -11, -1, 10, CH); t.fill(-15, -2, 7, -12, -2, 9, SM); t.fill(-15, -1, 7, -12, -1, 9, 'minecraft:water')
+    # court, east: ornithopter landing pad
+    for x in range(6, 17):
+        for z in range(3, 14):
+            d = (x - 11) ** 2 + (z - 8) ** 2
+            if d <= 30: t.set(x, -1, z, 'minecraft:green_concrete' if 18 < d else 'minecraft:gray_concrete')
+    t.fill(11, -1, 6, 11, -1, 10, 'minecraft:white_concrete'); t.fill(9, -1, 8, 13, -1, 8, 'minecraft:white_concrete')
+    for x, z in ((6, 3), (16, 3), (6, 13), (16, 13)): t.set(x, 0, z, 'minecraft:lantern')
+    # garrison: one officer on the dais, guards at the gate, the hall and the court
+    t.mark(0, 1, -13, 'atreides', 'atreides_officer')
+    for x, y, z in ((-4, 0, 17), (4, 0, 17), (-3, 0, -1), (3, 0, -1), (-3, 0, -8), (3, 0, -8), (8, 0, 14), (-9, 0, 12)): t.mark(x, y, z, 'atreides', 'atreides_g')
+    t.save('arrakeen'); return t
+
+sietch(); fort(); arrakeen()
 
 # ---------- worldgen ----------
 def w(p, o):
-    os.makedirs(os.path.dirname(f'{D}/{p}'), exist_ok=True); json.dump(o, open(f'{D}/{p}', 'w'), indent=1)
+    os.makedirs(os.path.dirname(f'{D}/{p}'), exist_ok=True); json.dump(o, open(f'{D}/{p}', 'w', newline='\n'), indent=1)
 
 S = [  # name, template, biomes, spacing, separation, salt, adaptation
     ('sietch', 'sietch', ['shield_wall', 'erg'], 28, 12, 51001, 'beard_box'),
     ('harkonnen_fort', 'harkonnen_fort', ['deep_desert', 'salt_flats'], 34, 14, 51002, 'beard_thin'),
     ('harvester_wreck', 'spice_harvester', ['deep_desert', 'erg'], 22, 8, 51003, 'beard_thin'),
+    # spacing None: a single one in the whole world, on a ring around the origin
+    ('arrakeen', 'arrakeen', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], None, None, 51004, 'beard_thin'),
 ]
 for name, tpl, biomes, sp, sep, salt, adapt in S:
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
@@ -145,7 +234,8 @@ for name, tpl, biomes, sp, sep, salt, adapt in S:
         'start_height': {'absolute': -1 if name != 'sietch' else 0}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG',
         'max_distance_from_center': 80, 'use_expansion_hack': False})
     w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}],
-        'placement': {'type': 'minecraft:random_spread', 'spacing': sp, 'separation': sep, 'salt': salt}})
+        'placement': {'type': 'minecraft:random_spread', 'spacing': sp, 'separation': sep, 'salt': salt} if sp else
+            {'type': 'minecraft:concentric_rings', 'distance': 12, 'spread': 1, 'count': 1, 'preferred_biomes': f'#dune:has_structure/{name}', 'salt': salt}})
 print('ok')
 
 # ---------- loot tables ----------

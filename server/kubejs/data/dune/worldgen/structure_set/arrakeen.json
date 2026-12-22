@@ -1,0 +1,16 @@
+{
+ "structures": [
+  {
+   "structure": "dune:arrakeen",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:concentric_rings",
+  "distance": 12,
+  "spread": 1,
+  "count": 1,
+  "preferred_biomes": "#dune:has_structure/arrakeen",
+  "salt": 51004
+ }
+}

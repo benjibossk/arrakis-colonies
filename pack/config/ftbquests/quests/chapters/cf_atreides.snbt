@@ -140,5 +140,19 @@
 			x: 12.0d
 			y: 1.0d
 		}
+		{
+			dependencies: ["796F2F3377672667"]
+			icon: { id: "dune:fanion_atreides" }
+			id: "2F7A90C31D5B6E84"
+			rewards: [
+				{ count: 64, id: "4E02B7D96C18A35F", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 10 atreides", icon: { count: 1, id: "dune:fanion_atreides" }, id: "1C94F06E8B2D7A53", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:holtzman_shield" }, id: "6B1D52C07A9E4F31", type: "custom" }
+			]
+			x: 10.0d
+			y: 3.0d
+		}
 	]
 }

@@ -289,4 +289,6 @@
 	quest.4E7A19C5D2083B6F.quest_desc: ["Prends un contrat auprès du chef des contrebandiers au spatioport d'Arrakis, puis remets la caisse scellée au contact sur une autre planète. Hors de Caladan, les troupes peuvent te fouiller."]
 	quest.4E7A19C5D2083B6F.title: "Sans poser de questions"
 	task.5B1D7E0A94C2F368.title: "Livrer une caisse scellée"
+	quest.2F7A90C31D5B6E84.title: "Les ordres d'Arrakeen"
+	quest.2F7A90C31D5B6E84.quest_desc: ["Trouve Arrakeen : l'agent de la Guilde sur Arrakis donne ses coordonnées. Accomplis quatre ordres pour l'officier de la grande salle, un par jour au plus. Le quatrième rapporte un bouclier Holtzman."]
 }

@@ -289,4 +289,6 @@
 	quest.4E7A19C5D2083B6F.quest_desc: ["Take a contract from the smuggler boss at the Arrakis spaceport, then hand the sealed crate to the contact on another planet. Off Caladan, the troops may search you."]
 	quest.4E7A19C5D2083B6F.title: "No Questions Asked"
 	task.5B1D7E0A94C2F368.title: "Deliver a sealed crate"
+	quest.2F7A90C31D5B6E84.title: "Orders from Arrakeen"
+	quest.2F7A90C31D5B6E84.quest_desc: ["Find Arrakeen: the Guild agent on Arrakis gives its coordinates. Carry out four orders for the officer in the hall, one per day at most. The fourth earns a Holtzman shield."]
 }

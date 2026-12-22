@@ -289,4 +289,6 @@
 	quest.4E7A19C5D2083B6F.quest_desc: ["Accetta un contratto dal capo dei contrabbandieri allo spazioporto di Arrakis, poi consegna la cassa sigillata al contatto su un altro pianeta. Fuori da Caladan le truppe possono perquisirti."]
 	quest.4E7A19C5D2083B6F.title: "Niente domande"
 	task.5B1D7E0A94C2F368.title: "Consegna una cassa sigillata"
+	quest.2F7A90C31D5B6E84.title: "Ordini da Arrakeen"
+	quest.2F7A90C31D5B6E84.quest_desc: ["Trova Arrakeen: l'agente della Gilda su Arrakis ne dà le coordinate. Esegui quattro ordini per l'ufficiale nella sala, al massimo uno al giorno. Il quarto vale uno scudo Holtzman."]
 }

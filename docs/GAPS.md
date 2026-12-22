@@ -96,7 +96,7 @@ Reference: L01 (Caladan, hawk, green/black, bull's head), L02, L03 plates 08-10 
 | Weapons | 2 | `arme_lame_atreides` relief; rapier not separate (unverified) |
 | Shields | 2 | Shared shield, checked in game; no per-House look |
 | Banners | 2 | Five textures (banner, emblem, pennant, pole, cloth) |
-| Structures, camps | 2 | Camp in `dune_camps.js`; no Arrakeen |
+| Structures, camps | 2 | Camp in `dune_camps.js`; city in `dune_arrakeen.js` |
 | Quests | 2 | Chapter `cf_atreides`, reputation `rep_atreides` |
 | World | 2 | `caladan` generates its own biomes, port; peaceful at night on purpose |
 | Vehicles, ships | 2 | Sandbike, buggy, ornithopter |
@@ -106,7 +106,7 @@ Reference: L01 (Caladan, hawk, green/black, bull's head), L02, L03 plates 08-10 
 
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
-| 1 | Arrakeen residency and Atreides buildings | L07 Arrakeen; L10 architecture | High | MAP |
+| 1 | Atreides colony buildings (the Arrakeen city is done) | L07 Arrakeen; L10 architecture | High | MAP |
 | 2 | Caladan as a start world (first step done in #37: free passage to the House's world after the oath) | VISION start worlds; L07 Caladan | High | MAP |
 | 4 | Guard mapping (swordmaster, house guard, officer) | L02 deduced scale | Medium | DEV, 3D |
 | 5 | Swordmaster and rapier | L02, L04 | Medium | 3D |

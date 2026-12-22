@@ -290,6 +290,8 @@ function dvMenu(server, p) {
   if (dvHomeworld(p) && dvHomeworld(p) !== here) {
     dvTellraw(server, p, [dvButton('voyage.home.button', 'aqua', '/dune_voyage home', TO('voyage.dest.' + dvHomeworld(p)))])
   }
+  let city = here === 'arrakis' ? arrakeenPos(server) : null   // dune_arrakeen.js
+  if (city) p.tell(TR('ark.where', city.x, city.z).color('aqua'))
   p.tell(TR('voyage.vehicles').color('gray'))
 }
 

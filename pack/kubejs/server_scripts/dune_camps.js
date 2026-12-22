@@ -436,14 +436,17 @@ ServerEvents.tick(e => {
     const at = `execute at ${p.username} as @e[type=marker,distance=..48,tag=`
     if (!resultat(s, `${at}dune_spawn,limit=1] if entity @s`)) return
     let sietch = sietchStaff(s, p)   // the people of a sietch (dune_sietch.js)
+    let ark = arrakeenStaff(s, p)     // Arrakeen (dune_arrakeen.js)
     s.runCommandSilent(`${at}harkonnen_g] at @s run ${garde('harkonnen', '~ ~ ~', '', Math.random() < 0.7)}`)
     s.runCommandSilent(`${at}harkonnen_capitaine] at @s run ${capitaine('harkonnen', '~ ~ ~', '')}`)
     if (sietch)
       p.tell(TR('camp.sietch').color('gold'))
+    if (ark)
+      p.tell(TR('camp.arrakeen').color('gold'))
     if (resultat(s, `${at}harkonnen_capitaine,limit=1] if entity @s`)) {
       p.tell(TR('camp.fortress').color('red'))
       s.runCommandSilent(`execute as ${p.username} at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.8 0.8`)
     }
-    s.runCommandSilent(`${at}dune_spawn,tag=!fremen] run kill @s`)
+    s.runCommandSilent(`${at}dune_spawn,tag=!fremen,tag=!atreides] run kill @s`)
   })
 })

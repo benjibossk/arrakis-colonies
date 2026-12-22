@@ -289,4 +289,6 @@
 	quest.4E7A19C5D2083B6F.quest_desc: ["Nimm einen Vertrag beim Schmugglerboss am Raumhafen von Arrakis an und übergib die versiegelte Kiste dem Kontakt auf einem anderen Planeten. Außerhalb von Caladan können die Truppen dich durchsuchen."]
 	quest.4E7A19C5D2083B6F.title: "Keine Fragen"
 	task.5B1D7E0A94C2F368.title: "Eine versiegelte Kiste liefern"
+	quest.2F7A90C31D5B6E84.title: "Befehle aus Arrakeen"
+	quest.2F7A90C31D5B6E84.quest_desc: ["Finde Arrakeen: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Halle aus, höchstens einen pro Tag. Der vierte bringt einen Holtzman-Schild."]
 }
