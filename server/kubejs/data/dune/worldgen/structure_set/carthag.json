@@ -1,0 +1,16 @@
+{
+ "structures": [
+  {
+   "structure": "dune:carthag",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:concentric_rings",
+  "distance": 28,
+  "spread": 1,
+  "count": 1,
+  "preferred_biomes": "#dune:has_structure/carthag",
+  "salt": 51011
+ }
+}

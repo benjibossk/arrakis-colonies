@@ -460,5 +460,19 @@
   "dune.boss.shield_down": "The Warden's shield is down! Strike now, it returns in ten seconds.",
   "dune.boss.guards": "The Warden calls his guards!",
   "dune.boss.fallen": "The Warden of the Deep Desert has fallen. His shield is yours.",
-  "dune.why.warden": "Warden of the Deep Desert slain"
+  "dune.why.warden": "Warden of the Deep Desert slain",
+  "dune.ctg.where": "Carthag, seat of House Harkonnen: x %s, z %s.",
+  "dune.ctg.refuse": "House Harkonnen has no use for you. Leave while you still have legs.",
+  "dune.ctg.hello": "The Baron pays for results, nothing else. Today's order: %s.",
+  "dune.ctg.order.coal": "%s pieces of coal for the refinery",
+  "dune.ctg.order.spice": "%s measures of spice for the Baron's vaults",
+  "dune.ctg.order.strike": "kill an Atreides or Fremen captain, in a camp or a sietch",
+  "dune.ctg.order.steel": "%s plasteel sheets for the walls",
+  "dune.ctg.accepted": "Then move. Your order: %s. Come back when it is done, not before.",
+  "dune.ctg.hit": "The captain is dead. Report to the officer in Carthag.",
+  "dune.ctg.paid": "Acceptable. %s solari. Do not spend them where I can see you.",
+  "dune.ctg.count": "Orders carried out for Carthag: %s of %s before the reward.",
+  "dune.ctg.reward": "Four orders and you are still alive. Take this rifle: the Baron arms those who are useful to him.",
+  "dune.camp.carthag": "You have reached Carthag, the stronghold of House Harkonnen.",
+  "dune.why.orders_carthag": "Orders carried out for Carthag"
 }

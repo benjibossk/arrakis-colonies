@@ -296,4 +296,6 @@
 	quest.2A6E41F09B7C35D8.title: "Il Guardiano"
 	quest.2A6E41F09B7C35D8.quest_desc: ["Trova una fortezza Harkonnen nel deserto profondo o nelle saline e uccidi il suo Guardiano. Il suo scudo ferma le frecce e i colpi rapidi: accovacciati per colpire lentamente. Cinque colpi lenti abbattono lo scudo per dieci secondi. Venite in squadra."]
 	task.5C0E9A7714D2B863.title: "Guardiano del deserto profondo"
+	quest.7F24C1E83A6D0B95.title: "Ordini da Carthag"
+	quest.7F24C1E83A6D0B95.quest_desc: ["Trova Carthag: l'agente della Gilda su Arrakis ne fornisce le coordinate. Esegui quattro ordini per l'ufficiale della cittadella, al massimo uno al giorno. Il quarto vale un fucile Harkonnen."]
 }

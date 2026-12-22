@@ -44,3 +44,10 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - Spice was purple (the textures of the tech mod, and vanilla dragon breath for its dust). `tools/epice_dune.py` paints nine original 16x16 textures (sand, block, spiced farmland, lamps, spice, spice fuel) as a resource override in `kubejs/assets/dunemm`; `dune-pillards` tints the dust cinnamon (`PoussiereEpice`).
 - Seen in game on a fresh install with Sodium and Iris: sand and dust. The block, lamps and items were only checked on a rendered sheet. Still purple: spice TNT, spiced carrots, spice potion, spiced ration.
 - Known: a grain that spawns inside a solid block is drawn black for a moment (vanilla lighting).
+
+## 2026-12-22 — Carthag
+- `dune:carthag`: a black walled Harkonnen city, one per world, on a wider ring than Arrakeen (about 1200 to 2350 blocks from the origin). Both cities now sit on a terrace so that a dune cannot bury the gate.
+- The Harkonnen officer gives one order a day (coal, spice, an Atreides or Fremen captain, plasteel), 60 to 120 solari each, and a Harkonnen rifle after four. Quest "Orders from Carthag" in the Harkonnen chapter. The Guild agent on Arrakis gives the coordinates of both cities.
+- City guards ignore neutral visitors. MineColonies raiders keep shooting with `NoAI`, so their own state machine is paused too (`getAI().setTickRate(0)`).
+- Tested in survival with real clicks: the four orders, the reward, the quest, the wait, dropping an order, the refusal of an Atreides, guards against an Atreides, bad reputation and a player who hits them. Not tested: a Fremen player, two players at once.
+- Existing worlds: the cities only appear in chunks that are not generated yet.

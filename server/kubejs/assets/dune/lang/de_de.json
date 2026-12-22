@@ -460,5 +460,19 @@
   "dune.boss.shield_down": "Der Schild des Wächters ist gefallen! Schlag jetzt zu, in zehn Sekunden kehrt er zurück.",
   "dune.boss.guards": "Der Wächter ruft seine Garde!",
   "dune.boss.fallen": "Der Wächter der tiefen Wüste ist gefallen. Sein Schild gehört dir.",
-  "dune.why.warden": "Wächter der tiefen Wüste getötet"
+  "dune.why.warden": "Wächter der tiefen Wüste getötet",
+  "dune.ctg.where": "Carthag, Sitz des Hauses Harkonnen: x %s, z %s.",
+  "dune.ctg.refuse": "Haus Harkonnen hat keine Verwendung für dich. Geh, solange du noch Beine hast.",
+  "dune.ctg.hello": "Der Baron bezahlt Ergebnisse, sonst nichts. Der heutige Befehl: %s.",
+  "dune.ctg.order.coal": "%s Stück Kohle für die Raffinerie",
+  "dune.ctg.order.spice": "%s Maß Spice für die Kammern des Barons",
+  "dune.ctg.order.strike": "töte einen Hauptmann der Atreides oder Fremen, in einem Lager oder einem Sietch",
+  "dune.ctg.order.steel": "%s Plastahlplatten für die Mauern",
+  "dune.ctg.accepted": "Dann los. Dein Befehl: %s. Komm zurück, wenn es erledigt ist, nicht vorher.",
+  "dune.ctg.hit": "Der Hauptmann ist tot. Melde dich beim Offizier in Carthag.",
+  "dune.ctg.paid": "Annehmbar. %s Solari. Gib sie nicht vor meinen Augen aus.",
+  "dune.ctg.count": "Ausgeführte Befehle für Carthag: %s von %s bis zur Belohnung.",
+  "dune.ctg.reward": "Vier Befehle, und du lebst noch. Nimm dieses Gewehr: Der Baron bewaffnet, wer ihm nützt.",
+  "dune.camp.carthag": "Du hast Carthag erreicht, die Festung des Hauses Harkonnen.",
+  "dune.why.orders_carthag": "Für Carthag ausgeführte Befehle"
 }

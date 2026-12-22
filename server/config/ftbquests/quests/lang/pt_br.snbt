@@ -296,4 +296,6 @@
 	quest.2A6E41F09B7C35D8.title: "O Guardião"
 	quest.2A6E41F09B7C35D8.quest_desc: ["Encontre uma fortaleza Harkonnen no deserto profundo ou nas planícies de sal e mate o Guardião. O escudo dele detém flechas e golpes rápidos: agache-se para golpear devagar. Cinco golpes lentos derrubam o escudo por dez segundos. Venham em equipe."]
 	task.5C0E9A7714D2B863.title: "Guardião do Deserto Profundo"
+	quest.7F24C1E83A6D0B95.title: "Ordens de Carthag"
+	quest.7F24C1E83A6D0B95.quest_desc: ["Encontre Carthag: o agente da Guilda em Arrakis informa as coordenadas. Cumpra quatro ordens para o oficial da cidadela, no máximo uma por dia. A quarta rende um fuzil Harkonnen."]
 }

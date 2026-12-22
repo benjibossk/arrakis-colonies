@@ -296,4 +296,6 @@
 	quest.2A6E41F09B7C35D8.title: "Der Wächter"
 	quest.2A6E41F09B7C35D8.quest_desc: ["Finde eine Harkonnen-Festung in der tiefen Wüste oder auf den Salzebenen und töte ihren Wächter. Sein Schild hält Pfeile und schnelle Hiebe auf: Schleiche, um langsam zuzuschlagen. Fünf langsame Hiebe schalten den Schild für zehn Sekunden aus. Kommt als Team."]
 	task.5C0E9A7714D2B863.title: "Wächter der tiefen Wüste"
+	quest.7F24C1E83A6D0B95.title: "Befehle aus Carthag"
+	quest.7F24C1E83A6D0B95.quest_desc: ["Finde Carthag: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Zitadelle aus, höchstens einen pro Tag. Der vierte bringt ein Harkonnen-Gewehr ein."]
 }

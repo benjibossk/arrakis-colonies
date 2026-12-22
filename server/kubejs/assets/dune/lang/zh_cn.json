@@ -460,5 +460,19 @@
   "dune.boss.shield_down": "守望者的护盾已失效！立即攻击，十秒后护盾将恢复。",
   "dune.boss.guards": "守望者召来了卫兵！",
   "dune.boss.fallen": "深漠守望者已倒下。他的护盾归你了。",
-  "dune.why.warden": "击杀深漠守望者"
+  "dune.why.warden": "击杀深漠守望者",
+  "dune.ctg.where": "迦太格，哈克南家族的据点：x %s，z %s。",
+  "dune.ctg.refuse": "哈克南家族用不着你。趁腿还在，快滚。",
+  "dune.ctg.hello": "男爵只为结果付钱。今天的命令：%s。",
+  "dune.ctg.order.coal": "为精炼厂送来 %s 块煤炭",
+  "dune.ctg.order.spice": "为男爵的宝库送来 %s 份香料",
+  "dune.ctg.order.strike": "在营地或西奇击杀一名阿崔迪或弗雷曼队长",
+  "dune.ctg.order.steel": "为城墙送来 %s 块塑钢板",
+  "dune.ctg.accepted": "那就快去。你的命令：%s。没办完别回来。",
+  "dune.ctg.hit": "队长已死。向迦太格的军官报告。",
+  "dune.ctg.paid": "还行。%s 索拉里。别在我眼前花。",
+  "dune.ctg.count": "已为迦太格完成的命令：%s / %s，即可获得奖励。",
+  "dune.ctg.reward": "四道命令，你居然还活着。拿着这支步枪：男爵武装对他有用的人。",
+  "dune.camp.carthag": "你已抵达迦太格，哈克南家族的要塞。",
+  "dune.why.orders_carthag": "为迦太格完成的命令"
 }

@@ -460,5 +460,19 @@
   "dune.boss.shield_down": "감시자의 방어막이 꺼졌습니다! 지금 공격하세요. 10초 뒤에 돌아옵니다.",
   "dune.boss.guards": "감시자가 경비병을 부릅니다!",
   "dune.boss.fallen": "깊은 사막의 감시자가 쓰러졌습니다. 그의 방어막은 당신의 것입니다.",
-  "dune.why.warden": "깊은 사막의 감시자 처치"
+  "dune.why.warden": "깊은 사막의 감시자 처치",
+  "dune.ctg.where": "카르타그, 하코넨 가문의 본거지: x %s, z %s.",
+  "dune.ctg.refuse": "하코넨 가문은 네가 필요 없다. 다리가 붙어 있을 때 떠나라.",
+  "dune.ctg.hello": "남작은 결과에만 값을 치른다. 오늘의 명령: %s.",
+  "dune.ctg.order.coal": "정제소에 쓸 석탄 %s개",
+  "dune.ctg.order.spice": "남작의 금고에 넣을 스파이스 %s개",
+  "dune.ctg.order.strike": "야영지나 시에치에서 아트레이데스 또는 프레멘 대장 처치",
+  "dune.ctg.order.steel": "성벽에 쓸 플라스틸 판 %s장",
+  "dune.ctg.accepted": "그럼 움직여라. 네 명령: %s. 끝나기 전에는 돌아오지 마라.",
+  "dune.ctg.hit": "대장이 죽었다. 카르타그의 장교에게 보고하라.",
+  "dune.ctg.paid": "그런대로 됐다. %s 솔라리다. 내 눈앞에서 쓰지 마라.",
+  "dune.ctg.count": "카르타그를 위해 수행한 명령: %s / %s (보상까지).",
+  "dune.ctg.reward": "명령 네 번에 아직 살아 있군. 이 소총을 받아라. 남작은 쓸모 있는 자를 무장시킨다.",
+  "dune.camp.carthag": "하코넨 가문의 요새 카르타그에 도착했습니다.",
+  "dune.why.orders_carthag": "카르타그를 위해 수행한 명령"
 }

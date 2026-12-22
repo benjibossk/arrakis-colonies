@@ -296,4 +296,6 @@
 	quest.2A6E41F09B7C35D8.title: "Strażnik"
 	quest.2A6E41F09B7C35D8.quest_desc: ["Znajdź fortecę Harkonnenów na głębokiej pustyni lub na solniskach i zabij jej Strażnika. Jego tarcza zatrzymuje strzały i szybkie ciosy: skradaj się, by uderzać powoli. Pięć powolnych ciosów wyłącza tarczę na dziesięć sekund. Przyjdźcie drużyną."]
 	task.5C0E9A7714D2B863.title: "Strażnik Głębokiej Pustyni"
+	quest.7F24C1E83A6D0B95.title: "Rozkazy z Carthag"
+	quest.7F24C1E83A6D0B95.quest_desc: ["Znajdź Carthag: agent Gildii na Arrakis podaje współrzędne. Wykonaj cztery rozkazy oficera z cytadeli, najwyżej jeden dziennie. Za czwarty otrzymasz karabin Harkonnenów."]
 }

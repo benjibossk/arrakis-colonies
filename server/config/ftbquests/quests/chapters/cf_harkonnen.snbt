@@ -122,5 +122,19 @@
 			x: 12.0d
 			y: 1.0d
 		}
+		{
+			dependencies: ["5A6784D946DCEEBC"]
+			icon: { id: "dune:fanion_harkonnen" }
+			id: "7F24C1E83A6D0B95"
+			rewards: [
+				{ count: 64, id: "1A95D3B7604EF82C", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 10 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "2C60E8F4915BA7D3", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:fusil_harkonnen" }, id: "3D7E90B51F2C6A48", type: "custom" }
+			]
+			x: 10.0d
+			y: 3.0d
+		}
 	]
 }

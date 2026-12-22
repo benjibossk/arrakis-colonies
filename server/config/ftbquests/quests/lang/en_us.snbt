@@ -296,4 +296,6 @@
 	quest.2A6E41F09B7C35D8.title: "The Warden"
 	quest.2A6E41F09B7C35D8.quest_desc: ["Find a Harkonnen fortress in the deep desert or on the salt flats and kill its Warden. His shield stops arrows and fast blows: sneak to strike slowly. Five slow blows bring the shield down for ten seconds. Come as a team."]
 	task.5C0E9A7714D2B863.title: "Warden of the Deep Desert"
+	quest.7F24C1E83A6D0B95.title: "Orders from Carthag"
+	quest.7F24C1E83A6D0B95.quest_desc: ["Find Carthag: the Guild agent on Arrakis gives its coordinates. Carry out four orders for the officer in the citadel, one per day at most. The fourth earns a Harkonnen rifle."]
 }

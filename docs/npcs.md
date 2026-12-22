@@ -19,6 +19,9 @@ Nine of them have a job:
 - `atreides_officer` stands in the great hall of Arrakeen (`dune_arrakeen.js`) and gives one order a day: bread, spice,
   plasteel or a Harkonnen captain. He pays solaris and reputation, and a Holtzman shield after four orders. The city is
   a structure (`dune:arrakeen`); the Guild agent on Arrakis gives its coordinates. `/dune_orders drop` gives up the order.
+- `harkonnen_officer` stands in the keep of Carthag (same script, table `DUNE_CITIES`): coal, spice, plasteel or an Atreides or
+  Fremen captain, and a Harkonnen rifle after four orders. He refuses Atreides, Fremen and anyone in bad standing. The guards of both
+  cities leave neutral visitors alone, and fight sworn enemies, players with -20 reputation or less, and whoever hits them.
 - `sardaukar_bashar` collects the imperial tribute (`dune_imperium.js`): on click he tells how many days are left before
   the Sardaukar come, and takes 64 spice to clear the count.
 - `fremen_naib` leads a sietch (`dune_sietch.js`): what he says depends on the Fremen reputation of the player and on
@@ -53,4 +56,5 @@ As an operator, standing where the NPC should appear:
 | `worm_master` | Fremen worm master |
 | `water_seller` | Fremen water seller |
 | `atreides_officer` | Atreides officer |
+| `harkonnen_officer` | Harkonnen officer |
 | `sardaukar_bashar` | Sardaukar Bashar |

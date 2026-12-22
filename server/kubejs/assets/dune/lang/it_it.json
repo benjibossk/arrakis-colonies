@@ -460,5 +460,19 @@
   "dune.boss.shield_down": "Lo scudo del Guardiano è caduto! Colpisci ora, torna tra dieci secondi.",
   "dune.boss.guards": "Il Guardiano chiama le sue guardie!",
   "dune.boss.fallen": "Il Guardiano del deserto profondo è caduto. Il suo scudo è tuo.",
-  "dune.why.warden": "Guardiano del deserto profondo ucciso"
+  "dune.why.warden": "Guardiano del deserto profondo ucciso",
+  "dune.ctg.where": "Carthag, sede della Casa Harkonnen: x %s, z %s.",
+  "dune.ctg.refuse": "La Casa Harkonnen non sa che farsene di te. Vattene finché hai ancora le gambe.",
+  "dune.ctg.hello": "Il Barone paga i risultati, nient'altro. L'ordine di oggi: %s.",
+  "dune.ctg.order.coal": "%s pezzi di carbone per la raffineria",
+  "dune.ctg.order.spice": "%s misure di spezia per i forzieri del Barone",
+  "dune.ctg.order.strike": "uccidi un capitano Atreides o Fremen, in un campo o in un sietch",
+  "dune.ctg.order.steel": "%s lastre di plastacciaio per le mura",
+  "dune.ctg.accepted": "Allora muoviti. Il tuo ordine: %s. Torna a lavoro finito, non prima.",
+  "dune.ctg.hit": "Il capitano è morto. Fai rapporto all'ufficiale di Carthag.",
+  "dune.ctg.paid": "Accettabile. %s solari. Non spenderli davanti a me.",
+  "dune.ctg.count": "Ordini eseguiti per Carthag: %s di %s prima della ricompensa.",
+  "dune.ctg.reward": "Quattro ordini e respiri ancora. Prendi questo fucile: il Barone arma chi gli è utile.",
+  "dune.camp.carthag": "Hai raggiunto Carthag, la roccaforte della Casa Harkonnen.",
+  "dune.why.orders_carthag": "Ordini eseguiti per Carthag"
 }

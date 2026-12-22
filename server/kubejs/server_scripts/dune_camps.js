@@ -142,6 +142,10 @@ const campHostile = (p, f, rancune) => {
   if (f == 'harkonnen' || f == 'corrino') return true
   return DUNE_SIDES[f].enemies.indexOf(mine) >= 0 || getRep(p, f) <= -20 || rancune.indexOf(String(p.username)) >= 0
 }
+// The guards of a city (dune_post) let in whoever the city deals with: anyone but an enemy House or a known enemy.
+const mobHostile = (ent, p, f, rancune) => ent.tags.contains('dune_post')
+  ? DUNE_SIDES[f].enemies.indexOf(getFaction(p)) >= 0 || getRep(p, f) <= -20
+  : campHostile(p, f, rancune)
 const rancuneDe = (s, id) => { const c = getCamps(s).find(k => k.id == id); return c && c.rancune ? c.rancune : [] }
 
 // Chest content as /setblock NBT
@@ -338,7 +342,7 @@ ServerEvents.tick(e => {
       if (id != '' && finis.indexOf(id) >= 0) { partants.push(ent); return }
       if (p.isSpectator() || !ent.tags.contains('dune_camp') || !ent.isAlive() || ent.distanceTo(p) > CAMP.aggro) return
       if (!ent.getThreatTable) return
-      const hostile = campHostile(p, duneCampOf(ent), id == '' ? [] : rancuneDe(s, id))
+      const hostile = mobHostile(ent, p, duneCampOf(ent), id == '' ? [] : rancuneDe(s, id))
       if (hostile && p.isCreative()) return
       const menaces = ent.getThreatTable()
       const cible = menaces.getTargetMob()
@@ -371,7 +375,7 @@ EntityEvents.beforeHurt(e => {
   if (cible.isPlayer()) {
     if (!tireur.tags.contains('dune_camp')) return
     let id = campIdDe(tireur)
-    if (!campHostile(cible, duneCampOf(tireur), id == '' ? [] : rancuneDe(cible.server, id)) && !aAttaque(tireur, cible)) e.cancel()
+    if (!mobHostile(tireur, cible, duneCampOf(tireur), id == '' ? [] : rancuneDe(cible.server, id)) && !aAttaque(tireur, cible)) e.cancel()
     return
   }
   if (!tireur.isPlayer() || !cible.tags.contains('dune_camp')) return
@@ -471,7 +475,7 @@ ServerEvents.tick(e => {
     const at = `execute at ${p.username} as @e[type=marker,distance=..48,tag=`
     if (!resultat(s, `${at}dune_spawn,limit=1] if entity @s`)) return
     let sietch = sietchStaff(s, p)   // the people of a sietch (dune_sietch.js)
-    let ark = arrakeenStaff(s, p)     // Arrakeen (dune_arrakeen.js)
+    let city = cityStaff(s, p)       // Arrakeen or Carthag (dune_arrakeen.js)
     s.runCommandSilent(`${at}harkonnen_g] at @s run ${garde('harkonnen', '~ ~ ~', '', Math.random() < 0.7)}`)
     s.runCommandSilent(`${at}harkonnen_capitaine] at @s run ${wardenSummon('~ ~ ~')}`)
     s.runCommandSilent(`${at}harkonnen_chef] at @s run ${capitaine('harkonnen', '~ ~ ~', '')}`)
@@ -482,14 +486,14 @@ ServerEvents.tick(e => {
     })
     if (sietch)
       p.tell(TR('camp.sietch').color('gold'))
-    if (ark)
-      p.tell(TR('camp.arrakeen').color('gold'))
+    if (city)
+      p.tell(TR('camp.' + city).color(DUNE_CITIES[city].color))
     if (resultat(s, `${at}harkonnen_capitaine,limit=1] if entity @s`)) {
       p.tell(TR('camp.fortress').color('red'))
       s.runCommandSilent(`execute as ${p.username} at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.8 0.8`)
     }
     if (resultat(s, `${at}harkonnen_poste,limit=1] if entity @s`))
       p.tell(TR('camp.outpost').color('red'))
-    s.runCommandSilent(`${at}dune_spawn,tag=!fremen,tag=!atreides] run kill @s`)
+    s.runCommandSilent(`${at}dune_spawn,tag=!fremen,tag=!atreides,tag=!carthag_g,tag=!carthag_officer] run kill @s`)
   })
 })

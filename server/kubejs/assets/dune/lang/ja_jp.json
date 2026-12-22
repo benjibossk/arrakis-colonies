@@ -460,5 +460,19 @@
   "dune.boss.shield_down": "番人のシールドが消えた!今すぐ攻撃しろ、10秒で復活する。",
   "dune.boss.guards": "番人が衛兵を呼んだ!",
   "dune.boss.fallen": "深砂漠の番人は倒れた。シールドはあなたのものだ。",
-  "dune.why.warden": "深砂漠の番人を討伐"
+  "dune.why.warden": "深砂漠の番人を討伐",
+  "dune.ctg.where": "カルタゴ、ハルコンネン家の本拠地：x %s、z %s。",
+  "dune.ctg.refuse": "ハルコンネン家はお前に用はない。足が残っているうちに去れ。",
+  "dune.ctg.hello": "男爵が金を払うのは結果に対してだけだ。本日の命令：%s。",
+  "dune.ctg.order.coal": "精製所用の石炭 %s 個",
+  "dune.ctg.order.spice": "男爵の宝物庫に納めるスパイス %s 個",
+  "dune.ctg.order.strike": "野営地かシーチで、アトレイデスまたはフレメンの隊長を倒す",
+  "dune.ctg.order.steel": "城壁用のプラスチール板 %s 枚",
+  "dune.ctg.accepted": "なら動け。お前の命令：%s。終わるまで戻るな。",
+  "dune.ctg.hit": "隊長は死んだ。カルタゴの士官に報告せよ。",
+  "dune.ctg.paid": "まあよかろう。%s ソラリだ。私の目の前で使うな。",
+  "dune.ctg.count": "カルタゴのために果たした命令：%s / %s（報酬まで）。",
+  "dune.ctg.reward": "四つの命令を果たし、まだ生きているとはな。この銃を取れ。男爵は役に立つ者に武器を与える。",
+  "dune.camp.carthag": "ハルコンネン家の要塞、カルタゴに到着した。",
+  "dune.why.orders_carthag": "カルタゴのために果たした命令"
 }

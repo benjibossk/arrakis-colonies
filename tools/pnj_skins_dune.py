@@ -292,6 +292,28 @@ def water_seller(k):
     k.skirt(cloth, 11, blue)
 
 
+def harkonnen_officer(k):
+    # shaven skull, high collar, black tunic with a rust red plastron and iron clasps
+    coat, dark, black, red, rust, iron, skin = '26262b', '1b1b1f', '101012', '8c1f1c', 'b5481f', '8d9096', 'd9cfc6'
+    k.head(skin, 'c9beb4', '3a4348')
+    k.wrap('body', coat)
+    k.limbs(coat, black, dark, black, cuff=red)
+    k.rect('body', 'front', 0, 0, 8, 1, black)
+    k.rect('body', 'front', 2, 1, 4, 7, red)
+    k.rect('body', 'front', 3, 0, 2, 1, iron)
+    for y in (2, 4, 6):
+        k.px('body', 'front', 2, y, iron)
+        k.px('body', 'front', 5, y, iron)
+    for x, y in ((3, 2), (4, 2), (3, 3), (4, 3), (3, 4), (4, 4)): k.px('body', 'front', x, y, rust)
+    k.band('body', 8, 2, black)
+    k.rect('body', 'front', 3, 8, 2, 2, iron)
+    for a in ARMS:
+        k.band(a, 0, 3, black, True)
+        k.rect(a, 'top', 0, 0, 4, 4, black, True)
+        k.band(a, 3, 1, red, True)
+    k.skirt(coat, 5, black, split=True)
+
+
 def atreides_officer(k):
     green, dark, black, gold, red, skin = '2f5540', '1f3a2c', '17191a', 'd4af46', 'a8262a', 'cc9a78'
     k.head(skin, '2a1b12', '46603a')
@@ -347,6 +369,7 @@ PEOPLE = dict(reverend_mother=(reverend_mother, 'Bene Gesserit Reverend Mother',
               worm_master=(worm_master, 'Fremen Worm Master', 'fremen'),
               water_seller=(water_seller, 'Fremen Water Seller', 'fremen'),
               atreides_officer=(atreides_officer, 'Atreides Officer', 'atreides'),
+    harkonnen_officer=(harkonnen_officer, 'Harkonnen Officer', 'harkonnen'),
               sardaukar_bashar=(sardaukar_bashar, 'Sardaukar Bashar', 'corrino'))
 
 

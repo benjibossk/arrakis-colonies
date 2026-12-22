@@ -460,5 +460,19 @@
   "dune.boss.shield_down": "Tarcza Strażnika opadła! Uderzaj teraz, wróci za dziesięć sekund.",
   "dune.boss.guards": "Strażnik wzywa swoich gwardzistów!",
   "dune.boss.fallen": "Strażnik Głębokiej Pustyni poległ. Jego tarcza należy do ciebie.",
-  "dune.why.warden": "Zabicie Strażnika Głębokiej Pustyni"
+  "dune.why.warden": "Zabicie Strażnika Głębokiej Pustyni",
+  "dune.ctg.where": "Carthag, siedziba rodu Harkonnenów: x %s, z %s.",
+  "dune.ctg.refuse": "Ród Harkonnenów nie ma z ciebie pożytku. Odejdź, póki masz nogi.",
+  "dune.ctg.hello": "Baron płaci za wyniki, za nic więcej. Dzisiejszy rozkaz: %s.",
+  "dune.ctg.order.coal": "węgiel dla rafinerii, sztuk: %s",
+  "dune.ctg.order.spice": "przyprawa do skarbca Barona, miar: %s",
+  "dune.ctg.order.strike": "zabij kapitana Atreidów lub Fremenów, w obozie albo w siczy",
+  "dune.ctg.order.steel": "arkusze plastali na mury, sztuk: %s",
+  "dune.ctg.accepted": "Więc ruszaj. Twój rozkaz: %s. Wróć, gdy będzie wykonany, nie wcześniej.",
+  "dune.ctg.hit": "Kapitan nie żyje. Zamelduj się u oficera w Carthag.",
+  "dune.ctg.paid": "Ujdzie. Solary: %s. Nie wydawaj ich na moich oczach.",
+  "dune.ctg.count": "Rozkazy wykonane dla Carthag: %s z %s do nagrody.",
+  "dune.ctg.reward": "Cztery rozkazy, a ty wciąż żyjesz. Weź ten karabin: Baron zbroi tych, którzy są mu przydatni.",
+  "dune.camp.carthag": "Oto Carthag, twierdza rodu Harkonnenów.",
+  "dune.why.orders_carthag": "Rozkazy wykonane dla Carthag"
 }

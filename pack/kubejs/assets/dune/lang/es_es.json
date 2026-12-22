@@ -460,5 +460,19 @@
   "dune.boss.shield_down": "¡El escudo del Guardián ha caído! Golpea ahora, vuelve en diez segundos.",
   "dune.boss.guards": "¡El Guardián llama a sus guardias!",
   "dune.boss.fallen": "El Guardián del desierto profundo ha caído. Su escudo es tuyo.",
-  "dune.why.warden": "Guardián del desierto profundo abatido"
+  "dune.why.warden": "Guardián del desierto profundo abatido",
+  "dune.ctg.where": "Carthag, sede de la Casa Harkonnen: x %s, z %s.",
+  "dune.ctg.refuse": "La Casa Harkonnen no te necesita. Vete mientras aún tengas piernas.",
+  "dune.ctg.hello": "El Barón paga resultados, nada más. La orden de hoy: %s.",
+  "dune.ctg.order.coal": "%s trozos de carbón para la refinería",
+  "dune.ctg.order.spice": "%s medidas de especia para las cámaras del Barón",
+  "dune.ctg.order.strike": "mata a un capitán Atreides o Fremen, en un campamento o un sietch",
+  "dune.ctg.order.steel": "%s láminas de plastiacero para las murallas",
+  "dune.ctg.accepted": "Pues muévete. Tu orden: %s. Vuelve cuando esté hecho, no antes.",
+  "dune.ctg.hit": "El capitán ha muerto. Informa al oficial de Carthag.",
+  "dune.ctg.paid": "Aceptable. %s solaris. No los gastes delante de mí.",
+  "dune.ctg.count": "Órdenes cumplidas para Carthag: %s de %s antes de la recompensa.",
+  "dune.ctg.reward": "Cuatro órdenes y sigues con vida. Toma este fusil: el Barón arma a quienes le son útiles.",
+  "dune.camp.carthag": "Has llegado a Carthag, el bastión de la Casa Harkonnen.",
+  "dune.why.orders_carthag": "Órdenes cumplidas para Carthag"
 }

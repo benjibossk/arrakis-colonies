@@ -460,5 +460,19 @@
   "dune.boss.shield_down": "Le bouclier du Gardien est tombé ! Frappez maintenant, il revient dans dix secondes.",
   "dune.boss.guards": "Le Gardien appelle ses gardes !",
   "dune.boss.fallen": "Le Gardien du désert profond est tombé. Son bouclier est à vous.",
-  "dune.why.warden": "Gardien du désert profond abattu"
+  "dune.why.warden": "Gardien du désert profond abattu",
+  "dune.ctg.where": "Carthag, siège de la maison Harkonnen : x %s, z %s.",
+  "dune.ctg.refuse": "La maison Harkonnen n'a que faire de vous. Partez tant que vous avez encore des jambes.",
+  "dune.ctg.hello": "Le Baron paie les résultats, rien d'autre. L'ordre du jour : %s.",
+  "dune.ctg.order.coal": "%s morceaux de charbon pour la raffinerie",
+  "dune.ctg.order.spice": "%s mesures d'épice pour les coffres du Baron",
+  "dune.ctg.order.strike": "tuer un capitaine atréides ou fremen, dans un camp ou un sietch",
+  "dune.ctg.order.steel": "%s plaques de plastacier pour les murailles",
+  "dune.ctg.accepted": "Alors en route. Votre ordre : %s. Revenez quand ce sera fait, pas avant.",
+  "dune.ctg.hit": "Le capitaine est mort. Faites votre rapport à l'officier de Carthag.",
+  "dune.ctg.paid": "Acceptable. %s solaris. Ne les dépensez pas sous mes yeux.",
+  "dune.ctg.count": "Ordres exécutés pour Carthag : %s sur %s avant la récompense.",
+  "dune.ctg.reward": "Quatre ordres et vous êtes encore en vie. Prenez ce fusil : le Baron arme ceux qui lui sont utiles.",
+  "dune.camp.carthag": "Vous avez atteint Carthag, le bastion de la maison Harkonnen.",
+  "dune.why.orders_carthag": "Ordres exécutés pour Carthag"
 }
