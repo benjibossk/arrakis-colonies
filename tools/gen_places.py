@@ -1,5 +1,5 @@
 """Places carved in rock and House buildings: dune:sietch, ecological_station, harkonnen_fort, caladan_keep,
-giedi_factory (this file replaces the older versions of gen_structures.py: same sizes, same markers, chests, banners
+giedi_factory, arrakeen, kaitain_pavilion (this file replaces the older versions of gen_structures.py: same sizes, same markers, chests, banners
 and useful blocks, so no script changes).
 
 Rock = horizontal strata, each one a single material, set back from its neighbours, slightly tilted, cut by fissures.
@@ -685,6 +685,307 @@ def giedi_factory():
     return v
 
 
-MAKERS = {'sietch': sietch, 'ecological_station': ecological_station, 'harkonnen_fort': harkonnen_fort, 'caladan_keep': caladan_keep, 'giedi_factory': giedi_factory}
+def step(Y, y0):
+    """Battered face: one block back every two rows, bevelled in between."""
+    h = np.floor((Y - y0) * 2); return np.floor(h / 4) + np.where(h % 4 == 3, .5, 0)
+def mass(x1, z1, x2, z2, y0, y1, cut=0, back=0., sides='wens', batter=True):
+    """Block of poured stone, edges included (block indices), battered on the listed sides, a square notch of `cut` blocks at the corners."""
+    def f(X, Y, Z):
+        o = (step(Y, y0) if batter else 0) + back; n = lambda s: o if s in sides else 0
+        w, e, a, b = x1 - X + n('w'), X - x2 - 1 + n('e'), z1 - Z + n('n'), Z - z2 - 1 + n('s'); d = [w, e, a, b, y0 - Y, Y - y1 - 1]
+        if cut: d += [np.minimum(p, q) + cut for p, s in ((w, 'w'), (e, 'e')) for q, t in ((a, 'n'), (b, 's')) if s in sides and t in sides]
+        return np.maximum.reduce(np.broadcast_arrays(*d))
+    return f
+JLEAF = M + 'jungle_leaves[persistent=true]'
+def palm(v, x, y, z, h, bend=(0, 0)):
+    """Date palm: leaning trunk, eight drooping fronds."""
+    for i in range(h + 1): v.set(x + round(bend[0] * i / h), y + i, z + round(bend[1] * i / h), M + 'jungle_log[axis=y]')
+    x += bend[0]; z += bend[1]; v.set(x, y + h + 1, z, JLEAF)
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1):
+            if (dx, dz) == (0, 0): continue
+            pts = ((1, 1), (2, 1), (3, 0)) if not dx or not dz else ((1, 0), (2, -1))
+            for i, dy in pts: v.put(x + dx * i, y + h + dy, z + dz * i, JLEAF)
+            if not dx or not dz: v.put(x + dx, y + h - 1, z + dz, M + 'cocoa[facing=%s,age=2]' % ('west' if dx > 0 else 'east' if dx < 0 else 'north' if dz > 0 else 'south')) if (dx + dz) > 0 else None
+
+
+def arrakeen():
+    """Residency of Arrakeen: blind stepped masses, thick cantilevered slabs over deep shade, hardly an opening."""
+    v = V(); W = 21; CON = shade(31, SSAND, fam(M + 'cut_sandstone', M + 'smooth_sandstone_stairs', M + 'cut_sandstone_slab'), SSAND); con = lambda x, y, z: CON(x, y, z)
+    EDGE = fam(M + 'smooth_sandstone'); CAP = lambda *_: EDGE; DARK = lambda *_: DRIP; wood = M + 'dark_oak'; DO = fam(wood + '_planks'); B = (-W, 0, -W, W, 20, W)
+    GREEN = M + 'green_terracotta'
+    v.fill(-W, -2, -W, W, -2, W, M + 'sandstone'); v.fill(-W, 0, -W, W, 20, W, AIR)
+    for x in range(-W, W + 1):    # paving: large poured plates, a joint every six blocks
+        for z in range(-W, W + 1): v.set(x, -1, z, LBRICK[0] if (x + 21) % 6 == 0 or (z + 2) % 6 == 0 else (SSAND if ((x + 21) // 6 + (z + 20) // 6) % 2 else LIME)[0])
+    def terrace(x1, z1, x2, z2, y0, h, cut, top=2, lip=1, sides='wens'):
+        """Battered wall, a recessed strip in the shade, then a thick slab that juts out over it."""
+        n = (h - 1) // 2 + 1
+        v.sculpt(mass(x1, z1, x2, z2, y0, y0 + h - 1, cut, sides=sides), B, con)
+        v.sculpt(mass(x1, z1, x2, z2, y0 + h, y0 + h, cut, n + 1, sides, False), B, DARK)
+        v.sculpt(mass(x1, z1, x2, z2, y0 + h + 1, y0 + h + top, cut, n - lip, sides, False), B, CAP)
+    # ---- outer wall, front bastions, gate
+    for s in (-1, 1):
+        a, b = sorted((s * 18, s * 21)); side = 'e' if s > 0 else 'w'
+        v.sculpt(mass(a, -4, b, 21, 0, 3, sides=side), B, con); v.sculpt(mass(a, -4, b, 21, 4, 4, 0, 2, side, False), B, DARK); v.sculpt(mass(a - (s > 0), -4, b + (s < 0), 21, 5, 5, 0, 0, side, False), B, CAP)
+        v.fill(s * 21, 6, -2, s * 21, 6, 13, EDGE[0])
+        a, b = sorted((s * 3, s * 21))
+        v.sculpt(mass(a, 18, b, 21, 0, 3, sides='s'), B, con); v.sculpt(mass(a, 18, b, 21, 4, 4, 0, 2, 's', False), B, DARK); v.sculpt(mass(a, 17, b, 21, 5, 5, 0, 0, 's', False), B, CAP)
+        [v.set(s * x, 6, 21, EDGE[0]) for x in range(9, 15)]
+        # bastion: a low broad block, its slab wider than its waist
+        a, b = sorted((s * 14, s * 21)); v.sculpt(mass(a, 14, b, 21, 0, 6), B, con); v.sculpt(mass(a, 14, b, 21, 7, 7, 0, 2, batter=False), B, DARK); v.sculpt(mass(a, 14, b, 21, 8, 8, 0, 0, batter=False), B, CAP); v.sculpt(minus(mass(a, 14, b, 21, 9, 9, 0, 0, batter=False), mass(a, 14, b, 21, 9, 9, 0, 1, batter=False)), B, lambda *_: fam(slab(EDGE), slab(EDGE), slab(EDGE))); v.banner(s * 18, 9, 18, 'atreides', 0)
+        v.set(s * 16, 9, 16, lantern(False))
+        for y in range(0, 9): v.set(s * 17, y, 14, M + 'ladder[facing=north]'); 
+        for y in range(0, 9): v.set(s * 17, y, 15, LBRICK[0])
+        v.set(s * 17, 8, 14, M + 'ladder[facing=north]'); v.set(s * 17, 9, 14, AIR); v.set(s * 17, 9, 15, AIR)
+        # gate pylon: a wedge that falls away from the opening
+        lo, hi = sorted((s * 3, s * 10))
+        v.sculpt(inter(mass(lo, 18, hi, 21, 0, 11, batter=False), lambda X, Y, Z, s=s: Y - 11 + np.floor(((X - .5) * s - 2.5) * 2) / 2 * .5), B, con)
+        for y in range(1, 9): v.set(s * 5, y, 21, GREEN if y != 6 else M + 'black_terracotta')
+        v.set(s * 5, 9, 21, stairs(EDGE, 'north'))
+    for s in (-1, 1):
+        for z in (-1, 5, 11):
+            for y in range(4): v.set(s * (21 - y // 2), y, z, AIR); v.set(s * (20 - y // 2), y, z, DRIP[0])
+    v.fill(-2, 5, 18, 2, 5, 21, DRIP[0]); v.fill(-3, 6, 16, 3, 7, 21, EDGE[0]); v.fill(-2, 8, 18, 2, 8, 21, slab(EDGE))
+    for x in (-2, 2): v.set(x, 4, 19, stairs(DRIP, 'west' if x < 0 else 'east', 'top')); v.set(x, 4, 20, stairs(DRIP, 'west' if x < 0 else 'east', 'top'))
+    v.set(0, 5, 19, M + 'ochre_froglight[axis=y]')
+    # steps to the wall walk, both sides of the gate
+    for s in (-1, 1):
+        for i in range(6): v.fill(s * (6 + i), 0, 17, s * (6 + i), i, 17, LBRICK[0]); v.set(s * (6 + i), i, 17, stairs(EDGE, 'east' if s > 0 else 'west')); v.fill(s * (6 + i), i + 1, 17, s * (6 + i), 8, 17, AIR)
+        v.fill(min(s * 12, s * 13), 0, 17, max(s * 12, s * 13), 5, 17, LBRICK[0])
+    # ---- the Residency: three terraces that recede
+    terrace(-21, -21, 21, -3, 0, 7, 2); terrace(-14, -19, 14, -7, 10, 4, 2, 1); terrace(-8, -18, 8, -9, 16, 3, 1, 1, 1)
+    v.sculpt(mass(-5, -15, 5, -11, 20, 20, 0, 0, batter=False), B, lambda *_: fam(slab(EDGE), slab(EDGE), slab(EDGE)))
+    # panels: shallow vertical joints that cut the long faces
+    for s in (-1, 1):
+        for x in (11, 16):
+            for y in range(0, 7): v.set(s * x, y, -3 - y // 2, AIR); v.set(s * x, y, -4 - y // 2, DRIP[0])
+        for z in (-9, -15):
+            for y in range(0, 7): v.set(s * (21 - y // 2), y, z, AIR); v.set(s * (20 - y // 2), y, z, DRIP[0])
+        for x in (8,):
+            for y in range(10, 14): v.set(s * x, y, -7 - (y - 10) // 2, AIR); v.set(s * x, y, -8 - (y - 10) // 2, DRIP[0])
+    for x in (-16, -11, 11, 16):
+        for y in range(0, 7): v.set(x, y, -21 + y // 2, AIR); v.set(x, y, -20 + y // 2, DRIP[0])
+    # entrance: a deep recess under one great slab without a single pillar
+    v.fill(-7, 0, -6, 7, 9, -3, AIR); v.fill(-7, 0, -7, 7, 7, -7, EDGE[0]); v.fill(-8, 0, -6, -8, 7, -3, LBRICK[0]); v.fill(8, 0, -6, 8, 7, -3, LBRICK[0])
+    v.fill(-10, 6, -6, 10, 7, 2, EDGE[0]); v.fill(-10, 8, -7, 10, 9, -6, EDGE[0]); v.fill(-10, 8, -5, 10, 8, 2, AIR)
+    for x in range(-10, 11): v.set(x, 6, 2, stairs(EDGE, 'north', 'top')); v.set(x, 8, -5, stairs(EDGE, 'north')); v.set(x, 7, 2, slab(EDGE)); v.set(x, 7, 1, LBRICK[0])
+    for z in range(-2, 2): v.set(-10, 6, z, stairs(EDGE, 'east', 'top')); v.set(10, 6, z, stairs(EDGE, 'west', 'top'))
+    for x in range(-9, 10):
+        for z in range(-6, 1): v.set(x, 6, z, DRIP[0] if x % 5 == 0 else PDRIP[0]) if not (abs(x) in (3, 6) and z in (-4, 0)) else v.set(x, 6, z, M + 'ochre_froglight[axis=y]')
+    for y, w in ((0, 2), (1, 2), (2, 2), (3, 2), (4, 1)): v.fill(-w, y, -7, w, y, -7, AIR)
+    for x in (-2, 2): v.set(x, 4, -7, stairs(EDGE, 'west' if x < 0 else 'east', 'top'))
+    for s in (-1, 1):    # hawk colours on both sides of the door, benches in the shade
+        v.fill(4 * s, 1, -6, 5 * s, 5, -6, M + 'green_wool') if s > 0 else v.fill(-5, 1, -6, -4, 5, -6, M + 'green_wool'); v.set(4 * s, 4, -6, M + 'black_wool'); v.set(5 * s, 3, -6, M + 'black_wool')
+        v.set(4 * s, 0, -6, AIR); v.fill(7 * s, 0, -5, 7 * s, 0, -4, stairs(EDGE, 'east' if s > 0 else 'west'))
+    # spine: the slot that splits the upper terraces, two ribs, the green of the House at the back
+    v.fill(-2, 10, -9, 2, 19, -7, AIR); v.fill(-2, 10, -10, 2, 18, -10, DRIP[0]); v.fill(-1, 11, -10, 1, 18, -10, GREEN)
+    for x, y in ((0, 13), (-1, 14), (1, 14), (0, 14), (-1, 15), (1, 15)): v.set(x, y, -10, M + 'black_terracotta')
+    v.fill(-3, 10, -9, -3, 19, -6, EDGE[0]); v.fill(3, 10, -9, 3, 19, -6, EDGE[0]); v.fill(-2, 19, -10, 2, 19, -8, EDGE[0])
+    for s in (-1, 1):
+        v.set(3 * s, 19, -6, stairs(EDGE, 'north')); v.set(3 * s, 18, -6, EDGE[0])
+        for y in (13, 14, 15): v.set(3 * s, y, -6, AIR)
+        for y, h in ((12, 'bottom'), (16, 'top')): v.set(3 * s, y, -6, stairs(EDGE, 'north', h))
+    # ---- inside: great hall under a shaft of light
+    v.fill(-10, 0, -16, 10, 6, -8, AIR); v.fill(-10, 7, -17, 10, 7, -8, PDRIP[0]); v.fill(-3, 7, -15, 3, 9, -11, AIR); v.fill(-11, 10, -16, 11, 13, -11, AIR); v.fill(-3, 14, -16, 3, 18, -11, AIR); v.fill(-3, 10, -10, 3, 13, -10, DRIP[0])
+    for x in range(-10, 11):
+        for z in range(-16, -7): v.set(x, -1, z, SCO[0] if abs(x) == 9 or z in (-16, -8) else PDRIP[0] if (x // 3 + z // 3) % 2 else DRIP[0])
+    v.fill(-2, -1, -6, 2, -1, 18, PDRIP[0]); v.fill(-1, 0, -13, 1, 0, -5, M + 'green_carpet')
+    for x in (-6, 6):    # leaning fins instead of columns
+        for z in (-15, -12, -9):
+            s = 1 if x > 0 else -1; v.fill(x, 0, z, x, 6, z, LIME[0]); v.set(x - s, 5, z, stairs(LIME, 'east' if s > 0 else 'west', 'top')); v.set(x - s, 6, z, LIME[0]); v.set(x - 2 * s, 6, z, stairs(LIME, 'east' if s > 0 else 'west', 'top')); v.set(x - s, 0, z, stairs(LIME, 'east' if s > 0 else 'west'))
+            v.set(x - s, 3, z, M + f'wall_torch[facing={"west" if s > 0 else "east"}]')
+    for z in range(-15, -10):
+        for x, f in ((-4, 'east'), (4, 'west')): v.set(x, 7, z, LIME[0])
+    for x in (-2, 2): hang(v, x, 5, -13)
+    hang(v, 0, 9, -13, M + 'ochre_froglight[axis=y]')
+    for x in (-8, 8):
+        for z in (-14, -10): hang(v, x, 5, z)
+    # dais, the Duke's chair, the bull's head above it, council benches
+    v.fill(-5, 0, -16, 5, 0, -13, LIME[0]); v.fill(-5, 0, -12, 5, 0, -12, stairs(LIME, 'north')); v.fill(-1, 0, -12, 1, 0, -12, stairs(LIME, 'north')); v.fill(-1, 1, -15, 1, 1, -13, M + 'green_carpet')
+    v.fill(-4, 1, -17, 4, 6, -17, DO[0]); v.fill(-2, 1, -17, 2, 6, -17, GREEN)
+    v.set(0, 1, -15, stairs(DO, 'north')); v.set(-1, 1, -15, trap('west', op='true', m=wood)); v.set(1, 1, -15, trap('east', op='true', m=wood)); v.fill(0, 1, -16, 0, 3, -16, DO[0]); v.set(0, 3, -16, stairs(DO, 'north'))
+    v.set(0, 5, -16, M + 'black_concrete'); v.set(0, 4, -16, M + 'black_terracotta'); v.set(0, 4, -15, M + 'polished_blackstone_button[face=wall,facing=south,powered=false]')
+    for s, f in ((-1, 'west'), (1, 'east')): v.set(s, 5, -16, M + 'bone_block[axis=x]'); v.set(2 * s, 5, -16, M + 'end_rod[facing=up]'); v.set(2 * s, 6, -16, AIR)
+    for x in (-4, 4): v.banner(x, 1, -16, 'atreides', 0); v.set(x, 1, -14, lantern(False))
+    v.set(3, 1, -16, M + 'lectern[facing=south]'); v.set(-3, 1, -16, M + 'cartography_table')
+    for s, f in ((-1, 'west'), (1, 'east')):
+        for z in (-11, -10, -9): v.set(9 * s, 0, z, stairs(DO, f)); v.set(8 * s, 0, z, AIR)
+        v.set(9 * s, 0, -8, M + 'decorated_pot')
+    # ---- wings: study and mess to the west, armoury and barracks to the east, stairs up to the terrace behind
+    for s, f, o in ((-1, 'west', 'east'), (1, 'east', 'west')):
+        F = lambda x1, y1, z1, x2, y2, z2, st: v.fill(min(s * x1, s * x2), y1, z1, max(s * x1, s * x2), y2, z2, st)
+        F(12, 0, -17, 17, 5, -6, AIR); F(12, 6, -17, 17, 6, -6, PDRIP[0]); F(12, -1, -17, 17, -1, -6, DO[0]); F(11, 0, -17, 11, 6, -6, LBRICK[0]); F(11, 0, -11, 11, 2, -10, AIR); F(11, -1, -11, 11, -1, -10, PDRIP[0]); F(18, 0, -17, 18, 6, -6, CON(0, 0, 0)[0])
+        for i in range(10):    # flight along the outer wall
+            z = -7 - i; F(17, 0, z, 17, i, z, LBRICK[0]); v.set(17 * s, i, z, stairs(LIME, 'north')); F(17, i + 1, z, 17, max(i + 3, 5), z, AIR)
+            if i > 2: F(16, 0, z, 16, i, z, LBRICK[0]); v.set(16 * s, i, z, slab(LIME, 'top') if i < 6 else LBRICK[0])
+        for z in range(-17, -11): v.fill(17 * s, 6, z, 17 * s, 9, z, AIR) if z > -17 else None
+        for i in range(5, 10): v.fill(17 * s, i + 1, -7 - i, 17 * s, 9, -7 - i, AIR); v.set(17 * s, i, -7 - i, stairs(LIME, 'north')); v.fill(17 * s, 0, -7 - i, 17 * s, i - 1, -7 - i, LBRICK[0])
+        for z in range(-16, -11): v.set(16 * s, 10, z, SSAND[0])
+        for z in (-14, -8): hang(v, 14 * s, 4, z)
+        # upper floor: door to the terrace, gallery around the shaft
+        F(12, 10, -14, 15, 12, -13, AIR); F(13, 9, -14, 15, 9, -13, LIME[0]); v.set(13 * s, 12, -14, stairs(LIME, 'north', 'top')); v.set(13 * s, 12, -13, stairs(LIME, 'south', 'top'))
+        F(4, 9, -17, 12, 9, -11, DO[0]); 
+        for z in range(-15, -10): v.set(4 * s, 10, z, M + 'dark_oak_fence')
+        for z in (-16, -11): hang(v, 8 * s, 12, z)
+    v.fill(-3, 9, -17, 3, 9, -16, DO[0]); v.fill(-3, 7, -16, 3, 8, -16, LIME[0]); v.fill(-3, 10, -15, 3, 10, -15, M + 'dark_oak_fence')
+    for s in (-1, 1): v.fill(min(4 * s, 12 * s), 14, -16, max(4 * s, 12 * s), 14, -11, PDRIP[0])
+    v.fill(-3, 14, -17, 3, 18, -17, SSAND[0]); v.fill(-3, 19, -16, 3, 19, -11, LIME[0]); v.fill(-1, 19, -14, 1, 19, -12, M + 'light_gray_stained_glass'); v.fill(-1, 20, -14, 1, 20, -12, AIR)
+    # west: the Duke's study below, his room above
+    for z in range(-16, -11): v.fill(-12, 0, z, -12, 3, z, M + 'bookshelf'); v.set(-12, 4, z, slab(DO))
+    v.fill(-14, 0, -15, -14, 0, -13, slab(DO, 'top')); v.set(-14, 1, -14, M + 'green_candle[candles=3,lit=true,waterlogged=false]'); v.set(-14, 1, -15, M + 'flower_pot'); v.set(-15, 0, -14, stairs(DO, 'west')); v.set(-13, 0, -13, stairs(DO, 'east'))
+    v.fill(-14, 0, -8, -13, 0, -7, slab(DO, 'top')); v.set(-13, 1, -8, M + 'potted_dead_bush'); v.set(-15, 0, -8, stairs(DO, 'west')); v.set(-15, 0, -7, stairs(DO, 'west')); v.set(-12, 0, -6, M + 'smoker[facing=south,lit=true]'); v.set(-13, 0, -6, M + 'barrel[facing=up]'); v.set(-12, 0, -8, stairs(DO, 'east')); v.set(-12, 0, -7, stairs(DO, 'east'))
+    v.fill(-10, 10, -15, -8, 10, -13, M + 'green_carpet'); v.set(-11, 10, -16, M + 'green_bed[facing=west,part=head]'); v.set(-10, 10, -16, M + 'green_bed[facing=west,part=foot]'); v.set(-11, 10, -15, M + 'barrel[facing=up]'); v.set(-11, 11, -15, lantern(False))
+    for x in (-8, -7, -6): v.fill(x, 10, -16, x, 12, -16, M + 'bookshelf')
+    v.set(-11, 10, -11, slab(DO, 'top')); v.set(-10, 10, -11, slab(DO, 'top')); v.set(-10, 10, -12, stairs(DO, 'south')); v.set(-11, 11, -11, M + 'potted_azalea_bush')
+    # east: armoury and bunks below, the map room above
+    for z in (-16, -14, -12): v.set(12, 0, z, M + 'green_bed[facing=west,part=head]'); v.set(13, 0, z, M + 'green_bed[facing=west,part=foot]'); v.set(12, 2, z, slab(DO, 'top')); v.set(12, 3, z, M + 'barrel[facing=up]')
+    v.set(12, 0, -8, M + 'smithing_table'); v.set(12, 0, -7, M + 'grindstone[face=floor,facing=west]'); v.set(12, 0, -6, M + 'barrel[facing=up]'); v.set(13, 0, -6, M + 'barrel[facing=south]'); v.set(12, 1, -6, M + 'barrel[facing=west]'); v.set(14, 0, -6, M + 'anvil[facing=east]'); v.set(15, 0, -6, M + 'target')
+    v.fill(7, 10, -15, 10, 10, -13, slab(DO, 'top')); v.fill(8, 10, -14, 9, 10, -14, SSAND[0]); v.set(8, 11, -14, M + 'yellow_carpet'); v.set(9, 11, -14, M + 'orange_carpet'); v.set(10, 11, -15, M + 'green_candle[candles=2,lit=true,waterlogged=false]')
+    for x in (7, 8, 9, 10): v.set(x, 10, -16, stairs(DO, 'north')); v.set(x, 10, -12, stairs(DO, 'south'))
+    v.set(5, 10, -16, M + 'cartography_table'); v.set(6, 10, -16, M + 'bookshelf'); v.set(6, 11, -16, M + 'potted_dead_bush'); v.set(11, 10, -11, M + 'lectern[facing=west]')
+    # ---- court, west: the date palms and the basin, water kept in the shade of a slab
+    v.fill(-17, -1, 4, -10, -1, 12, DRIP[0]); v.fill(-16, -2, 6, -12, -2, 10, PDRIP[0]); v.fill(-16, -1, 6, -12, -1, 10, M + 'water'); v.fill(-18, 4, 5, -13, 4, 11, EDGE[0]); v.fill(-18, 3, 5, -17, 3, 11, DRIP[0])
+    for z in range(5, 12): v.set(-12, 4, z, slab(EDGE, 'top')); v.set(-16, 3, z, stairs(DRIP, 'west', 'top'))
+    for z in (6, 10): hang(v, -14, 3, z)
+    for x in range(-17, -9): v.set(x, 0, 4, slab(LIME)); v.set(x, 0, 12, slab(LIME)) if x != -9 else None
+    for z in range(5, 12): v.set(-10, 0, z, slab(LIME)) if z != 8 else None
+    for x, z, h, b in ((-14, 1, 7, (1, 0)), (-6, 8, 6, (0, 1)), (-12, 15, 6, (1, 0)), (6, 14, 7, (-1, 0))):
+        v.fill(x - 1, -1, z - 1, x + 1, -1, z + 1, M + 'coarse_dirt'); v.set(x, -1, z, M + 'dirt'); palm(v, x, 0, z, h, b)
+        for i, (p, q) in enumerate(((-1, -1), (1, 1), (-1, 1), (1, -1))): v.set(x + p, 0, z + q, slab(DRIP) if i % 2 else M + 'dead_bush')
+    # court, east: landing apron, stores under a slab cantilevered from the wall
+    v.fill(4, -1, 2, 14, -1, 12, OCH[0]); v.fill(5, -1, 3, 13, -1, 11, M + 'smooth_stone'); v.fill(6, -1, 4, 12, -1, 10, M + 'light_gray_concrete')
+    for x in range(6, 13):
+        for z in range(4, 11):
+            if abs(x - 9) == abs(z - 7) and abs(x - 9) > 1 or (x, z) == (9, 7): v.set(x, -1, z, M + 'green_concrete')
+    for x in (4, 14):
+        for z in (2, 12): v.set(x, -1, z, M + 'ochre_froglight[axis=y]')
+    v.fill(14, 4, 0, 18, 4, 13, EDGE[0]); v.fill(17, 3, 0, 18, 3, 13, DRIP[0])
+    for z in range(0, 14): v.set(13, 4, z, slab(EDGE, 'top')); v.set(16, 3, z, stairs(DRIP, 'east', 'top'))
+    for z in (3, 10): hang(v, 15, 3, z)
+    for x, y, z, st in ((17, 0, 1, 'barrel[facing=up]'), (17, 1, 1, 'barrel[facing=west]'), (17, 0, 2, 'barrel[facing=west]'), (16, 0, 1, 'barrel[facing=up]'), (17, 0, 5, 'smithing_table'), (17, 0, 6, 'crafting_table'), (17, 0, 9, 'waxed_copper_block'), (17, 1, 9, 'waxed_copper_block'), (17, 0, 10, 'waxed_copper_block'), (17, 0, 12, 'hay_block[axis=x]'), (16, 0, 12, 'hay_block[axis=y]'), (17, 1, 12, 'hay_block[axis=x]')): v.set(x, y, z, M + st)
+    # avenue: low stone lights
+    for z in (3, 7, 11, 15):
+        for x in (-3, 3): v.set(x, 0, z, LIME[0]); v.set(x, 1, z, lantern(False))
+    v.mark(0, 1, -13, 'atreides', 'atreides_officer')
+    for x, y, z in ((-4, 0, 17), (4, 0, 17), (-3, 0, -1), (3, 0, -1), (-3, 0, -8), (3, 0, -8), (8, 0, 14), (-9, 0, 12)): v.mark(x, y, z, 'atreides', 'atreides_g')
+    for k in [k for k in v.b if abs(k[0]) > W or abs(k[2]) > W or not -2 <= k[1] <= 20]: del v.b[k]
+    return v
+
+
+def kaitain_pavilion():
+    """Audience pavilion of the Imperial gardens: a white rotunda between four stepped pylons, a ribbed dome, gilt edges."""
+    import math
+    v = V(); q = M + 'smooth_quartz'; Q = fam(q); CAL = fam('create:polished_cut_calcite', 'create:polished_cut_calcite_stairs', 'create:polished_cut_calcite_slab'); G, BR = M + 'gold_block', 'create:brass_block'
+    LEAF = M + 'azalea_leaves[persistent=true]'; FLO = M + 'flowering_azalea_leaves[persistent=true]'; B = (-14, -1, -14, 14, 16, 14); R = lambda x, z: math.hypot(x, z)
+    v.fill(-14, 0, -14, 14, 16, 14, AIR); v.fill(-14, -1, -14, 14, -1, 14, M + 'grass_block')
+    # ---- garden: axes, a ring walk, clipped parterres, four pools
+    for x in range(-14, 15):
+        for z in range(-14, 15):
+            a, b, r = abs(x), abs(z), R(x, z); lo, hi = min(a, b), max(a, b)
+            if lo <= 2 or r < 10.6: v.set(x, -1, z, CAL[0] if lo == 2 and r >= 10.6 else Q[0])
+            if hi == 14 and lo > 3: v.set(x, 0, z, LEAF); v.set(x, 1, z, LEAF if lo % 5 == 0 else AIR)
+            if hi == 14 and lo == 3: v.fill(x, 0, z, x, 1, z, Q[0]); v.set(x, 2, z, G); v.set(x, 3, z, lantern(False))
+            if hi == 13 and 4 <= lo <= 13: v.set(x, -1, z, CAL[0])
+    for s in (-1, 1):
+        for t in (-1, 1):
+            v.fill(10 * s, -1, 5 * t, 12 * s, -1, 11 * t, Q[0]); v.fill(11 * s, -1, 6 * t, 11 * s, -1, 10 * t, M + 'water[level=0]')
+            for z in (5, 11): v.set(11 * s, 0, z * t, slab(Q)) if z == 11 else None
+            for x in range(4, 10):    # clipped beds, low box edging and flowers inside
+                for z in (11, 12): 
+                    if R(x, z) > 11.6: v.set(x * s, 0, z * t, LEAF if x in (4, 9) else M + ('white_tulip' if (x + z) % 2 else 'allium'))
+            v.set(12 * s, 0, 12 * t, Q[0]); v.set(12 * s, 1, 12 * t, LEAF); v.set(12 * s, 2, 12 * t, LEAF); v.set(12 * s, 3, 12 * t, FLO)
+    # ---- podium: two steps all round
+    v.sculpt(lambda X, Y, Z: np.maximum(np.hypot(X - .5, Z - .5) - np.where(Y < .5, 9.2, 8.7), np.maximum(-Y, Y - 1)), (-10, 0, -10, 10, 0, 10), lambda *_: CAL)
+    for i in range(-3, 4):
+        for x, z, f in ((i, 8, 'north'), (i, -8, 'south'), (8, i, 'west'), (-8, i, 'east')):
+            o = 9 if x == i and abs(z) == 8 else 9; ax, az = (x, o if z > 0 else -o) if abs(z) == 8 else (o if x > 0 else -o, z)
+            v.set(ax, 0, az, stairs(Q, f) if abs(i) < 3 else Q[0]); v.set(x, 0, z, Q[0])
+    for x in range(-8, 9):
+        for z in range(-8, 9):
+            r = R(x, z); n = round(math.atan2(z, x) / math.pi * 8)
+            if r < 8.3: v.set(x, 0, z, G if 3.6 < r < 4.4 and (abs(x) == abs(z) or not x or not z) else M + 'purple_terracotta' if 3.6 < r < 4.4 else Q[0] if r < 3.6 else (CAL if n % 2 else Q)[0])
+    # ---- wall: solid on the diagonals with a niche, open on the axes behind paired columns
+    for x in range(-9, 10):
+        for z in range(-9, 10):
+            r = R(x, z); lo = min(abs(x), abs(z))
+            if 6.6 <= r < 7.7 and lo >= 3:
+                for y in range(1, 7): v.set(x, y, z, Q[0] if y in (1, 6) else CAL[0])
+                if abs(x) == abs(z): v.fill(x, 2, z, x, 5, z, M + 'yellow_stained_glass')
+    v.sculpt(lambda X, Y, Z: np.maximum(np.hypot(X - .5, Z - .5) - np.where(Y < 7.5, 8.3, 9.1), np.maximum(6.3 - np.hypot(X - .5, Z - .5), np.maximum(7 - Y, Y - 9))), (-10, 7, -10, 10, 8, 10), lambda *_: Q)
+    for x in range(-10, 11):
+        for z in range(-10, 11):
+            r = R(x, z)
+            if 7.75 <= r < 8.6: v.set(x, 7, z, BR)
+            if 8.2 <= r < 9.15 and (x, 9, z) in v.b: v.set(x, 9, z, slab(Q) if (x + z) % 3 else Q[0])
+    for s in (-1, 1):
+        for t in (-1, 1):
+            for x, z in ((3, 8), (8, 3)):    # columns with gilt base and capital
+                x, z = x * s, z * t; v.set(x, 1, z, G); v.fill(x, 2, z, x, 5, z, M + 'quartz_pillar[axis=y]'); v.set(x, 6, z, G); v.fill(x, 7, z, x, 8, z, Q[0])
+            # stepped pylon, a mountain in small
+            for y0, y1, a, b in ((0, 3, 6, 10), (4, 7, 7, 10), (8, 10, 7, 9)):
+                v.fill(a * s, y0, a * t, b * s, y1, b * t, CAL[0])
+            for x in range(6, 11):
+                for z in range(6, 11):
+                    e = x in (6, 10) or z in (6, 10)
+                    if R(x, z) < 8.3: [v.set(x * s, y, z * t, AIR) for y in range(1, 4)] if R(x, z) < 7.7 and x == z == 5 else None
+            ew, ns = ('west' if s > 0 else 'east'), ('north' if t > 0 else 'south')
+            for i in range(6, 11): v.set(10 * s, 3, i * t, stairs(Q, ew)); v.set(i * s, 3, 10 * t, stairs(Q, ns))
+            for i in range(7, 11): v.set(10 * s, 7, i * t, stairs(Q, ew)); v.set(i * s, 7, 10 * t, stairs(Q, ns))
+            v.fill(8 * s, 1, 10 * t, 8 * s, 2, 10 * t, BR); v.fill(10 * s, 1, 8 * t, 10 * s, 2, 8 * t, BR); v.fill(8 * s, 4, 10 * t, 8 * s, 6, 10 * t, BR); v.fill(10 * s, 4, 8 * t, 10 * s, 6, 8 * t, BR)
+            for x in range(7, 10):
+                for z in range(7, 10): v.set(x * s, 11, z * t, G if x == z == 8 else slab(Q))
+            v.set(8 * s, 12, 8 * t, Q[0]); v.set(8 * s, 13, 8 * t, G); v.set(8 * s, 14, 8 * t, M + 'end_rod[facing=up]')
+    # ---- porches: a deep frame on each axis
+    for i in range(-3, 4):
+        for x, z, f in ((i, 9, 'north'), (i, -9, 'south'), (9, i, 'west'), (-9, i, 'east')): v.set(x, 8, z, Q[0]); v.set(x, 9, z, G if not i else Q[0] if abs(i) < 3 else slab(Q)); v.set(x, 7, z, stairs(Q, f, 'top')); 
+    for x, z in ((0, 9), (0, -9), (9, 0), (-9, 0)): v.set(x, 10, z, G)
+    for i in (-2, 2):
+        for x, z, f in ((i, 8, 'west' if i < 0 else 'east'), (i, -8, 'west' if i < 0 else 'east'), (8, i, 'north' if i < 0 else 'south'), (-8, i, 'north' if i < 0 else 'south')): v.set(x, 6, z, stairs(Q, f, 'top')); v.set(x, 7, z, Q[0])
+    # ---- drum with a clerestory, ribbed dome
+    v.sculpt(lambda X, Y, Z: np.maximum(np.maximum(np.hypot(X - .5, Z - .5) - 6.9, 5.7 - np.hypot(X - .5, Z - .5)), np.maximum(9 - Y, Y - 10)), (-8, 9, -8, 8, 9, 8), lambda *_: CAL)
+    for x in range(-7, 8):
+        for z in range(-7, 8):
+            if 5.7 < R(x, z) < 6.9 and round(math.atan2(z, x) / math.pi * 12) % 3 == 1: v.set(x, 9, z, M + 'yellow_stained_glass')
+    e = lambda r, h: (lambda X, Y, Z: (np.sqrt(((X - .5) / r) ** 2 + ((Y - 10) / h) ** 2 + ((Z - .5) / r) ** 2) - 1) * min(r, h))
+    v.sculpt(minus(inter(e(6.9, 5.4), lambda X, Y, Z: 10 - Y), e(5.7, 4.3)), (-8, 10, -8, 8, 15, 8), lambda *_: Q)
+    for x in range(-7, 8):
+        for z in range(-7, 8):
+            if x and z: continue
+            for y in range(10, 15):
+                st = v.get(x, y, z)
+                if st and 'quartz' in (st if isinstance(st, str) else st[0]): v.set(x, y, z, G)
+    v.fill(-1, 15, -1, 1, 15, 1, slab(Q)); v.set(0, 15, 0, G); v.set(0, 16, 0, M + 'end_rod[facing=up]')
+    # ---- inside: coffered light, runner, the dais and its gilt back
+    for x in range(-6, 7):
+        for z in range(-6, 7):
+            if 5.3 < R(x, z) <= 6.5 and v.get(x, 7, z) in (None, AIR, Q[0]): v.set(x, 7, z, M + 'sea_lantern' if (x + z) % 2 else Q[0]); v.set(x, 8, z, Q[0])
+    for x in range(-6, 7):
+        for z in range(-6, 7):
+            if R(x, z) <= 5.3: v.fill(x, 7, z, x, 8, z, AIR)
+    hang(v, 0, 9, 0, M + 'pearlescent_froglight[axis=y]')
+    for x, z in ((1, 0), (-1, 0), (0, 1), (0, -1)): v.set(x, 9, z, M + 'end_rod[facing=%s]' % ('east' if x > 0 else 'west' if x < 0 else 'south' if z > 0 else 'north'))
+    v.fill(-3, 1, -5, 3, 1, -4, Q[0]); v.fill(-1, 1, -3, 1, 1, -3, stairs(Q, 'north'))
+    for x in (-3, 3): v.set(x, 1, -4, stairs(Q, 'east' if x < 0 else 'west'))
+    v.set(0, 2, -4, stairs(Q, 'north')); v.fill(-1, 2, -5, 1, 3, -5, Q[0]); v.fill(0, 2, -5, 0, 5, -5, G); v.set(-1, 4, -5, stairs(Q, 'east')); v.set(1, 4, -5, stairs(Q, 'west'))
+    for x in (-1, 1): v.set(x, 2, -4, trap('west' if x < 0 else 'east', op='true', m=M + 'birch'))
+    for x in (-3, 3): v.set(x, 2, -5, G); v.set(x, 3, -5, lantern(False))
+    for x in (-2, 2): v.set(x, 1, -4, AIR); v.banner(x, 1, -4, 'corrino', 0)
+    for z in range(-2, 9): v.set(0, 1, z, M + 'purple_carpet')
+    for x in (-1, 1):
+        for z in range(-2, 9): v.set(x, 1, z, M + 'white_carpet') if z not in (0,) else None
+    for x, f in ((-5, 'west'), (5, 'east')):
+        for z in (-1, 1, 2): v.set(x, 1, z if z > 0 else 3, stairs(Q, f)) if z > 0 else None
+        v.set(x, 1, -4, M + 'decorated_pot'); v.set(x, 1, 4, Q[0]); v.set(x, 2, 4, M + 'potted_flowering_azalea_bush')
+    v.chest(-4, 1, -2, 'east', 'kaitain'); v.chest(4, 1, -2, 'west', 'kaitain')
+    for x in (-4, 4):
+        for z in (-13, 13): v.set(x, 0, z, AIR); v.banner(x, 0, z, 'corrino', 0 if z > 0 else 8)
+    v.mark(0, 1, 0, 'kaitain_pavillon')
+    for x, y, z in ((-3, 0, 11), (3, 0, 11), (-3, 1, 3), (3, 1, 3), (11, 0, 0), (-11, 0, 0)): v.mark(x, y, z, 'corrino_g')
+    for k in [k for k in v.b if abs(k[0]) > 14 or abs(k[2]) > 14 or not -1 <= k[1] <= 16]: del v.b[k]
+    return v
+
+
+MAKERS = {'sietch': sietch, 'ecological_station': ecological_station, 'harkonnen_fort': harkonnen_fort, 'caladan_keep': caladan_keep, 'giedi_factory': giedi_factory, 'arrakeen': arrakeen,
+          'kaitain_pavilion': kaitain_pavilion}
 if __name__ == '__main__':
     for n in sys.argv[2:] or MAKERS: MAKERS[n]().save(n)

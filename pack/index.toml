@@ -12670,7 +12670,7 @@ hash = "1de81dec97975de1b8f3fb7c1dc49553f8908a44dfddde0ab4e0bad721486bda"
 
 [[files]]
 file = "kubejs/data/dune/structure/arrakeen.nbt"
-hash = "e039ee20c8a77a7705605b87109a9d2a372eabd377bebfb533ab3e159baa7e12"
+hash = "cfb5ed42a14e0f229c90afa6662f7d4504261b202c9b32f796f3286e79645746"
 
 [[files]]
 file = "kubejs/data/dune/structure/caladan_hamlet.nbt"
@@ -12726,7 +12726,7 @@ hash = "46d921cd63d1e164d21f2389e685cb7cca1ac685beb31a8cae269b6b8defd54e"
 
 [[files]]
 file = "kubejs/data/dune/structure/kaitain_pavilion.nbt"
-hash = "cae02440613062c50aeeed4bff3a47ea223cacebb57b17a04084664217c52154"
+hash = "538839e8ca997186572dc94d6f386f54183986194b0d019ed327845e30da8e0f"
 
 [[files]]
 file = "kubejs/data/dune/structure/ornithopter.nbt"

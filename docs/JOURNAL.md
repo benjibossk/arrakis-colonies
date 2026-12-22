@@ -123,3 +123,10 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - `dune:fremkit`: right-click to unpack a stilltent, two literjons, a thumper and a compass. Craftable, and sold by Fremen traders from rank 10.
 - The crysknife is redrawn: long milky blade in a shallow curve, dark root, grip framed in bone.
 - Checked: models rendered out of the game, scripts parsed, ci_checks and i18n_check. Not tested in game. The crysknife needs a rebuilt dune-pillards jar to show.
+
+## 2026-12-22 — Arrakeen and the Kaitain pavilion
+
+- Arrakeen: battered sandstone masses in steps instead of a grey castle, a palm avenue to the gate, terraces, a wall walk that can be reached, a furnished hall with side rooms and an upper floor.
+- Kaitain pavilion: a white rotunda under a gold-ribbed dome between four stepped pylons, clipped parterres and pools, a dais with a gilt throne back, light set into the cornice.
+- Same sizes, floor heights, spawn markers and tags, chests as before. Some banners of Arrakeen and the pavilion moved by a block or two. The two functions moved from `gen_structures.py` to `gen_places.py`; because they used its shared random generator, a rerun of `gen_structures.py` now draws other random details in the structures after them (committed files kept).
+- Checked: multi-view and interior renders, a flood-fill walk test (every marker reachable). Not tested in game.
