@@ -4,6 +4,8 @@
 
 **[Join us on Discord](https://discord.gg/n4HpGjGFJe)** to follow the project, ask questions, show your work or pick a task.
 
+[Project page](https://benjibossk.github.io/arrakis-colonies/) | [GitHub discussions](https://github.com/benjibossk/arrakis-colonies/discussions)
+
 A cooperative, desert-planet modpack for Minecraft 1.21.1 (NeoForge 21.1.268), inspired by Frank Herbert's *Dune*.
 
 **Unofficial fan project. Not affiliated with, endorsed by or sponsored by Herbert Properties, Legendary Entertainment, Mojang or Microsoft.**

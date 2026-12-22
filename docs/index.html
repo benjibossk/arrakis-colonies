@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arrakis Colonies</title>
+<meta name="description" content="An unofficial cooperative Dune modpack for Minecraft 1.21.1: survive the desert, choose a faction and grow a colony with your friends.">
+<meta property="og:title" content="Arrakis Colonies">
+<meta property="og:description" content="Survive the desert, choose a faction and grow a colony with your friends. Unofficial Dune modpack for Minecraft 1.21.1.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://benjibossk.github.io/arrakis-colonies/">
+<meta property="og:image" content="https://benjibossk.github.io/arrakis-colonies/curseforge/img/header.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="curseforge/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700&family=Pixelify+Sans:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light;--sky:#e4b383;--sand:#f3d9a8;--spice:#c4500f;--ink:#2a1610;--rock:#4a2115}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:"Pixelify Sans",Overpass,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,88px)}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:24px}
+p{margin:12px 0 0;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(40px,6vw,84px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;padding:10px max(5vw,18px);background:var(--ink);color:var(--sand)}
+nav a{padding:10px 0;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{background:var(--sky)}
+.hero .band{padding-block:clamp(32px,4vw,60px) 12px;text-align:center}
+.hero p{margin-inline:auto;font-size:20px}
+.hero img{width:100%;height:clamp(300px,56vh,680px);object-fit:cover;object-position:50% 70%}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero .go{justify-content:center}
+.go a{padding:12px 22px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+.go a+a{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.go a:hover{background:var(--spice);color:#fff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.two img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:18px}
+.spice{background:var(--spice);color:#fff}
+.rock{background:var(--rock);color:#fbe9cd}
+.houses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px;align-items:start}
+.kit h3{margin-top:14px}
+ul{margin:20px 0 0;padding-left:20px;max-width:70ch}
+li{margin-top:8px}
+footer{background:var(--ink);color:var(--sand);font-size:15px}
+footer p{max-width:90ch}
+@media(max-width:700px){.two,.houses,.kit{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+<a href="#desert">The desert</a><a href="#factions">Factions</a><a href="#gear">Gear</a><a href="#status">Status</a><a href="#join">Take part</a>
+</nav>
+
+<header class="hero">
+<div class="band">
+<h1>Arrakis Colonies</h1>
+<p>Crash in the deep desert, find water, swear an oath to a faction and grow a colony with your friends while the worms circle outside.</p>
+<div class="go"><a href="https://discord.gg/n4HpGjGFJe">Join the Discord</a><a href="https://github.com/benjibossk/arrakis-colonies">View on GitHub</a></div>
+</div>
+<img src="curseforge/img/colony.jpg" alt="A desert colony with blue domes, awnings and citizens in the street">
+</header>
+
+<main>
+<section class="band" id="desert"><div class="in two">
+<div><img src="curseforge/img/sandworm.jpg" alt="A giant sandworm bursting out of the sand" loading="lazy">
+<h2>Survive the open sand</h2>
+<p>Heat and thirst kill. Put on a stillsuit, carry water and look for shade. Sandworms hunt on the open sand: stay on the rock, or be quick.</p></div>
+<div><img src="curseforge/img/spice.jpg" alt="A player and a buggy in an orange spice field" loading="lazy">
+<h2>Harvest the spice</h2>
+<p>Drive out to a spice field, gather what you can and leave before something hears you. Trade it, or spend it on a Guild fare.</p></div>
+</div></section>
+
+<section class="band rock" id="factions"><div class="in">
+<h2>Six factions, one oath</h2>
+<p>Swear your oath in the quest book. Reputation unlocks trades and gear. Each faction has its own people, armour, weapons, banners, camps and quest chapter.</p>
+<div class="houses">
+<img src="curseforge/img/house_at.jpg" alt="House Atreides: honour, duty and loyalty" loading="lazy">
+<img src="curseforge/img/house_hk.jpg" alt="House Harkonnen: industry, fear and profit" loading="lazy">
+<img src="curseforge/img/house_fr.jpg" alt="The Fremen: the desert is their home" loading="lazy">
+<img src="curseforge/img/house_co.jpg" alt="House Corrino: the throne and its soldiers" loading="lazy">
+<img src="curseforge/img/house_ct.jpg" alt="The Smugglers: everything has a price" loading="lazy">
+<img src="curseforge/img/house_bg.jpg" alt="Bene Gesserit: patience, plans and the voice" loading="lazy">
+</div></div></section>
+
+<section class="band" id="gear"><div class="in">
+<h2>Arm up, ride out, take off</h2>
+<p>Pay the Guild in Solari or spice to visit Caladan, Giedi Prime and Kaitain. Ships you build with Create Aeronautics fly within a planet; only the Guild travels between worlds.</p>
+<div class="kit">
+<div><img src="curseforge/img/gear.jpg" alt="Weapons and armour of the six factions" loading="lazy"><h3>Weapons and armour</h3></div>
+<div><img src="curseforge/img/ships.jpg" alt="Faction ships: Spacing Guild, Atreides, Harkonnen, Corrino and Smugglers" loading="lazy"><h3>Faction ships</h3></div>
+<div><img src="curseforge/img/vehicles.jpg" alt="Vehicles: sandbike, dune buggy and ornithopter" loading="lazy"><h3>Sandbike, buggy, ornithopter</h3></div>
+</div></div></section>
+
+<section class="band spice" id="status"><div class="in two">
+<div><h2>Not released yet</h2>
+<p>Version 0.1.0 will be a first public beta on CurseForge. The release date will be announced on Discord.</p>
+<p>You will need Minecraft 1.21.1 through the CurseForge App, and 8 GB of memory for the pack.</p></div>
+<div><h3>What to expect from the beta</h3>
+<ul>
+<li>House Harkonnen is the most detailed faction. The others still need polish.</li>
+<li>The other planets have terrain, a port and local dangers, but few buildings.</li>
+<li>The quest book is in 11 languages. The translations need review by native speakers.</li>
+<li>Ship flight has not been fully tested in survival yet.</li>
+<li>Performance with many players has not been measured.</li>
+</ul></div>
+</div></section>
+
+<section class="band" id="join"><div class="in two">
+<div><h2>Help build it</h2>
+<p>We are looking for builders, mappers, artists, translators and testers. Pick an open task, or show us what you made.</p>
+<div class="go"><a href="https://github.com/benjibossk/arrakis-colonies/issues">Open tasks</a><a href="https://github.com/benjibossk/arrakis-colonies/blob/main/CONTRIBUTING.md">How to contribute</a></div></div>
+<div><h2>Talk to us</h2>
+<p>Ask a question, suggest an idea or share a build in the GitHub discussions. For a quick answer, use Discord.</p>
+<div class="go"><a href="https://github.com/benjibossk/arrakis-colonies/discussions">Discussions</a><a href="https://discord.gg/n4HpGjGFJe">Discord</a></div></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+<p><strong>Unofficial fan project.</strong> Not affiliated with, endorsed by or sponsored by Herbert Properties, Legendary Entertainment or any other rights holder of Dune.</p>
+<p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+<p>The pack is built on the work of many mod authors, including DuneCraft, MineColonies and Create. See the <a href="https://github.com/benjibossk/arrakis-colonies/blob/main/pack/licenses/THIRD-PARTY.txt">full credits and licences</a>.</p>
+</div></footer>
+</body>
+</html>
