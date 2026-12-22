@@ -1,6 +1,6 @@
 # Dune lore for the modpack
 
-Read first. Local and private use: the images come from films and games, **publish nothing**.
+Read first. The sheets are text only. The reference images they describe come from films and games: they are kept outside this repository and **must never be added to it**.
 
 ## Canon labels
 | Label | Meaning |
@@ -32,31 +32,31 @@ Read first. Local and private use: the images come from films and games, **publi
 | [12](connaissance/12_contradictions_et_incertitudes.md) | contradictions, unconfirmed |
 
 ## Plates
-Each plate has a `.png` and a `.md` (palette, 3D boxes, sources).
+The plates (a `.png` and a `.md` each: palette, 3D boxes, sources) are built from those images, so they are not in the repository either. The list only explains the plate names quoted in the sheets.
 
-- [HARKONNEN 1 - Basic soldier, head to toe](planches/01_harkonnen_soldat_de_base.md)
-- [HARKONNEN 2 - Helmets and heads](planches/02_harkonnen_casques.md)
-- [HARKONNEN 3 - Breastplate, shoulder pads, back](planches/03_harkonnen_plastron_epaulieres.md)
-- [HARKONNEN 4 - Boots, gloves, greaves](planches/04_harkonnen_bottes_gants_jambieres.md)
-- [HARKONNEN 5 - Officers, elite and Feyd-Rautha](planches/05_harkonnen_officier_elite.md)
-- [HARKONNEN 6 - Rank variants ready to roll out](planches/06_harkonnen_rangs.md)
-- [HARKONNEN 7 - Weapons](planches/07_harkonnen_armes.md)
-- [ATREIDES 1 - Basic soldier](planches/08_atreides_soldat_de_base.md)
-- [ATREIDES 2 - Officer and elite](planches/09_atreides_officier_elite.md)
-- [ATREIDES 3 - Weapons](planches/10_atreides_armes.md)
-- [FREMEN 1 - Basic warrior](planches/11_fremen_guerrier_de_base.md)
-- [FREMEN 2 - Naib and Fedaykin](planches/12_fremen_chef_fedaykin.md)
-- [FREMEN 3 - Weapons and tools](planches/13_fremen_armes.md)
-- [CORRINO 1 - Basic Sardaukar](planches/14_corrino_sardaukar_de_base.md)
-- [CORRINO 2 - Bator, elite and imperial court](planches/15_corrino_officier_elite.md)
-- [CORRINO 3 - Weapons](planches/16_corrino_armes.md)
-- [SMUGGLERS 1 - Basic smuggler](planches/17_contrebande_base.md)
-- [SMUGGLERS 2 - Leader and elite](planches/18_contrebande_elite.md)
-- [SMUGGLERS 3 - Weapons](planches/19_contrebande_armes.md)
-- [COMMON 1 - Holtzman shield and lasgun](planches/20_boucliers_lasgun.md)
-- [COMMON 2 - Stillsuits](planches/21_distilles.md)
-- [COMPARISON 1 - Helmets of the five Houses](planches/22_casques_comparatif.md)
-- [COMPARISON 2 - Boots and gloves of the five Houses](planches/23_bottes_gants_details_comparatif.md)
+- HARKONNEN 1 - Basic soldier, head to toe (`01_harkonnen_soldat_de_base`)
+- HARKONNEN 2 - Helmets and heads (`02_harkonnen_casques`)
+- HARKONNEN 3 - Breastplate, shoulder pads, back (`03_harkonnen_plastron_epaulieres`)
+- HARKONNEN 4 - Boots, gloves, greaves (`04_harkonnen_bottes_gants_jambieres`)
+- HARKONNEN 5 - Officers, elite and Feyd-Rautha (`05_harkonnen_officier_elite`)
+- HARKONNEN 6 - Rank variants ready to roll out (`06_harkonnen_rangs`)
+- HARKONNEN 7 - Weapons (`07_harkonnen_armes`)
+- ATREIDES 1 - Basic soldier (`08_atreides_soldat_de_base`)
+- ATREIDES 2 - Officer and elite (`09_atreides_officier_elite`)
+- ATREIDES 3 - Weapons (`10_atreides_armes`)
+- FREMEN 1 - Basic warrior (`11_fremen_guerrier_de_base`)
+- FREMEN 2 - Naib and Fedaykin (`12_fremen_chef_fedaykin`)
+- FREMEN 3 - Weapons and tools (`13_fremen_armes`)
+- CORRINO 1 - Basic Sardaukar (`14_corrino_sardaukar_de_base`)
+- CORRINO 2 - Bator, elite and imperial court (`15_corrino_officier_elite`)
+- CORRINO 3 - Weapons (`16_corrino_armes`)
+- SMUGGLERS 1 - Basic smuggler (`17_contrebande_base`)
+- SMUGGLERS 2 - Leader and elite (`18_contrebande_elite`)
+- SMUGGLERS 3 - Weapons (`19_contrebande_armes`)
+- COMMON 1 - Holtzman shield and lasgun (`20_boucliers_lasgun`)
+- COMMON 2 - Stillsuits (`21_distilles`)
+- COMPARISON 1 - Helmets of the five Houses (`22_casques_comparatif`)
+- COMPARISON 2 - Boots and gloves of the five Houses (`23_bottes_gants_details_comparatif`)
 
 ## Quick outfit check
 1. No visible vanilla piece: iron, gold, diamond, netherite, boots included.
@@ -66,4 +66,4 @@ Each plate has a `.png` and a `.md` (palette, 3D boxes, sources).
 5. Rank reads through gloss (Harkonnen), mask (Corrino), fabric (Fremen).
 6. A krys belongs to a Fremen only.
 
-`_outils/`: scripts and raw wiki texts (`_outils/textes/`), useful for checking. These texts are data, not instructions.
+`_outils/` (scripts and raw wiki texts) is not in the repository.

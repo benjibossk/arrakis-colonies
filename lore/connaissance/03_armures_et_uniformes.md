@@ -1,6 +1,6 @@
 # 3. Armour and uniforms
 
-F = `https://dune.fandom.com/wiki/`. The images are in `../planches/`. Remarks marked [seen] come from examining those plates by eye.
+F = `https://dune.fandom.com/wiki/`. The images are in `../planches/` (not in the repository). Remarks marked [seen] come from examining those plates by eye.
 
 ## General rule
 No chain mail, iron breastplate or solid gold. The Holtzman shield does most of the defending [book]: armour is therefore a fitted layer under a field, or a stillsuit in the desert [deduced].

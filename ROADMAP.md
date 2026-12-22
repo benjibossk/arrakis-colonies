@@ -88,7 +88,8 @@ Legend: [x] done and verified in game, [~] done but to be verified or incomplete
 - [~] Preparation repository D:\Dev\dune-modpack-github: cleaned copy, README (EN/FR), CONTRIBUTING, AI guide (ai/ folder), visuals in progress
 - [x] RCON password in an environment variable (DUNE_RCON_PASSWORD) in tools/
 - [ ] Replace the 5 pillager textures derived from MineColonies (ARR) and 4 Minecraft villager textures
-- [ ] Sort the film images in lore/ (not publishable), check the licence of the 363 Space Wars/Fortress plans
+- [x] Film images in lore/: none in the repository or its history, only text sheets. Keep it that way
+- [x] 363 Space Wars/Fortress plans: none in the repository or its history, and no structure we ship comes from them ([docs/STRUCTURE_SOURCES.md](docs/STRUCTURE_SOURCES.md)). Their licence was not checked: do not import one before it is
 - [ ] User decisions: neutral project name, licences (GPL-3.0 code, CC BY-SA 4.0 assets), contact, online-mode/whitelist, sandworm (LGPL-3.0)
 - [ ] Explicit user agreement BEFORE creating the GitHub repository and pushing
 - [ ] CurseForge: not as it stands (licences, name), to revisit after cleanup
