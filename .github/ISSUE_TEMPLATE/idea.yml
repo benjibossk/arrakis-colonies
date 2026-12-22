@@ -1,0 +1,24 @@
+name: Idea or feature
+description: Suggest something to add or change
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should be added or changed, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Sketches, screenshots or examples you made or have the right to share. No images from films, wikis or other mods.
+    validations:
+      required: false
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Taking part
+      options:
+        - label: I would like to work on it

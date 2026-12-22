@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: GitHub Discussions
+    url: https://github.com/benjibossk/arrakis-colonies/discussions
+    about: Open questions and longer conversations.
   - name: Join the Discord
     url: https://discord.gg/n4HpGjGFJe
     about: Questions, ideas, work in progress, or finding a task to help with.

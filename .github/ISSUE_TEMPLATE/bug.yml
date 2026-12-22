@@ -1,0 +1,46 @@
+name: Bug report
+description: Something is broken or does not behave as expected
+title: "[bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Remove IP addresses, player names and personal paths before you submit.
+        In game, `/bug <what happened>` gives you a prefilled report.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Pack version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Single player or server
+      options:
+        - Single player
+        - Server
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Relevant part of latest.log
+      render: text
+    validations:
+      required: false

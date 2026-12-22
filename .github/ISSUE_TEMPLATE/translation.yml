@@ -1,0 +1,20 @@
+name: Translation
+description: Report a wrong translation or offer a new language
+title: "[translation] "
+labels: [translation]
+body:
+  - type: input
+    id: locale
+    attributes:
+      label: Language
+      description: Minecraft locale code.
+      placeholder: es_es
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should change
+      description: The text shown, where you saw it and what it should say. For a new language, say what you plan to translate.
+    validations:
+      required: true
