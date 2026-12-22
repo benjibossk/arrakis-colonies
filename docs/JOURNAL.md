@@ -101,3 +101,10 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - `dune:giedi_factory`: a long hall between two drums, three ribbed furnace towers that burn at the top, a round machine in the middle, work bays, gantries and lava mouths behind bars.
 - Same sizes, floor heights, guards, chests and banners as before (compared one by one), so no script changes. The three functions moved from `gen_structures.py` to `gen_places.py`.
 - Checked: rendered from several sides and inside, block states against the pack, every guard and chest can be reached on foot. Not tested in game. Places already generated in a world keep their old look.
+
+## 2026-12-22 — Desert gear in 3D
+
+- New `tools/objets_dune.py`: sixteen flat 16x16 icons become real 3D models with their own painted atlas (thumper, literjon, maker hook, plasteel, shield belt, water ring, sealed crate, solari, four schematics, spice pouch, spice fuel, hunter-seeker, windtrap). It also renders the contact sheet offline (`--preview`).
+- The windtrap block has recessed louvres on four sides, a water gauge and a vented roof; it is now `.notSolid()` so the inner faces are lit. The hunter-seeker keeps its flight axis.
+- Atlases live in `textures/item/obj/` and `textures/block/obj/`; the old flat icons are kept.
+- Checked: offline renders (icon at full size and 32 px, three views), CI and translation checks. Not tested in game.

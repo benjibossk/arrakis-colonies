@@ -42,6 +42,7 @@ StartupEvents.registry('item', e => {
 StartupEvents.registry('block', e => {
   e.create('dune:windtrap').displayName('Windtrap')
     .soundType('metal').hardness(3).resistance(6).requiresTool(true)
+    .notSolid() // recessed louvres: light must reach the inner faces
     .tagBlock('minecraft:mineable/pickaxe')
   // Drum sand: resonates underfoot and calls the worm. Soft sand: you sink into it.
   e.create('dune:drum_sand').displayName('Drum Sand')

@@ -205,6 +205,14 @@ file = "kubejs/assets/dune/lang/zh_cn.json"
 hash = "90c19d35bb0248113d91c344a5f438153ec05f5839288e9dc44f852b96dbdba7"
 
 [[files]]
+file = "kubejs/assets/dune/models/block/windtrap.json"
+hash = "1d6b6a6f1033caa99122dade1bdbe7afbfecd9f514a1df7ecf49d0b7b9020556"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/contraband_crate.json"
+hash = "12741aaed50e8073733cdd32f6ae1e756d0fff42357747f6b495f2e56708e8dc"
+
+[[files]]
 file = "kubejs/assets/dune/models/item/etendard_atreides.json"
 hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
 
@@ -269,8 +277,12 @@ file = "kubejs/assets/dune/models/item/fusil_pistolet_harkonnen.json"
 hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
 
 [[files]]
+file = "kubejs/assets/dune/models/item/holtzman_shield.json"
+hash = "1cb7b8fdf1c1712d7f8aacbeb840f75cbe069a16d39d700fd14e4a23a4e26732"
+
+[[files]]
 file = "kubejs/assets/dune/models/item/hunter_seeker.json"
-hash = "463fe21ffb09f81735efb46b0e9e7625c32bdd78f75279508f2a77979c5fa6b2"
+hash = "c0455224807f97f7bdb802fbc0f47dadd3dc35115b8f4f292ceb0d13a817f939"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/lame_atreides.json"
@@ -301,6 +313,14 @@ file = "kubejs/assets/dune/models/item/lame_sardaukar.json"
 hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
 
 [[files]]
+file = "kubejs/assets/dune/models/item/literjon.json"
+hash = "27390d60f2db9f54c61f6374c3ebe928d65cb933f642365426f7e2c8a6935bd9"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/maker_hook.json"
+hash = "a6734c9271591240ba3f24fe2b6d46bd68b082e48e6a1c951acf54d64a8ed813"
+
+[[files]]
 file = "kubejs/assets/dune/models/item/mat_atreides.json"
 hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
 
@@ -323,6 +343,38 @@ hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
 [[files]]
 file = "kubejs/assets/dune/models/item/mat_harkonnen.json"
 hash = "3788bedf28bb6230c01f38936c155a2f3a90e6fce0ceeb335bf7f70f2bcaee9c"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/plasteel_sheet.json"
+hash = "f32544cef8c4fe2a51f5b385fc48253f722d94854b351a42a7969ea2cacbf421"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/schematic_carryall.json"
+hash = "29d2b387f6e1edbaab62f57703c8d0012f143db752fe805dbaae18ca51a973eb"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/schematic_guild.json"
+hash = "1819b37a3896a447e3895d836d8fb53a22bb4105c4df678db100a72c901f8612"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/schematic_harvester.json"
+hash = "707fc53e2729c89e50307784a82e47ff1b34d094c12af90a1acaeff2ec059da9"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/schematic_ornithopter.json"
+hash = "04cc4c0cd16d828c7a287b871ac0d11c4fde58b12ca8a7e08c163c9574bb8ae4"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/solari.json"
+hash = "c997233075cff141809361a7835d69d48f5813203d258620fce1c2d74e3bf7b7"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/thumper.json"
+hash = "423f88a7ba34725c110c297acff6bc7566cb69e1a341b2bdd592ea6a46ed952b"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/water_ring.json"
+hash = "34b64135aa973ac68175feca65f7225d3dce3a26cbc6169d4299185dba4cae21"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/de_de/categories/coop.json"
@@ -901,6 +953,10 @@ file = "kubejs/assets/dune/textures/block/drum_sand.png"
 hash = "10f2d4bacd246b97fe74e8ae9ef3b29112c9693d98e236d1d1882e12594d7721"
 
 [[files]]
+file = "kubejs/assets/dune/textures/block/obj/windtrap.png"
+hash = "4626ca8d7e3ab7b9c966aae5bec3e11f522e7844f16bc05a702f0a1dbe31161f"
+
+[[files]]
 file = "kubejs/assets/dune/textures/block/soft_sand.png"
 hash = "75540854103e143da431d65ad023a2c6bc98438c55634e87198109d370c7ed9a"
 
@@ -1177,6 +1233,58 @@ file = "kubejs/assets/dune/textures/item/maker_hook.png"
 hash = "d38893eb048bee28cfc496bc8f173f19b64afa50623b5e0e2939b979d96404ca"
 
 [[files]]
+file = "kubejs/assets/dune/textures/item/obj/contraband_crate.png"
+hash = "b1f52430cd4bd2fb1b24fb69a41a30799fa61ec236b28ec568c4fe627333811e"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/holtzman_shield.png"
+hash = "ee3a827bcb7e471809952e9e0e861307ef37f705a8c99cc1d537545c4a3826bf"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/hunter_seeker.png"
+hash = "9100cb7314a971705e52fc7234fb62f9271cf5c383cba862b32d3c7729e5d2ae"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/literjon.png"
+hash = "0ffc1b99da018a528fb2a689a5c637dc0059f7776fca6d44ea65ff2f19b2f400"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/maker_hook.png"
+hash = "f7e2bdaea6722b883f1853b37f5d88f621d15bcf2e941ac127a798ad46fefbb9"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/plasteel_sheet.png"
+hash = "87e4f436325d342e06d1a2a42338829cf74b50a68da63c18c4a6ce0b34f6b798"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/schematic_carryall.png"
+hash = "5c27aa35308a7853e92eb4ce2c54a980c3711acff021d9c641a85e5ae5208ef5"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/schematic_guild.png"
+hash = "9af9b07ecdda8df1eac2ba22646e3f9331d2e6b32dfd13857537b81ce65ffed6"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/schematic_harvester.png"
+hash = "af33224273f45597ec4398fe7e08548b522ea99e8c37b82a86839950820a3931"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/schematic_ornithopter.png"
+hash = "36f9cbaccda1960df37a33be02195f624db10691b0457dc01e9022d8c5364c71"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/solari.png"
+hash = "61016c9f5901f69e6dcdda8e57af53bd9047282bbbd7f4b4ba8caaa564d071c9"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/thumper.png"
+hash = "f76eceebab64d113ebdfabf6c4f6e3d050face9d69d51b42bff698b09458a054"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/water_ring.png"
+hash = "12058865a1021329768786ded8c749fa7f68db2b57d63244ab72466c50f21a49"
+
+[[files]]
 file = "kubejs/assets/dune/textures/item/plasteel_sheet.png"
 hash = "05545626eac30969e178cb93a872f532da3365d7ebbfd1fa138cc3ae101dfc48"
 
@@ -1449,6 +1557,14 @@ file = "kubejs/assets/dune_voyages/lang/zh_cn.json"
 hash = "38ae329b273d631e7e4b65e1995c6d141a274c4aeb8f7d2b30fd135a95bde58d"
 
 [[files]]
+file = "kubejs/assets/dunemm/models/item/spice.json"
+hash = "08f927b3a7e6cd14bd5cb7dba43b1e71c173a2ae74e0f931e3a2d6e52ab81466"
+
+[[files]]
+file = "kubejs/assets/dunemm/models/item/spice_fuel.json"
+hash = "661d324c37e540375aa3e69d43dc427834383d72470cb17338bb7a83cac75271"
+
+[[files]]
 file = "kubejs/assets/dunemm/textures/block/spice_block.png"
 hash = "2f8e9e79d42e696a556ba9a7b98b8558198680d4f1dc1eb49feceb3fd94feb36"
 
@@ -1475,6 +1591,14 @@ hash = "3e92ec15fd1415664dcca8d175a91afcee7e0b17502909c814bbd22d13c8650d"
 [[files]]
 file = "kubejs/assets/dunemm/textures/block/spiced_farmsand_top.png"
 hash = "dc930055ca3d48e1fc2658e81fb2b0bd1dba9bc340302493adb6b052eb872bfa"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/item/obj/spice.png"
+hash = "bb0a9cbedb430434737576d7d5fe32e1eff01c07a17c60340682075a4006a093"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/item/obj/spice_fuel.png"
+hash = "b521b4923349b0e932245bddf413f70432d922261a9beb872a496f860f89581f"
 
 [[files]]
 file = "kubejs/assets/dunemm/textures/item/spice.png"
@@ -13566,7 +13690,7 @@ hash = "bec952cf2df953cc974535563f7bee7a360c867d606d4211155cc753ab323697"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_items.js"
-hash = "44afe3ae29867d4a4417dba9de0d604843329b38efae4be8ca1b501edd18a66d"
+hash = "f0cb5468a63c235e82c959ce87fea333c8caa032b6222fe5f4bee79ed10c5744"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_schematics.js"
