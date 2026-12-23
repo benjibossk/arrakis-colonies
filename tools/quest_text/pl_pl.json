@@ -556,5 +556,38 @@
  "cf_harkonnen/subtitle": "Historia: Ród Harkonnenów. Przyjaciele mogą pomóc.",
  "cf_corrino/subtitle": "Historia: Ród Corrinów. Przyjaciele mogą pomóc.",
  "cf_smugglers/subtitle": "Historia: Przemytnicy. Przyjaciele mogą pomóc.",
- "cf_bene_gesserit/subtitle": "Historia: Zgromadzenie Bene Gesserit. Przyjaciele mogą pomóc."
+ "cf_bene_gesserit/subtitle": "Historia: Zgromadzenie Bene Gesserit. Przyjaciele mogą pomóc.",
+ "c00h": "Świat rodzinny",
+ "c00h/atreides_meet": [
+  "Rozkazy z Kaladanu",
+  "Porozmawiaj z oficerem Atrydów za ladą Gildii w porcie kosmicznym na Kaladanie."
+ ],
+ "c00h/atreides_ship": [
+  "Statek na Arrakis",
+  "Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."
+ ],
+ "c00h/harkonnen_meet": [
+  "Rozkazy z Giedi Prime",
+  "Porozmawiaj z oficerem Harkonnenów za ladą Gildii w porcie kosmicznym na Giedi Prime."
+ ],
+ "c00h/harkonnen_ship": [
+  "Statek na Arrakis",
+  "Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."
+ ],
+ "c00h/corrino_meet": [
+  "Wola Imperatora",
+  "Porozmawiaj z baszarem Sardaukarów za ladą Gildii w porcie kosmicznym na Kaitain."
+ ],
+ "c00h/corrino_ship": [
+  "Statek na Arrakis",
+  "Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."
+ ],
+ "c00h/bene_gesserit_meet": [
+  "Słowo Zgromadzenia",
+  "Porozmawiaj z Matką Wielebną za ladą Gildii w porcie kosmicznym na Kaitain."
+ ],
+ "c00h/bene_gesserit_ship": [
+  "Statek na Arrakis",
+  "Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."
+ ]
 }

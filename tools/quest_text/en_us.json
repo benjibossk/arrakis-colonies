@@ -556,5 +556,38 @@
  "cf_harkonnen/subtitle": "Story of House Harkonnen. Your friends may help.",
  "cf_corrino/subtitle": "Story of House Corrino. Your friends may help.",
  "cf_smugglers/subtitle": "Story of the Smugglers. Your friends may help.",
- "cf_bene_gesserit/subtitle": "Story of the Bene Gesserit Sisterhood. Your friends may help."
+ "cf_bene_gesserit/subtitle": "Story of the Bene Gesserit Sisterhood. Your friends may help.",
+ "c00h": "The Home World",
+ "c00h/atreides_meet": [
+  "Orders from Caladan",
+  "Speak to the Atreides Officer, behind the Guild counter of the Caladan spaceport."
+ ],
+ "c00h/atreides_ship": [
+  "The Ship to Arrakis",
+  "Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."
+ ],
+ "c00h/harkonnen_meet": [
+  "Orders from Giedi Prime",
+  "Speak to the Harkonnen Officer, behind the Guild counter of the Giedi Prime spaceport."
+ ],
+ "c00h/harkonnen_ship": [
+  "The Ship to Arrakis",
+  "Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."
+ ],
+ "c00h/corrino_meet": [
+  "The Will of the Emperor",
+  "Speak to the Sardaukar Bashar, behind the Guild counter of the Kaitain spaceport."
+ ],
+ "c00h/corrino_ship": [
+  "The Ship to Arrakis",
+  "Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."
+ ],
+ "c00h/bene_gesserit_meet": [
+  "The Word of the Sisterhood",
+  "Speak to the Reverend Mother, behind the Guild counter of the Kaitain spaceport."
+ ],
+ "c00h/bene_gesserit_ship": [
+  "The Ship to Arrakis",
+  "Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."
+ ]
 }

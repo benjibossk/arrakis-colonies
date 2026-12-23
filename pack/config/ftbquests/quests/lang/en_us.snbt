@@ -18,6 +18,7 @@
 	chapter.49E8F76092D28E8E.title: "Machines of Dune"
 	chapter.59B5FC3F6ECEAAEF.chapter_subtitle: ["Story of House Corrino. Your friends may help."]
 	chapter.59B5FC3F6ECEAAEF.title: "Corrino: The Emperor's Hand"
+	chapter.5D1648EAE8943D3D.title: "The Home World"
 	chapter.674E4FBBC1839779.chapter_subtitle: ["Story of House Harkonnen. Your friends may help."]
 	chapter.674E4FBBC1839779.title: "Harkonnen: The Baron's Fist"
 	chapter.675F3E24D587BD33.title: "The Spice"
@@ -33,6 +34,8 @@
 	quest.04031629292ED53D.title: "Andesite Alloy"
 	quest.04F5C5CAE47AF635.quest_desc: ["The house shields fail from within. Harkonnen troopers and Sardaukar in borrowed colours fall on Arrakeen. Break both."]
 	quest.04F5C5CAE47AF635.title: "Yueh's Betrayal"
+	quest.0A71892E3C4E6F25.quest_desc: ["Speak to the Atreides Officer, behind the Guild counter of the Caladan spaceport."]
+	quest.0A71892E3C4E6F25.title: "Orders from Caladan"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Fast, light, one seat. Feed it coal with a right-click. Sand still carries the noise of an engine: keep moving, and stop on rock."]
 	quest.0AEDCF96C0EEF774.title: "The Sandbike"
 	quest.0B0C32145C64C61F.quest_desc: ["Transform the poison within and wake the memories of those before you. Bring a great weight of spice."]
@@ -101,6 +104,8 @@
 	quest.27136BDC7CD1F219.title: "The Sisterhood's Interest"
 	quest.2837C0A74761E1D4.quest_desc: ["Come home and fill the holds. Arrakis is the only world that matters to the Imperium."]
 	quest.2837C0A74761E1D4.title: "Return to Dune"
+	quest.2947441EF989F3A0.quest_desc: ["Speak to the Sardaukar Bashar, behind the Guild counter of the Kaitain spaceport."]
+	quest.2947441EF989F3A0.title: "The Will of the Emperor"
 	quest.2A6E41F09B7C35D8.quest_desc: ["Find a Harkonnen fortress in the deep desert or on the salt flats and kill its Warden. His shield stops arrows and fast blows: sneak to strike slowly. Five slow blows bring the shield down for ten seconds. Come as a team."]
 	quest.2A6E41F09B7C35D8.title: "The Warden"
 	quest.2B3718F6F2A6603F.quest_desc: ["A smuggler who runs dry dies rich. Lay in water for the crew."]
@@ -147,6 +152,8 @@
 	quest.42FCBD586FCA80AC.title: "Friends in the Desert"
 	quest.43AB77D6BD67D68D.quest_desc: ["A needle at the throat and a hand in the box: are you human? Hold the poisoned needle and do not flinch."]
 	quest.43AB77D6BD67D68D.title: "The Test"
+	quest.463F8001169ACF83.quest_desc: ["Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."]
+	quest.463F8001169ACF83.title: "The Ship to Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Build a windtrap together: it condenses moisture from the air. It is the heart of the team's camp."]
 	quest.46A2113649BA3F89.title: "The Windtrap"
 	quest.46C23584AD4D3127.quest_desc: ["Difficulty: 2 of 5, normal", "Advantages: a Sardaukar blade; caravans from the Harkonnen and the Bene Gesserit", "Handicaps: the Atreides, the Fremen and the Smugglers are closed to you", "For whom: those who like power and the court", "", "The Padishah Emperor rules through fear of his Sardaukar. Serve the Golden Lion throne and keep the spice flowing. Harkonnen are allies; Atreides, Fremen and Smugglers are enemies."]
@@ -163,6 +170,8 @@
 	quest.4C0B0D9C67D8E9F0.title: "The Carryall"
 	quest.4D86A801E9B36E3B.quest_desc: ["Old legends, carefully seeded, open sietch doors. Light the lamps the prophecy speaks of."]
 	quest.4D86A801E9B36E3B.title: "The Missionaria Protectiva"
+	quest.4E713A32DE4618B1.quest_desc: ["Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."]
+	quest.4E713A32DE4618B1.title: "The Ship to Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Take a contract from the smuggler boss at the Arrakis spaceport, then hand the sealed crate to the contact on another planet. Off Caladan, the troops may search you."]
 	quest.4E7A19C5D2083B6F.title: "No Questions Asked"
 	quest.5150DF55B07BFDEB.quest_desc: ["House Atreides does not hide forever. Kill the captain of a Harkonnen camp."]
@@ -179,14 +188,20 @@
 	quest.524461CDE1B45518.title: "Gurney Halleck's Lessons"
 	quest.52EC49A887FDB1B3.quest_desc: ["Six powers fight for Arrakis. Swear to ONE: your oath opens its story and closes the others. Fremen, Atreides, Harkonnen, Corrino, Smugglers or Bene Gesserit.", "Take your time: near the wreck, nothing can hurt you until you have sworn."]
 	quest.52EC49A887FDB1B3.title: "Six Paths"
+	quest.534BE495F6FD660B.quest_desc: ["Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."]
+	quest.534BE495F6FD660B.title: "The Ship to Arrakis"
 	quest.54F1CDF697D42CEB.quest_desc: ["Sardaukar wear no colours when they fight for the Baron. Find a Corrino camp, cut down the guard and their commander."]
 	quest.54F1CDF697D42CEB.title: "The Emperor's Terror"
 	quest.551480956109B486.quest_desc: ["Join the other worlds of the Imperium."]
 	quest.551480956109B486.title: "The Long Haul"
+	quest.55E77C75731F3640.quest_desc: ["Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."]
+	quest.55E77C75731F3640.title: "The Ship to Arrakis"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, the planetologist, dreamed of a green Arrakis: windtraps, planted dunes, water hidden in the sietch basins."]
 	quest.5826790906A50705.title: "Kynes' Dream"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Close an envelope above the burner and wire the throttle lever to it. Smart propellers only push upwards: to move forward, use andesite propellers turned by an engine.", "Glue everything with super glue: whatever is not glued stays on the ground. Stand on the deck, then pull the assembler lever.", "Raise the throttle gently and watch out for the mesas. To land, lower it step by step: cutting it at once drops the ship."]
 	quest.5A3C71E94D0B8F26.title: "First Flight"
+	quest.5A3F4508B22A5FD9.quest_desc: ["Speak to the Reverend Mother, behind the Guild counter of the Kaitain spaceport."]
+	quest.5A3F4508B22A5FD9.title: "The Word of the Sisterhood"
 	quest.5A4591F8A987D04A.quest_desc: ["The Harkonnen hunt the Fremen like game. Find their war camp and strike its troopers at night."]
 	quest.5A4591F8A987D04A.title: "Raid on the Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Send the tribute to the Harkonnen black world. The Baron rewards those who deliver."]
@@ -259,6 +274,8 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Unlocks the adjustable burner and the winch (deployer on a blaze burner or a rope pulley)."]
 	quest.7EEEF101901E719A.title: "Schematic: Carryall"
+	quest.7F0349AA996F6BAF.quest_desc: ["Speak to the Harkonnen Officer, behind the Guild counter of the Giedi Prime spaceport."]
+	quest.7F0349AA996F6BAF.title: "Orders from Giedi Prime"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Find Carthag: the Guild agent on Arrakis gives its coordinates. Carry out four orders for the officer in the citadel, one per day at most. The fourth earns a Harkonnen rifle."]
 	quest.7F24C1E83A6D0B95.title: "Orders from Carthag"
 	quest.7F8E70B9B8C389CE.quest_desc: ["Eight water rings: each one remembers someone. The desert gives nothing back, so the tribe keeps count."]

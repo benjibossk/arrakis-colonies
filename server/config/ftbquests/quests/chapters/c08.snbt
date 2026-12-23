@@ -6,7 +6,7 @@
 	icon: { id: "minecraft:spyglass" }
 	id: "3E2C211B44A2F821"
 	images: [ ]
-	order_index: 16
+	order_index: 17
 	quest_links: [ ]
 	quests: [
 		{

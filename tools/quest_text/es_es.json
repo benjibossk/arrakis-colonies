@@ -556,5 +556,38 @@
  "cf_harkonnen/subtitle": "Historia: Casa Harkonnen. Tus amigos pueden ayudar.",
  "cf_corrino/subtitle": "Historia: Casa Corrino. Tus amigos pueden ayudar.",
  "cf_smugglers/subtitle": "Historia: Contrabandistas. Tus amigos pueden ayudar.",
- "cf_bene_gesserit/subtitle": "Historia: Hermandad Bene Gesserit. Tus amigos pueden ayudar."
+ "cf_bene_gesserit/subtitle": "Historia: Hermandad Bene Gesserit. Tus amigos pueden ayudar.",
+ "c00h": "El mundo natal",
+ "c00h/atreides_meet": [
+  "Órdenes de Caladan",
+  "Habla con el oficial Atreides, detrás del mostrador de la Cofradía en el puerto espacial de Caladan."
+ ],
+ "c00h/atreides_ship": [
+  "La nave a Arrakis",
+  "Toma la nave gratuita a Arrakis: haz clic en el botón del chat o pregunta en el mostrador de la Cofradía. Puedes salir enseguida o mirar primero los alrededores. Un compañero ya instalado en Arrakis puede acogerte."
+ ],
+ "c00h/harkonnen_meet": [
+  "Órdenes de Giedi Prime",
+  "Habla con el oficial Harkonnen, detrás del mostrador de la Cofradía en el puerto espacial de Giedi Prime."
+ ],
+ "c00h/harkonnen_ship": [
+  "La nave a Arrakis",
+  "Toma la nave gratuita a Arrakis: haz clic en el botón del chat o pregunta en el mostrador de la Cofradía. Puedes salir enseguida o mirar primero los alrededores. Un compañero ya instalado en Arrakis puede acogerte."
+ ],
+ "c00h/corrino_meet": [
+  "La voluntad del Emperador",
+  "Habla con el Bashar Sardaukar, detrás del mostrador de la Cofradía en el puerto espacial de Kaitain."
+ ],
+ "c00h/corrino_ship": [
+  "La nave a Arrakis",
+  "Toma la nave gratuita a Arrakis: haz clic en el botón del chat o pregunta en el mostrador de la Cofradía. Puedes salir enseguida o mirar primero los alrededores. Un compañero ya instalado en Arrakis puede acogerte."
+ ],
+ "c00h/bene_gesserit_meet": [
+  "La palabra de la Hermandad",
+  "Habla con la Reverenda Madre, detrás del mostrador de la Cofradía en el puerto espacial de Kaitain."
+ ],
+ "c00h/bene_gesserit_ship": [
+  "La nave a Arrakis",
+  "Toma la nave gratuita a Arrakis: haz clic en el botón del chat o pregunta en el mostrador de la Cofradía. Puedes salir enseguida o mirar primero los alrededores. Un compañero ya instalado en Arrakis puede acogerte."
+ ]
 }

@@ -1,0 +1,109 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "c00h"
+	group: ""
+	icon: { id: "dune:etendard_atreides" }
+	id: "5D1648EAE8943D3D"
+	images: [ ]
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["35335908BEAF13D9"]
+			id: "0A71892E3C4E6F25"
+			rewards: [
+				{ count: 8, id: "0AFA4432330F1229", item: { count: 1, id: "minecraft:bread" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_atreides" }, id: "2558BA7714CB2ECD", type: "custom" }
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["35335908BEAF13D9"]
+			id: "463F8001169ACF83"
+			rewards: [
+				{ count: 10, id: "66B1D5086AFEAC2F", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dunemm:arrakis_sandstone" }, id: "41484B9AE868572F", type: "custom" }
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["63857FF6B1E52720"]
+			id: "7F0349AA996F6BAF"
+			rewards: [
+				{ count: 8, id: "54D726844FCE3B31", item: { count: 1, id: "minecraft:bread" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_harkonnen" }, id: "44BF5D79F9E79F02", type: "custom" }
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["63857FF6B1E52720"]
+			id: "534BE495F6FD660B"
+			rewards: [
+				{ count: 10, id: "20E05267A8D531A2", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dunemm:arrakis_sandstone" }, id: "2B7BCE2415666D95", type: "custom" }
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["46C23584AD4D3127"]
+			id: "2947441EF989F3A0"
+			rewards: [
+				{ count: 8, id: "4B159FD5CBCA3BCF", item: { count: 1, id: "minecraft:bread" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_corrino" }, id: "4D924EE72EB7221B", type: "custom" }
+			]
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["46C23584AD4D3127"]
+			id: "4E713A32DE4618B1"
+			rewards: [
+				{ count: 10, id: "4F16413188AD5789", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dunemm:arrakis_sandstone" }, id: "4117FC9C366E102C", type: "custom" }
+			]
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["11BB28ACE300213D"]
+			id: "5A3F4508B22A5FD9"
+			rewards: [
+				{ count: 8, id: "65E8FE8581779266", item: { count: 1, id: "minecraft:bread" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_bene_gesserit" }, id: "00628299ACFB1429", type: "custom" }
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["11BB28ACE300213D"]
+			id: "55E77C75731F3640"
+			rewards: [
+				{ count: 10, id: "30BBD7937E0C207A", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dunemm:arrakis_sandstone" }, id: "6A73059256EE84F2", type: "custom" }
+			]
+			x: 2.0d
+			y: 6.0d
+		}
+	]
+}

@@ -6,7 +6,7 @@
 	icon: { id: "minecraft:lectern" }
 	id: "214CDFF76552A9E1"
 	images: [ ]
-	order_index: 14
+	order_index: 15
 	quest_links: [ ]
 	quests: [
 		{

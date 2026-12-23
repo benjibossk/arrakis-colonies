@@ -18,6 +18,7 @@
 	chapter.49E8F76092D28E8E.title: "Maszyny Diuny"
 	chapter.59B5FC3F6ECEAAEF.chapter_subtitle: ["Historia: Ród Corrinów. Przyjaciele mogą pomóc."]
 	chapter.59B5FC3F6ECEAAEF.title: "Corrino: ręka Imperatora"
+	chapter.5D1648EAE8943D3D.title: "Świat rodzinny"
 	chapter.674E4FBBC1839779.chapter_subtitle: ["Historia: Ród Harkonnenów. Przyjaciele mogą pomóc."]
 	chapter.674E4FBBC1839779.title: "Harkonnenowie: Pięść Barona"
 	chapter.675F3E24D587BD33.title: "Przyprawa"
@@ -33,6 +34,8 @@
 	quest.04031629292ED53D.title: "Stop andezytowy"
 	quest.04F5C5CAE47AF635.quest_desc: ["Tarcze rodu padają od środka. Żołnierze Harkonnenów i sardaukarzy w cudzych barwach spadają na Arrakin. Złamcie jednych i drugich."]
 	quest.04F5C5CAE47AF635.title: "Zdrada Yuego"
+	quest.0A71892E3C4E6F25.quest_desc: ["Porozmawiaj z oficerem Atrydów za ladą Gildii w porcie kosmicznym na Kaladanie."]
+	quest.0A71892E3C4E6F25.title: "Rozkazy z Kaladanu"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Szybki, lekki, jedno miejsce. Prawy przycisk z węglem, by zatankować. Piasek niesie hałas silnika: nie zatrzymuj się, a postój rób na skale."]
 	quest.0AEDCF96C0EEF774.title: "Motocykl piaskowy"
 	quest.0B0C32145C64C61F.quest_desc: ["Przemieńcie truciznę w sobie i obudźcie pamięć tych, które były przed wami. Przynieście dużo przyprawy."]
@@ -101,6 +104,8 @@
 	quest.27136BDC7CD1F219.title: "Interes Zgromadzenia"
 	quest.2837C0A74761E1D4.quest_desc: ["Wróćcie do domu i napełnijcie ładownie. Arrakis to jedyny świat, który liczy się dla Imperium."]
 	quest.2837C0A74761E1D4.title: "Powrót na Diunę"
+	quest.2947441EF989F3A0.quest_desc: ["Porozmawiaj z baszarem Sardaukarów za ladą Gildii w porcie kosmicznym na Kaitain."]
+	quest.2947441EF989F3A0.title: "Wola Imperatora"
 	quest.2A6E41F09B7C35D8.quest_desc: ["Znajdź fortecę Harkonnenów na głębokiej pustyni lub na solniskach i zabij jej Strażnika. Jego tarcza zatrzymuje strzały i szybkie ciosy: skradaj się, by uderzać powoli. Pięć powolnych ciosów wyłącza tarczę na dziesięć sekund. Przyjdźcie drużyną."]
 	quest.2A6E41F09B7C35D8.title: "Strażnik"
 	quest.2B3718F6F2A6603F.quest_desc: ["Przemytnik bez wody umiera bogaty. Zróbcie zapasy dla załogi."]
@@ -147,6 +152,8 @@
 	quest.42FCBD586FCA80AC.title: "Przyjaciele na pustyni"
 	quest.43AB77D6BD67D68D.quest_desc: ["Igła przy szyi i dłoń w pudełku: czy jesteście ludźmi? Trzymajcie zatrutą igłę bez drżenia."]
 	quest.43AB77D6BD67D68D.title: "Próba"
+	quest.463F8001169ACF83.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
+	quest.463F8001169ACF83.title: "Statek na Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Zbudujcie razem łapacz wiatru: skrapla wilgoć z powietrza. To serce obozu drużyny."]
 	quest.46A2113649BA3F89.title: "Łapacz wiatru"
 	quest.46C23584AD4D3127.quest_desc: ["Trudność: 2 z 5, normalna", "Zalety: ostrze Sardaukarów; karawany Harkonnenów i Bene Gesserit", "Wady: Atrydzi, Fremeni i przemytnicy są dla ciebie zamknięci", "Dla kogo: dla tych, którzy lubią władzę i dwór", "", "Padyszach Imperator rządzi strachem przed sardaukarami. Służcie Tronowi Złotego Lwa i niech przyprawa płynie. Harkonnenowie to sojusznicy; Atrydzi, Fremeni i Przemytnicy to wrogowie."]
@@ -163,6 +170,8 @@
 	quest.4C0B0D9C67D8E9F0.title: "Carryall"
 	quest.4D86A801E9B36E3B.quest_desc: ["Stare, starannie zasiane legendy otwierają drzwi siczy. Zapalcie lampy z przepowiedni."]
 	quest.4D86A801E9B36E3B.title: "Missionaria Protectiva"
+	quest.4E713A32DE4618B1.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
+	quest.4E713A32DE4618B1.title: "Statek na Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Weź kontrakt od szefa przemytników w porcie kosmicznym na Arrakis i oddaj zapieczętowaną skrzynię łącznikowi na innej planecie. Poza Kaladanem wojsko może cię przeszukać."]
 	quest.4E7A19C5D2083B6F.title: "Bez zbędnych pytań"
 	quest.5150DF55B07BFDEB.quest_desc: ["Ród Atrydów nie będzie się wiecznie ukrywać. Zabijcie kapitana obozu Harkonnenów."]
@@ -179,14 +188,20 @@
 	quest.524461CDE1B45518.title: "Lekcje Gurneya Hallecka"
 	quest.52EC49A887FDB1B3.quest_desc: ["Sześć potęg walczy o Arrakis. Przysięgnijcie wierność TYLKO JEDNEJ: przysięga otwiera jej historię i zamyka pozostałe. Fremeni, Atrydzi, Harkonnenowie, Corrino, Przemytnicy albo Bene Gesserit.", "Nie spiesz się: w pobliżu wraku nic cię nie zrani, dopóki nie złożysz przysięgi."]
 	quest.52EC49A887FDB1B3.title: "Sześć dróg"
+	quest.534BE495F6FD660B.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
+	quest.534BE495F6FD660B.title: "Statek na Arrakis"
 	quest.54F1CDF697D42CEB.quest_desc: ["Sardaukarzy nie noszą swoich barw, gdy walczą dla Barona. Znajdźcie obóz Corrino i powalcie straż wraz z dowódcą."]
 	quest.54F1CDF697D42CEB.title: "Postrach Imperatora"
 	quest.551480956109B486.quest_desc: ["Dołącz do innych światów Imperium."]
 	quest.551480956109B486.title: "Daleka droga"
+	quest.55E77C75731F3640.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
+	quest.55E77C75731F3640.title: "Statek na Arrakis"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, planetolog, śnił o zielonej Arrakis: łapacze wiatru, obsadzone wydmy, woda ukryta w basenach siczy."]
 	quest.5826790906A50705.title: "Sen Kynesa"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Zamknij powłokę nad palnikiem i podłącz do niego dźwignię mocy. Inteligentne śmigła pchają tylko w górę: aby lecieć naprzód, użyj andezytowych śmigieł napędzanych silnikiem.", "Sklej wszystko superklejem: to, co nie jest sklejone, zostaje na ziemi. Stań na pokładzie i pociągnij dźwignię asemblera.", "Zwiększaj moc powoli i uważaj na płaskowyże. Aby wylądować, zmniejszaj ją stopniowo: nagłe odcięcie sprawi, że statek spadnie."]
 	quest.5A3C71E94D0B8F26.title: "Pierwszy lot"
+	quest.5A3F4508B22A5FD9.quest_desc: ["Porozmawiaj z Matką Wielebną za ladą Gildii w porcie kosmicznym na Kaitain."]
+	quest.5A3F4508B22A5FD9.title: "Słowo Zgromadzenia"
 	quest.5A4591F8A987D04A.quest_desc: ["Harkonnenowie polują na Fremenów jak na zwierzynę. Znajdźcie ich obóz i uderzcie nocą na żołnierzy."]
 	quest.5A4591F8A987D04A.title: "Wypad na Harkonnenów"
 	quest.5A6784D946DCEEBC.quest_desc: ["Wyślij daninę na czarny świat Harkonnenów. Baron nagradza tych, którzy dostarczają."]
@@ -259,6 +274,8 @@
 	quest.7ECC0A40F196DB86.title: "Sicz Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Odblokowuje regulowany palnik i wciągarkę (deployer na palniku blaze lub bloczku linowym)."]
 	quest.7EEEF101901E719A.title: "Schemat: carryall"
+	quest.7F0349AA996F6BAF.quest_desc: ["Porozmawiaj z oficerem Harkonnenów za ladą Gildii w porcie kosmicznym na Giedi Prime."]
+	quest.7F0349AA996F6BAF.title: "Rozkazy z Giedi Prime"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Znajdź Carthag: agent Gildii na Arrakis podaje współrzędne. Wykonaj cztery rozkazy oficera z cytadeli, najwyżej jeden dziennie. Za czwarty otrzymasz karabin Harkonnenów."]
 	quest.7F24C1E83A6D0B95.title: "Rozkazy z Carthag"
 	quest.7F8E70B9B8C389CE.quest_desc: ["Osiem wodnych pierścieni: każdy przypomina o kimś. Pustynia niczego nie oddaje, więc plemię prowadzi rachunek."]

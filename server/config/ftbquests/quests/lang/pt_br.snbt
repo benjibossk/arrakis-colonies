@@ -18,6 +18,7 @@
 	chapter.49E8F76092D28E8E.title: "Máquinas de Duna"
 	chapter.59B5FC3F6ECEAAEF.chapter_subtitle: ["História: Casa Corrino. Seus amigos podem ajudar."]
 	chapter.59B5FC3F6ECEAAEF.title: "Corrino: a mão do Imperador"
+	chapter.5D1648EAE8943D3D.title: "O mundo natal"
 	chapter.674E4FBBC1839779.chapter_subtitle: ["História: Casa Harkonnen. Seus amigos podem ajudar."]
 	chapter.674E4FBBC1839779.title: "Harkonnen: O Punho do Barão"
 	chapter.675F3E24D587BD33.title: "A Especiaria"
@@ -33,6 +34,8 @@
 	quest.04031629292ED53D.title: "Liga de Andesito"
 	quest.04F5C5CAE47AF635.quest_desc: ["Os escudos da casa falham por dentro. Soldados Harkonnen e Sardaukar com cores falsas caem sobre Arrakeen. Quebrem os dois."]
 	quest.04F5C5CAE47AF635.title: "A traição de Yueh"
+	quest.0A71892E3C4E6F25.quest_desc: ["Fale com o oficial Atreides, atrás do balcão da Guilda no espaçoporto de Caladan."]
+	quest.0A71892E3C4E6F25.title: "Ordens de Caladan"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Rápida, leve, um lugar. Clique direito com carvão para abastecer. A areia leva o barulho do motor: não pare, e estacione na rocha."]
 	quest.0AEDCF96C0EEF774.title: "A moto de areia"
 	quest.0B0C32145C64C61F.quest_desc: ["Transformem o veneno dentro de si e despertem as memórias de quem veio antes. Tragam muita especiaria."]
@@ -101,6 +104,8 @@
 	quest.27136BDC7CD1F219.title: "O interesse da Irmandade"
 	quest.2837C0A74761E1D4.quest_desc: ["Voltem para casa e encham os porões. Arrakis é o único mundo que importa ao Império."]
 	quest.2837C0A74761E1D4.title: "Volta a Duna"
+	quest.2947441EF989F3A0.quest_desc: ["Fale com o Bashar Sardaukar, atrás do balcão da Guilda no espaçoporto de Kaitain."]
+	quest.2947441EF989F3A0.title: "A vontade do Imperador"
 	quest.2A6E41F09B7C35D8.quest_desc: ["Encontre uma fortaleza Harkonnen no deserto profundo ou nas planícies de sal e mate o Guardião. O escudo dele detém flechas e golpes rápidos: agache-se para golpear devagar. Cinco golpes lentos derrubam o escudo por dez segundos. Venham em equipe."]
 	quest.2A6E41F09B7C35D8.title: "O Guardião"
 	quest.2B3718F6F2A6603F.quest_desc: ["Um contrabandista seco morre rico. Estoquem água para a tripulação."]
@@ -147,6 +152,8 @@
 	quest.42FCBD586FCA80AC.title: "Amigos no deserto"
 	quest.43AB77D6BD67D68D.quest_desc: ["Uma agulha no pescoço e a mão na caixa: vocês são humanos? Segurem a agulha envenenada sem tremer."]
 	quest.43AB77D6BD67D68D.title: "A prova"
+	quest.463F8001169ACF83.quest_desc: ["Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."]
+	quest.463F8001169ACF83.title: "A nave para Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Construam juntos um coletor de vento: ele condensa a umidade do ar. É o coração do acampamento da equipe."]
 	quest.46A2113649BA3F89.title: "O Coletor de Vento"
 	quest.46C23584AD4D3127.quest_desc: ["Dificuldade: 2 de 5, normal", "Vantagens: uma lâmina Sardaukar; caravanas dos Harkonnen e das Bene Gesserit", "Desvantagens: Atreides, Fremen e contrabandistas fecham as portas para você", "Para quem: quem gosta do poder e da corte", "", "O imperador Padixá governa pelo medo de seus Sardaukar. Sirvam o trono do Leão Dourado e mantenham a especiaria fluindo. Os Harkonnen são aliados; Atreides, Fremen e Contrabandistas são inimigos."]
@@ -163,6 +170,8 @@
 	quest.4C0B0D9C67D8E9F0.title: "O Carryall"
 	quest.4D86A801E9B36E3B.quest_desc: ["Velhas lendas, bem semeadas, abrem as portas dos sietches. Acendam as lâmpadas da profecia."]
 	quest.4D86A801E9B36E3B.title: "A Missionaria Protectiva"
+	quest.4E713A32DE4618B1.quest_desc: ["Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."]
+	quest.4E713A32DE4618B1.title: "A nave para Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Pegue um contrato com o chefe dos contrabandistas no espaçoporto de Arrakis e entregue a caixa lacrada ao contato em outro planeta. Fora de Caladan, as tropas podem revistar você."]
 	quest.4E7A19C5D2083B6F.title: "Sem perguntas"
 	quest.5150DF55B07BFDEB.quest_desc: ["A Casa Atreides não se esconde para sempre. Matem o capitão de um acampamento Harkonnen."]
@@ -179,14 +188,20 @@
 	quest.524461CDE1B45518.title: "As lições de Gurney Halleck"
 	quest.52EC49A887FDB1B3.quest_desc: ["Seis poderes disputam Arrakis. Jurem lealdade a UM só: o juramento abre a história dele e fecha as outras. Fremen, Atreides, Harkonnen, Corrino, Contrabandistas ou Bene Gesserit.", "Não tenha pressa: perto dos destroços, nada pode ferir você até que tenha jurado."]
 	quest.52EC49A887FDB1B3.title: "Seis caminhos"
+	quest.534BE495F6FD660B.quest_desc: ["Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."]
+	quest.534BE495F6FD660B.title: "A nave para Arrakis"
 	quest.54F1CDF697D42CEB.quest_desc: ["Os Sardaukar não usam suas cores quando lutam pelo Barão. Achem um acampamento Corrino e derrubem a guarda e o comandante."]
 	quest.54F1CDF697D42CEB.title: "O terror do Imperador"
 	quest.551480956109B486.quest_desc: ["Una-se aos outros mundos do Imperium."]
 	quest.551480956109B486.title: "A Longa Jornada"
+	quest.55E77C75731F3640.quest_desc: ["Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."]
+	quest.55E77C75731F3640.title: "A nave para Arrakis"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, o planetólogo, sonhava com um Arrakis verde: coletores de vento, dunas plantadas, água escondida nas bacias do sietch."]
 	quest.5826790906A50705.title: "O Sonho de Kynes"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Feche um envelope acima do queimador e ligue a alavanca de potência a ele. As hélices inteligentes só empurram para cima: para avançar, use hélices de andesito movidas por um motor.", "Cole tudo com supercola: o que não estiver colado fica no chão. Suba no convés e puxe a alavanca do montador.", "Aumente a potência devagar e cuidado com as mesas. Para pousar, reduza aos poucos: cortar de uma vez derruba a nave."]
 	quest.5A3C71E94D0B8F26.title: "Primeiro voo"
+	quest.5A3F4508B22A5FD9.quest_desc: ["Fale com a Reverenda Madre, atrás do balcão da Guilda no espaçoporto de Kaitain."]
+	quest.5A3F4508B22A5FD9.title: "A palavra da Irmandade"
 	quest.5A4591F8A987D04A.quest_desc: ["Os Harkonnen caçam os Fremen como animais. Achem o acampamento deles e ataquem os soldados à noite."]
 	quest.5A4591F8A987D04A.title: "Ataque aos Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Envie o tributo ao mundo sombrio dos Harkonnen. O Barão recompensa quem entrega."]
@@ -259,6 +274,8 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Desbloqueia o queimador ajustável e o guincho (implantador sobre um queimador de blaze ou uma polia de corda)."]
 	quest.7EEEF101901E719A.title: "Esquema: Carryall"
+	quest.7F0349AA996F6BAF.quest_desc: ["Fale com o oficial Harkonnen, atrás do balcão da Guilda no espaçoporto de Giedi Prime."]
+	quest.7F0349AA996F6BAF.title: "Ordens de Giedi Prime"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Encontre Carthag: o agente da Guilda em Arrakis informa as coordenadas. Cumpra quatro ordens para o oficial da cidadela, no máximo uma por dia. A quarta rende um fuzil Harkonnen."]
 	quest.7F24C1E83A6D0B95.title: "Ordens de Carthag"
 	quest.7F8E70B9B8C389CE.quest_desc: ["Oito anéis de água: cada um lembra alguém. O deserto não devolve nada, então a tribo mantém a conta."]

@@ -6,7 +6,7 @@
 	icon: { id: "aeronautics:smart_propeller" }
 	id: "49E8F76092D28E8E"
 	images: [ ]
-	order_index: 7
+	order_index: 8
 	quest_links: [ ]
 	quests: [
 		{

@@ -556,5 +556,38 @@
  "cf_harkonnen/subtitle": "Storia: Casa Harkonnen. I tuoi amici possono aiutare.",
  "cf_corrino/subtitle": "Storia: Casa Corrino. I tuoi amici possono aiutare.",
  "cf_smugglers/subtitle": "Storia: Contrabbandieri. I tuoi amici possono aiutare.",
- "cf_bene_gesserit/subtitle": "Storia: Sorellanza Bene Gesserit. I tuoi amici possono aiutare."
+ "cf_bene_gesserit/subtitle": "Storia: Sorellanza Bene Gesserit. I tuoi amici possono aiutare.",
+ "c00h": "Il mondo natale",
+ "c00h/atreides_meet": [
+  "Ordini da Caladan",
+  "Parla con l'ufficiale Atreides, dietro il banco della Gilda nello spazioporto di Caladan."
+ ],
+ "c00h/atreides_ship": [
+  "La nave per Arrakis",
+  "Prendi la nave gratuita per Arrakis: clicca il pulsante nella chat o chiedi al banco della Gilda. Puoi partire subito o guardarti prima intorno. Un compagno già stabilito su Arrakis può accoglierti."
+ ],
+ "c00h/harkonnen_meet": [
+  "Ordini da Giedi Prime",
+  "Parla con l'ufficiale Harkonnen, dietro il banco della Gilda nello spazioporto di Giedi Prime."
+ ],
+ "c00h/harkonnen_ship": [
+  "La nave per Arrakis",
+  "Prendi la nave gratuita per Arrakis: clicca il pulsante nella chat o chiedi al banco della Gilda. Puoi partire subito o guardarti prima intorno. Un compagno già stabilito su Arrakis può accoglierti."
+ ],
+ "c00h/corrino_meet": [
+  "La volontà dell'Imperatore",
+  "Parla con il Bashar Sardaukar, dietro il banco della Gilda nello spazioporto di Kaitain."
+ ],
+ "c00h/corrino_ship": [
+  "La nave per Arrakis",
+  "Prendi la nave gratuita per Arrakis: clicca il pulsante nella chat o chiedi al banco della Gilda. Puoi partire subito o guardarti prima intorno. Un compagno già stabilito su Arrakis può accoglierti."
+ ],
+ "c00h/bene_gesserit_meet": [
+  "La parola della Sorellanza",
+  "Parla con la Reverenda Madre, dietro il banco della Gilda nello spazioporto di Kaitain."
+ ],
+ "c00h/bene_gesserit_ship": [
+  "La nave per Arrakis",
+  "Prendi la nave gratuita per Arrakis: clicca il pulsante nella chat o chiedi al banco della Gilda. Puoi partire subito o guardarti prima intorno. Un compagno già stabilito su Arrakis può accoglierti."
+ ]
 }

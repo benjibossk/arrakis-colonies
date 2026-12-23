@@ -6,7 +6,7 @@
 	icon: { id: "dunemm:maula_pistol" }
 	id: "674E4FBBC1839779"
 	images: [ ]
-	order_index: 11
+	order_index: 12
 	quest_links: [ ]
 	quests: [
 		{

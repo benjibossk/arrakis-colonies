@@ -18,6 +18,7 @@
 	chapter.49E8F76092D28E8E.title: "Maschinen von Dune"
 	chapter.59B5FC3F6ECEAAEF.chapter_subtitle: ["Geschichte: Haus Corrino. Deine Freunde dürfen helfen."]
 	chapter.59B5FC3F6ECEAAEF.title: "Corrino: Die Hand des Imperators"
+	chapter.5D1648EAE8943D3D.title: "Die Heimatwelt"
 	chapter.674E4FBBC1839779.chapter_subtitle: ["Geschichte: Haus Harkonnen. Deine Freunde dürfen helfen."]
 	chapter.674E4FBBC1839779.title: "Harkonnen: Die Faust des Barons"
 	chapter.675F3E24D587BD33.title: "Das Spice"
@@ -33,6 +34,8 @@
 	quest.04031629292ED53D.title: "Andesitlegierung"
 	quest.04F5C5CAE47AF635.quest_desc: ["Die Hausschilde versagen von innen. Harkonnen-Soldaten und Sardaukar in fremden Farben fallen über Arrakeen her. Brecht beide."]
 	quest.04F5C5CAE47AF635.title: "Yuehs Verrat"
+	quest.0A71892E3C4E6F25.quest_desc: ["Sprich mit dem Atreides-Offizier hinter dem Schalter der Gilde im Raumhafen von Caladan."]
+	quest.0A71892E3C4E6F25.title: "Befehle von Caladan"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Schnell, leicht, ein Sitz. Rechtsklick mit Kohle zum Tanken. Der Sand trägt den Motorlärm: Bleib in Bewegung und halte auf Fels."]
 	quest.0AEDCF96C0EEF774.title: "Das Sandbike"
 	quest.0B0C32145C64C61F.quest_desc: ["Wandelt das Gift in euch und weckt die Erinnerungen derer vor euch. Bringt eine große Menge Gewürz."]
@@ -101,6 +104,8 @@
 	quest.27136BDC7CD1F219.title: "Das Interesse der Schwesternschaft"
 	quest.2837C0A74761E1D4.quest_desc: ["Kommt heim und füllt die Lager. Arrakis ist die einzige Welt, die dem Imperium zählt."]
 	quest.2837C0A74761E1D4.title: "Rückkehr nach Dune"
+	quest.2947441EF989F3A0.quest_desc: ["Sprich mit dem Sardaukar-Bashar hinter dem Schalter der Gilde im Raumhafen von Kaitain."]
+	quest.2947441EF989F3A0.title: "Der Wille des Imperators"
 	quest.2A6E41F09B7C35D8.quest_desc: ["Finde eine Harkonnen-Festung in der tiefen Wüste oder auf den Salzebenen und töte ihren Wächter. Sein Schild hält Pfeile und schnelle Hiebe auf: Schleiche, um langsam zuzuschlagen. Fünf langsame Hiebe schalten den Schild für zehn Sekunden aus. Kommt als Team."]
 	quest.2A6E41F09B7C35D8.title: "Der Wächter"
 	quest.2B3718F6F2A6603F.quest_desc: ["Ein Schmuggler ohne Wasser stirbt reich. Legt Vorräte für die Mannschaft an."]
@@ -147,6 +152,8 @@
 	quest.42FCBD586FCA80AC.title: "Freunde in der Wüste"
 	quest.43AB77D6BD67D68D.quest_desc: ["Eine Nadel am Hals und die Hand in der Kiste: Seid ihr Mensch? Haltet die Giftnadel ohne zu zucken."]
 	quest.43AB77D6BD67D68D.title: "Die Prüfung"
+	quest.463F8001169ACF83.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
+	quest.463F8001169ACF83.title: "Das Schiff nach Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Baut gemeinsam eine Windfalle: Sie kondensiert die Feuchtigkeit der Luft. Sie ist das Herz des Teamlagers."]
 	quest.46A2113649BA3F89.title: "Die Windfalle"
 	quest.46C23584AD4D3127.quest_desc: ["Schwierigkeit: 2 von 5, normal", "Vorteile: eine Sardaukar-Klinge; Karawanen der Harkonnen und der Bene Gesserit", "Nachteile: Atreides, Fremen und Schmuggler bleiben dir verschlossen", "Für wen: alle, die Macht und den Hof mögen", "", "Der Padischah-Imperator herrscht durch die Furcht vor seinen Sardaukar. Dient dem Goldenen Löwenthron und lasst das Gewürz fließen. Harkonnen sind Verbündete; Atreides, Fremen und Schmuggler sind Feinde."]
@@ -163,6 +170,8 @@
 	quest.4C0B0D9C67D8E9F0.title: "Der Carryall"
 	quest.4D86A801E9B36E3B.quest_desc: ["Alte, sorgsam gesäte Legenden öffnen die Türen der Sietche. Entzündet die Lampen der Prophezeiung."]
 	quest.4D86A801E9B36E3B.title: "Die Missionaria Protectiva"
+	quest.4E713A32DE4618B1.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
+	quest.4E713A32DE4618B1.title: "Das Schiff nach Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Nimm einen Vertrag beim Schmugglerboss am Raumhafen von Arrakis an und übergib die versiegelte Kiste dem Kontakt auf einem anderen Planeten. Außerhalb von Caladan können die Truppen dich durchsuchen."]
 	quest.4E7A19C5D2083B6F.title: "Keine Fragen"
 	quest.5150DF55B07BFDEB.quest_desc: ["Haus Atreides versteckt sich nicht ewig. Tötet den Hauptmann eines Harkonnen-Lagers."]
@@ -179,14 +188,20 @@
 	quest.524461CDE1B45518.title: "Gurney Hallecks Lektionen"
 	quest.52EC49A887FDB1B3.quest_desc: ["Sechs Mächte kämpfen um Arrakis. Schwört EINER die Treue: Euer Eid öffnet ihre Geschichte und schließt die anderen. Fremen, Atreides, Harkonnen, Corrino, Schmuggler oder Bene Gesserit.", "Lass dir Zeit: In der Nähe des Wracks kann dir nichts geschehen, bis du geschworen hast."]
 	quest.52EC49A887FDB1B3.title: "Sechs Wege"
+	quest.534BE495F6FD660B.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
+	quest.534BE495F6FD660B.title: "Das Schiff nach Arrakis"
 	quest.54F1CDF697D42CEB.quest_desc: ["Sardaukar tragen keine Farben, wenn sie für den Baron kämpfen. Findet ein Corrino-Lager und fällt die Wache samt Befehlshaber."]
 	quest.54F1CDF697D42CEB.title: "Der Schrecken des Imperators"
 	quest.551480956109B486.quest_desc: ["Schließe dich den anderen Welten des Imperiums an."]
 	quest.551480956109B486.title: "Der lange Transport"
+	quest.55E77C75731F3640.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
+	quest.55E77C75731F3640.title: "Das Schiff nach Arrakis"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, der Planetologe, träumte von einem grünen Arrakis: Windfallen, bepflanzte Dünen, in den Sietch-Becken verborgenes Wasser."]
 	quest.5826790906A50705.title: "Kynes' Traum"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Schließt eine Hülle über dem Brenner und verbindet den Schubhebel mit ihm. Smarte Propeller drücken nur nach oben: Für den Vortrieb braucht ihr Andesitpropeller, die ein Motor antreibt.", "Verklebt alles mit Superkleber: Was nicht verklebt ist, bleibt am Boden. Stellt euch aufs Deck und zieht dann den Hebel des Assemblers.", "Gebt langsam Schub und achtet auf die Tafelberge. Zum Landen schrittweise verringern: Wer ihn sofort abstellt, lässt das Schiff abstürzen."]
 	quest.5A3C71E94D0B8F26.title: "Erster Flug"
+	quest.5A3F4508B22A5FD9.quest_desc: ["Sprich mit der Ehrwürdigen Mutter hinter dem Schalter der Gilde im Raumhafen von Kaitain."]
+	quest.5A3F4508B22A5FD9.title: "Das Wort der Schwesternschaft"
 	quest.5A4591F8A987D04A.quest_desc: ["Die Harkonnen jagen die Fremen wie Wild. Findet ihr Kriegslager und schlagt nachts gegen ihre Soldaten."]
 	quest.5A4591F8A987D04A.title: "Überfall auf die Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Sende den Tribut zur schwarzen Welt der Harkonnen. Der Baron belohnt, wer liefert."]
@@ -259,6 +274,8 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Schaltet den verstellbaren Brenner und die Winde frei (Deployer an einem Blaze-Brenner oder einer Seilrolle)."]
 	quest.7EEEF101901E719A.title: "Bauplan: Carryall"
+	quest.7F0349AA996F6BAF.quest_desc: ["Sprich mit dem Harkonnen-Offizier hinter dem Schalter der Gilde im Raumhafen von Giedi Primus."]
+	quest.7F0349AA996F6BAF.title: "Befehle von Giedi Primus"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Finde Carthag: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Zitadelle aus, höchstens einen pro Tag. Der vierte bringt ein Harkonnen-Gewehr ein."]
 	quest.7F24C1E83A6D0B95.title: "Befehle aus Carthag"
 	quest.7F8E70B9B8C389CE.quest_desc: ["Acht Wasserringe: Jeder erinnert an jemanden. Die Wüste gibt nichts zurück, also zählt der Stamm mit."]

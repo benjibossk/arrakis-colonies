@@ -556,5 +556,38 @@
  "cf_harkonnen/subtitle": "Histoire : Maison Harkonnen. Tes amis peuvent aider.",
  "cf_corrino/subtitle": "Histoire : Maison Corrino. Tes amis peuvent aider.",
  "cf_smugglers/subtitle": "Histoire : Contrebandiers. Tes amis peuvent aider.",
- "cf_bene_gesserit/subtitle": "Histoire : Sororité du Bene Gesserit. Tes amis peuvent aider."
+ "cf_bene_gesserit/subtitle": "Histoire : Sororité du Bene Gesserit. Tes amis peuvent aider.",
+ "c00h": "La planète natale",
+ "c00h/atreides_meet": [
+  "Les ordres de Caladan",
+  "Parle à l'officier Atréides, derrière le comptoir de la Guilde au port spatial de Caladan."
+ ],
+ "c00h/atreides_ship": [
+  "Le vaisseau pour Arrakis",
+  "Prends le vaisseau gratuit pour Arrakis : clique sur le bouton dans le chat, ou demande au comptoir de la Guilde. Tu peux partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut t'accueillir."
+ ],
+ "c00h/harkonnen_meet": [
+  "Les ordres de Giedi Prime",
+  "Parle à l'officier Harkonnen, derrière le comptoir de la Guilde au port spatial de Giedi Prime."
+ ],
+ "c00h/harkonnen_ship": [
+  "Le vaisseau pour Arrakis",
+  "Prends le vaisseau gratuit pour Arrakis : clique sur le bouton dans le chat, ou demande au comptoir de la Guilde. Tu peux partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut t'accueillir."
+ ],
+ "c00h/corrino_meet": [
+  "La volonté de l'Empereur",
+  "Parle au Bashar Sardaukar, derrière le comptoir de la Guilde au port spatial de Kaitain."
+ ],
+ "c00h/corrino_ship": [
+  "Le vaisseau pour Arrakis",
+  "Prends le vaisseau gratuit pour Arrakis : clique sur le bouton dans le chat, ou demande au comptoir de la Guilde. Tu peux partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut t'accueillir."
+ ],
+ "c00h/bene_gesserit_meet": [
+  "La parole de l'Ordre",
+  "Parle à la Révérende Mère, derrière le comptoir de la Guilde au port spatial de Kaitain."
+ ],
+ "c00h/bene_gesserit_ship": [
+  "Le vaisseau pour Arrakis",
+  "Prends le vaisseau gratuit pour Arrakis : clique sur le bouton dans le chat, ou demande au comptoir de la Guilde. Tu peux partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut t'accueillir."
+ ]
 }

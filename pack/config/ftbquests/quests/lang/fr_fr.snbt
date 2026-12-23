@@ -18,6 +18,7 @@
 	chapter.49E8F76092D28E8E.title: "Les machines de Dune"
 	chapter.59B5FC3F6ECEAAEF.chapter_subtitle: ["Histoire : Maison Corrino. Tes amis peuvent aider."]
 	chapter.59B5FC3F6ECEAAEF.title: "Corrino : la main de l'Empereur"
+	chapter.5D1648EAE8943D3D.title: "La planète natale"
 	chapter.674E4FBBC1839779.chapter_subtitle: ["Histoire : Maison Harkonnen. Tes amis peuvent aider."]
 	chapter.674E4FBBC1839779.title: "Harkonnen : le poing du Baron"
 	chapter.675F3E24D587BD33.title: "L'épice"
@@ -33,6 +34,8 @@
 	quest.04031629292ED53D.title: "Alliage d'andésite"
 	quest.04F5C5CAE47AF635.quest_desc: ["Les boucliers de la maison tombent de l'intérieur. Des soldats harkonnen et des Sardaukar sous de fausses couleurs fondent sur Arrakeen. Brisez les uns et les autres."]
 	quest.04F5C5CAE47AF635.title: "La trahison de Yueh"
+	quest.0A71892E3C4E6F25.quest_desc: ["Parle à l'officier Atréides, derrière le comptoir de la Guilde au port spatial de Caladan."]
+	quest.0A71892E3C4E6F25.title: "Les ordres de Caladan"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Rapide, légère, une place. Clic droit avec du charbon pour le plein. Le sable porte le bruit du moteur : ne traînez pas, et arrêtez-vous sur la roche."]
 	quest.0AEDCF96C0EEF774.title: "La moto des sables"
 	quest.0B0C32145C64C61F.quest_desc: ["Transformez le poison en vous et éveillez la mémoire de celles qui vous précèdent. Apportez une grande masse d'épice."]
@@ -101,6 +104,8 @@
 	quest.27136BDC7CD1F219.title: "L'intérêt de la Communauté"
 	quest.2837C0A74761E1D4.quest_desc: ["Rentrez et remplissez les soutes. Arrakis est le seul monde qui compte pour l'Imperium."]
 	quest.2837C0A74761E1D4.title: "Retour à Dune"
+	quest.2947441EF989F3A0.quest_desc: ["Parle au Bashar Sardaukar, derrière le comptoir de la Guilde au port spatial de Kaitain."]
+	quest.2947441EF989F3A0.title: "La volonté de l'Empereur"
 	quest.2A6E41F09B7C35D8.quest_desc: ["Trouvez une forteresse Harkonnen dans le désert profond ou sur les plaines de sel et tuez son Gardien. Son bouclier arrête les flèches et les coups rapides : accroupissez-vous pour frapper lentement. Cinq coups lents font tomber le bouclier pendant dix secondes. Venez en équipe."]
 	quest.2A6E41F09B7C35D8.title: "Le Gardien"
 	quest.2B3718F6F2A6603F.quest_desc: ["Un contrebandier à sec meurt riche. Faites des réserves d'eau pour l'équipage."]
@@ -147,6 +152,8 @@
 	quest.42FCBD586FCA80AC.title: "Des amis dans le désert"
 	quest.43AB77D6BD67D68D.quest_desc: ["Une aiguille à la gorge et la main dans la boîte : êtes-vous humain ? Tenez l'aiguille empoisonnée sans frémir."]
 	quest.43AB77D6BD67D68D.title: "L'épreuve"
+	quest.463F8001169ACF83.quest_desc: ["Prends le vaisseau gratuit pour Arrakis : clique sur le bouton dans le chat, ou demande au comptoir de la Guilde. Tu peux partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut t'accueillir."]
+	quest.463F8001169ACF83.title: "Le vaisseau pour Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Construisez ensemble un piège à vent : il condense l'humidité de l'air. C'est le cœur du camp de l'équipe."]
 	quest.46A2113649BA3F89.title: "Le piège à vent"
 	quest.46C23584AD4D3127.quest_desc: ["Difficulté : 2 sur 5, normale", "Avantages : une lame de Sardaukar ; des caravanes des Harkonnen et du Bene Gesserit", "Handicaps : les Atréides, les Fremen et les contrebandiers te sont fermés", "Pour qui : ceux qui aiment le pouvoir et la cour", "", "L'empereur Padishah règne par la peur de ses Sardaukar. Servez le trône du Lion d'or et que l'épice coule. Les Harkonnen sont alliés ; Atréides, Fremen et Contrebandiers sont ennemis."]
@@ -163,6 +170,8 @@
 	quest.4C0B0D9C67D8E9F0.title: "Le porteur"
 	quest.4D86A801E9B36E3B.quest_desc: ["De vieilles légendes, semées avec soin, ouvrent les portes des sietchs. Allumez les lampes dont parle la prophétie."]
 	quest.4D86A801E9B36E3B.title: "La Missionaria Protectiva"
+	quest.4E713A32DE4618B1.quest_desc: ["Prends le vaisseau gratuit pour Arrakis : clique sur le bouton dans le chat, ou demande au comptoir de la Guilde. Tu peux partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut t'accueillir."]
+	quest.4E713A32DE4618B1.title: "Le vaisseau pour Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Prends un contrat auprès du chef des contrebandiers au spatioport d'Arrakis, puis remets la caisse scellée au contact sur une autre planète. Hors de Caladan, les troupes peuvent te fouiller."]
 	quest.4E7A19C5D2083B6F.title: "Sans poser de questions"
 	quest.5150DF55B07BFDEB.quest_desc: ["La maison Atréides ne se cache pas éternellement. Tuez le capitaine d'un camp harkonnen."]
@@ -179,14 +188,20 @@
 	quest.524461CDE1B45518.title: "Les leçons de Gurney Halleck"
 	quest.52EC49A887FDB1B3.quest_desc: ["Six puissances se disputent Arrakis. Jurez fidélité à UNE seule : votre serment ouvre son histoire et ferme les autres. Fremen, Atréides, Harkonnen, Corrino, Contrebandiers ou Bene Gesserit.", "Prends ton temps : près de l'épave, rien ne peut te blesser tant que tu n'as pas prêté serment."]
 	quest.52EC49A887FDB1B3.title: "Six voies"
+	quest.534BE495F6FD660B.quest_desc: ["Prends le vaisseau gratuit pour Arrakis : clique sur le bouton dans le chat, ou demande au comptoir de la Guilde. Tu peux partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut t'accueillir."]
+	quest.534BE495F6FD660B.title: "Le vaisseau pour Arrakis"
 	quest.54F1CDF697D42CEB.quest_desc: ["Les Sardaukar ne portent pas leurs couleurs quand ils se battent pour le Baron. Trouvez un camp Corrino, abattez la garde et son commandant."]
 	quest.54F1CDF697D42CEB.title: "La terreur de l'Empereur"
 	quest.551480956109B486.quest_desc: ["Rejoignez les autres mondes de l'Imperium."]
 	quest.551480956109B486.title: "Le long voyage"
+	quest.55E77C75731F3640.quest_desc: ["Prends le vaisseau gratuit pour Arrakis : clique sur le bouton dans le chat, ou demande au comptoir de la Guilde. Tu peux partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut t'accueillir."]
+	quest.55E77C75731F3640.title: "Le vaisseau pour Arrakis"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, le planétologue, rêvait d'un Arrakis vert : pièges à vent, dunes plantées, eau cachée dans les bassins du sietch."]
 	quest.5826790906A50705.title: "Le rêve de Kynes"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Fermez une enveloppe au-dessus du brûleur et reliez-y le levier de gaz. Les hélices intelligentes ne poussent que vers le haut : pour avancer, il faut des hélices en andésite entraînées par un moteur.", "Collez tout à la super-colle : ce qui n'est pas collé reste au sol. Montez sur le pont, puis tirez le levier de l'assembleur.", "Montez les gaz doucement et gare aux mesas. Pour atterrir, baissez-les par étapes : les couper d'un coup fait tomber le vaisseau."]
 	quest.5A3C71E94D0B8F26.title: "Premier vol"
+	quest.5A3F4508B22A5FD9.quest_desc: ["Parle à la Révérende Mère, derrière le comptoir de la Guilde au port spatial de Kaitain."]
+	quest.5A3F4508B22A5FD9.title: "La parole de l'Ordre"
 	quest.5A4591F8A987D04A.quest_desc: ["Les Harkonnen chassent les Fremen comme du gibier. Trouvez leur camp de guerre et frappez leurs soldats de nuit."]
 	quest.5A4591F8A987D04A.title: "Raid contre les Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Envoyez le tribut au monde noir des Harkonnen. Le Baron récompense ceux qui livrent."]
@@ -259,6 +274,8 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Débloque le brûleur réglable et le treuil (déployeur sur un brûleur à blaze ou une poulie à corde)."]
 	quest.7EEEF101901E719A.title: "Schéma : Porteur"
+	quest.7F0349AA996F6BAF.quest_desc: ["Parle à l'officier Harkonnen, derrière le comptoir de la Guilde au port spatial de Giedi Prime."]
+	quest.7F0349AA996F6BAF.title: "Les ordres de Giedi Prime"
 	quest.7F24C1E83A6D0B95.quest_desc: ["Trouvez Carthag : l'agent de la Guilde sur Arrakis en donne les coordonnées. Exécutez quatre ordres pour l'officier de la citadelle, un par jour au plus. Le quatrième rapporte un fusil harkonnen."]
 	quest.7F24C1E83A6D0B95.title: "Les ordres de Carthag"
 	quest.7F8E70B9B8C389CE.quest_desc: ["Huit anneaux d'eau : chacun garde le souvenir de quelqu'un. Le désert ne rend rien, alors la tribu tient le compte."]

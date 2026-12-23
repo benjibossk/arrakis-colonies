@@ -6,7 +6,7 @@
 	icon: { id: "create:andesite_alloy" }
 	id: "7FFDF3A2223D8096"
 	images: [ ]
-	order_index: 3
+	order_index: 4
 	quest_links: [ ]
 	quests: [
 		{

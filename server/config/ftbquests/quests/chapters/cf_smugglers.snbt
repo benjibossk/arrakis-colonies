@@ -6,7 +6,7 @@
 	icon: { id: "dune:lame_contrebande" }
 	id: "2BAD79FE909EF4D6"
 	images: [ ]
-	order_index: 13
+	order_index: 14
 	quest_links: [ ]
 	quests: [
 		{

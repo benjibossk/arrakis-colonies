@@ -6,7 +6,7 @@
 	icon: { id: "dunemm:arrakis_sandstone" }
 	id: "3B5DD82A1C756A44"
 	images: [ ]
-	order_index: 1
+	order_index: 2
 	quest_links: [ ]
 	quests: [
 		{

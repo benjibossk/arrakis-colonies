@@ -272,7 +272,6 @@ function serment(p, f) {
   p.server.runCommandSilent(`title ${p.username} subtitle ${TJ('oath.subtitle')}`)
   p.tell(TR('oath.' + f).color(F.couleur))
   p.server.tell(TR('oath.announce', p.username, TR('house.' + f)).color('gray'))
-  dvOfferHome(p.server, p)
   landOath(p)
   return 1
 }

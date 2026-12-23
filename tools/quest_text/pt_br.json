@@ -556,5 +556,38 @@
  "cf_harkonnen/subtitle": "História: Casa Harkonnen. Seus amigos podem ajudar.",
  "cf_corrino/subtitle": "História: Casa Corrino. Seus amigos podem ajudar.",
  "cf_smugglers/subtitle": "História: Contrabandistas. Seus amigos podem ajudar.",
- "cf_bene_gesserit/subtitle": "História: Irmandade Bene Gesserit. Seus amigos podem ajudar."
+ "cf_bene_gesserit/subtitle": "História: Irmandade Bene Gesserit. Seus amigos podem ajudar.",
+ "c00h": "O mundo natal",
+ "c00h/atreides_meet": [
+  "Ordens de Caladan",
+  "Fale com o oficial Atreides, atrás do balcão da Guilda no espaçoporto de Caladan."
+ ],
+ "c00h/atreides_ship": [
+  "A nave para Arrakis",
+  "Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."
+ ],
+ "c00h/harkonnen_meet": [
+  "Ordens de Giedi Prime",
+  "Fale com o oficial Harkonnen, atrás do balcão da Guilda no espaçoporto de Giedi Prime."
+ ],
+ "c00h/harkonnen_ship": [
+  "A nave para Arrakis",
+  "Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."
+ ],
+ "c00h/corrino_meet": [
+  "A vontade do Imperador",
+  "Fale com o Bashar Sardaukar, atrás do balcão da Guilda no espaçoporto de Kaitain."
+ ],
+ "c00h/corrino_ship": [
+  "A nave para Arrakis",
+  "Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."
+ ],
+ "c00h/bene_gesserit_meet": [
+  "A palavra da Irmandade",
+  "Fale com a Reverenda Madre, atrás do balcão da Guilda no espaçoporto de Kaitain."
+ ],
+ "c00h/bene_gesserit_ship": [
+  "A nave para Arrakis",
+  "Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."
+ ]
 }

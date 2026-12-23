@@ -6,7 +6,7 @@
 	icon: { id: "dunemm:emperor_assignment" }
 	id: "1E9502C8EB7297D7"
 	images: [ ]
-	order_index: 6
+	order_index: 7
 	quest_links: [ ]
 	quests: [
 		{

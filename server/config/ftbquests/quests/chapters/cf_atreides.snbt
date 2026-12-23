@@ -6,7 +6,7 @@
 	icon: { id: "dune:holtzman_shield" }
 	id: "6ADD8CC0DB0289A8"
 	images: [ ]
-	order_index: 10
+	order_index: 11
 	quest_links: [ ]
 	quests: [
 		{

@@ -6,7 +6,7 @@
 	icon: { id: "dune:lame_sardaukar" }
 	id: "59B5FC3F6ECEAAEF"
 	images: [ ]
-	order_index: 12
+	order_index: 13
 	quest_links: [ ]
 	quests: [
 		{

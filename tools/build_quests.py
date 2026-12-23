@@ -76,6 +76,12 @@ CH = [
         Q('o_smugglers', ['check'], ['/dune_serment {p} smugglers'], ['o_info'], 2, 3, icon='dune:etendard_contrebande', size=1.5),
         Q('o_bene_gesserit', ['check'], ['/dune_serment {p} bene_gesserit'], ['o_info'], 2, 5, icon='dune:etendard_bene_gesserit', size=1.5),
     ]),
+    # Prologue on the home world, completed by dune_homeworld.js. Taking the ship does not wait for the officer.
+    ('c00h', 'dune:etendard_atreides', [
+        x for i, f in enumerate(['atreides', 'harkonnen', 'corrino', 'bene_gesserit']) for x in (
+            Q(f + '_meet', ['custom:dune:etendard_' + f], [('minecraft:bread', 8)], ['c00s/o_' + f], 0, 2 * i),
+            Q(f + '_ship', ['custom:dunemm:arrakis_sandstone'], [('dune:solari', 10)], ['c00s/o_' + f], 2, 2 * i))
+    ]),
     ('c00', 'dunemm:arrakis_sandstone', [
         Q('wake', [('minecraft:sand', 16)], [('minecraft:bread', 8), ('dunemm:mesquite_planks', 16)], OATHS, 0, 0, any_dep=1),
         Q('tools', [('minecraft:iron_pickaxe', 1)], [('minecraft:torch', 16)], ['wake'], 2, 0),

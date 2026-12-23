@@ -205,13 +205,25 @@ function landDone(server, f, ok) {
 // Brings the player to a site and makes it their respawn point. key 'atreides' is the wreck.
 function landMove(p, key, message) {
   const server = p.server, n = p.username
+  const home = homePlanet(p) !== '' // the prologue ends here, whatever the way (dune_homeworld.js)
   p.persistentData.remove('dune_site_wait')
+  p.persistentData.remove('dune_prologue')
+  p.persistentData.remove('dune_prologue_there')
   p.persistentData.putString('dune_site', key)
   if (p.isPassenger()) server.runCommandSilent(`ride ${n} dismount`)
   if (key === 'atreides') toWreck(server, p)
   else landAt(server, p, landAll(server)[key])
-  graceful(server, p)
+  if (home) {
+    homeTask(p, 'ship')
+    oathGrace(p) // the grace of the oath was spent on the home world
+  } else graceful(server, p)
   p.tell(TR(message).color('gold'))
+}
+// Builds the site of a House before anybody needs it
+function landReady(server, f) {
+  if (!LAND_SITES[f] || landAll(server)[f] || landWork[f]) return
+  landWork[f] = []
+  landPrepare(server, f, 0, {})
 }
 function landAt(server, p, s) {
   server.runCommandSilent(`execute in ${LAND_DIM} run tp ${p.username} ${s.x + 0.5} ${s.y} ${s.z + 0.5} 180 0`)
@@ -249,20 +261,25 @@ function landOath(p) {
     const o = duneOrigin(server)
     // A player who already lives elsewhere is asked first
     if (String(q.level.dimension) === LAND_DIM && Math.hypot(q.x - o.x, q.z - o.z) < LAND_AUTO) {
+      if (DV_HOMEWORLD[getFaction(q)]) { homeStart(server, q, DV_HOMEWORLD[getFaction(q)]); return }
       if (getFaction(q) === 'atreides') q.persistentData.putString('dune_site', 'atreides')
       else landGo(server, q)
     } else {
+      dvOfferHome(server, q)
       q.tell(TR('landing.offer').color('gold'))
       dvTellraw(server, q, [dvButton('landing.go', 'aqua', '/dune_landing go')])
     }
-    landFriends(q).forEach(m => {
-      q.tell(TR('landing.friend', m.username, TR('house.' + getFaction(m))).color('gold'))
-      dvTellraw(server, q, [dvButton('landing.join', 'aqua', '/dune_landing join ' + m.username, m.username)])
-    })
+    landTellFriends(server, q)
+  })
+}
+function landTellFriends(server, q) {
+  landFriends(q).forEach(m => {
+    q.tell(TR('landing.friend', m.username, TR('house.' + getFaction(m))).color('gold'))
+    dvTellraw(server, q, [dvButton('landing.join', 'aqua', '/dune_landing join ' + m.username, m.username)])
   })
 }
 function landRefused(server, p) {
-  if (!p.isAlive() || !(landOffer[dvId(p)] > server.getTickCount())) return 'landing.expired'
+  if (!p.isAlive() || (homePlanet(p) === '' && !(landOffer[dvId(p)] > server.getTickCount()))) return 'landing.expired'
   if (dvInCombat(server, p)) return 'voyage.combat'
   return p.persistentData.getBoolean('dune_site_wait') ? 'landing.wait' : null
 }

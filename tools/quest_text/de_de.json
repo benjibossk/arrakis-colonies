@@ -556,5 +556,38 @@
  "cf_harkonnen/subtitle": "Geschichte: Haus Harkonnen. Deine Freunde dürfen helfen.",
  "cf_corrino/subtitle": "Geschichte: Haus Corrino. Deine Freunde dürfen helfen.",
  "cf_smugglers/subtitle": "Geschichte: Schmuggler. Deine Freunde dürfen helfen.",
- "cf_bene_gesserit/subtitle": "Geschichte: Schwesternschaft der Bene Gesserit. Deine Freunde dürfen helfen."
+ "cf_bene_gesserit/subtitle": "Geschichte: Schwesternschaft der Bene Gesserit. Deine Freunde dürfen helfen.",
+ "c00h": "Die Heimatwelt",
+ "c00h/atreides_meet": [
+  "Befehle von Caladan",
+  "Sprich mit dem Atreides-Offizier hinter dem Schalter der Gilde im Raumhafen von Caladan."
+ ],
+ "c00h/atreides_ship": [
+  "Das Schiff nach Arrakis",
+  "Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."
+ ],
+ "c00h/harkonnen_meet": [
+  "Befehle von Giedi Primus",
+  "Sprich mit dem Harkonnen-Offizier hinter dem Schalter der Gilde im Raumhafen von Giedi Primus."
+ ],
+ "c00h/harkonnen_ship": [
+  "Das Schiff nach Arrakis",
+  "Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."
+ ],
+ "c00h/corrino_meet": [
+  "Der Wille des Imperators",
+  "Sprich mit dem Sardaukar-Bashar hinter dem Schalter der Gilde im Raumhafen von Kaitain."
+ ],
+ "c00h/corrino_ship": [
+  "Das Schiff nach Arrakis",
+  "Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."
+ ],
+ "c00h/bene_gesserit_meet": [
+  "Das Wort der Schwesternschaft",
+  "Sprich mit der Ehrwürdigen Mutter hinter dem Schalter der Gilde im Raumhafen von Kaitain."
+ ],
+ "c00h/bene_gesserit_ship": [
+  "Das Schiff nach Arrakis",
+  "Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."
+ ]
 }
