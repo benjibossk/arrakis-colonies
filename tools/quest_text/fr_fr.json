@@ -550,5 +550,11 @@
  "c11/ornithopter": [
   "L'ornithoptère",
   "Cuir et ficelle donnent une membrane d'aile. Saut pour monter, sprint pour descendre. Il survole Arrakis, jamais d'un monde à l'autre : pour cela, voyez la Guilde."
- ]
+ ],
+ "cf_fremen/subtitle": "Histoire : Fremen. Tes amis peuvent aider.",
+ "cf_atreides/subtitle": "Histoire : Maison Atréides. Tes amis peuvent aider.",
+ "cf_harkonnen/subtitle": "Histoire : Maison Harkonnen. Tes amis peuvent aider.",
+ "cf_corrino/subtitle": "Histoire : Maison Corrino. Tes amis peuvent aider.",
+ "cf_smugglers/subtitle": "Histoire : Contrebandiers. Tes amis peuvent aider.",
+ "cf_bene_gesserit/subtitle": "Histoire : Sororité du Bene Gesserit. Tes amis peuvent aider."
 }

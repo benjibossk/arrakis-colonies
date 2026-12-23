@@ -515,5 +515,21 @@
   "dune.eco.count": "Aufträge für die ökologischen Stationen: %s von %s bis zur Belohnung.",
   "dune.eco.reward": "Viermal habt Ihr diesem Boden geholfen, Wasser zu halten. Nehmt diese Windfalle und stellt sie auf, wo Menschen Durst haben.",
   "dune.camp.ecological_station": "Ihr habt eine kaiserliche ökologische Versuchsstation gefunden.",
-  "dune.why.orders_eco": "Aufträge für die ökologischen Stationen erfüllt"
+  "dune.why.orders_eco": "Aufträge für die ökologischen Stationen erfüllt",
+  "dune.landing.wait": "Dein Haus bereitet deinen Landeplatz vor...",
+  "dune.landing.corrino": "Ein imperiales Schiff hat dich nahe dem Raumhafen abgesetzt. Hier ist dein Zuhause: Fels, ein Bett und dein Wiedereinstiegspunkt.",
+  "dune.landing.bene_gesserit": "Eine alte ökologische Versuchsstation bietet dir Schutz. Wasser, Stille, keine Waffe. Hier ist dein Zuhause und dein Wiedereinstiegspunkt.",
+  "dune.landing.smugglers": "Dein Schiff ruht auf dem Fels, fern von neugierigen Blicken. Hier ist dein Zuhause und dein Wiedereinstiegspunkt.",
+  "dune.landing.harkonnen": "Ein Harkonnen-Bunker gehört dir: Waffen, aber kein Wasser. Hier ist dein Zuhause und dein Wiedereinstiegspunkt.",
+  "dune.landing.fremen": "Der Sietch nimmt dich auf: Wasser und Schatten, ringsum tiefer Sand. Hier ist dein Zuhause und dein Wiedereinstiegspunkt.",
+  "dune.landing.atreides": "Das Wrack ist dein Lager und dein Wiedereinstiegspunkt.",
+  "dune.landing.failed": "Für dein Haus wurde kein freier Platz gefunden: Das Wrack bleibt dein Lager und dein Wiedereinstiegspunkt.",
+  "dune.landing.offer": "Dein Haus hat einen Landeplatz auf Arrakis. Wenn du dorthin gehst, wird er dein Wiedereinstiegspunkt; was du gebaut hast, bleibt stehen.",
+  "dune.landing.go": "[Zum Platz meines Hauses]",
+  "dune.landing.friend": "%s (%s) aus deinem Team hat schon einen Platz. Du kannst dort leben und dein Haus behalten.",
+  "dune.landing.join": "[Mit %s landen]",
+  "dune.landing.joined": "Du lebst jetzt bei deinem Team. Hier ist dein Wiedereinstiegspunkt; dein Haus bleibt gleich.",
+  "dune.landing.expired": "Dieses Angebot gilt nicht mehr.",
+  "dune.surv.stilltent_spawn": "Wenn du stirbst, kehrst du einmal zu diesem Zelt zurück.",
+  "dune.surv.stilltent_used": "Das Destillzelt hat dich zurückgebracht. Verschließe es erneut für den nächsten Tod."
 }

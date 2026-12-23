@@ -300,6 +300,7 @@ const essayerCamp = (p, force, camps, f) => {
   // no other player nearby
   if (joueurs(s).some(q => String(q.level.dimension) == dim && Math.hypot(q.x - x, q.z - z) < 55)) return null
   if (!force && !surSable(p.level, x, z)) return null
+  if (dim == LAND_DIM && landNear(s, x, z, 48)) return null
   const id = String(campNow(s)) + '_' + Math.floor(Math.random() * 1000)
   if (DUNE_CAMPS[f].chapter) construireChapitre(s, dim, x, z, id)
   else construireCamp(s, dim, x, z, id, f)

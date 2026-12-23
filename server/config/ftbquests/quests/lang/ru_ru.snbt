@@ -2,9 +2,12 @@
 	chapter.19C91B979D234058.title: "Колёса и крылья"
 	chapter.1C5BAD3F170DD163.title: "Тайны глубокой пустыни"
 	chapter.1E9502C8EB7297D7.title: "Дань Императору"
+	chapter.214CDFF76552A9E1.chapter_subtitle: ["История: Орден Бене Гессерит. Друзья могут помочь."]
 	chapter.214CDFF76552A9E1.title: "Бене Гессерит: долгий замысел"
 	chapter.22D89FEE6A558936.title: "Другие миры"
+	chapter.2AAA17A5D31BAF5E.chapter_subtitle: ["История: Фремены. Друзья могут помочь."]
 	chapter.2AAA17A5D31BAF5E.title: "Фремены: путь пустыни"
+	chapter.2BAD79FE909EF4D6.chapter_subtitle: ["История: Контрабандисты. Друзья могут помочь."]
 	chapter.2BAD79FE909EF4D6.title: "Контрабандисты: вода и молчание"
 	chapter.2E018DB27409472D.title: "Вода — это жизнь"
 	chapter.354724E76B83927B.title: "Клятва"
@@ -13,10 +16,13 @@
 	chapter.4310E3E7A5890265.title: "За пределами Арракиса"
 	chapter.47CFC27C36F07700.title: "Приговор пустыни"
 	chapter.49E8F76092D28E8E.title: "Машины Дюны"
+	chapter.59B5FC3F6ECEAAEF.chapter_subtitle: ["История: Дом Коррино. Друзья могут помочь."]
 	chapter.59B5FC3F6ECEAAEF.title: "Коррино: рука Императора"
+	chapter.674E4FBBC1839779.chapter_subtitle: ["История: Дом Харконненов. Друзья могут помочь."]
 	chapter.674E4FBBC1839779.title: "Харконнены: кулак Барона"
 	chapter.675F3E24D587BD33.title: "Пряность"
 	chapter.6AAE5B44BB1947E2.title: "Сталь и пластил"
+	chapter.6ADD8CC0DB0289A8.chapter_subtitle: ["История: Дом Атрейдесов. Друзья могут помочь."]
 	chapter.6ADD8CC0DB0289A8.title: "Атрейдесы: отравленный лен"
 	chapter.7FFDF3A2223D8096.title: "Первый лагерь"
 	quest.00FBE79AA2B45007.quest_desc: ["Барон Владимир Харконнен вернул себе Арракис. Основайте Каркаг: железо, железо и ещё раз железо."]

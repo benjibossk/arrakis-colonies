@@ -186,11 +186,22 @@ Then rewrite the two false texts: c00.2 "The sand hides little iron. The wreck, 
 
 Why before and not after 20 minutes: the choice now decides the place, the kit and the difficulty. Asking later would mean moving a base.
 
-### 5.2 One landing basin
+### 5.2 Home world first, then one landing basin
 
-All Houses land on Arrakis, each at its own site, inside the zone that `duneOriginFits` already checks (-240..+320 by -240..+240). Largest distance between two sites: about 410 blocks, Fremen to Smugglers, less than 2 minutes of walking (E), more when walking without rhythm. Friends can meet in the first quarter of an hour whatever they choose.
+**Owner's decision, 2026-12-23: the House decides the planet where the game starts.**
 
-This is a first step, not a refusal of [VISION.md](VISION.md), which puts each House in its own world and also says "Arrakis fully playable first". Starting on four worlds today would separate friends for hours, on worlds where Act 0 and Act 1 do not exist (no spice, no worm, no water problem). The table below has a dimension column, so a House moves home by changing one line when its world is ready. Meanwhile the free home passage (`dune_voyages.js:416-454`) becomes a **round trip** at the end of act 1.
+| House | Starts on | Then |
+| --- | --- | --- |
+| Atreides | Caladan | free passage to the crash site |
+| Harkonnen | Giedi Prime | free passage to the bunker |
+| Corrino, Bene Gesserit | Kaitain | free passage to their site |
+| Fremen, Smugglers | Arrakis | they start at their site |
+
+The home world is a short prologue (15 to 20 min, E): meet the House, receive the kit and the mission, take the ship. It cannot be longer yet: these worlds have no spice, no worm and no water problem, and friends of different Houses would stay apart. The passage is free, always available, and a friend's site can be chosen on arrival (5.5). The rest of this section describes the arrival on Arrakis.
+
+On Arrakis, each House lands at its own site, inside the zone that `duneOriginFits` already checks (-240..+320 by -240..+240). Largest distance between two sites: about 410 blocks, Fremen to Smugglers, less than 2 minutes of walking (E), more when walking without rhythm. Friends can meet in the first quarter of an hour whatever they choose.
+
+This follows [VISION.md](VISION.md), which puts each House in its own world. The later free home passage (`dune_voyages.js:416-454`) becomes a **round trip** at the end of act 1.
 
 | House | Dimension | Offset from `duneOrigin` (x, z) | Structure placed | Distance to spaceport (E) |
 | --- | --- | --- | --- | --- |
@@ -421,6 +432,7 @@ Ordered by gain for "playable with my friends". Each PR is small, playable alone
 | 1. Repair the first hour | Windtrap recipe; iron, copper, string and planks in the kit of each player; two false texts; crysknife reward replaced | `dune_recipes.js`, `dune_welcome.js`, `tools/build_quests.py`, `tools/quest_text/*` | c01 can be completed without press or plasteel | Two new players, book only, up to the windtrap; time it | Safe. Finished quests stay finished |
 | 2. Oath first, card shown | `o_info` without dependency, `c00` and `c01` after the oath, difficulty card in 11 languages, waiting state, oath adds reputation | `tools/build_quests.py`, `tools/quest_text/*`, `dune_welcome.js`, `dune_factions.js` | A new player chooses in the first 5 minutes and cannot die before | One new player waits 5 min in the sand, then chooses each House in turn (test world) | Sworn players: nothing. Not sworn: `c00` closes until the oath, progress kept |
 | 3. Landing sites | Table of 6 sites, placement at first oath, rock floor, respawn, join my group | new `dune_landing.js`, `dune_welcome.js`, `dune_factions.js` | 6 Houses, 6 sites, none on another structure, less than 450 blocks apart | Six oaths in one new world; death before a bed; join a friend | Old players keep their respawn point. Sites appear only for new oaths; if the ground near the origin is built on by players, use the old crash |
+| 3b. Home world start | Section 5.2: start on the home world, prologue quests, free passage to the site on Arrakis | `dune_landing.js`, `dune_voyages.js`, `tools/build_quests.py` | build_quests `--check` | Six oaths: right planet, passage taken, right site; death and reconnection during the prologue | No player can be stuck on a home world |
 | 4. House kits and parameters | Section 5.4 and 6.2: kit, attributes, noise, tribute | `dune_landing.js`, `dune_survival.js`, `dune_imperium.js`, `dune_factions.js` | `/attribute` shows the values after login, death and planet change | Harkonnen and Fremen side by side: noise before the worm, heat at noon | Attributes apply to sworn players at login; no kit for them |
 | 5. Fair with several | Section 6.5: blows, caravans, squad, team tribute, played time; worm learning period | `dune_survival.js`, `dune_factions.js`, `dune_imperium.js` | Same income per player with 1 and 4 | Two separate players on sand for 15 min: both see a blow | Tax counters start again at 0 |
 | 6. Cost and pace | Section 2.2 amounts, instant quests replaced, c08 rewards | `tools/build_quests.py`, `tools/quest_text/*` | Consumed main line = 1192 spice (count by script) | None beyond opening the book | Paid quests stay paid. No refund |
@@ -448,7 +460,7 @@ Without an answer, the default applies.
 
 | # | Question | Default |
 | --- | --- | --- |
-| 1 | Do all Houses land on Arrakis for now, each at its own site, instead of starting in their own world as VISION.md decided? | **Yes, for now.** Friends can meet at once; a House moves home when its world has an act 1 |
+| 1 | Do all Houses start on Arrakis, or each on its own world? | **Decided 2026-12-23: each on its own world**, as a short prologue, then Arrakis (5.2) |
 | 2 | Is about 25 hours in a pair the right length? | **Yes.** To shorten, cut act 5 first |
 | 3 | May Fremen be the hardest House, although it is the most attractive? | **Yes**, with the card saying so and Atreides recommended for a first game |
 | 4 | Remove most iron and all diamond from the Arrakis ground? | **Yes**, in new chunks, after PR 8 |

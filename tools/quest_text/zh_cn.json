@@ -550,5 +550,11 @@
  "c11/ornithopter": [
   "扑翼机",
   "皮革和线可制成翼膜。跳跃上升，疾跑下降。它能飞越厄拉科斯，却不能往返于星球之间：那是公会的事。"
- ]
+ ],
+ "cf_fremen/subtitle": "弗雷曼人的故事。你的朋友可以帮忙。",
+ "cf_atreides/subtitle": "阿崔迪家族的故事。你的朋友可以帮忙。",
+ "cf_harkonnen/subtitle": "哈克南家族的故事。你的朋友可以帮忙。",
+ "cf_corrino/subtitle": "科瑞诺家族的故事。你的朋友可以帮忙。",
+ "cf_smugglers/subtitle": "走私者的故事。你的朋友可以帮忙。",
+ "cf_bene_gesserit/subtitle": "贝尼·杰瑟里特姐妹会的故事。你的朋友可以帮忙。"
 }

@@ -2,9 +2,12 @@
 	chapter.19C91B979D234058.title: "Roues et ailes"
 	chapter.1C5BAD3F170DD163.title: "Les secrets du grand désert"
 	chapter.1E9502C8EB7297D7.title: "Le tribut de l'Empereur"
+	chapter.214CDFF76552A9E1.chapter_subtitle: ["Histoire : Sororité du Bene Gesserit. Tes amis peuvent aider."]
 	chapter.214CDFF76552A9E1.title: "Bene Gesserit : le long dessein"
 	chapter.22D89FEE6A558936.title: "Les autres mondes"
+	chapter.2AAA17A5D31BAF5E.chapter_subtitle: ["Histoire : Fremen. Tes amis peuvent aider."]
 	chapter.2AAA17A5D31BAF5E.title: "Fremen : la voie du désert"
+	chapter.2BAD79FE909EF4D6.chapter_subtitle: ["Histoire : Contrebandiers. Tes amis peuvent aider."]
 	chapter.2BAD79FE909EF4D6.title: "Contrebandiers : l'eau et le silence"
 	chapter.2E018DB27409472D.title: "L'eau, c'est la vie"
 	chapter.354724E76B83927B.title: "Le serment"
@@ -13,10 +16,13 @@
 	chapter.4310E3E7A5890265.title: "Au-delà d'Arrakis"
 	chapter.47CFC27C36F07700.title: "Le jugement du désert"
 	chapter.49E8F76092D28E8E.title: "Les machines de Dune"
+	chapter.59B5FC3F6ECEAAEF.chapter_subtitle: ["Histoire : Maison Corrino. Tes amis peuvent aider."]
 	chapter.59B5FC3F6ECEAAEF.title: "Corrino : la main de l'Empereur"
+	chapter.674E4FBBC1839779.chapter_subtitle: ["Histoire : Maison Harkonnen. Tes amis peuvent aider."]
 	chapter.674E4FBBC1839779.title: "Harkonnen : le poing du Baron"
 	chapter.675F3E24D587BD33.title: "L'épice"
 	chapter.6AAE5B44BB1947E2.title: "Acier et plastacier"
+	chapter.6ADD8CC0DB0289A8.chapter_subtitle: ["Histoire : Maison Atréides. Tes amis peuvent aider."]
 	chapter.6ADD8CC0DB0289A8.title: "Atréides : le fief empoisonné"
 	chapter.7FFDF3A2223D8096.title: "Le premier camp"
 	quest.00FBE79AA2B45007.quest_desc: ["Le baron Vladimir Harkonnen a repris Arrakis. Fondez Carthag : du fer, du fer, et encore du fer."]

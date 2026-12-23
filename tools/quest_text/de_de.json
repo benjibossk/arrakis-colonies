@@ -550,5 +550,11 @@
  "c11/ornithopter": [
   "Der Ornithopter",
   "Leder und Faden ergeben eine Flügelmembran. Springen steigt, Sprinten sinkt. Er fliegt über Arrakis, nie zwischen den Welten: Dafür gibt es die Gilde."
- ]
+ ],
+ "cf_fremen/subtitle": "Geschichte: Fremen. Deine Freunde dürfen helfen.",
+ "cf_atreides/subtitle": "Geschichte: Haus Atreides. Deine Freunde dürfen helfen.",
+ "cf_harkonnen/subtitle": "Geschichte: Haus Harkonnen. Deine Freunde dürfen helfen.",
+ "cf_corrino/subtitle": "Geschichte: Haus Corrino. Deine Freunde dürfen helfen.",
+ "cf_smugglers/subtitle": "Geschichte: Schmuggler. Deine Freunde dürfen helfen.",
+ "cf_bene_gesserit/subtitle": "Geschichte: Schwesternschaft der Bene Gesserit. Deine Freunde dürfen helfen."
 }

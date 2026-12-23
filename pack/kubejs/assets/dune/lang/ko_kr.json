@@ -515,5 +515,21 @@
   "dune.eco.count": "생태 시험 기지 의뢰: %s / %s (완료 시 보상)",
   "dune.eco.reward": "너는 네 번이나 이 땅이 물을 머금도록 도왔다. 이 윈드트랩을 목마른 사람들이 있는 곳에 세워라.",
   "dune.camp.ecological_station": "제국 생태 시험 기지를 발견했습니다.",
-  "dune.why.orders_eco": "생태 시험 기지 의뢰 완수"
+  "dune.why.orders_eco": "생태 시험 기지 의뢰 완수",
+  "dune.landing.wait": "당신의 가문이 착륙지를 준비하고 있습니다...",
+  "dune.landing.corrino": "제국 함선이 우주항 근처에 당신을 내려 주었습니다. 이곳이 당신의 거처입니다: 바위, 침대, 그리고 부활 지점.",
+  "dune.landing.bene_gesserit": "오래된 생태 실험 기지가 당신을 지켜 줍니다. 물과 고요, 무기는 없습니다. 이곳이 당신의 거처이자 부활 지점입니다.",
+  "dune.landing.smugglers": "당신의 배가 눈에 띄지 않는 바위 위에 있습니다. 이곳이 당신의 거처이자 부활 지점입니다.",
+  "dune.landing.harkonnen": "하코넨 벙커가 당신의 것입니다. 무기는 있지만 물은 없습니다. 이곳이 당신의 거처이자 부활 지점입니다.",
+  "dune.landing.fremen": "시에치가 당신을 맞이합니다. 물과 그늘, 사방은 깊은 모래입니다. 이곳이 당신의 거처이자 부활 지점입니다.",
+  "dune.landing.atreides": "잔해가 당신의 야영지이자 부활 지점입니다.",
+  "dune.landing.failed": "가문을 위한 빈 땅을 찾지 못했습니다. 잔해가 계속 야영지이자 부활 지점입니다.",
+  "dune.landing.offer": "당신의 가문은 아라키스에 착륙지가 있습니다. 그곳으로 가면 부활 지점이 됩니다. 지어 둔 것은 그대로 남습니다.",
+  "dune.landing.go": "[내 가문의 착륙지로 가기]",
+  "dune.landing.friend": "팀원 %s(%s)에게 이미 착륙지가 있습니다. 가문을 유지한 채 그곳에서 살 수 있습니다.",
+  "dune.landing.join": "[%s 님과 함께 착륙]",
+  "dune.landing.joined": "이제 팀원과 함께 삽니다. 이곳이 부활 지점이며, 가문은 바뀌지 않습니다.",
+  "dune.landing.expired": "이 제안은 더 이상 유효하지 않습니다.",
+  "dune.surv.stilltent_spawn": "죽으면 이 텐트에서 한 번 부활합니다.",
+  "dune.surv.stilltent_used": "스틸텐트에서 부활했습니다. 다음 죽음에 대비하려면 다시 밀봉하세요."
 }

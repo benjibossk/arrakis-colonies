@@ -550,5 +550,11 @@
  "c11/ornithopter": [
   "Ornitopter",
   "Skóra i nić dają błonę skrzydła. Skok wznosi, sprint obniża. Lata nad Arrakis, nigdy między światami: od tego jest Gildia."
- ]
+ ],
+ "cf_fremen/subtitle": "Historia: Fremeni. Przyjaciele mogą pomóc.",
+ "cf_atreides/subtitle": "Historia: Ród Atreidów. Przyjaciele mogą pomóc.",
+ "cf_harkonnen/subtitle": "Historia: Ród Harkonnenów. Przyjaciele mogą pomóc.",
+ "cf_corrino/subtitle": "Historia: Ród Corrinów. Przyjaciele mogą pomóc.",
+ "cf_smugglers/subtitle": "Historia: Przemytnicy. Przyjaciele mogą pomóc.",
+ "cf_bene_gesserit/subtitle": "Historia: Zgromadzenie Bene Gesserit. Przyjaciele mogą pomóc."
 }

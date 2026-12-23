@@ -363,6 +363,8 @@ def lang_snbt(text, locale):
     lines = []
     for ck, _, quests in CH:
         lines.append('\tchapter.%s.title: %s' % (chapter_id(ck), q(text[ck])))
+        if ck + '/subtitle' in text:  # the mod reads a list here
+            lines.append('\tchapter.%s.chapter_subtitle: [%s]' % (chapter_id(ck), q(text[ck + '/subtitle'])))
         for d in quests:
             title, desc = text[ck + '/' + d['key']]
             qid = quest_id(ck, d['key'])

@@ -515,5 +515,21 @@
   "dune.eco.count": "Orders carried out for the ecological stations: %s of %s before the reward.",
   "dune.eco.reward": "Four times you have helped this ground hold water. Take this windtrap and set it where people are thirsty.",
   "dune.camp.ecological_station": "You have found an imperial ecological testing station.",
-  "dune.why.orders_eco": "Orders carried out for the ecological stations"
+  "dune.why.orders_eco": "Orders carried out for the ecological stations",
+  "dune.landing.wait": "Your House is preparing your landing site...",
+  "dune.landing.corrino": "An imperial ship has set you down near the spaceport. This is your home: rock, a bed, and your respawn point.",
+  "dune.landing.bene_gesserit": "An old ecological testing station shelters you. Water, silence, no weapon. This is your home and your respawn point.",
+  "dune.landing.smugglers": "Your ship rests on the rock, away from curious eyes. This is your home and your respawn point.",
+  "dune.landing.harkonnen": "A Harkonnen bunker is yours: weapons, but no water. This is your home and your respawn point.",
+  "dune.landing.fremen": "The sietch welcomes you: water and shade, deep sand on every side. This is your home and your respawn point.",
+  "dune.landing.atreides": "The wreck is your camp and your respawn point.",
+  "dune.landing.failed": "No free ground was found for your House: the wreck stays your camp and your respawn point.",
+  "dune.landing.offer": "Your House has a landing site on Arrakis. Going there makes it your respawn point; what you built stays where it is.",
+  "dune.landing.go": "[Go to my House's site]",
+  "dune.landing.friend": "Your teammate %s (%s) already has a site. You may live there and keep your House.",
+  "dune.landing.join": "[Land with %s]",
+  "dune.landing.joined": "You now live with your teammate. This is your respawn point; your House does not change.",
+  "dune.landing.expired": "This offer is no longer available.",
+  "dune.surv.stilltent_spawn": "If you die, you will come back at this tent, once.",
+  "dune.surv.stilltent_used": "The stilltent brought you back. Seal it again to use it for the next death."
 }

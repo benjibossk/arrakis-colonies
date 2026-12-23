@@ -550,5 +550,11 @@
  "c11/ornithopter": [
   "오니솝터",
   "가죽과 실로 날개막을 만든다. 점프로 상승, 달리기로 하강. 아라키스 상공을 날 뿐 행성 사이는 갈 수 없다. 그것은 길드의 몫이다."
- ]
+ ],
+ "cf_fremen/subtitle": "프레멘의 이야기. 친구들이 도울 수 있습니다.",
+ "cf_atreides/subtitle": "아트레이데스 가문의 이야기. 친구들이 도울 수 있습니다.",
+ "cf_harkonnen/subtitle": "하코넨 가문의 이야기. 친구들이 도울 수 있습니다.",
+ "cf_corrino/subtitle": "코리노 가문의 이야기. 친구들이 도울 수 있습니다.",
+ "cf_smugglers/subtitle": "밀수꾼의 이야기. 친구들이 도울 수 있습니다.",
+ "cf_bene_gesserit/subtitle": "베네 게세리트 교단의 이야기. 친구들이 도울 수 있습니다."
 }

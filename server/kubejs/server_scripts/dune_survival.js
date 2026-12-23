@@ -45,7 +45,7 @@ const WORM_REST = 1200 // one worm per player and per minute
 let wormPending = {} // uuid -> true while a worm is on its way or has just struck
 function callWorm(player, dist) {
   const k = String(player.uuid), server = player.server, dim = String(player.level.dimension)
-  if (wormPending[k] || awaitingOath(player)) return
+  if (wormPending[k] || awaitingOath(player) || wormSpares(player)) return
   wormPending[k] = true
   player.tell(TR('surv.worm_near').color('red'))
   const rumble = v => {
@@ -91,6 +91,7 @@ const STILLTENT_REST = 6000
 BlockEvents.rightClicked('dune:stilltent', e => {
   const p = e.player
   if (e.hand != 'MAIN_HAND' || !e.item.isEmpty() || p.isCrouching()) return
+  tentSpawn(p)
   const now = p.level.time
   const last = p.persistentData.getLong('dune_stilltent') || 0
   if (last > 0 && now >= last && now - last < STILLTENT_REST) { p.setStatusMessage(TR('surv.stilltent_busy').color('gold')); e.cancel(); return }

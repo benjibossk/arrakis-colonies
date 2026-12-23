@@ -515,5 +515,21 @@
   "dune.eco.count": "Commandes livrées aux stations écologiques : %s sur %s avant la récompense.",
   "dune.eco.reward": "Quatre fois, vous avez aidé ce sol à retenir l'eau. Prenez ce piège à vent et posez-le là où les gens ont soif.",
   "dune.camp.ecological_station": "Vous avez trouvé une station d'essais écologiques impériale.",
-  "dune.why.orders_eco": "Commandes livrées aux stations écologiques"
+  "dune.why.orders_eco": "Commandes livrées aux stations écologiques",
+  "dune.landing.wait": "Ta Maison prépare ton site d'atterrissage...",
+  "dune.landing.corrino": "Un vaisseau impérial t'a déposé près du port spatial. C'est ton foyer : de la roche, un lit et ton point de réapparition.",
+  "dune.landing.bene_gesserit": "Une vieille station d'essais écologiques t'abrite. De l'eau, du silence, aucune arme. C'est ton foyer et ton point de réapparition.",
+  "dune.landing.smugglers": "Ton vaisseau repose sur la roche, loin des regards. C'est ton foyer et ton point de réapparition.",
+  "dune.landing.harkonnen": "Un bunker harkonnen est à toi : des armes, mais pas d'eau. C'est ton foyer et ton point de réapparition.",
+  "dune.landing.fremen": "Le sietch t'accueille : de l'eau et de l'ombre, du sable profond tout autour. C'est ton foyer et ton point de réapparition.",
+  "dune.landing.atreides": "L'épave est ton camp et ton point de réapparition.",
+  "dune.landing.failed": "Aucun terrain libre pour ta Maison : l'épave reste ton camp et ton point de réapparition.",
+  "dune.landing.offer": "Ta Maison a un site d'atterrissage sur Arrakis. T'y rendre en fait ton point de réapparition ; ce que tu as construit reste en place.",
+  "dune.landing.go": "[Aller au site de ma Maison]",
+  "dune.landing.friend": "%s (%s), de ton équipe, a déjà un site. Tu peux y vivre en gardant ta Maison.",
+  "dune.landing.join": "[Atterrir avec %s]",
+  "dune.landing.joined": "Tu vis maintenant avec ton équipe. C'est ton point de réapparition ; ta Maison ne change pas.",
+  "dune.landing.expired": "Cette offre n'est plus disponible.",
+  "dune.surv.stilltent_spawn": "Si tu meurs, tu reviendras à cette tente, une seule fois.",
+  "dune.surv.stilltent_used": "La tente-distille t'a ramené. Referme-la pour qu'elle serve à la prochaine mort."
 }

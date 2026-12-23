@@ -20,6 +20,14 @@ function crashSite(server) {
   for (cx = (ox >> 4) - 2; cx <= (ox >> 4) + 1; cx++) for (cz = (oz >> 4) - 1; cz <= (oz >> 4) + 1; cz++) lvl.getChunk(cx, cz)
   const y = lvl.getHeight(Heightmap.WORLD_SURFACE, ox, oz)
   const run = c => server.runCommandSilent('execute in dune:arrakis run ' + c)
+  // rock around the wreck: worms ignore a player who is not on sand
+  for (let i = -14; i <= 14; i++) {
+    let w = Math.floor(Math.sqrt(210 - i * i))
+    for (let j = -w; j <= w; j++) {
+      let h = lvl.getHeight(Heightmap.WORLD_SURFACE, ox + j, oz + i) - 1
+      run(`fill ${ox + j} ${h} ${oz + i} ${ox + j} ${h} ${oz + i} dunemm:arrakis_sandstone replace sand`)
+    }
+  }
   // crater and debris trail
   run(`fill ${ox - 6} ${y - 1} ${oz - 6} ${ox + 6} ${y + 6} ${oz + 6} air`)
   run(`fill ${ox - 6} ${y - 2} ${oz - 6} ${ox + 6} ${y - 2} ${oz + 6} coarse_dirt replace sand`)
@@ -31,6 +39,12 @@ function crashSite(server) {
     run(`setblock ${x} ${h} ${z} campfire[lit=true,signal_fire=true]`) })
   ;[[4,4],[-3,-5],[9,-1]].forEach(([dx, dz]) => { const x = ox + dx, z = oz + dz, h = lvl.getHeight(Heightmap.WORLD_SURFACE, x, z)
     run(`setblock ${x} ${h - 1} ${z} netherrack`); run(`setblock ${x} ${h} ${z} fire`) })
+  // a bed at the edge of the crater
+  const bed = Math.max(lvl.getHeight(Heightmap.WORLD_SURFACE, ox - 2, oz + 9), lvl.getHeight(Heightmap.WORLD_SURFACE, ox - 2, oz + 10))
+  run(`fill ${ox - 3} ${bed - 1} ${oz + 9} ${ox - 2} ${bed - 1} ${oz + 10} dunemm:arrakis_sandstone`)
+  run(`setblock ${ox - 2} ${bed} ${oz + 10} brown_bed[facing=north,part=foot]`)
+  run(`setblock ${ox - 2} ${bed} ${oz + 9} brown_bed[facing=north,part=head]`)
+  run(`setblock ${ox - 3} ${bed} ${oz + 9} lantern`)
   // survival chest from the wreck
   const ch = lvl.getHeight(Heightmap.WORLD_SURFACE, ox - 6, oz - 2)
   run(`setblock ${ox - 6} ${ch} ${oz - 2} chest[facing=east]{Items:[{Slot:0b,id:"minecraft:iron_ingot",count:6},{Slot:1b,id:"minecraft:copper_ingot",count:8},{Slot:2b,id:"minecraft:dried_kelp",count:16},{Slot:3b,id:"minecraft:string",count:8}]}`)
@@ -40,6 +54,11 @@ function crashSite(server) {
 }
 function sendToArrakis(server, p) {
   if (String(p.level.dimension) === 'dune:arrakis') return
+  const site = landOf(p)
+  if (site) landAt(server, p, site)
+  else toWreck(server, p)
+}
+function toWreck(server, p) {
   const y = crashSite(server)
   const o = duneOrigin(server)
   const x = o.x + 2 + Math.floor(Math.random() * 6), z = o.z + 8 + Math.floor(Math.random() * 4)
@@ -67,7 +86,7 @@ EntityEvents.checkSpawn('minecraft:husk', e => {
   if (IMM_WORLD_SPAWNS.indexOf(String(e.type)) < 0 || String(e.level.dimension) !== 'dune:arrakis') return
   const o = duneOrigin(e.level.server)
   const dx = e.x - o.x, dz = e.z - o.z
-  if (dx * dx + dz * dz < SAFE_RADIUS * SAFE_RADIUS) e.cancel()
+  if (dx * dx + dz * dz < SAFE_RADIUS * SAFE_RADIUS || landNear(e.level.server, e.x, e.z, LAND_CALM)) e.cancel()
 })
 
 // ---------- Waiting for the oath ----------

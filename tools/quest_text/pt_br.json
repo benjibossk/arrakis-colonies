@@ -550,5 +550,11 @@
  "c11/ornithopter": [
   "O ornitóptero",
   "Couro e linha dão uma membrana de asa. Pular sobe, correr desce. Ele voa sobre Arrakis, nunca entre mundos: para isso, procure a Guilda."
- ]
+ ],
+ "cf_fremen/subtitle": "História: Fremen. Seus amigos podem ajudar.",
+ "cf_atreides/subtitle": "História: Casa Atreides. Seus amigos podem ajudar.",
+ "cf_harkonnen/subtitle": "História: Casa Harkonnen. Seus amigos podem ajudar.",
+ "cf_corrino/subtitle": "História: Casa Corrino. Seus amigos podem ajudar.",
+ "cf_smugglers/subtitle": "História: Contrabandistas. Seus amigos podem ajudar.",
+ "cf_bene_gesserit/subtitle": "História: Irmandade Bene Gesserit. Seus amigos podem ajudar."
 }

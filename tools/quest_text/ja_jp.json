@@ -550,5 +550,11 @@
  "c11/ornithopter": [
   "オーニソプター",
   "革と糸で翼膜ができる。ジャンプで上昇、ダッシュで下降。アラキスの空は飛べるが、星の間は飛べない。それはギルドの仕事だ。"
- ]
+ ],
+ "cf_fremen/subtitle": "フレメンの物語。仲間も手伝える。",
+ "cf_atreides/subtitle": "アトレイデス家の物語。仲間も手伝える。",
+ "cf_harkonnen/subtitle": "ハルコンネン家の物語。仲間も手伝える。",
+ "cf_corrino/subtitle": "コリノ家の物語。仲間も手伝える。",
+ "cf_smugglers/subtitle": "密輸業者の物語。仲間も手伝える。",
+ "cf_bene_gesserit/subtitle": "ベネ・ゲセリット教団の物語。仲間も手伝える。"
 }

@@ -515,5 +515,21 @@
   "dune.eco.count": "Encargos cumplidos para las estaciones ecológicas: %s de %s antes de la recompensa.",
   "dune.eco.reward": "Cuatro veces has ayudado a esta tierra a retener el agua. Toma este atrapavientos y colócalo donde la gente tenga sed.",
   "dune.camp.ecological_station": "Has encontrado una estación imperial de pruebas ecológicas.",
-  "dune.why.orders_eco": "Encargos cumplidos para las estaciones ecológicas"
+  "dune.why.orders_eco": "Encargos cumplidos para las estaciones ecológicas",
+  "dune.landing.wait": "Tu Casa prepara tu lugar de aterrizaje...",
+  "dune.landing.corrino": "Una nave imperial te ha dejado cerca del puerto espacial. Este es tu hogar: roca, una cama y tu punto de reaparición.",
+  "dune.landing.bene_gesserit": "Una vieja estación de pruebas ecológicas te da refugio. Agua, silencio, ningún arma. Este es tu hogar y tu punto de reaparición.",
+  "dune.landing.smugglers": "Tu nave descansa sobre la roca, lejos de miradas curiosas. Este es tu hogar y tu punto de reaparición.",
+  "dune.landing.harkonnen": "Un búnker Harkonnen es tuyo: armas, pero sin agua. Este es tu hogar y tu punto de reaparición.",
+  "dune.landing.fremen": "El sietch te acoge: agua y sombra, arena profunda por todas partes. Este es tu hogar y tu punto de reaparición.",
+  "dune.landing.atreides": "Los restos de la nave son tu campamento y tu punto de reaparición.",
+  "dune.landing.failed": "No hay terreno libre para tu Casa: los restos de la nave siguen siendo tu campamento y tu punto de reaparición.",
+  "dune.landing.offer": "Tu Casa tiene un lugar de aterrizaje en Arrakis. Si vas, será tu punto de reaparición; lo que has construido se queda donde está.",
+  "dune.landing.go": "[Ir al lugar de mi Casa]",
+  "dune.landing.friend": "%s (%s), de tu equipo, ya tiene un lugar. Puedes vivir allí y conservar tu Casa.",
+  "dune.landing.join": "[Aterrizar con %s]",
+  "dune.landing.joined": "Ahora vives con tu equipo. Este es tu punto de reaparición; tu Casa no cambia.",
+  "dune.landing.expired": "Esta oferta ya no está disponible.",
+  "dune.surv.stilltent_spawn": "Si mueres, volverás a esta tienda una sola vez.",
+  "dune.surv.stilltent_used": "La destiltienda te ha traído de vuelta. Ciérrala otra vez para la próxima muerte."
 }

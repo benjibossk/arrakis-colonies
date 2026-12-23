@@ -550,5 +550,11 @@
  "c11/ornithopter": [
   "El ornitóptero",
   "Cuero e hilo dan una membrana de ala. Saltar sube, correr baja. Vuela sobre Arrakis, nunca entre mundos: para eso está la Cofradía."
- ]
+ ],
+ "cf_fremen/subtitle": "Historia: Fremen. Tus amigos pueden ayudar.",
+ "cf_atreides/subtitle": "Historia: Casa Atreides. Tus amigos pueden ayudar.",
+ "cf_harkonnen/subtitle": "Historia: Casa Harkonnen. Tus amigos pueden ayudar.",
+ "cf_corrino/subtitle": "Historia: Casa Corrino. Tus amigos pueden ayudar.",
+ "cf_smugglers/subtitle": "Historia: Contrabandistas. Tus amigos pueden ayudar.",
+ "cf_bene_gesserit/subtitle": "Historia: Hermandad Bene Gesserit. Tus amigos pueden ayudar."
 }

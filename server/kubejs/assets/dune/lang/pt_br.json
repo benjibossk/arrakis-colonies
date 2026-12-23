@@ -515,5 +515,21 @@
   "dune.eco.count": "Encomendas entregues às estações ecológicas: %s de %s antes da recompensa.",
   "dune.eco.reward": "Quatro vezes você ajudou este solo a reter água. Leve este coletor de vento e coloque-o onde houver gente com sede.",
   "dune.camp.ecological_station": "Você encontrou uma estação imperial de testes ecológicos.",
-  "dune.why.orders_eco": "Encomendas entregues às estações ecológicas"
+  "dune.why.orders_eco": "Encomendas entregues às estações ecológicas",
+  "dune.landing.wait": "Sua Casa está preparando seu local de pouso...",
+  "dune.landing.corrino": "Uma nave imperial deixou você perto do porto espacial. Este é o seu lar: rocha, uma cama e seu ponto de renascimento.",
+  "dune.landing.bene_gesserit": "Uma velha estação de testes ecológicos abriga você. Água, silêncio, nenhuma arma. Este é o seu lar e seu ponto de renascimento.",
+  "dune.landing.smugglers": "Sua nave repousa na rocha, longe de olhares curiosos. Este é o seu lar e seu ponto de renascimento.",
+  "dune.landing.harkonnen": "Um bunker Harkonnen é seu: armas, mas sem água. Este é o seu lar e seu ponto de renascimento.",
+  "dune.landing.fremen": "O sietch acolhe você: água e sombra, areia profunda por todos os lados. Este é o seu lar e seu ponto de renascimento.",
+  "dune.landing.atreides": "Os destroços são seu acampamento e seu ponto de renascimento.",
+  "dune.landing.failed": "Nenhum terreno livre para a sua Casa: os destroços continuam sendo seu acampamento e seu ponto de renascimento.",
+  "dune.landing.offer": "Sua Casa tem um local de pouso em Arrakis. Ir até lá faz dele seu ponto de renascimento; o que você construiu fica onde está.",
+  "dune.landing.go": "[Ir ao local da minha Casa]",
+  "dune.landing.friend": "%s (%s), da sua equipe, já tem um local. Você pode viver lá e manter sua Casa.",
+  "dune.landing.join": "[Pousar com %s]",
+  "dune.landing.joined": "Agora você vive com sua equipe. Este é o seu ponto de renascimento; sua Casa não muda.",
+  "dune.landing.expired": "Esta oferta não está mais disponível.",
+  "dune.surv.stilltent_spawn": "Se você morrer, voltará a esta tenda uma única vez.",
+  "dune.surv.stilltent_used": "A tenda destiladora trouxe você de volta. Feche-a de novo para a próxima morte."
 }

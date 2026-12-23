@@ -515,5 +515,21 @@
   "dune.eco.count": "生態学試験場の依頼：%s / %s（達成で報酬）",
   "dune.eco.reward": "君は四度、この大地が水を蓄えるのを助けてくれた。このウィンドトラップを、渇いた人々のいる場所に置いてくれ。",
   "dune.camp.ecological_station": "帝国生態学試験場を見つけた。",
-  "dune.why.orders_eco": "生態学試験場の依頼を達成"
+  "dune.why.orders_eco": "生態学試験場の依頼を達成",
+  "dune.landing.wait": "あなたの家が着陸地点を準備しています…",
+  "dune.landing.corrino": "帝国の船があなたを宇宙港の近くに降ろした。ここがあなたの拠点：岩場、ベッド、そしてリスポーン地点。",
+  "dune.landing.bene_gesserit": "古い生態実験ステーションがあなたを守る。水と静けさ、武器はない。ここがあなたの拠点でリスポーン地点。",
+  "dune.landing.smugglers": "あなたの船は人目を避けて岩場で休んでいる。ここがあなたの拠点でリスポーン地点。",
+  "dune.landing.harkonnen": "ハルコンネンの掩蔽壕はあなたのもの。武器はあるが水はない。ここがあなたの拠点でリスポーン地点。",
+  "dune.landing.fremen": "シエチがあなたを迎える。水と日陰、周囲は深い砂。ここがあなたの拠点でリスポーン地点。",
+  "dune.landing.atreides": "残骸があなたの野営地でリスポーン地点。",
+  "dune.landing.failed": "あなたの家のための空き地が見つからなかった。残骸が引き続き野営地とリスポーン地点になる。",
+  "dune.landing.offer": "あなたの家はアラキスに着陸地点を持っている。そこへ行くとリスポーン地点になる。建てたものはそのまま残る。",
+  "dune.landing.go": "[自分の家の地点へ行く]",
+  "dune.landing.friend": "チームの%s（%s）はすでに地点を持っている。自分の家のまま、そこで暮らせる。",
+  "dune.landing.join": "[%sと一緒に着陸]",
+  "dune.landing.joined": "これからはチームと一緒に暮らす。ここがリスポーン地点。あなたの家は変わらない。",
+  "dune.landing.expired": "この申し出はもう利用できない。",
+  "dune.surv.stilltent_spawn": "死んだ場合、一度だけこのテントに戻る。",
+  "dune.surv.stilltent_used": "スティルテントがあなたを連れ戻した。次の死に備えるには、もう一度閉じること。"
 }

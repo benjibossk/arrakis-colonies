@@ -2,9 +2,12 @@
 	chapter.19C91B979D234058.title: "车轮与羽翼"
 	chapter.1C5BAD3F170DD163.title: "深漠秘密"
 	chapter.1E9502C8EB7297D7.title: "皇帝的贡赋"
+	chapter.214CDFF76552A9E1.chapter_subtitle: ["贝尼·杰瑟里特姐妹会的故事。你的朋友可以帮忙。"]
 	chapter.214CDFF76552A9E1.title: "贝尼·杰瑟里特：漫长的计划"
 	chapter.22D89FEE6A558936.title: "异星世界"
+	chapter.2AAA17A5D31BAF5E.chapter_subtitle: ["弗雷曼人的故事。你的朋友可以帮忙。"]
 	chapter.2AAA17A5D31BAF5E.title: "弗雷曼：沙漠之道"
+	chapter.2BAD79FE909EF4D6.chapter_subtitle: ["走私者的故事。你的朋友可以帮忙。"]
 	chapter.2BAD79FE909EF4D6.title: "走私者：水与沉默"
 	chapter.2E018DB27409472D.title: "水即生命"
 	chapter.354724E76B83927B.title: "誓言"
@@ -13,10 +16,13 @@
 	chapter.4310E3E7A5890265.title: "超越厄拉科斯"
 	chapter.47CFC27C36F07700.title: "沙漠的裁决"
 	chapter.49E8F76092D28E8E.title: "沙丘的机器"
+	chapter.59B5FC3F6ECEAAEF.chapter_subtitle: ["科瑞诺家族的故事。你的朋友可以帮忙。"]
 	chapter.59B5FC3F6ECEAAEF.title: "科瑞诺：皇帝之手"
+	chapter.674E4FBBC1839779.chapter_subtitle: ["哈克南家族的故事。你的朋友可以帮忙。"]
 	chapter.674E4FBBC1839779.title: "哈克南：男爵之拳"
 	chapter.675F3E24D587BD33.title: "香料"
 	chapter.6AAE5B44BB1947E2.title: "钢与塑钢"
+	chapter.6ADD8CC0DB0289A8.chapter_subtitle: ["阿崔迪家族的故事。你的朋友可以帮忙。"]
 	chapter.6ADD8CC0DB0289A8.title: "阿崔迪：毒化的封地"
 	chapter.7FFDF3A2223D8096.title: "第一座营地"
 	quest.00FBE79AA2B45007.quest_desc: ["弗拉基米尔·哈克南男爵夺回了厄拉科斯。建立卡塔格：铁，铁，还是铁。"]

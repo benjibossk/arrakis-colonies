@@ -550,5 +550,11 @@
  "c11/ornithopter": [
   "L'ornitottero",
   "Cuoio e filo danno una membrana alare. Salto per salire, corsa per scendere. Vola su Arrakis, mai tra i mondi: per quello c'è la Gilda."
- ]
+ ],
+ "cf_fremen/subtitle": "Storia: Fremen. I tuoi amici possono aiutare.",
+ "cf_atreides/subtitle": "Storia: Casa Atreides. I tuoi amici possono aiutare.",
+ "cf_harkonnen/subtitle": "Storia: Casa Harkonnen. I tuoi amici possono aiutare.",
+ "cf_corrino/subtitle": "Storia: Casa Corrino. I tuoi amici possono aiutare.",
+ "cf_smugglers/subtitle": "Storia: Contrabbandieri. I tuoi amici possono aiutare.",
+ "cf_bene_gesserit/subtitle": "Storia: Sorellanza Bene Gesserit. I tuoi amici possono aiutare."
 }

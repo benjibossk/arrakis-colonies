@@ -550,5 +550,11 @@
  "c11/ornithopter": [
   "The Ornithopter",
   "Leather and string make a wing membrane. Jump climbs, sprint descends. It flies over Arrakis, never between worlds: for that, see the Guild."
- ]
+ ],
+ "cf_fremen/subtitle": "Story of the Fremen. Your friends may help.",
+ "cf_atreides/subtitle": "Story of House Atreides. Your friends may help.",
+ "cf_harkonnen/subtitle": "Story of House Harkonnen. Your friends may help.",
+ "cf_corrino/subtitle": "Story of House Corrino. Your friends may help.",
+ "cf_smugglers/subtitle": "Story of the Smugglers. Your friends may help.",
+ "cf_bene_gesserit/subtitle": "Story of the Bene Gesserit Sisterhood. Your friends may help."
 }

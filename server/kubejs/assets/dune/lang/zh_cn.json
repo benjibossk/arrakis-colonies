@@ -515,5 +515,21 @@
   "dune.eco.count": "已为生态站完成的委托：%s / %s，完成后可得奖励。",
   "dune.eco.reward": "你四次帮助这片土地留住了水。带上这台捕风器，把它放在人们口渴的地方。",
   "dune.camp.ecological_station": "你发现了一座帝国生态试验站。",
-  "dune.why.orders_eco": "为生态站完成委托"
+  "dune.why.orders_eco": "为生态站完成委托",
+  "dune.landing.wait": "你的家族正在准备你的着陆点……",
+  "dune.landing.corrino": "一艘帝国飞船把你送到了太空港附近。这里是你的家：岩地、一张床和你的重生点。",
+  "dune.landing.bene_gesserit": "一座旧生态试验站为你提供庇护。有水，有寂静，没有武器。这里是你的家和重生点。",
+  "dune.landing.smugglers": "你的飞船停在岩地上，远离他人的目光。这里是你的家和重生点。",
+  "dune.landing.harkonnen": "一座哈克南地堡归你所有：有武器，但没有水。这里是你的家和重生点。",
+  "dune.landing.fremen": "穴地接纳了你：有水，有荫凉，四周都是深沙。这里是你的家和重生点。",
+  "dune.landing.atreides": "残骸就是你的营地和重生点。",
+  "dune.landing.failed": "没有为你的家族找到空地：残骸仍是你的营地和重生点。",
+  "dune.landing.offer": "你的家族在厄拉科斯有一处着陆点。前往那里会将其设为重生点；你建造的一切会留在原处。",
+  "dune.landing.go": "[前往我的家族着陆点]",
+  "dune.landing.friend": "你的队友 %s（%s）已有着陆点。你可以住在那里，并保留自己的家族。",
+  "dune.landing.join": "[与 %s 一起着陆]",
+  "dune.landing.joined": "你现在与队友同住。这里是你的重生点；你的家族不变。",
+  "dune.landing.expired": "此提议已失效。",
+  "dune.surv.stilltent_spawn": "如果你死亡，会在这顶帐篷重生一次。",
+  "dune.surv.stilltent_used": "蒸馏帐篷让你重生了。再次封好它，以备下次死亡。"
 }

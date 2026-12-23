@@ -515,5 +515,21 @@
   "dune.eco.count": "Zlecenia wykonane dla stacji ekologicznych: %s z %s do nagrody.",
   "dune.eco.reward": "Cztery razy pomogłeś tej ziemi zatrzymać wodę. Weź ten łapacz wiatru i postaw go tam, gdzie ludzie są spragnieni.",
   "dune.camp.ecological_station": "Oto imperialna ekologiczna stacja doświadczalna.",
-  "dune.why.orders_eco": "Zlecenia wykonane dla stacji ekologicznych"
+  "dune.why.orders_eco": "Zlecenia wykonane dla stacji ekologicznych",
+  "dune.landing.wait": "Twój Ród przygotowuje miejsce lądowania...",
+  "dune.landing.corrino": "Imperialny statek wysadził cię blisko portu kosmicznego. To twój dom: skała, łóżko i punkt odrodzenia.",
+  "dune.landing.bene_gesserit": "Stara ekologiczna stacja badawcza daje ci schronienie. Woda, cisza, żadnej broni. To twój dom i punkt odrodzenia.",
+  "dune.landing.smugglers": "Twój statek spoczywa na skale, z dala od ciekawskich oczu. To twój dom i punkt odrodzenia.",
+  "dune.landing.harkonnen": "Bunkier Harkonnenów należy do ciebie: broń, ale ani kropli wody. To twój dom i punkt odrodzenia.",
+  "dune.landing.fremen": "Sicz cię przyjmuje: woda i cień, a wokół głęboki piasek. To twój dom i punkt odrodzenia.",
+  "dune.landing.atreides": "Wrak jest twoim obozem i punktem odrodzenia.",
+  "dune.landing.failed": "Nie znaleziono wolnego miejsca dla twojego Rodu: wrak pozostaje twoim obozem i punktem odrodzenia.",
+  "dune.landing.offer": "Twój Ród ma miejsce lądowania na Arrakis. Gdy tam się udasz, stanie się punktem odrodzenia; twoje budowle zostaną na miejscu.",
+  "dune.landing.go": "[Do miejsca mojego Rodu]",
+  "dune.landing.friend": "%s (%s) z twojej drużyny ma już miejsce. Możesz tam zamieszkać i zachować swój Ród.",
+  "dune.landing.join": "[Ląduj z: %s]",
+  "dune.landing.joined": "Mieszkasz teraz ze swoją drużyną. To twój punkt odrodzenia; twój Ród się nie zmienia.",
+  "dune.landing.expired": "Ta oferta nie jest już dostępna.",
+  "dune.surv.stilltent_spawn": "Jeśli zginiesz, jeden raz wrócisz do tego namiotu.",
+  "dune.surv.stilltent_used": "Filtrnamiot sprowadził cię z powrotem. Zamknij go ponownie na wypadek kolejnej śmierci."
 }
