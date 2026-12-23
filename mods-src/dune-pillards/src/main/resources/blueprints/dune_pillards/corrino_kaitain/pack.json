@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "pack-format": "1",
+  "name": "House Corrino - Kaitain",
+  "desc": "House Corrino on Kaitain: long pale terraces, screens of gilded fins, fluted pylons, straight water and cypresses, everything on one axis.",
+  "authors": [
+    "Arrakis Colonies"
+  ],
+  "mods": [
+    "structurize",
+    "minecolonies",
+    "dunemm",
+    "create",
+    "createdeco"
+  ],
+  "icon": "corrino_kaitain.png"
+}
