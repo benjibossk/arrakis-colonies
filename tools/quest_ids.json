@@ -89,7 +89,8 @@
  "c01/literjon": {
   "id": "700B4778008F7649",
   "rewards": [
-   "7EF95208E8422972"
+   "7EF95208E8422972",
+   "5A3C71E2D94B0F68"
   ],
   "tasks": [
    "3F19D22550D2A2D3"
@@ -316,6 +317,18 @@
    "5E0CEB0CC6F384F4"
   ]
  },
+ "c05/flight": {
+  "id": "5A3C71E94D0B8F26",
+  "rewards": [
+   "3B7D20F58A1C6E94"
+  ],
+  "tasks": [
+   "61E8A4C97F2D3B05",
+   "2D94B7E06A5F1C38",
+   "74C05D1BE83A9F62",
+   "18F63E9AC4D7B250"
+  ]
+ },
  "c05/harv": {
   "id": "2CF32AD678E85758",
   "rewards": [
@@ -429,6 +442,15 @@
    "6FFBFFDD40257E8B"
   ]
  },
+ "c10/warden": {
+  "id": "2A6E41F09B7C35D8",
+  "rewards": [
+   "61D8A3C70F5E294B"
+  ],
+  "tasks": [
+   "5C0E9A7714D2B863"
+  ]
+ },
  "cf_atreides": "6ADD8CC0DB0289A8",
  "cf_atreides/arrakeen": {
   "id": "3C16BA786A2E6E41",
@@ -476,6 +498,16 @@
   ],
   "tasks": [
    "668DE7C1517F5F59"
+  ]
+ },
+ "cf_atreides/orders": {
+  "id": "2F7A90C31D5B6E84",
+  "rewards": [
+   "4E02B7D96C18A35F",
+   "1C94F06E8B2D7A53"
+  ],
+  "tasks": [
+   "6B1D52C07A9E4F31"
   ]
  },
  "cf_atreides/orni": {
@@ -560,6 +592,16 @@
    "33FB4341F6106A3E"
   ]
  },
+ "cf_fremen/station": {
+  "id": "2E91C4B70D5A8F36",
+  "rewards": [
+   "6B38F05D92C7A41E",
+   "53D7A1E8640B2C9F"
+  ],
+  "tasks": [
+   "4B19E6D27C80F35A"
+  ]
+ },
  "cf_fremen/tabr": {
   "id": "7ECC0A40F196DB86",
   "rewards": [
@@ -607,6 +649,16 @@
    "06970C19355A4A6D"
   ]
  },
+ "cf_harkonnen/orders": {
+  "id": "7F24C1E83A6D0B95",
+  "rewards": [
+   "1A95D3B7604EF82C",
+   "2C60E8F4915BA7D3"
+  ],
+  "tasks": [
+   "3D7E90B51F2C6A48"
+  ]
+ },
  "cf_harkonnen/piter": {
   "id": "623632696D95576A",
   "rewards": [
@@ -632,6 +684,16 @@
   ],
   "tasks": [
    "390023AD6D423CB1"
+  ]
+ },
+ "cf_smugglers/crate": {
+  "id": "4E7A19C5D2083B6F",
+  "rewards": [
+   "1C93E5B7A0D4F26B",
+   "2F60B8D3C71E954A"
+  ],
+  "tasks": [
+   "5B1D7E0A94C2F368"
   ]
  }
 }

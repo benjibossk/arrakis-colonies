@@ -6,7 +6,7 @@
  ],
  "c00/tools": [
   "Outils de fortune",
-  "Fabriquez une pioche en fer. Arrakis n'a pas de minerai : le fer vient de l'épave, des caravanes et des camps de guerre."
+  "Fabriquez une pioche en fer. Le sable cache peu de fer : l'épave, les caravanes et les camps de guerre en donnent plus."
  ],
  "c00/shade": [
   "À l'abri du soleil",
@@ -48,7 +48,7 @@
  "c01": "L'eau, c'est la vie",
  "c01/literjon": [
   "Le literjon",
-  "Chaque goutte compte. Remplissez votre premier literjon."
+  "Chaque goutte compte. Une fiole en verre et une fibre plastique donnent votre premier literjon."
  ],
  "c01/cactus": [
   "Rosée et cactus",
@@ -64,7 +64,7 @@
  ],
  "c01/suit": [
   "Distille",
-  "Le distille recycle l'eau du corps. Équipez toute l'équipe."
+  "Le distille recycle l'eau du corps, et sans lui le désert tue en plein jour. De l'épice et deux ficelles donnent quatre fibres plastiques, et le cactus donne de la ficelle. Un distille complet demande 24 fibres."
  ],
  "c02": "Le premier camp",
  "c02/alloy": [
@@ -90,7 +90,7 @@
  "c03": "Acier et plastacier",
  "c03/iron": [
   "Fer de récupération",
-  "Aucun minerai sous le sable. Commercez avec les caravanes, attaquez les camps de guerre et dépouillez l'épave jusqu'à avoir un bon stock de fer."
+  "Quelques filons dorment en profondeur. Commercez, pillez ou creusez, mais réunissez un bon stock de fer."
  ],
  "c03/plasteel": [
   "Plastacier",
@@ -159,6 +159,14 @@
   "Le porteur",
   "Quand le ver arrive, le porteur soulève la moissonneuse. Il faut deux joueurs : un qui récolte, un dans le ciel."
  ],
+ "c05/flight": [
+  "Premier vol",
+  [
+   "Fermez une enveloppe au-dessus du brûleur et reliez-y le levier de gaz. Les hélices intelligentes ne poussent que vers le haut : pour avancer, il faut des hélices en andésite entraînées par un moteur.",
+   "Collez tout à la super-colle : ce qui n'est pas collé reste au sol. Montez sur le pont, puis tirez le levier de l'assembleur.",
+   "Montez les gaz doucement et gare aux mesas. Pour atterrir, baissez-les par étapes : les couper d'un coup fait tomber le vaisseau."
+  ]
+ ],
  "c06": "Au-delà d'Arrakis",
  "c06/quota2": [
   "Le grand convoi",
@@ -195,8 +203,9 @@
  ],
  "cf_fremen/ride": [
   "Chevaucher Shai-Hulud",
-  "L'épreuve qui fait d'un garçon un homme : plantez un marteleur, attendez le Faiseur, fixez les crochets et chevauchez. Cochez cette quête quand toute l'équipe a chevauché."
+  "L'épreuve des Fremen : plantez un marteleur, attendez le Faiseur, fixez les crochets et chevauchez 300 blocs sans lâcher prise. Dans un sietch, le maître du ver récompense ceux que les Fremen respectent."
  ],
+ "cf_fremen/ride/task": "Chevaucher un ver sur 300 blocs",
  "cf_fremen/sardaukar": [
   "La terreur de l'Empereur",
   "Les Sardaukar ne portent pas leurs couleurs quand ils se battent pour le Baron. Trouvez un camp Corrino, abattez la garde et son commandant."
@@ -212,6 +221,10 @@
  "cf_fremen/contract": [
   "Contrat : de l'eau pour le sietch",
   "Répétable. Livrez huit literjons au sietch contre des Solari et de l'estime."
+ ],
+ "cf_fremen/station": [
+  "L'œuvre du planétologue",
+  "Trouvez une station d'essais écologiques dans le désert d'Arrakis. Livrez quatre commandes au planétologue qui s'y trouve, une par jour au plus. La quatrième rapporte un piège à vent."
  ],
  "cf_atreides": "Atréides : le fief empoisonné",
  "cf_atreides/arrakeen": [
@@ -254,6 +267,10 @@
   "Contrat : de l'épice pour la maison",
   "Répétable. Les survivants ont besoin de fonds : livrez de l'épice contre des Solari."
  ],
+ "cf_atreides/orders": [
+  "Les ordres d'Arrakeen",
+  "Trouve Arrakeen : l'agent de la Guilde sur Arrakis donne ses coordonnées. Accomplis quatre ordres pour l'officier de la grande salle, un par jour au plus. Le quatrième rapporte un bouclier Holtzman."
+ ],
  "cf_harkonnen": "Harkonnen : le poing du Baron",
  "cf_harkonnen/carthag": [
   "Carthag",
@@ -290,6 +307,10 @@
  "cf_harkonnen/contract": [
   "Contrat : la part du Baron",
   "Répétable. Livrez de l'épice et soyez payés en Solari, une fois que le Baron s'est servi."
+ ],
+ "cf_harkonnen/orders": [
+  "Les ordres de Carthag",
+  "Trouvez Carthag : l'agent de la Guilde sur Arrakis en donne les coordonnées. Exécutez quatre ordres pour l'officier de la citadelle, un par jour au plus. Le quatrième rapporte un fusil harkonnen."
  ],
  "cf_corrino": "Corrino : la main de l'Empereur",
  "cf_corrino/salusa": [
@@ -361,6 +382,11 @@
   "Contrat : course de nuit",
   "Répétable. L'épice part, les Solari rentrent, aucune question."
  ],
+ "cf_smugglers/crate": [
+  "Sans poser de questions",
+  "Prends un contrat auprès du chef des contrebandiers au spatioport d'Arrakis, puis remets la caisse scellée au contact sur une autre planète. Hors de Caladan, les troupes peuvent te fouiller."
+ ],
+ "cf_smugglers/crate/task": "Livrer une caisse scellée",
  "cf_bene_gesserit": "Bene Gesserit : le long dessein",
  "cf_bene_gesserit/chapter": [
   "La maison mère",
@@ -458,6 +484,11 @@
   "Qui contrôle l'épice",
   "La livraison finale : une montagne d'épice venue de tous les mondes foulés. Arrakis retiendra vos noms."
  ],
+ "c10/warden": [
+  "Le Gardien",
+  "Trouvez une forteresse Harkonnen dans le désert profond ou sur les plaines de sel et tuez son Gardien. Son bouclier arrête les flèches et les coups rapides : accroupissez-vous pour frapper lentement. Cinq coups lents font tomber le bouclier pendant dix secondes. Venez en équipe."
+ ],
+ "c10/warden/task": "Gardien du désert profond",
  "c11": "Roues et ailes",
  "c11/rubber": [
   "Le caoutchouc du désert",

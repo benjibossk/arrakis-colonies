@@ -49,7 +49,7 @@
 			dependencies: ["7430BDEA390E016B"]
 			id: "1C571F1A6C925D18"
 			rewards: [
-				{ id: "524331E017523F54", item: { count: 1, id: "dunemm:crysknife" }, type: "item" }
+				{ id: "524331E017523F54", item: { count: 1, id: "sandworm_mod:thumper" }, type: "item" }
 			]
 			tasks: [
 				{ id: "32FC5D2ED27EAE7A", item: { count: 1, id: "dune:holtzman_shield" }, type: "item" }

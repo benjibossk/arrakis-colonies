@@ -142,7 +142,7 @@
 		}
 		{
 			dependencies: ["796F2F3377672667"]
-			icon: { id: "dune:fanion_atreides" }
+			icon: { count: 1, id: "dune:fanion_atreides" }
 			id: "2F7A90C31D5B6E84"
 			rewards: [
 				{ count: 64, id: "4E02B7D96C18A35F", item: { count: 1, id: "dune:solari" }, type: "item" }

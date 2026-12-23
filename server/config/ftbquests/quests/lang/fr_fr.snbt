@@ -65,7 +65,7 @@
 	quest.1721A481F93857B2.title: "La part de l'Empereur"
 	quest.195FB436B09F267B.quest_desc: ["Rendez visite en amis à un camp fremen et partagez un repas avec les Fedaykin. Cochez une fois parmi eux."]
 	quest.195FB436B09F267B.title: "La puissance du désert"
-	quest.1AF0534C4DDCF9E8.quest_desc: ["Aucun minerai sous le sable. Commercez avec les caravanes, attaquez les camps de guerre et dépouillez l'épave jusqu'à avoir un bon stock de fer."]
+	quest.1AF0534C4DDCF9E8.quest_desc: ["Quelques filons dorment en profondeur. Commercez, pillez ou creusez, mais réunissez un bon stock de fer."]
 	quest.1AF0534C4DDCF9E8.title: "Fer de récupération"
 	quest.1C571F1A6C925D18.quest_desc: ["Arrête les projectiles rapides, pas la lame lente. Et ne l'allumez jamais près d'un laser."]
 	quest.1C571F1A6C925D18.title: "Bouclier Holtzman"
@@ -95,12 +95,18 @@
 	quest.27136BDC7CD1F219.title: "L'intérêt de la Communauté"
 	quest.2837C0A74761E1D4.quest_desc: ["Rentrez et remplissez les soutes. Arrakis est le seul monde qui compte pour l'Imperium."]
 	quest.2837C0A74761E1D4.title: "Retour à Dune"
+	quest.2A6E41F09B7C35D8.quest_desc: ["Trouvez une forteresse Harkonnen dans le désert profond ou sur les plaines de sel et tuez son Gardien. Son bouclier arrête les flèches et les coups rapides : accroupissez-vous pour frapper lentement. Cinq coups lents font tomber le bouclier pendant dix secondes. Venez en équipe."]
+	quest.2A6E41F09B7C35D8.title: "Le Gardien"
 	quest.2B3718F6F2A6603F.quest_desc: ["Un contrebandier à sec meurt riche. Faites des réserves d'eau pour l'équipage."]
 	quest.2B3718F6F2A6603F.title: "Le marchand d'eau"
 	quest.2CF32AD678E85758.quest_desc: ["La moissonneuse récolte le sable d'épice sur ses chenilles. Un grand projet d'équipe."]
 	quest.2CF32AD678E85758.title: "Moissonneuse"
 	quest.2E0EE629F934FF61.quest_desc: ["Le soleil tue. Ramassez du grès et bâtissez un abri contre la roche : le sable libre appartient au ver."]
 	quest.2E0EE629F934FF61.title: "À l'abri du soleil"
+	quest.2E91C4B70D5A8F36.quest_desc: ["Trouvez une station d'essais écologiques dans le désert d'Arrakis. Livrez quatre commandes au planétologue qui s'y trouve, une par jour au plus. La quatrième rapporte un piège à vent."]
+	quest.2E91C4B70D5A8F36.title: "L'œuvre du planétologue"
+	quest.2F7A90C31D5B6E84.quest_desc: ["Trouve Arrakeen : l'agent de la Guilde sur Arrakis donne ses coordonnées. Accomplis quatre ordres pour l'officier de la grande salle, un par jour au plus. Le quatrième rapporte un bouclier Holtzman."]
+	quest.2F7A90C31D5B6E84.title: "Les ordres d'Arrakeen"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Passez une nuit entière ensemble dans le grand désert, sans murs. Cochez à l'aube, si vous êtes tous encore en vie."]
 	quest.31D8F4ED2DC1FAFE.title: "Une nuit à découvert"
 	quest.341A8F633D394AB8.quest_desc: ["L'histoire de votre faction est dite. Réunissez toute l'équipe à la base et cochez ensemble."]
@@ -151,6 +157,8 @@
 	quest.4C0B0D9C67D8E9F0.title: "Le porteur"
 	quest.4D86A801E9B36E3B.quest_desc: ["De vieilles légendes, semées avec soin, ouvrent les portes des sietchs. Allumez les lampes dont parle la prophétie."]
 	quest.4D86A801E9B36E3B.title: "La Missionaria Protectiva"
+	quest.4E7A19C5D2083B6F.quest_desc: ["Prends un contrat auprès du chef des contrebandiers au spatioport d'Arrakis, puis remets la caisse scellée au contact sur une autre planète. Hors de Caladan, les troupes peuvent te fouiller."]
+	quest.4E7A19C5D2083B6F.title: "Sans poser de questions"
 	quest.5150DF55B07BFDEB.quest_desc: ["La maison Atréides ne se cache pas éternellement. Tuez le capitaine d'un camp harkonnen."]
 	quest.5150DF55B07BFDEB.title: "Rendre coup pour coup au Baron"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Répétable. Les survivants ont besoin de fonds : livrez de l'épice contre des Solari."]
@@ -171,12 +179,12 @@
 	quest.551480956109B486.title: "Le long voyage"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, le planétologue, rêvait d'un Arrakis vert : pièges à vent, dunes plantées, eau cachée dans les bassins du sietch."]
 	quest.5826790906A50705.title: "Le rêve de Kynes"
+	quest.5A3C71E94D0B8F26.quest_desc: ["Fermez une enveloppe au-dessus du brûleur et reliez-y le levier de gaz. Les hélices intelligentes ne poussent que vers le haut : pour avancer, il faut des hélices en andésite entraînées par un moteur.", "Collez tout à la super-colle : ce qui n'est pas collé reste au sol. Montez sur le pont, puis tirez le levier de l'assembleur.", "Montez les gaz doucement et gare aux mesas. Pour atterrir, baissez-les par étapes : les couper d'un coup fait tomber le vaisseau."]
+	quest.5A3C71E94D0B8F26.title: "Premier vol"
 	quest.5A4591F8A987D04A.quest_desc: ["Les Harkonnen chassent les Fremen comme du gibier. Trouvez leur camp de guerre et frappez leurs soldats de nuit."]
 	quest.5A4591F8A987D04A.title: "Raid contre les Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Envoyez le tribut au monde noir des Harkonnen. Le Baron récompense ceux qui livrent."]
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
-	quest.5A3C71E94D0B8F26.quest_desc: ["Fermez une enveloppe au-dessus du brûleur et reliez-y le levier de gaz. Les hélices intelligentes ne poussent que vers le haut : pour avancer, il faut des hélices en andésite entraînées par un moteur.", "Collez tout à la super-colle : ce qui n'est pas collé reste au sol. Montez sur le pont, puis tirez le levier de l'assembleur.", "Montez les gaz doucement et gare aux mesas. Pour atterrir, baissez-les par étapes : les couper d'un coup fait tomber le vaisseau."]
-	quest.5A3C71E94D0B8F26.title: "Premier vol"
 	quest.602E083BF31E7A25.quest_desc: ["L'épice alimente tout l'Imperium."]
 	quest.602E083BF31E7A25.title: "Carburant d'épice"
 	quest.61923CE29F455CF7.quest_desc: ["L'épreuve des Fremen : plantez un marteleur, attendez le Faiseur, fixez les crochets et chevauchez 300 blocs sans lâcher prise. Dans un sietch, le maître du ver récompense ceux que les Fremen respectent."]
@@ -207,7 +215,7 @@
 	quest.6CDE29D3B9723201.title: "L'eau cachée"
 	quest.6D511415EE25B728.quest_desc: ["Traitez avec les Fremen : des anneaux d'eau en gage de confiance, et ils vous laissent franchir leurs sables. Choisissez cette route, ou l'autre."]
 	quest.6D511415EE25B728.title: "Le pacte du sietch"
-	quest.6FD050087327BEE9.quest_desc: ["Fabriquez une pioche en fer. Arrakis n'a pas de minerai : le fer vient de l'épave, des caravanes et des camps de guerre."]
+	quest.6FD050087327BEE9.quest_desc: ["Fabriquez une pioche en fer. Le sable cache peu de fer : l'épave, les caravanes et les camps de guerre en donnent plus."]
 	quest.6FD050087327BEE9.title: "Outils de fortune"
 	quest.700B4778008F7649.quest_desc: ["Chaque goutte compte. Une fiole en verre et une fibre plastique donnent votre premier literjon."]
 	quest.700B4778008F7649.title: "Le literjon"
@@ -245,6 +253,8 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Débloque le brûleur réglable et le treuil (déployeur sur un brûleur à blaze ou une poulie à corde)."]
 	quest.7EEEF101901E719A.title: "Schéma : Porteur"
+	quest.7F24C1E83A6D0B95.quest_desc: ["Trouvez Carthag : l'agent de la Guilde sur Arrakis en donne les coordonnées. Exécutez quatre ordres pour l'officier de la citadelle, un par jour au plus. Le quatrième rapporte un fusil harkonnen."]
+	quest.7F24C1E83A6D0B95.title: "Les ordres de Carthag"
 	quest.7F8E70B9B8C389CE.quest_desc: ["Huit anneaux d'eau : chacun garde le souvenir de quelqu'un. Le désert ne rend rien, alors la tribu tient le compte."]
 	quest.7F8E70B9B8C389CE.title: "Les morts sont de l'eau"
 	quest.7FD12B09A3C27A69.quest_desc: ["Le fondement de toute l'industrie Create."]
@@ -258,12 +268,15 @@
 	reward.1A7930670918C5EB.title: "Sororité du Bene Gesserit +3 (Réputation)"
 	reward.1B9C5B4A080C73ED.title: "Fremen +15 (Réputation)"
 	reward.1C2C786B38598D30.title: "Maison Corrino +10 (Réputation)"
+	reward.1C94F06E8B2D7A53.title: "Maison Atréides +10 (Réputation)"
 	reward.201A8C69B03818EA.title: "Serment : Maison Harkonnen"
 	reward.25E9F3BB0E987825.title: "Contrebandiers +10 (Réputation)"
 	reward.2935EF5DF4C4715F.title: "Sororité du Bene Gesserit +10 (Réputation)"
 	reward.2AFFCD2194AEE5BD.title: "Fremen +15 (Réputation)"
 	reward.2B9B8BF6CB61C810.title: "Sororité du Bene Gesserit +10 (Réputation)"
+	reward.2C60E8F4915BA7D3.title: "Maison Harkonnen +10 (Réputation)"
 	reward.2E5D1F541527E6C1.title: "Serment : Contrebandiers"
+	reward.2F60B8D3C71E954A.title: "Contrebandiers +10 (Réputation)"
 	reward.302C7CDF1FDE6928.title: "Fremen +5 (Réputation)"
 	reward.3374E83E741BFFBE.title: "Sororité du Bene Gesserit +15 (Réputation)"
 	reward.362078AEE2B7101A.title: "Fremen +10 (Réputation)"
@@ -276,6 +289,7 @@
 	reward.46C0A97979DDBB25.title: "Sororité du Bene Gesserit +5 (Réputation)"
 	reward.4A06749854EAC139.title: "Contrebandiers +5 (Réputation)"
 	reward.509AB752840B26EA.title: "Fremen +5 (Réputation)"
+	reward.53D7A1E8640B2C9F.title: "Fremen +10 (Réputation)"
 	reward.5C5216F2F43772D9.title: "Fremen +10 (Réputation)"
 	reward.63AFF701524A58F1.title: "Fremen +5 (Réputation)"
 	reward.69FED4FD9F6016B2.title: "Fremen +5 (Réputation)"
@@ -288,16 +302,6 @@
 	reward.7A09675FEBD7F25B.title: "Serment : Fremen"
 	reward.7B855EDD9415A4BE.title: "Maison Corrino +3 (Réputation)"
 	task.3AC52B1D6173F90E.title: "Chevaucher un ver sur 300 blocs"
-	quest.4E7A19C5D2083B6F.quest_desc: ["Prends un contrat auprès du chef des contrebandiers au spatioport d'Arrakis, puis remets la caisse scellée au contact sur une autre planète. Hors de Caladan, les troupes peuvent te fouiller."]
-	quest.4E7A19C5D2083B6F.title: "Sans poser de questions"
 	task.5B1D7E0A94C2F368.title: "Livrer une caisse scellée"
-	quest.2F7A90C31D5B6E84.title: "Les ordres d'Arrakeen"
-	quest.2F7A90C31D5B6E84.quest_desc: ["Trouve Arrakeen : l'agent de la Guilde sur Arrakis donne ses coordonnées. Accomplis quatre ordres pour l'officier de la grande salle, un par jour au plus. Le quatrième rapporte un bouclier Holtzman."]
-	quest.2A6E41F09B7C35D8.title: "Le Gardien"
-	quest.2A6E41F09B7C35D8.quest_desc: ["Trouvez une forteresse Harkonnen dans le désert profond ou sur les plaines de sel et tuez son Gardien. Son bouclier arrête les flèches et les coups rapides : accroupissez-vous pour frapper lentement. Cinq coups lents font tomber le bouclier pendant dix secondes. Venez en équipe."]
 	task.5C0E9A7714D2B863.title: "Gardien du désert profond"
-	quest.7F24C1E83A6D0B95.title: "Les ordres de Carthag"
-	quest.7F24C1E83A6D0B95.quest_desc: ["Trouvez Carthag : l'agent de la Guilde sur Arrakis en donne les coordonnées. Exécutez quatre ordres pour l'officier de la citadelle, un par jour au plus. Le quatrième rapporte un fusil harkonnen."]
-	quest.2E91C4B70D5A8F36.title: "L'œuvre du planétologue"
-	quest.2E91C4B70D5A8F36.quest_desc: ["Trouvez une station d'essais écologiques dans le désert d'Arrakis. Livrez quatre commandes au planétologue qui s'y trouve, une par jour au plus. La quatrième rapporte un piège à vent."]
 }

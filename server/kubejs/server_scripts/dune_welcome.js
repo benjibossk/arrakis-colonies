@@ -83,7 +83,8 @@ PlayerEvents.loggedIn(e => {
     graceful(e.server, p)
     showGuide(p)
     ;[GUIDE_BOOK(), 'ftbquests:book', 'legendarysurvivaloverhaul:canteen', '4x legendarysurvivaloverhaul:purified_water_bottle', '8x minecraft:bread', 'minecraft:torch',
-      '6x dunemm:plastic_fibers'] // a literjon and a stillsuit hood before the 10 min of heat immunity run out
+      '6x dunemm:plastic_fibers', // a literjon and a stillsuit hood before the 10 min of heat immunity run out
+      '10x minecraft:iron_ingot', '8x minecraft:copper_ingot', '8x minecraft:string', '16x dunemm:mesquite_planks'] // each player's own pickaxe and windtrap: the wreck chest is shared
       .forEach(i => p.give(i))
     e.server.runCommandSilent(`title ${p.username} title {"text":"Arrakis","color":"gold"}`)
     e.server.runCommandSilent(`title ${p.username} subtitle ${TJ('welcome.subtitle', 'yellow')}`)

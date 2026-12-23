@@ -6,7 +6,7 @@
  ],
  "c00/tools": [
   "Prowizoryczne narzędzia",
-  "Zróbcie żelazny kilof. Arrakis nie ma rudy: żelazo pochodzi z wraku, od karawan i z obozów wojennych."
+  "Zróbcie żelazny kilof. Piasek kryje mało żelaza: więcej dają wrak, karawany i obozy wojenne."
  ],
  "c00/shade": [
   "Schronić się przed słońcem",
@@ -48,7 +48,7 @@
  "c01": "Woda to życie",
  "c01/literjon": [
   "Literjon",
-  "Liczy się każda kropla. Napełnij swój pierwszy literjon."
+  "Każda kropla się liczy. Szklana butelka i włókno plastikowe dają pierwszy literjon."
  ],
  "c01/cactus": [
   "Rosa i kaktusy",
@@ -64,7 +64,7 @@
  ],
  "c01/suit": [
   "Filtrfrak",
-  "Kombinezon odzyskuje wodę z ciała. Wyposaż całą drużynę."
+  "Kombinezon odzyskuje wodę z ciała, a bez niego otwarta pustynia zabija za dnia. Przyprawa i dwie nici dają cztery włókna plastikowe, a kaktus daje nić. Pełny kombinezon wymaga 24 włókien."
  ],
  "c02": "Pierwszy obóz",
  "c02/alloy": [
@@ -90,7 +90,7 @@
  "c03": "Stal i plastal",
  "c03/iron": [
   "Żelazo z odzysku",
-  "Pod piaskiem nie ma rudy. Handlujcie z karawanami, najeżdżajcie obozy i rozbierzcie wrak, aż zbierzecie porządny zapas żelaza."
+  "Głęboko leży kilka żył. Handlujcie, najeżdżajcie lub kopcie, ale zbierzcie porządny zapas żelaza."
  ],
  "c03/plasteel": [
   "Plastal",
@@ -159,6 +159,14 @@
   "Carryall",
   "Gdy nadciąga czerw, carryall unosi żniwiarkę. Potrzeba dwóch graczy: jeden zbiera, drugi jest w powietrzu."
  ],
+ "c05/flight": [
+  "Pierwszy lot",
+  [
+   "Zamknij powłokę nad palnikiem i podłącz do niego dźwignię mocy. Inteligentne śmigła pchają tylko w górę: aby lecieć naprzód, użyj andezytowych śmigieł napędzanych silnikiem.",
+   "Sklej wszystko superklejem: to, co nie jest sklejone, zostaje na ziemi. Stań na pokładzie i pociągnij dźwignię asemblera.",
+   "Zwiększaj moc powoli i uważaj na płaskowyże. Aby wylądować, zmniejszaj ją stopniowo: nagłe odcięcie sprawi, że statek spadnie."
+  ]
+ ],
  "c06": "Poza Arrakis",
  "c06/quota2": [
   "Wielki konwój",
@@ -195,8 +203,9 @@
  ],
  "cf_fremen/ride": [
   "Ujeżdżaj Shai-Huluda",
-  "Próba, która z chłopca czyni mężczyznę: postaw stukacz, poczekaj na Twórcę, zaczep haki i jedź. Odhacz zadanie, gdy cała drużyna ma to za sobą."
+  "Próba Fremenów: postaw stukacz, poczekaj na Twórcę, zaczep haki i przejedź 300 bloków bez puszczania. W siczy mistrz czerwia nagradza tych, których Fremeni szanują."
  ],
+ "cf_fremen/ride/task": "Przejedź na czerwiu 300 bloków",
  "cf_fremen/sardaukar": [
   "Postrach Imperatora",
   "Sardaukarzy nie noszą swoich barw, gdy walczą dla Barona. Znajdźcie obóz Corrino i powalcie straż wraz z dowódcą."
@@ -212,6 +221,10 @@
  "cf_fremen/contract": [
   "Kontrakt: woda dla siczy",
   "Powtarzalny. Dostarczcie do siczy osiem literjonów za solari i uznanie."
+ ],
+ "cf_fremen/station": [
+  "Dzieło planetologa",
+  "Znajdź ekologiczną stację doświadczalną na pustyni Arrakis. Wykonaj cztery zlecenia dla planetologa w środku, najwyżej jedno dziennie. Za czwarte otrzymasz łapacz wiatru."
  ],
  "cf_atreides": "Atreidzi: Zatrute lenno",
  "cf_atreides/arrakeen": [
@@ -254,6 +267,10 @@
   "Kontrakt: przyprawa dla rodu",
   "Powtarzalny. Ocalałym potrzeba funduszy: dostarczcie przyprawę za solari."
  ],
+ "cf_atreides/orders": [
+  "Rozkazy z Arrakeen",
+  "Znajdź Arrakeen: agent Gildii na Arrakis poda współrzędne. Wykonaj cztery rozkazy oficera z sali, najwyżej jeden dziennie. Za czwarty dostaniesz tarczę Holtzmana."
+ ],
  "cf_harkonnen": "Harkonnenowie: Pięść Barona",
  "cf_harkonnen/carthag": [
   "Carthag",
@@ -290,6 +307,10 @@
  "cf_harkonnen/contract": [
   "Kontrakt: dola Barona",
   "Powtarzalny. Dostarczcie przyprawę i weźcie zapłatę w solari, gdy Baron już weźmie swoje."
+ ],
+ "cf_harkonnen/orders": [
+  "Rozkazy z Carthag",
+  "Znajdź Carthag: agent Gildii na Arrakis podaje współrzędne. Wykonaj cztery rozkazy oficera z cytadeli, najwyżej jeden dziennie. Za czwarty otrzymasz karabin Harkonnenów."
  ],
  "cf_corrino": "Corrino: ręka Imperatora",
  "cf_corrino/salusa": [
@@ -361,6 +382,11 @@
   "Kontrakt: nocny kurs",
   "Powtarzalny. Przyprawa wychodzi, solari wracają, bez pytań."
  ],
+ "cf_smugglers/crate": [
+  "Bez zbędnych pytań",
+  "Weź kontrakt od szefa przemytników w porcie kosmicznym na Arrakis i oddaj zapieczętowaną skrzynię łącznikowi na innej planecie. Poza Kaladanem wojsko może cię przeszukać."
+ ],
+ "cf_smugglers/crate/task": "Dostarcz zapieczętowaną skrzynię",
  "cf_bene_gesserit": "Bene Gesserit: długi plan",
  "cf_bene_gesserit/chapter": [
   "Dom kapitulny",
@@ -458,6 +484,11 @@
   "Kto włada przyprawą",
   "Ostatnia dostawa: góra przyprawy ze wszystkich odwiedzonych światów. Arrakis zapamięta wasze imiona."
  ],
+ "c10/warden": [
+  "Strażnik",
+  "Znajdź fortecę Harkonnenów na głębokiej pustyni lub na solniskach i zabij jej Strażnika. Jego tarcza zatrzymuje strzały i szybkie ciosy: skradaj się, by uderzać powoli. Pięć powolnych ciosów wyłącza tarczę na dziesięć sekund. Przyjdźcie drużyną."
+ ],
+ "c10/warden/task": "Strażnik Głębokiej Pustyni",
  "c11": "Koła i skrzydła",
  "c11/rubber": [
   "Guma z pustyni",

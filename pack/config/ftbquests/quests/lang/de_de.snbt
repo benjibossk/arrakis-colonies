@@ -65,7 +65,7 @@
 	quest.1721A481F93857B2.title: "Der Anteil des Imperators"
 	quest.195FB436B09F267B.quest_desc: ["Besucht als Freunde ein Fremen-Lager und teilt ein Mahl mit den Fedaykin. Hakt dies ab, sobald ihr bei ihnen wart."]
 	quest.195FB436B09F267B.title: "Die Macht der Wüste"
-	quest.1AF0534C4DDCF9E8.quest_desc: ["Unter dem Sand liegt kein Erz. Handelt mit Karawanen, überfallt Kriegslager und schlachtet das Wrack aus, bis ihr einen guten Eisenvorrat habt."]
+	quest.1AF0534C4DDCF9E8.quest_desc: ["Einige Adern liegen tief. Handelt, plündert oder grabt, aber legt einen guten Eisenvorrat an."]
 	quest.1AF0534C4DDCF9E8.title: "Gesammeltes Eisen"
 	quest.1C571F1A6C925D18.quest_desc: ["Hält schnelle Projektile auf, nicht die langsame Klinge. Und schalte es niemals in der Nähe eines Lasers ein."]
 	quest.1C571F1A6C925D18.title: "Holtzman-Schild"
@@ -95,12 +95,18 @@
 	quest.27136BDC7CD1F219.title: "Das Interesse der Schwesternschaft"
 	quest.2837C0A74761E1D4.quest_desc: ["Kommt heim und füllt die Lager. Arrakis ist die einzige Welt, die dem Imperium zählt."]
 	quest.2837C0A74761E1D4.title: "Rückkehr nach Dune"
+	quest.2A6E41F09B7C35D8.quest_desc: ["Finde eine Harkonnen-Festung in der tiefen Wüste oder auf den Salzebenen und töte ihren Wächter. Sein Schild hält Pfeile und schnelle Hiebe auf: Schleiche, um langsam zuzuschlagen. Fünf langsame Hiebe schalten den Schild für zehn Sekunden aus. Kommt als Team."]
+	quest.2A6E41F09B7C35D8.title: "Der Wächter"
 	quest.2B3718F6F2A6603F.quest_desc: ["Ein Schmuggler ohne Wasser stirbt reich. Legt Vorräte für die Mannschaft an."]
 	quest.2B3718F6F2A6603F.title: "Der Wasserhändler"
 	quest.2CF32AD678E85758.quest_desc: ["Die Erntemaschine sammelt Spice-Sand auf ihren Ketten. Ein großes Teamprojekt."]
 	quest.2CF32AD678E85758.title: "Erntemaschine"
 	quest.2E0EE629F934FF61.quest_desc: ["Die Sonne tötet. Sammelt Sandstein und baut am Fels einen Unterschlupf: Der offene Sand gehört dem Wurm."]
 	quest.2E0EE629F934FF61.title: "Raus aus der Sonne"
+	quest.2E91C4B70D5A8F36.quest_desc: ["Findet eine ökologische Versuchsstation in der Wüste von Arrakis. Erfüllt vier Aufträge für den Planetologen darin, höchstens einen pro Tag. Der vierte bringt eine Windfalle ein."]
+	quest.2E91C4B70D5A8F36.title: "Das Werk des Planetologen"
+	quest.2F7A90C31D5B6E84.quest_desc: ["Finde Arrakeen: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Halle aus, höchstens einen pro Tag. Der vierte bringt einen Holtzman-Schild."]
+	quest.2F7A90C31D5B6E84.title: "Befehle aus Arrakeen"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Verbringt eine ganze Nacht gemeinsam in der tiefen Wüste, ohne Mauern. Hakt dies im Morgengrauen ab, falls alle noch leben."]
 	quest.31D8F4ED2DC1FAFE.title: "Eine Nacht im Freien"
 	quest.341A8F633D394AB8.quest_desc: ["Die Geschichte eurer Fraktion ist erzählt. Versammelt das ganze Team in der Basis und hakt dies gemeinsam ab."]
@@ -151,6 +157,8 @@
 	quest.4C0B0D9C67D8E9F0.title: "Der Carryall"
 	quest.4D86A801E9B36E3B.quest_desc: ["Alte, sorgsam gesäte Legenden öffnen die Türen der Sietche. Entzündet die Lampen der Prophezeiung."]
 	quest.4D86A801E9B36E3B.title: "Die Missionaria Protectiva"
+	quest.4E7A19C5D2083B6F.quest_desc: ["Nimm einen Vertrag beim Schmugglerboss am Raumhafen von Arrakis an und übergib die versiegelte Kiste dem Kontakt auf einem anderen Planeten. Außerhalb von Caladan können die Truppen dich durchsuchen."]
+	quest.4E7A19C5D2083B6F.title: "Keine Fragen"
 	quest.5150DF55B07BFDEB.quest_desc: ["Haus Atreides versteckt sich nicht ewig. Tötet den Hauptmann eines Harkonnen-Lagers."]
 	quest.5150DF55B07BFDEB.title: "Gegenschlag gegen den Baron"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Wiederholbar. Die Überlebenden brauchen Mittel: Liefert Gewürz für Solari."]
@@ -171,12 +179,12 @@
 	quest.551480956109B486.title: "Der lange Transport"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, der Planetologe, träumte von einem grünen Arrakis: Windfallen, bepflanzte Dünen, in den Sietch-Becken verborgenes Wasser."]
 	quest.5826790906A50705.title: "Kynes' Traum"
+	quest.5A3C71E94D0B8F26.quest_desc: ["Schließt eine Hülle über dem Brenner und verbindet den Schubhebel mit ihm. Smarte Propeller drücken nur nach oben: Für den Vortrieb braucht ihr Andesitpropeller, die ein Motor antreibt.", "Verklebt alles mit Superkleber: Was nicht verklebt ist, bleibt am Boden. Stellt euch aufs Deck und zieht dann den Hebel des Assemblers.", "Gebt langsam Schub und achtet auf die Tafelberge. Zum Landen schrittweise verringern: Wer ihn sofort abstellt, lässt das Schiff abstürzen."]
+	quest.5A3C71E94D0B8F26.title: "Erster Flug"
 	quest.5A4591F8A987D04A.quest_desc: ["Die Harkonnen jagen die Fremen wie Wild. Findet ihr Kriegslager und schlagt nachts gegen ihre Soldaten."]
 	quest.5A4591F8A987D04A.title: "Überfall auf die Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Sende den Tribut zur schwarzen Welt der Harkonnen. Der Baron belohnt, wer liefert."]
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
-	quest.5A3C71E94D0B8F26.quest_desc: ["Schließt eine Hülle über dem Brenner und verbindet den Schubhebel mit ihm. Smarte Propeller drücken nur nach oben: Für den Vortrieb braucht ihr Andesitpropeller, die ein Motor antreibt.", "Verklebt alles mit Superkleber: Was nicht verklebt ist, bleibt am Boden. Stellt euch aufs Deck und zieht dann den Hebel des Assemblers.", "Gebt langsam Schub und achtet auf die Tafelberge. Zum Landen schrittweise verringern: Wer ihn sofort abstellt, lässt das Schiff abstürzen."]
-	quest.5A3C71E94D0B8F26.title: "Erster Flug"
 	quest.602E083BF31E7A25.quest_desc: ["Spice treibt das gesamte Imperium an."]
 	quest.602E083BF31E7A25.title: "Spice-Treibstoff"
 	quest.61923CE29F455CF7.quest_desc: ["Die Prüfung der Fremen: Stelle einen Thumper auf, warte auf den Maker, setze die Haken und reite 300 Blöcke, ohne loszulassen. In einem Sietch belohnt der Wurmmeister jene, die die Fremen achten."]
@@ -207,7 +215,7 @@
 	quest.6CDE29D3B9723201.title: "Verborgenes Wasser"
 	quest.6D511415EE25B728.quest_desc: ["Einigt euch mit den Fremen: Wasserringe als Pfand, und sie lassen euch ihren Sand durchqueren. Wählt diesen Weg oder den anderen."]
 	quest.6D511415EE25B728.title: "Der Handel mit dem Sietch"
-	quest.6FD050087327BEE9.quest_desc: ["Stellt eine Eisenspitzhacke her. Arrakis hat kein Erz: Eisen kommt aus dem Wrack, von Karawanen und aus Kriegslagern."]
+	quest.6FD050087327BEE9.quest_desc: ["Stellt eine Eisenspitzhacke her. Der Sand birgt wenig Eisen: Wrack, Karawanen und Kriegslager geben mehr her."]
 	quest.6FD050087327BEE9.title: "Notwerkzeug"
 	quest.700B4778008F7649.quest_desc: ["Jeder Tropfen zählt. Eine Glasflasche und eine Plastikfaser ergeben deinen ersten Literjon."]
 	quest.700B4778008F7649.title: "Der Literjon"
@@ -245,6 +253,8 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Schaltet den verstellbaren Brenner und die Winde frei (Deployer an einem Blaze-Brenner oder einer Seilrolle)."]
 	quest.7EEEF101901E719A.title: "Bauplan: Carryall"
+	quest.7F24C1E83A6D0B95.quest_desc: ["Finde Carthag: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Zitadelle aus, höchstens einen pro Tag. Der vierte bringt ein Harkonnen-Gewehr ein."]
+	quest.7F24C1E83A6D0B95.title: "Befehle aus Carthag"
 	quest.7F8E70B9B8C389CE.quest_desc: ["Acht Wasserringe: Jeder erinnert an jemanden. Die Wüste gibt nichts zurück, also zählt der Stamm mit."]
 	quest.7F8E70B9B8C389CE.title: "Die Toten sind Wasser"
 	quest.7FD12B09A3C27A69.quest_desc: ["Das Fundament der gesamten Create-Industrie."]
@@ -258,12 +268,15 @@
 	reward.1A7930670918C5EB.title: "Schwesternschaft der Bene Gesserit +3 (Ruf)"
 	reward.1B9C5B4A080C73ED.title: "Fremen +15 (Ruf)"
 	reward.1C2C786B38598D30.title: "Haus Corrino +10 (Ruf)"
+	reward.1C94F06E8B2D7A53.title: "Haus Atreides +10 (Ruf)"
 	reward.201A8C69B03818EA.title: "Eid: Haus Harkonnen"
 	reward.25E9F3BB0E987825.title: "Schmuggler +10 (Ruf)"
 	reward.2935EF5DF4C4715F.title: "Schwesternschaft der Bene Gesserit +10 (Ruf)"
 	reward.2AFFCD2194AEE5BD.title: "Fremen +15 (Ruf)"
 	reward.2B9B8BF6CB61C810.title: "Schwesternschaft der Bene Gesserit +10 (Ruf)"
+	reward.2C60E8F4915BA7D3.title: "Haus Harkonnen +10 (Ruf)"
 	reward.2E5D1F541527E6C1.title: "Eid: Schmuggler"
+	reward.2F60B8D3C71E954A.title: "Schmuggler +10 (Ruf)"
 	reward.302C7CDF1FDE6928.title: "Fremen +5 (Ruf)"
 	reward.3374E83E741BFFBE.title: "Schwesternschaft der Bene Gesserit +15 (Ruf)"
 	reward.362078AEE2B7101A.title: "Fremen +10 (Ruf)"
@@ -276,6 +289,7 @@
 	reward.46C0A97979DDBB25.title: "Schwesternschaft der Bene Gesserit +5 (Ruf)"
 	reward.4A06749854EAC139.title: "Schmuggler +5 (Ruf)"
 	reward.509AB752840B26EA.title: "Fremen +5 (Ruf)"
+	reward.53D7A1E8640B2C9F.title: "Fremen +10 (Ruf)"
 	reward.5C5216F2F43772D9.title: "Fremen +10 (Ruf)"
 	reward.63AFF701524A58F1.title: "Fremen +5 (Ruf)"
 	reward.69FED4FD9F6016B2.title: "Fremen +5 (Ruf)"
@@ -288,16 +302,6 @@
 	reward.7A09675FEBD7F25B.title: "Eid: Fremen"
 	reward.7B855EDD9415A4BE.title: "Haus Corrino +3 (Ruf)"
 	task.3AC52B1D6173F90E.title: "Reite einen Wurm 300 Blöcke weit"
-	quest.4E7A19C5D2083B6F.quest_desc: ["Nimm einen Vertrag beim Schmugglerboss am Raumhafen von Arrakis an und übergib die versiegelte Kiste dem Kontakt auf einem anderen Planeten. Außerhalb von Caladan können die Truppen dich durchsuchen."]
-	quest.4E7A19C5D2083B6F.title: "Keine Fragen"
 	task.5B1D7E0A94C2F368.title: "Eine versiegelte Kiste liefern"
-	quest.2F7A90C31D5B6E84.title: "Befehle aus Arrakeen"
-	quest.2F7A90C31D5B6E84.quest_desc: ["Finde Arrakeen: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Halle aus, höchstens einen pro Tag. Der vierte bringt einen Holtzman-Schild."]
-	quest.2A6E41F09B7C35D8.title: "Der Wächter"
-	quest.2A6E41F09B7C35D8.quest_desc: ["Finde eine Harkonnen-Festung in der tiefen Wüste oder auf den Salzebenen und töte ihren Wächter. Sein Schild hält Pfeile und schnelle Hiebe auf: Schleiche, um langsam zuzuschlagen. Fünf langsame Hiebe schalten den Schild für zehn Sekunden aus. Kommt als Team."]
 	task.5C0E9A7714D2B863.title: "Wächter der tiefen Wüste"
-	quest.7F24C1E83A6D0B95.title: "Befehle aus Carthag"
-	quest.7F24C1E83A6D0B95.quest_desc: ["Finde Carthag: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Zitadelle aus, höchstens einen pro Tag. Der vierte bringt ein Harkonnen-Gewehr ein."]
-	quest.2E91C4B70D5A8F36.title: "Das Werk des Planetologen"
-	quest.2E91C4B70D5A8F36.quest_desc: ["Findet eine ökologische Versuchsstation in der Wüste von Arrakis. Erfüllt vier Aufträge für den Planetologen darin, höchstens einen pro Tag. Der vierte bringt eine Windfalle ein."]
 }

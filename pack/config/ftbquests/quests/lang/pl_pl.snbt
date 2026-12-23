@@ -65,7 +65,7 @@
 	quest.1721A481F93857B2.title: "Udział Imperatora"
 	quest.195FB436B09F267B.quest_desc: ["Odwiedźcie jako przyjaciele obóz Fremenów i podzielcie posiłek z fedajkinami. Odhaczcie, gdy u nich byliście."]
 	quest.195FB436B09F267B.title: "Potęga pustyni"
-	quest.1AF0534C4DDCF9E8.quest_desc: ["Pod piaskiem nie ma rudy. Handlujcie z karawanami, najeżdżajcie obozy i rozbierzcie wrak, aż zbierzecie porządny zapas żelaza."]
+	quest.1AF0534C4DDCF9E8.quest_desc: ["Głęboko leży kilka żył. Handlujcie, najeżdżajcie lub kopcie, ale zbierzcie porządny zapas żelaza."]
 	quest.1AF0534C4DDCF9E8.title: "Żelazo z odzysku"
 	quest.1C571F1A6C925D18.quest_desc: ["Zatrzymuje szybkie pociski, nie powolne ostrze. I nigdy nie włączaj jej w pobliżu lasera."]
 	quest.1C571F1A6C925D18.title: "Tarcza Holtzmana"
@@ -95,12 +95,18 @@
 	quest.27136BDC7CD1F219.title: "Interes Zgromadzenia"
 	quest.2837C0A74761E1D4.quest_desc: ["Wróćcie do domu i napełnijcie ładownie. Arrakis to jedyny świat, który liczy się dla Imperium."]
 	quest.2837C0A74761E1D4.title: "Powrót na Diunę"
+	quest.2A6E41F09B7C35D8.quest_desc: ["Znajdź fortecę Harkonnenów na głębokiej pustyni lub na solniskach i zabij jej Strażnika. Jego tarcza zatrzymuje strzały i szybkie ciosy: skradaj się, by uderzać powoli. Pięć powolnych ciosów wyłącza tarczę na dziesięć sekund. Przyjdźcie drużyną."]
+	quest.2A6E41F09B7C35D8.title: "Strażnik"
 	quest.2B3718F6F2A6603F.quest_desc: ["Przemytnik bez wody umiera bogaty. Zróbcie zapasy dla załogi."]
 	quest.2B3718F6F2A6603F.title: "Handlarz wodą"
 	quest.2CF32AD678E85758.quest_desc: ["Żniwiarka zbiera piasek z przyprawą na swoich gąsienicach. Duży projekt dla całej drużyny."]
 	quest.2CF32AD678E85758.title: "Żniwiarka"
 	quest.2E0EE629F934FF61.quest_desc: ["Słońce zabija. Zbierzcie piaskowiec i zbudujcie schronienie przy skale: otwarty piasek należy do czerwia."]
 	quest.2E0EE629F934FF61.title: "Schronić się przed słońcem"
+	quest.2E91C4B70D5A8F36.quest_desc: ["Znajdź ekologiczną stację doświadczalną na pustyni Arrakis. Wykonaj cztery zlecenia dla planetologa w środku, najwyżej jedno dziennie. Za czwarte otrzymasz łapacz wiatru."]
+	quest.2E91C4B70D5A8F36.title: "Dzieło planetologa"
+	quest.2F7A90C31D5B6E84.quest_desc: ["Znajdź Arrakeen: agent Gildii na Arrakis poda współrzędne. Wykonaj cztery rozkazy oficera z sali, najwyżej jeden dziennie. Za czwarty dostaniesz tarczę Holtzmana."]
+	quest.2F7A90C31D5B6E84.title: "Rozkazy z Arrakeen"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Spędźcie razem całą noc na głębokiej pustyni, bez murów. Odhaczcie o świcie, jeśli wszyscy żyjecie."]
 	quest.31D8F4ED2DC1FAFE.title: "Noc pod gołym niebem"
 	quest.341A8F633D394AB8.quest_desc: ["Historia waszej frakcji została opowiedziana. Zbierzcie całą drużynę w bazie i odhaczcie razem."]
@@ -151,6 +157,8 @@
 	quest.4C0B0D9C67D8E9F0.title: "Carryall"
 	quest.4D86A801E9B36E3B.quest_desc: ["Stare, starannie zasiane legendy otwierają drzwi siczy. Zapalcie lampy z przepowiedni."]
 	quest.4D86A801E9B36E3B.title: "Missionaria Protectiva"
+	quest.4E7A19C5D2083B6F.quest_desc: ["Weź kontrakt od szefa przemytników w porcie kosmicznym na Arrakis i oddaj zapieczętowaną skrzynię łącznikowi na innej planecie. Poza Kaladanem wojsko może cię przeszukać."]
+	quest.4E7A19C5D2083B6F.title: "Bez zbędnych pytań"
 	quest.5150DF55B07BFDEB.quest_desc: ["Ród Atrydów nie będzie się wiecznie ukrywać. Zabijcie kapitana obozu Harkonnenów."]
 	quest.5150DF55B07BFDEB.title: "Odpłacić Baronowi"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Powtarzalny. Ocalałym potrzeba funduszy: dostarczcie przyprawę za solari."]
@@ -171,12 +179,12 @@
 	quest.551480956109B486.title: "Daleka droga"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, planetolog, śnił o zielonej Arrakis: łapacze wiatru, obsadzone wydmy, woda ukryta w basenach siczy."]
 	quest.5826790906A50705.title: "Sen Kynesa"
+	quest.5A3C71E94D0B8F26.quest_desc: ["Zamknij powłokę nad palnikiem i podłącz do niego dźwignię mocy. Inteligentne śmigła pchają tylko w górę: aby lecieć naprzód, użyj andezytowych śmigieł napędzanych silnikiem.", "Sklej wszystko superklejem: to, co nie jest sklejone, zostaje na ziemi. Stań na pokładzie i pociągnij dźwignię asemblera.", "Zwiększaj moc powoli i uważaj na płaskowyże. Aby wylądować, zmniejszaj ją stopniowo: nagłe odcięcie sprawi, że statek spadnie."]
+	quest.5A3C71E94D0B8F26.title: "Pierwszy lot"
 	quest.5A4591F8A987D04A.quest_desc: ["Harkonnenowie polują na Fremenów jak na zwierzynę. Znajdźcie ich obóz i uderzcie nocą na żołnierzy."]
 	quest.5A4591F8A987D04A.title: "Wypad na Harkonnenów"
 	quest.5A6784D946DCEEBC.quest_desc: ["Wyślij daninę na czarny świat Harkonnenów. Baron nagradza tych, którzy dostarczają."]
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
-	quest.5A3C71E94D0B8F26.quest_desc: ["Zamknij powłokę nad palnikiem i podłącz do niego dźwignię mocy. Inteligentne śmigła pchają tylko w górę: aby lecieć naprzód, użyj andezytowych śmigieł napędzanych silnikiem.", "Sklej wszystko superklejem: to, co nie jest sklejone, zostaje na ziemi. Stań na pokładzie i pociągnij dźwignię asemblera.", "Zwiększaj moc powoli i uważaj na płaskowyże. Aby wylądować, zmniejszaj ją stopniowo: nagłe odcięcie sprawi, że statek spadnie."]
-	quest.5A3C71E94D0B8F26.title: "Pierwszy lot"
 	quest.602E083BF31E7A25.quest_desc: ["Przyprawa napędza całe Imperium."]
 	quest.602E083BF31E7A25.title: "Paliwo z przyprawy"
 	quest.61923CE29F455CF7.quest_desc: ["Próba Fremenów: postaw stukacz, poczekaj na Twórcę, zaczep haki i przejedź 300 bloków bez puszczania. W siczy mistrz czerwia nagradza tych, których Fremeni szanują."]
@@ -207,7 +215,7 @@
 	quest.6CDE29D3B9723201.title: "Ukryta woda"
 	quest.6D511415EE25B728.quest_desc: ["Dogadajcie się z Fremenami: wodne pierścienie na znak zaufania, a przepuszczą was przez swoje piaski. Wybierzcie tę drogę albo drugą."]
 	quest.6D511415EE25B728.title: "Układ z siczą"
-	quest.6FD050087327BEE9.quest_desc: ["Zróbcie żelazny kilof. Arrakis nie ma rudy: żelazo pochodzi z wraku, od karawan i z obozów wojennych."]
+	quest.6FD050087327BEE9.quest_desc: ["Zróbcie żelazny kilof. Piasek kryje mało żelaza: więcej dają wrak, karawany i obozy wojenne."]
 	quest.6FD050087327BEE9.title: "Prowizoryczne narzędzia"
 	quest.700B4778008F7649.quest_desc: ["Każda kropla się liczy. Szklana butelka i włókno plastikowe dają pierwszy literjon."]
 	quest.700B4778008F7649.title: "Literjon"
@@ -245,6 +253,8 @@
 	quest.7ECC0A40F196DB86.title: "Sicz Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Odblokowuje regulowany palnik i wciągarkę (deployer na palniku blaze lub bloczku linowym)."]
 	quest.7EEEF101901E719A.title: "Schemat: carryall"
+	quest.7F24C1E83A6D0B95.quest_desc: ["Znajdź Carthag: agent Gildii na Arrakis podaje współrzędne. Wykonaj cztery rozkazy oficera z cytadeli, najwyżej jeden dziennie. Za czwarty otrzymasz karabin Harkonnenów."]
+	quest.7F24C1E83A6D0B95.title: "Rozkazy z Carthag"
 	quest.7F8E70B9B8C389CE.quest_desc: ["Osiem wodnych pierścieni: każdy przypomina o kimś. Pustynia niczego nie oddaje, więc plemię prowadzi rachunek."]
 	quest.7F8E70B9B8C389CE.title: "Umarli są wodą"
 	quest.7FD12B09A3C27A69.quest_desc: ["Fundament całego przemysłu Create."]
@@ -258,12 +268,15 @@
 	reward.1A7930670918C5EB.title: "Zgromadzenie Bene Gesserit +3 (Reputacja)"
 	reward.1B9C5B4A080C73ED.title: "Fremeni +15 (Reputacja)"
 	reward.1C2C786B38598D30.title: "Ród Corrinów +10 (Reputacja)"
+	reward.1C94F06E8B2D7A53.title: "Ród Atreidów +10 (Reputacja)"
 	reward.201A8C69B03818EA.title: "Przysięga: Ród Harkonnenów"
 	reward.25E9F3BB0E987825.title: "Przemytnicy +10 (Reputacja)"
 	reward.2935EF5DF4C4715F.title: "Zgromadzenie Bene Gesserit +10 (Reputacja)"
 	reward.2AFFCD2194AEE5BD.title: "Fremeni +15 (Reputacja)"
 	reward.2B9B8BF6CB61C810.title: "Zgromadzenie Bene Gesserit +10 (Reputacja)"
+	reward.2C60E8F4915BA7D3.title: "Ród Harkonnenów +10 (Reputacja)"
 	reward.2E5D1F541527E6C1.title: "Przysięga: Przemytnicy"
+	reward.2F60B8D3C71E954A.title: "Przemytnicy +10 (Reputacja)"
 	reward.302C7CDF1FDE6928.title: "Fremeni +5 (Reputacja)"
 	reward.3374E83E741BFFBE.title: "Zgromadzenie Bene Gesserit +15 (Reputacja)"
 	reward.362078AEE2B7101A.title: "Fremeni +10 (Reputacja)"
@@ -276,6 +289,7 @@
 	reward.46C0A97979DDBB25.title: "Zgromadzenie Bene Gesserit +5 (Reputacja)"
 	reward.4A06749854EAC139.title: "Przemytnicy +5 (Reputacja)"
 	reward.509AB752840B26EA.title: "Fremeni +5 (Reputacja)"
+	reward.53D7A1E8640B2C9F.title: "Fremeni +10 (Reputacja)"
 	reward.5C5216F2F43772D9.title: "Fremeni +10 (Reputacja)"
 	reward.63AFF701524A58F1.title: "Fremeni +5 (Reputacja)"
 	reward.69FED4FD9F6016B2.title: "Fremeni +5 (Reputacja)"
@@ -288,16 +302,6 @@
 	reward.7A09675FEBD7F25B.title: "Przysięga: Fremeni"
 	reward.7B855EDD9415A4BE.title: "Ród Corrinów +3 (Reputacja)"
 	task.3AC52B1D6173F90E.title: "Przejedź na czerwiu 300 bloków"
-	quest.4E7A19C5D2083B6F.quest_desc: ["Weź kontrakt od szefa przemytników w porcie kosmicznym na Arrakis i oddaj zapieczętowaną skrzynię łącznikowi na innej planecie. Poza Kaladanem wojsko może cię przeszukać."]
-	quest.4E7A19C5D2083B6F.title: "Bez zbędnych pytań"
 	task.5B1D7E0A94C2F368.title: "Dostarcz zapieczętowaną skrzynię"
-	quest.2F7A90C31D5B6E84.title: "Rozkazy z Arrakeen"
-	quest.2F7A90C31D5B6E84.quest_desc: ["Znajdź Arrakeen: agent Gildii na Arrakis poda współrzędne. Wykonaj cztery rozkazy oficera z sali, najwyżej jeden dziennie. Za czwarty dostaniesz tarczę Holtzmana."]
-	quest.2A6E41F09B7C35D8.title: "Strażnik"
-	quest.2A6E41F09B7C35D8.quest_desc: ["Znajdź fortecę Harkonnenów na głębokiej pustyni lub na solniskach i zabij jej Strażnika. Jego tarcza zatrzymuje strzały i szybkie ciosy: skradaj się, by uderzać powoli. Pięć powolnych ciosów wyłącza tarczę na dziesięć sekund. Przyjdźcie drużyną."]
 	task.5C0E9A7714D2B863.title: "Strażnik Głębokiej Pustyni"
-	quest.7F24C1E83A6D0B95.title: "Rozkazy z Carthag"
-	quest.7F24C1E83A6D0B95.quest_desc: ["Znajdź Carthag: agent Gildii na Arrakis podaje współrzędne. Wykonaj cztery rozkazy oficera z cytadeli, najwyżej jeden dziennie. Za czwarty otrzymasz karabin Harkonnenów."]
-	quest.2E91C4B70D5A8F36.title: "Dzieło planetologa"
-	quest.2E91C4B70D5A8F36.quest_desc: ["Znajdź ekologiczną stację doświadczalną na pustyni Arrakis. Wykonaj cztery zlecenia dla planetologa w środku, najwyżej jedno dziennie. Za czwarte otrzymasz łapacz wiatru."]
 }

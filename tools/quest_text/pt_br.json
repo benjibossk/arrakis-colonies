@@ -6,7 +6,7 @@
  ],
  "c00/tools": [
   "Ferramentas improvisadas",
-  "Façam uma picareta de ferro. Arrakis não tem minério: o ferro vem dos destroços, das caravanas e dos acampamentos de guerra."
+  "Façam uma picareta de ferro. A areia esconde pouco ferro: os destroços, as caravanas e os acampamentos de guerra dão mais."
  ],
  "c00/shade": [
   "Fora do sol",
@@ -48,7 +48,7 @@
  "c01": "A Água É Vida",
  "c01/literjon": [
   "O Literjon",
-  "Cada gota conta. Encha seu primeiro literjon."
+  "Cada gota conta. Um frasco de vidro e uma fibra plástica fazem seu primeiro literjon."
  ],
  "c01/cactus": [
   "Orvalho e cactos",
@@ -64,7 +64,7 @@
  ],
  "c01/suit": [
   "Traje Destilador",
-  "O traje recicla a água do corpo. Equipe toda a equipe."
+  "O traje recicla a água do corpo, e sem ele o deserto aberto mata de dia. Especiaria e duas linhas fazem quatro fibras plásticas, e o cacto faz linha. Um traje completo precisa de 24 fibras."
  ],
  "c02": "O Primeiro Acampamento",
  "c02/alloy": [
@@ -90,7 +90,7 @@
  "c03": "Aço e Plasteel",
  "c03/iron": [
   "Ferro recolhido",
-  "Não há minério sob a areia. Negociem com caravanas, ataquem acampamentos e desmontem os destroços até terem um bom estoque de ferro."
+  "Há alguns veios nas profundezas. Negociem, saqueiem ou cavem, mas juntem um bom estoque de ferro."
  ],
  "c03/plasteel": [
   "Plasteel",
@@ -159,6 +159,14 @@
   "O Carryall",
   "Quando o verme chega, o carryall ergue a colheitadeira. São necessários dois jogadores: um colhendo, outro no céu."
  ],
+ "c05/flight": [
+  "Primeiro voo",
+  [
+   "Feche um envelope acima do queimador e ligue a alavanca de potência a ele. As hélices inteligentes só empurram para cima: para avançar, use hélices de andesito movidas por um motor.",
+   "Cole tudo com supercola: o que não estiver colado fica no chão. Suba no convés e puxe a alavanca do montador.",
+   "Aumente a potência devagar e cuidado com as mesas. Para pousar, reduza aos poucos: cortar de uma vez derruba a nave."
+  ]
+ ],
  "c06": "Além de Arrakis",
  "c06/quota2": [
   "O Grande Comboio",
@@ -195,8 +203,9 @@
  ],
  "cf_fremen/ride": [
   "Monte Shai-Hulud",
-  "A prova que faz de um menino um homem: finque um thumper, espere o Criador, crave os ganchos e monte. Marque quando toda a equipe tiver montado."
+  "A prova dos Fremen: finque um thumper, espere o Criador, crave os ganchos e monte por 300 blocos sem se soltar. Em um sietch, o mestre do verme recompensa quem os Fremen respeitam."
  ],
+ "cf_fremen/ride/task": "Monte um verme por 300 blocos",
  "cf_fremen/sardaukar": [
   "O terror do Imperador",
   "Os Sardaukar não usam suas cores quando lutam pelo Barão. Achem um acampamento Corrino e derrubem a guarda e o comandante."
@@ -212,6 +221,10 @@
  "cf_fremen/contract": [
   "Contrato: água para o sietch",
   "Repetível. Entreguem oito literjons ao sietch em troca de Solari e estima."
+ ],
+ "cf_fremen/station": [
+  "A obra do planetólogo",
+  "Encontre uma estação de testes ecológicos no deserto de Arrakis. Cumpra quatro encomendas para o planetólogo que está lá dentro, no máximo uma por dia. A quarta rende um coletor de vento."
  ],
  "cf_atreides": "Atreides: O Feudo Envenenado",
  "cf_atreides/arrakeen": [
@@ -254,6 +267,10 @@
   "Contrato: especiaria para a casa",
   "Repetível. Os sobreviventes precisam de fundos: entreguem especiaria por Solari."
  ],
+ "cf_atreides/orders": [
+  "Ordens de Arrakeen",
+  "Encontre Arrakeen: o agente da Guilda em Arrakis informa as coordenadas. Cumpra quatro ordens para o oficial no salão, no máximo uma por dia. A quarta rende um escudo Holtzman."
+ ],
  "cf_harkonnen": "Harkonnen: O Punho do Barão",
  "cf_harkonnen/carthag": [
   "Carthag",
@@ -290,6 +307,10 @@
  "cf_harkonnen/contract": [
   "Contrato: a parte do Barão",
   "Repetível. Entreguem especiaria e recebam em Solari, depois que o Barão se servir."
+ ],
+ "cf_harkonnen/orders": [
+  "Ordens de Carthag",
+  "Encontre Carthag: o agente da Guilda em Arrakis informa as coordenadas. Cumpra quatro ordens para o oficial da cidadela, no máximo uma por dia. A quarta rende um fuzil Harkonnen."
  ],
  "cf_corrino": "Corrino: a mão do Imperador",
  "cf_corrino/salusa": [
@@ -361,6 +382,11 @@
   "Contrato: corrida noturna",
   "Repetível. Especiaria sai, Solari entram, sem perguntas."
  ],
+ "cf_smugglers/crate": [
+  "Sem perguntas",
+  "Pegue um contrato com o chefe dos contrabandistas no espaçoporto de Arrakis e entregue a caixa lacrada ao contato em outro planeta. Fora de Caladan, as tropas podem revistar você."
+ ],
+ "cf_smugglers/crate/task": "Entregar uma caixa lacrada",
  "cf_bene_gesserit": "Bene Gesserit: o longo desígnio",
  "cf_bene_gesserit/chapter": [
   "A casa capitular",
@@ -458,6 +484,11 @@
   "Quem controla a especiaria",
   "A entrega final: uma montanha de especiaria de todos os mundos que pisaram. Arrakis lembrará seus nomes."
  ],
+ "c10/warden": [
+  "O Guardião",
+  "Encontre uma fortaleza Harkonnen no deserto profundo ou nas planícies de sal e mate o Guardião. O escudo dele detém flechas e golpes rápidos: agache-se para golpear devagar. Cinco golpes lentos derrubam o escudo por dez segundos. Venham em equipe."
+ ],
+ "c10/warden/task": "Guardião do Deserto Profundo",
  "c11": "Rodas e asas",
  "c11/rubber": [
   "Borracha do deserto",

@@ -65,7 +65,7 @@
 	quest.1721A481F93857B2.title: "The Emperor's Share"
 	quest.195FB436B09F267B.quest_desc: ["Visit a Fremen camp as friends and share a meal with the Fedaykin. Check this off once you have stood among them."]
 	quest.195FB436B09F267B.title: "The Desert Power"
-	quest.1AF0534C4DDCF9E8.quest_desc: ["No ore under the sand. Trade with caravans, raid war camps and strip the wreck until you hold a solid stock of iron."]
+	quest.1AF0534C4DDCF9E8.quest_desc: ["A few veins lie deep. Trade, raid or dig, but gather a solid stock of iron."]
 	quest.1AF0534C4DDCF9E8.title: "Scavenged Iron"
 	quest.1C571F1A6C925D18.quest_desc: ["Stops fast projectiles, not the slow blade. And never turn it on near a laser."]
 	quest.1C571F1A6C925D18.title: "Holtzman Shield"
@@ -95,12 +95,18 @@
 	quest.27136BDC7CD1F219.title: "The Sisterhood's Interest"
 	quest.2837C0A74761E1D4.quest_desc: ["Come home and fill the holds. Arrakis is the only world that matters to the Imperium."]
 	quest.2837C0A74761E1D4.title: "Return to Dune"
+	quest.2A6E41F09B7C35D8.quest_desc: ["Find a Harkonnen fortress in the deep desert or on the salt flats and kill its Warden. His shield stops arrows and fast blows: sneak to strike slowly. Five slow blows bring the shield down for ten seconds. Come as a team."]
+	quest.2A6E41F09B7C35D8.title: "The Warden"
 	quest.2B3718F6F2A6603F.quest_desc: ["A smuggler who runs dry dies rich. Lay in water for the crew."]
 	quest.2B3718F6F2A6603F.title: "The Water Merchant"
 	quest.2CF32AD678E85758.quest_desc: ["The harvester gathers spice sand on its tracks. A big team project."]
 	quest.2CF32AD678E85758.title: "Harvester"
 	quest.2E0EE629F934FF61.quest_desc: ["The sun kills. Gather sandstone and build a shelter against the rock: open sand belongs to the worm."]
 	quest.2E0EE629F934FF61.title: "Out of the Sun"
+	quest.2E91C4B70D5A8F36.quest_desc: ["Find an ecological testing station in the desert of Arrakis. Carry out four orders for the planetologist inside, one per day at most. The fourth earns a windtrap."]
+	quest.2E91C4B70D5A8F36.title: "The Planetologist's Work"
+	quest.2F7A90C31D5B6E84.quest_desc: ["Find Arrakeen: the Guild agent on Arrakis gives its coordinates. Carry out four orders for the officer in the hall, one per day at most. The fourth earns a Holtzman shield."]
+	quest.2F7A90C31D5B6E84.title: "Orders from Arrakeen"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Spend a whole night together in the deep desert, without walls. Check this off at dawn, if you are all still alive."]
 	quest.31D8F4ED2DC1FAFE.title: "A Night in the Open"
 	quest.341A8F633D394AB8.quest_desc: ["Your faction's story is told. Gather the whole team at base and check this off together."]
@@ -151,6 +157,8 @@
 	quest.4C0B0D9C67D8E9F0.title: "The Carryall"
 	quest.4D86A801E9B36E3B.quest_desc: ["Old legends, carefully seeded, open sietch doors. Light the lamps the prophecy speaks of."]
 	quest.4D86A801E9B36E3B.title: "The Missionaria Protectiva"
+	quest.4E7A19C5D2083B6F.quest_desc: ["Take a contract from the smuggler boss at the Arrakis spaceport, then hand the sealed crate to the contact on another planet. Off Caladan, the troops may search you."]
+	quest.4E7A19C5D2083B6F.title: "No Questions Asked"
 	quest.5150DF55B07BFDEB.quest_desc: ["House Atreides does not hide forever. Kill the captain of a Harkonnen camp."]
 	quest.5150DF55B07BFDEB.title: "Strike Back at the Baron"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Repeatable. The survivors need funds: deliver spice for Solari."]
@@ -171,12 +179,12 @@
 	quest.551480956109B486.title: "The Long Haul"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, the planetologist, dreamed of a green Arrakis: windtraps, planted dunes, water hidden in the sietch basins."]
 	quest.5826790906A50705.title: "Kynes' Dream"
+	quest.5A3C71E94D0B8F26.quest_desc: ["Close an envelope above the burner and wire the throttle lever to it. Smart propellers only push upwards: to move forward, use andesite propellers turned by an engine.", "Glue everything with super glue: whatever is not glued stays on the ground. Stand on the deck, then pull the assembler lever.", "Raise the throttle gently and watch out for the mesas. To land, lower it step by step: cutting it at once drops the ship."]
+	quest.5A3C71E94D0B8F26.title: "First Flight"
 	quest.5A4591F8A987D04A.quest_desc: ["The Harkonnen hunt the Fremen like game. Find their war camp and strike its troopers at night."]
 	quest.5A4591F8A987D04A.title: "Raid on the Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Send the tribute to the Harkonnen black world. The Baron rewards those who deliver."]
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
-	quest.5A3C71E94D0B8F26.quest_desc: ["Close an envelope above the burner and wire the throttle lever to it. Smart propellers only push upwards: to move forward, use andesite propellers turned by an engine.", "Glue everything with super glue: whatever is not glued stays on the ground. Stand on the deck, then pull the assembler lever.", "Raise the throttle gently and watch out for the mesas. To land, lower it step by step: cutting it at once drops the ship."]
-	quest.5A3C71E94D0B8F26.title: "First Flight"
 	quest.602E083BF31E7A25.quest_desc: ["Spice fuels the entire Imperium."]
 	quest.602E083BF31E7A25.title: "Spice Fuel"
 	quest.61923CE29F455CF7.quest_desc: ["The trial of the Fremen: plant a thumper, wait for the Maker, set the hooks and ride 300 blocks without letting go. In a sietch, the worm master rewards those the Fremen respect."]
@@ -207,7 +215,7 @@
 	quest.6CDE29D3B9723201.title: "Hidden Water"
 	quest.6D511415EE25B728.quest_desc: ["Deal with the Fremen: water rings as a token of trust, and they let you cross their sands. Choose this road, or the other."]
 	quest.6D511415EE25B728.title: "The Sietch Deal"
-	quest.6FD050087327BEE9.quest_desc: ["Make an iron pickaxe. Arrakis has no ore: your iron comes from the wreck, the caravans and the war camps."]
+	quest.6FD050087327BEE9.quest_desc: ["Make an iron pickaxe. The sand hides little iron: the wreck, the caravans and the war camps give more."]
 	quest.6FD050087327BEE9.title: "Makeshift Tools"
 	quest.700B4778008F7649.quest_desc: ["Every drop counts. A glass bottle and a plastic fiber make your first literjon."]
 	quest.700B4778008F7649.title: "The Literjon"
@@ -245,6 +253,8 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Unlocks the adjustable burner and the winch (deployer on a blaze burner or a rope pulley)."]
 	quest.7EEEF101901E719A.title: "Schematic: Carryall"
+	quest.7F24C1E83A6D0B95.quest_desc: ["Find Carthag: the Guild agent on Arrakis gives its coordinates. Carry out four orders for the officer in the citadel, one per day at most. The fourth earns a Harkonnen rifle."]
+	quest.7F24C1E83A6D0B95.title: "Orders from Carthag"
 	quest.7F8E70B9B8C389CE.quest_desc: ["Eight water rings: each one remembers someone. The desert gives nothing back, so the tribe keeps count."]
 	quest.7F8E70B9B8C389CE.title: "The Dead Are Water"
 	quest.7FD12B09A3C27A69.quest_desc: ["The foundation of all Create industry."]
@@ -258,12 +268,15 @@
 	reward.1A7930670918C5EB.title: "Bene Gesserit Sisterhood +3 (Reputation)"
 	reward.1B9C5B4A080C73ED.title: "Fremen +15 (Reputation)"
 	reward.1C2C786B38598D30.title: "House Corrino +10 (Reputation)"
+	reward.1C94F06E8B2D7A53.title: "House Atreides +10 (Reputation)"
 	reward.201A8C69B03818EA.title: "Oath: House Harkonnen"
 	reward.25E9F3BB0E987825.title: "Smugglers +10 (Reputation)"
 	reward.2935EF5DF4C4715F.title: "Bene Gesserit Sisterhood +10 (Reputation)"
 	reward.2AFFCD2194AEE5BD.title: "Fremen +15 (Reputation)"
 	reward.2B9B8BF6CB61C810.title: "Bene Gesserit Sisterhood +10 (Reputation)"
+	reward.2C60E8F4915BA7D3.title: "House Harkonnen +10 (Reputation)"
 	reward.2E5D1F541527E6C1.title: "Oath: Smugglers"
+	reward.2F60B8D3C71E954A.title: "Smugglers +10 (Reputation)"
 	reward.302C7CDF1FDE6928.title: "Fremen +5 (Reputation)"
 	reward.3374E83E741BFFBE.title: "Bene Gesserit Sisterhood +15 (Reputation)"
 	reward.362078AEE2B7101A.title: "Fremen +10 (Reputation)"
@@ -276,6 +289,7 @@
 	reward.46C0A97979DDBB25.title: "Bene Gesserit Sisterhood +5 (Reputation)"
 	reward.4A06749854EAC139.title: "Smugglers +5 (Reputation)"
 	reward.509AB752840B26EA.title: "Fremen +5 (Reputation)"
+	reward.53D7A1E8640B2C9F.title: "Fremen +10 (Reputation)"
 	reward.5C5216F2F43772D9.title: "Fremen +10 (Reputation)"
 	reward.63AFF701524A58F1.title: "Fremen +5 (Reputation)"
 	reward.69FED4FD9F6016B2.title: "Fremen +5 (Reputation)"
@@ -288,16 +302,6 @@
 	reward.7A09675FEBD7F25B.title: "Oath: Fremen"
 	reward.7B855EDD9415A4BE.title: "House Corrino +3 (Reputation)"
 	task.3AC52B1D6173F90E.title: "Ride a worm for 300 blocks"
-	quest.4E7A19C5D2083B6F.quest_desc: ["Take a contract from the smuggler boss at the Arrakis spaceport, then hand the sealed crate to the contact on another planet. Off Caladan, the troops may search you."]
-	quest.4E7A19C5D2083B6F.title: "No Questions Asked"
 	task.5B1D7E0A94C2F368.title: "Deliver a sealed crate"
-	quest.2F7A90C31D5B6E84.title: "Orders from Arrakeen"
-	quest.2F7A90C31D5B6E84.quest_desc: ["Find Arrakeen: the Guild agent on Arrakis gives its coordinates. Carry out four orders for the officer in the hall, one per day at most. The fourth earns a Holtzman shield."]
-	quest.2A6E41F09B7C35D8.title: "The Warden"
-	quest.2A6E41F09B7C35D8.quest_desc: ["Find a Harkonnen fortress in the deep desert or on the salt flats and kill its Warden. His shield stops arrows and fast blows: sneak to strike slowly. Five slow blows bring the shield down for ten seconds. Come as a team."]
 	task.5C0E9A7714D2B863.title: "Warden of the Deep Desert"
-	quest.7F24C1E83A6D0B95.title: "Orders from Carthag"
-	quest.7F24C1E83A6D0B95.quest_desc: ["Find Carthag: the Guild agent on Arrakis gives its coordinates. Carry out four orders for the officer in the citadel, one per day at most. The fourth earns a Harkonnen rifle."]
-	quest.2E91C4B70D5A8F36.title: "The Planetologist's Work"
-	quest.2E91C4B70D5A8F36.quest_desc: ["Find an ecological testing station in the desert of Arrakis. Carry out four orders for the planetologist inside, one per day at most. The fourth earns a windtrap."]
 }

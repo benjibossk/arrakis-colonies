@@ -65,7 +65,7 @@
 	quest.1721A481F93857B2.title: "La parte del Emperador"
 	quest.195FB436B09F267B.quest_desc: ["Visitad como amigos un campamento Fremen y compartid una comida con los Fedaykin. Marcadlo cuando hayáis estado con ellos."]
 	quest.195FB436B09F267B.title: "El poder del desierto"
-	quest.1AF0534C4DDCF9E8.quest_desc: ["Bajo la arena no hay mineral. Comerciad con las caravanas, asaltad campamentos y desguazad el pecio hasta reunir una buena reserva de hierro."]
+	quest.1AF0534C4DDCF9E8.quest_desc: ["Hay unas pocas vetas en lo profundo. Comerciad, saquead o cavad, pero reunid una buena reserva de hierro."]
 	quest.1AF0534C4DDCF9E8.title: "Hierro rescatado"
 	quest.1C571F1A6C925D18.quest_desc: ["Detiene los proyectiles rápidos, no la hoja lenta. Y nunca lo actives cerca de un láser."]
 	quest.1C571F1A6C925D18.title: "Escudo Holtzman"
@@ -95,12 +95,18 @@
 	quest.27136BDC7CD1F219.title: "El interés de la Hermandad"
 	quest.2837C0A74761E1D4.quest_desc: ["Volved y llenad las bodegas. Arrakis es el único mundo que importa al Imperio."]
 	quest.2837C0A74761E1D4.title: "Regreso a Dune"
+	quest.2A6E41F09B7C35D8.quest_desc: ["Encuentra una fortaleza harkonnen en el desierto profundo o en las salinas y mata a su Guardián. Su escudo detiene las flechas y los golpes rápidos: agáchate para golpear despacio. Cinco golpes lentos derriban el escudo durante diez segundos. Venid en equipo."]
+	quest.2A6E41F09B7C35D8.title: "El Guardián"
 	quest.2B3718F6F2A6603F.quest_desc: ["Un contrabandista sin agua muere rico. Haced acopio para la tripulación."]
 	quest.2B3718F6F2A6603F.title: "El mercader de agua"
 	quest.2CF32AD678E85758.quest_desc: ["La cosechadora recoge arena de especia sobre sus orugas. Un gran proyecto de equipo."]
 	quest.2CF32AD678E85758.title: "Cosechadora"
 	quest.2E0EE629F934FF61.quest_desc: ["El sol mata. Recoged arenisca y levantad un refugio junto a la roca: la arena abierta es del gusano."]
 	quest.2E0EE629F934FF61.title: "A cubierto del sol"
+	quest.2E91C4B70D5A8F36.quest_desc: ["Encuentra una estación de pruebas ecológicas en el desierto de Arrakis. Cumple cuatro encargos para el planetólogo que hay dentro, uno al día como máximo. El cuarto da un atrapavientos."]
+	quest.2E91C4B70D5A8F36.title: "La obra del planetólogo"
+	quest.2F7A90C31D5B6E84.quest_desc: ["Encuentra Arrakeen: el agente de la Cofradía en Arrakis da sus coordenadas. Cumple cuatro órdenes para el oficial de la sala, una por día como máximo. La cuarta te da un escudo Holtzman."]
+	quest.2F7A90C31D5B6E84.title: "Órdenes de Arrakeen"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Pasad juntos una noche entera en el desierto profundo, sin muros. Marcadlo al alba, si seguís todos con vida."]
 	quest.31D8F4ED2DC1FAFE.title: "Una noche al raso"
 	quest.341A8F633D394AB8.quest_desc: ["La historia de vuestra facción está contada. Reunid a todo el equipo en la base y marcadlo juntos."]
@@ -151,6 +157,8 @@
 	quest.4C0B0D9C67D8E9F0.title: "El carryall"
 	quest.4D86A801E9B36E3B.quest_desc: ["Viejas leyendas, bien sembradas, abren las puertas de los sietches. Encended las lámparas de la profecía."]
 	quest.4D86A801E9B36E3B.title: "La Missionaria Protectiva"
+	quest.4E7A19C5D2083B6F.quest_desc: ["Acepta un contrato del jefe de los contrabandistas en el puerto espacial de Arrakis y entrega la caja sellada al contacto en otro planeta. Fuera de Caladan, las tropas pueden registrarte."]
+	quest.4E7A19C5D2083B6F.title: "Sin preguntas"
 	quest.5150DF55B07BFDEB.quest_desc: ["La casa Atreides no se esconde para siempre. Matad al capitán de un campamento Harkonnen."]
 	quest.5150DF55B07BFDEB.title: "Devolver el golpe al Barón"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Repetible. Los supervivientes necesitan fondos: entregad especia por Solari."]
@@ -171,12 +179,12 @@
 	quest.551480956109B486.title: "El largo viaje"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, el planetólogo, soñaba con un Arrakis verde: atrapavientos, dunas plantadas, agua oculta en las cuencas del sietch."]
 	quest.5826790906A50705.title: "El sueño de Kynes"
+	quest.5A3C71E94D0B8F26.quest_desc: ["Cierra una envoltura sobre el quemador y conéctale la palanca de potencia. Las hélices inteligentes solo empujan hacia arriba: para avanzar, usa hélices de andesita movidas por un motor.", "Pégalo todo con superpegamento: lo que no esté pegado se queda en tierra. Sube a la cubierta y tira de la palanca del ensamblador.", "Aumenta la potencia poco a poco y cuidado con las mesetas. Para aterrizar, bájala por pasos: cortarla de golpe hace caer la nave."]
+	quest.5A3C71E94D0B8F26.title: "Primer vuelo"
 	quest.5A4591F8A987D04A.quest_desc: ["Los Harkonnen cazan a los Fremen como a presas. Encontrad su campamento y atacad a sus soldados de noche."]
 	quest.5A4591F8A987D04A.title: "Incursión contra los Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Envía el tributo al mundo negro de los Harkonnen. El Barón recompensa a quienes cumplen."]
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
-	quest.5A3C71E94D0B8F26.quest_desc: ["Cierra una envoltura sobre el quemador y conéctale la palanca de potencia. Las hélices inteligentes solo empujan hacia arriba: para avanzar, usa hélices de andesita movidas por un motor.", "Pégalo todo con superpegamento: lo que no esté pegado se queda en tierra. Sube a la cubierta y tira de la palanca del ensamblador.", "Aumenta la potencia poco a poco y cuidado con las mesetas. Para aterrizar, bájala por pasos: cortarla de golpe hace caer la nave."]
-	quest.5A3C71E94D0B8F26.title: "Primer vuelo"
 	quest.602E083BF31E7A25.quest_desc: ["La especia mueve todo el Imperio."]
 	quest.602E083BF31E7A25.title: "Combustible de especia"
 	quest.61923CE29F455CF7.quest_desc: ["La prueba de los Fremen: planta un thumper, espera al Hacedor, clava los ganchos y cabalga 300 bloques sin soltarte. En un sietch, el maestro del gusano recompensa a quienes los Fremen respetan."]
@@ -207,7 +215,7 @@
 	quest.6CDE29D3B9723201.title: "Agua escondida"
 	quest.6D511415EE25B728.quest_desc: ["Pactad con los Fremen: anillos de agua como prenda de confianza, y os dejarán cruzar sus arenas. Elegid este camino o el otro."]
 	quest.6D511415EE25B728.title: "El trato del sietch"
-	quest.6FD050087327BEE9.quest_desc: ["Fabricad un pico de hierro. Arrakis no tiene mineral: el hierro sale del pecio, de las caravanas y de los campamentos de guerra."]
+	quest.6FD050087327BEE9.quest_desc: ["Fabricad un pico de hierro. La arena esconde poco hierro: el pecio, las caravanas y los campamentos de guerra dan más."]
 	quest.6FD050087327BEE9.title: "Herramientas improvisadas"
 	quest.700B4778008F7649.quest_desc: ["Cada gota cuenta. Un frasco de cristal y una fibra plástica dan tu primer literjon."]
 	quest.700B4778008F7649.title: "El literjon"
@@ -245,6 +253,8 @@
 	quest.7ECC0A40F196DB86.title: "Sietch Tabr"
 	quest.7EEEF101901E719A.quest_desc: ["Desbloquea el quemador ajustable y el cabrestante (desplegador sobre un quemador de blaze o una polea de cuerda)."]
 	quest.7EEEF101901E719A.title: "Esquema: carryall"
+	quest.7F24C1E83A6D0B95.quest_desc: ["Encuentra Carthag: el agente de la Cofradía en Arrakis da sus coordenadas. Cumple cuatro órdenes para el oficial de la ciudadela, una al día como máximo. La cuarta otorga un fusil Harkonnen."]
+	quest.7F24C1E83A6D0B95.title: "Órdenes de Carthag"
 	quest.7F8E70B9B8C389CE.quest_desc: ["Ocho anillos de agua: cada uno recuerda a alguien. El desierto no devuelve nada, así que la tribu lleva la cuenta."]
 	quest.7F8E70B9B8C389CE.title: "Los muertos son agua"
 	quest.7FD12B09A3C27A69.quest_desc: ["La base de toda la industria de Create."]
@@ -258,12 +268,15 @@
 	reward.1A7930670918C5EB.title: "Hermandad Bene Gesserit +3 (Reputación)"
 	reward.1B9C5B4A080C73ED.title: "Fremen +15 (Reputación)"
 	reward.1C2C786B38598D30.title: "Casa Corrino +10 (Reputación)"
+	reward.1C94F06E8B2D7A53.title: "Casa Atreides +10 (Reputación)"
 	reward.201A8C69B03818EA.title: "Juramento: Casa Harkonnen"
 	reward.25E9F3BB0E987825.title: "Contrabandistas +10 (Reputación)"
 	reward.2935EF5DF4C4715F.title: "Hermandad Bene Gesserit +10 (Reputación)"
 	reward.2AFFCD2194AEE5BD.title: "Fremen +15 (Reputación)"
 	reward.2B9B8BF6CB61C810.title: "Hermandad Bene Gesserit +10 (Reputación)"
+	reward.2C60E8F4915BA7D3.title: "Casa Harkonnen +10 (Reputación)"
 	reward.2E5D1F541527E6C1.title: "Juramento: Contrabandistas"
+	reward.2F60B8D3C71E954A.title: "Contrabandistas +10 (Reputación)"
 	reward.302C7CDF1FDE6928.title: "Fremen +5 (Reputación)"
 	reward.3374E83E741BFFBE.title: "Hermandad Bene Gesserit +15 (Reputación)"
 	reward.362078AEE2B7101A.title: "Fremen +10 (Reputación)"
@@ -276,6 +289,7 @@
 	reward.46C0A97979DDBB25.title: "Hermandad Bene Gesserit +5 (Reputación)"
 	reward.4A06749854EAC139.title: "Contrabandistas +5 (Reputación)"
 	reward.509AB752840B26EA.title: "Fremen +5 (Reputación)"
+	reward.53D7A1E8640B2C9F.title: "Fremen +10 (Reputación)"
 	reward.5C5216F2F43772D9.title: "Fremen +10 (Reputación)"
 	reward.63AFF701524A58F1.title: "Fremen +5 (Reputación)"
 	reward.69FED4FD9F6016B2.title: "Fremen +5 (Reputación)"
@@ -288,16 +302,6 @@
 	reward.7A09675FEBD7F25B.title: "Juramento: Fremen"
 	reward.7B855EDD9415A4BE.title: "Casa Corrino +3 (Reputación)"
 	task.3AC52B1D6173F90E.title: "Cabalga un gusano durante 300 bloques"
-	quest.4E7A19C5D2083B6F.quest_desc: ["Acepta un contrato del jefe de los contrabandistas en el puerto espacial de Arrakis y entrega la caja sellada al contacto en otro planeta. Fuera de Caladan, las tropas pueden registrarte."]
-	quest.4E7A19C5D2083B6F.title: "Sin preguntas"
 	task.5B1D7E0A94C2F368.title: "Entregar una caja sellada"
-	quest.2F7A90C31D5B6E84.title: "Órdenes de Arrakeen"
-	quest.2F7A90C31D5B6E84.quest_desc: ["Encuentra Arrakeen: el agente de la Cofradía en Arrakis da sus coordenadas. Cumple cuatro órdenes para el oficial de la sala, una por día como máximo. La cuarta te da un escudo Holtzman."]
-	quest.2A6E41F09B7C35D8.title: "El Guardián"
-	quest.2A6E41F09B7C35D8.quest_desc: ["Encuentra una fortaleza harkonnen en el desierto profundo o en las salinas y mata a su Guardián. Su escudo detiene las flechas y los golpes rápidos: agáchate para golpear despacio. Cinco golpes lentos derriban el escudo durante diez segundos. Venid en equipo."]
 	task.5C0E9A7714D2B863.title: "Guardián del desierto profundo"
-	quest.7F24C1E83A6D0B95.title: "Órdenes de Carthag"
-	quest.7F24C1E83A6D0B95.quest_desc: ["Encuentra Carthag: el agente de la Cofradía en Arrakis da sus coordenadas. Cumple cuatro órdenes para el oficial de la ciudadela, una al día como máximo. La cuarta otorga un fusil Harkonnen."]
-	quest.2E91C4B70D5A8F36.title: "La obra del planetólogo"
-	quest.2E91C4B70D5A8F36.quest_desc: ["Encuentra una estación de pruebas ecológicas en el desierto de Arrakis. Cumple cuatro encargos para el planetólogo que hay dentro, uno al día como máximo. El cuarto da un atrapavientos."]
 }

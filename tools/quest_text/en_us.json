@@ -6,7 +6,7 @@
  ],
  "c00/tools": [
   "Makeshift Tools",
-  "Make an iron pickaxe. Arrakis has no ore: your iron comes from the wreck, the caravans and the war camps."
+  "Make an iron pickaxe. The sand hides little iron: the wreck, the caravans and the war camps give more."
  ],
  "c00/shade": [
   "Out of the Sun",
@@ -48,7 +48,7 @@
  "c01": "Water Is Life",
  "c01/literjon": [
   "The Literjon",
-  "Every drop counts. Fill your first literjon."
+  "Every drop counts. A glass bottle and a plastic fiber make your first literjon."
  ],
  "c01/cactus": [
   "Dew and Cactus",
@@ -64,7 +64,7 @@
  ],
  "c01/suit": [
   "Stillsuit",
-  "The suit recycles the body's water. Equip the whole team."
+  "The suit recycles the body's water, and without it the open desert kills by day. Spice and two strings make four plastic fibers, and cactus makes string. A full suit takes 24 fibers."
  ],
  "c02": "The First Camp",
  "c02/alloy": [
@@ -90,7 +90,7 @@
  "c03": "Steel and Plasteel",
  "c03/iron": [
   "Scavenged Iron",
-  "No ore under the sand. Trade with caravans, raid war camps and strip the wreck until you hold a solid stock of iron."
+  "A few veins lie deep. Trade, raid or dig, but gather a solid stock of iron."
  ],
  "c03/plasteel": [
   "Plasteel",
@@ -159,6 +159,14 @@
   "The Carryall",
   "When the worm arrives, the carryall lifts the harvester. It takes two players: one harvesting, one in the sky."
  ],
+ "c05/flight": [
+  "First Flight",
+  [
+   "Close an envelope above the burner and wire the throttle lever to it. Smart propellers only push upwards: to move forward, use andesite propellers turned by an engine.",
+   "Glue everything with super glue: whatever is not glued stays on the ground. Stand on the deck, then pull the assembler lever.",
+   "Raise the throttle gently and watch out for the mesas. To land, lower it step by step: cutting it at once drops the ship."
+  ]
+ ],
  "c06": "Beyond Arrakis",
  "c06/quota2": [
   "The Great Convoy",
@@ -195,8 +203,9 @@
  ],
  "cf_fremen/ride": [
   "Ride Shai-Hulud",
-  "The trial that makes a boy a man: plant a thumper, wait for the Maker, set the hooks and ride. Check this off when the whole team has ridden."
+  "The trial of the Fremen: plant a thumper, wait for the Maker, set the hooks and ride 300 blocks without letting go. In a sietch, the worm master rewards those the Fremen respect."
  ],
+ "cf_fremen/ride/task": "Ride a worm for 300 blocks",
  "cf_fremen/sardaukar": [
   "The Emperor's Terror",
   "Sardaukar wear no colours when they fight for the Baron. Find a Corrino camp, cut down the guard and their commander."
@@ -212,6 +221,10 @@
  "cf_fremen/contract": [
   "Contract: Water for the Sietch",
   "Repeatable. Deliver eight literjons to the sietch for Solari and goodwill."
+ ],
+ "cf_fremen/station": [
+  "The Planetologist's Work",
+  "Find an ecological testing station in the desert of Arrakis. Carry out four orders for the planetologist inside, one per day at most. The fourth earns a windtrap."
  ],
  "cf_atreides": "Atreides: The Poisoned Fief",
  "cf_atreides/arrakeen": [
@@ -254,6 +267,10 @@
   "Contract: Spice for the House",
   "Repeatable. The survivors need funds: deliver spice for Solari."
  ],
+ "cf_atreides/orders": [
+  "Orders from Arrakeen",
+  "Find Arrakeen: the Guild agent on Arrakis gives its coordinates. Carry out four orders for the officer in the hall, one per day at most. The fourth earns a Holtzman shield."
+ ],
  "cf_harkonnen": "Harkonnen: The Baron's Fist",
  "cf_harkonnen/carthag": [
   "Carthag",
@@ -290,6 +307,10 @@
  "cf_harkonnen/contract": [
   "Contract: The Baron's Cut",
   "Repeatable. Deliver spice and be paid in Solari, after the Baron has taken his share."
+ ],
+ "cf_harkonnen/orders": [
+  "Orders from Carthag",
+  "Find Carthag: the Guild agent on Arrakis gives its coordinates. Carry out four orders for the officer in the citadel, one per day at most. The fourth earns a Harkonnen rifle."
  ],
  "cf_corrino": "Corrino: The Emperor's Hand",
  "cf_corrino/salusa": [
@@ -361,6 +382,11 @@
   "Contract: Night Run",
   "Repeatable. Spice out, Solari in, no questions."
  ],
+ "cf_smugglers/crate": [
+  "No Questions Asked",
+  "Take a contract from the smuggler boss at the Arrakis spaceport, then hand the sealed crate to the contact on another planet. Off Caladan, the troops may search you."
+ ],
+ "cf_smugglers/crate/task": "Deliver a sealed crate",
  "cf_bene_gesserit": "Bene Gesserit: The Long Design",
  "cf_bene_gesserit/chapter": [
   "The Chapter House",
@@ -458,6 +484,11 @@
   "He Who Controls the Spice",
   "The final delivery: a mountain of spice from every world you touched. Arrakis will remember your names."
  ],
+ "c10/warden": [
+  "The Warden",
+  "Find a Harkonnen fortress in the deep desert or on the salt flats and kill its Warden. His shield stops arrows and fast blows: sneak to strike slowly. Five slow blows bring the shield down for ten seconds. Come as a team."
+ ],
+ "c10/warden/task": "Warden of the Deep Desert",
  "c11": "Wheels and Wings",
  "c11/rubber": [
   "Rubber from the Desert",

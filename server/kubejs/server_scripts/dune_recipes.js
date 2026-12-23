@@ -11,7 +11,7 @@ ServerEvents.recipes(e => {
     key: { S: I('dune:plasteel_sheet'), P: I('create:precision_mechanism'), E: I('dunemm:spice'), B: I('minecraft:diamond_block') },
     result: { id: 'dune:holtzman_shield' } })
   // thumper: we use the functional block sandworm_mod:thumper (the mod's recipe)
-  e.shaped('dune:windtrap', ['PBP', 'PTP', 'PSP'], { P: 'dune:plasteel_sheet', B: 'minecraft:iron_bars', T: 'create:fluid_tank', S: 'create:shaft' })
+  e.shaped('dune:windtrap', ['PBP', 'PTP', 'PSP'], { P: 'minecraft:copper_ingot', B: 'minecraft:iron_ingot', T: 'minecraft:bucket', S: 'minecraft:iron_ingot' })
   e.shaped('dune:maker_hook', ['  P', ' S ', 'S  '], { P: 'dunemm:wormteeth', S: 'minecraft:stick' })
   e.shaped('3x dune:water_ring', [' C ', 'C C', ' C '], { C: 'minecraft:copper_ingot' })
   e.shapeless('dune:literjon', ['minecraft:glass_bottle', 'dunemm:plastic_fibers'])

@@ -65,7 +65,7 @@
 	quest.1721A481F93857B2.title: "皇帝的份额"
 	quest.195FB436B09F267B.quest_desc: ["以朋友身份造访弗雷曼营地，与敢死队分享一餐。到访过后勾选。"]
 	quest.195FB436B09F267B.title: "沙漠力量"
-	quest.1AF0534C4DDCF9E8.quest_desc: ["沙下没有矿石。与商队交易、袭击军营、拆解残骸，直到攒下充足的铁。"]
+	quest.1AF0534C4DDCF9E8.quest_desc: ["深处有少量矿脉。交易、袭击或挖掘都行，但要攒下充足的铁。"]
 	quest.1AF0534C4DDCF9E8.title: "搜集的铁"
 	quest.1C571F1A6C925D18.quest_desc: ["能挡住高速投射物，挡不住慢刀。切勿在激光附近开启。"]
 	quest.1C571F1A6C925D18.title: "霍尔茨曼护盾"
@@ -95,12 +95,18 @@
 	quest.27136BDC7CD1F219.title: "姐妹会的利益"
 	quest.2837C0A74761E1D4.quest_desc: ["回家，装满货仓。对帝国而言，只有厄拉科斯才重要。"]
 	quest.2837C0A74761E1D4.title: "重返沙丘"
+	quest.2A6E41F09B7C35D8.quest_desc: ["在深漠或盐滩找到哈克南要塞，击杀其守望者。他的护盾能挡住箭矢和快速攻击：潜行以缓慢出击。五次慢击可使护盾失效十秒。请组队前往。"]
+	quest.2A6E41F09B7C35D8.title: "守望者"
 	quest.2B3718F6F2A6603F.quest_desc: ["断了水的走私者会有钱地死去。为伙计们囤水。"]
 	quest.2B3718F6F2A6603F.title: "水商"
 	quest.2CF32AD678E85758.quest_desc: ["收割机在履带上收集香料沙。一项大型团队工程。"]
 	quest.2CF32AD678E85758.title: "收割机"
 	quest.2E0EE629F934FF61.quest_desc: ["太阳会要人命。收集砂岩，靠着岩石搭一处庇护所：开阔的沙地属于沙虫。"]
 	quest.2E0EE629F934FF61.title: "躲避烈日"
+	quest.2E91C4B70D5A8F36.quest_desc: ["在厄拉科斯的沙漠中找到一座生态试验站。为站内的行星学家完成四项委托，每天最多一项。第四项的奖励是一台捕风器。"]
+	quest.2E91C4B70D5A8F36.title: "行星学家的事业"
+	quest.2F7A90C31D5B6E84.quest_desc: ["找到阿拉肯：厄拉科斯上的公会代理人会告诉你坐标。为大厅里的军官完成四道命令，每天最多一道。完成第四道可获得霍尔茨曼护盾。"]
+	quest.2F7A90C31D5B6E84.title: "阿拉肯的命令"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["全队在深漠中不靠任何墙壁度过整夜。若黎明时人人都活着，便勾选此项。"]
 	quest.31D8F4ED2DC1FAFE.title: "露宿之夜"
 	quest.341A8F633D394AB8.quest_desc: ["你们阵营的故事已经讲完。全队在基地集合，一起勾选。"]
@@ -151,6 +157,8 @@
 	quest.4C0B0D9C67D8E9F0.title: "运载机"
 	quest.4D86A801E9B36E3B.quest_desc: ["精心播下的古老传说能打开西奇的大门。点亮预言里的灯。"]
 	quest.4D86A801E9B36E3B.title: "护使团"
+	quest.4E7A19C5D2083B6F.quest_desc: ["在厄拉科斯太空港向走私头目接下合约，再把密封货箱交给另一颗星球上的联络人。除卡拉丹外，士兵可能会搜查你。"]
+	quest.4E7A19C5D2083B6F.title: "别问问题"
 	quest.5150DF55B07BFDEB.quest_desc: ["厄崔迪家族不会永远躲藏。杀死一座哈克南营地的队长。"]
 	quest.5150DF55B07BFDEB.title: "回击男爵"
 	quest.51565A6BAA8BEAD1.quest_desc: ["可重复。幸存者需要资金：交付香料换取索拉里。"]
@@ -171,12 +179,12 @@
 	quest.551480956109B486.title: "漫漫长途"
 	quest.5826790906A50705.quest_desc: ["行星生态学家利特-凯恩斯梦想着一个绿色的厄拉科斯：捕风器、种上植物的沙丘、藏在西奇水池中的水。"]
 	quest.5826790906A50705.title: "凯恩斯之梦"
+	quest.5A3C71E94D0B8F26.quest_desc: ["在燃烧器上方用气囊围成密闭空间，并接上油门拉杆。智能螺旋桨只向上推：要前进，需要由引擎带动的安山岩螺旋桨。", "用强力胶粘住所有部分：没粘住的会留在地面。先站上甲板，再拉动组装器的拉杆。", "缓慢加大油门，小心平顶山。降落时逐步减小：一下子关掉，飞船会坠落。"]
+	quest.5A3C71E94D0B8F26.title: "首次飞行"
 	quest.5A4591F8A987D04A.quest_desc: ["哈克南像猎兽一样猎杀弗雷曼人。找到他们的军营，趁夜打击士兵。"]
 	quest.5A4591F8A987D04A.title: "突袭哈克南"
 	quest.5A6784D946DCEEBC.quest_desc: ["把贡赋送往哈克南的黑暗星球。男爵会奖赏送货的人。"]
 	quest.5A6784D946DCEEBC.title: "吉埃迪首要星"
-	quest.5A3C71E94D0B8F26.quest_desc: ["在燃烧器上方用气囊围成密闭空间，并接上油门拉杆。智能螺旋桨只向上推：要前进，需要由引擎带动的安山岩螺旋桨。", "用强力胶粘住所有部分：没粘住的会留在地面。先站上甲板，再拉动组装器的拉杆。", "缓慢加大油门，小心平顶山。降落时逐步减小：一下子关掉，飞船会坠落。"]
-	quest.5A3C71E94D0B8F26.title: "首次飞行"
 	quest.602E083BF31E7A25.quest_desc: ["香料为整个帝国提供动力。"]
 	quest.602E083BF31E7A25.title: "香料燃料"
 	quest.61923CE29F455CF7.quest_desc: ["弗雷曼人的试炼：放下击鼓器，等待造物者，挂上钩子，骑乘 300 格而不松手。在西奇里，驭虫师会奖赏弗雷曼人敬重的人。"]
@@ -207,7 +215,7 @@
 	quest.6CDE29D3B9723201.title: "隐藏之水"
 	quest.6D511415EE25B728.quest_desc: ["与弗雷曼人做交易：以水环为信物，他们放你们穿越沙地。二选其一。"]
 	quest.6D511415EE25B728.title: "与西奇的交易"
-	quest.6FD050087327BEE9.quest_desc: ["制作一把铁镐。厄拉科斯没有矿石：铁来自残骸、商队和军营。"]
+	quest.6FD050087327BEE9.quest_desc: ["制作一把铁镐。沙下的铁很少：残骸、商队和军营能提供更多。"]
 	quest.6FD050087327BEE9.title: "应急工具"
 	quest.700B4778008F7649.quest_desc: ["每一滴水都很珍贵。用玻璃瓶和塑料纤维制作你的第一个升水壶。"]
 	quest.700B4778008F7649.title: "升水壶"
@@ -245,6 +253,8 @@
 	quest.7ECC0A40F196DB86.title: "塔布西奇"
 	quest.7EEEF101901E719A.quest_desc: ["解锁可调节燃烧器与绞盘（在烈焰燃烧器或绳索滑轮上使用部署器）。"]
 	quest.7EEEF101901E719A.title: "图纸：运载机"
+	quest.7F24C1E83A6D0B95.quest_desc: ["找到迦太格：阿拉基斯上的公会代理人会给出坐标。为城堡中的军官完成四道命令，每天最多一道。第四道将奖励一支哈克南步枪。"]
+	quest.7F24C1E83A6D0B95.title: "迦太格的命令"
 	quest.7F8E70B9B8C389CE.quest_desc: ["八枚水环：每一枚都记着一个人。沙漠什么都不归还，所以部落要记账。"]
 	quest.7F8E70B9B8C389CE.title: "逝者即水"
 	quest.7FD12B09A3C27A69.quest_desc: ["所有 Create 工业的基础。"]
@@ -258,12 +268,15 @@
 	reward.1A7930670918C5EB.title: "贝尼·杰瑟里特姐妹会 +3 (声望)"
 	reward.1B9C5B4A080C73ED.title: "弗雷曼人 +15 (声望)"
 	reward.1C2C786B38598D30.title: "科瑞诺家族 +10 (声望)"
+	reward.1C94F06E8B2D7A53.title: "阿崔迪家族 +10 (声望)"
 	reward.201A8C69B03818EA.title: "誓言：哈克南家族"
 	reward.25E9F3BB0E987825.title: "走私者 +10 (声望)"
 	reward.2935EF5DF4C4715F.title: "贝尼·杰瑟里特姐妹会 +10 (声望)"
 	reward.2AFFCD2194AEE5BD.title: "弗雷曼人 +15 (声望)"
 	reward.2B9B8BF6CB61C810.title: "贝尼·杰瑟里特姐妹会 +10 (声望)"
+	reward.2C60E8F4915BA7D3.title: "哈克南家族 +10 (声望)"
 	reward.2E5D1F541527E6C1.title: "誓言：走私者"
+	reward.2F60B8D3C71E954A.title: "走私者 +10 (声望)"
 	reward.302C7CDF1FDE6928.title: "弗雷曼人 +5 (声望)"
 	reward.3374E83E741BFFBE.title: "贝尼·杰瑟里特姐妹会 +15 (声望)"
 	reward.362078AEE2B7101A.title: "弗雷曼人 +10 (声望)"
@@ -276,6 +289,7 @@
 	reward.46C0A97979DDBB25.title: "贝尼·杰瑟里特姐妹会 +5 (声望)"
 	reward.4A06749854EAC139.title: "走私者 +5 (声望)"
 	reward.509AB752840B26EA.title: "弗雷曼人 +5 (声望)"
+	reward.53D7A1E8640B2C9F.title: "弗雷曼人 +10 (声望)"
 	reward.5C5216F2F43772D9.title: "弗雷曼人 +10 (声望)"
 	reward.63AFF701524A58F1.title: "弗雷曼人 +5 (声望)"
 	reward.69FED4FD9F6016B2.title: "弗雷曼人 +5 (声望)"
@@ -288,16 +302,6 @@
 	reward.7A09675FEBD7F25B.title: "誓言：弗雷曼人"
 	reward.7B855EDD9415A4BE.title: "科瑞诺家族 +3 (声望)"
 	task.3AC52B1D6173F90E.title: "骑乘沙虫 300 格"
-	quest.4E7A19C5D2083B6F.quest_desc: ["在厄拉科斯太空港向走私头目接下合约，再把密封货箱交给另一颗星球上的联络人。除卡拉丹外，士兵可能会搜查你。"]
-	quest.4E7A19C5D2083B6F.title: "别问问题"
 	task.5B1D7E0A94C2F368.title: "运送一个密封货箱"
-	quest.2F7A90C31D5B6E84.title: "阿拉肯的命令"
-	quest.2F7A90C31D5B6E84.quest_desc: ["找到阿拉肯：厄拉科斯上的公会代理人会告诉你坐标。为大厅里的军官完成四道命令，每天最多一道。完成第四道可获得霍尔茨曼护盾。"]
-	quest.2A6E41F09B7C35D8.title: "守望者"
-	quest.2A6E41F09B7C35D8.quest_desc: ["在深漠或盐滩找到哈克南要塞，击杀其守望者。他的护盾能挡住箭矢和快速攻击：潜行以缓慢出击。五次慢击可使护盾失效十秒。请组队前往。"]
 	task.5C0E9A7714D2B863.title: "深漠守望者"
-	quest.7F24C1E83A6D0B95.title: "迦太格的命令"
-	quest.7F24C1E83A6D0B95.quest_desc: ["找到迦太格：阿拉基斯上的公会代理人会给出坐标。为城堡中的军官完成四道命令，每天最多一道。第四道将奖励一支哈克南步枪。"]
-	quest.2E91C4B70D5A8F36.title: "行星学家的事业"
-	quest.2E91C4B70D5A8F36.quest_desc: ["在厄拉科斯的沙漠中找到一座生态试验站。为站内的行星学家完成四项委托，每天最多一项。第四项的奖励是一台捕风器。"]
 }

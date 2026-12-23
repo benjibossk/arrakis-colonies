@@ -2,8 +2,10 @@
 
 Structure lives here; all text lives in tools/quest_text/<locale>.json; ids of the quests that already
 exist in player saves are frozen in tools/quest_ids.json. Check the result with tools/check_quests.py.
+Never edit the .snbt files: the next run would erase it. --check (used by the CI) writes nothing and fails
+when they differ from what this script generates.
 """
-import glob, hashlib, io, json, os
+import glob, hashlib, io, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTS = [os.path.join(ROOT, c, 'config/ftbquests/quests') for c in ('server', 'pack')]
@@ -40,7 +42,7 @@ def sub_id(ck, qk, kind, i):
 
 
 def Q(key, tasks, rewards, deps, x, y, **flags):
-    """tasks: (item, count) | 'check' | ('kill:<entity>', count) | 'dim:<dimension>'
+    """tasks: (item, count) | 'check' | 'custom:<icon item>' (completed by a server script) | ('kill:<entity>', count) | 'dim:<dimension>'
     rewards: (item, count) | '/command'; deps: 'quest' (same chapter) or 'chapter/quest'.
     flags: consume, repeat, any_dep (one dependency is enough), icon (item shown instead of the plain
     check mark), size."""
@@ -78,7 +80,7 @@ CH = [
         Q('o_bene_gesserit', ['check'], ['/dune_serment {p} bene_gesserit'], ['o_info'], 2, 5, icon='dune:etendard_bene_gesserit', size=1.5),
     ]),
     ('c01', 'dune:literjon', [
-        Q('literjon', [('dune:literjon', 1)], [('minecraft:glass_bottle', 4)], ['c00/wood'], 0, 0),
+        Q('literjon', [('dune:literjon', 1)], [('minecraft:glass_bottle', 4), ('dunemm:plastic_fibers', 8)], ['c00/wood'], 0, 0),
         Q('cactus', [('minecraft:cactus', 16)], [('minecraft:bucket', 1)], ['literjon'], 2, 0),
         Q('windtrap', [('dune:windtrap', 1)], [('create:fluid_tank', 4)], ['cactus'], 4, 0),
         Q('still', [('minecraft:glass_bottle', 8)], [('minecraft:copper_ingot', 8)], ['literjon'], 2, 2),
@@ -97,7 +99,7 @@ CH = [
         Q('iron', [('minecraft:iron_ingot', 32)], [('create:iron_sheet', 8)], [], 0, 0),
         Q('plasteel', [('dunemm:plasteel_ingot', 8)], [('dune:plasteel_sheet', 4)], ['iron'], 2, 0),
         Q('armor', [('dunemm:plasteel_chestplate', 1)], [('dunemm:plasteel_sword', 1)], ['plasteel'], 4, -1),
-        Q('shield', [('dune:holtzman_shield', 1)], [('dunemm:crysknife', 1)], ['plasteel'], 4, 1),
+        Q('shield', [('dune:holtzman_shield', 1)], [('sandworm_mod:thumper', 1)], ['plasteel'], 4, 1),
     ]),
     ('c04', 'dunemm:spice', [
         Q('thumper', [('sandworm_mod:thumper', 1)], [('sandworm_mod:thumper', 1)], [], 0, 0),
@@ -117,6 +119,8 @@ CH = [
     ('c05', 'aeronautics:smart_propeller', [
         Q('orni', [('aeronautics:smart_propeller', 4), ('simulated:physics_assembler', 1)], [('dunemm:spice_fuel', 16)], [], 0, 0),
         Q('harv', [('offroad:rockcutting_wheel', 2), ('offroad:wheel_mount', 4)], [('dunemm:spice_block', 8)], ['orni'], 2, 0),
+        Q('flight', [('aeronautics:adjustable_burner', 1), ('aeronautics:white_envelope', 16), ('simulated:throttle_lever', 1),
+                     ('aeronautics:andesite_propeller', 2)], [('minecraft:charcoal', 32)], ['orni'], 0, 2),
         Q('carry', [('aeronautics:white_envelope', 32), ('simulated:rope_winch', 2)], [('dunemm:spice_block', 16)], ['harv'], 4, 0),
     ]),
     ('c06', 'ad_astra:tier_1_rocket', [
@@ -132,13 +136,14 @@ CH = [
         Q('krys', [('dunemm:wormteeth', 2)], [('dunemm:crysknife', 1), rep(5, 'fremen')], ['rings'], 4, 0),
         Q('raid', [('kill:' + MC + 'campbarbarian', 12), ('kill:' + MC + 'camparcherbarbarian', 5)],
           [('dune:maker_hook', 2), rep(10, 'fremen')], ['krys'], 6, -1),
-        Q('ride', ['check'], [('dunemm:spice_block', 4), rep(10, 'fremen')], ['krys'], 6, 1, icon='sandworm_mod:thumper'),
+        Q('ride', ['custom:dune:maker_hook'], [('dunemm:spice_block', 4), rep(10, 'fremen')], ['krys'], 6, 1, icon='sandworm_mod:thumper'),
         Q('sardaukar', [('kill:' + MC + 'campshieldmaiden', 8), ('kill:' + MC + 'campnorsemenchief', 1)],
           [('dune:solari', 32), rep(5, 'fremen')], ['raid'], 8, -2),
         Q('kynes', [('dune:windtrap', 4), ('dunemm:mesquite_sapling', 32), ('dunemm:farmsand', 64)],
           [('dunemm:spice_block', 8)], ['raid', 'ride'], 8, 0),
         Q('muaddib', [('dunemm:spice_block', 16)], [('dunemm:paul_dream_music_disc', 1), rep(20, 'fremen')], ['kynes'], 10, 0, consume=1),
         contract('fremen', 'dune:literjon', 8, 24, ['muaddib'], 12, 0),
+        Q('station', ['custom:dune:windtrap'], [('dune:solari', 64), rep(10, 'fremen')], ['ride'], 8, 2, icon='dune:fanion_fremen'),
     ]),
     ('cf_atreides', 'dune:holtzman_shield', [
         Q('arrakeen', [('minecraft:smooth_sandstone', 128), ('dunemm:mesquite_planks', 64)], [('dunemm:plasteel_ingot', 4)],
@@ -153,6 +158,7 @@ CH = [
         Q('allies', ['check'], [('dune:solari', 16), rep(5, 'fremen')], ['orni'], 10, -1, icon='dune:etendard_fremen'),
         Q('stronghold', [('kill:' + MC + 'campchiefbarbarian', 1)], [('dune:solari', 48), rep(10, 'atreides')], ['orni'], 10, 1),
         contract('atreides', 'dunemm:spice', 64, 16, ['stronghold'], 12, 1),
+        Q('orders', ['custom:dune:holtzman_shield'], [('dune:solari', 64), rep(10, 'atreides')], ['orni'], 10, 3, icon='dune:fanion_atreides'),
     ]),
     ('cf_harkonnen', 'dunemm:maula_pistol', [
         Q('carthag', [('minecraft:iron_ingot', 64)], [('dunemm:plasteel_ingot', 4)], ['c00s/o_harkonnen'], 0, 0),
@@ -164,6 +170,7 @@ CH = [
         Q('harv', [('offroad:rockcutting_wheel', 2)], [('dunemm:spice_block', 8)], ['feyd'], 8, 1),
         Q('giedi', [('dunemm:spice_block', 64)], [('dunemm:plasteel_block', 4), NO_TAX], ['harv'], 10, 1, consume=1, repeat=1),
         contract('harkonnen', 'dunemm:spice', 64, 16, ['giedi'], 12, 1),
+        Q('orders', ['custom:dune:fusil_harkonnen'], [('dune:solari', 64), rep(10, 'harkonnen')], ['giedi'], 10, 3, icon='dune:fanion_harkonnen'),
     ]),
     ('cf_corrino', 'dune:lame_sardaukar', [
         Q('salusa', [('dune:lame_sardaukar', 1)], [('dunemm:plasteel_ingot', 4)], ['c00s/o_corrino'], 0, 0),
@@ -186,6 +193,7 @@ CH = [
         Q('guild', [('dunemm:spice', 128)], [('dune:solari', 64)], ['raid'], 8, 1, consume=1),
         Q('hoard', [('dune:solari', 64)], [('dunemm:plasteel_block', 4), rep(10, 'smugglers')], ['fremen', 'guild'], 10, 0, any_dep=1),
         contract('smugglers', 'dunemm:spice', 64, 20, ['hoard'], 12, 0),
+        Q('crate', ['custom:dune:contraband_crate'], [('dune:solari', 64), rep(10, 'smugglers')], ['hoard'], 10, 2, icon='dune:contraband_crate'),
     ]),
     ('cf_bene_gesserit', 'minecraft:lectern', [
         Q('chapter', ['check'], [('dune:literjon', 1)], ['c00s/o_bene_gesserit'], 0, 0, icon='dune:etendard_bene_gesserit'),
@@ -231,6 +239,7 @@ CH = [
            'cf_smugglers/hoard', 'cf_bene_gesserit/agony'], 0, 0, any_dep=1, icon='dunemm:spice_block'),
         Q('chronicle', [('dunemm:spice_block', 64)], [('dune:solari', 128), ('dunemm:paul_dream_music_disc', 1)],
           ['gather', 'c09/home'], 2, 0, consume=1),
+        Q('warden', ['custom:dune:holtzman_shield'], [('dune:solari', 64)], ['gather'], 0, 2, icon='dune:lame_kindjal'),
     ]),
 ]
 
@@ -259,6 +268,8 @@ def stack(item, count=1):
 def task(tid, spec, consume):
     if spec == 'check':
         return '{ id: "%s", type: "checkmark" }' % tid
+    if isinstance(spec, str) and spec.startswith('custom:'):  # completed by a script, which knows the task id
+        return '{ icon: %s, id: "%s", type: "custom" }' % (stack(spec[7:]), tid)
     if isinstance(spec, str):  # 'dim:<dimension>'
         return '{ dimension: %s, id: "%s", type: "dimension" }' % (q(spec[4:]), tid)
     what, n = spec
@@ -352,8 +363,10 @@ def lang_snbt(text, locale):
         for d in quests:
             title, desc = text[ck + '/' + d['key']]
             qid = quest_id(ck, d['key'])
-            lines.append('\tquest.%s.quest_desc: [%s]' % (qid, q(desc)))
+            lines.append('\tquest.%s.quest_desc: [%s]' % (qid, ', '.join(q(x) for x in ([desc] if isinstance(desc, str) else desc))))
             lines.append('\tquest.%s.title: %s' % (qid, q(title)))
+            if ck + '/' + d['key'] + '/task' in text:  # shown on the first task
+                lines.append('\ttask.%s.title: %s' % (sub_id(ck, d['key'], 'tasks', 0), q(text[ck + '/' + d['key'] + '/task'])))
             for i, spec in enumerate(d['rewards']):
                 if isinstance(spec, str):
                     lines.append('\treward.%s.title: %s' % (sub_id(ck, d['key'], 'rewards', i), q(reward_title(spec, locale))))
@@ -374,17 +387,38 @@ def load_texts():
     return texts
 
 
+def check(files):
+    """Names of the files on disk that this script would change, add or remove."""
+    bad = []
+    for out in OUTS:
+        found = {os.path.relpath(p, out).replace(os.sep, '/') for d in ('chapters', 'lang')
+                 for p in glob.glob(os.path.join(out, d, '*.snbt'))}
+        for name in sorted(found | set(files)):
+            body = None
+            if name in found:
+                with io.open(os.path.join(out, name), encoding='utf-8') as f:
+                    body = f.read()
+            if body != files.get(name):
+                bad.append(os.path.relpath(os.path.join(out, name), ROOT).replace(os.sep, '/'))
+    return bad
+
+
 def main():
     texts = load_texts()
+    files = {'chapters/%s.snbt' % ck: chapter_snbt(i, ck, icon, quests) for i, (ck, icon, quests) in enumerate(CH)}
+    files.update({'lang/%s.snbt' % locale: lang_snbt(text, locale) for locale, text in texts.items()})
+    if '--check' in sys.argv:
+        bad = check(files)
+        for name in bad:
+            print('%s differs from tools/build_quests.py: edit the script and tools/quest_text, then run it' % name)
+        return 1 if bad else 0
     for out in OUTS:
         for old in glob.glob(os.path.join(out, 'chapters/*.snbt')):
             os.remove(old)
-        for i, (ck, icon, quests) in enumerate(CH):
-            write(os.path.join(out, 'chapters', ck + '.snbt'), chapter_snbt(i, ck, icon, quests))
-        for locale, text in texts.items():
-            write(os.path.join(out, 'lang', locale + '.snbt'), lang_snbt(text, locale))
+        for name, body in files.items():
+            write(os.path.join(out, name), body)
     print('chapters %d, quests %d, locales %d' % (len(CH), sum(len(c[2]) for c in CH), len(texts)))
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

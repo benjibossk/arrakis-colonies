@@ -69,7 +69,7 @@
 				{ command: "/dune_rep {p} 10 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "362078AEE2B7101A", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
-				{ id: "3AC52B1D6173F90E", icon: { count: 1, id: "dune:maker_hook" }, type: "custom" }
+				{ icon: { count: 1, id: "dune:maker_hook" }, id: "3AC52B1D6173F90E", type: "custom" }
 			]
 			x: 6.0d
 			y: 1.0d
@@ -131,7 +131,7 @@
 		}
 		{
 			dependencies: ["61923CE29F455CF7"]
-			icon: { id: "dune:fanion_fremen" }
+			icon: { count: 1, id: "dune:fanion_fremen" }
 			id: "2E91C4B70D5A8F36"
 			rewards: [
 				{ count: 64, id: "6B38F05D92C7A41E", item: { count: 1, id: "dune:solari" }, type: "item" }

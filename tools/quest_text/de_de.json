@@ -6,7 +6,7 @@
  ],
  "c00/tools": [
   "Notwerkzeug",
-  "Stellt eine Eisenspitzhacke her. Arrakis hat kein Erz: Eisen kommt aus dem Wrack, von Karawanen und aus Kriegslagern."
+  "Stellt eine Eisenspitzhacke her. Der Sand birgt wenig Eisen: Wrack, Karawanen und Kriegslager geben mehr her."
  ],
  "c00/shade": [
   "Raus aus der Sonne",
@@ -48,7 +48,7 @@
  "c01": "Wasser ist Leben",
  "c01/literjon": [
   "Der Literjon",
-  "Jeder Tropfen zählt. Fülle deinen ersten Literjon."
+  "Jeder Tropfen zählt. Eine Glasflasche und eine Plastikfaser ergeben deinen ersten Literjon."
  ],
  "c01/cactus": [
   "Tau und Kakteen",
@@ -64,7 +64,7 @@
  ],
  "c01/suit": [
   "Destillanzug",
-  "Der Anzug recycelt das Körperwasser. Rüste das ganze Team aus."
+  "Der Anzug bereitet das Körperwasser wieder auf, und ohne ihn tötet die offene Wüste bei Tag. Spice und zwei Fäden ergeben vier Plastikfasern, und Kakteen ergeben Fäden. Ein ganzer Anzug braucht 24 Fasern."
  ],
  "c02": "Das erste Lager",
  "c02/alloy": [
@@ -90,7 +90,7 @@
  "c03": "Stahl und Plasstahl",
  "c03/iron": [
   "Gesammeltes Eisen",
-  "Unter dem Sand liegt kein Erz. Handelt mit Karawanen, überfallt Kriegslager und schlachtet das Wrack aus, bis ihr einen guten Eisenvorrat habt."
+  "Einige Adern liegen tief. Handelt, plündert oder grabt, aber legt einen guten Eisenvorrat an."
  ],
  "c03/plasteel": [
   "Plasstahl",
@@ -159,6 +159,14 @@
   "Der Carryall",
   "Wenn der Wurm kommt, hebt der Carryall die Erntemaschine an. Dafür braucht es zwei Spieler: einen beim Ernten, einen am Himmel."
  ],
+ "c05/flight": [
+  "Erster Flug",
+  [
+   "Schließt eine Hülle über dem Brenner und verbindet den Schubhebel mit ihm. Smarte Propeller drücken nur nach oben: Für den Vortrieb braucht ihr Andesitpropeller, die ein Motor antreibt.",
+   "Verklebt alles mit Superkleber: Was nicht verklebt ist, bleibt am Boden. Stellt euch aufs Deck und zieht dann den Hebel des Assemblers.",
+   "Gebt langsam Schub und achtet auf die Tafelberge. Zum Landen schrittweise verringern: Wer ihn sofort abstellt, lässt das Schiff abstürzen."
+  ]
+ ],
  "c06": "Jenseits von Arrakis",
  "c06/quota2": [
   "Der große Konvoi",
@@ -195,8 +203,9 @@
  ],
  "cf_fremen/ride": [
   "Shai-Hulud reiten",
-  "Die Prüfung, die aus einem Jungen einen Mann macht: Stelle einen Thumper auf, warte auf den Maker, setze die Haken und reite. Hake dies ab, wenn das ganze Team geritten ist."
+  "Die Prüfung der Fremen: Stelle einen Thumper auf, warte auf den Maker, setze die Haken und reite 300 Blöcke, ohne loszulassen. In einem Sietch belohnt der Wurmmeister jene, die die Fremen achten."
  ],
+ "cf_fremen/ride/task": "Reite einen Wurm 300 Blöcke weit",
  "cf_fremen/sardaukar": [
   "Der Schrecken des Imperators",
   "Sardaukar tragen keine Farben, wenn sie für den Baron kämpfen. Findet ein Corrino-Lager und fällt die Wache samt Befehlshaber."
@@ -212,6 +221,10 @@
  "cf_fremen/contract": [
   "Auftrag: Wasser für den Sietch",
   "Wiederholbar. Liefert acht Literjons an den Sietch für Solari und Ansehen."
+ ],
+ "cf_fremen/station": [
+  "Das Werk des Planetologen",
+  "Findet eine ökologische Versuchsstation in der Wüste von Arrakis. Erfüllt vier Aufträge für den Planetologen darin, höchstens einen pro Tag. Der vierte bringt eine Windfalle ein."
  ],
  "cf_atreides": "Atreides: Das vergiftete Lehen",
  "cf_atreides/arrakeen": [
@@ -254,6 +267,10 @@
   "Auftrag: Gewürz für das Haus",
   "Wiederholbar. Die Überlebenden brauchen Mittel: Liefert Gewürz für Solari."
  ],
+ "cf_atreides/orders": [
+  "Befehle aus Arrakeen",
+  "Finde Arrakeen: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Halle aus, höchstens einen pro Tag. Der vierte bringt einen Holtzman-Schild."
+ ],
  "cf_harkonnen": "Harkonnen: Die Faust des Barons",
  "cf_harkonnen/carthag": [
   "Carthag",
@@ -290,6 +307,10 @@
  "cf_harkonnen/contract": [
   "Auftrag: Der Anteil des Barons",
   "Wiederholbar. Liefert Gewürz und werdet in Solari bezahlt, nachdem der Baron sich bedient hat."
+ ],
+ "cf_harkonnen/orders": [
+  "Befehle aus Carthag",
+  "Finde Carthag: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Zitadelle aus, höchstens einen pro Tag. Der vierte bringt ein Harkonnen-Gewehr ein."
  ],
  "cf_corrino": "Corrino: Die Hand des Imperators",
  "cf_corrino/salusa": [
@@ -361,6 +382,11 @@
   "Auftrag: Nachtfahrt",
   "Wiederholbar. Gewürz raus, Solari rein, keine Fragen."
  ],
+ "cf_smugglers/crate": [
+  "Keine Fragen",
+  "Nimm einen Vertrag beim Schmugglerboss am Raumhafen von Arrakis an und übergib die versiegelte Kiste dem Kontakt auf einem anderen Planeten. Außerhalb von Caladan können die Truppen dich durchsuchen."
+ ],
+ "cf_smugglers/crate/task": "Eine versiegelte Kiste liefern",
  "cf_bene_gesserit": "Bene Gesserit: Der lange Plan",
  "cf_bene_gesserit/chapter": [
   "Das Ordenshaus",
@@ -458,6 +484,11 @@
   "Wer das Gewürz beherrscht",
   "Die letzte Lieferung: ein Berg Gewürz von allen Welten, die ihr betreten habt. Arrakis wird sich eure Namen merken."
  ],
+ "c10/warden": [
+  "Der Wächter",
+  "Finde eine Harkonnen-Festung in der tiefen Wüste oder auf den Salzebenen und töte ihren Wächter. Sein Schild hält Pfeile und schnelle Hiebe auf: Schleiche, um langsam zuzuschlagen. Fünf langsame Hiebe schalten den Schild für zehn Sekunden aus. Kommt als Team."
+ ],
+ "c10/warden/task": "Wächter der tiefen Wüste",
  "c11": "Räder und Flügel",
  "c11/rubber": [
   "Gummi aus der Wüste",

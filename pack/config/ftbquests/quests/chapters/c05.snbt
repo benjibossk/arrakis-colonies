@@ -36,19 +36,6 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["2CF32AD678E85758"]
-			id: "4C0B0D9C67D8E9F0"
-			rewards: [
-				{ count: 16, id: "51CDC96815553D72", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
-			]
-			tasks: [
-				{ count: 32L, id: "6EC9F33077D24053", item: { count: 1, id: "aeronautics:white_envelope" }, type: "item" }
-				{ count: 2L, id: "5E0CEB0CC6F384F4", item: { count: 1, id: "simulated:rope_winch" }, type: "item" }
-			]
-			x: 4.0d
-			y: 0.0d
-		}
-		{
 			dependencies: ["1F6A1C24986688C2"]
 			id: "5A3C71E94D0B8F26"
 			rewards: [
@@ -62,6 +49,19 @@
 			]
 			x: 0.0d
 			y: 2.0d
+		}
+		{
+			dependencies: ["2CF32AD678E85758"]
+			id: "4C0B0D9C67D8E9F0"
+			rewards: [
+				{ count: 16, id: "51CDC96815553D72", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+			]
+			tasks: [
+				{ count: 32L, id: "6EC9F33077D24053", item: { count: 1, id: "aeronautics:white_envelope" }, type: "item" }
+				{ count: 2L, id: "5E0CEB0CC6F384F4", item: { count: 1, id: "simulated:rope_winch" }, type: "item" }
+			]
+			x: 4.0d
+			y: 0.0d
 		}
 	]
 }
