@@ -94,8 +94,8 @@ final class CoucheBouclier<T extends LivingEntity, M extends HumanoidModel<T>> e
         float rim = seen.lengthSquared() < 1e-6f ? 0 : 1 - Math.abs(n.dot(new Vector3f(seen).normalize()));
         var at = model.transformPosition(new Vector3f(p).div(16)).mul(16);          // pixels, in the body
         float shimmer = Mth.sin(at.y * .55f - t * 5f) * Mth.sin(at.x * .4f + at.z * .5f + t * 3f);
-        float r = .25f + .6f * rim * rim, g = .55f + .38f * rim * rim, b = 1f;
-        float a = .13f + .26f * rim * rim + .05f * shimmer;
+        float r = .12f + .6f * rim * rim, g = .42f + .45f * rim * rim, b = 1f;
+        float a = .25f + .27f * rim * rim + .05f * shimmer;
         if (hits != null)
             for (var h : hits) {
                 float fade = 1 - (now - h.start()) / (float) h.duration();

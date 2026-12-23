@@ -7,6 +7,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -26,6 +27,7 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -43,8 +45,8 @@ import java.util.function.Supplier;
 
 /**
  * Holtzman shield, both sides: who has it on (synced to every client that sees the wearer), hit effects, and no arrow
- * left in the body after one of our shots. The combat rules stay in kubejs (server_scripts/dune_shield.js), which calls
- * isOn, stop and pierce. Drawing and sounds are in BouclierClient.
+ * left in the body after one of our shots. The combat rules stay in kubejs (server_scripts/dune_shield.js), which gives
+ * its rule here and calls isOn, stop and pierce. Drawing and sounds are in BouclierClient.
  */
 @Mod("dune_pillards")
 public class Bouclier {
@@ -52,6 +54,7 @@ public class Bouclier {
     public static final String SLOT = "holtzman";
     /** Mobs with this entity tag have a shield up (dune_boss.js adds and removes it on the Warden). */
     public static final String TAG = "dune_shield";
+    private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
     private static final String MIGRATED = "dune_shield_worn_once";
 
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
@@ -86,6 +89,7 @@ public class Bouclier {
         game.addListener(EventPriority.LOWEST, Bouclier::death);
         game.addListener(EventPriority.LOWEST, Bouclier::shotHits);
         game.addListener(Bouclier::cleanShots);
+        game.addListener(Bouclier::incoming);
     }
 
     /** Right click puts the shield in its slot. */
@@ -154,6 +158,39 @@ public class Bouclier {
     }
 
     // ---- hits ----
+
+    /** Says if the shield stops this hit completely. */
+    @FunctionalInterface
+    public interface Rule {
+        boolean stops(LivingEntity victim, DamageSource source);
+    }
+
+    private static Rule rule;
+
+    /** Called by dune_shield.js each time the scripts load. */
+    public static void rule(Rule r) {
+        rule = r;
+    }
+
+    /**
+     * A stopped hit is cancelled before anything happens: no red flash, no knockback, no armour wear. The kubejs event
+     * (beforeHurt) comes too late for that, it can only bring the damage down to 0.
+     */
+    private static void incoming(LivingIncomingDamageEvent ev) {
+        var victim = ev.getEntity();
+        if (rule == null || victim.level().isClientSide() || !isOn(victim)) return;
+        var source = ev.getSource();
+        try {
+            if (!rule.stops(victim, source)) return;
+        } catch (RuntimeException ex) {
+            LOG.error("Shield rule failed", ex);
+            return;
+        }
+        ev.setCanceled(true);
+        // a cancelled hit angers nobody by itself: the wearer still knows who attacked
+        if (!(victim instanceof Player) && source.getEntity() instanceof LivingEntity foe && foe != victim)
+            victim.setLastHurtByMob(foe);
+    }
 
     /** A shot or a fast blow is stopped: red patch where it lands. */
     public static void stop(LivingEntity victim, Entity cause) {

@@ -70,37 +70,44 @@ function wardenRaise(ent) {
   ent.addTag('dune_shield')
 }
 
+function wardenSlowBlade(source, foe) {   // or the needle of a hunter-seeker
+  return String(source.getType()) == 'sting' || (foe.isPlayer() && foe.isCrouching())
+}
+
+// Asked by dune_shield.js while his shield is up: true when it stops the hit completely
+function wardenStops(ent, source) {
+  const direct = source.immediate, foe = source.actual
+  if (!foe || !wardenShielded(ent)) return false
+  const shot = direct && direct.id != foe.id
+  if (!shot && wardenSlowBlade(source, foe)) return false
+  wardenTrack(ent)
+  if (foe.isPlayer()) wardenJoin(ent, foe)
+  BOUCLIER.stop(ent, shot ? direct : foe)
+  if (shot && direct.getTags().contains('dune_lasgun')) {
+    direct.removeTag('dune_lasgun')
+    ent.server.scheduleInTicks(1, () => { lasgunBlast(ent.level, ent, foe); wardenBreak(ent) })
+  }
+  if (foe.isPlayer()) foe.setStatusMessage(TR('boss.hint').color('aqua'))
+  return true
+}
+
 EntityEvents.beforeHurt(e => {
   const ent = e.entity
   if (!ent.tags.contains('dune_boss')) return
   // he is taller than a doorway: a low ceiling must not wear him down
   if (String(e.source.getType()) == 'inWall') return e.cancel()
   wardenTrack(ent)
-  const direct = e.source.immediate, foe = e.source.actual
+  const foe = e.source.actual
   if (!foe) return
-  const joueur = foe.isPlayer()
-  if (joueur) wardenJoin(ent, foe)
-  if (!wardenShielded(ent)) return
-  if (direct && direct.id != foe.id) {
-    BOUCLIER.stop(ent, direct)
-    if (direct.getTags().contains('dune_lasgun')) {
-      direct.removeTag('dune_lasgun')
-      ent.server.scheduleInTicks(1, () => { lasgunBlast(ent.level, ent, foe); wardenBreak(ent) })
-    }
-  } else if (String(e.source.getType()) == 'sting' || (joueur && foe.isCrouching())) {
-    // a slow blade, or the needle of a hunter-seeker: it goes through and strains the shield
-    BOUCLIER.pierce(ent, direct)
-    let d = ent.persistentData, t = ent.level.time
-    if (t - d.getLong('boss_last') < WARDEN.hitEvery) return
-    d.putLong('boss_last', t)
-    d.putInt('boss_hits', d.getInt('boss_hits') + 1)
-    if (d.getInt('boss_hits') >= WARDEN.hits) wardenBreak(ent)
-    return
-  } else {
-    BOUCLIER.stop(ent, foe)
-  }
-  if (joueur) foe.setStatusMessage(TR('boss.hint').color('aqua'))
-  e.cancel()
+  if (foe.isPlayer()) wardenJoin(ent, foe)
+  if (!wardenShielded(ent) || !wardenSlowBlade(e.source, foe)) return
+  // a slow blade goes through and strains the shield
+  BOUCLIER.pierce(ent, e.source.immediate)
+  let d = ent.persistentData, t = ent.level.time
+  if (t - d.getLong('boss_last') < WARDEN.hitEvery) return
+  d.putLong('boss_last', t)
+  d.putInt('boss_hits', d.getInt('boss_hits') + 1)
+  if (d.getInt('boss_hits') >= WARDEN.hits) wardenBreak(ent)
 })
 
 EntityEvents.spawned('minecolonies:campchiefbarbarian', e => {

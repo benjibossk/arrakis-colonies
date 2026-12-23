@@ -13690,7 +13690,7 @@ hash = "f84a2c5bf67d1cb3ac7efa1d032a264c837097aae57d249bc78f39ceea0ce9dc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_boss.js"
-hash = "d91529e69620348929aa43cfef419ed736fc42c6f5d1696e02fd7193bf11727a"
+hash = "0c3ceaeac6bcdde0c56e828c0d7c755d76ec65455061262b99eebb139b307286"
 
 [[files]]
 file = "kubejs/server_scripts/dune_bug.js"
@@ -13754,7 +13754,7 @@ hash = "b8367a9c5e844e7b93e6108da6f748dfba2c417057d4f8eb714b00569d57c13b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_shield.js"
-hash = "313d7f30b04d03d9d5d3541520481813c6444555ee1f816c749f1307fe9e78e5"
+hash = "ae759d9678770897d2743930d614059c935ad95038ab18e69916d6fb9e27fb03"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sietch.js"

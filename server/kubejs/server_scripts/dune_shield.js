@@ -4,31 +4,44 @@
 const BOUCLIER = Java.loadClass('fr.dune.pillards.Bouclier')
 const SHIELD_FAST_BLOW = 0.6   // share of a fast blow a player still takes; a shielded mob takes none
 
-EntityEvents.beforeHurt(e => {
-  let v = e.entity
-  if (v.tags.contains('dune_boss')) return
-  let direct = e.source.immediate, shooter = e.source.actual
-  let shot = direct && shooter && direct.id != shooter.id   // dart, lasgun beam, arrow, trident...
-  if (!BOUCLIER.isOn(v)) {
-    if (shot && v.isPlayer() && hasItem(v, 'dune:holtzman_shield')) v.setStatusMessage(TR('shield.not_worn').color('red'))
-    return
-  }
-  let type = String(e.source.getType())
-  if (type == 'sting') { BOUCLIER.pierce(v, direct); return }
-  if (!direct || !shooter) return
-  if (shot) {
+const SHIELD_NOT_A_BLADE = /explosion|thorns|sonic|magic/
+
+function shieldIsShot(source) {   // dart, lasgun beam, arrow, trident...
+  let direct = source.immediate, shooter = source.actual
+  return !!direct && !!shooter && direct.id != shooter.id
+}
+
+// What the shield stops completely. The mod asks before the hit counts, so there is no red flash and no knockback.
+BOUCLIER.rule((v, source) => {
+  if (v.tags.contains('dune_boss')) return wardenStops(v, source)
+  let direct = source.immediate, shooter = source.actual, type = String(source.getType())
+  if (!direct || !shooter || type == 'sting') return false
+  if (shieldIsShot(source)) {
     BOUCLIER.stop(v, direct)
     if (direct.getTags().contains('dune_lasgun')) {
       direct.removeTag('dune_lasgun') // one blast per beam
       v.server.scheduleInTicks(1, () => lasgunBlast(v.level, v, shooter))
     }
-    e.cancel()
+    return true
+  }
+  if (v.isPlayer() || SHIELD_NOT_A_BLADE.test(type) || shooter.isCrouching()) return false
+  BOUCLIER.stop(v, shooter)
+  return true
+})
+
+// What gets through, wholly or in part
+EntityEvents.beforeHurt(e => {
+  let v = e.entity
+  if (v.tags.contains('dune_boss')) return
+  let direct = e.source.immediate, shooter = e.source.actual, type = String(e.source.getType())
+  if (!BOUCLIER.isOn(v)) {
+    if (shieldIsShot(e.source) && v.isPlayer() && hasItem(v, 'dune:holtzman_shield')) v.setStatusMessage(TR('shield.not_worn').color('red'))
     return
   }
+  if (type == 'sting') { BOUCLIER.pierce(v, direct); return }
   // blows only from here: an explosion or a spell is not a blade
-  if (/explosion|thorns|sonic|magic/.test(type)) return
+  if (!direct || !shooter || shieldIsShot(e.source) || SHIELD_NOT_A_BLADE.test(type)) return
   if (shooter.isCrouching()) { BOUCLIER.pierce(v, shooter); return }
   BOUCLIER.stop(v, shooter)
   if (v.isPlayer()) e.damage = e.damage * SHIELD_FAST_BLOW
-  else e.cancel()
 })
