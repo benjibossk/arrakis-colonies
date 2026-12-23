@@ -139,6 +139,7 @@ CAMPFIRE = 'minecraft:campfire[facing=north,lit=true,signal_fire=false,waterlogg
 
 class Town:
     CHAIR = 'dunemm:mesquite_stair'
+    ARENA = 'minecraft:red_sandstone'
     FENCE = 'create:cut_limestone_wall'
     RUG, HOUSES = 'minecraft:black_carpet', ('atreides',)
 
@@ -389,7 +390,7 @@ class Town:
         for z in range(z1 + 4, z2 - 1): p.set(a, 2, z, s.FENCE)
 
     def y_dummies(s, p, a, b, z1, z2, n):
-        p.fill(a, 1, z1, b - 1, 1, z2, 'minecraft:red_sandstone'); p.ring(a, z1, b - 1, z2, 1, 1, s.PAVE)
+        p.fill(a, 1, z1, b - 1, 1, z2, s.ARENA); p.ring(a, z1, b - 1, z2, 1, 1, s.PAVE)
         for i in range(n):
             x, z = a + 2 + 3 * (i % 2), z2 - 2 - 4 * (i // 2); p.set(x, 2, z, 'minecraft:hay_block[axis=y]'); p.set(x, 3, z, 'minecraft:carved_pumpkin[facing=north]')
         for z in range(z1 + 2, z2 + 1): p.set(a, 2, z, s.FENCE)

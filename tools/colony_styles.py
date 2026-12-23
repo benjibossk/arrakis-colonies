@@ -485,40 +485,69 @@ class MuadDib(AtreidesArrakis):
     id, name = 'atreides_muaddib', 'House Atreides - Emperor Paul'
     desc = 'Arrakeen under Emperor Paul: carved sandstone, round doors inside stepped rings, great discs, open water and palms. Opens at the end of the game.'
     WALL, FOOT, STAIR, STAIR2, TRIM, DARK = 'minecraft:smooth_sandstone', 'minecraft:cut_sandstone', 'minecraft:smooth_sandstone_stairs', 'minecraft:sandstone_stairs', 'minecraft:chiseled_sandstone', 'minecraft:brown_terracotta'
-    PAVE, FLOOR = 'create:polished_cut_limestone', 'minecraft:terracotta'
+    PAVE, FLOOR, ARENA = 'create:polished_cut_limestone', 'minecraft:terracotta', 'create:cut_limestone'
     FENCE, RUG, HOUSES = 'minecraft:sandstone_wall', 'minecraft:red_carpet', ('atreides', 'fremen')
     LEAF, TRUNK = 'minecraft:jungle_leaves[distance=1,persistent=true,waterlogged=false]', 'minecraft:jungle_log[axis=y]'
     BUSH, WATER = 'minecraft:flowering_azalea_leaves[distance=1,persistent=true,waterlogged=false]', 'minecraft:water[level=0]'
+    MID, BAND, BAND_STAIR = 'create:cut_limestone', 'create:cut_ochrum', 'create:cut_ochrum_stairs'
     w = None
 
-    def groove(s, q, i): return (q + i) % 4 == 0                       # oblique folds instead of upright louvres
+    def ring_tone(s, j): return (s.WALL, s.BAND, s.MID)[j % 3]
+
+    def slope(s, p, r, y, h, side='north', skin='louvre'):
+        """Stepped face in level courses from edge to edge, never upright louvres; every third one is ochre."""
+        k = tuple(1 if d == side else s.KEEP for d in ('north', 'south', 'west', 'east')); ns = side in ('north', 'south')
+        h = min(h, (r[3] - r[1] if ns else r[2] - r[0]) - 1); s.mass(p, r, y, h, k, solid=True)
+        for i in range(h):
+            x1, z1, x2, z2 = s.rect(r, k, i); lo, hi = (x1, x2) if ns else (z1, z2); e = {'north': z1, 'south': z2, 'west': x1, 'east': x2}[side]
+            for q in range(lo, hi + 1):
+                tone = s.STAIR if i % 3 != 1 else s.BAND_STAIR
+                p.set(*((q, y + i, e) if ns else (e, y + i, q)), s.st(tone, OPP[side]))
+
+    def seal(s, p, r, y):
+        """Ring-cut floor of the council chamber, laid flush in a flat roof, with a round eye of blue glass."""
+        x1, z1, x2, z2 = r; cx, cz = (x1 + x2) / 2, (z1 + z2) / 2; rad = (min(x2 - x1, z2 - z1)) / 2
+        if rad < 3: return
+        for x in range(x1, x2 + 1):
+            for z in range(z1, z2 + 1):
+                d = ((x - cx) ** 2 + (z - cz) ** 2) ** .5
+                if d <= rad + .3: p.set(x, y, z, 'minecraft:light_blue_stained_glass' if d < 1.3 else s.ring_tone(int(rad + .3 - d)))
+
+    def steps(s, p, r, y, m, h=2):
+        t, y2 = super().steps(p, r, y, m, h); s.seal(p, t, y2 - 1); return t, y2
+
+    def r_civic(s, p, r, y, n):
+        if n < 5: return super().r_civic(p, r, y, n)
+        s.palace(p, r, y, s.tall(r, 11))                               # the great disc takes the whole front
 
     def bunker(s, p, r, y):
         """Truncated pyramid with one steep stair, like the tribune."""
         x1, z1, x2, z2 = r; c = (x1 + x2) // 2; h = min(3, (min(x2 - x1, z2 - z1) + 1) // 3); s.mass(p, r, y, h, (1, s.KEEP, 1, 1), solid=True)
+        s.seal(p, (x1 + h, z1 + h, x2 - h, z2), y + h - 1)
         for i in range(h):
             for x in (c - 1, c, c + 1): p.set(x, y + i, z1 + i, s.st(s.STAIR2, 'south'))
             for x in (c - 2, c + 2):
                 if x1 + i <= x <= x2 - i: p.set(x, y + i, z1 + i, s.TRIM)
 
-    def disc(s, p, x, cy, z, rad, eye=1.2):
-        """Concentric rings cut into an upright face at z: every ring sits deeper and changes stone."""
+    def disc(s, p, x, cy, z, rad, eye=1.5):
+        """Concentric rings of contrasting stone set in an upright face at z, one step deeper inside the rim, around a deep eye."""
         for a in range(-rad, rad + 1):
             for b in range(-rad, rad + 1):
                 d = (a * a + b * b) ** .5
                 if d > rad + .4: continue
-                j = int(rad + .4 - d); deep = min(2, (j + 1) // 2); n = s.DARK if d < eye else (s.TRIM, s.FOOT, s.WALL)[j % 3]
+                j = int(rad + .4 - d); deep = 2 if d < eye else min(1, j); n = s.DARK if d < eye else s.ring_tone(j + 1)
                 for k in range(deep): p.set(x + a, cy + b, z + k, AIR)
                 p.set(x + a, cy + b, z + deep, n)
 
     def palace(s, p, r, y, h):
         """Upright monolith carrying the great disc, split above it by the slot of light."""
-        x1, z1, x2, z2 = r; c = (x1 + x2) // 2; k = (s.KEEP, s.KEEP, 5, 5); s.mass(p, r, y, h, k, solid=True); a, _, b, _ = s.rect(r, k, h - 1)
-        rad = min((b - a) // 2 - 1, (h - 2) // 2, z2 - z1 + 1); t = y + h
+        x1, z1, x2, z2 = r; c = (x1 + x2) // 2; wide = min((x2 - x1) // 2 - 1, 7); k = (s.KEEP,) * 4 if wide >= 4 else (s.KEEP, s.KEEP, 5, 5)
+        if wide >= 4: h = max(h, 2 * wide + 1)
+        s.mass(p, r, y, h, k, solid=True); a, _, b, _ = s.rect(r, k, h - 1); rad = min((b - a) // 2, (h - 1) // 2); t = y + h
         for q, e in ((a, c - 1), (c + 1, b)):
             p.fill(q, t, z1, e, t, z2, s.WALL); p.fill(q, t + 1, z1, e, t + 1, z2, s.FOOT)
         for x in (a, b): p.fill(x, t + 2, z1, x, t + 2, z2, s.WALL)
-        if rad >= 2:
+        if rad >= 3:
             cy = y + rad; s.disc(p, c, cy, z1, rad); lo = cy + rad
         else: lo = y + 1
         for i in range(lo, t + 2): p.set(c, i, z1, AIR); p.set(c, i, z1 + 1, s.DARK) if i < t else p.fill(c, i, z1, c, i, z2, AIR)
@@ -526,12 +555,13 @@ class MuadDib(AtreidesArrakis):
     def portal(s, p, x, z, n, small=False):
         """Door at the heart of half rings; one more ring with every level."""
         room = min(x, p.sx - 1 - x) if s.w is None else (s.w - 1) // 2
+        if room < 8: room = min(room, 4)                               # small fronts keep a small gate
         rad = 2 if small else min(1 + n, 6, room - 1); cy = 3; front = z - 1 if z >= 1 and rad > 3 else z
         for a in range(-rad, rad + 1):
             for y in range(2, cy + rad + 1):
                 d = (a * a + max(0, y - cy) ** 2) ** .5
                 if d > rad + .4: continue
-                j = int(rad + .4 - d); n1 = (s.TRIM, s.FOOT, s.WALL)[j % 3]; hole = d < 1.2 and y < 5
+                j = int(rad + .4 - d); n1 = s.ring_tone(j); hole = d < 1.2 and y < 5
                 face = front if j == 0 else z if rad - j > 1 and not hole else z + 1
                 for q in range(front, z + 2): p.set(x + a, y, q, AIR if q < face else s.DARK if hole else n1)
         for y in range(5, cy + rad + 1):                               # the slot of light over the door
