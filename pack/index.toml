@@ -12962,7 +12962,7 @@ hash = "43d1b1205b2ab0ac4fd1c6f9f6e418917e280a9b04b4e4b317a34a462f735903"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/arrakis.json"
-hash = "d7b1666002603531738fafa5f985a922eab99ef5c80dbe8982077f1621f86784"
+hash = "a6a774210fa4ea60aa9efb5e0174b6aa6d442512a22e940fa3291330c42ff362"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/caladan.json"
