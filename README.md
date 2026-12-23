@@ -209,6 +209,7 @@ Part of the code, scripts and generated assets was made with the help of an AI a
 - Code and scripts: GPL-3.0, see `LICENSE`
 - Our original assets: CC BY-SA 4.0, see `LICENSE-ASSETS`
 - Third-party mods: each keeps its own licence
+- **Optional shaders**, unmodified and downloaded from their own pages: [Complementary Shaders - Reimagined](https://www.curseforge.com/minecraft/shaders/complementary-reimagined) by EminGT, [MakeUp - Ultra Fast](https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader) by XavierFST, [Photon](https://www.curseforge.com/minecraft/shaders/photon-shader) by SixthSurge. We do not redistribute them, and any problem that comes from using them in this pack is our responsibility, not theirs: report it to us.
 - *Dune* names and settings belong to their owners. Our licences grant no right to them.
 
 ## Rights holders

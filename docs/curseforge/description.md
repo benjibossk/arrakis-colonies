@@ -90,6 +90,16 @@ This is version 0.1.0, a first public test. Expect rough edges.
 2. In the app settings for the pack, set the memory to about 8192 MB.
 3. Press **Play** and create a new world. You start on Arrakis and receive a guide book.
 
+## Optional shaders
+
+Three shaders are listed as optional files, and none is turned on by default. They have not been tested in play with this pack yet.
+
+- **MakeUp - Ultra Fast**: the lightest, for modest graphics cards
+- **Complementary Shaders - Reimagined**: medium to high cost, soft light and haze
+- **Photon**: high cost, for strong graphics cards
+
+To turn one on: Options, Video Settings, Shader Packs. If something looks wrong, turn the shader off first.
+
 ## Playing with friends
 
 **Small group, no server:** one player opens their world to LAN. Friends outside your network need a port forward or a virtual network tool of your choice.
@@ -115,6 +125,7 @@ Part of this project (code, scripts, configuration, translations, textures, 3D s
 - Every mod in the pack belongs to its authors and keeps its own licence. The full list is on the pack's dependencies page.
 - **DuneCraft** is All Rights Reserved. Many thanks to its author. The pack lists it as a dependency, so the CurseForge App downloads it from [its own page](https://www.curseforge.com/minecraft/mc-mods/dune-minecraft-mod); we do not redistribute it.
 - **Sandworm Mod**, unofficial NeoForge 1.21.1 port, is under LGPL-3.0-or-later. [Port page](https://modrinth.com/mod/sandworms-unofficial), [original source](https://github.com/frozenhamburgers/desert-behemoths-sandworms).
+- **Optional shaders**, unmodified and downloaded from their own pages: [Complementary Shaders - Reimagined](https://www.curseforge.com/minecraft/shaders/complementary-reimagined) by EminGT, [MakeUp - Ultra Fast](https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader) by XavierFST, [Photon](https://www.curseforge.com/minecraft/shaders/photon-shader) by SixthSurge. We do not redistribute them, and any problem that comes from using them in this pack is our responsibility, not theirs: report it to us.
 - *Dune* names and settings belong to their owners. Our licences grant no right to them.
 
 ## Help and feedback

@@ -1,0 +1,18 @@
+name = "MakeUp - Ultra Fast | Shaders"
+filename = "MakeUp-UltraFast-9.6b.zip"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "a9c8a6e6282baa102002a59a848430346ea81996"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9878238
+project-id = 431203
+
+[option]
+optional = true
+default = false
+description = "Optional shader, the lightest of the three: for modest graphics cards."

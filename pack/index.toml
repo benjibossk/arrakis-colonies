@@ -13638,7 +13638,7 @@ hash = "3614a5f08289702c8c3628736c1af9ec7918cb457343488ec07ed43ed81f0c07"
 
 [[files]]
 file = "kubejs/server_scripts/dune_camps.js"
-hash = "c334f8df24d466c8b21b138d8a4f82f01ec3eaf6c0aacf4c5fc1eed81c506ffe"
+hash = "73977677da711bf8a167b906f36881465574b6ffc025266785b113c26c4a1f4f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_colonies.js"
@@ -14054,4 +14054,19 @@ metafile = true
 [[files]]
 file = "mods/towntalk.pw.toml"
 hash = "a7074e8e499d34f5ce633dbd33f818e376dd1941ec5b1d97a33acd019df69b5a"
+metafile = true
+
+[[files]]
+file = "shaderpacks/complementary-reimagined.pw.toml"
+hash = "16d37a9b13dbc8af415541da58f4e7477e0dbb80f4cadea02344929c160a9c16"
+metafile = true
+
+[[files]]
+file = "shaderpacks/makeup-ultra-fast-shader.pw.toml"
+hash = "537f87e675d445e0cdce99881ac1520ab25f109b6fb035793904e32215e61728"
+metafile = true
+
+[[files]]
+file = "shaderpacks/photon-shader.pw.toml"
+hash = "0c09ba35ecfb3f867d1a35e596886fc6d3b51e03e8db00d60d811b178ce6380b"
 metafile = true
