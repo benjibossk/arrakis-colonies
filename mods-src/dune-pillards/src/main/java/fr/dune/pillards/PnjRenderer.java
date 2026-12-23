@@ -47,7 +47,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         if (marque != null) {
             String job = marque.substring(marque.indexOf('/') + 1);
             int v = Math.floorMod(e.getUUID().hashCode() >> 3, 4);
-            return charger("minecolonies:" + marque.substring(5) + "male1" + (job.equals("guardsardaukar") ? "" : "_" + "abdw".charAt(v)));
+            return charger("minecolonies:" + marque.substring(5) + "male1" + (job.equals("guardsardaukar") || marque.startsWith("dune:pnj/") ? "" : "_" + "abdw".charAt(v)));
         }
         var t = e.getType();
         boolean husk = t == EntityType.HUSK;
