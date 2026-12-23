@@ -89,13 +89,13 @@ class Room:
 
 # id: (path, hall width, depth, street, yard width, roof, upper floor, goods in the street, yard, furniture by level [^ = upper floor, # = middle of the room])
 T = {
-    'townhall': ('fundamentals', 23, 27, 5, 0, 'civic', 1, None, 'flanks', ['lectern carto barrel rack books*2 #long', 'books*2 rack #long', 'books*2 ^bed ^books*2 ^barrel', 'rack books ^bed ^books*2', 'books ^books*2 ^enchant']),
+    'townhall': ('fundamentals', 23, 27, 5, 0, 'civic', 1, None, 'flanks', ['lectern carto barrel rack books*2 #long', 'books*2 rack #long', 'books*2 #dine ^bed ^books*2 ^barrel', 'rack books #dine ^bed ^books*2', 'books ^books*2 ^enchant']),
     'farmer': ('agriculture/horticulture', 13, 17, 4, 5, 'farm', 1, 'hay', 'shed', ['craft barrel compost rack', 'rack hay', 'rack barrel ^bed ^barrel', 'rack compost ^rack', 'rack water ^hay']),
     'cook': ('fundamentals', 17, 18, 2, 0, 'works', 0, 'barrel', None, ['furnace smoker rack*2 barrel #dine*2', 'furnace rack #dine', 'furnace rack water #dine', 'furnace rack barrels #dine', 'furnace rack pot #dine']),
     'lumberjack': ('fundamentals', 13, 15, 4, 0, 'store', 1, 'log', None, ['craft barrel logs rack', 'rack logs', 'rack barrel ^bed ^barrel', 'rack logs ^rack', 'rack logs ^logs']),
     'deliveryman': ('craftsmanship/storage', 13, 11, 1, 0, 'store', 0, None, None, ['barrel*2 carto', 'barrels bed', 'barrels lectern', 'books barrels', 'books rack']),
     'tavern': ('fundamentals', 15, 16, 2, 0, 'home', 1, 'barrel', None, ['bed*4 barrels barrel #dine*2', 'barrels smoker pot #dine', 'barrels books ^barrel ^plant ^bed']),
-    'university': ('education', 25, 25, 4, 0, 'mind', 1, None, 'flanks', ['lectern books*2 rack #long', 'books*3 brew #pupil', 'books*3 carto #pupil*2 ^books ^lectern', 'books*2 brew ^books*2', 'books ^books*2 ^brew']),
+    'university': ('education', 25, 25, 4, 0, 'mind', 1, None, 'flanks', ['lectern books*2 rack #long', 'books*3 brew #pupil', 'books*3 carto #pupil*2 ^books ^lectern', 'books*2 brew #dine ^books*2', 'books #pupil*2 ^books*2 ^brew']),
     'fisherman': ('agriculture/husbandry', 11, 16, 3, 9, 'store', 1, 'barrel', 'pond', ['barrel*2 craft', 'rack barrel', 'rack barrels ^bed', 'rack ^barrel', 'rack pot ^rack']),
     'hospital': ('fundamentals', 17, 17, 2, 0, 'civic', 1, None, None, ['bed brew barrel lectern', 'bed rack plant', 'bed brew ^books ^barrel', 'bed rack ^books ^plant', 'bed brew ^books']),
     'sawmill': ('craftsmanship/carpentry', 17, 16, 4, 0, 'works', 1, 'log', None, ['craft cutter logs rack', 'rack logs #long', 'rack logs ^bed ^barrel', 'rack craft ^logs', 'rack logs ^rack']),
@@ -158,6 +158,7 @@ class Town:
         a, b = (2 if w < 17 else w // 5), (4 if d < 16 else d // 3); r2 = (x1 + a, z1 + b, x2 - a, z2 - 1); lx = r2[2] - 2
         ax, _, az = p.anchor; keep = {(c, room[1]), (c, room[1] + 1), (ax, az), (ax, az - 1)}
         if upper: keep |= {(lx, room[3]), (lx, room[3] - 1)}
+        if w >= 19: keep |= {(x, z) for x in (c - 1, c, c + 1) for z in range(room[1], room[3] - 2)}    # a clear aisle in the great halls
         ground = Room(s, p, room, 2, keep)
         if w >= 19:                                                    # pillars of the great halls
             for x in (room[0] + 4, room[2] - 4):
@@ -181,8 +182,30 @@ class Town:
         for kit in kits[:n]:
             ground.kit(' '.join(q for q in kit.split() if q[0] != '^'))
             if above: above.kit(' '.join(q[1:] for q in kit.split() if q[0] == '^'))
+        if roof in ('home', 'civic', 'mind', 'war'): s.dress(p, room, c, w, n, ground)
         s.joint(p, top, y); getattr(s, 'r_' + roof)(p, top, y + 1, n)
         return ground
+
+    def dress(s, p, room, c, w, n, ground):
+        """House cloth in the halls where people live, learn and rule: carpet from the door, hangings, braziers."""
+        x1, z1, x2, z2 = room; free = lambda x, y, z: p.b.get((x, y, z)) == AIR
+        if n >= 2:
+            for z in range(z1, z2 - 1):
+                if not free(c, 2, z): break
+                p.set(c, 2, z, 'minecraft:black_carpet')
+                if w >= 15: [p.set(x, 2, z, 'minecraft:black_carpet') for x in (c - 1, c + 1) if free(x, 2, z)]
+        if n >= 3:
+            for x, dx, f in ((x1, -1, 'east'), (x2, 1, 'west')):
+                last = -9
+                for z in range(z1 + 1, z2):
+                    b = p.b.get((x + dx, 5, z), AIR)
+                    if z - last < 4 or 'pane' in b or b == AIR or not (free(x, 5, z) and free(x, 4, z)): continue
+                    p.banner(x, 5, z, f, 'atreides'); last = z
+        if n >= 4 and w >= 19:
+            for z in (z1 + 3, z1 + 8, z1 + 13):
+                for x in (c - 3, c + 3):
+                    if z < z2 - 2 and all(free(x + a, 2, z + b) for a in (-1, 0, 1) for b in (-1, 0, 1)):
+                        p.set(x, 2, z, s.TRIM); p.set(x, 3, z, 'minecraft:campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]'); ground.used.add((x, z))
 
     # ------------------------------------------------------------ roof families; the film is level 5, never the same outline twice in a family
     def halves(s, r, *weights):
