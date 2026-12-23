@@ -78,3 +78,6 @@ server/config/resourceful-config-web.json
 
 # Holds an auth token
 **/kubejs/config/web_server.json
+
+# Music: about 100 MB, made by tools/build_music.py, added by build_release.py --music
+**/assets/dune_music/

@@ -51,6 +51,7 @@ function trialRide(p, st) {
     if (waiting) {
       p.persistentData.putInt('dune_trial', 2)
       p.tell(TR('sietch.passed').color('gold'))
+      musicMoment(p, 'victory')
       p.server.runCommandSilent(`execute as ${p.username} at @s run playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.8 1`)
     }
   } else if (waiting && st.t % 10 == 0) {

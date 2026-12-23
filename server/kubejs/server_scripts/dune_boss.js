@@ -191,5 +191,6 @@ EntityEvents.death(e => {
     if (mine != '' && DUNE_SIDES.harkonnen.enemies.indexOf(mine) >= 0) { let m = {}; m[mine] = 10; addReps(p, m, 'warden') }
     s.runCommandSilent(`ftbquests change_progress ${p.username} complete ${WARDEN_TASK}`)
     p.tell(TR('boss.fallen').color('gold'))
+    musicMoment(p, 'victory')
   })
 })

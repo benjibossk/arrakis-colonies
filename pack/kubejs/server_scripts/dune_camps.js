@@ -422,6 +422,7 @@ EntityEvents.death(e => {
     s.runCommandSilent(`xp add ${q.username} 5 levels`)
     if (mine != '' && DUNE_SIDES[f].enemies.indexOf(mine) >= 0) { let m = {}; m[mine] = 5; addReps(q, m, 'camp_destroyed') }
     q.tell(TR('camp.broken', TR('faction.' + f)).color('gold'))
+    musicMoment(q, 'victory')
   })
 })
 

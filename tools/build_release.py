@@ -38,7 +38,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SLUG = "arrakis-colonies"
 
 # Own mods that only make sense on a client: never put in the server pack.
-CLIENT_ONLY_IDS = {"dune_pillards"}
+# dune_pillards is not one of them: the shield rules (dune_shield.js) call it on the server.
+CLIENT_ONLY_IDS = set()
 # All Rights Reserved: the server installer asks the owner to fetch it by hand.
 MANUAL_DOWNLOAD = {"dune-minecraft-mod": "https://www.curseforge.com/minecraft/mc-mods/dune-minecraft-mod"}
 # Config files that are edited under server/config and that the pack needs as well.
@@ -388,6 +389,7 @@ def main():
     parser.add_argument("--jar", action="append", default=[], type=Path)
     parser.add_argument("--mods-dir", type=Path)
     parser.add_argument("--cf-mod", action="append", default=[], metavar="PROJECT:FILE")
+    parser.add_argument("--music", type=Path, help="folder dune_music made by tools/build_music.py (client files, not in git)")
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args()
 
@@ -477,6 +479,16 @@ def main():
               "modlist.html": f"<ul>\n{links}\n</ul>\n".encode()}
     client.update({"overrides/" + n: d for n, d in files.items()})
     client.update({"overrides/mods/" + n: d for n, d in embedded.items()})
+    # The music is not in git (size): client only, nothing on a server plays it.
+    sounds = args.music / "sounds.json" if args.music else None
+    if sounds is None:
+        warnings.append("no --music: the pack keeps the Minecraft music")
+    elif not sounds.is_file():
+        errors.append(f"--music: no sounds.json in {args.music}")
+    else:
+        client["overrides/kubejs/assets/dune_music/sounds.json"] = sounds.read_bytes()
+        for ogg in sorted(args.music.glob("sounds/*.ogg")):
+            client["overrides/kubejs/assets/dune_music/sounds/" + ogg.name] = ogg.read_bytes()
     server = server_pack(version, neoforge, mods, files, own)
 
     for label, entries in (("client pack", client), ("server pack", server)):

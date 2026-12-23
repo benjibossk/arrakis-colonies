@@ -35,6 +35,10 @@ public class DunePillards {
         jeu.addListener(Tirs::apparition);
         jeu.addListener(Tirs::son);
         jeu.addListener(Tirs::rayons);
+        jeu.addListener(Musique::choix);
+        jeu.addListener(Musique::son);
+        jeu.addListener(Musique::tick);
+        jeu.addListener(Musique::mange);
         bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, Tirs::enregistrer);   // apres MineColonies
         bus.addListener((net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent e) ->
             e.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) rm -> { if (rendu != null) rendu.vider(); }));
