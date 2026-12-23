@@ -13,9 +13,13 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
 import java.util.List;
 
 /**
@@ -27,6 +31,12 @@ final class CoucheBouclier<T extends LivingEntity, M extends HumanoidModel<T>> e
     private static final float CELL = 2f;          // pixels
     private static final float RADIUS = 7.5f;      // reach of a red patch, pixels
     private static final float INFLATE = 1.2f;     // the outer armour layer is at 1.0
+    private static final float INFLATE_MOB = 2.3f;  // our people wear thicker reliefs
+
+    private static final MethodHandle IRIS = iris();
+    // look of the shell being drawn (render thread only): packs light it themselves, so it is deeper and denser there
+    private static int lit = LightTexture.FULL_BRIGHT;
+    private static float tint = 1, dense = 1;
 
     CoucheBouclier(RenderLayerParent<T, M> parent) {
         super(parent);
@@ -41,14 +51,40 @@ final class CoucheBouclier<T extends LivingEntity, M extends HumanoidModel<T>> e
         var hits = BouclierClient.HITS.get(e);
         long now = System.currentTimeMillis();
         if (hits != null) hits.removeIf(h -> now - h.start() > h.duration());
-        var vc = buf.getBuffer(RenderType.entityTranslucentEmissive(TEXTURE));
-        float t = age / 20f;
-        part(pose, vc, m.head, -4, -8, -4, 8, 8, 8, INFLATE, t, hits, now);
-        part(pose, vc, m.body, -4, 0, -2, 8, 12, 4, INFLATE, t, hits, now);
-        part(pose, vc, m.rightArm, -3, -2, -2, 4, 12, 4, INFLATE - .05f, t, hits, now);
-        part(pose, vc, m.leftArm, -1, -2, -2, 4, 12, 4, INFLATE - .05f, t, hits, now);
-        part(pose, vc, m.rightLeg, -2, 0, -2, 4, 12, 4, INFLATE - .1f, t, hits, now);
-        part(pose, vc, m.leftLeg, -2, 0, -2, 4, 12, 4, INFLATE - .15f, t, hits, now);
+        boolean shaders = shaders();
+        lit = shaders ? light : LightTexture.FULL_BRIGHT;
+        tint = shaders ? .45f : 1;
+        dense = shaders ? 1.7f : 1;
+        var vc = buf.getBuffer(shaders ? RenderType.entityTranslucent(TEXTURE)
+            : RenderType.entityTranslucentEmissive(TEXTURE));
+        float t = age / 20f, grow = e instanceof Player ? INFLATE : INFLATE_MOB;
+        part(pose, vc, m.head, -4, -8, -4, 8, 8, 8, grow, t, hits, now);
+        part(pose, vc, m.body, -4, 0, -2, 8, 12, 4, grow, t, hits, now);
+        part(pose, vc, m.rightArm, -3, -2, -2, 4, 12, 4, grow - .05f, t, hits, now);
+        part(pose, vc, m.leftArm, -1, -2, -2, 4, 12, 4, grow - .05f, t, hits, now);
+        part(pose, vc, m.rightLeg, -2, 0, -2, 4, 12, 4, grow - .1f, t, hits, now);
+        part(pose, vc, m.leftLeg, -2, 0, -2, 4, 12, 4, grow - .15f, t, hits, now);
+    }
+
+    /** Shader packs draw emissive layers as light sources, which bleaches the shell: Iris is optional, hence the lookup. */
+    private static boolean shaders() {
+        if (IRIS == null) return false;
+        try {
+            return (boolean) IRIS.invokeExact();
+        } catch (Throwable e) {
+            return false;
+        }
+    }
+
+    private static MethodHandle iris() {
+        try {
+            var api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
+            var instance = api.getMethod("getInstance").invoke(null);
+            return MethodHandles.publicLookup().unreflect(api.getMethod("isShaderPackInUse")).bindTo(instance)
+                .asType(MethodType.methodType(boolean.class));
+        } catch (ReflectiveOperationException | LinkageError e) {
+            return null;
+        }
     }
 
     private static void part(PoseStack pose, VertexConsumer vc, ModelPart part, float x, float y, float z,
@@ -94,8 +130,8 @@ final class CoucheBouclier<T extends LivingEntity, M extends HumanoidModel<T>> e
         float rim = seen.lengthSquared() < 1e-6f ? 0 : 1 - Math.abs(n.dot(new Vector3f(seen).normalize()));
         var at = model.transformPosition(new Vector3f(p).div(16)).mul(16);          // pixels, in the body
         float shimmer = Mth.sin(at.y * .55f - t * 5f) * Mth.sin(at.x * .4f + at.z * .5f + t * 3f);
-        float r = .12f + .6f * rim * rim, g = .42f + .45f * rim * rim, b = 1f;
-        float a = .25f + .27f * rim * rim + .05f * shimmer;
+        float r = (.12f + .6f * rim * rim) * tint, g = (.42f + .45f * rim * rim) * tint, b = 1f;
+        float a = (.25f + .27f * rim * rim + .05f * shimmer) * dense;
         if (hits != null)
             for (var h : hits) {
                 float fade = 1 - (now - h.start()) / (float) h.duration();
@@ -105,13 +141,13 @@ final class CoucheBouclier<T extends LivingEntity, M extends HumanoidModel<T>> e
                 r = Mth.lerp(k, r, 1f);
                 g = Mth.lerp(k, g, h.pierce() ? .05f : .2f);
                 b = Mth.lerp(k, b, .08f);
-                a = Mth.lerp(k, a, h.pierce() ? .85f : .65f);
+                a = Mth.lerp(k, a, h.pierce() ? .85f : Math.max(a, .65f));
             }
         vc.addVertex(last.pose(), p.x / 16, p.y / 16, p.z / 16)
             .setColor(r, g, b, Mth.clamp(a, 0, 1))
             .setUv((at.x + at.z) / 32 + t * .07f, at.y / 32 - t * .21f)
             .setOverlay(OverlayTexture.NO_OVERLAY)
-            .setLight(LightTexture.FULL_BRIGHT)
+            .setLight(lit)
             .setNormal(last, normal.x, normal.y, normal.z);
     }
 }

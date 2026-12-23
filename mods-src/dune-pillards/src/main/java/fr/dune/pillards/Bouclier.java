@@ -62,6 +62,10 @@ public class Bouclier {
     static final Supplier<AttachmentType<Boolean>> ON = ATTACHMENTS.register("shield_on",
         () -> AttachmentType.builder(() -> false).sync(ByteBufCodecs.BOOL.cast()).build());
 
+    /** The belt is on the body: a player wearing it, or a mob that has had its shield up (it keeps the belt when it falls). */
+    static final Supplier<AttachmentType<Boolean>> BELT = ATTACHMENTS.register("shield_belt",
+        () -> AttachmentType.builder(() -> false).sync(ByteBufCodecs.BOOL.cast()).build());
+
     /** A hit on a shield: point relative to the wearer's feet, world axes. */
     public record Impact(int entity, float x, float y, float z, boolean pierce) implements CustomPacketPayload {
         static final Type<Impact> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("dune_pillards", "shield_impact"));
@@ -125,6 +129,8 @@ public class Bouclier {
         if (!(ev.getEntity() instanceof LivingEntity e) || e.level().isClientSide() || (e.tickCount + e.getId()) % 5 != 0) return;
         boolean on = isOn(e);
         if (on != synced(e)) e.setData(ON.get(), on);
+        boolean had = e.hasData(BELT.get()) && e.getData(BELT.get()), belt = on || had && !(e instanceof Player);
+        if (belt != had) e.setData(BELT.get(), belt);
     }
 
     private static void death(LivingDeathEvent ev) {

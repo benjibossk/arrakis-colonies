@@ -21,6 +21,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.ArrayList;
@@ -52,6 +53,7 @@ public class BouclierClient {
 
     public BouclierClient(IEventBus bus) {
         bus.addListener(EventPriority.LOWEST, BouclierClient::layers);   // after the relief outfits: drawn over them
+        bus.addListener((ModelEvent.RegisterAdditional e) -> e.register(CoucheCeinture.MODEL));
         NeoForge.EVENT_BUS.addListener(BouclierClient::tick);
     }
 
@@ -67,7 +69,10 @@ public class BouclierClient {
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     static void add(LivingEntityRenderer lr) {
-        if (lr.getModel() instanceof HumanoidModel) lr.addLayer(new CoucheBouclier(lr));
+        if (lr.getModel() instanceof HumanoidModel) {
+            lr.addLayer(new CoucheCeinture(lr));
+            lr.addLayer(new CoucheBouclier(lr));
+        }
     }
 
     static boolean on(Entity e) {
@@ -75,9 +80,15 @@ public class BouclierClient {
             && v.hasData(Bouclier.ON.get()) && v.getData(Bouclier.ON.get());
     }
 
+    static boolean belt(Entity e) {
+        return e instanceof LivingEntity && e.hasData(Bouclier.BELT.get()) && e.getData(Bouclier.BELT.get());
+    }
+
     static void impact(Bouclier.Impact p) {
         var level = Minecraft.getInstance().level;
         if (level == null || !(level.getEntity(p.entity()) instanceof LivingEntity e)) return;
+        var me = Minecraft.getInstance().player;
+        if (me != null && e.distanceToSqr(me) < 24 * 24) Musique.combat();
         double yaw = e.yBodyRot * Mth.DEG_TO_RAD;
         double forward = p.x() * -Math.sin(yaw) + p.z() * Math.cos(yaw);
         double right = p.x() * -Math.cos(yaw) + p.z() * -Math.sin(yaw);
