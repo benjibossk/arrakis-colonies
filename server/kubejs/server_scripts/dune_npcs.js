@@ -6,8 +6,8 @@ EntityEvents.spawned('easy_npc:humanoid', e => {
   let tag = null
   ent.tags.forEach(t => { if (String(t).startsWith('dune_npc_')) tag = String(t).substring(9) })
   if (!tag || !ent.customName || ent.customName.style.insertion) return
-  const name = tag, id = String(ent.uuid)
-  ent.server.scheduleInTicks(1, s => {
-    s.runCommandSilent(`data merge entity ${id} {CustomName:'{"translate":"entity.dune.npc_${name}","insertion":"dune:pnj/${name.replace(/_/g, '')}"}'}`)
+  const name = tag, id = String(ent.uuid), server = ent.server
+  server.scheduleInTicks(1, () => {
+    server.runCommandSilent(`data merge entity ${id} {CustomName:'{"translate":"entity.dune.npc_${name}","insertion":"dune:pnj/${name.replace(/_/g, '')}"}'}`)
   })
 })
