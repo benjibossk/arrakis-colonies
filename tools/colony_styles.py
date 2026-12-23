@@ -57,7 +57,7 @@ class Plan:
 
     def rack(s, x, y, z, facing):
         s.set(x, y, z, f'minecolonies:blockminecoloniesrack[facing={facing},variant=blockrackempty]')
-        s.te[(x, y, z)] = {'id': [8, 'minecolonies:rack'], 'inventory': empty(27), 'version': [1, 0], 'inWarehouse': [1, 0]}
+        s.te[(x, y, z)] = {'id': [8, 'minecolonies:rack'], 'inventory': empty(27), 'version': [3, 0], 'inWarehouse': [1, 0]}
         s.racks += 1
 
     def banner(s, x, y, z, facing, house):
@@ -100,7 +100,7 @@ def write(p, level, pack, out):
             'posTagMap': [9, (10, [{'tagPos': xyz(x - ax, y - ay, z - az), 'tagNameList': [9, (10, [{'tagName': [8, t]} for t in ts])]} for (x, y, z), ts in p.tags.items()])]}
     te = dict(p.te)
     te[p.anchor] = {'id': [8, 'minecolonies:colonybuilding'], 'type': [8, f'minecolonies:{p.hut}'], 'pack': [8, pack], 'path': [8, path], 'mirror': [1, 0], 'rotation': [1, 0], 'colony': [3, 0],
-                    'inventory': empty(27), 'version': [1, 0], 'inWarehouse': [1, 0], 'blueprintDataProvider': [10, prov]}
+                    'inventory': empty(27), 'version': [3, 0], 'inWarehouse': [1, 0], 'blueprintDataProvider': [10, prov]}
     tes = [{**t, 'x': [2, x], 'y': [2, y], 'z': [2, z]} for (x, y, z), t in te.items()]
     mods = sorted({e['Name'][1].split(':')[0] for e in pal} - {'minecraft', 'structurize'})
     root = {'version': [1, 1], 'mcversion': [3, 3955], 'name': [8, name], 'size_x': [2, p.sx], 'size_y': [2, p.sy], 'size_z': [2, p.sz],
@@ -371,6 +371,6 @@ if __name__ == '__main__':
                 errors += len(bad); write(p, lv, h.name, out); n += 1
                 print(p.path, lv, (p.sx, p.sy, p.sz), sum(1 for b in p.b.values() if not re.search('air$|substitution', b)), 'blocks')
             if len(size) > 1: errors += 1; print('ERROR footprint moves', size)
-        json.dump({'version': 1, 'pack-format': 1, 'name': h.name, 'desc': h.desc, 'authors': ['Arrakis Colonies'], 'mods': ['minecolonies', 'dunemm', 'createdeco'], 'icon': ''}, open(f'{out}/pack.json', 'w'), indent=2)
+        json.dump({'version': '1', 'pack-format': '1', 'name': h.name, 'desc': h.desc, 'authors': ['Arrakis Colonies'], 'mods': ['structurize', 'minecolonies', 'dunemm', 'createdeco'], 'icon': f'{hid}.png'}, open(f'{out}/pack.json', 'w'), indent=2)
         print(hid, n, 'files', errors, 'errors')
     sys.exit(bool(errors))
