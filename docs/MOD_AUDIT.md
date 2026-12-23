@@ -115,8 +115,9 @@ Verdict: yes / adapt / off-topic. Action: keep, configure, remove or hide, repla
 | FTB Chunks, FTB Library, FTB Teams | Claims, team for co-op | yes (co-op) | Keep. |
 | AAA Particles | Particles | neutral | Keep. Config `aaa_particles-client.toml`. |
 | Simple Voice Chat | Proximity chat | yes (co-op) | Keep. |
-| Sodium, Iris | Client rendering (toml entries, no jar installed in `D:\Dev\dune-client\mods`) | neutral | Keep as client mods; the installed client has neither. |
-| Complementary Reimagined, MakeUp Ultra Fast, Photon | Optional shaders (`pack/shaderpacks`, client only, off by default) | neutral | Listed as optional CurseForge files, never embedded. **Not tested in game yet**, including with Create Aeronautics. |
+| Sodium, Iris | Client rendering, shader menu | neutral | Keep as client mods. Started in game with the full pack on 2026-12-23. |
+| Complementary Reimagined, MakeUp Ultra Fast, Photon | Optional shaders (`pack/shaderpacks`, client only, off by default) | neutral | Listed as optional CurseForge files, never embedded. Seen in game on Arrakis on 2026-12-23: Complementary and MakeUp keep the ochre sky and the blue shields; **Photon forces a blue Earth sky and opaque shields**. Not tested with Create Aeronautics. |
+| Controlify, YACL | Gamepad support | neutral | Client only. Starts with the full pack and detects an Xbox pad; bindings not played through yet. |
 
 ## Hide and remove list
 

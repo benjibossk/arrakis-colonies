@@ -12325,6 +12325,10 @@ file = "kubejs/client_scripts/dune_immersion.js"
 hash = "2560e49f8cc7a3adaad39cd3dbdbf274083d74e392911bb1889ae463f3fd2f8c"
 
 [[files]]
+file = "kubejs/client_scripts/dune_music.js"
+hash = "3228b7236dbc66db3a441d1e6a29c5fc3657f07b255208107c27362897b9ce21"
+
+[[files]]
 file = "kubejs/config/common.json"
 hash = "e00a67922942660d77c213379b5128a46c5abc894178b0be04006d325ff5f6b3"
 
@@ -13690,7 +13694,7 @@ hash = "f84a2c5bf67d1cb3ac7efa1d032a264c837097aae57d249bc78f39ceea0ce9dc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_boss.js"
-hash = "0c3ceaeac6bcdde0c56e828c0d7c755d76ec65455061262b99eebb139b307286"
+hash = "9c62772149afe928ec86680d9df89bb74851acab01f4a6728e668d14aa79dc1e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_bug.js"
@@ -13698,7 +13702,7 @@ hash = "3614a5f08289702c8c3628736c1af9ec7918cb457343488ec07ed43ed81f0c07"
 
 [[files]]
 file = "kubejs/server_scripts/dune_camps.js"
-hash = "73977677da711bf8a167b906f36881465574b6ffc025266785b113c26c4a1f4f"
+hash = "1a731cd06a62b3507b29c89af048be1d8af1bb11069330ad3865dbca95fc6ba1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_colonies.js"
@@ -13727,6 +13731,10 @@ hash = "dedeeff59c4f3c9f0a13f5d35228acae48940130d34cf0900c0b332a2c0a244b"
 [[files]]
 file = "kubejs/server_scripts/dune_landing.js"
 hash = "ad8367fc4e9a2e13f0aaeeecc426d57ef25fe49372492330fd32e28f1c20e3e4"
+
+[[files]]
+file = "kubejs/server_scripts/dune_music.js"
+hash = "412842e569a9880bde345d2f45df0efa86ebfe2fbe8df92259cc53e6cf393115"
 
 [[files]]
 file = "kubejs/server_scripts/dune_npcs.js"
@@ -13758,7 +13766,7 @@ hash = "ae759d9678770897d2743930d614059c935ad95038ab18e69916d6fb9e27fb03"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sietch.js"
-hash = "ac8d50315180c7a39cbb1d57fb4457af081fb84c960bfd45ce184ef67d8f6b89"
+hash = "182c536e7f614120d56cb8cf415961aca7f0c77c37c2a639bd3cdc265d644ae8"
 
 [[files]]
 file = "kubejs/server_scripts/dune_smugglers.js"
@@ -13881,6 +13889,11 @@ metafile = true
 [[files]]
 file = "mods/common-storage-lib.pw.toml"
 hash = "29e85619001937df32e93a39c5765af74712f732d877c85cee9e6c00666f4a89"
+metafile = true
+
+[[files]]
+file = "mods/controlify.pw.toml"
+hash = "5ded0fa43c75fbf2787165beb59fcd112696221c90012128fce48536cdbf756d"
 metafile = true
 
 [[files]]
@@ -14126,6 +14139,11 @@ metafile = true
 [[files]]
 file = "mods/towntalk.pw.toml"
 hash = "a7074e8e499d34f5ce633dbd33f818e376dd1941ec5b1d97a33acd019df69b5a"
+metafile = true
+
+[[files]]
+file = "mods/yacl.pw.toml"
+hash = "1dc4434d2cd86ee0bb3a6f2b62750e89692633f6b24c33e345905b8dcca5faca"
 metafile = true
 
 [[files]]

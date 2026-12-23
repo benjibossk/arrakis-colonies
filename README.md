@@ -137,7 +137,7 @@ The pack is assembled from general mods. What does not belong to the setting is 
 ## What is in this repository
 
 - KubeJS scripts and data, configuration files, the desert dimension data pack
-- Java source of our own client mod (`dune-pillards`: layered 3D reliefs on raiders and inhabitants)
+- Java source of our own mod (`dune-pillards`, needed on the client and the server: layered 3D reliefs on raiders and inhabitants, shields, music)
 - Python tools that generate our models, textures and structures (`tools/`)
 - A list of the third-party mods with their official download pages
 - `ai/`: a guide for people who help with an AI assistant
@@ -174,7 +174,7 @@ If a step fails, open an issue: that is the most useful report you can make.
 
 ### Building the release files
 
-`python tools/build_release.py --out <folder outside the repo>` builds and checks the CurseForge zip and the server pack. It needs Python 3.11+ and takes our compiled jars with `--jar`. The publication steps are in [docs/curseforge/README.md](docs/curseforge/README.md).
+`python tools/build_release.py --out <folder outside the repo>` builds and checks the CurseForge zip and the server pack. It needs Python 3.11+ and takes our compiled jars with `--jar` and the music folder with `--music` (made by `tools/build_music.py`, not in git). The publication steps are in [docs/curseforge/README.md](docs/curseforge/README.md).
 
 For development, `pack/pack.toml` is a regular [packwiz](https://packwiz.infra.link/) pack. A plain packwiz install does not include our own jars or the Arrakis dimensions data pack.
 
@@ -198,6 +198,11 @@ No GitHub account? Tell us on [Discord](https://discord.gg/n4HpGjGFJe).
 
 We do not have time to do everything ourselves. See [CONTRIBUTING.md](CONTRIBUTING.md) for roles and starter tasks.
 
+## Shaders and controllers
+
+- **Shaders**: Sodium and Iris come with the pack. In game, open Options > Video Settings > Shader Packs (default key: O) and pick one. The three packs listed below are optional downloads; all are off by default. Complementary Reimagined and MakeUp suit Arrakis. Photon paints a blue Earth sky over the desert and makes the Holtzman shields opaque.
+- **Controllers**: Controlify is included. Plug in a gamepad and it is picked up; bindings are under Options > Controls.
+
 ## AI assistance
 
 ![AI](docs/img/ia.png)
@@ -210,6 +215,7 @@ Part of the code, scripts and generated assets was made with the help of an AI a
 - Our original assets: CC BY-SA 4.0, see `LICENSE-ASSETS`
 - Third-party mods: each keeps its own licence
 - **Optional shaders**, unmodified and downloaded from their own pages: [Complementary Shaders - Reimagined](https://www.curseforge.com/minecraft/shaders/complementary-reimagined) by EminGT, [MakeUp - Ultra Fast](https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader) by XavierFST, [Photon](https://www.curseforge.com/minecraft/shaders/photon-shader) by SixthSurge. We do not redistribute them, and any problem that comes from using them in this pack is our responsibility, not theirs: report it to us.
+- **Controller support**: [Controlify](https://modrinth.com/mod/controlify) and its library [YACL](https://modrinth.com/mod/yacl), by isXander, unmodified.
 - *Dune* names and settings belong to their owners. Our licences grant no right to them.
 
 ## Rights holders
