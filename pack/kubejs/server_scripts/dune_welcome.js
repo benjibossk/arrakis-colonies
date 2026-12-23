@@ -151,7 +151,7 @@ PlayerEvents.loggedIn(e => {
     e.server.runCommandSilent(`title ${p.username} subtitle ${TJ('welcome.subtitle', 'yellow')}`)
     e.server.tell(TR('welcome.arrived', p.username).color('gold'))
   } else {
-    p.tell(TR('welcome.back').color('yellow'))
+    if (String(p.level.dimension) === 'dune:arrakis') p.tell(TR('welcome.back').color('yellow'))
   }
 })
 
