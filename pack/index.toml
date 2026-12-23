@@ -14039,3 +14039,18 @@ metafile = true
 file = "mods/towntalk.pw.toml"
 hash = "a7074e8e499d34f5ce633dbd33f818e376dd1941ec5b1d97a33acd019df69b5a"
 metafile = true
+
+[[files]]
+file = "shaderpacks/complementary-reimagined.pw.toml"
+hash = "16d37a9b13dbc8af415541da58f4e7477e0dbb80f4cadea02344929c160a9c16"
+metafile = true
+
+[[files]]
+file = "shaderpacks/makeup-ultra-fast-shader.pw.toml"
+hash = "537f87e675d445e0cdce99881ac1520ab25f109b6fb035793904e32215e61728"
+metafile = true
+
+[[files]]
+file = "shaderpacks/photon-shader.pw.toml"
+hash = "0c09ba35ecfb3f867d1a35e596886fc6d3b51e03e8db00d60d811b178ce6380b"
+metafile = true

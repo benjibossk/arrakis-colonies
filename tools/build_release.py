@@ -76,9 +76,9 @@ def read_toml(path):
         return tomllib.load(handle)
 
 
-def load_mods():
+def load_mods(folder="mods"):
     mods = []
-    for path in sorted((ROOT / "pack" / "mods").glob("*.pw.toml")):
+    for path in sorted((ROOT / "pack" / folder).glob("*.pw.toml")):
         data = read_toml(path)
         download = data.get("download", {})
         mods.append({
@@ -133,7 +133,7 @@ def pack_files():
     files = {}
     for name in listed.stdout.decode().split("\0"):
         rel = name.removeprefix("pack/")
-        if not name or rel.startswith((".", "mods/")) or rel in ("pack.toml", "index.toml"):
+        if not name or rel.startswith((".", "mods/")) or rel.endswith(".pw.toml") or rel in ("pack.toml", "index.toml"):
             continue
         files[rel] = (ROOT / name).read_bytes()
     for config in SHARED_CONFIGS:
@@ -427,6 +427,13 @@ def main():
                             "is on its approved non-CurseForge list")
         else:
             errors.append(f"{mod['slug']}: no CurseForge file id and no download url")
+    # Shaders: CurseForge references only, never embedded (their licences) and never in the server pack.
+    for shader in load_mods("shaderpacks"):
+        if shader["cf"] and shader["side"] == "client":
+            cf_files.append({"projectID": shader["cf"]["project-id"], "fileID": shader["cf"]["file-id"],
+                             "required": False})
+        else:
+            errors.append(f"shaderpacks/{shader['slug']}: needs a CurseForge file id and side = \"client\"")
     for spec in args.cf_mod:
         project, _, file_id = spec.partition(":")
         if not (project.isdigit() and file_id.isdigit()):

@@ -116,6 +116,7 @@ Verdict: yes / adapt / off-topic. Action: keep, configure, remove or hide, repla
 | AAA Particles | Particles | neutral | Keep. Config `aaa_particles-client.toml`. |
 | Simple Voice Chat | Proximity chat | yes (co-op) | Keep. |
 | Sodium, Iris | Client rendering (toml entries, no jar installed in `D:\Dev\dune-client\mods`) | neutral | Keep as client mods; the installed client has neither. |
+| Complementary Reimagined, MakeUp Ultra Fast, Photon | Optional shaders (`pack/shaderpacks`, client only, off by default) | neutral | Listed as optional CurseForge files, never embedded. **Not tested in game yet**, including with Create Aeronautics. |
 
 ## Hide and remove list
 
