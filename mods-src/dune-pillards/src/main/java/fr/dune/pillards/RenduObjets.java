@@ -93,10 +93,14 @@ class RenduObjets extends BlockEntityWithoutLevelRenderer {
             case FIRST_PERSON_LEFT_HAND, FIRST_PERSON_RIGHT_HAND -> {
                 pose.translate(0, .12f, 0);
                 pose.mulPose(Axis.XP.rotationDegrees(a.fusil ? -85 : -28));
-                float t = a.fusil ? .8f : .52f; pose.scale(t, t, t);
+                float t = a.fusil ? .65f : .52f; pose.scale(t, t, t);
             }
             // canon dans l'axe du bras (epaule en joue = vers l'avant)
-            default -> { if (a.fusil) pose.mulPose(Axis.XP.rotationDegrees(-90)); }
+            default -> {
+                if (a.fusil) pose.mulPose(Axis.XP.rotationDegrees(-90));
+                // models are drawn oversized; scale around the grip to fit a 1.8 block body
+                float t = a.fusil ? .55f : .62f; pose.scale(t, t, t);
+            }
         }
         pose.scale(1, -1, -1);                                    // les reliefs ont y vers le bas
         a.modele.render(pose, buf.getBuffer(RenderType.entityCutoutNoCull(a.texture)), light, overlay);
