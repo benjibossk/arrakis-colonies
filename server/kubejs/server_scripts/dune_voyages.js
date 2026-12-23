@@ -99,6 +99,7 @@ function dvBuild(server, key, x, z) {
     d.putBoolean(`dune_port_${key}_staff`, false)
     d.putBoolean(`dune_port_${key}_garrison`, false)
     d.putBoolean(`dune_port_${key}_smugglers`, false)
+    d.putBoolean(`dune_port_${key}_house`, false)
     d.putInt(`dune_port_${key}_x`, x)
     d.putInt(`dune_port_${key}_y`, y)
     d.putInt(`dune_port_${key}_z`, z)
@@ -115,6 +116,8 @@ function dvBuild(server, key, x, z) {
 const DV_STAFF = { guild_agent: 2, choam_factor: -2 }
 // Same thing with its own flag, for the people only one planet has. The Bashar collects the tribute (dune_imperium.js).
 const DV_GARRISON = { kaitain: { sardaukar_bashar: 5 } }
+// Gives the mission of the prologue (dune_homeworld.js); the Bashar does it for House Corrino
+const DV_HOUSE = { caladan: { atreides_officer: 5 }, giedi: { harkonnen_officer: 5 }, kaitain: { reverend_mother: -5 } }
 // [dx, dz, yaw]: next to the smugglers' ship on Arrakis, in the free corner elsewhere
 const DV_SMUGGLERS = {
   arrakis: { smuggler_boss: [-6, 12, -90] },
@@ -125,6 +128,7 @@ const DV_SMUGGLERS = {
 function dvStaff(server, key, port) {
   dvPlaceStaff(server, key, port, DV_STAFF, 'staff')
   if (DV_GARRISON[key]) dvPlaceStaff(server, key, port, DV_GARRISON[key], 'garrison')
+  if (DV_HOUSE[key]) dvPlaceStaff(server, key, port, DV_HOUSE[key], 'house')
   if (DV_SMUGGLERS[key]) dvPlaceStaff(server, key, port, DV_SMUGGLERS[key], 'smugglers')
 }
 function dvPlaceStaff(server, key, port, staff, group) {
@@ -278,6 +282,7 @@ function dvMenu(server, p) {
   const here = dvKeyOfDim(p.level.dimension)
   if (!here) return
   dvTellraw(server, p, [Object.assign(TO('voyage.menu.title'), { color: 'gold' })])
+  if (homePlanet(p) !== '' && here !== 'arrakis') homeButton(server, p)
   Object.keys(DV_PLANETS).filter(k => k !== here).forEach(k => {
     const P = DV_PLANETS[k]
     dvTellraw(server, p, [Object.assign(TO('voyage.dest.' + k), { color: 'yellow' }), '  ',
