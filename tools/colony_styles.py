@@ -487,8 +487,8 @@ class MuadDib(AtreidesArrakis):
     WALL, FOOT, STAIR, STAIR2, TRIM, DARK = 'minecraft:smooth_sandstone', 'minecraft:cut_sandstone', 'minecraft:smooth_sandstone_stairs', 'minecraft:sandstone_stairs', 'minecraft:chiseled_sandstone', 'minecraft:brown_terracotta'
     PAVE, FLOOR, ARENA = 'create:polished_cut_limestone', 'minecraft:terracotta', 'create:cut_limestone'
     FENCE, RUG, HOUSES = 'minecraft:sandstone_wall', 'minecraft:red_carpet', ('atreides', 'fremen')
-    LEAF, TRUNK = 'minecraft:jungle_leaves[distance=1,persistent=true,waterlogged=false]', 'minecraft:jungle_log[axis=y]'
-    BUSH, WATER = 'minecraft:flowering_azalea_leaves[distance=1,persistent=true,waterlogged=false]', 'minecraft:water[level=0]'
+    LEAF, TRUNK = 'dunemm:mesquite_leaves[distance=1,persistent=true,waterlogged=false]', 'dunemm:mesquite_log[axis=y]'
+    BUSH, WATER = 'dunemm:mesquite_leaves[distance=1,persistent=true,waterlogged=false]', 'minecraft:water[level=0]'
     MID, BAND, BAND_STAIR = 'create:cut_limestone', 'create:cut_ochrum', 'create:cut_ochrum_stairs'
     w = None
 

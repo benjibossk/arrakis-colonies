@@ -248,7 +248,7 @@ CH = [
            'cf_smugglers/hoard', 'cf_bene_gesserit/agony'], 0, 0, any_dep=1, icon='dunemm:spice_block'),
         Q('chronicle', [('dunemm:spice_block', 64)], [('dune:solari', 128), ('dunemm:paul_dream_music_disc', 1)],
           ['gather', 'c09/home'], 2, 0, consume=1),
-        Q('warden', ['custom:dune:holtzman_shield'], [('dune:solari', 64)], ['gather'], 0, 2, icon='dune:lame_kindjal'),
+        Q('warden', ['custom:dune:holtzman_shield'], [('dune:solari', 64), '/dune_style {p} muaddib'], ['gather'], 0, 2, icon='dune:lame_kindjal'),
     ]),
 ]
 
@@ -299,6 +299,8 @@ def reward_icon(command):
         return 'dune:etendard_' + FLAG.get(words[2], words[2])
     if words[0] == '/dune_rep':
         return 'dune:fanion_' + FLAG.get(words[3], words[3])
+    if words[0] == '/dune_style':
+        return 'minecraft:chiseled_sandstone'
     return 'dune:solari'
 
 
@@ -322,6 +324,8 @@ def reward_title(command, locale):
         return oath[0].upper() + oath[1:] % names['dune.house.' + words[2]]
     if words[0] == '/dune_rep':
         return '%s +%s (%s)' % (names['dune.house.' + words[3]], words[2], names['dune.rep.header'].strip('\u2500 '))
+    if words[0] == '/dune_style':
+        return names['dune.style.%s_reward' % words[2]]
     return TRIBUTE_PAID[locale]
 
 

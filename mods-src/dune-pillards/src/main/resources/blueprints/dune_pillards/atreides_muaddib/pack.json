@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "pack-format": "1",
+  "name": "House Atreides - Emperor Paul",
+  "desc": "Arrakeen under Emperor Paul: carved sandstone, round doors inside stepped rings, great discs, open water and palms. Opens at the end of the game.",
+  "authors": [
+    "Arrakis Colonies"
+  ],
+  "mods": [
+    "structurize",
+    "minecolonies",
+    "dunemm",
+    "create",
+    "createdeco"
+  ],
+  "icon": "atreides_muaddib.png"
+}

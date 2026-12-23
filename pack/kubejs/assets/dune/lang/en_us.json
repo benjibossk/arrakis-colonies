@@ -557,5 +557,8 @@
   "dune.landing.joined": "You now live with your teammate. This is your respawn point; your House does not change.",
   "dune.landing.expired": "This offer is no longer available.",
   "dune.surv.stilltent_spawn": "If you die, you will come back at this tent, once.",
-  "dune.surv.stilltent_used": "The stilltent brought you back. Seal it again to use it for the next death."
+  "dune.surv.stilltent_used": "The stilltent brought you back. Seal it again to use it for the next death.",
+  "dune.style.locked": "Only those who stood beside Emperor Paul may build his Arrakeen. Kill the Warden of the Deep Desert first.",
+  "dune.style.muaddib": "Emperor Paul opens his Arrakeen to you: the building style \"House Atreides - Emperor Paul\" is unlocked for your colony.",
+  "dune.style.muaddib_reward": "Building style: Emperor Paul"
 }

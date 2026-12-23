@@ -148,8 +148,11 @@ ServerEvents.recipes(e => {
   // Polished andesite, not raw: raw andesite would give free andesite alloy
   let rock = ['dunemm:arrakis_sandstone', 'dunemm:arrakis_deepslate_sandstone', 'minecraft:sandstone']
   let cuts = { limestone: 'create:limestone', polished_cut_limestone: 'create:polished_cut_limestone', smooth_stone: 'minecraft:smooth_stone',
-    polished_andesite: 'minecraft:polished_andesite', terracotta: 'minecraft:terracotta' }
-  Object.keys(cuts).forEach(k => e.stonecutting(cuts[k], rock).id('dune_immersion:cut_' + k))
+    polished_andesite: 'minecraft:polished_andesite', terracotta: 'minecraft:terracotta',
+    sandstone: 'minecraft:sandstone', ochrum: 'create:ochrum' }   // Arrakeen of Emperor Paul
+  Object.keys(cuts).forEach(k => e.stonecutting(cuts[k], rock.filter(r => r != cuts[k])).id('dune_immersion:cut_' + k))
+  // Glass blue like the eyes of spice eaters: no blue dye grows on Arrakis
+  make('blue_glass', '8x minecraft:light_blue_stained_glass', ['8x minecraft:glass', spice])
   make('coarse_dirt', '4x minecraft:coarse_dirt', ['4x #minecraft:sand', 'minecraft:bone_meal'])
   smelt('quartz', 'minecraft:quartz', 'minecraft:diorite')
   smelt('leather', 'minecraft:leather', 'minecraft:rotten_flesh')

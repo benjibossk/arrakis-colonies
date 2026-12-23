@@ -557,5 +557,8 @@
   "dune.landing.joined": "Tu vis maintenant avec ton équipe. C'est ton point de réapparition ; ta Maison ne change pas.",
   "dune.landing.expired": "Cette offre n'est plus disponible.",
   "dune.surv.stilltent_spawn": "Si tu meurs, tu reviendras à cette tente, une seule fois.",
-  "dune.surv.stilltent_used": "La tente-distille t'a ramené. Referme-la pour qu'elle serve à la prochaine mort."
+  "dune.surv.stilltent_used": "La tente-distille t'a ramené. Referme-la pour qu'elle serve à la prochaine mort.",
+  "dune.style.locked": "Seuls ceux qui ont combattu aux côtés de l'Empereur Paul peuvent bâtir son Arrakeen. Tuez d'abord le Gardien du désert profond.",
+  "dune.style.muaddib": "L'Empereur Paul vous ouvre son Arrakeen : le style de bâtiments « House Atreides - Emperor Paul » est débloqué pour votre colonie.",
+  "dune.style.muaddib_reward": "Style de bâtiments : Empereur Paul"
 }

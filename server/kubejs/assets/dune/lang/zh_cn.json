@@ -557,5 +557,8 @@
   "dune.landing.joined": "你现在与队友同住。这里是你的重生点；你的家族不变。",
   "dune.landing.expired": "此提议已失效。",
   "dune.surv.stilltent_spawn": "如果你死亡，会在这顶帐篷重生一次。",
-  "dune.surv.stilltent_used": "蒸馏帐篷让你重生了。再次封好它，以备下次死亡。"
+  "dune.surv.stilltent_used": "蒸馏帐篷让你重生了。再次封好它，以备下次死亡。",
+  "dune.style.locked": "只有曾与保罗皇帝并肩作战的人才能建造他的厄拉奇恩。请先击杀深漠守卫。",
+  "dune.style.muaddib": "保罗皇帝向你敞开他的厄拉奇恩：建筑风格“House Atreides - Emperor Paul”已为你的殖民地解锁。",
+  "dune.style.muaddib_reward": "建筑风格：保罗皇帝"
 }

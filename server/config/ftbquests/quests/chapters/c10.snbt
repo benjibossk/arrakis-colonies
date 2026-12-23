@@ -42,6 +42,7 @@
 			id: "2A6E41F09B7C35D8"
 			rewards: [
 				{ count: 64, id: "61D8A3C70F5E294B", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_style {p} muaddib", icon: { count: 1, id: "minecraft:chiseled_sandstone" }, id: "03767B5A61BC0509", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ icon: { count: 1, id: "dune:holtzman_shield" }, id: "5C0E9A7714D2B863", type: "custom" }

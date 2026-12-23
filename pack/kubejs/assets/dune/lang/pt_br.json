@@ -557,5 +557,8 @@
   "dune.landing.joined": "Agora você vive com sua equipe. Este é o seu ponto de renascimento; sua Casa não muda.",
   "dune.landing.expired": "Esta oferta não está mais disponível.",
   "dune.surv.stilltent_spawn": "Se você morrer, voltará a esta tenda uma única vez.",
-  "dune.surv.stilltent_used": "A tenda destiladora trouxe você de volta. Feche-a de novo para a próxima morte."
+  "dune.surv.stilltent_used": "A tenda destiladora trouxe você de volta. Feche-a de novo para a próxima morte.",
+  "dune.style.locked": "Só quem lutou ao lado do imperador Paul pode construir a Arrakeen dele. Mate primeiro o Guardião do deserto profundo.",
+  "dune.style.muaddib": "O imperador Paul abre a Arrakeen dele para você: o estilo de construção \"House Atreides - Emperor Paul\" foi desbloqueado para a sua colônia.",
+  "dune.style.muaddib_reward": "Estilo de construção: imperador Paul"
 }

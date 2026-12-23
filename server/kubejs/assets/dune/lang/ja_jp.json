@@ -557,5 +557,8 @@
   "dune.landing.joined": "これからはチームと一緒に暮らす。ここがリスポーン地点。あなたの家は変わらない。",
   "dune.landing.expired": "この申し出はもう利用できない。",
   "dune.surv.stilltent_spawn": "死んだ場合、一度だけこのテントに戻る。",
-  "dune.surv.stilltent_used": "スティルテントがあなたを連れ戻した。次の死に備えるには、もう一度閉じること。"
+  "dune.surv.stilltent_used": "スティルテントがあなたを連れ戻した。次の死に備えるには、もう一度閉じること。",
+  "dune.style.locked": "皇帝ポールと共に戦った者だけが、彼のアラキーンを建てられます。まず深砂漠の番人を倒してください。",
+  "dune.style.muaddib": "皇帝ポールがアラキーンを開放しました。建築スタイル「House Atreides - Emperor Paul」がコロニーで使えます。",
+  "dune.style.muaddib_reward": "建築スタイル：皇帝ポール"
 }

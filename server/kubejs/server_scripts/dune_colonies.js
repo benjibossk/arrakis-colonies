@@ -260,3 +260,17 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.argument('maison', Arguments.STRING.create(event))
         .executes(c => duneArmer(c, Arguments.BLOCK_POS.getResult(c, 'pos'), Arguments.STRING.getResult(c, 'maison'))))))
 })
+
+// Building styles earned in play. dune-pillards (StyleLock.java) refuses the style to players without the tag;
+// the last quest gives it, and every ultimate goal of a House will call the same command.
+ServerEvents.commandRegistry(event => {
+  const { commands: Commands, arguments: Arguments } = event
+  event.register(Commands.literal('dune_style').requires(s => s.hasPermission(2))
+    .then(Commands.argument('joueur', Arguments.PLAYER.create(event)).then(Commands.argument('style', Arguments.WORD.create(event))
+      .executes(c => {
+        let p = Arguments.PLAYER.getResult(c, 'joueur'), style = Arguments.WORD.getResult(c, 'style')
+        if (style != 'muaddib') return 0
+        if (!p.tags.contains('dune_muaddib')) { p.tags.add('dune_muaddib'); p.tell(TR('style.muaddib').color('gold')) }
+        return 1
+      }))))
+})

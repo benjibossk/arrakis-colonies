@@ -557,5 +557,8 @@
   "dune.landing.joined": "Du lebst jetzt bei deinem Team. Hier ist dein Wiedereinstiegspunkt; dein Haus bleibt gleich.",
   "dune.landing.expired": "Dieses Angebot gilt nicht mehr.",
   "dune.surv.stilltent_spawn": "Wenn du stirbst, kehrst du einmal zu diesem Zelt zurück.",
-  "dune.surv.stilltent_used": "Das Destillzelt hat dich zurückgebracht. Verschließe es erneut für den nächsten Tod."
+  "dune.surv.stilltent_used": "Das Destillzelt hat dich zurückgebracht. Verschließe es erneut für den nächsten Tod.",
+  "dune.style.locked": "Nur wer an der Seite von Imperator Paul stand, darf sein Arrakeen bauen. Tötet zuerst den Wächter der tiefen Wüste.",
+  "dune.style.muaddib": "Imperator Paul öffnet euch sein Arrakeen: Der Baustil \"House Atreides - Emperor Paul\" ist für eure Kolonie freigeschaltet.",
+  "dune.style.muaddib_reward": "Baustil: Imperator Paul"
 }

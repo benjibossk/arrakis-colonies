@@ -9,6 +9,9 @@ displayName = "Dune - Armures des pillards"
 description = "House outfits and weapons (client), and the Holtzman shield (both sides)."
 displayTest = "IGNORE_ALL_VERSION"
 
+[[mixins]]
+config = "dune_pillards.mixins.json"
+
 [[dependencies.dune_pillards]]
 modId = "neoforge"
 type = "required"
