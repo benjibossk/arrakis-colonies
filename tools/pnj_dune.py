@@ -1,0 +1,162 @@
+"""Named NPCs (Easy NPC) in the validated House style: one unique relief and one base texture per person.
+usage: pnj_dune.py <assets/dune_pillards[,other]> <assets/minecolonies[,other]> [--preview out.png [yaw]]
+The preset name carries the marker "dune:pnj/<job>" (tools/pnj_skins_dune.py); PnjRenderer draws the matching relief.
+House people wear the clothes of their House with one personal sign; the others have their own palette. No beards: see docs/HOUSE_STYLE.md."""
+import sys, os, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import habitants_dune as H, tetes_dune as T
+from relief_pillards import R, MAT
+P = H.P
+MAT.update(cf_vin='5e1f2a', cf_vin2='431720', cf_sarc='1f5553', cf_ivoire='d5ccb4',
+  gu_pale='b9b4a6', gu_blanc='d2cdbf', gu_gris='77736a', gu_fonce='3b3935',
+  pl_vert='4a6047', pl_vert2='34452f', pl_sable='b39a6b', pl_toile='cdb98a',
+  ws_bleu='2d5f86', ws_bleu2='1f4562', ws_sable='c4a873', ws_toile='dccb9f', ws_terre='9a5b38',
+  na_brique='8a3a26', na_brique2='64291c', wm_brun='4b382a', wm_nuit='2f2822', wm_ocre='8a6238', ct_ardoise='46586a', ct_ardoise2='33414f')
+P.update(
+  cf=dict(a='cf_vin', b='cf_sarc', c='k_or', m='a_laiton', s='sombre', l='lueur_o', t='cf_ivoire', p='peau_c', n='k_or'),
+  gu=dict(a='gu_pale', b='gu_gris', c='gu_blanc', m='acier', s='gu_fonce', l='lueur_o', t='gu_blanc', p='peau_h', n='c_cuivre'),
+  pl=dict(a='pl_sable', b='pl_vert', c='pl_vert2', m='f_tuyau', s='f_noir', l='lueur_b', t='pl_toile', p='peau_c', n='c_cuivre'),
+  ws=dict(a='ws_sable', b='ws_bleu', c='ws_bleu2', m='ws_terre', s='f_noir', l='lueur_b', t='ws_toile', p='peau_f', n='c_cuivre'),
+  wm=dict(P['fr'], a='wm_brun', b='f_gris', c='wm_ocre', t='wm_nuit'),
+  na=dict(P['fr'], t='na_brique', c='na_brique2', n='c_cuivre'),
+  cb=dict(P['ct'], b='ct_ardoise', t='ct_ardoise', c='ct_ardoise2'))
+
+def corps(r):
+    """drop the helmet or hood of a House outfit: the person shows the face"""
+    r.p = [q for q in r.p if q['o'] != 'head']
+def capuche(r, m, bord):
+    b = r.b
+    b('head', -5, -9.6, -4.6, 10, 2.4, 10.2, m); r.lr('head', -5.2, -7.6, -4.4, 1.3, 8.4, 9.6, m); b('head', -4.9, -7.6, 4, 9.8, 9.2, 1.6, m)
+    b('head', -4.8, -8.4, -5.3, 9.6, 1.1, 1.2, bord); r.lr('head', -5.3, -7.4, -5, 1.1, 7.8, 1, bord)
+def tuyau(r, p):
+    r.b('head', 1.1, -3.6, -5.6, .9, 3, .8, p['m']); r.b('body', 1.6, -1.2, -3.9, .9, 7.6, .8, p['m']); r.b('body', -2.4, 5.8, -3.9, 4.8, 1.4, .9, p['m'])
+def krys(r):
+    r.b('body', 3.7, 8.6, -3.3, 1.1, 2.4, 1.1, 'cuir', (0, 0, -14)); r.b('body', 3.5, 10.8, -3.2, 1.4, 4.6, .9, 'ivoire', (0, 0, -14))
+def robe(r, m, bord):
+    r.lr('right_leg', -2.9, 0, -2.9, 5.8, 8.4, 5.8, m); r.lr('right_leg', -3.1, 7, -3.1, 6.2, 4.4, 6.2, m, bord=bord)
+
+def choam_factor(r):
+    p = P['cf']; H.tete(r, p, 'co'); T.coupe(r, 0, 'cheveu')
+    # flat merchant cap with a gold band
+    r.b('head', -5.2, -10, -5, 10.4, 2, 10.6, p['b']); r.b('head', -4.8, -8.3, -4.8, 9.6, 1.1, 9.6, p['n']); r.b('head', -1.1, -10.4, -5.6, 2.2, 2.6, 1, p['n']); r.b('head', -.5, -9.6, -6, 1, 1, .7, p['l'])
+    r.b('body', -2.6, .4, -2.9, 5.2, 9.4, .9, p['t']); r.lr('body', -4.8, .2, -3, 2.4, 10, 1.1, p['a'], bord=p['n'])
+    r.b('body', -5.2, -2, -3.2, 10.4, 2.6, 6.6, p['a'], bord=p['n']); r.lr('body', -3.6, .4, -3.7, 1, 4, .8, p['n'], (0, 0, -24)); r.b('body', -1.4, 3.6, -4, 2.8, 2.8, 1, p['n']); r.b('body', -.7, 4.3, -4.4, 1.4, 1.4, .8, p['b'])
+    r.b('body', -4.8, 8.2, -3.1, 9.6, 2.8, 6.2, p['b'], bord=p['n']); r.b('body', -4.4, 10.6, -3.6, 1.8, 6.4, .9, p['b'], anim='pan', force=.6, piv=(-3.4, 10.6, -3.2), bord=p['n'])
+    r.lr('body', -4.9, 10.8, -2.9, 3.2, 10, .9, p['a'], anim='pan', force=.4, piv=(-3, 11, -2.6), bord=p['n']); H.cotes(r, p['a'], 10, p['n'])
+    r.b('body', -5, 0, 2.6, 10, 20, .9, p['a'], (5, 0, 0), (0, 0, 2.8), 'cape', bord=p['n'])
+    r.lr('right_arm', -4.4, -3.3, -3, 5.6, 2.6, 6, p['a'], (0, 0, -8), bord=p['n']); r.lr('right_arm', -3.8, 4.6, -3, 5.6, 4, 6, p['a'], bord=p['n']); r.lr('right_arm', -3.5, 8.4, -2.6, 5, 1.2, 5.2, p['t'])
+    # ledger and purse
+    r.b('body', 4, 9.6, -2.4, 2, 5.2, 4.4, 'cuir', (0, 0, -5)); r.b('body', 4.2, 10, -2, 2.2, 4.4, 3.6, 'ivoire', (0, 0, -5)); r.b('body', -6, 10.2, -1.6, 2, 3, 3, p['n'], (0, 0, 5)); H.bottes(r, p, 5)
+def guild_agent(r):
+    p = P['gu']; H.nez(r, p)
+    # smooth tall cowl, ring collar, spice respirator fed by a back tank
+    r.b('head', -4.9, -10.4, -4.4, 9.8, 3.4, 9.8, p['c']); r.b('head', -4.1, -11.6, -3.4, 8.2, 1.4, 8, p['c']); r.lr('head', -5.1, -7.4, -4.2, 1.2, 8, 9.2, p['a']); r.b('head', -4.8, -7.4, 4, 9.6, 8, 1.5, p['a'])
+    r.b('head', -4.8, -7.9, -5, 9.6, 1, 1.2, p['b']); r.b('head', -.6, -11.9, -4.8, 1.2, 4.4, 9.8, p['b'])
+    r.b('head', -2.6, -3, -5.5, 5.2, 3, 1.5, p['s']); r.b('head', -1.2, -2.4, -6.2, 2.4, 1.8, 1, p['m']); r.b('head', -.6, -1.9, -6.5, 1.2, .8, .6, p['l']); r.lr('head', -4.6, -2.4, -5.2, 2.4, 1.3, 1.3, p['m'])
+    r.b('body', -5.6, -1.8, -4, 11.2, 1.6, 8, p['s']); r.b('body', -5.2, -.6, -3.7, 10.4, 1.8, 7.4, p['c'], bord=p['n'])
+    r.b('body', -4.7, 1, -2.8, 9.4, 9.6, 5.6, p['a']); r.b('body', -1.8, 1.2, -3.3, 3.6, 10, .9, p['c'], bord=p['n']); r.b('body', -1.3, 2.2, -3.8, 2.6, 2.6, .9, p['n']); r.b('body', -.6, 2.9, -4.2, 1.2, 1.2, .7, p['l'])
+    r.b('body', -4.9, 8.6, -3, 9.8, 1.6, 6, p['b']); H.pans(r, p['c'], None, 11, 4, p['n']); H.cotes(r, p['a'], 10, p['b']); robe(r, p['a'], p['b'])
+    r.lr('right_arm', -4.8, -3.6, -3.2, 6, 2.6, 6.4, p['c'], (0, 0, -8), bord=p['n']); r.lr('right_arm', -3.8, -1.2, -2.8, 5, 6.4, 5.6, p['a']); r.lr('right_arm', -4.4, 5, -3.2, 6, 4.8, 6.4, p['a'], (0, 0, -3), bord=p['n']); r.lr('right_arm', -3.4, 9.6, -2.4, 4.8, 1.2, 4.8, p['s'])
+    r.b('body', -2.8, .6, 2.6, 5.6, 8.6, 3.4, p['m']); r.b('body', -1.4, 2, 5.6, 2.8, 5, .9, p['l']); r.b('body', -3.1, 1.4, 2.5, 6.2, 1, 3.8, p['s']); r.b('body', -3.1, 7, 2.5, 6.2, 1, 3.8, p['s'])
+def planetologist(r):
+    p = P['pl']; H.tete(r, p, 'co'); T.coupe(r, 2, 'hr_chat'); H.lunettes(r, p, True); tuyau(r, p)
+    # green hood lowered on the shoulders, field coat, sample tubes, probe and rolled map
+    r.b('body', -5.2, -2, -3.4, 10.4, 2.8, 7, p['b'], (4, 0, 0), bord=p['c']); r.b('body', -3.8, -2.6, 2.6, 7.6, 4.4, 2, p['b'])
+    r.lr('body', -4.7, .5, -2.9, 3.2, 9.4, 1, p['a']); r.b('body', -1.6, .5, -2.7, 3.2, 9, .8, p['b']); r.lr('body', -4.2, 2, -3.4, 2.2, 2.4, .9, p['t'])
+    r.b('body', -.6, 0, -3.5, 1.2, 11.4, .8, 'cuir', (0, 0, -42), (0, 5.6, 0)); H.ceinture(r, p)
+    for i in range(3): r.b('body', -3.4+i*1.3, 9.6, -4, .9, 2.6, .9, p['l'] if i != 1 else 'lueur_o'); r.b('body', -3.5+i*1.3, 9.1, -4.1, 1.1, .8, 1.1, p['s'])
+    r.lr('body', -4.8, 10.8, -2.9, 3, 7.6, .9, p['a'], anim='pan', force=.5, piv=(-3, 11, -2.6), bord=p['c']); H.cotes(r, p['a'], 7.4, p['c']); r.b('body', -4.4, 11, 2.2, 8.8, 7.6, .9, p['a'], anim='cape', force=.5, piv=(0, 11, 2.4), bord=p['c'])
+    H.manches(r, p); H.bottes(r, p); r.lr('right_leg', -2.5, 4.4, -3.3, 4.6, 2.4, 1.4, p['c'])
+    r.b('body', -3.6, 2, 2.4, 7.2, 7, 3, 'cuir'); r.b('body', -3.9, 4.2, 2.3, 7.8, 1, 3.4, p['s']); r.b('body', -4.6, -.2, 3.4, 9.2, 2, 2, 'ivoire'); r.b('body', 3.4, -7, 4, .9, 17, .9, p['m'], (0, 0, 6)); r.b('body', 3.6, -8.8, 3.5, 1.8, 2, 1.8, p['l'], (0, 0, 6))
+    r.b('left_arm', 2.6, 3.6, -2.4, 1.2, 3.2, 4.6, p['s']); r.b('left_arm', 3.2, 4.2, -1.6, .9, 2, 3, p['l'])
+def water_seller(r):
+    p = P['ws']; H.nez(r, p)
+    # wide blue turban with a hanging end, yoke of water jars
+    r.b('head', -5, -9.8, -4.9, 10, 2, 10.2, p['b'], (3, 0, 4)); r.b('head', -5.3, -8.3, -5.2, 10.6, 1.8, 10.6, p['c'], (0, 0, -4)); r.b('head', -4, -11, -3.8, 8, 1.6, 8, p['b'], (0, 0, 3)); r.b('head', -.9, -9.4, -5.8, 1.8, 1.8, 1, p['n'])
+    r.lr('head', -4.9, -6.8, -3, 1.1, 6.6, 7.6, p['b']); r.b('head', -4.7, -7, 4, 9.4, 7.2, 1.3, p['b']); r.b('head', 2.6, -1.2, 4.2, 2.2, 7, .8, p['b'], (8, 0, -6), bord=p['t'])
+    r.b('body', -4.9, -1.8, -3.5, 9.8, 2.8, 7, p['b'], (4, 0, 0)); r.lr('body', -4.7, .6, -2.9, 4.4, 9.4, 1, p['a']); r.b('body', -.7, .6, -3.1, 1.4, 9.4, .8, p['t'])
+    r.b('body', -.6, 0, -3.5, 1.2, 11.4, .8, 'cuir', (0, 0, -42), (0, 5.6, 0))
+    for i in range(3): r.b('body', -2.7+i*2, 6.2-i*2.2, -4.2, 1.5, 1.5, 1, p['n'])
+    r.b('body', -4.8, 8.6, -3.1, 9.6, 2.4, 6.2, p['b'], bord=p['c']); r.b('body', 1.6, 10.8, -3.6, 2, 6.4, .9, p['b'], anim='pan', force=.6, piv=(2.6, 10.8, -3.2), bord=p['t'])
+    H.pans(r, p['a'], p['a'], 10, 6.2, p['c']); H.cotes(r, p['a'], 9.4, p['c']); robe(r, p['a'], p['c']); H.manches(r, p, p['a'], p['t']); r.lr('right_leg', -2.6, 11, -3.6, 5, 1, 6.2, 'cuir')
+    # shoulder yoke and two jars at the back, water skin at the hip
+    r.b('body', -9, -.6, 3, 18, 1.2, 1.4, 'cuir'); r.lr('body', -4.6, 1.6, 2.6, 4.2, 6.6, 4, p['m']); r.lr('body', -4, .4, 3.2, 3, 1.4, 2.8, p['b']); r.lr('body', -4.8, 3.6, 2.5, 4.6, 1, 4.3, p['b'])
+    r.lr('body', -9.4, .4, 2.8, 2.6, 4.8, 2.4, p['m'], bord=p['b']); r.lr('body', -8.9, -.2, 3.2, 1.6, 1, 1.6, p['l'])
+    r.b('body', 4, 9.8, -2.2, 2.2, 4.4, 3.8, 'cuir', (0, 0, -6)); r.b('body', 4.6, 9, -.9, 1, 1.2, 1.2, p['n'], (0, 0, -6))
+def worm_master(r):
+    p = P['wm']; H.garde_fr(r, p); corps(r); H.nez(r, p)
+    # sand rider: open face, tied scarf, goggles up, maker hooks and rope on the back
+    r.b('head', -4.8, -9.4, -4.7, 9.6, 2.2, 9.8, p['a'], (3, 0, 0)); r.b('head', -5, -7.8, -5, 10, 1.1, 10.2, p['c']); r.lr('head', -4.9, -6.8, -2.6, 1.1, 5.4, 7, p['a']); r.b('head', -4.7, -7, 4, 9.4, 7.4, 1.3, p['a'])
+    r.b('head', -4.9, -1.2, -5, 9.8, 2.2, 9.8, p['c'], (4, 0, 0)); H.lunettes(r, p, True)
+    for s in (-1, 1): r.b('body', -.5, -9, 5+s*.5, 1, 22, 1, p['m'], (0, 0, 32*s), (0, 3, 5)); r.b('body', -.5 if s > 0 else -2.9, -9.6, 5+s*.5, 3.4, 1.2, 1, 'ivoire', (0, 0, 32*s), (0, 3, 5)); r.b('body', 2 if s > 0 else -2.9, -8.8, 5+s*.5, .9, 2.6, 1, 'ivoire', (0, 0, 32*s), (0, 3, 5))
+    r.b('body', 3.6, 8, -3, 2.6, 5, 5, 'ivoire2', (0, 0, -8)); r.b('body', 4.1, 9.4, -3.3, 2.4, 2.2, 5.6, 'cuir', (0, 0, -8))
+def fremen_naib(r):
+    p = P['na']; H.noble(r, p, 'fr'); corps(r); H.nez(r, p); capuche(r, p['t'], p['c']); tuyau(r, p)
+    r.b('body', -4.8, -1.4, -3.8, 9.6, 2.4, 4, p['a'], (4, 0, 0)); krys(r)
+def smuggler_boss(r):
+    p = P['ct']; H.soldat_ct(r, p); corps(r); H.nez(r, p); H.oreilles(r, p); T.coupe(r, 1, 'hr_noir')
+    # eye patch, red neck scarf, long leather coat
+    r.b('head', -4.6, -6.6, -4.7, 9.2, .9, 9.2, p['s'], (0, 0, 8)); r.b('head', 1, -5.2, -5, 2.8, 2.4, 1, p['s']); r.b('head', -4.9, -.8, -5, 9.8, 2.2, 9.8, 'na_brique', (6, 0, 0)); r.b('body', -3.4, .6, -4.2, 3, 3.4, .8, 'na_brique', (0, 0, 14))
+    r.lr('body', -4.9, 10.8, -2.9, 3.2, 8.6, .9, p['a'], anim='pan', force=.4, piv=(-3, 11, -2.6), bord=p['c']); H.cotes(r, p['a'], 8.6, p['c'])
+def smuggler_contact(r):
+    p = P['cb']; H.civil(r, p, 'ct'); corps(r); H.nez(r, p); capuche(r, p['b'], p['c']); r.b('head', -4.6, -2.6, -5.1, 9.2, 3, 1, p['s'])
+    r.b('body', -5.3, -2, -3.4, 10.6, 3.6, 7, p['b'], (3, 0, 0), bord=p['c']); r.b('body', -5, 0, 2.6, 10, 17, .9, p['b'], (5, 0, 0), (0, 0, 2.8), 'cape', bord=p['c'])
+    r.lr('right_arm', -4.6, -3.4, -3.1, 5.6, 4.4, 6.2, p['b'], (0, 0, -8), bord=p['c']); r.b('body', -1, .4, -4, 2, 1.6, .9, 'c_cuivre')
+def atreides_officer(r):
+    p = P['at']; H.soldat_at(r, p); corps(r); H.nez(r, p); H.oreilles(r, p); T.coupe(r, 1, 'cheveu')
+    r.b('body', -5, -2.4, -3, 10, 1.8, 6.4, p['a'], bord=p['n']); r.lr('right_arm', -5, -4, -3.5, 6.2, 1, 7, p['n'], (0, 0, -8)); r.b('body', -3.4, 1.4, -4.6, 1.6, 1.6, .8, p['n']); r.b('body', 1.4, 1.2, -4.8, 2.2, 1, .8, p['n'])
+def harkonnen_officer(r):
+    from relief_pillards import torse_h, bras_h, tabard, flancs, jambes_h, dos_h, cape_h
+    p = P['hk']; torse_h(r); bras_h(r); dos_h(r); tabard(r); flancs(r); jambes_h(r); cape_h(r, 8.6, 18, z=5); corps(r); H.tete(r, p, 'hk')
+    # rank: high collar, burgundy sash and lacquered throat plate
+    r.b('body', -5.4, -3.6, 1.8, 10.8, 4, 1.1, p['a'], (-12, 0, 0), (0, 0, 2.4), bord=p['n']); r.lr('body', -5.6, -3, -1.6, 1.1, 3.6, 4.6, p['a'], (0, 0, -10), bord=p['n'])
+    r.b('body', -.9, -1, -4.8, 1.9, 12.4, .8, p['n'], (0, 0, 40), (0, 4.8, 0)); r.b('body', -1.4, .2, -5.1, 2.8, 2, .9, p['m'])
+def sardaukar_bashar(r):
+    p = P['co']; H.soldat_co(r, p); corps(r); H.nez(r, p); H.oreilles(r, p); T.coupe(r, 0, 'hr_gris')
+    # black officer cap with gold band, gold shoulder boards
+    r.b('head', -5, -10.6, -4.8, 10, 2.6, 10, p['s']); r.b('head', -4.8, -8.2, -4.8, 9.6, 1, 9.6, p['n']); r.b('head', -4.4, -7.4, -6.6, 8.8, .8, 2.4, p['s']); r.b('head', -1, -10.4, -5.4, 2, 2.2, 1, p['n'])
+    r.lr('right_arm', -4.8, -4.2, -3.3, 5.8, 1, 6.6, p['n'], (0, 0, -8)); r.b('body', -.8, -1, -4.8, 1.7, 12, .8, p['b'], (0, 0, -40), (0, 4.8, 0), bord=p['n'])
+def reverend_mother(r): H.bg_robe(r, P['bg'], True); r.p = [q for q in r.p if q['m'] != 'lueur_b']; H.nez(r, P['bg'])
+def sister_a(r): H.bg_robe(r, P['bg'])
+def sister_b(r):
+    p = P['bg']; H.bg_robe(r, p); r.p = [q for q in r.p if not (q['o'] == 'head' and q['m'] in (p['t'], p['c'], 'lueur_b'))]
+    H.nez(r, p); r.lr('head', -4.5, -7.4, -4.7, 1.8, 5.6, 1.2, 'hr_auburn'); r.b('head', -4.4, -7.8, -4.8, 8.8, 1.3, 1.2, 'hr_auburn')
+
+# name of the preset -> (drawing, palette, class of the base paint, blue spice eyes, woman)
+GENS = dict(choam_factor=(choam_factor, 'cf', 'civil', 0, 0), guild_agent=(guild_agent, 'gu', 'civil', 1, 0), planetologist=(planetologist, 'pl', 'civil', 1, 0),
+  water_seller=(water_seller, 'ws', 'civil', 1, 0), worm_master=(worm_master, 'wm', 'garde', 1, 0), fremen_naib=(fremen_naib, 'na', 'noble', 1, 0),
+  smuggler_boss=(smuggler_boss, 'ct', 'garde', 0, 0), smuggler_contact=(smuggler_contact, 'cb', 'civil', 0, 0), atreides_officer=(atreides_officer, 'at', 'garde', 0, 0),
+  harkonnen_officer=(harkonnen_officer, 'hk', 'garde', 0, 0), sardaukar_bashar=(sardaukar_bashar, 'co', 'garde', 0, 0),
+  reverend_mother=(reverend_mother, 'bg', 'noble', 1, 1), sister_a=(sister_a, 'bg', 'civil', 0, 1), sister_b=(sister_b, 'bg', 'civil', 0, 1))
+def job(nom): return nom.replace('_', '')  # the marker only accepts [a-z]+
+
+def peau(nom):
+    _, h, cl, bleu, fem = GENS[nom]
+    im = H.base('hk' if h == 'hk' else h, cl, 'a', bool(fem))
+    if bleu:
+        for x, c in ((10, (30, 88, 200)), (13, (30, 88, 200)), (9, (74, 130, 220)), (14, (74, 130, 220))): im.putpixel((x, 12), c+(255,))
+    return im
+
+def ecrire(reliefs, mc):
+    """reliefs, base textures; returns the entry of _regles.json"""
+    for nom, (f, *_) in GENS.items():
+        r = R('pn_'+job(nom)); f(r); r.ecrit(reliefs); im = peau(nom)
+        for d in mc:
+            os.makedirs(f'{d}/textures/entity/citizen/pnj', exist_ok=True); im.save(f'{d}/textures/entity/citizen/pnj/{job(nom)}male1.png')
+    return dict(defaut='pn_choamfactor', **{job(n): 'pn_'+job(n) for n in GENS})
+
+if __name__ == '__main__':
+    a = sys.argv[1:]; reliefs, mc = a[0].split(','), a[1].split(',')
+    e = ecrire(reliefs, mc)
+    for d in reliefs:
+        f = d+'/relief/_regles.json'; g = json.load(open(f)); g['citoyens']['pnj'] = e; json.dump(g, open(f, 'w'), indent=1)
+    if '--preview' in a:
+        import numpy as np, apercu_relief as A
+        from PIL import Image
+        i = a.index('--preview'); yaws = [float(a[i+2])] if len(a) > i+2 else [28, 208]; o = lambda f: np.array(Image.open(f).convert('RGBA')); L = []
+        for y in yaws:
+            for n in GENS:
+                k = 'pn_'+job(n); L.append(A.rendu(o(f'{mc[0]}/textures/entity/citizen/pnj/{job(n)}male1.png'), [(json.load(open(f'{reliefs[0]}/relief/{k}.json')), o(f'{reliefs[0]}/textures/relief/{k}.png'))], y, 8))
+        w, h = L[0].size; s = Image.new('RGB', (w*7, h*((len(L)+6)//7)))
+        for j, x in enumerate(L): s.paste(x, (j % 7*w, j//7*h))
+        s.save(a[i+1])

@@ -298,6 +298,23 @@
    "child": "bg_enfant",
    "citizen": "bg_civil",
    "settler": "bg_civil"
+  },
+  "pnj": {
+   "defaut": "pn_choamfactor",
+   "choamfactor": "pn_choamfactor",
+   "guildagent": "pn_guildagent",
+   "planetologist": "pn_planetologist",
+   "waterseller": "pn_waterseller",
+   "wormmaster": "pn_wormmaster",
+   "fremennaib": "pn_fremennaib",
+   "smugglerboss": "pn_smugglerboss",
+   "smugglercontact": "pn_smugglercontact",
+   "atreidesofficer": "pn_atreidesofficer",
+   "harkonnenofficer": "pn_harkonnenofficer",
+   "sardaukarbashar": "pn_sardaukarbashar",
+   "reverendmother": "pn_reverendmother",
+   "sistera": "pn_sistera",
+   "sisterb": "pn_sisterb"
   }
  }
 }

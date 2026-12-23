@@ -12205,6 +12205,62 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/undertakerm
 hash = "849939e20f68edeb85c305cee3a33c34ffe33480c665fd6bb68f68ca909a6355"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/atreidesofficermale1.png"
+hash = "540015008439e1cbda6baa2da207729447b8e36e19f8a1f71c603b663bd40213"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/choamfactormale1.png"
+hash = "367f505b0864f31c0d0d4cd9e43e2099a38622421c4640539bc7c2a1f34d7aaf"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/fremennaibmale1.png"
+hash = "b26e69f75b61d03631338234a5e3ca885adcacf27c41461c3846f8c74b4743f9"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/guildagentmale1.png"
+hash = "75f6e481f4bd008bbe8ef50e10652e0b88a9ebbd89f1f9244893da16a77fe660"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/harkonnenofficermale1.png"
+hash = "7a3150960e55540a6d6bb13bd6bcee90797dc6a3e109a6767a3f77cd03243b78"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/planetologistmale1.png"
+hash = "f0a34e5efea1202c512adf6863fc8388cfdc1324a08e00982c5a99e3406df668"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/reverendmothermale1.png"
+hash = "42362f9cb54ec3971399fff7220ed6b3e157bc120c8fae97f69dcf574f49a717"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/sardaukarbasharmale1.png"
+hash = "32e9b2b8430f0931d581247a7c09fe72d9a52302a2897c3e8728149abaaa4cee"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/sisteramale1.png"
+hash = "c776d6a4e9b496995db8292e932ca07384acbf30d12d1f33ac8a375adce851dd"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/sisterbmale1.png"
+hash = "c776d6a4e9b496995db8292e932ca07384acbf30d12d1f33ac8a375adce851dd"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/smugglerbossmale1.png"
+hash = "fe618bfa135f3691b26527fefab4dd5d695e1df85e7b913a5dc736f1b14c5844"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/smugglercontactmale1.png"
+hash = "591a314946fa2f0a6a8337f152a4d4a198e552fe1b6b50db67147f66143c7353"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/watersellermale1.png"
+hash = "07d027cbcaeb222a5504d873d1c84a765539e8b508506b5fad56c6d00f4b48cd"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/wormmastermale1.png"
+hash = "4dd5e0ec53c9623882495a54858376ab5836dc0c44d8d6675e26d49b1c4be045"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/raiders/barbarian1.png"
 hash = "69c8f250a8c04ce0c9b40d9645e09fbc7b97f60249448de092bd0e8cee910071"
 
@@ -13206,59 +13262,59 @@ hash = "a9396d8d9f6f2ff59a964afd5f58029676fe3c4d8a99e033e7a4faab3fd4819a"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/atreides_officer.npc.snbt"
-hash = "151b667e26a686eeaf9ffc770bbebcb9259c571f933d9ce4a5ecb55161b01399"
+hash = "8083fafa786fdfa0987ad2202e8b0236514a06794c55f59185c827ddef79b81e"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/choam_factor.npc.snbt"
-hash = "7c2a4ba225f6295abb792b5b5ebd806ab4d4235d74cd03f1e2231f120e20d5d6"
+hash = "0597e1e3ab4fd65486fd96ca939b1c0523a8969a1ffac3863c9dd195ed2e3847"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/fremen_naib.npc.snbt"
-hash = "00f57a19c8ef14e1ee9715e16e92a353c1fdfe75aad4d3e5a797b51c301da446"
+hash = "ac2675a01261b5d8adea60476c257e4514d6a4cf340a86d997d3d9f3ae1ae8c6"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/guild_agent.npc.snbt"
-hash = "956dd9ea1c8723e879394ccbbcd87d05ca0f0b5c4d9fc0a23d65cb9de1cf1c69"
+hash = "0569cde4e79ae9b8e083aaae2adc755a2b2675419e1937d205db4cc8d268c35b"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/harkonnen_officer.npc.snbt"
-hash = "47905ae33be822b313f7111b38b8e0ca82b07c9ebb7cb112d218298a2ce5cccc"
+hash = "7d7c71a7a055e421a74ee20d961f61f5e70ca810518e75762a3c8ca059032088"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/planetologist.npc.snbt"
-hash = "7cd52088501ac525d1b9f624e8e4c0e776dabda2e4f500d9ea4986cd400bd5fd"
+hash = "35704bf35585e0155ab958bdfce302496a5c1d87581520849f9e2bd1be141d31"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/reverend_mother.npc.snbt"
-hash = "4dfced599ee0fdf217d896c6529d0c3edcffeb10a7e41f1c144c16073be69795"
+hash = "d4e741b7a7efa95af18f78bcac9e0fbf3b22897fa022308052d8fadc9e8f72f1"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/sardaukar_bashar.npc.snbt"
-hash = "60f88b63c02a77033a380a861216e6df501936dfd45ef4970d271c53847e8e17"
+hash = "a7000fb0a6f4858413b762d1b49413efce9e291f722b29b3b7064e639eca337b"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/sister_a.npc.snbt"
-hash = "1a1421068326098a9e2f9b9482c6ed6257ea748d8df1d1d8665375110c5369d5"
+hash = "04d099690b70e56e4d93b65bd3caa71cd19d0a133511172da316d3bf6cba8b7c"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/sister_b.npc.snbt"
-hash = "ca4e02fd98061b4621b8c27b8321a5b4c16deba7cbce6304ae640c6f128ed7c0"
+hash = "3828107bac3ed0f8761bcda1c81075b983cfe765ae5ef64d449436e227956ee5"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/smuggler_boss.npc.snbt"
-hash = "9e5bc4e6aba40dfc8934d42159af2acd955f04303379c6befbc686aa5f6b578c"
+hash = "9331fb48a19e769e4e3bd4857069543f18a625faac238c479832ffcf20559f08"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/smuggler_contact.npc.snbt"
-hash = "ba00d7146ddf99af5002cac6021f9de831f241731564d6ca8c3b7027f4626c4c"
+hash = "361191446eb92239b6c7b69f27dac7b80858b975d36560e4ddf39ec53430c424"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/water_seller.npc.snbt"
-hash = "f42950dd4ad6db87b1a550884224512ce52e8552bf1d691c1b3d95ef655b58fd"
+hash = "18e990a5008623cefb427121f47819feca6367ea2b463c9e198014cc570d98e9"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/worm_master.npc.snbt"
-hash = "ed55a56faa13445cbab403d5aeff5912f4f1fcfe10bf76df07a71d0cd8926f80"
+hash = "62a3542555042c789926c79b6ee816003b22b59b74e8c33e31801039e341f63f"
 
 [[files]]
 file = "kubejs/data/dunemm/legendarysurvivaloverhaul/temperature/items/stillsuit_boots.json"
@@ -13647,6 +13703,10 @@ hash = "706c90d0e30fb4d6fbe7beaa2e7f9f2a6348994b6f62efef4955823d5363edb8"
 [[files]]
 file = "kubejs/server_scripts/dune_imperium.js"
 hash = "14b37a9936dc4da3208ac7348ab416ab42318da1a4d8ccb3642374a03da685da"
+
+[[files]]
+file = "kubejs/server_scripts/dune_npcs.js"
+hash = "5c0fb74cda5b18f306dce7a97f46e3d5313de15d2f4d71c6ee0932d2954d2d6e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_pillards.js"

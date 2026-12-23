@@ -1,9 +1,14 @@
 # Named NPCs (Easy NPC)
 
-Eleven original 64x64 player-format skins with ready-made Easy NPC presets. Generator:
+Fourteen original 64x64 player-format skins with ready-made Easy NPC presets. Generator:
 `python tools/pnj_skins_dune.py [--preview out.png]` (skins in `server/kubejs/assets/dune/textures/entity/npc/`,
 presets in `server/kubejs/data/dune_peuples/easy_npc/preset/humanoid/`). Skins are client assets (they travel with
 the pack); presets are server data (`/reload` after changing them).
+
+In game the players see the relief clothes, in the same style as the House people: `tools/pnj_dune.py` draws one unique
+outfit per person (`python tools/pnj_dune.py <assets/dune_pillards> <assets/minecolonies> [--preview out.png]`). The preset
+name carries the marker `dune:pnj/<job>`; `dune_npcs.js` adds it to the NPCs already placed in older worlds. The flat skin
+is only the fallback. A new NPC needs both a skin and an entry in `GENS`.
 
 Each preset gives a named, invulnerable, persistent humanoid NPC that looks at players. Each carries the tag
 `dune_npc_<name>`, which scripts use to recognise it.

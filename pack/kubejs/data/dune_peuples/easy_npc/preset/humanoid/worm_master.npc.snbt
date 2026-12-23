@@ -1,5 +1,5 @@
 {PresetMetadata:{access:"INTERNAL",author:"Arrakis Colonies",category:"fremen",created:1L,description:"Fremen Worm Master",entityTypeId:"easy_npc:humanoid",modified:1L,name:"Fremen Worm Master",variantType:"STEVE",version:"1.0.0"},
- data:{ArmorDropChances:[0f,0f,0f,0f],ArmorItems:[{},{},{},{}],CanPickUpLoot:0b,CustomName:'{"translate":"entity.dune.npc_worm_master"}',CustomNameVisible:1b,
+ data:{ArmorDropChances:[0f,0f,0f,0f],ArmorItems:[{},{},{},{}],CanPickUpLoot:0b,CustomName:'{"translate":"entity.dune.npc_worm_master","insertion":"dune:pnj/wormmaster"}',CustomNameVisible:1b,
   EasyNPCVersion:3,HandDropChances:[0f,0f],HandItems:[{},{}],Invulnerable:1b,
   ObjectiveData:{ObjectiveDataSet:[{Type:"LOOK_AT_RESET"},{Type:"LOOK_AT_PLAYER"},{Type:"LOOK_AT_MOB"}]},PersistenceRequired:1b,
   Tags:["dune_npc_worm_master"],

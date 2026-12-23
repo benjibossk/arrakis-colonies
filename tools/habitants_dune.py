@@ -380,6 +380,7 @@ if __name__ == '__main__':
             n += 1
         print(maison, n, 'textures')
     import tetes_dune; tetes_dune.ecrire_tetes(P, MAISONS.values(), CL, reliefs)
+    import pnj_dune; regles['citoyens']['pnj'] = pnj_dune.ecrire(reliefs, mc)  # named NPCs
     for d in reliefs: json.dump(regles, open(d+'/relief/_regles.json', 'w'), indent=1)
     if len(sys.argv) > 4:
         os.makedirs(sys.argv[4], exist_ok=True)

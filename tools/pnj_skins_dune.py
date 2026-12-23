@@ -593,7 +593,8 @@ EXTRA = {'choam_factor': trade(CHOAM_OFFERS), 'water_seller': trade(WATER_OFFERS
 
 def preset(name, label, category):
     q = json.dumps
-    custom = json.dumps({'translate': 'entity.dune.npc_' + name}, separators=(',', ':'))
+    # the insertion is the marker read by PnjRenderer (dune_pillards): it draws the relief made by tools/pnj_dune.py
+    custom = json.dumps({'translate': 'entity.dune.npc_' + name, 'insertion': 'dune:pnj/' + name.replace('_', '')}, separators=(',', ':'))
     return (
         f'{{PresetMetadata:{{access:"INTERNAL",author:"Arrakis Colonies",category:{q(category)},created:1L,'
         f'description:{q(label)},entityTypeId:"easy_npc:humanoid",modified:1L,name:{q(label)},variantType:"STEVE",version:"1.0.0"}},\n'
