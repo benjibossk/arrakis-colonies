@@ -88,6 +88,7 @@ A separate late-game style: Atreides stone with Fremen carving, unlocked by the 
 | Style | Content | Files |
 |---|---|---|
 | House Atreides - Arrakis | all huts, every level, plus the mine galleries and the supply camp (255 plans; no supply ship, there is no sea) | `mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards/atreides_arrakis/` |
+| House Atreides - Caladan | all huts, every level, plus the mine galleries and the supply camp (255 plans; no supply ship). Two families: a heavy grey castle on the mossy sea cliff (civic, learning, war) and steep triangular timber huts in rust, verdigris and lichen (homes, trades, stores, farms) | `mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards/atreides_caladan/` |
 
 - Rule: the top level has the shape seen in the films, the levels below are the steps towards it, each with its own silhouette.
 - The plans are generated, never edited by hand: `python -X utf8 tools/colony_styles.py mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards atreides_arrakis`, then rebuild the mod.
