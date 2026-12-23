@@ -89,6 +89,8 @@ A separate late-game style: Atreides stone with Fremen carving, unlocked by the 
 |---|---|---|
 | House Atreides - Arrakis | all huts, every level, plus the mine galleries and the supply camp (255 plans; no supply ship, there is no sea) | `mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards/atreides_arrakis/` |
 
+**Fremen - Sietch** (`fremen_sietch`, generator `tools/colony_house_fremen.py`, 255 plans in `mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards/fremen_sietch/`): the Fremen build nothing, they dig. From the outside every hut is a natural rock with sand at its feet, a crack for a door, a few oval holes and a wind trap; side by side the huts read as one ridge. The shape of the rock changes with the kind of hut (mesa, fin, crater, spires, hoodoo, dune-worn back). The work is inside: carved halls with banded walls and pillars, a shaft of light, lit niches, hangings and a basin of water. A new level digs a wider and deeper cave and the rock grows over the plot. The caves stay above ground level, because digging below it is not tested with the builder.
+
 - Rule: the top level has the shape seen in the films, the levels below are the steps towards it, each with its own silhouette.
 - The plans are generated, never edited by hand: `python -X utf8 tools/colony_styles.py mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards atreides_arrakis`, then rebuild the mod.
 - A pack named "House X - Planet" is recognised by `dune_colonies.js`, which gives the colony to House X.
