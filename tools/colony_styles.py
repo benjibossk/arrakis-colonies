@@ -6,6 +6,7 @@ Every file goes through check() before it is written."""
 import gzip, json, os, re, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nbtrw
+import colony_huts
 
 SUB, SOLID, AIR = 'structurize:blocksubstitution', 'structurize:blocksolidsubstitution', 'minecraft:air'
 DIR = {'north': (0, -1), 'south': (0, 1), 'west': (-1, 0), 'east': (1, 0)}
@@ -15,7 +16,7 @@ OPP = {'north': 'south', 'south': 'north', 'west': 'east', 'east': 'west'}
 class Plan:
     def __init__(s, hut, path, block, sx, sz, anchor):
         s.hut, s.path, s.block, s.sx, s.sz, s.anchor = hut, path, block, sx, sz, anchor
-        s.b, s.te, s.tags, s.beds, s.racks = {}, {}, {}, 0, 0
+        s.b, s.te, s.tags, s.beds, s.racks, s.pens, s.childs = {}, {}, {}, 0, 0, [], set()
         s.fill(0, 0, 0, sx - 1, 0, sz - 1, SOLID)
 
     def set(s, x, y, z, st):
@@ -87,7 +88,7 @@ def parse(st):
 
 
 def write(p, level, pack, out):
-    ax, ay, az = p.anchor; name = p.path.split('/')[-1] + str(level); path = f'{p.path}{level}.blueprint'
+    ax, ay, az = p.anchor; name = p.path.split('/')[-1] + (str(level) if level else ''); path = f'{p.path}{level or str()}.blueprint'
     pal, idx, ids = [], {}, []
     for y in range(p.sy):
         for z in range(p.sz):
@@ -99,7 +100,8 @@ def write(p, level, pack, out):
     prov = {'corner1': xyz(-ax, -ay, -az), 'corner2': xyz(p.sx - 1 - ax, p.sy - 1 - ay, p.sz - 1 - az), 'pack': [8, pack], 'path': [8, path], 'schematicName': [8, name],
             'posTagMap': [9, (10, [{'tagPos': xyz(x - ax, y - ay, z - az), 'tagNameList': [9, (10, [{'tagName': [8, t]} for t in ts])]} for (x, y, z), ts in p.tags.items()])]}
     te = dict(p.te)
-    te[p.anchor] = {'id': [8, 'minecolonies:colonybuilding'], 'type': [8, f'minecolonies:{p.hut}'], 'pack': [8, pack], 'path': [8, path], 'mirror': [1, 0], 'rotation': [1, 0], 'colony': [3, 0],
+    if not p.hut: te[p.anchor] = {'id': [8, 'structurize:tagsubstitution'], 'blueprintDataProvider': [10, prov]}
+    else: te[p.anchor] = {'id': [8, 'minecolonies:enchanter' if p.hut == 'enchanter' else 'minecolonies:colonybuilding'], 'type': [8, f'minecolonies:{p.hut}'], 'pack': [8, pack], 'path': [8, path], 'mirror': [1, 0], 'rotation': [1, 0], 'colony': [3, 0],
                     'inventory': empty(27), 'version': [3, 0], 'inWarehouse': [1, 0], 'blueprintDataProvider': [10, prov]}
     tes = [{**t, 'x': [2, x], 'y': [2, y], 'z': [2, z]} for (x, y, z), t in te.items()]
     mods = sorted({e['Name'][1].split(':')[0] for e in pal} - {'minecraft', 'structurize'})
@@ -111,7 +113,7 @@ def write(p, level, pack, out):
 
 
 # ---------------------------------------------------------------- checks
-THIN = re.compile(r'air$|substitution$|ladder|_door|banner|torch|carpet|lamp|button|lantern')
+THIN = re.compile(r'air$|substitution$|ladder|_door|banner|torch|carpet|lamp|button|lantern|pressure_plate|_gate$')
 def check(p, level):
     bad = []
     g = lambda c: p.b.get(c, SUB)
@@ -134,7 +136,7 @@ def check(p, level):
     near = lambda c: any((c[0] + a, c[1] + d, c[2] + b) in seen for a, b in DIR.values() for d in (0, 1, -1))
     for c, st in p.b.items():
         x, y, z = c; n = st.split('[')[0]
-        if any(k in n for k in ('rack', 'blockhut', '_bed')) and not near(c): bad.append(f'unreachable {n} {c}')
+        if any(k in n for k in ('minecoloniesrack', 'blockhut', '_bed')) and not near(c) and c not in p.childs: bad.append(f'unreachable {n} {c}')
         if 'half=lower' in st and 'half=upper' not in g((x, y + 1, z)): bad.append(f'cut door {c}')
         if '_door' in n and 'half=lower' in st and c not in seen: bad.append(f'door not reachable {c}')
         if 'part=foot' in st:
@@ -143,16 +145,17 @@ def check(p, level):
         if 'ladder' in n or 'wall_banner' in n or 'wall_torch' in n:
             d = DIR[OPP[re.search(r'facing=(\w+)', st)[1]]]
             if walk((x + d[0], y, z + d[1])): bad.append(f'{n} without wall {c}')
-        if 'lantern' in n and walk((x, y + (1 if 'hanging=true' in st else -1), z)): bad.append(f'floating lantern {c}')
-        if re.search(r':(sand|gravel|red_sand|.*concrete_powder)$', n): bad.append(f'falling block {c}')
+        if 'lantern' in n and walk((x, y + (1 if 'hanging=true' in st else -1), z)) and 'solid' not in g((x, y + 1, z)): bad.append(f'floating lantern {c}')
+        if re.search(r':(sand|gravel|red_sand|.*concrete_powder)$', n) and walk((x, y - 1, z)) and 'solid' not in g((x, y - 1, z)): bad.append(f'falling block {c}')
     if p.beds < {'home': level, 'guardtower': 1}.get(p.hut, 0): bad.append(f'beds {p.beds}')
     if p.hut == 'builder' and p.racks < level: bad.append(f'racks {p.racks}')
-    return bad
+    return bad + colony_huts.rules(p, level, lambda b: bool(THIN.search(b.split('[')[0])) and 'solid' not in b)
 
 
 # ---------------------------------------------------------------- House Atreides: battered masses, one skin per planet
 class Atreides:
     """Shared drawing of the House. Every wall leans inwards; the subclasses give the slope, the roof, the portal and the materials."""
+    Plan = Plan
     KEEP = 99                                                          # slope value of a vertical face
     WIN = (5, 6)                                                       # layers of the ground floor windows
     HUTS_K = (2, 3, 3, 3)                                              # layers per one block of setback: north, south, west, east
@@ -284,7 +287,7 @@ class Atreides:
     HUTS = [(builder, 5), (residence, 5), (guardtower, 5)]
 
 
-class AtreidesArrakis(Atreides):
+class AtreidesArrakis(colony_huts.Town, Atreides):
     """Arrakeen: monumental sand-coloured masses, louvred wedges over a shadow joint, terraces and blades. No battlements, no courtyards."""
     id, name = 'atreides_arrakis', 'House Atreides - Arrakis'
     desc = 'House Atreides on Arrakis: great leaning masses of pale concrete, terraces, deep slits and long green hangings.'
@@ -413,6 +416,9 @@ class AtreidesArrakis(Atreides):
         if n >= 5: s.joint(p, r, y + 4); s.palace(p, r, y + 5, 7)
 
 
+AtreidesArrakis.HUTS = Atreides.HUTS + colony_huts.huts(AtreidesArrakis)
+
+
 class AtreidesCaladan(Atreides):
     """Caladan: wet grey stone, heavy sloped feet, round wooden doors, wide tiered slate roofs, timber inside."""
     id, name = 'atreides_caladan', 'House Atreides - Caladan'
@@ -478,7 +484,7 @@ if __name__ == '__main__':
         h = H(); out = f'{sys.argv[1]}/{hid}'; os.makedirs(out, exist_ok=True); n = 0
         for f, levels in H.HUTS:
             size = set()
-            for lv in range(1, levels + 1):
+            for lv in range(1, levels + 1) if levels else (0,):              # 0 = a file without level: gallery, camp
                 p = f(h, lv); size.add((p.sx, p.sz, p.anchor)); bad = check(p, lv)
                 for b in bad: print('ERROR', p.path, lv, b)
                 errors += len(bad); write(p, lv, h.name, out); n += 1
