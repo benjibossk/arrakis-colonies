@@ -219,7 +219,7 @@ const construireCamp = (s, dim, x, z, id, f) => {
 const DUNE_SOEURS_OFFRES = [['dunemm:spice', 4, 'dune:literjon', 1], ['dunemm:spice', 6, 'minecraft:golden_apple', 1],
   ['dune:solari', 8, 'minecraft:experience_bottle', 8], ['dune:solari', 4, 'minecraft:honey_bottle', 3], ['dunemm:spice', 3, 'minecraft:book', 4]]
   .map(o => `{buy:{id:"${o[0]}",count:${o[1]}},sell:{id:"${o[2]}",count:${o[3]}},maxUses:16,rewardExp:0b}`).join(',')
-const soeur = (pos, mere, tag) => `summon minecraft:villager ${pos} {CustomName:'{"translate":"dune.npc.${mere ? 'reverend_mother' : 'sister'}","color":"light_purple"}',` +
+const soeur = (pos, mere, tag) => `summon minecraft:villager ${pos} {CustomName:'{"translate":"dune.npc.${mere ? 'reverend_mother' : 'sister'}","color":"light_purple","insertion":"dune:benegesserit/${mere ? 'noble' : 'citizen'}"}',` +
   `Tags:["bene_gesserit"${mere ? ',"dune_capitaine"' : ''},${tag}],PersistenceRequired:1b,Xp:250,` +
   `VillagerData:{profession:"minecraft:cleric",type:"minecraft:desert",level:5}${mere ? `,Offers:{Recipes:[${DUNE_SOEURS_OFFRES}]}` : ''}}`
 
