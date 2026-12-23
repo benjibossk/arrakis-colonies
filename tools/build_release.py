@@ -55,7 +55,8 @@ FORBIDDEN_PATHS = [
     r"assets/minecraft/textures/entity/(?!illager/(pillager|vindicator|evoker|ravager)\.png$)",
     r"assets/sandworm_mod/",
     r"assets/dune_pillards/textures/entity/citizen/",
-    r"(^|/)blueprints/",
+    # our own building styles (tools/colony_styles.py) ship inside dune-pillards, any other plan is derived
+    r"(^|/)blueprints/(?!dune_pillards/)",
 ]
 SECRET_PATTERNS = {
     "credential": r"(?i)(password|passwd|api[_-]?key|secret|token)[\"']?[ \t]*[:=][ \t]*[\"']?[A-Za-z0-9_\-]{8,}",

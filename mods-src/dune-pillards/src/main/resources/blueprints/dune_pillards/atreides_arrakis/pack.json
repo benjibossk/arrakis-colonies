@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "pack-format": "1",
+  "name": "House Atreides - Arrakis",
+  "desc": "House Atreides on Arrakis: great leaning masses of pale concrete, terraces, deep slits and long green hangings.",
+  "authors": [
+    "Arrakis Colonies"
+  ],
+  "mods": [
+    "structurize",
+    "minecolonies",
+    "dunemm",
+    "create",
+    "createdeco"
+  ],
+  "icon": "atreides_arrakis.png"
+}

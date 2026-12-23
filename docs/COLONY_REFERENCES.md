@@ -83,6 +83,18 @@ A separate late-game style: Atreides stone with Fremen carving, unlocked by the 
 - **Inside:** one large hangar with a machine in the centre and light through holes in the roof; low red and amber bar with round tables.
 - **Landmarks:** canyon town, hidden hangar, spice den.
 
+## Delivered styles
+
+| Style | Content | Files |
+|---|---|---|
+| House Atreides - Arrakis | all huts, every level, plus the mine galleries and the supply camp (255 plans; no supply ship, there is no sea) | `mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards/atreides_arrakis/` |
+
+- Rule: the top level has the shape seen in the films, the levels below are the steps towards it, each with its own silhouette.
+- The plans are generated, never edited by hand: `python -X utf8 tools/colony_styles.py mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards atreides_arrakis`, then rebuild the mod.
+- A pack named "House X - Planet" is recognised by `dune_colonies.js`, which gives the colony to House X.
+- Arrakis has no stone, limestone or clay: the sandstone stonecutting recipes in `dune_immersion.js` make the wall blocks available on the spot.
+- MineColonies places a named grave only when a citizen dies, so an empty graveyard is normal.
+
 ## Landmark list
 
 | Landmark | House | Use proposed |

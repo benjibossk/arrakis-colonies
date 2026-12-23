@@ -144,6 +144,13 @@ ServerEvents.recipes(e => {
   // Spice fibres, as in the books: stillsuits and literjons had no renewable source at all
   make('plastic_fibers', '4x dunemm:plastic_fibers', [spice, '2x minecraft:string'])
   make('water_bucket', 'minecraft:water_bucket', ['minecraft:bucket', '4x minecraft:packed_ice'])
+  // Plascrete: the House building styles are cut from the rock of Arrakis, which has no stone, limestone or clay.
+  // Polished andesite, not raw: raw andesite would give free andesite alloy
+  let rock = ['dunemm:arrakis_sandstone', 'dunemm:arrakis_deepslate_sandstone', 'minecraft:sandstone']
+  let cuts = { limestone: 'create:limestone', polished_cut_limestone: 'create:polished_cut_limestone', smooth_stone: 'minecraft:smooth_stone',
+    polished_andesite: 'minecraft:polished_andesite', terracotta: 'minecraft:terracotta' }
+  Object.keys(cuts).forEach(k => e.stonecutting(cuts[k], rock).id('dune_immersion:cut_' + k))
+  make('coarse_dirt', '4x minecraft:coarse_dirt', ['4x #minecraft:sand', 'minecraft:bone_meal'])
   smelt('quartz', 'minecraft:quartz', 'minecraft:diorite')
   smelt('leather', 'minecraft:leather', 'minecraft:rotten_flesh')
 })
