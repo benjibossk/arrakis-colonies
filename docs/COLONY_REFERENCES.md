@@ -1,0 +1,100 @@
+# Colony architecture sheets
+
+What each House builds, per planet. Observed on stills, set photos and concept art from the three films, the series Dune: Prophecy and the game Dune: Awakening. Those images are private working references and are never shipped; every blueprint is original.
+
+Rules for all styles:
+
+- One style per House **and per planet** (decided 2026-12-23).
+- Two or three materials, one accent. A building must be recognisable by its outline alone, from 60 blocks away.
+- Levels change the outline, not only the materials.
+- "Landmark" buildings are single large structures (quest or House goal), not colony huts.
+
+## Atreides, Arrakis (old Arrakeen)
+
+- **Outline:** low truncated pyramids and wedges, packed against each other, no free-standing box. Roofs are sloped slabs that run almost to the ground.
+- **Surface:** large pale slabs with visible joints. Whole slopes are cut into long parallel oblique louvres: this is the signature.
+- **Openings:** no windows on the street. Horizontal light slits under the roof, one deep door in shadow.
+- **Inside:** thick walls in horizontal courses, light falling from a roof opening, carved wall panel, sunken floor with a long rug.
+- **Street:** cloth stretched between buildings, market in the shade.
+- **Landmarks:** the Residency (stepped mass around a V-shaped court), round landing hall with an open oculus, wheel-shaped skylight on one pillar.
+
+## Atreides, Caladan
+
+- **Outline:** heavy castle on a cliff, few volumes, steep dark roofs; carved stones and graves on the moor.
+- **Openings:** half-round window with a small square grid; round-arched door set in several stepped rings.
+- **Inside:** dark wood in horizontal boards, octagonal ceiling well, bull and hawk emblems.
+- **Village:** triangular timber huts under trees, rust and lichen colours.
+- **Landmarks:** hall with the half-round window, great door, parade ground with green banners.
+
+## Arrakeen under Muad'Dib (third film)
+
+A separate late-game style: Atreides stone with Fremen carving, unlocked by the Atreides or Fremen final goal.
+
+- **Signature:** a round door inside 5 to 8 concentric stepped rings, cut at the top by a vertical slot of light.
+- **Walls:** leaning, folded in oblique bands, triangular recessed panels; rough chiselled stone next to smooth stone.
+- **Ground:** wide axial stairs, reflecting pools, palms and dense gardens. Water in the open is the display of power.
+- **Screens:** full-height lattice of small irregular squares, like a maze.
+- **Colours:** pale stone, ochre and brick-red floor; dark green only on the throne.
+- **Landmarks:** throne room (stepped dais, tall split throne, huge disc behind and above it), garden gate, corridor of rings, truncated pyramid tribune with one steep stair, speaking balcony over the square, giant statue, blue round council chamber with ring-cut floor, bare hall with one line of light.
+
+## Harkonnen, Giedi Prime
+
+- **Outline:** black, swollen, windowless. Rounded blocks side by side like teeth.
+- **Surface:** repeated curved ribs from floor to ceiling, never a flat bare wall.
+- **Openings:** long horizontal gill-like slits, oval boxes with ribbed rims.
+- **Inside:** glossy black, single cold white light, very large empty rooms.
+- **Landmarks:** triangular arena with rounded corners (pale sand floor, wall of notched rounded blocks, continuous ribbed stands, oval box for the Baron), ribbed nave with a slot of light, parade ground, Baron's hall.
+
+## Harkonnen, outposts (Arrakis, Lankiveil)
+
+- Stepped black towers with rounded heads, wide ramp, red light; metal lattice around the openings.
+- Half-buried shelters with ribbed fronts; rows of triangular blinds as windows.
+
+## Fremen
+
+- **Outside:** natural rock, no building. Narrow entrance, small oval holes, wind trap (decided 2026-12-23).
+- **Surface inside:** walls scraped in fine parallel grooves; ceilings cut in square beams and steps.
+- **Rooms:** oval openings between rooms, thick turned pillars, walls pierced by hundreds of small lit niches.
+- **Light:** round shaft from the surface, its rim lined with small cells.
+- **Life:** rugs, looms, pots, mats on the floor, no high furniture.
+- **Levels:** deeper and wider, not higher.
+- **Landmarks:** round assembly hall with concentric rings around the water, water basin, duel floor, southern temple with a pierced wall.
+
+## Corrino, Kaitain and Salusa Secundus
+
+- **Outline:** long horizontal terraces on a headland, rows of thin vertical fins, two tall slabs marking the gate. Strict symmetry.
+- **Surface:** pale concrete and marble with stepped mouldings; interlocking circles.
+- **Ground:** axial avenue, cypresses, straight water channels.
+- **Inside:** fluted columns, warm gold light, red carpet, slotted roof light.
+- **Landmarks:** throne amphitheatre, open-air shell theatre made of curved fins, review court between two high walls, war room with a scaled dome.
+
+## Bene Gesserit, Wallach IX
+
+- **Outline:** ruined-looking grey towers on a cliff, plus very thin spires that flare at the foot.
+- **Surface:** the same small block repeated everywhere; walls of square niches.
+- **Openings:** very tall narrow windows; round pierced screens.
+- **Inside:** nearly dark, one source of light, red carpet, books to the ceiling, vaults of small cells.
+- **Landmarks:** round cloister garden with a central pool, library, dormitory, landing field between the two spires.
+
+## Smugglers
+
+- **Outline:** no plan of its own: ship hulls, containers and scaffolds under a rock overhang; a whole town can sit inside a canyon.
+- **Surface:** patched metal, perforated plates, canvas.
+- **Inside:** one large hangar with a machine in the centre and light through holes in the roof; low red and amber bar with round tables.
+- **Landmarks:** canyon town, hidden hangar, spice den.
+
+## Landmark list
+
+| Landmark | House | Use proposed |
+|---|---|---|
+| Triangular arena | Harkonnen | duels, House trial |
+| Throne room and garden gate | Muad'Dib | final goal |
+| Pyramid tribune | Muad'Dib | victory ceremony |
+| Assembly hall and water basin | Fremen | oath, water stored for the terraforming goal |
+| Residency | Atreides, Arrakis | House headquarters |
+| Half-round window hall | Atreides, Caladan | start of the Atreides story |
+| Throne amphitheatre | Corrino | council of the Houses |
+| Cloister and library | Bene Gesserit | hidden missions |
+| Canyon town | Smugglers | black market |
+
+The uses are proposals, not yet decided.
