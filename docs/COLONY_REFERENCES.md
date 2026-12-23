@@ -89,12 +89,14 @@ A separate late-game style: Atreides stone with Fremen carving, unlocked by the 
 |---|---|---|
 | House Atreides - Arrakis | all huts, every level, plus the mine galleries and the supply camp (255 plans; no supply ship, there is no sea) | `mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards/atreides_arrakis/` |
 | House Atreides - Emperor Paul | the Arrakeen of the third film: all huts, every level (255 plans). Pale sandstone, one great inlaid disc on the main fronts, split towers, level courses. Unlocked late in the game | `mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards/atreides_muaddib/` |
+| House Harkonnen - Giedi Prime | all huts, every level, plus the mine galleries and the supply camp (255 plans; no supply ship) | `mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards/harkonnen_giedi_prime/` |
 
 - Rule: the top level has the shape seen in the films, the levels below are the steps towards it, each with its own silhouette.
 - The plans are generated, never edited by hand: `python -X utf8 tools/colony_styles.py mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards atreides_arrakis`, then rebuild the mod.
 - A pack named "House X - Planet" is recognised by `dune_colonies.js`, which gives the colony to House X.
 - Arrakis has no stone, limestone or clay: the sandstone stonecutting recipes in `dune_immersion.js` make the wall blocks available on the spot.
 - The Emperor Paul style is listed for everyone but refused until the player holds the tag `dune_muaddib` (creative mode excepted). The check runs on the server (`StyleLock.java`). The quest "kill the Warden" (`c10/warden`) gives it with `/dune_style <player> muaddib`, whatever the House.
+- House Harkonnen - Giedi Prime (`tools/colony_house_harkonnen.py`): swollen black carapaces on ribs, no windows but gills and slots of cold white light. Several near-black blocks keep the ribs readable, red stays rare. The town hall is the ribbed nave, the combat academy is the triangular arena with its white floor, the mystical site is a ribcage. Each family has its own skin: domes for homes, stacks for workshops, long shells for stores, overlapping plates for farms, lying ribs for study, arena teeth for soldiers.
 - MineColonies places a named grave only when a citizen dies, so an empty graveyard is normal.
 
 ## Landmark list
