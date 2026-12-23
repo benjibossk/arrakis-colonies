@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "pack-format": "1",
+  "name": "Fremen - Sietch",
+  "desc": "Fremen sietch on Arrakis: caves dug in natural rocks. A crack for a door, oval holes, a wind trap; inside, carved halls, shafts of light, lit niches and water.",
+  "authors": [
+    "Arrakis Colonies"
+  ],
+  "mods": [
+    "structurize",
+    "minecolonies",
+    "dunemm",
+    "create",
+    "createdeco"
+  ],
+  "icon": "fremen_sietch.png"
+}
