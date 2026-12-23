@@ -140,6 +140,7 @@ CAMPFIRE = 'minecraft:campfire[facing=north,lit=true,signal_fire=false,waterlogg
 class Town:
     CHAIR = 'dunemm:mesquite_stair'
     FENCE = 'create:cut_limestone_wall'
+    RUG, HOUSES = 'minecraft:black_carpet', ('atreides',)
 
     def mat(s, b):
         for k, v in (('TRIM', s.TRIM), ('LOG', s.WOOD_LOG), ('WALL', s.WALL), ('FOOT', s.FOOT)):
@@ -192,15 +193,15 @@ class Town:
         if n >= 2:
             for z in range(z1, z2 - 1):
                 if not free(c, 2, z): break
-                p.set(c, 2, z, 'minecraft:black_carpet')
-                if w >= 15: [p.set(x, 2, z, 'minecraft:black_carpet') for x in (c - 1, c + 1) if free(x, 2, z)]
+                p.set(c, 2, z, s.RUG)
+                if w >= 15: [p.set(x, 2, z, s.RUG) for x in (c - 1, c + 1) if free(x, 2, z)]
         if n >= 3:
             for x, dx, f in ((x1, -1, 'east'), (x2, 1, 'west')):
                 last = -9
                 for z in range(z1 + 1, z2):
                     b = p.b.get((x + dx, 5, z), AIR)
                     if z - last < 4 or 'pane' in b or b == AIR or not (free(x, 5, z) and free(x, 4, z)): continue
-                    p.banner(x, 5, z, f, 'atreides'); last = z
+                    p.banner(x, 5, z, f, s.HOUSES[(z - z1) // 4 % len(s.HOUSES)]); last = z
         if n >= 4 and w >= 19:
             for z in (z1 + 3, z1 + 8, z1 + 13):
                 for x in (c - 3, c + 3):
@@ -607,13 +608,13 @@ class Town:
         for (x, y, z), b in p.b.items():
             name = b.split('[')[0]
             if b in (s.WALL, s.FOOT, s.TRIM, s.DARK) and y > 1 and all(hide(g(x + i, y + j, z + k)) for i, j, k in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))): out[(x, y, z)] = AIR
-            wall, fence = re.search(r'limestone_wall$', name), name.endswith('_fence')
+            wall, fence = re.search(r'(lime|sand)stone_wall$', name), name.endswith('_fence')
             if not wall and not fence: continue
             near = {}
             for d, (i, k) in DIR.items():
                 q = g(x + i, y, z + k); m = q.split('[')[0]
                 gate = '_fence_gate' in m and (re.search(r'facing=(\w+)', q)[1] in ('north', 'south')) == (i != 0)
-                near[d] = hard(q) or gate or (m.endswith('limestone_wall') if wall else m.endswith('_fence'))
+                near[d] = hard(q) or gate or (m.endswith(('limestone_wall', 'sandstone_wall')) if wall else m.endswith('_fence'))
             if fence: out[(x, y, z)] = name + '[' + ','.join(f'{d}={str(near[d]).lower()}' for d in sorted(near)) + ',waterlogged=false]'
             else:
                 line = near['north'] and near['south'] and not near['east'] and not near['west'] or near['east'] and near['west'] and not near['north'] and not near['south']

@@ -295,6 +295,10 @@ class AtreidesArrakis(colony_huts.Town, Atreides):
     PAVE, FLOOR, GLASS, WOOD, PLANK, WOOD_LOG = 'minecraft:smooth_stone', 'minecraft:polished_andesite', 'minecraft:brown_stained_glass_pane', 'dunemm:mesquite', 'dunemm:mesquite_planks', 'dunemm:mesquite_log'
     LANTERN = 'minecraft:lantern'
 
+    STAIR2 = 'create:cut_limestone_stairs'
+
+    def groove(s, q, i): return q % 2
+
     def slope(s, p, r, y, h, side='north', skin='louvre'):
         """One long slope, three upright faces. louvre = grooves over the whole width, slab = smooth courses split by one dark channel."""
         k = tuple(1 if d == side else s.KEEP for d in ('north', 'south', 'west', 'east')); ns = side in ('north', 'south')
@@ -303,10 +307,10 @@ class AtreidesArrakis(colony_huts.Town, Atreides):
             x1, z1, x2, z2 = s.rect(r, k, i); lo, hi = (x1, x2) if ns else (z1, z2)
             e, d = {'north': (z1, 1), 'south': (z2, -1), 'west': (x1, 1), 'east': (x2, -1)}[side]
             for q in range(lo, hi + 1):
-                cut = (q - lo) % 2 and q < hi if skin == 'louvre' else hi - lo > 3 and q == (lo + hi) // 2
+                cut = s.groove(q - lo, i) and lo < q < hi if skin == 'louvre' else hi - lo > 3 and q == (lo + hi) // 2
                 at = lambda c: (q, y + i, c) if ns else (c, y + i, q)
                 if cut: p.set(*at(e), AIR); p.set(*at(e + d), s.DARK)
-                else: p.set(*at(e), s.st(s.STAIR if skin == 'louvre' or i % 3 < 2 else 'create:cut_limestone_stairs', OPP[side]))
+                else: p.set(*at(e), s.st(s.STAIR if skin == 'louvre' or i % 3 < 2 else s.STAIR2, OPP[side]))
 
     def joint(s, p, r, y): p.fill(r[0] + 1, y, r[1] + 1, r[2] - 1, y, r[3] - 1, s.DARK)
 
@@ -476,10 +480,104 @@ class AtreidesCaladan(Atreides):
         p.fill(x1, y + 3, z1, x2, y + 3, z2, s.PLANK); s.roof(p, r, y + 4, 1 if n < 3 else 2)
 
 
-HOUSES = {h.id: h for h in (AtreidesArrakis, AtreidesCaladan)}
+class MuadDib(AtreidesArrakis):
+    """Arrakeen once Paul rules (third film), late game: folded sandstone, doors inside stepped rings, a disc on every monolith, water and palms in the open."""
+    id, name = 'atreides_muaddib', 'House Atreides - Emperor Paul'
+    desc = 'Arrakeen under Emperor Paul: carved sandstone, round doors inside stepped rings, great discs, open water and palms. Opens at the end of the game.'
+    WALL, FOOT, STAIR, STAIR2, TRIM, DARK = 'minecraft:smooth_sandstone', 'minecraft:cut_sandstone', 'minecraft:smooth_sandstone_stairs', 'minecraft:sandstone_stairs', 'minecraft:chiseled_sandstone', 'minecraft:brown_terracotta'
+    PAVE, FLOOR = 'create:polished_cut_limestone', 'minecraft:terracotta'
+    FENCE, RUG, HOUSES = 'minecraft:sandstone_wall', 'minecraft:red_carpet', ('atreides', 'fremen')
+    LEAF, TRUNK = 'minecraft:jungle_leaves[distance=1,persistent=true,waterlogged=false]', 'minecraft:jungle_log[axis=y]'
+    BUSH, WATER = 'minecraft:flowering_azalea_leaves[distance=1,persistent=true,waterlogged=false]', 'minecraft:water[level=0]'
+    w = None
+
+    def groove(s, q, i): return (q + i) % 4 == 0                       # oblique folds instead of upright louvres
+
+    def bunker(s, p, r, y):
+        """Truncated pyramid with one steep stair, like the tribune."""
+        x1, z1, x2, z2 = r; c = (x1 + x2) // 2; h = min(3, (min(x2 - x1, z2 - z1) + 1) // 3); s.mass(p, r, y, h, (1, s.KEEP, 1, 1), solid=True)
+        for i in range(h):
+            for x in (c - 1, c, c + 1): p.set(x, y + i, z1 + i, s.st(s.STAIR2, 'south'))
+            for x in (c - 2, c + 2):
+                if x1 + i <= x <= x2 - i: p.set(x, y + i, z1 + i, s.TRIM)
+
+    def disc(s, p, x, cy, z, rad, eye=1.2):
+        """Concentric rings cut into an upright face at z: every ring sits deeper and changes stone."""
+        for a in range(-rad, rad + 1):
+            for b in range(-rad, rad + 1):
+                d = (a * a + b * b) ** .5
+                if d > rad + .4: continue
+                j = int(rad + .4 - d); deep = min(2, (j + 1) // 2); n = s.DARK if d < eye else (s.TRIM, s.FOOT, s.WALL)[j % 3]
+                for k in range(deep): p.set(x + a, cy + b, z + k, AIR)
+                p.set(x + a, cy + b, z + deep, n)
+
+    def palace(s, p, r, y, h):
+        """Upright monolith carrying the great disc, split above it by the slot of light."""
+        x1, z1, x2, z2 = r; c = (x1 + x2) // 2; k = (s.KEEP, s.KEEP, 5, 5); s.mass(p, r, y, h, k, solid=True); a, _, b, _ = s.rect(r, k, h - 1)
+        rad = min((b - a) // 2 - 1, (h - 2) // 2, z2 - z1 + 1); t = y + h
+        for q, e in ((a, c - 1), (c + 1, b)):
+            p.fill(q, t, z1, e, t, z2, s.WALL); p.fill(q, t + 1, z1, e, t + 1, z2, s.FOOT)
+        for x in (a, b): p.fill(x, t + 2, z1, x, t + 2, z2, s.WALL)
+        if rad >= 2:
+            cy = y + rad; s.disc(p, c, cy, z1, rad); lo = cy + rad
+        else: lo = y + 1
+        for i in range(lo, t + 2): p.set(c, i, z1, AIR); p.set(c, i, z1 + 1, s.DARK) if i < t else p.fill(c, i, z1, c, i, z2, AIR)
+
+    def portal(s, p, x, z, n, small=False):
+        """Door at the heart of half rings; one more ring with every level."""
+        room = min(x, p.sx - 1 - x) if s.w is None else (s.w - 1) // 2
+        rad = 2 if small else min(1 + n, 6, room - 1); cy = 3; front = z - 1 if z >= 1 and rad > 3 else z
+        for a in range(-rad, rad + 1):
+            for y in range(2, cy + rad + 1):
+                d = (a * a + max(0, y - cy) ** 2) ** .5
+                if d > rad + .4: continue
+                j = int(rad + .4 - d); n1 = (s.TRIM, s.FOOT, s.WALL)[j % 3]; hole = d < 1.2 and y < 5
+                face = front if j == 0 else z if rad - j > 1 and not hole else z + 1
+                for q in range(front, z + 2): p.set(x + a, y, q, AIR if q < face else s.DARK if hole else n1)
+        for y in range(5, cy + rad + 1):                               # the slot of light over the door
+            for q in range(front, z + 1): p.set(x, y, q, AIR)
+            p.set(x, y, z + 1, 'minecraft:orange_stained_glass' if y < 7 and not small else s.DARK)
+        p.door(x, 2, z + 1, 'south', s.WOOD)
+        if z + 2 < p.sz: p.fill(x, 2, z + 2, x, 3, z + 2, AIR)
+        if n >= 2 and not small and room >= rad + 3:
+            for a in (-rad - 2, rad + 2): s.flag(p, x + a, 6, z)
+
+    def free(s, p, x, y, z): return 0 <= x < p.sx and 0 <= z < p.sz and re.search('air$|substitution', p.b.get((x, y, z), SUB))
+
+    def palm(s, p, x, z, h):
+        cells = [(x, h, z)] + [(x + a * k, h - (k > 1), z + b * k) for a, b in DIR.values() for k in (1, 2)]
+        if not all(s.free(p, x, y, z) for y in range(2, h)): return
+        p.set(x, 1, z, colony_huts.SOIL); p.fill(x, 2, z, x, h - 1, z, s.TRUNK)
+        for c in cells:
+            if s.free(p, *c): p.set(*c, s.LEAF)
+
+    def hall(s, p, r, n, *a, **k):
+        x1, z1, x2, z2 = r; s.w = x2 - x1 + 1; out = super().hall(p, r, n, *a, **k); c = (x1 + x2) // 2; wide = s.w >= 23; s.w = None
+        if n >= 3 and wide and z1 >= 4:                                # water shown in the open, on both sides of the walk
+            for lo, hi in ((x1 + 1, c - 4), (c + 4, x2 - 1)):
+                p.fill(lo, 1, 0, hi, 1, 2, s.WALL); p.fill(lo + 1, 1, 1, hi - 1, 1, 1, s.WATER)
+                for x in (lo, hi): s.palm(p, x, 1, 5 + n // 2) if n >= 4 else p.set(x, 2, 1, s.BUSH)
+        return out
+
+    def terrace(s, p, r, y, r2):
+        super().terrace(p, r, y, r2); c = (r[0] + r[2]) // 2           # hanging garden along the edge of the terrace
+        for x in range(r2[0] + 1, r2[2]):
+            if abs(x - c) > 2 and x % 2 and s.free(p, x, y, r[1]): p.set(x, y, r[1], s.BUSH)
+
+
+def houses():
+    """The styles above, then one module per House: tools/colony_house_<house>.py with a STYLES tuple."""
+    import glob, importlib
+    sys.modules.setdefault('colony_styles', sys.modules[__name__])
+    found = [AtreidesArrakis, MuadDib, AtreidesCaladan]
+    for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'colony_house_*.py'))):
+        found += importlib.import_module(os.path.basename(f)[:-3]).STYLES
+    return {h.id: h for h in found}
+
+
 if __name__ == '__main__':
     errors = 0
-    for hid, H in HOUSES.items():
+    for hid, H in houses().items():
         if len(sys.argv) > 2 and sys.argv[2] != hid: continue
         h = H(); out = f'{sys.argv[1]}/{hid}'; os.makedirs(out, exist_ok=True); n = 0
         for f, levels in H.HUTS:
