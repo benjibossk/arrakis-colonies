@@ -1,4 +1,4 @@
-"""Builds the original MineColonies styles of the Houses (one pack per House) as Structurize blueprints.
+"""Builds the original MineColonies styles of the Houses (one pack per House and planet) as Structurize blueprints.
 usage : python -X utf8 tools/colony_styles.py <output folder> [house]
 Each hut is drawn once by level; footprint, anchor and facing never move between levels.
 y0 = fill under the floor, y1 = floor (level with the ground), y2 = first block above the ground, anchor included.
@@ -150,214 +150,265 @@ def check(p, level):
     return bad
 
 
-# ---------------------------------------------------------------- House Atreides: sober fortified manor, sloped feet, slate roofs, green band
+# ---------------------------------------------------------------- House Atreides: battered masses, one skin per planet
 class Atreides:
-    id, name = 'atreides', 'House Atreides'
-    desc = 'Fortified manors of House Atreides: pale stone, sloped feet, slate roofs, green bands and hawk banners.'
-    STONE, FOOT, WALL, TRIM = 'minecraft:stone_bricks', 'minecraft:stone_brick_stairs', 'dunemm:arrakis_sandstone', 'minecraft:cut_sandstone'
-    CORN, SLAB, ROOF = 'minecraft:smooth_sandstone_stairs', 'minecraft:smooth_sandstone_slab', 'minecraft:deepslate_tile_stairs'
-    ROOFB, ROOFS, BAND, WOOD, GLASS = 'minecraft:deepslate_tiles', 'minecraft:deepslate_tile_slab', 'minecraft:green_terracotta', 'dunemm:mesquite', 'minecraft:glass_pane'
-    FLOOR = 'minecraft:smooth_sandstone'
+    """Shared drawing of the House. Every wall leans inwards; the subclasses give the slope, the roof, the portal and the materials."""
+    KEEP = 99                                                          # slope value of a vertical face
+    WIN = (5, 6)                                                       # layers of the ground floor windows
+    HUTS_K = (2, 3, 3, 3)                                              # layers per one block of setback: north, south, west, east
 
-    def body(s, p, x1, z1, x2, z2, y, top, foot=True, band=False):
-        """Walls from y to top, corner piers, one stone course, cornice drawn by the caller."""
-        p.fill(x1, y - 1, z1, x2, y - 1, z2, s.FLOOR); p.fill(x1, y, z1, x2, top, z2, AIR)
-        p.ring(x1, z1, x2, z2, y, top, s.WALL)
-        for x in (x1, x2):
-            for z in (z1, z2): p.fill(x, y, z, x, top, z, s.TRIM)
-        if foot:
-            p.ring(x1, z1, x2, z2, y, y, s.STONE); p.stairs(x1 - 1, z1 - 1, x2 + 1, z2 + 1, y, s.FOOT); p.ring(x1 - 1, z1 - 1, x2 + 1, z2 + 1, y - 1, y - 1, s.STONE)
-        if band: p.ring(x1, z1, x2, z2, top - 1, top - 1, s.BAND)
-
-    def cornice(s, p, x1, z1, x2, z2, top, crenel=True):
-        """Overhanging cornice at the wall top, terrace, then merlons."""
-        p.fill(x1, top + 1, z1, x2, top + 1, z2, s.STONE)
-        p.stairs(x1 - 1, z1 - 1, x2 + 1, z2 + 1, top + 1, s.CORN, top=True)
-        if not crenel: p.ring(x1, z1, x2, z2, top + 1, top + 1, s.FLOOR)
-        if crenel:
-            p.ring(x1 - 1, z1 - 1, x2 + 1, z2 + 1, top + 2, top + 2, s.SLAB + '[type=bottom,waterlogged=false]')
-            X = [x1 - 1, x2 + 1]; Z = [z1 - 1, z2 + 1]
-            for x in range(x1 - 1, x2 + 2):
-                for z in Z:
-                    if min(x - X[0], X[1] - x) % 3 == 0: p.set(x, top + 2, z, s.TRIM)
-            for z in range(z1 - 1, z2 + 2):
-                for x in X:
-                    if min(z - Z[0], Z[1] - z) % 3 == 0: p.set(x, top + 2, z, s.TRIM)
-
-    def hip(s, p, x1, z1, x2, z2, y, cap=True):
-        """Slate hip roof."""
-        while x2 - x1 >= 2 and z2 - z1 >= 2:
-            p.stairs(x1, z1, x2, z2, y, s.ROOF); p.fill(x1 + 1, y, z1 + 1, x2 - 1, y, z2 - 1, s.ROOFB if x2 - x1 < 5 or z2 - z1 < 5 else AIR)
-            x1 += 1; z1 += 1; x2 -= 1; z2 -= 1; y += 1
-        p.fill(x1, y, z1, x2, y, z2, s.ROOFS + '[type=bottom,waterlogged=false]')
-        return x1, z1, x2, z2, y
-
-    def pier(s, p, x, y, z, facing, h, stone=2):
-        """Buttress against a wall: stone foot, dressed shaft, sloped cap. facing = towards the wall."""
-        for i in range(h): p.set(x, y + i, z, s.STONE if i < stone else s.TRIM)
-        p.set(x, y + h, z, s.CORN + f'[facing={facing},half=bottom,shape=straight,waterlogged=false]')
-
-    def clasp(s, p, x1, z1, x2, z2, y, h, stone=2):
-        """Clasping buttress on each corner of a wall ring."""
-        for x, dx, fx in ((x1 - 1, 1, 'east'), (x2 + 1, -1, 'west')):
-            for z, dz, fz in ((z1 - 1, 1, 'south'), (z2 + 1, -1, 'north')):
-                s.pier(p, x + dx, y, z, fz, h, stone); s.pier(p, x, y, z + dz, fx, h, stone)
-                for i in range(h): p.set(x, y + i, z, s.STONE if i < stone else s.TRIM)
-                p.set(x, y + h, z, s.SLAB + '[type=bottom,waterlogged=false]')
-
-    def window(s, p, x, y, z, side, h=2):
-        """Tall slit with a stone sill and a dark hood."""
-        ns = side in ('north', 'south'); arms = 'east=true,north=false,south=false,west=true' if ns else 'east=false,north=true,south=true,west=false'
-        for i in range(h): p.set(x, y + i, z, f'{s.GLASS}[{arms},waterlogged=false]')
-        p.set(x, y - 1, z, s.TRIM); p.set(x, y + h, z, s.TRIM)
-
-    def gate(s, p, x, y, z, foot=True):
-        """Double door in a north wall, framed by two piers."""
-        for i, h in ((0, 'right'), (1, 'left')): p.door(x + i, y, z, 'south', s.WOOD, h)
-        for d in (-1, 2): p.fill(x + d, y, z, x + d, y + 2, z, s.TRIM)
-        p.fill(x, y + 2, z, x + 1, y + 2, z, s.TRIM)
-        if foot:
-            for i in (0, 1): p.set(x + i, y, z - 1, AIR); p.set(x + i, y - 1, z - 1, s.STONE)
-            for d in (-1, 2): p.fill(x + d, y, z - 1, x + d, y + 2, z - 1, s.TRIM)
-            for d, f in ((-1, 'east'), (0, 'west'), (1, 'east'), (2, 'west')): p.set(x + d, y + 3, z - 1, s.CORN + f'[facing=south,half=bottom,shape=straight,waterlogged=false]')
-
+    def st(s, name, facing, half='bottom', shape='straight'): return f'{name}[facing={facing},half={half},shape={shape},waterlogged=false]'
+    def lantern(s, p, x, y, z, hang=True): p.set(x, y, z, f'{s.LANTERN}[hanging={str(hang).lower()},waterlogged=false]')
     def lamp(s, p, x, y, z, facing): p.set(x, y, z, f'createdeco:blue_iron_lamp[facing={facing},inverted=true,lit=true,waterlogged=false]')
-    def lantern(s, p, x, y, z, hang=True): p.set(x, y, z, f'minecraft:lantern[hanging={str(hang).lower()},waterlogged=false]')
-    def slab(s, p, x1, y, z1, x2, z2): p.fill(x1, y, z1, x2, y, z2, s.WOOD + '_planks')
+
+    def rect(s, r, k, i):
+        x1, z1, x2, z2 = r; n, so, w, e = k
+        return x1 + i // w, z1 + i // n, x2 - i // e, z2 - i // so
+
+    def mass(s, p, r, y, h, k=None, room=None, solid=False):
+        """Leaning hollow block: h layers from y, the last one closed. room = widest inner rectangle. Returns the rectangle of the top."""
+        k = k or s.HUTS_K
+        for i in range(h):
+            x1, z1, x2, z2 = s.rect(r, k, i); a1, b1, a2, b2 = s.rect(r, k, i + 1)
+            for x in range(x1, x2 + 1):
+                for z in range(z1, z2 + 1):
+                    n, so, w, e = z < b1, z > b2, x < a1, x > a2; f = 'south' if n else 'north' if so else 'east' if w else 'west'
+                    sh = 'outer_left' if n and w or so and e else 'outer_right' if n and e or so and w else 'straight'
+                    p.set(x, y + i, z, s.st(s.STAIR, f, shape=sh) if n or so or w or e else s.FOOT if i == 0 else s.WALL)
+            if solid or i == h - 1: continue
+            m = room or r
+            p.fill(max(m[0], x1 + 1), y + i, max(m[1], z1 + 1), min(m[2], x2 - 1), y + i, min(m[3], z2 - 1), AIR)
+        return s.rect(r, k, h - 1)
+
+    def slit(s, p, side, c, ys, r, y0, k=None, room=None, pane=True):
+        """Deep narrow opening cut through a leaning wall."""
+        k = k or s.HUTS_K; m = room or r; ns = side in ('north', 'south')
+        arms = 'east=true,north=false,south=false,west=true' if ns else 'east=false,north=true,south=true,west=false'
+        done = False
+        for y in ys:
+            x1, z1, x2, z2 = s.rect(r, k, y - y0)
+            line = {'west': range(x1, max(m[0], x1 + 1)), 'east': range(x2, min(m[2], x2 - 1), -1), 'north': range(z1, max(m[1], z1 + 1)), 'south': range(z2, min(m[3], z2 - 1), -1)}[side]
+            line = list(line)
+            if len(line) == 1 and s.rect(r, k, y - y0) != s.rect(r, k, y - y0 + 1) and pane:
+                if done: break                                         # never a slit in two halves
+                continue
+            done = True
+            for q in line: p.set(*((c, y, q) if ns else (q, y, c)), AIR)
+            q = line[-1]; p.set(*((c, y, q) if ns else (q, y, c)), f'{s.GLASS}[{arms},waterlogged=false]' if pane else AIR)
+
+    def hanging(s, p, x, y, z):
+        """Long green hanging: a plain black cloth above the hawk one."""
+        p.set(x, y, z, 'minecraft:black_wall_banner[facing=north]'); p.te[(x, y, z)] = {'id': [8, 'minecraft:banner']}
+        p.banner(x, y - 2, z, 'north', 'atreides')
+
+    def beds(s, p, spots, n):
+        for x, y, z, f in spots[:n]: p.bed(x, y, z, f, 'green')
 
     # -- residence 13x13, N beds
     def residence(s, n):
-        p = Plan('home', 'fundamentals/residence', 'blockhutcitizen', 13, 13, (9, 2, 9)); g = n >= 3
-        p.fill(0, 1, 0, 12, 1, 12, s.FLOOR)
-        top = 6
-        s.body(p, 1, 1, 11, 11, 2, top, band=g); s.cornice(p, 1, 1, 11, 11, top, crenel=n >= 2)
-        s.clasp(p, 1, 1, 11, 11, 2, 4)
-        for z in ((6,) if n < 2 else (4, 8)): s.pier(p, 0, 2, z, 'east', 4); s.pier(p, 12, 2, z, 'west', 4)
-        for x in (6,): s.pier(p, x, 2, 12, 'north', 4)
-        s.gate(p, 5, 2, 1)
-        for x in (2, 10): s.window(p, x, 4, 1, 'north')
-        for z in ((4, 8) if n < 2 else (3, 6, 9)): s.window(p, 1, 4, z, 'west'); s.window(p, 11, 4, z, 'east')
-        for x in (3, 9): s.window(p, x, 4, 11, 'south')
-        s.lantern(p, 6, top, 4); s.lantern(p, 6, top, 8)
-        p.bed(2, 2, 9, 'south'); p.set(3, 2, 10, 'minecraft:barrel[facing=up,open=false]')
-        p.set(10, 2, 2, 'minecraft:crafting_table'); p.set(10, 2, 3, 'minecraft:furnace[facing=west,lit=false]')
-        if n >= 2: p.bed(4, 2, 9, 'south'); p.fill(5, 2, 5, 7, 2, 8, 'minecraft:green_carpet')
-        if n >= 2: s.banner_pair(p, 3, 8, 7, 0)
-        if n >= 3:                                                     # upper floor, set back
-            t2 = 12; p.fill(1, 8, 1, 11, 8, 11, AIR)
-            s.body(p, 2, 5, 10, 11, 8, t2, foot=False, band=n >= 5)
-            p.fill(1, 7, 1, 11, 7, 11, s.STONE); p.fill(3, 7, 6, 9, 7, 10, s.WOOD + '_planks')
-            for x in (4, 8): s.window(p, x, 9, 5, 'north')
-            s.window(p, 2, 9, 8, 'west'); s.window(p, 10, 9, 8, 'east'); p.door(6, 8, 5, 'south', s.WOOD)
-            p.ladder(8, 2, 10, 8, 'north'); p.bed(3, 8, 9, 'south'); s.lantern(p, 6, t2, 8)
-            if n < 4: s.flat(p, 2, 5, 10, 11, t2)
-            for x, f in ((1, 'east'), (11, 'west')): s.pier(p, x, 8, 6, f, 3, 0); s.pier(p, x, 8, 10, f, 3, 0)
-            if n >= 4:
-                p.bed(5, 8, 9, 'south'); p.fill(2, t2 + 1, 5, 10, t2 + 1, 11, s.FLOOR); s.hip(p, 1, 4, 11, 12, t2 + 1)
-                p.fill(3, t2 + 1, 6, 9, t2 + 1, 10, s.WOOD + '_planks')
-                for x in (3, 9): p.set(x, 8, 2, 'minecraft:flower_pot')
-            if n >= 5:
-                p.bed(9, 8, 7, 'north'); s.lamp(p, 3, 10, 4, 'north'); s.lamp(p, 9, 10, 4, 'north')
-                p.banner(6, 11, 4, 'north', s.id)
+        p = Plan('home', 'fundamentals/residence', 'blockhutcitizen', 13, 13, (9, 2, 9)); p.fill(0, 1, 0, 12, 1, 12, s.PAVE)
+        r, room = (0, 1, 12, 12), (2, 3, 10, 10)
+        top = s.mass(p, r, 2, 6, room=room); p.fill(2, 1, 3, 10, 1, 10, s.FLOOR)
+        for z in (4, 6, 8) if n < 2 else (4, 6, 8, 10)[:4 if n > 3 else 3]:
+            for side in ('west', 'east'): s.slit(p, side, z, s.WIN, r, 2, room=room)
+        for x in (4, 6, 8): s.slit(p, 'south', x, s.WIN, r, 2, room=room)
+        s.portal(p, 6, 1, n)
+        for z in (5, 8): s.lantern(p, 6, 6, z)
+        s.beds(p, [(2, 2, 9, 'south'), (4, 2, 9, 'south'), (6, 2, 9, 'south')], n)
+        p.set(10, 2, 4, 'minecraft:crafting_table'); p.set(10, 2, 5, 'minecraft:furnace[facing=west,lit=false]'); p.set(2, 2, 4, 'minecraft:barrel[facing=up,open=false]')
+        if n >= 2: p.fill(5, 2, 4, 7, 2, 7, 'minecraft:green_carpet')
+        if n < 3: s.roof(p, top, 8, n)
+        else:
+            r2 = (2, 5, 10, 11); k2 = (4, s.KEEP, 5, 5); t2 = s.mass(p, r2, 8, 6, k2)
+            s.terrace(p, top, 8, r2); p.fill(3, 7, 6, 9, 7, 10, s.FLOOR)
+            p.set(6, 8, 5, AIR); p.set(6, 9, 5, AIR); p.door(6, 8, 5, 'south', s.WOOD)
+            for x in (4, 8): s.slit(p, 'north', x, (9, 10), r2, 8, k2)
+            for z in (7, 9) if n < 4 or s.id != 'atreides_arrakis' else (): [s.slit(p, d, z, (9, 10), r2, 8, k2) for d in ('west', 'east')]
+            p.ladder(8, 2, 10, 7, 'north'); p.fill(8, 2, 11, 8, 7, 11, s.WALL); p.ladder(8, 7, 10, 8, 'north'); s.lantern(p, 6, 12, 8)
+            s.beds(p, [(3, 8, 9, 'south'), (5, 8, 9, 'south')], n - 3)
+            if n >= 4: s.blades(p, r2, 8, 7)
+            s.roof(p, t2, 14, n)
         p.finish(); return p
 
-    def banner_pair(s, p, x1, x2, y, z):
-        """Hawk banners under the front cornice."""
-        for x in (x1, x2): p.banner(x + (1 if x == x2 else 0), y - 2, z, 'north', s.id)
-
-    def flat(s, p, x1, z1, x2, z2, top):
-        p.fill(x1, top + 1, z1, x2, top + 1, z2, s.STONE); p.stairs(x1 - 1, z1 - 1, x2 + 1, z2 + 1, top + 1, s.CORN, top=True)
-        p.ring(x1, z1, x2, z2, top + 2, top + 2, s.SLAB + '[type=bottom,waterlogged=false]')
-
-    # -- builder 15x15: yard in front, workshop behind, stair tower from level 3
+    # -- builder 15x15: open yard between two sloping walls, workshop behind
     def builder(s, n):
-        p = Plan('builder', 'fundamentals/builder', 'blockhutbuilder', 15, 15, (11, 2, 12)); top = 6
-        p.fill(0, 1, 0, 14, 1, 14, s.FLOOR); p.fill(1, 1, 1, 13, 1, 4, s.STONE); p.fill(0, 2, 0, 14, 4, 5, AIR)
-        s.body(p, 1, 6, 13, 13, 2, top, band=n >= 3); s.cornice(p, 1, 6, 13, 13, top, crenel=n >= 2)
-        for x in (1, 12): s.pier(p, x, 2, 5, 'south', 4)
-        s.clasp(p, 1, 6, 13, 13, 2, 4)
-        for z in ((9,) if n < 2 else (8, 11)): s.pier(p, 0, 2, z, 'east', 4); s.pier(p, 14, 2, z, 'west', 4)
-        for x in (5, 9): s.pier(p, x, 2, 14, 'north', 4)
-        s.gate(p, 6, 2, 6)
-        for x in (3, 10): s.window(p, x, 4, 6, 'north')
-        for x in (3, 7, 11): s.window(p, x, 4, 13, 'south')
-        [s.window(p, a, 4, z, d) for a, d in ((1, 'west'), (13, 'east')) for z in ((7 + 4,) if n < 2 else (9 + 1,))]
-        for x in (4, 10): s.lantern(p, x, top, 9)
+        p = Plan('builder', 'fundamentals/builder', 'blockhutbuilder', 15, 15, (11, 2, 12)); p.fill(0, 1, 0, 14, 1, 14, s.PAVE)
+        r, room = (0, 5, 14, 14), (2, 7, 12, 12)
+        top = s.mass(p, r, 2, 6, room=room); p.fill(2, 1, 7, 12, 1, 12, s.FLOOR)
+        for z in (8, 10): [s.slit(p, d, z, s.WIN, r, 2, room=room) for d in ('west', 'east')]
+        for x in (3, 5, 7, 9, 11): s.slit(p, 'south', x, s.WIN, r, 2, room=room)
+        for x in (0, 14):                                              # wing walls running down to the street
+            for z, h in ((4, 4), (3, 3), (2, 2), (1, 1)):
+                p.fill(x, 2, z, x, 1 + h, z, s.WALL); p.set(x, 1 + h, z, s.st(s.STAIR, 'south'))
+        s.portal(p, 7, 5, n)
+        for x in (4, 10): s.lantern(p, x, 6, 9)
         for i in range(n + 1): p.rack(2 + i, 2, 12, 'north')
-        p.set(12, 2, 7, 'minecraft:crafting_table'); p.set(12, 2, 8, 'minecraft:stonecutter[facing=west]')
-        # yard: low wall, gate piers, material piles
-        h = 2 if n < 2 else 3
-        p.ring(0, 0, 14, 5, 2, h, s.WALL); p.fill(1, 2, 5, 13, h, 5, AIR); [s.pier(p, x, 2, 5, "south", 4) for x in (1, 12)]
-        for x in (2, 3, 4, 9, 10, 11): p.set(x, 2, 5, s.FOOT + '[facing=south,half=bottom,shape=straight,waterlogged=false]')
-        s.clasp(p, 1, 6, 13, 13, 2, 4)
-        s.gate(p, 6, 2, 6)
-        p.fill(6, 2, 0, 7, h, 0, AIR)
-        for x in (0, 5, 8, 14): p.fill(x, 2, 0, x, h + 1, 0, s.TRIM)
-        for x in [*range(1, 5), *range(9, 14)]: p.set(x, h + 1, 0, s.SLAB + '[type=bottom,waterlogged=false]')
-        for x in (0, 14):
-            for z in range(1, 5): p.set(x, h + 1, z, s.SLAB + '[type=bottom,waterlogged=false]')
-        for x in (5, 8): s.lantern(p, x, h + 2, 0, hang=False)
-        p.fill(1, 2, 1, 2, 2, 2, s.WOOD + '_log[axis=z]'); p.fill(11, 2, 1, 13, 2, 2, s.STONE); p.set(12, 3, 1, s.STONE)
-        if n >= 2:
-            p.set(1, 3, 1, s.WOOD + '_log[axis=z]'); p.fill(11, 3, 1, 12, 3, 2, s.TRIM)
-            for x in (4, 9): p.banner(x, 5, 5, 'north', s.id)
-        if n >= 3:                                                     # drawing room on the right, set back
-            t2 = 11; s.body(p, 7, 7, 13, 13, 8, t2, foot=False, band=n >= 4)
-            p.fill(1, 7, 6, 13, 7, 13, s.STONE); p.fill(8, 7, 8, 12, 7, 12, s.WOOD + '_planks'); s.window(p, 10, 9, 7, 'north'); s.window(p, 13, 9, 10, 'east'); s.window(p, 10, 9, 13, 'south')
-            p.ladder(12, 2, 12, 8, 'north'); p.door(7, 8, 10, 'east', s.WOOD); s.lantern(p, 10, t2, 10)
-            p.set(8, 8, 12, 'minecraft:cartography_table'); p.set(8, 8, 8, 'minecraft:barrel[facing=up,open=false]')
-            if n == 3: s.flat(p, 7, 7, 13, 12, t2); p.fill(7, t2 + 1, 13, 13, t2 + 1, 13, s.FLOOR)
-            else: p.fill(7, t2 + 1, 7, 13, t2 + 1, 13, s.FLOOR); s.hip(p, 6, 6, 14, 14, t2 + 1); p.fill(8, t2 + 1, 8, 12, t2 + 1, 12, s.WOOD + '_planks')
+        p.set(12, 2, 8, 'minecraft:crafting_table'); p.set(12, 2, 9, 'minecraft:stonecutter[facing=west]')
+        p.fill(2, 2, 1, 3, 2, 3, s.WOOD_LOG + '[axis=z]'); p.fill(11, 2, 1, 12, 2, 2, s.TRIM)
+        if n >= 2: p.set(2, 3, 2, s.WOOD_LOG + '[axis=z]'); p.set(12, 3, 1, s.TRIM)
+        if n < 3: s.roof(p, top, 8, n)
+        else:                                                          # drawing room, off centre
+            r2 = (5, 8, 12, 13); k2 = (4, s.KEEP, 4, 5); t2 = s.mass(p, r2, 8, 5, k2); s.terrace(p, top, 8, r2)
+            p.fill(6, 7, 9, 11, 7, 12, s.FLOOR); p.set(8, 8, 8, AIR); p.set(8, 9, 8, AIR); p.door(8, 8, 8, 'south', s.WOOD)
+            s.slit(p, 'north', 10, (9, 10), r2, 8, k2); s.slit(p, 'east', 10, (9, 10), r2, 8, k2)
+            p.ladder(10, 2, 11, 8, 'north'); p.fill(10, 2, 12, 10, 7, 12, s.WALL); p.set(10, 8, 12, s.WALL); s.lantern(p, 8, 11, 11)
+            p.set(6, 8, 12, 'minecraft:barrel[facing=up,open=false]'); p.set(7, 8, 12, 'minecraft:cartography_table')
+            s.roof(p, t2, 13, n)
         if n >= 4:                                                     # crane on the terrace
-            p.fill(3, 8, 8, 3, 12, 8, s.WOOD + '_log[axis=y]')
-            for z in range(3, 11): p.set(3, 13, z, s.WOOD + '_log[axis=z]')
-            for y in (11, 12): p.set(3, y, 3, 'minecraft:chain[axis=y,waterlogged=false]')
-            p.set(3, 10, 3, s.TRIM); p.set(3, 12, 10, s.STONE)
-        if n >= 5:
-            s.lamp(p, 9, 10, 6, 'north'); s.lamp(p, 11, 10, 6, 'north')
-            for x in (0, 14): p.fill(x, 2, 0, x, 6, 0, s.TRIM); s.lantern(p, x, 7, 0, hang=False)
-            p.fill(5, 5, 0, 5, 5, 0, s.TRIM); p.fill(8, 5, 0, 8, 5, 0, s.TRIM); p.fill(5, 6, 0, 8, 6, 0, s.TRIM); p.fill(6, 7, 0, 7, 7, 0, s.BAND)
-            for x in (5, 8): p.set(x, 7, 0, s.SLAB + '[type=bottom,waterlogged=false]')
+            p.fill(3, 8, 10, 3, 12, 10, s.WOOD_LOG + '[axis=y]')
+            for z in range(4, 12): p.set(3, 13, z, s.WOOD_LOG + '[axis=z]')
+            for y in (11, 12): p.set(3, y, 4, 'minecraft:chain[axis=y,waterlogged=false]')
+            p.set(3, 10, 4, s.TRIM); p.set(3, 12, 11, s.TRIM)
         p.finish(); return p
 
-    # -- guard tower 9x9: one floor more per level, slate roof at the end
+    # -- guard tower 9x9: leaning blade with an upright back, three layers more per level
     def guardtower(s, n):
-        p = Plan('guardtower', 'military/guardtower', 'blockhutguardtower', 9, 9, (5, 2, 5)); top = 7 + 3 * n
-        p.fill(0, 1, 0, 8, 1, 8, s.FLOOR)
-        s.body(p, 1, 1, 7, 7, 2, top, band=n >= 3)
-        s.clasp(p, 1, 1, 7, 7, 2, top - 4, 3 + n)
-        for x, z, f in ((0, 4, 'east'), (8, 4, 'west'), (4, 8, 'north')): s.pier(p, x, 2, z, f, 1, 1)
-        s.door1(p, 4, 2, 1)
-        fl = [7] + ([13] if top >= 16 else []) + ([19] if top >= 22 else [])
-        for y in fl: s.slab(p, 2, y, 2, 6, 6); p.ring(1, 1, 7, 7, y, y, s.TRIM)
-        for y in [4] + [f + 2 for f in fl if f + 4 < top]:
-            for a, b, d in ((1, 4, 'west'), (7, 4, 'east'), (4, 7, 'south')) + (((4, 1, 'north'),) if y > 4 and y + 2 < top - 3 else ()): s.window(p, a, y + 0, b, d)
-        s.cornice(p, 1, 1, 7, 7, top); p.ladder(2, 2, 6, top + 1, 'north')
-        for y in fl: s.lantern(p, 4, y - 1, 4)
-        s.lantern(p, 4, top, 4)
-        p.bed(6, 2, 2, 'south'); p.rack(6, 2, 6, 'north')
-        p.set(3, 8, 2, 'minecraft:barrel[facing=up,open=false]')
-        if n >= 2: p.banner(4, top - 2, 0, 'north', s.id)
-        if n >= 4:                                                     # covered lookout
-            for x in (1, 7):
-                for z in (1, 7): p.fill(x, top + 2, z, x, top + 4, z, s.TRIM)
-            p.ring(1, 1, 7, 7, top + 5, top + 5, s.TRIM); p.fill(2, top + 5, 2, 6, top + 5, 6, AIR)
-            _, _, _, _, y = s.hip(p, 0, 0, 8, 8, top + 6)
-            p.fill(2, top + 5, 2, 6, top + 5, 6, s.WOOD + '_planks'); s.lantern(p, 4, top + 4, 4)
-            if n >= 5:
-                p.set(4, y, 4, s.ROOFB); p.set(4, y + 1, 4, 'minecraft:lightning_rod[facing=up,powered=false,waterlogged=false]')
-                for x in (2, 6): s.lamp(p, x, top - 3, 0, 'north')
+        p = Plan('guardtower', 'military/guardtower', 'blockhutguardtower', 9, 9, (5, 2, 5)); h = 7 + 3 * n; e = h // 2 + 1
+        p.fill(0, 1, 0, 8, 1, 8, s.PAVE); r, room = (0, 0, 8, 8), (2, 2, 6, 7); k = (h // 3 + 1, s.KEEP, e, e)
+        t = s.mass(p, r, 2, h, k, room); p.fill(2, 1, 2, 6, 1, 7, s.FLOOR); top = 1 + h
+        for y in range(7, top - 3, 5):
+            i = s.rect(r, k, y - 2); p.fill(max(2, i[0] + 1), y, max(2, i[1] + 1), min(6, i[2] - 1), y, 7, s.PLANK); s.lantern(p, 4, y - 1, 4)
+        for y in range(4, top - 3, 5):
+            for d in ('west', 'east'): s.slit(p, d, 5, (y, y + 1), r, 2, k, room)
+            if y > 6 and (n < 3 or y < top - 6): s.slit(p, 'north', 4, (y, y + 1, y + 2), r, 2, k, room)
+        s.portal(p, 4, 0, n, small=True)
+        x1, z1, x2, z2 = t; s.lookout(p, t, top + 1, n)
+        if n >= 3: s.hanging(p, 4, top, z1 - 1)
+        if n >= 5: s.lamp(p, 3, top, z1 - 1, 'north'); s.lamp(p, 5, top, z1 - 1, 'north')
+        p.ladder(4, 2, 7, top, 'north'); p.bed(6, 2, 3, 'north', 'green'); p.rack(2, 2, 6, 'east')
+        s.lantern(p, 5, top - 1, 5)
         p.finish(); return p
 
-    def door1(s, p, x, y, z):
-        p.door(x, y, z, 'south', s.WOOD); p.set(x, y, z - 1, AIR); p.fill(x, y + 2, z, x, y + 2, z, s.TRIM)
-        for d in (-1, 1): p.fill(x + d, y, z - 1, x + d, y + 1, z - 1, s.TRIM); p.set(x + d, y + 2, z - 1, s.CORN + '[facing=south,half=bottom,shape=straight,waterlogged=false]')
-        p.set(x, y + 2, z - 1, s.CORN + '[facing=south,half=bottom,shape=straight,waterlogged=false]')
+    def blades(s, p, r2, y, h): pass
 
     HUTS = [(builder, 5), (residence, 5), (guardtower, 5)]
 
 
-HOUSES = {h.id: h for h in (Atreides,)}
+class AtreidesArrakis(Atreides):
+    """Arrakeen: monumental sand-coloured masses, steep slopes, terraces, blades and thick flat caps. No battlements, no courtyards."""
+    id, name = 'atreides_arrakis', 'House Atreides - Arrakis'
+    desc = 'House Atreides on Arrakis: great leaning masses of pale concrete, terraces, deep slits and long green hangings.'
+    WALL, FOOT, STAIR, TRIM, DARK = 'create:polished_cut_limestone', 'create:cut_limestone', 'create:polished_cut_limestone_stairs', 'minecraft:polished_andesite', 'minecraft:brown_terracotta'
+    PAVE, FLOOR, GLASS, WOOD, PLANK, WOOD_LOG = 'minecraft:smooth_stone', 'minecraft:polished_andesite', 'minecraft:brown_stained_glass_pane', 'dunemm:mesquite', 'dunemm:mesquite_planks', 'dunemm:mesquite_log'
+    LANTERN = 'minecraft:lantern'
+
+    def cap(s, p, r, y):
+        """Dark joint, then a thick overhanging slab."""
+        x1, z1, x2, z2 = r; p.fill(x1 + 1, y, z1 + 1, x2 - 1, y, z2 - 1, s.DARK)
+        p.fill(x1, y + 1, z1, x2, y + 1, z2, s.WALL); p.stairs(x1, z1, x2, z2, y + 1, s.STAIR, top=True)
+
+    def roof(s, p, r, y, n):
+        s.cap(p, r, y)
+        if n >= 5:
+            x1, z1, x2, z2 = r; c = (x1 + x2) // 2, (z1 + z2) // 2
+            s.mass(p, (x1 + 1, z1 + 1, x2 - 1, z2 - 1), y + 2, 3, (1, 2, 2, 2), solid=True)
+
+    def blades(s, p, r2, y, h):
+        """Two tall blades clasping the upper block."""
+        for x in (r2[0] - 1, r2[2] + 1):
+            for i, z in enumerate(range(r2[1], r2[3] + 1)):
+                t = min(h, 1 + 2 * i); p.fill(x, y, z, x, y + t - 1, z, s.WALL); p.set(x, y + t, z, s.st(s.STAIR, 'south'))
+
+    def terrace(s, p, r, y, r2):
+        """Ribs running from the upper block down to the edge of the terrace."""
+        x1, z1, x2, z2 = r
+        for x in (r2[0], r2[2]):
+            for z in range(z1, r2[1]): p.set(x, y, z, s.st(s.STAIR, 'south') if z == z1 else s.WALL)
+
+    def portal(s, p, x, z, n, small=False):
+        """Tall notch between two leaning jambs, under a heavy lintel."""
+        w = 1 if small else 2; h = 4 if small else 5
+        for d in (-w, w):
+            for y in range(2, 2 + h): p.set(x + d, y, z, s.WALL); p.set(x + d, y, z + 1, s.WALL)
+            if z: p.set(x + d, 2, z - 1, s.st(s.STAIR, 'south'))
+        for a in range(-w + 1, w):
+            p.fill(x + a, 2, z, x + a, h, z, AIR); p.fill(x + a, 2, z + 1, x + a, h, z + 1, s.DARK if a else s.TRIM)
+        p.fill(x - w, 1 + h, z, x + w, 1 + h, z + 1, s.WALL)
+        for a in range(-w, w + 1): p.set(x + a, 2 + h, z, s.st(s.STAIR, 'south')) if not small else None
+        p.door(x, 2, z + 1, 'south', s.WOOD)
+        if z + 2 < p.sz: p.fill(x, 2, z + 2, x, 3, z + 2, AIR)
+        if n >= 2 and not small:
+            for a in (-4, 4): s.flag(p, x + a, 6, z)
+        if n >= 3 and not small: s.lamp(p, x, h, z, 'north')
+
+    def flag(s, p, x, y, z):
+        """Upright pylon cut in the slope to carry the hanging."""
+        p.fill(x - 1, 2, z + 1, x + 1, y + 1, z + 1, s.WALL); p.fill(x - 1, 2, z, x + 1, y + 1, z, AIR)
+        for a in (-1, 0, 1): p.set(x + a, y + 1, z + 1, s.st(s.STAIR, 'south'))
+        s.hanging(p, x, y, z)
+
+    def lookout(s, p, r, y, n):
+        x1, z1, x2, z2 = r
+        p.fill(x1, y, z2, x2, y + 2, z2, s.WALL)
+        for x in (x1, x2):
+            for z in range(z1, z2): p.fill(x, y, z, x, y + (1 if z > z1 else 0), z, s.WALL)
+            p.set(x, y + 1, z1, s.st(s.STAIR, 'south'))
+        p.fill(x1 + 1, y, z1, x2 - 1, y, z1, s.st(s.STAIR, 'south'))
+        if n >= 3:
+            for x in (x1, x2): p.fill(x, y, z2 - 2, x, y + 2, z2, s.WALL)
+            p.fill(x1, y + 3, z1, x2, y + 3, z2, s.WALL)
+            for x in (x1, x2): p.set(x, y + 2, z1, s.WALL); p.set(x, y + 1, z1, s.WALL)
+        if n >= 5: s.mass(p, (x1, z1, x2, z2), y + 4, 4, (1, s.KEEP, 2, 2), solid=True)
+
+
+class AtreidesCaladan(Atreides):
+    """Caladan: wet grey stone, heavy sloped feet, round wooden doors, wide tiered slate roofs, timber inside."""
+    id, name = 'atreides_caladan', 'House Atreides - Caladan'
+    desc = 'House Atreides on Caladan: grey leaning stone, round wooden doors, tiered slate roofs, timber halls and long green hangings.'
+    HUTS_K, WIN = (3, 4, 4, 4), (4, 5)
+    WALL, FOOT, STAIR, TRIM = 'minecraft:stone_bricks', 'minecraft:mossy_stone_bricks', 'minecraft:stone_brick_stairs', 'minecraft:polished_andesite'
+    PAVE, FLOOR, GLASS, WOOD, PLANK, WOOD_LOG = 'minecraft:andesite', 'minecraft:spruce_planks', 'minecraft:glass_pane', 'minecraft:spruce', 'minecraft:spruce_planks', 'minecraft:spruce_log'
+    ROOF, TILE, SLAB, LANTERN = 'minecraft:deepslate_tile_stairs', 'minecraft:deepslate_tiles', 'minecraft:deepslate_tile_slab', 'minecraft:lantern'
+
+    def roof(s, p, r, y, n, tiers=None):
+        """Wide eaves, two slate courses, then a smaller lantern storey with its own roof."""
+        x1, z1, x2, z2 = r[0] - 1, max(0, r[1] - 1), r[2] + 1, min(p.sz - 1, r[3] + 1)
+        def courses(x1, z1, x2, z2, y, m):
+            for i in range(m):
+                if x2 - x1 < 2 or z2 - z1 < 2: break
+                p.fill(x1, y, z1, x2, y, z2, s.TILE); p.stairs(x1, z1, x2, z2, y, s.ROOF); x1 += 1; z1 += 1; x2 -= 1; z2 -= 1; y += 1
+            return x1, z1, x2, z2, y
+        x1, z1, x2, z2, y = courses(x1, z1, x2, z2, y, 1 if n >= 4 else 2)
+        for t in range({1: 0, 2: 1, 3: 1, 4: 1, 5: 2}[n]):
+            if x2 - x1 < 4 or z2 - z1 < 4: break
+            for i in range(2 if n >= 4 and not t else 1): p.fill(x1 + 1, y, z1 + 1, x2 - 1, y, z2 - 1, s.TRIM if i else s.PLANK); y += 1
+            x1, z1, x2, z2, y = courses(x1, z1, x2, z2, y, 1 if n >= 5 and not t else 9)
+        if n >= 5: p.fill((x1 + x2) // 2, y, (z1 + z2) // 2, (x1 + x2) // 2, y + 1, (z1 + z2) // 2, s.TRIM); y += 2; x1 = x2 = (x1 + x2) // 2; z1 = z2 = (z1 + z2) // 2
+        p.fill(x1, y, z1, x2, y, z2, s.SLAB + '[type=bottom,waterlogged=false]') if x1 <= x2 and z1 <= z2 else None
+
+    def terrace(s, p, r, y, r2):
+        x1, z1, x2, z2 = r
+        for x in (x1, x2):
+            for z in range(z1, r2[1]): p.set(x, y, z, s.TRIM if z == z1 else s.SLAB + '[type=bottom,waterlogged=false]')
+        p.fill(x1 + 1, y, z1, x2 - 1, y, z1, s.SLAB + '[type=bottom,waterlogged=false]')
+
+    def portal(s, p, x, z, n, small=False):
+        """Round wooden door in a stone ring, under a lintel carried by two pillars."""
+        if small:
+            p.fill(x - 2, 2, z, x + 2, 5, z + 1, s.TRIM); p.fill(x - 1, 2, z, x + 1, 4, z, AIR); p.fill(x - 1, 2, z + 1, x + 1, 4, z + 1, s.PLANK)
+        else:
+            p.fill(x - 3, 2, z, x + 3, 7, z + 1, s.TRIM); p.fill(x - 2, 2, z, x + 2, 6, z, AIR); p.fill(x - 2, 2, z + 1, x + 2, 6, z + 1, s.PLANK)
+        w, t = (1, 4) if small else (2, 6)
+        for a, f in ((-w, 'west'), (w, 'east')):                       # the corners make the circle
+            p.set(x + a, t, z, s.st('minecraft:polished_andesite_stairs', f, 'top'))
+            if not small: p.set(x + a, 2, z, s.st('minecraft:polished_andesite_stairs', f))
+        p.door(x, 2, z + 1, 'south', s.WOOD); p.fill(x, 2, z + 2, x, 3, z + 2, AIR)
+        if not small:
+            if n >= 2:
+                for a in (-5, 5): s.flag(p, x + a, 6, z)
+            if n >= 3: s.lamp(p, x, 6, z, 'north')
+
+    def flag(s, p, x, y, z):
+        p.fill(x, 2, z + 1, x, y + 1, z + 1, s.WALL); p.fill(x, 2, z, x, y, z, AIR); s.hanging(p, x, y, z)
+
+    def lookout(s, p, r, y, n):
+        x1, z1, x2, z2 = r; p.ring(x1, z1, x2, z2, y, y, s.TRIM)
+        for x in (x1, x2):
+            for z in (z1, z2): p.fill(x, y, z, x, y + 2, z, s.WOOD_LOG + '[axis=y]')
+        p.fill(x1, y + 3, z1, x2, y + 3, z2, s.PLANK); s.roof(p, r, y + 4, 1 if n < 3 else 2)
+
+
+HOUSES = {h.id: h for h in (AtreidesArrakis, AtreidesCaladan)}
 if __name__ == '__main__':
     errors = 0
     for hid, H in HOUSES.items():
@@ -371,6 +422,6 @@ if __name__ == '__main__':
                 errors += len(bad); write(p, lv, h.name, out); n += 1
                 print(p.path, lv, (p.sx, p.sy, p.sz), sum(1 for b in p.b.values() if not re.search('air$|substitution', b)), 'blocks')
             if len(size) > 1: errors += 1; print('ERROR footprint moves', size)
-        json.dump({'version': '1', 'pack-format': '1', 'name': h.name, 'desc': h.desc, 'authors': ['Arrakis Colonies'], 'mods': ['structurize', 'minecolonies', 'dunemm', 'createdeco'], 'icon': f'{hid}.png'}, open(f'{out}/pack.json', 'w'), indent=2)
+        json.dump({'version': '1', 'pack-format': '1', 'name': h.name, 'desc': h.desc, 'authors': ['Arrakis Colonies'], 'mods': ['structurize', 'minecolonies', 'dunemm', 'create', 'createdeco'], 'icon': f'{hid}.png'}, open(f'{out}/pack.json', 'w'), indent=2)
         print(hid, n, 'files', errors, 'errors')
     sys.exit(bool(errors))
