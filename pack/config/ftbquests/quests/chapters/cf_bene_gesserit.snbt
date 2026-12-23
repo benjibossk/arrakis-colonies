@@ -128,5 +128,89 @@
 			x: 12.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["648D47A06BC0E10A"]
+			icon: { count: 1, id: "minecraft:writable_book" }
+			id: "6A6B31FE0A4075C8"
+			rewards: [
+				{ count: 32, id: "60F7832525B034F9", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "100DD13768BA5965", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_bene_gesserit" }, id: "5E50BBFFE8C8F6DD", type: "custom" }
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3AC9CBD833F8F361"]
+			icon: { count: 1, id: "dunemm:spiced_ration" }
+			id: "1B34EE2F779A6FE8"
+			rewards: [
+				{ count: 48, id: "725885356ADC7CFE", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "4E3B85B4D1758AB7", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dunemm:spiced_ration" }, id: "19095210F84D4FEF", type: "custom" }
+			]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["43AB77D6BD67D68D"]
+			icon: { count: 1, id: "minecraft:cobweb" }
+			id: "10280A45C88C5BC9"
+			rewards: [
+				{ count: 48, id: "31744B272FD2A38E", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "3BE9F3A0517EF820", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecraft:cobweb" }, id: "57F2C9E5C1854853", type: "custom" }
+			]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["11BB28ACE300213D"]
+			icon: { count: 1, id: "dune:fanion_bene_gesserit" }
+			id: "5EC0F7929B428790"
+			rewards: [
+				{ count: 16, id: "778EEEB145BB150A", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "76D60D7A4214D10B", type: "custom" }
+			]
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["5EC0F7929B428790"]
+			icon: { count: 1, id: "dune:mat_bene_gesserit" }
+			id: "0C4BD52FE631BF91"
+			rewards: [
+				{ count: 48, id: "7D8DA71B9EF711C9", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 10 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "48A1F4DE20067BE8", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:mat_bene_gesserit" }, id: "49D639B32A36AD70", type: "custom" }
+			]
+			x: 2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["0C4BD52FE631BF91"]
+			icon: { count: 1, id: "dune:etendard_bene_gesserit" }
+			id: "39CF562036BCF985"
+			rewards: [
+				{ count: 128, id: "7448C67A4F56D1C0", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 8, id: "7DC98290B0A3192F", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+			]
+			size: 1.5d
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_bene_gesserit" }, id: "407227AA29C4F561", type: "custom" }
+			]
+			x: 4.0d
+			y: 5.0d
+		}
 	]
 }

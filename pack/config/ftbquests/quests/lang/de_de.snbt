@@ -34,6 +34,12 @@
 	quest.04031629292ED53D.title: "Andesitlegierung"
 	quest.04F5C5CAE47AF635.quest_desc: ["Die Hausschilde versagen von innen. Harkonnen-Soldaten und Sardaukar in fremden Farben fallen über Arrakeen her. Brecht beide."]
 	quest.04F5C5CAE47AF635.title: "Yuehs Verrat"
+	quest.052E6DA19AC80268.quest_desc: ["Ein Ernter deines Hauses ist unterwegs. Bleib mindestens sechs Minuten bei ihm und sorge dafür, dass sein Hauptmann lebend abzieht."]
+	quest.052E6DA19AC80268.title: "Die Quote"
+	quest.059E34D2A9A70384.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.059E34D2A9A70384.title: "Der erste Befehl"
+	quest.06B8CC66C6FD9EEC.quest_desc: ["Höchstes Ziel: Liets Traum, ein grünes Arrakis ohne fremde Herren. Hilf den Fremen, im Krieg 100 Punkte Einfluss zu erreichen."]
+	quest.06B8CC66C6FD9EEC.title: "Wasser für Arrakis"
 	quest.0A71892E3C4E6F25.quest_desc: ["Sprich mit dem Atreides-Offizier hinter dem Schalter der Gilde im Raumhafen von Caladan."]
 	quest.0A71892E3C4E6F25.title: "Befehle von Caladan"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Schnell, leicht, ein Sitz. Rechtsklick mit Kohle zum Tanken. Der Sand trägt den Motorlärm: Bleib in Bewegung und halte auf Fels."]
@@ -42,6 +48,8 @@
 	quest.0B0C32145C64C61F.title: "Die Gewürzagonie"
 	quest.0B5E556A5D121624.quest_desc: ["Für den Kämpfer des Teams."]
 	quest.0B5E556A5D121624.title: "Plasstahl-Rüstung"
+	quest.0C4BD52FE631BF91.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
+	quest.0C4BD52FE631BF91.title: "Die rechte Hand"
 	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Einigt euch mit der Gilde: Zahlt in Gewürz, und kein Satellit sieht euch je. Wählt diesen Weg oder den anderen."]
 	quest.0C5ED7D4DEDEDB8E.title: "Bestechung der Gilde"
 	quest.0D2DD25D966F7080.quest_desc: ["Liefert einen Schatz an Gewürz. Wer das Gewürz hält, findet selbst beim Imperator Gehör."]
@@ -52,10 +60,14 @@
 	quest.0EA1515E4F7708DF.title: "Ein Lager brechen"
 	quest.0F7BF1D797C09909.quest_desc: ["Regen, Meer und grüne Klippen: die Heimat, die die Atreides verließen. Setzt einen Fuß darauf."]
 	quest.0F7BF1D797C09909.title: "Caladan"
+	quest.10280A45C88C5BC9.quest_desc: ["Gewinne das Vertrauen zweier Häuser, die einander hassen, etwa Atreides und Harkonnen: 10 Ruf bei beiden."]
+	quest.10280A45C88C5BC9.title: "Zwei Höfe, zwei Ohren"
 	quest.11BB28ACE300213D.quest_desc: ["Schwierigkeit: 3 von 5, schwer", "Vorteile: keine Feinde; Karawanen der Fremen, der Atreides und des Imperators", "Nachteile: keine Verbündeten", "Für wen: alle, die Kämpfe meiden", "", "Die Schwesternschaft arbeitet seit Generationen an einer Blutlinie und hat Legenden beim Wüstenvolk gesät. Keine Feinde, kein offener Krieg: Geduld, Stimme und Gift."]
 	quest.11BB28ACE300213D.title: "Eid: Die Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Leite das Wasser von der Windfalle zu den Feldern."]
 	quest.1231C0C63144D523.title: "Pumpe und Tank"
+	quest.1233C43CDA124143.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.1233C43CDA124143.title: "Der erste Befehl"
 	quest.124266623C1F95C4.quest_desc: ["Auf Arrakis gibt es kein offenes Wasser. Kakteen geben etwas zurück: Holt erste Ableger bei Karawanen oder in Lagern und zieht sie groß."]
 	quest.124266623C1F95C4.title: "Tau und Kakteen"
 	quest.1246EF336B0CDF9B.quest_desc: ["Fruchtbarer Sand macht Ackerbau abseits der Oasen möglich."]
@@ -65,7 +77,9 @@
 	quest.13B9F517DDED0EBA.quest_desc: ["Die letzte Lieferung: ein Berg Gewürz von allen Welten, die ihr betreten habt. Arrakis wird sich eure Namen merken."]
 	quest.13B9F517DDED0EBA.title: "Wer das Gewürz beherrscht"
 	quest.149C12B5C25760B9.quest_desc: ["Schwarzer Himmel und Rauch: die Welt der Harkonnen. Setzt einen Fuß darauf."]
-	quest.149C12B5C25760B9.title: "Giedi Prime"
+	quest.149C12B5C25760B9.title: "Giedi Primus"
+	quest.1570CE2C1357D96B.quest_desc: ["Zähle das Gewürz, bevor es andere tun. Wird ein Ernter gemeldet, bleib eine Minute bei ihm, ohne die Mannschaft anzugreifen."]
+	quest.1570CE2C1357D96B.title: "Das Auge des Imperators"
 	quest.157E8D33770C66A9.quest_desc: ["Die Harkonnen haben eine Ladung von Staban Tueks Bande beschlagnahmt. Geht in ihr Lager und treibt sie ein."]
 	quest.157E8D33770C66A9.title: "Faule Schulden"
 	quest.1584014434D1AD92.quest_desc: ["Wiederholbar. Ein kleines Maß Gewürz, still geliefert, in Solari bezahlt."]
@@ -76,18 +90,22 @@
 	quest.195FB436B09F267B.title: "Die Macht der Wüste"
 	quest.1AF0534C4DDCF9E8.quest_desc: ["Einige Adern liegen tief. Handelt, plündert oder grabt, aber legt einen guten Eisenvorrat an."]
 	quest.1AF0534C4DDCF9E8.title: "Gesammeltes Eisen"
+	quest.1B34EE2F779A6FE8.quest_desc: ["Iss auf Arrakis in den ersten Stunden der Nacht eine Gewürzration. Bleib dann fünf Minuten wach und am Leben, und sieh hin."]
+	quest.1B34EE2F779A6FE8.title: "Die Gewürztrance"
 	quest.1C571F1A6C925D18.quest_desc: ["Hält schnelle Projektile auf, nicht die langsame Klinge. Und schalte es niemals in der Nähe eines Lasers ein."]
 	quest.1C571F1A6C925D18.title: "Holtzman-Schild"
 	quest.1CC93565678715DC.quest_desc: ["Die Gilde öffnet ihre Routen: Der interstellare Export ist freigeschaltet. Der Bauplan erlaubt dir den Bau des Raketentriebwerks (Deployer an einem Triebwerksrahmen)."]
 	quest.1CC93565678715DC.title: "Bauplan: Gildenlizenz"
-	quest.1DECA7254C70170D.quest_desc: ["Die Gefängniswelt formt die Sardaukar. Nehmt die Klinge der Soldaten des Imperators."]
-	quest.1DECA7254C70170D.title: "Geschmiedet auf Salusa"
+	quest.1DECA7254C70170D.quest_desc: ["Der Planet Salusa Secundus schmiedet die Sardaukar; du trägst ihre Farben. Fertige die Standarte des Hauses Corrino."]
+	quest.1DECA7254C70170D.title: "Das Banner des Imperiums"
 	quest.1E6E21707B191CDB.quest_desc: ["Der Meister der Assassinen errechnet feindliche Augen rund um die Residenz. Bringt die Bogenschützen eines Harkonnen-Lagers zum Schweigen."]
 	quest.1E6E21707B191CDB.title: "Thufir Hawat, Mentat"
 	quest.1F6A1C24986688C2.quest_desc: ["Baue das Ornithopter mit Create Aeronautics zusammen (Bauplan im Teambuch). Ein Pilot, ein Passagier."]
 	quest.1F6A1C24986688C2.title: "Ornithopter"
-	quest.20EDC41CD8F85DAF.quest_desc: ["Der Neffe des Barons will auf Giedi Prime einen Sieg vorzeigen. Fällt den Hauptmann eines Atreides-Lagers."]
+	quest.20EDC41CD8F85DAF.quest_desc: ["Der Neffe des Barons will auf Giedi Primus einen Sieg vorzeigen. Fällt den Hauptmann eines Atreides-Lagers."]
 	quest.20EDC41CD8F85DAF.title: "Feyd-Rauthas Trophäe"
+	quest.22318B66A6B61D20.quest_desc: ["Höchstes Ziel: Gewürz, das kein Thron beherrscht. Hilf den Schmugglern, im Krieg 100 Punkte Einfluss zu erreichen."]
+	quest.22318B66A6B61D20.title: "Alle kaufen bei uns"
 	quest.22D0E7757C13A35C.quest_desc: ["Glossu Rabban presst Arrakis für den Baron aus. Erpresse das Spice, alles davon."]
 	quest.22D0E7757C13A35C.title: "Rabban, die Bestie"
 	quest.23D0C1DE685A4008.quest_desc: ["Ertrag über alles: Die Erntemaschine steht nie still, selbst wenn der Wurm kommt."]
@@ -96,6 +114,8 @@
 	quest.25380D764051B8AB.title: "Die Säuberung der Wüste"
 	quest.25ED37DA386A1716.quest_desc: ["Das Wasser der Toten wird zu Ringen, die die Fremen als Reichtum tragen. Schmiede deinen ersten Ring."]
 	quest.25ED37DA386A1716.title: "Wasserringe"
+	quest.265942E80E943531.quest_desc: ["Fremdweltler plündern das Gewürz Shai-Huluds. Wird ein Ernter gemeldet, bleib in der Nähe, besiege seinen Hauptmann und überlass dem Wurm die Maschine."]
+	quest.265942E80E943531.title: "Die Diebe der Wüste"
 	quest.26A6E8BED1AAE7C7.quest_desc: ["Die Getreuen des Herzogs halten noch Lager in der Wüste. Vernichtet Wache und Hauptmann."]
 	quest.26A6E8BED1AAE7C7.title: "Das Problem Atreides"
 	quest.26F659912D7A1040.quest_desc: ["Schwierigkeit: 4 von 5, sehr schwer", "Vorteile: ein Literjon; Karawanen der Atreides und der Schmuggler", "Nachteile: keine Waffe zu Beginn, die Harkonnen und der Imperator jagen dich", "Für wen: alle, die das Modpack kennen", "", "Das freie Volk der Wüste. Stilgar, Naib des Sietch Tabr, hütet das Geheimnis des Wassers und Shai-Huluds. Die Fremen erwarten den Lisan al-Gaib, den, der Arrakis verändern wird. Du beginnst als Freund des Sietch (+15)."]
@@ -110,14 +130,20 @@
 	quest.2A6E41F09B7C35D8.title: "Der Wächter"
 	quest.2B3718F6F2A6603F.quest_desc: ["Ein Schmuggler ohne Wasser stirbt reich. Legt Vorräte für die Mannschaft an."]
 	quest.2B3718F6F2A6603F.title: "Der Wasserhändler"
+	quest.2CC47B99B3057B67.quest_desc: ["Liefere eine versiegelte Kiste nach Giedi Primus. Der Boss bietet die Tour ab 10 Ruf an, und die Truppen können dich durchsuchen."]
+	quest.2CC47B99B3057B67.title: "Unter der schwarzen Sonne"
 	quest.2CF32AD678E85758.quest_desc: ["Die Erntemaschine sammelt Spice-Sand auf ihren Ketten. Ein großes Teamprojekt."]
 	quest.2CF32AD678E85758.title: "Erntemaschine"
 	quest.2E0EE629F934FF61.quest_desc: ["Die Sonne tötet. Sammelt Sandstein und baut am Fels einen Unterschlupf: Der offene Sand gehört dem Wurm."]
 	quest.2E0EE629F934FF61.title: "Raus aus der Sonne"
 	quest.2E91C4B70D5A8F36.quest_desc: ["Findet eine ökologische Versuchsstation in der Wüste von Arrakis. Erfüllt vier Aufträge für den Planetologen darin, höchstens einen pro Tag. Der vierte bringt eine Windfalle ein."]
 	quest.2E91C4B70D5A8F36.title: "Das Werk des Planetologen"
+	quest.2EFA72FEB16B99FE.quest_desc: ["Liefere eine versiegelte Kiste bis nach Kaitain. Ab 25 Ruf vertraut der Boss sie dir an. Sardaukar durchsuchen oft den Hafen."]
+	quest.2EFA72FEB16B99FE.title: "Vor der Nase des Imperators"
 	quest.2F7A90C31D5B6E84.quest_desc: ["Finde Arrakeen: Der Gildenagent auf Arrakis nennt die Koordinaten. Führe vier Befehle für den Offizier in der Halle aus, höchstens einen pro Tag. Der vierte bringt einen Holtzman-Schild."]
 	quest.2F7A90C31D5B6E84.title: "Befehle aus Arrakeen"
+	quest.3000D969C4183DD9.quest_desc: ["Ein Ernter der Harkonnen plündert den Sand, der Leto gehörte. Wird eine Patrouille gemeldet, besiege ihren Hauptmann und bleib in der Nähe. Geh, bevor der Wurm kommt."]
+	quest.3000D969C4183DD9.title: "Das gestohlene Gewürz"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Verbringt eine ganze Nacht gemeinsam in der tiefen Wüste, ohne Mauern. Hakt dies im Morgengrauen ab, falls alle noch leben."]
 	quest.31D8F4ED2DC1FAFE.title: "Eine Nacht im Freien"
 	quest.341A8F633D394AB8.quest_desc: ["Die Geschichte eurer Fraktion ist erzählt. Versammelt das ganze Team in der Basis und hakt dies gemeinsam ab."]
@@ -126,8 +152,12 @@
 	quest.348B242C56F9003D.title: "Kein Atreides bleibt"
 	quest.35335908BEAF13D9.quest_desc: ["Schwierigkeit: 1 von 5, leicht", "Vorteile: ein Schwert; Karawanen der Fremen, der Schmuggler und der Bene Gesserit", "Nachteile: die Harkonnen und der Imperator greifen dich an", "Für wen: ein erstes Spiel, allein oder in der Gruppe", "", "Herzog Leto erhielt Arrakis vom Imperator: ein vergiftetes Geschenk. Haltet mit Thufir Hawat, Gurney Halleck und Duncan Idaho Arrakeen und gewinnt das Vertrauen der Fremen."]
 	quest.35335908BEAF13D9.title: "Eid: Haus Atreides"
+	quest.368A167CC8FAEC64.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
+	quest.368A167CC8FAEC64.title: "Die rechte Hand"
 	quest.3777A45EDA08D365.quest_desc: ["Der Herzog will ein Bündnis mit der Macht der Wüste. Duncan zieht in den Sietch: Bietet den Fremen Wasser an."]
 	quest.3777A45EDA08D365.title: "Duncan Idaho bei den Fremen"
+	quest.39CF562036BCF985.quest_desc: ["Höchstes Ziel: eine Schwester an jedem Hof und der Kwisatz Haderach unter ihrer Führung. Hilf der Schwesternschaft, im Krieg 100 Punkte Einfluss zu erreichen."]
+	quest.39CF562036BCF985.title: "Die Hand hinter jedem Thron"
 	quest.3AC9CBD833F8F361.quest_desc: ["Die Schwesternschaft vergisst nichts. Richtet ein kleines Archiv mit Lesepult und Regalen ein."]
 	quest.3AC9CBD833F8F361.title: "Gedächtnis der Schwestern"
 	quest.3C07A87C090885C8.quest_desc: ["Jessica lehrt ihren Sohn, dass man Furcht betrachten, ertragen und ziehen lassen kann. Gebt ihm einen Ort zum Lernen."]
@@ -138,6 +168,8 @@
 	quest.3C1E1CC28FC13420.title: "Rüstung der Legion"
 	quest.3E2678E1AD8799E1.quest_desc: ["Bringt eine Ladung Gewürz an der kaiserlichen Zählung vorbei und lasst euch bezahlen."]
 	quest.3E2678E1AD8799E1.title: "Die erste Fahrt"
+	quest.3EC145A33A0C4A61.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
+	quest.3EC145A33A0C4A61.title: "Die rechte Hand"
 	quest.3F7644FB24B56E86.quest_desc: ["Die Baupläne sind gekauft: Die Gilde vertraut dir. Du brauchst nun die Erntemaschine, um die Quoten zu halten."]
 	quest.3F7644FB24B56E86.title: "Die Gunst des Imperators"
 	quest.3FB368E30F84EE99.quest_desc: ["Wiederholbar. Gewürz für den Thron, Solari für euch."]
@@ -146,6 +178,8 @@
 	quest.4090B42DAB67E5A2.title: "Interstellarer Export"
 	quest.4106348254AC6E83.quest_desc: ["Der Anzug bereitet das Körperwasser wieder auf, und ohne ihn tötet die offene Wüste bei Tag. Spice und zwei Fäden ergeben vier Plastikfasern, und Kakteen ergeben Fäden. Ein ganzer Anzug braucht 24 Fasern."]
 	quest.4106348254AC6E83.title: "Destillanzug"
+	quest.425BB8760A4BAAF3.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
+	quest.425BB8760A4BAAF3.title: "Die rechte Hand"
 	quest.42BE5D6AA8624856.quest_desc: ["Kaktus und toter Busch ergeben getrockneten Seetang, Seetangblöcke ergeben Reifen. Bring vier in die Werkstatt, der Schmied legt einen Präzisionsmechanismus dazu."]
 	quest.42BE5D6AA8624856.title: "Gummi aus der Wüste"
 	quest.42FCBD586FCA80AC.quest_desc: ["Besucht das Lager eines Verbündeten: Der Hauptmann teilt Wasser und Rationen. Hakt dies nach dem Besuch ab."]
@@ -158,6 +192,8 @@
 	quest.46A2113649BA3F89.title: "Die Windfalle"
 	quest.46C23584AD4D3127.quest_desc: ["Schwierigkeit: 2 von 5, normal", "Vorteile: eine Sardaukar-Klinge; Karawanen der Harkonnen und der Bene Gesserit", "Nachteile: Atreides, Fremen und Schmuggler bleiben dir verschlossen", "Für wen: alle, die Macht und den Hof mögen", "", "Der Padischah-Imperator herrscht durch die Furcht vor seinen Sardaukar. Dient dem Goldenen Löwenthron und lasst das Gewürz fließen. Harkonnen sind Verbündete; Atreides, Fremen und Schmuggler sind Feinde."]
 	quest.46C23584AD4D3127.title: "Eid: Haus Corrino"
+	quest.4758DDA3355E1CB9.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.4758DDA3355E1CB9.title: "Der erste Befehl"
 	quest.4BA1C86E8D1278FA.quest_desc: ["Der Wurm folgt Vibrationen. Ein Thumper lockt ihn von dir weg."]
 	quest.4BA1C86E8D1278FA.title: "Der Thumper"
 	quest.4BBDF8B95D80CDBA.quest_desc: ["Deine Fregatte ist auf Arrakis abgestürzt. Bleibt zusammen: Auf Dune überlebt man als Gruppe. Heb etwas Sand auf, um dich zu orientieren."]
@@ -168,12 +204,18 @@
 	quest.4BEA34C5B4157D43.title: "Das imperiale Dekret"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["Wenn der Wurm kommt, hebt der Carryall die Erntemaschine an. Dafür braucht es zwei Spieler: einen beim Ernten, einen am Himmel."]
 	quest.4C0B0D9C67D8E9F0.title: "Der Carryall"
+	quest.4C803F6E0D511780.quest_desc: ["Höchstes Ziel: Arrakis auspressen, bis sein Gewürz das Imperium kauft. Hilf Haus Harkonnen, im Krieg 100 Punkte Einfluss zu erreichen."]
+	quest.4C803F6E0D511780.title: "Ein Harkonnen auf dem Thron"
 	quest.4D86A801E9B36E3B.quest_desc: ["Alte, sorgsam gesäte Legenden öffnen die Türen der Sietche. Entzündet die Lampen der Prophezeiung."]
 	quest.4D86A801E9B36E3B.title: "Die Missionaria Protectiva"
 	quest.4E713A32DE4618B1.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
 	quest.4E713A32DE4618B1.title: "Das Schiff nach Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Nimm einen Vertrag beim Schmugglerboss am Raumhafen von Arrakis an und übergib die versiegelte Kiste dem Kontakt auf einem anderen Planeten. Außerhalb von Caladan können die Truppen dich durchsuchen."]
 	quest.4E7A19C5D2083B6F.title: "Keine Fragen"
+	quest.4FF492FF25387DB7.quest_desc: ["Der Hof will hören, was Arrakis wert ist. Reise vom Raumhafen zurück nach Kaitain."]
+	quest.4FF492FF25387DB7.title: "Audienz auf Kaitain"
+	quest.513D5FDD9760D000.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
+	quest.513D5FDD9760D000.title: "Die rechte Hand"
 	quest.5150DF55B07BFDEB.quest_desc: ["Haus Atreides versteckt sich nicht ewig. Tötet den Hauptmann eines Harkonnen-Lagers."]
 	quest.5150DF55B07BFDEB.title: "Gegenschlag gegen den Baron"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Wiederholbar. Die Überlebenden brauchen Mittel: Liefert Gewürz für Solari."]
@@ -205,7 +247,9 @@
 	quest.5A4591F8A987D04A.quest_desc: ["Die Harkonnen jagen die Fremen wie Wild. Findet ihr Kriegslager und schlagt nachts gegen ihre Soldaten."]
 	quest.5A4591F8A987D04A.title: "Überfall auf die Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Sende den Tribut zur schwarzen Welt der Harkonnen. Der Baron belohnt, wer liefert."]
-	quest.5A6784D946DCEEBC.title: "Giedi Prime"
+	quest.5A6784D946DCEEBC.title: "Giedi Primus"
+	quest.5EC0F7929B428790.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.5EC0F7929B428790.title: "Der erste Befehl"
 	quest.602E083BF31E7A25.quest_desc: ["Spice treibt das gesamte Imperium an."]
 	quest.602E083BF31E7A25.title: "Spice-Treibstoff"
 	quest.61923CE29F455CF7.quest_desc: ["Die Prüfung der Fremen: Stelle einen Thumper auf, warte auf den Maker, setze die Haken und reite 300 Blöcke, ohne loszulassen. In einem Sietch belohnt der Wurmmeister jene, die die Fremen achten."]
@@ -216,6 +260,8 @@
 	quest.63857FF6B1E52720.title: "Eid: Haus Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["Eine Ehrwürdige Mutter empfängt euch. Hakt dies ab, sobald sich das Team in Ruhe zum Auftrag versammelt hat."]
 	quest.648D47A06BC0E10A.title: "Das Ordenshaus"
+	quest.654A7FD5B9305082.quest_desc: ["Höchstes Ziel: Gerechtigkeit für Leto und ein Arrakis, das mit seinem Volk regiert wird. Hilf Haus Atreides, im Krieg 100 Punkte Einfluss zu erreichen."]
+	quest.654A7FD5B9305082.title: "Der Name lebt"
 	quest.667B754B2A705B5C.quest_desc: ["Eine Klinge für den Nahkampf und eine Maulapistole für den Rest. Geschäfte gehen schief."]
 	quest.667B754B2A705B5C.title: "Niemals unbewaffnet"
 	quest.682A4B7EEDB8BAF0.quest_desc: ["Der Weg von Prinzessin Irulan: Gebt dem Wüstenvolk Wasser und schreibt auf, was ihr lernt. Wählt diesen Weg oder den anderen."]
@@ -226,6 +272,8 @@
 	quest.6968BE64830C5B6D.title: "Die weißen Bänder"
 	quest.6A05E5321C3EEB75.quest_desc: ["Wiederholbar. Liefert acht Literjons an den Sietch für Solari und Ansehen."]
 	quest.6A05E5321C3EEB75.title: "Auftrag: Wasser für den Sietch"
+	quest.6A6B31FE0A4075C8.quest_desc: ["Hinter dem Thron steht immer eine Schwester. Reise vom Raumhafen nach Kaitain und berichte, was Arrakis verbirgt."]
+	quest.6A6B31FE0A4075C8.title: "Die Wahrsagerin des Throns"
 	quest.6B54F8183AA8A2CA.quest_desc: ["Schaltet das Schneidrad und das Bohrlager frei (Deployer an einem Bohrer oder einem mechanischen Lager)."]
 	quest.6B54F8183AA8A2CA.title: "Bauplan: Erntemaschine"
 	quest.6BA6F925F3DA7668.quest_desc: ["Stellt die erste Truhe des Teams auf. Hier ist eure Basis: Lagert Wasser, Eisen und Gewürz und baut darum herum."]
@@ -240,24 +288,38 @@
 	quest.6FD050087327BEE9.title: "Notwerkzeug"
 	quest.700B4778008F7649.quest_desc: ["Jeder Tropfen zählt. Eine Glasflasche und eine Plastikfaser ergeben deinen ersten Literjon."]
 	quest.700B4778008F7649.title: "Der Literjon"
+	quest.705CC09B61AC2615.quest_desc: ["Der Baron will Zahlen, keine Ausreden. Reise vom Raumhafen nach Giedi Primus und bring Kohle für die Pressen mit."]
+	quest.705CC09B61AC2615.title: "Meldung auf Giedi Primus"
 	quest.713ABFDFE87F8EA6.quest_desc: ["Esmar Tuek verkauft Wasser und Verschwiegenheit. Legt ein eigenes Versteck an: Fässer, außer Sicht."]
 	quest.713ABFDFE87F8EA6.title: "Tueks Bedingungen"
 	quest.71414565686EA83E.quest_desc: ["Shaddams Weg: Brecht die Fedaykin, bevor sie ihre Stärke erkennen. Wählt diesen Weg oder den anderen."]
 	quest.71414565686EA83E.title: "Der eiserne Befehl"
+	quest.7195BBF3993FE80E.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.7195BBF3993FE80E.title: "Der erste Befehl"
 	quest.71FB8C94ECAB12CA.quest_desc: ["Jede Macht hat ihr Lager mit eigenen Farben und Wachen. Nehmt ein Fernrohr mit und achtet auf den Chat: Lager werden gemeldet, wenn ihr euch nähert."]
 	quest.71FB8C94ECAB12CA.title: "Aufklärung"
 	quest.725A56BBAD98EFCF.quest_desc: ["Zwei Sitze und ein Kofferraum: Schleichen und Rechtsklick öffnet ihn. Schleichen und mit leerer Hand auf ein leeres, geparktes Fahrzeug schlagen packt es ein."]
 	quest.725A56BBAD98EFCF.title: "Der Dünenbuggy"
+	quest.736808AB58194CBD.quest_desc: ["Dort begann dein Eid. Fliege vom Raumhafen zurück nach Caladan und bring Setzlinge nach Arrakis."]
+	quest.736808AB58194CBD.title: "Die grünen Hügel von Caladan"
+	quest.7369394739AAADDE.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
+	quest.7369394739AAADDE.title: "Der erste Befehl"
 	quest.7430BDEA390E016B.quest_desc: ["Das Metall des Imperiums. Raffiniert das Erz gemeinsam, es dauert eine Weile."]
 	quest.7430BDEA390E016B.title: "Plasstahl"
 	quest.744BD355C84F3DB2.quest_desc: ["Tragt eine große Menge Gewürz zusammen und atmet es als Team gemeinsam ein."]
 	quest.744BD355C84F3DB2.title: "Gewürztrance"
+	quest.74D7E59DA7FB289E.quest_desc: ["Höchstes Ziel: Kein Haus ist stark genug, sich dem Imperator zu verweigern. Hilf Haus Corrino, im Krieg 100 Punkte Einfluss zu erreichen."]
+	quest.74D7E59DA7FB289E.title: "Der unangefochtene Thron"
 	quest.771A6DE31AE81305.quest_desc: ["Schwierigkeit: 3 von 5, schwer", "Vorteile: eine Klinge; Karawanen der Fremen", "Nachteile: die Harkonnen und der Imperator jagen dich, wenige Freunde", "Für wen: ein zweites Spiel, Entdecker", "", "Wasserhändler und Gewürzläufer der Pole und Senken in der Linie von Esmar Tuek. Kein Banner, nur Gewinn und ein Kodex. Harkonnen und Imperator wollen eure Köpfe."]
 	quest.771A6DE31AE81305.title: "Eid: Die Schmuggler"
+	quest.778CD27F3238C65D.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
+	quest.778CD27F3238C65D.title: "Die rechte Hand"
 	quest.7797C6A7EF09050C.quest_desc: ["Eine Quote, würdig eines Großen Hauses: Erntemaschine, Carryall und das ganze Team draußen im Sand."]
 	quest.7797C6A7EF09050C.title: "Der große Konvoi"
 	quest.783D684761EC5511.quest_desc: ["Der Beweis für Shai-Hulud. Karawanen führen manchmal Wurmzähne: Beobachtet ihr Angebot und kauft einen."]
 	quest.783D684761EC5511.title: "Wurmzähne"
+	quest.78DC9B6156FDF7CD.quest_desc: ["Ein Ernter der Harkonnen füllt seinen Laderaum für dich. Warte, bis die Ladung wächst, besiege den Hauptmann und verschwinde mit dem Gewürz vor dem Wurm."]
+	quest.78DC9B6156FDF7CD.title: "Niemandes Fracht"
 	quest.794853A4E5854B35.quest_desc: ["Eine Spice-Eruption zieht stets den Wurm an. Ein Späher, einige Sammler, und weg, bevor er eintrifft."]
 	quest.794853A4E5854B35.title: "Erste Ernte"
 	quest.796F2F3377672667.quest_desc: ["Wie Paul und Jessica: Flieh per Ornithopter in die Tiefwüste und schließe dich den Fremen an."]
@@ -283,39 +345,58 @@
 	quest.7FD12B09A3C27A69.quest_desc: ["Das Fundament der gesamten Create-Industrie."]
 	quest.7FD12B09A3C27A69.title: "Mechanische Presse"
 	reward.03767B5A61BC0509.title: "Baustil: Imperator Paul"
+	reward.07137289F8BCAF9B.title: "Schmuggler +5 (Ruf)"
 	reward.0720703CD4DB81B6.title: "Haus Harkonnen +5 (Ruf)"
+	reward.0A90F1B9E46A2A7A.title: "Haus Harkonnen +5 (Ruf)"
+	reward.100DD13768BA5965.title: "Schwesternschaft der Bene Gesserit +5 (Ruf)"
 	reward.1233FCD648E4BF74.title: "Haus Harkonnen +3 (Ruf)"
 	reward.15256AEEEE5ACDA2.title: "Fremen +10 (Ruf)"
 	reward.15D894926D1C3B02.title: "Haus Corrino +10 (Ruf)"
 	reward.17EA24E4FAB324CE.title: "Schmuggler +3 (Ruf)"
 	reward.189CF1B2710D8ED1.title: "Schmuggler +5 (Ruf)"
+	reward.19A8899660743924.title: "Haus Atreides +5 (Ruf)"
 	reward.1A7930670918C5EB.title: "Schwesternschaft der Bene Gesserit +3 (Ruf)"
+	reward.1B3920AA62C74DCC.title: "Fremen +5 (Ruf)"
 	reward.1B9C5B4A080C73ED.title: "Fremen +15 (Ruf)"
 	reward.1C2C786B38598D30.title: "Haus Corrino +10 (Ruf)"
 	reward.1C94F06E8B2D7A53.title: "Haus Atreides +10 (Ruf)"
 	reward.201A8C69B03818EA.title: "Eid: Haus Harkonnen"
+	reward.23B44C95A2F40E36.title: "Haus Harkonnen +5 (Ruf)"
 	reward.25E9F3BB0E987825.title: "Schmuggler +10 (Ruf)"
 	reward.2935EF5DF4C4715F.title: "Schwesternschaft der Bene Gesserit +10 (Ruf)"
 	reward.2AFFCD2194AEE5BD.title: "Fremen +15 (Ruf)"
+	reward.2B80FBB74B8E4A2B.title: "Haus Corrino +5 (Ruf)"
 	reward.2B9B8BF6CB61C810.title: "Schwesternschaft der Bene Gesserit +10 (Ruf)"
 	reward.2C60E8F4915BA7D3.title: "Haus Harkonnen +10 (Ruf)"
 	reward.2E5D1F541527E6C1.title: "Eid: Schmuggler"
 	reward.2F60B8D3C71E954A.title: "Schmuggler +10 (Ruf)"
 	reward.302C7CDF1FDE6928.title: "Fremen +5 (Ruf)"
+	reward.311363392318BD73.title: "Fremen +10 (Ruf)"
 	reward.3374E83E741BFFBE.title: "Schwesternschaft der Bene Gesserit +15 (Ruf)"
 	reward.362078AEE2B7101A.title: "Fremen +10 (Ruf)"
+	reward.37CF3BAB5DA48912.title: "Schmuggler +5 (Ruf)"
 	reward.399BCC8F2FC372B9.title: "Fremen +15 (Ruf)"
+	reward.3BE716B016F22668.title: "Schmuggler +10 (Ruf)"
+	reward.3BE9F3A0517EF820.title: "Schwesternschaft der Bene Gesserit +5 (Ruf)"
 	reward.3DA95E8C4A1DCB99.title: "Eid: Haus Corrino"
 	reward.40936C7FD66047D2.title: "Eid: Schwesternschaft der Bene Gesserit"
+	reward.420B1192DCADCF82.title: "Haus Atreides +10 (Ruf)"
 	reward.427365E5BB55F517.title: "Tribut bezahlt"
 	reward.45D78D67FBDCDD08.title: "Fremen +15 (Ruf)"
 	reward.4668767D9979EB71.title: "Tribut bezahlt"
 	reward.46C0A97979DDBB25.title: "Schwesternschaft der Bene Gesserit +5 (Ruf)"
+	reward.48A1F4DE20067BE8.title: "Schwesternschaft der Bene Gesserit +10 (Ruf)"
 	reward.4A06749854EAC139.title: "Schmuggler +5 (Ruf)"
+	reward.4AA0A200626FECC0.title: "Haus Corrino +10 (Ruf)"
+	reward.4DF4218637368BE0.title: "Schmuggler +5 (Ruf)"
+	reward.4E3B85B4D1758AB7.title: "Schwesternschaft der Bene Gesserit +5 (Ruf)"
 	reward.509AB752840B26EA.title: "Fremen +5 (Ruf)"
 	reward.53D7A1E8640B2C9F.title: "Fremen +10 (Ruf)"
+	reward.576EFA0D81AED0FA.title: "Haus Atreides +5 (Ruf)"
 	reward.5C5216F2F43772D9.title: "Fremen +10 (Ruf)"
+	reward.5CB1B4BEC114C578.title: "Haus Harkonnen +10 (Ruf)"
 	reward.63AFF701524A58F1.title: "Fremen +5 (Ruf)"
+	reward.695BB8922F6FFF69.title: "Haus Corrino +5 (Ruf)"
 	reward.69FED4FD9F6016B2.title: "Fremen +5 (Ruf)"
 	reward.6E1A168A61C2FED4.title: "Eid: Haus Atreides"
 	reward.6F3DBDAF91BC302F.title: "Fremen +20 (Ruf)"

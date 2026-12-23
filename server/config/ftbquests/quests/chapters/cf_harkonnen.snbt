@@ -103,7 +103,7 @@
 				{ command: "/scoreboard players set {p} dune_tax 0", icon: { count: 1, id: "dune:solari" }, id: "751816C31D75CF27", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
-				{ consume_items: true, count: 64L, id: "6D5278E68F47911F", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+				{ consume_items: true, count: 32L, id: "6D5278E68F47911F", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
 			]
 			x: 10.0d
 			y: 1.0d
@@ -135,6 +135,76 @@
 			]
 			x: 10.0d
 			y: 3.0d
+		}
+		{
+			dependencies: ["00FBE79AA2B45007"]
+			icon: { count: 1, id: "minecraft:coal" }
+			id: "705CC09B61AC2615"
+			rewards: [
+				{ count: 32, id: "069178E4A51C835E", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "23B44C95A2F40E36", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_harkonnen" }, id: "0B5EE45A91B7567E", type: "custom" }
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["23D0C1DE685A4008"]
+			icon: { count: 1, id: "dunemm:spice" }
+			id: "052E6DA19AC80268"
+			rewards: [
+				{ count: 48, id: "11B32CF6D87F311C", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "0A90F1B9E46A2A7A", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dunemm:spice" }, id: "7EBD3B8A5A6983E2", type: "custom" }
+			]
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["63857FF6B1E52720"]
+			icon: { count: 1, id: "dune:fanion_harkonnen" }
+			id: "1233C43CDA124143"
+			rewards: [
+				{ count: 16, id: "3ECD22014FF0B08C", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "71C8F667288E02CB", type: "custom" }
+			]
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["1233C43CDA124143"]
+			icon: { count: 1, id: "dune:mat_harkonnen" }
+			id: "513D5FDD9760D000"
+			rewards: [
+				{ count: 48, id: "38C0F67B8E36B6C9", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 10 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "5CB1B4BEC114C578", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:mat_harkonnen" }, id: "69CFF8B497166A8E", type: "custom" }
+			]
+			x: 2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["513D5FDD9760D000"]
+			icon: { count: 1, id: "dune:etendard_harkonnen" }
+			id: "4C803F6E0D511780"
+			rewards: [
+				{ count: 128, id: "4383ED70BC16CA63", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 8, id: "7E406FFBE78E3B17", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+			]
+			size: 1.5d
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_harkonnen" }, id: "257483CAEA7A7207", type: "custom" }
+			]
+			x: 4.0d
+			y: 5.0d
 		}
 	]
 }

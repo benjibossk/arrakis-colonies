@@ -359,8 +359,8 @@
  ],
  "cf_corrino": "Corrino: la mano dell'Imperatore",
  "cf_corrino/salusa": [
-  "Forgiati su Salusa",
-  "Il pianeta prigione plasma i Sardaukar. Impugnate la lama dei soldati dell'Imperatore."
+  "Il vessillo imperiale",
+  "Il pianeta Salusa Secundus forgia i Sardaukar; tu ne porti i colori. Fabbrica lo stendardo di Casa Corrino."
  ],
  "cf_corrino/drill": [
   "Armatura della legione",
@@ -567,8 +567,8 @@
   "Prendi la nave gratuita per Arrakis: clicca il pulsante nella chat o chiedi al banco della Gilda. Puoi partire subito o guardarti prima intorno. Un compagno già stabilito su Arrakis può accoglierti."
  ],
  "c00h/harkonnen_meet": [
-  "Ordini da Giedi Prime",
-  "Parla con l'ufficiale Harkonnen, dietro il banco della Gilda nello spazioporto di Giedi Prime."
+  "Ordini da Giedi Primo",
+  "Parla con l'ufficiale Harkonnen, dietro il banco della Gilda nello spazioporto di Giedi Primo."
  ],
  "c00h/harkonnen_ship": [
   "La nave per Arrakis",
@@ -589,5 +589,129 @@
  "c00h/bene_gesserit_ship": [
   "La nave per Arrakis",
   "Prendi la nave gratuita per Arrakis: clicca il pulsante nella chat o chiedi al banco della Gilda. Puoi partire subito o guardarti prima intorno. Un compagno già stabilito su Arrakis può accoglierti."
+ ],
+ "cf_atreides/home": [
+  "Le verdi colline di Caladan",
+  "Il tuo giuramento è iniziato lì. Torna su Caladan dallo spazioporto e porta degli arboscelli su Arrakis."
+ ],
+ "cf_atreides/harvester": [
+  "La spezia rubata",
+  "Una mietitrice Harkonnen sfrutta le sabbie che erano di Leto. Quando viene annunciata una pattuglia, abbatti il suo capitano restando vicino. Vattene prima del verme."
+ ],
+ "cf_harkonnen/home": [
+  "Rapporto a Giedi Primo",
+  "Il Barone vuole conti, non scuse. Torna su Giedi Primo dallo spazioporto e riporta carbone per le presse."
+ ],
+ "cf_harkonnen/quota": [
+  "La quota",
+  "Una mietitrice della tua Casa è fuori. Restale accanto per almeno sei minuti e fa' in modo che riparta con il capitano vivo."
+ ],
+ "cf_fremen/harvester": [
+  "I ladri del deserto",
+  "Gli stranieri divorano la spezia di Shai-Hulud. Quando viene annunciata una mietitrice, resta vicino, abbatti il capitano e lascia la macchina al verme."
+ ],
+ "cf_corrino/audience": [
+  "Udienza su Kaitain",
+  "La corte vuole sapere quanto vale Arrakis. Torna su Kaitain dallo spazioporto."
+ ],
+ "cf_corrino/inspect": [
+  "L'occhio dell'Imperatore",
+  "Conta la spezia prima degli altri. Quando viene annunciata una mietitrice, restale accanto un minuto senza colpire l'equipaggio."
+ ],
+ "cf_smugglers/run_giedi": [
+  "Sotto il sole nero",
+  "Consegna una cassa sigillata su Giedi Primo. Il capo offre questo viaggio da 10 di reputazione, e le truppe possono perquisirti."
+ ],
+ "cf_smugglers/run_kaitain": [
+  "Sotto il naso dell'Imperatore",
+  "Consegna una cassa sigillata proprio su Kaitain. Il capo te la affida da 25 di reputazione. I Sardaukar perquisiscono spesso il porto."
+ ],
+ "cf_smugglers/cargo": [
+  "Il carico di nessuno",
+  "Una mietitrice Harkonnen riempie la stiva per te. Lascia crescere il carico, abbatti il capitano e vattene con la spezia prima del verme."
+ ],
+ "cf_bene_gesserit/truthsayer": [
+  "La Veridica",
+  "Dietro il trono c'è sempre una Sorella. Torna su Kaitain dallo spazioporto e riferisci ciò che Arrakis nasconde."
+ ],
+ "cf_bene_gesserit/trance": [
+  "La trance della spezia",
+  "Su Arrakis, mangia una razione speziata nelle prime ore della notte. Poi resta in vita e senza dormire per cinque minuti, e guarda."
+ ],
+ "cf_bene_gesserit/webs": [
+  "Due corti, due orecchie",
+  "Conquista la fiducia di due Case che si odiano, come Atreides e Harkonnen: 10 di reputazione con entrambe."
+ ],
+ "cf_atreides/war_first": [
+  "Primo ordine",
+  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."
+ ],
+ "cf_atreides/war_trusted": [
+  "Braccio destro",
+  "Esegui cinque ordini. La tua Casa ora conta su di te, e i suoi rivali conoscono il tuo nome."
+ ],
+ "cf_atreides/war_aim": [
+  "Il nome restaurato",
+  "Scopo supremo: giustizia per Leto e un Arrakis governato con il suo popolo. Aiuta Casa Atreides a raggiungere 100 punti di influenza nella guerra."
+ ],
+ "cf_harkonnen/war_first": [
+  "Primo ordine",
+  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."
+ ],
+ "cf_harkonnen/war_trusted": [
+  "Braccio destro",
+  "Esegui cinque ordini. La tua Casa ora conta su di te, e i suoi rivali conoscono il tuo nome."
+ ],
+ "cf_harkonnen/war_aim": [
+  "Un Harkonnen sul trono",
+  "Scopo supremo: spremere Arrakis finché la sua spezia non comprerà l'Impero. Aiuta Casa Harkonnen a raggiungere 100 punti di influenza nella guerra."
+ ],
+ "cf_fremen/war_first": [
+  "Primo ordine",
+  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."
+ ],
+ "cf_fremen/war_trusted": [
+  "Braccio destro",
+  "Esegui cinque ordini. La tua Casa ora conta su di te, e i suoi rivali conoscono il tuo nome."
+ ],
+ "cf_fremen/war_aim": [
+  "Acqua per Arrakis",
+  "Scopo supremo: il sogno di Liet, un Arrakis verde e senza padroni stranieri. Aiuta i Fremen a raggiungere 100 punti di influenza nella guerra."
+ ],
+ "cf_corrino/war_first": [
+  "Primo ordine",
+  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."
+ ],
+ "cf_corrino/war_trusted": [
+  "Braccio destro",
+  "Esegui cinque ordini. La tua Casa ora conta su di te, e i suoi rivali conoscono il tuo nome."
+ ],
+ "cf_corrino/war_aim": [
+  "Il trono senza rivali",
+  "Scopo supremo: nessuna Casa abbastanza forte da opporsi all'Imperatore. Aiuta Casa Corrino a raggiungere 100 punti di influenza nella guerra."
+ ],
+ "cf_smugglers/war_first": [
+  "Primo ordine",
+  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."
+ ],
+ "cf_smugglers/war_trusted": [
+  "Braccio destro",
+  "Esegui cinque ordini. La tua Casa ora conta su di te, e i suoi rivali conoscono il tuo nome."
+ ],
+ "cf_smugglers/war_aim": [
+  "Tutti comprano da noi",
+  "Scopo supremo: una spezia che nessun trono controlli. Aiuta i Contrabbandieri a raggiungere 100 punti di influenza nella guerra."
+ ],
+ "cf_bene_gesserit/war_first": [
+  "Primo ordine",
+  "Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."
+ ],
+ "cf_bene_gesserit/war_trusted": [
+  "Braccio destro",
+  "Esegui cinque ordini. La tua Casa ora conta su di te, e i suoi rivali conoscono il tuo nome."
+ ],
+ "cf_bene_gesserit/war_aim": [
+  "La mano dietro ogni trono",
+  "Scopo supremo: una Sorella in ogni corte e il Kwisatz Haderach sotto la sua guida. Aiuta la Sorellanza a raggiungere 100 punti di influenza nella guerra."
  ]
 }

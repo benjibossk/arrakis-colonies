@@ -359,8 +359,8 @@
  ],
  "cf_corrino": "Corrino: The Emperor's Hand",
  "cf_corrino/salusa": [
-  "Forged on Salusa",
-  "The prison world makes the Sardaukar. Take up the blade of the Emperor's soldiers."
+  "The Imperial Banner",
+  "The planet Salusa Secundus forges the Sardaukar; you carry their colours. Craft the war standard of House Corrino."
  ],
  "cf_corrino/drill": [
   "Legion Armor",
@@ -589,5 +589,129 @@
  "c00h/bene_gesserit_ship": [
   "The Ship to Arrakis",
   "Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."
+ ],
+ "cf_atreides/home": [
+  "Green Hills of Caladan",
+  "Your oath began there. Fly back to Caladan through the spaceport and bring saplings home to Arrakis."
+ ],
+ "cf_atreides/harvester": [
+  "The Stolen Spice",
+  "A Harkonnen harvester works the sands that were Leto's. When a patrol is announced, take its captain down and stay close. Leave before the worm comes."
+ ],
+ "cf_harkonnen/home": [
+  "Report to Giedi Prime",
+  "The Baron wants accounts, not excuses. Return to Giedi Prime through the spaceport and come back with coal for the presses."
+ ],
+ "cf_harkonnen/quota": [
+  "The Quota",
+  "A harvester of your House is out. Stand by it for at least six minutes and make sure it leaves with its captain alive."
+ ],
+ "cf_fremen/harvester": [
+  "The Thieves of the Desert",
+  "Off-worlders eat the spice of Shai-Hulud. When a harvester is announced, stay close and take its captain down, then let the worm have the machine."
+ ],
+ "cf_corrino/audience": [
+  "Audience on Kaitain",
+  "The court wants to hear what Arrakis is worth. Return to Kaitain through the spaceport."
+ ],
+ "cf_corrino/inspect": [
+  "The Emperor's Eye",
+  "Count the spice before others do. When a harvester is announced, stay beside it for one minute without striking its crew."
+ ],
+ "cf_smugglers/run_giedi": [
+  "Under the Black Sun",
+  "Deliver a sealed crate to Giedi Prime. The boss offers this run from 10 reputation, and the troops may search you."
+ ],
+ "cf_smugglers/run_kaitain": [
+  "Under the Emperor's Nose",
+  "Deliver a sealed crate to Kaitain itself. The boss trusts you with it from 25 reputation. Sardaukar often search the port."
+ ],
+ "cf_smugglers/cargo": [
+  "Nobody's Cargo",
+  "A Harkonnen harvester fills its hold for you. Wait for the load to grow, take the captain down, and leave with the spice before the worm comes."
+ ],
+ "cf_bene_gesserit/truthsayer": [
+  "The Truthsayer",
+  "A Sister always stands behind the throne. Return to Kaitain through the spaceport and report what Arrakis hides."
+ ],
+ "cf_bene_gesserit/trance": [
+  "The Spice Trance",
+  "On Arrakis, eat a spiced ration in the first hours of the night. Then stay awake and alive for five minutes, and look."
+ ],
+ "cf_bene_gesserit/webs": [
+  "Two Ears, Two Courts",
+  "Win the trust of two Houses that hate each other, such as Atreides and Harkonnen: 10 reputation with both."
+ ],
+ "cf_atreides/war_first": [
+  "First Order",
+  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+ ],
+ "cf_atreides/war_trusted": [
+  "A Trusted Hand",
+  "Carry out five orders. Your House now counts on you, and its rivals know your name."
+ ],
+ "cf_atreides/war_aim": [
+  "The Name Restored",
+  "Supreme aim: justice for Leto, and Arrakis ruled with its people. Help House Atreides reach 100 points of influence in the war."
+ ],
+ "cf_harkonnen/war_first": [
+  "First Order",
+  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+ ],
+ "cf_harkonnen/war_trusted": [
+  "A Trusted Hand",
+  "Carry out five orders. Your House now counts on you, and its rivals know your name."
+ ],
+ "cf_harkonnen/war_aim": [
+  "A Harkonnen on the Throne",
+  "Supreme aim: squeeze Arrakis until its spice buys the Imperium. Help House Harkonnen reach 100 points of influence in the war."
+ ],
+ "cf_fremen/war_first": [
+  "First Order",
+  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+ ],
+ "cf_fremen/war_trusted": [
+  "A Trusted Hand",
+  "Carry out five orders. Your House now counts on you, and its rivals know your name."
+ ],
+ "cf_fremen/war_aim": [
+  "Water for Arrakis",
+  "Supreme aim: the dream of Liet, a green Arrakis with no master from another world. Help the Fremen reach 100 points of influence in the war."
+ ],
+ "cf_corrino/war_first": [
+  "First Order",
+  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+ ],
+ "cf_corrino/war_trusted": [
+  "A Trusted Hand",
+  "Carry out five orders. Your House now counts on you, and its rivals know your name."
+ ],
+ "cf_corrino/war_aim": [
+  "The Throne Unchallenged",
+  "Supreme aim: no House strong enough to refuse the Emperor. Help House Corrino reach 100 points of influence in the war."
+ ],
+ "cf_smugglers/war_first": [
+  "First Order",
+  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+ ],
+ "cf_smugglers/war_trusted": [
+  "A Trusted Hand",
+  "Carry out five orders. Your House now counts on you, and its rivals know your name."
+ ],
+ "cf_smugglers/war_aim": [
+  "Everyone Buys From Us",
+  "Supreme aim: spice that no throne controls. Help the Smugglers reach 100 points of influence in the war."
+ ],
+ "cf_bene_gesserit/war_first": [
+  "First Order",
+  "Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."
+ ],
+ "cf_bene_gesserit/war_trusted": [
+  "A Trusted Hand",
+  "Carry out five orders. Your House now counts on you, and its rivals know your name."
+ ],
+ "cf_bene_gesserit/war_aim": [
+  "The Hand Behind Every Throne",
+  "Supreme aim: a Sister in every court, and the Kwisatz Haderach under her guidance. Help the Sisterhood reach 100 points of influence in the war."
  ]
 }

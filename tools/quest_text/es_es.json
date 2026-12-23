@@ -359,8 +359,8 @@
  ],
  "cf_corrino": "Corrino: la mano del Emperador",
  "cf_corrino/salusa": [
-  "Forjados en Salusa",
-  "El planeta prisión fabrica a los Sardaukar. Empuñad la hoja de los soldados del Emperador."
+  "El estandarte imperial",
+  "El planeta Salusa Secundus forja a los Sardaukar; tú llevas sus colores. Fabrica el estandarte de la Casa Corrino."
  ],
  "cf_corrino/drill": [
   "Armadura de la legión",
@@ -589,5 +589,129 @@
  "c00h/bene_gesserit_ship": [
   "La nave a Arrakis",
   "Toma la nave gratuita a Arrakis: haz clic en el botón del chat o pregunta en el mostrador de la Cofradía. Puedes salir enseguida o mirar primero los alrededores. Un compañero ya instalado en Arrakis puede acogerte."
+ ],
+ "cf_atreides/home": [
+  "Las verdes colinas de Caladan",
+  "Allí empezó tu juramento. Vuelve a Caladan desde el puerto espacial y trae brotes a Arrakis."
+ ],
+ "cf_atreides/harvester": [
+  "La especia robada",
+  "Una cosechadora Harkonnen explota las arenas que fueron de Leto. Cuando se anuncie una patrulla, derriba a su capitán y quédate cerca. Vete antes de que llegue el gusano."
+ ],
+ "cf_harkonnen/home": [
+  "Informe a Giedi Prime",
+  "El Barón quiere cuentas, no excusas. Vuelve a Giedi Prime desde el puerto espacial y trae carbón para las prensas."
+ ],
+ "cf_harkonnen/quota": [
+  "La cuota",
+  "Una cosechadora de tu Casa ha salido. Quédate junto a ella al menos seis minutos y procura que se marche con su capitán vivo."
+ ],
+ "cf_fremen/harvester": [
+  "Los ladrones del desierto",
+  "Los forasteros devoran la especia de Shai-Hulud. Cuando se anuncie una cosechadora, quédate cerca, derriba a su capitán y deja la máquina al gusano."
+ ],
+ "cf_corrino/audience": [
+  "Audiencia en Kaitain",
+  "La corte quiere saber cuánto vale Arrakis. Vuelve a Kaitain desde el puerto espacial."
+ ],
+ "cf_corrino/inspect": [
+  "El ojo del Emperador",
+  "Cuenta la especia antes que los demás. Cuando se anuncie una cosechadora, quédate un minuto a su lado sin golpear a su tripulación."
+ ],
+ "cf_smugglers/run_giedi": [
+  "Bajo el sol negro",
+  "Entrega una caja sellada en Giedi Prime. El jefe ofrece este viaje desde 10 de reputación, y las tropas pueden registrarte."
+ ],
+ "cf_smugglers/run_kaitain": [
+  "En las narices del Emperador",
+  "Entrega una caja sellada en el mismísimo Kaitain. El jefe te la confía desde 25 de reputación. Los Sardaukar registran a menudo el puerto."
+ ],
+ "cf_smugglers/cargo": [
+  "La carga de nadie",
+  "Una cosechadora Harkonnen llena su bodega para ti. Deja que la carga crezca, derriba al capitán y vete con la especia antes que el gusano."
+ ],
+ "cf_bene_gesserit/truthsayer": [
+  "La Decidora de Verdad",
+  "Siempre hay una Hermana tras el trono. Vuelve a Kaitain desde el puerto espacial e informa de lo que oculta Arrakis."
+ ],
+ "cf_bene_gesserit/trance": [
+  "El trance de especia",
+  "En Arrakis, come una ración especiada en las primeras horas de la noche. Luego sigue despierto y con vida cinco minutos, y mira."
+ ],
+ "cf_bene_gesserit/webs": [
+  "Dos cortes, dos oídos",
+  "Gánate la confianza de dos Casas que se odian, como Atreides y Harkonnen: 10 de reputación con ambas."
+ ],
+ "cf_atreides/war_first": [
+  "Primera orden",
+  "Cada día tu Casa da una orden: suministros o un ataque. Léela con /dune_war y cumple una."
+ ],
+ "cf_atreides/war_trusted": [
+  "Mano derecha",
+  "Cumple cinco órdenes. Tu Casa ya cuenta contigo, y sus rivales conocen tu nombre."
+ ],
+ "cf_atreides/war_aim": [
+  "El nombre restaurado",
+  "Objetivo supremo: justicia para Leto y un Arrakis gobernado con su pueblo. Ayuda a la Casa Atreides a alcanzar 100 puntos de influencia en la guerra."
+ ],
+ "cf_harkonnen/war_first": [
+  "Primera orden",
+  "Cada día tu Casa da una orden: suministros o un ataque. Léela con /dune_war y cumple una."
+ ],
+ "cf_harkonnen/war_trusted": [
+  "Mano derecha",
+  "Cumple cinco órdenes. Tu Casa ya cuenta contigo, y sus rivales conocen tu nombre."
+ ],
+ "cf_harkonnen/war_aim": [
+  "Un Harkonnen en el trono",
+  "Objetivo supremo: exprimir Arrakis hasta que su especia compre el Imperio. Ayuda a la Casa Harkonnen a alcanzar 100 puntos de influencia en la guerra."
+ ],
+ "cf_fremen/war_first": [
+  "Primera orden",
+  "Cada día tu Casa da una orden: suministros o un ataque. Léela con /dune_war y cumple una."
+ ],
+ "cf_fremen/war_trusted": [
+  "Mano derecha",
+  "Cumple cinco órdenes. Tu Casa ya cuenta contigo, y sus rivales conocen tu nombre."
+ ],
+ "cf_fremen/war_aim": [
+  "Agua para Arrakis",
+  "Objetivo supremo: el sueño de Liet, un Arrakis verde y sin amos de otros mundos. Ayuda a los Fremen a alcanzar 100 puntos de influencia en la guerra."
+ ],
+ "cf_corrino/war_first": [
+  "Primera orden",
+  "Cada día tu Casa da una orden: suministros o un ataque. Léela con /dune_war y cumple una."
+ ],
+ "cf_corrino/war_trusted": [
+  "Mano derecha",
+  "Cumple cinco órdenes. Tu Casa ya cuenta contigo, y sus rivales conocen tu nombre."
+ ],
+ "cf_corrino/war_aim": [
+  "El trono sin rival",
+  "Objetivo supremo: que ninguna Casa pueda negarse al Emperador. Ayuda a la Casa Corrino a alcanzar 100 puntos de influencia en la guerra."
+ ],
+ "cf_smugglers/war_first": [
+  "Primera orden",
+  "Cada día tu Casa da una orden: suministros o un ataque. Léela con /dune_war y cumple una."
+ ],
+ "cf_smugglers/war_trusted": [
+  "Mano derecha",
+  "Cumple cinco órdenes. Tu Casa ya cuenta contigo, y sus rivales conocen tu nombre."
+ ],
+ "cf_smugglers/war_aim": [
+  "Todos nos compran",
+  "Objetivo supremo: una especia que ningún trono controle. Ayuda a los Contrabandistas a alcanzar 100 puntos de influencia en la guerra."
+ ],
+ "cf_bene_gesserit/war_first": [
+  "Primera orden",
+  "Cada día tu Casa da una orden: suministros o un ataque. Léela con /dune_war y cumple una."
+ ],
+ "cf_bene_gesserit/war_trusted": [
+  "Mano derecha",
+  "Cumple cinco órdenes. Tu Casa ya cuenta contigo, y sus rivales conocen tu nombre."
+ ],
+ "cf_bene_gesserit/war_aim": [
+  "La mano tras cada trono",
+  "Objetivo supremo: una Hermana en cada corte y el Kwisatz Haderach bajo su guía. Ayuda a la Hermandad a alcanzar 100 puntos de influencia en la guerra."
  ]
 }

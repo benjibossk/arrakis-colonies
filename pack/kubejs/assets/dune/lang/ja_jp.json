@@ -88,11 +88,11 @@
   "dune.sietch.naib_known": "民がおまえの噂をしている。砂虫の師はこのシーチにいる。試練を願い出よ。",
   "dune.sietch.naib_rider": "おまえは創造主に乗った。このシーチはおまえのものでもある。",
   "dune.sietch.master_refuse": "創造主はよそ者のものではない。フレメンに敬われるようになったら戻れ(必要な評判 %s、現在 %s)。",
-  "dune.sietch.master_offer": "シャイー・フルードに%sブロック、手を離さず乗り続けよ。さすれば我らの一員だ。",
+  "dune.sietch.master_offer": "シャイ・フルードに%sブロック、手を離さず乗り続けよ。さすれば我らの一員だ。",
   "dune.sietch.master_button": "[試練を受ける]",
   "dune.sietch.master_accept": "このフックとサンパーを持て。開けた砂地にサンパーを据えて離れ、創造主が来たら登れ。",
   "dune.sietch.master_wait": "砂漠が待っている。一度の騎乗で%sブロックだ。",
-  "dune.sietch.master_reward": "シャイー・フルードがおまえを運んだ。このクリスナイフを受け取れ。血を見せずに鞘へ納めてはならぬ。",
+  "dune.sietch.master_reward": "シャイ・フルードがおまえを運んだ。このクリスナイフを受け取れ。血を見せずに鞘へ納めてはならぬ。",
   "dune.sietch.master_done": "創造主はおまえを知っている、乗り手よ。",
   "dune.sietch.progress": "試練: %s / %s ブロック",
   "dune.sietch.passed": "試練達成。砂虫の師のもとへ戻れ。",
@@ -124,7 +124,7 @@
   "dune.camp.thopter_atreides": "哨戒中のアトレイデス家のオーニソプターが砂の上で休んでいる。乗員が見張っている。",
   "dune.camp.thopter_harkonnen": "ハルコンネン家のオーニソプターだ。哨戒隊が砂丘を捜索している。",
   "dune.camp.thopter_smugglers": "翼をたたんだ密輸業者のオーニソプター。来客は予想していなかったようだ。",
-  "dune.camp.pavilion": "カイタインの皇帝の離宮。サルダウカーが警備している。",
+  "dune.camp.pavilion": "カイテインの皇帝の離宮。サルダウカーが警備している。",
   "dune.npc.caladan_fisher": "カラダンの漁師",
   "dune.camp.outpost": "ハルコンネンの前哨基地。衛兵に見つかった。",
   "dune.camp.fortress": "ハルコンネンの要塞だ!番人はホルツマン・シールドをまとい、守備隊の戦利品を守っている。",
@@ -623,5 +623,8 @@
   "dune.war.crown.smugglers": "帝国のあらゆる荷は密輸業者の手を通る。彼らに玉座はいらない。",
   "dune.war.crown.bene_gesserit": "すべての支配者のそばに修女が立つ。誰が決めているのか、支配者は誰一人知らない。",
   "dune.war.crown.after": "他の家々は%s日間、勝者に対して手を結ぶ。戦争は続く。",
-  "dune.war.honour": "%sは仕えた者を称える：64ソラリとスパイス64。"
+  "dune.war.honour": "%sは仕えた者を称える：64ソラリとスパイス64。",
+  "dune.story.step": "%sの物語が進んだ。目的が%sポイント前進した。",
+  "dune.story.trance": "スパイスが目を開かせる。五分間、眠らずに生き延びよ。",
+  "dune.story.trance_lost": "恍惚は途切れた。日暮れにもう一度スパイス入りの糧食を食べて挑もう。"
 }

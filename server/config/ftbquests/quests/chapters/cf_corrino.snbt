@@ -16,7 +16,7 @@
 				{ count: 4, id: "3CEFFB4EAF710957", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
 			]
 			tasks: [
-				{ id: "05362D1E8A3C488E", item: { count: 1, id: "dune:lame_sardaukar" }, type: "item" }
+				{ id: "05362D1E8A3C488E", item: { count: 1, id: "dune:etendard_corrino" }, type: "item" }
 			]
 			x: 0.0d
 			y: 0.0d
@@ -112,6 +112,76 @@
 			]
 			x: 12.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["1DECA7254C70170D"]
+			icon: { count: 1, id: "dunemm:emperor_assignment" }
+			id: "4FF492FF25387DB7"
+			rewards: [
+				{ count: 32, id: "4D89FBBA4BE37055", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 corrino", icon: { count: 1, id: "dune:fanion_corrino" }, id: "2B80FBB74B8E4A2B", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_corrino" }, id: "7B522EBC22F494B8", type: "custom" }
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C1E1CC28FC13420"]
+			icon: { count: 1, id: "minecraft:spyglass" }
+			id: "1570CE2C1357D96B"
+			rewards: [
+				{ count: 48, id: "1D102B4B6D265EF7", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 corrino", icon: { count: 1, id: "dune:fanion_corrino" }, id: "695BB8922F6FFF69", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecraft:spyglass" }, id: "7898B18568D3D066", type: "custom" }
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["46C23584AD4D3127"]
+			icon: { count: 1, id: "dune:fanion_corrino" }
+			id: "7369394739AAADDE"
+			rewards: [
+				{ count: 16, id: "3EB59CC02FB3DF62", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:fanion_corrino" }, id: "50FA85B58B8E8776", type: "custom" }
+			]
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["7369394739AAADDE"]
+			icon: { count: 1, id: "dune:mat_corrino" }
+			id: "425BB8760A4BAAF3"
+			rewards: [
+				{ count: 48, id: "7BDBF8187AFC3920", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 10 corrino", icon: { count: 1, id: "dune:fanion_corrino" }, id: "4AA0A200626FECC0", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:mat_corrino" }, id: "48A265A424B21107", type: "custom" }
+			]
+			x: 2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["425BB8760A4BAAF3"]
+			icon: { count: 1, id: "dune:etendard_corrino" }
+			id: "74D7E59DA7FB289E"
+			rewards: [
+				{ count: 128, id: "711598071920E6B4", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 8, id: "5786E447EAF9A97C", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+			]
+			size: 1.5d
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_corrino" }, id: "2D3C2FCDE526E7F4", type: "custom" }
+			]
+			x: 4.0d
+			y: 5.0d
 		}
 	]
 }

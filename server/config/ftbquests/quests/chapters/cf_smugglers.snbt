@@ -126,7 +126,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["522E67C6FC49A3AF"]
+			dependencies: ["3E2678E1AD8799E1"]
 			icon: { count: 1, id: "dune:contraband_crate" }
 			id: "4E7A19C5D2083B6F"
 			rewards: [
@@ -136,8 +136,92 @@
 			tasks: [
 				{ icon: { count: 1, id: "dune:contraband_crate" }, id: "5B1D7E0A94C2F368", type: "custom" }
 			]
-			x: 10.0d
-			y: 2.0d
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4E7A19C5D2083B6F"]
+			icon: { count: 1, id: "dune:contraband_crate" }
+			id: "2CC47B99B3057B67"
+			rewards: [
+				{ count: 32, id: "7CC697F0DA78859E", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "07137289F8BCAF9B", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:contraband_crate" }, id: "0198A762729F3D0F", type: "custom" }
+			]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2CC47B99B3057B67"]
+			icon: { count: 1, id: "dune:contraband_crate" }
+			id: "2EFA72FEB16B99FE"
+			rewards: [
+				{ count: 64, id: "029DC130878BB2CB", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "37CF3BAB5DA48912", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:contraband_crate" }, id: "6C070611AB8E2F27", type: "custom" }
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["157E8D33770C66A9"]
+			icon: { count: 1, id: "dunemm:spice" }
+			id: "78DC9B6156FDF7CD"
+			rewards: [
+				{ count: 48, id: "3F3A87070A30A663", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "4DF4218637368BE0", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dunemm:spice" }, id: "5DBEAE0D0E426CB7", type: "custom" }
+			]
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["771A6DE31AE81305"]
+			icon: { count: 1, id: "dune:fanion_contrebande" }
+			id: "4758DDA3355E1CB9"
+			rewards: [
+				{ count: 16, id: "5C0C23038DD52977", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:fanion_contrebande" }, id: "20FAEAFCE8578E7D", type: "custom" }
+			]
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["4758DDA3355E1CB9"]
+			icon: { count: 1, id: "dune:mat_contrebande" }
+			id: "368A167CC8FAEC64"
+			rewards: [
+				{ count: 48, id: "19B145B007A4D1DB", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 10 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "3BE716B016F22668", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:mat_contrebande" }, id: "52286DB3CA4BCF14", type: "custom" }
+			]
+			x: 2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["368A167CC8FAEC64"]
+			icon: { count: 1, id: "dune:etendard_contrebande" }
+			id: "22318B66A6B61D20"
+			rewards: [
+				{ count: 128, id: "65F5DDB7D7568C36", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 8, id: "7625DE78F003FC97", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+			]
+			size: 1.5d
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_contrebande" }, id: "444135F17A796C63", type: "custom" }
+			]
+			x: 4.0d
+			y: 5.0d
 		}
 	]
 }

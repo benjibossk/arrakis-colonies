@@ -81,6 +81,7 @@ function harvWorm(server, site) {
 }
 
 function harvEnd(server, site, phase) {
+  storyHarvest(server, site, phase)
   site.phase = phase
   site.end = campNow(server)
   harvSave(server, site)
@@ -98,6 +99,7 @@ function harvWork(server, lvl, site) {
     server.scheduleInTicks(900, () => harvWorm(server, site))
     return
   }
+  storyBeside(server, site)
   let due = Math.min(HARV_LOADS, Math.floor(age * HARV_LOADS / HARV_WORK))
   if (site.got < due && harvLoaded(lvl, site)) {
     let from = site.got

@@ -88,11 +88,11 @@
   "dune.sietch.naib_known": "우리 백성이 그대를 이야기한다. 모래벌레의 스승이 이 시에치에 있다. 시련을 청하라.",
   "dune.sietch.naib_rider": "그대는 메이커를 탔다. 이 시에치는 그대의 것이기도 하다.",
   "dune.sietch.master_refuse": "메이커는 이방인의 것이 아니다. 프레멘의 존중을 얻으면 돌아오라 (필요 평판 %s, 현재 %s).",
-  "dune.sietch.master_offer": "손을 놓지 않고 샤이 훌루드를 %s블록 타라. 그러면 그대는 우리의 일원이다.",
+  "dune.sietch.master_offer": "손을 놓지 않고 샤이훌루드를 %s블록 타라. 그러면 그대는 우리의 일원이다.",
   "dune.sietch.master_button": "[시련 수락]",
   "dune.sietch.master_accept": "이 갈고리와 썸퍼를 받아라. 트인 모래에 썸퍼를 설치하고 물러섰다가, 메이커가 오면 올라타라.",
   "dune.sietch.master_wait": "사막이 기다린다. 한 번에 %s블록이다.",
-  "dune.sietch.master_reward": "샤이 훌루드가 그대를 실어 주었다. 이 크리스나이프를 받아라. 피를 묻히지 않고는 칼집에 넣지 마라.",
+  "dune.sietch.master_reward": "샤이훌루드가 그대를 실어 주었다. 이 크리스나이프를 받아라. 피를 묻히지 않고는 칼집에 넣지 마라.",
   "dune.sietch.master_done": "메이커가 그대를 안다, 기수여.",
   "dune.sietch.progress": "시련: %s / %s블록",
   "dune.sietch.passed": "시련 통과. 모래벌레의 스승에게 돌아가십시오.",
@@ -623,5 +623,8 @@
   "dune.war.crown.smugglers": "제국의 모든 화물은 밀수업자의 손을 거칩니다. 그들에게는 황좌가 필요 없습니다.",
   "dune.war.crown.bene_gesserit": "모든 통치자 곁에 자매가 서 있습니다. 누가 결정하는지 아는 통치자는 없습니다.",
   "dune.war.crown.after": "다른 가문들이 %s일 동안 승자에 맞서 연합합니다. 전쟁은 계속됩니다.",
-  "dune.war.honour": "%s 측이 섬긴 이들을 기립니다: 64 솔라리와 스파이스 64."
+  "dune.war.honour": "%s 측이 섬긴 이들을 기립니다: 64 솔라리와 스파이스 64.",
+  "dune.story.step": "%s의 이야기가 나아갑니다. 목표가 %s점 진척되었습니다.",
+  "dune.story.trance": "스파이스가 눈을 뜨게 합니다. 5분 동안 잠들지 말고 살아남으세요.",
+  "dune.story.trance_lost": "무아경이 깨졌습니다. 해가 질 때 스파이스 식량을 다시 먹고 도전하세요."
 }

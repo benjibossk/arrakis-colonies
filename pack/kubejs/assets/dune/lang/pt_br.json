@@ -623,5 +623,8 @@
   "dune.war.crown.smugglers": "Cada caixa do Imperium passa pelos contrabandistas. Eles não precisam de um trono.",
   "dune.war.crown.bene_gesserit": "Ao lado de cada soberano há uma irmã. Nenhum deles sabe quem decide.",
   "dune.war.crown.after": "As outras Casas se unem contra o vencedor. Dias de aliança: %s. A guerra continua.",
-  "dune.war.honour": "%s: honra a quem serviu. 64 solari e 64 de especiaria."
+  "dune.war.honour": "%s: honra a quem serviu. 64 solari e 64 de especiaria.",
+  "dune.story.step": "%s: a história avança. Pontos de avanço rumo ao objetivo: %s.",
+  "dune.story.trance": "A especiaria abre os seus olhos. Fique com vida e sem dormir por cinco minutos.",
+  "dune.story.trance_lost": "O transe foi quebrado. Coma outra ração com especiaria ao anoitecer para tentar de novo."
 }

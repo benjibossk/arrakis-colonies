@@ -623,5 +623,8 @@
   "dune.war.crown.smugglers": "Ogni cassa dell'Imperium passa per i contrabbandieri. Non hanno bisogno di un trono.",
   "dune.war.crown.bene_gesserit": "Accanto a ogni sovrano c'è una sorella. Nessuno di loro sa chi decide.",
   "dune.war.crown.after": "Le altre Case si uniscono contro il vincitore. Giorni di alleanza: %s. La guerra continua.",
-  "dune.war.honour": "%s: onore a chi ha servito. 64 solari e 64 di spezia."
+  "dune.war.honour": "%s: onore a chi ha servito. 64 solari e 64 di spezia.",
+  "dune.story.step": "%s: la storia avanza. Punti di avanzamento verso l'obiettivo: %s.",
+  "dune.story.trance": "La spezia ti apre gli occhi. Resta in vita e senza dormire per cinque minuti.",
+  "dune.story.trance_lost": "La trance è spezzata. Mangia un'altra razione speziata al calar della notte per riprovare."
 }

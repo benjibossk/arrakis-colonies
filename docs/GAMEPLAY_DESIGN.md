@@ -345,6 +345,19 @@ Colony raids: add a third raider so that nobody is attacked by an ally. Smuggler
 
 Six steps at most, on existing places and events. "Reuses" lists what the step needs; **new** marks what must be built. Existing quests that do not appear stay as optional side quests.
 
+**Built** (`dune_story.js`, chapters `cf_<house>`): every chapter ends with the same three war quests, *first order*, *five orders* and *the aim of the House reached* (`dune_war.js`). The first time a story step is won in a world, the House gains 3 points towards that aim.
+
+| House | Steps won by an event of the game |
+| --- | --- |
+| Atreides | return to Caladan; take a Harkonnen harvester |
+| Harkonnen | report to Giedi Prime; stay 6 minutes beside a harvester that leaves with its captain alive; quota of 32 spice blocks |
+| Fremen | take any harvester |
+| Corrino | audience at Kaitain; stay 1 minute beside a harvester without having attacked it |
+| Smugglers | runs to Giedi Prime and Kaitain; take a Harkonnen harvester |
+| Bene Gesserit | report at Kaitain; spice trance (eat a spiced ration at nightfall on Arrakis, stay awake 5 minutes); reputation 10 with two Houses that are enemies |
+
+**Not built yet**: the signal of the survivors, the night in the bunker, the three books of the station, the group that leaves unseen with the cargo.
+
 ### Atreides: "The fief is gone, the name is not"
 
 | Step | Act | What to do | Reuses |

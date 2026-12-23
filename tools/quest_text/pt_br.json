@@ -359,8 +359,8 @@
  ],
  "cf_corrino": "Corrino: a mão do Imperador",
  "cf_corrino/salusa": [
-  "Forjados em Salusa",
-  "O planeta-prisão molda os Sardaukar. Empunhem a lâmina dos soldados do Imperador."
+  "O estandarte imperial",
+  "O planeta Salusa Secundus forja os Sardaukar; você leva as suas cores. Fabrique o estandarte da Casa Corrino."
  ],
  "cf_corrino/drill": [
   "Armadura da legião",
@@ -589,5 +589,129 @@
  "c00h/bene_gesserit_ship": [
   "A nave para Arrakis",
   "Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."
+ ],
+ "cf_atreides/home": [
+  "As verdes colinas de Caladan",
+  "Lá começou o seu juramento. Volte a Caladan pelo espaçoporto e traga mudas para Arrakis."
+ ],
+ "cf_atreides/harvester": [
+  "A especiaria roubada",
+  "Uma colheitadeira Harkonnen explora as areias que eram de Leto. Quando uma patrulha for anunciada, derrube o capitão e fique perto. Saia antes que o verme chegue."
+ ],
+ "cf_harkonnen/home": [
+  "Relatório a Giedi Prime",
+  "O Barão quer contas, não desculpas. Volte a Giedi Prime pelo espaçoporto e traga carvão para as prensas."
+ ],
+ "cf_harkonnen/quota": [
+  "A cota",
+  "Uma colheitadeira da sua Casa está em campo. Fique junto dela por pelo menos seis minutos e garanta que parta com o capitão vivo."
+ ],
+ "cf_fremen/harvester": [
+  "Os ladrões do deserto",
+  "Os forasteiros devoram a especiaria de Shai-Hulud. Quando uma colheitadeira for anunciada, fique perto, derrube o capitão e deixe a máquina para o verme."
+ ],
+ "cf_corrino/audience": [
+  "Audiência em Kaitain",
+  "A corte quer saber quanto vale Arrakis. Volte a Kaitain pelo espaçoporto."
+ ],
+ "cf_corrino/inspect": [
+  "O olho do Imperador",
+  "Conte a especiaria antes dos outros. Quando uma colheitadeira for anunciada, fique um minuto ao lado dela sem atacar a tripulação."
+ ],
+ "cf_smugglers/run_giedi": [
+  "Sob o sol negro",
+  "Entregue uma caixa lacrada em Giedi Prime. O chefe oferece esta viagem a partir de 10 de reputação, e as tropas podem revistar você."
+ ],
+ "cf_smugglers/run_kaitain": [
+  "Nas barbas do Imperador",
+  "Entregue uma caixa lacrada na própria Kaitain. O chefe a confia a você a partir de 25 de reputação. Os Sardaukar revistam o porto com frequência."
+ ],
+ "cf_smugglers/cargo": [
+  "Carga de ninguém",
+  "Uma colheitadeira Harkonnen enche o porão para você. Deixe a carga crescer, derrube o capitão e saia com a especiaria antes do verme."
+ ],
+ "cf_bene_gesserit/truthsayer": [
+  "A Proclamadora da Verdade",
+  "Há sempre uma Irmã atrás do trono. Volte a Kaitain pelo espaçoporto e relate o que Arrakis esconde."
+ ],
+ "cf_bene_gesserit/trance": [
+  "O transe da especiaria",
+  "Em Arrakis, coma uma ração com especiaria nas primeiras horas da noite. Depois fique com vida e sem dormir por cinco minutos, e olhe."
+ ],
+ "cf_bene_gesserit/webs": [
+  "Duas cortes, dois ouvidos",
+  "Conquiste a confiança de duas Casas que se odeiam, como Atreides e Harkonnen: 10 de reputação com ambas."
+ ],
+ "cf_atreides/war_first": [
+  "Primeira ordem",
+  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."
+ ],
+ "cf_atreides/war_trusted": [
+  "Braço direito",
+  "Cumpra cinco ordens. A sua Casa agora conta com você, e os rivais conhecem o seu nome."
+ ],
+ "cf_atreides/war_aim": [
+  "O nome restaurado",
+  "Objetivo supremo: justiça por Leto e Arrakis governada com o seu povo. Ajude a Casa Atreides a alcançar 100 pontos de influência na guerra."
+ ],
+ "cf_harkonnen/war_first": [
+  "Primeira ordem",
+  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."
+ ],
+ "cf_harkonnen/war_trusted": [
+  "Braço direito",
+  "Cumpra cinco ordens. A sua Casa agora conta com você, e os rivais conhecem o seu nome."
+ ],
+ "cf_harkonnen/war_aim": [
+  "Um Harkonnen no trono",
+  "Objetivo supremo: espremer Arrakis até que a sua especiaria compre o Império. Ajude a Casa Harkonnen a alcançar 100 pontos de influência na guerra."
+ ],
+ "cf_fremen/war_first": [
+  "Primeira ordem",
+  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."
+ ],
+ "cf_fremen/war_trusted": [
+  "Braço direito",
+  "Cumpra cinco ordens. A sua Casa agora conta com você, e os rivais conhecem o seu nome."
+ ],
+ "cf_fremen/war_aim": [
+  "Água para Arrakis",
+  "Objetivo supremo: o sonho de Liet, uma Arrakis verde e sem senhores de fora. Ajude os Fremen a alcançar 100 pontos de influência na guerra."
+ ],
+ "cf_corrino/war_first": [
+  "Primeira ordem",
+  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."
+ ],
+ "cf_corrino/war_trusted": [
+  "Braço direito",
+  "Cumpra cinco ordens. A sua Casa agora conta com você, e os rivais conhecem o seu nome."
+ ],
+ "cf_corrino/war_aim": [
+  "O trono sem rival",
+  "Objetivo supremo: nenhuma Casa forte o bastante para recusar o Imperador. Ajude a Casa Corrino a alcançar 100 pontos de influência na guerra."
+ ],
+ "cf_smugglers/war_first": [
+  "Primeira ordem",
+  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."
+ ],
+ "cf_smugglers/war_trusted": [
+  "Braço direito",
+  "Cumpra cinco ordens. A sua Casa agora conta com você, e os rivais conhecem o seu nome."
+ ],
+ "cf_smugglers/war_aim": [
+  "Todos compram de nós",
+  "Objetivo supremo: uma especiaria que nenhum trono controle. Ajude os Contrabandistas a alcançar 100 pontos de influência na guerra."
+ ],
+ "cf_bene_gesserit/war_first": [
+  "Primeira ordem",
+  "Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."
+ ],
+ "cf_bene_gesserit/war_trusted": [
+  "Braço direito",
+  "Cumpra cinco ordens. A sua Casa agora conta com você, e os rivais conhecem o seu nome."
+ ],
+ "cf_bene_gesserit/war_aim": [
+  "A mão por trás de cada trono",
+  "Objetivo supremo: uma Irmã em cada corte e o Kwisatz Haderach sob a sua orientação. Ajude a Irmandade a alcançar 100 pontos de influência na guerra."
  ]
 }

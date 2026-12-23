@@ -623,5 +623,8 @@
   "dune.war.crown.smugglers": "Cada caja del Imperio pasa por los contrabandistas. No necesitan un trono.",
   "dune.war.crown.bene_gesserit": "Junto a cada soberano hay una hermana. Ninguno sabe quién decide.",
   "dune.war.crown.after": "Las demás Casas se unen contra el vencedor. Días de alianza: %s. La guerra continúa.",
-  "dune.war.honour": "%s: honor a quienes han servido. 64 solari y 64 de especia."
+  "dune.war.honour": "%s: honor a quienes han servido. 64 solari y 64 de especia.",
+  "dune.story.step": "%s: la historia avanza. Puntos de avance hacia su objetivo: %s.",
+  "dune.story.trance": "La especia te abre los ojos. Sigue con vida y sin dormir cinco minutos.",
+  "dune.story.trance_lost": "El trance se ha roto. Come otra ración especiada al anochecer para intentarlo de nuevo."
 }

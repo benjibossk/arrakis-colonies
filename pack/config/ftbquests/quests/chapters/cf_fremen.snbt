@@ -143,5 +143,61 @@
 			x: 8.0d
 			y: 2.0d
 		}
+		{
+			dependencies: ["61923CE29F455CF7"]
+			icon: { count: 1, id: "dunemm:spice" }
+			id: "265942E80E943531"
+			rewards: [
+				{ count: 48, id: "573E3B5FBEDD16FC", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "1B3920AA62C74DCC", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dunemm:spice" }, id: "065D077BA1FCB99A", type: "custom" }
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["26F659912D7A1040"]
+			icon: { count: 1, id: "dune:fanion_fremen" }
+			id: "059E34D2A9A70384"
+			rewards: [
+				{ count: 16, id: "22D5216108D9E310", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:fanion_fremen" }, id: "10067BA814689F56", type: "custom" }
+			]
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["059E34D2A9A70384"]
+			icon: { count: 1, id: "dune:mat_fremen" }
+			id: "778CD27F3238C65D"
+			rewards: [
+				{ count: 48, id: "02456658B9EC89D2", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 10 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "311363392318BD73", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:mat_fremen" }, id: "18C279506C640AC5", type: "custom" }
+			]
+			x: 2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["778CD27F3238C65D"]
+			icon: { count: 1, id: "dune:etendard_fremen" }
+			id: "06B8CC66C6FD9EEC"
+			rewards: [
+				{ count: 128, id: "18A176B19082BEAF", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 8, id: "32AC8CCE9ED66A85", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+			]
+			size: 1.5d
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_fremen" }, id: "3BE6C148E5A5C660", type: "custom" }
+			]
+			x: 4.0d
+			y: 5.0d
+		}
 	]
 }

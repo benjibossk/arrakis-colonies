@@ -85,6 +85,7 @@ function smugContact(server, p) {
   sietchSays(p, 'smuggler_contact', TR('smug.contact_paid', run.pay, SMUG_DEPOSIT))
   addRep(p, run.gain, 'contraband', 'smugglers')
   server.runCommandSilent(`ftbquests change_progress ${p.username} complete ${SMUG_QUEST_TASK}`)
+  if (dest !== 'caladan') storyStep(server, p, 'run_' + dest)
 }
 
 // The search: troops come out from behind the booth, between the ships and the traveller

@@ -64,6 +64,15 @@ MC = 'minecolonies:'
 # The first quests open with any oath: a player chooses a House before anything else
 OATHS = ['c00s/o_' + f for f in FACTIONS]
 
+
+def war(f, icon):
+    """The three quests of the war of the Houses, completed by dune_story.js."""
+    return [Q('war_first', ['custom:dune:fanion_' + icon], [('dune:solari', 16)], ['c00s/o_' + f], 0, 5, icon='dune:fanion_' + icon),
+            Q('war_trusted', ['custom:dune:mat_' + icon], [('dune:solari', 48), rep(10, f)], ['war_first'], 2, 5, icon='dune:mat_' + icon),
+            Q('war_aim', ['custom:dune:etendard_' + icon], [('dune:solari', 128), ('dunemm:plasteel_block', 8)], ['war_trusted'], 4, 5,
+              icon='dune:etendard_' + icon, size=1.5)]
+
+
 # (chapter key, icon, [quests])
 CH = [
     ('c00s', 'dunemm:crysknife', [
@@ -153,7 +162,8 @@ CH = [
         Q('muaddib', [('dunemm:spice_block', 16)], [('dunemm:paul_dream_music_disc', 1), rep(20, 'fremen')], ['kynes'], 10, 0, consume=1),
         contract('fremen', 'dune:literjon', 8, 24, ['muaddib'], 12, 0),
         Q('station', ['custom:dune:windtrap'], [('dune:solari', 64), rep(10, 'fremen')], ['ride'], 8, 2, icon='dune:fanion_fremen'),
-    ]),
+        Q('harvester', ['custom:dunemm:spice'], [('dune:solari', 48), rep(5, 'fremen')], ['ride'], 6, 3, icon='dunemm:spice'),
+    ] + war('fremen', 'fremen')),
     ('cf_atreides', 'dune:holtzman_shield', [
         Q('arrakeen', [('minecraft:smooth_sandstone', 128), ('dunemm:mesquite_planks', 64)], [('dunemm:plasteel_ingot', 4)],
           ['c00s/o_atreides'], 0, 0),
@@ -168,7 +178,9 @@ CH = [
         Q('stronghold', [('kill:' + MC + 'campchiefbarbarian', 1)], [('dune:solari', 48), rep(10, 'atreides')], ['orni'], 10, 1),
         contract('atreides', 'dunemm:spice', 64, 16, ['stronghold'], 12, 1),
         Q('orders', ['custom:dune:holtzman_shield'], [('dune:solari', 64), rep(10, 'atreides')], ['orni'], 10, 3, icon='dune:fanion_atreides'),
-    ]),
+        Q('home', ['custom:dune:etendard_atreides'], [('dune:solari', 32), rep(5, 'atreides')], ['arrakeen'], 2, 2, icon='minecraft:oak_sapling'),
+        Q('harvester', ['custom:dunemm:spice'], [('dune:solari', 48), rep(5, 'atreides')], ['orni'], 8, 3, icon='dunemm:spice'),
+    ] + war('atreides', 'atreides')),
     ('cf_harkonnen', 'dunemm:maula_pistol', [
         Q('carthag', [('minecraft:iron_ingot', 64)], [('dunemm:plasteel_ingot', 4)], ['c00s/o_harkonnen'], 0, 0),
         Q('rabban', [('dunemm:spice', 128)], [('dunemm:plasteel_chestplate', 1)], ['carthag'], 2, 0, consume=1),
@@ -177,12 +189,14 @@ CH = [
         Q('feyd', [('kill:' + MC + 'campamazonchief', 1)], [('dunemm:plasteel_sword', 1)], ['piter', 'purge'], 6, 0),
         Q('harrow', [('kill:' + MC + 'campamazonspearman', 8)], [('dune:solari', 32), rep(5, 'harkonnen')], ['feyd'], 8, -1),
         Q('harv', [('offroad:rockcutting_wheel', 2)], [('dunemm:spice_block', 8)], ['feyd'], 8, 1),
-        Q('giedi', [('dunemm:spice_block', 64)], [('dunemm:plasteel_block', 4), NO_TAX], ['harv'], 10, 1, consume=1, repeat=1),
+        Q('giedi', [('dunemm:spice_block', 32)], [('dunemm:plasteel_block', 4), NO_TAX], ['harv'], 10, 1, consume=1, repeat=1),
         contract('harkonnen', 'dunemm:spice', 64, 16, ['giedi'], 12, 1),
         Q('orders', ['custom:dune:fusil_harkonnen'], [('dune:solari', 64), rep(10, 'harkonnen')], ['giedi'], 10, 3, icon='dune:fanion_harkonnen'),
-    ]),
+        Q('home', ['custom:dune:etendard_harkonnen'], [('dune:solari', 32), rep(5, 'harkonnen')], ['carthag'], 2, 2, icon='minecraft:coal'),
+        Q('quota', ['custom:dunemm:spice'], [('dune:solari', 48), rep(5, 'harkonnen')], ['harv'], 8, 3, icon='dunemm:spice'),
+    ] + war('harkonnen', 'harkonnen')),
     ('cf_corrino', 'dune:lame_sardaukar', [
-        Q('salusa', [('dune:lame_sardaukar', 1)], [('dunemm:plasteel_ingot', 4)], ['c00s/o_corrino'], 0, 0),
+        Q('salusa', [('dune:etendard_corrino', 1)], [('dunemm:plasteel_ingot', 4)], ['c00s/o_corrino'], 0, 0),
         Q('drill', [('dunemm:plasteel_chestplate', 1)], [('dunemm:spiced_ration', 16)], ['salusa'], 2, 0),
         Q('ledger', [('dunemm:spice', 128)], [('dune:solari', 32), rep(10, 'corrino')], ['drill'], 4, 0, consume=1),
         Q('mercy', [('dune:literjon', 8)], [rep(15, 'fremen'), ('dunemm:spice', 32)], ['ledger'], 6, -1, consume=1),
@@ -191,7 +205,9 @@ CH = [
           [('dunemm:plasteel_block', 2)], ['mercy', 'iron'], 8, 0, any_dep=1),
         Q('throne', [('dunemm:spice_block', 16)], [('dune:solari', 64), ('dunemm:plasteel_block', 4)], ['desert'], 10, 0, consume=1),
         contract('corrino', 'dunemm:spice', 64, 16, ['throne'], 12, 0),
-    ]),
+        Q('audience', ['custom:dune:etendard_corrino'], [('dune:solari', 32), rep(5, 'corrino')], ['salusa'], 2, 2, icon='dunemm:emperor_assignment'),
+        Q('inspect', ['custom:minecraft:spyglass'], [('dune:solari', 48), rep(5, 'corrino')], ['drill'], 4, 2, icon='minecraft:spyglass'),
+    ] + war('corrino', 'corrino')),
     ('cf_smugglers', 'dune:lame_contrebande', [
         Q('tuek', [('minecraft:barrel', 4)], [('dune:solari', 16)], ['c00s/o_smugglers'], 0, 0),
         Q('run', [('dunemm:spice', 64)], [('dune:solari', 24), rep(5, 'smugglers')], ['tuek'], 2, 0, consume=1),
@@ -202,8 +218,11 @@ CH = [
         Q('guild', [('dunemm:spice', 128)], [('dune:solari', 64)], ['raid'], 8, 1, consume=1),
         Q('hoard', [('dune:solari', 64)], [('dunemm:plasteel_block', 4), rep(10, 'smugglers')], ['fremen', 'guild'], 10, 0, any_dep=1),
         contract('smugglers', 'dunemm:spice', 64, 20, ['hoard'], 12, 0),
-        Q('crate', ['custom:dune:contraband_crate'], [('dune:solari', 64), rep(10, 'smugglers')], ['hoard'], 10, 2, icon='dune:contraband_crate'),
-    ]),
+        Q('crate', ['custom:dune:contraband_crate'], [('dune:solari', 64), rep(10, 'smugglers')], ['run'], 2, 3, icon='dune:contraband_crate'),
+        Q('run_giedi', ['custom:dune:contraband_crate'], [('dune:solari', 32), rep(5, 'smugglers')], ['crate'], 4, 3, icon='dune:contraband_crate'),
+        Q('run_kaitain', ['custom:dune:contraband_crate'], [('dune:solari', 64), rep(5, 'smugglers')], ['run_giedi'], 6, 3, icon='dune:contraband_crate'),
+        Q('cargo', ['custom:dunemm:spice'], [('dune:solari', 48), rep(5, 'smugglers')], ['raid'], 8, 3, icon='dunemm:spice'),
+    ] + war('smugglers', 'contrebande')),
     ('cf_bene_gesserit', 'minecraft:lectern', [
         Q('chapter', ['check'], [('dune:literjon', 1)], ['c00s/o_bene_gesserit'], 0, 0, icon='dune:etendard_bene_gesserit'),
         Q('litany', [('minecraft:lectern', 1), ('minecraft:bookshelf', 4)], [('dunemm:spiced_ration', 16)], ['chapter'], 2, 0),
@@ -215,7 +234,10 @@ CH = [
         Q('agony', [('dunemm:spice_block', 8)], [('dunemm:plasteel_block', 2), rep(10, 'bene_gesserit')],
           ['loyalty', 'heart'], 10, 0, consume=1, any_dep=1),
         contract('bene_gesserit', 'dunemm:spice', 32, 8, ['agony'], 12, 0),
-    ]),
+        Q('truthsayer', ['custom:dune:etendard_bene_gesserit'], [('dune:solari', 32), rep(5, 'bene_gesserit')], ['chapter'], 2, 2, icon='minecraft:writable_book'),
+        Q('trance', ['custom:dunemm:spiced_ration'], [('dune:solari', 48), rep(5, 'bene_gesserit')], ['litany'], 4, 3, icon='dunemm:spiced_ration'),
+        Q('webs', ['custom:minecraft:cobweb'], [('dune:solari', 48), rep(5, 'bene_gesserit')], ['gom'], 6, 2, icon='minecraft:cobweb'),
+    ] + war('bene_gesserit', 'bene_gesserit')),
     # side chapter (the chapter and quest keys are kept for existing saves)
     ('c07', 'minecraft:calcite', [
         Q('d_eye', [('minecraft:calcite', 32)], [('dune:literjon', 2), ('minecraft:torch', 32)], ['c03/armor'], 0, 0),
@@ -418,7 +440,20 @@ def check(files):
     return bad
 
 
+def orphans():
+    """Custom tasks that no server script completes: a quest nobody could finish."""
+    code = ''
+    for path in glob.glob(os.path.join(ROOT, 'server/kubejs/server_scripts/*.js')):
+        with io.open(path, encoding='utf-8') as f:
+            code += f.read()
+    return [ck + '/' + d['key'] for ck, _, quests in CH for d in quests for i, t in enumerate(d['tasks'])
+            if isinstance(t, str) and t.startswith('custom:') and sub_id(ck, d['key'], 'tasks', i) not in code]
+
+
 def main():
+    lost = orphans()
+    if lost:
+        sys.exit('no server script completes: ' + ', '.join(lost))
     texts = load_texts()
     files = {'chapters/%s.snbt' % ck: chapter_snbt(i, ck, icon, quests) for i, (ck, icon, quests) in enumerate(CH)}
     files.update({'lang/%s.snbt' % locale: lang_snbt(text, locale) for locale, text in texts.items()})

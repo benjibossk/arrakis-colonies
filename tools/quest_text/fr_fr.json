@@ -359,8 +359,8 @@
  ],
  "cf_corrino": "Corrino : la main de l'Empereur",
  "cf_corrino/salusa": [
-  "Forgés sur Salusa",
-  "La planète-prison fabrique les Sardaukar. Prenez en main la lame des soldats de l'Empereur."
+  "La bannière impériale",
+  "La planète Salusa Secundus forge les Sardaukar ; vous portez leurs couleurs. Fabriquez l'étendard de la Maison Corrino."
  ],
  "cf_corrino/drill": [
   "L'armure de la légion",
@@ -589,5 +589,129 @@
  "c00h/bene_gesserit_ship": [
   "Le vaisseau pour Arrakis",
   "Prends le vaisseau gratuit pour Arrakis : clique sur le bouton dans le chat, ou demande au comptoir de la Guilde. Tu peux partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut t'accueillir."
+ ],
+ "cf_atreides/home": [
+  "Les vertes collines de Caladan",
+  "Votre serment a commencé là-bas. Retournez sur Caladan par le spatioport et rapportez des pousses d'arbre sur Arrakis."
+ ],
+ "cf_atreides/harvester": [
+  "L'épice volée",
+  "Une moissonneuse Harkonnen exploite les sables de Leto. Quand une patrouille est annoncée, abattez son capitaine en restant tout près. Partez avant le ver."
+ ],
+ "cf_harkonnen/home": [
+  "Rapport à Giedi Prime",
+  "Le Baron veut des comptes, pas des excuses. Retournez sur Giedi Prime par le spatioport et rapportez du charbon pour les presses."
+ ],
+ "cf_harkonnen/quota": [
+  "Le quota",
+  "Une moissonneuse de votre Maison est sortie. Restez près d'elle au moins six minutes et veillez à ce qu'elle reparte avec son capitaine en vie."
+ ],
+ "cf_fremen/harvester": [
+  "Les voleurs du désert",
+  "Les étrangers mangent l'épice de Shai-Hulud. Quand une moissonneuse est annoncée, restez tout près et abattez son capitaine, puis laissez la machine au ver."
+ ],
+ "cf_corrino/audience": [
+  "Audience à Kaitain",
+  "La cour veut savoir ce que vaut Arrakis. Retournez sur Kaitain par le spatioport."
+ ],
+ "cf_corrino/inspect": [
+  "L'œil de l'Empereur",
+  "Comptez l'épice avant les autres. Quand une moissonneuse est annoncée, restez une minute à côté d'elle sans frapper son équipage."
+ ],
+ "cf_smugglers/run_giedi": [
+  "Sous le soleil noir",
+  "Livrez une caisse scellée sur Giedi Prime. Le chef propose ce trajet à partir de 10 de réputation, et les troupes peuvent vous fouiller."
+ ],
+ "cf_smugglers/run_kaitain": [
+  "Au nez de l'Empereur",
+  "Livrez une caisse scellée jusque sur Kaitain. Le chef vous la confie à partir de 25 de réputation. Les Sardaukar fouillent souvent le port."
+ ],
+ "cf_smugglers/cargo": [
+  "La cargaison de personne",
+  "Une moissonneuse Harkonnen remplit sa soute pour vous. Laissez la charge grossir, abattez le capitaine, et partez avec l'épice avant le ver."
+ ],
+ "cf_bene_gesserit/truthsayer": [
+  "La Diseuse de vérité",
+  "Une Sœur se tient toujours derrière le trône. Retournez sur Kaitain par le spatioport et rapportez ce que cache Arrakis."
+ ],
+ "cf_bene_gesserit/trance": [
+  "La transe d'épice",
+  "Sur Arrakis, mangez une ration épicée aux premières heures de la nuit. Restez ensuite en vie et sans dormir cinq minutes, et regardez."
+ ],
+ "cf_bene_gesserit/webs": [
+  "Deux cours, deux oreilles",
+  "Gagnez la confiance de deux Maisons qui se haïssent, comme les Atréides et les Harkonnen : 10 de réputation auprès des deux."
+ ],
+ "cf_atreides/war_first": [
+  "Premier ordre",
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+ ],
+ "cf_atreides/war_trusted": [
+  "Bras droit",
+  "Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."
+ ],
+ "cf_atreides/war_aim": [
+  "Le nom rétabli",
+  "But suprême : justice pour Leto, et Arrakis gouvernée avec son peuple. Aidez la Maison Atréides à atteindre 100 points d'influence dans la guerre."
+ ],
+ "cf_harkonnen/war_first": [
+  "Premier ordre",
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+ ],
+ "cf_harkonnen/war_trusted": [
+  "Bras droit",
+  "Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."
+ ],
+ "cf_harkonnen/war_aim": [
+  "Un Harkonnen sur le trône",
+  "But suprême : presser Arrakis jusqu'à ce que son épice achète l'Imperium. Aidez la Maison Harkonnen à atteindre 100 points d'influence dans la guerre."
+ ],
+ "cf_fremen/war_first": [
+  "Premier ordre",
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+ ],
+ "cf_fremen/war_trusted": [
+  "Bras droit",
+  "Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."
+ ],
+ "cf_fremen/war_aim": [
+  "De l'eau pour Arrakis",
+  "But suprême : le rêve de Liet, une Arrakis verte et sans maître venu d'ailleurs. Aidez les Fremen à atteindre 100 points d'influence dans la guerre."
+ ],
+ "cf_corrino/war_first": [
+  "Premier ordre",
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+ ],
+ "cf_corrino/war_trusted": [
+  "Bras droit",
+  "Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."
+ ],
+ "cf_corrino/war_aim": [
+  "Un trône sans rival",
+  "But suprême : qu'aucune Maison ne soit assez forte pour refuser l'Empereur. Aidez la Maison Corrino à atteindre 100 points d'influence dans la guerre."
+ ],
+ "cf_smugglers/war_first": [
+  "Premier ordre",
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+ ],
+ "cf_smugglers/war_trusted": [
+  "Bras droit",
+  "Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."
+ ],
+ "cf_smugglers/war_aim": [
+  "Tout le monde achète chez nous",
+  "But suprême : une épice qu'aucun trône ne contrôle. Aidez les Contrebandiers à atteindre 100 points d'influence dans la guerre."
+ ],
+ "cf_bene_gesserit/war_first": [
+  "Premier ordre",
+  "Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."
+ ],
+ "cf_bene_gesserit/war_trusted": [
+  "Bras droit",
+  "Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."
+ ],
+ "cf_bene_gesserit/war_aim": [
+  "La main derrière chaque trône",
+  "But suprême : une Sœur dans chaque cour, et le Kwisatz Haderach sous sa conduite. Aidez l'Ordre à atteindre 100 points d'influence dans la guerre."
  ]
 }

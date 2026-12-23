@@ -34,7 +34,13 @@
 	quest.04031629292ED53D.title: "安山合金"
 	quest.04F5C5CAE47AF635.quest_desc: ["家族屏蔽场从内部失效。哈克南士兵和改换旗号的萨多卡扑向阿拉基恩。把两者都打垮。"]
 	quest.04F5C5CAE47AF635.title: "岳的背叛"
-	quest.0A71892E3C4E6F25.quest_desc: ["在卡拉丹太空港，与公会柜台后面的厄崔迪军官交谈。"]
+	quest.052E6DA19AC80268.quest_desc: ["你家族的采集机已经出动。在旁守护至少六分钟，确保它撤离时队长仍然活着。"]
+	quest.052E6DA19AC80268.title: "配额"
+	quest.059E34D2A9A70384.quest_desc: ["你的家族每天都会下达一道命令：补给或突袭。用 /dune_war 查看，并完成一道。"]
+	quest.059E34D2A9A70384.title: "第一道命令"
+	quest.06B8CC66C6FD9EEC.quest_desc: ["终极目标：列特的梦想，一个没有外来主人的绿色厄拉科斯。帮助弗雷曼人在战争中达到100点影响力。"]
+	quest.06B8CC66C6FD9EEC.title: "厄拉科斯之水"
+	quest.0A71892E3C4E6F25.quest_desc: ["在卡拉丹太空港，与公会柜台后面的阿崔迪军官交谈。"]
 	quest.0A71892E3C4E6F25.title: "卡拉丹的命令"
 	quest.0AEDCF96C0EEF774.quest_desc: ["快速、轻便、单座。手持煤炭右键加燃料。沙地会传出引擎声：不要停留，要停就停在岩石上。"]
 	quest.0AEDCF96C0EEF774.title: "沙地摩托"
@@ -42,6 +48,8 @@
 	quest.0B0C32145C64C61F.title: "香料之痛"
 	quest.0B5E556A5D121624.quest_desc: ["给队伍的战士。"]
 	quest.0B5E556A5D121624.title: "塑钢护甲"
+	quest.0C4BD52FE631BF91.quest_desc: ["完成五道命令。家族如今倚重你，对手也记住了你的名字。"]
+	quest.0C4BD52FE631BF91.title: "得力臂膀"
 	quest.0C5ED7D4DEDEDB8E.quest_desc: ["与公会做交易：用香料付账，从此没有卫星看得见你们。二选其一。"]
 	quest.0C5ED7D4DEDEDB8E.title: "贿赂公会"
 	quest.0D2DD25D966F7080.quest_desc: ["交付一座香料宝库。掌握香料的人，连皇帝也得听他说话。"]
@@ -50,12 +58,16 @@
 	quest.0D6B95299309870D.title: "黄铜"
 	quest.0EA1515E4F7708DF.quest_desc: ["选一座敌营，击败卫兵和队长，再搜刮一空。营地陷落后勾选。"]
 	quest.0EA1515E4F7708DF.title: "拔除营地"
-	quest.0F7BF1D797C09909.quest_desc: ["雨水、大海与青翠悬崖：厄崔迪离开的故乡。踏上那里。"]
+	quest.0F7BF1D797C09909.quest_desc: ["雨水、大海与青翠悬崖：阿崔迪离开的故乡。踏上那里。"]
 	quest.0F7BF1D797C09909.title: "卡拉丹"
+	quest.10280A45C88C5BC9.quest_desc: ["赢得两个彼此仇视的家族的信任，例如阿崔迪与哈克南：双方声望都要达到10。"]
+	quest.10280A45C88C5BC9.title: "两座宫廷，两只耳朵"
 	quest.11BB28ACE300213D.quest_desc: ["难度：3/5，困难", "优势：没有敌人；弗雷曼人、阿崔迪和皇帝的商队", "劣势：没有盟友", "适合：想避开战斗的玩家", "", "姐妹会世代经营一条血脉，又在沙漠民众中埋下传说。没有敌人，也没有公开战争：耐心、音言与毒药。"]
 	quest.11BB28ACE300213D.title: "誓言：贝尼·杰瑟里特"
 	quest.1231C0C63144D523.quest_desc: ["把水从捕风器引到作物旁。"]
 	quest.1231C0C63144D523.title: "水泵与水箱"
+	quest.1233C43CDA124143.quest_desc: ["你的家族每天都会下达一道命令：补给或突袭。用 /dune_war 查看，并完成一道。"]
+	quest.1233C43CDA124143.title: "第一道命令"
 	quest.124266623C1F95C4.quest_desc: ["厄拉科斯没有露天水源。仙人掌能还你一点：从商队或营地弄到第一批插条，再种植起来。"]
 	quest.124266623C1F95C4.title: "露水与仙人掌"
 	quest.1246EF336B0CDF9B.quest_desc: ["肥沃的沙地让你能在绿洲之外耕种。"]
@@ -66,6 +78,8 @@
 	quest.13B9F517DDED0EBA.title: "掌控香料者"
 	quest.149C12B5C25760B9.quest_desc: ["黑天与浓烟：哈克南的世界。踏上那里。"]
 	quest.149C12B5C25760B9.title: "羯地主星"
+	quest.1570CE2C1357D96B.quest_desc: ["抢在别人之前清点香料。收到采集机的消息后，在它旁边停留一分钟，且不攻击其人员。"]
+	quest.1570CE2C1357D96B.title: "皇帝之眼"
 	quest.157E8D33770C66A9.quest_desc: ["哈克南扣下了斯塔班·图克一伙的货。去他们营地讨回来。"]
 	quest.157E8D33770C66A9.title: "坏账"
 	quest.1584014434D1AD92.quest_desc: ["可重复。一小份香料，悄悄送到，以索拉里结账。"]
@@ -76,18 +90,22 @@
 	quest.195FB436B09F267B.title: "沙漠力量"
 	quest.1AF0534C4DDCF9E8.quest_desc: ["深处有少量矿脉。交易、袭击或挖掘都行，但要攒下充足的铁。"]
 	quest.1AF0534C4DDCF9E8.title: "搜集的铁"
+	quest.1B34EE2F779A6FE8.quest_desc: ["在厄拉科斯，于入夜之初吃下一份香料口粮。随后五分钟内不要入睡，活下去，并凝视。"]
+	quest.1B34EE2F779A6FE8.title: "香料迷醉"
 	quest.1C571F1A6C925D18.quest_desc: ["能挡住高速投射物，挡不住慢刀。切勿在激光附近开启。"]
 	quest.1C571F1A6C925D18.title: "霍尔茨曼护盾"
 	quest.1CC93565678715DC.quest_desc: ["航会开通了航线：解锁星际出口。图纸让你能制造火箭引擎（在引擎框架上使用部署器）。"]
 	quest.1CC93565678715DC.title: "图纸：航会许可"
-	quest.1DECA7254C70170D.quest_desc: ["监狱星球造就萨多卡。拿起皇帝士兵的刀刃。"]
-	quest.1DECA7254C70170D.title: "萨鲁撒锻造"
+	quest.1DECA7254C70170D.quest_desc: ["萨鲁萨·塞康达斯锻造了萨多卡，而你肩负着他们的颜色。制作科瑞诺家族的军旗。"]
+	quest.1DECA7254C70170D.title: "帝国旗帜"
 	quest.1E6E21707B191CDB.quest_desc: ["家族刺客长推算出官邸周围布满敌人的眼线。让哈克南营地的弓手闭嘴。"]
 	quest.1E6E21707B191CDB.title: "门泰特萨菲·哈瓦特"
 	quest.1F6A1C24986688C2.quest_desc: ["用 Create Aeronautics 组装扑翼机（蓝图见队伍之书）。一名驾驶员，一名乘客。"]
 	quest.1F6A1C24986688C2.title: "扑翼机"
-	quest.20EDC41CD8F85DAF.quest_desc: ["男爵的侄子想在羯地主星炫耀一场胜利。击倒厄崔迪营地的队长。"]
+	quest.20EDC41CD8F85DAF.quest_desc: ["男爵的侄子想在羯地主星炫耀一场胜利。击倒阿崔迪营地的队长。"]
 	quest.20EDC41CD8F85DAF.title: "菲德-罗萨的战利品"
+	quest.22318B66A6B61D20.quest_desc: ["终极目标：不受任何王座控制的香料。帮助走私者在战争中达到100点影响力。"]
+	quest.22318B66A6B61D20.title: "人人向我们买货"
 	quest.22D0E7757C13A35C.quest_desc: ["格洛苏·拉班为男爵压榨厄拉科斯。榨取香料，全部榨干。"]
 	quest.22D0E7757C13A35C.title: "野兽拉班"
 	quest.23D0C1DE685A4008.quest_desc: ["产量至上：即使沙虫到来，收割机也永不停歇。"]
@@ -96,8 +114,10 @@
 	quest.25380D764051B8AB.title: "沙漠清洗"
 	quest.25ED37DA386A1716.quest_desc: ["死者的水化为水环，弗雷曼人将其作为财富佩戴。锻造你的第一枚水环。"]
 	quest.25ED37DA386A1716.title: "水环"
+	quest.265942E80E943531.quest_desc: ["外来者正在吞食夏胡鲁的香料。收到采集机的消息后，留在附近击倒其队长，再把机器留给沙虫。"]
+	quest.265942E80E943531.title: "沙漠的窃贼"
 	quest.26A6E8BED1AAE7C7.quest_desc: ["效忠公爵的人仍在沙漠中扎营。消灭其卫兵和队长。"]
-	quest.26A6E8BED1AAE7C7.title: "厄崔迪难题"
+	quest.26A6E8BED1AAE7C7.title: "阿崔迪难题"
 	quest.26F659912D7A1040.quest_desc: ["难度：4/5，非常困难", "优势：一个升水壶；阿崔迪和走私者的商队", "劣势：开局没有武器，哈克南和皇帝追杀你", "适合：熟悉本整合包的玩家", "", "沙漠的自由之民。塔布西奇的纳伊布斯第尔格守护着水与沙胡鲁德的秘密。弗雷曼人等待着利桑·盖布，那位将改变厄拉科斯的人。你以西奇之友的身份起步（+15）。"]
 	quest.26F659912D7A1040.title: "誓言：弗雷曼人"
 	quest.27136BDC7CD1F219.quest_desc: ["组织至上：为圣母们备好香料。二选其一。"]
@@ -110,24 +130,34 @@
 	quest.2A6E41F09B7C35D8.title: "守望者"
 	quest.2B3718F6F2A6603F.quest_desc: ["断了水的走私者会有钱地死去。为伙计们囤水。"]
 	quest.2B3718F6F2A6603F.title: "水商"
+	quest.2CC47B99B3057B67.quest_desc: ["把密封货箱送到羯地主星。声望达到10后头目才会给你这趟活，士兵可能会搜查你。"]
+	quest.2CC47B99B3057B67.title: "黑日之下"
 	quest.2CF32AD678E85758.quest_desc: ["收割机在履带上收集香料沙。一项大型团队工程。"]
 	quest.2CF32AD678E85758.title: "收割机"
 	quest.2E0EE629F934FF61.quest_desc: ["太阳会要人命。收集砂岩，靠着岩石搭一处庇护所：开阔的沙地属于沙虫。"]
 	quest.2E0EE629F934FF61.title: "躲避烈日"
 	quest.2E91C4B70D5A8F36.quest_desc: ["在厄拉科斯的沙漠中找到一座生态试验站。为站内的行星学家完成四项委托，每天最多一项。第四项的奖励是一台捕风器。"]
 	quest.2E91C4B70D5A8F36.title: "行星学家的事业"
+	quest.2EFA72FEB16B99FE.quest_desc: ["把密封货箱送到凯坦。声望达到25后头目才会托付给你。萨多卡经常搜查港口。"]
+	quest.2EFA72FEB16B99FE.title: "在皇帝眼皮底下"
 	quest.2F7A90C31D5B6E84.quest_desc: ["找到阿拉肯：厄拉科斯上的公会代理人会告诉你坐标。为大厅里的军官完成四道命令，每天最多一道。完成第四道可获得霍尔茨曼护盾。"]
 	quest.2F7A90C31D5B6E84.title: "阿拉肯的命令"
+	quest.3000D969C4183DD9.quest_desc: ["哈克南的采集机正在曾属于雷托的沙地上作业。收到巡逻队的消息后，留在附近击倒其队长，并在沙虫到来前离开。"]
+	quest.3000D969C4183DD9.title: "被夺的香料"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["全队在深漠中不靠任何墙壁度过整夜。若黎明时人人都活着，便勾选此项。"]
 	quest.31D8F4ED2DC1FAFE.title: "露宿之夜"
 	quest.341A8F633D394AB8.quest_desc: ["你们阵营的故事已经讲完。全队在基地集合，一起勾选。"]
 	quest.341A8F633D394AB8.title: "议事"
 	quest.348B242C56F9003D.quest_desc: ["公爵的一些士兵逃进了沙海。追杀他们营地里的长矛手。"]
-	quest.348B242C56F9003D.title: "不留厄崔迪"
-	quest.35335908BEAF13D9.quest_desc: ["难度：1/5，简单", "优势：一把剑；弗雷曼人、走私者和贝尼·杰瑟里特的商队", "劣势：哈克南和皇帝会攻击你", "适合：第一次游玩，单人或多人", "", "莱托公爵从皇帝手中接过厄拉科斯：一份毒化的礼物。与瑟菲·哈瓦特、葛尼·哈莱克和邓肯·艾德荷一起守住阿拉肯，赢得弗雷曼人的信任。"]
+	quest.348B242C56F9003D.title: "不留阿崔迪"
+	quest.35335908BEAF13D9.quest_desc: ["难度：1/5，简单", "优势：一把剑；弗雷曼人、走私者和贝尼·杰瑟里特的商队", "劣势：哈克南和皇帝会攻击你", "适合：第一次游玩，单人或多人", "", "雷托公爵从皇帝手中接过厄拉科斯：一份毒化的礼物。与瑟菲·哈瓦特、葛尼·哈莱克和邓肯·艾德荷一起守住阿拉肯，赢得弗雷曼人的信任。"]
 	quest.35335908BEAF13D9.title: "誓言：阿崔迪家族"
+	quest.368A167CC8FAEC64.quest_desc: ["完成五道命令。家族如今倚重你，对手也记住了你的名字。"]
+	quest.368A167CC8FAEC64.title: "得力臂膀"
 	quest.3777A45EDA08D365.quest_desc: ["公爵想与沙漠力量结盟。邓肯前往西奇生活：向弗雷曼人献水。"]
 	quest.3777A45EDA08D365.title: "邓肯·艾达荷在弗雷曼人中"
+	quest.39CF562036BCF985.quest_desc: ["终极目标：每座宫廷都有一位姐妹，并由她引导魁萨茨·哈德拉克。帮助姐妹会在战争中达到100点影响力。"]
+	quest.39CF562036BCF985.title: "每座王座背后的手"
 	quest.3AC9CBD833F8F361.quest_desc: ["姐妹会从不遗忘。用讲台和书架建一间小档案室。"]
 	quest.3AC9CBD833F8F361.title: "姐妹的记忆"
 	quest.3C07A87C090885C8.quest_desc: ["杰西卡教儿子：恐惧可以观察、忍受，再任它过去。给他一处读书的地方。"]
@@ -138,6 +168,8 @@
 	quest.3C1E1CC28FC13420.title: "军团铠甲"
 	quest.3E2678E1AD8799E1.quest_desc: ["把一批香料从帝国的清点下运出去，收钱。"]
 	quest.3E2678E1AD8799E1.title: "第一趟货"
+	quest.3EC145A33A0C4A61.quest_desc: ["完成五道命令。家族如今倚重你，对手也记住了你的名字。"]
+	quest.3EC145A33A0C4A61.title: "得力臂膀"
 	quest.3F7644FB24B56E86.quest_desc: ["图纸已购得：航会信任你。此后你需要收割机来跟上配额。"]
 	quest.3F7644FB24B56E86.title: "皇帝的恩宠"
 	quest.3FB368E30F84EE99.quest_desc: ["可重复。香料归王座，索拉里归你们。"]
@@ -146,6 +178,8 @@
 	quest.4090B42DAB67E5A2.title: "星际出口"
 	quest.4106348254AC6E83.quest_desc: ["蒸馏服能回收身体的水分，没有它，白天的沙漠会要人命。一份香料和两根线可制成四份塑料纤维，仙人掌可以制线。整套需要24份纤维。"]
 	quest.4106348254AC6E83.title: "蒸馏服"
+	quest.425BB8760A4BAAF3.quest_desc: ["完成五道命令。家族如今倚重你，对手也记住了你的名字。"]
+	quest.425BB8760A4BAAF3.title: "得力臂膀"
 	quest.42BE5D6AA8624856.quest_desc: ["仙人掌和枯萎的灌木可制成干海带，干海带块可作轮胎。带四块到工坊，铁匠会附赠一个精密构件。"]
 	quest.42BE5D6AA8624856.title: "沙漠橡胶"
 	quest.42FCBD586FCA80AC.quest_desc: ["造访盟友营地：队长会分给你们水和口粮。到访后勾选。"]
@@ -156,8 +190,10 @@
 	quest.463F8001169ACF83.title: "前往厄拉科斯的飞船"
 	quest.46A2113649BA3F89.quest_desc: ["合力建造一座捕风器：它从空气中凝结水汽，是队伍营地的核心。"]
 	quest.46A2113649BA3F89.title: "捕风器"
-	quest.46C23584AD4D3127.quest_desc: ["难度：2/5，普通", "优势：一把萨多卡之刃；哈克南和贝尼·杰瑟里特的商队", "劣势：阿崔迪、弗雷曼人和走私者对你关上大门", "适合：喜欢权力与宫廷的玩家", "", "帕迪沙皇帝靠萨多卡军团的威名统治。效忠金狮王座，让香料继续流动。哈克南是盟友；厄崔迪、弗雷曼人和走私者是敌人。"]
+	quest.46C23584AD4D3127.quest_desc: ["难度：2/5，普通", "优势：一把萨多卡之刃；哈克南和贝尼·杰瑟里特的商队", "劣势：阿崔迪、弗雷曼人和走私者对你关上大门", "适合：喜欢权力与宫廷的玩家", "", "帕迪沙皇帝靠萨多卡军团的威名统治。效忠金狮王座，让香料继续流动。哈克南是盟友；阿崔迪、弗雷曼人和走私者是敌人。"]
 	quest.46C23584AD4D3127.title: "誓言：科瑞诺家族"
+	quest.4758DDA3355E1CB9.quest_desc: ["你的家族每天都会下达一道命令：补给或突袭。用 /dune_war 查看，并完成一道。"]
+	quest.4758DDA3355E1CB9.title: "第一道命令"
 	quest.4BA1C86E8D1278FA.quest_desc: ["沙虫追随震动。击鼓器能把它从你身边引开。"]
 	quest.4BA1C86E8D1278FA.title: "击鼓器"
 	quest.4BBDF8B95D80CDBA.quest_desc: ["你的护卫舰坠毁在厄拉科斯。不要分散：在沙丘，人只能成群求生。捡起一些沙子来辨明方向。"]
@@ -168,13 +204,19 @@
 	quest.4BEA34C5B4157D43.title: "帝国法令"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["沙虫到来时，运载机会吊起收割机。需要两名玩家：一人收割，一人在空中。"]
 	quest.4C0B0D9C67D8E9F0.title: "运载机"
+	quest.4C803F6E0D511780.quest_desc: ["终极目标：榨干厄拉科斯，直到它的香料足以买下帝国。帮助哈克南家族在战争中达到100点影响力。"]
+	quest.4C803F6E0D511780.title: "王座上的哈克南"
 	quest.4D86A801E9B36E3B.quest_desc: ["精心播下的古老传说能打开西奇的大门。点亮预言里的灯。"]
 	quest.4D86A801E9B36E3B.title: "护使团"
 	quest.4E713A32DE4618B1.quest_desc: ["乘坐前往厄拉科斯的免费飞船：点击聊天栏中的按钮，或在公会柜台询问。可以立刻出发，也可以先四处看看。已经在厄拉科斯安家的队友可以接纳你。"]
 	quest.4E713A32DE4618B1.title: "前往厄拉科斯的飞船"
 	quest.4E7A19C5D2083B6F.quest_desc: ["在厄拉科斯太空港向走私头目接下合约，再把密封货箱交给另一颗星球上的联络人。除卡拉丹外，士兵可能会搜查你。"]
 	quest.4E7A19C5D2083B6F.title: "别问问题"
-	quest.5150DF55B07BFDEB.quest_desc: ["厄崔迪家族不会永远躲藏。杀死一座哈克南营地的队长。"]
+	quest.4FF492FF25387DB7.quest_desc: ["宫廷想知道厄拉科斯价值几何。从太空港返回凯坦。"]
+	quest.4FF492FF25387DB7.title: "凯坦觐见"
+	quest.513D5FDD9760D000.quest_desc: ["完成五道命令。家族如今倚重你，对手也记住了你的名字。"]
+	quest.513D5FDD9760D000.title: "得力臂膀"
+	quest.5150DF55B07BFDEB.quest_desc: ["阿崔迪家族不会永远躲藏。杀死一座哈克南营地的队长。"]
 	quest.5150DF55B07BFDEB.title: "回击男爵"
 	quest.51565A6BAA8BEAD1.quest_desc: ["可重复。幸存者需要资金：交付香料换取索拉里。"]
 	quest.51565A6BAA8BEAD1.title: "契约：为家族筹香料"
@@ -186,7 +228,7 @@
 	quest.522E67C6FC49A3AF.title: "秘密积蓄"
 	quest.524461CDE1B45518.quest_desc: ["哥尼唱战歌不怎么样，教打仗却是好手：屏蔽场挡得住快刺，所以你的刀要耐心地递进去。带来屏蔽场和剑。"]
 	quest.524461CDE1B45518.title: "哥尼·哈莱克的课"
-	quest.52EC49A887FDB1B3.quest_desc: ["六股势力争夺厄拉科斯。只能向其中一方宣誓：誓言开启它的故事，关闭其余。弗雷曼人、厄崔迪、哈克南、科瑞诺、走私者或贝尼·杰瑟里特。", "慢慢选：在你立誓之前，残骸附近没有什么能伤害你。"]
+	quest.52EC49A887FDB1B3.quest_desc: ["六股势力争夺厄拉科斯。只能向其中一方宣誓：誓言开启它的故事，关闭其余。弗雷曼人、阿崔迪、哈克南、科瑞诺、走私者或贝尼·杰瑟里特。", "慢慢选：在你立誓之前，残骸附近没有什么能伤害你。"]
 	quest.52EC49A887FDB1B3.title: "六条道路"
 	quest.534BE495F6FD660B.quest_desc: ["乘坐前往厄拉科斯的免费飞船：点击聊天栏中的按钮，或在公会柜台询问。可以立刻出发，也可以先四处看看。已经在厄拉科斯安家的队友可以接纳你。"]
 	quest.534BE495F6FD660B.title: "前往厄拉科斯的飞船"
@@ -205,7 +247,9 @@
 	quest.5A4591F8A987D04A.quest_desc: ["哈克南像猎兽一样猎杀弗雷曼人。找到他们的军营，趁夜打击士兵。"]
 	quest.5A4591F8A987D04A.title: "突袭哈克南"
 	quest.5A6784D946DCEEBC.quest_desc: ["把贡赋送往哈克南的黑暗星球。男爵会奖赏送货的人。"]
-	quest.5A6784D946DCEEBC.title: "吉埃迪首要星"
+	quest.5A6784D946DCEEBC.title: "羯地主星"
+	quest.5EC0F7929B428790.quest_desc: ["你的家族每天都会下达一道命令：补给或突袭。用 /dune_war 查看，并完成一道。"]
+	quest.5EC0F7929B428790.title: "第一道命令"
 	quest.602E083BF31E7A25.quest_desc: ["香料为整个帝国提供动力。"]
 	quest.602E083BF31E7A25.title: "香料燃料"
 	quest.61923CE29F455CF7.quest_desc: ["弗雷曼人的试炼：放下击鼓器，等待造物者，挂上钩子，骑乘 300 格而不松手。在西奇里，驭虫师会奖赏弗雷曼人敬重的人。"]
@@ -216,6 +260,8 @@
 	quest.63857FF6B1E52720.title: "誓言：哈克南家族"
 	quest.648D47A06BC0E10A.quest_desc: ["一位圣母接见你们。全队安静聚齐聆听任务后勾选。"]
 	quest.648D47A06BC0E10A.title: "圣殿会所"
+	quest.654A7FD5B9305082.quest_desc: ["终极目标：为雷托伸张正义，与人民共治厄拉科斯。帮助阿崔迪家族在战争中达到100点影响力。"]
+	quest.654A7FD5B9305082.title: "重振家名"
 	quest.667B754B2A705B5C.quest_desc: ["近身用刀，其余用毛拉手枪。买卖总有翻脸的时候。"]
 	quest.667B754B2A705B5C.title: "刀枪不离身"
 	quest.682A4B7EEDB8BAF0.quest_desc: ["伊勒琅公主之道：给沙漠民众送水，记下所学。二选其一。"]
@@ -226,6 +272,8 @@
 	quest.6968BE64830C5B6D.title: "白色地层"
 	quest.6A05E5321C3EEB75.quest_desc: ["可重复。向西奇交付八个储水壶，换取索拉里和声望。"]
 	quest.6A05E5321C3EEB75.title: "契约：为西奇送水"
+	quest.6A6B31FE0A4075C8.quest_desc: ["王座之后总站着一位姐妹。从太空港返回凯坦，汇报厄拉科斯隐藏的秘密。"]
+	quest.6A6B31FE0A4075C8.title: "真言师"
 	quest.6B54F8183AA8A2CA.quest_desc: ["解锁切割轮与钻头轴承（在钻头或机械轴承上使用部署器）。"]
 	quest.6B54F8183AA8A2CA.title: "图纸：收割机"
 	quest.6BA6F925F3DA7668.quest_desc: ["放下队伍的第一个箱子。这里就是你们的基地：储存水、铁和香料，围绕它建造。"]
@@ -240,24 +288,38 @@
 	quest.6FD050087327BEE9.title: "应急工具"
 	quest.700B4778008F7649.quest_desc: ["每一滴水都很珍贵。用玻璃瓶和塑料纤维制作你的第一个升水壶。"]
 	quest.700B4778008F7649.title: "升水壶"
+	quest.705CC09B61AC2615.quest_desc: ["男爵要的是账目，不是借口。从太空港返回羯地主星，并带回供压机使用的煤。"]
+	quest.705CC09B61AC2615.title: "向羯地主星汇报"
 	quest.713ABFDFE87F8EA6.quest_desc: ["艾斯马·图克贩卖水和守口如瓶。建起自己的藏货点：木桶，别让人看见。"]
 	quest.713ABFDFE87F8EA6.title: "图克的条件"
 	quest.71414565686EA83E.quest_desc: ["沙达姆之道：趁敢死队还不知道自己的力量时将其击溃。二选其一。"]
 	quest.71414565686EA83E.title: "铁令"
+	quest.7195BBF3993FE80E.quest_desc: ["你的家族每天都会下达一道命令：补给或突袭。用 /dune_war 查看，并完成一道。"]
+	quest.7195BBF3993FE80E.title: "第一道命令"
 	quest.71FB8C94ECAB12CA.quest_desc: ["每股势力都有自己的营地、旗色和卫兵。带上望远镜，留意聊天栏：靠近时会通报营地。"]
 	quest.71FB8C94ECAB12CA.title: "侦察"
 	quest.725A56BBAD98EFCF.quest_desc: ["双座，带后备箱：潜行并右键打开。潜行并空手击打无人的停放载具即可收起。"]
 	quest.725A56BBAD98EFCF.title: "沙丘越野车"
+	quest.736808AB58194CBD.quest_desc: ["你的誓言始于那里。从太空港返回卡拉丹，把树苗带回厄拉科斯。"]
+	quest.736808AB58194CBD.title: "卡拉丹的青山"
+	quest.7369394739AAADDE.quest_desc: ["你的家族每天都会下达一道命令：补给或突袭。用 /dune_war 查看，并完成一道。"]
+	quest.7369394739AAADDE.title: "第一道命令"
 	quest.7430BDEA390E016B.quest_desc: ["帝国的金属。矿石需要集体精炼，耗时不短。"]
 	quest.7430BDEA390E016B.title: "塑钢"
 	quest.744BD355C84F3DB2.quest_desc: ["聚集大量香料，全队一起吸入它的气息。"]
 	quest.744BD355C84F3DB2.title: "香料出神"
+	quest.74D7E59DA7FB289E.quest_desc: ["终极目标：没有任何家族强大到足以违抗皇帝。帮助科瑞诺家族在战争中达到100点影响力。"]
+	quest.74D7E59DA7FB289E.title: "无人挑战的王座"
 	quest.771A6DE31AE81305.quest_desc: ["难度：3/5，困难", "优势：一把刀；弗雷曼人的商队", "劣势：哈克南和皇帝追杀你，朋友很少", "适合：第二次游玩，探险者", "", "两极与洼地的水贩和香料运手，承袭艾斯马·图克一脉。没有旗帜，只有利益和规矩。哈克南和皇帝都想要你们的脑袋。"]
 	quest.771A6DE31AE81305.title: "誓言：走私者"
+	quest.778CD27F3238C65D.quest_desc: ["完成五道命令。家族如今倚重你，对手也记住了你的名字。"]
+	quest.778CD27F3238C65D.title: "得力臂膀"
 	quest.7797C6A7EF09050C.quest_desc: ["配得上大家族的配额：收割机、运载机，以及全队出动到沙地上。"]
 	quest.7797C6A7EF09050C.title: "大车队"
 	quest.783D684761EC5511.quest_desc: ["夏胡鲁的证明。商队有时带着沙虫牙齿：留意他们的货物，买一颗。"]
 	quest.783D684761EC5511.title: "沙虫之牙"
+	quest.78DC9B6156FDF7CD.quest_desc: ["哈克南的采集机正在替你装满货舱。等货物增多，击倒队长，在沙虫到来前带着香料离开。"]
+	quest.78DC9B6156FDF7CD.title: "无主之货"
 	quest.794853A4E5854B35.quest_desc: ["香料喷发总会引来沙虫。一名望风，几名采集，在它到来之前撤离。"]
 	quest.794853A4E5854B35.title: "首次收获"
 	quest.796F2F3377672667.quest_desc: ["像保罗与杰西卡一样，乘扑翼机逃入深层沙漠，加入弗雷曼人。"]
@@ -283,39 +345,58 @@
 	quest.7FD12B09A3C27A69.quest_desc: ["所有 Create 工业的基础。"]
 	quest.7FD12B09A3C27A69.title: "机械压力机"
 	reward.03767B5A61BC0509.title: "建筑风格：保罗皇帝"
+	reward.07137289F8BCAF9B.title: "走私者 +5 (声望)"
 	reward.0720703CD4DB81B6.title: "哈克南家族 +5 (声望)"
+	reward.0A90F1B9E46A2A7A.title: "哈克南家族 +5 (声望)"
+	reward.100DD13768BA5965.title: "贝尼·杰瑟里特姐妹会 +5 (声望)"
 	reward.1233FCD648E4BF74.title: "哈克南家族 +3 (声望)"
 	reward.15256AEEEE5ACDA2.title: "弗雷曼人 +10 (声望)"
 	reward.15D894926D1C3B02.title: "科瑞诺家族 +10 (声望)"
 	reward.17EA24E4FAB324CE.title: "走私者 +3 (声望)"
 	reward.189CF1B2710D8ED1.title: "走私者 +5 (声望)"
+	reward.19A8899660743924.title: "阿崔迪家族 +5 (声望)"
 	reward.1A7930670918C5EB.title: "贝尼·杰瑟里特姐妹会 +3 (声望)"
+	reward.1B3920AA62C74DCC.title: "弗雷曼人 +5 (声望)"
 	reward.1B9C5B4A080C73ED.title: "弗雷曼人 +15 (声望)"
 	reward.1C2C786B38598D30.title: "科瑞诺家族 +10 (声望)"
 	reward.1C94F06E8B2D7A53.title: "阿崔迪家族 +10 (声望)"
 	reward.201A8C69B03818EA.title: "誓言：哈克南家族"
+	reward.23B44C95A2F40E36.title: "哈克南家族 +5 (声望)"
 	reward.25E9F3BB0E987825.title: "走私者 +10 (声望)"
 	reward.2935EF5DF4C4715F.title: "贝尼·杰瑟里特姐妹会 +10 (声望)"
 	reward.2AFFCD2194AEE5BD.title: "弗雷曼人 +15 (声望)"
+	reward.2B80FBB74B8E4A2B.title: "科瑞诺家族 +5 (声望)"
 	reward.2B9B8BF6CB61C810.title: "贝尼·杰瑟里特姐妹会 +10 (声望)"
 	reward.2C60E8F4915BA7D3.title: "哈克南家族 +10 (声望)"
 	reward.2E5D1F541527E6C1.title: "誓言：走私者"
 	reward.2F60B8D3C71E954A.title: "走私者 +10 (声望)"
 	reward.302C7CDF1FDE6928.title: "弗雷曼人 +5 (声望)"
+	reward.311363392318BD73.title: "弗雷曼人 +10 (声望)"
 	reward.3374E83E741BFFBE.title: "贝尼·杰瑟里特姐妹会 +15 (声望)"
 	reward.362078AEE2B7101A.title: "弗雷曼人 +10 (声望)"
+	reward.37CF3BAB5DA48912.title: "走私者 +5 (声望)"
 	reward.399BCC8F2FC372B9.title: "弗雷曼人 +15 (声望)"
+	reward.3BE716B016F22668.title: "走私者 +10 (声望)"
+	reward.3BE9F3A0517EF820.title: "贝尼·杰瑟里特姐妹会 +5 (声望)"
 	reward.3DA95E8C4A1DCB99.title: "誓言：科瑞诺家族"
 	reward.40936C7FD66047D2.title: "誓言：贝尼·杰瑟里特姐妹会"
+	reward.420B1192DCADCF82.title: "阿崔迪家族 +10 (声望)"
 	reward.427365E5BB55F517.title: "贡赋已缴"
 	reward.45D78D67FBDCDD08.title: "弗雷曼人 +15 (声望)"
 	reward.4668767D9979EB71.title: "贡赋已缴"
 	reward.46C0A97979DDBB25.title: "贝尼·杰瑟里特姐妹会 +5 (声望)"
+	reward.48A1F4DE20067BE8.title: "贝尼·杰瑟里特姐妹会 +10 (声望)"
 	reward.4A06749854EAC139.title: "走私者 +5 (声望)"
+	reward.4AA0A200626FECC0.title: "科瑞诺家族 +10 (声望)"
+	reward.4DF4218637368BE0.title: "走私者 +5 (声望)"
+	reward.4E3B85B4D1758AB7.title: "贝尼·杰瑟里特姐妹会 +5 (声望)"
 	reward.509AB752840B26EA.title: "弗雷曼人 +5 (声望)"
 	reward.53D7A1E8640B2C9F.title: "弗雷曼人 +10 (声望)"
+	reward.576EFA0D81AED0FA.title: "阿崔迪家族 +5 (声望)"
 	reward.5C5216F2F43772D9.title: "弗雷曼人 +10 (声望)"
+	reward.5CB1B4BEC114C578.title: "哈克南家族 +10 (声望)"
 	reward.63AFF701524A58F1.title: "弗雷曼人 +5 (声望)"
+	reward.695BB8922F6FFF69.title: "科瑞诺家族 +5 (声望)"
 	reward.69FED4FD9F6016B2.title: "弗雷曼人 +5 (声望)"
 	reward.6E1A168A61C2FED4.title: "誓言：阿崔迪家族"
 	reward.6F3DBDAF91BC302F.title: "弗雷曼人 +20 (声望)"

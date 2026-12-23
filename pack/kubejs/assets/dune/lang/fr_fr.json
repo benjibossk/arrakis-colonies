@@ -623,5 +623,8 @@
   "dune.war.crown.smugglers": "Chaque caisse de l'Imperium passe par les contrebandiers. Ils n'ont pas besoin de trône.",
   "dune.war.crown.bene_gesserit": "Auprès de chaque souverain se tient une sœur. Aucun ne sait qui décide.",
   "dune.war.crown.after": "Les autres Maisons s'unissent contre le vainqueur pendant %s jours. La guerre continue.",
-  "dune.war.honour": "Au nom de %s, pour vos services : 64 solaris et 64 épices."
+  "dune.war.honour": "Au nom de %s, pour vos services : 64 solaris et 64 épices.",
+  "dune.story.step": "Progrès dans l'histoire de %s : le but suprême se rapproche de %s points.",
+  "dune.story.trance": "L'épice vous ouvre les yeux. Restez en vie et sans dormir cinq minutes.",
+  "dune.story.trance_lost": "La transe est rompue. Mangez une autre ration épicée à la tombée de la nuit pour réessayer."
 }

@@ -55,7 +55,7 @@
   "dune.oath.subtitle": "誓言已立",
   "dune.oath.announce": "%1$s 立下了誓言：%2$s。",
   "dune.oath.fremen": "塔布西奇的纳伊布斯第尔格接纳了你。你的水就是部族的水。",
-  "dune.oath.atreides": "莱托公爵在阿拉肯迎接你。荣誉先于香料。",
+  "dune.oath.atreides": "雷托公爵在阿拉肯迎接你。荣誉先于香料。",
   "dune.oath.harkonnen": "弗拉基米尔·哈克南男爵在卡塔格接见你。沙漠将会流血。",
   "dune.why.camp_soldier": "哈克南士兵被击杀",
   "dune.why.harkonnen": "击杀哈克南",
@@ -623,5 +623,8 @@
   "dune.war.crown.smugglers": "帝国的每一只货箱都经走私者之手。他们不需要皇位。",
   "dune.war.crown.bene_gesserit": "每位统治者身边都站着一名姐妹。谁也不知道究竟是谁在做决定。",
   "dune.war.crown.after": "其他家族联合对抗胜者，为期%s天。战争仍在继续。",
-  "dune.war.honour": "%s向效力者致敬：64索拉里和64香料。"
+  "dune.war.honour": "%s向效力者致敬：64索拉里和64香料。",
+  "dune.story.step": "%s的故事向前推进，其目标推进了%s点。",
+  "dune.story.trance": "香料让你睁开双眼。五分钟内不要入睡，活下去。",
+  "dune.story.trance_lost": "迷醉中断了。入夜时再吃一份香料口粮重试。"
 }

@@ -154,5 +154,75 @@
 			x: 10.0d
 			y: 3.0d
 		}
+		{
+			dependencies: ["3C16BA786A2E6E41"]
+			icon: { count: 1, id: "minecraft:oak_sapling" }
+			id: "736808AB58194CBD"
+			rewards: [
+				{ count: 32, id: "1A0080CC07757AD0", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 atreides", icon: { count: 1, id: "dune:fanion_atreides" }, id: "576EFA0D81AED0FA", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_atreides" }, id: "00419F0646CF0D2A", type: "custom" }
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["796F2F3377672667"]
+			icon: { count: 1, id: "dunemm:spice" }
+			id: "3000D969C4183DD9"
+			rewards: [
+				{ count: 48, id: "2E6B68F7158EE8B7", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 atreides", icon: { count: 1, id: "dune:fanion_atreides" }, id: "19A8899660743924", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dunemm:spice" }, id: "15AC31B2B936DF68", type: "custom" }
+			]
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["35335908BEAF13D9"]
+			icon: { count: 1, id: "dune:fanion_atreides" }
+			id: "7195BBF3993FE80E"
+			rewards: [
+				{ count: 16, id: "1A7A168E79105A54", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:fanion_atreides" }, id: "58F24387EF50B2C3", type: "custom" }
+			]
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["7195BBF3993FE80E"]
+			icon: { count: 1, id: "dune:mat_atreides" }
+			id: "3EC145A33A0C4A61"
+			rewards: [
+				{ count: 48, id: "6D9510D3A33EC43E", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 10 atreides", icon: { count: 1, id: "dune:fanion_atreides" }, id: "420B1192DCADCF82", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:mat_atreides" }, id: "7DDA649DD3383C5B", type: "custom" }
+			]
+			x: 2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["3EC145A33A0C4A61"]
+			icon: { count: 1, id: "dune:etendard_atreides" }
+			id: "654A7FD5B9305082"
+			rewards: [
+				{ count: 128, id: "2CD3DE4F186198E7", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 8, id: "50F763975B41D6B9", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+			]
+			size: 1.5d
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_atreides" }, id: "53BA1C77D5F644B0", type: "custom" }
+			]
+			x: 4.0d
+			y: 5.0d
+		}
 	]
 }

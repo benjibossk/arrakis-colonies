@@ -623,5 +623,8 @@
   "dune.war.crown.smugglers": "Jede Kiste des Imperiums geht durch die Hände der Schmuggler. Sie brauchen keinen Thron.",
   "dune.war.crown.bene_gesserit": "An der Seite jedes Herrschers steht eine Schwester. Keiner von ihnen weiß, wer entscheidet.",
   "dune.war.crown.after": "Die anderen Häuser verbünden sich %s Tage lang gegen den Sieger. Der Krieg geht weiter.",
-  "dune.war.honour": "%s: Ehre für alle, die gedient haben – 64 Solari und 64 Spice."
+  "dune.war.honour": "%s: Ehre für alle, die gedient haben – 64 Solari und 64 Spice.",
+  "dune.story.step": "%s: Die Geschichte geht voran. Fortschritt zum Ziel: %s Punkte.",
+  "dune.story.trance": "Das Gewürz öffnet dir die Augen. Bleib fünf Minuten wach und am Leben.",
+  "dune.story.trance_lost": "Die Trance ist gebrochen. Iss bei Einbruch der Nacht eine weitere Gewürzration, um es erneut zu versuchen."
 }

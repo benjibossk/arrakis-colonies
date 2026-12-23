@@ -335,7 +335,7 @@
  ],
  "cf_harkonnen/feyd": [
   "Feyd-Rauthas Trophäe",
-  "Der Neffe des Barons will auf Giedi Prime einen Sieg vorzeigen. Fällt den Hauptmann eines Atreides-Lagers."
+  "Der Neffe des Barons will auf Giedi Primus einen Sieg vorzeigen. Fällt den Hauptmann eines Atreides-Lagers."
  ],
  "cf_harkonnen/harrow": [
   "Kein Atreides bleibt",
@@ -346,7 +346,7 @@
   "Ertrag über alles: Die Erntemaschine steht nie still, selbst wenn der Wurm kommt."
  ],
  "cf_harkonnen/giedi": [
-  "Giedi Prime",
+  "Giedi Primus",
   "Sende den Tribut zur schwarzen Welt der Harkonnen. Der Baron belohnt, wer liefert."
  ],
  "cf_harkonnen/contract": [
@@ -359,8 +359,8 @@
  ],
  "cf_corrino": "Corrino: Die Hand des Imperators",
  "cf_corrino/salusa": [
-  "Geschmiedet auf Salusa",
-  "Die Gefängniswelt formt die Sardaukar. Nehmt die Klinge der Soldaten des Imperators."
+  "Das Banner des Imperiums",
+  "Der Planet Salusa Secundus schmiedet die Sardaukar; du trägst ihre Farben. Fertige die Standarte des Hauses Corrino."
  ],
  "cf_corrino/drill": [
   "Rüstung der Legion",
@@ -513,7 +513,7 @@
   "Regen, Meer und grüne Klippen: die Heimat, die die Atreides verließen. Setzt einen Fuß darauf."
  ],
  "c09/giedi": [
-  "Giedi Prime",
+  "Giedi Primus",
   "Schwarzer Himmel und Rauch: die Welt der Harkonnen. Setzt einen Fuß darauf."
  ],
  "c09/home": [
@@ -589,5 +589,129 @@
  "c00h/bene_gesserit_ship": [
   "Das Schiff nach Arrakis",
   "Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."
+ ],
+ "cf_atreides/home": [
+  "Die grünen Hügel von Caladan",
+  "Dort begann dein Eid. Fliege vom Raumhafen zurück nach Caladan und bring Setzlinge nach Arrakis."
+ ],
+ "cf_atreides/harvester": [
+  "Das gestohlene Gewürz",
+  "Ein Ernter der Harkonnen plündert den Sand, der Leto gehörte. Wird eine Patrouille gemeldet, besiege ihren Hauptmann und bleib in der Nähe. Geh, bevor der Wurm kommt."
+ ],
+ "cf_harkonnen/home": [
+  "Meldung auf Giedi Primus",
+  "Der Baron will Zahlen, keine Ausreden. Reise vom Raumhafen nach Giedi Primus und bring Kohle für die Pressen mit."
+ ],
+ "cf_harkonnen/quota": [
+  "Die Quote",
+  "Ein Ernter deines Hauses ist unterwegs. Bleib mindestens sechs Minuten bei ihm und sorge dafür, dass sein Hauptmann lebend abzieht."
+ ],
+ "cf_fremen/harvester": [
+  "Die Diebe der Wüste",
+  "Fremdweltler plündern das Gewürz Shai-Huluds. Wird ein Ernter gemeldet, bleib in der Nähe, besiege seinen Hauptmann und überlass dem Wurm die Maschine."
+ ],
+ "cf_corrino/audience": [
+  "Audienz auf Kaitain",
+  "Der Hof will hören, was Arrakis wert ist. Reise vom Raumhafen zurück nach Kaitain."
+ ],
+ "cf_corrino/inspect": [
+  "Das Auge des Imperators",
+  "Zähle das Gewürz, bevor es andere tun. Wird ein Ernter gemeldet, bleib eine Minute bei ihm, ohne die Mannschaft anzugreifen."
+ ],
+ "cf_smugglers/run_giedi": [
+  "Unter der schwarzen Sonne",
+  "Liefere eine versiegelte Kiste nach Giedi Primus. Der Boss bietet die Tour ab 10 Ruf an, und die Truppen können dich durchsuchen."
+ ],
+ "cf_smugglers/run_kaitain": [
+  "Vor der Nase des Imperators",
+  "Liefere eine versiegelte Kiste bis nach Kaitain. Ab 25 Ruf vertraut der Boss sie dir an. Sardaukar durchsuchen oft den Hafen."
+ ],
+ "cf_smugglers/cargo": [
+  "Niemandes Fracht",
+  "Ein Ernter der Harkonnen füllt seinen Laderaum für dich. Warte, bis die Ladung wächst, besiege den Hauptmann und verschwinde mit dem Gewürz vor dem Wurm."
+ ],
+ "cf_bene_gesserit/truthsayer": [
+  "Die Wahrsagerin des Throns",
+  "Hinter dem Thron steht immer eine Schwester. Reise vom Raumhafen nach Kaitain und berichte, was Arrakis verbirgt."
+ ],
+ "cf_bene_gesserit/trance": [
+  "Die Gewürztrance",
+  "Iss auf Arrakis in den ersten Stunden der Nacht eine Gewürzration. Bleib dann fünf Minuten wach und am Leben, und sieh hin."
+ ],
+ "cf_bene_gesserit/webs": [
+  "Zwei Höfe, zwei Ohren",
+  "Gewinne das Vertrauen zweier Häuser, die einander hassen, etwa Atreides und Harkonnen: 10 Ruf bei beiden."
+ ],
+ "cf_atreides/war_first": [
+  "Der erste Befehl",
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+ ],
+ "cf_atreides/war_trusted": [
+  "Die rechte Hand",
+  "Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."
+ ],
+ "cf_atreides/war_aim": [
+  "Der Name lebt",
+  "Höchstes Ziel: Gerechtigkeit für Leto und ein Arrakis, das mit seinem Volk regiert wird. Hilf Haus Atreides, im Krieg 100 Punkte Einfluss zu erreichen."
+ ],
+ "cf_harkonnen/war_first": [
+  "Der erste Befehl",
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+ ],
+ "cf_harkonnen/war_trusted": [
+  "Die rechte Hand",
+  "Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."
+ ],
+ "cf_harkonnen/war_aim": [
+  "Ein Harkonnen auf dem Thron",
+  "Höchstes Ziel: Arrakis auspressen, bis sein Gewürz das Imperium kauft. Hilf Haus Harkonnen, im Krieg 100 Punkte Einfluss zu erreichen."
+ ],
+ "cf_fremen/war_first": [
+  "Der erste Befehl",
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+ ],
+ "cf_fremen/war_trusted": [
+  "Die rechte Hand",
+  "Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."
+ ],
+ "cf_fremen/war_aim": [
+  "Wasser für Arrakis",
+  "Höchstes Ziel: Liets Traum, ein grünes Arrakis ohne fremde Herren. Hilf den Fremen, im Krieg 100 Punkte Einfluss zu erreichen."
+ ],
+ "cf_corrino/war_first": [
+  "Der erste Befehl",
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+ ],
+ "cf_corrino/war_trusted": [
+  "Die rechte Hand",
+  "Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."
+ ],
+ "cf_corrino/war_aim": [
+  "Der unangefochtene Thron",
+  "Höchstes Ziel: Kein Haus ist stark genug, sich dem Imperator zu verweigern. Hilf Haus Corrino, im Krieg 100 Punkte Einfluss zu erreichen."
+ ],
+ "cf_smugglers/war_first": [
+  "Der erste Befehl",
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+ ],
+ "cf_smugglers/war_trusted": [
+  "Die rechte Hand",
+  "Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."
+ ],
+ "cf_smugglers/war_aim": [
+  "Alle kaufen bei uns",
+  "Höchstes Ziel: Gewürz, das kein Thron beherrscht. Hilf den Schmugglern, im Krieg 100 Punkte Einfluss zu erreichen."
+ ],
+ "cf_bene_gesserit/war_first": [
+  "Der erste Befehl",
+  "Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."
+ ],
+ "cf_bene_gesserit/war_trusted": [
+  "Die rechte Hand",
+  "Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."
+ ],
+ "cf_bene_gesserit/war_aim": [
+  "Die Hand hinter jedem Thron",
+  "Höchstes Ziel: eine Schwester an jedem Hof und der Kwisatz Haderach unter ihrer Führung. Hilf der Schwesternschaft, im Krieg 100 Punkte Einfluss zu erreichen."
  ]
 }

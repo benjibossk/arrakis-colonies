@@ -34,6 +34,12 @@
 	quest.04031629292ED53D.title: "안산암 합금"
 	quest.04F5C5CAE47AF635.quest_desc: ["가문의 방어막이 안에서부터 꺼집니다. 하코넨 병사와 위장한 사다우카가 아라킨을 덮칩니다. 둘 다 꺾으세요."]
 	quest.04F5C5CAE47AF635.title: "유에의 배신"
+	quest.052E6DA19AC80268.quest_desc: ["가문의 채취기가 나와 있습니다. 최소 6분 동안 곁을 지키고, 대장이 살아서 철수하게 하세요."]
+	quest.052E6DA19AC80268.title: "할당량"
+	quest.059E34D2A9A70384.quest_desc: ["당신의 가문은 매일 명령을 내립니다. 보급 아니면 공격입니다. /dune_war 로 확인하고 하나를 완수하세요."]
+	quest.059E34D2A9A70384.title: "첫 번째 명령"
+	quest.06B8CC66C6FD9EEC.quest_desc: ["궁극의 목표: 리에트의 꿈, 외지의 주인이 없는 푸른 아라키스. 전쟁에서 프레멘의 영향력을 100점으로 올리세요."]
+	quest.06B8CC66C6FD9EEC.title: "아라키스에 물을"
 	quest.0A71892E3C4E6F25.quest_desc: ["칼라단 우주항의 길드 카운터 뒤에 있는 아트레이데스 장교와 대화하세요."]
 	quest.0A71892E3C4E6F25.title: "칼라단의 명령"
 	quest.0AEDCF96C0EEF774.quest_desc: ["빠르고 가벼운 1인승. 석탄을 들고 우클릭해 연료를 넣는다. 모래는 엔진 소리를 전하니 계속 달리고, 멈출 때는 바위 위에서 멈춰라."]
@@ -42,6 +48,8 @@
 	quest.0B0C32145C64C61F.title: "스파이스의 고통"
 	quest.0B5E556A5D121624.quest_desc: ["팀의 전사를 위한 것입니다."]
 	quest.0B5E556A5D121624.title: "플라스틸 갑옷"
+	quest.0C4BD52FE631BF91.quest_desc: ["명령 다섯 개를 완수하세요. 가문은 이제 당신을 의지하고, 적들은 당신의 이름을 압니다."]
+	quest.0C4BD52FE631BF91.title: "신뢰받는 오른팔"
 	quest.0C5ED7D4DEDEDB8E.quest_desc: ["길드와 손잡으세요. 스파이스로 치르면 어떤 위성도 당신들을 보지 못합니다. 이 길이나 다른 길 중 하나를 고르세요."]
 	quest.0C5ED7D4DEDEDB8E.title: "길드에 뇌물"
 	quest.0D2DD25D966F7080.quest_desc: ["스파이스 보물을 바치세요. 스파이스를 쥔 자의 말은 황제도 듣습니다."]
@@ -52,10 +60,14 @@
 	quest.0EA1515E4F7708DF.title: "야영지 함락"
 	quest.0F7BF1D797C09909.quest_desc: ["비와 바다와 푸른 절벽. 아트레이데스가 떠나온 고향입니다. 발을 디디세요."]
 	quest.0F7BF1D797C09909.title: "칼라단"
+	quest.10280A45C88C5BC9.quest_desc: ["아트레이데스와 하코넨처럼 서로 증오하는 두 가문의 신뢰를 얻으세요. 양쪽 모두 평판 10이 필요합니다."]
+	quest.10280A45C88C5BC9.title: "두 궁정, 두 귀"
 	quest.11BB28ACE300213D.quest_desc: ["난이도: 5단계 중 3, 어려움", "장점: 적 없음, 프레멘·아트레이데스·황제의 대상 방문", "단점: 동맹 없음", "추천 대상: 전투를 피하는 사람", "", "교단은 여러 세대에 걸쳐 혈통을 가꾸고 사막 사람들에게 전설을 심었습니다. 적도 공개된 전쟁도 없습니다. 인내와 목소리와 독이 전부입니다."]
 	quest.11BB28ACE300213D.title: "맹세: 베네 게세리트"
 	quest.1231C0C63144D523.quest_desc: ["윈드트랩의 물을 작물로 옮기십시오."]
 	quest.1231C0C63144D523.title: "펌프와 탱크"
+	quest.1233C43CDA124143.quest_desc: ["당신의 가문은 매일 명령을 내립니다. 보급 아니면 공격입니다. /dune_war 로 확인하고 하나를 완수하세요."]
+	quest.1233C43CDA124143.title: "첫 번째 명령"
 	quest.124266623C1F95C4.quest_desc: ["아라키스에는 지표수가 없습니다. 선인장이 조금 돌려줍니다. 대상이나 야영지에서 첫 꺾꽂이를 구해 키우세요."]
 	quest.124266623C1F95C4.title: "이슬과 선인장"
 	quest.1246EF336B0CDF9B.quest_desc: ["비옥한 모래 덕분에 오아시스에서 멀리 떨어진 곳에서도 농사를 지을 수 있습니다."]
@@ -66,6 +78,8 @@
 	quest.13B9F517DDED0EBA.title: "스파이스를 지배하는 자"
 	quest.149C12B5C25760B9.quest_desc: ["검은 하늘과 연기. 하코넨의 세계입니다. 발을 디디세요."]
 	quest.149C12B5C25760B9.title: "지에디 프라임"
+	quest.1570CE2C1357D96B.quest_desc: ["남들보다 먼저 스파이스를 헤아리세요. 채취기 소식이 들리면 승무원을 공격하지 말고 1분 동안 곁에 머무르세요."]
+	quest.1570CE2C1357D96B.title: "황제의 눈"
 	quest.157E8D33770C66A9.quest_desc: ["하코넨이 스타반 튜엑 패거리의 화물을 압수했습니다. 그들의 야영지에 가서 받아내세요."]
 	quest.157E8D33770C66A9.title: "떼인 돈"
 	quest.1584014434D1AD92.quest_desc: ["반복 가능. 소량의 스파이스를 조용히 전달하고 솔라리로 받으세요."]
@@ -76,18 +90,22 @@
 	quest.195FB436B09F267B.title: "사막의 힘"
 	quest.1AF0534C4DDCF9E8.quest_desc: ["깊은 곳에 광맥이 조금 있습니다. 거래하든 습격하든 파내든 철을 넉넉히 모으세요."]
 	quest.1AF0534C4DDCF9E8.title: "긁어모은 철"
+	quest.1B34EE2F779A6FE8.quest_desc: ["아라키스에서 밤이 시작될 무렵 스파이스 식량을 먹으세요. 그 뒤 5분 동안 잠들지 말고 살아남아 바라보세요."]
+	quest.1B34EE2F779A6FE8.title: "스파이스 무아경"
 	quest.1C571F1A6C925D18.quest_desc: ["빠른 투사체는 막지만 느린 칼날은 막지 못합니다. 그리고 레이저 근처에서는 절대 켜지 마십시오."]
 	quest.1C571F1A6C925D18.title: "홀츠만 실드"
 	quest.1CC93565678715DC.quest_desc: ["길드가 항로를 엽니다: 행성 간 수출이 해금됩니다. 설계도로 로켓 엔진을 만들 수 있습니다 (엔진 프레임에 디플로이어 사용)."]
 	quest.1CC93565678715DC.title: "설계도: 길드 면허"
-	quest.1DECA7254C70170D.quest_desc: ["감옥 행성이 사다우카를 만듭니다. 황제 병사의 칼을 드세요."]
-	quest.1DECA7254C70170D.title: "살루사에서 벼려지다"
+	quest.1DECA7254C70170D.quest_desc: ["행성 살루사 세쿤두스는 사다우카를 단련합니다. 당신은 그들의 색을 짊어집니다. 코리노 가문의 군기를 제작하세요."]
+	quest.1DECA7254C70170D.title: "황제의 깃발"
 	quest.1E6E21707B191CDB.quest_desc: ["가문의 암살 책임자가 관저를 노리는 적의 눈을 계산해 냈습니다. 하코넨 야영지의 궁수를 침묵시키세요."]
 	quest.1E6E21707B191CDB.title: "멘타트 투피르 하와트"
 	quest.1F6A1C24986688C2.quest_desc: ["Create Aeronautics로 오니솝터를 조립하십시오 (설계도는 팀 책에 있습니다). 조종사 한 명, 승객 한 명."]
 	quest.1F6A1C24986688C2.title: "오니솝터"
 	quest.20EDC41CD8F85DAF.quest_desc: ["남작의 조카는 지에디 프라임에서 자랑할 승리를 원합니다. 아트레이데스 야영지의 대장을 쓰러뜨리세요."]
 	quest.20EDC41CD8F85DAF.title: "페이드 로타의 전리품"
+	quest.22318B66A6B61D20.quest_desc: ["궁극의 목표: 어떤 왕좌도 통제하지 못하는 스파이스. 전쟁에서 밀수꾼의 영향력을 100점으로 올리세요."]
+	quest.22318B66A6B61D20.title: "모두가 우리에게서 산다"
 	quest.22D0E7757C13A35C.quest_desc: ["글로수 라반이 남작을 위해 아라키스를 쥐어짭니다. 스파이스를 모조리 착취하십시오."]
 	quest.22D0E7757C13A35C.title: "야수 라반"
 	quest.23D0C1DE685A4008.quest_desc: ["무엇보다 생산량입니다: 웜이 나타나도 수확기는 멈추지 않습니다."]
@@ -96,6 +114,8 @@
 	quest.25380D764051B8AB.title: "사막의 숙청"
 	quest.25ED37DA386A1716.quest_desc: ["죽은 이의 물은 고리가 되고, 프레멘은 이를 부의 상징으로 지닙니다. 첫 고리를 만드십시오."]
 	quest.25ED37DA386A1716.title: "물의 고리"
+	quest.265942E80E943531.quest_desc: ["외지인들이 샤이훌루드의 스파이스를 삼키고 있습니다. 채취기 소식이 들리면 근처에 머물며 대장을 쓰러뜨리고, 기계는 모래벌레에게 넘기세요."]
+	quest.265942E80E943531.title: "사막의 도둑들"
 	quest.26A6E8BED1AAE7C7.quest_desc: ["공작의 충신들이 아직 사막에 야영지를 두고 있습니다. 경비병과 대장을 없애세요."]
 	quest.26A6E8BED1AAE7C7.title: "아트레이데스 문제"
 	quest.26F659912D7A1040.quest_desc: ["난이도: 5단계 중 4, 매우 어려움", "장점: 리터존, 아트레이데스·밀수꾼의 대상 방문", "단점: 시작 무기 없음, 하코넨과 황제가 추적함", "추천 대상: 모드팩을 잘 아는 사람", "", "사막의 자유로운 사람들. 시에치 타브르의 나입 스틸가는 물과 샤이훌루드의 비밀을 지킵니다. 프레멘은 아라키스를 바꿀 자, 리산 알 가입을 기다립니다. 시에치의 친구(+15)로 시작합니다."]
@@ -110,14 +130,20 @@
 	quest.2A6E41F09B7C35D8.title: "감시자"
 	quest.2B3718F6F2A6603F.quest_desc: ["물이 떨어진 밀수업자는 부자인 채로 죽습니다. 동료들의 물을 비축하세요."]
 	quest.2B3718F6F2A6603F.title: "물장수"
+	quest.2CC47B99B3057B67.quest_desc: ["봉인된 상자를 지에디 프라임에 전달하세요. 평판 10부터 두목이 이 일을 맡기며, 병사들이 수색할 수 있습니다."]
+	quest.2CC47B99B3057B67.title: "검은 태양 아래"
 	quest.2CF32AD678E85758.quest_desc: ["수확기는 궤도 위에서 스파이스 모래를 거둬들입니다. 대규모 팀 프로젝트입니다."]
 	quest.2CF32AD678E85758.title: "수확기"
 	quest.2E0EE629F934FF61.quest_desc: ["태양은 목숨을 앗아갑니다. 사암을 모아 바위 곁에 은신처를 지으세요. 탁 트인 모래는 모래벌레의 것입니다."]
 	quest.2E0EE629F934FF61.title: "햇볕 피하기"
 	quest.2E91C4B70D5A8F36.quest_desc: ["아라키스 사막에서 생태 시험 기지를 찾으세요. 안에 있는 행성학자의 의뢰를 하루에 하나씩, 모두 네 번 완수하세요. 네 번째에 윈드트랩을 받습니다."]
 	quest.2E91C4B70D5A8F36.title: "행성학자의 과업"
+	quest.2EFA72FEB16B99FE.quest_desc: ["봉인된 상자를 카이테인까지 전달하세요. 평판 25부터 두목이 맡깁니다. 사다우카가 항구를 자주 수색합니다."]
+	quest.2EFA72FEB16B99FE.title: "황제의 코앞에서"
 	quest.2F7A90C31D5B6E84.quest_desc: ["아라킨을 찾으세요. 아라키스의 길드 대리인이 좌표를 알려 줍니다. 홀에 있는 장교의 명령을 네 번 완수하세요. 하루에 최대 하나입니다. 네 번째 명령을 마치면 홀츠만 방어막을 받습니다."]
 	quest.2F7A90C31D5B6E84.title: "아라킨의 명령"
+	quest.3000D969C4183DD9.quest_desc: ["레토의 것이던 모래밭에서 하코넨 채취기가 일하고 있습니다. 순찰대 소식이 들리면 근처에 머물며 대장을 쓰러뜨리세요. 모래벌레가 오기 전에 떠나세요."]
+	quest.3000D969C4183DD9.title: "빼앗긴 스파이스"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["벽 없는 깊은 사막에서 다 함께 하룻밤을 보내세요. 새벽에 모두 살아 있으면 체크하세요."]
 	quest.31D8F4ED2DC1FAFE.title: "노숙의 밤"
 	quest.341A8F633D394AB8.quest_desc: ["당신들 세력의 이야기가 끝났습니다. 팀 전원이 기지에 모여 함께 체크하세요."]
@@ -126,8 +152,12 @@
 	quest.348B242C56F9003D.title: "아트레이데스는 남기지 마라"
 	quest.35335908BEAF13D9.quest_desc: ["난이도: 5단계 중 1, 쉬움", "장점: 검, 프레멘·밀수꾼·베네 게세리트의 대상 방문", "단점: 하코넨과 황제가 공격함", "추천 대상: 첫 플레이, 혼자 또는 여럿이", "", "레토 공작은 황제에게서 아라키스를 하사받았습니다: 독이 든 선물입니다. 서피르 하와트, 거니 할렉, 던컨 아이다호와 함께 아라킨을 지키고 프레멘의 신뢰를 얻으십시오."]
 	quest.35335908BEAF13D9.title: "서약: 아트레이데스 가문"
+	quest.368A167CC8FAEC64.quest_desc: ["명령 다섯 개를 완수하세요. 가문은 이제 당신을 의지하고, 적들은 당신의 이름을 압니다."]
+	quest.368A167CC8FAEC64.title: "신뢰받는 오른팔"
 	quest.3777A45EDA08D365.quest_desc: ["공작은 사막의 힘과 동맹을 원합니다. 던컨은 시에치에서 살게 됩니다. 프레멘에게 물을 바치세요."]
 	quest.3777A45EDA08D365.title: "프레멘 속의 던컨 아이다호"
+	quest.39CF562036BCF985.quest_desc: ["궁극의 목표: 모든 궁정에 자매를 두고 퀴사츠 해더락을 이끄는 것. 전쟁에서 자매단의 영향력을 100점으로 올리세요."]
+	quest.39CF562036BCF985.title: "모든 왕좌 뒤의 손"
 	quest.3AC9CBD833F8F361.quest_desc: ["교단은 아무것도 잊지 않습니다. 독서대와 책장으로 작은 기록실을 만드세요."]
 	quest.3AC9CBD833F8F361.title: "자매들의 기억"
 	quest.3C07A87C090885C8.quest_desc: ["제시카는 아들에게 두려움은 바라보고 견디고 흘려보낼 수 있다고 가르칩니다. 공부할 곳을 마련해 주세요."]
@@ -138,6 +168,8 @@
 	quest.3C1E1CC28FC13420.title: "군단의 갑옷"
 	quest.3E2678E1AD8799E1.quest_desc: ["스파이스 화물을 제국의 집계 몰래 빼돌리고 대금을 받으세요."]
 	quest.3E2678E1AD8799E1.title: "첫 운반"
+	quest.3EC145A33A0C4A61.quest_desc: ["명령 다섯 개를 완수하세요. 가문은 이제 당신을 의지하고, 적들은 당신의 이름을 압니다."]
+	quest.3EC145A33A0C4A61.title: "신뢰받는 오른팔"
 	quest.3F7644FB24B56E86.quest_desc: ["설계도를 구매했습니다: 길드가 당신을 신뢰합니다. 이제 할당량을 맞추려면 수확기가 필요합니다."]
 	quest.3F7644FB24B56E86.title: "황제의 총애"
 	quest.3FB368E30F84EE99.quest_desc: ["반복 가능. 스파이스는 옥좌에, 솔라리는 당신들에게."]
@@ -146,6 +178,8 @@
 	quest.4090B42DAB67E5A2.title: "행성 간 수출"
 	quest.4106348254AC6E83.quest_desc: ["이 슈트는 몸의 수분을 재활용하며, 없으면 한낮의 사막이 목숨을 앗아간다. 스파이스 하나와 실 두 개로 플라스틱 섬유 네 개를 만들고, 실은 선인장으로 만든다. 한 벌에는 섬유 24개가 필요하다."]
 	quest.4106348254AC6E83.title: "스틸슈트"
+	quest.425BB8760A4BAAF3.quest_desc: ["명령 다섯 개를 완수하세요. 가문은 이제 당신을 의지하고, 적들은 당신의 이름을 압니다."]
+	quest.425BB8760A4BAAF3.title: "신뢰받는 오른팔"
 	quest.42BE5D6AA8624856.quest_desc: ["선인장과 마른 덤불로 말린 켈프를 만들고, 켈프 블록으로 타이어를 만든다. 네 개를 작업장에 가져오면 대장장이가 정밀 장치를 더해 준다."]
 	quest.42BE5D6AA8624856.title: "사막의 고무"
 	quest.42FCBD586FCA80AC.quest_desc: ["동맹의 야영지를 방문하세요. 대장이 물과 식량을 나눠 줍니다. 방문한 뒤 체크하세요."]
@@ -158,6 +192,8 @@
 	quest.46A2113649BA3F89.title: "윈드트랩"
 	quest.46C23584AD4D3127.quest_desc: ["난이도: 5단계 중 2, 보통", "장점: 사다우카의 검, 하코넨·베네 게세리트의 대상 방문", "단점: 아트레이데스, 프레멘, 밀수꾼과 거래 불가", "추천 대상: 권력과 궁정을 좋아하는 사람", "", "파디샤 황제는 사다우카에 대한 공포로 다스립니다. 황금 사자 옥좌를 섬기고 스파이스가 흐르게 하세요. 하코넨은 동맹, 아트레이데스와 프레멘과 밀수업자는 적입니다."]
 	quest.46C23584AD4D3127.title: "맹세: 코리노 가문"
+	quest.4758DDA3355E1CB9.quest_desc: ["당신의 가문은 매일 명령을 내립니다. 보급 아니면 공격입니다. /dune_war 로 확인하고 하나를 완수하세요."]
+	quest.4758DDA3355E1CB9.title: "첫 번째 명령"
 	quest.4BA1C86E8D1278FA.quest_desc: ["웜은 진동을 따라갑니다. 썸퍼가 웜을 당신에게서 멀어지게 합니다."]
 	quest.4BA1C86E8D1278FA.title: "썸퍼"
 	quest.4BBDF8B95D80CDBA.quest_desc: ["당신의 프리깃이 아라키스에 추락했습니다. 뭉쳐 있으십시오. 듄에서는 무리로 살아남습니다. 모래를 줍고 방향을 잡으십시오."]
@@ -168,12 +204,18 @@
 	quest.4BEA34C5B4157D43.title: "제국 칙령"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["웜이 나타나면 캐리올이 수확기를 들어 올립니다. 두 명이 필요합니다: 한 명은 수확, 한 명은 하늘에서."]
 	quest.4C0B0D9C67D8E9F0.title: "캐리올"
+	quest.4C803F6E0D511780.quest_desc: ["궁극의 목표: 스파이스로 제국을 살 수 있을 때까지 아라키스를 쥐어짜는 것. 전쟁에서 하코넨 가문의 영향력을 100점으로 올리세요."]
+	quest.4C803F6E0D511780.title: "왕좌의 하코넨"
 	quest.4D86A801E9B36E3B.quest_desc: ["정성껏 심은 옛 전설은 시에치의 문을 엽니다. 예언이 말하는 등불을 켜세요."]
 	quest.4D86A801E9B36E3B.title: "보호선교단"
 	quest.4E713A32DE4618B1.quest_desc: ["아라키스행 무료 함선을 타세요. 채팅의 버튼을 누르거나 길드 카운터에 문의하세요. 바로 떠나도 되고 먼저 둘러봐도 됩니다. 이미 아라키스에 자리 잡은 팀원이 맞아 줄 수도 있습니다."]
 	quest.4E713A32DE4618B1.title: "아라키스행 함선"
 	quest.4E7A19C5D2083B6F.quest_desc: ["아라키스 우주항의 밀수단 두목에게 계약을 받고, 봉인된 상자를 다른 행성의 연락책에게 전달하세요. 칼라단 외의 행성에서는 병사들이 수색할 수 있습니다."]
 	quest.4E7A19C5D2083B6F.title: "질문은 사절"
+	quest.4FF492FF25387DB7.quest_desc: ["궁정은 아라키스의 가치를 듣고자 합니다. 우주항에서 카이테인으로 돌아가세요."]
+	quest.4FF492FF25387DB7.title: "카이테인 알현"
+	quest.513D5FDD9760D000.quest_desc: ["명령 다섯 개를 완수하세요. 가문은 이제 당신을 의지하고, 적들은 당신의 이름을 압니다."]
+	quest.513D5FDD9760D000.title: "신뢰받는 오른팔"
 	quest.5150DF55B07BFDEB.quest_desc: ["아트레이데스 가문은 영원히 숨지 않습니다. 하코넨 야영지의 대장을 처치하세요."]
 	quest.5150DF55B07BFDEB.title: "남작에게 반격을"
 	quest.51565A6BAA8BEAD1.quest_desc: ["반복 가능. 생존자에게 자금이 필요합니다. 스파이스를 납품하고 솔라리를 받으세요."]
@@ -205,7 +247,9 @@
 	quest.5A4591F8A987D04A.quest_desc: ["하코넨은 프레멘을 사냥감처럼 쫓습니다. 그들의 야영지를 찾아 밤에 병사들을 치세요."]
 	quest.5A4591F8A987D04A.title: "하코넨 습격"
 	quest.5A6784D946DCEEBC.quest_desc: ["공물을 하코넨의 검은 세계로 보내십시오. 남작은 바치는 자에게 보상합니다."]
-	quest.5A6784D946DCEEBC.title: "기에디 프라임"
+	quest.5A6784D946DCEEBC.title: "지에디 프라임"
+	quest.5EC0F7929B428790.quest_desc: ["당신의 가문은 매일 명령을 내립니다. 보급 아니면 공격입니다. /dune_war 로 확인하고 하나를 완수하세요."]
+	quest.5EC0F7929B428790.title: "첫 번째 명령"
 	quest.602E083BF31E7A25.quest_desc: ["스파이스는 제국 전체를 움직입니다."]
 	quest.602E083BF31E7A25.title: "스파이스 연료"
 	quest.61923CE29F455CF7.quest_desc: ["프레멘의 시련: 썸퍼를 설치하고, 메이커를 기다리고, 갈고리를 걸어 손을 놓지 않고 300블록을 타십시오. 시에치에서 모래벌레의 스승이 프레멘의 존중을 받는 자에게 보상합니다."]
@@ -216,6 +260,8 @@
 	quest.63857FF6B1E52720.title: "서약: 하코넨 가문"
 	quest.648D47A06BC0E10A.quest_desc: ["대모가 당신들을 맞이합니다. 팀이 조용히 모여 임무를 들으면 체크하세요."]
 	quest.648D47A06BC0E10A.title: "교단 회관"
+	quest.654A7FD5B9305082.quest_desc: ["궁극의 목표: 레토를 위한 정의, 그리고 백성과 함께 다스리는 아라키스. 전쟁에서 아트레이데스 가문의 영향력을 100점으로 올리세요."]
+	quest.654A7FD5B9305082.title: "되찾은 이름"
 	quest.667B754B2A705B5C.quest_desc: ["근접전에는 칼, 나머지는 마울라 권총. 거래는 틀어지기 마련입니다."]
 	quest.667B754B2A705B5C.title: "빈손은 없다"
 	quest.682A4B7EEDB8BAF0.quest_desc: ["이룰란 공주의 길. 사막 사람들에게 물을 주고 배운 것을 기록하세요. 이 길이나 다른 길 중 하나를 고르세요."]
@@ -226,6 +272,8 @@
 	quest.6968BE64830C5B6D.title: "하얀 지층"
 	quest.6A05E5321C3EEB75.quest_desc: ["반복 가능. 시에치에 리터존 여덟 개를 납품하고 솔라리와 신망을 얻으세요."]
 	quest.6A05E5321C3EEB75.title: "계약: 시에치에 물을"
+	quest.6A6B31FE0A4075C8.quest_desc: ["왕좌 뒤에는 언제나 자매가 서 있습니다. 우주항에서 카이테인으로 돌아가 아라키스가 숨긴 것을 보고하세요."]
+	quest.6A6B31FE0A4075C8.title: "진실을 읽는 자"
 	quest.6B54F8183AA8A2CA.quest_desc: ["절단 휠과 드릴 베어링을 해금합니다 (드릴 또는 기계식 베어링에 디플로이어 사용)."]
 	quest.6B54F8183AA8A2CA.title: "설계도: 수확기"
 	quest.6BA6F925F3DA7668.quest_desc: ["팀의 첫 상자를 놓으세요. 여기가 기지입니다. 물과 철과 스파이스를 보관하고 주위에 건설하세요."]
@@ -240,29 +288,43 @@
 	quest.6FD050087327BEE9.title: "임시 도구"
 	quest.700B4778008F7649.quest_desc: ["한 방울도 소중하다. 유리병과 플라스틱 섬유로 첫 리터존을 만들자."]
 	quest.700B4778008F7649.title: "리터존"
+	quest.705CC09B61AC2615.quest_desc: ["남작은 변명이 아니라 숫자를 원합니다. 우주항에서 지에디 프라임으로 돌아가 프레스에 쓸 석탄을 가져오세요."]
+	quest.705CC09B61AC2615.title: "지에디 프라임 보고"
 	quest.713ABFDFE87F8EA6.quest_desc: ["에스마르 튜엑은 물과 입막음을 팝니다. 자신들만의 은닉처를 만드세요. 눈에 띄지 않는 곳에 통을 두세요."]
 	quest.713ABFDFE87F8EA6.title: "튜엑의 조건"
 	quest.71414565686EA83E.quest_desc: ["샤담의 길. 페다이킨이 자기 힘을 깨닫기 전에 꺾으세요. 이 길이나 다른 길 중 하나를 고르세요."]
 	quest.71414565686EA83E.title: "철의 명령"
+	quest.7195BBF3993FE80E.quest_desc: ["당신의 가문은 매일 명령을 내립니다. 보급 아니면 공격입니다. /dune_war 로 확인하고 하나를 완수하세요."]
+	quest.7195BBF3993FE80E.title: "첫 번째 명령"
 	quest.71FB8C94ECAB12CA.quest_desc: ["세력마다 고유한 색과 경비병을 갖춘 야영지가 있습니다. 망원경을 챙기고 채팅을 살피세요. 가까이 가면 야영지가 알려집니다."]
 	quest.71FB8C94ECAB12CA.title: "정찰"
 	quest.725A56BBAD98EFCF.quest_desc: ["2인승에 트렁크가 있다. 웅크리고 우클릭하면 열린다. 비어 있는 주차된 차량은 웅크리고 맨손으로 치면 회수된다."]
 	quest.725A56BBAD98EFCF.title: "사구 버기"
+	quest.736808AB58194CBD.quest_desc: ["당신의 맹세는 그곳에서 시작되었습니다. 우주항에서 칼라단으로 돌아가 묘목을 아라키스로 가져오세요."]
+	quest.736808AB58194CBD.title: "칼라단의 푸른 언덕"
+	quest.7369394739AAADDE.quest_desc: ["당신의 가문은 매일 명령을 내립니다. 보급 아니면 공격입니다. /dune_war 로 확인하고 하나를 완수하세요."]
+	quest.7369394739AAADDE.title: "첫 번째 명령"
 	quest.7430BDEA390E016B.quest_desc: ["제국의 금속입니다. 광석은 여럿이 함께 정제하십시오. 시간이 걸립니다."]
 	quest.7430BDEA390E016B.title: "플라스틸"
 	quest.744BD355C84F3DB2.quest_desc: ["많은 스파이스를 모아 팀 전원이 함께 들이마시세요."]
 	quest.744BD355C84F3DB2.title: "스파이스 환각"
+	quest.74D7E59DA7FB289E.quest_desc: ["궁극의 목표: 어떤 가문도 황제를 거역할 만큼 강하지 못하게 하는 것. 전쟁에서 코리노 가문의 영향력을 100점으로 올리세요."]
+	quest.74D7E59DA7FB289E.title: "도전받지 않는 왕좌"
 	quest.771A6DE31AE81305.quest_desc: ["난이도: 5단계 중 3, 어려움", "장점: 검, 프레멘의 대상 방문", "단점: 하코넨과 황제가 추적함, 친구가 적음", "추천 대상: 두 번째 플레이, 탐험가", "", "극지와 분지의 물장수이자 스파이스 운반꾼, 에스마르 튜엑의 계보. 깃발은 없고 이익과 규율만 있습니다. 하코넨과 황제가 당신들의 목을 노립니다."]
 	quest.771A6DE31AE81305.title: "맹세: 밀수업자"
+	quest.778CD27F3238C65D.quest_desc: ["명령 다섯 개를 완수하세요. 가문은 이제 당신을 의지하고, 적들은 당신의 이름을 압니다."]
+	quest.778CD27F3238C65D.title: "신뢰받는 오른팔"
 	quest.7797C6A7EF09050C.quest_desc: ["대가문에 걸맞은 할당량입니다. 수확기, 캐리올, 그리고 모래 위의 팀 전원이 필요합니다."]
 	quest.7797C6A7EF09050C.title: "대수송단"
-	quest.783D684761EC5511.quest_desc: ["샤이 훌루드의 증표. 대상이 가끔 모래벌레 이빨을 가져옵니다. 물건을 살펴 하나 사세요."]
+	quest.783D684761EC5511.quest_desc: ["샤이훌루드의 증표. 대상이 가끔 모래벌레 이빨을 가져옵니다. 물건을 살펴 하나 사세요."]
 	quest.783D684761EC5511.title: "모래벌레의 이빨"
+	quest.78DC9B6156FDF7CD.quest_desc: ["하코넨 채취기가 당신을 위해 화물칸을 채우고 있습니다. 짐이 불어나길 기다렸다가 대장을 쓰러뜨리고, 모래벌레가 오기 전에 스파이스를 챙겨 떠나세요."]
+	quest.78DC9B6156FDF7CD.title: "주인 없는 화물"
 	quest.794853A4E5854B35.quest_desc: ["스파이스 분출은 언제나 웜을 부릅니다. 망보는 사람 한 명, 수확하는 사람들, 그리고 웜이 오기 전의 철수가 필요합니다."]
 	quest.794853A4E5854B35.title: "첫 수확"
 	quest.796F2F3377672667.quest_desc: ["폴과 제시카처럼 오니솝터로 깊은 사막으로 달아나 프레멘과 합류하십시오."]
 	quest.796F2F3377672667.title: "사막으로의 도피"
-	quest.7A9E5264B3593AC9.quest_desc: ["샤이 훌루드의 이빨로 깎은 신성한 칼. 뽑힌 프레멘의 칼은 생명을 맛보기 전에는 칼집에 돌아갈 수 없습니다."]
+	quest.7A9E5264B3593AC9.quest_desc: ["샤이훌루드의 이빨로 깎은 신성한 칼. 뽑힌 프레멘의 칼은 생명을 맛보기 전에는 칼집에 돌아갈 수 없습니다."]
 	quest.7A9E5264B3593AC9.title: "크리스나이프"
 	quest.7BD3689460133B1C.quest_desc: ["물과 나침반. 준비 없이 떠나는 사람은 없습니다. 길드는 면허를 가진 자를 태워 줍니다."]
 	quest.7BD3689460133B1C.title: "별을 향한 짐 꾸리기"
@@ -283,39 +345,58 @@
 	quest.7FD12B09A3C27A69.quest_desc: ["모든 Create 산업의 기초입니다."]
 	quest.7FD12B09A3C27A69.title: "기계식 압축기"
 	reward.03767B5A61BC0509.title: "건축 양식: 황제 폴"
+	reward.07137289F8BCAF9B.title: "밀수꾼 +5 (평판)"
 	reward.0720703CD4DB81B6.title: "하코넨 가문 +5 (평판)"
+	reward.0A90F1B9E46A2A7A.title: "하코넨 가문 +5 (평판)"
+	reward.100DD13768BA5965.title: "베네 게세리트 교단 +5 (평판)"
 	reward.1233FCD648E4BF74.title: "하코넨 가문 +3 (평판)"
 	reward.15256AEEEE5ACDA2.title: "프레멘 +10 (평판)"
 	reward.15D894926D1C3B02.title: "코리노 가문 +10 (평판)"
 	reward.17EA24E4FAB324CE.title: "밀수꾼 +3 (평판)"
 	reward.189CF1B2710D8ED1.title: "밀수꾼 +5 (평판)"
+	reward.19A8899660743924.title: "아트레이데스 가문 +5 (평판)"
 	reward.1A7930670918C5EB.title: "베네 게세리트 교단 +3 (평판)"
+	reward.1B3920AA62C74DCC.title: "프레멘 +5 (평판)"
 	reward.1B9C5B4A080C73ED.title: "프레멘 +15 (평판)"
 	reward.1C2C786B38598D30.title: "코리노 가문 +10 (평판)"
 	reward.1C94F06E8B2D7A53.title: "아트레이데스 가문 +10 (평판)"
 	reward.201A8C69B03818EA.title: "서약: 하코넨 가문"
+	reward.23B44C95A2F40E36.title: "하코넨 가문 +5 (평판)"
 	reward.25E9F3BB0E987825.title: "밀수꾼 +10 (평판)"
 	reward.2935EF5DF4C4715F.title: "베네 게세리트 교단 +10 (평판)"
 	reward.2AFFCD2194AEE5BD.title: "프레멘 +15 (평판)"
+	reward.2B80FBB74B8E4A2B.title: "코리노 가문 +5 (평판)"
 	reward.2B9B8BF6CB61C810.title: "베네 게세리트 교단 +10 (평판)"
 	reward.2C60E8F4915BA7D3.title: "하코넨 가문 +10 (평판)"
 	reward.2E5D1F541527E6C1.title: "서약: 밀수꾼"
 	reward.2F60B8D3C71E954A.title: "밀수꾼 +10 (평판)"
 	reward.302C7CDF1FDE6928.title: "프레멘 +5 (평판)"
+	reward.311363392318BD73.title: "프레멘 +10 (평판)"
 	reward.3374E83E741BFFBE.title: "베네 게세리트 교단 +15 (평판)"
 	reward.362078AEE2B7101A.title: "프레멘 +10 (평판)"
+	reward.37CF3BAB5DA48912.title: "밀수꾼 +5 (평판)"
 	reward.399BCC8F2FC372B9.title: "프레멘 +15 (평판)"
+	reward.3BE716B016F22668.title: "밀수꾼 +10 (평판)"
+	reward.3BE9F3A0517EF820.title: "베네 게세리트 교단 +5 (평판)"
 	reward.3DA95E8C4A1DCB99.title: "서약: 코리노 가문"
 	reward.40936C7FD66047D2.title: "서약: 베네 게세리트 교단"
+	reward.420B1192DCADCF82.title: "아트레이데스 가문 +10 (평판)"
 	reward.427365E5BB55F517.title: "공물 납부 완료"
 	reward.45D78D67FBDCDD08.title: "프레멘 +15 (평판)"
 	reward.4668767D9979EB71.title: "공물 납부 완료"
 	reward.46C0A97979DDBB25.title: "베네 게세리트 교단 +5 (평판)"
+	reward.48A1F4DE20067BE8.title: "베네 게세리트 교단 +10 (평판)"
 	reward.4A06749854EAC139.title: "밀수꾼 +5 (평판)"
+	reward.4AA0A200626FECC0.title: "코리노 가문 +10 (평판)"
+	reward.4DF4218637368BE0.title: "밀수꾼 +5 (평판)"
+	reward.4E3B85B4D1758AB7.title: "베네 게세리트 교단 +5 (평판)"
 	reward.509AB752840B26EA.title: "프레멘 +5 (평판)"
 	reward.53D7A1E8640B2C9F.title: "프레멘 +10 (평판)"
+	reward.576EFA0D81AED0FA.title: "아트레이데스 가문 +5 (평판)"
 	reward.5C5216F2F43772D9.title: "프레멘 +10 (평판)"
+	reward.5CB1B4BEC114C578.title: "하코넨 가문 +10 (평판)"
 	reward.63AFF701524A58F1.title: "프레멘 +5 (평판)"
+	reward.695BB8922F6FFF69.title: "코리노 가문 +5 (평판)"
 	reward.69FED4FD9F6016B2.title: "프레멘 +5 (평판)"
 	reward.6E1A168A61C2FED4.title: "서약: 아트레이데스 가문"
 	reward.6F3DBDAF91BC302F.title: "프레멘 +20 (평판)"

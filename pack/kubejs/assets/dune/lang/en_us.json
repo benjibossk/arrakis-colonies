@@ -623,5 +623,8 @@
   "dune.war.crown.smugglers": "Every crate of the Imperium passes through the smugglers. They do not need a throne.",
   "dune.war.crown.bene_gesserit": "Beside every ruler stands a sister. None of them knows who decides.",
   "dune.war.crown.after": "The other Houses unite against the winner for %s days. The war goes on.",
-  "dune.war.honour": "In the name of %s, for your service: 64 solaris and 64 spice."
+  "dune.war.honour": "In the name of %s, for your service: 64 solaris and 64 spice.",
+  "dune.story.step": "The story of %s moves forward: %s points closer to the supreme aim.",
+  "dune.story.trance": "The spice opens your eyes. Stay awake and alive for five minutes.",
+  "dune.story.trance_lost": "The trance is broken. Eat another spiced ration at nightfall to try again."
 }

@@ -53,6 +53,7 @@ function warHonour(s, p) {
   const won = s.persistentData.getInt('dune_war_won_' + h), d = p.persistentData
   if (won == 0 || d.getInt('war_honoured_' + h) >= won || d.getInt('war_first_' + h) == 0 || d.getInt('war_first_' + h) > won) return
   d.putInt('war_honoured_' + h, won)
+  storyStep(s, p, 'war_aim')
   p.give(Item.of('dune:solari', 64))
   p.give(Item.of('dunemm:spice', 64))
   p.tell(TR('war.honour', warHouse(h)).color('gold'))
@@ -96,6 +97,7 @@ function warDone(s, p, st, h) {
   warPut(s, st)
   p.give(Item.of('dune:solari', 8))
   addRep(p, 2, 'war_order', h)
+  storyOrder(s, p, h)
   p.tell(TR('war.done', warHouse(h), share).color('green'))
 }
 function warDeliver(s, p) {

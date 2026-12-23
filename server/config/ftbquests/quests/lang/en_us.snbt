@@ -34,6 +34,12 @@
 	quest.04031629292ED53D.title: "Andesite Alloy"
 	quest.04F5C5CAE47AF635.quest_desc: ["The house shields fail from within. Harkonnen troopers and Sardaukar in borrowed colours fall on Arrakeen. Break both."]
 	quest.04F5C5CAE47AF635.title: "Yueh's Betrayal"
+	quest.052E6DA19AC80268.quest_desc: ["A harvester of your House is out. Stand by it for at least six minutes and make sure it leaves with its captain alive."]
+	quest.052E6DA19AC80268.title: "The Quota"
+	quest.059E34D2A9A70384.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
+	quest.059E34D2A9A70384.title: "First Order"
+	quest.06B8CC66C6FD9EEC.quest_desc: ["Supreme aim: the dream of Liet, a green Arrakis with no master from another world. Help the Fremen reach 100 points of influence in the war."]
+	quest.06B8CC66C6FD9EEC.title: "Water for Arrakis"
 	quest.0A71892E3C4E6F25.quest_desc: ["Speak to the Atreides Officer, behind the Guild counter of the Caladan spaceport."]
 	quest.0A71892E3C4E6F25.title: "Orders from Caladan"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Fast, light, one seat. Feed it coal with a right-click. Sand still carries the noise of an engine: keep moving, and stop on rock."]
@@ -42,6 +48,8 @@
 	quest.0B0C32145C64C61F.title: "The Spice Agony"
 	quest.0B5E556A5D121624.quest_desc: ["For the team's fighter."]
 	quest.0B5E556A5D121624.title: "Plasteel Armor"
+	quest.0C4BD52FE631BF91.quest_desc: ["Carry out five orders. Your House now counts on you, and its rivals know your name."]
+	quest.0C4BD52FE631BF91.title: "A Trusted Hand"
 	quest.0C5ED7D4DEDEDB8E.quest_desc: ["Deal with the Guild: pay in spice and no satellite will ever see you. Choose this road, or the other."]
 	quest.0C5ED7D4DEDEDB8E.title: "The Guild Bribe"
 	quest.0D2DD25D966F7080.quest_desc: ["Deliver a treasury of spice. Whoever holds the spice can make even an Emperor listen."]
@@ -52,10 +60,14 @@
 	quest.0EA1515E4F7708DF.title: "Break a Camp"
 	quest.0F7BF1D797C09909.quest_desc: ["Rain, sea and green cliffs: the home the Atreides left. Set foot there."]
 	quest.0F7BF1D797C09909.title: "Caladan"
+	quest.10280A45C88C5BC9.quest_desc: ["Win the trust of two Houses that hate each other, such as Atreides and Harkonnen: 10 reputation with both."]
+	quest.10280A45C88C5BC9.title: "Two Ears, Two Courts"
 	quest.11BB28ACE300213D.quest_desc: ["Difficulty: 3 of 5, hard", "Advantages: no enemy; caravans from the Fremen, the Atreides and the Emperor", "Handicaps: no ally", "For whom: those who avoid fights", "", "The Sisterhood has worked for generations on a bloodline and planted legends among the desert people. No enemies, no open war: patience, voice and poison."]
 	quest.11BB28ACE300213D.title: "Oath: The Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Move the water from the windtrap to the crops."]
 	quest.1231C0C63144D523.title: "Pump and Tank"
+	quest.1233C43CDA124143.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
+	quest.1233C43CDA124143.title: "First Order"
 	quest.124266623C1F95C4.quest_desc: ["There is no open water on Arrakis. Cacti give some back: get the first cuttings from caravans or camps and grow them."]
 	quest.124266623C1F95C4.title: "Dew and Cactus"
 	quest.1246EF336B0CDF9B.quest_desc: ["Fertile sand makes it possible to farm away from the oases."]
@@ -66,6 +78,8 @@
 	quest.13B9F517DDED0EBA.title: "He Who Controls the Spice"
 	quest.149C12B5C25760B9.quest_desc: ["Black skies and smoke: the Harkonnen world. Set foot there."]
 	quest.149C12B5C25760B9.title: "Giedi Prime"
+	quest.1570CE2C1357D96B.quest_desc: ["Count the spice before others do. When a harvester is announced, stay beside it for one minute without striking its crew."]
+	quest.1570CE2C1357D96B.title: "The Emperor's Eye"
 	quest.157E8D33770C66A9.quest_desc: ["The Harkonnen seized a cargo of Staban Tuek's band. Visit their camp and collect."]
 	quest.157E8D33770C66A9.title: "Bad Debts"
 	quest.1584014434D1AD92.quest_desc: ["Repeatable. A small measure of spice, quietly delivered, paid in Solari."]
@@ -76,18 +90,22 @@
 	quest.195FB436B09F267B.title: "The Desert Power"
 	quest.1AF0534C4DDCF9E8.quest_desc: ["A few veins lie deep. Trade, raid or dig, but gather a solid stock of iron."]
 	quest.1AF0534C4DDCF9E8.title: "Scavenged Iron"
+	quest.1B34EE2F779A6FE8.quest_desc: ["On Arrakis, eat a spiced ration in the first hours of the night. Then stay awake and alive for five minutes, and look."]
+	quest.1B34EE2F779A6FE8.title: "The Spice Trance"
 	quest.1C571F1A6C925D18.quest_desc: ["Stops fast projectiles, not the slow blade. And never turn it on near a laser."]
 	quest.1C571F1A6C925D18.title: "Holtzman Shield"
 	quest.1CC93565678715DC.quest_desc: ["The Guild opens its routes: intergalactic export is unlocked. The schematic lets you build the rocket engine (deployer on an engine frame)."]
 	quest.1CC93565678715DC.title: "Schematic: Guild License"
-	quest.1DECA7254C70170D.quest_desc: ["The prison world makes the Sardaukar. Take up the blade of the Emperor's soldiers."]
-	quest.1DECA7254C70170D.title: "Forged on Salusa"
+	quest.1DECA7254C70170D.quest_desc: ["The planet Salusa Secundus forges the Sardaukar; you carry their colours. Craft the war standard of House Corrino."]
+	quest.1DECA7254C70170D.title: "The Imperial Banner"
 	quest.1E6E21707B191CDB.quest_desc: ["The house's Master of Assassins computes enemy eyes around the Residency. Silence the archers of a Harkonnen camp."]
 	quest.1E6E21707B191CDB.title: "Thufir Hawat, Mentat"
 	quest.1F6A1C24986688C2.quest_desc: ["Assemble the ornithopter with Create Aeronautics (blueprint in the team book). One pilot, one passenger."]
 	quest.1F6A1C24986688C2.title: "Ornithopter"
 	quest.20EDC41CD8F85DAF.quest_desc: ["The Baron's nephew wants a victory to show on Giedi Prime. Bring down the captain of an Atreides camp."]
 	quest.20EDC41CD8F85DAF.title: "Feyd-Rautha's Trophy"
+	quest.22318B66A6B61D20.quest_desc: ["Supreme aim: spice that no throne controls. Help the Smugglers reach 100 points of influence in the war."]
+	quest.22318B66A6B61D20.title: "Everyone Buys From Us"
 	quest.22D0E7757C13A35C.quest_desc: ["Glossu Rabban squeezes Arrakis for the Baron. Extort the spice, all of it."]
 	quest.22D0E7757C13A35C.title: "Rabban, the Beast"
 	quest.23D0C1DE685A4008.quest_desc: ["Yield above all: the harvester never stops, even when the worm arrives."]
@@ -96,6 +114,8 @@
 	quest.25380D764051B8AB.title: "The Desert Purge"
 	quest.25ED37DA386A1716.quest_desc: ["The water of the dead becomes rings, which the Fremen wear as wealth. Forge your first ring."]
 	quest.25ED37DA386A1716.title: "Water Rings"
+	quest.265942E80E943531.quest_desc: ["Off-worlders eat the spice of Shai-Hulud. When a harvester is announced, stay close and take its captain down, then let the worm have the machine."]
+	quest.265942E80E943531.title: "The Thieves of the Desert"
 	quest.26A6E8BED1AAE7C7.quest_desc: ["The Duke's loyalists still hold camps in the desert. Destroy their guard and their captain."]
 	quest.26A6E8BED1AAE7C7.title: "The House Atreides Problem"
 	quest.26F659912D7A1040.quest_desc: ["Difficulty: 4 of 5, very hard", "Advantages: a literjon; caravans from the Atreides and the Smugglers", "Handicaps: no weapon at the start, the Harkonnen and the Emperor hunt you", "For whom: those who know the pack", "", "The free people of the desert. Stilgar, naib of Sietch Tabr, keeps the secret of water and of Shai-Hulud. The Fremen await the Lisan al-Gaib, the one who will change Arrakis. You start as Friend of the Sietch (+15)."]
@@ -110,14 +130,20 @@
 	quest.2A6E41F09B7C35D8.title: "The Warden"
 	quest.2B3718F6F2A6603F.quest_desc: ["A smuggler who runs dry dies rich. Lay in water for the crew."]
 	quest.2B3718F6F2A6603F.title: "The Water Merchant"
+	quest.2CC47B99B3057B67.quest_desc: ["Deliver a sealed crate to Giedi Prime. The boss offers this run from 10 reputation, and the troops may search you."]
+	quest.2CC47B99B3057B67.title: "Under the Black Sun"
 	quest.2CF32AD678E85758.quest_desc: ["The harvester gathers spice sand on its tracks. A big team project."]
 	quest.2CF32AD678E85758.title: "Harvester"
 	quest.2E0EE629F934FF61.quest_desc: ["The sun kills. Gather sandstone and build a shelter against the rock: open sand belongs to the worm."]
 	quest.2E0EE629F934FF61.title: "Out of the Sun"
 	quest.2E91C4B70D5A8F36.quest_desc: ["Find an ecological testing station in the desert of Arrakis. Carry out four orders for the planetologist inside, one per day at most. The fourth earns a windtrap."]
 	quest.2E91C4B70D5A8F36.title: "The Planetologist's Work"
+	quest.2EFA72FEB16B99FE.quest_desc: ["Deliver a sealed crate to Kaitain itself. The boss trusts you with it from 25 reputation. Sardaukar often search the port."]
+	quest.2EFA72FEB16B99FE.title: "Under the Emperor's Nose"
 	quest.2F7A90C31D5B6E84.quest_desc: ["Find Arrakeen: the Guild agent on Arrakis gives its coordinates. Carry out four orders for the officer in the hall, one per day at most. The fourth earns a Holtzman shield."]
 	quest.2F7A90C31D5B6E84.title: "Orders from Arrakeen"
+	quest.3000D969C4183DD9.quest_desc: ["A Harkonnen harvester works the sands that were Leto's. When a patrol is announced, take its captain down and stay close. Leave before the worm comes."]
+	quest.3000D969C4183DD9.title: "The Stolen Spice"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Spend a whole night together in the deep desert, without walls. Check this off at dawn, if you are all still alive."]
 	quest.31D8F4ED2DC1FAFE.title: "A Night in the Open"
 	quest.341A8F633D394AB8.quest_desc: ["Your faction's story is told. Gather the whole team at base and check this off together."]
@@ -126,8 +152,12 @@
 	quest.348B242C56F9003D.title: "No Atreides Left"
 	quest.35335908BEAF13D9.quest_desc: ["Difficulty: 1 of 5, easy", "Advantages: a sword; caravans from the Fremen, the Smugglers and the Bene Gesserit", "Handicaps: the Harkonnen and the Emperor attack you", "For whom: a first game, alone or in a group", "", "Duke Leto received Arrakis from the Emperor: a poisoned gift. With Thufir Hawat, Gurney Halleck and Duncan Idaho, hold Arrakeen and win the trust of the Fremen."]
 	quest.35335908BEAF13D9.title: "Oath: House Atreides"
+	quest.368A167CC8FAEC64.quest_desc: ["Carry out five orders. Your House now counts on you, and its rivals know your name."]
+	quest.368A167CC8FAEC64.title: "A Trusted Hand"
 	quest.3777A45EDA08D365.quest_desc: ["The Duke wants an alliance with the desert power. Duncan goes to live in the sietch: offer water to the Fremen."]
 	quest.3777A45EDA08D365.title: "Duncan Idaho Among the Fremen"
+	quest.39CF562036BCF985.quest_desc: ["Supreme aim: a Sister in every court, and the Kwisatz Haderach under her guidance. Help the Sisterhood reach 100 points of influence in the war."]
+	quest.39CF562036BCF985.title: "The Hand Behind Every Throne"
 	quest.3AC9CBD833F8F361.quest_desc: ["The Sisterhood forgets nothing. Build a small archive with a lectern and shelves."]
 	quest.3AC9CBD833F8F361.title: "Memory of the Sisters"
 	quest.3C07A87C090885C8.quest_desc: ["Jessica teaches her son that fear can be watched, endured and let go. Give him a place to study."]
@@ -138,6 +168,8 @@
 	quest.3C1E1CC28FC13420.title: "Legion Armor"
 	quest.3E2678E1AD8799E1.quest_desc: ["Move a load of spice past the Imperial tally and get paid."]
 	quest.3E2678E1AD8799E1.title: "The First Run"
+	quest.3EC145A33A0C4A61.quest_desc: ["Carry out five orders. Your House now counts on you, and its rivals know your name."]
+	quest.3EC145A33A0C4A61.title: "A Trusted Hand"
 	quest.3F7644FB24B56E86.quest_desc: ["The schematics are bought: the Guild trusts you. You will now need the harvester to keep up with the quotas."]
 	quest.3F7644FB24B56E86.title: "The Emperor's Favor"
 	quest.3FB368E30F84EE99.quest_desc: ["Repeatable. Spice for the throne, Solari for you."]
@@ -146,6 +178,8 @@
 	quest.4090B42DAB67E5A2.title: "Intergalactic Export"
 	quest.4106348254AC6E83.quest_desc: ["The suit recycles the body's water, and without it the open desert kills by day. Spice and two strings make four plastic fibers, and cactus makes string. A full suit takes 24 fibers."]
 	quest.4106348254AC6E83.title: "Stillsuit"
+	quest.425BB8760A4BAAF3.quest_desc: ["Carry out five orders. Your House now counts on you, and its rivals know your name."]
+	quest.425BB8760A4BAAF3.title: "A Trusted Hand"
 	quest.42BE5D6AA8624856.quest_desc: ["Cactus and dead bush make dried kelp, and kelp blocks make tyres. Bring four to the workshop and the smith adds a precision mechanism."]
 	quest.42BE5D6AA8624856.title: "Rubber from the Desert"
 	quest.42FCBD586FCA80AC.quest_desc: ["Visit the camp of an ally: the captain shares water and rations. Check this off after your visit."]
@@ -158,6 +192,8 @@
 	quest.46A2113649BA3F89.title: "The Windtrap"
 	quest.46C23584AD4D3127.quest_desc: ["Difficulty: 2 of 5, normal", "Advantages: a Sardaukar blade; caravans from the Harkonnen and the Bene Gesserit", "Handicaps: the Atreides, the Fremen and the Smugglers are closed to you", "For whom: those who like power and the court", "", "The Padishah Emperor rules through fear of his Sardaukar. Serve the Golden Lion throne and keep the spice flowing. Harkonnen are allies; Atreides, Fremen and Smugglers are enemies."]
 	quest.46C23584AD4D3127.title: "Oath: House Corrino"
+	quest.4758DDA3355E1CB9.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
+	quest.4758DDA3355E1CB9.title: "First Order"
 	quest.4BA1C86E8D1278FA.quest_desc: ["The worm follows vibrations. A thumper draws it away from you."]
 	quest.4BA1C86E8D1278FA.title: "The Thumper"
 	quest.4BBDF8B95D80CDBA.quest_desc: ["Your frigate has crashed on Arrakis. Stay together: on Dune, you survive as a group. Pick up some sand to get your bearings."]
@@ -168,12 +204,18 @@
 	quest.4BEA34C5B4157D43.title: "The Imperial Decree"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["When the worm arrives, the carryall lifts the harvester. It takes two players: one harvesting, one in the sky."]
 	quest.4C0B0D9C67D8E9F0.title: "The Carryall"
+	quest.4C803F6E0D511780.quest_desc: ["Supreme aim: squeeze Arrakis until its spice buys the Imperium. Help House Harkonnen reach 100 points of influence in the war."]
+	quest.4C803F6E0D511780.title: "A Harkonnen on the Throne"
 	quest.4D86A801E9B36E3B.quest_desc: ["Old legends, carefully seeded, open sietch doors. Light the lamps the prophecy speaks of."]
 	quest.4D86A801E9B36E3B.title: "The Missionaria Protectiva"
 	quest.4E713A32DE4618B1.quest_desc: ["Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."]
 	quest.4E713A32DE4618B1.title: "The Ship to Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Take a contract from the smuggler boss at the Arrakis spaceport, then hand the sealed crate to the contact on another planet. Off Caladan, the troops may search you."]
 	quest.4E7A19C5D2083B6F.title: "No Questions Asked"
+	quest.4FF492FF25387DB7.quest_desc: ["The court wants to hear what Arrakis is worth. Return to Kaitain through the spaceport."]
+	quest.4FF492FF25387DB7.title: "Audience on Kaitain"
+	quest.513D5FDD9760D000.quest_desc: ["Carry out five orders. Your House now counts on you, and its rivals know your name."]
+	quest.513D5FDD9760D000.title: "A Trusted Hand"
 	quest.5150DF55B07BFDEB.quest_desc: ["House Atreides does not hide forever. Kill the captain of a Harkonnen camp."]
 	quest.5150DF55B07BFDEB.title: "Strike Back at the Baron"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Repeatable. The survivors need funds: deliver spice for Solari."]
@@ -206,6 +248,8 @@
 	quest.5A4591F8A987D04A.title: "Raid on the Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Send the tribute to the Harkonnen black world. The Baron rewards those who deliver."]
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
+	quest.5EC0F7929B428790.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
+	quest.5EC0F7929B428790.title: "First Order"
 	quest.602E083BF31E7A25.quest_desc: ["Spice fuels the entire Imperium."]
 	quest.602E083BF31E7A25.title: "Spice Fuel"
 	quest.61923CE29F455CF7.quest_desc: ["The trial of the Fremen: plant a thumper, wait for the Maker, set the hooks and ride 300 blocks without letting go. In a sietch, the worm master rewards those the Fremen respect."]
@@ -216,6 +260,8 @@
 	quest.63857FF6B1E52720.title: "Oath: House Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["A Reverend Mother receives you. Check this off once the team has gathered somewhere quiet to hear the task."]
 	quest.648D47A06BC0E10A.title: "The Chapter House"
+	quest.654A7FD5B9305082.quest_desc: ["Supreme aim: justice for Leto, and Arrakis ruled with its people. Help House Atreides reach 100 points of influence in the war."]
+	quest.654A7FD5B9305082.title: "The Name Restored"
 	quest.667B754B2A705B5C.quest_desc: ["A blade for close quarters and a maula pistol for the rest. Deals go wrong."]
 	quest.667B754B2A705B5C.title: "Never Unarmed"
 	quest.682A4B7EEDB8BAF0.quest_desc: ["Princess Irulan's way: give water to the desert people and write down what you learn. Choose this road, or the other."]
@@ -226,6 +272,8 @@
 	quest.6968BE64830C5B6D.title: "The White Bands"
 	quest.6A05E5321C3EEB75.quest_desc: ["Repeatable. Deliver eight literjons to the sietch for Solari and goodwill."]
 	quest.6A05E5321C3EEB75.title: "Contract: Water for the Sietch"
+	quest.6A6B31FE0A4075C8.quest_desc: ["A Sister always stands behind the throne. Return to Kaitain through the spaceport and report what Arrakis hides."]
+	quest.6A6B31FE0A4075C8.title: "The Truthsayer"
 	quest.6B54F8183AA8A2CA.quest_desc: ["Unlocks the cutting wheel and the drill bearing (deployer on a drill or a mechanical bearing)."]
 	quest.6B54F8183AA8A2CA.title: "Schematic: Harvester"
 	quest.6BA6F925F3DA7668.quest_desc: ["Set up the team's first chest. This is your base: store water, iron and spice here and build around it."]
@@ -240,24 +288,38 @@
 	quest.6FD050087327BEE9.title: "Makeshift Tools"
 	quest.700B4778008F7649.quest_desc: ["Every drop counts. A glass bottle and a plastic fiber make your first literjon."]
 	quest.700B4778008F7649.title: "The Literjon"
+	quest.705CC09B61AC2615.quest_desc: ["The Baron wants accounts, not excuses. Return to Giedi Prime through the spaceport and come back with coal for the presses."]
+	quest.705CC09B61AC2615.title: "Report to Giedi Prime"
 	quest.713ABFDFE87F8EA6.quest_desc: ["Esmar Tuek sells water and discretion. Start your own cache: barrels, out of sight."]
 	quest.713ABFDFE87F8EA6.title: "Tuek's Terms"
 	quest.71414565686EA83E.quest_desc: ["Shaddam's way: break the Fedaykin before they learn their own strength. Choose this road, or the other."]
 	quest.71414565686EA83E.title: "The Iron Order"
+	quest.7195BBF3993FE80E.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
+	quest.7195BBF3993FE80E.title: "First Order"
 	quest.71FB8C94ECAB12CA.quest_desc: ["Each power has its own camp, with its colours and its guards. Carry a spyglass and watch the chat: camps are reported when you come near."]
 	quest.71FB8C94ECAB12CA.title: "Scouting"
 	quest.725A56BBAD98EFCF.quest_desc: ["Two seats and a trunk: sneak and right-click to open it. Sneak and punch an empty, parked vehicle with a bare hand to pack it up."]
 	quest.725A56BBAD98EFCF.title: "The Dune Buggy"
+	quest.736808AB58194CBD.quest_desc: ["Your oath began there. Fly back to Caladan through the spaceport and bring saplings home to Arrakis."]
+	quest.736808AB58194CBD.title: "Green Hills of Caladan"
+	quest.7369394739AAADDE.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
+	quest.7369394739AAADDE.title: "First Order"
 	quest.7430BDEA390E016B.quest_desc: ["The metal of the Imperium. Refine the ore as a group, it takes a while."]
 	quest.7430BDEA390E016B.title: "Plasteel"
 	quest.744BD355C84F3DB2.quest_desc: ["Gather a great weight of spice and let the team breathe it in together."]
 	quest.744BD355C84F3DB2.title: "Spice Trance"
+	quest.74D7E59DA7FB289E.quest_desc: ["Supreme aim: no House strong enough to refuse the Emperor. Help House Corrino reach 100 points of influence in the war."]
+	quest.74D7E59DA7FB289E.title: "The Throne Unchallenged"
 	quest.771A6DE31AE81305.quest_desc: ["Difficulty: 3 of 5, hard", "Advantages: a blade; caravans from the Fremen", "Handicaps: the Harkonnen and the Emperor hunt you, few friends", "For whom: a second game, explorers", "", "Water sellers and spice runners of the pole and the sinks, in the line of Esmar Tuek. No banner, only profit and a code. The Harkonnen and the Emperor want your heads."]
 	quest.771A6DE31AE81305.title: "Oath: The Smugglers"
+	quest.778CD27F3238C65D.quest_desc: ["Carry out five orders. Your House now counts on you, and its rivals know your name."]
+	quest.778CD27F3238C65D.title: "A Trusted Hand"
 	quest.7797C6A7EF09050C.quest_desc: ["A quota worthy of a Great House: harvester, carryall, and the whole team out on the sand."]
 	quest.7797C6A7EF09050C.title: "The Great Convoy"
 	quest.783D684761EC5511.quest_desc: ["Proof of Shai-Hulud. Caravans sometimes carry worm teeth: watch their stock and buy one."]
 	quest.783D684761EC5511.title: "Worm Teeth"
+	quest.78DC9B6156FDF7CD.quest_desc: ["A Harkonnen harvester fills its hold for you. Wait for the load to grow, take the captain down, and leave with the spice before the worm comes."]
+	quest.78DC9B6156FDF7CD.title: "Nobody's Cargo"
 	quest.794853A4E5854B35.quest_desc: ["A spice blow always draws the worm. A lookout, some gatherers, and leave before it arrives."]
 	quest.794853A4E5854B35.title: "First Harvest"
 	quest.796F2F3377672667.quest_desc: ["Like Paul and Jessica, flee by ornithopter into the deep desert and join the Fremen."]
@@ -283,39 +345,58 @@
 	quest.7FD12B09A3C27A69.quest_desc: ["The foundation of all Create industry."]
 	quest.7FD12B09A3C27A69.title: "Mechanical Press"
 	reward.03767B5A61BC0509.title: "Building style: Emperor Paul"
+	reward.07137289F8BCAF9B.title: "Smugglers +5 (Reputation)"
 	reward.0720703CD4DB81B6.title: "House Harkonnen +5 (Reputation)"
+	reward.0A90F1B9E46A2A7A.title: "House Harkonnen +5 (Reputation)"
+	reward.100DD13768BA5965.title: "Bene Gesserit Sisterhood +5 (Reputation)"
 	reward.1233FCD648E4BF74.title: "House Harkonnen +3 (Reputation)"
 	reward.15256AEEEE5ACDA2.title: "Fremen +10 (Reputation)"
 	reward.15D894926D1C3B02.title: "House Corrino +10 (Reputation)"
 	reward.17EA24E4FAB324CE.title: "Smugglers +3 (Reputation)"
 	reward.189CF1B2710D8ED1.title: "Smugglers +5 (Reputation)"
+	reward.19A8899660743924.title: "House Atreides +5 (Reputation)"
 	reward.1A7930670918C5EB.title: "Bene Gesserit Sisterhood +3 (Reputation)"
+	reward.1B3920AA62C74DCC.title: "Fremen +5 (Reputation)"
 	reward.1B9C5B4A080C73ED.title: "Fremen +15 (Reputation)"
 	reward.1C2C786B38598D30.title: "House Corrino +10 (Reputation)"
 	reward.1C94F06E8B2D7A53.title: "House Atreides +10 (Reputation)"
 	reward.201A8C69B03818EA.title: "Oath: House Harkonnen"
+	reward.23B44C95A2F40E36.title: "House Harkonnen +5 (Reputation)"
 	reward.25E9F3BB0E987825.title: "Smugglers +10 (Reputation)"
 	reward.2935EF5DF4C4715F.title: "Bene Gesserit Sisterhood +10 (Reputation)"
 	reward.2AFFCD2194AEE5BD.title: "Fremen +15 (Reputation)"
+	reward.2B80FBB74B8E4A2B.title: "House Corrino +5 (Reputation)"
 	reward.2B9B8BF6CB61C810.title: "Bene Gesserit Sisterhood +10 (Reputation)"
 	reward.2C60E8F4915BA7D3.title: "House Harkonnen +10 (Reputation)"
 	reward.2E5D1F541527E6C1.title: "Oath: Smugglers"
 	reward.2F60B8D3C71E954A.title: "Smugglers +10 (Reputation)"
 	reward.302C7CDF1FDE6928.title: "Fremen +5 (Reputation)"
+	reward.311363392318BD73.title: "Fremen +10 (Reputation)"
 	reward.3374E83E741BFFBE.title: "Bene Gesserit Sisterhood +15 (Reputation)"
 	reward.362078AEE2B7101A.title: "Fremen +10 (Reputation)"
+	reward.37CF3BAB5DA48912.title: "Smugglers +5 (Reputation)"
 	reward.399BCC8F2FC372B9.title: "Fremen +15 (Reputation)"
+	reward.3BE716B016F22668.title: "Smugglers +10 (Reputation)"
+	reward.3BE9F3A0517EF820.title: "Bene Gesserit Sisterhood +5 (Reputation)"
 	reward.3DA95E8C4A1DCB99.title: "Oath: House Corrino"
 	reward.40936C7FD66047D2.title: "Oath: Bene Gesserit Sisterhood"
+	reward.420B1192DCADCF82.title: "House Atreides +10 (Reputation)"
 	reward.427365E5BB55F517.title: "Tribute paid"
 	reward.45D78D67FBDCDD08.title: "Fremen +15 (Reputation)"
 	reward.4668767D9979EB71.title: "Tribute paid"
 	reward.46C0A97979DDBB25.title: "Bene Gesserit Sisterhood +5 (Reputation)"
+	reward.48A1F4DE20067BE8.title: "Bene Gesserit Sisterhood +10 (Reputation)"
 	reward.4A06749854EAC139.title: "Smugglers +5 (Reputation)"
+	reward.4AA0A200626FECC0.title: "House Corrino +10 (Reputation)"
+	reward.4DF4218637368BE0.title: "Smugglers +5 (Reputation)"
+	reward.4E3B85B4D1758AB7.title: "Bene Gesserit Sisterhood +5 (Reputation)"
 	reward.509AB752840B26EA.title: "Fremen +5 (Reputation)"
 	reward.53D7A1E8640B2C9F.title: "Fremen +10 (Reputation)"
+	reward.576EFA0D81AED0FA.title: "House Atreides +5 (Reputation)"
 	reward.5C5216F2F43772D9.title: "Fremen +10 (Reputation)"
+	reward.5CB1B4BEC114C578.title: "House Harkonnen +10 (Reputation)"
 	reward.63AFF701524A58F1.title: "Fremen +5 (Reputation)"
+	reward.695BB8922F6FFF69.title: "House Corrino +5 (Reputation)"
 	reward.69FED4FD9F6016B2.title: "Fremen +5 (Reputation)"
 	reward.6E1A168A61C2FED4.title: "Oath: House Atreides"
 	reward.6F3DBDAF91BC302F.title: "Fremen +20 (Reputation)"
