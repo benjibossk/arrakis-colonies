@@ -43,7 +43,7 @@
 	quest.0EA1515E4F7708DF.title: "Romper un campamento"
 	quest.0F7BF1D797C09909.quest_desc: ["Lluvia, mar y acantilados verdes: el hogar que dejaron los Atreides. Poned el pie allí."]
 	quest.0F7BF1D797C09909.title: "Caladan"
-	quest.11BB28ACE300213D.quest_desc: ["La Hermandad lleva generaciones cultivando un linaje y ha sembrado leyendas entre el pueblo del desierto. Sin enemigos ni guerra abierta: paciencia, voz y veneno."]
+	quest.11BB28ACE300213D.quest_desc: ["Dificultad: 3 de 5, difícil", "Ventajas: ningún enemigo; caravanas de los Fremen, los Atreides y el Emperador", "Desventajas: ningún aliado", "Para quién: quienes evitan los combates", "", "La Hermandad lleva generaciones cultivando un linaje y ha sembrado leyendas entre el pueblo del desierto. Sin enemigos ni guerra abierta: paciencia, voz y veneno."]
 	quest.11BB28ACE300213D.title: "Juramento: la Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Lleva el agua del atrapavientos a los cultivos."]
 	quest.1231C0C63144D523.title: "Bomba y depósito"
@@ -89,7 +89,7 @@
 	quest.25ED37DA386A1716.title: "Anillos de agua"
 	quest.26A6E8BED1AAE7C7.quest_desc: ["Los leales al duque aún tienen campamentos en el desierto. Destruid su guardia y su capitán."]
 	quest.26A6E8BED1AAE7C7.title: "El problema Atreides"
-	quest.26F659912D7A1040.quest_desc: ["El pueblo libre del desierto. Stilgar, naib del sietch Tabr, guarda el secreto del agua y de Shai-Hulud. Los fremen esperan al Lisan al-Gaib, aquel que cambiará Arrakis. Empiezas como Amigo del sietch (+15)."]
+	quest.26F659912D7A1040.quest_desc: ["Dificultad: 4 de 5, muy difícil", "Ventajas: un literjon; caravanas de los Atreides y los contrabandistas", "Desventajas: ningún arma al principio, los Harkonnen y el Emperador te persiguen", "Para quién: quienes ya conocen el modpack", "", "El pueblo libre del desierto. Stilgar, naib del sietch Tabr, guarda el secreto del agua y de Shai-Hulud. Los fremen esperan al Lisan al-Gaib, aquel que cambiará Arrakis. Empiezas como Amigo del sietch (+15)."]
 	quest.26F659912D7A1040.title: "Juramento: los fremen"
 	quest.27136BDC7CD1F219.quest_desc: ["La orden es lo primero: asegurad especia para las Madres. Elegid este camino o el otro."]
 	quest.27136BDC7CD1F219.title: "El interés de la Hermandad"
@@ -113,7 +113,7 @@
 	quest.341A8F633D394AB8.title: "El consejo"
 	quest.348B242C56F9003D.quest_desc: ["Algunos soldados del duque huyeron a la arena. Dad caza a los lanceros de sus campamentos."]
 	quest.348B242C56F9003D.title: "Ni un Atreides más"
-	quest.35335908BEAF13D9.quest_desc: ["El duque Leto recibió Arrakis del Emperador: un regalo envenenado. Con Thufir Hawat, Gurney Halleck y Duncan Idaho, mantén Arrakeen y gánate la confianza de los fremen."]
+	quest.35335908BEAF13D9.quest_desc: ["Dificultad: 1 de 5, fácil", "Ventajas: una espada; caravanas de los Fremen, los contrabandistas y las Bene Gesserit", "Desventajas: los Harkonnen y el Emperador te atacan", "Para quién: una primera partida, en solitario o en grupo", "", "El duque Leto recibió Arrakis del Emperador: un regalo envenenado. Con Thufir Hawat, Gurney Halleck y Duncan Idaho, mantén Arrakeen y gánate la confianza de los fremen."]
 	quest.35335908BEAF13D9.title: "Juramento: Casa Atreides"
 	quest.3777A45EDA08D365.quest_desc: ["El duque quiere una alianza con el poder del desierto. Duncan se va a vivir al sietch: ofreced agua a los Fremen."]
 	quest.3777A45EDA08D365.title: "Duncan Idaho entre los Fremen"
@@ -143,7 +143,7 @@
 	quest.43AB77D6BD67D68D.title: "La prueba"
 	quest.46A2113649BA3F89.quest_desc: ["Construid juntos un atrapavientos: condensa la humedad del aire. Es el corazón del campamento del equipo."]
 	quest.46A2113649BA3F89.title: "El atrapavientos"
-	quest.46C23584AD4D3127.quest_desc: ["El emperador Padishah gobierna por el miedo a sus Sardaukar. Servid al trono del León Dorado y que la especia fluya. Los Harkonnen son aliados; Atreides, Fremen y Contrabandistas, enemigos."]
+	quest.46C23584AD4D3127.quest_desc: ["Dificultad: 2 de 5, normal", "Ventajas: una hoja Sardaukar; caravanas de los Harkonnen y las Bene Gesserit", "Desventajas: los Atreides, los Fremen y los contrabandistas te cierran sus puertas", "Para quién: quienes aman el poder y la corte", "", "El emperador Padishah gobierna por el miedo a sus Sardaukar. Servid al trono del León Dorado y que la especia fluya. Los Harkonnen son aliados; Atreides, Fremen y Contrabandistas, enemigos."]
 	quest.46C23584AD4D3127.title: "Juramento: la casa Corrino"
 	quest.4BA1C86E8D1278FA.quest_desc: ["El gusano sigue las vibraciones. Un thumper lo aleja de ti."]
 	quest.4BA1C86E8D1278FA.title: "El thumper"
@@ -171,7 +171,7 @@
 	quest.522E67C6FC49A3AF.title: "El botín escondido"
 	quest.524461CDE1B45518.quest_desc: ["Gurney canta mal la guerra y la enseña bien: el escudo desvía la estocada rápida, así que vuestra hoja debe llegar con paciencia. Traed escudo y espada."]
 	quest.524461CDE1B45518.title: "Las lecciones de Gurney Halleck"
-	quest.52EC49A887FDB1B3.quest_desc: ["Seis poderes luchan por Arrakis. Jurad lealtad a UNO solo: vuestro juramento abre su historia y cierra las demás. Fremen, Atreides, Harkonnen, Corrino, Contrabandistas o Bene Gesserit."]
+	quest.52EC49A887FDB1B3.quest_desc: ["Seis poderes luchan por Arrakis. Jurad lealtad a UNO solo: vuestro juramento abre su historia y cierra las demás. Fremen, Atreides, Harkonnen, Corrino, Contrabandistas o Bene Gesserit.", "Tómate tu tiempo: cerca de los restos de la nave nada puede herirte hasta que hayas jurado."]
 	quest.52EC49A887FDB1B3.title: "Seis caminos"
 	quest.54F1CDF697D42CEB.quest_desc: ["Los Sardaukar no llevan sus colores cuando luchan por el Barón. Hallad un campamento Corrino y abatid a la guardia y a su comandante."]
 	quest.54F1CDF697D42CEB.title: "El terror del Emperador"
@@ -191,7 +191,7 @@
 	quest.61923CE29F455CF7.title: "Montar a Shai-Hulud"
 	quest.623632696D95576A.quest_desc: ["El retorcido mentat del Barón quiere acabar con los contrabandistas que venden a los Fremen. Hallad su campamento y abatidlos."]
 	quest.623632696D95576A.title: "Piter de Vries"
-	quest.63857FF6B1E52720.quest_desc: ["El barón Vladimir Harkonnen quiere reconquistar Arrakis y su especia a cualquier precio. Los fremen te odiarán (-50): sus caravanas dejarán de venir."]
+	quest.63857FF6B1E52720.quest_desc: ["Dificultad: 2 de 5, normal", "Ventajas: una pistola desde el principio; caravanas del Emperador", "Desventajas: los Fremen, los Atreides y los contrabandistas son tus enemigos", "Para quién: combatientes", "", "El barón Vladimir Harkonnen quiere reconquistar Arrakis y su especia a cualquier precio. Los fremen te odiarán (-50): sus caravanas dejarán de venir."]
 	quest.63857FF6B1E52720.title: "Juramento: Casa Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["Una Reverenda Madre os recibe. Marcadlo cuando el equipo se haya reunido en calma para oír el encargo."]
 	quest.648D47A06BC0E10A.title: "La casa capitular"
@@ -231,7 +231,7 @@
 	quest.7430BDEA390E016B.title: "Plasacero"
 	quest.744BD355C84F3DB2.quest_desc: ["Reunid una gran cantidad de especia y respiradla juntos."]
 	quest.744BD355C84F3DB2.title: "Trance de especia"
-	quest.771A6DE31AE81305.quest_desc: ["Vendedores de agua y corredores de especia de los polos y las hondonadas, herederos de Esmar Tuek. Sin estandarte, solo ganancia y un código. Los Harkonnen y el Emperador quieren vuestras cabezas."]
+	quest.771A6DE31AE81305.quest_desc: ["Dificultad: 3 de 5, difícil", "Ventajas: una hoja; caravanas de los Fremen", "Desventajas: los Harkonnen y el Emperador te persiguen, pocos amigos", "Para quién: una segunda partida, exploradores", "", "Vendedores de agua y corredores de especia de los polos y las hondonadas, herederos de Esmar Tuek. Sin estandarte, solo ganancia y un código. Los Harkonnen y el Emperador quieren vuestras cabezas."]
 	quest.771A6DE31AE81305.title: "Juramento: los Contrabandistas"
 	quest.7797C6A7EF09050C.quest_desc: ["Una cuota digna de una Gran Casa: cosechadora, carryall y todo el equipo en la arena."]
 	quest.7797C6A7EF09050C.title: "El gran convoy"

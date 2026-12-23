@@ -1,7 +1,10 @@
 {
   "dune.welcome.header": "====== Witamy na Arrakis ======",
   "dune.welcome.guide": "Otwórz Przewodnik po Arrakis (prawy przycisk): woda, czerwie, przyprawa, burze, drużyny. Księga zadań śledzi twoje postępy.",
-  "dune.welcome.oath": "Po katastrofie rozdział „Przysięga” pozwoli ci wybrać stronę: Fremeni, Atrydzi, Harkonnenowie, Corrino, przemytnicy lub Bene Gesserit. Każda ma własną historię.",
+  "dune.welcome.oath": "Najpierw otwórz księgę zadań na rozdziale „Przysięga” i wybierz stronę: Fremeni, Atrydzi, Harkonnenowie, Corrino, przemytnicy lub Bene Gesserit. Każda ma własną historię.",
+  "dune.wait.safe": "W pobliżu wraku nic ci nie grozi, dopóki nie złożysz przysięgi: ani pragnienie, ani upał, ani czerw. Nie spiesz się.",
+  "dune.wait.propose": "Wciąż się wahasz? Ród Atreidów to najłatwiejszy początek. Wybór należy do ciebie: księga zadań, rozdział „Przysięga”.",
+  "dune.wait.left": "Oddalasz się od wraku bez przysięgi: pustynia nie jest już bezpieczna.",
   "dune.welcome.subtitle": "Diuna, planeta piasków",
   "dune.welcome.arrived": "Na Arrakis właśnie przybył: %s.",
   "dune.welcome.back": "Znów na Arrakis.",

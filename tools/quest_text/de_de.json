@@ -19,31 +19,76 @@
  "c00s": "Der Eid",
  "c00s/o_info": [
   "Sechs Wege",
-  "Sechs Mächte kämpfen um Arrakis. Schwört EINER die Treue: Euer Eid öffnet ihre Geschichte und schließt die anderen. Fremen, Atreides, Harkonnen, Corrino, Schmuggler oder Bene Gesserit."
+  [
+   "Sechs Mächte kämpfen um Arrakis. Schwört EINER die Treue: Euer Eid öffnet ihre Geschichte und schließt die anderen. Fremen, Atreides, Harkonnen, Corrino, Schmuggler oder Bene Gesserit.",
+   "Lass dir Zeit: In der Nähe des Wracks kann dir nichts geschehen, bis du geschworen hast."
+  ]
  ],
  "c00s/o_fremen": [
   "Eid: Die Fremen",
-  "Das freie Volk der Wüste. Stilgar, Naib des Sietch Tabr, hütet das Geheimnis des Wassers und Shai-Huluds. Die Fremen erwarten den Lisan al-Gaib, den, der Arrakis verändern wird. Du beginnst als Freund des Sietch (+15)."
+  [
+   "Schwierigkeit: 4 von 5, sehr schwer",
+   "Vorteile: ein Literjon; Karawanen der Atreides und der Schmuggler",
+   "Nachteile: keine Waffe zu Beginn, die Harkonnen und der Imperator jagen dich",
+   "Für wen: alle, die das Modpack kennen",
+   "",
+   "Das freie Volk der Wüste. Stilgar, Naib des Sietch Tabr, hütet das Geheimnis des Wassers und Shai-Huluds. Die Fremen erwarten den Lisan al-Gaib, den, der Arrakis verändern wird. Du beginnst als Freund des Sietch (+15)."
+  ]
  ],
  "c00s/o_atreides": [
   "Eid: Haus Atreides",
-  "Herzog Leto erhielt Arrakis vom Imperator: ein vergiftetes Geschenk. Haltet mit Thufir Hawat, Gurney Halleck und Duncan Idaho Arrakeen und gewinnt das Vertrauen der Fremen."
+  [
+   "Schwierigkeit: 1 von 5, leicht",
+   "Vorteile: ein Schwert; Karawanen der Fremen, der Schmuggler und der Bene Gesserit",
+   "Nachteile: die Harkonnen und der Imperator greifen dich an",
+   "Für wen: ein erstes Spiel, allein oder in der Gruppe",
+   "",
+   "Herzog Leto erhielt Arrakis vom Imperator: ein vergiftetes Geschenk. Haltet mit Thufir Hawat, Gurney Halleck und Duncan Idaho Arrakeen und gewinnt das Vertrauen der Fremen."
+  ]
  ],
  "c00s/o_harkonnen": [
   "Eid: Haus Harkonnen",
-  "Baron Vladimir Harkonnen will Arrakis und sein Spice um jeden Preis zurückerobern. Die Fremen werden dich hassen (-50): Ihre Karawanen kommen nicht mehr."
+  [
+   "Schwierigkeit: 2 von 5, normal",
+   "Vorteile: eine Pistole von Anfang an; Karawanen des Imperators",
+   "Nachteile: Fremen, Atreides und Schmuggler sind deine Feinde",
+   "Für wen: Kämpfer",
+   "",
+   "Baron Vladimir Harkonnen will Arrakis und sein Spice um jeden Preis zurückerobern. Die Fremen werden dich hassen (-50): Ihre Karawanen kommen nicht mehr."
+  ]
  ],
  "c00s/o_corrino": [
   "Eid: Haus Corrino",
-  "Der Padischah-Imperator herrscht durch die Furcht vor seinen Sardaukar. Dient dem Goldenen Löwenthron und lasst das Gewürz fließen. Harkonnen sind Verbündete; Atreides, Fremen und Schmuggler sind Feinde."
+  [
+   "Schwierigkeit: 2 von 5, normal",
+   "Vorteile: eine Sardaukar-Klinge; Karawanen der Harkonnen und der Bene Gesserit",
+   "Nachteile: Atreides, Fremen und Schmuggler bleiben dir verschlossen",
+   "Für wen: alle, die Macht und den Hof mögen",
+   "",
+   "Der Padischah-Imperator herrscht durch die Furcht vor seinen Sardaukar. Dient dem Goldenen Löwenthron und lasst das Gewürz fließen. Harkonnen sind Verbündete; Atreides, Fremen und Schmuggler sind Feinde."
+  ]
  ],
  "c00s/o_smugglers": [
   "Eid: Die Schmuggler",
-  "Wasserhändler und Gewürzläufer der Pole und Senken in der Linie von Esmar Tuek. Kein Banner, nur Gewinn und ein Kodex. Harkonnen und Imperator wollen eure Köpfe."
+  [
+   "Schwierigkeit: 3 von 5, schwer",
+   "Vorteile: eine Klinge; Karawanen der Fremen",
+   "Nachteile: die Harkonnen und der Imperator jagen dich, wenige Freunde",
+   "Für wen: ein zweites Spiel, Entdecker",
+   "",
+   "Wasserhändler und Gewürzläufer der Pole und Senken in der Linie von Esmar Tuek. Kein Banner, nur Gewinn und ein Kodex. Harkonnen und Imperator wollen eure Köpfe."
+  ]
  ],
  "c00s/o_bene_gesserit": [
   "Eid: Die Bene Gesserit",
-  "Die Schwesternschaft arbeitet seit Generationen an einer Blutlinie und hat Legenden beim Wüstenvolk gesät. Keine Feinde, kein offener Krieg: Geduld, Stimme und Gift."
+  [
+   "Schwierigkeit: 3 von 5, schwer",
+   "Vorteile: keine Feinde; Karawanen der Fremen, der Atreides und des Imperators",
+   "Nachteile: keine Verbündeten",
+   "Für wen: alle, die Kämpfe meiden",
+   "",
+   "Die Schwesternschaft arbeitet seit Generationen an einer Blutlinie und hat Legenden beim Wüstenvolk gesät. Keine Feinde, kein offener Krieg: Geduld, Stimme und Gift."
+  ]
  ],
  "c01": "Wasser ist Leben",
  "c01/literjon": [

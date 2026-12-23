@@ -1,7 +1,10 @@
 {
   "dune.welcome.header": "====== Welcome to Arrakis ======",
   "dune.welcome.guide": "Open the Arrakis Guide (right click): water, worms, spice, storms, teams. The quest book follows your progress.",
-  "dune.welcome.oath": "After the crash, the chapter \"The Oath\" will let you choose your side: Fremen, Atreides, Harkonnen, Corrino, Smugglers or Bene Gesserit. Each has its own story.",
+  "dune.welcome.oath": "First, open the quest book at the chapter \"The Oath\" and choose your side: Fremen, Atreides, Harkonnen, Corrino, Smugglers or Bene Gesserit. Each has its own story.",
+  "dune.wait.safe": "You are safe near the wreck until you swear your oath: no thirst, no heat, no worm. Take your time.",
+  "dune.wait.propose": "Still undecided? House Atreides is the easiest start. The choice is yours, in the quest book, chapter \"The Oath\".",
+  "dune.wait.left": "You are leaving the wreck without an oath: the desert is no longer safe.",
   "dune.welcome.subtitle": "Dune, the planet of sands",
   "dune.welcome.arrived": "%s has just arrived on Arrakis.",
   "dune.welcome.back": "Back on Arrakis.",

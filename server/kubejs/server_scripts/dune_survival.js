@@ -45,7 +45,7 @@ const WORM_REST = 1200 // one worm per player and per minute
 let wormPending = {} // uuid -> true while a worm is on its way or has just struck
 function callWorm(player, dist) {
   const k = String(player.uuid), server = player.server, dim = String(player.level.dimension)
-  if (wormPending[k]) return
+  if (wormPending[k] || awaitingOath(player)) return
   wormPending[k] = true
   player.tell(TR('surv.worm_near').color('red'))
   const rumble = v => {
@@ -164,7 +164,7 @@ function sandRhythm(p, t) {
   const st = rhythm[k] || (rhythm[k] = { x: p.x, z: p.z, ang: null, noise: 0, warned: false })
   const dx = p.x - st.x, dz = p.z - st.z, dist = Math.sqrt(dx * dx + dz * dz)
   st.x = p.x; st.z = p.z
-  if (wormPending[k]) { st.noise = 0; st.ang = null; st.warned = false; return }
+  if (wormPending[k] || awaitingOath(p)) { st.noise = 0; st.ang = null; st.warned = false; return }
   if (!onSand(p)) { st.noise = Math.max(0, st.noise - 2); st.ang = null; return }
   let n = 0
   if (dist < 0.5) n = -2
@@ -202,7 +202,7 @@ ServerEvents.tick(e => {
     } else if (id == 'dune:drum_sand' && !p.isCrouching()) {
       soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.note_block.basedrum', 'blocks', 2, 0.5)
       let k = String(p.uuid)
-      if (!wormPending[k] && (!drumCd[k] || t - drumCd[k] > 1200)) {
+      if (!wormPending[k] && !awaitingOath(p) && (!drumCd[k] || t - drumCd[k] > 1200)) {
         drumCd[k] = t
         p.tell(TR('surv.drum').color('red'))
         callWorm(p, 45)

@@ -1,7 +1,10 @@
 {
   "dune.welcome.header": "====== Willkommen auf Arrakis ======",
   "dune.welcome.guide": "Öffne den Arrakis-Führer (Rechtsklick): Wasser, Würmer, Spice, Stürme, Teams. Das Questbuch folgt deinem Fortschritt.",
-  "dune.welcome.oath": "Nach dem Absturz lässt dich das Kapitel \"Der Eid\" deine Seite wählen: Fremen, Atreides, Harkonnen, Corrino, Schmuggler oder Bene Gesserit. Jede hat ihre eigene Geschichte.",
+  "dune.welcome.oath": "Öffne zuerst das Questbuch beim Kapitel \"Der Eid\" und wähle deine Seite: Fremen, Atreides, Harkonnen, Corrino, Schmuggler oder Bene Gesserit. Jede hat ihre eigene Geschichte.",
+  "dune.wait.safe": "In der Nähe des Wracks bist du sicher, bis du deinen Eid schwörst: kein Durst, keine Hitze, kein Wurm. Lass dir Zeit.",
+  "dune.wait.propose": "Noch unentschlossen? Haus Atreides ist der leichteste Start. Du entscheidest, im Questbuch, Kapitel \"Der Eid\".",
+  "dune.wait.left": "Du verlässt das Wrack ohne Eid: Die Wüste ist nicht mehr sicher.",
   "dune.welcome.subtitle": "Dune, der Wüstenplanet",
   "dune.welcome.arrived": "%s ist gerade auf Arrakis angekommen.",
   "dune.welcome.back": "Zurück auf Arrakis.",

@@ -19,31 +19,76 @@
  "c00s": "The Oath",
  "c00s/o_info": [
   "Six Paths",
-  "Six powers fight for Arrakis. Swear to ONE: your oath opens its story and closes the others. Fremen, Atreides, Harkonnen, Corrino, Smugglers or Bene Gesserit."
+  [
+   "Six powers fight for Arrakis. Swear to ONE: your oath opens its story and closes the others. Fremen, Atreides, Harkonnen, Corrino, Smugglers or Bene Gesserit.",
+   "Take your time: near the wreck, nothing can hurt you until you have sworn."
+  ]
  ],
  "c00s/o_fremen": [
   "Oath: The Fremen",
-  "The free people of the desert. Stilgar, naib of Sietch Tabr, keeps the secret of water and of Shai-Hulud. The Fremen await the Lisan al-Gaib, the one who will change Arrakis. You start as Friend of the Sietch (+15)."
+  [
+   "Difficulty: 4 of 5, very hard",
+   "Advantages: a literjon; caravans from the Atreides and the Smugglers",
+   "Handicaps: no weapon at the start, the Harkonnen and the Emperor hunt you",
+   "For whom: those who know the pack",
+   "",
+   "The free people of the desert. Stilgar, naib of Sietch Tabr, keeps the secret of water and of Shai-Hulud. The Fremen await the Lisan al-Gaib, the one who will change Arrakis. You start as Friend of the Sietch (+15)."
+  ]
  ],
  "c00s/o_atreides": [
   "Oath: House Atreides",
-  "Duke Leto received Arrakis from the Emperor: a poisoned gift. With Thufir Hawat, Gurney Halleck and Duncan Idaho, hold Arrakeen and win the trust of the Fremen."
+  [
+   "Difficulty: 1 of 5, easy",
+   "Advantages: a sword; caravans from the Fremen, the Smugglers and the Bene Gesserit",
+   "Handicaps: the Harkonnen and the Emperor attack you",
+   "For whom: a first game, alone or in a group",
+   "",
+   "Duke Leto received Arrakis from the Emperor: a poisoned gift. With Thufir Hawat, Gurney Halleck and Duncan Idaho, hold Arrakeen and win the trust of the Fremen."
+  ]
  ],
  "c00s/o_harkonnen": [
   "Oath: House Harkonnen",
-  "Baron Vladimir Harkonnen wants to retake Arrakis and its spice at any price. The Fremen will hate you (-50): their caravans will no longer come."
+  [
+   "Difficulty: 2 of 5, normal",
+   "Advantages: a pistol from the start; caravans from the Emperor",
+   "Handicaps: the Fremen, the Atreides and the Smugglers are your enemies",
+   "For whom: fighters",
+   "",
+   "Baron Vladimir Harkonnen wants to retake Arrakis and its spice at any price. The Fremen will hate you (-50): their caravans will no longer come."
+  ]
  ],
  "c00s/o_corrino": [
   "Oath: House Corrino",
-  "The Padishah Emperor rules through fear of his Sardaukar. Serve the Golden Lion throne and keep the spice flowing. Harkonnen are allies; Atreides, Fremen and Smugglers are enemies."
+  [
+   "Difficulty: 2 of 5, normal",
+   "Advantages: a Sardaukar blade; caravans from the Harkonnen and the Bene Gesserit",
+   "Handicaps: the Atreides, the Fremen and the Smugglers are closed to you",
+   "For whom: those who like power and the court",
+   "",
+   "The Padishah Emperor rules through fear of his Sardaukar. Serve the Golden Lion throne and keep the spice flowing. Harkonnen are allies; Atreides, Fremen and Smugglers are enemies."
+  ]
  ],
  "c00s/o_smugglers": [
   "Oath: The Smugglers",
-  "Water sellers and spice runners of the pole and the sinks, in the line of Esmar Tuek. No banner, only profit and a code. The Harkonnen and the Emperor want your heads."
+  [
+   "Difficulty: 3 of 5, hard",
+   "Advantages: a blade; caravans from the Fremen",
+   "Handicaps: the Harkonnen and the Emperor hunt you, few friends",
+   "For whom: a second game, explorers",
+   "",
+   "Water sellers and spice runners of the pole and the sinks, in the line of Esmar Tuek. No banner, only profit and a code. The Harkonnen and the Emperor want your heads."
+  ]
  ],
  "c00s/o_bene_gesserit": [
   "Oath: The Bene Gesserit",
-  "The Sisterhood has worked for generations on a bloodline and planted legends among the desert people. No enemies, no open war: patience, voice and poison."
+  [
+   "Difficulty: 3 of 5, hard",
+   "Advantages: no enemy; caravans from the Fremen, the Atreides and the Emperor",
+   "Handicaps: no ally",
+   "For whom: those who avoid fights",
+   "",
+   "The Sisterhood has worked for generations on a bloodline and planted legends among the desert people. No enemies, no open war: patience, voice and poison."
+  ]
  ],
  "c01": "Water Is Life",
  "c01/literjon": [

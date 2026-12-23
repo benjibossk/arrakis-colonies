@@ -19,31 +19,76 @@
  "c00s": "Il Giuramento",
  "c00s/o_info": [
   "Sei vie",
-  "Sei potenze si contendono Arrakis. Giurate fedeltà a UNA sola: il giuramento apre la sua storia e chiude le altre. Fremen, Atreides, Harkonnen, Corrino, Contrabbandieri o Bene Gesserit."
+  [
+   "Sei potenze si contendono Arrakis. Giurate fedeltà a UNA sola: il giuramento apre la sua storia e chiude le altre. Fremen, Atreides, Harkonnen, Corrino, Contrabbandieri o Bene Gesserit.",
+   "Prenditi il tuo tempo: vicino al relitto nulla può ferirti finché non hai giurato."
+  ]
  ],
  "c00s/o_fremen": [
   "Giuramento: i Fremen",
-  "Il libero popolo del deserto. Stilgar, naib del Sietch Tabr, custodisce il segreto dell'acqua e di Shai-Hulud. I Fremen attendono il Lisan al-Gaib, colui che cambierà Arrakis. Inizi come Amico del Sietch (+15)."
+  [
+   "Difficoltà: 4 su 5, molto difficile",
+   "Vantaggi: un literjon; carovane degli Atreides e dei contrabbandieri",
+   "Svantaggi: nessuna arma all'inizio, gli Harkonnen e l'Imperatore ti danno la caccia",
+   "Per chi: chi conosce il modpack",
+   "",
+   "Il libero popolo del deserto. Stilgar, naib del Sietch Tabr, custodisce il segreto dell'acqua e di Shai-Hulud. I Fremen attendono il Lisan al-Gaib, colui che cambierà Arrakis. Inizi come Amico del Sietch (+15)."
+  ]
  ],
  "c00s/o_atreides": [
   "Giuramento: Casa Atreides",
-  "Il Duca Leto ha ricevuto Arrakis dall'Imperatore: un dono avvelenato. Con Thufir Hawat, Gurney Halleck e Duncan Idaho, difendi Arrakeen e conquista la fiducia dei Fremen."
+  [
+   "Difficoltà: 1 su 5, facile",
+   "Vantaggi: una spada; carovane dei Fremen, dei contrabbandieri e delle Bene Gesserit",
+   "Svantaggi: gli Harkonnen e l'Imperatore ti attaccano",
+   "Per chi: una prima partita, da soli o in gruppo",
+   "",
+   "Il Duca Leto ha ricevuto Arrakis dall'Imperatore: un dono avvelenato. Con Thufir Hawat, Gurney Halleck e Duncan Idaho, difendi Arrakeen e conquista la fiducia dei Fremen."
+  ]
  ],
  "c00s/o_harkonnen": [
   "Giuramento: Casa Harkonnen",
-  "Il Barone Vladimir Harkonnen vuole riprendere Arrakis e la sua spezia a qualsiasi costo. I Fremen ti odieranno (-50): le loro carovane non verranno più."
+  [
+   "Difficoltà: 2 su 5, normale",
+   "Vantaggi: una pistola fin dall'inizio; carovane dell'Imperatore",
+   "Svantaggi: Fremen, Atreides e contrabbandieri sono tuoi nemici",
+   "Per chi: i combattenti",
+   "",
+   "Il Barone Vladimir Harkonnen vuole riprendere Arrakis e la sua spezia a qualsiasi costo. I Fremen ti odieranno (-50): le loro carovane non verranno più."
+  ]
  ],
  "c00s/o_corrino": [
   "Giuramento: Casa Corrino",
-  "L'imperatore Padishah regna col terrore dei suoi Sardaukar. Servite il trono del Leone d'oro e fate scorrere la spezia. Gli Harkonnen sono alleati; Atreides, Fremen e Contrabbandieri sono nemici."
+  [
+   "Difficoltà: 2 su 5, normale",
+   "Vantaggi: una lama Sardaukar; carovane degli Harkonnen e delle Bene Gesserit",
+   "Svantaggi: Atreides, Fremen e contrabbandieri ti sono preclusi",
+   "Per chi: chi ama il potere e la corte",
+   "",
+   "L'imperatore Padishah regna col terrore dei suoi Sardaukar. Servite il trono del Leone d'oro e fate scorrere la spezia. Gli Harkonnen sono alleati; Atreides, Fremen e Contrabbandieri sono nemici."
+  ]
  ],
  "c00s/o_smugglers": [
   "Giuramento: i Contrabbandieri",
-  "Mercanti d'acqua e corrieri di spezia dei poli e delle conche, nel solco di Esmar Tuek. Nessuno stendardo, solo guadagno e un codice. Harkonnen e Imperatore vogliono le vostre teste."
+  [
+   "Difficoltà: 3 su 5, difficile",
+   "Vantaggi: una lama; carovane dei Fremen",
+   "Svantaggi: gli Harkonnen e l'Imperatore ti danno la caccia, pochi amici",
+   "Per chi: una seconda partita, gli esploratori",
+   "",
+   "Mercanti d'acqua e corrieri di spezia dei poli e delle conche, nel solco di Esmar Tuek. Nessuno stendardo, solo guadagno e un codice. Harkonnen e Imperatore vogliono le vostre teste."
+  ]
  ],
  "c00s/o_bene_gesserit": [
   "Giuramento: le Bene Gesserit",
-  "La Sorellanza lavora da generazioni a una linea di sangue e ha seminato leggende tra la gente del deserto. Nessun nemico, nessuna guerra aperta: pazienza, voce e veleno."
+  [
+   "Difficoltà: 3 su 5, difficile",
+   "Vantaggi: nessun nemico; carovane dei Fremen, degli Atreides e dell'Imperatore",
+   "Svantaggi: nessun alleato",
+   "Per chi: chi evita i combattimenti",
+   "",
+   "La Sorellanza lavora da generazioni a una linea di sangue e ha seminato leggende tra la gente del deserto. Nessun nemico, nessuna guerra aperta: pazienza, voce e veleno."
+  ]
  ],
  "c01": "L'acqua è vita",
  "c01/literjon": [

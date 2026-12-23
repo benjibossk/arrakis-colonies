@@ -43,7 +43,7 @@
 	quest.0EA1515E4F7708DF.title: "Rozbić obóz"
 	quest.0F7BF1D797C09909.quest_desc: ["Deszcz, morze i zielone klify: dom, który opuścili Atrydzi. Postawcie tam stopę."]
 	quest.0F7BF1D797C09909.title: "Kaladan"
-	quest.11BB28ACE300213D.quest_desc: ["Zgromadzenie od pokoleń pracuje nad linią krwi i zasiało legendy wśród ludu pustyni. Bez wrogów i otwartej wojny: cierpliwość, głos i trucizna."]
+	quest.11BB28ACE300213D.quest_desc: ["Trudność: 3 z 5, trudna", "Zalety: brak wrogów; karawany Fremenów, Atrydów i Imperatora", "Wady: brak sojuszników", "Dla kogo: dla tych, którzy unikają walki", "", "Zgromadzenie od pokoleń pracuje nad linią krwi i zasiało legendy wśród ludu pustyni. Bez wrogów i otwartej wojny: cierpliwość, głos i trucizna."]
 	quest.11BB28ACE300213D.title: "Przysięga: Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Przenieś wodę z łapacza wiatru do upraw."]
 	quest.1231C0C63144D523.title: "Pompa i zbiornik"
@@ -89,7 +89,7 @@
 	quest.25ED37DA386A1716.title: "Pierścienie wody"
 	quest.26A6E8BED1AAE7C7.quest_desc: ["Wierni księciu wciąż mają obozy na pustyni. Zniszczcie straż i kapitana."]
 	quest.26A6E8BED1AAE7C7.title: "Problem Atrydów"
-	quest.26F659912D7A1040.quest_desc: ["Wolny lud pustyni. Stilgar, naib Siczy Tabr, strzeże tajemnicy wody i Shai-Huluda. Fremeni czekają na Lisan al-Gaiba, tego, który odmieni Arrakis. Zaczynasz jako Przyjaciel Siczy (+15)."]
+	quest.26F659912D7A1040.quest_desc: ["Trudność: 4 z 5, bardzo trudna", "Zalety: literjon; karawany Atrydów i przemytników", "Wady: brak broni na początku, ścigają cię Harkonnenowie i Imperator", "Dla kogo: dla tych, którzy znają modpack", "", "Wolny lud pustyni. Stilgar, naib Siczy Tabr, strzeże tajemnicy wody i Shai-Huluda. Fremeni czekają na Lisan al-Gaiba, tego, który odmieni Arrakis. Zaczynasz jako Przyjaciel Siczy (+15)."]
 	quest.26F659912D7A1040.title: "Przysięga: Fremeni"
 	quest.27136BDC7CD1F219.quest_desc: ["Zakon jest najważniejszy: zapewnijcie Matkom przyprawę. Wybierzcie tę drogę albo drugą."]
 	quest.27136BDC7CD1F219.title: "Interes Zgromadzenia"
@@ -113,7 +113,7 @@
 	quest.341A8F633D394AB8.title: "Narada"
 	quest.348B242C56F9003D.quest_desc: ["Część żołnierzy księcia uciekła w piaski. Wytropcie włóczników z ich obozów."]
 	quest.348B242C56F9003D.title: "Żadnego Atrydy"
-	quest.35335908BEAF13D9.quest_desc: ["Książę Leto otrzymał Arrakis od Imperatora: zatruty dar. Z Thufirem Hawatem, Gurneyem Halleckiem i Duncanem Idaho utrzymaj Arrakeen i zdobądź zaufanie Fremenów."]
+	quest.35335908BEAF13D9.quest_desc: ["Trudność: 1 z 5, łatwa", "Zalety: miecz; karawany Fremenów, przemytników i Bene Gesserit", "Wady: atakują cię Harkonnenowie i Imperator", "Dla kogo: na pierwszą grę, solo lub w grupie", "", "Książę Leto otrzymał Arrakis od Imperatora: zatruty dar. Z Thufirem Hawatem, Gurneyem Halleckiem i Duncanem Idaho utrzymaj Arrakeen i zdobądź zaufanie Fremenów."]
 	quest.35335908BEAF13D9.title: "Przysięga: Ród Atreidów"
 	quest.3777A45EDA08D365.quest_desc: ["Książę chce sojuszu z potęgą pustyni. Duncan zamieszkał w siczy: ofiarujcie Fremenom wodę."]
 	quest.3777A45EDA08D365.title: "Duncan Idaho wśród Fremenów"
@@ -143,7 +143,7 @@
 	quest.43AB77D6BD67D68D.title: "Próba"
 	quest.46A2113649BA3F89.quest_desc: ["Zbudujcie razem łapacz wiatru: skrapla wilgoć z powietrza. To serce obozu drużyny."]
 	quest.46A2113649BA3F89.title: "Łapacz wiatru"
-	quest.46C23584AD4D3127.quest_desc: ["Padyszach Imperator rządzi strachem przed sardaukarami. Służcie Tronowi Złotego Lwa i niech przyprawa płynie. Harkonnenowie to sojusznicy; Atrydzi, Fremeni i Przemytnicy to wrogowie."]
+	quest.46C23584AD4D3127.quest_desc: ["Trudność: 2 z 5, normalna", "Zalety: ostrze Sardaukarów; karawany Harkonnenów i Bene Gesserit", "Wady: Atrydzi, Fremeni i przemytnicy są dla ciebie zamknięci", "Dla kogo: dla tych, którzy lubią władzę i dwór", "", "Padyszach Imperator rządzi strachem przed sardaukarami. Służcie Tronowi Złotego Lwa i niech przyprawa płynie. Harkonnenowie to sojusznicy; Atrydzi, Fremeni i Przemytnicy to wrogowie."]
 	quest.46C23584AD4D3127.title: "Przysięga: ród Corrino"
 	quest.4BA1C86E8D1278FA.quest_desc: ["Czerw podąża za wibracjami. Stukacz odciąga go od ciebie."]
 	quest.4BA1C86E8D1278FA.title: "Stukacz"
@@ -171,7 +171,7 @@
 	quest.522E67C6FC49A3AF.title: "Ukryty skarb"
 	quest.524461CDE1B45518.quest_desc: ["Gurney marnie śpiewa o wojnie, a dobrze jej uczy: tarcza odbija szybki cios, więc wasze ostrze musi nadejść cierpliwie. Przynieście tarczę i miecz."]
 	quest.524461CDE1B45518.title: "Lekcje Gurneya Hallecka"
-	quest.52EC49A887FDB1B3.quest_desc: ["Sześć potęg walczy o Arrakis. Przysięgnijcie wierność TYLKO JEDNEJ: przysięga otwiera jej historię i zamyka pozostałe. Fremeni, Atrydzi, Harkonnenowie, Corrino, Przemytnicy albo Bene Gesserit."]
+	quest.52EC49A887FDB1B3.quest_desc: ["Sześć potęg walczy o Arrakis. Przysięgnijcie wierność TYLKO JEDNEJ: przysięga otwiera jej historię i zamyka pozostałe. Fremeni, Atrydzi, Harkonnenowie, Corrino, Przemytnicy albo Bene Gesserit.", "Nie spiesz się: w pobliżu wraku nic cię nie zrani, dopóki nie złożysz przysięgi."]
 	quest.52EC49A887FDB1B3.title: "Sześć dróg"
 	quest.54F1CDF697D42CEB.quest_desc: ["Sardaukarzy nie noszą swoich barw, gdy walczą dla Barona. Znajdźcie obóz Corrino i powalcie straż wraz z dowódcą."]
 	quest.54F1CDF697D42CEB.title: "Postrach Imperatora"
@@ -191,7 +191,7 @@
 	quest.61923CE29F455CF7.title: "Ujeżdżaj Shai-Huluda"
 	quest.623632696D95576A.quest_desc: ["Spaczony mentat Barona chce skończyć z przemytnikami handlującymi z Fremenami. Znajdźcie ich obóz i wybijcie ich."]
 	quest.623632696D95576A.title: "Piter de Vries"
-	quest.63857FF6B1E52720.quest_desc: ["Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremeni będą cię nienawidzić (-50): ich karawany już nie przybędą."]
+	quest.63857FF6B1E52720.quest_desc: ["Trudność: 2 z 5, normalna", "Zalety: pistolet od początku; karawany Imperatora", "Wady: Fremeni, Atrydzi i przemytnicy to twoi wrogowie", "Dla kogo: dla wojowników", "", "Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremeni będą cię nienawidzić (-50): ich karawany już nie przybędą."]
 	quest.63857FF6B1E52720.title: "Przysięga: Ród Harkonnenów"
 	quest.648D47A06BC0E10A.quest_desc: ["Przyjmuje was Matka Wielebna. Odhaczcie, gdy drużyna zbierze się w spokoju, by wysłuchać zadania."]
 	quest.648D47A06BC0E10A.title: "Dom kapitulny"
@@ -231,7 +231,7 @@
 	quest.7430BDEA390E016B.title: "Plastal"
 	quest.744BD355C84F3DB2.quest_desc: ["Zgromadźcie dużo przyprawy i wdychajcie ją razem."]
 	quest.744BD355C84F3DB2.title: "Przyprawowy trans"
-	quest.771A6DE31AE81305.quest_desc: ["Handlarze wodą i przewoźnicy przyprawy z biegunów i niecek, w tradycji Esmara Tueka. Bez sztandaru, tylko zysk i kodeks. Harkonnenowie i Imperator chcą waszych głów."]
+	quest.771A6DE31AE81305.quest_desc: ["Trudność: 3 z 5, trudna", "Zalety: ostrze; karawany Fremenów", "Wady: ścigają cię Harkonnenowie i Imperator, niewielu przyjaciół", "Dla kogo: na drugą grę, dla odkrywców", "", "Handlarze wodą i przewoźnicy przyprawy z biegunów i niecek, w tradycji Esmara Tueka. Bez sztandaru, tylko zysk i kodeks. Harkonnenowie i Imperator chcą waszych głów."]
 	quest.771A6DE31AE81305.title: "Przysięga: Przemytnicy"
 	quest.7797C6A7EF09050C.quest_desc: ["Kontyngent godny Wielkiego Rodu: żniwiarka, carryall i cała drużyna na piasku."]
 	quest.7797C6A7EF09050C.title: "Wielki konwój"

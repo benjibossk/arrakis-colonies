@@ -6,11 +6,11 @@
 	icon: { id: "dunemm:crysknife" }
 	id: "354724E76B83927B"
 	images: [ ]
-	order_index: 1
+	order_index: 0
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["6BA6F925F3DA7668"]
+			dependencies: []
 			icon: { count: 1, id: "dunemm:crysknife" }
 			id: "52EC49A887FDB1B3"
 			rewards: [ ]

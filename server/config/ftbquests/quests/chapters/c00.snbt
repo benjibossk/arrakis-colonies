@@ -6,11 +6,12 @@
 	icon: { id: "dunemm:arrakis_sandstone" }
 	id: "3B5DD82A1C756A44"
 	images: [ ]
-	order_index: 0
+	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: []
+			dependencies: ["26F659912D7A1040", "35335908BEAF13D9", "63857FF6B1E52720", "46C23584AD4D3127", "771A6DE31AE81305", "11BB28ACE300213D"]
+			dependency_requirement: "one_completed"
 			id: "4BBDF8B95D80CDBA"
 			rewards: [
 				{ count: 8, id: "7FF9274F096363D3", item: { count: 1, id: "minecraft:bread" }, type: "item" }

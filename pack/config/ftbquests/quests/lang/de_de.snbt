@@ -43,7 +43,7 @@
 	quest.0EA1515E4F7708DF.title: "Ein Lager brechen"
 	quest.0F7BF1D797C09909.quest_desc: ["Regen, Meer und grüne Klippen: die Heimat, die die Atreides verließen. Setzt einen Fuß darauf."]
 	quest.0F7BF1D797C09909.title: "Caladan"
-	quest.11BB28ACE300213D.quest_desc: ["Die Schwesternschaft arbeitet seit Generationen an einer Blutlinie und hat Legenden beim Wüstenvolk gesät. Keine Feinde, kein offener Krieg: Geduld, Stimme und Gift."]
+	quest.11BB28ACE300213D.quest_desc: ["Schwierigkeit: 3 von 5, schwer", "Vorteile: keine Feinde; Karawanen der Fremen, der Atreides und des Imperators", "Nachteile: keine Verbündeten", "Für wen: alle, die Kämpfe meiden", "", "Die Schwesternschaft arbeitet seit Generationen an einer Blutlinie und hat Legenden beim Wüstenvolk gesät. Keine Feinde, kein offener Krieg: Geduld, Stimme und Gift."]
 	quest.11BB28ACE300213D.title: "Eid: Die Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Leite das Wasser von der Windfalle zu den Feldern."]
 	quest.1231C0C63144D523.title: "Pumpe und Tank"
@@ -89,7 +89,7 @@
 	quest.25ED37DA386A1716.title: "Wasserringe"
 	quest.26A6E8BED1AAE7C7.quest_desc: ["Die Getreuen des Herzogs halten noch Lager in der Wüste. Vernichtet Wache und Hauptmann."]
 	quest.26A6E8BED1AAE7C7.title: "Das Problem Atreides"
-	quest.26F659912D7A1040.quest_desc: ["Das freie Volk der Wüste. Stilgar, Naib des Sietch Tabr, hütet das Geheimnis des Wassers und Shai-Huluds. Die Fremen erwarten den Lisan al-Gaib, den, der Arrakis verändern wird. Du beginnst als Freund des Sietch (+15)."]
+	quest.26F659912D7A1040.quest_desc: ["Schwierigkeit: 4 von 5, sehr schwer", "Vorteile: ein Literjon; Karawanen der Atreides und der Schmuggler", "Nachteile: keine Waffe zu Beginn, die Harkonnen und der Imperator jagen dich", "Für wen: alle, die das Modpack kennen", "", "Das freie Volk der Wüste. Stilgar, Naib des Sietch Tabr, hütet das Geheimnis des Wassers und Shai-Huluds. Die Fremen erwarten den Lisan al-Gaib, den, der Arrakis verändern wird. Du beginnst als Freund des Sietch (+15)."]
 	quest.26F659912D7A1040.title: "Eid: Die Fremen"
 	quest.27136BDC7CD1F219.quest_desc: ["Der Orden geht vor: Sichert den Müttern Gewürz. Wählt diesen Weg oder den anderen."]
 	quest.27136BDC7CD1F219.title: "Das Interesse der Schwesternschaft"
@@ -113,7 +113,7 @@
 	quest.341A8F633D394AB8.title: "Der Rat"
 	quest.348B242C56F9003D.quest_desc: ["Einige Soldaten des Herzogs sind in den Sand entkommen. Stellt die Speerträger ihrer Lager."]
 	quest.348B242C56F9003D.title: "Kein Atreides bleibt"
-	quest.35335908BEAF13D9.quest_desc: ["Herzog Leto erhielt Arrakis vom Imperator: ein vergiftetes Geschenk. Haltet mit Thufir Hawat, Gurney Halleck und Duncan Idaho Arrakeen und gewinnt das Vertrauen der Fremen."]
+	quest.35335908BEAF13D9.quest_desc: ["Schwierigkeit: 1 von 5, leicht", "Vorteile: ein Schwert; Karawanen der Fremen, der Schmuggler und der Bene Gesserit", "Nachteile: die Harkonnen und der Imperator greifen dich an", "Für wen: ein erstes Spiel, allein oder in der Gruppe", "", "Herzog Leto erhielt Arrakis vom Imperator: ein vergiftetes Geschenk. Haltet mit Thufir Hawat, Gurney Halleck und Duncan Idaho Arrakeen und gewinnt das Vertrauen der Fremen."]
 	quest.35335908BEAF13D9.title: "Eid: Haus Atreides"
 	quest.3777A45EDA08D365.quest_desc: ["Der Herzog will ein Bündnis mit der Macht der Wüste. Duncan zieht in den Sietch: Bietet den Fremen Wasser an."]
 	quest.3777A45EDA08D365.title: "Duncan Idaho bei den Fremen"
@@ -143,7 +143,7 @@
 	quest.43AB77D6BD67D68D.title: "Die Prüfung"
 	quest.46A2113649BA3F89.quest_desc: ["Baut gemeinsam eine Windfalle: Sie kondensiert die Feuchtigkeit der Luft. Sie ist das Herz des Teamlagers."]
 	quest.46A2113649BA3F89.title: "Die Windfalle"
-	quest.46C23584AD4D3127.quest_desc: ["Der Padischah-Imperator herrscht durch die Furcht vor seinen Sardaukar. Dient dem Goldenen Löwenthron und lasst das Gewürz fließen. Harkonnen sind Verbündete; Atreides, Fremen und Schmuggler sind Feinde."]
+	quest.46C23584AD4D3127.quest_desc: ["Schwierigkeit: 2 von 5, normal", "Vorteile: eine Sardaukar-Klinge; Karawanen der Harkonnen und der Bene Gesserit", "Nachteile: Atreides, Fremen und Schmuggler bleiben dir verschlossen", "Für wen: alle, die Macht und den Hof mögen", "", "Der Padischah-Imperator herrscht durch die Furcht vor seinen Sardaukar. Dient dem Goldenen Löwenthron und lasst das Gewürz fließen. Harkonnen sind Verbündete; Atreides, Fremen und Schmuggler sind Feinde."]
 	quest.46C23584AD4D3127.title: "Eid: Haus Corrino"
 	quest.4BA1C86E8D1278FA.quest_desc: ["Der Wurm folgt Vibrationen. Ein Thumper lockt ihn von dir weg."]
 	quest.4BA1C86E8D1278FA.title: "Der Thumper"
@@ -171,7 +171,7 @@
 	quest.522E67C6FC49A3AF.title: "Der verborgene Schatz"
 	quest.524461CDE1B45518.quest_desc: ["Gurney singt schlecht vom Krieg und lehrt ihn gut: Der Schild wehrt den raschen Stoß ab, also muss eure Klinge geduldig ankommen. Bringt Schild und Schwert."]
 	quest.524461CDE1B45518.title: "Gurney Hallecks Lektionen"
-	quest.52EC49A887FDB1B3.quest_desc: ["Sechs Mächte kämpfen um Arrakis. Schwört EINER die Treue: Euer Eid öffnet ihre Geschichte und schließt die anderen. Fremen, Atreides, Harkonnen, Corrino, Schmuggler oder Bene Gesserit."]
+	quest.52EC49A887FDB1B3.quest_desc: ["Sechs Mächte kämpfen um Arrakis. Schwört EINER die Treue: Euer Eid öffnet ihre Geschichte und schließt die anderen. Fremen, Atreides, Harkonnen, Corrino, Schmuggler oder Bene Gesserit.", "Lass dir Zeit: In der Nähe des Wracks kann dir nichts geschehen, bis du geschworen hast."]
 	quest.52EC49A887FDB1B3.title: "Sechs Wege"
 	quest.54F1CDF697D42CEB.quest_desc: ["Sardaukar tragen keine Farben, wenn sie für den Baron kämpfen. Findet ein Corrino-Lager und fällt die Wache samt Befehlshaber."]
 	quest.54F1CDF697D42CEB.title: "Der Schrecken des Imperators"
@@ -191,7 +191,7 @@
 	quest.61923CE29F455CF7.title: "Shai-Hulud reiten"
 	quest.623632696D95576A.quest_desc: ["Der verdrehte Mentat des Barons will die Schmuggler loswerden, die an die Fremen verkaufen. Findet ihr Lager und streckt sie nieder."]
 	quest.623632696D95576A.title: "Piter de Vries"
-	quest.63857FF6B1E52720.quest_desc: ["Baron Vladimir Harkonnen will Arrakis und sein Spice um jeden Preis zurückerobern. Die Fremen werden dich hassen (-50): Ihre Karawanen kommen nicht mehr."]
+	quest.63857FF6B1E52720.quest_desc: ["Schwierigkeit: 2 von 5, normal", "Vorteile: eine Pistole von Anfang an; Karawanen des Imperators", "Nachteile: Fremen, Atreides und Schmuggler sind deine Feinde", "Für wen: Kämpfer", "", "Baron Vladimir Harkonnen will Arrakis und sein Spice um jeden Preis zurückerobern. Die Fremen werden dich hassen (-50): Ihre Karawanen kommen nicht mehr."]
 	quest.63857FF6B1E52720.title: "Eid: Haus Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["Eine Ehrwürdige Mutter empfängt euch. Hakt dies ab, sobald sich das Team in Ruhe zum Auftrag versammelt hat."]
 	quest.648D47A06BC0E10A.title: "Das Ordenshaus"
@@ -231,7 +231,7 @@
 	quest.7430BDEA390E016B.title: "Plasstahl"
 	quest.744BD355C84F3DB2.quest_desc: ["Tragt eine große Menge Gewürz zusammen und atmet es als Team gemeinsam ein."]
 	quest.744BD355C84F3DB2.title: "Gewürztrance"
-	quest.771A6DE31AE81305.quest_desc: ["Wasserhändler und Gewürzläufer der Pole und Senken in der Linie von Esmar Tuek. Kein Banner, nur Gewinn und ein Kodex. Harkonnen und Imperator wollen eure Köpfe."]
+	quest.771A6DE31AE81305.quest_desc: ["Schwierigkeit: 3 von 5, schwer", "Vorteile: eine Klinge; Karawanen der Fremen", "Nachteile: die Harkonnen und der Imperator jagen dich, wenige Freunde", "Für wen: ein zweites Spiel, Entdecker", "", "Wasserhändler und Gewürzläufer der Pole und Senken in der Linie von Esmar Tuek. Kein Banner, nur Gewinn und ein Kodex. Harkonnen und Imperator wollen eure Köpfe."]
 	quest.771A6DE31AE81305.title: "Eid: Die Schmuggler"
 	quest.7797C6A7EF09050C.quest_desc: ["Eine Quote, würdig eines Großen Hauses: Erntemaschine, Carryall und das ganze Team draußen im Sand."]
 	quest.7797C6A7EF09050C.title: "Der große Konvoi"

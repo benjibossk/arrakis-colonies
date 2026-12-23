@@ -19,31 +19,76 @@
  "c00s": "Le serment",
  "c00s/o_info": [
   "Six voies",
-  "Six puissances se disputent Arrakis. Jurez fidélité à UNE seule : votre serment ouvre son histoire et ferme les autres. Fremen, Atréides, Harkonnen, Corrino, Contrebandiers ou Bene Gesserit."
+  [
+   "Six puissances se disputent Arrakis. Jurez fidélité à UNE seule : votre serment ouvre son histoire et ferme les autres. Fremen, Atréides, Harkonnen, Corrino, Contrebandiers ou Bene Gesserit.",
+   "Prends ton temps : près de l'épave, rien ne peut te blesser tant que tu n'as pas prêté serment."
+  ]
  ],
  "c00s/o_fremen": [
   "Serment : les Fremen",
-  "Le peuple libre du désert. Stilgar, naib du sietch Tabr, garde le secret de l'eau et de Shai-Hulud. Les Fremen attendent le Lisan al-Gaib, celui qui changera Arrakis. Vous commencez comme Ami du sietch (+15)."
+  [
+   "Difficulté : 4 sur 5, très difficile",
+   "Avantages : un literjon ; des caravanes des Atréides et des contrebandiers",
+   "Handicaps : aucune arme au départ, les Harkonnen et l'Empereur te traquent",
+   "Pour qui : ceux qui connaissent le modpack",
+   "",
+   "Le peuple libre du désert. Stilgar, naib du sietch Tabr, garde le secret de l'eau et de Shai-Hulud. Les Fremen attendent le Lisan al-Gaib, celui qui changera Arrakis. Vous commencez comme Ami du sietch (+15)."
+  ]
  ],
  "c00s/o_atreides": [
   "Serment : Maison Atréides",
-  "Le duc Leto a reçu Arrakis de l'Empereur : un cadeau empoisonné. Avec Thufir Hawat, Gurney Halleck et Duncan Idaho, tenez Arrakeen et gagnez la confiance des Fremen."
+  [
+   "Difficulté : 1 sur 5, facile",
+   "Avantages : une épée ; des caravanes des Fremen, des contrebandiers et du Bene Gesserit",
+   "Handicaps : les Harkonnen et l'Empereur t'attaquent",
+   "Pour qui : une première partie, seul ou en groupe",
+   "",
+   "Le duc Leto a reçu Arrakis de l'Empereur : un cadeau empoisonné. Avec Thufir Hawat, Gurney Halleck et Duncan Idaho, tenez Arrakeen et gagnez la confiance des Fremen."
+  ]
  ],
  "c00s/o_harkonnen": [
   "Serment : Maison Harkonnen",
-  "Le baron Vladimir Harkonnen veut reprendre Arrakis et son épice à tout prix. Les Fremen vous haïront (-50) : leurs caravanes ne viendront plus."
+  [
+   "Difficulté : 2 sur 5, normale",
+   "Avantages : un pistolet dès le départ ; des caravanes de l'Empereur",
+   "Handicaps : les Fremen, les Atréides et les contrebandiers sont tes ennemis",
+   "Pour qui : les combattants",
+   "",
+   "Le baron Vladimir Harkonnen veut reprendre Arrakis et son épice à tout prix. Les Fremen vous haïront (-50) : leurs caravanes ne viendront plus."
+  ]
  ],
  "c00s/o_corrino": [
   "Serment : la maison Corrino",
-  "L'empereur Padishah règne par la peur de ses Sardaukar. Servez le trône du Lion d'or et que l'épice coule. Les Harkonnen sont alliés ; Atréides, Fremen et Contrebandiers sont ennemis."
+  [
+   "Difficulté : 2 sur 5, normale",
+   "Avantages : une lame de Sardaukar ; des caravanes des Harkonnen et du Bene Gesserit",
+   "Handicaps : les Atréides, les Fremen et les contrebandiers te sont fermés",
+   "Pour qui : ceux qui aiment le pouvoir et la cour",
+   "",
+   "L'empereur Padishah règne par la peur de ses Sardaukar. Servez le trône du Lion d'or et que l'épice coule. Les Harkonnen sont alliés ; Atréides, Fremen et Contrebandiers sont ennemis."
+  ]
  ],
  "c00s/o_smugglers": [
   "Serment : les Contrebandiers",
-  "Marchands d'eau et passeurs d'épice des pôles et des creux, dans la lignée d'Esmar Tuek. Aucune bannière, seulement le profit et un code. Les Harkonnen et l'Empereur veulent vos têtes."
+  [
+   "Difficulté : 3 sur 5, difficile",
+   "Avantages : une lame ; des caravanes des Fremen",
+   "Handicaps : les Harkonnen et l'Empereur te traquent, peu d'amis",
+   "Pour qui : une deuxième partie, les explorateurs",
+   "",
+   "Marchands d'eau et passeurs d'épice des pôles et des creux, dans la lignée d'Esmar Tuek. Aucune bannière, seulement le profit et un code. Les Harkonnen et l'Empereur veulent vos têtes."
+  ]
  ],
  "c00s/o_bene_gesserit": [
   "Serment : le Bene Gesserit",
-  "La Communauté des sœurs travaille depuis des générations à une lignée et a semé des légendes chez le peuple du désert. Pas d'ennemis, pas de guerre ouverte : patience, voix et poison."
+  [
+   "Difficulté : 3 sur 5, difficile",
+   "Avantages : aucun ennemi ; des caravanes des Fremen, des Atréides et de l'Empereur",
+   "Handicaps : aucun allié",
+   "Pour qui : ceux qui évitent les combats",
+   "",
+   "La Communauté des sœurs travaille depuis des générations à une lignée et a semé des légendes chez le peuple du désert. Pas d'ennemis, pas de guerre ouverte : patience, voix et poison."
+  ]
  ],
  "c01": "L'eau, c'est la vie",
  "c01/literjon": [

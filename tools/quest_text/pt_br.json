@@ -19,31 +19,76 @@
  "c00s": "O Juramento",
  "c00s/o_info": [
   "Seis caminhos",
-  "Seis poderes disputam Arrakis. Jurem lealdade a UM só: o juramento abre a história dele e fecha as outras. Fremen, Atreides, Harkonnen, Corrino, Contrabandistas ou Bene Gesserit."
+  [
+   "Seis poderes disputam Arrakis. Jurem lealdade a UM só: o juramento abre a história dele e fecha as outras. Fremen, Atreides, Harkonnen, Corrino, Contrabandistas ou Bene Gesserit.",
+   "Não tenha pressa: perto dos destroços, nada pode ferir você até que tenha jurado."
+  ]
  ],
  "c00s/o_fremen": [
   "Juramento: Os Fremen",
-  "O povo livre do deserto. Stilgar, naib do Sietch Tabr, guarda o segredo da água e de Shai-Hulud. Os Fremen aguardam o Lisan al-Gaib, aquele que mudará Arrakis. Você começa como Amigo do Sietch (+15)."
+  [
+   "Dificuldade: 4 de 5, muito difícil",
+   "Vantagens: um literjon; caravanas dos Atreides e dos contrabandistas",
+   "Desvantagens: nenhuma arma no início, os Harkonnen e o Imperador caçam você",
+   "Para quem: quem já conhece o modpack",
+   "",
+   "O povo livre do deserto. Stilgar, naib do Sietch Tabr, guarda o segredo da água e de Shai-Hulud. Os Fremen aguardam o Lisan al-Gaib, aquele que mudará Arrakis. Você começa como Amigo do Sietch (+15)."
+  ]
  ],
  "c00s/o_atreides": [
   "Juramento: Casa Atreides",
-  "O Duque Leto recebeu Arrakis do Imperador: um presente envenenado. Com Thufir Hawat, Gurney Halleck e Duncan Idaho, defenda Arrakeen e conquiste a confiança dos Fremen."
+  [
+   "Dificuldade: 1 de 5, fácil",
+   "Vantagens: uma espada; caravanas dos Fremen, dos contrabandistas e das Bene Gesserit",
+   "Desvantagens: os Harkonnen e o Imperador atacam você",
+   "Para quem: um primeiro jogo, sozinho ou em grupo",
+   "",
+   "O Duque Leto recebeu Arrakis do Imperador: um presente envenenado. Com Thufir Hawat, Gurney Halleck e Duncan Idaho, defenda Arrakeen e conquiste a confiança dos Fremen."
+  ]
  ],
  "c00s/o_harkonnen": [
   "Juramento: Casa Harkonnen",
-  "O Barão Vladimir Harkonnen quer retomar Arrakis e sua especiaria a qualquer preço. Os Fremen vão odiar você (-50): suas caravanas não virão mais."
+  [
+   "Dificuldade: 2 de 5, normal",
+   "Vantagens: uma pistola desde o início; caravanas do Imperador",
+   "Desvantagens: Fremen, Atreides e contrabandistas são seus inimigos",
+   "Para quem: combatentes",
+   "",
+   "O Barão Vladimir Harkonnen quer retomar Arrakis e sua especiaria a qualquer preço. Os Fremen vão odiar você (-50): suas caravanas não virão mais."
+  ]
  ],
  "c00s/o_corrino": [
   "Juramento: Casa Corrino",
-  "O imperador Padixá governa pelo medo de seus Sardaukar. Sirvam o trono do Leão Dourado e mantenham a especiaria fluindo. Os Harkonnen são aliados; Atreides, Fremen e Contrabandistas são inimigos."
+  [
+   "Dificuldade: 2 de 5, normal",
+   "Vantagens: uma lâmina Sardaukar; caravanas dos Harkonnen e das Bene Gesserit",
+   "Desvantagens: Atreides, Fremen e contrabandistas fecham as portas para você",
+   "Para quem: quem gosta do poder e da corte",
+   "",
+   "O imperador Padixá governa pelo medo de seus Sardaukar. Sirvam o trono do Leão Dourado e mantenham a especiaria fluindo. Os Harkonnen são aliados; Atreides, Fremen e Contrabandistas são inimigos."
+  ]
  ],
  "c00s/o_smugglers": [
   "Juramento: os Contrabandistas",
-  "Vendedores de água e corredores de especiaria dos polos e das baixadas, na linha de Esmar Tuek. Sem estandarte, só lucro e um código. Os Harkonnen e o Imperador querem suas cabeças."
+  [
+   "Dificuldade: 3 de 5, difícil",
+   "Vantagens: uma lâmina; caravanas dos Fremen",
+   "Desvantagens: os Harkonnen e o Imperador caçam você, poucos amigos",
+   "Para quem: um segundo jogo, exploradores",
+   "",
+   "Vendedores de água e corredores de especiaria dos polos e das baixadas, na linha de Esmar Tuek. Sem estandarte, só lucro e um código. Os Harkonnen e o Imperador querem suas cabeças."
+  ]
  ],
  "c00s/o_bene_gesserit": [
   "Juramento: a Bene Gesserit",
-  "A Irmandade trabalha há gerações numa linhagem e semeou lendas entre o povo do deserto. Sem inimigos, sem guerra aberta: paciência, voz e veneno."
+  [
+   "Dificuldade: 3 de 5, difícil",
+   "Vantagens: nenhum inimigo; caravanas dos Fremen, dos Atreides e do Imperador",
+   "Desvantagens: nenhum aliado",
+   "Para quem: quem evita combates",
+   "",
+   "A Irmandade trabalha há gerações numa linhagem e semeou lendas entre o povo do deserto. Sem inimigos, sem guerra aberta: paciência, voz e veneno."
+  ]
  ],
  "c01": "A Água É Vida",
  "c01/literjon": [

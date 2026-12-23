@@ -43,7 +43,7 @@
 	quest.0EA1515E4F7708DF.title: "Briser un camp"
 	quest.0F7BF1D797C09909.quest_desc: ["La pluie, la mer et les falaises vertes : le monde que les Atréides ont quitté. Posez-y le pied."]
 	quest.0F7BF1D797C09909.title: "Caladan"
-	quest.11BB28ACE300213D.quest_desc: ["La Communauté des sœurs travaille depuis des générations à une lignée et a semé des légendes chez le peuple du désert. Pas d'ennemis, pas de guerre ouverte : patience, voix et poison."]
+	quest.11BB28ACE300213D.quest_desc: ["Difficulté : 3 sur 5, difficile", "Avantages : aucun ennemi ; des caravanes des Fremen, des Atréides et de l'Empereur", "Handicaps : aucun allié", "Pour qui : ceux qui évitent les combats", "", "La Communauté des sœurs travaille depuis des générations à une lignée et a semé des légendes chez le peuple du désert. Pas d'ennemis, pas de guerre ouverte : patience, voix et poison."]
 	quest.11BB28ACE300213D.title: "Serment : le Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Acheminez l'eau du piège à vent vers les cultures."]
 	quest.1231C0C63144D523.title: "Pompe et réservoir"
@@ -89,7 +89,7 @@
 	quest.25ED37DA386A1716.title: "Anneaux d'eau"
 	quest.26A6E8BED1AAE7C7.quest_desc: ["Les fidèles du duc tiennent encore des camps dans le désert. Détruisez leur garde et leur capitaine."]
 	quest.26A6E8BED1AAE7C7.title: "Le problème Atréides"
-	quest.26F659912D7A1040.quest_desc: ["Le peuple libre du désert. Stilgar, naib du sietch Tabr, garde le secret de l'eau et de Shai-Hulud. Les Fremen attendent le Lisan al-Gaib, celui qui changera Arrakis. Vous commencez comme Ami du sietch (+15)."]
+	quest.26F659912D7A1040.quest_desc: ["Difficulté : 4 sur 5, très difficile", "Avantages : un literjon ; des caravanes des Atréides et des contrebandiers", "Handicaps : aucune arme au départ, les Harkonnen et l'Empereur te traquent", "Pour qui : ceux qui connaissent le modpack", "", "Le peuple libre du désert. Stilgar, naib du sietch Tabr, garde le secret de l'eau et de Shai-Hulud. Les Fremen attendent le Lisan al-Gaib, celui qui changera Arrakis. Vous commencez comme Ami du sietch (+15)."]
 	quest.26F659912D7A1040.title: "Serment : les Fremen"
 	quest.27136BDC7CD1F219.quest_desc: ["L'ordre passe avant tout : assurez de l'épice aux Mères. Choisissez cette route, ou l'autre."]
 	quest.27136BDC7CD1F219.title: "L'intérêt de la Communauté"
@@ -113,7 +113,7 @@
 	quest.341A8F633D394AB8.title: "Le conseil"
 	quest.348B242C56F9003D.quest_desc: ["Des soldats du duc ont fui dans les sables. Traquez les lanciers de leurs camps."]
 	quest.348B242C56F9003D.title: "Plus aucun Atréides"
-	quest.35335908BEAF13D9.quest_desc: ["Le duc Leto a reçu Arrakis de l'Empereur : un cadeau empoisonné. Avec Thufir Hawat, Gurney Halleck et Duncan Idaho, tenez Arrakeen et gagnez la confiance des Fremen."]
+	quest.35335908BEAF13D9.quest_desc: ["Difficulté : 1 sur 5, facile", "Avantages : une épée ; des caravanes des Fremen, des contrebandiers et du Bene Gesserit", "Handicaps : les Harkonnen et l'Empereur t'attaquent", "Pour qui : une première partie, seul ou en groupe", "", "Le duc Leto a reçu Arrakis de l'Empereur : un cadeau empoisonné. Avec Thufir Hawat, Gurney Halleck et Duncan Idaho, tenez Arrakeen et gagnez la confiance des Fremen."]
 	quest.35335908BEAF13D9.title: "Serment : Maison Atréides"
 	quest.3777A45EDA08D365.quest_desc: ["Le duc veut une alliance avec la puissance du désert. Duncan part vivre au sietch : offrez de l'eau aux Fremen."]
 	quest.3777A45EDA08D365.title: "Duncan Idaho chez les Fremen"
@@ -143,7 +143,7 @@
 	quest.43AB77D6BD67D68D.title: "L'épreuve"
 	quest.46A2113649BA3F89.quest_desc: ["Construisez ensemble un piège à vent : il condense l'humidité de l'air. C'est le cœur du camp de l'équipe."]
 	quest.46A2113649BA3F89.title: "Le piège à vent"
-	quest.46C23584AD4D3127.quest_desc: ["L'empereur Padishah règne par la peur de ses Sardaukar. Servez le trône du Lion d'or et que l'épice coule. Les Harkonnen sont alliés ; Atréides, Fremen et Contrebandiers sont ennemis."]
+	quest.46C23584AD4D3127.quest_desc: ["Difficulté : 2 sur 5, normale", "Avantages : une lame de Sardaukar ; des caravanes des Harkonnen et du Bene Gesserit", "Handicaps : les Atréides, les Fremen et les contrebandiers te sont fermés", "Pour qui : ceux qui aiment le pouvoir et la cour", "", "L'empereur Padishah règne par la peur de ses Sardaukar. Servez le trône du Lion d'or et que l'épice coule. Les Harkonnen sont alliés ; Atréides, Fremen et Contrebandiers sont ennemis."]
 	quest.46C23584AD4D3127.title: "Serment : la maison Corrino"
 	quest.4BA1C86E8D1278FA.quest_desc: ["Le ver suit les vibrations. Un marteleur l'attire loin de vous."]
 	quest.4BA1C86E8D1278FA.title: "Le marteleur"
@@ -171,7 +171,7 @@
 	quest.522E67C6FC49A3AF.title: "Le magot caché"
 	quest.524461CDE1B45518.quest_desc: ["Gurney chante mal la guerre et l'enseigne bien : le bouclier détourne le coup rapide, votre lame doit donc arriver avec patience. Apportez bouclier et épée."]
 	quest.524461CDE1B45518.title: "Les leçons de Gurney Halleck"
-	quest.52EC49A887FDB1B3.quest_desc: ["Six puissances se disputent Arrakis. Jurez fidélité à UNE seule : votre serment ouvre son histoire et ferme les autres. Fremen, Atréides, Harkonnen, Corrino, Contrebandiers ou Bene Gesserit."]
+	quest.52EC49A887FDB1B3.quest_desc: ["Six puissances se disputent Arrakis. Jurez fidélité à UNE seule : votre serment ouvre son histoire et ferme les autres. Fremen, Atréides, Harkonnen, Corrino, Contrebandiers ou Bene Gesserit.", "Prends ton temps : près de l'épave, rien ne peut te blesser tant que tu n'as pas prêté serment."]
 	quest.52EC49A887FDB1B3.title: "Six voies"
 	quest.54F1CDF697D42CEB.quest_desc: ["Les Sardaukar ne portent pas leurs couleurs quand ils se battent pour le Baron. Trouvez un camp Corrino, abattez la garde et son commandant."]
 	quest.54F1CDF697D42CEB.title: "La terreur de l'Empereur"
@@ -191,7 +191,7 @@
 	quest.61923CE29F455CF7.title: "Chevaucher Shai-Hulud"
 	quest.623632696D95576A.quest_desc: ["Le mentat tordu du Baron veut en finir avec les contrebandiers qui vendent aux Fremen. Trouvez leur camp et abattez-les."]
 	quest.623632696D95576A.title: "Piter de Vries"
-	quest.63857FF6B1E52720.quest_desc: ["Le baron Vladimir Harkonnen veut reprendre Arrakis et son épice à tout prix. Les Fremen vous haïront (-50) : leurs caravanes ne viendront plus."]
+	quest.63857FF6B1E52720.quest_desc: ["Difficulté : 2 sur 5, normale", "Avantages : un pistolet dès le départ ; des caravanes de l'Empereur", "Handicaps : les Fremen, les Atréides et les contrebandiers sont tes ennemis", "Pour qui : les combattants", "", "Le baron Vladimir Harkonnen veut reprendre Arrakis et son épice à tout prix. Les Fremen vous haïront (-50) : leurs caravanes ne viendront plus."]
 	quest.63857FF6B1E52720.title: "Serment : Maison Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["Une Révérende Mère vous reçoit. Cochez quand l'équipe s'est réunie au calme pour entendre sa mission."]
 	quest.648D47A06BC0E10A.title: "La maison mère"
@@ -231,7 +231,7 @@
 	quest.7430BDEA390E016B.title: "Plastacier"
 	quest.744BD355C84F3DB2.quest_desc: ["Réunissez une grande masse d'épice et que l'équipe la respire ensemble."]
 	quest.744BD355C84F3DB2.title: "La transe de l'épice"
-	quest.771A6DE31AE81305.quest_desc: ["Marchands d'eau et passeurs d'épice des pôles et des creux, dans la lignée d'Esmar Tuek. Aucune bannière, seulement le profit et un code. Les Harkonnen et l'Empereur veulent vos têtes."]
+	quest.771A6DE31AE81305.quest_desc: ["Difficulté : 3 sur 5, difficile", "Avantages : une lame ; des caravanes des Fremen", "Handicaps : les Harkonnen et l'Empereur te traquent, peu d'amis", "Pour qui : une deuxième partie, les explorateurs", "", "Marchands d'eau et passeurs d'épice des pôles et des creux, dans la lignée d'Esmar Tuek. Aucune bannière, seulement le profit et un code. Les Harkonnen et l'Empereur veulent vos têtes."]
 	quest.771A6DE31AE81305.title: "Serment : les Contrebandiers"
 	quest.7797C6A7EF09050C.quest_desc: ["Un quota digne d'une Grande Maison : moissonneuse, porteur et toute l'équipe dans le sable."]
 	quest.7797C6A7EF09050C.title: "Le grand convoi"

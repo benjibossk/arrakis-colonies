@@ -61,16 +61,13 @@ def contract(faction, item, count, solari, deps, x, y):
 NO_TAX = '/scoreboard players set @a dune_tax 0'
 MC = 'minecolonies:'
 
+# The first quests open with any oath: a player chooses a House before anything else
+OATHS = ['c00s/o_' + f for f in FACTIONS]
+
 # (chapter key, icon, [quests])
 CH = [
-    ('c00', 'dunemm:arrakis_sandstone', [
-        Q('wake', [('minecraft:sand', 16)], [('minecraft:bread', 8), ('dunemm:mesquite_planks', 16)], [], 0, 0),
-        Q('tools', [('minecraft:iron_pickaxe', 1)], [('minecraft:torch', 16)], ['wake'], 2, 0),
-        Q('shade', [('minecraft:sandstone', 16)], [('dune:literjon', 1)], ['tools'], 4, 0),
-        Q('wood', [('minecraft:chest', 1)], [('minecraft:bone_meal', 16)], ['shade'], 6, 0),
-    ]),
     ('c00s', 'dunemm:crysknife', [
-        Q('o_info', ['check'], [], ['c00/wood'], 0, 0, icon='dunemm:crysknife', size=1.5),
+        Q('o_info', ['check'], [], [], 0, 0, icon='dunemm:crysknife', size=1.5),
         # The starting item is given by dune_factions.js with the oath, not here
         Q('o_fremen', ['check'], ['/dune_serment {p} fremen'], ['o_info'], 2, -5, icon='dune:etendard_fremen', size=1.5),
         Q('o_atreides', ['check'], ['/dune_serment {p} atreides'], ['o_info'], 2, -3, icon='dune:etendard_atreides', size=1.5),
@@ -79,8 +76,14 @@ CH = [
         Q('o_smugglers', ['check'], ['/dune_serment {p} smugglers'], ['o_info'], 2, 3, icon='dune:etendard_contrebande', size=1.5),
         Q('o_bene_gesserit', ['check'], ['/dune_serment {p} bene_gesserit'], ['o_info'], 2, 5, icon='dune:etendard_bene_gesserit', size=1.5),
     ]),
+    ('c00', 'dunemm:arrakis_sandstone', [
+        Q('wake', [('minecraft:sand', 16)], [('minecraft:bread', 8), ('dunemm:mesquite_planks', 16)], OATHS, 0, 0, any_dep=1),
+        Q('tools', [('minecraft:iron_pickaxe', 1)], [('minecraft:torch', 16)], ['wake'], 2, 0),
+        Q('shade', [('minecraft:sandstone', 16)], [('dune:literjon', 1)], ['tools'], 4, 0),
+        Q('wood', [('minecraft:chest', 1)], [('minecraft:bone_meal', 16)], ['shade'], 6, 0),
+    ]),
     ('c01', 'dune:literjon', [
-        Q('literjon', [('dune:literjon', 1)], [('minecraft:glass_bottle', 4), ('dunemm:plastic_fibers', 8)], ['c00/wood'], 0, 0),
+        Q('literjon', [('dune:literjon', 1)], [('minecraft:glass_bottle', 4), ('dunemm:plastic_fibers', 8)], OATHS, 0, 0, any_dep=1),
         Q('cactus', [('minecraft:cactus', 16)], [('minecraft:bucket', 1)], ['literjon'], 2, 0),
         Q('windtrap', [('dune:windtrap', 1)], [('create:fluid_tank', 4)], ['cactus'], 4, 0),
         Q('still', [('minecraft:glass_bottle', 8)], [('minecraft:copper_ingot', 8)], ['literjon'], 2, 2),

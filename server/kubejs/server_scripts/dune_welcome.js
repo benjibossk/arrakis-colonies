@@ -70,6 +70,48 @@ EntityEvents.checkSpawn('minecraft:husk', e => {
   if (dx * dx + dz * dz < SAFE_RADIUS * SAFE_RADIUS) e.cancel()
 })
 
+// ---------- Waiting for the oath ----------
+// Near the wreck, a player without a House cannot be hurt, for as long as reading takes:
+// no damage, no heat, no thirst, no worm (callWorm and sandRhythm ask awaitingOath).
+const WAIT_RADIUS = 24
+const WAIT_PROPOSE = 12000 // ticks near the wreck before a House is suggested; nothing is chosen for the player
+const waitState = {} // uuid -> { ticks, safe, proposed }
+function awaitingOath(p) {
+  if (p.isCreative() || p.isSpectator() || getFaction(p) != '' || String(p.level.dimension) !== 'dune:arrakis') return false
+  const o = duneOrigin(p.server)
+  const dx = p.x - o.x, dz = p.z - o.z
+  return dx * dx + dz * dz < WAIT_RADIUS * WAIT_RADIUS
+}
+ServerEvents.tick(e => {
+  if (e.server.tickCount % 40 != 7) return
+  e.server.players.forEach(p => {
+    const k = String(p.uuid)
+    if (!p.isAlive()) return
+    if (!awaitingOath(p)) {
+      let old = waitState[k]
+      if (old && old.safe) {
+        old.safe = false
+        if (getFaction(p) == '') p.tell(TR('wait.left').color('red'))
+      }
+      return
+    }
+    const st = waitState[k] || (waitState[k] = { ticks: 0, safe: false, proposed: false })
+    if (!st.safe) { st.safe = true; p.tell(TR('wait.safe').color('green')) }
+    // A little longer than the interval: the protection ends soon after walking away
+    p.potionEffects.add('minecraft:resistance', 100, 4, true, false)
+    p.potionEffects.add('minecraft:fire_resistance', 100, 0, true, false)
+    p.potionEffects.add('legendarysurvivaloverhaul:temperature_immunity', 100, 0, true, false)
+    hydrate(p, 20)
+    st.ticks += 40
+    if (st.ticks >= WAIT_PROPOSE && !st.proposed) { st.proposed = true; p.tell(TR('wait.propose').color('yellow')) }
+  })
+})
+// The first quests start with the oath, however long the reading took
+function oathGrace(p) {
+  graceful(p.server, p)
+  p.server.runCommandSilent(`effect give ${p.username} legendarysurvivaloverhaul:heat_immunity 600 0 true`)
+}
+
 PlayerEvents.respawned(e => {
   if (String(e.player.level.dimension) === 'minecraft:overworld') sendToArrakis(e.server, e.player)
   graceful(e.server, e.player)

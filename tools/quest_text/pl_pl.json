@@ -19,31 +19,76 @@
  "c00s": "Przysięga",
  "c00s/o_info": [
   "Sześć dróg",
-  "Sześć potęg walczy o Arrakis. Przysięgnijcie wierność TYLKO JEDNEJ: przysięga otwiera jej historię i zamyka pozostałe. Fremeni, Atrydzi, Harkonnenowie, Corrino, Przemytnicy albo Bene Gesserit."
+  [
+   "Sześć potęg walczy o Arrakis. Przysięgnijcie wierność TYLKO JEDNEJ: przysięga otwiera jej historię i zamyka pozostałe. Fremeni, Atrydzi, Harkonnenowie, Corrino, Przemytnicy albo Bene Gesserit.",
+   "Nie spiesz się: w pobliżu wraku nic cię nie zrani, dopóki nie złożysz przysięgi."
+  ]
  ],
  "c00s/o_fremen": [
   "Przysięga: Fremeni",
-  "Wolny lud pustyni. Stilgar, naib Siczy Tabr, strzeże tajemnicy wody i Shai-Huluda. Fremeni czekają na Lisan al-Gaiba, tego, który odmieni Arrakis. Zaczynasz jako Przyjaciel Siczy (+15)."
+  [
+   "Trudność: 4 z 5, bardzo trudna",
+   "Zalety: literjon; karawany Atrydów i przemytników",
+   "Wady: brak broni na początku, ścigają cię Harkonnenowie i Imperator",
+   "Dla kogo: dla tych, którzy znają modpack",
+   "",
+   "Wolny lud pustyni. Stilgar, naib Siczy Tabr, strzeże tajemnicy wody i Shai-Huluda. Fremeni czekają na Lisan al-Gaiba, tego, który odmieni Arrakis. Zaczynasz jako Przyjaciel Siczy (+15)."
+  ]
  ],
  "c00s/o_atreides": [
   "Przysięga: Ród Atreidów",
-  "Książę Leto otrzymał Arrakis od Imperatora: zatruty dar. Z Thufirem Hawatem, Gurneyem Halleckiem i Duncanem Idaho utrzymaj Arrakeen i zdobądź zaufanie Fremenów."
+  [
+   "Trudność: 1 z 5, łatwa",
+   "Zalety: miecz; karawany Fremenów, przemytników i Bene Gesserit",
+   "Wady: atakują cię Harkonnenowie i Imperator",
+   "Dla kogo: na pierwszą grę, solo lub w grupie",
+   "",
+   "Książę Leto otrzymał Arrakis od Imperatora: zatruty dar. Z Thufirem Hawatem, Gurneyem Halleckiem i Duncanem Idaho utrzymaj Arrakeen i zdobądź zaufanie Fremenów."
+  ]
  ],
  "c00s/o_harkonnen": [
   "Przysięga: Ród Harkonnenów",
-  "Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremeni będą cię nienawidzić (-50): ich karawany już nie przybędą."
+  [
+   "Trudność: 2 z 5, normalna",
+   "Zalety: pistolet od początku; karawany Imperatora",
+   "Wady: Fremeni, Atrydzi i przemytnicy to twoi wrogowie",
+   "Dla kogo: dla wojowników",
+   "",
+   "Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremeni będą cię nienawidzić (-50): ich karawany już nie przybędą."
+  ]
  ],
  "c00s/o_corrino": [
   "Przysięga: ród Corrino",
-  "Padyszach Imperator rządzi strachem przed sardaukarami. Służcie Tronowi Złotego Lwa i niech przyprawa płynie. Harkonnenowie to sojusznicy; Atrydzi, Fremeni i Przemytnicy to wrogowie."
+  [
+   "Trudność: 2 z 5, normalna",
+   "Zalety: ostrze Sardaukarów; karawany Harkonnenów i Bene Gesserit",
+   "Wady: Atrydzi, Fremeni i przemytnicy są dla ciebie zamknięci",
+   "Dla kogo: dla tych, którzy lubią władzę i dwór",
+   "",
+   "Padyszach Imperator rządzi strachem przed sardaukarami. Służcie Tronowi Złotego Lwa i niech przyprawa płynie. Harkonnenowie to sojusznicy; Atrydzi, Fremeni i Przemytnicy to wrogowie."
+  ]
  ],
  "c00s/o_smugglers": [
   "Przysięga: Przemytnicy",
-  "Handlarze wodą i przewoźnicy przyprawy z biegunów i niecek, w tradycji Esmara Tueka. Bez sztandaru, tylko zysk i kodeks. Harkonnenowie i Imperator chcą waszych głów."
+  [
+   "Trudność: 3 z 5, trudna",
+   "Zalety: ostrze; karawany Fremenów",
+   "Wady: ścigają cię Harkonnenowie i Imperator, niewielu przyjaciół",
+   "Dla kogo: na drugą grę, dla odkrywców",
+   "",
+   "Handlarze wodą i przewoźnicy przyprawy z biegunów i niecek, w tradycji Esmara Tueka. Bez sztandaru, tylko zysk i kodeks. Harkonnenowie i Imperator chcą waszych głów."
+  ]
  ],
  "c00s/o_bene_gesserit": [
   "Przysięga: Bene Gesserit",
-  "Zgromadzenie od pokoleń pracuje nad linią krwi i zasiało legendy wśród ludu pustyni. Bez wrogów i otwartej wojny: cierpliwość, głos i trucizna."
+  [
+   "Trudność: 3 z 5, trudna",
+   "Zalety: brak wrogów; karawany Fremenów, Atrydów i Imperatora",
+   "Wady: brak sojuszników",
+   "Dla kogo: dla tych, którzy unikają walki",
+   "",
+   "Zgromadzenie od pokoleń pracuje nad linią krwi i zasiało legendy wśród ludu pustyni. Bez wrogów i otwartej wojny: cierpliwość, głos i trucizna."
+  ]
  ],
  "c01": "Woda to życie",
  "c01/literjon": [

@@ -1,7 +1,10 @@
 {
   "dune.welcome.header": "====== Bienvenue sur Arrakis ======",
   "dune.welcome.guide": "Ouvre le Guide d'Arrakis (clic droit) : eau, ver, épice, tempêtes, équipes. Le livre de quêtes suit ta progression.",
-  "dune.welcome.oath": "Après le crash, le chapitre « Le serment » te fera choisir ton camp : Fremen, Atréides, Harkonnen, Corrino, contrebandiers ou Bene Gesserit. Chacun a son histoire.",
+  "dune.welcome.oath": "Pour commencer, ouvre le livre de quêtes au chapitre « Le serment » et choisis ton camp : Fremen, Atréides, Harkonnen, Corrino, contrebandiers ou Bene Gesserit. Chacun a son histoire.",
+  "dune.wait.safe": "Tu es en sécurité près de l'épave tant que tu n'as pas prêté serment : ni soif, ni chaleur, ni ver. Prends ton temps.",
+  "dune.wait.propose": "Tu hésites encore ? La Maison Atréides offre le départ le plus facile. Le choix t'appartient, dans le livre de quêtes, chapitre « Le serment ».",
+  "dune.wait.left": "Tu quittes l'épave sans avoir prêté serment : le désert n'est plus sûr.",
   "dune.welcome.subtitle": "Dune, la planète des sables",
   "dune.welcome.arrived": "%s vient d'arriver sur Arrakis.",
   "dune.welcome.back": "De retour sur Arrakis.",

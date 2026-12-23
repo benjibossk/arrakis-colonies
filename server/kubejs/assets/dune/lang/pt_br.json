@@ -1,7 +1,10 @@
 {
   "dune.welcome.header": "====== Bem-vindo a Arrakis ======",
   "dune.welcome.guide": "Abra o Guia de Arrakis (botão direito): água, vermes, especiaria, tempestades, equipes. O livro de missões acompanha seu progresso.",
-  "dune.welcome.oath": "Após a queda, o capítulo \"O Juramento\" permitirá escolher seu lado: Fremen, Atreides, Harkonnen, Corrino, contrabandistas ou Bene Gesserit. Cada um tem sua própria história.",
+  "dune.welcome.oath": "Primeiro, abra o livro de missões no capítulo \"O Juramento\" e escolha seu lado: Fremen, Atreides, Harkonnen, Corrino, contrabandistas ou Bene Gesserit. Cada um tem sua própria história.",
+  "dune.wait.safe": "Você está seguro perto dos destroços até fazer seu juramento: sem sede, sem calor, sem verme. Não tenha pressa.",
+  "dune.wait.propose": "Ainda em dúvida? A Casa Atreides é o começo mais fácil. A escolha é sua, no livro de missões, capítulo \"O Juramento\".",
+  "dune.wait.left": "Você está deixando os destroços sem ter jurado: o deserto não é mais seguro.",
   "dune.welcome.subtitle": "Duna, o planeta das areias",
   "dune.welcome.arrived": "%s acaba de chegar a Arrakis.",
   "dune.welcome.back": "De volta a Arrakis.",

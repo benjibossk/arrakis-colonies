@@ -265,7 +265,9 @@ function serment(p, f) {
   p.tags.add('faction_' + f)
   noteOath(p)
   p.give(F.don)
-  for (let k in F.rep) p.persistentData.putInt('rep_' + k, F.rep[k])
+  // Added, not replaced: what was earned before the oath is kept
+  for (let k in F.rep) p.persistentData.putInt('rep_' + k, Math.max(-100, Math.min(100, getRep(p, k) + F.rep[k])))
+  oathGrace(p)
   p.server.runCommandSilent(`title ${p.username} title ${TJ('house.' + f, F.couleur)}`)
   p.server.runCommandSilent(`title ${p.username} subtitle ${TJ('oath.subtitle')}`)
   p.tell(TR('oath.' + f).color(F.couleur))
