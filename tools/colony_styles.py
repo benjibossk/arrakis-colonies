@@ -235,7 +235,7 @@ class Atreides:
         for z in ((6,) if n < 2 else (4, 8)): s.pier(p, 0, 2, z, 'east', 4); s.pier(p, 12, 2, z, 'west', 4)
         for x in (6,): s.pier(p, x, 2, 12, 'north', 4)
         s.gate(p, 5, 2, 1)
-        for x in (3, 9): s.window(p, x, 4, 1, 'north')
+        for x in (2, 10): s.window(p, x, 4, 1, 'north')
         for z in ((4, 8) if n < 2 else (3, 6, 9)): s.window(p, 1, 4, z, 'west'); s.window(p, 11, 4, z, 'east')
         for x in (3, 9): s.window(p, x, 4, 11, 'south')
         s.lantern(p, 6, top, 4); s.lantern(p, 6, top, 8)
@@ -300,7 +300,7 @@ class Atreides:
         p.fill(1, 2, 1, 2, 2, 2, s.WOOD + '_log[axis=z]'); p.fill(11, 2, 1, 13, 2, 2, s.STONE); p.set(12, 3, 1, s.STONE)
         if n >= 2:
             p.set(1, 3, 1, s.WOOD + '_log[axis=z]'); p.fill(11, 3, 1, 12, 3, 2, s.TRIM)
-            for x in (3, 10): p.banner(x + (0 if x == 3 else 1), 5, 5, 'north', s.id)
+            for x in (4, 9): p.banner(x, 5, 5, 'north', s.id)
         if n >= 3:                                                     # drawing room on the right, set back
             t2 = 11; s.body(p, 7, 7, 13, 13, 8, t2, foot=False, band=n >= 4)
             p.fill(1, 7, 6, 13, 7, 13, s.STONE); p.fill(8, 7, 8, 12, 7, 12, s.WOOD + '_planks'); s.window(p, 10, 9, 7, 'north'); s.window(p, 13, 9, 10, 'east'); s.window(p, 10, 9, 13, 'south')
