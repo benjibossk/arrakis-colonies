@@ -1,0 +1,8 @@
+{
+  "order": 190,
+  "size": 1,
+  "icon": "dune_pillards:slot/holtzman",
+  "validators": [
+    "curios:tag"
+  ]
+}

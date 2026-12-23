@@ -6,7 +6,11 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "O escudo detém balas e flechas.$(br2)Mas no deserto seu zumbido enlouquece o verme: ele virá atrás de você. Tire-o na areia."
+   "text": "Clique direito para equipar: ele tem um espaço de acessório próprio. Equipado é ligado: ele zumbe e brilha em azul.$(br2)Ele para dardos, flechas, raios e golpes rápidos (um jogador ainda sofre 60 % de um golpe rápido). $(o)A lâmina lenta$() atravessa: ataque agachado."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Um feixe laser em um escudo explode nas duas pontas.$(br2)No deserto, o zumbido enlouquece o verme: ele virá atrás de você. Tire-o na areia."
   }
  ]
 }

@@ -38,6 +38,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         TEXTURES.clear();
         moi = new PnjRenderer(c);
         DunePillards.habiller(moi, maisons);
+        BouclierClient.add(moi);   // Holtzman shield, last layer
     }
 
     /** Texture d'un PNJ, ou null s'il garde son apparence normale. */

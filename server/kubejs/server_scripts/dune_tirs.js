@@ -29,6 +29,7 @@ Object.keys(FUSILS).forEach(id => ItemEvents.rightClicked(id, e => {
   tir.mergeNbt(`{NoGravity:1b,pickup:0b,damage:${arme.degats}d}`)
   tir.setPosition(p.x + vue.x() * 0.6, p.eyeY - 0.1 + vue.y() * 0.6, p.z + vue.z() * 0.6)
   tir.setOwner(p)
+  tir.addTag('dune_tir') // no arrow left in the body (dune_pillards mod)
   if (id == 'dune:fusil_lasgun') tir.addTag('dune_lasgun') // see the Holtzman shield in dune_survival.js
   tir.shoot(vue.x(), vue.y(), vue.z(), VITESSE_TIR, 0.3)
   tir.spawn()

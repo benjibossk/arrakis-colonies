@@ -6,7 +6,11 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "The shield stops bullets and arrows.$(br2)But in the desert its hum drives the worm wild: it will come for you. Take it off on the sand."
+   "text": "Right click to wear it: it has its own accessory slot. Worn means switched on: it hums and glows blue.$(br2)It stops darts, arrows, beams and fast blows (a player still takes 60% of a fast blow). $(o)The slow blade$() goes through: strike while sneaking."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "A lasgun beam on a shield blows up at both ends.$(br2)In the desert its hum drives the worm wild: it will come for you. Take it off on the sand."
   }
  ]
 }

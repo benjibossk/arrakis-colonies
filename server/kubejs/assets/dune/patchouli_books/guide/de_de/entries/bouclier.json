@@ -6,7 +6,11 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Das Schild hält Kugeln und Pfeile auf.$(br2)In der Wüste aber macht sein Summen den Wurm rasend: Er wird Jagd auf dich machen. Leg es im Sand ab."
+   "text": "Mit Rechtsklick anlegen: er hat einen eigenen Zubehörplatz. Getragen heißt eingeschaltet: er summt und schimmert blau.$(br2)Er stoppt Pfeile, Bolzen, Strahlen und schnelle Hiebe (ein Spieler erleidet noch 60 % eines schnellen Hiebs). $(o)Die langsame Klinge$() dringt durch: schlage im Schleichen."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Ein Lasgun-Strahl auf einen Schild explodiert an beiden Enden.$(br2)In der Wüste macht sein Summen den Wurm rasend: er kommt dich holen. Lege ihn auf dem Sand ab."
   }
  ]
 }

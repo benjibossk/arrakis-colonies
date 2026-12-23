@@ -59,6 +59,7 @@ function wardenJoin(ent, p) {
 function wardenBreak(ent) {
   if (!wardenShielded(ent)) return
   ent.persistentData.putLong('boss_down', ent.level.time + WARDEN.down)
+  ent.removeTag('dune_shield')
   soundAt(ent.level, ent.x, ent.y, ent.z, 'minecraft:block.glass.break', 'hostile', 1.5, 0.6)
   ent.server.runCommandSilent(wardenAt(ent) + 'particle minecraft:electric_spark ~ ~1.3 ~ 0.6 1 0.6 0.4 80')
   wardenNear(ent, WARDEN.range).forEach(p => p.tell(TR('boss.shield_down').color('gold')))
@@ -66,6 +67,7 @@ function wardenBreak(ent) {
 function wardenRaise(ent) {
   ent.persistentData.putLong('boss_down', 0)
   ent.persistentData.putInt('boss_hits', 0)
+  ent.addTag('dune_shield')
 }
 
 EntityEvents.beforeHurt(e => {
@@ -80,20 +82,23 @@ EntityEvents.beforeHurt(e => {
   if (joueur) wardenJoin(ent, foe)
   if (!wardenShielded(ent)) return
   if (direct && direct.id != foe.id) {
+    BOUCLIER.stop(ent, direct)
     if (direct.getTags().contains('dune_lasgun')) {
       direct.removeTag('dune_lasgun')
       ent.server.scheduleInTicks(1, () => { lasgunBlast(ent.level, ent, foe); wardenBreak(ent) })
     }
   } else if (String(e.source.getType()) == 'sting' || (joueur && foe.isCrouching())) {
     // a slow blade, or the needle of a hunter-seeker: it goes through and strains the shield
+    BOUCLIER.pierce(ent, direct)
     let d = ent.persistentData, t = ent.level.time
     if (t - d.getLong('boss_last') < WARDEN.hitEvery) return
     d.putLong('boss_last', t)
     d.putInt('boss_hits', d.getInt('boss_hits') + 1)
     if (d.getInt('boss_hits') >= WARDEN.hits) wardenBreak(ent)
     return
+  } else {
+    BOUCLIER.stop(ent, foe)
   }
-  soundAt(ent.level, ent.x, ent.y, ent.z, 'minecraft:block.beacon.deactivate', 'hostile', 0.6, 2)
   if (joueur) foe.setStatusMessage(TR('boss.hint').color('aqua'))
   e.cancel()
 })
@@ -139,6 +144,7 @@ function wardenTick(s, ent) {
     wardenCallGuards(ent)
   }
   const up = wardenShielded(ent), b = wardenBar(ent)
+  if (up && !ent.tags.contains('dune_shield')) ent.addTag('dune_shield')   // wardens placed before the shield was drawn
   if (up && near.length) s.runCommandSilent(wardenAt(ent) + 'particle minecraft:dust{color:[0.3,0.6,1.0],scale:0.8} ~ ~1.3 ~ 0.5 0.8 0.5 0 14')
   s.runCommandSilent(`bossbar set ${b} max ${Math.ceil(ent.maxHealth)}`)
   s.runCommandSilent(`bossbar set ${b} value ${Math.ceil(ent.health)}`)

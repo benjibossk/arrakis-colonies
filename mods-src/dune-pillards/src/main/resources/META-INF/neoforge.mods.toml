@@ -6,7 +6,7 @@ license = "GPL-3.0"
 modId = "dune_pillards"
 version = "1.0.0"
 displayName = "Dune - Armures des pillards"
-description = "Client : pieces d'armure en relief sur les pillards MineColonies (Harkonnen et Sardaukar)."
+description = "House outfits and weapons (client), and the Holtzman shield (both sides)."
 displayTest = "IGNORE_ALL_VERSION"
 
 [[dependencies.dune_pillards]]
@@ -14,7 +14,7 @@ modId = "neoforge"
 type = "required"
 versionRange = "[21.1,)"
 ordering = "NONE"
-side = "CLIENT"
+side = "BOTH"
 
 [[dependencies.dune_pillards]]
 modId = "minecolonies"
@@ -22,3 +22,10 @@ type = "optional"
 versionRange = "[1.1,)"
 ordering = "AFTER"
 side = "CLIENT"
+
+[[dependencies.dune_pillards]]
+modId = "curios"
+type = "required"
+versionRange = "[9.0,)"
+ordering = "AFTER"
+side = "BOTH"

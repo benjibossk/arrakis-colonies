@@ -6,7 +6,11 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "El escudo detiene balas y flechas.$(br2)Pero en el desierto su zumbido enfurece al gusano: irá a por ti. Quítatelo sobre la arena."
+   "text": "Clic derecho para ponértelo: tiene su propia ranura de accesorio. Puesto significa encendido: zumba y brilla en azul.$(br2)Detiene dardos, flechas, rayos y golpes rápidos (un jugador aún recibe el 60 % de un golpe rápido). $(o)La hoja lenta$() lo atraviesa: golpea agachado."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Un rayo láser sobre un escudo estalla en ambos extremos.$(br2)En el desierto su zumbido enloquece al gusano: vendrá a por ti. Quítatelo en la arena."
   }
  ]
 }

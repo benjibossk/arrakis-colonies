@@ -131,8 +131,9 @@ EntityEvents.death(e => {
   }
 })
 
-// ---------- Holtzman shield: blocks projectiles (not blades) ----------
-// A lasgun beam on a shield blows up at both ends, the shooter's and the target's (no terrain damage).
+// ---------- Holtzman shield ----------
+// Stops and slow blades: dune_shield.js. A lasgun beam on a shield blows up at both ends, the shooter's and the
+// target's (no terrain damage).
 const LASGUN_BLAST = 2
 function lasgunBlast(level, victim, shooter) {
   ;[victim, shooter].forEach(q => {
@@ -140,20 +141,6 @@ function lasgunBlast(level, victim, shooter) {
     level.explode(null, q.x, q.y + 1, q.z, LASGUN_BLAST, 'none')
   })
 }
-EntityEvents.beforeHurt(e => {
-  const p = e.entity
-  if (!p.isPlayer() || !hasItem(p, 'dune:holtzman_shield')) return
-  const direct = e.source.immediate, shooter = e.source.actual
-  if (direct && shooter && direct.id != shooter.id) {
-    // projectile (dart, lasgun beam, arrow, trident...): the direct source is not the attacker
-    soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.beacon.deactivate', 'players', 0.6, 2)
-    if (direct.getTags().contains('dune_lasgun')) {
-      direct.removeTag('dune_lasgun') // one blast per beam
-      p.server.scheduleInTicks(1, () => lasgunBlast(p.level, p, shooter))
-    }
-    e.cancel()
-  }
-})
 
 // ---------- Periodic loops ----------
 // ---------- Rhythmless walking: the worm hears regular steps ----------
@@ -218,8 +205,8 @@ ServerEvents.tick(e => {
     const suit = ['head', 'chest', 'legs', 'feet'].every(s => isStillsuit(p, s))
     if (suit) hydrate(p, 1)
 
-    // Shield on sand: the worm goes mad (about a 1 in 5 chance every 20 s)
-    if (hasItem(p, 'dune:holtzman_shield') && onSand(p) && !wormPending[String(p.uuid)] && Math.random() < 0.2) {
+    // Shield switched on (worn in its slot) on sand: the worm goes mad (about a 1 in 5 chance every 20 s)
+    if (BOUCLIER.isOn(p) && onSand(p) && !wormPending[String(p.uuid)] && Math.random() < 0.2) {
       p.tell(TR('surv.shield_vibrates').color('red'))
       callWorm(p, 45)
     }

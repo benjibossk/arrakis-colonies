@@ -6,7 +6,11 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Tarcza zatrzymuje pociski i strzały.$(br2)Ale na pustyni jej szum doprowadza czerwia do szału: przyjdzie po ciebie. Zdejmij ją na piasku."
+   "text": "Kliknij prawym przyciskiem, aby założyć: ma własne miejsce na akcesorium. Założona znaczy włączona: brzęczy i świeci na niebiesko.$(br2)Zatrzymuje strzałki, strzały, promienie i szybkie ciosy (gracz wciąż otrzymuje 60 % szybkiego ciosu). $(o)Powolne ostrze$() przenika: atakuj, skradając się."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Promień lasera na tarczy wybucha na obu końcach.$(br2)Na pustyni jej brzęczenie doprowadza czerwia do szału: przyjdzie po ciebie. Zdejmij ją na piasku."
   }
  ]
 }

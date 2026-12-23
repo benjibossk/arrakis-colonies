@@ -6,7 +6,11 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Le bouclier arrête les balles et les flèches.$(br2)Mais dans le désert, son bourdonnement rend le ver fou : il viendra te chercher. Retire-le sur le sable."
+   "text": "Clic droit pour le porter : il a son propre emplacement d'accessoire. Porté, il est allumé : il bourdonne et luit en bleu.$(br2)Il arrête fléchettes, flèches, rayons et coups rapides (un joueur subit encore 60 % d'un coup rapide). $(o)La lame lente$() le traverse : frappez accroupi."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Un rayon laser sur un bouclier explose aux deux bouts.$(br2)Dans le désert, son bourdonnement rend le ver fou : il viendra vous chercher. Retirez-le sur le sable."
   }
  ]
 }

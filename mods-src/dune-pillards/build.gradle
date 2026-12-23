@@ -10,3 +10,11 @@ neoForge {
     version = '21.1.268'
     mods { dune_pillards { sourceSet sourceSets.main } }
 }
+
+repositories {
+    maven { url = 'https://maven.theillusivec4.top/' }
+}
+dependencies {
+    // the shield slot; the pack ships Curios, only its API is needed to compile
+    compileOnly 'top.theillusivec4.curios:curios-neoforge:9.6.1+1.21.1:api'
+}

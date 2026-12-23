@@ -18,5 +18,45 @@
         "pitch": 1.9
       }
     ]
+  },
+  "shield_on": {
+    "sounds": [
+      {
+        "name": "dune_pillards:shield/on",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "shield_loop": {
+    "sounds": [
+      {
+        "name": "dune_pillards:shield/loop",
+        "attenuation_distance": 10
+      }
+    ]
+  },
+  "shield_hit": {
+    "sounds": [
+      {
+        "name": "dune_pillards:shield/hit",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "shield_pierce": {
+    "sounds": [
+      {
+        "name": "dune_pillards:shield/pierce",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "shield_off": {
+    "sounds": [
+      {
+        "name": "dune_pillards:shield/off",
+        "attenuation_distance": 24
+      }
+    ]
   }
 }
