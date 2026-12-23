@@ -285,23 +285,28 @@ class Atreides:
 
 
 class AtreidesArrakis(Atreides):
-    """Arrakeen: monumental sand-coloured masses, steep slopes, terraces, blades and thick flat caps. No battlements, no courtyards."""
+    """Arrakeen: monumental sand-coloured masses, louvred wedges over a shadow joint, terraces and blades. No battlements, no courtyards."""
     id, name = 'atreides_arrakis', 'House Atreides - Arrakis'
     desc = 'House Atreides on Arrakis: great leaning masses of pale concrete, terraces, deep slits and long green hangings.'
     WALL, FOOT, STAIR, TRIM, DARK = 'create:polished_cut_limestone', 'create:cut_limestone', 'create:polished_cut_limestone_stairs', 'minecraft:polished_andesite', 'minecraft:brown_terracotta'
     PAVE, FLOOR, GLASS, WOOD, PLANK, WOOD_LOG = 'minecraft:smooth_stone', 'minecraft:polished_andesite', 'minecraft:brown_stained_glass_pane', 'dunemm:mesquite', 'dunemm:mesquite_planks', 'dunemm:mesquite_log'
     LANTERN = 'minecraft:lantern'
 
-    def cap(s, p, r, y):
-        """Dark joint, then a thick overhanging slab."""
-        x1, z1, x2, z2 = r; p.fill(x1 + 1, y, z1 + 1, x2 - 1, y, z2 - 1, s.DARK)
-        p.fill(x1, y + 1, z1, x2, y + 1, z2, s.WALL); p.stairs(x1, z1, x2, z2, y + 1, s.STAIR, top=True)
+    def wedge(s, p, r, y, h):
+        """One long slope to the street, cut by louvres over its whole width; the three other faces stay upright."""
+        k = (1, s.KEEP, s.KEEP, s.KEEP); s.mass(p, r, y, h, k, solid=True)
+        for i in range(h):
+            x1, z1, x2, z2 = s.rect(r, k, i)
+            for x in range(x1, x2 + 1):
+                if x in (x1, x2): p.set(x, y + i, z1, s.st(s.STAIR, 'south'))
+                elif (x - x1) % 2: p.set(x, y + i, z1, AIR); p.set(x, y + i, z1 + 1, s.DARK)
+                else: p.set(x, y + i, z1, s.st(s.STAIR, 'south'))
 
     def roof(s, p, r, y, n):
-        s.cap(p, r, y)
-        if n >= 5:
-            x1, z1, x2, z2 = r; c = (x1 + x2) // 2, (z1 + z2) // 2
-            s.mass(p, (x1 + 1, z1 + 1, x2 - 1, z2 - 1), y + 2, 3, (1, 2, 2, 2), solid=True)
+        """Shadow joint, then the louvred wedge; level 5 lifts it on a second joint."""
+        x1, z1, x2, z2 = r; p.fill(x1 + 1, y, z1 + 1, x2 - 1, y, z2 - 1, s.DARK); y += 1
+        if n >= 5: p.fill(x1, y, z1, x2, y, z2, s.WALL); p.fill(x1 + 1, y + 1, z1 + 1, x2 - 1, y + 1, z2 - 1, s.DARK); y += 2
+        s.wedge(p, r, y, min({1: 4, 2: 6, 3: 5, 4: 6, 5: 6}[n], z2 - z1 - 1))
 
     def blades(s, p, r2, y, h):
         """Two tall blades clasping the upper block."""
@@ -348,7 +353,7 @@ class AtreidesArrakis(Atreides):
             for x in (x1, x2): p.fill(x, y, z2 - 2, x, y + 2, z2, s.WALL)
             p.fill(x1, y + 3, z1, x2, y + 3, z2, s.WALL)
             for x in (x1, x2): p.set(x, y + 2, z1, s.WALL); p.set(x, y + 1, z1, s.WALL)
-        if n >= 5: s.mass(p, (x1, z1, x2, z2), y + 4, 4, (1, s.KEEP, 2, 2), solid=True)
+        if n >= 3: s.wedge(p, r, y + 4, min(n, z2 - z1 - 1))
 
 
 class AtreidesCaladan(Atreides):
