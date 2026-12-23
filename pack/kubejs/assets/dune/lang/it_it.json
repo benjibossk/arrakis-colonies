@@ -559,6 +559,7 @@
   "dune.surv.stilltent_spawn": "Se muori, tornerai a questa tenda una sola volta.",
   "dune.surv.stilltent_used": "La tenda distillante ti ha riportato qui. Sigillala di nuovo per la prossima morte.",
   "dune.style.locked": "Solo chi ha combattuto accanto all'imperatore Paul può costruire la sua Arrakeen. Uccidi prima il Guardiano del deserto profondo.",
+  "dune.style.no_house": "La tua Casa ha i propri edifici: solo strade, mura e decorazioni possono venire da questo stile.",
   "dune.style.other_house": "Hai giurato fedeltà alla tua Casa: non puoi costruire nello stile di un'altra.",
   "dune.style.muaddib": "L'imperatore Paul ti apre la sua Arrakeen: lo stile edilizio \"House Atreides - Emperor Paul\" è sbloccato per la tua colonia.",
   "dune.style.muaddib_reward": "Stile edilizio: imperatore Paul"

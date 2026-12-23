@@ -559,6 +559,7 @@
   "dune.surv.stilltent_spawn": "Wenn du stirbst, kehrst du einmal zu diesem Zelt zurück.",
   "dune.surv.stilltent_used": "Das Destillzelt hat dich zurückgebracht. Verschließe es erneut für den nächsten Tod.",
   "dune.style.locked": "Nur wer an der Seite von Imperator Paul stand, darf sein Arrakeen bauen. Tötet zuerst den Wächter der tiefen Wüste.",
+  "dune.style.no_house": "Euer Haus hat eigene Gebäude: Nur Straßen, Mauern und Dekorationen dürfen aus diesem Stil stammen.",
   "dune.style.other_house": "Ihr habt eurem Haus einen Eid geschworen: Ihr könnt nicht im Stil eines anderen bauen.",
   "dune.style.muaddib": "Imperator Paul öffnet euch sein Arrakeen: Der Baustil \"House Atreides - Emperor Paul\" ist für eure Kolonie freigeschaltet.",
   "dune.style.muaddib_reward": "Baustil: Imperator Paul"

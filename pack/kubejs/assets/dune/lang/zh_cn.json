@@ -559,6 +559,7 @@
   "dune.surv.stilltent_spawn": "如果你死亡，会在这顶帐篷重生一次。",
   "dune.surv.stilltent_used": "蒸馏帐篷让你重生了。再次封好它，以备下次死亡。",
   "dune.style.locked": "只有曾与保罗皇帝并肩作战的人才能建造他的厄拉奇恩。请先击杀深漠守卫。",
+  "dune.style.no_house": "你的家族有自己的建筑：此风格只能用于道路、围墙和装饰。",
   "dune.style.other_house": "你已向自己的家族宣誓，不能以其他家族的风格建造。",
   "dune.style.muaddib": "保罗皇帝向你敞开他的厄拉奇恩：建筑风格“House Atreides - Emperor Paul”已为你的殖民地解锁。",
   "dune.style.muaddib_reward": "建筑风格：保罗皇帝"
