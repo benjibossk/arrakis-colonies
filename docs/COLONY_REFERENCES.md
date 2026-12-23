@@ -88,6 +88,7 @@ A separate late-game style: Atreides stone with Fremen carving, unlocked by the 
 | Style | Content | Files |
 |---|---|---|
 | House Atreides - Arrakis | all huts, every level, plus the mine galleries and the supply camp (255 plans; no supply ship, there is no sea) | `mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards/atreides_arrakis/` |
+| House Corrino - Kaitain | all huts, every level, plus the mine galleries and the supply camp (255 plans). Pale calcite plates over screens of thin fins, white then gilded (brass bars), black slot on the axis, fluted pylons, slabs with a curved foot, straight water and cypresses; the mystical site is the open shell theatre. Generator: `tools/colony_house_corrino.py` | `mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards/corrino_kaitain/` |
 
 - Rule: the top level has the shape seen in the films, the levels below are the steps towards it, each with its own silhouette.
 - The plans are generated, never edited by hand: `python -X utf8 tools/colony_styles.py mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards atreides_arrakis`, then rebuild the mod.
