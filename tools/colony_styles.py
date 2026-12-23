@@ -423,63 +423,6 @@ class AtreidesArrakis(colony_huts.Town, Atreides):
 AtreidesArrakis.HUTS = Atreides.HUTS + colony_huts.huts(AtreidesArrakis)
 
 
-class AtreidesCaladan(Atreides):
-    """Caladan: wet grey stone, heavy sloped feet, round wooden doors, wide tiered slate roofs, timber inside."""
-    id, name = 'atreides_caladan', 'House Atreides - Caladan'
-    desc = 'House Atreides on Caladan: grey leaning stone, round wooden doors, tiered slate roofs, timber halls and long green hangings.'
-    HUTS_K, WIN = (3, 4, 4, 4), (4, 5)
-    WALL, FOOT, STAIR, TRIM = 'minecraft:stone_bricks', 'minecraft:mossy_stone_bricks', 'minecraft:stone_brick_stairs', 'minecraft:polished_andesite'
-    PAVE, FLOOR, GLASS, WOOD, PLANK, WOOD_LOG = 'minecraft:andesite', 'minecraft:spruce_planks', 'minecraft:glass_pane', 'minecraft:spruce', 'minecraft:spruce_planks', 'minecraft:spruce_log'
-    ROOF, TILE, SLAB, LANTERN = 'minecraft:deepslate_tile_stairs', 'minecraft:deepslate_tiles', 'minecraft:deepslate_tile_slab', 'minecraft:lantern'
-
-    def roof(s, p, r, y, n, tiers=None):
-        """Wide eaves, two slate courses, then a smaller lantern storey with its own roof."""
-        x1, z1, x2, z2 = r[0] - 1, max(0, r[1] - 1), r[2] + 1, min(p.sz - 1, r[3] + 1)
-        def courses(x1, z1, x2, z2, y, m):
-            for i in range(m):
-                if x2 - x1 < 2 or z2 - z1 < 2: break
-                p.fill(x1, y, z1, x2, y, z2, s.TILE); p.stairs(x1, z1, x2, z2, y, s.ROOF); x1 += 1; z1 += 1; x2 -= 1; z2 -= 1; y += 1
-            return x1, z1, x2, z2, y
-        x1, z1, x2, z2, y = courses(x1, z1, x2, z2, y, 1 if n >= 4 else 2)
-        for t in range({1: 0, 2: 1, 3: 1, 4: 1, 5: 2}[n]):
-            if x2 - x1 < 4 or z2 - z1 < 4: break
-            for i in range(2 if n >= 4 and not t else 1): p.fill(x1 + 1, y, z1 + 1, x2 - 1, y, z2 - 1, s.TRIM if i else s.PLANK); y += 1
-            x1, z1, x2, z2, y = courses(x1, z1, x2, z2, y, 1 if n >= 5 and not t else 9)
-        if n >= 5: p.fill((x1 + x2) // 2, y, (z1 + z2) // 2, (x1 + x2) // 2, y + 1, (z1 + z2) // 2, s.TRIM); y += 2; x1 = x2 = (x1 + x2) // 2; z1 = z2 = (z1 + z2) // 2
-        p.fill(x1, y, z1, x2, y, z2, s.SLAB + '[type=bottom,waterlogged=false]') if x1 <= x2 and z1 <= z2 else None
-
-    def terrace(s, p, r, y, r2):
-        x1, z1, x2, z2 = r
-        for x in (x1, x2):
-            for z in range(z1, r2[1]): p.set(x, y, z, s.TRIM if z == z1 else s.SLAB + '[type=bottom,waterlogged=false]')
-        p.fill(x1 + 1, y, z1, x2 - 1, y, z1, s.SLAB + '[type=bottom,waterlogged=false]')
-
-    def portal(s, p, x, z, n, small=False):
-        """Round wooden door in a stone ring, under a lintel carried by two pillars."""
-        if small:
-            p.fill(x - 2, 2, z, x + 2, 5, z + 1, s.TRIM); p.fill(x - 1, 2, z, x + 1, 4, z, AIR); p.fill(x - 1, 2, z + 1, x + 1, 4, z + 1, s.PLANK)
-        else:
-            p.fill(x - 3, 2, z, x + 3, 7, z + 1, s.TRIM); p.fill(x - 2, 2, z, x + 2, 6, z, AIR); p.fill(x - 2, 2, z + 1, x + 2, 6, z + 1, s.PLANK)
-        w, t = (1, 4) if small else (2, 6)
-        for a, f in ((-w, 'west'), (w, 'east')):                       # the corners make the circle
-            p.set(x + a, t, z, s.st('minecraft:polished_andesite_stairs', f, 'top'))
-            if not small: p.set(x + a, 2, z, s.st('minecraft:polished_andesite_stairs', f))
-        p.door(x, 2, z + 1, 'south', s.WOOD); p.fill(x, 2, z + 2, x, 3, z + 2, AIR)
-        if not small:
-            if n >= 2:
-                for a in (-5, 5): s.flag(p, x + a, 6, z)
-            if n >= 3: s.lamp(p, x, 6, z, 'north')
-
-    def flag(s, p, x, y, z):
-        p.fill(x, 2, z + 1, x, y + 1, z + 1, s.WALL); p.fill(x, 2, z, x, y, z, AIR); s.hanging(p, x, y, z)
-
-    def lookout(s, p, r, y, n):
-        x1, z1, x2, z2 = r; p.ring(x1, z1, x2, z2, y, y, s.TRIM)
-        for x in (x1, x2):
-            for z in (z1, z2): p.fill(x, y, z, x, y + 2, z, s.WOOD_LOG + '[axis=y]')
-        p.fill(x1, y + 3, z1, x2, y + 3, z2, s.PLANK); s.roof(p, r, y + 4, 1 if n < 3 else 2)
-
-
 class MuadDib(AtreidesArrakis):
     """Arrakeen once Paul rules (third film), late game: folded sandstone, doors inside stepped rings, a disc on every monolith, water and palms in the open."""
     id, name = 'atreides_muaddib', 'House Atreides - Emperor Paul'
@@ -599,7 +542,7 @@ def houses():
     """The styles above, then one module per House: tools/colony_house_<house>.py with a STYLES tuple."""
     import glob, importlib
     sys.modules.setdefault('colony_styles', sys.modules[__name__])
-    found = [AtreidesArrakis, MuadDib, AtreidesCaladan]
+    found = [AtreidesArrakis, MuadDib]
     for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'colony_house_*.py'))):
         found += importlib.import_module(os.path.basename(f)[:-3]).STYLES
     return {h.id: h for h in found}

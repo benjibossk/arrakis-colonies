@@ -27,7 +27,7 @@ class Corrino(colony_huts.Town, cs.Atreides):
     WOOD, PLANK, WOOD_LOG, CHAIR = 'minecraft:dark_oak', 'minecraft:dark_oak_planks', 'minecraft:dark_oak_log', 'minecraft:dark_oak_stairs'
     LANTERN, FENCE, RUG, HOUSES = 'minecraft:lantern', 'create:polished_cut_calcite_wall', 'minecraft:red_carpet', ('corrino',)
     LEAF, TRUNK, WATER = 'minecraft:spruce_leaves[distance=1,persistent=true,waterlogged=false]', 'minecraft:spruce_log[axis=y]', 'minecraft:water[level=0]'
-    HEDGE = 'minecraft:azalea_leaves[distance=1,persistent=true,waterlogged=false]'
+    HEDGE = 'minecraft:oak_leaves[distance=1,persistent=true,waterlogged=false]'
     n, fam, hr, up = 1, 'home', None, False
 
     # ------------------------------------------------------------ primitives of the shared drawing, all upright here

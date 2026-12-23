@@ -30,6 +30,7 @@ class Caladan(ch.Town, cs.Atreides):
     Plan = CPlan
     WALL, FOOT, STAIR, TRIM, DARK = M + 'stone_bricks', M + 'mossy_stone_bricks', M + 'stone_brick_stairs', M + 'polished_andesite', M + 'polished_deepslate'
     PAVE, FLOOR, PLANK = M + 'andesite', M + 'spruce_planks', M + 'dark_oak_planks'
+    HEDGE = 'minecraft:oak_leaves[distance=1,persistent=true,waterlogged=false]'
     GLASS, WOOD, WOOD_LOG, LANTERN = 'create:ornate_iron_window_pane', M + 'spruce', M + 'spruce_log', M + 'lantern'
     CHAIR, FENCE, RUG, HOUSES = M + 'dark_oak_stairs', M + 'mossy_cobblestone_wall', M + 'green_carpet', ('atreides',)
     TILE, TILES = M + 'deepslate_tiles', M + 'deepslate_tile_stairs'

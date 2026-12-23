@@ -18,7 +18,7 @@ class BeneGesserit(ch.Town, cs.Atreides):
     LANTERN, NICHE, SLAB, POST, BARS = 'minecraft:lantern', 'minecraft:chiseled_stone_bricks', 'minecraft:stone_slab', 'minecraft:stone_brick_wall', 'minecraft:iron_bars'
     CHAIR, FENCE, RUG, HOUSES = 'minecraft:dark_oak_stairs', 'minecraft:stone_brick_wall', 'minecraft:red_carpet', ('bene_gesserit',)
     NEEDLE = 'minecraft:polished_tuff'
-    LEAF = 'minecraft:azalea_leaves[distance=1,persistent=true,waterlogged=false]'
+    LEAF = HEDGE = 'minecraft:oak_leaves[distance=1,persistent=true,waterlogged=false]'
     MOSS = 'minecraft:moss_block'
     HUTS_K = (99, 99, 99, 99)                                          # nothing leans but the towers
 

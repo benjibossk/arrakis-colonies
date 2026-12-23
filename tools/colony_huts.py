@@ -15,7 +15,7 @@ ITEMS = {
     'cutter': ['minecraft:stonecutter[facing={f}]'], 'fletch': ['minecraft:fletching_table'], 'compost': ['minecraft:composter[level=0]'], 'water': ['minecraft:water_cauldron[level=3]'],
     'brew': ['TRIM', 'minecraft:brewing_stand[has_bottle_0=false,has_bottle_1=false,has_bottle_2=false]'], 'soul': ['minecraft:soul_sand'], 'hay': ['minecraft:hay_block[axis=y]'],
     'logs': ['LOG[axis=y]'] * 2, 'stone': ['TRIM', 'FOOT'], 'bricks': ['WALL', 'WALL'], 'pot': ['minecraft:decorated_pot[cracked=false,facing={f},waterlogged=false]'],
-    'plant': ['TRIM', 'minecraft:potted_dead_bush'], 'cactus': ['TRIM', 'minecraft:potted_cactus'], 'leaves': ['minecraft:azalea_leaves[distance=1,persistent=true,waterlogged=false]'] * 2,
+    'plant': ['TRIM', 'minecraft:potted_dead_bush'], 'cactus': ['TRIM', 'minecraft:potted_cactus'], 'leaves': ['HEDGE'] * 2,
     'glass': ['minecraft:glass', 'minecraft:brown_stained_glass'], 'wool': ['minecraft:green_wool', 'minecraft:black_wool'], 'copper': ['minecraft:cut_copper', 'minecraft:copper_block'],
     'iron': ['minecraft:iron_block'], 'gear': ['create:andesite_casing', 'create:brass_casing'], 'hopper': ['minecraft:hopper[enabled=true,facing=down]'],
     'barrelc': ['minecolonies:barrel_block[facing={f},variant=0perc]'], 'enchant': ['minecraft:enchanting_table'], 'dummy': ['minecraft:hay_block[axis=y]', 'minecraft:carved_pumpkin[facing={f}]'],
@@ -141,10 +141,11 @@ class Town:
     CHAIR = 'dunemm:mesquite_stair'
     ARENA = 'minecraft:red_sandstone'
     FENCE = 'create:cut_limestone_wall'
+    HEDGE = 'dunemm:mesquite_leaves[distance=1,persistent=true,waterlogged=false]'
     RUG, HOUSES = 'minecraft:black_carpet', ('atreides',)
 
     def mat(s, b):
-        for k, v in (('TRIM', s.TRIM), ('LOG', s.WOOD_LOG), ('WALL', s.WALL), ('FOOT', s.FOOT)):
+        for k, v in (('TRIM', s.TRIM), ('LOG', s.WOOD_LOG), ('WALL', s.WALL), ('FOOT', s.FOOT), ('HEDGE', s.HEDGE)):
             if b.startswith(k): return v + b[len(k):]
         return b
 
@@ -399,7 +400,7 @@ class Town:
 
     def y_garden(s, p, a, b, z1, z2, n):
         for i in range(n):
-            z = z2 - 1 - 2 * i; p.fill(a + 1, 1, z, a + 2, 1, z, SOIL); p.fill(a + 1, 2, z, a + 2, 2, z, 'minecraft:azalea_leaves[distance=1,persistent=true,waterlogged=false]')
+            z = z2 - 1 - 2 * i; p.fill(a + 1, 1, z, a + 2, 1, z, SOIL); p.fill(a + 1, 2, z, a + 2, 2, z, s.HEDGE)
         if n >= 3: p.fill(a, 2, z1, a, 3, z1, s.WALL); s.lantern(p, a, 4, z1, False)
 
     def y_portal(s, p, a, b, z1, z2, n):

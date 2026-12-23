@@ -28,6 +28,7 @@ class Harkonnen(cs.AtreidesArrakis):
     WALL, RIB, DARK = 'minecraft:polished_blackstone', 'minecraft:polished_deepslate', 'minecraft:black_concrete'
     FOOT, TRIM, STAIR, STAIR2 = 'minecraft:polished_blackstone_bricks', 'minecraft:smooth_basalt', 'minecraft:polished_blackstone_stairs', 'minecraft:polished_deepslate_stairs'
     PAVE, FLOOR, PLANK = 'minecraft:deepslate_tiles', 'minecraft:polished_blackstone', 'minecraft:dark_oak_planks'
+    HEDGE = 'minecraft:oak_leaves[distance=1,persistent=true,waterlogged=false]'
     WOOD, WOOD_LOG, CHAIR, LANTERN = 'minecraft:dark_oak', 'minecraft:dark_oak_log', 'minecraft:polished_blackstone_stairs', 'minecraft:soul_lantern'
     FENCE, RUG, HOUSES = 'minecraft:polished_blackstone_wall', 'minecraft:gray_carpet', ('harkonnen',)
     GROOVE, RIM, RIM_STAIR = 'minecraft:blackstone', 'create:polished_cut_deepslate', 'create:polished_cut_deepslate_stairs'
