@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "pack-format": "1",
+  "name": "Smugglers - Canyon Town",
+  "desc": "Smugglers of Arrakis: ship hulls, stacked containers, tanks, cranes and canvas leaning on the rock of a hidden canyon.",
+  "authors": [
+    "Arrakis Colonies"
+  ],
+  "mods": [
+    "structurize",
+    "minecolonies",
+    "dunemm",
+    "create",
+    "createdeco"
+  ],
+  "icon": "smugglers_canyon.png"
+}

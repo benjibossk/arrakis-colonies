@@ -88,6 +88,7 @@ A separate late-game style: Atreides stone with Fremen carving, unlocked by the 
 | Style | Content | Files |
 |---|---|---|
 | House Atreides - Arrakis | all huts, every level, plus the mine galleries and the supply camp (255 plans; no supply ship, there is no sea) | `mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards/atreides_arrakis/` |
+| Smugglers - Canyon Town | same list (255 plans): ship hulls, stacked containers, tanks and cranes under a rock overhang, a great pump in the middle of the town hall hangar | `mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards/smugglers_canyon/` (`tools/colony_house_smugglers.py`) |
 
 - Rule: the top level has the shape seen in the films, the levels below are the steps towards it, each with its own silhouette.
 - The plans are generated, never edited by hand: `python -X utf8 tools/colony_styles.py mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards atreides_arrakis`, then rebuild the mod.
