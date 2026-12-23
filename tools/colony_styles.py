@@ -292,21 +292,72 @@ class AtreidesArrakis(Atreides):
     PAVE, FLOOR, GLASS, WOOD, PLANK, WOOD_LOG = 'minecraft:smooth_stone', 'minecraft:polished_andesite', 'minecraft:brown_stained_glass_pane', 'dunemm:mesquite', 'dunemm:mesquite_planks', 'dunemm:mesquite_log'
     LANTERN = 'minecraft:lantern'
 
-    def wedge(s, p, r, y, h):
-        """One long slope to the street, cut by louvres over its whole width; the three other faces stay upright."""
-        k = (1, s.KEEP, s.KEEP, s.KEEP); s.mass(p, r, y, h, k, solid=True)
+    def slope(s, p, r, y, h, side='north', skin='louvre'):
+        """One long slope, three upright faces. louvre = grooves over the whole width, slab = smooth courses split by one dark channel."""
+        k = tuple(1 if d == side else s.KEEP for d in ('north', 'south', 'west', 'east')); ns = side in ('north', 'south')
+        h = min(h, (r[3] - r[1] if ns else r[2] - r[0]) - 1); s.mass(p, r, y, h, k, solid=True)
         for i in range(h):
-            x1, z1, x2, z2 = s.rect(r, k, i)
-            for x in range(x1, x2 + 1):
-                if x in (x1, x2): p.set(x, y + i, z1, s.st(s.STAIR, 'south'))
-                elif (x - x1) % 2: p.set(x, y + i, z1, AIR); p.set(x, y + i, z1 + 1, s.DARK)
-                else: p.set(x, y + i, z1, s.st(s.STAIR, 'south'))
+            x1, z1, x2, z2 = s.rect(r, k, i); lo, hi = (x1, x2) if ns else (z1, z2)
+            e, d = {'north': (z1, 1), 'south': (z2, -1), 'west': (x1, 1), 'east': (x2, -1)}[side]
+            for q in range(lo, hi + 1):
+                cut = (q - lo) % 2 and q < hi if skin == 'louvre' else hi - lo > 3 and q == (lo + hi) // 2
+                at = lambda c: (q, y + i, c) if ns else (c, y + i, q)
+                if cut: p.set(*at(e), AIR); p.set(*at(e + d), s.DARK)
+                else: p.set(*at(e), s.st(s.STAIR if skin == 'louvre' or i % 3 < 2 else 'create:cut_limestone_stairs', OPP[side]))
+
+    def joint(s, p, r, y): p.fill(r[0] + 1, y, r[1] + 1, r[2] - 1, y, r[3] - 1, s.DARK)
+
+    def bunker(s, p, r, y):
+        """Heavy overhanging slab and a smaller one on top."""
+        x1, z1, x2, z2 = r; p.fill(x1, y, z1, x2, y, z2, s.WALL); p.stairs(x1, z1, x2, z2, y, s.STAIR, top=True)
+        p.fill(x1 + 2, y + 1, z1 + 2, x2 - 2, y + 1, z2 - 1, s.WALL); p.stairs(x1 + 2, z1 + 2, x2 - 2, z2 - 1, y + 1, s.STAIR)
+
+    def wing(s, p, r, y, h):
+        """Slab rising sideways and shooting past the wall, like the hangar of the landing field."""
+        s.slope(p, r, y, h, 'west', 'slab'); x, t = r[2], y + h - 1
+        for j in (1, 2):
+            if x + j >= p.sx: break
+            p.fill(x + j, t, r[1], x + j, t, r[3], s.WALL)
+            p.fill(x + j, t - 1, r[1], x + j, t - 1, r[3], s.WALL if j == 1 else s.st(s.STAIR, 'west', 'top'))
+        p.fill(x + 1, t - 2, r[1], x + 1, t - 2, r[3], s.st(s.STAIR, 'west', 'top'))
+
+    def palace(s, p, r, y, h):
+        """The palace front: one broad smooth monolith, a single dark slot from top to bottom, a flat notched crown."""
+        c = (r[0] + r[2]) // 2; k = (4, s.KEEP, 5, 5); s.mass(p, r, y, h, k, solid=True)
+        for i in range(h):
+            x1, z1, x2, z2 = s.rect(r, k, i); p.fill(c, y + i, z1, c, y + i, z1 + 1, AIR); p.set(c, y + i, z1 + 1, s.DARK)
+        x1, z1, x2, z2 = s.rect(r, k, h - 1); t = y + h
+        for a, b, f in ((x1, c - 1, 'east'), (c + 1, x2, 'west')):            # two shoulders framing the notch
+            p.fill(a, t, z1, b, t, z2, s.WALL)
+            for x in range(a, b + 1): p.set(x, t, z1, s.st(s.STAIR, 'south'))
+            e = a if f == 'east' else b; p.fill(e, t + 1, z1 + 1, e, t + 1, z2, s.WALL); p.set(e, t + 1, z1 + 1, s.st(s.STAIR, 'south'))
+        p.fill(c, t, z1, c, t, z2, AIR)
+
+    def buttresses(s, p, r, y, zs):
+        """Ribs climbing the side walls of the ground floor."""
+        for z in zs:
+            for x, d, f in ((r[0], 1, 'east'), (r[2], -1, 'west')):
+                p.fill(x, y, z, x, y + 4, z, s.WALL); p.set(x, y + 5, z, s.st(s.STAIR, f)); p.fill(x + d, y + 5, z, x + d, y + 6, z, s.WALL); p.set(x + d, y + 7, z, s.st(s.STAIR, f))
+
+    def awning(s, p, x1, x2, y, z1, z2):
+        """Cloth stretched over a terrace."""
+        for x in (x1, x2): p.fill(x, y, z1, x, y + 2, z1, f'{s.WOOD}_fence[east=false,north=false,south=false,waterlogged=false,west=false]')
+        for x in range(x1, x2 + 1): p.fill(x, y + 3, z1, x, y + 3, z2, 'minecraft:brown_wool')
 
     def roof(s, p, r, y, n):
-        """Shadow joint, then the louvred wedge; level 5 lifts it on a second joint."""
-        x1, z1, x2, z2 = r; p.fill(x1 + 1, y, z1 + 1, x2 - 1, y, z2 - 1, s.DARK); y += 1
-        if n >= 5: p.fill(x1, y, z1, x2, y, z2, s.WALL); p.fill(x1 + 1, y + 1, z1 + 1, x2 - 1, y + 1, z2 - 1, s.DARK); y += 2
-        s.wedge(p, r, y, min({1: 4, 2: 6, 3: 5, 4: 6, 5: 6}[n], z2 - z1 - 1))
+        """The film is level 5; each level is a step towards it: bunker, city volumes, louvred wedge, cantilevered wing, palace."""
+        x1, z1, x2, z2 = r; s.joint(p, r, y); y += 1; home = p.hut == 'home'
+        if n == 1: s.bunker(p, r, y)
+        elif n == 2:
+            parts = ((x1, x1 + 6, 6, 'louvre'), (x1 + 7, x2, 3, 'slab')) if home else ((x1, x1 + 4, 5, 'louvre'), (x1 + 5, x1 + 7, 2, 'slab'), (x1 + 8, x2, 6, 'louvre'))
+            for a, b, h, skin in parts: s.slope(p, (a, z1, b, z2), y, h, skin=skin)
+        elif n == 3:
+            s.slope(p, r, y, 5)
+            if not home: s.slope(p, (1, 8, 3, 13), 8, 4)
+        elif n == 4:
+            s.wing(p, r, y, 5)
+            if home: s.awning(p, 7, 9, 8, 2, 4)
+        else: s.palace(p, r, y, 9); s.buttresses(p, (0, 0, p.sx - 1, 0), 2, (5, 7, 9, 11) if home else (7, 9, 11, 13))
 
     def blades(s, p, r2, y, h):
         """Two tall blades clasping the upper block."""
@@ -353,7 +404,13 @@ class AtreidesArrakis(Atreides):
             for x in (x1, x2): p.fill(x, y, z2 - 2, x, y + 2, z2, s.WALL)
             p.fill(x1, y + 3, z1, x2, y + 3, z2, s.WALL)
             for x in (x1, x2): p.set(x, y + 2, z1, s.WALL); p.set(x, y + 1, z1, s.WALL)
-        if n >= 3: s.wedge(p, r, y + 4, min(n, z2 - z1 - 1))
+        if n == 2:                                                     # two horns on the back wall
+            for x in (x1, x2): p.fill(x, y + 3, z2, x, y + 4, z2, s.WALL); p.set(x, y + 3, z2 - 1, s.st(s.STAIR, 'south'))
+        if n == 3: s.slope(p, r, y + 4, 3)
+        if n == 4:                                                     # two tall blades and a low louvred middle
+            s.slope(p, (x1 + 1, z1, x2 - 1, z2), y + 4, 2)
+            for x in (x1, x2): s.slope(p, (x, z1, x, z2), y + 4, 6, skin='slab')
+        if n >= 5: s.joint(p, r, y + 4); s.palace(p, r, y + 5, 7)
 
 
 class AtreidesCaladan(Atreides):
