@@ -13706,7 +13706,7 @@ hash = "14b37a9936dc4da3208ac7348ab416ab42318da1a4d8ccb3642374a03da685da"
 
 [[files]]
 file = "kubejs/server_scripts/dune_npcs.js"
-hash = "5c0fb74cda5b18f306dce7a97f46e3d5313de15d2f4d71c6ee0932d2954d2d6e"
+hash = "a0bd8dcf572e357da41cae9d2b3e32ea0e40870a16ae52f84b213b3e71ee2b87"
 
 [[files]]
 file = "kubejs/server_scripts/dune_pillards.js"
