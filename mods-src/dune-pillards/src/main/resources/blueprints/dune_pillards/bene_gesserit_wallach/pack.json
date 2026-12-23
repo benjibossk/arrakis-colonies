@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "pack-format": "1",
+  "name": "Bene Gesserit - Wallach IX",
+  "desc": "The Sisterhood on Wallach IX: grey concrete towers, walls of square niches, tall dark slots, a round cloister and needles with a flared foot.",
+  "authors": [
+    "Arrakis Colonies"
+  ],
+  "mods": [
+    "structurize",
+    "minecolonies",
+    "dunemm",
+    "create",
+    "createdeco"
+  ],
+  "icon": "bene_gesserit_wallach.png"
+}

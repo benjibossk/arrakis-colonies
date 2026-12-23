@@ -91,6 +91,7 @@ A separate late-game style: Atreides stone with Fremen carving, unlocked by the 
 
 - Rule: the top level has the shape seen in the films, the levels below are the steps towards it, each with its own silhouette.
 - The plans are generated, never edited by hand: `python -X utf8 tools/colony_styles.py mods-src/dune-pillards/src/main/resources/blueprints/dune_pillards atreides_arrakis`, then rebuild the mod.
+- **Bene Gesserit - Wallach IX** (`bene_gesserit_wallach`, 255 plans, `tools/colony_house_bene_gesserit.py`): the grey stone fortress-school. Plain stone on a dark deepslate plinth, walls of square niches, tall dark slots, pierced round screens, dark rooms with few lamps. Levels: flat block, then a raised or sloped roof with banners, then a set-back storey with lamps and a half cloister or a first tower, then climbing green and the full screen, then the film silhouette (tapering ledged tower, slotted shaft with rods, or cloister drum with its tower). Guard towers and gatehouses are smooth tapering needles of polished tuff on a flared skirt; the mystical site is a round cloister that closes around its pool.
 - A pack named "House X - Planet" is recognised by `dune_colonies.js`, which gives the colony to House X.
 - Arrakis has no stone, limestone or clay: the sandstone stonecutting recipes in `dune_immersion.js` make the wall blocks available on the spot.
 - MineColonies places a named grave only when a citizen dies, so an empty graveyard is normal.
