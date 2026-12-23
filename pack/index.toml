@@ -12322,7 +12322,7 @@ hash = "c5bdbd0e21c905065b87e39a825a660418ecce7a37de0fefdae8d620c66f3924"
 
 [[files]]
 file = "kubejs/client_scripts/dune_immersion.js"
-hash = "2560e49f8cc7a3adaad39cd3dbdbf274083d74e392911bb1889ae463f3fd2f8c"
+hash = "fde7e3f8c446c9f40e1bba639cee623deecab0e312ece522c93a1b18e3da64f9"
 
 [[files]]
 file = "kubejs/client_scripts/dune_music.js"
@@ -13645,14 +13645,6 @@ file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_home_ores.json"
 hash = "621ac2c642a818b04abb56232d9b22968bacfc2decc5d6d9ac3ff8b090831521"
 
 [[files]]
-file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_husks.json"
-hash = "68eff189d97f281d9ffc6fd6e9eb5e1ef83b1bff5b39effa74c21f2129ec8ddd"
-
-[[files]]
-file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_husks_density.json"
-hash = "1d8bc65a399aa701422914330e6d6d57293df0210aa43abeb6663d1b2e83fb75"
-
-[[files]]
 file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mesquite.json"
 hash = "e1a7241a6532d3e8d4c71cfd2b2dec4254140e9cfd5006b5c30b9bcf22bda138"
 
@@ -13675,6 +13667,14 @@ hash = "d5c6051a28c19a63b7d686876e93acbd270b76f1e4d0b0be2206b92416f935c9"
 [[files]]
 file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_spice.json"
 hash = "adcc93e29c439f1f68baaf56145c16e4e73e602426887ed4e255e8d68bff6305"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_wild_patrols.json"
+hash = "42e46b670079319654f094709354d8662e202d27c64944f43f0b2d575bcf8c85"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_wild_patrols_density.json"
+hash = "944a330de216d0c52e66e94eb59d041b55a6c86fe75890aaa8db8d5ac26f8835"
 
 [[files]]
 file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_zinc.json"
@@ -13738,7 +13738,7 @@ hash = "2d37405f6b0eda0d34a6f89ee94381d61683dc55168b9dc55440aa553403a330"
 
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"
-hash = "f8ea194085f960324663b54e9f8e0fb8558114c16dce33664161759f2c22612f"
+hash = "8a216621638bf4c131253e3787cbdffc5dffcea5bdd06c8dd7dbd81c059afc71"
 
 [[files]]
 file = "kubejs/server_scripts/dune_harvest.js"
@@ -13750,7 +13750,7 @@ hash = "18c84d154fbe03d35199d6285a71eb9581b1c78bc522ea8c62225679f5eb88fa"
 
 [[files]]
 file = "kubejs/server_scripts/dune_immersion.js"
-hash = "378765a36f602403eb50cc735f6eae6d6c58af7714caa9c564d6017a359c8803"
+hash = "af93bc1aad9799dcbbb37b3d5d05c31189624a832ff48982809ee7dc07723dac"
 
 [[files]]
 file = "kubejs/server_scripts/dune_imperium.js"
@@ -13758,7 +13758,7 @@ hash = "dedeeff59c4f3c9f0a13f5d35228acae48940130d34cf0900c0b332a2c0a244b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_landing.js"
-hash = "ad8367fc4e9a2e13f0aaeeecc426d57ef25fe49372492330fd32e28f1c20e3e4"
+hash = "3528a02c5705c00159b35d714b675346ce895c8958e63779affce41316198a93"
 
 [[files]]
 file = "kubejs/server_scripts/dune_music.js"
@@ -13810,7 +13810,7 @@ hash = "eae2f101a88016f5b638356ff76e1b3174b497c298b803c2fa69ad4f28638777"
 
 [[files]]
 file = "kubejs/server_scripts/dune_survival.js"
-hash = "5c01dbe7315e42bc7750ec7d73f5b8e30bc33191c27d872804e8411b5bc5b3ae"
+hash = "3928402d0de1942f5af6e783c826450592f539e93b20171749ea62c407f6bec7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_team.js"
@@ -13834,7 +13834,7 @@ hash = "61534f949aefbfbd00fa7104d916a49fa55b9a72b6158c1131a2f3a51a48227f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_welcome.js"
-hash = "a52f32da714f2f76bd4b0ddace21290bfed632b681d1eb7d9da337d65e9a7684"
+hash = "c6c8ad222154579511d7360f244279a47ae01764b9113f1bd6f38a56953761bf"
 
 [[files]]
 file = "kubejs/server_scripts/main.js"

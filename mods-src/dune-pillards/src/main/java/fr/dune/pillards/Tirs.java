@@ -61,7 +61,7 @@ class Tirs {
         // l'arbalete a l'apparence du fusil Harkonnen (kubejs/assets/minecraft/models/item/crossbow.json)
         if (!PnjRenderer.tireur(v)) return v.getMainHandItem().is(net.minecraft.world.item.Items.CROSSBOW) ? Genre.FLECHETTE : Genre.FLECHE;
         String p = BuiltInRegistries.ENTITY_TYPE.getKey(v.getType()).getPath();
-        return p.contains("barbarian") ? Genre.FLECHETTE : p.contains("norsemen") ? Genre.RAYON : Genre.FLECHE;
+        return p.contains("barbarian") || p.equals("pillager") ? Genre.FLECHETTE : p.contains("norsemen") ? Genre.RAYON : Genre.FLECHE;
     }
 
     static Genre genre(AbstractArrow f) {

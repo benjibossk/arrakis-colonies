@@ -51,7 +51,7 @@ const SARDAUKAR = ['minecolonies:shieldmaiden', 'minecolonies:norsemenarcher', '
 EntityEvents.death(e => {
   if (!e.source.player) return
   const id = String(e.entity.type)
-  const n = HARKONNEN.includes(id) ? 1 + Math.floor(Math.random() * 3) : (id == 'minecraft:husk' || SARDAUKAR.includes(id)) ? 2 + Math.floor(Math.random() * 4) : 0
+  const n = HARKONNEN.includes(id) ? 1 + Math.floor(Math.random() * 3) : SARDAUKAR.includes(id) ? 2 + Math.floor(Math.random() * 4) : 0
   if (n > 0) e.entity.block.popItem(Item.of('dune:solari', n))
 })
 EntityEvents.death(e => {
@@ -62,7 +62,7 @@ EntityEvents.death(e => {
   const camp = duneCampOf(ent)
   if (camp) addReps(p, duneKillRep(mine, camp), camp == 'harkonnen' ? 'camp_soldier' : 'guard_slain')
   else if (HARKONNEN.includes(id)) addReps(p, mine == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'harkonnen')
-  else if (SARDAUKAR.includes(id) || (id == 'minecraft:husk' && (ent.tags.contains('sardaukar') || String(ent.name.string).includes('Sardaukar')))) addReps(p, mine == 'corrino' ? { corrino: -3 } : { fremen: 3, atreides: 2, harkonnen: -1, corrino: -1 }, 'sardaukar')
+  else if (SARDAUKAR.includes(id)) addReps(p, mine == 'corrino' ? { corrino: -3 } : { fremen: 3, atreides: 2, harkonnen: -1, corrino: -1 }, 'sardaukar')
   else if (ent.tags.contains('fremen')) addReps(p, { fremen: -50, harkonnen: 5 }, 'fremen_murdered')
   else if (ent.tags.contains('atreides')) addReps(p, { atreides: -50, harkonnen: 5 }, 'atreides_murdered')
   else if (ent.tags.contains('harkonnen')) addReps(p, { harkonnen: -50, atreides: 3, fremen: 2 }, 'harkonnen_murdered')
@@ -292,7 +292,7 @@ ServerEvents.commandRegistry(e => {
 // Every contribution counts; when the goal is reached, each contributor is rewarded.
 const LR_OBJ = [
   { id: 'harkonnen', but: 150, rep: { fremen: 5, atreides: 5 } },
-  { id: 'sardaukar', but: 100, rep: { atreides: 8 } },
+  { id: 'sardaukar', but: 30, rep: { atreides: 8 } },
   { id: 'epice', but: 400, rep: { harkonnen: 5, fremen: 3 } },
   { id: 'ver', but: 15, rep: { fremen: 8 } }
 ]
@@ -347,7 +347,7 @@ EntityEvents.death(e => {
   if (!p) return
   const id = String(e.entity.type)
   if (HARKONNEN.includes(id)) lrAdd(p, 'harkonnen', 1)
-  else if (id == 'minecraft:husk' || SARDAUKAR.includes(id)) lrAdd(p, 'sardaukar', 1)
+  else if (SARDAUKAR.includes(id)) lrAdd(p, 'sardaukar', 1)
 })
 BlockEvents.broken('dunemm:spice_sand', e => { if (e.player) lrAdd(e.player, 'epice', 1) })
 

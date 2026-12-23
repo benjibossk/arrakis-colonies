@@ -14,7 +14,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 
@@ -73,10 +73,14 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
     }
 
     private static String marque(LivingEntity e) {
+        if (!(e instanceof Mob)) return null;
         var n = e.getCustomName();
-        if (!(e instanceof Mob) || n == null) return null;
-        String i = n.getStyle().getInsertion();
-        return i != null && i.matches("dune:[a-z]+/[a-z]+") ? i : null;
+        String i = n == null ? null : n.getStyle().getInsertion();
+        if (i != null && i.matches("dune:[a-z]+/[a-z]+")) return i;
+        // wild patrols and garrisons: vanilla illagers drawn as Harkonnen, never with the illager body
+        var t = e.getType();
+        return t == EntityType.PILLAGER ? "dune:harkonnen/archer" : t == EntityType.VINDICATOR ? "dune:harkonnen/knight"
+            : t == EntityType.EVOKER ? "dune:harkonnen/noble" : null;
     }
 
     private static ResourceLocation charger(String cle) {
@@ -114,7 +118,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         }
         // tireurs : le serveur garde l'arc (l'IA en depend), le joueur voit un fusil
         if (tireur(e) && ev.getRenderer().getModel() instanceof HumanoidModel<?> m) {
-            if (e.getMainHandItem().getItem() instanceof BowItem) {
+            if (e.getMainHandItem().getItem() instanceof ProjectileWeaponItem) {
                 String maison = marque(e);
                 boolean harko = maison != null ? maison.startsWith("dune:harkonnen/")
                     : BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().contains("barbarian");
@@ -145,6 +149,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
 
     static boolean tireur(LivingEntity e) {
         var id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
+        if (e.getType() == EntityType.PILLAGER) return true;
         if (!id.getNamespace().equals("minecolonies")) return false;
         // amazon archers have no "archer" in their id: the House marker tells
         String m = marque(e);

@@ -3,10 +3,10 @@
   "biomes": "#neoforge:dune_wild",
   "spawners": [
     {
-      "type": "minecraft:husk",
-      "weight": 60,
+      "type": "minecraft:pillager",
+      "weight": 20,
       "minCount": 1,
-      "maxCount": 3
+      "maxCount": 2
     }
   ]
 }

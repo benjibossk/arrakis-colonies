@@ -12,10 +12,10 @@ ServerEvents.loaded(e => {
 // ---------- Off-theme mobs ----------
 // Only spawns made by the world itself are cancelled: commands, eggs, quest scripts and
 // structures (the Ancient Remnant pyramid) still work.
-// Kept hostiles: husk, pillager, vindicator, evoker, ravager (quest targets and garrisons).
+// Kept hostiles: pillager, vindicator, evoker, ravager, which wear Harkonnen colours in this pack.
 const IMM_WORLD_SPAWNS = ['NATURAL', 'CHUNK_GENERATION', 'SPAWNER', 'JOCKEY', 'REINFORCEMENT']
 const IMM_BANNED_MOBS = {}
-;['zombie', 'zombie_villager', 'drowned', 'skeleton', 'stray', 'bogged', 'wither_skeleton', 'creeper', 'spider', 'cave_spider',
+;['zombie', 'zombie_villager', 'husk', 'drowned', 'skeleton', 'stray', 'bogged', 'wither_skeleton', 'creeper', 'spider', 'cave_spider',
   'enderman', 'endermite', 'witch', 'slime', 'magma_cube', 'phantom', 'silverfish', 'warden', 'breeze', 'blaze', 'ghast',
   'zombified_piglin', 'piglin', 'piglin_brute', 'hoglin', 'shulker', 'vex', 'guardian', 'elder_guardian']
   .forEach(n => { IMM_BANNED_MOBS['minecraft:' + n] = true })
@@ -127,6 +127,8 @@ ServerEvents.recipes(e => {
   make('dried_kelp', '3x minecraft:dried_kelp', ['minecraft:cactus', 'minecraft:dead_bush'])
   make('phantom_membrane', 'minecraft:phantom_membrane', ['2x minecraft:leather', '2x minecraft:string'])
   make('bone', 'minecraft:bone', ['3x minecraft:rotten_flesh'])
+  make('bone_pressed', 'minecraft:bone', ['4x minecraft:bone_meal'])   // no undead here: composted cactus gives the meal
+  make('candle_cactus', '2x minecraft:candle', ['minecraft:string', '2x minecraft:cactus'])   // cactus wax
   make('dead_bush', 'minecraft:dead_bush', ['3x minecraft:stick'])
   make('wheat_seeds', '2x minecraft:wheat_seeds', ['minecraft:dead_bush', spice])
   make('ender_pearl', 'minecraft:ender_pearl', ['4x ' + spice, 'minecraft:gold_ingot'])

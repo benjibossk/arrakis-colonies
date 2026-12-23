@@ -27,7 +27,7 @@ The sections after this one are the original audit; where they differ, this one 
 | Waystones, Balm, Diesel Generators, Stylecolonies | Removed | `pack/mods` |
 | Vanilla structures | Villages, outposts, mansions, ruined portals, trial chambers, mineshafts, strongholds, temples, ocean and Nether structures no longer generate; Ad Astra planet structures too | `kubejs/data` biome tags |
 | Vanilla events | No raids, wandering trader, patrols, phantoms or wardens | `dune_immersion.js` |
-| Mobs | Off-theme hostiles do not spawn; no water life on Arrakis; husks, pillagers and garrison troops added by biome modifiers | `dune_immersion.js`, `kubejs/data/neoforge` |
+| Mobs | Off-theme hostiles do not spawn; no water life on Arrakis; no vanilla monster at all (husks included): Harkonnen patrols, desert scouts and garrison troops added by biome modifiers | `dune_immersion.js`, `kubejs/data/neoforge` |
 | Resources | Zinc, gravel, dirt, spice sand, plasteel, mesquite, cactus and dead bushes on Arrakis; recipes for blocked vanilla resources (blaze, ender pearl, slime, gunpowder, string, quartz and more) | `kubejs/data/neoforge`, `dune_immersion.js` |
 | Sandworm | Natural worm sign in `dune:erg` and `dune:deep_desert` only; never in colonies, claimed chunks or near the crash site | `sandworm_mod` tag, `dune_immersion.js` |
 | JEI | Unused Cataclysm and Ad Astra planet items, the dunemm portal and dead spawn eggs hidden | `client_scripts/dune_immersion.js` |

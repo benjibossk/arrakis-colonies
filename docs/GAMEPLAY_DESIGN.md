@@ -17,7 +17,7 @@ How to read it:
 | --- | --- | --- |
 | 0:00 | Lands in open sand 8 to 11 blocks south of the crashed ornithopter. Same place for everybody, no House yet | `dune_welcome.js:42-53` |
 | 0:00 | Kit: guide, quest book, canteen, 4 water bottles, 8 bread, 1 torch, 6 plastic fibers | `dune_welcome.js:85-88` |
-| 0:00 | 20 s of resistance, no husk spawning within 64 blocks. Worms are not held back | `dune_welcome.js:55-70` |
+| 0:00 | 20 s of resistance, no Harkonnen patrol within 64 blocks. Worms are not held back | `dune_welcome.js:55-70` |
 | 0:20 | Walking straight on sand for 20 s calls a worm 45 blocks away; sprinting straight takes 7 s | `dune_survival.js:162-189` |
 | 0:01 to 0:10 | The first player to open the only wreck chest takes 6 iron, 8 copper, 16 dried kelp, 8 string. The next friend finds it empty | `dune_welcome.js:34-36` |
 | 0:03 to 0:20 | c00: 16 sand, iron pickaxe, 16 sandstone, chest | `tools/build_quests.py:63-68` |
@@ -222,7 +222,7 @@ Arrakeen and Carthag stay objectives, not starts: they are placed from world 0,0
 
 | House | What you see | Nearby danger | Why it fits |
 | --- | --- | --- | --- |
-| Atreides | A crashed ornithopter, smoke, the spaceport to the east | Few: husks held back for 64 blocks | Escape by ornithopter into the desert, both films and novel |
+| Atreides | A crashed ornithopter, smoke, the spaceport to the east | Few: patrols held back for 64 blocks | Escape by ornithopter into the desert, both films and novel |
 | Corrino | An imperial ship standing intact, close to the port | Nobody likes you: camps weigh toward Fremen and Atreides | An envoy who watches the fief. **[INVENTED]** as a player start |
 | Bene Gesserit | An old ecological testing station | Alone, no weapon | The Missionaria Protectiva prepared the desert for a lost Sister (novel). The station as a refuge is from the novel and the 2021 film |
 | Smugglers | A small ship on the sand, crates | Harkonnen patrols weigh more | Smugglers of the novel, Tuek and Gurney Halleck |
@@ -260,7 +260,7 @@ The kit is given once, guarded by a flag (`dune_house_kit`), like `dune_arrived`
 | Bed | bed | unchanged |
 | Stilltent | no effect on respawn (`dune_survival.js`) | sets the respawn point, one use, message shown |
 | Death on another world without a bed | back to the Arrakis start, with the belongings left on the other world | respawn at the spaceport of that world; the free return of `dune_voyages.js:388-413` stays |
-| Death in the first hour | husks cleared, 20 s of resistance | plus no worm for 60 s |
+| Death in the first hour | patrols cleared, 20 s of resistance | plus no worm for 60 s |
 
 **Learning period for the worm.** For the first 30 minutes of play of each player, inside the basin (260 blocks), the first alert calls no worm: it shows the lesson (stop, crouch, zigzag). The second alert calls it. Standard rules everywhere else.
 

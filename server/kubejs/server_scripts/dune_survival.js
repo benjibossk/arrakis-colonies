@@ -120,7 +120,7 @@ ItemEvents.foodEaten('dune:literjon', e => {
 })
 
 // ---------- Death still: the water of the dead returns to the tribe ----------
-const HUMANOIDS = ['minecraft:zombie', 'minecraft:husk', 'minecraft:villager', 'minecraft:pillager', 'minecraft:vindicator', 'minecraft:player', 'easy_npc:humanoid', 'easy_npc:humanoid_slim']
+const HUMANOIDS = ['minecraft:villager', 'minecraft:pillager', 'minecraft:vindicator', 'minecraft:player', 'easy_npc:humanoid', 'easy_npc:humanoid_slim']
 EntityEvents.death(e => {
   const killer = e.source.player
   if (!killer) return

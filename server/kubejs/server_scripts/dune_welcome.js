@@ -72,17 +72,17 @@ function toWreck(server, p) {
 }
 // ---------- Safe arrival ----------
 // A new player used to be killed by a husk within 30 s of landing, then again on respawn.
-// No husk spawns by itself around the crash site, and arriving or respawning gives a short grace period.
+// No patrol spawns by itself around the crash site, and arriving or respawning gives a short grace period.
 const SAFE_RADIUS = 64
 const SAFE_CLEAR = 24
 const SAFE_SECONDS = 20
 function graceful(server, p) {
   server.runCommandSilent(`effect give ${p.username} minecraft:resistance ${SAFE_SECONDS} 4 true`)
   server.runCommandSilent(`effect give ${p.username} minecraft:fire_resistance ${SAFE_SECONDS} 0 true`)
-  // Unnamed, untagged husks only: quest targets are left alone
-  server.runCommandSilent(`execute at ${p.username} as @e[type=minecraft:husk,distance=..${SAFE_CLEAR},tag=] run tp @s ~ -400 ~`)
+  // Untagged patrols only: camp soldiers and quest targets are left alone
+  server.runCommandSilent(`execute at ${p.username} as @e[type=minecraft:pillager,distance=..${SAFE_CLEAR},tag=] run tp @s ~ -400 ~`)
 }
-EntityEvents.checkSpawn('minecraft:husk', e => {
+EntityEvents.checkSpawn('minecraft:pillager', e => {
   if (IMM_WORLD_SPAWNS.indexOf(String(e.type)) < 0 || String(e.level.dimension) !== 'dune:arrakis') return
   const o = duneOrigin(e.level.server)
   const dx = e.x - o.x, dz = e.z - o.z

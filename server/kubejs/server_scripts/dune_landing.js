@@ -20,13 +20,13 @@ const LAND_SPREAD = 440    // two sites are never farther apart: friends must be
 const LAND_RELIEF = 16     // steeper than this: the next spot is tried
 const LAND_AUTO = 64       // an oath sworn this close to the wreck moves the player at once
 const LAND_OFFER = 12000   // ticks during which "land with <name>" can be used after the oath
-const LAND_CALM = 32       // no worm and no natural husk this close to a site
+const LAND_CALM = 32       // no worm and no natural patrol this close to a site
 const LandHeightmap = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 const LandTag = Java.loadClass('net.minecraft.nbt.CompoundTag')
 const LandBlockPos = Java.loadClass('net.minecraft.core.BlockPos')
 const landWork = {}   // House -> players (uuid) waiting for the site being built
 const landOffer = {}  // uuid -> server tick when the offer ends
-let landCache = null  // sites already built, read often by the worm and husk rules
+let landCache = null  // sites already built, read often by the worm and patrol rules
 
 // ---------- stored sites ----------
 function landAll(server) {
