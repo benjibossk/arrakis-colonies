@@ -340,6 +340,11 @@ ServerEvents.tick(e => {
     p.level.getEntities().forEach(ent => {
       const id = campIdDe(ent)
       if (id != '' && finis.indexOf(id) >= 0) { partants.push(ent); return }
+      if (ent.tags.contains('dune_camp') && ent.isAlive() && ent.getThreatTable) {
+        // MineColonies raiders hunt villagers: ours leave the locals alone
+        let proie = ent.getThreatTable().getTargetMob()
+        if (proie && String(proie.type) == 'minecraft:villager') ent.getThreatTable().removeCurrentTarget()
+      }
       if (p.isSpectator() || !ent.tags.contains('dune_camp') || !ent.isAlive() || ent.distanceTo(p) > CAMP.aggro) return
       if (!ent.getThreatTable) return
       const hostile = mobHostile(ent, p, duneCampOf(ent), id == '' ? [] : rancuneDe(s, id))
@@ -378,6 +383,7 @@ EntityEvents.beforeHurt(e => {
     if (!mobHostile(tireur, cible, duneCampOf(tireur), id == '' ? [] : rancuneDe(cible.server, id)) && !aAttaque(tireur, cible)) e.cancel()
     return
   }
+  if (String(cible.type) == 'minecraft:villager' && tireur.tags.contains('dune_camp')) { e.cancel(); return }
   if (!tireur.isPlayer() || !cible.tags.contains('dune_camp')) return
   const camp = campIdDe(cible)
   if (camp == '' || duneIsFriend(getFaction(tireur), duneCampOf(cible))) return
