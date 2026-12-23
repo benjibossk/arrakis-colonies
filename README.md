@@ -18,7 +18,7 @@ Free and non-commercial. Work in progress, not a finished release.
 
 > Found a colony for a Great House on Arrakis, grow it, build machines and craft, and travel between the worlds of Dune, the Minecraft way.
 
-A co-op (or solo) PvE adventure. The full text, with the open questions, is in [docs/VISION.md](docs/VISION.md). Everything below the vision (state, gaps, tasks) is measured against it.
+A co-op (or solo) PvE adventure. The full text, with the open questions, is in [docs/VISION.md](docs/VISION.md). Play time, locks, landing sites and difficulty per House are designed in [docs/GAMEPLAY_DESIGN.md](docs/GAMEPLAY_DESIGN.md). Everything below the vision (state, gaps, tasks) is measured against it.
 
 ![The vision](docs/img/vision.png)
 
