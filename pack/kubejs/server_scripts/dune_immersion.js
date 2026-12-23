@@ -145,12 +145,41 @@ ServerEvents.recipes(e => {
   make('plastic_fibers', '4x dunemm:plastic_fibers', [spice, '2x minecraft:string'])
   make('water_bucket', 'minecraft:water_bucket', ['minecraft:bucket', '4x minecraft:packed_ice'])
   // Plascrete: the House building styles are cut from the rock of Arrakis, which has no stone, limestone or clay.
-  // Polished andesite, not raw: raw andesite would give free andesite alloy
+  // Only finished cuts where the raw stone is worth something: raw andesite would give free andesite alloy, raw diorite
+  // free quartz, raw calcite free bone meal
   let rock = ['dunemm:arrakis_sandstone', 'dunemm:arrakis_deepslate_sandstone', 'minecraft:sandstone']
   let cuts = { limestone: 'create:limestone', polished_cut_limestone: 'create:polished_cut_limestone', smooth_stone: 'minecraft:smooth_stone',
     polished_andesite: 'minecraft:polished_andesite', terracotta: 'minecraft:terracotta',
-    sandstone: 'minecraft:sandstone', ochrum: 'create:ochrum' }   // Arrakeen of Emperor Paul
+    sandstone: 'minecraft:sandstone', ochrum: 'create:ochrum',   // Arrakeen of Emperor Paul
+    stone: 'minecraft:stone', cobbled_deepslate: 'minecraft:cobbled_deepslate', blackstone: 'minecraft:blackstone', basalt: 'minecraft:basalt',
+    cut_tuff: 'create:cut_tuff', polished_cut_tuff: 'create:polished_cut_tuff', cut_dripstone: 'create:cut_dripstone',
+    polished_cut_calcite: 'create:polished_cut_calcite', polished_cut_diorite: 'create:polished_cut_diorite', cut_diorite: 'create:cut_diorite',
+    packed_mud: 'minecraft:packed_mud', dripstone: 'minecraft:dripstone_block' }
   Object.keys(cuts).forEach(k => e.stonecutting(cuts[k], rock.filter(r => r != cuts[k])).id('dune_immersion:cut_' + k))
+  // Those cuts are free: crushed, they would turn sandstone into gold, zinc and quartz. Raw tuff and diorite still crush
+  ;['ochrum', 'ochrum_recycling', 'tuff_recycling', 'diorite_recycling'].forEach(k => e.remove({ id: 'create:crushing/' + k }))
+  // Timber and foliage of the other worlds, from any wood: only mesquite grows on Arrakis, and nothing on Giedi Prime
+  let stain = { dark_oak: 'minecraft:charcoal', spruce: 'minecraft:dirt', acacia: spice }
+  Object.keys(stain).forEach(w => make(w + '_log', '8x minecraft:' + w + '_log', ['8x #minecraft:logs', stain[w]]))
+  let leaf = Ingredient.of(['#minecraft:leaves', 'dunemm:mesquite_leaves'])
+  make('oak_leaves', '4x minecraft:oak_leaves', [leaf, leaf, leaf, leaf, 'minecraft:bone_meal'])
+  make('spruce_leaves', '4x minecraft:spruce_leaves', [leaf, leaf, leaf, leaf, 'minecraft:charcoal'])
+  make('spruce_sapling', 'minecraft:spruce_sapling', ['minecraft:spruce_leaves', 'minecraft:stick'])
+  make('moss_block', '4x minecraft:moss_block', ['4x minecraft:dirt', leaf, 'minecraft:bone_meal'])
+  make('podzol', '4x minecraft:podzol', ['4x minecraft:dirt', leaf])
+  make('fern', '2x minecraft:fern', ['minecraft:wheat_seeds', 'minecraft:bone_meal'])
+  make('short_grass', '2x minecraft:short_grass', ['2x minecraft:wheat_seeds', 'minecraft:bone_meal'])
+  make('dandelion', 'minecraft:dandelion', ['minecraft:wheat_seeds', 'minecraft:bone_meal', spice])
+  make('candle', '2x minecraft:candle', ['minecraft:string', 'minecraft:rotten_flesh'])   // tallow
+  make('magma_block', '4x minecraft:magma_block', ['4x #minecraft:stone_crafting_materials', spice])
+  // Pigments: no flower, squid or cocoa in the desert
+  make('black_dye', '2x minecraft:black_dye', ['#minecraft:coals'])
+  make('red_dye', '2x minecraft:red_dye', ['minecraft:redstone'])
+  make('brown_dye', '2x minecraft:brown_dye', ['minecraft:dead_bush'])
+  make('yellow_dye', '4x minecraft:yellow_dye', [spice, 'minecraft:bone_meal'])
+  // Old copper: clay stands in for wax, salts age it one step at a time
+  let copper = ['minecraft:cut_copper', 'minecraft:waxed_cut_copper', 'minecraft:waxed_exposed_cut_copper', 'minecraft:waxed_weathered_cut_copper', 'minecraft:waxed_oxidized_cut_copper']
+  for (let i = 1; i < copper.length; i++) make('patina_' + i, '8x ' + copper[i], ['8x ' + copper[i - 1], i == 1 ? 'minecraft:clay_ball' : 'minecraft:bone_meal'])
   // Glass blue like the eyes of spice eaters: no blue dye grows on Arrakis
   make('blue_glass', '8x minecraft:light_blue_stained_glass', ['8x minecraft:glass', spice])
   make('coarse_dirt', '4x minecraft:coarse_dirt', ['4x #minecraft:sand', 'minecraft:bone_meal'])

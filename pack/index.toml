@@ -13706,7 +13706,7 @@ hash = "1a731cd06a62b3507b29c89af048be1d8af1bb11069330ad3865dbca95fc6ba1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_colonies.js"
-hash = "245ff02f3e48f86c182fd47664e5895de1ac161c41f950a4e60ab530232f6b15"
+hash = "2d37405f6b0eda0d34a6f89ee94381d61683dc55168b9dc55440aa553403a330"
 
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"
@@ -13722,7 +13722,7 @@ hash = "18c84d154fbe03d35199d6285a71eb9581b1c78bc522ea8c62225679f5eb88fa"
 
 [[files]]
 file = "kubejs/server_scripts/dune_immersion.js"
-hash = "c5905a2545cdfcffeda4535ee2f41ff6c7ea96014ad4164a2fa8448635be5e7e"
+hash = "35b2eab45467c4c67d662833cfa28e250d184e82432c93c7ffc5b5fa78b1fed0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_imperium.js"

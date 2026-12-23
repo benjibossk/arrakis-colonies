@@ -80,7 +80,7 @@ function duneFonderColonie(ctx, pos, pack, nom) {
       duneHabiller(colonie, maison)
       // one great mast on each side of the town hall, outside the hut's plan; our own styles
       // ("House X - planet") carry their banners and keep the hut inside the hall
-      if (!/^house .+ - /i.test(String(pack))) {
+      if (!duneStyleMaison(pack)) {
         duneMat(level, 'mat', maison, pos.x + 3, pos.y, pos.z - 3, 0)
         duneMat(level, 'mat', maison, pos.x - 3, pos.y, pos.z - 3, 0)
       }
@@ -119,11 +119,18 @@ const DUNE_MAISONS = ['harkonnen', 'atreides', 'fremen', 'corrino', 'contrebande
 // name styles say 'benegesserit' where everything else says 'bene_gesserit'
 const DUNE_ALIAS = { smugglers: 'contrebande', benegesserit: 'bene_gesserit' }
 const DUNE_STYLE = { bene_gesserit: 'benegesserit' }
-// Accepts a House id or the name of one of our building styles: "House Atreides - Arrakis" -> atreides
+// House id behind the name of one of our building styles ("House Atreides - Arrakis", "Fremen - Sietch"), or null
+function duneStyleMaison(nom) {
+  let style = String(nom).toLowerCase().match(/^(?:house )?([a-z ]+?) - /)
+  if (!style) return null
+  let m = style[1].split(' ').join('_')
+  m = DUNE_ALIAS[m] || m
+  return DUNE_MAISONS.indexOf(m) < 0 ? null : m
+}
+// Accepts a House id or the name of a building style
 function duneMaison(nom) {
-  let m = String(nom), style = m.toLowerCase().match(/^house ([a-z ]+?) - /)
-  if (style) m = style[1].split(' ').join('_')
-  return DUNE_ALIAS[m] || m
+  let m = String(nom)
+  return duneStyleMaison(m) || DUNE_ALIAS[m] || m
 }
 const DUNE_DRAPEAUX = {}
 DUNE_MAISONS.forEach(m => { DUNE_DRAPEAUX[m] = [['dune:maison_' + m + '_toile', 'white']] })

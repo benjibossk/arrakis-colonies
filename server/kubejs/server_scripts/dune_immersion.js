@@ -153,7 +153,8 @@ ServerEvents.recipes(e => {
     sandstone: 'minecraft:sandstone', ochrum: 'create:ochrum',   // Arrakeen of Emperor Paul
     stone: 'minecraft:stone', cobbled_deepslate: 'minecraft:cobbled_deepslate', blackstone: 'minecraft:blackstone', basalt: 'minecraft:basalt',
     cut_tuff: 'create:cut_tuff', polished_cut_tuff: 'create:polished_cut_tuff', cut_dripstone: 'create:cut_dripstone',
-    polished_cut_calcite: 'create:polished_cut_calcite', polished_cut_diorite: 'create:polished_cut_diorite', cut_diorite: 'create:cut_diorite' }
+    polished_cut_calcite: 'create:polished_cut_calcite', polished_cut_diorite: 'create:polished_cut_diorite', cut_diorite: 'create:cut_diorite',
+    packed_mud: 'minecraft:packed_mud', dripstone: 'minecraft:dripstone_block' }
   Object.keys(cuts).forEach(k => e.stonecutting(cuts[k], rock.filter(r => r != cuts[k])).id('dune_immersion:cut_' + k))
   // Those cuts are free: crushed, they would turn sandstone into gold, zinc and quartz. Raw tuff and diorite still crush
   ;['ochrum', 'ochrum_recycling', 'tuff_recycling', 'diorite_recycling'].forEach(k => e.remove({ id: 'create:crushing/' + k }))
@@ -169,6 +170,7 @@ ServerEvents.recipes(e => {
   make('fern', '2x minecraft:fern', ['minecraft:wheat_seeds', 'minecraft:bone_meal'])
   make('short_grass', '2x minecraft:short_grass', ['2x minecraft:wheat_seeds', 'minecraft:bone_meal'])
   make('dandelion', 'minecraft:dandelion', ['minecraft:wheat_seeds', 'minecraft:bone_meal', spice])
+  make('candle', '2x minecraft:candle', ['minecraft:string', 'minecraft:rotten_flesh'])   // tallow
   make('magma_block', '4x minecraft:magma_block', ['4x #minecraft:stone_crafting_materials', spice])
   // Pigments: no flower, squid or cocoa in the desert
   make('black_dye', '2x minecraft:black_dye', ['#minecraft:coals'])
