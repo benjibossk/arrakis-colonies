@@ -220,7 +220,7 @@ ServerEvents.tick(e => {
     }
   })
 
-  // Spice eruption: every 5 min, near a random player on sand
+  // Spice eruption: every 5 min, near the player on sand who has waited longest
   if (t % 6000 == 0) {
     eruptionEpice(e)
   }
@@ -235,7 +235,7 @@ function tellArrakis(server, msg) {
 function eruptionEpice(e) {
   const list = e.server.players.filter(p => onSand(p) && !p.isSpectator() && String(p.level.dimension) === 'dune:arrakis')
   if (list.length == 0) return
-  const p = list[Math.floor(Math.random() * list.length)]
+  const p = fairPick(list, 'eruption')
   const a = Math.random() * Math.PI * 2, d = 20 + Math.random() * 20
   const x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
   const dim = p.level.dimension

@@ -60,7 +60,9 @@ EntityEvents.death(e => {
   const ent = e.entity, id = String(ent.type)
   const mine = getFaction(p)
   const camp = duneCampOf(ent)
-  if (camp) addReps(p, duneKillRep(mine, camp), camp == 'harkonnen' ? 'camp_soldier' : 'guard_slain')
+  const raider = HARKONNEN.includes(id) ? pillardMaison(ent) : null // a raider dressed by dune_raids.js
+  if (raider) addReps(p, duneKillRep(mine, raider), 'raider')
+  else if (camp) addReps(p, duneKillRep(mine, camp), camp == 'harkonnen' ? 'camp_soldier' : 'guard_slain')
   else if (HARKONNEN.includes(id)) addReps(p, mine == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'harkonnen')
   else if (SARDAUKAR.includes(id)) addReps(p, mine == 'corrino' ? { corrino: -3 } : { fremen: 3, atreides: 2, harkonnen: -1, corrino: -1 }, 'sardaukar')
   else if (ent.tags.contains('fremen')) addReps(p, { fremen: -50, harkonnen: 5 }, 'fremen_murdered')
@@ -190,7 +192,9 @@ ServerEvents.tick(e => {
     for (let f in REP) if (getRep(p, f) >= 5 && caravanMayCome(p, f)) choix.push([p, f])
   })
   if (choix.length == 0) return
-  const [p, f] = choix[Math.floor(Math.random() * choix.length)]
+  const p = fairPick(choix.map(c => c[0]), 'caravan')
+  const liked = choix.filter(c => c[0].username == p.username)
+  const f = liked[Math.floor(Math.random() * liked.length)][1]
   if (resultat(s, `execute as ${p.username} at @s if entity @e[tag=${f},type=minecraft:wandering_trader,distance=..150]`)) return
   sendCaravan(p, f)
 })
@@ -346,7 +350,7 @@ EntityEvents.death(e => {
   const p = e.source.player
   if (!p) return
   const id = String(e.entity.type)
-  if (HARKONNEN.includes(id)) lrAdd(p, 'harkonnen', 1)
+  if (HARKONNEN.includes(id) && !pillardMaison(e.entity)) lrAdd(p, 'harkonnen', 1)
   else if (SARDAUKAR.includes(id)) lrAdd(p, 'sardaukar', 1)
 })
 BlockEvents.broken('dunemm:spice_sand', e => { if (e.player) lrAdd(e.player, 'epice', 1) })

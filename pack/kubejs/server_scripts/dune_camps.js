@@ -266,6 +266,8 @@ const campRenforts = (s, c) => {
 const campAuHasard = p => {
   const mine = getFaction(p), sac = []
   Object.keys(DUNE_CAMPS).forEach(f => { sac.push(f); if (f == mine) sac.push(f, f); if (f == 'harkonnen') sac.push(f) })
+  // on Arrakis, the more fields a House holds in the war, the more of its camps
+  if (String(p.level.dimension) == 'dune:arrakis') Object.values(warGet(p.server).own).forEach(f => { if (DUNE_CAMPS[f]) sac.push(f) })
   return sac[Math.floor(Math.random() * sac.length)]
 }
 
@@ -326,7 +328,7 @@ ServerEvents.tick(e => {
   if (s.tickCount % CAMP.periode != 0 || Math.random() > CAMP.chance) return
   const ps = joueurs(s).filter(p => !p.isSpectator() && !p.isCreative())
   if (ps.length == 0) return
-  lancerCamp(ps[Math.floor(Math.random() * ps.length)], false, null)
+  lancerCamp(fairPick(ps, 'camp'), false, null)
 })
 
 // Proximity message, survivors leaving broken camps, friend or foe

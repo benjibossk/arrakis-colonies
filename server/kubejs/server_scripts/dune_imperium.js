@@ -28,6 +28,8 @@ ServerEvents.tick(e => {
   s.runCommandSilent('scoreboard players add @a[scores={dune_tax=0..}] dune_tax 1')
   s.runCommandSilent('title @a[scores={dune_tax=2}] actionbar ' + TJ('imperium.tribute_warning', 'gold'))
   s.players.forEach(p => {
+    // the Emperor does not tax his own House
+    if (getFaction(p) === 'corrino') { s.runCommandSilent(`execute if score ${p.username} dune_tax matches 1.. run scoreboard players set ${p.username} dune_tax 0`); return }
     const raid = resultat(s, `execute if entity @a[name=${p.username},scores={dune_tax=3..}]`)
     if (!raid) return
     sendSardaukar(s, p)

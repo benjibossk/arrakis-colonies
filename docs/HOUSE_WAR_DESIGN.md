@@ -1,0 +1,54 @@
+# The war of the Houses
+
+Each House is played by the game itself. It holds lands, raises troops, attacks, and walks towards a supreme aim taken
+from the books. Players obey the House they have sworn to, or sell its orders to another one.
+
+- Rules: `server/kubejs/server_scripts/dune_war_engine.js` (no game call, tested by `node tools/test_war.js`).
+- In the game: `dune_war.js`; raids `dune_raids.js`; camps `dune_camps.js`.
+- Cards: #160 (design), #161 lands and spice, #162 the Houses, #163 obey or betray, #164 Bene Gesserit, #165 aims.
+
+## A day of war
+One turn every 20 minutes of play. The clock stops when nobody is online: no land is lost while everybody sleeps.
+1. Each House receives troops from its home world, which is never cut off, plus those its spice pays for.
+2. At most two Houses attack. Each prefers a rich land, badly held, owned by a rival close to its aim.
+3. The Sisterhood places a sister, loses one, or ruins the plan of the House that leads.
+4. Every gauge moves, the news are told in the chat, each House gives its order of the day.
+
+## Supreme aims
+| House | Aim | What moves the gauge | Source |
+|---|---|---|---|
+| Atreides | Unite the desert behind the Duke | Lands held by them and by the Fremen, Arrakeen | Leto's "desert power" |
+| Harkonnen | Buy the throne with spice | Spice of the lands held | The Baron's plan for Feyd-Rautha |
+| Corrino | No House outgrows the throne | Faster while no rival holds more than three lands | Shaddam's fear of Leto |
+| Fremen | Make Arrakis green | Lands held; the greener, the less spice for everybody | Liet-Kynes |
+| Smugglers | Own the trade the Guild does not see | Lands held, and every day of battle | Esmar Tuek, Gurney |
+| Bene Gesserit | A sister beside every ruler | Sisters in place; they never hold land nor fight | The breeding program |
+
+## A triumph does not end the game
+At 100 the House dominates: titles, a reward for the players who served it (kept for those who were away). Its gauge falls
+back to 40, the others lose 15, and for 10 days every House may attack the winner. Then the war goes on.
+
+## Obey or betray
+- The order: slay six soldiers of a rival, deliver spice, supply the troops, or for the Sisterhood pay for a new sister.
+- Obeying moves the gauge by 2 points, shared by square root between the players of that House online, so that
+  two friends weigh more than one but not twice as much.
+- Selling the order moves another House instead, pays better, and has a 35 % risk of being found out (reputation, public
+  shame). One order a day, obeyed or sold.
+
+## Balance (test_war.js, 200 wars)
+- Without players, each of the six Houses wins about one time in six, first around day 250.
+- A House served every day wins around day 45, so 15 h at best; about 25 h with a normal pace.
+- `node tools/test_war.js 200 400 --tune` prints new `pace` values after a change of rules.
+
+## Consequences in the world
+- The House that raids a colony is a foe in the war, chosen by its strength. Harkonnen and Corrino colonies are raided by
+  Atreides, Fremen or smugglers, never by each other.
+- On Arrakis, the more lands a House holds, the more of its camps appear.
+
+## Defaults taken, open to change
+- A home planet cannot be lost.
+- A player keeps one oath; treason is measured (`war_leaks_<house>`) and can later open a defection.
+- Friends of different Houses play together: each one has their own order.
+
+## Later
+Final quests of each House, defection after several leaks, prices that follow the spice of the war, a map screen.

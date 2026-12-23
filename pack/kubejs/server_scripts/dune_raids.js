@@ -1,72 +1,93 @@
-// A colony is never raided by its own House.
-// MineColonies draws the raiders at random (barbarians = Harkonnen, norsemen = Sardaukar) and
-// knows nothing about our Houses, which are stored in the colony's texture style (dune_colonies.js).
-// - raid planned for the next night: its attacker is chosen here, among the enemies of the House;
-// - raid of its own House already there (admin command, older save): called off, the enemy comes instead.
-const RAID_HARKONNEN = 'barbarian_raid', RAID_SARDAUKAR = 'norsemen_raid'
-// House -> raid types it can never receive
-const RAIDS_ALLIES = {
-  harkonnen: ['barbarian_raid'],
-  corrino: ['norsemen_raid', 'norsemen_ship_raid']
-}
-const RAIDS_PILLARDS = {
-  'minecolonies:barbarian': 'barbarian_raid', 'minecolonies:archerbarbarian': 'barbarian_raid', 'minecolonies:chiefbarbarian': 'barbarian_raid',
-  'minecolonies:shieldmaiden': 'norsemen_raid', 'minecolonies:norsemenarcher': 'norsemen_raid', 'minecolonies:norsemenchief': 'norsemen_raid'
-}
+// The raids of the colonies follow the war of the Houses (dune_war_engine.js).
+// MineColonies draws the raiders at random and knows two bands of ours: barbarians and norsemen (= Sardaukar).
+// It ignores our Houses, which are stored in the colony's texture style (dune_colonies.js).
+// - raid planned for the next night: its attacker is chosen here, among the foes of the House;
+// - norsemen are always Sardaukar; barbarians are Harkonnen, unless another House attacks:
+//   they are then tagged with it, and dune_pillards.js gives them its outfit and blade;
+// - Sardaukar already on their way to a colony of the Emperor or of his allies: called off, a foe comes instead.
+const RAID_BARBARES = 'barbarian_raid', RAID_SARDAUKAR = 'norsemen_raid'
+const RAID_SARDAUKAR_ALL = ['norsemen_raid', 'norsemen_ship_raid']
+const RAID_BARBARES_TYPES = ['minecolonies:barbarian', 'minecolonies:archerbarbarian', 'minecolonies:chiefbarbarian']
+const RAID_SARDAUKAR_TYPES = ['minecolonies:shieldmaiden', 'minecolonies:norsemenarcher', 'minecolonies:norsemenchief']
 const RaidGestion = Java.loadClass('com.minecolonies.api.colony.IColonyManager')
 const RaidReglages = Java.loadClass('com.minecolonies.api.colony.managers.interfaces.IRaiderManager$RaidSettings')
 const RaidStatut = Java.loadClass('com.minecolonies.api.colony.colonyEvents.EventStatus')
 const raidsPrevus = {}
 let raidsTick = 0
 
-const raidEnnemi = (maison) => {
-  const allies = RAIDS_ALLIES[maison] || []
-  const choix = [RAID_HARKONNEN, RAID_SARDAUKAR].filter(t => allies.indexOf(t) < 0)
-  return choix[Math.floor(Math.random() * choix.length)]
+// House of a colony, in the words of the war ('' = no House of ours)
+const raidMaison = colonie => {
+  const m = duneMaison(colonie.getTextureStyleId())
+  return m == 'contrebande' ? 'smugglers' : WAR_HOUSES[m] ? m : ''
+}
+const raidFriendOfThrone = m => m == 'corrino' || m == 'harkonnen'
+const raidKey = colonie => 'dune_raid_by_' + String(colonie.getDimension().location()) + '_' + colonie.getID()
+
+// Draws the attacker, remembers it, returns the band MineColonies has to send
+function raidAttacker(server, colonie, maison) {
+  const by = warRaider(warGet(server), maison, Math.random)
+  server.persistentData.putString(raidKey(colonie), by)
+  return by == 'corrino' ? RAID_SARDAUKAR : RAID_BARBARES
+}
+// Attacker of the barbarians now at a colony. A raid asked by hand has none, or an impossible one: drawn again.
+function raidCurrent(server, colonie, maison) {
+  let by = String(server.persistentData.getString(raidKey(colonie)))
+  if (by == '' || by == 'corrino' || by == maison) {
+    by = maison == 'harkonnen' ? 'atreides' : maison == 'corrino' ? 'fremen' : 'harkonnen'
+    server.persistentData.putString(raidKey(colonie), by)
+  }
+  return by
 }
 
 // kept apart: Rhino refuses a const declared in a block that runs more than once
-function raidPrevoir(raids, id, maison) {
-  const prochain = raidEnnemi(maison)
-  raids.setRaidNextNight(new RaidReglages(false, prochain, false, null, null))
-  console.info('dune_raids: colony ' + id + ' (' + maison + '), next raid: ' + prochain)
+function raidPrevoir(server, raids, colonie, maison) {
+  const band = raidAttacker(server, colonie, maison)
+  raids.setRaidNextNight(new RaidReglages(false, band, false, null, null))
+  console.info('dune_raids: colony ' + colonie.getID() + ' (' + maison + '), next raid: ' + server.persistentData.getString(raidKey(colonie)))
+}
+function raidRappeler(server, raids, colonie, maison) {
+  let lieu = null, called = 0
+  colonie.getEventManager().getEvents().values().forEach(ev => {
+    if (RAID_SARDAUKAR_ALL.indexOf(String(ev.getEventTypeID().getPath())) < 0) return
+    let statut = String(ev.getStatus())
+    if (statut == 'DONE' || statut == 'CANCELED') return
+    ev.setStatus(RaidStatut.DONE) // MineColonies then removes the raiders and their campfires
+    lieu = ev.getSpawnPos()
+    called++
+  })
+  if (!called) return
+  raidCurrent(server, colonie, maison)
+  const resultat = raids.raiderEvent(new RaidReglages(true, RAID_BARBARES, false, null, lieu))
+  console.info('dune_raids: colony ' + colonie.getID() + ' (' + maison + '), Sardaukar called off, replaced: ' + resultat)
 }
 
 ServerEvents.tick(event => {
   if (raidsTick++ % 20 != 0) return
+  const server = event.server
   RaidGestion.getInstance().getAllColonies().forEach(colonie => {
-    const id = String(colonie.getID()), maison = String(colonie.getTextureStyleId())
+    const id = raidKey(colonie), maison = raidMaison(colonie)
     const raids = colonie.getRaiderManager()
-
     if (!raids.willRaidTonight()) delete raidsPrevus[id]
-    else if (raidsPrevus[id] != maison) {
-      raidPrevoir(raids, id, maison)
+    else if (raidsPrevus[id] !== maison) {
+      raidPrevoir(server, raids, colonie, maison)
       raidsPrevus[id] = maison
     }
-
-    const allies = RAIDS_ALLIES[maison]
-    if (!allies) return
-    let annules = 0, lieu = null
-    colonie.getEventManager().getEvents().values().forEach(ev => {
-      if (allies.indexOf(String(ev.getEventTypeID().getPath())) < 0) return
-      const statut = String(ev.getStatus())
-      if (statut == 'DONE' || statut == 'CANCELED') return
-      ev.setStatus(RaidStatut.DONE) // MineColonies then removes the raiders and their campfires
-      lieu = ev.getSpawnPos()
-      annules++
-    })
-    if (!annules) return
-    const resultat = raids.raiderEvent(new RaidReglages(true, raidEnnemi(maison), false, null, lieu))
-    console.info('dune_raids: colony ' + id + ' (' + maison + '), raid of its own House called off, replaced: ' + resultat)
+    if (raidFriendOfThrone(maison)) raidRappeler(server, raids, colonie, maison)
   })
 
   // Raiders of an ended raid stay behind when their chunk was not loaded: an ally never keeps besieging
   const partants = [] // removed after the loop: the entity list must not change while it is read
-  event.server.getAllLevels().forEach(niveau => niveau.getAllEntities().forEach(ent => {
+  server.getAllLevels().forEach(niveau => niveau.getAllEntities().forEach(ent => {
     if (!ent) return
-    const famille = RAIDS_PILLARDS[String(ent.type)]
-    const colonie = famille && ent.getColony()
-    if (colonie && (RAIDS_ALLIES[String(colonie.getTextureStyleId())] || []).indexOf(famille) >= 0) partants.push(ent)
+    const type = String(ent.type), barbare = RAID_BARBARES_TYPES.indexOf(type) >= 0
+    if (!barbare && RAID_SARDAUKAR_TYPES.indexOf(type) < 0) return
+    const colonie = ent.getColony()
+    if (!colonie) return
+    const maison = raidMaison(colonie)
+    if (!barbare) { if (raidFriendOfThrone(maison)) partants.push(ent); return }
+    if (pillardMaison(ent)) return
+    const by = raidCurrent(server, colonie, maison)
+    if (PILLARDS_MAISONS[by]) ent.addTag(by)
   }))
   partants.forEach(ent => ent.discard())
 })

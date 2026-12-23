@@ -26,6 +26,17 @@ function soundAt(level, x, y, z, sound, source, volume, pitch) {
   level.server.runCommandSilent(`execute in ${level.dimension} positioned ${x} ${y} ${z} run playsound ${sound} ${source} @a[distance=..${16 * Math.max(1, volume)}] ~ ~ ~ ${volume} ${pitch}`)
 }
 
+// World events pick one player: the one who has waited longest for that kind of event, so that nobody is left out.
+function fairPick(list, what) {
+  let best = null, since = 0
+  list.forEach(p => {
+    let t = p.persistentData.getLong('fair_' + what) + Math.random()
+    if (best == null || t < since) { best = p; since = t }
+  })
+  if (best) best.persistentData.putLong('fair_' + what, best.server.overworld().time)
+  return best
+}
+
 // Runs a command silently and returns its result (0 when it fails). runCommandSilent itself returns nothing.
 function resultat(s, cmd) {
   let n = 0

@@ -43,7 +43,7 @@
 				{ count: 8, id: "55DEBE55859B3C08", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
 				{ count: 4, id: "0623DDEDFADCC706", item: { count: 1, id: "minecraft:diamond" }, type: "item" }
 				{ count: 8, id: "73C3E532625E127B", item: { count: 1, id: "ad_astra:steel_ingot" }, type: "item" }
-				{ command: "/scoreboard players set @a dune_tax 0", icon: { count: 1, id: "dune:solari" }, id: "427365E5BB55F517", permission_level: 2, silent: true, type: "command" }
+				{ command: "/scoreboard players set {p} dune_tax 0", icon: { count: 1, id: "dune:solari" }, id: "427365E5BB55F517", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ consume_items: true, count: 128L, id: "1060109A96A52A7B", item: { count: 1, id: "dunemm:spice" }, type: "item" }

@@ -58,7 +58,7 @@ def contract(faction, item, count, solari, deps, x, y):
     return Q('contract', [(item, count)], [('dune:solari', solari), rep(3, faction)], deps, x, y, consume=1, repeat=1)
 
 
-NO_TAX = '/scoreboard players set @a dune_tax 0'
+NO_TAX = '/scoreboard players set {p} dune_tax 0'
 MC = 'minecolonies:'
 
 # The first quests open with any oath: a player chooses a House before anything else

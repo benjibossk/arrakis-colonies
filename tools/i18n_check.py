@@ -68,6 +68,17 @@ def locales(copy):
     return sorted(found)
 
 
+def placeholders(text):
+    """Placeholders of a text, with their argument numbers: '%s %s' and '%2$s %1$s' take the same arguments."""
+    out, n = [], 0
+    for p in PLACEHOLDER.findall(text):
+        if re.fullmatch(r'%[sd]', p):
+            n += 1
+            p = f'%{n}${p[1]}'
+        out.append(p)
+    return sorted(out)
+
+
 def compare(kind, loc, ref, got, problems, warnings, strict_text=None):
     miss = sorted(set(ref) - set(got))
     extra = sorted(set(got) - set(ref))
@@ -77,8 +88,8 @@ def compare(kind, loc, ref, got, problems, warnings, strict_text=None):
         warnings.append(f'{kind} {loc}: {len(extra)} extra, e.g. {", ".join(extra[:5])}')
     if strict_text:
         for k in set(ref) & set(got):
-            a, b = PLACEHOLDER.findall(str(ref[k])), PLACEHOLDER.findall(str(got[k]))
-            if sorted(a) != sorted(b):
+            a, b = placeholders(str(ref[k])), placeholders(str(got[k]))
+            if a != b:
                 problems.append(f'{kind} {loc}: placeholders differ in {k}: {a} vs {b}')
 
 

@@ -89,6 +89,7 @@ def main():
     errors = []
     errors += run(sys.executable, 'tools/i18n_check.py')
     errors += run('node', 'tools/test_bug_report.js')
+    errors += run('node', 'tools/test_war.js')
     errors += run(sys.executable, 'tools/sync_pack_kubejs.py', '--check')
     errors += run(sys.executable, 'tools/build_quests.py', '--check')
     errors += check_json()

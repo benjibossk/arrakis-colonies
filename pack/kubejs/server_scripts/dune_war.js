@@ -1,0 +1,214 @@
+// The war of the Houses in the game: one turn per game day, its news, the order of the day.
+// The rules are in dune_war_engine.js (tested by tools/test_war.js), explained in docs/HOUSE_WAR_DESIGN.md.
+const WAR_DAY = 1200          // seconds of play between two turns; the war waits when nobody is online
+const WAR_TONES = { atreides: 'green', harkonnen: 'red', corrino: 'yellow', fremen: 'gold', smugglers: 'dark_aqua', bene_gesserit: 'light_purple' }
+
+function warGet(s) {
+  const raw = String(s.persistentData.getString('dune_war') || '')
+  const st = raw == '' ? warNew() : JSON.parse(raw)
+  if (!st.orders) { warOrders(st); warPut(s, st) }
+  return st
+}
+const warPut = (s, st) => s.persistentData.putString('dune_war', JSON.stringify(st))
+function warOrders(st) {
+  st.orders = {}
+  WAR_KEYS.forEach(h => { st.orders[h] = warOrder(st, h, Math.random) })
+}
+const warHouse = h => TR('house.' + h).color(WAR_TONES[h])
+const warHouseO = h => Object.assign(TO('house.' + h), { color: WAR_TONES[h] })
+const warSworn = (s, h) => joueurs(s).filter(p => getFaction(p) == h).length
+
+// ---------- the day ----------
+function warNews(s, st) {
+  s.tell(TR('war.day', st.day).color('gold'))
+  if (st.news.length == 0) s.tell(TR('war.news.quiet').color('gray'))
+  st.news.slice(0, 4).forEach(n => {
+    const what = n[0]
+    if (what == 'taken' || what == 'held') s.tell(TR('war.news.' + what, warHouse(n[1]), TR('war.land.' + n[2]), warHouse(n[3])).color('gray'))
+    else s.tell(TR('war.news.' + what, warHouse(n[1])).color('gray'))
+  })
+}
+function warDawn(s) {
+  const st = warGet(s)
+  const winner = warTurn(st, Math.random)
+  warOrders(st)
+  if (winner) warTriumph(st, winner)
+  warPut(s, st)
+  warNews(s, st)
+  if (winner) warCrown(s, st, winner)
+  s.players.forEach(p => warShowOrder(s, p, st))
+}
+function warCrown(s, st, h) {
+  s.persistentData.putInt('dune_war_won_' + h, st.day)
+  s.runCommandSilent(`title @a title ${TJ('house.' + h, WAR_TONES[h])}`)
+  s.runCommandSilent(`title @a subtitle ${TJ('war.crown.sub', 'white')}`)
+  s.tell(TR('war.crown.' + h).color(WAR_TONES[h]))
+  s.tell(TR('war.crown.after', WAR_ANGER).color('gray'))
+  s.players.forEach(p => warHonour(s, p))
+}
+// Players who served the House that won, once per triumph, also when they were away that day
+function warHonour(s, p) {
+  const h = getFaction(p)
+  if (!h) return
+  const won = s.persistentData.getInt('dune_war_won_' + h), d = p.persistentData
+  if (won == 0 || d.getInt('war_honoured_' + h) >= won || d.getInt('war_first_' + h) == 0 || d.getInt('war_first_' + h) > won) return
+  d.putInt('war_honoured_' + h, won)
+  p.give(Item.of('dune:solari', 64))
+  p.give(Item.of('dunemm:spice', 64))
+  p.tell(TR('war.honour', warHouse(h)).color('gold'))
+}
+ServerEvents.tick(e => {
+  const s = e.server
+  if (s.tickCount % 20 != 0 || s.players.size() == 0) return
+  const t = s.persistentData.getInt('dune_war_clock') + 1
+  s.persistentData.putInt('dune_war_clock', t >= WAR_DAY ? 0 : t)
+  if (t >= WAR_DAY) warDawn(s)
+})
+
+// ---------- the order of the day ----------
+// state of a player for today: '' (pending), 'done' or 'sold'
+function warToday(p, st) {
+  const d = p.persistentData
+  if (d.getInt('war_day') != st.day) { d.putInt('war_day', st.day); d.putInt('war_kills', 0); d.putString('war_state', '') }
+  return String(d.getString('war_state'))
+}
+function warOrderText(o) {
+  if (o.kind == 'strike') return TO('war.order.strike', String(o.n), warHouseO(o.foe))
+  if (o.kind == 'sister') return TO('war.order.sister', String(o.n), warHouseO(o.foe))
+  return TO('war.order.' + o.kind, String(o.n), { translate: String(Item.of(o.item).getDescriptionId()) })
+}
+function warShowOrder(s, p, st) {
+  const h = getFaction(p)
+  if (!h || !st.orders[h]) return
+  const o = st.orders[h], state = warToday(p, st)
+  dvTellraw(s, p, [Object.assign(TO('war.order.title', warHouseO(h)), { color: 'gold' }), ' ', Object.assign(warOrderText(o), { color: 'white' })])
+  if (state != '') { p.tell(TR('war.state.' + state).color('gray')); return }
+  const row = o.kind == 'strike'
+    ? [Object.assign(TO('war.order.count', String(p.persistentData.getInt('war_kills')), String(o.n)), { color: 'gray' })]
+    : [dvButton('war.button.obey', 'green', '/dune_war obey')]
+  dvTellraw(s, p, row.concat(['  ', dvButton('war.button.betray', 'dark_red', '/dune_war betray')]))
+}
+function warDone(s, p, st, h) {
+  const d = p.persistentData, share = warShare(warSworn(s, h))
+  d.putString('war_state', 'done')
+  if (d.getInt('war_first_' + h) == 0) d.putInt('war_first_' + h, Math.max(1, st.day))
+  warObey(st, h, st.orders[h], warSworn(s, h))
+  warPut(s, st)
+  p.give(Item.of('dune:solari', 8))
+  addRep(p, 2, 'war_order', h)
+  p.tell(TR('war.done', warHouse(h), share).color('green'))
+}
+function warDeliver(s, p) {
+  const h = getFaction(p), st = warGet(s)
+  if (!h) { p.tell(TR('war.houseless').color('gray')); return }
+  const o = st.orders[h]
+  if (warToday(p, st) != '' || o.kind == 'strike') { warShowOrder(s, p, st); return }
+  if (dvCount(p, o.item) < o.n) { p.tell(TR('war.short', dvCount(p, o.item), o.n).color('red')); return }
+  dvTake(p, o.item, o.n)
+  warDone(s, p, st, h)
+}
+// House a soldier fights for, '' for anybody else
+function warSoldierOf(ent) {
+  const id = String(ent.type), raider = HARKONNEN.includes(id) ? pillardMaison(ent) : null
+  if (raider) return raider
+  if (duneCampOf(ent)) return duneCampOf(ent)
+  return HARKONNEN.includes(id) ? 'harkonnen' : SARDAUKAR.includes(id) ? 'corrino' : ''
+}
+EntityEvents.death(e => {
+  const p = e.source.player
+  if (!p) return
+  const h = getFaction(p), foe = warSoldierOf(e.entity)
+  if (!h || !foe) return
+  const st = warGet(p.server), o = st.orders[h]
+  if (o.kind != 'strike' || o.foe != foe || warToday(p, st) != '') return
+  const n = p.persistentData.getInt('war_kills') + 1
+  p.persistentData.putInt('war_kills', n)
+  if (n >= o.n) warDone(p.server, p, st, h)
+  else p.server.runCommandSilent(`title ${p.username} actionbar ${TJ('war.order.count', 'gold', n, o.n)}`)
+})
+
+// ---------- treason ----------
+function warTraitorMenu(s, p) {
+  const h = getFaction(p), st = warGet(s)
+  if (!h) { p.tell(TR('war.houseless').color('gray')); return }
+  if (warToday(p, st) != '') { warShowOrder(s, p, st); return }
+  p.tell(TR('war.betray.ask', Math.round(WAR_LEAK_RISK * 100)).color('dark_red'))
+  const row = []
+  WAR_KEYS.filter(k => k != h).forEach(k => {
+    const b = warHouseO(k)
+    b.clickEvent = { action: 'run_command', value: '/dune_war betray ' + k }
+    b.underlined = true
+    row.push(b, '   ')
+  })
+  dvTellraw(s, p, row)
+}
+function warSell(s, p, to) {
+  const h = getFaction(p), st = warGet(s)
+  if (!h || to == h || WAR_KEYS.indexOf(to) < 0 || warToday(p, st) != '') { warTraitorMenu(s, p); return }
+  const d = p.persistentData
+  d.putString('war_state', 'sold')
+  d.putInt('war_leaks_' + to, d.getInt('war_leaks_' + to) + 1)
+  warLeak(st, h, to, warSworn(s, h))
+  warPut(s, st)
+  p.give(Item.of('dune:solari', 24))
+  addRep(p, 5, 'war_leak', to)
+  p.tell(TR('war.betray.sold', warHouse(to)).color('dark_red'))
+  if (Math.random() >= WAR_LEAK_RISK) return
+  addRep(p, -12, 'war_traitor', h)
+  s.tell(TR('war.traitor.' + h, p.username).color('dark_red'))
+}
+
+// ---------- the state of the war ----------
+function warShow(s, p) {
+  const st = warGet(s), mine = getFaction(p)
+  p.tell(TR('war.title', st.day).color('gold'))
+  Object.keys(WAR_LANDS).forEach(l => p.tell(TR('war.line.land', TR('war.land.' + l), warHouse(st.own[l]), Math.round(st.men[l])).color('gray')))
+  WAR_KEYS.slice().sort((a, b) => st.aim[b] - st.aim[a]).forEach(h => {
+    const full = Math.floor(st.aim[h] / 10)
+    p.tell(TR('war.line.aim', warHouse(h), '|'.repeat(full) + '.'.repeat(10 - full), Math.floor(st.aim[h]), TR('war.aim.' + h)).color('gray'))
+  })
+  if (mine == 'bene_gesserit') WAR_KEYS.filter(h => st.agents[h] > 0).forEach(h => p.tell(TR('war.line.sisters', warHouse(h), st.agents[h]).color('light_purple')))
+  if (st.ruler) p.tell(TR('war.line.ruler', warHouse(st.ruler)).color('gold'))
+  if (mine) warShowOrder(s, p, st)
+  else p.tell(TR('war.houseless').color('gray'))
+}
+
+PlayerEvents.loggedIn(e => {
+  const p = e.player, s = e.server
+  s.scheduleInTicks(160, () => {
+    if (!s.getPlayer(p.username) || !getFaction(p)) return
+    warHonour(s, p)
+    warShowOrder(s, p, warGet(s))
+    dvTellraw(s, p, [dvButton('war.button.map', 'aqua', '/dune_war')])
+  })
+})
+
+ServerEvents.commandRegistry(e => {
+  const { commands: C, arguments: A } = e
+  const later = fn => c => {
+    const p = c.source.player
+    if (!p) return 0
+    p.server.scheduleInTicks(1, () => fn(p.server, p))
+    return 1
+  }
+  let betray = C.literal('betray').executes(later(warTraitorMenu))
+  WAR_KEYS.forEach(h => { betray = betray.then(C.literal(h).executes(later((s, p) => warSell(s, p, h)))) })
+  // operators: the next day at once, a gauge moved, an order chosen, to test
+  let aim = C.literal('aim').requires(x => x.hasPermission(2))
+  WAR_KEYS.forEach(h => {
+    aim = aim.then(C.literal(h).then(C.argument('points', A.INTEGER.create(e)).executes(c => {
+      const st = warGet(c.source.server)
+      warAim(st, h, A.INTEGER.getResult(c, 'points'))
+      warPut(c.source.server, st)
+      return Math.floor(st.aim[h])
+    })))
+  })
+  e.register(C.literal('dune_war').executes(later(warShow))
+    .then(C.literal('obey').executes(later(warDeliver)))
+    .then(betray).then(aim)
+    .then(C.literal('turn').requires(x => x.hasPermission(2)).executes(c => {
+      const s = c.source.server
+      s.scheduleInTicks(1, () => warDawn(s))
+      return 1
+    })))
+})

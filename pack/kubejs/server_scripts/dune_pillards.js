@@ -39,7 +39,7 @@ ServerEvents.tick(event => {
   event.server.getAllLevels().forEach(niveau => niveau.getAllEntities().forEach(ent => {
     const type = String(ent.type)
     let lame = LAMES[type]
-    if (!lame && type.indexOf('minecolonies:camparcher') != 0) return
+    if (!lame && type.indexOf('minecolonies:camparcher') != 0 && type != 'minecolonies:archerbarbarian') return
     const maison = pillardMaison(ent)
     if (maison) {
       pillardMarquer(ent, maison, type)

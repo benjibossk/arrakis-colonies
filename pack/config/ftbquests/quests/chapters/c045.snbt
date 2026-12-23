@@ -15,7 +15,7 @@
 			id: "4BEA34C5B4157D43"
 			rewards: [
 				{ id: "61ADF91BB386B745", item: { count: 1, id: "dunemm:emperor_assignment" }, type: "item" }
-				{ command: "/scoreboard players set @a dune_tax 0", icon: { count: 1, id: "dune:solari" }, id: "4668767D9979EB71", permission_level: 2, silent: true, type: "command" }
+				{ command: "/scoreboard players set {p} dune_tax 0", icon: { count: 1, id: "dune:solari" }, id: "4668767D9979EB71", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ consume_items: true, count: 64L, id: "51663835F13AC7ED", item: { count: 1, id: "dunemm:spice" }, type: "item" }

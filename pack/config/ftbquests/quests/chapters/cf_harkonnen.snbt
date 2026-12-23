@@ -100,7 +100,7 @@
 			id: "5A6784D946DCEEBC"
 			rewards: [
 				{ count: 4, id: "62F758EA9001CB21", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
-				{ command: "/scoreboard players set @a dune_tax 0", icon: { count: 1, id: "dune:solari" }, id: "751816C31D75CF27", permission_level: 2, silent: true, type: "command" }
+				{ command: "/scoreboard players set {p} dune_tax 0", icon: { count: 1, id: "dune:solari" }, id: "751816C31D75CF27", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
 				{ consume_items: true, count: 64L, id: "6D5278E68F47911F", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
