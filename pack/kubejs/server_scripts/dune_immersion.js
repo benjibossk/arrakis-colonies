@@ -154,12 +154,12 @@ ServerEvents.recipes(e => {
     stone: 'minecraft:stone', cobbled_deepslate: 'minecraft:cobbled_deepslate', blackstone: 'minecraft:blackstone', basalt: 'minecraft:basalt',
     cut_tuff: 'create:cut_tuff', polished_cut_tuff: 'create:polished_cut_tuff', cut_dripstone: 'create:cut_dripstone',
     polished_cut_calcite: 'create:polished_cut_calcite', polished_cut_diorite: 'create:polished_cut_diorite', cut_diorite: 'create:cut_diorite',
-    packed_mud: 'minecraft:packed_mud', dripstone: 'minecraft:dripstone_block' }
+    packed_mud: 'minecraft:packed_mud', rocksand: 'dunemm:rocksand', dripstone: 'minecraft:dripstone_block' }
   Object.keys(cuts).forEach(k => e.stonecutting(cuts[k], rock.filter(r => r != cuts[k])).id('dune_immersion:cut_' + k))
   // Those cuts are free: crushed, they would turn sandstone into gold, zinc and quartz. Raw tuff and diorite still crush
   ;['ochrum', 'ochrum_recycling', 'tuff_recycling', 'diorite_recycling'].forEach(k => e.remove({ id: 'create:crushing/' + k }))
   // Timber and foliage of the other worlds, from any wood: only mesquite grows on Arrakis, and nothing on Giedi Prime
-  let stain = { dark_oak: 'minecraft:charcoal', spruce: 'minecraft:dirt', acacia: spice }
+  let stain = { dark_oak: 'minecraft:charcoal', spruce: 'minecraft:dirt', acacia: spice, oak: 'minecraft:bone_meal' }
   Object.keys(stain).forEach(w => make(w + '_log', '8x minecraft:' + w + '_log', ['8x #minecraft:logs', stain[w]]))
   let leaf = Ingredient.of(['#minecraft:leaves', 'dunemm:mesquite_leaves'])
   make('oak_leaves', '4x minecraft:oak_leaves', [leaf, leaf, leaf, leaf, 'minecraft:bone_meal'])
@@ -172,6 +172,19 @@ ServerEvents.recipes(e => {
   make('dandelion', 'minecraft:dandelion', ['minecraft:wheat_seeds', 'minecraft:bone_meal', spice])
   make('candle', '2x minecraft:candle', ['minecraft:string', 'minecraft:rotten_flesh'])   // tallow
   make('magma_block', '4x minecraft:magma_block', ['4x #minecraft:stone_crafting_materials', spice])
+  // A House builds its city with what its own world gives. Spice only comes from Arrakis: the three home worlds get a second,
+  // poorer way to what is made with it above, and Giedi Prime, where nothing is alive but a few black trees, lives on its industry
+  make('string_leaves', 'minecraft:string', [leaf, leaf, leaf])
+  make('seeds_leaves', 'minecraft:wheat_seeds', [leaf, leaf, 'minecraft:bone_meal'])
+  make('paper_pulp', '4x minecraft:paper', ['#minecraft:logs', 'minecraft:water_bucket'])
+  make('leather_tar', 'minecraft:leather', ['2x minecraft:paper', 'minecraft:string', '#minecraft:coals'])
+  make('glowstone_quartz', '2x minecraft:glowstone_dust', ['minecraft:redstone', 'minecraft:gold_nugget', 'minecraft:quartz'])
+  make('dandelion_plain', 'minecraft:dandelion', ['2x minecraft:wheat_seeds', '2x minecraft:bone_meal'])
+  make('acacia_red', '8x minecraft:acacia_log', ['8x #minecraft:logs', 'minecraft:red_dye'])
+  make('cactus', 'minecraft:cactus', ['2x #minecraft:sand', 'minecraft:wheat_seeds', 'minecraft:bone_meal'])
+  make('pumpkin_seeds', 'minecraft:pumpkin_seeds', ['2x minecraft:wheat_seeds', '2x minecraft:bone_meal', 'minecraft:gold_nugget'])
+  make('honeycomb', 'minecraft:honeycomb', ['3x #minecraft:small_flowers', 'minecraft:string'])   // flower wax: bees only live on Kaitain
+  make('brewing_stand', 'minecraft:brewing_stand', ['3x minecraft:copper_ingot', '3x minecraft:smooth_stone', 'minecraft:glass_bottle'])
   // Pigments: no flower, squid or cocoa in the desert
   make('black_dye', '2x minecraft:black_dye', ['#minecraft:coals'])
   make('red_dye', '2x minecraft:red_dye', ['minecraft:redstone'])

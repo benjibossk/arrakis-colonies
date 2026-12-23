@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "dune:giedi_wastes",
+    "dune:giedi_crags",
+    "dune:giedi_industrial"
+  ],
+  "features": "dune:giedi_trees",
+  "step": "vegetal_decoration"
+}

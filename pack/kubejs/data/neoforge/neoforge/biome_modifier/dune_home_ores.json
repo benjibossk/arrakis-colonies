@@ -1,0 +1,22 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#neoforge:dune_home",
+  "features": [
+    "minecraft:ore_dirt",
+    "minecraft:ore_gravel",
+    "minecraft:ore_diorite_lower",
+    "minecraft:ore_andesite_lower",
+    "minecraft:ore_tuff",
+    "minecraft:ore_coal_upper",
+    "minecraft:ore_coal_lower",
+    "minecraft:ore_iron_middle",
+    "minecraft:ore_iron_small",
+    "minecraft:ore_gold",
+    "minecraft:ore_redstone",
+    "minecraft:ore_lapis",
+    "minecraft:ore_diamond_buried",
+    "minecraft:ore_copper",
+    "create:zinc_ore"
+  ],
+  "step": "underground_ores"
+}

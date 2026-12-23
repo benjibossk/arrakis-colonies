@@ -559,6 +559,7 @@
   "dune.surv.stilltent_spawn": "죽으면 이 텐트에서 한 번 부활합니다.",
   "dune.surv.stilltent_used": "스틸텐트에서 부활했습니다. 다음 죽음에 대비하려면 다시 밀봉하세요.",
   "dune.style.locked": "황제 폴과 함께 싸운 자만이 그의 아라킨을 지을 수 있습니다. 먼저 깊은 사막의 수호자를 처치하세요.",
+  "dune.style.other_house": "당신은 자신의 가문에 맹세했습니다. 다른 가문의 양식으로는 지을 수 없습니다.",
   "dune.style.muaddib": "황제 폴이 아라킨을 열어 주었습니다. 건축 양식 \"House Atreides - Emperor Paul\"을 이제 식민지에서 쓸 수 있습니다.",
   "dune.style.muaddib_reward": "건축 양식: 황제 폴"
 }

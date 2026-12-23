@@ -170,47 +170,47 @@ hash = "d2d30af0495aa1ed92a7e1d35a3987642dd0a47005ca450a817eaf492af771af"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "0edaada7becbae02f161b752a3e3eda0b55bbe7daf320b68d84509e84eadef11"
+hash = "ece44b43af1c3f740f81575dab2d4a587f7337066ef1d672e92acc08fa917b78"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "d35463ac4c01b56ced88bf2a05f9e8de9cdef646ef3d08d5cf4fae21442028a9"
+hash = "5f22f705dfd5057b93473c660c052812e5e0130de675ead2f089fb2d50de3aac"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "38c58a2ab2c71a1a1c78ce7d061193f9f9a396b8e6953c1ff041cd101893cb15"
+hash = "ec682b566043bb443bf251b8df7ccbe3553e11734a6b989651a60bf1c0875fd8"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "898737e008209f0ab4418a0887d8745754843b4daaf6aec347f9c4181941dea6"
+hash = "02b26266099ad0d8d6916be22d9632e9e0abdbe7cc98293d56a150d76eb7a801"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "f7e09de62ede28a2d57f32305a60a9117dab20506d3c80bf9d5fd266d6c9fe02"
+hash = "60eab9d11d2223863c55aef307a00b5a4614aa77c037a8f0b929a3d5caf41717"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "00aa4d6680d7edae77da5d150954fdab60e8906fc53faf0818c7a83793f4d7cc"
+hash = "055f2b9389bad7dedd9a7adeeda0ebe44ddce306c65a7b946cf74805e92768e8"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "eb5d3a54c29e41c485b39a93284b0d09262a58af9fdfa5e581d6eca613729871"
+hash = "7987b620aeb04ec9b225cd0fee7b65aca87601ed158f1f1b0f67f66dbd94420d"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "2cee0e7051ab80c8ac77b48ea3968b5378f445579017ab5967f6d8ea07f91b8a"
+hash = "9993af189e6ad4c3e7e0990ce8235c789a08b6a326236212e903b62e76acdc60"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "63c8a80cbac646c32a45fbc1319ca44603f7c313fb9c6c47433fe4a4c213abf6"
+hash = "44217b021ab70c60e72e7bc0cb6abe6aeecc5cdd042ea2080be5137880178896"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "a5b1041c3d7c0a66fcf8e161632a8eae3b4a5819b825241ddc651f2f0efedffe"
+hash = "8e6b32f0efb1649d20555bf4bb8fc70bc34010e07133800b487ad2b22144e900"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "b2ab3fcb8d837542154634dc1d5ef2248f2b57efcbf1b714fc400049c0353d5a"
+hash = "6708c7a71da631245516ea921eb375a16716d4553fe45b047d8138b4ba305749"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/stilltent.json"
@@ -12329,6 +12329,10 @@ file = "kubejs/client_scripts/dune_music.js"
 hash = "3228b7236dbc66db3a441d1e6a29c5fc3657f07b255208107c27362897b9ce21"
 
 [[files]]
+file = "kubejs/client_scripts/dune_styles.js"
+hash = "a1a95d9dc38fb1219a4b3b97632a573726b5fbdd810719916fc71c85182708c1"
+
+[[files]]
 file = "kubejs/config/common.json"
 hash = "e00a67922942660d77c213379b5128a46c5abc894178b0be04006d325ff5f6b3"
 
@@ -13033,6 +13037,10 @@ file = "kubejs/data/dune/worldgen/biome/shield_wall.json"
 hash = "f23b8a99e328263065d7494567f89e566f7a6622f51157e25cf9a6970b574277"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/configured_feature/giedi_tree.json"
+hash = "d048b6dca0074519057a39a48cc4d2177f68452a4cc3488342796934e03aa8df"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/configured_feature/ore_buried_ice.json"
 hash = "43d1b1205b2ab0ac4fd1c6f9f6e418917e280a9b04b4e4b317a34a462f735903"
 
@@ -13051,6 +13059,10 @@ hash = "b24199b4cdfff8efe08f14d486461ff57d25d26b021cd5e589fd35cb6e666e4f"
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/kaitain.json"
 hash = "36f80e035712dcebb71c1927602f6f1db254ad856466dafb78078e284e23218f"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/placed_feature/giedi_trees.json"
+hash = "9d0812316df338e549503efc3d6f0e77fecc349bdbc73d1c5b7793ffed7a6b64"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/ore_buried_ice.json"
@@ -13621,6 +13633,18 @@ file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_garrisons_density.json
 hash = "3fed902e5a304d758849124dcfa87e8b3677042a850eda0625a37be4adef70ce"
 
 [[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_giedi_ice.json"
+hash = "871873b07e034d7de79295e46af8f5607c14f17c97843fdad8c9541fe92afb1f"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_giedi_trees.json"
+hash = "0dc203f4eb014cc13b66df385e4756921284df2e355fd0c49e865f1eb8256bc3"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_home_ores.json"
+hash = "621ac2c642a818b04abb56232d9b22968bacfc2decc5d6d9ac3ff8b090831521"
+
+[[files]]
 file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_husks.json"
 hash = "68eff189d97f281d9ffc6fd6e9eb5e1ef83b1bff5b39effa74c21f2129ec8ddd"
 
@@ -13659,6 +13683,10 @@ hash = "ead5ed92098ad5aa72ff7cedfc7a50dd2297191ac7cdc75053126b5d376add74"
 [[files]]
 file = "kubejs/data/neoforge/tags/worldgen/biome/dune_giedi.json"
 hash = "f87992ab9612cd7baa18ebaa3ee93bb0013c9fd5f4b64cf9c520197ab152ebf1"
+
+[[files]]
+file = "kubejs/data/neoforge/tags/worldgen/biome/dune_home.json"
+hash = "9f57ba1b9b26c769fb9a4b1dabbc2e6b78d1ddce23b1ae502997df7843173b21"
 
 [[files]]
 file = "kubejs/data/neoforge/tags/worldgen/biome/dune_land.json"
@@ -13722,7 +13750,7 @@ hash = "18c84d154fbe03d35199d6285a71eb9581b1c78bc522ea8c62225679f5eb88fa"
 
 [[files]]
 file = "kubejs/server_scripts/dune_immersion.js"
-hash = "35b2eab45467c4c67d662833cfa28e250d184e82432c93c7ffc5b5fa78b1fed0"
+hash = "378765a36f602403eb50cc735f6eae6d6c58af7714caa9c564d6017a359c8803"
 
 [[files]]
 file = "kubejs/server_scripts/dune_imperium.js"
@@ -13775,6 +13803,10 @@ hash = "d90cfb1a07156ad36466bd4c30ca95caaeca640db763d948340ee0eaf36ce9b4"
 [[files]]
 file = "kubejs/server_scripts/dune_storms.js"
 hash = "56e9b1261a42edee3531beb49372715de285300762c113256b4808e882f34499"
+
+[[files]]
+file = "kubejs/server_scripts/dune_styles.js"
+hash = "eae2f101a88016f5b638356ff76e1b3174b497c298b803c2fa69ad4f28638777"
 
 [[files]]
 file = "kubejs/server_scripts/dune_survival.js"

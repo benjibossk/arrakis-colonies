@@ -559,6 +559,7 @@
   "dune.surv.stilltent_spawn": "Jeśli zginiesz, jeden raz wrócisz do tego namiotu.",
   "dune.surv.stilltent_used": "Filtrnamiot sprowadził cię z powrotem. Zamknij go ponownie na wypadek kolejnej śmierci.",
   "dune.style.locked": "Tylko ci, którzy stali u boku Imperatora Paula, mogą budować jego Arrakin. Najpierw zabij Strażnika głębokiej pustyni.",
+  "dune.style.other_house": "Złożono przysięgę swojemu Rodowi: nie można budować w stylu innego.",
   "dune.style.muaddib": "Imperator Paul otwiera przed tobą swoje Arrakin: styl budynków \"House Atreides - Emperor Paul\" jest odblokowany dla twojej kolonii.",
   "dune.style.muaddib_reward": "Styl budynków: Imperator Paul"
 }

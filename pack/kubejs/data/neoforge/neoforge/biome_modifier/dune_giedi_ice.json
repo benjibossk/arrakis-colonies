@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#neoforge:dune_giedi",
+  "features": "dune:ore_buried_ice",
+  "step": "underground_ores"
+}

@@ -13,7 +13,7 @@ Textures, reliefs, weapons, banners and names are not edited by hand: modify the
 | `tools/habitants_dune.py` | textures, reliefs, names and `_regles.json` of the inhabitants (5 Houses x 12 classes) |
 | `tools/pillards_dune.py` | pillager skins and language files |
 | `tools/drapeaux.py` | banner, pennant and standard textures |
-| `tools/style_harkonnen.py`, `tools/style_sol.json` | building plans and ground anchors |
+| `tools/colony_styles.py`, `tools/style_sol.json` | building plans of the House styles and ground anchors |
 | `tools/apercu_relief.py` | offline preview (PNG sheet) |
 
 Each script states its usage in its top docstring: read it, paths are arguments. Run Python with `-I -X utf8` (see PIEGES.md).

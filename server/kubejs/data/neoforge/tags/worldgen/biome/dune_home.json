@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "dune:giedi_crags",
+    "dune:giedi_industrial",
+    "dune:giedi_wastes",
+    "dune:caladan_coast",
+    "dune:caladan_deep_ocean",
+    "dune:caladan_forest",
+    "dune:caladan_highlands",
+    "dune:caladan_ocean",
+    "dune:kaitain_gardens",
+    "dune:kaitain_meadows",
+    "dune:kaitain_parks",
+    "dune:kaitain_waters"
+  ]
+}
