@@ -200,7 +200,7 @@ We do not have time to do everything ourselves. See [CONTRIBUTING.md](CONTRIBUTI
 
 ## Shaders and controllers
 
-- **Shaders**: Sodium and Iris come with the pack. In game, open Options > Video Settings > Shader Packs (default key: O) and pick one. The three packs listed below are optional downloads; all are off by default. Complementary Reimagined and MakeUp suit Arrakis. Photon paints a blue Earth sky over the desert and makes the Holtzman shields opaque.
+- **Shaders**: Sodium and Iris come with the pack. In game, open Options > Video Settings > Shader Packs (default key: O) and pick one. The two packs listed below are optional downloads, both off by default; they keep the ochre sky of Arrakis.
 - **Controllers**: Controlify is included. Plug in a gamepad and it is picked up; bindings are under Options > Controls.
 
 ## AI assistance
@@ -214,7 +214,7 @@ Part of the code, scripts and generated assets was made with the help of an AI a
 - Code and scripts: GPL-3.0, see `LICENSE`
 - Our original assets: CC BY-SA 4.0, see `LICENSE-ASSETS`
 - Third-party mods: each keeps its own licence
-- **Optional shaders**, unmodified and downloaded from their own pages: [Complementary Shaders - Reimagined](https://www.curseforge.com/minecraft/shaders/complementary-reimagined) by EminGT, [MakeUp - Ultra Fast](https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader) by XavierFST, [Photon](https://www.curseforge.com/minecraft/shaders/photon-shader) by SixthSurge. We do not redistribute them, and any problem that comes from using them in this pack is our responsibility, not theirs: report it to us.
+- **Optional shaders**, unmodified and downloaded from their own pages: [Complementary Shaders - Reimagined](https://www.curseforge.com/minecraft/shaders/complementary-reimagined) by EminGT and [MakeUp - Ultra Fast](https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader) by XavierFST. We do not redistribute them, and any problem that comes from using them in this pack is our responsibility, not theirs: report it to us.
 - **Controller support**: [Controlify](https://modrinth.com/mod/controlify) and its library [YACL](https://modrinth.com/mod/yacl), by isXander, unmodified.
 - *Dune* names and settings belong to their owners. Our licences grant no right to them.
 

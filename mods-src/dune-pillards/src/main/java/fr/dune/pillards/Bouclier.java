@@ -66,6 +66,21 @@ public class Bouclier {
     static final Supplier<AttachmentType<Boolean>> BELT = ATTACHMENTS.register("shield_belt",
         () -> AttachmentType.builder(() -> false).sync(ByteBufCodecs.BOOL.cast()).build());
 
+    /** A player switched the shield off. Kept with the player, also after death. */
+    private static final Supplier<AttachmentType<Boolean>> OFF = ATTACHMENTS.register("shield_off",
+        () -> AttachmentType.builder(() -> false).serialize(com.mojang.serialization.Codec.BOOL, b -> b).copyOnDeath().build());
+
+    /** The switch key was pressed. */
+    public record Switch() implements CustomPacketPayload {
+        static final Type<Switch> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("dune_pillards", "shield_switch"));
+        static final StreamCodec<io.netty.buffer.ByteBuf, Switch> CODEC = StreamCodec.unit(new Switch());
+
+        @Override
+        public Type<Switch> type() {
+            return TYPE;
+        }
+    }
+
     /** A hit on a shield: point relative to the wearer's feet, world axes. */
     public record Impact(int entity, float x, float y, float z, boolean pierce) implements CustomPacketPayload {
         static final Type<Impact> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("dune_pillards", "shield_impact"));
@@ -85,7 +100,8 @@ public class Bouclier {
     public Bouclier(IEventBus bus) {
         ATTACHMENTS.register(bus);
         bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").optional()
-            .playToClient(Impact.TYPE, Impact.CODEC, (p, ctx) -> BouclierClient.impact(p)));
+            .playToClient(Impact.TYPE, Impact.CODEC, (p, ctx) -> BouclierClient.impact(p))
+            .playToServer(Switch.TYPE, Switch.CODEC, (p, ctx) -> { if (ctx.player() instanceof ServerPlayer sp) toggle(sp); }));
         bus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(Bouclier::equipFromUse));
         var game = NeoForge.EVENT_BUS;
         game.addListener(Bouclier::sync);
@@ -94,6 +110,7 @@ public class Bouclier {
         game.addListener(EventPriority.LOWEST, Bouclier::shotHits);
         game.addListener(Bouclier::cleanShots);
         game.addListener(Bouclier::incoming);
+        game.addListener(Bouclier::repair);
     }
 
     /** Right click puts the shield in its slot. */
@@ -107,17 +124,98 @@ public class Bouclier {
         });
     }
 
-    private static Item item() {
+    static Item item() {
         return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("dune", "holtzman_shield"));
     }
 
-    /** Worn in its slot (players), or carried by a mob / given by the entity tag. */
+    /** The shield in the player's slot, or an empty stack. Both sides. */
+    static ItemStack worn(Player p) {
+        var item = item();
+        if (item == Items.AIR) return ItemStack.EMPTY;
+        return CuriosApi.getCuriosInventory(p).flatMap(h -> h.findFirstCurio(item)).map(r -> r.stack()).orElse(ItemStack.EMPTY);
+    }
+
+    /** Worn out: it stays on the belt but gives no shield until it is repaired. */
+    static boolean spent(ItemStack stack) {
+        return stack.isDamageableItem() && stack.getDamageValue() >= stack.getMaxDamage();
+    }
+
+    /** Worn in its slot, switched on and not worn out (players), or carried by a mob / given by the entity tag. */
     public static boolean isOn(LivingEntity e) {
         var item = item();
         if (!e.isAlive() || item == Items.AIR) return false;
         if (e instanceof Player p)
-            return !p.isSpectator() && CuriosApi.getCuriosInventory(p).map(h -> h.findFirstCurio(item).isPresent()).orElse(false);
+            return !p.isSpectator() && !p.getData(OFF.get()) && up(worn(p));
         return e.getTags().contains(TAG) || e.getMainHandItem().is(item) || e.getOffhandItem().is(item);
+    }
+
+    private static boolean up(ItemStack stack) {
+        return !stack.isEmpty() && !spent(stack);
+    }
+
+    // ---- switch and wear ----
+
+    private static void say(Player p, String key, net.minecraft.ChatFormatting color) {
+        p.displayClientMessage(Component.translatable("dune.shield." + key, Component.keybind("key.dune_pillards.shield"))
+            .withStyle(color), true);
+    }
+
+    private static void toggle(ServerPlayer p) {
+        if (!p.isAlive() || p.isSpectator() || p.getCooldowns().isOnCooldown(item())) return;
+        var stack = worn(p);
+        if (stack.isEmpty()) {
+            say(p, "not_worn", net.minecraft.ChatFormatting.RED);
+            return;
+        }
+        if (spent(stack)) {
+            say(p, "spent", net.minecraft.ChatFormatting.RED);
+            return;
+        }
+        p.getCooldowns().addCooldown(item(), 10);
+        boolean off = !p.getData(OFF.get());
+        p.setData(OFF.get(), off);
+        p.setData(ON.get(), !off);
+        say(p, off ? "off" : "on", off ? net.minecraft.ChatFormatting.GRAY : net.minecraft.ChatFormatting.AQUA);
+    }
+
+    /** Called by dune_shield.js when a shot reaches a player whose shield is down: says why, if one is worn. */
+    public static boolean warnDown(LivingEntity e) {
+        if (!(e instanceof ServerPlayer p)) return false;
+        var stack = worn(p);
+        if (stack.isEmpty()) return false;
+        say(p, spent(stack) ? "spent" : "is_off", net.minecraft.ChatFormatting.RED);
+        return true;
+    }
+
+    /** What the shield stops wears it, by the strength of the hit. At the end it falls, but the belt is not lost. */
+    public static void wear(LivingEntity e, float amount) {
+        if (!(e instanceof ServerPlayer p) || p.hasInfiniteMaterials()) return;
+        var stack = worn(p);
+        if (!stack.isDamageableItem() || spent(stack)) return;
+        int max = stack.getMaxDamage(), before = stack.getDamageValue();
+        int after = Math.min(max, before + Math.clamp(Math.round(amount), 1, 20));
+        stack.setDamageValue(after);
+        if (after >= max) {
+            p.setData(ON.get(), false);
+            say(p, "spent", net.minecraft.ChatFormatting.RED);
+        } else if (before < max * .8 && after >= max * .8) {
+            say(p, "low", net.minecraft.ChatFormatting.GOLD);
+        }
+    }
+
+    /** Anvil: each plasteel sheet gives back a quarter of the shield. */
+    private static void repair(net.neoforged.neoforge.event.AnvilUpdateEvent ev) {
+        var shield = ev.getLeft();
+        var sheets = ev.getRight();
+        if (!shield.is(item()) || !shield.isDamaged()
+            || !sheets.is(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("dune", "plasteel_sheet")))) return;
+        int each = Math.max(1, (shield.getMaxDamage() + 3) / 4);
+        int used = Math.min(sheets.getCount(), (shield.getDamageValue() + each - 1) / each);
+        var out = shield.copy();
+        out.setDamageValue(Math.max(0, shield.getDamageValue() - used * each));
+        ev.setOutput(out);
+        ev.setMaterialCost(used);
+        ev.setCost(used);
     }
 
     private static boolean synced(LivingEntity e) {
@@ -129,7 +227,8 @@ public class Bouclier {
         if (!(ev.getEntity() instanceof LivingEntity e) || e.level().isClientSide() || (e.tickCount + e.getId()) % 5 != 0) return;
         boolean on = isOn(e);
         if (on != synced(e)) e.setData(ON.get(), on);
-        boolean had = e.hasData(BELT.get()) && e.getData(BELT.get()), belt = on || had && !(e instanceof Player);
+        boolean had = e.hasData(BELT.get()) && e.getData(BELT.get());
+        boolean belt = e instanceof Player p ? !p.isSpectator() && !worn(p).isEmpty() : on || had;
         if (belt != had) e.setData(BELT.get(), belt);
     }
 
@@ -157,7 +256,8 @@ public class Bouclier {
             if (found == null || !slot.getStacks().getStackInSlot(0).isEmpty()) return;
             curios.setEquippedCurio(SLOT, 0, found.copy());
             found.setCount(0);
-            p.displayClientMessage(Component.translatable("dune.shield.worn_auto"), false);
+            p.displayClientMessage(Component.translatable("dune.shield.worn_auto",
+                Component.keybind("key.dune_pillards.shield")), false);
         }
         kept.putBoolean(MIGRATED, true);
         p.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
@@ -193,6 +293,7 @@ public class Bouclier {
             return;
         }
         ev.setCanceled(true);
+        wear(victim, ev.getAmount());
         // a cancelled hit angers nobody by itself: the wearer still knows who attacked
         if (!(victim instanceof Player) && source.getEntity() instanceof LivingEntity foe && foe != victim)
             victim.setLastHurtByMob(foe);

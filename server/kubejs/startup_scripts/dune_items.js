@@ -1,7 +1,7 @@
 StartupEvents.registry('item', e => {
   e.create('dune:plasteel_sheet').displayName('Plasteel Sheet')
   e.create('dune:solari').displayName('Solari').maxStackSize(64)
-  e.create('dune:holtzman_shield').displayName('Holtzman Shield').maxStackSize(1).rarity('rare')
+  e.create('dune:holtzman_shield').displayName('Holtzman Shield').maxStackSize(1).maxDamage(600).rarity('rare')
   e.create('dune:water_ring').displayName('Water Ring')
   e.create('dune:literjon').displayName('Literjon').maxStackSize(16)
     .food(f => f.nutrition(1).saturation(0.5).alwaysEdible())

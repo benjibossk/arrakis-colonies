@@ -1,12 +1,17 @@
 package fr.dune.pillards;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -22,7 +27,13 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -54,7 +65,41 @@ public class BouclierClient {
     public BouclierClient(IEventBus bus) {
         bus.addListener(EventPriority.LOWEST, BouclierClient::layers);   // after the relief outfits: drawn over them
         bus.addListener((ModelEvent.RegisterAdditional e) -> e.register(CoucheCeinture.MODEL));
+        bus.addListener((RegisterKeyMappingsEvent e) -> e.register(KEY));
+        bus.addListener((RegisterGuiLayersEvent e) -> e.registerAbove(VanillaGuiLayers.HOTBAR, DunePillards.id("shield"), BouclierClient::gauge));
         NeoForge.EVENT_BUS.addListener(BouclierClient::tick);
+        NeoForge.EVENT_BUS.addListener(BouclierClient::tooltip);
+    }
+
+    private static final KeyMapping KEY = new KeyMapping("key.dune_pillards.shield", GLFW.GLFW_KEY_X, "key.categories.dune_pillards");
+
+    private static void tooltip(ItemTooltipEvent ev) {
+        if (!ev.getItemStack().is(Bouclier.item()) || ev.getItemStack().isEmpty()) return;
+        ev.getToolTip().add(Component.translatable("dune.shield.tip_key", KEY.getTranslatedKeyMessage()).withStyle(ChatFormatting.GRAY));
+        ev.getToolTip().add(Component.translatable("dune.shield.tip_wear").withStyle(ChatFormatting.GRAY));
+    }
+
+    /** Right of the hotbar, only while a shield is worn: the belt and what is left of it. Blue on, grey off, red when low. */
+    private static void gauge(GuiGraphics g, DeltaTracker delta) {
+        var mc = Minecraft.getInstance();
+        var p = mc.player;
+        if (p == null || mc.options.hideGui || p.isSpectator()) return;
+        var stack = Bouclier.worn(p);
+        if (stack.isEmpty()) return;
+        float left = stack.isDamageableItem() ? 1 - (float) stack.getDamageValue() / stack.getMaxDamage() : 1;
+        boolean on = on(p);
+        int x = g.guiWidth() / 2 + 122, y = g.guiHeight() - 20, width = 40;
+        int color = left <= .2f ? 0xFFE0402A : on ? 0xFF4FB4FF : 0xFF8A8F96;
+        g.renderFakeItem(stack, x, y);
+        int bx = x + 19, by = y + 9;
+        g.fill(bx - 1, by - 1, bx + width + 1, by + 4, 0xC0101418);
+        g.fill(bx, by, bx + Math.round(width * left), by + 3, color);
+        var state = Component.translatable(left <= 0 ? "dune.shield.hud_spent" : on ? "dune.shield.hud_on" : "dune.shield.hud_off");
+        g.pose().pushPose();
+        g.pose().translate(bx, by - 7, 0);
+        g.pose().scale(.65f, .65f, 1);
+        g.drawString(mc.font, state, 0, 0, color, true);
+        g.pose().popPose();
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
@@ -120,6 +165,9 @@ public class BouclierClient {
             return;
         }
         if (mc.isPaused()) return;
+        while (KEY.consumeClick())
+            if (mc.getConnection() != null && mc.getConnection().hasChannel(Bouclier.Switch.TYPE))
+                PacketDistributor.sendToServer(new Bouclier.Switch());
         HUMS.values().removeIf(h -> h.isStopped() || System.currentTimeMillis() - h.born > 2000 && !mc.getSoundManager().isActive(h));
         List<LivingEntity> close = new ArrayList<>();
         for (var e : mc.level.entitiesForRendering()) {
