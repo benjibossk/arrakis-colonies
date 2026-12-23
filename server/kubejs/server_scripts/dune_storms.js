@@ -16,6 +16,7 @@ const DEEP_DEPTH = 5       // saved below the wreck
 const DEEP_ABOVE = 3       // saved above it
 const DEEP_ROUGH = 14      // height difference accepted on the first look (9 points)
 const DEEP_STEEP = 22      // and once every column is known
+const DEEP_TOP = 160       // above it: a rock plateau, as flat as a dune but far too high
 const DEEP_KEEP = 8        // blocks placed by players from which a site is theirs
 const DEEP_KINDS = {
   ornithopter_atreides: { w: 35, h: 7, l: 45, name: 'ornithopter' },
@@ -213,7 +214,7 @@ function deepSeek(server, lvl, site) {
       let y = Number(src.getGenerator().getBaseHeight(x + Math.floor(u * (b.w - 1) / 2), z + Math.floor(v * (b.l - 1) / 2), $Hauteur.WORLD_SURFACE_WG, lvl, src.randomState()))
       lo = Math.min(lo, y); hi = Math.max(hi, y)
     }
-    if (hi - lo > DEEP_ROUGH) continue
+    if (hi - lo > DEEP_ROUGH || hi > DEEP_TOP) continue
     site.x = x; site.z = z; site.s = 'new'
     return true
   }
@@ -239,7 +240,7 @@ function deepPlace(server, lvl, site) {
   for (let x = site.x; x < site.x + b.w; x++) for (let z = site.z; z < site.z + b.l; z++) {
     let y = Number(lvl.getHeight($Hauteur.MOTION_BLOCKING, x, z)) - 1
     lo = Math.min(lo, y); hi = Math.max(hi, y)
-    if (hi - lo > DEEP_STEEP) return deepReject(server, site)
+    if (hi - lo > DEEP_STEEP || hi > DEEP_TOP) return deepReject(server, site)
     if (!deepNatural(String(lvl.getBlock(x, y, z).id))) return deepReject(server, site)
     if (deepSlope(site, b, x, z) == 0) inner.push(y)
   }
