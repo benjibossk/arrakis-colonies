@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "pack-format": "1",
+  "name": "House Harkonnen - Giedi Prime",
+  "desc": "House Harkonnen on Giedi Prime: black swollen masses without windows, walls of rounded ribs, gills of cold white light, a triangular arena and a ribbed nave.",
+  "authors": [
+    "Arrakis Colonies"
+  ],
+  "mods": [
+    "structurize",
+    "minecolonies",
+    "dunemm",
+    "create",
+    "createdeco"
+  ],
+  "icon": "harkonnen_giedi_prime.png"
+}
