@@ -150,12 +150,12 @@ if __name__ == '__main__':
         o = lambda f: np.array(Image.open(f).convert('RGBA')); L = []
         for n in METIERS:
             for j, y in enumerate(yaws):
-                L.append(A.rendu(o(f'{mc[0]}/textures/entity/citizen/synoche/{n}male1_{"abdwa"[j%5]}.png'), [(json.load(open(f'{reliefs[0]}/relief/sy_{n}.json')), o(f'{reliefs[0]}/textures/relief/sy_{n}.png'))], y, 10, 24))
+                L.append(A.rendu(o(f'{mc[0]}/textures/entity/citizen/synoche/{n}male1_{"abdwa"[j%5]}.png'), [(json.load(open(f'{reliefs[0]}/relief/sy_{n}.json')), o(f'{reliefs[0]}/textures/relief/sy_{n}.png'))], y, 10, ciel=24))
         w, h = L[0].size; k = len(yaws); s = Image.new('RGB', (w*k, h*len(METIERS)))
         for j, x in enumerate(L): s.paste(x, (j % k*w, j//k*h))
         s.save(a[i+1]); L = []; vide = np.zeros((64, 64, 4), 'uint8')
         for n in ARMES:
-            for y in (90, 60, -50): L.append(A.rendu(vide, [(json.load(open(f'{reliefs[0]}/relief/arme_{n}.json')), o(f'{reliefs[0]}/textures/relief/arme_{n}.png'))], y, 10, 32))
+            for y in (90, 60, -50): L.append(A.rendu(vide, [(json.load(open(f'{reliefs[0]}/relief/arme_{n}.json')), o(f'{reliefs[0]}/textures/relief/arme_{n}.png'))], y, 10, ciel=32))
         w, h = L[0].size; s = Image.new('RGB', (w*len(L), h))
         for j, x in enumerate(L): s.paste(x, (j*w, 0))
         s.save(a[i+1].replace('.png', '_armes.png'))
