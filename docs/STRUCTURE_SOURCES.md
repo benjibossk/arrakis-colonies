@@ -15,6 +15,7 @@ Checked on 2026-12-22, for issue #28. Question: does anything we publish come fr
 | `arrakeen` | `tools/place_arrakeen.py` | redrawn 2026-12-24 from the films; same day: round arches, throne bay, glazed garden basins, jettied upper storeys |
 | `alia_temple` | `tools/place_alia_temple.py` | new 2026-12-24, drawn from the production design of the third film: temple, tower, praying plaza, meditation room, shrine |
 | `imperial_keep` | `tools/place_keep.py` | new 2026-12-24, drawn from the production design of the third film: landing pad, ringed door, greenroom, sanctum, apartment of Irulan, equipment room, cell |
+| `veterans_district` | `tools/place_veterans.py` | new 2026-12-24, drawn from the production design of the third film: street of leaning blocks, eight homes, house of Farok |
 | `fremen_ruins` | `tools/place_fremen_ruins.py` | new 2026-12-24, drawn from the production design of the third film: fan of buried slabs, towers, crevice, dark hall, tilted frame, lit chamber |
 | `carthag`, `harkonnen_fort`, `harkonnen_bunker`, `harkonnen_watchtower` | `tools/place_harkonnen.py` | redrawn 2026-12-24 from the films |
 | `giedi_factory`, `giedi_arena` | `tools/place_giedi.py` | redrawn / new 2026-12-24 |

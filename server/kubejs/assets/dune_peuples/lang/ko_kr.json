@@ -53,5 +53,6 @@
   "entity.dune.npc_gurney": "거니 할렉",
   "entity.dune.npc_rabban": "글로수 라반",
   "entity.dune.npc_baron": "블라디미르 하코넨 남작",
-  "entity.dune.npc_fenring": "하시미르 펜링 백작"
+  "entity.dune.npc_fenring": "하시미르 펜링 백작",
+  "entity.dune.npc_farok": "파로크"
 }

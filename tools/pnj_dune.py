@@ -12,7 +12,8 @@ MAT.update(cf_vin='5e1f2a', cf_vin2='431720', cf_sarc='1f5553', cf_ivoire='d5ccb
   pl_vert='4a6047', pl_vert2='34452f', pl_sable='b39a6b', pl_toile='cdb98a',
   ws_bleu='2d5f86', ws_bleu2='1f4562', ws_sable='c4a873', ws_toile='dccb9f', ws_terre='9a5b38',
   na_brique='8a3a26', na_brique2='64291c', wm_brun='4b382a', wm_nuit='2f2822', wm_ocre='8a6238', ct_ardoise='46586a', ct_ardoise2='33414f',
-  gy_cuir='5b4431', gy_encre='7a2438', gy_vert='3f5140', gy_vert2='2b392d', gy_bois='7a4a26', gy_bois2='4a2c18', ja_terre='7d6242', ja_terre2='54402c', fe_gris='6d6a70', fe_gris2='4b4850')
+  gy_cuir='5b4431', gy_encre='7a2438', gy_vert='3f5140', gy_vert2='2b392d', gy_bois='7a4a26', gy_bois2='4a2c18', ja_terre='7d6242', ja_terre2='54402c', fe_gris='6d6a70', fe_gris2='4b4850',
+  fa_terre='8f7a5a', fa_terre2='5f4d38', fa_lin='b9a883', fa_mer='2f8f8a', fa_mer2='1f625f')
 P.update(
   cf=dict(a='cf_vin', b='cf_sarc', c='k_or', m='a_laiton', s='sombre', l='lueur_o', t='cf_ivoire', p='peau_c', n='k_or'),
   gu=dict(a='gu_pale', b='gu_gris', c='gu_blanc', m='acier', s='gu_fonce', l='lueur_o', t='gu_blanc', p='peau_h', n='c_cuivre'),
@@ -21,7 +22,8 @@ P.update(
   wm=dict(P['fr'], a='wm_brun', b='f_gris', c='wm_ocre', t='wm_nuit'),
   na=dict(P['fr'], t='na_brique', c='na_brique2', n='c_cuivre'),
   cb=dict(P['ct'], b='ct_ardoise', t='ct_ardoise', c='ct_ardoise2'),
-  gy=dict(P['ct'], a='gy_cuir', b='gy_vert', c='gy_vert2', n='gy_vert2'), ja=dict(P['fr'], a='ja_terre', c='ja_terre2', t='f_brun'), fe=dict(P['co'], a='fe_gris', b='fe_gris2', t='k_nuit'))
+  gy=dict(P['ct'], a='gy_cuir', b='gy_vert', c='gy_vert2', n='gy_vert2'), ja=dict(P['fr'], a='ja_terre', c='ja_terre2', t='f_brun'), fe=dict(P['co'], a='fe_gris', b='fe_gris2', t='k_nuit'),
+  fa=dict(P['fr'], a='fa_terre', c='fa_terre2', t='fa_lin'))
 
 def corps(r):
     """drop the helmet or hood of a House outfit: the person shows the face"""
@@ -147,6 +149,13 @@ def jamis(r):
     r.b('head', -4.3, -8.6, -4.2, 8.6, 1.4, 8.4, 'hr_noir'); r.b('head', -4.3, -7.4, .4, 8.6, 4.4, 4, 'hr_noir'); r.b('head', -1.2, -7, 4.2, 2.4, 3.6, 1.8, 'hr_noir')
     r.b('head', -4.7, -6.9, -4.7, 9.4, 1, 9.6, p['c']); r.b('head', -4.9, -.9, -5, 9.8, 2, 9.8, p['t'], (4, 0, 0)); krys(r)
     r.b('body', -4.8, 8.6, -3.3, 1.1, 2.4, 1.1, 'cuir', (0, 0, 14)); r.b('body', -4.9, 10.8, -3.2, 1.4, 4.6, .9, 'ivoire', (0, 0, 14))
+def farok(r):
+    p = P['fa']; H.civil(r, p, 'fr'); corps(r); H.nez(r, p); H.oreilles(r, p); T.coupe(r, 0, 'hr_gris'); robe(r, p['a'], p['c'])
+    # old veteran at home: grey hair, scarred brow, heavy mantle on one shoulder, and a scarf the colour of the sea he went to war for
+    r.b('head', -3.2, -6.4, -4.6, .7, 3, .7, 'na_brique2', (0, 0, -16)); r.b('head', -4.9, -1.2, -5, 9.8, 2.4, 9.8, 'fa_mer', (4, 0, 0)); r.b('head', -4.7, .8, -4.8, 9.4, .8, 9.4, 'fa_mer2', (4, 0, 0))
+    r.b('body', 1.4, 1, -4.1, 2.4, 9.4, .9, 'fa_mer', (0, 0, 4), bord='fa_mer2')
+    r.b('body', -5.4, -1.6, -3.5, 6.2, 5.6, 7, p['c'], (0, 0, -8)); r.b('body', -5, 0, 2.6, 10, 19, .9, p['c'], (5, 0, 0), (0, 0, 2.8), 'cape', bord=p['t'])
+    krys(r)
 def rabban(r):
     from relief_pillards import torse_h, bras_h, tabard, flancs, jambes_h, dos_h, cape_h
     p = P['hk']; torse_h(r); bras_h(r, pointes=True); dos_h(r); tabard(r); flancs(r); jambes_h(r, True); cape_h(r, 12, 19, 'h_noir', 'bordeaux', z=5); corps(r); H.nez(r, p); H.oreilles(r, p)
@@ -186,7 +195,7 @@ GENS = dict(choam_factor=(choam_factor, 'cf', 'civil', 0, 0), guild_agent=(guild
   smuggler_boss=(smuggler_boss, 'ct', 'garde', 0, 0), smuggler_contact=(smuggler_contact, 'cb', 'civil', 0, 0), atreides_officer=(atreides_officer, 'at', 'garde', 0, 0),
   harkonnen_officer=(harkonnen_officer, 'hk', 'garde', 0, 0), sardaukar_bashar=(sardaukar_bashar, 'co', 'garde', 0, 0),
   reverend_mother=(reverend_mother, 'bg', 'noble', 1, 1), sister_a=(sister_a, 'bg', 'civil', 0, 1), sister_b=(sister_b, 'bg', 'civil', 0, 1),
-  gurney=(gurney, 'gy', 'garde', 0, 0), jamis=(jamis, 'ja', 'garde', 1, 0), rabban=(rabban, 'hk', 'garde', 0, 0), baron=(baron, 'hk', 'noble', 0, 0),
+  gurney=(gurney, 'gy', 'garde', 0, 0), jamis=(jamis, 'ja', 'garde', 1, 0), farok=(farok, 'fa', 'civil', 1, 0), rabban=(rabban, 'hk', 'garde', 0, 0), baron=(baron, 'hk', 'noble', 0, 0),
   feyd=(feyd, 'hk', 'garde', 0, 0), fenring=(fenring, 'fe', 'noble', 0, 0))
 def job(nom): return nom.replace('_', '')  # the marker only accepts [a-z]+
 

@@ -850,5 +850,10 @@
   "dune.temple.done": "Vous avez déjà laissé votre offrande aujourd'hui. Revenez demain.",
   "dune.temple.blessed": "L'épice a disparu. La lumière rouge grandit et vos blessures se ferment.",
   "dune.temple.refused": "Le caisson reste sombre. Ce lieu sait qui vous servez.",
-  "dune.temple.where": "Le temple du désert : x %s, z %s. Le sanctuaire se trouve sous la salle de méditation."
+  "dune.temple.where": "Le temple du désert : x %s, z %s. Le sanctuaire se trouve sous la salle de méditation.",
+  "dune.camp.veterans": "Le quartier des vétérans. Les maisons se penchent sur la rue, et ceux qui sont revenus de la guerre vivent à l'ombre.",
+  "dune.temple.veterans": "Le quartier des vétérans : x %s, z %s. Ceux qui sont revenus de la guerre y vivent. Demande Farok.",
+  "dune.farok.stranger": "Ma porte est ouverte à ceux que les tribus connaissent. Tu n'en es pas encore. Va en paix, et laisse mon eau où elle est.",
+  "dune.farok.sea": "J'ai suivi la guerre pour une seule raison : voir une mer. Sur un monde lointain, j'y suis entré jusqu'au cou. Quand j'en suis sorti, la guerre m'avait quitté. Prends cette jarre. Je ne crains plus la soif.",
+  "dune.farok.known": "Mes voisins comptent leurs batailles. Moi, je compte les vagues dont je me souviens. Assieds-toi, si tes jambes sont lasses."
 }

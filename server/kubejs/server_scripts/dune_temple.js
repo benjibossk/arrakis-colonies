@@ -48,6 +48,8 @@ function placePos(server, key, structure) {
 function templeTold(p) {
   const at = placePos(p.server, 'temple', 'dune:alia_temple')
   if (at) p.tell(TR('temple.where', String(at.x), String(at.z)).color('aqua'))
+  const old = placePos(p.server, 'veterans', 'dune:veterans_district')
+  if (old) p.tell(TR('temple.veterans', String(old.x), String(old.z)).color('aqua'))
   if (getRep(p, 'fremen') < KEEP_TRUST) return
   const keep = placePos(p.server, 'keep', 'dune:imperial_keep')
   if (keep) p.tell(TR('temple.keep', String(keep.x), String(keep.z)).color('aqua'))

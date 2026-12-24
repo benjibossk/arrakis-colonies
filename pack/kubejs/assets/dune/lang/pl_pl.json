@@ -850,5 +850,10 @@
   "dune.temple.done": "Dzisiejsza ofiara została już złożona. Wróć jutro.",
   "dune.temple.blessed": "Przyprawa zniknęła. Czerwone światło rośnie, a twoje rany się zamykają.",
   "dune.temple.refused": "Gablota pozostaje ciemna. To miejsce wie, komu służysz.",
-  "dune.temple.where": "Świątynia pustyni: x %s, z %s. Sanktuarium leży pod salą medytacji."
+  "dune.temple.where": "Świątynia pustyni: x %s, z %s. Sanktuarium leży pod salą medytacji.",
+  "dune.camp.veterans": "Dzielnica weteranów. Domy pochylają się nad ulicą, a ci, którzy wrócili z wojny, żyją w cieniu.",
+  "dune.temple.veterans": "Dzielnica weteranów: x %s, z %s. Mieszkają tam ci, którzy wrócili z wojny. Pytaj o Faroka.",
+  "dune.farok.stranger": "Moje drzwi są otwarte dla tych, których znają plemiona. Ty jeszcze do nich nie należysz. Idź w pokoju i zostaw moją wodę tam, gdzie stoi.",
+  "dune.farok.sea": "Poszedłem na wojnę z jednego powodu: by zobaczyć morze. Na dalekim świecie wszedłem w nie po szyję. Kiedy wyszedłem, wojna mnie opuściła. Weź ten dzban. Nie boję się już pragnienia.",
+  "dune.farok.known": "Moi sąsiedzi liczą swoje bitwy. Ja liczę fale, które pamiętam. Usiądź, jeśli masz zmęczone nogi."
 }

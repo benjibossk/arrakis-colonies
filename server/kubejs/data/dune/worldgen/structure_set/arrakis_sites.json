@@ -44,6 +44,10 @@
     "chunks": 8
    },
    {
+    "set": "dune:veterans_district",
+    "chunks": 8
+   },
+   {
     "set": "dune:fremen_village",
     "chunks": 7
    }

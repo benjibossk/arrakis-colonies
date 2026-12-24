@@ -850,5 +850,10 @@
   "dune.temple.done": "You already left your offering today. Come back tomorrow.",
   "dune.temple.blessed": "The spice is gone. The red light grows, and your wounds close.",
   "dune.temple.refused": "The case stays dark. This place knows whom you serve.",
-  "dune.temple.where": "The temple of the desert: x %s, z %s. Below the meditation room lies the shrine."
+  "dune.temple.where": "The temple of the desert: x %s, z %s. Below the meditation room lies the shrine.",
+  "dune.camp.veterans": "The veterans' quarter. The houses lean over the street, and those who came back from the war live in the shade.",
+  "dune.temple.veterans": "The veterans' quarter: x %s, z %s. Those who came back from the war live there. Ask for Farok.",
+  "dune.farok.stranger": "My door is open to those the tribes know. You are not one of them yet. Go in peace, and leave my water where it stands.",
+  "dune.farok.sea": "I followed the war for one reason: to see a sea. On a far world I walked into it, up to the neck. When I came out, the war had left me. Take this jar. I no longer fear thirst.",
+  "dune.farok.known": "My neighbours count their battles. I count the waves I remember. Sit, if your legs are tired."
 }

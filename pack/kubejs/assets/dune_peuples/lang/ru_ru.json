@@ -53,5 +53,6 @@
   "entity.dune.npc_gurney": "Гурни Халлек",
   "entity.dune.npc_rabban": "Глоссу Раббан",
   "entity.dune.npc_baron": "Барон Владимир Харконнен",
-  "entity.dune.npc_fenring": "Граф Хазимир Фенринг"
+  "entity.dune.npc_fenring": "Граф Хазимир Фенринг",
+  "entity.dune.npc_farok": "Фарок"
 }

@@ -53,5 +53,6 @@
   "entity.dune.npc_gurney": "Gurney Halleck",
   "entity.dune.npc_rabban": "Glossu Rabban",
   "entity.dune.npc_baron": "Baron Vladimir Harkonnen",
-  "entity.dune.npc_fenring": "Hrabia Hasimir Fenring"
+  "entity.dune.npc_fenring": "Hrabia Hasimir Fenring",
+  "entity.dune.npc_farok": "Farok"
 }

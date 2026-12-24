@@ -545,7 +545,7 @@ PEOPLE = dict(reverend_mother=(reverend_mother, 'Bene Gesserit Reverend Mother',
               sardaukar_bashar=(sardaukar_bashar, 'Sardaukar Bashar', 'corrino'),
               planetologist=(planetologist, 'Imperial Planetologist', 'fremen'),
               # people of the last acts: drawn by tools/pnj_dune.py, the paint below is only the fallback of the bare model
-              gurney=(smuggler_contact, 'Gurney Halleck', 'atreides'), jamis=(worm_master, 'Jamis', 'fremen'),
+              gurney=(smuggler_contact, 'Gurney Halleck', 'atreides'), jamis=(worm_master, 'Jamis', 'fremen'), farok=(water_seller, 'Farok', 'fremen'),
               rabban=(harkonnen_officer, 'Glossu Rabban', 'harkonnen'), baron=(harkonnen_officer, 'Baron Vladimir Harkonnen', 'harkonnen'),
               feyd=(harkonnen_officer, 'Feyd-Rautha Harkonnen', 'harkonnen'), fenring=(choam_factor, 'Count Hasimir Fenring', 'corrino'))
 

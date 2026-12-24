@@ -850,5 +850,10 @@
   "dune.temple.done": "你今天已经献过祭品了，明天再来吧。",
   "dune.temple.blessed": "香料消失了。红光渐盛，你的伤口正在愈合。",
   "dune.temple.refused": "匣子依旧黯淡。此地知道你为谁效力。",
-  "dune.temple.where": "沙漠神殿：x %s，z %s。圣所就在冥想室下方。"
+  "dune.temple.where": "沙漠神殿：x %s，z %s。圣所就在冥想室下方。",
+  "dune.camp.veterans": "老兵街区。房屋俯身探向街道，从战争中归来的人住在阴影里。",
+  "dune.temple.veterans": "老兵街区：x %s，z %s。从战争中归来的人住在那里。去找法罗克。",
+  "dune.farok.stranger": "我的门向各部落认识的人敞开。你还不是。平安地走吧，别动我的水。",
+  "dune.farok.sea": "我随军出征只为一个缘由：看一看海。在一个遥远的世界，我走进海里，水没到脖子。等我出来，战争已离我而去。拿着这只水罐吧。我不再惧怕干渴。",
+  "dune.farok.known": "邻居们数着自己的战斗。我数着还记得的海浪。腿累了就坐下吧。"
 }

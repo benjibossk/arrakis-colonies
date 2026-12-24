@@ -413,6 +413,14 @@ const ACT_TALK = {
     sietchSays(p, 'jamis', TR('act.jamis.call'))
     dvTellraw(s, p, [dvButton('act.jamis.accept', 'red', '/dune_act amtal')])
   },
+  // Farok, veteran of the Jihad, in the veterans' quarter: he went to war to see a sea. One gift per player.
+  farok: (s, p, h) => {
+    if (h != 'fremen' && getRep(p, 'fremen') < 10) return sietchSays(p, 'farok', TR('farok.stranger'))
+    if (p.persistentData.getBoolean('farok_gift')) return sietchSays(p, 'farok', TR('farok.known'))
+    p.persistentData.putBoolean('farok_gift', true)
+    sietchSays(p, 'farok', TR('farok.sea'))
+    p.give('dune:literjon')
+  },
   gurney: (s, p, h) => {
     if (h != 'atreides') return sietchSays(p, 'gurney', TR('act.gurney.stranger'))
     if (!storyWon(p, 'halleck')) { storyStep(s, p, 'halleck'); return sietchSays(p, 'gurney', TR('act.gurney.found')) }

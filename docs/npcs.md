@@ -74,3 +74,4 @@ As an operator, standing where the NPC should appear:
 | `feyd` | Feyd-Rautha Harkonnen, on Giedi Prime |
 | `fenring` | Count Hasimir Fenring, on Kaitain |
 | `jamis` | Jamis, in the sietch of Stilgar |
+| `farok` | Farok, veteran of the Jihad, in his house of the veterans' quarter |

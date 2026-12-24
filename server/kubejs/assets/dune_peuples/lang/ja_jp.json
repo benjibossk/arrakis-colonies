@@ -53,5 +53,6 @@
   "entity.dune.npc_gurney": "ガーニィ・ハレック",
   "entity.dune.npc_rabban": "グロッス・ラッバーン",
   "entity.dune.npc_baron": "ウラディミール・ハルコンネン男爵",
-  "entity.dune.npc_fenring": "ハシミール・フェンリング伯爵"
+  "entity.dune.npc_fenring": "ハシミール・フェンリング伯爵",
+  "entity.dune.npc_farok": "ファローク"
 }
