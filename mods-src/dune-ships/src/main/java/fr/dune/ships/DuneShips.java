@@ -10,6 +10,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -45,6 +46,12 @@ public final class DuneShips {
     private static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
+    private static final DeferredRegister<RecipeSerializer<?>> RECIPES =
+            DeferredRegister.create(Registries.RECIPE_SERIALIZER, MODID);
+
+    static final DeferredHolder<RecipeSerializer<?>, KitRecipe.Serializer> KIT_RECIPE =
+            RECIPES.register("house_kit", KitRecipe.Serializer::new);
+
     /** Which ship a kit holds. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceLocation>> SHIP =
             COMPONENTS.registerComponentType("ship", b -> b.persistent(ResourceLocation.CODEC)
@@ -75,6 +82,7 @@ public final class DuneShips {
     }
 
     public DuneShips(IEventBus modBus) {
+        RECIPES.register(modBus);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);

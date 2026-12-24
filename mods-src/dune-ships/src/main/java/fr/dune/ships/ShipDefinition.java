@@ -2,6 +2,7 @@ package fr.dune.ships;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Optional;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -26,10 +27,11 @@ import net.minecraft.util.StringRepresentable;
  * @param hoverHeight  height kept above the ground in {@code hover} mode, in blocks
  * @param tank         fuel units of a full tank
  * @param burn         fuel units burnt per tick when not landed
+ * @param house        House whose sworn players alone can craft the kit ({@link KitRecipe}); anyone may fly it
  */
 public record ShipDefinition(ResourceLocation structure, BlockPos helm, BlockPos pilotSeat, Mode mode, double speed,
                              double acceleration, double climb, double descend, double turn, double hoverHeight,
-                             int tank, double burn) {
+                             int tank, double burn, Optional<String> house) {
     public static final ResourceKey<Registry<ShipDefinition>> REGISTRY =
             ResourceKey.createRegistryKey(DuneShips.id("ship"));
 
@@ -45,12 +47,18 @@ public record ShipDefinition(ResourceLocation structure, BlockPos helm, BlockPos
             Codec.doubleRange(5, 90).optionalFieldOf("turn", 30.0).forGetter(ShipDefinition::turn),
             Codec.doubleRange(0.5, 8).optionalFieldOf("hover_height", 1.5).forGetter(ShipDefinition::hoverHeight),
             Codec.intRange(1, 1_000_000).optionalFieldOf("tank", 48000).forGetter(ShipDefinition::tank),
-            Codec.doubleRange(0, 100).optionalFieldOf("burn", 1.0).forGetter(ShipDefinition::burn)
+            Codec.doubleRange(0, 100).optionalFieldOf("burn", 1.0).forGetter(ShipDefinition::burn),
+            Codec.STRING.optionalFieldOf("house").forGetter(ShipDefinition::house)
     ).apply(i, ShipDefinition::new));
 
     /** Translated name: {@code ship.<namespace>.<name>}. */
     public static MutableComponent name(ResourceLocation id) {
         return Component.translatable(Util.makeDescriptionId("ship", id));
+    }
+
+    /** Names of the Houses, from the resources of the pack. */
+    public static MutableComponent houseName(String house) {
+        return Component.translatable("dune.house." + house);
     }
 
     public enum Mode implements StringRepresentable {

@@ -38,6 +38,21 @@ ServerEvents.recipes(e => {
     shipKit('transport', 'dune:schematic_ornithopter', ['PHP', 'OEO', 'BIB'])
     shipKit('carryall', 'dune:schematic_carryall', ['HPH', 'OEO', 'BIB'])
     shipKit('harvester', 'dune:schematic_harvester', ['HBH', 'UEU', 'BIB'])
+    shipKit('shuttle', 'dune:schematic_guild', ['PHP', 'EOE', 'PIP'])
+    shipParts.Q = 'dunemm:plasteel_block'
+    shipKit('troop_transport', 'dune:schematic_guild', ['QHQ', 'OEO', 'BIB'])
+    // ships of a House: the mod gives a result only to those sworn to it, and keeps the plan in the grid
+    let houseKit = (ship, flag, plan, pattern) => {
+      let keys = { I: { item: plan }, F: { item: 'dune:etendard_' + flag } }
+      for (let part in shipParts) if (pattern.join('').indexOf(part) >= 0) keys[part] = { item: shipParts[part] }
+      e.custom({ type: 'dune_ships:house_kit', pattern: pattern, key: keys, keep: { item: plan },
+        result: { id: 'dune_ships:ship_kit', count: 1, components: { 'dune_ships:ship': 'dune_ships:' + ship } } }).id('dune:ship_kit_' + ship)
+    }
+    houseKit('frigate_atreides', 'atreides', 'dune:schematic_guild', ['HFH', 'OQO', 'QIQ'])
+    houseKit('frigate_harkonnen', 'harkonnen', 'dune:schematic_guild', ['HFH', 'OQO', 'QIQ'])
+    houseKit('frigate_corrino', 'corrino', 'dune:schematic_guild', ['HFH', 'OQO', 'QIQ'])
+    houseKit('frigate_smugglers', 'contrebande', 'dune:schematic_guild', ['HFH', 'OPO', 'QIQ'])
+    houseKit('fremen_transport', 'fremen', 'dune:schematic_ornithopter', ['QFQ', 'OHO', 'BIB'])
   }
   // thumper: we use the functional block dune_worms:thumper (the mod's recipe)
   e.shaped('dune:windtrap', ['PBP', 'PTP', 'PSP'], { P: 'minecraft:copper_ingot', B: 'minecraft:iron_ingot', T: 'minecraft:bucket', S: 'minecraft:iron_ingot' })

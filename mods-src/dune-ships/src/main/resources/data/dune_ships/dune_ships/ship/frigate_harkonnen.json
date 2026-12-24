@@ -1,0 +1,13 @@
+{
+  "structure": "dune:block_frigate_harkonnen",
+  "helm": [19, 17, 10],
+  "pilot_seat": [19, 17, 11],
+  "speed": 9.0,
+  "acceleration": 1.8,
+  "climb": 3.5,
+  "descend": 3.5,
+  "turn": 15.0,
+  "tank": 96000,
+  "burn": 2.5,
+  "house": "harkonnen"
+}

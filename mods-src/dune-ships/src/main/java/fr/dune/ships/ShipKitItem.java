@@ -4,6 +4,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -62,6 +63,14 @@ public final class ShipKitItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        ResourceLocation ship = stack.get(DuneShips.SHIP.get());
+        if (ship != null && context.registries() != null) {
+            context.registries().lookup(ShipDefinition.REGISTRY)
+                    .flatMap(ships -> ships.get(ResourceKey.create(ShipDefinition.REGISTRY, ship)))
+                    .flatMap(def -> def.value().house())
+                    .ifPresent(house -> lines.add(Component.translatable("tooltip.dune_ships.house",
+                            ShipDefinition.houseName(house)).withStyle(net.minecraft.ChatFormatting.GOLD)));
+        }
         lines.add(Component.translatable("tooltip.dune_ships.use").withStyle(net.minecraft.ChatFormatting.GRAY));
         lines.add(Component.translatable("tooltip.dune_ships.pack").withStyle(net.minecraft.ChatFormatting.GRAY));
     }

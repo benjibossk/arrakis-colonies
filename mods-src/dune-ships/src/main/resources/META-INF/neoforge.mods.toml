@@ -12,6 +12,9 @@ displayURL = "https://github.com/benjibossk/arrakis-colonies"
 displayName = "Dune - Ships"
 description = "Block-built ships that fly on suspensors, with a deck to walk on, for Arrakis Colonies."
 
+[[mixins]]
+config = "dune_ships.mixins.json"
+
 [[dependencies.dune_ships]]
 modId = "neoforge"
 type = "required"
