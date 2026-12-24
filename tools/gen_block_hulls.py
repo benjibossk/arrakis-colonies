@@ -2,6 +2,7 @@
 
     dune:block_harkonnen_transport   troop transport of House Harkonnen, a dark egg split along its back
     dune:block_escape_pod             escape pod of five seats, open on the sand
+    dune:block_worm_tractor           worm-catcher tractor, a winch tower between two claws
 
 Pictures are private references, only the shapes are described: docs/ships/BLOCK_HULLS.md says what comes from them and what is made up.
 Same conventions, helpers, checks and options as gen_block_flyers.py (brass = control, copper = engine mount, front = north, -z).
@@ -147,5 +148,97 @@ def escape_pod():
     return v
 
 
-flyers.SHIPS = SHIPS = {'block_harkonnen_transport': harkonnen_transport, 'block_escape_pod': escape_pod}
+def worm_tractor():
+    v = Ship('block_worm_tractor', 'Worm-catcher tractor, crew of 4', 3400, 24)
+    ax = lambda X: np.abs(X - .5)
+    # tower: narrow waist between two arched feet, wide crown; faceted all the way
+    ys = [1, 6, 9, 14, 18, 20]
+    def tower(X, Y, Z):
+        w = np.interp(Y, ys, [5.2, 4.7, 5.6, 8.6, 9.2, 8.2]); d = np.interp(Y, ys, [5.0, 4.7, 5.4, 7.6, 8.0, 7.2]); a, b = ax(X), np.abs(Z - .5)
+        k = np.interp(Y, ys, [.72, .74, .72, .74, .76, .74])
+        return np.maximum.reduce([a - w, b - d, (a + b - k * (w + d)) / 1.414, 1 - Y, Y - 20])
+    PLATE = (OLV, CTUFF, OLV, TUFF, OLV, DRIP, CTUFF)
+    def skin(x, y, z):
+        if y in (3, 8, 13, 18): return TUFF if (x + z) % 4 else SCORCH
+        u = x if abs(z) * 9 > abs(x) * 8 else z
+        if u % 4 == 0 and y < 18: return CTUFF
+        return PLATE[((u + 40) // 4 * 3 + y // 5 * 2 + (x > 0)) % 7]
+    v.sculpt(tower, (-11, 1, -10, 11, 20, 10), skin, shell=.95, inside=AIR)
+    # the split between the two halves of the crown, front and rear
+    for z0, s in ((-10, 1), (10, -1)):
+        for y in range(10, 20):
+            z = next((z for z in range(z0, 0, s) if v.b.get((0, y, z), AIR) != AIR), None)
+            if z is None: continue
+            del v.b[0, y, z]; v.set(0, y, z + s, BLACK[0])
+    # flat roof set down in a rim, with the winch housing and a hatch
+    for (x, y, z), st in list(v.b.items()):
+        if y == 19 and st != AIR and (x, 20, z) not in v.b and ax(x + .5) + abs(z) < 11 and max(abs(x), abs(z)) < 7: v.b[x, y, z] = SCORCH[0] if x % 3 == 0 or z % 3 == 0 else TUFF[0]
+    # feet: the underside is an arch along x, open in the middle
+    for x in range(-5, 6):
+        for z in range(-5, 6):
+            if (x, 1, z) not in v.b: continue
+            if abs(x) >= 4 and abs(z) <= 3: v.set(x, 0, z, SCORCH[0])
+    for z in range(-3, 4): v.sym(3, 0, z, stair(SCORCH, 'east', 'top'))
+    v.fill(-4, 1, -3, 4, 1, 3, SCORCH[0])
+    # --- lower deck, floor y=2: cable room, doorway and ramp at the bow
+    inner = lambda y: [(x, z) for (x, q, z), st in v.b.items() if q == y and st == AIR]
+    for x, z in inner(3): v.set(x, 2, z, SHEET)
+    for z in (-6, -5, -4): v.fill(-1, 3, z, 1, 5, z, AIR); v.fill(-1, 2, z, 1, 2, z, SHEET) if z > -6 else None
+    for y in range(2, 6): v.sym(2, y, -5, BLACK[0])
+    v.fill(-2, 6, -5, 2, 6, -5, BLACK[0])
+    ramp(v, -1, 1, 2, -6, CDEEP, SCORCH, -1)
+    for i in range(3): v.fill(-2, 0, -6 - i, -2, 2 - i, -6 - i, SCORCH[0]); v.fill(2, 0, -6 - i, 2, 2 - i, -6 - i, SCORCH[0]); v.sym(2, 3 - i, -6 - i, stair(SCORCH, 'south'))
+    # --- control deck, floor y=8, and crew deck, floor y=13
+    for f in (8, 13):
+        for x, z in inner(f): v.set(x, f, z, SHEET)
+    for y in range(3, 14): v.set(0, y, 4, ladder('north')); v.set(0, y, 5, SCORCH[0])
+    v.room(0, 14, 4, 0, 16, 4)
+    # bridge windows: a dark band in the front facets, small slits on the flanks and on the crew deck
+    for (x, y, z), st in list(v.b.items()):
+        if st == AIR or '[' in st and y not in (10, 11): continue
+        if y in (10, 11) and z < -4 and 0 < abs(x) < 5: v.b[x, y, z] = TINT
+        if y in (15, 16) and (abs(z) in (-1, 2, 3) and abs(x) > 6 or z < -6 and abs(x) in (2, 3)): v.b[x, y, z] = TINT
+    v.station('pilot', -1, 9, -3, 'black'); v.control('steering wheel', -1, 9, -4)
+    v.station('spotter', 1, 9, -3, 'yellow'); v.control('signal lever', 1, 9, -4)
+    for s, n in ((-1, 'left'), (1, 'right')):
+        v.station(f'cable operator, {n}', 3 * s, 9, 0, 'orange'); v.control(f'claw lever, {n}', 4 * s, 9, 0)
+    # --- winch drums of the cable room, stores
+    for s in (-1, 1):
+        for z in (-2, -1, 0, 1): v.set(3 * s, 3, z, IRON if z in (-2, 1) else D + 'industrial_iron_sheet_metal[axis=x]'); v.set(3 * s, 4, z, slab(BLACK) if z in (-2, 1) else M + 'chain[axis=z]')
+        v.set(3 * s, 3, 3, M + 'barrel[facing=up]'); v.set(2 * s, 3, 3, M + 'barrel[facing=up]')
+    v.mount('winch drum, left', -3, 3, -1); v.mount('winch drum, right', 3, 3, -1)
+    # crew deck: four bunks, table, stores, two lifting engines
+    for x, f in ((-5, 'west'), (5, 'east')):
+        for z in (-4, -2): v.set(x, 14, z, M + f'brown_bed[facing={f},part=head]'); v.set(x - (1 if x > 0 else -1), 14, z, M + f'brown_bed[facing={f},part=foot]')
+        v.set(x, 14, -3, M + 'barrel[facing=up]'); v.set(x, 14, 3, IRON); v.set(x, 14, 4, IRON)
+    v.mount('lifting engine, left', -5, 15, 3); v.mount('lifting engine, right', 5, 15, 3)
+    v.set(0, 14, -3, SPRUCE[0]); v.set(0, 14, -4, SPRUCE[0]); v.set(-4, 14, 5, M + 'smoker[facing=north,lit=false]'); v.set(4, 14, 5, M + 'crafting_table')
+    # --- claws: two winged plates on the sand, each hung from the waist by a bundle of hoses
+    def claw(X, Y, Z):
+        t = 4.6 - .22 * np.abs(Y - 6)
+        body = np.maximum.reduce([plane(-1, .12, 0, -9.6)(X, Y, Z), plane(.75, 1, 0, 21.2)(X, Y, Z), plane(1, -.52, 0, 14.2)(X, Y, Z), -Y, np.abs(Z - .5) - t, (np.abs(Z - .5) + X - 18.4) / 1.414])
+        return np.maximum(body, 4.7 - np.hypot(X - 7.6, Y - .6))
+    def cskin(x, y, z):
+        if y % 4 == 3 or abs(z) >= 4: return TUFF
+        return PLATE[((z + 8) // 3 * 2 + y // 4 * 3) % 7]
+    t = V(); t.sculpt(claw, (7, 0, -6, 19, 16, 6), cskin, shell=.95)
+    cells = {k: st for k, st in t.b.items() if st != AIR}; joints = []
+    for z in (-3, -1, 1, 3):
+        path = [(5, 7), (6, 7), (6, 6), (6, 5), (7, 5), (7, 6)] if z % 4 == 3 else [(5, 8), (6, 8), (6, 7), (7, 7), (7, 6)]
+        x, y = path[-1]
+        while (x + 1, y, z) not in cells and x < 14: x += 1; path.append((x, y))
+        for p in path:
+            if (p[0], p[1], z) not in v.b or v.b[p[0], p[1], z] == AIR or p[0] > 5: v.sym(p[0], p[1], z, BLACK[0])
+        joints.append((x, y, z))
+    v.pair('claw', cells, joints)
+    # lamps
+    for x, y, z, f in ((-2, 7, -2, 'down'), (2, 7, -2, 'down'), (0, 7, 1, 'down'), (-3, 12, -2, 'down'), (3, 12, -2, 'down'), (0, 12, 1, 'down'), (-3, 18, -2, 'down'), (3, 18, -2, 'down'), (-2, 18, 3, 'down'), (2, 18, 3, 'down')): v.light(x, y, z, f)
+    v.walkway('cable room', -1, 3, -3, 1, 2); v.walkway('control deck', -2, 9, -2, 2, 3); v.walkway('crew deck', -2, 14, -2, 2, 3)
+    lighten(v)
+    v.men = [(-8, 0, -9), (0, 3, 0), (1, 9, 2)]
+    v.cuts = [('cut along the middle', 'side', 'x>-1'), ('control deck from above', '20,62', 'y<11'), ('crew deck from above', '20,62', 'y<17'), ('cross-section', 'front', 'z>-1'), ('from below', '30,-25', '')]
+    return v
+
+
+flyers.SHIPS = SHIPS = {'block_harkonnen_transport': harkonnen_transport, 'block_escape_pod': escape_pod, 'block_worm_tractor': worm_tractor}
 if __name__ == '__main__': flyers.main()
