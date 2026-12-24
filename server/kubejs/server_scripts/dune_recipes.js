@@ -23,13 +23,13 @@ ServerEvents.recipes(e => {
   e.remove({ id: 'dune_vehicles:ornithopter' })
   e.shaped('dune_vehicles:ornithopter', ['MPM', 'SES', 'PIP'], { M: 'minecraft:phantom_membrane', P: 'dune:plasteel_sheet', S: 'create:brass_ingot',
     E: 'create:precision_mechanism', I: 'dune:schematic_ornithopter' }).keepIngredient('dune:schematic_ornithopter')
-  // thumper: we use the functional block sandworm_mod:thumper (the mod's recipe)
+  // thumper: we use the functional block dune_worms:thumper (the mod's recipe)
   e.shaped('dune:windtrap', ['PBP', 'PTP', 'PSP'], { P: 'minecraft:copper_ingot', B: 'minecraft:iron_ingot', T: 'minecraft:bucket', S: 'minecraft:iron_ingot' })
   e.shaped('dune:maker_hook', ['  P', ' S ', 'S  '], { P: 'dunemm:wormteeth', S: 'minecraft:stick' })
   e.shaped('3x dune:water_ring', [' C ', 'C C', ' C '], { C: 'minecraft:copper_ingot' })
   e.shapeless('dune:literjon', ['minecraft:glass_bottle', 'dunemm:plastic_fibers'])
   e.shaped('dune:stilltent', ['FLF', 'LRL', 'FLF'], { F: 'dunemm:plastic_fibers', L: 'minecraft:leather', R: 'dune:water_ring' })
-  e.shapeless('dune:fremkit', ['dune:stilltent', 'dune:literjon', 'dune:literjon', 'sandworm_mod:thumper', 'minecraft:compass', 'minecraft:leather'])
+  e.shapeless('dune:fremkit', ['dune:stilltent', 'dune:literjon', 'dune:literjon', 'dune_worms:thumper', 'minecraft:compass', 'minecraft:leather'])
 })
 
 // House weapons and flags

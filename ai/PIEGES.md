@@ -20,7 +20,7 @@ English summary: real traps met while building the pack. Items marked [TO VERIFY
 - Downloaded archives: always in a new, dedicated folder.
 - After changing a KubeJS item or startup script, client and server must carry the same startup scripts, then be restarted.
 - `kubejs/server_scripts` in the `pack/` folder may be older than the server's: resync before `packwiz refresh`.
-- Known log errors unrelated to our changes [TO VERIFY]: `createdeco:placard` recipe, `copycats:copycat_catwalk` tag, `railways track_twilightforest`, `sandworm_mod:sonic_boom` shader.
+- Known log errors unrelated to our changes [TO VERIFY]: `createdeco:placard` recipe, `copycats:copycat_catwalk` tag, `railways track_twilightforest`.
 - Not verified in game: combat against the colony, colonists' work, spice eruption, reputation, server load.
 
 ## Hygiene

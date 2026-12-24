@@ -51,8 +51,8 @@
 			icon: { count: 1, id: "dunemm:crysknife" }
 			id: "31D8F4ED2DC1FAFE"
 			rewards: [
-				{ count: 16, id: "0FCB32F44D553C91", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
-				{ count: 64, id: "64A04EECA7644E80", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 4, id: "0FCB32F44D553C91", item: { count: 1, id: "dunemm:spice_block" }, team_reward: true, type: "item" }
+				{ count: 32, id: "64A04EECA7644E80", item: { count: 1, id: "dune:solari" }, type: "item" }
 			]
 			tasks: [
 				{ id: "0C2ADD5244B59B26", type: "checkmark" }

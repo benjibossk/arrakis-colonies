@@ -6,12 +6,12 @@ from PIL import Image, ImageDraw
 
 
 def rot(rx, ry, rz):
-    # GeckoLib convention: x,y negated, applied Z then Y then X
+    # GeckoLib convention: x,y negated, matrix Z * Y * X, so X turns the vertices first
     rx, ry, rz = math.radians(-rx), math.radians(-ry), math.radians(rz)
     X = np.array([[1, 0, 0], [0, math.cos(rx), -math.sin(rx)], [0, math.sin(rx), math.cos(rx)]])
     Y = np.array([[math.cos(ry), 0, math.sin(ry)], [0, 1, 0], [-math.sin(ry), 0, math.cos(ry)]])
     Z = np.array([[math.cos(rz), -math.sin(rz), 0], [math.sin(rz), math.cos(rz), 0], [0, 0, 1]])
-    return X @ Y @ Z
+    return Z @ Y @ X
 
 
 def load(path, dz, tex):
@@ -44,7 +44,7 @@ def load(path, dz, tex):
             corners[:, 2] += dz
             fu = c['uv']['north']
             (u0, v0), (uw, vh) = fu['uv'], fu['uv_size']
-            N = 4  # subdivide faces so the texture shows on the sheet
+            N = 3  # subdivide faces so the texture shows on the sheet
             for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
                 a, b, cc, d = corners[list(f)]
                 for i in range(N):
@@ -53,7 +53,7 @@ def load(path, dz, tex):
                             return a + (b - a) * s + (d - a) * t + (a - b + cc - d) * s * t
                         s0, s1, t0, t1 = i / N, (i + 1) / N, j / N, (j + 1) / N
                         q = np.array([P(s0, t0), P(s1, t0), P(s1, t1), P(s0, t1)])
-                        px = tex.getpixel((min(127, int(u0 + uw * (i + .5) / N)), min(127, int(v0 + vh * (j + .5) / N))))
+                        px = tex.getpixel((min(tex.width - 1, int(u0 + uw * (i + .5) / N)), min(tex.height - 1, int(v0 + vh * (j + .5) / N))))
                         quads.append((q, np.array(px[:3], float)))
     return quads
 

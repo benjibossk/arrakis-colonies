@@ -1,6 +1,6 @@
 {
  "name": "Shai-Hulud",
- "icon": "sandworm_mod:sandworm_tooth",
+ "icon": "dune_worms:sandworm_tooth",
  "category": "dune:survie",
  "sortnum": 1,
  "pages": [
@@ -10,7 +10,11 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Um $(l)thumper$() colocado na areia afasta o verme de você.$(br2)Com um $(l)gancho de Criador$() na mão, aproxime-se do verme e clique com o botão direito para montá-lo."
+   "text": "Um $(l)thumper$() colocado na areia afasta o verme de você.$(br2)Com um $(l)gancho de Criador$() na mão, a menos de 26 blocos do verme, clique com o botão direito para lançá-lo."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Você monta em pé, uma rédea em cada mão: o verme vai para onde você olha, só na areia.$(br2)$(l)Agache-se$() para abrir seu fremkite: a vela lança você para longe, pousa e se dobra sozinha.$(br2)Um verme preso entre rochas faz você descer."
   }
  ]
 }

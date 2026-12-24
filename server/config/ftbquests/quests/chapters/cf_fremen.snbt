@@ -62,10 +62,10 @@
 		}
 		{
 			dependencies: ["7A9E5264B3593AC9"]
-			icon: { count: 1, id: "sandworm_mod:thumper" }
+			icon: { count: 1, id: "dune_worms:thumper" }
 			id: "61923CE29F455CF7"
 			rewards: [
-				{ count: 4, id: "16237FCDE4B471BB", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+				{ count: 4, id: "16237FCDE4B471BB", item: { count: 1, id: "dunemm:spice_block" }, team_reward: true, type: "item" }
 				{ command: "/dune_rep {p} 10 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "362078AEE2B7101A", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -92,7 +92,7 @@
 			dependencies: ["5A4591F8A987D04A", "61923CE29F455CF7"]
 			id: "5826790906A50705"
 			rewards: [
-				{ count: 8, id: "3AD99D754D8F8F21", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+				{ count: 8, id: "3AD99D754D8F8F21", item: { count: 1, id: "dunemm:spice_block" }, team_reward: true, type: "item" }
 			]
 			tasks: [
 				{ count: 4L, id: "0C08D4AB75635200", item: { count: 1, id: "dune:windtrap" }, type: "item" }
@@ -120,9 +120,10 @@
 			dependencies: ["12BB06B69539E688"]
 			id: "6A05E5321C3EEB75"
 			rewards: [
-				{ count: 24, id: "55424B42CF9F1073", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 8, id: "55424B42CF9F1073", item: { count: 1, id: "dune:solari" }, team_reward: true, type: "item" }
 				{ command: "/dune_rep {p} 3 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "74237101165E7CEF", permission_level: 2, silent: true, type: "command" }
 			]
+			repeat_cooldown: 1200
 			tasks: [
 				{ consume_items: true, count: 8L, id: "5C694FFC0C504BE3", item: { count: 1, id: "dune:literjon" }, type: "item" }
 			]

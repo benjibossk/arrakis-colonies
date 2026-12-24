@@ -13,10 +13,10 @@
 			dependencies: ["1C571F1A6C925D18"]
 			id: "4BA1C86E8D1278FA"
 			rewards: [
-				{ id: "350EB142EEC4F293", item: { count: 1, id: "sandworm_mod:thumper" }, type: "item" }
+				{ id: "350EB142EEC4F293", item: { count: 1, id: "dune_worms:thumper" }, type: "item" }
 			]
 			tasks: [
-				{ id: "1D0108BD7B35FA25", item: { count: 1, id: "sandworm_mod:thumper" }, type: "item" }
+				{ id: "1D0108BD7B35FA25", item: { count: 1, id: "dune_worms:thumper" }, type: "item" }
 			]
 			x: 0.0d
 			y: 0.0d
@@ -61,7 +61,7 @@
 			dependencies: ["783D684761EC5511"]
 			id: "7D1570970CDE3302"
 			rewards: [
-				{ count: 4, id: "481EE9A4F8EC812A", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+				{ count: 4, id: "481EE9A4F8EC812A", item: { count: 1, id: "dunemm:spice_block" }, team_reward: true, type: "item" }
 			]
 			tasks: [
 				{ count: 2L, id: "5854D73F52EF2A16", item: { count: 1, id: "dune:maker_hook" }, type: "item" }

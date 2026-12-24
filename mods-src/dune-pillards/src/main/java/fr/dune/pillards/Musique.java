@@ -105,7 +105,7 @@ public class Musique {
             if (existe(victoire ? "victory" : n.startsWith("raid.") ? "combat" : "building")) ev.setSound(null);
             return;
         }
-        if (!mod.equals("sandworm_mod")) return;
+        if (!mod.equals("dune_worms")) return;
         if (n.startsWith("worm_warning") || n.equals("worm_spawn") || n.equals("worm_breach")) finVer = temps + TENUE_VER;
     }
 
@@ -178,7 +178,7 @@ public class Musique {
     }
 
     private static boolean estVer(Entity e) {
-        return e != null && !(e instanceof Player) && espace(e).equals("sandworm_mod")
+        return e != null && !(e instanceof Player) && espace(e).equals("dune_worms")
                 && BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().startsWith("worm");
     }
 

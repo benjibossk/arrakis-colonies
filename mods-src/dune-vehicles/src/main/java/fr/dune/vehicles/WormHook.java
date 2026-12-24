@@ -10,7 +10,7 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import org.slf4j.Logger;
 
 /**
- * Optional link to sandworm_mod: driving on desert sand raises the driver's worm sign.
+ * Optional link to dune_worms: driving on desert sand raises the driver's worm sign.
  * Done by reflection so the mod stays optional; any failure turns the hook off.
  */
 final class WormHook {
@@ -40,16 +40,16 @@ final class WormHook {
             increment.invoke(null, amount, player, player.getData(type));
         } catch (Throwable t) {
             disabled = true;
-            LOG.warn("sandworm_mod hook disabled", t);
+            LOG.warn("dune_worms hook disabled", t);
         }
     }
 
     private static boolean init() throws ReflectiveOperationException {
-        if (!ModList.get().isLoaded("sandworm_mod")) {
+        if (!ModList.get().isLoaded("dune_worms")) {
             disabled = true;
             return false;
         }
-        String root = "net.jelly.sandworm_mod.";
+        String root = "fr.dune.worms.";
         wormSign = (Supplier<?>) Class.forName(root + "capabilities.wormsign.ModAttachments")
                 .getField("WORM_SIGN").get(null);
         for (Method method : Class.forName(root + "event.WormSignHandler").getDeclaredMethods()) {
@@ -66,7 +66,7 @@ final class WormHook {
         }
         if (increment == null || isDesert == null) {
             disabled = true;
-            LOG.warn("sandworm_mod hook disabled: methods not found");
+            LOG.warn("dune_worms hook disabled: methods not found");
             return false;
         }
         ready = true;

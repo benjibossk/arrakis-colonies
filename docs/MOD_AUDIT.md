@@ -29,7 +29,7 @@ The sections after this one are the original audit; where they differ, this one 
 | Vanilla events | No raids, wandering trader, patrols, phantoms or wardens | `dune_immersion.js` |
 | Mobs | Off-theme hostiles do not spawn; no water life on Arrakis; no vanilla monster at all (husks included): Harkonnen patrols, desert scouts and garrison troops added by biome modifiers | `dune_immersion.js`, `kubejs/data/neoforge` |
 | Resources | Zinc, gravel, dirt, spice sand, plasteel, mesquite, cactus and dead bushes on Arrakis; recipes for blocked vanilla resources (blaze, ender pearl, slime, gunpowder, string, quartz and more) | `kubejs/data/neoforge`, `dune_immersion.js` |
-| Sandworm | Natural worm sign in `dune:erg` and `dune:deep_desert` only; never in colonies, claimed chunks or near the crash site | `sandworm_mod` tag, `dune_immersion.js` |
+| Sandworm | Natural worm sign in `dune:erg` and `dune:deep_desert` only; never in colonies, claimed chunks or near the crash site | `dune_worms` tag, `dune_immersion.js` |
 | JEI | Unused Cataclysm and Ad Astra planet items, the dunemm portal and dead spawn eggs hidden | `client_scripts/dune_immersion.js` |
 
 Still open: MineColonies raider and building styles, Easy NPC vanilla presets (operator menu only), custom biomes for the home worlds, packwiz entries for the local jars.
@@ -53,7 +53,7 @@ Verdict: yes / adapt / off-topic. Action: keep, configure, remove or hide, repla
 | Mod | Role | Dune | Action |
 | --- | --- | --- | --- |
 | dunemm (local jar, "Dune Mod") | Spice sand, spice, plasteel, crysknife, maula pistol, stillsuit and plasteel armour, mesquite wood, rocksand, spice fuel/lamp/TNT, CHOAM merchant, a sandworm entity, its own Arrakis dimension and 2 biomes, 8 sandstone ore variants | yes, but overlaps the pack | Keep items. Remove or hide the dimension `dunemm:arrakis` (datapack override of `data/dunemm/dimension/arrakis.json`, or never expose a portal). Hide the vanilla-ore sandstone variants (diamond, emerald, lapis, redstone, gold) from JEI/creative if mining is meant to be scarce. Decide the fate of `dunemm:sandworm` vs `sandworm_mod` worm (JOURNAL already lists it). Armour trim models for every vanilla trim exist, harmless. Add a `.pw.toml` or a `local/` copy rule: **unverified** how packwiz handles it. |
-| sandworms-unofficial (`sandworm_mod`) | Worm entity, wormsign, thumper block, worm tooth | yes (core) | Keep. Config `config/sandwormmod-common.toml`: `"Max Wormsign" = 4000`, `"Respawn Duration" = 120`, `Health = 3`, `"Damage Multiplier" = 1.0`. The biome tag `sandworm_mod:can_spawn_sandworms` is `#minecraft:spawns_gold_rabbits`, which does not include any `dune:*` biome: natural worms never appear on Arrakis, only through KubeJS (`dune_survival.js` summon). Add a datapack tag override with the 5 `dune:` biomes if natural spawning is wanted (**unverified** that the tag is the only gate). |
+| Dune - Sandworms (`dune_worms`, `mods-src/dune-worms`, our fork; replaced the unofficial port on 2026-12-24) | Worm entity, wormsign, thumper block, worm tooth | yes (core) | Keep. Config `config/dune_worms-common.toml`. The biome tag `dune_worms:can_spawn_sandworms` is `#minecraft:spawns_gold_rabbits`, which does not include any `dune:*` biome: natural worms never appear on Arrakis, only through KubeJS (`dune_survival.js` summon). Add a datapack tag override with the 5 `dune:` biomes if natural spawning is wanted (**unverified** that the tag is the only gate). |
 | dune-pillards (local jar) | Harkonnen/Corrino citizen textures, flags (30), relief textures (499) | yes | Keep. Needs the same packaging fix as dunemm. |
 | dune-guide (local jar) | Patchouli book "Guide d'Arrakis" | yes | Keep. Same packaging fix. |
 | Patchouli | In-game books | yes | Keep. |
@@ -102,7 +102,7 @@ Verdict: yes / adapt / off-topic. Action: keep, configure, remove or hide, repla
 | --- | --- | --- | --- |
 | TaCZ (`tacz-1.21.1` + `timeless-and-classics-zero`) | Modern firearms | off-topic | Configure. Remove the default gun pack from the lootable list; the pack's own `dune_camps.js` uses AK47, Type 81, M16A1, Glock 17, M1911, M870 for Harkonnen guards. Replace with a custom Dune weapon pack (lasgun, maula, slugthrower retextured) via TaCZ gun pack format. Configs: `tacz-common.toml`, `tacz-pre.toml`, **unverified** loot keys. |
 | TaCZ NPCs (`tacznpcs`) | Armed NPCs `tacznpcs:npc` | adapt | Keep as the Harkonnen/Sardaukar NPC base; retexture. |
-| Ritchie's Projectile Library, Lionfish-API, Curios, Balm, Architectury, Cloth Config, Resourceful Lib/Config, Common Storage Lib, Geckolib, Lodestone, playerAnimator, Rhino, Lithostitched, FerriteCore, ModernFix, MezzConfig | Libraries and performance | neutral | Keep. |
+| Ritchie's Projectile Library, Lionfish-API, Curios, Balm, Architectury, Cloth Config, Resourceful Lib/Config, Common Storage Lib, Geckolib, playerAnimator, Rhino, Lithostitched, FerriteCore, ModernFix, MezzConfig | Libraries and performance | neutral | Keep. |
 
 ### Client and tools
 
@@ -113,7 +113,7 @@ Verdict: yes / adapt / off-topic. Action: keep, configure, remove or hide, repla
 | Better Advanced Tooltips | Tooltips | neutral | Keep. |
 | JourneyMap | Map | adapt | Keep or restrict. A full minimap removes the desert-navigation challenge; consider disabling cave/entity radar through its config (**unverified** keys). |
 | FTB Chunks, FTB Library, FTB Teams | Claims, team for co-op | yes (co-op) | Keep. |
-| AAA Particles | Particles | neutral | Keep. Config `aaa_particles-client.toml`. |
+| AAA Particles | Particles | neutral | Removed 2026-12-24 with Lodestone: only the old sandworm port needed them. |
 | Simple Voice Chat | Proximity chat | yes (co-op) | Keep. |
 | Sodium, Iris | Client rendering, shader menu | neutral | Keep as client mods. Started in game with the full pack on 2026-12-23. |
 | Complementary Reimagined, MakeUp Ultra Fast | Optional shaders (`pack/shaderpacks`, client only, off by default) | neutral | Listed as optional CurseForge files, never embedded. Seen in game on Arrakis on 2026-12-23: Complementary and MakeUp keep the ochre sky and the blue shields. Photon was removed the same day: it forces a blue Earth sky and opaque shields. Not tested with Create Aeronautics. |
@@ -147,7 +147,7 @@ Verdict: yes / adapt / off-topic. Action: keep, configure, remove or hide, repla
 | P0 | Add the 3 local jars to the pack | `dunemm`, `dune-pillards`, `dune-guide` have no `.pw.toml` |
 | P1 | Replace modern guns by a Dune weapon pack | TaCZ pack + `dune_camps.js` `ARMES`, `ARME_CAPITAINE` |
 | P1 | Replace MineColonies raiders and Stylecolonies styles | resource pack, `pack/mods/stylecolonies.pw.toml` |
-| P1 | Natural worm spawning on `dune:*` biomes | tag override `sandworm_mod:can_spawn_sandworms` |
+| P1 | Natural worm spawning on `dune:*` biomes | tag override `dune_worms:can_spawn_sandworms` |
 | P1 | Ore and resource generation for `dune:*` biomes (currently none) | new `neoforge:add_features` biome modifiers; keep diamonds rare |
 | P1 | Waystones: remove or price | `config/waystones-common.toml`, `pack/mods/waystones.pw.toml` |
 | P2 | Remove Create Diesel Generators (oil) | `pack/mods/create-diesel-generators.pw.toml` |
@@ -173,8 +173,8 @@ Verdict: yes / adapt / off-topic. Action: keep, configure, remove or hide, repla
 ## 3. Compatibility risks
 
 - **Pack index mismatch.** `pack/mods/tacz-1.21.1.pw.toml` points at `tacz-neoforge-1.21.1-1.1.8-hotfix-r7.jar`; `timeless-and-classics-zero.pw.toml` points at `tacz-neoforge-1.21.1-1.2.0-hotfix2.jar`, the file installed in the client. The two entries describe the same family under two names: risk of the wrong version or duplicate jars after a packwiz install.
-- **Local jars outside packwiz** (dunemm, dune-pillards, dune-guide, plus KubeJS assets under `kubejs/assets/dune_pillards`, `sandworm_mod`): server and clients can diverge.
-- **Two worm implementations** (`dunemm:sandworm` with `dunemm:spawn_sandworm` biome modifier on `dunemm:dune_desert`, and `sandworm_mod`). Both can coexist only in dunemm's biomes; the pack scripts target `sandworm_mod`.
+- **Local jars outside packwiz** (dunemm, dune-pillards, dune-guide, plus KubeJS assets under `kubejs/assets/dune_pillards`): server and clients can diverge.
+- **Two worm implementations** (`dunemm:sandworm` with `dunemm:spawn_sandworm` biome modifier on `dunemm:dune_desert`, and `dune_worms`). Both can coexist only in dunemm's biomes; the pack scripts target `dune_worms`.
 - **`dunemm` overrides `minecraft:overworld` dimension type** (`data/minecraft/dimension_type/overworld.json`: `has_raids: true`, `ambient_light: 0`). It may conflict with other datapacks overriding the same file: load order **unverified**.
 - **Create Aeronautics + Sable + Ad Astra rockets** on a dedicated server: untested (VISION "Still open").
 - **Create Aeronauten** (proposed): alpha, All Rights Reserved, requires Create 6.0.10, Aeronautics 1.3.3, Sable 2.0.6 (the installed versions match), needs Dimensional Sable.

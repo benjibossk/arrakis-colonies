@@ -5,6 +5,10 @@ file = "config/ad_astra.jsonc"
 hash = "76ae3c4b4c215e97af6f81884f07ac43076790f17b1b116e46f2f1706e1c693e"
 
 [[files]]
+file = "config/dune_worms-common.toml"
+hash = "1881c2bfbd7c662410572435ec38390118e3d75d2379d4871f8ff3670f364b5f"
+
+[[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
@@ -30,27 +34,27 @@ hash = "c9bc22984851fe8510644f9687c05d5d66befc8329779d0e45fc0f63763ba2a0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c03.snbt"
-hash = "00c2f144e0e9e858a1e32978ae3b32701ddf362918b79660f01e3aff7d5d2c87"
+hash = "7c495f209025fc028c861423f07255676272a529c29f0eb178e24ac3cf7a8b9a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c04.snbt"
-hash = "060751747ebc3fe2d1f0508cc645e616836173216824963b9f9f71cbd2a943e5"
+hash = "dcd9fc087a816fc7fbbc462bcb261e9006949464a69a718634b84e50f8ae69b8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c045.snbt"
-hash = "8e5cb5f173db3354daf7558fb6527f9870ad50ef314d84bdd990ceb2045c0d4c"
+hash = "e14085d0be4d5379e22eb346e064450d81b7a3ed96703cc1fc660860954bdf78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c05.snbt"
-hash = "7615a1306a6f6ba095cfb9438ce6953b249bd8a604d5a797c6556a6655e13438"
+hash = "c1d57665118ef9edbfd444bd9a552df74ce32bd8f23ae8e62f97a6764f040112"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c06.snbt"
-hash = "a832f0520303d40d9da61f74ae7dcf9fa4d40361491240118521ba087676e37e"
+hash = "2607de580aa265fdc22c622e2bc1f60f51d2a0bce4a1458ab17d253f66145783"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c07.snbt"
-hash = "fd91cc7c81b7760158d0e31b6bfa03ff25725dd3751c0fc3e219b2749e1be2e8"
+hash = "9e50da78602f81cf18a71b325e00e4a5a629a62b057ae5eae9a388daf3cf2cd0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c08.snbt"
@@ -58,11 +62,11 @@ hash = "134e7781157ad9f48e91841c0ddc05feeedf60d8f8b018927150585d89c6277a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c09.snbt"
-hash = "7cca1fb7528cc92ed0e2f492e36e49adda17c9ec82c9f6b79bf2bdc857a1da12"
+hash = "9cde261c0e4eeccad13358c6348a3450ecc2558742e308f9997874a8cfccd0c9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c10.snbt"
-hash = "bfac0352974fdbf4ca4f88c9eecdae3f6b7d91151e1bcb5de26fe72292f439a3"
+hash = "2433961accdb34407c7aff084cf8c9196297c7046fca403e7603961731131743"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c11.snbt"
@@ -70,27 +74,27 @@ hash = "48168b49133ce129539d381505e93bb1908ed832c4683ecfe8a9271169e9419e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_atreides.snbt"
-hash = "b3440cbeecb7d88372c0988d6a341442b4dc34e75619e3692f72e9e6f2e353fa"
+hash = "3e98ecb27006fb2baece27b081776f8f94fde983e84d0b3f284bfa7cb3fa0849"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_bene_gesserit.snbt"
-hash = "85413b6ae426371a12e6ca8160fb98cbbe519b569484a17a00a4cef02f192439"
+hash = "efffbc0db638860607681d7de63f1c2613c5f703723ec53d77b3168414523b8d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_corrino.snbt"
-hash = "2c4457e18634b5936523c68aebf2e4d3207a0690df89fae28598faaf3cbb7c20"
+hash = "1e166c7bb8168d78a6a8297b11b7a37cc4490c0a549d89d326115dfcc7b3b665"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_fremen.snbt"
-hash = "693f513e6f072968af9a125d7de1997860cb692a6955aa034c0c25842b65ab14"
+hash = "d58c5c2bb78105c7c643a4e4745d63224ba3cfe5590c00d3da0118f6ea350da8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_harkonnen.snbt"
-hash = "12ae1658185fa554e6b1f810d10186098f7ed8fd6a5e75a12f3d2e83b0334ddd"
+hash = "1cb86794a6b47495cc91922b01109f96e96cb8e925de6765b257fb3df3e3bdc0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_smugglers.snbt"
-hash = "fa51f8f2435ebc1486d965b3781d45fe391c9b4b27bcbc09de8a0169138dbd58"
+hash = "1ef9f5b0960b2eab30be371050bb0a2a7d32e5edf8afb146112a2a23ff3a9cca"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -157,10 +161,6 @@ file = "config/minecolonies-server.toml"
 hash = "0e2afdd03aa06517e41642cb30093ba8992d60a96974a61f31b5afca503f7a08"
 
 [[files]]
-file = "config/sandwormmod-common.toml"
-hash = "9763dbee8649f4e8129aebe0247821eec2366dd1a7405e053c85cc492dc15d33"
-
-[[files]]
 file = "kubejs/README.txt"
 hash = "989f3737ae4621b8ff6730bce4cbeeee756921e7e510e0c281c8a350501d98af"
 
@@ -170,47 +170,47 @@ hash = "d2d30af0495aa1ed92a7e1d35a3987642dd0a47005ca450a817eaf492af771af"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "1611c75b736c9dfaf5ddd7f453acf3af24f1a0ca7ae968c139ad85412c3f3b39"
+hash = "05fb8008ddd0d58ae345179740de6c03a5c6d0daeeb27feb42cedf1b23e7e291"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "ffabe789948de61d0c3af4bcbec9f9c80778d3a5d8113e98889a8d6e1d728ff7"
+hash = "118fcdae8aa8763558c98678b39b26d1a380355f427c75e050063f10f18abafa"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "5b98aef423fbd78fc114d1842cc966665d936c593a4be6d6e17f0f4bfa888e78"
+hash = "bba8db7ef6747499bf2b7dd18351f47c61c3d9f9d5e5f3fe1e8d5b6046b476d8"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "6c0a2c781d22c656c9f685dc7c80eef5d2f06a312f757282b005a2ad7a27e15d"
+hash = "c4179fdc0ba1610bdc4a7d5f3dd4e6d5e612c37b83e5cecbcddd7214e32b7b97"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "544b4ab2b64377766bd561295beec719c304862a731c1e0275a7cc6f4f43db1d"
+hash = "618f3254bbbbefd3fac9f73550ad8ec5a567bbb4f796b7d4a505839f1a82f674"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "213d56a7204604fb529883cf9dfc966a7c83706eaac5058189899bd2f16c79f2"
+hash = "c69e2eb0e293f25a5f6c18bf84a7c4c8bbfeadd3eeff7a5057018582cf2600b8"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "8007925b6034e3726d8ee81822269b04f167e1d320f36d80c74e7c1f44e73d72"
+hash = "f14c4b4704399fc26358e9626cc8dc0695c9bcea33550b2ee78b98c775f041ac"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "d8d3b5d7bf888816ed5b30ac4f383196b418375247e222dc8529f3af55bff5f5"
+hash = "ac49e8b44a3b456778bd6f97078195d424363354d244c0e631b313c7453ba6cf"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "0c2168280d45db47f0e2e39b57709a524926aaa8f9c655c453bb3ece40f56896"
+hash = "7a651cbc2a059137a06b5ed24812612b2955a769fb356fddc060b6cf5f9d355a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "27abd97b67622b6e49a2fb2ec5346257e7b7f10fa0ed8b02e3b8a0668133093b"
+hash = "63e8ad8ad33591b0886ff53ba2d25db5707a42ac2be496df486964b3e9a36fce"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "4658d7a8e1ac30de8fd2bb2309273091fb2daa9fdba3546a19e9873714f3b614"
+hash = "4c408a83d10bb8bd63b0e55c89cf8bf5cfe8f62d6b0c74d9ef81fab6ff575f13"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/stilltent.json"
@@ -334,7 +334,7 @@ hash = "27390d60f2db9f54c61f6374c3ebe928d65cb933f642365426f7e2c8a6935bd9"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/maker_hook.json"
-hash = "a6734c9271591240ba3f24fe2b6d46bd68b082e48e6a1c951acf54d64a8ed813"
+hash = "5a67a5d14a532680e048a6c703225d99682580edd2b6797f191b8f55d33f4e4e"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/mat_atreides.json"
@@ -446,7 +446,7 @@ hash = "3466903ca8a993124b19c1ac67c7d9fe707e23203675060220c2a203faf9ae6a"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/de_de/entries/ver.json"
-hash = "e645464a9c4e7a358ada329c8513a178b7f2fa60766f5c08b640d7e2b6cf6cce"
+hash = "022bebd7168f9d33c70645ead7952b45e0fec7332580e3042b303c34d862f0d3"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/en_us/categories/coop.json"
@@ -498,7 +498,7 @@ hash = "7aba0846f3721d54963e0d693239222bba8560fa9a1a3128578471693d5e8428"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/ver.json"
-hash = "931a799a80cf468f04fd9f599e74cd21cbe6f33e65cd8bfe6d51a5900d18b3fe"
+hash = "e7ff957c1ae6df54b9d5d6b13fab8ebc28226a1d6dc4a86d768059d662c7f6fa"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/es_es/categories/coop.json"
@@ -550,7 +550,7 @@ hash = "eded6f46283951a9158523801eb00a5d45577cdc9276bea3d7bd65ace8cae773"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/es_es/entries/ver.json"
-hash = "67fb5cb30a2bf41b76ea71d171284d6e56ecc451d0b416573c82f75e0d686ddc"
+hash = "450f5b47de20933fb2e9b4cdb49c6cfe9958de9fdbc674752a13aaa2c16c6466"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/categories/coop.json"
@@ -602,7 +602,7 @@ hash = "4433344e1174af5ac98d8c2d45bd4582dcc07c97d82ca41f89513d1fdeec664c"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/ver.json"
-hash = "f5fee7a4e7641239e91a575b1826afcd86e2e97f27ab9b3df1462970054d99ed"
+hash = "a2978ea317193f9746cfed008f051494587e594e221c968a3f843848aab76586"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/it_it/categories/coop.json"
@@ -654,7 +654,7 @@ hash = "4e842fffc00273aec0e7572a38dc57de5496376a086e85be929abfab64a61df3"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/it_it/entries/ver.json"
-hash = "2a1907c284c011eb34c2ae7dd33f147d2789d236a260d13fc2f5e85f6f31bc82"
+hash = "8bd429e1347635fb42579f65e78785c7b7bd83b6b5ad5370c0d617ac53edf274"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ja_jp/categories/coop.json"
@@ -706,7 +706,7 @@ hash = "15cb82b0b58cc20a00520ee42cd434612ad53a0642a9efad512e50760f2a5b23"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ja_jp/entries/ver.json"
-hash = "ad133688a9e690c6bbfbb4b35653e3fe2662181aee879d5044ff17def266bdaf"
+hash = "2cd9458e5a2ff563d36b489f173619897525749b68807b94931fac075fb942c6"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ko_kr/categories/coop.json"
@@ -758,7 +758,7 @@ hash = "abd5774708f16c08a50f97e204bb0f2aef92fa78dbe6e2b3e276b0cce625b25d"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ko_kr/entries/ver.json"
-hash = "d8cbc143930f8cc424eb04abe35940ae9b4826ae0c7c19ad036a72a0d622807b"
+hash = "bbc2b82c2fdeee02c7d7438e59439471cf1e84b9cad4357554a7c20250dd7624"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pl_pl/categories/coop.json"
@@ -810,7 +810,7 @@ hash = "56f141f66c5eb9f3ba5b1f0979b035d0a468de91a8fa20c64695cf6994027a72"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pl_pl/entries/ver.json"
-hash = "0b0345533c80e245e24362288be46e579c77c1b5ab1ad66e4f332e1a55042bc6"
+hash = "2c38624d26199ecaa87afca9f009d375e83508fe80c17769bf5ce13a38d6ade7"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pt_br/categories/coop.json"
@@ -862,7 +862,7 @@ hash = "5b1b78918d5c85177cd43a08d8eaaa83e11cbb685465f8ab42a3f47006d58a80"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pt_br/entries/ver.json"
-hash = "51721c40e4f9a332bae9ca423c1e19a77deac074c376842824d5f17f343bf8fa"
+hash = "933e908db4380aa60b327084e2fc644e827ba5ebd42171ee12d4465fdc50cc15"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ru_ru/categories/coop.json"
@@ -914,7 +914,7 @@ hash = "f5c70d9b10e4d3ab485d038402eaf64dd93dbfefd2c412ecb6ec2a81673b51f0"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ru_ru/entries/ver.json"
-hash = "1d64cbbf9829427984e724c1ff62762b43947bce31986280cfdc1b5d08405958"
+hash = "cf1c809ac749fdead55569f823f1a7bc642f5a37dc69440be1f9572458d41538"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/categories/coop.json"
@@ -966,7 +966,7 @@ hash = "b703bc47b97a3f3e71e8bb5b8acf5865eadd2edd77fe72a6fc5aa4f6959991f6"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/ver.json"
-hash = "55ce0ea9d624c5f04b392cc0a88e696b3cb3360798de11d993adc9bd7648abe3"
+hash = "8de9c42e1a77cbb2dc881765190d98f6561211e7a832234689c4d959e0398c78"
 
 [[files]]
 file = "kubejs/assets/dune/textures/block/drum_sand.png"
@@ -1278,7 +1278,7 @@ hash = "0ffc1b99da018a528fb2a689a5c637dc0059f7776fca6d44ea65ff2f19b2f400"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/obj/maker_hook.png"
-hash = "f7e2bdaea6722b883f1853b37f5d88f621d15bcf2e941ac127a798ad46fefbb9"
+hash = "1545d24f466869b9a4072d7959a0c288342f862a2437ee1d3dea638d951b5f4a"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/obj/plasteel_sheet.png"
@@ -12958,7 +12958,7 @@ hash = "77ffef3428a752785a3bf7a14ebef13e6f765c8656ef6421be882d692fb9b2b0"
 
 [[files]]
 file = "kubejs/data/dune/loot_table/entities/sardaukar.json"
-hash = "19cf218b34a723fb6bdc4038009415f37005c88fb1f3ebd4632dbe7178616f63"
+hash = "9bda7fd99ce1904461e3d8e86552840d5f7182bddbefc504bd91bd1244865c81"
 
 [[files]]
 file = "kubejs/data/dune/patchouli_books/guide/book.json"
@@ -14429,6 +14429,10 @@ file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/worm_master.npc.snbt"
 hash = "62a3542555042c789926c79b6ee816003b22b59b74e8c33e31801039e341f63f"
 
 [[files]]
+file = "kubejs/data/dune_worms/tags/worldgen/biome/can_spawn_sandworms.json"
+hash = "edd9d0d0e3084984e6ecc3424868f542e373623ad1e9bd57b097f96a93d9df17"
+
+[[files]]
 file = "kubejs/data/dunemm/legendarysurvivaloverhaul/temperature/items/stillsuit_boots.json"
 hash = "29ec1ccfd870f4ae4e0b0b4f4d50b4a7365ec8c1a16f37970d6bae1cb8f826a5"
 
@@ -14837,10 +14841,6 @@ file = "kubejs/data/neoforge/tags/worldgen/biome/dune_wild.json"
 hash = "7e0b4dfe92e1cd9ada1fbeeb857ef421db277d4eb70fbad26d39adcfd17f3e2a"
 
 [[files]]
-file = "kubejs/data/sandworm_mod/tags/worldgen/biome/can_spawn_sandworms.json"
-hash = "edd9d0d0e3084984e6ecc3424868f542e373623ad1e9bd57b097f96a93d9df17"
-
-[[files]]
 file = "kubejs/server_scripts/dune_armes.js"
 hash = "9f1927df0a7aba48d3a8b3a6e6073b53dfb27026b02f6534c4162f75e45bb49f"
 
@@ -14874,7 +14874,7 @@ hash = "4b8121d8409e905c4c4d8974fe5920cf3df11f26f82c8bd12b6f9cfd44c5c652"
 
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"
-hash = "a9ac7809d29b5798b12ea538b7851f7d6f67a0b502899a6c20899e12dfbc0262"
+hash = "38fc9d818c1eb368bafd45fb2648e9c434e45b01f791914b924161b7a3465b1f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_harvest.js"
@@ -14890,11 +14890,11 @@ hash = "f7023505ae94d14596858cca10bb4e8a1dbb089306729d587f23a763132cf5ef"
 
 [[files]]
 file = "kubejs/server_scripts/dune_houses.js"
-hash = "b887e112e7d5e93e5cc52911d0276142e4dc9114c7298664c92f58adb65f220b"
+hash = "29e6b4aecfebf946353446323e5e5d0c59aedd007db15277f72c8d5741d12005"
 
 [[files]]
 file = "kubejs/server_scripts/dune_immersion.js"
-hash = "6a7d9d7c43b118651893d8cd97dd6f677d6ce64c5b42da0b62608f155504ae06"
+hash = "c396ac3bf4e7673dc820652802c75860aea6bab4df049d7caccaf03037e790c6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_imperium.js"
@@ -14930,7 +14930,7 @@ hash = "b78bf8b77ff5d70723626ffc273b54164a62142a82c8006324b942b78f86d0e1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_recipes.js"
-hash = "49d0c59a1d305b8328b0d570aaa8d7e03709b797b71c77d7e3036ded205f83a5"
+hash = "79c3233c565b6ba889ffc143be6d6c7e0d9d0f7cdf0d8f09e5686727c71521bd"
 
 [[files]]
 file = "kubejs/server_scripts/dune_schematics.js"
@@ -14942,7 +14942,7 @@ hash = "3ea33563cc4494cdf594337bfb66a2c8c7deaa47e2f0e258da31b5961b81dbc7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sietch.js"
-hash = "e5d901fb3955cbc2ef5d1f6f13205ab141accd4825280c58ccba0f7fe462ef5d"
+hash = "a0b1a56d8596330efb0d4e1a510809872dd6a00ccefd137423d6f45713341ec4"
 
 [[files]]
 file = "kubejs/server_scripts/dune_smugglers.js"
@@ -14962,7 +14962,7 @@ hash = "eae2f101a88016f5b638356ff76e1b3174b497c298b803c2fa69ad4f28638777"
 
 [[files]]
 file = "kubejs/server_scripts/dune_survival.js"
-hash = "dcb73231191b4ef38d3cc26d151ffdc79729f54a1656a46b7c99df6af9513b40"
+hash = "70a9ce6c89e8104225bc7e532d4f2a85f201c7934666b209f2b5e0ed7c1cd7db"
 
 [[files]]
 file = "kubejs/server_scripts/dune_team.js"
@@ -14990,11 +14990,11 @@ hash = "3ea48ff84fa35d123b841c69b5f6ae33b9366205f61b8c13058993dfa3e2c785"
 
 [[files]]
 file = "kubejs/server_scripts/dune_war.js"
-hash = "9d20f293f00f67c57c50493c525dea38e8ce8f7d6426a18ecbe22101d54cf075"
+hash = "64abe1b3342ac4093a2391ef35e1547277dd662b9ccf35caed239c2aac382e8e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_war_engine.js"
-hash = "1354f07afdc8656773b3279ce72785b45ff75df4f99d74295792700e4b13c070"
+hash = "c17e07a7a1658b4cf632a3960521a269103e943451a058b850fd6f57e6f83317"
 
 [[files]]
 file = "kubejs/server_scripts/dune_welcome.js"
@@ -15030,12 +15030,7 @@ hash = "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
 
 [[files]]
 file = "licenses/THIRD-PARTY.txt"
-hash = "d1d396aa299f99f37614c774a34ea60d972acab12bf78b7425800037501444d8"
-
-[[files]]
-file = "mods/aaa-particles.pw.toml"
-hash = "e7d1652aa907df392b1eec9d443c50d9202018a6f63b3476fa020f2b21c8f88d"
-metafile = true
+hash = "8062fd2e39399a2f8afbc166d06d2c7ee37a8a574026967988e18fd3b2179a8e"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
@@ -15243,11 +15238,6 @@ hash = "ddd0aa86fa3ec714e41c220f390d8d34be7b642dc952052edc020c238992bc9e"
 metafile = true
 
 [[files]]
-file = "mods/lodestonelib.pw.toml"
-hash = "5777f60b9aa077740968483f8d29e5225d6c35a830e36f5fbd30c77b7e129de0"
-metafile = true
-
-[[files]]
 file = "mods/mezzconfig.pw.toml"
 hash = "b6a9e0a469293b7a15feb84281d89b676e40457fb1bbe381aceab10c4d5ddfc1"
 metafile = true
@@ -15300,11 +15290,6 @@ metafile = true
 [[files]]
 file = "mods/sable.pw.toml"
 hash = "72f801ea98edd18b4803fe865f7d8ee9157526bcd5d367718883a6c454b51d8a"
-metafile = true
-
-[[files]]
-file = "mods/sandworms-unofficial.pw.toml"
-hash = "5d1cb70c1fbae14dc3a1787f43b626b10434a4c0cc1bfce9643662c6a6b35e20"
 metafile = true
 
 [[files]]

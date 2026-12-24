@@ -94,7 +94,7 @@ function acceptTrial(server, p) {
   if (p.persistentData.getInt('dune_trial') !== 0 || getRep(p, 'fremen') < TRIAL_REP) { masterTalk(server, p); return }
   p.persistentData.putInt('dune_trial', 1)
   p.give(Item.of('dune:maker_hook'))
-  p.give(Item.of('sandworm_mod:thumper'))
+  p.give(Item.of('dune_worms:thumper'))
   sietchSays(p, 'worm_master', TR('sietch.master_accept'))
 }
 

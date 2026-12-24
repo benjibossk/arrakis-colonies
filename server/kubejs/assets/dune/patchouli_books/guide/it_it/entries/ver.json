@@ -1,6 +1,6 @@
 {
  "name": "Shai-Hulud",
- "icon": "sandworm_mod:sandworm_tooth",
+ "icon": "dune_worms:sandworm_tooth",
  "category": "dune:survie",
  "sortnum": 1,
  "pages": [
@@ -10,7 +10,11 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Un $(l)thumper$() posato sulla sabbia richiama il verme lontano da te.$(br2)Con un $(l)uncino del Creatore$() in mano, avvicinati al verme e fai clic destro per montarlo."
+   "text": "Un $(l)thumper$() posato sulla sabbia richiama il verme lontano da te.$(br2)Con un $(l)uncino del Creatore$() in mano, a meno di 26 blocchi dal verme, fai clic destro per lanciarlo."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Cavalchi in piedi, una redine per mano: il verme va dove guardi, solo sulla sabbia.$(br2)$(l)Accovacciati$() per aprire il fremkite: la vela ti lancia lontano, ti posa e si ripiega da sola.$(br2)Un verme bloccato tra le rocce ti fa scendere."
   }
  ]
 }
