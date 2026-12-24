@@ -55,7 +55,7 @@ No film picture is stored in this repository. Three levels of trust are used bel
 | `dune:enfeil_okimora` 72x57x72 | the tower over its pit, 40 twin guns on six rows, two ladder masts, four chains, core, command room | `tools/gen_enfeil.py` |
 | `dune:enfeil_okimora_fallen` 72x57x72 | the same ground with the tower lying broken | same origin as the tower: placing it replaces everything |
 | `dune:enfeil_trenches` 72x16x56 | two lines, two communication trenches, two bunkers, two posts, four sinking beach turrets | |
-| `dune:enfeil_landing` 72x13x48 | black beach, dry pad for the transport, wrecks for cover | |
+| `dune:enfeil_landing` 72x13x48 | black sand, dry pad for the transport, two tide pools behind it, wrecks for cover | |
 
 ### Laying the pieces edge to edge
 

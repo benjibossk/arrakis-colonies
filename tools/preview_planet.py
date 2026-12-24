@@ -16,6 +16,7 @@ CLIENT = Path(os.environ.get('DUNE_CLIENT_DIR', 'D:/Dev/dune-client'))
 M64 = (1 << 64) - 1
 load = lambda p: json.loads((DATA / p).read_text(encoding='utf8'))
 short = lambda n: n.split(':')[-1]
+block = lambda n: n.removeprefix('minecraft:')
 
 # ---------- the random numbers and the noises of the game ----------
 def mix(z):
@@ -145,11 +146,11 @@ class World:
             if t == 'vertical_gradient': return np.zeros(top.shape, bool)
             if t == 'steep': return slope(4)
             raise SystemExit('unknown condition ' + t)
-        out = np.empty((w, h, layers), object); out[:] = short(s.settings['default_block']['Name'])
+        out = np.empty((w, h, layers), object); out[:] = block(s.settings['default_block']['Name'])
         def run(rule, d, free):
             t = short(rule['type'])
             if not free.any(): return free
-            if t == 'block': out[..., d][free] = short(rule['result_state']['Name']); return np.zeros_like(free)
+            if t == 'block': out[..., d][free] = block(rule['result_state']['Name']); return np.zeros_like(free)
             if t == 'condition': ok = free & test(rule['if_true'], d); return free & ~(ok & ~run(rule['then_run'], d, ok))
             for r in rule['sequence']: free = run(r, d, free)
             return free
@@ -186,7 +187,7 @@ class Scene:
         from iso_nbt import colour
         s.w, s.x0, s.z0 = world, x0, z0; s.top, s.biome = world.columns(x0, z0, w, h); s.pal = ['air', 'water']; s.colour = colour
         s.v = np.zeros((w, s.HIGH - s.LOW, h), np.uint16); skin = world.surface(s.top, s.biome, x0, z0); y = np.arange(s.LOW, s.HIGH)[None, :, None]; T = s.top[:, None, :]
-        s.v[np.broadcast_to(y < world.settings['sea_level'], s.v.shape)] = 1; s.v[y < T] = s.id(short(world.settings['default_block']['Name']))
+        s.v[np.broadcast_to(y < world.settings['sea_level'], s.v.shape)] = 1; s.v[y < T] = s.id(block(world.settings['default_block']['Name']))
         names, inv = np.unique(skin.astype(str), return_inverse=True); ids = np.array([s.id(n) for n in names])[inv.reshape(skin.shape)]
         gx, gz = np.meshgrid(np.arange(w), np.arange(h), indexing='ij')
         for d in range(skin.shape[2]): s.v[gx, np.clip(s.top - 1 - d - s.LOW, 0, s.HIGH - s.LOW - 1), gz] = ids[..., d]
@@ -196,7 +197,7 @@ class Scene:
     def place(s, piece, x, y, z, turn=0):
         """Corner of the piece at x, y, z; turn = quarter turns clockwise around that corner, as the game does"""
         import nbtlib
-        f = nbtlib.load(DATA / f'structure/{piece}.nbt'); pal = [short(str(p['Name'])) for p in f['palette']]; ids = [s.id(n) for n in pal]
+        f = nbtlib.load(DATA / f'structure/{piece}.nbt'); pal = [block(str(p['Name'])) for p in f['palette']]; ids = [s.id(n) for n in pal]
         for b in f['blocks']:
             n = int(b['state'])
             if pal[n] in ('structure_void', 'jigsaw'): continue
@@ -216,7 +217,7 @@ class Scene:
                     if under.max() - under.min() > c.get('max_rise', 99) or 63 - under.min() > c.get('depth', 0): continue
                     s.place(t, x + s.x0, int(under.min()) - c.get('sink', 0), z + s.z0)
     def colours(s):
-        water = load(f'worldgen/biome/{s.w.names[0]}.json')['effects']['water_color']; r = np.array([(0, 0, 0)] + [s.colour('minecraft:' + n)[0] if n != 'water' else (0, 0, 0) for n in s.pal[1:]], float)
+        water = load(f'worldgen/biome/{s.w.names[0]}.json')['effects']['water_color']; r = np.array([(0, 0, 0)] + [s.colour(n if ':' in n else 'minecraft:' + n)[0] if n != 'water' else (0, 0, 0) for n in s.pal[1:]], float)
         r[1] = [water >> 16, water >> 8 & 255, water & 255]
         for i, n in enumerate(s.pal):
             if n in ('grass_block', 'short_grass', 'grass'): r[i] = (66, 75, 50)
@@ -289,11 +290,11 @@ def main():
     def shot(name, eye, look, **k): s.view((eye[0], ground(*eye[:2]) + eye[2], eye[1]), (look[0], ground(*look[:2]) + look[2], look[1]), **k).save(out / f'terrain_{name}.png')
     shot('bataille', (*world(20, 118), 9), (*world(36, -30), 14)); shot('bataille_haut', (*world(170, 130), 75), (*world(36, 0), 0))
     shot('plaine', (*world(-90, 60), 2.6), (*world(-250, 0), 6))
-    v = 96
-    for b in ('cape', 'flats', 'sea'):   # the densest square of the biome, seen from outside, eastwards when possible
-        m = (s.biome == w.names.index(f'{planet}_{b}')); q = m[:n // v * v, :n // v * v].reshape(n // v, v, n // v, v).mean((1, 3)); q[[0, 1, -1]] = 0; q[:, [0, -1]] = 0
-        i, j = np.unravel_index(q.argmax(), q.shape); px, pz = s.x0 + i * v + v // 2, s.z0 + j * v + v // 2
-        if b == 'cape': shot(b, (px - 135, pz + 60, 6), (px, pz, -6)); shot('cape_dessus', (px, pz, 5), (px + 100, pz - 40, 0))
-        else: shot(b, (px - 90, pz + 20, 4 if b == 'flats' else 12), (px + 40, pz, 2))
+    # the largest cape, flats and sea within 2000 blocks: each has its own box of ground, looked at eastwards from its edge
+    g = np.arange(-2000, 2000, 16); far = w.biomes(*np.meshgrid(g, g, indexing='ij')); v = 12; k = len(g) // v
+    for b, eye, look in (('cape', (-150, 40, 5), (0, 0, 8)), ('cape_dessus', (-20, 0, 5), (150, -40, -12)), ('flats', (-60, 20, 14), (60, 0, 0)), ('sea', (-90, 20, 12), (40, 0, 2))):
+        q = (far == w.names.index(f'{planet}_{b.split("_")[0]}'))[:k * v, :k * v].reshape(k, v, k, v).mean((1, 3)); i, j = np.unravel_index(q.argmax(), q.shape); px, pz = (int(g[c * v + v // 2]) for c in (i, j))
+        s = Scene(w, px - 300, pz - 300, 680, 600); s.scenery(planet); print(b, (px, pz), 'ground', int(s.top.min()), int(s.top.max())); s.map().save(out / f'carte_{b}.png')
+        shot(b, (px + eye[0], pz + eye[1], eye[2]), (px + look[0], pz + look[1], look[2]))
 
 if __name__ == '__main__': main()

@@ -344,17 +344,16 @@ def landing():
     Z1, Z2 = -24, 23; v = E(); shore = noise('shore', 11)
     pad = lambda x, z: abs(x) <= 22 and -20 <= z <= 13
     v.ground(Z1, Z2, 'landing', lambda x, z: pad(x, z) or z > 11)
-    for x in range(-HALF + 1, HALF - 1):                       # the sea: ankle deep, then waist deep, closed by a bar of rock
-        e = int(14 + 3 * shore(x, 0))
-        for z in range(e, Z2):
-            v.b[x, TOP, z] = WATER; v.b[x, TOP - 1, z] = CONC
-            if z > e + 3: v.b[x, TOP - 1, z] = WATER; v.b[x, TOP - 2, z] = CONC
-        v.b[x, TOP, e - 1] = CONC
-        for z in range(e, Z2 + 1):
-            if v.get(x, TOP, z) != WATER: v.b[x, TOP, z] = CONC
-    for x in (-HALF, HALF - 1):
-        for z in range(10, Z2 + 1): v.b[x, TOP, z] = v.b[x, TOP - 1, z] = BASALT
-    for x in range(-HALF, HALF): v.b[x, TOP, Z2] = v.b[x, TOP - 1, Z2] = BASALT
+    # two pools left by the tide: ankle deep, then waist deep, sand between them, no straight edge
+    pools = ((-24, 17, 7, 3.6), (-15, 15, 8, 3.2), (-9, 18, 5, 2.4), (12, 18, 6, 3), (20, 16, 9, 4.2), (28, 18, 4, 2.6))
+    sea = {(x, z) for x in range(-HALF + 3, HALF - 3) for z in range(11, Z2 - 1) if not pad(x, z) and any(((x - a) / p) ** 2 + ((z - b) / q) ** 2 < .75 + .5 * shore(x, z) for a, b, p, q in pools)}
+    sea = {(x, z) for x, z in sea if sum((x + i, z + k) in sea for i in (-1, 0, 1) for k in (-1, 0, 1)) > 3}
+    for x, z in sorted(sea):
+        for i in (-1, 0, 1):
+            for k in (-1, 0, 1):
+                if (x + i, z + k) not in sea and v.get(x + i, TOP, z + k) != WATER: v.b[x + i, TOP, z + k] = CONC
+        deep = all((x + i, z + k) in sea for i in range(-2, 3) for k in range(-2, 3)); v.b[x, TOP, z] = WATER; v.b[x, TOP - 1, z] = WATER if deep else CONC
+        if deep: v.b[x, TOP - 2, z] = CONC
     for a in ((-27, -4, 6, 5, 4), (-31, 3, 4, 3, 5), (27, 0, 5, 4, 6), (30, -8, 4, 6, 3), (-22, 9, 3, 2, 2), (23, 11, 3, 2, 2)): rock(v, *a)
     for x, z, q in ((-22, -15, 3), (21, -16, 3), (-31, -14, 2), (31, -18, 3)): v.crater(x, z, q)
     for x, z in ((-20, -22), (-7, -23), (7, -23), (20, -22), (-33, -9), (33, 9)): stakes(v, x, z)
