@@ -12366,7 +12366,7 @@ hash = "fde7e3f8c446c9f40e1bba639cee623deecab0e312ece522c93a1b18e3da64f9"
 
 [[files]]
 file = "kubejs/client_scripts/dune_music.js"
-hash = "3228b7236dbc66db3a441d1e6a29c5fc3657f07b255208107c27362897b9ce21"
+hash = "e1a6c342bb80f941ff0b04d85944b1b4c303af3c20f97485874dbc579846b89e"
 
 [[files]]
 file = "kubejs/client_scripts/dune_styles.js"
@@ -14606,7 +14606,7 @@ hash = "4b8121d8409e905c4c4d8974fe5920cf3df11f26f82c8bd12b6f9cfd44c5c652"
 
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"
-hash = "38fc9d818c1eb368bafd45fb2648e9c434e45b01f791914b924161b7a3465b1f"
+hash = "abeff416f24de76a3520912a2478591a58ac141043131e4e17d0ef912c37c9ca"
 
 [[files]]
 file = "kubejs/server_scripts/dune_harvest.js"
@@ -14630,7 +14630,7 @@ hash = "e638e2c21fe2ac4ad6eb91455b3cdcad2960adc89f6d0f25af11132cf8c02034"
 
 [[files]]
 file = "kubejs/server_scripts/dune_imperium.js"
-hash = "7d217d6633dc450ee5c34642b068ffda06f0d1437036dd413df51d5638f6a02a"
+hash = "579d1b326deefae249a7d338bb6491289409c081cdd087297210b05ddfeace29"
 
 [[files]]
 file = "kubejs/server_scripts/dune_landing.js"
@@ -14638,7 +14638,7 @@ hash = "3528a02c5705c00159b35d714b675346ce895c8958e63779affce41316198a93"
 
 [[files]]
 file = "kubejs/server_scripts/dune_music.js"
-hash = "4cd12eba86fa7f5486bcbbeb77f0755991358c3c9e9fba24c2cc841a330782c1"
+hash = "dcab4a20aa0076f0267ac1ecb3bd7b4b61dc06826c4c09f0b552fa7eea2214ff"
 
 [[files]]
 file = "kubejs/server_scripts/dune_npcs.js"
@@ -14710,7 +14710,7 @@ hash = "7a3e6a2c03674688436477499be001c959c5ccd3215ee43ceaf63caa14e91cd6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voyages.js"
-hash = "3ea48ff84fa35d123b841c69b5f6ae33b9366205f61b8c13058993dfa3e2c785"
+hash = "854d7adfd09d6df3b7f9d39bf8387dd6b6b3d002e5e548c1482c49012969d211"
 
 [[files]]
 file = "kubejs/server_scripts/dune_war.js"
