@@ -1,0 +1,13 @@
+{
+  "structure": "dune:block_frigate_smugglers",
+  "helm": [7, 5, 3],
+  "pilot_seat": [7, 5, 4],
+  "speed": 14.0,
+  "acceleration": 2.5,
+  "climb": 5.0,
+  "descend": 5.0,
+  "turn": 24.0,
+  "tank": 72000,
+  "burn": 1.6,
+  "house": "smugglers"
+}

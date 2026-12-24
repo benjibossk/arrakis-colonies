@@ -1,0 +1,16 @@
+{
+ "name": "Mando",
+ "icon": "minecraft:lever",
+ "category": "dune:coop",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Conecta el mando: no hay nada que ajustar.$(br2)Stick izquierdo: moverse. Stick derecho: mirar. A: saltar. LT: usar. RT: atacar. Y: inventario. L3: correr. R3: agacharse.$(br2)$(l)B$(): escudo."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Cruceta derecha$(): rueda con misiones, mapa, habilidades, accesorios, salud.$(br2)¿Un menú no responde? View (Back) muestra un cursor.$(br2)Vehículos: A sube, mantén L3 para bajar, R3 para salir."
+  }
+ ]
+}

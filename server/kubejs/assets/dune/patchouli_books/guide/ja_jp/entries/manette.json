@@ -1,0 +1,16 @@
+{
+ "name": "ゲームパッド",
+ "icon": "minecraft:lever",
+ "category": "dune:coop",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "パッドをつなぐだけで、設定は不要です。$(br2)左スティック:移動。右スティック:視点。A:ジャンプ。LT:使う。RT:攻撃。Y:持ち物。L3:走る。R3:しゃがむ。$(br2)$(l)B$():シールド。"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)十字キー右$():クエスト、地図、スキル、アクセサリー、体調のホイール。$(br2)メニューが反応しないときは View (Back) でカーソル表示。$(br2)乗り物:Aで上昇、L3長押しで下降、R3で降りる。"
+  }
+ ]
+}

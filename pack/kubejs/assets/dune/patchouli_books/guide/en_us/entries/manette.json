@@ -1,0 +1,16 @@
+{
+ "name": "Gamepad",
+ "icon": "minecraft:lever",
+ "category": "dune:coop",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Plug the pad in: nothing to set.$(br2)Left stick: move. Right stick: look. A: jump. LT: use. RT: attack. Y: inventory. L3: run. R3: sneak.$(br2)$(l)B$(): shield on or off."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)D-pad right$(): wheel with quests, map, skills, accessories, body health.$(br2)Menu not reacting? Press View (Back) for a cursor.$(br2)Vehicles: A climbs, hold L3 to descend, R3 gets out."
+  }
+ ]
+}

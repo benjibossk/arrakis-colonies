@@ -31,6 +31,21 @@ public final class SandEffects {
         if (dust) send(level, DUST, pos.x, y + 2 * scale, pos.z, (int) (40 * scale), 3.5 * scale, 2 * scale, 0);
     }
 
+    /** One tick of the wave a worm pushes and the trail it leaves while it swims half out of the sand. */
+    public static void wake(ServerLevel level, Vec3 head, Vec3 way, float scale) {
+        Vec3 side = new Vec3(-way.z, 0, way.x);
+        for (int i = -2; i <= 2; i++) {
+            // a bow wave: the further aside, the further back
+            Vec3 at = head.add(way.scale((6 - 3.5 * Math.abs(i)) * scale)).add(side.scale(2.3 * i * scale));
+            BlockPos ground = surface(level, at, 12);
+            BlockState sand = level.getBlockState(ground);
+            if (sand.isAir()) continue;
+            double y = ground.getY() + 1.1;
+            send(level, new BlockParticleOption(ParticleTypes.DUST_PILLAR, sand), at.x, y, at.z, (int) (5 * scale) + 1, 0.8 * scale, 0.2, 0.25);
+            if (i % 2 == 0) send(level, DUST, at.x, y + scale, at.z, 2, 1.2 * scale, 0.6 * scale, 0);
+        }
+    }
+
     /** One tick of the spiral that closes on the spot the worm will strike. */
     public static void sinkHole(ServerLevel level, Vec3 pos, int ticksLeft, float scale) {
         double size = 2 * scale * ticksLeft / 30.0;

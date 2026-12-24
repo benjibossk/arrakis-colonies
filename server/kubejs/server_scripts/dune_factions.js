@@ -416,6 +416,7 @@ function lrAdd(p, obj, n) {
   if (prog >= goal) {
     d.putBoolean('lr_done', true)
     s.players.forEach(q => q.tell(TR('landsraad.done', TR('landsraad.obj.' + o.id)).color('gold')))
+    s.players.forEach(q => musicMoment(q, 'council'))
     let owed = d.getCompound('lr_owed')
     who.getAllKeys().forEach(name => {
       const q = playerNamed(s, name)

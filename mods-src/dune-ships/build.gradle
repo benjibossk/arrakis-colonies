@@ -1,0 +1,69 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = '1.0.0'
+group = 'fr.dune.ships'
+
+base {
+    archivesName = 'dune-ships'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+configurations {
+    sableJar
+}
+
+neoForge {
+    version = '21.1.268'
+
+    mods {
+        dune_ships {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// Sable keeps its maths classes in a nested jar: take it out to compile against it
+def nestedSable = tasks.register('nestedSable', Copy) {
+    from({ zipTree(configurations.sableJar.singleFile) }) {
+        include 'META-INF/jarjar/sable-companion-common-*.jar'
+        eachFile { path = name }
+    }
+    includeEmptyDirs = false
+    into layout.buildDirectory.dir('nested-sable')
+}
+
+dependencies {
+    // Sable 2.0.6, the version of the pack; a library here, never shipped in our jar
+    sableJar 'maven.modrinth:T9PomCSv:fg9dTRz9'
+    compileOnly 'maven.modrinth:T9PomCSv:fg9dTRz9'
+    compileOnly fileTree(layout.buildDirectory.dir('nested-sable')) {
+        include '*.jar'
+        builtBy nestedSable
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// ship the licence texts inside the jar
+tasks.named('jar') {
+    from('../../LICENSE')
+    from('../../LICENSE-ASSETS')
+}

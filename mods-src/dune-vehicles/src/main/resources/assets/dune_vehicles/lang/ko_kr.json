@@ -10,7 +10,7 @@
  "hud.dune_vehicles.speed": "%s km/h",
  "hud.dune_vehicles.hull": "선체 %s%%",
  "hud.dune_vehicles.no_fuel": "연료 없음: 석탄, 블레이즈 가루 또는 스파이스를 들고 우클릭",
- "hud.dune_vehicles.flight_help": "%s: 상승, %s: 하강",
+ "hud.dune_vehicles.flight_help": "%s: 상승, %s: 하강 (패드: A / L3)",
  "message.dune_vehicles.fuel": "연료: %s%%",
  "tooltip.dune_vehicles.fuel": "연료: %s%%",
  "tooltip.dune_vehicles.use": "땅에 사용해 배치합니다. 부수면 회수합니다.",

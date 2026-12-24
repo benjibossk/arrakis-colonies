@@ -122,6 +122,7 @@ Part of this project (code, scripts, configuration, translations, textures, 3D s
 
 - Code and scripts: GPL-3.0. Original assets: CC BY-SA 4.0.
 - **Music:** generated with Suno (AI) for this pack. It is not covered by the CC BY-SA licence above.
+- **NPC voices:** AI-generated with ElevenLabs. They are not covered by the CC BY-SA licence above.
 - Every mod in the pack belongs to its authors and keeps its own licence. The full list is on the pack's dependencies page.
 - **DuneCraft** is All Rights Reserved. Many thanks to its author. The pack lists it as a dependency, so the CurseForge App downloads it from [its own page](https://www.curseforge.com/minecraft/mc-mods/dune-minecraft-mod); we do not redistribute it.
 - **Dune - Sandworms** is our modified fork, under GPL-3.0, of [Desert Behemoths: Sandworms!](https://github.com/frozenhamburgers/desert-behemoths-sandworms) by frozenhamburgers and JellyCarbonara. They made the worm, its movement, models and sounds; they neither made nor support our version. [Source and list of changes](https://github.com/benjibossk/arrakis-colonies/tree/main/mods-src/dune-worms).

@@ -1,0 +1,16 @@
+{
+ "name": "Gamepad",
+ "icon": "minecraft:lever",
+ "category": "dune:coop",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Collega il gamepad: niente da regolare.$(br2)Levetta sinistra: muoversi. Levetta destra: guardare. A: saltare. LT: usare. RT: attaccare. Y: inventario. L3: correre. R3: accovacciarsi.$(br2)$(l)B$(): scudo."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Croce destra$(): ruota con missioni, mappa, abilità, accessori, salute.$(br2)Un menu non risponde? View (Back) mostra un cursore.$(br2)Veicoli: A sale, tieni L3 per scendere, R3 per uscire."
+  }
+ ]
+}

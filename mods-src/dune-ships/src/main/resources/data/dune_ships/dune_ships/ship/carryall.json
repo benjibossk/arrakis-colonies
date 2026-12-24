@@ -1,0 +1,12 @@
+{
+  "structure": "dune:block_carryall",
+  "helm": [19, 7, 4],
+  "pilot_seat": [19, 7, 5],
+  "speed": 9.0,
+  "acceleration": 2.0,
+  "climb": 3.5,
+  "descend": 3.5,
+  "turn": 20.0,
+  "tank": 72000,
+  "burn": 2.0
+}

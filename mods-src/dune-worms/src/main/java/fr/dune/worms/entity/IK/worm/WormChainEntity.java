@@ -9,6 +9,7 @@ import fr.dune.worms.entity.IK.physics.WormControlPoint;
 import fr.dune.worms.entity.IK.physics.WormPhysics;
 import fr.dune.worms.entity.ModEntities;
 import fr.dune.worms.helper.SandEffects;
+import fr.dune.worms.helper.SandSink;
 import fr.dune.worms.item.ModItems;
 import fr.dune.worms.network.ShakePayload;
 import fr.dune.worms.sound.ModSounds;
@@ -32,6 +33,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
@@ -66,6 +68,8 @@ public class WormChainEntity extends AbstractWormController {
     private int discardTimer = 0;
     private int noTargetEscapeTimer = 0;
     private boolean escaping = false;
+    /** Coming from afar, half out of the sand. */
+    private boolean surfacing = false;
     private int noPlayerDiscardTimer = 0;
     private boolean isChasing = false;
     public int dmgTaken = 0;
@@ -201,6 +205,76 @@ public class WormChainEntity extends AbstractWormController {
         return 20 * Math.max(1, getWormSize().scale);
     }
 
+    /** How far from its target the worm dives. */
+    private double diveDistance() {
+        return 60 * Math.max(1, Math.sqrt(getWormSize().scale));
+    }
+
+    /**
+     * From afar the worm swims half out of the sand, straight at its target, then dives to strike from below.
+     * Returns false when it is close enough for the usual hunt.
+     */
+    private boolean surfaceApproach(Vec3 targetPos) {
+        Vec3 way = targetPos.subtract(head.position()).multiply(1, 0, 1);
+        double dist = way.length();
+        if (!surfacing) {
+            if (dist < 1.5 * diveDistance() || !ServerConfigs.SURFACE_APPROACH.get() || head.getY() > groundY(head.position()) + 2) return false;
+            surfacing = true;
+        }
+        if (dist < diveDistance()) {
+            surfacing = false;
+            isChasing = false;
+            goal = targetPos;
+            // no control until it is deep enough, exactly as after a strike
+            stage = 1;
+            targetV = new Vec3(targetV.x, Math.min(targetV.y, -0.15), targetV.z);
+            Vec3 plume = head.position();
+            startBurst(new Vec3(plume.x, groundY(plume), plume.z));
+            playSound(ModSounds.WORM_LAND.get(), 10f * getWormSize().shakeRange / 100f, getWormSize().pitch);
+            target = head.position().add(targetV);
+            return true;
+        }
+        WormSize size = getWormSize();
+        way = way.scale(1 / dist);
+        Vec3 front = head.position().add(way.scale(14 * size.scale));
+        boolean open = openSand(head.position()) && openSand(front) && openSand(head.position().add(way.scale(28 * size.scale)));
+        double ground = Math.max(groundY(head.position()), groundY(front) - 2 * size.scale);
+        // under a village or a rock it goes deep, elsewhere half of its body shows, with a slow swell
+        double height = open ? ground + (0.4 + 0.9 * Math.sin(tickCount * 0.09)) * size.scale : ground - 12 * size.scale;
+        double climb = Mth.clamp((height - head.getY()) * 0.12, -0.45, 0.4);
+        double speed = 0.65 * size.speed;
+        targetV = new Vec3(Mth.lerp(0.12, targetV.x, way.x * speed), Mth.lerp(0.25, targetV.y, climb), Mth.lerp(0.12, targetV.z, way.z * speed));
+        target = head.position().add(targetV);
+        vulnerable = true;
+        if (open && Math.abs(height - head.getY()) < 4 * size.scale) {
+            SandEffects.wake((ServerLevel) level(), head.position(), way, size.scale);
+            if (tickCount % 30 == 0) head.playSound(ModSounds.WORM_BURROW.get(), 6f * size.shakeRange / 100f, 0.8f * size.pitch);
+        }
+        return true;
+    }
+
+    /** Height of the ground there, or of the head where nothing is loaded. */
+    private double groundY(Vec3 pos) {
+        BlockPos at = BlockPos.containing(pos);
+        if (!SandSink.loaded((ServerLevel) level(), at.getX() >> 4, at.getZ() >> 4)) return head.getY();
+        return level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ());
+    }
+
+    private boolean openSand(Vec3 pos) {
+        BlockPos at = BlockPos.containing(pos);
+        if (!SandSink.loaded((ServerLevel) level(), at.getX() >> 4, at.getZ() >> 4)) return false;
+        int reach = Math.max(3, Math.round(4 * getWormSize().scale));
+        for (int dx = -reach; dx <= reach; dx += reach) {
+            for (int dz = -reach; dz <= reach; dz += reach) {
+                int x = at.getX() + dx, z = at.getZ() + dz;
+                if (!SandSink.loaded((ServerLevel) level(), x >> 4, z >> 4)) return false;
+                BlockPos top = new BlockPos(x, level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
+                if (!SandSink.isSand(level().getBlockState(top))) return false;
+            }
+        }
+        return true;
+    }
+
     private void dolphinBehavior() {
         Vec3 targetedObjectPos = getTargetedObjectPos();
         if(!isChasing) {
@@ -265,6 +339,11 @@ public class WormChainEntity extends AbstractWormController {
                 } else soundFrequencyCount++;
             }
         }
+        // swimming half out of the sand is neither a breach nor a landing
+        if(surfacing) {
+            breaching = false;
+            return;
+        }
         // breaching vfx
         if(!breaching && predictBreach(this.level(), head)) {
             breaching = true;
@@ -296,6 +375,7 @@ public class WormChainEntity extends AbstractWormController {
                 target = head.position().add(targetV);
                 return;
             }
+            if (stage == 0 && surfaceApproach(targetedObjectPos)) return;
             if (head.position().subtract(targetedObjectPos).horizontalDistance() > 2.5 * stride()) {
                 dolphinBehavior();
             }
@@ -605,6 +685,7 @@ public class WormChainEntity extends AbstractWormController {
         if (rippleCooldown > 0) return;
         rippleCooldown = 10;
         ripples.add(new Ripple(pos));
+        SandSink.get((ServerLevel) this.level()).open((ServerLevel) this.level(), pos, getWormSize().scale);
     }
 
     private static final class Ripple {

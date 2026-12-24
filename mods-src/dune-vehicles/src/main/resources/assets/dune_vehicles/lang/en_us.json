@@ -10,7 +10,7 @@
  "hud.dune_vehicles.speed": "%s km/h",
  "hud.dune_vehicles.hull": "Hull %s%%",
  "hud.dune_vehicles.no_fuel": "Out of fuel: right-click with coal, blaze powder or spice",
- "hud.dune_vehicles.flight_help": "%s: climb, %s: descend",
+ "hud.dune_vehicles.flight_help": "%s: climb, %s: descend (gamepad: A / L3)",
  "message.dune_vehicles.fuel": "Fuel: %s%%",
  "tooltip.dune_vehicles.fuel": "Fuel: %s%%",
  "tooltip.dune_vehicles.use": "Use on the ground to deploy. Break it to pick it up.",

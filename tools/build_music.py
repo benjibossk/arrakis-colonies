@@ -22,6 +22,9 @@ TRACKS = {
     7: ('arrakis_day', -22), 8: ('arrakis_night', -22), 9: ('caladan', -22), 10: ('giedi_prime', -22), 11: ('kaitain', -22),
     12: ('menu', -18), 13: ('worm', -16), 14: ('ride', -17), 15: ('combat', -18), 16: ('trance', -20),
     17: ('victory', -18), 18: ('defeat', -20), 19: ('building', -22),
+    20: ('storm', -18), 21: ('credits', -18),
+    22: ('sietch', -22), 23: ('arrakeen', -22), 24: ('salusa_secundus', -22), 25: ('wallach_ix', -22), 26: ('voyage', -20),
+    27: ('harvest', -19), 28: ('flight', -18), 29: ('duel', -18), 30: ('funeral', -20), 31: ('council', -20),
 }
 
 
