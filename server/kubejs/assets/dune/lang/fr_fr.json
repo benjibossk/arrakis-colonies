@@ -640,5 +640,7 @@
   "dune.story.step": "Progrès dans l'histoire de %s : le but suprême se rapproche de %s points.",
   "dune.story.trance": "L'épice vous ouvre les yeux. Restez en vie et sans dormir cinq minutes.",
   "dune.story.trance_lost": "La transe est rompue. Mangez une autre ration épicée à la tombée de la nuit pour réessayer.",
-  "dune.harvest.schematic": "Dans les affaires de l'équipage, vous trouvez le schéma de la moissonneuse."
+  "dune.harvest.schematic": "Dans les affaires de l'équipage, vous trouvez le schéma de la moissonneuse.",
+  "dune.oath.claim": "Le serment est coché, mais tu ne l'as pas encore prêté. Ouvre ta Maison dans le livre de quêtes et clique sur la bannière sous Récompenses.",
+  "dune.oath.open": "[Ouvrir le livre]"
 }

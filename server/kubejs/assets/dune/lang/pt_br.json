@@ -640,5 +640,7 @@
   "dune.story.step": "%s: a história avança. Pontos de avanço rumo ao objetivo: %s.",
   "dune.story.trance": "A especiaria abre os seus olhos. Fique com vida e sem dormir por cinco minutos.",
   "dune.story.trance_lost": "O transe foi quebrado. Coma outra ração com especiaria ao anoitecer para tentar de novo.",
-  "dune.harvest.schematic": "Entre as coisas da tripulação você encontra o esquema da colheitadeira."
+  "dune.harvest.schematic": "Entre as coisas da tripulação você encontra o esquema da colheitadeira.",
+  "dune.oath.claim": "O juramento está marcado, mas você ainda não jurou. Abra sua Casa no livro de missões e clique no estandarte em Recompensas.",
+  "dune.oath.open": "[Abrir o livro]"
 }

@@ -640,5 +640,7 @@
   "dune.story.step": "The story of %s moves forward: %s points closer to the supreme aim.",
   "dune.story.trance": "The spice opens your eyes. Stay awake and alive for five minutes.",
   "dune.story.trance_lost": "The trance is broken. Eat another spiced ration at nightfall to try again.",
-  "dune.harvest.schematic": "Among the belongings of the crew you find the schematic of the harvester."
+  "dune.harvest.schematic": "Among the belongings of the crew you find the schematic of the harvester.",
+  "dune.oath.claim": "The oath is ticked, but you have not sworn yet. Open your House in the quest book and click the banner under Rewards.",
+  "dune.oath.open": "[Open the book]"
 }

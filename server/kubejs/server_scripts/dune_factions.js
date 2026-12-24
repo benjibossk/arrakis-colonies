@@ -295,6 +295,59 @@ function serment(p, f) {
   return 1
 }
 
+// Ticking the oath in the book is not claiming its reward, and new players stop at the tick.
+// Alone in their team, the tick itself swears. In a shared team the tick belongs to everyone, so each
+// player still claims the banner: the chat says so. Only a tick seen live counts (same team, not done
+// two seconds earlier): an oath inherited from a team someone just left never swears for them.
+const oathSeen = {}   // uuid -> { team, done }
+let oathError = ''
+function oathQuests() {
+  const found = {}
+  StoryQuests.INSTANCE.getAllTasks().forEach(t => { // dune_story.js
+    const id = String(t.getQuest().getCodeString())
+    Object.keys(QUEST_IDS).forEach(f => { if (QUEST_IDS[f] === id) found[f] = t.getQuest() })
+  })
+  return found
+}
+function aloneInTeam(p) {
+  const api = FactionTeams.api()
+  if (!api.isManagerLoaded()) return false
+  const team = api.getManager().getTeamForPlayerID(p.uuid)
+  return team.isPresent() && Number(team.get().getMembers().size()) === 1
+}
+function watchOath(p, quests, tick) {
+  const data = StoryTeam.get(p), key = String(p.uuid), team = String(data.getTeamId())
+  const done = Object.keys(quests).filter(f => data.isCompleted(quests[f]))
+  const before = oathSeen[key]
+  const same = before && before.team === team
+  const fresh = same ? done.filter(f => before.done.indexOf(f) < 0) : []
+  const last = same ? before.told : -99999
+  oathSeen[key] = { team: team, done: done, told: last }
+  if (fresh.length && aloneInTeam(p)) {
+    fresh.forEach(f => serment(p, f)) // a second House is refused and its quest reset
+    return
+  }
+  if (getFaction(p) || !done.length || tick - last < 1200) return
+  oathSeen[key].told = tick
+  const open = Object.assign(TO('oath.open'), { color: 'aqua', underlined: true })
+  open.clickEvent = { action: 'run_command', value: '/ftbquests open_book' }
+  dvTellraw(p.server, p, [Object.assign(TO('oath.claim'), { color: 'gold' }), ' ', open]) // dune_voyages.js
+}
+function watchOaths(server, tick) {
+  const quests = oathQuests()
+  server.players.forEach(p => watchOath(p, quests, tick))
+}
+ServerEvents.tick(e => {
+  const tick = e.server.getTickCount()
+  if (tick % 40 !== 17 || e.server.players.isEmpty()) return
+  try {
+    watchOaths(e.server, tick)
+  } catch (err) {
+    if (oathError !== String(err)) console.error('[dune] oath watch: ' + err)
+    oathError = String(err)
+  }
+})
+
 ServerEvents.commandRegistry(e => {
   const { commands: C, arguments: A } = e
   e.register(C.literal('dune_serment').requires(s => s.hasPermission(2))

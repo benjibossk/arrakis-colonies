@@ -640,5 +640,7 @@
   "dune.story.step": "%s的故事向前推进，其目标推进了%s点。",
   "dune.story.trance": "香料让你睁开双眼。五分钟内不要入睡，活下去。",
   "dune.story.trance_lost": "迷醉中断了。入夜时再吃一份香料口粮重试。",
-  "dune.harvest.schematic": "你在机组的物品中找到了采集机的图纸。"
+  "dune.harvest.schematic": "你在机组的物品中找到了采集机的图纸。",
+  "dune.oath.claim": "誓言已勾选，但你尚未立誓。请在任务书中打开你的家族，点击奖励下方的旗帜。",
+  "dune.oath.open": "[打开任务书]"
 }

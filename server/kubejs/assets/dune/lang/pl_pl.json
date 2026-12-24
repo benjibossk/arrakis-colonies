@@ -640,5 +640,7 @@
   "dune.story.step": "%s: historia toczy się dalej. Postęp celu (punkty): %s.",
   "dune.story.trance": "Przyprawa otwiera ci oczy. Przeżyj pięć minut bez snu.",
   "dune.story.trance_lost": "Trans przerwany. Zjedz kolejną przyprawioną rację o zmroku, by spróbować ponownie.",
-  "dune.harvest.schematic": "Wśród rzeczy załogi znajdujesz schemat żniwiarki."
+  "dune.harvest.schematic": "Wśród rzeczy załogi znajdujesz schemat żniwiarki.",
+  "dune.oath.claim": "Przysięga jest zaznaczona, ale jeszcze nie złożona. Otwórz swój Ród w księdze zadań i kliknij sztandar w Nagrodach.",
+  "dune.oath.open": "[Otwórz księgę]"
 }

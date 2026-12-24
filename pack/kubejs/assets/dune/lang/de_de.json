@@ -640,5 +640,7 @@
   "dune.story.step": "%s: Die Geschichte geht voran. Fortschritt zum Ziel: %s Punkte.",
   "dune.story.trance": "Das Gewürz öffnet dir die Augen. Bleib fünf Minuten wach und am Leben.",
   "dune.story.trance_lost": "Die Trance ist gebrochen. Iss bei Einbruch der Nacht eine weitere Gewürzration, um es erneut zu versuchen.",
-  "dune.harvest.schematic": "In den Sachen der Besatzung findest du den Bauplan der Erntemaschine."
+  "dune.harvest.schematic": "In den Sachen der Besatzung findest du den Bauplan der Erntemaschine.",
+  "dune.oath.claim": "Der Eid ist abgehakt, aber du hast noch nicht geschworen. Öffne dein Haus im Questbuch und klicke auf das Banner unter Belohnungen.",
+  "dune.oath.open": "[Buch öffnen]"
 }

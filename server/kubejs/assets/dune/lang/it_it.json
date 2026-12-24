@@ -640,5 +640,7 @@
   "dune.story.step": "%s: la storia avanza. Punti di avanzamento verso l'obiettivo: %s.",
   "dune.story.trance": "La spezia ti apre gli occhi. Resta in vita e senza dormire per cinque minuti.",
   "dune.story.trance_lost": "La trance è spezzata. Mangia un'altra razione speziata al calar della notte per riprovare.",
-  "dune.harvest.schematic": "Tra le cose dell'equipaggio trovi lo schema della mietitrice."
+  "dune.harvest.schematic": "Tra le cose dell'equipaggio trovi lo schema della mietitrice.",
+  "dune.oath.claim": "Il giuramento è spuntato, ma non hai ancora giurato. Apri la tua Casa nel libro delle missioni e clicca sullo stendardo sotto Ricompense.",
+  "dune.oath.open": "[Apri il libro]"
 }
