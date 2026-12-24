@@ -485,7 +485,7 @@ const CAMP_PECHEUR = 'summon minecraft:villager ~ ~ ~ {CustomName:\'{"translate"
 // marker tag -> message and colour, for the sites of the other planets
 const CAMP_SITES = [['caladan_hameau', 'hamlet', 'aqua'], ['caladan_fort', 'keep', 'aqua'], ['giedi_usine', 'factory', 'red'], ['kaitain_pavillon', 'pavilion', 'gold'],
   ['alia_temple', 'temple', 'gold'], ['fremen_ruins', 'ruins', 'gold'], ['imperial_keep', 'imperial_keep', 'gold'], ['veterans_district', 'veterans', 'gold'], ['giedi_arene', 'arena', 'red'], ['kaitain_theatre', 'theatre', 'gold'],
-  ['salusa_parade', 'parade', 'gold'], ['salusa_prison', 'prison', 'red'], ['wallach_school', 'school', 'light_purple'],
+  ['salusa_parade', 'parade', 'gold'], ['salusa_prison', 'prison', 'red'], ['wallach_school', 'school', 'light_purple'], ['wallach_domes', 'domes', 'light_purple'],
   ['harkonnen_moissonneuse', 'harvester', 'red'], ['smuggler_harvester', 'smuggler_harvester', 'dark_aqua'],
   ['atreides_thopter', 'thopter_atreides', 'green'], ['harkonnen_thopter', 'thopter_harkonnen', 'red'], ['smuggler_thopter', 'thopter_smugglers', 'dark_aqua']]
 ServerEvents.tick(e => {
@@ -514,7 +514,8 @@ ServerEvents.tick(e => {
     s.runCommandSilent(`${at}scavenger] at @s run summon dune_creatures:brigand ~ ~ ~ {PersistenceRequired:1b}`)
     s.runCommandSilent(`${at}laza_tiger] at @s run summon dune_creatures:laza_tiger ~ ~ ~ {PersistenceRequired:1b}`)
     // the Sisters of the Mother School on Wallach IX
-    ;[['bg_mother', 'reverend_mother'], ['bg_sister,sort=nearest,limit=3', 'sister_a'], ['bg_sister,sort=furthest,limit=3', 'sister_b']].forEach(l =>
+    s.runCommandSilent(`${at}bg_sister,sort=nearest,limit=3] run tag @s add bg_unveiled`)   // a mark, so that no Sister stands on another when some markers are out of range
+    ;[['bg_mother', 'reverend_mother'], ['bg_sister,tag=bg_unveiled', 'sister_a'], ['bg_sister,tag=!bg_unveiled', 'sister_b']].forEach(l =>
       s.runCommandSilent(`${at}${l[0]}] at @s run easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${l[1]}.npc.snbt ~ ~ ~`))
     // the Reverend Mother faces the hall, not the wall behind her seat
     s.runCommandSilent(`${at}bg_mother] at @s run tp @e[tag=dune_npc_reverend_mother,distance=..2] ~ ~ ~ ~180 0`)

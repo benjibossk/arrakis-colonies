@@ -1,0 +1,25 @@
+{
+ "structures": [
+  {
+   "structure": "dune:wallach_domes",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 30,
+  "separation": 13,
+  "salt": 51022,
+  "clear_of": [
+   {
+    "set": "dune:wallach_school",
+    "chunks": 8
+   }
+  ],
+  "ground": {
+   "radius": 44,
+   "max_rise": 12,
+   "min_y": 64
+  }
+ }
+}
