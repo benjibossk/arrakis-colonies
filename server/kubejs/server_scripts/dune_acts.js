@@ -111,7 +111,10 @@ function actSoldiers(s, level, x, y, z, far, list, chief) {
   }
   list.forEach(l => { for (let i = 0; i < l[1]; i++) put(garde(l[0], '~ ~ ~', tags, i % 3 == 2)) })
   if (chief) put(capitaine(chief, '~ ~ ~', tags))
-  return level.getEntities().filter(en => en.getTags().contains(mark))
+  // a list of the script: concat() refuses the Java list the level gives
+  const came = []
+  level.getEntities().forEach(en => { if (en.getTags().contains(mark)) came.push(en) })
+  return came
 }
 function actSiegeOf(level, x, z) {
   return Object.keys(actSieges).find(id => actSieges[id].dim == String(level.dimension) && Math.hypot(actSieges[id].x - x, actSieges[id].z - z) < 96)
@@ -187,9 +190,9 @@ function actSiegeTick(s, id) {
     let to = near[0]
     near.forEach(q => { if (en.distanceToSqr(q) < en.distanceToSqr(to)) to = q })
     if (k.tree && i % 2 == 0 && en.distanceToSqr(to) > 36) {
-      en.setTarget(null)
+      foeAim(en, null)
       en.getNavigation().moveTo(g.x + 0.5, g.y, g.z + 0.5, 1)
-    } else en.setTarget(to)
+    } else foeAim(en, to)
     if (g.time > 45) en.setGlowing(true) // nobody has to look for the last one
   })
   s.runCommandSilent(`bossbar set ${actBar(id)} value ${k.tree ? Math.max(0, g.life) : k.waves.length - g.wave + 1}`)
@@ -226,6 +229,12 @@ function actKit(s, p) {
 }
 
 // ---------- Fremen: the first green land ----------
+// The sapling of dunemm grows on rocksand alone and says nothing elsewhere
+BlockEvents.rightClicked(e => {
+  const p = e.player
+  if (String(e.hand) != 'MAIN_HAND' || String(e.item.id) != 'dunemm:mesquite_sapling' || String(e.block.id) == 'dunemm:rocksand') return
+  if (getFaction(p) == 'fremen' && storyOnArrakis(p) && actOpen(p)) p.tell(TR('act.garden.soil').color('yellow'))
+})
 BlockEvents.placed('dunemm:mesquite_sapling', e => {
   const p = e.player
   if (p == null || getFaction(p) != 'fremen' || !storyOnArrakis(p) || !actOpen(p)) return
@@ -312,7 +321,7 @@ function actCargoTick(s, id) {
   c.hunt = ACT_CARGO_HUNT
   if (c.foes.length > 3 || p.isPassenger()) return // nobody drops on a ship in flight; the next patrol comes later
   c.foes = c.foes.concat(actSoldiers(s, p.level, p.x, p.y, p.z, 22, [['harkonnen', 3]], ''))
-  c.foes.forEach(en => en.setTarget(p))
+  c.foes.forEach(en => foeAim(en, p))
   if (c.foes.length > 0) p.tell(TR('act.cargo.hunt').color('red'))
 }
 function actCargoPay(s, p) {
@@ -356,7 +365,7 @@ function actAgonyClear(s, p) {
 function actAgonyDie(s, p) {
   actAgonyClear(s, p)
   p.tell(TR('act.agony.lost').color('red'))
-  s.runCommandSilent(`damage ${p.username} 1000 minecraft:indirect_magic`)
+  s.runCommandSilent(`damage ${p.username} 1000 minecraft:magic`)
 }
 function actAgonyAnswer(s, p, n) {
   const a = actAgonies[String(p.uuid)]

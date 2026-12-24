@@ -14,6 +14,13 @@ const DUELS = {
 }
 const duels = {}               // uuid of the player -> { key, foe, name, dim, x, y, z, last, won, after }
 
+// The raiders of MineColonies ignore the vanilla target: they strike whoever is first in their threat table
+function foeAim(en, prey) {
+  if (!en.getThreatTable) { en.setTarget(prey); return }
+  const table = en.getThreatTable(), now = table.getTargetMob()
+  if (now && (!prey || String(now.uuid) != String(prey.uuid))) table.removeCurrentTarget()
+  if (prey && (!now || String(now.uuid) != String(prey.uuid))) table.addThreat(prey, 20)
+}
 const duelBar = p => 'dune:duel_' + String(p.uuid)
 const duelOf = p => duels[String(p.uuid)]
 const duelIsFoe = en => en.getTags().contains('dune_duel')
@@ -56,7 +63,7 @@ function duelStart(s, p, key, won) {
   if (!foe) { console.error(`[dune] the opponent of the duel ${key} did not appear at ${spot.x} ${spot.y} ${spot.z}`); return false }
   duels[String(p.uuid)] = { key: key, foe: String(foe.uuid), ent: foe, name: String(p.username), dim: dim, x: p.x, y: p.y, z: p.z,
     last: [p.x, p.y, p.z], won: won }
-  foe.setTarget(p)
+  foeAim(foe, p)
   const bar = duelBar(p)
   s.runCommandSilent(`bossbar add ${bar} {"translate":"${k.name}","color":"${k.color}"}`)
   s.runCommandSilent(`bossbar set ${bar} max ${k.hp}`)
@@ -112,7 +119,7 @@ ServerEvents.tick(e => {
       p.setStatusMessage(TR('duel.ring').color('red'))
     } else if (far(p) < DUEL_RING - 0.5 && p.onGround()) d.last = [p.x, p.y, p.z]
     if (far(d.ent) > DUEL_RING + 1 || Math.abs(d.ent.y - p.y) > 6) d.ent.teleportTo(d.last[0], d.last[1], d.last[2])
-    if (t % 10 == 2) d.ent.setTarget(p)
+    if (t % 10 == 2) foeAim(d.ent, p)
     if (t % 20 == 2) duelRing(s, d)
     s.runCommandSilent(`bossbar set dune:duel_${id} value ${Math.max(0, Math.ceil(d.ent.getHealth()))}`)
   })
