@@ -19,7 +19,7 @@ from pathlib import Path
 
 API = "https://minecraft.curseforge.com/api"
 ROOT = Path(__file__).resolve().parent.parent
-WANTED = ("1.21.1", "NeoForge")
+WANTED = {"1.21.1": "minecraft-1-21", "NeoForge": "modloader"}  # version name -> slug of its type
 RELATIONS = {"embeddedLibrary", "incompatible", "optionalDependency", "requiredDependency", "tool"}
 
 
@@ -44,9 +44,10 @@ def call(url, key, data=None, content_type=None):
 
 def game_versions(key):
     versions = call(f"{API}/game/versions", key)
+    types = {t["id"]: t["slug"] for t in call(f"{API}/game/version-types", key)}
     found = {}
-    for name in WANTED:
-        ids = [v["id"] for v in versions if v["name"] == name]
+    for name, kind in WANTED.items():
+        ids = [v["id"] for v in versions if v["name"] == name and types.get(v["gameVersionTypeID"]) == kind]
         if len(ids) == 0:
             sys.exit(f"game version not found: {name}")
         found[name] = ids
