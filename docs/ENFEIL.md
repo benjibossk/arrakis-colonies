@@ -152,6 +152,17 @@ checks. This is a decision for the owner of the pack.
 `dune_war.js`. A sworn Fremen opens the attempt; friends from any House may join. PvP is
 off inside: cancel player against player in `EntityEvents.beforeHurt` for that dimension.
 
+### The tower moves
+
+One description of the preview footage ends with the tower floating right above the Fremen
+([Dune News Net](https://dunenewsnet.com/2026/07/dune-part-three-global-imax-fan-event/)). So it must not stand still:
+it rises out of the sand, then drifts slowly over the beach while its guns fire.
+
+- First choice: carry it with Sable, as the block ships are. To measure before anything else: the
+  tick time with five players, since the tower is far bigger than any ship.
+- If it is too heavy: a hollow shell for the moving part, and the full tower with its inside only once it has fallen.
+- Shield, gun markers and the place of the stone burner must follow the tower, not fixed positions.
+
 ### Turrets
 
 Do not use a real Create Big Cannons autocannon: its shells break blocks and 40 of them cost too much.
