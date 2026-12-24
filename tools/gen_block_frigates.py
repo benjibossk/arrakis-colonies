@@ -687,22 +687,29 @@ def troop():
     hull = inter(hexa, bow, aft)
     chev = lambda X, Y, Z: np.abs((Z + np.abs(Y - 9.5) * .8 + 3) % 8 - 4) - 1.0
     ribs = inter(grow(hull, 1.1), chev, plane(0, 0, -1, 11), plane(0, 0, 1, 17))
-    v.sculpt(union(hull, ribs), (-16, 0, -24, 17, 20, 24), lambda x, y, z: DARK, shell=1.0)
+    v.sculpt(union(hull, ribs), (-16, 0, -24, 17, 20, 24), lambda x, y, z: TUFF, shell=1.0)
     def coat(x, y, z, out):
         c = abs((z + .5 + abs(y + .5 - 9.5) * .8 + 3) % 8 - 4)
-        if -11 <= z <= 17 and c < 1.3: return TILE
-        if -11 <= z <= 17 and 1.3 <= c < 2.1 and 5 <= y <= 14: return COPPER
-        if z < -11 and abs(y - 9) < 1: return TILE
+        if -11 <= z <= 17 and c < 1.3: return DARK
+        if -11 <= z <= 17 and 1.3 <= c < 2.1 and 8 <= y <= 11 and out: return COPPER
+        if z < -11 and abs(y - 9) < 1: return DARK
         if z < -13 and y in (4, 5, 6, 7, 8) and abs(x) in (4, 5): return COPPER
         if z < -11 and 13 <= y <= 15 and abs(x) in (6, 7): return COPPER
-        if y >= 16 and abs(x) <= 2: return TILE
-        if y <= 3: return BLACK
+        if y >= 16 and abs(x) <= 2: return DARK
+        if y <= 3: return TILE
+        if z < -11: return TUFF if y > 13 or y < 5 else CTUFF                          # cut faces of the bow, each its own grey
+        if y <= 6: return DARK
+        if y >= 13: return CTUFF if (z + 40) % 9 else TUFF
+        if out and y == 9: return DARK
     v.paint(coat)
-    v.deck(4, D + 'industrial_iron_sheet_metal', DBRICK[0]); v.deck(8, M + 'deepslate_tiles', DBRICK[0]); v.deck(12, M + 'polished_deepslate', DBRICK[0])
+    v.deck(4, D + 'industrial_iron_sheet_metal', TBRICK[0]); v.deck(8, M + 'deepslate_tiles', TBRICK[0]); v.deck(12, M + 'polished_deepslate', TBRICK[0])
     v.ramp(0, 4, -15, 'north', 3, DARK, DARK[0], M + 'polished_blackstone_wall'); v.open = [(-6, 6, 0, 9, -28, -13)]
+    for x in range(-3, 4):                                             # lane from the ramp to the stairs
+        for z in range(-13, 12):
+            if v.get(x, 4, z) == D + 'industrial_iron_sheet_metal' and abs(x) == 3: v.set(x, 4, z, M + 'yellow_terracotta' if z % 3 else M + 'black_terracotta')
     v.flight(0, 4, 12, 'south', 1, DARK, D + 'industrial_iron_bars'); v.flight(0, 8, 9, 'north', 1, DARK, D + 'industrial_iron_bars')
     v.store(*[(x, 5, 15) for x in (-1, 0, 1)], *[(x, 9, 6) for x in (-1, 0, 1)])
-    v.wallz(-5, 8, DBRICK[0], ((0, 1),)); v.wallz(3, 12, DBRICK[0], ((0, 1),))
+    v.wallz(-5, 8, TBRICK[0], ((0, 1),)); v.wallz(3, 12, TBRICK[0], ((0, 1),))
     for x in range(-5, 6): v.bore(x, 14, -40, 'south', M + 'red_stained_glass', 4)
     v.station('Commander', 0, 13, -5, 'north', 'red'); v.station('Pilot', -2, 13, -8, 'north', 'black', st(DARK, 'south', 'top')); v.station('Copilot', 2, 13, -8, 'north', 'black', st(DARK, 'south', 'top'))
     v.station('Gunner port', -7, 9, -9, 'west', 'red'); v.station('Gunner starboard', 7, 9, -9, 'east', 'red')
