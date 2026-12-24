@@ -320,7 +320,7 @@ public class Install {
             problems.forEach(System.err::println);
             System.exit(1);
         }
-        if (!Files.exists(Path.of("libraries", "net", "neoforged", "neoforge", "@NEOFORGE@"))) {
+        if (!Files.exists(Path.of("libraries", "net", "neoforged", "neoforge", "@NEOFORGE@")) || !Files.exists(Path.of("run.sh"))) {
             Path installer = Path.of("neoforge-@NEOFORGE@-installer.jar");
             download("https://maven.neoforged.net/releases/net/neoforged/neoforge/@NEOFORGE@/" + installer, installer);
             String java = ProcessHandle.current().info().command().orElse("java");
