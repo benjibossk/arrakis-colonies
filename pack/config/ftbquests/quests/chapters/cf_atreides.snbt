@@ -52,7 +52,7 @@
 			id: "3777A45EDA08D365"
 			rewards: [
 				{ command: "/dune_rep {p} 15 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "1B9C5B4A080C73ED", permission_level: 2, silent: true, type: "command" }
-				{ id: "58AE4AAD98CD08C9", item: { count: 1, id: "sandworm_mod:thumper" }, type: "item" }
+				{ id: "58AE4AAD98CD08C9", item: { count: 1, id: "dune_worms:thumper" }, type: "item" }
 			]
 			tasks: [
 				{ consume_items: true, count: 8L, id: "7FBD2966F0DDC365", item: { count: 1, id: "dune:literjon" }, type: "item" }

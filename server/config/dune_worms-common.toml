@@ -1,0 +1,36 @@
+[sandworm]
+	#Value at which sandworm will spawn. Higher values mean the worm will take longer to spawn. Default 4000.
+	# Range: 1000 ~ 100000
+	max_wormsign = 4000
+	#Seconds after leaving a worm's range until another one can spawn. Default 120.
+	respawn_duration = 120
+	#Time til despawn in seconds when not targeting a survival player. Default 3 minutes.
+	despawn_duration = 180
+	#Amount of health the worm has. Upon depletion, drops a worm tooth and runs away. Default 300
+	Health = 300
+	"Explosion Damage" = 100
+	"Firework Damage" = 30
+	damage_multiplier = 1.0
+	head_multiplier = 2.0
+	default_spawning = true
+
+	#Chance of each worm size, as weights: 50 is twice as likely as 25. 0 removes a size.
+	[sandworm.size_weights]
+		small = 25
+		adult = 50
+		large = 20
+		giant = 5
+
+[trigger]
+	player_trigger_multiplier = 4
+	vehicle_trigger_multiplier = 4
+	#Our own vehicles raise the worm sign themselves (WormHook in dune-vehicles).
+	#Allowed Values: ALL, NONE, WHITELIST, BLACKLIST, BOTH
+	vehicle_trigger_mode = "BLACKLIST"
+	vehicle_blacklist = ["dune_vehicles:*"]
+	vehicle_whitelist = []
+	enable_warning_messages = false
+	enable_breach_smoke_particles = true
+
+[brewing]
+	worm_tooth_max_tier = 2

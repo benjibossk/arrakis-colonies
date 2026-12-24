@@ -16,7 +16,7 @@ const HOUSE_KITS = {
   harkonnen: [['minecraft:iron_ingot', 16], ['minecraft:coal', 8], ['dune:plasteel_sheet', 4]],
   smugglers: [['dune:solari', 30], ['minecraft:spyglass', 1], ['dunemm:spice', 8]],
   bene_gesserit: [['dune:literjon', 2], ['dunemm:spice', 4]],
-  fremen: [['dunemm:stillsuit_helmet', 1], ['dunemm:stillsuit_chestplate', 1], ['dunemm:stillsuit_leggings', 1], ['dunemm:stillsuit_boots', 1], ['sandworm_mod:thumper', 1]]
+  fremen: [['dunemm:stillsuit_helmet', 1], ['dunemm:stillsuit_chestplate', 1], ['dunemm:stillsuit_leggings', 1], ['dunemm:stillsuit_boots', 1], ['dune_worms:thumper', 1]]
 }
 const houseTraits = p => HOUSE_TRAITS[getFaction(p)] || HOUSE_NEUTRAL
 

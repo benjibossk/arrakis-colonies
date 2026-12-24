@@ -49,7 +49,7 @@ const IMM_SAFE_RADIUS = 64 // around the crash site, the common starting point
 const ImmColonies = Java.loadClass('com.minecolonies.api.colony.IColonyManager')
 const ImmClaims = Java.loadClass('dev.ftb.mods.ftbchunks.api.FTBChunksAPI')
 const ImmChunkPos = Java.loadClass('dev.ftb.mods.ftblibrary.math.ChunkDimPos')
-const ImmWormSign = Java.loadClass('net.jelly.sandworm_mod.capabilities.wormsign.ModAttachments')
+const ImmWormSign = Java.loadClass('fr.dune.worms.capabilities.wormsign.ModAttachments')
 
 function immInBase(entity) {
   const o = duneOrigin(entity.level.server)
@@ -77,7 +77,7 @@ function immWakeThumperWorm(worm) {
 // A worm still hunting when its last player dies or leaves was saved with the chunk, and swallowed whoever
 // came back for their belongings within a second. A worm only lives once: when a chunk brings one back, drop it.
 for (let part of ['worm_chain', 'worm_head_segment', 'worm_segment']) {
-  EntityEvents.spawned('sandworm_mod:' + part, e => {
+  EntityEvents.spawned('dune_worms:' + part, e => {
     const data = e.entity.persistentData
     if (data.getBoolean('dune_worm_seen')) e.cancel()
     data.putBoolean('dune_worm_seen', true)
@@ -85,7 +85,7 @@ for (let part of ['worm_chain', 'worm_head_segment', 'worm_segment']) {
 }
 
 // Worms summoned by the survival scripts (rhythm, drum sand) are cancelled inside a base
-EntityEvents.spawned('sandworm_mod:worm_chain', e => {
+EntityEvents.spawned('dune_worms:worm_chain', e => {
   immWakeThumperWorm(e.entity)
   if (String(e.level.dimension) === 'dune:arrakis' && immInBase(e.entity)) e.cancel()
 })

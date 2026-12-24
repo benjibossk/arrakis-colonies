@@ -3,7 +3,7 @@
 
     python tools/build_release.py --out ../release \\
         --jar path/to/dune-pillards-1.0.0.jar --jar path/to/dune-vehicles-1.0.0.jar \\
-        --jar path/to/dune-creatures-1.0.0.jar
+        --jar path/to/dune-creatures-1.0.0.jar --jar path/to/dune-worms-1.0.0.jar
 
 Writes two archives into --out (which must be outside the repository):
 
@@ -54,7 +54,7 @@ FORBIDDEN_PATHS = [
     r"dune_voix/model/",
     # the four illager skins are original (tools/illagers_dune.py), anything else here is derived
     r"assets/minecraft/textures/entity/(?!illager/(pillager|vindicator|evoker|ravager)\.png$)",
-    r"assets/sandworm_mod/",
+    r"kubejs/assets/(sandworm_mod|dune_worms)/",
     r"assets/dune_pillards/textures/entity/citizen/",
     # our own building styles (tools/colony_styles.py) ship inside dune-pillards, any other plan is derived
     r"(^|/)blueprints/(?!dune_pillards/)",

@@ -1,10 +1,10 @@
-"""Generate a detailed 3D sandworm (GeckoLib geo + texture) overriding sandworm_mod assets.
+"""Generate a detailed 3D sandworm (GeckoLib geo + texture) overriding dune_worms assets.
 Segment: ringed cylinder of armour plates. Head: three-petal mouth with crystal teeth rings.
 Model space: pixels, axis of the worm = Z, mouth toward -Z. Cross-section ~16 px."""
 import json, math, random, os
 from PIL import Image, ImageDraw
 
-OUT = 'server/kubejs/assets/sandworm_mod'
+OUT = 'server/kubejs/assets/dune_worms'
 TW = TH = 128
 # texture swatches (u, v, w, h)
 SW = {'skin': (0, 0, 32, 32), 'plate': (32, 0, 32, 32), 'groove': (64, 0, 32, 32),

@@ -98,7 +98,7 @@ function duneKillRep(mine, f) {
 ItemEvents.rightClicked('dune:maker_hook', e => {
   const p = e.player
   e.server.scheduleInTicks(2, () => {
-    if (p.vehicle && String(p.vehicle.type).startsWith('sandworm_mod:worm')) {
+    if (p.vehicle && String(p.vehicle.type).startsWith('dune_worms:worm')) {
       let last = p.persistentData.getLong('rep_worm')
       // World time, not tickCount: tickCount restarts at 0 with the server
       let now = p.level.time
@@ -138,7 +138,7 @@ function offers(f, p) {
   if (r >= 25) list.push(o(48, 'dunemm:wormteeth', 1, 2)) // the worm must be met; trade is the second path
   if (f == 'fremen') {
     list.push(o(3, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 16), o(8, 'dune:literjon', 1, 8), o(4, 'dunemm:farmsand', 4, 8))
-    if (r >= 10) list.push(deal(['dune:solari', 16], null, 'dune:maker_hook', 2), o(12, 'sandworm_mod:thumper', 1, 2))
+    if (r >= 10) list.push(deal(['dune:solari', 16], null, 'dune:maker_hook', 2), o(12, 'dune_worms:thumper', 1, 2))
     if (r >= 10) list.push(o(30, 'dune:fremkit', 1, 1))
     if (r >= 25) ['helmet', 'chestplate', 'leggings', 'boots'].forEach(s => list.push(o(20, 'dunemm:stillsuit_' + s, 1, 1)))
     if (r >= 50) list.push(o(32, 'dunemm:crysknife', 1, 1))

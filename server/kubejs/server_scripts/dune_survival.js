@@ -1,10 +1,10 @@
 // Phase 2 — Arrakis survival. Does not redo what the mods already do:
-//  - thumper: sandworm_mod:thumper, right-click to start it (dune_immersion.js brings its worm into the active chunks)
+//  - thumper: dune_worms:thumper, right-click to start it (dune_immersion.js brings its worm into the active chunks)
 //  - stillsuit: dunemm:stillsuit_* armour (we add water recycling to it)
 //  - thirst / canteens / purifier: Legendary Survival Overhaul
 //  - spice sand: dunemm:spice_sand (we add the eruptions)
 
-const WORM = 'sandworm_mod:worm_chain'
+const WORM = 'dune_worms:worm_chain'
 const SAND = ['minecraft:sand', 'minecraft:red_sand', 'dunemm:spice_sand', 'dunemm:rocksand', 'dune:drum_sand', 'dune:soft_sand']
 let AttachmentUtil = null
 try { AttachmentUtil = Java.loadClass('sfiomn.legendarysurvivaloverhaul.util.AttachmentUtil') } catch (err) { console.warn('[dune] LSO introuvable : ' + err) }
@@ -107,7 +107,7 @@ BlockEvents.rightClicked('dune:stilltent', e => {
 ItemEvents.rightClicked('dune:fremkit', e => {
   const p = e.player
   e.item.count--
-  ;[['dune:stilltent', 1], ['dune:literjon', 2], ['sandworm_mod:thumper', 1], ['minecraft:compass', 1]].forEach(k => p.give(Item.of(k[0], k[1])))
+  ;[['dune:stilltent', 1], ['dune:literjon', 2], ['dune_worms:thumper', 1], ['minecraft:compass', 1]].forEach(k => p.give(Item.of(k[0], k[1])))
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:item.bundle.drop_contents', 'players', 1, 0.8)
   p.setStatusMessage(TR('surv.fremkit_open').color('aqua'))
   e.cancel()
@@ -354,8 +354,8 @@ function endRide(p, st, msg) {
 ItemEvents.rightClicked('dune:maker_hook', e => {
   const p = e.player
   if (wormRiders[String(p.uuid)]) return
-  const chain = p.level.getEntities().find(en => String(en.type) == 'sandworm_mod:worm_chain' &&
-    en.segments.stream().anyMatch(sg => sg.distanceToEntity(p) < 10))
+  const chain = p.level.getEntities().find(en => String(en.type) == 'dune_worms:worm_chain' &&
+    en.segments.stream().anyMatch(sg => sg.distanceToEntity(p) < Math.max(10, sg.bbWidth)))
   if (!chain) { p.setStatusMessage(TR('surv.no_worm').color('gray')); return }
   const head = chain.segments.get(chain.segments.size() - 1)
   p.startRiding(head, true)
@@ -377,7 +377,7 @@ ServerEvents.tick(e => {
     const st = wormRiders[id]
     const p = e.server.getPlayer(UUIDj.fromString(id))
     if (!p) { if (st.lure.isAlive()) st.lure.discard(); delete wormRiders[id]; return }
-    if (!st.chain.isAlive() || !p.vehicle || !String(p.vehicle.type).startsWith('sandworm_mod:')) { endRide(p, st, 'surv.ride_end'); return }
+    if (!st.chain.isAlive() || !p.vehicle || !String(p.vehicle.type).startsWith('dune_worms:')) { endRide(p, st, 'surv.ride_end'); return }
     let ground = wormSand(p.level, p.x, p.z)
     if (typeof ground == 'number') st.sand = [p.x, ground, p.z]
     placeLure(st, p, 25)

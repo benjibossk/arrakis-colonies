@@ -62,7 +62,7 @@
 		}
 		{
 			dependencies: ["7A9E5264B3593AC9"]
-			icon: { count: 1, id: "sandworm_mod:thumper" }
+			icon: { count: 1, id: "dune_worms:thumper" }
 			id: "61923CE29F455CF7"
 			rewards: [
 				{ count: 4, id: "16237FCDE4B471BB", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
