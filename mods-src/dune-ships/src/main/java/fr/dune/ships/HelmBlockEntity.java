@@ -32,13 +32,20 @@ import org.joml.Vector3d;
 
 /**
  * The suspensor drive. Sable calls it once per tick and once per physics step while the ship is loaded: nothing runs
- * for a ship that is not, nothing is pushed while it rests on the ground, and its state is saved with the ship.
+ * for a ship that is not, nothing is pushed while it rests still on the ground, and its state is saved with the ship.
  */
 public final class HelmBlockEntity extends BlockEntity implements BlockEntitySubLevelActor {
     /** Without a pilot the ship holds still for this long, then comes down. */
     private static final int HOVER_TICKS = 200;
     private static final int INPUT_TIMEOUT = 30;
-    private static final int LANDED_TICKS = 10;
+    /** Told to go down, a ship that stays within STILL blocks for a second has landed. */
+    private static final int LANDED_TICKS = 20;
+    private static final double STILL = 0.3;
+    /** On uneven ground it may keep rocking: after five seconds within one block it has landed too. */
+    private static final int ROCKING_TICKS = 100;
+    private static final double ROCKING = 1;
+    /** Below this tilt (cosine, about 20 degrees) a ship that touches the ground may lie as the ground is. */
+    private static final double TILTED = 0.94;
     private static final double GLIDE = 1.5;
     private static final double TOUCHDOWN = 0.8;
     /** How far ahead the world must be loaded, in blocks. */
@@ -66,6 +73,9 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     private int orderTicks;
     private int clock;
     private int stillTicks;
+    private int touchTicks;
+    private double stillLow;
+    private double stillHigh;
     private boolean blocked;
     private double lastY = Double.NaN;
     private double holdY = Double.NaN;
@@ -250,6 +260,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         if (landed && manned && up > 0 && fuel > 0) {
             landed = false;
             stillTicks = 0;
+            touchTicks = 0;
             holdY = Double.NaN;
         }
         if (landed && Math.abs(moved) > 0.15) {
@@ -339,17 +350,34 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         }
 
         // down is asked for and nothing gives way: the ship stands on something
-        boolean landing = leaving || !hover && manned && up < 0;
-        stillTicks = landing && climb <= -0.5 && Math.abs(moved) < 0.01 ? stillTicks + 1 : 0;
-        if (stillTicks >= LANDED_TICKS) {
+        boolean landing = (leaving || !hover && manned && up < 0) && climb <= -0.5 && speed == 0;
+        touchTicks = landing && moved > climb / 20 * 0.5 ? touchTicks + 1 : 0;
+        if (landing && settled(y)) {
             landed = true;
             active = false;
             stillTicks = 0;
+            touchTicks = 0;
             setChanged();
             return;
         }
+        if (!landing) {
+            stillTicks = 0;
+        }
         target.set(heading.x * speed, climb, heading.z * speed);
         targetYaw = manned && powered ? Math.toRadians(turn * def.turn()) : 0;
+    }
+
+    /** Has the ship stopped going down? Judged on how far it moved, since a ship on a dune rocks for a long time. */
+    private boolean settled(double y) {
+        if (stillTicks == 0 || Math.max(stillHigh, y) - Math.min(stillLow, y) > ROCKING) {
+            stillTicks = 0;
+            stillLow = y;
+            stillHigh = y;
+        }
+        stillTicks++;
+        stillLow = Math.min(stillLow, y);
+        stillHigh = Math.max(stillHigh, y);
+        return stillTicks >= ROCKING_TICKS || stillTicks >= LANDED_TICKS && stillHigh - stillLow < STILL;
     }
 
     /** Highest ground under the box, moved by dx and dz: a column every few blocks, from the height map. */
@@ -401,7 +429,13 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     @Override
     public void sable$physicsTick(ServerSubLevel craft, RigidBodyHandle handle, double step) {
         ShipDefinition def = definition;
-        if (!active || def == null || level == null || !handle.isValid()) {
+        if (def == null || level == null || !handle.isValid()) {
+            return;
+        }
+        if (!active) {
+            if (landed) {
+                brake(handle, step);
+            }
             return;
         }
         Vector3d gravity = DimensionPhysicsData.getGravity(level, craft.logicalPose().position());
@@ -424,11 +458,28 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         if (top.y < 0 && angular.lengthSquared() < 0.01) {
             angular.set(1, 0, 0);
         }
+        if (touchTicks > 3 && top.y > TILTED) {
+            // on the ground: do not fight its slope, that is what keeps a ship rocking
+            angular.zero();
+        }
         limit(angular.mul(4), 1.2);
         angular.y += targetYaw;
         angular.sub(handle.getAngularVelocity(new Vector3d()));
         limit(angular, 5.0 * step);
 
+        handle.addLinearAndAngularVelocity(linear, angular);
+    }
+
+    /** Keeps a landed ship from sliding or rocking. Its weight is left alone, and at rest nothing is pushed. */
+    private static void brake(RigidBodyHandle handle, double step) {
+        Vector3d linear = handle.getLinearVelocity(new Vector3d()).negate();
+        linear.y = Math.min(linear.y, 0);
+        Vector3d angular = handle.getAngularVelocity(new Vector3d()).negate();
+        if (linear.lengthSquared() < 4.0E-4 && angular.lengthSquared() < 1.0E-4) {
+            return;
+        }
+        limit(linear, 5.0 * step);
+        limit(angular, 3.0 * step);
         handle.addLinearAndAngularVelocity(linear, angular);
     }
 
