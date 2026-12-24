@@ -523,7 +523,57 @@ def harkonnen():
     return v
 
 
-SHIPS = collections.OrderedDict(shuttle=shuttle, atreides=atreides, harkonnen=harkonnen)
+# ================================================================ corrino ================================================================
+def corrino():
+    """Corrino frigate: a pale lance pointed at both ends, a stepped crown tower in the middle ringed with gold blades."""
+    F = 4; v = Ship('block_frigate_corrino', [4, 8, 12, 16], 9000)
+    PALE = fam(M + 'smooth_quartz'); SILVER = fam(C + 'polished_cut_diorite'); GOLD = (D + 'brass_sheet_metal',) * 3; BASE = fam(C + 'polished_cut_andesite')
+    # diamond section cut flat above and below, plan of a lozenge
+    lance = inter(mirror(plane(1, 1.05, .36, 21.9)), mirror(plane(1, 1.05, -.36, 21.9)), mirror(plane(1, -1.0, .36, 3.4)), mirror(plane(1, -1.0, -.36, 3.4)),
+                  mirror(plane(1, 0, .36, 11.6)), mirror(plane(1, 0, -.36, 11.6)), plane(0, -1, 0, -2.6), plane(0, 1, 0, 13), plane(0, 1, .27, 17.4), plane(0, 1, -.27, 17.4), plane(0, -1, .19, 1), plane(0, -1, -.19, 1))
+    keel = box(-3, 2.6, -12, 4, 9, 12)
+    t1 = inter(mirror(plane(1, 0, 0, 7.5)), mirror(plane(1, 0, .55, 9.6)), mirror(plane(1, 0, -.55, 9.6)), box(-20, 11, -9.5, 20, 17, 10.5))
+    t2 = inter(mirror(plane(1, 0, .55, 7.4)), mirror(plane(1, 0, -.55, 7.4)), box(-20, 15, -7.5, 20, 21.5, 8.5), mirror(plane(1, 0, 0, 6)))
+    t3 = inter(mirror(plane(1, .6, .5, 16.4)), mirror(plane(1, .6, -.5, 16.4)), box(-20, 20, -5, 20, 25, 6))
+    v.sculpt(union(lance, keel, t1, t2, t3), (-15, 1, -40, 15, 27, 40), lambda x, y, z: PALE, shell=1.0)
+    def coat(x, y, z, out):
+        a = abs(x)
+        if y == 8 and out: return GOLD
+        if y <= 4: return BASE
+        if y > 11 and y in (15, 21): return GOLD
+        if y < 12: return BASE if z % 6 == 0 and out else SILVER
+        if y >= 22: return GOLD if a <= 2 or y % 2 else PALE
+    v.paint(coat)
+    # the mane: gold blades standing round the crown, taller towards the stern
+    ring = sorted((x, z) for x in range(-12, 13) for z in range(-12, 13) if (x, 18, z) not in v.b and any((x + a, 18, z + b) in v.b for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))))
+    for x, z in ring:
+        if (abs(x) + (z if abs(x) > 5 else 0)) % 2 or z < -5: continue
+        for y in range(v.topof(x, z) + 1 if v.topof(x, z) else 16, 21 + (z + 6) // 2): v.set(x, y, z, GOLD[0])
+    v.deck(4, M + 'smooth_stone', M + 'smooth_stone', (-9, 9, -14, 14)); v.deck(8, M + 'polished_blackstone', PALE[0]); v.deck(12, M + 'polished_blackstone', PALE[0], (-8, 8, -10, 11)); v.deck(16, M + 'polished_blackstone', PALE[0], (-8, 8, -8, 9))
+    v.ramp(0, 4, -11, 'north', 2, PALE, BASE[0], C + 'polished_cut_andesite_wall'); v.open = [(-4, 4, 0, 8, -20, -11)]
+    BAR = D + 'brass_bars'
+    v.flight(0, 4, 3, 'south', 1, BASE, BAR); v.flight(0, 8, -3, 'north', 1, PALE, BAR); v.flight(0, 12, 1, 'south', 0, PALE, BAR)
+    G = M + 'black_stained_glass'
+    for x in range(-3, 4):
+        for y in (18, 19): v.bore(x, y, -40, 'south', G, 4)
+        v.bore(x, 14, -40, 'south', G, 4)
+    for y in (18, 19): v.side_windows(y, (-3, -2, 0, 1), G)
+    for y in (14,): v.side_windows(y, (-3, -1, 0, 1, 3), G)
+    v.station('Commander', 0, 17, -2, 'north', 'yellow'); v.station('Pilot', -2, 17, -4, 'north', 'black', st(BASE, 'south', 'top')); v.station('Copilot', 2, 17, -4, 'north', 'black', st(BASE, 'south', 'top'))
+    v.station('Gunner port', -5, 13, 0, 'west', 'red'); v.station('Gunner starboard', 5, 13, 0, 'east', 'red')
+    v.lights(4, M + 'pearlescent_froglight', (-3, 0, 3), (-7, -2, 9)); v.lights(8, M + 'ochre_froglight', (-4, 0, 4), (-14, -8, 0, 9, 14)); v.lights(12, M + 'ochre_froglight', (-4, 0, 4), (-7, -1, 6)); v.lights(16, M + 'ochre_froglight', (0, -3, 3), (0, 5))
+    for x, z in ((4, -7), (4, 8)): v.leg(x, z, BASE, BASE[0], 1)
+    v.store(*[(x, y, z) for x in (-1, 0, 1) for y, z in ((5, 6), (9, -6))], (0, 13, 4), (5, 5, 5), (-5, 5, 5), (5, 5, 6), (-5, 5, 6))
+    for x in (-1, 1):
+        for z in (8, 11): v.bed(x * 3, 9, z, 'south', 'yellow')
+        v.bed(x * 4, 9, 5, 'south', 'yellow'); v.set(x * 3, 9, -9, BASE[0]); v.set(x * 3, 10, -9, D + 'yellow_industrial_iron_lamp[facing=up,lit=true,inverted=true]')
+        for i, z in enumerate((-3, 3)): v.pipe(8, 14, z, z, M + 'polished_basalt[axis=x]'); v.pipe(9, 14, z, z, M + 'polished_basalt[axis=x]')
+    v.set(0, 9, -15, st(PALE, 'north')); v.set(0, 10, -16, GOLD[0]); v.set(0, 9, -16, GOLD[0]); v.set(0, 11, -16, GOLD[0]); v.seats('red', [(x, 9, -10) for x in (-2, 2)])
+    v.rooms = [('hold', 3, 5, 0), ('audience room', 0, 9, -12), ('quarters', 0, 9, 11), ('guard room', 0, 13, 7)]
+    return v
+
+
+SHIPS = collections.OrderedDict(shuttle=shuttle, atreides=atreides, harkonnen=harkonnen, corrino=corrino)
 def main(a):
     only = plans = js = None; out = 'server/kubejs/data/dune/structure'; reps = []
     while a:
