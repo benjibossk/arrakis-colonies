@@ -333,7 +333,7 @@ function landRider(p, st) {
 
 function endRide(p, st, msg) {
   delete wormRiders[String(p.uuid)]
-  if (p.isAlive()) landRider(p, st)
+  if (p.isAlive()) { landRider(p, st); RideSail.open(p) }   // thrown clear under the sail
   p.addItemCooldown('dune:maker_hook', 200)   // no climbing back on by holding the button
   if (msg) p.tell(TR(msg).color('gold'))
   trialRideEnd(p, st)
@@ -351,14 +351,50 @@ function endRide(p, st, msg) {
   }
 }
 
+// Right-click throws the hook (an entity of the worm mod, with its cable). When it bites a worm, the
+// cable pulls the player in for a moment, then they stand on the head with one hook in each hand.
+const MakerHook = Java.loadClass('fr.dune.worms.entity.ride.MakerHookEntity')
+const RideSail = Java.loadClass('fr.dune.worms.entity.ride.RideSailEntity')
+const HOOK_PULL = 7      // steps of 2 ticks at the end of the cable, at most
+let wormCasts = {}       // player uuid -> { hook, pull }
+
 ItemEvents.rightClicked('dune:maker_hook', e => {
   const p = e.player
-  if (wormRiders[String(p.uuid)]) return
-  const chain = p.level.getEntities().find(en => String(en.type) == 'dune_worms:worm_chain' &&
-    en.segments.stream().anyMatch(sg => sg.distanceToEntity(p) < Math.max(10, sg.bbWidth)))
-  if (!chain) { p.setStatusMessage(TR('surv.no_worm').color('gray')); return }
+  const id = String(p.uuid)
+  if (wormRiders[id] || wormCasts[id]) return
+  wormCasts[id] = { hook: MakerHook.launch(p), pull: 0 }
+  p.swing()
+  p.addItemCooldown('dune:maker_hook', 30)
+})
+
+function castHook(p, id, c) {
+  if (!p.isAlive()) { delete wormCasts[id]; if (c.hook.isAlive()) c.hook.discard(); return }
+  if (!c.hook.isAlive() || (c.pull && !c.hook.isPlanted())) {
+    delete wormCasts[id]
+    p.setStatusMessage(TR('surv.no_worm').color('gray'))
+    return
+  }
+  if (!c.hook.isPlanted()) return
+  const dx = c.hook.x - p.x, dy = c.hook.y + 1 - p.y, dz = c.hook.z - p.z
+  const d = Math.sqrt(dx * dx + dy * dy + dz * dz)
+  if (!c.pull) p.potionEffects.add('minecraft:resistance', 100, 4, false, false)
+  if (d > 4 && c.pull++ < HOOK_PULL) {
+    let v = Math.min(1.6, d * 0.2)
+    p.setDeltaMovement(new WormVec(dx / d * v, dy / d * v + 0.1, dz / d * v))
+    p.hurtMarked = true
+    return
+  }
+  delete wormCasts[id]
+  const chain = c.hook.worm()
+  c.hook.discard()
+  if (chain && chain.isAlive()) startRide(p, chain)
+}
+
+function startRide(p, chain) {
   const head = chain.segments.get(chain.segments.size() - 1)
-  p.startRiding(head, true)
+  if (!p.startRiding(head, true)) return
+  MakerHook.rein(p, head, 1)   // both let go by themselves when the ride ends
+  MakerHook.rein(p, head, -1)
   const lure = p.level.createEntity('minecraft:armor_stand')
   lure.mergeNbt({ Invisible: true, Marker: true, NoGravity: true, Invulnerable: true, Silent: true, Tags: ['dune_lure'] })
   lure.setPosition(p.x, p.y, p.z)
@@ -369,10 +405,16 @@ ItemEvents.rightClicked('dune:maker_hook', e => {
   p.potionEffects.add('minecraft:resistance', 100, 4, false, false)
   p.tell(TR('surv.ride_start').color('gold').append(TR('surv.ride_hint').color('gray')))
   p.addItemCooldown('dune:maker_hook', 100)
-})
+  rideRep(p)   // dune_factions.js
+}
 
 ServerEvents.tick(e => {
   if (e.server.tickCount % 2) return
+  Object.keys(wormCasts).forEach(id => {
+    const p = e.server.getPlayer(UUIDj.fromString(id))
+    if (p) castHook(p, id, wormCasts[id])
+    else delete wormCasts[id]
+  })
   Object.keys(wormRiders).forEach(id => {
     const st = wormRiders[id]
     const p = e.server.getPlayer(UUIDj.fromString(id))

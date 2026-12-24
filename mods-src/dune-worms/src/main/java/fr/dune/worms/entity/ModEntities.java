@@ -4,6 +4,8 @@ import fr.dune.worms.DuneWorms;
 import fr.dune.worms.entity.IK.worm.WormChainEntity;
 import fr.dune.worms.entity.IK.worm.WormHeadSegment;
 import fr.dune.worms.entity.IK.worm.WormSegment;
+import fr.dune.worms.entity.ride.MakerHookEntity;
+import fr.dune.worms.entity.ride.RideSailEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -30,4 +32,20 @@ public class ModEntities {
             EntityType.Builder.<WormChainEntity>of(WormChainEntity::new, MobCategory.MISC)
                     .sized(0.5f, 0.5f)
                     .build("worm_chain"));
+    public static final DeferredHolder<EntityType<?>, EntityType<MakerHookEntity>> MAKER_HOOK = ENTITY_TYPES.register("maker_hook", () ->
+            EntityType.Builder.<MakerHookEntity>of(MakerHookEntity::new, MobCategory.MISC)
+                    .sized(0.4f, 0.4f)
+                    .noSave()
+                    .noSummon()
+                    .clientTrackingRange(10)
+                    .updateInterval(1)
+                    .build("maker_hook"));
+    public static final DeferredHolder<EntityType<?>, EntityType<RideSailEntity>> RIDE_SAIL = ENTITY_TYPES.register("ride_sail", () ->
+            EntityType.Builder.<RideSailEntity>of(RideSailEntity::new, MobCategory.MISC)
+                    .sized(0.4f, 0.4f)
+                    .noSave()
+                    .noSummon()
+                    .clientTrackingRange(10)
+                    .updateInterval(2)
+                    .build("ride_sail"));
 }

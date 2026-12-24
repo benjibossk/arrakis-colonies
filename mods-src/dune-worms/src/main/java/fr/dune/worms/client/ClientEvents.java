@@ -3,6 +3,9 @@ package fr.dune.worms.client;
 import fr.dune.worms.DuneWorms;
 import fr.dune.worms.block.ModBlockEntities;
 import fr.dune.worms.block.thumper.ThumperRenderer;
+import fr.dune.worms.client.ride.MakerHookRenderer;
+import fr.dune.worms.client.ride.RideModels;
+import fr.dune.worms.client.ride.RideSailRenderer;
 import fr.dune.worms.entity.IK.worm.WormHeadSegmentRenderer;
 import fr.dune.worms.entity.IK.worm.WormSegment;
 import fr.dune.worms.entity.IK.worm.WormSegmentRenderer;
@@ -19,6 +22,7 @@ import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
 
@@ -34,6 +38,14 @@ public final class ClientEvents {
             event.registerEntityRenderer(ModEntities.WORM_SEGMENT.get(), WormSegmentRenderer::new);
             event.registerEntityRenderer(ModEntities.WORM_HEAD_SEGMENT.get(), WormHeadSegmentRenderer::new);
             event.registerBlockEntityRenderer(ModBlockEntities.THUMPER_ENTITY.get(), ThumperRenderer::new);
+            event.registerEntityRenderer(ModEntities.MAKER_HOOK.get(), MakerHookRenderer::new);
+            event.registerEntityRenderer(ModEntities.RIDE_SAIL.get(), RideSailRenderer::new);
+        }
+
+        @SubscribeEvent
+        public static void registerModels(ModelEvent.RegisterAdditional event) {
+            event.register(RideModels.HOOK);
+            event.register(RideModels.SAIL);
         }
     }
 

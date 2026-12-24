@@ -3,6 +3,8 @@
   "death.attack.worm": "%1$s wurde verschlungen",
   "entity.dune_worms.worm_chain": "Sandwurm",
   "entity.dune_worms.worm_head_segment": "Sandwurm-Kopf",
+  "entity.dune_worms.maker_hook": "Maker-Haken",
+  "entity.dune_worms.ride_sail": "Reitersegel",
   "entity.dune_worms.worm_segment": "Sandwurm-Körper",
   "item.dune_worms.sandworm_tooth": "Sandwurm-Zahn",
   "msg.dune_worms.stage_1": "§eDer Sandwurm spürt dich...",

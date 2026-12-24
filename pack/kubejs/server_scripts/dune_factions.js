@@ -94,18 +94,13 @@ function duneKillRep(mine, f) {
   return m
 }
 
-// The maker hook: riding the worm pleases the Fremen
-ItemEvents.rightClicked('dune:maker_hook', e => {
-  const p = e.player
-  e.server.scheduleInTicks(2, () => {
-    if (p.vehicle && String(p.vehicle.type).startsWith('dune_worms:worm')) {
-      let last = p.persistentData.getLong('rep_worm')
-      // World time, not tickCount: tickCount restarts at 0 with the server
-      let now = p.level.time
-      if (now - last > 12000 || last == 0 || last > now) { p.persistentData.putLong('rep_worm', now); addRep(p, 3, 'worm', 'fremen'); lrAdd(p, 'ver', 1) }
-    }
-  })
-})
+// Riding the worm pleases the Fremen (called by dune_survival.js when a ride starts)
+function rideRep(p) {
+  const last = p.persistentData.getLong('rep_worm')
+  // World time, not tickCount: tickCount restarts at 0 with the server
+  const now = p.level.time
+  if (now - last > 12000 || last == 0 || last > now) { p.persistentData.putLong('rep_worm', now); addRep(p, 3, 'worm', 'fremen'); lrAdd(p, 'ver', 1) }
+}
 
 // Show your reputation: sneak + right-click with the Arrakis Guide
 ItemEvents.rightClicked('patchouli:guide_book', e => {
