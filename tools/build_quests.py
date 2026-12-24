@@ -134,11 +134,13 @@ CH = [
     ]),
     ('c045', 'dunemm:emperor_assignment', [
         Q('decree', [('dunemm:spice', 64)], [('dunemm:emperor_assignment', 1), TRIBUTE], [], 0, 0, consume=1, repeat=1, cooldown=DAY),
-        Q('s_orni', [('dunemm:spice', 64)], [('dune:schematic_ornithopter', 1)], ['decree'], 2, -1, consume=1, repeat=1),
-        Q('s_harv', [('dunemm:spice', 128)], [('dune:schematic_harvester', 1)], ['decree'], 2, 1, consume=1, repeat=1),
-        Q('s_carry', [('dunemm:spice_block', 16)], [('dune:schematic_carryall', 1)], ['s_harv'], 4, 1, consume=1, repeat=1),
-        Q('quota1', [('dune:schematic_ornithopter', 1), ('dune:schematic_harvester', 1), ('dune:schematic_carryall', 1)],
-          [('dunemm:plasteel_ingot', 16), ('dune:holtzman_shield', 1)], ['s_orni', 's_carry'], 6, 0),
+        Q('s_orni', [('dunemm:spice', 64)], [('dune:schematic_ornithopter', 1)], ['c04/hook'], 2, -1, consume=1, repeat=1),
+        Q('s_harv', [('dunemm:spice', 128)], [('dune:schematic_harvester', 1)], ['c04/hook'], 2, 1, consume=1, repeat=1),
+        Q('s_carry', [('dunemm:spice_block', 16)], [('dune:schematic_carryall', 1)], ['c04/hook'], 4, 1, consume=1, repeat=1),
+        # Asks for what the deliveries give, not for the deliveries: they are repeatable (see unstable)
+        Q('quota1', [('dune:schematic_ornithopter', 1), ('dune:schematic_harvester', 1), ('dune:schematic_carryall', 1),
+                     ('dunemm:emperor_assignment', 1)],
+          [('dunemm:plasteel_ingot', 16), ('dune:holtzman_shield', 1)], ['c04/hook'], 6, 0),
     ]),
     ('c05', 'aeronautics:smart_propeller', [
         Q('orni', [('aeronautics:smart_propeller', 4), ('simulated:physics_assembler', 1)], [('dunemm:spice_fuel', 16)], [], 0, 0),
@@ -196,7 +198,7 @@ CH = [
         Q('feyd', [('kill:' + MC + 'campamazonchief', 1)], [('dunemm:plasteel_sword', 1)], ['piter', 'purge'], 6, 0),
         Q('harrow', [('kill:' + MC + 'campamazonspearman', 8)], [('dune:solari', 32), rep(5, 'harkonnen')], ['feyd'], 8, -1),
         Q('harv', [('offroad:rockcutting_wheel', 2)], [('dunemm:spice_block', 8)], ['feyd'], 8, 1),
-        Q('giedi', [('dunemm:spice_block', 32)], [('dunemm:plasteel_block', 4), NO_TAX], ['harv'], 10, 1, consume=1, repeat=1),
+        Q('giedi', [('dunemm:spice_block', 32)], [('dunemm:plasteel_block', 4), NO_TAX], ['harv'], 10, 1, consume=1),
         contract('harkonnen', 'dunemm:spice', 64, 96, ['giedi'], 12, 1),
         Q('orders', ['custom:dune:fusil_harkonnen'], [('dune:solari', 64), rep(10, 'harkonnen')], ['giedi'], 10, 3, icon='dune:fanion_harkonnen'),
         Q('home', ['custom:dune:etendard_harkonnen'], [('dune:solari', 32), rep(5, 'harkonnen')], ['carthag'], 2, 2, icon='minecraft:coal'),
@@ -469,7 +471,17 @@ def orphans():
             if isinstance(t, str) and t.startswith('custom:') and sub_id(ck, d['key'], 'tasks', i) not in code]
 
 
+def unstable():
+    """Quests that wait for a repeatable one. Claiming its reward resets it, and closes them again."""
+    again = {ck + '/' + d['key'] for ck, _, quests in CH for d in quests if d['flags'].get('repeat')}
+    return [ck + '/' + d['key'] for ck, _, quests in CH for d in quests
+            if again & {k if '/' in k else ck + '/' + k for k in d['deps']}]
+
+
 def main():
+    closed = unstable()
+    if closed:
+        sys.exit('these quests depend on a repeatable quest: ' + ', '.join(closed))
     lost = orphans()
     if lost:
         sys.exit('no server script completes: ' + ', '.join(lost))

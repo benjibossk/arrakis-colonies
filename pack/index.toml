@@ -46,7 +46,7 @@ hash = "dcd9fc087a816fc7fbbc462bcb261e9006949464a69a718634b84e50f8ae69b8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c045.snbt"
-hash = "e14085d0be4d5379e22eb346e064450d81b7a3ed96703cc1fc660860954bdf78"
+hash = "654786d4c0289c2ad7e1fdb105690e2bff04664ae3e6c9e12fd910445889302e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c05.snbt"
@@ -94,7 +94,7 @@ hash = "d58c5c2bb78105c7c643a4e4745d63224ba3cfe5590c00d3da0118f6ea350da8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_harkonnen.snbt"
-hash = "1cb86794a6b47495cc91922b01109f96e96cb8e925de6765b257fb3df3e3bdc0"
+hash = "c6bc91d6662d4b2693573ee5aa2a7300e29a6091f62fd4a539742ff027f84d0d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_smugglers.snbt"

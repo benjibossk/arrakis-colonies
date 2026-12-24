@@ -95,11 +95,10 @@
 			y: 1.0d
 		}
 		{
-			can_repeat: true
 			dependencies: ["23D0C1DE685A4008"]
 			id: "5A6784D946DCEEBC"
 			rewards: [
-				{ count: 4, id: "62F758EA9001CB21", item: { count: 1, id: "dunemm:plasteel_block" }, team_reward: true, type: "item" }
+				{ count: 4, id: "62F758EA9001CB21", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
 				{ command: "/dune_decree {p} export", icon: { count: 1, id: "dune:solari" }, id: "751816C31D75CF27", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
