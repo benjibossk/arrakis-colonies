@@ -268,7 +268,7 @@
  ],
  "cf_fremen/muaddib": [
   "Usul, Muad'Dib",
-  "Woda Życia, trucizna przyprawy przemieniona przez Wielebną Matkę, otwiera drzwi do prekognicji. Plemię nadaje ci tajne imię."
+  "Woda Życia, żółć utopionego młodego czerwia, którą Wielebna Matka czyni zdatną do picia, otwiera drzwi do prekognicji. Plemię zna cię już jako Usula; teraz idzie za Muad'Dibem."
  ],
  "cf_fremen/contract": [
   "Kontrakt: woda dla siczy",
@@ -333,8 +333,8 @@
   "Glossu Rabban wyciska Arrakis dla Barona. Wyciśnij z niej całą przyprawę."
  ],
  "cf_harkonnen/piter": [
-  "Piter de Vries",
-  "Spaczony mentat Barona chce skończyć z przemytnikami handlującymi z Fremenami. Znajdźcie ich obóz i wybijcie ich."
+  "Thufir Hawat",
+  "Mentat, którego Baron pojmał w Arrakin, chce skończyć z przemytnikami handlującymi z Fremenami. Znajdźcie ich obóz i wybijcie ich."
  ],
  "cf_harkonnen/purge": [
   "Czystka na pustyni",
@@ -441,7 +441,7 @@
  "cf_smugglers/crate/task": "Dostarcz zapieczętowaną skrzynię",
  "cf_bene_gesserit": "Bene Gesserit: długi plan",
  "cf_bene_gesserit/chapter": [
-  "Dom kapitulny",
+  "Szkoła Matka",
   "Przyjmuje was Matka Wielebna. Odhaczcie, gdy drużyna zbierze się w spokoju, by wysłuchać zadania."
  ],
  "cf_bene_gesserit/litany": [
