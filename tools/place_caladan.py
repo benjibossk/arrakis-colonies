@@ -94,6 +94,12 @@ def stone(x, y, z):
     return TB if q < .3 else AND if q < .38 else SB
 
 
+def ashlar(x, y, z):
+    """Pale dressed stone of the great hall: long blocks, a rougher course every fourth."""
+    if y % 4 == 3: return M + 'andesite'
+    return (AND if rnd((x + z + y // 4 * 2) // 4, y // 2, 7) < .55 else SB if rnd(x + z, y, 8) < .75 else TB)[0]
+
+
 def slate(x, y, z): return CDS if rnd(x // 3, y // 2, z // 2) < .07 else DT
 
 
@@ -220,7 +226,7 @@ def caladan_keep():
     for z in (-22, -16, -10, -3): buttress(25, z, 1, 19)
 
     # ---------------- the great hall
-    y0 = F + 1; board = lambda x, y, z: log() if (z - 2) % 4 == 0 and x in (-26, -8) or (x - HX) % 4 == 0 and z in (-15, 18) else SPR[0] if y % 4 == 3 else OAK[0]
+    y0 = F + 1; board = lambda x, y, z: log() if (z - 2) % 4 == 0 and x in (-26, -8) or (x - HX) % 4 == 0 and z == 18 else ashlar(x, y, z)
     def star(x, y, z):                                                 # boards in nested squares round the middle, as in the training scene
         a, b = x - HX, z - 2; k = max(abs(a), abs(b))
         return OAK[0] if k % 3 == 0 else log('dark_oak' if k % 3 == 1 else 'spruce', 'z' if abs(a) > abs(b) else 'x')
@@ -257,17 +263,47 @@ def caladan_keep():
             v.set(x, 19, z + 2, stair(OAK, f, 'top'))
     v.fill(-21, y0, -14, -13, y0, -12, AND[0]); v.fill(-22, y0, -14, -22, y0, -12, stair(AND, 'east')); v.fill(-12, y0, -14, -12, y0, -12, stair(AND, 'west'))
     for x in range(-21, -12): v.set(x, y0, -11, stair(AND, 'north'))
-    for x, h in ((-18, 4), (-16, 3)):
-        v.set(x, y0 + 1, -13, stair(OAK, 'north')); v.fill(x, y0 + 1, -14, x, y0 + h, -14, log()); v.set(x - 1 if x < HX else x + 1, y0 + 1, -13, trap('west' if x < HX else 'east'))
-    for x in (-20, -14):
-        v.fill(x - 1, 13, -14, x + 1, 18, -14, M + 'green_wool'); v.set(x, 12, -14, M + 'green_wool'); v.set(x, 16, -14, M + 'black_wool'); v.set(x - 1, 17, -14, M + 'black_wool'); v.set(x + 1, 17, -14, M + 'black_wool'); v.banner(x, y0 + 1, -12, 'atreides', 0)
+    # the hearth in the north wall: a low round opening under a ring of long wedge stones, a dark landscape above it
+    for a in range(-5, 6):
+        for b in range(0, 6):
+            d = math.hypot(a, b); x, y = HX + a, y0 + 1 + b
+            if d <= 3.3: v.set(x, y, -14, AIR); v.set(x, y, -15, AIR); v.set(x, y, -16, M + 'polished_blackstone_bricks')
+            elif d <= 4.9:
+                w = SB[0] if int(math.degrees(math.atan2(b, a)) // 15) % 2 else M + 'polished_diorite'
+                v.set(x, y, -15, w); v.set(x, y, -14, w)
+    for a in range(-3, 4):
+        v.set(HX + a, y0, -15, M + 'polished_blackstone')
+        if abs(a) < 3: v.set(HX + a, y0 + 1, -15, M + 'campfire[facing=south,lit=true]')
+        if abs(a) < 2: v.set(HX + a, y0 + 1 if a else y0 + 2, -16, M + 'shroomlight')
+    for a in range(-3, 4):
+        for y in (16, 17, 18, 19):
+            edge = abs(a) == 3 or y in (16, 19)
+            v.set(HX + a, y, -14, log('dark_oak', 'x' if y in (16, 19) else 'y') if edge else M + (('clay', 'clay', 'cyan_terracotta', 'clay', 'cyan_terracotta') if y == 18 else ('green_terracotta', 'gray_terracotta', 'black_terracotta', 'cyan_terracotta', 'green_terracotta'))[a + 2])
+    for x, f in ((-19, 'west'), (-15, 'east')):                        # the two high seats, turned to each other before the fire
+        v.set(x, y0 + 1, -13, stair(OAK, f)); q = x + (-1 if f == 'west' else 1)
+        v.set(q, y0 + 1, -13, trap(f)); v.set(q, y0 + 2, -13, trap(f))
+    for x in (-21, -13): v.set(x, y0 + 1, -13, M + 'polished_blackstone_wall'); v.set(x, y0 + 2, -13, M + 'decorated_pot[facing=south]')
+    v.fill(HX - 1, y0 + 1, -13, HX + 1, y0 + 1, -12, M + 'green_carpet')
+    for x in (-20, -14): v.banner(x, y0 + 1, -12, 'atreides', 0)
+    for x in (-25, -24, -10, -9):                                      # green hangings on both sides
+        v.fill(x, 13, -14, x, 18, -14, M + 'green_wool'); v.set(x, 17 if x in (-25, -9) else 16, -14, M + 'black_wool')
+    # massive square piers: battered plinth, dark neck, heavier shaft up to the ceiling
+    for px in (-23, -11):
+        for pz in (-10, -2):
+            for a in (-1, 0, 1):
+                for c in (-1, 0, 1):
+                    for y in range(y0, 20):
+                        k = AIR if y in (15, 16) and a and c else PDS[0] if y in (y0, 15, 16) else AND[0] if y in (14, 17) else ashlar(px + a, y, pz + c) if y > 17 else SB[0] if rnd(px + a, y, pz + c) < .7 else TB[0]
+                        v.set(px + a, y, pz + c, k)
+            for a in (-1, 1):
+                for c in (-1, 1): v.set(px + a, 16, pz + c, stair(AND, 'east' if a < 0 else 'west', 'top'))
     for x, s in ((-24, 1), (-10, -1)):                                 # the two long carved tables
         for z in range(4, 12): v.set(x, y0, z, slab(OAK, 'top') if z not in (4, 11) else stair(OAK, 'south' if z == 4 else 'north', 'top'))
         v.set(x, y0 + 1, 5, lamp()); v.set(x, y0 + 1, 10, lamp()); v.set(x, y0 + 1, 7, M + 'brown_candle[candles=3,lit=true]')
         v.set(x, y0, 13, M + 'grindstone[face=floor,facing=north]' if s > 0 else M + 'smithing_table')
-        for z in (-8, -4, 0) if s > 0 else (0,): v.set(x, y0, z, AND[0]); v.set(x, y0 + 1, z, lamp())
+        for z in (-6, 2) if s > 0 else (2,): v.set(x, y0, z, AND[0]); v.set(x, y0 + 1, z, lamp())
     for x in (-22, -12):
-        for z in (-9, 9, 15): hang(v, x, 16, z)
+        for z in (-6, 9, 15): hang(v, x, 16, z)
     for x, z in ((-21, 14), (-13, 14)):                                # fighting dummies
         v.set(x, y0, z, M + 'dark_oak_fence'); v.set(x, y0 + 1, z, M + 'hay_block[axis=y]'); v.set(x, y0 + 2, z, M + 'spruce_fence'); v.set(x, y0 + 3, z, log())
 

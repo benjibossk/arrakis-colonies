@@ -257,6 +257,24 @@
     "element_type": "minecraft:empty_pool_element"
    },
    "weight": 5
+  },
+  {
+   "weight": 2,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "dune:fremen_home_enfilade",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 2,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "dune:fremen_home_dome",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
   }
  ],
  "fallback": "minecraft:village/desert/terminators"

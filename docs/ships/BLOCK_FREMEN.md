@@ -42,4 +42,4 @@ Conventions are those of BLOCK_FLYERS.md: the nose points to -z, coordinates are
 | Rear room | Our invention, no picture of it |
 | Number of crew | Ours; no source gives one |
 
-The film also shows a giant **Troop Carrier** in which these ships are docked. It is not built. It could become a fixed place, such as the departure point of the expedition in [FREMEN_WAR.md](../FREMEN_WAR.md).
+The film also shows a giant **Troop Carrier** in which these ships are docked. A small-scale version is built as a fixed place, [`block_troop_carrier`](BLOCK_HULLS.md#block_troop_carrier); these ships do not fit inside it. It could be the departure point of the expedition in [FREMEN_WAR.md](../FREMEN_WAR.md).

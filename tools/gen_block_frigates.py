@@ -54,7 +54,7 @@ def every(axis, step, phase, half):
 DIRS6 = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
 class Ship(V):
     def __init__(s, name, decks, maxblocks=9000):
-        super().__init__(); s.name, s.decks, s.maxblocks = name, decks, maxblocks; s.stations = []; s.low = []; s.open = []; s.panes = []; s.rooms = []
+        super().__init__(); s.name, s.decks, s.maxblocks = name, decks, maxblocks; s.stations = []; s.low = []; s.open = []; s.panes = []; s.rooms = []; s.lamps = []; s.showy = False
     # ---- hull and decks ----
     def isair(s, x, y, z): return s.b.get((x, y, z)) == AIR
     def air(s, x1, x2, y1, y2, z1, z2):
@@ -161,14 +161,21 @@ class Ship(V):
         v = DIRS[d]; s.set(x, y, z, f'{M}{colour}_bed[facing={d},part=foot,occupied=false]'); s.set(x + v[0], y, z + v[2], f'{M}{colour}_bed[facing={d},part=head,occupied=false]')
     def store(s, *cells):
         for c in cells: s.set(*c, M + 'barrel[facing=up,open=false]')
+    def hidden(s, x, y, z):
+        """No side of the cell shows on the outside, not even past the open corner of a stair or a slab of the skin."""
+        n = [(x + a, y + b, z + c) for a, b, c in DIRS6]; sky = lambda k: any((k[0] + a, k[1] + b, k[2] + c) not in s.b for a, b, c in DIRS6)
+        return all(k in s.b for k in n) and not any(re.search('stairs|slab', s.b[k]) and sky(k) for k in n)
     def lights(s, F, block, xs, zs, h=3):
-        """Flush light in the ceiling, or in the floor when the ceiling is the outer skin."""
+        """Flush light in the ceiling, or in the floor, where neither side shows on the hull; else a lamp hung under the skin."""
         for x in xs:
             for z in zs:
                 if not s.isair(x, F + 1, z) or s.b.get((x, F, z), AIR) == AIR: continue
-                y = next((y for y in range(F + 2, F + 12) if s.b.get((x, y, z)) != AIR), None)
-                if y and s.b.get((x, y, z)) not in (None, SPOT) and s.b.get((x, y + 1, z)) is not None and not re.search('stairs|slab|seat|bed', s.b[(x, y, z)]): s.set(x, y, z, block)
-                elif s.b[(x, F, z)] != SPOT: s.set(x, F, z, block)
+                y = next((y for y in range(F + 2, F + 12) if s.b.get((x, y, z)) != AIR), None); top = y and s.b.get((x, y, z)); full = top and top != SPOT and not re.search('stairs|slab|seat|bed|bars', top)
+                if full and s.b.get((x, y + 1, z)) is not None and (s.showy or s.hidden(x, y, z)): c, t = (x, y, z), block
+                elif s.b[(x, F, z)] != SPOT and (s.showy or s.hidden(x, F, z)): c, t = (x, F, z), block
+                elif full and y >= F + 4: c, t = (x, y - 1, z), D + 'yellow_industrial_iron_lamp[facing=down,lit=true,inverted=true]'
+                else: continue
+                s.set(*c, t); s.lamps.append(c)
     def skin(s, x, y, z, d):
         """First block met from (x, y, z) towards d."""
         v = DIRS[d]
@@ -346,6 +353,8 @@ def check(s):
         if clear(x, z, h) < 3 and not any(x1 <= x <= x2 and z1 <= z <= z2 for x1, x2, z1, z2 in s.low): err.append(f'headroom {clear(x, z, h)} at {x, h // 2, z}')
     holes = sorted(k for k, t in b.items() if t == AIR and any((k[0] + a, k[1] + c, k[2] + e) not in b for a, c, e in DIRS6) and not any(o[0] <= k[0] <= o[1] and o[2] <= k[1] <= o[3] and o[4] <= k[2] <= o[5] for o in s.open))
     if holes: err.append(f'{len(holes)} cells open to the sky that are not a declared door, e.g. {holes[:6]}')
+    out = [c for c in s.lamps if not s.showy and any((c[0] + a, c[1] + d, c[2] + e) not in b for a, d, e in DIRS6)]
+    if out: err.append(f'{len(out)} cabin lamps show on the outside, e.g. {out[:4]}')
     lv = lightmap(b, None); dark = [(x, h // 2, z) for x, z, h in inside if not lv.get((x, h // 2, z))]
     if dark: err.append(f'{len(dark)} dark cells, e.g. {dark[:4]}')
     mn = [min(k[i] for k in b) for i in range(3)]; mx = [max(k[i] for k in b) for i in range(3)]; rel = lambda c: c and [c[i] - mn[i] for i in range(3)]
@@ -367,43 +376,47 @@ def plan(s, F):
 
 # ================================================================ shuttle ================================================================
 def shuttle():
-    """Guild lighter: a ribbed seed with the open ring of a heighliner for a stern."""
+    """Spaceport shuttle: a low faceted wedge in off-white, stepped trims along a wide belt, a big raked windscreen."""
     F = 3; v = Ship('block_shuttle', [F], 2000)
-    hullf = union(inter(ell(.5, 5.6, 0, 5.9, 4.4, 12.5), plane(0, 0, 1, 3)), tube('z', .5, 5.6, 5.9, 4.4, -1.5, 8))
-    body = inter(hullf, plane(0, -1, 0, -2.2))
-    ribs = inter(grow(hullf, .6), every('z', 3, .5, .5), plane(0, 0, -1, 7), plane(0, 0, 1, 7), plane(0, -1, 0, -3))
-    ring = minus(inter(tube('z', .5, 5.6, 7.4, 5.9, 7, 10), plane(0, -1, 0, -1.4)), tube('z', .5, 5.6, 5.4, 4.2, 8, 9), tube('z', .5, 5.6, 6.4, 5, 9, 11))
+    def wedge(d, belt=7.3):
+        return inter(mirror(plane(1, .75, 0, belt + .75 * 5.2 + d)), mirror(plane(1, -1, 0, belt - 5.2 + d)), mirror(plane(1, 0, -.62, 10.4 + d)), mirror(plane(1, 0, .45, 10.6 + d)),
+                     plane(0, 1, -.72, 13.7 + d), plane(0, 1, .06, 9.9 + d), plane(0, -1, 0, -1.6 + d), plane(0, -1, -.45, 2.2 + d), plane(0, 1, .9, 16.6 + d), plane(0, 0, 1, 9.9), plane(0, 0, -1, 12))
+    trims = inter(wedge(.75, 7.3), box(-7, 4.1, -20, 8, 5.9, 20))
     def pal(x, y, z):
-        if z >= 7: return LIME if z == 9 or abs(x) < 6 and z == 7 else TUFF
-        if z % 3 == 0 and z > -8: return LIME
-        return DARK if y <= 3 else AND
-    v.sculpt(union(body, ribs, ring), (-9, 1, -14, 9, 12, 10), pal, shell=1.0)
+        a = abs(x)
+        if y in (4, 5): return AND if y == 4 or z % 5 == 2 else QUARTZ
+        if y < 4: return TUFF if (z + a) % 6 == 0 else CTUFF
+        if (z - y) % 7 == 0 or a == 3 and y >= 8: return AND
+        return QUARTZ
+    v.sculpt(union(wedge(0), trims), (-9, 1, -14, 9, 12, 11), pal, shell=1.0)
     v.deck(F, C + 'polished_cut_tuff', AND[0])
-    for x in range(-5, 6):                                             # porch inside the ring
-        for z in (8, 9):
-            if v.get(x, F, z) in (None, AIR): v.set(x, F, z, TUFF[0])
-            if v.get(x, F + 1, z) is None and z == 9 and abs(x) > 1: v.set(x, F + 1, z, D + 'industrial_iron_bars')
-    for x in (-1, 0, 1):                                               # stern door
-        for y in range(F + 1, F + 4): v.set(x, y, 7, AIR)
-    for y in range(F + 1, F + 5): v.sym(2, y, 7, OCH[0])
-    for x in (-1, 0, 1): v.set(x, F + 4, 7, OCH[0])
+    for x in (-1, 0, 1):                                               # stern door, framed
+        for z in (7, 8, 9):
+            for y in range(F + 1, F + 4): v.set(x, y, z, AIR)
+    for y in range(F + 1, F + 5):
+        for x in (-2, 2): v.set(x, y, 9, DARK[0])
+    for x in (-1, 0, 1): v.set(x, F + 4, 9, DARK[0])
     v.ramp(0, F, 10, 'south', 1, TUFF, DARK[0], M + 'polished_deepslate_wall')
-    # visor and portholes in the orange of the spice gas
-    for x in range(-3, 4):
-        for y in (5, 6): v.bore(x, y, -20, 'south', M + 'orange_stained_glass', 5)
-    v.side_windows(5, (-1, 1, 4, 5), M + 'orange_stained_glass'); v.side_windows(6, (-1, 1, 4, 5), M + 'orange_stained_glass')
-    # skids: one under the nose, two under the ring
+    g = M + 'gray_stained_glass'                                       # windscreen, trapezoid side windows, roof strips
+    for y, w in ((6, 3), (7, 3), (8, 2)):
+        for x in range(-w, w + 1): v.bore(x, y, -20, 'south', g, 5)
+    v.side_windows(6, (-3, -2, -1, 0, 2, 3, 4, 5), g); v.side_windows(7, (-2, -1, 0, 3, 4), g)
+    for z in (0, 1, 2, 4, 5, 6):
+        for x in (-2, 2): v.set(x, v.topof(x, z), z, g)
     for z in (-7, -6): v.leg(0, z, DARK, DARK[0], 1, sym=False)
     for z in (3, 4): v.leg(4, z, DARK, DARK[0], 1)
-    for z in range(-4, 3): v.sym(2, 2, z, M + 'pearlescent_froglight') if v.get(2, 2, z) else None     # suspensor strips
-    # cabin
+    for z in range(-4, 3): v.sym(2, 1, z, M + 'pearlescent_froglight') if v.get(2, 1, z) else None     # suspensor strips
     v.station('Pilot', -1, F + 1, -7, 'north', 'orange', st(DARK, 'south', 'top')); v.station('Copilot', 1, F + 1, -7, 'north', 'orange', st(DARK, 'south', 'top'))
-    v.seats('brown', [(x, F + 1, z) for z in (-1, 1) for x in (-4, 4)], 'Passenger')
+    v.seats('light_gray', [(x, F + 1, z) for z in (-1, 1) for x in (-4, 4)], 'Passenger')
+    for z in (-2, 0, 2, 3):                                            # the pale bench goes on between the seats
+        for x, d in ((-4, 'west'), (4, 'east')):
+            if v.isair(x, F + 1, z): v.set(x, F + 1, z, st(QUARTZ, d))
     v.store((-4, F + 1, 5), (-4, F + 1, 6), (4, F + 1, 6), (4, F + 1, 5))
     v.lights(F, M + 'ochre_froglight', (0,), (-4, 0, 4)); v.rooms = [('cabin and hold', 0, F + 1, 4)]
     v.open = [(-9, 9, 0, 12, 7, 20)]
-    # mast
-    t = v.topof(0, 2); v.set(0, t + 1, 2, D + 'industrial_iron_bars'); v.set(0, t + 2, 2, M + 'lightning_rod[facing=up]')
+    t = v.topof(0, 2)                                                  # mast
+    for y in range(t + 1, 11): v.set(0, y, 2, D + 'industrial_iron_bars')
+    v.set(0, 11, 2, M + 'lightning_rod[facing=up]')
     return v
 
 
@@ -442,6 +455,12 @@ def atreides():
         if a >= 10 and -18 < z < -5: return TUFF if y > 6 else None
         if y in (5, 6, 7) and z % 7 == 3 and z < 10: return TUFF
         if y >= 16 and a <= 1 and z < 4: return OLIVE
+        top = v.get(x, y + 1, z) is None and y >= 11
+        if top and out:                                                              # roof plating: seams, inlaid panels
+            if z % 6 == 1 and z > -14 or a == 4 and z > 6: return DARK
+            if y < 15 and z > 6 and a < 4 and z % 6 in (3, 4, 5): return OLIVE if a <= 1 else TUFF
+            if a in (5, 6, 7) and (z // 6) % 2 and z > 3: return TUFF
+            if a == 3 and z < 4: return TUFF
     v.paint(coat)
     v.deck(4, C + 'cut_tuff_bricks', TBRICK[0]); v.deck(8, C + 'polished_cut_tuff', LIME[0]); v.deck(12, M + 'dark_oak_planks', LIME[0], (-5, 5, -15, 8))
     v.ramp(0, 4, -14, 'north', 1, TUFF, DARK[0], M + 'polished_deepslate_wall'); v.open = [(-3, 3, 0, 8, -20, -14)]
@@ -463,6 +482,19 @@ def atreides():
     v.store((-1, 5, 11), (0, 5, 11), (1, 5, 11), (-1, 9, -4), (0, 9, -4), (1, 9, -4))
     for x in range(-2, 3): v.set(x, 9, -19, st(DARK, 'north', 'top')); v.set(x, 9, -18, seat('green')) if x % 2 == 0 else None
     for x in (9, 11): v.pipe(x, 10, -21, -16)
+    for x in (-1, 1):                                                                # radiators, sensor boxes and a hatch on the roof
+        for z in range(10, 22, 2):
+            for X in (5, 6, 7):
+                t = v.topof(x * X, z)
+                if t and t <= 15: v.set(x * X, t + 1, z, slab(DARK))
+        for z in (-3, -2, -1, 0, 1):
+            t = v.topof(x * 8, z); v.set(x * 8, t + 1, z, slab(LIME if z % 2 else DARK))
+        for y in (5, 6, 7): v.set(x * 7, y, 17, IRON if y != 6 else M + 'ochre_froglight'); v.set(x * 7, y, 21, IRON if y != 6 else M + 'ochre_froglight')
+        for z in (18, 19, 20): v.set(x * 7, 5, z, COPPER[0]); v.set(x * 7, 7, z, COPPER[0])
+        for z in (-9, -7, -5): v.set(x * 5, 5, z, seat('green'))
+    for a in (-1, 0, 1):
+        for b in (22, 23):
+            t = v.topof(a, b); v.set(a, t + 1, b, slab(TUFF))
     # drives: a dark ring round a glowing plate
     for (x, y, z), t in list(v.b.items()):
         if z == 26 and (abs(x - .5) + .5 - 8.1) ** 2 + (y - 7) ** 2 < 5: v.set(x, y, z, M + 'ochre_froglight') if t != AIR else None
@@ -476,49 +508,70 @@ def atreides():
 
 
 # ================================================================ harkonnen ================================================================
+RAM = ('.RR...RR.', 'R..R.R..R', 'R.RRRRR.R', '.R.RRR.R.', '...RRR...', '....R....')
 def harkonnen():
-    """Harkonnen frigate: a squashed black ball gripping two gun arms, a long segmented tail, a mouth for a door."""
-    F = 4; v = Ship('block_frigate_harkonnen', [4, 8, 16], 12000)
-    ball = ell(.5, 10.4, -6, 11.4, 8.2, 11.6)
+    """Harkonnen frigate: a plated egg lying on its belly, a dark field of spheres on the breast, two ribbed rollers on the flanks."""
+    F = 4; v = Ship('block_frigate_harkonnen', [4, 8, 16], 7000)
+    egg = lambda X, Y, Z: ell(.5, 11.4, 0, 12.6, 10.6, np.where(Z < 0, 17.2, 27.2))(X, Y, Z)
     flat = plane(0, -1, 0, -2.6)
-    arm = lambda X, Y, Z: tube('x', 10.4, -6, 4.3, 4.3, -21, 22)(X, Y, Z)
-    cuffs = mirror(union(tube('x', 10.4, -6, 5.3, 5.3, 12, 14), tube('x', 10.4, -6, 5.3, 5.3, 19, 21.4)))
-    tail = lambda X, Y, Z: ell(.5, 10, 3, 7.8, 6.7, 26)(X, Y, Z)
-    segs = inter(grow(tail, .9), every('z', 4, 1, .5), plane(0, 0, -1, -7), plane(0, 0, 1, 24))
-    dome = ell(.5, 16.5, -6, 5.6, 6.2, 6.4)
-    pods = mirror(union(capsule('z', 9, 8, 2.9, 14, 25), box(4, 7, 16, 8, 9, 22)))
-    v.sculpt(union(inter(ball, flat), arm, cuffs, inter(tail, flat, plane(0, 0, 1, 27.5), plane(0, 0, -1, 4)), segs, dome, pods), (-24, 1, -20, 24, 25, 32), lambda x, y, z: BLACK, shell=1.0)
-    # claws holding the ball, from the belly up to the crown
-    claw = mirror(inter(minus(grow(ball, 1.7), grow(ball, .2)), plane(1, 0, .62, 1.6), plane(-1, 0, -.62, .6), plane(0, 0, 1, -6), plane(0, 1, 0, 17), plane(0, -1, 0, -3.5)))
-    v.sculpt(claw, (-15, 2, -21, 15, 20, -5), lambda x, y, z: DARK, shell=None)
+    def field(x, y, z):
+        """The breast: a wide triangle under the bridge, a waist at the door, a long diamond along the belly."""
+        a = abs(x)
+        if y >= 7: return z < -6 and y <= 15 and a <= 2.5 + (y - 7) * .8
+        return a <= 3.5 + min(max(z + 13, 0) * .5, 5.5, max(0, 16 - z) * .45)
+    def breast(X, Y, Z): return np.where(np.vectorize(field)(np.floor(X - .5) + 0, np.floor(Y), np.floor(Z)), -1.0, 1.0)
+    plates = minus(inter(grow(egg, .95), flat), breast)
+    roll = mirror(inter(ell(13.5, 10.6, -5.5, 9.8, 4.9, 5.2), plane(1, 0, 0, 21.4)))
+    v.sculpt(union(inter(egg, flat), plates, roll), (-24, 1, -20, 24, 25, 32), lambda x, y, z: CTUFF, shell=.9)
+    for k in v.air(-9, 9, 0, 7, 21, 30): v.set(*k, TILE[0])                         # solid under the tail room
     def coat(x, y, z, out):
         a = abs(x)
-        if a >= 19 or 12 <= a <= 13 and abs(z + 6) < 7: return DARK
-        if z > 7 and a < 9 and (z - 1) % 4 == 0: return TILE
-        if a in (6, 7, 8, 9, 10, 11, 12) and z >= 24 and y < 12: return TILE
-        if y >= 18 and abs(z + 6) < 7 and (x == 0 or z == -6): return TILE
-        if y <= 4: return TILE
+        if a >= 14 and abs(z + 5.5) < 6: return DARK if a >= 20 or y in (8, 10, 12) else TUFF
+        if out and (field(x, y, z) and (z < -5 or y <= 3) or a <= 6 and y < 9 and z < -14): return BLACK
+        if a <= 1 and y > 14: return DARK if z % 6 else TUFF                         # keel line over the crown
+        s = z - abs(y - 10) * .5                                                     # overlapping side plates
+        if int(s + 60) % 11 == 0: return DARK
+        if y <= 5: return TILE
+        return CTUFF if int(s + 60) // 11 % 2 else TUFF
     v.paint(coat)
-    v.deck(4, M + 'polished_deepslate', DBRICK[0]); v.deck(8, M + 'deepslate_tiles', BBRICK[0]); v.deck(16, M + 'polished_deepslate', BBRICK[0], (-6, 6, -14, 2))
-    # the mouth: a red throat and the ramp for a tongue
+    for x in range(-9, 10):                                                          # the spheres, in staggered rows
+        for y in range(8, 16):
+            if y % 2 or (x + y // 2) % 2 or not field(x, y, -10): continue
+            k = v.skin(x, y, -40, 'south')
+            if k and k[2] < -8 and k[2] > -19: v.set(*((x, y, k[2] - 1) if k[2] > -18 else k), CTUFF[0])
+        for z in range(-8, 16):
+            if z % 2 == 0 and (x + z // 2) % 2 == 0 and field(x, 2, z) and v.get(x, 2, z) not in (None, AIR) and v.get(x, 1, z) is None: v.set(x, 2, z, CTUFF[0])
+    v.deck(4, M + 'polished_deepslate', DBRICK[0], (-9, 9, -20, 18)); v.deck(8, M + 'deepslate_tiles', TBRICK[0]); v.deck(16, M + 'polished_deepslate', TBRICK[0], (-7, 7, -14, 3))
+    v.wallz(3, 16, TBRICK[0], (), 6, -7, 7); v.wallx(-7, 16, TBRICK[0], -14, 3, (), 6); v.wallx(7, 16, TBRICK[0], -14, 3, (), 6)   # the bridge is a closed box
+    # the mouth: the ramp comes down through the waist of the field
     v.ramp(0, 4, -13, 'north', 2, DARK, DARK[0], M + 'polished_blackstone_wall'); v.open = [(-5, 5, 0, 8, -26, -12)]
-    # inner stairs
     v.flight(-4, 4, -3, 'north', 1, DARK, D + 'industrial_iron_bars')
-    v.ladder(0, 9, 16, -3, 'north', BBRICK[0])
-    v.wallz(8, 8, BBRICK[0]); v.wallz(17, 8, BBRICK[0]); v.wallz(6, 4, BBRICK[0])
-    for x in (-3, -2, -1, 0, 1, 2, 3):
-        for y in (18, 19): v.bore(x, y, -40, 'south', M + 'red_stained_glass', 4)
+    v.ladder(0, 9, 16, -3, 'north', TBRICK[0])
+    v.wallz(8, 8, TBRICK[0]); v.wallz(17, 8, TBRICK[0]); v.wallz(6, 4, TBRICK[0])
+    for x in (-5, -4, -3, -2, 2, 3, 4, 5):                                           # two eyes over the breast
+        for y in (18, 19): v.bore(x, y, -40, 'south', M + 'red_stained_glass', 5)
     v.station('Commander', 0, 17, -5, 'north', 'red'); v.station('Pilot', -2, 17, -7, 'north', 'red', st(DARK, 'south', 'top')); v.station('Copilot', 2, 17, -7, 'north', 'red', st(DARK, 'south', 'top'))
     v.station('Gunner port', -18, 9, -6, 'west', 'red'); v.station('Gunner starboard', 18, 9, -6, 'east', 'red')
     for y in (10, 11): v.bore(-40, y, -6, 'east', M + 'red_stained_glass', 4); v.bore(40, y, -6, 'west', M + 'red_stained_glass', 4)
-    v.lights(4, M + 'shroomlight', (-4, 0, 4), (-9, -4, 2, 8, 13)); v.lights(8, M + 'shroomlight', (-17, -13, -8, -4, 0, 4, 8, 13, 17), (-10, -6, -2, 4, 12, 20)); v.lights(16, M + 'shroomlight', (0,), (-5,))
-    for x, z in ((7, -11), (7, -1), (5, 18)): v.leg(x, z, TILE, DARK[0], 1)
-    for x in (-1, 1): v.set(x * 3, 6, -14, M + 'polished_blackstone_wall')
-    v.store((-5, 5, -6), (-4, 5, -6), (-3, 5, -6), (6, 5, -5), (6, 5, -4), (4, 5, 4), (4, 5, 5), (-4, 5, 5), (5, 9, 15), (-5, 9, 15))
-    for x in (-5, 5):
+    v.lights(4, M + 'shroomlight', (-5, 0, 5), (-9, -4, 2, 8, 13)); v.lights(8, M + 'shroomlight', (-17, -13, -8, -4, 0, 4, 8, 13, 17), (-10, -6, -2, 4, 12, 20)); v.lights(16, M + 'shroomlight', (0,), (-10, -5))
+    for x, z in ((8, -9), (7, 13)): v.leg(x, z, TILE, DARK[0], 1)
+    v.store((-5, 5, -6), (-4, 5, -6), (-3, 5, -6), (6, 5, -5), (6, 5, -4), (4, 5, 4), (4, 5, 5), (-4, 5, 5), (-6, 5, 9), (-6, 5, 10), (-6, 6, 9), (6, 5, 9), (6, 5, 12), (5, 5, 12), (5, 9, 15), (-5, 9, 15))
+    for x in (-7, 7):
         for z in (9, 11, 13): v.bed(x, 9, z, 'south', 'black')
     for x in range(-3, 4): v.set(x, 9, -13, st(DARK, 'north', 'top'))
-    v.seats('black', [(x, 9, -12) for x in (-3, -1, 1, 3)]); v.side_windows(10, (2, 3, 6, 7, 19), M + 'red_stained_glass')
+    v.seats('black', [(x, 9, -12) for x in (-3, -1, 1, 3)]); v.side_windows(10, (12, 14, 19, 20), M + 'red_stained_glass')
+    for x in (-7, -6, -5, 5, 6, 7):                                                  # drives sunk in the stern
+        for y in (7, 8, 9):
+            k = v.skin(x, y, 40, 'north')
+            if k: v.set(*k, M + 'shroomlight' if y < 9 else BLACK[0])
+    for z in range(-10, 23):                                                         # red runner through the main deck
+        for x in (-1, 0, 1):
+            if v.get(x, 8, z) == M + 'deepslate_tiles': v.set(x, 8, z, M + ('red_terracotta' if x == 0 else 'black_terracotta'))
+    for x in (6, 7, 8, 9): v.set(x, 9, -5, M + 'dark_oak_slab[type=top]')            # war table, racks
+    v.seats('red', [(x, 9, z) for x in (6, 8) for z in (-7, -3)])
+    for x in (-10, -9, 9, 10): v.set(x, 9, 7, IRON); v.set(x, 10, 7, M + 'polished_blackstone_wall')
+    for x in (-3, 3): v.set(x, 9, 22, M + 'dark_oak_slab[type=top]'); v.seats('black', [(x, 9, 20)])
+    emblem(v, 5, 13, RAM, M + 'red_concrete')
     v.rooms = [('hold', 0, 5, -2), ('great cabin', 0, 9, -9), ('quarters', 0, 9, 12), ('tail room', 0, 9, 20)]
     return v
 
@@ -627,6 +680,9 @@ def smugglers():
     for x, z in ((-8, -14), (6, -12), (-8, 11), (8, 12)): v.leg(x, z, DARK, DARK[0], 1, sym=False)
     v.store((-9, 5, -7), (-9, 5, -6), *[(x, y, z) for x in (9, 10) for z in (-5, -4) for y in (5, 6)], (11, 5, 4), (11, 5, 3), (10, 5, 4))
     for z in (-7, -4, -1): v.bed(-7, 5, z, 'east', 'brown')
+    for z in (-7, -4):                                                                                # two upper bunks: five beds for five posts
+        v.bed(-7, 7, z, 'east', 'brown')
+        for x in (-7, -6): v.set(x, 6, z, M + 'dark_oak_slab[type=top]')
     # crates and crane on the open deck
     for x, z, h in ((-9, 12, 2), (-8, 12, 1), (-9, 11, 1), (-9, 5, 1)):
         for y in range(5, 5 + h): v.set(x, y, z, OCH[0] if h == 2 else MUD[0])
@@ -654,22 +710,29 @@ def troop():
     hull = inter(hexa, bow, aft)
     chev = lambda X, Y, Z: np.abs((Z + np.abs(Y - 9.5) * .8 + 3) % 8 - 4) - 1.0
     ribs = inter(grow(hull, 1.1), chev, plane(0, 0, -1, 11), plane(0, 0, 1, 17))
-    v.sculpt(union(hull, ribs), (-16, 0, -24, 17, 20, 24), lambda x, y, z: DARK, shell=1.0)
+    v.sculpt(union(hull, ribs), (-16, 0, -24, 17, 20, 24), lambda x, y, z: TUFF, shell=1.0)
     def coat(x, y, z, out):
         c = abs((z + .5 + abs(y + .5 - 9.5) * .8 + 3) % 8 - 4)
-        if -11 <= z <= 17 and c < 1.3: return TILE
-        if -11 <= z <= 17 and 1.3 <= c < 2.1 and 5 <= y <= 14: return COPPER
-        if z < -11 and abs(y - 9) < 1: return TILE
+        if -11 <= z <= 17 and c < 1.3: return DARK
+        if -11 <= z <= 17 and 1.3 <= c < 2.1 and 8 <= y <= 11 and out: return COPPER
+        if z < -11 and abs(y - 9) < 1: return DARK
         if z < -13 and y in (4, 5, 6, 7, 8) and abs(x) in (4, 5): return COPPER
         if z < -11 and 13 <= y <= 15 and abs(x) in (6, 7): return COPPER
-        if y >= 16 and abs(x) <= 2: return TILE
-        if y <= 3: return BLACK
+        if y >= 16 and abs(x) <= 2: return DARK
+        if y <= 3: return TILE
+        if z < -11: return TUFF if y > 13 or y < 5 else CTUFF                          # cut faces of the bow, each its own grey
+        if y <= 6: return DARK
+        if y >= 13: return CTUFF if (z + 40) % 9 else TUFF
+        if out and y == 9: return DARK
     v.paint(coat)
-    v.deck(4, D + 'industrial_iron_sheet_metal', DBRICK[0]); v.deck(8, M + 'deepslate_tiles', DBRICK[0]); v.deck(12, M + 'polished_deepslate', DBRICK[0])
+    v.deck(4, D + 'industrial_iron_sheet_metal', TBRICK[0]); v.deck(8, M + 'deepslate_tiles', TBRICK[0]); v.deck(12, M + 'polished_deepslate', TBRICK[0])
     v.ramp(0, 4, -15, 'north', 3, DARK, DARK[0], M + 'polished_blackstone_wall'); v.open = [(-6, 6, 0, 9, -28, -13)]
+    for x in range(-3, 4):                                             # lane from the ramp to the stairs
+        for z in range(-13, 12):
+            if v.get(x, 4, z) == D + 'industrial_iron_sheet_metal' and abs(x) == 3: v.set(x, 4, z, M + 'yellow_terracotta' if z % 3 else M + 'black_terracotta')
     v.flight(0, 4, 12, 'south', 1, DARK, D + 'industrial_iron_bars'); v.flight(0, 8, 9, 'north', 1, DARK, D + 'industrial_iron_bars')
     v.store(*[(x, 5, 15) for x in (-1, 0, 1)], *[(x, 9, 6) for x in (-1, 0, 1)])
-    v.wallz(-5, 8, DBRICK[0], ((0, 1),)); v.wallz(3, 12, DBRICK[0], ((0, 1),))
+    v.wallz(-5, 8, TBRICK[0], ((0, 1),)); v.wallz(3, 12, TBRICK[0], ((0, 1),))
     for x in range(-5, 6): v.bore(x, 14, -40, 'south', M + 'red_stained_glass', 4)
     v.station('Commander', 0, 13, -5, 'north', 'red'); v.station('Pilot', -2, 13, -8, 'north', 'black', st(DARK, 'south', 'top')); v.station('Copilot', 2, 13, -8, 'north', 'black', st(DARK, 'south', 'top'))
     v.station('Gunner port', -7, 9, -9, 'west', 'red'); v.station('Gunner starboard', 7, 9, -9, 'east', 'red')
@@ -701,7 +764,7 @@ def troop():
 # ================================================================ heighliner ================================================================
 def heighliner():
     """Heighliner: a cut of the Guild's great cylinder around one docking hall. A place, not a craft: it never flies."""
-    F, G = 8, 16; v = Ship('block_heighliner', [F, G], 34000); cy = 19
+    F, G = 8, 16; v = Ship('block_heighliner', [F, G], 34000); v.showy = True; cy = 19
     def oval(a, b, y0=cy):
         """Oval tunnel along z; a and b may depend on z."""
         def f(X, Y, Z):
