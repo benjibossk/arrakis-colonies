@@ -92,6 +92,7 @@ def main():
     errors += run('node', 'tools/test_war.js')
     errors += run(sys.executable, 'tools/sync_pack_kubejs.py', '--check')
     errors += run(sys.executable, 'tools/build_quests.py', '--check')
+    errors += run(sys.executable, 'tools/build_house_skills.py', '--check')
     errors += check_json()
     errors += check_pack_index()
     errors += check_web_server()

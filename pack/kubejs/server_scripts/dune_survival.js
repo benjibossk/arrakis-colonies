@@ -166,7 +166,7 @@ function sandRhythm(p, t) {
     if (p.isSprinting()) n += 2
     if (!p.onGround()) n += 2
   }
-  if (n > 0) n *= houseTraits(p).noise * difficulty(p.server).noise
+  if (n > 0) n *= houseTraits(p).noise * difficulty(p.server).noise * (houseSkill(p, 'noise') ? 0.75 : 1) * (houseSkill(p, 'noise2') ? 0.75 : 1)
   st.noise = Math.max(0, st.noise + n)
   if (st.noise >= 12 && !st.warned) { st.warned = true; p.tell(TR('surv.steps_regular').color('yellow')) }
   if (st.noise >= 20) {

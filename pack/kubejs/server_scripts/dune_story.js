@@ -32,6 +32,7 @@ function storyStep(s, p, key) {
   if (!STORY_TASKS[h] || !STORY_TASKS[h][key]) return
   s.runCommandSilent(`ftbquests change_progress ${p.username} complete ${STORY_TASKS[h][key]}`)
   p.persistentData.putBoolean('story_' + h + '_' + key, true)
+  houseSkills(p)
   const mark = 'dune_story_' + h + '_' + key
   if (key.indexOf('war_') == 0 || s.persistentData.getBoolean(mark)) return
   s.persistentData.putBoolean(mark, true)
@@ -47,6 +48,7 @@ function storyOrder(s, p, h) {
   d.putInt('war_orders_' + h, n)
   storyStep(s, p, 'war_first')
   if (n >= STORY_ORDERS) storyStep(s, p, 'war_trusted')
+  houseSkills(p)
 }
 
 // ---------- harvesters (called by dune_harvest.js) ----------

@@ -39,6 +39,7 @@ function houseBody(s, p) {
   put('minecraft:generic.max_health', t.hp)
   put('legendarysurvivaloverhaul:heat_resistance', Math.max(0, t.heat)) // cannot go below 0
   put('legendarysurvivaloverhaul:heating_temperature', Math.max(0, -t.heat))
+  houseSkills(p)
 }
 PlayerEvents.loggedIn(e => houseBody(e.server, e.player))
 PlayerEvents.respawned(e => {
@@ -54,7 +55,7 @@ PlayerEvents.respawned(e => {
 ServerEvents.tick(e => {
   if (e.server.tickCount % 12000 != 6000) return
   e.server.players.forEach(p => {
-    const w = houseTraits(p).water
+    const w = houseTraits(p).water + (houseSkill(p, 'water') ? 1 : 0)
     if (w && !p.isCreative() && !p.isSpectator() && String(p.level.dimension) === 'dune:arrakis') hydrate(p, w)
   })
 })
@@ -67,5 +68,6 @@ function housePrice(p, f, item, spice) {
   if (item == 'dune:solari') k = 1
   else if (mine == 'smugglers' || (mine == 'bene_gesserit' && getRep(p, f) >= 10)) k = 0.75
   else if (mine == 'fremen' && HOUSE_METALS.indexOf(item) >= 0) k = 1.25
+  if (item != 'dune:solari' && houseSkill(p, 'price')) k *= 0.9
   return Math.max(1, Math.round(spice * k))
 }

@@ -1,0 +1,30 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "sandwalk",
+        "crysknife"
+      ],
+      [
+        "crysknife",
+        "raid"
+      ],
+      [
+        "sandwalk",
+        "water"
+      ],
+      [
+        "water",
+        "sun"
+      ],
+      [
+        "raid",
+        "naib"
+      ],
+      [
+        "sun",
+        "naib"
+      ]
+    ]
+  }
+}

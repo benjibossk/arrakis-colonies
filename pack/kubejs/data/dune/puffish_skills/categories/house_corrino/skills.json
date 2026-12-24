@@ -1,0 +1,33 @@
+{
+  "throne": {
+    "x": 0,
+    "y": 0,
+    "definition": "throne",
+    "root": true
+  },
+  "salusa": {
+    "x": -60,
+    "y": -30,
+    "definition": "salusa"
+  },
+  "blade": {
+    "x": -120,
+    "y": -30,
+    "definition": "blade"
+  },
+  "choam": {
+    "x": -60,
+    "y": 30,
+    "definition": "choam"
+  },
+  "decree": {
+    "x": -120,
+    "y": 30,
+    "definition": "decree"
+  },
+  "sardaukar": {
+    "x": -180,
+    "y": 0,
+    "definition": "sardaukar"
+  }
+}

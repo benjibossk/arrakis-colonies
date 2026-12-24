@@ -1,0 +1,17 @@
+{
+  "title": {
+    "translate": "dune.house.bene_gesserit"
+  },
+  "description": {
+    "translate": "dune.hskill.description"
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:purple_banner"
+    }
+  },
+  "background": "minecraft:textures/block/obsidian.png",
+  "unlocked_by_default": false,
+  "starting_points": 0
+}

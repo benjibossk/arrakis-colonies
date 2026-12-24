@@ -1,0 +1,30 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "throne",
+        "salusa"
+      ],
+      [
+        "salusa",
+        "blade"
+      ],
+      [
+        "throne",
+        "choam"
+      ],
+      [
+        "choam",
+        "decree"
+      ],
+      [
+        "blade",
+        "sardaukar"
+      ],
+      [
+        "decree",
+        "sardaukar"
+      ]
+    ]
+  }
+}

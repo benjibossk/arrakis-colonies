@@ -1,0 +1,17 @@
+{
+  "title": {
+    "translate": "dune.house.smugglers"
+  },
+  "description": {
+    "translate": "dune.hskill.description"
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:cyan_banner"
+    }
+  },
+  "background": "minecraft:textures/block/deepslate_bricks.png",
+  "unlocked_by_default": false,
+  "starting_points": 0
+}

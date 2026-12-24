@@ -1,0 +1,199 @@
+{
+  "bindu": {
+    "title": {
+      "translate": "dune.hskill.bene_gesserit.bindu"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.fall"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:string"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.safe_fall_distance",
+          "value": 3,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "weirding": {
+    "title": {
+      "translate": "dune.hskill.bene_gesserit.weirding"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.aspd"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_sword"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "unheard": {
+    "title": {
+      "translate": "dune.hskill.bene_gesserit.unheard"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.noise"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:white_wool"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_noise"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "missionaria": {
+    "title": {
+      "translate": "dune.hskill.bene_gesserit.missionaria"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.camp"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:book"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_camp"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "truth": {
+    "title": {
+      "translate": "dune.hskill.bene_gesserit.truth"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.price"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_price"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "mother": {
+    "title": {
+      "translate": "dune.hskill.bene_gesserit.mother"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.hskill.fx.hp4"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.hskill.fx.water"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:potion"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_water"
+        }
+      }
+    ],
+    "cost": 2
+  }
+}

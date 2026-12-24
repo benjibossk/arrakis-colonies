@@ -1,0 +1,30 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "deal",
+        "shadow"
+      ],
+      [
+        "shadow",
+        "getaway"
+      ],
+      [
+        "deal",
+        "hideout"
+      ],
+      [
+        "hideout",
+        "hands"
+      ],
+      [
+        "getaway",
+        "king"
+      ],
+      [
+        "hands",
+        "king"
+      ]
+    ]
+  }
+}

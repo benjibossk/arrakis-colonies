@@ -459,7 +459,7 @@ Ordered by gain for "playable with my friends". Each PR is small, playable alone
 
 After PR 3, stop and play one evening with friends. Note the time of each quest: those notes replace every (E) of section 2 before PR 6.
 
-Related issues: #11 (stories, PR 11 to 16), #43 (Smugglers and Bene Gesserit start, decided here by PR 3), #36 (skill tree per House, not in this plan), #32 (server load: watch PR 3 and 5). Issues #22 and #23 are reserved for a contributor: this plan uses the existing camps and does not redesign them or the desert.
+Related issues: #11 (stories, PR 11 to 16), #43 (Smugglers and Bene Gesserit start, decided here by PR 3), #36 (skill tree per House, built: `tools/build_house_skills.py`, six skills per House, points from story steps and one for three war orders, capped at 7, lost on defection), #32 (server load: watch PR 3 and 5). Issues #22 and #23 are reserved for a contributor: this plan uses the existing camps and does not redesign them or the desert.
 
 ### To check in game before trusting this document
 

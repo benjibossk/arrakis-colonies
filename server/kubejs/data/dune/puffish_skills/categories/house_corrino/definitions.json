@@ -1,0 +1,203 @@
+{
+  "throne": {
+    "title": {
+      "translate": "dune.hskill.corrino.throne"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.arm2"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_helmet"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "salusa": {
+    "title": {
+      "translate": "dune.hskill.corrino.salusa"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.heat"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "legendarysurvivaloverhaul:heat_resistance",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "blade": {
+    "title": {
+      "translate": "dune.hskill.corrino.blade"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.dmg1"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond_sword"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "choam": {
+    "title": {
+      "translate": "dune.hskill.corrino.choam"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.price"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "dune:solari"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_price"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "decree": {
+    "title": {
+      "translate": "dune.hskill.corrino.decree"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.camp"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:paper"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_camp"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "sardaukar": {
+    "title": {
+      "translate": "dune.hskill.corrino.sardaukar"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.hskill.fx.dmg1"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.hskill.fx.arm2"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2
+  }
+}

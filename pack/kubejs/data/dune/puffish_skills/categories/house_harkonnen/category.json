@@ -1,0 +1,17 @@
+{
+  "title": {
+    "translate": "dune.house.harkonnen"
+  },
+  "description": {
+    "translate": "dune.hskill.description"
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:black_banner"
+    }
+  },
+  "background": "minecraft:textures/block/blackstone.png",
+  "unlocked_by_default": false,
+  "starting_points": 0
+}

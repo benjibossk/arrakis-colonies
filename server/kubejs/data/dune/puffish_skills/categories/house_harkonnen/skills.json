@@ -1,0 +1,33 @@
+{
+  "fear": {
+    "x": 0,
+    "y": 0,
+    "definition": "fear",
+    "root": true
+  },
+  "arena": {
+    "x": -60,
+    "y": -30,
+    "definition": "arena"
+  },
+  "brute": {
+    "x": -120,
+    "y": -30,
+    "definition": "brute"
+  },
+  "quota": {
+    "x": -60,
+    "y": 30,
+    "definition": "quota"
+  },
+  "suspensors": {
+    "x": -120,
+    "y": 30,
+    "definition": "suspensors"
+  },
+  "heir": {
+    "x": -180,
+    "y": 0,
+    "definition": "heir"
+  }
+}

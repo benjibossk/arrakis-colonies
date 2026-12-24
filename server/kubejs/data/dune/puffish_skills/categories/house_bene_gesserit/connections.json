@@ -1,0 +1,30 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "bindu",
+        "weirding"
+      ],
+      [
+        "weirding",
+        "unheard"
+      ],
+      [
+        "bindu",
+        "missionaria"
+      ],
+      [
+        "missionaria",
+        "truth"
+      ],
+      [
+        "unheard",
+        "mother"
+      ],
+      [
+        "truth",
+        "mother"
+      ]
+    ]
+  }
+}

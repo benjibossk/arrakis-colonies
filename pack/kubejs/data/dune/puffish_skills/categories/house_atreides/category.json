@@ -1,0 +1,17 @@
+{
+  "title": {
+    "translate": "dune.house.atreides"
+  },
+  "description": {
+    "translate": "dune.hskill.description"
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:green_banner"
+    }
+  },
+  "background": "minecraft:textures/block/moss_block.png",
+  "unlocked_by_default": false,
+  "starting_points": 0
+}

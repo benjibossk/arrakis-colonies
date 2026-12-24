@@ -1,0 +1,17 @@
+{
+  "title": {
+    "translate": "dune.house.fremen"
+  },
+  "description": {
+    "translate": "dune.hskill.description"
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:orange_banner"
+    }
+  },
+  "background": "minecraft:textures/block/sandstone.png",
+  "unlocked_by_default": false,
+  "starting_points": 0
+}

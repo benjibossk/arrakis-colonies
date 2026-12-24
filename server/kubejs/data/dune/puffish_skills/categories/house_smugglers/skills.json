@@ -1,0 +1,33 @@
+{
+  "deal": {
+    "x": 0,
+    "y": 0,
+    "definition": "deal",
+    "root": true
+  },
+  "shadow": {
+    "x": -60,
+    "y": -30,
+    "definition": "shadow"
+  },
+  "getaway": {
+    "x": -120,
+    "y": -30,
+    "definition": "getaway"
+  },
+  "hideout": {
+    "x": -60,
+    "y": 30,
+    "definition": "hideout"
+  },
+  "hands": {
+    "x": -120,
+    "y": 30,
+    "definition": "hands"
+  },
+  "king": {
+    "x": -180,
+    "y": 0,
+    "definition": "king"
+  }
+}

@@ -327,7 +327,9 @@ ServerEvents.tick(e => {
   if (s.tickCount % CAMP.periode != 0 || Math.random() > difficulty(s).camp) return
   const ps = joueurs(s).filter(p => !p.isSpectator() && !p.isCreative())
   if (ps.length == 0) return
-  lancerCamp(fairPick(ps, 'camp', p => houseTraits(p).camp), false, null)
+  const p = fairPick(ps, 'camp', q => houseTraits(q).camp)
+  if (houseSkill(p, 'camp') && Math.random() < 0.4) return // skill of the House: this camp settles nowhere
+  lancerCamp(p, false, null)
 })
 
 // Proximity message, survivors leaving broken camps, friend or foe

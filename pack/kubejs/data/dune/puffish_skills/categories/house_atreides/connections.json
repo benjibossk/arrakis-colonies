@@ -1,0 +1,30 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "honour",
+        "drill"
+      ],
+      [
+        "drill",
+        "guard"
+      ],
+      [
+        "honour",
+        "alliances"
+      ],
+      [
+        "alliances",
+        "desert"
+      ],
+      [
+        "guard",
+        "muaddib"
+      ],
+      [
+        "desert",
+        "muaddib"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "honour": {
+    "title": {
+      "translate": "dune.hskill.atreides.honour"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.hp4"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "drill": {
+    "title": {
+      "translate": "dune.hskill.atreides.drill"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.aspd"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_sword"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "guard": {
+    "title": {
+      "translate": "dune.hskill.atreides.guard"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.arm2"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "alliances": {
+    "title": {
+      "translate": "dune.hskill.atreides.alliances"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.price"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:writable_book"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_price"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "desert": {
+    "title": {
+      "translate": "dune.hskill.atreides.desert"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.water"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "dune:literjon"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_water"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "muaddib": {
+    "title": {
+      "translate": "dune.hskill.atreides.muaddib"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.hskill.fx.noise"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.hskill.fx.spd"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:rabbit_foot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_noise"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2
+  }
+}

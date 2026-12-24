@@ -1,0 +1,201 @@
+{
+  "deal": {
+    "title": {
+      "translate": "dune.hskill.smugglers.deal"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.price"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "dune:solari"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_price"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "shadow": {
+    "title": {
+      "translate": "dune.hskill.smugglers.shadow"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.sneak"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ink_sac"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.sneaking_speed",
+          "value": 0.3,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "getaway": {
+    "title": {
+      "translate": "dune.hskill.smugglers.getaway"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.spd"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "hideout": {
+    "title": {
+      "translate": "dune.hskill.smugglers.hideout"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.camp"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spyglass"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_camp"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "hands": {
+    "title": {
+      "translate": "dune.hskill.smugglers.hands"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.reach"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:tripwire_hook"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:player.block_interaction_range",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "king": {
+    "title": {
+      "translate": "dune.hskill.smugglers.king"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.hskill.fx.noise"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.hskill.fx.hp4"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:chest"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_noise"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2
+  }
+}

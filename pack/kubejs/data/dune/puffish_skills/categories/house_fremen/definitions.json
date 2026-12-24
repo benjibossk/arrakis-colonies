@@ -1,0 +1,201 @@
+{
+  "sandwalk": {
+    "title": {
+      "translate": "dune.hskill.fremen.sandwalk"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.noise"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sand"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_noise"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "crysknife": {
+    "title": {
+      "translate": "dune.hskill.fremen.crysknife"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.dmg1"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "dune:lame_kindjal"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "raid": {
+    "title": {
+      "translate": "dune.hskill.fremen.raid"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.spd"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_boots"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "water": {
+    "title": {
+      "translate": "dune.hskill.fremen.water"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.water"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "dune:literjon"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_water"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "sun": {
+    "title": {
+      "translate": "dune.hskill.fremen.sun"
+    },
+    "description": {
+      "translate": "dune.hskill.fx.heat"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "legendarysurvivaloverhaul:heat_resistance",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "naib": {
+    "title": {
+      "translate": "dune.hskill.fremen.naib"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "dune.hskill.fx.noise"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "translate": "dune.hskill.fx.hp4"
+        }
+      ]
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "dunemm:spice"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "dune_sk_noise2"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2
+  }
+}

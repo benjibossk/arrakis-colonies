@@ -1,6 +1,12 @@
 {
   "version": 3,
   "categories": [
+    "house_atreides",
+    "house_harkonnen",
+    "house_corrino",
+    "house_fremen",
+    "house_smugglers",
+    "house_bene_gesserit",
     "bene_gesserit",
     "mentat",
     "ginaz",

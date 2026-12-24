@@ -1,0 +1,30 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "fear",
+        "arena"
+      ],
+      [
+        "arena",
+        "brute"
+      ],
+      [
+        "fear",
+        "quota"
+      ],
+      [
+        "quota",
+        "suspensors"
+      ],
+      [
+        "brute",
+        "heir"
+      ],
+      [
+        "suspensors",
+        "heir"
+      ]
+    ]
+  }
+}

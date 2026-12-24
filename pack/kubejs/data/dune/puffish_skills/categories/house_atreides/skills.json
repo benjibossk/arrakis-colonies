@@ -1,0 +1,33 @@
+{
+  "honour": {
+    "x": 0,
+    "y": 0,
+    "definition": "honour",
+    "root": true
+  },
+  "drill": {
+    "x": -60,
+    "y": -30,
+    "definition": "drill"
+  },
+  "guard": {
+    "x": -120,
+    "y": -30,
+    "definition": "guard"
+  },
+  "alliances": {
+    "x": -60,
+    "y": 30,
+    "definition": "alliances"
+  },
+  "desert": {
+    "x": -120,
+    "y": 30,
+    "definition": "desert"
+  },
+  "muaddib": {
+    "x": -180,
+    "y": 0,
+    "definition": "muaddib"
+  }
+}
