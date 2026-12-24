@@ -708,5 +708,6 @@
   "dune.hskill.bene_gesserit.unheard": "들리지 않는 자",
   "dune.hskill.bene_gesserit.missionaria": "미셔나리아 프로텍티바",
   "dune.hskill.bene_gesserit.truth": "진실 감각",
-  "dune.hskill.bene_gesserit.mother": "대모"
+  "dune.hskill.bene_gesserit.mother": "대모",
+  "dune.raid.attacker": "%s 습격. 공격자: %s"
 }

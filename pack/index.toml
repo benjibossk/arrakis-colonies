@@ -170,47 +170,47 @@ hash = "d2d30af0495aa1ed92a7e1d35a3987642dd0a47005ca450a817eaf492af771af"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "dd35c6b153e36598e1c12a48578c3c4b66638602af0f1c8db0531cbd33eabf59"
+hash = "ac1cf0d2b050ff9a470f462858143a29fda194f6c96f85275788ffce6f3906f0"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "c3a091c310676a0d3e55e1edb9ea16e4389836107d815ca0cdba4e6a84a5cdc6"
+hash = "530fe8a5d56e243f63d83c866c1456ec410cf07f1f51a2bb022f882d2fca3252"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "ab1642586c6bb87a7935e764dbf7791b4c7a0681c15b05ea5d1116e36471a03d"
+hash = "74a9e29ed251300310d83828da9fccbf023da5ebbc4175a7c1983e05239e9402"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "5923cab98cb5ffa83ac5ae3adc243aacce11e27c925434ab27562d7155a80527"
+hash = "1ff9857fff52020858e7168e96e437da9299276ead19b4bcd1012a68c49036f0"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "2af5f4f3228c83d253a43c9b9914fc54a09d5f82cfdcf29b82ad8e34d6d1821a"
+hash = "58f52e6ca56944ea4797eac90a405a9a8a0566b552fc401b92ccfb5c4c9a9000"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "f6644fc3d18b6cd5983a9be084965072158244d8da43b850116b94eb5dc8daa6"
+hash = "87119850ab90cf3246131bfde055b0363a3d84bf9623483015a13f1c98de1040"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "dd0949d5e02f4d1e7ed45f2cf797d5b6aa7a2fd4b16ebfb34251c15af06a619e"
+hash = "94138d5764644e7d3bc417df6c8f6c9bc52c8520d82e5d6d925a11019b8140f9"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "a7caf221c2e28a33686eb19d5fdc9d6f663c5ac093ccaf3801ade201b3f78fdd"
+hash = "9b236ee7a6e93c3151296650b7bac2371745e3bc4147bb10b2dcf6b2ac7071d1"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "892eeef3549d6ef0320b52cce7b5a520c3f02bfcbcc0d10bb3cad7e6bd28668d"
+hash = "b7b5df4d978a9d11d7e395e252b2ede445c5c8a386be7eb1bd5454182602aa25"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "170e3b4e32841f3980f62f9ebed3d0c85ce42461fbf63c30827834b6a01eff70"
+hash = "0b38df3be3aaa4a15ef63c2bebf3eb838bb76b7fe259f58137aa075895edd453"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "b82329dd0e4ee3ff30400d2da84fb5e0ff58da7152cc2ab4d6223ad3e7541eaa"
+hash = "9da3711d8bbbab139ef59b3519131b8607503fe70acfe94021b2e02d3c237a83"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/stilltent.json"
@@ -14394,7 +14394,7 @@ hash = "8a09945ec10b87c72cfa517500a7e91709dcfee1a1dc68dde00d15695622a289"
 
 [[files]]
 file = "kubejs/server_scripts/dune_raids.js"
-hash = "e039b38500ccfd707dc0069882a24ca0bcbb5eb393d48288d927a9fe4be65867"
+hash = "1717b07012fc2dd05efdefdaf705687d2e851ea9da6c2edb3f64faa0918ef9e7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_recettes_armures.js"

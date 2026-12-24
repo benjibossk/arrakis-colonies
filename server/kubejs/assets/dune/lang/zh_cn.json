@@ -708,5 +708,6 @@
   "dune.hskill.bene_gesserit.unheard": "无声",
   "dune.hskill.bene_gesserit.missionaria": "护使团",
   "dune.hskill.bene_gesserit.truth": "真言感知",
-  "dune.hskill.bene_gesserit.mother": "圣母"
+  "dune.hskill.bene_gesserit.mother": "圣母",
+  "dune.raid.attacker": "%s 遭到袭击。袭击者:%s"
 }

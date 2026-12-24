@@ -708,5 +708,6 @@
   "dune.hskill.bene_gesserit.unheard": "Неслышная",
   "dune.hskill.bene_gesserit.missionaria": "Миссионария Протектива",
   "dune.hskill.bene_gesserit.truth": "Чувство правды",
-  "dune.hskill.bene_gesserit.mother": "Преподобная Мать"
+  "dune.hskill.bene_gesserit.mother": "Преподобная Мать",
+  "dune.raid.attacker": "Набег на %s. Нападает: %s."
 }

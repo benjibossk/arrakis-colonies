@@ -708,5 +708,6 @@
   "dune.hskill.bene_gesserit.unheard": "聞こえぬ者",
   "dune.hskill.bene_gesserit.missionaria": "ミッショナリア・プロテクティヴァ",
   "dune.hskill.bene_gesserit.truth": "真実の感覚",
-  "dune.hskill.bene_gesserit.mother": "教母"
+  "dune.hskill.bene_gesserit.mother": "教母",
+  "dune.raid.attacker": "%s が襲撃を受けています。襲撃者: %s"
 }

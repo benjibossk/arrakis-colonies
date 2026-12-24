@@ -61,6 +61,21 @@ function raidRappeler(server, raids, colonie, maison) {
   console.info('dune_raids: colony ' + colonie.getID() + ' (' + maison + '), Sardaukar called off, replaced: ' + resultat)
 }
 
+// MineColonies only speaks of "mysterious warriors": name the House, once per raid
+function raidAnnoncer(server, colonie, maison) {
+  const told = raidKey(colonie).replace('_by_', '_told_')
+  colonie.getEventManager().getEvents().values().forEach(ev => {
+    const type = String(ev.getEventTypeID().getPath()), sardaukar = RAID_SARDAUKAR_ALL.indexOf(type) >= 0
+    if (!sardaukar && type != RAID_BARBARES) return
+    let statut = String(ev.getStatus())
+    if (statut == 'DONE' || statut == 'CANCELED') return
+    if (server.persistentData.getInt(told) > ev.getID()) return
+    server.persistentData.putInt(told, ev.getID() + 1)
+    const by = sardaukar ? 'corrino' : raidCurrent(server, colonie, maison)
+    colonie.getMessagePlayerEntities().forEach(p => p.tell(TR('raid.attacker', colonie.getName(), warHouse(by)).color('gold')))
+  })
+}
+
 ServerEvents.tick(event => {
   if (raidsTick++ % 20 != 0) return
   const server = event.server
@@ -73,6 +88,7 @@ ServerEvents.tick(event => {
       raidsPrevus[id] = maison
     }
     if (raidFriendOfThrone(maison)) raidRappeler(server, raids, colonie, maison)
+    raidAnnoncer(server, colonie, maison)
   })
 
   // Raiders of an ended raid stay behind when their chunk was not loaded: an ally never keeps besieging

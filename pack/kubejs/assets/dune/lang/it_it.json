@@ -708,5 +708,6 @@
   "dune.hskill.bene_gesserit.unheard": "Non udita",
   "dune.hskill.bene_gesserit.missionaria": "Missionaria Protectiva",
   "dune.hskill.bene_gesserit.truth": "Senso della verità",
-  "dune.hskill.bene_gesserit.mother": "Reverenda Madre"
+  "dune.hskill.bene_gesserit.mother": "Reverenda Madre",
+  "dune.raid.attacker": "Incursione contro %s. Aggressore: %s."
 }

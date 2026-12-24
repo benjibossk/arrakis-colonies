@@ -708,5 +708,6 @@
   "dune.hskill.bene_gesserit.unheard": "Niesłyszana",
   "dune.hskill.bene_gesserit.missionaria": "Missionaria Protectiva",
   "dune.hskill.bene_gesserit.truth": "Zmysł prawdy",
-  "dune.hskill.bene_gesserit.mother": "Matka Wielebna"
+  "dune.hskill.bene_gesserit.mother": "Matka Wielebna",
+  "dune.raid.attacker": "Najazd na %s. Napastnik: %s."
 }
