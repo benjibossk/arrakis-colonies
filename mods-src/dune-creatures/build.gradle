@@ -25,3 +25,9 @@ neoForge {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
+
+// ship the licence texts inside the jar
+tasks.named('jar') {
+    from('../../LICENSE')
+    from('../../LICENSE-ASSETS')
+}

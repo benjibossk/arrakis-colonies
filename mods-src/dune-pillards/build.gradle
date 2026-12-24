@@ -18,3 +18,9 @@ dependencies {
     // the shield slot; the pack ships Curios, only its API is needed to compile
     compileOnly 'top.theillusivec4.curios:curios-neoforge:9.6.1+1.21.1:api'
 }
+
+// ship the licence texts inside the jar
+tasks.named('jar') {
+    from('../../LICENSE')
+    from('../../LICENSE-ASSETS')
+}

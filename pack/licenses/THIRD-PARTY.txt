@@ -1,8 +1,10 @@
 Third-party notices
 
 Sandworm Mod (sandworm_mod 1.2.0, unofficial NeoForge 1.21.1 port)
-  Licence: GNU Lesser General Public License, version 3 or later.
-  Full text: LGPL-3.0.txt and GPL-3.0.txt in this folder.
+  Original authors: frozenhamburgers and JellyCarbonara.
+  Licence: the original source repository carries the GNU General Public License,
+  version 3. The mod metadata says "GNU LGPL" and the port page says
+  LGPL-3.0-or-later. Full text of both: GPL-3.0.txt and LGPL-3.0.txt in this folder.
   Port page: https://modrinth.com/mod/sandworms-unofficial
   Original source code: https://github.com/frozenhamburgers/desert-behemoths-sandworms
   The port's own source repository (git.tilera.org) no longer answers as of 2026-12-22.

@@ -14754,7 +14754,7 @@ hash = "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
 
 [[files]]
 file = "licenses/THIRD-PARTY.txt"
-hash = "55f6ed66a8505dba8b3f956aa1db0e817cf34300be4f8ab437831664efc83ee1"
+hash = "d1d396aa299f99f37614c774a34ea60d972acab12bf78b7425800037501444d8"
 
 [[files]]
 file = "mods/aaa-particles.pw.toml"

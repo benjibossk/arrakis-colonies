@@ -1,10 +1,14 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
-license = "GPL-3.0"
+license = "GPL-3.0 and CC-BY-SA-4.0"
+issueTrackerURL = "https://github.com/benjibossk/arrakis-colonies/issues"
 
 [[mods]]
 modId = "dune_creatures"
 version = "1.0.0"
+authors = "Arrakis Colonies team"
+credits = "Arrakis Colonies contributors. Unofficial fan project; Dune names belong to their owners."
+displayURL = "https://github.com/benjibossk/arrakis-colonies"
 displayName = "Dune - Creatures"
 description = "Patrols and animals of Arrakis, Caladan, Giedi Prime and Kaitain, for Arrakis Colonies."
 

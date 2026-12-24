@@ -1,0 +1,22 @@
+# Credits, licences and origin
+
+## Ours
+
+| Part | Licence | Origin of textures, models, sounds |
+| --- | --- | --- |
+| Code, scripts | GPL-3.0 (`LICENSE`) | written for this project with an AI assistant |
+| `dune-creatures` | GPL-3.0, assets CC BY-SA 4.0 | drawn by `tools/creatures_dune.py`; no own sounds |
+| `dune-vehicles` | GPL-3.0, assets CC BY-SA 4.0 | drawn by `tools/build_vehicles.py`; no own sounds |
+| `dune-pillards` | GPL-3.0, assets CC BY-SA 4.0 | drawn by our scripts (`armes_dune`, `armures_dune`, `habitants_dune`, `drapeaux`); building styles by `colony_styles.py`; shield sounds synthesised by `build_shield_sounds.py`. Exception to clear: the Harkonnen emblem is traced from a reference picture of unknown origin |
+| `dune-guide`, `dune-world` | GPL-3.0, CC BY-SA 4.0 | text and data only |
+| Pack textures replacing MineColonies, DuneCraft and illager files | CC BY-SA 4.0 | drawn from scratch; only file names and layouts follow the originals |
+| MineColonies language overrides | GPL-3.0 | renamed from MineColonies texts (GPL-3.0) |
+| Music (38 tracks) | not under CC BY-SA | generated with Suno; rights depend on the Suno plan used |
+| Logo, banner, page pictures | CC BY-SA 4.0 | `make_art.py` and in-game screenshots |
+
+No licence change is proposed: keep GPL-3.0 for code and CC BY-SA 4.0 for our assets, as the README already states. The *Dune* names are not covered by either.
+
+## Third parties
+
+- Desert Behemoths: Sandworms! by frozenhamburgers and JellyCarbonara; unofficial NeoForge port, see `pack/licenses/THIRD-PARTY.txt`.
+- All other mods and the two optional shaders are referenced, not redistributed. Authors are named on their own CurseForge pages, linked from the pack's dependencies.

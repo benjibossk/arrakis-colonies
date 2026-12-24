@@ -113,18 +113,23 @@ def tree(folder):
     return {p.relative_to(folder).as_posix(): p.read_bytes() for p in sorted(folder.rglob("*")) if p.is_file()}
 
 
+def licences():
+    return {name: (ROOT / name).read_bytes() for name in ("LICENSE", "LICENSE-ASSETS")}
+
+
 def guide_jar():
-    entries = tree(ROOT / "mods-src" / "dune-guide" / "src" / "main" / "resources")
+    entries = tree(ROOT / "mods-src" / "dune-guide" / "src" / "main" / "resources") | licences()
     version = tomllib.loads(entries["META-INF/neoforge.mods.toml"].decode())["mods"][0]["version"]
     return f"dune-guide-{version}.jar", make_zip(entries)
 
 
 def world_jar(version):
     """The Arrakis datapack wrapped as a data-only mod, so every new world has the dimensions."""
-    entries = tree(ROOT / "datapacks" / "arrakis")
+    entries = tree(ROOT / "datapacks" / "arrakis") | licences()
     entries["META-INF/neoforge.mods.toml"] = (
         'modLoader = "lowcodefml"\nloaderVersion = "[1,)"\nlicense = "GPL-3.0 and CC-BY-SA-4.0"\n\n'
         '[[mods]]\nmodId = "dune_world"\nversion = "' + version + '"\n'
+        'authors = "Arrakis Colonies team"\ndisplayURL = "https://github.com/benjibossk/arrakis-colonies"\n'
         'displayName = "Arrakis Colonies - World data"\n'
         'description = "Dimensions, biomes and structures of Arrakis Colonies."\n').encode()
     return f"dune-world-{version}.jar", make_zip(entries)
@@ -408,7 +413,11 @@ def main():
     # Own jars: built here or passed with --jar.
     own = {}
     third_party = {m["filename"].lower() for m in mods}
-    for name, data in [guide_jar(), world_jar(version)] + [(p.name, p.read_bytes()) for p in args.jar]:
+    # A data jar published as a CurseForge project (pack/mods/<slug>.pw.toml) is referenced, not built.
+    published = {m["slug"] for m in mods}
+    built = [jar for slug, jar in (("dune-guide", guide_jar()), ("dune-world", world_jar(version)))
+             if slug not in published]
+    for name, data in built + [(p.name, p.read_bytes()) for p in args.jar]:
         ids = mod_ids(data)
         if name in own:
             errors.append(f"{name}: given twice (dune-guide and dune-world are built by this script)")

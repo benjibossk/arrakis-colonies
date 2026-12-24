@@ -121,9 +121,11 @@ Part of this project (code, scripts, configuration, translations, textures, 3D s
 ## Credits and licences
 
 - Code and scripts: GPL-3.0. Original assets: CC BY-SA 4.0.
+- **Music:** generated with Suno (AI) for this pack. It is not covered by the CC BY-SA licence above.
 - Every mod in the pack belongs to its authors and keeps its own licence. The full list is on the pack's dependencies page.
 - **DuneCraft** is All Rights Reserved. Many thanks to its author. The pack lists it as a dependency, so the CurseForge App downloads it from [its own page](https://www.curseforge.com/minecraft/mc-mods/dune-minecraft-mod); we do not redistribute it.
-- **Sandworm Mod**, unofficial NeoForge 1.21.1 port, is under LGPL-3.0-or-later. [Port page](https://modrinth.com/mod/sandworms-unofficial), [original source](https://github.com/frozenhamburgers/desert-behemoths-sandworms).
+- **Desert Behemoths: Sandworms!** by frozenhamburgers and JellyCarbonara, shipped unmodified as the unofficial NeoForge 1.21.1 port. GPL-3.0 in the original repository, declared LGPL by the mod metadata. [Port page](https://modrinth.com/mod/sandworms-unofficial), [original source](https://github.com/frozenhamburgers/desert-behemoths-sandworms).
+- **Our own mods** (creatures, vehicles, House outfits and shields, guide book, world data) by the Arrakis Colonies team, GPL-3.0 code and CC BY-SA 4.0 assets. [Source](https://github.com/benjibossk/arrakis-colonies/tree/main/mods-src).
 - **Optional shaders**, unmodified and downloaded from their own pages: [Complementary Shaders - Reimagined](https://www.curseforge.com/minecraft/shaders/complementary-reimagined) by EminGT and [MakeUp - Ultra Fast](https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader) by XavierFST. We do not redistribute them, and any problem that comes from using them in this pack is our responsibility, not theirs: report it to us.
 - *Dune* names and settings belong to their owners. Our licences grant no right to them.
 
