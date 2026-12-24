@@ -54,7 +54,7 @@ def every(axis, step, phase, half):
 DIRS6 = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
 class Ship(V):
     def __init__(s, name, decks, maxblocks=9000):
-        super().__init__(); s.name, s.decks, s.maxblocks = name, decks, maxblocks; s.stations = []; s.low = []; s.open = []; s.panes = []; s.rooms = []
+        super().__init__(); s.name, s.decks, s.maxblocks = name, decks, maxblocks; s.stations = []; s.low = []; s.open = []; s.panes = []; s.rooms = []; s.lamps = []; s.showy = False
     # ---- hull and decks ----
     def isair(s, x, y, z): return s.b.get((x, y, z)) == AIR
     def air(s, x1, x2, y1, y2, z1, z2):
@@ -161,14 +161,21 @@ class Ship(V):
         v = DIRS[d]; s.set(x, y, z, f'{M}{colour}_bed[facing={d},part=foot,occupied=false]'); s.set(x + v[0], y, z + v[2], f'{M}{colour}_bed[facing={d},part=head,occupied=false]')
     def store(s, *cells):
         for c in cells: s.set(*c, M + 'barrel[facing=up,open=false]')
+    def hidden(s, x, y, z):
+        """No side of the cell shows on the outside, not even past the open corner of a stair or a slab of the skin."""
+        n = [(x + a, y + b, z + c) for a, b, c in DIRS6]; sky = lambda k: any((k[0] + a, k[1] + b, k[2] + c) not in s.b for a, b, c in DIRS6)
+        return all(k in s.b for k in n) and not any(re.search('stairs|slab', s.b[k]) and sky(k) for k in n)
     def lights(s, F, block, xs, zs, h=3):
-        """Flush light in the ceiling, or in the floor when the ceiling is the outer skin."""
+        """Flush light in the ceiling, or in the floor, where neither side shows on the hull; else a lamp hung under the skin."""
         for x in xs:
             for z in zs:
                 if not s.isair(x, F + 1, z) or s.b.get((x, F, z), AIR) == AIR: continue
-                y = next((y for y in range(F + 2, F + 12) if s.b.get((x, y, z)) != AIR), None)
-                if y and s.b.get((x, y, z)) not in (None, SPOT) and s.b.get((x, y + 1, z)) is not None and not re.search('stairs|slab|seat|bed', s.b[(x, y, z)]): s.set(x, y, z, block)
-                elif s.b[(x, F, z)] != SPOT: s.set(x, F, z, block)
+                y = next((y for y in range(F + 2, F + 12) if s.b.get((x, y, z)) != AIR), None); top = y and s.b.get((x, y, z)); full = top and top != SPOT and not re.search('stairs|slab|seat|bed|bars', top)
+                if full and s.b.get((x, y + 1, z)) is not None and (s.showy or s.hidden(x, y, z)): c, t = (x, y, z), block
+                elif s.b[(x, F, z)] != SPOT and (s.showy or s.hidden(x, F, z)): c, t = (x, F, z), block
+                elif full and y >= F + 4: c, t = (x, y - 1, z), D + 'yellow_industrial_iron_lamp[facing=down,lit=true,inverted=true]'
+                else: continue
+                s.set(*c, t); s.lamps.append(c)
     def skin(s, x, y, z, d):
         """First block met from (x, y, z) towards d."""
         v = DIRS[d]
@@ -346,6 +353,8 @@ def check(s):
         if clear(x, z, h) < 3 and not any(x1 <= x <= x2 and z1 <= z <= z2 for x1, x2, z1, z2 in s.low): err.append(f'headroom {clear(x, z, h)} at {x, h // 2, z}')
     holes = sorted(k for k, t in b.items() if t == AIR and any((k[0] + a, k[1] + c, k[2] + e) not in b for a, c, e in DIRS6) and not any(o[0] <= k[0] <= o[1] and o[2] <= k[1] <= o[3] and o[4] <= k[2] <= o[5] for o in s.open))
     if holes: err.append(f'{len(holes)} cells open to the sky that are not a declared door, e.g. {holes[:6]}')
+    out = [c for c in s.lamps if not s.showy and any((c[0] + a, c[1] + d, c[2] + e) not in b for a, d, e in DIRS6)]
+    if out: err.append(f'{len(out)} cabin lamps show on the outside, e.g. {out[:4]}')
     lv = lightmap(b, None); dark = [(x, h // 2, z) for x, z, h in inside if not lv.get((x, h // 2, z))]
     if dark: err.append(f'{len(dark)} dark cells, e.g. {dark[:4]}')
     mn = [min(k[i] for k in b) for i in range(3)]; mx = [max(k[i] for k in b) for i in range(3)]; rel = lambda c: c and [c[i] - mn[i] for i in range(3)]
@@ -627,6 +636,9 @@ def smugglers():
     for x, z in ((-8, -14), (6, -12), (-8, 11), (8, 12)): v.leg(x, z, DARK, DARK[0], 1, sym=False)
     v.store((-9, 5, -7), (-9, 5, -6), *[(x, y, z) for x in (9, 10) for z in (-5, -4) for y in (5, 6)], (11, 5, 4), (11, 5, 3), (10, 5, 4))
     for z in (-7, -4, -1): v.bed(-7, 5, z, 'east', 'brown')
+    for z in (-7, -4):                                                                                # two upper bunks: five beds for five posts
+        v.bed(-7, 7, z, 'east', 'brown')
+        for x in (-7, -6): v.set(x, 6, z, M + 'dark_oak_slab[type=top]')
     # crates and crane on the open deck
     for x, z, h in ((-9, 12, 2), (-8, 12, 1), (-9, 11, 1), (-9, 5, 1)):
         for y in range(5, 5 + h): v.set(x, y, z, OCH[0] if h == 2 else MUD[0])
@@ -701,7 +713,7 @@ def troop():
 # ================================================================ heighliner ================================================================
 def heighliner():
     """Heighliner: a cut of the Guild's great cylinder around one docking hall. A place, not a craft: it never flies."""
-    F, G = 8, 16; v = Ship('block_heighliner', [F, G], 34000); cy = 19
+    F, G = 8, 16; v = Ship('block_heighliner', [F, G], 34000); v.showy = True; cy = 19
     def oval(a, b, y0=cy):
         """Oval tunnel along z; a and b may depend on z."""
         def f(X, Y, Z):
