@@ -20,8 +20,8 @@ const dvBoarding = {} // leader -> { key, sec, members: { uuid: currency } }
 const dvTransit = {}  // uuid -> true between end of countdown and teleport
 const dvRescue = {}   // uuid -> seconds left
 const dvHome = {}     // uuid -> { key, sec }, free passage to the world of the player's House
-// Fremen and smugglers live on Arrakis; the Sisterhood serves at the imperial court
-const DV_HOMEWORLD = { atreides: 'caladan', harkonnen: 'giedi', corrino: 'kaitain', bene_gesserit: 'kaitain' }
+// Fremen and smugglers live on Arrakis; the Sisterhood trains on Wallach IX
+const DV_HOMEWORLD = { atreides: 'caladan', harkonnen: 'giedi', corrino: 'kaitain', bene_gesserit: 'wallach' }
 const dvFought = {}   // uuid -> server tick of the last fight
 const dvFailed = {}   // planet -> true when the automatic build failed, to avoid retrying forever
 
@@ -118,9 +118,10 @@ function dvBuild(server, key, x, z) {
 // Placed once per spaceport, when a player is near (their chunks tick then), so older spaceports get them too.
 const DV_STAFF = { guild_agent: 2, choam_factor: -2 }
 // Same thing with its own flag, for the people only one planet has. The Bashar collects the tribute (dune_imperium.js).
-const DV_GARRISON = { kaitain: { sardaukar_bashar: 5 } }
+// The Reverend Mother is here, not in DV_HOUSE, so that spaceports of Wallach IX built before her arrival get her too.
+const DV_GARRISON = { kaitain: { sardaukar_bashar: 5 }, wallach: { reverend_mother: 8 } }
 // Gives the mission of the prologue (dune_homeworld.js); the Bashar does it for House Corrino
-const DV_HOUSE = { caladan: { atreides_officer: 5 }, giedi: { harkonnen_officer: 5 }, kaitain: { reverend_mother: -5 }, wallach: { sister_a: 5, sister_b: -5 } }
+const DV_HOUSE = { caladan: { atreides_officer: 5 }, giedi: { harkonnen_officer: 5 }, kaitain: { sister_a: -5 }, wallach: { sister_a: 5, sister_b: -5 } }
 // [dx, dz, yaw]: next to the smugglers' ship on Arrakis, in the free corner elsewhere
 const DV_SMUGGLERS = {
   arrakis: { smuggler_boss: [-6, 12, -90] },

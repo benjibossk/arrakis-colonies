@@ -47,7 +47,7 @@ Survive, found the colony, gather spice, pay tribute or trade, unlock, defend, b
 | Corrino | Kaitain | Palace, politics, Sardaukar |
 | Fremen | Arrakis, sietch | Deep desert survival |
 | Smugglers | Arrakis | Trade, fast craft |
-| Bene Gesserit | Kaitain for now, Wallach IX **[proposal]** | Knowledge, influence |
+| Bene Gesserit | Wallach IX | Knowledge, influence |
 
 **Travel.** Two kinds of ships, two jobs. Craft you build yourself (Create Aeronautics, or our sandbike, buggy and ornithopter) fly and drive inside one world. Going from one world to another is the business of the Spacing Guild: you board at a spaceport and pay in solari or spice. Worms attack ground machines and vibrations, not flying craft. The reasons are in [docs/SHIPS.md](docs/SHIPS.md).
 
@@ -62,8 +62,7 @@ Survive, found the colony, gather spice, pay tribute or trade, unlock, defend, b
 
 ### Still open
 
-1. The start world of the Bene Gesserit: Kaitain, as today, or a Wallach IX of their own.
-2. Balance of the Guild fares, once several players have used them.
+1. Balance of the Guild fares, once several players have used them.
 
 ## Current state, honestly
 

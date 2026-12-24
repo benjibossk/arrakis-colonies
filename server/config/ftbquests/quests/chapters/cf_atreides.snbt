@@ -10,7 +10,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["35335908BEAF13D9"]
+			dependencies: ["22A5BE318EFC4AD5"]
 			id: "3C16BA786A2E6E41"
 			rewards: [
 				{ count: 4, id: "62C05C1BAA9579E1", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
@@ -198,6 +198,34 @@
 			y: 2.0d
 		}
 		{
+			dependencies: ["189AD24EA550F7FD"]
+			icon: { count: 1, id: "minecraft:bundle" }
+			id: "22A5BE318EFC4AD5"
+			rewards: [
+				{ count: 2, id: "0804BEEB15E74F6F", item: { count: 1, id: "dune:literjon" }, type: "item" }
+				{ count: 8, id: "002EE2DD789B1D79", item: { count: 1, id: "dunemm:spiced_ration" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecraft:bundle" }, id: "313E24E77CE092A0", type: "custom" }
+			]
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["524461CDE1B45518"]
+			icon: { count: 1, id: "minecraft:note_block" }
+			id: "14053DB756A0165B"
+			rewards: [
+				{ count: 32, id: "448DE023A2AEADAE", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 atreides", icon: { count: 1, id: "dune:fanion_atreides" }, id: "1BBDB5B49FCA6410", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:fanion_atreides" }, id: "1B0AE04D39B68525", type: "custom" }
+			]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
 			dependencies: ["35335908BEAF13D9"]
 			icon: { count: 1, id: "dune:fanion_atreides" }
 			id: "7195BBF3993FE80E"
@@ -223,6 +251,22 @@
 			]
 			x: 2.0d
 			y: 5.0d
+		}
+		{
+			dependencies: ["3EC145A33A0C4A61"]
+			icon: { count: 1, id: "dunemm:crysknife" }
+			id: "77C06F25524262ED"
+			rewards: [
+				{ count: 64, id: "1618073BBA7B3360", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 4, id: "2AAF5CC7945A06EE", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+				{ command: "/dune_rep {p} 10 atreides", icon: { count: 1, id: "dune:fanion_atreides" }, id: "1440D8E648CC6DF8", permission_level: 2, silent: true, type: "command" }
+			]
+			size: 1.5d
+			tasks: [
+				{ icon: { count: 1, id: "dunemm:crysknife" }, id: "6892E031233F9C8E", type: "custom" }
+			]
+			x: 4.0d
+			y: 7.0d
 		}
 		{
 			dependencies: ["3EC145A33A0C4A61"]

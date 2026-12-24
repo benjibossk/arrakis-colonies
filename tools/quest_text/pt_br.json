@@ -225,8 +225,8 @@
   "Uma cota digna de uma Grande Casa: colheitadeira, carryall e toda a equipe na areia."
  ],
  "c06/s_guild": [
-  "Esquema: Licença da Guilda",
-  "A Guilda abre suas rotas: a exportação interestelar está liberada. O esquema permite construir o motor de foguete (implantador sobre uma estrutura de motor)."
+  "Schematic: Guild License",
+  "Only the Guild crosses space, aboard its Heighliners. It now accepts your cargo in orbit: interstellar export is unlocked. The schematic lets you build the rocket engine of the shuttles that climb up to it (deployer on an engine frame)."
  ],
  "c06/export": [
   "Exportação Intergaláctica",
@@ -259,12 +259,12 @@
  ],
  "cf_fremen/ride/task": "Monte um verme por 300 blocos",
  "cf_fremen/sardaukar": [
-  "O terror do Imperador",
-  "Os Sardaukar não usam suas cores quando lutam pelo Barão. Achem um acampamento Corrino e derrubem a guarda e o comandante."
+  "The Emperor's Terror",
+  "On the night Arrakeen fell, legions of Sardaukar fought in Harkonnen livery. The disguise fools nobody in the sietches. Find a Corrino camp, cut down the guard and their commander."
  ],
  "cf_fremen/kynes": [
-  "O Sonho de Kynes",
-  "Liet-Kynes, o planetólogo, sonhava com um Arrakis verde: coletores de vento, dunas plantadas, água escondida nas bacias do sietch."
+  "Kynes' Dream",
+  "Liet-Kynes, Imperial Planetologist and Judge of the Change, was left in the desert without water by the Harkonnen, and died over a pre-spice mass. His dream outlives him: windtraps, planted dunes, water hidden in the sietch basins."
  ],
  "cf_fremen/muaddib": [
   "Usul, Muad'Dib",
@@ -280,32 +280,32 @@
  ],
  "cf_atreides": "Atreides: O Feudo Envenenado",
  "cf_atreides/arrakeen": [
-  "Arrakeen",
-  "O duque Leto assume a Residência de Arrakeen. Todos sabem que é uma armadilha: levantem os muros mesmo assim."
+  "The Last Loyal Men",
+  "Duke Leto is dead. A few loyal men still hold a quarter of Arrakeen and refuse to lower the green and black banner. Raise the walls again with them."
  ],
  "cf_atreides/gurney": [
-  "As lições de Gurney Halleck",
-  "Gurney canta mal a guerra e a ensina bem: o escudo desvia o golpe rápido, então sua lâmina deve chegar com paciência. Tragam escudo e espada."
+  "Gurney Halleck's Lessons",
+  "They say Gurney Halleck got out alive with a handful of men. His lessons remain: a shield turns the quick thrust, so your blade must arrive patiently. Bring shield and sword."
  ],
  "cf_atreides/hawat": [
-  "Thufir Hawat, mentat",
-  "O mestre dos assassinos da casa calcula olhos inimigos ao redor da Residência. Calem os arqueiros de um acampamento Harkonnen."
+  "Thufir Hawat, Mentat",
+  "The old Master of Assassins is a captive of the Baron, who has poisoned him and gives him the antidote drop by drop. Do what he taught: count the enemy's eyes, then close them. Silence the archers of a Harkonnen camp."
  ],
  "cf_atreides/duncan": [
-  "Duncan Idaho entre os Fremen",
-  "O duque quer uma aliança com o poder do deserto. Duncan vai viver no sietch: ofereçam água aos Fremen."
+  "The Promise of Duncan Idaho",
+  "Duncan had lived among the Fremen and won their respect. He died holding a door against the Sardaukar: nineteen of them fell before he did. Keep his promise of friendship: offer water to the Fremen."
  ],
  "cf_atreides/yueh": [
-  "A traição de Yueh",
-  "Os escudos da casa falham por dentro. Soldados Harkonnen e Sardaukar com cores falsas caem sobre Arrakeen. Quebrem os dois."
+  "Yueh's Price",
+  "Doctor Yueh lowered the shields of the house to learn the fate of his wife Wanna. The Baron paid him with a blade. Those who came through the open door were Harkonnen troopers, and Sardaukar in borrowed livery. Break both."
  ],
  "cf_atreides/litany": [
-  "As lições de lady Jessica",
-  "Jessica ensina ao filho que o medo pode ser observado, suportado e deixado passar. Deem a ele um lugar de estudo."
+  "The Lessons of Lady Jessica",
+  "Hidden among the Fremen, Lady Jessica still teaches what the Sisterhood taught her: fear can be watched, endured and let go. Prepare a place to study."
  ],
  "cf_atreides/orni": [
-  "Fuga para o Deserto",
-  "Como Paul e Jessica, fuja de ornitóptero para o deserto profundo e una-se aos Fremen."
+  "The Road of Paul and Jessica",
+  "They escaped in an ornithopter, straight into a storm where nobody dared to follow. Take the same road: fly into the deep desert and join the Fremen."
  ],
  "cf_atreides/allies": [
   "O poder do deserto",
@@ -326,11 +326,11 @@
  "cf_harkonnen": "Harkonnen: O Punho do Barão",
  "cf_harkonnen/carthag": [
   "Carthag",
-  "O Barão Vladimir Harkonnen retomou Arrakis. Funde Carthag: ferro, ferro e mais ferro."
+  "The Atreides are broken and Carthag is the seat of Arrakis once more. Build it up again: iron, iron, and more iron."
  ],
  "cf_harkonnen/rabban": [
-  "Rabban, a Besta",
-  "Glossu Rabban espreme Arrakis para o Barão. Extorqua a especiaria, toda ela."
+  "Rabban, the Beast",
+  "The Fremen call Glossu Rabban « Mudir Nahya », the Demon Ruler. The Baron lets him be hated: the worse the nephew, the sweeter the one who will replace him. Meanwhile, extort the spice, all of it."
  ],
  "cf_harkonnen/piter": [
   "Thufir Hawat",
@@ -399,8 +399,8 @@
  ],
  "cf_smugglers": "Contrabandistas: água e silêncio",
  "cf_smugglers/tuek": [
-  "Os termos de Tuek",
-  "Esmar Tuek vende água e discrição. Montem seu próprio esconderijo: barris, fora de vista."
+  "Tuek's Terms",
+  "Esmar Tuek was killed the night Arrakeen fell. His son Staban leads the smugglers now, with the same trade: water, discretion, and no quarrel with anyone who pays. Start your own cache: barrels, out of sight."
  ],
  "cf_smugglers/run": [
   "A primeira viagem",
@@ -441,8 +441,8 @@
  "cf_smugglers/crate/task": "Entregar uma caixa lacrada",
  "cf_bene_gesserit": "Bene Gesserit: o longo desígnio",
  "cf_bene_gesserit/chapter": [
-  "A Escola Mãe",
-  "Uma Reverenda Madre os recebe. Marquem quando a equipe se reunir com calma para ouvir a tarefa."
+  "The Mother School",
+  "On Wallach IX stands the Mother School, where every Sister learns to command her body, then her voice, then others. Check this off once the team has gathered somewhere quiet to hear the task."
  ],
  "cf_bene_gesserit/litany": [
   "A memória das irmãs",
@@ -469,8 +469,8 @@
   "O amor contra o programa genético: fiquem com o povo do deserto e deem-lhe água. Escolham este caminho ou o outro."
  ],
  "cf_bene_gesserit/agony": [
-  "A agonia da especiaria",
-  "Transformem o veneno dentro de si e despertem as memórias de quem veio antes. Tragam muita especiaria."
+  "Preparing for the Agony",
+  "To become a Reverend Mother, a Sister drinks a poison and changes it within herself. Many do not wake. Prepare your body for it: bring a great weight of spice."
  ],
  "cf_bene_gesserit/contract": [
   "Contrato: recado da Madre",
@@ -598,16 +598,16 @@
   "Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."
  ],
  "c00h/bene_gesserit_meet": [
-  "A palavra da Irmandade",
-  "Fale com a Reverenda Madre, atrás do balcão da Guilda no espaçoporto de Kaitain."
+  "The Word of the Sisterhood",
+  "Speak to the Reverend Mother, behind the Guild counter of the Wallach IX spaceport."
  ],
  "c00h/bene_gesserit_ship": [
   "A nave para Arrakis",
   "Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."
  ],
  "cf_atreides/home": [
-  "As verdes colinas de Caladan",
-  "Lá começou o seu juramento. Volte a Caladan pelo espaçoporto e traga mudas para Arrakis."
+  "Green Hills of Caladan",
+  "Caladan has a new master: the Emperor gave it to Count Fenring, who rules it from afar. The hills have not changed. Fly back through the spaceport and bring saplings home to Arrakis."
  ],
  "cf_atreides/harvester": [
   "A especiaria roubada",
@@ -646,8 +646,8 @@
   "Uma colheitadeira Harkonnen enche o porão para você. Deixe a carga crescer, derrube o capitão e saia com a especiaria antes do verme."
  ],
  "cf_bene_gesserit/truthsayer": [
-  "A Proclamadora da Verdade",
-  "Há sempre uma Irmã atrás do trono. Volte a Kaitain pelo espaçoporto e relate o que Arrakis esconde."
+  "The Truthsayer",
+  "Mohiam stands behind the throne of Shaddam IV and hears every lie told before it. Return to Kaitain through the spaceport and report what Arrakis hides."
  ],
  "cf_bene_gesserit/trance": [
   "O transe da especiaria",
@@ -729,8 +729,85 @@
   "A mão por trás de cada trono",
   "Objetivo supremo: uma Irmã em cada corte e o Kwisatz Haderach sob a sua orientação. Ajude a Irmandade a alcançar 100 pontos de influência na guerra."
  ],
- "cf_atreides/signal": ["Um fogo para os sobreviventes", "Outros caíram do céu com você. Coloque uma fogueira a céu aberto perto dos destroços e fique ao lado dela por trinta segundos à noite."],
- "cf_harkonnen/bunker": ["Uma noite no bunker", "Nenhum comboio de água virá antes do amanhecer. Fique acordado e vivo no seu local de chegada por cinco minutos da mesma noite."],
- "cf_smugglers/unseen": ["Ninguém viu você", "Abra o porão de uma colheitadeira Harkonnen em operação, pegue pelo menos dezesseis especiarias e afaste-se cem blocos sem atacar os guardas."],
- "cf_bene_gesserit/signs": ["Três sinais na estação", "A Missionaria Protectiva esteve aqui antes de você. Na estação da sua chegada, leia o atril, a bancada de cartografia e o suporte de poções."]
+ "cf_atreides/signal": [
+  "Um fogo para os sobreviventes",
+  "Outros caíram do céu com você. Coloque uma fogueira a céu aberto perto dos destroços e fique ao lado dela por trinta segundos à noite."
+ ],
+ "cf_harkonnen/bunker": [
+  "Uma noite no bunker",
+  "Nenhum comboio de água virá antes do amanhecer. Fique acordado e vivo no seu local de chegada por cinco minutos da mesma noite."
+ ],
+ "cf_smugglers/unseen": [
+  "Ninguém viu você",
+  "Abra o porão de uma colheitadeira Harkonnen em operação, pegue pelo menos dezesseis especiarias e afaste-se cem blocos sem atacar os guardas."
+ ],
+ "cf_bene_gesserit/signs": [
+  "Três sinais na estação",
+  "A Missionaria Protectiva esteve aqui antes de você. Na estação da sua chegada, leia o atril, a bancada de cartografia e o suporte de poções."
+ ],
+ "cf_fremen/amtal": [
+  "The Amtal",
+  "Jamis does not accept you in the troop and calls for the Amtal: a duel to the death, crysknife against crysknife, without a shield. Find him near Stilgar, in a sietch, and answer."
+ ],
+ "cf_fremen/amtal/task": "Win the Amtal against Jamis",
+ "cf_fremen/last": [
+  "The First Green Land",
+  "Last act. When the Fremen reach 60 points of influence in the war, plant a mesquite sapling under the open sky of Arrakis and hold the ground around it. The Harkonnen and the Sardaukar will come for the tree. If it lives, the dream of Liet has begun."
+ ],
+ "cf_fremen/last/task": "Plant a mesquite and defend it",
+ "cf_atreides/betrayal": [
+  "The Night Arrakeen Fell",
+  "A pack lies near the wreck that nobody dropped: a fremkit, with the ducal signet and a letter from Doctor Yueh. Open it when you are ready: the hunters are close behind. Hold, or flee into the desert like Paul and Jessica: the story goes on either way."
+ ],
+ "cf_atreides/betrayal/task": "Open the fremkit and live through the night",
+ "cf_atreides/halleck": [
+  "The Troubadour Warrior",
+  "Gurney found shelter with the smugglers of Staban Tuek, and waits there for his revenge on Rabban. Look for the man with the inkvine scar and the baliset beside the smuggler chief, at the spaceport of Arrakis."
+ ],
+ "cf_atreides/halleck/task": "Find Gurney Halleck among the smugglers",
+ "cf_atreides/last": [
+  "Kanly",
+  "Last act. When House Atreides reaches 60 points of influence in the war, Feyd-Rautha, heir of the Baron, answers the call of kanly. Speak to the officer in the hall of Arrakeen and fight him: one ring, blades only, no shield. Beware of the poisoned spur at his hip."
+ ],
+ "cf_atreides/last/task": "Defeat Feyd-Rautha in a duel",
+ "cf_harkonnen/baron": [
+  "A Plan Within the Plan",
+  "The Baron wants to see you on Giedi Prime. Find him beside his officer, at the spaceport, and hear what he really expects from Arrakis."
+ ],
+ "cf_harkonnen/baron/task": "Speak to the Baron on Giedi Prime",
+ "cf_harkonnen/last": [
+  "The Arena of Giedi Prime",
+  "Last act. When House Harkonnen reaches 60 points of influence in the war, the Baron opens the arena in your honour. The gladiator is a soldier of the Atreides, and this time nobody drugged him. Win in front of the crowd: blades only, no shield."
+ ],
+ "cf_harkonnen/last/task": "Win in the arena",
+ "cf_corrino/fenring": [
+  "The Emperor's Friend",
+  "Count Hasimir Fenring governed Arrakis between two Houses, and knows what the Emperor would rather forget. He stands beside the Bashar at the spaceport of Kaitain. Listen to what he does not say."
+ ],
+ "cf_corrino/fenring/task": "Speak to Count Fenring on Kaitain",
+ "cf_corrino/last": [
+  "The Price of Silence",
+  "Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay."
+ ],
+ "cf_corrino/last/task": "Buy five votes in the Landsraad",
+ "cf_smugglers/staban": [
+  "The Son of Esmar",
+  "Staban Tuek hires no one he has not looked in the eye. Go and introduce yourself at the spaceport of Arrakis."
+ ],
+ "cf_smugglers/staban/task": "Speak to Staban Tuek",
+ "cf_smugglers/last": [
+  "The Navigator's Spice",
+  "Last act. No ship crosses space without a Navigator, and no Navigator without spice. When the Smugglers reach 60 points of influence in the war, Staban gives you the place of a hidden cargo. Fetch it on Arrakis and bring it to the Guild agent within twenty minutes, with the Harkonnen patrols behind you."
+ ],
+ "cf_smugglers/last/task": "Bring the hidden cargo to the Guild",
+ "cf_bene_gesserit/mohiam": [
+  "Gaius Helen Mohiam",
+  "The Reverend Mother who put Paul Atreides to the test of the gom jabbar wants to judge you in turn. Speak to her on Wallach IX."
+ ],
+ "cf_bene_gesserit/mohiam/task": "Speak to the Reverend Mother Mohiam",
+ "cf_bene_gesserit/last": [
+  "The Water of Life",
+  "Last act. When the Sisterhood reaches 60 points of influence in the war, the Reverend Mother offers you the Water of Life, the bile of a drowned worm. Put your belongings away first: a wrong answer kills. Five times the poison will ask, and you will have eighteen seconds each time."
+ ],
+ "cf_bene_gesserit/last/task": "Survive the spice agony"
 }

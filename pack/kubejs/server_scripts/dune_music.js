@@ -8,8 +8,9 @@ const DuneLieux = Java.tryLoadClass('fr.dune.pillards.Lieux')
 const MUSIC_DUG = 6
 const musicDug = {}      // uuid -> { n, from, until }, in server ticks
 
-// 'harvest', 'sietch', 'arrakeen' or ''. harvSite, deepBox and harvDist come from dune_harvest.js and dune_storms.js
+// 'duel', 'harvest', 'sietch', 'arrakeen' or ''. duelOf comes from dune_duel.js, harvSite, deepBox and harvDist come from dune_harvest.js and dune_storms.js
 function musicPlace(p) {
+  if (duelOf(p)) return 'duel'
   if (String(p.level.dimension) != 'dune:arrakis') return ''
   const dug = musicDug[p.uuid]
   if (dug && p.server.tickCount < dug.until) return 'harvest'

@@ -186,6 +186,20 @@
 			y: 2.0d
 		}
 		{
+			dependencies: ["648D47A06BC0E10A"]
+			icon: { count: 1, id: "dune:fanion_bene_gesserit" }
+			id: "5E81A6EE935A80FF"
+			rewards: [
+				{ count: 32, id: "312D0ABB8EEE1C67", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "3DCCAC2BAB1E7344", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_bene_gesserit" }, id: "4820D19430DB1FDA", type: "custom" }
+			]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
 			dependencies: ["11BB28ACE300213D"]
 			icon: { count: 1, id: "dune:fanion_bene_gesserit" }
 			id: "5EC0F7929B428790"
@@ -211,6 +225,22 @@
 			]
 			x: 2.0d
 			y: 5.0d
+		}
+		{
+			dependencies: ["0C4BD52FE631BF91"]
+			icon: { count: 1, id: "minecraft:brewing_stand" }
+			id: "3D8FA5BB9B39D016"
+			rewards: [
+				{ count: 64, id: "066115EA67640A7D", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 4, id: "2C4094BA31A22043", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+				{ command: "/dune_rep {p} 10 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "7A74E1CE1176EC1A", permission_level: 2, silent: true, type: "command" }
+			]
+			size: 1.5d
+			tasks: [
+				{ icon: { count: 1, id: "minecraft:brewing_stand" }, id: "413E20204EF7D4A3", type: "custom" }
+			]
+			x: 4.0d
+			y: 7.0d
 		}
 		{
 			dependencies: ["0C4BD52FE631BF91"]

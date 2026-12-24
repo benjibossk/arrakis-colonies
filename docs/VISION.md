@@ -44,7 +44,7 @@ The player picks a House at the start. It decides the starting world, the buildi
 | Corrino | Kaitain | Palace, politics, Sardaukar |
 | Fremen | Arrakis (sietch) | Deep desert survival |
 | Smugglers | Arrakis, their own site | Trade, fast craft |
-| Bene Gesserit | Kaitain today; Wallach IX **[PROPOSAL]** | Knowledge, influence |
+| Bene Gesserit | Wallach IX | Knowledge, influence |
 
 Arrakis is the common ground where every House ends up (spice). The six worlds exist; Enfeil is in work.
 
@@ -86,26 +86,26 @@ The novels come first, then the films; the wiki is used to check both. "Keep" an
 | 3 | PvE only | Right for the world, but the ritual duel (the Amtal rule, kanly) is at the heart of the books | **Keep, with one exception [PROPOSAL]:** a duel both sides accept, blades only, in a circle, nothing lost on death |
 | 4 | The colony is the spine | A player can finish a House story and almost ignore the colony | **Fix.** From act 2, each story asks its own thing of the colony: Atreides healers, Harkonnen a quota of workers, Fremen a water reserve, Corrino a tax, smugglers a hidden store, Bene Gesserit a school |
 | 5 | Without the Guild, flight between worlds is free but dangerous | In the source nobody leaves a system without the Guild: this is what makes the Guild powerful | **[PROPOSAL]** Our ships fly over a world. Between worlds, a Guild heighliner carries them. The choice is not "Guild or no Guild" but the declared passage (dear, safe) or the hidden one (cheap, searched, bribes) |
-| 6 | Bene Gesserit start on Kaitain | Their seat at that time is Wallach IX, and this world now exists in the pack | **[PROPOSAL]** Start on Wallach IX; Kaitain becomes the first mission |
+| 6 | Bene Gesserit start on Kaitain | Their seat at that time is Wallach IX, and this world now exists in the pack | **Done 2026-12-24.** They start on Wallach IX with Reverend Mother Mohiam; the report at Kaitain stays a step of the story |
 | 7 | Fremen are "very hard", 4 of 5 | They are the masters of the desert. What is hard for them is metal and machines | **Fix the card.** Two notes instead of one: *desert* and *workshop*. Fremen: desert easy, workshop very hard. Harkonnen: the reverse |
 | 8 | Every House has its story | All six end with first order, five orders, aim reached | **Fix, the most important.** One last act per House, below |
-| 9 | 25 hours in a pair, 30 alone | The war aim alone asks 27 to 30 hours alone, so the end comes after the story and feels like waiting | **[PROPOSAL]** The last act opens when the story is finished and the gauge is at 60; winning it reaches the aim |
-| 10 | Exile of the Atreides | The fall of Arrakeen is told, never lived. It is the strongest scene of the first book | **[PROPOSAL]** A short night of the attack between Caladan and the crash |
+| 9 | 25 hours in a pair, 30 alone | The war aim alone asks 27 to 30 hours alone, so the end comes after the story and feels like waiting | **Done 2026-12-24.** The last act opens when the story is finished and the gauge is at 60; winning it reaches the aim |
+| 10 | Exile of the Atreides | The fall of Arrakeen is told, never lived. It is the strongest scene of the first book | **Done 2026-12-24.** The night Arrakeen fell is played at the wreck: the fremkit left by Yueh, his letter and the ducal signet, then the hunters who follow it |
 | 11 | Six landing sites within 410 blocks | Not believable for enemies, but friends of different Houses must find each other | **Keep.** Playing together matters more |
 | 12 | No date | The texts mix a living Duke Leto and a lost fief | **Fix.** The game starts in 10191, just after the fall of Arrakeen: the Duke is dead, Rabban governs, Esmar Tuek died in the attack and his son Staban leads the smugglers |
 
-### One last act per House **[PROPOSAL]**
+### One last act per House
 
 | House | Who you meet early | Last act |
 | --- | --- | --- |
-| Atreides | Gurney Halleck, with the smugglers after the fall | A duel before the Emperor |
-| Harkonnen | Rabban, then the Baron | The impossible quota, then the arena of Giedi Prime |
-| Fremen | Stilgar, as naib; Jamis, for the duel | The first green ground of Arrakis, held against an attack |
-| Corrino | Count Fenring, as envoy | The vote of the Landsraad |
-| Smugglers | Staban Tuek | One cargo for a Navigator, past every patrol |
-| Bene Gesserit | Reverend Mother Mohiam | The spice agony |
+| Atreides | Gurney Halleck, with the smugglers after the fall | Kanly: a duel against Feyd-Rautha in the hall of Arrakeen |
+| Harkonnen | Rabban on Arrakis, the Baron and Feyd-Rautha on Giedi Prime | The arena of Giedi Prime, against an Atreides soldier nobody drugged |
+| Fremen | Stilgar, as naib; Jamis, for the Amtal | The first green ground of Arrakis, held against five waves |
+| Corrino | Count Fenring, on Kaitain | Five votes of the Landsraad, bought in spice or solari |
+| Smugglers | Staban Tuek | One cargo for a Navigator, past the patrols, before the heighliner leaves |
+| Bene Gesserit | Reverend Mother Mohiam | The Water of Life: five questions of the poison |
 
-The duel is one mechanic used three times (Jamis, the arena, the Emperor), so it is built first. Then the named characters, because a group sees them in the first hour; then the last acts, which nobody reaches in a first evening.
+The duel is one mechanic used three times (`dune_duel.js`: Jamis, the arena, Feyd-Rautha); the characters and the last acts are in `dune_acts.js`. Players of the same House who stand within 48 blocks share the victory.
 
 ## Decisions made (2026-12-21)
 
@@ -116,4 +116,4 @@ The duel is one mechanic used three times (Jamis, the arena, the Emperor), so it
 
 ## Still open
 
-The **[PROPOSAL]** lines of the review: 3, 5, 6, 9, 10 and the last acts.
+The **[PROPOSAL]** lines of the review: 3 (a duel between two players who accept it) and 5 (no flight between worlds without the Guild).

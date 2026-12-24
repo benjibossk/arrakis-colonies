@@ -179,6 +179,20 @@
 			y: 2.0d
 		}
 		{
+			dependencies: ["705CC09B61AC2615"]
+			icon: { count: 1, id: "dune:mat_harkonnen" }
+			id: "1C55C24A2FE8EA76"
+			rewards: [
+				{ count: 32, id: "0D5BD457BF59FB83", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "31B33243A99BF972", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_harkonnen" }, id: "67576F60144E963D", type: "custom" }
+			]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
 			dependencies: ["63857FF6B1E52720"]
 			icon: { count: 1, id: "dune:fanion_harkonnen" }
 			id: "1233C43CDA124143"
@@ -204,6 +218,22 @@
 			]
 			x: 2.0d
 			y: 5.0d
+		}
+		{
+			dependencies: ["513D5FDD9760D000"]
+			icon: { count: 1, id: "dunemm:plasteel_sword" }
+			id: "4AA5E6285201C4B0"
+			rewards: [
+				{ count: 64, id: "0655507647AC7770", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 4, id: "577CD7A299C9534D", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+				{ command: "/dune_rep {p} 10 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "58BF5768701F39AC", permission_level: 2, silent: true, type: "command" }
+			]
+			size: 1.5d
+			tasks: [
+				{ icon: { count: 1, id: "dunemm:plasteel_sword" }, id: "1A28C1E66CA56983", type: "custom" }
+			]
+			x: 4.0d
+			y: 7.0d
 		}
 		{
 			dependencies: ["513D5FDD9760D000"]

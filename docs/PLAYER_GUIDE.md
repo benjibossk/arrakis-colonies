@@ -4,7 +4,7 @@ Short version of how a game goes. The quest book in the game says the same thing
 
 ## The first hour
 1. **Swear an oath.** Open the quest book (button at the top left of the inventory), chapter *The Oath*, and tick one of the six powers. The oath opens the story of that House and closes the others. Near the wreck nothing can hurt you before you have sworn.
-2. **Your home world.** Atreides go to Caladan, Harkonnen to Giedi Prime, Corrino and Bene Gesserit to Kaitain. Meet your contact there, then take the free ship to Arrakis from the button in the chat. Fremen and smugglers start on Arrakis.
+2. **Your home world.** Atreides go to Caladan, Harkonnen to Giedi Prime, Corrino to Kaitain, Bene Gesserit to Wallach IX. Meet your contact there, then take the free ship to Arrakis from the button in the chat. Fremen and smugglers start on Arrakis.
 3. **Water, shade, stillsuit.** The sun kills by day. Shelter against the rock, build a windtrap, then a stillsuit.
 4. **Settle on rock, not on sand.** Open sand belongs to the worm. Your MineColonies town takes the building style of your House.
 

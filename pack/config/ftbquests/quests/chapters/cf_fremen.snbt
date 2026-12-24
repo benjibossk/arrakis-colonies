@@ -159,6 +159,20 @@
 			y: 3.0d
 		}
 		{
+			dependencies: ["7ECC0A40F196DB86"]
+			icon: { count: 1, id: "dune:water_ring" }
+			id: "160E08873855F3CE"
+			rewards: [
+				{ count: 32, id: "68B5918D66E45531", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "450CC276A8453826", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dunemm:crysknife" }, id: "4026D8CDC606367A", type: "custom" }
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
 			dependencies: ["26F659912D7A1040"]
 			icon: { count: 1, id: "dune:fanion_fremen" }
 			id: "059E34D2A9A70384"
@@ -184,6 +198,22 @@
 			]
 			x: 2.0d
 			y: 5.0d
+		}
+		{
+			dependencies: ["778CD27F3238C65D"]
+			icon: { count: 1, id: "dunemm:mesquite_sapling" }
+			id: "1241D7318840245A"
+			rewards: [
+				{ count: 64, id: "3045CBE8AA335829", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 4, id: "33A4D9B3F2967D1A", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+				{ command: "/dune_rep {p} 10 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "564FD4346FFC12C5", permission_level: 2, silent: true, type: "command" }
+			]
+			size: 1.5d
+			tasks: [
+				{ icon: { count: 1, id: "dunemm:mesquite_sapling" }, id: "14E998C2C7C4F3F2", type: "custom" }
+			]
+			x: 4.0d
+			y: 7.0d
 		}
 		{
 			dependencies: ["778CD27F3238C65D"]

@@ -46,7 +46,7 @@ Edit them in `ASSUME`, at the top of the script. All of them are estimates.
 | Landsraad, spice sand | placing and breaking it counted | placing takes 1 off | endless progress |
 | Landsraad, reward of an absent player | goal of the current week | goal of the week played | wrong reward |
 
-After the pass, solari per hour without selling spice go from 100 (Bene Gesserit) to 151 (smugglers), and the aim of the war takes 27 to 30 h with one sworn player, 14 to 15 h with four.
+After the pass, solari per hour without selling spice go from 100 (Bene Gesserit) to 151 (smugglers), and the aim of the war takes 27 to 30 h with one sworn player, 14 to 15 h with four. The last act of a House opens at a gauge of 60, after about 15 h with one sworn player and 8 h with four, and winning it reaches the aim.
 
 ## Shortcuts closed
 

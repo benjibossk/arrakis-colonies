@@ -71,10 +71,17 @@ TEAM_REWARDS = ('dunemm:spice_block',)     # claimed once per team, like every i
 OATHS = ['c00s/o_' + f for f in FACTIONS]
 
 
+# What the last act of each House is about
+LAST = {'fremen': 'dunemm:mesquite_sapling', 'atreides': 'dunemm:crysknife', 'harkonnen': 'dunemm:plasteel_sword',
+        'corrino': 'dunemm:emperor_assignment', 'smugglers': 'dune:contraband_crate', 'bene_gesserit': 'minecraft:brewing_stand'}
+
+
 def war(f, icon):
-    """The three quests of the war of the Houses, completed by dune_story.js."""
+    """The war of the Houses, completed by dune_story.js, and the last act of the story, completed by dune_acts.js."""
     return [Q('war_first', ['custom:dune:fanion_' + icon], [('dune:solari', 16)], ['c00s/o_' + f], 0, 5, icon='dune:fanion_' + icon),
             Q('war_trusted', ['custom:dune:mat_' + icon], [('dune:solari', 48), rep(10, f)], ['war_first'], 2, 5, icon='dune:mat_' + icon),
+            Q('last', ['custom:' + LAST[f]], [('dune:solari', 64), ('dunemm:plasteel_block', 4), rep(10, f)], ['war_trusted'], 4, 7,
+              icon=LAST[f], size=1.5),
             Q('war_aim', ['custom:dune:etendard_' + icon], [('dune:solari', 128), ('dunemm:plasteel_block', 8)], ['war_trusted'], 4, 5,
               icon='dune:etendard_' + icon, size=1.5)]
 
@@ -171,10 +178,11 @@ CH = [
         contract('fremen', 'dune:literjon', 8, 8, ['muaddib'], 12, 0),
         Q('station', ['custom:dune:windtrap'], [('dune:solari', 64), rep(10, 'fremen')], ['ride'], 8, 2, icon='dune:fanion_fremen'),
         Q('harvester', ['custom:dunemm:spice'], [('dune:solari', 48), rep(5, 'fremen')], ['ride'], 6, 3, icon='dunemm:spice'),
+        Q('amtal', ['custom:dunemm:crysknife'], [('dune:solari', 32), rep(5, 'fremen')], ['tabr'], 2, 2, icon='dune:water_ring'),
     ] + war('fremen', 'fremen')),
     ('cf_atreides', 'dune:holtzman_shield', [
         Q('arrakeen', [('minecraft:smooth_sandstone', 128), ('dunemm:mesquite_planks', 64)], [('dunemm:plasteel_ingot', 4)],
-          ['c00s/o_atreides'], 0, 0),
+          ['betrayal'], 0, 0),
         Q('gurney', [('dune:holtzman_shield', 1), ('dunemm:plasteel_sword', 1)], [('dunemm:maula_pistol', 1)], ['arrakeen'], 2, 0),
         Q('hawat', [('kill:' + MC + 'camparcherbarbarian', 6)], [('dunemm:spiced_ration', 16)], ['gurney'], 4, -1),
         Q('duncan', [('dune:literjon', 8)], [rep(15, 'fremen'), ('dune_worms:thumper', 1)], ['gurney'], 4, 1, consume=1),
@@ -189,6 +197,8 @@ CH = [
         Q('home', ['custom:dune:etendard_atreides'], [('dune:solari', 32), rep(5, 'atreides')], ['arrakeen'], 2, 2, icon='minecraft:oak_sapling'),
         Q('harvester', ['custom:dunemm:spice'], [('dune:solari', 48), rep(5, 'atreides')], ['orni'], 8, 3, icon='dunemm:spice'),
         Q('signal', ['custom:minecraft:campfire'], [('dune:solari', 16), ('dune:literjon', 1)], ['c00s/o_atreides'], 0, 2, icon='minecraft:campfire'),
+        Q('betrayal', ['custom:minecraft:bundle'], [('dune:literjon', 2), ('dunemm:spiced_ration', 8)], ['signal'], -2, 2, icon='minecraft:bundle'),
+        Q('halleck', ['custom:dune:fanion_atreides'], [('dune:solari', 32), rep(5, 'atreides')], ['gurney'], 4, 3, icon='minecraft:note_block'),
     ] + war('atreides', 'atreides')),
     ('cf_harkonnen', 'dunemm:maula_pistol', [
         Q('carthag', [('minecraft:iron_ingot', 64)], [('dunemm:plasteel_ingot', 4)], ['c00s/o_harkonnen'], 0, 0),
@@ -204,6 +214,7 @@ CH = [
         Q('home', ['custom:dune:etendard_harkonnen'], [('dune:solari', 32), rep(5, 'harkonnen')], ['carthag'], 2, 2, icon='minecraft:coal'),
         Q('quota', ['custom:dunemm:spice'], [('dune:solari', 48), rep(5, 'harkonnen')], ['harv'], 8, 3, icon='dunemm:spice'),
         Q('bunker', ['custom:dune:windtrap'], [('dune:solari', 16), ('dune:literjon', 2)], ['c00s/o_harkonnen'], 0, 2, icon='dune:windtrap'),
+        Q('baron', ['custom:dune:etendard_harkonnen'], [('dune:solari', 32), rep(5, 'harkonnen')], ['home'], 4, 3, icon='dune:mat_harkonnen'),
     ] + war('harkonnen', 'harkonnen')),
     ('cf_corrino', 'dune:lame_sardaukar', [
         Q('salusa', [('dune:etendard_corrino', 1)], [('dunemm:plasteel_ingot', 4)], ['c00s/o_corrino'], 0, 0),
@@ -217,6 +228,7 @@ CH = [
         contract('corrino', 'dunemm:spice', 64, 96, ['throne'], 12, 0),
         Q('audience', ['custom:dune:etendard_corrino'], [('dune:solari', 32), rep(5, 'corrino')], ['salusa'], 2, 2, icon='dunemm:emperor_assignment'),
         Q('inspect', ['custom:minecraft:spyglass'], [('dune:solari', 48), rep(5, 'corrino')], ['drill'], 4, 2, icon='minecraft:spyglass'),
+        Q('fenring', ['custom:minecraft:writable_book'], [('dune:solari', 32), rep(5, 'corrino')], ['audience'], 0, 2, icon='minecraft:writable_book'),
     ] + war('corrino', 'corrino')),
     ('cf_smugglers', 'dune:lame_contrebande', [
         Q('tuek', [('minecraft:barrel', 4)], [('dune:solari', 16)], ['c00s/o_smugglers'], 0, 0),
@@ -233,6 +245,7 @@ CH = [
         Q('run_kaitain', ['custom:dune:contraband_crate'], [('dune:solari', 64), rep(5, 'smugglers')], ['run_giedi'], 6, 3, icon='dune:contraband_crate'),
         Q('cargo', ['custom:dunemm:spice'], [('dune:solari', 48), rep(5, 'smugglers')], ['raid'], 8, 3, icon='dunemm:spice'),
         Q('unseen', ['custom:minecraft:barrel'], [('dune:solari', 64), rep(5, 'smugglers')], ['cargo'], 10, 3, icon='minecraft:barrel'),
+        Q('staban', ['custom:dune:etendard_contrebande'], [('dune:solari', 32), rep(5, 'smugglers')], ['tuek'], 0, 2, icon='dune:fanion_contrebande'),
     ] + war('smugglers', 'contrebande')),
     ('cf_bene_gesserit', 'minecraft:lectern', [
         Q('chapter', ['check'], [('dune:literjon', 1)], ['c00s/o_bene_gesserit'], 0, 0, icon='dune:etendard_bene_gesserit'),
@@ -249,6 +262,7 @@ CH = [
         Q('trance', ['custom:dunemm:spiced_ration'], [('dune:solari', 48), rep(5, 'bene_gesserit')], ['litany'], 4, 3, icon='dunemm:spiced_ration'),
         Q('webs', ['custom:minecraft:cobweb'], [('dune:solari', 48), rep(5, 'bene_gesserit')], ['gom'], 6, 2, icon='minecraft:cobweb'),
         Q('signs', ['custom:minecraft:book'], [('dune:solari', 16), ('dunemm:spiced_ration', 4)], ['c00s/o_bene_gesserit'], 0, 2, icon='minecraft:book'),
+        Q('mohiam', ['custom:dune:etendard_bene_gesserit'], [('dune:solari', 32), rep(5, 'bene_gesserit')], ['chapter'], -2, 0, icon='dune:fanion_bene_gesserit'),
     ] + war('bene_gesserit', 'bene_gesserit')),
     # side chapter (the chapter and quest keys are kept for existing saves)
     ('c07', 'minecraft:calcite', [
