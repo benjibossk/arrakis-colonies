@@ -21,6 +21,9 @@ SW = {n: (i % 4 * CELL, i // 4 * CELL) for i, n in enumerate(
 FAMILY = {'smooth': (2, 12, 5, 0, 0.45), 'ringed': (4, 13, 15, 2, 1.0), 'rocky': (4, 14, 24, 5, 1.35)}
 
 
+FLAT = math.tan(math.radians(22.5))       # half side of an octagon of radius 1
+
+
 def uv(rnd, sw, a, b):
     """A window of the swatch with the right texel density, somewhere at random."""
     u, v = SW[sw]
@@ -29,12 +32,12 @@ def uv(rnd, sw, a, b):
             'uv_size': [round(w, 2), round(h, 2)]}
 
 
-def block(rnd, r, z, ang, w, h, d, top, side='side', front=None, tilt=0.0):
+def block(rnd, r, z, ang, w, h, d, top, side='side', front=None, tilt=0.0, x=0.0):
     """Box centred at radius r and depth z, turned by ang around the axis.
-    A positive tilt raises the rear edge, so rings overlap like shingles."""
+    x slides it along its flat side. A positive tilt raises the rear edge, so rings overlap like shingles."""
     p = math.radians(-tilt)
     y0, z0 = r * math.cos(p) + z * math.sin(p), -r * math.sin(p) + z * math.cos(p)
-    return {'origin': [round(-w / 2, 3), round(y0 - h / 2, 3), round(z0 - d / 2, 3)],
+    return {'origin': [round(x - w / 2, 3), round(y0 - h / 2, 3), round(z0 - d / 2, 3)],
             'size': [round(w, 3), round(h, 3), round(d, 3)], 'pivot': [0, 0, 0],
             'rotation': [round(tilt, 3), 0, round(ang, 3)],
             'uv': {'up': uv(rnd, top, w, d), 'down': uv(rnd, side, w, d),
@@ -55,13 +58,22 @@ def stick(rnd, p0, p1, ang, w, sw, v0, v1):
     return c
 
 
-def around(rnd, n, jitter):
-    """n angular slots of uneven width: (centre, width) in degrees."""
-    ws = [1 + rnd.uniform(-jitter, jitter) for _ in range(n)]
-    k, a = 360 / sum(ws), rnd.uniform(0, 360 / n)
-    for w in ws:
-        yield (a + w * k / 2) % 360, w * k
-        a += w * k
+def facet(ang):
+    """An angle as (flat side of the octagon, tangent of the slide along it)."""
+    side = round(ang / 45) * 45
+    return side % 360, math.tan(math.radians(ang - side))
+
+
+def flats(rnd, n, jitter):
+    """The 8 flat sides, each cut into plates (n in all): (side, tangents of both edges)."""
+    cuts = [n // 8 + (i < n % 8) for i in range(8)]
+    rnd.shuffle(cuts)
+    for i, c in enumerate(cuts):
+        ws = [1 + rnd.uniform(-jitter, jitter) for _ in range(c)]
+        t, k = -FLAT, 2 * FLAT / sum(ws)
+        for w in ws:
+            yield 45 * i, t, t + w * k
+            t += w * k
 
 
 def chord(r, deg):
@@ -69,7 +81,7 @@ def chord(r, deg):
 
 
 def core(rnd, r, z0, z1):
-    return [block(rnd, 0, (z0 + z1) / 2, 30 * i, chord(r, 30) + .1, 2 * r, z1 - z0, 'hide', 'hide') for i in range(6)]
+    return [block(rnd, 0, (z0 + z1) / 2, 45 * i, chord(r, 45) + .05, 2 * r, z1 - z0, 'hide', 'hide') for i in range(4)]
 
 
 def back(ang):
@@ -81,28 +93,38 @@ def skin(rnd, fam, z0, z1):
     """Plates, scales and spikes between two depths."""
     _, plates, scales, spikes, k = FAMILY[fam]
     out, mid, ln = [], (z0 + z1) / 2, z1 - z0
-    for a, w in around(rnd, plates, .38 * k):
-        r = 7.35 + rnd.uniform(-.28, .32) * k
+    for a, t0, t1 in flats(rnd, plates, .3 * k):
+        r = 7.35 + rnd.uniform(-.2, .3) * k
         gap = .25 + .25 * k * rnd.random()
         parts = [(z0 + rnd.uniform(-.5, .4) * k, z1 + rnd.uniform(-.4, .5) * k)]
         if rnd.random() < .45 * k:                                   # a crack across the plate
             cut = mid + rnd.uniform(-.22, .22) * ln
             parts = [(parts[0][0], cut - .16), (cut + .16, parts[0][1])]
         for i, (a0, a1) in enumerate(parts):
-            out.append(block(rnd, r - .1 + i * .22 * k, (a0 + a1) / 2, a, chord(r + .7, w) - gap, 1.5, a1 - a0,
-                             rnd.choice(['plate', 'plate2']), tilt=2.5 + 2 * k * rnd.random()))
+            out.append(block(rnd, r - .1 + i * .22 * k, (a0 + a1) / 2, a, (r + .7) * (t1 - t0) - gap, 1.5, a1 - a0,
+                             rnd.choice(['plate', 'plate2']), tilt=2.5 + 2 * k * rnd.random(), x=-(r + .7) * (t0 + t1) / 2))
     for i in range(scales):                                          # raised scales, thinner toward the belly
         a = rnd.gauss(0, 75) if rnd.random() < .7 else rnd.uniform(0, 360)
+        a, t = facet(a)
+        w = rnd.uniform(2, 4.2)
+        t = max(-FLAT + w / 16, min(FLAT - w / 16, t))               # it stays on its flat side
         out.append(block(rnd, 8.0 + .28 * k * rnd.random(), rnd.uniform(z0 + 1, z1 - .9), a,
-                         rnd.uniform(1.8, 4.2), .7, rnd.uniform(1.6, 3.6), rnd.choice(['scale', 'scale', 'plate']),
-                         tilt=rnd.uniform(4, 9)))
+                         w, .7, rnd.uniform(1.8, 3.6), rnd.choice(['scale', 'scale', 'plate']),
+                         tilt=rnd.uniform(4, 9), x=-8.2 * t))
     for i in range(spikes):                                          # spikes of two steps, leaning to the rear
         a, z = rnd.gauss(0, 62), rnd.uniform(z0 + 1, z1 - 1)
         s = rnd.uniform(.75, 1.25) * (.7 + .5 * back(a))
         t = rnd.uniform(5, 12)
-        out.append(block(rnd, 8.35, z, a, 1.3 * s, .9 * s, 1.5 * s, 'scale', tilt=t))
-        out.append(block(rnd, 8.35 + .8 * s, z + .3 * s, a, .65 * s, .9 * s, .75 * s, 'spike', 'spike', tilt=t))
+        a, x = facet(a)
+        x *= -8.35
+        out.append(block(rnd, 8.35, z, a, 1.3 * s, .9 * s, 1.5 * s, 'scale', tilt=t, x=x))
+        out.append(block(rnd, 8.35 + .8 * s, z + .3 * s, a, .65 * s, .9 * s, .75 * s, 'spike', 'spike', tilt=t, x=x))
     return out
+
+
+def joint(rnd, z0, z1):
+    """Lower plates under the joint of two segments: what shows when the worm bends sharply."""
+    return [block(rnd, 6.55, (z0 + z1) / 2, 45 * i, chord(7.1, 45) - .3, 1.1, z1 - z0, 'plate2') for i in range(8)]
 
 
 def geometry(bones):
@@ -115,13 +137,14 @@ def geometry(bones):
 def segment(fam, i):
     rnd = random.Random(f'{fam}{i}')
     return geometry([{'name': 'segment', 'pivot': [0, 0, 0],
-                      'cubes': core(rnd, 6.95, -5.6, 5.2) + skin(rnd, fam, -3.2, 3.3)}])
+                      'cubes': core(rnd, 6.95, -5.6, 5.2) + joint(rnd, -6.4, -2.6) + joint(rnd, 2.6, 6.4)
+                      + skin(rnd, fam, -3.2, 3.3)}])
 
 
 def head(fam):
     rnd = random.Random('head' + fam)
     k = FAMILY[fam][4]
-    body = core(rnd, 6.95, -.6, 5.2) + skin(rnd, fam, -2.2, 3.3) + skin(rnd, fam, -7.2, -2.5)
+    body = core(rnd, 6.95, -.6, 5.2) + joint(rnd, 2.6, 6.4) + skin(rnd, fam, -2.2, 3.3) + skin(rnd, fam, -7.2, -2.5)
     for i in range(18):                                              # wall between the hide and the throat
         body.append(block(rnd, 6.65, -4.6, 20 * i, chord(7.1, 20) + .1, .9, 8.6, 'hide', 'hide'))
         body.append(stick(rnd, (6.1, -8.2), (2.2, -.7), 20 * i, 1, 'throat', 0, 1))
@@ -130,22 +153,24 @@ def head(fam):
         for f in c['uv'].values():
             f['uv'][0], f['uv_size'][0] = SW['throat'][0] + 6 * i + 2, 9
     body.append(block(rnd, 0, -.75, 0, 6, 6, .3, 'gullet', 'gullet'))
-    for a, w in around(rnd, 26, .4):                                 # grooved lip, uneven, humped on the back
+    for side, t0, t1 in flats(rnd, 24, .3):                              # grooved lip, uneven, humped on the back
+        a = side - math.degrees(math.atan((t0 + t1) / 2))
+        w, mid = t1 - t0, -(t0 + t1) / 2
         lobe = .5 + .5 * math.sin(math.radians(a * 5 + 40)) * math.cos(math.radians(a * 2))
         hump = k * (.8 * back(a) ** 4 + 1.3 * lobe)
         r = 7.75 + rnd.uniform(-.1, .1) * k + hump * .35
         front = -9.2 - rnd.uniform(0, .4) * k - hump
         rear = rnd.uniform(-6.2, -3.2)                               # the lip melts into the plates
-        body.append(block(rnd, r, (front + rear) / 2, a, chord(r + .8, w) + .35, 1.9, rear - front,
-                          'lip', 'lipside', front='lip', tilt=-3.5))
+        body.append(block(rnd, r, (front + rear) / 2, side, (r + .8) * w + .1, 1.9, rear - front,
+                          'lip', 'lipside', front='lip', tilt=-3.5, x=(r + .8) * mid))
         for n in range({'smooth': 1, 'ringed': 2, 'rocky': 3}[fam]):     # the broken scales run up to the edge
             d = rnd.uniform(1.6, 3.2)
             z = rnd.uniform(front + d / 2 + .5, -4 - d / 2)
-            body.append(block(rnd, r + .95 - .06 * (z + 7), z, a + rnd.uniform(-.4, .4) * w, chord(r + 1, w) * rnd.uniform(.6, 1.15),
-                              .55 + .2 * k * rnd.random(), d, rnd.choice(['plate', 'plate2', 'scale']), tilt=rnd.uniform(-3, 3)))
-        body.append(stick(rnd, (r - .75, front + .5), (5.7, -6.9), a, 1, 'lipside', 0, .3))
+            body.append(block(rnd, r + .95 - .06 * (z + 7), z, side, (r + 1) * w * rnd.uniform(.6, 1),
+                              .55 + .2 * k * rnd.random(), d, rnd.choice(['plate', 'plate2', 'scale']), tilt=rnd.uniform(-3, 3), x=(r + 1) * mid))
+        body.append(stick(rnd, (r - .75, front + .5), (5.7, -6.9), side, 1, 'lipside', 0, .3))
         c = body[-1]                                                 # inner slope of the lip
-        c['origin'][0], c['size'][0] = -chord(7.2, w) / 2, chord(7.2, w)
+        c['origin'][0], c['size'][0] = 7.2 * (mid - w / 2), 7.2 * w
         for f in c['uv'].values():
             f['uv'][0], f['uv_size'][0] = SW['lipside'][0] + rnd.uniform(2, 100), 18
     teeth = []

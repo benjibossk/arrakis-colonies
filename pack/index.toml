@@ -334,7 +334,7 @@ hash = "27390d60f2db9f54c61f6374c3ebe928d65cb933f642365426f7e2c8a6935bd9"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/maker_hook.json"
-hash = "548f4dc66d2bb97f984e9c4af3ec82cfc2cbac1e4a0976e99aa242b2e53b15d7"
+hash = "5a67a5d14a532680e048a6c703225d99682580edd2b6797f191b8f55d33f4e4e"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/mat_atreides.json"
@@ -1278,7 +1278,7 @@ hash = "0ffc1b99da018a528fb2a689a5c637dc0059f7776fca6d44ea65ff2f19b2f400"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/obj/maker_hook.png"
-hash = "de515e8713fa78b20cd296d4a06cd45edfeb1491812c480bd525b96d5f8be79e"
+hash = "1545d24f466869b9a4072d7959a0c288342f862a2437ee1d3dea638d951b5f4a"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/obj/plasteel_sheet.png"
