@@ -19,6 +19,11 @@ dependencies {
     compileOnly 'top.theillusivec4.curios:curios-neoforge:9.6.1+1.21.1:api'
 }
 
+// derived citizen textures may remain in an old checkout (git ignores them): never distribute them
+tasks.named('processResources') {
+    exclude 'assets/dune_pillards/textures/entity/citizen/**'
+}
+
 // ship the licence texts inside the jar
 tasks.named('jar') {
     from('../../LICENSE')

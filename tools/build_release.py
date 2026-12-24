@@ -3,7 +3,8 @@
 
     python tools/build_release.py --out ../release \\
         --jar path/to/dune-pillards-1.0.0.jar --jar path/to/dune-vehicles-1.0.0.jar \\
-        --jar path/to/dune-creatures-1.0.0.jar --jar path/to/dune-worms-1.0.0.jar
+        --jar path/to/dune-creatures-1.0.0.jar --jar path/to/dune-worms-1.0.0.jar \\
+        --jar path/to/dune-ships-1.0.0.jar
 
 Writes two archives into --out (which must be outside the repository):
 
