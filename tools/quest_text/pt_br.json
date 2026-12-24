@@ -720,5 +720,9 @@
  "cf_bene_gesserit/war_aim": [
   "A mão por trás de cada trono",
   "Objetivo supremo: uma Irmã em cada corte e o Kwisatz Haderach sob a sua orientação. Ajude a Irmandade a alcançar 100 pontos de influência na guerra."
- ]
+ ],
+ "cf_atreides/signal": ["Um fogo para os sobreviventes", "Outros caíram do céu com você. Coloque uma fogueira a céu aberto perto dos destroços e fique ao lado dela por trinta segundos à noite."],
+ "cf_harkonnen/bunker": ["Uma noite no bunker", "Nenhum comboio de água virá antes do amanhecer. Fique acordado e vivo no seu local de chegada por cinco minutos da mesma noite."],
+ "cf_smugglers/unseen": ["Ninguém viu você", "Abra o porão de uma colheitadeira Harkonnen em operação, pegue pelo menos dezesseis especiarias e afaste-se cem blocos sem atacar os guardas."],
+ "cf_bene_gesserit/signs": ["Três sinais na estação", "A Missionaria Protectiva esteve aqui antes de você. Na estação da sua chegada, leia o atril, a bancada de cartografia e o suporte de poções."]
 }

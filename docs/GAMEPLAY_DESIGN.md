@@ -351,14 +351,14 @@ Six steps at most, on existing places and events. "Reuses" lists what the step n
 
 | House | Steps won by an event of the game |
 | --- | --- |
-| Atreides | return to Caladan; take a Harkonnen harvester |
-| Harkonnen | report to Giedi Prime; stay 6 minutes beside a harvester that leaves with its captain alive; quota of 32 spice blocks |
+| Atreides | keep a campfire burning near the wreck at night; return to Caladan; take a Harkonnen harvester |
+| Harkonnen | stay 5 minutes of one night at the bunker, awake and alive; report to Giedi Prime; stay 6 minutes beside a harvester that leaves with its captain alive; quota of 32 spice blocks |
 | Fremen | take any harvester |
 | Corrino | audience at Kaitain; stay 1 minute beside a harvester without having attacked it |
-| Smugglers | runs to Giedi Prime and Kaitain; take a Harkonnen harvester |
-| Bene Gesserit | report at Kaitain; spice trance (eat a spiced ration at nightfall on Arrakis, stay awake 5 minutes); reputation 10 with two Houses that are enemies |
+| Smugglers | runs to Giedi Prime and Kaitain; take a Harkonnen harvester; leave with 16 spice from its hold without striking the crew |
+| Bene Gesserit | read the three signs of the station (lectern, map table, still); report at Kaitain; spice trance (eat a spiced ration at nightfall on Arrakis, stay awake 5 minutes); reputation 10 with two Houses that are enemies |
 
-**Not built yet**: the signal of the survivors, the night in the bunker, the three books of the station, the group that leaves unseen with the cargo.
+Every step of the tables below is built. A few use simpler rules than first planned: the three books are blocks of the station, and leaving unseen means leaving without a fight.
 
 ### Atreides: "The fief is gone, the name is not"
 

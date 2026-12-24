@@ -172,6 +172,20 @@
 		}
 		{
 			dependencies: ["11BB28ACE300213D"]
+			icon: { count: 1, id: "minecraft:book" }
+			id: "56D5645128D2468B"
+			rewards: [
+				{ count: 16, id: "02C78B5668752FFA", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 4, id: "089104F74C0C88F0", item: { count: 1, id: "dunemm:spiced_ration" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecraft:book" }, id: "6600CCA1F5B0CAF9", type: "custom" }
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["11BB28ACE300213D"]
 			icon: { count: 1, id: "dune:fanion_bene_gesserit" }
 			id: "5EC0F7929B428790"
 			rewards: [

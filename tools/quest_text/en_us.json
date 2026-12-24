@@ -720,5 +720,9 @@
  "cf_bene_gesserit/war_aim": [
   "The Hand Behind Every Throne",
   "Supreme aim: a Sister in every court, and the Kwisatz Haderach under her guidance. Help the Sisterhood reach 100 points of influence in the war."
- ]
+ ],
+ "cf_atreides/signal": ["A Fire for the Survivors", "Others fell from the sky with you. Place a campfire under the open sky near the wreck, and stay beside it for thirty seconds at night."],
+ "cf_harkonnen/bunker": ["One Night in the Bunker", "No water convoy will come before dawn. Stay awake and alive at your landing site for five minutes of the same night."],
+ "cf_smugglers/unseen": ["Nobody Saw You", "Open the hold of a working Harkonnen harvester, take at least sixteen spice, and get a hundred blocks away without striking its guards."],
+ "cf_bene_gesserit/signs": ["Three Signs in the Station", "The Missionaria Protectiva was here before you. In the station where you landed, read the lectern, the map table and the still."]
 }

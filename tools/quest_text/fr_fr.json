@@ -720,5 +720,9 @@
  "cf_bene_gesserit/war_aim": [
   "La main derrière chaque trône",
   "But suprême : une Sœur dans chaque cour, et le Kwisatz Haderach sous sa conduite. Aidez l'Ordre à atteindre 100 points d'influence dans la guerre."
- ]
+ ],
+ "cf_atreides/signal": ["Un feu pour les survivants", "D'autres sont tombés du ciel avec vous. Posez un feu de camp à ciel ouvert près de l'épave et restez à côté trente secondes, la nuit."],
+ "cf_harkonnen/bunker": ["Une nuit au bunker", "Aucun convoi d'eau ne viendra avant l'aube. Restez en vie et sans dormir sur votre site d'arrivée, cinq minutes de la même nuit."],
+ "cf_smugglers/unseen": ["Personne ne vous a vu", "Ouvrez la soute d'une moissonneuse Harkonnen au travail, prenez au moins seize épices et éloignez-vous de cent blocs sans frapper ses gardes."],
+ "cf_bene_gesserit/signs": ["Trois signes dans la station", "La Missionaria Protectiva est passée avant vous. Dans la station de votre arrivée, lisez le pupitre, la table de cartographie et l'alambic."]
 }

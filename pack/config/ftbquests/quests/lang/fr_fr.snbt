@@ -40,6 +40,8 @@
 	quest.059E34D2A9A70384.title: "Premier ordre"
 	quest.06B8CC66C6FD9EEC.quest_desc: ["But suprême : le rêve de Liet, une Arrakis verte et sans maître venu d'ailleurs. Aidez les Fremen à atteindre 100 points d'influence dans la guerre."]
 	quest.06B8CC66C6FD9EEC.title: "De l'eau pour Arrakis"
+	quest.080B47911098D412.quest_desc: ["Aucun convoi d'eau ne viendra avant l'aube. Restez en vie et sans dormir sur votre site d'arrivée, cinq minutes de la même nuit."]
+	quest.080B47911098D412.title: "Une nuit au bunker"
 	quest.0A71892E3C4E6F25.quest_desc: ["Parle à l'officier Atréides, derrière le comptoir de la Guilde au port spatial de Caladan."]
 	quest.0A71892E3C4E6F25.title: "Les ordres de Caladan"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Rapide, légère, une place. Clic droit avec du charbon pour le plein. Le sable porte le bruit du moteur : ne traînez pas, et arrêtez-vous sur la roche."]
@@ -86,6 +88,8 @@
 	quest.1584014434D1AD92.title: "Contrat : la course de la Mère"
 	quest.1721A481F93857B2.quest_desc: ["Le trône se paie en épice. Envoyez le tribut et tenez des comptes propres."]
 	quest.1721A481F93857B2.title: "La part de l'Empereur"
+	quest.189AD24EA550F7FD.quest_desc: ["D'autres sont tombés du ciel avec vous. Posez un feu de camp à ciel ouvert près de l'épave et restez à côté trente secondes, la nuit."]
+	quest.189AD24EA550F7FD.title: "Un feu pour les survivants"
 	quest.195FB436B09F267B.quest_desc: ["Rendez visite en amis à un camp fremen et partagez un repas avec les Fedaykin. Cochez une fois parmi eux."]
 	quest.195FB436B09F267B.title: "La puissance du désert"
 	quest.1AF0534C4DDCF9E8.quest_desc: ["Quelques filons dorment en profondeur. Commercez, pillez ou creusez, mais réunissez un bon stock de fer."]
@@ -212,6 +216,8 @@
 	quest.4E713A32DE4618B1.title: "Le vaisseau pour Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Prends un contrat auprès du chef des contrebandiers au spatioport d'Arrakis, puis remets la caisse scellée au contact sur une autre planète. Hors de Caladan, les troupes peuvent te fouiller."]
 	quest.4E7A19C5D2083B6F.title: "Sans poser de questions"
+	quest.4FA8172765CB0AA0.quest_desc: ["Ouvrez la soute d'une moissonneuse Harkonnen au travail, prenez au moins seize épices et éloignez-vous de cent blocs sans frapper ses gardes."]
+	quest.4FA8172765CB0AA0.title: "Personne ne vous a vu"
 	quest.4FF492FF25387DB7.quest_desc: ["La cour veut savoir ce que vaut Arrakis. Retournez sur Kaitain par le spatioport."]
 	quest.4FF492FF25387DB7.title: "Audience à Kaitain"
 	quest.513D5FDD9760D000.quest_desc: ["Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."]
@@ -238,6 +244,8 @@
 	quest.551480956109B486.title: "Le long voyage"
 	quest.55E77C75731F3640.quest_desc: ["Prends le vaisseau gratuit pour Arrakis : clique sur le bouton dans le chat, ou demande au comptoir de la Guilde. Tu peux partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut t'accueillir."]
 	quest.55E77C75731F3640.title: "Le vaisseau pour Arrakis"
+	quest.56D5645128D2468B.quest_desc: ["La Missionaria Protectiva est passée avant vous. Dans la station de votre arrivée, lisez le pupitre, la table de cartographie et l'alambic."]
+	quest.56D5645128D2468B.title: "Trois signes dans la station"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, le planétologue, rêvait d'un Arrakis vert : pièges à vent, dunes plantées, eau cachée dans les bassins du sietch."]
 	quest.5826790906A50705.title: "Le rêve de Kynes"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Fermez une enveloppe au-dessus du brûleur et reliez-y le levier de gaz. Les hélices intelligentes ne poussent que vers le haut : pour avancer, il faut des hélices en andésite entraînées par un moteur.", "Collez tout à la super-colle : ce qui n'est pas collé reste au sol. Montez sur le pont, puis tirez le levier de l'assembleur.", "Montez les gaz doucement et gare aux mesas. Pour atterrir, baissez-les par étapes : les couper d'un coup fait tomber le vaisseau."]
@@ -388,6 +396,7 @@
 	reward.48A1F4DE20067BE8.title: "Sororité du Bene Gesserit +10 (Réputation)"
 	reward.4A06749854EAC139.title: "Contrebandiers +5 (Réputation)"
 	reward.4AA0A200626FECC0.title: "Maison Corrino +10 (Réputation)"
+	reward.4CF174526DE8D3B7.title: "Contrebandiers +5 (Réputation)"
 	reward.4DF4218637368BE0.title: "Contrebandiers +5 (Réputation)"
 	reward.4E3B85B4D1758AB7.title: "Sororité du Bene Gesserit +5 (Réputation)"
 	reward.509AB752840B26EA.title: "Fremen +5 (Réputation)"

@@ -182,6 +182,7 @@ CH = [
         Q('orders', ['custom:dune:holtzman_shield'], [('dune:solari', 64), rep(10, 'atreides')], ['orni'], 10, 3, icon='dune:fanion_atreides'),
         Q('home', ['custom:dune:etendard_atreides'], [('dune:solari', 32), rep(5, 'atreides')], ['arrakeen'], 2, 2, icon='minecraft:oak_sapling'),
         Q('harvester', ['custom:dunemm:spice'], [('dune:solari', 48), rep(5, 'atreides')], ['orni'], 8, 3, icon='dunemm:spice'),
+        Q('signal', ['custom:minecraft:campfire'], [('dune:solari', 16), ('dune:literjon', 1)], ['c00s/o_atreides'], 0, 2, icon='minecraft:campfire'),
     ] + war('atreides', 'atreides')),
     ('cf_harkonnen', 'dunemm:maula_pistol', [
         Q('carthag', [('minecraft:iron_ingot', 64)], [('dunemm:plasteel_ingot', 4)], ['c00s/o_harkonnen'], 0, 0),
@@ -196,6 +197,7 @@ CH = [
         Q('orders', ['custom:dune:fusil_harkonnen'], [('dune:solari', 64), rep(10, 'harkonnen')], ['giedi'], 10, 3, icon='dune:fanion_harkonnen'),
         Q('home', ['custom:dune:etendard_harkonnen'], [('dune:solari', 32), rep(5, 'harkonnen')], ['carthag'], 2, 2, icon='minecraft:coal'),
         Q('quota', ['custom:dunemm:spice'], [('dune:solari', 48), rep(5, 'harkonnen')], ['harv'], 8, 3, icon='dunemm:spice'),
+        Q('bunker', ['custom:dune:windtrap'], [('dune:solari', 16), ('dune:literjon', 2)], ['c00s/o_harkonnen'], 0, 2, icon='dune:windtrap'),
     ] + war('harkonnen', 'harkonnen')),
     ('cf_corrino', 'dune:lame_sardaukar', [
         Q('salusa', [('dune:etendard_corrino', 1)], [('dunemm:plasteel_ingot', 4)], ['c00s/o_corrino'], 0, 0),
@@ -224,6 +226,7 @@ CH = [
         Q('run_giedi', ['custom:dune:contraband_crate'], [('dune:solari', 32), rep(5, 'smugglers')], ['crate'], 4, 3, icon='dune:contraband_crate'),
         Q('run_kaitain', ['custom:dune:contraband_crate'], [('dune:solari', 64), rep(5, 'smugglers')], ['run_giedi'], 6, 3, icon='dune:contraband_crate'),
         Q('cargo', ['custom:dunemm:spice'], [('dune:solari', 48), rep(5, 'smugglers')], ['raid'], 8, 3, icon='dunemm:spice'),
+        Q('unseen', ['custom:minecraft:barrel'], [('dune:solari', 64), rep(5, 'smugglers')], ['cargo'], 10, 3, icon='minecraft:barrel'),
     ] + war('smugglers', 'contrebande')),
     ('cf_bene_gesserit', 'minecraft:lectern', [
         Q('chapter', ['check'], [('dune:literjon', 1)], ['c00s/o_bene_gesserit'], 0, 0, icon='dune:etendard_bene_gesserit'),
@@ -239,6 +242,7 @@ CH = [
         Q('truthsayer', ['custom:dune:etendard_bene_gesserit'], [('dune:solari', 32), rep(5, 'bene_gesserit')], ['chapter'], 2, 2, icon='minecraft:writable_book'),
         Q('trance', ['custom:dunemm:spiced_ration'], [('dune:solari', 48), rep(5, 'bene_gesserit')], ['litany'], 4, 3, icon='dunemm:spiced_ration'),
         Q('webs', ['custom:minecraft:cobweb'], [('dune:solari', 48), rep(5, 'bene_gesserit')], ['gom'], 6, 2, icon='minecraft:cobweb'),
+        Q('signs', ['custom:minecraft:book'], [('dune:solari', 16), ('dunemm:spiced_ration', 4)], ['c00s/o_bene_gesserit'], 0, 2, icon='minecraft:book'),
     ] + war('bene_gesserit', 'bene_gesserit')),
     # side chapter (the chapter and quest keys are kept for existing saves)
     ('c07', 'minecraft:calcite', [

@@ -40,6 +40,8 @@
 	quest.059E34D2A9A70384.title: "Pierwszy rozkaz"
 	quest.06B8CC66C6FD9EEC.quest_desc: ["Najwyższy cel: marzenie Lieta, zielona Arrakis bez obcych panów. Pomóż Fremenom zdobyć w wojnie 100 punktów wpływu."]
 	quest.06B8CC66C6FD9EEC.title: "Woda dla Arrakis"
+	quest.080B47911098D412.quest_desc: ["Przed świtem nie dotrze żaden konwój z wodą. Wytrwaj bez snu i przy życiu w miejscu lądowania przez pięć minut tej samej nocy."]
+	quest.080B47911098D412.title: "Noc w bunkrze"
 	quest.0A71892E3C4E6F25.quest_desc: ["Porozmawiaj z oficerem Atreidów za ladą Gildii w porcie kosmicznym na Kaladanie."]
 	quest.0A71892E3C4E6F25.title: "Rozkazy z Kaladanu"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Szybki, lekki, jedno miejsce. Prawy przycisk z węglem, by zatankować. Piasek niesie hałas silnika: nie zatrzymuj się, a postój rób na skale."]
@@ -86,6 +88,8 @@
 	quest.1584014434D1AD92.title: "Kontrakt: sprawunek Matki"
 	quest.1721A481F93857B2.quest_desc: ["Za tron płaci się przyprawą. Wyślijcie daninę i prowadźcie czyste księgi."]
 	quest.1721A481F93857B2.title: "Udział Imperatora"
+	quest.189AD24EA550F7FD.quest_desc: ["Inni spadli z nieba razem z tobą. Postaw ognisko pod gołym niebem w pobliżu wraku i zostań przy nim nocą przez trzydzieści sekund."]
+	quest.189AD24EA550F7FD.title: "Ogień dla ocalałych"
 	quest.195FB436B09F267B.quest_desc: ["Odwiedźcie jako przyjaciele obóz Fremenów i podzielcie posiłek z fedajkinami. Odhaczcie, gdy u nich byliście."]
 	quest.195FB436B09F267B.title: "Potęga pustyni"
 	quest.1AF0534C4DDCF9E8.quest_desc: ["Głęboko leży kilka żył. Handlujcie, najeżdżajcie lub kopcie, ale zbierzcie porządny zapas żelaza."]
@@ -212,6 +216,8 @@
 	quest.4E713A32DE4618B1.title: "Statek na Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Weź kontrakt od szefa przemytników w porcie kosmicznym na Arrakis i oddaj zapieczętowaną skrzynię łącznikowi na innej planecie. Poza Kaladanem wojsko może cię przeszukać."]
 	quest.4E7A19C5D2083B6F.title: "Bez zbędnych pytań"
+	quest.4FA8172765CB0AA0.quest_desc: ["Otwórz ładownię pracującej żniwiarki Harkonnenów, zabierz co najmniej szesnaście przyprawy i oddal się o sto bloków, nie atakując strażników."]
+	quest.4FA8172765CB0AA0.title: "Nikt cię nie widział"
 	quest.4FF492FF25387DB7.quest_desc: ["Dwór chce wiedzieć, ile warta jest Arrakis. Wróć na Kaitain przez port kosmiczny."]
 	quest.4FF492FF25387DB7.title: "Audiencja na Kaitain"
 	quest.513D5FDD9760D000.quest_desc: ["Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."]
@@ -238,6 +244,8 @@
 	quest.551480956109B486.title: "Daleka droga"
 	quest.55E77C75731F3640.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
 	quest.55E77C75731F3640.title: "Statek na Arrakis"
+	quest.56D5645128D2468B.quest_desc: ["Missionaria Protectiva była tu przed tobą. W stacji, w której wylądowałeś, odczytaj pulpit, stół kartograficzny i statyw alchemiczny."]
+	quest.56D5645128D2468B.title: "Trzy znaki w stacji"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, planetolog, śnił o zielonej Arrakis: łapacze wiatru, obsadzone wydmy, woda ukryta w basenach siczy."]
 	quest.5826790906A50705.title: "Sen Kynesa"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Zamknij powłokę nad palnikiem i podłącz do niego dźwignię mocy. Inteligentne śmigła pchają tylko w górę: aby lecieć naprzód, użyj andezytowych śmigieł napędzanych silnikiem.", "Sklej wszystko superklejem: to, co nie jest sklejone, zostaje na ziemi. Stań na pokładzie i pociągnij dźwignię asemblera.", "Zwiększaj moc powoli i uważaj na płaskowyże. Aby wylądować, zmniejszaj ją stopniowo: nagłe odcięcie sprawi, że statek spadnie."]
@@ -388,6 +396,7 @@
 	reward.48A1F4DE20067BE8.title: "Zgromadzenie Bene Gesserit +10 (Reputacja)"
 	reward.4A06749854EAC139.title: "Przemytnicy +5 (Reputacja)"
 	reward.4AA0A200626FECC0.title: "Ród Corrinów +10 (Reputacja)"
+	reward.4CF174526DE8D3B7.title: "Przemytnicy +5 (Reputacja)"
 	reward.4DF4218637368BE0.title: "Przemytnicy +5 (Reputacja)"
 	reward.4E3B85B4D1758AB7.title: "Zgromadzenie Bene Gesserit +5 (Reputacja)"
 	reward.509AB752840B26EA.title: "Fremeni +5 (Reputacja)"

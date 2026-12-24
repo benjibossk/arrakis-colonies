@@ -40,6 +40,8 @@
 	quest.059E34D2A9A70384.title: "Primeira ordem"
 	quest.06B8CC66C6FD9EEC.quest_desc: ["Objetivo supremo: o sonho de Liet, uma Arrakis verde e sem senhores de fora. Ajude os Fremen a alcançar 100 pontos de influência na guerra."]
 	quest.06B8CC66C6FD9EEC.title: "Água para Arrakis"
+	quest.080B47911098D412.quest_desc: ["Nenhum comboio de água virá antes do amanhecer. Fique acordado e vivo no seu local de chegada por cinco minutos da mesma noite."]
+	quest.080B47911098D412.title: "Uma noite no bunker"
 	quest.0A71892E3C4E6F25.quest_desc: ["Fale com o oficial Atreides, atrás do balcão da Guilda no espaçoporto de Caladan."]
 	quest.0A71892E3C4E6F25.title: "Ordens de Caladan"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Rápida, leve, um lugar. Clique direito com carvão para abastecer. A areia leva o barulho do motor: não pare, e estacione na rocha."]
@@ -86,6 +88,8 @@
 	quest.1584014434D1AD92.title: "Contrato: recado da Madre"
 	quest.1721A481F93857B2.quest_desc: ["O trono se paga em especiaria. Enviem o tributo e mantenham as contas limpas."]
 	quest.1721A481F93857B2.title: "A parte do Imperador"
+	quest.189AD24EA550F7FD.quest_desc: ["Outros caíram do céu com você. Coloque uma fogueira a céu aberto perto dos destroços e fique ao lado dela por trinta segundos à noite."]
+	quest.189AD24EA550F7FD.title: "Um fogo para os sobreviventes"
 	quest.195FB436B09F267B.quest_desc: ["Visitem como amigos um acampamento Fremen e dividam uma refeição com os Fedaykin. Marquem depois de estar com eles."]
 	quest.195FB436B09F267B.title: "O poder do deserto"
 	quest.1AF0534C4DDCF9E8.quest_desc: ["Há alguns veios nas profundezas. Negociem, saqueiem ou cavem, mas juntem um bom estoque de ferro."]
@@ -212,6 +216,8 @@
 	quest.4E713A32DE4618B1.title: "A nave para Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Pegue um contrato com o chefe dos contrabandistas no espaçoporto de Arrakis e entregue a caixa lacrada ao contato em outro planeta. Fora de Caladan, as tropas podem revistar você."]
 	quest.4E7A19C5D2083B6F.title: "Sem perguntas"
+	quest.4FA8172765CB0AA0.quest_desc: ["Abra o porão de uma colheitadeira Harkonnen em operação, pegue pelo menos dezesseis especiarias e afaste-se cem blocos sem atacar os guardas."]
+	quest.4FA8172765CB0AA0.title: "Ninguém viu você"
 	quest.4FF492FF25387DB7.quest_desc: ["A corte quer saber quanto vale Arrakis. Volte a Kaitain pelo espaçoporto."]
 	quest.4FF492FF25387DB7.title: "Audiência em Kaitain"
 	quest.513D5FDD9760D000.quest_desc: ["Cumpra cinco ordens. A sua Casa agora conta com você, e os rivais conhecem o seu nome."]
@@ -238,6 +244,8 @@
 	quest.551480956109B486.title: "A Longa Jornada"
 	quest.55E77C75731F3640.quest_desc: ["Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."]
 	quest.55E77C75731F3640.title: "A nave para Arrakis"
+	quest.56D5645128D2468B.quest_desc: ["A Missionaria Protectiva esteve aqui antes de você. Na estação da sua chegada, leia o atril, a bancada de cartografia e o suporte de poções."]
+	quest.56D5645128D2468B.title: "Três sinais na estação"
 	quest.5826790906A50705.quest_desc: ["Liet-Kynes, o planetólogo, sonhava com um Arrakis verde: coletores de vento, dunas plantadas, água escondida nas bacias do sietch."]
 	quest.5826790906A50705.title: "O Sonho de Kynes"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Feche um envelope acima do queimador e ligue a alavanca de potência a ele. As hélices inteligentes só empurram para cima: para avançar, use hélices de andesito movidas por um motor.", "Cole tudo com supercola: o que não estiver colado fica no chão. Suba no convés e puxe a alavanca do montador.", "Aumente a potência devagar e cuidado com as mesas. Para pousar, reduza aos poucos: cortar de uma vez derruba a nave."]
@@ -388,6 +396,7 @@
 	reward.48A1F4DE20067BE8.title: "Irmandade Bene Gesserit +10 (Reputação)"
 	reward.4A06749854EAC139.title: "Contrabandistas +5 (Reputação)"
 	reward.4AA0A200626FECC0.title: "Casa Corrino +10 (Reputação)"
+	reward.4CF174526DE8D3B7.title: "Contrabandistas +5 (Reputação)"
 	reward.4DF4218637368BE0.title: "Contrabandistas +5 (Reputação)"
 	reward.4E3B85B4D1758AB7.title: "Irmandade Bene Gesserit +5 (Reputação)"
 	reward.509AB752840B26EA.title: "Fremen +5 (Reputação)"

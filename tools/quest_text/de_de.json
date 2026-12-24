@@ -720,5 +720,9 @@
  "cf_bene_gesserit/war_aim": [
   "Die Hand hinter jedem Thron",
   "Höchstes Ziel: eine Schwester an jedem Hof und der Kwisatz Haderach unter ihrer Führung. Hilf der Schwesternschaft, im Krieg 100 Punkte Einfluss zu erreichen."
- ]
+ ],
+ "cf_atreides/signal": ["Ein Feuer für die Überlebenden", "Andere sind mit dir vom Himmel gefallen. Stelle ein Lagerfeuer unter freiem Himmel nahe dem Wrack auf und bleibe nachts dreißig Sekunden daneben."],
+ "cf_harkonnen/bunker": ["Eine Nacht im Bunker", "Vor der Dämmerung kommt kein Wasserkonvoi. Bleibe an deinem Landeplatz fünf Minuten derselben Nacht wach und am Leben."],
+ "cf_smugglers/unseen": ["Niemand hat dich gesehen", "Öffne den Laderaum eines arbeitenden Harkonnen-Ernters, nimm mindestens sechzehn Gewürz und entferne dich hundert Blöcke, ohne die Wachen anzugreifen."],
+ "cf_bene_gesserit/signs": ["Drei Zeichen in der Station", "Die Missionaria Protectiva war vor dir hier. Lies in der Station deiner Landung das Lesepult, den Kartentisch und den Braustand."]
 }

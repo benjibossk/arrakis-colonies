@@ -720,5 +720,9 @@
  "cf_bene_gesserit/war_aim": [
   "Dłoń za każdym tronem",
   "Najwyższy cel: Siostra na każdym dworze i Kwisatz Haderach pod jej opieką. Pomóż Zgromadzeniu zdobyć w wojnie 100 punktów wpływu."
- ]
+ ],
+ "cf_atreides/signal": ["Ogień dla ocalałych", "Inni spadli z nieba razem z tobą. Postaw ognisko pod gołym niebem w pobliżu wraku i zostań przy nim nocą przez trzydzieści sekund."],
+ "cf_harkonnen/bunker": ["Noc w bunkrze", "Przed świtem nie dotrze żaden konwój z wodą. Wytrwaj bez snu i przy życiu w miejscu lądowania przez pięć minut tej samej nocy."],
+ "cf_smugglers/unseen": ["Nikt cię nie widział", "Otwórz ładownię pracującej żniwiarki Harkonnenów, zabierz co najmniej szesnaście przyprawy i oddal się o sto bloków, nie atakując strażników."],
+ "cf_bene_gesserit/signs": ["Trzy znaki w stacji", "Missionaria Protectiva była tu przed tobą. W stacji, w której wylądowałeś, odczytaj pulpit, stół kartograficzny i statyw alchemiczny."]
 }

@@ -65,7 +65,8 @@ function harvInstall(server, lvl, site) {
   harvSave(server, site)
   deepRun(server, 'kill ' + marks)
   let hold = harvAt(site, HARV_HOLD), tag = `,"dune_camp_${site.id}"`
-  deepRun(server, `data remove block ${hold} LootTable`)
+  // A chest keeps its loot table until something looks inside, whatever /data says: look first, then empty it
+  deepRun(server, `item replace block ${hold} container.0 with minecraft:air`)
   deepRun(server, `data modify block ${hold} Items set value []`)
   let list = getCamps(server)
   list.push({ id: site.id, f: site.f, dim: 'dune:arrakis', x: Math.round(site.x + b.w / 2), z: Math.round(site.z + b.l / 2), g: campNow(server), rancune: [] })

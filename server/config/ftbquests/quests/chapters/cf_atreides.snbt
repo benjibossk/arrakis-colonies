@@ -184,6 +184,20 @@
 		}
 		{
 			dependencies: ["35335908BEAF13D9"]
+			icon: { count: 1, id: "minecraft:campfire" }
+			id: "189AD24EA550F7FD"
+			rewards: [
+				{ count: 16, id: "394F52EF1D1A492E", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ id: "43E696144A4700A7", item: { count: 1, id: "dune:literjon" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecraft:campfire" }, id: "0595BD504B3562E1", type: "custom" }
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["35335908BEAF13D9"]
 			icon: { count: 1, id: "dune:fanion_atreides" }
 			id: "7195BBF3993FE80E"
 			rewards: [

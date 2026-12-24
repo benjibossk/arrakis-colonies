@@ -166,6 +166,20 @@
 		}
 		{
 			dependencies: ["63857FF6B1E52720"]
+			icon: { count: 1, id: "dune:windtrap" }
+			id: "080B47911098D412"
+			rewards: [
+				{ count: 16, id: "1385AED72B2916F9", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 2, id: "2F5617F032F72FF5", item: { count: 1, id: "dune:literjon" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:windtrap" }, id: "5AB4BBE2D951878E", type: "custom" }
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["63857FF6B1E52720"]
 			icon: { count: 1, id: "dune:fanion_harkonnen" }
 			id: "1233C43CDA124143"
 			rewards: [

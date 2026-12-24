@@ -720,5 +720,9 @@
  "cf_bene_gesserit/war_aim": [
   "La mano dietro ogni trono",
   "Scopo supremo: una Sorella in ogni corte e il Kwisatz Haderach sotto la sua guida. Aiuta la Sorellanza a raggiungere 100 punti di influenza nella guerra."
- ]
+ ],
+ "cf_atreides/signal": ["Un fuoco per i superstiti", "Altri sono caduti dal cielo con te. Posa un falò a cielo aperto vicino al relitto e restagli accanto trenta secondi, di notte."],
+ "cf_harkonnen/bunker": ["Una notte nel bunker", "Nessun convoglio d'acqua arriverà prima dell'alba. Resta sveglio e in vita nel tuo luogo di arrivo per cinque minuti della stessa notte."],
+ "cf_smugglers/unseen": ["Nessuno ti ha visto", "Apri la stiva di una mietitrice Harkonnen al lavoro, prendi almeno sedici spezie e allontanati di cento blocchi senza colpire le guardie."],
+ "cf_bene_gesserit/signs": ["Tre segni nella stazione", "La Missionaria Protectiva è stata qui prima di te. Nella stazione del tuo arrivo leggi il leggio, il banco da cartografia e l'alambicco."]
 }

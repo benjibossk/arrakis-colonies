@@ -182,6 +182,20 @@
 			y: 3.0d
 		}
 		{
+			dependencies: ["78DC9B6156FDF7CD"]
+			icon: { count: 1, id: "minecraft:barrel" }
+			id: "4FA8172765CB0AA0"
+			rewards: [
+				{ count: 64, id: "3654263D95120378", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "4CF174526DE8D3B7", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecraft:barrel" }, id: "3D6A6003F94F4B24", type: "custom" }
+			]
+			x: 10.0d
+			y: 3.0d
+		}
+		{
 			dependencies: ["771A6DE31AE81305"]
 			icon: { count: 1, id: "dune:fanion_contrebande" }
 			id: "4758DDA3355E1CB9"

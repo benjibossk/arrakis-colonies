@@ -4,11 +4,11 @@
 // Task ids come from tools/build_quests.py; its --check fails when one of them is missing here.
 const STORY_TASKS = {
   fremen: { harvester: '065D077BA1FCB99A', war_first: '10067BA814689F56', war_trusted: '18C279506C640AC5', war_aim: '3BE6C148E5A5C660' },
-  atreides: { home: '00419F0646CF0D2A', harvester: '15AC31B2B936DF68', war_first: '58F24387EF50B2C3', war_trusted: '7DDA649DD3383C5B', war_aim: '53BA1C77D5F644B0' },
-  harkonnen: { home: '0B5EE45A91B7567E', quota: '7EBD3B8A5A6983E2', war_first: '71C8F667288E02CB', war_trusted: '69CFF8B497166A8E', war_aim: '257483CAEA7A7207' },
+  atreides: { signal: '0595BD504B3562E1', home: '00419F0646CF0D2A', harvester: '15AC31B2B936DF68', war_first: '58F24387EF50B2C3', war_trusted: '7DDA649DD3383C5B', war_aim: '53BA1C77D5F644B0' },
+  harkonnen: { bunker: '5AB4BBE2D951878E', home: '0B5EE45A91B7567E', quota: '7EBD3B8A5A6983E2', war_first: '71C8F667288E02CB', war_trusted: '69CFF8B497166A8E', war_aim: '257483CAEA7A7207' },
   corrino: { audience: '7B522EBC22F494B8', inspect: '7898B18568D3D066', war_first: '50FA85B58B8E8776', war_trusted: '48A265A424B21107', war_aim: '2D3C2FCDE526E7F4' },
-  smugglers: { run_giedi: '0198A762729F3D0F', run_kaitain: '6C070611AB8E2F27', cargo: '5DBEAE0D0E426CB7', war_first: '20FAEAFCE8578E7D', war_trusted: '52286DB3CA4BCF14', war_aim: '444135F17A796C63' },
-  bene_gesserit: { truthsayer: '5E50BBFFE8C8F6DD', trance: '19095210F84D4FEF', webs: '57F2C9E5C1854853', war_first: '76D60D7A4214D10B', war_trusted: '49D639B32A36AD70', war_aim: '407227AA29C4F561' }
+  smugglers: { unseen: '3D6A6003F94F4B24', run_giedi: '0198A762729F3D0F', run_kaitain: '6C070611AB8E2F27', cargo: '5DBEAE0D0E426CB7', war_first: '20FAEAFCE8578E7D', war_trusted: '52286DB3CA4BCF14', war_aim: '444135F17A796C63' },
+  bene_gesserit: { signs: '6600CCA1F5B0CAF9', truthsayer: '5E50BBFFE8C8F6DD', trance: '19095210F84D4FEF', webs: '57F2C9E5C1854853', war_first: '76D60D7A4214D10B', war_trusted: '49D639B32A36AD70', war_aim: '407227AA29C4F561' }
 }
 // Going back to the planet of the House, once the prologue is over
 const STORY_HOME = {
@@ -20,6 +20,11 @@ const STORY_ORDERS = 5        // orders carried out before the House trusts a pl
 const STORY_NEAR = 64         // blocks from a harvester
 const STORY_INSPECT = 60, STORY_QUOTA = 360 // seconds beside it
 const STORY_TRANCE = 300      // seconds awake on spice
+const STORY_NIGHT = [13000, 23000]
+const STORY_FIRE = 30, STORY_FIRE_NEAR = 96   // seconds beside the fire, blocks from the wreck
+const STORY_BUNKER = 300, STORY_HOLD = 24     // seconds of one night, blocks from the landing site
+const STORY_FAR = 100, STORY_CARGO = 16       // blocks from the harvester, spice taken from its hold
+const STORY_SIGNS = { 'minecraft:lectern': 1, 'minecraft:cartography_table': 2, 'minecraft:brewing_stand': 4 }
 
 const storyWon = (p, key) => p.persistentData.getBoolean('story_' + getFaction(p) + '_' + key)
 function storyStep(s, p, key) {
@@ -86,6 +91,82 @@ ItemEvents.foodEaten('dunemm:spiced_ration', e => {
 })
 EntityEvents.death('minecraft:player', e => storyTranceEnd(e.entity))
 
+// ---------- first steps at the landing sites ----------
+const storyOnArrakis = p => String(p.level.dimension) == 'dune:arrakis'
+const storyNight = p => { const t = Number(p.level.dayTime()) % 24000; return t >= STORY_NIGHT[0] && t < STORY_NIGHT[1] }
+
+// Atreides: a campfire of their own near the wreck, under the open sky
+BlockEvents.placed(['minecraft:campfire', 'minecraft:soul_campfire'], e => {
+  const p = e.player
+  if (p == null || getFaction(p) != 'atreides' || storyWon(p, 'signal') || !storyOnArrakis(p)) return
+  const o = duneOrigin(e.server), b = e.block
+  if (Math.hypot(b.x - o.x, b.z - o.z) > STORY_FIRE_NEAR) return
+  p.persistentData.putIntArray('story_fire', [b.x, b.y, b.z])
+  p.persistentData.putInt('story_fire_time', 0)
+  p.tell(TR('story.signal').color('gold'))
+})
+function storySignal(s, p) {
+  const d = p.persistentData, at = d.getIntArray('story_fire')
+  if (at.length != 3 || !storyOnArrakis(p) || !storyNight(p)) return
+  if (Math.hypot(p.x - at[0], p.z - at[2]) > 16 || Math.abs(p.y - at[1]) > 8) return
+  const b = p.level.getBlock(at[0], at[1], at[2])
+  if (String(b.id).indexOf('campfire') < 0 || String(b.properties.lit) != 'true' || !p.level.canSeeSky(b.pos.above())) return
+  const n = d.getInt('story_fire_time') + 1
+  d.putInt('story_fire_time', n)
+  if (n >= STORY_FIRE) storyStep(s, p, 'signal')
+}
+
+// Harkonnen: five minutes of one night at the bunker, awake and alive
+function storyBunker(s, p) {
+  const d = p.persistentData, n = d.getInt('story_bunker')
+  if (!storyNight(p) || !storyOnArrakis(p) || p.isSleeping() || !p.isAlive()) { if (n > 0) d.putInt('story_bunker', 0); return }
+  const site = landAll(s).harkonnen, o = duneOrigin(s)
+  if (Math.hypot(p.x - (site ? site.cx : o.x), p.z - (site ? site.cz : o.z)) > STORY_HOLD) return
+  if (n == 0) p.tell(TR('story.bunker').color('gold'))
+  d.putInt('story_bunker', n + 1)
+  if (n + 1 >= STORY_BUNKER) storyStep(s, p, 'bunker')
+}
+
+// Bene Gesserit: the three signs of the station
+BlockEvents.rightClicked(Object.keys(STORY_SIGNS), e => {
+  const p = e.player
+  if (String(e.hand) != 'MAIN_HAND' || getFaction(p) != 'bene_gesserit' || storyWon(p, 'signs') || !storyOnArrakis(p)) return
+  const site = landAll(e.server).bene_gesserit, id = String(e.block.id), d = p.persistentData
+  if (!site || Math.hypot(e.block.x - site.cx, e.block.z - site.cz) > STORY_HOLD) return
+  const read = d.getInt('story_signs') | STORY_SIGNS[id]
+  d.putInt('story_signs', read)
+  p.tell(TR('story.sign_' + id.split(':')[1]).color('light_purple'))
+  if (read == 7) storyStep(e.server, p, 'signs')
+})
+
+// Smugglers: spice taken from the hold of a working harvester, without striking its crew
+const storySpice = p => Number(p.inventory.countItem('dunemm:spice'))
+BlockEvents.rightClicked(e => {
+  const p = e.player
+  if (String(e.hand) != 'MAIN_HAND' || getFaction(p) != 'smugglers' || !storyOnArrakis(p) || storyWon(p, 'unseen')) return
+  const site = harvSite(e.server)
+  if (site == null || site.f != 'harkonnen' || site.phase !== 'work' || p.persistentData.getString('story_unseen') == String(site.id)) return
+  if (`${e.block.x} ${e.block.y} ${e.block.z}` != harvAt(site, HARV_HOLD) || rancuneDe(e.server, site.id).indexOf(String(p.username)) >= 0) return
+  p.persistentData.putString('story_unseen', String(site.id))
+  p.persistentData.putInt('story_unseen_had', storySpice(p))
+  p.tell(TR('story.unseen').color('aqua'))
+})
+function storyUnseen(s, p) {
+  const d = p.persistentData, id = String(d.getString('story_unseen'))
+  if (id == '') return
+  const site = harvSite(s), same = site != null && String(site.id) == id
+  if (same && rancuneDe(s, site.id).indexOf(String(p.username)) >= 0) {
+    d.putString('story_unseen', '')
+    p.tell(TR('story.unseen_lost').color('gray'))
+    return
+  }
+  if (!same || !p.isAlive()) { d.putString('story_unseen', ''); return }
+  if (storyOnArrakis(p) && harvDist(site, p).d >= STORY_FAR && storySpice(p) >= d.getInt('story_unseen_had') + STORY_CARGO) storyStep(s, p, 'unseen')
+}
+
+const STORY_WATCH = {
+  atreides: ['signal', storySignal], harkonnen: ['bunker', storyBunker], smugglers: ['unseen', storyUnseen]
+}
 ServerEvents.tick(e => {
   const s = e.server
   if (s.tickCount % 20 != 13) return
@@ -98,6 +179,8 @@ ServerEvents.tick(e => {
         if (left == 1) storyStep(s, p, 'trance')
       }
     }
+    const watch = STORY_WATCH[h]
+    if (watch && !storyWon(p, watch[0])) watch[1](s, p)
     if (s.tickCount % 100 != 13) return
     const home = STORY_HOME[h]
     if (home && !storyWon(p, home[1]) && String(p.level.dimension) == home[0] && homePlanet(p) == '') storyStep(s, p, home[1])
