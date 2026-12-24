@@ -82,13 +82,18 @@ function graceful(server, p) {
   // Untagged patrols only: camp soldiers and quest targets are left alone
   server.runCommandSilent(`execute at ${p.username} as @e[type=#dune:patrols,distance=..${SAFE_CLEAR},tag=] run tp @s ~ -400 ~`)
 }
+// Nor inside a colony or a claim, on any world: a colony is only threatened by the attacks we announce.
 const noPatrolNearLanding = e => {
-  if (IMM_WORLD_SPAWNS.indexOf(String(e.type)) < 0 || String(e.level.dimension) !== 'dune:arrakis') return
+  if (IMM_WORLD_SPAWNS.indexOf(String(e.type)) < 0) return
+  // reading a colony needs the finished chunk, which does not exist yet during generation
+  if (String(e.type) !== 'CHUNK_GENERATION' && immInBase(e.entity)) return e.cancel()
+  if (String(e.level.dimension) !== 'dune:arrakis') return
   const o = duneOrigin(e.level.server)
   const dx = e.x - o.x, dz = e.z - o.z
   if (dx * dx + dz * dz < SAFE_RADIUS * SAFE_RADIUS || landNear(e.level.server, e.x, e.z, LAND_CALM)) e.cancel()
 }
-;[].concat(HARKONNEN.filter(t => t.indexOf('dune_creatures:') == 0), FREMEN_PATROL, BRIGANDS, 'dune_creatures:scorpion')
+;[].concat(HARKONNEN.filter(t => t.indexOf('dune_creatures:') == 0), FREMEN_PATROL, BRIGANDS,
+  'dune_creatures:sardaukar', 'dune_creatures:war_hound', 'dune_creatures:scorpion')
   .forEach(t => EntityEvents.checkSpawn(t, noPatrolNearLanding))
 
 // ---------- Waiting for the oath ----------

@@ -13873,6 +13873,10 @@ file = "kubejs/data/minecolonies/damage_type/entity.dune.sardaukar_levenbrech.js
 hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
 
 [[files]]
+file = "kubejs/data/minecolonies/tags/entity_type/mob_attack_blacklist.json"
+hash = "d60a4a8266482baae65b7d3df7f3a3093bab84c935489706dacbfdc206085844"
+
+[[files]]
 file = "kubejs/data/minecraft/loot_table/entities/evoker.json"
 hash = "d02b6acdaa8927ff4e42fb98d7e355148c04003cc7d06baa3a4859dbb8d300c4"
 
@@ -14322,7 +14326,7 @@ hash = "1354f07afdc8656773b3279ce72785b45ff75df4f99d74295792700e4b13c070"
 
 [[files]]
 file = "kubejs/server_scripts/dune_welcome.js"
-hash = "89e49c58eaccccc149a53a15e2ae7e1158dbbed121d06db429d81405c15a67cd"
+hash = "713b36ddecc50735533b816585bae4c79d773d51b074480e5256c7ee78d403e9"
 
 [[files]]
 file = "kubejs/server_scripts/main.js"
