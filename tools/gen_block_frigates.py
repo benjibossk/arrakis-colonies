@@ -376,43 +376,47 @@ def plan(s, F):
 
 # ================================================================ shuttle ================================================================
 def shuttle():
-    """Guild lighter: a ribbed seed with the open ring of a heighliner for a stern."""
+    """Spaceport shuttle: a low faceted wedge in off-white, stepped trims along a wide belt, a big raked windscreen."""
     F = 3; v = Ship('block_shuttle', [F], 2000)
-    hullf = union(inter(ell(.5, 5.6, 0, 5.9, 4.4, 12.5), plane(0, 0, 1, 3)), tube('z', .5, 5.6, 5.9, 4.4, -1.5, 8))
-    body = inter(hullf, plane(0, -1, 0, -2.2))
-    ribs = inter(grow(hullf, .6), every('z', 3, .5, .5), plane(0, 0, -1, 7), plane(0, 0, 1, 7), plane(0, -1, 0, -3))
-    ring = minus(inter(tube('z', .5, 5.6, 7.4, 5.9, 7, 10), plane(0, -1, 0, -1.4)), tube('z', .5, 5.6, 5.4, 4.2, 8, 9), tube('z', .5, 5.6, 6.4, 5, 9, 11))
+    def wedge(d, belt=7.3):
+        return inter(mirror(plane(1, .75, 0, belt + .75 * 5.2 + d)), mirror(plane(1, -1, 0, belt - 5.2 + d)), mirror(plane(1, 0, -.62, 10.4 + d)), mirror(plane(1, 0, .45, 10.6 + d)),
+                     plane(0, 1, -.72, 13.7 + d), plane(0, 1, .06, 9.9 + d), plane(0, -1, 0, -1.6 + d), plane(0, -1, -.45, 2.2 + d), plane(0, 1, .9, 16.6 + d), plane(0, 0, 1, 9.9), plane(0, 0, -1, 12))
+    trims = inter(wedge(.75, 7.3), box(-7, 4.1, -20, 8, 5.9, 20))
     def pal(x, y, z):
-        if z >= 7: return LIME if z == 9 or abs(x) < 6 and z == 7 else TUFF
-        if z % 3 == 0 and z > -8: return LIME
-        return DARK if y <= 3 else AND
-    v.sculpt(union(body, ribs, ring), (-9, 1, -14, 9, 12, 10), pal, shell=1.0)
+        a = abs(x)
+        if y in (4, 5): return AND if y == 4 or z % 5 == 2 else QUARTZ
+        if y < 4: return TUFF if (z + a) % 6 == 0 else CTUFF
+        if (z - y) % 7 == 0 or a == 3 and y >= 8: return AND
+        return QUARTZ
+    v.sculpt(union(wedge(0), trims), (-9, 1, -14, 9, 12, 11), pal, shell=1.0)
     v.deck(F, C + 'polished_cut_tuff', AND[0])
-    for x in range(-5, 6):                                             # porch inside the ring
-        for z in (8, 9):
-            if v.get(x, F, z) in (None, AIR): v.set(x, F, z, TUFF[0])
-            if v.get(x, F + 1, z) is None and z == 9 and abs(x) > 1: v.set(x, F + 1, z, D + 'industrial_iron_bars')
-    for x in (-1, 0, 1):                                               # stern door
-        for y in range(F + 1, F + 4): v.set(x, y, 7, AIR)
-    for y in range(F + 1, F + 5): v.sym(2, y, 7, OCH[0])
-    for x in (-1, 0, 1): v.set(x, F + 4, 7, OCH[0])
+    for x in (-1, 0, 1):                                               # stern door, framed
+        for z in (7, 8, 9):
+            for y in range(F + 1, F + 4): v.set(x, y, z, AIR)
+    for y in range(F + 1, F + 5):
+        for x in (-2, 2): v.set(x, y, 9, DARK[0])
+    for x in (-1, 0, 1): v.set(x, F + 4, 9, DARK[0])
     v.ramp(0, F, 10, 'south', 1, TUFF, DARK[0], M + 'polished_deepslate_wall')
-    # visor and portholes in the orange of the spice gas
-    for x in range(-3, 4):
-        for y in (5, 6): v.bore(x, y, -20, 'south', M + 'orange_stained_glass', 5)
-    v.side_windows(5, (-1, 1, 4, 5), M + 'orange_stained_glass'); v.side_windows(6, (-1, 1, 4, 5), M + 'orange_stained_glass')
-    # skids: one under the nose, two under the ring
+    g = M + 'gray_stained_glass'                                       # windscreen, trapezoid side windows, roof strips
+    for y, w in ((6, 3), (7, 3), (8, 2)):
+        for x in range(-w, w + 1): v.bore(x, y, -20, 'south', g, 5)
+    v.side_windows(6, (-3, -2, -1, 0, 2, 3, 4, 5), g); v.side_windows(7, (-2, -1, 0, 3, 4), g)
+    for z in (0, 1, 2, 4, 5, 6):
+        for x in (-2, 2): v.set(x, v.topof(x, z), z, g)
     for z in (-7, -6): v.leg(0, z, DARK, DARK[0], 1, sym=False)
     for z in (3, 4): v.leg(4, z, DARK, DARK[0], 1)
-    for z in range(-4, 3): v.sym(2, 2, z, M + 'pearlescent_froglight') if v.get(2, 2, z) else None     # suspensor strips
-    # cabin
+    for z in range(-4, 3): v.sym(2, 1, z, M + 'pearlescent_froglight') if v.get(2, 1, z) else None     # suspensor strips
     v.station('Pilot', -1, F + 1, -7, 'north', 'orange', st(DARK, 'south', 'top')); v.station('Copilot', 1, F + 1, -7, 'north', 'orange', st(DARK, 'south', 'top'))
-    v.seats('brown', [(x, F + 1, z) for z in (-1, 1) for x in (-4, 4)], 'Passenger')
+    v.seats('light_gray', [(x, F + 1, z) for z in (-1, 1) for x in (-4, 4)], 'Passenger')
+    for z in (-2, 0, 2, 3):                                            # the pale bench goes on between the seats
+        for x, d in ((-4, 'west'), (4, 'east')):
+            if v.isair(x, F + 1, z): v.set(x, F + 1, z, st(QUARTZ, d))
     v.store((-4, F + 1, 5), (-4, F + 1, 6), (4, F + 1, 6), (4, F + 1, 5))
     v.lights(F, M + 'ochre_froglight', (0,), (-4, 0, 4)); v.rooms = [('cabin and hold', 0, F + 1, 4)]
     v.open = [(-9, 9, 0, 12, 7, 20)]
-    # mast
-    t = v.topof(0, 2); v.set(0, t + 1, 2, D + 'industrial_iron_bars'); v.set(0, t + 2, 2, M + 'lightning_rod[facing=up]')
+    t = v.topof(0, 2)                                                  # mast
+    for y in range(t + 1, 11): v.set(0, y, 2, D + 'industrial_iron_bars')
+    v.set(0, 11, 2, M + 'lightning_rod[facing=up]')
     return v
 
 
