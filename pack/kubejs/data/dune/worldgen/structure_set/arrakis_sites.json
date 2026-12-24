@@ -40,6 +40,10 @@
     "chunks": 8
    },
    {
+    "set": "dune:imperial_keep",
+    "chunks": 8
+   },
+   {
     "set": "dune:fremen_village",
     "chunks": 7
    }

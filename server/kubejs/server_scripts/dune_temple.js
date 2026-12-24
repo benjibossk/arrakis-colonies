@@ -2,7 +2,7 @@
 // Under the meditation room lies a relic in a red case: once a game day a player may leave spice there. The case answers
 // with a short blessing, and the first offerings raise the standing with the Fremen; the later ones do not,
 // so that the shrine never replaces the story.
-// The marker alia_shrine stays in the world (dune_camps.js only takes its dune_spawn tag away). cityPos-like search: templePos.
+// The marker alia_shrine stays in the world (dune_camps.js only takes its dune_spawn tag away). Search of the place: placePos.
 const SHRINE = { spice: 4, rep: 2, paid: 10, reach: 6, refuse: ['harkonnen', 'corrino'] }
 
 function shrineOffer(p) {
@@ -30,20 +30,25 @@ SHRINE_BLOCKS.forEach(id => BlockEvents.rightClicked(id, e => {
   e.cancel()
 }))
 
-// Where the temple stands: searched once per world, then kept. The naib of a sietch tells it to those his people know.
-function templePos(server) {
+// Where a place built once per world stands: searched once, then kept. The naib of a sietch tells it to those his people know,
+// the Keep of Muad'Dib only to those the Fremen trust.
+const KEEP_TRUST = 40
+function placePos(server, key, structure) {
   const d = server.persistentData
-  if (d.contains('temple_x')) return { x: d.getInt('temple_x'), z: d.getInt('temple_z') }
+  if (d.contains(key + '_x')) return { x: d.getInt(key + '_x'), z: d.getInt(key + '_z') }
   let at = null
   try {
-    at = server.getLevel('dune:arrakis').findNearestMapStructure(ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:alia_temple')), new ArkPos(0, 80, 0), 100, false)
-  } catch (err) { console.error(`[dune] the temple could not be located: ${err}`) }
+    at = server.getLevel('dune:arrakis').findNearestMapStructure(ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse(structure)), new ArkPos(0, 80, 0), 100, false)
+  } catch (err) { console.error(`[dune] ${structure} could not be located: ${err}`) }
   if (!at) return null
-  d.putInt('temple_x', at.x)
-  d.putInt('temple_z', at.z)
+  d.putInt(key + '_x', at.x)
+  d.putInt(key + '_z', at.z)
   return { x: at.x, z: at.z }
 }
 function templeTold(p) {
-  const at = templePos(p.server)
+  const at = placePos(p.server, 'temple', 'dune:alia_temple')
   if (at) p.tell(TR('temple.where', String(at.x), String(at.z)).color('aqua'))
+  if (getRep(p, 'fremen') < KEEP_TRUST) return
+  const keep = placePos(p.server, 'keep', 'dune:imperial_keep')
+  if (keep) p.tell(TR('temple.keep', String(keep.x), String(keep.z)).color('aqua'))
 }

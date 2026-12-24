@@ -1,0 +1,16 @@
+{
+ "structures": [
+  {
+   "structure": "dune:imperial_keep",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:concentric_rings",
+  "distance": 36,
+  "spread": 1,
+  "count": 1,
+  "preferred_biomes": "#dune:has_structure/imperial_keep",
+  "salt": 51020
+ }
+}

@@ -24,6 +24,10 @@
     "chunks": 8
    },
    {
+    "set": "dune:imperial_keep",
+    "chunks": 8
+   },
+   {
     "set": "dune:arrakis_sites",
     "chunks": 5
    },
