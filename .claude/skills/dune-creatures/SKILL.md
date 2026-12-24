@@ -17,6 +17,12 @@ No vanilla monster in the pack. Research first (`docs/PLANET_MOBS.md`, skill `du
 `Troop.java` (House, weapon, health) + the House outfit in `PnjRenderer.PATROUILLES` (dune-pillards). Never a new body: outfits come from skill `dune-characters`. Then add the id to `HARKONNEN`, `SARDAUKAR`, `FREMEN_PATROL` or `BRIGANDS` in `dune_factions.js`: reputation, coins, the war and the Landsraad read these lists.
 Who attacks whom: `Relations.java` only.
 
+## Sandworm
+Reference board first, then `tools/sandworm_model.py` (never edit its `.geo.json` or `sandworm.png`): a round core of dark skin, large plates, broken scales, spikes. Small worms are smooth, giants are cracked (`FAMILY`).
+1. Sheet out of the game: `tools/geo_render.py <out.png> <head>:0 <segment>:5.6 ... --tex <sandworm.png>`.
+2. In game: `/dune_worms pose small|adult|large|giant` puts a still worm, `/dune_worms unpose` removes them. Compare each size with the board. Still worms do not survive a restart.
+3. A model that comes out flat and dark in game is a lighting fault, not a texture fault: an uneven `poseStack.scale` shrinks the normals. Restore the normal matrix after the scale.
+
 ## Traps
 - The oath and the reputations live in the KubeJS data of the player (`kjs$getPersistentData`), not in the NeoForge data.
 - A soldier spawns alone (`minCount` = `maxCount` = 1): it brings its own comrades.

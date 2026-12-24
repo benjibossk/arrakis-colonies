@@ -280,26 +280,37 @@ def literjon():
 
 
 def maker_hook():
+    """Two black claws spread in a V from a coiled metal hub, a short grip behind it and its cable."""
     m = Model('maker_hook', size=128)
-    m.rod((8, -13, 8), (8, 17, 8), 1.2, 'gun')
-    m.drum((8, 0, 8), 1.05, -10, -3, 'hide')               # grips
-    m.drum((8, 0, 8), 1.05, 4, 10, 'hide')
-    for y in (-10.4, -3, 3.6, 10):
-        m.drum((8, 0, 8), 1.25, y, y + .7, 'bronze')
-    m.drum((8, 0, 8), 1.1, -14.4, -13, 'bronze')
-    m.drum((8, 0, 8), 1.35, 15.6, 18, 'black')
-    m.box((7.3, 16.2, 7), (8.7, 17.4, 9), 'gun')
-    p = [8, 17.5, 8]                                     # hook: polyline turning over
-    for ang, L, t in ((0, 3.4, 1.7), (22.5, 2.4, 1.65), (45, 2.4, 1.6), (67.5, 2.2, 1.5), (90, 2.2, 1.4),
-                      (112.5, 2.0, 1.2), (135, 2.0, 1.0), (157.5, 1.8, .75), (180, 1.5, .45)):
+    hub = (8, 11, 8)
+    for s in (-1, 1):                                    # claws: wide at the hub, bowed, down to a point
+        p = [8, 11.4, 8 + s * .6]
+        for ang, L, t, w in ((67.5, 2.6, 2.3, 1.5), (45, 2.8, 2.0, 1.3), (45, 2.6, 1.65, 1.1), (45, 2.4, 1.3, .9),
+                             (22.5, 2.2, 1.0, .7), (22.5, 2.0, .7, .5), (0, 1.6, .4, .3)):
+            a = math.radians(ang)
+            q = [8, p[1] + L * math.cos(a), p[2] + s * L * math.sin(a)]
+            over = [8, q[1] + .3 * math.cos(a), q[2] + s * .3 * math.sin(a)]
+            m.rod(p, over, t, 'black', 'x', w=w)
+            m.rod([8, p[1] + t * .42 * math.sin(a), p[2] - s * t * .42 * math.cos(a)],      # worn inner edge
+                  [8, q[1] + t * .42 * math.sin(a), q[2] - s * t * .42 * math.cos(a)], t * .22, 'gun', 'x', w=w * .5)
+            p = q
+    m.drum(hub, 1.9, 6.6, 9.4, 'black', 'x', 16)         # hub: a coil stepping out to its point, on both faces
+    for r, out, mat in ((2.5, 1.7, 'steel'), (2.05, 2.05, 'gun'), (1.8, 2.35, 'pale'), (1.35, 2.6, 'gun'),
+                        (1.1, 2.9, 'pale'), (.65, 3.1, 'gun'), (.45, 3.45, 'pale')):
+        m.drum(hub, r, 8 - out, 8 + out, mat, 'x', 16 if r > 1 else 8)
+    c = (8, 0, 8)
+    m.drum(c, .95, 7.2, 9.4, 'gun')                      # neck
+    m.drum(c, 1.25, -1.6, 7.2, 'rib')                    # grip
+    m.drum(c, 1.4, 6.6, 7.4, 'black')
+    m.drum(c, 1.4, -2.2, -1.4, 'black')
+    m.drum(c, .8, -3.4, -2.2, 'gun')
+    p = [8, -3.2, 8]                                     # cable, hanging off the grip
+    for ang, L in ((0, 3), (22.5, 3), (22.5, 2.6), (0, 2.6)):
         a = math.radians(ang)
-        q = [8, p[1] + L * math.cos(a), p[2] + L * math.sin(a)]
-        over = [8, q[1] + .22 * math.cos(a), q[2] + .22 * math.sin(a)]
-        m.rod(p, over, t, 'steel', 'x', w=max(.35, t * .75))
+        q = [8, p[1] - L * math.cos(a), p[2] + L * math.sin(a)]
+        m.rod(p, [8, q[1] - .1, q[2]], .42, 'black', 'x')
         p = q
-    m.rod((8, 18, 7.6), (8, 21, 4.6), 1.0, 'steel', 'x', w=.55)      # back barb
-    m.rod((8, 14.6, 8.2), (8, 12.6, 10.2), .5, 'steel', 'x', w=.45)
-    show(m, (0, 78, 42), .47, (-1.2, -.8, 0), 'staff', .5)
+    show(m, (0, 62, 38), .47, (-1.2, -.8, 0), 'staff', .5)
     return m
 
 

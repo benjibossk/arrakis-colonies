@@ -10,12 +10,12 @@ import software.bernie.geckolib.model.GeoModel;
 public class WormHeadSegmentModel extends GeoModel<WormHeadSegment> {
 	@Override
 	public ResourceLocation getModelResource(WormHeadSegment wormHeadSegment) {
-		return ResourceLocation.fromNamespaceAndPath(DuneWorms.MODID, "geo/worm_segment_head.geo.json");
+		return ResourceLocation.fromNamespaceAndPath(DuneWorms.MODID, "geo/worm_head_" + WormSegmentModel.family(wormHeadSegment) + ".geo.json");
 	}
 
 	@Override
 	public ResourceLocation getTextureResource(WormHeadSegment wormHeadSegment) {
-		return ResourceLocation.fromNamespaceAndPath(DuneWorms.MODID, "textures/entity/worm_head_segment_texture.png");
+		return ResourceLocation.fromNamespaceAndPath(DuneWorms.MODID, "textures/entity/sandworm.png");
 	}
 
 	@Override
