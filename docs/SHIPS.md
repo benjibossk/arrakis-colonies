@@ -78,6 +78,33 @@ The "First Flight" quest (ships chapter) sums up these steps in game.
 The sandbike, the buggy and the ornithopter are ready-made vehicles crafted as items; they burn fuel
 and, like every other craft, stay on their planet. Sneak and hit one empty-handed to pack it up.
 
+## Crews and decks (planned)
+
+Decided on 2026-12-24 from the reference study (books, films, games). The ships of the pack today stay as they are.
+In parallel, each one is being rebuilt out of blocks so that it can be assembled with Create Aeronautics,
+walked on and used as a mobile base. A colony (MineColonies) stays on the ground.
+Cards: #39 (planet travel), #41 (ship designs for each House).
+
+| Ship | Crew | Walk on board | Notes |
+|---|---|---|---|
+| Ornithopter, scout | 2 | no, seated | pilot, spotter |
+| Ornithopter, assault | 4 | no, seated | pilot, gunner, two passengers |
+| Ornithopter, transport | 8 | no, seated | pilot and seven passengers, the 2021 film rescue once the shields are dropped |
+| Carryall | 6 stations | yes | about 40 x 12 x 30 blocks, lifts the harvester |
+| Harvester | 5 | to be tested | the 27 x 21 x 53 structure of the pack |
+| House frigate | 5 to 10 | yes, and a base once landed | 40 to 80 blocks, one design per House |
+| Guild heighliner | a place to visit | yes | a structure or an interior of its own, never a flying ship |
+
+No source found gives eight seats for an ornithopter: the 2021 film gives six free places, seven once stripped.
+
+Walking on a ship in flight relies on Sable and Create Aeronautics, both already in the pack. It was only seen to
+work with one player on a small balloon. Before building anything large, on a copy of the world:
+
+- two players, then five, walking on a moving deck, jumping, leaving and coming back;
+- server load (`tick query`) with one frigate in the air, then two;
+- landing on claimed land and next to a MineColonies colony;
+- a restart with players on board.
+
 ## Limits
 
 - Do not try to carry a contraption to another planet: the Guild only takes people and what is in

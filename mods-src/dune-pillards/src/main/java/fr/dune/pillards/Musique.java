@@ -32,8 +32,9 @@ public class Musique {
     private static final int PAUSE_MIN = 1200, PAUSE_MAX = 3600;     // silence entre deux morceaux d'ambiance
     private static final double PORTEE_VER = 96;
     private static final int TENUE_MOMENT = 1500, TENUE_TRANSE = 1800;   // victoire, defaite ; epice
+    private static final int TENUE_FIN = 3600;                       // but ultime d'une Maison : le morceau presque entier
 
-    private static final Set<String> FORTES = Set.of("worm", "combat", "ride", "victory", "defeat");
+    private static final Set<String> FORTES = Set.of("worm", "combat", "ride", "victory", "defeat", "storm", "credits");
     private static final RandomSource HASARD = RandomSource.create();
     private static String maison = "";
     private static Piste piste;
@@ -62,11 +63,11 @@ public class Musique {
         colonie = dedans;
     }
 
-    /** "victory" ou "defeat" : un morceau joue tout de suite, puis la musique du lieu revient. */
+    /** "victory", "defeat" ou "credits" : un morceau joue tout de suite, puis la musique du lieu revient. */
     public static void moment(String nom) {
         if (!existe(nom)) return;
         moment = nom;
-        finMoment = temps + TENUE_MOMENT;
+        finMoment = temps + (nom.equals("credits") ? TENUE_FIN : TENUE_MOMENT);
         if (nom.equals("victory")) finCombat = 0;
     }
 
@@ -129,7 +130,7 @@ public class Musique {
             attente = temps + (forte ? 0 : voulue.equals("menu") ? 100 : HASARD.nextIntBetweenInclusive(PAUSE_MIN, PAUSE_MAX));
         }
         if (piste != null || temps < attente || voulue.isEmpty()) return;
-        if (mc.options.getSoundSourceVolume(SoundSource.MUSIC) <= 0) return;
+        if (mc.options.getSoundSourceVolume(SoundSource.MUSIC) <= 0 || mc.options.getSoundSourceVolume(SoundSource.MASTER) <= 0) return;
         var nom = morceau(mc, voulue);
         if (nom == null) return;
         piste = new Piste(nom, forte ? FONDU_VITE : FONDU);
@@ -165,6 +166,7 @@ public class Musique {
         if (enCours) return moment;
         if (temps < finCombat) return "combat";
         if (temps < finTranse && existe("trance")) return "trance";
+        if (mc.level.isThundering() && mc.level.dimension().location().toString().equals("dune:arrakis") && existe("storm")) return "storm";
         return mc.level.dimension().location().toString();
     }
 
@@ -185,13 +187,14 @@ public class Musique {
     /** Le premier morceau disponible ; le theme de la Maison alterne avec celui de la planete. */
     private static String morceau(Minecraft mc, String s) {
         var noms = switch (s) {
-            case "menu", "worm", "combat", "victory", "defeat", "trance" -> List.of(s);
+            case "menu", "worm", "combat", "victory", "defeat", "trance", "storm", "credits" -> List.of(s);
             case "ride" -> List.of("ride", "worm");
             default -> {
                 boolean nuit = mc.level != null && mc.level.getDayTime() % 24000 >= 13000;
                 var planete = s.startsWith("dune:") ? s.substring(5) : "arrakis";
                 var lieu = planete.equals("arrakis") ? (nuit ? "arrakis_night" : "arrakis_day")
-                        // no track of their own yet: the theme of the House that holds the planet
+                        // without a track of their own, the theme of the House that holds the planet
+                        : existe(planete) ? planete
                         : planete.equals("salusa_secundus") ? "house_corrino"
                         : planete.equals("wallach_ix") ? "house_bene_gesserit" : planete;
                 var theme = "house_" + maison;

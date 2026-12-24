@@ -268,7 +268,7 @@
  ],
  "cf_fremen/muaddib": [
   "Usul, Muad'Dib",
-  "Das Wasser des Lebens, von einer Ehrwürdigen Mutter verwandeltes Spice-Gift, öffnet das Tor zur Präszienz. Der Stamm gibt dir deinen geheimen Namen."
+  "Das Wasser des Lebens, die Galle eines ertränkten jungen Wurms, von einer Ehrwürdigen Mutter trinkbar gemacht, öffnet das Tor zur Präszienz. Der Stamm kennt dich längst als Usul; nun folgt er Muad'Dib."
  ],
  "cf_fremen/contract": [
   "Auftrag: Wasser für den Sietch",
@@ -333,8 +333,8 @@
   "Glossu Rabban presst Arrakis für den Baron aus. Erpresse das Spice, alles davon."
  ],
  "cf_harkonnen/piter": [
-  "Piter de Vries",
-  "Der verdrehte Mentat des Barons will die Schmuggler loswerden, die an die Fremen verkaufen. Findet ihr Lager und streckt sie nieder."
+  "Thufir Hawat",
+  "Der Mentat, den der Baron in Arrakeen gefangen nahm, will die Schmuggler loswerden, die an die Fremen verkaufen. Findet ihr Lager und streckt sie nieder."
  ],
  "cf_harkonnen/purge": [
   "Die Säuberung der Wüste",
@@ -441,7 +441,7 @@
  "cf_smugglers/crate/task": "Eine versiegelte Kiste liefern",
  "cf_bene_gesserit": "Bene Gesserit: Der lange Plan",
  "cf_bene_gesserit/chapter": [
-  "Das Ordenshaus",
+  "Die Mutterschule",
   "Eine Ehrwürdige Mutter empfängt euch. Hakt dies ab, sobald sich das Team in Ruhe zum Auftrag versammelt hat."
  ],
  "cf_bene_gesserit/litany": [

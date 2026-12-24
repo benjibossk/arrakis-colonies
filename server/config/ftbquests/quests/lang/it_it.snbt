@@ -74,7 +74,7 @@
 	quest.124266623C1F95C4.title: "Rugiada e cactus"
 	quest.1246EF336B0CDF9B.quest_desc: ["La sabbia fertile permette di coltivare lontano dalle oasi."]
 	quest.1246EF336B0CDF9B.title: "Fattoria nella sabbia"
-	quest.12BB06B69539E688.quest_desc: ["L'Acqua della Vita, veleno di spezia trasformato da una Reverenda Madre, apre la porta della prescienza. La tribù ti dona il tuo nome segreto."]
+	quest.12BB06B69539E688.quest_desc: ["L'Acqua della Vita, bile di un giovane verme annegato resa bevibile da una Reverenda Madre, apre la porta della prescienza. La tribù ti conosce già come Usul; ora segue Muad'Dib."]
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["L'ultima consegna: una montagna di spezia da tutti i mondi calpestati. Arrakis ricorderà i vostri nomi."]
 	quest.13B9F517DDED0EBA.title: "Chi controlla la spezia"
@@ -98,7 +98,7 @@
 	quest.1B34EE2F779A6FE8.title: "La trance della spezia"
 	quest.1C571F1A6C925D18.quest_desc: ["Ferma i proiettili veloci, non la lama lenta. E non accenderlo mai vicino a un laser."]
 	quest.1C571F1A6C925D18.title: "Scudo Holtzman"
-	quest.1CC93565678715DC.quest_desc: ["La Gilda apre le sue rotte: l'esportazione intergalattica è sbloccata. Lo schema permette di costruire il motore a razzo (deployer su un telaio del motore)."]
+	quest.1CC93565678715DC.quest_desc: ["La Gilda apre le sue rotte: l'esportazione interstellare è sbloccata. Lo schema permette di costruire il motore a razzo (deployer su un telaio del motore)."]
 	quest.1CC93565678715DC.title: "Schema: licenza della Gilda"
 	quest.1DECA7254C70170D.quest_desc: ["Il pianeta Salusa Secundus forgia i Sardaukar; tu ne porti i colori. Fabbrica lo stendardo di Casa Corrino."]
 	quest.1DECA7254C70170D.title: "Il vessillo imperiale"
@@ -264,12 +264,12 @@
 	quest.602E083BF31E7A25.title: "Carburante di spezia"
 	quest.61923CE29F455CF7.quest_desc: ["La prova dei Fremen: pianta un thumper, attendi il Creatore, aggancia gli uncini e cavalca per 300 blocchi senza lasciare la presa. In un sietch, il maestro del verme ricompensa chi i Fremen rispettano."]
 	quest.61923CE29F455CF7.title: "Cavalca Shai-Hulud"
-	quest.623632696D95576A.quest_desc: ["Il mentat distorto del Barone vuole farla finita con i contrabbandieri che vendono ai Fremen. Trovate il loro accampamento e abbatteteli."]
-	quest.623632696D95576A.title: "Piter de Vries"
+	quest.623632696D95576A.quest_desc: ["Il mentat che il Barone ha catturato ad Arrakeen vuole farla finita con i contrabbandieri che vendono ai Fremen. Trovate il loro accampamento e abbatteteli."]
+	quest.623632696D95576A.title: "Thufir Hawat"
 	quest.63857FF6B1E52720.quest_desc: ["Difficoltà: 2 su 5, normale", "Vantaggi: una pistola fin dall'inizio; carovane dell'Imperatore", "Svantaggi: Fremen, Atreides e contrabbandieri sono tuoi nemici", "La tua Casa: ferro, carbone e plastacciaio all'inizio; 2 cuori in più; soffri di più il caldo e la sete, e il verme ti sente prima", "Per chi: i combattenti", "", "Il Barone Vladimir Harkonnen vuole riprendere Arrakis e la sua spezia a qualsiasi costo. I Fremen ti odieranno (-50): le loro carovane non verranno più."]
 	quest.63857FF6B1E52720.title: "Giuramento: Casa Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["Una Reverenda Madre vi riceve. Spuntate quando la squadra si è riunita in quiete per ascoltare l'incarico."]
-	quest.648D47A06BC0E10A.title: "La casa capitolare"
+	quest.648D47A06BC0E10A.title: "La Scuola Madre"
 	quest.654A7FD5B9305082.quest_desc: ["Scopo supremo: giustizia per Leto e un Arrakis governato con il suo popolo. Aiuta Casa Atreides a raggiungere 100 punti di influenza nella guerra."]
 	quest.654A7FD5B9305082.title: "Il nome restaurato"
 	quest.667B754B2A705B5C.quest_desc: ["Una lama per il corpo a corpo e una pistola maula per il resto. Gli affari vanno storti."]
