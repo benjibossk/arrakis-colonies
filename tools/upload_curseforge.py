@@ -20,6 +20,7 @@ from pathlib import Path
 API = "https://minecraft.curseforge.com/api"
 ROOT = Path(__file__).resolve().parent.parent
 WANTED = {"1.21.1": "minecraft-1-21", "NeoForge": "modloader"}  # version name -> slug of its type
+ENVIRONMENT = {"Client": "environment", "Server": "environment"}  # required by CurseForge for a mod
 RELATIONS = {"embeddedLibrary", "incompatible", "optionalDependency", "requiredDependency", "tool"}
 
 
@@ -42,11 +43,11 @@ def call(url, key, data=None, content_type=None):
         sys.exit(f"HTTP {error.code}: {error.read().decode('utf-8', 'replace')[:500]}")
 
 
-def game_versions(key):
+def game_versions(key, wanted):
     versions = call(f"{API}/game/versions", key)
     types = {t["id"]: t["slug"] for t in call(f"{API}/game/version-types", key)}
     found = {}
-    for name, kind in WANTED.items():
+    for name, kind in wanted.items():
         ids = [v["id"] for v in versions if v["name"] == name and types.get(v["gameVersionTypeID"]) == kind]
         if len(ids) == 0:
             sys.exit(f"game version not found: {name}")
@@ -64,6 +65,7 @@ def main():
     parser.add_argument("--relation", action="append", default=[], metavar="SLUG:TYPE")
     parser.add_argument("--version-id", action="append", type=int, default=[],
                         help="game version id, when a name matches several (repeatable, replaces the lookup)")
+    parser.add_argument("--pack", action="store_true", help="the file is a modpack: no client/server environment")
     parser.add_argument("--token-file", type=Path)
     parser.add_argument("--send", action="store_true")
     args = parser.parse_args()
@@ -78,7 +80,7 @@ def main():
     key = token(args.token_file)
     ids = args.version_id
     if not ids:
-        found = game_versions(key)
+        found = game_versions(key, WANTED if args.pack else WANTED | ENVIRONMENT)
         doubtful = {name: v for name, v in found.items() if len(v) > 1}
         if doubtful:
             sys.exit(f"several ids for one name, choose with --version-id: {found}")

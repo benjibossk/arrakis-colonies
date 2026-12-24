@@ -116,7 +116,7 @@ Everyone must use the same pack version as the server. The pack is made for co-o
 
 ## AI assistance
 
-Part of this project (code, scripts, configuration, translations, textures, 3D shapes, this page and its artwork) was made with the help of an AI assistant (Claude by Anthropic). Problems may remain: please report them. Artists, builders and translators are welcome to improve or replace anything.
+Part of this project (code, scripts, configuration, translations, textures, 3D shapes, this page and its artwork) was made with the help of AI. Problems may remain: please report them. Artists, builders and translators are welcome to improve or replace anything.
 
 ## Credits and licences
 

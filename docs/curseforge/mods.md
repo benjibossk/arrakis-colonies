@@ -1,10 +1,21 @@
 # Texts for our mod projects
 
-Common to all: game Minecraft 1.21.1, loader NeoForge, licence GNU GPL v3 (assets CC BY-SA 4.0), source `https://github.com/benjibossk/arrakis-colonies/tree/main/mods-src` (`datapacks/arrakis` for the world data). Avatar: a square picture of at least 400x400 made from our own screenshots or art, one per project (still to make).
+Common to all: game Minecraft 1.21.1, loader NeoForge, licence GNU GPL v3 (assets CC BY-SA 4.0), source `https://github.com/benjibossk/arrakis-colonies/tree/main/mods-src` (`datapacks/arrakis` for the world data). Avatars are made by `make_mod_art.py`.
 
 Append to every description:
 
-> Made for the Arrakis Colonies modpack. Unofficial fan project, not affiliated with, endorsed by or sponsored by Herbert Properties, Legendary Entertainment or any other rights holder of *Dune*. Not an official Minecraft product; not approved by or associated with Mojang or Microsoft. Made with the help of an AI assistant (Claude by Anthropic).
+> Made for the Arrakis Colonies modpack. Unofficial fan project, not affiliated with, endorsed by or sponsored by Herbert Properties, Legendary Entertainment or any other rights holder of *Dune*. Not an official Minecraft product; not approved by or associated with Mojang or Microsoft. Made with the help of AI.
+
+## Project ids
+
+| Mod | Project | First beta file |
+|---|---|---|
+| Dune - Vehicles | 1899753 | not sent yet |
+| Dune - Creatures | 1899755 | 10571679 |
+| Dune - House Outfits and Shields | 1899756 | not sent yet |
+| Dune - Guide Book | 1899758 | 10571681 |
+| Arrakis Colonies - World Data | 1899760 | 10571682 |
+| Dune - Sandworms | 1899762 | not sent yet |
 
 ## Dune - Vehicles
 
