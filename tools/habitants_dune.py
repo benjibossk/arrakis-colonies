@@ -381,6 +381,7 @@ if __name__ == '__main__':
         print(maison, n, 'textures')
     import tetes_dune; tetes_dune.ecrire_tetes(P, MAISONS.values(), CL, reliefs)
     import pnj_dune; regles['citoyens']['pnj'] = pnj_dune.ecrire(reliefs, mc)  # named NPCs
+    import tenue_guerre_fremen; regles['citoyens']['fremenwar'] = tenue_guerre_fremen.ecrire(reliefs, mc)  # war dress worn beyond Arrakis
     for d in reliefs: json.dump(regles, open(d+'/relief/_regles.json', 'w'), indent=1)
     if len(sys.argv) > 4:
         os.makedirs(sys.argv[4], exist_ok=True)

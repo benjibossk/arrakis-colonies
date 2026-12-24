@@ -315,6 +315,12 @@
    "reverendmother": "pn_reverendmother",
    "sistera": "pn_sistera",
    "sisterb": "pn_sisterb"
+  },
+  "fremenwar": {
+   "defaut": "fw_garde",
+   "knight": "fw_garde",
+   "archer": "fw_tireur",
+   "noble": "fw_chef"
   }
  }
 }

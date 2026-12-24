@@ -13,6 +13,7 @@ The owner approved this style ("this is the style we aim for"). Every character 
 | `tools/habitants_dune.py` | citizens: one outfit per House and job, palettes `P`, names |
 | `tools/tetes_dune.py` | heads; `NV` must equal `DunePillards.NB_TETES` in Java |
 | `tools/pnj_dune.py` | named NPCs, one unique outfit each |
+| `tools/tenue_guerre_fremen.py` | Fremen war dress worn off Arrakis, three variants (marker house `fremenwar`) |
 | `tools/armes_dune.py` | weapons |
 | `tools/apercu_relief.py` | contact sheet without the game |
 

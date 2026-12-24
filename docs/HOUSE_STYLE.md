@@ -17,6 +17,7 @@ The House banners are the first reference: `docs/curseforge/img/house_{at,co,ct,
 - No beards, mohawks, jewels, tattoos or headgear in a colour outside the House palette.
 - Harkonnen are bald and pale. Fremen keep the turban and blue eyes. Bene Gesserit are
   veiled (sisters) or wear the gold-trimmed hood (Reverend Mother). Guards wear closed helmets.
+  One exception: the Fremen war dress, worn off Arrakis only, has a round helmet (`docs/FREMEN_WAR.md`).
 
 ## Tools
 
