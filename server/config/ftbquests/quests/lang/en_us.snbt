@@ -74,7 +74,7 @@
 	quest.124266623C1F95C4.title: "Dew and Cactus"
 	quest.1246EF336B0CDF9B.quest_desc: ["Fertile sand makes it possible to farm away from the oases."]
 	quest.1246EF336B0CDF9B.title: "Sand Farm"
-	quest.12BB06B69539E688.quest_desc: ["The Water of Life, spice poison transformed by a Reverend Mother, opens the door to prescience. The tribe gives you your secret name."]
+	quest.12BB06B69539E688.quest_desc: ["The Water of Life, the bile of a drowned young worm, made safe by a Reverend Mother, opens the door to prescience. The tribe already knows you as Usul; now it follows Muad'Dib."]
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["The final delivery: a mountain of spice from every world you touched. Arrakis will remember your names."]
 	quest.13B9F517DDED0EBA.title: "He Who Controls the Spice"
@@ -98,7 +98,7 @@
 	quest.1B34EE2F779A6FE8.title: "The Spice Trance"
 	quest.1C571F1A6C925D18.quest_desc: ["Stops fast projectiles, not the slow blade. And never turn it on near a laser."]
 	quest.1C571F1A6C925D18.title: "Holtzman Shield"
-	quest.1CC93565678715DC.quest_desc: ["The Guild opens its routes: intergalactic export is unlocked. The schematic lets you build the rocket engine (deployer on an engine frame)."]
+	quest.1CC93565678715DC.quest_desc: ["The Guild opens its routes: interstellar export is unlocked. The schematic lets you build the rocket engine (deployer on an engine frame)."]
 	quest.1CC93565678715DC.title: "Schematic: Guild License"
 	quest.1DECA7254C70170D.quest_desc: ["The planet Salusa Secundus forges the Sardaukar; you carry their colours. Craft the war standard of House Corrino."]
 	quest.1DECA7254C70170D.title: "The Imperial Banner"
@@ -240,7 +240,7 @@
 	quest.52EC49A887FDB1B3.title: "Six Paths"
 	quest.534BE495F6FD660B.quest_desc: ["Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."]
 	quest.534BE495F6FD660B.title: "The Ship to Arrakis"
-	quest.54F1CDF697D42CEB.quest_desc: ["Sardaukar wear no colours when they fight for the Baron. Find a Corrino camp, cut down the guard and their commander."]
+	quest.54F1CDF697D42CEB.quest_desc: ["Sardaukar do not wear their own colours when they fight for the Baron. Find a Corrino camp, cut down the guard and their commander."]
 	quest.54F1CDF697D42CEB.title: "The Emperor's Terror"
 	quest.551480956109B486.quest_desc: ["Join the other worlds of the Imperium."]
 	quest.551480956109B486.title: "The Long Haul"
@@ -264,12 +264,12 @@
 	quest.602E083BF31E7A25.title: "Spice Fuel"
 	quest.61923CE29F455CF7.quest_desc: ["The trial of the Fremen: plant a thumper, wait for the Maker, set the hooks and ride 300 blocks without letting go. In a sietch, the worm master rewards those the Fremen respect."]
 	quest.61923CE29F455CF7.title: "Ride Shai-Hulud"
-	quest.623632696D95576A.quest_desc: ["The Baron's twisted Mentat wants an end to the smugglers who sell to the Fremen. Find their camp and cut them down."]
-	quest.623632696D95576A.title: "Piter de Vries"
+	quest.623632696D95576A.quest_desc: ["The Mentat the Baron captured at Arrakeen wants an end to the smugglers who sell to the Fremen. Find their camp and cut them down."]
+	quest.623632696D95576A.title: "Thufir Hawat"
 	quest.63857FF6B1E52720.quest_desc: ["Difficulty: 2 of 5, normal", "Advantages: a pistol from the start; caravans from the Emperor", "Handicaps: the Fremen, the Atreides and the Smugglers are your enemies", "Your House: iron, coal and plasteel at the start; 2 more hearts; you suffer more from heat and thirst, and the worm hears you sooner", "For whom: fighters", "", "Baron Vladimir Harkonnen wants to retake Arrakis and its spice at any price. The Fremen will hate you (-50): their caravans will no longer come."]
 	quest.63857FF6B1E52720.title: "Oath: House Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["A Reverend Mother receives you. Check this off once the team has gathered somewhere quiet to hear the task."]
-	quest.648D47A06BC0E10A.title: "The Chapter House"
+	quest.648D47A06BC0E10A.title: "The Mother School"
 	quest.654A7FD5B9305082.quest_desc: ["Supreme aim: justice for Leto, and Arrakis ruled with its people. Help House Atreides reach 100 points of influence in the war."]
 	quest.654A7FD5B9305082.title: "The Name Restored"
 	quest.667B754B2A705B5C.quest_desc: ["A blade for close quarters and a maula pistol for the rest. Deals go wrong."]

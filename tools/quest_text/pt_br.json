@@ -226,7 +226,7 @@
  ],
  "c06/s_guild": [
   "Esquema: Licença da Guilda",
-  "A Guilda abre suas rotas: a exportação intergaláctica está liberada. O esquema permite construir o motor de foguete (implantador sobre uma estrutura de motor)."
+  "A Guilda abre suas rotas: a exportação interestelar está liberada. O esquema permite construir o motor de foguete (implantador sobre uma estrutura de motor)."
  ],
  "c06/export": [
   "Exportação Intergaláctica",
@@ -268,7 +268,7 @@
  ],
  "cf_fremen/muaddib": [
   "Usul, Muad'Dib",
-  "A Água da Vida, veneno da especiaria transformado por uma Reverenda Madre, abre a porta da presciência. A tribo lhe dá seu nome secreto."
+  "A Água da Vida, bile de um verme jovem afogado que uma Reverenda Madre torna potável, abre a porta da presciência. A tribo já o conhece como Usul; agora ela segue Muad'Dib."
  ],
  "cf_fremen/contract": [
   "Contrato: água para o sietch",
@@ -333,8 +333,8 @@
   "Glossu Rabban espreme Arrakis para o Barão. Extorqua a especiaria, toda ela."
  ],
  "cf_harkonnen/piter": [
-  "Piter de Vries",
-  "O mentat distorcido do Barão quer acabar com os contrabandistas que vendem aos Fremen. Achem o acampamento e derrubem-nos."
+  "Thufir Hawat",
+  "O mentat que o Barão capturou em Arrakeen quer acabar com os contrabandistas que vendem aos Fremen. Achem o acampamento e derrubem-nos."
  ],
  "cf_harkonnen/purge": [
   "A purga do deserto",
@@ -441,7 +441,7 @@
  "cf_smugglers/crate/task": "Entregar uma caixa lacrada",
  "cf_bene_gesserit": "Bene Gesserit: o longo desígnio",
  "cf_bene_gesserit/chapter": [
-  "A casa capitular",
+  "A Escola Mãe",
   "Uma Reverenda Madre os recebe. Marquem quando a equipe se reunir com calma para ouvir a tarefa."
  ],
  "cf_bene_gesserit/litany": [

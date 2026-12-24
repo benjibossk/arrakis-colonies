@@ -66,6 +66,7 @@ function trialRideEnd(p, st) {
 // ---------- talk ----------
 function sietchSays(p, who, text) {
   p.tell(Text.translate('entity.dune.npc_' + who).color('gold').append(Text.of(': ').color('gold')).append(text.color('gray')))
+  npcVoice(p, who, text)
 }
 function naibTalk(p) {
   const key = p.persistentData.getInt('dune_trial') === 3 ? 'naib_rider' : getRep(p, 'fremen') >= TRIAL_REP ? 'naib_known' : 'naib_stranger'

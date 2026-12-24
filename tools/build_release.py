@@ -93,6 +93,8 @@ def load_mods(folder="mods"):
             "algo": download["hash-format"],
             "hash": download["hash"],
             "cf": data.get("update", {}).get("curseforge"),
+            "optional": data.get("option", {}).get("optional", False)
+                        and not data.get("option", {}).get("default", False),
         })
     return mods
 
@@ -356,7 +358,7 @@ Players install the client pack of the same version.
 def server_pack(version, neoforge, mods, files, own):
     lines = ["# algo\thash\tfile\tmode\turl"]
     for mod in mods:
-        if mod["side"] == "client":
+        if mod["side"] == "client" or mod["optional"]:
             continue
         if mod["slug"] in MANUAL_DOWNLOAD:
             mode, url = "manual", MANUAL_DOWNLOAD[mod["slug"]]
@@ -432,7 +434,10 @@ def main():
     # Manifest and embedded jars.
     cf_files, embedded = [], {}
     for mod in mods:
-        if mod["cf"]:
+        if mod["optional"]:
+            print(f"note: {mod['filename']} is optional and off by default: left out, players add it "
+                  "themselves (docs/PERFORMANCE.md)")
+        elif mod["cf"]:
             cf_files.append({"projectID": mod["cf"]["project-id"], "fileID": mod["cf"]["file-id"], "required": True})
         elif mod["url"]:
             embedded[mod["filename"]] = fetch(mod, args.mods_dir, out / "cache")
@@ -464,7 +469,7 @@ def main():
         for mod in mods:
             jar = args.mods_dir / mod["filename"]
             if not jar.is_file():
-                if mod["side"] != "client":
+                if mod["side"] != "client" and not mod["optional"]:
                     warnings.append(f"hash not checked, not in --mods-dir: {mod['filename']}")
                 continue
             if hashlib.new(mod["algo"], jar.read_bytes()).hexdigest() != mod["hash"]:

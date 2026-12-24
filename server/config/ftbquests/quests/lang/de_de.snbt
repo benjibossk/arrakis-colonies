@@ -74,7 +74,7 @@
 	quest.124266623C1F95C4.title: "Tau und Kakteen"
 	quest.1246EF336B0CDF9B.quest_desc: ["Fruchtbarer Sand macht Ackerbau abseits der Oasen möglich."]
 	quest.1246EF336B0CDF9B.title: "Sandfarm"
-	quest.12BB06B69539E688.quest_desc: ["Das Wasser des Lebens, von einer Ehrwürdigen Mutter verwandeltes Spice-Gift, öffnet das Tor zur Präszienz. Der Stamm gibt dir deinen geheimen Namen."]
+	quest.12BB06B69539E688.quest_desc: ["Das Wasser des Lebens, die Galle eines ertränkten jungen Wurms, von einer Ehrwürdigen Mutter trinkbar gemacht, öffnet das Tor zur Präszienz. Der Stamm kennt dich längst als Usul; nun folgt er Muad'Dib."]
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["Die letzte Lieferung: ein Berg Gewürz von allen Welten, die ihr betreten habt. Arrakis wird sich eure Namen merken."]
 	quest.13B9F517DDED0EBA.title: "Wer das Gewürz beherrscht"
@@ -264,12 +264,12 @@
 	quest.602E083BF31E7A25.title: "Spice-Treibstoff"
 	quest.61923CE29F455CF7.quest_desc: ["Die Prüfung der Fremen: Stelle einen Thumper auf, warte auf den Maker, setze die Haken und reite 300 Blöcke, ohne loszulassen. In einem Sietch belohnt der Wurmmeister jene, die die Fremen achten."]
 	quest.61923CE29F455CF7.title: "Shai-Hulud reiten"
-	quest.623632696D95576A.quest_desc: ["Der verdrehte Mentat des Barons will die Schmuggler loswerden, die an die Fremen verkaufen. Findet ihr Lager und streckt sie nieder."]
-	quest.623632696D95576A.title: "Piter de Vries"
+	quest.623632696D95576A.quest_desc: ["Der Mentat, den der Baron in Arrakeen gefangen nahm, will die Schmuggler loswerden, die an die Fremen verkaufen. Findet ihr Lager und streckt sie nieder."]
+	quest.623632696D95576A.title: "Thufir Hawat"
 	quest.63857FF6B1E52720.quest_desc: ["Schwierigkeit: 2 von 5, normal", "Vorteile: eine Pistole von Anfang an; Karawanen des Imperators", "Nachteile: Fremen, Atreides und Schmuggler sind deine Feinde", "Dein Haus: Eisen, Kohle und Plaststahl zu Beginn; 2 Herzen mehr; Hitze und Durst treffen dich härter, und der Wurm hört dich früher", "Für wen: Kämpfer", "", "Baron Vladimir Harkonnen will Arrakis und sein Spice um jeden Preis zurückerobern. Die Fremen werden dich hassen (-50): Ihre Karawanen kommen nicht mehr."]
 	quest.63857FF6B1E52720.title: "Eid: Haus Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["Eine Ehrwürdige Mutter empfängt euch. Hakt dies ab, sobald sich das Team in Ruhe zum Auftrag versammelt hat."]
-	quest.648D47A06BC0E10A.title: "Das Ordenshaus"
+	quest.648D47A06BC0E10A.title: "Die Mutterschule"
 	quest.654A7FD5B9305082.quest_desc: ["Höchstes Ziel: Gerechtigkeit für Leto und ein Arrakis, das mit seinem Volk regiert wird. Hilf Haus Atreides, im Krieg 100 Punkte Einfluss zu erreichen."]
 	quest.654A7FD5B9305082.title: "Der Name lebt"
 	quest.667B754B2A705B5C.quest_desc: ["Eine Klinge für den Nahkampf und eine Maulapistole für den Rest. Geschäfte gehen schief."]
