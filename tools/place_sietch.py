@@ -10,8 +10,9 @@ M = 'minecraft:'
 MUD = fam(M + 'packed_mud', M + 'mud_brick_stairs', M + 'mud_brick_slab'); DRIP = fam(M + 'dripstone_block', 'create:cut_dripstone_stairs', 'create:cut_dripstone_slab')
 OCH = fam('create:cut_ochrum'); TERRA = fam(M + 'terracotta', M + 'polished_granite_stairs', M + 'polished_granite_slab')
 SCO = fam(M + 'brown_terracotta', 'create:cut_scoria_stairs', 'create:cut_scoria_slab'); SMO = fam(M + 'smooth_sandstone')
-CUT = fam(M + 'cut_sandstone', M + 'sandstone_stairs', M + 'cut_sandstone_slab')
+CUT = fam('create:polished_cut_ochrum')
 BANDS = [TERRA, TERRA, TERRA, MUD, MUD, OCH, OCH, OCH, OCH, MUD, MUD, DRIP, TERRA, TERRA, TERRA, SCO, MUD, OCH, OCH, OCH]
+LAY, GLYPH = 'create:layered_ochrum', 'create:ochrum_pillar[axis=y]'; GRATE = M + 'waxed_exposed_copper_grate'
 LAN, HANG = M + 'lantern[hanging=false]', M + 'lantern[hanging=true]'
 CAND = lambda n: M + f'candle[candles={n},lit=true]'
 S = 71
@@ -120,25 +121,30 @@ def sietch():
     foot = BODY[:, 1, :] | BODY[:, 0, :]
     N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
-    # ---- carved walls: slanting tool marks, a darker dado, plain vaults ----
+    # ---- carved walls: one warm earth, tooled in level courses, a darker dado, a band of signs, mud vaults ----
     for (x, y, z), st in list(v.b.items()):
         if st == AIR or y == 0 or not any(inn(x + i, y + j, z + k) for i, j, k in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0))): continue
-        if '[' in st: continue
         side = any(inn(x + i, y, z + k) for i, k in N4)
-        v.b[(x, y, z)] = TERRA[0] if y == 1 and side else (SMO[0], SMO[0], OCH[0])[(x + z + y) % 3] if side else CUT[0]
+        if '[' in st:                                                      # bevels follow the colour of their course
+            f = MUD if y > 9 or not side else OCH; v.b[(x, y, z)] = f[1 if '_stairs' in st else 2] + st[st.index('['):]; continue
+        v.b[(x, y, z)] = wall(x, y, z) if side else MUD[0]
     # ---- floors ----
     for x in range(S):
         for z in range(S):
             for y in (1, 7):
-                if inn(x, y, z) and not inn(x, y - 1, z): v.set(x, y - 1, z, (M + 'smooth_sandstone', M + 'packed_mud', M + 'sandstone')[int(r1(x, y, z) * 2.4)])
+                if inn(x, y, z) and not inn(x, y - 1, z): v.set(x, y - 1, z, (OCH[0], M + 'packed_mud')[int(r1(x // 2, y, z // 2) * 1.3)])
 
-    hall_in(v, inn); cistern(v); gallery(v); sparring(v); cells(v); workshop(v); passages(v); windtrap(v); outside(v, foot)
+    hall_in(v, inn); cistern(v); gallery(v); sparring(v); cells(v); workshop(v); passages(v); windtrap(v); carvings(v); outside(v, foot)
     # people: the elder first, then the inhabitants
     v.mark(24, 1, 38, 'fremen', 'fremen_chef')
     for p in ((29, 1, 41), (52, 7, 29), (43, 1, 38), (20, 1, 22), (13, 1, 52), (57, 1, 46), (36, 7, 48), (33, 1, 53)): v.mark(*p, 'fremen', 'fremen_g')
     return v
 
 
+def wall(x, y, z):
+    if y == 1: return TERRA[0]
+    if y in (5, 13) and 16 <= x <= 47 and 28 <= z <= 48 or y == 6 and z < 27 and x < 38 or y == 11 and x > 37 and z < 32: return GLYPH
+    return MUD[0] if y > 13 else LAY if y % 3 == 0 else OCH[0]
 def stair(f, d, half='bottom'): return f'{f[1]}[facing={d},half={half}]'
 def hall_in(v, inn):
     for x in range(16, 48):
@@ -147,7 +153,7 @@ def hall_in(v, inn):
             d = abs(z - 38)
             if not inn(x, 1, z): continue
             band = (x + d) % 6                                             # chevrons pointing to the dais
-            v.set(x, 0, z, M + 'blue_terracotta' if band == 0 else TERRA[0] if band in (1, 5) else SMO[0])
+            v.set(x, 0, z, SCO[0] if band == 0 else TERRA[0] if band in (1, 5) else OCH[0])
             if x in (24, 25, 26, 33, 34) and (z < 38) == (x < 30) or x in (32, 35) and z > 38: continue      # the ways in stay flat
             if w > 5 and d > w - 1.9: v.set(x, 1, z, CUT[0]); v.set(x, 2, z, CUT[0] if x % 5 else MUD[0])
             elif w > 5 and d > w - 3.3: v.set(x, 1, z, stair(CUT, 'south' if z > 38 else 'north'))
@@ -162,9 +168,9 @@ def hall_in(v, inn):
     for z in range(36, 41): v.set(22, 1, z, stair(CUT, 'west'))
     v.set(19, 2, 38, stair(SCO, 'west')); v.set(18, 2, 38, SCO[0]); v.set(18, 3, 38, SCO[0]); v.set(18, 4, 38, M + 'chiseled_sandstone')
     for z in (37, 39): v.set(18, 2, z, SCO[0]); v.set(18, 3, z, LAN)
-    for z in (37, 38, 39): v.set(20, 2, z, M + 'light_blue_carpet')
+    for z in (37, 38, 39): v.set(20, 2, z, M + ('red_carpet' if z != 38 else 'white_carpet'))
     for x, z in ((27, 32), (30, 31), (37, 32), (28, 45), (38, 44)):        # cushions on the tiers
-        if v.get(x, 2, z) == AIR and '_stairs' not in v.get(x, 1, z) and v.get(x, 1, z) != AIR: v.set(x, 2, z, M + 'orange_carpet')
+        if v.get(x, 2, z) == AIR and '_stairs' not in v.get(x, 1, z) and v.get(x, 1, z) != AIR: v.set(x, 2, z, M + ('orange', 'red', 'brown')[(x + z) % 3] + '_carpet')
 
 
 def cistern(v):
@@ -174,9 +180,9 @@ def cistern(v):
             if c > 11 or v.get(x, 8, z) != AIR: continue
             if c <= 3: v.set(x, 0, z, M + 'sea_lantern' if (abs(x - WX), abs(z - WZ)) in ((2, 2), (0, 0)) else M + 'blue_terracotta'); v.set(x, 1, z, M + 'water'); continue
             h = min(6, max(1, c - 3 - (1 if a % 4 >= 2 and 4 < c < 9 else 0)))   # zigzag relief on the flights
-            for y in range(0, h + 1): v.set(x, y, z, (SMO, OCH, CUT, TERRA, SMO, CUT, SMO)[y][0])
+            for y in range(0, h + 1): v.set(x, y, z, (MUD, OCH, OCH, TERRA, OCH, OCH, OCH)[y][0])
             for y in range(h + 1, 8): v.set(x, y, z, AIR)
-            if c == 9 and a % 3 == 0: v.set(x, 6, z, M + 'blue_terracotta')
+            if c == 9 and a % 3 == 0: v.set(x, 6, z, TERRA[0])
             if a == 0 and 5 <= c <= 8:                                     # straight flight in the middle of each side
                 d = ('east' if x > WX else 'west') if abs(x - WX) == c else ('south' if z > WZ else 'north')
                 v.set(x, h, z, stair(CUT, d))
@@ -184,7 +190,7 @@ def cistern(v):
     for i in (-1, 1):
         for k in (-1, 1):                                                  # four tapering piers
             for y in range(7, 17):
-                if v.get(WX + 8 * i, y, WZ + 8 * k) == AIR: v.set(WX + 8 * i, y, WZ + 8 * k, (TERRA, SMO, SMO, OCH)[y % 4][0])
+                if v.get(WX + 8 * i, y, WZ + 8 * k) == AIR: v.set(WX + 8 * i, y, WZ + 8 * k, (TERRA, OCH, OCH, CUT)[y % 4][0])
             v.set(WX + 8 * i, 7, WZ + 8 * k, M + 'chiseled_sandstone'); v.rm(WX + 8 * i, 99, 0)
     for x, z in ((WX - 10, WZ - 3), (WX - 10, WZ + 5), (WX + 10, WZ - 4), (WX + 10, WZ + 4), (WX - 4, WZ - 10), (WX + 4, WZ - 10)):
         v.set(x, 7, z, M + 'decorated_pot'); v.set(x, 7, z + 1, LAN)
@@ -196,7 +202,7 @@ def gallery(v):
     def niche(x, y, z, dx, dz):
         q = (x, y - 1, z)
         if v.get(x, y, z) in (None, AIR) or v.get(x + dx, y, z + dz) in (None, AIR): return 0
-        v.set(x + dx, y, z + dz, SMO[0]); v.set(*q, v.get(*q) if '[' not in v.get(*q) and v.get(*q) != AIR else SMO[0])
+        v.set(x + dx, y, z + dz, TERRA[0]); v.set(*q, v.get(*q) if '[' not in v.get(*q) and v.get(*q) != AIR else OCH[0])
         v.set(x, y, z, CAND(1 + int(r1(x, y, z) * 4))); return 1
     for x in range(9, 37):
         for y in range(2, 12):
@@ -208,9 +214,7 @@ def gallery(v):
             if (z + y) % 2 == 0 and v.get(9, y, z) == AIR: n += niche(8, y, z, -1, 0)
     print('  lamp niches', n)
     for x in range(9, 37):
-        for z in (21, 22, 23): v.set(x, 0, z, M + 'blue_terracotta' if (x + abs(z - 22)) % 4 == 0 else SMO[0])
-    for x in (12, 16, 30):                                                 # benches facing the wall
-        v.set(x, 1, 24, stair(CUT, 'south')); v.set(x + 1, 1, 24, stair(CUT, 'south'))
+        for z in (21, 22, 23): v.set(x, 0, z, TERRA[0] if (x + abs(z - 22)) % 4 == 0 else OCH[0])
     for z in range(20, 25):                                                # balcony at the level of the cistern
         for x in (34, 35, 36):
             if v.get(x, 6, z) == AIR: v.set(x, 6, z, CUT[2] + '[type=top]')
@@ -222,7 +226,7 @@ def sparring(v):
         for z in range(45, 61):
             a, b = abs(x - 13), abs(z - 52); d = max(a, a * .5 + b * .866)
             if v.get(x, 1, z) != AIR: continue
-            v.set(x, 0, z, TERRA[0] if d < 1.2 else M + 'sand' if d < 4 else SCO[0] if d < 5 else SMO[0])
+            v.set(x, 0, z, TERRA[0] if d < 1.2 else M + 'sand' if d < 4 else SCO[0] if d < 5 else OCH[0])
             if d >= 5.2 and z > 47: v.set(x, 1, z, CUT[2] + '[type=bottom]')
     for x, z in ((8, 50), (18, 50), (8, 54), (18, 54)):
         if v.get(x, 1, z) != AIR: v.set(x, 1, z, CUT[0]); v.set(x, 2, z, LAN)
@@ -232,7 +236,7 @@ def sparring(v):
 
 
 def cells(v):
-    rug = ('light_blue', 'orange', 'cyan', 'brown', 'white')
+    rug = ('red', 'orange', 'white', 'brown', 'red')
     for i, x in enumerate(CELLS):
         a, b = (x, x + 3) if i % 2 else (x + 3, x)
         v.set(a, 7, 54, M + f'{rug[i]}_bed[facing=south,part=head]'); v.set(a, 7, 53, M + f'{rug[i]}_bed[facing=south,part=foot]')
@@ -241,10 +245,6 @@ def cells(v):
         v.set(x + 1, 7, 52, M + f'{rug[i]}_carpet'); v.set(x + 2, 7, 52, M + f'{rug[i]}_carpet')
         for q in (x, x + 3): v.set(q, 8, 50, M + 'candle[candles=2,lit=true]'); v.set(q, 7, 50, SMO[0]); v.set(q, 8, 49, AIR)
     v.chest(CELLS[4] + 3, 7, 51, 'west', 'sietch')
-    for x in (27, 31, 36, 41):                                             # pierced openings over the hall
-        for y in (8, 9):
-            for z in range(41, 47):
-                if v.get(x, y, z) not in (None, AIR): v.set(x, y, z, AIR)
 
 
 def workshop(v):
@@ -315,6 +315,71 @@ def outside(v, foot):
             if m > 5 and v.get(x, 0, z) == M + 'sand':
                 for y in range(1, min(h, 3) + 1):
                     if v.get(x, y, z) is None: v.set(x, y, z, M + 'sand')
+
+
+# ---------- openings, benches, claustras, light wells ----------
+def ring(v, axis, at, a1, a2, y1, y2, f=OCH, foot=False):
+    """Rounded opening one block deep in the plane x = at or z = at: corners cut by stairs, sill corners too with `foot`."""
+    P = (lambda a: (at, a)) if axis == 'x' else (lambda a: (a, at)); lo, hi = ('north', 'south') if axis == 'x' else ('west', 'east')
+    for a in range(a1, a2 + 1):
+        for y in range(y1, y2 + 1): v.set(P(a)[0], y, P(a)[1], AIR)
+    for a, d in ((a1, lo), (a2, hi)):
+        v.set(P(a)[0], y2, P(a)[1], stair(f, d, 'top'))
+        if foot: v.set(P(a)[0], y1, P(a)[1], stair(f, d))
+def rug(v, x1, z1, x2, z2, y, ground='red'):
+    """Woven rug: dark border, lozenges in the middle. Lies only on a full floor, never under a lamp or a seat."""
+    cx, cz = (x1 + x2) / 2, (z1 + z2) / 2
+    for x in range(x1, x2 + 1):
+        for z in range(z1, z2 + 1):
+            edge = x in (x1, x2) or z in (z1, z2) and z2 - z1 > 1; k = int(abs(x - cx) + abs(z - cz)) % 3
+            u = v.get(x, y - 1, z)
+            if v.get(x, y, z) == AIR and u not in (None, AIR) and '[' not in u and 'water' not in u:
+                v.set(x, y, z, M + ('brown' if edge else (ground, 'white', 'orange')[k]) + '_carpet')
+def alcove(v, x1, x2, y, z, d, colours=('red', 'orange')):
+    """Bench hollowed in a wall that runs along x: a wide rounded mouth, a smaller one behind it. d = +1 south, -1 north."""
+    b = 'south' if d > 0 else 'north'
+    for x in range(x1 - 1, x2 + 2): v.set(x, y + 3, z, LAY)
+    ring(v, 'z', z, x1, x2, y, y + 2)
+    for x in range(x1, x2 + 1): v.set(x, y, z, stair(MUD, b)); v.set(x, y - 1, z, MUD[0])
+    ring(v, 'z', z + d, x1 + 1, x2 - 1, y + 1, y + 2, MUD)
+    for x in range(x1 + 1, x2): v.set(x, y, z + d, MUD[0]); v.set(x, y + 1, z + d, M + colours[x % 2] + '_carpet')
+    v.set(x1 + 1, y + 1, z + d, LAN)
+    for x in range(x1, x2 + 1):                                            # nothing opens behind it
+        for h in range(y, y + 4):
+            if v.get(x, h, z + 2 * d) in (None, AIR): v.set(x, h, z + 2 * d, MUD[0])
+def lightwell(v, x, z, y):
+    """Square shaft of two by two from the ceiling y to the sky, a wider step at the foot, a copper grate flush with the rock."""
+    solid = lambda i, j, k: v.get(i, j, k) not in (None, AIR); C = [(x, z), (x + 1, z), (x, z + 1), (x + 1, z + 1)]
+    top = min(max(h for h in range(44) if solid(i, h, k)) for i, k in C)
+    for i in range(x - 1, x + 3):
+        for k in range(z - 1, z + 3):
+            if (i, k) not in C and solid(i, y, k): v.set(i, y, k, AIR if not solid(i, y - 1, k) else v.get(i, y, k)); v.set(i, y + 1, k, LAY)
+    for i, k in C:
+        for h in range(y - 1, 44):
+            if solid(i, h, k): v.set(i, h, k, GRATE if h == top else AIR)
+    for h in range(y + 2, top + 1):
+        for i in range(x - 1, x + 3):
+            for k in range(z - 1, z + 3):
+                if (i, k) not in C and (h < top - 1 and not solid(i, h, k) or solid(i, h, k) and h < top - 1): v.set(i, h, k, OCH[0])
+def carvings(v):
+    for i, x in enumerate(CELLS):                                          # doors of the cells: two rounded frames, one in the other
+        ring(v, 'z', 49, x, x + 3, 7, 9); ring(v, 'z', 50, x + 1, x + 2, 7, 9, MUD)
+        for q in (x, x + 3): v.set(q, 7, 50, OCH[0]); v.set(q, 8, 50, M + 'candle[candles=2,lit=true]')
+    for x in CELLS[1:]: ring(v, 'x', x - 1, 51, 53, 8, 9, MUD)             # sill windows from cell to cell: the row reads end to end
+    for x in range(24, 41):                                                # claustra over the hall: staggered holes in the thin wall
+        for z in range(42, 47):
+            for y in (8, 9):
+                if (x + y) % 2 == 0 and v.get(x, y, z) not in (None, AIR): v.set(x, y, z, AIR)
+    ring(v, 'z', 47, 32, 35, 1, 4); ring(v, 'z', 48, 32, 35, 1, 4); v.set(32, 1, 48, LAN); v.set(35, 1, 48, LAN)      # mouth of the way in, on the hall
+    for a, b in ((10, 13), (17, 20), (29, 32)):
+        for x in range(a - 1, b + 2):
+            for y in range(1, 6):
+                if 'candle' in (v.get(x, y, 25) or ''): v.set(x, y, 25, LAY if y == 3 else OCH[0])
+        alcove(v, a, b, 1, 25, 1)
+    lightwell(v, 22, 21, 12); lightwell(v, 61, 44, 6)
+    for i in (0, 2, 4): lightwell(v, CELLS[i] + 1, 51, 10)
+    rug(v, 27, 21, 34, 23, 1); rug(v, 10, 21, 20, 23, 1); rug(v, 55, 43, 60, 46, 1, 'orange')
+    for a in (23, 38): rug(v, a, 47, a + 10, 48, 7)
 
 
 if __name__ == '__main__':

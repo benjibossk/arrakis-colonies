@@ -40,6 +40,9 @@ ServerEvents.recipes(e => {
     shipKit('harvester', 'dune:schematic_harvester', ['HBH', 'UEU', 'BIB'])
     shipKit('shuttle', 'dune:schematic_guild', ['PHP', 'EOE', 'PIP'])
     shipParts.Q = 'dunemm:plasteel_block'
+    shipKit('escape_pod', 'dune:schematic_guild', ['P P', 'PEP', 'HIP'])
+    shipKit('manta', 'dune:schematic_ornithopter', ['QHQ', 'OEO', 'BIB'])
+    shipKit('worm_tractor', 'dune:schematic_harvester', ['QHQ', 'UEU', 'BIB'])
     shipKit('troop_transport', 'dune:schematic_guild', ['QHQ', 'OEO', 'BIB'])
     // ships of a House: the mod gives a result only to those sworn to it, and keeps the plan in the grid
     let houseKit = (ship, flag, plan, pattern) => {
@@ -53,6 +56,8 @@ ServerEvents.recipes(e => {
     houseKit('frigate_corrino', 'corrino', 'dune:schematic_guild', ['HFH', 'OQO', 'QIQ'])
     houseKit('frigate_smugglers', 'contrebande', 'dune:schematic_guild', ['HFH', 'OPO', 'QIQ'])
     houseKit('fremen_transport', 'fremen', 'dune:schematic_ornithopter', ['QFQ', 'OHO', 'BIB'])
+    houseKit('harkonnen_transport', 'harkonnen', 'dune:schematic_ornithopter', ['QFQ', 'OHO', 'BIB'])
+    houseKit('irulan_ship', 'corrino', 'dune:schematic_guild', ['PFP', 'OHO', 'QIQ'])
   }
   // thumper: we use the functional block dune_worms:thumper (the mod's recipe)
   e.shaped('dune:windtrap', ['PBP', 'PTP', 'PSP'], { P: 'minecraft:copper_ingot', B: 'minecraft:iron_ingot', T: 'minecraft:bucket', S: 'minecraft:iron_ingot' })

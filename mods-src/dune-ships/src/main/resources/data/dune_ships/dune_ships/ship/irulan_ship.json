@@ -1,0 +1,13 @@
+{
+  "structure": "dune:block_irulan_ship",
+  "helm": [6, 9, 4],
+  "pilot_seat": [6, 9, 5],
+  "speed": 16.0,
+  "acceleration": 3.5,
+  "climb": 6.0,
+  "descend": 6.0,
+  "turn": 30.0,
+  "tank": 72000,
+  "burn": 1.2,
+  "house": "corrino"
+}

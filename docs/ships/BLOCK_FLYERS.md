@@ -10,11 +10,11 @@ Six vehicles made of real blocks, meant to be assembled later with Create Aerona
 
 | Ship | Size x, y, z | Blocks | Mass (kpg) | Block entities | Crew |
 |---|---|---|---|---|---|
-| `block_thopter_scout` | 31 x 8 x 17 | 344 | 239 | 1 | 2 |
-| `block_thopter_assault` | 27 x 8 x 23 | 678 | 508 | 3 | 4 |
-| `block_thopter_transport` | 41 x 10 x 30 | 965 | 714 | 4 | 8 |
+| `block_thopter_scout` | 31 x 8 x 17 | 441 | 317 | 1 | 2 |
+| `block_thopter_assault` | 27 x 8 x 23 | 727 | 576 | 3 | 4 |
+| `block_thopter_transport` | 41 x 10 x 30 | 1079 | 811 | 4 | 8 |
 | `block_carryall` | 41 x 13 x 35 | 4134 | 3470 | 14 | 6 |
-| `block_harvester` | 27 x 20 x 54 | 6759 | 6320 | 22 | 5 |
+| `block_harvester` | 27 x 20 x 54 | 6951 | 6302 | 22 | 5 |
 | `block_crawler` | 17 x 11 x 22 | 878 | 775 | 4 | 4 |
 
 ## Conventions
@@ -37,11 +37,11 @@ Aeronautics lifts 1.5 kpg per cubic metre of hot air (its default setting), and 
 
 | Load | Hot air needed |
 |---|---|
-| Scout | 160 m3 |
-| Assault | 339 m3 |
-| Transport | 476 m3, just under one burner |
+| Scout | 212 m3 |
+| Assault | 384 m3 |
+| Transport | 541 m3, just over one burner (it was 476 before the retouch) |
 | Carryall, empty | 2313 m3 |
-| Carryall with the empty harvester | 6527 m3 |
+| Carryall with the empty harvester | 6515 m3 |
 
 The folded lift cells on the carryall's roof are decoration with burner mounts under them. They do not hold this volume: the carryall needs real balloons, propellers or other lift added in the game.
 
@@ -49,15 +49,15 @@ The folded lift cells on the carryall's roof are decoration with burner mounts u
 
 Crew: pilot (15, 2, 4), spotter (15, 2, 8). Controls: steering wheel (15, 2, 3), spotter console (16, 2, 8). Mount: tail (15, 5, 16).
 
-- One cabin, 2 blocks of headroom, door and boarding step on each side. Pilot in the glazed nose, spotter behind.
-- Six wings (three pairs) with pale tips, held at the shoulders.
+- One cabin, 3 blocks of headroom, entered by a ribbed ramp under the tail. Pilot in the faceted glazed nose, spotter behind.
+- Six wings (three pairs), a thin arm then a wide blade, held on two round hubs per flank. Jointed legs on flat pads.
 - Size: wings make it 31 wide. The hull is about 17 long instead of 15 because of the tail boom.
 
 ## block_thopter_assault
 
 Crew: pilot (13, 2, 5), gunner (11, 2, 7), passengers (11, 2, 11) and (15, 2, 11). Controls: steering wheel (13, 2, 4), weapon trigger (11, 2, 8). Mount: tail (13, 6, 22).
 
-- One cabin, 4 blocks of headroom, entered by steps at the rear. Barrels by the seats.
+- One cabin, 4 blocks of headroom, entered by a ribbed ramp at the rear. Barrels by the seats.
 - Eight blades folded back, rocket pods under the shoulders, twin guns under the chin. The weapons are decoration.
 - Size: 23 long instead of 18. The folded blades and the tail stick out behind the hull.
 
@@ -65,8 +65,8 @@ Crew: pilot (13, 2, 5), gunner (11, 2, 7), passengers (11, 2, 11) and (15, 2, 11
 
 Crew: pilot (19, 3, 5), copilot (21, 3, 5), six passengers at x = 18 and 22, z = 8, 10 and 12 (y = 3). Controls: steering wheel (19, 3, 4), throttle levers (21, 3, 4). Mounts: front and rear of each side pod (15 and 25, 3, 8 and 15).
 
-- One cabin, 3 blocks of headroom, cockpit open to the aisle, entered by a rear ramp.
-- Eight wings (four pairs).
+- One cabin, 3 blocks of headroom, cockpit open to the aisle, entered by a ribbed ramp 5 blocks long.
+- Eight wings (four pairs) on two round hubs per flank.
 - Size: 30 long instead of 25, for the long tail of the film silhouette.
 
 ## block_carryall
@@ -84,10 +84,10 @@ Mounts: engines at x = 1 and 39, y = 7 and 8, z = 13 and 25; well winch (20, 10,
 Crew: driver (13, 9, 6), chief (9, 9, 10), spotter (13, 14, 12), intake worker (9, 4, 8), refinery worker (17, 4, 39). Controls: steering wheel (13, 9, 5), drive and intake levers (9, 9, 9), signal lever (13, 14, 11), drum lever (9, 4, 7), refinery valves (17, 4, 38). Mounts: hoist over the hold (13, 13, 27), engines (18, 11, 43 and 45).
 
 - **Lower deck** (4 blocks of headroom), from the front: intake hall behind the drum, spice hold with bins and barrels, refinery with copper tanks. Rear ramp to the ground.
-- **Main deck** (4 blocks): bridge behind the window bays, crew quarters and workshop on both sides of the opening over the hold, engine room at the rear. A door on each side leads to a railed walk above the tracks.
+- **Main deck** (4 blocks): bridge behind the grille window under the brow, crew quarters and workshop on both sides of the opening over the hold, engine room at the rear. The side doors and the walks above the tracks are gone: the carapace now comes down over them.
 - **Cupola** on the roof (3 blocks): the spotter control.
 - Links: stairs from the refinery to the engine room, ladder from the intake hall to the bridge, ladder from the bridge to the cupola.
-- Parts: four track units, intake drum.
+- Parts: four track units, intake drum. The tracks are 3 wide instead of 5; there are still four contacts with the ground.
 - The four copper lugs on the roof match the carryall's hooks. Lowered on them, the carryall sits 14 blocks above the harvester's lowest layer.
 - The spice in the bins is terracotta and ochrum, not an item. The refinery is a room, not a working machine.
 
@@ -122,12 +122,37 @@ Source: the exported Dune wiki articles Ornithopter, Carryall, Spotter and Spice
 | Observation | Used here |
 |---|---|
 | 2021 film ornithopter: insect body, glazed nose, long thin blades, long tail | Transport and scout |
-| 2021 film harvester: long low slab, sloped front with dark window bays, raised spine, four track units, side walks | Harvester |
+| 2021 film harvester: long low slab, raised spine, four track units | Harvester |
 | 2021 film carryall: wide faceted dish, cables to four points | Carryall |
 | Dune: Awakening assault ornithopter: angular cabin, folded blades, rocket pods, rust on dark | Assault |
 | Dune: Awakening sandcrawler: faceted cabin with a round window, ribbed tank, wide flat scoop, track pods | Crawler |
 
+| Dune: Part Three harvester (private picture): plated shell over the tracks with a jagged lower edge, sunken face under a brow with two bulging pods, hoses, petals round the rear arch | Harvester, retouched |
+| Film ornithopter (three private pictures): faceted nose with a sharp vertical edge, raked framed glazing, twin blocks under the chin, two round hubs per flank, thin arm then wide blade, bulge at the tail end, ribbed ramp, jointed legs on pads | Scout, assault and transport, retouched |
+
+The film pictures are private and stay outside this repository.
+
+## Retouch of the hulls: what moved
+
+Seats, controls, engine mounts, size, file name and orientation are **unchanged** on the scout, assault, transport and harvester. The carryall and the crawler were compared with the others and left as they were. These did move (template coordinates, right-hand side; the left side mirrors it):
+
+| Ship | Item | Before | Now |
+|---|---|---|---|
+| Scout | way in | a door and a step on each side, (12 and 18, 2, 6) | rear ramp under the tail |
+| Scout | barrel | (14, 2, 9) | (14, 2, 6) |
+| Scout | mast, tail fins | present | removed |
+| Scout | wing joints | (18, 5, 5), (18, 5, 8), (18, 5, 10) | (18, 5, 6), (18, 3, 8), (18, 5, 10) |
+| Transport | wing joints | (24, 6, 8), (24, 6, 10), (24, 6, 12), (24, 6, 14) | (24, 7, 8), (24, 5, 10), (24, 7, 12), (24, 5, 14) |
+| Assault | wing joints | (17, 6, 9), (19, 5, 9), (18, 3, 9), (20, 3, 9) | (20, 6, 9), (20, 4, 9), (17, 6, 14), (18, 4, 14) |
+| Harvester | side doors and walks | present | removed |
+| Harvester | tracks | 5 wide | 3 wide, outer 2 columns removed |
+
+The legs of the three ornithopters are wider and stand on flat pads. The gear under the belly uses top slabs, so only the pads and the ramp touch the ground.
+
 ## Our own choices
+
+- On the retouched ornithopters: rocket pods, engine nacelles, copper marks and the whole interior.
+- On the harvester: stacks, lifting arms, cupola, ramp and the whole interior. The hoses barely show, and the plates read as stripes.
 
 - Crews of 2, 4 and 8 for the ornithopters, 5 for the harvester and 4 for the crawler. The harvester of the 2021 film has about 21 people.
 - All sizes. The machines are smaller than in the film; the film harvester is about 120 m long.

@@ -11,13 +11,18 @@ A kit unfolds into the ship; a helm steers it. One JSON file per ship in
 | carryall | 41 x 13 x 35 | 4134 | 3470 | 9 | 20 | flown |
 | harvester | 27 x 20 x 54 | 6759 | 6320 | 3.5 | 10 | hovered |
 | crawler | 17 x 11 x 22 | 878 | 775 | 6 | 30 | hovered |
-| shuttle | 15 x 12 x 26 | 1138 | 955 | 14 | 35 | not tried |
-| frigate_atreides | 25 x 19 x 52 | 6270 | 5427 | 11 | 18 | not tried |
-| frigate_harkonnen | 43 x 23 x 46 | 6173 | 5148 | 9 | 15 | not tried |
-| frigate_corrino | 23 x 28 x 60 | 4396 | 3891 | 12 | 16 | not tried |
-| frigate_smugglers | 25 x 14 x 46 | 3580 | 3339 | 14 | 24 | not tried |
-| troop_transport | 25 x 18 x 41 | 5665 | 5150 | 10 | 18 | not tried |
-| fremen_transport | 27 x 9 x 30 | 2534 | 2005 | 12 | 28 | not tried |
+| shuttle | 15 x 12 x 26 | 1138 | 955 | 14 | 35 | flown |
+| frigate_atreides | 25 x 19 x 52 | 6270 | 5427 | 11 | 18 | flown |
+| frigate_harkonnen | 43 x 23 x 46 | 6173 | 5148 | 9 | 15 | flown |
+| frigate_corrino | 23 x 28 x 60 | 4396 | 3891 | 12 | 16 | flown |
+| frigate_smugglers | 25 x 14 x 46 | 3580 | 3339 | 14 | 24 | flown |
+| troop_transport | 25 x 18 x 41 | 5665 | 5150 | 10 | 18 | flown |
+| fremen_transport | 27 x 9 x 30 | 2534 | 2005 | 12 | 28 | flown |
+| harkonnen_transport | 15 x 11 x 38 | 1938 | 1594 | 13 | 28 | flown |
+| escape_pod | 9 x 5 x 21 | 316 | 244 | 10 | 45 | flown |
+| worm_tractor | 35 x 20 x 17 | 2405 | 2013 | 6 | 18 | flown |
+| irulan_ship | 15 x 14 x 47 | 2892 | 2335 | 16 | 30 | flown |
+| manta | 41 x 11 x 52 | 2026 | 1661 | 14 | 30 | flown |
 
 - **Size limits**: a Sable plot is 128 x 128 chunks (2048 x 2048 blocks), and nothing in `dune_ships` caps a ship. No
   ship had to be reduced. The real limit is the cost, and the harvester, already flown, is heavier than every frigate.
@@ -38,10 +43,15 @@ counted as 0, so these are lower bounds.
 | shuttle | guild | - | PHP / EOE / PIP | 45 |
 | troop_transport | guild | - | QHQ / OEO / BIB | 96 |
 | fremen_transport | ornithopter | fremen | QFQ / OHO / BIB | 96 |
+| escape_pod | guild | - | P P / PEP / HIP | 39 |
+| manta | ornithopter | - | QHQ / OEO / BIB | 96 |
+| worm_tractor | harvester | - | QHQ / UEU / BIB | 78 + 2 buggies |
+| harkonnen_transport | ornithopter | harkonnen | QFQ / OHO / BIB | 96 |
+| irulan_ship | guild | corrino | PFP / OHO / QIQ | 102 |
 | frigate_smugglers | guild | smugglers | HFH / OPO / QIQ | 123 |
 | frigate_atreides, _harkonnen, _corrino | guild | own House | HFH / OQO / QIQ | 147 |
 
-P plasteel sheet, Q plasteel block, H Holtzman shield, O ornithopter, E precision mechanism, B iron block, F war standard of
+P plasteel sheet, Q plasteel block, H Holtzman shield, O ornithopter, E precision mechanism, B iron block, U buggy, F war standard of
 the House, I plan. At the late rate of the model (360 spice an hour alone, 960 for five), a frigate is 25 minutes of
 spice alone and 9 minutes for five. The model does not read these recipes: the table is done by hand.
 

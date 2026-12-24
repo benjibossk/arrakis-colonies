@@ -4,6 +4,7 @@ From Dune: Prophecy: a tapering tower ringed with ledges, a square tower cut by 
 with niches, thin columns, tiers, moss and a round pool. Same palette as the colony style of the House.
 Axes: +z (south) is the entrance, y = 0 the ground, people stand at y = 1 in the cloister and at y = T + 1 on the terrace."""
 import math, os, sys
+import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import structlib
 from voxkit import V, AIR, box, inter, plane, fam
@@ -24,6 +25,24 @@ def masonry(x, y, z):
     if y < T: return TILE if rough(x, y, z) else BRICK
     return AND if y % 8 == 7 else STONE
 def dark(x, y, z): return AND if y % 9 == 0 else TILE if y % 9 in (1, 8) else BRICK
+
+
+def ribbed(x, y, z):
+    """Blue-black wall in thin level courses, as in the office of the Reverend Mother."""
+    return (M + 'polished_blackstone', TILE[0], M + 'polished_deepslate', TILE[0])[y % 4]
+
+
+def dome(v, cx, cy, cz, R, k=1.0, cut=None, arches=()):
+    """Grey dome in level rings; cut = a z beyond which it is sliced off, the slice opened by pointed arches at these x."""
+    def f(X, Y, Z):
+        d = np.sqrt((X - cx) ** 2 + ((Y - cy) * k) ** 2 + (Z - cz) ** 2) - R + .55 * (np.mod(np.floor(Y), 2) == 1)
+        return np.maximum(d, Z - cut) if cut is not None else d
+    n = math.ceil(R) + 1
+    v.sculpt(f, (math.floor(cx) - n, cy, math.floor(cz) - n, math.floor(cx) + n, cy + math.ceil(R / k), math.floor(cz) + n), lambda x, y, z: STONE if y % 2 else AND)
+    for ax, h in arches:
+        for a in (-1, 0, 1):
+            for y in range(cy, cy + h - abs(a)):
+                for i in (1, 2, 3): v.set(ax + a, y, cut - i, AIR if i < 3 else GLOW if a == 0 and y == cy + 1 else TILE[0])
 
 
 def spiral(v, cx, cz, y1, y2, r=2):
@@ -110,13 +129,17 @@ def school():
         v.fill(x1 + 3, F, z1 + 3, x2 - 3, F + h - 3, z2 - 3, AIR)
     H = 15
     wing(-15, -33, 15, -16, H); wing(-36, -14, -20, 26, 10); wing(20, -14, 36, 26, 10)
-    for x in range(-14, 15):                                     # a stepped crown
-        for z in range(-31, -17): v.set(x, F + H, z, AND[0]); v.set(x, F + H + 1, z, STONE[0]) if abs(x) < 13 and -30 < z < -18 else None
+    # the roofs: a cluster of ribbed domes, the largest cut open by an arcade
+    for x in range(-14, 15):
+        for z in range(-31, -17): v.set(x, F + H, z, AND[0])
+    for sx in (-9, 10): dome(v, sx, F + H, -23.5, 5.4)
+    dome(v, .5, F + H, -23.5, 8.4, 1.05, cut=-19, arches=((-4, 4), (0, 6), (4, 4)))
     for x in range(-12, 13):
         for z in range(-30, -18): v.set(x, T, z, TILE[0] if (x + z) % 2 else AND[0])
     for s in (1, -1):
         for x in range(21, 36):
             for z in range(-12, 25): v.set(x * s, F + 10, z, AND[0])
+        for z, R in ((-5.5, 6.6), (6.5, 7.8), (18.5, 6.6)): dome(v, 28.5 * s + (1 if s < 0 else 0), F + 10, z, R, 1.1)
         for x in range(23, 34):
             for z in range(-11, 24): v.set(x * s, T, z, PLANK if s < 0 else (TILE[0] if (x + z) % 2 else AND[0]))
     # tall slits: hall to the south, wings to the cloister and outside
@@ -142,9 +165,27 @@ def school():
         for z in (4, 8): v.fill(19 * s, F, z, 19 * s, F + 4, z, BRICK[0])
         for z in (5, 6, 7): v.set(19 * s, F + 4, z, BRICK[0])
     # inside the hall: columns, tables, the seat of the Reverend Mother
-    for x in (-8, 8):
-        for z in (-28, -24, -20): v.set(x, F, z, CHIS); v.fill(x, F + 1, z, x, F + H - 3, z, POST); v.set(x, F + H - 3, z, CHIS)
-    for z in range(-27, -17): v.set(0, F, z, RED)
+    solid = lambda x, y, z: v.get(x, y, z) not in (None, AIR, GLASS)
+    for y in range(F, F + 13):                                   # round corners, ribbed walls
+        for x in range(-13, 14):
+            for z in range(-31, -17):
+                a, b = abs(x) - 8, max(-26 - z, z + 23)
+                if abs(x) < 13 and -31 < z < -18:
+                    if a > 0 and b > 0 and math.hypot(a, b) > 4.5: v.set(x, y, z, ribbed(x, y, z))
+                elif solid(x, y, z) and not (abs(x) < 4 and z == -18): v.set(x, y, z, ribbed(x, y, z))
+    for x in range(-12, 13):                                     # ceiling with three oval wells of light, each in a hanging shell
+        for z in range(-30, -18):
+            v.set(x, F + 13, z, TILE[0])
+            for c in (-8, 0, 8):
+                q = math.hypot((x - c) / 2.6, (z + 24.5) / 4.1)
+                if q <= 1: v.set(x, F + 13, z, M + 'white_stained_glass'); v.set(x, F + 14, z, M + 'sea_lantern' if (x + z) % 2 else M + 'quartz_block')
+                elif q <= 1.42 and abs(x - c) < 4:
+                    for y in range(F + 10, F + 13): v.set(x, y, z, ribbed(x, y, z))
+    for x in range(-12, 13):                                     # rings in the floor round the table
+        for z in range(-30, -18):
+            q = math.hypot(x, z + 23)
+            v.set(x, T, z, AND[0] if 4.5 < q <= 5.5 or 8.5 < q <= 9.5 else M + 'polished_deepslate' if int(q) % 2 else TILE[0])
+    for z in (-27, -26, -20, -19, -18, -17): v.set(0, F, z, RED)
     for x in range(-3, 4):
         for z in (-30, -29): v.set(x, F, z, AND[0])
         v.set(x, F, -28, st(AND[1], 'north'))
@@ -152,10 +193,24 @@ def school():
     for x in (-2, 2): v.set(x, F + 1, -30, POST); v.set(x, F + 2, -30, lamp(False))
     for x in (-1, 0, 1): v.fill(x, F + 2, -30, x, F + 5, -30, M + 'black_wool') if x else None
     v.banner(-5, F, -30, 'bene_gesserit', 0); v.banner(5, F, -30, 'bene_gesserit', 0)
+    for x in range(-2, 3):                                       # the round table: dark petals under a carved ring
+        for z in range(-25, -20):
+            a, b = x, z + 23
+            if abs(a) == 2 and abs(b) == 2: continue
+            f = ('west' if a > 0 else 'east') if abs(a) >= abs(b) else ('north' if b > 0 else 'south')
+            v.set(x, F, z, M + 'chiseled_deepslate' if not (a or b) else M + 'polished_deepslate' if max(abs(a), abs(b)) == 1 else st(M + 'polished_deepslate_stairs', f, 'top'))
+    v.set(0, F + 1, -23, lamp(False))
+    for x, z in ((-1, -22), (1, -24)): v.set(x, F + 1, z, f'{M}candle[candles=3,lit=true]')
     for s in (1, -1):
-        for z in range(-27, -20): v.set(4 * s, F, z, M + 'dark_oak_slab[type=top]'); v.set(5 * s, F, z, st(M + 'dark_oak_stairs', 'east' if s > 0 else 'west'))
-        for z in (-26, -22): v.set(4 * s, F + 1, z, f'{M}candle[candles=3,lit=true]')
-        for z in (-26, -22, -19): v.set(3 * s, F + H - 3, z, lamp())
+        for z in (-25, -23, -21): v.set(5 * s, F, z, st(M + 'dark_oak_stairs', 'east' if s > 0 else 'west'))
+        for z in (-28, -20): v.set(10 * s, F, z, CHIS); v.set(10 * s, F + 1, z, lamp(False))
+    # the wings are tubes: a round rib between the slits, two heavier rings on both sides of the doors
+    for s in (1, -1):
+        for z in range(-10, 23, 4):
+            R = 4.8 if z in (2, 10) else 5.5
+            for a in range(-5, 6):
+                for y in range(F, F + 8):
+                    if math.hypot(a, max(0, y - F - 2)) > R and v.get(28 * s + a, y, z) == AIR: v.set(28 * s + a, y, z, AND[0] if R > 5 else TILE[0])
     # west wing: the dormitory of the acolytes; east wing: the library
     for i, z in enumerate(range(-10, 23, 3)):
         if z in (5, 8): continue
