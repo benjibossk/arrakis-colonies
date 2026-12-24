@@ -226,7 +226,7 @@
  ],
  "c06/s_guild": [
   "Schematic: Guild License",
-  "The Guild opens its routes: intergalactic export is unlocked. The schematic lets you build the rocket engine (deployer on an engine frame)."
+  "The Guild opens its routes: interstellar export is unlocked. The schematic lets you build the rocket engine (deployer on an engine frame)."
  ],
  "c06/export": [
   "Intergalactic Export",
@@ -260,7 +260,7 @@
  "cf_fremen/ride/task": "Ride a worm for 300 blocks",
  "cf_fremen/sardaukar": [
   "The Emperor's Terror",
-  "Sardaukar wear no colours when they fight for the Baron. Find a Corrino camp, cut down the guard and their commander."
+  "Sardaukar do not wear their own colours when they fight for the Baron. Find a Corrino camp, cut down the guard and their commander."
  ],
  "cf_fremen/kynes": [
   "Kynes' Dream",
@@ -268,7 +268,7 @@
  ],
  "cf_fremen/muaddib": [
   "Usul, Muad'Dib",
-  "The Water of Life, spice poison transformed by a Reverend Mother, opens the door to prescience. The tribe gives you your secret name."
+  "The Water of Life, the bile of a drowned young worm, made safe by a Reverend Mother, opens the door to prescience. The tribe already knows you as Usul; now it follows Muad'Dib."
  ],
  "cf_fremen/contract": [
   "Contract: Water for the Sietch",
@@ -333,8 +333,8 @@
   "Glossu Rabban squeezes Arrakis for the Baron. Extort the spice, all of it."
  ],
  "cf_harkonnen/piter": [
-  "Piter de Vries",
-  "The Baron's twisted Mentat wants an end to the smugglers who sell to the Fremen. Find their camp and cut them down."
+  "Thufir Hawat",
+  "The Mentat the Baron captured at Arrakeen wants an end to the smugglers who sell to the Fremen. Find their camp and cut them down."
  ],
  "cf_harkonnen/purge": [
   "The Desert Purge",
@@ -441,7 +441,7 @@
  "cf_smugglers/crate/task": "Deliver a sealed crate",
  "cf_bene_gesserit": "Bene Gesserit: The Long Design",
  "cf_bene_gesserit/chapter": [
-  "The Chapter House",
+  "The Mother School",
   "A Reverend Mother receives you. Check this off once the team has gathered somewhere quiet to hear the task."
  ],
  "cf_bene_gesserit/litany": [

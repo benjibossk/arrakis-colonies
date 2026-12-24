@@ -102,47 +102,47 @@ hash = "7e8c00cecee7ddbf2bb0377737eaf65fc419bf2b94db304ec1f132483b0c2639"
 
 [[files]]
 file = "config/ftbquests/quests/lang/de_de.snbt"
-hash = "570a98ea57c57eeaec916d2321c1e9d0b1537b725161e2e3061dd469270e9e37"
+hash = "9cf0b0c4563db137c4d52f73d1382d84390a54ddc05c0abd153249cdb6140d36"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "d9596bf46f7a8ab2fdf846d02ee64c40b818d16a2a6aa8bceed131171530aa5b"
+hash = "c2b211b7d6bf5c1297ce903b843e6deb1aff56d6a5dd1fe9aef581196ff7148f"
 
 [[files]]
 file = "config/ftbquests/quests/lang/es_es.snbt"
-hash = "d26222b2798b57358bbd14a74250680e66c3a716c1c11a0ad9ec736fc4a27bda"
+hash = "df8bc2e77ff69524e6424a331355a6a0ed3fef38f96aa3c807269d551040990c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/fr_fr.snbt"
-hash = "79d800df9548781e83fdc95159f13f49c3d71f6cece668a9e43c63e19caf5b17"
+hash = "b6ec4acf0440c48746f000cb9af7c7188daf3a9de71d95133f59f8b0e044602a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/it_it.snbt"
-hash = "a24d1a7c75a56efc862e4ff26927a2266d8525019c0580211b73c718a01cdb85"
+hash = "e67966e29ffd4e97db2557f8070e07b8996a3a60970780f496c76a7e604c0155"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ja_jp.snbt"
-hash = "319cad91042f708f26a1272b58d7f48f4fcff214a2d8f8961c9677c30056d452"
+hash = "0b7e4f407c61bbf67c7a22542c6b6c2f5fd20da30461d502a24bef0a75b569a3"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "8d173a0132bc8d0fab0f2ae19c7a7f362de9ccef57bcd9d842c2cf1a40764168"
+hash = "1bf3cd76d728403b17dd51339eef8b983de0edf951284408573330ef121f8183"
 
 [[files]]
 file = "config/ftbquests/quests/lang/pl_pl.snbt"
-hash = "bf2769709df32e0268f11397756e30add7d0788a99360f1f4595f090ddbcd286"
+hash = "3f0fc7ab05e0d1e28ea3d03bdd772756b03eda98af797464c5a58d3c914868df"
 
 [[files]]
 file = "config/ftbquests/quests/lang/pt_br.snbt"
-hash = "10ad1bfbf96fe67a4a0c6d7781b0dda63129016f1da4783b3343a14aedca9747"
+hash = "3f81455f9b2525003a2898785d3552f0d8ece56a24895fce6f163adbb52fb579"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ru_ru.snbt"
-hash = "2628f022933fd1f4c6ee7c286a3578a95eb1545666fa64cf764265a44c45bf03"
+hash = "38401e8d9f48bebca8d02cf9bac76e0cac45a3afe462c16b6dc3884e54614e4f"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn.snbt"
-hash = "f05b02c818931b145e6a686fd1cb821e19d64333734b6e43e911979c08157a07"
+hash = "a35ea2d37fb14bfb702296d0f9de22790378c932355fa63502c97528d13a8e63"
 
 [[files]]
 file = "config/legendarysurvivaloverhaul-common.toml"
@@ -438,7 +438,7 @@ hash = "a7864bb560637bc6cca0af0157ecfd0238fe9883898a14523c88afcb83b1cca4"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/de_de/entries/serment.json"
-hash = "a73a0199fb52039cbb4d79743df6a0f87203a42375a4fd343c3468d545e22d0d"
+hash = "ec562c6b054d10145b4299ea27c1ecdec9ca00bfaed11061c74151786fcaa350"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/de_de/entries/tempete.json"
@@ -490,7 +490,7 @@ hash = "9e31051719525b528e708952b9de2b519fc29c13d3498c27787f1fcb120cfff0"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/serment.json"
-hash = "53477baad77577e6046b872d41da4d88970e87c42878c853b7caa9138e8090ca"
+hash = "b4745b0f3089638ceeb668e76108f02531b90d76e8d60568c77147f082e85f3c"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/tempete.json"
@@ -542,7 +542,7 @@ hash = "60bb6c5843bc61fa4b51e35ec8ab5059d11eb5e6221b9d7ba218dcbf4ffb3b17"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/es_es/entries/serment.json"
-hash = "cdd2eca2d747e18a4945671f5bdf649fb83b4bba5e653f07333a405178b04e5d"
+hash = "dbd852a24d7fff5472ff61f4f5e638b18b0387363eaa5af8ed3d635a01a2c1af"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/es_es/entries/tempete.json"
@@ -594,7 +594,7 @@ hash = "0f30023371ed9612298da4722ce9e41e9b6aa0f830db853231d28c39047be5a0"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/serment.json"
-hash = "10cf85bb9ac5b6050a457012bcd6794cd46719a649a54f9e716310106883127d"
+hash = "28187e9bb74a17e6fbdbb6a3188193c05f963a6a10a55fd157357bd7f0ff97a1"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/tempete.json"
@@ -646,7 +646,7 @@ hash = "ccb9cd93aafc838de720143272296a242a4a0830d1c0746772ea5b62271f1285"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/it_it/entries/serment.json"
-hash = "e6b5d038354d475a0020a35c4c38d2408fa0b54456b46c0f154de60a2cb9122c"
+hash = "d1d7976ba51e511d778b3570f6e991862b84b53914890b0346822f612037a159"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/it_it/entries/tempete.json"
@@ -802,7 +802,7 @@ hash = "f344f58b3f8efd0044b9db174285db598715ab0efaea9765d82799caa9d54b62"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pl_pl/entries/serment.json"
-hash = "7eecb4aef00ffd2cdb9b0cdcf10e760ab11753f894b60244abc55bceb9a9fe9a"
+hash = "9bd082a57b8bac311143c0bad4298abea7a5a71bb13caab6b9cadcc9efc6a91b"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pl_pl/entries/tempete.json"
@@ -854,7 +854,7 @@ hash = "b14af5b4f89c33947416adda7a71ce5908fcd312d27bc819568ccce58e42db40"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pt_br/entries/serment.json"
-hash = "875d4274cc7b8593c097edd9379d94bcdde28edc1407a4a7fa348f5b5da6ae8f"
+hash = "49ac4fc7991bbeaa8f5263fd51c7f9ea1b796f9b6bca1ba3bdd96be2fedc476a"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pt_br/entries/tempete.json"
@@ -958,7 +958,7 @@ hash = "15071857b98416ba876566ab7231aae1a2889fa09448501c8cac64b36e3ac948"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/serment.json"
-hash = "fcb28977783fbcced07a46fd87d245914cdad18e82a9106f9e554c65ed50c785"
+hash = "f1d27cef59866ae126ef778dc30dc70d403e15854134ab07ea0e294522d63bb9"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/tempete.json"

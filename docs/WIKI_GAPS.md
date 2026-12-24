@@ -1,0 +1,76 @@
+# WIKI_GAPS - what the Dune wiki has and the modpack does not
+
+Written 2026-12-24. We compared 123 exported pages of the Dune fandom wiki, `GAMEPLAY_DESIGN.md`, `GAPS.md` and the code. `GAPS.md` lists the state per House; this page lists **ideas from the source that nobody had written down, or that exist only as text**.
+
+How sure is it: the state of each line comes from reading and searching the code, not from playing. Descriptions are in our own words; the wiki pages used are named in the "Source" column. Pages that were not in the export and would help next: Gom jabbar, Voice, Guild Navigator, Suk Medical School, Holtzman Effect, Suspensors, Ghola, Face Dancer, Atomics, Spice addiction, Eyes of Ibad.
+
+Effort: S = an evening, M = a few sessions, L = a project of its own.
+
+## Already well covered
+
+Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun against shield; stillsuit and water; Coriolis storms; windtraps; hunter-seeker; the Voice; Guild travel; House war, treason and oath; colony styles; patrols, camps and raids.
+
+## First batch: big effect, short work
+
+| Idea | Source | State | What the player gets | Effort |
+|---|---|---|---|---|
+| The worm is seen coming | Sandworm | In work | Half the body out of the sand when it charges, a wake seen from afar, a funnel of sand when it strikes | M |
+| Thumper as a decoy | Thumper | Partial | A running thumper pulls a worm away from the harvester it hunts; delayed start | M |
+| Spotter | Spotter | Text only | A player in an ornithopter sees the wake and warns the harvester crew earlier than anyone on the ground | M |
+| Sardaukar in Harkonnen livery | Sardaukar, Desert War | Text only | In a Harkonnen raid some soldiers hit much harder; what they drop proves the Emperor's hand and is worth something at the Landsraad | S |
+| Ritual duel | Amtal Rule, Kanly, Jamis | Absent | A circle, blades only, a stake; between players, or against a champion in a sietch or a House | S-M |
+| Glowglobes | Glowglobe | Absent | A floating lamp that follows its owner or stays where it is put | S |
+| Mentat forecast | Mentat, Sapho | Partial | The House Mentat tells the next attack of the war a day ahead, for a dose of sapho | S-M |
+| Burn the hidden spice store | Harkonnen | Text only | War order on Giedi Prime; nobody can complain, the store was illegal | S |
+| Death still | Deathstill | Partial | Today water drops from the dead at random. A block in the sietch takes the body and gives the water back to the tribe | M |
+
+## Second batch: one system each
+
+| Idea | Source | State | What the player gets | Effort |
+|---|---|---|---|---|
+| Carryall that really lifts the harvester | Carryall | Partial | The best two-player moment of the books: hook it and leave before the worm | L |
+| Living sietch | Sietch | Partial | Rooms opened by reputation: workshop, water store, garden, quarters | L |
+| Kanly, the war of assassins | Kanly, War of Assassins | Partial (weapons only) | A formal declaration between Houses, legal targets, a penalty for the rest | M |
+| Night of the betrayal | Yueh, Desert War | Text only | The House shield goes down from the inside, attack by night, flight into the desert | M |
+| Officers taken alive | Desert War | Absent | Ransom, recruit or execute | M |
+| Great Convention and family atomics | Great Convention | Absent | One charge per House, allowed on rock, forbidden on people | M |
+| Landsraad votes, CHOAM shares | Landsraad, CHOAM | Partial | Players vote an embargo or a sanction; dividends follow the spice fields held | M |
+| Poison and snooper | Poison snooper | Absent | Poisoned food and drink, detector, antidote, contracts, the House banquet | M |
+| Truthsayer | Truthsayer | Text only | Tell when a contract is a trap or a cargo is false | M |
+| Prana-bindu as actions | Weirding Way | Partial (statistics only) | A sudden sidestep, a stillness that hides from the worm | M |
+| Playable arena on Giedi Prime | Giedi Prime | Partial | Waves, bets in solari, the drugged gladiator | M |
+
+## Third batch: the long goals
+
+| Idea | Source | State | What the player gets | Effort |
+|---|---|---|---|---|
+| Water of Life and spice agony | Water of Life, Reverend Mother | Text only | Take and drown a small worm, drink, survive; feast of the sietch | L |
+| Green Arrakis | Liet-Kynes | Text only | Planting and stored water turn a region green and make spice rarer there | L |
+| Aboard the Heighliner | Heighliner | Planned | The hold, the porthole, the Navigator in the tank, rival Houses under truce | L |
+| Jihad after a Fremen or Atreides triumph | Jihad | Partial | Ten days of commandos on the other worlds | L |
+| Tleilaxu: face dancers, gholas | Bene Tleilax | Absent | An infiltrator with a known face, a dead character who comes back | M-L |
+
+Smaller ones, when a neighbouring system is being worked on: fremkit complete with paracompass, stillsuit quality (Fremen make against copies), water as a poison for the worm, the maker's rider calls and the worm's fatigue, two moons, filmbooks as guide pages to find, baliset, Suk doctor in the colony, Judge of the Change, pre-spice mass, distrans.
+
+## The six final goals feel alike
+
+The goal of every House fills the same gauge to 100. The third batch gives each one a last act of its own: green Arrakis (Fremen), the duel before the Emperor (Atreides), the quota and the arena (Harkonnen), the vote of the Landsraad (Corrino), the smuggled Navigator cargo (Smugglers), the spice agony (Bene Gesserit).
+
+No character of the books stands in the world under their own name either: they are only mentioned in quests.
+
+## Mistakes against the lore
+
+Fixed with this page, in the 11 languages:
+
+- The Water of Life is the bile of a drowned young worm, not transformed spice; the secret name Usul is given when the tribe takes Paul in, before it.
+- Sardaukar who fight for the Baron wear Harkonnen livery; "no colours" was wrong (English text only).
+- The Mentat who gives an order after the fall of Arrakeen is Thufir Hawat, taken by the Baron. Piter de Vries dies that night.
+- Guild exports are interstellar, not intergalactic.
+- The Bene Gesserit receive the team at the Mother School (Wallach IX); Chapter House belongs to a much later time.
+
+To decide or to do:
+
+- The maula pistol and rifle fire iron nuggets (`dune_tirs.js`). In the books they are spring weapons with poisoned darts, and we have `dunemm:dart`.
+- Arrakeen and Carthag may generate in the deep desert and on erg (`tools/gen_structures.py`). They belong behind the Shield Wall.
+- "Build the rocket engine" after the Guild licence: in the books only the Guild leaves a system. It stays because Ad Astra needs it.
+- Bene Gesserit start on Kaitain (issue #43).

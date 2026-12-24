@@ -226,7 +226,7 @@
  ],
  "c06/s_guild": [
   "Schéma : Licence de la Guilde",
-  "La Guilde ouvre ses routes : l'exportation intergalactique est débloquée. Le schéma permet de construire le moteur de fusée (déployeur sur un châssis de moteur)."
+  "La Guilde ouvre ses routes : l'exportation interstellaire est débloquée. Le schéma permet de construire le moteur de fusée (déployeur sur un châssis de moteur)."
  ],
  "c06/export": [
   "Exportation intergalactique",
@@ -268,7 +268,7 @@
  ],
  "cf_fremen/muaddib": [
   "Usul, Muad'Dib",
-  "L'Eau de Vie, poison d'épice transmuté par une Révérende Mère, ouvre la porte de la prescience. La tribu vous donne votre nom secret."
+  "L'Eau de Vie, bile d'un jeune ver noyé rendue buvable par une Révérende Mère, ouvre la porte de la prescience. La tribu vous connaît déjà sous le nom d'Usul ; désormais elle suit Muad'Dib."
  ],
  "cf_fremen/contract": [
   "Contrat : de l'eau pour le sietch",
@@ -333,8 +333,8 @@
   "Glossu Rabban presse Arrakis pour le Baron. Extorquez l'épice, toute l'épice."
  ],
  "cf_harkonnen/piter": [
-  "Piter de Vries",
-  "Le mentat tordu du Baron veut en finir avec les contrebandiers qui vendent aux Fremen. Trouvez leur camp et abattez-les."
+  "Thufir Hawat",
+  "Le Mentat capturé par le Baron à Arrakeen veut en finir avec les contrebandiers qui vendent aux Fremen. Trouvez leur camp et abattez-les."
  ],
  "cf_harkonnen/purge": [
   "La purge du désert",
@@ -441,7 +441,7 @@
  "cf_smugglers/crate/task": "Livrer une caisse scellée",
  "cf_bene_gesserit": "Bene Gesserit : le long dessein",
  "cf_bene_gesserit/chapter": [
-  "La maison mère",
+  "L'École Mère",
   "Une Révérende Mère vous reçoit. Cochez quand l'équipe s'est réunie au calme pour entendre sa mission."
  ],
  "cf_bene_gesserit/litany": [
