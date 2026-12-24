@@ -67,7 +67,9 @@
   "dune.oath.atreides": "Il Duca Leto ti accoglie ad Arrakeen. L'onore prima della spezia.",
   "dune.oath.harkonnen": "Il Barone Vladimir Harkonnen ti riceve a Carthag. Il deserto sanguinerà.",
   "dune.why.camp_soldier": "Soldato Harkonnen abbattuto",
-  "dune.why.patrol_fremen": "Pattuglia Fremen",  "dune.why.brigand": "Briganti combattuti",  "dune.why.harkonnen": "Harkonnen ucciso",
+  "dune.why.patrol_fremen": "Pattuglia Fremen",
+  "dune.why.brigand": "Briganti combattuti",
+  "dune.why.harkonnen": "Harkonnen ucciso",
   "dune.why.sardaukar": "Sardaukar ucciso",
   "dune.why.fremen_murdered": "Fremen assassinato",
   "dune.why.atreides_murdered": "Atreides assassinato",
@@ -637,5 +639,6 @@
   "dune.war.honour": "%s: onore a chi ha servito. 64 solari e 64 di spezia.",
   "dune.story.step": "%s: la storia avanza. Punti di avanzamento verso l'obiettivo: %s.",
   "dune.story.trance": "La spezia ti apre gli occhi. Resta in vita e senza dormire per cinque minuti.",
-  "dune.story.trance_lost": "La trance è spezzata. Mangia un'altra razione speziata al calar della notte per riprovare."
+  "dune.story.trance_lost": "La trance è spezzata. Mangia un'altra razione speziata al calar della notte per riprovare.",
+  "dune.harvest.schematic": "Tra le cose dell'equipaggio trovi lo schema della mietitrice."
 }

@@ -35,9 +35,13 @@
   "dune.voyage.port.failed": "The spaceport is not available. Tell an operator.",
   "dune.voyage.port.at": "%s spaceport: %s %s %s",
   "dune.voyage.protected": "The spaceport belongs to the Guild.",
-  "dune.voyage.home.offer": "Your House offers you one free passage to %s. You can use it now or later, from the spaceport terminal.",
+  "dune.voyage.home.offer": "Your House offers you one free passage to %s, there and back. You can use it now or later, from the spaceport terminal.",
   "dune.voyage.home.button": "[Free passage to %s, once]",
   "dune.voyage.home.start": "Passage to %s in %s s. Avoid combat. /dune_voyage cancel to stop.",
   "dune.voyage.home.wait": "Passage: %s s",
-  "dune.voyage.home.none": "No free passage: your House has no other world, or you already used it."
+  "dune.voyage.home.none": "No free passage: your House has no other world, or you already used it.",
+  "dune.voyage.locked": "The Guild sells you no passage yet. Bring in your first spice harvest with your team, or reach a reputation of %s with any House.",
+  "dune.voyage.opened": "The Guild now sells you passages to other worlds, from the spaceport terminal.",
+  "dune.voyage.home.later": "Your House holds a free passage to %s for you, there and back. It opens once your team has its first stillsuit.",
+  "dune.voyage.place": "Nearest place on the Guild's chart: %s, %s"
 }

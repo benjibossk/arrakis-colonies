@@ -256,11 +256,59 @@ function dvInCombat(server, p) {
   const t = dvFought[dvId(p)]
   return t !== undefined && server.getTickCount() - t < 200
 }
+// ---------- the travel lock (docs/GAMEPLAY_DESIGN.md, 3) ----------
+// The Guild sells passages once the team has brought in its first spice, or once a House vouches for the player.
+// Smugglers know a captain: the end of act 1 is enough. The way back to Arrakis is never locked.
+// The quest progress belongs to the FTB team, so a friend who joins late is not locked behind acts already done.
+const DV_FIRST_SPICE = '794853A4E5854B35' // quest c04/spice (tools/build_quests.py)
+const DV_ACT_ONE = '4106348254AC6E83'     // quest c01/suit
+const DV_VOUCH = 25                       // reputation with any House
+let dvBookError = ''
+function dvQuestDone(p, id) {
+  try {
+    let team = StoryTeam.get(p), done = false // dune_story.js
+    StoryQuests.INSTANCE.getAllTasks().forEach(t => {
+      if (!done && String(t.getQuest().getCodeString()) === id) done = team.isCompleted(t.getQuest())
+    })
+    return done
+  } catch (err) {
+    if (dvBookError !== String(err)) console.error('[dune] travel lock: ' + err)
+    dvBookError = String(err)
+    return false // reputation still opens space
+  }
+}
+// Once open, a passage stays open, even for a player who leaves the team
+function dvTravelOpen(p) {
+  const d = p.persistentData
+  if (d.getBoolean('dune_travel_open')) return true
+  const vouched = ['fremen', 'atreides', 'harkonnen', 'corrino', 'smugglers', 'bene_gesserit'].some(f => getRep(p, f) >= DV_VOUCH)
+  if (!vouched && !dvQuestDone(p, DV_FIRST_SPICE) && !(getFaction(p) === 'smugglers' && dvQuestDone(p, DV_ACT_ONE))) return false
+  d.putBoolean('dune_travel_open', true)
+  p.tell(TR('voyage.opened').color('green'))
+  return true
+}
+function dvHomeOpen(p) {
+  const d = p.persistentData
+  if (d.getBoolean('dune_home_open')) return true
+  if (!dvQuestDone(p, DV_ACT_ONE) && !dvTravelOpen(p)) return false
+  d.putBoolean('dune_home_open', true)
+  return true
+}
+function dvTickLocks(server) {
+  server.players.forEach(p => {
+    if (getFaction(p) === '' || homePlanet(p) !== '') return
+    if (String(p.level.dimension) === DV_PLANETS.arrakis.dim) p.persistentData.putBoolean('dune_home_back', false)
+    dvTravelOpen(p)
+    if (!p.persistentData.getBoolean('dune_home_open') && dvHomeOpen(p)) dvOfferHome(server, p)
+  })
+}
+
 // null when the player may leave, otherwise the reason
 function dvRefusal(server, p, key, cur) {
   if (!p.isAlive()) return TR('voyage.aborted')
   if (dvInCombat(server, p)) return TR('voyage.combat')
   if (p.isPassenger()) return TR('voyage.riding')
+  if (key !== 'arrakis' && !dvTravelOpen(p)) return TR('voyage.locked', DV_VOUCH)
   if (!dvCanPay(p, key, cur)) return TR('voyage.funds', DV_PLANETS[key][cur], TR('voyage.money.' + cur))
   return null
 }
@@ -283,7 +331,9 @@ function dvMenu(server, p) {
   if (!here) return
   dvTellraw(server, p, [Object.assign(TO('voyage.menu.title'), { color: 'gold' })])
   if (homePlanet(p) !== '' && here !== 'arrakis') homeButton(server, p)
-  Object.keys(DV_PLANETS).filter(k => k !== here).forEach(k => {
+  const open = dvTravelOpen(p)
+  if (!open) p.tell(TR('voyage.locked', DV_VOUCH).color('gray'))
+  Object.keys(DV_PLANETS).filter(k => k !== here && (open || k === 'arrakis')).forEach(k => {
     const P = DV_PLANETS[k]
     dvTellraw(server, p, [Object.assign(TO('voyage.dest.' + k), { color: 'yellow' }), '  ',
       dvButton('voyage.menu.pay_solari', 'green', `/dune_voyage board ${k} solari`, P.solari), '  ',
@@ -293,14 +343,33 @@ function dvMenu(server, p) {
     dvTellraw(server, p, [dvButton('voyage.menu.emergency', 'aqua', '/dune_voyage rescue')])
   }
   if (dvHomeworld(p) && dvHomeworld(p) !== here) {
-    dvTellraw(server, p, [dvButton('voyage.home.button', 'aqua', '/dune_voyage home', TO('voyage.dest.' + dvHomeworld(p)))])
+    if (!dvHomeOpen(p)) p.tell(TR('voyage.home.later', dvName(dvHomeworld(p))).color('gray'))
+    else dvTellraw(server, p, [dvButton('voyage.home.button', 'aqua', '/dune_voyage home', TO('voyage.dest.' + dvHomeworld(p)))])
   }
   if (here === 'arrakis') CITY_NAMES.forEach(name => {   // dune_arrakeen.js
     if (DUNE_CITIES[name].many) return
     let at = cityPos(server, name)
     if (at) p.tell(TR(DUNE_CITIES[name].k + '.where', at.x, at.z).color('aqua'))
   })
+  const place = dvPlace(server, here)
+  if (place) p.tell(TR('voyage.place', place.x, place.z).color('aqua'))
   p.tell(TR('voyage.vehicles').color('gray'))
+}
+
+// Nearest settlement or building of another world, for the Guild's chart: searched once per world, then kept.
+// Tags of data/dune/tags/worldgen/structure, also asked by the quests of chapter c09.
+function dvPlace(server, key) {
+  if (key === 'arrakis') return null
+  const d = server.persistentData, k = `dune_place_${key}`, P = DV_PLANETS[key]
+  if (d.contains(k + '_x')) return { x: d.getInt(k + '_x'), z: d.getInt(k + '_z') }
+  let at = null
+  try {
+    at = server.getLevel(P.dim).findNearestMapStructure(ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse(`dune:${key}_places`)), new ArkPos(P.x, 80, P.z), 32, false) // dune_arrakeen.js
+  } catch (err) { console.error(`[dune] no chart of ${key}: ${err}`) }
+  if (!at) return null
+  d.putInt(k + '_x', at.x)
+  d.putInt(k + '_z', at.z)
+  return { x: at.x, z: at.z }
 }
 
 // ---------- boarding ----------
@@ -417,15 +486,18 @@ function dvTickRescue(server) {
 }
 
 // ---------- passage to the homeworld: free, optional, once per player ----------
+// A round trip: on the home world, the same passage leads back to Arrakis.
 // null when the House has no other world or the passage was already used
 function dvHomeworld(p) {
+  if (p.persistentData.getBoolean('dune_home_back') && String(p.level.dimension) !== DV_PLANETS.arrakis.dim) return 'arrakis'
   if (p.persistentData.getBoolean('dune_home_used')) return null
   return DV_HOMEWORLD[String(p.persistentData.getString('faction'))] || null
 }
-// called right after the oath
+// called right after the oath, then when act 1 is done
 function dvOfferHome(server, p) {
   const key = dvHomeworld(p)
   if (!key || dvKeyOfDim(p.level.dimension) === key) return
+  if (!dvHomeOpen(p)) { p.tell(TR('voyage.home.later', dvName(key)).color('gold')); return }
   p.tell(TR('voyage.home.offer', dvName(key)).color('gold'))
   dvTellraw(server, p, [dvButton('voyage.home.button', 'aqua', '/dune_voyage home', TO('voyage.dest.' + key))])
 }
@@ -433,6 +505,7 @@ function dvStartHome(server, p) {
   const id = dvId(p)
   const key = dvHomeworld(p)
   if (!key) { p.tell(TR('voyage.home.none').color('red')); return }
+  if (key !== 'arrakis' && !dvHomeOpen(p)) { p.tell(TR('voyage.home.later', dvName(key)).color('red')); return }
   if (dvKeyOfDim(p.level.dimension) === key) { p.tell(TR('voyage.same_planet').color('red')); return }
   if (!p.isAlive()) return
   if (dvBusy(id)) { p.tell(TR('voyage.busy').color('red')); return }
@@ -454,7 +527,9 @@ function dvTickHome(server) {
       return
     }
     delete dvHome[id]
-    if (dvSend(server, p, h.key)) p.persistentData.putBoolean('dune_home_used', true)
+    if (!dvSend(server, p, h.key)) return
+    p.persistentData.putBoolean('dune_home_back', h.key !== 'arrakis')
+    if (h.key !== 'arrakis') p.persistentData.putBoolean('dune_home_used', true)
   })
 }
 
@@ -471,6 +546,7 @@ ServerEvents.tick(e => {
   dvTickBoarding(server)
   dvTickRescue(server)
   dvTickHome(server)
+  if (t % 100 === 0) dvTickLocks(server)
   // a planet gets its spaceport the first time anybody is there, however they arrived
   if (t % 200 === 0) server.players.forEach(p => {
     const key = dvKeyOfDim(p.level.dimension)

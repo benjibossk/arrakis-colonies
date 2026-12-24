@@ -92,10 +92,20 @@ function harvLoaded(lvl, site) {
   return lvl.getChunkSource().getChunkNow((site.x + 12 + HARV_HOLD[0]) >> 4, (site.z + 12 + HARV_HOLD[2]) >> 4) != null
 }
 
+// The second path to the machine: whoever stands closest to the captured harvester finds its schematic
+function harvSchematic(server, site) {
+  let near = null // a Java list: no JavaScript sort
+  harvHeard(server, site, 64).forEach(p => { if (!near || harvDist(site, p).d < harvDist(site, near).d) near = p })
+  if (!near) return
+  near.give('dune:schematic_harvester')
+  near.tell(TR('harvest.schematic').color('aqua'))
+}
+
 function harvWork(server, lvl, site) {
   let age = campNow(server) - site.t0, hold = harvAt(site, HARV_HOLD)
   if (!getCamps(server).some(c => c.id === site.id)) {      // the chief is dead
     harvEnd(server, site, 'taken')
+    harvSchematic(server, site)
     server.scheduleInTicks(900, () => harvWorm(server, site))
     return
   }

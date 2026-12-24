@@ -67,7 +67,9 @@
   "dune.oath.atreides": "El duque Leto te recibe en Arrakeen. El honor antes que la especia.",
   "dune.oath.harkonnen": "El barón Vladimir Harkonnen te recibe en Carthag. El desierto sangrará.",
   "dune.why.camp_soldier": "Soldado harkonnen abatido",
-  "dune.why.patrol_fremen": "Patrulla fremen",  "dune.why.brigand": "Bandidos combatidos",  "dune.why.harkonnen": "Harkonnen eliminado",
+  "dune.why.patrol_fremen": "Patrulla fremen",
+  "dune.why.brigand": "Bandidos combatidos",
+  "dune.why.harkonnen": "Harkonnen eliminado",
   "dune.why.sardaukar": "Sardaukar eliminado",
   "dune.why.fremen_murdered": "Fremen asesinado",
   "dune.why.atreides_murdered": "Atreides asesinado",
@@ -637,5 +639,6 @@
   "dune.war.honour": "%s: honor a quienes han servido. 64 solari y 64 de especia.",
   "dune.story.step": "%s: la historia avanza. Puntos de avance hacia su objetivo: %s.",
   "dune.story.trance": "La especia te abre los ojos. Sigue con vida y sin dormir cinco minutos.",
-  "dune.story.trance_lost": "El trance se ha roto. Come otra ración especiada al anochecer para intentarlo de nuevo."
+  "dune.story.trance_lost": "El trance se ha roto. Come otra ración especiada al anochecer para intentarlo de nuevo.",
+  "dune.harvest.schematic": "Entre las cosas de la tripulación encuentras el esquema de la cosechadora."
 }

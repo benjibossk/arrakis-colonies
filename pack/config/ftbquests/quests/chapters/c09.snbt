@@ -29,7 +29,7 @@
 				{ count: 32, id: "5EC9FD1765572C97", item: { count: 1, id: "dune:solari" }, type: "item" }
 			]
 			tasks: [
-				{ dimension: "dune:caladan", id: "2860FF9621881EDB", type: "dimension" }
+				{ id: "2860FF9621881EDB", structure: "#dune:caladan_places", type: "structure" }
 			]
 			x: 2.0d
 			y: -1.0d
@@ -41,7 +41,7 @@
 				{ count: 32, id: "2000ECD5A58CBA18", item: { count: 1, id: "dune:solari" }, type: "item" }
 			]
 			tasks: [
-				{ dimension: "dune:giedi_prime", id: "61F294C1D92E204F", type: "dimension" }
+				{ id: "61F294C1D92E204F", structure: "#dune:giedi_places", type: "structure" }
 			]
 			x: 2.0d
 			y: 1.0d

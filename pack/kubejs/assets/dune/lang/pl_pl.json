@@ -67,7 +67,9 @@
   "dune.oath.atreides": "Książę Leto wita cię w Arrakeen. Honor przed przyprawą.",
   "dune.oath.harkonnen": "Baron Vladimir Harkonnen przyjmuje cię w Carthag. Pustynia spłynie krwią.",
   "dune.why.camp_soldier": "Zabity żołnierz Harkonnenów",
-  "dune.why.patrol_fremen": "Patrol fremeński",  "dune.why.brigand": "Walka z rozbójnikami",  "dune.why.harkonnen": "Zabity Harkonnen",
+  "dune.why.patrol_fremen": "Patrol fremeński",
+  "dune.why.brigand": "Walka z rozbójnikami",
+  "dune.why.harkonnen": "Zabity Harkonnen",
   "dune.why.sardaukar": "Zabity Sardaukar",
   "dune.why.fremen_murdered": "Zamordowany Fremen",
   "dune.why.atreides_murdered": "Zamordowany Atreides",
@@ -637,5 +639,6 @@
   "dune.war.honour": "%s: cześć tym, którzy służyli. 64 solari i 64 porcje przyprawy.",
   "dune.story.step": "%s: historia toczy się dalej. Postęp celu (punkty): %s.",
   "dune.story.trance": "Przyprawa otwiera ci oczy. Przeżyj pięć minut bez snu.",
-  "dune.story.trance_lost": "Trans przerwany. Zjedz kolejną przyprawioną rację o zmroku, by spróbować ponownie."
+  "dune.story.trance_lost": "Trans przerwany. Zjedz kolejną przyprawioną rację o zmroku, by spróbować ponownie.",
+  "dune.harvest.schematic": "Wśród rzeczy załogi znajdujesz schemat żniwiarki."
 }

@@ -35,9 +35,13 @@
   "dune.voyage.port.failed": "Le spatioport est indisponible. Prévenez un opérateur.",
   "dune.voyage.port.at": "Spatioport de %s : %s %s %s",
   "dune.voyage.protected": "Le spatioport appartient à la Guilde.",
-  "dune.voyage.home.offer": "Votre Maison vous offre un passage gratuit vers %s. Utilisez-le maintenant ou plus tard, depuis le terminal du spatioport.",
+  "dune.voyage.home.offer": "Votre Maison vous offre un passage gratuit vers %s, aller et retour. Utilisez-le maintenant ou plus tard, depuis le terminal du spatioport.",
   "dune.voyage.home.button": "[Passage gratuit vers %s, une seule fois]",
   "dune.voyage.home.start": "Passage vers %s dans %s s. Évitez le combat. /dune_voyage cancel pour annuler.",
   "dune.voyage.home.wait": "Passage : %s s",
-  "dune.voyage.home.none": "Pas de passage gratuit : votre Maison n'a pas d'autre monde, ou vous l'avez déjà utilisé."
+  "dune.voyage.home.none": "Pas de passage gratuit : votre Maison n'a pas d'autre monde, ou vous l'avez déjà utilisé.",
+  "dune.voyage.locked": "La Guilde ne vous vend pas encore de passage. Faites votre première récolte d'épice en équipe, ou atteignez %s de réputation auprès d'une Maison.",
+  "dune.voyage.opened": "La Guilde vous vend désormais des passages vers les autres mondes, au terminal du spatioport.",
+  "dune.voyage.home.later": "Votre Maison vous réserve un passage gratuit vers %s, aller et retour. Il s'ouvre dès que votre équipe a son premier distille.",
+  "dune.voyage.place": "Lieu le plus proche sur la carte de la Guilde : %s, %s"
 }

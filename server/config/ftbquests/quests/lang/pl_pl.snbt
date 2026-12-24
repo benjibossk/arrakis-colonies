@@ -56,9 +56,9 @@
 	quest.0D2DD25D966F7080.title: "Tron Złotego Lwa"
 	quest.0D6B95299309870D.quest_desc: ["Odblokowuje zaawansowaną automatyzację."]
 	quest.0D6B95299309870D.title: "Mosiądz"
-	quest.0EA1515E4F7708DF.quest_desc: ["Wybierzcie wrogi obóz, pokonajcie straż i kapitana, a potem go złupcie. Odhaczcie, gdy obóz padnie."]
+	quest.0EA1515E4F7708DF.quest_desc: ["Wybierzcie wrogi obóz, pokonajcie straż i kapitana, a potem go złupcie. Zadanie zalicza się, gdy padnie kapitan."]
 	quest.0EA1515E4F7708DF.title: "Rozbić obóz"
-	quest.0F7BF1D797C09909.quest_desc: ["Deszcz, morze i zielone klify: dom, który opuścili Atreidzi. Postawcie tam stopę."]
+	quest.0F7BF1D797C09909.quest_desc: ["Deszcz, morze i zielone klify: dom, który opuścili Atreidzi. Terminal Gildii wskaże tam drogę: wejdź do jednego z budynków."]
 	quest.0F7BF1D797C09909.title: "Kaladan"
 	quest.10280A45C88C5BC9.quest_desc: ["Zdobądź zaufanie dwóch Rodów, które się nienawidzą, jak Atreidzi i Harkonnenowie: 10 reputacji u obu."]
 	quest.10280A45C88C5BC9.title: "Dwa dwory, dwoje uszu"
@@ -76,7 +76,7 @@
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["Ostatnia dostawa: góra przyprawy ze wszystkich odwiedzonych światów. Arrakis zapamięta wasze imiona."]
 	quest.13B9F517DDED0EBA.title: "Kto włada przyprawą"
-	quest.149C12B5C25760B9.quest_desc: ["Czarne niebo i dym: świat Harkonnenów. Postawcie tam stopę."]
+	quest.149C12B5C25760B9.quest_desc: ["Czarne niebo i dym: świat Harkonnenów. Terminal Gildii wskaże tam drogę: wejdź do jednego z budynków."]
 	quest.149C12B5C25760B9.title: "Giedi Prime"
 	quest.1570CE2C1357D96B.quest_desc: ["Policz przyprawę przed innymi. Gdy usłyszysz o żniwiarce, stój przy niej minutę, nie atakując załogi."]
 	quest.1570CE2C1357D96B.title: "Oko Imperatora"
@@ -176,13 +176,13 @@
 	quest.3FB368E30F84EE99.title: "Kontrakt: imperialny pobór"
 	quest.4090B42DAB67E5A2.quest_desc: ["Zlecenie powtarzalne: każdy ładunek przyprawy wysłany poza planetę przynosi materiały od Imperium."]
 	quest.4090B42DAB67E5A2.title: "Eksport międzygwiezdny"
-	quest.4106348254AC6E83.quest_desc: ["Kombinezon odzyskuje wodę z ciała, a bez niego otwarta pustynia zabija za dnia. Przyprawa i dwie nici dają cztery włókna plastikowe, a kaktus daje nić. Pełny kombinezon wymaga 24 włókien."]
+	quest.4106348254AC6E83.quest_desc: ["Kombinezon odzyskuje wodę z ciała, a bez niego otwarta pustynia zabija za dnia. Przyprawa i dwie nici dają cztery włókna plastikowe, a kaktus daje nić. Pełny kombinezon wymaga 24 włókien. Pierwszy pełny strój otwiera też darmowy przelot twojego Rodu."]
 	quest.4106348254AC6E83.title: "Filtrfrak"
 	quest.425BB8760A4BAAF3.quest_desc: ["Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."]
 	quest.425BB8760A4BAAF3.title: "Prawa ręka"
 	quest.42BE5D6AA8624856.quest_desc: ["Kaktus i uschnięty krzew dają suszone wodorosty, a bloki wodorostów to opony. Przynieś cztery do warsztatu, a kowal dołoży mechanizm precyzyjny."]
 	quest.42BE5D6AA8624856.title: "Guma z pustyni"
-	quest.42FCBD586FCA80AC.quest_desc: ["Odwiedźcie obóz sojusznika: kapitan dzieli się wodą i racjami. Odhaczcie po wizycie."]
+	quest.42FCBD586FCA80AC.quest_desc: ["Odwiedźcie obóz sojusznika: kapitan dzieli się wodą i racjami. Zadanie zalicza się po wizycie."]
 	quest.42FCBD586FCA80AC.title: "Przyjaciele na pustyni"
 	quest.43AB77D6BD67D68D.quest_desc: ["Igła przy szyi i dłoń w pudełku: czy jesteście ludźmi? Trzymajcie zatrutą igłę bez drżenia."]
 	quest.43AB77D6BD67D68D.title: "Próba"
@@ -220,9 +220,9 @@
 	quest.5150DF55B07BFDEB.title: "Odpłacić Baronowi"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Powtarzalny. Ocalałym potrzeba funduszy: dostarczcie przyprawę za solari."]
 	quest.51565A6BAA8BEAD1.title: "Kontrakt: przyprawa dla rodu"
-	quest.51A2472A4034B7E4.quest_desc: ["Skóra i nić dają błonę skrzydła. Skok wznosi, sprint obniża. Lata nad Arrakis, nigdy między światami: od tego jest Gildia."]
+	quest.51A2472A4034B7E4.quest_desc: ["Skóra i nić dają błonę skrzydła. Skok wznosi, sprint obniża. Lata nad Arrakis, nigdy między światami: od tego jest Gildia. Schemat ornitoptera wkłada się do siatki rzemieślniczej i nie znika."]
 	quest.51A2472A4034B7E4.title: "Ornitopter"
-	quest.5221E0609FC927F2.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Zastosuj schemat deployerem z Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."]
+	quest.5221E0609FC927F2.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Zastosuj schemat deployerem z Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany. Przemytnicy sprzedają go tym, którym ufają (reputacja 25)."]
 	quest.5221E0609FC927F2.title: "Schemat: ornitopter"
 	quest.522E67C6FC49A3AF.quest_desc: ["Pokażcie kapitanom pełną sakiewkę. Idą tylko za tym, kto płaci."]
 	quest.522E67C6FC49A3AF.title: "Ukryty skarb"
@@ -250,7 +250,7 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
 	quest.5EC0F7929B428790.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
 	quest.5EC0F7929B428790.title: "Pierwszy rozkaz"
-	quest.602E083BF31E7A25.quest_desc: ["Przyprawa napędza całe Imperium."]
+	quest.602E083BF31E7A25.quest_desc: ["Przyprawa napędza całe Imperium. Trzy przyprawy i jeden węgiel w podgrzewanym mikserze dają cztery. Karawany sprzedają palnik płomyka."]
 	quest.602E083BF31E7A25.title: "Paliwo z przyprawy"
 	quest.61923CE29F455CF7.quest_desc: ["Próba Fremenów: postaw stukacz, poczekaj na Twórcę, zaczep haki i przejedź 300 bloków bez puszczania. W siczy mistrz czerwia nagradza tych, których Fremeni szanują."]
 	quest.61923CE29F455CF7.title: "Ujeżdżaj Shai-Huluda"
@@ -274,7 +274,7 @@
 	quest.6A05E5321C3EEB75.title: "Kontrakt: woda dla siczy"
 	quest.6A6B31FE0A4075C8.quest_desc: ["Za tronem zawsze stoi Siostra. Wróć na Kaitain przez port kosmiczny i opowiedz, co skrywa Arrakis."]
 	quest.6A6B31FE0A4075C8.title: "Prawdomówczyni"
-	quest.6B54F8183AA8A2CA.quest_desc: ["Odblokowuje tarczę tnącą i łożysko wiertnicze (deployer na wiertle lub łożysku mechanicznym)."]
+	quest.6B54F8183AA8A2CA.quest_desc: ["Odblokowuje tarczę tnącą i łożysko wiertnicze (deployer na wiertle lub łożysku mechanicznym). Daje go też przejęcie żniwiarki."]
 	quest.6B54F8183AA8A2CA.title: "Schemat: żniwiarka"
 	quest.6BA6F925F3DA7668.quest_desc: ["Postawcie pierwszą skrzynię drużyny. Tu będzie wasza baza: trzymajcie wodę, żelazo i przyprawę i budujcie wokół."]
 	quest.6BA6F925F3DA7668.title: "Pierwsza skrytka"
@@ -320,7 +320,7 @@
 	quest.783D684761EC5511.title: "Zęby czerwia"
 	quest.78DC9B6156FDF7CD.quest_desc: ["Żniwiarka Harkonnenów napełnia ładownię dla ciebie. Poczekaj, aż ładunek urośnie, pokonaj kapitana i odejdź z przyprawą, zanim przyjdzie czerw."]
 	quest.78DC9B6156FDF7CD.title: "Niczyj ładunek"
-	quest.794853A4E5854B35.quest_desc: ["Wyrzut przyprawy zawsze przyciąga czerwia. Czujka, kilku zbieraczy i szybki odwrót, zanim się pojawi."]
+	quest.794853A4E5854B35.quest_desc: ["Wyrzut przyprawy zawsze przyciąga czerwia. Czujka, kilku zbieraczy i szybki odwrót, zanim się pojawi. Te pierwsze zbiory otwierają przeloty Gildii na inne światy."]
 	quest.794853A4E5854B35.title: "Pierwsze żniwa"
 	quest.796F2F3377672667.quest_desc: ["Jak Paul i Jessica, uciekaj ornitopterem na głęboką pustynię i dołącz do Fremenów."]
 	quest.796F2F3377672667.title: "Ucieczka na pustynię"

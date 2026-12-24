@@ -67,7 +67,9 @@
   "dune.oath.atreides": "Le duc Leto t'accueille à Arrakeen. L'honneur avant l'épice.",
   "dune.oath.harkonnen": "Le baron Vladimir Harkonnen te reçoit à Carthag. Le désert saignera.",
   "dune.why.camp_soldier": "Soldat Harkonnen abattu",
-  "dune.why.patrol_fremen": "Patrouille fremen",  "dune.why.brigand": "Brigands combattus",  "dune.why.harkonnen": "Harkonnen tué",
+  "dune.why.patrol_fremen": "Patrouille fremen",
+  "dune.why.brigand": "Brigands combattus",
+  "dune.why.harkonnen": "Harkonnen tué",
   "dune.why.sardaukar": "Sardaukar tué",
   "dune.why.fremen_murdered": "Fremen assassiné",
   "dune.why.atreides_murdered": "Atréide assassiné",
@@ -637,5 +639,6 @@
   "dune.war.honour": "Au nom de %s, pour vos services : 64 solaris et 64 épices.",
   "dune.story.step": "Progrès dans l'histoire de %s : le but suprême se rapproche de %s points.",
   "dune.story.trance": "L'épice vous ouvre les yeux. Restez en vie et sans dormir cinq minutes.",
-  "dune.story.trance_lost": "La transe est rompue. Mangez une autre ration épicée à la tombée de la nuit pour réessayer."
+  "dune.story.trance_lost": "La transe est rompue. Mangez une autre ration épicée à la tombée de la nuit pour réessayer.",
+  "dune.harvest.schematic": "Dans les affaires de l'équipage, vous trouvez le schéma de la moissonneuse."
 }

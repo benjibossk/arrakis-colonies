@@ -115,7 +115,7 @@
  ],
  "c01/suit": [
   "Destillanzug",
-  "Der Anzug bereitet das Körperwasser wieder auf, und ohne ihn tötet die offene Wüste bei Tag. Spice und zwei Fäden ergeben vier Plastikfasern, und Kakteen ergeben Fäden. Ein ganzer Anzug braucht 24 Fasern."
+  "Der Anzug bereitet das Körperwasser wieder auf, und ohne ihn tötet die offene Wüste bei Tag. Spice und zwei Fäden ergeben vier Plastikfasern, und Kakteen ergeben Fäden. Ein ganzer Anzug braucht 24 Fasern. Der erste vollständige Anzug öffnet auch die freie Passage deines Hauses."
  ],
  "c02": "Das erste Lager",
  "c02/alloy": [
@@ -162,11 +162,11 @@
  ],
  "c04/spice": [
   "Erste Ernte",
-  "Eine Spice-Eruption zieht stets den Wurm an. Ein Späher, einige Sammler, und weg, bevor er eintrifft."
+  "Eine Spice-Eruption zieht stets den Wurm an. Ein Späher, einige Sammler, und weg, bevor er eintrifft. Diese erste Ernte öffnet die Passagen der Gilde zu anderen Welten."
  ],
  "c04/fuel": [
   "Spice-Treibstoff",
-  "Spice treibt das gesamte Imperium an."
+  "Spice treibt das gesamte Imperium an. Drei Spice und eine Kohle in einem beheizten Mixer ergeben vier. Karawanen verkaufen den Lohenbrenner."
  ],
  "c04/teeth": [
   "Wurmzähne",
@@ -183,11 +183,11 @@
  ],
  "c045/s_orni": [
   "Bauplan: Ornithopter",
-  "Schaltet intelligente Propeller und den Physik-Assembler frei. Wende den Bauplan mit einem Create-Deployer auf einen Propeller oder einen Präzisionsmechanismus an: Der Bauplan wird nicht verbraucht."
+  "Schaltet intelligente Propeller und den Physik-Assembler frei. Wende den Bauplan mit einem Create-Deployer auf einen Propeller oder einen Präzisionsmechanismus an: Der Bauplan wird nicht verbraucht. Schmuggler verkaufen ihn an alle, denen sie trauen (Ruf 25)."
  ],
  "c045/s_harv": [
   "Bauplan: Erntemaschine",
-  "Schaltet das Schneidrad und das Bohrlager frei (Deployer an einem Bohrer oder einem mechanischen Lager)."
+  "Schaltet das Schneidrad und das Bohrlager frei (Deployer an einem Bohrer oder einem mechanischen Lager). Auch wer eine Erntemaschine erobert, erhält ihn."
  ],
  "c045/s_carry": [
   "Bauplan: Carryall",
@@ -503,11 +503,11 @@
  ],
  "c08/clear": [
   "Ein Lager brechen",
-  "Wählt ein feindliches Lager, besiegt Wache und Hauptmann und plündert es. Hakt dies ab, wenn ein Lager gefallen ist."
+  "Wählt ein feindliches Lager, besiegt Wache und Hauptmann und plündert es. Die Quest ist erfüllt, wenn der Hauptmann fällt."
  ],
  "c08/envoys": [
   "Freunde in der Wüste",
-  "Besucht das Lager eines Verbündeten: Der Hauptmann teilt Wasser und Rationen. Hakt dies nach dem Besuch ab."
+  "Besucht das Lager eines Verbündeten: Der Hauptmann teilt Wasser und Rationen. Die Quest ist mit eurem Besuch erfüllt."
  ],
  "c09": "Andere Welten",
  "c09/depart": [
@@ -516,11 +516,11 @@
  ],
  "c09/caladan": [
   "Caladan",
-  "Regen, Meer und grüne Klippen: die Heimat, die die Atreides verließen. Setzt einen Fuß darauf."
+  "Regen, Meer und grüne Klippen: die Heimat, die die Atreides verließen. Das Terminal der Gilde dort zeigt den Weg: Betretet eines der Gebäude."
  ],
  "c09/giedi": [
   "Giedi Primus",
-  "Schwarzer Himmel und Rauch: die Welt der Harkonnen. Setzt einen Fuß darauf."
+  "Schwarzer Himmel und Rauch: die Welt der Harkonnen. Das Terminal der Gilde dort zeigt den Weg: Betretet eines der Gebäude."
  ],
  "c09/home": [
   "Rückkehr nach Dune",
@@ -555,7 +555,7 @@
  ],
  "c11/ornithopter": [
   "Der Ornithopter",
-  "Leder und Faden ergeben eine Flügelmembran. Springen steigt, Sprinten sinkt. Er fliegt über Arrakis, nie zwischen den Welten: Dafür gibt es die Gilde."
+  "Leder und Faden ergeben eine Flügelmembran. Springen steigt, Sprinten sinkt. Er fliegt über Arrakis, nie zwischen den Welten: Dafür gibt es die Gilde. Der Ornithopter-Bauplan kommt ins Handwerksfeld und bleibt erhalten."
  ],
  "cf_fremen/subtitle": "Geschichte: Fremen. Deine Freunde dürfen helfen.",
  "cf_atreides/subtitle": "Geschichte: Haus Atreides. Deine Freunde dürfen helfen.",

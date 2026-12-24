@@ -124,6 +124,10 @@ def check_book(copy):
                 elif t['type'] == 'dimension':
                     if t['dimension'] not in dimensions:
                         errors.append('%s: unknown dimension %s' % (qw, t['dimension']))
+                elif t['type'] == 'structure':
+                    ns, name = t['structure'].lstrip('#').split(':')
+                    if not os.path.exists(os.path.join(KJS, 'data', ns, 'tags', 'worldgen', 'structure', name + '.json')):
+                        errors.append('%s: unknown structure tag %s' % (qw, t['structure']))
                 elif t['type'] not in ('checkmark', 'custom'):
                     errors.append('%s: unchecked task type %s' % (qw, t['type']))
             for r in quest['rewards']:

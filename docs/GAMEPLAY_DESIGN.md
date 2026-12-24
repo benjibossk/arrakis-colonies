@@ -129,6 +129,8 @@ So roughly **300 spice per hour** with crushing. Today: 2320 / 300 = 7:45 hours 
 
 ## 3. Acts and locks
 
+**Built (2026-12-24)**: travel opens with the first spice harvest of the team or 25 reputation with any House. One free round trip home opens with the first still; coming back to Arrakis is never refused. The port shows the coordinates of the nearest great place of the planet, and visiting it ends the c09 step by itself. The captain of a captured harvester carries its schematic: the closest player gets it.
+
 Rules:
 
 1. A lock is a story step, not only a price.
@@ -172,7 +174,7 @@ All ids below appear in this repository or in the installed jars.
 | c03.4 reward | `dunemm:crysknife` | 1 `sandworm_mod:thumper` | Opens act 3 instead of ending it |
 | c08 rewards | 48 solari, 8 plasteel | 0 solari, 1 House banner | A promise is not work |
 
-**Ores.** Add `server/kubejs/data/neoforge/neoforge/biome_modifier/dune_ores.json`, type `neoforge:remove_features`, on the Arrakis biomes: remove `minecraft:ore_iron_upper`, `ore_iron_middle`, `ore_coal_upper`, `ore_diamond`, `ore_diamond_buried`, `ore_diamond_large`, `ore_emerald`, `ore_gold`, `ore_lapis`. Keep `ore_iron_small`, `ore_copper`, `ore_coal_lower`, `ore_redstone_lower`, `ore_gold_lower`, `ore_lapis_buried`, zinc and plasteel. Effect: the ground helps, it does not replace caravans and camps. The rich ore goes to Giedi Prime, which gives a reason to travel. Diamonds: caravan (16 spice), captain chest (1 to 3).
+**Ores (built).** Measured in fresh chunks of Arrakis, per chunk: iron 19, coal 140, copper 110, redstone 40, lapis 18, gold 2.9, no diamond, no emerald. Giedi Prime keeps its ores (iron 69, diamond 10). Chunks already generated do not change. Original plan: add `server/kubejs/data/neoforge/neoforge/biome_modifier/dune_ores.json`, type `neoforge:remove_features`, on the Arrakis biomes: remove `minecraft:ore_iron_upper`, `ore_iron_middle`, `ore_coal_upper`, `ore_diamond`, `ore_diamond_buried`, `ore_diamond_large`, `ore_emerald`, `ore_gold`, `ore_lapis`. Keep `ore_iron_small`, `ore_copper`, `ore_coal_lower`, `ore_redstone_lower`, `ore_gold_lower`, `ore_lapis_buried`, zinc and plasteel. Effect: the ground helps, it does not replace caravans and camps. The rich ore goes to Giedi Prime, which gives a reason to travel. Diamonds: caravan (16 spice), captain chest (1 to 3).
 
 Then rewrite the two false texts: c00.2 "The sand hides little iron. The wreck, the caravans and the war camps give more." and c03.1 "A few veins lie deep. Trade, raid or dig, but gather a solid stock." In [the eleven languages](../server/kubejs/assets/dune/lang) and in `tools/quest_text/`.
 
@@ -449,9 +451,9 @@ Ordered by gain for "playable with my friends". Each PR is small, playable alone
 | 4. House kits and parameters (done) | Section 5.4 and 6.2: kit, attributes, noise, tribute | `dune_landing.js`, `dune_survival.js`, `dune_imperium.js`, `dune_factions.js` | `/attribute` shows the values after login, death and planet change | Harkonnen and Fremen side by side: noise before the worm, heat at noon | Attributes apply to sworn players at login; no kit for them |
 | 5. Fair with several (done, not played by several) | Section 6.5: blows, caravans, squad, team tribute, played time; worm learning period | `dune_survival.js`, `dune_factions.js`, `dune_imperium.js` | Same income per player with 1 and 4 | Two separate players on sand for 15 min: both see a blow | Tax counters start again at 0 |
 | 6. Cost and pace | Section 2.2 amounts, instant quests replaced, c08 rewards | `tools/build_quests.py`, `tools/quest_text/*` | Consumed main line = 1192 spice (count by script) | None beyond opening the book | Paid quests stay paid. No refund |
-| 7. Travel lock and home round trip | `dune_travel_open`, free passage both ways after c01, c09 goals | `dune_voyages.js`, `tools/build_quests.py` | New player refused with a clear message; return never refused | Go home, die there, come back without money | Anyone who has already travelled gets the flag |
-| 8. Late recipes | Lasgun, shield, fuel, worm tooth, ornithopter schematic, Sardaukar blade | `dune_recipes.js`, `dune_factions.js`, loot tables | Each item has two paths, listed in the PR | Craft each; check that the schematic returns | Items owned are kept |
-| 9. Ores | `dune_ores.json`, guide text | biome modifier, `tools/quest_text/*` | New chunk without diamond, with deep iron | New world, dig to y -50; confirm plasteel | New chunks only; old ones keep their ore |
+| 7. Travel lock and home round trip (done) | `dune_travel_open`, free passage both ways after c01, c09 goals | `dune_voyages.js`, `tools/build_quests.py` | New player refused with a clear message; return never refused | Go home, die there, come back without money | Anyone who has already travelled gets the flag |
+| 8. Late recipes (done) | Lasgun, shield, fuel, worm tooth, ornithopter schematic, Sardaukar blade | `dune_recipes.js`, `dune_factions.js`, loot tables | Each item has two paths, listed in the PR | Craft each; check that the schematic returns | Items owned are kept |
+| 9. Ores (done) | `dune_ores.json`, guide text | biome modifier, `tools/quest_text/*` | New chunk without diamond, with deep iron | New world, dig to y -50; confirm plasteel | New chunks only; old ones keep their ore |
 | 10. Raiders and server setting (setting done) | Third raider, no Sardaukar on Corrino, `/dune_difficulty` | `dune_raids.js`, `dune_imperium.js`, `dune_camps.js`, new `dune_difficulty.js` | Setting survives a restart | Raid on a Harkonnen colony; change the setting live | Default "standard": tribute less frequent than before |
 | 11 to 16. One House story each | Order: Atreides, Fremen, Harkonnen, Smugglers, Corrino, Bene Gesserit | `tools/build_quests.py`, `tools/quest_text/*`, detection when needed | 6 steps or fewer, no step already won at the oath | One full story per PR, in a pair | Kept quest ids stay done; new ones are open |
 

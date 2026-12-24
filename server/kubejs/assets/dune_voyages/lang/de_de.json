@@ -35,9 +35,13 @@
   "dune.voyage.port.failed": "Der Raumhafen ist nicht verfügbar. Sag einem Operator Bescheid.",
   "dune.voyage.port.at": "Raumhafen %s: %s %s %s",
   "dune.voyage.protected": "Der Raumhafen gehört der Gilde.",
-  "dune.voyage.home.offer": "Dein Haus schenkt dir eine freie Passage nach %s. Nutze sie jetzt oder später am Terminal des Raumhafens.",
+  "dune.voyage.home.offer": "Dein Haus schenkt dir eine freie Passage nach %s, hin und zurück. Nutze sie jetzt oder später am Terminal des Raumhafens.",
   "dune.voyage.home.button": "[Freie Passage nach %s, einmalig]",
   "dune.voyage.home.start": "Passage nach %s in %s s. Vermeide Kämpfe. /dune_voyage cancel zum Abbrechen.",
   "dune.voyage.home.wait": "Passage: %s s",
-  "dune.voyage.home.none": "Keine freie Passage: Dein Haus hat keine andere Welt, oder du hast sie schon genutzt."
+  "dune.voyage.home.none": "Keine freie Passage: Dein Haus hat keine andere Welt, oder du hast sie schon genutzt.",
+  "dune.voyage.locked": "Die Gilde verkauft dir noch keine Passage. Bring mit deinem Team die erste Spice-Ernte ein oder erreiche bei einem beliebigen Haus einen Ruf von %s.",
+  "dune.voyage.opened": "Die Gilde verkauft dir nun Passagen zu anderen Welten, am Terminal des Raumhafens.",
+  "dune.voyage.home.later": "Dein Haus hält dir eine freie Passage nach %s bereit, hin und zurück. Sie steht offen, sobald dein Team den ersten Destillanzug hat.",
+  "dune.voyage.place": "Nächster Ort auf der Karte der Gilde: %s, %s"
 }

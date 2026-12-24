@@ -115,7 +115,7 @@
  ],
  "c01/suit": [
   "Destiltraje",
-  "El traje recicla el agua del cuerpo, y sin él el desierto abierto mata de día. Especia y dos hilos dan cuatro fibras plásticas, y el cactus da hilo. Un traje completo requiere 24 fibras."
+  "El traje recicla el agua del cuerpo, y sin él el desierto abierto mata de día. Especia y dos hilos dan cuatro fibras plásticas, y el cactus da hilo. Un traje completo requiere 24 fibras. El primer traje completo abre también el pasaje gratis de tu Casa."
  ],
  "c02": "El primer campamento",
  "c02/alloy": [
@@ -162,11 +162,11 @@
  ],
  "c04/spice": [
   "Primera cosecha",
-  "Un estallido de especia siempre atrae al gusano. Un vigía, algunos recolectores, y marchaos antes de que llegue."
+  "Un estallido de especia siempre atrae al gusano. Un vigía, algunos recolectores, y marchaos antes de que llegue. Esta primera cosecha abre los pasajes de la Cofradía a otros mundos."
  ],
  "c04/fuel": [
   "Combustible de especia",
-  "La especia mueve todo el Imperio."
+  "La especia mueve todo el Imperio. Tres especias y un carbón en una mezcladora calentada dan cuatro. Las caravanas venden el quemador de blaze."
  ],
  "c04/teeth": [
   "Dientes de gusano",
@@ -183,11 +183,11 @@
  ],
  "c045/s_orni": [
   "Esquema: ornitóptero",
-  "Desbloquea las hélices inteligentes y el ensamblador físico. Aplica el esquema con un desplegador de Create sobre una hélice o un mecanismo de precisión: el esquema no se consume."
+  "Desbloquea las hélices inteligentes y el ensamblador físico. Aplica el esquema con un desplegador de Create sobre una hélice o un mecanismo de precisión: el esquema no se consume. Los contrabandistas lo venden a quienes tienen su confianza (reputación 25)."
  ],
  "c045/s_harv": [
   "Esquema: cosechadora",
-  "Desbloquea la rueda de corte y el rodamiento de taladro (desplegador sobre un taladro o un rodamiento mecánico)."
+  "Desbloquea la rueda de corte y el rodamiento de taladro (desplegador sobre un taladro o un rodamiento mecánico). Capturar una cosechadora también lo da."
  ],
  "c045/s_carry": [
   "Esquema: carryall",
@@ -503,11 +503,11 @@
  ],
  "c08/clear": [
   "Romper un campamento",
-  "Elegid un campamento enemigo, venced a su guardia y capitán y saqueadlo. Marcadlo cuando haya caído."
+  "Elegid un campamento enemigo, venced a su guardia y capitán y saqueadlo. La misión se completa cuando cae el capitán."
  ],
  "c08/envoys": [
   "Amigos en el desierto",
-  "Visitad el campamento de un aliado: el capitán comparte agua y raciones. Marcadlo tras la visita."
+  "Visitad el campamento de un aliado: el capitán comparte agua y raciones. La misión se completa con tu visita."
  ],
  "c09": "Otros mundos",
  "c09/depart": [
@@ -516,11 +516,11 @@
  ],
  "c09/caladan": [
   "Caladan",
-  "Lluvia, mar y acantilados verdes: el hogar que dejaron los Atreides. Poned el pie allí."
+  "Lluvia, mar y acantilados verdes: el hogar que dejaron los Atreides. Allí, la terminal de la Cofradía indica el camino: entra en uno de sus edificios."
  ],
  "c09/giedi": [
   "Giedi Prime",
-  "Cielo negro y humo: el mundo de los Harkonnen. Poned el pie allí."
+  "Cielo negro y humo: el mundo de los Harkonnen. Allí, la terminal de la Cofradía indica el camino: entra en uno de sus edificios."
  ],
  "c09/home": [
   "Regreso a Dune",
@@ -555,7 +555,7 @@
  ],
  "c11/ornithopter": [
   "El ornitóptero",
-  "Cuero e hilo dan una membrana de ala. Saltar sube, correr baja. Vuela sobre Arrakis, nunca entre mundos: para eso está la Cofradía."
+  "Cuero e hilo dan una membrana de ala. Saltar sube, correr baja. Vuela sobre Arrakis, nunca entre mundos: para eso está la Cofradía. El esquema del ornitóptero va en la cuadrícula de fabricación y no se gasta."
  ],
  "cf_fremen/subtitle": "Historia: Fremen. Tus amigos pueden ayudar.",
  "cf_atreides/subtitle": "Historia: Casa Atreides. Tus amigos pueden ayudar.",

@@ -56,9 +56,9 @@
 	quest.0D2DD25D966F7080.title: "金狮王座"
 	quest.0D6B95299309870D.quest_desc: ["解锁高级自动化。"]
 	quest.0D6B95299309870D.title: "黄铜"
-	quest.0EA1515E4F7708DF.quest_desc: ["选一座敌营，击败卫兵和队长，再搜刮一空。营地陷落后勾选。"]
+	quest.0EA1515E4F7708DF.quest_desc: ["选一座敌营，击败卫兵和队长，再搜刮一空。队长倒下后任务完成。"]
 	quest.0EA1515E4F7708DF.title: "拔除营地"
-	quest.0F7BF1D797C09909.quest_desc: ["雨水、大海与青翠悬崖：阿崔迪离开的故乡。踏上那里。"]
+	quest.0F7BF1D797C09909.quest_desc: ["雨水、大海与青翠悬崖：阿崔迪离开的故乡。那里的公会终端会指路：走进其中一座建筑。"]
 	quest.0F7BF1D797C09909.title: "卡拉丹"
 	quest.10280A45C88C5BC9.quest_desc: ["赢得两个彼此仇视的家族的信任，例如阿崔迪与哈克南：双方声望都要达到10。"]
 	quest.10280A45C88C5BC9.title: "两座宫廷，两只耳朵"
@@ -76,7 +76,7 @@
 	quest.12BB06B69539E688.title: "乌苏尔，穆阿迪布"
 	quest.13B9F517DDED0EBA.quest_desc: ["最后的交付：来自你们踏足过的所有世界的香料之山。厄拉科斯会记住你们的名字。"]
 	quest.13B9F517DDED0EBA.title: "掌控香料者"
-	quest.149C12B5C25760B9.quest_desc: ["黑天与浓烟：哈克南的世界。踏上那里。"]
+	quest.149C12B5C25760B9.quest_desc: ["黑天与浓烟：哈克南的世界。那里的公会终端会指路：走进其中一座建筑。"]
 	quest.149C12B5C25760B9.title: "羯地主星"
 	quest.1570CE2C1357D96B.quest_desc: ["抢在别人之前清点香料。收到采集机的消息后，在它旁边停留一分钟，且不攻击其人员。"]
 	quest.1570CE2C1357D96B.title: "皇帝之眼"
@@ -176,13 +176,13 @@
 	quest.3FB368E30F84EE99.title: "契约：帝国征收"
 	quest.4090B42DAB67E5A2.quest_desc: ["可重复契约：每批运往星外的香料货物，都能从帝国换得材料。"]
 	quest.4090B42DAB67E5A2.title: "星际出口"
-	quest.4106348254AC6E83.quest_desc: ["蒸馏服能回收身体的水分，没有它，白天的沙漠会要人命。一份香料和两根线可制成四份塑料纤维，仙人掌可以制线。整套需要24份纤维。"]
+	quest.4106348254AC6E83.quest_desc: ["蒸馏服能回收身体的水分，没有它，白天的沙漠会要人命。一份香料和两根线可制成四份塑料纤维，仙人掌可以制线。整套需要24份纤维。第一套完整的蒸馏服还会开放家族的免费航程。"]
 	quest.4106348254AC6E83.title: "蒸馏服"
 	quest.425BB8760A4BAAF3.quest_desc: ["完成五道命令。家族如今倚重你，对手也记住了你的名字。"]
 	quest.425BB8760A4BAAF3.title: "得力臂膀"
 	quest.42BE5D6AA8624856.quest_desc: ["仙人掌和枯萎的灌木可制成干海带，干海带块可作轮胎。带四块到工坊，铁匠会附赠一个精密构件。"]
 	quest.42BE5D6AA8624856.title: "沙漠橡胶"
-	quest.42FCBD586FCA80AC.quest_desc: ["造访盟友营地：队长会分给你们水和口粮。到访后勾选。"]
+	quest.42FCBD586FCA80AC.quest_desc: ["造访盟友营地：队长会分给你们水和口粮。到访后任务完成。"]
 	quest.42FCBD586FCA80AC.title: "沙漠中的朋友"
 	quest.43AB77D6BD67D68D.quest_desc: ["毒针抵喉，手入盒中：你是人吗？握住毒针，不要颤抖。"]
 	quest.43AB77D6BD67D68D.title: "考验"
@@ -220,9 +220,9 @@
 	quest.5150DF55B07BFDEB.title: "回击男爵"
 	quest.51565A6BAA8BEAD1.quest_desc: ["可重复。幸存者需要资金：交付香料换取索拉里。"]
 	quest.51565A6BAA8BEAD1.title: "契约：为家族筹香料"
-	quest.51A2472A4034B7E4.quest_desc: ["皮革和线可制成翼膜。跳跃上升，疾跑下降。它能飞越厄拉科斯，却不能往返于星球之间：那是公会的事。"]
+	quest.51A2472A4034B7E4.quest_desc: ["皮革和线可制成翼膜。跳跃上升，疾跑下降。它能飞越厄拉科斯，却不能往返于星球之间：那是公会的事。扑翼机图纸放入合成格，不会被消耗。"]
 	quest.51A2472A4034B7E4.title: "扑翼机"
-	quest.5221E0609FC927F2.quest_desc: ["解锁智能螺旋桨与物理装配器。用 Create 部署器对螺旋桨或精密机构使用图纸：图纸不会被消耗。"]
+	quest.5221E0609FC927F2.quest_desc: ["解锁智能螺旋桨与物理装配器。用 Create 部署器对螺旋桨或精密机构使用图纸：图纸不会被消耗。走私者会卖给他们信任的人（声望25）。"]
 	quest.5221E0609FC927F2.title: "图纸：扑翼机"
 	quest.522E67C6FC49A3AF.quest_desc: ["让船长们看看鼓鼓的钱袋。他们只跟付得起钱的人走。"]
 	quest.522E67C6FC49A3AF.title: "秘密积蓄"
@@ -250,7 +250,7 @@
 	quest.5A6784D946DCEEBC.title: "羯地主星"
 	quest.5EC0F7929B428790.quest_desc: ["你的家族每天都会下达一道命令：补给或突袭。用 /dune_war 查看，并完成一道。"]
 	quest.5EC0F7929B428790.title: "第一道命令"
-	quest.602E083BF31E7A25.quest_desc: ["香料为整个帝国提供动力。"]
+	quest.602E083BF31E7A25.quest_desc: ["香料为整个帝国提供动力。三份香料加一块煤，在加热的搅拌器中可制成四份。商队出售烈焰人燃烧室。"]
 	quest.602E083BF31E7A25.title: "香料燃料"
 	quest.61923CE29F455CF7.quest_desc: ["弗雷曼人的试炼：放下击鼓器，等待造物者，挂上钩子，骑乘 300 格而不松手。在西奇里，驭虫师会奖赏弗雷曼人敬重的人。"]
 	quest.61923CE29F455CF7.title: "骑乘沙胡鲁德"
@@ -274,7 +274,7 @@
 	quest.6A05E5321C3EEB75.title: "契约：为西奇送水"
 	quest.6A6B31FE0A4075C8.quest_desc: ["王座之后总站着一位姐妹。从太空港返回凯坦，汇报厄拉科斯隐藏的秘密。"]
 	quest.6A6B31FE0A4075C8.title: "真言师"
-	quest.6B54F8183AA8A2CA.quest_desc: ["解锁切割轮与钻头轴承（在钻头或机械轴承上使用部署器）。"]
+	quest.6B54F8183AA8A2CA.quest_desc: ["解锁切割轮与钻头轴承（在钻头或机械轴承上使用部署器）。夺取采集机也能得到它。"]
 	quest.6B54F8183AA8A2CA.title: "图纸：收割机"
 	quest.6BA6F925F3DA7668.quest_desc: ["放下队伍的第一个箱子。这里就是你们的基地：储存水、铁和香料，围绕它建造。"]
 	quest.6BA6F925F3DA7668.title: "第一个藏身处"
@@ -320,7 +320,7 @@
 	quest.783D684761EC5511.title: "沙虫之牙"
 	quest.78DC9B6156FDF7CD.quest_desc: ["哈克南的采集机正在替你装满货舱。等货物增多，击倒队长，在沙虫到来前带着香料离开。"]
 	quest.78DC9B6156FDF7CD.title: "无主之货"
-	quest.794853A4E5854B35.quest_desc: ["香料喷发总会引来沙虫。一名望风，几名采集，在它到来之前撤离。"]
+	quest.794853A4E5854B35.quest_desc: ["香料喷发总会引来沙虫。一名望风，几名采集，在它到来之前撤离。首次收获会开放公会前往其他世界的航程。"]
 	quest.794853A4E5854B35.title: "首次收获"
 	quest.796F2F3377672667.quest_desc: ["像保罗与杰西卡一样，乘扑翼机逃入深层沙漠，加入弗雷曼人。"]
 	quest.796F2F3377672667.title: "逃入沙漠"

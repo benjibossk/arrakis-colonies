@@ -56,9 +56,9 @@
 	quest.0D2DD25D966F7080.title: "Le trône du Lion d'or"
 	quest.0D6B95299309870D.quest_desc: ["Débloque l'automatisation avancée."]
 	quest.0D6B95299309870D.title: "Laiton"
-	quest.0EA1515E4F7708DF.quest_desc: ["Choisissez un camp ennemi, battez sa garde et son capitaine, puis pillez-le. Cochez quand un camp est tombé."]
+	quest.0EA1515E4F7708DF.quest_desc: ["Choisissez un camp ennemi, battez sa garde et son capitaine, puis pillez-le. La quête se valide à la mort du capitaine."]
 	quest.0EA1515E4F7708DF.title: "Briser un camp"
-	quest.0F7BF1D797C09909.quest_desc: ["La pluie, la mer et les falaises vertes : le monde que les Atréides ont quitté. Posez-y le pied."]
+	quest.0F7BF1D797C09909.quest_desc: ["La pluie, la mer et les falaises vertes : le monde que les Atréides ont quitté. Le terminal de la Guilde y indique le chemin : entrez dans l'un de ses bâtiments."]
 	quest.0F7BF1D797C09909.title: "Caladan"
 	quest.10280A45C88C5BC9.quest_desc: ["Gagnez la confiance de deux Maisons qui se haïssent, comme les Atréides et les Harkonnen : 10 de réputation auprès des deux."]
 	quest.10280A45C88C5BC9.title: "Deux cours, deux oreilles"
@@ -76,7 +76,7 @@
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["La livraison finale : une montagne d'épice venue de tous les mondes foulés. Arrakis retiendra vos noms."]
 	quest.13B9F517DDED0EBA.title: "Qui contrôle l'épice"
-	quest.149C12B5C25760B9.quest_desc: ["Ciel noir et fumées : le monde des Harkonnen. Posez-y le pied."]
+	quest.149C12B5C25760B9.quest_desc: ["Ciel noir et fumées : le monde des Harkonnen. Le terminal de la Guilde y indique le chemin : entrez dans l'un de ses bâtiments."]
 	quest.149C12B5C25760B9.title: "Giedi Prime"
 	quest.1570CE2C1357D96B.quest_desc: ["Comptez l'épice avant les autres. Quand une moissonneuse est annoncée, restez une minute à côté d'elle sans frapper son équipage."]
 	quest.1570CE2C1357D96B.title: "L'œil de l'Empereur"
@@ -176,13 +176,13 @@
 	quest.3FB368E30F84EE99.title: "Contrat : la levée impériale"
 	quest.4090B42DAB67E5A2.quest_desc: ["Contrat répétable : chaque cargaison d'épice expédiée hors-monde rapporte des matériaux de l'Imperium."]
 	quest.4090B42DAB67E5A2.title: "Exportation intergalactique"
-	quest.4106348254AC6E83.quest_desc: ["Le distille recycle l'eau du corps, et sans lui le désert tue en plein jour. De l'épice et deux ficelles donnent quatre fibres plastiques, et le cactus donne de la ficelle. Un distille complet demande 24 fibres."]
+	quest.4106348254AC6E83.quest_desc: ["Le distille recycle l'eau du corps, et sans lui le désert tue en plein jour. De l'épice et deux ficelles donnent quatre fibres plastiques, et le cactus donne de la ficelle. Un distille complet demande 24 fibres. Le premier distille complet ouvre aussi le passage gratuit de votre Maison."]
 	quest.4106348254AC6E83.title: "Distille"
 	quest.425BB8760A4BAAF3.quest_desc: ["Accomplissez cinq ordres. Votre Maison compte désormais sur vous, et ses rivales connaissent votre nom."]
 	quest.425BB8760A4BAAF3.title: "Bras droit"
 	quest.42BE5D6AA8624856.quest_desc: ["Cactus et buisson mort donnent du varech séché, et les blocs de varech font des pneus. Apportez-en quatre à l'atelier : le forgeron ajoute un mécanisme de précision."]
 	quest.42BE5D6AA8624856.title: "Le caoutchouc du désert"
-	quest.42FCBD586FCA80AC.quest_desc: ["Visitez le camp d'un allié : le capitaine partage eau et rations. Cochez après votre visite."]
+	quest.42FCBD586FCA80AC.quest_desc: ["Visitez le camp d'un allié : le capitaine partage eau et rations. La quête se valide à votre visite."]
 	quest.42FCBD586FCA80AC.title: "Des amis dans le désert"
 	quest.43AB77D6BD67D68D.quest_desc: ["Une aiguille à la gorge et la main dans la boîte : êtes-vous humain ? Tenez l'aiguille empoisonnée sans frémir."]
 	quest.43AB77D6BD67D68D.title: "L'épreuve"
@@ -220,9 +220,9 @@
 	quest.5150DF55B07BFDEB.title: "Rendre coup pour coup au Baron"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Répétable. Les survivants ont besoin de fonds : livrez de l'épice contre des Solari."]
 	quest.51565A6BAA8BEAD1.title: "Contrat : de l'épice pour la maison"
-	quest.51A2472A4034B7E4.quest_desc: ["Cuir et ficelle donnent une membrane d'aile. Saut pour monter, sprint pour descendre. Il survole Arrakis, jamais d'un monde à l'autre : pour cela, voyez la Guilde."]
+	quest.51A2472A4034B7E4.quest_desc: ["Cuir et ficelle donnent une membrane d'aile. Saut pour monter, sprint pour descendre. Il survole Arrakis, jamais d'un monde à l'autre : pour cela, voyez la Guilde. Le schéma d'ornithoptère se place dans la grille de fabrication et vous reste."]
 	quest.51A2472A4034B7E4.title: "L'ornithoptère"
-	quest.5221E0609FC927F2.quest_desc: ["Débloque les hélices intelligentes et l'assembleur physique. Appliquez le schéma avec un déployeur Create sur une hélice ou un mécanisme de précision : le schéma n'est pas consommé."]
+	quest.5221E0609FC927F2.quest_desc: ["Débloque les hélices intelligentes et l'assembleur physique. Appliquez le schéma avec un déployeur Create sur une hélice ou un mécanisme de précision : le schéma n'est pas consommé. Les contrebandiers le vendent à ceux qui ont leur confiance (réputation 25)."]
 	quest.5221E0609FC927F2.title: "Schéma : Ornithoptère"
 	quest.522E67C6FC49A3AF.quest_desc: ["Montrez aux capitaines une bourse pleine. Ils ne suivent que qui peut payer."]
 	quest.522E67C6FC49A3AF.title: "Le magot caché"
@@ -250,7 +250,7 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
 	quest.5EC0F7929B428790.quest_desc: ["Chaque jour, votre Maison donne un ordre : des vivres ou une attaque. Lisez-le avec /dune_war et accomplissez-en un."]
 	quest.5EC0F7929B428790.title: "Premier ordre"
-	quest.602E083BF31E7A25.quest_desc: ["L'épice alimente tout l'Imperium."]
+	quest.602E083BF31E7A25.quest_desc: ["L'épice alimente tout l'Imperium. Trois épices et un charbon dans un mélangeur chauffé en donnent quatre. Les caravanes vendent le brûleur à blaze."]
 	quest.602E083BF31E7A25.title: "Carburant d'épice"
 	quest.61923CE29F455CF7.quest_desc: ["L'épreuve des Fremen : plantez un marteleur, attendez le Faiseur, fixez les crochets et chevauchez 300 blocs sans lâcher prise. Dans un sietch, le maître du ver récompense ceux que les Fremen respectent."]
 	quest.61923CE29F455CF7.title: "Chevaucher Shai-Hulud"
@@ -274,7 +274,7 @@
 	quest.6A05E5321C3EEB75.title: "Contrat : de l'eau pour le sietch"
 	quest.6A6B31FE0A4075C8.quest_desc: ["Une Sœur se tient toujours derrière le trône. Retournez sur Kaitain par le spatioport et rapportez ce que cache Arrakis."]
 	quest.6A6B31FE0A4075C8.title: "La Diseuse de vérité"
-	quest.6B54F8183AA8A2CA.quest_desc: ["Débloque la roue de coupe et le roulement de forage (déployeur sur une foreuse ou un roulement mécanique)."]
+	quest.6B54F8183AA8A2CA.quest_desc: ["Débloque la roue de coupe et le roulement de forage (déployeur sur une foreuse ou un roulement mécanique). Capturer une moissonneuse le donne aussi."]
 	quest.6B54F8183AA8A2CA.title: "Schéma : Moissonneuse"
 	quest.6BA6F925F3DA7668.quest_desc: ["Posez le premier coffre de l'équipe. Ici sera votre base : stockez l'eau, le fer et l'épice, et construisez autour."]
 	quest.6BA6F925F3DA7668.title: "La première cache"
@@ -320,7 +320,7 @@
 	quest.783D684761EC5511.title: "Les dents du ver"
 	quest.78DC9B6156FDF7CD.quest_desc: ["Une moissonneuse Harkonnen remplit sa soute pour vous. Laissez la charge grossir, abattez le capitaine, et partez avec l'épice avant le ver."]
 	quest.78DC9B6156FDF7CD.title: "La cargaison de personne"
-	quest.794853A4E5854B35.quest_desc: ["Une éruption d'épice attire toujours le ver. Un guetteur, quelques récolteurs, et partez avant son arrivée."]
+	quest.794853A4E5854B35.quest_desc: ["Une éruption d'épice attire toujours le ver. Un guetteur, quelques récolteurs, et partez avant son arrivée. Cette première récolte ouvre les passages de la Guilde vers les autres mondes."]
 	quest.794853A4E5854B35.title: "Première récolte"
 	quest.796F2F3377672667.quest_desc: ["Comme Paul et Jessica, fuyez en ornithoptère dans le désert profond et rejoignez les Fremen."]
 	quest.796F2F3377672667.title: "Fuir dans le désert"

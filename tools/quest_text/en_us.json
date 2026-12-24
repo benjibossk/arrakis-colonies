@@ -115,7 +115,7 @@
  ],
  "c01/suit": [
   "Stillsuit",
-  "The suit recycles the body's water, and without it the open desert kills by day. Spice and two strings make four plastic fibers, and cactus makes string. A full suit takes 24 fibers."
+  "The suit recycles the body's water, and without it the open desert kills by day. Spice and two strings make four plastic fibers, and cactus makes string. A full suit takes 24 fibers. The first full suit also opens the free passage of your House."
  ],
  "c02": "The First Camp",
  "c02/alloy": [
@@ -162,11 +162,11 @@
  ],
  "c04/spice": [
   "First Harvest",
-  "A spice blow always draws the worm. A lookout, some gatherers, and leave before it arrives."
+  "A spice blow always draws the worm. A lookout, some gatherers, and leave before it arrives. This first harvest opens the Guild's passages to other worlds."
  ],
  "c04/fuel": [
   "Spice Fuel",
-  "Spice fuels the entire Imperium."
+  "Spice fuels the entire Imperium. Three spice and one coal in a heated mixer give four. Caravans sell the blaze burner."
  ],
  "c04/teeth": [
   "Worm Teeth",
@@ -183,11 +183,11 @@
  ],
  "c045/s_orni": [
   "Schematic: Ornithopter",
-  "Unlocks smart propellers and the physics assembler. Apply the schematic with a Create deployer on a propeller or a precision mechanism: the schematic is not consumed."
+  "Unlocks smart propellers and the physics assembler. Apply the schematic with a Create deployer on a propeller or a precision mechanism: the schematic is not consumed. Smugglers sell it to those they trust (reputation 25)."
  ],
  "c045/s_harv": [
   "Schematic: Harvester",
-  "Unlocks the cutting wheel and the drill bearing (deployer on a drill or a mechanical bearing)."
+  "Unlocks the cutting wheel and the drill bearing (deployer on a drill or a mechanical bearing). Capturing a harvester also gives it."
  ],
  "c045/s_carry": [
   "Schematic: Carryall",
@@ -503,11 +503,11 @@
  ],
  "c08/clear": [
   "Break a Camp",
-  "Pick an enemy camp, defeat its guard and captain, then loot it. Check this off when a camp has fallen."
+  "Pick an enemy camp, defeat its guard and captain, then loot it. The quest completes when the captain falls."
  ],
  "c08/envoys": [
   "Friends in the Desert",
-  "Visit the camp of an ally: the captain shares water and rations. Check this off after your visit."
+  "Visit the camp of an ally: the captain shares water and rations. The quest completes on your visit."
  ],
  "c09": "Other Worlds",
  "c09/depart": [
@@ -516,11 +516,11 @@
  ],
  "c09/caladan": [
   "Caladan",
-  "Rain, sea and green cliffs: the home the Atreides left. Set foot there."
+  "Rain, sea and green cliffs: the home the Atreides left. The Guild's terminal there gives the way: enter one of its buildings."
  ],
  "c09/giedi": [
   "Giedi Prime",
-  "Black skies and smoke: the Harkonnen world. Set foot there."
+  "Black skies and smoke: the Harkonnen world. The Guild's terminal there gives the way: enter one of its buildings."
  ],
  "c09/home": [
   "Return to Dune",
@@ -555,7 +555,7 @@
  ],
  "c11/ornithopter": [
   "The Ornithopter",
-  "Leather and string make a wing membrane. Jump climbs, sprint descends. It flies over Arrakis, never between worlds: for that, see the Guild."
+  "Leather and string make a wing membrane. Jump climbs, sprint descends. It flies over Arrakis, never between worlds: for that, see the Guild. The ornithopter schematic goes into the crafting grid and stays yours."
  ],
  "cf_fremen/subtitle": "Story of the Fremen. Your friends may help.",
  "cf_atreides/subtitle": "Story of House Atreides. Your friends may help.",

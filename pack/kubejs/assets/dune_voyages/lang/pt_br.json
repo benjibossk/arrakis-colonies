@@ -35,9 +35,13 @@
   "dune.voyage.port.failed": "O porto espacial está indisponível. Avise um operador.",
   "dune.voyage.port.at": "Porto espacial de %s: %s %s %s",
   "dune.voyage.protected": "O porto espacial pertence à Guilda.",
-  "dune.voyage.home.offer": "Sua Casa oferece uma passagem gratuita para %s. Use agora ou mais tarde, no terminal do espaçoporto.",
+  "dune.voyage.home.offer": "Sua Casa oferece a você uma passagem grátis de ida e volta. Destino: %s. Use agora ou mais tarde, no terminal do espaçoporto.",
   "dune.voyage.home.button": "[Passagem gratuita para %s, uma única vez]",
   "dune.voyage.home.start": "Passagem para %s em %s s. Evite combate. /dune_voyage cancel para cancelar.",
   "dune.voyage.home.wait": "Passagem: %s s",
-  "dune.voyage.home.none": "Sem passagem gratuita: sua Casa não tem outro mundo, ou você já a usou."
+  "dune.voyage.home.none": "Sem passagem gratuita: sua Casa não tem outro mundo, ou você já a usou.",
+  "dune.voyage.locked": "A Guilda ainda não vende passagens a você. Faça a primeira colheita de especiaria com sua equipe, ou alcance %s de reputação com qualquer Casa.",
+  "dune.voyage.opened": "A Guilda agora vende a você passagens para outros mundos, no terminal do espaçoporto.",
+  "dune.voyage.home.later": "Sua Casa reserva a você uma passagem grátis de ida e volta. Destino: %s. Ela se abre quando sua equipe tiver o primeiro traje destilador.",
+  "dune.voyage.place": "Lugar mais próximo na carta da Guilda: %s, %s"
 }

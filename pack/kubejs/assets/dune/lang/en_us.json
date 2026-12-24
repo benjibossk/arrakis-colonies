@@ -67,7 +67,9 @@
   "dune.oath.atreides": "Duke Leto welcomes you in Arrakeen. Honor before spice.",
   "dune.oath.harkonnen": "Baron Vladimir Harkonnen receives you in Carthag. The desert will bleed.",
   "dune.why.camp_soldier": "Harkonnen soldier slain",
-  "dune.why.patrol_fremen": "Fremen patrol",  "dune.why.brigand": "Brigands fought",  "dune.why.harkonnen": "Harkonnen killed",
+  "dune.why.patrol_fremen": "Fremen patrol",
+  "dune.why.brigand": "Brigands fought",
+  "dune.why.harkonnen": "Harkonnen killed",
   "dune.why.sardaukar": "Sardaukar killed",
   "dune.why.fremen_murdered": "Fremen murdered",
   "dune.why.atreides_murdered": "Atreides murdered",
@@ -637,5 +639,6 @@
   "dune.war.honour": "In the name of %s, for your service: 64 solaris and 64 spice.",
   "dune.story.step": "The story of %s moves forward: %s points closer to the supreme aim.",
   "dune.story.trance": "The spice opens your eyes. Stay awake and alive for five minutes.",
-  "dune.story.trance_lost": "The trance is broken. Eat another spiced ration at nightfall to try again."
+  "dune.story.trance_lost": "The trance is broken. Eat another spiced ration at nightfall to try again.",
+  "dune.harvest.schematic": "Among the belongings of the crew you find the schematic of the harvester."
 }

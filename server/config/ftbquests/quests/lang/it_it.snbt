@@ -56,9 +56,9 @@
 	quest.0D2DD25D966F7080.title: "Il trono del Leone d'oro"
 	quest.0D6B95299309870D.quest_desc: ["Sblocca l'automazione avanzata."]
 	quest.0D6B95299309870D.title: "Ottone"
-	quest.0EA1515E4F7708DF.quest_desc: ["Scegliete un accampamento nemico, sconfiggete guardie e capitano e saccheggiatelo. Spuntate quando è caduto."]
+	quest.0EA1515E4F7708DF.quest_desc: ["Scegliete un accampamento nemico, sconfiggete guardie e capitano e saccheggiatelo. La missione si completa quando cade il capitano."]
 	quest.0EA1515E4F7708DF.title: "Sfondare un accampamento"
-	quest.0F7BF1D797C09909.quest_desc: ["Pioggia, mare e scogliere verdi: la casa lasciata dagli Atreides. Metteteci piede."]
+	quest.0F7BF1D797C09909.quest_desc: ["Pioggia, mare e scogliere verdi: la casa lasciata dagli Atreides. Là il terminale della Gilda indica la via: entra in uno dei suoi edifici."]
 	quest.0F7BF1D797C09909.title: "Caladan"
 	quest.10280A45C88C5BC9.quest_desc: ["Conquista la fiducia di due Case che si odiano, come Atreides e Harkonnen: 10 di reputazione con entrambe."]
 	quest.10280A45C88C5BC9.title: "Due corti, due orecchie"
@@ -76,7 +76,7 @@
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["L'ultima consegna: una montagna di spezia da tutti i mondi calpestati. Arrakis ricorderà i vostri nomi."]
 	quest.13B9F517DDED0EBA.title: "Chi controlla la spezia"
-	quest.149C12B5C25760B9.quest_desc: ["Cielo nero e fumo: il mondo degli Harkonnen. Metteteci piede."]
+	quest.149C12B5C25760B9.quest_desc: ["Cielo nero e fumo: il mondo degli Harkonnen. Là il terminale della Gilda indica la via: entra in uno dei suoi edifici."]
 	quest.149C12B5C25760B9.title: "Giedi Primo"
 	quest.1570CE2C1357D96B.quest_desc: ["Conta la spezia prima degli altri. Quando viene annunciata una mietitrice, restale accanto un minuto senza colpire l'equipaggio."]
 	quest.1570CE2C1357D96B.title: "L'occhio dell'Imperatore"
@@ -176,13 +176,13 @@
 	quest.3FB368E30F84EE99.title: "Contratto: leva imperiale"
 	quest.4090B42DAB67E5A2.quest_desc: ["Contratto ripetibile: ogni carico di spezia spedito fuori mondo ti frutta materiali dall'Imperium."]
 	quest.4090B42DAB67E5A2.title: "Esportazione intergalattica"
-	quest.4106348254AC6E83.quest_desc: ["La tuta ricicla l'acqua del corpo, e senza di essa il deserto aperto uccide di giorno. Spezia e due fili danno quattro fibre plastiche, e il cactus dà filo. Una tuta completa richiede 24 fibre."]
+	quest.4106348254AC6E83.quest_desc: ["La tuta ricicla l'acqua del corpo, e senza di essa il deserto aperto uccide di giorno. Spezia e due fili danno quattro fibre plastiche, e il cactus dà filo. Una tuta completa richiede 24 fibre. La prima tuta completa apre anche il passaggio gratuito della tua Casa."]
 	quest.4106348254AC6E83.title: "Tuta distillante"
 	quest.425BB8760A4BAAF3.quest_desc: ["Esegui cinque ordini. La tua Casa ora conta su di te, e i suoi rivali conoscono il tuo nome."]
 	quest.425BB8760A4BAAF3.title: "Braccio destro"
 	quest.42BE5D6AA8624856.quest_desc: ["Cactus e cespuglio secco danno alghe essiccate, e i blocchi di alghe fanno gli pneumatici. Portane quattro in officina: il fabbro aggiunge un meccanismo di precisione."]
 	quest.42BE5D6AA8624856.title: "Gomma dal deserto"
-	quest.42FCBD586FCA80AC.quest_desc: ["Visitate l'accampamento di un alleato: il capitano divide acqua e razioni. Spuntate dopo la visita."]
+	quest.42FCBD586FCA80AC.quest_desc: ["Visitate l'accampamento di un alleato: il capitano divide acqua e razioni. La missione si completa con la tua visita."]
 	quest.42FCBD586FCA80AC.title: "Amici nel deserto"
 	quest.43AB77D6BD67D68D.quest_desc: ["Un ago alla gola e la mano nella scatola: siete umani? Tenete l'ago avvelenato senza tremare."]
 	quest.43AB77D6BD67D68D.title: "La prova"
@@ -220,9 +220,9 @@
 	quest.5150DF55B07BFDEB.title: "Restituire il colpo al Barone"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Ripetibile. I superstiti hanno bisogno di fondi: consegnate spezia per Solari."]
 	quest.51565A6BAA8BEAD1.title: "Contratto: spezia per la casa"
-	quest.51A2472A4034B7E4.quest_desc: ["Cuoio e filo danno una membrana alare. Salto per salire, corsa per scendere. Vola su Arrakis, mai tra i mondi: per quello c'è la Gilda."]
+	quest.51A2472A4034B7E4.quest_desc: ["Cuoio e filo danno una membrana alare. Salto per salire, corsa per scendere. Vola su Arrakis, mai tra i mondi: per quello c'è la Gilda. Lo schema dell'ornitottero va nella griglia di fabbricazione e resta tuo."]
 	quest.51A2472A4034B7E4.title: "L'ornitottero"
-	quest.5221E0609FC927F2.quest_desc: ["Sblocca le eliche intelligenti e l'assemblatore fisico. Applica lo schema con un deployer Create su un'elica o su un meccanismo di precisione: lo schema non viene consumato."]
+	quest.5221E0609FC927F2.quest_desc: ["Sblocca le eliche intelligenti e l'assemblatore fisico. Applica lo schema con un deployer Create su un'elica o su un meccanismo di precisione: lo schema non viene consumato. I contrabbandieri lo vendono a chi ha la loro fiducia (reputazione 25)."]
 	quest.5221E0609FC927F2.title: "Schema: ornitottero"
 	quest.522E67C6FC49A3AF.quest_desc: ["Mostrate ai capitani una borsa piena. Seguono solo chi può pagare."]
 	quest.522E67C6FC49A3AF.title: "Il tesoro nascosto"
@@ -250,7 +250,7 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Primo"
 	quest.5EC0F7929B428790.quest_desc: ["Ogni giorno la tua Casa dà un ordine: provviste o un attacco. Leggilo con /dune_war ed eseguine uno."]
 	quest.5EC0F7929B428790.title: "Primo ordine"
-	quest.602E083BF31E7A25.quest_desc: ["La spezia alimenta l'intero Imperium."]
+	quest.602E083BF31E7A25.quest_desc: ["La spezia alimenta l'intero Imperium. Tre spezie e un carbone in un miscelatore riscaldato ne danno quattro. Le carovane vendono il bruciatore di blaze."]
 	quest.602E083BF31E7A25.title: "Carburante di spezia"
 	quest.61923CE29F455CF7.quest_desc: ["La prova dei Fremen: pianta un thumper, attendi il Creatore, aggancia gli uncini e cavalca per 300 blocchi senza lasciare la presa. In un sietch, il maestro del verme ricompensa chi i Fremen rispettano."]
 	quest.61923CE29F455CF7.title: "Cavalca Shai-Hulud"
@@ -274,7 +274,7 @@
 	quest.6A05E5321C3EEB75.title: "Contratto: acqua per il sietch"
 	quest.6A6B31FE0A4075C8.quest_desc: ["Dietro il trono c'è sempre una Sorella. Torna su Kaitain dallo spazioporto e riferisci ciò che Arrakis nasconde."]
 	quest.6A6B31FE0A4075C8.title: "La Veridica"
-	quest.6B54F8183AA8A2CA.quest_desc: ["Sblocca la ruota da taglio e il cuscinetto per trivella (deployer su una trivella o su un cuscinetto meccanico)."]
+	quest.6B54F8183AA8A2CA.quest_desc: ["Sblocca la ruota da taglio e il cuscinetto per trivella (deployer su una trivella o su un cuscinetto meccanico). Anche catturare una mietitrice lo dà."]
 	quest.6B54F8183AA8A2CA.title: "Schema: mietitrebbia"
 	quest.6BA6F925F3DA7668.quest_desc: ["Posate la prima cassa della squadra. Qui sarà la vostra base: conservate acqua, ferro e spezia e costruite attorno."]
 	quest.6BA6F925F3DA7668.title: "Il primo nascondiglio"
@@ -320,7 +320,7 @@
 	quest.783D684761EC5511.title: "Denti del verme"
 	quest.78DC9B6156FDF7CD.quest_desc: ["Una mietitrice Harkonnen riempie la stiva per te. Lascia crescere il carico, abbatti il capitano e vattene con la spezia prima del verme."]
 	quest.78DC9B6156FDF7CD.title: "Il carico di nessuno"
-	quest.794853A4E5854B35.quest_desc: ["Un'eruzione di spezia attira sempre il verme. Una vedetta, qualche raccoglitore, e andate via prima che arrivi."]
+	quest.794853A4E5854B35.quest_desc: ["Un'eruzione di spezia attira sempre il verme. Una vedetta, qualche raccoglitore, e andate via prima che arrivi. Questo primo raccolto apre i passaggi della Gilda verso altri mondi."]
 	quest.794853A4E5854B35.title: "Primo raccolto"
 	quest.796F2F3377672667.quest_desc: ["Come Paul e Jessica, fuggi in ornitottero nel deserto profondo e unisciti ai Fremen."]
 	quest.796F2F3377672667.title: "Fuga nel deserto"

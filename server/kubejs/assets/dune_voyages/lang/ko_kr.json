@@ -35,9 +35,13 @@
   "dune.voyage.port.failed": "우주항을 사용할 수 없습니다. 운영자에게 알리세요.",
   "dune.voyage.port.at": "%s 우주항: %s %s %s",
   "dune.voyage.protected": "우주항은 조합의 소유입니다.",
-  "dune.voyage.home.offer": "당신의 가문이 무료 항행을 한 번 제공합니다. 목적지: %s. 지금 또는 나중에 우주항 단말기에서 사용할 수 있습니다.",
+  "dune.voyage.home.offer": "당신의 가문이 무료 왕복 항행을 한 번 제공합니다. 목적지: %s. 지금 또는 나중에 우주항 단말기에서 사용할 수 있습니다.",
   "dune.voyage.home.button": "[무료 항행: %s, 1회]",
   "dune.voyage.home.start": "%s행 출발까지 %s초. 전투를 피하세요. 취소: /dune_voyage cancel",
   "dune.voyage.home.wait": "항행: %s초",
-  "dune.voyage.home.none": "무료 항행이 없습니다. 가문에 다른 세계가 없거나 이미 사용했습니다."
+  "dune.voyage.home.none": "무료 항행이 없습니다. 가문에 다른 세계가 없거나 이미 사용했습니다.",
+  "dune.voyage.locked": "길드가 아직 항행을 팔지 않습니다. 팀과 함께 첫 스파이스를 수확하거나 어느 가문에서든 평판 %s에 도달하세요.",
+  "dune.voyage.opened": "이제 길드가 다른 세계로 가는 항행을 팝니다. 우주항 단말기를 이용하세요.",
+  "dune.voyage.home.later": "가문이 무료 왕복 항행을 마련해 두었습니다. 목적지: %s. 팀이 첫 스틸슈트를 갖추면 열립니다.",
+  "dune.voyage.place": "길드 지도에서 가장 가까운 장소: %s, %s"
 }

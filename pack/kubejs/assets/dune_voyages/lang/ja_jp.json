@@ -35,9 +35,13 @@
   "dune.voyage.port.failed": "宇宙港は利用できません。管理者に知らせてください。",
   "dune.voyage.port.at": "%sの宇宙港：%s %s %s",
   "dune.voyage.protected": "宇宙港はギルドの所有物です。",
-  "dune.voyage.home.offer": "あなたの家門が%sへの無料渡航を一度だけ提供します。今すぐでも、後で宇宙港の端末からでも使えます。",
+  "dune.voyage.home.offer": "あなたの家門が%sへの無料の往復渡航を一度だけ提供します。今すぐでも、後で宇宙港の端末からでも使えます。",
   "dune.voyage.home.button": "[%sへの無料渡航(一度のみ)]",
   "dune.voyage.home.start": "%sへの渡航まで%s秒。戦闘を避けてください。/dune_voyage cancel で中止。",
   "dune.voyage.home.wait": "渡航まで%s秒",
-  "dune.voyage.home.none": "無料渡航はありません。家門に別の世界がないか、すでに使用済みです。"
+  "dune.voyage.home.none": "無料渡航はありません。家門に別の世界がないか、すでに使用済みです。",
+  "dune.voyage.locked": "ギルドはまだあなたに渡航を売りません。チームで最初のスパイスを収穫するか、いずれかの家門で評判%sに達してください。",
+  "dune.voyage.opened": "ギルドが他の世界への渡航を売るようになりました。宇宙港の端末から利用できます。",
+  "dune.voyage.home.later": "家門が%sへの無料の往復渡航を用意しています。チームが最初のスティルスーツを手に入れると使えます。",
+  "dune.voyage.place": "ギルドの地図で最も近い場所: %s, %s"
 }

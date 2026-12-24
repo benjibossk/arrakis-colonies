@@ -43,6 +43,7 @@ def sub_id(ck, qk, kind, i):
 
 def Q(key, tasks, rewards, deps, x, y, **flags):
     """tasks: (item, count) | 'check' | 'custom:<icon item>' (completed by a server script) | ('kill:<entity>', count) | 'dim:<dimension>'
+    | 'place:<structure tag>'
     rewards: (item, count) | '/command'; deps: 'quest' (same chapter) or 'chapter/quest'.
     flags: consume, repeat, any_dep (one dependency is enough), icon (item shown instead of the plain
     check mark), size."""
@@ -250,13 +251,13 @@ CH = [
     ('c08', 'minecraft:spyglass', [
         Q('scout', [('minecraft:spyglass', 1)], [('dunemm:spiced_ration', 8)],
           ['c00s/o_' + f for f in FACTIONS], 0, 0, any_dep=1),
-        Q('clear', ['check'], [('dune:solari', 48), ('dunemm:plasteel_ingot', 8)], ['scout'], 2, 0, icon='dune:lame_harkonnen'),
-        Q('envoys', ['check'], [('dune:literjon', 2), ('dune:solari', 16)], ['clear'], 4, 0, icon='dune:solari'),
+        Q('clear', ['custom:dune:lame_harkonnen'], [('dunemm:plasteel_ingot', 8)], ['scout'], 2, 0, icon='dune:lame_harkonnen'),
+        Q('envoys', ['custom:dune:solari'], [('dune:literjon', 2), ('dune:solari', 16)], ['clear'], 4, 0, icon='dune:solari'),
     ]),
     ('c09', 'minecraft:compass', [
         Q('depart', [('dune:literjon', 8), ('minecraft:compass', 1)], [('dunemm:spiced_ration', 16)], ['c06/s_guild'], 0, 0),
-        Q('caladan', ['dim:dune:caladan'], [('dune:solari', 32)], ['depart'], 2, -1),
-        Q('giedi', ['dim:dune:giedi_prime'], [('dune:solari', 32)], ['depart'], 2, 1),
+        Q('caladan', ['place:dune:caladan_places'], [('dune:solari', 32)], ['depart'], 2, -1),
+        Q('giedi', ['place:dune:giedi_places'], [('dune:solari', 32)], ['depart'], 2, 1),
         Q('home', [('dunemm:spice_block', 16)], [('dunemm:plasteel_block', 4)], ['caladan', 'giedi'], 4, 0, consume=1),
     ]),
     ('c11', 'dune_vehicles:sandbike', [
@@ -302,6 +303,8 @@ def task(tid, spec, consume):
         return '{ id: "%s", type: "checkmark" }' % tid
     if isinstance(spec, str) and spec.startswith('custom:'):  # completed by a script, which knows the task id
         return '{ icon: %s, id: "%s", type: "custom" }' % (stack(spec[7:]), tid)
+    if isinstance(spec, str) and spec.startswith('place:'):  # a tag of data/dune/tags/worldgen/structure
+        return '{ id: "%s", structure: %s, type: "structure" }' % (tid, q('#' + spec[6:]))
     if isinstance(spec, str):  # 'dim:<dimension>'
         return '{ dimension: %s, id: "%s", type: "dimension" }' % (q(spec[4:]), tid)
     what, n = spec

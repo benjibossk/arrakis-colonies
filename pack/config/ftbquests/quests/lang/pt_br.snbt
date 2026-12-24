@@ -56,9 +56,9 @@
 	quest.0D2DD25D966F7080.title: "O trono do Leão Dourado"
 	quest.0D6B95299309870D.quest_desc: ["Desbloqueia a automação avançada."]
 	quest.0D6B95299309870D.title: "Latão"
-	quest.0EA1515E4F7708DF.quest_desc: ["Escolham um acampamento inimigo, vençam a guarda e o capitão e saqueiem-no. Marquem quando ele cair."]
+	quest.0EA1515E4F7708DF.quest_desc: ["Escolham um acampamento inimigo, vençam a guarda e o capitão e saqueiem-no. A missão se completa quando o capitão cai."]
 	quest.0EA1515E4F7708DF.title: "Arrasar um acampamento"
-	quest.0F7BF1D797C09909.quest_desc: ["Chuva, mar e falésias verdes: o lar que os Atreides deixaram. Pisem lá."]
+	quest.0F7BF1D797C09909.quest_desc: ["Chuva, mar e falésias verdes: o lar que os Atreides deixaram. Lá, o terminal da Guilda mostra o caminho: entre em um dos prédios."]
 	quest.0F7BF1D797C09909.title: "Caladan"
 	quest.10280A45C88C5BC9.quest_desc: ["Conquiste a confiança de duas Casas que se odeiam, como Atreides e Harkonnen: 10 de reputação com ambas."]
 	quest.10280A45C88C5BC9.title: "Duas cortes, dois ouvidos"
@@ -76,7 +76,7 @@
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["A entrega final: uma montanha de especiaria de todos os mundos que pisaram. Arrakis lembrará seus nomes."]
 	quest.13B9F517DDED0EBA.title: "Quem controla a especiaria"
-	quest.149C12B5C25760B9.quest_desc: ["Céu negro e fumaça: o mundo dos Harkonnen. Pisem lá."]
+	quest.149C12B5C25760B9.quest_desc: ["Céu negro e fumaça: o mundo dos Harkonnen. Lá, o terminal da Guilda mostra o caminho: entre em um dos prédios."]
 	quest.149C12B5C25760B9.title: "Giedi Prime"
 	quest.1570CE2C1357D96B.quest_desc: ["Conte a especiaria antes dos outros. Quando uma colheitadeira for anunciada, fique um minuto ao lado dela sem atacar a tripulação."]
 	quest.1570CE2C1357D96B.title: "O olho do Imperador"
@@ -176,13 +176,13 @@
 	quest.3FB368E30F84EE99.title: "Contrato: tributo imperial"
 	quest.4090B42DAB67E5A2.quest_desc: ["Contrato repetível: cada carga de especiaria enviada para fora do mundo rende materiais do Imperium."]
 	quest.4090B42DAB67E5A2.title: "Exportação Intergaláctica"
-	quest.4106348254AC6E83.quest_desc: ["O traje recicla a água do corpo, e sem ele o deserto aberto mata de dia. Especiaria e duas linhas fazem quatro fibras plásticas, e o cacto faz linha. Um traje completo precisa de 24 fibras."]
+	quest.4106348254AC6E83.quest_desc: ["O traje recicla a água do corpo, e sem ele o deserto aberto mata de dia. Especiaria e duas linhas fazem quatro fibras plásticas, e o cacto faz linha. Um traje completo precisa de 24 fibras. O primeiro traje completo também abre a passagem grátis da sua Casa."]
 	quest.4106348254AC6E83.title: "Traje Destilador"
 	quest.425BB8760A4BAAF3.quest_desc: ["Cumpra cinco ordens. A sua Casa agora conta com você, e os rivais conhecem o seu nome."]
 	quest.425BB8760A4BAAF3.title: "Braço direito"
 	quest.42BE5D6AA8624856.quest_desc: ["Cacto e arbusto morto dão alga seca, e blocos de alga viram pneus. Leve quatro à oficina e o ferreiro acrescenta um mecanismo de precisão."]
 	quest.42BE5D6AA8624856.title: "Borracha do deserto"
-	quest.42FCBD586FCA80AC.quest_desc: ["Visitem o acampamento de um aliado: o capitão divide água e rações. Marquem depois da visita."]
+	quest.42FCBD586FCA80AC.quest_desc: ["Visitem o acampamento de um aliado: o capitão divide água e rações. A missão se completa com a sua visita."]
 	quest.42FCBD586FCA80AC.title: "Amigos no deserto"
 	quest.43AB77D6BD67D68D.quest_desc: ["Uma agulha no pescoço e a mão na caixa: vocês são humanos? Segurem a agulha envenenada sem tremer."]
 	quest.43AB77D6BD67D68D.title: "A prova"
@@ -220,9 +220,9 @@
 	quest.5150DF55B07BFDEB.title: "O troco no Barão"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Repetível. Os sobreviventes precisam de fundos: entreguem especiaria por Solari."]
 	quest.51565A6BAA8BEAD1.title: "Contrato: especiaria para a casa"
-	quest.51A2472A4034B7E4.quest_desc: ["Couro e linha dão uma membrana de asa. Pular sobe, correr desce. Ele voa sobre Arrakis, nunca entre mundos: para isso, procure a Guilda."]
+	quest.51A2472A4034B7E4.quest_desc: ["Couro e linha dão uma membrana de asa. Pular sobe, correr desce. Ele voa sobre Arrakis, nunca entre mundos: para isso, procure a Guilda. O esquema do ornitóptero vai na grade de fabricação e não é gasto."]
 	quest.51A2472A4034B7E4.title: "O ornitóptero"
-	quest.5221E0609FC927F2.quest_desc: ["Desbloqueia as hélices inteligentes e o montador de física. Aplique o esquema com um implantador do Create sobre uma hélice ou um mecanismo de precisão: o esquema não é consumido."]
+	quest.5221E0609FC927F2.quest_desc: ["Desbloqueia as hélices inteligentes e o montador de física. Aplique o esquema com um implantador do Create sobre uma hélice ou um mecanismo de precisão: o esquema não é consumido. Os contrabandistas o vendem a quem tem sua confiança (reputação 25)."]
 	quest.5221E0609FC927F2.title: "Esquema: Ornitóptero"
 	quest.522E67C6FC49A3AF.quest_desc: ["Mostrem aos capitães uma bolsa cheia. Eles só seguem quem pode pagar."]
 	quest.522E67C6FC49A3AF.title: "O tesouro escondido"
@@ -250,7 +250,7 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
 	quest.5EC0F7929B428790.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
 	quest.5EC0F7929B428790.title: "Primeira ordem"
-	quest.602E083BF31E7A25.quest_desc: ["A especiaria move todo o Imperium."]
+	quest.602E083BF31E7A25.quest_desc: ["A especiaria move todo o Imperium. Três especiarias e um carvão em um misturador aquecido dão quatro. As caravanas vendem o queimador de blaze."]
 	quest.602E083BF31E7A25.title: "Combustível de Especiaria"
 	quest.61923CE29F455CF7.quest_desc: ["A prova dos Fremen: finque um thumper, espere o Criador, crave os ganchos e monte por 300 blocos sem se soltar. Em um sietch, o mestre do verme recompensa quem os Fremen respeitam."]
 	quest.61923CE29F455CF7.title: "Monte Shai-Hulud"
@@ -274,7 +274,7 @@
 	quest.6A05E5321C3EEB75.title: "Contrato: água para o sietch"
 	quest.6A6B31FE0A4075C8.quest_desc: ["Há sempre uma Irmã atrás do trono. Volte a Kaitain pelo espaçoporto e relate o que Arrakis esconde."]
 	quest.6A6B31FE0A4075C8.title: "A Proclamadora da Verdade"
-	quest.6B54F8183AA8A2CA.quest_desc: ["Desbloqueia a roda de corte e o rolamento de broca (implantador sobre uma broca ou um rolamento mecânico)."]
+	quest.6B54F8183AA8A2CA.quest_desc: ["Desbloqueia a roda de corte e o rolamento de broca (implantador sobre uma broca ou um rolamento mecânico). Capturar uma colheitadeira também o dá."]
 	quest.6B54F8183AA8A2CA.title: "Esquema: Colheitadeira"
 	quest.6BA6F925F3DA7668.quest_desc: ["Coloquem o primeiro baú da equipe. Aqui será a base: guardem água, ferro e especiaria e construam ao redor."]
 	quest.6BA6F925F3DA7668.title: "O primeiro esconderijo"
@@ -320,7 +320,7 @@
 	quest.783D684761EC5511.title: "Dentes de verme"
 	quest.78DC9B6156FDF7CD.quest_desc: ["Uma colheitadeira Harkonnen enche o porão para você. Deixe a carga crescer, derrube o capitão e saia com a especiaria antes do verme."]
 	quest.78DC9B6156FDF7CD.title: "Carga de ninguém"
-	quest.794853A4E5854B35.quest_desc: ["Uma erupção de especiaria sempre atrai o verme. Um vigia, alguns coletores, e partam antes que ele chegue."]
+	quest.794853A4E5854B35.quest_desc: ["Uma erupção de especiaria sempre atrai o verme. Um vigia, alguns coletores, e partam antes que ele chegue. Esta primeira colheita abre as passagens da Guilda para outros mundos."]
 	quest.794853A4E5854B35.title: "Primeira Colheita"
 	quest.796F2F3377672667.quest_desc: ["Como Paul e Jessica, fuja de ornitóptero para o deserto profundo e una-se aos Fremen."]
 	quest.796F2F3377672667.title: "Fuga para o Deserto"

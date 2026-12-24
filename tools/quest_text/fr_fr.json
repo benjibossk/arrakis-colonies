@@ -115,7 +115,7 @@
  ],
  "c01/suit": [
   "Distille",
-  "Le distille recycle l'eau du corps, et sans lui le désert tue en plein jour. De l'épice et deux ficelles donnent quatre fibres plastiques, et le cactus donne de la ficelle. Un distille complet demande 24 fibres."
+  "Le distille recycle l'eau du corps, et sans lui le désert tue en plein jour. De l'épice et deux ficelles donnent quatre fibres plastiques, et le cactus donne de la ficelle. Un distille complet demande 24 fibres. Le premier distille complet ouvre aussi le passage gratuit de votre Maison."
  ],
  "c02": "Le premier camp",
  "c02/alloy": [
@@ -162,11 +162,11 @@
  ],
  "c04/spice": [
   "Première récolte",
-  "Une éruption d'épice attire toujours le ver. Un guetteur, quelques récolteurs, et partez avant son arrivée."
+  "Une éruption d'épice attire toujours le ver. Un guetteur, quelques récolteurs, et partez avant son arrivée. Cette première récolte ouvre les passages de la Guilde vers les autres mondes."
  ],
  "c04/fuel": [
   "Carburant d'épice",
-  "L'épice alimente tout l'Imperium."
+  "L'épice alimente tout l'Imperium. Trois épices et un charbon dans un mélangeur chauffé en donnent quatre. Les caravanes vendent le brûleur à blaze."
  ],
  "c04/teeth": [
   "Les dents du ver",
@@ -183,11 +183,11 @@
  ],
  "c045/s_orni": [
   "Schéma : Ornithoptère",
-  "Débloque les hélices intelligentes et l'assembleur physique. Appliquez le schéma avec un déployeur Create sur une hélice ou un mécanisme de précision : le schéma n'est pas consommé."
+  "Débloque les hélices intelligentes et l'assembleur physique. Appliquez le schéma avec un déployeur Create sur une hélice ou un mécanisme de précision : le schéma n'est pas consommé. Les contrebandiers le vendent à ceux qui ont leur confiance (réputation 25)."
  ],
  "c045/s_harv": [
   "Schéma : Moissonneuse",
-  "Débloque la roue de coupe et le roulement de forage (déployeur sur une foreuse ou un roulement mécanique)."
+  "Débloque la roue de coupe et le roulement de forage (déployeur sur une foreuse ou un roulement mécanique). Capturer une moissonneuse le donne aussi."
  ],
  "c045/s_carry": [
   "Schéma : Porteur",
@@ -503,11 +503,11 @@
  ],
  "c08/clear": [
   "Briser un camp",
-  "Choisissez un camp ennemi, battez sa garde et son capitaine, puis pillez-le. Cochez quand un camp est tombé."
+  "Choisissez un camp ennemi, battez sa garde et son capitaine, puis pillez-le. La quête se valide à la mort du capitaine."
  ],
  "c08/envoys": [
   "Des amis dans le désert",
-  "Visitez le camp d'un allié : le capitaine partage eau et rations. Cochez après votre visite."
+  "Visitez le camp d'un allié : le capitaine partage eau et rations. La quête se valide à votre visite."
  ],
  "c09": "Les autres mondes",
  "c09/depart": [
@@ -516,11 +516,11 @@
  ],
  "c09/caladan": [
   "Caladan",
-  "La pluie, la mer et les falaises vertes : le monde que les Atréides ont quitté. Posez-y le pied."
+  "La pluie, la mer et les falaises vertes : le monde que les Atréides ont quitté. Le terminal de la Guilde y indique le chemin : entrez dans l'un de ses bâtiments."
  ],
  "c09/giedi": [
   "Giedi Prime",
-  "Ciel noir et fumées : le monde des Harkonnen. Posez-y le pied."
+  "Ciel noir et fumées : le monde des Harkonnen. Le terminal de la Guilde y indique le chemin : entrez dans l'un de ses bâtiments."
  ],
  "c09/home": [
   "Retour à Dune",
@@ -555,7 +555,7 @@
  ],
  "c11/ornithopter": [
   "L'ornithoptère",
-  "Cuir et ficelle donnent une membrane d'aile. Saut pour monter, sprint pour descendre. Il survole Arrakis, jamais d'un monde à l'autre : pour cela, voyez la Guilde."
+  "Cuir et ficelle donnent une membrane d'aile. Saut pour monter, sprint pour descendre. Il survole Arrakis, jamais d'un monde à l'autre : pour cela, voyez la Guilde. Le schéma d'ornithoptère se place dans la grille de fabrication et vous reste."
  ],
  "cf_fremen/subtitle": "Histoire : Fremen. Tes amis peuvent aider.",
  "cf_atreides/subtitle": "Histoire : Maison Atréides. Tes amis peuvent aider.",

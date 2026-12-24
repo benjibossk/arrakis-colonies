@@ -128,14 +128,17 @@ function offers(f, p) {
   const r = getRep(p, f)
   const o = (bc, sid, sc, uses) => `{buy:{id:"dunemm:spice",count:${housePrice(p, f, sid, bc)}},sell:{id:"${sid}",count:${sc}},maxUses:${uses},rewardExp:0b}`
   const list = [o(4, 'dune:solari', 10, 32), `{buy:{id:"dune:solari",count:12},sell:{id:"dunemm:spice",count:4},maxUses:32,rewardExp:0b}`]
+  // up to two stacks: [id, count], [id, count]
+  const deal = (a, b, sid, uses) => `{buy:{id:"${a[0]}",count:${a[1]}},${b ? `buyB:{id:"${b[0]}",count:${b[1]}},` : ''}sell:{id:"${sid}",count:1},maxUses:${uses},rewardExp:0b}`
   // Off-world imports: nothing of this grows or lies under the sand of Arrakis
   list.push(o(2, 'minecraft:andesite', 16, 32), o(3, 'create:zinc_ingot', 4, 32), o(3, 'minecraft:copper_ingot', 8, 32), o(4, 'minecraft:iron_ingot', 4, 32),
     o(3, 'dunemm:plastic_fibers', 4, 32), o(6, 'dunemm:plasteel_ingot', 2, 32), o(2, 'minecraft:cactus', 4, 16),
     o(2, 'dunemm:mesquite_sapling', 2, 16), o(3, 'dunemm:mesquite_planks', 16, 32),
-    o(2, 'minecraft:coal', 6, 32), o(3, 'minecraft:stripped_oak_log', 8, 32), o(3, 'minecraft:leather', 4, 32), o(16, 'minecraft:diamond', 1, 16), o(24, 'create:blaze_burner', 1, 4), o(12, 'dunemm:wormteeth', 1, 8))
+    o(2, 'minecraft:coal', 6, 32), o(3, 'minecraft:stripped_oak_log', 8, 32), o(3, 'minecraft:leather', 4, 32), o(16, 'minecraft:diamond', 1, 16), o(24, 'create:blaze_burner', 1, 4))
+  if (r >= 25) list.push(o(48, 'dunemm:wormteeth', 1, 2)) // the worm must be met; trade is the second path
   if (f == 'fremen') {
     list.push(o(3, 'legendarysurvivaloverhaul:purified_water_bottle', 2, 16), o(8, 'dune:literjon', 1, 8), o(4, 'dunemm:farmsand', 4, 8))
-    if (r >= 10) list.push(o(16, 'dune:maker_hook', 1, 2), o(12, 'sandworm_mod:thumper', 1, 2))
+    if (r >= 10) list.push(deal(['dune:solari', 16], null, 'dune:maker_hook', 2), o(12, 'sandworm_mod:thumper', 1, 2))
     if (r >= 10) list.push(o(30, 'dune:fremkit', 1, 1))
     if (r >= 25) ['helmet', 'chestplate', 'leggings', 'boots'].forEach(s => list.push(o(20, 'dunemm:stillsuit_' + s, 1, 1)))
     if (r >= 50) list.push(o(32, 'dunemm:crysknife', 1, 1))
@@ -152,8 +155,10 @@ function offers(f, p) {
   } else if (f == 'smugglers') {
     list.push(o(4, 'minecraft:gunpowder', 6, 16), o(5, 'create:brass_ingot', 4, 16), o(10, 'minecraft:ender_pearl', 1, 8))
     if (r >= 10) list.push(o(10, 'dune:lame_contrebande', 1, 2), o(12, 'dune:fusil_maula', 1, 2))
-    if (r >= 25) list.push(o(20, 'dunemm:spice_fuel', 16, 8))
-    if (r >= 50) list.push(o(48, 'minecraft:elytra', 1, 1))
+    if (r >= 25) list.push(o(20, 'dunemm:spice_fuel', 16, 8), deal(['dune:solari', 60], null, 'dune_vehicles:sandbike', 1),
+      deal(['dune:solari', 64], ['dune:solari', 56], 'dune:schematic_ornithopter', 1))
+    // about 300 solari, more than two stacks hold: the rest in spice blocks
+    if (r >= 50) list.push(deal(['dune:solari', 64], ['dunemm:spice_block', 11], 'dune:schematic_guild', 1), o(48, 'minecraft:elytra', 1, 1))
   } else if (f == 'bene_gesserit') {
     list.push(o(3, 'legendarysurvivaloverhaul:purified_water_bottle', 3, 16), o(6, 'minecraft:honey_bottle', 3, 8), o(8, 'minecraft:golden_apple', 1, 8))
     if (r >= 10) list.push(o(10, 'dune:literjon', 1, 4), o(14, 'minecraft:experience_bottle', 8, 8))

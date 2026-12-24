@@ -67,7 +67,9 @@
   "dune.oath.atreides": "레토 공작이 아라킨에서 당신을 맞이합니다. 스파이스보다 명예가 먼저입니다.",
   "dune.oath.harkonnen": "블라디미르 하코넨 남작이 카르타그에서 당신을 맞이합니다. 사막은 피를 흘릴 것입니다.",
   "dune.why.camp_soldier": "하코넨 병사 처치",
-  "dune.why.patrol_fremen": "프레멘 순찰대",  "dune.why.brigand": "도적 토벌",  "dune.why.harkonnen": "하코넨 처치",
+  "dune.why.patrol_fremen": "프레멘 순찰대",
+  "dune.why.brigand": "도적 토벌",
+  "dune.why.harkonnen": "하코넨 처치",
   "dune.why.sardaukar": "사다우카 처치",
   "dune.why.fremen_murdered": "프레멘 살해",
   "dune.why.atreides_murdered": "아트레이데스 살해",
@@ -637,5 +639,6 @@
   "dune.war.honour": "%s 측이 섬긴 이들을 기립니다: 64 솔라리와 스파이스 64.",
   "dune.story.step": "%s의 이야기가 나아갑니다. 목표가 %s점 진척되었습니다.",
   "dune.story.trance": "스파이스가 눈을 뜨게 합니다. 5분 동안 잠들지 말고 살아남으세요.",
-  "dune.story.trance_lost": "무아경이 깨졌습니다. 해가 질 때 스파이스 식량을 다시 먹고 도전하세요."
+  "dune.story.trance_lost": "무아경이 깨졌습니다. 해가 질 때 스파이스 식량을 다시 먹고 도전하세요.",
+  "dune.harvest.schematic": "승무원의 짐에서 수확기 설계도를 찾았습니다."
 }

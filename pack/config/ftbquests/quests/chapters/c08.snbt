@@ -27,11 +27,10 @@
 			icon: { count: 1, id: "dune:lame_harkonnen" }
 			id: "0EA1515E4F7708DF"
 			rewards: [
-				{ count: 48, id: "7C490E7C665DAFA0", item: { count: 1, id: "dune:solari" }, type: "item" }
-				{ count: 8, id: "4BA8916C0005FF04", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
+				{ count: 8, id: "7C490E7C665DAFA0", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
 			]
 			tasks: [
-				{ id: "3FE0805E7BE35489", type: "checkmark" }
+				{ icon: { count: 1, id: "dune:lame_harkonnen" }, id: "3FE0805E7BE35489", type: "custom" }
 			]
 			x: 2.0d
 			y: 0.0d
@@ -45,7 +44,7 @@
 				{ count: 16, id: "4CA5C7910BDA9E43", item: { count: 1, id: "dune:solari" }, type: "item" }
 			]
 			tasks: [
-				{ id: "6FBB05D4B720D00B", type: "checkmark" }
+				{ icon: { count: 1, id: "dune:solari" }, id: "6FBB05D4B720D00B", type: "custom" }
 			]
 			x: 4.0d
 			y: 0.0d

@@ -35,9 +35,13 @@
   "dune.voyage.port.failed": "太空港不可用。请告知管理员。",
   "dune.voyage.port.at": "%s太空港：%s %s %s",
   "dune.voyage.protected": "太空港归公会所有。",
-  "dune.voyage.home.offer": "你的家族为你提供一次前往%s的免费航程。可以现在使用，也可以稍后在太空港终端使用。",
+  "dune.voyage.home.offer": "你的家族为你提供一次前往%s的免费往返航程。可以现在使用，也可以稍后在太空港终端使用。",
   "dune.voyage.home.button": "[免费前往%s，仅限一次]",
   "dune.voyage.home.start": "前往%s的航程将在%s秒后开始。请避免战斗。输入 /dune_voyage cancel 取消。",
   "dune.voyage.home.wait": "航程：%s秒",
-  "dune.voyage.home.none": "没有免费航程：你的家族没有其他世界，或者你已经使用过了。"
+  "dune.voyage.home.none": "没有免费航程：你的家族没有其他世界，或者你已经使用过了。",
+  "dune.voyage.locked": "公会暂时不向你出售航程。与队伍完成首次香料收获，或在任一家族达到%s声望。",
+  "dune.voyage.opened": "公会现在向你出售前往其他世界的航程，请使用太空港终端。",
+  "dune.voyage.home.later": "你的家族为你保留了一次前往%s的免费往返航程。队伍拥有第一套蒸馏服后开放。",
+  "dune.voyage.place": "公会星图上最近的地点：%s, %s"
 }

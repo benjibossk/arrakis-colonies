@@ -56,9 +56,9 @@
 	quest.0D2DD25D966F7080.title: "Der Goldene Löwenthron"
 	quest.0D6B95299309870D.quest_desc: ["Schaltet fortgeschrittene Automatisierung frei."]
 	quest.0D6B95299309870D.title: "Messing"
-	quest.0EA1515E4F7708DF.quest_desc: ["Wählt ein feindliches Lager, besiegt Wache und Hauptmann und plündert es. Hakt dies ab, wenn ein Lager gefallen ist."]
+	quest.0EA1515E4F7708DF.quest_desc: ["Wählt ein feindliches Lager, besiegt Wache und Hauptmann und plündert es. Die Quest ist erfüllt, wenn der Hauptmann fällt."]
 	quest.0EA1515E4F7708DF.title: "Ein Lager brechen"
-	quest.0F7BF1D797C09909.quest_desc: ["Regen, Meer und grüne Klippen: die Heimat, die die Atreides verließen. Setzt einen Fuß darauf."]
+	quest.0F7BF1D797C09909.quest_desc: ["Regen, Meer und grüne Klippen: die Heimat, die die Atreides verließen. Das Terminal der Gilde dort zeigt den Weg: Betretet eines der Gebäude."]
 	quest.0F7BF1D797C09909.title: "Caladan"
 	quest.10280A45C88C5BC9.quest_desc: ["Gewinne das Vertrauen zweier Häuser, die einander hassen, etwa Atreides und Harkonnen: 10 Ruf bei beiden."]
 	quest.10280A45C88C5BC9.title: "Zwei Höfe, zwei Ohren"
@@ -76,7 +76,7 @@
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["Die letzte Lieferung: ein Berg Gewürz von allen Welten, die ihr betreten habt. Arrakis wird sich eure Namen merken."]
 	quest.13B9F517DDED0EBA.title: "Wer das Gewürz beherrscht"
-	quest.149C12B5C25760B9.quest_desc: ["Schwarzer Himmel und Rauch: die Welt der Harkonnen. Setzt einen Fuß darauf."]
+	quest.149C12B5C25760B9.quest_desc: ["Schwarzer Himmel und Rauch: die Welt der Harkonnen. Das Terminal der Gilde dort zeigt den Weg: Betretet eines der Gebäude."]
 	quest.149C12B5C25760B9.title: "Giedi Primus"
 	quest.1570CE2C1357D96B.quest_desc: ["Zähle das Gewürz, bevor es andere tun. Wird ein Ernter gemeldet, bleib eine Minute bei ihm, ohne die Mannschaft anzugreifen."]
 	quest.1570CE2C1357D96B.title: "Das Auge des Imperators"
@@ -176,13 +176,13 @@
 	quest.3FB368E30F84EE99.title: "Auftrag: Kaiserliche Abgabe"
 	quest.4090B42DAB67E5A2.quest_desc: ["Wiederholbarer Auftrag: Jede Spice-Fracht, die den Planeten verlässt, bringt Materialien vom Imperium."]
 	quest.4090B42DAB67E5A2.title: "Interstellarer Export"
-	quest.4106348254AC6E83.quest_desc: ["Der Anzug bereitet das Körperwasser wieder auf, und ohne ihn tötet die offene Wüste bei Tag. Spice und zwei Fäden ergeben vier Plastikfasern, und Kakteen ergeben Fäden. Ein ganzer Anzug braucht 24 Fasern."]
+	quest.4106348254AC6E83.quest_desc: ["Der Anzug bereitet das Körperwasser wieder auf, und ohne ihn tötet die offene Wüste bei Tag. Spice und zwei Fäden ergeben vier Plastikfasern, und Kakteen ergeben Fäden. Ein ganzer Anzug braucht 24 Fasern. Der erste vollständige Anzug öffnet auch die freie Passage deines Hauses."]
 	quest.4106348254AC6E83.title: "Destillanzug"
 	quest.425BB8760A4BAAF3.quest_desc: ["Führe fünf Befehle aus. Dein Haus zählt nun auf dich, und seine Rivalen kennen deinen Namen."]
 	quest.425BB8760A4BAAF3.title: "Die rechte Hand"
 	quest.42BE5D6AA8624856.quest_desc: ["Kaktus und toter Busch ergeben getrockneten Seetang, Seetangblöcke ergeben Reifen. Bring vier in die Werkstatt, der Schmied legt einen Präzisionsmechanismus dazu."]
 	quest.42BE5D6AA8624856.title: "Gummi aus der Wüste"
-	quest.42FCBD586FCA80AC.quest_desc: ["Besucht das Lager eines Verbündeten: Der Hauptmann teilt Wasser und Rationen. Hakt dies nach dem Besuch ab."]
+	quest.42FCBD586FCA80AC.quest_desc: ["Besucht das Lager eines Verbündeten: Der Hauptmann teilt Wasser und Rationen. Die Quest ist mit eurem Besuch erfüllt."]
 	quest.42FCBD586FCA80AC.title: "Freunde in der Wüste"
 	quest.43AB77D6BD67D68D.quest_desc: ["Eine Nadel am Hals und die Hand in der Kiste: Seid ihr Mensch? Haltet die Giftnadel ohne zu zucken."]
 	quest.43AB77D6BD67D68D.title: "Die Prüfung"
@@ -220,9 +220,9 @@
 	quest.5150DF55B07BFDEB.title: "Gegenschlag gegen den Baron"
 	quest.51565A6BAA8BEAD1.quest_desc: ["Wiederholbar. Die Überlebenden brauchen Mittel: Liefert Gewürz für Solari."]
 	quest.51565A6BAA8BEAD1.title: "Auftrag: Gewürz für das Haus"
-	quest.51A2472A4034B7E4.quest_desc: ["Leder und Faden ergeben eine Flügelmembran. Springen steigt, Sprinten sinkt. Er fliegt über Arrakis, nie zwischen den Welten: Dafür gibt es die Gilde."]
+	quest.51A2472A4034B7E4.quest_desc: ["Leder und Faden ergeben eine Flügelmembran. Springen steigt, Sprinten sinkt. Er fliegt über Arrakis, nie zwischen den Welten: Dafür gibt es die Gilde. Der Ornithopter-Bauplan kommt ins Handwerksfeld und bleibt erhalten."]
 	quest.51A2472A4034B7E4.title: "Der Ornithopter"
-	quest.5221E0609FC927F2.quest_desc: ["Schaltet intelligente Propeller und den Physik-Assembler frei. Wende den Bauplan mit einem Create-Deployer auf einen Propeller oder einen Präzisionsmechanismus an: Der Bauplan wird nicht verbraucht."]
+	quest.5221E0609FC927F2.quest_desc: ["Schaltet intelligente Propeller und den Physik-Assembler frei. Wende den Bauplan mit einem Create-Deployer auf einen Propeller oder einen Präzisionsmechanismus an: Der Bauplan wird nicht verbraucht. Schmuggler verkaufen ihn an alle, denen sie trauen (Ruf 25)."]
 	quest.5221E0609FC927F2.title: "Bauplan: Ornithopter"
 	quest.522E67C6FC49A3AF.quest_desc: ["Zeigt den Kapitänen eine volle Börse. Sie folgen nur dem, der zahlen kann."]
 	quest.522E67C6FC49A3AF.title: "Der verborgene Schatz"
@@ -250,7 +250,7 @@
 	quest.5A6784D946DCEEBC.title: "Giedi Primus"
 	quest.5EC0F7929B428790.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
 	quest.5EC0F7929B428790.title: "Der erste Befehl"
-	quest.602E083BF31E7A25.quest_desc: ["Spice treibt das gesamte Imperium an."]
+	quest.602E083BF31E7A25.quest_desc: ["Spice treibt das gesamte Imperium an. Drei Spice und eine Kohle in einem beheizten Mixer ergeben vier. Karawanen verkaufen den Lohenbrenner."]
 	quest.602E083BF31E7A25.title: "Spice-Treibstoff"
 	quest.61923CE29F455CF7.quest_desc: ["Die Prüfung der Fremen: Stelle einen Thumper auf, warte auf den Maker, setze die Haken und reite 300 Blöcke, ohne loszulassen. In einem Sietch belohnt der Wurmmeister jene, die die Fremen achten."]
 	quest.61923CE29F455CF7.title: "Shai-Hulud reiten"
@@ -274,7 +274,7 @@
 	quest.6A05E5321C3EEB75.title: "Auftrag: Wasser für den Sietch"
 	quest.6A6B31FE0A4075C8.quest_desc: ["Hinter dem Thron steht immer eine Schwester. Reise vom Raumhafen nach Kaitain und berichte, was Arrakis verbirgt."]
 	quest.6A6B31FE0A4075C8.title: "Die Wahrsagerin des Throns"
-	quest.6B54F8183AA8A2CA.quest_desc: ["Schaltet das Schneidrad und das Bohrlager frei (Deployer an einem Bohrer oder einem mechanischen Lager)."]
+	quest.6B54F8183AA8A2CA.quest_desc: ["Schaltet das Schneidrad und das Bohrlager frei (Deployer an einem Bohrer oder einem mechanischen Lager). Auch wer eine Erntemaschine erobert, erhält ihn."]
 	quest.6B54F8183AA8A2CA.title: "Bauplan: Erntemaschine"
 	quest.6BA6F925F3DA7668.quest_desc: ["Stellt die erste Truhe des Teams auf. Hier ist eure Basis: Lagert Wasser, Eisen und Gewürz und baut darum herum."]
 	quest.6BA6F925F3DA7668.title: "Das erste Versteck"
@@ -320,7 +320,7 @@
 	quest.783D684761EC5511.title: "Wurmzähne"
 	quest.78DC9B6156FDF7CD.quest_desc: ["Ein Ernter der Harkonnen füllt seinen Laderaum für dich. Warte, bis die Ladung wächst, besiege den Hauptmann und verschwinde mit dem Gewürz vor dem Wurm."]
 	quest.78DC9B6156FDF7CD.title: "Niemandes Fracht"
-	quest.794853A4E5854B35.quest_desc: ["Eine Spice-Eruption zieht stets den Wurm an. Ein Späher, einige Sammler, und weg, bevor er eintrifft."]
+	quest.794853A4E5854B35.quest_desc: ["Eine Spice-Eruption zieht stets den Wurm an. Ein Späher, einige Sammler, und weg, bevor er eintrifft. Diese erste Ernte öffnet die Passagen der Gilde zu anderen Welten."]
 	quest.794853A4E5854B35.title: "Erste Ernte"
 	quest.796F2F3377672667.quest_desc: ["Wie Paul und Jessica: Flieh per Ornithopter in die Tiefwüste und schließe dich den Fremen an."]
 	quest.796F2F3377672667.title: "Flucht in die Wüste"

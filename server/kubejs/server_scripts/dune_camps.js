@@ -402,6 +402,9 @@ EntityEvents.beforeHurt(e => {
     campAssaillants(tireur.server, c).forEach(q => q.tell(TR('camp.reinforced', TR('faction.' + c.f)).color(DUNE_CAMPS[c.f].color)))
 })
 
+// Custom tasks of chapter c08 (tools/build_quests.py)
+const CAMP_TASKS = { broken: '3FE0805E7BE35489', visited: '6FBB05D4B720D00B' }
+
 // The captain falls (or the Reverend Mother): the camp is broken
 EntityEvents.death(e => {
   const ent = e.entity
@@ -421,6 +424,7 @@ EntityEvents.death(e => {
     const mine = getFaction(q)
     DUNE_CAMPS[f].reward.forEach(o => s.runCommandSilent(`give ${q.username} ${o[0]} ${o[1]}`))
     s.runCommandSilent(`xp add ${q.username} 5 levels`)
+    s.runCommandSilent(`ftbquests change_progress ${q.username} complete ${CAMP_TASKS.broken}`)
     if (mine != '' && DUNE_SIDES[f].enemies.indexOf(mine) >= 0) { let m = {}; m[mine] = 5; addReps(q, m, 'camp_destroyed') }
     q.tell(TR('camp.broken', TR('faction.' + f)).color('gold'))
     musicMoment(q, 'victory')
@@ -444,6 +448,7 @@ ItemEvents.entityInteracted(e => {
   const s = p.server
   ;['minecraft:bread 8', 'dune:literjon 1', 'dune:solari 6'].forEach(o => s.runCommandSilent(`give ${p.username} ${o}`))
   if (soeurs) s.runCommandSilent(`effect give ${p.username} minecraft:regeneration 30 1`)
+  s.runCommandSilent(`ftbquests change_progress ${p.username} complete ${CAMP_TASKS.visited}`)
   p.tell(TR(soeurs ? 'camp.blessing' : 'camp.rations').color(DUNE_CAMPS[f].color))
 })
 

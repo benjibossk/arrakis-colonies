@@ -115,7 +115,7 @@
  ],
  "c01/suit": [
   "Filtrfrak",
-  "Kombinezon odzyskuje wodę z ciała, a bez niego otwarta pustynia zabija za dnia. Przyprawa i dwie nici dają cztery włókna plastikowe, a kaktus daje nić. Pełny kombinezon wymaga 24 włókien."
+  "Kombinezon odzyskuje wodę z ciała, a bez niego otwarta pustynia zabija za dnia. Przyprawa i dwie nici dają cztery włókna plastikowe, a kaktus daje nić. Pełny kombinezon wymaga 24 włókien. Pierwszy pełny strój otwiera też darmowy przelot twojego Rodu."
  ],
  "c02": "Pierwszy obóz",
  "c02/alloy": [
@@ -162,11 +162,11 @@
  ],
  "c04/spice": [
   "Pierwsze żniwa",
-  "Wyrzut przyprawy zawsze przyciąga czerwia. Czujka, kilku zbieraczy i szybki odwrót, zanim się pojawi."
+  "Wyrzut przyprawy zawsze przyciąga czerwia. Czujka, kilku zbieraczy i szybki odwrót, zanim się pojawi. Te pierwsze zbiory otwierają przeloty Gildii na inne światy."
  ],
  "c04/fuel": [
   "Paliwo z przyprawy",
-  "Przyprawa napędza całe Imperium."
+  "Przyprawa napędza całe Imperium. Trzy przyprawy i jeden węgiel w podgrzewanym mikserze dają cztery. Karawany sprzedają palnik płomyka."
  ],
  "c04/teeth": [
   "Zęby czerwia",
@@ -183,11 +183,11 @@
  ],
  "c045/s_orni": [
   "Schemat: ornitopter",
-  "Odblokowuje inteligentne śmigła i montażownię fizyczną. Zastosuj schemat deployerem z Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany."
+  "Odblokowuje inteligentne śmigła i montażownię fizyczną. Zastosuj schemat deployerem z Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany. Przemytnicy sprzedają go tym, którym ufają (reputacja 25)."
  ],
  "c045/s_harv": [
   "Schemat: żniwiarka",
-  "Odblokowuje tarczę tnącą i łożysko wiertnicze (deployer na wiertle lub łożysku mechanicznym)."
+  "Odblokowuje tarczę tnącą i łożysko wiertnicze (deployer na wiertle lub łożysku mechanicznym). Daje go też przejęcie żniwiarki."
  ],
  "c045/s_carry": [
   "Schemat: carryall",
@@ -503,11 +503,11 @@
  ],
  "c08/clear": [
   "Rozbić obóz",
-  "Wybierzcie wrogi obóz, pokonajcie straż i kapitana, a potem go złupcie. Odhaczcie, gdy obóz padnie."
+  "Wybierzcie wrogi obóz, pokonajcie straż i kapitana, a potem go złupcie. Zadanie zalicza się, gdy padnie kapitan."
  ],
  "c08/envoys": [
   "Przyjaciele na pustyni",
-  "Odwiedźcie obóz sojusznika: kapitan dzieli się wodą i racjami. Odhaczcie po wizycie."
+  "Odwiedźcie obóz sojusznika: kapitan dzieli się wodą i racjami. Zadanie zalicza się po wizycie."
  ],
  "c09": "Inne światy",
  "c09/depart": [
@@ -516,11 +516,11 @@
  ],
  "c09/caladan": [
   "Kaladan",
-  "Deszcz, morze i zielone klify: dom, który opuścili Atreidzi. Postawcie tam stopę."
+  "Deszcz, morze i zielone klify: dom, który opuścili Atreidzi. Terminal Gildii wskaże tam drogę: wejdź do jednego z budynków."
  ],
  "c09/giedi": [
   "Giedi Prime",
-  "Czarne niebo i dym: świat Harkonnenów. Postawcie tam stopę."
+  "Czarne niebo i dym: świat Harkonnenów. Terminal Gildii wskaże tam drogę: wejdź do jednego z budynków."
  ],
  "c09/home": [
   "Powrót na Diunę",
@@ -555,7 +555,7 @@
  ],
  "c11/ornithopter": [
   "Ornitopter",
-  "Skóra i nić dają błonę skrzydła. Skok wznosi, sprint obniża. Lata nad Arrakis, nigdy między światami: od tego jest Gildia."
+  "Skóra i nić dają błonę skrzydła. Skok wznosi, sprint obniża. Lata nad Arrakis, nigdy między światami: od tego jest Gildia. Schemat ornitoptera wkłada się do siatki rzemieślniczej i nie znika."
  ],
  "cf_fremen/subtitle": "Historia: Fremeni. Przyjaciele mogą pomóc.",
  "cf_atreides/subtitle": "Historia: Ród Atreidów. Przyjaciele mogą pomóc.",

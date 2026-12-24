@@ -67,7 +67,9 @@
   "dune.oath.atreides": "雷托公爵在阿拉肯迎接你。荣誉先于香料。",
   "dune.oath.harkonnen": "弗拉基米尔·哈克南男爵在卡塔格接见你。沙漠将会流血。",
   "dune.why.camp_soldier": "哈克南士兵被击杀",
-  "dune.why.patrol_fremen": "弗雷曼巡逻队",  "dune.why.brigand": "剿灭匪徒",  "dune.why.harkonnen": "击杀哈克南",
+  "dune.why.patrol_fremen": "弗雷曼巡逻队",
+  "dune.why.brigand": "剿灭匪徒",
+  "dune.why.harkonnen": "击杀哈克南",
   "dune.why.sardaukar": "击杀萨多卡",
   "dune.why.fremen_murdered": "谋杀弗雷曼人",
   "dune.why.atreides_murdered": "谋杀阿崔迪",
@@ -637,5 +639,6 @@
   "dune.war.honour": "%s向效力者致敬：64索拉里和64香料。",
   "dune.story.step": "%s的故事向前推进，其目标推进了%s点。",
   "dune.story.trance": "香料让你睁开双眼。五分钟内不要入睡，活下去。",
-  "dune.story.trance_lost": "迷醉中断了。入夜时再吃一份香料口粮重试。"
+  "dune.story.trance_lost": "迷醉中断了。入夜时再吃一份香料口粮重试。",
+  "dune.harvest.schematic": "你在机组的物品中找到了采集机的图纸。"
 }

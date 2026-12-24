@@ -67,7 +67,9 @@
   "dune.oath.atreides": "レト公爵がアラキーンであなたを迎える。スパイスよりも名誉を。",
   "dune.oath.harkonnen": "ウラディミール・ハルコンネン男爵がカルタグであなたを迎える。砂漠は血を流すだろう。",
   "dune.why.camp_soldier": "ハルコンネン兵を討伐",
-  "dune.why.patrol_fremen": "フレメンの巡回隊",  "dune.why.brigand": "賊の討伐",  "dune.why.harkonnen": "ハルコンネンを討伐",
+  "dune.why.patrol_fremen": "フレメンの巡回隊",
+  "dune.why.brigand": "賊の討伐",
+  "dune.why.harkonnen": "ハルコンネンを討伐",
   "dune.why.sardaukar": "サルダウカーを討伐",
   "dune.why.fremen_murdered": "フレメンを殺害",
   "dune.why.atreides_murdered": "アトレイデスを殺害",
@@ -637,5 +639,6 @@
   "dune.war.honour": "%sは仕えた者を称える：64ソラリとスパイス64。",
   "dune.story.step": "%sの物語が進んだ。目的が%sポイント前進した。",
   "dune.story.trance": "スパイスが目を開かせる。五分間、眠らずに生き延びよ。",
-  "dune.story.trance_lost": "恍惚は途切れた。日暮れにもう一度スパイス入りの糧食を食べて挑もう。"
+  "dune.story.trance_lost": "恍惚は途切れた。日暮れにもう一度スパイス入りの糧食を食べて挑もう。",
+  "dune.harvest.schematic": "乗員の荷物からハーベスターの設計図を見つけました。"
 }

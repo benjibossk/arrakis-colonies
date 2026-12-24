@@ -67,7 +67,9 @@
   "dune.oath.atreides": "Herzog Leto empfängt dich in Arrakeen. Ehre vor Spice.",
   "dune.oath.harkonnen": "Baron Vladimir Harkonnen empfängt dich in Carthag. Die Wüste wird bluten.",
   "dune.why.camp_soldier": "Harkonnen-Soldat erschlagen",
-  "dune.why.patrol_fremen": "Fremen-Patrouille",  "dune.why.brigand": "Räuber bekämpft",  "dune.why.harkonnen": "Harkonnen getötet",
+  "dune.why.patrol_fremen": "Fremen-Patrouille",
+  "dune.why.brigand": "Räuber bekämpft",
+  "dune.why.harkonnen": "Harkonnen getötet",
   "dune.why.sardaukar": "Sardaukar getötet",
   "dune.why.fremen_murdered": "Fremen ermordet",
   "dune.why.atreides_murdered": "Atreides ermordet",
@@ -637,5 +639,6 @@
   "dune.war.honour": "%s: Ehre für alle, die gedient haben – 64 Solari und 64 Spice.",
   "dune.story.step": "%s: Die Geschichte geht voran. Fortschritt zum Ziel: %s Punkte.",
   "dune.story.trance": "Das Gewürz öffnet dir die Augen. Bleib fünf Minuten wach und am Leben.",
-  "dune.story.trance_lost": "Die Trance ist gebrochen. Iss bei Einbruch der Nacht eine weitere Gewürzration, um es erneut zu versuchen."
+  "dune.story.trance_lost": "Die Trance ist gebrochen. Iss bei Einbruch der Nacht eine weitere Gewürzration, um es erneut zu versuchen.",
+  "dune.harvest.schematic": "In den Sachen der Besatzung findest du den Bauplan der Erntemaschine."
 }

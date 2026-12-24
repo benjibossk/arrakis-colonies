@@ -35,9 +35,13 @@
   "dune.voyage.port.failed": "Port kosmiczny jest niedostępny. Powiadom operatora.",
   "dune.voyage.port.at": "Port kosmiczny %s: %s %s %s",
   "dune.voyage.protected": "Port kosmiczny należy do Gildii.",
-  "dune.voyage.home.offer": "Twój Ród oferuje ci jeden darmowy przelot. Cel: %s. Skorzystaj teraz lub później, z terminalu portu kosmicznego.",
+  "dune.voyage.home.offer": "Twój Ród oferuje ci jeden darmowy przelot w obie strony. Cel: %s. Użyj go teraz lub później, w terminalu kosmoportu.",
   "dune.voyage.home.button": "[Darmowy przelot: %s, jeden raz]",
   "dune.voyage.home.start": "Przelot, cel: %s, za %s s. Unikaj walki. /dune_voyage cancel, aby anulować.",
   "dune.voyage.home.wait": "Przelot: %s s",
-  "dune.voyage.home.none": "Brak darmowego przelotu: twój Ród nie ma innego świata albo przelot został już wykorzystany."
+  "dune.voyage.home.none": "Brak darmowego przelotu: twój Ród nie ma innego świata albo przelot został już wykorzystany.",
+  "dune.voyage.locked": "Gildia nie sprzeda ci jeszcze przelotu. Zbierz z drużyną pierwszą przyprawę albo zdobądź %s reputacji u dowolnego Rodu.",
+  "dune.voyage.opened": "Gildia sprzedaje ci teraz przeloty na inne światy, w terminalu kosmoportu.",
+  "dune.voyage.home.later": "Twój Ród trzyma dla ciebie darmowy przelot w obie strony. Cel: %s. Otworzy się, gdy twoja drużyna zdobędzie pierwszy filtrfrak.",
+  "dune.voyage.place": "Najbliższe miejsce na mapie Gildii: %s, %s"
 }

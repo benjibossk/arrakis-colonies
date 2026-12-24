@@ -115,7 +115,7 @@
  ],
  "c01/suit": [
   "Tuta distillante",
-  "La tuta ricicla l'acqua del corpo, e senza di essa il deserto aperto uccide di giorno. Spezia e due fili danno quattro fibre plastiche, e il cactus dà filo. Una tuta completa richiede 24 fibre."
+  "La tuta ricicla l'acqua del corpo, e senza di essa il deserto aperto uccide di giorno. Spezia e due fili danno quattro fibre plastiche, e il cactus dà filo. Una tuta completa richiede 24 fibre. La prima tuta completa apre anche il passaggio gratuito della tua Casa."
  ],
  "c02": "Il primo accampamento",
  "c02/alloy": [
@@ -162,11 +162,11 @@
  ],
  "c04/spice": [
   "Primo raccolto",
-  "Un'eruzione di spezia attira sempre il verme. Una vedetta, qualche raccoglitore, e andate via prima che arrivi."
+  "Un'eruzione di spezia attira sempre il verme. Una vedetta, qualche raccoglitore, e andate via prima che arrivi. Questo primo raccolto apre i passaggi della Gilda verso altri mondi."
  ],
  "c04/fuel": [
   "Carburante di spezia",
-  "La spezia alimenta l'intero Imperium."
+  "La spezia alimenta l'intero Imperium. Tre spezie e un carbone in un miscelatore riscaldato ne danno quattro. Le carovane vendono il bruciatore di blaze."
  ],
  "c04/teeth": [
   "Denti del verme",
@@ -183,11 +183,11 @@
  ],
  "c045/s_orni": [
   "Schema: ornitottero",
-  "Sblocca le eliche intelligenti e l'assemblatore fisico. Applica lo schema con un deployer Create su un'elica o su un meccanismo di precisione: lo schema non viene consumato."
+  "Sblocca le eliche intelligenti e l'assemblatore fisico. Applica lo schema con un deployer Create su un'elica o su un meccanismo di precisione: lo schema non viene consumato. I contrabbandieri lo vendono a chi ha la loro fiducia (reputazione 25)."
  ],
  "c045/s_harv": [
   "Schema: mietitrebbia",
-  "Sblocca la ruota da taglio e il cuscinetto per trivella (deployer su una trivella o su un cuscinetto meccanico)."
+  "Sblocca la ruota da taglio e il cuscinetto per trivella (deployer su una trivella o su un cuscinetto meccanico). Anche catturare una mietitrice lo dà."
  ],
  "c045/s_carry": [
   "Schema: carryall",
@@ -503,11 +503,11 @@
  ],
  "c08/clear": [
   "Sfondare un accampamento",
-  "Scegliete un accampamento nemico, sconfiggete guardie e capitano e saccheggiatelo. Spuntate quando è caduto."
+  "Scegliete un accampamento nemico, sconfiggete guardie e capitano e saccheggiatelo. La missione si completa quando cade il capitano."
  ],
  "c08/envoys": [
   "Amici nel deserto",
-  "Visitate l'accampamento di un alleato: il capitano divide acqua e razioni. Spuntate dopo la visita."
+  "Visitate l'accampamento di un alleato: il capitano divide acqua e razioni. La missione si completa con la tua visita."
  ],
  "c09": "Altri mondi",
  "c09/depart": [
@@ -516,11 +516,11 @@
  ],
  "c09/caladan": [
   "Caladan",
-  "Pioggia, mare e scogliere verdi: la casa lasciata dagli Atreides. Metteteci piede."
+  "Pioggia, mare e scogliere verdi: la casa lasciata dagli Atreides. Là il terminale della Gilda indica la via: entra in uno dei suoi edifici."
  ],
  "c09/giedi": [
   "Giedi Primo",
-  "Cielo nero e fumo: il mondo degli Harkonnen. Metteteci piede."
+  "Cielo nero e fumo: il mondo degli Harkonnen. Là il terminale della Gilda indica la via: entra in uno dei suoi edifici."
  ],
  "c09/home": [
   "Ritorno a Dune",
@@ -555,7 +555,7 @@
  ],
  "c11/ornithopter": [
   "L'ornitottero",
-  "Cuoio e filo danno una membrana alare. Salto per salire, corsa per scendere. Vola su Arrakis, mai tra i mondi: per quello c'è la Gilda."
+  "Cuoio e filo danno una membrana alare. Salto per salire, corsa per scendere. Vola su Arrakis, mai tra i mondi: per quello c'è la Gilda. Lo schema dell'ornitottero va nella griglia di fabbricazione e resta tuo."
  ],
  "cf_fremen/subtitle": "Storia: Fremen. I tuoi amici possono aiutare.",
  "cf_atreides/subtitle": "Storia: Casa Atreides. I tuoi amici possono aiutare.",

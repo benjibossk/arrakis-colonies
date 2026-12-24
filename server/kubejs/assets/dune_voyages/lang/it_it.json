@@ -35,9 +35,13 @@
   "dune.voyage.port.failed": "Lo spazioporto non è disponibile. Avvisa un operatore.",
   "dune.voyage.port.at": "Spazioporto di %s: %s %s %s",
   "dune.voyage.protected": "Lo spazioporto appartiene alla Gilda.",
-  "dune.voyage.home.offer": "La tua Casa ti offre un passaggio gratuito per %s. Usalo ora o più tardi, dal terminale dello spazioporto.",
+  "dune.voyage.home.offer": "La tua Casa ti offre un passaggio gratuito di andata e ritorno. Destinazione: %s. Usalo ora o più tardi, al terminale dello spazioporto.",
   "dune.voyage.home.button": "[Passaggio gratuito per %s, una sola volta]",
   "dune.voyage.home.start": "Passaggio per %s tra %s s. Evita il combattimento. /dune_voyage cancel per annullare.",
   "dune.voyage.home.wait": "Passaggio: %s s",
-  "dune.voyage.home.none": "Nessun passaggio gratuito: la tua Casa non ha un altro mondo, o lo hai già usato."
+  "dune.voyage.home.none": "Nessun passaggio gratuito: la tua Casa non ha un altro mondo, o lo hai già usato.",
+  "dune.voyage.locked": "La Gilda non ti vende ancora passaggi. Fai il tuo primo raccolto di spezia con la squadra, o raggiungi %s di reputazione con una Casa qualsiasi.",
+  "dune.voyage.opened": "La Gilda ora ti vende passaggi per altri mondi, al terminale dello spazioporto.",
+  "dune.voyage.home.later": "La tua Casa ti riserva un passaggio gratuito di andata e ritorno. Destinazione: %s. Si apre quando la tua squadra ha la prima tuta distillante.",
+  "dune.voyage.place": "Luogo più vicino sulla carta della Gilda: %s, %s"
 }

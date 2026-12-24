@@ -35,9 +35,13 @@
   "dune.voyage.port.failed": "El puerto espacial no está disponible. Avisa a un operador.",
   "dune.voyage.port.at": "Puerto espacial de %s: %s %s %s",
   "dune.voyage.protected": "El puerto espacial pertenece a la Cofradía.",
-  "dune.voyage.home.offer": "Tu Casa te ofrece un pasaje gratuito a %s. Úsalo ahora o más tarde, desde el terminal del espaciopuerto.",
+  "dune.voyage.home.offer": "Tu Casa te ofrece un pasaje gratis de ida y vuelta. Destino: %s. Úsalo ahora o más tarde, en la terminal del puerto espacial.",
   "dune.voyage.home.button": "[Pasaje gratuito a %s, una sola vez]",
   "dune.voyage.home.start": "Pasaje a %s en %s s. Evita el combate. /dune_voyage cancel para cancelar.",
   "dune.voyage.home.wait": "Pasaje: %s s",
-  "dune.voyage.home.none": "No hay pasaje gratuito: tu Casa no tiene otro mundo o ya lo has usado."
+  "dune.voyage.home.none": "No hay pasaje gratuito: tu Casa no tiene otro mundo o ya lo has usado.",
+  "dune.voyage.locked": "La Cofradía aún no te vende pasajes. Consigue tu primera cosecha de especia con tu equipo, o alcanza %s de reputación con cualquier Casa.",
+  "dune.voyage.opened": "La Cofradía ya te vende pasajes a otros mundos, en la terminal del puerto espacial.",
+  "dune.voyage.home.later": "Tu Casa te reserva un pasaje gratis de ida y vuelta. Destino: %s. Se abre cuando tu equipo tenga su primer destiltraje.",
+  "dune.voyage.place": "Lugar más cercano en la carta de la Cofradía: %s, %s"
 }
