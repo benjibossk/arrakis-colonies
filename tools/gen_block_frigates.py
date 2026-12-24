@@ -7,7 +7,7 @@ A station is a seat with a free cell in front of it and a brass casing under tha
 Every ship is checked before it is written (see `check`); any fault stops the script with an error.
 Block ids are compared with the jars when DUNE_CLIENT_DIR is set (client folder, only read).
 Usage: python tools/gen_block_frigates.py [output directory] [--only name,name] [--plan F] [--json file]"""
-import sys, os, re, io, json, glob, zipfile, collections, structlib
+import sys, os, re, io, json, glob, zipfile, zlib, collections, structlib
 import numpy as np
 from voxkit import *
 M = 'minecraft:'; C = 'create:'; D = 'createdeco:'
@@ -573,7 +573,78 @@ def corrino():
     return v
 
 
-SHIPS = collections.OrderedDict(shuttle=shuttle, atreides=atreides, harkonnen=harkonnen, corrino=corrino)
+# ================================================================ smugglers ================================================================
+def cbox(x1, y1, z1, x2, y2, z2, c=1.6):
+    """Box with its four long edges cut off (corners given as for `box`)."""
+    X0, Y0, hx, hy = (x1 + x2) / 2, (y1 + y2) / 2, (x2 - x1) / 2, (y2 - y1) / 2; b = box(x1, y1, z1, x2, y2, z2)
+    return lambda X, Y, Z: np.maximum(b(X, Y, Z), (np.abs(X - X0) + np.abs(Y - Y0) - (hx + hy - c)) / 1.4)
+def smugglers():
+    """Smugglers' freighter: unequal modules bolted on a corridor, off-centre cockpit, two engines that do not match."""
+    F = 4; v = Ship('block_frigate_smugglers', [4, 8], 7000)
+    RUST = fam(C + 'polished_cut_scoria'); B = (-16, 0, -30, 18, 20, 30)
+    def module(f, fm, patch=None):
+        def pal(x, y, z):
+            h = zlib.crc32(f'{x // 3},{y // 3},{z // 4}'.encode()) % 9
+            return patch if patch and h == 0 else fm
+        v.sculpt(f, B, pal, shell=1.0)
+    module(cyl('z', 8.5, 8.2, 4.6, 5, 21), DARK, TILE); v.paint(lambda x, y, z, out: XCOPPER if z in (9, 10, 14, 15, 19, 20) else None)                                            # main engine
+    module(cyl('z', -7, 7.5, 3.1, 14, 22), COPPER, DRIP)                                               # salvaged engine
+    module(cbox(2, 3, -7, 13, 12, 7, 2), DRIP, OCH)                                                    # hold
+    module(cbox(-11, 3, -9, -1, 9, 3, 1.4), XCOPPER, RUST)                                           # quarters
+    module(inter(cbox(-11, 3, -24, -2, 9.4, -10, 1.6), plane(0, 1.2, -1, 32), plane(0, -1, -1.2, 24.6)), DRIP, RUST)  # cockpit
+    module(inter(cbox(3, 3, -21, 8, 9, -6, 1.2), plane(0, 1, -1, 28)), RUST, XCOPPER)                  # gun prong
+    module(cbox(-2, 3, -14, 3, 9, 18, .8), TUFF, RUST)                                                 # corridor
+    v.sculpt(inter(ell(.5, 10, .5, 3.6, 3.9, 3.6), plane(0, -1, 0, -8)), B, lambda x, y, z: (M + 'orange_stained_glass',) * 3 if y > 8 else RUST, shell=1.0)
+    for x in range(-11, -2):                                                                          # open cargo deck
+        for z in range(3, 15):
+            if v.get(x, F, z) is None or z > 3: v.set(x, F, z, D + 'industrial_iron_sheet_metal'); v.set(x, F - 1, z, RUST[0]) if x in (-11, -7, -3) or z in (4, 14) else None
+    v.deck(F, TBRICK[0], RUST[0], h=3)
+    for x in range(-11, -2):
+        for z in range(3, 15):
+            for y in range(5, 9): v.set(x, y, z, AIR)
+            if x == -11 or z == 14: v.set(x, 5, z, D + 'industrial_iron_bars')
+    def door(x1, x2, z1, z2):
+        for x in range(x1, x2 + 1):
+            for z in range(z1, z2 + 1):
+                for y in (5, 6, 7): v.set(x, y, z, AIR)
+                v.set(x, F, z, TBRICK[0])
+    door(-4, -2, -14, -12); door(-3, -2, -4, -2); door(2, 3, -1, 1); door(-3, -2, 8, 10); door(5, 5, -8, -6); door(7, 9, 6, 7)
+    for z in range(-15, -10):                                                                         # collar over the cockpit door
+        for x in (-4, -3, -2):
+            if v.get(x, 8, z) in (None, AIR): v.set(x, 8, z, RUST[0])
+    v.ramp(0, F, -14, 'north', 1, TUFF, RUST[0], M + 'mud_brick_wall')
+    v.open = [(-3, 3, 0, 8, -22, -14), (-12, -2, 4, 9, 3, 15)]
+    for a, c in ((-2, 0), (2, 0), (0, -2), (0, 2)): v.set(a, 11, c, AIR)                              # head room round the roof gun
+    # stations
+    G = M + 'orange_stained_glass'
+    for x in range(-9, -3):
+        for y in (6, 7): v.bore(x, y, -40, 'south', G, 4)
+    for y in (6, 7): v.bore(5, y, -40, 'south', G, 4)
+    v.station('Pilot', -5, 5, -20, 'north', 'orange', st(RUST, 'south', 'top')); v.station('Copilot', -8, 5, -20, 'north', 'orange', st(RUST, 'south', 'top')); v.station('Captain', -6, 5, -16, 'north', 'brown')
+    v.station('Gunner bow', 5, 5, -17, 'north', 'red')
+    v.ladder(1, 5, 8, 1, 'north', RUST[0]); v.station('Gunner roof', 0, 9, 0, 'north', 'red')
+    v.lights(F, M + 'ochre_froglight', (-8, -5, 0, 5, 8), (-18, -13, -5, 0, 4, 10, 15)); v.lights(8, M + 'ochre_froglight', (0,), (1,))
+    for x, z in ((-8, -14), (6, -12), (-8, 11), (8, 12)): v.leg(x, z, DARK, DARK[0], 1, sym=False)
+    v.store((-9, 5, -7), (-9, 5, -6), *[(x, y, z) for x in (9, 10) for z in (-5, -4) for y in (5, 6)], (11, 5, 4), (11, 5, 3), (10, 5, 4))
+    for z in (-7, -4, -1): v.bed(-7, 5, z, 'east', 'brown')
+    # crates and crane on the open deck
+    for x, z, h in ((-9, 12, 2), (-8, 12, 1), (-9, 11, 1), (-9, 5, 1)):
+        for y in range(5, 5 + h): v.set(x, y, z, OCH[0] if h == 2 else MUD[0])
+    for y in range(5, 13): v.set(-4, y, 13, IRON)
+    for x in range(-12, -4): v.set(x, 12, 13, IRON if x in (-5, -12) else C + 'metal_girder[axis=x,x=true,z=false,top=false,bottom=false]')
+    for y in range(9, 12): v.set(-12, y, 13, M + 'chain[axis=y]')
+    # exhausts
+    for (cx, cy, r, zz) in ((8.5, 8.2, 3.2, 20), (-7, 7.5, 1.8, 21)):
+        for x in range(-12, 14):
+            for y in range(3, 14):
+                if (x + .5 - cx) ** 2 + (y + .5 - cy) ** 2 < r * r and v.get(x, y, zz) not in (None, AIR): v.set(x, y, zz, M + 'shroomlight')
+    for z in range(-26, -20): v.set(4, 8, z, M + 'polished_basalt[axis=z]') if v.get(4, 8, z) is None else None; v.set(6, 8, z, M + 'polished_basalt[axis=z]') if v.get(6, 8, z) is None else None
+    v.set(-9, 10, -14, D + 'industrial_iron_bars'); v.set(-9, 11, -14, D + 'industrial_iron_bars'); v.set(-9, 12, -14, M + 'lightning_rod[facing=up]')
+    v.rooms = [('quarters', -6, 5, -3), ('hold', 7, 5, 0), ('open deck', -6, 5, 9), ('engine corridor', 0, 5, 15), ('engine room', 8, 5, 12)]
+    return v
+
+
+SHIPS = collections.OrderedDict(shuttle=shuttle, atreides=atreides, harkonnen=harkonnen, corrino=corrino, smugglers=smugglers)
 def main(a):
     only = plans = js = None; out = 'server/kubejs/data/dune/structure'; reps = []
     while a:
