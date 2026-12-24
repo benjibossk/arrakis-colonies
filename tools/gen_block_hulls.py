@@ -4,6 +4,7 @@
     dune:block_escape_pod             escape pod of five seats, open on the sand
     dune:block_worm_tractor           worm-catcher tractor, a winch tower between two claws
     dune:block_irulan_ship            Princess Irulan's ship
+    dune:block_thopter_manta          Manta ornithopter, folded wings, twelve troopers
 
 Pictures are private references, only the shapes are described: docs/ships/BLOCK_HULLS.md says what comes from them and what is made up.
 Same conventions, helpers, checks and options as gen_block_flyers.py (brass = control, copper = engine mount, front = north, -z).
@@ -315,5 +316,79 @@ def irulan_ship():
     return v
 
 
-flyers.SHIPS = SHIPS = {'block_harkonnen_transport': harkonnen_transport, 'block_escape_pod': escape_pod, 'block_worm_tractor': worm_tractor, 'block_irulan_ship': irulan_ship}
+def thopter_manta():
+    v = Ship('block_thopter_manta', 'Manta ornithopter, crew of 2 and 12 troopers', 2600, 28)
+    body = hull([(-14, 4.2, 3.9, 7.8, 1.6), (-8, 6, 2.0, 8.4, 1.55), (-4, 6.7, 1, 8.7, 1.55), (9, 7.2, 1, 8.8, 1.55), (13, 5.4, 1, 8.2, 1.5)])
+    hump = hull([(-6, 1.8, 7, 9.2, 1.6), (-2, 4.8, 7, 10.4, 1.5), (5, 4.8, 7, 10.4, 1.5), (9, 2.6, 7, 9.2, 1.6)])
+    def skin(x, y, z):
+        if y >= 9: return BLACK if x == 0 or z == 2 else SAND
+        if y <= 1: return SCORCH
+        if (z + 14) % 7 == 0 or y == 5 and abs(x) > 4 and z % 2: return BLACK
+        return (DEEP, CDEEP, DEEP, TUFF, DEEP)[((z + 14) // 7 * 2 + (y > 5) + (y > 7)) % 5]
+    v.sculpt(union(body, hump), (-8, 1, -15, 8, 11, 13), skin, shell=.95, inside=AIR)
+    inner = lambda y: [(x, z) for (x, q, z), st in v.b.items() if q == y and st == AIR]
+    # hold floor y=1, cockpit floor y=3 one step up
+    for x in range(-4, 5):
+        for z in range(-4, 13):
+            if (x, 1, z) in v.b: v.b[x, 1, z] = SHEET if abs(x) < 2 else SCORCH[0]
+    for x, z in inner(3):
+        if z < -4: v.set(x, 3, z, SHEET)
+    for x, z in inner(2):
+        if z < -4: v.set(x, 2, z, SCORCH[0])
+    v.fill(-3, 2, -4, 3, 2, -4, SCORCH[0]); v.fill(-1, 3, -4, 1, 3, -4, stair(CDEEP, 'north')); v.fill(-1, 2, -3, 1, 2, -3, stair(CDEEP, 'north')); v.sym(2, 3, -4, BLACK[0]); v.sym(2, 4, -4, BARS); v.sym(3, 4, -4, BARS); v.fill(-1, 3, -5, 1, 3, -5, SHEET)
+    for y in range(2, 9): v.sym(2, y, -5, DEEP[0]) if y > 3 else None
+    # --- nose: windscreen between two open forks
+    for (x, y, z), st in list(v.b.items()):
+        if st == AIR or z > -8: continue
+        if y >= 6 and z < -10 and abs(x) < 4: v.b[x, y, z] = BLACK[0] if x == 0 and y > 6 else TINT
+        elif y in (6, 7) and z in (-10, -9) and abs(x) > 4: v.b[x, y, z] = TINT
+    for i in range(12):
+        z = -12 - i
+        for x in (4, 5):
+            v.sym(x, 7 if i < 5 else 6, z, DEEP[0] if i % 4 else CDEEP[0]); v.sym(x, 5, z, BLACK[0]) if i < 9 else None
+            if i in (4, 5, 8): v.sym(x, 6, z, DEEP[0])
+    for x in (4, 5): v.sym(x, 5, -21, stair(BLACK, 'south', 'top')); v.sym(x, 6, -24, slab(DEEP))
+    # --- rear: six-sided opening with a lit frame, long ribbed ramp
+    for y, w in ((2, 2), (3, 2), (4, 2), (5, 2), (6, 2)): v.fill(-w, y, 12, w, y, 12, AIR)
+    for (x, y, z), st in list(v.b.items()):
+        if z == 12 and st != AIR and 1 < y < 8 and abs(x) < 5: v.b[x, y, z] = OCH[0] if abs(x) == 3 and y in (3, 5) else SCORCH[0]
+    tailramp(v, 1, 1, 13, DEEP, CDEEP, BLACK)
+    v.sym(2, 1, 13, BLACK[0]); v.sym(2, 0, 13, BLACK[0]); v.sym(2, 0, 14, stair(BLACK, 'north')); v.sym(2, 2, 13, AMBER)
+    # --- round engines on the flanks, the wing roots behind them
+    for cx, cy, r, z1, z2 in ((8, 6, 2.3, 2, 9), (7, 3, 1.6, 4, 8)):
+        for x in range(cx - 3, cx + 4):
+            for y in range(cy - 3, cy + 4):
+                if np.hypot(x - cx, y - cy) > r: continue
+                for z in range(z1, z2 + 1):
+                    if v.b.get((x, y, z)) is not None: continue
+                    edge = np.hypot(x - cx, y - cy) > r - 1
+                    v.sym(x, y, z, (BLACK if z in (z1, z2) else SCORCH if z % 2 else CDEEP)[0] if edge or z in (z1, z2) else AIR)
+    for z in range(3, 9):
+        for y in range(2, 8):
+            if (7, y, z) not in v.b: v.sym(7, y, z, BLACK[0])
+    v.sym(8, 6, 9, IRON); v.sym(7, 3, 8, IRON)
+    v.mount('wing engine, left', -8, 6, 2); v.mount('wing engine, right', 8, 6, 2)
+    for i, (x, y, L, sw, ri) in enumerate(((8, 8, 17, .30, .13), (10, 6, 18, .52, .05), (9, 4, 15, .42, -.04))):
+        v.sym(x, y, 9, IRON)
+        v.pair(f'wing_{i + 1}', blade(x, y + (.5 if i < 2 else 0), 10, L, sw, ri, DEEP, BLACK, wide=3, arm=4, along='z', tip=SCORCH), [(x, y, 9)])
+    # --- crew and hold
+    v.station('pilot', -1, 4, -10, 'black'); v.control('steering wheel', -1, 4, -11)
+    v.station('copilot', 1, 4, -10, 'black'); v.control('throttle lever', 1, 4, -11)
+    v.set(3, 4, -8, M + 'barrel[facing=up]'); v.set(-3, 4, -8, IRON); v.set(-3, 5, -8, M + 'lever[face=floor,facing=north]')
+    for i, z in enumerate(range(-2, 9, 2)):
+        for s, n in ((-1, 'left'), (1, 'right')):
+            v.station(f'trooper {i + 1}, {n}', 4 * s, 2, z, 'brown'); v.set(4 * s, 2, z + 1, OCH[0] if z < 8 else M + 'barrel[facing=up]')
+    for x, y, z, f in ((-1, 8, -1, 'down'), (1, 8, -1, 'down'), (-1, 8, 4, 'down'), (1, 8, 4, 'down'), (0, 7, 10, 'down'), (0, 7, -8, 'down')): v.light(x, y, z, f)
+    v.walkway('hold', -1, 2, -2, 1, 11); v.walkway('cockpit', 0, 4, -9, 0, -5, 2)
+    # belly: turret box behind the chin, low skids
+    v.fill(-1, 1, -7, 1, 1, -5, BLACK[0]); v.fill(-1, 2, -8, 1, 2, -8, stair(BLACK, 'south', 'top')); v.set(0, 1, -8, M + 'lightning_rod[facing=north]')
+    for z in (-1, 7): skid(v, 3, 1, z, 3, BLACK)
+    v.fill(-1, 2, -12, 1, 2, -9, SCORCH[0])
+    lighten(v)
+    v.men = [(-7, 0, -14), (0, 2, 0), (3, 0, 19)]
+    v.cuts = [('cut along the middle', 'side', 'x>-1'), ('hold and cockpit from above', '20,62', 'y<6'), ('rear ramp', '165,12', ''), ('from below', '30,-25', '')]
+    return v
+
+
+flyers.SHIPS = SHIPS = {'block_harkonnen_transport': harkonnen_transport, 'block_escape_pod': escape_pod, 'block_worm_tractor': worm_tractor, 'block_irulan_ship': irulan_ship, 'block_thopter_manta': thopter_manta}
 if __name__ == '__main__': flyers.main()
