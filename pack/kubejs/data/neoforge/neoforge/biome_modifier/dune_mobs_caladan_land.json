@@ -1,0 +1,21 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "dune:caladan_forest",
+    "dune:caladan_highlands"
+  ],
+  "spawners": [
+    {
+      "type": "dune_creatures:caladan_bull",
+      "weight": 7,
+      "minCount": 2,
+      "maxCount": 3
+    },
+    {
+      "type": "dune_creatures:sea_bird",
+      "weight": 5,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "dune:caladan_highlands",
+  "spawners": [
+    {
+      "type": "dune_creatures:brigand",
+      "weight": 10,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

@@ -170,47 +170,47 @@ hash = "d2d30af0495aa1ed92a7e1d35a3987642dd0a47005ca450a817eaf492af771af"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "f783c70ad2028dfe89e4c29cc270e495bf7bc9f4f9fd75ec324c569f2ab48ef7"
+hash = "0f0ef177f2482d56466265dcf6c235d6ed74c115c3a77d06a1f99104b6d35fb9"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "0172e802574a60984e8496329a58f2870782d7b3b13e986a25f03d8de4e6001c"
+hash = "be6cfb4f5597325dd7eb6ce46edb4c55bfabfed00282ae6dd005241e1e612c84"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "093fda9ebfc6661bcf1912a4c9e76fe67bad834366a667f5a87e83f242b1bad6"
+hash = "550ed40957627d904fb3c003ac0d45025c25eef67bbdda72c2ce126c4a523b3d"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "e45fa90ab0beea71e3ec6a0bf2262ad2e5ee5706be394e12d0c753d16250dc66"
+hash = "af91287ab3cfb25f820e97eba234a5b6bb1b102a9c7387eec7fc2eb01bf66758"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "22970afe9387175aea33aabbdd467d501138000a4e27ce1779656e7ac4c9d081"
+hash = "6cf9c81af8154fe12d7ea1738a4b68764dba36423be042ce0e1df2abab29e316"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "df3d4cf8f229b1a5dd7d2177b90b89009188e5fcb0ef42c53b76f397e526bf14"
+hash = "6453cf294c12364e85074d898f7a299de260ae02bd1f3ded6a72c6889dfe2bee"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "0ae4b5904342c76c58d8ebcee49ded6f8fbf54171c20237480bb977bf658547a"
+hash = "2865aa06adee2d8df76bc75a68543d9dd86ef944959c250f6cec6bd81fcb31cf"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "ba17a950d9f11b6086d3b56fb88a01b9d386312b961806470a2a07274c08137f"
+hash = "86fcc6da0451407f085192266c4a6ef272ef5d9c3578b88adc02833b9ce3673d"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "eaae15ac75ced739510d5a3f6cac81a45235f77f6122731b827bc60701e3f8bb"
+hash = "47fc6f6dc5231712a73a7af6a733c850ebd146b44cc853ad0de6d4040b0cfdfe"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "34e3a565dbce798b5e680e08e255bcce3febddeaeb18e03ab36f8bf31e3c5c61"
+hash = "b3cd811d97f2f3404a79437e7c6966bba9e9200b9609da4864a1a2b15007d5f7"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "d8239fc53849368182e969fd74e2761fae6854cedd14210a3828f92c1dcd3f5c"
+hash = "aa4be5b867ea0b71d12056df22b24b974baa11db022d9dedd1722d509cf8afe9"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/stilltent.json"
@@ -12869,6 +12869,10 @@ file = "kubejs/data/dune/structure/thopter_smugglers.nbt"
 hash = "1f6824537e2e52d9c8fec2258754772b3bdfc4752ecad72eba3a6df39ef13aa2"
 
 [[files]]
+file = "kubejs/data/dune/tags/entity_type/patrols.json"
+hash = "de3ebd38aef4c34d89f43ca4bc7ce8ab93c29b1108f1374e4717d3c22e0bca22"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/arrakeen.json"
 hash = "4d69a5334ed63517f08f44c2ac0e554a8b615e026504b638c0a67d6bd5642249"
 
@@ -12933,6 +12937,10 @@ file = "kubejs/data/dune/tags/worldgen/biome/has_structure/thopter_landing.json"
 hash = "5c0615a6432bc4aca16dbd801c10b85e3b2a1c17a73fa4b0c427a5307ff1beda"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/kaitain_land.json"
+hash = "9dfd69ac209adbf01ec1ee9146dc9634aeb7da34b44aa9f58c2daa13f357a256"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/arrakeen.json"
 hash = "0fdc12c3f4ef4b902b27a35c166ea05e9f03c94512880490ac2d354aed61332c"
 
@@ -12974,19 +12982,19 @@ hash = "43ed866c08b55577ec1e3d0385f7bafb92bb7a9e3e2aa75b3df2f03c2ec3cdb3"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/caladan_deep_ocean.json"
-hash = "a29db355ceceb473dc53bcd55189d7a9bebf55cf53e77a1e386142c7369070da"
+hash = "4c469dd5df72b21e819b88371daa1a04673658b16878cda443dd557e7758b44a"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/caladan_forest.json"
-hash = "14450431f82adf7844b343dd98be8303168614b5bd8b8ab3b2564f78a2deacf8"
+hash = "eb6081edca05d83d3c99e84bd6c2669bbd9f18f997ccc3c0e21dd6423b9392d4"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/caladan_highlands.json"
-hash = "55be49accaa9f335c7c77dc516b2f3770360ad035fa45125f1d224ecacc5db02"
+hash = "42a434e4f501c92ccab814b71c9471391898145859c7cc4193562f77184ea5ed"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/caladan_ocean.json"
-hash = "439da2c67a323a2ddda17678bbf2dffef30680dfe3c6cdd5f05f473e4a6e0fcc"
+hash = "f348977c21a0eca9160d85da88a1589f572f605627440e39daabd42071d11244"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/deep_desert.json"
@@ -13625,14 +13633,6 @@ file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_flora.json"
 hash = "a19ae683f1df22bde866829051ceebd53a494474c25dc4023611756592c76f69"
 
 [[files]]
-file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_garrisons.json"
-hash = "acf081fec090104ce06f5f20e530e8b27b61ce3ff242f4b260af9ef628a71ac0"
-
-[[files]]
-file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_garrisons_density.json"
-hash = "3fed902e5a304d758849124dcfa87e8b3677042a850eda0625a37be4adef70ce"
-
-[[files]]
 file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_giedi_ice.json"
 hash = "871873b07e034d7de79295e46af8f5607c14f17c97843fdad8c9541fe92afb1f"
 
@@ -13649,12 +13649,56 @@ file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mesquite.json"
 hash = "e1a7241a6532d3e8d4c71cfd2b2dec4254140e9cfd5006b5c30b9bcf22bda138"
 
 [[files]]
-file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_patrols.json"
-hash = "fa395ae4394aa000c14f3b951850f800ebf4ce5277b3d6972310b6a19821cb39"
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mobs_caladan_hills.json"
+hash = "871cd87ab629e2c58159c4eb6b549af79c62c99c600321706d000b322fc4564a"
 
 [[files]]
-file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_patrols_density.json"
-hash = "02d905ba953432de69c6e3327cbb2bd6ba06bd5bdc16463b299a177dfca88c39"
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mobs_caladan_land.json"
+hash = "32123ae5f988ab74737876ab83266b1facc8ba9637452efdeb3b0ce3038d7235"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mobs_caladan_sea.json"
+hash = "ea555756cc1fdc8ddcf25404a5f71dac1f58fdd786b6eb6f81bf0392a5a452c6"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mobs_cost_hunters.json"
+hash = "87b2c928ae09b3204a01cc9e4f7e0c227a7a6ce62447c13e67a9d91a21bb5fef"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mobs_cost_patrols.json"
+hash = "a4f2c75ca69213a49ad6ff35d41914d73f5a1cbdfb0daf1464852fc71836fd7b"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mobs_cost_scorpions.json"
+hash = "de9e16d5cc0fd444c936626c673cb1aac2798bb908edd1ba24db58b7224fa10a"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mobs_cost_sky.json"
+hash = "21e3ef049a5c537960e6df2a0df392f48c15321d18104fbdf6fe7f049ee45205"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mobs_cost_vermin.json"
+hash = "2b633b85277e4229b9f4d366c421a3c5da951a22897cd8603c2457d615e60c74"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mobs_giedi.json"
+hash = "7dd7eb4ce7476ab646635f8f435a526bd66446862a0080090f11cc088fcacb9f"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mobs_kaitain.json"
+hash = "9b3ea1f17d853c2363a5adcab7960416f38c54124618df1b95e2150f8bca739f"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mobs_rock.json"
+hash = "f2314c7eef71876d060265d90c98b44879c215e17d199f55f62dc9171b34e3d2"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mobs_salt.json"
+hash = "77dd479b29bff1ebbc2c0ef789b6c900882977c1606ccfa70ef29d45fbb82425"
+
+[[files]]
+file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_mobs_sand.json"
+hash = "1c590258d801febfa5b17969afc1275ebc5ae59e683f5907a6e6cc37e805aa1e"
 
 [[files]]
 file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_plasteel.json"
@@ -13667,14 +13711,6 @@ hash = "d5c6051a28c19a63b7d686876e93acbd270b76f1e4d0b0be2206b92416f935c9"
 [[files]]
 file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_spice.json"
 hash = "adcc93e29c439f1f68baaf56145c16e4e73e602426887ed4e255e8d68bff6305"
-
-[[files]]
-file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_wild_patrols.json"
-hash = "42e46b670079319654f094709354d8662e202d27c64944f43f0b2d575bcf8c85"
-
-[[files]]
-file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_wild_patrols_density.json"
-hash = "944a330de216d0c52e66e94eb59d041b55a6c86fe75890aaa8db8d5ac26f8835"
 
 [[files]]
 file = "kubejs/data/neoforge/neoforge/biome_modifier/dune_zinc.json"
@@ -13738,7 +13774,7 @@ hash = "2d37405f6b0eda0d34a6f89ee94381d61683dc55168b9dc55440aa553403a330"
 
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"
-hash = "311b334db30a2de913ec64438c8493781057bd061f74f42b08f97e0891a7d410"
+hash = "d83584faa3f94eee952bbd400eefac91bdd22e8a8e9e69f392e04061aaffd6f3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_harvest.js"
@@ -13750,7 +13786,7 @@ hash = "18c84d154fbe03d35199d6285a71eb9581b1c78bc522ea8c62225679f5eb88fa"
 
 [[files]]
 file = "kubejs/server_scripts/dune_immersion.js"
-hash = "af93bc1aad9799dcbbb37b3d5d05c31189624a832ff48982809ee7dc07723dac"
+hash = "6a7d9d7c43b118651893d8cd97dd6f677d6ce64c5b42da0b62608f155504ae06"
 
 [[files]]
 file = "kubejs/server_scripts/dune_imperium.js"
@@ -13814,7 +13850,7 @@ hash = "eae2f101a88016f5b638356ff76e1b3174b497c298b803c2fa69ad4f28638777"
 
 [[files]]
 file = "kubejs/server_scripts/dune_survival.js"
-hash = "9bdcc9fd02a6011eeef923edf3b8be20a27c4738357b5101d67ae2aaa7006893"
+hash = "7ad7146ca61d42dd0cd103c8a52356d76458a9b4ef7fbd135c82ce183c9663a2"
 
 [[files]]
 file = "kubejs/server_scripts/dune_team.js"
@@ -13838,7 +13874,7 @@ hash = "61534f949aefbfbd00fa7104d916a49fa55b9a72b6158c1131a2f3a51a48227f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_war.js"
-hash = "bef044b251fda8fdf879f07188363dc3c846ed387a4f5975e6260fa9e0c110e3"
+hash = "3957949f696057f1c4543df454f130ca08e543bf31d0106a998ef89db80c5957"
 
 [[files]]
 file = "kubejs/server_scripts/dune_war_engine.js"
@@ -13846,7 +13882,7 @@ hash = "1354f07afdc8656773b3279ce72785b45ff75df4f99d74295792700e4b13c070"
 
 [[files]]
 file = "kubejs/server_scripts/dune_welcome.js"
-hash = "c6c8ad222154579511d7360f244279a47ae01764b9113f1bd6f38a56953761bf"
+hash = "89e49c58eaccccc149a53a15e2ae7e1158dbbed121d06db429d81405c15a67cd"
 
 [[files]]
 file = "kubejs/server_scripts/main.js"

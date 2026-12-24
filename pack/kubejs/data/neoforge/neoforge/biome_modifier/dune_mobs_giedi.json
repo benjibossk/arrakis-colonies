@@ -1,0 +1,36 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#neoforge:dune_giedi",
+  "spawners": [
+    {
+      "type": "dune_creatures:harkonnen_trooper",
+      "weight": 35,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "dune_creatures:harkonnen_overseer",
+      "weight": 10,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "dune_creatures:war_hound",
+      "weight": 5,
+      "minCount": 2,
+      "maxCount": 2
+    },
+    {
+      "type": "dune_creatures:foundry_rat",
+      "weight": 15,
+      "minCount": 2,
+      "maxCount": 4
+    },
+    {
+      "type": "dune_creatures:smog_crow",
+      "weight": 5,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ]
+}

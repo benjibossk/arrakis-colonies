@@ -114,7 +114,7 @@ function warSoldierOf(ent) {
   const id = String(ent.type), raider = HARKONNEN.includes(id) ? pillardMaison(ent) : null
   if (raider) return raider
   if (duneCampOf(ent)) return duneCampOf(ent)
-  return HARKONNEN.includes(id) ? 'harkonnen' : SARDAUKAR.includes(id) ? 'corrino' : ''
+  return HARKONNEN.includes(id) ? 'harkonnen' : SARDAUKAR.includes(id) ? 'corrino' : FREMEN_PATROL.includes(id) ? 'fremen' : ''
 }
 EntityEvents.death(e => {
   const p = e.source.player

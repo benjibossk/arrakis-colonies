@@ -1,0 +1,22 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "dune:caladan_coast",
+    "dune:caladan_ocean",
+    "dune:caladan_deep_ocean"
+  ],
+  "spawners": [
+    {
+      "type": "dune_creatures:sea_bird",
+      "weight": 5,
+      "minCount": 1,
+      "maxCount": 2
+    },
+    {
+      "type": "dune_creatures:panther_fish",
+      "weight": 5,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ]
+}

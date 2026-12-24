@@ -12,12 +12,12 @@ ServerEvents.loaded(e => {
 // ---------- Off-theme mobs ----------
 // Only spawns made by the world itself are cancelled: commands, eggs, quest scripts and
 // structures (the Ancient Remnant pyramid) still work.
-// Kept hostiles: pillager, vindicator, evoker, ravager, which wear Harkonnen colours in this pack.
+// Patrols and animals come from the dune_creatures mod; no vanilla monster is kept.
 const IMM_WORLD_SPAWNS = ['NATURAL', 'CHUNK_GENERATION', 'SPAWNER', 'JOCKEY', 'REINFORCEMENT']
 const IMM_BANNED_MOBS = {}
 ;['zombie', 'zombie_villager', 'husk', 'drowned', 'skeleton', 'stray', 'bogged', 'wither_skeleton', 'creeper', 'spider', 'cave_spider',
   'enderman', 'endermite', 'witch', 'slime', 'magma_cube', 'phantom', 'silverfish', 'warden', 'breeze', 'blaze', 'ghast',
-  'zombified_piglin', 'piglin', 'piglin_brute', 'hoglin', 'shulker', 'vex', 'guardian', 'elder_guardian']
+  'pillager', 'vindicator', 'evoker', 'ravager', 'zombified_piglin', 'piglin', 'piglin_brute', 'hoglin', 'shulker', 'vex', 'guardian', 'elder_guardian']
   .forEach(n => { IMM_BANNED_MOBS['minecraft:' + n] = true })
 // No water life on the desert planet (Caladan keeps its sea creatures)
 const IMM_WATER_MOBS = {}

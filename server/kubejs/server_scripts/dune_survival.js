@@ -120,11 +120,11 @@ ItemEvents.foodEaten('dune:literjon', e => {
 })
 
 // ---------- Death still: the water of the dead returns to the tribe ----------
-const HUMANOIDS = ['minecraft:villager', 'minecraft:pillager', 'minecraft:vindicator', 'minecraft:player', 'easy_npc:humanoid', 'easy_npc:humanoid_slim']
+const HUMANOIDS = ['minecraft:villager', 'minecraft:player', 'easy_npc:humanoid', 'easy_npc:humanoid_slim']
 EntityEvents.death(e => {
   const killer = e.source.player
   if (!killer) return
-  if (!HUMANOIDS.includes(String(e.entity.type)) && !/^minecolonies:.*(barbarian|norsemen|shieldmaiden)/.test(String(e.entity.type))) return
+  if (!HUMANOIDS.includes(String(e.entity.type)) && !/^(minecolonies:.*(barbarian|norsemen|shieldmaiden)|dune_creatures:(harkonnen|sardaukar|brigand|fremen))/.test(String(e.entity.type))) return
   if (Math.random() < 0.35) {
     e.entity.block.popItem(Item.of('dune:literjon'))
     killer.setStatusMessage(TR('surv.water_return').color('aqua'))

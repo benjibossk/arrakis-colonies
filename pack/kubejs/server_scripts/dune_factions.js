@@ -41,17 +41,20 @@ function addRep(p, n, why, f) {
 // several factions at once: { fremen: 1, atreides: 1, harkonnen: -1 }
 function addReps(p, m, why) { for (let f in m) addRep(p, m[f], why, f) }
 
-const HARKONNEN = ['minecraft:pillager', 'minecraft:vindicator', 'minecraft:evoker',
+const HARKONNEN = ['dune_creatures:harkonnen_trooper', 'dune_creatures:harkonnen_rifleman', 'dune_creatures:harkonnen_overseer',
   'minecolonies:barbarian', 'minecolonies:archerbarbarian', 'minecolonies:chiefbarbarian',
   'minecolonies:campbarbarian', 'minecolonies:camparcherbarbarian', 'minecolonies:campchiefbarbarian']
 // MineColonies norse raiders, re-dressed as Sardaukar
-const SARDAUKAR = ['minecolonies:shieldmaiden', 'minecolonies:norsemenarcher', 'minecolonies:norsemenchief',
+const SARDAUKAR = ['dune_creatures:sardaukar', 'minecolonies:shieldmaiden', 'minecolonies:norsemenarcher', 'minecolonies:norsemenchief',
   'minecolonies:campshieldmaiden', 'minecolonies:campnorsemenarcher', 'minecolonies:campnorsemenchief']
+// Patrols of the dune_creatures mod that belong to no camp and no raid
+const FREMEN_PATROL = ['dune_creatures:fremen_warrior', 'dune_creatures:fremen_rifleman']
+const BRIGANDS = ['dune_creatures:brigand', 'dune_creatures:brigand_rifleman']
 // Solaris on enemies
 EntityEvents.death(e => {
   if (!e.source.player) return
   const id = String(e.entity.type)
-  const n = HARKONNEN.includes(id) ? 1 + Math.floor(Math.random() * 3) : SARDAUKAR.includes(id) ? 2 + Math.floor(Math.random() * 4) : 0
+  const n = HARKONNEN.includes(id) || BRIGANDS.includes(id) ? 1 + Math.floor(Math.random() * 3) : SARDAUKAR.includes(id) ? 2 + Math.floor(Math.random() * 4) : 0
   if (n > 0) e.entity.block.popItem(Item.of('dune:solari', n))
 })
 EntityEvents.death(e => {
@@ -65,6 +68,8 @@ EntityEvents.death(e => {
   else if (camp) addReps(p, duneKillRep(mine, camp), camp == 'harkonnen' ? 'camp_soldier' : 'guard_slain')
   else if (HARKONNEN.includes(id)) addReps(p, mine == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'harkonnen')
   else if (SARDAUKAR.includes(id)) addReps(p, mine == 'corrino' ? { corrino: -3 } : { fremen: 3, atreides: 2, harkonnen: -1, corrino: -1 }, 'sardaukar')
+  else if (FREMEN_PATROL.includes(id)) addReps(p, mine == 'harkonnen' || mine == 'corrino' ? { fremen: -1, harkonnen: 1 } : { fremen: -4 }, 'patrol_fremen')
+  else if (BRIGANDS.includes(id)) addReps(p, mine == 'smugglers' ? { smugglers: -1 } : { atreides: 1, corrino: 1 }, 'brigand')
   else if (ent.tags.contains('fremen')) addReps(p, { fremen: -50, harkonnen: 5 }, 'fremen_murdered')
   else if (ent.tags.contains('atreides')) addReps(p, { atreides: -50, harkonnen: 5 }, 'atreides_murdered')
   else if (ent.tags.contains('harkonnen')) addReps(p, { harkonnen: -50, atreides: 3, fremen: 2 }, 'harkonnen_murdered')

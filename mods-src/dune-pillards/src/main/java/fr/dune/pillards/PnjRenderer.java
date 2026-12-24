@@ -28,6 +28,11 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
     private static PnjRenderer moi;
     private static final Map<String, Optional<ResourceLocation>> TEXTURES = new HashMap<>();
     private static HumanoidModel.ArmPose poseAvant;
+    private static final Map<String, String> PATROUILLES = Map.of(
+        "harkonnen_trooper", "dune:harkonnen/knight", "harkonnen_rifleman", "dune:harkonnen/archer",
+        "harkonnen_overseer", "dune:harkonnen/noble", "sardaukar", "dune:corrino/guardsardaukar",
+        "brigand", "dune:contrebande/knight", "brigand_rifleman", "dune:contrebande/archer",
+        "fremen_warrior", "dune:fremen/knight", "fremen_rifleman", "dune:fremen/archer");
 
     PnjRenderer(EntityRendererProvider.Context c) {
         super(c, new HumanoidModel<>(LayerDefinition.create(PlayerModel.createMesh(CubeDeformation.NONE, false), 128, 64).bakeRoot()), .5f);
@@ -77,7 +82,10 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         var n = e.getCustomName();
         String i = n == null ? null : n.getStyle().getInsertion();
         if (i != null && i.matches("dune:[a-z]+/[a-z]+")) return i;
-        // wild patrols and garrisons: vanilla illagers drawn as Harkonnen, never with the illager body
+        // patrols of the dune_creatures mod
+        var id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
+        if (id.getNamespace().equals("dune_creatures")) return PATROUILLES.get(id.getPath());
+        // illagers left in old worlds: drawn as Harkonnen, never with the illager body
         var t = e.getType();
         return t == EntityType.PILLAGER ? "dune:harkonnen/archer" : t == EntityType.VINDICATOR ? "dune:harkonnen/knight"
             : t == EntityType.EVOKER ? "dune:harkonnen/noble" : null;
@@ -150,6 +158,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
     static boolean tireur(LivingEntity e) {
         var id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
         if (e.getType() == EntityType.PILLAGER) return true;
+        if (id.getNamespace().equals("dune_creatures")) return id.getPath().endsWith("_rifleman");
         if (!id.getNamespace().equals("minecolonies")) return false;
         // amazon archers have no "archer" in their id: the House marker tells
         String m = marque(e);

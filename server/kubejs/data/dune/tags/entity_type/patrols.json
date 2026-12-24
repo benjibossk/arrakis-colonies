@@ -1,0 +1,14 @@
+{
+  "values": [
+    "dune_creatures:harkonnen_trooper",
+    "dune_creatures:harkonnen_rifleman",
+    "dune_creatures:harkonnen_overseer",
+    "dune_creatures:sardaukar",
+    "dune_creatures:brigand",
+    "dune_creatures:brigand_rifleman",
+    "dune_creatures:fremen_warrior",
+    "dune_creatures:fremen_rifleman",
+    "dune_creatures:scorpion",
+    "dune_creatures:war_hound"
+  ]
+}

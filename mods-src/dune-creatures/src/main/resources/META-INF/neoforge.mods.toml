@@ -1,0 +1,16 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "GPL-3.0"
+
+[[mods]]
+modId = "dune_creatures"
+version = "1.0.0"
+displayName = "Dune - Creatures"
+description = "Patrols and animals of Arrakis, Caladan, Giedi Prime and Kaitain, for Arrakis Colonies."
+
+[[dependencies.dune_creatures]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"

@@ -80,14 +80,16 @@ function graceful(server, p) {
   server.runCommandSilent(`effect give ${p.username} minecraft:resistance ${SAFE_SECONDS} 4 true`)
   server.runCommandSilent(`effect give ${p.username} minecraft:fire_resistance ${SAFE_SECONDS} 0 true`)
   // Untagged patrols only: camp soldiers and quest targets are left alone
-  server.runCommandSilent(`execute at ${p.username} as @e[type=minecraft:pillager,distance=..${SAFE_CLEAR},tag=] run tp @s ~ -400 ~`)
+  server.runCommandSilent(`execute at ${p.username} as @e[type=#dune:patrols,distance=..${SAFE_CLEAR},tag=] run tp @s ~ -400 ~`)
 }
-EntityEvents.checkSpawn('minecraft:pillager', e => {
+const noPatrolNearLanding = e => {
   if (IMM_WORLD_SPAWNS.indexOf(String(e.type)) < 0 || String(e.level.dimension) !== 'dune:arrakis') return
   const o = duneOrigin(e.level.server)
   const dx = e.x - o.x, dz = e.z - o.z
   if (dx * dx + dz * dz < SAFE_RADIUS * SAFE_RADIUS || landNear(e.level.server, e.x, e.z, LAND_CALM)) e.cancel()
-})
+}
+;[].concat(HARKONNEN.filter(t => t.indexOf('dune_creatures:') == 0), FREMEN_PATROL, BRIGANDS, 'dune_creatures:scorpion')
+  .forEach(t => EntityEvents.checkSpawn(t, noPatrolNearLanding))
 
 // ---------- Waiting for the oath ----------
 // Near the wreck, a player without a House cannot be hurt, for as long as reading takes:

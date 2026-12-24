@@ -1,0 +1,21 @@
+{
+  "type": "neoforge:add_spawn_costs",
+  "biomes": [
+    "dune:giedi_crags",
+    "dune:giedi_industrial",
+    "dune:giedi_wastes",
+    "dune:shield_wall",
+    "dune:deep_desert",
+    "dune:erg"
+  ],
+  "entity_types": [
+    "dune_creatures:foundry_rat",
+    "dune_creatures:muaddib",
+    "dune_creatures:kit_fox",
+    "dune_creatures:sandtrout"
+  ],
+  "spawn_cost": {
+    "energy_budget": 0.15,
+    "charge": 1.3
+  }
+}
