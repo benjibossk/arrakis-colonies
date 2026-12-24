@@ -95,7 +95,7 @@ function warDone(s, p, st, h) {
   if (d.getInt('war_first_' + h) == 0) d.putInt('war_first_' + h, Math.max(1, st.day))
   warObey(st, h, st.orders[h], warSworn(s, h))
   warPut(s, st)
-  p.give(Item.of('dune:solari', 8))
+  p.give(Item.of('dune:solari', WAR_PAY))
   addRep(p, 2, 'war_order', h)
   storyOrder(s, p, h)
   p.tell(TR('war.done', warHouse(h), share).color('green'))
@@ -152,7 +152,7 @@ function warSell(s, p, to) {
   d.putInt('war_leaks_' + to, d.getInt('war_leaks_' + to) + 1)
   warLeak(st, h, to, warSworn(s, h))
   warPut(s, st)
-  p.give(Item.of('dune:solari', 24))
+  p.give(Item.of('dune:solari', WAR_PAY))
   addRep(p, 5, 'war_leak', to)
   p.tell(TR('war.betray.sold', warHouse(to)).color('dark_red'))
   defectOffers(s, p) // dune_defection.js

@@ -10,7 +10,11 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Un $(l)thumper$() colocado en la arena aleja al gusano de ti.$(br2)Con un $(l)gancho de hacedor$() en la mano, acércate al gusano y haz clic derecho para montarlo."
+   "text": "Un $(l)thumper$() colocado en la arena aleja al gusano de ti.$(br2)Con un $(l)gancho de hacedor$() en la mano, a menos de 26 bloques del gusano, haz clic derecho para lanzarlo."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Montas de pie, con una rienda en cada mano: el gusano va hacia donde miras, solo sobre arena.$(br2)$(l)Agáchate$() para abrir tu fremkite: la vela te lanza lejos, te posa y se pliega sola.$(br2)Un gusano atrapado entre rocas te hace bajar."
   }
  ]
 }

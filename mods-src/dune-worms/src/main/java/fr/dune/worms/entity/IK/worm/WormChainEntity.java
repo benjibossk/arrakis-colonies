@@ -31,6 +31,7 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
@@ -579,7 +580,10 @@ public class WormChainEntity extends AbstractWormController {
         // if mounted, any source of damage causes a tooth to drop and the worm to escape
         if(dmgTaken >= totalHealth || mounted) {
             sonicBoom();
-            ItemEntity toothItem = new ItemEntity(this.level(), head.getX(), head.getY(), head.getZ(), new ItemStack(ModItems.WORM_TOOTH.get(), 1));
+            // on top of the sand, and safe from the other charges that go off with this one
+            double toothY = Math.max(head.getY(), this.level().getHeight(Heightmap.Types.MOTION_BLOCKING, head.getBlockX(), head.getBlockZ()) + 0.5);
+            ItemEntity toothItem = new ItemEntity(this.level(), head.getX(), toothY, head.getZ(), new ItemStack(ModItems.WORM_TOOTH.get(), 1));
+            toothItem.setInvulnerable(true);
             this.level().addFreshEntity(toothItem);
             escaping = true;
         }

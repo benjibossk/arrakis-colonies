@@ -54,6 +54,8 @@
   "dune.rank.harkonnen.3": "Чужак",
   "dune.rank.harkonnen.4": "Мишень",
   "dune.rep.change": "%1$s %2$s (%3$s) — %4$s",
+  "dune.ore_placed": "Руда не врастает обратно в скалу.",
+  "dune.rep.kill_cap": "На сегодня ваши подвиги уже известны: до завтра бои приносят меньше репутации или солари.",
   "dune.rep.rank_up": "%1$s: теперь вы — «%2$s»",
   "dune.rep.header": "── Репутация ──",
   "dune.rep.header_oath": "── Репутация — клятва: %s ──",

@@ -54,6 +54,8 @@
   "dune.rank.harkonnen.3": "Forastero",
   "dune.rank.harkonnen.4": "Objetivo",
   "dune.rep.change": "%1$s %2$s (%3$s) — %4$s",
+  "dune.ore_placed": "El mineral no vuelve a la roca.",
+  "dune.rep.kill_cap": "Tus hazañas ya son conocidas por hoy: los combates dan menos reputación o solaris hasta mañana.",
   "dune.rep.rank_up": "%1$s: ahora eres «%2$s»",
   "dune.rep.header": "── Reputación ──",
   "dune.rep.header_oath": "── Reputación — juramento: %s ──",

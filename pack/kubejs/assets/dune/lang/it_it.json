@@ -54,6 +54,8 @@
   "dune.rank.harkonnen.3": "Straniero",
   "dune.rank.harkonnen.4": "Bersaglio",
   "dune.rep.change": "%1$s %2$s (%3$s) — %4$s",
+  "dune.ore_placed": "Il minerale non torna nella roccia.",
+  "dune.rep.kill_cap": "Le tue imprese sono già note per oggi: fino a domani i combattimenti danno meno reputazione o solari.",
   "dune.rep.rank_up": "%1$s: ora sei \"%2$s\"",
   "dune.rep.header": "── Reputazione ──",
   "dune.rep.header_oath": "── Reputazione — giuramento: %s ──",

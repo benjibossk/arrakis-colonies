@@ -18,10 +18,12 @@ No vanilla monster in the pack. Research first (`docs/PLANET_MOBS.md`, skill `du
 Who attacks whom: `Relations.java` only.
 
 ## Sandworm
-Reference board first, then `tools/sandworm_model.py` (never edit its `.geo.json` or `sandworm.png`): a round core of dark skin, large plates, broken scales, spikes. Small worms are smooth, giants are cracked (`FAMILY`).
+Reference board first, then `tools/sandworm_model.py` (never edit its `.geo.json` or `sandworm.png`): an octagonal core of dark skin (eight flat sides, it has to belong to a world of blocks), large plates, broken scales, spikes. Small worms are smooth, giants are cracked (`FAMILY`).
 1. Sheet out of the game: `tools/geo_render.py <out.png> <head>:0 <segment>:5.6 ... --tex <sandworm.png>`.
 2. In game: `/dune_worms pose small|adult|large|giant` puts a still worm, `/dune_worms unpose` removes them. Compare each size with the board. Still worms do not survive a restart.
 3. A model that comes out flat and dark in game is a lighting fault, not a texture fault: an uneven `poseStack.scale` shrinks the normals. Restore the normal matrix after the scale.
+
+4. Ride: the maker hook (`maker_hook`, slim, two curved teeth) is thrown on a cable, then becomes the two reins of a standing rider; `ride_sail` is the fremkite. The ride itself is in `dune_survival.js` (`glideWorm`, `wormStuck`, `endRide`). A rider needs a real throw on a moving worm: a still worm has no chain.
 
 ## Traps
 - The oath and the reputations live in the KubeJS data of the player (`kjs$getPersistentData`), not in the NeoForge data.
