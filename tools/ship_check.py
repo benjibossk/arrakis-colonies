@@ -24,6 +24,9 @@ LIGHT = re.compile(r'(lamp|lantern|glowstone|shroomlight|froglight|torch|end_rod
 OPEN = re.compile(r'(_door|ladder|_carpet|_button|lever|pressure_plate|_lamp|lantern|_sign|_torch|tripwire_hook)$')
 
 
+BED = {'facing': {'north', 'south', 'east', 'west'}, 'part': {'head', 'foot'}}     # drawn by an entity: nothing in the blockstate file
+
+
 @functools.lru_cache(None)
 def library():
     """Blockstates and block tags of the installed jars, nested ones included."""
@@ -78,7 +81,7 @@ def state_errors(states):
     for st in sorted(states):
         nm, p = props(st)
         if nm not in library()[0]: out.append(f'unknown block {nm}'); continue
-        k = known(nm)
+        k = BED if nm.endswith('_bed') else known(nm)
         for a, b in p.items():
             if a not in k: out.append(f'{nm}: property {a} is not in its blockstate')
             elif b not in k[a] and not (k[a] <= {'true'} or k[a] <= {'false'}) and 'none' not in b: out.append(f'{nm}: {a}={b} not in {sorted(k[a])}')

@@ -94,10 +94,10 @@ def ramp(v, x1, x2, y, z, mat, under, step=1):
             if y - i > 0: v.set(x, y - i - 1, z + step * i, stair(under, b, 'top'))
 
 
-def nose(v, z1, y1, frame):
+def nose(v, z1, y1, half=9):
     """Faceted glazing of everything in front of z1 and from y1 up: dark panes between a middle bar, a ring and a chin."""
     for (x, y, z), st in list(v.b.items()):
-        if z > z1 or y < y1 or st == AIR: continue
+        if z > z1 or y < y1 or abs(x) > half or st == AIR: continue
         edge = z == z1 or x == 0 and y > y1 or any((x + a, y, z) not in v.b and (x + a, y - 1, z) not in v.b for a in (-1, 1)) and y == y1
         if not edge: v.b[x, y, z] = TINT
 
@@ -113,7 +113,7 @@ def transport():
         if y >= 7 and abs(x) <= 1 and -7 < z < 9: return DEEP                      # spine
         return VTILE
     v.sculpt(body, (-5, 0, -14, 5, 9, 17), skin, shell=.8, inside=AIR)
-    nose(v, -8, 3, VTILE)
+    nose(v, -8, 3)
     # inside
     v.fill(-3, 2, -7, 3, 2, 1, SHEET); v.fill(-2, 2, -10, 2, 2, -8, SHEET)
     v.room(-2, 3, -7, 2, 5, 1); v.room(-1, 3, -10, 1, 5, -8)
@@ -173,6 +173,70 @@ def carryall():
         if r > .66 and (x == 0 or abs(x) % 7 == 0 and abs(z) > abs(x) * .75 or abs(z) % 6 == 0 and abs(z) <= abs(x) * .75): return SCORCH   # ribs
         return SCORIA if r > .66 else CDEEP
     v.sculpt(dish, (-21, 4, -16, 21, 12, 16), skin, shell=.9, inside=AIR)
+    # cockpit: a faceted glass nose that comes out of the front edge
+    v.sculpt(hull([(-19, 2.2, 6.2, 8.6, 1.5), (-17, 3.8, 5.6, 10.2, 1.5), (-14, 5.0, 5.2, 11.3, 1.6), (-9, 5.4, 5.2, 11.6, 1.7)]), (-6, 5, -19, 6, 12, -9), lambda x, y, z: SCORCH if y <= 6 or z in (-13, -9) else SCORIA, shell=.8, inside=AIR)
+    nose(v, -14, 7, 5)
+    # side engines on the edge
+    v.sculpt(mirror(cyl('z', 19.0, 8.0, 2.1, -6, 7)), (-22, 5, -7, 22, 10, 7), lambda x, y, z: SCORCH if z in (-6, 0, 6) else CDEEP)
+    for s in (-1, 1):
+        for z, w in ((-6, 'front'), (6, 'rear')): v.mount(f'engine or propeller, {w}', 19 * s, 8, z); v.mount(f'engine or propeller, {w}', 19 * s, 7, z)
+    # main deck: hall around the open well, side bays, cockpit
+    inside = lambda x, z: abs(x) <= 12 and abs(z) <= 9 and abs(x) + abs(z) <= 17
+    for x in range(-12, 13):
+        for z in range(-9, 10):
+            if inside(x, z): v.set(x, 6, z, SHEET); v.room(x, 7, z, x, 9, z)
+    v.fill(-3, 6, -14, 3, 6, -10, SHEET); v.room(-3, 7, -13, 3, 9, -10); v.room(-2, 7, -15, 2, 9, -14); v.fill(-2, 6, -15, 2, 6, -15, SHEET)
+    v.fill(-4, 5, -4, 4, 6, 4, SCORCH[0]); v.room(-3, 4, -3, 3, 6, 3)
+    for i in range(-4, 5):
+        for x, z in ((i, -4), (i, 4), (-4, i), (4, i)): v.set(x, 7, z, MESH)
+    # hoist beam over the well
+    for i in range(-4, 5): v.set(i, 10, 0, IRON)
+    v.mount('winch over the well', 0, 10, 0)
+    for x in (-4, 4): v.set(x, 7, 0, IRON); v.set(x, 8, 0, IRON); v.set(x, 9, 0, IRON)
+    # partitions with a wide doorway
+    for x in (-8, 8):
+        for z in range(-9, 10):
+            if inside(x, z) and abs(z) > 1: v.fill(x, 7, z, x, 9, z, CDEEP[0])
+        for z in (-2, 2): v.fill(x, 7, z, x, 9, z, SCORCH[0])
+    # stations
+    v.station('pilot', -1, 7, -14, 'black'); v.station('copilot', 1, 7, -14, 'black'); v.control('steering wheel', -1, 7, -15); v.control('throttle levers', 1, 7, -15)
+    v.station('hook operator, left', -6, 7, 0, 'orange'); v.station('hook operator, right', 6, 7, 0, 'orange'); v.control('winch levers, left', -5, 7, 0); v.control('winch levers, right', 5, 7, 0)
+    v.station('passenger 1', -5, 7, 8, 'brown'); v.station('passenger 2', 5, 7, 8, 'brown')
+    # left bay: crew quarters, right bay: stores
+    for z in (-5, 4): v.set(-12, 7, z, M + 'brown_bed[facing=west,part=head]'); v.set(-11, 7, z, M + 'brown_bed[facing=west,part=foot]')
+    v.set(-12, 7, 0, M + 'crafting_table'); v.set(-12, 7, 1, M + 'barrel[facing=up]'); v.set(-12, 7, -1, M + 'smoker[facing=east,lit=false]')
+    for z in (-4, -3, 3, 4): v.set(12, 7, z, M + 'barrel[facing=west]'); v.set(12, 8, z, M + 'barrel[facing=west]')
+    for x, z, f in ((-12, -2, 'east'), (-12, 2, 'east'), (12, -1, 'west'), (12, 1, 'west'), (-7, -6, 'east'), (7, -6, 'west'), (-7, 6, 'east'), (7, 6, 'west'), (-3, -11, 'east'), (3, -11, 'west'), (-3, 9, 'north'), (3, 9, 'north')): v.light(x, 9, z, f)
+    # rear ramp through the belly, between cheeks
+    for i in range(7):
+        z, y = 9 + i, 7 - i
+        v.room(-1, y, z, 1, y + 2, z)
+        for x in (-2, 2): v.fill(x, max(0, y - 2), z, x, min(9, y + 2) if i < 6 else 0, z, SCORCH[0])
+    ramp(v, -1, 1, 6, 9, CDEEP, SCORCH)
+    v.walkway('cockpit', -1, 7, -12, 1, -6); v.walkway('hall, left', -7, 7, -5, -6, -1); v.walkway('hall, right', 6, 7, 1, 7, 5); v.walkway('left bay', -11, 7, -3, -9, 3); v.walkway('right bay', 9, 7, -5, 11, 5); v.walkway('head of the ramp', -2, 7, 5, 2, 8)
+    # four hooks under the belly, on winch plates
+    for x, z in HOOKS:
+        v.mount('hook winch', x, 5, z); v.set(x, 6, z, SHEET)
+        claw = {(x, 4, z): IRON, (x, 3, z): C + 'metal_girder[x=false,z=false,top=true,bottom=true]', (x, 2, z): IRON, (x - 1, 2, z): stair(BLACK, 'east'), (x + 1, 2, z): stair(BLACK, 'west'), (x, 1, z): slab(BLACK, 'top')}
+        v.part(f"hook_{'front' if z < 0 else 'rear'}_{'left' if x < 0 else 'right'}", claw, [(x, 5, z)])
+    # legs: oblique struts, flat feet
+    for x, z in ((14, 6), (14, -6)):
+        d = 1 if z > 0 else -1
+        for y in range(6, 0, -1):
+            xx = x + (6 - y) // 2; v.sym(xx, y, z, SCORCH[0]); v.sym(xx + 1, y, z, stair(SCORCH, 'west', 'top') if y % 2 else stair(SCORCH, 'west'))
+        for a in range(-1, 3):
+            for b in range(-1, 2): v.sym(x + 2 + a, 0, z + b, SCORCH[0] if (a in (0, 1) and b == 0) else slab(SCORCH))
+    # lift cells folded flat on the roof, in dark frames
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            for x in range(1, 8):
+                for z in range(1, 7):
+                    if x + z > 11: continue
+                    X, Z = sx * (x + 1), sz * (z + 0)
+                    v.set(X, 12, Z, 'aeronautics:light_gray_envelope' if x not in (4,) else slab(SCORCH))
+            v.mount('burner under a folded lift cell', 4 * sx, 11, 3 * sz)
+    v.men = [(-6, 0, -18), (0, 7, -8), (10, 7, 0)]
+    v.cuts = [('cut along the middle', 'side', 'x>-1'), ('deck from above, roof off', '20,62', 'y<9'), ('cross-section at the well', 'front', 'z>-1'), ('from the rear, low', '155,-12', '')]
     return v
 
 
