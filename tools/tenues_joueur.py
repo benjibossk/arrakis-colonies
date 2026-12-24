@@ -4,23 +4,24 @@ tenues_joueur.py <assets/dune_pillards[,other]>                 rewrite relief/t
 tenues_joueur.py --check <assets/dune_pillards>                 every slot alone: nothing floats, no hole
 tenues_joueur.py --preview <assets/dune_pillards> <assets/minecolonies> <player skins dir> <output dir>
 
-Nothing is drawn here. Each faction points at one NPC of habitants_dune.py; its relief is cut into the four armour
+Nothing is drawn here. Each faction points at one NPC of habitants_dune.py (the bare stillsuit of dunemm, worn by no NPC
+yet, comes from tenue_distille.py); its relief is cut into the four armour
 slots and the clothes painted on the NPC skin become a thin shell, without the NPC's own skin, nose, ears or eyes.
 Called by habitants_dune.py, so a full regeneration keeps players and NPCs identical. See docs/HOUSE_STYLE.md.
 """
-import json, os, sys
+import json, os, sys, tempfile
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-# faction of dune:<faction>_<piece> -> (relief of the NPC, texture folder of its House, job of its texture)
+# faction of dune:<faction>_<piece> (dunemm:stillsuit_<piece> for the last one) -> (relief of the NPC, texture folder of its House, job of its texture)
 REFS = dict(
     atreides=('at_garde', 'atreides', 'knight'), harkonnen=('hk_garde', 'harkonnen', 'knight'), corrino=('co_garde', 'corrino', 'knight'),
     fremen=('fr_garde', 'fremen', 'knight'), fremen_war=('fw_garde', 'fremenwar', 'knight'), smugglers=('ct_garde', 'contrebande', 'knight'),
-    bene_gesserit=('bg_noble', 'benegesserit', 'noble'))
-TROIS = ('helmet', 'chestplate', 'leggings')
-ICONES = dict(atreides=TROIS, harkonnen=TROIS, corrino=TROIS, smugglers=TROIS, bene_gesserit=('helmet',))   # icons taken from the outfit; armures_dune.py draws the others
+    bene_gesserit=('bg_noble', 'benegesserit', 'noble'), stillsuit=('ds_porteur', None, None))
 SLOTS = ('helmet', 'chestplate', 'leggings', 'boots')
+TROIS = ('helmet', 'chestplate', 'leggings')
+ICONES = dict(atreides=TROIS, harkonnen=TROIS, corrino=TROIS, smugglers=TROIS, bene_gesserit=('helmet',), stillsuit=SLOTS)   # icons taken from the outfit; armures_dune.py draws the others
 PEAUX = ('peau', 'peau_h', 'peau_c', 'peau_f')            # NPC skin: nose, ears
 GROW = .33                                                # shell: just above the outer layer of a player skin (.25)
 FERMES = ('atreides', 'harkonnen', 'corrino')              # closed helmets: the outer head layer of the skin is hidden
@@ -95,12 +96,13 @@ def decoupe(r, src, peau):
 
 def modeles():
     """faction -> (generator object, NPC skin)"""
-    import habitants_dune as H, tenue_guerre_fremen as G
+    import habitants_dune as H, tenue_guerre_fremen as G, tenue_distille as D
     from relief_pillards import R
     out = {}
     for fac, (nom, _, _) in REFS.items():
         h, cl = nom.split('_'); r = R(nom)
         if h == 'fw': getattr(G, cl)(r, G.PAL); peau = G.peau(cl)
+        elif h == 'ds': D.corps(r); peau = D.peau()
         else:
             H.bg_robe(r, H.P[h], cl in H.BG_CL) if h == 'bg' else H.CL[cl](r, H.P[h], h)
             peau = H.base(h, cl, 'a', False)
@@ -110,7 +112,11 @@ def modeles():
 
 def ecrire(reliefs):
     for fac, (r, peau) in modeles().items():
-        j, t, gl = decoupe(r, reliefs[0], peau); j['closed'] = fac in FERMES
+        if REFS[fac][1]: j, t, gl = decoupe(r, reliefs[0], peau)
+        else:                                             # no NPC wears it: its uncut relief is not shipped
+            with tempfile.TemporaryDirectory() as tmp: r.ecrit([tmp]); j, t, gl = decoupe(r, tmp, peau)
+            import tenue_distille; tenue_distille.ecarte(j)
+        j['closed'] = fac in FERMES
         for d in reliefs:
             json.dump(j, open(f'{d}/relief/tenue_{fac}.json', 'w')); t.save(f'{d}/textures/relief/tenue_{fac}.png')
             if gl: gl.save(f'{d}/textures/relief/tenue_{fac}_lueur.png')
@@ -201,11 +207,12 @@ def planches(ar, am, peaux, sortie):
         s.save(f'{sortie}/{nom}.png')
     V = (('front', 0), ('three quarters', 35), ('back', 180), ('back three quarters', 215)); tous = []; seuls = []
     for fac, (nom, maison, job) in REFS.items():
+        if not maison: continue                           # boards of tenue_distille.py
         peau = ouvre(f'{am}/textures/entity/citizen/{maison}/{job}male1_a.png')
         grille(fac, [[A.rendu(peau, [ch(nom)], y, S) for _, y in V], [joueur(fac, y) for _, y in V], [joueur(fac, y, slim=True) for _, y in V]],
                [[f'{t} {fac}, {v}' for v, _ in V] for t in ('NPC', 'player (wide)', 'player (slim)')])
         seuls.append([joueur(fac, y, (p,)) for p in SLOTS for y in (30, 210)]); tous.append(joueur(fac, 28))
-    grille('one_piece_at_a_time', seuls, [[f'{f} {p}' for p in SLOTS for _ in 'ab'] for f in REFS]); grille('seven_players', [tous], [list(REFS)])
+    grille('one_piece_at_a_time', seuls, [[f'{f} {p}' for p in SLOTS for _ in 'ab'] for f in REFS if REFS[f][1]]); grille('seven_players', [tous], [[f for f in REFS if REFS[f][1]]])
 
 
 if __name__ == '__main__':

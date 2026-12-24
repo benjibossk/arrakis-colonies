@@ -26,6 +26,7 @@ The House banners are the first reference: `docs/curseforge/img/house_{at,co,ct,
 | `tools/relief_pillards.py` | Box and texture engine, shared materials (`MAT`) |
 | `tools/habitants_dune.py` | House palettes, clothes and bodies per job |
 | `tools/tenues_joueur.py` | Player armour cut out of the NPC outfits, called by `habitants_dune.py`; `--check`, `--preview` |
+| `tools/tenue_distille.py` | Bare stillsuit of the player (`dunemm:stillsuit_*`), with its own preview boards |
 | `tools/tetes_dune.py` | Heads: cuts, headgear, variants (`NV` must equal `DunePillards.NB_TETES`) |
 | `tools/pnj_dune.py` | Named NPCs (CHOAM factor, Guild agent, officers...): one unique outfit each, own palettes |
 | `tools/apercu_relief.py` | Contact sheet without starting the game |
@@ -48,11 +49,13 @@ An outfit modelled in volume for an NPC is also the armour of the player, with n
 | `fremen_war` | Fighter | `fw_garde` |
 | `smugglers` | Smuggler guard | `ct_garde` |
 | `bene_gesserit` | Reverend Mother | `bg_noble` |
+| `dunemm:stillsuit` | none yet | `tools/tenue_distille.py` |
 
 - To change the look of a player set, change the NPC in `tools/habitants_dune.py` and regenerate: it calls `tools/tenues_joueur.py`, which writes `relief/tenue_<faction>.json` and its textures. Never edit these files by hand.
 - The outfit is cut into helmet (head), chestplate (body and arms), leggings (belt, skirts, legs) and boots. Each piece must stand alone: `python tools/tenues_joueur.py --check <assets/dune_pillards>` fails if a part floats.
 - The skin, nose, ears and eyes of the NPC are left out. The clothes painted on its skin become a thin shell. Slim arms have their own widths in the file.
 - `TenueJoueur.java` draws the pieces on players, armour stands and every humanoid that has an armour layer. An NPC that already wears a House outfit does not show them.
+- The bare stillsuit (`dunemm:stillsuit_*`) follows the same path without an NPC: `tools/tenue_distille.py` draws it with the shared engine, `tools/tenues_joueur.py` cuts it. It is the close-fitting suit alone: grey-brown ribbed pads, nose tube, filter mask worn low, hood rolled on the nape, heel pumps. Bare head and no robe keep it apart from `fremen` (sand robe, turban) and `fremen_war` (helmet, pack, pale tubes). `tools/armures_dune.py` writes its four icons over those of dunemm.
 - A new wearable set needs an entry in `REFS` and in the `PIECE` pattern of `TenueJoueur.java`.
 
 ## Check before a merge

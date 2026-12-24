@@ -1985,6 +1985,22 @@ file = "kubejs/assets/dunemm/textures/item/spice_fuel.png"
 hash = "29d905ddddd19fd0647a8b60da91d4beacb8f9eeb610189249f3f5b25663d0d0"
 
 [[files]]
+file = "kubejs/assets/dunemm/textures/item/stillsuit_boots.png"
+hash = "2cfd71a47649ed24eae03837afa976b6bd983be043abc1054f44ffdb93684612"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/item/stillsuit_chestplate.png"
+hash = "4a278ebe30a447f4a304470c6bc421268924b02e40a75ec060b46f705ea258a4"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/item/stillsuit_helmet.png"
+hash = "e9e37ba1623475a49f766501ca8480746c1a5c9b9cdac5342a188c4a2db2c66e"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/item/stillsuit_leggings.png"
+hash = "b75b62fde68c92db55df4adeeaa092b7b0263e518df0940d3945b8a748bcd108"
+
+[[files]]
 file = "kubejs/assets/minecolonies/lang/en_us.json"
 hash = "922fd1ba011afcfff8ba592741644a7c10991740cf066b7f238eb0b5b9196a9e"
 

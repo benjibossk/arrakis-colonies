@@ -37,13 +37,14 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 /**
- * The armour dune:&lt;faction&gt;_&lt;piece&gt; worn by anyone (players, armour stands, zombies...) is the outfit of the NPC of
+ * The armour dune:&lt;faction&gt;_&lt;piece&gt; (and dunemm:stillsuit_&lt;piece&gt;) worn by anyone (players, armour stands, zombies...) is the outfit of the NPC of
  * that faction: relief/tenue_&lt;faction&gt;.json, cut by slot by tools/tenues_joueur.py. The flat vanilla armour is
  * replaced by an empty model, so neither its texture nor its glint is drawn.
  */
 final class TenueJoueur<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
     private static final Pattern PIECE = Pattern.compile(
-        "(atreides|harkonnen|corrino|fremen_war|fremen|smugglers|bene_gesserit)_(helmet|chestplate|leggings|boots)");
+        "(?:dune:(?!stillsuit)|dunemm:(?=stillsuit))"
+            + "(atreides|harkonnen|corrino|fremen_war|fremen|smugglers|bene_gesserit|stillsuit)_(helmet|chestplate|leggings|boots)");
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.HEAD};
 
     /** One armour piece, baked once per resource load for each arm width. */
@@ -78,7 +79,7 @@ final class TenueJoueur<T extends LivingEntity, M extends HumanoidModel<T>> exte
         };
         for (var o : BuiltInRegistries.ITEM.entrySet()) {
             var cle = o.getKey().location();
-            if (cle.getNamespace().equals("dune") && PIECE.matcher(cle.getPath()).matches()) e.registerItem(ext, o.getValue());
+            if (PIECE.matcher(cle.toString()).matches()) e.registerItem(ext, o.getValue());
         }
     }
 
@@ -119,8 +120,7 @@ final class TenueJoueur<T extends LivingEntity, M extends HumanoidModel<T>> exte
         var lues = new java.util.HashMap<String, JsonObject>();
         for (var o : BuiltInRegistries.ITEM.entrySet()) {
             var cle = o.getKey().location();
-            if (!cle.getNamespace().equals("dune")) continue;
-            var m = PIECE.matcher(cle.getPath());
+            var m = PIECE.matcher(cle.toString());
             if (!m.matches()) continue;
             String nom = "tenue_" + m.group(1), slot = m.group(2);
             try {
