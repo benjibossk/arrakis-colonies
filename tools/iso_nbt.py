@@ -37,7 +37,7 @@ def modded(ns, n):
 
 def colour(name):
     if name in cache: return cache[name]
-    M={'water':(50,90,170),'water_cauldron':(70,70,75),'smooth_sandstone_stairs':(222,210,160),'decorated_pot':(150,85,60),'lava':(220,100,20),'campfire':(90,60,40),'chest':(160,110,50),'magma_block':(140,50,20),'smooth_sandstone_slab':(222,210,160),'waxed_weathered_cut_copper_slab':(110,150,110)}
+    M={'water':(50,90,170),'blue_industrial_iron_lamp':(110,175,240),'steel_autocannon_barrel':(120,124,130),'industrial_iron_ladder':(96,98,104),'water_cauldron':(70,70,75),'smooth_sandstone_stairs':(222,210,160),'decorated_pot':(150,85,60),'lava':(220,100,20),'campfire':(90,60,40),'chest':(160,110,50),'magma_block':(140,50,20),'smooth_sandstone_slab':(222,210,160),'waxed_weathered_cut_copper_slab':(110,150,110)}
     if name.split(':')[-1] in M: cache[name]=(M[name.split(':')[-1]],1); return cache[name]
     if re.search('_(bed|banner)$', name): name_ = re.sub('_(wall_)?(bed|banner)$', '_wool', name)
     else: name_ = name

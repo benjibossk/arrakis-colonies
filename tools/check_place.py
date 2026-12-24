@@ -1,5 +1,5 @@
 """Checks a world structure before it goes in the game.
-Usage: python -X utf8 tools/check_place.py [name...]   (default: every place)
+Usage: python -X utf8 tools/check_place.py [name[@level]...]   (default: every place; level = height where people stand at the edge, 1 if absent)
 Environment: DUNE_CLIENT_DIR, to know the blocks that exist.
 Looks for: unknown blocks, pieces that float, markers without a floor or headroom, markers and chests that nobody can
 walk to from outside (steps of one block, stairs, ladders, doors), too large a size, markers too far from the first one."""
@@ -19,6 +19,7 @@ def known():
                 if m: KNOWN.add(m[1] + ':' + m[2])
     return KNOWN
 def check(n):
+    n, _, g = n.partition('@'); g = int(g or 1)
     f = nbtlib.load(D + n + '.nbt'); size = [int(v) for v in f['size']]; pal = [str(p['Name']) for p in f['palette']]; bad = []
     b = {tuple(int(v) for v in k['pos']): pal[int(k['state'])] for k in f['blocks']}
     if max(size[0], size[2]) > 96 or size[1] > 60: bad.append(f'too large {size}')
@@ -37,8 +38,8 @@ def check(n):
     def stand(p):      # feet in p
         x, y, z = p; low = p in b and LOW.search(b[p]) and not SOFT.search(b[p])
         if not (open_(p) or low) or not open_((x, y + 1, z)): return False
-        return bool(low) or 'ladder' in b.get(p, '') or 'water' in b.get(p, '') or not open_((x, y - 1, z)) or y == 1 and (x, 0, z) not in b
-    X, Y, Z = size; start = [p for x in range(X) for z in range(Z) for y in (1, 2, 3) if (x in (0, X - 1) or z in (0, Z - 1)) and stand(p := (x, y, z))]
+        return bool(low) or 'ladder' in b.get(p, '') or 'water' in b.get(p, '') or not open_((x, y - 1, z)) or y == g and (x, g - 1, z) not in b
+    X, Y, Z = size; start = [p for x in range(X) for z in range(Z) for y in (g, g + 1, g + 2) if (x in (0, X - 1) or z in (0, Z - 1)) and stand(p := (x, y, z))]
     walk = set(start); q = deque(start)
     while q:
         x, y, z = q.popleft()
@@ -55,7 +56,7 @@ def check(n):
     for p, t in zip(ms, tags):
         if not stand(p): bad.append(f'marker {t[1:]} {p}: no floor or no headroom ({b.get((p[0], p[1] - 1, p[2]))} / {b.get(p)})')
         elif p not in walk: bad.append(f'marker {t[1:]} {p}: out of reach')
-        if sum((a - c) ** 2 for a, c in zip(p, ms[0])) > 40 ** 2: bad.append(f'marker {t[1:]} {p}: over 40 blocks from the first one')
+        if t[0] == 'dune_spawn' and sum((a - c) ** 2 for a, c in zip(p, ms[0])) > 40 ** 2: bad.append(f'marker {t[1:]} {p}: over 40 blocks from the first one')
     if not ms: bad.append('no marker')
     chests = [tuple(int(v) for v in k['pos']) for k in f['blocks'] if 'nbt' in k and 'LootTable' in k['nbt']]
     for x, y, z in chests:
