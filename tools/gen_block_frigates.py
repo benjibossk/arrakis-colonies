@@ -1,0 +1,421 @@
+"""Block-built ships with real interiors, made to be assembled later with Create Aeronautics / Sable:
+block_shuttle, block_frigate_{atreides,harkonnen,corrino,smugglers}, block_troop_transport, block_heighliner.
+The parked scenery ships of gen_ships.py are another set and stay as they are.
+Axes: x = 0 is the middle, the bow points to -z (north), the ground is under y = 0. Decks are named by the height F of
+their floor block; two main decks are 4 apart, which leaves 3 blocks of headroom.
+A station is a seat with a free cell in front of it and a brass casing under that cell: the controls go there.
+Every ship is checked before it is written (see `check`); any fault stops the script with an error.
+Block ids are compared with the jars when DUNE_CLIENT_DIR is set (client folder, only read).
+Usage: python tools/gen_block_frigates.py [output directory] [--only name,name] [--plan F] [--json file]"""
+import sys, os, re, io, json, glob, zipfile, collections, structlib
+import numpy as np
+from voxkit import *
+M = 'minecraft:'; C = 'create:'; D = 'createdeco:'
+SPOT = 'create:brass_casing'          # floor under a free cell kept for the Aeronautics controls
+TUFF = fam(M + 'polished_tuff'); LIME = fam(C + 'polished_cut_limestone'); LBRICK = fam(C + 'cut_limestone_bricks'); CTUFF = fam(C + 'polished_cut_tuff'); TBRICK = fam(C + 'cut_tuff_bricks')
+DARK = fam(M + 'polished_deepslate'); TILE = fam(M + 'deepslate_tiles'); DBRICK = fam(M + 'deepslate_bricks'); BLACK = fam(M + 'polished_blackstone'); BBRICK = fam(M + 'polished_blackstone_bricks')
+RED = fam(M + 'red_nether_bricks'); AND = fam(M + 'polished_andesite'); STONE = fam(M + 'smooth_stone', M + 'stone_stairs', M + 'smooth_stone_slab'); SCORIA = fam(C + 'polished_cut_scoria')
+QUARTZ = fam(M + 'smooth_quartz'); COPPER = fam(M + 'waxed_cut_copper'); XCOPPER = fam(M + 'waxed_exposed_cut_copper'); GREEN = fam(M + 'waxed_weathered_cut_copper')
+OCH = fam(C + 'polished_cut_ochrum'); DRIP = fam(C + 'polished_cut_dripstone'); SAND = fam(M + 'smooth_sandstone'); MUD = fam(M + 'mud_bricks')
+IRON = C + 'industrial_iron_block'
+def seat(c): return f'create:{c}_seat'
+def st(f, d, half='bottom'): return f'{f[1]}[facing={d},half={half}]'
+def slab(f, t='bottom'): return f'{f[2]}[type={t}]'
+
+
+# ---------- volumes ----------
+def ell(cx, cy, cz, rx, ry, rz):
+    """Ellipsoid with a distance that stays right on long shapes (keeps the shell thin at the tips)."""
+    def f(X, Y, Z):
+        x, y, z = X - cx, Y - cy, Z - cz
+        a = np.sqrt((x / rx) ** 2 + (y / ry) ** 2 + (z / rz) ** 2) + 1e-6; b = np.sqrt((x / rx ** 2) ** 2 + (y / ry ** 2) ** 2 + (z / rz ** 2) ** 2) + 1e-6
+        return a * (a - 1) / b
+    return f
+def tube(axis, c1, c2, r1, r2, lo, hi):
+    """Elliptic cylinder; same axes as `cyl`."""
+    def f(X, Y, Z):
+        p = {'x': (Y, Z, X), 'y': (X, Z, Y), 'z': (X, Y, Z)}[axis]; u, v = p[0] - c1, p[1] - c2
+        a = np.sqrt((u / r1) ** 2 + (v / r2) ** 2) + 1e-6; b = np.sqrt((u / r1 ** 2) ** 2 + (v / r2 ** 2) ** 2) + 1e-6
+        return np.maximum.reduce([a * (a - 1) / b, lo - p[2], p[2] - hi])
+    return f
+def capsule(axis, c1, c2, r, lo, hi):
+    def f(X, Y, Z):
+        p = {'x': (Y, Z, X), 'y': (X, Z, Y), 'z': (X, Y, Z)}[axis]; t = p[2] - np.clip(p[2], lo, hi)
+        return np.sqrt((p[0] - c1) ** 2 + (p[1] - c2) ** 2 + t ** 2) - r
+    return f
+def grow(f, d): return lambda X, Y, Z: f(X, Y, Z) - d
+def every(axis, step, phase, half):
+    """Slices of thickness 2 * half every `step` blocks: raised ribs with inter(grow(hull, d), every(...))."""
+    return lambda X, Y, Z: np.abs(({'x': X, 'y': Y, 'z': Z}[axis] - phase + step / 2) % step - step / 2) - half
+
+
+DIRS6 = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
+class Ship(V):
+    def __init__(s, name, decks, maxblocks=9000):
+        super().__init__(); s.name, s.decks, s.maxblocks = name, decks, maxblocks; s.stations = []; s.low = []; s.open = []; s.panes = []; s.rooms = []
+    # ---- hull and decks ----
+    def isair(s, x, y, z): return s.b.get((x, y, z)) == AIR
+    def air(s, x1, x2, y1, y2, z1, z2):
+        return [(x, y, z) for x in range(x1, x2 + 1) for y in range(y1, y2 + 1) for z in range(z1, z2 + 1) if s.b.get((x, y, z)) == AIR]
+    def deck(s, F, mat, lining, zone=(-99, 99, -99, 99), h=3):
+        """Floor where the hull leaves h clear blocks; the low edges are closed by a straight inner wall."""
+        x1, x2, z1, z2 = zone; col = {(x, z) for (x, y, z), t in s.b.items() if y == F + 1 and t == AIR and x1 <= x <= x2 and z1 <= z <= z2}
+        ok = {(x, z) for x, z in col if all(s.isair(x, F + i, z) for i in range(1, h + 1))}
+        near = {(x + a, z + b) for x, z in ok for a in (-1, 0, 1) for b in (-1, 0, 1)}
+        for x, z in ok | (near & col):
+            if s.b.get((x, F, z), AIR) == AIR: s.set(x, F, z, mat(x, z) if callable(mat) else mat)
+        for x, z in (near & col) - ok:
+            for i in range(1, h + 1):
+                if s.isair(x, F + i, z): s.set(x, F + i, z, lining)
+        for x, z in near - col:                                          # the skin itself is the wall; no pocket under it
+            if s.b.get((x, F, z)) == AIR: s.set(x, F, z, lining)
+    def wallz(s, z, F, mat, doors=((0, 1),), h=3, x1=-99, x2=99):
+        for (x, y, zz), t in list(s.b.items()):
+            if zz == z and F < y <= F + h and t == AIR and x1 <= x <= x2 and not any(abs(x - c) <= w for c, w in doors): s.set(x, y, z, mat)
+    def wallx(s, x, F, mat, z1, z2, doors=(), h=3):
+        for z in range(z1, z2 + 1):
+            for y in range(F + 1, F + h + 1):
+                if s.isair(x, y, z) and not any(abs(z - c) <= w for c, w in doors): s.set(x, y, z, mat)
+    # ---- openings ----
+    def bore(s, x, y, z, d, glass, depth=4, back=AIR):
+        """From outside, goes in direction d to the skin and replaces it by glass; opens what is behind up to the room."""
+        v = DIRS[d]
+        for _ in range(60):
+            if s.b.get((x, y, z)) is not None: break
+            x, y, z = x + v[0], y + v[1], z + v[2]
+        else: return False
+        run = []
+        while s.b.get((x, y, z)) not in (None, AIR): run.append((x, y, z)); x, y, z = x + v[0], y + v[1], z + v[2]
+        if s.b.get((x, y, z)) is None or not run or len(run) > depth: return False
+        for i, c in enumerate(run): s.set(*c, glass if i == 0 else back)
+        s.panes += [(c, glass) for c in run]; return True
+    def glaze(s):
+        """Cells opened behind a window that still touch the sky take a pane too."""
+        for (x, y, z), glass in s.panes:
+            if s.b.get((x, y, z)) == AIR and any((x + a, y + b, z + c) not in s.b for a, b, c in DIRS6): s.set(x, y, z, glass)
+    def side_windows(s, y, zs, glass, depth=4):
+        for z in zs: s.bore(60, y, z, 'west', glass, depth); s.bore(-60, y, z, 'east', glass, depth)
+    # ---- ways up and down ----
+    def flight(s, x, F, z, d, w, fm, rail=None, rise=4):
+        """Inner stairs of half-width w from deck F to deck F + rise, first step at (x, z), climbing towards d."""
+        v = DIRS[d]; p = (abs(v[2]), abs(v[0]))
+        at = lambda i, k: (x + v[0] * i + p[0] * k, z + v[2] * i + p[1] * k)
+        for i in range(rise):
+            for k in range(-w, w + 1):
+                a, c = at(i, k)
+                for y in range(F + 2 + i, F + rise + 4):
+                    if (y <= F + rise or s.b.get((a, y, c)) != AIR) and (y <= F + rise): s.set(a, y, c, AIR)
+                s.set(a, F + 1 + i, c, st(fm, d))
+                if i: s.set(a, F + i, c, st(fm, OPP[d], 'top'))
+        if rail:
+            for i in range(-1, rise):
+                for k in ((-w - 1, w + 1) if i >= 0 else range(-w - 1, w + 2)):
+                    a, c = at(i, k)
+                    if s.isair(a, F + rise + 1, c): s.set(a, F + rise + 1, c, rail)
+    def ramp(s, x, F, z, d, w, fm, cheek, rail, clear=3):
+        """Way in from the ground: the first step is level with deck F at (x, z), going down towards d."""
+        v = DIRS[d]; p = (abs(v[2]), abs(v[0]))
+        at = lambda i, k: (x + v[0] * i + p[0] * k, z + v[2] * i + p[1] * k)
+        for i in range(F + 1):
+            for k in range(-w, w + 1):
+                a, c = at(i, k)
+                for y in range(F - i + 1, F + clear + 1):
+                    if (a, y, c) in s.b: s.set(a, y, c, AIR)
+                s.set(a, F - i, c, st(fm, OPP[d]))
+                if F - i - 1 >= 0: s.set(a, F - i - 1, c, st(fm, d, 'top'))
+            for k in (-w - 1, w + 1):
+                a, c = at(i, k)
+                if s.b.get((a, F - i, c), AIR) == AIR: s.set(a, F - i, c, cheek)
+                if i < F and s.b.get((a, F - i - 1, c), AIR) == AIR: s.set(a, F - i - 1, c, cheek)
+                if i < F - 0 and s.b.get((a, F - i + 1, c), AIR) == AIR: s.set(a, F - i + 1, c, rail)
+    def ladder(s, x, y1, y2, z, facing, back=None):
+        v = DIRS[OPP[facing]]
+        for y in range(y1, y2 + 1):
+            s.set(x, y, z, f'{M}ladder[facing={facing}]')
+            if back and s.b.get((x + v[0], y, z + v[2]), AIR) == AIR: s.set(x + v[0], y, z + v[2], back)
+    def leg(s, x, z, fm, core, r=1, top=30, sym=True):
+        """Straight landing leg: wide foot, shin up to the first hull block."""
+        for sx in ({x, -x} if sym else {x}):
+            for a in range(-r, r + 1):
+                for b in range(-r, r + 1):
+                    if abs(a) == r and abs(b) == r and r: continue
+                    if s.b.get((sx + a, 0, z + b)) is None:
+                        s.set(sx + a, 0, z + b, fm[0] if abs(a) < r and abs(b) < r else st(fm, 'west' if a == r else 'east' if a == -r else 'north' if b == r else 'south'))
+            for y in range(1, top):
+                if s.b.get((sx, y, z)) is not None: break
+                s.set(sx, y, z, core)
+    # ---- fittings ----
+    def station(s, role, x, y, z, d, colour, console=None):
+        """Seat facing d at (x, y, z), controls cell in front, console behind that cell."""
+        v = DIRS[d]; c = (x + v[0], y, z + v[2]); s.set(x, y, z, seat(colour)); s.set(*c, AIR); s.set(c[0], y - 1, c[2], SPOT); s.stations.append((role, (x, y, z), c, d))
+        if console:
+            q = (c[0] + v[0], y, c[2] + v[2])
+            if s.isair(*q): s.set(*q, console)
+    def seats(s, colour, cells, role=None):
+        for c in cells:
+            s.set(*c, seat(colour))
+            if role: s.stations.append((role, c, None, None))
+    def bed(s, x, y, z, d, colour):
+        v = DIRS[d]; s.set(x, y, z, f'{M}{colour}_bed[facing={d},part=foot,occupied=false]'); s.set(x + v[0], y, z + v[2], f'{M}{colour}_bed[facing={d},part=head,occupied=false]')
+    def store(s, *cells):
+        for c in cells: s.set(*c, M + 'barrel[facing=up,open=false]')
+    def lights(s, F, block, xs, zs, h=3):
+        """Flush light in the ceiling, or in the floor when the ceiling is the outer skin."""
+        for x in xs:
+            for z in zs:
+                if not s.isair(x, F + 1, z) or s.b.get((x, F, z), AIR) == AIR: continue
+                y = next((y for y in range(F + 2, F + 12) if s.b.get((x, y, z)) != AIR), None)
+                if y and s.b.get((x, y, z)) and s.b.get((x, y + 1, z)) is not None and not re.search('stairs|slab|seat|bed', s.b[(x, y, z)]): s.set(x, y, z, block)
+                elif s.b[(x, F, z)] != SPOT: s.set(x, F, z, block)
+    def skin(s, x, y, z, d):
+        """First block met from (x, y, z) towards d."""
+        v = DIRS[d]
+        for _ in range(80):
+            if s.b.get((x, y, z)) not in (None, AIR): return x, y, z
+            x, y, z = x + v[0], y + v[1], z + v[2]
+    def topof(s, x, z): return max((y for y in range(0, 60) if s.b.get((x, y, z)) not in (None, AIR)), default=None)
+    def seal(s):
+        """Drops what hangs on nothing after the cuts, and the air cells left outside the hull."""
+        comps = components(s.b)
+        for c in comps[1:]:
+            if len(c) > 12: continue                       # big pieces are a drawing mistake: the check will report them
+            for k in c: s.b.pop(k)
+
+
+# ---------- checks ----------
+def components(b):
+    todo = {k for k, t in b.items() if t != AIR}; out = []
+    while todo:
+        k = todo.pop(); c = [k]; q = [k]
+        while q:
+            x, y, z = q.pop()
+            for n in ((x + 1, y, z), (x - 1, y, z), (x, y + 1, z), (x, y - 1, z), (x, y, z + 1), (x, y, z - 1)):
+                if n in todo: todo.discard(n); c.append(n); q.append(n)
+        out.append(c)
+    return sorted(out, key=len, reverse=True)
+
+FALLING = re.compile(r'^(sand|red_sand|gravel|suspicious_.*|.*_concrete_powder|(chipped_|damaged_)?anvil|dragon_egg|scaffolding|pointed_dripstone|casting_sand)$')
+ENTITY = re.compile(r'(_bed|barrel|chest|banner|furnace|smoker|hopper|lectern|shulker_box|dispenser|dropper|_sign|steering_wheel|throttle_lever|navigation_table|physics_assembler|enchanting_table|beacon|brewing_stand|cannon_mount|_pot)$')
+LIGHT = {'sea_lantern': 15, 'shroomlight': 15, 'pearlescent_froglight': 15, 'ochre_froglight': 15, 'verdant_froglight': 15, 'glowstone': 15, 'lantern': 15, 'soul_lantern': 10, 'end_rod': 14, 'magma_block': 3, 'crying_obsidian': 10}
+CLEAR = re.compile(r'glass|_bars|_wall$|_fence|_slab|_stairs|_pane|ladder|carpet|_bed|_seat|rod|chain|lantern|lamp|girder|catwalk|support|banner|trapdoor|button|mesh')
+def solidity(t):
+    """Occupied part of the cell in half blocks (bottom, top), or None when a player walks through."""
+    if t is None or t == AIR: return None
+    nm, p = props(t); k = nm.split(':')[1]
+    if k == 'ladder' or k.endswith(('_carpet', '_button', 'banner', 'lever', '_lamp')) and k != 'redstone_lamp': return None
+    if k.endswith('_slab') and p.get('type') != 'double': return (0, 1) if p.get('type', 'bottom') == 'bottom' else (1, 2)
+    if k.endswith(('_seat', '_bed')): return (0, 1)
+    return (0, 2)
+
+def walk(b):
+    """Every place a walking player reaches from the ground, without a jump. Returns {(x, z, height in half blocks)}, ladder cells and falls."""
+    xs, ys, zs = zip(*[k for k, t in b.items() if t != AIR]); lo = (min(xs) - 3, min(zs) - 3); hi = (max(xs) + 3, max(zs) + 3); top = max(ys) + 4
+    memo = {}
+    def sol(c):
+        if c not in memo: memo[c] = solidity(b.get(c))
+        return memo[c]
+    def lad(c): return 'ladder[' in (b.get(c) or '')
+    def free(x, z, h1, h2):
+        for y in range(h1 // 2, (h2 + 1) // 2):
+            o = sol((x, y, z))
+            if o and y * 2 + o[0] < h2 and y * 2 + o[1] > h1: return False
+        return True
+    def support(x, z, h):
+        """Top of the first thing under height h."""
+        for y in range((h - 1) // 2, -1, -1):
+            o = sol((x, y, z))
+            if o and y * 2 + o[1] <= h: return y * 2 + o[1], b.get((x, y, z))
+        return 0, None
+    start = (lo[0], lo[1], 0); seen = {start}; q = collections.deque([start]); climbed = set(); falls = {}
+    def add(n):
+        if n not in seen: seen.add(n); q.append(n)
+    def climb(x, y, z):
+        todo = [(x, y, z)]
+        while todo:
+            c = todo.pop()
+            if c in climbed: continue
+            climbed.add(c); x, y, z = c
+            for dy in (1, -1):
+                if lad((x, y + dy, z)): todo.append((x, y + dy, z))
+            for yy in (y, y + 1):
+                h = yy * 2
+                if yy == y + 1 and (lad((x, yy, z)) or sol((x, yy, z))): continue
+                for dx, _, dz in DIRS.values():
+                    if free(x + dx, z + dz, h, h + 4) and free(x, z, h, h + 4) and support(x + dx, z + dz, h)[0] == h: add((x + dx, z + dz, h))
+            if y == 0 or sol((x, y - 1, z)): add((x, z, y * 2))
+    while q:
+        x, z, h = q.popleft()
+        for y in (h // 2, h // 2 - 1):
+            if lad((x, y, z)): climb(x, y, z)
+        for d, (dx, _, dz) in DIRS.items():
+            a, c = x + dx, z + dz
+            if not (lo[0] <= a <= hi[0] and lo[1] <= c <= hi[1]): continue
+            if lad((a, h // 2, c)): climb(a, h // 2, c); continue
+            if lad((a, h // 2 - 1, c)): climb(a, h // 2 - 1, c); continue
+            done = False
+            for t in (h, h + 1, h - 1, h + 2, h - 2):
+                if t < 0 or not free(a, c, t, t + 4): continue
+                g, what = support(a, c, t)
+                if g != t: continue
+                if t > h and not free(x, z, h, t + 4) or t < h and not free(a, c, t, h + 4): continue
+                if t == h + 2 and not ('_stairs' in (what or '') and f'facing={d}' in what): continue
+                if t == h - 2:
+                    under = support(x, z, h)[1] or ''
+                    if not ('_stairs' in under and f'facing={OPP[d]}' in under): continue
+                add((a, c, t)); done = True; break
+            if not done and free(a, c, h, h + 4):
+                g = support(a, c, h)[0]
+                if h - g >= 4: falls[(x, h / 2, z)] = (d, (h - g) / 2)
+    return seen, climbed, falls
+
+def lightmap(b, cells):
+    lv = {}; q = collections.deque()
+    for k, t in b.items():
+        n = props(t)[0].split(':')[1]; l = LIGHT.get(n, 15 if n.endswith('_lamp') and 'lit=true' in t else 0)
+        if l: lv[k] = l; q.append(k)
+    while q:
+        x, y, z = k = q.popleft()
+        if lv[k] <= 1: continue
+        for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+            n = (x + v[0], y + v[1], z + v[2]); t = b.get(n)
+            if t is None or (t != AIR and not CLEAR.search(props(t)[0])): continue
+            if lv.get(n, 0) < lv[k] - 1: lv[n] = lv[k] - 1; q.append(n)
+    return lv
+
+_IDS = None
+def known_ids():
+    global _IDS
+    g = os.environ.get('DUNE_CLIENT_DIR')
+    if _IDS is None and g:
+        _IDS = set()
+        def scan(z, deep):
+            for n in z.namelist():
+                m = re.fullmatch(r'assets/([^/]+)/blockstates/(.+)\.json', n)
+                if m: _IDS.add(m[1] + ':' + m[2])
+                elif deep and n.endswith('.jar'): scan(zipfile.ZipFile(io.BytesIO(z.read(n))), False)
+        for j in [g + '/versions/1.21.1/1.21.1.jar'] + glob.glob(g + '/mods/*.jar'): scan(zipfile.ZipFile(j), True)
+    return _IDS
+
+def check(s):
+    b = s.b; err = []; solid = {k: t for k, t in b.items() if t != AIR}
+    comp = components(b)
+    if len(comp) > 1: err.append(f'{len(comp)} separate pieces, the second has {len(comp[1])} blocks near {comp[1][0]}')
+    names = {props(t)[0] for t in solid.values()}
+    for n in sorted(names):
+        k = n.split(':')[1]
+        if FALLING.match(k) or k in ('water', 'lava') or n.startswith('minecolonies:'): err.append('forbidden block ' + n)
+    if any('waterlogged=true' in t for t in solid.values()): err.append('waterlogged block')
+    ids = known_ids()
+    if ids:
+        for n in sorted(names - ids): err.append('unknown block ' + n)
+    ent = sum(bool(ENTITY.search(props(t)[0])) for t in solid.values())
+    if ent > 40: err.append(f'{ent} block entities')
+    if len(solid) > s.maxblocks: err.append(f'{len(solid)} blocks, limit {s.maxblocks}')
+    if min(y for _, y, _ in solid) != 0: err.append('the lowest block is not at y = 0')
+    seen, climbed, falls = walk(b)
+    for (x, y, z), (d, n) in sorted(falls.items()): err.append(f'open edge at {x, y, z} towards {d}: {n} blocks down')
+    for role, (x, y, z), ctl, d in s.stations:
+        if '_seat' not in b.get((x, y, z), ''): err.append(f'{role}: no seat at {x, y, z}')
+        if not any((x + v[0], z + v[2], y * 2) in seen for v in DIRS.values()): err.append(f'{role}: seat {x, y, z} not reachable on foot')
+        if solidity(b.get((x, y + 1, z))): err.append(f'{role}: seat {x, y, z} has no room for the head')
+        if ctl and (b.get(ctl) != AIR or b.get((ctl[0], ctl[1] - 1, ctl[2])) != SPOT): err.append(f'{role}: controls cell {ctl} is not free or not marked')
+    for nm, x, y, z in s.rooms:
+        if (x, z, y * 2) not in seen: err.append(f'room {nm} at {x, y, z} not reachable on foot')
+    inside = [(x, z, h) for x, z, h in seen if b.get((x, h // 2, z)) is not None and any(h == 2 * (F + 1) for F in s.decks)]
+    for F in s.decks:
+        if not any(h == 2 * (F + 1) for _, _, h in inside): err.append(f'deck {F} not reachable')
+    def clear(x, z, h):
+        n = 0
+        while n < 4 and not solidity(b.get((x, h // 2 + n, z))): n += 1
+        return n
+    for x, z, h in sorted(inside):
+        if clear(x, z, h) < 3 and not any(x1 <= x <= x2 and z1 <= z <= z2 for x1, x2, z1, z2 in s.low): err.append(f'headroom {clear(x, z, h)} at {x, h // 2, z}')
+    holes = sorted(k for k, t in b.items() if t == AIR and any((k[0] + a, k[1] + c, k[2] + e) not in b for a, c, e in DIRS6) and not any(o[0] <= k[0] <= o[1] and o[2] <= k[1] <= o[3] and o[4] <= k[2] <= o[5] for o in s.open))
+    if holes: err.append(f'{len(holes)} cells open to the sky that are not a declared door, e.g. {holes[:6]}')
+    lv = lightmap(b, None); dark = [(x, h // 2, z) for x, z, h in inside if not lv.get((x, h // 2, z))]
+    if dark: err.append(f'{len(dark)} dark cells, e.g. {dark[:4]}')
+    mn = [min(k[i] for k in b) for i in range(3)]; mx = [max(k[i] for k in b) for i in range(3)]; rel = lambda c: c and [c[i] - mn[i] for i in range(3)]
+    rep = {'name': s.name, 'size': [mx[i] - mn[i] + 1 for i in range(3)], 'blocks': len(solid), 'block_entities': ent, 'walkable': len(inside), 'ladders': len(climbed), 'origin': mn,
+           'stations': [{'role': r, 'seat': rel(a), 'controls': rel(c), 'facing': d} for r, a, c, d in s.stations], 'rooms': [{'name': n, 'at': rel((x, y, z))} for n, x, y, z in s.rooms], 'errors': err}
+    return rep
+
+def plan(s, F):
+    """Text map of a deck, for drawing: . free, ~ hollow, # block, blank outside."""
+    zs = [k[2] for k in s.b]; xs = [k[0] for k in s.b]
+    print(f'{s.name} deck {F}, x {min(xs)}..{max(xs)}')
+    for z in range(min(zs), max(zs) + 1):
+        r = ''
+        for x in range(min(xs), max(xs) + 1):
+            t = s.b.get((x, F + 1, z)); f = s.b.get((x, F, z))
+            r += ' ' if t is None else ('.' if f not in (None, AIR) else '~') if t == AIR else 's' if '_seat' in t else 'b' if '_bed' in t else 'H' if 'ladder' in t else 'o' if 'barrel' in t else '^' if '_stairs' in t else '|' if '_wall' in t or 'bars' in t else 'g' if 'glass' in t else '#'
+        print(f'{z:4d} {r}')
+
+
+# ================================================================ shuttle ================================================================
+def shuttle():
+    """Guild lighter: a ribbed seed with the open ring of a heighliner for a stern."""
+    F = 3; v = Ship('block_shuttle', [F], 2000)
+    hullf = union(inter(ell(.5, 5.6, 0, 5.9, 4.4, 12.5), plane(0, 0, 1, 3)), tube('z', .5, 5.6, 5.9, 4.4, -1.5, 8))
+    body = inter(hullf, plane(0, -1, 0, -2.2))
+    ribs = inter(grow(hullf, .6), every('z', 3, .5, .5), plane(0, 0, -1, 7), plane(0, 0, 1, 7), plane(0, -1, 0, -3))
+    ring = minus(inter(tube('z', .5, 5.6, 7.4, 5.9, 7, 10), plane(0, -1, 0, -1.4)), tube('z', .5, 5.6, 5.4, 4.2, 8, 9), tube('z', .5, 5.6, 6.4, 5, 9, 11))
+    def pal(x, y, z):
+        if z >= 7: return LIME if z == 9 or abs(x) < 6 and z == 7 else TUFF
+        if z % 3 == 0 and z > -8: return LIME
+        return DARK if y <= 3 else AND
+    v.sculpt(union(body, ribs, ring), (-9, 1, -14, 9, 12, 10), pal, shell=1.0)
+    v.deck(F, C + 'polished_cut_tuff', AND[0])
+    for x in range(-5, 6):                                             # porch inside the ring
+        for z in (8, 9):
+            if v.get(x, F, z) in (None, AIR): v.set(x, F, z, TUFF[0])
+            if v.get(x, F + 1, z) is None and z == 9 and abs(x) > 1: v.set(x, F + 1, z, D + 'industrial_iron_bars')
+    for x in (-1, 0, 1):                                               # stern door
+        for y in range(F + 1, F + 4): v.set(x, y, 7, AIR)
+    for y in range(F + 1, F + 5): v.sym(2, y, 7, OCH[0])
+    for x in (-1, 0, 1): v.set(x, F + 4, 7, OCH[0])
+    v.ramp(0, F, 10, 'south', 1, TUFF, DARK[0], M + 'polished_deepslate_wall')
+    # visor and portholes in the orange of the spice gas
+    for x in range(-3, 4):
+        for y in (5, 6): v.bore(x, y, -20, 'south', M + 'orange_stained_glass', 5)
+    v.side_windows(5, (-1, 1, 4, 5), M + 'orange_stained_glass'); v.side_windows(6, (-1, 1, 4, 5), M + 'orange_stained_glass')
+    # skids: one under the nose, two under the ring
+    for z in (-7, -6): v.leg(0, z, DARK, DARK[0], 1, sym=False)
+    for z in (3, 4): v.leg(4, z, DARK, DARK[0], 1)
+    for z in range(-4, 3): v.sym(2, 2, z, M + 'pearlescent_froglight') if v.get(2, 2, z) else None     # suspensor strips
+    # cabin
+    v.station('Pilot', -1, F + 1, -7, 'north', 'orange', st(DARK, 'south', 'top')); v.station('Copilot', 1, F + 1, -7, 'north', 'orange', st(DARK, 'south', 'top'))
+    v.seats('brown', [(x, F + 1, z) for z in (-1, 1) for x in (-4, 4)], 'Passenger')
+    v.store((-4, F + 1, 5), (-4, F + 1, 6), (4, F + 1, 6), (4, F + 1, 5))
+    v.lights(F, M + 'ochre_froglight', (0,), (-4, 0, 4)); v.rooms = [('cabin and hold', 0, F + 1, 4)]
+    v.open = [(-9, 9, 0, 12, 7, 20)]
+    # mast
+    t = v.topof(0, 2); v.set(0, t + 1, 2, D + 'industrial_iron_bars'); v.set(0, t + 2, 2, M + 'lightning_rod[facing=up]')
+    return v
+
+
+SHIPS = collections.OrderedDict(shuttle=shuttle)
+def main(a):
+    only = plans = js = None; out = 'server/kubejs/data/dune/structure'; reps = []
+    while a:
+        k = a.pop(0)
+        if k == '--only': only = a.pop(0).split(',')
+        elif k == '--plan': plans = [int(i) for i in a.pop(0).split(',')]
+        elif k == '--json': js = a.pop(0)
+        else: out = k
+    structlib.OUT = out; bad = 0
+    if not os.environ.get('DUNE_CLIENT_DIR'): print('DUNE_CLIENT_DIR is not set: block ids are NOT compared with the jars')
+    for n, f in SHIPS.items():
+        if only and n not in only: continue
+        v = f()
+        if plans:
+            for F in plans: plan(v, F)
+        v.seal(); v.glaze(); v.seal(); connect(v.b); r = check(v); reps.append(r)
+        print(n, r['size'], r['blocks'], 'blocks,', r['block_entities'], 'block entities,', r['walkable'], 'walkable cells,', len(r['stations']), 'stations')
+        for e in r['errors'][:25]: print('  ERROR', e)
+        if len(r['errors']) > 25: print('  ...', len(r['errors']), 'errors')
+        bad += len(r['errors'])
+        if not r['errors'] or '--force' in sys.argv: structlib.T.save(v, v.name)
+    if js: json.dump(reps, open(js, 'w', newline='\n'), indent=1)
+    if bad: sys.exit(f'{bad} errors: the faulty ships were not written')
+
+if __name__ == '__main__': main([i for i in sys.argv[1:] if i != '--force'])
