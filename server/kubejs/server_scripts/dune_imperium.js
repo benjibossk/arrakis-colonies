@@ -57,6 +57,7 @@ function tributeSettle(s, p, ids, debt) {
   tributeWrite(s, 'dune_tribute', ids, 0)
   tributeWrite(s, 'dune_tribute_debt', ids, debt)
   if (getFaction(p) == 'corrino' && debt == 0 && before >= TRIBUTE_DAY) addRep(p, TRIBUTE_ON_TIME, 'tribute', 'corrino')
+  musicMoment(p, 'council')
 }
 // The quest book has just taken TRIBUTE_BOOK. Each member of the team claims the reward of the quest: only the
 // first one settles the account, the others find a clock that has just started again.

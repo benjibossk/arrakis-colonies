@@ -226,6 +226,7 @@ function dvSend(server, p, key) {
   server.runCommandSilent(`execute in ${P.dim} run tp ${name} ${spot[0] + 0.5} ${y} ${spot[1] + 0.5} 180 0`)
   server.runCommandSilent(`title ${name} title ${JSON.stringify(Object.assign(TO('voyage.dest.' + key), { color: 'gold' }))}`)
   server.runCommandSilent(`title ${name} subtitle ${TJ('voyage.arrived', 'yellow')}`)
+  musicMoment(p, 'voyage')
   server.scheduleInTicks(200, () => dvForce(server, P.dim, port.x, port.z, false))
   return true
 }

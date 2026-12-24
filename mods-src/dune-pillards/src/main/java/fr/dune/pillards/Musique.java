@@ -33,13 +33,17 @@ public class Musique {
     private static final double PORTEE_VER = 96;
     private static final int TENUE_MOMENT = 1500, TENUE_TRANSE = 1800;   // victoire, defaite ; epice
     private static final int TENUE_FIN = 3600;                       // but ultime d'une Maison : le morceau presque entier
+    private static final int TENUE_LIEU = 300, TENUE_VOL = 200;      // le morceau reste apres la sortie du lieu, du vol
 
     private static final Set<String> FORTES = Set.of("worm", "combat", "ride", "victory", "defeat", "storm", "credits");
+    private static final Set<String> CALMES = Set.of("voyage", "council", "funeral");
     private static final RandomSource HASARD = RandomSource.create();
     private static String maison = "";
     private static Piste piste;
     private static String situation = "";
     private static int temps, attente = 40, finCombat, finVer;
+    private static String lieu = "", calme = "";                      // lieu nomme ; voyage, conseil ou funerailles
+    private static int finLieu, finVol, finCalme;
     private static boolean themeMaison;
     private static boolean colonie, mort;
     private static String moment = "";
@@ -63,9 +67,27 @@ public class Musique {
         colonie = dedans;
     }
 
-    /** "victory", "defeat" ou "credits" : un morceau joue tout de suite, puis la musique du lieu revient. */
+    /** "sietch", "arrakeen", "harvest" ou "" (kubejs : dune_music.js). */
+    public static void lieu(String nom) {
+        if (nom != null && !nom.isEmpty()) {
+            lieu = nom;
+            finLieu = Integer.MAX_VALUE;
+        } else if (finLieu == Integer.MAX_VALUE) {
+            finLieu = temps + TENUE_LIEU;
+        }
+    }
+
+    /**
+     * "victory", "defeat" ou "credits" : un morceau joue tout de suite, puis la musique du lieu revient.
+     * "voyage", "council" et "funeral" passent sous la tempete, le combat et le ver.
+     */
     public static void moment(String nom) {
         if (!existe(nom)) return;
+        if (CALMES.contains(nom)) {
+            calme = nom;
+            finCalme = temps + TENUE_MOMENT;
+            return;
+        }
         moment = nom;
         finMoment = temps + (nom.equals("credits") ? TENUE_FIN : TENUE_MOMENT);
         if (nom.equals("victory")) finCombat = 0;
@@ -123,7 +145,7 @@ public class Musique {
             situation = voulue;
             if (piste != null) piste.arreter(forte ? FONDU_VITE : FONDU);
             piste = null;
-            attente = temps + (forte ? 0 : avant ? 400 : 60);
+            attente = temps + (forte ? 0 : avant && !CALMES.contains(voulue) ? 400 : 60);
         }
         if (piste != null && !mc.getSoundManager().isActive(piste) && temps > piste.debut + 40) {
             piste = null;
@@ -141,7 +163,7 @@ public class Musique {
     private static String situation(Minecraft mc) {
         var p = mc.player;
         if (mc.level == null || p == null) {
-            finCombat = finVer = finMoment = finTranse = 0;
+            finCombat = finVer = finMoment = finTranse = finLieu = finVol = finCalme = 0;
             mort = colonie = false;
             return "menu";
         }
@@ -155,8 +177,12 @@ public class Musique {
         if (p.hurtTime > 0 && attaquant(p) instanceof LivingEntity a && a != p) finCombat = temps + TENUE_COMBAT;
         if (boss) finCombat = Math.max(finCombat, temps + 100);
         if (!p.isAlive()) {
-            finCombat = finVer = finTranse = 0;
+            finCombat = finVer = finTranse = finCalme = 0;
             if (!mort) moment("defeat");
+        } else if (mort && existe("funeral")) {
+            // De retour a la vie : l'eau des morts, une fois le morceau de la defaite fini
+            calme = "funeral";
+            finCalme = Math.max(temps, finMoment) + TENUE_MOMENT;
         }
         mort = !p.isAlive();
         boolean enCours = temps < finMoment;
@@ -167,6 +193,10 @@ public class Musique {
         if (temps < finCombat) return "combat";
         if (temps < finTranse && existe("trance")) return "trance";
         if (mc.level.isThundering() && mc.level.dimension().location().toString().equals("dune:arrakis") && existe("storm")) return "storm";
+        if (temps < finCalme) return calme;
+        if (enOrnithoptere(p.getVehicle()) && !p.getVehicle().onGround()) finVol = temps + TENUE_VOL;
+        if (temps < finVol && existe("flight")) return "flight";
+        if (temps < finLieu && existe(lieu)) return lieu;
         return mc.level.dimension().location().toString();
     }
 
@@ -184,10 +214,16 @@ public class Musique {
                 && BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().startsWith("worm");
     }
 
+    private static boolean enOrnithoptere(Entity e) {
+        return e != null && espace(e).equals("dune_vehicles")
+                && BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().equals("ornithopter");
+    }
+
     /** Le premier morceau disponible ; le theme de la Maison alterne avec celui de la planete. */
     private static String morceau(Minecraft mc, String s) {
         var noms = switch (s) {
-            case "menu", "worm", "combat", "victory", "defeat", "trance", "storm", "credits" -> List.of(s);
+            case "menu", "worm", "combat", "victory", "defeat", "trance", "storm", "credits",
+                 "voyage", "council", "funeral", "flight", "harvest", "sietch", "arrakeen" -> List.of(s);
             case "ride" -> List.of("ride", "worm");
             default -> {
                 boolean nuit = mc.level != null && mc.level.getDayTime() % 24000 >= 13000;
