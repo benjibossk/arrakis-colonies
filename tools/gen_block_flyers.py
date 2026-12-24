@@ -9,7 +9,7 @@ brass = the free block above it is for a steering wheel or a lever, copper = pla
 Front = north (-z), x = 0 is the middle, y = 0 is the ground layer. Details: docs/ships/BLOCK_FLYERS.md
 Usage: python tools/gen_block_flyers.py [-o output directory] [--sheets directory] [name ...]
 Environment: DUNE_CLIENT_DIR (vanilla jar), DUNE_MODS_DIR (mod jars)"""
-import sys, os, argparse
+import sys, os, gzip, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, structlib
 from voxkit import *
@@ -478,8 +478,69 @@ def harvester():
     return v
 
 
+# ---------------------------------------------------------------- sandcrawler: driver, spotter, two workers
+def crawler():
+    v = Ship('block_crawler', 'Spice crawler, crew of 4', 1400)
+    # ribbed tank behind, rising to the rear
+    cy, ra = (lambda Z: 5.4 + .12 * Z), (lambda Z: 3.6 + .25 * (np.floor(Z) % 3 == 1))
+    tank = lambda X, Y, Z: np.maximum.reduce([np.hypot(X - .5, Y - cy(Z)) - ra(Z), 1 - Z, Z - 8, 2 - Y])
+    v.sculpt(tank, (-5, 2, 1, 5, 11, 8), lambda x, y, z: SCORCH if z % 3 == 1 else CCOP if z in (5, 6) and y >= 6 else DRIP, shell=.8, inside=AIR)
+    # faceted cabin
+    v.sculpt(hull([(-4.6, 2.2, 2, 5.0, 1.6), (-3.2, 3.2, 2, 7.0, 1.6), (-1, 4.0, 2, 8.0, 1.55), (1, 4.0, 2, 8.2, 1.55)]), (-5, 2, -5, 5, 9, 0), lambda x, y, z: SCORCH if y <= 2 or z == 0 else DRIP, shell=.8, inside=AIR)
+    nose(v, -3, 4, 2)
+    v.fill(-2, 1, -4, 2, 1, 7, SCORCH[0]); v.fill(-3, 2, -4, 3, 2, 7, SHEET); v.sym(3, 2, -4, slab(SCORCH, 'top'))
+    v.room(-2, 3, -3, 2, 5, 7); v.fill(-3, 3, -3, -3, 5, 7, DRIP[0]); v.fill(3, 3, -3, 3, 5, 7, DRIP[0])
+    for z in (1, 4, 7): v.sym(3, 3, z, SCORCH[0]); v.sym(3, 4, z, SCORCH[0]); v.sym(3, 5, z, SCORCH[0])
+    # round window on each side of the cabin
+    for x in (3, 4):
+        for y in (3, 4, 5):
+            for z in (-3, -2, -1):
+                if v.b.get((x, y, z), AIR) != AIR: v.sym(x, y, z, TINT if y == 4 or z == -2 else CCOP[0])
+    v.sym(4, 3, 0, AIR)                            # clear of the track
+    for x in range(-4, 5): v.set(x, 2, -5, AIR)    # clear of the scoop
+    # rear end: doorway in the tank and steps between the tracks
+    for x in (-2, 2): v.fill(x, 3, 7, x, 5, 7, SCORCH[0])
+    v.room(-1, 3, 7, 1, 5, 8)
+    for x in (-2, 2):
+        for i in range(3): v.fill(x, max(0, 1 - i), 8 + i, x, 4 - i, 8 + i, SCORCH[0])
+    ramp(v, -1, 1, 2, 8, CDEEP, SCORCH)
+    # tracks
+    v.sym(4, 2, 2, IRON); v.sym(4, 2, 6, IRON)
+    v.pair('track', track(4, [4, 5, 5, 4], 5, 7, ((-2, 2, 1), (2, 2, 1))), [(4, 2, 2), (4, 2, 6)])
+    # intake scoop, wide and flat, teeth in front, long side arms
+    sc = {}
+    for x in range(-6, 7):
+        if x % 2 == 0: sc[x, 0, -11] = slab(BLACK)
+        sc[x, 0, -10] = stair(BLACK, 'south')
+        for z in (-9, -8, -7, -6, -5): sc[x, 0, z] = (SCORCH if x % 4 == 0 else CDEEP)[0]
+        for z in (-7, -6, -5): sc[x, 1, z] = slab(SCORCH if x % 4 == 0 or z == -5 else DRIP)
+        sc[x, 1, -8] = slab(CCOP) if abs(x) in (2, 3) else slab(CDEEP)
+    for s in (-1, 1):
+        for x in (7, 8):
+            for z in range(-10, -2): sc[x * s, 0, z] = SCORIA[0] if x == 7 else BLACK[0]
+            for z in range(-9, -3): sc[x * s, 1, z] = slab(SCORIA if x == 7 else BLACK)
+    for x in (-2, 2): v.set(x, 1, -4, IRON)
+    for x in (-1, 0, 1): v.set(x, 1, -4, AIR)
+    v.part('intake_scoop', sc, [(-2, 1, -4), (2, 1, -4)])
+    # inside
+    v.station('driver', -1, 3, -2, 'black'); v.control('steering wheel', -1, 3, -3)
+    v.station('spotter', 1, 3, -2, 'yellow'); v.control('signal lever', 1, 3, -3)
+    v.station('worker 1', -2, 3, 2, 'orange'); v.station('worker 2', 2, 3, 2, 'orange'); v.control('scoop lever', -2, 3, 1)
+    for x in (-2, 2):
+        for z in (4, 5): v.set(x, 3, z, M + 'barrel[facing=up]')
+    v.set(2, 3, 6, CCOP[0]); v.mount('engine', -2, 3, 6)
+    v.light(-2, 5, 0, 'east'); v.light(2, 5, 0, 'west'); v.light(-2, 5, 5, 'east'); v.light(2, 5, 5, 'west')
+    # mast and exhaust on the roof
+    top = max(y for x, y, z in v.b if (x, z) == (2, -1) and v.b[x, y, z] != AIR)
+    for i in range(1, 4): v.set(2, top + i, -1, M + 'lightning_rod[facing=up]')
+    v.walkway('cabin and hold', -1, 3, -1, 1, 6)
+    v.men = [(-11, 0, -6), (0, 3, 1)]
+    v.cuts = [('cut along the middle', 'side', 'x>-1'), ('inside from above, roof off', '20,62', 'y<5'), ('cross-section at the workers', 'front', 'z>1'), ('rear steps', '160,12', '')]
+    return v
+
+
 SHIPS = {'block_thopter_transport': transport, 'block_carryall': carryall, 'block_thopter_scout': scout, 'block_thopter_assault': assault,
-         'block_harvester': harvester}
+         'block_harvester': harvester, 'block_crawler': crawler}
 
 
 def fit():
@@ -512,6 +573,7 @@ def main():
         if err and not a.sheets: continue
         if err: structlib.OUT = a.sheets        # a ship with errors is only written next to its sheet, to look at it
         v.save(name); path = f'{structlib.OUT}/{name}.nbt'; structlib.OUT = a.o
+        raw = gzip.decompress(open(path, 'rb').read()); open(path, 'wb').write(gzip.compress(raw, 9, mtime=0))   # no time stamp: same input, same file
         if a.sheets:
             import ship_render
             def cut(s): return tuple(f'{c[:2]}{int(c[2:]) - o["xyz".index(c[0])]}' for c in s.split())
