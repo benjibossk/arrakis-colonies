@@ -293,6 +293,16 @@ function placeLure(st, p, dist) {
   st.still = (st.still || 0) + 1   // nowhere to go: the lure stays, the ride ends if this lasts
 }
 
+// Held between rocks the worm turns on the spot without end: under 12 blocks in 5 s, twice in a row, ends the ride
+function wormStuck(st, p) {
+  if (!st.from) { st.from = [p.x, p.z]; return false }
+  if (st.t % 50 != 49) return false
+  const dx = p.x - st.from[0], dz = p.z - st.from[1]
+  st.from = [p.x, p.z]
+  st.slow = dx * dx + dz * dz < 144 ? (st.slow || 0) + 1 : 0
+  return st.slow > 1
+}
+
 // Left to itself the worm leaps, then dives 26 blocks under the sand before it turns back up, and the
 // rider sees nothing but black. Its hooks hold it at the surface: every 2 ticks we correct its speed
 // so that the head glides over the sand towards the lure (stage 1 = the worm mod does not steer).
@@ -423,6 +433,7 @@ ServerEvents.tick(e => {
     let ground = wormSand(p.level, p.x, p.z)
     if (typeof ground == 'number') st.sand = [p.x, ground, p.z]
     placeLure(st, p, 25)
+    if (wormStuck(st, p)) st.still = 99
     if (st.still > 40) { p.stopRiding(); endRide(p, st, 'surv.ride_end'); return }
     glideWorm(st, p)
     trialRide(p, st)   // dune_sietch.js
