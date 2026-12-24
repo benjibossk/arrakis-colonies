@@ -98,16 +98,62 @@ function acceptTrial(server, p) {
   sietchSays(p, 'worm_master', TR('sietch.master_accept'))
 }
 
+// ---------- the war dress ----------
+// The dress of the fighters who went off world is a proof of service: no recipe, no loot. The naib gives it once
+// to a sworn Fremen honoured after a won war (warHonour, dune_war.js), then sells back the pieces that were lost.
+const DRESS_PIECES = ['helmet', 'chestplate', 'leggings', 'boots']
+const DRESS_SHEETS = 4, DRESS_SPICE = 16
+const dressOwed = p => getFaction(p) == 'fremen' && p.persistentData.getInt('war_honoured_fremen') > 0
+const dressId = piece => 'dune:fremen_war_' + piece
+function dressTalk(p) {
+  if (!dressOwed(p)) return false
+  if (p.persistentData.getInt('war_dress') == 0) {
+    p.persistentData.putInt('war_dress', 1)   // first, so that two quick clicks give one dress
+    sietchSays(p, 'fremen_naib', TR('sietch.dress_gift'))
+    DRESS_PIECES.forEach(piece => p.give(Item.of(dressId(piece))))
+    return true
+  }
+  const lost = DRESS_PIECES.filter(piece => p.inventory.countItem(dressId(piece)) == 0)
+  if (!lost.length) return false
+  sietchSays(p, 'fremen_naib', TR('sietch.dress_lost', String(DRESS_SHEETS), String(DRESS_SPICE)))
+  lost.forEach(piece => dvTellraw(p.server, p, [dvButton('sietch.dress_button', 'gold', '/dune_dress ' + piece,
+    { translate: String(Item.of(dressId(piece)).getDescriptionId()) })]))
+  return true
+}
+function dressBuy(p, piece) {
+  if (!dressOwed(p) || p.persistentData.getInt('war_dress') == 0) return
+  if (!p.level.getEntities().find(en => en.tags.contains('dune_npc_fremen_naib') && en.distanceToSqr(p) < 64)) { p.tell(TR('sietch.dress_far').color('gray')); return }
+  if (p.inventory.countItem(dressId(piece)) > 0) return   // an old button clicked twice
+  if (p.inventory.countItem('dune:plasteel_sheet') < DRESS_SHEETS || p.inventory.countItem('dunemm:spice') < DRESS_SPICE) {
+    p.tell(TR('sietch.dress_poor', String(DRESS_SHEETS), String(DRESS_SPICE)).color('red'))
+    return
+  }
+  p.server.runCommandSilent(`clear ${p.username} dune:plasteel_sheet ${DRESS_SHEETS}`)
+  p.server.runCommandSilent(`clear ${p.username} dunemm:spice ${DRESS_SPICE}`)
+  p.give(Item.of(dressId(piece)))
+}
+
 ItemEvents.entityInteracted(e => {
   const p = e.player
   if (!p || !e.server || String(e.target.type) !== 'easy_npc:humanoid' || String(e.hand) !== 'MAIN_HAND') return
-  if (e.target.tags.contains('dune_npc_fremen_naib')) naibTalk(p)
+  if (e.target.tags.contains('dune_npc_fremen_naib')) { if (!dressTalk(p)) naibTalk(p) }
   else if (e.target.tags.contains('dune_npc_worm_master')) masterTalk(e.server, p)
 })
 
+// /dune_dress <piece>: buy back a lost piece of the war dress, next to the naib
 // /dune_trial: accept the trial, next to the worm master. Operators: /dune_trial reset <player>
 ServerEvents.commandRegistry(e => {
   const { commands: C, arguments: A } = e
+  let dress = C.literal('dune_dress')
+  DRESS_PIECES.forEach(piece => {
+    dress = dress.then(C.literal(piece).executes(c => {
+      const p = c.source.player
+      if (!p) return 0
+      p.server.scheduleInTicks(1, () => dressBuy(p, piece))
+      return 1
+    }))
+  })
+  e.register(dress)
   e.register(C.literal('dune_trial')
     .executes(c => {
       const p = c.source.player

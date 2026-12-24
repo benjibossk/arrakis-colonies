@@ -16,7 +16,7 @@ In the novels Enfeil is only a name, mentioned in *Dune Messiah*. The film shows
 
 Rule of `docs/HOUSE_STYLE.md`: on Arrakis the Fremen keep the turban. The war dress is for **other worlds only**, so a player reads at once where the fighter belongs. The blue eyes stay.
 
-**Built, not placed.** The models, textures and items exist. No fighter wears the dress in the world, and nothing gives the player set.
+**Built, and given to players.** The naib of a sietch gives the player set (see "How to obtain it"). No fighter wears the dress in the world yet.
 
 ### Characters
 
@@ -52,13 +52,13 @@ Rule of `docs/HOUSE_STYLE.md`: on Arrakis the Fremen keep the turban. The war dr
 
 The images are brightened, so all tints are estimates.
 
-### How to obtain it (proposal)
+### How to obtain it
 
-Nothing below is coded. The current progression does not change.
+Coded in `server/kubejs/server_scripts/dune_sietch.js` (`dressTalk`, `dressBuy`). It comes after the end of the current progression.
 
 1. **Who:** players sworn to the Fremen (`getFaction(p) == 'fremen'`) who served in the war. `warHonour` in `dune_war.js` already checks both, once per triumph and also after an absence.
 2. **When:** after the Fremen win the war (`dune_war_won_fremen`).
-3. **How:** the naib of "The call" (below) gives the set once per player, with its own flag. A lost piece is bought back from him for plasteel and spice, not crafted.
+3. **How:** the naib of a sietch gives the set once per player (`war_dress`). He sells back a lost piece for 4 plasteel sheets and 16 spice. It is not crafted.
 4. **No other source:** no recipe, loot or trade. The set stays a proof of service.
 5. **After leaving the Fremen:** the player keeps the set, but the naib no longer replaces it. Blocking the wearing itself would need a check every tick for little gain.
 
@@ -95,7 +95,7 @@ Limits:
 | Step | Size | Test |
 |---|---|---|
 | Fremen war dress: three variants and player set | Done | Previews checked next to the Sardaukar and the desert fighter. To do: see them in the game |
-| Gift of the player set by the naib | S | Sworn Fremen after a triumph, then a player of another House |
+| Gift of the player set by the naib (done) | S | Sworn Fremen after a triumph, then a player of another House |
 | Enfeil warrior, two variants | M | Same sheet, silhouette readable from afar |
 | Battlefield with the landed transport | M | Walk from the hold to the objective |
 | Quest and waves after `dune_war_won_fremen` | L | Alone, then with an ally from another House |
