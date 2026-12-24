@@ -36,7 +36,7 @@ EFFECTS = {
 # House: icon of the tree, background, six skills (id, icon, effects, title in the order of LANGS).
 # Shape: root, two branches of two, and the last one, which costs 2 points and hangs from both branches.
 TREES = {
-    'atreides': ('minecraft:green_banner', 'moss_block', [
+    'atreides': ('minecraft:green_banner', 'dark_prismarine', [
         ('honour', 'minecraft:shield', ['hp4'], ['Honour of the Duke', 'Honneur du Duc', 'Ehre des Herzogs', 'Honor del Duque', 'Onore del Duca', 'Honor Księcia', 'Honra do Duque', 'Честь герцога', '公爵の名誉', '공작의 명예', '公爵的荣誉']),
         ('drill', 'minecraft:iron_sword', ['aspd'], ['Halleck\'s drill', 'Leçons de Halleck', 'Hallecks Drill', 'Lecciones de Halleck', 'Lezioni di Halleck', 'Musztra Hallecka', 'Lições de Halleck', 'Выучка Халлека', 'ハレックの稽古', '할렉의 훈련', '哈莱克的操练']),
         ('guard', 'minecraft:iron_chestplate', ['arm2'], ['House guard', 'Garde de la Maison', 'Hauswache', 'Guardia de la Casa', 'Guardia della Casata', 'Straż Rodu', 'Guarda da Casa', 'Гвардия Дома', '家の衛兵', '가문의 근위', '家族卫队']),
@@ -50,7 +50,7 @@ TREES = {
         ('quota', 'minecraft:iron_pickaxe', ['mine'], ['Above the quota', 'Au-delà du quota', 'Über dem Soll', 'Más que la cuota', 'Oltre la quota', 'Ponad normę', 'Acima da cota', 'Сверх нормы', 'ノルマ超え', '할당량 초과', '超额完成']),
         ('suspensors', 'minecraft:feather', ['fall'], ['Suspensors', 'Suspenseurs', 'Suspensoren', 'Suspensores', 'Sospensori', 'Suspensory', 'Suspensores', 'Силовая подвеска', 'サスペンサー', '서스펜서', '悬浮器']),
         ('heir', 'minecraft:wither_skeleton_skull', ['dmg1', 'hp4'], ['Heir of the Baron', 'Héritier du Baron', 'Erbe des Barons', 'Heredero del Barón', 'Erede del Barone', 'Dziedzic Barona', 'Herdeiro do Barão', 'Наследник барона', '男爵の後継者', '남작의 후계자', '男爵的继承人'])]),
-    'corrino': ('minecraft:yellow_banner', 'gold_block', [
+    'corrino': ('minecraft:yellow_banner', 'cut_copper', [
         ('throne', 'minecraft:golden_helmet', ['arm2'], ['Golden Lion Throne', 'Trône du Lion d\'or', 'Thron des Goldenen Löwen', 'Trono del León Dorado', 'Trono del Leone d\'Oro', 'Tron Złotego Lwa', 'Trono do Leão Dourado', 'Трон Золотого Льва', '黄金獅子の玉座', '황금 사자 옥좌', '金狮宝座']),
         ('salusa', 'minecraft:blaze_powder', ['heat'], ['Hell of Salusa', 'Enfer de Salusa', 'Hölle von Salusa', 'Infierno de Salusa', 'Inferno di Salusa', 'Piekło Salusy', 'Inferno de Salusa', 'Ад Салузы', 'サルサの地獄', '살루사의 지옥', '萨鲁撒地狱']),
         ('blade', 'minecraft:diamond_sword', ['dmg1'], ['Blade of the legion', 'Lame de la légion', 'Klinge der Legion', 'Hoja de la legión', 'Lama della legione', 'Ostrze legionu', 'Lâmina da legião', 'Клинок легиона', '軍団の刃', '군단의 칼날', '军团之刃']),
@@ -86,7 +86,7 @@ TEXTS = {
     'description': ['The way of your House. Points come from its story and from the orders you carry out in the war.', 'La voie de ta Maison. Les points viennent de son histoire et des ordres accomplis dans la guerre.', 'Der Weg deines Hauses. Punkte bringen seine Geschichte und ausgeführte Kriegsbefehle.', 'El camino de tu Casa. Los puntos vienen de su historia y de las órdenes cumplidas en la guerra.', 'La via della tua Casata. I punti vengono dalla sua storia e dagli ordini eseguiti in guerra.', 'Droga twojego Rodu. Punkty daje jego historia i rozkazy wykonane na wojnie.', 'O caminho da sua Casa. Os pontos vêm da história dela e das ordens cumpridas na guerra.', 'Путь вашего Дома. Очки дают его история и выполненные приказы войны.', '家の道。ポイントは家の物語と、戦争で果たした命令から得られる。', '가문의 길. 포인트는 가문의 이야기와 전쟁에서 수행한 명령으로 얻는다.', '你家族之道。点数来自家族故事和战争中完成的命令。'],
     'point': ['New House skill point. Open the skills with %s.', 'Nouveau point de compétence de la Maison. Ouvre les compétences avec %s.', 'Neuer Fertigkeitspunkt des Hauses. Fertigkeiten öffnen mit %s.', 'Nuevo punto de habilidad de la Casa. Abre las habilidades con %s.', 'Nuovo punto abilità della Casata. Apri le abilità con %s.', 'Nowy punkt umiejętności Rodu. Otwórz umiejętności klawiszem %s.', 'Novo ponto de habilidade da Casa. Abra as habilidades com %s.', 'Новое очко навыка Дома. Навыки открываются клавишей %s.', '家のスキルポイントを獲得。%sでスキルを開く。', '가문 기술 포인트를 얻었다. %s 키로 기술을 연다.', '获得新的家族技能点。按 %s 打开技能。'],
 }
-POS = [(0, 0), (-60, -30), (-120, -30), (-60, 30), (-120, 30), (-180, 0)]
+POS = [(-90, 0), (-30, -30), (30, -30), (-30, 30), (30, 30), (90, 0)]
 LINKS = [(0, 1), (1, 2), (0, 3), (3, 4), (2, 5), (4, 5)]
 
 

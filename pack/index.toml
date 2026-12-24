@@ -12674,7 +12674,7 @@ hash = "32592b65f9fac16703e7e684a40ca7155f0bc5f570d51326642fa0d0115cde13"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_atreides/category.json"
-hash = "f0c348e0052d5b898a3079ae422ddf44a598e7f80e3c68e05da9595a79da495f"
+hash = "087ba85bb7d15dff5ae15cc4378a1657fc96c280076f92ff1cfc7cb1f26276d5"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_atreides/connections.json"
@@ -12686,7 +12686,7 @@ hash = "b4450acbe02c4472174bfdbd7e0407a76f748312d9d792a5885416fea01bfeb1"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_atreides/skills.json"
-hash = "935d6237d908903f27be6ed1a207c199502d5caf62d0888b4fefd8c36b932c70"
+hash = "179747eeb5595509d0d341f91ded7340418830e7d3d8194e5a8bf34ab8551ac5"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_bene_gesserit/category.json"
@@ -12702,11 +12702,11 @@ hash = "b05db230dfb50e649ee955575f2b3e31fdc76858163e40761f6fbf26c3d2ae23"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_bene_gesserit/skills.json"
-hash = "4da3ad85d55570ab5641c261c644998f29a26c5707da7fddceb138baba0d434b"
+hash = "78b8c767fe0b0315edcc62ea7ce94e4c97320a25a0a51dd2b190e75781df830e"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_corrino/category.json"
-hash = "95cf1332f9d4534e3a7238b045200e0a34bfe7df2e80163de09d3f85b6f9a3e8"
+hash = "06e769a1563f0002a34b0a3e15a1f3fb9733b0f66ec9e3b49bb1a397675d0bf8"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_corrino/connections.json"
@@ -12718,7 +12718,7 @@ hash = "7ddc22a749d684fdd3782b9d11f3fae41bbd574496217ff9e10f9b267d7cb3ee"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_corrino/skills.json"
-hash = "23f651c1030b53eea0f453eb3b2f229329c8f81687b5c1edcc4400464a442e2f"
+hash = "479d9395584efbf5e8c0355c6f40d5a910df911eaea8799c465757e040cd87ea"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_fremen/category.json"
@@ -12734,7 +12734,7 @@ hash = "1fa83f1d4d2cf07e6ea332e1385b0d006b183b6984861e955effad723a33f87c"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_fremen/skills.json"
-hash = "66e8291c2f893998e18a5fb049441d570bbed4f96a0172137d4a420255857474"
+hash = "23601a97e8150f529b218223027c7aa9b9e19e8e1b451bad28f665efe9d3373a"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_harkonnen/category.json"
@@ -12750,7 +12750,7 @@ hash = "3ffcb6a0c1529f78f2786d3b3337bf338398b3c5387adb028729fced425d5bf8"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_harkonnen/skills.json"
-hash = "ad31d8c5043110fa42ac8185ac93f6f923c5430caadd8b1f724d95d04fc3428f"
+hash = "84af2f06fa18c2a344d7fdf93826d4f245068e3e920c4fd7d200b4c7542171da"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_smugglers/category.json"
@@ -12766,7 +12766,7 @@ hash = "2d1bf1981bde76181588e97497e65f4e8a0906bd5ae3722c5fa865d44e16d42c"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/house_smugglers/skills.json"
-hash = "32f701583db918e67a4729f68bb52b159fd7cf63cdb32d9f24be7eb8b75d8932"
+hash = "234aa071c6c741648c87bb081955efb395b327bfc2ee293784591fc2ec3b5f10"
 
 [[files]]
 file = "kubejs/data/dune/puffish_skills/categories/mentat/category.json"

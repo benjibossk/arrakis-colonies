@@ -11,7 +11,7 @@
       "item": "minecraft:yellow_banner"
     }
   },
-  "background": "minecraft:textures/block/gold_block.png",
+  "background": "minecraft:textures/block/cut_copper.png",
   "unlocked_by_default": false,
   "starting_points": 0
 }

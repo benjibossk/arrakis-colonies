@@ -1,32 +1,32 @@
 {
   "sandwalk": {
-    "x": 0,
+    "x": -90,
     "y": 0,
     "definition": "sandwalk",
     "root": true
   },
   "crysknife": {
-    "x": -60,
+    "x": -30,
     "y": -30,
     "definition": "crysknife"
   },
   "raid": {
-    "x": -120,
+    "x": 30,
     "y": -30,
     "definition": "raid"
   },
   "water": {
-    "x": -60,
+    "x": -30,
     "y": 30,
     "definition": "water"
   },
   "sun": {
-    "x": -120,
+    "x": 30,
     "y": 30,
     "definition": "sun"
   },
   "naib": {
-    "x": -180,
+    "x": 90,
     "y": 0,
     "definition": "naib"
   }

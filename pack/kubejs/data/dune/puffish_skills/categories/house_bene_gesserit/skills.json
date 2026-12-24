@@ -1,32 +1,32 @@
 {
   "bindu": {
-    "x": 0,
+    "x": -90,
     "y": 0,
     "definition": "bindu",
     "root": true
   },
   "weirding": {
-    "x": -60,
+    "x": -30,
     "y": -30,
     "definition": "weirding"
   },
   "unheard": {
-    "x": -120,
+    "x": 30,
     "y": -30,
     "definition": "unheard"
   },
   "missionaria": {
-    "x": -60,
+    "x": -30,
     "y": 30,
     "definition": "missionaria"
   },
   "truth": {
-    "x": -120,
+    "x": 30,
     "y": 30,
     "definition": "truth"
   },
   "mother": {
-    "x": -180,
+    "x": 90,
     "y": 0,
     "definition": "mother"
   }

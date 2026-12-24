@@ -11,7 +11,7 @@
       "item": "minecraft:green_banner"
     }
   },
-  "background": "minecraft:textures/block/moss_block.png",
+  "background": "minecraft:textures/block/dark_prismarine.png",
   "unlocked_by_default": false,
   "starting_points": 0
 }
