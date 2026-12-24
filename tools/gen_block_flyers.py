@@ -398,24 +398,48 @@ def harvester():
     # lower hull between the tracks, wide slab on top of it with a sloped front
     low = lambda X, Y, Z: np.maximum.reduce([ax(X) - 7.5, 3 - Y, Y - 8, -22 - Z, Z - 23])
     v.sculpt(low, (-8, 3, -23, 8, 8, 23), lambda x, y, z: SCORCH if y <= 3 or z % 6 == 0 else CDEEP, shell=.9, inside=AIR)
-    slab_ = lambda X, Y, Z: np.maximum.reduce([ax(X) - 11.5, 8 - Y, Y - 14, (ax(X) + Y - 23.4) / 1.414, (-(Z + 26.5) * 6 + (Y - 8) * 5) / 7.8, (ax(X) - Z - 35) / 1.414, ((Z - 25) * 6 + (Y - 8) * 3) / 6.7])
-    rib = lambda z: z % 6 == 3
+    # one domed carapace from the tracks up, closing in at the rear; its front edge is a brow over the recessed face
+    def dome(X, Y, Z):
+        k = 1 - .27 * np.clip((Z - 12) / 14, 0, 1) ** 2.2 - .03 * (Z > 9) - .10 * np.clip((-21 - Z) / 6, 0, 1) ** 2
+        r = (np.clip(ax(X) / (13.7 * np.minimum(1, k + .02)), 0, 9) ** 2.7 + np.clip((Y - 4.5) / (9.6 * k), 0, 9) ** 2.7) ** (1 / 2.7)
+        return np.maximum.reduce([(r - 1) * 9.5, Z - 26, -26 - Z])
+    face = lambda X, Y, Z: np.maximum.reduce([ax(X) - 11.4, Y - 12.6 - .5 * np.cos(X * .55), -99 - Y, Z + 23])
+    shellf = minus(dome, face)
+    TAN, SLIT = (DRIP, DRIP, DRIP, CTUFF, DRIP, DRIP, DRIP), (9, 13)
     def skin(x, y, z):
-        if y == 8: return SCORCH
-        if z >= -20 and rib(z) and (abs(x) >= 8 or y < 13): return SCORCH
-        if y >= 13 and abs(x) <= 3: return CDEEP
-        return SCORIA if y == 9 else DRIP
-    v.sculpt(slab_, (-13, 8, -28, 13, 14, 26), skin, shell=.9, inside=AIR)
-    # window bays of the bridge, in dark frames
-    for (x, y, z), st in list(v.b.items()):
-        if st == AIR or z > -20 or not 10 <= y <= 12 or abs(x) > 9: continue
-        v.b[x, y, z] = SCORCH[0] if x in (0, 5, -5, 9, -9) else TINT
+        if y == 8 and abs(x) < 11 and -22 < z < 22: return SCORCH
+        if z in SLIT or z == 17 and y > 6: return SCORCH
+        if z >= 22:                                              # petals around the rear arch
+            a = int(np.degrees(np.arctan2(y - 6, abs(x) + .01)) // 13); return (CTUFF, DRIP)[a % 2]
+        if z < -20 and y > 10: return CTUFF
+        if -3 <= z <= 3 and z % 2 and (y in (7, 8, 10, 11) or y == 13 and 4 < abs(x) < 9): return SCORCH      # grilles on the flank
+        if z % 5 == 0: return CTUFF                              # seams between the plates
+        band = y if y < 13 else 13 + abs(x) // 3
+        return TAN[(z // 5 * 3 + band * 5) % 7]
+    v.sculpt(lambda X, Y, Z: np.maximum(shellf(X, Y, Z), 8 - Y), (-14, 8, -28, 14, 15, 27), skin, shell=.9, inside=AIR)
+    v.sculpt(lambda X, Y, Z: np.maximum.reduce([dome(X, Y, Z), -(dome(X, Y, Z) + 1.1), 4 - Y, Y - 8, -21 - Z]), (-14, 4, -22, 14, 7, 27), skin)
+    for (x, y, z) in [k for k in v.b if k[1] < 8 and (abs(k[0]) > 8 or k[2] > 23)]:      # saw-toothed lower edge, arch over the ramp
+        if y < (7, 6, 6, 5, 5, 4)[z % 6] or z > 23 and abs(x) <= 4 or abs(x) in range(9, 13) and z < 21: del v.b[x, y, z]
+    # recessed face: two bulging pods, a glazed grille between them, hoses under and over
+    v.fill(-11, 8, -23, 11, 8, -23, SCORCH[0])
+    for x in range(-11, 12):
+        for y in range(9, 13 if abs(x) < 10 else 11):
+            if abs(x) < 4 or v.b.get((x, y, -23)) in (None, AIR): v.set(x, y, -23, TINT if abs(x) < 3 and y < 12 and x else SCORCH[0])
+    pod = mirror(ellipsoid(7.5, 9.8, -22.5, 4.4, 3.7, 3.9))
+    v.sculpt(lambda X, Y, Z: np.maximum(pod(X, Y, Z), Z + 22), (-13, 8, -28, 13, 14, -23), lambda x, y, z: CTUFF if abs(x) in (4, 7, 10) or y == 9 else OLV, shell=.9, inside=AIR)
+    for x in (-8, -7, 7, 8): v.set(x, 10, -26, TINT)
+    for x, y in ((3, 8), (2, 9), (1, 9), (3, 9), (3, 12), (2, 12), (1, 12)): v.sym(x, y, -24, BLACK[0])
+    v.set(0, 9, -24, BLACK[0]); v.set(0, 12, -24, CDEEP[0])
     # raised spine and the lifting frame: arms run from the middle to the four lugs
     v.fill(-2, 14, -10, 2, 14, 8, CDEEP[0])
     for z in range(-10, 9): v.sym(3, 14, z, stair(SCORCH, 'west'))
     for s in (-1, 1):
         for i in range(3, 10):
             v.sym(i, 14, s * i, SCORCH[0]); v.sym(i, 14, s * (i - 1), SCORCH[0]); v.sym(i, 14, s * (i + 1), slab(SCORCH))
+    for (x, y, z) in [k for k in v.b if k[1] == 14 and abs(k[0]) > 2 and -11 <= k[2] <= 11]:
+        for d in (13, 12):
+            if (x, d, z) in v.b and v.b[x, d, z] != AIR: break
+            v.set(x, d, z, SCORCH[0])
     for x, z in HOOKS:
         v.set(x, 14, z, IRON); v.set(x, 15, z, slab(CCOP))
         for a, f in ((1, 'west'), (-1, 'east')): v.set(x + a, 14, z, stair(CCOP, f))
@@ -424,7 +448,7 @@ def harvester():
     prof = [7, 8, 8, 7, 6, 5, 4]
     for n, zc in (('front', -13), ('rear', 13)):
         for dz in (-3, 3): v.sym(8, 3, zc + dz, IRON)
-        v.pair(f'track_{n}', track(zc, prof, 9, 13, ((-4, 3, 2), (0, 3, 0), (4, 3, 2)) ) | {(9, 3, zc + d): IRON for d in (-3, -2, -1, 1, 2, 3)}, [(8, 3, zc - 3), (8, 3, zc + 3)])
+        v.pair(f'track_{n}', {k: st for k, st in track(zc, prof, 9, 11, ((-4, 3, 2), (0, 3, 0), (4, 3, 2))).items() if k[0] > 9 or st != CDEEP[0]} | {(9, 3, zc + d): IRON for d in (-3, -2, -1, 1, 2, 3)}, [(8, 3, zc - 3), (8, 3, zc + 3)])
     # intake: scoop with cheeks, toothed drum, grid in the mouth
     for i in range(4):
         for x in range(-7, 8):
@@ -458,13 +482,13 @@ def harvester():
             if abs(z) < 3: v.set(5 * s, 4, z, MESH); v.set(6 * s, 4, z, M + 'barrel[facing=up]') if z in (-1, 1) else None; v.set(5 * s, 4, z, M + 'barrel[facing=up]') if z in (-1, 1) else v.set(5 * s, 4, z, AIR); continue
             v.set(6 * s, 4, z, spice[0]); v.set(5 * s, 4, z, MESH); v.set(6 * s, 5, z, slab(spice))
     # --- main deck, floor y=8
-    v.fill(-10, 8, -23, 10, 8, 22, SHEET)
+    v.fill(-10, 8, -22, 10, 8, 22, SHEET)
     for (x, y, z), st in list(v.b.items()):
         if y == 8 and st == SHEET and (x, 9, z) in v.b and v.b[x, 9, z] != AIR: v.b[x, y, z] = SCORCH[0]
     inside = lambda x, z: v.b.get((x, 9, z)) == AIR
     for z in (-11, 10):
-        for x in range(-10, 11):
-            for y in range(9, 13):
+        for x in range(-13, 14):
+            for y in range(9, 14):
                 if v.b.get((x, y, z)) == AIR and not (abs(x) <= 1 and y < 12): v.set(x, y, z, SCORCH[0] if abs(x) == 2 else SCORIA[0])
     # opening over the hold with rails
     v.room(-3, 8, -4, 3, 8, 4)
@@ -506,22 +530,18 @@ def harvester():
     v.set(-10, 9, 4, M + 'crafting_table'); v.set(-10, 9, 6, M + 'smoker[facing=east,lit=false]'); v.set(-10, 9, 7, M + 'barrel[facing=up]')
     for z in (-8, -7, 6, 7): v.set(10, 9, z, M + 'barrel[facing=west]'); v.set(10, 10, z, M + 'barrel[facing=west]')
     v.fill(3, 9, 14, 8, 10, 19, SCORIA[0]); v.fill(4, 11, 15, 7, 11, 18, CDEEP[0]); v.mount('engine', 5, 11, 16); v.mount('engine', 5, 11, 18)
-    # doors to the side walks, over the tracks
-    for s in (-1, 1):
-        v.room(11 * s, 9, 0, 11 * s, 10, 0); v.set(11 * s, 8, 0, SHEET); v.set(11 * s, 11, 0, SCORCH[0])
-        for z in range(-14, 15):
-            for x in (12, 13): v.set(x * s, 8, z, D + 'industrial_iron_catwalk')
-            v.set(13 * s, 9, z, MESH)
-        for z in (-14, 14): v.set(12 * s, 9, z, MESH)
     # exhaust stacks and mast
-    v.sculpt(mirror(cyl('y', 8.5, 20.0, 1.6, 12, 20)), (-11, 13, 17, 11, 20, 22), lambda x, y, z: BLACK if y in (16, 19) else SCORIA)
-    for y in range(14, 19): v.set(-8, y, -18, M + 'lightning_rod[facing=up]')
+    v.sculpt(mirror(cyl('y', 8.5, 20.0, 1.6, 11, 20)), (-11, 11, 17, 11, 20, 22), lambda x, y, z: BLACK if y in (16, 19) else SCORIA)
+    for y in range(14, 19): v.set(-7, y, -18, M + 'lightning_rod[facing=up]')
     for x, y, z, f in ((-5, 7, -21, 'south'), (5, 7, -21, 'south'), (-4, 6, -9, 'north'), (4, 6, -9, 'north'), (-4, 6, -7, 'south'), (4, 6, -7, 'south'), (-4, 6, 7, 'north'), (4, 6, 7, 'north'), (-4, 6, 9, 'south'), (4, 6, 9, 'south'), (-4, 6, 21, 'north'), (4, 6, 21, 'north'), (-6, 6, -15, 'east'), (6, 6, -15, 'west'), (-4, 6, -3, 'east'), (4, 6, -3, 'west'), (-4, 6, 3, 'east'), (4, 6, 3, 'west'),
-                       (-6, 11, -12, 'north'), (6, 11, -12, 'north'), (-10, 11, -9, 'east'), (10, 11, -9, 'west'), (-10, 11, -1, 'east'), (10, 11, -1, 'west'), (-10, 11, 5, 'east'), (10, 11, 5, 'west'), (-3, 11, 11, 'south'), (3, 11, 11, 'south'), (-10, 11, 16, 'east'), (10, 11, 16, 'west'), (-10, 11, -17, 'east'), (10, 11, -17, 'west')): v.light(x, y, z, f)
+                       (-6, 11, -12, 'north'), (6, 11, -12, 'north'), (-11, 10, -10, 'south'), (11, 10, -10, 'south'), (-11, 10, -1, 'east'), (11, 10, -1, 'west'), (-11, 10, 5, 'east'), (11, 10, 5, 'west'), (-3, 11, 11, 'south'), (3, 11, 11, 'south'), (-9, 10, 11, 'south'), (9, 10, 11, 'south'), (-10, 10, -12, 'north'), (10, 10, -12, 'north')): v.light(x, y, z, f)
     for x, y, z in ((0, 7, -16), (0, 7, 15), (0, 12, -18), (0, 12, -8), (0, 12, 7), (0, 12, 16), (-7, 12, 0), (7, 12, 0)): v.light(x, y, z, 'down')
     v.light(-2, 16, -12, 'north', 'red')
+    # blocks closed in on all six sides are never seen and only weigh
+    solid = {k for k, st in v.b.items() if st != AIR and '[' not in st and not (abs(k[0]) > 8 and k[1] < 8)}
+    for x, y, z in [k for k in solid if all((k[0] + a, k[1] + b, k[2] + c) in solid for a, b, c in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)))]: v.b[x, y, z] = AIR
     v.walkway('intake hall', -3, 4, -18, 3, -10, 4); v.walkway('hold', -3, 4, -6, 3, 6, 4); v.walkway('refinery', -3, 4, 10, 2, 21, 4); v.walkway('bridge', -7, 9, -16, 1, -13); v.walkway('crew quarters', -8, 9, -3, -6, 8)
-    v.walkway('workshop', 6, 9, -8, 8, 8); v.walkway('engine room', -3, 9, 12, 1, 20); v.walkway('left side walk', -12, 9, -13, -12, 13); v.walkway('right side walk', 12, 9, -13, 12, 13); v.walkway('cupola', -1, 14, -14, 1, -13)
+    v.walkway('workshop', 6, 9, -8, 8, 8); v.walkway('engine room', -3, 9, 12, 1, 20); v.walkway('cupola', -1, 14, -14, 1, -13)
     v.men = [(-16, 0, -20), (0, 4, 0), (-3, 9, 13)]
     v.cuts = [('cut along the middle', 'side', 'x>-1'), ('main deck from above, roof off', '20,62', 'y<12'), ('lower deck from above', '20,62', 'y<7'), ('cross-section at the hold', 'front', 'z>-1'), ('from the rear, low', '155,-12', '')]
     return v
