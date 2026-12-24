@@ -12,7 +12,7 @@ function musicTell(p) {
   p.sendData('dune_music', { house: house, colony: home })
 }
 
-// moment: 'victory' or 'defeat'
+// moment: 'victory', 'defeat' or 'credits'
 function musicMoment(p, moment) {
   p.sendData('dune_music', { moment: moment })
 }
