@@ -1,0 +1,384 @@
+{
+  "voices": {
+    "fremen_naib": {
+      "house": "fremen",
+      "description": "Man around 55, deep dry voice with some grit. Calm, guarded authority. Light, invented desert accent with firm consonants. Slow, long pauses.",
+      "voice": "Edward - Reserved, Calm and Wise",
+      "voice_id": "jXkeB46JcPXXUSxzn3MD"
+    },
+    "worm_master": {
+      "house": "fremen",
+      "description": "Older man around 65, rough and weathered, low to mid pitch. Solemn, ritual tone with quiet warmth. Light invented desert accent with firm consonants. Very measured pace.",
+      "voice": "Matthew Schmitz - Rich, Old Storyteller",
+      "voice_id": "B52raBK48m23qWYbwchQ"
+    },
+    "smuggler_boss": {
+      "house": "smugglers",
+      "description": "Woman around 45, husky, low. Dry, wary, faintly amused. Neutral port-city speech. Quick and clipped.",
+      "voice": "Charmion - Soft and husky",
+      "voice_id": "lUCNYQh2kqW2wiie85Qk"
+    },
+    "smuggler_contact": {
+      "house": "smugglers",
+      "description": "Man around 30, light nervous tenor. Casual, hushed, always looking over a shoulder. Informal neutral accent. Fast.",
+      "voice": "Callum - Husky Trickster",
+      "voice_id": "N2lVS1w4EtoT3dr4eOWO"
+    },
+    "atreides_officer": {
+      "house": "atreides",
+      "description": "Woman around 40, clear mid-low voice. Disciplined, courteous, sincere. Neutral educated accent. Steady military pace.",
+      "voice": "Eliza - Elegant & Lovely",
+      "voice_id": "4qGY1svUBZLI7l8Ei9WW"
+    },
+    "harkonnen_officer": {
+      "house": "harkonnen",
+      "description": "Man around 50, heavy nasal baritone. Contemptuous, cold, impatient. Hard neutral accent. Short, sharp phrases.",
+      "voice": "Oxley - Evil Character",
+      "voice_id": "2gPFXx8pN3Avh27Dw5Ma"
+    },
+    "planetologist": {
+      "house": "neutral",
+      "description": "Woman around 35, bright mid pitch. Earnest, precise, quietly passionate about water and plants. Neutral academic speech. Moderately fast.",
+      "voice": "Maria - Manchester Literary Narrator",
+      "voice_id": "RU8huomG1ebFQW6nNko3"
+    },
+    "sardaukar_bashar": {
+      "house": "corrino",
+      "description": "Man around 45, very low and controlled. Formal, flat menace, never raises the voice. Crisp diction. Slow and even.",
+      "voice": "Edward - British, Dark, Low",
+      "voice_id": "goT3UYdM9bhm0n2lmKQx"
+    },
+    "reverend_mother": {
+      "house": "bene_gesserit",
+      "description": "Woman around 70, thin but firm, slightly breathy. Patient, knowing, controlled. Precise formal speech. Slow, deliberate.",
+      "voice": "Beatrice - Mature, Gentle and Engaging",
+      "voice_id": "kkPJzQOWz2Oz9cUaEaQd"
+    }
+  },
+  "lines": [
+    {
+      "id": "fremen_naib.sietch.naib_stranger",
+      "npc": "fremen_naib",
+      "house": "fremen",
+      "key": "dune.sietch.naib_stranger",
+      "batch": "pilot",
+      "text": {
+        "en_us": "Your water is still your own, stranger. Trade with our caravans, spill Harkonnen blood, then we will speak.",
+        "fr_fr": "Ton eau t'appartient encore, étranger. Commerce avec nos caravanes, verse le sang harkonnen, et nous parlerons."
+      },
+      "direction": "Guarded and level. A short pause before \"then we will speak\"."
+    },
+    {
+      "id": "fremen_naib.sietch.naib_rider",
+      "npc": "fremen_naib",
+      "house": "fremen",
+      "key": "dune.sietch.naib_rider",
+      "batch": "pilot",
+      "text": {
+        "en_us": "You rode the Maker. This sietch is yours as well.",
+        "fr_fr": "Tu as chevauché le Faiseur. Ce sietch est aussi le tien."
+      },
+      "direction": "Quiet respect, warmer than usual."
+    },
+    {
+      "id": "worm_master.sietch.master_reward",
+      "npc": "worm_master",
+      "house": "fremen",
+      "key": "dune.sietch.master_reward",
+      "batch": "pilot",
+      "text": {
+        "en_us": "Shai-Hulud carried you. Take this crysknife, and never sheathe it without blood.",
+        "fr_fr": "Shai-Hulud t'a porté. Prends ce krys, et ne le rengaine jamais sans l'avoir ensanglanté."
+      },
+      "direction": "Ritual, solemn. Slow on the last sentence."
+    },
+    {
+      "id": "smuggler_boss.smug.boss_refuse",
+      "npc": "smuggler_boss",
+      "house": "smugglers",
+      "key": "dune.smug.boss_refuse",
+      "batch": "pilot",
+      "text": {
+        "en_us": "I don't deal with people who hurt my crews. Walk away.",
+        "fr_fr": "Je ne traite pas avec ceux qui s'en prennent à mes équipages. Va-t'en."
+      },
+      "direction": "Cold, final. No shouting."
+    },
+    {
+      "id": "smuggler_boss.smug.boss_wait",
+      "npc": "smuggler_boss",
+      "house": "smugglers",
+      "key": "dune.smug.boss_wait",
+      "batch": "pilot",
+      "text": {
+        "en_us": "Nothing to move today. Come back tomorrow.",
+        "fr_fr": "Rien à déplacer aujourd'hui. Reviens demain."
+      },
+      "direction": "Offhand, already looking elsewhere."
+    },
+    {
+      "id": "smuggler_contact.smug.contact_idle",
+      "npc": "smuggler_contact",
+      "house": "smugglers",
+      "key": "dune.smug.contact_idle",
+      "batch": "pilot",
+      "text": {
+        "en_us": "I'm only waiting for a ship. If you want work, see the boss at the Arrakis spaceport.",
+        "fr_fr": "J'attends un vaisseau, c'est tout. Pour du travail, va voir le chef au spatioport d'Arrakis."
+      },
+      "direction": "Hushed and nervous, a little too quick."
+    },
+    {
+      "id": "atreides_officer.ark.refuse",
+      "npc": "atreides_officer",
+      "house": "atreides",
+      "key": "dune.ark.refuse",
+      "batch": "pilot",
+      "text": {
+        "en_us": "House Atreides has nothing for you. Leave while the guards still let you.",
+        "fr_fr": "La Maison Atréides n'a rien pour toi. Pars tant que les gardes te laissent passer."
+      },
+      "direction": "Firm and courteous, the warning is real."
+    },
+    {
+      "id": "harkonnen_officer.ctg.reward",
+      "npc": "harkonnen_officer",
+      "house": "harkonnen",
+      "key": "dune.ctg.reward",
+      "batch": "pilot",
+      "text": {
+        "en_us": "Four orders and you are still alive. Take this rifle: the Baron arms those who are useful to him.",
+        "fr_fr": "Quatre ordres et vous êtes encore en vie. Prenez ce fusil : le Baron arme ceux qui lui sont utiles."
+      },
+      "direction": "Grudging, contemptuous."
+    },
+    {
+      "id": "planetologist.eco.refuse",
+      "npc": "planetologist",
+      "house": "neutral",
+      "key": "dune.eco.refuse",
+      "batch": "pilot",
+      "text": {
+        "en_us": "This station serves no Harkonnen. The desert has a long memory.",
+        "fr_fr": "Cette station ne sert aucun Harkonnen. Le désert a la mémoire longue."
+      },
+      "direction": "Calm refusal, steady and sad rather than angry."
+    },
+    {
+      "id": "sardaukar_bashar.imperium.bashar_free",
+      "npc": "sardaukar_bashar",
+      "house": "corrino",
+      "key": "dune.imperium.bashar_free",
+      "batch": "pilot",
+      "text": {
+        "en_us": "You are under no decree. See that it stays so.",
+        "fr_fr": "Aucun décret ne pèse sur vous. Veillez à ce que cela dure."
+      },
+      "direction": "Flat formality, a veiled threat on the second sentence."
+    },
+    {
+      "id": "reverend_mother.home.brief_bene_gesserit",
+      "npc": "reverend_mother",
+      "house": "bene_gesserit",
+      "key": "dune.home.brief_bene_gesserit",
+      "batch": "pilot",
+      "text": {
+        "en_us": "The Sisterhood needs a patient mind on Arrakis. Our legends came before you: use them. Watch, wait, and let the others believe that they decide.",
+        "fr_fr": "L'Ordre a besoin d'un esprit patient sur Arrakis. Nos légendes t'y ont précédé : sers-t'en. Observe, attends, et laisse les autres croire qu'ils décident."
+      },
+      "direction": "Slow, confiding, each instruction set apart."
+    },
+    {
+      "id": "reverend_mother.home.stranger",
+      "npc": "reverend_mother",
+      "house": "bene_gesserit",
+      "key": "dune.home.stranger",
+      "batch": "pilot",
+      "text": {
+        "en_us": "Safe travels, stranger. The Guild sells passages at the counter.",
+        "fr_fr": "Bon voyage, étranger. La Guilde vend les passages au comptoir."
+      },
+      "direction": "Polite, distant."
+    },
+    {
+      "id": "fremen_naib.sietch.naib_known",
+      "npc": "fremen_naib",
+      "house": "fremen",
+      "key": "dune.sietch.naib_known",
+      "batch": "rest",
+      "text": {
+        "en_us": "Our people speak of you. The worm master is here, in this sietch. Ask for the trial.",
+        "fr_fr": "Notre peuple parle de toi. Le maître du ver est ici, dans ce sietch. Demande-lui l'épreuve."
+      },
+      "direction": "Measured, a hint of interest."
+    },
+    {
+      "id": "worm_master.sietch.master_accept",
+      "npc": "worm_master",
+      "house": "fremen",
+      "key": "dune.sietch.master_accept",
+      "batch": "rest",
+      "text": {
+        "en_us": "Take this hook and this thumper. Plant the thumper on open sand, step away from it, and climb when the Maker comes.",
+        "fr_fr": "Prends ce crochet et ce marteleur. Plante le marteleur en plein sable, éloigne-toi, et grimpe quand le Faiseur viendra."
+      },
+      "direction": "Instructions given carefully, to someone who may die."
+    },
+    {
+      "id": "worm_master.sietch.master_done",
+      "npc": "worm_master",
+      "house": "fremen",
+      "key": "dune.sietch.master_done",
+      "batch": "rest",
+      "text": {
+        "en_us": "The Maker knows you, rider.",
+        "fr_fr": "Le Faiseur te connaît, cavalier."
+      },
+      "direction": "Short, quiet pride."
+    },
+    {
+      "id": "smuggler_contact.smug.contact_nocrate",
+      "npc": "smuggler_contact",
+      "house": "smugglers",
+      "key": "dune.smug.contact_nocrate",
+      "batch": "rest",
+      "text": {
+        "en_us": "And the crate? I pay for what I can see.",
+        "fr_fr": "Et la caisse ? Je paie ce que je vois."
+      },
+      "direction": "Suspicious, dry."
+    },
+    {
+      "id": "atreides_officer.ark.reward",
+      "npc": "atreides_officer",
+      "house": "atreides",
+      "key": "dune.ark.reward",
+      "batch": "rest",
+      "text": {
+        "en_us": "Four orders, four times your word was kept. Take this shield: the Duke arms his own.",
+        "fr_fr": "Quatre ordres, quatre fois ta parole tenue. Prends ce bouclier : le Duc arme les siens."
+      },
+      "direction": "Formal and sincere."
+    },
+    {
+      "id": "atreides_officer.home.brief_atreides",
+      "npc": "atreides_officer",
+      "house": "atreides",
+      "key": "dune.home.brief_atreides",
+      "batch": "rest",
+      "text": {
+        "en_us": "Arrakis is given to our House, and it is a trap. Go, survive, and win the friendship of the Fremen: desert power will save us. The ship is ready when you are.",
+        "fr_fr": "Arrakis est confiée à notre Maison, et c'est un piège. Va, survis, et gagne l'amitié des Fremen : la puissance du désert nous sauvera. Le vaisseau est prêt quand tu le seras."
+      },
+      "direction": "Grave briefing, resolve on \"desert power will save us\"."
+    },
+    {
+      "id": "atreides_officer.home.known",
+      "npc": "atreides_officer",
+      "house": "atreides",
+      "key": "dune.home.known",
+      "batch": "rest",
+      "text": {
+        "en_us": "Your place is on Arrakis now. The House is counting on you.",
+        "fr_fr": "Ta place est sur Arrakis maintenant. La Maison compte sur toi."
+      },
+      "direction": "Encouraging."
+    },
+    {
+      "id": "atreides_officer.home.stranger",
+      "npc": "atreides_officer",
+      "house": "atreides",
+      "key": "dune.home.stranger",
+      "batch": "rest",
+      "text": {
+        "en_us": "Safe travels, stranger. The Guild sells passages at the counter.",
+        "fr_fr": "Bon voyage, étranger. La Guilde vend les passages au comptoir."
+      },
+      "direction": "Courteous, brisk."
+    },
+    {
+      "id": "harkonnen_officer.ctg.refuse",
+      "npc": "harkonnen_officer",
+      "house": "harkonnen",
+      "key": "dune.ctg.refuse",
+      "batch": "rest",
+      "text": {
+        "en_us": "House Harkonnen has no use for you. Leave while you still have legs.",
+        "fr_fr": "La maison Harkonnen n'a que faire de vous. Partez tant que vous avez encore des jambes."
+      },
+      "direction": "Sneering."
+    },
+    {
+      "id": "harkonnen_officer.home.brief_harkonnen",
+      "npc": "harkonnen_officer",
+      "house": "harkonnen",
+      "key": "dune.home.brief_harkonnen",
+      "batch": "rest",
+      "text": {
+        "en_us": "The Baron wants spice, nothing else. A bunker is waiting for you on Arrakis. Fill the quota, trust nobody, and do not make me come and fetch you.",
+        "fr_fr": "Le Baron veut de l'épice, rien d'autre. Un bunker t'attend sur Arrakis. Remplis le quota, ne te fie à personne, et ne m'oblige pas à venir te chercher."
+      },
+      "direction": "Clipped orders, threat at the end."
+    },
+    {
+      "id": "harkonnen_officer.home.known",
+      "npc": "harkonnen_officer",
+      "house": "harkonnen",
+      "key": "dune.home.known",
+      "batch": "rest",
+      "text": {
+        "en_us": "Your place is on Arrakis now. The House is counting on you.",
+        "fr_fr": "Ta place est sur Arrakis maintenant. La Maison compte sur toi."
+      },
+      "direction": "Impatient."
+    },
+    {
+      "id": "harkonnen_officer.home.stranger",
+      "npc": "harkonnen_officer",
+      "house": "harkonnen",
+      "key": "dune.home.stranger",
+      "batch": "rest",
+      "text": {
+        "en_us": "Safe travels, stranger. The Guild sells passages at the counter.",
+        "fr_fr": "Bon voyage, étranger. La Guilde vend les passages au comptoir."
+      },
+      "direction": "Dismissive."
+    },
+    {
+      "id": "planetologist.eco.reward",
+      "npc": "planetologist",
+      "house": "neutral",
+      "key": "dune.eco.reward",
+      "batch": "rest",
+      "text": {
+        "en_us": "Four times you have helped this ground hold water. Take this windtrap and set it where people are thirsty.",
+        "fr_fr": "Quatre fois, vous avez aidé ce sol à retenir l'eau. Prenez ce piège à vent et posez-le là où les gens ont soif."
+      },
+      "direction": "Grateful, earnest."
+    },
+    {
+      "id": "sardaukar_bashar.home.brief_corrino",
+      "npc": "sardaukar_bashar",
+      "house": "corrino",
+      "key": "dune.home.brief_corrino",
+      "batch": "rest",
+      "text": {
+        "en_us": "The Emperor wants to know what happens on Arrakis. Settle there, watch the Houses, count the spice. You are his eye. Do not blink.",
+        "fr_fr": "L'Empereur veut savoir ce qui se passe sur Arrakis. Installe-toi, surveille les Maisons, compte l'épice. Tu es son œil. Ne cligne pas."
+      },
+      "direction": "Quiet, exact; \"Do not blink\" almost whispered."
+    },
+    {
+      "id": "reverend_mother.home.known",
+      "npc": "reverend_mother",
+      "house": "bene_gesserit",
+      "key": "dune.home.known",
+      "batch": "rest",
+      "text": {
+        "en_us": "Your place is on Arrakis now. The House is counting on you.",
+        "fr_fr": "Ta place est sur Arrakis maintenant. La Maison compte sur toi."
+      },
+      "direction": "Knowing, unhurried."
+    }
+  ]
+}

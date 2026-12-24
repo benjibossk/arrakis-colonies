@@ -1,0 +1,11 @@
+{
+  "values": [
+    "dune_worms:thumper",
+    "minecraft:cactus",
+    "minecraft:dead_bush",
+    {
+      "id": "dunemm:spice_sand",
+      "required": false
+    }
+  ]
+}

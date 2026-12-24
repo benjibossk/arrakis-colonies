@@ -10,7 +10,7 @@
  "hud.dune_vehicles.speed": "%s km/h",
  "hud.dune_vehicles.hull": "Kadłub %s%%",
  "hud.dune_vehicles.no_fuel": "Brak paliwa: kliknij prawym, trzymając węgiel, płomienny proszek lub przyprawę",
- "hud.dune_vehicles.flight_help": "%s: w górę, %s: w dół",
+ "hud.dune_vehicles.flight_help": "%s: w górę, %s: w dół (pad: A / L3)",
  "message.dune_vehicles.fuel": "Paliwo: %s%%",
  "tooltip.dune_vehicles.fuel": "Paliwo: %s%%",
  "tooltip.dune_vehicles.use": "Użyj na ziemi, aby ustawić pojazd. Zniszcz, aby go podnieść.",

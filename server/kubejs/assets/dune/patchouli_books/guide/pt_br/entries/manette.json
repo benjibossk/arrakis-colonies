@@ -1,0 +1,16 @@
+{
+ "name": "Controle",
+ "icon": "minecraft:lever",
+ "category": "dune:coop",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Conecte o controle: nada para ajustar.$(br2)Analógico esquerdo: andar. Direito: olhar. A: pular. LT: usar. RT: atacar. Y: inventário. L3: correr. R3: agachar.$(br2)$(l)B$(): escudo."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Direcional direito$(): roda com missões, mapa, habilidades, acessórios, saúde.$(br2)Um menu não responde? View (Back) mostra um cursor.$(br2)Veículos: A sobe, segure L3 para descer, R3 para sair."
+  }
+ ]
+}

@@ -10,7 +10,7 @@
  "hud.dune_vehicles.speed": "%s km/h",
  "hud.dune_vehicles.hull": "機体 %s%%",
  "hud.dune_vehicles.no_fuel": "燃料切れ：石炭・ブレイズパウダー・スパイスを持って右クリック",
- "hud.dune_vehicles.flight_help": "%s：上昇、%s：下降",
+ "hud.dune_vehicles.flight_help": "%s：上昇、%s：下降 (パッド: A / L3)",
  "message.dune_vehicles.fuel": "燃料：%s%%",
  "tooltip.dune_vehicles.fuel": "燃料：%s%%",
  "tooltip.dune_vehicles.use": "地面に使うと設置。壊すと回収できます。",

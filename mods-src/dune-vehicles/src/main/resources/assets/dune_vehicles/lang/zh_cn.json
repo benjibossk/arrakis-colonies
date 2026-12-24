@@ -10,7 +10,7 @@
  "hud.dune_vehicles.speed": "%s 千米/时",
  "hud.dune_vehicles.hull": "机体 %s%%",
  "hud.dune_vehicles.no_fuel": "燃料耗尽：手持煤炭、烈焰粉或香料右键点击",
- "hud.dune_vehicles.flight_help": "%s：上升，%s：下降",
+ "hud.dune_vehicles.flight_help": "%s：上升，%s：下降 (手柄: A / L3)",
  "message.dune_vehicles.fuel": "燃料：%s%%",
  "tooltip.dune_vehicles.fuel": "燃料：%s%%",
  "tooltip.dune_vehicles.use": "对地面使用即可部署。打掉即可回收。",

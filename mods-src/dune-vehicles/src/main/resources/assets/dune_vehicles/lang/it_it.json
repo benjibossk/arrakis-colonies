@@ -10,7 +10,7 @@
  "hud.dune_vehicles.speed": "%s km/h",
  "hud.dune_vehicles.hull": "Scafo %s%%",
  "hud.dune_vehicles.no_fuel": "Carburante esaurito: clic destro con carbone, polvere di blaze o spezia",
- "hud.dune_vehicles.flight_help": "%s: sali, %s: scendi",
+ "hud.dune_vehicles.flight_help": "%s: sali, %s: scendi (gamepad: A / L3)",
  "message.dune_vehicles.fuel": "Carburante: %s%%",
  "tooltip.dune_vehicles.fuel": "Carburante: %s%%",
  "tooltip.dune_vehicles.use": "Usa sul terreno per schierarlo. Rompilo per riprenderlo.",

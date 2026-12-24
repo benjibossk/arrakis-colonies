@@ -77,6 +77,8 @@ Verdict: yes / adapt / off-topic. Action: keep, configure, remove or hide, repla
 | Waystones | Free teleport network | off-topic | Remove, or keep only as Guild-priced travel: config `config/waystones-common.toml` (cooldown, XP cost keys **unverified**; the file contains `enabled` for markers only). Also removes the waystone structure generation in villages (unverified). |
 | Chunky | Chunk pregeneration | neutral | Keep (server tool). |
 | spark | Profiler | neutral | Keep. |
+| Lithium, Dynamic FPS | Server tick and unfocused window optimisations (added 2026-12-24) | neutral | Not tested in game. See `docs/PERFORMANCE.md`. |
+| Distant Horizons | Far terrain (added 2026-12-24) | neutral | Optional, off by default, not tested in game. See `docs/PERFORMANCE.md`. |
 | L_Ender's Cataclysm | Bosses, structures, fantasy weapons/armour | off-topic, except the Cursed Pyramid | **Done**: its mobs and recipes are removed by `dune_immersion.js`; only the Cursed Pyramid still generates, as a desert ruin. |
 | Ad Astra | Rockets, planets, oxygen, space suits, machines | adapt | Configure. `config/ad_astra.jsonc`: set `"disabledPlanets"` to `ad_astra:moon,ad_astra:mars,ad_astra:venus,ad_astra:mercury,ad_astra:glacio` (the comment in the file lists these ids); the datapack already defines `dune:arrakis`, `dune:caladan`, `dune:giedi_prime`, `dune:kaitain` planets (`datapacks/arrakis/data/ad_astra/planets/*.json`, gravity/temperature/tier). Hide Lunarian, Pygro, Mogler, Martian Raptor spawns by disabling those planets. Oxygen: `disableOxygen = false` is good; `launchAnywhere = false`; `atmosphereLeave = 600`. Decide Ad Astra rocket vs Create ship (see "Missing mods"). |
 

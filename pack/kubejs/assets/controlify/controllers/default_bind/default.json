@@ -1,0 +1,7 @@
+{
+  "defaults": {
+    "fabric-key-binding-api-v1:key.dune_pillards.shield": {
+      "button": "controlify:button/east"
+    }
+  }
+}

@@ -19,7 +19,7 @@ No page read covers fan works of a book or film, or a server pack that downloads
 ## 0. Decisions before anything
 
 1. **Harkonnen banner.** Settled: the ram and chevrons are drawn by `tools/drapeaux.py`, no reference picture is used any more.
-2. **Music.** Settled: the author confirmed on 2026-12-24 that the 38 tracks come from a paid Suno plan.
+2. **Music.** Settled: the author confirmed on 2026-12-24 that the 38 tracks come from a paid Suno plan. The 20 tracks of the places and moments (numbers 22 to 31) were added the same day, also from a paid plan; there are 62 files in all.
 3. **Sandworms.** See step 3.
 4. **Beta before the test evening.** Decided on 2026-12-24: publish as Beta to get more testers. The pack page says so.
 

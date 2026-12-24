@@ -10,7 +10,7 @@
  "hud.dune_vehicles.speed": "%s км/ч",
  "hud.dune_vehicles.hull": "Корпус %s%%",
  "hud.dune_vehicles.no_fuel": "Нет топлива: ПКМ с углём, огненным порошком или пряностью",
- "hud.dune_vehicles.flight_help": "%s: вверх, %s: вниз",
+ "hud.dune_vehicles.flight_help": "%s: вверх, %s: вниз (геймпад: A / L3)",
  "message.dune_vehicles.fuel": "Топливо: %s%%",
  "tooltip.dune_vehicles.fuel": "Топливо: %s%%",
  "tooltip.dune_vehicles.use": "Используйте на земле, чтобы установить. Сломайте, чтобы забрать.",
