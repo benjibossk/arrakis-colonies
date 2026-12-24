@@ -330,46 +330,46 @@ def scout():
 # ---------------------------------------------------------------- assault thopter: pilot, gunner, two passengers
 def assault():
     v = Ship('block_thopter_assault', 'Assault ornithopter, crew of 4', 1200)
-    body = hull([(-10.6, 1.6, 1.8, 3.4, 1.7), (-9, 2.6, 1.3, 4.6, 1.6), (-6.5, 3.4, 1.0, 6.4, 1.6), (-3, 3.7, .9, 7.0, 1.6), (1, 3.5, .9, 7.0, 1.6), (3, 3.0, 1.0, 6.9, 1.6), (4.2, 2.4, 4.9, 6.8, 1.6), (6, 1.6, 5.2, 6.7, 1.7), (10, .8, 5.4, 6.4, 2)])
+    body = union(prow(-10.4, 3.4, 1.15, .9, 1.3, 3.6, 1, 7, 4.0),
+                 hull([(4.0, 2.6, 4.9, 7.0, 1.6), (5.5, 1.6, 5.1, 7.0, 1.6), (6.5, 1.0, 5.4, 7.0, 2), (7.9, .9, 5.5, 7.0, 2), (8, 1.5, 5.0, 7.1, 1.6), (11, 1.4, 5.0, 7.0, 1.6)]))
     def skin(x, y, z):
-        if y <= 1: return BLACK
-        if z in (-1, 0) and y >= 3 or z in (6, 7): return CCOP
-        return DUSK if z in (-6, 3) or y >= 6 and abs(x) <= 1 else CDEEP
+        if y <= 1 or z >= 8: return BLACK
+        if y >= 6 and z in (4, 5): return CCOP
+        return DUSK if z in (-5, 2, 3) or y >= 6 and abs(x) <= 1 else CDEEP
     v.sculpt(body, (-5, 0, -11, 5, 8, 10), skin, shell=.8, inside=AIR)
-    nose(v, -7, 3)
-    v.fill(-2, 1, -6, 2, 1, 3, SHEET); v.fill(-1, 1, -9, 1, 1, -7, SHEET); v.room(-2, 2, -6, 2, 4, 3); v.room(-1, 2, -8, 1, 4, -7); v.set(0, 2, -9, AIR)
+    screen(v, -5, 3, 5, TUFF, BLACK)
+    v.fill(-2, 1, -6, 2, 1, 3, SHEET); v.fill(-1, 1, -8, 1, 1, -7, SHEET); v.room(-2, 2, -6, 2, 4, 3); v.room(-1, 2, -8, 1, 4, -7)
     v.room(-1, 2, 4, 1, 4, 6)
     for x in (-3, 3): v.fill(x, 2, 3, x, 4, 3, DUSK[0])
-    for x in range(-1, 2):
-        v.set(x, 1, 4, stair(DEEP, 'north')); v.set(x, 0, 4, stair(BLACK, 'south', 'top')); v.set(x, 0, 5, stair(DEEP, 'north'))
-    for x in (-2, 2): v.fill(x, 1, 4, x, 4, 4, CDEEP[0]); v.set(x, 0, 4, BLACK[0]); v.set(x, 0, 5, stair(BLACK, 'north'))
+    # long ribbed ramp in the middle under the tail, a door frame and a jack on each side
+    tailramp(v, 1, 1, 4, DEEP, CDEEP, BLACK)
+    for x in (-2, 2): v.fill(x, 1, 4, x, 4, 4, CDEEP[0]); v.set(x, 0, 4, BLACK[0]); v.set(x, 0, 5, stair(BLACK, 'north')); v.set(x, 0, 6, slab(BLACK))
     v.station('pilot', 0, 2, -7, 'black'); v.control('steering wheel', 0, 2, -8)
     v.station('gunner', -2, 2, -5, 'red'); v.control('weapon trigger', -2, 2, -4)
     v.station('passenger 1', -2, 2, -1, 'gray'); v.station('passenger 2', 2, 2, -1, 'gray')
     v.set(2, 2, -5, M + 'barrel[facing=up]'); v.set(2, 3, -5, M + 'barrel[facing=up]'); v.set(2, 2, 2, M + 'barrel[facing=up]')
     v.light(-2, 4, -3, 'east', 'red'); v.light(2, 4, -3, 'west', 'red'); v.light(-2, 4, 2, 'east', 'red'); v.light(2, 4, 2, 'west', 'red')
     v.walkway('cabin', -1, 2, -5, 1, 3)
-    # shoulder wedges, with the blades folded back along the tail
-    v.sculpt(mirror(inter(box(3, 3.5, -6, 8, 7, -2), plane(.9, 1, 0, 11.4), plane(.5, 0, -1, 8.4))), (-8, 3, -6, 8, 7, -2), lambda x, y, z: CDEEP if y >= 6 else DUSK, keep=True)
-    for i, (x, y, sw, ri) in enumerate(((4, 6, .06, .02), (6, 5, .24, .05), (5, 3, .16, .0), (7, 3, .40, .0))):
-        v.sym(x, y, -3, IRON); v.pair(f'wing_{i + 1}', blade(x, y + (.5 if i < 2 else 0), -2, 13, sw, ri, SCORIA, BLACK, wide=2.0, arm=3, along='z'), [(x, y, -3)])
-    # rocket pods under the shoulders, twin guns under the chin
+    # two round hubs on each flank, one behind the other; the four blades are folded back beside the tail, as on the set
+    for z in (-3, 1): hub(v, 4, 5, 5, z, BLACK)
+    v.sym(4, 6, -1, BLACK[0]); v.sym(4, 5, -1, BLACK[0])
+    for i, (x, y, z, sw, ri) in enumerate(((7, 6, -2, .34, .03), (7, 4, -2, .44, .0), (4, 6, 3, .10, .02), (5, 4, 3, .22, .0))):
+        if x == 7: v.sym(6, y, -3, stair(BLACK, 'west', 'bottom' if y > 5 else 'top')); v.sym(7, y, -3, IRON)
+        else: v.sym(x, y, 2, IRON)
+        v.pair(f'wing_{i + 1}', blade(x, y + (.5 if y > 5 else 0), z, 13 if x == 7 else 8, sw, ri, DUSK, BLACK, wide=2.6, arm=3 if x == 7 else 2, along='z', tip=CCOP if y > 5 else CDEEP), [(x, y, z - 1)])
+    # rocket pods under the hubs, twin guns under the chin
     for x in (5, 6):
         for y in (1, 2):
             v.sym(x, y, -7, M + 'polished_blackstone'); v.sym(x, y, -6, CCOP[0]); v.sym(x, y, -5, CDEEP[0]); v.sym(x, y, -4, CDEEP[0]); v.sym(x, y, -3, stair(BLACK, 'north', 'bottom' if y > 1 else 'top'))
-    v.sym(5, 3, -4, BLACK[0]); v.sym(5, 3, -5, BLACK[0]); v.sym(4, 2, -5, BLACK[0]); v.sym(4, 2, -4, BLACK[0])
+    v.sym(4, 2, -5, BLACK[0]); v.sym(4, 2, -4, BLACK[0]); v.sym(5, 3, -3, BLACK[0])
     for z in (-10, -11, -12): v.sym(1, 1, z, M + 'lightning_rod[facing=north]')
-    v.sym(1, 1, -9, IRON)
-    # legs
-    for z in (-6, 2):
-        d = -1 if z < 0 else 1
-        v.sym(3, 1, z, slab(BLACK)); v.sym(3, 0, z, stair(BLACK, 'east', 'top')); v.sym(4, 0, z, BLACK[0]); v.sym(4, 0, z + d, slab(BLACK)); v.sym(4, 0, z - d, slab(BLACK)); v.sym(5, 0, z, slab(BLACK))
-    # forked tail
-    for z, w in ((8, 1), (9, 2), (10, 2)):
-        for x in range(1, w + 1): v.sym(x, 6, z, slab(BLACK))
-    v.set(0, 6, 9, BLACK[0]); v.sym(2, 6, 10, BLACK[0]); v.sym(2, 7, 10, stair(BLACK, 'south')); v.sym(2, 5, 10, stair(BLACK, 'south', 'top'))
+    for z in (-9, -8, -7): v.sym(1, 1, z, IRON if z < -7 else BLACK[0]); v.sym(2, 1, z, BLACK[0]) if z > -9 else None
+    # hump over the hubs, machinery under the belly (off the ground), jointed legs on flat pads
+    v.fill(-2, 7, -3, 2, 7, 1, DUSK[0]); v.fill(-2, 7, -4, 2, 7, -4, stair(DUSK, 'south')); v.fill(-2, 7, 2, 2, 7, 2, stair(DUSK, 'north')); v.fill(-1, 7, -2, 1, 7, 0, BLACK[0])
+    for z in range(-5, 3): v.sym(1, 0, z, slab(BLACK if z % 3 else DEEP, 'top'))
+    for z in (-6, 2): skid(v, 3, 1, z, 2, BLACK)
     v.mount('tail propeller or engine', 0, 6, 10)
-    v.men = [(-6, 0, -10), (0, 2, 0)]
+    v.men = [(-6, 0, -11), (0, 2, 0)]
     v.cuts = [('cut along the middle', 'side', 'x>-1'), ('cabin from above, roof off', '20,62', 'y<4'), ('cross-section at the seats', 'front', 'z>-2'), ('rear ramp', '160,12', '')]
     return v
 
