@@ -1,0 +1,21 @@
+Dune - Sandworms (dune_worms)
+Copyright (C) JellyCarbonara / frozenhamburgers (original work)
+Copyright (C) 2026 Arrakis Colonies team (modifications)
+
+This is a MODIFIED version of "Desert Behemoths: Sandworms!" (mod id sandworm_mod),
+a Forge 1.20.1 mod by JellyCarbonara / frozenhamburgers:
+https://github.com/frozenhamburgers/desert-behemoths-sandworms
+It was forked in December 2026 from commit 983b2fa (2026-08-19). It is not made, endorsed
+or supported by the original author: do not report its bugs there.
+
+This program is free software: you can redistribute it and/or modify it under the terms of
+the GNU General Public License as published by the Free Software Foundation, version 3.
+It is distributed WITHOUT ANY WARRANTY. The full text is in the LICENSE file.
+
+The source of this version is in mods-src/dune-worms of
+https://github.com/benjibossk/arrakis-colonies
+
+The Java code, models, animations, textures and sounds of the original come from its
+repository and are used under the same licence. What was changed is listed in README.md.
+
+Dune is a trademark of its owners. This is an unofficial fan project, with no link to them.

@@ -35,7 +35,7 @@ Written on 2026-12-19 from web research. Nothing is installed and no version has
 
 | Mob | Recommended route | Fallback |
 |---|---|---|
-| Sandworm | Override sandworm_mod's assets via a resource pack in `pack/`: replace geo, animation and texture while **keeping the bone names** of its animation controller (extract them from the jar first) | New EntityJS mob |
+| Sandworm | Change the assets of our own mod `mods-src/dune-worms`: replace geo, animation and texture while **keeping the bone names** of its animation controller (listed in its geo files) | New EntityJS mob |
 | Muad'dib (mouse) | **EntityJS** (https://modrinth.com/mod/entityjs, 1.21.1 NeoForge build): script in `kubejs/startup_scripts/`, assets in `kubejs/assets/dune/{geo,animations,textures}` | Easy Model Entities (.bbmodel) |
 | Harkonnen | Easy NPC 6.22, player model + 64x64 skin + armour layers (dialogues and trading) | Remodel the pillagers with EMF 3.0.12 and ETF (client pack) |
 | Sardaukar | Same as Harkonnen. Taller silhouette via `inflate` overlay | Vindicator via EMF/ETF |
@@ -128,7 +128,7 @@ To check before installing:
 ## 5. Step-by-step plan for Claude
 
 1. Install the headless MCP server and set BB_RENDER_HOME, with the user's agreement. Read the blockbench-mcp-project skills.
-2. Extract the geo, animations and bone names from the sandworm_mod jar, then store them in `refs/`.
+2. Extract the geo, animations and bone names from `mods-src/dune-worms`, then store them in `refs/`.
 3. Write a parts table per mob (bones, cubes, sizes, palette) in `research/`.
 4. Worm first:
    - `bbmodel_create` (bedrock/GeckoLib format);

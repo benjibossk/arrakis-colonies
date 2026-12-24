@@ -31,7 +31,7 @@
 				{ id: "4C93605FB1853FE8", item: { count: 1, id: "dunemm:paul_dream_music_disc" }, type: "item" }
 			]
 			tasks: [
-				{ consume_items: true, count: 64L, id: "71819E84F3D00255", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+				{ consume_items: true, count: 32L, id: "71819E84F3D00255", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
 			]
 			x: 2.0d
 			y: 0.0d

@@ -72,6 +72,7 @@ tmp/
 **/assets/minecraft/textures/entity/*
 !**/assets/minecraft/textures/entity/illager/
 **/assets/sandworm_mod/
+**/kubejs/assets/dune_worms/
 **/assets/dune_pillards/textures/entity/citizen/
 server/config/dune_voix/model/
 server/config/resourceful-config-web.json

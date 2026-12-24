@@ -26,7 +26,7 @@
 			dependencies: ["1F6A1C24986688C2"]
 			id: "2CF32AD678E85758"
 			rewards: [
-				{ count: 8, id: "2DC3A8CE94F7A799", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+				{ count: 4, id: "2DC3A8CE94F7A799", item: { count: 1, id: "dunemm:spice_block" }, team_reward: true, type: "item" }
 			]
 			tasks: [
 				{ count: 2L, id: "46CA856D49C71C27", item: { count: 1, id: "offroad:rockcutting_wheel" }, type: "item" }
@@ -54,7 +54,7 @@
 			dependencies: ["2CF32AD678E85758"]
 			id: "4C0B0D9C67D8E9F0"
 			rewards: [
-				{ count: 16, id: "51CDC96815553D72", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+				{ count: 8, id: "51CDC96815553D72", item: { count: 1, id: "dunemm:spice_block" }, team_reward: true, type: "item" }
 			]
 			tasks: [
 				{ count: 32L, id: "6EC9F33077D24053", item: { count: 1, id: "aeronautics:white_envelope" }, type: "item" }

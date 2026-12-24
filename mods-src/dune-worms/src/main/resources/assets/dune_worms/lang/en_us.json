@@ -1,0 +1,17 @@
+{
+  "death.attack.worm": "%1$s was swallowed whole",
+  "entity.dune_worms.worm_chain": "Sandworm",
+  "entity.dune_worms.worm_head_segment": "Sandworm Head",
+  "entity.dune_worms.maker_hook": "Maker Hook",
+  "entity.dune_worms.ride_sail": "Fremkite",
+  "entity.dune_worms.worm_segment": "Sandworm Body",
+  "item.dune_worms.sandworm_tooth": "Sandworm Tooth",
+  "block.dune_worms.thumper": "Thumper",
+  "msg.dune_worms.stage_1": "§eThe sandworm feels you...",
+  "msg.dune_worms.stage_2": "§cThe sandworm is awakening soon!",
+  "msg.dune_worms.spawn": "§4IT'S COMING!!!",
+  "commands.dune_worms.posed": "Posed a still worm (%s) at %s, %s, %s",
+  "commands.dune_worms.unposed": "Removed %s still worm(s)",
+  "commands.dune_worms.spawned": "Spawned a worm (%s) at %s, %s, %s",
+  "commands.dune_worms.unknown_size": "Unknown size. Use small, adult, large, giant or random"
+}

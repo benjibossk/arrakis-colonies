@@ -77,7 +77,7 @@
 				{ count: 4, id: "7A6346570651FDCC", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
 			]
 			tasks: [
-				{ consume_items: true, count: 16L, id: "4AE79069D7103CBA", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+				{ consume_items: true, count: 8L, id: "4AE79069D7103CBA", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
 			]
 			x: 4.0d
 			y: 0.0d

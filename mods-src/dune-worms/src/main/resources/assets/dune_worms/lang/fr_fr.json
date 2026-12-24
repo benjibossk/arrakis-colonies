@@ -1,0 +1,17 @@
+{
+  "block.dune_worms.thumper": "Batteur",
+  "death.attack.worm": "%1$s a été avalé tout rond",
+  "entity.dune_worms.worm_chain": "Ver des sables",
+  "entity.dune_worms.worm_head_segment": "Tête du ver des sables",
+  "entity.dune_worms.maker_hook": "Crochet de faiseur",
+  "entity.dune_worms.ride_sail": "Fremkite",
+  "entity.dune_worms.worm_segment": "Corps du ver des sables",
+  "item.dune_worms.sandworm_tooth": "Dent de ver des sables",
+  "msg.dune_worms.stage_1": "§eLe ver des sables te sent...",
+  "msg.dune_worms.stage_2": "§cLe ver des sables va bientôt s'éveiller !",
+  "msg.dune_worms.spawn": "§4IL ARRIVE !!!",
+  "commands.dune_worms.posed": "Ver immobile (%s) posé en %s, %s, %s",
+  "commands.dune_worms.unposed": "%s ver(s) immobile(s) retiré(s)",
+  "commands.dune_worms.spawned": "Ver (%s) invoqué en %s, %s, %s",
+  "commands.dune_worms.unknown_size": "Taille inconnue. Utiliser small, adult, large, giant ou random"
+}

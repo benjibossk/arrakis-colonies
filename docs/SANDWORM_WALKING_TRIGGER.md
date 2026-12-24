@@ -22,6 +22,6 @@ This note records the verified sandworm spawn trigger mechanics when walking, ru
    - **Soft Sand (`dune:soft_sand`)**: Applies Slowness III (including while crouching) and Mining Fatigue I unless crouching.
 5. **Holtzman Shield & Thumper Interaction**:
    - **Holtzman Shield**: Carrying the shield in the inventory is enough (it does not have to be active): on sand it has a 20% chance every 20 seconds to vibrate and summon a sandworm within 45 blocks (`callWorm(p, 45)`).
-   - **Thumper (`sandworm_mod:thumper`)**: Tested in game: a running thumper calls a worm. It used to be unreliable because the worm could appear outside the simulated area; fixed in #94.
-6. **Worm Sign Gauge (`sandworm_mod`)**:
-   - The `sandworm_mod` mod has its own worm sign gauge, separate from the `sandRhythm` tracking above, and it can also summon a worm.
+   - **Thumper (`dune_worms:thumper`)**: Tested in game: a running thumper calls a worm. It used to be unreliable because the worm could appear outside the simulated area; fixed in #94.
+6. **Worm Sign Gauge (`dune_worms`)**:
+   - The `dune_worms` mod has its own worm sign gauge, separate from the `sandRhythm` tracking above, and it can also summon a worm.

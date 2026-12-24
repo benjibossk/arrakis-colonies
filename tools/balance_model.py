@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Economy model: prices are read in the code, play habits are the assumptions below.
+
+    python tools/balance_model.py            tables
+    python tools/balance_model.py --check    exit code 1 when a rule of docs/BALANCE.md is broken
+    python tools/balance_model.py --root DIR the same tables for another checkout (before / after)
+
+Nothing here was measured in play. After an evening, put the numbers seen in ASSUME and run it again.
+"""
+import importlib.util, json, os, re, subprocess, sys
+
+ASSUME = {
+    # One worker, spice per hour. 'share' is how much each extra player adds (1 = as much as the first).
+    # Section 2.2 of docs/GAMEPLAY_DESIGN.md, estimates.
+    'spice': {                    #  early  mid  late
+        'blows':     {'rate': (100, 200, 200), 'share': 0.5},   # ceil(n/2) blows; no crushing at first
+        'veins':     {'rate': (40, 80, 80), 'share': 0.5},
+        'harvester': {'rate': (0, 0, 60), 'share': 0.0},        # one machine for the whole group
+        'loot':      {'rate': (10, 20, 20), 'share': 0.5},
+    },
+    # Solari per hour that are not sold spice
+    'city_orders_per_hour': 1.0,  # one per officer and per 20 min day at most: 3 is the ceiling
+    'camps_per_hour': 0.5,
+    'war_orders_per_hour': 1.5,   # one per 20 min of play at most: 3 is the ceiling
+    'rides_per_hour': 1.5,        # Fremen
+    'smuggler_runs_per_hour': 0.5,
+    # Value of goods in spice, when no caravan sells them
+    'spice_value': {'dunemm:spice_block': 9, 'dunemm:plasteel_block': 27, 'minecraft:paper': 0.1, 'minecraft:gunpowder': 0.7, 'dune:literjon_craft': 0.5},
+    'start_rep': 15,              # after the oath and the first story steps
+}
+HOUSES = ['atreides', 'corrino', 'harkonnen', 'smugglers', 'bene_gesserit', 'fremen']
+MAIN = [('c045', 'decree s_orni s_harv s_carry'), ('c06', 'quota2 s_guild'), ('c09', 'home'), ('c10', 'chronicle')]
+
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if '--root' in sys.argv:
+    root = os.path.abspath(sys.argv[sys.argv.index('--root') + 1])
+JS = lambda n: open(os.path.join(root, 'server/kubejs/server_scripts', n + '.js'), encoding='utf8').read()
+
+
+def num(text, pattern):
+    m = re.search(pattern, text)
+    if not m:
+        sys.exit('balance_model: not found in the code: ' + pattern)
+    return float(m.group(1))
+
+
+def read():
+    spec = importlib.util.spec_from_file_location('build_quests', os.path.join(root, 'tools/build_quests.py'))
+    book = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(book)
+    v = {'book': book, 'quests': {ck + '/' + x['key']: x for ck, _, qs in book.CH for x in qs}}
+    fac, eng, war, city = JS('dune_factions'), JS('dune_war_engine'), JS('dune_war'), JS('dune_arrakeen')
+    v['caravan_sell'] = num(fac, r"o\(4, 'dune:solari', (\d+)") / 4
+    v['caravan_buy'] = num(fac, r'dune:solari",count:(\d+)\},sell:\{id:"dunemm:spice"') / 4
+    common, own = fac.split('// Off-world imports')[1].split("if (f == 'fremen')")
+    offer = r"o\((\d+), '([\w:]+)', (\d+)"
+    v['goods'] = {i: int(a) / int(n) for a, i, n in re.findall(offer, common)}
+    v['own_goods'] = [(i, int(a) / int(n)) for a, i, n in re.findall(offer, own.split('return list')[0])]
+    v['tribute'] = {h: int(num(JS('dune_houses'), h + r': \{ hp.*?tribute: (\d+)')) for h in HOUSES}
+    v['days'] = num(JS('dune_difficulty'), r'standard:.*?days: (\d+)')
+    v['war_spice'], v['war_bribe'] = num(eng, r'WAR_SPICE = (\d+)'), num(eng, r'WAR_BRIBE = (\d+)')
+    gives = [x for x in re.findall(r"Item\.of\('dune:solari', (\w+)\)", war) if x != '64']
+    pay = [float(x) if x.isdigit() else num(eng, r'const %s = (\d+)' % x) for x in gives]
+    v['war_obey'], v['war_sell'] = pay[0], pay[1]
+    v['supply'] = {h: (i, int(n)) for h, i, n in re.findall(r"(\w+): \['([\w:]+)', (\d+)\]", eng.split('WAR_SUPPLY = ')[1].split('}')[0])}
+    v['city_pay'] = {c: [int(x) for x in re.findall(r'pay: (\d+)', city.split('  %s: {' % c)[1].split(']\n')[0])]
+                     for c in ('arrakeen', 'carthag', 'ecological_station')}
+    v['loot'] = json.load(open(os.path.join(root, 'server/kubejs/data/dune/loot_table/entities/sardaukar.json'), encoding='utf8'))
+    npc = open(os.path.join(root, 'server/kubejs/data/dune_peuples/easy_npc/preset/humanoid/choam_factor.npc.snbt'), encoding='utf8').read()
+    v['choam'] = {}
+    for n, i, m, o in re.findall(r'buy:\{count:(\d+),id:"([\w:]+)"\}.*?sell:\{count:(\d+),id:"([\w:]+)"\}', npc, re.S):
+        if i == 'dune:solari':
+            v['choam'][o] = int(n) / int(m)
+        elif i == 'dunemm:spice':
+            v['choam_sell'] = int(m) / int(n)
+    return v
+
+
+def spice_of(v, item, n=1):
+    worth = ASSUME['spice_value'].get(item, 1 if item == 'dunemm:spice' else v['goods'].get(item))
+    if worth is None and item in v['choam']:
+        worth = v['choam'][item] / v['caravan_sell']
+    return (worth or 0) * n
+
+
+def raw(v, items):
+    """spice and spice blocks only"""
+    return sum(n * {'dunemm:spice': 1, 'dunemm:spice_block': 9}.get(i, 0) for i, n in (x for x in items if isinstance(x, tuple)))
+
+
+def rate(phase, players):
+    return sum(s['rate'][phase] * (1 + s['share'] * (players - 1)) for s in ASSUME['spice'].values())
+
+
+def house_story(v, h):
+    out = back = rep = 0
+    for k, x in v['quests'].items():
+        if k.startswith('cf_%s/' % h) and x['key'] != 'contract' and not x['key'].startswith('war_'):
+            out += raw(v, x['tasks']) if x['flags'].get('consume') else 0
+            back += raw(v, x['rewards'])
+            rep += sum(int(r.split()[2]) for r in x['rewards'] if isinstance(r, str) and r.startswith('/dune_rep') and r.endswith(' ' + h))
+    return out, back, rep
+
+
+def order_cost(v, h):
+    """mean cost in solari of an order that is not a fight"""
+    item, n = v['supply'][h]
+    # in goods bought at the cheapest place
+    each = min([p for p in (v['choam'].get(item), v['goods'].get(item, 1e9) * v['caravan_sell'],
+                            spice_of(v, item) * v['caravan_sell'] or None) if p], default=0)
+    return {'spice': v['war_spice'] * v['caravan_sell'], 'supply': each * n, 'sister': v['war_bribe'] if h == 'bene_gesserit' else 0}
+
+
+def raid(v, men):
+    total = 0
+    for pool in v['loot']['pools'][:2]:
+        e = pool['entries'][0]
+        c = e['functions'][0]['count']
+        total += spice_of(v, e['name'], (c['min'] + c['max']) / 2)
+    return total * men
+
+
+WAR_JS = r"""
+const fs=require('fs'),vm=require('vm'),c=vm.createContext({Math,Object,JSON})
+vm.runInContext(fs.readFileSync(process.argv[1],'utf8')+';this.W={warNew,warTurn,warOrder,warObey,WAR_KEYS}',c)
+const W=c.W,out={},rng=s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}
+for(const n of [1,4])for(const h of W.WAR_KEYS){const l=[];for(let g=1;g<=60;g++){const r=rng(g*7919),st=W.warNew();let d=0,w=''
+while(w!=h&&d<900){d++;for(let i=0;i<n;i++)if(r()<+process.argv[2])W.warObey(st,h,W.warOrder(st,h,r),n)
+w=W.warTurn(st,r)}l.push(d)}
+out[h+n]=l.sort((a,b)=>a-b)[30]/3}
+console.log(JSON.stringify(out))"""
+
+
+def war_hours():
+    engine = os.path.join(root, 'server/kubejs/server_scripts/dune_war_engine.js')
+    try:
+        r = subprocess.run(['node', '-e', WAR_JS, engine, str(ASSUME['war_orders_per_hour'] / 3)], capture_output=True, text=True)
+        return json.loads(r.stdout)
+    except (OSError, ValueError):
+        return {}
+
+
+def main():
+    v, bad = read(), []
+    q = v['quests']
+    rule = lambda ok, text: None if ok else bad.append(text)
+
+    print('INCOME PER HOUR (group)        early    mid   late')
+    for n in (1, 4, 5):
+        s = [rate(i, n) for i in range(3)]
+        print('  spice, %d player(s)         %6d %6d %6d' % (n, *s))
+    towns = {h: (['carthag'] if h in ('harkonnen', 'corrino') else ['arrakeen', 'ecological_station']) for h in HOUSES}
+    towns['bene_gesserit'] = ['arrakeen', 'carthag', 'ecological_station']
+
+    each = 1 if getattr(v['book'], 'TEAM_REWARDS', ()) else 4  # claims of a spice block reward in a team of four
+    print('\nMAIN LINE, spice taken by the team        taken  given back x1   x4')
+    clock = {1: 0.0, 4: 0.0}
+    total = 0
+    phases = {'c045': 1, 'c06': 2, 'c09': 2, 'c10': 2}
+    for ck, keys in MAIN:
+        cost = sum(raw(v, q[ck + '/' + k]['tasks']) for k in keys.split())
+        gift = sum(raw(v, x['rewards']) for k, x in q.items() if k.startswith({'c045': 'c04/', 'c06': 'c05/', 'c09': 'c06/', 'c10': 'c09/'}[ck]))
+        total += cost
+        for n in clock:
+            clock[n] += max(0, cost - gift * (each if n > 1 else 1)) / rate(phases[ck], n)
+        print('  %-5s %33d %14d %4d   hours of spice so far: solo %.1f, four %.1f' % (ck, cost, gift, gift * each, clock[1], clock[4]))
+    print('  total %33d   share of the target: solo %d %% of 30 h, four %d %% of 20 h' % (total, clock[1] / .30, clock[4] / .20))
+    taxes = {n: goal / (v['days'] / 3) * 64 / rate(2, n) for n, goal in ((1, 30), (4, 20))}
+    print('  with a tribute of 64 on time          solo %d %%, four %d %%' % ((clock[1] + taxes[1]) / .30, (clock[4] + taxes[4]) / .20))
+    rule((clock[1] + taxes[1]) / 30 <= 0.25, 'one hour in four or more goes to digging spice for the book and the tribute')
+    rule(each == 1, 'the book gives four players four times the spice it took once')
+
+    print('\nHOUSES              story spice  back  solari/h*  own rep/h*  h to rep 50   h to the aim of the war (1 / 4 sworn)')
+    hours = war_hours()
+    a = ASSUME
+    for h in HOUSES:
+        out, back, rep = house_story(v, h)
+        pays = sum((v['city_pay'][c] for c in towns[h]), [])
+        obey = v['war_obey'] - sum(order_cost(v, h)[k] for k in ('spice', 'supply')) / 4 - (order_cost(v, h)['sister'] / 2)
+        solari = a['city_orders_per_hour'] * sum(pays) / len(pays) + a['war_orders_per_hour'] * obey
+        gain = 2 * a['war_orders_per_hour']
+        gain += 3 * a['city_orders_per_hour'] if h in ('atreides', 'harkonnen', 'fremen') else 0
+        gain += 3 * a['rides_per_hour'] if h == 'fremen' else 0
+        gain += 2 * 3 / v['days'] if h == 'corrino' else 0
+        if h == 'smugglers':
+            gain += 4 * a['smuggler_runs_per_hour']
+            solari += 97 * a['smuggler_runs_per_hour']
+        print('  %-15s %12d %6d %9d %11.1f %12.1f %14.0f / %.0f' % (h, out, back, solari, gain, max(0, 50 - a['start_rep'] - rep) / gain,
+              hours.get(h + '1', 0), hours.get(h + '4', 0)))
+        rule(out - back <= 300, h + ': the story takes more than 300 spice net')
+    print('  * without sold spice, camps and quests; 100 spice sell for %d solari' % (100 * v['caravan_sell']))
+
+    print('\nCONTRACTS            goods worth   paid (solari, +3 rep)')
+    for h in HOUSES:
+        x = q['cf_%s/contract' % h]
+        item, n = x['tasks'][0]
+        paid = dict(r for r in x['rewards'] if isinstance(r, tuple))['dune:solari']
+        buy = n * (v['choam']['dunemm:plastic_fibers'] if h == 'fremen' else 1 * v['caravan_buy'])
+        worth = n * (a['spice_value']['dune:literjon_craft'] if h == 'fremen' else 1) * v['caravan_sell']
+        print('  %-15s %14d %8d' % (h, worth, paid))
+        # the Fremen canteen can be made from fibers bought with solari
+        buy = min(buy, n * v['goods']['dunemm:plastic_fibers'] * v['caravan_buy']) if h == 'fremen' else buy
+        rule(x['flags'].get('cooldown', 0) >= 1200, h + ': the contract can be delivered again at once')
+        rule(paid < buy, h + ': the contract pays more than its goods cost (%d for %d): endless solari' % (paid, buy))
+        rule(h == 'fremen' or paid >= worth / 2, h + ': the contract pays less than half of a caravan')
+
+    print('\nORDER OF THE DAY     paid %d   sold %d   cost: spice, supply, sister' % (v['war_obey'], v['war_sell']))
+    for h in HOUSES:
+        c = order_cost(v, h)
+        print('  %-15s %27.0f %7.0f %7.0f' % (h, c['spice'], c['supply'], c['sister']))
+        rule(max(c.values()) <= v['war_obey'], h + ': an order costs more than it pays, treason always wins')
+
+    print('\nTRIBUTE every %d days (%.0f min)   spice/h   loot of the raid when unpaid: 2 men %d, 5 men %d' % (v['days'], v['days'] * 20, raid(v, 2), raid(v, 5)))
+    for h in HOUSES:
+        print('  %-15s %6d %16d' % (h, v['tribute'][h], v['tribute'][h] / (v['days'] / 3)))
+    rule(raid(v, 5) < 64, 'an unpaid tribute brings more than it costs')
+
+    rule(v['caravan_buy'] > v['caravan_sell'], 'spice bought and sold again brings solari')
+    for i, p in v['own_goods']:
+        rule(p <= v['goods'].get(i, p), 'House offer dearer than the common one: ' + i)
+
+    print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
+    return 1 if bad and '--check' in sys.argv else 0
+
+
+sys.exit(main())

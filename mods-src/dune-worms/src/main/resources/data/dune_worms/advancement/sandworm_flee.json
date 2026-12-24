@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "dune_worms:sandworm_tooth"
+    },
+    "title": "Tooth and Tail",
+    "description": "Successfully drive away a sandworm and dislodge one of its fangs",
+    "show_toast": true,
+    "frame": "challenge",
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "dune_worms:sandworm_first_blast",
+  "criteria": {
+    "requirement": {
+      "trigger": "dune_worms:sandworm_flee"
+    }
+  }
+}

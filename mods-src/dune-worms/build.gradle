@@ -1,0 +1,45 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = '1.0.0'
+group = 'fr.dune.worms'
+
+base {
+    archivesName = 'dune-worms'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content { includeGroupByRegex('software\\.bernie.*') }
+    }
+}
+
+neoForge {
+    version = '21.1.268'
+
+    mods {
+        dune_worms {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    implementation 'software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// ship the licence and the credits inside the jar
+tasks.named('jar') {
+    from('LICENSE')
+    from('NOTICE')
+}

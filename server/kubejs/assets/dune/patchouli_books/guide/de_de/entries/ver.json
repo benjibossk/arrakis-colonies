@@ -1,6 +1,6 @@
 {
  "name": "Shai-Hulud",
- "icon": "sandworm_mod:sandworm_tooth",
+ "icon": "dune_worms:sandworm_tooth",
  "category": "dune:survie",
  "sortnum": 1,
  "pages": [
@@ -10,7 +10,11 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Ein auf den Sand gestellter $(l)Thumper$() lockt den Wurm von dir weg.$(br2)Nähere dich dem Wurm mit einem $(l)Maker-Haken$() in der Hand und klicke rechts, um ihn zu besteigen."
+   "text": "Ein auf den Sand gestellter $(l)Thumper$() lockt den Wurm von dir weg.$(br2)Mit einem $(l)Maker-Haken$() in der Hand: wirf ihn mit Rechtsklick, höchstens 26 Blöcke vom Wurm entfernt."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Du reitest stehend, einen Zügel in jeder Hand: Der Wurm folgt deinem Blick, nur auf Sand.$(br2)$(l)Schleiche$(), um deinen Fremkite zu öffnen: Das Segel trägt dich fort, setzt dich ab und faltet sich von selbst.$(br2)Ein zwischen Felsen festsitzender Wurm wirft dich ab."
   }
  ]
 }

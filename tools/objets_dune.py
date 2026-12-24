@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'server/kubejs/assets'
+MOD_ASSETS = ROOT / 'mods-src/dune-worms/src/main/resources/assets'   # drawn by the worm mod itself
 DENS = 2          # texels per model unit
 FACES = ('north', 'south', 'east', 'west', 'up', 'down')
 
@@ -34,6 +35,7 @@ MAT = {
     'gold':   ((122, 80, 22), (196, 142, 44), (246, 208, 104), 'metal'),
     'bone':   ((150, 134, 106), (204, 190, 160), (238, 228, 204), 'cast'),
     'hide':   ((52, 38, 28), (92, 68, 48), (132, 102, 74), 'cloth'),
+    'sail':   ((96, 70, 46), (158, 118, 78), (200, 160, 112), 'cloth'),
     'canvas': ((92, 74, 52), (146, 120, 86), (188, 162, 122), 'cloth'),
     'orange': ((130, 56, 18), (196, 98, 34), (238, 152, 72), 'cast'),
     'red':    ((86, 18, 18), (148, 32, 28), (202, 66, 50), 'cast'),
@@ -194,7 +196,7 @@ class Model:
     def save(self):
         for el in self.elements:
             assert all(-16 <= v <= 32 for v in el['from'] + el['to']), (self.name, el)
-        base = ASSETS / self.ns
+        base = (MOD_ASSETS if self.ns == 'dune_worms' else ASSETS) / self.ns
         tex = base / f'textures/{self.kind}/obj/{self.name}.png'      # the flat icons stay available
         tex.parent.mkdir(parents=True, exist_ok=True)
         self.atlas.save(tex, optimize=True)
@@ -279,27 +281,73 @@ def literjon():
     return m
 
 
+def hook_head(m, y):
+    """Round ringed head at height y with two thin claws, one long and one short, curling back to the grip."""
+    for steps, t0 in (((67.5, 1.8), (90, 2.0), (112.5, 2.0), (135, 1.8), (157.5, 1.5)), .8), \
+                     (((-67.5, 1.4), (-90, 1.4), (-112.5, 1.4), (-135, 1.2)), .7):
+        p, n = [8, y, 8], len(steps)
+        for i, (ang, L) in enumerate(steps):
+            a, t = math.radians(ang), t0 * (1 - .72 * i / (n - 1))
+            q = [8, p[1] + L * math.cos(a), p[2] + L * math.sin(a)]
+            m.rod(p, [8, q[1] + .12 * math.cos(a), q[2] + .12 * math.sin(a)], t, 'black' if i < n - 1 else 'steel', 'x', w=t * .8)
+            p = q
+    for r, out, mat in ((1.15, .62, 'black'), (.95, .78, 'pale'), (.72, .9, 'gun'), (.5, 1.05, 'pale'), (.26, 1.3, 'steel')):
+        m.drum((8, y, 8), r, 8 - out, 8 + out, mat, 'x', 8)
+
+
 def maker_hook():
+    """Slim telescopic staff, ringed head with two curved claws, wrist strap at the butt."""
     m = Model('maker_hook', size=128)
-    m.rod((8, -13, 8), (8, 17, 8), 1.2, 'gun')
-    m.drum((8, 0, 8), 1.05, -10, -3, 'hide')               # grips
-    m.drum((8, 0, 8), 1.05, 4, 10, 'hide')
-    for y in (-10.4, -3, 3.6, 10):
-        m.drum((8, 0, 8), 1.25, y, y + .7, 'bronze')
-    m.drum((8, 0, 8), 1.1, -14.4, -13, 'bronze')
-    m.drum((8, 0, 8), 1.35, 15.6, 18, 'black')
-    m.box((7.3, 16.2, 7), (8.7, 17.4, 9), 'gun')
-    p = [8, 17.5, 8]                                     # hook: polyline turning over
-    for ang, L, t in ((0, 3.4, 1.7), (22.5, 2.4, 1.65), (45, 2.4, 1.6), (67.5, 2.2, 1.5), (90, 2.2, 1.4),
-                      (112.5, 2.0, 1.2), (135, 2.0, 1.0), (157.5, 1.8, .75), (180, 1.5, .45)):
+    c = (8, 0, 8)
+    m.drum(c, .34, 5, 15.6, 'gun')                       # inner tube
+    m.drum(c, .5, -1.5, 8.5, 'black')                    # outer tube
+    m.drum(c, .62, 8, 8.7, 'steel')                      # sliding collar
+    m.drum(c, .66, -7.5, -1.2, 'rib')                    # grip
+    m.drum(c, .78, -1.5, -.9, 'pale')
+    m.drum(c, .85, -8.6, -7.4, 'steel')                  # butt
+    m.drum(c, .5, -9.1, -8.5, 'gun')
+    p = [8, -8.2, 8.7]                                   # wrist strap
+    for ang, L in ((112.5, 1.2), (157.5, 2.2), (180, 2), (-135, 1.4), (-22.5, 2.2), (0, 2.2)):
         a = math.radians(ang)
         q = [8, p[1] + L * math.cos(a), p[2] + L * math.sin(a)]
-        over = [8, q[1] + .22 * math.cos(a), q[2] + .22 * math.sin(a)]
-        m.rod(p, over, t, 'steel', 'x', w=max(.35, t * .75))
+        m.rod(p, q, .22, 'black', 'x', w=.6)
         p = q
-    m.rod((8, 18, 7.6), (8, 21, 4.6), 1.0, 'steel', 'x', w=.55)      # back barb
-    m.rod((8, 14.6, 8.2), (8, 12.6, 10.2), .5, 'steel', 'x', w=.45)
-    show(m, (0, 78, 42), .47, (-1.2, -.8, 0), 'staff', .5)
+    hook_head(m, 16.2)
+    show(m, (0, 62, 38), .47, (0, 0, 0), 'staff', .5)
+    return m
+
+
+def hook_head_item():
+    """What flies at the end of the cable and stays planted in the worm (drawn by the worm mod)."""
+    m = Model('hook_head', ns='dune_worms', size=64)
+    m.drum((8, 0, 8), .4, 3.2, 8, 'gun')
+    m.drum((8, 0, 8), .55, 2.6, 3.4, 'steel')
+    hook_head(m, 8)
+    show(m, (0, 62, 0), .9)
+    return m
+
+
+def ride_sail():
+    """Fremen ejection sail: a cloth canopy in square panels over ribs, its lines meeting at the harness."""
+    m = Model('ride_sail', ns='dune_worms', size=256)
+    for x0, x1, y in ((-15, -8.6, 24.2), (-8.8, -1.2, 26.6), (-1.4, 8, 27.6)):
+        for a, b in ((x0, x1), (16 - x1, 16 - x0)):
+            for z0, z1, dy in ((-4, 1.2, -1.2), (1, 8, 0), (7.8, 15, 0), (14.8, 20, -1.2)):
+                m.box((a, y + dy, z0), (b, y + dy + .5, z1), 'sail')
+            for z in (-4, 7.7, 19.4):                    # ribs under the cloth
+                m.box((a, y - (.5 if z == 7.7 else 1.7), z), (b, y + (0 if z == 7.7 else -1.2), z + .6), 'black')
+    for s in (-1, 1):                                    # steps between the panels
+        for x, y in ((8.7, 24.2), (16.6, 0)):
+            if y:
+                m.box((8 + s * 16.7, y + .5, -2), (8 + s * 17.1, y + 2.5, 18), 'sail')
+        m.box((8 + s * 9.3, 26.8, -2), (8 + s * 9.7, 27.8, 18), 'sail')
+    for sx in (-1, 1):                                   # lines
+        for x, y in ((20, 24), (13, 26)):
+            n = 3                                        # in pieces: a model box cannot be longer than 48
+            for i in range(n):
+                u, v = (1.5 + (x - 1.5) * k / n for k in (i, i + 1))
+                m.rod([8 + sx * u, y + u - x, 8], [8 + sx * v, y + v - x, 8], .25, 'black', 'z')
+    show(m, (20, 35, 0), .35)
     return m
 
 
@@ -639,7 +687,7 @@ def fremkit():
     return m
 
 
-OBJECTS = {f.__name__: f for f in (thumper, literjon, maker_hook, plasteel_sheet, holtzman_shield, water_ring,
+OBJECTS = {f.__name__: f for f in (thumper, literjon, maker_hook, hook_head_item, ride_sail, plasteel_sheet, holtzman_shield, water_ring,
                                    contraband_crate, solari, spice_fuel, spice, hunter_seeker, windtrap,
                                    stilltent, fremkit)}
 OBJECTS.update({'schematic_' + k: (lambda k=k: schematic(k)) for k in BLUEPRINTS})

@@ -1,10 +1,14 @@
 modLoader="lowcodefml"
 loaderVersion="[1,)"
 license="GPL-3.0"
+issueTrackerURL = "https://github.com/benjibossk/arrakis-colonies/issues"
 [[mods]]
 modId="dune"
 version="1.0.0"
 displayName="Dune Guide"
+authors = "Arrakis Colonies team"
+credits = "Arrakis Colonies contributors. Unofficial fan project; Dune names belong to their owners."
+displayURL = "https://github.com/benjibossk/arrakis-colonies"
 description="Registers the Arrakis guide book"
 [[dependencies.dune]]
 modId="patchouli"

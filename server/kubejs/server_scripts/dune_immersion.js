@@ -31,6 +31,35 @@ EntityEvents.checkSpawn(e => {
       || (IMM_WATER_MOBS[id] && String(e.level.dimension) === 'dune:arrakis')) e.cancel()
 })
 
+// ---------- No village farms ----------
+// Sietches, hamlets and Bene Gesserit camps are peopled with villagers. Two of them and a bed would make a trading
+// hall and an iron farm: no births, no golem but those a player builds, no emerald trades.
+EntityEvents.spawned('minecraft:villager', e => { if (e.entity.isBaby()) e.cancel() })
+EntityEvents.spawned('minecraft:iron_golem', e => { if (!e.entity.isPlayerCreated()) e.cancel() })
+ItemEvents.entityInteracted(e => {
+  const id = String(e.target.type)
+  if (id != 'minecraft:villager' && id != 'minecraft:wandering_trader') return
+  const emerald = s => String(s.id) == 'minecraft:emerald'
+  e.target.getOffers().removeIf(o => emerald(o.getResult()) || emerald(o.getBaseCostA()) || emerald(o.getCostB()))
+})
+// Mined ore gives skill experience: an ore taken with Silk Touch could be placed and mined again without end
+BlockEvents.placed(e => {
+  const p = e.player
+  if (!p || p.isCreative() || !e.block.hasTag('c:ores')) return
+  p.setStatusMessage(TR('ore_placed').color('yellow'))
+  p.server.scheduleInTicks(1, () => p.inventoryMenu.sendAllDataToRemote())   // the client thinks it used one
+  e.cancel()
+})
+// Washing the gravel of a cobblestone generator, or the red sand of the dunes, gave metal without end
+ServerEvents.recipes(e => {
+  const wash = (from, results) => {
+    e.remove({ id: 'create:splashing/' + from })
+    e.custom({ type: 'create:splashing', ingredients: [{ item: 'minecraft:' + from }], results: results }).id('dune_immersion:wash_' + from)
+  }
+  wash('gravel', [{ id: 'minecraft:flint', chance: 0.25 }, { id: 'minecraft:iron_nugget', chance: 0.02 }])
+  wash('red_sand', [{ id: 'minecraft:gold_nugget', chance: 0.02 }, { id: 'minecraft:dead_bush', chance: 0.05 }])
+})
+
 // ---------- Generic dimensions are closed ----------
 const IMM_CLOSED_DIMS = ['minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end', 'dunemm:arrakis',
   'ad_astra:moon', 'ad_astra:mars', 'ad_astra:venus', 'ad_astra:mercury', 'ad_astra:glacio']
@@ -49,7 +78,7 @@ const IMM_SAFE_RADIUS = 64 // around the crash site, the common starting point
 const ImmColonies = Java.loadClass('com.minecolonies.api.colony.IColonyManager')
 const ImmClaims = Java.loadClass('dev.ftb.mods.ftbchunks.api.FTBChunksAPI')
 const ImmChunkPos = Java.loadClass('dev.ftb.mods.ftblibrary.math.ChunkDimPos')
-const ImmWormSign = Java.loadClass('net.jelly.sandworm_mod.capabilities.wormsign.ModAttachments')
+const ImmWormSign = Java.loadClass('fr.dune.worms.capabilities.wormsign.ModAttachments')
 
 function immInBase(entity) {
   const o = duneOrigin(entity.level.server)
@@ -77,7 +106,7 @@ function immWakeThumperWorm(worm) {
 // A worm still hunting when its last player dies or leaves was saved with the chunk, and swallowed whoever
 // came back for their belongings within a second. A worm only lives once: when a chunk brings one back, drop it.
 for (let part of ['worm_chain', 'worm_head_segment', 'worm_segment']) {
-  EntityEvents.spawned('sandworm_mod:' + part, e => {
+  EntityEvents.spawned('dune_worms:' + part, e => {
     const data = e.entity.persistentData
     if (data.getBoolean('dune_worm_seen')) e.cancel()
     data.putBoolean('dune_worm_seen', true)
@@ -85,7 +114,7 @@ for (let part of ['worm_chain', 'worm_head_segment', 'worm_segment']) {
 }
 
 // Worms summoned by the survival scripts (rhythm, drum sand) are cancelled inside a base
-EntityEvents.spawned('sandworm_mod:worm_chain', e => {
+EntityEvents.spawned('dune_worms:worm_chain', e => {
   immWakeThumperWorm(e.entity)
   if (String(e.level.dimension) === 'dune:arrakis' && immInBase(e.entity)) e.cancel()
 })

@@ -1,10 +1,10 @@
 // Phase 2 — Arrakis survival. Does not redo what the mods already do:
-//  - thumper: sandworm_mod:thumper, right-click to start it (dune_immersion.js brings its worm into the active chunks)
+//  - thumper: dune_worms:thumper, right-click to start it (dune_immersion.js brings its worm into the active chunks)
 //  - stillsuit: dunemm:stillsuit_* armour (we add water recycling to it)
 //  - thirst / canteens / purifier: Legendary Survival Overhaul
 //  - spice sand: dunemm:spice_sand (we add the eruptions)
 
-const WORM = 'sandworm_mod:worm_chain'
+const WORM = 'dune_worms:worm_chain'
 const SAND = ['minecraft:sand', 'minecraft:red_sand', 'dunemm:spice_sand', 'dunemm:rocksand', 'dune:drum_sand', 'dune:soft_sand']
 let AttachmentUtil = null
 try { AttachmentUtil = Java.loadClass('sfiomn.legendarysurvivaloverhaul.util.AttachmentUtil') } catch (err) { console.warn('[dune] LSO introuvable : ' + err) }
@@ -107,7 +107,7 @@ BlockEvents.rightClicked('dune:stilltent', e => {
 ItemEvents.rightClicked('dune:fremkit', e => {
   const p = e.player
   e.item.count--
-  ;[['dune:stilltent', 1], ['dune:literjon', 2], ['sandworm_mod:thumper', 1], ['minecraft:compass', 1]].forEach(k => p.give(Item.of(k[0], k[1])))
+  ;[['dune:stilltent', 1], ['dune:literjon', 2], ['dune_worms:thumper', 1], ['minecraft:compass', 1]].forEach(k => p.give(Item.of(k[0], k[1])))
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:item.bundle.drop_contents', 'players', 1, 0.8)
   p.setStatusMessage(TR('surv.fremkit_open').color('aqua'))
   e.cancel()
@@ -293,6 +293,16 @@ function placeLure(st, p, dist) {
   st.still = (st.still || 0) + 1   // nowhere to go: the lure stays, the ride ends if this lasts
 }
 
+// Held between rocks the worm turns on the spot without end: under 12 blocks in 5 s, twice in a row, ends the ride
+function wormStuck(st, p) {
+  if (!st.from) { st.from = [p.x, p.z]; return false }
+  if (st.t % 50 != 49) return false
+  const dx = p.x - st.from[0], dz = p.z - st.from[1]
+  st.from = [p.x, p.z]
+  st.slow = dx * dx + dz * dz < 144 ? (st.slow || 0) + 1 : 0
+  return st.slow > 1
+}
+
 // Left to itself the worm leaps, then dives 26 blocks under the sand before it turns back up, and the
 // rider sees nothing but black. Its hooks hold it at the surface: every 2 ticks we correct its speed
 // so that the head glides over the sand towards the lure (stage 1 = the worm mod does not steer).
@@ -333,7 +343,7 @@ function landRider(p, st) {
 
 function endRide(p, st, msg) {
   delete wormRiders[String(p.uuid)]
-  if (p.isAlive()) landRider(p, st)
+  if (p.isAlive()) { landRider(p, st); RideSail.open(p) }   // thrown clear under the sail
   p.addItemCooldown('dune:maker_hook', 200)   // no climbing back on by holding the button
   if (msg) p.tell(TR(msg).color('gold'))
   trialRideEnd(p, st)
@@ -351,14 +361,50 @@ function endRide(p, st, msg) {
   }
 }
 
+// Right-click throws the hook (an entity of the worm mod, with its cable). When it bites a worm, the
+// cable pulls the player in for a moment, then they stand on the head with one hook in each hand.
+const MakerHook = Java.loadClass('fr.dune.worms.entity.ride.MakerHookEntity')
+const RideSail = Java.loadClass('fr.dune.worms.entity.ride.RideSailEntity')
+const HOOK_PULL = 7      // steps of 2 ticks at the end of the cable, at most
+let wormCasts = {}       // player uuid -> { hook, pull }
+
 ItemEvents.rightClicked('dune:maker_hook', e => {
   const p = e.player
-  if (wormRiders[String(p.uuid)]) return
-  const chain = p.level.getEntities().find(en => String(en.type) == 'sandworm_mod:worm_chain' &&
-    en.segments.stream().anyMatch(sg => sg.distanceToEntity(p) < 10))
-  if (!chain) { p.setStatusMessage(TR('surv.no_worm').color('gray')); return }
+  const id = String(p.uuid)
+  if (wormRiders[id] || wormCasts[id]) return
+  wormCasts[id] = { hook: MakerHook.launch(p), pull: 0 }
+  p.swing()
+  p.addItemCooldown('dune:maker_hook', 30)
+})
+
+function castHook(p, id, c) {
+  if (!p.isAlive()) { delete wormCasts[id]; if (c.hook.isAlive()) c.hook.discard(); return }
+  if (!c.hook.isAlive() || (c.pull && !c.hook.isPlanted())) {
+    delete wormCasts[id]
+    p.setStatusMessage(TR('surv.no_worm').color('gray'))
+    return
+  }
+  if (!c.hook.isPlanted()) return
+  const dx = c.hook.x - p.x, dy = c.hook.y + 1 - p.y, dz = c.hook.z - p.z
+  const d = Math.sqrt(dx * dx + dy * dy + dz * dz)
+  if (!c.pull) p.potionEffects.add('minecraft:resistance', 100, 4, false, false)
+  if (d > 4 && c.pull++ < HOOK_PULL) {
+    let v = Math.min(1.6, d * 0.2)
+    p.setDeltaMovement(new WormVec(dx / d * v, dy / d * v + 0.1, dz / d * v))
+    p.hurtMarked = true
+    return
+  }
+  delete wormCasts[id]
+  const chain = c.hook.worm()
+  c.hook.discard()
+  if (chain && chain.isAlive()) startRide(p, chain)
+}
+
+function startRide(p, chain) {
   const head = chain.segments.get(chain.segments.size() - 1)
-  p.startRiding(head, true)
+  if (!p.startRiding(head, true)) return
+  MakerHook.rein(p, head, 1)   // both let go by themselves when the ride ends
+  MakerHook.rein(p, head, -1)
   const lure = p.level.createEntity('minecraft:armor_stand')
   lure.mergeNbt({ Invisible: true, Marker: true, NoGravity: true, Invulnerable: true, Silent: true, Tags: ['dune_lure'] })
   lure.setPosition(p.x, p.y, p.z)
@@ -369,18 +415,25 @@ ItemEvents.rightClicked('dune:maker_hook', e => {
   p.potionEffects.add('minecraft:resistance', 100, 4, false, false)
   p.tell(TR('surv.ride_start').color('gold').append(TR('surv.ride_hint').color('gray')))
   p.addItemCooldown('dune:maker_hook', 100)
-})
+  rideRep(p)   // dune_factions.js
+}
 
 ServerEvents.tick(e => {
   if (e.server.tickCount % 2) return
+  Object.keys(wormCasts).forEach(id => {
+    const p = e.server.getPlayer(UUIDj.fromString(id))
+    if (p) castHook(p, id, wormCasts[id])
+    else delete wormCasts[id]
+  })
   Object.keys(wormRiders).forEach(id => {
     const st = wormRiders[id]
     const p = e.server.getPlayer(UUIDj.fromString(id))
     if (!p) { if (st.lure.isAlive()) st.lure.discard(); delete wormRiders[id]; return }
-    if (!st.chain.isAlive() || !p.vehicle || !String(p.vehicle.type).startsWith('sandworm_mod:')) { endRide(p, st, 'surv.ride_end'); return }
+    if (!st.chain.isAlive() || !p.vehicle || !String(p.vehicle.type).startsWith('dune_worms:')) { endRide(p, st, 'surv.ride_end'); return }
     let ground = wormSand(p.level, p.x, p.z)
     if (typeof ground == 'number') st.sand = [p.x, ground, p.z]
     placeLure(st, p, 25)
+    if (wormStuck(st, p)) st.still = 99
     if (st.still > 40) { p.stopRiding(); endRide(p, st, 'surv.ride_end'); return }
     glideWorm(st, p)
     trialRide(p, st)   // dune_sietch.js

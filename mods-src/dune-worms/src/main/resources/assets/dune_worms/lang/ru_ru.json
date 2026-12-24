@@ -1,0 +1,13 @@
+{
+  "block.dune_worms.thumper": "Манок",
+  "death.attack.worm": "%1$s был проглочен целиком",
+  "entity.dune_worms.worm_chain": "Песчаный червь",
+  "entity.dune_worms.worm_head_segment": "Голова песчаного червя",
+  "entity.dune_worms.maker_hook": "Крюк Создателя",
+  "entity.dune_worms.ride_sail": "Fremkite",
+  "entity.dune_worms.worm_segment": "Тело песчаного червя",
+  "item.dune_worms.sandworm_tooth": "Зуб песчаного червя",
+  "msg.dune_worms.stage_1": "§eПесчаный червь чувствует тебя...",
+  "msg.dune_worms.stage_2": "§cПесчаный червь скоро проснётся!",
+  "msg.dune_worms.spawn": "§4ОН ИДЁТ!!!"
+}

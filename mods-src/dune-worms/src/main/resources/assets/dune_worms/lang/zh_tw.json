@@ -1,0 +1,13 @@
+{
+  "death.attack.worm": "%1$s葬身蟲腹",
+  "block.dune_worms.thumper": "震擊器",
+  "entity.dune_worms.worm_chain": "沙蟲",
+  "entity.dune_worms.worm_head_segment": "沙蟲頭部",
+  "entity.dune_worms.maker_hook": "造物主鉤",
+  "entity.dune_worms.ride_sail": "Fremkite",
+  "entity.dune_worms.worm_segment": "沙蟲軀體",
+  "item.dune_worms.sandworm_tooth": "沙蟲牙齒",
+  "msg.dune_worms.stage_1": "§e沙蟲感受到了震動...",
+  "msg.dune_worms.stage_2": "§c沙蟲即將甦醒！",
+  "msg.dune_worms.spawn": "§4它來了！！！"
+}

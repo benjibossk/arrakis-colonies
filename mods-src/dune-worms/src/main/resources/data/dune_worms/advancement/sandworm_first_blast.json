@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:tnt"
+    },
+    "title": "Cracking the Carapace",
+    "description": "Successfully land an explosion on a sandworm's head",
+    "show_toast": true,
+    "frame": "task",
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "dune_worms:spawn_sandworm",
+  "criteria": {
+    "requirement": {
+      "trigger": "dune_worms:first_blast"
+    }
+  }
+}

@@ -25,7 +25,7 @@ OTHER_IDS = {'minecraft:circle', 'minecraft:cleric', 'minecraft:desert', 'minecr
 
 errors = []
 # worm_chain is a registered entity without a lang key
-items, entities = set(), {'sandworm_mod:worm_chain'}
+items, entities = set(), {'dune_worms:worm_chain'}
 dimensions = {'minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end'} | EXTERNAL_DIMENSIONS
 jar_lang = {}
 

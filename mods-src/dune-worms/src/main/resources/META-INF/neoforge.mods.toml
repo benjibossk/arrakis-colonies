@@ -1,0 +1,37 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "GPL-3.0"
+issueTrackerURL = "https://github.com/benjibossk/arrakis-colonies/issues"
+
+[[mods]]
+modId = "dune_worms"
+version = "1.0.0"
+authors = "JellyCarbonara / frozenhamburgers (original mod), Arrakis Colonies team (this fork)"
+credits = "Modified fork of Desert Behemoths: Sandworms! by JellyCarbonara / frozenhamburgers, GPL-3.0. Unofficial fan project; Dune names belong to their owners."
+displayURL = "https://github.com/benjibossk/arrakis-colonies"
+displayName = "Dune - Sandworms"
+description = "Giant sandworms that hunt by vibration, and thumpers to call them. A modified NeoForge 1.21.1 fork of Desert Behemoths: Sandworms!"
+
+[[mixins]]
+config = "dune_worms.mixins.json"
+
+[[dependencies.dune_worms]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.dune_worms]]
+modId = "geckolib"
+type = "required"
+versionRange = "[4.7,5)"
+ordering = "AFTER"
+side = "BOTH"
+
+# Both mods would hunt the same players, and this one takes over the old registry names.
+[[dependencies.dune_worms]]
+modId = "sandworm_mod"
+type = "incompatible"
+versionRange = "[0,)"
+reason = "Dune - Sandworms replaces it: remove the sandworm_mod jar"

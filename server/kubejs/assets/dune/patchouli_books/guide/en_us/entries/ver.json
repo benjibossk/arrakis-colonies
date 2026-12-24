@@ -1,6 +1,6 @@
 {
  "name": "Shai-Hulud",
- "icon": "sandworm_mod:sandworm_tooth",
+ "icon": "dune_worms:sandworm_tooth",
  "category": "dune:survie",
  "sortnum": 1,
  "pages": [
@@ -10,7 +10,11 @@
   },
   {
    "type": "patchouli:text",
-   "text": "A $(l)thumper$() placed on the sand calls the worm away from you.$(br2)With a $(l)maker hook$() in hand, approach the worm and right-click to mount it."
+   "text": "A $(l)thumper$() placed on the sand calls the worm away from you.$(br2)With a $(l)maker hook$() in hand, within 26 blocks of the worm, right-click to throw it."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "You ride standing, a rein in each hand: the worm goes where you look, on sand only.$(br2)$(l)Sneak$() to open your fremkite: the sail throws you clear, carries you down and folds by itself.$(br2)A worm held between rocks throws you off."
   }
  ]
 }
