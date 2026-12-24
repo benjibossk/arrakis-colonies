@@ -21,8 +21,13 @@ No page read covers fan works of a book or film, or a server pack that downloads
 1. **Harkonnen banner.** Settled: the ram and chevrons are drawn by `tools/drapeaux.py`, no reference picture is used any more.
 2. **Music.** Settled: the author confirmed on 2026-12-24 that the 38 tracks come from a paid Suno plan.
 3. **Sandworms.** See step 3.
+4. **Beta before the test evening.** Decided on 2026-12-24: publish as Beta to get more testers. The pack page says so.
 
-## 1. After the test evening
+State checked on 2026-12-24: the sandworm port is not on the approved non-CurseForge list, so a pack holding it is rejected. The plan is our own GPL-3.0 fork, published like our other mods.
+
+Once a project exists, files can be sent with `tools/upload_curseforge.py` (official Upload API; it cannot create projects). Avatars: `avatars/<slug>.png`, drawn by `make_mod_art.py`.
+
+## 1. Before the first file
 
 1. Fix what the evening found and set the version.
 2. Build the three code mods, from each of `mods-src/dune-creatures`, `dune-vehicles` and `dune-pillards`: `gradlew jar` (Java 21).
