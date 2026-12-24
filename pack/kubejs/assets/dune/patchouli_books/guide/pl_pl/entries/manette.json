@@ -1,0 +1,16 @@
+{
+ "name": "Pad",
+ "icon": "minecraft:lever",
+ "category": "dune:coop",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Podłącz pada: nic nie trzeba ustawiać.$(br2)Lewa gałka: ruch. Prawa: patrzenie. A: skok. LT: użycie. RT: atak. Y: ekwipunek. L3: bieg. R3: skradanie.$(br2)$(l)B$(): tarcza."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Krzyżak w prawo$(): koło z zadaniami, mapą, umiejętnościami, dodatkami, zdrowiem.$(br2)Menu nie reaguje? View (Back) pokaże kursor.$(br2)Pojazdy: A w górę, przytrzymaj L3 w dół, R3 wysiadanie."
+  }
+ ]
+}

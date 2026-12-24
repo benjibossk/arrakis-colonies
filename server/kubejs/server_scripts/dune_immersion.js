@@ -89,6 +89,14 @@ function immInBase(entity) {
   return claims.isManagerLoaded() && claims.getManager().getChunk(new ImmChunkPos(entity)) != null
 }
 
+// The funnel a worm digs when it strikes never opens on a colony or a claimed chunk
+Java.loadClass('fr.dune.worms.helper.SandSink').setGuard((lvl, cx, cz) => {
+  let pos = new $Pos(cx * 16 + 8, 64, cz * 16 + 8)
+  if (ImmColonies.getInstance().getColonyByPosFromWorld(lvl, pos) != null) return false
+  let claims = ImmClaims.api()
+  return !claims.isManagerLoaded() || claims.getManager().getChunk(new ImmChunkPos(lvl, pos)) == null
+})
+
 // A thumper calls its worm 141 to 281 blocks away, often beyond the simulated chunks: it then slept there
 // forever and nobody saw it come. Bring it back on the same line, close enough to move.
 // thumperTarget is only set on a worm a thumper has just called (it is not saved with the entity).
@@ -97,7 +105,8 @@ function immWakeThumperWorm(worm) {
   if (target == null || worm.level.isPositionEntityTicking(worm.blockPosition())) return
   const dx = worm.x - target.x(), dz = worm.z - target.z(), y = worm.y
   const len = Math.max(1, Math.sqrt(dx * dx + dz * dz))
-  for (let d of [70, 50, 30]) {
+  for (let d of [200, 160, 130, 100, 70, 50, 30]) {
+    if (d >= len) continue
     worm.setPos(target.x() + dx / len * d, y, target.z() + dz / len * d)
     if (worm.level.isPositionEntityTicking(worm.blockPosition())) return
   }

@@ -10,6 +10,7 @@ import fr.dune.worms.entity.IK.worm.WormHeadSegment;
 import fr.dune.worms.entity.IK.worm.WormSegment;
 import fr.dune.worms.entity.IK.worm.WormSize;
 import fr.dune.worms.entity.ModEntities;
+import fr.dune.worms.helper.SandSink;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -59,6 +60,10 @@ public final class WormCommand {
                                 .executes(context -> pose(context, null))
                                 .then(Commands.argument("pos", Vec3Argument.vec3())
                                         .executes(context -> pose(context, Vec3Argument.getVec3(context, "pos"))))))
+                .then(Commands.literal("sink")
+                        .then(Commands.argument("size", StringArgumentType.word())
+                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(Arrays.stream(WormSize.values()).map(WormSize::getSerializedName), builder))
+                                .then(Commands.argument("pos", Vec3Argument.vec3()).executes(WormCommand::sink))))
                 .then(Commands.literal("unpose").executes(WormCommand::unpose)));
     }
 
@@ -85,6 +90,16 @@ public final class WormCommand {
         source.sendSuccess(() -> Component.translatable("commands.dune_worms.spawned", size.getSerializedName(),
                 (int) pos.x, (int) pos.y, (int) pos.z), true);
         return 1;
+    }
+
+    /** Opens a funnel without a worm; the result tells whether the place lets the sand move. */
+    private static int sink(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        WormSize size = WormSize.byName(StringArgumentType.getString(context, "size"));
+        if (size == null) throw UNKNOWN_SIZE.create();
+        ServerLevel level = context.getSource().getLevel();
+        boolean opened = SandSink.get(level).open(level, Vec3Argument.getVec3(context, "pos"), size.scale);
+        context.getSource().sendSuccess(() -> Component.literal("sand funnel: " + (opened ? "opened" : "refused") + ", " + SandSink.get(level).count() + " active"), false);
+        return opened ? 1 : 0;
     }
 
     /** A still, harmless worm lying on the ground, its mouth towards whoever types the command. */

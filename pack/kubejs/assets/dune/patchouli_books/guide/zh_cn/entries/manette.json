@@ -1,0 +1,16 @@
+{
+ "name": "手柄",
+ "icon": "minecraft:lever",
+ "category": "dune:coop",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "插上手柄即可，无需设置。$(br2)左摇杆：移动。右摇杆：视角。A：跳跃。LT：使用。RT：攻击。Y：物品栏。L3：奔跑。R3：潜行。$(br2)$(l)B$()：护盾。"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)十字键右$()：轮盘，含任务、地图、技能、饰品、身体状况。$(br2)菜单没反应？按 View (Back) 显示光标。$(br2)载具：A 上升，按住 L3 下降，R3 下车。"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "structure": "dune:block_troop_transport",
+  "helm": [10, 13, 10],
+  "pilot_seat": [10, 13, 11],
+  "speed": 10.0,
+  "acceleration": 2.0,
+  "climb": 4.0,
+  "descend": 4.0,
+  "turn": 18.0,
+  "tank": 96000,
+  "burn": 2.0
+}

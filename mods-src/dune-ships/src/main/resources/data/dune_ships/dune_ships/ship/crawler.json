@@ -1,0 +1,14 @@
+{
+  "structure": "dune:block_crawler",
+  "helm": [7, 3, 8],
+  "pilot_seat": [7, 3, 9],
+  "mode": "hover",
+  "speed": 6.0,
+  "acceleration": 2.0,
+  "climb": 3.0,
+  "descend": 3.0,
+  "turn": 30.0,
+  "hover_height": 1.0,
+  "tank": 36000,
+  "burn": 0.8
+}

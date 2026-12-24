@@ -1,0 +1,27 @@
+# Arrakis Colonies defaults for the optional Distant Horizons mod (inert if the mod is not installed).
+# Only the settings that differ from the mod's own defaults for a reason are listed; DH writes the rest.
+# Reasons: docs/PERFORMANCE.md.
+_version = 6
+
+[client.advanced.graphics.quality]
+	# mod default: 256 chunks. Too much memory on a machine that also runs the server.
+	lodChunkRenderDistanceRadius = 96
+
+[client.advanced.autoUpdater]
+	# the pack decides the version
+	enableAutoUpdater = false
+
+[common.worldGenerator]
+	# rough surface only: no second pass through the full chunk generator
+	generatorPlan = "SURFACE_ONLY"
+
+[common.multiThreading]
+	# mod default scales with the CPU; the server needs its share
+	numberOfThreads = 2
+	threadRunTimeRatio = 0.5
+
+# Only read by a server or a LAN host that runs Distant Horizons.
+[server]
+	# default 4096 chunks; 256 is the lowest value the mod accepts
+	maxGenerationRequestDistance = 256
+	maxSyncOnLoadRequestDistance = 256

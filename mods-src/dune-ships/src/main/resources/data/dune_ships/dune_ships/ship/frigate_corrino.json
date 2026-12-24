@@ -1,0 +1,13 @@
+{
+  "structure": "dune:block_frigate_corrino",
+  "helm": [9, 17, 25],
+  "pilot_seat": [9, 17, 26],
+  "speed": 12.0,
+  "acceleration": 2.0,
+  "climb": 4.0,
+  "descend": 4.0,
+  "turn": 16.0,
+  "tank": 96000,
+  "burn": 2.5,
+  "house": "corrino"
+}

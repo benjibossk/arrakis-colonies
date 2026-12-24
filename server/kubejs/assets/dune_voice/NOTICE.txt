@@ -1,0 +1,6 @@
+NPC voice files (sounds/ in this folder)
+
+AI-generated speech (ElevenLabs), made with voices from the ElevenLabs voice library. No actor is imitated.
+Distributed only as part of Arrakis Colonies. They are NOT covered by the CC BY-SA 4.0 licence of the other
+assets (LICENSE-ASSETS) nor by the GPL-3.0 of the code: do not reuse them on their own, and do not use them to
+train an AI model.

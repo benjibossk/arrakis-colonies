@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:sand",
+    "minecraft:red_sand",
+    {
+      "id": "dune:soft_sand",
+      "required": false
+    },
+    {
+      "id": "dune:drum_sand",
+      "required": false
+    }
+  ]
+}

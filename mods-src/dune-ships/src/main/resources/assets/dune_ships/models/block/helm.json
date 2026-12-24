@@ -1,0 +1,153 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "body": "dune_ships:block/helm_body",
+  "screen": "dune_ships:block/helm_screen",
+  "particle": "dune_ships:block/helm_body"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    3
+   ],
+   "to": [
+    12,
+    8,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#body"
+    },
+    "east": {
+     "texture": "#body"
+    },
+    "west": {
+     "texture": "#body"
+    },
+    "down": {
+     "texture": "#body"
+    },
+    "up": {
+     "texture": "#body"
+    },
+    "south": {
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    8,
+    2
+   ],
+   "to": [
+    15,
+    10,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#body"
+    },
+    "east": {
+     "texture": "#body"
+    },
+    "west": {
+     "texture": "#body"
+    },
+    "down": {
+     "texture": "#body"
+    },
+    "up": {
+     "texture": "#screen",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#body"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     9,
+     8
+    ],
+    "axis": "x",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    5,
+    9,
+    12
+   ],
+   "to": [
+    6,
+    12,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#body"
+    },
+    "east": {
+     "texture": "#body"
+    },
+    "west": {
+     "texture": "#body"
+    },
+    "down": {
+     "texture": "#body"
+    },
+    "up": {
+     "texture": "#body"
+    },
+    "south": {
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    9,
+    12
+   ],
+   "to": [
+    11,
+    12,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#body"
+    },
+    "east": {
+     "texture": "#body"
+    },
+    "west": {
+     "texture": "#body"
+    },
+    "down": {
+     "texture": "#body"
+    },
+    "up": {
+     "texture": "#body"
+    },
+    "south": {
+     "texture": "#body"
+    }
+   }
+  }
+ ]
+}

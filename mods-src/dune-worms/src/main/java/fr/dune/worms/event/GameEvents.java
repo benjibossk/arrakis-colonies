@@ -5,7 +5,9 @@ import fr.dune.worms.advancements.AdvancementTriggerRegistry;
 import fr.dune.worms.brewing.WormToothBrewing;
 import fr.dune.worms.config.ServerConfigs;
 import fr.dune.worms.entity.IK.worm.WormHeadSegment;
+import fr.dune.worms.helper.SandSink;
 import java.util.List;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -14,6 +16,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.brewing.PlayerBrewedPotionEvent;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 @EventBusSubscriber(modid = DuneWorms.MODID)
 public class GameEvents {
@@ -25,6 +28,11 @@ public class GameEvents {
         for (WormHeadSegment head : heads) {
             head.hitSandwormHead(event.getExplosion().getIndirectSourceEntity(), ServerConfigs.EXPLOSION_DAMAGE.get());
         }
+    }
+
+    @SubscribeEvent
+    public static void onLevelTick(LevelTickEvent.Post event) {
+        if (event.getLevel() instanceof ServerLevel level) SandSink.get(level).tick(level);
     }
 
     @SubscribeEvent

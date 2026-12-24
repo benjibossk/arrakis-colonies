@@ -1,0 +1,13 @@
+{
+  "structure": "dune:block_frigate_atreides",
+  "helm": [10, 13, 11],
+  "pilot_seat": [10, 13, 12],
+  "speed": 11.0,
+  "acceleration": 2.0,
+  "climb": 4.0,
+  "descend": 4.0,
+  "turn": 18.0,
+  "tank": 96000,
+  "burn": 2.0,
+  "house": "atreides"
+}

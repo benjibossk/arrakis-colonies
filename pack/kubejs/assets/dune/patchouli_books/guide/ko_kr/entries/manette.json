@@ -1,0 +1,16 @@
+{
+ "name": "게임패드",
+ "icon": "minecraft:lever",
+ "category": "dune:coop",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "패드를 연결하면 끝. 설정할 것이 없습니다.$(br2)왼쪽 스틱: 이동. 오른쪽: 시점. A: 점프. LT: 사용. RT: 공격. Y: 인벤토리. L3: 달리기. R3: 웅크리기.$(br2)$(l)B$(): 방어막."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)십자 키 오른쪽$(): 퀘스트, 지도, 기술, 장신구, 건강 휠.$(br2)메뉴가 반응하지 않으면 View(Back)로 커서를 켜세요.$(br2)탈것: A 상승, L3 길게 눌러 하강, R3 하차."
+  }
+ ]
+}

@@ -10,7 +10,7 @@
  "hud.dune_vehicles.speed": "%s km/h",
  "hud.dune_vehicles.hull": "Coque %s%%",
  "hud.dune_vehicles.no_fuel": "Plus de carburant : clic droit avec du charbon, de la poudre de blaze ou de l’épice",
- "hud.dune_vehicles.flight_help": "%s : monter, %s : descendre",
+ "hud.dune_vehicles.flight_help": "%s : monter, %s : descendre (manette: A / L3)",
  "message.dune_vehicles.fuel": "Carburant : %s%%",
  "tooltip.dune_vehicles.fuel": "Carburant : %s%%",
  "tooltip.dune_vehicles.use": "Utiliser sur le sol pour déployer. Le casser pour le reprendre.",
