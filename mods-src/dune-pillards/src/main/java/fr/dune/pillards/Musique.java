@@ -130,7 +130,7 @@ public class Musique {
             attente = temps + (forte ? 0 : voulue.equals("menu") ? 100 : HASARD.nextIntBetweenInclusive(PAUSE_MIN, PAUSE_MAX));
         }
         if (piste != null || temps < attente || voulue.isEmpty()) return;
-        if (mc.options.getSoundSourceVolume(SoundSource.MUSIC) <= 0) return;
+        if (mc.options.getSoundSourceVolume(SoundSource.MUSIC) <= 0 || mc.options.getSoundSourceVolume(SoundSource.MASTER) <= 0) return;
         var nom = morceau(mc, voulue);
         if (nom == null) return;
         piste = new Piste(nom, forte ? FONDU_VITE : FONDU);
