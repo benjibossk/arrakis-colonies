@@ -1,6 +1,11 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/DistantHorizons.toml"
+hash = "598e51e962caf38d4425a4cf0ed070a8abb202b9439aead1c9b5e6b4c67b607c"
+preserve = true
+
+[[files]]
 file = "config/ad_astra.jsonc"
 hash = "76ae3c4b4c215e97af6f81884f07ac43076790f17b1b116e46f2f1706e1c693e"
 
@@ -12361,6 +12366,10 @@ file = "kubejs/assets/minecraft/textures/gui/title/minecraft.png"
 hash = "8cabe355141ab5bd5e1d09ef7ffa56c5410adb276af62b6b09584a4ecf05c574"
 
 [[files]]
+file = "kubejs/client_scripts/dune_distant_storm.js"
+hash = "694dda8b925ea024d7fe6bf20b0b6c55ae258e405ca553ca59887270e3077a7d"
+
+[[files]]
 file = "kubejs/client_scripts/dune_immersion.js"
 hash = "fde7e3f8c446c9f40e1bba639cee623deecab0e312ece522c93a1b18e3da64f9"
 
@@ -14857,6 +14866,11 @@ hash = "60264f61180054ffe4dfeba1cf38b932410808a4fb78fecd3f2993234fdebac3"
 metafile = true
 
 [[files]]
+file = "mods/distanthorizons.pw.toml"
+hash = "65338f990df3f46c3937a9a94d569aaed39b9d4dd037a3beb6c929e305c32bcd"
+metafile = true
+
+[[files]]
 file = "mods/domum-ornamentum.pw.toml"
 hash = "aad33740ad909e25fb947cf20a6e7547ff000678061478caa8cc1fa8946d2a68"
 metafile = true
@@ -14864,6 +14878,11 @@ metafile = true
 [[files]]
 file = "mods/dune-minecraft-mod.pw.toml"
 hash = "ff03cc33bdc172e1181dffc6dbc29ea8512c221f62c7c1534cb59237cc94b045"
+metafile = true
+
+[[files]]
+file = "mods/dynamic-fps.pw.toml"
+hash = "c7b9c93fd459a045afe003e8da37ff9dbdb612d49041cf4598acdf1096f7980e"
 metafile = true
 
 [[files]]
@@ -14954,6 +14973,11 @@ metafile = true
 [[files]]
 file = "mods/lionfish-api.pw.toml"
 hash = "eadcc350baedf50aa0db0e4c997d0391b184cdcc1e8728a1c7e7283c967c92c7"
+metafile = true
+
+[[files]]
+file = "mods/lithium.pw.toml"
+hash = "8e6bc9bc199ed8cd12261f715ed6ad3576e6af6a2486841aecb378981f4ce296"
 metafile = true
 
 [[files]]

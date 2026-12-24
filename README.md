@@ -217,6 +217,7 @@ We do not have time to do everything ourselves. See [CONTRIBUTING.md](CONTRIBUTI
 ## Shaders and controllers
 
 - **Shaders**: Sodium and Iris come with the pack. In game, open Options > Video Settings > Shader Packs (default key: O) and pick one. The two packs listed below are optional downloads, both off by default; they keep the ochre sky of Arrakis.
+- **Far terrain** (optional, off by default): Distant Horizons draws the desert beyond the view distance. It is heavy; read [docs/PERFORMANCE.md](docs/PERFORMANCE.md) first.
 - **Controllers**: Controlify is included. Plug in a gamepad and it is picked up; bindings are under Options > Controls.
 
 ## AI assistance
