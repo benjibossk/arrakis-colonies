@@ -156,11 +156,12 @@ function warRaider(st, m, rnd) {
 }
 
 // ---------- the order of the day: one for each House, its players obey it or sell it ----------
-const WAR_KILLS = 6, WAR_SPICE = 24, WAR_BRIBE = 16
+const WAR_KILLS = 6, WAR_SPICE = 8, WAR_BRIBE = 16
+const WAR_PAY = 24            // solari for an order obeyed or sold; must cover what the order costs, see docs/BALANCE.md
 const WAR_ORDER_AIM = 2       // points for the House, shared out when several of its players are online
 const WAR_LEAK_RISK = 0.35    // chance that a traitor is found out
 const WAR_SUPPLY = {
-  atreides: ['minecraft:bread', 16], harkonnen: ['minecraft:iron_ingot', 16], corrino: ['minecraft:bread', 16],
+  atreides: ['minecraft:bread', 16], harkonnen: ['minecraft:iron_ingot', 8], corrino: ['minecraft:bread', 16],
   fremen: ['legendarysurvivaloverhaul:purified_water_bottle', 4], smugglers: ['minecraft:gunpowder', 8], bene_gesserit: ['minecraft:paper', 16]
 }
 function warOrder(st, h, rnd) {

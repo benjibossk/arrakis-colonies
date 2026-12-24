@@ -31,7 +31,7 @@
 				{ id: "03AB66712F205CB6", item: { count: 1, id: "dune:schematic_ornithopter" }, type: "item" }
 			]
 			tasks: [
-				{ consume_items: true, count: 128L, id: "73C27AA8AF5850EB", item: { count: 1, id: "dunemm:spice" }, type: "item" }
+				{ consume_items: true, count: 64L, id: "73C27AA8AF5850EB", item: { count: 1, id: "dunemm:spice" }, type: "item" }
 			]
 			x: 2.0d
 			y: -1.0d
@@ -44,7 +44,7 @@
 				{ id: "6A4A41158AD2382E", item: { count: 1, id: "dune:schematic_harvester" }, type: "item" }
 			]
 			tasks: [
-				{ consume_items: true, count: 256L, id: "58E699753A644E95", item: { count: 1, id: "dunemm:spice" }, type: "item" }
+				{ consume_items: true, count: 128L, id: "58E699753A644E95", item: { count: 1, id: "dunemm:spice" }, type: "item" }
 			]
 			x: 2.0d
 			y: 1.0d
@@ -57,7 +57,7 @@
 				{ id: "7A6AA88659C7FE75", item: { count: 1, id: "dune:schematic_carryall" }, type: "item" }
 			]
 			tasks: [
-				{ consume_items: true, count: 32L, id: "5479D6798BA23F7F", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+				{ consume_items: true, count: 16L, id: "5479D6798BA23F7F", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
 			]
 			x: 4.0d
 			y: 1.0d

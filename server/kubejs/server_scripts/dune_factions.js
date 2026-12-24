@@ -165,7 +165,7 @@ function offers(f, p) {
     if (r >= 25) list.push(o(24, 'dunemm:crysknife', 1, 1))
     if (r >= 50) list.push(o(40, 'minecraft:totem_of_undying', 1, 1))
   } else {
-    list.push(o(3, 'minecraft:cooked_beef', 4, 16), o(5, 'minecraft:iron_ingot', 4, 8), o(6, 'minecraft:iron_nugget', 24, 8))
+    list.push(o(3, 'minecraft:cooked_beef', 4, 16), o(4, 'minecraft:iron_ingot', 5, 8), o(6, 'minecraft:iron_nugget', 24, 8))
     if (r >= 10) list.push(o(12, 'dune:fusil_pistolet_harkonnen', 1, 2), o(10, 'minecraft:tnt', 2, 4))
     if (r >= 25) list.push(o(24, 'dune:holtzman_shield', 1, 1), o(8, 'dune:hunter_seeker', 2, 4))
     if (r >= 50) list.push(o(40, 'dune:fusil_harkonnen', 1, 1))
@@ -398,9 +398,9 @@ function lrAdd(p, obj, n) {
   const s = p.server, d = lrData(s), o = lrObj(), goal = lrGoal(s)
   if (o.id != obj || d.getBoolean('lr_done')) return
   const who = d.getCompound('lr_who')
-  who.putInt(p.username, who.getInt(p.username) + n); d.put('lr_who', who)
-  const prog = Math.min(goal, d.getInt('lr_prog') + n); d.putInt('lr_prog', prog)
-  if (prog % Math.max(1, Math.floor(goal / 10)) == 0 && prog < goal)
+  who.putInt(p.username, Math.max(0, who.getInt(p.username) + n)); d.put('lr_who', who)
+  const prog = Math.max(0, Math.min(goal, d.getInt('lr_prog') + n)); d.putInt('lr_prog', prog)
+  if (n > 0 && prog % Math.max(1, Math.floor(goal / 10)) == 0 && prog < goal)
     s.players.forEach(q => q.tell(TR('landsraad.progress', TR('landsraad.obj.' + o.id), prog, goal).color('aqua')))
   if (prog >= goal) {
     d.putBoolean('lr_done', true)
@@ -408,7 +408,8 @@ function lrAdd(p, obj, n) {
     let owed = d.getCompound('lr_owed')
     who.getAllKeys().forEach(name => {
       const q = playerNamed(s, name)
-      if (!q) { owed.putInt(name, 1); return }
+      // goal and part of that week: the player may come back in another one
+      if (!q) { owed.putInt(name, 1000 * (LR_OBJ.indexOf(o) + 1) + Math.min(48, who.getInt(name))); return }
       lrReward(q, o, who.getInt(name))
     })
     d.put('lr_owed', owed)
@@ -436,14 +437,17 @@ EntityEvents.death(e => {
   else if (SARDAUKAR.includes(id)) lrAdd(p, 'sardaukar', 1)
 })
 BlockEvents.broken('dunemm:spice_sand', e => { if (e.player) lrAdd(e.player, 'epice', 1) })
+// Sand put back does not count twice: placing takes away what breaking gives
+BlockEvents.placed('dunemm:spice_sand', e => { if (e.player) lrAdd(e.player, 'epice', -1) })
 
 
 PlayerEvents.loggedIn(e => {
   noteOath(e.player)
   const d = lrData(e.server), owed = d.getCompound('lr_owed')
   if (owed.contains(e.player.username)) {
+    let due = owed.getInt(e.player.username), old = due < 1000 // old: written before the goal was kept
     owed.remove(e.player.username); d.put('lr_owed', owed)
-    lrReward(e.player, lrObj(), d.getCompound('lr_who').getInt(e.player.username))
+    lrReward(e.player, old ? lrObj() : LR_OBJ[Math.floor(due / 1000) - 1], old ? d.getCompound('lr_who').getInt(e.player.username) : due % 1000)
   }
   e.server.scheduleInTicks(100, () => landsraadInfo(e.player))
 })

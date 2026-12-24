@@ -89,6 +89,8 @@ A group of four reaches about 20 hours: hands are divided, but fights, travel an
 
 ### 2.2 Spice: cost against income
 
+The proposed amounts are in the quest book since the first balance pass, see [BALANCE.md](BALANCE.md). "Today" below is the state before it.
+
 Consumed by the main line today, read in the chapters:
 
 | Quest | Spice today | Proposed | Reason |

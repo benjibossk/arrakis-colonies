@@ -17,7 +17,7 @@
 				{ count: 32, id: "70A04E3E41778BC2", item: { count: 1, id: "ad_astra:steel_ingot" }, type: "item" }
 			]
 			tasks: [
-				{ consume_items: true, count: 64L, id: "274076DBE009D1DD", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+				{ consume_items: true, count: 32L, id: "274076DBE009D1DD", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
 			]
 			x: 0.0d
 			y: 0.0d
@@ -30,7 +30,7 @@
 			]
 			tasks: [
 				{ consume_items: true, count: 2L, id: "7D5CFF45B23FB5E8", item: { count: 1, id: "dunemm:emperor_assignment" }, type: "item" }
-				{ consume_items: true, count: 32L, id: "47852E41AA9E5062", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+				{ consume_items: true, count: 16L, id: "47852E41AA9E5062", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
 			]
 			x: 2.0d
 			y: 0.0d
@@ -55,7 +55,7 @@
 			dependencies: ["1CC93565678715DC"]
 			id: "551480956109B486"
 			rewards: [
-				{ count: 16, id: "79BAB0D0C81A643D", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
+				{ count: 8, id: "79BAB0D0C81A643D", item: { count: 1, id: "dunemm:spice_block" }, team_reward: true, type: "item" }
 			]
 			tasks: [
 				{ id: "550504B7EE528425", item: { count: 1, id: "ad_astra:tier_1_rocket" }, type: "item" }

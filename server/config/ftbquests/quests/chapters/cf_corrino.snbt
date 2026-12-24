@@ -104,7 +104,7 @@
 			dependencies: ["0D2DD25D966F7080"]
 			id: "3FB368E30F84EE99"
 			rewards: [
-				{ count: 16, id: "30D4CC1C3A2C18AD", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 96, id: "30D4CC1C3A2C18AD", item: { count: 1, id: "dune:solari" }, type: "item" }
 				{ command: "/dune_rep {p} 3 corrino", icon: { count: 1, id: "dune:fanion_corrino" }, id: "7B855EDD9415A4BE", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [

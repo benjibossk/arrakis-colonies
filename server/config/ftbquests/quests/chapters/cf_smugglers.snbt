@@ -116,7 +116,7 @@
 			dependencies: ["522E67C6FC49A3AF"]
 			id: "6BE17DC831B78417"
 			rewards: [
-				{ count: 20, id: "3C49A569BB7AE6C9", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 112, id: "3C49A569BB7AE6C9", item: { count: 1, id: "dune:solari" }, type: "item" }
 				{ command: "/dune_rep {p} 3 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "17EA24E4FAB324CE", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [

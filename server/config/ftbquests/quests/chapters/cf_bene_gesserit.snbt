@@ -119,7 +119,7 @@
 			dependencies: ["0B0C32145C64C61F"]
 			id: "1584014434D1AD92"
 			rewards: [
-				{ count: 8, id: "4BC516180827E8E7", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 48, id: "4BC516180827E8E7", item: { count: 1, id: "dune:solari" }, type: "item" }
 				{ command: "/dune_rep {p} 3 bene_gesserit", icon: { count: 1, id: "dune:fanion_bene_gesserit" }, id: "1A7930670918C5EB", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
