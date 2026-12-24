@@ -171,7 +171,7 @@ All ids below appear in this repository or in the installed jars.
 | `dunemm:wormteeth` (caravan) | 12 spice, every caravan | 48 spice, reputation 25 and above | The worm must be met. Trade stays as the second path |
 | `dune_vehicles:ornithopter` | 3 `minecraft:phantom_membrane`, 3 sheets, brass, precision mechanism, iron | same, plus the ornithopter schematic kept in the grid | One gate for all flight. Confirm in game that the schematic is returned; if not, consume a cheap copy |
 | `dune:stilltent` | 4 fibers, 4 leather, 1 water ring | unchanged, but it sets the respawn point | See 5.6 |
-| c03.4 reward | `dunemm:crysknife` | 1 `sandworm_mod:thumper` | Opens act 3 instead of ending it |
+| c03.4 reward | `dunemm:crysknife` | 1 `dune_worms:thumper` | Opens act 3 instead of ending it |
 | c08 rewards | 48 solari, 8 plasteel | 0 solari, 1 House banner | A promise is not work |
 
 **Ores (built).** Measured in fresh chunks of Arrakis, per chunk: iron 19, coal 140, copper 110, redstone 40, lapis 18, gold 2.9, no diamond, no emerald. Giedi Prime keeps its ores (iron 69, diamond 10). Chunks already generated do not change. Original plan: add `server/kubejs/data/neoforge/neoforge/biome_modifier/dune_ores.json`, type `neoforge:remove_features`, on the Arrakis biomes: remove `minecraft:ore_iron_upper`, `ore_iron_middle`, `ore_coal_upper`, `ore_diamond`, `ore_diamond_buried`, `ore_diamond_large`, `ore_emerald`, `ore_gold`, `ore_lapis`. Keep `ore_iron_small`, `ore_copper`, `ore_coal_lower`, `ore_redstone_lower`, `ore_gold_lower`, `ore_lapis_buried`, zinc and plasteel. Effect: the ground helps, it does not replace caravans and camps. The rich ore goes to Giedi Prime, which gives a reason to travel. Diamonds: caravan (16 spice), captain chest (1 to 3).
@@ -242,7 +242,7 @@ Common to all (existing): guide, quest book, canteen, 4 water bottles, 8 bread, 
 | Harkonnen | 16 iron_ingot, 8 coal, 4 `dune:plasteel_sheet` | `dunemm:maula_pistol` |
 | Smugglers | 30 `dune:solari`, 1 spyglass, 8 `dunemm:spice` | `dune:lame_contrebande` |
 | Bene Gesserit | 2 `dune:literjon`, 4 `dunemm:spice` | `dune:lame_kindjal` |
-| Fremen | full stillsuit (4 pieces), 1 `sandworm_mod:thumper`; **without** the 6 iron and 8 copper | literjon |
+| Fremen | full stillsuit (4 pieces), 1 `dune_worms:thumper`; **without** the 6 iron and 8 copper | literjon |
 
 The kit is given once, guarded by a flag (`dune_house_kit`), like `dune_arrived`.
 
@@ -305,7 +305,7 @@ Own reputation falls from 15 to 5 so that the first shop rank (10) is earned in 
 
 ### 6.3 What is the same for the whole server
 
-LSO temperature mode ("HARD" today) and thirst rates, vanilla difficulty ("normal"), PvP, sandworm health and damage (`sandwormmod-common.toml`), health and damage of mobs already spawned, MineColonies raid level, worldgen and ores, storms, the harvester. No House can change these; the oath card must not promise it.
+LSO temperature mode ("HARD" today) and thirst rates, vanilla difficulty ("normal"), PvP, sandworm health and damage (`dune_worms-common.toml`), health and damage of mobs already spawned, MineColonies raid level, worldgen and ores, storms, the harvester. No House can change these; the oath card must not promise it.
 
 Change now, for everybody: LSO `Temperature Difficulty Mode` from "HARD" to "NORMAL" (accepted values: PEACEFUL, EASY, NORMAL, HARD; NORMAL stops at one heart, HARD can kill; the mode does not change the speed). Houses then add or remove around a fair middle, and "harsh" brings HARD back.
 

@@ -50,6 +50,6 @@ Relations: Ad Astra.
 
 Summary: Giant sandworms that hunt by vibration, for desert worlds.
 
-Description: A modified NeoForge 1.21.1 fork of [Desert Behemoths: Sandworms!](https://www.curseforge.com/minecraft/mc-mods/desert-behemoths-sandworms) by JellyCarbonara and frozenhamburgers, under the same GPL-3.0 licence. Not made or supported by the original authors. The list of changes is in the README of the source.
+Description: A modified NeoForge 1.21.1 fork of [Desert Behemoths: Sandworms!](https://www.curseforge.com/minecraft/mc-mods/desert-behemoths-sandworms) by JellyCarbonara and frozenhamburgers, under the same GPL-3.0 licence. Not made or supported by the original authors. Worms come in four sizes, from small to giant, each with its own speed, tremor and strength. The list of changes is in the README of the source.
 
-Relations: to confirm from its `neoforge.mods.toml` before the upload.
+Relations: GeckoLib (required); Desert Behemoths: Sandworms! (incompatible).

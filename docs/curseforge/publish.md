@@ -30,14 +30,14 @@ Once a project exists, files can be sent with `tools/upload_curseforge.py` (offi
 ## 1. Before the first file
 
 1. Fix what the evening found and set the version.
-2. Build the three code mods, from each of `mods-src/dune-creatures`, `dune-vehicles` and `dune-pillards`: `gradlew jar` (Java 21).
+2. Build the four code mods, from each of `mods-src/dune-creatures`, `dune-vehicles`, `dune-pillards` and `dune-worms`: `gradlew jar` (Java 21).
 3. Write the two data jars, from the repository root:
    `python -c "import sys,pathlib; sys.path.insert(0,'tools'); import build_release as b; [pathlib.Path('..',n).write_bytes(d) for n,d in (b.guide_jar(), b.world_jar('0.1.0'))]"`
-4. Keep the five jars in one folder. These exact files are uploaded and later used in the pack.
+4. Keep the six jars in one folder. These exact files are uploaded and later used in the pack.
 
 ## 2. Publish our mods (issue #173)
 
-For each mod, in this order: `dune-guide`, `dune-world`, `dune-pillards`, `dune-creatures`, `dune-vehicles`.
+For each mod, in this order: `dune-guide`, `dune-world`, `dune-pillards`, `dune-creatures`, `dune-vehicles`, `dune-worms`.
 
 1. Create a Minecraft mod project with the texts of `mods.md`, licence GNU GPL v3, source and issues links to the GitHub repository.
 2. Upload the jar: Beta, 1.21.1, NeoForge. Set the relations given in `mods.md`.
@@ -47,12 +47,9 @@ For each mod, in this order: `dune-guide`, `dune-world`, `dune-pillards`, `dune-
 
 ## 3. Sandworms (issue #172)
 
-Wait for the answer to the form already sent.
+The unofficial port is no longer in the pack. `mods-src/dune-worms` is our own fork of the [GPL-3.0 original](https://github.com/frozenhamburgers/desert-behemoths-sandworms) (Forge 1.20.1), published like our other mods. Its project page must keep the credit, the link to the original and the words "modified fork".
 
-- **Accepted:** keep the jar in `overrides/mods`.
-- **Refused:** do not publish the pack with this jar. Either ship without sandworms, or publish a fork.
-
-State on 2026-12-24: no fork code exists in this repository. The [original](https://github.com/frozenhamburgers/desert-behemoths-sandworms) is GPL-3.0 (Forge 1.20.1) and [on CurseForge](https://www.curseforge.com/minecraft/mc-mods/desert-behemoths-sandworms) for 1.20.1 only. The [NeoForge port](https://modrinth.com/mod/sandworms-unofficial) we ship declares LGPL, and its source host `git.tilera.org` does not resolve, so the source of that exact jar cannot be offered. A fork therefore means porting the GPL-3.0 original ourselves, under GPL-3.0, with our own name and pictures.
+To know before the upload: the original repository holds the full GPL-3.0 text, but its `gradle.properties` says "GNU LGPL", and it gives no separate credit for its sounds and textures. We rely on the licence file.
 
 ## 4. Point the pack at the published mods
 

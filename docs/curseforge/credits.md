@@ -8,6 +8,7 @@
 | `dune-creatures` | GPL-3.0, assets CC BY-SA 4.0 | drawn by `tools/creatures_dune.py`; no own sounds |
 | `dune-vehicles` | GPL-3.0, assets CC BY-SA 4.0 | drawn by `tools/build_vehicles.py`; no own sounds |
 | `dune-pillards` | GPL-3.0, assets CC BY-SA 4.0 | drawn by our scripts (`armes_dune`, `armures_dune`, `habitants_dune`, `drapeaux`); building styles by `colony_styles.py`; shield sounds synthesised by `build_shield_sounds.py`. The Harkonnen ram is our own drawing |
+| `dune-worms` | GPL-3.0, assets included | modified fork of Desert Behemoths: Sandworms!, see below; its models, textures and sounds are those of the original |
 | `dune-guide`, `dune-world` | GPL-3.0, CC BY-SA 4.0 | text and data only |
 | Pack textures replacing MineColonies, DuneCraft and illager files | CC BY-SA 4.0 | drawn from scratch; only file names and layouts follow the originals |
 | MineColonies language overrides | GPL-3.0 | renamed from MineColonies texts (GPL-3.0) |
@@ -18,5 +19,5 @@ No licence change is proposed: keep GPL-3.0 for code and CC BY-SA 4.0 for our as
 
 ## Third parties
 
-- Desert Behemoths: Sandworms! by frozenhamburgers and JellyCarbonara; unofficial NeoForge port, see `pack/licenses/THIRD-PARTY.txt`.
+- Desert Behemoths: Sandworms! by frozenhamburgers and JellyCarbonara (GPL-3.0), base of our fork `mods-src/dune-worms`: see its `NOTICE` and `pack/licenses/THIRD-PARTY.txt`.
 - All other mods and the two optional shaders are referenced, not redistributed. Authors are named on their own CurseForge pages, linked from the pack's dependencies.
