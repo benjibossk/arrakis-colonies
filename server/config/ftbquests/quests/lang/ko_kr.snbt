@@ -26,14 +26,14 @@
 	chapter.6ADD8CC0DB0289A8.chapter_subtitle: ["아트레이데스 가문의 이야기. 친구들이 도울 수 있습니다."]
 	chapter.6ADD8CC0DB0289A8.title: "아트레이데스: 독이 든 영지"
 	chapter.7FFDF3A2223D8096.title: "첫 야영지"
-	quest.00FBE79AA2B45007.quest_desc: ["The Atreides are broken and Carthag is the seat of Arrakis once more. Build it up again: iron, iron, and more iron."]
-	quest.00FBE79AA2B45007.title: "Carthag"
+	quest.00FBE79AA2B45007.quest_desc: ["아트레이데스는 무너졌고 카르타그는 다시 아라키스의 수도가 되었습니다. 도시를 다시 일으키십시오. 철, 철, 그리고 더 많은 철이 필요합니다."]
+	quest.00FBE79AA2B45007.title: "카르타그"
 	quest.01B9F9FE7723AE67.quest_desc: ["몸을 떠난 모든 물방울은 부족에게 돌아갈 수 있습니다. 되찾은 물을 담을 병을 비축하세요."]
 	quest.01B9F9FE7723AE67.title: "되찾은 물"
 	quest.04031629292ED53D.quest_desc: ["야영지의 첫 기계들입니다. 일을 나누십시오: 채굴자 한 명, 건축가 한 명."]
 	quest.04031629292ED53D.title: "안산암 합금"
-	quest.04F5C5CAE47AF635.quest_desc: ["Doctor Yueh lowered the shields of the house to learn the fate of his wife Wanna. The Baron paid him with a blade. Those who came through the open door were Harkonnen troopers, and Sardaukar in borrowed livery. Break both."]
-	quest.04F5C5CAE47AF635.title: "Yueh's Price"
+	quest.04F5C5CAE47AF635.quest_desc: ["유에 박사는 아내 와나의 운명을 알기 위해 저택의 방어막을 내렸습니다. 남작은 칼날로 그 값을 치렀습니다. 열린 문으로 들이닥친 것은 하코넨 병사들과 남의 군복을 걸친 사다우카였습니다. 둘 다 격파하십시오."]
+	quest.04F5C5CAE47AF635.title: "유에의 대가"
 	quest.052E6DA19AC80268.quest_desc: ["가문의 채취기가 나와 있습니다. 최소 6분 동안 곁을 지키고, 대장이 살아서 철수하게 하세요."]
 	quest.052E6DA19AC80268.title: "할당량"
 	quest.059E34D2A9A70384.quest_desc: ["당신의 가문은 매일 명령을 내립니다. 보급 아니면 공격입니다. /dune_war 로 확인하고 하나를 완수하세요."]
@@ -42,14 +42,14 @@
 	quest.06B8CC66C6FD9EEC.title: "아라키스에 물을"
 	quest.080B47911098D412.quest_desc: ["새벽까지 물 수송대는 오지 않습니다. 같은 밤 동안 도착 지점에서 잠들지 않고 5분간 살아남으세요."]
 	quest.080B47911098D412.title: "벙커에서의 하룻밤"
-	quest.0A33B79BB36F2325.quest_desc: ["Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay."]
-	quest.0A33B79BB36F2325.title: "The Price of Silence"
+	quest.0A33B79BB36F2325.quest_desc: ["마지막 막. 대가문들은 아트레이데스를 무너뜨린 것이 사다우카가 아닌지 의심합니다. 전쟁에서 코리노 가문의 영향력이 60점에 이르면, 펜링 백작이 랜드스라드에서 가문들의 표를 하나씩 사들입니다. 그에게 스파이스나 솔라리를 가져다주십시오. 표는 다섯 장이고 갈수록 비싸지며, 값은 가문 전체가 나누어 낼 수 있습니다."]
+	quest.0A33B79BB36F2325.title: "침묵의 값"
 	quest.0A71892E3C4E6F25.quest_desc: ["칼라단 우주항의 길드 카운터 뒤에 있는 아트레이데스 장교와 대화하세요."]
 	quest.0A71892E3C4E6F25.title: "칼라단의 명령"
 	quest.0AEDCF96C0EEF774.quest_desc: ["빠르고 가벼운 1인승. 석탄을 들고 우클릭해 연료를 넣는다. 모래는 엔진 소리를 전하니 계속 달리고, 멈출 때는 바위 위에서 멈춰라."]
 	quest.0AEDCF96C0EEF774.title: "모래 바이크"
-	quest.0B0C32145C64C61F.quest_desc: ["To become a Reverend Mother, a Sister drinks a poison and changes it within herself. Many do not wake. Prepare your body for it: bring a great weight of spice."]
-	quest.0B0C32145C64C61F.title: "Preparing for the Agony"
+	quest.0B0C32145C64C61F.quest_desc: ["대모가 되려면 자매는 독을 마시고 몸 안에서 그것을 바꾸어야 합니다. 많은 이가 깨어나지 못합니다. 몸을 준비하십시오. 많은 양의 스파이스를 가져오십시오."]
+	quest.0B0C32145C64C61F.title: "고통의 시련 준비"
 	quest.0B5E556A5D121624.quest_desc: ["팀의 전사를 위한 것입니다."]
 	quest.0B5E556A5D121624.title: "플라스틸 갑옷"
 	quest.0C4BD52FE631BF91.quest_desc: ["명령 다섯 개를 완수하세요. 가문은 이제 당신을 의지하고, 적들은 당신의 이름을 압니다."]
@@ -72,8 +72,8 @@
 	quest.1231C0C63144D523.title: "펌프와 탱크"
 	quest.1233C43CDA124143.quest_desc: ["당신의 가문은 매일 명령을 내립니다. 보급 아니면 공격입니다. /dune_war 로 확인하고 하나를 완수하세요."]
 	quest.1233C43CDA124143.title: "첫 번째 명령"
-	quest.1241D7318840245A.quest_desc: ["Last act. When the Fremen reach 60 points of influence in the war, plant a mesquite sapling under the open sky of Arrakis and hold the ground around it. The Harkonnen and the Sardaukar will come for the tree. If it lives, the dream of Liet has begun."]
-	quest.1241D7318840245A.title: "The First Green Land"
+	quest.1241D7318840245A.quest_desc: ["마지막 막. 전쟁에서 프레멘의 영향력이 60점에 이르면, 아라키스의 탁 트인 하늘 아래 메스키트 묘목을 심고 그 주위의 땅을 지켜 내십시오. 하코넨과 사다우카가 그 나무를 노리고 올 것입니다. 나무가 살아남는다면 리에트의 꿈은 시작된 것입니다."]
+	quest.1241D7318840245A.title: "최초의 푸른 땅"
 	quest.124266623C1F95C4.quest_desc: ["아라키스에는 지표수가 없습니다. 선인장이 조금 돌려줍니다. 대상이나 야영지에서 첫 꺾꽂이를 구해 키우세요."]
 	quest.124266623C1F95C4.title: "이슬과 선인장"
 	quest.1246EF336B0CDF9B.quest_desc: ["비옥한 모래 덕분에 오아시스에서 멀리 떨어진 곳에서도 농사를 지을 수 있습니다."]
@@ -82,8 +82,8 @@
 	quest.12BB06B69539E688.title: "우술, 무앗딥"
 	quest.13B9F517DDED0EBA.quest_desc: ["마지막 납품. 발 디딘 모든 세계에서 모은 스파이스의 산을 바치세요. 아라키스는 당신들의 이름을 기억할 것입니다."]
 	quest.13B9F517DDED0EBA.title: "스파이스를 지배하는 자"
-	quest.14053DB756A0165B.quest_desc: ["Gurney found shelter with the smugglers of Staban Tuek, and waits there for his revenge on Rabban. Look for the man with the inkvine scar and the baliset beside the smuggler chief, at the spaceport of Arrakis."]
-	quest.14053DB756A0165B.title: "The Troubadour Warrior"
+	quest.14053DB756A0165B.quest_desc: ["거니는 스타반 튜엑의 밀수꾼들에게 몸을 의탁한 채 라반에게 복수할 날을 기다리고 있습니다. 아라키스 우주항에서 밀수꾼 두목 곁에 있는, 먹덩굴 흉터가 있고 발리셋을 든 남자를 찾으십시오."]
+	quest.14053DB756A0165B.title: "음유시인 전사"
 	quest.149C12B5C25760B9.quest_desc: ["검은 하늘과 연기. 하코넨의 세계입니다. 그곳의 길드 단말기가 길을 알려 줍니다. 건물 하나에 들어가세요."]
 	quest.149C12B5C25760B9.title: "지에디 프라임"
 	quest.1570CE2C1357D96B.quest_desc: ["남들보다 먼저 스파이스를 헤아리세요. 채취기 소식이 들리면 승무원을 공격하지 말고 1분 동안 곁에 머무르세요."]
@@ -92,8 +92,8 @@
 	quest.157E8D33770C66A9.title: "떼인 돈"
 	quest.1584014434D1AD92.quest_desc: ["반복 가능. 소량의 스파이스를 조용히 전달하고 솔라리로 받으세요."]
 	quest.1584014434D1AD92.title: "계약: 대모의 심부름"
-	quest.160E08873855F3CE.quest_desc: ["Jamis does not accept you in the troop and calls for the Amtal: a duel to the death, crysknife against crysknife, without a shield. Find him near Stilgar, in a sietch, and answer."]
-	quest.160E08873855F3CE.title: "The Amtal"
+	quest.160E08873855F3CE.quest_desc: ["자미스는 당신을 부대의 일원으로 인정하지 않고 암탈을 요구합니다. 방어막 없이 크리스나이프와 크리스나이프로 맞붙는 죽음의 결투입니다. 시에치에서 스틸가 곁에 있는 자미스를 찾아 도전에 응하십시오."]
+	quest.160E08873855F3CE.title: "암탈"
 	quest.1721A481F93857B2.quest_desc: ["옥좌의 값은 스파이스입니다. 공물을 보내고 장부는 깨끗이 하세요."]
 	quest.1721A481F93857B2.title: "황제의 몫"
 	quest.189AD24EA550F7FD.quest_desc: ["당신과 함께 하늘에서 떨어진 이들이 있습니다. 잔해 근처의 트인 하늘 아래 모닥불을 놓고 밤에 30초 동안 곁에 머무르세요."]
@@ -104,26 +104,26 @@
 	quest.1AF0534C4DDCF9E8.title: "긁어모은 철"
 	quest.1B34EE2F779A6FE8.quest_desc: ["아라키스에서 밤이 시작될 무렵 스파이스 식량을 먹으세요. 그 뒤 5분 동안 잠들지 말고 살아남아 바라보세요."]
 	quest.1B34EE2F779A6FE8.title: "스파이스 무아경"
-	quest.1C55C24A2FE8EA76.quest_desc: ["The Baron wants to see you on Giedi Prime. Find him beside his officer, at the spaceport, and hear what he really expects from Arrakis."]
-	quest.1C55C24A2FE8EA76.title: "A Plan Within the Plan"
+	quest.1C55C24A2FE8EA76.quest_desc: ["남작이 지에디 프라임에서 당신을 만나고자 합니다. 우주항에서 장교 곁에 있는 남작을 찾아, 그가 아라키스에서 진정 바라는 것이 무엇인지 들으십시오."]
+	quest.1C55C24A2FE8EA76.title: "계획 속의 계획"
 	quest.1C571F1A6C925D18.quest_desc: ["빠른 투사체는 막지만 느린 칼날은 막지 못합니다. 그리고 레이저 근처에서는 절대 켜지 마십시오."]
 	quest.1C571F1A6C925D18.title: "홀츠만 실드"
-	quest.1CC93565678715DC.quest_desc: ["Only the Guild crosses space, aboard its Heighliners. It now accepts your cargo in orbit: interstellar export is unlocked. The schematic lets you build the rocket engine of the shuttles that climb up to it (deployer on an engine frame)."]
-	quest.1CC93565678715DC.title: "Schematic: Guild License"
+	quest.1CC93565678715DC.quest_desc: ["우주를 건너는 것은 하이라이너를 거느린 길드뿐입니다. 이제 길드가 궤도에서 당신의 화물을 받아 줍니다. 성간 수출이 해금되었습니다. 이 설계도로 그곳까지 올라가는 셔틀의 로켓 엔진을 만들 수 있습니다(엔진 프레임에 배치기)."]
+	quest.1CC93565678715DC.title: "설계도: 길드 허가증"
 	quest.1DECA7254C70170D.quest_desc: ["행성 살루사 세쿤두스는 사다우카를 단련합니다. 당신은 그들의 색을 짊어집니다. 코리노 가문의 군기를 제작하세요."]
 	quest.1DECA7254C70170D.title: "황제의 깃발"
-	quest.1E6E21707B191CDB.quest_desc: ["The old Master of Assassins is a captive of the Baron, who has poisoned him and gives him the antidote drop by drop. Do what he taught: count the enemy's eyes, then close them. Silence the archers of a Harkonnen camp."]
-	quest.1E6E21707B191CDB.title: "Thufir Hawat, Mentat"
+	quest.1E6E21707B191CDB.quest_desc: ["늙은 암살단장은 남작의 포로가 되었습니다. 남작은 그에게 독을 먹이고 해독제를 한 방울씩 내줍니다. 그가 가르친 대로 하십시오. 먼저 적의 눈을 세고, 그다음 감기십시오. 하코넨 야영지의 궁수들을 침묵시키십시오."]
+	quest.1E6E21707B191CDB.title: "멘타트 서피르 하와트"
 	quest.1F6A1C24986688C2.quest_desc: ["Create Aeronautics로 오니솝터를 조립하십시오 (설계도는 팀 책에 있습니다). 조종사 한 명, 승객 한 명."]
 	quest.1F6A1C24986688C2.title: "오니솝터"
 	quest.20EDC41CD8F85DAF.quest_desc: ["남작의 조카는 지에디 프라임에서 자랑할 승리를 원합니다. 아트레이데스 야영지의 대장을 쓰러뜨리세요."]
 	quest.20EDC41CD8F85DAF.title: "페이드 로타의 전리품"
 	quest.22318B66A6B61D20.quest_desc: ["궁극의 목표: 어떤 왕좌도 통제하지 못하는 스파이스. 전쟁에서 밀수꾼의 영향력을 100점으로 올리세요."]
 	quest.22318B66A6B61D20.title: "모두가 우리에게서 산다"
-	quest.22A5BE318EFC4AD5.quest_desc: ["A pack lies near the wreck that nobody dropped: a fremkit, with the ducal signet and a letter from Doctor Yueh. Open it when you are ready: the hunters are close behind. Hold, or flee into the desert like Paul and Jessica: the story goes on either way."]
-	quest.22A5BE318EFC4AD5.title: "The Night Arrakeen Fell"
-	quest.22D0E7757C13A35C.quest_desc: ["The Fremen call Glossu Rabban « Mudir Nahya », the Demon Ruler. The Baron lets him be hated: the worse the nephew, the sweeter the one who will replace him. Meanwhile, extort the spice, all of it."]
-	quest.22D0E7757C13A35C.title: "Rabban, the Beast"
+	quest.22A5BE318EFC4AD5.quest_desc: ["잔해 곁에 누가 떨어뜨린 것이 아닌 짐이 놓여 있습니다. 공작의 인장 반지와 유에 박사의 편지가 든 프렘킷입니다. 준비가 되면 여십시오. 추격자들이 바짝 뒤쫓고 있습니다. 버텨 내든, 폴과 제시카처럼 사막으로 달아나든, 이야기는 어느 쪽으로든 계속됩니다."]
+	quest.22A5BE318EFC4AD5.title: "아라킨이 무너진 밤"
+	quest.22D0E7757C13A35C.quest_desc: ["프레멘은 글로수 라반을 ‘무디르 나햐’, 곧 악마 통치자라 부릅니다. 남작은 그가 미움받도록 내버려 둡니다. 조카가 악랄할수록 그를 대신할 자가 더 달갑게 여겨질 테니까요. 그때까지는 스파이스를 모조리 착취하십시오."]
+	quest.22D0E7757C13A35C.title: "야수 라반"
 	quest.23D0C1DE685A4008.quest_desc: ["무엇보다 생산량입니다: 웜이 나타나도 수확기는 멈추지 않습니다."]
 	quest.23D0C1DE685A4008.title: "남작의 수확기"
 	quest.25380D764051B8AB.quest_desc: ["남작은 조용해진 시에치를 원하며 방법은 묻지 않습니다. 야영지의 페다이킨을 사냥하세요."]
@@ -162,8 +162,8 @@
 	quest.3000D969C4183DD9.title: "빼앗긴 스파이스"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["벽 없는 깊은 사막에서 다 함께 하룻밤을 보내세요. 새벽에 모두 살아 있으면 체크하세요."]
 	quest.31D8F4ED2DC1FAFE.title: "노숙의 밤"
-	quest.33DB1A10198DB701.quest_desc: ["Last act. No ship crosses space without a Navigator, and no Navigator without spice. When the Smugglers reach 60 points of influence in the war, Staban gives you the place of a hidden cargo. Fetch it on Arrakis and bring it to the Guild agent within twenty minutes, with the Harkonnen patrols behind you."]
-	quest.33DB1A10198DB701.title: "The Navigator's Spice"
+	quest.33DB1A10198DB701.quest_desc: ["마지막 막. 항법사 없이는 어떤 배도 우주를 건너지 못하고, 스파이스 없이는 어떤 항법사도 없습니다. 전쟁에서 밀수꾼의 영향력이 60점에 이르면, 스타반이 숨겨 둔 화물의 위치를 알려 줍니다. 아라키스에서 화물을 찾아 하코넨 순찰대를 뒤에 달고 20분 안에 길드 대리인에게 가져다주십시오."]
+	quest.33DB1A10198DB701.title: "항법사의 스파이스"
 	quest.341A8F633D394AB8.quest_desc: ["당신들 세력의 이야기가 끝났습니다. 팀 전원이 기지에 모여 함께 체크하세요."]
 	quest.341A8F633D394AB8.title: "회의"
 	quest.348B242C56F9003D.quest_desc: ["공작의 병사 일부가 모래로 달아났습니다. 그들 야영지의 창병을 추격하세요."]
@@ -172,20 +172,20 @@
 	quest.35335908BEAF13D9.title: "서약: 아트레이데스 가문"
 	quest.368A167CC8FAEC64.quest_desc: ["명령 다섯 개를 완수하세요. 가문은 이제 당신을 의지하고, 적들은 당신의 이름을 압니다."]
 	quest.368A167CC8FAEC64.title: "신뢰받는 오른팔"
-	quest.3777A45EDA08D365.quest_desc: ["Duncan had lived among the Fremen and won their respect. He died holding a door against the Sardaukar: nineteen of them fell before he did. Keep his promise of friendship: offer water to the Fremen."]
-	quest.3777A45EDA08D365.title: "The Promise of Duncan Idaho"
+	quest.3777A45EDA08D365.quest_desc: ["던컨은 프레멘과 함께 살며 그들의 존경을 얻었습니다. 그는 사다우카에 맞서 문을 지키다 죽었고, 쓰러지기 전까지 열아홉 명을 베었습니다. 그가 맺은 우정의 약속을 지키십시오. 프레멘에게 물을 바치십시오."]
+	quest.3777A45EDA08D365.title: "던컨 아이다호의 약속"
 	quest.39CF562036BCF985.quest_desc: ["궁극의 목표: 모든 궁정에 자매를 두고 퀴사츠 해더락을 이끄는 것. 전쟁에서 자매단의 영향력을 100점으로 올리세요."]
 	quest.39CF562036BCF985.title: "모든 왕좌 뒤의 손"
 	quest.3AC9CBD833F8F361.quest_desc: ["교단은 아무것도 잊지 않습니다. 독서대와 책장으로 작은 기록실을 만드세요."]
 	quest.3AC9CBD833F8F361.title: "자매들의 기억"
-	quest.3C07A87C090885C8.quest_desc: ["Hidden among the Fremen, Lady Jessica still teaches what the Sisterhood taught her: fear can be watched, endured and let go. Prepare a place to study."]
-	quest.3C07A87C090885C8.title: "The Lessons of Lady Jessica"
-	quest.3C16BA786A2E6E41.quest_desc: ["Duke Leto is dead. A few loyal men still hold a quarter of Arrakeen and refuse to lower the green and black banner. Raise the walls again with them."]
-	quest.3C16BA786A2E6E41.title: "The Last Loyal Men"
+	quest.3C07A87C090885C8.quest_desc: ["프레멘 사이에 몸을 숨긴 레이디 제시카는 지금도 교단에서 배운 것을 가르칩니다. 두려움은 지켜보고, 견디고, 흘려보낼 수 있습니다. 배움의 자리를 마련하십시오."]
+	quest.3C07A87C090885C8.title: "레이디 제시카의 가르침"
+	quest.3C16BA786A2E6E41.quest_desc: ["레토 공작은 죽었습니다. 그러나 몇 안 되는 충신들이 아직 아라킨의 한 구역을 지키며 녹색과 검정의 깃발을 내리기를 거부하고 있습니다. 그들과 함께 성벽을 다시 쌓으십시오."]
+	quest.3C16BA786A2E6E41.title: "마지막 충신들"
 	quest.3C1E1CC28FC13420.quest_desc: ["사다우카는 준비 없는 모습을 보이지 않습니다. 대표 전사에게 플라스틸 흉갑을 입히세요."]
 	quest.3C1E1CC28FC13420.title: "군단의 갑옷"
-	quest.3D8FA5BB9B39D016.quest_desc: ["Last act. When the Sisterhood reaches 60 points of influence in the war, the Reverend Mother offers you the Water of Life, the bile of a drowned worm. Put your belongings away first: a wrong answer kills. Five times the poison will ask, and you will have eighteen seconds each time."]
-	quest.3D8FA5BB9B39D016.title: "The Water of Life"
+	quest.3D8FA5BB9B39D016.quest_desc: ["마지막 막. 전쟁에서 교단의 영향력이 60점에 이르면, 대모가 당신에게 생명의 물을 내밉니다. 익사한 모래벌레의 담즙입니다. 먼저 소지품을 치워 두십시오. 답이 틀리면 죽습니다. 독은 다섯 번 물을 것이며, 그때마다 주어지는 시간은 18초입니다."]
+	quest.3D8FA5BB9B39D016.title: "생명의 물"
 	quest.3E2678E1AD8799E1.quest_desc: ["스파이스 화물을 제국의 집계 몰래 빼돌리고 대금을 받으세요."]
 	quest.3E2678E1AD8799E1.title: "첫 운반"
 	quest.3EC145A33A0C4A61.quest_desc: ["명령 다섯 개를 완수하세요. 가문은 이제 당신을 의지하고, 적들은 당신의 이름을 압니다."]
@@ -214,8 +214,8 @@
 	quest.46C23584AD4D3127.title: "맹세: 코리노 가문"
 	quest.4758DDA3355E1CB9.quest_desc: ["당신의 가문은 매일 명령을 내립니다. 보급 아니면 공격입니다. /dune_war 로 확인하고 하나를 완수하세요."]
 	quest.4758DDA3355E1CB9.title: "첫 번째 명령"
-	quest.4AA5E6285201C4B0.quest_desc: ["Last act. When House Harkonnen reaches 60 points of influence in the war, the Baron opens the arena in your honour. The gladiator is a soldier of the Atreides, and this time nobody drugged him. Win in front of the crowd: blades only, no shield."]
-	quest.4AA5E6285201C4B0.title: "The Arena of Giedi Prime"
+	quest.4AA5E6285201C4B0.quest_desc: ["마지막 막. 전쟁에서 하코넨 가문의 영향력이 60점에 이르면, 남작이 당신을 기려 투기장을 엽니다. 검투사는 아트레이데스의 병사이며, 이번에는 아무도 그에게 약을 먹이지 않았습니다. 군중 앞에서 승리하십시오. 칼날만, 방어막은 없습니다."]
+	quest.4AA5E6285201C4B0.title: "지에디 프라임의 투기장"
 	quest.4BA1C86E8D1278FA.quest_desc: ["웜은 진동을 따라갑니다. 썸퍼가 웜을 당신에게서 멀어지게 합니다."]
 	quest.4BA1C86E8D1278FA.title: "썸퍼"
 	quest.4BBDF8B95D80CDBA.quest_desc: ["당신의 프리깃이 아라키스에 추락했습니다. 뭉쳐 있으십시오. 듄에서는 무리로 살아남습니다. 모래를 줍고 방향을 잡으십시오."]
@@ -252,34 +252,34 @@
 	quest.5221E0609FC927F2.title: "설계도: 오니솝터"
 	quest.522E67C6FC49A3AF.quest_desc: ["선장들에게 두둑한 주머니를 보여 주세요. 그들은 값을 치를 수 있는 자만 따릅니다."]
 	quest.522E67C6FC49A3AF.title: "숨겨둔 재산"
-	quest.524461CDE1B45518.quest_desc: ["They say Gurney Halleck got out alive with a handful of men. His lessons remain: a shield turns the quick thrust, so your blade must arrive patiently. Bring shield and sword."]
-	quest.524461CDE1B45518.title: "Gurney Halleck's Lessons"
+	quest.524461CDE1B45518.quest_desc: ["거니 할렉은 몇 안 되는 부하들과 함께 살아 빠져나갔다고 합니다. 그의 가르침은 남아 있습니다. 방어막은 빠른 찌르기를 튕겨내니, 칼날은 참을성 있게 파고들어야 합니다. 방어막과 검을 가져오십시오."]
+	quest.524461CDE1B45518.title: "거니 할렉의 수업"
 	quest.52EC49A887FDB1B3.quest_desc: ["여섯 세력이 아라키스를 다툽니다. 오직 하나에게만 충성을 맹세하세요. 맹세는 그 세력의 이야기를 열고 나머지를 닫습니다. 프레멘, 아트레이데스, 하코넨, 코리노, 밀수업자, 베네 게세리트.", "서약하려면 가문을 열어 서약을 체크한 뒤, 보상 아래의 깃발을 클릭하세요. 서약은 되돌릴 수 없습니다.", "천천히 고르세요. 서약하기 전까지 잔해 근처에서는 아무것도 당신을 해칠 수 없습니다."]
 	quest.52EC49A887FDB1B3.title: "여섯 갈래 길"
 	quest.534BE495F6FD660B.quest_desc: ["아라키스행 무료 함선을 타세요. 채팅의 버튼을 누르거나 길드 카운터에 문의하세요. 바로 떠나도 되고 먼저 둘러봐도 됩니다. 이미 아라키스에 자리 잡은 팀원이 맞아 줄 수도 있습니다."]
 	quest.534BE495F6FD660B.title: "아라키스행 함선"
-	quest.54F1CDF697D42CEB.quest_desc: ["On the night Arrakeen fell, legions of Sardaukar fought in Harkonnen livery. The disguise fools nobody in the sietches. Find a Corrino camp, cut down the guard and their commander."]
-	quest.54F1CDF697D42CEB.title: "The Emperor's Terror"
+	quest.54F1CDF697D42CEB.quest_desc: ["아라킨이 무너진 밤, 사다우카 군단은 하코넨의 군복을 입고 싸웠습니다. 시에치에서는 그런 변장에 속는 사람이 아무도 없습니다. 코리노 야영지를 찾아 경비병과 그 지휘관을 베어 버리십시오."]
+	quest.54F1CDF697D42CEB.title: "황제의 공포"
 	quest.551480956109B486.quest_desc: ["제국의 다른 세계들과 이어지십시오."]
 	quest.551480956109B486.title: "긴 여정"
 	quest.55E77C75731F3640.quest_desc: ["아라키스행 무료 함선을 타세요. 채팅의 버튼을 누르거나 길드 카운터에 문의하세요. 바로 떠나도 되고 먼저 둘러봐도 됩니다. 이미 아라키스에 자리 잡은 팀원이 맞아 줄 수도 있습니다."]
 	quest.55E77C75731F3640.title: "아라키스행 함선"
 	quest.56D5645128D2468B.quest_desc: ["미셔나리아 프로텍티바가 먼저 다녀갔습니다. 도착한 기지에서 독서대, 지도 제작대, 양조기를 살펴보세요."]
 	quest.56D5645128D2468B.title: "기지에 남은 세 가지 징표"
-	quest.5826790906A50705.quest_desc: ["Liet-Kynes, Imperial Planetologist and Judge of the Change, was left in the desert without water by the Harkonnen, and died over a pre-spice mass. His dream outlives him: windtraps, planted dunes, water hidden in the sietch basins."]
-	quest.5826790906A50705.title: "Kynes' Dream"
+	quest.5826790906A50705.quest_desc: ["제국 행성생태학자이자 이양 감독관이었던 리에트 카인즈는 하코넨에게 물 한 방울 없이 사막에 버려졌고, 스파이스 전구체 덩어리의 폭발에 휩쓸려 죽었습니다. 그러나 그의 꿈은 그보다 오래 살아남았습니다. 윈드트랩과 풀을 심은 사구, 시에치 저수지에 감춰 둔 물이 그것입니다."]
+	quest.5826790906A50705.title: "카인즈의 꿈"
 	quest.5A3C71E94D0B8F26.quest_desc: ["버너 위를 외피로 밀폐하고 스로틀 레버를 연결하세요. 스마트 프로펠러는 위로만 밉니다. 앞으로 가려면 엔진으로 돌리는 안산암 프로펠러가 필요합니다.", "모든 것을 강력 접착제로 붙이세요. 붙이지 않은 것은 땅에 남습니다. 갑판에 올라선 뒤 조립기의 레버를 당기세요.", "출력은 천천히 올리고 메사를 조심하세요. 착륙할 때는 조금씩 낮추세요. 한 번에 끄면 배가 추락합니다."]
 	quest.5A3C71E94D0B8F26.title: "첫 비행"
-	quest.5A3F4508B22A5FD9.quest_desc: ["Speak to the Reverend Mother, behind the Guild counter of the Wallach IX spaceport."]
-	quest.5A3F4508B22A5FD9.title: "The Word of the Sisterhood"
+	quest.5A3F4508B22A5FD9.quest_desc: ["왈라크 IX 우주항의 길드 카운터 뒤에 있는 대모와 대화하세요."]
+	quest.5A3F4508B22A5FD9.title: "교단의 말씀"
 	quest.5A4591F8A987D04A.quest_desc: ["하코넨은 프레멘을 사냥감처럼 쫓습니다. 그들의 야영지를 찾아 밤에 병사들을 치세요."]
 	quest.5A4591F8A987D04A.title: "하코넨 습격"
 	quest.5A6784D946DCEEBC.quest_desc: ["공물을 하코넨의 검은 세계로 보내십시오. 남작은 바치는 자에게 보상합니다."]
 	quest.5A6784D946DCEEBC.title: "지에디 프라임"
-	quest.5B3D085C40627C77.quest_desc: ["Count Hasimir Fenring governed Arrakis between two Houses, and knows what the Emperor would rather forget. He stands beside the Bashar at the spaceport of Kaitain. Listen to what he does not say."]
-	quest.5B3D085C40627C77.title: "The Emperor's Friend"
-	quest.5E81A6EE935A80FF.quest_desc: ["The Reverend Mother who put Paul Atreides to the test of the gom jabbar wants to judge you in turn. Speak to her on Wallach IX."]
-	quest.5E81A6EE935A80FF.title: "Gaius Helen Mohiam"
+	quest.5B3D085C40627C77.quest_desc: ["하시미르 펜링 백작은 두 가문 사이의 공백기에 아라키스를 다스렸으며, 황제가 잊고 싶어 하는 일을 알고 있습니다. 그는 카이타인 우주항에서 바샤르 곁에 서 있습니다. 그가 말하지 않는 것에 귀를 기울이십시오."]
+	quest.5B3D085C40627C77.title: "황제의 친구"
+	quest.5E81A6EE935A80FF.quest_desc: ["폴 아트레이데스를 곰 자바의 시험에 들게 했던 대모가 이번에는 당신을 가늠하려 합니다. 왈라크 IX에서 그녀와 대화하십시오."]
+	quest.5E81A6EE935A80FF.title: "가이우스 헬렌 모히암"
 	quest.5EC0F7929B428790.quest_desc: ["당신의 가문은 매일 명령을 내립니다. 보급 아니면 공격입니다. /dune_war 로 확인하고 하나를 완수하세요."]
 	quest.5EC0F7929B428790.title: "첫 번째 명령"
 	quest.602E083BF31E7A25.quest_desc: ["스파이스는 제국 전체를 움직입니다. 가열된 믹서에 스파이스 3개와 석탄 1개를 넣으면 4개가 나옵니다. 블레이즈 버너는 대상이 팝니다."]
@@ -290,14 +290,14 @@
 	quest.623632696D95576A.title: "투피르 하와트"
 	quest.63857FF6B1E52720.quest_desc: ["난이도: 5단계 중 2, 보통", "장점: 시작부터 권총, 황제의 대상 방문", "단점: 프레멘, 아트레이데스, 밀수꾼이 적", "가문: 시작할 때 철, 석탄, 플라스틸, 하트 2개 추가, 더위와 갈증에 약하고 모래벌레가 더 빨리 알아챔", "추천 대상: 전투를 좋아하는 사람", "", "블라디미르 하코넨 남작은 어떤 대가를 치르더라도 아라키스와 스파이스를 되찾으려 합니다. 프레멘이 당신을 증오하게 됩니다(-50): 그들의 상단은 더 이상 오지 않습니다."]
 	quest.63857FF6B1E52720.title: "서약: 하코넨 가문"
-	quest.648D47A06BC0E10A.quest_desc: ["On Wallach IX stands the Mother School, where every Sister learns to command her body, then her voice, then others. Check this off once the team has gathered somewhere quiet to hear the task."]
-	quest.648D47A06BC0E10A.title: "The Mother School"
+	quest.648D47A06BC0E10A.quest_desc: ["왈라크 IX에는 모교가 서 있습니다. 모든 자매는 그곳에서 먼저 자신의 몸을, 다음에는 목소리를, 그리고 타인을 다스리는 법을 배웁니다. 팀이 조용한 곳에 모여 과업을 들었다면 체크하십시오."]
+	quest.648D47A06BC0E10A.title: "모교"
 	quest.654A7FD5B9305082.quest_desc: ["궁극의 목표: 레토를 위한 정의, 그리고 백성과 함께 다스리는 아라키스. 전쟁에서 아트레이데스 가문의 영향력을 100점으로 올리세요."]
 	quest.654A7FD5B9305082.title: "되찾은 이름"
 	quest.667B754B2A705B5C.quest_desc: ["근접전에는 칼, 나머지는 마울라 권총. 거래는 틀어지기 마련입니다."]
 	quest.667B754B2A705B5C.title: "빈손은 없다"
-	quest.66979308700560C5.quest_desc: ["Staban Tuek hires no one he has not looked in the eye. Go and introduce yourself at the spaceport of Arrakis."]
-	quest.66979308700560C5.title: "The Son of Esmar"
+	quest.66979308700560C5.quest_desc: ["스타반 튜엑은 눈을 마주 보지 않은 사람은 쓰지 않습니다. 아라키스 우주항에 가서 인사를 하십시오."]
+	quest.66979308700560C5.title: "에스마의 아들"
 	quest.682A4B7EEDB8BAF0.quest_desc: ["이룰란 공주의 길. 사막 사람들에게 물을 주고 배운 것을 기록하세요. 이 길이나 다른 길 중 하나를 고르세요."]
 	quest.682A4B7EEDB8BAF0.title: "조용한 자비"
 	quest.68FBCADA972C3C58.quest_desc: ["반복 가능. 스파이스를 납품하고 남작이 제 몫을 챙긴 뒤 솔라리를 받으세요."]
@@ -306,8 +306,8 @@
 	quest.6968BE64830C5B6D.title: "하얀 지층"
 	quest.6A05E5321C3EEB75.quest_desc: ["반복 가능. 시에치에 리터존 여덟 개를 납품하고 솔라리와 신망을 얻으세요."]
 	quest.6A05E5321C3EEB75.title: "계약: 시에치에 물을"
-	quest.6A6B31FE0A4075C8.quest_desc: ["Mohiam stands behind the throne of Shaddam IV and hears every lie told before it. Return to Kaitain through the spaceport and report what Arrakis hides."]
-	quest.6A6B31FE0A4075C8.title: "The Truthsayer"
+	quest.6A6B31FE0A4075C8.quest_desc: ["모히암은 샤담 4세의 옥좌 뒤에 서서 그 앞에서 나오는 모든 거짓말을 가려듣습니다. 우주항을 통해 카이타인으로 돌아가 아라키스가 숨기고 있는 것을 보고하십시오."]
+	quest.6A6B31FE0A4075C8.title: "진실을 읽는 자"
 	quest.6B54F8183AA8A2CA.quest_desc: ["절단 휠과 드릴 베어링을 해금합니다 (드릴 또는 기계식 베어링에 디플로이어 사용). 수확기를 빼앗아도 얻습니다."]
 	quest.6B54F8183AA8A2CA.title: "설계도: 수확기"
 	quest.6BA6F925F3DA7668.quest_desc: ["팀의 첫 상자를 놓으세요. 여기가 기지입니다. 물과 철과 스파이스를 보관하고 주위에 건설하세요."]
@@ -326,8 +326,8 @@
 	quest.700B4778008F7649.title: "리터존"
 	quest.705CC09B61AC2615.quest_desc: ["남작은 변명이 아니라 숫자를 원합니다. 우주항에서 지에디 프라임으로 돌아가 프레스에 쓸 석탄을 가져오세요."]
 	quest.705CC09B61AC2615.title: "지에디 프라임 보고"
-	quest.713ABFDFE87F8EA6.quest_desc: ["Esmar Tuek was killed the night Arrakeen fell. His son Staban leads the smugglers now, with the same trade: water, discretion, and no quarrel with anyone who pays. Start your own cache: barrels, out of sight."]
-	quest.713ABFDFE87F8EA6.title: "Tuek's Terms"
+	quest.713ABFDFE87F8EA6.quest_desc: ["에스마 튜엑은 아라킨이 무너진 밤에 살해당했습니다. 이제는 아들 스타반이 밀수꾼들을 이끌며, 장사 방식은 그대로입니다. 물, 신중함, 그리고 값을 치르는 자와는 다투지 않는 것. 먼저 자신의 은닉처를 마련하십시오. 눈에 띄지 않는 곳에 통을 두십시오."]
+	quest.713ABFDFE87F8EA6.title: "튜엑의 조건"
 	quest.71414565686EA83E.quest_desc: ["샤담의 길. 페다이킨이 자기 힘을 깨닫기 전에 꺾으세요. 이 길이나 다른 길 중 하나를 고르세요."]
 	quest.71414565686EA83E.title: "철의 명령"
 	quest.7195BBF3993FE80E.quest_desc: ["당신의 가문은 매일 명령을 내립니다. 보급 아니면 공격입니다. /dune_war 로 확인하고 하나를 완수하세요."]
@@ -336,8 +336,8 @@
 	quest.71FB8C94ECAB12CA.title: "정찰"
 	quest.725A56BBAD98EFCF.quest_desc: ["2인승에 트렁크가 있다. 웅크리고 우클릭하면 열린다. 비어 있는 주차된 차량은 웅크리고 맨손으로 치면 회수된다."]
 	quest.725A56BBAD98EFCF.title: "사구 버기"
-	quest.736808AB58194CBD.quest_desc: ["Caladan has a new master: the Emperor gave it to Count Fenring, who rules it from afar. The hills have not changed. Fly back through the spaceport and bring saplings home to Arrakis."]
-	quest.736808AB58194CBD.title: "Green Hills of Caladan"
+	quest.736808AB58194CBD.quest_desc: ["칼라단에는 새 주인이 있습니다. 황제가 이 행성을 펜링 백작에게 주었고, 백작은 멀리서 다스립니다. 언덕은 변하지 않았습니다. 우주항을 통해 돌아가 묘목을 아라키스로 가져오십시오."]
+	quest.736808AB58194CBD.title: "칼라단의 푸른 언덕"
 	quest.7369394739AAADDE.quest_desc: ["당신의 가문은 매일 명령을 내립니다. 보급 아니면 공격입니다. /dune_war 로 확인하고 하나를 완수하세요."]
 	quest.7369394739AAADDE.title: "첫 번째 명령"
 	quest.7430BDEA390E016B.quest_desc: ["제국의 금속입니다. 광석은 여럿이 함께 정제하십시오. 시간이 걸립니다."]
@@ -352,16 +352,16 @@
 	quest.778CD27F3238C65D.title: "신뢰받는 오른팔"
 	quest.7797C6A7EF09050C.quest_desc: ["대가문에 걸맞은 할당량입니다. 수확기, 캐리올, 그리고 모래 위의 팀 전원이 필요합니다."]
 	quest.7797C6A7EF09050C.title: "대수송단"
-	quest.77C06F25524262ED.quest_desc: ["Last act. When House Atreides reaches 60 points of influence in the war, Feyd-Rautha, heir of the Baron, answers the call of kanly. Speak to the officer in the hall of Arrakeen and fight him: one ring, blades only, no shield. Beware of the poisoned spur at his hip."]
-	quest.77C06F25524262ED.title: "Kanly"
+	quest.77C06F25524262ED.quest_desc: ["마지막 막. 전쟁에서 아트레이데스 가문의 영향력이 60점에 이르면, 남작의 후계자 페이드 로타가 칸리의 부름에 응합니다. 아라킨 대전당의 장교에게 말을 건 뒤 그와 싸우십시오. 원 하나, 칼날만, 방어막은 없습니다. 허리에 숨긴 독 박차를 조심하십시오."]
+	quest.77C06F25524262ED.title: "칸리"
 	quest.783D684761EC5511.quest_desc: ["샤이훌루드의 증표. 대상이 가끔 모래벌레 이빨을 가져옵니다. 물건을 살펴 하나 사세요."]
 	quest.783D684761EC5511.title: "모래벌레의 이빨"
 	quest.78DC9B6156FDF7CD.quest_desc: ["하코넨 채취기가 당신을 위해 화물칸을 채우고 있습니다. 짐이 불어나길 기다렸다가 대장을 쓰러뜨리고, 모래벌레가 오기 전에 스파이스를 챙겨 떠나세요."]
 	quest.78DC9B6156FDF7CD.title: "주인 없는 화물"
 	quest.794853A4E5854B35.quest_desc: ["스파이스 분출은 언제나 웜을 부릅니다. 망보는 사람 한 명, 수확하는 사람들, 그리고 웜이 오기 전의 철수가 필요합니다. 이 첫 수확으로 다른 세계로 가는 길드의 항행이 열립니다."]
 	quest.794853A4E5854B35.title: "첫 수확"
-	quest.796F2F3377672667.quest_desc: ["They escaped in an ornithopter, straight into a storm where nobody dared to follow. Take the same road: fly into the deep desert and join the Fremen."]
-	quest.796F2F3377672667.title: "The Road of Paul and Jessica"
+	quest.796F2F3377672667.quest_desc: ["두 사람은 오니솝터를 타고 탈출해, 누구도 감히 따라오지 못할 폭풍 속으로 곧장 날아들었습니다. 같은 길을 가십시오. 깊은 사막으로 날아가 프레멘에 합류하십시오."]
+	quest.796F2F3377672667.title: "폴과 제시카의 길"
 	quest.7A9E5264B3593AC9.quest_desc: ["샤이훌루드의 이빨로 깎은 신성한 칼. 뽑힌 프레멘의 칼은 생명을 맛보기 전에는 칼집에 돌아갈 수 없습니다."]
 	quest.7A9E5264B3593AC9.title: "크리스나이프"
 	quest.7BD3689460133B1C.quest_desc: ["물과 나침반. 준비 없이 떠나는 사람은 없습니다. 길드는 면허를 가진 자를 태워 줍니다."]
@@ -457,20 +457,20 @@
 	reward.7A09675FEBD7F25B.title: "서약: 프레멘"
 	reward.7A74E1CE1176EC1A.title: "베네 게세리트 교단 +10 (평판)"
 	reward.7B855EDD9415A4BE.title: "코리노 가문 +3 (평판)"
-	task.135CB4E0497BBBD8.title: "Speak to Staban Tuek"
-	task.14E998C2C7C4F3F2.title: "Plant a mesquite and defend it"
-	task.168A0BF8D86057E7.title: "Speak to Count Fenring on Kaitain"
-	task.1A28C1E66CA56983.title: "Win in the arena"
-	task.1B0AE04D39B68525.title: "Find Gurney Halleck among the smugglers"
-	task.313E24E77CE092A0.title: "Open the fremkit and live through the night"
+	task.135CB4E0497BBBD8.title: "스타반 튜엑과 대화하기"
+	task.14E998C2C7C4F3F2.title: "메스키트를 심고 지켜 내기"
+	task.168A0BF8D86057E7.title: "카이타인에서 펜링 백작과 대화하기"
+	task.1A28C1E66CA56983.title: "투기장에서 승리하기"
+	task.1B0AE04D39B68525.title: "밀수꾼들 사이에서 거니 할렉 찾기"
+	task.313E24E77CE092A0.title: "프렘킷을 열고 밤을 넘기기"
 	task.3AC52B1D6173F90E.title: "모래벌레를 300블록 타기"
-	task.4026D8CDC606367A.title: "Win the Amtal against Jamis"
-	task.413E20204EF7D4A3.title: "Survive the spice agony"
-	task.4820D19430DB1FDA.title: "Speak to the Reverend Mother Mohiam"
-	task.4DEA36C96A7DA594.title: "Buy five votes in the Landsraad"
+	task.4026D8CDC606367A.title: "암탈에서 자미스에게 승리하기"
+	task.413E20204EF7D4A3.title: "스파이스의 고통에서 살아남기"
+	task.4820D19430DB1FDA.title: "대모 모히암과 대화하기"
+	task.4DEA36C96A7DA594.title: "랜드스라드에서 다섯 표 사들이기"
 	task.5B1D7E0A94C2F368.title: "봉인된 상자 배달하기"
 	task.5C0E9A7714D2B863.title: "깊은 사막의 감시자"
-	task.67576F60144E963D.title: "Speak to the Baron on Giedi Prime"
-	task.6892E031233F9C8E.title: "Defeat Feyd-Rautha in a duel"
-	task.74A8D8C5E5097730.title: "Bring the hidden cargo to the Guild"
+	task.67576F60144E963D.title: "지에디 프라임에서 남작과 대화하기"
+	task.6892E031233F9C8E.title: "결투에서 페이드 로타 쓰러뜨리기"
+	task.74A8D8C5E5097730.title: "숨겨진 화물을 길드에 전달하기"
 }

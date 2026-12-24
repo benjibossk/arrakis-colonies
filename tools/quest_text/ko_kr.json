@@ -225,8 +225,8 @@
   "대가문에 걸맞은 할당량입니다. 수확기, 캐리올, 그리고 모래 위의 팀 전원이 필요합니다."
  ],
  "c06/s_guild": [
-  "Schematic: Guild License",
-  "Only the Guild crosses space, aboard its Heighliners. It now accepts your cargo in orbit: interstellar export is unlocked. The schematic lets you build the rocket engine of the shuttles that climb up to it (deployer on an engine frame)."
+  "설계도: 길드 허가증",
+  "우주를 건너는 것은 하이라이너를 거느린 길드뿐입니다. 이제 길드가 궤도에서 당신의 화물을 받아 줍니다. 성간 수출이 해금되었습니다. 이 설계도로 그곳까지 올라가는 셔틀의 로켓 엔진을 만들 수 있습니다(엔진 프레임에 배치기)."
  ],
  "c06/export": [
   "행성 간 수출",
@@ -259,12 +259,12 @@
  ],
  "cf_fremen/ride/task": "모래벌레를 300블록 타기",
  "cf_fremen/sardaukar": [
-  "The Emperor's Terror",
-  "On the night Arrakeen fell, legions of Sardaukar fought in Harkonnen livery. The disguise fools nobody in the sietches. Find a Corrino camp, cut down the guard and their commander."
+  "황제의 공포",
+  "아라킨이 무너진 밤, 사다우카 군단은 하코넨의 군복을 입고 싸웠습니다. 시에치에서는 그런 변장에 속는 사람이 아무도 없습니다. 코리노 야영지를 찾아 경비병과 그 지휘관을 베어 버리십시오."
  ],
  "cf_fremen/kynes": [
-  "Kynes' Dream",
-  "Liet-Kynes, Imperial Planetologist and Judge of the Change, was left in the desert without water by the Harkonnen, and died over a pre-spice mass. His dream outlives him: windtraps, planted dunes, water hidden in the sietch basins."
+  "카인즈의 꿈",
+  "제국 행성생태학자이자 이양 감독관이었던 리에트 카인즈는 하코넨에게 물 한 방울 없이 사막에 버려졌고, 스파이스 전구체 덩어리의 폭발에 휩쓸려 죽었습니다. 그러나 그의 꿈은 그보다 오래 살아남았습니다. 윈드트랩과 풀을 심은 사구, 시에치 저수지에 감춰 둔 물이 그것입니다."
  ],
  "cf_fremen/muaddib": [
   "우술, 무앗딥",
@@ -280,32 +280,32 @@
  ],
  "cf_atreides": "아트레이데스: 독이 든 영지",
  "cf_atreides/arrakeen": [
-  "The Last Loyal Men",
-  "Duke Leto is dead. A few loyal men still hold a quarter of Arrakeen and refuse to lower the green and black banner. Raise the walls again with them."
+  "마지막 충신들",
+  "레토 공작은 죽었습니다. 그러나 몇 안 되는 충신들이 아직 아라킨의 한 구역을 지키며 녹색과 검정의 깃발을 내리기를 거부하고 있습니다. 그들과 함께 성벽을 다시 쌓으십시오."
  ],
  "cf_atreides/gurney": [
-  "Gurney Halleck's Lessons",
-  "They say Gurney Halleck got out alive with a handful of men. His lessons remain: a shield turns the quick thrust, so your blade must arrive patiently. Bring shield and sword."
+  "거니 할렉의 수업",
+  "거니 할렉은 몇 안 되는 부하들과 함께 살아 빠져나갔다고 합니다. 그의 가르침은 남아 있습니다. 방어막은 빠른 찌르기를 튕겨내니, 칼날은 참을성 있게 파고들어야 합니다. 방어막과 검을 가져오십시오."
  ],
  "cf_atreides/hawat": [
-  "Thufir Hawat, Mentat",
-  "The old Master of Assassins is a captive of the Baron, who has poisoned him and gives him the antidote drop by drop. Do what he taught: count the enemy's eyes, then close them. Silence the archers of a Harkonnen camp."
+  "멘타트 서피르 하와트",
+  "늙은 암살단장은 남작의 포로가 되었습니다. 남작은 그에게 독을 먹이고 해독제를 한 방울씩 내줍니다. 그가 가르친 대로 하십시오. 먼저 적의 눈을 세고, 그다음 감기십시오. 하코넨 야영지의 궁수들을 침묵시키십시오."
  ],
  "cf_atreides/duncan": [
-  "The Promise of Duncan Idaho",
-  "Duncan had lived among the Fremen and won their respect. He died holding a door against the Sardaukar: nineteen of them fell before he did. Keep his promise of friendship: offer water to the Fremen."
+  "던컨 아이다호의 약속",
+  "던컨은 프레멘과 함께 살며 그들의 존경을 얻었습니다. 그는 사다우카에 맞서 문을 지키다 죽었고, 쓰러지기 전까지 열아홉 명을 베었습니다. 그가 맺은 우정의 약속을 지키십시오. 프레멘에게 물을 바치십시오."
  ],
  "cf_atreides/yueh": [
-  "Yueh's Price",
-  "Doctor Yueh lowered the shields of the house to learn the fate of his wife Wanna. The Baron paid him with a blade. Those who came through the open door were Harkonnen troopers, and Sardaukar in borrowed livery. Break both."
+  "유에의 대가",
+  "유에 박사는 아내 와나의 운명을 알기 위해 저택의 방어막을 내렸습니다. 남작은 칼날로 그 값을 치렀습니다. 열린 문으로 들이닥친 것은 하코넨 병사들과 남의 군복을 걸친 사다우카였습니다. 둘 다 격파하십시오."
  ],
  "cf_atreides/litany": [
-  "The Lessons of Lady Jessica",
-  "Hidden among the Fremen, Lady Jessica still teaches what the Sisterhood taught her: fear can be watched, endured and let go. Prepare a place to study."
+  "레이디 제시카의 가르침",
+  "프레멘 사이에 몸을 숨긴 레이디 제시카는 지금도 교단에서 배운 것을 가르칩니다. 두려움은 지켜보고, 견디고, 흘려보낼 수 있습니다. 배움의 자리를 마련하십시오."
  ],
  "cf_atreides/orni": [
-  "The Road of Paul and Jessica",
-  "They escaped in an ornithopter, straight into a storm where nobody dared to follow. Take the same road: fly into the deep desert and join the Fremen."
+  "폴과 제시카의 길",
+  "두 사람은 오니솝터를 타고 탈출해, 누구도 감히 따라오지 못할 폭풍 속으로 곧장 날아들었습니다. 같은 길을 가십시오. 깊은 사막으로 날아가 프레멘에 합류하십시오."
  ],
  "cf_atreides/allies": [
   "사막의 힘",
@@ -325,12 +325,12 @@
  ],
  "cf_harkonnen": "하코넨: 남작의 주먹",
  "cf_harkonnen/carthag": [
-  "Carthag",
-  "The Atreides are broken and Carthag is the seat of Arrakis once more. Build it up again: iron, iron, and more iron."
+  "카르타그",
+  "아트레이데스는 무너졌고 카르타그는 다시 아라키스의 수도가 되었습니다. 도시를 다시 일으키십시오. 철, 철, 그리고 더 많은 철이 필요합니다."
  ],
  "cf_harkonnen/rabban": [
-  "Rabban, the Beast",
-  "The Fremen call Glossu Rabban « Mudir Nahya », the Demon Ruler. The Baron lets him be hated: the worse the nephew, the sweeter the one who will replace him. Meanwhile, extort the spice, all of it."
+  "야수 라반",
+  "프레멘은 글로수 라반을 ‘무디르 나햐’, 곧 악마 통치자라 부릅니다. 남작은 그가 미움받도록 내버려 둡니다. 조카가 악랄할수록 그를 대신할 자가 더 달갑게 여겨질 테니까요. 그때까지는 스파이스를 모조리 착취하십시오."
  ],
  "cf_harkonnen/piter": [
   "투피르 하와트",
@@ -399,8 +399,8 @@
  ],
  "cf_smugglers": "밀수업자: 물과 침묵",
  "cf_smugglers/tuek": [
-  "Tuek's Terms",
-  "Esmar Tuek was killed the night Arrakeen fell. His son Staban leads the smugglers now, with the same trade: water, discretion, and no quarrel with anyone who pays. Start your own cache: barrels, out of sight."
+  "튜엑의 조건",
+  "에스마 튜엑은 아라킨이 무너진 밤에 살해당했습니다. 이제는 아들 스타반이 밀수꾼들을 이끌며, 장사 방식은 그대로입니다. 물, 신중함, 그리고 값을 치르는 자와는 다투지 않는 것. 먼저 자신의 은닉처를 마련하십시오. 눈에 띄지 않는 곳에 통을 두십시오."
  ],
  "cf_smugglers/run": [
   "첫 운반",
@@ -441,8 +441,8 @@
  "cf_smugglers/crate/task": "봉인된 상자 배달하기",
  "cf_bene_gesserit": "베네 게세리트: 긴 계획",
  "cf_bene_gesserit/chapter": [
-  "The Mother School",
-  "On Wallach IX stands the Mother School, where every Sister learns to command her body, then her voice, then others. Check this off once the team has gathered somewhere quiet to hear the task."
+  "모교",
+  "왈라크 IX에는 모교가 서 있습니다. 모든 자매는 그곳에서 먼저 자신의 몸을, 다음에는 목소리를, 그리고 타인을 다스리는 법을 배웁니다. 팀이 조용한 곳에 모여 과업을 들었다면 체크하십시오."
  ],
  "cf_bene_gesserit/litany": [
   "자매들의 기억",
@@ -469,8 +469,8 @@
   "혈통 계획보다 사랑을. 사막 사람들 편에 서서 물을 주세요. 이 길이나 다른 길 중 하나를 고르세요."
  ],
  "cf_bene_gesserit/agony": [
-  "Preparing for the Agony",
-  "To become a Reverend Mother, a Sister drinks a poison and changes it within herself. Many do not wake. Prepare your body for it: bring a great weight of spice."
+  "고통의 시련 준비",
+  "대모가 되려면 자매는 독을 마시고 몸 안에서 그것을 바꾸어야 합니다. 많은 이가 깨어나지 못합니다. 몸을 준비하십시오. 많은 양의 스파이스를 가져오십시오."
  ],
  "cf_bene_gesserit/contract": [
   "계약: 대모의 심부름",
@@ -598,16 +598,16 @@
   "아라키스행 무료 함선을 타세요. 채팅의 버튼을 누르거나 길드 카운터에 문의하세요. 바로 떠나도 되고 먼저 둘러봐도 됩니다. 이미 아라키스에 자리 잡은 팀원이 맞아 줄 수도 있습니다."
  ],
  "c00h/bene_gesserit_meet": [
-  "The Word of the Sisterhood",
-  "Speak to the Reverend Mother, behind the Guild counter of the Wallach IX spaceport."
+  "교단의 말씀",
+  "왈라크 IX 우주항의 길드 카운터 뒤에 있는 대모와 대화하세요."
  ],
  "c00h/bene_gesserit_ship": [
   "아라키스행 함선",
   "아라키스행 무료 함선을 타세요. 채팅의 버튼을 누르거나 길드 카운터에 문의하세요. 바로 떠나도 되고 먼저 둘러봐도 됩니다. 이미 아라키스에 자리 잡은 팀원이 맞아 줄 수도 있습니다."
  ],
  "cf_atreides/home": [
-  "Green Hills of Caladan",
-  "Caladan has a new master: the Emperor gave it to Count Fenring, who rules it from afar. The hills have not changed. Fly back through the spaceport and bring saplings home to Arrakis."
+  "칼라단의 푸른 언덕",
+  "칼라단에는 새 주인이 있습니다. 황제가 이 행성을 펜링 백작에게 주었고, 백작은 멀리서 다스립니다. 언덕은 변하지 않았습니다. 우주항을 통해 돌아가 묘목을 아라키스로 가져오십시오."
  ],
  "cf_atreides/harvester": [
   "빼앗긴 스파이스",
@@ -646,8 +646,8 @@
   "하코넨 채취기가 당신을 위해 화물칸을 채우고 있습니다. 짐이 불어나길 기다렸다가 대장을 쓰러뜨리고, 모래벌레가 오기 전에 스파이스를 챙겨 떠나세요."
  ],
  "cf_bene_gesserit/truthsayer": [
-  "The Truthsayer",
-  "Mohiam stands behind the throne of Shaddam IV and hears every lie told before it. Return to Kaitain through the spaceport and report what Arrakis hides."
+  "진실을 읽는 자",
+  "모히암은 샤담 4세의 옥좌 뒤에 서서 그 앞에서 나오는 모든 거짓말을 가려듣습니다. 우주항을 통해 카이타인으로 돌아가 아라키스가 숨기고 있는 것을 보고하십시오."
  ],
  "cf_bene_gesserit/trance": [
   "스파이스 무아경",
@@ -746,68 +746,68 @@
   "미셔나리아 프로텍티바가 먼저 다녀갔습니다. 도착한 기지에서 독서대, 지도 제작대, 양조기를 살펴보세요."
  ],
  "cf_fremen/amtal": [
-  "The Amtal",
-  "Jamis does not accept you in the troop and calls for the Amtal: a duel to the death, crysknife against crysknife, without a shield. Find him near Stilgar, in a sietch, and answer."
+  "암탈",
+  "자미스는 당신을 부대의 일원으로 인정하지 않고 암탈을 요구합니다. 방어막 없이 크리스나이프와 크리스나이프로 맞붙는 죽음의 결투입니다. 시에치에서 스틸가 곁에 있는 자미스를 찾아 도전에 응하십시오."
  ],
- "cf_fremen/amtal/task": "Win the Amtal against Jamis",
+ "cf_fremen/amtal/task": "암탈에서 자미스에게 승리하기",
  "cf_fremen/last": [
-  "The First Green Land",
-  "Last act. When the Fremen reach 60 points of influence in the war, plant a mesquite sapling under the open sky of Arrakis and hold the ground around it. The Harkonnen and the Sardaukar will come for the tree. If it lives, the dream of Liet has begun."
+  "최초의 푸른 땅",
+  "마지막 막. 전쟁에서 프레멘의 영향력이 60점에 이르면, 아라키스의 탁 트인 하늘 아래 메스키트 묘목을 심고 그 주위의 땅을 지켜 내십시오. 하코넨과 사다우카가 그 나무를 노리고 올 것입니다. 나무가 살아남는다면 리에트의 꿈은 시작된 것입니다."
  ],
- "cf_fremen/last/task": "Plant a mesquite and defend it",
+ "cf_fremen/last/task": "메스키트를 심고 지켜 내기",
  "cf_atreides/betrayal": [
-  "The Night Arrakeen Fell",
-  "A pack lies near the wreck that nobody dropped: a fremkit, with the ducal signet and a letter from Doctor Yueh. Open it when you are ready: the hunters are close behind. Hold, or flee into the desert like Paul and Jessica: the story goes on either way."
+  "아라킨이 무너진 밤",
+  "잔해 곁에 누가 떨어뜨린 것이 아닌 짐이 놓여 있습니다. 공작의 인장 반지와 유에 박사의 편지가 든 프렘킷입니다. 준비가 되면 여십시오. 추격자들이 바짝 뒤쫓고 있습니다. 버텨 내든, 폴과 제시카처럼 사막으로 달아나든, 이야기는 어느 쪽으로든 계속됩니다."
  ],
- "cf_atreides/betrayal/task": "Open the fremkit and live through the night",
+ "cf_atreides/betrayal/task": "프렘킷을 열고 밤을 넘기기",
  "cf_atreides/halleck": [
-  "The Troubadour Warrior",
-  "Gurney found shelter with the smugglers of Staban Tuek, and waits there for his revenge on Rabban. Look for the man with the inkvine scar and the baliset beside the smuggler chief, at the spaceport of Arrakis."
+  "음유시인 전사",
+  "거니는 스타반 튜엑의 밀수꾼들에게 몸을 의탁한 채 라반에게 복수할 날을 기다리고 있습니다. 아라키스 우주항에서 밀수꾼 두목 곁에 있는, 먹덩굴 흉터가 있고 발리셋을 든 남자를 찾으십시오."
  ],
- "cf_atreides/halleck/task": "Find Gurney Halleck among the smugglers",
+ "cf_atreides/halleck/task": "밀수꾼들 사이에서 거니 할렉 찾기",
  "cf_atreides/last": [
-  "Kanly",
-  "Last act. When House Atreides reaches 60 points of influence in the war, Feyd-Rautha, heir of the Baron, answers the call of kanly. Speak to the officer in the hall of Arrakeen and fight him: one ring, blades only, no shield. Beware of the poisoned spur at his hip."
+  "칸리",
+  "마지막 막. 전쟁에서 아트레이데스 가문의 영향력이 60점에 이르면, 남작의 후계자 페이드 로타가 칸리의 부름에 응합니다. 아라킨 대전당의 장교에게 말을 건 뒤 그와 싸우십시오. 원 하나, 칼날만, 방어막은 없습니다. 허리에 숨긴 독 박차를 조심하십시오."
  ],
- "cf_atreides/last/task": "Defeat Feyd-Rautha in a duel",
+ "cf_atreides/last/task": "결투에서 페이드 로타 쓰러뜨리기",
  "cf_harkonnen/baron": [
-  "A Plan Within the Plan",
-  "The Baron wants to see you on Giedi Prime. Find him beside his officer, at the spaceport, and hear what he really expects from Arrakis."
+  "계획 속의 계획",
+  "남작이 지에디 프라임에서 당신을 만나고자 합니다. 우주항에서 장교 곁에 있는 남작을 찾아, 그가 아라키스에서 진정 바라는 것이 무엇인지 들으십시오."
  ],
- "cf_harkonnen/baron/task": "Speak to the Baron on Giedi Prime",
+ "cf_harkonnen/baron/task": "지에디 프라임에서 남작과 대화하기",
  "cf_harkonnen/last": [
-  "The Arena of Giedi Prime",
-  "Last act. When House Harkonnen reaches 60 points of influence in the war, the Baron opens the arena in your honour. The gladiator is a soldier of the Atreides, and this time nobody drugged him. Win in front of the crowd: blades only, no shield."
+  "지에디 프라임의 투기장",
+  "마지막 막. 전쟁에서 하코넨 가문의 영향력이 60점에 이르면, 남작이 당신을 기려 투기장을 엽니다. 검투사는 아트레이데스의 병사이며, 이번에는 아무도 그에게 약을 먹이지 않았습니다. 군중 앞에서 승리하십시오. 칼날만, 방어막은 없습니다."
  ],
- "cf_harkonnen/last/task": "Win in the arena",
+ "cf_harkonnen/last/task": "투기장에서 승리하기",
  "cf_corrino/fenring": [
-  "The Emperor's Friend",
-  "Count Hasimir Fenring governed Arrakis between two Houses, and knows what the Emperor would rather forget. He stands beside the Bashar at the spaceport of Kaitain. Listen to what he does not say."
+  "황제의 친구",
+  "하시미르 펜링 백작은 두 가문 사이의 공백기에 아라키스를 다스렸으며, 황제가 잊고 싶어 하는 일을 알고 있습니다. 그는 카이타인 우주항에서 바샤르 곁에 서 있습니다. 그가 말하지 않는 것에 귀를 기울이십시오."
  ],
- "cf_corrino/fenring/task": "Speak to Count Fenring on Kaitain",
+ "cf_corrino/fenring/task": "카이타인에서 펜링 백작과 대화하기",
  "cf_corrino/last": [
-  "The Price of Silence",
-  "Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay."
+  "침묵의 값",
+  "마지막 막. 대가문들은 아트레이데스를 무너뜨린 것이 사다우카가 아닌지 의심합니다. 전쟁에서 코리노 가문의 영향력이 60점에 이르면, 펜링 백작이 랜드스라드에서 가문들의 표를 하나씩 사들입니다. 그에게 스파이스나 솔라리를 가져다주십시오. 표는 다섯 장이고 갈수록 비싸지며, 값은 가문 전체가 나누어 낼 수 있습니다."
  ],
- "cf_corrino/last/task": "Buy five votes in the Landsraad",
+ "cf_corrino/last/task": "랜드스라드에서 다섯 표 사들이기",
  "cf_smugglers/staban": [
-  "The Son of Esmar",
-  "Staban Tuek hires no one he has not looked in the eye. Go and introduce yourself at the spaceport of Arrakis."
+  "에스마의 아들",
+  "스타반 튜엑은 눈을 마주 보지 않은 사람은 쓰지 않습니다. 아라키스 우주항에 가서 인사를 하십시오."
  ],
- "cf_smugglers/staban/task": "Speak to Staban Tuek",
+ "cf_smugglers/staban/task": "스타반 튜엑과 대화하기",
  "cf_smugglers/last": [
-  "The Navigator's Spice",
-  "Last act. No ship crosses space without a Navigator, and no Navigator without spice. When the Smugglers reach 60 points of influence in the war, Staban gives you the place of a hidden cargo. Fetch it on Arrakis and bring it to the Guild agent within twenty minutes, with the Harkonnen patrols behind you."
+  "항법사의 스파이스",
+  "마지막 막. 항법사 없이는 어떤 배도 우주를 건너지 못하고, 스파이스 없이는 어떤 항법사도 없습니다. 전쟁에서 밀수꾼의 영향력이 60점에 이르면, 스타반이 숨겨 둔 화물의 위치를 알려 줍니다. 아라키스에서 화물을 찾아 하코넨 순찰대를 뒤에 달고 20분 안에 길드 대리인에게 가져다주십시오."
  ],
- "cf_smugglers/last/task": "Bring the hidden cargo to the Guild",
+ "cf_smugglers/last/task": "숨겨진 화물을 길드에 전달하기",
  "cf_bene_gesserit/mohiam": [
-  "Gaius Helen Mohiam",
-  "The Reverend Mother who put Paul Atreides to the test of the gom jabbar wants to judge you in turn. Speak to her on Wallach IX."
+  "가이우스 헬렌 모히암",
+  "폴 아트레이데스를 곰 자바의 시험에 들게 했던 대모가 이번에는 당신을 가늠하려 합니다. 왈라크 IX에서 그녀와 대화하십시오."
  ],
- "cf_bene_gesserit/mohiam/task": "Speak to the Reverend Mother Mohiam",
+ "cf_bene_gesserit/mohiam/task": "대모 모히암과 대화하기",
  "cf_bene_gesserit/last": [
-  "The Water of Life",
-  "Last act. When the Sisterhood reaches 60 points of influence in the war, the Reverend Mother offers you the Water of Life, the bile of a drowned worm. Put your belongings away first: a wrong answer kills. Five times the poison will ask, and you will have eighteen seconds each time."
+  "생명의 물",
+  "마지막 막. 전쟁에서 교단의 영향력이 60점에 이르면, 대모가 당신에게 생명의 물을 내밉니다. 익사한 모래벌레의 담즙입니다. 먼저 소지품을 치워 두십시오. 답이 틀리면 죽습니다. 독은 다섯 번 물을 것이며, 그때마다 주어지는 시간은 18초입니다."
  ],
- "cf_bene_gesserit/last/task": "Survive the spice agony"
+ "cf_bene_gesserit/last/task": "스파이스의 고통에서 살아남기"
 }

@@ -26,14 +26,14 @@
 	chapter.6ADD8CC0DB0289A8.chapter_subtitle: ["阿崔迪家族的故事。你的朋友可以帮忙。"]
 	chapter.6ADD8CC0DB0289A8.title: "阿崔迪：毒化的封地"
 	chapter.7FFDF3A2223D8096.title: "第一座营地"
-	quest.00FBE79AA2B45007.quest_desc: ["The Atreides are broken and Carthag is the seat of Arrakis once more. Build it up again: iron, iron, and more iron."]
-	quest.00FBE79AA2B45007.title: "Carthag"
+	quest.00FBE79AA2B45007.quest_desc: ["阿崔迪已经垮台，卡塔格再次成为厄拉科斯的首府。把它重新建起来：铁，铁，还是铁。"]
+	quest.00FBE79AA2B45007.title: "卡塔格"
 	quest.01B9F9FE7723AE67.quest_desc: ["离开身体的每一滴水都能归还部落。备好瓶子存放回收的水。"]
 	quest.01B9F9FE7723AE67.title: "回收之水"
 	quest.04031629292ED53D.quest_desc: ["营地的第一批机器。分好工：一人挖矿，一人建造。"]
 	quest.04031629292ED53D.title: "安山合金"
-	quest.04F5C5CAE47AF635.quest_desc: ["Doctor Yueh lowered the shields of the house to learn the fate of his wife Wanna. The Baron paid him with a blade. Those who came through the open door were Harkonnen troopers, and Sardaukar in borrowed livery. Break both."]
-	quest.04F5C5CAE47AF635.title: "Yueh's Price"
+	quest.04F5C5CAE47AF635.quest_desc: ["岳医生为了得知妻子瓦娜的下落，关闭了府邸的护盾。男爵用一把刀付了他的报酬。从敞开的大门涌进来的，是哈克南士兵和披着借来军服的萨多卡。把他们一并击溃。"]
+	quest.04F5C5CAE47AF635.title: "岳医生的代价"
 	quest.052E6DA19AC80268.quest_desc: ["你家族的采集机已经出动。在旁守护至少六分钟，确保它撤离时队长仍然活着。"]
 	quest.052E6DA19AC80268.title: "配额"
 	quest.059E34D2A9A70384.quest_desc: ["你的家族每天都会下达一道命令：补给或突袭。用 /dune_war 查看，并完成一道。"]
@@ -42,14 +42,14 @@
 	quest.06B8CC66C6FD9EEC.title: "厄拉科斯之水"
 	quest.080B47911098D412.quest_desc: ["黎明之前不会有运水队。在同一个夜晚，于你的降落地点保持清醒并存活五分钟。"]
 	quest.080B47911098D412.title: "掩体中的一夜"
-	quest.0A33B79BB36F2325.quest_desc: ["Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay."]
-	quest.0A33B79BB36F2325.title: "The Price of Silence"
+	quest.0A33B79BB36F2325.quest_desc: ["最终幕。各大家族怀疑是萨多卡毁灭了阿崔迪。当科瑞诺家族在战争中的影响力达到60点时，芬伦伯爵会在兰斯拉德逐一收买各家族的选票。给他送去香料或索拉里：共五票，一票比一票贵，全家族可以共同出资。"]
+	quest.0A33B79BB36F2325.title: "沉默的价码"
 	quest.0A71892E3C4E6F25.quest_desc: ["在卡拉丹太空港，与公会柜台后面的阿崔迪军官交谈。"]
 	quest.0A71892E3C4E6F25.title: "卡拉丹的命令"
 	quest.0AEDCF96C0EEF774.quest_desc: ["快速、轻便、单座。手持煤炭右键加燃料。沙地会传出引擎声：不要停留，要停就停在岩石上。"]
 	quest.0AEDCF96C0EEF774.title: "沙地摩托"
-	quest.0B0C32145C64C61F.quest_desc: ["To become a Reverend Mother, a Sister drinks a poison and changes it within herself. Many do not wake. Prepare your body for it: bring a great weight of spice."]
-	quest.0B0C32145C64C61F.title: "Preparing for the Agony"
+	quest.0B0C32145C64C61F.quest_desc: ["要成为圣母，姐妹须饮下毒药，并在体内将其转化。许多人再也没有醒来。让你的身体做好准备：带来大量香料。"]
+	quest.0B0C32145C64C61F.title: "为香料之痛做准备"
 	quest.0B5E556A5D121624.quest_desc: ["给队伍的战士。"]
 	quest.0B5E556A5D121624.title: "塑钢护甲"
 	quest.0C4BD52FE631BF91.quest_desc: ["完成五道命令。家族如今倚重你，对手也记住了你的名字。"]
@@ -72,8 +72,8 @@
 	quest.1231C0C63144D523.title: "水泵与水箱"
 	quest.1233C43CDA124143.quest_desc: ["你的家族每天都会下达一道命令：补给或突袭。用 /dune_war 查看，并完成一道。"]
 	quest.1233C43CDA124143.title: "第一道命令"
-	quest.1241D7318840245A.quest_desc: ["Last act. When the Fremen reach 60 points of influence in the war, plant a mesquite sapling under the open sky of Arrakis and hold the ground around it. The Harkonnen and the Sardaukar will come for the tree. If it lives, the dream of Liet has begun."]
-	quest.1241D7318840245A.title: "The First Green Land"
+	quest.1241D7318840245A.quest_desc: ["最终幕。当弗雷曼人在战争中的影响力达到60点时，在厄拉科斯的露天之下种下一株牧豆树苗，并守住它周围的土地。哈克南人和萨多卡会冲着这棵树而来。只要它活下来，列特的梦想便已开始。"]
+	quest.1241D7318840245A.title: "第一片绿土"
 	quest.124266623C1F95C4.quest_desc: ["厄拉科斯没有露天水源。仙人掌能还你一点：从商队或营地弄到第一批插条，再种植起来。"]
 	quest.124266623C1F95C4.title: "露水与仙人掌"
 	quest.1246EF336B0CDF9B.quest_desc: ["肥沃的沙地让你能在绿洲之外耕种。"]
@@ -82,8 +82,8 @@
 	quest.12BB06B69539E688.title: "乌苏尔，穆阿迪布"
 	quest.13B9F517DDED0EBA.quest_desc: ["最后的交付：来自你们踏足过的所有世界的香料之山。厄拉科斯会记住你们的名字。"]
 	quest.13B9F517DDED0EBA.title: "掌控香料者"
-	quest.14053DB756A0165B.quest_desc: ["Gurney found shelter with the smugglers of Staban Tuek, and waits there for his revenge on Rabban. Look for the man with the inkvine scar and the baliset beside the smuggler chief, at the spaceport of Arrakis."]
-	quest.14053DB756A0165B.title: "The Troubadour Warrior"
+	quest.14053DB756A0165B.quest_desc: ["哥尼投奔了斯塔班·图克手下的走私者，在那里等待向拉班复仇的时机。到厄拉科斯太空港，在走私者首领身旁寻找那个脸上带着墨藤鞭痕、怀抱巴利斯琴的男人。"]
+	quest.14053DB756A0165B.title: "吟游武士"
 	quest.149C12B5C25760B9.quest_desc: ["黑天与浓烟：哈克南的世界。那里的公会终端会指路：走进其中一座建筑。"]
 	quest.149C12B5C25760B9.title: "羯地主星"
 	quest.1570CE2C1357D96B.quest_desc: ["抢在别人之前清点香料。收到采集机的消息后，在它旁边停留一分钟，且不攻击其人员。"]
@@ -92,8 +92,8 @@
 	quest.157E8D33770C66A9.title: "坏账"
 	quest.1584014434D1AD92.quest_desc: ["可重复。一小份香料，悄悄送到，以索拉里结账。"]
 	quest.1584014434D1AD92.title: "契约：圣母的差事"
-	quest.160E08873855F3CE.quest_desc: ["Jamis does not accept you in the troop and calls for the Amtal: a duel to the death, crysknife against crysknife, without a shield. Find him near Stilgar, in a sietch, and answer."]
-	quest.160E08873855F3CE.title: "The Amtal"
+	quest.160E08873855F3CE.quest_desc: ["詹米斯不承认你是队伍中的一员，要求进行阿姆塔尔：一场不用护盾、克里斯刀对克里斯刀的生死决斗。到西奇里，在斯第尔格身边找到他，应战吧。"]
+	quest.160E08873855F3CE.title: "阿姆塔尔"
 	quest.1721A481F93857B2.quest_desc: ["王座的代价以香料支付。送上贡品，账目务必干净。"]
 	quest.1721A481F93857B2.title: "皇帝的份额"
 	quest.189AD24EA550F7FD.quest_desc: ["还有人与你一同从天而降。在残骸附近的露天处放置营火，夜里在旁边停留三十秒。"]
@@ -104,26 +104,26 @@
 	quest.1AF0534C4DDCF9E8.title: "搜集的铁"
 	quest.1B34EE2F779A6FE8.quest_desc: ["在厄拉科斯，于入夜之初吃下一份香料口粮。随后五分钟内不要入睡，活下去，并凝视。"]
 	quest.1B34EE2F779A6FE8.title: "香料迷醉"
-	quest.1C55C24A2FE8EA76.quest_desc: ["The Baron wants to see you on Giedi Prime. Find him beside his officer, at the spaceport, and hear what he really expects from Arrakis."]
-	quest.1C55C24A2FE8EA76.title: "A Plan Within the Plan"
+	quest.1C55C24A2FE8EA76.quest_desc: ["男爵要在羯地主星见你。到太空港，在他的军官身旁找到他，听听他对厄拉科斯究竟有何指望。"]
+	quest.1C55C24A2FE8EA76.title: "计中之计"
 	quest.1C571F1A6C925D18.quest_desc: ["能挡住高速投射物，挡不住慢刀。切勿在激光附近开启。"]
 	quest.1C571F1A6C925D18.title: "霍尔茨曼护盾"
-	quest.1CC93565678715DC.quest_desc: ["Only the Guild crosses space, aboard its Heighliners. It now accepts your cargo in orbit: interstellar export is unlocked. The schematic lets you build the rocket engine of the shuttles that climb up to it (deployer on an engine frame)."]
-	quest.1CC93565678715DC.title: "Schematic: Guild License"
+	quest.1CC93565678715DC.quest_desc: ["只有公会能凭借远航机穿越太空。如今它愿意在轨道上接收你的货物：星际出口已解锁。凭这张图纸可以制造升空与之会合的穿梭机所用的火箭引擎（在引擎框架上安装机械手）。"]
+	quest.1CC93565678715DC.title: "图纸：公会许可证"
 	quest.1DECA7254C70170D.quest_desc: ["萨鲁萨·塞康达斯锻造了萨多卡，而你肩负着他们的颜色。制作科瑞诺家族的军旗。"]
 	quest.1DECA7254C70170D.title: "帝国旗帜"
-	quest.1E6E21707B191CDB.quest_desc: ["The old Master of Assassins is a captive of the Baron, who has poisoned him and gives him the antidote drop by drop. Do what he taught: count the enemy's eyes, then close them. Silence the archers of a Harkonnen camp."]
-	quest.1E6E21707B191CDB.title: "Thufir Hawat, Mentat"
+	quest.1E6E21707B191CDB.quest_desc: ["老刺客总管成了男爵的俘虏。男爵给他下了毒，又一滴一滴地喂他解药。照他教的做：先数清敌人的眼睛，再让它们闭上。让哈克南营地的弓箭手永远沉默。"]
+	quest.1E6E21707B191CDB.title: "门泰特瑟菲·哈瓦特"
 	quest.1F6A1C24986688C2.quest_desc: ["用 Create Aeronautics 组装扑翼机（蓝图见队伍之书）。一名驾驶员，一名乘客。"]
 	quest.1F6A1C24986688C2.title: "扑翼机"
 	quest.20EDC41CD8F85DAF.quest_desc: ["男爵的侄子想在羯地主星炫耀一场胜利。击倒阿崔迪营地的队长。"]
 	quest.20EDC41CD8F85DAF.title: "菲德-罗萨的战利品"
 	quest.22318B66A6B61D20.quest_desc: ["终极目标：不受任何王座控制的香料。帮助走私者在战争中达到100点影响力。"]
 	quest.22318B66A6B61D20.title: "人人向我们买货"
-	quest.22A5BE318EFC4AD5.quest_desc: ["A pack lies near the wreck that nobody dropped: a fremkit, with the ducal signet and a letter from Doctor Yueh. Open it when you are ready: the hunters are close behind. Hold, or flee into the desert like Paul and Jessica: the story goes on either way."]
-	quest.22A5BE318EFC4AD5.title: "The Night Arrakeen Fell"
-	quest.22D0E7757C13A35C.quest_desc: ["The Fremen call Glossu Rabban « Mudir Nahya », the Demon Ruler. The Baron lets him be hated: the worse the nephew, the sweeter the one who will replace him. Meanwhile, extort the spice, all of it."]
-	quest.22D0E7757C13A35C.title: "Rabban, the Beast"
+	quest.22A5BE318EFC4AD5.quest_desc: ["残骸旁放着一个包裹，并非谁不慎遗落：那是一套弗雷曼工具包，里面有公爵的印章戒指和岳医生的一封信。准备好了就打开它，追兵已近在身后。是坚守到底，还是像保罗和杰西卡那样逃进沙漠，故事都会继续。"]
+	quest.22A5BE318EFC4AD5.title: "阿拉肯陷落之夜"
+	quest.22D0E7757C13A35C.quest_desc: ["弗雷曼人称格洛苏·拉班为“穆迪尔·纳哈”，意即恶魔统治者。男爵任由他招人憎恨：侄子越恶毒，接替他的人就越讨人喜欢。在那之前，把香料榨出来，一点不剩。"]
+	quest.22D0E7757C13A35C.title: "野兽拉班"
 	quest.23D0C1DE685A4008.quest_desc: ["产量至上：即使沙虫到来，收割机也永不停歇。"]
 	quest.23D0C1DE685A4008.title: "男爵的收割机"
 	quest.25380D764051B8AB.quest_desc: ["男爵只要西奇安静，不问手段。到营地里猎杀敢死队。"]
@@ -162,8 +162,8 @@
 	quest.3000D969C4183DD9.title: "被夺的香料"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["全队在深漠中不靠任何墙壁度过整夜。若黎明时人人都活着，便勾选此项。"]
 	quest.31D8F4ED2DC1FAFE.title: "露宿之夜"
-	quest.33DB1A10198DB701.quest_desc: ["Last act. No ship crosses space without a Navigator, and no Navigator without spice. When the Smugglers reach 60 points of influence in the war, Staban gives you the place of a hidden cargo. Fetch it on Arrakis and bring it to the Guild agent within twenty minutes, with the Harkonnen patrols behind you."]
-	quest.33DB1A10198DB701.title: "The Navigator's Spice"
+	quest.33DB1A10198DB701.quest_desc: ["最终幕。没有领航员，任何飞船都无法穿越太空；没有香料，也就没有领航员。当走私者在战争中的影响力达到60点时，斯塔班会告诉你一批藏货的位置。到厄拉科斯取回它，在二十分钟内交给公会代理人，哈克南巡逻队会紧追在后。"]
+	quest.33DB1A10198DB701.title: "领航员的香料"
 	quest.341A8F633D394AB8.quest_desc: ["你们阵营的故事已经讲完。全队在基地集合，一起勾选。"]
 	quest.341A8F633D394AB8.title: "议事"
 	quest.348B242C56F9003D.quest_desc: ["公爵的一些士兵逃进了沙海。追杀他们营地里的长矛手。"]
@@ -172,20 +172,20 @@
 	quest.35335908BEAF13D9.title: "誓言：阿崔迪家族"
 	quest.368A167CC8FAEC64.quest_desc: ["完成五道命令。家族如今倚重你，对手也记住了你的名字。"]
 	quest.368A167CC8FAEC64.title: "得力臂膀"
-	quest.3777A45EDA08D365.quest_desc: ["Duncan had lived among the Fremen and won their respect. He died holding a door against the Sardaukar: nineteen of them fell before he did. Keep his promise of friendship: offer water to the Fremen."]
-	quest.3777A45EDA08D365.title: "The Promise of Duncan Idaho"
+	quest.3777A45EDA08D365.quest_desc: ["邓肯曾与弗雷曼人一起生活，赢得了他们的敬重。他为守住一扇门、抵挡萨多卡而死，倒下之前斩杀了十九人。替他守住那份友谊的诺言：向弗雷曼人献水。"]
+	quest.3777A45EDA08D365.title: "邓肯·艾德荷的诺言"
 	quest.39CF562036BCF985.quest_desc: ["终极目标：每座宫廷都有一位姐妹，并由她引导魁萨茨·哈德拉克。帮助姐妹会在战争中达到100点影响力。"]
 	quest.39CF562036BCF985.title: "每座王座背后的手"
 	quest.3AC9CBD833F8F361.quest_desc: ["姐妹会从不遗忘。用讲台和书架建一间小档案室。"]
 	quest.3AC9CBD833F8F361.title: "姐妹的记忆"
-	quest.3C07A87C090885C8.quest_desc: ["Hidden among the Fremen, Lady Jessica still teaches what the Sisterhood taught her: fear can be watched, endured and let go. Prepare a place to study."]
-	quest.3C07A87C090885C8.title: "The Lessons of Lady Jessica"
-	quest.3C16BA786A2E6E41.quest_desc: ["Duke Leto is dead. A few loyal men still hold a quarter of Arrakeen and refuse to lower the green and black banner. Raise the walls again with them."]
-	quest.3C16BA786A2E6E41.title: "The Last Loyal Men"
+	quest.3C07A87C090885C8.quest_desc: ["藏身于弗雷曼人之中的杰西卡夫人，仍在传授姐妹会教给她的东西：恐惧可以被凝视、被忍受，然后被放下。布置一处研习之所。"]
+	quest.3C07A87C090885C8.title: "杰西卡夫人的教诲"
+	quest.3C16BA786A2E6E41.quest_desc: ["雷托公爵死了。仍有几位忠臣守着阿拉肯的一角，不肯降下那面绿黑旗帜。与他们一起重新筑起城墙。"]
+	quest.3C16BA786A2E6E41.title: "最后的忠臣"
 	quest.3C1E1CC28FC13420.quest_desc: ["萨多卡从不毫无准备地示人。给你们的勇士穿上塑钢胸甲。"]
 	quest.3C1E1CC28FC13420.title: "军团铠甲"
-	quest.3D8FA5BB9B39D016.quest_desc: ["Last act. When the Sisterhood reaches 60 points of influence in the war, the Reverend Mother offers you the Water of Life, the bile of a drowned worm. Put your belongings away first: a wrong answer kills. Five times the poison will ask, and you will have eighteen seconds each time."]
-	quest.3D8FA5BB9B39D016.title: "The Water of Life"
+	quest.3D8FA5BB9B39D016.quest_desc: ["最终幕。当姐妹会在战争中的影响力达到60点时，圣母会向你递上生命之水，那是溺死沙虫的胆汁。先把随身物品收好：答错即死。毒药将发问五次，每次你只有十八秒。"]
+	quest.3D8FA5BB9B39D016.title: "生命之水"
 	quest.3E2678E1AD8799E1.quest_desc: ["把一批香料从帝国的清点下运出去，收钱。"]
 	quest.3E2678E1AD8799E1.title: "第一趟货"
 	quest.3EC145A33A0C4A61.quest_desc: ["完成五道命令。家族如今倚重你，对手也记住了你的名字。"]
@@ -214,8 +214,8 @@
 	quest.46C23584AD4D3127.title: "誓言：科瑞诺家族"
 	quest.4758DDA3355E1CB9.quest_desc: ["你的家族每天都会下达一道命令：补给或突袭。用 /dune_war 查看，并完成一道。"]
 	quest.4758DDA3355E1CB9.title: "第一道命令"
-	quest.4AA5E6285201C4B0.quest_desc: ["Last act. When House Harkonnen reaches 60 points of influence in the war, the Baron opens the arena in your honour. The gladiator is a soldier of the Atreides, and this time nobody drugged him. Win in front of the crowd: blades only, no shield."]
-	quest.4AA5E6285201C4B0.title: "The Arena of Giedi Prime"
+	quest.4AA5E6285201C4B0.quest_desc: ["最终幕。当哈克南家族在战争中的影响力达到60点时，男爵会为你开启竞技场。角斗士是一名阿崔迪士兵，而这一次没有人给他下药。在众人面前取胜：只用刀刃，不带护盾。"]
+	quest.4AA5E6285201C4B0.title: "羯地主星的竞技场"
 	quest.4BA1C86E8D1278FA.quest_desc: ["沙虫追随震动。击鼓器能把它从你身边引开。"]
 	quest.4BA1C86E8D1278FA.title: "击鼓器"
 	quest.4BBDF8B95D80CDBA.quest_desc: ["你的护卫舰坠毁在厄拉科斯。不要分散：在沙丘，人只能成群求生。捡起一些沙子来辨明方向。"]
@@ -252,34 +252,34 @@
 	quest.5221E0609FC927F2.title: "图纸：扑翼机"
 	quest.522E67C6FC49A3AF.quest_desc: ["让船长们看看鼓鼓的钱袋。他们只跟付得起钱的人走。"]
 	quest.522E67C6FC49A3AF.title: "秘密积蓄"
-	quest.524461CDE1B45518.quest_desc: ["They say Gurney Halleck got out alive with a handful of men. His lessons remain: a shield turns the quick thrust, so your blade must arrive patiently. Bring shield and sword."]
-	quest.524461CDE1B45518.title: "Gurney Halleck's Lessons"
+	quest.524461CDE1B45518.quest_desc: ["据说哥尼·哈莱克带着几名部下逃出生天。他的教诲仍在：护盾能弹开迅疾的刺击，所以你的刀刃必须耐心地递进去。带来护盾和剑。"]
+	quest.524461CDE1B45518.title: "哥尼·哈莱克的课"
 	quest.52EC49A887FDB1B3.quest_desc: ["六股势力争夺厄拉科斯。只能向其中一方宣誓：誓言开启它的故事，关闭其余。弗雷曼人、阿崔迪、哈克南、科瑞诺、走私者或贝尼·杰瑟里特。", "要立誓，请打开一个家族，勾选它的誓言，再点击奖励下方的旗帜。誓言不可更改。", "慢慢选：在你立誓之前，残骸附近没有什么能伤害你。"]
 	quest.52EC49A887FDB1B3.title: "六条道路"
 	quest.534BE495F6FD660B.quest_desc: ["乘坐前往厄拉科斯的免费飞船：点击聊天栏中的按钮，或在公会柜台询问。可以立刻出发，也可以先四处看看。已经在厄拉科斯安家的队友可以接纳你。"]
 	quest.534BE495F6FD660B.title: "前往厄拉科斯的飞船"
-	quest.54F1CDF697D42CEB.quest_desc: ["On the night Arrakeen fell, legions of Sardaukar fought in Harkonnen livery. The disguise fools nobody in the sietches. Find a Corrino camp, cut down the guard and their commander."]
-	quest.54F1CDF697D42CEB.title: "The Emperor's Terror"
+	quest.54F1CDF697D42CEB.quest_desc: ["阿拉肯陷落之夜，萨多卡军团身穿哈克南军服作战。这身伪装在西奇里骗不了任何人。找到一处科瑞诺营地，斩杀守卫和他们的指挥官。"]
+	quest.54F1CDF697D42CEB.title: "皇帝的恐怖"
 	quest.551480956109B486.quest_desc: ["加入帝国的其他世界。"]
 	quest.551480956109B486.title: "漫漫长途"
 	quest.55E77C75731F3640.quest_desc: ["乘坐前往厄拉科斯的免费飞船：点击聊天栏中的按钮，或在公会柜台询问。可以立刻出发，也可以先四处看看。已经在厄拉科斯安家的队友可以接纳你。"]
 	quest.55E77C75731F3640.title: "前往厄拉科斯的飞船"
 	quest.56D5645128D2468B.quest_desc: ["护使团比你先到过这里。在你降落的站点中，查看讲台、制图台和酿造台。"]
 	quest.56D5645128D2468B.title: "站点中的三个记号"
-	quest.5826790906A50705.quest_desc: ["Liet-Kynes, Imperial Planetologist and Judge of the Change, was left in the desert without water by the Harkonnen, and died over a pre-spice mass. His dream outlives him: windtraps, planted dunes, water hidden in the sietch basins."]
-	quest.5826790906A50705.title: "Kynes' Dream"
+	quest.5826790906A50705.quest_desc: ["列特-凯恩斯，帝国行星生态学家兼移交监督官，被哈克南人丢在沙漠里，滴水不留，最终死于一次香料菌团喷发。他的梦想却比他活得更久：捕风器、种上草木的沙丘、藏在西奇水池里的水。"]
+	quest.5826790906A50705.title: "凯恩斯之梦"
 	quest.5A3C71E94D0B8F26.quest_desc: ["在燃烧器上方用气囊围成密闭空间，并接上油门拉杆。智能螺旋桨只向上推：要前进，需要由引擎带动的安山岩螺旋桨。", "用强力胶粘住所有部分：没粘住的会留在地面。先站上甲板，再拉动组装器的拉杆。", "缓慢加大油门，小心平顶山。降落时逐步减小：一下子关掉，飞船会坠落。"]
 	quest.5A3C71E94D0B8F26.title: "首次飞行"
-	quest.5A3F4508B22A5FD9.quest_desc: ["Speak to the Reverend Mother, behind the Guild counter of the Wallach IX spaceport."]
-	quest.5A3F4508B22A5FD9.title: "The Word of the Sisterhood"
+	quest.5A3F4508B22A5FD9.quest_desc: ["在瓦拉赫九号太空港，与公会柜台后面的圣母交谈。"]
+	quest.5A3F4508B22A5FD9.title: "姐妹会的话语"
 	quest.5A4591F8A987D04A.quest_desc: ["哈克南像猎兽一样猎杀弗雷曼人。找到他们的军营，趁夜打击士兵。"]
 	quest.5A4591F8A987D04A.title: "突袭哈克南"
 	quest.5A6784D946DCEEBC.quest_desc: ["把贡赋送往哈克南的黑暗星球。男爵会奖赏送货的人。"]
 	quest.5A6784D946DCEEBC.title: "羯地主星"
-	quest.5B3D085C40627C77.quest_desc: ["Count Hasimir Fenring governed Arrakis between two Houses, and knows what the Emperor would rather forget. He stands beside the Bashar at the spaceport of Kaitain. Listen to what he does not say."]
-	quest.5B3D085C40627C77.title: "The Emperor's Friend"
-	quest.5E81A6EE935A80FF.quest_desc: ["The Reverend Mother who put Paul Atreides to the test of the gom jabbar wants to judge you in turn. Speak to her on Wallach IX."]
-	quest.5E81A6EE935A80FF.title: "Gaius Helen Mohiam"
+	quest.5B3D085C40627C77.quest_desc: ["哈西米尔·芬伦伯爵曾在两大家族交替之际治理厄拉科斯，知道皇帝宁愿忘掉的事情。他正站在凯坦太空港的巴夏身旁。仔细听他没有说出口的话。"]
+	quest.5B3D085C40627C77.title: "皇帝的挚友"
+	quest.5E81A6EE935A80FF.quest_desc: ["当年让保罗·阿崔迪接受戈姆刺考验的圣母，如今想亲自掂量你。到瓦拉赫九号与她交谈。"]
+	quest.5E81A6EE935A80FF.title: "盖乌斯·海伦·莫希阿姆"
 	quest.5EC0F7929B428790.quest_desc: ["你的家族每天都会下达一道命令：补给或突袭。用 /dune_war 查看，并完成一道。"]
 	quest.5EC0F7929B428790.title: "第一道命令"
 	quest.602E083BF31E7A25.quest_desc: ["香料为整个帝国提供动力。三份香料加一块煤，在加热的搅拌器中可制成四份。商队出售烈焰人燃烧室。"]
@@ -290,14 +290,14 @@
 	quest.623632696D95576A.title: "杜菲·哈瓦特"
 	quest.63857FF6B1E52720.quest_desc: ["难度：2/5，普通", "优势：开局就有手枪；皇帝的商队", "劣势：弗雷曼人、阿崔迪和走私者都是你的敌人", "你的家族：开局有铁、煤和塑钢；多2颗心；更怕热和口渴，沙虫更早听见你", "适合：喜欢战斗的玩家", "", "弗拉基米尔·哈克南男爵不惜一切代价想夺回厄拉科斯及其香料。弗雷曼人会憎恨你（-50）：他们的商队将不再前来。"]
 	quest.63857FF6B1E52720.title: "誓言：哈克南家族"
-	quest.648D47A06BC0E10A.quest_desc: ["On Wallach IX stands the Mother School, where every Sister learns to command her body, then her voice, then others. Check this off once the team has gathered somewhere quiet to hear the task."]
-	quest.648D47A06BC0E10A.title: "The Mother School"
+	quest.648D47A06BC0E10A.quest_desc: ["瓦拉赫九号上矗立着圣母学校。每一位姐妹都在那里学习掌控自己的身体，然后是自己的声音，最后是他人。待队伍聚到僻静处听取任务后，勾选此项。"]
+	quest.648D47A06BC0E10A.title: "圣母学校"
 	quest.654A7FD5B9305082.quest_desc: ["终极目标：为雷托伸张正义，与人民共治厄拉科斯。帮助阿崔迪家族在战争中达到100点影响力。"]
 	quest.654A7FD5B9305082.title: "重振家名"
 	quest.667B754B2A705B5C.quest_desc: ["近身用刀，其余用毛拉手枪。买卖总有翻脸的时候。"]
 	quest.667B754B2A705B5C.title: "刀枪不离身"
-	quest.66979308700560C5.quest_desc: ["Staban Tuek hires no one he has not looked in the eye. Go and introduce yourself at the spaceport of Arrakis."]
-	quest.66979308700560C5.title: "The Son of Esmar"
+	quest.66979308700560C5.quest_desc: ["斯塔班·图克从不雇用没有当面看过眼睛的人。到厄拉科斯太空港去自报家门。"]
+	quest.66979308700560C5.title: "埃斯马之子"
 	quest.682A4B7EEDB8BAF0.quest_desc: ["伊勒琅公主之道：给沙漠民众送水，记下所学。二选其一。"]
 	quest.682A4B7EEDB8BAF0.title: "无声的仁慈"
 	quest.68FBCADA972C3C58.quest_desc: ["可重复。交付香料，等男爵抽走他那份后以索拉里结账。"]
@@ -306,8 +306,8 @@
 	quest.6968BE64830C5B6D.title: "白色地层"
 	quest.6A05E5321C3EEB75.quest_desc: ["可重复。向西奇交付八个储水壶，换取索拉里和声望。"]
 	quest.6A05E5321C3EEB75.title: "契约：为西奇送水"
-	quest.6A6B31FE0A4075C8.quest_desc: ["Mohiam stands behind the throne of Shaddam IV and hears every lie told before it. Return to Kaitain through the spaceport and report what Arrakis hides."]
-	quest.6A6B31FE0A4075C8.title: "The Truthsayer"
+	quest.6A6B31FE0A4075C8.quest_desc: ["莫希阿姆站在沙达姆四世的王座之后，听得出御前的每一句谎言。经太空港返回凯坦，禀报厄拉科斯隐藏着什么。"]
+	quest.6A6B31FE0A4075C8.title: "真言师"
 	quest.6B54F8183AA8A2CA.quest_desc: ["解锁切割轮与钻头轴承（在钻头或机械轴承上使用部署器）。夺取采集机也能得到它。"]
 	quest.6B54F8183AA8A2CA.title: "图纸：收割机"
 	quest.6BA6F925F3DA7668.quest_desc: ["放下队伍的第一个箱子。这里就是你们的基地：储存水、铁和香料，围绕它建造。"]
@@ -326,8 +326,8 @@
 	quest.700B4778008F7649.title: "升水壶"
 	quest.705CC09B61AC2615.quest_desc: ["男爵要的是账目，不是借口。从太空港返回羯地主星，并带回供压机使用的煤。"]
 	quest.705CC09B61AC2615.title: "向羯地主星汇报"
-	quest.713ABFDFE87F8EA6.quest_desc: ["Esmar Tuek was killed the night Arrakeen fell. His son Staban leads the smugglers now, with the same trade: water, discretion, and no quarrel with anyone who pays. Start your own cache: barrels, out of sight."]
-	quest.713ABFDFE87F8EA6.title: "Tuek's Terms"
+	quest.713ABFDFE87F8EA6.quest_desc: ["埃斯马·图克在阿拉肯陷落之夜被杀。如今由他的儿子斯塔班率领走私者，生意照旧：水、守口如瓶，不与任何付钱的人结怨。先建起你自己的藏货点：几只木桶，藏在看不见的地方。"]
+	quest.713ABFDFE87F8EA6.title: "图克的条件"
 	quest.71414565686EA83E.quest_desc: ["沙达姆之道：趁敢死队还不知道自己的力量时将其击溃。二选其一。"]
 	quest.71414565686EA83E.title: "铁令"
 	quest.7195BBF3993FE80E.quest_desc: ["你的家族每天都会下达一道命令：补给或突袭。用 /dune_war 查看，并完成一道。"]
@@ -336,8 +336,8 @@
 	quest.71FB8C94ECAB12CA.title: "侦察"
 	quest.725A56BBAD98EFCF.quest_desc: ["双座，带后备箱：潜行并右键打开。潜行并空手击打无人的停放载具即可收起。"]
 	quest.725A56BBAD98EFCF.title: "沙丘越野车"
-	quest.736808AB58194CBD.quest_desc: ["Caladan has a new master: the Emperor gave it to Count Fenring, who rules it from afar. The hills have not changed. Fly back through the spaceport and bring saplings home to Arrakis."]
-	quest.736808AB58194CBD.title: "Green Hills of Caladan"
+	quest.736808AB58194CBD.quest_desc: ["卡拉丹有了新主人：皇帝把它赐给了芬伦伯爵，伯爵在远方遥领。青山依旧。经太空港飞回去，把树苗带回厄拉科斯。"]
+	quest.736808AB58194CBD.title: "卡拉丹的青山"
 	quest.7369394739AAADDE.quest_desc: ["你的家族每天都会下达一道命令：补给或突袭。用 /dune_war 查看，并完成一道。"]
 	quest.7369394739AAADDE.title: "第一道命令"
 	quest.7430BDEA390E016B.quest_desc: ["帝国的金属。矿石需要集体精炼，耗时不短。"]
@@ -352,16 +352,16 @@
 	quest.778CD27F3238C65D.title: "得力臂膀"
 	quest.7797C6A7EF09050C.quest_desc: ["配得上大家族的配额：收割机、运载机，以及全队出动到沙地上。"]
 	quest.7797C6A7EF09050C.title: "大车队"
-	quest.77C06F25524262ED.quest_desc: ["Last act. When House Atreides reaches 60 points of influence in the war, Feyd-Rautha, heir of the Baron, answers the call of kanly. Speak to the officer in the hall of Arrakeen and fight him: one ring, blades only, no shield. Beware of the poisoned spur at his hip."]
-	quest.77C06F25524262ED.title: "Kanly"
+	quest.77C06F25524262ED.quest_desc: ["最终幕。当阿崔迪家族在战争中的影响力达到60点时，男爵的继承人菲德-罗萨会应下坎利的召唤。去阿拉肯大厅与军官交谈，然后与他决斗：一个圆圈，只用刀刃，不带护盾。当心他腰间的毒刺。"]
+	quest.77C06F25524262ED.title: "坎利"
 	quest.783D684761EC5511.quest_desc: ["夏胡鲁的证明。商队有时带着沙虫牙齿：留意他们的货物，买一颗。"]
 	quest.783D684761EC5511.title: "沙虫之牙"
 	quest.78DC9B6156FDF7CD.quest_desc: ["哈克南的采集机正在替你装满货舱。等货物增多，击倒队长，在沙虫到来前带着香料离开。"]
 	quest.78DC9B6156FDF7CD.title: "无主之货"
 	quest.794853A4E5854B35.quest_desc: ["香料喷发总会引来沙虫。一名望风，几名采集，在它到来之前撤离。首次收获会开放公会前往其他世界的航程。"]
 	quest.794853A4E5854B35.title: "首次收获"
-	quest.796F2F3377672667.quest_desc: ["They escaped in an ornithopter, straight into a storm where nobody dared to follow. Take the same road: fly into the deep desert and join the Fremen."]
-	quest.796F2F3377672667.title: "The Road of Paul and Jessica"
+	quest.796F2F3377672667.quest_desc: ["他们乘扑翼机逃脱，径直冲进一场无人敢追的风暴。走同一条路吧：飞向深漠，加入弗雷曼人。"]
+	quest.796F2F3377672667.title: "保罗与杰西卡之路"
 	quest.7A9E5264B3593AC9.quest_desc: ["圣刃，取自夏胡鲁的牙。弗雷曼人的利刃一旦出鞘，必须尝到生命才能归鞘。"]
 	quest.7A9E5264B3593AC9.title: "克里斯刀首"
 	quest.7BD3689460133B1C.quest_desc: ["水和指南针：没人能毫无准备地启程。公会只运送持有许可的人。"]
@@ -457,20 +457,20 @@
 	reward.7A09675FEBD7F25B.title: "誓言：弗雷曼人"
 	reward.7A74E1CE1176EC1A.title: "贝尼·杰瑟里特姐妹会 +10 (声望)"
 	reward.7B855EDD9415A4BE.title: "科瑞诺家族 +3 (声望)"
-	task.135CB4E0497BBBD8.title: "Speak to Staban Tuek"
-	task.14E998C2C7C4F3F2.title: "Plant a mesquite and defend it"
-	task.168A0BF8D86057E7.title: "Speak to Count Fenring on Kaitain"
-	task.1A28C1E66CA56983.title: "Win in the arena"
-	task.1B0AE04D39B68525.title: "Find Gurney Halleck among the smugglers"
-	task.313E24E77CE092A0.title: "Open the fremkit and live through the night"
+	task.135CB4E0497BBBD8.title: "与斯塔班·图克交谈"
+	task.14E998C2C7C4F3F2.title: "种下牧豆树并守护它"
+	task.168A0BF8D86057E7.title: "在凯坦与芬伦伯爵交谈"
+	task.1A28C1E66CA56983.title: "在竞技场中取胜"
+	task.1B0AE04D39B68525.title: "在走私者中找到哥尼·哈莱克"
+	task.313E24E77CE092A0.title: "打开弗雷曼工具包，熬过这一夜"
 	task.3AC52B1D6173F90E.title: "骑乘沙虫 300 格"
-	task.4026D8CDC606367A.title: "Win the Amtal against Jamis"
-	task.413E20204EF7D4A3.title: "Survive the spice agony"
-	task.4820D19430DB1FDA.title: "Speak to the Reverend Mother Mohiam"
-	task.4DEA36C96A7DA594.title: "Buy five votes in the Landsraad"
+	task.4026D8CDC606367A.title: "在阿姆塔尔中战胜詹米斯"
+	task.413E20204EF7D4A3.title: "熬过香料之痛"
+	task.4820D19430DB1FDA.title: "与圣母莫希阿姆交谈"
+	task.4DEA36C96A7DA594.title: "在兰斯拉德买下五张选票"
 	task.5B1D7E0A94C2F368.title: "运送一个密封货箱"
 	task.5C0E9A7714D2B863.title: "深漠守望者"
-	task.67576F60144E963D.title: "Speak to the Baron on Giedi Prime"
-	task.6892E031233F9C8E.title: "Defeat Feyd-Rautha in a duel"
-	task.74A8D8C5E5097730.title: "Bring the hidden cargo to the Guild"
+	task.67576F60144E963D.title: "在羯地主星与男爵交谈"
+	task.6892E031233F9C8E.title: "在决斗中击败菲德-罗萨"
+	task.74A8D8C5E5097730.title: "把藏匿的货物交给公会"
 }

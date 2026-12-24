@@ -225,8 +225,8 @@
   "配得上大家族的配额：收割机、运载机，以及全队出动到沙地上。"
  ],
  "c06/s_guild": [
-  "Schematic: Guild License",
-  "Only the Guild crosses space, aboard its Heighliners. It now accepts your cargo in orbit: interstellar export is unlocked. The schematic lets you build the rocket engine of the shuttles that climb up to it (deployer on an engine frame)."
+  "图纸：公会许可证",
+  "只有公会能凭借远航机穿越太空。如今它愿意在轨道上接收你的货物：星际出口已解锁。凭这张图纸可以制造升空与之会合的穿梭机所用的火箭引擎（在引擎框架上安装机械手）。"
  ],
  "c06/export": [
   "星际出口",
@@ -259,12 +259,12 @@
  ],
  "cf_fremen/ride/task": "骑乘沙虫 300 格",
  "cf_fremen/sardaukar": [
-  "The Emperor's Terror",
-  "On the night Arrakeen fell, legions of Sardaukar fought in Harkonnen livery. The disguise fools nobody in the sietches. Find a Corrino camp, cut down the guard and their commander."
+  "皇帝的恐怖",
+  "阿拉肯陷落之夜，萨多卡军团身穿哈克南军服作战。这身伪装在西奇里骗不了任何人。找到一处科瑞诺营地，斩杀守卫和他们的指挥官。"
  ],
  "cf_fremen/kynes": [
-  "Kynes' Dream",
-  "Liet-Kynes, Imperial Planetologist and Judge of the Change, was left in the desert without water by the Harkonnen, and died over a pre-spice mass. His dream outlives him: windtraps, planted dunes, water hidden in the sietch basins."
+  "凯恩斯之梦",
+  "列特-凯恩斯，帝国行星生态学家兼移交监督官，被哈克南人丢在沙漠里，滴水不留，最终死于一次香料菌团喷发。他的梦想却比他活得更久：捕风器、种上草木的沙丘、藏在西奇水池里的水。"
  ],
  "cf_fremen/muaddib": [
   "乌苏尔，穆阿迪布",
@@ -280,32 +280,32 @@
  ],
  "cf_atreides": "阿崔迪：毒化的封地",
  "cf_atreides/arrakeen": [
-  "The Last Loyal Men",
-  "Duke Leto is dead. A few loyal men still hold a quarter of Arrakeen and refuse to lower the green and black banner. Raise the walls again with them."
+  "最后的忠臣",
+  "雷托公爵死了。仍有几位忠臣守着阿拉肯的一角，不肯降下那面绿黑旗帜。与他们一起重新筑起城墙。"
  ],
  "cf_atreides/gurney": [
-  "Gurney Halleck's Lessons",
-  "They say Gurney Halleck got out alive with a handful of men. His lessons remain: a shield turns the quick thrust, so your blade must arrive patiently. Bring shield and sword."
+  "哥尼·哈莱克的课",
+  "据说哥尼·哈莱克带着几名部下逃出生天。他的教诲仍在：护盾能弹开迅疾的刺击，所以你的刀刃必须耐心地递进去。带来护盾和剑。"
  ],
  "cf_atreides/hawat": [
-  "Thufir Hawat, Mentat",
-  "The old Master of Assassins is a captive of the Baron, who has poisoned him and gives him the antidote drop by drop. Do what he taught: count the enemy's eyes, then close them. Silence the archers of a Harkonnen camp."
+  "门泰特瑟菲·哈瓦特",
+  "老刺客总管成了男爵的俘虏。男爵给他下了毒，又一滴一滴地喂他解药。照他教的做：先数清敌人的眼睛，再让它们闭上。让哈克南营地的弓箭手永远沉默。"
  ],
  "cf_atreides/duncan": [
-  "The Promise of Duncan Idaho",
-  "Duncan had lived among the Fremen and won their respect. He died holding a door against the Sardaukar: nineteen of them fell before he did. Keep his promise of friendship: offer water to the Fremen."
+  "邓肯·艾德荷的诺言",
+  "邓肯曾与弗雷曼人一起生活，赢得了他们的敬重。他为守住一扇门、抵挡萨多卡而死，倒下之前斩杀了十九人。替他守住那份友谊的诺言：向弗雷曼人献水。"
  ],
  "cf_atreides/yueh": [
-  "Yueh's Price",
-  "Doctor Yueh lowered the shields of the house to learn the fate of his wife Wanna. The Baron paid him with a blade. Those who came through the open door were Harkonnen troopers, and Sardaukar in borrowed livery. Break both."
+  "岳医生的代价",
+  "岳医生为了得知妻子瓦娜的下落，关闭了府邸的护盾。男爵用一把刀付了他的报酬。从敞开的大门涌进来的，是哈克南士兵和披着借来军服的萨多卡。把他们一并击溃。"
  ],
  "cf_atreides/litany": [
-  "The Lessons of Lady Jessica",
-  "Hidden among the Fremen, Lady Jessica still teaches what the Sisterhood taught her: fear can be watched, endured and let go. Prepare a place to study."
+  "杰西卡夫人的教诲",
+  "藏身于弗雷曼人之中的杰西卡夫人，仍在传授姐妹会教给她的东西：恐惧可以被凝视、被忍受，然后被放下。布置一处研习之所。"
  ],
  "cf_atreides/orni": [
-  "The Road of Paul and Jessica",
-  "They escaped in an ornithopter, straight into a storm where nobody dared to follow. Take the same road: fly into the deep desert and join the Fremen."
+  "保罗与杰西卡之路",
+  "他们乘扑翼机逃脱，径直冲进一场无人敢追的风暴。走同一条路吧：飞向深漠，加入弗雷曼人。"
  ],
  "cf_atreides/allies": [
   "沙漠力量",
@@ -325,12 +325,12 @@
  ],
  "cf_harkonnen": "哈克南：男爵之拳",
  "cf_harkonnen/carthag": [
-  "Carthag",
-  "The Atreides are broken and Carthag is the seat of Arrakis once more. Build it up again: iron, iron, and more iron."
+  "卡塔格",
+  "阿崔迪已经垮台，卡塔格再次成为厄拉科斯的首府。把它重新建起来：铁，铁，还是铁。"
  ],
  "cf_harkonnen/rabban": [
-  "Rabban, the Beast",
-  "The Fremen call Glossu Rabban « Mudir Nahya », the Demon Ruler. The Baron lets him be hated: the worse the nephew, the sweeter the one who will replace him. Meanwhile, extort the spice, all of it."
+  "野兽拉班",
+  "弗雷曼人称格洛苏·拉班为“穆迪尔·纳哈”，意即恶魔统治者。男爵任由他招人憎恨：侄子越恶毒，接替他的人就越讨人喜欢。在那之前，把香料榨出来，一点不剩。"
  ],
  "cf_harkonnen/piter": [
   "杜菲·哈瓦特",
@@ -399,8 +399,8 @@
  ],
  "cf_smugglers": "走私者：水与沉默",
  "cf_smugglers/tuek": [
-  "Tuek's Terms",
-  "Esmar Tuek was killed the night Arrakeen fell. His son Staban leads the smugglers now, with the same trade: water, discretion, and no quarrel with anyone who pays. Start your own cache: barrels, out of sight."
+  "图克的条件",
+  "埃斯马·图克在阿拉肯陷落之夜被杀。如今由他的儿子斯塔班率领走私者，生意照旧：水、守口如瓶，不与任何付钱的人结怨。先建起你自己的藏货点：几只木桶，藏在看不见的地方。"
  ],
  "cf_smugglers/run": [
   "第一趟货",
@@ -441,8 +441,8 @@
  "cf_smugglers/crate/task": "运送一个密封货箱",
  "cf_bene_gesserit": "贝尼·杰瑟里特：漫长的计划",
  "cf_bene_gesserit/chapter": [
-  "The Mother School",
-  "On Wallach IX stands the Mother School, where every Sister learns to command her body, then her voice, then others. Check this off once the team has gathered somewhere quiet to hear the task."
+  "圣母学校",
+  "瓦拉赫九号上矗立着圣母学校。每一位姐妹都在那里学习掌控自己的身体，然后是自己的声音，最后是他人。待队伍聚到僻静处听取任务后，勾选此项。"
  ],
  "cf_bene_gesserit/litany": [
   "姐妹的记忆",
@@ -469,8 +469,8 @@
   "以爱对抗育种计划：站在沙漠民众一边，给他们水。二选其一。"
  ],
  "cf_bene_gesserit/agony": [
-  "Preparing for the Agony",
-  "To become a Reverend Mother, a Sister drinks a poison and changes it within herself. Many do not wake. Prepare your body for it: bring a great weight of spice."
+  "为香料之痛做准备",
+  "要成为圣母，姐妹须饮下毒药，并在体内将其转化。许多人再也没有醒来。让你的身体做好准备：带来大量香料。"
  ],
  "cf_bene_gesserit/contract": [
   "契约：圣母的差事",
@@ -598,16 +598,16 @@
   "乘坐前往厄拉科斯的免费飞船：点击聊天栏中的按钮，或在公会柜台询问。可以立刻出发，也可以先四处看看。已经在厄拉科斯安家的队友可以接纳你。"
  ],
  "c00h/bene_gesserit_meet": [
-  "The Word of the Sisterhood",
-  "Speak to the Reverend Mother, behind the Guild counter of the Wallach IX spaceport."
+  "姐妹会的话语",
+  "在瓦拉赫九号太空港，与公会柜台后面的圣母交谈。"
  ],
  "c00h/bene_gesserit_ship": [
   "前往厄拉科斯的飞船",
   "乘坐前往厄拉科斯的免费飞船：点击聊天栏中的按钮，或在公会柜台询问。可以立刻出发，也可以先四处看看。已经在厄拉科斯安家的队友可以接纳你。"
  ],
  "cf_atreides/home": [
-  "Green Hills of Caladan",
-  "Caladan has a new master: the Emperor gave it to Count Fenring, who rules it from afar. The hills have not changed. Fly back through the spaceport and bring saplings home to Arrakis."
+  "卡拉丹的青山",
+  "卡拉丹有了新主人：皇帝把它赐给了芬伦伯爵，伯爵在远方遥领。青山依旧。经太空港飞回去，把树苗带回厄拉科斯。"
  ],
  "cf_atreides/harvester": [
   "被夺的香料",
@@ -646,8 +646,8 @@
   "哈克南的采集机正在替你装满货舱。等货物增多，击倒队长，在沙虫到来前带着香料离开。"
  ],
  "cf_bene_gesserit/truthsayer": [
-  "The Truthsayer",
-  "Mohiam stands behind the throne of Shaddam IV and hears every lie told before it. Return to Kaitain through the spaceport and report what Arrakis hides."
+  "真言师",
+  "莫希阿姆站在沙达姆四世的王座之后，听得出御前的每一句谎言。经太空港返回凯坦，禀报厄拉科斯隐藏着什么。"
  ],
  "cf_bene_gesserit/trance": [
   "香料迷醉",
@@ -746,68 +746,68 @@
   "护使团比你先到过这里。在你降落的站点中，查看讲台、制图台和酿造台。"
  ],
  "cf_fremen/amtal": [
-  "The Amtal",
-  "Jamis does not accept you in the troop and calls for the Amtal: a duel to the death, crysknife against crysknife, without a shield. Find him near Stilgar, in a sietch, and answer."
+  "阿姆塔尔",
+  "詹米斯不承认你是队伍中的一员，要求进行阿姆塔尔：一场不用护盾、克里斯刀对克里斯刀的生死决斗。到西奇里，在斯第尔格身边找到他，应战吧。"
  ],
- "cf_fremen/amtal/task": "Win the Amtal against Jamis",
+ "cf_fremen/amtal/task": "在阿姆塔尔中战胜詹米斯",
  "cf_fremen/last": [
-  "The First Green Land",
-  "Last act. When the Fremen reach 60 points of influence in the war, plant a mesquite sapling under the open sky of Arrakis and hold the ground around it. The Harkonnen and the Sardaukar will come for the tree. If it lives, the dream of Liet has begun."
+  "第一片绿土",
+  "最终幕。当弗雷曼人在战争中的影响力达到60点时，在厄拉科斯的露天之下种下一株牧豆树苗，并守住它周围的土地。哈克南人和萨多卡会冲着这棵树而来。只要它活下来，列特的梦想便已开始。"
  ],
- "cf_fremen/last/task": "Plant a mesquite and defend it",
+ "cf_fremen/last/task": "种下牧豆树并守护它",
  "cf_atreides/betrayal": [
-  "The Night Arrakeen Fell",
-  "A pack lies near the wreck that nobody dropped: a fremkit, with the ducal signet and a letter from Doctor Yueh. Open it when you are ready: the hunters are close behind. Hold, or flee into the desert like Paul and Jessica: the story goes on either way."
+  "阿拉肯陷落之夜",
+  "残骸旁放着一个包裹，并非谁不慎遗落：那是一套弗雷曼工具包，里面有公爵的印章戒指和岳医生的一封信。准备好了就打开它，追兵已近在身后。是坚守到底，还是像保罗和杰西卡那样逃进沙漠，故事都会继续。"
  ],
- "cf_atreides/betrayal/task": "Open the fremkit and live through the night",
+ "cf_atreides/betrayal/task": "打开弗雷曼工具包，熬过这一夜",
  "cf_atreides/halleck": [
-  "The Troubadour Warrior",
-  "Gurney found shelter with the smugglers of Staban Tuek, and waits there for his revenge on Rabban. Look for the man with the inkvine scar and the baliset beside the smuggler chief, at the spaceport of Arrakis."
+  "吟游武士",
+  "哥尼投奔了斯塔班·图克手下的走私者，在那里等待向拉班复仇的时机。到厄拉科斯太空港，在走私者首领身旁寻找那个脸上带着墨藤鞭痕、怀抱巴利斯琴的男人。"
  ],
- "cf_atreides/halleck/task": "Find Gurney Halleck among the smugglers",
+ "cf_atreides/halleck/task": "在走私者中找到哥尼·哈莱克",
  "cf_atreides/last": [
-  "Kanly",
-  "Last act. When House Atreides reaches 60 points of influence in the war, Feyd-Rautha, heir of the Baron, answers the call of kanly. Speak to the officer in the hall of Arrakeen and fight him: one ring, blades only, no shield. Beware of the poisoned spur at his hip."
+  "坎利",
+  "最终幕。当阿崔迪家族在战争中的影响力达到60点时，男爵的继承人菲德-罗萨会应下坎利的召唤。去阿拉肯大厅与军官交谈，然后与他决斗：一个圆圈，只用刀刃，不带护盾。当心他腰间的毒刺。"
  ],
- "cf_atreides/last/task": "Defeat Feyd-Rautha in a duel",
+ "cf_atreides/last/task": "在决斗中击败菲德-罗萨",
  "cf_harkonnen/baron": [
-  "A Plan Within the Plan",
-  "The Baron wants to see you on Giedi Prime. Find him beside his officer, at the spaceport, and hear what he really expects from Arrakis."
+  "计中之计",
+  "男爵要在羯地主星见你。到太空港，在他的军官身旁找到他，听听他对厄拉科斯究竟有何指望。"
  ],
- "cf_harkonnen/baron/task": "Speak to the Baron on Giedi Prime",
+ "cf_harkonnen/baron/task": "在羯地主星与男爵交谈",
  "cf_harkonnen/last": [
-  "The Arena of Giedi Prime",
-  "Last act. When House Harkonnen reaches 60 points of influence in the war, the Baron opens the arena in your honour. The gladiator is a soldier of the Atreides, and this time nobody drugged him. Win in front of the crowd: blades only, no shield."
+  "羯地主星的竞技场",
+  "最终幕。当哈克南家族在战争中的影响力达到60点时，男爵会为你开启竞技场。角斗士是一名阿崔迪士兵，而这一次没有人给他下药。在众人面前取胜：只用刀刃，不带护盾。"
  ],
- "cf_harkonnen/last/task": "Win in the arena",
+ "cf_harkonnen/last/task": "在竞技场中取胜",
  "cf_corrino/fenring": [
-  "The Emperor's Friend",
-  "Count Hasimir Fenring governed Arrakis between two Houses, and knows what the Emperor would rather forget. He stands beside the Bashar at the spaceport of Kaitain. Listen to what he does not say."
+  "皇帝的挚友",
+  "哈西米尔·芬伦伯爵曾在两大家族交替之际治理厄拉科斯，知道皇帝宁愿忘掉的事情。他正站在凯坦太空港的巴夏身旁。仔细听他没有说出口的话。"
  ],
- "cf_corrino/fenring/task": "Speak to Count Fenring on Kaitain",
+ "cf_corrino/fenring/task": "在凯坦与芬伦伯爵交谈",
  "cf_corrino/last": [
-  "The Price of Silence",
-  "Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay."
+  "沉默的价码",
+  "最终幕。各大家族怀疑是萨多卡毁灭了阿崔迪。当科瑞诺家族在战争中的影响力达到60点时，芬伦伯爵会在兰斯拉德逐一收买各家族的选票。给他送去香料或索拉里：共五票，一票比一票贵，全家族可以共同出资。"
  ],
- "cf_corrino/last/task": "Buy five votes in the Landsraad",
+ "cf_corrino/last/task": "在兰斯拉德买下五张选票",
  "cf_smugglers/staban": [
-  "The Son of Esmar",
-  "Staban Tuek hires no one he has not looked in the eye. Go and introduce yourself at the spaceport of Arrakis."
+  "埃斯马之子",
+  "斯塔班·图克从不雇用没有当面看过眼睛的人。到厄拉科斯太空港去自报家门。"
  ],
- "cf_smugglers/staban/task": "Speak to Staban Tuek",
+ "cf_smugglers/staban/task": "与斯塔班·图克交谈",
  "cf_smugglers/last": [
-  "The Navigator's Spice",
-  "Last act. No ship crosses space without a Navigator, and no Navigator without spice. When the Smugglers reach 60 points of influence in the war, Staban gives you the place of a hidden cargo. Fetch it on Arrakis and bring it to the Guild agent within twenty minutes, with the Harkonnen patrols behind you."
+  "领航员的香料",
+  "最终幕。没有领航员，任何飞船都无法穿越太空；没有香料，也就没有领航员。当走私者在战争中的影响力达到60点时，斯塔班会告诉你一批藏货的位置。到厄拉科斯取回它，在二十分钟内交给公会代理人，哈克南巡逻队会紧追在后。"
  ],
- "cf_smugglers/last/task": "Bring the hidden cargo to the Guild",
+ "cf_smugglers/last/task": "把藏匿的货物交给公会",
  "cf_bene_gesserit/mohiam": [
-  "Gaius Helen Mohiam",
-  "The Reverend Mother who put Paul Atreides to the test of the gom jabbar wants to judge you in turn. Speak to her on Wallach IX."
+  "盖乌斯·海伦·莫希阿姆",
+  "当年让保罗·阿崔迪接受戈姆刺考验的圣母，如今想亲自掂量你。到瓦拉赫九号与她交谈。"
  ],
- "cf_bene_gesserit/mohiam/task": "Speak to the Reverend Mother Mohiam",
+ "cf_bene_gesserit/mohiam/task": "与圣母莫希阿姆交谈",
  "cf_bene_gesserit/last": [
-  "The Water of Life",
-  "Last act. When the Sisterhood reaches 60 points of influence in the war, the Reverend Mother offers you the Water of Life, the bile of a drowned worm. Put your belongings away first: a wrong answer kills. Five times the poison will ask, and you will have eighteen seconds each time."
+  "生命之水",
+  "最终幕。当姐妹会在战争中的影响力达到60点时，圣母会向你递上生命之水，那是溺死沙虫的胆汁。先把随身物品收好：答错即死。毒药将发问五次，每次你只有十八秒。"
  ],
- "cf_bene_gesserit/last/task": "Survive the spice agony"
+ "cf_bene_gesserit/last/task": "熬过香料之痛"
 }

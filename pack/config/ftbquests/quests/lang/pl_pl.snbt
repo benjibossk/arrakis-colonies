@@ -26,14 +26,14 @@
 	chapter.6ADD8CC0DB0289A8.chapter_subtitle: ["Historia: Ród Atreidów. Przyjaciele mogą pomóc."]
 	chapter.6ADD8CC0DB0289A8.title: "Atreidzi: Zatrute lenno"
 	chapter.7FFDF3A2223D8096.title: "Pierwszy obóz"
-	quest.00FBE79AA2B45007.quest_desc: ["The Atreides are broken and Carthag is the seat of Arrakis once more. Build it up again: iron, iron, and more iron."]
+	quest.00FBE79AA2B45007.quest_desc: ["Atrydzi są rozbici, a Carthag znów jest stolicą Arrakis. Odbudujcie je: żelazo, żelazo i jeszcze więcej żelaza."]
 	quest.00FBE79AA2B45007.title: "Carthag"
 	quest.01B9F9FE7723AE67.quest_desc: ["Każda kropla, która opuszcza ciało, może wrócić do plemienia. Trzymajcie butelki na odzyskaną wodę."]
 	quest.01B9F9FE7723AE67.title: "Odzyskana woda"
 	quest.04031629292ED53D.quest_desc: ["Pierwsze maszyny obozu. Podzielcie pracę: jeden górnik, jeden budowniczy."]
 	quest.04031629292ED53D.title: "Stop andezytowy"
-	quest.04F5C5CAE47AF635.quest_desc: ["Doctor Yueh lowered the shields of the house to learn the fate of his wife Wanna. The Baron paid him with a blade. Those who came through the open door were Harkonnen troopers, and Sardaukar in borrowed livery. Break both."]
-	quest.04F5C5CAE47AF635.title: "Yueh's Price"
+	quest.04F5C5CAE47AF635.quest_desc: ["Doktor Yueh opuścił tarcze rodu, by poznać los swojej żony Wanny. Baron zapłacił mu ostrzem. Przez otwarte drzwi weszli żołnierze Harkonnenów i Sardaukarzy w pożyczonych barwach. Rozbijcie jednych i drugich."]
+	quest.04F5C5CAE47AF635.title: "Cena Yuego"
 	quest.052E6DA19AC80268.quest_desc: ["Żniwiarka twojego Rodu wyruszyła. Pozostań przy niej co najmniej sześć minut i dopilnuj, by odjechała z żywym kapitanem."]
 	quest.052E6DA19AC80268.title: "Norma"
 	quest.059E34D2A9A70384.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
@@ -42,14 +42,14 @@
 	quest.06B8CC66C6FD9EEC.title: "Woda dla Arrakis"
 	quest.080B47911098D412.quest_desc: ["Przed świtem nie dotrze żaden konwój z wodą. Wytrwaj bez snu i przy życiu w miejscu lądowania przez pięć minut tej samej nocy."]
 	quest.080B47911098D412.title: "Noc w bunkrze"
-	quest.0A33B79BB36F2325.quest_desc: ["Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay."]
-	quest.0A33B79BB36F2325.title: "The Price of Silence"
+	quest.0A33B79BB36F2325.quest_desc: ["Ostatni akt. Wielkie Rody podejrzewają, że Atrydów zniszczyli Sardaukarzy. Gdy Ród Corrino zdobędzie w wojnie 60 punktów wpływów, hrabia Fenring zacznie kupować ich głosy w Landsraadzie, Ród po Rodzie. Przynieście mu przyprawę albo solari: pięć głosów, każdy droższy od poprzedniego, a płacić może cały Ród."]
+	quest.0A33B79BB36F2325.title: "Cena milczenia"
 	quest.0A71892E3C4E6F25.quest_desc: ["Porozmawiaj z oficerem Atreidów za ladą Gildii w porcie kosmicznym na Kaladanie."]
 	quest.0A71892E3C4E6F25.title: "Rozkazy z Kaladanu"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Szybki, lekki, jedno miejsce. Prawy przycisk z węglem, by zatankować. Piasek niesie hałas silnika: nie zatrzymuj się, a postój rób na skale."]
 	quest.0AEDCF96C0EEF774.title: "Motocykl piaskowy"
-	quest.0B0C32145C64C61F.quest_desc: ["To become a Reverend Mother, a Sister drinks a poison and changes it within herself. Many do not wake. Prepare your body for it: bring a great weight of spice."]
-	quest.0B0C32145C64C61F.title: "Preparing for the Agony"
+	quest.0B0C32145C64C61F.quest_desc: ["Aby zostać Matką Wielebną, Siostra wypija truciznę i przemienia ją w swoim wnętrzu. Wiele z nich już się nie budzi. Przygotujcie na to ciało: przynieście wielką ilość przyprawy."]
+	quest.0B0C32145C64C61F.title: "Przygotowanie do agonii"
 	quest.0B5E556A5D121624.quest_desc: ["Dla wojownika drużyny."]
 	quest.0B5E556A5D121624.title: "Pancerz z plastalu"
 	quest.0C4BD52FE631BF91.quest_desc: ["Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."]
@@ -72,8 +72,8 @@
 	quest.1231C0C63144D523.title: "Pompa i zbiornik"
 	quest.1233C43CDA124143.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
 	quest.1233C43CDA124143.title: "Pierwszy rozkaz"
-	quest.1241D7318840245A.quest_desc: ["Last act. When the Fremen reach 60 points of influence in the war, plant a mesquite sapling under the open sky of Arrakis and hold the ground around it. The Harkonnen and the Sardaukar will come for the tree. If it lives, the dream of Liet has begun."]
-	quest.1241D7318840245A.title: "The First Green Land"
+	quest.1241D7318840245A.quest_desc: ["Ostatni akt. Gdy Fremeni zdobędą w wojnie 60 punktów wpływów, posadźcie pod otwartym niebem Arrakis sadzonkę mesquite i utrzymajcie ziemię wokół niej. Harkonnenowie i Sardaukarzy przyjdą po to drzewo. Jeśli przetrwa, sen Lieta zacznie się spełniać."]
+	quest.1241D7318840245A.title: "Pierwsza zielona ziemia"
 	quest.124266623C1F95C4.quest_desc: ["Na Arrakis nie ma otwartej wody. Kaktusy oddają jej trochę: zdobądźcie pierwsze sadzonki od karawan lub z obozów i hodujcie je."]
 	quest.124266623C1F95C4.title: "Rosa i kaktusy"
 	quest.1246EF336B0CDF9B.quest_desc: ["Żyzny piasek pozwala uprawiać ziemię z dala od oaz."]
@@ -82,8 +82,8 @@
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["Ostatnia dostawa: góra przyprawy ze wszystkich odwiedzonych światów. Arrakis zapamięta wasze imiona."]
 	quest.13B9F517DDED0EBA.title: "Kto włada przyprawą"
-	quest.14053DB756A0165B.quest_desc: ["Gurney found shelter with the smugglers of Staban Tuek, and waits there for his revenge on Rabban. Look for the man with the inkvine scar and the baliset beside the smuggler chief, at the spaceport of Arrakis."]
-	quest.14053DB756A0165B.title: "The Troubadour Warrior"
+	quest.14053DB756A0165B.quest_desc: ["Gurney znalazł schronienie u przemytników Stabana Tueka i czeka tam na zemstę na Rabbanie. Szukajcie człowieka z blizną po atramentowym pnączu i z balisetem, u boku herszta przemytników, w porcie kosmicznym na Arrakis."]
+	quest.14053DB756A0165B.title: "Wojownik trubadur"
 	quest.149C12B5C25760B9.quest_desc: ["Czarne niebo i dym: świat Harkonnenów. Terminal Gildii wskaże tam drogę: wejdź do jednego z budynków."]
 	quest.149C12B5C25760B9.title: "Giedi Prime"
 	quest.1570CE2C1357D96B.quest_desc: ["Policz przyprawę przed innymi. Gdy usłyszysz o żniwiarce, stój przy niej minutę, nie atakując załogi."]
@@ -92,8 +92,8 @@
 	quest.157E8D33770C66A9.title: "Złe długi"
 	quest.1584014434D1AD92.quest_desc: ["Powtarzalny. Niewielka miarka przyprawy, dostarczona po cichu, płatna w solari."]
 	quest.1584014434D1AD92.title: "Kontrakt: sprawunek Matki"
-	quest.160E08873855F3CE.quest_desc: ["Jamis does not accept you in the troop and calls for the Amtal: a duel to the death, crysknife against crysknife, without a shield. Find him near Stilgar, in a sietch, and answer."]
-	quest.160E08873855F3CE.title: "The Amtal"
+	quest.160E08873855F3CE.quest_desc: ["Dżamis nie chce was widzieć w oddziale i żąda amtalu: pojedynku na śmierć i życie, krysnóż przeciw krysnożowi, bez tarczy. Znajdźcie go w siczy, u boku Stilgara, i podejmijcie wyzwanie."]
+	quest.160E08873855F3CE.title: "Amtal"
 	quest.1721A481F93857B2.quest_desc: ["Za tron płaci się przyprawą. Wyślijcie daninę i prowadźcie czyste księgi."]
 	quest.1721A481F93857B2.title: "Udział Imperatora"
 	quest.189AD24EA550F7FD.quest_desc: ["Inni spadli z nieba razem z tobą. Postaw ognisko pod gołym niebem w pobliżu wraku i zostań przy nim nocą przez trzydzieści sekund."]
@@ -104,26 +104,26 @@
 	quest.1AF0534C4DDCF9E8.title: "Żelazo z odzysku"
 	quest.1B34EE2F779A6FE8.quest_desc: ["Na Arrakis zjedz przyprawioną rację w pierwszych godzinach nocy. Potem przeżyj pięć minut bez snu i patrz."]
 	quest.1B34EE2F779A6FE8.title: "Trans przyprawowy"
-	quest.1C55C24A2FE8EA76.quest_desc: ["The Baron wants to see you on Giedi Prime. Find him beside his officer, at the spaceport, and hear what he really expects from Arrakis."]
-	quest.1C55C24A2FE8EA76.title: "A Plan Within the Plan"
+	quest.1C55C24A2FE8EA76.quest_desc: ["Baron chce was widzieć na Giedi Prime. Znajdźcie go u boku jego oficera, w porcie kosmicznym, i posłuchajcie, czego naprawdę oczekuje po Arrakis."]
+	quest.1C55C24A2FE8EA76.title: "Plan w planie"
 	quest.1C571F1A6C925D18.quest_desc: ["Zatrzymuje szybkie pociski, nie powolne ostrze. I nigdy nie włączaj jej w pobliżu lasera."]
 	quest.1C571F1A6C925D18.title: "Tarcza Holtzmana"
-	quest.1CC93565678715DC.quest_desc: ["Only the Guild crosses space, aboard its Heighliners. It now accepts your cargo in orbit: interstellar export is unlocked. The schematic lets you build the rocket engine of the shuttles that climb up to it (deployer on an engine frame)."]
-	quest.1CC93565678715DC.title: "Schematic: Guild License"
+	quest.1CC93565678715DC.quest_desc: ["Tylko Gildia przemierza kosmos na pokładach swoich liniowców. Teraz przyjmuje wasze ładunki na orbicie: eksport międzygwiezdny został odblokowany. Schemat pozwala zbudować silnik rakietowy promów, które do niej lecą (aplikator na ramie silnika)."]
+	quest.1CC93565678715DC.title: "Schemat: licencja Gildii"
 	quest.1DECA7254C70170D.quest_desc: ["Planeta Salusa Secundus hartuje Sardaukarów; ty nosisz ich barwy. Wykonaj sztandar Rodu Corrino."]
 	quest.1DECA7254C70170D.title: "Sztandar Imperium"
-	quest.1E6E21707B191CDB.quest_desc: ["The old Master of Assassins is a captive of the Baron, who has poisoned him and gives him the antidote drop by drop. Do what he taught: count the enemy's eyes, then close them. Silence the archers of a Harkonnen camp."]
-	quest.1E6E21707B191CDB.title: "Thufir Hawat, Mentat"
+	quest.1E6E21707B191CDB.quest_desc: ["Stary Mistrz Asasynów jest jeńcem Barona, który go otruł i po kropli wydziela mu odtrutkę. Zróbcie to, czego uczył: policzcie oczy wroga, a potem je zamknijcie. Uciszcie łuczników z obozu Harkonnenów."]
+	quest.1E6E21707B191CDB.title: "Thufir Hawat, mentat"
 	quest.1F6A1C24986688C2.quest_desc: ["Złóż ornitopter z Create Aeronautics (plan w księdze drużyny). Jeden pilot, jeden pasażer."]
 	quest.1F6A1C24986688C2.title: "Ornitopter"
 	quest.20EDC41CD8F85DAF.quest_desc: ["Bratanek Barona chce zwycięstwa do pokazania na Giedi Prime. Powalcie kapitana obozu Atreidów."]
 	quest.20EDC41CD8F85DAF.title: "Trofeum Feyda-Rauthy"
 	quest.22318B66A6B61D20.quest_desc: ["Najwyższy cel: przyprawa, której nie kontroluje żaden tron. Pomóż Przemytnikom zdobyć w wojnie 100 punktów wpływu."]
 	quest.22318B66A6B61D20.title: "Wszyscy kupują u nas"
-	quest.22A5BE318EFC4AD5.quest_desc: ["A pack lies near the wreck that nobody dropped: a fremkit, with the ducal signet and a letter from Doctor Yueh. Open it when you are ready: the hunters are close behind. Hold, or flee into the desert like Paul and Jessica: the story goes on either way."]
-	quest.22A5BE318EFC4AD5.title: "The Night Arrakeen Fell"
-	quest.22D0E7757C13A35C.quest_desc: ["The Fremen call Glossu Rabban « Mudir Nahya », the Demon Ruler. The Baron lets him be hated: the worse the nephew, the sweeter the one who will replace him. Meanwhile, extort the spice, all of it."]
-	quest.22D0E7757C13A35C.title: "Rabban, the Beast"
+	quest.22A5BE318EFC4AD5.quest_desc: ["Przy wraku leży pakunek, którego nikt nie zgubił: fremkit, a w nim książęcy sygnet i list od doktora Yuego. Otwórzcie go, gdy będziecie gotowi: łowcy są tuż za wami. Stawcie im czoło albo uciekajcie na pustynię jak Paul i Jessika: tak czy inaczej opowieść potoczy się dalej."]
+	quest.22A5BE318EFC4AD5.title: "Noc, gdy padło Arrakin"
+	quest.22D0E7757C13A35C.quest_desc: ["Fremeni nazywają Glossu Rabbana „Mudir Nahya”, demonicznym władcą. Baron pozwala, by go nienawidzono: im gorszy bratanek, tym słodszy wyda się jego następca. Tymczasem wyciśnijcie przyprawę, całą."]
+	quest.22D0E7757C13A35C.title: "Rabban Bestia"
 	quest.23D0C1DE685A4008.quest_desc: ["Wydajność przede wszystkim: żniwiarka nigdy nie staje, nawet gdy nadciąga czerw."]
 	quest.23D0C1DE685A4008.title: "Żniwiarki Barona"
 	quest.25380D764051B8AB.quest_desc: ["Baron chce cichych siczy i nie spyta, jak to zrobicie. Polujcie na fedajkinów w ich obozach."]
@@ -162,8 +162,8 @@
 	quest.3000D969C4183DD9.title: "Skradziona przyprawa"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Spędźcie razem całą noc na głębokiej pustyni, bez murów. Odhaczcie o świcie, jeśli wszyscy żyjecie."]
 	quest.31D8F4ED2DC1FAFE.title: "Noc pod gołym niebem"
-	quest.33DB1A10198DB701.quest_desc: ["Last act. No ship crosses space without a Navigator, and no Navigator without spice. When the Smugglers reach 60 points of influence in the war, Staban gives you the place of a hidden cargo. Fetch it on Arrakis and bring it to the Guild agent within twenty minutes, with the Harkonnen patrols behind you."]
-	quest.33DB1A10198DB701.title: "The Navigator's Spice"
+	quest.33DB1A10198DB701.quest_desc: ["Ostatni akt. Żaden statek nie przemierzy kosmosu bez Nawigatora, a żaden Nawigator nie obejdzie się bez przyprawy. Gdy Przemytnicy zdobędą w wojnie 60 punktów wpływów, Staban wskaże wam miejsce ukrytego ładunku. Odbierzcie go na Arrakis i w dwadzieścia minut dostarczcie agentowi Gildii, mając za plecami patrole Harkonnenów."]
+	quest.33DB1A10198DB701.title: "Przyprawa Nawigatora"
 	quest.341A8F633D394AB8.quest_desc: ["Historia waszej frakcji została opowiedziana. Zbierzcie całą drużynę w bazie i odhaczcie razem."]
 	quest.341A8F633D394AB8.title: "Narada"
 	quest.348B242C56F9003D.quest_desc: ["Część żołnierzy księcia uciekła w piaski. Wytropcie włóczników z ich obozów."]
@@ -172,20 +172,20 @@
 	quest.35335908BEAF13D9.title: "Przysięga: Ród Atreidów"
 	quest.368A167CC8FAEC64.quest_desc: ["Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."]
 	quest.368A167CC8FAEC64.title: "Prawa ręka"
-	quest.3777A45EDA08D365.quest_desc: ["Duncan had lived among the Fremen and won their respect. He died holding a door against the Sardaukar: nineteen of them fell before he did. Keep his promise of friendship: offer water to the Fremen."]
-	quest.3777A45EDA08D365.title: "The Promise of Duncan Idaho"
+	quest.3777A45EDA08D365.quest_desc: ["Duncan żył wśród Fremenów i zdobył ich szacunek. Zginął, broniąc drzwi przed Sardaukarami: dziewiętnastu padło, nim padł on sam. Dotrzymajcie jego obietnicy przyjaźni: ofiarujcie Fremenom wodę."]
+	quest.3777A45EDA08D365.title: "Obietnica Duncana Idaho"
 	quest.39CF562036BCF985.quest_desc: ["Najwyższy cel: Siostra na każdym dworze i Kwisatz Haderach pod jej opieką. Pomóż Zgromadzeniu zdobyć w wojnie 100 punktów wpływu."]
 	quest.39CF562036BCF985.title: "Dłoń za każdym tronem"
 	quest.3AC9CBD833F8F361.quest_desc: ["Zgromadzenie niczego nie zapomina. Urządźcie małe archiwum z pulpitem i regałami."]
 	quest.3AC9CBD833F8F361.title: "Pamięć sióstr"
-	quest.3C07A87C090885C8.quest_desc: ["Hidden among the Fremen, Lady Jessica still teaches what the Sisterhood taught her: fear can be watched, endured and let go. Prepare a place to study."]
-	quest.3C07A87C090885C8.title: "The Lessons of Lady Jessica"
-	quest.3C16BA786A2E6E41.quest_desc: ["Duke Leto is dead. A few loyal men still hold a quarter of Arrakeen and refuse to lower the green and black banner. Raise the walls again with them."]
-	quest.3C16BA786A2E6E41.title: "The Last Loyal Men"
+	quest.3C07A87C090885C8.quest_desc: ["Ukryta wśród Fremenów lady Jessika wciąż naucza tego, co przekazało jej Zgromadzenie: strach można obserwować, znieść i pozwolić mu przejść. Przygotujcie miejsce do nauki."]
+	quest.3C07A87C090885C8.title: "Lekcje lady Jessiki"
+	quest.3C16BA786A2E6E41.quest_desc: ["Książę Leto nie żyje. Garstka wiernych wciąż broni jednej dzielnicy Arrakin i nie chce opuścić zielono-czarnego sztandaru. Odbudujcie razem z nimi mury."]
+	quest.3C16BA786A2E6E41.title: "Ostatni wierni"
 	quest.3C1E1CC28FC13420.quest_desc: ["Sardaukar nigdy nie daje się zaskoczyć. Załóżcie swemu czempionowi napierśnik z plastali."]
 	quest.3C1E1CC28FC13420.title: "Zbroja legionu"
-	quest.3D8FA5BB9B39D016.quest_desc: ["Last act. When the Sisterhood reaches 60 points of influence in the war, the Reverend Mother offers you the Water of Life, the bile of a drowned worm. Put your belongings away first: a wrong answer kills. Five times the poison will ask, and you will have eighteen seconds each time."]
-	quest.3D8FA5BB9B39D016.title: "The Water of Life"
+	quest.3D8FA5BB9B39D016.quest_desc: ["Ostatni akt. Gdy Zgromadzenie zdobędzie w wojnie 60 punktów wpływów, Matka Wielebna poda wam Wodę Życia, żółć utopionego czerwia. Najpierw odłóżcie swój dobytek: zła odpowiedź zabija. Trucizna zapyta pięć razy, a na każdą odpowiedź będziecie mieć osiemnaście sekund."]
+	quest.3D8FA5BB9B39D016.title: "Woda Życia"
 	quest.3E2678E1AD8799E1.quest_desc: ["Przewieźcie ładunek przyprawy obok imperialnego spisu i odbierzcie zapłatę."]
 	quest.3E2678E1AD8799E1.title: "Pierwszy kurs"
 	quest.3EC145A33A0C4A61.quest_desc: ["Wykonaj pięć rozkazów. Twój Ród teraz na ciebie liczy, a rywale znają twoje imię."]
@@ -214,8 +214,8 @@
 	quest.46C23584AD4D3127.title: "Przysięga: ród Corrino"
 	quest.4758DDA3355E1CB9.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
 	quest.4758DDA3355E1CB9.title: "Pierwszy rozkaz"
-	quest.4AA5E6285201C4B0.quest_desc: ["Last act. When House Harkonnen reaches 60 points of influence in the war, the Baron opens the arena in your honour. The gladiator is a soldier of the Atreides, and this time nobody drugged him. Win in front of the crowd: blades only, no shield."]
-	quest.4AA5E6285201C4B0.title: "The Arena of Giedi Prime"
+	quest.4AA5E6285201C4B0.quest_desc: ["Ostatni akt. Gdy Ród Harkonnenów zdobędzie w wojnie 60 punktów wpływów, Baron otworzy arenę na waszą cześć. Gladiatorem jest żołnierz Atrydów i tym razem nikt go nie odurzył. Zwyciężcie na oczach tłumu: same ostrza, żadnych tarcz."]
+	quest.4AA5E6285201C4B0.title: "Arena na Giedi Prime"
 	quest.4BA1C86E8D1278FA.quest_desc: ["Czerw podąża za wibracjami. Stukacz odciąga go od ciebie."]
 	quest.4BA1C86E8D1278FA.title: "Stukacz"
 	quest.4BBDF8B95D80CDBA.quest_desc: ["Twoja fregata rozbiła się na Arrakis. Trzymajcie się razem: na Diunie przeżywa się w grupie. Podnieś garść piasku, by się rozejrzeć."]
@@ -252,33 +252,33 @@
 	quest.5221E0609FC927F2.title: "Schemat: ornitopter"
 	quest.522E67C6FC49A3AF.quest_desc: ["Pokażcie kapitanom pełną sakiewkę. Idą tylko za tym, kto płaci."]
 	quest.522E67C6FC49A3AF.title: "Ukryty skarb"
-	quest.524461CDE1B45518.quest_desc: ["They say Gurney Halleck got out alive with a handful of men. His lessons remain: a shield turns the quick thrust, so your blade must arrive patiently. Bring shield and sword."]
-	quest.524461CDE1B45518.title: "Gurney Halleck's Lessons"
+	quest.524461CDE1B45518.quest_desc: ["Powiadają, że Gurney Halleck uszedł z życiem wraz z garstką ludzi. Jego lekcje zostały: tarcza odbija szybki cios, więc ostrze musi nadejść cierpliwie. Przynieście tarczę i miecz."]
+	quest.524461CDE1B45518.title: "Lekcje Gurneya Hallecka"
 	quest.52EC49A887FDB1B3.quest_desc: ["Sześć potęg walczy o Arrakis. Przysięgnijcie wierność TYLKO JEDNEJ: przysięga otwiera jej historię i zamyka pozostałe. Fremeni, Atreidzi, Harkonnenowie, Corrino, Przemytnicy albo Bene Gesserit.", "Aby złożyć przysięgę, otwórz Ród, zaznacz jego przysięgę, a potem kliknij sztandar w Nagrodach. Przysięga jest ostateczna.", "Nie spiesz się: w pobliżu wraku nic cię nie zrani, dopóki nie złożysz przysięgi."]
 	quest.52EC49A887FDB1B3.title: "Sześć dróg"
 	quest.534BE495F6FD660B.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
 	quest.534BE495F6FD660B.title: "Statek na Arrakis"
-	quest.54F1CDF697D42CEB.quest_desc: ["On the night Arrakeen fell, legions of Sardaukar fought in Harkonnen livery. The disguise fools nobody in the sietches. Find a Corrino camp, cut down the guard and their commander."]
-	quest.54F1CDF697D42CEB.title: "The Emperor's Terror"
+	quest.54F1CDF697D42CEB.quest_desc: ["Tej nocy, gdy padło Arrakin, legiony Sardaukarów walczyły w barwach Harkonnenów. To przebranie nie zwiedzie nikogo w siczach. Znajdźcie obóz Corrino, wybijcie straż i powalcie jej dowódcę."]
+	quest.54F1CDF697D42CEB.title: "Postrach Imperatora"
 	quest.551480956109B486.quest_desc: ["Dołącz do innych światów Imperium."]
 	quest.551480956109B486.title: "Daleka droga"
 	quest.55E77C75731F3640.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
 	quest.55E77C75731F3640.title: "Statek na Arrakis"
 	quest.56D5645128D2468B.quest_desc: ["Missionaria Protectiva była tu przed tobą. W stacji, w której wylądowałeś, odczytaj pulpit, stół kartograficzny i statyw alchemiczny."]
 	quest.56D5645128D2468B.title: "Trzy znaki w stacji"
-	quest.5826790906A50705.quest_desc: ["Liet-Kynes, Imperial Planetologist and Judge of the Change, was left in the desert without water by the Harkonnen, and died over a pre-spice mass. His dream outlives him: windtraps, planted dunes, water hidden in the sietch basins."]
-	quest.5826790906A50705.title: "Kynes' Dream"
+	quest.5826790906A50705.quest_desc: ["Lieta-Kynesa, imperialnego planetologa i Arbitra Zmiany, Harkonnenowie porzucili na pustyni bez wody; zginął nad masą preprzyprawową. Jego sen go przeżył: łapacze wiatru, obsadzone wydmy, woda ukryta w basenach siczy."]
+	quest.5826790906A50705.title: "Sen Kynesa"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Zamknij powłokę nad palnikiem i podłącz do niego dźwignię mocy. Inteligentne śmigła pchają tylko w górę: aby lecieć naprzód, użyj andezytowych śmigieł napędzanych silnikiem.", "Sklej wszystko superklejem: to, co nie jest sklejone, zostaje na ziemi. Stań na pokładzie i pociągnij dźwignię asemblera.", "Zwiększaj moc powoli i uważaj na płaskowyże. Aby wylądować, zmniejszaj ją stopniowo: nagłe odcięcie sprawi, że statek spadnie."]
 	quest.5A3C71E94D0B8F26.title: "Pierwszy lot"
-	quest.5A3F4508B22A5FD9.quest_desc: ["Speak to the Reverend Mother, behind the Guild counter of the Wallach IX spaceport."]
-	quest.5A3F4508B22A5FD9.title: "The Word of the Sisterhood"
+	quest.5A3F4508B22A5FD9.quest_desc: ["Porozmawiaj z Matką Wielebną za ladą Gildii w porcie kosmicznym na Wallach IX."]
+	quest.5A3F4508B22A5FD9.title: "Słowo Zgromadzenia"
 	quest.5A4591F8A987D04A.quest_desc: ["Harkonnenowie polują na Fremenów jak na zwierzynę. Znajdźcie ich obóz i uderzcie nocą na żołnierzy."]
 	quest.5A4591F8A987D04A.title: "Wypad na Harkonnenów"
 	quest.5A6784D946DCEEBC.quest_desc: ["Wyślij daninę na czarny świat Harkonnenów. Baron nagradza tych, którzy dostarczają."]
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
-	quest.5B3D085C40627C77.quest_desc: ["Count Hasimir Fenring governed Arrakis between two Houses, and knows what the Emperor would rather forget. He stands beside the Bashar at the spaceport of Kaitain. Listen to what he does not say."]
-	quest.5B3D085C40627C77.title: "The Emperor's Friend"
-	quest.5E81A6EE935A80FF.quest_desc: ["The Reverend Mother who put Paul Atreides to the test of the gom jabbar wants to judge you in turn. Speak to her on Wallach IX."]
+	quest.5B3D085C40627C77.quest_desc: ["Hrabia Hasimir Fenring rządził Arrakis między panowaniem dwóch Rodów i wie, o czym Imperator wolałby zapomnieć. Stoi przy baszarze w porcie kosmicznym na Kaitain. Wsłuchajcie się w to, czego nie mówi."]
+	quest.5B3D085C40627C77.title: "Przyjaciel Imperatora"
+	quest.5E81A6EE935A80FF.quest_desc: ["Matka Wielebna, która poddała Paula Atrydę próbie gom dżabbaru, chce teraz osądzić was. Porozmawiajcie z nią na Wallach IX."]
 	quest.5E81A6EE935A80FF.title: "Gaius Helen Mohiam"
 	quest.5EC0F7929B428790.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
 	quest.5EC0F7929B428790.title: "Pierwszy rozkaz"
@@ -290,14 +290,14 @@
 	quest.623632696D95576A.title: "Thufir Hawat"
 	quest.63857FF6B1E52720.quest_desc: ["Trudność: 2 z 5, normalna", "Zalety: pistolet od początku; karawany Imperatora", "Wady: Fremeni, Atreidzi i przemytnicy to twoi wrogowie", "Twój Ród: żelazo, węgiel i plastal na start; 2 serca więcej; mocniej cierpisz od upału i pragnienia, a czerw słyszy cię wcześniej", "Dla kogo: dla wojowników", "", "Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremeni będą cię nienawidzić (-50): ich karawany już nie przybędą."]
 	quest.63857FF6B1E52720.title: "Przysięga: Ród Harkonnenów"
-	quest.648D47A06BC0E10A.quest_desc: ["On Wallach IX stands the Mother School, where every Sister learns to command her body, then her voice, then others. Check this off once the team has gathered somewhere quiet to hear the task."]
-	quest.648D47A06BC0E10A.title: "The Mother School"
+	quest.648D47A06BC0E10A.quest_desc: ["Na Wallach IX wznosi się Szkoła Macierzysta, w której każda Siostra uczy się władać swoim ciałem, potem głosem, a wreszcie innymi. Odhaczcie to zadanie, gdy drużyna zbierze się w spokojnym miejscu, by wysłuchać swojej misji."]
+	quest.648D47A06BC0E10A.title: "Szkoła Macierzysta"
 	quest.654A7FD5B9305082.quest_desc: ["Najwyższy cel: sprawiedliwość dla Leto i Arrakis rządzona wraz z jej ludem. Pomóż Rodowi Atreidów zdobyć w wojnie 100 punktów wpływu."]
 	quest.654A7FD5B9305082.title: "Przywrócone imię"
 	quest.667B754B2A705B5C.quest_desc: ["Ostrze do walki wręcz i pistolet maula na resztę. Interesy bywają kłopotliwe."]
 	quest.667B754B2A705B5C.title: "Zawsze uzbrojeni"
-	quest.66979308700560C5.quest_desc: ["Staban Tuek hires no one he has not looked in the eye. Go and introduce yourself at the spaceport of Arrakis."]
-	quest.66979308700560C5.title: "The Son of Esmar"
+	quest.66979308700560C5.quest_desc: ["Staban Tuek nie przyjmuje nikogo, komu nie spojrzał w oczy. Idźcie się przedstawić w porcie kosmicznym na Arrakis."]
+	quest.66979308700560C5.title: "Syn Esmara"
 	quest.682A4B7EEDB8BAF0.quest_desc: ["Droga księżniczki Irulany: dajcie wodę ludowi pustyni i spiszcie, czego się nauczycie. Wybierzcie tę drogę albo drugą."]
 	quest.682A4B7EEDB8BAF0.title: "Cicha łaska"
 	quest.68FBCADA972C3C58.quest_desc: ["Powtarzalny. Dostarczcie przyprawę i weźcie zapłatę w solari, gdy Baron już weźmie swoje."]
@@ -306,8 +306,8 @@
 	quest.6968BE64830C5B6D.title: "Białe pasma"
 	quest.6A05E5321C3EEB75.quest_desc: ["Powtarzalny. Dostarczcie do siczy osiem literjonów za solari i uznanie."]
 	quest.6A05E5321C3EEB75.title: "Kontrakt: woda dla siczy"
-	quest.6A6B31FE0A4075C8.quest_desc: ["Mohiam stands behind the throne of Shaddam IV and hears every lie told before it. Return to Kaitain through the spaceport and report what Arrakis hides."]
-	quest.6A6B31FE0A4075C8.title: "The Truthsayer"
+	quest.6A6B31FE0A4075C8.quest_desc: ["Mohiam stoi za tronem Szaddama IV i słyszy każde kłamstwo, które przed nim pada. Wróćcie na Kaitain przez port kosmiczny i donieście, co ukrywa Arrakis."]
+	quest.6A6B31FE0A4075C8.title: "Prawdomówczyni"
 	quest.6B54F8183AA8A2CA.quest_desc: ["Odblokowuje tarczę tnącą i łożysko wiertnicze (deployer na wiertle lub łożysku mechanicznym). Daje go też przejęcie żniwiarki."]
 	quest.6B54F8183AA8A2CA.title: "Schemat: żniwiarka"
 	quest.6BA6F925F3DA7668.quest_desc: ["Postawcie pierwszą skrzynię drużyny. Tu będzie wasza baza: trzymajcie wodę, żelazo i przyprawę i budujcie wokół."]
@@ -326,8 +326,8 @@
 	quest.700B4778008F7649.title: "Literjon"
 	quest.705CC09B61AC2615.quest_desc: ["Baron chce rachunków, nie wymówek. Wróć na Giedi Prime przez port kosmiczny i przywieź węgiel do pras."]
 	quest.705CC09B61AC2615.title: "Raport na Giedi Prime"
-	quest.713ABFDFE87F8EA6.quest_desc: ["Esmar Tuek was killed the night Arrakeen fell. His son Staban leads the smugglers now, with the same trade: water, discretion, and no quarrel with anyone who pays. Start your own cache: barrels, out of sight."]
-	quest.713ABFDFE87F8EA6.title: "Tuek's Terms"
+	quest.713ABFDFE87F8EA6.quest_desc: ["Esmar Tuek zginął tej nocy, gdy padło Arrakin. Przemytnikami dowodzi teraz jego syn Staban, a handel się nie zmienił: woda, dyskrecja i żadnych sporów z tym, kto płaci. Załóżcie własną skrytkę: beczki, poza zasięgiem wzroku."]
+	quest.713ABFDFE87F8EA6.title: "Warunki Tueka"
 	quest.71414565686EA83E.quest_desc: ["Droga Szaddama: złamcie fedajkinów, nim poznają własną siłę. Wybierzcie tę drogę albo drugą."]
 	quest.71414565686EA83E.title: "Żelazny rozkaz"
 	quest.7195BBF3993FE80E.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
@@ -336,8 +336,8 @@
 	quest.71FB8C94ECAB12CA.title: "Zwiad"
 	quest.725A56BBAD98EFCF.quest_desc: ["Dwa miejsca i bagażnik: kucnij i kliknij prawym, by go otworzyć. Kucnij i uderz pustą ręką w pusty, zaparkowany pojazd, by go spakować."]
 	quest.725A56BBAD98EFCF.title: "Łazik wydmowy"
-	quest.736808AB58194CBD.quest_desc: ["Caladan has a new master: the Emperor gave it to Count Fenring, who rules it from afar. The hills have not changed. Fly back through the spaceport and bring saplings home to Arrakis."]
-	quest.736808AB58194CBD.title: "Green Hills of Caladan"
+	quest.736808AB58194CBD.quest_desc: ["Kaladan ma nowego pana: Imperator oddał go hrabiemu Fenringowi, który rządzi nim z daleka. Wzgórza się nie zmieniły. Wróćcie tam przez port kosmiczny i przywieźcie sadzonki na Arrakis."]
+	quest.736808AB58194CBD.title: "Zielone wzgórza Kaladanu"
 	quest.7369394739AAADDE.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
 	quest.7369394739AAADDE.title: "Pierwszy rozkaz"
 	quest.7430BDEA390E016B.quest_desc: ["Metal Imperium. Rafinujcie rudę wspólnie — to trochę trwa."]
@@ -352,7 +352,7 @@
 	quest.778CD27F3238C65D.title: "Prawa ręka"
 	quest.7797C6A7EF09050C.quest_desc: ["Kontyngent godny Wielkiego Rodu: żniwiarka, carryall i cała drużyna na piasku."]
 	quest.7797C6A7EF09050C.title: "Wielki konwój"
-	quest.77C06F25524262ED.quest_desc: ["Last act. When House Atreides reaches 60 points of influence in the war, Feyd-Rautha, heir of the Baron, answers the call of kanly. Speak to the officer in the hall of Arrakeen and fight him: one ring, blades only, no shield. Beware of the poisoned spur at his hip."]
+	quest.77C06F25524262ED.quest_desc: ["Ostatni akt. Gdy Ród Atrydów zdobędzie w wojnie 60 punktów wpływów, Feyd-Rautha, dziedzic Barona, odpowie na wezwanie kanly. Porozmawiajcie z oficerem w wielkiej sali Arrakin i stańcie z Feydem do walki: jeden krąg, same ostrza, żadnych tarcz. Strzeżcie się zatrutej ostrogi przy jego biodrze."]
 	quest.77C06F25524262ED.title: "Kanly"
 	quest.783D684761EC5511.quest_desc: ["Dowód na Szej-huluda. Karawany czasem wożą zęby czerwia: pilnujcie ich towaru i kupcie jeden."]
 	quest.783D684761EC5511.title: "Zęby czerwia"
@@ -360,8 +360,8 @@
 	quest.78DC9B6156FDF7CD.title: "Niczyj ładunek"
 	quest.794853A4E5854B35.quest_desc: ["Wyrzut przyprawy zawsze przyciąga czerwia. Czujka, kilku zbieraczy i szybki odwrót, zanim się pojawi. Te pierwsze zbiory otwierają przeloty Gildii na inne światy."]
 	quest.794853A4E5854B35.title: "Pierwsze żniwa"
-	quest.796F2F3377672667.quest_desc: ["They escaped in an ornithopter, straight into a storm where nobody dared to follow. Take the same road: fly into the deep desert and join the Fremen."]
-	quest.796F2F3377672667.title: "The Road of Paul and Jessica"
+	quest.796F2F3377672667.quest_desc: ["Uciekli ornitopterem prosto w burzę, w którą nikt nie odważył się za nimi polecieć. Obierzcie tę samą drogę: lećcie na głęboką pustynię i dołączcie do Fremenów."]
+	quest.796F2F3377672667.title: "Droga Paula i Jessiki"
 	quest.7A9E5264B3593AC9.quest_desc: ["Święte ostrze wycięte z zęba Szej-huluda. Obnażone ostrze Fremenów musi zakosztować życia, nim wróci do pochwy."]
 	quest.7A9E5264B3593AC9.title: "Krysnóż"
 	quest.7BD3689460133B1C.quest_desc: ["Woda i kompas: nikt nie rusza nieprzygotowany. Gildia zabiera tych, którzy mają jej licencję."]
@@ -457,20 +457,20 @@
 	reward.7A09675FEBD7F25B.title: "Przysięga: Fremeni"
 	reward.7A74E1CE1176EC1A.title: "Zgromadzenie Bene Gesserit +10 (Reputacja)"
 	reward.7B855EDD9415A4BE.title: "Ród Corrinów +3 (Reputacja)"
-	task.135CB4E0497BBBD8.title: "Speak to Staban Tuek"
-	task.14E998C2C7C4F3F2.title: "Plant a mesquite and defend it"
-	task.168A0BF8D86057E7.title: "Speak to Count Fenring on Kaitain"
-	task.1A28C1E66CA56983.title: "Win in the arena"
-	task.1B0AE04D39B68525.title: "Find Gurney Halleck among the smugglers"
-	task.313E24E77CE092A0.title: "Open the fremkit and live through the night"
+	task.135CB4E0497BBBD8.title: "Porozmawiaj ze Stabanem Tuekiem"
+	task.14E998C2C7C4F3F2.title: "Posadź mesquite i obroń je"
+	task.168A0BF8D86057E7.title: "Porozmawiaj z hrabią Fenringiem na Kaitain"
+	task.1A28C1E66CA56983.title: "Zwycięż na arenie"
+	task.1B0AE04D39B68525.title: "Odnajdź Gurneya Hallecka wśród przemytników"
+	task.313E24E77CE092A0.title: "Otwórz fremkit i przeżyj noc"
 	task.3AC52B1D6173F90E.title: "Przejedź na czerwiu 300 bloków"
-	task.4026D8CDC606367A.title: "Win the Amtal against Jamis"
-	task.413E20204EF7D4A3.title: "Survive the spice agony"
-	task.4820D19430DB1FDA.title: "Speak to the Reverend Mother Mohiam"
-	task.4DEA36C96A7DA594.title: "Buy five votes in the Landsraad"
+	task.4026D8CDC606367A.title: "Wygraj amtal z Dżamisem"
+	task.413E20204EF7D4A3.title: "Przetrwaj agonię przyprawową"
+	task.4820D19430DB1FDA.title: "Porozmawiaj z Matką Wielebną Mohiam"
+	task.4DEA36C96A7DA594.title: "Kup pięć głosów w Landsraadzie"
 	task.5B1D7E0A94C2F368.title: "Dostarcz zapieczętowaną skrzynię"
 	task.5C0E9A7714D2B863.title: "Strażnik Głębokiej Pustyni"
-	task.67576F60144E963D.title: "Speak to the Baron on Giedi Prime"
-	task.6892E031233F9C8E.title: "Defeat Feyd-Rautha in a duel"
-	task.74A8D8C5E5097730.title: "Bring the hidden cargo to the Guild"
+	task.67576F60144E963D.title: "Porozmawiaj z Baronem na Giedi Prime"
+	task.6892E031233F9C8E.title: "Pokonaj Feyda-Rauthę w pojedynku"
+	task.74A8D8C5E5097730.title: "Dostarcz ukryty ładunek Gildii"
 }
