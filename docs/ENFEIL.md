@@ -325,7 +325,8 @@ Written by `tools/gen_planets.py` like the other planets; the look comes from a 
 
 - **The hour never changes**: 23000, the end of the night, dark sky and a golden band low in the
   east. It is what was filmed. The price: the light cannot change during the battle, and no bed skips a night there.
-- **Rain**: thin drops are part of the air of the biomes. Real rain falls when it rains in the other
+- **Ambient light 0.16**: without it the black sand is unreadable under a night sky. Seen in the game on 2026-12-24.
+- **Rain**: pale flecks of spray are part of the air of the biomes (the rain particle of the game is a bright blue square). Real rain falls when it rains in the other
   worlds, since the weather is shared; no script touches `/weather`.
 - No animals and no monsters in the biomes. No ore of its own.
 - No loose powder is generated under water. Powder beside water turns to concrete when touched: same colour, no fall.

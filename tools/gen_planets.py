@@ -249,7 +249,7 @@ AIR = {  # effects changed: sky, fog, grass, foliage, water; particle (options, 
     **{f'salusa_{b}': dict(sky_color=0x6F7473, fog_color=0x7C7F7A, grass_color=0x5E5A3E, foliage_color=0x54503A, particle=({'type': 'rain'}, .02)) for b in ('barrens', 'scars', 'ridges')},
     **{f'wallach_{b}': dict(sky_color=0x9FB0BC, fog_color=0xB3BEC4, grass_color=0x6C7048, foliage_color=0x5A6040) for b in ('flats', 'moors', 'cliffs')},
     # low cloud and cold blue rain, seen on every picture of the assault
-    **{f'enfeil_{b}': dict(sky_color=0x6D8BB6, fog_color=0x8FA3B4, water_color=0x3B5173, water_fog_color=0x0A1627, grass_color=0x4E583B, foliage_color=0x485237, particle=({'type': 'rain'}, .025)) for b in ('plain', 'shore', 'flats', 'sea', 'cape')},
+    **{f'enfeil_{b}': dict(sky_color=0x6D8BB6, fog_color=0x8FA3B4, water_color=0x3B5173, water_fog_color=0x0A1627, grass_color=0x4E583B, foliage_color=0x485237, particle=({'type': 'white_ash'}, .04)) for b in ('plain', 'shore', 'flats', 'sea', 'cape')},
     'kaitain_gardens': dict(particle=({'type': 'cherry_leaves'}, .0006)),
 }
 DROP = {'forest_rock', 'spring_lava', 'patch_dead_bush', 'patch_pumpkin', 'patch_grass_badlands'}
@@ -262,7 +262,7 @@ def enfeil_base():
     """Enfeil is written whole: dimension type, ground settings and biomes start from those of Wallach IX."""
     o = load('dimension_type/wallach_ix')
     # The hour never changes: 23000 is the end of the night, with a golden band low in the east under a dark sky. Beds stay allowed: elsewhere they explode.
-    save('dimension_type/enfeil', {**o, 'fixed_time': 23000})
+    save('dimension_type/enfeil', {**o, 'fixed_time': 23000, 'ambient_light': .16})
     save('dimension/enfeil', {**load('dimension/wallach_ix'), 'type': 'dune:enfeil'})
     o = load('worldgen/noise_settings/wallach_ix'); o['default_block'] = {'Name': MC + 'blackstone'}; o['noise_router'].update(ENFEIL, final_density=enfeil_density())
     save('worldgen/noise_settings/enfeil', o)

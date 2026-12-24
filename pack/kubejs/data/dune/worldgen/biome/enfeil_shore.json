@@ -17,9 +17,9 @@
   "foliage_color": 4739639,
   "particle": {
    "options": {
-    "type": "minecraft:rain"
+    "type": "minecraft:white_ash"
    },
-   "probability": 0.025
+   "probability": 0.04
   }
  },
  "spawners": {},

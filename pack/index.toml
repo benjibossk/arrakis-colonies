@@ -13082,7 +13082,7 @@ hash = "9c954ea1ee7019fdb0cf9c92d431e32ddbbbd3d9b8c95b67b39cda90992ca45c"
 
 [[files]]
 file = "kubejs/data/dune/dimension_type/enfeil.json"
-hash = "7ec786005443c70a35bb1ae3ace147573bd310d7580c205accc77f9307af9e16"
+hash = "63b2ccd70fdd55bdc7f40a5272f1e8eceb0d0af001769261a4040e0873bdc990"
 
 [[files]]
 file = "kubejs/data/dune/dimension_type/giedi_prime.json"
@@ -14182,23 +14182,23 @@ hash = "9b93493fdc1ece4158b8e2f44636aaf144352190db3d94fde0d5af0e525ad0b0"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/enfeil_cape.json"
-hash = "04ab5dcd45c56b382c11c7af63a36b91b5c5b8603ca6009d072b369b506ec4ea"
+hash = "0a2076c13b6f8d23a9aa0c671a778cbd9c5d9c4d4f7a36ca50cb88a5eee505fe"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/enfeil_flats.json"
-hash = "245f27839afe87e4d7b74b14ad7a46ad33b68d6271262ed65ff44ca6da0a1777"
+hash = "bdfe89ea2b1902275680008389d796feb9314a512b88e73523960a9fc34dcc14"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/enfeil_plain.json"
-hash = "245f27839afe87e4d7b74b14ad7a46ad33b68d6271262ed65ff44ca6da0a1777"
+hash = "bdfe89ea2b1902275680008389d796feb9314a512b88e73523960a9fc34dcc14"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/enfeil_sea.json"
-hash = "9b50cca43ced8309e3bda677864c39931b969f8ec79132da958d5558ae6375df"
+hash = "69fe7a0accea1147a321c740486cdd5133acfd0b1e53e1b9297ea8a0950feed4"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/enfeil_shore.json"
-hash = "0e622b037e44b539ff9b87b4f26bf03905e22f53d9988426d4fb26a5442c67a4"
+hash = "2f24bf0c34a5cb86ef21d75950e92f68ad9dcf7f681d1b0fea7d41294c724a0c"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/erg.json"
