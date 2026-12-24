@@ -1,0 +1,12 @@
+{
+  "structure": "dune:block_worm_tractor",
+  "helm": [16, 9, 4],
+  "pilot_seat": [16, 9, 5],
+  "speed": 6.0,
+  "acceleration": 1.5,
+  "climb": 4.0,
+  "descend": 4.0,
+  "turn": 18.0,
+  "tank": 72000,
+  "burn": 1.5
+}

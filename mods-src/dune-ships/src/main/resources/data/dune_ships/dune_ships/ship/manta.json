@@ -1,0 +1,12 @@
+{
+  "structure": "dune:block_thopter_manta",
+  "helm": [19, 4, 13],
+  "pilot_seat": [19, 4, 14],
+  "speed": 14.0,
+  "acceleration": 3.5,
+  "climb": 6.0,
+  "descend": 5.0,
+  "turn": 30.0,
+  "tank": 60000,
+  "burn": 1.2
+}

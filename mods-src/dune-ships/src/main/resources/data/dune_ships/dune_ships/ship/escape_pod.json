@@ -1,0 +1,12 @@
+{
+  "structure": "dune:block_escape_pod",
+  "helm": [4, 1, 3],
+  "pilot_seat": [4, 1, 4],
+  "speed": 10.0,
+  "acceleration": 3.0,
+  "climb": 4.0,
+  "descend": 5.0,
+  "turn": 45.0,
+  "tank": 12000,
+  "burn": 0.5
+}
