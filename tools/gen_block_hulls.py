@@ -1,6 +1,7 @@
 """Block-built hulls drawn from the production pictures of Part Three and of Giedi Prime, for Create Aeronautics / Sable.
 
     dune:block_harkonnen_transport   troop transport of House Harkonnen, a dark egg split along its back
+    dune:block_escape_pod             escape pod of five seats, open on the sand
 
 Pictures are private references, only the shapes are described: docs/ships/BLOCK_HULLS.md says what comes from them and what is made up.
 Same conventions, helpers, checks and options as gen_block_flyers.py (brass = control, copper = engine mount, front = north, -z).
@@ -113,5 +114,38 @@ def harkonnen_transport():
     return v
 
 
-flyers.SHIPS = SHIPS = {'block_harkonnen_transport': harkonnen_transport}
+def escape_pod():
+    v = Ship('block_escape_pod', 'Escape pod, 5 seats, open on the sand', 420, 8)
+    # ribbed tub: round ends, bulging flanks, a rim that curls back in around the oval opening
+    prof = ([0, 1, 2, 3, 4, 5], [3.1, 4.0, 4.5, 4.5, 4.3, 3.7])
+    def tub(X, Y, Z):
+        r = np.interp(Y, *prof); return np.hypot(X - .5, np.maximum(np.abs(Z - .5) - 3, 0)) - r
+    skin = lambda x, y, z: CDEEP if y == 4 else SCORCH if y % 2 else DEEP
+    v.sculpt(lambda X, Y, Z: np.maximum(tub(X, Y, Z), np.maximum(-Y, Y - 5)), (-6, 0, -9, 6, 5, 9), skin)
+    for (x, y, z) in list(v.b):
+        if y and np.hypot(x, max(abs(z) - 3, 0)) < (3.3 if y < 4 else 2.4): v.b[x, y, z] = AIR
+        elif not y and np.hypot(x, max(abs(z) - 3, 0)) < 2.6: v.b[x, y, z] = SHEET
+    # clips that held the lid, all around the opening
+    for x, z, f in ((2, -3, 'west'), (2, 0, 'west'), (2, 3, 'west')): v.sym(x, 4, z, trap(f, 'top', 'true'))
+    # stern hatch and the lid, thrown down behind it: ribbed, it serves as a gangplank
+    v.room(0, 1, 4, 0, 4, 8)
+    for y in range(1, 5): v.sym(1, y, 7, IRON if y == 2 else CDEEP[0])
+    for z in range(8, 14):
+        w = 2 if 9 <= z <= 12 else 1
+        for x in range(-w, w + 1): v.set(x, 0, z, slab(SCORCH if z % 2 else CDEEP))
+    for x in (-1, 0, 1): v.set(x, 0, 7, SCORCH[0])
+    for x in (-2, 2): v.set(x, 2, -7, IRON)                    # round ports of the thrusters, at the bow
+    v.station('pilot', 0, 1, -3, 'black'); v.control('steering wheel', 0, 1, -4)
+    for n, (x, z) in enumerate(((-3, -1), (3, -1), (-3, 2), (3, 2))): v.station(f'survivor {n + 1}', x, 1, z, 'orange')
+    v.mount('thruster, left', -3, 1, -4); v.mount('thruster, right', 3, 1, -4)
+    v.set(-3, 1, 1, M + 'barrel[facing=up]'); v.set(3, 1, 1, M + 'barrel[facing=up]')
+    v.set(-3, 1, -3, SCORCH[0]); v.set(3, 1, -3, SCORCH[0])
+    for x in (-3, 3): v.light(x, 2, -3, 'east' if x < 0 else 'west', 'red'); v.light(x, 2, 1, 'up')
+    v.walkway('tub', -1, 1, -2, 1, 3)
+    v.men = [(3, 0, 10), (0, 1, 2)]
+    v.cuts = [('cut along the middle', 'side', 'x>-1'), ('from above', '20,70', ''), ('stern', '150,20', '')]
+    return v
+
+
+flyers.SHIPS = SHIPS = {'block_harkonnen_transport': harkonnen_transport, 'block_escape_pod': escape_pod}
 if __name__ == '__main__': flyers.main()
