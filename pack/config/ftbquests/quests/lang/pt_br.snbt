@@ -26,14 +26,14 @@
 	chapter.6ADD8CC0DB0289A8.chapter_subtitle: ["História: Casa Atreides. Seus amigos podem ajudar."]
 	chapter.6ADD8CC0DB0289A8.title: "Atreides: O Feudo Envenenado"
 	chapter.7FFDF3A2223D8096.title: "O Primeiro Acampamento"
-	quest.00FBE79AA2B45007.quest_desc: ["O Barão Vladimir Harkonnen retomou Arrakis. Funde Carthag: ferro, ferro e mais ferro."]
+	quest.00FBE79AA2B45007.quest_desc: ["Os Atreides estão destroçados e Carthag volta a ser a sede de Arrakis. Reconstruam a cidade: ferro, ferro e mais ferro."]
 	quest.00FBE79AA2B45007.title: "Carthag"
 	quest.01B9F9FE7723AE67.quest_desc: ["Cada gota que sai de um corpo pode voltar à tribo. Guardem frascos para a água recuperada."]
 	quest.01B9F9FE7723AE67.title: "Água recuperada"
 	quest.04031629292ED53D.quest_desc: ["As primeiras máquinas do acampamento. Dividam o trabalho: um minerador, um construtor."]
 	quest.04031629292ED53D.title: "Liga de Andesito"
-	quest.04F5C5CAE47AF635.quest_desc: ["Os escudos da casa falham por dentro. Soldados Harkonnen e Sardaukar com cores falsas caem sobre Arrakeen. Quebrem os dois."]
-	quest.04F5C5CAE47AF635.title: "A traição de Yueh"
+	quest.04F5C5CAE47AF635.quest_desc: ["O doutor Yueh baixou os escudos da casa para saber o destino de sua esposa, Wanna. O Barão lhe pagou com uma lâmina. Pela porta aberta entraram soldados Harkonnen e Sardaukar com uniformes emprestados. Destrocem uns e outros."]
+	quest.04F5C5CAE47AF635.title: "O preço de Yueh"
 	quest.052E6DA19AC80268.quest_desc: ["Uma colheitadeira da sua Casa está em campo. Fique junto dela por pelo menos seis minutos e garanta que parta com o capitão vivo."]
 	quest.052E6DA19AC80268.title: "A cota"
 	quest.059E34D2A9A70384.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
@@ -42,12 +42,14 @@
 	quest.06B8CC66C6FD9EEC.title: "Água para Arrakis"
 	quest.080B47911098D412.quest_desc: ["Nenhum comboio de água virá antes do amanhecer. Fique acordado e vivo no seu local de chegada por cinco minutos da mesma noite."]
 	quest.080B47911098D412.title: "Uma noite no bunker"
+	quest.0A33B79BB36F2325.quest_desc: ["Último ato. As Grandes Casas suspeitam que os Sardaukar destruíram os Atreides. Quando a Casa Corrino alcançar 60 pontos de influência na guerra, o conde Fenring comprará os votos delas no Landsraad, uma Casa após a outra. Levem a ele especiaria ou solari: cinco votos, cada um mais caro que o anterior, e a Casa inteira pode pagar."]
+	quest.0A33B79BB36F2325.title: "O preço do silêncio"
 	quest.0A71892E3C4E6F25.quest_desc: ["Fale com o oficial Atreides, atrás do balcão da Guilda no espaçoporto de Caladan."]
 	quest.0A71892E3C4E6F25.title: "Ordens de Caladan"
 	quest.0AEDCF96C0EEF774.quest_desc: ["Rápida, leve, um lugar. Clique direito com carvão para abastecer. A areia leva o barulho do motor: não pare, e estacione na rocha."]
 	quest.0AEDCF96C0EEF774.title: "A moto de areia"
-	quest.0B0C32145C64C61F.quest_desc: ["Transformem o veneno dentro de si e despertem as memórias de quem veio antes. Tragam muita especiaria."]
-	quest.0B0C32145C64C61F.title: "A agonia da especiaria"
+	quest.0B0C32145C64C61F.quest_desc: ["Para se tornar uma Reverenda Madre, uma Irmã bebe um veneno e o transforma dentro de si. Muitas não despertam. Preparem o corpo para isso: tragam uma grande quantidade de especiaria."]
+	quest.0B0C32145C64C61F.title: "Preparação para a agonia"
 	quest.0B5E556A5D121624.quest_desc: ["Para o combatente da equipe."]
 	quest.0B5E556A5D121624.title: "Armadura de Plasteel"
 	quest.0C4BD52FE631BF91.quest_desc: ["Cumpra cinco ordens. A sua Casa agora conta com você, e os rivais conhecem o seu nome."]
@@ -70,6 +72,8 @@
 	quest.1231C0C63144D523.title: "Bomba e Tanque"
 	quest.1233C43CDA124143.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
 	quest.1233C43CDA124143.title: "Primeira ordem"
+	quest.1241D7318840245A.quest_desc: ["Último ato. Quando os Fremen alcançarem 60 pontos de influência na guerra, plantem uma muda de algaroba sob o céu aberto de Arrakis e defendam o terreno ao redor. Os Harkonnen e os Sardaukar virão atrás da árvore. Se ela viver, o sonho de Liet terá começado. A muda só cria raízes em Rocksand, que o cortador de pedras corta do arenito."]
+	quest.1241D7318840245A.title: "A primeira terra verde"
 	quest.124266623C1F95C4.quest_desc: ["Não há água livre em Arrakis. Os cactos devolvem um pouco: consigam as primeiras mudas em caravanas ou acampamentos e cultivem-nas."]
 	quest.124266623C1F95C4.title: "Orvalho e cactos"
 	quest.1246EF336B0CDF9B.quest_desc: ["A areia fértil permite cultivar longe dos oásis."]
@@ -78,6 +82,8 @@
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["A entrega final: uma montanha de especiaria de todos os mundos que pisaram. Arrakis lembrará seus nomes."]
 	quest.13B9F517DDED0EBA.title: "Quem controla a especiaria"
+	quest.14053DB756A0165B.quest_desc: ["Gurney encontrou abrigo entre os contrabandistas de Staban Tuek e ali aguarda sua vingança contra Rabban. Procurem o homem com a cicatriz de cipó-tinta e o baliset ao lado do chefe dos contrabandistas, no espaçoporto de Arrakis."]
+	quest.14053DB756A0165B.title: "O guerreiro trovador"
 	quest.149C12B5C25760B9.quest_desc: ["Céu negro e fumaça: o mundo dos Harkonnen. Lá, o terminal da Guilda mostra o caminho: entre em um dos prédios."]
 	quest.149C12B5C25760B9.title: "Giedi Prime"
 	quest.1570CE2C1357D96B.quest_desc: ["Conte a especiaria antes dos outros. Quando uma colheitadeira for anunciada, fique um minuto ao lado dela sem atacar a tripulação."]
@@ -86,6 +92,8 @@
 	quest.157E8D33770C66A9.title: "Dívidas ruins"
 	quest.1584014434D1AD92.quest_desc: ["Repetível. Uma pequena medida de especiaria, entregue em silêncio, paga em Solari."]
 	quest.1584014434D1AD92.title: "Contrato: recado da Madre"
+	quest.160E08873855F3CE.quest_desc: ["Jamis não aceita vocês na tropa e exige o Amtal: um duelo até a morte, crysknife contra crysknife, sem escudo. Encontrem-no perto de Stilgar, em um sietch, e respondam ao desafio."]
+	quest.160E08873855F3CE.title: "O Amtal"
 	quest.1721A481F93857B2.quest_desc: ["O trono se paga em especiaria. Enviem o tributo e mantenham as contas limpas."]
 	quest.1721A481F93857B2.title: "A parte do Imperador"
 	quest.189AD24EA550F7FD.quest_desc: ["Outros caíram do céu com você. Coloque uma fogueira a céu aberto perto dos destroços e fique ao lado dela por trinta segundos à noite."]
@@ -96,13 +104,15 @@
 	quest.1AF0534C4DDCF9E8.title: "Ferro recolhido"
 	quest.1B34EE2F779A6FE8.quest_desc: ["Em Arrakis, coma uma ração com especiaria nas primeiras horas da noite. Depois fique com vida e sem dormir por cinco minutos, e olhe."]
 	quest.1B34EE2F779A6FE8.title: "O transe da especiaria"
+	quest.1C55C24A2FE8EA76.quest_desc: ["O Barão quer ver vocês em Giedi Prime. Encontrem-no ao lado do oficial dele, no espaçoporto, e ouçam o que ele realmente espera de Arrakis."]
+	quest.1C55C24A2FE8EA76.title: "Um plano dentro do plano"
 	quest.1C571F1A6C925D18.quest_desc: ["Detém projéteis rápidos, não a lâmina lenta. E nunca o ative perto de um laser."]
 	quest.1C571F1A6C925D18.title: "Escudo Holtzman"
-	quest.1CC93565678715DC.quest_desc: ["A Guilda abre suas rotas: a exportação interestelar está liberada. O esquema permite construir o motor de foguete (implantador sobre uma estrutura de motor)."]
-	quest.1CC93565678715DC.title: "Esquema: Licença da Guilda"
+	quest.1CC93565678715DC.quest_desc: ["Só a Guilda cruza o espaço, a bordo de seus cargueiros estelares. Agora ela aceita as cargas de vocês em órbita: a exportação interestelar está liberada. O esquema permite construir o motor de foguete das naves de transporte que sobem até ela (implantador sobre uma estrutura de motor)."]
+	quest.1CC93565678715DC.title: "Esquema: licença da Guilda"
 	quest.1DECA7254C70170D.quest_desc: ["O planeta Salusa Secundus forja os Sardaukar; você leva as suas cores. Fabrique o estandarte da Casa Corrino."]
 	quest.1DECA7254C70170D.title: "O estandarte imperial"
-	quest.1E6E21707B191CDB.quest_desc: ["O mestre dos assassinos da casa calcula olhos inimigos ao redor da Residência. Calem os arqueiros de um acampamento Harkonnen."]
+	quest.1E6E21707B191CDB.quest_desc: ["O velho Mestre Assassino é prisioneiro do Barão, que o envenenou e lhe dá o antídoto gota a gota. Façam o que ele ensinava: contem os olhos do inimigo e depois fechem-nos. Silenciem os arqueiros de um acampamento Harkonnen."]
 	quest.1E6E21707B191CDB.title: "Thufir Hawat, mentat"
 	quest.1F6A1C24986688C2.quest_desc: ["Monte o ornitóptero com o Create Aeronautics (planta no livro da equipe). Um piloto, um passageiro."]
 	quest.1F6A1C24986688C2.title: "Ornitóptero"
@@ -110,7 +120,9 @@
 	quest.20EDC41CD8F85DAF.title: "O troféu de Feyd-Rautha"
 	quest.22318B66A6B61D20.quest_desc: ["Objetivo supremo: uma especiaria que nenhum trono controle. Ajude os Contrabandistas a alcançar 100 pontos de influência na guerra."]
 	quest.22318B66A6B61D20.title: "Todos compram de nós"
-	quest.22D0E7757C13A35C.quest_desc: ["Glossu Rabban espreme Arrakis para o Barão. Extorqua a especiaria, toda ela."]
+	quest.22A5BE318EFC4AD5.quest_desc: ["Perto dos destroços há uma mochila que ninguém deixou cair: um fremkit, com o sinete ducal e uma carta do doutor Yueh. Abram quando estiverem prontos: os caçadores vêm logo atrás. Resistam ou fujam para o deserto como Paul e Jessica: a história continua de um jeito ou de outro."]
+	quest.22A5BE318EFC4AD5.title: "A noite em que Arrakeen caiu"
+	quest.22D0E7757C13A35C.quest_desc: ["Os Fremen chamam Glossu Rabban de « Mudir Nahya », o Governante Demônio. O Barão deixa que o odeiem: quanto pior o sobrinho, mais doce parecerá quem o substituir. Enquanto isso, extorquam a especiaria, toda ela."]
 	quest.22D0E7757C13A35C.title: "Rabban, a Besta"
 	quest.23D0C1DE685A4008.quest_desc: ["Produção acima de tudo: a colheitadeira nunca para, nem quando o verme chega."]
 	quest.23D0C1DE685A4008.title: "As Colheitadeiras do Barão"
@@ -150,6 +162,8 @@
 	quest.3000D969C4183DD9.title: "A especiaria roubada"
 	quest.31D8F4ED2DC1FAFE.quest_desc: ["Passem juntos uma noite inteira no deserto profundo, sem muros. Marquem ao amanhecer, se todos ainda estiverem vivos."]
 	quest.31D8F4ED2DC1FAFE.title: "Uma noite ao relento"
+	quest.33DB1A10198DB701.quest_desc: ["Último ato. Nenhuma nave cruza o espaço sem um Navegador, e nenhum Navegador vive sem especiaria. Quando os Contrabandistas alcançarem 60 pontos de influência na guerra, Staban dirá a vocês onde está uma carga escondida. Busquem-na em Arrakis e levem-na ao agente da Guilda em vinte minutos, com as patrulhas Harkonnen no seu encalço."]
+	quest.33DB1A10198DB701.title: "A especiaria do Navegador"
 	quest.341A8F633D394AB8.quest_desc: ["A história da sua facção foi contada. Reúnam toda a equipe na base e marquem juntos."]
 	quest.341A8F633D394AB8.title: "O conselho"
 	quest.348B242C56F9003D.quest_desc: ["Alguns soldados do duque fugiram para a areia. Persigam os lanceiros dos acampamentos deles."]
@@ -158,18 +172,20 @@
 	quest.35335908BEAF13D9.title: "Juramento: Casa Atreides"
 	quest.368A167CC8FAEC64.quest_desc: ["Cumpra cinco ordens. A sua Casa agora conta com você, e os rivais conhecem o seu nome."]
 	quest.368A167CC8FAEC64.title: "Braço direito"
-	quest.3777A45EDA08D365.quest_desc: ["O duque quer uma aliança com o poder do deserto. Duncan vai viver no sietch: ofereçam água aos Fremen."]
-	quest.3777A45EDA08D365.title: "Duncan Idaho entre os Fremen"
+	quest.3777A45EDA08D365.quest_desc: ["Duncan tinha vivido entre os Fremen e conquistado o respeito deles. Morreu defendendo uma porta contra os Sardaukar: dezenove deles tombaram antes dele. Honrem sua promessa de amizade: ofereçam água aos Fremen."]
+	quest.3777A45EDA08D365.title: "A promessa de Duncan Idaho"
 	quest.39CF562036BCF985.quest_desc: ["Objetivo supremo: uma Irmã em cada corte e o Kwisatz Haderach sob a sua orientação. Ajude a Irmandade a alcançar 100 pontos de influência na guerra."]
 	quest.39CF562036BCF985.title: "A mão por trás de cada trono"
 	quest.3AC9CBD833F8F361.quest_desc: ["A Irmandade não esquece nada. Montem um pequeno arquivo com um atril e estantes."]
 	quest.3AC9CBD833F8F361.title: "A memória das irmãs"
-	quest.3C07A87C090885C8.quest_desc: ["Jessica ensina ao filho que o medo pode ser observado, suportado e deixado passar. Deem a ele um lugar de estudo."]
-	quest.3C07A87C090885C8.title: "As lições de lady Jessica"
-	quest.3C16BA786A2E6E41.quest_desc: ["O duque Leto assume a Residência de Arrakeen. Todos sabem que é uma armadilha: levantem os muros mesmo assim."]
-	quest.3C16BA786A2E6E41.title: "Arrakeen"
+	quest.3C07A87C090885C8.quest_desc: ["Escondida entre os Fremen, Lady Jessica ainda ensina o que a Irmandade lhe ensinou: o medo pode ser observado, suportado e deixado passar. Preparem um lugar de estudo."]
+	quest.3C07A87C090885C8.title: "As lições de Lady Jessica"
+	quest.3C16BA786A2E6E41.quest_desc: ["O duque Leto está morto. Alguns poucos leais ainda mantêm um bairro de Arrakeen e se recusam a baixar o estandarte verde e negro. Ergam de novo as muralhas com eles."]
+	quest.3C16BA786A2E6E41.title: "Os últimos leais"
 	quest.3C1E1CC28FC13420.quest_desc: ["Um Sardaukar nunca é visto despreparado. Deem a seu campeão uma couraça de plastiaço."]
 	quest.3C1E1CC28FC13420.title: "Armadura da legião"
+	quest.3D8FA5BB9B39D016.quest_desc: ["Último ato. Quando a Irmandade alcançar 60 pontos de influência na guerra, a Reverenda Madre oferecerá a vocês a Água da Vida, a bile de um verme afogado. Antes, guardem seus pertences: uma resposta errada mata. O veneno perguntará cinco vezes, e vocês terão dezoito segundos a cada vez."]
+	quest.3D8FA5BB9B39D016.title: "A Água da Vida"
 	quest.3E2678E1AD8799E1.quest_desc: ["Passem um carregamento de especiaria debaixo da contagem imperial e recebam o pagamento."]
 	quest.3E2678E1AD8799E1.title: "A primeira viagem"
 	quest.3EC145A33A0C4A61.quest_desc: ["Cumpra cinco ordens. A sua Casa agora conta com você, e os rivais conhecem o seu nome."]
@@ -198,6 +214,8 @@
 	quest.46C23584AD4D3127.title: "Juramento: Casa Corrino"
 	quest.4758DDA3355E1CB9.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
 	quest.4758DDA3355E1CB9.title: "Primeira ordem"
+	quest.4AA5E6285201C4B0.quest_desc: ["Último ato. Quando a Casa Harkonnen alcançar 60 pontos de influência na guerra, o Barão abrirá a arena em honra de vocês. O gladiador é um soldado dos Atreides, e desta vez ninguém o drogou. Vençam diante da multidão: apenas lâminas, sem escudo."]
+	quest.4AA5E6285201C4B0.title: "A arena de Giedi Prime"
 	quest.4BA1C86E8D1278FA.quest_desc: ["O verme segue as vibrações. Um thumper o afasta de você."]
 	quest.4BA1C86E8D1278FA.title: "O Thumper"
 	quest.4BBDF8B95D80CDBA.quest_desc: ["Sua fragata caiu em Arrakis. Fiquem juntos: em Duna, só se sobrevive em grupo. Pegue um pouco de areia para se orientar."]
@@ -234,13 +252,13 @@
 	quest.5221E0609FC927F2.title: "Esquema: Ornitóptero"
 	quest.522E67C6FC49A3AF.quest_desc: ["Mostrem aos capitães uma bolsa cheia. Eles só seguem quem pode pagar."]
 	quest.522E67C6FC49A3AF.title: "O tesouro escondido"
-	quest.524461CDE1B45518.quest_desc: ["Gurney canta mal a guerra e a ensina bem: o escudo desvia o golpe rápido, então sua lâmina deve chegar com paciência. Tragam escudo e espada."]
+	quest.524461CDE1B45518.quest_desc: ["Dizem que Gurney Halleck escapou com vida junto de um punhado de homens. Suas lições permanecem: o escudo desvia o golpe rápido, por isso a lâmina precisa chegar com paciência. Tragam escudo e espada."]
 	quest.524461CDE1B45518.title: "As lições de Gurney Halleck"
 	quest.52EC49A887FDB1B3.quest_desc: ["Seis poderes disputam Arrakis. Jurem lealdade a UM só: o juramento abre a história dele e fecha as outras. Fremen, Atreides, Harkonnen, Corrino, Contrabandistas ou Bene Gesserit.", "Para jurar, abra uma Casa, marque o juramento dela e clique no estandarte em Recompensas. Um juramento é definitivo.", "Não tenha pressa: perto dos destroços, nada pode ferir você até que tenha jurado."]
 	quest.52EC49A887FDB1B3.title: "Seis caminhos"
 	quest.534BE495F6FD660B.quest_desc: ["Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."]
 	quest.534BE495F6FD660B.title: "A nave para Arrakis"
-	quest.54F1CDF697D42CEB.quest_desc: ["Os Sardaukar não usam suas cores quando lutam pelo Barão. Achem um acampamento Corrino e derrubem a guarda e o comandante."]
+	quest.54F1CDF697D42CEB.quest_desc: ["Na noite em que Arrakeen caiu, legiões de Sardaukar lutaram com o uniforme dos Harkonnen. O disfarce não engana ninguém nos sietches. Encontrem um acampamento Corrino, derrubem a guarda e seu comandante."]
 	quest.54F1CDF697D42CEB.title: "O terror do Imperador"
 	quest.551480956109B486.quest_desc: ["Una-se aos outros mundos do Imperium."]
 	quest.551480956109B486.title: "A Longa Jornada"
@@ -248,16 +266,20 @@
 	quest.55E77C75731F3640.title: "A nave para Arrakis"
 	quest.56D5645128D2468B.quest_desc: ["A Missionaria Protectiva esteve aqui antes de você. Na estação da sua chegada, leia o atril, a bancada de cartografia e o suporte de poções."]
 	quest.56D5645128D2468B.title: "Três sinais na estação"
-	quest.5826790906A50705.quest_desc: ["Liet-Kynes, o planetólogo, sonhava com um Arrakis verde: coletores de vento, dunas plantadas, água escondida nas bacias do sietch."]
-	quest.5826790906A50705.title: "O Sonho de Kynes"
+	quest.5826790906A50705.quest_desc: ["Liet-Kynes, Planetólogo Imperial e Juiz da Transição, foi abandonado no deserto sem água pelos Harkonnen e morreu sobre uma massa pré-especiaria. Seu sonho sobrevive a ele: coletores de vento, dunas plantadas, água escondida nas bacias do sietch."]
+	quest.5826790906A50705.title: "O sonho de Kynes"
 	quest.5A3C71E94D0B8F26.quest_desc: ["Feche um envelope acima do queimador e ligue a alavanca de potência a ele. As hélices inteligentes só empurram para cima: para avançar, use hélices de andesito movidas por um motor.", "Cole tudo com supercola: o que não estiver colado fica no chão. Suba no convés e puxe a alavanca do montador.", "Aumente a potência devagar e cuidado com as mesas. Para pousar, reduza aos poucos: cortar de uma vez derruba a nave."]
 	quest.5A3C71E94D0B8F26.title: "Primeiro voo"
-	quest.5A3F4508B22A5FD9.quest_desc: ["Fale com a Reverenda Madre, atrás do balcão da Guilda no espaçoporto de Kaitain."]
+	quest.5A3F4508B22A5FD9.quest_desc: ["Fale com a Reverenda Madre, atrás do balcão da Guilda no espaçoporto de Wallach IX."]
 	quest.5A3F4508B22A5FD9.title: "A palavra da Irmandade"
 	quest.5A4591F8A987D04A.quest_desc: ["Os Harkonnen caçam os Fremen como animais. Achem o acampamento deles e ataquem os soldados à noite."]
 	quest.5A4591F8A987D04A.title: "Ataque aos Harkonnen"
 	quest.5A6784D946DCEEBC.quest_desc: ["Envie o tributo ao mundo sombrio dos Harkonnen. O Barão recompensa quem entrega."]
 	quest.5A6784D946DCEEBC.title: "Giedi Prime"
+	quest.5B3D085C40627C77.quest_desc: ["O conde Hasimir Fenring governou Arrakis entre duas Casas e sabe o que o Imperador preferiria esquecer. Ele está ao lado do Bashar, no espaçoporto de Kaitain. Escutem o que ele não diz."]
+	quest.5B3D085C40627C77.title: "O amigo do Imperador"
+	quest.5E81A6EE935A80FF.quest_desc: ["A Reverenda Madre que submeteu Paul Atreides à prova do gom jabbar quer agora julgar vocês. Falem com ela em Wallach IX."]
+	quest.5E81A6EE935A80FF.title: "Gaius Helen Mohiam"
 	quest.5EC0F7929B428790.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
 	quest.5EC0F7929B428790.title: "Primeira ordem"
 	quest.602E083BF31E7A25.quest_desc: ["A especiaria move todo o Imperium. Três especiarias e um carvão em um misturador aquecido dão quatro. As caravanas vendem o queimador de blaze."]
@@ -268,12 +290,14 @@
 	quest.623632696D95576A.title: "Thufir Hawat"
 	quest.63857FF6B1E52720.quest_desc: ["Dificuldade: 2 de 5, normal", "Vantagens: uma pistola desde o início; caravanas do Imperador", "Desvantagens: Fremen, Atreides e contrabandistas são seus inimigos", "Sua Casa: ferro, carvão e plastaço no início; 2 corações a mais; você sofre mais com o calor e a sede, e o verme o ouve antes", "Para quem: combatentes", "", "O Barão Vladimir Harkonnen quer retomar Arrakis e sua especiaria a qualquer preço. Os Fremen vão odiar você (-50): suas caravanas não virão mais."]
 	quest.63857FF6B1E52720.title: "Juramento: Casa Harkonnen"
-	quest.648D47A06BC0E10A.quest_desc: ["Uma Reverenda Madre os recebe. Marquem quando a equipe se reunir com calma para ouvir a tarefa."]
-	quest.648D47A06BC0E10A.title: "A Escola Mãe"
+	quest.648D47A06BC0E10A.quest_desc: ["Em Wallach IX ergue-se a Escola Materna, onde cada Irmã aprende a comandar o próprio corpo, depois a própria voz e, por fim, os outros. Marquem esta missão quando a equipe estiver reunida em um lugar tranquilo para ouvir sua tarefa."]
+	quest.648D47A06BC0E10A.title: "A Escola Materna"
 	quest.654A7FD5B9305082.quest_desc: ["Objetivo supremo: justiça por Leto e Arrakis governada com o seu povo. Ajude a Casa Atreides a alcançar 100 pontos de influência na guerra."]
 	quest.654A7FD5B9305082.title: "O nome restaurado"
 	quest.667B754B2A705B5C.quest_desc: ["Uma lâmina para o corpo a corpo e uma pistola maula para o resto. Negócios dão errado."]
 	quest.667B754B2A705B5C.title: "Nunca desarmados"
+	quest.66979308700560C5.quest_desc: ["Staban Tuek não contrata ninguém sem antes olhar nos olhos. Vão se apresentar no espaçoporto de Arrakis."]
+	quest.66979308700560C5.title: "O filho de Esmar"
 	quest.682A4B7EEDB8BAF0.quest_desc: ["O caminho da princesa Irulan: deem água ao povo do deserto e anotem o que aprenderem. Escolham este caminho ou o outro."]
 	quest.682A4B7EEDB8BAF0.title: "Uma clemência discreta"
 	quest.68FBCADA972C3C58.quest_desc: ["Repetível. Entreguem especiaria e recebam em Solari, depois que o Barão se servir."]
@@ -282,7 +306,7 @@
 	quest.6968BE64830C5B6D.title: "As faixas brancas"
 	quest.6A05E5321C3EEB75.quest_desc: ["Repetível. Entreguem oito literjons ao sietch em troca de Solari e estima."]
 	quest.6A05E5321C3EEB75.title: "Contrato: água para o sietch"
-	quest.6A6B31FE0A4075C8.quest_desc: ["Há sempre uma Irmã atrás do trono. Volte a Kaitain pelo espaçoporto e relate o que Arrakis esconde."]
+	quest.6A6B31FE0A4075C8.quest_desc: ["Mohiam fica atrás do trono de Shaddam IV e ouve cada mentira dita diante dele. Voltem a Kaitain pelo espaçoporto e relatem o que Arrakis esconde."]
 	quest.6A6B31FE0A4075C8.title: "A Proclamadora da Verdade"
 	quest.6B54F8183AA8A2CA.quest_desc: ["Desbloqueia a roda de corte e o rolamento de broca (implantador sobre uma broca ou um rolamento mecânico). Capturar uma colheitadeira também o dá."]
 	quest.6B54F8183AA8A2CA.title: "Esquema: Colheitadeira"
@@ -302,8 +326,8 @@
 	quest.700B4778008F7649.title: "O Literjon"
 	quest.705CC09B61AC2615.quest_desc: ["O Barão quer contas, não desculpas. Volte a Giedi Prime pelo espaçoporto e traga carvão para as prensas."]
 	quest.705CC09B61AC2615.title: "Relatório a Giedi Prime"
-	quest.713ABFDFE87F8EA6.quest_desc: ["Esmar Tuek vende água e discrição. Montem seu próprio esconderijo: barris, fora de vista."]
-	quest.713ABFDFE87F8EA6.title: "Os termos de Tuek"
+	quest.713ABFDFE87F8EA6.quest_desc: ["Esmar Tuek foi morto na noite em que Arrakeen caiu. Agora seu filho Staban lidera os contrabandistas, com o mesmo ofício: água, discrição e nenhuma briga com quem paga. Montem seu próprio esconderijo: barris, longe dos olhos."]
+	quest.713ABFDFE87F8EA6.title: "As condições de Tuek"
 	quest.71414565686EA83E.quest_desc: ["O caminho de Shaddam: quebrem os Fedaykin antes que descubram a própria força. Escolham este caminho ou o outro."]
 	quest.71414565686EA83E.title: "A ordem de ferro"
 	quest.7195BBF3993FE80E.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
@@ -312,7 +336,7 @@
 	quest.71FB8C94ECAB12CA.title: "Reconhecimento"
 	quest.725A56BBAD98EFCF.quest_desc: ["Dois lugares e um porta-malas: agache e clique direito para abrir. Agache e bata com a mão vazia em um veículo vazio e parado para guardá-lo."]
 	quest.725A56BBAD98EFCF.title: "O buggy das dunas"
-	quest.736808AB58194CBD.quest_desc: ["Lá começou o seu juramento. Volte a Caladan pelo espaçoporto e traga mudas para Arrakis."]
+	quest.736808AB58194CBD.quest_desc: ["Caladan tem um novo senhor: o Imperador a entregou ao conde Fenring, que a governa de longe. As colinas não mudaram. Voltem para lá pelo espaçoporto e tragam mudas para Arrakis."]
 	quest.736808AB58194CBD.title: "As verdes colinas de Caladan"
 	quest.7369394739AAADDE.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
 	quest.7369394739AAADDE.title: "Primeira ordem"
@@ -328,14 +352,16 @@
 	quest.778CD27F3238C65D.title: "Braço direito"
 	quest.7797C6A7EF09050C.quest_desc: ["Uma cota digna de uma Grande Casa: colheitadeira, carryall e toda a equipe na areia."]
 	quest.7797C6A7EF09050C.title: "O Grande Comboio"
+	quest.77C06F25524262ED.quest_desc: ["Último ato. Quando a Casa Atreides alcançar 60 pontos de influência na guerra, Feyd-Rautha, herdeiro do Barão, atenderá ao chamado do kanly. Falem com o oficial no salão de Arrakeen e enfrentem Feyd: um círculo, apenas lâminas, sem escudo. Cuidado com o esporão envenenado no quadril dele."]
+	quest.77C06F25524262ED.title: "Kanly"
 	quest.783D684761EC5511.quest_desc: ["A prova de Shai-Hulud. As caravanas às vezes trazem dentes de verme: fiquem de olho no estoque e comprem um."]
 	quest.783D684761EC5511.title: "Dentes de verme"
 	quest.78DC9B6156FDF7CD.quest_desc: ["Uma colheitadeira Harkonnen enche o porão para você. Deixe a carga crescer, derrube o capitão e saia com a especiaria antes do verme."]
 	quest.78DC9B6156FDF7CD.title: "Carga de ninguém"
 	quest.794853A4E5854B35.quest_desc: ["Uma erupção de especiaria sempre atrai o verme. Um vigia, alguns coletores, e partam antes que ele chegue. Esta primeira colheita abre as passagens da Guilda para outros mundos."]
 	quest.794853A4E5854B35.title: "Primeira Colheita"
-	quest.796F2F3377672667.quest_desc: ["Como Paul e Jessica, fuja de ornitóptero para o deserto profundo e una-se aos Fremen."]
-	quest.796F2F3377672667.title: "Fuga para o Deserto"
+	quest.796F2F3377672667.quest_desc: ["Eles escaparam em um ornitóptero, direto para uma tempestade onde ninguém ousou segui-los. Tomem o mesmo caminho: voem para o deserto profundo e juntem-se aos Fremen."]
+	quest.796F2F3377672667.title: "O caminho de Paul e Jessica"
 	quest.7A9E5264B3593AC9.quest_desc: ["A lâmina sagrada, talhada de um dente de Shai-Hulud. Uma lâmina fremen desembainhada precisa provar a vida antes de voltar à bainha."]
 	quest.7A9E5264B3593AC9.title: "A faca cris"
 	quest.7BD3689460133B1C.quest_desc: ["Água e uma bússola: ninguém parte despreparado. A Guilda transporta quem tem a licença."]
@@ -362,6 +388,7 @@
 	reward.0A90F1B9E46A2A7A.title: "Casa Harkonnen +5 (Reputação)"
 	reward.100DD13768BA5965.title: "Irmandade Bene Gesserit +5 (Reputação)"
 	reward.1233FCD648E4BF74.title: "Casa Harkonnen +3 (Reputação)"
+	reward.1440D8E648CC6DF8.title: "Casa Atreides +10 (Reputação)"
 	reward.15256AEEEE5ACDA2.title: "Fremen +10 (Reputação)"
 	reward.15D894926D1C3B02.title: "Casa Corrino +10 (Reputação)"
 	reward.17EA24E4FAB324CE.title: "Contrabandistas +3 (Reputação)"
@@ -370,6 +397,7 @@
 	reward.1A7930670918C5EB.title: "Irmandade Bene Gesserit +3 (Reputação)"
 	reward.1B3920AA62C74DCC.title: "Fremen +5 (Reputação)"
 	reward.1B9C5B4A080C73ED.title: "Fremen +15 (Reputação)"
+	reward.1BBDB5B49FCA6410.title: "Casa Atreides +5 (Reputação)"
 	reward.1C2C786B38598D30.title: "Casa Corrino +10 (Reputação)"
 	reward.1C94F06E8B2D7A53.title: "Casa Atreides +10 (Reputação)"
 	reward.201A8C69B03818EA.title: "Juramento: Casa Harkonnen"
@@ -384,16 +412,23 @@
 	reward.2F60B8D3C71E954A.title: "Contrabandistas +10 (Reputação)"
 	reward.302C7CDF1FDE6928.title: "Fremen +5 (Reputação)"
 	reward.311363392318BD73.title: "Fremen +10 (Reputação)"
+	reward.31B33243A99BF972.title: "Casa Harkonnen +5 (Reputação)"
+	reward.31C4E5899407710B.title: "Contrabandistas +5 (Reputação)"
 	reward.3374E83E741BFFBE.title: "Irmandade Bene Gesserit +15 (Reputação)"
+	reward.352953AFF9A60856.title: "Casa Corrino +5 (Reputação)"
 	reward.362078AEE2B7101A.title: "Fremen +10 (Reputação)"
 	reward.37CF3BAB5DA48912.title: "Contrabandistas +5 (Reputação)"
 	reward.399BCC8F2FC372B9.title: "Fremen +15 (Reputação)"
 	reward.3BE716B016F22668.title: "Contrabandistas +10 (Reputação)"
 	reward.3BE9F3A0517EF820.title: "Irmandade Bene Gesserit +5 (Reputação)"
+	reward.3C566AB03B932062.title: "Casa Corrino +10 (Reputação)"
 	reward.3DA95E8C4A1DCB99.title: "Juramento: Casa Corrino"
+	reward.3DCCAC2BAB1E7344.title: "Irmandade Bene Gesserit +5 (Reputação)"
 	reward.40936C7FD66047D2.title: "Juramento: Irmandade Bene Gesserit"
 	reward.420B1192DCADCF82.title: "Casa Atreides +10 (Reputação)"
 	reward.427365E5BB55F517.title: "Tributo pago"
+	reward.434DCB0F930E02F3.title: "Contrabandistas +10 (Reputação)"
+	reward.450CC276A8453826.title: "Fremen +5 (Reputação)"
 	reward.45D78D67FBDCDD08.title: "Fremen +15 (Reputação)"
 	reward.4668767D9979EB71.title: "Tributo pago"
 	reward.46C0A97979DDBB25.title: "Irmandade Bene Gesserit +5 (Reputação)"
@@ -405,7 +440,9 @@
 	reward.4E3B85B4D1758AB7.title: "Irmandade Bene Gesserit +5 (Reputação)"
 	reward.509AB752840B26EA.title: "Fremen +5 (Reputação)"
 	reward.53D7A1E8640B2C9F.title: "Fremen +10 (Reputação)"
+	reward.564FD4346FFC12C5.title: "Fremen +10 (Reputação)"
 	reward.576EFA0D81AED0FA.title: "Casa Atreides +5 (Reputação)"
+	reward.58BF5768701F39AC.title: "Casa Harkonnen +10 (Reputação)"
 	reward.5C5216F2F43772D9.title: "Fremen +10 (Reputação)"
 	reward.5CB1B4BEC114C578.title: "Casa Harkonnen +10 (Reputação)"
 	reward.63AFF701524A58F1.title: "Fremen +5 (Reputação)"
@@ -418,8 +455,22 @@
 	reward.751816C31D75CF27.title: "Tributo pago"
 	reward.756D9A5CEFC07995.title: "Casa Atreides +3 (Reputação)"
 	reward.7A09675FEBD7F25B.title: "Juramento: Fremen"
+	reward.7A74E1CE1176EC1A.title: "Irmandade Bene Gesserit +10 (Reputação)"
 	reward.7B855EDD9415A4BE.title: "Casa Corrino +3 (Reputação)"
+	task.135CB4E0497BBBD8.title: "Falar com Staban Tuek"
+	task.14E998C2C7C4F3F2.title: "Plantar uma algaroba e defendê-la"
+	task.168A0BF8D86057E7.title: "Falar com o conde Fenring em Kaitain"
+	task.1A28C1E66CA56983.title: "Vencer na arena"
+	task.1B0AE04D39B68525.title: "Encontrar Gurney Halleck entre os contrabandistas"
+	task.313E24E77CE092A0.title: "Abrir o fremkit e sobreviver à noite"
 	task.3AC52B1D6173F90E.title: "Monte um verme por 300 blocos"
+	task.4026D8CDC606367A.title: "Vencer o Amtal contra Jamis"
+	task.413E20204EF7D4A3.title: "Sobreviver à agonia da especiaria"
+	task.4820D19430DB1FDA.title: "Falar com a Reverenda Madre Mohiam"
+	task.4DEA36C96A7DA594.title: "Comprar cinco votos no Landsraad"
 	task.5B1D7E0A94C2F368.title: "Entregar uma caixa lacrada"
 	task.5C0E9A7714D2B863.title: "Guardião do Deserto Profundo"
+	task.67576F60144E963D.title: "Falar com o Barão em Giedi Prime"
+	task.6892E031233F9C8E.title: "Derrotar Feyd-Rautha em duelo"
+	task.74A8D8C5E5097730.title: "Levar a carga escondida à Guilda"
 }

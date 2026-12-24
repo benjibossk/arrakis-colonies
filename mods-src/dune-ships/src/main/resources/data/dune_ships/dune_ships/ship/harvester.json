@@ -1,0 +1,14 @@
+{
+  "structure": "dune:block_harvester",
+  "helm": [13, 9, 5],
+  "pilot_seat": [13, 9, 6],
+  "mode": "hover",
+  "speed": 3.5,
+  "acceleration": 1.0,
+  "climb": 2.0,
+  "descend": 2.0,
+  "turn": 10.0,
+  "hover_height": 1.0,
+  "tank": 96000,
+  "burn": 2.0
+}

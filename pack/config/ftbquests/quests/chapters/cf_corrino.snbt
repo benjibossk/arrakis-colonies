@@ -143,6 +143,20 @@
 			y: 2.0d
 		}
 		{
+			dependencies: ["4FF492FF25387DB7"]
+			icon: { count: 1, id: "minecraft:writable_book" }
+			id: "5B3D085C40627C77"
+			rewards: [
+				{ count: 32, id: "41E457216B71049B", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 corrino", icon: { count: 1, id: "dune:fanion_corrino" }, id: "352953AFF9A60856", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecraft:writable_book" }, id: "168A0BF8D86057E7", type: "custom" }
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
 			dependencies: ["46C23584AD4D3127"]
 			icon: { count: 1, id: "dune:fanion_corrino" }
 			id: "7369394739AAADDE"
@@ -168,6 +182,22 @@
 			]
 			x: 2.0d
 			y: 5.0d
+		}
+		{
+			dependencies: ["425BB8760A4BAAF3"]
+			icon: { count: 1, id: "dunemm:emperor_assignment" }
+			id: "0A33B79BB36F2325"
+			rewards: [
+				{ count: 64, id: "163C896BD99DB782", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 4, id: "05A743355F326463", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+				{ command: "/dune_rep {p} 10 corrino", icon: { count: 1, id: "dune:fanion_corrino" }, id: "3C566AB03B932062", permission_level: 2, silent: true, type: "command" }
+			]
+			size: 1.5d
+			tasks: [
+				{ icon: { count: 1, id: "dunemm:emperor_assignment" }, id: "4DEA36C96A7DA594", type: "custom" }
+			]
+			x: 4.0d
+			y: 7.0d
 		}
 		{
 			dependencies: ["425BB8760A4BAAF3"]

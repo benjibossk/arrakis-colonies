@@ -1,0 +1,568 @@
+package fr.dune.ships;
+
+import dev.ryanhcode.sable.Sable;
+import dev.ryanhcode.sable.api.block.BlockEntitySubLevelActor;
+import dev.ryanhcode.sable.api.physics.constraint.FixedConstraintConfiguration;
+import dev.ryanhcode.sable.api.physics.constraint.FixedConstraintHandle;
+import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
+import dev.ryanhcode.sable.companion.math.BoundingBox3dc;
+import dev.ryanhcode.sable.companion.math.Pose3d;
+import dev.ryanhcode.sable.physics.config.dimension_physics.DimensionPhysicsData;
+import dev.ryanhcode.sable.sublevel.ServerSubLevel;
+import dev.ryanhcode.sable.sublevel.SubLevel;
+import dev.ryanhcode.sable.sublevel.system.SubLevelPhysicsSystem;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Quaterniond;
+import org.joml.Vector3d;
+
+/**
+ * The suspensor drive. Sable calls it once per tick and once per physics step while the ship is loaded: nothing runs
+ * for a ship that is not, nothing is pushed while it rests still on the ground, and its state is saved with the ship.
+ */
+public final class HelmBlockEntity extends BlockEntity implements BlockEntitySubLevelActor {
+    /** Without a pilot the ship holds still for this long, then comes down. */
+    private static final int HOVER_TICKS = 200;
+    private static final int INPUT_TIMEOUT = 30;
+    /** Told to go down, a ship that stays within STILL blocks for a second has landed. */
+    private static final int LANDED_TICKS = 20;
+    private static final double STILL = 0.3;
+    /** On uneven ground it may keep rocking: after five seconds within one block it has landed too. */
+    private static final int ROCKING_TICKS = 100;
+    private static final double ROCKING = 1;
+    /** On the ground a ship may lean as the ground does, up to this tilt (sine, about 5 degrees). */
+    private static final double LEAN = 0.087;
+    /** It has landed when it leans less than this (cosine, about 7 degrees). */
+    private static final double LEVEL = 0.9925;
+    /** Still leaning more after this long, it is held as it is. */
+    private static final int GIVE_UP_TICKS = 300;
+    /** A held ship looks this often whether its ground is still there. */
+    private static final int GROUND_CHECK = 40;
+    /** Fastest way down of a ground machine that left a cliff; it slows down near the ground. */
+    private static final double DROP = 5;
+    private static final double GLIDE = 1.5;
+    private static final double TOUCHDOWN = 0.8;
+    /** How far ahead the world must be loaded, in blocks. */
+    private static final int LOOK_AHEAD = 24;
+    /** A ground machine stops before a step higher than this. */
+    private static final int MAX_STEP = 6;
+    private static final double COLUMN_STEP = 8;
+
+    @Nullable
+    private ResourceLocation ship;
+    private BlockPos seatOffset = BlockPos.ZERO;
+    private double fuel;
+    private boolean landed;
+    private int unmanned = HOVER_TICKS;
+
+    // not saved
+    @Nullable
+    private ShipDefinition definition;
+    @Nullable
+    private ServerPlayer pilot;
+    private float forward;
+    private float turn;
+    private float up;
+    private int inputAge;
+    private int orderTicks;
+    private int clock;
+    private int stillTicks;
+    private int touchTicks;
+    private int landingTicks;
+    private double stillLow;
+    private double stillHigh;
+    private boolean blocked;
+    private double lastY = Double.NaN;
+    private double holdY = Double.NaN;
+    private boolean active;
+    /** Holds a landed ship to the world, so that the physics engine can put it to sleep. */
+    @Nullable
+    private FixedConstraintHandle anchor;
+    private int restGround = Integer.MIN_VALUE;
+    private double targetYaw;
+    private final Vector3d target = new Vector3d();
+
+    public HelmBlockEntity(BlockPos pos, BlockState state) {
+        super(DuneShips.HELM_ENTITY.get(), pos, state);
+    }
+
+    void setup(ResourceLocation shipId, BlockPos seat, int fuelUnits) {
+        ship = shipId;
+        seatOffset = seat;
+        fuel = fuelUnits;
+        setChanged();
+    }
+
+    @Nullable
+    ResourceLocation ship() {
+        return ship;
+    }
+
+    int fuel() {
+        return (int) fuel;
+    }
+
+    boolean landed() {
+        return landed;
+    }
+
+    @Nullable
+    ServerPlayer pilot() {
+        return pilot;
+    }
+
+    @Nullable
+    ShipDefinition definition() {
+        if (definition == null && ship != null && level != null) {
+            definition = level.registryAccess().registryOrThrow(ShipDefinition.REGISTRY).get(ship);
+        }
+        return definition;
+    }
+
+    @Nullable
+    ServerSubLevel craft() {
+        SubLevel subLevel = level == null ? null : Sable.HELPER.getContaining(level, worldPosition);
+        return subLevel instanceof ServerSubLevel server && !server.isRemoved() ? server : null;
+    }
+
+    // ---------- the pilot ----------
+
+    private BlockPos seat() {
+        return worldPosition.offset(seatOffset);
+    }
+
+    private boolean isPilot(ServerPlayer player) {
+        Entity seat = player.getVehicle();
+        return seat != null && !player.isRemoved() && player.level() == level && seat.blockPosition().equals(seat());
+    }
+
+    /** The seat is looked up every fifth tick, and only while nobody is known to sit in it. */
+    private void findPilot() {
+        if (pilot != null && isPilot(pilot)) {
+            return;
+        }
+        if (pilot != null) {
+            pilot = null;
+            release();
+        }
+        if (clock % 5 != 0 || level == null) {
+            return;
+        }
+        for (Entity seat : level.getEntities((Entity) null, new AABB(seat()), Entity::isVehicle)) {
+            if (seat.getFirstPassenger() instanceof ServerPlayer player && isPilot(player)) {
+                pilot = player;
+                return;
+            }
+        }
+    }
+
+    private void release() {
+        forward = 0;
+        turn = 0;
+        up = 0;
+    }
+
+    /** Keys sent by a client: only the player who sits at this helm is listened to. */
+    void steer(ServerPlayer player, ShipNetwork.Input input) {
+        if (orderTicks > 0 || player != pilot || !isPilot(player)) {
+            return;
+        }
+        forward = Mth.clamp(input.forward(), -1, 1);
+        turn = Mth.clamp(input.turn(), -1, 1);
+        up = Mth.clamp(input.up(), -1, 1);
+        inputAge = 0;
+    }
+
+    /** Orders of the test command: they replace the pilot for a while. */
+    void order(float forwardOrder, float turnOrder, float upOrder, int ticks) {
+        forward = Mth.clamp(forwardOrder, -1, 1);
+        turn = Mth.clamp(turnOrder, -1, 1);
+        up = Mth.clamp(upOrder, -1, 1);
+        orderTicks = ticks;
+    }
+
+    /** Sits the player down as if they had used the seat. */
+    void takeSeat(ServerPlayer player, BlockHitResult hit) {
+        if (level == null || craft() == null || player.isPassenger()) {
+            return;
+        }
+        if (pilot != null && isPilot(pilot)) {
+            player.displayClientMessage(Component.translatable("message.dune_ships.taken"), true);
+            return;
+        }
+        BlockPos seat = seat();
+        level.getBlockState(seat).useItemOn(ItemStack.EMPTY, level, player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(seat.getCenter(), Direction.UP, seat, false));
+    }
+
+    // ---------- fuel ----------
+
+    /** Same worth as in the vehicles of dune_vehicles. */
+    private static int worth(ItemStack stack) {
+        return switch (BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath()) {
+            case "coal", "charcoal" -> 1600;
+            case "spice" -> 4800;
+            default -> 1200;
+        };
+    }
+
+    void refuel(ServerPlayer player, ItemStack stack) {
+        ShipDefinition def = definition();
+        if (def == null) {
+            return;
+        }
+        int each = worth(stack);
+        int count = Math.min(stack.getCount(), (int) ((def.tank() - fuel) / each));
+        if (count > 0) {
+            fuel += (double) count * each;
+            stack.consume(count, player);
+            setChanged();
+        }
+        player.displayClientMessage(Component.translatable("message.dune_ships.fuel", percent(def)), true);
+    }
+
+    void setFuel(int percent) {
+        ShipDefinition def = definition();
+        if (def != null) {
+            fuel = def.tank() * percent / 100.0;
+            setChanged();
+        }
+    }
+
+    private int percent(ShipDefinition def) {
+        return Mth.clamp((int) Math.ceil(fuel * 100.0 / def.tank()), 0, 100);
+    }
+
+    // ---------- once per tick: what the ship should do ----------
+
+    @Override
+    public void sable$tick(ServerSubLevel craft) {
+        ShipDefinition def = definition();
+        if (def == null || !(level instanceof ServerLevel world)) {
+            active = false;
+            return;
+        }
+        clock++;
+        findPilot();
+        if (orderTicks > 0) {
+            if (--orderTicks == 0) {
+                release();
+            }
+        } else if (pilot != null && ++inputAge > INPUT_TIMEOUT) {
+            release();
+        }
+        boolean manned = pilot != null || orderTicks > 0;
+        double y = craft.logicalPose().position().y();
+        double moved = Double.isNaN(lastY) ? 0 : y - lastY;
+        lastY = y;
+
+        if (landed && manned && up > 0 && fuel > 0) {
+            landed = false;
+            stillTicks = 0;
+            touchTicks = 0;
+            holdY = Double.NaN;
+        }
+        if (landed && Math.abs(moved) > 0.15) {
+            // the ground went away, or something pushed the ship: settle again
+            landed = false;
+            unmanned = HOVER_TICKS;
+        }
+        if (landed && clock % GROUND_CHECK == 0) {
+            int ground = ground(world, craft.boundingBox(), 0, 0);
+            if (restGround == Integer.MIN_VALUE) {
+                restGround = ground;
+            } else if (ground < restGround - 1) {
+                landed = false;
+                unmanned = HOVER_TICKS;
+            }
+        }
+        active = !landed;
+        if (landed) {
+            blocked = false;
+            report(world, craft, def);
+            return;
+        }
+        unmanned = manned ? 0 : Math.min(unmanned + 1, HOVER_TICKS);
+        fuel = Math.max(0, fuel - def.burn());
+        if (clock % 20 == 0) {
+            setChanged();
+        }
+        plan(world, craft, def, manned, y, moved);
+        report(world, craft, def);
+    }
+
+    private void plan(ServerLevel world, ServerSubLevel craft, ShipDefinition def, boolean manned, double y,
+                      double moved) {
+        BoundingBox3dc box = craft.boundingBox();
+        boolean powered = fuel > 0;
+        boolean hover = def.mode() == ShipDefinition.Mode.HOVER;
+
+        // heading, flat
+        Direction front = getBlockState().getValue(HelmBlock.FACING);
+        Vector3d heading = craft.logicalPose().transformNormal(
+                new Vector3d(front.getStepX(), 0, front.getStepZ()), new Vector3d());
+        heading.y = 0;
+        if (heading.lengthSquared() < 1.0E-4) {
+            heading.set(front.getStepX(), 0, front.getStepZ());
+        }
+        heading.normalize();
+
+        double speed = !manned ? 0 : forward >= 0 ? forward * def.speed() : forward * def.speed() * 0.4;
+        if (!powered) {
+            speed *= 0.4;
+        }
+        int ground = ground(world, box, 0, 0);
+        blocked = false;
+        if (speed != 0) {
+            double side = Math.signum(speed) * LOOK_AHEAD;
+            double dx = heading.x * side;
+            double dz = heading.z * side;
+            if (!open(world, box, dx, dz)
+                    || hover && ground(world, box, dx * 0.5, dz * 0.5) > box.minY() + MAX_STEP) {
+                blocked = true;
+                speed = 0;
+            } else if (hover) {
+                // rise before the slope is under the machine
+                ground = Math.max(ground, ground(world, box, dx * 0.35, dz * 0.35));
+            }
+        }
+
+        boolean overVoid = ground <= world.getMinBuildHeight();
+        double clearance = box.minY() - ground;
+        boolean leaving = !powered || !manned && unmanned >= HOVER_TICKS || hover && manned && up < 0;
+        double climb;
+        if (leaving) {
+            climb = overVoid && !manned ? 0 : -GLIDE;
+        } else if (hover) {
+            double most = clearance > def.hoverHeight() + 8 ? Math.max(DROP, def.descend()) : def.descend();
+            climb = Mth.clamp((ground + def.hoverHeight() - box.minY()) * 1.5, -most, def.climb());
+        } else if (manned && up != 0) {
+            climb = up > 0 ? up * def.climb() : up * def.descend();
+        } else {
+            if (Double.isNaN(holdY) || Math.abs(holdY - y) > 2) {
+                holdY = y;
+            }
+            climb = Mth.clamp(holdY - y, -1.5, 1.5);
+        }
+        if (leaving || hover || manned && up != 0) {
+            holdY = Double.NaN;
+        }
+        if (climb < 0 && !overVoid) {
+            climb = Math.max(climb, -Math.max(TOUCHDOWN, clearance * 0.7));
+        }
+        if (climb > 0 && box.maxY() > world.getMaxBuildHeight() - 3) {
+            climb = 0;
+            blocked = true;
+        }
+        if (climb < 0 && box.minY() < world.getMinBuildHeight() + 4) {
+            climb = 0;
+        }
+
+        // down is asked for and nothing gives way: the ship stands on something
+        boolean landing = (leaving || !hover && manned && up < 0) && climb <= -0.5 && speed == 0;
+        touchTicks = landing && moved > climb / 20 * 0.5 ? touchTicks + 1 : 0;
+        landingTicks = touchTicks > 0 ? landingTicks + 1 : Math.max(0, landingTicks - 1);
+        if (landing && settled(y) && (top(craft).y > LEVEL || landingTicks > GIVE_UP_TICKS)) {
+            landed = true;
+            restGround = ground;
+            landingTicks = 0;
+            active = false;
+            stillTicks = 0;
+            touchTicks = 0;
+            setChanged();
+            return;
+        }
+        if (!landing) {
+            stillTicks = 0;
+        }
+        target.set(heading.x * speed, climb, heading.z * speed);
+        targetYaw = manned && powered ? Math.toRadians(turn * def.turn()) : 0;
+    }
+
+    /** Has the ship stopped going down? Judged on how far it moved, since a ship on a dune rocks for a long time. */
+    private boolean settled(double y) {
+        if (stillTicks == 0 || Math.max(stillHigh, y) - Math.min(stillLow, y) > ROCKING) {
+            stillTicks = 0;
+            stillLow = y;
+            stillHigh = y;
+        }
+        stillTicks++;
+        stillLow = Math.min(stillLow, y);
+        stillHigh = Math.max(stillHigh, y);
+        return stillTicks >= ROCKING_TICKS || stillTicks >= LANDED_TICKS && stillHigh - stillLow < STILL;
+    }
+
+    /** Highest ground under the box, moved by dx and dz: a column every few blocks, from the height map. */
+    private static int ground(ServerLevel world, BoundingBox3dc box, double dx, double dz) {
+        int highest = world.getMinBuildHeight();
+        int across = Mth.ceil((box.maxX() - box.minX()) / COLUMN_STEP);
+        int along = Mth.ceil((box.maxZ() - box.minZ()) / COLUMN_STEP);
+        for (int i = 0; i <= across; i++) {
+            for (int k = 0; k <= along; k++) {
+                int x = Mth.floor(Mth.lerp((double) i / across, box.minX(), box.maxX()) + dx);
+                int z = Mth.floor(Mth.lerp((double) k / along, box.minZ(), box.maxZ()) + dz);
+                if (world.hasChunk(x >> 4, z >> 4)) {
+                    highest = Math.max(highest, world.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z));
+                }
+            }
+        }
+        return highest;
+    }
+
+    /** Is the world running, and inside its border, where the box would be? */
+    private static boolean open(ServerLevel world, BoundingBox3dc box, double dx, double dz) {
+        for (int i = 0; i < 3; i++) {
+            for (int k = 0; k < 3; k++) {
+                BlockPos pos = BlockPos.containing(Mth.lerp(i / 2.0, box.minX(), box.maxX()) + dx, 64,
+                        Mth.lerp(k / 2.0, box.minZ(), box.maxZ()) + dz);
+                if (!world.isPositionEntityTicking(pos) || !world.getWorldBorder().isWithinBounds(pos)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private void report(ServerLevel world, ServerSubLevel craft, ShipDefinition def) {
+        if (pilot == null || clock % 5 != 0) {
+            return;
+        }
+        BoundingBox3dc box = craft.boundingBox();
+        int ground = ground(world, box, 0, 0);
+        int height = ground <= world.getMinBuildHeight() ? -1 : Math.max(0, Mth.floor(box.minY() - ground));
+        double speed = Math.hypot(craft.latestLinearVelocity.x, craft.latestLinearVelocity.z);
+        int flags = (landed ? ShipNetwork.Status.LANDED : 0) | (blocked ? ShipNetwork.Status.BLOCKED : 0);
+        PacketDistributor.sendToPlayer(pilot, new ShipNetwork.Status(worldPosition, percent(def),
+                (int) Math.round(speed * 10), height, (byte) flags));
+    }
+
+    // ---------- once per physics step: get there gently ----------
+
+    @Override
+    public void sable$physicsTick(ServerSubLevel craft, RigidBodyHandle handle, double step) {
+        ShipDefinition def = definition;
+        if (def == null || level == null || !handle.isValid()) {
+            return;
+        }
+        if (landed) {
+            hold(craft, handle);
+            return;
+        }
+        letGo();
+        if (!active) {
+            return;
+        }
+        Vector3d gravity = DimensionPhysicsData.getGravity(level, craft.logicalPose().position());
+
+        // towards the wanted speed, never faster than the drive allows; the suspensor cancels the weight
+        Vector3d linear = target.sub(handle.getLinearVelocity(new Vector3d()), new Vector3d());
+        double flat = Math.hypot(linear.x, linear.z);
+        double most = def.acceleration() * step;
+        if (flat > most) {
+            linear.x *= most / flat;
+            linear.z *= most / flat;
+        }
+        double lift = 6.0 * step;
+        linear.y = Mth.clamp(linear.y, -lift, lift);
+        linear.sub(gravity.mul(step));
+
+        // upright, turning at the wanted rate
+        Vector3d top = top(craft);
+        Vector3d angular = new Vector3d(top).cross(0, 1, 0);
+        if (top.y < 0 && angular.lengthSquared() < 0.01) {
+            angular.set(1, 0, 0);
+        }
+        double lean = angular.length();
+        if (touchTicks > 3 && top.y > 0 && lean > 1.0E-6) {
+            // on the ground: do not fight its slope, that is what keeps a ship rocking, only what is too steep to walk
+            angular.mul(Math.max(0, 1 - LEAN / lean));
+        }
+        limit(angular.mul(4), 1.2);
+        angular.y += targetYaw;
+        angular.sub(handle.getAngularVelocity(new Vector3d()));
+        limit(angular, 5.0 * step);
+
+        handle.addLinearAndAngularVelocity(linear, angular);
+    }
+
+    private static Vector3d top(ServerSubLevel craft) {
+        return craft.logicalPose().transformNormal(new Vector3d(0, 1, 0), new Vector3d()).normalize();
+    }
+
+    /**
+     * Ties a landed ship to the world where it stands. It then comes to a complete rest, and after two seconds the
+     * physics engine stops working on it and on its contacts. The tie is not saved: it is made again after a load.
+     */
+    private void hold(ServerSubLevel craft, RigidBodyHandle handle) {
+        if (anchor != null && anchor.isValid()) {
+            return;
+        }
+        handle.addLinearAndAngularVelocity(handle.getLinearVelocity(new Vector3d()).negate(),
+                handle.getAngularVelocity(new Vector3d()).negate());
+        Pose3d pose = craft.logicalPose();
+        anchor = SubLevelPhysicsSystem.require(craft.getLevel()).getPipeline().addConstraint(null, craft,
+                new FixedConstraintConfiguration(new Vector3d(pose.position()), new Vector3d(pose.rotationPoint()),
+                        new Quaterniond(pose.orientation())));
+    }
+
+    /** Also for a helm that is taken away; not when its chunk unloads, the engine drops the tie with the ship. */
+    void letGo() {
+        if (anchor != null) {
+            if (anchor.isValid()) {
+                anchor.remove();
+            }
+            anchor = null;
+        }
+    }
+
+    private static void limit(Vector3d vector, double length) {
+        double now = vector.length();
+        if (now > length) {
+            vector.mul(length / now);
+        }
+    }
+
+    // ---------- saved with the ship ----------
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        if (ship != null) {
+            tag.putString("Ship", ship.toString());
+        }
+        tag.put("Seat", NbtUtils.writeBlockPos(seatOffset));
+        tag.putDouble("Fuel", fuel);
+        tag.putBoolean("Landed", landed);
+        tag.putInt("Unmanned", unmanned);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        ship = tag.contains("Ship") ? ResourceLocation.tryParse(tag.getString("Ship")) : null;
+        definition = null;
+        seatOffset = NbtUtils.readBlockPos(tag, "Seat").orElse(BlockPos.ZERO);
+        fuel = tag.getDouble("Fuel");
+        landed = tag.getBoolean("Landed");
+        unmanned = tag.contains("Unmanned") ? tag.getInt("Unmanned") : HOVER_TICKS;
+    }
+}

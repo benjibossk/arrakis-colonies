@@ -124,17 +124,23 @@ WAR_JS = r"""
 const fs=require('fs'),vm=require('vm'),c=vm.createContext({Math,Object,JSON})
 vm.runInContext(fs.readFileSync(process.argv[1],'utf8')+';this.W={warNew,warTurn,warOrder,warObey,WAR_KEYS}',c)
 const W=c.W,out={},rng=s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}
-for(const n of [1,4])for(const h of W.WAR_KEYS){const l=[];for(let g=1;g<=60;g++){const r=rng(g*7919),st=W.warNew();let d=0,w=''
+for(const n of [1,4])for(const h of W.WAR_KEYS){const l=[],m=[];for(let g=1;g<=60;g++){const r=rng(g*7919),st=W.warNew();let d=0,w='',e=0
 while(w!=h&&d<900){d++;for(let i=0;i<n;i++)if(r()<+process.argv[2])W.warObey(st,h,W.warOrder(st,h,r),n)
-w=W.warTurn(st,r)}l.push(d)}
-out[h+n]=l.sort((a,b)=>a-b)[30]/3}
+w=W.warTurn(st,r);if(!e&&(w==h||st.aim[h]>=+process.argv[3]))e=d}l.push(d);m.push(e||d)}
+out[h+n]=l.sort((a,b)=>a-b)[30]/3;out[h+n+'act']=m.sort((a,b)=>a-b)[30]/3}
 console.log(JSON.stringify(out))"""
+
+
+def act_gauge():
+    """gauge that opens the last act of a House"""
+    with open(os.path.join(root, 'server/kubejs/server_scripts/dune_acts.js'), encoding='utf-8') as f:
+        return re.search(r'const ACT_GAUGE = (\d+)', f.read()).group(1)
 
 
 def war_hours():
     engine = os.path.join(root, 'server/kubejs/server_scripts/dune_war_engine.js')
     try:
-        r = subprocess.run(['node', '-e', WAR_JS, engine, str(ASSUME['war_orders_per_hour'] / 3)], capture_output=True, text=True)
+        r = subprocess.run(['node', '-e', WAR_JS, engine, str(ASSUME['war_orders_per_hour'] / 3), act_gauge()], capture_output=True, text=True)
         return json.loads(r.stdout)
     except (OSError, ValueError):
         return {}
@@ -170,7 +176,7 @@ def main():
     rule((clock[1] + taxes[1]) / 30 <= 0.25, 'one hour in four or more goes to digging spice for the book and the tribute')
     rule(each == 1, 'the book gives four players four times the spice it took once')
 
-    print('\nHOUSES              story spice  back  solari/h*  own rep/h*  h to rep 50   h to the aim of the war (1 / 4 sworn)')
+    print('\nHOUSES              story spice  back  solari/h*  own rep/h*  h to rep 50   h to the last act (1 / 4 sworn)   h to the aim by orders alone')
     hours = war_hours()
     a = ASSUME
     for h in HOUSES:
@@ -185,8 +191,8 @@ def main():
         if h == 'smugglers':
             gain += 4 * a['smuggler_runs_per_hour']
             solari += 97 * a['smuggler_runs_per_hour']
-        print('  %-15s %12d %6d %9d %11.1f %12.1f %14.0f / %.0f' % (h, out, back, solari, gain, max(0, 50 - a['start_rep'] - rep) / gain,
-              hours.get(h + '1', 0), hours.get(h + '4', 0)))
+        print('  %-15s %12d %6d %9d %11.1f %12.1f %14.0f / %.0f %20.0f / %.0f' % (h, out, back, solari, gain, max(0, 50 - a['start_rep'] - rep) / gain,
+              hours.get(h + '1act', 0), hours.get(h + '4act', 0), hours.get(h + '1', 0), hours.get(h + '4', 0)))
         rule(out - back <= 300, h + ': the story takes more than 300 spice net')
     print('  * without sold spice, camps and quests; 100 spice sell for %d solari' % (100 * v['caravan_sell']))
 

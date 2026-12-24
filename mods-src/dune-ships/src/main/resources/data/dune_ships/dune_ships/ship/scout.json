@@ -1,0 +1,12 @@
+{
+  "structure": "dune:block_thopter_scout",
+  "helm": [15, 2, 3],
+  "pilot_seat": [15, 2, 4],
+  "speed": 18.0,
+  "acceleration": 5.0,
+  "climb": 7.0,
+  "descend": 6.0,
+  "turn": 50.0,
+  "tank": 24000,
+  "burn": 0.7
+}

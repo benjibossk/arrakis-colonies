@@ -198,7 +198,8 @@ Why before and not after 20 minutes: the choice now decides the place, the kit a
 | --- | --- | --- |
 | Atreides | Caladan | free passage to the crash site |
 | Harkonnen | Giedi Prime | free passage to the bunker |
-| Corrino, Bene Gesserit | Kaitain | free passage to their site |
+| Corrino | Kaitain | free passage to their site |
+| Bene Gesserit | Wallach IX | free passage to their site |
 | Fremen, Smugglers | Arrakis | they start at their site |
 
 The home world is a short prologue (15 to 20 min, E): meet the House, receive the kit and the mission, take the ship. It cannot be longer yet: these worlds have no spice, no worm and no water problem, and friends of different Houses would stay apart. The passage is free, always available, and a friend's site can be chosen on arrival (5.5). The rest of this section describes the arrival on Arrakis.
@@ -349,7 +350,7 @@ Colony raids: add a third raider so that nobody is attacked by an ally. Smuggler
 
 Six steps at most, on existing places and events. "Reuses" lists what the step needs; **new** marks what must be built. Existing quests that do not appear stay as optional side quests.
 
-**Built** (`dune_story.js`, chapters `cf_<house>`): every chapter ends with the same three war quests, *first order*, *five orders* and *the aim of the House reached* (`dune_war.js`). The first time a story step is won in a world, the House gains 3 points towards that aim.
+**Built** (`dune_story.js`, chapters `cf_<house>`): every chapter ends with the same three war quests, *first order*, *five orders* and *the aim of the House reached* (`dune_war.js`). The last act of the House (`dune_acts.js`) opens at a gauge of 60 and, once won, reaches that aim. The first time a story step is won in a world, the House gains 3 points towards that aim.
 
 | House | Steps won by an event of the game |
 | --- | --- |
@@ -482,3 +483,5 @@ Without an answer, the default applies.
 | 3 | May Fremen be the hardest House, although it is the most attractive? | **Yes**, with the card saying so and Atreides recommended for a first game |
 | 4 | Remove most iron and all diamond from the Arrakis ground? | **Yes**, in new chunks, after PR 8 |
 | 5 | May a player change House once? | **Yes, once, before the end of act 1**, by an operator command; no second kit. Final afterwards |
+
+The review of 2026-12-24 in [VISION.md](VISION.md) challenges several choices of this document: the single difficulty note (section 6.1), and two rules that still wait for the owner: a duel between players, and no flight between worlds without the Guild. Its story points are built since 2026-12-24: the Bene Gesserit start on Wallach IX, the night Arrakeen fell, the named characters and one last act per House, open when the story is finished and the gauge is at 60.

@@ -1,0 +1,13 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/black_stack_1",
+   "dune:scenery/black_stack_2",
+   "dune:scenery/black_stack_3"
+  ],
+  "sink": 3,
+  "max_rise": 14,
+  "depth": 18
+ }
+}

@@ -1,0 +1,6 @@
+{PresetMetadata:{access:"INTERNAL",author:"Arrakis Colonies",category:"harkonnen",created:1L,description:"Glossu Rabban",entityTypeId:"easy_npc:humanoid",modified:1L,name:"Glossu Rabban",variantType:"STEVE",version:"1.0.0"},
+ data:{ArmorDropChances:[0f,0f,0f,0f],ArmorItems:[{},{},{},{}],CanPickUpLoot:0b,CustomName:'{"translate":"entity.dune.npc_rabban","insertion":"dune:pnj/rabban"}',CustomNameVisible:1b,
+  EasyNPCVersion:3,HandDropChances:[0f,0f],HandItems:[{},{}],Invulnerable:1b,
+  ObjectiveData:{ObjectiveDataSet:[{Type:"LOOK_AT_RESET"},{Type:"LOOK_AT_PLAYER"},{Type:"LOOK_AT_MOB"}]},PersistenceRequired:1b,
+  Tags:["dune_npc_rabban"],
+  SkinData:{Type:"RESOURCE_LOCATION",Texture:"dune:textures/entity/npc/rabban.png"},VariantType:"STEVE",id:"easy_npc:humanoid"}}

@@ -3,12 +3,18 @@
 // the House a little closer to its aim in the war (dune_war.js).
 // Task ids come from tools/build_quests.py; its --check fails when one of them is missing here.
 const STORY_TASKS = {
-  fremen: { harvester: '065D077BA1FCB99A', war_first: '10067BA814689F56', war_trusted: '18C279506C640AC5', war_aim: '3BE6C148E5A5C660' },
-  atreides: { signal: '0595BD504B3562E1', home: '00419F0646CF0D2A', harvester: '15AC31B2B936DF68', war_first: '58F24387EF50B2C3', war_trusted: '7DDA649DD3383C5B', war_aim: '53BA1C77D5F644B0' },
-  harkonnen: { bunker: '5AB4BBE2D951878E', home: '0B5EE45A91B7567E', quota: '7EBD3B8A5A6983E2', war_first: '71C8F667288E02CB', war_trusted: '69CFF8B497166A8E', war_aim: '257483CAEA7A7207' },
-  corrino: { audience: '7B522EBC22F494B8', inspect: '7898B18568D3D066', war_first: '50FA85B58B8E8776', war_trusted: '48A265A424B21107', war_aim: '2D3C2FCDE526E7F4' },
-  smugglers: { unseen: '3D6A6003F94F4B24', run_giedi: '0198A762729F3D0F', run_kaitain: '6C070611AB8E2F27', cargo: '5DBEAE0D0E426CB7', war_first: '20FAEAFCE8578E7D', war_trusted: '52286DB3CA4BCF14', war_aim: '444135F17A796C63' },
-  bene_gesserit: { signs: '6600CCA1F5B0CAF9', truthsayer: '5E50BBFFE8C8F6DD', trance: '19095210F84D4FEF', webs: '57F2C9E5C1854853', war_first: '76D60D7A4214D10B', war_trusted: '49D639B32A36AD70', war_aim: '407227AA29C4F561' }
+  fremen: { harvester: '065D077BA1FCB99A', war_first: '10067BA814689F56', war_trusted: '18C279506C640AC5', war_aim: '3BE6C148E5A5C660',
+    amtal: '4026D8CDC606367A', last: '14E998C2C7C4F3F2' },
+  atreides: { signal: '0595BD504B3562E1', home: '00419F0646CF0D2A', harvester: '15AC31B2B936DF68', war_first: '58F24387EF50B2C3', war_trusted: '7DDA649DD3383C5B', war_aim: '53BA1C77D5F644B0',
+    betrayal: '313E24E77CE092A0', halleck: '1B0AE04D39B68525', last: '6892E031233F9C8E' },
+  harkonnen: { bunker: '5AB4BBE2D951878E', home: '0B5EE45A91B7567E', quota: '7EBD3B8A5A6983E2', war_first: '71C8F667288E02CB', war_trusted: '69CFF8B497166A8E', war_aim: '257483CAEA7A7207',
+    baron: '67576F60144E963D', last: '1A28C1E66CA56983' },
+  corrino: { audience: '7B522EBC22F494B8', inspect: '7898B18568D3D066', war_first: '50FA85B58B8E8776', war_trusted: '48A265A424B21107', war_aim: '2D3C2FCDE526E7F4',
+    fenring: '168A0BF8D86057E7', last: '4DEA36C96A7DA594' },
+  smugglers: { unseen: '3D6A6003F94F4B24', run_giedi: '0198A762729F3D0F', run_kaitain: '6C070611AB8E2F27', cargo: '5DBEAE0D0E426CB7', war_first: '20FAEAFCE8578E7D', war_trusted: '52286DB3CA4BCF14', war_aim: '444135F17A796C63',
+    staban: '135CB4E0497BBBD8', last: '74A8D8C5E5097730' },
+  bene_gesserit: { signs: '6600CCA1F5B0CAF9', truthsayer: '5E50BBFFE8C8F6DD', trance: '19095210F84D4FEF', webs: '57F2C9E5C1854853', war_first: '76D60D7A4214D10B', war_trusted: '49D639B32A36AD70', war_aim: '407227AA29C4F561',
+    mohiam: '4820D19430DB1FDA', last: '413E20204EF7D4A3' }
 }
 // Going back to the planet of the House, once the prologue is over
 const STORY_HOME = {
@@ -34,7 +40,7 @@ function storyStep(s, p, key) {
   p.persistentData.putBoolean('story_' + h + '_' + key, true)
   houseSkills(p)
   const mark = 'dune_story_' + h + '_' + key
-  if (key.indexOf('war_') == 0 || s.persistentData.getBoolean(mark)) return
+  if (key.indexOf('war_') == 0 || key == 'last' || s.persistentData.getBoolean(mark)) return
   s.persistentData.putBoolean(mark, true)
   const st = warGet(s)
   warAim(st, h, STORY_AIM)

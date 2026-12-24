@@ -3,7 +3,8 @@
 
     python tools/build_release.py --out ../release \\
         --jar path/to/dune-pillards-1.0.0.jar --jar path/to/dune-vehicles-1.0.0.jar \\
-        --jar path/to/dune-creatures-1.0.0.jar --jar path/to/dune-worms-1.0.0.jar
+        --jar path/to/dune-creatures-1.0.0.jar --jar path/to/dune-worms-1.0.0.jar \\
+        --jar path/to/dune-ships-1.0.0.jar
 
 Writes two archives into --out (which must be outside the repository):
 
@@ -319,7 +320,7 @@ public class Install {
             problems.forEach(System.err::println);
             System.exit(1);
         }
-        if (!Files.exists(Path.of("libraries", "net", "neoforged", "neoforge", "@NEOFORGE@"))) {
+        if (!Files.exists(Path.of("libraries", "net", "neoforged", "neoforge", "@NEOFORGE@")) || !Files.exists(Path.of("run.sh"))) {
             Path installer = Path.of("neoforge-@NEOFORGE@-installer.jar");
             download("https://maven.neoforged.net/releases/net/neoforged/neoforge/@NEOFORGE@/" + installer, installer);
             String java = ProcessHandle.current().info().command().orElse("java");

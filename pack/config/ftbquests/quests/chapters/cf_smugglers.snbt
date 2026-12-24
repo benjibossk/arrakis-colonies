@@ -197,6 +197,20 @@
 			y: 3.0d
 		}
 		{
+			dependencies: ["713ABFDFE87F8EA6"]
+			icon: { count: 1, id: "dune:fanion_contrebande" }
+			id: "66979308700560C5"
+			rewards: [
+				{ count: 32, id: "147919AE20A0DB9B", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ command: "/dune_rep {p} 5 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "31C4E5899407710B", permission_level: 2, silent: true, type: "command" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:etendard_contrebande" }, id: "135CB4E0497BBBD8", type: "custom" }
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
 			dependencies: ["771A6DE31AE81305"]
 			icon: { count: 1, id: "dune:fanion_contrebande" }
 			id: "4758DDA3355E1CB9"
@@ -222,6 +236,22 @@
 			]
 			x: 2.0d
 			y: 5.0d
+		}
+		{
+			dependencies: ["368A167CC8FAEC64"]
+			icon: { count: 1, id: "dune:contraband_crate" }
+			id: "33DB1A10198DB701"
+			rewards: [
+				{ count: 64, id: "4C1FF5DEC635D286", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 4, id: "51A2DEE568FC31C2", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+				{ command: "/dune_rep {p} 10 smugglers", icon: { count: 1, id: "dune:fanion_contrebande" }, id: "434DCB0F930E02F3", permission_level: 2, silent: true, type: "command" }
+			]
+			size: 1.5d
+			tasks: [
+				{ icon: { count: 1, id: "dune:contraband_crate" }, id: "74A8D8C5E5097730", type: "custom" }
+			]
+			x: 4.0d
+			y: 7.0d
 		}
 		{
 			dependencies: ["368A167CC8FAEC64"]

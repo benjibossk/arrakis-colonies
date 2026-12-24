@@ -1,0 +1,49 @@
+{
+ "has_precipitation": true,
+ "temperature": 0.4,
+ "downfall": 0.8,
+ "effects": {
+  "sky_color": 7179190,
+  "fog_color": 9413556,
+  "water_color": 3887475,
+  "water_fog_color": 661031,
+  "mood_sound": {
+   "block_search_extent": 8,
+   "offset": 2.0,
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000
+  },
+  "grass_color": 5134395,
+  "foliage_color": 4739639,
+  "particle": {
+   "options": {
+    "type": "minecraft:rain"
+   },
+   "probability": 0.025
+  }
+ },
+ "spawners": {},
+ "spawn_costs": {},
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [
+   "dune:scenery/enfeil_columns",
+   "dune:scenery/enfeil_boulders"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "minecraft:patch_grass_plain"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ],
+ "creature_spawn_probability": 0.0
+}

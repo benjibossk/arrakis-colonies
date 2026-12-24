@@ -12,6 +12,7 @@ DARK = M + 'brown_terracotta'; SAND = M + 'sand'; CORE = M + 'sandstone'; GLOW =
 WOOD = 'dunemm:mesquite'; PLANK = WOOD + '_planks'; LANT = M + 'lantern[hanging=false]'; HANG = M + 'lantern[hanging=true]'
 CLOTH = {'brown': M + 'brown_wool', 'orange': M + 'orange_terracotta', 'white': M + 'brown_mushroom_block'}
 LEAF = M + 'jungle_leaves[persistent=true]'
+GREEN = fam(M + 'dark_prismarine'); LATTICE = M + 'iron_bars'; GRATE = M + 'waxed_exposed_copper_grate'; GLASS = M + 'cyan_stained_glass'
 SIDE = {'w': (1, 0), 'e': (-1, 0), 'n': (0, 1), 's': (0, -1)}          # inward direction of each face
 def st(f, facing, half='bottom'): return f'{f[1]}[facing={facing},half={half}]'
 def sl(f, t='bottom'): return f'{f[2]}[type={t}]'
@@ -120,6 +121,40 @@ class City(V):
                 u = t / n; h = y - round(4 * sag * u * (1 - u) * (.8 + .35 * rnd(at, q // 2)))
                 x, z = p0[0] + dx * (t - e[0]), p0[1] + dz * (t - e[0])
                 if s.get(x, h, z) in (None, AIR): s.set(x, h, z, CLOTH[stripe if stripe and q in (a, b) else colour])
+    def rib(s, z, x1, x2, y1, y2, R, f, foot=None):
+        """Round rib across a room (axis z): fills what lies outside a circle of radius R that touches the middle of the ceiling; jambs from `foot` up."""
+        cx, cy = (x1 + x2 + 1) / 2, y2 + 1 - R
+        s.sculpt(lambda X, Y, Z: np.where(Y > cy, R - np.hypot(X - cx, Y - cy), R - np.abs(X - cx)), (x1, foot or y1, z, x2, y2, z), lambda *_: f)
+    def bay(s, cx, cy, z, R, deep=1):
+        """Round bay in a south or north wall: stepped ring, dark lattice, hidden light behind it. `deep` = direction away from the room."""
+        n = int(R + 2)
+        for x in range(math.floor(cx) - n, math.floor(cx) + n + 1):
+            for y in range(math.floor(cy) - n, math.floor(cy) + n + 1):
+                X, Y = x + .5 - cx, y + .5 - cy; d = math.hypot(X, Y)
+                if d > R + 1: continue
+                if d > R: s.set(x, y, z, DR[0]); continue
+                bar = abs(abs(X) - abs(Y)) < .6 or abs(d - R * .62) < .45
+                s.set(x, y, z, M + 'polished_deepslate' if bar and R > 3 else LATTICE); s.set(x, y, z + deep, AIR); s.set(x, y, z + 2 * deep, GLOW if d < R - .6 else PL[0])
+    def jetty(s, r, side, a, b, y0, y1, depth, seed):
+        """Heavy upper storey pushed out over the street: raking ribs under it, a slanted hood on top, latticed slits. Leaves the street free up to y0 - 2."""
+        x1, z1, x2, z2 = r; dx, dz = SIDE[side]; back = {'w': 'east', 'e': 'west', 'n': 'south', 's': 'north'}[side]; pal = stone(seed, .4)
+        at = lambda q, i: {'w': (x1, q), 'e': (x2, q), 'n': (q, z1), 's': (q, z2)}[side] if not i else tuple(c - i * d for c, d in zip(at(q, 0), (dx, dz)))
+        def put(q, i, y, b):
+            x, z = at(q, i)
+            if s.get(x, y, z) in (None, AIR): s.set(x, y, z, b)
+        for q in range(a, b + 1):
+            k = (q - a) % 3; rib = k == 0 or q == b
+            for y in range(y0, y1 + 1):
+                for i in range(-9, depth + 1):                            # also fills the gap over a leaning wall
+                    slit = not rib and i >= depth - 1 and y0 < y < y1
+                    put(q, i, y, (GRATE if i == depth else GLOW if (q - a) % 6 == 1 and y == y0 + 1 else DARK) if slit else DR[0] if y == y0 else PL[0] if rib else pal(*at(q, i)[:1], y, at(q, i)[1])[0])
+            for i in range(1, depth + 1): put(q, i, y1 + depth + 1 - i, st(PL, back)); [put(q, i, y, pal(q, y, i)[0]) for y in range(y1 + 1, y1 + depth + 1 - i)]
+            for i in range(-9, 1): put(q, i, y1 + 1, PL[0]); put(q, i, y1 + depth, sl(PL))
+            x, z = at(q, 1)
+            if rib and s.get(*(lambda p: (p[0], 2, p[1]))(at(q, 0))) not in (None, AIR):
+                put(q, depth, y0 - 1, st(PL, back, 'top'))
+                if depth > 1: put(q, 1, y0 - 1, PL[0]); put(q, 1, y0 - 2, st(PL, back, 'top'))
+            elif k == 1 and (q - a) % 6 == 4: put(q, depth, y0 - 1, HANG)
     def lamp(s, x, z, y=1): s.set(x, y, z, M + 'sandstone_wall'); s.set(x, y + 1, z, LANT)
     def door(s, x, z, side, w=1, h=3, depth=4, frame=True):
         """Deep opening from a street into a mass; (x, z) = outermost cell, `side` = the face it opens on."""
@@ -277,6 +312,20 @@ def residency(v):
             v.palm(s * x, z, 7, h, n); n += 1
             for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 if v.get(s * x + dx, 8, z + dz) == AIR: v.set(s * x + dx, 8, z + dz, f'{M}sandstone_slab[type=bottom]')
+    # the garden: glazed basins round the palms (never open water), beds along the front, a fire between stone benches
+    for s in (-1, 1):
+        for x in range(9, 16):
+            for z in range(10, 18):
+                g = float(prow(np.array(s * x + .5), np.array(z + .5), 3.))
+                if g < -2.6 and math.hypot((x - 11.6) / 3.6, (z - 13.4) / 4) < 1 and v.get(s * x, 8, z) == AIR: v.set(s * x, 7, z, GLASS); v.set(s * x, 6, z, M + 'sea_lantern' if (x + 2 * z) % 7 == 0 else GREEN[0])
+        for x in range(11, 22):
+            v.set(s * x, 8, 6, 'dunemm:farmsand')
+            if v.get(s * x, 8, 7) in (None, AIR): v.set(s * x, 8, 7, sl(PL))
+            if rnd(21, x, s) < .7: v.set(s * x, 9, 6, LEAF)
+        v.set(s * 15, 8, 9, LB[0]); v.set(s * 15, 9, 9, M + 'campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]')
+        for x, f in ((13, 'west'), (17, 'east')):
+            for z in (9, 10):
+                if v.get(s * x, 8, z) == AIR and v.get(s * x, 7, z) != GLASS: v.set(s * x, 8, z, st(PL, f if s > 0 else OPP[f]))
     # ---- terraces: a broad foot, shoulders with sloping louvred roofs, the hall, two blades
     A = (-24, -28, 22, 5); v.mass(A, 1, 15, (.5, .5, .5, 0), pal, foot=6)
     for d, qs, y in (('w', (-24, -23, -21, -20, 1, 2), 14), ('e', (2, 1), 14), ('n', (-17, -15, -13, -11, -4, 0, 4, 11, 13, 15, 17), 14)):
@@ -319,9 +368,11 @@ def residency(v):
     for i, (w, h, z) in enumerate(((5, 17, 8), (5, 17, 7), (4, 16, 6), (4, 16, 5), (3, 15, 4), (3, 15, 3), (2, 14, 2), (2, 14, 1), (2, 14, 0))):
         v.fill(-w - 1, 7, z, w + 1, h + 1, z, (DR if i > 1 else PL)[0]) if z < 7 else None
         v.fill(-w, 8, z, w, h, z, AIR); v.fill(-w, 7, z, w, 7, z, LB[0])
-    for z in (4, 6): v.set(0, 16 if z == 4 else 17, z, GLOW)
+    for w, h, z in ((5, 17, 7), (4, 16, 6), (4, 16, 5), (3, 15, 4), (3, 15, 3), (2, 14, 2)):      # heads of the steps are round: concentric arches
+        v.rib(z, -w, w, 8, h, w + .5, DR if z in (6, 4, 2) else PL, foot=h - w)
+    v.set(0, 16, 5, HANG); v.set(0, 15, 3, HANG)                       # lanterns under the arches
     for x in (-7, 7): v.fill(x, 10, 9, x, 10, 9, AIR); v.set(x, 17, 8, f'{M}white_wall_banner[facing=south]'); v.set(x, 17, 7, PL[0]); v.nbt[(x, 17, 8)] = '#atreides'
-    # ---- great hall
+    # ---- great hall: nested ribs, throne under a round latticed bay
     def fl(x, z): return (DR if x in (-7, 7) else PL if (z % 5) else LB)[0]
     v.room(-7, 8, -20, 7, 19, -1, fl, ceil=LB[0])
     v.fill(-2, 8, -1, 2, 14, 0, AIR)
@@ -341,16 +392,24 @@ def residency(v):
                 if rnd(5, s, y, z // 3) < .45 and z not in (-10, -9, -8): v.set(s * 7, y, z, st(PL, 'east' if s > 0 else 'west', 'top'))
         for z in (-15, -5): v.set(s * 7, 12, z, HANG); v.set(s * 7, 13, z, PL[0])
         for z in (-12, -6): v.set(s * 7, 8, z, LB[0]); v.set(s * 7, 9, z, LANT)
-    for z in (-7, -13): v.fill(-7, 16, z, 7, 19, z - 1, PL[0]); [v.set(s * 7, y, zz, LB[0]) for s in (-1, 1) for y in range(8, 16) for zz in (z, z - 1) if y > 11 or zz not in (-10, -9, -8)]
-    for z in (-7, -13):
-        for s in (-1, 1): v.set(s * 6, 15, z, st(PL, 'east' if s > 0 else 'west', 'top')); v.set(s * 6, 15, z - 1, st(PL, 'east' if s > 0 else 'west', 'top'))
+    for z in (-13, -7, -2):           # the middle ring comes down to the ledge, its two neighbours stop at the lamps
+        for d, R, f, foot in ((-1, 6.9, DR, 12), (1, 6.9, DR, 12), (0, 5.9, PL, 8 if z != -2 else 12)):
+            if -20 < z + d < -1: v.rib(z + d, -7, 7, 8, 19, R, f, foot)
     # the back wall: washed by a hidden light, one bright line
-    v.fill(-7, 17, -18, 7, 19, -18, PL[0]); v.fill(-7, 19, -20, 7, 19, -19, GLOW); v.fill(-5, 11, -21, 5, 11, -21, GLOW)
-    v.fill(-3, 7, -20, 3, 7, -19, PL[0]); v.fill(-2, 8, -20, 2, 8, -20, PL[0]); v.fill(-1, 9, -20, 1, 9, -20, sl(LB))
+    v.fill(-7, 18, -18, 7, 19, -18, PL[0]); v.fill(-7, 19, -20, 7, 19, -19, GLOW); v.bay(.5, 13.5, -21, 4.6, -1)
+    v.fill(-3, 7, -20, 3, 7, -18, PL[0]); v.fill(-2, 8, -20, 2, 8, -19, LB[0])
+    for x in range(-3, 4): v.set(x, 7, -17, st(PL, 'north')); v.set(x, 8, -18, st(LB, 'north') if abs(x) < 3 else AIR)
+    for x, h in ((-1, 12), (0, 14), (1, 12)): v.fill(x, 9, -20, x, h, -20, GREEN[0])                    # the throne: tall, angular, dark green
+    v.set(-1, 13, -20, st(GREEN, 'east')); v.set(1, 13, -20, st(GREEN, 'west')); v.set(0, 9, -19, st(GREEN, 'north'))
+    for x in (-1, 1): v.set(x, 9, -19, M + 'dark_prismarine_slab[type=double]'); v.set(x, 10, -19, sl(GREEN))
+    for x in (-2, 2): v.set(x, 9, -20, st(GREEN, 'east' if x < 0 else 'west'))
     for x in (-4, 4): v.set(x, 8, -20, M + 'white_banner[rotation=0]'); v.nbt[(x, 8, -20)] = '#atreides'
     # shaft of light, straight through the roof
     v.fill(-4, 20, -7, 4, 27, -2, PL[0]); v.fill(-3, 20, -6, 3, 27, -3, AIR)
     for x in range(-3, 4): v.set(x, 28, -2, AIR)
+    for z in (0, 1):                  # round inner door with a slit of light over it
+        v.rib(z, -2, 2, 8, 12, 2.5, DR, foot=11)
+        for x in (-2, -1, 1, 2): v.fill(x, 13, z, x, 14, z, DR[0])
     # carved panels: a sun and a worm
     for z in range(-18, -14):
         for y in range(9, 15):
@@ -374,6 +433,9 @@ def residency(v):
     for z in (-14, -9, -4): v.fill(-18, 12, z, -11, 12, z, st(PL, 'north', 'top') if 0 else PL[0])
     v.set(-15, 13, -7, GLOW); v.set(-15, 13, -12, GLOW); v.set(-12, 13, -15, GLOW); v.set(-12, 8, -16, M + 'lectern[facing=west]'); v.set(-18, 8, -17, M + 'cartography_table'); v.set(-11, 8, -4, M + 'bookshelf'); v.set(-11, 9, -4, M + 'bookshelf'); v.set(-11, 8, -3, M + 'bookshelf')
     v.set(-12, 8, -17, f'{M}white_banner[rotation=0]'); v.nbt[(-12, 8, -17)] = '#atreides'
+    for z in (-14, -9, -4):           # haunches under the beams, round bay at the end of the table
+        for x, f in ((-18, 'west'), (-11, 'east')): v.set(x, 11, z, st(PL, f, 'top')) if z != -9 or x < -11 else None
+    v.bay(-14, 10.5, -2, 2.4)
     # ---- the heir's chamber, east: bed under a stone hood, carved wall
     v.fill(8, 7, -10, 10, 7, -8, DR[0]); v.room(10, 8, -16, 16, 12, -3, lambda x, z: PLANK if 11 <= x <= 14 and -13 <= z <= -5 else LB[0]); v.fill(7, 8, -10, 9, 11, -8, AIR)
     for x in range(11, 15):
@@ -383,6 +445,9 @@ def residency(v):
     for x in (13, 14): v.set(x, 9, -16, M + 'brown_bed[facing=north,part=head]'); v.set(x, 9, -15, M + 'brown_bed[facing=north,part=foot]')
     v.set(12, 9, -16, LANT); v.set(15, 9, -16, M + 'candle[candles=2,lit=true]'); v.set(16, 8, -8, M + 'bookshelf'); v.set(16, 9, -8, M + 'bookshelf'); v.set(16, 8, -7, M + 'bookshelf'); v.set(16, 8, -5, WOOD + '_slab[type=top]'); v.set(16, 8, -4, WOOD + '_slab[type=top]')
     v.set(16, 9, -5, LANT); v.set(15, 8, -5, WOOD + '_stair[facing=west,half=bottom]'); v.set(10, 8, -3, M + 'flower_pot'); v.set(13, 13, -8, GLOW)
+    v.bay(13.5, 10.5, -2, 2.4)
+    for x1, x2 in ((-10, -8), (8, 10)):                                  # the two passages: round heads
+        for x in (x1, x2): v.set(x, 11, -10, st(DR, 'north', 'top')); v.set(x, 11, -8, st(DR, 'south', 'top'))
     for z in range(-9, -4): v.set(17, 11, z, M + 'white_stained_glass'); v.fill(18, 11, z, 21, 11, z, AIR)
 
 
@@ -400,6 +465,12 @@ def houses(v):
     W((28, 1, 41, 6), 8, 'w', 62, 'louvre'); W((29, 14, 41, 21), 12, 'w', 63, part=(0, .6), warm=.4); W((17, 18, 27, 26), 9, 'e', 64, 'slab', warm=.4)
     P((30, 24, 41, 31), 9, .5, 65, .4, 'wn'); W((7, 31, 18, 39), 10, 'n', 66, 'louvre', (.4, 1)); W((21, 30, 29, 39), 13, 'w', 67, 'louvre', warm=.4); P((32, 33, 38, 38), 6, .5, 68, .7)
     W((-24, 9, -23, 10), 1, 'e', 69, top=False) if 0 else None
+
+def overhangs(v):
+    """Old quarter: heavy storeys hang over the lanes (after the gates, so that the openings stay as they are)."""
+    for a in (((-27, 20, -17, 28), 's', -26, -18, 5, 7, 2, 71), ((29, 14, 41, 21), 'n', 29, 35, 5, 8, 2, 72), ((28, 1, 41, 6), 's', 29, 35, 5, 7, 2, 73), ((-41, -5, -30, 4), 'e', -4, 3, 5, 7, 2, 74),
+              ((-41, 8, -29, 19), 'n', -40, -31, 5, 8, 1, 75), ((-27, -41, -16, -33), 's', -26, -17, 5, 8, 2, 76), ((4, -41, 14, -33), 's', 5, 13, 5, 7, 2, 77), ((17, -41, 29, -34), 's', 18, 27, 5, 7, 2, 78),
+              ((17, 18, 27, 26), 'w', 19, 25, 5, 7, 2, 79), ((7, 31, 18, 39), 'w', 32, 35, 5, 7, 1, 80), ((21, 30, 29, 39), 'e', 31, 38, 5, 8, 1, 81)): v.jetty(*a)
 
 def home(v, x1, z1, x2, z2, door, kind):
     """A dwelling cut in a mass: thick coursed walls, a bench, a hearth, a rug."""
@@ -444,7 +515,7 @@ def streets(v):
 
 
 def arrakeen():
-    v = City(); ground(v); walls(v); houses(v); landing_hall(v); residency(v); gate(v, 's', 31); gate(v, 'e', 32); streets(v)
+    v = City(); ground(v); walls(v); houses(v); landing_hall(v); residency(v); gate(v, 's', 31); gate(v, 'e', 32); overhangs(v); streets(v)
     g = lambda x, y, z: v.mark(x, y, z, 'atreides', 'atreides_g')
     v.mark(0, 7, -4, 'atreides', 'atreides_officer')
     g(-3, 1, 33); g(3, 1, 33); g(33, 1, 9); g(-6, 8, -5); g(6, 8, -15); g(26, 1, -14); g(-18, 1, 29); g(4, 8, 12)

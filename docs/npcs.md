@@ -54,17 +54,23 @@ As an operator, standing where the NPC should appear:
 
 | `<name>` | Who |
 |---|---|
-| `reverend_mother` | Bene Gesserit Reverend Mother |
+| `reverend_mother` | Gaius Helen Mohiam, Reverend Mother |
 | `sister_a` | Bene Gesserit sister, veiled |
 | `sister_b` | Bene Gesserit sister |
 | `guild_agent` | Spacing Guild agent |
 | `choam_factor` | CHOAM factor |
-| `smuggler_boss` | Smuggler boss |
+| `smuggler_boss` | Staban Tuek, head of the smugglers |
 | `smuggler_contact` | Smuggler contact, at the ports |
-| `fremen_naib` | Fremen naib |
+| `fremen_naib` | Stilgar, Fremen naib |
 | `worm_master` | Fremen worm master |
 | `water_seller` | Fremen water seller |
 | `atreides_officer` | Atreides officer |
 | `harkonnen_officer` | Harkonnen officer |
 | `planetologist` | Imperial planetologist |
 | `sardaukar_bashar` | Sardaukar Bashar |
+| `gurney` | Gurney Halleck, beside Staban Tuek at the spaceport of Arrakis |
+| `rabban` | Glossu Rabban, beside the Harkonnen officer on Arrakis |
+| `baron` | Baron Vladimir Harkonnen, on Giedi Prime |
+| `feyd` | Feyd-Rautha Harkonnen, on Giedi Prime |
+| `fenring` | Count Hasimir Fenring, on Kaitain |
+| `jamis` | Jamis, in the sietch of Stilgar |

@@ -9,6 +9,7 @@
 | `dune-vehicles` | GPL-3.0, assets CC BY-SA 4.0 | drawn by `tools/build_vehicles.py`; no own sounds |
 | `dune-pillards` | GPL-3.0, assets CC BY-SA 4.0 | drawn by our scripts (`armes_dune`, `armures_dune`, `habitants_dune`, `drapeaux`); building styles by `colony_styles.py`; shield sounds synthesised by `build_shield_sounds.py`. The Harkonnen ram is our own drawing |
 | `dune-worms` | GPL-3.0, assets included | modified fork of Desert Behemoths: Sandworms!, see below; its models, textures and sounds are those of the original |
+| `dune-ships` | GPL-3.0, plans CC BY-SA 4.0 | ships built from blocks by our scripts; needs Sable |
 | `dune-guide`, `dune-world` | GPL-3.0, CC BY-SA 4.0 | text and data only |
 | Pack textures replacing MineColonies, DuneCraft and illager files | CC BY-SA 4.0 | drawn from scratch; only file names and layouts follow the originals |
 | MineColonies language overrides | GPL-3.0 | renamed from MineColonies texts (GPL-3.0) |

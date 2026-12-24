@@ -7,6 +7,7 @@ The base ref limits the commit checks to the commits of the branch.
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tomllib
@@ -37,6 +38,17 @@ def check_json():
         except ValueError as e:
             errors.append('%s: %s' % (path, e))
     return errors
+
+
+def check_duel_damage():
+    """MineColonies looks for a damage type named after the fighter: without it his blow throws and never lands."""
+    base = os.path.join(ROOT, 'server', 'kubejs')
+    with open(os.path.join(base, 'server_scripts', 'dune_duel.js'), encoding='utf-8') as f:
+        names = re.findall(r"^  \w+: \{ name: '([^']+)'", f.read(), re.M)
+    if not names:
+        return ['dune_duel.js: no opponent found, check_duel_damage must be updated']
+    return ['%s: no damage type in data/minecolonies/damage_type' % n for n in names
+            if not os.path.exists(os.path.join(base, 'data', 'minecolonies', 'damage_type', n + '.json'))]
 
 
 def check_web_server():
@@ -96,6 +108,7 @@ def main():
     errors += check_json()
     errors += check_pack_index()
     errors += check_web_server()
+    errors += check_duel_damage()
     errors += check_commits(base)
     for error in errors:
         print('FAIL: ' + error)

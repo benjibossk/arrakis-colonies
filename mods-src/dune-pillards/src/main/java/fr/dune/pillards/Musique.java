@@ -35,7 +35,7 @@ public class Musique {
     private static final int TENUE_FIN = 3600;                       // but ultime d'une Maison : le morceau presque entier
     private static final int TENUE_LIEU = 300, TENUE_VOL = 200;      // le morceau reste apres la sortie du lieu, du vol
 
-    private static final Set<String> FORTES = Set.of("worm", "combat", "ride", "victory", "defeat", "storm", "credits");
+    private static final Set<String> FORTES = Set.of("worm", "combat", "ride", "victory", "defeat", "storm", "credits", "duel");
     private static final Set<String> CALMES = Set.of("voyage", "council", "funeral");
     private static final RandomSource HASARD = RandomSource.create();
     private static String maison = "";
@@ -190,6 +190,7 @@ public class Musique {
         if (estVer(p.getVehicle())) return "ride";
         if (temps < finVer) return "worm";
         if (enCours) return moment;
+        if (temps < finLieu && lieu.equals("duel") && existe("duel")) return "duel";
         if (temps < finCombat) return "combat";
         if (temps < finTranse && existe("trance")) return "trance";
         if (mc.level.isThundering() && mc.level.dimension().location().toString().equals("dune:arrakis") && existe("storm")) return "storm";
@@ -223,7 +224,7 @@ public class Musique {
     private static String morceau(Minecraft mc, String s) {
         var noms = switch (s) {
             case "menu", "worm", "combat", "victory", "defeat", "trance", "storm", "credits",
-                 "voyage", "council", "funeral", "flight", "harvest", "sietch", "arrakeen" -> List.of(s);
+                 "voyage", "council", "funeral", "flight", "harvest", "sietch", "arrakeen", "duel" -> List.of(s);
             case "ride" -> List.of("ride", "worm");
             default -> {
                 boolean nuit = mc.level != null && mc.level.getDayTime() % 24000 >= 13000;

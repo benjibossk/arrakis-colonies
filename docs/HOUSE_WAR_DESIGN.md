@@ -24,6 +24,10 @@ One turn every 20 minutes of play. The clock stops when nobody is online: no lan
 | Smugglers | Own the trade the Guild does not see | Lands held, and every day of battle | Esmar Tuek, Gurney |
 | Bene Gesserit | A sister beside every ruler | Sisters in place; they never hold land nor fight | The breeding program |
 
+## The last act of a House
+When a player has finished the story of the House and its gauge reaches 60, the last act opens (`dune_acts.js`). Winning it
+reaches the aim at once. A House that plays no last act still wins at 100, by its orders.
+
 ## A triumph does not end the game
 At 100 the House dominates: titles, a reward for the players who served it (kept for those who were away). Its gauge falls
 back to 40, the others lose 15, and for 10 days every House may attack the winner. Then the war goes on.

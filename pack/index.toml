@@ -46,7 +46,7 @@ hash = "dcd9fc087a816fc7fbbc462bcb261e9006949464a69a718634b84e50f8ae69b8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c045.snbt"
-hash = "e14085d0be4d5379e22eb346e064450d81b7a3ed96703cc1fc660860954bdf78"
+hash = "654786d4c0289c2ad7e1fdb105690e2bff04664ae3e6c9e12fd910445889302e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c05.snbt"
@@ -78,27 +78,27 @@ hash = "48168b49133ce129539d381505e93bb1908ed832c4683ecfe8a9271169e9419e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_atreides.snbt"
-hash = "3e98ecb27006fb2baece27b081776f8f94fde983e84d0b3f284bfa7cb3fa0849"
+hash = "7e5e4de0551f072ad992792e3c61c6640854015b0eed78453f64254769880750"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_bene_gesserit.snbt"
-hash = "efffbc0db638860607681d7de63f1c2613c5f703723ec53d77b3168414523b8d"
+hash = "1de13fe85a9c688e490a5aa7581f476bcebbf105e05a62007d5027599d2e91f8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_corrino.snbt"
-hash = "1e166c7bb8168d78a6a8297b11b7a37cc4490c0a549d89d326115dfcc7b3b665"
+hash = "010e48303cea185112812813cea7e50a74ce4ff0937400a131b385ba5847838e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_fremen.snbt"
-hash = "d58c5c2bb78105c7c643a4e4745d63224ba3cfe5590c00d3da0118f6ea350da8"
+hash = "3ce291ab4dc20712264a97e2b34291bfbbfa92624ae7f36277dc4adf1066010c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_harkonnen.snbt"
-hash = "1cb86794a6b47495cc91922b01109f96e96cb8e925de6765b257fb3df3e3bdc0"
+hash = "0bdced6fa95771b6849f34f6d822b835a425754092d00dffc8f995e3d77466cc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_smugglers.snbt"
-hash = "1ef9f5b0960b2eab30be371050bb0a2a7d32e5edf8afb146112a2a23ff3a9cca"
+hash = "4380302acce846ed69c450b5e79b57ee63b44bd409c88460595b6a36089efb7f"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -106,47 +106,47 @@ hash = "7e8c00cecee7ddbf2bb0377737eaf65fc419bf2b94db304ec1f132483b0c2639"
 
 [[files]]
 file = "config/ftbquests/quests/lang/de_de.snbt"
-hash = "9cf0b0c4563db137c4d52f73d1382d84390a54ddc05c0abd153249cdb6140d36"
+hash = "40703d7c69a35faa24d6e3cb23c9914338c1b24ab434a4b196515f61856bbfba"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "c2b211b7d6bf5c1297ce903b843e6deb1aff56d6a5dd1fe9aef581196ff7148f"
+hash = "61c9a3c190c05357257887e643be012ff22f886e1592bccbb775077cf33d024c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/es_es.snbt"
-hash = "df8bc2e77ff69524e6424a331355a6a0ed3fef38f96aa3c807269d551040990c"
+hash = "b82c42b8e98cd58f9a34210d0382973f7e714627aef4d0ad821c9aead4f81e30"
 
 [[files]]
 file = "config/ftbquests/quests/lang/fr_fr.snbt"
-hash = "b6ec4acf0440c48746f000cb9af7c7188daf3a9de71d95133f59f8b0e044602a"
+hash = "a2266352266a3874492f27a9e42e548d1254e5f5e5d62076993a7ba7a91429ed"
 
 [[files]]
 file = "config/ftbquests/quests/lang/it_it.snbt"
-hash = "e67966e29ffd4e97db2557f8070e07b8996a3a60970780f496c76a7e604c0155"
+hash = "a167bdec9617b4b62cf55af72e8bd30e27eb64c532cfc05db6e4df68c64ac65d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ja_jp.snbt"
-hash = "0b7e4f407c61bbf67c7a22542c6b6c2f5fd20da30461d502a24bef0a75b569a3"
+hash = "ff7747221b0bcb844714c955567ce278bd9c8a9da65d1706b15b3be5b003bd78"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "1bf3cd76d728403b17dd51339eef8b983de0edf951284408573330ef121f8183"
+hash = "62265d5c3d31e8c58abd60e38fc31e14a7760554b0de77661d9a87cf44e41e50"
 
 [[files]]
 file = "config/ftbquests/quests/lang/pl_pl.snbt"
-hash = "3f0fc7ab05e0d1e28ea3d03bdd772756b03eda98af797464c5a58d3c914868df"
+hash = "2e4b858cf0ce9f79f1f7cd4d60876847da960e29516c341655cc175f97265839"
 
 [[files]]
 file = "config/ftbquests/quests/lang/pt_br.snbt"
-hash = "3f81455f9b2525003a2898785d3552f0d8ece56a24895fce6f163adbb52fb579"
+hash = "b56fc3b343182f13b01c881fb1e9a81253806f04a405effb6fa97b859a46fba0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ru_ru.snbt"
-hash = "7e3d2491c9fcb58bb6187de5a99303b7d62e192e1abc8396fe811ac9c07f4da6"
+hash = "defafb07ca4db92b1533ee23e67daef14b3840605fe7774f988a47af123c0292"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn.snbt"
-hash = "a35ea2d37fb14bfb702296d0f9de22790378c932355fa63502c97528d13a8e63"
+hash = "1d13563c24255760aa051953b11e6be0a6f039d9b5e85acff9ea14159f089cd3"
 
 [[files]]
 file = "config/legendarysurvivaloverhaul-common.toml"
@@ -182,47 +182,47 @@ hash = "d2d30af0495aa1ed92a7e1d35a3987642dd0a47005ca450a817eaf492af771af"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "c86fdfc893e700fa3185b5a56abfea351f8267611e474b6e217dd268da53ee94"
+hash = "4a2290f4c407f6b970cdb4b83ff1115f97f44bbd439bc3ca3f027c7597a7eb23"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "5584bdc5666dca2b161e9932ead7fa2a11e8a6bfd7ff466494ca1bb3886147aa"
+hash = "73d65d988c3a07b20d135ac88d75a70cb6b04ffd8dfaca4d3687bdeadd47cb77"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "3879b8163bf69f8446a95ae8d428437922d8e78d8f27eda68c3f5078b16049f8"
+hash = "7b8db52c1d315f07c25b01dc78c8884e0a41db381c63da93f7d1af89c32a8de8"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "44de33ce845eabaa0cd1b4779172057519e3a9c0ad4972551970633085da8fcf"
+hash = "047c30c1186ba4cd1d76dedd610113640a05b71345f0ce20bddbc1eefec2f00a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "3205afb3eac9fac166f25c75b43360da1a5ce8a126fd9c34d6526536fdbf03f7"
+hash = "30f8f6c58edf4e76fe3b7a7cb0687cdac0ba3f93839a04521fe9dfd50b96e5b2"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "586a90f64d98131877654025d58ace8418546904e21a09ef101a629637950eab"
+hash = "a895154a879d5b63e7d09124bb7d54241a7c13aca0ef8559a9ebad355ff18130"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "8f4161d0420dc63b8ea43e30282e273ee19d752f3bbad0daa9a3a87fff7bc9b7"
+hash = "4f87e9c9a75f8c8f3d456e769f5e3a00f97742e1300bdc04e9ca2546129478a8"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "9390fc13d3e5cfc5a7991d2e08f35ea224a47d7a42c2fc7e135f00cfca33a83b"
+hash = "8a5c9f5caa77ce5356763755024ebcd5c314438821aee3fc6c0216870686a652"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "260d99e6d310dc634bb7fd7e1eb4fb6298699f571b5764f8790b82bed653b97f"
+hash = "5d1157d673fc9572243d2a147ced1a2cfab3deaabf85acb807ac7c00473a92c7"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "d98a56753caad721ca55d9620a87f6ab1830ba884b2b9e350fad55ff422d8192"
+hash = "073f7e6a024e880d87058879e1e674fa543f8f4d98b09020e7964eda87bc66da"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "6aed8fd194eb606c94b3f414bf54fdaadd8f095163b06d9d8cbdf836bb681664"
+hash = "73564a70eac648f03c2cf9019e3b323d43f647004384543bc58251eb0bd814de"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/stilltent.json"
@@ -1101,12 +1101,28 @@ file = "kubejs/assets/dune/textures/entity/banner/maison_harkonnen_toile.png"
 hash = "6672219d9f078d877898ed944845a28696d4cca9e2c07170e84af594ea564123"
 
 [[files]]
+file = "kubejs/assets/dune/textures/entity/banner/maison_synoche_toile.png"
+hash = "3c02bad4eb5780e1e3a02f4e5c4df725144fc0a777859616638be63f0d62030e"
+
+[[files]]
 file = "kubejs/assets/dune/textures/entity/npc/atreides_officer.png"
 hash = "817d0c6f15105fe5b2adc40742d7a320dd7f0a90c251cf51a356415aa1642cba"
 
 [[files]]
+file = "kubejs/assets/dune/textures/entity/npc/baron.png"
+hash = "412a597d8b22728bbecdae9a43a06a1b474b837bd08f00f07635342a877164bd"
+
+[[files]]
 file = "kubejs/assets/dune/textures/entity/npc/choam_factor.png"
 hash = "6fc33921c6de84cdec01b5e928fdaeb4bff01d94ea3631a6173d6abdb4b19e1a"
+
+[[files]]
+file = "kubejs/assets/dune/textures/entity/npc/fenring.png"
+hash = "6fc33921c6de84cdec01b5e928fdaeb4bff01d94ea3631a6173d6abdb4b19e1a"
+
+[[files]]
+file = "kubejs/assets/dune/textures/entity/npc/feyd.png"
+hash = "412a597d8b22728bbecdae9a43a06a1b474b837bd08f00f07635342a877164bd"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/fremen_naib.png"
@@ -1117,12 +1133,24 @@ file = "kubejs/assets/dune/textures/entity/npc/guild_agent.png"
 hash = "58b43ca76f6fbb44db7ca048e753e1b8ccba10ff1c69ad3a1a37604615dd3d68"
 
 [[files]]
+file = "kubejs/assets/dune/textures/entity/npc/gurney.png"
+hash = "e6e11d1f47ea9df80bbe4460fa886a1eac1a60c5ad3a1f6f6a9bcb004e5d9e3c"
+
+[[files]]
 file = "kubejs/assets/dune/textures/entity/npc/harkonnen_officer.png"
 hash = "412a597d8b22728bbecdae9a43a06a1b474b837bd08f00f07635342a877164bd"
 
 [[files]]
+file = "kubejs/assets/dune/textures/entity/npc/jamis.png"
+hash = "0897f4e5df6c1a6a9c36aabac347eb4784b4ca816f884c814c5dd936215bd6b2"
+
+[[files]]
 file = "kubejs/assets/dune/textures/entity/npc/planetologist.png"
 hash = "0196a6f9f402b3844a37a4a866fc254c6083dd76efad2a5c329c86f04cdce1fc"
+
+[[files]]
+file = "kubejs/assets/dune/textures/entity/npc/rabban.png"
+hash = "412a597d8b22728bbecdae9a43a06a1b474b837bd08f00f07635342a877164bd"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/reverend_mother.png"
@@ -1213,20 +1241,24 @@ file = "kubejs/assets/dune/textures/entity/shield/maison_harkonnen_toile.png"
 hash = "f2ff1cff06951e950779eaef6112263a5b4fe4c58d6ec091dfabbbccfe5ee97f"
 
 [[files]]
+file = "kubejs/assets/dune/textures/entity/shield/maison_synoche_toile.png"
+hash = "bef71fb112dd0e26f60df41511f97653cf79c8b6ef1c91f5501162946c6cb40d"
+
+[[files]]
 file = "kubejs/assets/dune/textures/item/atreides_boots.png"
 hash = "c259109cbe1c69c86057480ea1999b4f529dba6795770530e42f94cac1797a19"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/atreides_chestplate.png"
-hash = "b2d03b62de1cb82f5ec887c0ff68bc4106fc7d4acc92ae956bca36b699f177d9"
+hash = "4c4041d211fc81b3e9aa8d6f75d91c89f676ea594c9391d65a899f9dbb29b361"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/atreides_helmet.png"
-hash = "9aab99e342c35671e5f154adfd62575f467e396cfd2a1323a05c330fc6e472be"
+hash = "00b2a4271f2e3cc93bba620fd318a567517f6e5879133cfd2f93abd357afd253"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/atreides_leggings.png"
-hash = "c462574a5942b14f3e610b4aeb021c86c801224ad96833455cd508bd77612d7c"
+hash = "dcf2a06176b5b76db6151f2db7aecb52119232eb5958fa2c26eabe8d7308c290"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/bene_gesserit_boots.png"
@@ -1238,7 +1270,7 @@ hash = "7547a6f1714f25df4ba497755fddd89f1bf8845915dd80d1311659c515ac7d67"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/bene_gesserit_helmet.png"
-hash = "3d46c8764fc3e44796cdc72087795a8ab850a0abd2089b8f85c53837643e11b7"
+hash = "0b95d86e199bef75436245514e058779780f7ae870c84b92149dc497e9bf10c5"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/bene_gesserit_leggings.png"
@@ -1254,15 +1286,15 @@ hash = "02e8217f9ed727abe7bb35a0b58c4593ead09451d3cdaf19d6e02944dd5d5460"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/corrino_chestplate.png"
-hash = "f59626374ca0d29a06a230c393ec24af9ccc55b9ec85a44ebe26160f1dd33011"
+hash = "54cadd2e48a56cb73bf4eaa04cfbefa4b23a11d8d6d69686852cdc2dc953a0ee"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/corrino_helmet.png"
-hash = "1874edcd55cd72916894f2849d0ec439a4a3f2e06074379dbc63102211caaf86"
+hash = "0f278f1038475fba2ed217697dfd4acfda8b727ed0db8b716ed48d490cea25ed"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/corrino_leggings.png"
-hash = "1211c28ea1335d6f6befab8243aef926efd64d277c1cbb7ec72a5b7ea4d25cf0"
+hash = "732903340e17ff9d5746ab2df50c600a4be293ef7d52b29333d3eaf0ea086d8c"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/fremen_boots.png"
@@ -1281,20 +1313,36 @@ file = "kubejs/assets/dune/textures/item/fremen_leggings.png"
 hash = "51868f10d802e31d47b4d11970ac36f1c6349d51db1f0f4e69c0e91cf3c82447"
 
 [[files]]
+file = "kubejs/assets/dune/textures/item/fremen_war_boots.png"
+hash = "c3ea5bb4b9245a2d00f47747edbd1f7b0e96020d484b3452caa838e983cf7fb3"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_war_chestplate.png"
+hash = "16d461bee77b8c9cbcbdf575d834fe6a0f929390422fbf51b2747318e5265d25"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_war_helmet.png"
+hash = "19cf88a2c343b5c0efc3f6045a1802f8eec994ab6b8b0b4fe909457d9f517b98"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/fremen_war_leggings.png"
+hash = "2ce314712d1856ebb370d0b73ee48602463f4af30a048c2ea19969bb916929e9"
+
+[[files]]
 file = "kubejs/assets/dune/textures/item/harkonnen_boots.png"
 hash = "1a3f8f82d87601db5353ee14efdab1d3c7ec8cf21f7b5ea44b72537d04cff909"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/harkonnen_chestplate.png"
-hash = "95b31ed4c076a6ef888858f72afaf7a83ee81b21a0d037d6bb1f0bd6d5da3a64"
+hash = "a24d3158aaa0dc5b1bd6624266af04bbbdfbd70210bc99617e8ef701136521fb"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/harkonnen_helmet.png"
-hash = "e1d403d197d6af89bf7dbdbcfa8a681b328ed9c3422b239e8cdf77a35ff1dade"
+hash = "86ea73c4b286ad9a8b81b246ed5b8e4f999b4271ab827712f41b2f30c8461e31"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/harkonnen_leggings.png"
-hash = "8cddf7607c0797fe0abd4ee4507cfb68b575900da80184b4cb4ef82eef4af517"
+hash = "bc1bdc6ea45e5c36fbc38653c26ab9d9d59a97cc77b121505048106ce66d7834"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/holtzman_shield.png"
@@ -1394,15 +1442,15 @@ hash = "0029c822b5d599883e14885f92ba3c95c77d47cff8338810f3659518df1c99b7"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/smugglers_chestplate.png"
-hash = "d41e10e5810b0d79e8e5cd0e0c0257463717976a475ba8198a7ca240ef249b61"
+hash = "08ea2a142845aeab834f5b953326b5ed5528f5259ee0a40ce64260f1307be923"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/smugglers_helmet.png"
-hash = "caf789ba509cd3f1fcbe6387208be12ecc31528af8c5c63dcc88a7131e311bf9"
+hash = "d3cb8db669839b10ebda6c2fa5ba4bc5d28a73e600222e424a934f44eab52283"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/smugglers_leggings.png"
-hash = "d402e9151ee34ecdd9560ae3316dbcddf8a68ade4349336f0ab43eaafe49ab9c"
+hash = "b0784b705bd5c713f3ea018f7469c0a6d1988ea45d03399938957456f4d19f54"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/solari.png"
@@ -1447,6 +1495,14 @@ hash = "a62bdaaf75c04becb4c2b5780654b2f3895bbe679cf2785823787ce52645768b"
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/fremen_layer_2.png"
 hash = "0b64768e4eff53e12440cc8d8dc29c65088b309689b1e502893df4af15730341"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/fremen_war_layer_1.png"
+hash = "5aa162fc1d6b2019c7141daa5c9a969b2354dc011a0a76931d2a9a9688d34109"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/fremen_war_layer_2.png"
+hash = "2565470d36d74d60cba5fdd436f5523c5122429da6b37036f3c7f7a1e22665e5"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/harkonnen_layer_1.png"
@@ -1510,47 +1566,47 @@ hash = "9ece12731e306761fc1f8ee85c720bfe41aa9b1838392af0b953d0eb5df3a0a7"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/de_de.json"
-hash = "203f8d8cb4430c1a5a469de04f20aebdffa370bfec3b929a218a291a8173601c"
+hash = "8942867783132323b6f2db37299820a091c64661ae5f421ea8f41aeca7a6cee2"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/en_us.json"
-hash = "ade89c73f4bf8d2f7780b9d610d28ced8ec98bf16709ca87fea3747893ffae7e"
+hash = "805019c88ccfa2a99155b36d21530793b3af4ae5c4a1ce3d72d8b19aacc0d126"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/es_es.json"
-hash = "d252cfbd38a55457358fd71ba10a092a584adc0c7552782a5c853e3e1a911706"
+hash = "9944ac3f14019b85679ae13fb7b81c3e734966e8a4fe7d5bcfdb59998e190c34"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/fr_fr.json"
-hash = "f698a30c3b5ce1ee8c16b51735db79b63db28dda0b3ab8b632b8321ebc8a1bfe"
+hash = "dfdda9e848676af7f17931e397f078b19d703b2c01a36f5c34e27b844ea65191"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/it_it.json"
-hash = "aa696b6ba7ad2ef31c67d5ac9000119b05a786fdf2b13bc9b13236e4aedbbbff"
+hash = "5ea70528d026fb01a099ab71e540a97870bd0bb5b248f5d1b30d056eb6edb072"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/ja_jp.json"
-hash = "499152bb8f53d0eccc97eea7b3a95e68d22da30492061b975fd3362a2f52d00e"
+hash = "3029c7d5c3c8633751dc533e892caa0f29925406a93888452af23fc08ab2e5d9"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/ko_kr.json"
-hash = "8d0c33603ddf1724d89bc1917098f3d7688df2efd9cdde5d721d8b823acdb474"
+hash = "a9071f0ac83fd99294f4ab76a6f84a29ec9645737fe4cddfa9b62a481d5ebf76"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/pl_pl.json"
-hash = "420039a612de06257d053bdf8938e058705125334f3a3f6710e06c877a2c25d3"
+hash = "9544198241782770d9ee5c66d2a86380ef19a5579be0d2c778d1d4bb349a1821"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/pt_br.json"
-hash = "cb39094e77c53f3236440df319314a081212e5e25e08a3b3dc06b7ad09d22a72"
+hash = "fe0bb3ff97aebb8fd19fd8aef416af55c4d42b4bf7f7080fdefa2f6628e80580"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/ru_ru.json"
-hash = "cd0c5b6811bbf2cd2da152a5c41e9c3f696655c88e76ef3757b2a16e8b8b9d84"
+hash = "65dd36740a1aa4856e576d076a02ad729fc5dac5866aae318ac02651642afad2"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/zh_cn.json"
-hash = "97150410a26f9026fe8286d075bd5df3ea575fe54e0d42911dde914f776be95a"
+hash = "e13aa3edc2406a2e62c215a3e68b3c62b776001a2bc3b0f816e331d631cafac9"
 
 [[files]]
 file = "kubejs/assets/dune_quests/lang/de_de.json"
@@ -1959,6 +2015,22 @@ hash = "2c747d5d2b60addebb1442a527ad5cb2591cdb5c534e973c77467cc217247d02"
 [[files]]
 file = "kubejs/assets/dunemm/textures/item/spice_fuel.png"
 hash = "29d905ddddd19fd0647a8b60da91d4beacb8f9eeb610189249f3f5b25663d0d0"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/item/stillsuit_boots.png"
+hash = "2cfd71a47649ed24eae03837afa976b6bd983be043abc1054f44ffdb93684612"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/item/stillsuit_chestplate.png"
+hash = "4a278ebe30a447f4a304470c6bc421268924b02e40a75ec060b46f705ea258a4"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/item/stillsuit_helmet.png"
+hash = "e9e37ba1623475a49f766501ca8480746c1a5c9b9cdac5342a188c4a2db2c66e"
+
+[[files]]
+file = "kubejs/assets/dunemm/textures/item/stillsuit_leggings.png"
+hash = "b75b62fde68c92db55df4adeeaa092b7b0263e518df0940d3945b8a748bcd108"
 
 [[files]]
 file = "kubejs/assets/minecolonies/lang/en_us.json"
@@ -10773,6 +10845,54 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/undertakermale
 hash = "f71ed0b0b277b05597738bae3ebc55bd3b62857b0d7002de968f98e891261fb5"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremenwar/archermale1_a.png"
+hash = "58fcb135026f76eb5df8cedd825a4069f08e76b708c43c560a704f9dd27847da"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremenwar/archermale1_b.png"
+hash = "1bdecfabc04d7dea6aff508d797098a5ba52d45d4206b39c48d3455aac37e773"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremenwar/archermale1_d.png"
+hash = "e7a4b84575e8ce22110bf42bcacb13b235fe6b8b0114a8cf97299e9617f8dab3"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremenwar/archermale1_w.png"
+hash = "c2cebd15ea6bc8ebafa3da10076cb6092fa1896f6f4d0609cdd91594d8cb4346"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremenwar/knightmale1_a.png"
+hash = "58fcb135026f76eb5df8cedd825a4069f08e76b708c43c560a704f9dd27847da"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremenwar/knightmale1_b.png"
+hash = "1bdecfabc04d7dea6aff508d797098a5ba52d45d4206b39c48d3455aac37e773"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremenwar/knightmale1_d.png"
+hash = "e7a4b84575e8ce22110bf42bcacb13b235fe6b8b0114a8cf97299e9617f8dab3"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremenwar/knightmale1_w.png"
+hash = "c2cebd15ea6bc8ebafa3da10076cb6092fa1896f6f4d0609cdd91594d8cb4346"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremenwar/noblemale1_a.png"
+hash = "58fcb135026f76eb5df8cedd825a4069f08e76b708c43c560a704f9dd27847da"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremenwar/noblemale1_b.png"
+hash = "1bdecfabc04d7dea6aff508d797098a5ba52d45d4206b39c48d3455aac37e773"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremenwar/noblemale1_d.png"
+hash = "e7a4b84575e8ce22110bf42bcacb13b235fe6b8b0114a8cf97299e9617f8dab3"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/fremenwar/noblemale1_w.png"
+hash = "c2cebd15ea6bc8ebafa3da10076cb6092fa1896f6f4d0609cdd91594d8cb4346"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/harkonnen/alchemistfemale1_a.png"
 hash = "7fee7cc0d18dfc5cd84cff504daed89f607d626a9ac62cc44eb488552cd8bec4"
 
@@ -12537,8 +12657,20 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/atreidesofficerma
 hash = "540015008439e1cbda6baa2da207729447b8e36e19f8a1f71c603b663bd40213"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/baronmale1.png"
+hash = "75cb66af56f637e48c1b438b807714e7d80a8994563c61182c9ea367908c9589"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/choamfactormale1.png"
 hash = "367f505b0864f31c0d0d4cd9e43e2099a38622421c4640539bc7c2a1f34d7aaf"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/fenringmale1.png"
+hash = "1b8aa548ca6bfd43104f6981c4cb7bca47cbe16689e1cd245b0353da4ddd69bf"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/feydmale1.png"
+hash = "7a3150960e55540a6d6bb13bd6bcee90797dc6a3e109a6767a3f77cd03243b78"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/fremennaibmale1.png"
@@ -12549,12 +12681,24 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/guildagentmale1.p
 hash = "75f6e481f4bd008bbe8ef50e10652e0b88a9ebbd89f1f9244893da16a77fe660"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/gurneymale1.png"
+hash = "4692d16f4743540d428ff9ee24629d7c5c50908be07b4448889595a9f6ea50b1"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/harkonnenofficermale1.png"
 hash = "7a3150960e55540a6d6bb13bd6bcee90797dc6a3e109a6767a3f77cd03243b78"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/jamismale1.png"
+hash = "55de7d2f9521f24286380e3c5af4106fbf86b671fdfd2df7bee8faf1d642f92b"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/planetologistmale1.png"
 hash = "f0a34e5efea1202c512adf6863fc8388cfdc1324a08e00982c5a99e3406df668"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/rabbanmale1.png"
+hash = "7a3150960e55540a6d6bb13bd6bcee90797dc6a3e109a6767a3f77cd03243b78"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/reverendmothermale1.png"
@@ -12587,6 +12731,70 @@ hash = "07d027cbcaeb222a5504d873d1c84a765539e8b508506b5fad56c6d00f4b48cd"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/wormmastermale1.png"
 hash = "4dd5e0ec53c9623882495a54858376ab5836dc0c44d8d6675e26d49b1c4be045"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/archermale1_a.png"
+hash = "b3701753796b30de79ae21baa74b8c4ddba18490fd2c9d10c2d0ae9ece633586"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/archermale1_b.png"
+hash = "3a4219c9a8e0701eb62c1ca4d9a2520c3fe10fd250fb369ef845ace410236eac"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/archermale1_d.png"
+hash = "2ab89908a5ee4e5d38d06acdff58ba24f2fe7aba881f883fed983806dece3181"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/archermale1_w.png"
+hash = "c9e392701b5aaf46ead0e342d1a8032292dbd15df4459242279b7ced8c04cb7f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/guardmale1_a.png"
+hash = "b3701753796b30de79ae21baa74b8c4ddba18490fd2c9d10c2d0ae9ece633586"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/guardmale1_b.png"
+hash = "3a4219c9a8e0701eb62c1ca4d9a2520c3fe10fd250fb369ef845ace410236eac"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/guardmale1_d.png"
+hash = "2ab89908a5ee4e5d38d06acdff58ba24f2fe7aba881f883fed983806dece3181"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/guardmale1_w.png"
+hash = "c9e392701b5aaf46ead0e342d1a8032292dbd15df4459242279b7ced8c04cb7f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/knightmale1_a.png"
+hash = "b3701753796b30de79ae21baa74b8c4ddba18490fd2c9d10c2d0ae9ece633586"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/knightmale1_b.png"
+hash = "3a4219c9a8e0701eb62c1ca4d9a2520c3fe10fd250fb369ef845ace410236eac"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/knightmale1_d.png"
+hash = "2ab89908a5ee4e5d38d06acdff58ba24f2fe7aba881f883fed983806dece3181"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/knightmale1_w.png"
+hash = "c9e392701b5aaf46ead0e342d1a8032292dbd15df4459242279b7ced8c04cb7f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/officermale1_a.png"
+hash = "b3701753796b30de79ae21baa74b8c4ddba18490fd2c9d10c2d0ae9ece633586"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/officermale1_b.png"
+hash = "3a4219c9a8e0701eb62c1ca4d9a2520c3fe10fd250fb369ef845ace410236eac"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/officermale1_d.png"
+hash = "2ab89908a5ee4e5d38d06acdff58ba24f2fe7aba881f883fed983806dece3181"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/synoche/officermale1_w.png"
+hash = "c9e392701b5aaf46ead0e342d1a8032292dbd15df4459242279b7ced8c04cb7f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/raiders/barbarian1.png"
@@ -12690,7 +12898,7 @@ hash = "22e926f4ca291ed1401881daa7a9107998def545d5b0129ce96431f833c597bb"
 
 [[files]]
 file = "kubejs/client_scripts/dune_immersion.js"
-hash = "fde7e3f8c446c9f40e1bba639cee623deecab0e312ece522c93a1b18e3da64f9"
+hash = "8d514f129a9a73c602b7b9b34f3a6b5dd25a2157cce8cc1829d1976574a2ac5a"
 
 [[files]]
 file = "kubejs/client_scripts/dune_music.js"
@@ -12833,12 +13041,20 @@ file = "kubejs/data/dune/banner_pattern/maison_harkonnen_toile.json"
 hash = "069aefe4c68806df80775f394661960e514e423743a19e007cb1423b76465903"
 
 [[files]]
+file = "kubejs/data/dune/banner_pattern/maison_synoche_toile.json"
+hash = "72293f575b3a536510309e89c1055ff9d95e13dc5cb8d8e0becb9c4802b4bb77"
+
+[[files]]
 file = "kubejs/data/dune/dimension/arrakis.json"
 hash = "48665e198a49e83183f74c94e18049cd89561e9a31be882d41b6aa2667d0517b"
 
 [[files]]
 file = "kubejs/data/dune/dimension/caladan.json"
 hash = "891f2cdf79327cc296e148639dc414a3e2c79d875bace6fe81cd7bc78688b142"
+
+[[files]]
+file = "kubejs/data/dune/dimension/enfeil.json"
+hash = "3aa54bc63b287f1516ef4ba84f114a8e01d2c7c784fbc16c4a04f465e047ba79"
 
 [[files]]
 file = "kubejs/data/dune/dimension/giedi_prime.json"
@@ -12863,6 +13079,10 @@ hash = "88e5bb3530556e11fdcdd09a2d5c18550cee0c682810b26bf81489e5fdf9b317"
 [[files]]
 file = "kubejs/data/dune/dimension_type/caladan.json"
 hash = "9c954ea1ee7019fdb0cf9c92d431e32ddbbbd3d9b8c95b67b39cda90992ca45c"
+
+[[files]]
+file = "kubejs/data/dune/dimension_type/enfeil.json"
+hash = "7ec786005443c70a35bb1ae3ace147573bd310d7580c205accc77f9307af9e16"
 
 [[files]]
 file = "kubejs/data/dune/dimension_type/giedi_prime.json"
@@ -12979,6 +13199,10 @@ hash = "2183e3d5724a44c6120909540a2264f626487b2357120caaa147b2b74de800ad"
 [[files]]
 file = "kubejs/data/dune/loot_table/chests/caladan.json"
 hash = "1ffeb87e00e35888f1e9362fabeebbfcf4a4062a11bdaa90ec4bf88ccb996e0d"
+
+[[files]]
+file = "kubejs/data/dune/loot_table/chests/enfeil.json"
+hash = "3bb84982b791d22dee0fbc9194c34fd5f9b7469ed99cd205a1ac37c6e00379a8"
 
 [[files]]
 file = "kubejs/data/dune/loot_table/chests/giedi_usine.json"
@@ -13226,7 +13450,87 @@ hash = "16edf620e624baa4e2d5f25d0582d93472f6544638943077a942df2cf2a1bfbc"
 
 [[files]]
 file = "kubejs/data/dune/structure/arrakeen.nbt"
-hash = "020b9622d347f02a7cd1efcce19ff7b1516a5b8963185b9b78a74c1618793dac"
+hash = "72a5ef20767ec148b393f36dd0090c64aad30ea31aa095ac5f392b869c4d1f51"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_carryall.nbt"
+hash = "07066f08ec3020d7fb20f6a7591a8c3cd44b8a8961768eeb91382ad22a4aca64"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_crawler.nbt"
+hash = "661b33c1feab5dbd3bf421baca3df9c0eca11e980ba4fd54305531194ee0e9c7"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_escape_pod.nbt"
+hash = "05ed7a9c5444edc80211e289bf0879b49375d912f1dba9b55c09de2f0b1bbbdc"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_fremen_transport.nbt"
+hash = "7c58e8f19b1f10034219a040b3d38a50e143e543f076cc7b0a2bf33909a0f754"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_frigate_atreides.nbt"
+hash = "083e89186dfc6cf42ed174bab5209018ced70e51be9d4fbd927d4c5378f22eb3"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_frigate_corrino.nbt"
+hash = "08c4d52c56314d5d601bbc91dad4f25dd4e2e0e3a98a52b51e632c92e9dbc008"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_frigate_harkonnen.nbt"
+hash = "f352e230ce7b37ab0f89687f7e58de3c5f90715ff71c1131c0996e6e57505600"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_frigate_smugglers.nbt"
+hash = "5b934b7de43907d6d94d7f4fc417c88543c395d0c038a421cf61c25c54323a3b"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_harkonnen_transport.nbt"
+hash = "429390616d3890bfbdea30ebb4c6ec983bc303964bde478895b3808b313258d3"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_harvester.nbt"
+hash = "a8fca0c99c8d329876f7d7bf1790a144276250ab56e2c9fe7e112378c35c0dad"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_heighliner.nbt"
+hash = "db42bdfabe0bd05999d0797c40ecf57e868bf84a15a48d34a305fd4ac4eced60"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_irulan_ship.nbt"
+hash = "5c3d09ac5ce46abee9ec147d8b3f3dc9c2ac15309e2bb24c5f8393347c5de9c5"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_shuttle.nbt"
+hash = "98e3aef8ef354df906d199d35fbbf803daccc69c99478f74d2819a465c8728e9"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_thopter_assault.nbt"
+hash = "db4f21c571b145959cee485addbb49ac046b4ed0f083dd4b5cd9e166dc09d2b8"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_thopter_manta.nbt"
+hash = "93b45075f77232f9126d19f12ff4ec92612ffa0a4ca1dd9f484e868ec29044d4"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_thopter_scout.nbt"
+hash = "c23e398a182d7ebb97df3458b8092adab87661e81e541bb3a917934057bd36a1"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_thopter_transport.nbt"
+hash = "83c304042f0a40997d37e2a932ee4be4e47e612401e329c09a9d43ffd81c8790"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_troop_carrier.nbt"
+hash = "b8d1656543e57ce7758418617d52472dfa540e6ff6916ba8b4ec2c661da38ef0"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_troop_transport.nbt"
+hash = "9ab1a3ad27a9c11cb1a75f5369dbd47ee5ecf9973337fc28e33af19426038245"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_worm_tractor.nbt"
+hash = "e53bf2d4ac035239f840637963ce1e230ab7043151a9d7118a5b12e8c81cd116"
 
 [[files]]
 file = "kubejs/data/dune/structure/caladan_hamlet.nbt"
@@ -13234,7 +13538,7 @@ hash = "8bd891b20b789487a66f72f26811ccaefdf3adde214806c0c8b1d865a0c7b5fb"
 
 [[files]]
 file = "kubejs/data/dune/structure/caladan_keep.nbt"
-hash = "db0d8d61a8a1815686bd05195d00439e127f0b3904d65931214d7537ff0eadb1"
+hash = "29e797a11e7da4786961beb9596b8c15be2339ab84441a53f7ea6e40469e4268"
 
 [[files]]
 file = "kubejs/data/dune/structure/carryall.nbt"
@@ -13251,6 +13555,30 @@ hash = "d3c33eb4bc443f5ef5ba1e49bc02b0dc69070f4efe479485bbcf4ef7d4397631"
 [[files]]
 file = "kubejs/data/dune/structure/ecological_station.nbt"
 hash = "c23516f52348856656b7777295d3bc2034a4c2b011f59330be3fe102a1750728"
+
+[[files]]
+file = "kubejs/data/dune/structure/enfeil_landing.nbt"
+hash = "5034dec05e825d3e87e665f643eb189335baa8e9ad9c90107ab78cf509544d4e"
+
+[[files]]
+file = "kubejs/data/dune/structure/enfeil_okimora.nbt"
+hash = "abb702e9a1cd033d66928a3ffbf805cdeca48a4afaca70d53e3cc7a5e3d0e84c"
+
+[[files]]
+file = "kubejs/data/dune/structure/enfeil_okimora_fallen.nbt"
+hash = "74691282b31ffb6170c5ce245d6eba02c3df8b1a475d9ca7a873ba6c81e83cb1"
+
+[[files]]
+file = "kubejs/data/dune/structure/enfeil_trenches.nbt"
+hash = "b3f34b77c3f95e6f765f3f7d528f952bd2cc17d710c2abf9bae53565dd7955d9"
+
+[[files]]
+file = "kubejs/data/dune/structure/fremen_home_dome.nbt"
+hash = "1c6b169ca0b42ccb6d6693e9888a2b520a8d11a211c0533c71ca7cbcd22de86b"
+
+[[files]]
+file = "kubejs/data/dune/structure/fremen_home_enfilade.nbt"
+hash = "002c59375f07d57be7fe70bd4a35580d055d339ffc52638aa41bdf6ab434297d"
 
 [[files]]
 file = "kubejs/data/dune/structure/giedi_arena.nbt"
@@ -13335,6 +13663,18 @@ hash = "667e63081091a636ea63592995817e062e8ff55e96be9161f78eea0436e4c0a7"
 [[files]]
 file = "kubejs/data/dune/structure/scenery/basalt_columns_3.nbt"
 hash = "d153e716005f69c95b745b46f69124a81ab428981c2bc793505fbb6ffac6ad67"
+
+[[files]]
+file = "kubejs/data/dune/structure/scenery/black_stack_1.nbt"
+hash = "2092cae1228ae9d9c469930eff731a8b4528b947e55eeb414d187201407a49a5"
+
+[[files]]
+file = "kubejs/data/dune/structure/scenery/black_stack_2.nbt"
+hash = "a8a6244ce065ee5e8ab0ff41ddb230ca8b333dc672907418cdcc6f127798ac23"
+
+[[files]]
+file = "kubejs/data/dune/structure/scenery/black_stack_3.nbt"
+hash = "6dbee55996e6fd7566ea2ccc3344de80c577b9fd678b37dfae3744631d75a531"
 
 [[files]]
 file = "kubejs/data/dune/structure/scenery/cypress_1.nbt"
@@ -13634,7 +13974,7 @@ hash = "658c3da81e72e4efc04f04d455f7c0ecd4bf6b894703ce6668abc52315516408"
 
 [[files]]
 file = "kubejs/data/dune/structure/sietch.nbt"
-hash = "aa51faa39d601962d2d9f84a78d2c475dc9c323b603b1aa6cb562cc40ec2d42d"
+hash = "5aa83ea6ddbf21a7d29b5c832e4d67793d2049d267dfde8a67e9e2453402781a"
 
 [[files]]
 file = "kubejs/data/dune/structure/spaceport.nbt"
@@ -13658,7 +13998,7 @@ hash = "1f6824537e2e52d9c8fec2258754772b3bdfc4752ecad72eba3a6df39ef13aa2"
 
 [[files]]
 file = "kubejs/data/dune/structure/wallach_school.nbt"
-hash = "4c32296422f7d5d31cde0b37eb2328f9ab2d5a766611dd794b165037ef9be67a"
+hash = "1ebbbddf365a4969686d74d3faeb5e9f8c4d2074646afafedd362f872c86e3e9"
 
 [[files]]
 file = "kubejs/data/dune/tags/entity_type/patrols.json"
@@ -13683,6 +14023,10 @@ hash = "4d69a5334ed63517f08f44c2ac0e554a8b615e026504b638c0a67d6bd5642249"
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/ecological_station.json"
 hash = "08cb90f56a73cc6c9843d59ebd1d121bb18d3718d2c926b9875d8d093cc3bb6c"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/enfeil_battlefield.json"
+hash = "230c43c072e5ecec46d97d9e859632f127eb2ade0de69ad366f9ed8440a45b3f"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/fremen_village.json"
@@ -13765,6 +14109,10 @@ file = "kubejs/data/dune/tags/worldgen/structure/carthag.json"
 hash = "07819ceac4a3bbba41c8c79cbabf50e50ab943cb2a7efafa575d80b099957c53"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/enfeil_battlefield.json"
+hash = "980a4ad2239c5446ae3ff584f8dc222b9368cf86f46a2dddf4d4758e4ad8d742"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/giedi_places.json"
 hash = "8b48a1036af6744183ad2f0e3ee2303331e249cd8cd0db6c9a8b1bd451a2a3dc"
 
@@ -13831,6 +14179,26 @@ hash = "f0b712c89416b1f9da4351f98627905b79b6842b75a8edcc7c5583195f25610d"
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/deep_desert.json"
 hash = "9b93493fdc1ece4158b8e2f44636aaf144352190db3d94fde0d5af0e525ad0b0"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/biome/enfeil_cape.json"
+hash = "04ab5dcd45c56b382c11c7af63a36b91b5c5b8603ca6009d072b369b506ec4ea"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/biome/enfeil_flats.json"
+hash = "245f27839afe87e4d7b74b14ad7a46ad33b68d6271262ed65ff44ca6da0a1777"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/biome/enfeil_plain.json"
+hash = "245f27839afe87e4d7b74b14ad7a46ad33b68d6271262ed65ff44ca6da0a1777"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/biome/enfeil_sea.json"
+hash = "9b50cca43ced8309e3bda677864c39931b969f8ec79132da958d5558ae6375df"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/biome/enfeil_shore.json"
+hash = "0e622b037e44b539ff9b87b4f26bf03905e22f53d9988426d4fb26a5442c67a4"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/erg.json"
@@ -13953,6 +14321,18 @@ file = "kubejs/data/dune/worldgen/configured_feature/scenery/caladan_stones.json
 hash = "eae713e09dd0148a51dabb46b5e68a99cb03b8f18fffe7c1974961a481096ce1"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/configured_feature/scenery/enfeil_boulders.json"
+hash = "31a0439c75d0d6633808b2fc298168a5e77717b62f850ffcdee8060d6513a0d1"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/configured_feature/scenery/enfeil_columns.json"
+hash = "3244dfe1592c7887ab6a596637768d6b175e2dac868607d3382c259e2783b4fe"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/configured_feature/scenery/enfeil_stacks.json"
+hash = "92febaaf56d9ba823be3a1a8b5082dc7404aef3af876be6342012fb349ff1c4a"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/configured_feature/scenery/giedi_columns.json"
 hash = "3244dfe1592c7887ab6a596637768d6b175e2dac868607d3382c259e2783b4fe"
 
@@ -14033,6 +14413,10 @@ file = "kubejs/data/dune/worldgen/noise_settings/caladan.json"
 hash = "493bb9861e07e1b27e90031bd5092ebac117166960c31dfbea0262d0e387304e"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/noise_settings/enfeil.json"
+hash = "8c5794931fe52a0824d0815d780f88e07db3a35a684fb94cc372b9646583600c"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/giedi_prime.json"
 hash = "82a84460f0075e19fe1ba643d3851ad2b8d71d191e1b1b06feb2a2ca9544127d"
 
@@ -14099,6 +14483,18 @@ hash = "f1e3b79af0914d972de133a0604cf8f6141899c951a5d6e8c7209cd74b1894c6"
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_stones.json"
 hash = "5c91a538fb2e87bfea7ce490171c613ce451e64a120dcd5381fe014de141628f"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/placed_feature/scenery/enfeil_boulders.json"
+hash = "d69b59c6a93b18ab9b8fbec6cdcbc6e7389b8babd7b4c07ab9ea27e19dd4e9d0"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/placed_feature/scenery/enfeil_columns.json"
+hash = "06f50c812cbc12b6cc31ee78bb87532f6018b22e4bdd2fb189664afc8dfc53fd"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/placed_feature/scenery/enfeil_stacks.json"
+hash = "b29bff9ac32d97b62e826b9eaab4fa595d7943d33ae224c9c6f676f94bb4a134"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/giedi_columns.json"
@@ -14213,6 +14609,10 @@ file = "kubejs/data/dune/worldgen/structure/ecological_station.json"
 hash = "fa591e5d22d914f903bbdc0873cc2cf6c085d96e26ec6cb0fa3bdde47ef685c8"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/structure/enfeil_battlefield.json"
+hash = "19ff8b509295cbeebd8f8f9236116a0692c2c9a5f7161267098d5e44e77aa920"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/structure/fremen_village.json"
 hash = "934e53db336df0ef643ad8b1c547ae3452de600701bf184e4846f24f4d2046ca"
 
@@ -14305,6 +14705,10 @@ file = "kubejs/data/dune/worldgen/structure_set/crashed_ornithopter.json"
 hash = "94ecd0324a8747241315beae847e7d1a7758daa87aa38db96bffe0ab64928278"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/structure_set/enfeil_battlefield.json"
+hash = "662c68260af95041aed6c77dc0c8f9ef7934c2fb86a7ebe310b00d2cce3468d1"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/structure_set/fremen_village.json"
 hash = "f16674f293b9a1d920541ec1c5628074a6d8dab4300c5e611ef3b432f4023739"
 
@@ -14373,6 +14777,18 @@ file = "kubejs/data/dune/worldgen/template_pool/ecological_station/start.json"
 hash = "514d00da0b431947d719ae148cf97f844c9d7841ac65b2f09ec59c97a491fc4c"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/template_pool/enfeil_battlefield/landing.json"
+hash = "5541c078a8b7368a98efb503d7783b0f3419adb24d296e08202d808ed52dbcc9"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/enfeil_battlefield/start.json"
+hash = "d70550c1473828a26500417579b6edc537076bda5d197fc679eaef6e5d0812a4"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/enfeil_battlefield/tower.json"
+hash = "b042673399f193ef22ea1ba0e20e58fbba0d90aec477f1e18952d1888bbb6241"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/template_pool/giedi_arena/start.json"
 hash = "40aa360d256e99a4e6b5258fa4443220211226c783b99003f651789965e540a0"
 
@@ -14437,8 +14853,20 @@ file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/atreides_officer.npc.s
 hash = "8083fafa786fdfa0987ad2202e8b0236514a06794c55f59185c827ddef79b81e"
 
 [[files]]
+file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/baron.npc.snbt"
+hash = "c01a4159843e61a5c27421d10d00b93c0f6c3c145c13bac3d66a175bd58d0998"
+
+[[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/choam_factor.npc.snbt"
 hash = "0597e1e3ab4fd65486fd96ca939b1c0523a8969a1ffac3863c9dd195ed2e3847"
+
+[[files]]
+file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/fenring.npc.snbt"
+hash = "910c09a314271c2e0ac138d3a1059c91ba6021c12e4bb4843667b6dbc9e84a12"
+
+[[files]]
+file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/feyd.npc.snbt"
+hash = "95b6858a8aeea9dfcc1a88ba6763d1cf42628cc02e112cece26d84b4f1248d70"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/fremen_naib.npc.snbt"
@@ -14449,12 +14877,24 @@ file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/guild_agent.npc.snbt"
 hash = "0569cde4e79ae9b8e083aaae2adc755a2b2675419e1937d205db4cc8d268c35b"
 
 [[files]]
+file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/gurney.npc.snbt"
+hash = "24c26036074e8c4b6e3c9a88880aa9b8cbcf021774d81c71c970de4fce9542cb"
+
+[[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/harkonnen_officer.npc.snbt"
 hash = "7d7c71a7a055e421a74ee20d961f61f5e70ca810518e75762a3c8ca059032088"
 
 [[files]]
+file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/jamis.npc.snbt"
+hash = "c5f20e98268561477a9ecb7c08fe1188e29421d26c5c038fd920df994ffa2d2f"
+
+[[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/planetologist.npc.snbt"
 hash = "35704bf35585e0155ab958bdfce302496a5c1d87581520849f9e2bd1be141d31"
+
+[[files]]
+file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/rabban.npc.snbt"
+hash = "4ca6fe98a648f67ed1190fd01790ce7eba27659392991a9fb659744e985f14ad"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/reverend_mother.npc.snbt"
@@ -14533,6 +14973,10 @@ file = "kubejs/data/minecolonies/citizennames/harkonnen.json"
 hash = "b8aa0672d6bc995c34e608ea90f813a3815d65bc1e18c61fa39c57491c8dbdca"
 
 [[files]]
+file = "kubejs/data/minecolonies/damage_type/dune.duel.slave.json"
+hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
+
+[[files]]
 file = "kubejs/data/minecolonies/damage_type/dune.npc.atreides_captain.json"
 hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
 
@@ -14558,6 +15002,14 @@ hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
 
 [[files]]
 file = "kubejs/data/minecolonies/damage_type/dune.npc.smugglers_captain.json"
+hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
+
+[[files]]
+file = "kubejs/data/minecolonies/damage_type/entity.dune.npc_feyd.json"
+hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
+
+[[files]]
+file = "kubejs/data/minecolonies/damage_type/entity.dune.npc_jamis.json"
 hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
 
 [[files]]
@@ -14754,7 +15206,7 @@ hash = "3cd14bfe7ca3a419f0aed1278cd7da174d686f8fde5e75d125d12291bbb0f1dc"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/template_pool/village/desert/houses.json"
-hash = "28288c8b73a9c04b09f04dc5770ba24e0dfd476cb2f45ad619b22d6e95adcfeb"
+hash = "6c20820c340e3dc5b191987a983b4646a7ba48c65dc0df6c3bb190a5901acbff"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/template_pool/village/desert/streets.json"
@@ -14901,6 +15353,10 @@ file = "kubejs/data/neoforge/tags/worldgen/biome/dune_wild.json"
 hash = "7e0b4dfe92e1cd9ada1fbeeb857ef421db277d4eb70fbad26d39adcfd17f3e2a"
 
 [[files]]
+file = "kubejs/server_scripts/dune_acts.js"
+hash = "4fe9429927f78de7cceb158963b4fcd26e3e9891d9b00deb526afe9fad275856"
+
+[[files]]
 file = "kubejs/server_scripts/dune_armes.js"
 hash = "9f1927df0a7aba48d3a8b3a6e6073b53dfb27026b02f6534c4162f75e45bb49f"
 
@@ -14931,6 +15387,10 @@ hash = "51f4b94d9e82bad184b5052f858f64e2f71acb4a442df57aaff1d316db242eaf"
 [[files]]
 file = "kubejs/server_scripts/dune_difficulty.js"
 hash = "4b8121d8409e905c4c4d8974fe5920cf3df11f26f82c8bd12b6f9cfd44c5c652"
+
+[[files]]
+file = "kubejs/server_scripts/dune_duel.js"
+hash = "9c07787c222251718d61d0ff63bd3299d1f136b7e819b7110f1c3e846dbe3de2"
 
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"
@@ -14966,7 +15426,7 @@ hash = "3528a02c5705c00159b35d714b675346ce895c8958e63779affce41316198a93"
 
 [[files]]
 file = "kubejs/server_scripts/dune_music.js"
-hash = "dcab4a20aa0076f0267ac1ecb3bd7b4b61dc06826c4c09f0b552fa7eea2214ff"
+hash = "5300c7502c25cfa2a951abd1bfe065d8e573ed120c253a613034a94502fb15ce"
 
 [[files]]
 file = "kubejs/server_scripts/dune_npc_voice.js"
@@ -14990,7 +15450,7 @@ hash = "b78bf8b77ff5d70723626ffc273b54164a62142a82c8006324b942b78f86d0e1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_recipes.js"
-hash = "79c3233c565b6ba889ffc143be6d6c7e0d9d0f7cdf0d8f09e5686727c71521bd"
+hash = "65f79ef21aebd35f304e4431c6fd40a123fccd91635338eec2b52911ec19d574"
 
 [[files]]
 file = "kubejs/server_scripts/dune_schematics.js"
@@ -15002,7 +15462,7 @@ hash = "3ea33563cc4494cdf594337bfb66a2c8c7deaa47e2f0e258da31b5961b81dbc7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sietch.js"
-hash = "a0b1a56d8596330efb0d4e1a510809872dd6a00ccefd137423d6f45713341ec4"
+hash = "2845c8828a6cc0fe48ef018832560fc57477c7a4aa22124fd5ccb06004dc17b3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_smugglers.js"
@@ -15014,15 +15474,15 @@ hash = "ce0b9ad8af6f41ce405a2799ce89bbe6b22b1ea38c0896f588d39b4f9a2d9ddb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story.js"
-hash = "14b87dcdc9fd4949152ca03b7d14ae19a6e390dec7cea993dc9805f04b282bfb"
+hash = "a43379ce2207f5ea34f1cc205f59fc615b9fbcdcd20f810696c2cfead509a9c3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_styles.js"
-hash = "eae2f101a88016f5b638356ff76e1b3174b497c298b803c2fa69ad4f28638777"
+hash = "5bc470b5791ffbb5aa1acf097d5d0a3f013b269685b161c355daceb084ce1457"
 
 [[files]]
 file = "kubejs/server_scripts/dune_survival.js"
-hash = "70a9ce6c89e8104225bc7e532d4f2a85f201c7934666b209f2b5e0ed7c1cd7db"
+hash = "007fb3b45007a465fd15970b2b1046d19d0c17716cc256d5ccf20ecae89a8978"
 
 [[files]]
 file = "kubejs/server_scripts/dune_team.js"
@@ -15046,7 +15506,7 @@ hash = "7a3e6a2c03674688436477499be001c959c5ccd3215ee43ceaf63caa14e91cd6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voyages.js"
-hash = "854d7adfd09d6df3b7f9d39bf8387dd6b6b3d002e5e548c1482c49012969d211"
+hash = "ef3496eb2157628db14fe07e85fae03e18ce8178367e5fbc9639aceca3c2aaea"
 
 [[files]]
 file = "kubejs/server_scripts/dune_war.js"
@@ -15066,7 +15526,7 @@ hash = "de67dd4780514a80c2824acbbccbf1183f94499f6efb089f991129f4041d65f0"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_armures.js"
-hash = "bec952cf2df953cc974535563f7bee7a360c867d606d4211155cc753ab323697"
+hash = "a60dc2a19eb3412218338e6355d3d40d8635d3a1d59c972f0d1cc4b5ba966ed6"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_items.js"

@@ -1,10 +1,10 @@
 # Vision: the guiding line
 
-Working draft. It restates what the pack is for, so every task can be checked against it. Items marked **[PROPOSAL]** are not decided yet.
+Reviewed on 2026-12-24 against the wiki, the design and the state of the code. It restates what the pack is for, so every task can be checked against it. Items marked **[PROPOSAL]** are not decided yet.
 
 ## One sentence
 
-A co-op (or solo) adventure where you found a colony on Arrakis for a Great House, grow it with MineColonies, build machines and flying craft with Create and Create Aeronautics, and travel between the worlds of Dune, all in a Minecraft way, not a copy of the books or the games.
+A co-op (or solo) adventure where you found a colony on Arrakis for a Great House, grow it with MineColonies, build machines and flying craft with Create and Create Aeronautics, travel between the worlds of Dune and fight the other Houses until yours reaches its own aim, all in a Minecraft way, not a copy of the books or the games.
 
 ## Pillars
 
@@ -43,21 +43,14 @@ The player picks a House at the start. It decides the starting world, the buildi
 | Harkonnen | Giedi Prime | Industrial, dark, hard |
 | Corrino | Kaitain | Palace, politics, Sardaukar |
 | Fremen | Arrakis (sietch) | Deep desert survival |
-| Smugglers | Arrakis outskirts or a free port **[PROPOSAL]** | Trade, fast craft |
-| Bene Gesserit | Wallach IX **[PROPOSAL]** | Knowledge, influence |
+| Smugglers | Arrakis, their own site | Trade, fast craft |
+| Bene Gesserit | Wallach IX | Knowledge, influence |
 
-Arrakis is the common ground where every House ends up (spice). Salusa Secundus and orbit come later. Order of work: Arrakis fully playable first, then Caladan and Giedi Prime, then the rest.
+Arrakis is the common ground where every House ends up (spice). The six worlds exist; Enfeil is in work.
 
 **Travel (decided):** by ship, and the Guild can be paid to use portals and get **safe routes**. Without the Guild, the flight is free but dangerous (raids, worms, storms, no guarantee).
 
-### How ship flight between planets can work (research, 2026-12-21)
-
-The pack already has Create Aeronautics 1.3.3 and Sable. Two add-ons exist for space (both new, check before relying on them):
-
-- **Create Aeronauten** (Modrinth, early alpha, All Rights Reserved): build a ship, a combustion chamber with a nozzle, Rocket Fuel; go above Y 600 to reach orbit; a navigation computer with a star map picks the destination; travel between orbits is a "warp" whose duration grows with distance; oxygen is a real gas (suit canisters, compressor, electrolyser). Only the Moon is named as a dimension. Dedicated servers and shaders are untested. Needs NeoForge 21.1.268+, Create 6.0.10, Aeronautics 1.3.3, Sable 2.0.6 and Dimensional Sable. No mention of Ad Astra and no mention of custom planets by data pack: **unverified**.
-- **Dimensional Sable** (Modrinth, MIT): moves a Sable ship with its contents (blocks, Create contraptions, entities) to another dimension (`/sable dim_teleport`). Gaps: a ship touching the ground may need to be disassembled, and the world border case is unsolved.
-
-Possible design **[PROPOSAL]**: our own dimensions (data packs) + Dimensional Sable for the jump + a Guild "portal" block (paid in spice) that does the warp safely, while free flight uses the Create Aeronauten rules (orbit, fuel, oxygen) if it works with our dimensions. To test: Ad Astra vs Create Aeronauten overlap (the pack has Ad Astra rockets), dedicated server, custom dimension as destination.
+See point 5 of the review below: this rule is the one that contradicts the source most.
 
 ## Create and Create Aeronautics
 
@@ -68,28 +61,59 @@ Possible design **[PROPOSAL]**: our own dimensions (data packs) + Dimensional Sa
 
 ## What exists today
 
-- Arrakis dimension (5 biomes), sandworms, spice, quests (20 chapters, 114 quests, FTB Quests), MineColonies village "Giedi" (23 buildings), Create + Aeronautics + Ad Astra installed.
-- Layered 3D outfits and weapons for Harkonnen and Sardaukar; random heads; banners.
-- English repository, issues and project board.
+- Six worlds: Arrakis, Caladan, Giedi Prime, Kaitain, Salusa Secundus, Wallach IX. Each House starts on a planet, then lands at its own site on Arrakis.
+- 165 quests. The six House stories can be followed from the first quest to the last (checked on a new server; the steps won by a place or an event were validated by command, not played).
+- A war between the Houses run by the server: orders, planets and spice held, treason, and one aim per House.
+- Eighteen flying ships and machines with a helm and seats, worms of four sizes that can be ridden, patrols, camps, raids, storms, contracts, caravans.
+- Outfits in relief, the same for characters and players; a skill tree per House.
 
 ## Gaps against the vision
 
-1. House choice at start and per-House quest chapters (only partly done).
-2. Skills: tie House and citizen skills into one clear system.
-3. Aeronautics craft actually designed for the quests (none yet).
-4. Other dimensions (none yet beyond Arrakis).
-5. Colony loop verified in multiplayer (combat, work, tribute, reputation are written, not tested).
-6. Buildings for the other Houses (not started).
+1. No character of the books is met in the game, and few story steps have a scene.
+2. The six Houses end the same way: the same three war quests and the same gauge.
+3. The colony hardly takes part in the stories.
+4. Colony buildings: only part of the levels and styles have been built in game.
+5. Not played yet by a real group of five over a whole evening.
+
+## Review of 2026-12-24: what we challenge
+
+The novels come first, then the films; the wiki is used to check both. "Keep" and "Fix" need no decision. **[PROPOSAL]** waits for the owner.
+
+| # | What the vision says | What is wrong with it | Verdict |
+| --- | --- | --- | --- |
+| 1 | "Found a colony, grow it, build, travel" | It says what you do, never why, nor when you have won | **Fix.** Add the end: "until your House reaches its own aim" |
+| 2 | Co-op first, solo works | Nothing against it. A House has several trades (pilot, spotter, miner, guard), which suits a group | **Keep.** Give the group real roles: the spotter in the air is the first |
+| 3 | PvE only | Right for the world, but the ritual duel (the Amtal rule, kanly) is at the heart of the books | **Keep, with one exception [PROPOSAL]:** a duel both sides accept, blades only, in a circle, nothing lost on death |
+| 4 | The colony is the spine | A player can finish a House story and almost ignore the colony | **Fix.** From act 2, each story asks its own thing of the colony: Atreides healers, Harkonnen a quota of workers, Fremen a water reserve, Corrino a tax, smugglers a hidden store, Bene Gesserit a school |
+| 5 | Without the Guild, flight between worlds is free but dangerous | In the source nobody leaves a system without the Guild: this is what makes the Guild powerful | **[PROPOSAL]** Our ships fly over a world. Between worlds, a Guild heighliner carries them. The choice is not "Guild or no Guild" but the declared passage (dear, safe) or the hidden one (cheap, searched, bribes) |
+| 6 | Bene Gesserit start on Kaitain | Their seat at that time is Wallach IX, and this world now exists in the pack | **Done 2026-12-24.** They start on Wallach IX with Reverend Mother Mohiam; the report at Kaitain stays a step of the story |
+| 7 | Fremen are "very hard", 4 of 5 | They are the masters of the desert. What is hard for them is metal and machines | **Fix the card.** Two notes instead of one: *desert* and *workshop*. Fremen: desert easy, workshop very hard. Harkonnen: the reverse |
+| 8 | Every House has its story | All six end with first order, five orders, aim reached | **Fix, the most important.** One last act per House, below |
+| 9 | 25 hours in a pair, 30 alone | The war aim alone asks 27 to 30 hours alone, so the end comes after the story and feels like waiting | **Done 2026-12-24.** The last act opens when the story is finished and the gauge is at 60; winning it reaches the aim |
+| 10 | Exile of the Atreides | The fall of Arrakeen is told, never lived. It is the strongest scene of the first book | **Done 2026-12-24.** The night Arrakeen fell is played at the wreck: the fremkit left by Yueh, his letter and the ducal signet, then the hunters who follow it |
+| 11 | Six landing sites within 410 blocks | Not believable for enemies, but friends of different Houses must find each other | **Keep.** Playing together matters more |
+| 12 | No date | The texts mix a living Duke Leto and a lost fief | **Fix.** The game starts in 10191, just after the fall of Arrakeen: the Duke is dead, Rabban governs, Esmar Tuek died in the attack and his son Staban leads the smugglers |
+
+### One last act per House
+
+| House | Who you meet early | Last act |
+| --- | --- | --- |
+| Atreides | Gurney Halleck, with the smugglers after the fall | Kanly: a duel against Feyd-Rautha in the hall of Arrakeen |
+| Harkonnen | Rabban on Arrakis, the Baron and Feyd-Rautha on Giedi Prime | The arena of Giedi Prime, against an Atreides soldier nobody drugged |
+| Fremen | Stilgar, as naib; Jamis, for the Amtal | The first green ground of Arrakis, held against five waves |
+| Corrino | Count Fenring, on Kaitain | Five votes of the Landsraad, bought in spice or solari |
+| Smugglers | Staban Tuek | One cargo for a Navigator, past the patrols, before the heighliner leaves |
+| Bene Gesserit | Reverend Mother Mohiam | The Water of Life: five questions of the poison |
+
+The duel is one mechanic used three times (`dune_duel.js`: Jamis, the arena, Feyd-Rautha); the characters and the last acts are in `dune_acts.js`. Players of the same House who stand within 48 blocks share the victory.
 
 ## Decisions made (2026-12-21)
 
 1. Skills are per player.
-2. Each House spawns in its own world. Travel is by ship. The Guild can be paid for portals and safe routes.
+2. Each House spawns in its own world. The Guild can be paid for safe routes.
 3. Each House has its own story (quest chapter).
-4. Story base: the books come first, adapted so it plays well. Visual and event reference: the recent film trilogy and the series (to confirm which series: *Dune: Prophecy* or the books' cycle). The player chooses the version at the start only where versions really differ.
+4. The books come first, adapted so it plays well. The films are the reference for the look.
 
 ## Still open
 
-1. Does Create Aeronauten work with Ad Astra and our dimensions? (needs a test)
-2. Smugglers and Bene Gesserit start worlds.
-3. Price and rules of the Guild (spice per trip, safe route duration, what a free flight risks).
+The **[PROPOSAL]** lines of the review: 3 (a duel between two players who accept it) and 5 (no flight between worlds without the Guild).

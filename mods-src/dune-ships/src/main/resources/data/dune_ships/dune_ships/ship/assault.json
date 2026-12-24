@@ -1,0 +1,12 @@
+{
+  "structure": "dune:block_thopter_assault",
+  "helm": [13, 2, 4],
+  "pilot_seat": [13, 2, 5],
+  "speed": 15.0,
+  "acceleration": 4.0,
+  "climb": 6.0,
+  "descend": 6.0,
+  "turn": 40.0,
+  "tank": 36000,
+  "burn": 1.0
+}
