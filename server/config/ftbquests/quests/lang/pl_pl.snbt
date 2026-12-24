@@ -74,7 +74,7 @@
 	quest.124266623C1F95C4.title: "Rosa i kaktusy"
 	quest.1246EF336B0CDF9B.quest_desc: ["Żyzny piasek pozwala uprawiać ziemię z dala od oaz."]
 	quest.1246EF336B0CDF9B.title: "Piaskowa farma"
-	quest.12BB06B69539E688.quest_desc: ["Woda Życia, trucizna przyprawy przemieniona przez Wielebną Matkę, otwiera drzwi do prekognicji. Plemię nadaje ci tajne imię."]
+	quest.12BB06B69539E688.quest_desc: ["Woda Życia, żółć utopionego młodego czerwia, którą Wielebna Matka czyni zdatną do picia, otwiera drzwi do prekognicji. Plemię zna cię już jako Usula; teraz idzie za Muad'Dibem."]
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["Ostatnia dostawa: góra przyprawy ze wszystkich odwiedzonych światów. Arrakis zapamięta wasze imiona."]
 	quest.13B9F517DDED0EBA.title: "Kto włada przyprawą"
@@ -264,12 +264,12 @@
 	quest.602E083BF31E7A25.title: "Paliwo z przyprawy"
 	quest.61923CE29F455CF7.quest_desc: ["Próba Fremenów: postaw stukacz, poczekaj na Twórcę, zaczep haki i przejedź 300 bloków bez puszczania. W siczy mistrz czerwia nagradza tych, których Fremeni szanują."]
 	quest.61923CE29F455CF7.title: "Ujeżdżaj Shai-Huluda"
-	quest.623632696D95576A.quest_desc: ["Spaczony mentat Barona chce skończyć z przemytnikami handlującymi z Fremenami. Znajdźcie ich obóz i wybijcie ich."]
-	quest.623632696D95576A.title: "Piter de Vries"
+	quest.623632696D95576A.quest_desc: ["Mentat, którego Baron pojmał w Arrakin, chce skończyć z przemytnikami handlującymi z Fremenami. Znajdźcie ich obóz i wybijcie ich."]
+	quest.623632696D95576A.title: "Thufir Hawat"
 	quest.63857FF6B1E52720.quest_desc: ["Trudność: 2 z 5, normalna", "Zalety: pistolet od początku; karawany Imperatora", "Wady: Fremeni, Atreidzi i przemytnicy to twoi wrogowie", "Twój Ród: żelazo, węgiel i plastal na start; 2 serca więcej; mocniej cierpisz od upału i pragnienia, a czerw słyszy cię wcześniej", "Dla kogo: dla wojowników", "", "Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremeni będą cię nienawidzić (-50): ich karawany już nie przybędą."]
 	quest.63857FF6B1E52720.title: "Przysięga: Ród Harkonnenów"
 	quest.648D47A06BC0E10A.quest_desc: ["Przyjmuje was Matka Wielebna. Odhaczcie, gdy drużyna zbierze się w spokoju, by wysłuchać zadania."]
-	quest.648D47A06BC0E10A.title: "Dom kapitulny"
+	quest.648D47A06BC0E10A.title: "Szkoła Matka"
 	quest.654A7FD5B9305082.quest_desc: ["Najwyższy cel: sprawiedliwość dla Leto i Arrakis rządzona wraz z jej ludem. Pomóż Rodowi Atreidów zdobyć w wojnie 100 punktów wpływu."]
 	quest.654A7FD5B9305082.title: "Przywrócone imię"
 	quest.667B754B2A705B5C.quest_desc: ["Ostrze do walki wręcz i pistolet maula na resztę. Interesy bywają kłopotliwe."]

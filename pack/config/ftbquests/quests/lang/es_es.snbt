@@ -74,7 +74,7 @@
 	quest.124266623C1F95C4.title: "Rocío y cactus"
 	quest.1246EF336B0CDF9B.quest_desc: ["La arena fértil permite cultivar lejos de los oasis."]
 	quest.1246EF336B0CDF9B.title: "Granja de arena"
-	quest.12BB06B69539E688.quest_desc: ["El Agua de la Vida, veneno de especia transformado por una Reverenda Madre, abre la puerta a la presciencia. La tribu te da tu nombre secreto."]
+	quest.12BB06B69539E688.quest_desc: ["El Agua de la Vida, bilis de un gusano joven ahogado que una Reverenda Madre vuelve bebible, abre la puerta a la presciencia. La tribu ya te conoce como Usul; ahora sigue a Muad'Dib."]
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["La entrega final: una montaña de especia de todos los mundos que pisasteis. Arrakis recordará vuestros nombres."]
 	quest.13B9F517DDED0EBA.title: "Quien controla la especia"
@@ -98,7 +98,7 @@
 	quest.1B34EE2F779A6FE8.title: "El trance de especia"
 	quest.1C571F1A6C925D18.quest_desc: ["Detiene los proyectiles rápidos, no la hoja lenta. Y nunca lo actives cerca de un láser."]
 	quest.1C571F1A6C925D18.title: "Escudo Holtzman"
-	quest.1CC93565678715DC.quest_desc: ["El Gremio abre sus rutas: se desbloquea la exportación intergaláctica. El esquema permite construir el motor de cohete (desplegador sobre un armazón de motor)."]
+	quest.1CC93565678715DC.quest_desc: ["El Gremio abre sus rutas: se desbloquea la exportación interestelar. El esquema permite construir el motor de cohete (desplegador sobre un armazón de motor)."]
 	quest.1CC93565678715DC.title: "Esquema: licencia del Gremio"
 	quest.1DECA7254C70170D.quest_desc: ["El planeta Salusa Secundus forja a los Sardaukar; tú llevas sus colores. Fabrica el estandarte de la Casa Corrino."]
 	quest.1DECA7254C70170D.title: "El estandarte imperial"
@@ -264,12 +264,12 @@
 	quest.602E083BF31E7A25.title: "Combustible de especia"
 	quest.61923CE29F455CF7.quest_desc: ["La prueba de los Fremen: planta un thumper, espera al Hacedor, clava los ganchos y cabalga 300 bloques sin soltarte. En un sietch, el maestro del gusano recompensa a quienes los Fremen respetan."]
 	quest.61923CE29F455CF7.title: "Montar a Shai-Hulud"
-	quest.623632696D95576A.quest_desc: ["El retorcido mentat del Barón quiere acabar con los contrabandistas que venden a los Fremen. Hallad su campamento y abatidlos."]
-	quest.623632696D95576A.title: "Piter de Vries"
+	quest.623632696D95576A.quest_desc: ["El mentat que el Barón capturó en Arrakeen quiere acabar con los contrabandistas que venden a los Fremen. Hallad su campamento y abatidlos."]
+	quest.623632696D95576A.title: "Thufir Hawat"
 	quest.63857FF6B1E52720.quest_desc: ["Dificultad: 2 de 5, normal", "Ventajas: una pistola desde el principio; caravanas del Emperador", "Desventajas: los Fremen, los Atreides y los contrabandistas son tus enemigos", "Tu Casa: hierro, carbón y plastiacero al empezar; 2 corazones más; sufres más el calor y la sed, y el gusano te oye antes", "Para quién: combatientes", "", "El barón Vladimir Harkonnen quiere reconquistar Arrakis y su especia a cualquier precio. Los fremen te odiarán (-50): sus caravanas dejarán de venir."]
 	quest.63857FF6B1E52720.title: "Juramento: Casa Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["Una Reverenda Madre os recibe. Marcadlo cuando el equipo se haya reunido en calma para oír el encargo."]
-	quest.648D47A06BC0E10A.title: "La casa capitular"
+	quest.648D47A06BC0E10A.title: "La Escuela Madre"
 	quest.654A7FD5B9305082.quest_desc: ["Objetivo supremo: justicia para Leto y un Arrakis gobernado con su pueblo. Ayuda a la Casa Atreides a alcanzar 100 puntos de influencia en la guerra."]
 	quest.654A7FD5B9305082.title: "El nombre restaurado"
 	quest.667B754B2A705B5C.quest_desc: ["Una hoja para el cuerpo a cuerpo y una pistola maula para lo demás. Los tratos salen mal."]

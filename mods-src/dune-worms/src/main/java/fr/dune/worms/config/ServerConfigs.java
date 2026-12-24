@@ -21,6 +21,8 @@ public class ServerConfigs {
     public static final ModConfigSpec.ConfigValue<Double> DAMAGE_SCALE;
     public static final ModConfigSpec.ConfigValue<Double> HEAD_MULTIPLIER;
     public static final ModConfigSpec.ConfigValue<Boolean> DEFAULT_SPAWNING;
+    public static final ModConfigSpec.ConfigValue<Boolean> SAND_FUNNELS;
+    public static final ModConfigSpec.ConfigValue<Boolean> SURFACE_APPROACH;
 
     public static final ModConfigSpec.ConfigValue<Integer> EXPLOSION_DAMAGE;
     public static final ModConfigSpec.ConfigValue<Integer> FIREWORK_DAMAGE;
@@ -73,6 +75,14 @@ public class ServerConfigs {
 
         HEAD_MULTIPLIER = BUILDER.comment("Multiplier for damage dealt by the head of the worm compared to a body segment. Default 2.0 (head deals double damage).")
                 .defineInRange("head_multiplier", 2.0, 0.01, 100.0);
+
+        SAND_FUNNELS = BUILDER.comment("""
+                        The sand really sinks where a worm is about to strike, and fills up again afterwards.
+                        Only natural sand moves: never near a structure, a claim or a colony, nor with mobGriefing off.""")
+                .define("sand_funnels", true);
+
+        SURFACE_APPROACH = BUILDER.comment("A worm coming from afar swims half out of the sand, then dives before it strikes.")
+                .define("surface_approach", true);
 
         DEFAULT_SPAWNING = BUILDER.comment("""
                         By default, the sandworm can spawn in any biome golden rabbits spawn in. This option enables or disables that.

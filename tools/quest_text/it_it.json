@@ -226,7 +226,7 @@
  ],
  "c06/s_guild": [
   "Schema: licenza della Gilda",
-  "La Gilda apre le sue rotte: l'esportazione intergalattica è sbloccata. Lo schema permette di costruire il motore a razzo (deployer su un telaio del motore)."
+  "La Gilda apre le sue rotte: l'esportazione interstellare è sbloccata. Lo schema permette di costruire il motore a razzo (deployer su un telaio del motore)."
  ],
  "c06/export": [
   "Esportazione intergalattica",
@@ -268,7 +268,7 @@
  ],
  "cf_fremen/muaddib": [
   "Usul, Muad'Dib",
-  "L'Acqua della Vita, veleno di spezia trasformato da una Reverenda Madre, apre la porta della prescienza. La tribù ti dona il tuo nome segreto."
+  "L'Acqua della Vita, bile di un giovane verme annegato resa bevibile da una Reverenda Madre, apre la porta della prescienza. La tribù ti conosce già come Usul; ora segue Muad'Dib."
  ],
  "cf_fremen/contract": [
   "Contratto: acqua per il sietch",
@@ -333,8 +333,8 @@
   "Glossu Rabban strizza Arrakis per il Barone. Estorci la spezia, tutta."
  ],
  "cf_harkonnen/piter": [
-  "Piter de Vries",
-  "Il mentat distorto del Barone vuole farla finita con i contrabbandieri che vendono ai Fremen. Trovate il loro accampamento e abbatteteli."
+  "Thufir Hawat",
+  "Il mentat che il Barone ha catturato ad Arrakeen vuole farla finita con i contrabbandieri che vendono ai Fremen. Trovate il loro accampamento e abbatteteli."
  ],
  "cf_harkonnen/purge": [
   "La purga del deserto",
@@ -441,7 +441,7 @@
  "cf_smugglers/crate/task": "Consegna una cassa sigillata",
  "cf_bene_gesserit": "Bene Gesserit: il lungo disegno",
  "cf_bene_gesserit/chapter": [
-  "La casa capitolare",
+  "La Scuola Madre",
   "Una Reverenda Madre vi riceve. Spuntate quando la squadra si è riunita in quiete per ascoltare l'incarico."
  ],
  "cf_bene_gesserit/litany": [

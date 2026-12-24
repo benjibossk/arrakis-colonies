@@ -1,0 +1,13 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "GPL-3.0"
+
+[[mods]]
+modId = "dune_bench_client"
+version = "1.0.0"
+displayName = "Dune - Bench client"
+description = "Keeps a test client in the background: no focus, no mouse capture. Never shipped with the pack."
+displayTest = "IGNORE_ALL_VERSION"
+
+[[mixins]]
+config = "dune_bench_client.mixins.json"

@@ -74,7 +74,7 @@
 	quest.124266623C1F95C4.title: "Rosée et cactus"
 	quest.1246EF336B0CDF9B.quest_desc: ["Le sable fertile permet de cultiver loin des oasis."]
 	quest.1246EF336B0CDF9B.title: "Ferme de sable"
-	quest.12BB06B69539E688.quest_desc: ["L'Eau de Vie, poison d'épice transmuté par une Révérende Mère, ouvre la porte de la prescience. La tribu vous donne votre nom secret."]
+	quest.12BB06B69539E688.quest_desc: ["L'Eau de Vie, bile d'un jeune ver noyé rendue buvable par une Révérende Mère, ouvre la porte de la prescience. La tribu vous connaît déjà sous le nom d'Usul ; désormais elle suit Muad'Dib."]
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["La livraison finale : une montagne d'épice venue de tous les mondes foulés. Arrakis retiendra vos noms."]
 	quest.13B9F517DDED0EBA.title: "Qui contrôle l'épice"
@@ -98,7 +98,7 @@
 	quest.1B34EE2F779A6FE8.title: "La transe d'épice"
 	quest.1C571F1A6C925D18.quest_desc: ["Arrête les projectiles rapides, pas la lame lente. Et ne l'allumez jamais près d'un laser."]
 	quest.1C571F1A6C925D18.title: "Bouclier Holtzman"
-	quest.1CC93565678715DC.quest_desc: ["La Guilde ouvre ses routes : l'exportation intergalactique est débloquée. Le schéma permet de construire le moteur de fusée (déployeur sur un châssis de moteur)."]
+	quest.1CC93565678715DC.quest_desc: ["La Guilde ouvre ses routes : l'exportation interstellaire est débloquée. Le schéma permet de construire le moteur de fusée (déployeur sur un châssis de moteur)."]
 	quest.1CC93565678715DC.title: "Schéma : Licence de la Guilde"
 	quest.1DECA7254C70170D.quest_desc: ["La planète Salusa Secundus forge les Sardaukar ; vous portez leurs couleurs. Fabriquez l'étendard de la Maison Corrino."]
 	quest.1DECA7254C70170D.title: "La bannière impériale"
@@ -264,12 +264,12 @@
 	quest.602E083BF31E7A25.title: "Carburant d'épice"
 	quest.61923CE29F455CF7.quest_desc: ["L'épreuve des Fremen : plantez un marteleur, attendez le Faiseur, fixez les crochets et chevauchez 300 blocs sans lâcher prise. Dans un sietch, le maître du ver récompense ceux que les Fremen respectent."]
 	quest.61923CE29F455CF7.title: "Chevaucher Shai-Hulud"
-	quest.623632696D95576A.quest_desc: ["Le mentat tordu du Baron veut en finir avec les contrebandiers qui vendent aux Fremen. Trouvez leur camp et abattez-les."]
-	quest.623632696D95576A.title: "Piter de Vries"
+	quest.623632696D95576A.quest_desc: ["Le Mentat capturé par le Baron à Arrakeen veut en finir avec les contrebandiers qui vendent aux Fremen. Trouvez leur camp et abattez-les."]
+	quest.623632696D95576A.title: "Thufir Hawat"
 	quest.63857FF6B1E52720.quest_desc: ["Difficulté : 2 sur 5, normale", "Avantages : un pistolet dès le départ ; des caravanes de l'Empereur", "Handicaps : les Fremen, les Atréides et les contrebandiers sont tes ennemis", "Ta Maison : fer, charbon et plastacier au départ ; 2 cœurs de plus ; tu souffres plus de la chaleur et de la soif, et le ver t'entend plus tôt", "Pour qui : les combattants", "", "Le baron Vladimir Harkonnen veut reprendre Arrakis et son épice à tout prix. Les Fremen vous haïront (-50) : leurs caravanes ne viendront plus."]
 	quest.63857FF6B1E52720.title: "Serment : Maison Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["Une Révérende Mère vous reçoit. Cochez quand l'équipe s'est réunie au calme pour entendre sa mission."]
-	quest.648D47A06BC0E10A.title: "La maison mère"
+	quest.648D47A06BC0E10A.title: "L'École Mère"
 	quest.654A7FD5B9305082.quest_desc: ["But suprême : justice pour Leto, et Arrakis gouvernée avec son peuple. Aidez la Maison Atréides à atteindre 100 points d'influence dans la guerre."]
 	quest.654A7FD5B9305082.title: "Le nom rétabli"
 	quest.667B754B2A705B5C.quest_desc: ["Une lame pour le corps à corps et un pistolet maula pour le reste. Les marchés tournent mal."]

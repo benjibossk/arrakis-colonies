@@ -226,7 +226,7 @@
  ],
  "c06/s_guild": [
   "Esquema: licencia del Gremio",
-  "El Gremio abre sus rutas: se desbloquea la exportación intergaláctica. El esquema permite construir el motor de cohete (desplegador sobre un armazón de motor)."
+  "El Gremio abre sus rutas: se desbloquea la exportación interestelar. El esquema permite construir el motor de cohete (desplegador sobre un armazón de motor)."
  ],
  "c06/export": [
   "Exportación intergaláctica",
@@ -268,7 +268,7 @@
  ],
  "cf_fremen/muaddib": [
   "Usul, Muad'Dib",
-  "El Agua de la Vida, veneno de especia transformado por una Reverenda Madre, abre la puerta a la presciencia. La tribu te da tu nombre secreto."
+  "El Agua de la Vida, bilis de un gusano joven ahogado que una Reverenda Madre vuelve bebible, abre la puerta a la presciencia. La tribu ya te conoce como Usul; ahora sigue a Muad'Dib."
  ],
  "cf_fremen/contract": [
   "Contrato: agua para el sietch",
@@ -333,8 +333,8 @@
   "Glossu Rabban exprime Arrakis para el Barón. Extorsiona la especia, toda."
  ],
  "cf_harkonnen/piter": [
-  "Piter de Vries",
-  "El retorcido mentat del Barón quiere acabar con los contrabandistas que venden a los Fremen. Hallad su campamento y abatidlos."
+  "Thufir Hawat",
+  "El mentat que el Barón capturó en Arrakeen quiere acabar con los contrabandistas que venden a los Fremen. Hallad su campamento y abatidlos."
  ],
  "cf_harkonnen/purge": [
   "La purga del desierto",
@@ -441,7 +441,7 @@
  "cf_smugglers/crate/task": "Entregar una caja sellada",
  "cf_bene_gesserit": "Bene Gesserit: el largo designio",
  "cf_bene_gesserit/chapter": [
-  "La casa capitular",
+  "La Escuela Madre",
   "Una Reverenda Madre os recibe. Marcadlo cuando el equipo se haya reunido en calma para oír el encargo."
  ],
  "cf_bene_gesserit/litany": [

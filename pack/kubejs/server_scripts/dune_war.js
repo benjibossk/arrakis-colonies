@@ -57,6 +57,7 @@ function warHonour(s, p) {
   p.give(Item.of('dune:solari', 64))
   p.give(Item.of('dunemm:spice', 64))
   p.tell(TR('war.honour', warHouse(h)).color('gold'))
+  musicMoment(p, 'credits')
 }
 ServerEvents.tick(e => {
   const s = e.server
