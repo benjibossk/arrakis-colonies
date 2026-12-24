@@ -20,6 +20,7 @@
   "dune.welcome.back": "De vuelta en Arrakis.",
   "dune.imperium.tribute_warning": "El Emperador espera su especia. Paga el tributo antes de mañana.",
   "dune.imperium.sardaukar_title": "¡Los Sardaukar!",
+  "dune.imperium.sardaukar_leave": "Los Sardaukar te han castigado en nombre del Emperador. Se retiran.",
   "dune.imperium.sardaukar_sub": "No se pagó el tributo",
   "dune.imperium.bashar_free": "Ningún decreto pesa sobre ti. Procura que siga así.",
   "dune.imperium.bashar_paid": "Tu tributo está pagado. Días antes de que mis hombres puedan venir: %s.",

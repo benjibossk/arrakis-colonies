@@ -20,6 +20,7 @@
   "dune.welcome.back": "Снова на Арракисе.",
   "dune.imperium.tribute_warning": "Император ждёт свою пряность. Уплатите дань до завтра.",
   "dune.imperium.sardaukar_title": "Сардаукары!",
+  "dune.imperium.sardaukar_leave": "Сардаукары покарали вас именем Императора. Они уходят.",
   "dune.imperium.sardaukar_sub": "Дань не была уплачена",
   "dune.imperium.bashar_free": "На вас нет указа. Позаботьтесь, чтобы так и осталось.",
   "dune.imperium.bashar_paid": "Ваша дань уплачена. Дней до возможного прихода моих людей: %s.",

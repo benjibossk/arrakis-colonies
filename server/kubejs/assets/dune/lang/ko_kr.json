@@ -20,6 +20,7 @@
   "dune.welcome.back": "아라키스로 돌아왔습니다.",
   "dune.imperium.tribute_warning": "황제가 스파이스를 기다립니다. 내일까지 공물을 바치십시오.",
   "dune.imperium.sardaukar_title": "사다우카!",
+  "dune.imperium.sardaukar_leave": "사다우카가 황제의 이름으로 당신을 벌했습니다. 그들이 물러갑니다.",
   "dune.imperium.sardaukar_sub": "공물이 바쳐지지 않았습니다",
   "dune.imperium.bashar_free": "그대에게 내려진 칙령은 없다. 계속 그러하도록 하라.",
   "dune.imperium.bashar_paid": "공물은 납부되었다. 내 병사들이 올 수 있기까지 남은 일수: %s",

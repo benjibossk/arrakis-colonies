@@ -20,6 +20,7 @@
   "dune.welcome.back": "アラキスに帰還した。",
   "dune.imperium.tribute_warning": "皇帝はスパイスを待っている。明日までに貢納を済ませよ。",
   "dune.imperium.sardaukar_title": "サルダウカーだ!",
+  "dune.imperium.sardaukar_leave": "サーダカーは皇帝の名においてあなたを罰した。彼らは撤収する。",
   "dune.imperium.sardaukar_sub": "貢納は果たされなかった",
   "dune.imperium.bashar_free": "そなたに勅令は下っていない。そのままでいることだ。",
   "dune.imperium.bashar_paid": "貢納は済んでいる。我が兵が来るまでの日数：%s",

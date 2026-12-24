@@ -20,6 +20,7 @@
   "dune.welcome.back": "Zurück auf Arrakis.",
   "dune.imperium.tribute_warning": "Der Imperator erwartet sein Spice. Zahle den Tribut vor morgen.",
   "dune.imperium.sardaukar_title": "Die Sardaukar!",
+  "dune.imperium.sardaukar_leave": "Die Sardaukar haben dich im Namen des Imperators bestraft. Sie ziehen ab.",
   "dune.imperium.sardaukar_sub": "Der Tribut wurde nicht gezahlt",
   "dune.imperium.bashar_free": "Kein Erlass lastet auf Euch. Sorgt dafür, dass es so bleibt.",
   "dune.imperium.bashar_paid": "Euer Tribut ist bezahlt. Tage, bis meine Männer kommen könnten: %s.",

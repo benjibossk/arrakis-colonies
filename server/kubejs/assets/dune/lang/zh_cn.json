@@ -20,6 +20,7 @@
   "dune.welcome.back": "重返厄拉科斯。",
   "dune.imperium.tribute_warning": "皇帝在等待他的香料。请在明天之前缴纳贡赋。",
   "dune.imperium.sardaukar_title": "萨多卡来了！",
+  "dune.imperium.sardaukar_leave": "萨督卡已以皇帝之名惩罚了你。他们撤退了。",
   "dune.imperium.sardaukar_sub": "贡赋未缴",
   "dune.imperium.bashar_free": "你身上没有任何敕令。好自为之。",
   "dune.imperium.bashar_paid": "你的贡赋已缴清。我的人可能到来前的天数：%s",

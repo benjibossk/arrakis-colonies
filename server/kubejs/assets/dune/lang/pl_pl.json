@@ -20,6 +20,7 @@
   "dune.welcome.back": "Znów na Arrakis.",
   "dune.imperium.tribute_warning": "Imperator czeka na swoją przyprawę. Złóż daninę przed jutrem.",
   "dune.imperium.sardaukar_title": "Sardaukarzy!",
+  "dune.imperium.sardaukar_leave": "Sardaukarzy ukarali cię w imieniu Imperatora. Wycofują się.",
   "dune.imperium.sardaukar_sub": "Daniny nie złożono",
   "dune.imperium.bashar_free": "Nie ciąży na tobie żaden dekret. Zadbaj, by tak zostało.",
   "dune.imperium.bashar_paid": "Twoja danina jest zapłacona. Dni, zanim moi ludzie mogą przyjść: %s.",

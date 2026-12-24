@@ -101,9 +101,40 @@ function sendSardaukar(s, p) {
   const n = squadSize(s, p)
   for (let i = 0; i < n; i++) {
     let m = SARDAUKAR_SQUAD[i % 3], a = Math.PI * 2 * i / n + 0.8
-    s.runCommandSilent(`execute at ${p.username} positioned over motion_blocking run ${summonSardaukar(m, Math.round(Math.cos(a) * 9), Math.round(Math.sin(a) * 9))}`)
+    s.runCommandSilent(`execute at ${p.username} positioned over motion_blocking run ${summonSardaukar(m, Math.round(Math.cos(a) * 9), Math.round(Math.sin(a) * 9)).replace('Tags:["sardaukar"]', 'Tags:["sardaukar","dune_decree"]')}`)
   }
 }
+
+// They came to punish: once their prey is dead and nobody else is there to fight, they leave. Without this they
+// would wait at the respawn point and kill the same player again and again. Removed, not killed: no loot.
+const DECREE_REACH = 64, DECREE_STAY = 12000 // blocks, ticks
+function decreeLeave(level, gone) {
+  const list = []
+  level.getEntities().forEach(en => { if (en.tags.contains('dune_decree') && en.isAlive() && gone(en)) list.push(en) })
+  list.forEach(en => en.discard())
+  return list.length
+}
+EntityEvents.death('minecraft:player', e => {
+  const p = e.entity, s = e.server, level = p.level, x = p.x, z = p.z, id = String(p.uuid)
+  s.scheduleInTicks(60, () => {
+    const dim = String(level.dimension)
+    const others = s.players.filter(q => String(q.uuid) != id && q.isAlive() && !q.isCreative() && !q.isSpectator() && String(q.level.dimension) == dim)
+    const left = decreeLeave(level, en => Math.hypot(en.x - x, en.z - z) < DECREE_REACH && !others.some(q => q.distanceToSqr(en) < 48 * 48))
+    const now = s.players.find(q => String(q.uuid) == id) // the player may have respawned: another object
+    if (left > 0 && now) now.tell(TR('imperium.sardaukar_leave').color('gray'))
+  })
+})
+// Nor do they stay for ever when the fight was avoided
+ServerEvents.tick(e => {
+  if (e.server.tickCount % 600 != 450) return
+  const seen = []
+  e.server.players.forEach(p => {
+    const dim = String(p.level.dimension)
+    if (seen.indexOf(dim) >= 0) return
+    seen.push(dim)
+    decreeLeave(p.level, en => en.tickCount > DECREE_STAY)
+  })
+})
 
 // The tribute was not paid. false when nobody of the team can answer for it now: tried again a minute later.
 function tributeUnpaid(s, ids, online) {

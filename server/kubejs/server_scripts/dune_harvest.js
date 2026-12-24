@@ -93,10 +93,11 @@ function harvLoaded(lvl, site) {
   return lvl.getChunkSource().getChunkNow((site.x + 12 + HARV_HOLD[0]) >> 4, (site.z + 12 + HARV_HOLD[2]) >> 4) != null
 }
 
-// The second path to the machine: whoever stands closest to the captured harvester finds its schematic
+// The second path to the machine: whoever stands closest to the captured harvester finds its schematic,
+// except the players of the House that has just lost it
 function harvSchematic(server, site) {
   let near = null // a Java list: no JavaScript sort
-  harvHeard(server, site, 64).forEach(p => { if (!near || harvDist(site, p).d < harvDist(site, near).d) near = p })
+  harvHeard(server, site, 64).filter(p => getFaction(p) != site.f).forEach(p => { if (!near || harvDist(site, p).d < harvDist(site, near).d) near = p })
   if (!near) return
   near.give('dune:schematic_harvester')
   near.tell(TR('harvest.schematic').color('aqua'))
