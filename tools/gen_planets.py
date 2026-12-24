@@ -1,0 +1,207 @@
+"""Ground, biome map and scenery of the four planets. Patches the worldgen files in place, everything not named here is kept.
+Palettes: docs/PLANET_BIOMES.md. Scenery templates: tools/gen_scenery.py (run it first).
+Usage: python tools/gen_planets.py [server/kubejs]"""
+import glob, json, os, sys
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else 'server/kubejs'
+D = f'{ROOT}/data/dune'
+MC = 'minecraft:'
+
+def load(p): return json.load(open(f'{D}/{p}.json', encoding='utf8'))
+def save(p, o):
+    os.makedirs(os.path.dirname(f'{D}/{p}'), exist_ok=True)
+    with open(f'{D}/{p}.json', 'w', encoding='utf8', newline='\n') as f: json.dump(o, f, indent=1)
+
+# ---------- surface rules ----------
+def block(n):
+    n, _, pr = n.partition('[')
+    s = {'Name': n if ':' in n else MC + n}
+    if pr: s['Properties'] = dict(kv.split('=') for kv in pr[:-1].split(','))
+    return {'type': MC + 'block', 'result_state': s}
+def seq(*r): return {'type': MC + 'sequence', 'sequence': [block(x) if isinstance(x, str) else x for x in r]}
+def when(c, *r): return {'type': MC + 'condition', 'if_true': c, 'then_run': (block(r[0]) if isinstance(r[0], str) else r[0]) if len(r) == 1 else seq(*r)}
+def biome(*b): return {'type': MC + 'biome', 'biome_is': [f'dune:{x}' for x in b]}
+def no(c): return {'type': MC + 'not', 'invert': c}
+def noise(lo, hi=9, n='surface'): return {'type': MC + 'noise_threshold', 'noise': MC + n, 'min_threshold': lo, 'max_threshold': hi}
+def above(y, depth=0): return {'type': MC + 'y_above', 'anchor': {'absolute': y}, 'surface_depth_multiplier': depth, 'add_stone_depth': False}
+def deep(offset=0, spread=0, thick=True): return {'type': MC + 'stone_depth', 'offset': offset, 'surface_type': 'floor', 'add_surface_depth': thick, 'secondary_depth_range': spread}
+def grad(name, lo, hi, key): return {'type': MC + 'vertical_gradient', 'random_name': name, 'true_at_and_below': {key: lo}, 'false_at_and_above': {key: hi}}
+STEEP = {'type': 'dune_creatures:slope', 'rise': 5}  # our own (mods-src/dune-creatures): the vanilla one sees two sides out of four
+TOP = deep(thick=False)  # the very first block
+DRY = {'type': MC + 'water', 'offset': -1, 'surface_depth_multiplier': 0, 'add_stone_depth': False}
+FLOOR = when(grad('bedrock_floor', 0, 5, 'above_bottom'), 'bedrock')
+DEEPSLATE = when(grad('deepslate', 0, 8, 'absolute'), 'deepslate')
+
+def strata(bands, bottom, turns):
+    """Rock in level layers: [(block, thickness)], repeated upwards from the height `bottom`, wavy by the surface noise."""
+    out, y = [], bottom
+    for _ in range(turns):
+        for b, h in bands: out.append((y, b)); y += h
+    return seq(*[when(above(y, 2), b) for y, b in reversed(out)], bands[-1][0])
+def turf(top='grass_block', under='dirt'):  # earth never sees the sky under water
+    return seq(when(TOP, seq(when(DRY, top), under)), when(deep(2), under))
+
+# Arrakis: tan sand, brown rock in layers, never grey stone in the open
+ROCK = [('dripstone_block', 7), ('packed_mud', 3), ('light_gray_terracotta', 5), ('dripstone_block', 4), ('brown_terracotta', 2), ('packed_mud', 6), ('dripstone_block', 5), ('terracotta', 2)]
+rock = strata(ROCK, 60, 4)
+sand = seq(when(deep(4, 4), 'sand'), when(deep(10, 6), 'sandstone'))
+crust = when(deep(5, 4), rock)
+arrakis = seq(FLOOR,
+    when(biome('polar_cap'), when(deep(3), seq(when(STEEP, 'packed_ice'), when(noise(.45), 'packed_ice'), when(noise(-.12, .02), 'blue_ice'), 'snow_block'))),
+    when(biome('salt_flats'), when(deep(1), seq(when(noise(.6), 'sand'), when(noise(-.1, .06, 'gravel'), 'smooth_quartz'), when(noise(-9, -.75), 'white_concrete_powder'), 'calcite'))),
+    when(STEEP, crust),
+    when(biome('shield_wall'), seq(when(noise(-9, -.25), sand), crust)),
+    when(above(150, 2), crust),
+    when(noise(.62), when(noise(-.1, n='gravel'), crust)),  # the rock pierces the sand
+    sand, DEEPSLATE)
+
+# Caladan: wet grass down to dark shingle, grey rock on every slope
+cliff = seq(when(noise(.35), 'andesite'), when(noise(-.1, .1, 'gravel'), 'tuff'), when(noise(-9, -.5), 'andesite'), 'stone')
+caladan = seq(FLOOR,
+    when(biome('caladan_ocean', 'caladan_deep_ocean'), when(deep(1), seq(when(noise(.3), 'stone'), when(noise(-9, -.4), 'sand'), 'gravel'))),
+    when(STEEP, when(deep(4), cliff)),
+    when(biome('caladan_coast'), seq(when(no(above(65, 1)), when(deep(2), seq(when(noise(.35), 'stone'), when(noise(-.15, .05), 'andesite'), 'gravel'))),
+                                     when(noise(.7), when(deep(2), cliff)))),
+    when(biome('caladan_highlands'), seq(when(noise(.75), when(deep(2), cliff)), when(noise(-.9, -.72), turf('moss_block')), when(above(135, 2), when(deep(2), cliff)))),
+    when(biome('caladan_forest'), seq(when(noise(.35), turf('podzol')), when(noise(-9, -.55), turf('moss_block')), when(noise(-.05, .03), turf('coarse_dirt')))),
+    turf(), DEEPSLATE)
+
+# Giedi Prime: black rock and ash, no colour at all
+basalt = strata([('smooth_basalt', 5), ('blackstone', 4), ('deepslate', 3), ('smooth_basalt', 3), ('tuff', 1), ('blackstone', 6)], 40, 6)
+giedi = seq(FLOOR,
+    when(STEEP, when(deep(4, 4), basalt)),
+    when(biome('giedi_crags'), when(deep(3), seq(when(noise(.4), 'gravel'), basalt))),
+    when(biome('giedi_industrial'), when(deep(1), seq(when(noise(-.08, .05), 'gravel'), when(noise(.5), 'basalt'), when(noise(-9, -.55), 'gray_concrete_powder'), 'blackstone'))),
+    when(biome('giedi_wastes'), when(deep(1), seq(when(noise(.45), 'smooth_basalt'), when(noise(-.1, .02), 'gravel'), when(noise(-9, -.4), 'black_concrete_powder'), 'gray_concrete_powder'))),
+    when(deep(4, 4), 'blackstone'), DEEPSLATE)
+
+# Kaitain: lawns above cliffs of white stone
+marble = strata([('calcite', 6), ('diorite', 2), ('calcite', 4), ('white_terracotta', 1), ('calcite', 5), ('diorite', 3)], 20, 9)
+kaitain = seq(FLOOR,
+    when(STEEP, when(deep(5, 4), marble)),
+    when(biome('kaitain_waters'), when(no(above(34, 1)), when(deep(3), seq(when(noise(.2), 'calcite'), 'sand')))),
+    turf(), when(deep(6, 4), marble), DEEPSLATE)
+
+# ---------- shape of the ground ----------
+def dens(t, **k): return {'type': MC + t, **k}
+def add(a, b): return dens('add', argument1=a, argument2=b)
+def mul(a, b): return dens('mul', argument1=a, argument2=b)
+def clamp(x, lo, hi): return dens('clamp', input=x, min=lo, max=hi)
+def flat(x): return dens('flat_cache', argument=x)
+EROSION, CONT, RIDGES = MC + 'overworld/erosion', MC + 'overworld/continents', MC + 'overworld/ridges'
+def noise2(n, scale): return dens('noise', noise=MC + n, xz_scale=scale, y_scale=0.0)
+
+def arrakis_density():
+    calm = flat(clamp(mul(add(.56, mul(-1, EROSION)), 5), .1, 1))            # the bled: level sand where the erosion is high
+    massif = flat(mul(calm, dens('max', argument1=0, argument2=add(-.35, noise2('ridge', .7)))))
+    dunes = flat(mul(calm, add(.14, mul(-.55, dens('abs', argument=noise2('ridge', 2.6))))))  # sharp crests, round hollows
+    wall = flat(mul(1.25, mul(clamp(mul(add(-.42, mul(-1, EROSION)), 14), 0, 1), clamp(mul(add(-.42, CONT), 14), 0, 1))))
+    rough = flat(clamp(add(.22, add(mul(3, massif), mul(.5, wall))), .22, 1))  # overhangs only in the rock
+    height = add(add(mul(3, massif), dunes), add(wall, mul(calm, mul(.45, RIDGES))))
+    ramp = dens('y_clamped_gradient', from_y=40, to_y=240, from_value=1.2, to_value=-3.6)
+    return dens('interpolated', argument=add(ramp, add(height, mul(rough, MC + 'overworld/base_3d_noise'))))
+
+def close_caves(o):
+    """Kaitain and Giedi: no cave mouth in the open. The part of the density near the surface forgets the cave entrances."""
+    if isinstance(o, dict):
+        if o.get('type') == MC + 'range_choice' and o.get('input') == MC + 'overworld/sloped_cheese': o['when_in_range'] = MC + 'overworld/sloped_cheese'
+        for v in o.values(): close_caves(v)
+    return o
+
+# ---------- biome map ----------
+ANY = [-1.2, 1.2]
+def area(b, temperature=ANY, humidity=ANY, continentalness=ANY, erosion=ANY):
+    return {'biome': f'dune:{b}', 'parameters': {'temperature': temperature, 'humidity': humidity, 'continentalness': continentalness, 'erosion': erosion, 'weirdness': [-1.2, 1.2], 'depth': 0, 'offset': 0}}
+LAND = [-.06, 1.2]; HILLS = [-1.2, -.375]; PLAIN = [-.375, 1.2]
+MAPS = {
+    'caladan': [area('caladan_deep_ocean', continentalness=[-1.2, -.455]), area('caladan_ocean', continentalness=[-.455, -.19]),
+                area('caladan_coast', continentalness=[-.19, -.06]), area('caladan_highlands', continentalness=LAND, erosion=HILLS),
+                area('caladan_highlands', continentalness=LAND, erosion=PLAIN, humidity=[-1.2, -.12]),
+                area('caladan_forest', continentalness=LAND, erosion=PLAIN, humidity=[-.12, 1.2])],
+    'giedi_prime': [area('giedi_crags', erosion=HILLS), area('giedi_industrial', erosion=PLAIN, humidity=[-1.2, .02]),
+                    area('giedi_wastes', erosion=PLAIN, humidity=[.02, 1.2])],
+    'kaitain': [area('kaitain_waters', continentalness=[-1.2, -.19]), area('kaitain_meadows', continentalness=[-.19, 1.2], humidity=[-1.2, -.1]),
+                area('kaitain_parks', continentalness=[-.19, 1.2], humidity=[-.1, 1.2], temperature=[-1.2, .02]),
+                area('kaitain_gardens', continentalness=[-.19, 1.2], humidity=[-.1, 1.2], temperature=[.02, 1.2])],
+}
+
+# ---------- scenery ----------
+# name: (templates, sink, max_rise, water depth, one chunk in N, biomes)
+def v(name, n): return [f'{name}_{i}' for i in range(1, n + 1)]
+SCENERY = {
+    'arrakis_spires': (v('rock_spires', 3), 3, 12, 0, 26, ['erg', 'deep_desert']),
+    'arrakis_arch': (v('rock_arch', 2), 3, 12, 0, 60, ['erg', 'deep_desert', 'shield_wall']),
+    'arrakis_fin': (v('rock_fin', 3), 3, 12, 0, 34, ['erg', 'deep_desert']),
+    'arrakis_boulders': (v('rock_boulder', 3), 2, 7, 0, 9, ['shield_wall', 'erg']),
+    'arrakis_salt': (v('salt_crust', 3), 1, 3, 0, 4, ['salt_flats']),
+    'arrakis_salt_teeth': (v('salt_teeth', 2), 2, 5, 0, 14, ['salt_flats']),
+    'arrakis_ice': (v('ice_fin', 3), 3, 12, 0, 8, ['polar_cap']),
+    'caladan_stacks': (v('sea_stack', 3), 3, 14, 18, 14, ['caladan_coast', 'caladan_ocean']),
+    'caladan_stones': (v('standing_stones', 3), 2, 6, 0, 40, ['caladan_highlands', 'caladan_coast']),
+    'caladan_boulders': (v('mossy_boulder', 3), 2, 6, 0, 7, ['caladan_highlands', 'caladan_forest', 'caladan_coast']),
+    'caladan_logs': (v('fallen_log', 2), 0, 2, 0, 9, ['caladan_forest']),
+    'kaitain_cypress': (v('cypress', 3), 1, 6, 0, 3, ['kaitain_gardens', 'kaitain_parks']),
+    'kaitain_topiary': (v('topiary', 3), 1, 3, 0, 9, ['kaitain_gardens', 'kaitain_parks']),
+    'kaitain_garden': (v('formal_garden', 2), 1, 3, 0, 26, ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows']),
+    'kaitain_obelisk': (v('obelisk', 2), 2, 5, 0, 60, ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows']),
+    'giedi_columns': (v('basalt_columns', 3), 4, 12, 0, 8, ['giedi_crags', 'giedi_wastes']),
+    'giedi_slag': (v('slag_heap', 3), 2, 7, 0, 14, ['giedi_industrial', 'giedi_wastes']),
+    'giedi_pylon': (v('pylon', 2), 2, 6, 0, 22, ['giedi_industrial']),
+    'giedi_pipe': (v('pipeline', 2), 1, 4, 0, 26, ['giedi_industrial']),
+    'giedi_vent': (v('vent', 2), 2, 6, 0, 16, ['giedi_industrial', 'giedi_wastes']),
+    'giedi_dead_tree': (v('dead_tree', 3), 1, 5, 0, 7, ['giedi_wastes', 'giedi_crags']),
+}
+
+# ---------- biomes: air and plants ----------
+AIR = {  # effects changed: sky, fog, grass, foliage, water; particle (options, probability)
+    'erg': dict(sky_color=0xE3BF8C, fog_color=0xD8B584, particle=({'type': 'falling_dust', 'block_state': {'Name': 'minecraft:sand'}}, .0012)),
+    'deep_desert': dict(sky_color=0xE0B47C, fog_color=0xD4AA74, particle=({'type': 'falling_dust', 'block_state': {'Name': 'minecraft:sand'}}, .0018)),
+    'shield_wall': dict(sky_color=0xDDBB90, fog_color=0xCDAE86),
+    'salt_flats': dict(sky_color=0xEDE0C8, fog_color=0xEFE4D2),
+    'polar_cap': dict(particle=({'type': 'snowflake'}, .003)),
+    **{f'caladan_{b}': dict(grass_color=0x5C8449, foliage_color=0x426E3E, sky_color=0x94A9BB, fog_color=0xB4C2C9) for b in ('coast', 'forest', 'highlands', 'ocean', 'deep_ocean')},
+    'giedi_industrial': dict(sky_color=0x44474A, fog_color=0x36393B, particle=({'type': 'ash'}, .02)),
+    'giedi_wastes': dict(sky_color=0x505356, fog_color=0x424547, particle=({'type': 'white_ash'}, .012)),
+    'giedi_crags': dict(sky_color=0x4A4D50, fog_color=0x3A3D40, particle=({'type': 'ash'}, .008)),
+    'kaitain_gardens': dict(particle=({'type': 'cherry_leaves'}, .0006)),
+}
+DROP = {'forest_rock', 'spring_lava', 'patch_dead_bush', 'patch_pumpkin', 'patch_grass_badlands'}
+PLANTS = {  # vegetation added where the vanilla list is poor
+    'caladan_coast': ['patch_grass_plain'], 'caladan_highlands': ['patch_grass_plain'],
+    'kaitain_parks': ['patch_grass_plain'],
+}
+
+def main():
+    for planet, rule in (('arrakis', arrakis), ('caladan', caladan), ('giedi_prime', giedi), ('kaitain', kaitain)):
+        o = load(f'worldgen/noise_settings/{planet}'); o['surface_rule'] = rule
+        if planet == 'arrakis': o['noise_router']['final_density'] = arrakis_density()
+        if planet in ('giedi_prime', 'kaitain'): close_caves(o['noise_router']['final_density'])
+        save(f'worldgen/noise_settings/{planet}', o)
+        if planet in MAPS:
+            o = load(f'dimension/{planet}'); o['generator']['biome_source'] = {'type': MC + 'multi_noise', 'biomes': MAPS[planet]}
+            save(f'dimension/{planet}', o)
+    for name, (tpl, sink, rise, depth, chance, biomes) in SCENERY.items():
+        for t in tpl: assert os.path.exists(f'{D}/structure/scenery/{t}.nbt'), t
+        c = {'templates': [f'dune:scenery/{t}' for t in tpl], 'sink': sink, 'max_rise': rise}
+        if depth: c['depth'] = depth
+        save(f'worldgen/configured_feature/scenery/{name}', {'type': 'dune_creatures:scenery', 'config': c})
+        save(f'worldgen/placed_feature/scenery/{name}', {'feature': f'dune:scenery/{name}', 'placement': [
+            {'type': MC + 'rarity_filter', 'chance': chance}, {'type': MC + 'in_square'},
+            {'type': MC + 'heightmap', 'heightmap': 'OCEAN_FLOOR_WG'}, {'type': MC + 'biome'}]})
+    for f in sorted(glob.glob(f'{D}/worldgen/biome/*.json')):
+        b = os.path.basename(f)[:-5]; o = load(f'worldgen/biome/{b}'); fx = o['effects']
+        for k, val in AIR.get(b, {}).items():
+            if k == 'particle': fx[k] = {'options': {**val[0], 'type': MC + val[0]['type']}, 'probability': val[1]}
+            else: fx[k] = val
+        steps = o['features'] + [[] for _ in range(11 - len(o['features']))]
+        steps = [[x for x in s if x.removeprefix(MC) not in DROP and not x.startswith('dune:scenery/')] for s in steps]
+        steps[9] = [x for x in steps[9] if x != MC + 'patch_grass_plain' or b not in PLANTS]
+        # one order for every biome of a planet, or the game refuses the feature cycle
+        steps[2] = [f'dune:scenery/{n}' for n, s in SCENERY.items() if b in s[5]]
+        at = next((i for i, x in enumerate(steps[9]) if 'mushroom' in x), len(steps[9]))
+        steps[9][at:at] = [MC + x for x in PLANTS.get(b, [])]
+        o['features'] = steps
+        if b.startswith('kaitain') or b.startswith('giedi'): o['carvers'] = {}
+        save(f'worldgen/biome/{b}', o)
+
+if __name__ == '__main__': main()

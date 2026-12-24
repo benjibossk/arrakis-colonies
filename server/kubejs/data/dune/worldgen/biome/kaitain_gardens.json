@@ -14,7 +14,13 @@
    "tick_delay": 6000
   },
   "grass_color": 7981402,
-  "foliage_color": 6274890
+  "foliage_color": 6274890,
+  "particle": {
+   "options": {
+    "type": "minecraft:cherry_leaves"
+   },
+   "probability": 0.0006
+  }
  },
  "spawners": {
   "creature": [
@@ -39,25 +45,23 @@
   ]
  },
  "spawn_costs": {},
- "carvers": {
-  "air": [
-   "minecraft:cave",
-   "minecraft:cave_extra_underground",
-   "minecraft:canyon"
-  ]
- },
+ "carvers": {},
  "features": [
   [],
   [],
-  [],
+  [
+   "dune:scenery/kaitain_cypress",
+   "dune:scenery/kaitain_topiary",
+   "dune:scenery/kaitain_garden",
+   "dune:scenery/kaitain_obelisk"
+  ],
   [],
   [],
   [],
   [],
   [],
   [
-   "minecraft:spring_water",
-   "minecraft:spring_lava"
+   "minecraft:spring_water"
   ],
   [
    "minecraft:glow_lichen",

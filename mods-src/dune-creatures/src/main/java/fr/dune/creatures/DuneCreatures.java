@@ -1,5 +1,6 @@
 package fr.dune.creatures;
 
+import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -22,6 +23,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.SurfaceRules;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
@@ -39,6 +43,12 @@ public final class DuneCreatures {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, MODID);
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+    private static final DeferredRegister<StructurePlacementType<?>> PLACEMENTS = DeferredRegister.create(Registries.STRUCTURE_PLACEMENT, MODID);
+    /** dune_creatures:clear_of, used by the structure sets of the pack. */
+    private static final DeferredRegister<MapCodec<? extends SurfaceRules.ConditionSource>> CONDITIONS = DeferredRegister.create(Registries.MATERIAL_CONDITION, MODID);
+    private static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, MODID);
+    static final DeferredHolder<StructurePlacementType<?>, StructurePlacementType<ClearOfPlacement>> CLEAR_OF =
+            PLACEMENTS.register("clear_of", () -> () -> ClearOfPlacement.CODEC);
 
     private static final Map<Troop, DeferredHolder<EntityType<?>, EntityType<Soldier>>> TROOPS = new EnumMap<>(Troop.class);
     private static final Map<Species, DeferredHolder<EntityType<?>, EntityType<Animal>>> ANIMALS = new EnumMap<>(Species.class);
@@ -82,6 +92,11 @@ public final class DuneCreatures {
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
         TABS.register(modBus);
+        PLACEMENTS.register(modBus);
+        FEATURES.register("scenery", SceneryFeature::new);
+        FEATURES.register(modBus);
+        CONDITIONS.register("slope", () -> SlopeCondition.CODEC);
+        CONDITIONS.register(modBus);
         modBus.addListener(DuneCreatures::attributes);
         modBus.addListener(DuneCreatures::placements);
     }

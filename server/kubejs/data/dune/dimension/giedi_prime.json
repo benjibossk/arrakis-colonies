@@ -7,13 +7,55 @@
    "type": "minecraft:multi_noise",
    "biomes": [
     {
+     "biome": "dune:giedi_crags",
+     "parameters": {
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       -1.2,
+       1.2
+      ],
+      "continentalness": [
+       -1.2,
+       1.2
+      ],
+      "erosion": [
+       -1.2,
+       -0.375
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
+      "depth": 0,
+      "offset": 0
+     }
+    },
+    {
      "biome": "dune:giedi_industrial",
      "parameters": {
-      "temperature": 0.5,
-      "humidity": -0.5,
-      "continentalness": 0.3,
-      "erosion": 0,
-      "weirdness": 0,
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       -1.2,
+       0.02
+      ],
+      "continentalness": [
+       -1.2,
+       1.2
+      ],
+      "erosion": [
+       -0.375,
+       1.2
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
       "depth": 0,
       "offset": 0
      }
@@ -21,35 +63,26 @@
     {
      "biome": "dune:giedi_wastes",
      "parameters": {
-      "temperature": 0.8,
-      "humidity": -0.8,
-      "continentalness": 0.6,
-      "erosion": 0,
-      "weirdness": 0,
-      "depth": 0,
-      "offset": 0
-     }
-    },
-    {
-     "biome": "dune:giedi_crags",
-     "parameters": {
-      "temperature": 0,
-      "humidity": -0.5,
-      "continentalness": 0.9,
-      "erosion": 0,
-      "weirdness": 0,
-      "depth": 0,
-      "offset": 0
-     }
-    },
-    {
-     "biome": "dune:giedi_industrial",
-     "parameters": {
-      "temperature": 0.6,
-      "humidity": 0.8,
-      "continentalness": 0.1,
-      "erosion": 0,
-      "weirdness": 0,
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       0.02,
+       1.2
+      ],
+      "continentalness": [
+       -1.2,
+       1.2
+      ],
+      "erosion": [
+       -0.375,
+       1.2
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
       "depth": 0,
       "offset": 0
      }

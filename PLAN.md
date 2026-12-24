@@ -9,7 +9,7 @@ Ornithopter Glider, Legendary Survival Overhaul, TaCZ, Better Combat, KubeJS, Li
 FTB Quests/Teams/Chunks, Easy NPC, Patchouli, Simple Voice Chat, performance (ModernFix, FerriteCore, Chunky, Spark).
 
 ## Steps
-1. [done] Arrakis dimension datapack: 5 biomes (deep_desert, erg, shield_wall, salt_flats, polar_cap) — `tools/gen_arrakis.py`. Not tested in game.
+1. [done] Arrakis dimension datapack: 5 biomes (deep_desert, erg, shield_wall, salt_flats, polar_cap) — now written by `tools/gen_planets.py` with the three other planets (see `docs/PLANET_BIOMES.md`).
 2. Install Java 21 + packwiz, `packwiz init`, add the core mods.
 3. Local test server, check the dimension (`/execute in dune:arrakis run tp @s 0 200 0`).
 4. KubeJS: spice (block, item, Create refining), distillation, plastanium, Holtzman shield.

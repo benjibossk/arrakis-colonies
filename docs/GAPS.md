@@ -16,7 +16,7 @@ Lore file shorthand: L01 Houses, L02 ranks, L03 armour, L04 weapons, L05 stillsu
 |---|---|
 | Citizen reliefs (3D layers) | `mods-src/dune-pillards/.../relief/*.json` (5 prefixes hk, at, fr, co, ct x 12 types = 60 files; 6 raider reliefs; 8 weapon reliefs), `_regles.json` |
 | Banners | `mods-src/dune-pillards/.../textures/drapeau/` (5 Houses), `tools/drapeaux.py`, `tools/bannieres_*.py` |
-| Generators | `tools/habitants_dune.py`, `armes_dune.py`, `pillards_dune.py`, `bene_gesserit.py`, `gen_fremen_village.py`, `gen_structures.py`, `build_vehicles.py`, `vehicle_designs.py`, `build_quests.py` |
+| Generators | `tools/habitants_dune.py`, `armes_dune.py`, `pillards_dune.py`, `bene_gesserit.py`, `gen_fremen_village.py`, `gen_structures.py`, `place_*.py`, `gen_scenery.py`, `gen_planets.py`, `build_vehicles.py`, `vehicle_designs.py`, `build_quests.py` |
 | Scripts | `pack/kubejs/server_scripts/dune_*.js` |
 | Quests | `pack/config/ftbquests/quests/chapters/` (20 chapters, 114 quests; one `cf_*` chapter for each of the 6 Houses; 11 languages) |
 | Skills | Puffish categories: bene_gesserit, ginaz, mentat, planetologue, troupier |

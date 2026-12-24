@@ -155,3 +155,9 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - The machine is placed and buried by the code of the storm wrecks (`dune_storms.js`), and storms never draw it.
 - Operators: `/dune_harvest harkonnen|smugglers|end` (`end` moves to the next step).
 - Checked: syntax, translations in 11 languages. Not tested in game.
+
+## 2026-12-24: places and planets from the films
+- Twelve places redrawn or added from film references: Arrakeen, Carthag, sietch, Harkonnen fort, bunker and watchtower, Giedi foundry and arena, Caladan keep and hamlet, Kaitain palace and shell theatre.
+- New terrain and scenery on the four planets (`docs/PLANET_BIOMES.md`).
+- The people of a sietch now appear up to 64 blocks from the Naib (24 before: two were missing in the larger sietch).
+- Checked in game with one player: the places generate in fresh chunks, guards and messages appear, animals spawn on each planet. Not checked: light in every room, walking every staircase, several players.

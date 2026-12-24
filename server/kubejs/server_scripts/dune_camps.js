@@ -478,6 +478,7 @@ const CAMP_PECHEUR = 'summon minecraft:villager ~ ~ ~ {CustomName:\'{"translate"
     .map(o => `{buy:{id:"dune:solari",count:${o[2]}},sell:{id:"${o[0]}",count:${o[1]}},maxUses:16,rewardExp:0b}`).join(',') + ']}}'
 // marker tag -> message and colour, for the sites of the other planets
 const CAMP_SITES = [['caladan_hameau', 'hamlet', 'aqua'], ['caladan_fort', 'keep', 'aqua'], ['giedi_usine', 'factory', 'red'], ['kaitain_pavillon', 'pavilion', 'gold'],
+  ['giedi_arene', 'arena', 'red'], ['kaitain_theatre', 'theatre', 'gold'],
   ['harkonnen_moissonneuse', 'harvester', 'red'], ['smuggler_harvester', 'smuggler_harvester', 'dark_aqua'],
   ['atreides_thopter', 'thopter_atreides', 'green'], ['harkonnen_thopter', 'thopter_harkonnen', 'red'], ['smuggler_thopter', 'thopter_smugglers', 'dark_aqua']]
 ServerEvents.tick(e => {

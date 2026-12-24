@@ -1,0 +1,11 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/fallen_log_1",
+   "dune:scenery/fallen_log_2"
+  ],
+  "sink": 0,
+  "max_rise": 2
+ }
+}

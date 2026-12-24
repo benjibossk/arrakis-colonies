@@ -6,9 +6,32 @@
   }
  ],
  "placement": {
-  "type": "minecraft:random_spread",
-  "spacing": 46,
-  "separation": 18,
-  "salt": 51014
+  "type": "dune_creatures:clear_of",
+  "spacing": 38,
+  "separation": 17,
+  "salt": 51014,
+  "clear_of": [
+   {
+    "set": "dune:arrakeen",
+    "chunks": 8
+   },
+   {
+    "set": "dune:carthag",
+    "chunks": 8
+   },
+   {
+    "set": "dune:arrakis_sites",
+    "chunks": 5
+   },
+   {
+    "set": "dune:fremen_village",
+    "chunks": 6
+   }
+  ],
+  "ground": {
+   "radius": 20,
+   "max_rise": 10,
+   "min_y": -64
+  }
  }
 }

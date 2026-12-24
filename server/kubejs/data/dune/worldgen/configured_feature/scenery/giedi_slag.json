@@ -1,0 +1,12 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/slag_heap_1",
+   "dune:scenery/slag_heap_2",
+   "dune:scenery/slag_heap_3"
+  ],
+  "sink": 2,
+  "max_rise": 7
+ }
+}

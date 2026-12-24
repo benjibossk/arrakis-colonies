@@ -1,0 +1,11 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/formal_garden_1",
+   "dune:scenery/formal_garden_2"
+  ],
+  "sink": 1,
+  "max_rise": 3
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "structures": [
+  {
+   "structure": "dune:kaitain_pavilion",
+   "weight": 3
+  },
+  {
+   "structure": "dune:kaitain_theatre",
+   "weight": 2
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 24,
+  "separation": 11,
+  "salt": 51010,
+  "ground": {
+   "radius": 36,
+   "max_rise": 14,
+   "min_y": 32
+  }
+ }
+}

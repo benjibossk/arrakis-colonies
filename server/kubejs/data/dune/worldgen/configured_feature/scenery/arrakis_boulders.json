@@ -1,0 +1,12 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/rock_boulder_1",
+   "dune:scenery/rock_boulder_2",
+   "dune:scenery/rock_boulder_3"
+  ],
+  "sink": 2,
+  "max_rise": 7
+ }
+}

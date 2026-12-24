@@ -1,222 +1,57 @@
-"""Worldgen structures of Arrakis: Fremen sietch, Harkonnen fortress and outposts, harvester wreck, Arrakeen.
-Arrakeen, Carthag and the Kaitain pavilion now come from gen_places.py (only their worldgen files are written here).
-Writes the .nbt templates + structure / template_pool / structure_set / biome tags into the datapack.
-NPCs are placed as minecraft:marker entities (Tags dune_spawn + faction); dune_camps.js replaces them with NPCs.
-Usage : python gen_structures.py <datapack_root>"""
-import json, os, sys, random
-from nbtlib import File, Compound, List, Int, String, Double
+"""Worldgen files of our structures: structure, template_pool, structure_set and biome tags (the .nbt come from tools/place_*.py,
+gen_places.py, gen_harvesters.py, gen_fremen_village.py). NPC markers inside them are replaced by NPCs by dune_camps.js.
+Usage: python tools/gen_structures.py [datapack root]"""
+import json, os, sys
 
-root = sys.argv[1] if len(sys.argv) > 1 else 'server/kubejs'
-D = f'{root}/data/dune'
-rnd = random.Random(7)
+D = f"{sys.argv[1] if len(sys.argv) > 1 else 'server/kubejs'}/data/dune"
 
-class T:
-    def __init__(s): s.b = {}; s.ent = []; s.nbt = {}
-    def chest(s, x, y, z, facing, loot): s.b[(x, y, z)] = f'minecraft:chest[facing={facing}]'; s.nbt[(x, y, z)] = loot
-    def banner(s, x, y, z, maison, rot=0): s.b[(x, y, z)] = f'minecraft:white_banner[rotation={rot}]'; s.nbt[(x, y, z)] = '#' + maison
-    def set(s, x, y, z, st): s.b[(x, y, z)] = st
-    def fill(s, x1, y1, z1, x2, y2, z2, st, hollow=False):
-        for x in range(min(x1, x2), max(x1, x2) + 1):
-            for y in range(min(y1, y2), max(y1, y2) + 1):
-                for z in range(min(z1, z2), max(z1, z2) + 1):
-                    edge = x in (x1, x2) or y in (y1, y2) or z in (z1, z2)
-                    s.b[(x, y, z)] = st if (edge or not hollow) else 'minecraft:air'
-    def mark(s, x, y, z, *tags): s.ent.append((x, y, z, tags))
-    def save(s, name):
-        mn = [min(k[i] for k in s.b) for i in range(3)]; mx = [max(k[i] for k in s.b) for i in range(3)]
-        pal, idx, blocks = [], {}, []
-        for (x, y, z), st in sorted(s.b.items()):
-            if st not in idx:
-                nm, _, pr = st.partition('[')
-                c = {'Name': String(nm)}
-                if pr: c['Properties'] = Compound({k: String(v) for k, v in (kv.split('=') for kv in pr[:-1].split(','))})
-                idx[st] = len(pal); pal.append(Compound(c))
-            v = s.nbt.get((x, y, z))
-            bc = None if not v else {'LootTable': String('dune:chests/' + v)} if v[0] != '#' else {'id': String('minecraft:banner'), 'patterns': List[Compound]([Compound({'color': String('white'), 'pattern': String(f'dune:maison_{v[1:]}_toile')})])}
-            blocks.append(Compound({**({'nbt': Compound(bc)} if bc else {}), 'pos': List[Int]([Int(x - mn[0]), Int(y - mn[1]), Int(z - mn[2])]), 'state': Int(idx[st])}))
-        ents = []
-        for x, y, z, tags in s.ent:
-            p = [x - mn[0], y - mn[1], z - mn[2]]
-            ents.append(Compound({'pos': List[Double]([Double(p[0] + .5), Double(p[1]), Double(p[2] + .5)]),
-                                  'blockPos': List[Int]([Int(v) for v in p]),
-                                  'nbt': Compound({'id': String('minecraft:marker'), 'Tags': List[String]([String('dune_spawn')] + [String(t) for t in tags])})}))
-        os.makedirs(f'{D}/structure', exist_ok=True)
-        File({'DataVersion': Int(3955), 'size': List[Int]([Int(mx[i] - mn[i] + 1) for i in range(3)]), 'palette': List[Compound](pal),
-              'blocks': List[Compound](blocks), 'entities': List[Compound](ents)}, gzipped=True).save(f'{D}/structure/{name}.nbt')
-        print(name, len(blocks), 'blocs', len(ents), 'PNJ', [mx[i] - mn[i] + 1 for i in range(3)])
-
-A = 'minecraft:air'
-
-# ---------- Harkonnen outposts: a low black bunker and a watchtower, garrison without a captain ----------
-B, PB, DB = 'minecraft:polished_blackstone_bricks', 'minecraft:polished_blackstone', 'minecraft:deepslate_bricks'
-
-def skirt(t, r, y, block, gap=()):  # sloped skirt: stairs rising towards the centre
-    for i in range(-r, r + 1):
-        for x, z, f in ((-r, i, 'east'), (r, i, 'west'), (i, -r, 'south'), (i, r, 'north')):
-            if (x, z) in gap: continue
-            corner = abs(x) == r and abs(z) == r
-            t.set(x, y, z, B if corner else f'{block}[facing={f},half=bottom,shape=straight]')
-
-def bunker():
-    t = T(); R = 5
-    t.fill(-7, -1, -7, 7, -1, 7, PB)
-    t.fill(-R, 0, -R, R, 2, R, B, hollow=True); t.fill(-R + 1, 0, -R + 1, R - 1, 2, R - 1, A)
-    t.fill(-R, 3, -R, R, 3, R, PB)
-    skirt(t, 6, 0, 'minecraft:deepslate_brick_stairs', gap=((-1, 6), (0, 6), (1, 6)))
-    for i in range(-R, R + 1):  # blood red band under the roof
-        for x, z in ((-R, i), (R, i), (i, -R), (i, R)): t.set(x, 2, z, 'minecraft:red_concrete' if abs(i) < R else B)
-    for i in (-3, -2, 2, 3):    # firing slits
-        for x, z in ((-R, i), (R, i), (i, -R)): t.set(x, 1, z, A)
-    for i in (-3, 3): t.set(i, 1, R, A)
-    # gate between two buttresses
-    t.fill(-1, 0, R, 1, 1, R, A); t.set(0, 2, R, 'minecraft:redstone_lamp[lit=true]')
-    for x in (-2, 2):
-        t.fill(x, 0, 6, x, 3, 6, DB); t.set(x, 4, 6, 'minecraft:lantern')
-    # roof: parapet, hatch and ladder, mast, House banner
-    for i in range(-R, R + 1, 2):
-        for x, z in ((-R, i), (R, i), (i, -R), (i, R)): t.set(x, 4, z, 'minecraft:polished_blackstone_brick_wall')
-    t.fill(-4, 0, -4, -4, 3, -4, 'minecraft:ladder[facing=south]')
-    t.fill(3, 4, -3, 3, 7, -3, 'minecraft:polished_blackstone_wall'); t.set(3, 8, -3, 'minecraft:lightning_rod[facing=up]')
-    t.fill(2, 4, -4, 4, 4, -2, DB)
-    t.banner(0, 4, 4, 'harkonnen', 0)
-    # inside: bunks, weapon bench, stores
-    for x in (1, 3):
-        t.set(x, 0, -4, 'minecraft:red_bed[facing=north,part=head]'); t.set(x, 0, -3, 'minecraft:red_bed[facing=north,part=foot]')
-    t.chest(4, 0, 0, 'west', 'harkonnen'); t.chest(-4, 0, 1, 'east', 'harkonnen')
-    t.set(-4, 0, 3, 'minecraft:smithing_table'); t.set(4, 0, 3, 'minecraft:barrel[facing=up]'); t.set(4, 1, 3, 'minecraft:barrel[facing=up]')
-    for x in (-2, 2): t.set(x, 2, 0, 'minecraft:lantern[hanging=true]')
-    t.mark(0, 0, 0, 'harkonnen', 'harkonnen_g', 'harkonnen_poste')
-    for x, y, z in ((-2, 0, 7), (2, 0, 7), (0, 4, 0), (-3, 4, 3)): t.mark(x, y, z, 'harkonnen', 'harkonnen_g')
-    t.save('harkonnen_bunker'); return t
-
-def watchtower():
-    t = T(); R = 3
-    t.fill(-6, -1, -6, 6, -1, 6, PB)
-    skirt(t, 4, 0, 'minecraft:deepslate_brick_stairs', gap=((-1, 4), (0, 4), (1, 4)))
-    t.fill(-R, 0, -R, R, 11, R, B, hollow=True); t.fill(-R + 1, 0, -R + 1, R - 1, 11, R - 1, A)
-    for x in (-R, R):
-        for z in (-R, R): t.fill(x, 0, z, x, 11, z, DB)
-    for y in (4, 8):
-        t.fill(-R + 1, y, -R + 1, R - 1, y, R - 1, PB)
-        for i in range(-R + 1, R):
-            for x, z in ((-R, i), (R, i), (i, -R), (i, R)): t.set(x, y, z, 'minecraft:red_concrete')
-    for y in (6, 10):
-        for x, z in ((-R, 0), (R, 0), (0, -R), (0, R)): t.set(x, y, z, A)
-    t.fill(0, 0, R, 0, 1, R, A)
-    # overhanging deck, held by upside down stairs
-    for i in range(-4, 5):
-        for x, z, f in ((-4, i, 'east'), (4, i, 'west'), (i, -4, 'south'), (i, 4, 'north')):
-            t.set(x, 11, z, B if abs(x) == abs(z) else f'minecraft:deepslate_brick_stairs[facing={f},half=top,shape=straight]')
-    t.fill(-5, 12, -5, 5, 12, 5, PB)
-    for i in range(-5, 6):
-        for x, z in ((-5, i), (5, i), (i, -5), (i, 5)): t.set(x, 13, z, 'minecraft:polished_blackstone_brick_wall' if i % 2 else B)
-    for x in (-3, 3):
-        for z in (-3, 3): t.fill(x, 13, z, x, 15, z, 'minecraft:polished_blackstone_wall')
-    t.fill(-4, 16, -4, 4, 16, 4, B); t.fill(-3, 17, -3, 3, 17, 3, 'minecraft:red_concrete'); t.fill(-2, 17, -2, 2, 17, 2, PB)
-    t.set(0, 15, 0, 'minecraft:lantern[hanging=true]'); t.set(0, 18, 0, DB); t.set(0, 19, 0, 'minecraft:lightning_rod[facing=up]')
-    t.fill(0, 0, -2, 0, 12, -2, 'minecraft:ladder[facing=south]')
-    t.banner(0, 18, 2, 'harkonnen', 0)
-    t.chest(2, 0, 1, 'west', 'harkonnen'); t.chest(2, 13, 0, 'west', 'harkonnen')
-    t.set(-2, 0, 1, 'minecraft:barrel[facing=up]'); t.set(-2, 0, 0, 'minecraft:barrel[facing=up]')
-    for y in (3, 7): t.set(-2, y, -2, 'minecraft:lantern[hanging=true]')
-    t.mark(0, 0, 0, 'harkonnen', 'harkonnen_g', 'harkonnen_poste')
-    for x, y, z in ((2, 0, 5), (-2, 0, 5), (2, 13, 3), (-2, 13, 3)): t.mark(x, y, z, 'harkonnen', 'harkonnen_g')
-    t.save('harkonnen_watchtower'); return t
-
-# ---- the other planets ----
-def house(t, x, z, w, d, wall, door):
-    """Timber cottage, gable roof along x. x, z: low corner; door: 'south' or 'north'."""
-    x2, z2 = x + w - 1, z + d - 1
-    t.fill(x, -1, z, x2, -1, z2, 'minecraft:spruce_planks')
-    t.fill(x, 0, z, x2, 0, z2, 'minecraft:cobblestone'); t.fill(x, 1, z, x2, 2, z2, wall)
-    for cx in (x, x2):
-        for cz in (z, z2): t.fill(cx, 0, cz, cx, 2, cz, 'minecraft:stripped_spruce_log[axis=y]')
-    t.fill(x + 1, 0, z + 1, x2 - 1, 2, z2 - 1, A)
-    for i in range((d + 1) // 2 + 1):      # roof, one block of overhang
-        lo, hi, y = z - 1 + i, z2 + 1 - i, 3 + i
-        if lo > hi: break
-        for X in range(x - 1, x2 + 2):
-            if lo == hi: t.set(X, y, lo, 'minecraft:dark_oak_slab[type=bottom]'); continue
-            t.set(X, y, lo, 'minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight]')
-            t.set(X, y, hi, 'minecraft:dark_oak_stairs[facing=north,half=bottom,shape=straight]')
-        for Z in range(lo + 1, hi):
-            t.set(x, y, Z, wall); t.set(x2, y, Z, wall)
-            for X in range(x + 1, x2): t.set(X, y, Z, A)
-    mx = x + w // 2
-    dz, out = (z2, 1) if door == 'south' else (z, -1)
-    f = 'north' if door == 'south' else 'south'
-    t.set(mx, 0, dz, f'minecraft:spruce_door[facing={f},half=lower,hinge=left]'); t.set(mx, 1, dz, f'minecraft:spruce_door[facing={f},half=upper,hinge=left]')
-    for X in (x + 1, x2 - 1): t.set(X, 1, dz, 'minecraft:glass_pane[east=true,west=true]')
-    for X in (x, x2): t.set(X, 1, z + d // 2, 'minecraft:glass_pane[north=true,south=true]')
-    t.set(x + 1, 0, z + d // 2 - 1, 'minecraft:lantern')
-    return mx, dz + out
-
-def hamlet():
-    t = T()
-    t.fill(-12, -1, -12, 12, -1, 12, 'minecraft:grass_block')
-    for x in range(-12, 13):               # rounded green, so that the pad does not read as a square
-        for z in range(-12, 13):
-            if abs(x) + abs(z) > 19: t.set(x, -1, z, 'minecraft:mossy_cobblestone' if abs(x) + abs(z) == 20 else 'minecraft:coarse_dirt')
-    plaster = 'minecraft:white_terracotta'
-    doors = [house(t, -11, -10, 7, 6, plaster, 'south'), house(t, 4, -10, 7, 6, plaster, 'south'), house(t, -3, 5, 7, 6, 'minecraft:spruce_planks', 'north')]
-    for x, z in doors:                     # gravel paths to the well
-        step = 1 if z < 0 else -1
-        for Z in range(z, 0, step): t.set(x, -1, Z, 'minecraft:gravel')
-    t.fill(-8, -1, 0, 7, -1, 0, 'minecraft:gravel')
-    # well: on Caladan water is simply there
-    t.fill(-1, -1, -1, 1, 0, 1, 'minecraft:cobblestone'); t.fill(0, -1, 0, 0, 0, 0, 'minecraft:water[level=0]')
-    for x in (-1, 1): t.fill(x, 1, 0, x, 2, 0, 'minecraft:spruce_fence')
-    for x in (-1, 0, 1): t.set(x, 3, 0, 'minecraft:dark_oak_slab[type=bottom]')
-    # drying racks and stores
-    for x in (-10, -8, -6):
-        t.fill(x, 0, 4, x, 1, 4, 'minecraft:spruce_fence')
-    for x in range(-10, -5): t.set(x, 2, 4, 'minecraft:spruce_fence[east=true,west=true]')
-    for x in (-9, -7): t.set(x, 1, 4, 'minecraft:brown_wool')
-    for x, y, z in ((-9, 0, 7), (-8, 0, 7), (-9, 1, 7)): t.set(x, y, z, 'minecraft:barrel[facing=up]')
-    t.set(8, 0, 4, 'minecraft:hay_block[axis=y]'); t.set(9, 0, 4, 'minecraft:hay_block[axis=x]'); t.set(8, 1, 4, 'minecraft:hay_block[axis=x]')
-    t.fill(7, -1, 6, 10, -1, 8, 'minecraft:farmland[moisture=7]'); t.fill(7, -1, 7, 10, -1, 7, 'minecraft:water[level=0]')
-    for x in range(7, 11):
-        for z in (6, 8): t.set(x, 0, z, 'minecraft:wheat[age=7]')
-    for x, z in ((-4, -2), (4, -2), (-4, 2), (4, 2)):
-        t.set(x, 0, z, 'minecraft:spruce_fence'); t.set(x, 1, z, 'minecraft:lantern')
-    t.chest(-6, 0, -9, 'south', 'caladan'); t.chest(9, 0, -9, 'south', 'caladan'); t.chest(2, 0, 9, 'north', 'caladan')
-    for x, z in ((-10, -9), (5, -9), (-2, 9)):
-        t.set(x, 0, z, 'minecraft:blue_bed[facing=west,part=head]'); t.set(x + 1, 0, z, 'minecraft:blue_bed[facing=west,part=foot]')
-    t.banner(3, 0, 4, 'atreides', 8)
-    t.mark(0, 0, 3, 'caladan_hameau')
-    for x, z in ((-3, 1), (3, 3), (-7, 2), (6, 1)): t.mark(x, 0, z, 'caladan_pecheur')
-    t.mark(3, 0, -3, 'atreides', 'atreides_g')
-    t.save('caladan_hamlet'); return t
-
-bunker(); watchtower()
-hamlet()
-
-# ---------- worldgen ----------
 def w(p, o):
     os.makedirs(os.path.dirname(f'{D}/{p}'), exist_ok=True); json.dump(o, open(f'{D}/{p}', 'w', newline='\n'), indent=1)
 
-S = [  # name, template, biomes, spacing, separation, salt, adaptation
-    ('sietch', 'sietch', ['shield_wall', 'erg'], 28, 12, 51001, 'beard_box'),
-    ('harkonnen_fort', 'harkonnen_fort', ['deep_desert', 'salt_flats'], 34, 14, 51002, 'beard_thin'),
-    ('harvester_wreck', 'spice_harvester', ['deep_desert', 'erg'], 22, 8, 51003, 'beard_thin'),
-    ('harkonnen_outpost', ('harkonnen_bunker', 'harkonnen_watchtower'), ['deep_desert', 'erg', 'salt_flats'], 24, 10, 51005, 'beard_thin'),
-    # spacing None: a single one in the whole world, on a ring around the origin
-    ('arrakeen', 'arrakeen', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], None, None, 51004, 'beard_box'),
-    ('caladan_hamlet', 'caladan_hamlet', ['caladan_coast', 'caladan_forest', 'caladan_highlands'], 20, 8, 51006, 'beard_thin'),
-    ('caladan_keep', 'caladan_keep', ['caladan_coast', 'caladan_forest', 'caladan_highlands'], 30, 12, 51007, 'beard_thin'),
-    ('giedi_outpost', ('harkonnen_bunker', 'harkonnen_watchtower'), ['giedi_industrial', 'giedi_wastes', 'giedi_crags'], 18, 7, 51008, 'beard_thin'),
-    ('giedi_factory', 'giedi_factory', ['giedi_industrial', 'giedi_wastes'], 26, 10, 51009, 'beard_thin'),
-    ('kaitain_pavilion', 'kaitain_pavilion', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 26, 10, 51010, 'beard_thin'),
-    ('carthag', 'carthag', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], None, None, 51011, 'beard_box'),
-    ('ecological_station', 'ecological_station', ['shield_wall', 'erg'], 26, 10, 51012, 'beard_box'),
+S = [  # name, template, biomes, adaptation
+    ('sietch', 'sietch', ['shield_wall', 'erg'], 'beard_box'),
+    ('ecological_station', 'ecological_station', ['shield_wall', 'erg'], 'beard_box'),
+    ('harkonnen_fort', 'harkonnen_fort', ['deep_desert', 'salt_flats'], 'beard_thin'),
+    ('harkonnen_outpost', ('harkonnen_bunker', 'harkonnen_watchtower'), ['deep_desert', 'erg', 'salt_flats'], 'beard_thin'),
+    ('arrakeen', 'arrakeen', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
+    ('carthag', 'carthag', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
+    ('harvester_wreck', 'spice_harvester', ['deep_desert', 'erg'], 'beard_thin'),
     # whole harvesters at work, built by gen_harvesters.py
-    ('harvester_harkonnen', ('harvester_harkonnen', 'harvester_carryall'), ['deep_desert', 'erg'], 38, 16, 51013, 'beard_thin'),
-    ('harvester_smugglers', 'harvester_smugglers', ['deep_desert', 'erg'], 46, 18, 51014, 'beard_thin'),
-    ('thopter_landing', ('thopter_atreides', 'thopter_harkonnen', 'thopter_smugglers'), ['deep_desert', 'erg'], 34, 14, 51015, 'beard_thin'),
+    ('harvester_harkonnen', ('harvester_harkonnen', 'harvester_carryall'), ['deep_desert', 'erg'], 'beard_thin'),
+    ('harvester_smugglers', 'harvester_smugglers', ['deep_desert', 'erg'], 'beard_thin'),
+    ('thopter_landing', ('thopter_atreides', 'thopter_harkonnen', 'thopter_smugglers'), ['deep_desert', 'erg'], 'beard_thin'),
+    ('caladan_hamlet', 'caladan_hamlet', ['caladan_coast'], 'beard_thin'),
+    ('caladan_keep', 'caladan_keep', ['caladan_coast', 'caladan_highlands'], 'beard_thin'),
+    ('giedi_outpost', ('harkonnen_bunker', 'harkonnen_watchtower'), ['giedi_industrial', 'giedi_wastes', 'giedi_crags'], 'beard_thin'),
+    ('giedi_factory', 'giedi_factory', ['giedi_industrial', 'giedi_wastes'], 'beard_thin'),
+    ('giedi_arena', 'giedi_arena', ['giedi_industrial', 'giedi_wastes'], 'beard_thin'),
+    ('kaitain_pavilion', 'kaitain_pavilion', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 'beard_thin'),
+    ('kaitain_theatre', 'kaitain_theatre', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 'beard_thin'),
 ]
 # Both rings draw the same angle from the world seed: Carthag stands beyond Arrakeen, in the same direction, over twice as far
-RING = {'arrakeen': 12, 'carthag': 28}
-for name, tpl, biomes, sp, sep, salt, adapt in S:
+RING = {'arrakeen': (12, 51004), 'carthag': (28, 51011)}
+CITIES = {'arrakeen': 8, 'carthag': 8}
+SMALL = {**CITIES, 'arrakis_sites': 5, 'fremen_village': 6}
+# Big places of a planet share one set: a set never puts two of its structures closer than its separation.
+# name: ({structure: weight}, spacing, separation, salt, {set to stay clear of: chunks}, (radius, max_rise, min_y) of flat dry ground). Never let two sets avoid each other.
+SETS = {
+    'arrakis_sites': ({'sietch': 5, 'ecological_station': 5, 'harkonnen_fort': 3, 'harkonnen_outpost': 6}, 17, 9, 51001, {**CITIES, 'fremen_village': 7}, (28, 14, -64)),
+    'harvester_wreck': ({'harvester_wreck': 1}, 22, 8, 51003, SMALL, (16, 10, -64)),
+    'harvester_harkonnen': ({'harvester_harkonnen': 1}, 32, 15, 51013, SMALL, (24, 10, -64)),
+    'harvester_smugglers': ({'harvester_smugglers': 1}, 38, 17, 51014, SMALL, (20, 10, -64)),
+    'thopter_landing': ({'thopter_landing': 1}, 28, 13, 51015, SMALL, (12, 8, -64)),
+    'caladan_keep': ({'caladan_keep': 1}, 24, 11, 51007, {}, (32, 16, 64)),
+    'caladan_hamlet': ({'caladan_hamlet': 1}, 16, 7, 51006, {'caladan_keep': 6}, (20, 9, 64)),
+    'giedi_sites': ({'giedi_factory': 3, 'giedi_arena': 2}, 24, 11, 51009, {}, (36, 14, -64)),
+    'giedi_outpost': ({'giedi_outpost': 1}, 16, 7, 51008, {'giedi_sites': 6}, (10, 7, -64)),
+    'kaitain_sites': ({'kaitain_pavilion': 3, 'kaitain_theatre': 2}, 24, 11, 51010, {}, (36, 14, 32)),
+}
+def spread(sp, sep, salt, clear, ground):
+    # our own placement (mods-src/dune-creatures): the vanilla one can stay clear of a single set only, and builds on any slope
+    r, rise, low = ground
+    return {'type': 'dune_creatures:clear_of', 'spacing': sp, 'separation': sep, 'salt': salt, **({'clear_of': [{'set': f'dune:{k}', 'chunks': n} for k, n in clear.items()]} if clear else {}),
+            'ground': {'radius': r, 'max_rise': rise, 'min_y': low}}
+for name, tpl, biomes, adapt in S:
     if name in RING: w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})  # looked up by the scripts
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
     w(f'worldgen/template_pool/{name}/start.json', {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
@@ -229,32 +64,10 @@ for name, tpl, biomes, sp, sep, salt, adapt in S:
         'spawn_overrides': {}, 'terrain_adaptation': adapt, 'start_pool': f'dune:{name}/start', 'size': 1,
         'start_height': {'absolute': -1 if name != 'sietch' else 0}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG',
         'max_distance_from_center': 80, 'use_expansion_hack': False, **low})
-    # Harkonnen buildings stay clear of the Fremen villages: they used to overlap, houses through the roof
-    clear = {'exclusion_zone': {'other_set': 'dune:fremen_village', 'chunk_count': 7}} if name.startswith(('harkonnen', 'harvester_harkonnen')) else {}
-    w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}],
-        'placement': {'type': 'minecraft:random_spread', 'spacing': sp, 'separation': sep, 'salt': salt, **clear} if sp else
-            {'type': 'minecraft:concentric_rings', 'distance': RING[name], 'spread': 1, 'count': 1, 'preferred_biomes': f'#dune:has_structure/{name}', 'salt': salt}})
+    if name in RING:
+        w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}], 'placement': {'type': 'minecraft:concentric_rings',
+            'distance': RING[name][0], 'spread': 1, 'count': 1, 'preferred_biomes': f'#dune:has_structure/{name}', 'salt': RING[name][1]}})
+for name, (who, sp, sep, salt, clear, ground) in SETS.items():
+    w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{k}', 'weight': n} for k, n in who.items()], 'placement': spread(sp, sep, salt, clear, ground)})
+assert sorted([k for v in SETS.values() for k in v[0]] + list(RING)) == sorted(x[0] for x in S), 'every structure needs one set'
 print('ok')
-
-# ---------- loot tables ----------
-def it(i, w, a, b): return {'type': 'minecraft:item', 'name': i, 'weight': w, 'functions': [{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': a, 'max': b}}] + ([{'function': 'minecraft:set_potion', 'id': 'minecraft:water'}] if i == 'minecraft:potion' else [])}
-LOOTS = {
-    'station': [it('minecraft:wheat_seeds', 4, 3, 10), it('minecraft:cactus', 3, 2, 6), it('minecraft:bone_meal', 3, 4, 12), it('minecraft:oak_sapling', 2, 1, 3), it('minecraft:potion', 3, 1, 2),
-                it('minecraft:sugar_cane', 2, 2, 6), it('minecraft:melon_seeds', 2, 1, 4), it('dunemm:spice', 2, 1, 4), it('dune:solari', 2, 4, 14), it('minecraft:copper_ingot', 2, 2, 8)],
-    'sietch': [it('dunemm:spice', 4, 2, 8), it('minecraft:dried_kelp', 3, 3, 10), it('dune:solari', 2, 3, 12), it('minecraft:string', 2, 2, 6),
-               it('minecraft:leather', 2, 1, 4), it('minecraft:potion', 1, 1, 2), it('minecraft:iron_ingot', 1, 1, 3)],
-    'harkonnen': [it('dune:solari', 4, 5, 20), it('minecraft:bread', 3, 2, 6), it('minecraft:iron_ingot', 3, 2, 6), it('minecraft:gunpowder', 2, 2, 8),
-                  it('minecraft:copper_ingot', 2, 2, 8), it('minecraft:redstone', 1, 2, 6)],
-    'harkonnen_epice': [it('dunemm:spice', 6, 8, 24), it('dune:solari', 2, 10, 30)],
-    'harkonnen_capitaine': [it('dune:solari', 4, 20, 50), it('dunemm:spice', 3, 10, 20), it('minecraft:diamond', 1, 1, 3), it('minecraft:golden_apple', 2, 1, 2),
-                            it('minecraft:iron_ingot', 2, 4, 10)],
-    'caladan': [it('minecraft:cooked_cod', 4, 3, 8), it('minecraft:bread', 3, 2, 6), it('dune:solari', 3, 3, 12), it('minecraft:wheat', 2, 4, 10),
-                it('minecraft:oak_sapling', 1, 1, 3), it('minecraft:iron_ingot', 1, 1, 4)],
-    'giedi_usine': [it('minecraft:iron_ingot', 4, 4, 12), it('minecraft:coal', 3, 6, 16), it('minecraft:copper_ingot', 3, 4, 12), it('minecraft:redstone', 2, 4, 10),
-                    it('dune:solari', 3, 5, 20)],
-    'kaitain': [it('dune:solari', 5, 15, 40), it('minecraft:gold_ingot', 3, 3, 8), it('dunemm:spice', 2, 3, 8), it('minecraft:golden_apple', 1, 1, 2),
-                it('minecraft:emerald', 1, 1, 4)],
-}
-for n, e in LOOTS.items():
-    w(f'loot_table/chests/{n}.json', {'type': 'minecraft:chest', 'pools': [{'rolls': {'type': 'minecraft:uniform', 'min': 4, 'max': 7}, 'entries': e}]})
-print('loot ok')

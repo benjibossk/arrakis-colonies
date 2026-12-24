@@ -1,0 +1,12 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/salt_crust_1",
+   "dune:scenery/salt_crust_2",
+   "dune:scenery/salt_crust_3"
+  ],
+  "sink": 1,
+  "max_rise": 3
+ }
+}

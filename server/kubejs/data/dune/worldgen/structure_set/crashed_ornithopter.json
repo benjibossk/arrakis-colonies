@@ -6,9 +6,19 @@
   }
  ],
  "placement": {
-  "type": "minecraft:random_spread",
+  "type": "dune_creatures:clear_of",
   "spacing": 16,
   "separation": 6,
-  "salt": 51011
+  "salt": 51011,
+  "clear_of": [
+   {
+    "set": "dune:arrakeen",
+    "chunks": 5
+   },
+   {
+    "set": "dune:carthag",
+    "chunks": 5
+   }
+  ]
  }
 }

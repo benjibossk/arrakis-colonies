@@ -1,0 +1,12 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/ice_fin_1",
+   "dune:scenery/ice_fin_2",
+   "dune:scenery/ice_fin_3"
+  ],
+  "sink": 3,
+  "max_rise": 12
+ }
+}

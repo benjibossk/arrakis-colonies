@@ -1,0 +1,12 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/standing_stones_1",
+   "dune:scenery/standing_stones_2",
+   "dune:scenery/standing_stones_3"
+  ],
+  "sink": 2,
+  "max_rise": 6
+ }
+}

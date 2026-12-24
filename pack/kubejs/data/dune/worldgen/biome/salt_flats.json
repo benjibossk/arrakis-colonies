@@ -3,8 +3,8 @@
  "temperature": 1.8,
  "downfall": 0.0,
  "effects": {
-  "sky_color": 15786184,
-  "fog_color": 15918802,
+  "sky_color": 15589576,
+  "fog_color": 15721682,
   "water_color": 4159204,
   "water_fog_color": 329011,
   "grass_color": 12558432,
@@ -23,7 +23,8 @@
   [],
   [],
   [
-   "minecraft:forest_rock"
+   "dune:scenery/arrakis_salt",
+   "dune:scenery/arrakis_salt_teeth"
   ],
   [],
   [],

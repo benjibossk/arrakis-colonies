@@ -1,0 +1,23 @@
+{
+ "structures": [
+  {
+   "structure": "dune:giedi_factory",
+   "weight": 3
+  },
+  {
+   "structure": "dune:giedi_arena",
+   "weight": 2
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 24,
+  "separation": 11,
+  "salt": 51009,
+  "ground": {
+   "radius": 36,
+   "max_rise": 14,
+   "min_y": -64
+  }
+ }
+}

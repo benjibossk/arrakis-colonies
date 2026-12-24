@@ -1,45 +1,50 @@
 {
-  "has_precipitation": false,
-  "temperature": 1.0,
-  "downfall": 0.0,
-  "effects": {
-    "sky_color": 4868685,
-    "fog_color": 3815996,
-    "water_color": 2829606,
-    "water_fog_color": 855562,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2.0,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "grass_color": 5592396,
-    "foliage_color": 4868672
+ "has_precipitation": false,
+ "temperature": 1.0,
+ "downfall": 0.0,
+ "effects": {
+  "sky_color": 5264214,
+  "fog_color": 4343111,
+  "water_color": 2829606,
+  "water_fog_color": 855562,
+  "mood_sound": {
+   "block_search_extent": 8,
+   "offset": 2.0,
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000
   },
-  "spawners": {
-    "monster": []
-  },
-  "spawn_costs": {},
-  "carvers": {
-    "air": [
-      "minecraft:cave",
-      "minecraft:cave_extra_underground",
-      "minecraft:canyon"
-    ]
-  },
-  "features": [
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+  "grass_color": 5592396,
+  "foliage_color": 4868672,
+  "particle": {
+   "options": {
+    "type": "minecraft:white_ash"
+   },
+   "probability": 0.012
+  }
+ },
+ "spawners": {
+  "monster": []
+ },
+ "spawn_costs": {},
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [
+   "dune:scenery/giedi_columns",
+   "dune:scenery/giedi_slag",
+   "dune:scenery/giedi_vent",
+   "dune:scenery/giedi_dead_tree"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "minecraft:freeze_top_layer"
   ]
+ ]
 }

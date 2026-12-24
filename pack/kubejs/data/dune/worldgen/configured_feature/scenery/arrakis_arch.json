@@ -1,0 +1,11 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/rock_arch_1",
+   "dune:scenery/rock_arch_2"
+  ],
+  "sink": 3,
+  "max_rise": 12
+ }
+}

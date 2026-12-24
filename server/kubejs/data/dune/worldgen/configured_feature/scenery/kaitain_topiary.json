@@ -1,0 +1,12 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/topiary_1",
+   "dune:scenery/topiary_2",
+   "dune:scenery/topiary_3"
+  ],
+  "sink": 1,
+  "max_rise": 3
+ }
+}

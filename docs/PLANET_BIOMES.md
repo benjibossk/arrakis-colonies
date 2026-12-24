@@ -1,0 +1,18 @@
+# Planets and biomes
+
+Terrain, biomes and air are written by `tools/gen_planets.py`. Small scenery (57 templates) is drawn by `tools/gen_scenery.py` and placed by the `dune:scenery` feature of our mod `mods-src/dune-creatures`, away from structures. Never edit the generated JSON by hand.
+
+| Planet | Look wanted (films) | Biomes |
+|---|---|---|
+| Arrakis | long dunes, banded rock, white salt, blue polar ice | `erg`, `deep_desert`, `shield_wall`, `salt_flats`, `polar_cap` |
+| Caladan | wet green hills, grey cliffs, sea stacks, dark pines | `caladan_coast`, `caladan_highlands`, `caladan_forest`, `caladan_ocean`, `caladan_deep_ocean` |
+| Giedi Prime | black ground, pale ash, basalt, pylons and vents, no colour | `giedi_industrial`, `giedi_wastes`, `giedi_crags` |
+| Kaitain | trimmed parks, cypresses, white gardens, still water | `kaitain_gardens`, `kaitain_parks`, `kaitain_meadows`, `kaitain_waters` |
+
+## Rules
+- A cliff rule uses our `SlopeCondition`: `minecraft:steep` only sees two sides.
+- Ores also replace dripstone, brown terracotta and light grey terracotta (tag `minecraft:stone_ore_replaceables`), so cliffs can be mined.
+- Giedi Prime trees have grey acacia trunks and dark oak leaves: they drop dark oak saplings. Dead trees are basalt.
+- Cacti stay on Arrakis, rare, because quests use them.
+- Structures by biome: `tools/gen_structures.py`. The hamlet stands on the coast only, the keep on the coast or in the highlands.
+- A world created before 2026-12-24 keeps its old chunks: expect visible seams. Use a new world.

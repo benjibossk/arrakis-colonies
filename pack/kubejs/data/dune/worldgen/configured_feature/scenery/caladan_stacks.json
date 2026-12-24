@@ -1,0 +1,13 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/sea_stack_1",
+   "dune:scenery/sea_stack_2",
+   "dune:scenery/sea_stack_3"
+  ],
+  "sink": 3,
+  "max_rise": 14,
+  "depth": 18
+ }
+}

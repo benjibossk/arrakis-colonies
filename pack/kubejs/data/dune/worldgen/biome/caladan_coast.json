@@ -3,8 +3,8 @@
  "temperature": 0.7,
  "downfall": 0.9,
  "effects": {
-  "sky_color": 9086657,
-  "fog_color": 11846604,
+  "sky_color": 9742779,
+  "fog_color": 11846345,
   "water_color": 2060171,
   "water_fog_color": 404026,
   "mood_sound": {
@@ -13,8 +13,8 @@
    "sound": "minecraft:ambient.cave",
    "tick_delay": 6000
   },
-  "grass_color": 5216831,
-  "foliage_color": 3967542
+  "grass_color": 6063177,
+  "foliage_color": 4353598
  },
  "spawners": {
   "creature": [
@@ -43,24 +43,26 @@
  "features": [
   [],
   [],
-  [],
+  [
+   "dune:scenery/caladan_stacks",
+   "dune:scenery/caladan_stones",
+   "dune:scenery/caladan_boulders"
+  ],
   [],
   [],
   [],
   [],
   [],
   [
-   "minecraft:spring_water",
-   "minecraft:spring_lava"
+   "minecraft:spring_water"
   ],
   [
    "minecraft:glow_lichen",
    "minecraft:flower_default",
-   "minecraft:patch_grass_badlands",
+   "minecraft:patch_grass_plain",
    "minecraft:brown_mushroom_normal",
    "minecraft:red_mushroom_normal",
-   "minecraft:patch_sugar_cane",
-   "minecraft:patch_pumpkin"
+   "minecraft:patch_sugar_cane"
   ],
   [
    "minecraft:freeze_top_layer"

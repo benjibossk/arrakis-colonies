@@ -1,0 +1,12 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/dead_tree_1",
+   "dune:scenery/dead_tree_2",
+   "dune:scenery/dead_tree_3"
+  ],
+  "sink": 1,
+  "max_rise": 5
+ }
+}

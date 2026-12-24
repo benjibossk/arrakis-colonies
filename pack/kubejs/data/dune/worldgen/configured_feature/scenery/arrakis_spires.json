@@ -1,0 +1,12 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/rock_spires_1",
+   "dune:scenery/rock_spires_2",
+   "dune:scenery/rock_spires_3"
+  ],
+  "sink": 3,
+  "max_rise": 12
+ }
+}

@@ -1,9 +1,11 @@
 """Isometric render of a structure .nbt, average colours of the vanilla textures.
-Usage : python -P iso_nbt.py in.nbt out.png [angle 0-3]"""
-import sys, os, zipfile, io
+Usage : python -P iso_nbt.py in.nbt out.png [angle 0-3] [y=N | z=N | x=N]   (cut: hides everything above y / in front of z or x)
+Environment: DUNE_CLIENT_DIR (client folder, its mods give the textures of the modded blocks)"""
+import sys, os, warnings, zipfile, io, glob, re
 from nbtlib import load
 from PIL import Image, ImageDraw
 
+warnings.filterwarnings('ignore', category=DeprecationWarning)
 JAR = os.environ['DUNE_CLIENT_DIR'] + '/versions/1.21.1/1.21.1.jar'
 zf = zipfile.ZipFile(JAR); names = set(zf.namelist()); cache = {}
 
@@ -15,11 +17,31 @@ def tex(n):
     if not px: return None
     return tuple(sum(c[i] for c in px) // len(px) for i in range(3)), len(px) / 256
 
+MODDED = {}   # block textures of the mods, by file name; the stone sets of Create are named the other way round
+def modded(ns, n):
+    if not MODDED:
+        for j in glob.glob(os.environ['DUNE_CLIENT_DIR'] + '/mods/*.jar'):
+            z = zipfile.ZipFile(j)
+            for q in z.namelist():
+                a = q.split('/')
+                if q.endswith('.png') and len(a) > 4 and a[0] == 'assets' and a[2] == 'textures' and a[3] == 'block': MODDED.setdefault((a[1], a[-1][:-4]), (z, q))
+        MODDED[0] = 0
+    b = re.sub('_(slab|stairs|wall)$', '', n)
+    for a, r in (('polished_cut_(.+)', '%s_cut_polished'), ('cut_(.+)_bricks?', '%s_cut_brick'), ('small_(.+)_bricks?', '%s_cut_small'), ('cut_(.+)', '%s_cut'), ('layered_(.+)', '%s_cut_layered'), ('(.+)_pillar', '%s_cut_pillar')):
+        m = re.fullmatch(a, b)
+        if m and (ns, r % m[1]) in MODDED: b = r % m[1]; break
+    for c in (n, b, b + 's', b + '_side', b + '_top', b + '_front', b + '_block', b + '_planks'):
+        if (ns, c) in MODDED:
+            z, q = MODDED[(ns, c)]; im = Image.open(io.BytesIO(z.read(q))).convert('RGBA'); px = [v for v in im.getdata() if v[3] > 100]
+            if px: return tuple(sum(v[i] for v in px) // len(px) for i in range(3)), 1
+
 def colour(name):
     if name in cache: return cache[name]
-    M={'campfire':(90,60,40),'chest':(160,110,50),'magma_block':(140,50,20),'smooth_sandstone_slab':(222,210,160),'waxed_weathered_cut_copper_slab':(110,150,110)}
+    M={'water':(50,90,170),'water_cauldron':(70,70,75),'smooth_sandstone_stairs':(222,210,160),'decorated_pot':(150,85,60),'lava':(220,100,20),'campfire':(90,60,40),'chest':(160,110,50),'magma_block':(140,50,20),'smooth_sandstone_slab':(222,210,160),'waxed_weathered_cut_copper_slab':(110,150,110)}
     if name.split(':')[-1] in M: cache[name]=(M[name.split(':')[-1]],1); return cache[name]
-    n = name.split(':')[-1].replace('waxed_', '').replace('smooth_quartz', 'quartz_block_bottom')
+    if re.search('_(bed|banner)$', name): name_ = re.sub('_(wall_)?(bed|banner)$', '_wool', name)
+    else: name_ = name
+    n = name_.split(':')[-1].replace('waxed_', '').replace('smooth_quartz', 'quartz_block_bottom')
     cands = [n]
     for suf in ('_slab', '_stairs', '_wall', '_fence_gate', '_fence', '_trapdoor', '_pressure_plate', '_button', '_pane', '_carpet'):
         if n.endswith(suf):
@@ -32,11 +54,12 @@ def colour(name):
     for c in cands:
         r = tex(c)
         if r: break
+    if not r or not name.startswith('minecraft:'): r = modded(*name.split(':')) or r
     if not r: print('UNKNOWN', name)
     cache[name] = r or ((255, 0, 255), 1)
     return cache[name]
 
-def main(src, out, ang=0):
+def main(src, out, ang=0, cut=''):
     f = load(src); pal = [p['Name'] for p in f['palette']]
     vox = {}
     for b in f['blocks']:
@@ -44,6 +67,7 @@ def main(src, out, ang=0):
         if nm in ('minecraft:air', 'minecraft:structure_void', 'minecraft:cave_air'): continue
         x, y, z = (int(v) for v in b['pos'])
         sx, sz = int(f['size'][0]), int(f['size'][2])
+        if cut and (y if cut[0] == 'y' else z if cut[0] == 'z' else x) > int(cut[2:]): continue
         for _ in range(ang): x, z = sz - 1 - z, x; sx, sz = sz, sx
         vox[(x, y, z)] = nm
     S = 6
@@ -65,4 +89,4 @@ def main(src, out, ang=0):
     img.save(out); print(out, img.size)
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 0)
+    main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 0, sys.argv[4] if len(sys.argv) > 4 else '')

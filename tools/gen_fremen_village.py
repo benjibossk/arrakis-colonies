@@ -34,5 +34,5 @@ w('dune/worldgen/structure/fremen_village.json', {'type': 'minecraft:jigsaw', 'b
     'step': 'surface_structures', 'spawn_overrides': {}, 'terrain_adaptation': 'beard_thin', 'start_pool': 'minecraft:village/desert/town_centers',
     'size': 6, 'start_height': {'absolute': 0}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG', 'max_distance_from_center': 80, 'use_expansion_hack': True})
 w('dune/worldgen/structure_set/fremen_village.json', {'structures': [{'structure': 'dune:fremen_village', 'weight': 1}],
-    'placement': {'type': 'minecraft:random_spread', 'spacing': 30, 'separation': 10, 'salt': 51004}})
+    'placement': {'type': 'dune_creatures:clear_of', 'spacing': 30, 'separation': 10, 'salt': 51004, 'clear_of': [{'set': 'dune:arrakeen', 'chunks': 8}, {'set': 'dune:carthag', 'chunks': 8}]}})
 print('pools', n, 'ok')

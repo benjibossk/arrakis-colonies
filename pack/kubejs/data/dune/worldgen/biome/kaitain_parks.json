@@ -39,36 +39,33 @@
   ]
  },
  "spawn_costs": {},
- "carvers": {
-  "air": [
-   "minecraft:cave",
-   "minecraft:cave_extra_underground",
-   "minecraft:canyon"
-  ]
- },
+ "carvers": {},
  "features": [
   [],
   [],
-  [],
+  [
+   "dune:scenery/kaitain_cypress",
+   "dune:scenery/kaitain_topiary",
+   "dune:scenery/kaitain_garden",
+   "dune:scenery/kaitain_obelisk"
+  ],
   [],
   [],
   [],
   [],
   [],
   [
-   "minecraft:spring_water",
-   "minecraft:spring_lava"
+   "minecraft:spring_water"
   ],
   [
    "minecraft:glow_lichen",
    "minecraft:flower_forest_flowers",
    "minecraft:trees_flower_forest",
    "minecraft:flower_flower_forest",
-   "minecraft:patch_grass_badlands",
+   "minecraft:patch_grass_plain",
    "minecraft:brown_mushroom_normal",
    "minecraft:red_mushroom_normal",
-   "minecraft:patch_sugar_cane",
-   "minecraft:patch_pumpkin"
+   "minecraft:patch_sugar_cane"
   ],
   [
    "minecraft:freeze_top_layer"

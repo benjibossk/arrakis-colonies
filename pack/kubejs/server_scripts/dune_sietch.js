@@ -19,7 +19,7 @@ function sietchStaff(server, p) {
     else if (en.tags.contains('fremen_g')) guards.push(en)
   })
   if (!chief) return false
-  guards = guards.filter(m => m.distanceToEntity(chief) < 24).sort((a, b) => a.distanceToEntity(chief) - b.distanceToEntity(chief))
+  guards = guards.filter(m => m.distanceToEntity(chief) < 64).sort((a, b) => a.distanceToEntity(chief) - b.distanceToEntity(chief))
   const put = (name, m) => {
     server.runCommandSilent(`execute in ${dim} run easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${name}.npc.snbt ${m.x} ${m.y} ${m.z}`)
     if (!p.level.getEntities().find(en => en.tags.contains(`dune_npc_${name}`) && en.distanceToEntity(m) < 3))

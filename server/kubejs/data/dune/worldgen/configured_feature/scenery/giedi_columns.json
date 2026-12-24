@@ -1,0 +1,12 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/basalt_columns_1",
+   "dune:scenery/basalt_columns_2",
+   "dune:scenery/basalt_columns_3"
+  ],
+  "sink": 4,
+  "max_rise": 12
+ }
+}

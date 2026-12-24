@@ -7,8 +7,9 @@ description: Generate the world structures of Arrakis Colonies - cities, forts, 
 Boards first: skill `dune-reference-boards`. Same architecture as the colony style of that House on that planet (skill `dune-colony-styles`): a player must recognise the House before reading a sign.
 
 ## Files
-- `tools/gen_places.py [out] [name...]`: big places (sietch, ecological_station, harkonnen_fort, caladan_keep, giedi_factory, arrakeen, kaitain_pavilion, carthag). `tools/voxkit.py` draws, `tools/structlib.py` places chests, banners and markers.
-- `tools/gen_structures.py <datapack>`: small structures and worldgen files. `tools/gen_fremen_village.py`: villages. Ships and harvesters: skill `dune-vehicles`.
+- `tools/place_<place>.py`: one script per big place or House (sietch, arrakeen, harkonnen, giedi, caladan, kaitain). `tools/gen_places.py`: ecological_station. `tools/voxkit.py` draws, `tools/structlib.py` places chests, banners and markers.
+- `tools/check_place.py` (needs `DUNE_CLIENT_DIR`): size, unknown blocks, markers and chests of every place.
+- `tools/gen_structures.py <datapack>`: worldgen files only (biomes, spacing, flat ground wanted). `tools/gen_scenery.py`: small rocks, trees, gardens. `tools/gen_planets.py`: terrain and biomes. `tools/gen_fremen_village.py`: villages. Ships and harvesters: skill `dune-vehicles`.
 - `docs/STRUCTURE_SOURCES.md`: origin of each file. Every `.nbt` is committed with its script.
 
 ## Replacing one
@@ -22,3 +23,4 @@ Boards first: skill `dune-reference-boards`. Same architecture as the colony sty
 - Already generated chunks keep the old structure; say it in the release notes.
 - Spacing: about one landmark per planet region, small places between them. Two large structures must not overlap (exclusion zones).
 - Neutral or hostile places depend on the House of the player; do not hard-code Harkonnen as the only enemy.
+6. People: stand on each marker and check who appears. Markers work within 48 blocks of a player, so a wide place needs several groups of markers.

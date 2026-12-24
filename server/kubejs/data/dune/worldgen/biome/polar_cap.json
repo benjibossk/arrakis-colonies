@@ -8,7 +8,13 @@
   "water_color": 4159204,
   "water_fog_color": 329011,
   "grass_color": 12558432,
-  "foliage_color": 11440208
+  "foliage_color": 11440208,
+  "particle": {
+   "options": {
+    "type": "minecraft:snowflake"
+   },
+   "probability": 0.003
+  }
  },
  "spawners": {},
  "spawn_costs": {},
@@ -23,7 +29,7 @@
   [],
   [],
   [
-   "minecraft:forest_rock"
+   "dune:scenery/arrakis_ice"
   ],
   [],
   [],

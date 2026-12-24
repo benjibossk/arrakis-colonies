@@ -6,9 +6,20 @@
   }
  ],
  "placement": {
-  "type": "minecraft:random_spread",
-  "spacing": 18,
+  "type": "dune_creatures:clear_of",
+  "spacing": 16,
   "separation": 7,
-  "salt": 51008
+  "salt": 51008,
+  "clear_of": [
+   {
+    "set": "dune:giedi_sites",
+    "chunks": 6
+   }
+  ],
+  "ground": {
+   "radius": 10,
+   "max_rise": 7,
+   "min_y": -64
+  }
  }
 }

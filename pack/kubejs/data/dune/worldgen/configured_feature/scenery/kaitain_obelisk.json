@@ -1,0 +1,11 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/obelisk_1",
+   "dune:scenery/obelisk_2"
+  ],
+  "sink": 2,
+  "max_rise": 5
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/pipeline_1",
+   "dune:scenery/pipeline_2"
+  ],
+  "sink": 1,
+  "max_rise": 4
+ }
+}
