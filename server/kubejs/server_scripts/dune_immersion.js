@@ -31,6 +31,27 @@ EntityEvents.checkSpawn(e => {
       || (IMM_WATER_MOBS[id] && String(e.level.dimension) === 'dune:arrakis')) e.cancel()
 })
 
+// ---------- No village farms ----------
+// Sietches, hamlets and Bene Gesserit camps are peopled with villagers. Two of them and a bed would make a trading
+// hall and an iron farm: no births, no golem but those a player builds, no emerald trades.
+EntityEvents.spawned('minecraft:villager', e => { if (e.entity.isBaby()) e.cancel() })
+EntityEvents.spawned('minecraft:iron_golem', e => { if (!e.entity.isPlayerCreated()) e.cancel() })
+ItemEvents.entityInteracted(e => {
+  const id = String(e.target.type)
+  if (id != 'minecraft:villager' && id != 'minecraft:wandering_trader') return
+  const emerald = s => String(s.id) == 'minecraft:emerald'
+  e.target.getOffers().removeIf(o => emerald(o.getResult()) || emerald(o.getBaseCostA()) || emerald(o.getCostB()))
+})
+// Washing the gravel of a cobblestone generator, or the red sand of the dunes, gave metal without end
+ServerEvents.recipes(e => {
+  const wash = (from, results) => {
+    e.remove({ id: 'create:splashing/' + from })
+    e.custom({ type: 'create:splashing', ingredients: [{ item: 'minecraft:' + from }], results: results }).id('dune_immersion:wash_' + from)
+  }
+  wash('gravel', [{ id: 'minecraft:flint', chance: 0.25 }, { id: 'minecraft:iron_nugget', chance: 0.02 }])
+  wash('red_sand', [{ id: 'minecraft:gold_nugget', chance: 0.02 }, { id: 'minecraft:dead_bush', chance: 0.05 }])
+})
+
 // ---------- Generic dimensions are closed ----------
 const IMM_CLOSED_DIMS = ['minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end', 'dunemm:arrakis',
   'ad_astra:moon', 'ad_astra:mars', 'ad_astra:venus', 'ad_astra:mercury', 'ad_astra:glacio']

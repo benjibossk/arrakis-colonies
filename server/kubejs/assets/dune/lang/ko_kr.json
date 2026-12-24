@@ -54,6 +54,7 @@
   "dune.rank.harkonnen.3": "이방인",
   "dune.rank.harkonnen.4": "표적",
   "dune.rep.change": "%1$s %2$s (%3$s) — %4$s",
+  "dune.rep.kill_cap": "오늘의 무훈은 이미 충분히 알려졌습니다: 내일까지 전투로 얻는 평판이나 솔라리가 줄어듭니다.",
   "dune.rep.rank_up": "%1$s: 새 등급은 \"%2$s\"입니다",
   "dune.rep.header": "── 평판 ──",
   "dune.rep.header_oath": "── 평판 — 서약: %s ──",

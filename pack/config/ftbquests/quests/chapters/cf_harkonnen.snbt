@@ -99,7 +99,7 @@
 			dependencies: ["23D0C1DE685A4008"]
 			id: "5A6784D946DCEEBC"
 			rewards: [
-				{ count: 4, id: "62F758EA9001CB21", item: { count: 1, id: "dunemm:plasteel_block" }, type: "item" }
+				{ count: 4, id: "62F758EA9001CB21", item: { count: 1, id: "dunemm:plasteel_block" }, team_reward: true, type: "item" }
 				{ command: "/dune_decree {p} export", icon: { count: 1, id: "dune:solari" }, id: "751816C31D75CF27", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [
@@ -113,9 +113,10 @@
 			dependencies: ["5A6784D946DCEEBC"]
 			id: "68FBCADA972C3C58"
 			rewards: [
-				{ count: 96, id: "43243CABD7AB500C", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 96, id: "43243CABD7AB500C", item: { count: 1, id: "dune:solari" }, team_reward: true, type: "item" }
 				{ command: "/dune_rep {p} 3 harkonnen", icon: { count: 1, id: "dune:fanion_harkonnen" }, id: "1233FCD648E4BF74", permission_level: 2, silent: true, type: "command" }
 			]
+			repeat_cooldown: 1200
 			tasks: [
 				{ consume_items: true, count: 64L, id: "289BA6F618EEEAC6", item: { count: 1, id: "dunemm:spice" }, type: "item" }
 			]

@@ -54,15 +54,18 @@ def rep(n, faction):
     return '/dune_rep {p} %d %s' % (n, faction)
 
 
+DAY = 1200   # seconds between two deliveries: one game day
+
+
 def contract(faction, item, count, solari, deps, x, y):
     """Repeatable Solari contract closing a faction chapter."""
-    return Q('contract', [(item, count)], [('dune:solari', solari), rep(3, faction)], deps, x, y, consume=1, repeat=1)
+    return Q('contract', [(item, count)], [('dune:solari', solari), rep(3, faction)], deps, x, y, consume=1, repeat=1, cooldown=DAY)
 
 
 NO_TAX = '/dune_decree {p} export' # any delivery the Emperor counts as a tribute
 TRIBUTE = '/dune_decree {p}'             # the tribute itself: price of the House, dune_imperium.js
 MC = 'minecolonies:'
-TEAM_REWARDS = ('dunemm:spice_block',)     # claimed once per team, every other reward once per player
+TEAM_REWARDS = ('dunemm:spice_block',)     # claimed once per team, like every item of a repeatable quest; the rest once per player
 
 # The first quests open with any oath: a player chooses a House before anything else
 OATHS = ['c00s/o_' + f for f in FACTIONS]
@@ -130,7 +133,7 @@ CH = [
         Q('hook', [('dune:maker_hook', 2)], [('dunemm:spice_block', 4)], ['teeth'], 6, 1),
     ]),
     ('c045', 'dunemm:emperor_assignment', [
-        Q('decree', [('dunemm:spice', 64)], [('dunemm:emperor_assignment', 1), TRIBUTE], [], 0, 0, consume=1, repeat=1),
+        Q('decree', [('dunemm:spice', 64)], [('dunemm:emperor_assignment', 1), TRIBUTE], [], 0, 0, consume=1, repeat=1, cooldown=DAY),
         Q('s_orni', [('dunemm:spice', 64)], [('dune:schematic_ornithopter', 1)], ['decree'], 2, -1, consume=1, repeat=1),
         Q('s_harv', [('dunemm:spice', 128)], [('dune:schematic_harvester', 1)], ['decree'], 2, 1, consume=1, repeat=1),
         Q('s_carry', [('dunemm:spice_block', 16)], [('dune:schematic_carryall', 1)], ['s_harv'], 4, 1, consume=1, repeat=1),
@@ -362,14 +365,14 @@ def reward_title(command, locale):
     return TRIBUTE_PAID[locale]
 
 
-def reward(rid, spec):
+def reward(rid, spec, repeat=None):
     if isinstance(spec, str):
         return '{ command: %s, icon: %s, id: "%s", permission_level: 2, silent: true, type: "command" }' % (
             q(spec), stack(reward_icon(spec)), rid)
     item, n = spec
     # The book takes spice once per team, so it gives spice blocks back once per team: with one claim
     # for each player, four friends got back more than the main line asks for (docs/BALANCE.md)
-    team = 'team_reward: true, ' if item in TEAM_REWARDS else ''
+    team = 'team_reward: true, ' if repeat or item in TEAM_REWARDS else ''
     return '{ %sid: "%s", item: %s, %stype: "item" }' % ('count: %d, ' % n if n > 1 else '', rid, stack(item), team)
 
 
@@ -389,7 +392,9 @@ def quest_snbt(ck, d):
     if fl.get('icon'):
         lines.append('icon: %s' % stack(fl['icon']))
     lines.append('id: "%s"' % quest_id(ck, qk))
-    lines.append('rewards: ' + array([reward(sub_id(ck, qk, 'rewards', i), r) for i, r in enumerate(d['rewards'])]))
+    lines.append('rewards: ' + array([reward(sub_id(ck, qk, 'rewards', i), r, fl.get('repeat')) for i, r in enumerate(d['rewards'])]))
+    if fl.get('cooldown'):
+        lines.append('repeat_cooldown: %d' % fl['cooldown'])
     if fl.get('size'):
         lines.append('size: %.1fd' % fl['size'])
     lines.append('tasks: ' + array([task(sub_id(ck, qk, 'tasks', i), t, fl.get('consume')) for i, t in enumerate(d['tasks'])]))

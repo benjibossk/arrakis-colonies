@@ -48,6 +48,23 @@ Edit them in `ASSUME`, at the top of the script. All of them are estimates.
 
 After the pass, solari per hour without selling spice go from 100 (Bene Gesserit) to 151 (smugglers), and the aim of the war takes 27 to 30 h with one sworn player, 14 to 15 h with four.
 
+## Shortcuts closed
+
+The base game rewards farms. What a determined group could have used to skip the story, and what stops it now:
+
+| Shortcut | Limit | Where |
+| --- | --- | --- |
+| Dark room full of soldiers: +1 to +3 standing and 1 to 5 solari per kill | per player and game day: +10 standing for each faction, 60 solari; losses are not limited | `KILL_CAP`, `dune_factions.js` |
+| Repeatable contract and tribute delivered in a loop | once per 20 minutes | `DAY`, `tools/build_quests.py` |
+| Five team mates claiming five times the solari of one delivery | items of a repeatable quest go to the team once | `reward()`, `tools/build_quests.py` |
+| Breeding sietch or hamlet villagers, trading hall | no births, trades with emeralds removed | `dune_immersion.js` |
+| Iron golem farm | only golems built by a player appear | `dune_immersion.js` |
+| Iron from a cobblestone generator, gold from red sand (Create washing) | 2 % of a nugget instead of 12.5 % | `dune_immersion.js` |
+
+Already safe: city orders (one a day), spice sand (does not grow back), caravans (buying and selling loses), loot of
+patrols (needs a kill by a player), sleeping (does not move the war, whose clock counts time played). The aim of a House
+is a war won, 14 hours of play or more with four players: no farm shortens that clock.
+
 ## What to measure during the evening
 
 Write down the time, the spice and the solari of each player at the end of each chapter, then change one number at a time.

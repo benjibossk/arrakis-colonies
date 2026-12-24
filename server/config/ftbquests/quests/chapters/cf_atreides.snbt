@@ -131,9 +131,10 @@
 			dependencies: ["5150DF55B07BFDEB"]
 			id: "51565A6BAA8BEAD1"
 			rewards: [
-				{ count: 96, id: "21586F3555F96A21", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 96, id: "21586F3555F96A21", item: { count: 1, id: "dune:solari" }, team_reward: true, type: "item" }
 				{ command: "/dune_rep {p} 3 atreides", icon: { count: 1, id: "dune:fanion_atreides" }, id: "756D9A5CEFC07995", permission_level: 2, silent: true, type: "command" }
 			]
+			repeat_cooldown: 1200
 			tasks: [
 				{ consume_items: true, count: 64L, id: "2B697AECEA79DE2F", item: { count: 1, id: "dunemm:spice" }, type: "item" }
 			]

@@ -54,6 +54,7 @@
   "dune.rank.harkonnen.3": "Étranger",
   "dune.rank.harkonnen.4": "Cible",
   "dune.rep.change": "%1$s %2$s (%3$s) — %4$s",
+  "dune.rep.kill_cap": "Tes exploits sont assez connus pour aujourd'hui : les combats rapportent moins de réputation ou de solari jusqu'à demain.",
   "dune.rep.rank_up": "%1$s : tu es maintenant « %2$s »",
   "dune.rep.header": "── Réputation ──",
   "dune.rep.header_oath": "── Réputation — serment : %s ──",

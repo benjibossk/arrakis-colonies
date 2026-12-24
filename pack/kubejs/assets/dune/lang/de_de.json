@@ -54,6 +54,7 @@
   "dune.rank.harkonnen.3": "Fremder",
   "dune.rank.harkonnen.4": "Zielscheibe",
   "dune.rep.change": "%1$s %2$s (%3$s) — %4$s",
+  "dune.rep.kill_cap": "Deine Taten sind für heute bekannt genug: Kämpfe bringen bis morgen weniger Ansehen oder Solari.",
   "dune.rep.rank_up": "%1$s: Du bist nun \"%2$s\"",
   "dune.rep.header": "── Ruf ──",
   "dune.rep.header_oath": "── Ruf — Eid: %s ──",

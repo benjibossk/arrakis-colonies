@@ -120,9 +120,10 @@
 			dependencies: ["12BB06B69539E688"]
 			id: "6A05E5321C3EEB75"
 			rewards: [
-				{ count: 8, id: "55424B42CF9F1073", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 8, id: "55424B42CF9F1073", item: { count: 1, id: "dune:solari" }, team_reward: true, type: "item" }
 				{ command: "/dune_rep {p} 3 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "74237101165E7CEF", permission_level: 2, silent: true, type: "command" }
 			]
+			repeat_cooldown: 1200
 			tasks: [
 				{ consume_items: true, count: 8L, id: "5C694FFC0C504BE3", item: { count: 1, id: "dune:literjon" }, type: "item" }
 			]

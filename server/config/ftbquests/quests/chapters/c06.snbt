@@ -40,9 +40,9 @@
 			dependencies: ["1CC93565678715DC"]
 			id: "4090B42DAB67E5A2"
 			rewards: [
-				{ count: 8, id: "55DEBE55859B3C08", item: { count: 1, id: "dunemm:plasteel_ingot" }, type: "item" }
-				{ count: 4, id: "0623DDEDFADCC706", item: { count: 1, id: "minecraft:diamond" }, type: "item" }
-				{ count: 8, id: "73C3E532625E127B", item: { count: 1, id: "ad_astra:steel_ingot" }, type: "item" }
+				{ count: 8, id: "55DEBE55859B3C08", item: { count: 1, id: "dunemm:plasteel_ingot" }, team_reward: true, type: "item" }
+				{ count: 4, id: "0623DDEDFADCC706", item: { count: 1, id: "minecraft:diamond" }, team_reward: true, type: "item" }
+				{ count: 8, id: "73C3E532625E127B", item: { count: 1, id: "ad_astra:steel_ingot" }, team_reward: true, type: "item" }
 				{ command: "/dune_decree {p} export", icon: { count: 1, id: "dune:solari" }, id: "427365E5BB55F517", permission_level: 2, silent: true, type: "command" }
 			]
 			tasks: [

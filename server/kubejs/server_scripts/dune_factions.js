@@ -41,6 +41,21 @@ function addRep(p, n, why, f) {
 // several factions at once: { fremen: 1, atreides: 1, harkonnen: -1 }
 function addReps(p, m, why) { for (let f in m) addRep(p, m[f], why, f) }
 
+// What fighting can bring in one game day (20 minutes, sleeping does not shorten it): a dark room full of
+// soldiers must not replace the story. Losses are never limited. Shown to the player once a day.
+const KILL_CAP = { rep: 10, solari: 60 }   // rep: for each faction
+function killAllowed(p, key, n, max) {
+  const d = p.persistentData, day = Math.floor(Number(p.server.overworld().time) / 24000) + 1
+  let c = d.getCompound('kill_day')
+  if (c.getInt('day') != day) { c = new $CompoundTag(); c.putInt('day', day) }
+  const ok = Math.max(0, Math.min(n, max - c.getInt(key)))
+  c.putInt(key, c.getInt(key) + ok)
+  if (ok < n && !c.getBoolean('told')) { c.putBoolean('told', true); p.tell(TR('rep.kill_cap').color('gray')) }
+  d.put('kill_day', c)
+  return ok
+}
+function killReps(p, m, why) { for (let f in m) addRep(p, m[f] > 0 ? killAllowed(p, f, m[f], KILL_CAP.rep) : m[f], why, f) }
+
 const HARKONNEN = ['dune_creatures:harkonnen_trooper', 'dune_creatures:harkonnen_rifleman', 'dune_creatures:harkonnen_overseer',
   'minecolonies:barbarian', 'minecolonies:archerbarbarian', 'minecolonies:chiefbarbarian',
   'minecolonies:campbarbarian', 'minecolonies:camparcherbarbarian', 'minecolonies:campchiefbarbarian']
@@ -55,7 +70,8 @@ EntityEvents.death(e => {
   if (!e.source.player) return
   const id = String(e.entity.type)
   const n = HARKONNEN.includes(id) || BRIGANDS.includes(id) ? 1 + Math.floor(Math.random() * 3) : SARDAUKAR.includes(id) ? 2 + Math.floor(Math.random() * 4) : 0
-  if (n > 0) e.entity.block.popItem(Item.of('dune:solari', n))
+  const paid = n > 0 ? killAllowed(e.source.player, 'solari', n, KILL_CAP.solari) : 0
+  if (paid > 0) e.entity.block.popItem(Item.of('dune:solari', paid))
 })
 EntityEvents.death(e => {
   const p = e.source.player
@@ -64,18 +80,18 @@ EntityEvents.death(e => {
   const mine = getFaction(p)
   const camp = duneCampOf(ent)
   const raider = HARKONNEN.includes(id) ? pillardMaison(ent) : null // a raider dressed by dune_raids.js
-  if (raider) addReps(p, duneKillRep(mine, raider), 'raider')
-  else if (camp) addReps(p, duneKillRep(mine, camp), camp == 'harkonnen' ? 'camp_soldier' : 'guard_slain')
-  else if (HARKONNEN.includes(id)) addReps(p, mine == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'harkonnen')
-  else if (SARDAUKAR.includes(id)) addReps(p, mine == 'corrino' ? { corrino: -3 } : { fremen: 3, atreides: 2, harkonnen: -1, corrino: -1 }, 'sardaukar')
-  else if (FREMEN_PATROL.includes(id)) addReps(p, mine == 'harkonnen' || mine == 'corrino' ? { fremen: -1, harkonnen: 1 } : { fremen: -4 }, 'patrol_fremen')
-  else if (BRIGANDS.includes(id)) addReps(p, mine == 'smugglers' ? { smugglers: -1 } : { atreides: 1, corrino: 1 }, 'brigand')
-  else if (ent.tags.contains('fremen')) addReps(p, { fremen: -50, harkonnen: 5 }, 'fremen_murdered')
-  else if (ent.tags.contains('atreides')) addReps(p, { atreides: -50, harkonnen: 5 }, 'atreides_murdered')
-  else if (ent.tags.contains('harkonnen')) addReps(p, { harkonnen: -50, atreides: 3, fremen: 2 }, 'harkonnen_murdered')
-  else if (ent.tags.contains('bene_gesserit')) addReps(p, { bene_gesserit: -50, atreides: -5, corrino: -5 }, 'sister_murdered')
-  else if (ent.tags.contains('smugglers')) addReps(p, { smugglers: -50 }, 'member_murdered')
-  else if (ent.tags.contains('corrino')) addReps(p, { corrino: -50, atreides: 3 }, 'member_murdered')
+  if (raider) killReps(p, duneKillRep(mine, raider), 'raider')
+  else if (camp) killReps(p, duneKillRep(mine, camp), camp == 'harkonnen' ? 'camp_soldier' : 'guard_slain')
+  else if (HARKONNEN.includes(id)) killReps(p, mine == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'harkonnen')
+  else if (SARDAUKAR.includes(id)) killReps(p, mine == 'corrino' ? { corrino: -3 } : { fremen: 3, atreides: 2, harkonnen: -1, corrino: -1 }, 'sardaukar')
+  else if (FREMEN_PATROL.includes(id)) killReps(p, mine == 'harkonnen' || mine == 'corrino' ? { fremen: -1, harkonnen: 1 } : { fremen: -4 }, 'patrol_fremen')
+  else if (BRIGANDS.includes(id)) killReps(p, mine == 'smugglers' ? { smugglers: -1 } : { atreides: 1, corrino: 1 }, 'brigand')
+  else if (ent.tags.contains('fremen')) killReps(p, { fremen: -50, harkonnen: 5 }, 'fremen_murdered')
+  else if (ent.tags.contains('atreides')) killReps(p, { atreides: -50, harkonnen: 5 }, 'atreides_murdered')
+  else if (ent.tags.contains('harkonnen')) killReps(p, { harkonnen: -50, atreides: 3, fremen: 2 }, 'harkonnen_murdered')
+  else if (ent.tags.contains('bene_gesserit')) killReps(p, { bene_gesserit: -50, atreides: -5, corrino: -5 }, 'sister_murdered')
+  else if (ent.tags.contains('smugglers')) killReps(p, { smugglers: -50 }, 'member_murdered')
+  else if (ent.tags.contains('corrino')) killReps(p, { corrino: -50, atreides: 3 }, 'member_murdered')
 })
 
 // Which faction's camp a guard belongs to ('' when it is not a camp guard).

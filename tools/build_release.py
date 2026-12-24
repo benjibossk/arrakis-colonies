@@ -475,7 +475,8 @@ def main():
 
     manifest = {
         "minecraft": {"version": pack["versions"]["minecraft"],
-                      "modLoaders": [{"id": "neoforge-" + neoforge, "primary": True}]},
+                      "modLoaders": [{"id": "neoforge-" + neoforge, "primary": True}],
+                      "recommendedRam": 8192},
         "manifestType": "minecraftModpack",
         "manifestVersion": 1,
         "name": pack["name"],

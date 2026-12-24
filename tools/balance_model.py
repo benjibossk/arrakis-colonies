@@ -146,7 +146,7 @@ def main():
     rule = lambda ok, text: None if ok else bad.append(text)
 
     print('INCOME PER HOUR (group)        early    mid   late')
-    for n in (1, 4):
+    for n in (1, 4, 5):
         s = [rate(i, n) for i in range(3)]
         print('  spice, %d player(s)         %6d %6d %6d' % (n, *s))
     towns = {h: (['carthag'] if h in ('harkonnen', 'corrino') else ['arrakeen', 'ecological_station']) for h in HOUSES}
@@ -200,6 +200,7 @@ def main():
         print('  %-15s %14d %8d' % (h, worth, paid))
         # the Fremen canteen can be made from fibers bought with solari
         buy = min(buy, n * v['goods']['dunemm:plastic_fibers'] * v['caravan_buy']) if h == 'fremen' else buy
+        rule(x['flags'].get('cooldown', 0) >= 1200, h + ': the contract can be delivered again at once')
         rule(paid < buy, h + ': the contract pays more than its goods cost (%d for %d): endless solari' % (paid, buy))
         rule(h == 'fremen' or paid >= worth / 2, h + ': the contract pays less than half of a caravan')
 

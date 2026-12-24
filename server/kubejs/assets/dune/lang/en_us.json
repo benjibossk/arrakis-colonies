@@ -54,6 +54,7 @@
   "dune.rank.harkonnen.3": "Stranger",
   "dune.rank.harkonnen.4": "Target",
   "dune.rep.change": "%1$s %2$s (%3$s) — %4$s",
+  "dune.rep.kill_cap": "Your deeds are known for today: fights bring less standing or solari until tomorrow.",
   "dune.rep.rank_up": "%1$s: you are now \"%2$s\"",
   "dune.rep.header": "── Reputation ──",
   "dune.rep.header_oath": "── Reputation — oath: %s ──",

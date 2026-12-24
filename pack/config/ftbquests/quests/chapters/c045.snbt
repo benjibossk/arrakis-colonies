@@ -14,9 +14,10 @@
 			dependencies: ["7D1570970CDE3302"]
 			id: "4BEA34C5B4157D43"
 			rewards: [
-				{ id: "61ADF91BB386B745", item: { count: 1, id: "dunemm:emperor_assignment" }, type: "item" }
+				{ id: "61ADF91BB386B745", item: { count: 1, id: "dunemm:emperor_assignment" }, team_reward: true, type: "item" }
 				{ command: "/dune_decree {p}", icon: { count: 1, id: "dune:solari" }, id: "4668767D9979EB71", permission_level: 2, silent: true, type: "command" }
 			]
+			repeat_cooldown: 1200
 			tasks: [
 				{ consume_items: true, count: 64L, id: "51663835F13AC7ED", item: { count: 1, id: "dunemm:spice" }, type: "item" }
 			]
@@ -28,7 +29,7 @@
 			dependencies: ["4BEA34C5B4157D43"]
 			id: "5221E0609FC927F2"
 			rewards: [
-				{ id: "03AB66712F205CB6", item: { count: 1, id: "dune:schematic_ornithopter" }, type: "item" }
+				{ id: "03AB66712F205CB6", item: { count: 1, id: "dune:schematic_ornithopter" }, team_reward: true, type: "item" }
 			]
 			tasks: [
 				{ consume_items: true, count: 64L, id: "73C27AA8AF5850EB", item: { count: 1, id: "dunemm:spice" }, type: "item" }
@@ -41,7 +42,7 @@
 			dependencies: ["4BEA34C5B4157D43"]
 			id: "6B54F8183AA8A2CA"
 			rewards: [
-				{ id: "6A4A41158AD2382E", item: { count: 1, id: "dune:schematic_harvester" }, type: "item" }
+				{ id: "6A4A41158AD2382E", item: { count: 1, id: "dune:schematic_harvester" }, team_reward: true, type: "item" }
 			]
 			tasks: [
 				{ consume_items: true, count: 128L, id: "58E699753A644E95", item: { count: 1, id: "dunemm:spice" }, type: "item" }
@@ -54,7 +55,7 @@
 			dependencies: ["6B54F8183AA8A2CA"]
 			id: "7EEEF101901E719A"
 			rewards: [
-				{ id: "7A6AA88659C7FE75", item: { count: 1, id: "dune:schematic_carryall" }, type: "item" }
+				{ id: "7A6AA88659C7FE75", item: { count: 1, id: "dune:schematic_carryall" }, team_reward: true, type: "item" }
 			]
 			tasks: [
 				{ consume_items: true, count: 16L, id: "5479D6798BA23F7F", item: { count: 1, id: "dunemm:spice_block" }, type: "item" }
