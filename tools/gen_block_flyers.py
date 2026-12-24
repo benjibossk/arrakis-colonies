@@ -1,0 +1,206 @@
+"""Block-built vehicles that players assemble (Create Aeronautics / Sable), walk in and crew together:
+dune:block_thopter_transport, block_carryall, block_thopter_scout, block_thopter_assault, block_harvester, block_crawler.
+They stand next to the older static ships (gen_thopters.py, gen_harvesters.py), which they do not replace.
+
+Every hull has a real inside: a way in from the ground, decks with room for the head, one seat per crew member. Wings, rotors and
+tracks are named parts that hold on by their joints only, so they can become moving contraptions later. Two floor plates have a meaning:
+brass = the free block above it is for a steering wheel or a lever, copper = place for a bearing, an engine or a burner.
+`ship_check.check` runs on each ship before it is written; one error and nothing is written for that ship, exit code 1.
+Front = north (-z), x = 0 is the middle, y = 0 is the ground layer. Details: docs/ships/BLOCK_FLYERS.md
+Usage: python tools/gen_block_flyers.py [-o output directory] [--sheets directory] [name ...]
+Environment: DUNE_CLIENT_DIR (vanilla jar), DUNE_MODS_DIR (mod jars)"""
+import sys, os, argparse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np, structlib
+from voxkit import *
+import ship_check
+M, D, C = 'minecraft:', 'createdeco:', 'create:'
+TUFF = fam(M + 'polished_tuff'); DEEP = fam(M + 'polished_deepslate'); TILE = fam(M + 'deepslate_tiles'); BLACK = fam(M + 'polished_blackstone')
+CTUFF = fam(C + 'polished_cut_tuff'); OLV = fam(C + 'cut_tuff'); DRIP = fam(C + 'polished_cut_dripstone'); OCH = fam(C + 'polished_cut_ochrum')
+SCORIA = fam(C + 'polished_cut_scoria'); SCORCH = fam(C + 'polished_cut_scorchia'); CDEEP = fam(C + 'polished_cut_deepslate'); LIME = fam(C + 'polished_cut_limestone')
+XCOP = fam(M + 'waxed_exposed_cut_copper'); CCOP = fam(M + 'waxed_cut_copper'); SPRUCE = fam(M + 'spruce_planks'); SAND = fam(M + 'smooth_sandstone'); MUD = fam(M + 'mud_bricks')
+IRON = C + 'industrial_iron_block'; WIRON = C + 'weathered_iron_block'; SHEET = D + 'industrial_iron_sheet_metal[axis=y]'
+BRASS = D + 'brass_sheet_metal[axis=y]'; COPPER = D + 'copper_sheet_metal[axis=y]'; BARS = D + 'industrial_iron_bars'; MESH = D + 'industrial_iron_mesh_fence'
+VTILE = fam(D + 'tiled_verdant_bricks'); VERD = fam(D + 'verdant_bricks'); DUSK = fam(D + 'dusk_bricks')
+SMOKE, AMBER, TINT = M + 'gray_stained_glass', M + 'brown_stained_glass', M + 'tinted_glass'
+
+
+def seat(c): return f'{C}{c}_seat'
+def trap(f, half='bottom', op='false'): return f'{D}industrial_iron_trapdoor[facing={f},half={half},open={op}]'
+def lamp(f, c='yellow'): return f'{D}{c}_industrial_iron_lamp[facing={f},lit=true,inverted=true]'
+def ladder(f): return f'{D}industrial_iron_ladder[facing={f}]'
+def stair(m, f, half='bottom'): return f'{m[1]}[facing={f},half={half}]'
+def slab(m, t='bottom'): return f'{m[2]}[type={t}]'
+
+
+class Ship(V):
+    def __init__(s, name, title, limit, entities=16):
+        super().__init__(); s.name, s.title, s.limit, s.entities = name, title, limit, entities
+        s.parts, s.stations, s.controls, s.mounts, s.walkways, s.gas = {}, [], [], [], [], {}
+        s.cuts, s.men = [], []
+    def station(s, role, x, y, z, colour): s.set(x, y, z, seat(colour)); s.stations.append((role, x, y, z))
+    def control(s, what, x, y, z):
+        """Free block for a steering wheel or a lever, over a brass plate."""
+        s.set(x, y - 1, z, BRASS); s.set(x, y, z, AIR); s.controls.append((what, x, y, z))
+    def mount(s, what, x, y, z): s.set(x, y, z, COPPER); s.mounts.append((what, x, y, z))
+    def walkway(s, name, x1, y, z1, x2, z2, need=3): s.walkways.append((name, (x1, y, z1, x2, z2), need))
+    def room(s, x1, y1, z1, x2, y2, z2): s.fill(x1, y1, z1, x2, y2, z2, AIR)
+    def light(s, x, y, z, f, c='yellow'): s.set(x, y, z, lamp(f, c))
+    def part(s, name, cells, joints):
+        """cells: {(x, y, z): state}, held by the joint blocks, which belong to the hull."""
+        s.b.update(cells); s.parts[name] = (set(cells), list(joints))
+    def pair(s, name, cells, joints):
+        """A part on the right side (x > 0) and its mirror image."""
+        s.part(name + '_right', cells, joints)
+        s.part(name + '_left', {(-x, y, z): flip(st) for (x, y, z), st in cells.items()}, [(-x, y, z) for x, y, z in joints])
+
+
+def hull(st):
+    """Faceted body from stations (z, half width, bottom, top, chamfer 1..2: 2 = square section, 1 = diamond)."""
+    st = np.array(sorted(st), float)
+    def f(X, Y, Z):
+        w, b, t, c = (np.interp(Z, st[:, 0], st[:, i]) for i in (1, 2, 3, 4))
+        ax = np.abs(X - .5); mid, h = (b + t) / 2, (t - b) / 2; ay = np.abs(Y - mid)
+        return np.maximum.reduce([ax - w, ay - h, (ax / w + ay / h - c) * np.minimum(w, h) / 1.414, st[0, 0] - Z, Z - st[-1, 0]])
+    return f
+
+
+def blade(x0, y0, z0, L, sweep, rise, mat, spar, wide=2.4, arm=5, along='x', tip=None):
+    """One long thin wing blade made of slabs, every block touching the next by a face. Dark leading edge, tapered tip.
+    along='z': folded, it runs to the back and `sweep` spreads it sideways."""
+    out = {}; prev = None
+    for i in range(L):
+        c = sweep * i; q = int(np.floor((y0 + rise * i) * 2 + 1e-6)); y, up = q // 2, q % 2
+        u = (i - arm) / max(1, L - arm - 1); w = 1 if u < 0 else wide * min(1, .5 + u * 1.6) * (1 if u < .75 else max(.35, (1 - u) / .25))
+        n = max(1, int(round(w))); lo = int(np.floor(c + .5)) + (sweep > 0 and n == 1 and u > .5); hi = lo + n - 1
+        if prev:
+            if lo > prev[1]: lo = prev[1]
+            if hi < prev[0]: hi = prev[0]
+        def put(k, yy, half, m):
+            p = (x0 + i, yy, z0 + k) if along == 'x' else (x0 + k, yy, z0 + i)
+            out[p] = slab(m, 'top' if half else 'bottom')
+        for k in range(lo, hi + 1): put(k, y, up, spar if u < 0 or k == lo and u < .9 else tip if tip and u > .8 else mat)
+        if prev and y != prev[2]: put(max(lo, prev[0]), prev[2], y > prev[2], spar)
+        prev = (lo, hi, y)
+    return out
+
+
+def ramp(v, x1, x2, y, z, mat, under, step=1):
+    """Stairs from the floor whose top block is at height y, first step at z, going down along +z (step=1) or -z to the ground."""
+    f = 'north' if step > 0 else 'south'; b = 'south' if step > 0 else 'north'
+    for i in range(y + 1):
+        for x in range(x1, x2 + 1):
+            v.set(x, y - i, z + step * i, stair(mat, f))
+            if y - i > 0: v.set(x, y - i - 1, z + step * i, stair(under, b, 'top'))
+
+
+def nose(v, z1, y1, frame):
+    """Faceted glazing of everything in front of z1 and from y1 up: dark panes between a middle bar, a ring and a chin."""
+    for (x, y, z), st in list(v.b.items()):
+        if z > z1 or y < y1 or st == AIR: continue
+        edge = z == z1 or x == 0 and y > y1 or any((x + a, y, z) not in v.b and (x + a, y - 1, z) not in v.b for a in (-1, 1)) and y == y1
+        if not edge: v.b[x, y, z] = TINT
+
+
+# ---------------------------------------------------------------- transport thopter: pilot, copilot, six passengers
+def transport():
+    v = Ship('block_thopter_transport', 'Transport ornithopter, crew of 8', 1500)
+    body = hull([(-13, 1.2, 2.8, 4.2, 1.5), (-11.4, 2.4, 2.0, 5.6, 1.5), (-9, 3.3, 1.4, 6.9, 1.55), (-6, 3.6, 1.0, 7.4, 1.6), (-2, 3.7, 1.0, 8.0, 1.6), (1, 3.4, 1.1, 8.0, 1.6), (2.2, 3.0, 5.0, 7.9, 1.6),
+                 (4.5, 1.9, 5.9, 7.9, 1.6), (9, 1.3, 6.2, 7.8, 1.7), (17, .7, 6.6, 7.6, 2)])
+    def skin(x, y, z):
+        if y <= 1: return SCORCH
+        if z >= 13 or z in (-7, 2): return DEEP
+        if y >= 7 and abs(x) <= 1 and -7 < z < 9: return DEEP                      # spine
+        return VTILE
+    v.sculpt(body, (-5, 0, -14, 5, 9, 17), skin, shell=.8, inside=AIR)
+    nose(v, -8, 3, VTILE)
+    # inside
+    v.fill(-3, 2, -7, 3, 2, 1, SHEET); v.fill(-2, 2, -10, 2, 2, -8, SHEET)
+    v.room(-2, 3, -7, 2, 5, 1); v.room(-1, 3, -10, 1, 5, -8)
+    v.room(-1, 3, 2, 1, 5, 6)
+    ramp(v, -1, 1, 2, 2, DEEP, SCORCH)
+    for x in (-2, 2):
+        for z, h in ((2, 5), (3, 3)): v.fill(x, 1, z, x, h, z, TUFF[0])
+        v.set(x, 4, 3, stair(TUFF, 'north')); v.set(x, 0, 3, SCORCH[0]); v.set(x, 0, 2, stair(SCORCH, 'south', 'top')); v.set(x, 1, 4, stair(SCORCH, 'north')); v.set(x, 0, 4, SCORCH[0])
+    v.station('pilot', -1, 3, -8, 'black'); v.station('copilot', 1, 3, -8, 'black')
+    v.control('steering wheel', -1, 3, -9); v.control('throttle levers', 1, 3, -9)
+    for i, z in enumerate((-5, -3, -1)):
+        for s in (-1, 1): v.station(f'passenger {2 * i + (s > 0) + 1}', 2 * s, 3, z, 'green')
+    for s in (-1, 1):
+        v.set(2 * s, 3, 1, M + 'barrel[facing=up]'); v.set(2 * s, 4, 1, M + 'barrel[facing=up]')
+        for z in (-4, 0): v.light(2 * s, 5, z, 'west' if s > 0 else 'east')
+    v.light(0, 5, -7, 'down')
+    v.walkway('cabin', -1, 3, -7, 1, 1)
+    # shoulders: a rounded hump that carries the four joints of each side
+    v.sculpt(mirror(ellipsoid(3.2, 6.6, -1.5, 2.2, 1.6, 5.6)), (-4, 4, -8, 4, 8, 4), lambda x, y, z: DEEP, keep=True)
+    for i, (z, sw, ri) in enumerate(((-5, -.34, .05), (-3, -.10, .02), (-1, .14, -.01), (1, .38, -.04))):
+        v.sym(4, 6, z, IRON)
+        v.pair(f'wing_{i + 1}', blade(5, 6.5, z, 16, sw, ri, CTUFF, SCORCH), [(4, 6, z)])
+    # engine pods under the wings: round intake in front, nozzle behind
+    v.sculpt(mirror(cyl('z', 5.1, 3.1, 1.45, -5, 3)), (-7, 1, -6, 7, 5, 4), lambda x, y, z: DEEP if z in (-5, 2) else TUFF, keep=True)
+    for s in (-1, 1):
+        v.set(5 * s, 3, -5, COPPER); v.mounts.append(('engine or propeller, front of the pod', 5 * s, 3, -5)); v.set(5 * s, 3, 2, COPPER); v.mounts.append(('engine or propeller, rear of the pod', 5 * s, 3, 2))
+    # insect legs: an oblique strut and a flat foot
+    for z, d in ((-6, -1), (1, 1)):
+        for x, y, zz, st in ((4, 1, z, slab(SCORCH)), (5, 1, z, slab(SCORCH)), (5, 0, z, SCORCH[0]), (5, 0, z + d, stair(SCORCH, 'north' if d > 0 else 'south')), (5, 0, z - d, slab(SCORCH)), (3, 1, z, SCORCH[0]), (4, 0, z, stair(SCORCH, 'east', 'top')), (6, 0, z, stair(SCORCH, 'west'))): v.sym(x, y, zz, st)
+    # tail fins
+    for z, w in ((14, 1), (15, 2), (16, 3)):
+        for x in range(1, w + 1): v.sym(x, 7, z, slab(DEEP))
+    v.set(0, 8, 15, stair(DEEP, 'south')); v.set(0, 8, 16, DEEP[0]); v.set(0, 6, 16, stair(DEEP, 'south', 'top')); v.set(0, 9, 16, stair(DEEP, 'south'))
+    v.men = [(-3, 0, -11), (0, 3, -4)]
+    v.cuts = [('cut along the middle', 'side', 'x>-1'), ('cabin from above, roof off', '20,62', 'y<5'), ('cross-section at the seats', 'front', 'z>-4'), ('rear ramp', '160,12', '')]
+    return v
+
+
+# ---------------------------------------------------------------- carryall: two pilots, two hook operators, two passengers
+HOOKS = [(x, z) for x in (-9, 9) for z in (-9, 9)]      # the harvester has its lifting lugs at the same places
+
+
+def carryall():
+    v = Ship('block_carryall', 'Carryall, crew of 6', 6000, 24)
+    # wide flat dish with cut corners, thin edge, belly in a tapered cone
+    ax, az = (lambda X: np.abs(X - .5)), (lambda Z: np.abs(Z - .5))
+    plan = lambda e: lambda X, Y, Z: np.maximum.reduce([ax(X) - 20.4 + e, az(Z) - 15.4 + e, (ax(X) + az(Z) - 28.5 + e * 1.4) / 1.414])
+    def dish(X, Y, Z):
+        r = np.maximum.reduce([ax(X) / 20.4, az(Z) / 15.4, (ax(X) + az(Z)) / 28.5])
+        top = np.interp(r, [0, .32, .42, .62, .9, 1], [12, 12, 11, 11, 9, 8.5]); bot = np.interp(r, [0, .55, .92, 1], [5, 5, 7, 7.5])
+        return np.maximum.reduce([plan(0)(X, Y, Z), (Y - top) * .8, (bot - Y) * .8])
+    def skin(x, y, z):
+        r = max(abs(x) / 20.4, abs(z) / 15.4, (abs(x) + abs(z)) / 28.5)
+        if r > .94: return SCORIA if y >= 8 else SCORCH
+        if y <= 6: return SCORCH
+        if .60 < r < .66: return SCORCH                                            # ring where the slope starts
+        if r > .66 and (x == 0 or abs(x) % 7 == 0 and abs(z) > abs(x) * .75 or abs(z) % 6 == 0 and abs(z) <= abs(x) * .75): return SCORCH   # ribs
+        return SCORIA if r > .66 else CDEEP
+    v.sculpt(dish, (-21, 4, -16, 21, 12, 16), skin, shell=.9, inside=AIR)
+    return v
+
+
+SHIPS = {'block_thopter_transport': transport, 'block_carryall': carryall}
+
+
+def main():
+    a = argparse.ArgumentParser(); a.add_argument('-o', default='server/kubejs/data/dune/structure'); a.add_argument('--sheets'); a.add_argument('names', nargs='*'); a = a.parse_args()
+    structlib.OUT = a.o; bad = 0
+    for name in a.names or SHIPS:
+        v = SHIPS[name](); v.b = {k: st for k, st in v.b.items() if st != AIR}; connect(v.b)
+        err, f = ship_check.check(v, v.limit, v.entities)
+        for what, x, y, z in v.mounts:
+            if 'copper_sheet_metal' not in v.b.get((x, y, z), ''): err.append(f'mount {what}: no copper plate at {(x, y, z)}')
+        o = f['min']; nbt = lambda p: tuple(int(q - w) for q, w in zip(p, o))
+        print(f"{name}: {'x'.join(map(str, f['size']))} (x, y, z), {f['blocks']} blocks, {f['kinds']} kinds, mass {f['mass']:.0f} kpg, {f['entities']} block entities, {f['lamps']} lamps, headroom {f['headroom']}")
+        print('  parts ' + ', '.join(f'{n} {q}' for n, q in f['parts'].items()))
+        for title, l in (('seats', v.stations), ('controls', v.controls), ('mounts', v.mounts)): print(f'  {title} (nbt) ' + ', '.join(f'{w} {nbt(p)}' for w, *p in l))
+        for e in err: print('  ERROR', e)
+        bad += bool(err)
+        if err and not a.sheets: continue
+        if err: structlib.OUT = a.sheets        # a ship with errors is only written next to its sheet, to look at it
+        v.save(name); path = f'{structlib.OUT}/{name}.nbt'; structlib.OUT = a.o
+        if a.sheets:
+            import ship_render
+            def cut(s): return tuple(f'{c[:2]}{int(c[2:]) - o["xyz".index(c[0])]}' for c in s.split())
+            ship_render.sheet(path, f'{a.sheets}/{name}.jpg', v.title + f"   {f['size'][0]} x {f['size'][1]} x {f['size'][2]}, {f['blocks']} blocks", [nbt(m) for m in v.men], [(t, w, cut(c)) for t, w, c in v.cuts])
+    sys.exit(bad > 0)
+
+
+if __name__ == '__main__': main()
