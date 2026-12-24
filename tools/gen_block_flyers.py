@@ -325,7 +325,173 @@ def assault():
     return v
 
 
-SHIPS = {'block_thopter_transport': transport, 'block_carryall': carryall, 'block_thopter_scout': scout, 'block_thopter_assault': assault}
+# ---------------------------------------------------------------- harvester: chief, driver, spotter, two workers
+def track(zc, profile, x1, x2, wheels):
+    """Track unit on the right side: side profile = half length of each layer; dark belt all around, plates set back, wheels on the outside."""
+    out = {}; ins = lambda y, z: 0 <= y < len(profile) and abs(z - zc) <= profile[y]
+    for y, h in enumerate(profile):
+        for z in range(zc - h, zc + h + 1):
+            belt = not all(ins(y + a, z + c) for a, c in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            for x in range(x1, x2 + 1):
+                if belt: out[x, y, z] = (BLACK if (z + y) % 2 else SCORCH)[0]
+                elif x in (x1 + 1, x2 - 1): out[x, y, z] = SCORIA[0]
+    for dz, y, r in wheels:
+        for a in range(-r, r + 1):
+            for c in range(-r, r + 1):
+                if r > 1 and abs(a) == abs(c) == r: continue
+                for x in (x1, x2): out[x, y + a, zc + dz + c] = IRON if a == c == 0 else CDEEP[0]
+    return out
+
+
+def harvester():
+    v = Ship('block_harvester', 'Spice harvester, crew of 5', 9000, 40)
+    ax = lambda X: np.abs(X - .5)
+    # lower hull between the tracks, wide slab on top of it with a sloped front
+    low = lambda X, Y, Z: np.maximum.reduce([ax(X) - 7.5, 3 - Y, Y - 8, -22 - Z, Z - 23])
+    v.sculpt(low, (-8, 3, -23, 8, 8, 23), lambda x, y, z: SCORCH if y <= 3 or z % 6 == 0 else CDEEP, shell=.9, inside=AIR)
+    slab_ = lambda X, Y, Z: np.maximum.reduce([ax(X) - 11.5, 8 - Y, Y - 14, (ax(X) + Y - 23.4) / 1.414, (-(Z + 26.5) * 6 + (Y - 8) * 5) / 7.8, (ax(X) - Z - 35) / 1.414, ((Z - 25) * 6 + (Y - 8) * 3) / 6.7])
+    rib = lambda z: z % 6 == 3
+    def skin(x, y, z):
+        if y == 8: return SCORCH
+        if z >= -20 and rib(z) and (abs(x) >= 8 or y < 13): return SCORCH
+        if y >= 13 and abs(x) <= 3: return CDEEP
+        return SCORIA if y == 9 else DRIP
+    v.sculpt(slab_, (-13, 8, -28, 13, 14, 26), skin, shell=.9, inside=AIR)
+    # window bays of the bridge, in dark frames
+    for (x, y, z), st in list(v.b.items()):
+        if st == AIR or z > -20 or not 10 <= y <= 12 or abs(x) > 9: continue
+        v.b[x, y, z] = SCORCH[0] if x in (0, 5, -5, 9, -9) else TINT
+    # raised spine and the lifting frame: arms run from the middle to the four lugs
+    v.fill(-2, 14, -10, 2, 14, 8, CDEEP[0])
+    for z in range(-10, 9): v.sym(3, 14, z, stair(SCORCH, 'west'))
+    for s in (-1, 1):
+        for i in range(3, 10):
+            v.sym(i, 14, s * i, SCORCH[0]); v.sym(i, 14, s * (i - 1), SCORCH[0]); v.sym(i, 14, s * (i + 1), slab(SCORCH))
+    for x, z in HOOKS:
+        v.set(x, 14, z, IRON); v.set(x, 15, z, slab(CCOP))
+        for a, f in ((1, 'west'), (-1, 'east')): v.set(x + a, 14, z, stair(CCOP, f))
+        v.lugs = getattr(v, 'lugs', []) + [(x, 15, z)]
+    # tracks
+    prof = [7, 8, 8, 7, 6, 5, 4]
+    for n, zc in (('front', -13), ('rear', 13)):
+        for dz in (-3, 3): v.sym(8, 3, zc + dz, IRON)
+        v.pair(f'track_{n}', track(zc, prof, 9, 13, ((-4, 3, 2), (0, 3, 0), (4, 3, 2)) ) | {(9, 3, zc + d): IRON for d in (-3, -2, -1, 1, 2, 3)}, [(8, 3, zc - 3), (8, 3, zc + 3)])
+    # intake: scoop with cheeks, toothed drum, grid in the mouth
+    for i in range(4):
+        for x in range(-7, 8):
+            v.set(x, i, -26 + i, stair(BLACK, 'south'))
+            if i: v.set(x, i - 1, -26 + i, stair(BLACK, 'north', 'top'))
+    for x in range(-8, 9, 2): v.set(x, 0, -27, slab(SCORCH))
+    for x in (-8, 8):
+        for z in range(-26, -21): v.fill(x, max(0, z + 23), z, x, 6 if z > -26 else 5, z, SCORIA[0] if z % 2 else SCORCH[0])
+        v.fill(x, 4, -27, x, 5, -27, SCORIA[0])
+    v.fill(-6, 4, -22, 6, 6, -22, BARS)
+    drum = {}
+    for x in range(-7, 8):
+        for y, z in ((4, -26), (5, -26), (4, -25), (5, -25)): drum[x, y, z] = SCORCH[0] if x % 2 else IRON
+        if x % 2 and abs(x) < 7:
+            for y, z, st in ((6, -25, slab(BLACK)), (5, -27, stair(BLACK, 'south')), (4, -27, stair(BLACK, 'south', 'top')), (6, -26, slab(BLACK))): drum[x, y, z] = st
+    v.part('intake_drum', drum, [(s * 8, y, z) for s in (-1, 1) for y in (4, 5) for z in (-27, -26, -25)])
+    # --- lower deck, floor y=3: intake hall | spice hold | refinery | rear ramp
+    v.fill(-6, 3, -21, 6, 3, 22, SHEET); v.room(-6, 4, -21, 6, 7, 21)
+    for z in (-8, 8):
+        v.fill(-6, 4, z, 6, 7, z, SCORIA[0]); v.room(-1, 4, z, 1, 6, z)
+        for x in (-2, 2): v.fill(x, 4, z, x, 7, z, SCORCH[0])
+    v.room(-2, 4, 22, 2, 6, 23); v.fill(-2, 3, 22, 2, 3, 22, SHEET)
+    for x in (-3, 3):
+        for i in range(4): v.fill(x, max(0, 2 - i), 23 + i, x, 5 - i, 23 + i, SCORCH[0])
+    ramp(v, -2, 2, 3, 23, CDEEP, SCORCH)
+    # hold: bins on both sides with spice behind low walls
+    spice = (M + 'orange_terracotta', C + 'cut_ochrum_stairs', C + 'cut_ochrum_slab')
+    for s in (-1, 1):
+        for z in range(-7, 8):
+            if z in (-7, -3, 3, 7): v.fill(5 * s, 4, z, 6 * s, 6, z, SCORIA[0]); continue
+            if abs(z) < 3: v.set(5 * s, 4, z, MESH); v.set(6 * s, 4, z, M + 'barrel[facing=up]') if z in (-1, 1) else None; v.set(5 * s, 4, z, M + 'barrel[facing=up]') if z in (-1, 1) else v.set(5 * s, 4, z, AIR); continue
+            v.set(6 * s, 4, z, spice[0]); v.set(5 * s, 4, z, MESH); v.set(6 * s, 5, z, slab(spice))
+    # --- main deck, floor y=8
+    v.fill(-10, 8, -23, 10, 8, 22, SHEET)
+    for (x, y, z), st in list(v.b.items()):
+        if y == 8 and st == SHEET and (x, 9, z) in v.b and v.b[x, 9, z] != AIR: v.b[x, y, z] = SCORCH[0]
+    inside = lambda x, z: v.b.get((x, 9, z)) == AIR
+    for z in (-11, 10):
+        for x in range(-10, 11):
+            for y in range(9, 13):
+                if v.b.get((x, y, z)) == AIR and not (abs(x) <= 1 and y < 12): v.set(x, y, z, SCORCH[0] if abs(x) == 2 else SCORIA[0])
+    # opening over the hold with rails
+    v.room(-3, 8, -4, 3, 8, 4)
+    for i in range(-4, 5):
+        for z in (-5, 5): v.set(i, 9, z, MESH)
+    for z in range(-5, 6): v.sym(4, 9, z, MESH)
+    for x in range(-3, 4): v.set(x, 13, 0, IRON)
+    v.mount('hoist over the hold', 0, 13, 0)
+    # stairs refinery -> main deck, along the left wall
+    for i in range(5):
+        for x in (-6, -5):
+            v.set(x, 4 + i, 18 - i, stair(CDEEP, 'north'))
+            if i: v.fill(x, 4, 18 - i, x, 3 + i, 18 - i, SCORIA[0])
+    v.room(-6, 8, 15, -5, 8, 18)
+    for z in range(14, 20): v.set(-4, 9, z, MESH); v.set(-7, 9, z, MESH)
+    for x in (-6, -5): v.set(x, 9, 19, MESH)
+    v.fill(-4, 4, 14, -4, 7, 16, SCORIA[0]); v.fill(-4, 4, 17, -4, 6, 17, SCORCH[0])
+    # ladder intake hall -> bridge
+    for y in range(4, 9): v.set(6, y, -13, ladder('west'))
+    # --- bridge
+    v.station('driver', 0, 9, -21, 'black'); v.control('steering wheel', 0, 9, -22)
+    v.station('chief', -4, 9, -17, 'red'); v.control('drive and intake levers', -4, 9, -18)
+    # spotter's cupola on the roof, reached by the ladder on the bulkhead
+    v.sculpt(hull([(-18.4, 2.0, 11, 17.0, 1.6), (-17, 3.4, 11, 18, 1.6), (-12.5, 3.4, 11, 18, 1.6), (-10.6, 2.6, 11, 17.4, 1.6)]), (-5, 14, -19, 5, 18, -10), lambda x, y, z: SCORCH if y >= 17 else SCORIA, shell=.8, inside=AIR)
+    for (x, y, z), st in list(v.b.items()):
+        if y in (15, 16) and -19 <= z <= -11 and abs(x) <= 5 and st != AIR and (x, y) != (0, 16): v.b[x, y, z] = TINT if x != 0 and (abs(z + 14.5) > 1 or abs(x) < 3) else SCORCH[0]
+    v.room(-2, 14, -16, 2, 16, -12)
+    for y in range(9, 14): v.set(2, y, -12, ladder('north'))
+    v.station('spotter', 0, 14, -15, 'yellow'); v.control('signal lever, spotter control', 0, 14, -16)
+    # --- lower stations
+    v.station('worker, intake', -4, 4, -19, 'orange'); v.control('drum lever', -4, 4, -20)
+    v.station('worker, refinery', 4, 4, 12, 'orange'); v.control('refinery valves', 4, 4, 11)
+    for z in (15, 16, 18, 19): v.fill(5, 4, z, 6, 6, z, CCOP[0])
+    for z in (15, 18): v.set(4, 5, z, IRON); v.set(4, 4, z, C + 'metal_girder[x=false,z=false,top=true,bottom=true]')
+    v.fill(5, 4, 17, 6, 7, 17, SCORCH[0]); v.fill(5, 7, 15, 6, 7, 19, IRON)
+    for z in (-19, -16): v.fill(5, 4, z, 6, 5, z + 1, IRON)
+    # --- main deck furniture: crew left, workshop right, engine room at the rear
+    for z in (-8, -5): v.set(-10, 9, z, M + 'brown_bed[facing=west,part=head]'); v.set(-9, 9, z, M + 'brown_bed[facing=west,part=foot]')
+    v.set(-10, 9, 4, M + 'crafting_table'); v.set(-10, 9, 6, M + 'smoker[facing=east,lit=false]'); v.set(-10, 9, 7, M + 'barrel[facing=up]')
+    for z in (-8, -7, 6, 7): v.set(10, 9, z, M + 'barrel[facing=west]'); v.set(10, 10, z, M + 'barrel[facing=west]')
+    v.fill(3, 9, 14, 8, 10, 19, SCORIA[0]); v.fill(4, 11, 15, 7, 11, 18, CDEEP[0]); v.mount('engine', 5, 11, 16); v.mount('engine', 5, 11, 18)
+    # doors to the side walks, over the tracks
+    for s in (-1, 1):
+        v.room(11 * s, 9, 0, 11 * s, 10, 0); v.set(11 * s, 8, 0, SHEET); v.set(11 * s, 11, 0, SCORCH[0])
+        for z in range(-14, 15):
+            for x in (12, 13): v.set(x * s, 8, z, D + 'industrial_iron_catwalk')
+            v.set(13 * s, 9, z, MESH)
+        for z in (-14, 14): v.set(12 * s, 9, z, MESH)
+    # exhaust stacks and mast
+    v.sculpt(mirror(cyl('y', 8.5, 20.0, 1.6, 12, 20)), (-11, 13, 17, 11, 20, 22), lambda x, y, z: BLACK if y in (16, 19) else SCORIA)
+    for y in range(14, 19): v.set(-8, y, -18, M + 'lightning_rod[facing=up]')
+    for x, y, z, f in ((-5, 7, -21, 'south'), (5, 7, -21, 'south'), (-4, 6, -9, 'north'), (4, 6, -9, 'north'), (-4, 6, -7, 'south'), (4, 6, -7, 'south'), (-4, 6, 7, 'north'), (4, 6, 7, 'north'), (-4, 6, 9, 'south'), (4, 6, 9, 'south'), (-4, 6, 21, 'north'), (4, 6, 21, 'north'), (-6, 6, -15, 'east'), (6, 6, -15, 'west'), (-4, 6, -3, 'east'), (4, 6, -3, 'west'), (-4, 6, 3, 'east'), (4, 6, 3, 'west'),
+                       (-6, 11, -12, 'north'), (6, 11, -12, 'north'), (-10, 11, -9, 'east'), (10, 11, -9, 'west'), (-10, 11, -1, 'east'), (10, 11, -1, 'west'), (-10, 11, 5, 'east'), (10, 11, 5, 'west'), (-3, 11, 11, 'south'), (3, 11, 11, 'south'), (-10, 11, 16, 'east'), (10, 11, 16, 'west'), (-10, 11, -17, 'east'), (10, 11, -17, 'west')): v.light(x, y, z, f)
+    for x, y, z in ((0, 7, -16), (0, 7, 15), (0, 12, -18), (0, 12, -8), (0, 12, 7), (0, 12, 16), (-7, 12, 0), (7, 12, 0)): v.light(x, y, z, 'down')
+    v.light(-2, 16, -12, 'north', 'red')
+    v.walkway('intake hall', -3, 4, -18, 3, -10, 4); v.walkway('hold', -3, 4, -6, 3, 6, 4); v.walkway('refinery', -3, 4, 10, 2, 21, 4); v.walkway('bridge', -7, 9, -16, 1, -13); v.walkway('crew quarters', -8, 9, -3, -6, 8)
+    v.walkway('workshop', 6, 9, -8, 8, 8); v.walkway('engine room', -3, 9, 12, 1, 20); v.walkway('left side walk', -12, 9, -13, -12, 13); v.walkway('right side walk', 12, 9, -13, 12, 13); v.walkway('cupola', -1, 14, -14, 1, -13)
+    v.men = [(-16, 0, -20), (0, 4, 0), (-3, 9, 13)]
+    v.cuts = [('cut along the middle', 'side', 'x>-1'), ('main deck from above, roof off', '20,62', 'y<12'), ('lower deck from above', '20,62', 'y<7'), ('cross-section at the hold', 'front', 'z>-1'), ('from the rear, low', '155,-12', '')]
+    return v
+
+
+SHIPS = {'block_thopter_transport': transport, 'block_carryall': carryall, 'block_thopter_scout': scout, 'block_thopter_assault': assault,
+         'block_harvester': harvester}
+
+
+def fit():
+    """The carryall lowered on the harvester: every hook on its lug, no block in the place of another. Returns the errors."""
+    a, h = carryall(), harvester(); err = []; full = lambda v: {k for k, st in v.b.items() if st != AIR}
+    hooks = {(x, z): min(y for x2, y, z2 in full(a) if (x2, z2) == (x, z)) for x, z in HOOKS}; lugs = {(x, z): y for x, y, z in h.lugs}
+    if set(hooks) != set(lugs): return [f'hooks at {sorted(hooks)}, lugs at {sorted(lugs)}']
+    lift = {lugs[k] - hooks[k] for k in hooks}        # a hook ends in an upper slab, a lug in a lower one: they share one block layer
+    if len(lift) > 1: return [f'hooks and lugs at different heights {lift}']
+    up = lift.pop(); hit = {(x, y + up, z) for x, y, z in full(a)} & full(h) - set(h.lugs)
+    if hit: err.append(f'the carryall runs into the harvester at {sorted(hit)[:6]} ({len(hit)} blocks)')
+    return err
 
 
 def main():
@@ -336,6 +502,7 @@ def main():
         err, f = ship_check.check(v, v.limit, v.entities)
         for what, x, y, z in v.mounts:
             if 'copper_sheet_metal' not in v.b.get((x, y, z), ''): err.append(f'mount {what}: no copper plate at {(x, y, z)}')
+        if name in ('block_harvester', 'block_carryall'): err += fit()
         o = f['min']; nbt = lambda p: tuple(int(q - w) for q, w in zip(p, o))
         print(f"{name}: {'x'.join(map(str, f['size']))} (x, y, z), {f['blocks']} blocks, {f['kinds']} kinds, mass {f['mass']:.0f} kpg, {f['entities']} block entities, {f['lamps']} lamps, headroom {f['headroom']}")
         print('  parts ' + ', '.join(f'{n} {q}' for n, q in f['parts'].items()))

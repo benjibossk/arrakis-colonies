@@ -113,6 +113,9 @@ class Walk:
     def clear(s, i, j, k, h=4): return i >= 0 and k >= 0 and i + 2 <= s.n[0] and k + 2 <= s.n[2] and not s.occ[i:i + 2, j:j + h, k:k + 2].any()
     def stand(s, i, j, k): return j == 0 or s.occ[i:i + 2, j - 1, k:k + 2].any()
     def ladder(s, i, j, k): return i % 2 == 0 and k % 2 == 0 and ((i // 2, j // 2, k // 2) in s.lad or (i // 2, (j - 1) // 2, k // 2) in s.lad)
+    def rung(s, i, y, k):
+        """Letting go of a ladder is a choice, not a fall, when the same ladder also goes down to that floor."""
+        return s.ladder(i, y, k)
     def flood(s):
         q = deque([(0, 0, 0)]); seen = {(0, 0, 0)}
         def go(t):
@@ -131,7 +134,7 @@ class Walk:
                     continue
                 y = j
                 while not s.stand(a, y, c) and not s.ladder(a, y, c): y -= 1
-                if j - y >= 4: s.falls.append((s.world(i, j, k), (j - y) / 2)); continue
+                if j - y >= 4 and not (lad and j - y <= 8 and s.rung(i, y, k)): s.falls.append((s.world(i, j, k), (j - y) / 2)); continue
                 go((a, y, c))
         return seen
     def world(s, i, j, k): return (float(i / 2 + s.o[0]), float(j / 2 + s.o[1]), float(k / 2 + s.o[2]))
