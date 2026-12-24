@@ -10,7 +10,8 @@ Checked on 2026-12-22, for issue #28. Question: does anything we publish come fr
 
 | Structures | Script | Compared with the shipped file |
 |---|---|---|
-| `sietch` | `tools/place_sietch.py` | redrawn 2026-12-24 from the films |
+| `sietch` | `tools/place_sietch.py` | redrawn 2026-12-24 from the films; inside retouched the same day (nested round openings, light wells, pierced walls, carved benches, rugs) |
+| `fremen_home_enfilade`, `fremen_home_dome` | `tools/place_fremen_homes.py` | new 2026-12-24: house pieces of the Fremen village pool (`tools/gen_fremen_village.py`) |
 | `arrakeen` | `tools/place_arrakeen.py` | redrawn 2026-12-24 from the films |
 | `carthag`, `harkonnen_fort`, `harkonnen_bunker`, `harkonnen_watchtower` | `tools/place_harkonnen.py` | redrawn 2026-12-24 from the films |
 | `giedi_factory`, `giedi_arena` | `tools/place_giedi.py` | redrawn / new 2026-12-24 |
