@@ -3,6 +3,7 @@
     dune:block_harkonnen_transport   troop transport of House Harkonnen, a dark egg split along its back
     dune:block_escape_pod             escape pod of five seats, open on the sand
     dune:block_worm_tractor           worm-catcher tractor, a winch tower between two claws
+    dune:block_irulan_ship            Princess Irulan's ship
 
 Pictures are private references, only the shapes are described: docs/ships/BLOCK_HULLS.md says what comes from them and what is made up.
 Same conventions, helpers, checks and options as gen_block_flyers.py (brass = control, copper = engine mount, front = north, -z).
@@ -240,5 +241,79 @@ def worm_tractor():
     return v
 
 
-flyers.SHIPS = SHIPS = {'block_harkonnen_transport': harkonnen_transport, 'block_escape_pod': escape_pod, 'block_worm_tractor': worm_tractor}
+def irulan_ship():
+    v = Ship('block_irulan_ship', "Princess Irulan's ship, 2 crew and 6 guests", 3900, 24)
+    ax = lambda X: np.abs(X - .5)
+    zs = [-20, -13, -6, 8, 16, 27]
+    W = lambda Z: np.interp(Z, zs, [3.0, 6.2, 7.7, 7.7, 6.0, 2.8]); B = lambda Z: np.interp(Z, zs, [9.4, 6.0, 1.0, 1.0, 5.2, 9.2]); T = lambda Z: np.interp(Z, zs, [12.2, 13.2, 13.6, 13.6, 12.9, 11.8])
+    def wedge(X, Y, Z):
+        a, w, b, t = ax(X), W(Z), B(Z), T(Z)
+        return np.maximum.reduce([a - w, b - Y, Y - t, (a + Y - (w + t - 2.4)) / 1.414, (a - .56 * w - .5 * (Y - b)) / 1.12, -20 - Z, Z - 27, (a - Z - 22.6) / 1.414])
+    def skin(x, y, z):
+        u = (z + y + 40) % 11; low = B(z + .5) + 1.2
+        if y >= 12: return CTUFF if abs(x) in (3,) or (z + 40) % 9 == 0 and abs(x) < 4 else LIME
+        if y in (9,): return TUFF if (z + 40) % 9 < 6 else SCORCH                 # belt under the roof
+        if y < low and z < -5: return SCORCH if (x + z) % 3 else TUFF             # dark mouth under the nose
+        if y < 2: return SCORCH
+        if y < 9 and u in (0, 2): return SCORCH if u == 0 else CTUFF              # raked double seams
+        if y < 9 and y == int(low) + 1: return CTUFF
+        return LIME if (z + y) // 11 % 3 != 1 or y > 9 else ANDE
+    v.sculpt(wedge, (-9, 1, -20, 9, 14, 27), skin, shell=.95, inside=AIR)
+    inner = lambda y: [(x, z) for (x, q, z), st in v.b.items() if q == y and st == AIR]
+    v.fill(-2, 0, -4, 2, 0, 7, SCORCH[0])                                         # keel plate on the ground
+    # upper deck floor y=8, hall floor y=2
+    for x, z in inner(8): v.set(x, 8, z, SPRUCE[0] if abs(x) < 3 and z > -13 else SHEET)
+    for x, z in inner(2): v.set(x, 2, z, ANDE[0] if x % 2 else CTUFF[0])
+    # --- the mouth: a tall opening under the nose, white columns, pleated walls, wide ramp
+    v.fill(-2, 3, -11, 2, 6, -5, AIR); v.fill(-2, 2, -11, 2, 2, -6, AIR); v.fill(-2, 2, -5, 2, 2, -5, CTUFF[0])
+    ramp(v, -2, 2, 2, -6, ANDE, CTUFF, -1)
+    for i in range(3): v.fill(-3, 0, -6 - i, -3, 2 - i, -6 - i, LIME[0]); v.fill(3, 0, -6 - i, 3, 2 - i, -6 - i, LIME[0]); v.sym(3, 3 - i, -6 - i, stair(LIME, 'south'))
+    for y in range(2, 7): v.sym(3, y, -5, M + 'quartz_pillar[axis=y]')
+    v.fill(-3, 7, -5, 3, 7, -5, LIME[0])
+    # raked struts from the flanks of the keel to the ground, ahead of the ramp
+    for i in range(6): v.fill(5 + i // 4, 5 - i, -8 - i // 2, 6 + i // 4, 5 - i, -7 - i // 2, LIME[0] if i < 5 else SCORCH[0]); v.fill(-6 - i // 4, 5 - i, -8 - i // 2, -5 - i // 4, 5 - i, -7 - i // 2, LIME[0] if i < 5 else SCORCH[0])
+    for z in range(-4, 4):
+        for y in range(3, 8):
+            for s in (-1, 1):
+                x = next((x for x in range(1, 8) if v.b.get((x * s, y, z), AIR) != AIR), None)
+                if x and y < 7: v.set((x - 1) * s, y, z, (stair(('', M + 'quartz_stairs', M + 'quartz_slab'), 'east' if s > 0 else 'west') if y % 2 else M + 'white_wool') if z % 4 else M + 'quartz_pillar[axis=y]')
+    # closed stairwell to the upper deck
+    v.fill(-2, 3, 4, -2, 7, 9, LIME[0]); v.fill(2, 3, 4, 2, 7, 9, LIME[0])
+    v.fill(-1, 8, 5, 1, 8, 8, AIR)
+    for i in range(6):
+        v.fill(-1, 3 + i, 4 + i, 1, 3 + i, 4 + i, stair(ANDE, 'south')); v.fill(-1, 2, 4 + i, 1, 2 + i, 4 + i, CTUFF[0]) if i < 5 else None
+    for z in range(4, 9): v.sym(2, 9, z, BARS)
+    v.fill(-1, 9, 4, 1, 9, 4, BARS)
+    # --- cockpit, bulkheads, windows
+    wall(v, -13, 9, 12, LIME, CCOP); wall(v, 11, 9, 12, LIME, CCOP)
+    for (x, y, z), st in list(v.b.items()):
+        if st == AIR or y not in (10, 11): continue
+        if z < -17 and x: v.b[x, y, z] = TINT
+        elif z == -17 and abs(x) > 2 and y == 10: v.b[x, y, z] = CCOP[0]
+        elif abs(x) > 3 and z in (-15, -14, -10, -9, -8, -4, -3, -2) and v.b.get((x - (1 if x > 0 else -1), y, z)) == AIR: v.b[x, y, z] = SMOKE
+    v.station('pilot', -1, 9, -15, 'white'); v.control('steering wheel', -1, 9, -16)
+    v.station('copilot', 1, 9, -15, 'white'); v.control('throttle lever', 1, 9, -16)
+    # salon: four guests round two low tables, the writing desk and the books
+    for s, n in ((-1, 'left'), (1, 'right')):
+        v.station(f'guest, front {n}', 4 * s, 9, -10, 'blue'); v.station(f'guest, rear {n}', 4 * s, 9, -8, 'blue'); v.set(4 * s, 9, -9, slab(LIME, 'top'))
+        v.station(f'attendant, {n}', 2 * s, 3, 3, 'gray')
+        for z in (-1, 0, 1): v.set(5 * s, 9, z, M + 'bookshelf'); v.set(5 * s, 10, z, M + 'bookshelf')
+        v.set(5 * s, 9, 3, M + 'barrel[facing=up]')
+    v.set(-4, 9, -4, SPRUCE[0]); v.set(-4, 9, -3, M + 'lectern[facing=east]'); v.set(4, 9, -4, SPRUCE[0]); v.set(4, 9, -3, M + 'cartography_table')
+    # Irulan's cabin: bed, chest, screens; the two drives are behind it
+    v.set(-3, 9, 14, M + 'light_blue_bed[facing=south,part=foot]'); v.set(-3, 9, 15, M + 'light_blue_bed[facing=south,part=head]')
+    v.set(3, 9, 15, M + 'barrel[facing=up]'); v.set(3, 9, 14, M + 'bookshelf'); v.set(3, 9, 13, M + 'bookshelf')
+    v.mount('main drive, left', -2, 9, 18); v.mount('main drive, right', 2, 9, 18)
+    # tail: two dark drive mouths
+    for (x, y, z), st in list(v.b.items()):
+        if st != AIR and z == 26 and y in (10, 11): v.b[x, y, z] = BLACK[0]
+    for x, y, z, f in ((-2, 11, -14, 'down'), (2, 11, -14, 'down'), (-2, 12, -9, 'down'), (2, 12, -9, 'down'), (-3, 12, -1, 'down'), (3, 12, -1, 'down'), (0, 12, 7, 'down'), (0, 11, 14, 'down'), (0, 7, -3, 'down'), (0, 7, 1, 'down')): v.light(x, y, z, f)
+    v.walkway('hall', -1, 3, -4, 1, 2); v.walkway('salon', -2, 9, -11, 2, 2, 3); v.walkway('cabin', -1, 9, 12, 1, 15, 2)
+    lighten(v)
+    v.men = [(-4, 0, -12), (0, 3, -2), (1, 9, -5)]
+    v.cuts = [('cut along the middle', 'side', 'x>-1'), ('hall from above', '20,62', 'y<7'), ('upper deck from above', '20,62', 'y<12'), ('from below', '30,-25', '')]
+    return v
+
+
+flyers.SHIPS = SHIPS = {'block_harkonnen_transport': harkonnen_transport, 'block_escape_pod': escape_pod, 'block_worm_tractor': worm_tractor, 'block_irulan_ship': irulan_ship}
 if __name__ == '__main__': flyers.main()
