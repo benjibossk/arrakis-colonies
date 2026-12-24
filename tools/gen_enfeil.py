@@ -2,7 +2,8 @@
 
 No picture of the tower is public. Confirmed: a giant black oval monolith that comes out of the ground, floats, and carries
 several levels of automatic guns; beach turrets that sink; black beach under rain. The rest is ours (docs/ENFEIL.md, section 1).
-Not in the worldgen: the four pieces only appear when a script or an operator places them.
+The worldgen puts the first three together once in the world of Enfeil (gen_structures.py); a script lays them again for each battle.
+Their jigsaw blocks lie at the bottom of the foundations: `place template` leaves them there, nobody sees them.
 Coordinates: x = 0 is the middle, the attack comes from the south (+z), y = 0 the top of the sand, people stand at y = 1,
 foundations down to y = -7 (ground level 8 in the file). The pieces share their width and their ground, so they join edge to edge.
 Markers carry `dune_enfeil`, never `dune_spawn`: dune_camps.js would fill or delete those.
@@ -17,6 +18,9 @@ CONC, DEEP, BASALT, ROCK, SAND = M + 'black_concrete', M + 'deepslate', M + 'smo
 IRON, BARS, CHAIN = 'create:industrial_iron_block', 'createdeco:industrial_iron_bars', M + 'chain[axis=y]'
 SEA, GLASS, WATER, MAGMA = M + 'sea_lantern', M + 'light_blue_stained_glass', M + 'water[level=0]', M + 'magma_block'
 HALF, LOW, TOP = 36, -7, 0
+# piece: [(face, z in the file, its name, the piece it joins)]
+JOINTS = {'enfeil_okimora': [('south', 71, 'tower', 'trenches')], 'enfeil_trenches': [('north', 0, 'trenches', 'tower'), ('south', 55, 'trenches', 'landing')],
+          'enfeil_landing': [('north', 0, 'landing', 'trenches')]}
 
 
 def lamp(facing, c='blue'): return f'createdeco:{c}_industrial_iron_lamp[facing={facing},inverted=true,lit=true]'
@@ -38,6 +42,12 @@ class E(V):
     def save(s, name):
         super().save(name); p = f'{structlib.OUT}/{name}.nbt'; f = nbtlib.load(p)
         for e in f['entities']: e['nbt']['Tags'] = nbtlib.List[nbtlib.String]([nbtlib.String('dune_enfeil' if t == 'dune_spawn' else t) for t in e['nbt']['Tags']])
+        for face, z, me, other in JOINTS.get(name, []):
+            i = next(b for b in f['blocks'] if [int(v) for v in b['pos']] == [HALF, 1, z]); was = f['palette'][int(i['state'])]['Name']
+            f['palette'].append(nbtlib.Compound({'Name': nbtlib.String(M + 'jigsaw'), 'Properties': nbtlib.Compound({'orientation': nbtlib.String(face + '_up')})}))
+            i['state'] = nbtlib.Int(len(f['palette']) - 1)
+            i['nbt'] = nbtlib.Compound({k: nbtlib.String(v) for k, v in {'id': M + 'jigsaw', 'name': f'dune:enfeil/{me}', 'target': f'dune:enfeil/{other}',
+                'pool': f'dune:enfeil_battlefield/{other}' if me == 'trenches' else M + 'empty', 'final_state': str(was), 'joint': 'aligned'}.items()})
         with open(p, 'wb') as o, gzip.GzipFile('', 'wb', mtime=0, fileobj=o) as g: f.write(g)       # same input, same bytes
     def ground(s, z1, z2, seed, dry=lambda x, z: False):
         """Flat black sand and sheets of rain water. Sand next to water would harden: concrete there."""

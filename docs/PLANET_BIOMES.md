@@ -1,6 +1,6 @@
 # Planets and biomes
 
-Terrain, biomes and air are written by `tools/gen_planets.py`. Small scenery (71 templates) is drawn by `tools/gen_scenery.py` and placed by the `dune:scenery` feature of our mod `mods-src/dune-creatures`, away from structures. Never edit the generated JSON by hand.
+Terrain, biomes and air are written by `tools/gen_planets.py`. Small scenery (74 templates) is drawn by `tools/gen_scenery.py` and placed by the `dune:scenery` feature of our mod `mods-src/dune-creatures`, away from structures. Never edit the generated JSON by hand.
 
 | Planet | Look wanted (films) | Biomes |
 |---|---|---|
@@ -10,6 +10,7 @@ Terrain, biomes and air are written by `tools/gen_planets.py`. Small scenery (71
 | Kaitain | trimmed parks, cypresses, white gardens, still water | `kaitain_gardens`, `kaitain_parks`, `kaitain_meadows`, `kaitain_waters` |
 | Salusa Secundus | black slabs, brown scars, broken towers, rain under a white sky | `salusa_barrens`, `salusa_scars`, `salusa_ridges` |
 | Wallach IX | wet peat moors, moss, dark cliffs, cold pools, thin stone needles | `wallach_moors`, `wallach_flats`, `wallach_cliffs` |
+| Enfeil (no ship goes there yet, see `ENFEIL.md`) | endless flat black sand, sheets of water, fixed hour before sunrise, one basalt cape | `enfeil_plain`, `enfeil_shore`, `enfeil_flats`, `enfeil_sea`, `enfeil_cape` |
 
 ## Rules
 - A cliff rule uses our `SlopeCondition`: `minecraft:steep` only sees two sides.

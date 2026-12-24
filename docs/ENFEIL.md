@@ -4,8 +4,9 @@ A fight for Fremen players after the war is won (`dune_war_won_fremen`): a troop
 transport lands under fire, a stone burner is carried under a tower full of automatic
 guns, the tower falls, the rest is hand to hand. Player versus environment.
 
-**Status: assets and design only.** Nothing here is loaded by the game rules. The
-battle is not coded and nothing appears in an existing world.
+**Status: assets, world and design.** Enfeil is a world of the pack, `dune:enfeil`, with its
+battlefield standing on it (section 7). No ship goes there and the battle is not coded: today
+only an operator can visit it. The other worlds do not change.
 
 ## 1. What we know, and what we made up
 
@@ -22,6 +23,10 @@ No film picture is stored in this repository. Three levels of trust are used bel
 | Two carriers walk slowly through the shield and set it off under the tower | [All The Tropes](https://allthetropes.org/wiki/Dune:_Part_Three) |
 | Black beach, rain, night, heavy Fremen transport | [Yahoo UK](https://uk.news.yahoo.com/dune-part-three-opening-battle-230228167.html) |
 
+| A black surface that seems endless, extremely flat, with low clouds and one strip of light where the sun breaks through at the horizon; a swampy planet, close to the sea | the director of photography, quoted by [UNIAN](https://www.unian.info/en/light/where-the-final-dune-was-filmed-the-filmmakers-revealed-loca-3590) |
+| Filmed at Ingólfshöfði, Iceland (a black plain by the sea and a cape about 75 m high) | [Movie Locations](https://movie-locations.com/movies/d/Dune-Part-Three.php) |
+| Also filmed on a black sand stage in Hungary, in front of a screen | [DuneInfo](https://bsky.app/profile/duneinfo.com/post/3n3etkg6n72cl) |
+
 ### Deduced from published production pictures
 
 - Foot soldier: very wide ribbed conical hat, dark half mask, high padded collar, burnt
@@ -36,6 +41,8 @@ No film picture is stored in this repository. Three levels of trust are used bel
 - The marksman's gun and kit, the tower guard, the officer's blue back panel.
 - The trenches and the outpost: no source shows any on Enfeil.
 - The emblem (a mantis under a conical hat, over a wave). No source describes one.
+- Of the planet: the cape as a place of the story, its thin grass and basalt columns, the flats with
+  channels of water, the needles in the sea. No wide view of Enfeil and no concept art of it is public.
 - The pale rain blue used as the third colour of the House.
 
 ## 2. What is in the repository
@@ -82,6 +89,11 @@ Invisible `minecraft:marker` entities, tag `dune_enfeil` plus a role. They never
 
 A template adds its markers each time it is placed. Always kill the old ones in the box
 first (`kill @e[type=marker,tag=dune_enfeil,x=..,dx=..]`), or guns and waves double.
+
+In a world the jigsaw blocks buried at the bottom of the foundations join the three pieces. With a turned
+field `place template` turns a piece around its origin block, so the origin of the next one turns
+too: from the tower at `X Z`, the trenches start at `X Z+72`, `X-72 Z`, `X Z-72`, `X+72 Z` for `none`,
+`clockwise_90`, `180`, `counterclockwise_90`; the landing at 128 in the same direction.
 
 ## 3. How it plays
 
@@ -131,26 +143,62 @@ One new script, `dune_enfeil.js`, and one state object in `server.persistentData
 (`enfeil`: step, attempt start, return point, piercers, case holder). KubeJS scripts share
 one scope: prefix every name with `enf`.
 
-### Place: a private battlefield
+### Place: the planet itself
 
-Recommended: a small dimension `dune:enfeil`, flat, black concrete powder over stone, fixed
-at night, no structures and no mobs, never listed among the destinations. It cannot appear in a
-place somebody already explored or built on, the beach goes on past the pieces, and a reset is
-only placing the templates again. `docs/FREMEN_WAR.md` proposes a first version on
-an existing planet; in that case, copy the free-area search of `dune_landing.js` and add claims to its
-checks. This is a decision for the owner of the pack.
+Decided by the owner of the pack: the battle takes place on Enfeil, a real world like Caladan or
+Wallach IX, not in a small private dimension. Everybody shares it, so:
 
-- Set `ultrawarm` to false: there is water on the field. Without a solid layer under the powder it falls.
-- Do not use `/weather`: it is shared by all dimensions. Draw the rain with particles
-  around each player.
-- Build only when an attempt starts: `forceload add`, wait until the chunks are loaded, one
-  template per second, `forceload remove` at the end. `dune_homeworld.js` already does the first two.
+- **Where.** The world generator puts one battlefield in each world, structure
+  `dune:enfeil_battlefield`, about 200 to 600 blocks from 0, 0, on the black plain. The script finds it once
+  (`locate structure`, or `StructureManager` from a loaded chunk) and stores origin and rotation.
+- **Rotation.** The game may turn the field by quarter turns. The words `north`, `south`, `east`,
+  `west` on the markers are those of the file. Read the real direction from the `landing` marker to
+  the `burner` marker (it is `north` in the file), and turn everything else by the same angle.
+- **If there is none.** In about one world in twelve no plain lies in reach and the game leaves the field
+  out. The script then looks for level ground in `enfeil_plain` and lays the three pieces itself.
+- **One battle at a time.** One state for the server. A second group is told that the assault is under
+  way and may join it until step 3; after that it waits. A new attempt is refused for 10 minutes after the last one.
+- **Reset**, at the start of an attempt and never at the end, so that the winners can walk through the wreck:
+  1. refuse if a player who is not in the group stands in the box; warn that player;
+  2. `forceload` the box, wait for the chunks, one piece per second;
+  3. kill the soldiers, dropped items and old markers, then
+     `place template <piece> <origin> <rotation>` for tower, trenches, landing. Origins of a turned field: section 2;
+  4. empty or refill the two chests, then remove the `forceload`.
+- **Safe zone.** No claim, no colony and no block change in the box plus 32 blocks. The rest of the
+  planet follows the ordinary rules, or is refused as a whole: see section 6.
+
+### Going there without the quest
+
+| Who | What happens |
+| --- | --- |
+| War not won by the Fremen | No ship sells the trip: the line is shown greyed, "the Guild does not fly to Enfeil". A player who gets there another way (operator, another mod) sees an empty beach and a silent tower: markers do nothing without the script |
+| War won, no attempt running | The planet can be visited. Guns are cold, the shield is down, no soldier. The tower stands if the last attempt failed or never took place, or lies broken after a victory |
+| An attempt is running and the visitor is not in it | A title warns at 96 blocks. Inside the box the visitor is moved back to its edge; guns only aim at the group |
+| A player logs out during the battle | Comes back at the port, not in the box, and can join again |
+
+The template of the trenches, the tower and the landing carry markers and no living soldier, so nothing
+fights before the script exists.
 
 ### Access
 
-`server.persistentData.getInt('dune_war_won_fremen') > 0`, set by `warCrown` in
-`dune_war.js`. A sworn Fremen opens the attempt; friends from any House may join. PvP is
-off inside: cancel player against player in `EntityEvents.beforeHurt` for that dimension.
+The lock is `server.persistentData.getInt('dune_war_won_fremen') > 0`, set by `warCrown` in
+`dune_war.js`. A sworn Fremen opens the attempt; friends from any House may join. PvP is off
+inside the box only: cancel player against player in `EntityEvents.beforeHurt`.
+
+**Proposed connection, not coded.** One line in `DV_PLANETS` (`dune_voyages.js`):
+
+```js
+enfeil: { dim: 'dune:enfeil', x: 0, z: 0, solari: 100, spice: 40, ships: ['guild:1:1'], needs: 'dune_war_won_fremen' },
+```
+
+- `needs` is new. It must be read in three places: the list of destinations, the start of the
+  boarding, and **the construction of the spaceports**. Adding the line without the lock opens the
+  planet and builds a 55x55 port on it at once.
+- A port at 0, 0 can fall into water or on the cape, like on every planet: `dune_voyages.js` levels the ground.
+- The same file and `dune_camps.js`, `dune_factions.js`, `Musique.java`, `tools/build_music.py`
+  and `tools/check_quests.py` hold lists of planets. Enfeil is in none of them, on purpose:
+  no camps, no faction, the music of the overworld until a track is chosen.
+- `voyage.dest.enfeil` in the eleven languages, when the line is added.
 
 ### The tower moves
 
@@ -227,15 +275,13 @@ Reuse the MineColonies camp raiders, like every other enemy of the pack.
 
 ### No broken block
 
-The field belongs to nobody, so everything is refused there, outside creative mode:
+The field belongs to nobody, so everything is refused in its box plus 32 blocks, outside creative mode:
 
-- `BlockEvents.broken` and `BlockEvents.placed` cancelled in the dimension, as `dune_voyages.js`
+- `BlockEvents.broken` and `BlockEvents.placed` cancelled there, as `dune_voyages.js`
   does for spaceports; also buckets, and Create contraptions brought by players.
 - Explosions: keep the entities, empty the list of blocks. The script itself makes none.
 - Every `fill`, `setblock`, `kill` and `place` goes through one helper that checks the
-  dimension and the 72x176 box, and refuses otherwise.
-- On an existing planet instead of a private dimension, that same box is the limit, and the
-  site search must refuse any claimed chunk.
+  dimension and the 72x176 box (turned with the field), and refuses otherwise.
 
 ### To register
 
@@ -250,7 +296,7 @@ The field belongs to nobody, so everything is refused there, outside creative mo
 Nothing below is done. The four templates were checked by script (floor, headroom, water, falling
 blocks) and looked at in renders, **not in the game**.
 
-1. Dimension, access, building and reset. Test: an existing world opens unchanged; two attempts in a row leave one set of markers.
+1. The world: visit as an operator (section 7). Then the lock, the port, the reset. Test: no trip before the victory; two attempts in a row leave one set of markers, for each of the four rotations.
 2. Turrets on the beach. Test: a wall always protects; tick time with five players.
 3. Trenches and waves. Test: soldiers climb out of the trenches and reach the players.
 4. Shield, piercers, burner. Test: a sprinting player is stopped, a walking one never is, with 150 ms of delay; the carrier disconnects.
@@ -261,6 +307,30 @@ blocks) and looked at in renders, **not in the game**.
 ## 6. Decisions left
 
 - Name shown in the game: "Warrior of Enfeil" (used by `docs/FREMEN_WAR.md`) or "House Synoche". Suggested: warriors of Enfeil for soldiers, House Synoche for the officer and the banner.
-- The invented emblem and the pale blue.
-- Private battlefield or a site on an existing planet.
+- The pale blue of the House (the emblem, the mantis, is accepted; the battle on the planet itself too).
+- Whether players may build and settle on Enfeil outside the battlefield. Suggested: no, the plain stays empty.
 - Whether allies from other Houses get the sabre too.
+
+## 7. The world
+
+Written by `tools/gen_planets.py` like the other planets; the look comes from a private reference board.
+
+| Biome | Share | Ground |
+| --- | --- | --- |
+| `enfeil_plain` | about half | black sand, level to within a block or two, short grey streaks, sheets of rain water. The battlefield stands here |
+| `enfeil_shore` | about a fifth | the same sand near the sea and the cape, with veins of basalt and boulders |
+| `enfeil_flats` | about a seventh | two blocks lower: half water, half sand and mud |
+| `enfeil_sea` | about a tenth | a long shallow beach, basalt bottom, needles of black rock |
+| `enfeil_cape` | rare | a flat top 25 to 35 blocks up under thin grass, sides of basalt columns |
+
+- **The hour never changes**: 23000, the end of the night, dark sky and a golden band low in the
+  east. It is what was filmed. The price: the light cannot change during the battle, and no bed skips a night there.
+- **Rain**: thin drops are part of the air of the biomes. Real rain falls when it rains in the other
+  worlds, since the weather is shared; no script touches `/weather`.
+- No animals and no monsters in the biomes. No ore of its own.
+- No loose powder is generated under water. Powder beside water turns to concrete when touched: same colour, no fall.
+- `python tools/preview_planet.py enfeil out_dir seed` draws the ground of a seed without the game;
+  `--stats 90` counts how often the field finds level ground. Run it with the seed of a new server before opening it.
+
+To check in the game: the field in one piece without a step at its edges, the light at 23000 with shaders and
+without, the density of the drops, the tick time of the first visit.

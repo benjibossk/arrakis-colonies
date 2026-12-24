@@ -30,9 +30,14 @@ S = [  # name, template, biomes, adaptation
     ('salusa_parade', 'salusa_parade', ['salusa_barrens', 'salusa_ridges'], 'beard_thin'),
     ('salusa_prison', 'salusa_prison', ['salusa_barrens', 'salusa_scars', 'salusa_ridges'], 'beard_thin'),
     ('wallach_school', 'wallach_school', ['wallach_moors', 'wallach_cliffs', 'wallach_flats'], 'beard_thin'),
+    # trenches in the middle, the tower and the landing join their two ends; no adaptation, it would dig a moat around their own ground
+    ('enfeil_battlefield', 'enfeil_trenches', ['enfeil_plain', 'enfeil_shore', 'enfeil_flats'], 'none'),
 ]
+JOINED = {'enfeil_battlefield': {'tower': 'enfeil_okimora', 'landing': 'enfeil_landing'}}   # further pools, named by the jigsaw blocks of the pieces
+PREFERRED = {'enfeil_battlefield': ['dune:enfeil_plain']}   # looked for first; the other biomes of the place are allowed
+GROUND = {'sietch': 0, 'enfeil_battlefield': -7}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
 # Both rings draw the same angle from the world seed: Carthag stands beyond Arrakeen, in the same direction, over twice as far
-RING = {'arrakeen': (12, 51004), 'carthag': (28, 51011)}
+RING = {'arrakeen': (12, 51004), 'carthag': (28, 51011), 'enfeil_battlefield': (6, 51018)}   # one per world
 CITIES = {'arrakeen': 8, 'carthag': 8}
 SMALL = {**CITIES, 'arrakis_sites': 5, 'fremen_village': 6}
 # Big places of a planet share one set: a set never puts two of its structures closer than its separation.
@@ -62,16 +67,19 @@ for name, tpl, biomes, adapt in S:
     w(f'worldgen/template_pool/{name}/start.json', {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
         'element_type': 'minecraft:single_pool_element', 'location': f'dune:{k}', 'processors': 'minecraft:empty', 'projection': 'rigid'}}
         for k in ([tpl] if isinstance(tpl, str) else tpl)]})
+    for k, piece in JOINED.get(name, {}).items():
+        w(f'worldgen/template_pool/{name}/{k}.json', {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
+            'element_type': 'minecraft:single_pool_element', 'location': f'dune:{piece}', 'processors': 'minecraft:empty', 'projection': 'rigid'}}]})
     # Nothing with its roof above y=200: some mesas reach the build limit, which cut buildings flat, far out of reach on foot.
-    # The two cities are exempt: each is unique, a refused site would leave the world without it.
+    # The places of a ring are exempt: each is unique, a refused site would leave the world without it.
     low = {'dimension_padding': {'bottom': 0, 'top': 120}} if name not in RING else {}
     w(f'worldgen/structure/{name}.json', {'type': 'minecraft:jigsaw', 'biomes': f'#dune:has_structure/{name}', 'step': 'surface_structures',
         'spawn_overrides': {}, 'terrain_adaptation': adapt, 'start_pool': f'dune:{name}/start', 'size': 1,
-        'start_height': {'absolute': -1 if name != 'sietch' else 0}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG',
-        'max_distance_from_center': 80, 'use_expansion_hack': False, **low})
+        'start_height': {'absolute': GROUND.get(name, -1)}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG',
+        'max_distance_from_center': 112 if name in JOINED else 80, 'use_expansion_hack': False, **low})
     if name in RING:
         w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}], 'placement': {'type': 'minecraft:concentric_rings',
-            'distance': RING[name][0], 'spread': 1, 'count': 1, 'preferred_biomes': f'#dune:has_structure/{name}', 'salt': RING[name][1]}})
+            'distance': RING[name][0], 'spread': 1, 'count': 1, 'preferred_biomes': PREFERRED.get(name, f'#dune:has_structure/{name}'), 'salt': RING[name][1]}})
 for name, (who, sp, sep, salt, clear, ground) in SETS.items():
     w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{k}', 'weight': n} for k, n in who.items()], 'placement': spread(sp, sep, salt, clear, ground)})
 assert sorted([k for v in SETS.values() for k in v[0]] + list(RING)) == sorted(x[0] for x in S), 'every structure needs one set'

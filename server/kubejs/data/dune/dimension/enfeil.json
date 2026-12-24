@@ -1,0 +1,174 @@
+{
+ "type": "dune:enfeil",
+ "generator": {
+  "type": "minecraft:noise",
+  "settings": "dune:enfeil",
+  "biome_source": {
+   "type": "minecraft:multi_noise",
+   "biomes": [
+    {
+     "biome": "dune:enfeil_cape",
+     "parameters": {
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       -1.2,
+       1.2
+      ],
+      "continentalness": [
+       -1.2,
+       1.2
+      ],
+      "erosion": [
+       -2,
+       -0.54
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
+      "depth": 0,
+      "offset": 0
+     }
+    },
+    {
+     "biome": "dune:enfeil_sea",
+     "parameters": {
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       -1.2,
+       1.2
+      ],
+      "continentalness": [
+       -2,
+       -0.48
+      ],
+      "erosion": [
+       -0.54,
+       2
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
+      "depth": 0,
+      "offset": 0
+     }
+    },
+    {
+     "biome": "dune:enfeil_shore",
+     "parameters": {
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       -1.2,
+       1.2
+      ],
+      "continentalness": [
+       -0.48,
+       -0.28
+      ],
+      "erosion": [
+       -0.54,
+       2
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
+      "depth": 0,
+      "offset": 0
+     }
+    },
+    {
+     "biome": "dune:enfeil_shore",
+     "parameters": {
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       -1.2,
+       1.2
+      ],
+      "continentalness": [
+       -0.28,
+       2
+      ],
+      "erosion": [
+       -0.54,
+       -0.38
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
+      "depth": 0,
+      "offset": 0
+     }
+    },
+    {
+     "biome": "dune:enfeil_plain",
+     "parameters": {
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       -1.2,
+       1.2
+      ],
+      "continentalness": [
+       -0.28,
+       0.36
+      ],
+      "erosion": [
+       -0.38,
+       2
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
+      "depth": 0,
+      "offset": 0
+     }
+    },
+    {
+     "biome": "dune:enfeil_flats",
+     "parameters": {
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       -1.2,
+       1.2
+      ],
+      "continentalness": [
+       0.36,
+       2
+      ],
+      "erosion": [
+       -0.38,
+       2
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
+      "depth": 0,
+      "offset": 0
+     }
+    }
+   ]
+  }
+ }
+}

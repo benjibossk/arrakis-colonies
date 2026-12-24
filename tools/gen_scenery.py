@@ -1,4 +1,4 @@
-"""Scenery templates of the six planets (rocks, sea stacks, topiary, pylons...), placed by tools/gen_planets.py.
+"""Scenery templates of the seven planets (rocks, sea stacks, topiary, pylons...), placed by tools/gen_planets.py.
 At most 31 blocks wide: the reach of a worldgen feature. No air is stored: scenery never digs.
 Usage: python tools/gen_scenery.py [server/kubejs] [name prefix]"""
 import math, os, random, sys
@@ -129,6 +129,19 @@ def sea_stack(i):
         if y > top * .55 and (x, y + 1, z) not in b: b[(x, y, z)] = 'grass_block' if n(x, y, z, 3) > -.4 else 'moss_block'
         elif y <= top * .3 and n(x, y, z, 2) > .5: b[(x, y, z)] = 'mossy_cobblestone'
     return b
+
+@scenery(3)
+def black_stack(i):
+    """Enfeil: needles of basalt in the surf, no grass, broken into columns."""
+    n = Noise(860 + i); top = (17, 25, 21)[i - 1]; b = {}
+    for q in range(-5, 6):
+        for s in range(-5, 6):
+            cx, cz = q * 2 + s % 2, s * 2; d = math.hypot(cx, cz * 1.3) / (7.5 + i)
+            h = int(top * (1 - d ** .75) * (1 + .35 * n(cx, 0, cz, 4)))
+            for x in (0, 1):
+                for z in (0, 1):
+                    for y in range(h): b[(cx + x, y, cz + z)] = 'smooth_basalt' if y == h - 1 else 'blackstone' if n(cx, y, cz, 5) > .45 else 'basalt'
+    return grounded(b, 3)
 
 @scenery(3)
 def standing_stones(i):

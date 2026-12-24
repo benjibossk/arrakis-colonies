@@ -1,4 +1,4 @@
-"""Ground, biome map and scenery of the six planets. Patches the worldgen files in place, everything not named here is kept.
+"""Ground, biome map and scenery of the seven planets. Patches the worldgen files in place, everything not named here is kept.
 Palettes: docs/PLANET_BIOMES.md. Scenery templates: tools/gen_scenery.py (run it first).
 Usage: python tools/gen_planets.py [server/kubejs]"""
 import glob, json, os, sys
@@ -101,6 +101,18 @@ wallach = seq(FLOOR,
     when(noise(-.08, .03), turf('coarse_dirt')), when(noise(.75), when(deep(2), crag)),
     turf(), DEEPSLATE)
 
+# Enfeil: black sand without end, sheets of rain water, one cape of basalt under thin grass (docs/ENFEIL.md, section 7)
+column = seq(when(noise(.3), 'smooth_basalt'), when(noise(-9, -.45), 'blackstone'), 'basalt')
+black_sand = seq(when(deep(1), seq(when(noise(.12), when(noise(-.03, .02, 'gravel'), 'gray_concrete_powder')), when(noise(.95), 'smooth_basalt'), 'black_concrete_powder')), 'black_concrete_powder')
+enfeil = seq(FLOOR,
+    when(STEEP, when(deep(6, 4), column)),
+    # never powder under water: it hardens at the first change next to it
+    when(no(DRY), when(deep(2), seq(when(biome('enfeil_sea'), seq(when(noise(.35), 'gravel'), 'smooth_basalt')), when(noise(.6), 'smooth_basalt'), 'black_concrete'))),
+    when(biome('enfeil_cape'), when(above(72, 1), seq(when(noise(.55), when(deep(2), column)), when(noise(-9, -.65), turf('moss_block', 'coarse_dirt')), when(noise(-.04, .04), turf('smooth_basalt', 'coarse_dirt')), turf(under='coarse_dirt')))),
+    when(biome('enfeil_flats'), when(deep(1), seq(when(noise(.35), 'mud'), when(noise(-9, -.7), 'gravel')))),
+    when(biome('enfeil_shore'), when(deep(1), when(noise(-.03, .03, 'patch'), 'smooth_basalt'))),
+    when(deep(2), black_sand), when(deep(6, 4), 'smooth_basalt'), DEEPSLATE)
+
 # ---------- shape of the ground ----------
 def dens(t, **k): return {'type': MC + t, **k}
 def add(a, b): return dens('add', argument1=a, argument2=b)
@@ -125,7 +137,7 @@ def under(x, at, k): return gate(mul(-1, x), -at, k)
 def ground(level, height, rough):
     """Solid up to `level`, `height` 1 = 40 blocks more; rough = overhangs."""
     ramp = dens('y_clamped_gradient', from_y=level - 80, to_y=level + 200, from_value=2.0, to_value=-5.0)
-    return dens('interpolated', argument=add(ramp, add(flat(height), mul(flat(rough), MC + 'overworld/base_3d_noise'))))
+    return dens('interpolated', argument=add(ramp, add(flat(height), mul(flat(rough), MC + 'overworld/base_3d_noise')) if rough else flat(height)))
 # the two planets have their own erosion and continents, smaller than the vanilla ones: a biome is about 400 blocks wide
 SMALL = {'erosion': flat(noise2('erosion', .8)), 'continents': flat(noise2('continentalness', .9))}
 
@@ -141,6 +153,16 @@ def wallach_density():
     pools = mul(-.16, mul(add(1, mul(-1, high)), gate(noise2('patch', .7), .28, 7)))
     return ground(66, add(add(mul(1.05, high), peaks), add(pools, mul(.05, noise2('gravel', 2)))), add(.02, mul(.22, high)))
 
+# Enfeil has no overhang and no three-dimensional noise: the ground is a height map, very flat, and tools/preview_planet.py shows it exactly
+ENFEIL = {'erosion': flat(add(noise2('erosion', .7), mul(.035, noise2('gravel', 2.5)))), 'continents': flat(add(noise2('continentalness', .5), mul(.02, noise2('gravel', 1))))}
+def enfeil_density():
+    cape = under(ENFEIL['erosion'], CAPE, 9)                                            # steep sides, flat top 26 to 36 blocks up
+    top = mul(cape, add(.72, mul(.18, noise2('ridge', 1.2))))
+    sea = mul(-.42, mul(add(1, mul(-1, cape)), under(ENFEIL['continents'], SEA, 3)))    # a long shallow beach first
+    inland = mul(-.05, gate(ENFEIL['continents'], FLATS - .03, 12))                     # the flats lie two blocks lower: half water
+    pools = mul(-.06, gate(noise2('patch', .6), .4, 7))                                 # sheets of rain water, one or two blocks deep
+    return ground(64.35, add(add(top, sea), add(add(inland, pools), add(mul(.021, noise2('ridge', 1.6)), mul(.012, noise2('gravel', 2))))), 0)
+
 def close_caves(o):
     """Kaitain and Giedi: no cave mouth in the open. The part of the density near the surface forgets the cave entrances."""
     if isinstance(o, dict):
@@ -152,6 +174,7 @@ def close_caves(o):
 ANY = [-1.2, 1.2]
 def area(b, temperature=ANY, humidity=ANY, continentalness=ANY, erosion=ANY):
     return {'biome': f'dune:{b}', 'parameters': {'temperature': temperature, 'humidity': humidity, 'continentalness': continentalness, 'erosion': erosion, 'weirdness': [-1.2, 1.2], 'depth': 0, 'offset': 0}}
+CAPE, SEA, FLATS = -.54, -.42, .36
 LAND = [-.06, 1.2]; HILLS = [-1.2, -.375]; PLAIN = [-.375, 1.2]
 MAPS = {
     'caladan': [area('caladan_deep_ocean', continentalness=[-1.2, -.455]), area('caladan_ocean', continentalness=[-.455, -.19]),
@@ -167,6 +190,10 @@ MAPS = {
                         area('salusa_barrens', erosion=[-.26, 2], continentalness=[-.02, 2])],
     'wallach_ix': [area('wallach_cliffs', erosion=[-2, -.24]), area('wallach_moors', erosion=[-.24, 2], continentalness=[-2, -.15]),
                    area('wallach_flats', erosion=[-.24, 2], continentalness=[-.15, 2])],
+    'enfeil': [area('enfeil_cape', erosion=[-2, CAPE]), area('enfeil_sea', erosion=[CAPE, 2], continentalness=[-2, SEA - .06]),
+               # the plain keeps away from the sea and the cape: the battlefield is 176 blocks long and wants level ground
+               area('enfeil_shore', erosion=[CAPE, 2], continentalness=[SEA - .06, -.28]), area('enfeil_shore', erosion=[CAPE, -.38], continentalness=[-.28, 2]),
+               area('enfeil_plain', erosion=[-.38, 2], continentalness=[-.28, FLATS]), area('enfeil_flats', erosion=[-.38, 2], continentalness=[FLATS, 2])],
 }
 
 # ---------- scenery ----------
@@ -202,6 +229,10 @@ SCENERY = {
     'wallach_platform': (v('round_platform', 2), 2, 4, 3, 45, ['wallach_flats', 'wallach_moors']),
     'wallach_boulders': (v('slate_boulder', 3), 2, 7, 0, 12, ['wallach_moors', 'wallach_cliffs']),
     'wallach_wind_tree': (v('wind_tree', 3), 1, 4, 0, 9, ['wallach_moors', 'wallach_cliffs']),
+    # the black plain stays empty: that is its look, and the battle needs the room
+    'enfeil_stacks': (v('black_stack', 3), 3, 14, 18, 16, ['enfeil_sea']),
+    'enfeil_columns': (v('basalt_columns', 3), 4, 12, 0, 9, ['enfeil_cape']),
+    'enfeil_boulders': (v('slate_boulder', 3), 2, 6, 0, 22, ['enfeil_cape', 'enfeil_shore']),
 }
 
 # ---------- biomes: air and plants ----------
@@ -217,17 +248,33 @@ AIR = {  # effects changed: sky, fog, grass, foliage, water; particle (options, 
     'giedi_crags': dict(sky_color=0x4A4D50, fog_color=0x3A3D40, particle=({'type': 'ash'}, .008)),
     **{f'salusa_{b}': dict(sky_color=0x6F7473, fog_color=0x7C7F7A, grass_color=0x5E5A3E, foliage_color=0x54503A, particle=({'type': 'rain'}, .02)) for b in ('barrens', 'scars', 'ridges')},
     **{f'wallach_{b}': dict(sky_color=0x9FB0BC, fog_color=0xB3BEC4, grass_color=0x6C7048, foliage_color=0x5A6040) for b in ('flats', 'moors', 'cliffs')},
+    # low cloud and cold blue rain, seen on every picture of the assault
+    **{f'enfeil_{b}': dict(sky_color=0x6D8BB6, fog_color=0x8FA3B4, water_color=0x3B5173, water_fog_color=0x0A1627, grass_color=0x4E583B, foliage_color=0x485237, particle=({'type': 'rain'}, .025)) for b in ('plain', 'shore', 'flats', 'sea', 'cape')},
     'kaitain_gardens': dict(particle=({'type': 'cherry_leaves'}, .0006)),
 }
 DROP = {'forest_rock', 'spring_lava', 'patch_dead_bush', 'patch_pumpkin', 'patch_grass_badlands'}
 PLANTS = {  # vegetation added where the vanilla list is poor
     'caladan_coast': ['patch_grass_plain'], 'caladan_highlands': ['patch_grass_plain'],
-    'kaitain_parks': ['patch_grass_plain'],
+    'kaitain_parks': ['patch_grass_plain'], 'enfeil_cape': ['patch_grass_plain'],
 }
 
+def enfeil_base():
+    """Enfeil is written whole: dimension type, ground settings and biomes start from those of Wallach IX."""
+    o = load('dimension_type/wallach_ix')
+    # The hour never changes: 23000 is the end of the night, with a golden band low in the east under a dark sky. Beds stay allowed: elsewhere they explode.
+    save('dimension_type/enfeil', {**o, 'fixed_time': 23000})
+    save('dimension/enfeil', {**load('dimension/wallach_ix'), 'type': 'dune:enfeil'})
+    o = load('worldgen/noise_settings/wallach_ix'); o['default_block'] = {'Name': MC + 'blackstone'}; o['noise_router'].update(ENFEIL, final_density=enfeil_density())
+    save('worldgen/noise_settings/enfeil', o)
+    o = load('dimension/enfeil'); o['generator']['settings'] = 'dune:enfeil'; save('dimension/enfeil', o)
+    for b in ('plain', 'shore', 'flats', 'sea', 'cape'):
+        o = load('worldgen/biome/wallach_cliffs')
+        save(f'worldgen/biome/enfeil_{b}', {**o, 'creature_spawn_probability': 0.0, 'spawners': {}, 'features': [[]] * 10 + [[MC + 'freeze_top_layer']]})
+
 def main():
+    enfeil_base()
     for planet, rule in (('arrakis', arrakis), ('caladan', caladan), ('giedi_prime', giedi), ('kaitain', kaitain),
-                         ('salusa_secundus', salusa), ('wallach_ix', wallach)):
+                         ('salusa_secundus', salusa), ('wallach_ix', wallach), ('enfeil', enfeil)):
         o = load(f'worldgen/noise_settings/{planet}'); o['surface_rule'] = rule
         if planet == 'arrakis': o['noise_router']['final_density'] = arrakis_density()
         if planet in ('salusa_secundus', 'wallach_ix'):
