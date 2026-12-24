@@ -1,7 +1,7 @@
 # NPC voices
 
 Spoken lines for the named NPCs (issue #178). The voices are AI-generated and provisional. All 27 lines are
-recorded in English (2026-12-24); other languages play the English voice and show their own text.
+recorded in English and French (2026-12-24); other languages play the English voice and show their own text.
 
 ## In game
 
