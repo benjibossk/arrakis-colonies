@@ -13309,52 +13309,76 @@ file = "kubejs/data/dune/structure/block_crawler.nbt"
 hash = "661b33c1feab5dbd3bf421baca3df9c0eca11e980ba4fd54305531194ee0e9c7"
 
 [[files]]
+file = "kubejs/data/dune/structure/block_escape_pod.nbt"
+hash = "05ed7a9c5444edc80211e289bf0879b49375d912f1dba9b55c09de2f0b1bbbdc"
+
+[[files]]
 file = "kubejs/data/dune/structure/block_fremen_transport.nbt"
 hash = "7c58e8f19b1f10034219a040b3d38a50e143e543f076cc7b0a2bf33909a0f754"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_frigate_atreides.nbt"
-hash = "ef097f19e12fd94dc63c3207f0d9e81a47fcfa60b6ec741338516ab37c1a47d6"
+hash = "083e89186dfc6cf42ed174bab5209018ced70e51be9d4fbd927d4c5378f22eb3"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_frigate_corrino.nbt"
-hash = "9bc7805c75b22005aad6630182065f83fd405969e78d1c5c9d8bf784efb0d737"
+hash = "08c4d52c56314d5d601bbc91dad4f25dd4e2e0e3a98a52b51e632c92e9dbc008"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_frigate_harkonnen.nbt"
-hash = "414a883e24a56e2fab6c59539f5c37bf620d6c7fb5e497714a68fdef0506d4d8"
+hash = "f352e230ce7b37ab0f89687f7e58de3c5f90715ff71c1131c0996e6e57505600"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_frigate_smugglers.nbt"
-hash = "1878d6339e0b24565fa0fed7000197e799be2009d08f51e03312b8d2262125ee"
+hash = "5b934b7de43907d6d94d7f4fc417c88543c395d0c038a421cf61c25c54323a3b"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_harkonnen_transport.nbt"
+hash = "429390616d3890bfbdea30ebb4c6ec983bc303964bde478895b3808b313258d3"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_harvester.nbt"
-hash = "8bf53b7ee0a1b14a49cb4699676061758ae9a1b3e83cecb57dc9fadae0d46e9e"
+hash = "a8fca0c99c8d329876f7d7bf1790a144276250ab56e2c9fe7e112378c35c0dad"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_heighliner.nbt"
 hash = "db42bdfabe0bd05999d0797c40ecf57e868bf84a15a48d34a305fd4ac4eced60"
 
 [[files]]
+file = "kubejs/data/dune/structure/block_irulan_ship.nbt"
+hash = "5c3d09ac5ce46abee9ec147d8b3f3dc9c2ac15309e2bb24c5f8393347c5de9c5"
+
+[[files]]
 file = "kubejs/data/dune/structure/block_shuttle.nbt"
-hash = "35a64939cf634db04621067489d41f18269e2e8b9421983f3bf4e9fd0c184ba4"
+hash = "98e3aef8ef354df906d199d35fbbf803daccc69c99478f74d2819a465c8728e9"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_thopter_assault.nbt"
-hash = "b04519237bd722ad55a02f8bb39cfbac689326688eac738bca58e8c728222797"
+hash = "db4f21c571b145959cee485addbb49ac046b4ed0f083dd4b5cd9e166dc09d2b8"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_thopter_manta.nbt"
+hash = "93b45075f77232f9126d19f12ff4ec92612ffa0a4ca1dd9f484e868ec29044d4"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_thopter_scout.nbt"
-hash = "1f746801a5e0ac4eb70db54c94477eea8a3f9f77488558dc3ac3cc9cbfc6defb"
+hash = "c23e398a182d7ebb97df3458b8092adab87661e81e541bb3a917934057bd36a1"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_thopter_transport.nbt"
-hash = "bf18d1d62c38c7f9f20574662d609f5ec37adda15d232acd408357b9b47cef49"
+hash = "83c304042f0a40997d37e2a932ee4be4e47e612401e329c09a9d43ffd81c8790"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_troop_carrier.nbt"
+hash = "b8d1656543e57ce7758418617d52472dfa540e6ff6916ba8b4ec2c661da38ef0"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_troop_transport.nbt"
-hash = "9444152767017c41df4a4762661f1638327fce28bd0bd2e32ce3e110dbef0f37"
+hash = "9ab1a3ad27a9c11cb1a75f5369dbd47ee5ecf9973337fc28e33af19426038245"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_worm_tractor.nbt"
+hash = "e53bf2d4ac035239f840637963ce1e230ab7043151a9d7118a5b12e8c81cd116"
 
 [[files]]
 file = "kubejs/data/dune/structure/caladan_hamlet.nbt"
@@ -15118,7 +15142,7 @@ hash = "b78bf8b77ff5d70723626ffc273b54164a62142a82c8006324b942b78f86d0e1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_recipes.js"
-hash = "b1769b8015b655f3e9f36c06702d0f75db41a2d1c274d5e4c9f1523774daa8e1"
+hash = "65f79ef21aebd35f304e4431c6fd40a123fccd91635338eec2b52911ec19d574"
 
 [[files]]
 file = "kubejs/server_scripts/dune_schematics.js"

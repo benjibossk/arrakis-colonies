@@ -6,7 +6,7 @@ Six more ships made of real blocks, drawn from production pictures of *Dune: Par
 - Generator: `python tools/gen_block_hulls.py [-o directory] [--sheets directory] [name ...]` (set `DUNE_CLIENT_DIR`; `DUNE_MODS_DIR` if the mods are elsewhere). It reuses the helpers of `tools/gen_block_flyers.py`. Same input, same bytes.
 - Checks: `tools/ship_check.py`, run before each file is written: 0 errors.
 
-**None has been placed, assembled or flown in the game yet.** The checks read the block grid. The pictures are private and stay outside this repository.
+The five ships fly in the game (`FLYING_SHIPS.md`). The checks read the block grid. The pictures are private and stay outside this repository.
 
 | Ship | Size x, y, z | Blocks | Mass (kpg) | Block entities | Places | Use |
 |---|---|---|---|---|---|---|
