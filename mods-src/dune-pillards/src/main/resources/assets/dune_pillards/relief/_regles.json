@@ -315,6 +315,13 @@
    "reverendmother": "pn_reverendmother",
    "sistera": "pn_sistera",
    "sisterb": "pn_sisterb"
+  },
+  "synoche": {
+   "defaut": "sy_guard",
+   "guard": "sy_guard",
+   "archer": "sy_archer",
+   "officer": "sy_officer",
+   "knight": "sy_knight"
   }
  }
 }

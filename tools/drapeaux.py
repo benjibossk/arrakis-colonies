@@ -107,6 +107,32 @@ def voile(cx, cy, e):
     return f
 
 
+def mante(cx, cy, e):
+    """Synoche of Enfeil: a mantis at prayer under a wide conical hat, over the swell (about 46 x 46 units)."""
+    def f(p, c):
+        s = lambda pts, v=255: sym(p, cx, [(x * e, cy + y * e) for x, y in pts], v)
+        s([(0, -23), (2, -22), (23, -10), (22, -7.5), (0, -11)])                                 # hat
+        s([(1.2, -19), (2.2, -18.4), (6.6, -11.4), (5.2, -11.6)], 0); s([(5, -17.4), (6.6, -16.5), (16, -10), (14, -10.2)], 0)   # its ribs
+        s([(0, -9), (7.5, -8), (8, -4.8), (3, 1.2), (0, 3)])                                     # triangular head
+        s([(3.2, -5.6), (6.4, -6.4), (6.2, -4.2), (4, -2.4)], 0)                                 # eyes
+        s([(0, 4.6), (2, 3.6), (2.8, 7), (2, 17), (0, 19)])                                      # thorax
+        s([(3.6, 14), (4.6, 11.4), (17, 3.4), (19.5, 4.6), (18.6, 7.4), (6, 15.6)])              # forelegs: up and out
+        s([(16.6, 3), (19.8, 4), (13, -5.4), (10.4, -6), (11.4, -3.6)])                          # folded back towards the head
+        for k in range(3): s([(13.2 - k * 2.6, 6.6 + k * 1.7), (11.4 - k * 2.6, 7.8 + k * 1.7), (10.6 - k * 2.2, 4.2 + k * 1.7)])   # spines
+    return f
+
+
+def houle(cx, cy, l, e, n=3):
+    """Swell: rows of broken waves, shorter and shorter."""
+    def f(p, c):
+        for k in range(n):
+            m, y = l - k, cy + k * 6 * e
+            for i in range(-m, m + 1):
+                x = cx + i * 8 * e
+                p([(x - 4 * e, y + 2 * e), (x, y - 1.4 * e), (x + 4 * e, y + 2 * e), (x + 4 * e, y + 4.2 * e), (x, y + .9 * e), (x - 4 * e, y + 4.2 * e)])
+    return f
+
+
 def hexa(c): return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
 
 
@@ -273,8 +299,19 @@ def bg():
     return im, e
 
 
+def sy():
+    w, h = 48, 120
+    im = plein(w, h, '1a1a1d'); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 4, h], fill=hexa('6a573e')); d.rectangle([w - 5, 0, w, h], fill=hexa('6a573e'))
+    d.rectangle([6, 0, 6, h], fill=hexa('3c3126')); d.rectangle([w - 7, 0, w - 7, h], fill=hexa('3c3126'))
+    e = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    poser(e, masque(w, h, mante(24, 34, .72)), 'd8c9a4'); poser(e, masque(w, h, houle(24, 72, 1, 1, 2)), '9fc3cf')
+    return im, e
+
+
 MAISONS = {'harkonnen': (hk, 'v', .35), 'atreides': (at, 'h', .3), 'fremen': (fr, 'h', 1.),
-           'corrino': (co, 'v', .15), 'contrebande': (ct, 'h', 1.), 'bene_gesserit': (bg, 'v', .15)}
+           'corrino': (co, 'v', .15), 'contrebande': (ct, 'h', 1.), 'bene_gesserit': (bg, 'v', .15),
+           'synoche': (sy, 'v', .4)}
 
 
 def fanion(im, e, sens, hk=False):
@@ -446,12 +483,18 @@ def toiles():
     poser(i, masque(w, h, voile(40, 62, 1.4)), 'ddd8e2')
     for k, l in enumerate((22, 15, 8)): d.rectangle([40 - l, 114 + k * 11, 39 + l, 117 + k * 11], fill=hexa('8a7aa8'))
     r['bene_gesserit'] = i, .15
+    # Synoche: black cloth, two bars of burnt straw, bone mantis, pale swell
+    i = plein(w, h, '1a1a1d'); d = ImageDraw.Draw(i)
+    d.rectangle([0, 0, 7, h - 1], fill=hexa('6a573e')); d.rectangle([w - 8, 0, w - 1, h - 1], fill=hexa('6a573e'))
+    d.rectangle([10, 0, 11, h - 1], fill=hexa('3c3126')); d.rectangle([w - 12, 0, w - 11, h - 1], fill=hexa('3c3126'))
+    poser(i, masque(w, h, mante(40, 58, 1.22)), 'd8c9a4'); poser(i, masque(w, h, houle(40, 116, 2, 1.25)), '9fc3cf')
+    r['synoche'] = i, .4
     return {n: tisser(im, n + '_toile', u) for n, (im, u) in r.items() if voulue(n)}
 
 
 def bannieres(tex, cli, srv, planche):
     k = 4
-    s = Image.new('RGB', (6 * 270 + 30, 540), (222, 180, 120))
+    s = Image.new('RGB', (7 * 270 + 30, 540), (222, 180, 120))
     for j, (n, im) in enumerate(toiles().items()):
         bord = im.getpixel((1, 80))
         t = Image.new('RGBA', (64 * k, 64 * k), (0, 0, 0, 0))

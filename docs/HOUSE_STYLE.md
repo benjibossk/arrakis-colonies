@@ -26,6 +26,7 @@ The House banners are the first reference: `docs/curseforge/img/house_{at,co,ct,
 | `tools/habitants_dune.py` | House palettes, clothes and bodies per job |
 | `tools/tetes_dune.py` | Heads: cuts, headgear, variants (`NV` must equal `DunePillards.NB_TETES`) |
 | `tools/pnj_dune.py` | Named NPCs (CHOAM factor, Guild agent, officers...): one unique outfit each, own palettes |
+| `tools/synoche_dune.py` | Army of Enfeil (House Synoche): foot soldier, marksman, officer, tower guard. Not summoned yet, see `docs/ENFEIL.md` |
 | `tools/apercu_relief.py` | Contact sheet without starting the game |
 
 Do not edit the generated files in `relief/` by hand: change the generator and run it again.

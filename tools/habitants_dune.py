@@ -381,6 +381,7 @@ if __name__ == '__main__':
         print(maison, n, 'textures')
     import tetes_dune; tetes_dune.ecrire_tetes(P, MAISONS.values(), CL, reliefs)
     import pnj_dune; regles['citoyens']['pnj'] = pnj_dune.ecrire(reliefs, mc)  # named NPCs
+    import synoche_dune; regles['citoyens']['synoche'] = synoche_dune.ecrire(reliefs, mc)  # army of Enfeil
     for d in reliefs: json.dump(regles, open(d+'/relief/_regles.json', 'w'), indent=1)
     if len(sys.argv) > 4:
         os.makedirs(sys.argv[4], exist_ok=True)

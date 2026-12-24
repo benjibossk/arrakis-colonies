@@ -22,7 +22,7 @@ def boite(tex, uv, fr, sz, gr, M, T):
         p = c+I[..., None]*a+J[..., None]*b
         q.append(((p@M.T+T).reshape(-1, 3), t[(J*fh).astype(int), (I*fw).astype(int)].reshape(-1, 4), k))
     return q
-def rendu(skin, rels, yaw, S=5):
+def rendu(skin, rels, yaw, S=5, ciel=16):
     W, H = 30*S, 48*S; img = np.zeros((H, W, 3)); img[:] = (196, 160, 108); zb = np.full((H, W), 1e9); V = rot((14, 0, 0))@rot((0, yaw, 0))
     qs = []
     for px, py, pz, x, y, z, w, h, d, u, v in OS.values(): qs += boite(skin, (u, v), (x, y, z), (w, h, d), 0., np.eye(3), np.array((px, py, pz)))
@@ -31,7 +31,7 @@ def rendu(skin, rels, yaw, S=5):
         for b in p['boxes']: qs += boite(relt, b['uv'], b['from'], b['size'], float(b.get('grow', 0)) if not isinstance(b.get('grow', 0), list) else np.array(b['grow']), rot(p['rot']), np.array(p['pos'])+np.array(OS[p['bone']][:3]))
     for pt, col, k in qs:
         ok = col[:, 3] > 0; pt = pt[ok]@V.T; col = col[ok]
-        X = (pt[:, 0]*S+W/2).astype(int); Y = ((pt[:, 1]+16)*S).astype(int); g = (X >= 0)&(X < W)&(Y >= 0)&(Y < H); X, Y, Z, col = X[g], Y[g], pt[g, 2], col[g]
+        X = (pt[:, 0]*S+W/2).astype(int); Y = ((pt[:, 1]+ciel)*S).astype(int); g = (X >= 0)&(X < W)&(Y >= 0)&(Y < H); X, Y, Z, col = X[g], Y[g], pt[g, 2], col[g]
         o = np.argsort(-Z); X, Y, Z, col = X[o], Y[o], Z[o], col[o]; m = Z < zb[Y, X]; zb[Y[m], X[m]] = Z[m]; img[Y[m], X[m]] = col[m, :3]*k
     return Image.fromarray(np.clip(img*1.15, 0, 255).astype('uint8'))
 def tete_de(ar, h, cl, v, sexe):

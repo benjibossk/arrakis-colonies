@@ -33,7 +33,7 @@ No film picture is stored in this repository. Three levels of trust are used bel
 ### Invented by us
 
 - The outside detail and the whole inside of the tower: no picture of it is public.
-- The marksman's gun, the tower guard, the standard bearer's back flag.
+- The marksman's gun and kit, the tower guard, the officer's blue back panel.
 - The trenches and the outpost: no source shows any on Enfeil.
 - The emblem (a mantis under a conical hat, over a wave). No source describes one.
 - The pale rain blue used as the third colour of the House.
