@@ -12,7 +12,7 @@
 | `dune-guide`, `dune-world` | GPL-3.0, CC BY-SA 4.0 | text and data only |
 | Pack textures replacing MineColonies, DuneCraft and illager files | CC BY-SA 4.0 | drawn from scratch; only file names and layouts follow the originals |
 | MineColonies language overrides | GPL-3.0 | renamed from MineColonies texts (GPL-3.0) |
-| Music (38 tracks) | not under CC BY-SA | generated with Suno on a paid plan (confirmed by the author, 2026-12-24) |
+| Music (62 tracks) | not under CC BY-SA | generated with Suno on a paid plan (confirmed by the author, 2026-12-24) |
 | Logo, banner, page pictures | CC BY-SA 4.0 | `make_art.py` and in-game screenshots |
 
 No licence change is proposed: keep GPL-3.0 for code and CC BY-SA 4.0 for our assets, as the README already states. The *Dune* names are not covered by either.
