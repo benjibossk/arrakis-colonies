@@ -5,6 +5,7 @@
     dune:block_worm_tractor           worm-catcher tractor, a winch tower between two claws
     dune:block_irulan_ship            Princess Irulan's ship
     dune:block_thopter_manta          Manta ornithopter, folded wings, twelve troopers
+    dune:block_troop_carrier          fixed place: a slice of the giant troop carrier
 
 Pictures are private references, only the shapes are described: docs/ships/BLOCK_HULLS.md says what comes from them and what is made up.
 Same conventions, helpers, checks and options as gen_block_flyers.py (brass = control, copper = engine mount, front = north, -z).
@@ -390,5 +391,100 @@ def thopter_manta():
     return v
 
 
-flyers.SHIPS = SHIPS = {'block_harkonnen_transport': harkonnen_transport, 'block_escape_pod': escape_pod, 'block_worm_tractor': worm_tractor, 'block_irulan_ship': irulan_ship, 'block_thopter_manta': thopter_manta}
+def troop_carrier():
+    """Not a ship to assemble: a fixed place, a reduced slice of the huge carrier of the picture."""
+    v = Ship('block_troop_carrier', 'Troop carrier, fixed place, 36 troopers and 4 officers', 8500, 60)
+    a, c = (lambda X: np.abs(X - .5)), (lambda Z: np.abs(Z - .5))
+    ys = [0, 2, 6, 27, 30, 34]; W = lambda Y: np.interp(Y, ys, [10.2, 11.2, 12.4, 12.4, 11.9, 10.2])
+    def tower(X, Y, Z):
+        w = W(Y); return np.maximum.reduce([a(X) - w, c(Z) - w, (a(X) + c(Z) - 1.76 * w) / 1.414, -Y, Y - 34])
+    def corner(X, Y, Z):
+        p, q, r = np.abs(a(X) - 9.6), np.abs(c(Z) - 9.6), np.interp(Y, [4, 7, 26, 29], [1.8, 3.4, 3.4, 1.8]); return np.maximum.reduce([p - r, q - r, (p + q - 1.45 * r) / 1.414, 4 - Y, Y - 29])
+    def skin(x, y, z):
+        u = z if abs(x) >= abs(z) else x
+        if y >= 33: return BLACK if x % 4 == 0 or z % 4 == 0 else SCORCH if (x // 4 + z // 4) % 2 else DEEP
+        if y in (6, 27): return BLACK
+        if y < 6: return SCORCH if y % 2 else DEEP
+        if abs(x) > 7 and abs(z) > 7: return (BLACK, DEEP, DEEP)[(x + z) % 3]                       # fluted corner towers
+        if y > 27: return BLACK if u % 3 == 0 else DUSK
+        if abs(x) >= abs(z): return BLACK if z % 2 else DEEP                                        # ribbed flanks
+        return SCORCH if y in (13, 20) else DEEP if (y * 5 + (u + 20) // 4 * 3) % 7 else TUFF      # large plates in front and at the stern
+    v.sculpt(union(tower, corner), (-14, 0, -14, 14, 34, 14), skin, shell=.95, inside=AIR)
+    # pilasters on all four faces, deep niches in the front and rear faces
+    for y in range(6, 28):
+        end = y in (6, 27); half = 'top' if y == 6 else 'bottom'
+        for p in (-6, -3, 0, 3, 6):
+            v.sym(13, y, p, stair(BLACK, 'west', half) if end else BLACK[0] if p % 2 == 0 else DEEP[0])
+        for p in (0, 6):
+            for z, f in ((-13, 'south'), (13, 'north')): v.sym(p, y, z, stair(BLACK, f, half) if end else BLACK[0])
+    for y1, y2 in ((9, 13), (18, 24)):
+        for s in (-1, 1):
+            for x in (3, 4):
+                for y in range(y1, y2 + 1):
+                    v.sym(x, y, 12 * s, AIR); v.sym(x, y, 11 * s, TINT if y == y2 - 1 else BLACK[0])
+                v.sym(x, y2, 12 * s, stair(SCORCH, 'south' if s > 0 else 'north', 'top')); v.sym(x, y1, 12 * s, stair(SCORCH, 'south' if s > 0 else 'north'))
+    # --- ground gate with its ramp
+    v.fill(-4, 0, -14, 4, 8, -9, SCORCH[0]); v.fill(-4, 9, -14, 4, 9, -13, stair(SCORCH, 'south')); v.fill(-2, 1, -14, 2, 7, -9, AIR); v.fill(-3, 8, -14, 3, 8, -14, CCOP[0])
+    for y in range(1, 8): v.sym(3, y, -14, BLACK[0])
+    v.fill(-2, 1, -14, 2, 1, -9, SHEET); v.fill(-2, 1, -14, 2, 1, -14, stair(CDEEP, 'south')); v.fill(-2, 0, -14, 2, 0, -14, SCORCH[0]); v.fill(-2, 0, -15, 2, 0, -15, stair(CDEEP, 'south'));
+    inner = lambda y: [(x, z) for (x, q, z), st in v.b.items() if q == y and st == AIR]
+    for x, z in inner(1): v.set(x, 1, z, SHEET if abs(x) < 3 else SCORCH[0])
+    # --- three levels of troop boxes on both sides of a shaft, the upper ones hung on chains
+    door = lambda s: 'west' if s > 0 else 'east'
+    for n, f in enumerate((1, 10, 19)):
+        if n:
+            v.fill(-4, f, -10, 4, f, -9, SHEET); v.fill(-4, f, 8, 4, f, 10, SHEET)
+            for z in range(-8, 8): v.sym(3, f, z, SHEET); v.sym(4, f, z, SHEET); v.sym(2, f, z, BLACK[0]); v.sym(2, f + 1, z, BARS)
+            for x in (2, 3, 4): v.sym(x, f + 1, 10, BARS)
+            v.fill(-1, f + 1, -9, 1, f + 1, -9, BARS); v.fill(-1, f + 1, 8, 1, f + 1, 8, BARS)
+            for z in range(-10, 11): v.sym(5, f, z, BLACK[0]); v.sym(5, f + 1, z, BARS)
+            v.fill(-4, f + 1, -11, 4, f + 1, -11, BARS) if (0, f + 1, -11) not in v.b or v.b[0, f + 1, -11] == AIR else None
+        for z0 in (-9, -2, 5):
+            for s in (-1, 1):
+                for x in range(6, 10):
+                    for z in range(z0, z0 + 4):
+                        rim = x in (6, 9) or z in (z0, z0 + 3); corner_ = x in (6, 9) and z in (z0, z0 + 3)
+                        v.set(x * s, f, z, OLV[0]); v.set(x * s, f + 4, z, OLV[0] if rim else SCORCH[0])
+                        for y in range(f + 1, f + 4): v.set(x * s, y, z, SCORCH[0] if corner_ else (OLV[0] if y != f + 2 else CTUFF[0]) if rim else AIR)
+                        if corner_ and x == 6 and n: [v.set(x * s, y, z, M + 'chain[axis=y]') for y in range(f + 5, f + 9)]
+                for z in (z0 + 1, z0 + 2):
+                    for y in (f + 1, f + 2, f + 3): v.set(6 * s, y, z, AIR)
+                    v.set(5 * s, f + 1, z, AIR) if n else None
+                    v.set(8 * s, f + 1, z, C + 'gray_seat')
+        # frame posts between the boxes, a lamp on each
+        for z in (-4, 3):
+            for y in range(f + 1, f + 9): v.sym(5, y, z, IRON)
+            v.light(4, f + 3, z, 'west'); v.light(-4, f + 3, z, 'east')
+    # two boxes on their way down the shaft
+    for y, z in ((14, -5), (22, 2)):
+        v.fill(-1, y, z, 1, y + 2, z + 3, OLV[0]); v.fill(-1, y + 1, z, 1, y + 1, z + 3, CTUFF[0]); v.fill(0, y + 1, z + 1, 0, y + 1, z + 2, AIR)
+        for q in range(y + 3, 28): v.set(0, q, z + 1, M + 'chain[axis=y]')
+    # ladder at the stern, from the ground to the control room
+    for x, z in inner(28): v.set(x, 28, z, SHEET if abs(x) < 6 else SCORCH[0])
+    for y in range(2, 29): v.set(0, y, 10, ladder('north')); v.set(0, y, 11, SCORCH[0]) if v.b.get((0, y, 11), AIR) == AIR else None
+    for y in range(2, 28):
+        v.sym(1, y, 10, BLACK[0])
+        if (y - 1) % 9 > 3 : v.set(0, y, 9, BARS)
+    # --- control room, floor y=28: windows in the bevel of the crown
+    for (x, y, z), st in list(v.b.items()):
+        if st != AIR and y in (30, 31) and min(abs(x), abs(z)) < 6 and max(abs(x), abs(z)) > 8 and min(abs(x), abs(z)) % 3 and (x, y, z) in v.b: v.b[x, y, z] = TINT
+    v.station('commander', 0, 29, -4, 'red'); v.control('signal lever', 0, 29, -5)
+    for s, n in ((-1, 'left'), (1, 'right')):
+        v.station(f'watch officer, {n}', 5 * s, 29, -5, 'black'); v.control(f'gate lever, {n}', 5 * s, 29, -6)
+        for z in (-1, 0, 1): v.set(7 * s, 29, z, IRON); v.set(7 * s, 30, z, slab(BLACK))
+        v.set(6 * s, 29, 5, M + 'barrel[facing=up]'); v.set(6 * s, 29, 4, M + 'barrel[facing=up]')
+    v.station('quartermaster', 3, 29, 5, 'yellow'); v.control('hoist lever', 3, 29, 4)
+    v.fill(-1, 29, 0, 1, 29, 1, SPRUCE[0]); v.set(0, 30, 0, M + 'lantern')
+    for x, y, z in ((-5, 32, -2), (5, 32, -2), (-5, 32, 5), (5, 32, 5)): v.light(x, y, z, 'down', 'red')
+    v.light(-1, 9, 8, 'down'); v.light(1, 9, 8, 'down')
+    v.light(0, 9, -9, 'down')
+    v.light(-2, 7, -11, 'down'); v.light(2, 7, -11, 'down')
+    v.walkway('ground hall', -1, 2, -9, 1, 9, 3); v.walkway('control room', -4, 29, -3, 4, -2, 3)
+    floor = {k: st for k, st in v.b.items() if k[1] == 1 and st != AIR}; lighten(v); v.b.update(floor)      # the box walls stand on this floor
+    v.men = [(-7, 0, -17), (0, 2, 0), (2, 29, -2)]
+    v.cuts = [('cut along the middle', 'side', 'x>-1'), ('cross-section', 'front', 'z>-1'), ('second level from above', '20,62', 'y<13'), ('control room from above', '20,62', 'y<31')]
+    return v
+
+
+flyers.SHIPS = SHIPS = {'block_harkonnen_transport': harkonnen_transport, 'block_escape_pod': escape_pod, 'block_worm_tractor': worm_tractor, 'block_irulan_ship': irulan_ship, 'block_thopter_manta': thopter_manta, 'block_troop_carrier': troop_carrier}
 if __name__ == '__main__': flyers.main()
