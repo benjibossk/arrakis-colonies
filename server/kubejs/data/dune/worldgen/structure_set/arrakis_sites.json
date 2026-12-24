@@ -32,6 +32,10 @@
     "chunks": 8
    },
    {
+    "set": "dune:alia_temple",
+    "chunks": 8
+   },
+   {
     "set": "dune:fremen_village",
     "chunks": 7
    }

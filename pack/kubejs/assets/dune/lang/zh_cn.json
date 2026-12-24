@@ -836,5 +836,12 @@
   "dune.act.naib.last": "列特说过，一棵树胜过一场胜仗。部族如今足够强大了。在天空下种一株牧豆树，看看谁敢来砍它。",
   "dune.act.garden.soil": "树苗只能在Rocksand上扎根，可用切石机从砂岩切出。",
   "dune.act.garden.sky": "第一棵树必须看得见天空。",
-  "dune.act.garden.won": "树挺立着。弗雷曼人围着它，默默地倾下清水。厄拉科斯终将变绿。"
+  "dune.act.garden.won": "树挺立着。弗雷曼人围着它，默默地倾下清水。厄拉科斯终将变绿。",
+  "dune.camp.temple": "沙漠神殿。朝圣者默默穿过广场，守卫都是弗雷曼人。",
+  "dune.why.shrine": "圣所献祭",
+  "dune.temple.ask": "匣子在你手下冰冷。在此留下%s份香料，逝者便会听见你。",
+  "dune.temple.done": "你今天已经献过祭品了，明天再来吧。",
+  "dune.temple.blessed": "香料消失了。红光渐盛，你的伤口正在愈合。",
+  "dune.temple.refused": "匣子依旧黯淡。此地知道你为谁效力。",
+  "dune.temple.where": "沙漠神殿：x %s，z %s。圣所就在冥想室下方。"
 }

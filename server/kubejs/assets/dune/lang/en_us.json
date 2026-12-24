@@ -836,5 +836,12 @@
   "dune.act.naib.last": "Liet said that a tree would be worth more than a victory. The tribe is strong enough now. Plant a mesquite under the sky, and we shall see who comes to cut it.",
   "dune.act.garden.soil": "The sapling only takes root in Rocksand, which a stonecutter cuts from sandstone.",
   "dune.act.garden.sky": "The first tree must see the sky.",
-  "dune.act.garden.won": "The tree stands. Around it, the Fremen pour out water in silence. Arrakis will be green."
+  "dune.act.garden.won": "The tree stands. Around it, the Fremen pour out water in silence. Arrakis will be green.",
+  "dune.camp.temple": "The temple of the desert. Pilgrims cross the plaza in silence; its guards are Fremen.",
+  "dune.why.shrine": "Offering at the shrine",
+  "dune.temple.ask": "The case is cold under your hand. Leave %s spice here and the dead will hear you.",
+  "dune.temple.done": "You already left your offering today. Come back tomorrow.",
+  "dune.temple.blessed": "The spice is gone. The red light grows, and your wounds close.",
+  "dune.temple.refused": "The case stays dark. This place knows whom you serve.",
+  "dune.temple.where": "The temple of the desert: x %s, z %s. Below the meditation room lies the shrine."
 }

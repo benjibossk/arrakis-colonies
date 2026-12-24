@@ -1,0 +1,16 @@
+{
+ "structures": [
+  {
+   "structure": "dune:alia_temple",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:concentric_rings",
+  "distance": 20,
+  "spread": 1,
+  "count": 1,
+  "preferred_biomes": "#dune:has_structure/alia_temple",
+  "salt": 51019
+ }
+}

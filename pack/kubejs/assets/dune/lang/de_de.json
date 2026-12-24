@@ -836,5 +836,12 @@
   "dune.act.naib.last": "Liet sagte, ein Baum sei mehr wert als ein Sieg. Der Stamm ist nun stark genug. Pflanze eine Mesquite unter dem Himmel, und wir werden sehen, wer kommt, um sie zu fällen.",
   "dune.act.garden.soil": "Der Setzling wurzelt nur in Rocksand, den eine Steinsäge aus Sandstein schneidet.",
   "dune.act.garden.sky": "Der erste Baum muss den Himmel sehen.",
-  "dune.act.garden.won": "Der Baum steht. Ringsum gießen die Fremen schweigend Wasser aus. Arrakis wird grün sein."
+  "dune.act.garden.won": "Der Baum steht. Ringsum gießen die Fremen schweigend Wasser aus. Arrakis wird grün sein.",
+  "dune.camp.temple": "Der Tempel der Wüste. Pilger überqueren schweigend den Platz; seine Wachen sind Fremen.",
+  "dune.why.shrine": "Opfergabe am Schrein",
+  "dune.temple.ask": "Der Kasten ist kalt unter deiner Hand. Lass %s Spice hier, und die Toten werden dich hören.",
+  "dune.temple.done": "Du hast heute schon geopfert. Komm morgen wieder.",
+  "dune.temple.blessed": "Das Spice ist fort. Das rote Licht wächst, und deine Wunden schließen sich.",
+  "dune.temple.refused": "Der Kasten bleibt dunkel. Dieser Ort weiß, wem du dienst.",
+  "dune.temple.where": "Der Tempel der Wüste: x %s, z %s. Der Schrein liegt unter dem Meditationsraum."
 }

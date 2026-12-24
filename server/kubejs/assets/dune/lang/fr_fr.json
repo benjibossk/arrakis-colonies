@@ -836,5 +836,12 @@
   "dune.act.naib.last": "Liet disait qu'un arbre vaudrait mieux qu'une victoire. La tribu est assez forte maintenant. Plante un mesquite sous le ciel, et nous verrons qui vient le couper.",
   "dune.act.garden.soil": "La pousse ne prend racine que dans le Sable Rocheux, taillé dans le grès au tailleur de pierre.",
   "dune.act.garden.sky": "Le premier arbre doit voir le ciel.",
-  "dune.act.garden.won": "L'arbre est debout. Autour de lui, les Fremen versent l'eau en silence. Arrakis sera verte."
+  "dune.act.garden.won": "L'arbre est debout. Autour de lui, les Fremen versent l'eau en silence. Arrakis sera verte.",
+  "dune.camp.temple": "Le temple du désert. Les pèlerins traversent la place en silence ; ses gardes sont des Fremen.",
+  "dune.why.shrine": "Offrande au sanctuaire",
+  "dune.temple.ask": "Le caisson est froid sous votre main. Laissez %s épices ici et les morts vous entendront.",
+  "dune.temple.done": "Vous avez déjà laissé votre offrande aujourd'hui. Revenez demain.",
+  "dune.temple.blessed": "L'épice a disparu. La lumière rouge grandit et vos blessures se ferment.",
+  "dune.temple.refused": "Le caisson reste sombre. Ce lieu sait qui vous servez.",
+  "dune.temple.where": "Le temple du désert : x %s, z %s. Le sanctuaire se trouve sous la salle de méditation."
 }

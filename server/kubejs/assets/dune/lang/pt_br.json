@@ -836,5 +836,12 @@
   "dune.act.naib.last": "Liet dizia que uma árvore valeria mais que uma vitória. A tribo já é forte o bastante. Plante uma algaroba sob o céu, e veremos quem virá cortá-la.",
   "dune.act.garden.soil": "A muda só cria raízes em Rocksand, que o cortador de pedras corta do arenito.",
   "dune.act.garden.sky": "A primeira árvore precisa ver o céu.",
-  "dune.act.garden.won": "A árvore está de pé. Ao redor dela, os Fremen derramam água em silêncio. Arrakis será verde."
+  "dune.act.garden.won": "A árvore está de pé. Ao redor dela, os Fremen derramam água em silêncio. Arrakis será verde.",
+  "dune.camp.temple": "O templo do deserto. Os peregrinos cruzam a praça em silêncio; seus guardas são Fremen.",
+  "dune.why.shrine": "Oferenda no santuário",
+  "dune.temple.ask": "A urna está fria sob a sua mão. Deixe %s de especiaria aqui e os mortos ouvirão você.",
+  "dune.temple.done": "Você já deixou sua oferenda hoje. Volte amanhã.",
+  "dune.temple.blessed": "A especiaria sumiu. A luz vermelha cresce e suas feridas se fecham.",
+  "dune.temple.refused": "A urna continua escura. Este lugar sabe a quem você serve.",
+  "dune.temple.where": "O templo do deserto: x %s, z %s. O santuário fica sob a sala de meditação."
 }

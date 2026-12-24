@@ -836,5 +836,12 @@
   "dune.act.naib.last": "Liet diceva che un albero sarebbe valso più di una vittoria. Ora la tribù è abbastanza forte. Pianta un mesquite sotto il cielo, e vedremo chi verrà ad abbatterlo.",
   "dune.act.garden.soil": "L'alberello attecchisce solo nella Rocksand, che si ricava dall'arenaria con un tagliapietre.",
   "dune.act.garden.sky": "Il primo albero deve vedere il cielo.",
-  "dune.act.garden.won": "L'albero si erge. Intorno, i Fremen versano acqua in silenzio. Arrakis sarà verde."
+  "dune.act.garden.won": "L'albero si erge. Intorno, i Fremen versano acqua in silenzio. Arrakis sarà verde.",
+  "dune.camp.temple": "Il tempio del deserto. I pellegrini attraversano la piazza in silenzio; le sue guardie sono Fremen.",
+  "dune.why.shrine": "Offerta al santuario",
+  "dune.temple.ask": "La teca è fredda sotto la tua mano. Lascia qui %s di spezia e i morti ti ascolteranno.",
+  "dune.temple.done": "Hai già lasciato la tua offerta oggi. Torna domani.",
+  "dune.temple.blessed": "La spezia è svanita. La luce rossa cresce e le tue ferite si chiudono.",
+  "dune.temple.refused": "La teca resta buia. Questo luogo sa chi servi.",
+  "dune.temple.where": "Il tempio del deserto: x %s, z %s. Il santuario si trova sotto la sala della meditazione."
 }

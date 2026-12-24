@@ -484,7 +484,7 @@ const CAMP_PECHEUR = 'summon minecraft:villager ~ ~ ~ {CustomName:\'{"translate"
     .map(o => `{buy:{id:"dune:solari",count:${o[2]}},sell:{id:"${o[0]}",count:${o[1]}},maxUses:16,rewardExp:0b}`).join(',') + ']}}'
 // marker tag -> message and colour, for the sites of the other planets
 const CAMP_SITES = [['caladan_hameau', 'hamlet', 'aqua'], ['caladan_fort', 'keep', 'aqua'], ['giedi_usine', 'factory', 'red'], ['kaitain_pavillon', 'pavilion', 'gold'],
-  ['giedi_arene', 'arena', 'red'], ['kaitain_theatre', 'theatre', 'gold'],
+  ['alia_temple', 'temple', 'gold'], ['giedi_arene', 'arena', 'red'], ['kaitain_theatre', 'theatre', 'gold'],
   ['salusa_parade', 'parade', 'gold'], ['salusa_prison', 'prison', 'red'], ['wallach_school', 'school', 'light_purple'],
   ['harkonnen_moissonneuse', 'harvester', 'red'], ['smuggler_harvester', 'smuggler_harvester', 'dark_aqua'],
   ['atreides_thopter', 'thopter_atreides', 'green'], ['harkonnen_thopter', 'thopter_harkonnen', 'red'], ['smuggler_thopter', 'thopter_smugglers', 'dark_aqua']]
@@ -503,6 +503,8 @@ ServerEvents.tick(e => {
     s.runCommandSilent(`${at}smuggler_g] at @s run ${garde('smugglers', '~ ~ ~', '', Math.random() < 0.6)}`)
     s.runCommandSilent(`${at}smuggler_chief] at @s run ${capitaine('smugglers', '~ ~ ~', '')}`)
     s.runCommandSilent(`${at}corrino_g] at @s run ${garde('corrino', '~ ~ ~', '', false)}`)
+    s.runCommandSilent(`${at}alia_g] at @s run ${garde('fremen', '~ ~ ~', '', Math.random() < 0.4)}`)
+    s.runCommandSilent(`${at}alia_shrine] run tag @s remove dune_spawn`)   // stays: the offerings look for it (dune_temple.js)
     // scrap hunters around a crashed ornithopter
     s.runCommandSilent(`${at}scavenger] at @s run summon dune_creatures:brigand ~ ~ ~ {PersistenceRequired:1b}`)
     s.runCommandSilent(`${at}laza_tiger] at @s run summon dune_creatures:laza_tiger ~ ~ ~ {PersistenceRequired:1b}`)
