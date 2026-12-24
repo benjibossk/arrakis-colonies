@@ -140,6 +140,32 @@ def hub(v, x1, x2, y, z, ring, r=1):
                 v.sym(x, y + a, z + c, IRON if x == x2 and not a and not c else st)
 
 
+def beams(v, x0, y, z0, L, spread, tall, mat, edge, holes):
+    """The two long tail beams of the concept picture: upright plates from the rear corners of the roof (top at height y), tall at the hull,
+    thin at the raked tip, opening outwards by `spread`, with slanted cut-outs. holes: [(first, last)] counted from z0."""
+    prev, low = None, 0
+    for i in range(L):
+        x = x0 + int(spread * i + .5); h = max(2, int(round(tall - (tall - 2) * i / (L - 1) * 1.15))); z = z0 + i
+        if i == L - 1: h = 1
+        for k in range(h):
+            if any(a + (k > 0 and h > 3 and k == h - 2) <= i <= b for a, b in holes) and 0 < k < h - 1 and not (prev is not None and k >= low - 1): continue
+            v.sym(x, y - k, z, edge[0] if k == h - 1 and h > 1 or i >= L - 2 else mat[0])
+        if prev is not None:
+            for k in range(h, low): v.sym(x, y - k, z, edge[0])      # the lower rail steps up without a gap
+            if x != prev: v.sym(prev, y, z, mat[0]); v.sym(prev, y - low + 1, z, edge[0])
+        prev, low = x, h
+    v.sym(x, y, z0 + L, slab(edge, 'top')); v.sym(x0, y + 1, z0, slab(mat))
+
+
+def dorsal(v, half, y, z, n, dark, frame):
+    """Dark panel sloping down between the beams behind the hump, half a block per block, closed by a lighter lip."""
+    for i in range(n):
+        q = 2 * y + 1 - i; yy, up = q // 2, q % 2
+        for x in range(-half, half + 1):
+            v.set(x, yy, z + i, slab(frame if i == n - 1 else dark, 'top' if up else 'bottom'))
+            v.set(x, yy - 1, z + i, slab(dark, 'top') if up else dark[0])
+
+
 def skid(v, x, y, z, reach, mat, n=1):
     """Jointed leg: thigh out from the hull at (x, y, z), knee, flat pad on the ground `reach` blocks further out."""
     for i in range(1, reach + 1): v.sym(x + i, y, z, slab(mat, 'top') if i < reach else mat[0])
@@ -152,9 +178,9 @@ def skid(v, x, y, z, reach, mat, n=1):
 def transport():
     v = Ship('block_thopter_transport', 'Transport ornithopter, crew of 8', 1500)
     body = union(prow(-13.4, 4.4, 1.35, 1.0, 1.5, 3.6, 1, 8, 2.0),
-                 hull([(2.0, 2.6, 5.6, 8.0, 1.6), (4, 1.6, 6.0, 8.0, 1.6), (7, 1.0, 6.4, 8.0, 2), (12.9, .9, 6.7, 8.0, 2), (13, 1.5, 6.1, 8.1, 1.6), (15.6, 1.5, 6.1, 8.1, 1.6), (17, .9, 6.4, 7.9, 2)]))
+                 hull([(2.0, 3.0, 5.6, 8.0, 1.6), (4.6, 2.6, 6.0, 8.0, 1.7)]))
     def skin(x, y, z):
-        if y <= 1 or z >= 13: return SCORIA
+        if y <= 1: return SCORIA
         if z in (-6, 2) or y == 2: return TUFF
         return DRIP if y >= 7 and abs(x) <= 1 or z in (-4, -3) and y in (3, 4) else CTUFF
     v.sculpt(body, (-5, 0, -14, 5, 9, 17), skin, shell=.8, inside=AIR)
@@ -181,7 +207,7 @@ def transport():
     # two round hubs on each flank, one behind the other, right behind the cabin: two blades each
     for z in (-4, 0): hub(v, 4, 4, 6, z, SCORIA); v.sym(4, 6, z, IRON)
     for i, (y, z, sw, ri) in enumerate(((7, -5, -.36, .05), (5, -3, -.10, .0), (7, -1, .10, .03), (5, 1, .36, .0))):
-        v.sym(4, y, z, IRON); v.pair(f'wing_{i + 1}', blade(5, y + .5 * (y > 6), z, 16, sw, ri, CTUFF, SCORIA, wide=3.4, arm=5, tip=DRIP), [(4, y, z)])
+        v.sym(4, y, z, IRON); v.pair(f'wing_{i + 1}', blade(5, y + .5 * (y > 6), z, 16, sw, ri, CTUFF, SCORIA, wide=4.6, arm=5, tip=DRIP), [(4, y, z)])
     v.sym(4, 6, -2, SCORIA[0])
     # machinery and engine nacelles under the hubs: open intake in front, nozzle behind
     v.sculpt(mirror(cyl('z', 5.1, 3.1, 1.45, -5, 3)), (-7, 1, -6, 7, 4, 4), lambda x, y, z: SCORIA if z in (-5, 2) else TUFF if z in (-2, -1) else DEEP, keep=True)
@@ -190,8 +216,9 @@ def transport():
     for z in (-3, 1): v.sym(5, 4, z, AIR)            # clear of the lower blades
     # hump over the hubs with its air intake
     v.fill(-2, 8, -5, 2, 8, 1, DRIP[0]); v.fill(-2, 8, -6, 2, 8, -6, stair(DRIP, 'south')); v.fill(-2, 8, 2, 2, 8, 2, stair(DRIP, 'north'))
-    
-    v.fill(-1, 9, -4, 1, 9, -1, slab(SCORIA)); v.fill(-1, 8, 3, 1, 8, 5, slab(DRIP))
+    v.fill(-1, 9, -4, 1, 9, -1, slab(SCORIA))
+    # two long pierced beams from the rear corners of the roof, a dark panel between them (concept picture)
+    dorsal(v, 2, 7, 3, 5, SCORIA, DRIP); beams(v, 3, 8, 1, 17, .14, 5, CTUFF, SCORIA, [(8, 13)])
     # twin guns or sensors under the chin, pipes under the belly (nothing of it touches the ground)
     for x in (1, 2): v.sym(x, 1, -10, SMOKE); v.sym(x, 1, -9, SCORIA[0]); v.sym(x, 1, -8, SCORIA[0])
     v.sym(1, 0, -9, slab(SCORIA, 'top')); v.sym(1, 0, -8, slab(SCORIA, 'top'))
@@ -296,9 +323,9 @@ def carryall():
 def scout():
     v = Ship('block_thopter_scout', 'Scout ornithopter, crew of 2', 700)
     body = union(prow(-9.4, 2.9, 1.15, 1.2, 1.45, 2.5, 1, 6, 1.0),
-                 hull([(1.0, 2.0, 4.0, 6.0, 1.7), (2.4, 1.2, 4.3, 6.0, 1.7), (3.4, .6, 4.9, 6.0, 2), (5.8, .6, 4.9, 6.0, 2), (6, 1.4, 4.2, 6.0, 1.6), (8, 1.4, 4.2, 6.0, 1.6)]))
+                 hull([(1.0, 2.0, 4.0, 6.0, 1.7), (2.6, 1.8, 4.3, 6.0, 1.7)]))
     def skin(x, y, z):
-        if z >= 6 or y <= 1: return SCORIA
+        if y <= 1: return SCORIA
         return MUD if y >= 5 and abs(x) <= 1 or z in (-3, 0) or z > 2 else DRIP
     v.sculpt(body, (-4, 0, -10, 4, 7, 9), skin, shell=.7, inside=AIR)
     screen(v, -4, 3, 4, ANDE, SCORIA)
@@ -308,20 +335,21 @@ def scout():
     v.set(-1, 2, -3, M + 'barrel[facing=up]'); v.light(0, 4, 0, 'north')
     v.walkway('cabin', -1, 2, -2, 1, -2, need=2)
     # ramp under the tail, two jacks beside it
-    v.room(-1, 2, 1, 1, 4, 1); v.fill(-1, 5, 1, 1, 5, 1, MUD[0]); v.fill(0, 5, 2, 0, 5, 6, MUD[0]); tailramp(v, 1, 1, 1, CDEEP, SCORIA, SCORIA)
+    v.room(-1, 2, 1, 1, 4, 1); v.fill(-1, 5, 1, 1, 5, 1, MUD[0]); tailramp(v, 1, 1, 1, CDEEP, SCORIA, SCORIA)
     v.sym(2, 2, 1, SCORIA[0]); v.sym(2, 3, 1, SCORIA[0]); v.sym(2, 1, 1, SCORIA[0]); v.sym(2, 1, 2, stair(SCORIA, 'north')); v.sym(2, 0, 2, slab(SCORIA, 'top'))
     for z in range(-5, 2): v.sym(2, 5, z, stair(ANDE if z < -3 else DRIP, 'west'))
     # two round hubs on each flank, one behind the other, right behind the cabin; three blades
     for z in (-2, 1): hub(v, 3, 3, 4, z, SCORIA)
     for i, (x, y, z, sw, ri) in enumerate(((4, 5, -3, -.24, .04), (4, 3, -1, .0, .0), (4, 5, 1, .26, .02))):
-        v.sym(3, y, z, IRON); v.pair(f'wing_{i + 1}', blade(x, y + .5 * (y > 4), z, 12, sw, ri, DRIP, SCORIA, wide=3, arm=4, tip=MUD), [(3, y, z)])
+        v.sym(3, y, z, IRON); v.pair(f'wing_{i + 1}', blade(x, y + .5 * (y > 4), z, 12, sw, ri, DRIP, SCORIA, wide=4, arm=4, tip=MUD), [(3, y, z)])
     # hump over the hubs with its air intake
     v.fill(-1, 6, -3, 1, 6, 1, MUD[0]); v.fill(-1, 6, -4, 1, 6, -4, stair(SCORIA, 'south')); v.fill(-1, 6, 2, 1, 6, 2, stair(MUD, 'north')); v.fill(0, 7, -2, 0, 7, 0, slab(SCORIA))
     # twin sensor blocks under the chin, machinery under the belly, jointed legs on flat pads
     for z, st in ((-7, SMOKE), (-6, SCORIA[0]), (-5, SCORIA[0])): v.sym(1, 0, z, slab(SCORIA, 'top') if z == -5 else st); v.sym(1, 1, z, SCORIA[0])
     for z in (-3, -2, -1): v.set(0, 0, z, slab(CDEEP, 'top')); v.sym(1, 0, z, slab(SCORIA, 'top')) if z == -2 else None
     for z in (-4, 0): skid(v, 2, 1, z, 2, SCORIA)
-    v.mount('tail propeller or engine', 0, 5, 7)
+    dorsal(v, 1, 5, 2, 3, SCORIA, MUD); beams(v, 2, 6, 1, 12, .1, 4, DRIP, SCORIA, [(5, 8)])
+    v.fill(-1, 5, 5, 1, 5, 5, SCORIA[0]); v.mount('tail propeller or engine', 0, 5, 6)
     v.men = [(-4, 0, -8), (1, 2, -3)]
     v.cuts = [('cut along the middle', 'side', 'x>-1'), ('cabin from above, roof off', '20,62', 'y<4'), ('cross-section at the hubs', 'front', 'z>-3'), ('rear ramp', '160,12', '')]
     return v
@@ -331,9 +359,9 @@ def scout():
 def assault():
     v = Ship('block_thopter_assault', 'Assault ornithopter, crew of 4', 1200)
     body = union(prow(-10.4, 3.4, 1.15, .9, 1.3, 3.6, 1, 7, 4.0),
-                 hull([(4.0, 2.6, 4.9, 7.0, 1.6), (5.5, 1.6, 5.1, 7.0, 1.6), (6.5, 1.0, 5.4, 7.0, 2), (7.9, .9, 5.5, 7.0, 2), (8, 1.5, 5.0, 7.1, 1.6), (11, 1.4, 5.0, 7.0, 1.6)]))
+                 hull([(4.0, 2.6, 4.9, 7.0, 1.6), (5.6, 2.2, 5.1, 7.0, 1.7)]))
     def skin(x, y, z):
-        if y <= 1 or z >= 8: return BLACK
+        if y <= 1: return BLACK
         if y >= 6 and z in (4, 5): return CCOP
         return DUSK if z in (-5, 2, 3) or y >= 6 and abs(x) <= 1 else CDEEP
     v.sculpt(body, (-5, 0, -11, 5, 8, 10), skin, shell=.8, inside=AIR)
@@ -368,7 +396,8 @@ def assault():
     v.fill(-2, 7, -3, 2, 7, 1, DUSK[0]); v.fill(-2, 7, -4, 2, 7, -4, stair(DUSK, 'south')); v.fill(-2, 7, 2, 2, 7, 2, stair(DUSK, 'north')); v.fill(-1, 7, -2, 1, 7, 0, BLACK[0])
     for z in range(-5, 3): v.sym(1, 0, z, slab(BLACK if z % 3 else DEEP, 'top'))
     for z in (-6, 2): skid(v, 3, 1, z, 2, BLACK)
-    v.mount('tail propeller or engine', 0, 6, 10)
+    dorsal(v, 1, 6, 4, 4, BLACK, CCOP); beams(v, 2, 7, 3, 12, 0, 5, CDEEP, BLACK, [(5, 8)])
+    v.fill(-1, 5, 8, 1, 5, 8, BLACK[0]); v.mount('tail propeller or engine', 0, 5, 9)
     v.men = [(-6, 0, -11), (0, 2, 0)]
     v.cuts = [('cut along the middle', 'side', 'x>-1'), ('cabin from above, roof off', '20,62', 'y<4'), ('cross-section at the seats', 'front', 'z>-2'), ('rear ramp', '160,12', '')]
     return v

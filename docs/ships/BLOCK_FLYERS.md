@@ -6,13 +6,13 @@ Six vehicles made of real blocks, meant to be assembled later with Create Aerona
 - Generator: `python tools/gen_block_flyers.py [--sheets directory] [name ...]` (set `DUNE_CLIENT_DIR`; `DUNE_MODS_DIR` if the mods are elsewhere). Same input, same bytes.
 - Checks: `tools/ship_check.py`, run on every ship before it is written. Sheets: `tools/ship_render.py`.
 
-**Nothing here has been assembled or flown in the game yet.** The checks read the block grid. Masses come from the data files of the mods, not from a flight.
+The ships are unfolded, flown, landed and folded with the `dune-ships` mod. The checks below read the block grid only. Masses come from the data files of the mods.
 
 | Ship | Size x, y, z | Blocks | Mass (kpg) | Block entities | Crew |
 |---|---|---|---|---|---|
-| `block_thopter_scout` | 31 x 8 x 17 | 441 | 317 | 1 | 2 |
-| `block_thopter_assault` | 27 x 8 x 23 | 727 | 576 | 3 | 4 |
-| `block_thopter_transport` | 41 x 10 x 30 | 1079 | 811 | 4 | 8 |
+| `block_thopter_scout` | 31 x 8 x 23 | 544 | 403 | 1 | 2 |
+| `block_thopter_assault` | 27 x 9 x 28 | 787 | 635 | 3 | 4 |
+| `block_thopter_transport` | 41 x 10 x 32 | 1280 | 958 | 4 | 8 |
 | `block_carryall` | 41 x 13 x 35 | 4134 | 3470 | 14 | 6 |
 | `block_harvester` | 27 x 20 x 54 | 6951 | 6302 | 22 | 5 |
 | `block_crawler` | 17 x 11 x 22 | 878 | 775 | 4 | 4 |
@@ -37,9 +37,9 @@ Aeronautics lifts 1.5 kpg per cubic metre of hot air (its default setting), and 
 
 | Load | Hot air needed |
 |---|---|
-| Scout | 212 m3 |
-| Assault | 384 m3 |
-| Transport | 541 m3, just over one burner (it was 476 before the retouch) |
+| Scout | 269 m3 |
+| Assault | 423 m3 |
+| Transport | 639 m3, more than one burner |
 | Carryall, empty | 2313 m3 |
 | Carryall with the empty harvester | 6515 m3 |
 
@@ -47,19 +47,21 @@ The folded lift cells on the carryall's roof are decoration with burner mounts u
 
 ## block_thopter_scout
 
-Crew: pilot (15, 2, 4), spotter (15, 2, 8). Controls: steering wheel (15, 2, 3), spotter console (16, 2, 8). Mount: tail (15, 5, 16).
+Crew: pilot (15, 2, 4), spotter (15, 2, 8). Controls: steering wheel (15, 2, 3), spotter console (16, 2, 8). Mount: tail (15, 5, 15), on the bar between the beams.
 
 - One cabin, 3 blocks of headroom, entered by a ribbed ramp under the tail. Pilot in the faceted glazed nose, spotter behind.
 - Six wings (three pairs), a thin arm then a wide blade, held on two round hubs per flank. Jointed legs on flat pads.
-- Size: wings make it 31 wide. The hull is about 17 long instead of 15 because of the tail boom.
+- Two pierced tail beams with a sloping dark panel between them.
+- Size: wings make it 31 wide, the beams make it 23 long.
 
 ## block_thopter_assault
 
-Crew: pilot (13, 2, 5), gunner (11, 2, 7), passengers (11, 2, 11) and (15, 2, 11). Controls: steering wheel (13, 2, 4), weapon trigger (11, 2, 8). Mount: tail (13, 6, 22).
+Crew: pilot (13, 2, 5), gunner (11, 2, 7), passengers (11, 2, 11) and (15, 2, 11). Controls: steering wheel (13, 2, 4), weapon trigger (11, 2, 8). Mount: tail (13, 5, 21), on the bar between the beams.
 
 - One cabin, 4 blocks of headroom, entered by a ribbed ramp at the rear. Barrels by the seats.
 - Eight blades folded back, rocket pods under the shoulders, twin guns under the chin. The weapons are decoration.
-- Size: 23 long instead of 18. The folded blades and the tail stick out behind the hull.
+- Two straight pierced tail beams with a sloping dark panel between them.
+- Size: 28 long. The folded blades and the beams stick out behind the hull.
 
 ## block_thopter_transport
 
@@ -67,7 +69,8 @@ Crew: pilot (19, 3, 5), copilot (21, 3, 5), six passengers at x = 18 and 22, z =
 
 - One cabin, 3 blocks of headroom, cockpit open to the aisle, entered by a ribbed ramp 5 blocks long.
 - Eight wings (four pairs) on two round hubs per flank.
-- Size: 30 long instead of 25, for the long tail of the film silhouette.
+- Two long pierced tail beams opening outwards from the rear corners of the roof, a sloping dark panel between them above the ramp.
+- Size: 32 long because of the beams.
 
 ## block_carryall
 
@@ -130,11 +133,13 @@ Source: the exported Dune wiki articles Ornithopter, Carryall, Spotter and Spice
 | Dune: Part Three harvester (private picture): plated shell over the tracks with a jagged lower edge, sunken face under a brow with two bulging pods, hoses, petals round the rear arch | Harvester, retouched |
 | Film ornithopter (three private pictures): faceted nose with a sharp vertical edge, raked framed glazing, twin blocks under the chin, two round hubs per flank, thin arm then wide blade, bulge at the tail end, ribbed ramp, jointed legs on pads | Scout, assault and transport, retouched |
 
+| *Dune: Part Three* ornithopter (official concept art): short faceted body, two long flat beams from the upper rear corners with a slanted cut-out near the tip, dark sloping panel between them, wide blades on thin arms | Scout, assault and transport: twin beams instead of one tail boom, wider blades |
+
 The film pictures are private and stay outside this repository.
 
 ## Retouch of the hulls: what moved
 
-Seats, controls, engine mounts, size, file name and orientation are **unchanged** on the scout, assault, transport and harvester. The carryall and the crawler were compared with the others and left as they were. These did move (template coordinates, right-hand side; the left side mirrors it):
+This was the first retouch; the twin beams came later and changed the sizes and tail mounts given above. Seats, controls, engine mounts, size, file name and orientation are **unchanged** on the scout, assault, transport and harvester. The carryall and the crawler were compared with the others and left as they were. These did move (template coordinates, right-hand side; the left side mirrors it):
 
 | Ship | Item | Before | Now |
 |---|---|---|---|

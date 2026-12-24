@@ -13506,7 +13506,7 @@ hash = "98e3aef8ef354df906d199d35fbbf803daccc69c99478f74d2819a465c8728e9"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_thopter_assault.nbt"
-hash = "db4f21c571b145959cee485addbb49ac046b4ed0f083dd4b5cd9e166dc09d2b8"
+hash = "d95b983d1e9f7376ada62511749719ede1ba1fee28ae8359e40e51a090c638ab"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_thopter_manta.nbt"
@@ -13514,11 +13514,11 @@ hash = "93b45075f77232f9126d19f12ff4ec92612ffa0a4ca1dd9f484e868ec29044d4"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_thopter_scout.nbt"
-hash = "c23e398a182d7ebb97df3458b8092adab87661e81e541bb3a917934057bd36a1"
+hash = "95aadcca52343cb319827b80e017c02d1003aef9633a2ba708252fb2b721d378"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_thopter_transport.nbt"
-hash = "83c304042f0a40997d37e2a932ee4be4e47e612401e329c09a9d43ffd81c8790"
+hash = "11b41e386107e76ee5a2449dbc40aa9b11b050e2fe19fa26ec2a0a0854753c58"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_troop_carrier.nbt"
