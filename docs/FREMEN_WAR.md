@@ -32,11 +32,11 @@ Rule of `docs/HOUSE_STYLE.md`: on Arrakis the Fremen keep the turban. The war dr
 
 ### Player set
 
-`dune:fremen_war_helmet`, `_chestplate`, `_leggings` and `_boots`: textures by `tools/armures_dune.py`, registration in `server/kubejs/startup_scripts/dune_armures.js`.
+`dune:fremen_war_helmet`, `_chestplate`, `_leggings` and `_boots`: the outfit of the Fighter (`fw_garde`), cut by slot by `tools/tenues_joueur.py`; icons by `tools/armures_dune.py`, registration in `server/kubejs/startup_scripts/dune_armures.js`.
 
 - Defense 3/7/6/2, as Atreides and Harkonnen, with toughness 1. The desert set is 2/6/5/2.
 - A full set recycles water: `isStillsuit` accepts every `dune:fremen_` item.
-- The set is drawn flat on the vanilla armour, as every player set of the pack. The round bowl, the pack and the tubes have volume only on the characters.
+- Same volumes and same pixels as the Fighter. The face stays the player's.
 - One set for the three variants.
 
 ### Seen and invented

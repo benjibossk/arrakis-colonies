@@ -11,6 +11,7 @@ The owner approved this style ("this is the style we aim for"). Every character 
 |---|---|
 | `tools/relief_pillards.py` | engine: boxes, textures, shared materials `MAT`; the raiders |
 | `tools/habitants_dune.py` | citizens: one outfit per House and job, palettes `P`, names |
+| `tools/tenues_joueur.py` | player armour, cut out of the NPC outfits (called by the script above): a player set is never drawn separately; `--check`, `--preview` |
 | `tools/tetes_dune.py` | heads; `NV` must equal `DunePillards.NB_TETES` in Java |
 | `tools/pnj_dune.py` | named NPCs, one unique outfit each |
 | `tools/tenue_guerre_fremen.py` | Fremen war dress worn off Arrakis, three variants (marker house `fremenwar`) |

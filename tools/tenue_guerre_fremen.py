@@ -72,18 +72,21 @@ def chef(r, p):
     r.b('body', 4.8, 8.8, -3, 1, 5.6, 1.4, 'ivoire2', (14, 0, 0))                # crysknife
 
 
+def peau(metier='garde', teinte='a'):
+    """base texture; base() keys the blue eyes on 'fr', so the war palette takes its place"""
+    import habitants_dune as H
+    avant = H.P['fr']; H.P['fr'] = PAL
+    try: return H.base('fr', 'garde', teinte, False)
+    finally: H.P['fr'] = avant
+
 def ecrire(reliefs, mc):
     """reliefs + base textures in the four skin tints; returns the entry of _regles.json"""
-    import habitants_dune as H
     for metier, nom in GENS.items():
         r = R('fw_'+nom); globals()[nom](r, PAL); r.ecrit(reliefs)
-        avant = H.P['fr']; H.P['fr'] = PAL                       # base() keys the blue eyes on 'fr'
-        try:
-            for t in 'abdw':
-                im = H.base('fr', 'garde', t, False)
-                for d in mc:
-                    os.makedirs(f'{d}/textures/entity/citizen/fremenwar', exist_ok=True); im.save(f'{d}/textures/entity/citizen/fremenwar/{metier}male1_{t}.png')
-        finally: H.P['fr'] = avant
+        for t in 'abdw':
+            im = peau(nom, t)
+            for d in mc:
+                os.makedirs(f'{d}/textures/entity/citizen/fremenwar', exist_ok=True); im.save(f'{d}/textures/entity/citizen/fremenwar/{metier}male1_{t}.png')
     return dict(defaut=DEFAUT, **{j: 'fw_'+n for j, n in GENS.items()})
 
 

@@ -32,6 +32,7 @@ class CoucheRelief<T extends LivingEntity, M extends HumanoidModel<T>> extends R
 
     private final ModelPart racine;
     private final List<Tissu> tissus = new ArrayList<>();
+    private final List<ModelPart> epaules = new ArrayList<>();   // pauldrons, hidden in first person
     private final ResourceLocation texture, lueur;
 
     CoucheRelief(RenderLayerParent<T, M> parent, JsonObject json, ResourceLocation texture, ResourceLocation lueur) {
@@ -42,8 +43,12 @@ class CoucheRelief<T extends LivingEntity, M extends HumanoidModel<T>> extends R
         racine = cuire(json);
         for (int i = 0; i < parts.size(); i++) {
             var p = parts.get(i).getAsJsonObject();
-            if (!p.has("anim")) continue;
             var part = racine.getChild(p.get("bone").getAsString()).getChild("p" + i);
+            if (p.get("bone").getAsString().endsWith("_arm") && !p.has("shell")
+                && p.getAsJsonArray("pos").get(1).getAsFloat()
+                 + p.getAsJsonArray("boxes").get(0).getAsJsonObject().getAsJsonArray("from").get(1).getAsFloat() < 1.5f)
+                epaules.add(part);
+            if (!p.has("anim")) continue;
             tissus.add(new Tissu(part, p.get("anim").getAsString(), p.get("force").getAsFloat(), part.xRot));
         }
     }
@@ -80,8 +85,12 @@ class CoucheRelief<T extends LivingEntity, M extends HumanoidModel<T>> extends R
     @Override
     public void render(PoseStack pose, MultiBufferSource buf, int light, T e, float swing, float amount,
                        float partial, float age, float yaw, float pitch) {
-        if (e.isInvisible()) return;
-        M m = getParentModel();
+        if (!e.isInvisible()) dessiner(getParentModel(), pose, buf, light, e, swing, amount, age, false);
+    }
+
+    /** Same drawing on any humanoid model: the outfits worn by players share their baked parts between renderers. */
+    void dessiner(HumanoidModel<?> m, PoseStack pose, MultiBufferSource buf, int light, LivingEntity e,
+                  float swing, float amount, float age, boolean enchante) {
         racine.getChild("head").copyFrom(m.head);
         racine.getChild("body").copyFrom(m.body);
         racine.getChild("right_arm").copyFrom(m.rightArm);
@@ -99,6 +108,19 @@ class CoucheRelief<T extends LivingEntity, M extends HumanoidModel<T>> extends R
             LivingEntityRenderer.getOverlayCoords(e, 0f), m.young);
         if (lueur != null)
             dessiner(pose, buf.getBuffer(RenderType.eyes(lueur)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, m.young);
+        if (enchante)
+            dessiner(pose, buf.getBuffer(RenderType.entityGlintDirect()), light, OverlayTexture.NO_OVERLAY, m.young);
+    }
+
+    /** First person: one arm alone, at the pose of the vanilla hand, without what sits above the shoulder. */
+    void bras(PoseStack pose, MultiBufferSource buf, int light, boolean droit, boolean enchante) {
+        var os = racine.getChild(droit ? "right_arm" : "left_arm");
+        os.setPos(droit ? -5f : 5f, 2f, 0f);
+        os.setRotation(0f, 0f, droit ? .1f : -.1f);
+        for (var p : epaules) p.visible = false;
+        os.render(pose, buf.getBuffer(RenderType.entityCutoutNoCull(texture)), light, OverlayTexture.NO_OVERLAY);
+        if (enchante) os.render(pose, buf.getBuffer(RenderType.entityGlintDirect()), light, OverlayTexture.NO_OVERLAY);
+        for (var p : epaules) p.visible = true;
     }
 
     /** Enfant : memes proportions que AgeableListModel (tete x0.75, corps x0.5), sinon le relief flotte autour du corps. */

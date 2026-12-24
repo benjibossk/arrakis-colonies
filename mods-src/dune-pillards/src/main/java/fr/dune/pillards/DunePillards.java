@@ -32,6 +32,8 @@ public class DunePillards {
         var jeu = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
         jeu.addListener(net.neoforged.neoforge.client.event.RenderLivingEvent.Pre.class, PnjRenderer::avant);
         jeu.addListener(net.neoforged.neoforge.client.event.RenderLivingEvent.Post.class, PnjRenderer::apres);
+        jeu.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre ev) -> TenueJoueur.avant(ev));
+        jeu.addListener((net.neoforged.neoforge.client.event.RenderArmEvent ev) -> TenueJoueur.main(ev));
         jeu.addListener(Tirs::apparition);
         jeu.addListener(Tirs::son);
         jeu.addListener(Tirs::rayons);
@@ -64,6 +66,7 @@ public class DunePillards {
             e.registerItem(ext, o.getValue());
             n++;
         }
+        TenueJoueur.objets(e);
         // l'arbalete vanilla (celle des pillards) prend l'allure du fusil Harkonnen
         e.registerItem(ext, net.minecraft.world.item.Items.CROSSBOW);
         LOG.info("{} drapeaux et armes dessines en relief", n);
@@ -115,6 +118,7 @@ public class DunePillards {
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     private static void couches(EntityRenderersEvent.AddLayers e) {
+        TenueJoueur.couches(e);   // first: CoucheArmure.poser then hides it under the NPC outfits
         JsonObject regles;
         try {
             regles = lire("_regles");

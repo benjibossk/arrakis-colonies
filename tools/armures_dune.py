@@ -8,6 +8,10 @@ Everything is painted on a `Canvas` that stores a material and a tone (0 dark ..
 A shape gets a lit top edge, a shaded bottom edge and a dark contact line on what lies under it, so
 plates read as volumes. Ramps are resolved to colours at the very end.
 
+What a player wears is NOT drawn here: tools/tenues_joueur.py cuts it out of the NPC outfit and dune-pillards draws it
+in volume. The worn layers below are only the fallback of a client that cannot read that outfit; icons that would
+not match the outfit are taken from it (tenues_joueur.ICONES).
+
 Usage:  python tools/armures_dune.py [--preview FILE] [--icons FILE]
 """
 import argparse
@@ -16,8 +20,11 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+import tenues_joueur
+
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'server/kubejs/assets/dune/textures'
+RELIEF = ROOT / 'mods-src/dune-pillards/src/main/resources/assets/dune_pillards'
 
 # Five tones per material, dark to light. plate: armour, cloth: fabric, trim: metal, accent: faction colour.
 COMMON = {'glass': ((9, 11, 13), (20, 25, 29), (38, 48, 54), (80, 102, 110), (160, 190, 196))}
@@ -990,7 +997,7 @@ def main():
             sheet.alpha_composite(figure(l1, l2, .55), (i * 240, 5))
             sheet.alpha_composite(figure(l1, l2, .55 + math.pi), (i * 240, 340))
         for j, piece in enumerate(PIECES):
-            im = icon(fac, piece)
+            im = tenues_joueur.icone(RELIEF, fac, piece) if piece in tenues_joueur.ICONES.get(fac, ()) else icon(fac, piece)
             im.save(ASSETS / f'item/{fac}_{piece}.png')
             slots.alpha_composite(im.resize((128, 128), Image.NEAREST), (i * 180 + 4, j * 140 + 4))
             slots.alpha_composite(im, (i * 180 + 138, j * 140 + 50))
