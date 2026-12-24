@@ -2,11 +2,15 @@ package fr.dune.ships;
 
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.block.BlockEntitySubLevelActor;
+import dev.ryanhcode.sable.api.physics.constraint.FixedConstraintConfiguration;
+import dev.ryanhcode.sable.api.physics.constraint.FixedConstraintHandle;
 import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
 import dev.ryanhcode.sable.companion.math.BoundingBox3dc;
+import dev.ryanhcode.sable.companion.math.Pose3d;
 import dev.ryanhcode.sable.physics.config.dimension_physics.DimensionPhysicsData;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.ryanhcode.sable.sublevel.SubLevel;
+import dev.ryanhcode.sable.sublevel.system.SubLevelPhysicsSystem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -28,6 +32,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Quaterniond;
 import org.joml.Vector3d;
 
 /**
@@ -44,8 +49,16 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     /** On uneven ground it may keep rocking: after five seconds within one block it has landed too. */
     private static final int ROCKING_TICKS = 100;
     private static final double ROCKING = 1;
-    /** Below this tilt (cosine, about 20 degrees) a ship that touches the ground may lie as the ground is. */
-    private static final double TILTED = 0.94;
+    /** On the ground a ship may lean as the ground does, up to this tilt (sine, about 5 degrees). */
+    private static final double LEAN = 0.087;
+    /** It has landed when it leans less than this (cosine, about 7 degrees). */
+    private static final double LEVEL = 0.9925;
+    /** Still leaning more after this long, it is held as it is. */
+    private static final int GIVE_UP_TICKS = 300;
+    /** A held ship looks this often whether its ground is still there. */
+    private static final int GROUND_CHECK = 40;
+    /** Fastest way down of a ground machine that left a cliff; it slows down near the ground. */
+    private static final double DROP = 5;
     private static final double GLIDE = 1.5;
     private static final double TOUCHDOWN = 0.8;
     /** How far ahead the world must be loaded, in blocks. */
@@ -74,12 +87,17 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     private int clock;
     private int stillTicks;
     private int touchTicks;
+    private int landingTicks;
     private double stillLow;
     private double stillHigh;
     private boolean blocked;
     private double lastY = Double.NaN;
     private double holdY = Double.NaN;
     private boolean active;
+    /** Holds a landed ship to the world, so that the physics engine can put it to sleep. */
+    @Nullable
+    private FixedConstraintHandle anchor;
+    private int restGround = Integer.MIN_VALUE;
     private double targetYaw;
     private final Vector3d target = new Vector3d();
 
@@ -268,6 +286,15 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
             landed = false;
             unmanned = HOVER_TICKS;
         }
+        if (landed && clock % GROUND_CHECK == 0) {
+            int ground = ground(world, craft.boundingBox(), 0, 0);
+            if (restGround == Integer.MIN_VALUE) {
+                restGround = ground;
+            } else if (ground < restGround - 1) {
+                landed = false;
+                unmanned = HOVER_TICKS;
+            }
+        }
         active = !landed;
         if (landed) {
             blocked = false;
@@ -326,7 +353,8 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         if (leaving) {
             climb = overVoid && !manned ? 0 : -GLIDE;
         } else if (hover) {
-            climb = Mth.clamp((ground + def.hoverHeight() - box.minY()) * 1.5, -def.descend(), def.climb());
+            double most = clearance > def.hoverHeight() + 8 ? Math.max(DROP, def.descend()) : def.descend();
+            climb = Mth.clamp((ground + def.hoverHeight() - box.minY()) * 1.5, -most, def.climb());
         } else if (manned && up != 0) {
             climb = up > 0 ? up * def.climb() : up * def.descend();
         } else {
@@ -352,8 +380,11 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         // down is asked for and nothing gives way: the ship stands on something
         boolean landing = (leaving || !hover && manned && up < 0) && climb <= -0.5 && speed == 0;
         touchTicks = landing && moved > climb / 20 * 0.5 ? touchTicks + 1 : 0;
-        if (landing && settled(y)) {
+        landingTicks = touchTicks > 0 ? landingTicks + 1 : Math.max(0, landingTicks - 1);
+        if (landing && settled(y) && (top(craft).y > LEVEL || landingTicks > GIVE_UP_TICKS)) {
             landed = true;
+            restGround = ground;
+            landingTicks = 0;
             active = false;
             stillTicks = 0;
             touchTicks = 0;
@@ -432,10 +463,12 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         if (def == null || level == null || !handle.isValid()) {
             return;
         }
+        if (landed) {
+            hold(craft, handle);
+            return;
+        }
+        letGo();
         if (!active) {
-            if (landed) {
-                brake(handle, step);
-            }
             return;
         }
         Vector3d gravity = DimensionPhysicsData.getGravity(level, craft.logicalPose().position());
@@ -453,14 +486,15 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         linear.sub(gravity.mul(step));
 
         // upright, turning at the wanted rate
-        Vector3d top = craft.logicalPose().transformNormal(new Vector3d(0, 1, 0), new Vector3d()).normalize();
+        Vector3d top = top(craft);
         Vector3d angular = new Vector3d(top).cross(0, 1, 0);
         if (top.y < 0 && angular.lengthSquared() < 0.01) {
             angular.set(1, 0, 0);
         }
-        if (touchTicks > 3 && top.y > TILTED) {
-            // on the ground: do not fight its slope, that is what keeps a ship rocking
-            angular.zero();
+        double lean = angular.length();
+        if (touchTicks > 3 && top.y > 0 && lean > 1.0E-6) {
+            // on the ground: do not fight its slope, that is what keeps a ship rocking, only what is too steep to walk
+            angular.mul(Math.max(0, 1 - LEAN / lean));
         }
         limit(angular.mul(4), 1.2);
         angular.y += targetYaw;
@@ -470,17 +504,34 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         handle.addLinearAndAngularVelocity(linear, angular);
     }
 
-    /** Keeps a landed ship from sliding or rocking. Its weight is left alone, and at rest nothing is pushed. */
-    private static void brake(RigidBodyHandle handle, double step) {
-        Vector3d linear = handle.getLinearVelocity(new Vector3d()).negate();
-        linear.y = Math.min(linear.y, 0);
-        Vector3d angular = handle.getAngularVelocity(new Vector3d()).negate();
-        if (linear.lengthSquared() < 4.0E-4 && angular.lengthSquared() < 1.0E-4) {
+    private static Vector3d top(ServerSubLevel craft) {
+        return craft.logicalPose().transformNormal(new Vector3d(0, 1, 0), new Vector3d()).normalize();
+    }
+
+    /**
+     * Ties a landed ship to the world where it stands. It then comes to a complete rest, and after two seconds the
+     * physics engine stops working on it and on its contacts. The tie is not saved: it is made again after a load.
+     */
+    private void hold(ServerSubLevel craft, RigidBodyHandle handle) {
+        if (anchor != null && anchor.isValid()) {
             return;
         }
-        limit(linear, 5.0 * step);
-        limit(angular, 3.0 * step);
-        handle.addLinearAndAngularVelocity(linear, angular);
+        handle.addLinearAndAngularVelocity(handle.getLinearVelocity(new Vector3d()).negate(),
+                handle.getAngularVelocity(new Vector3d()).negate());
+        Pose3d pose = craft.logicalPose();
+        anchor = SubLevelPhysicsSystem.require(craft.getLevel()).getPipeline().addConstraint(null, craft,
+                new FixedConstraintConfiguration(new Vector3d(pose.position()), new Vector3d(pose.rotationPoint()),
+                        new Quaterniond(pose.orientation())));
+    }
+
+    /** Also for a helm that is taken away; not when its chunk unloads, the engine drops the tie with the ship. */
+    void letGo() {
+        if (anchor != null) {
+            if (anchor.isValid()) {
+                anchor.remove();
+            }
+            anchor = null;
+        }
     }
 
     private static void limit(Vector3d vector, double length) {

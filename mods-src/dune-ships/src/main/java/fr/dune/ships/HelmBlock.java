@@ -101,4 +101,12 @@ public final class HelmBlock extends BaseEntityBlock {
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
+        if (!next.is(this) && level.getBlockEntity(pos) instanceof HelmBlockEntity helm) {
+            helm.letGo();
+        }
+        super.onRemove(state, level, pos, next, moved);
+    }
 }
