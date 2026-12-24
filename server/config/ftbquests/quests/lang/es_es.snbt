@@ -228,6 +228,8 @@
 	quest.51565A6BAA8BEAD1.title: "Contrato: especia para la casa"
 	quest.51A2472A4034B7E4.quest_desc: ["Cuero e hilo dan una membrana de ala. Saltar sube, correr baja. Vuela sobre Arrakis, nunca entre mundos: para eso está la Cofradía. El esquema del ornitóptero va en la cuadrícula de fabricación y no se gasta."]
 	quest.51A2472A4034B7E4.title: "El ornitóptero"
+	quest.51F87DD7698FA7A6.quest_desc: ["El mundo de las Bene Gesserit: llanuras de barro, acantilados oscuros y cielo frío. El terminal de la Cofradía indica allí la Escuela Madre. Las Hermanas dejan entrar a los visitantes."]
+	quest.51F87DD7698FA7A6.title: "Wallach IX"
 	quest.5221E0609FC927F2.quest_desc: ["Desbloquea las hélices inteligentes y el ensamblador físico. Aplica el esquema con un desplegador de Create sobre una hélice o un mecanismo de precisión: el esquema no se consume. Los contrabandistas lo venden a quienes tienen su confianza (reputación 25)."]
 	quest.5221E0609FC927F2.title: "Esquema: ornitóptero"
 	quest.522E67C6FC49A3AF.quest_desc: ["Enseñad a los capitanes una bolsa llena. Solo siguen a quien puede pagar."]
@@ -292,6 +294,8 @@
 	quest.6CDE29D3B9723201.title: "Agua escondida"
 	quest.6D511415EE25B728.quest_desc: ["Pactad con los Fremen: anillos de agua como prenda de confianza, y os dejarán cruzar sus arenas. Elegid este camino o el otro."]
 	quest.6D511415EE25B728.title: "El trato del sietch"
+	quest.6F75A7446E12D4BD.quest_desc: ["El planeta prisión del Emperador, donde se forjan los Sardaukar. El terminal de la Cofradía indica allí el lugar más cercano: una explanada o una prisión. Id armados, nadie os dará la bienvenida."]
+	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
 	quest.6FD050087327BEE9.quest_desc: ["Fabricad un pico de hierro. La arena esconde poco hierro: el pecio, las caravanas y los campamentos de guerra dan más."]
 	quest.6FD050087327BEE9.title: "Herramientas improvisadas"
 	quest.700B4778008F7649.quest_desc: ["Cada gota cuenta. Un frasco de cristal y una fibra plástica dan tu primer literjon."]

@@ -7,7 +7,10 @@ const DV_PLANETS = {
   arrakis: { dim: 'dune:arrakis', x: 80, z: 0, solari: 30, spice: 12, ships: ['atreides:-1:-1', 'harkonnen:1:-1', 'smugglers:-1:1', 'guild:1:1'] },
   caladan: { dim: 'dune:caladan', x: 0, z: 0, solari: 40, spice: 16, ships: ['atreides:-1:-1', 'guild:1:1', 'cargo_yard:1:-1', 'cargo_yard:-1:1'] },
   giedi: { dim: 'dune:giedi_prime', x: 0, z: 0, solari: 40, spice: 16, ships: ['harkonnen:1:-1', 'guild:1:1', 'cargo_yard:-1:-1', 'cargo_yard:-1:1'] },
-  kaitain: { dim: 'dune:kaitain', x: 0, z: 0, solari: 80, spice: 32, ships: ['corrino:1:-1', 'guild:1:1', 'cargo_yard:-1:-1', 'cargo_yard:-1:1'] }
+  kaitain: { dim: 'dune:kaitain', x: 0, z: 0, solari: 80, spice: 32, ships: ['corrino:1:-1', 'guild:1:1', 'cargo_yard:-1:-1', 'cargo_yard:-1:1'] },
+  // nobody's home: worlds to visit, the dearest of the Guild's fares
+  salusa: { dim: 'dune:salusa_secundus', x: 0, z: 0, solari: 100, spice: 40, ships: ['corrino:1:-1', 'guild:1:1', 'cargo_yard:-1:1'] },
+  wallach: { dim: 'dune:wallach_ix', x: 0, z: 0, solari: 100, spice: 40, ships: ['guild:1:1', 'cargo_yard:-1:-1'] }
 }
 const DV_SHIP_SIZE = { harkonnen: [21, 23], atreides: [21, 23], corrino: [17, 21], smugglers: [16, 22], guild: [17, 23], cargo_yard: [20, 18] } // [x, z] of the templates, printed by tools/gen_ships.py
 const DV_MONEY = { solari: 'dune:solari', spice: 'dunemm:spice' }
@@ -117,13 +120,14 @@ const DV_STAFF = { guild_agent: 2, choam_factor: -2 }
 // Same thing with its own flag, for the people only one planet has. The Bashar collects the tribute (dune_imperium.js).
 const DV_GARRISON = { kaitain: { sardaukar_bashar: 5 } }
 // Gives the mission of the prologue (dune_homeworld.js); the Bashar does it for House Corrino
-const DV_HOUSE = { caladan: { atreides_officer: 5 }, giedi: { harkonnen_officer: 5 }, kaitain: { reverend_mother: -5 } }
+const DV_HOUSE = { caladan: { atreides_officer: 5 }, giedi: { harkonnen_officer: 5 }, kaitain: { reverend_mother: -5 }, wallach: { sister_a: 5, sister_b: -5 } }
 // [dx, dz, yaw]: next to the smugglers' ship on Arrakis, in the free corner elsewhere
 const DV_SMUGGLERS = {
   arrakis: { smuggler_boss: [-6, 12, -90] },
   caladan: { smuggler_contact: [-18, 18, -135] },
   giedi: { smuggler_contact: [-18, 18, -135] },
-  kaitain: { smuggler_contact: [-18, 18, -135] }
+  kaitain: { smuggler_contact: [-18, 18, -135] },
+  salusa: { smuggler_contact: [-18, 18, -135] }
 }
 function dvStaff(server, key, port) {
   dvPlaceStaff(server, key, port, DV_STAFF, 'staff')

@@ -1,0 +1,93 @@
+{
+ "type": "dune:salusa_secundus",
+ "generator": {
+  "type": "minecraft:noise",
+  "settings": "dune:salusa_secundus",
+  "biome_source": {
+   "type": "minecraft:multi_noise",
+   "biomes": [
+    {
+     "biome": "dune:salusa_ridges",
+     "parameters": {
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       -1.2,
+       1.2
+      ],
+      "continentalness": [
+       -1.2,
+       1.2
+      ],
+      "erosion": [
+       -2,
+       -0.26
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
+      "depth": 0,
+      "offset": 0
+     }
+    },
+    {
+     "biome": "dune:salusa_scars",
+     "parameters": {
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       -1.2,
+       1.2
+      ],
+      "continentalness": [
+       -2,
+       -0.02
+      ],
+      "erosion": [
+       -0.26,
+       2
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
+      "depth": 0,
+      "offset": 0
+     }
+    },
+    {
+     "biome": "dune:salusa_barrens",
+     "parameters": {
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       -1.2,
+       1.2
+      ],
+      "continentalness": [
+       -0.02,
+       2
+      ],
+      "erosion": [
+       -0.26,
+       2
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
+      "depth": 0,
+      "offset": 0
+     }
+    }
+   ]
+  }
+ }
+}

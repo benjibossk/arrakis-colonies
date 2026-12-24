@@ -190,7 +190,10 @@ public class Musique {
             default -> {
                 boolean nuit = mc.level != null && mc.level.getDayTime() % 24000 >= 13000;
                 var planete = s.startsWith("dune:") ? s.substring(5) : "arrakis";
-                var lieu = planete.equals("arrakis") ? (nuit ? "arrakis_night" : "arrakis_day") : planete;
+                var lieu = planete.equals("arrakis") ? (nuit ? "arrakis_night" : "arrakis_day")
+                        // no track of their own yet: the theme of the House that holds the planet
+                        : planete.equals("salusa_secundus") ? "house_corrino"
+                        : planete.equals("wallach_ix") ? "house_bene_gesserit" : planete;
                 var theme = "house_" + maison;
                 themeMaison = !themeMaison;
                 var defaut = planete.equals("arrakis") ? "arrakis_day" : "menu";

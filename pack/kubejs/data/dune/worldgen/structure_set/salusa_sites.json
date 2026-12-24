@@ -1,0 +1,23 @@
+{
+ "structures": [
+  {
+   "structure": "dune:salusa_parade",
+   "weight": 2
+  },
+  {
+   "structure": "dune:salusa_prison",
+   "weight": 3
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 24,
+  "separation": 11,
+  "salt": 51016,
+  "ground": {
+   "radius": 32,
+   "max_rise": 14,
+   "min_y": 58
+  }
+ }
+}

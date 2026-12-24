@@ -1,0 +1,48 @@
+{
+ "has_precipitation": true,
+ "temperature": 0.5,
+ "downfall": 0.8,
+ "effects": {
+  "sky_color": 7304307,
+  "fog_color": 8159098,
+  "water_color": 4867126,
+  "water_fog_color": 1973012,
+  "mood_sound": {
+   "block_search_extent": 8,
+   "offset": 2.0,
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000
+  },
+  "grass_color": 6183486,
+  "foliage_color": 5525562,
+  "particle": {
+   "options": {
+    "type": "minecraft:rain"
+   },
+   "probability": 0.02
+  }
+ },
+ "spawners": {},
+ "spawn_costs": {},
+ "carvers": {},
+ "features": [
+  [],
+  [],
+  [
+   "dune:scenery/salusa_monolith",
+   "dune:scenery/salusa_ruin",
+   "dune:scenery/salusa_boulders",
+   "dune:scenery/salusa_dead_tree"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ]
+}

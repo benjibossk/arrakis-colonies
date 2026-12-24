@@ -228,6 +228,8 @@
 	quest.51565A6BAA8BEAD1.title: "Contrat : de l'épice pour la maison"
 	quest.51A2472A4034B7E4.quest_desc: ["Cuir et ficelle donnent une membrane d'aile. Saut pour monter, sprint pour descendre. Il survole Arrakis, jamais d'un monde à l'autre : pour cela, voyez la Guilde. Le schéma d'ornithoptère se place dans la grille de fabrication et vous reste."]
 	quest.51A2472A4034B7E4.title: "L'ornithoptère"
+	quest.51F87DD7698FA7A6.quest_desc: ["Le monde du Bene Gesserit : plaines de boue, falaises sombres, ciel froid. Le terminal de la Guilde y indique l'École Mère. Les Sœurs laissent entrer les visiteurs."]
+	quest.51F87DD7698FA7A6.title: "Wallach IX"
 	quest.5221E0609FC927F2.quest_desc: ["Débloque les hélices intelligentes et l'assembleur physique. Appliquez le schéma avec un déployeur Create sur une hélice ou un mécanisme de précision : le schéma n'est pas consommé. Les contrebandiers le vendent à ceux qui ont leur confiance (réputation 25)."]
 	quest.5221E0609FC927F2.title: "Schéma : Ornithoptère"
 	quest.522E67C6FC49A3AF.quest_desc: ["Montrez aux capitaines une bourse pleine. Ils ne suivent que qui peut payer."]
@@ -292,6 +294,8 @@
 	quest.6CDE29D3B9723201.title: "L'eau cachée"
 	quest.6D511415EE25B728.quest_desc: ["Traitez avec les Fremen : des anneaux d'eau en gage de confiance, et ils vous laissent franchir leurs sables. Choisissez cette route, ou l'autre."]
 	quest.6D511415EE25B728.title: "Le pacte du sietch"
+	quest.6F75A7446E12D4BD.quest_desc: ["La planète-prison de l'Empereur, où l'on forge les Sardaukar. Le terminal de la Guilde y indique le lieu le plus proche : un terrain de revue ou une prison. Allez-y armé, personne ne vous accueillera."]
+	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
 	quest.6FD050087327BEE9.quest_desc: ["Fabriquez une pioche en fer. Le sable cache peu de fer : l'épave, les caravanes et les camps de guerre en donnent plus."]
 	quest.6FD050087327BEE9.title: "Outils de fortune"
 	quest.700B4778008F7649.quest_desc: ["Chaque goutte compte. Une fiole en verre et une fibre plastique donnent votre premier literjon."]

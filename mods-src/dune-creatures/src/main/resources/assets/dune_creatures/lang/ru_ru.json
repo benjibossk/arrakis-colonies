@@ -45,5 +45,9 @@
   "entity.dune_creatures.park_deer": "Парковый олень",
   "item.dune_creatures.park_deer_spawn_egg": "Яйцо призыва: Парковый олень",
   "entity.dune_creatures.imperial_lion": "Императорский лев",
-  "item.dune_creatures.imperial_lion_spawn_egg": "Яйцо призыва: Императорский лев"
+  "item.dune_creatures.imperial_lion_spawn_egg": "Яйцо призыва: Императорский лев",
+  "entity.dune_creatures.laza_tiger": "Тигр лаза",
+  "item.dune_creatures.laza_tiger_spawn_egg": "Яйцо призыва: Тигр лаза",
+  "entity.dune_creatures.moor_goat": "Горная коза",
+  "item.dune_creatures.moor_goat_spawn_egg": "Яйцо призыва: Горная коза"
 }

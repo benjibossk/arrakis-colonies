@@ -228,6 +228,8 @@
 	quest.51565A6BAA8BEAD1.title: "Contratto: spezia per la casa"
 	quest.51A2472A4034B7E4.quest_desc: ["Cuoio e filo danno una membrana alare. Salto per salire, corsa per scendere. Vola su Arrakis, mai tra i mondi: per quello c'è la Gilda. Lo schema dell'ornitottero va nella griglia di fabbricazione e resta tuo."]
 	quest.51A2472A4034B7E4.title: "L'ornitottero"
+	quest.51F87DD7698FA7A6.quest_desc: ["Il mondo delle Bene Gesserit: distese di fango, scogliere scure, cielo freddo. Il terminale della Gilda indica la Scuola Madre. Le Sorelle lasciano entrare i visitatori."]
+	quest.51F87DD7698FA7A6.title: "Wallach IX"
 	quest.5221E0609FC927F2.quest_desc: ["Sblocca le eliche intelligenti e l'assemblatore fisico. Applica lo schema con un deployer Create su un'elica o su un meccanismo di precisione: lo schema non viene consumato. I contrabbandieri lo vendono a chi ha la loro fiducia (reputazione 25)."]
 	quest.5221E0609FC927F2.title: "Schema: ornitottero"
 	quest.522E67C6FC49A3AF.quest_desc: ["Mostrate ai capitani una borsa piena. Seguono solo chi può pagare."]
@@ -292,6 +294,8 @@
 	quest.6CDE29D3B9723201.title: "Acqua nascosta"
 	quest.6D511415EE25B728.quest_desc: ["Accordatevi coi Fremen: anelli d'acqua in pegno di fiducia, e vi lasciano attraversare le sabbie. Scegliete questa strada o l'altra."]
 	quest.6D511415EE25B728.title: "Il patto del sietch"
+	quest.6F75A7446E12D4BD.quest_desc: ["Il pianeta prigione dell'Imperatore, dove si forgiano i Sardaukar. Il terminale della Gilda indica il luogo più vicino: una piazza d'armi o una prigione. Andateci armati, nessuno vi darà il benvenuto."]
+	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
 	quest.6FD050087327BEE9.quest_desc: ["Fabbricate un piccone di ferro. La sabbia nasconde poco ferro: il relitto, le carovane e gli accampamenti di guerra ne danno di più."]
 	quest.6FD050087327BEE9.title: "Attrezzi di fortuna"
 	quest.700B4778008F7649.quest_desc: ["Ogni goccia conta. Una bottiglia di vetro e una fibra plastica danno il tuo primo literjon."]

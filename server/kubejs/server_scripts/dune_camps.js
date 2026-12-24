@@ -167,7 +167,7 @@ const campMurs = (r, a, b, c, d, y1, y2, bloc) => {
 }
 
 // Ground under the platform where the terrain drops: each layer a little wider, so no edge floats
-const CAMP_SOIL = { 'dune:arrakis': 'sandstone', 'dune:caladan': 'dirt', 'dune:giedi_prime': 'blackstone', 'dune:kaitain': 'stone' }
+const CAMP_SOIL = { 'dune:arrakis': 'sandstone', 'dune:caladan': 'dirt', 'dune:giedi_prime': 'blackstone', 'dune:kaitain': 'stone', 'dune:salusa_secundus': 'cobbled_deepslate', 'dune:wallach_ix': 'stone' }
 const campSocle = (r, dim) => {
   for (let i = 2; i <= 9; i++) {
     let l = 7 + Math.floor((i - 1) / 2)
@@ -485,6 +485,7 @@ const CAMP_PECHEUR = 'summon minecraft:villager ~ ~ ~ {CustomName:\'{"translate"
 // marker tag -> message and colour, for the sites of the other planets
 const CAMP_SITES = [['caladan_hameau', 'hamlet', 'aqua'], ['caladan_fort', 'keep', 'aqua'], ['giedi_usine', 'factory', 'red'], ['kaitain_pavillon', 'pavilion', 'gold'],
   ['giedi_arene', 'arena', 'red'], ['kaitain_theatre', 'theatre', 'gold'],
+  ['salusa_parade', 'parade', 'gold'], ['salusa_prison', 'prison', 'red'], ['wallach_school', 'school', 'light_purple'],
   ['harkonnen_moissonneuse', 'harvester', 'red'], ['smuggler_harvester', 'smuggler_harvester', 'dark_aqua'],
   ['atreides_thopter', 'thopter_atreides', 'green'], ['harkonnen_thopter', 'thopter_harkonnen', 'red'], ['smuggler_thopter', 'thopter_smugglers', 'dark_aqua']]
 ServerEvents.tick(e => {
@@ -504,6 +505,12 @@ ServerEvents.tick(e => {
     s.runCommandSilent(`${at}corrino_g] at @s run ${garde('corrino', '~ ~ ~', '', false)}`)
     // scrap hunters around a crashed ornithopter
     s.runCommandSilent(`${at}scavenger] at @s run summon dune_creatures:brigand ~ ~ ~ {PersistenceRequired:1b}`)
+    s.runCommandSilent(`${at}laza_tiger] at @s run summon dune_creatures:laza_tiger ~ ~ ~ {PersistenceRequired:1b}`)
+    // the Sisters of the Mother School on Wallach IX
+    ;[['bg_mother', 'reverend_mother'], ['bg_sister,sort=nearest,limit=3', 'sister_a'], ['bg_sister,sort=furthest,limit=3', 'sister_b']].forEach(l =>
+      s.runCommandSilent(`${at}${l[0]}] at @s run easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${l[1]}.npc.snbt ~ ~ ~`))
+    // the Reverend Mother faces the hall, not the wall behind her seat
+    s.runCommandSilent(`${at}bg_mother] at @s run tp @e[tag=dune_npc_reverend_mother,distance=..2] ~ ~ ~ ~180 0`)
     s.runCommandSilent(`${at}caladan_pecheur] at @s run ${CAMP_PECHEUR}`)
     CAMP_SITES.forEach(l => {
       if (resultat(s, `${at}${l[0]},limit=1] if entity @s`)) p.tell(TR(`camp.${l[1]}`).color(l[2]))

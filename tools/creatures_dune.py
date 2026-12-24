@@ -262,15 +262,39 @@ def imperial_lion():
     quad(c, 11, 2.6, -5.5, 8, 3, 3.2, 'patte')
     c.bone('tail', (0, 17.5, 11), None, (-38, 0, 0)); c.b('tail', -.6, 16.8, 11, 1.2, 1.2, 9, 'robe'); c.bone('tail2', (0, 17.4, 20), 'tail', (30, 0, 0)); c.b('tail2', -.6, 16.8, 20, 1.2, 1.2, 4, 'robe').b('tail2', -1.3, 16.1, 24, 2.6, 2.6, 3.4, 'bout')
 
-for f in (muaddib, cielago, sandtrout, desert_hawk, kit_fox, scorpion, caladan_bull, panther_fish, sea_bird, war_hound, foundry_rat, smog_crow, peacock, park_deer, imperial_lion): f()
+def laza_tiger():
+    """Salusa Secundus: long, low, striped; the servo implant of the Corrinos behind the skull"""
+    c = C('laza_tiger', 'walk', 1.15, dict(robe=('a8692f', 'd8c3a0'), sombre=('8f5426', '6f3f1e'), tete=('ad6e33', 'd9c4a2'), mufle=('e4d8c2',), nez=('3a201c',), oeil=('d8e04a', '8a8f22'), acier=('7d8488', '51585c'), feu=('e02a1a',), croc=('f0e8d4',), patte=('9d602b', 'c9ae88'), bout=('1d1512',)))
+    c.b('body', -4, 9.5, -9, 8, 8.5, 10, 'robe', 'bandes').b('body', -3.5, 10, 1, 7, 7.5, 11, 'robe', 'bandes').b('body', -3, 17.6, -9, 6, 1.6, 6, 'sombre', 'bandes')
+    c.bone('head', (0, 16.5, -9)); c.b('head', -4, 13, -16, 8, 7.5, 7.5, 'tete', 'bandes').b('head', -2.6, 13, -19.5, 5.2, 4, 4, 'mufle').b('head', -1.3, 16.2, -19.9, 2.6, 1.1, 1.2, 'nez', 'uni')
+    c.b('head', -5, 12.6, -13.5, 10, 5, 3, 'mufle', 'plumes').lr('head', -3.9, 19.8, -13, 2.4, 2, 1, 'sombre')
+    c.b('head', -3, 17.3, -16.3, 1.6, 1, .6, 'oeil', 'uni').b('head', 1.4, 17.3, -16.3, 1.6, 1, .6, 'oeil', 'uni').lr('head', -2.3, 11.2, -19.2, .8, 2, .8, 'croc', 'uni')
+    c.b('head', -1.5, 20.3, -12, 3, 1.4, 4, 'acier', 'uni').b('head', -.5, 21.6, -10.8, 1, 1, 1, 'feu', 'uni')
+    c.bone('jaw', (0, 14, -15), 'head', (8, 0, 0)); c.b('jaw', -2.2, 11.6, -19, 4.4, 1.5, 5, 'mufle')
+    quad(c, 10.5, 2.7, -6, 9, 3.2, 3.4, 'patte')
+    c.bone('tail', (0, 16.5, 12), None, (-30, 0, 0)); c.b('tail', -.8, 15.8, 12, 1.6, 1.6, 9, 'robe', 'bandes'); c.bone('tail2', (0, 16.6, 21), 'tail', (34, 0, 0)); c.b('tail2', -.8, 15.8, 21, 1.6, 1.6, 7, 'sombre', 'bandes').b('tail2', -.9, 15.7, 27.5, 1.8, 1.8, 2.5, 'bout')
+
+def moor_goat():
+    """Wallach IX: small, grey, long coat to the knees, horns swept back"""
+    c = C('moor_goat', 'walk', .9, dict(laine=('8f8b84', '5d5954'), dos=('55504a', '6c6761'), face=('4a4540', '3a3632'), museau=('b5afa5',), corne=('6f6353', '3f372d'), barbe=('c9c4ba', '9d978c'), sabot=('1d1a18',), patte=('6d6861', '4b4743'), oeil=('d6a93a', '7a5a16')))
+    c.b('body', -4, 8.5, -7, 8, 9, 14, 'laine', 'plumes').b('body', -2.5, 17, -7, 5, 1.2, 14, 'dos', 'plumes').b('body', -4.4, 6.5, -5.5, 8.8, 4, 11, 'laine', 'plumes')
+    c.bone('neck', (0, 15, -6), None, (18, 0, 0)); c.b('neck', -2.4, 13, -9, 4.8, 8, 5, 'laine', 'plumes')
+    c.bone('head', (0, 20, -8)); c.b('head', -2.2, 18.5, -13, 4.4, 4.6, 6, 'face').b('head', -1.6, 18.3, -15.5, 3.2, 3, 3, 'museau').b('head', -.9, 14.8, -14.2, 1.8, 3.8, 1.6, 'barbe', 'plumes'); yeux(c, 2.2, 21, -11.6, 1.1)
+    c.bones('ear_r', (-2, 21.8, -8.5), 'head', (0, 20, -14)); c.lr('ear_r', -5, 21, -9, 3.2, 1.6, .9, 'face')
+    c.bones('horn_r', (-1.3, 22.6, -9.5), 'head', (-35, 0, -14)); c.lr('horn_r', -2.1, 22.6, -10.3, 1.7, 5, 1.8, 'corne', 'plumes')
+    c.bones('horn2_r', (-1.3, 27.4, -9.5), 'horn_r', (-48, 0, -8)); c.lr('horn2_r', -1.9, 27.2, -10.1, 1.3, 5, 1.4, 'corne', 'plumes')
+    quad(c, 9, 2.5, -4.6, 5, 2.2, 2.4, 'patte', 'sabot')
+    c.bone('tail', (0, 16.5, 7), None, (28, 0, 0)); c.b('tail', -1, 15.5, 6.8, 2, 1.6, 3, 'dos')
+
+for f in (muaddib, cielago, sandtrout, desert_hawk, kit_fox, scorpion, caladan_bull, panther_fish, sea_bird, war_hound, foundry_rat, smog_crow, peacock, park_deer, imperial_lion, laza_tiger, moor_goat): f()
 
 if __name__ == '__main__':
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     for c in C.tous: c.ecrit(sys.argv[1])
     print(len(C.tous), 'creatures')
     if len(sys.argv) > 2:
-        W, H = 330, 250; s = Image.new('RGB', (W*6, (H+18)*5), (24, 22, 20)); d = ImageDraw.Draw(s)
-        FOND = dict(caladan_bull=0, panther_fish=0, sea_bird=0, war_hound=1, foundry_rat=1, smog_crow=1, peacock=2, park_deer=2, imperial_lion=2)
+        W, H = 330, 250; s = Image.new('RGB', (W*6, (H+18)*6), (24, 22, 20)); d = ImageDraw.Draw(s)
+        FOND = dict(caladan_bull=0, panther_fish=0, sea_bird=0, war_hound=1, foundry_rat=1, smog_crow=1, peacock=2, park_deer=2, imperial_lion=2, laza_tiger=1, moor_goat=0)
         for i, c in enumerate(C.tous):
             fond = [(120, 145, 120), (125, 122, 126), (150, 165, 125)][FOND[c.nom]] if c.nom in FOND else (196, 160, 108)
             for j, yaw in enumerate((38, 205)):

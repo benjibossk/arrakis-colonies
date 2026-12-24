@@ -228,6 +228,8 @@
 	quest.51565A6BAA8BEAD1.title: "Contract: Spice for the House"
 	quest.51A2472A4034B7E4.quest_desc: ["Leather and string make a wing membrane. Jump climbs, sprint descends. It flies over Arrakis, never between worlds: for that, see the Guild. The ornithopter schematic goes into the crafting grid and stays yours."]
 	quest.51A2472A4034B7E4.title: "The Ornithopter"
+	quest.51F87DD7698FA7A6.quest_desc: ["The world of the Bene Gesserit: mud flats, dark cliffs, a cold sky. The Guild terminal there points to the Mother School. The Sisters let visitors in."]
+	quest.51F87DD7698FA7A6.title: "Wallach IX"
 	quest.5221E0609FC927F2.quest_desc: ["Unlocks smart propellers and the physics assembler. Apply the schematic with a Create deployer on a propeller or a precision mechanism: the schematic is not consumed. Smugglers sell it to those they trust (reputation 25)."]
 	quest.5221E0609FC927F2.title: "Schematic: Ornithopter"
 	quest.522E67C6FC49A3AF.quest_desc: ["Show the captains a full purse. They only follow someone who can pay."]
@@ -292,6 +294,8 @@
 	quest.6CDE29D3B9723201.title: "Hidden Water"
 	quest.6D511415EE25B728.quest_desc: ["Deal with the Fremen: water rings as a token of trust, and they let you cross their sands. Choose this road, or the other."]
 	quest.6D511415EE25B728.title: "The Sietch Deal"
+	quest.6F75A7446E12D4BD.quest_desc: ["The Emperor's prison planet, where the Sardaukar are made. The Guild terminal there points to the nearest place: a parade ground or a prison. Go in armed, nobody will welcome you."]
+	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
 	quest.6FD050087327BEE9.quest_desc: ["Make an iron pickaxe. The sand hides little iron: the wreck, the caravans and the war camps give more."]
 	quest.6FD050087327BEE9.title: "Makeshift Tools"
 	quest.700B4778008F7649.quest_desc: ["Every drop counts. A glass bottle and a plastic fiber make your first literjon."]

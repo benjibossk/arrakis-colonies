@@ -1,0 +1,12 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/round_platform_1",
+   "dune:scenery/round_platform_2"
+  ],
+  "sink": 2,
+  "max_rise": 4,
+  "depth": 3
+ }
+}

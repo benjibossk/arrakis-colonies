@@ -1,17 +1,1 @@
-{
-  "replace": false,
-  "values": [
-    "dune:giedi_crags",
-    "dune:giedi_industrial",
-    "dune:giedi_wastes",
-    "dune:caladan_coast",
-    "dune:caladan_deep_ocean",
-    "dune:caladan_forest",
-    "dune:caladan_highlands",
-    "dune:caladan_ocean",
-    "dune:kaitain_gardens",
-    "dune:kaitain_meadows",
-    "dune:kaitain_parks",
-    "dune:kaitain_waters"
-  ]
-}
+{"replace":false,"values":["dune:giedi_crags","dune:giedi_industrial","dune:giedi_wastes","dune:caladan_coast","dune:caladan_deep_ocean","dune:caladan_forest","dune:caladan_highlands","dune:caladan_ocean","dune:kaitain_gardens","dune:kaitain_meadows","dune:kaitain_parks","dune:kaitain_waters","dune:salusa_barrens","dune:salusa_scars","dune:salusa_ridges","dune:wallach_flats","dune:wallach_moors","dune:wallach_cliffs"]}

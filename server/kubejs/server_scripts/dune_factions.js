@@ -177,7 +177,9 @@ function offers(f, p) {
 const CARAVAN_BANNED = {
   'dune:caladan': ['fremen', 'harkonnen', 'corrino'],
   'dune:giedi_prime': ['fremen', 'atreides', 'smugglers'],
-  'dune:kaitain': ['fremen', 'smugglers']
+  'dune:kaitain': ['fremen', 'smugglers'],
+  'dune:salusa_secundus': ['fremen', 'atreides', 'harkonnen'],
+  'dune:wallach_ix': ['fremen', 'harkonnen', 'smugglers']
 }
 function caravanMayCome(p, f) {
   const banned = CARAVAN_BANNED[String(p.level.dimension)]

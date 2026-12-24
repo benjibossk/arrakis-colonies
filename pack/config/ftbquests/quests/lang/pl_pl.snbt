@@ -228,6 +228,8 @@
 	quest.51565A6BAA8BEAD1.title: "Kontrakt: przyprawa dla rodu"
 	quest.51A2472A4034B7E4.quest_desc: ["Skóra i nić dają błonę skrzydła. Skok wznosi, sprint obniża. Lata nad Arrakis, nigdy między światami: od tego jest Gildia. Schemat ornitoptera wkłada się do siatki rzemieślniczej i nie znika."]
 	quest.51A2472A4034B7E4.title: "Ornitopter"
+	quest.51F87DD7698FA7A6.quest_desc: ["Świat Bene Gesserit: błotniste równiny, ciemne klify, zimne niebo. Terminal Gildii wskazuje tam Szkołę Matkę. Siostry wpuszczają gości."]
+	quest.51F87DD7698FA7A6.title: "Wallach IX"
 	quest.5221E0609FC927F2.quest_desc: ["Odblokowuje inteligentne śmigła i montażownię fizyczną. Zastosuj schemat deployerem z Create na śmigle lub precyzyjnym mechanizmie: schemat nie jest zużywany. Przemytnicy sprzedają go tym, którym ufają (reputacja 25)."]
 	quest.5221E0609FC927F2.title: "Schemat: ornitopter"
 	quest.522E67C6FC49A3AF.quest_desc: ["Pokażcie kapitanom pełną sakiewkę. Idą tylko za tym, kto płaci."]
@@ -292,6 +294,8 @@
 	quest.6CDE29D3B9723201.title: "Ukryta woda"
 	quest.6D511415EE25B728.quest_desc: ["Dogadajcie się z Fremenami: wodne pierścienie na znak zaufania, a przepuszczą was przez swoje piaski. Wybierzcie tę drogę albo drugą."]
 	quest.6D511415EE25B728.title: "Układ z siczą"
+	quest.6F75A7446E12D4BD.quest_desc: ["Więzienna planeta Imperatora, gdzie kuje się Sardaukarów. Terminal Gildii wskazuje tam najbliższe miejsce: plac apelowy albo więzienie. Idźcie uzbrojeni, nikt was nie powita."]
+	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
 	quest.6FD050087327BEE9.quest_desc: ["Zróbcie żelazny kilof. Piasek kryje mało żelaza: więcej dają wrak, karawany i obozy wojenne."]
 	quest.6FD050087327BEE9.title: "Prowizoryczne narzędzia"
 	quest.700B4778008F7649.quest_desc: ["Każda kropla się liczy. Szklana butelka i włókno plastikowe dają pierwszy literjon."]

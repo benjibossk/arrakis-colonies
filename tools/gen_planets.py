@@ -1,4 +1,4 @@
-"""Ground, biome map and scenery of the four planets. Patches the worldgen files in place, everything not named here is kept.
+"""Ground, biome map and scenery of the six planets. Patches the worldgen files in place, everything not named here is kept.
 Palettes: docs/PLANET_BIOMES.md. Scenery templates: tools/gen_scenery.py (run it first).
 Usage: python tools/gen_planets.py [server/kubejs]"""
 import glob, json, os, sys
@@ -82,6 +82,25 @@ kaitain = seq(FLOOR,
     when(biome('kaitain_waters'), when(no(above(34, 1)), when(deep(3), seq(when(noise(.2), 'calcite'), 'sand')))),
     turf(), when(deep(6, 4), marble), DEEPSLATE)
 
+# Salusa Secundus: mud and wet dark stone, a prison world under the rain
+slate = strata([('deepslate', 5), ('tuff', 2), ('cobbled_deepslate', 3), ('deepslate', 4), ('smooth_basalt', 2), ('tuff', 3)], 30, 11)
+mire = seq(when(noise(.55), 'gravel'), when(noise(-.09, .05), 'packed_mud'), when(noise(-9, -.6), 'coarse_dirt'), when(noise(.1, .3, 'gravel'), 'tuff'), 'mud')
+salusa = seq(FLOOR,
+    when(STEEP, when(deep(5, 4), slate)),
+    when(biome('salusa_ridges'), when(deep(3), seq(when(noise(.4), 'gravel'), when(noise(-9, -.65), 'packed_mud'), slate))),
+    when(biome('salusa_scars'), when(no(above(62, 1)), when(deep(2), seq(when(noise(.1), 'gravel'), 'mud')))),
+    when(deep(2), mire), when(deep(5, 4), 'packed_mud'), DEEPSLATE)
+
+# Wallach IX: brown mud plains full of pale pools, dark cliffs, thin cold grass
+crag = strata([('stone', 4), ('deepslate', 3), ('tuff', 3), ('andesite', 2), ('deepslate', 4), ('stone', 2)], 40, 9)
+wallach = seq(FLOOR,
+    when(STEEP, when(deep(5, 4), crag)),
+    when(no(DRY), when(deep(2), seq(when(noise(.3), 'gravel'), 'clay'))),
+    when(biome('wallach_flats'), seq(when(noise(.5), turf('moss_block', 'mud')), when(noise(-.12, .1), turf('coarse_dirt', 'mud')), when(deep(2), seq(when(noise(-9, -.5), 'packed_mud'), 'mud')))),
+    when(biome('wallach_cliffs'), seq(when(noise(.35), when(deep(2), crag)), when(noise(-9, -.6), turf('moss_block')))),
+    when(noise(-.08, .03), turf('coarse_dirt')), when(noise(.75), when(deep(2), crag)),
+    turf(), DEEPSLATE)
+
 # ---------- shape of the ground ----------
 def dens(t, **k): return {'type': MC + t, **k}
 def add(a, b): return dens('add', argument1=a, argument2=b)
@@ -100,6 +119,27 @@ def arrakis_density():
     height = add(add(mul(3, massif), dunes), add(wall, mul(calm, mul(.45, RIDGES))))
     ramp = dens('y_clamped_gradient', from_y=40, to_y=240, from_value=1.2, to_value=-3.6)
     return dens('interpolated', argument=add(ramp, add(height, mul(rough, MC + 'overworld/base_3d_noise'))))
+
+def gate(x, at, k): return clamp(mul(k, add(-at, x)), 0, 1)  # 0 below `at`, 1 above, k = how abrupt
+def under(x, at, k): return gate(mul(-1, x), -at, k)
+def ground(level, height, rough):
+    """Solid up to `level`, `height` 1 = 40 blocks more; rough = overhangs."""
+    ramp = dens('y_clamped_gradient', from_y=level - 80, to_y=level + 200, from_value=2.0, to_value=-5.0)
+    return dens('interpolated', argument=add(ramp, add(flat(height), mul(flat(rough), MC + 'overworld/base_3d_noise'))))
+# the two planets have their own erosion and continents, smaller than the vanilla ones: a biome is about 400 blocks wide
+SMALL = {'erosion': flat(noise2('erosion', .8)), 'continents': flat(noise2('continentalness', .9))}
+
+def salusa_density():
+    high = under(SMALL['erosion'], -.28, 9)
+    peaks = mul(high, add(.45, mul(2.6, clamp(add(.05, noise2('ridge', .9)), 0, 1))))
+    scar = mul(mul(add(1, mul(-1, high)), under(SMALL['continents'], -.08, 8)), clamp(add(1.25, mul(-9, dens('abs', argument=noise2('ridge', .55)))), 0, 1))
+    return ground(82, add(add(peaks, mul(-.72, scar)), mul(.09, noise2('gravel', 3))), add(.05, add(mul(.3, high), mul(.12, scar))))
+
+def wallach_density():
+    high = under(SMALL['erosion'], -.25, 11)
+    peaks = mul(under(SMALL['erosion'], -.5, 3), add(.4, mul(2.2, clamp(add(.1, noise2('ridge', .8)), 0, 1))))
+    pools = mul(-.16, mul(add(1, mul(-1, high)), gate(noise2('patch', .7), .28, 7)))
+    return ground(66, add(add(mul(1.05, high), peaks), add(pools, mul(.05, noise2('gravel', 2)))), add(.02, mul(.22, high)))
 
 def close_caves(o):
     """Kaitain and Giedi: no cave mouth in the open. The part of the density near the surface forgets the cave entrances."""
@@ -123,6 +163,10 @@ MAPS = {
     'kaitain': [area('kaitain_waters', continentalness=[-1.2, -.19]), area('kaitain_meadows', continentalness=[-.19, 1.2], humidity=[-1.2, -.1]),
                 area('kaitain_parks', continentalness=[-.19, 1.2], humidity=[-.1, 1.2], temperature=[-1.2, .02]),
                 area('kaitain_gardens', continentalness=[-.19, 1.2], humidity=[-.1, 1.2], temperature=[.02, 1.2])],
+    'salusa_secundus': [area('salusa_ridges', erosion=[-2, -.26]), area('salusa_scars', erosion=[-.26, 2], continentalness=[-2, -.02]),
+                        area('salusa_barrens', erosion=[-.26, 2], continentalness=[-.02, 2])],
+    'wallach_ix': [area('wallach_cliffs', erosion=[-2, -.24]), area('wallach_moors', erosion=[-.24, 2], continentalness=[-2, -.15]),
+                   area('wallach_flats', erosion=[-.24, 2], continentalness=[-.15, 2])],
 }
 
 # ---------- scenery ----------
@@ -150,6 +194,14 @@ SCENERY = {
     'giedi_pipe': (v('pipeline', 2), 1, 4, 0, 26, ['giedi_industrial']),
     'giedi_vent': (v('vent', 2), 2, 6, 0, 16, ['giedi_industrial', 'giedi_wastes']),
     'giedi_dead_tree': (v('dead_tree', 3), 1, 5, 0, 7, ['giedi_wastes', 'giedi_crags']),
+    'salusa_monolith': (v('slate_monolith', 3), 4, 8, 0, 12, ['salusa_barrens', 'salusa_ridges']),
+    'salusa_ruin': (v('prison_ruin', 3), 2, 4, 0, 18, ['salusa_barrens', 'salusa_scars']),
+    'salusa_boulders': (v('slate_boulder', 3), 2, 8, 0, 8, ['salusa_barrens', 'salusa_scars', 'salusa_ridges']),
+    'salusa_dead_tree': (v('dead_tree', 3), 1, 5, 0, 12, ['salusa_barrens', 'salusa_scars']),
+    'wallach_needle': (v('flared_needle', 2), 2, 4, 3, 40, ['wallach_flats', 'wallach_moors']),
+    'wallach_platform': (v('round_platform', 2), 2, 4, 3, 45, ['wallach_flats', 'wallach_moors']),
+    'wallach_boulders': (v('slate_boulder', 3), 2, 7, 0, 12, ['wallach_moors', 'wallach_cliffs']),
+    'wallach_wind_tree': (v('wind_tree', 3), 1, 4, 0, 9, ['wallach_moors', 'wallach_cliffs']),
 }
 
 # ---------- biomes: air and plants ----------
@@ -163,6 +215,8 @@ AIR = {  # effects changed: sky, fog, grass, foliage, water; particle (options, 
     'giedi_industrial': dict(sky_color=0x44474A, fog_color=0x36393B, particle=({'type': 'ash'}, .02)),
     'giedi_wastes': dict(sky_color=0x505356, fog_color=0x424547, particle=({'type': 'white_ash'}, .012)),
     'giedi_crags': dict(sky_color=0x4A4D50, fog_color=0x3A3D40, particle=({'type': 'ash'}, .008)),
+    **{f'salusa_{b}': dict(sky_color=0x6F7473, fog_color=0x7C7F7A, grass_color=0x5E5A3E, foliage_color=0x54503A, particle=({'type': 'rain'}, .02)) for b in ('barrens', 'scars', 'ridges')},
+    **{f'wallach_{b}': dict(sky_color=0x9FB0BC, fog_color=0xB3BEC4, grass_color=0x6C7048, foliage_color=0x5A6040) for b in ('flats', 'moors', 'cliffs')},
     'kaitain_gardens': dict(particle=({'type': 'cherry_leaves'}, .0006)),
 }
 DROP = {'forest_rock', 'spring_lava', 'patch_dead_bush', 'patch_pumpkin', 'patch_grass_badlands'}
@@ -172,9 +226,12 @@ PLANTS = {  # vegetation added where the vanilla list is poor
 }
 
 def main():
-    for planet, rule in (('arrakis', arrakis), ('caladan', caladan), ('giedi_prime', giedi), ('kaitain', kaitain)):
+    for planet, rule in (('arrakis', arrakis), ('caladan', caladan), ('giedi_prime', giedi), ('kaitain', kaitain),
+                         ('salusa_secundus', salusa), ('wallach_ix', wallach)):
         o = load(f'worldgen/noise_settings/{planet}'); o['surface_rule'] = rule
         if planet == 'arrakis': o['noise_router']['final_density'] = arrakis_density()
+        if planet in ('salusa_secundus', 'wallach_ix'):
+            o['noise_router'].update(SMALL, final_density=salusa_density() if planet == 'salusa_secundus' else wallach_density())
         if planet in ('giedi_prime', 'kaitain'): close_caves(o['noise_router']['final_density'])
         save(f'worldgen/noise_settings/{planet}', o)
         if planet in MAPS:
@@ -202,6 +259,7 @@ def main():
         steps[9][at:at] = [MC + x for x in PLANTS.get(b, [])]
         o['features'] = steps
         if b.startswith('kaitain') or b.startswith('giedi'): o['carvers'] = {}
+        if b.startswith('wallach'): o['creature_spawn_probability'] = 0.03  # one species only: a few herds, not one per hill
         save(f'worldgen/biome/{b}', o)
 
 if __name__ == '__main__': main()

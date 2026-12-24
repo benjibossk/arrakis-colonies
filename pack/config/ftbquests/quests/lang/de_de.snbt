@@ -228,6 +228,8 @@
 	quest.51565A6BAA8BEAD1.title: "Auftrag: Gewürz für das Haus"
 	quest.51A2472A4034B7E4.quest_desc: ["Leder und Faden ergeben eine Flügelmembran. Springen steigt, Sprinten sinkt. Er fliegt über Arrakis, nie zwischen den Welten: Dafür gibt es die Gilde. Der Ornithopter-Bauplan kommt ins Handwerksfeld und bleibt erhalten."]
 	quest.51A2472A4034B7E4.title: "Der Ornithopter"
+	quest.51F87DD7698FA7A6.quest_desc: ["Die Welt der Bene Gesserit: Schlammebenen, dunkle Klippen, kalter Himmel. Das Gildenterminal dort weist zur Mutterschule. Die Schwestern lassen Besucher ein."]
+	quest.51F87DD7698FA7A6.title: "Wallach IX"
 	quest.5221E0609FC927F2.quest_desc: ["Schaltet intelligente Propeller und den Physik-Assembler frei. Wende den Bauplan mit einem Create-Deployer auf einen Propeller oder einen Präzisionsmechanismus an: Der Bauplan wird nicht verbraucht. Schmuggler verkaufen ihn an alle, denen sie trauen (Ruf 25)."]
 	quest.5221E0609FC927F2.title: "Bauplan: Ornithopter"
 	quest.522E67C6FC49A3AF.quest_desc: ["Zeigt den Kapitänen eine volle Börse. Sie folgen nur dem, der zahlen kann."]
@@ -292,6 +294,8 @@
 	quest.6CDE29D3B9723201.title: "Verborgenes Wasser"
 	quest.6D511415EE25B728.quest_desc: ["Einigt euch mit den Fremen: Wasserringe als Pfand, und sie lassen euch ihren Sand durchqueren. Wählt diesen Weg oder den anderen."]
 	quest.6D511415EE25B728.title: "Der Handel mit dem Sietch"
+	quest.6F75A7446E12D4BD.quest_desc: ["Der Gefängnisplanet des Imperators, auf dem die Sardaukar geformt werden. Das Gildenterminal dort weist zum nächsten Ort: einem Paradeplatz oder einem Gefängnis. Geht bewaffnet hin, niemand wird euch willkommen heißen."]
+	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
 	quest.6FD050087327BEE9.quest_desc: ["Stellt eine Eisenspitzhacke her. Der Sand birgt wenig Eisen: Wrack, Karawanen und Kriegslager geben mehr her."]
 	quest.6FD050087327BEE9.title: "Notwerkzeug"
 	quest.700B4778008F7649.quest_desc: ["Jeder Tropfen zählt. Eine Glasflasche und eine Plastikfaser ergeben deinen ersten Literjon."]

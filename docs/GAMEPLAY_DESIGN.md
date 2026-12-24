@@ -25,7 +25,7 @@ How to read it:
 | 0:10 to 0:20 | The oath opens. Six check boxes, no word on difficulty, no way back | `tools/build_quests.py:70-78`, `dune_factions.js:254-276` |
 | 0:20 | After the oath: one item, six reputations, one free one-way trip to the home world for four Houses. The start place does not change | `dune_factions.js:268`, `dune_voyages.js:416-454` |
 | 0:20 to 1:00 | c01: literjon, 16 cactus, then **the windtrap, which needs 6 plasteel sheets**. The quest line stops there | `c01.snbt:38-44`, `dune_recipes.js:14` |
-| any time | 80 blocks east, a spaceport sells passage to Caladan, Giedi Prime and Kaitain for 12 to 32 spice | `dune_voyages.js:6-11` |
+| any time | 80 blocks east, a spaceport sells passage to Caladan, Giedi Prime, Kaitain, Salusa Secundus and Wallach IX for 12 to 40 spice | `dune_voyages.js:6-11` |
 
 ### 1.2 The start place
 

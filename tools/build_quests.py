@@ -262,6 +262,8 @@ CH = [
         Q('depart', [('dune:literjon', 8), ('minecraft:compass', 1)], [('dunemm:spiced_ration', 16)], ['c06/s_guild'], 0, 0),
         Q('caladan', ['place:dune:caladan_places'], [('dune:solari', 32)], ['depart'], 2, -1),
         Q('giedi', ['place:dune:giedi_places'], [('dune:solari', 32)], ['depart'], 2, 1),
+        Q('salusa', ['place:dune:salusa_places'], [('dune:solari', 64)], ['depart'], 2, -3),
+        Q('wallach', ['place:dune:wallach_places'], [('dune:solari', 64)], ['depart'], 2, 3),
         Q('home', [('dunemm:spice_block', 16)], [('dunemm:plasteel_block', 4)], ['caladan', 'giedi'], 4, 0, consume=1),
     ]),
     ('c11', 'dune_vehicles:sandbike', [

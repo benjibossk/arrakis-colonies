@@ -47,6 +47,30 @@
 			y: 1.0d
 		}
 		{
+			dependencies: ["7BD3689460133B1C"]
+			id: "6F75A7446E12D4BD"
+			rewards: [
+				{ count: 64, id: "617F51F6ECFC57ED", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ id: "7EE65AC9F22045EC", structure: "#dune:salusa_places", type: "structure" }
+			]
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7BD3689460133B1C"]
+			id: "51F87DD7698FA7A6"
+			rewards: [
+				{ count: 64, id: "717D5B6E3BCC3B08", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ id: "4F654F4DA1980616", structure: "#dune:wallach_places", type: "structure" }
+			]
+			x: 2.0d
+			y: 3.0d
+		}
+		{
 			dependencies: ["0F7BF1D797C09909", "149C12B5C25760B9"]
 			id: "2837C0A74761E1D4"
 			rewards: [

@@ -1,0 +1,12 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/prison_ruin_1",
+   "dune:scenery/prison_ruin_2",
+   "dune:scenery/prison_ruin_3"
+  ],
+  "sink": 2,
+  "max_rise": 4
+ }
+}

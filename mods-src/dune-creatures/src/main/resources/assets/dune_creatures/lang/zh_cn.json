@@ -45,5 +45,9 @@
   "entity.dune_creatures.park_deer": "御苑鹿",
   "item.dune_creatures.park_deer_spawn_egg": "御苑鹿刷怪蛋",
   "entity.dune_creatures.imperial_lion": "帝国狮",
-  "item.dune_creatures.imperial_lion_spawn_egg": "帝国狮刷怪蛋"
+  "item.dune_creatures.imperial_lion_spawn_egg": "帝国狮刷怪蛋",
+  "entity.dune_creatures.laza_tiger": "拉扎虎",
+  "item.dune_creatures.laza_tiger_spawn_egg": "拉扎虎刷怪蛋",
+  "entity.dune_creatures.moor_goat": "荒原山羊",
+  "item.dune_creatures.moor_goat_spawn_egg": "荒原山羊刷怪蛋"
 }

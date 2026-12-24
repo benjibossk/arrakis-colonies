@@ -45,5 +45,9 @@
   "entity.dune_creatures.park_deer": "Daniel parkowy",
   "item.dune_creatures.park_deer_spawn_egg": "Jajo przyzywające: Daniel parkowy",
   "entity.dune_creatures.imperial_lion": "Lew imperialny",
-  "item.dune_creatures.imperial_lion_spawn_egg": "Jajo przyzywające: Lew imperialny"
+  "item.dune_creatures.imperial_lion_spawn_egg": "Jajo przyzywające: Lew imperialny",
+  "entity.dune_creatures.laza_tiger": "Tygrys laza",
+  "item.dune_creatures.laza_tiger_spawn_egg": "Jajo przyzywające: Tygrys laza",
+  "entity.dune_creatures.moor_goat": "Koza z wrzosowisk",
+  "item.dune_creatures.moor_goat_spawn_egg": "Jajo przyzywające: Koza z wrzosowisk"
 }

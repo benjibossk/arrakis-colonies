@@ -45,5 +45,9 @@
   "entity.dune_creatures.park_deer": "Park Deer",
   "item.dune_creatures.park_deer_spawn_egg": "Park Deer Spawn Egg",
   "entity.dune_creatures.imperial_lion": "Imperial Lion",
-  "item.dune_creatures.imperial_lion_spawn_egg": "Imperial Lion Spawn Egg"
+  "item.dune_creatures.imperial_lion_spawn_egg": "Imperial Lion Spawn Egg",
+  "entity.dune_creatures.laza_tiger": "Laza Tiger",
+  "item.dune_creatures.laza_tiger_spawn_egg": "Laza Tiger Spawn Egg",
+  "entity.dune_creatures.moor_goat": "Moor Goat",
+  "item.dune_creatures.moor_goat_spawn_egg": "Moor Goat Spawn Egg"
 }

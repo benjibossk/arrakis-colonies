@@ -228,6 +228,8 @@
 	quest.51565A6BAA8BEAD1.title: "Contrato: especiaria para a casa"
 	quest.51A2472A4034B7E4.quest_desc: ["Couro e linha dão uma membrana de asa. Pular sobe, correr desce. Ele voa sobre Arrakis, nunca entre mundos: para isso, procure a Guilda. O esquema do ornitóptero vai na grade de fabricação e não é gasto."]
 	quest.51A2472A4034B7E4.title: "O ornitóptero"
+	quest.51F87DD7698FA7A6.quest_desc: ["O mundo das Bene Gesserit: planícies de lama, penhascos escuros, céu frio. O terminal da Guilda aponta para a Escola Mãe. As Irmãs deixam os visitantes entrar."]
+	quest.51F87DD7698FA7A6.title: "Wallach IX"
 	quest.5221E0609FC927F2.quest_desc: ["Desbloqueia as hélices inteligentes e o montador de física. Aplique o esquema com um implantador do Create sobre uma hélice ou um mecanismo de precisão: o esquema não é consumido. Os contrabandistas o vendem a quem tem sua confiança (reputação 25)."]
 	quest.5221E0609FC927F2.title: "Esquema: Ornitóptero"
 	quest.522E67C6FC49A3AF.quest_desc: ["Mostrem aos capitães uma bolsa cheia. Eles só seguem quem pode pagar."]
@@ -292,6 +294,8 @@
 	quest.6CDE29D3B9723201.title: "Água escondida"
 	quest.6D511415EE25B728.quest_desc: ["Negociem com os Fremen: anéis de água como prova de confiança, e eles deixam vocês cruzar suas areias. Escolham este caminho ou o outro."]
 	quest.6D511415EE25B728.title: "O acordo do sietch"
+	quest.6F75A7446E12D4BD.quest_desc: ["O planeta-prisão do Imperador, onde os Sardaukar são forjados. O terminal da Guilda aponta para o lugar mais próximo: um campo de parada ou uma prisão. Vá armado, ninguém dará boas-vindas."]
+	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
 	quest.6FD050087327BEE9.quest_desc: ["Façam uma picareta de ferro. A areia esconde pouco ferro: os destroços, as caravanas e os acampamentos de guerra dão mais."]
 	quest.6FD050087327BEE9.title: "Ferramentas improvisadas"
 	quest.700B4778008F7649.quest_desc: ["Cada gota conta. Um frasco de vidro e uma fibra plástica fazem seu primeiro literjon."]

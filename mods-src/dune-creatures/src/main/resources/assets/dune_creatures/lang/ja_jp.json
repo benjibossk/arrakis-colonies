@@ -45,5 +45,9 @@
   "entity.dune_creatures.park_deer": "庭園の鹿",
   "item.dune_creatures.park_deer_spawn_egg": "庭園の鹿のスポーンエッグ",
   "entity.dune_creatures.imperial_lion": "帝国の獅子",
-  "item.dune_creatures.imperial_lion_spawn_egg": "帝国の獅子のスポーンエッグ"
+  "item.dune_creatures.imperial_lion_spawn_egg": "帝国の獅子のスポーンエッグ",
+  "entity.dune_creatures.laza_tiger": "ラザ・タイガー",
+  "item.dune_creatures.laza_tiger_spawn_egg": "ラザ・タイガーのスポーンエッグ",
+  "entity.dune_creatures.moor_goat": "荒野のヤギ",
+  "item.dune_creatures.moor_goat_spawn_egg": "荒野のヤギのスポーンエッグ"
 }

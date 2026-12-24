@@ -1,6 +1,6 @@
 # Planets and biomes
 
-Terrain, biomes and air are written by `tools/gen_planets.py`. Small scenery (57 templates) is drawn by `tools/gen_scenery.py` and placed by the `dune:scenery` feature of our mod `mods-src/dune-creatures`, away from structures. Never edit the generated JSON by hand.
+Terrain, biomes and air are written by `tools/gen_planets.py`. Small scenery (71 templates) is drawn by `tools/gen_scenery.py` and placed by the `dune:scenery` feature of our mod `mods-src/dune-creatures`, away from structures. Never edit the generated JSON by hand.
 
 | Planet | Look wanted (films) | Biomes |
 |---|---|---|
@@ -8,6 +8,8 @@ Terrain, biomes and air are written by `tools/gen_planets.py`. Small scenery (57
 | Caladan | wet green hills, grey cliffs, sea stacks, dark pines | `caladan_coast`, `caladan_highlands`, `caladan_forest`, `caladan_ocean`, `caladan_deep_ocean` |
 | Giedi Prime | black ground, pale ash, basalt, pylons and vents, no colour | `giedi_industrial`, `giedi_wastes`, `giedi_crags` |
 | Kaitain | trimmed parks, cypresses, white gardens, still water | `kaitain_gardens`, `kaitain_parks`, `kaitain_meadows`, `kaitain_waters` |
+| Salusa Secundus | black slabs, brown scars, broken towers, rain under a white sky | `salusa_barrens`, `salusa_scars`, `salusa_ridges` |
+| Wallach IX | wet peat moors, moss, dark cliffs, cold pools, thin stone needles | `wallach_moors`, `wallach_flats`, `wallach_cliffs` |
 
 ## Rules
 - A cliff rule uses our `SlopeCondition`: `minecraft:steep` only sees two sides.

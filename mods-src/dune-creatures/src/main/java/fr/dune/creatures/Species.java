@@ -4,7 +4,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.MobCategory;
 
-/** Animals of the four planets. Models and textures: tools/creatures_dune.py. */
+/** Animals of the six planets. Models and textures: tools/creatures_dune.py. */
 public enum Species {
     MUADDIB("muaddib", Nature.SHY, MobCategory.AMBIENT, .4F, .4F, 4, .30, 0, SoundEvents.RABBIT_AMBIENT, SoundEvents.RABBIT_HURT, 0xc9a26b, 0x4a3322),
     KIT_FOX("kit_fox", Nature.SHY, MobCategory.AMBIENT, .6F, .7F, 10, .32, 0, SoundEvents.FOX_AMBIENT, SoundEvents.FOX_HURT, 0xd8b98a, 0xf2e6d0),
@@ -20,7 +20,9 @@ public enum Species {
     SMOG_CROW("smog_crow", Nature.FLYING, MobCategory.AMBIENT, .5F, .5F, 6, .42, 0, null, SoundEvents.PARROT_HURT, 0x15151a, 0x4b4b55),
     PEACOCK("peacock", Nature.SHY, MobCategory.CREATURE, .8F, 1.1F, 8, .22, 0, SoundEvents.CHICKEN_AMBIENT, SoundEvents.CHICKEN_HURT, 0x1b4fa0, 0x2f9a6b),
     PARK_DEER("park_deer", Nature.SHY, MobCategory.CREATURE, .9F, 1.5F, 16, .28, 0, null, SoundEvents.GOAT_HURT, 0xa06a3c, 0xf0e0c4),
-    IMPERIAL_LION("imperial_lion", Nature.NEUTRAL, MobCategory.CREATURE, 1.2F, 1.3F, 36, .30, 7, SoundEvents.POLAR_BEAR_AMBIENT, SoundEvents.POLAR_BEAR_HURT, 0xc99a4f, 0x6a3c1c);
+    IMPERIAL_LION("imperial_lion", Nature.NEUTRAL, MobCategory.CREATURE, 1.2F, 1.3F, 36, .30, 7, SoundEvents.POLAR_BEAR_AMBIENT, SoundEvents.POLAR_BEAR_HURT, 0xc99a4f, 0x6a3c1c),
+    LAZA_TIGER("laza_tiger", Nature.HOSTILE, MobCategory.MONSTER, 1.2F, 1.3F, 34, .34, 8, SoundEvents.POLAR_BEAR_WARNING, SoundEvents.POLAR_BEAR_HURT, 0xa8692f, 0x1d1512),
+    MOOR_GOAT("moor_goat", Nature.SHY, MobCategory.CREATURE, .9F, 1.2F, 14, .28, 0, SoundEvents.GOAT_AMBIENT, SoundEvents.GOAT_HURT, 0x8f8b84, 0x3a3632);
 
     public enum Nature { SHY, NEUTRAL, HOSTILE, PLACID, FLYING, FISH }
 

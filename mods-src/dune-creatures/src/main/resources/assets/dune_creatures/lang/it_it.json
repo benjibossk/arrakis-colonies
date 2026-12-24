@@ -45,5 +45,9 @@
   "entity.dune_creatures.park_deer": "Daino dei parchi",
   "item.dune_creatures.park_deer_spawn_egg": "Uovo generatore: Daino dei parchi",
   "entity.dune_creatures.imperial_lion": "Leone imperiale",
-  "item.dune_creatures.imperial_lion_spawn_egg": "Uovo generatore: Leone imperiale"
+  "item.dune_creatures.imperial_lion_spawn_egg": "Uovo generatore: Leone imperiale",
+  "entity.dune_creatures.laza_tiger": "Tigre laza",
+  "item.dune_creatures.laza_tiger_spawn_egg": "Uovo generatore: Tigre laza",
+  "entity.dune_creatures.moor_goat": "Capra di brughiera",
+  "item.dune_creatures.moor_goat_spawn_egg": "Uovo generatore: Capra di brughiera"
 }

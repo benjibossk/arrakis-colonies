@@ -1,0 +1,93 @@
+{
+ "type": "dune:wallach_ix",
+ "generator": {
+  "type": "minecraft:noise",
+  "settings": "dune:wallach_ix",
+  "biome_source": {
+   "type": "minecraft:multi_noise",
+   "biomes": [
+    {
+     "biome": "dune:wallach_cliffs",
+     "parameters": {
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       -1.2,
+       1.2
+      ],
+      "continentalness": [
+       -1.2,
+       1.2
+      ],
+      "erosion": [
+       -2,
+       -0.24
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
+      "depth": 0,
+      "offset": 0
+     }
+    },
+    {
+     "biome": "dune:wallach_moors",
+     "parameters": {
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       -1.2,
+       1.2
+      ],
+      "continentalness": [
+       -2,
+       -0.15
+      ],
+      "erosion": [
+       -0.24,
+       2
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
+      "depth": 0,
+      "offset": 0
+     }
+    },
+    {
+     "biome": "dune:wallach_flats",
+     "parameters": {
+      "temperature": [
+       -1.2,
+       1.2
+      ],
+      "humidity": [
+       -1.2,
+       1.2
+      ],
+      "continentalness": [
+       -0.15,
+       2
+      ],
+      "erosion": [
+       -0.24,
+       2
+      ],
+      "weirdness": [
+       -1.2,
+       1.2
+      ],
+      "depth": 0,
+      "offset": 0
+     }
+    }
+   ]
+  }
+ }
+}

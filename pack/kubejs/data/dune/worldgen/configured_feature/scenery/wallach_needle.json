@@ -1,0 +1,12 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/flared_needle_1",
+   "dune:scenery/flared_needle_2"
+  ],
+  "sink": 2,
+  "max_rise": 4,
+  "depth": 3
+ }
+}

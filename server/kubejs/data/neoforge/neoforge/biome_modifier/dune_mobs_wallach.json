@@ -1,0 +1,1 @@
+{"type": "neoforge:add_spawns", "biomes": ["dune:wallach_flats", "dune:wallach_moors", "dune:wallach_cliffs"], "spawners": [{"type": "dune_creatures:moor_goat", "weight": 12, "minCount": 2, "maxCount": 4}, {"type": "dune_creatures:sea_bird", "weight": 5, "minCount": 1, "maxCount": 2}]}

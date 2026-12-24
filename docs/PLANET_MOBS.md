@@ -15,6 +15,8 @@ No vanilla monster is left on any planet. Farm animals and vanilla fish stay: Mi
 | Caladan | brigands, highlands only | Caladan bull, sea bird, panther fish |
 | Giedi Prime | Harkonnen patrols and overseers | war hound, foundry rat, smog crow |
 | Kaitain | Sardaukar on guard | peacock, park deer, imperial lion |
+| Salusa Secundus | Sardaukar and brigands | Laza tiger, smog crow |
+| Wallach IX | the Sisters of the Mother School, no patrol | moor goat, sea bird |
 
 A patrol is one leader who brings one to three comrades. Who attacks a player (`Relations.java`):
 - Harkonnen: everybody, except their own House, House Corrino and a Harkonnen reputation of 25 or more.
@@ -80,7 +82,7 @@ Fauna not documented in anything read. The lore gives a palace capital with gard
 | Park deer | INVENTED | ambient | meadows | flees | 1.3 | leather | goat or horse | N |
 | Menagerie lion | lion is the Corrino emblem (checked); a live menagerie is INVENTED | hostile if freed | quest arena | pounces | 1.5 | trophy | ocelot scaled | N |
 
-## Salusa Secundus (not in the game yet)
+## Salusa Secundus
 Known: prison planet and Sardaukar training ground, harsh, wild beasts (CANON, checked).
 
 | Creature | Status | Kind | Behaviour | Size | Drop | Skeleton | Pri |
@@ -92,7 +94,7 @@ Known: prison planet and Sardaukar training ground, harsh, wild beasts (CANON, c
 | Salusan tiger | EXPANDED (Battle of Corrin), checked | hostile | use Laza model, other coat | 1.6 | hide | same | N |
 | Rya wolf | EXPANDED (Dune Encyclopedia), checked | hostile, night | pack | 1.1 | fang | wolf | N |
 
-## Wallach IX (not in the game yet)
+## Wallach IX
 Known: Bene Gesserit Mother School (CANON, checked). Fauna and climate not documented in anything read.
 
 | Creature | Status | Kind | Behaviour | Size | Drop | Skeleton | Pri |
@@ -108,7 +110,7 @@ Known: Bene Gesserit Mother School (CANON, checked). Fauna and climate not docum
 2. Keep vanilla farm and water animals on Caladan and Kaitain?
 3. "Brigands": the friendly-or-neutral smugglers, or a separate always hostile bandit faction?
 4. Accept invented fauna for Giedi Prime and Kaitain, or keep them humans only?
-5. Make Wallach IX and Salusa now, or leave them for later?
+5. Done 2026-12-24: Wallach IX and Salusa Secundus are in the game.
 6. Official stills and concept art: view them by the links below; they were not collected.
 
 ## Rough size of the work

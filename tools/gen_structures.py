@@ -27,6 +27,9 @@ S = [  # name, template, biomes, adaptation
     ('giedi_arena', 'giedi_arena', ['giedi_industrial', 'giedi_wastes'], 'beard_thin'),
     ('kaitain_pavilion', 'kaitain_pavilion', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 'beard_thin'),
     ('kaitain_theatre', 'kaitain_theatre', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 'beard_thin'),
+    ('salusa_parade', 'salusa_parade', ['salusa_barrens', 'salusa_ridges'], 'beard_thin'),
+    ('salusa_prison', 'salusa_prison', ['salusa_barrens', 'salusa_scars', 'salusa_ridges'], 'beard_thin'),
+    ('wallach_school', 'wallach_school', ['wallach_moors', 'wallach_cliffs', 'wallach_flats'], 'beard_thin'),
 ]
 # Both rings draw the same angle from the world seed: Carthag stands beyond Arrakeen, in the same direction, over twice as far
 RING = {'arrakeen': (12, 51004), 'carthag': (28, 51011)}
@@ -45,6 +48,8 @@ SETS = {
     'giedi_sites': ({'giedi_factory': 3, 'giedi_arena': 2}, 24, 11, 51009, {}, (36, 14, -64)),
     'giedi_outpost': ({'giedi_outpost': 1}, 16, 7, 51008, {'giedi_sites': 6}, (10, 7, -64)),
     'kaitain_sites': ({'kaitain_pavilion': 3, 'kaitain_theatre': 2}, 24, 11, 51010, {}, (36, 14, 32)),
+    'salusa_sites': ({'salusa_parade': 2, 'salusa_prison': 3}, 24, 11, 51016, {}, (32, 14, 58)),
+    'wallach_school': ({'wallach_school': 1}, 26, 12, 51017, {}, (38, 14, 64)),
 }
 def spread(sp, sep, salt, clear, ground):
     # our own placement (mods-src/dune-creatures): the vanilla one can stay clear of a single set only, and builds on any slope

@@ -48,7 +48,7 @@ final class ClientSetup {
             return species.nature == Species.Nature.FLYING ? .2F : switch (species) {
                 case MUADDIB, FOUNDRY_RAT -> .15F;
                 case CALADAN_BULL -> .8F;
-                case IMPERIAL_LION, SCORPION -> .6F;
+                case IMPERIAL_LION, LAZA_TIGER, SCORPION -> .6F;
                 default -> .4F;
             };
         }

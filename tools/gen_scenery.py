@@ -1,4 +1,4 @@
-"""Scenery templates of the four planets (rocks, sea stacks, topiary, pylons...), placed by tools/gen_planets.py.
+"""Scenery templates of the six planets (rocks, sea stacks, topiary, pylons...), placed by tools/gen_planets.py.
 At most 31 blocks wide: the reach of a worldgen feature. No air is stored: scenery never digs.
 Usage: python tools/gen_scenery.py [server/kubejs] [name prefix]"""
 import math, os, random, sys
@@ -305,6 +305,85 @@ def dead_tree(i):
                 if k == 1: u += 1; b[(a, u, c)] = log
     for dx, dz in ((1, 0), (0, 1), (-1, 0)): b[(dx, 0, dz)] = log
     return b
+
+# ---------- Salusa Secundus ----------
+SLATE = [('deepslate', 4), ('tuff', 2), ('cobbled_deepslate', 2), ('deepslate', 3), ('smooth_basalt', 2)]
+@scenery(3)
+def slate_monolith(i):
+    """Slabs of wet slate, all leaning the same way."""
+    n = Noise(700 + i); r = random.Random(70 + i); slabs = [(0, 0, 5.5, 2.4, 17 + 4 * i)]
+    for k in range(1 + i): slabs.append((r.uniform(-9, 9), r.choice((-1, 1)) * r.uniform(5, 9), r.uniform(2.5, 4), r.uniform(1.4, 2.1), r.uniform(6, 13)))
+    def inside(x, y, z):
+        for cx, cz, w, d, h in slabs:
+            u = x - cx - .28 * y; top = h - .55 * (u + w) + n(x, 0, z, 3)   # the top is broken aslant
+            if y < top and abs(u) < w * (1 - .35 * y / h) + .5 * n(x, y, z, 4) and abs(z - cz) < d * (1 - .3 * y / h) + .5 * n(x + 50, y, z, 4): return True
+        return False
+    return grounded(solid(inside, ((-15, 15), (0, 32), (-14, 14)), layers(SLATE, n)), 4)
+
+@scenery(3)
+def slate_boulder(i):
+    n = Noise(730 + i); r = random.Random(73 + i); balls = [(0, 2, 0, 3 + .5 * i)] + [(r.uniform(-6, 6), 1, r.uniform(-6, 6), r.uniform(1.3, 2.4)) for _ in range(3)]
+    return grounded(solid(lambda x, y, z: any(math.dist((x, y * 1.3, z), (a, b, c)) < d + 1.1 * n(x, y, z, 3) for a, b, c, d in balls), ((-10, 10), (0, 9), (-10, 10)), layers(SLATE, n)), 2)
+
+@scenery(3)
+def prison_ruin(i):
+    """Corner of an old cell block: thick walls worn down, barred windows, chains."""
+    n = Noise(760 + i); b = {}; w, d, h = 9 + 2 * i, 8 + i, 5 + i
+    def wall(x, y, z):
+        c = n(x, y, z, 3); return 'cobbled_deepslate' if c > .3 else 'cracked_deepslate_bricks' if c < -.25 else 'deepslate_bricks'
+    for x in range(w + 1):
+        for z in range(d + 1):
+            for y in range(h + 3):
+                side = x < 2 or z < 2 or (z > d - 2 and x < w * .6)
+                if side and y < h + 2.4 * n(x, 0, z, 4) - .35 * max(x - 3, 0) - .3 * max(z - 3, 0) + 1: b[(x, y, z)] = wall(x, y, z)
+                elif y < 2 and n(x, 9, z, 3) > -.2: b[(x, y, z)] = 'polished_deepslate' if n(x, 5, z, 2) > 0 else 'packed_mud'
+    for x in range(4, w - 3, 4):
+        for y in (4, 5):
+            if (x, y + 1, 0) in b:
+                b[(x, y, 0)] = 'iron_bars[east=true,west=true]'; b.pop((x, y, 1), None)
+    return grounded(b, 2)
+
+# ---------- Wallach IX ----------
+def stone_of(n): return lambda x, y, z: 'polished_andesite' if n(x, y, z, 4) > .35 else 'mossy_cobblestone' if y < 5 and n(x, y, z, 3) < -.4 else 'smooth_stone' if n(x, y, z, 6) > 0 else 'stone'
+@scenery(2)
+def flared_needle(i):
+    """Needle of the landing field of the Sisters: a skirt with a thin rim on a stem, then a long spike."""
+    n = Noise(800 + i); h = (30, 38)[i - 1]; rim = (8, 7)[i - 1]
+    def inside(x, y, z):
+        d = math.hypot(x, z)
+        if y <= 1: return d < 5.2
+        if y <= 4: return d < 3.4
+        if y <= 8: return d < rim * ((9 - y) / 4) ** .8 + 1.2 and y >= 5 + 0 * d
+        return d < 2.2 * (1 - (y - 9) / (h - 8)) + .45
+    return grounded(solid(inside, ((-10, 10), (0, h), (-10, 10)), stone_of(n)), 2)
+
+@scenery(2)
+def round_platform(i):
+    n = Noise(820 + i); R = (12.4, 9.4)[i - 1]; b = {}
+    for x in range(-13, 14):
+        for z in range(-13, 14):
+            d = math.hypot(x, z)
+            if d > R: continue
+            for y in range(4): b[(x, y, z)] = stone_of(n)(x, y, z)
+            if R - 1.4 < d and not (z > 0 and abs(x) < 2): b[(x, 4, z)] = 'smooth_stone_slab'
+            elif abs(d - R * .55) < .6: b[(x, 3, z)] = 'polished_deepslate'
+            elif d < 1.6: b[(x, 3, z)] = 'chiseled_stone_bricks'
+    for k in range(2):
+        for x in range(-2, 3): b[(x, k + 1, int(R) + 2 - k)] = b[(x, k, int(R) + 2 - k)] = 'stone_bricks'
+    return grounded(b, 2)
+
+@scenery(3)
+def wind_tree(i):
+    """Small dark tree that the wind of the moors has combed one way."""
+    r = random.Random(850 + i); b = {}; h = 4 + i; x = 0
+    for y in range(h):
+        b[(x, y, 0)] = 'dark_oak_log'
+        if y > 1: x += 1; b[(x, y, 0)] = 'dark_oak_log[axis=x]'
+    for dx in range(-2, 7):
+        for dz in range(-2, 3):
+            for dy in range(0, 2):
+                if (dx - 2) ** 2 / 18 + dz * dz / 5 + dy * dy / 2 < 1 + r.uniform(-.25, .1): b.setdefault((x + dx - 1, h - 1 + dy, dz), 'dark_oak_leaves[persistent=true]')
+    return grounded(b, 1)
 
 def save(name, b):
     mn = [min(k[i] for k in b) for i in range(3)]; size = [max(k[i] for k in b) - mn[i] + 1 for i in range(3)]

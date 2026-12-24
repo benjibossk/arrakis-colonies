@@ -1,0 +1,12 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/slate_monolith_1",
+   "dune:scenery/slate_monolith_2",
+   "dune:scenery/slate_monolith_3"
+  ],
+  "sink": 4,
+  "max_rise": 8
+ }
+}

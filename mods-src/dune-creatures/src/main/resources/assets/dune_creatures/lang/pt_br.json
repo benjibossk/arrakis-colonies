@@ -45,5 +45,9 @@
   "entity.dune_creatures.park_deer": "Cervo dos parques",
   "item.dune_creatures.park_deer_spawn_egg": "Ovo gerador: Cervo dos parques",
   "entity.dune_creatures.imperial_lion": "Leão imperial",
-  "item.dune_creatures.imperial_lion_spawn_egg": "Ovo gerador: Leão imperial"
+  "item.dune_creatures.imperial_lion_spawn_egg": "Ovo gerador: Leão imperial",
+  "entity.dune_creatures.laza_tiger": "Tigre laza",
+  "item.dune_creatures.laza_tiger_spawn_egg": "Ovo gerador: Tigre laza",
+  "entity.dune_creatures.moor_goat": "Cabra da charneca",
+  "item.dune_creatures.moor_goat_spawn_egg": "Ovo gerador: Cabra da charneca"
 }

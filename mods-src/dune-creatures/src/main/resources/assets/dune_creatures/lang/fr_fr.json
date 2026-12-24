@@ -45,5 +45,9 @@
   "entity.dune_creatures.park_deer": "Daim des parcs",
   "item.dune_creatures.park_deer_spawn_egg": "Œuf d'apparition : Daim des parcs",
   "entity.dune_creatures.imperial_lion": "Lion impérial",
-  "item.dune_creatures.imperial_lion_spawn_egg": "Œuf d'apparition : Lion impérial"
+  "item.dune_creatures.imperial_lion_spawn_egg": "Œuf d'apparition : Lion impérial",
+  "entity.dune_creatures.laza_tiger": "Tigre laza",
+  "item.dune_creatures.laza_tiger_spawn_egg": "Œuf d'apparition : Tigre laza",
+  "entity.dune_creatures.moor_goat": "Chèvre des landes",
+  "item.dune_creatures.moor_goat_spawn_egg": "Œuf d'apparition : Chèvre des landes"
 }

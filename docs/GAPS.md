@@ -230,7 +230,7 @@ Reference: L08 (acolyte, sister, Reverend Mother, Voice, Missionaria Protectiva)
 | Banners | 2 | Banner, emblem and cloth |
 | Structures, camps | 2 | Camp in `dune_camps.js` |
 | Quests | 2 | Chapter `cf_bene_gesserit` |
-| World | 1 | No home world; Wallach IX is a proposal |
+| World | 2 | Wallach IX can be visited (Mother School, 2026-12-24); the start world is still Kaitain |
 | Vehicles, ships | 1 | No craft of their own |
 | Voices, names | 2 | The Voice implemented in `dune_voix.js` through the skill tag |
 
@@ -284,7 +284,7 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 | Armour | 2: one of three versions (book / film / game) | 0 |
 | Weapons | 2: `arme_lame_sardaukar` | 0 |
 | Gameplay | 1: `dune_imperium.js` tribute, paid to the Bashar or through the quests, and Sardaukar raid; reputation counts Sardaukar kills | 0 |
-| World | 0: Salusa Secundus has no dimension | 0 |
+| World | 2: Salusa Secundus can be visited: port, parade ground, prison (2026-12-24) | 0: no inhabitants of their own |
 
 ### Missing according to the lore
 
@@ -303,7 +303,7 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 | Topic | State | Missing | Skill |
 |---|---|---|---|
 | Heads and variety | Reliefs are one body per type; deterministic random heads for ALL Houses, per-individual size variation: unchecked in ROADMAP Phase 6 | At least 20 heads per family (user request), seeded by citizen id; faces must differ so colonies are not repetitive | 2D, DEV |
-| Dimensions | `arrakis`, `caladan`, `giedi_prime`, `kaitain` with their own biomes and ports; Guild travel paid in Solari or spice. Create ships stay inside one planet (`docs/SHIPS.md`) | Quests and larger landmarks beyond the ports and the first generated structures; Wallach IX, Salusa (proposals) | MAP, DEV |
+| Dimensions | `arrakis`, `caladan`, `giedi_prime`, `kaitain`, `salusa_secundus`, `wallach_ix` with their own biomes and ports; Guild travel paid in Solari or spice. Create ships stay inside one planet (`docs/SHIPS.md`) | Quests and larger landmarks beyond the ports and the first generated structures; Wallach IX, Salusa (proposals) | MAP, DEV |
 | Ships | VISION: travel by ship, Guild sells portals and safe routes; `ornithopter`, `spice_harvester`, `carryall` NBT and voxel designs exist | Aeronautics craft for quests, heighliner, per-House vehicle skins, crusher (L10) | 3D, DEV |
 | Skills per player | 5 class trees (bene_gesserit, ginaz, mentat, planetologue, troupier); skills are per player in VISION | Not tied to Houses; per-House trees not designed. Whether class trees map to the Houses is not in lore notes | DEV, WRI |
 | Quests per House | 6 House chapters plus the faction choice "The Oath" | Per story version (book / 1984 / 2021 / 2024) is unchecked in ROADMAP |

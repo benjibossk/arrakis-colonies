@@ -1,0 +1,19 @@
+{
+ "structures": [
+  {
+   "structure": "dune:wallach_school",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 26,
+  "separation": 12,
+  "salt": 51017,
+  "ground": {
+   "radius": 38,
+   "max_rise": 14,
+   "min_y": 64
+  }
+ }
+}
