@@ -167,7 +167,7 @@ class Ship(V):
             for z in zs:
                 if not s.isair(x, F + 1, z) or s.b.get((x, F, z), AIR) == AIR: continue
                 y = next((y for y in range(F + 2, F + 12) if s.b.get((x, y, z)) != AIR), None)
-                if y and s.b.get((x, y, z)) and s.b.get((x, y + 1, z)) is not None and not re.search('stairs|slab|seat|bed', s.b[(x, y, z)]): s.set(x, y, z, block)
+                if y and s.b.get((x, y, z)) not in (None, SPOT) and s.b.get((x, y + 1, z)) is not None and not re.search('stairs|slab|seat|bed', s.b[(x, y, z)]): s.set(x, y, z, block)
                 elif s.b[(x, F, z)] != SPOT: s.set(x, F, z, block)
     def skin(s, x, y, z, d):
         """First block met from (x, y, z) towards d."""
@@ -475,7 +475,55 @@ def atreides():
     return v
 
 
-SHIPS = collections.OrderedDict(shuttle=shuttle, atreides=atreides)
+# ================================================================ harkonnen ================================================================
+def harkonnen():
+    """Harkonnen frigate: a squashed black ball gripping two gun arms, a long segmented tail, a mouth for a door."""
+    F = 4; v = Ship('block_frigate_harkonnen', [4, 8, 16], 12000)
+    ball = ell(.5, 10.4, -6, 11.4, 8.2, 11.6)
+    flat = plane(0, -1, 0, -2.6)
+    arm = lambda X, Y, Z: tube('x', 10.4, -6, 4.3, 4.3, -21, 22)(X, Y, Z)
+    cuffs = mirror(union(tube('x', 10.4, -6, 5.3, 5.3, 12, 14), tube('x', 10.4, -6, 5.3, 5.3, 19, 21.4)))
+    tail = lambda X, Y, Z: ell(.5, 10, 3, 7.8, 6.7, 26)(X, Y, Z)
+    segs = inter(grow(tail, .9), every('z', 4, 1, .5), plane(0, 0, -1, -7), plane(0, 0, 1, 24))
+    dome = ell(.5, 16.5, -6, 5.6, 6.2, 6.4)
+    pods = mirror(union(capsule('z', 9, 8, 2.9, 14, 25), box(4, 7, 16, 8, 9, 22)))
+    v.sculpt(union(inter(ball, flat), arm, cuffs, inter(tail, flat, plane(0, 0, 1, 27.5), plane(0, 0, -1, 4)), segs, dome, pods), (-24, 1, -20, 24, 25, 32), lambda x, y, z: BLACK, shell=1.0)
+    # claws holding the ball, from the belly up to the crown
+    claw = mirror(inter(minus(grow(ball, 1.7), grow(ball, .2)), plane(1, 0, .62, 1.6), plane(-1, 0, -.62, .6), plane(0, 0, 1, -6), plane(0, 1, 0, 17), plane(0, -1, 0, -3.5)))
+    v.sculpt(claw, (-15, 2, -21, 15, 20, -5), lambda x, y, z: DARK, shell=None)
+    def coat(x, y, z, out):
+        a = abs(x)
+        if a >= 19 or 12 <= a <= 13 and abs(z + 6) < 7: return DARK
+        if z > 7 and a < 9 and (z - 1) % 4 == 0: return TILE
+        if a in (6, 7, 8, 9, 10, 11, 12) and z >= 24 and y < 12: return TILE
+        if y >= 18 and abs(z + 6) < 7 and (x == 0 or z == -6): return TILE
+        if y <= 4: return TILE
+    v.paint(coat)
+    v.deck(4, M + 'polished_deepslate', DBRICK[0]); v.deck(8, M + 'deepslate_tiles', BBRICK[0]); v.deck(16, M + 'polished_deepslate', BBRICK[0], (-6, 6, -14, 2))
+    # the mouth: a red throat and the ramp for a tongue
+    v.ramp(0, 4, -13, 'north', 2, DARK, DARK[0], M + 'polished_blackstone_wall'); v.open = [(-5, 5, 0, 8, -26, -12)]
+    # inner stairs
+    v.flight(-4, 4, -3, 'north', 1, DARK, D + 'industrial_iron_bars')
+    v.ladder(0, 9, 16, -3, 'north', BBRICK[0])
+    v.wallz(8, 8, BBRICK[0]); v.wallz(17, 8, BBRICK[0]); v.wallz(6, 4, BBRICK[0])
+    for x in (-3, -2, -1, 0, 1, 2, 3):
+        for y in (18, 19): v.bore(x, y, -40, 'south', M + 'red_stained_glass', 4)
+    v.station('Commander', 0, 17, -5, 'north', 'red'); v.station('Pilot', -2, 17, -7, 'north', 'red', st(DARK, 'south', 'top')); v.station('Copilot', 2, 17, -7, 'north', 'red', st(DARK, 'south', 'top'))
+    v.station('Gunner port', -18, 9, -6, 'west', 'red'); v.station('Gunner starboard', 18, 9, -6, 'east', 'red')
+    for y in (10, 11): v.bore(-40, y, -6, 'east', M + 'red_stained_glass', 4); v.bore(40, y, -6, 'west', M + 'red_stained_glass', 4)
+    v.lights(4, M + 'shroomlight', (-4, 0, 4), (-9, -4, 2, 8, 13)); v.lights(8, M + 'shroomlight', (-17, -13, -8, -4, 0, 4, 8, 13, 17), (-10, -6, -2, 4, 12, 20)); v.lights(16, M + 'shroomlight', (0,), (-5,))
+    for x, z in ((7, -11), (7, -1), (5, 18)): v.leg(x, z, TILE, DARK[0], 1)
+    for x in (-1, 1): v.set(x * 3, 6, -14, M + 'polished_blackstone_wall')
+    v.store((-5, 5, -6), (-4, 5, -6), (-3, 5, -6), (6, 5, -5), (6, 5, -4), (4, 5, 4), (4, 5, 5), (-4, 5, 5), (5, 9, 15), (-5, 9, 15))
+    for x in (-5, 5):
+        for z in (9, 11, 13): v.bed(x, 9, z, 'south', 'black')
+    for x in range(-3, 4): v.set(x, 9, -13, st(DARK, 'north', 'top'))
+    v.seats('black', [(x, 9, -12) for x in (-3, -1, 1, 3)]); v.side_windows(10, (2, 3, 6, 7, 19), M + 'red_stained_glass')
+    v.rooms = [('hold', 0, 5, -2), ('great cabin', 0, 9, -9), ('quarters', 0, 9, 12), ('tail room', 0, 9, 20)]
+    return v
+
+
+SHIPS = collections.OrderedDict(shuttle=shuttle, atreides=atreides, harkonnen=harkonnen)
 def main(a):
     only = plans = js = None; out = 'server/kubejs/data/dune/structure'; reps = []
     while a:
