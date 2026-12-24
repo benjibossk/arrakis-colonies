@@ -7,7 +7,7 @@ A station is a seat with a free cell in front of it and a brass casing under tha
 Every ship is checked before it is written (see `check`); any fault stops the script with an error.
 Block ids are compared with the jars when DUNE_CLIENT_DIR is set (client folder, only read).
 Usage: python tools/gen_block_frigates.py [output directory] [--only name,name] [--plan F] [--json file]"""
-import sys, os, re, io, json, glob, zipfile, zlib, collections, structlib
+import sys, os, re, io, json, glob, gzip, zipfile, zlib, collections, structlib
 import numpy as np
 from voxkit import *
 M = 'minecraft:'; C = 'create:'; D = 'createdeco:'
@@ -639,7 +639,7 @@ def smugglers():
             for y in range(3, 14):
                 if (x + .5 - cx) ** 2 + (y + .5 - cy) ** 2 < r * r and v.get(x, y, zz) not in (None, AIR): v.set(x, y, zz, M + 'shroomlight')
     for z in range(-26, -20): v.set(4, 8, z, M + 'polished_basalt[axis=z]') if v.get(4, 8, z) is None else None; v.set(6, 8, z, M + 'polished_basalt[axis=z]') if v.get(6, 8, z) is None else None
-    v.set(-9, 10, -14, D + 'industrial_iron_bars'); v.set(-9, 11, -14, D + 'industrial_iron_bars'); v.set(-9, 12, -14, M + 'lightning_rod[facing=up]')
+    v.set(-9, 9, -14, DRIP[0]); v.set(-9, 10, -14, D + 'industrial_iron_bars'); v.set(-9, 11, -14, D + 'industrial_iron_bars'); v.set(-9, 12, -14, M + 'lightning_rod[facing=up]')
     v.rooms = [('quarters', -6, 5, -3), ('hold', 7, 5, 0), ('open deck', -6, 5, 9), ('engine corridor', 0, 5, 15), ('engine room', 8, 5, 12)]
     return v
 
@@ -734,6 +734,9 @@ def heighliner():
             for z in range(-36, 28):
                 if v.get(x, y, z) is None and float(inside(np.float64(x + .5), np.float64(y + .5), np.float64(z + .5))) < 0: v.set(x, y, z, AIR)
     # ---- docking hall ----
+    for x in range(-18, 19):                                             # the hollow under the floor is closed at the mouth
+        for y in range(1, F):
+            if v.isair(x, y, -36): v.set(x, y, -36, DARK[0])
     pad = lambda x, z: M + 'yellow_terracotta' if abs(x) == 10 and z % 6 < 4 and -33 < z < 19 else M + 'polished_deepslate' if x == 0 or z % 9 == 0 else D + 'industrial_iron_sheet_metal'
     v.deck(F, pad, DBRICK[0], (-17, 17, -36, 27))
     v.ramp(0, F, -37, 'north', 4, DARK, DARK[0], M + 'polished_blackstone_wall'); v.open = [(-26, 26, 0, 42, -50, -36)]
@@ -821,6 +824,10 @@ def heighliner():
 
 
 SHIPS = collections.OrderedDict(shuttle=shuttle, atreides=atreides, harkonnen=harkonnen, corrino=corrino, smugglers=smugglers, troop=troop, heighliner=heighliner)
+def steady(p):
+    """Same input, same file: the gzip header must not carry the time of the run."""
+    raw = gzip.decompress(open(p, 'rb').read()); open(p, 'wb').write(gzip.compress(raw, mtime=0))
+
 def main(a):
     only = plans = js = None; out = 'server/kubejs/data/dune/structure'; reps = []
     while a:
@@ -841,7 +848,7 @@ def main(a):
         for e in r['errors'][:25]: print('  ERROR', e)
         if len(r['errors']) > 25: print('  ...', len(r['errors']), 'errors')
         bad += len(r['errors'])
-        if not r['errors'] or '--force' in sys.argv: structlib.T.save(v, v.name)
+        if not r['errors'] or '--force' in sys.argv: structlib.T.save(v, v.name); steady(f'{out}/{v.name}.nbt')
     if js: json.dump(reps, open(js, 'w', newline='\n'), indent=1)
     if bad: sys.exit(f'{bad} errors: the faulty ships were not written')
 
