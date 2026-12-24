@@ -451,6 +451,12 @@ def atreides():
         if a >= 10 and -18 < z < -5: return TUFF if y > 6 else None
         if y in (5, 6, 7) and z % 7 == 3 and z < 10: return TUFF
         if y >= 16 and a <= 1 and z < 4: return OLIVE
+        top = v.get(x, y + 1, z) is None and y >= 11
+        if top and out:                                                              # roof plating: seams, inlaid panels
+            if z % 6 == 1 and z > -14 or a == 4 and z > 6: return DARK
+            if y < 15 and z > 6 and a < 4 and z % 6 in (3, 4, 5): return OLIVE if a <= 1 else TUFF
+            if a in (5, 6, 7) and (z // 6) % 2 and z > 3: return TUFF
+            if a == 3 and z < 4: return TUFF
     v.paint(coat)
     v.deck(4, C + 'cut_tuff_bricks', TBRICK[0]); v.deck(8, C + 'polished_cut_tuff', LIME[0]); v.deck(12, M + 'dark_oak_planks', LIME[0], (-5, 5, -15, 8))
     v.ramp(0, 4, -14, 'north', 1, TUFF, DARK[0], M + 'polished_deepslate_wall'); v.open = [(-3, 3, 0, 8, -20, -14)]
@@ -472,6 +478,19 @@ def atreides():
     v.store((-1, 5, 11), (0, 5, 11), (1, 5, 11), (-1, 9, -4), (0, 9, -4), (1, 9, -4))
     for x in range(-2, 3): v.set(x, 9, -19, st(DARK, 'north', 'top')); v.set(x, 9, -18, seat('green')) if x % 2 == 0 else None
     for x in (9, 11): v.pipe(x, 10, -21, -16)
+    for x in (-1, 1):                                                                # radiators, sensor boxes and a hatch on the roof
+        for z in range(10, 22, 2):
+            for X in (5, 6, 7):
+                t = v.topof(x * X, z)
+                if t and t <= 15: v.set(x * X, t + 1, z, slab(DARK))
+        for z in (-3, -2, -1, 0, 1):
+            t = v.topof(x * 8, z); v.set(x * 8, t + 1, z, slab(LIME if z % 2 else DARK))
+        for y in (5, 6, 7): v.set(x * 7, y, 17, IRON if y != 6 else M + 'ochre_froglight'); v.set(x * 7, y, 21, IRON if y != 6 else M + 'ochre_froglight')
+        for z in (18, 19, 20): v.set(x * 7, 5, z, COPPER[0]); v.set(x * 7, 7, z, COPPER[0])
+        for z in (-9, -7, -5): v.set(x * 5, 5, z, seat('green'))
+    for a in (-1, 0, 1):
+        for b in (22, 23):
+            t = v.topof(a, b); v.set(a, t + 1, b, slab(TUFF))
     # drives: a dark ring round a glowing plate
     for (x, y, z), t in list(v.b.items()):
         if z == 26 and (abs(x - .5) + .5 - 8.1) ** 2 + (y - 7) ** 2 < 5: v.set(x, y, z, M + 'ochre_froglight') if t != AIR else None
