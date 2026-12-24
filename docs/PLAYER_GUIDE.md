@@ -47,6 +47,19 @@ Ships of the Spacing Guild leave from the spaceports. They open to a team after 
 ## The shield
 `X` turns the Holtzman shield on and off. It stops fast shots, not a slow blade, and it wears out: watch the gauge, repair it on an anvil. Never use it on open sand, and never near a lasgun.
 
+## Gamepad
+Plug a controller in: there is nothing to set (not yet tried with a real pad). The guide book in the game has the same page.
+
+| Button (Xbox names) | Action |
+| --- | --- |
+| Sticks, A, LT, RT, Y | move and look, jump, use, attack, inventory |
+| L3 / R3 | run / sneak (on, off) |
+| B | shield on / off |
+| D-pad right | wheel: quests, map, skills, accessories, body health, new waypoint, drop stack, player list |
+| View (Back) | in a menu, shows a cursor |
+
+Vehicles: left stick drives, `A` climbs, hold `L3` to descend, `R3` gets out. A controller already set up before this version keeps its own settings.
+
 ## Playing together
 - Make a party with FTB Teams: quests, tribute and base are shared.
 - Friends of different Houses can play in one party. Each keeps their own story and their own order.

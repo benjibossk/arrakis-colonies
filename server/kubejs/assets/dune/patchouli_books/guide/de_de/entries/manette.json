@@ -1,0 +1,16 @@
+{
+ "name": "Gamepad",
+ "icon": "minecraft:lever",
+ "category": "dune:coop",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Gamepad anschließen: nichts einzustellen.$(br2)Linker Stick: laufen. Rechter Stick: umsehen. A: springen. LT: benutzen. RT: angreifen. Y: Inventar. L3: rennen. R3: schleichen.$(br2)$(l)B$(): Schild."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Steuerkreuz rechts$(): Rad mit Quests, Karte, Talenten, Zubehör, Gesundheit.$(br2)Menü reagiert nicht? View (Back) zeigt einen Zeiger.$(br2)Fahrzeuge: A steigt, L3 halten sinkt, R3 steigt aus."
+  }
+ ]
+}

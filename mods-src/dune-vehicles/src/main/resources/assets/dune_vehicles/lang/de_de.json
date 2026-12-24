@@ -10,7 +10,7 @@
  "hud.dune_vehicles.speed": "%s km/h",
  "hud.dune_vehicles.hull": "Rumpf %s%%",
  "hud.dune_vehicles.no_fuel": "Kein Treibstoff: Rechtsklick mit Kohle, Lohenstaub oder Spice",
- "hud.dune_vehicles.flight_help": "%s: steigen, %s: sinken",
+ "hud.dune_vehicles.flight_help": "%s: steigen, %s: sinken (Gamepad: A / L3)",
  "message.dune_vehicles.fuel": "Treibstoff: %s%%",
  "tooltip.dune_vehicles.fuel": "Treibstoff: %s%%",
  "tooltip.dune_vehicles.use": "Auf dem Boden benutzen, um es abzustellen. Zerschlagen, um es aufzuheben.",

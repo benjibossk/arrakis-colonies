@@ -1,0 +1,16 @@
+{
+ "name": "Manette",
+ "icon": "minecraft:lever",
+ "category": "dune:coop",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Branchez la manette : rien à régler.$(br2)Stick gauche : avancer. Stick droit : regarder. A : sauter. LT : utiliser. RT : attaquer. Y : inventaire. L3 : courir. R3 : s'accroupir.$(br2)$(l)B$() : bouclier."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(l)Croix droite$() : roue avec quêtes, carte, compétences, accessoires, santé.$(br2)Un menu ne réagit pas ? View (Back) affiche un curseur.$(br2)Véhicules : A monte, L3 maintenu descend, R3 fait sortir."
+  }
+ ]
+}

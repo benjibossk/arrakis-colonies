@@ -10,7 +10,7 @@
  "hud.dune_vehicles.speed": "%s km/h",
  "hud.dune_vehicles.hull": "Casco %s%%",
  "hud.dune_vehicles.no_fuel": "Sem combustível: clique direito com carvão, pó de blaze ou especiaria",
- "hud.dune_vehicles.flight_help": "%s: subir, %s: descer",
+ "hud.dune_vehicles.flight_help": "%s: subir, %s: descer (controle: A / L3)",
  "message.dune_vehicles.fuel": "Combustível: %s%%",
  "tooltip.dune_vehicles.fuel": "Combustível: %s%%",
  "tooltip.dune_vehicles.use": "Use no chão para posicionar. Quebre para recolher.",

@@ -1,0 +1,19 @@
+{
+  "generic": {
+    "toggle_sprint": false
+  },
+  "input": {
+    "radial_menu": {
+      "actions": [
+        "fabric-key-binding-api-v1:key.ftbquests.quests",
+        "fabric-key-binding-api-v1:key.journeymap.map_toggle_alt",
+        "fabric-key-binding-api-v1:key.puffish_skills.open",
+        "fabric-key-binding-api-v1:key.curios.open.desc",
+        "fabric-key-binding-api-v1:key.legendarysurvivaloverhaul.body_health",
+        "fabric-key-binding-api-v1:key.journeymap.create_waypoint",
+        "controlify:drop_stack",
+        "controlify:show_player_list"
+      ]
+    }
+  }
+}
