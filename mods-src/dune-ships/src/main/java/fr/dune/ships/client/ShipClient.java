@@ -1,13 +1,16 @@
 package fr.dune.ships.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.ryanhcode.sable.mixinhelpers.camera.new_camera_types.SableCameraTypes;
 import fr.dune.ships.DuneShips;
 import fr.dune.ships.PilotView;
 import fr.dune.ships.ShipNetwork.Input;
 import fr.dune.ships.ShipNetwork.Status;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
@@ -19,6 +22,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.settings.IKeyConflictContext;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
+import net.neoforged.neoforge.client.settings.KeyModifier;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
@@ -48,6 +52,7 @@ public final class ShipClient {
     @Nullable
     private static Input sent;
     private static int sentAgo;
+    private static boolean shipView;
 
     public ShipClient(IEventBus modBus) {
         modBus.addListener((RegisterKeyMappingsEvent event) -> event.register(DESCEND));
@@ -56,20 +61,60 @@ public final class ShipClient {
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> tick());
     }
 
+    /**
+     * The key itself, not {@link KeyMapping#isDown()}: NeoForge holds back a mapping without modifier while Ctrl, Shift
+     * or Alt is down, unless its context conflicts with the game's, and Ctrl is the default key here.
+     */
+    private static boolean descending() {
+        InputConstants.Key key = DESCEND.getKey();
+        Minecraft minecraft = Minecraft.getInstance();
+        if (key.getType() == InputConstants.Type.KEYSYM && key.getValue() != InputConstants.UNKNOWN.getValue()
+                && DESCEND.getKeyModifier() == KeyModifier.NONE) {
+            return minecraft.screen == null
+                    && InputConstants.isKeyDown(minecraft.getWindow().getWindow(), key.getValue());
+        }
+        return DESCEND.isDown();
+    }
+
+    /**
+     * The plain view from behind would stay in the cabin. Sable has one centred on the craft, as far away as the craft
+     * is large, stopped by the terrain only: the pilot gets it in its place.
+     */
+    private static void enterShipView() {
+        Options options = Minecraft.getInstance().options;
+        if (options.getCameraType() == CameraType.THIRD_PERSON_BACK) {
+            options.setCameraType(SableCameraTypes.SUB_LEVEL_VIEW);
+            shipView = true;
+        } else if (options.getCameraType() == CameraType.FIRST_PERSON) {
+            shipView = false;
+        }
+    }
+
+    /** Back to the view the pilot had; Sable alone would leave them in first person. */
+    private static void leaveShipView() {
+        if (shipView) {
+            Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            shipView = false;
+        }
+    }
+
     private static void tick() {
         Status status = PilotView.current();
         LocalPlayer player = Minecraft.getInstance().player;
         if (status == null) {
+            leaveShipView();
             sent = null;
             return;
         }
         if (player == null || !player.isPassenger()) {
             PilotView.clear();
+            leaveShipView();
             sent = null;
             return;
         }
+        enterShipView();
         Input input = new Input(status.helm(), axis(player.input.up, player.input.down),
-                axis(player.input.left, player.input.right), axis(player.input.jumping, DESCEND.isDown()));
+                axis(player.input.left, player.input.right), axis(player.input.jumping, descending()));
         if (!input.equals(sent) || ++sentAgo >= REPEAT) {
             PacketDistributor.sendToServer(input);
             sent = input;

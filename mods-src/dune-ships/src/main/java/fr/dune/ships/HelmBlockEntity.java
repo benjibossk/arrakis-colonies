@@ -45,6 +45,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     private static final int LOOK_AHEAD = 24;
     /** A ground machine stops before a step higher than this. */
     private static final int MAX_STEP = 6;
+    private static final double COLUMN_STEP = 8;
 
     @Nullable
     private ResourceLocation ship;
@@ -301,6 +302,9 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
                     || hover && ground(world, box, dx * 0.5, dz * 0.5) > box.minY() + MAX_STEP) {
                 blocked = true;
                 speed = 0;
+            } else if (hover) {
+                // rise before the slope is under the machine
+                ground = Math.max(ground, ground(world, box, dx * 0.35, dz * 0.35));
             }
         }
 
@@ -348,13 +352,15 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         targetYaw = manned && powered ? Math.toRadians(turn * def.turn()) : 0;
     }
 
-    /** Highest ground under the box, moved by dx and dz: nine columns, no scan. */
+    /** Highest ground under the box, moved by dx and dz: a column every few blocks, from the height map. */
     private static int ground(ServerLevel world, BoundingBox3dc box, double dx, double dz) {
         int highest = world.getMinBuildHeight();
-        for (int i = 0; i < 3; i++) {
-            for (int k = 0; k < 3; k++) {
-                int x = Mth.floor(Mth.lerp(i / 2.0, box.minX(), box.maxX()) + dx);
-                int z = Mth.floor(Mth.lerp(k / 2.0, box.minZ(), box.maxZ()) + dz);
+        int across = Mth.ceil((box.maxX() - box.minX()) / COLUMN_STEP);
+        int along = Mth.ceil((box.maxZ() - box.minZ()) / COLUMN_STEP);
+        for (int i = 0; i <= across; i++) {
+            for (int k = 0; k <= along; k++) {
+                int x = Mth.floor(Mth.lerp((double) i / across, box.minX(), box.maxX()) + dx);
+                int z = Mth.floor(Mth.lerp((double) k / along, box.minZ(), box.maxZ()) + dz);
                 if (world.hasChunk(x >> 4, z >> 4)) {
                     highest = Math.max(highest, world.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z));
                 }
