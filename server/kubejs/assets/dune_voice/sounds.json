@@ -1,0 +1,74 @@
+{
+  "en_us.atreides_officer.ark.refuse": {
+    "sounds": [
+      "dune_voice:en_us/atreides_officer/ark_refuse"
+    ],
+    "subtitle": "subtitles.dune_voice.atreides_officer"
+  },
+  "en_us.fremen_naib.sietch.naib_rider": {
+    "sounds": [
+      "dune_voice:en_us/fremen_naib/sietch_naib_rider"
+    ],
+    "subtitle": "subtitles.dune_voice.fremen_naib"
+  },
+  "en_us.fremen_naib.sietch.naib_stranger": {
+    "sounds": [
+      "dune_voice:en_us/fremen_naib/sietch_naib_stranger"
+    ],
+    "subtitle": "subtitles.dune_voice.fremen_naib"
+  },
+  "en_us.harkonnen_officer.ctg.reward": {
+    "sounds": [
+      "dune_voice:en_us/harkonnen_officer/ctg_reward"
+    ],
+    "subtitle": "subtitles.dune_voice.harkonnen_officer"
+  },
+  "en_us.planetologist.eco.refuse": {
+    "sounds": [
+      "dune_voice:en_us/planetologist/eco_refuse"
+    ],
+    "subtitle": "subtitles.dune_voice.planetologist"
+  },
+  "en_us.reverend_mother.home.brief_bene_gesserit": {
+    "sounds": [
+      "dune_voice:en_us/reverend_mother/home_brief_bene_gesserit"
+    ],
+    "subtitle": "subtitles.dune_voice.reverend_mother"
+  },
+  "en_us.reverend_mother.home.stranger": {
+    "sounds": [
+      "dune_voice:en_us/reverend_mother/home_stranger"
+    ],
+    "subtitle": "subtitles.dune_voice.reverend_mother"
+  },
+  "en_us.sardaukar_bashar.imperium.bashar_free": {
+    "sounds": [
+      "dune_voice:en_us/sardaukar_bashar/imperium_bashar_free"
+    ],
+    "subtitle": "subtitles.dune_voice.sardaukar_bashar"
+  },
+  "en_us.smuggler_boss.smug.boss_refuse": {
+    "sounds": [
+      "dune_voice:en_us/smuggler_boss/smug_boss_refuse"
+    ],
+    "subtitle": "subtitles.dune_voice.smuggler_boss"
+  },
+  "en_us.smuggler_boss.smug.boss_wait": {
+    "sounds": [
+      "dune_voice:en_us/smuggler_boss/smug_boss_wait"
+    ],
+    "subtitle": "subtitles.dune_voice.smuggler_boss"
+  },
+  "en_us.smuggler_contact.smug.contact_idle": {
+    "sounds": [
+      "dune_voice:en_us/smuggler_contact/smug_contact_idle"
+    ],
+    "subtitle": "subtitles.dune_voice.smuggler_contact"
+  },
+  "en_us.worm_master.sietch.master_reward": {
+    "sounds": [
+      "dune_voice:en_us/worm_master/sietch_master_reward"
+    ],
+    "subtitle": "subtitles.dune_voice.worm_master"
+  }
+}

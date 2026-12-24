@@ -169,6 +169,7 @@ ServerEvents.tick(e => {
 // ---------- the Bashar of the Kaitain spaceport: where one stands, and paying on the spot ----------
 function basharSays(p, text) {
   p.tell(Text.translate('entity.dune.npc_sardaukar_bashar').color('gold').append(Text.of(': ').color('gold')).append(text.color('gray')))
+  npcVoice(p, 'sardaukar_bashar', text)
 }
 function basharNear(p) {
   return p.level.getEntities().find(en => en.tags.contains('dune_npc_sardaukar_bashar') && en.distanceToSqr(p) < 64)

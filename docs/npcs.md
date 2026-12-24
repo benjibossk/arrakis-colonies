@@ -10,6 +10,8 @@ outfit per person (`python tools/pnj_dune.py <assets/dune_pillards> <assets/mine
 name carries the marker `dune:pnj/<job>`; `dune_npcs.js` adds it to the NPCs already placed in older worlds. The flat skin
 is only the fallback. A new NPC needs both a skin and an entry in `GENS`.
 
+Spoken lines: see [VOICES.md](VOICES.md).
+
 Each preset gives a named, invulnerable, persistent humanoid NPC that looks at players. Each carries the tag
 `dune_npc_<name>`, which scripts use to recognise it.
 

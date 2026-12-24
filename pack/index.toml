@@ -1541,6 +1541,106 @@ file = "kubejs/assets/dune_quests/lang/zh_cn.json"
 hash = "893cbbf271d81c5814f3bdfacd1350a27dc8b73c26de5c9bd4281ca27c54de95"
 
 [[files]]
+file = "kubejs/assets/dune_voice/NOTICE.txt"
+hash = "498e3ade71957cb563d90e0105b43b4c073ea20d63f99955db96a6732eeaf51d"
+
+[[files]]
+file = "kubejs/assets/dune_voice/lang/de_de.json"
+hash = "a8e4ebf85d75626415ea0de3d9c7ef098326baf89033c792ffe1c6a11ab4869b"
+
+[[files]]
+file = "kubejs/assets/dune_voice/lang/en_us.json"
+hash = "cffc88fa9246d9373c1f0bd22cbafa8701bd80bd72266572052efc7810442d2b"
+
+[[files]]
+file = "kubejs/assets/dune_voice/lang/es_es.json"
+hash = "f4837652616927c2ac7ee951cfedddc62e80e3f4f5a613297c5852b9cf2c1759"
+
+[[files]]
+file = "kubejs/assets/dune_voice/lang/fr_fr.json"
+hash = "05a528a1200c6bd60326b5dd6937647a141e8cc5bbb3ab330544d4b4fcc57946"
+
+[[files]]
+file = "kubejs/assets/dune_voice/lang/it_it.json"
+hash = "e39ff6e9cc501b8cd3a0018b6b816e8ea8fd3ec9f96443b45be4f8c96006f1f4"
+
+[[files]]
+file = "kubejs/assets/dune_voice/lang/ja_jp.json"
+hash = "9a941415871007f2495390b152a2675dc6e523cf41a65d6e61a40851d290922f"
+
+[[files]]
+file = "kubejs/assets/dune_voice/lang/ko_kr.json"
+hash = "17ceaf726c56b6ad657a5b9225bebf8adf35fa3804986a7cd52c526e76b95033"
+
+[[files]]
+file = "kubejs/assets/dune_voice/lang/pl_pl.json"
+hash = "e0cfc0c9a959adfcbb35fff8448dfa6b9cf24cbb16d043bdc711c71ff930b7c8"
+
+[[files]]
+file = "kubejs/assets/dune_voice/lang/pt_br.json"
+hash = "31a8de968197cbdb3ead7a14f970023b91919a63e5d06234297672d811bd73af"
+
+[[files]]
+file = "kubejs/assets/dune_voice/lang/ru_ru.json"
+hash = "635e54f6e92a751031cf163255197ea0677cebc5831125a6609317a675f8c1c1"
+
+[[files]]
+file = "kubejs/assets/dune_voice/lang/zh_cn.json"
+hash = "44e5076bae6e4ca23b3e3e585e8ab40f4d8034cfa6a5cf4e4d3e0b06898fbf16"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds.json"
+hash = "815114d807ece8b7923408f782e148898926a707161106854cb7bb4167108aea"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/atreides_officer/ark_refuse.ogg"
+hash = "2f942935e0e3aa0eea4bee0e0ea67ce7a373fc7a0e5f818bd1e9a5a7a584d603"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/fremen_naib/sietch_naib_rider.ogg"
+hash = "3be5d2f12204a3afc018e5a1954b07b25e214b91d3c03c3be9dad5a4f50ac597"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/fremen_naib/sietch_naib_stranger.ogg"
+hash = "e9f43f2d5af85a9e6746dc90b2922ab8174a025f6b90091d8d779257d5aaaddb"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/harkonnen_officer/ctg_reward.ogg"
+hash = "14a34d2749c3f53584f97a21756c2b40f3c4ae5a2d46b114a7c35530bdfd1d4c"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/planetologist/eco_refuse.ogg"
+hash = "eb43c2897d4beee8f695738883d46976c6f8e0a2b097c7d6ac83c3e16c3419e9"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/reverend_mother/home_brief_bene_gesserit.ogg"
+hash = "6fa237ff2d7618551aef46c7e22506fd39edf4720891e2093d5c5ec9ca41a713"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/reverend_mother/home_stranger.ogg"
+hash = "22deea3dfa17d891f202abe8e6bab004688ecc8e4134d1138e1d468b8791298b"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/sardaukar_bashar/imperium_bashar_free.ogg"
+hash = "90d68474b424330a10939fe5179cf5187fe856c6db55910b4e580d29a9bed241"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/smuggler_boss/smug_boss_refuse.ogg"
+hash = "12f7ec2bd0474424fa1973c15b39a8e16e305f7953fb460ba760d57ccb82f242"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/smuggler_boss/smug_boss_wait.ogg"
+hash = "f5ddaacb480a206d97feaf46240f8ca906bc0671ca03323cc9d710d1c3429855"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/smuggler_contact/smug_contact_idle.ogg"
+hash = "c37eaaf47f6f0e862a39098ee8c9117ef65c5436ae814b4e16d8dc491ca69edc"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/worm_master/sietch_master_reward.ogg"
+hash = "b7119ed803943d152bb8cc0677b14983766f7ad73984e9038ef8d946e7cd45fd"
+
+[[files]]
 file = "kubejs/assets/dune_voyages/lang/de_de.json"
 hash = "998d9bb7389d578ec3a53041889afa4a5c6839cb3da321b3f9e629de12ca30f0"
 
@@ -14630,7 +14730,7 @@ hash = "6a7d9d7c43b118651893d8cd97dd6f677d6ce64c5b42da0b62608f155504ae06"
 
 [[files]]
 file = "kubejs/server_scripts/dune_imperium.js"
-hash = "7d217d6633dc450ee5c34642b068ffda06f0d1437036dd413df51d5638f6a02a"
+hash = "6dcd07160008391fff2e8bbb279be60a4c4f3f99954a572de27146ec8c7a7f50"
 
 [[files]]
 file = "kubejs/server_scripts/dune_landing.js"
@@ -14639,6 +14739,10 @@ hash = "3528a02c5705c00159b35d714b675346ce895c8958e63779affce41316198a93"
 [[files]]
 file = "kubejs/server_scripts/dune_music.js"
 hash = "412842e569a9880bde345d2f45df0efa86ebfe2fbe8df92259cc53e6cf393115"
+
+[[files]]
+file = "kubejs/server_scripts/dune_npc_voice.js"
+hash = "a56dd9dc6d6e4b342c98324c8a4ad4da2b2d787b018ba7df54a6a5106d25aa10"
 
 [[files]]
 file = "kubejs/server_scripts/dune_npcs.js"
@@ -14670,7 +14774,7 @@ hash = "3ea33563cc4494cdf594337bfb66a2c8c7deaa47e2f0e258da31b5961b81dbc7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sietch.js"
-hash = "97019a37280be6417b87b156c7f5ef0aee620f31536ca02ee146b9770db2a31f"
+hash = "e5d901fb3955cbc2ef5d1f6f13205ab141accd4825280c58ccba0f7fe462ef5d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_smugglers.js"
@@ -14703,6 +14807,10 @@ hash = "efe46fef39d0728ff91d98ce9a87a333e318fe184f67d257a86572e62e33fbed"
 [[files]]
 file = "kubejs/server_scripts/dune_tirs.js"
 hash = "40510457e361df8b9dbaeabcfaebfae8258418474f7535373462a61778e4bb50"
+
+[[files]]
+file = "kubejs/server_scripts/dune_voice_ready.js"
+hash = "ea4bebeaf92f260dc192c385ff0da250fe0518e9b80322fbda4261451e6fed40"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voix.js"

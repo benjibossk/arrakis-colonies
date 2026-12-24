@@ -122,6 +122,7 @@ Part of this project (code, scripts, configuration, translations, textures, 3D s
 
 - Code and scripts: GPL-3.0. Original assets: CC BY-SA 4.0.
 - **Music:** generated with Suno (AI) for this pack. It is not covered by the CC BY-SA licence above.
+- **NPC voices:** AI-generated with ElevenLabs. They are not covered by the CC BY-SA licence above.
 - Every mod in the pack belongs to its authors and keeps its own licence. The full list is on the pack's dependencies page.
 - **DuneCraft** is All Rights Reserved. Many thanks to its author. The pack lists it as a dependency, so the CurseForge App downloads it from [its own page](https://www.curseforge.com/minecraft/mc-mods/dune-minecraft-mod); we do not redistribute it.
 - **Desert Behemoths: Sandworms!** by frozenhamburgers and JellyCarbonara, shipped unmodified as the unofficial NeoForge 1.21.1 port. GPL-3.0 in the original repository, declared LGPL by the mod metadata. [Port page](https://modrinth.com/mod/sandworms-unofficial), [original source](https://github.com/frozenhamburgers/desert-behemoths-sandworms).

@@ -12,6 +12,7 @@
 | Pack textures replacing MineColonies, DuneCraft and illager files | CC BY-SA 4.0 | drawn from scratch; only file names and layouts follow the originals |
 | MineColonies language overrides | GPL-3.0 | renamed from MineColonies texts (GPL-3.0) |
 | Music (38 tracks) | not under CC BY-SA | generated with Suno on a paid plan (confirmed by the author, 2026-12-24) |
+| NPC voices (12 lines) | not under CC BY-SA | AI-generated with ElevenLabs, voices from its library, pay-as-you-go account; the author chose to ship them (2026-12-24) |
 | Logo, banner, page pictures | CC BY-SA 4.0 | `make_art.py` and in-game screenshots |
 
 No licence change is proposed: keep GPL-3.0 for code and CC BY-SA 4.0 for our assets, as the README already states. The *Dune* names are not covered by either.
