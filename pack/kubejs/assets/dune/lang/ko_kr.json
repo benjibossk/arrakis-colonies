@@ -869,5 +869,11 @@
   "dune.guild.seen.sietch": "바위 뒤의 시에치가 보인다: x %s, z %s.",
   "dune.guild.seen.ecological_station": "생태 관측소가 보인다: x %s, z %s.",
   "dune.guild.seen.harkonnen_fort": "하코넨 요새가 보인다: x %s, z %s.",
-  "dune.guild.seen.harvester_wreck": "모래벌레가 남기고 간 수확기가 보인다: x %s, z %s."
+  "dune.guild.seen.harvester_wreck": "모래벌레가 남기고 간 수확기가 보인다: x %s, z %s.",
+  "dune.camp.banquet": "카이타인의 연회장. 큰 그릇 앞에서 값을 치르는 이가 식탁 전체를 대접한다.",
+  "dune.banquet.ask": "그릇이 비어 있다. 식탁 전체의 식사는 %s 솔라리다.",
+  "dune.banquet.done": "오늘은 이미 식사했다. 내일 다시 오라.",
+  "dune.banquet.alone": "긴 식탁에서 홀로 식사한다. %s분 동안 힘이 솟는다.",
+  "dune.banquet.shared": "%s 님이 식사를 대접했다. 손님 수: %s. %s분 동안 힘이 솟는다.",
+  "dune.why.banquet": "카이타인의 연회"
 }

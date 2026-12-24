@@ -24,6 +24,7 @@ Checked on 2026-12-22, for issue #28. Question: does anything we publish come fr
 | `salusa_parade`, `salusa_prison` | `tools/place_salusa.py` | new 2026-12-24 |
 | `wallach_school` | `tools/place_wallach.py` | new 2026-12-24; same day: ribbed domes on the roofs, round hall of the Reverend Mother, tube-shaped wings |
 | `terraformer` | `tools/place_terraformer.py` | new 2026-12-24: a floating pyramid of brown plates that rains on an oasis; stair in the mast, deck of condensers, garden and planetologist under the roof |
+| `kaitain_banquet` | `tools/place_banquet.py` | new 2026-12-24: two leaning walls with moulded ribs meet at a slot of light, a round window behind an uneven stone screen, one long table on a round carpet; the great bowl serves a shared meal |
 | `guild_house` | `tools/place_guild_house.py` | new 2026-12-24: a slab on slanted sides over an open hall; above it the audience hall, where floor and ceiling channels run to one disc and a scaled arm holds the hull of a Navigator |
 | `wallach_domes` | `tools/place_wallach_domes.py` | new 2026-12-24: cluster of ribbed domes, office of the Reverend Mother, ringed corridor, landing disc with an egg-shaped ship |
 | `enfeil_okimora`, `enfeil_okimora_fallen`, `enfeil_trenches`, `enfeil_landing` | `tools/gen_enfeil.py` | new 2026-12-24, one battlefield on Enfeil (the fallen tower is only placed by a script); shape from written descriptions, detail invented ([ENFEIL.md](ENFEIL.md)) |

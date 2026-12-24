@@ -869,5 +869,11 @@
   "dune.guild.seen.sietch": "It sees a sietch, behind the rock: x %s, z %s.",
   "dune.guild.seen.ecological_station": "It sees an ecological station: x %s, z %s.",
   "dune.guild.seen.harkonnen_fort": "It sees a Harkonnen fortress: x %s, z %s.",
-  "dune.guild.seen.harvester_wreck": "It sees a harvester that the worm left behind: x %s, z %s."
+  "dune.guild.seen.harvester_wreck": "It sees a harvester that the worm left behind: x %s, z %s.",
+  "dune.camp.banquet": "The banquet hall of Kaitain. Whoever pays at the great bowl feeds the whole table.",
+  "dune.banquet.ask": "The bowl is empty. A meal for the whole table costs %s solari.",
+  "dune.banquet.done": "You have already eaten today. Come back tomorrow.",
+  "dune.banquet.alone": "You dine alone at the long table. The meal keeps you strong for %s minutes.",
+  "dune.banquet.shared": "%s pays for the meal. %s guests at the table: it keeps you strong for %s minutes.",
+  "dune.why.banquet": "Banquet at Kaitain"
 }

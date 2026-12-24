@@ -484,7 +484,7 @@ const CAMP_PECHEUR = 'summon minecraft:villager ~ ~ ~ {CustomName:\'{"translate"
     .map(o => `{buy:{id:"dune:solari",count:${o[2]}},sell:{id:"${o[0]}",count:${o[1]}},maxUses:16,rewardExp:0b}`).join(',') + ']}}'
 // marker tag -> message and colour, for the sites of the other planets
 const CAMP_SITES = [['caladan_hameau', 'hamlet', 'aqua'], ['caladan_fort', 'keep', 'aqua'], ['giedi_usine', 'factory', 'red'], ['kaitain_pavillon', 'pavilion', 'gold'],
-  ['alia_temple', 'temple', 'gold'], ['fremen_ruins', 'ruins', 'gold'], ['imperial_keep', 'imperial_keep', 'gold'], ['veterans_district', 'veterans', 'gold'], ['terraformer', 'terraformer', 'green'], ['guild_house', 'guild_house', 'gold'], ['giedi_arene', 'arena', 'red'], ['kaitain_theatre', 'theatre', 'gold'],
+  ['alia_temple', 'temple', 'gold'], ['fremen_ruins', 'ruins', 'gold'], ['imperial_keep', 'imperial_keep', 'gold'], ['veterans_district', 'veterans', 'gold'], ['terraformer', 'terraformer', 'green'], ['guild_house', 'guild_house', 'gold'], ['giedi_arene', 'arena', 'red'], ['kaitain_theatre', 'theatre', 'gold'], ['kaitain_banquet', 'banquet', 'gold'],
   ['salusa_parade', 'parade', 'gold'], ['salusa_prison', 'prison', 'red'], ['wallach_school', 'school', 'light_purple'], ['wallach_domes', 'domes', 'light_purple'],
   ['harkonnen_moissonneuse', 'harvester', 'red'], ['smuggler_harvester', 'smuggler_harvester', 'dark_aqua'],
   ['atreides_thopter', 'thopter_atreides', 'green'], ['harkonnen_thopter', 'thopter_harkonnen', 'red'], ['smuggler_thopter', 'thopter_smugglers', 'dark_aqua']]
@@ -511,6 +511,7 @@ ServerEvents.tick(e => {
     s.runCommandSilent(`${at}keep_pad] run tag @s remove dune_spawn`)   // stays: the landing pad of the Keep
     s.runCommandSilent(`${at}alia_shrine] run tag @s remove dune_spawn`)   // stays: the offerings look for it (dune_temple.js)
     s.runCommandSilent(`${at}navigator] run tag @s remove dune_spawn`)   // stays: the Navigator (dune_guild.js)
+    s.runCommandSilent(`${at}banquet_table] run tag @s remove dune_spawn`)   // stays: the great bowl (dune_banquet.js)
     ;[['guild_agent', 'guild_agent'], ['guild_factor', 'choam_factor']].forEach(l => {
       s.runCommandSilent(`${at}${l[0]}] at @s run easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${l[1]}.npc.snbt ~ ~ ~`)
       s.runCommandSilent(`${at}${l[0]}] at @s run tp @e[tag=dune_npc_${l[1]},distance=..2] ~ ~ ~ ~ 0`)   // behind the desk, towards the hall

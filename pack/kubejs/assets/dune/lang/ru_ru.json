@@ -869,5 +869,11 @@
   "dune.guild.seen.sietch": "Он видит сиетч за скалой: x %s, z %s.",
   "dune.guild.seen.ecological_station": "Он видит экологическую станцию: x %s, z %s.",
   "dune.guild.seen.harkonnen_fort": "Он видит крепость Харконненов: x %s, z %s.",
-  "dune.guild.seen.harvester_wreck": "Он видит комбайн, который оставил червь: x %s, z %s."
+  "dune.guild.seen.harvester_wreck": "Он видит комбайн, который оставил червь: x %s, z %s.",
+  "dune.camp.banquet": "Банкетный зал Кайтэйна. Кто платит у большой чаши, тот кормит весь стол.",
+  "dune.banquet.ask": "Чаша пуста. Трапеза для всего стола стоит %s солари.",
+  "dune.banquet.done": "Сегодня вы уже ели. Возвращайтесь завтра.",
+  "dune.banquet.alone": "Вы ужинаете в одиночестве за длинным столом. Трапеза придаёт сил на %s мин.",
+  "dune.banquet.shared": "%s платит за трапезу. Гостей за столом: %s. Она придаёт сил на %s мин.",
+  "dune.why.banquet": "Банкет на Кайтэйне"
 }

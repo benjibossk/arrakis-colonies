@@ -869,5 +869,11 @@
   "dune.guild.seen.sietch": "Widzi sicz za skałą: x %s, z %s.",
   "dune.guild.seen.ecological_station": "Widzi stację ekologiczną: x %s, z %s.",
   "dune.guild.seen.harkonnen_fort": "Widzi twierdzę Harkonnenów: x %s, z %s.",
-  "dune.guild.seen.harvester_wreck": "Widzi żniwiarkę, którą zostawił czerw: x %s, z %s."
+  "dune.guild.seen.harvester_wreck": "Widzi żniwiarkę, którą zostawił czerw: x %s, z %s.",
+  "dune.camp.banquet": "Sala bankietowa na Kaitain. Kto zapłaci przy wielkiej misie, nakarmi cały stół.",
+  "dune.banquet.ask": "Misa jest pusta. Posiłek dla całego stołu kosztuje %s solari.",
+  "dune.banquet.done": "Dziś już jadłeś. Wróć jutro.",
+  "dune.banquet.alone": "Jesz w samotności przy długim stole. Posiłek wzmacnia cię na %s min.",
+  "dune.banquet.shared": "%s płaci za posiłek. Goście przy stole: %s. Wzmacnia cię na %s min.",
+  "dune.why.banquet": "Bankiet na Kaitain"
 }

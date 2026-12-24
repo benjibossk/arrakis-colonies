@@ -869,5 +869,11 @@
   "dune.guild.seen.sietch": "它看见岩石后的穴地：x %s，z %s。",
   "dune.guild.seen.ecological_station": "它看见一座生态站：x %s，z %s。",
   "dune.guild.seen.harkonnen_fort": "它看见一座哈克南要塞：x %s，z %s。",
-  "dune.guild.seen.harvester_wreck": "它看见沙虫留下的采集机：x %s，z %s。"
+  "dune.guild.seen.harvester_wreck": "它看见沙虫留下的采集机：x %s，z %s。",
+  "dune.camp.banquet": "凯坦的宴会厅。在大碗前付钱的人，款待整桌宾客。",
+  "dune.banquet.ask": "碗是空的。整桌的餐食需要%s索拉里。",
+  "dune.banquet.done": "你今天已经吃过了。明天再来吧。",
+  "dune.banquet.alone": "你独自在长桌旁用餐。这一餐让你在%s分钟内体魄强健。",
+  "dune.banquet.shared": "%s请客。入席人数：%s。这一餐让你在%s分钟内体魄强健。",
+  "dune.why.banquet": "凯坦的宴会"
 }

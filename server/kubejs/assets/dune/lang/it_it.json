@@ -869,5 +869,11 @@
   "dune.guild.seen.sietch": "Vede un sietch, dietro la roccia: x %s, z %s.",
   "dune.guild.seen.ecological_station": "Vede una stazione ecologica: x %s, z %s.",
   "dune.guild.seen.harkonnen_fort": "Vede una fortezza Harkonnen: x %s, z %s.",
-  "dune.guild.seen.harvester_wreck": "Vede una mietitrice che il verme ha lasciato indietro: x %s, z %s."
+  "dune.guild.seen.harvester_wreck": "Vede una mietitrice che il verme ha lasciato indietro: x %s, z %s.",
+  "dune.camp.banquet": "La sala dei banchetti di Kaitain. Chi paga alla grande ciotola sfama tutta la tavola.",
+  "dune.banquet.ask": "La ciotola è vuota. Un pasto per tutta la tavola costa %s solari.",
+  "dune.banquet.done": "Hai già mangiato oggi. Torna domani.",
+  "dune.banquet.alone": "Ceni in solitudine alla lunga tavola. Il pasto ti rinvigorisce per %s minuti.",
+  "dune.banquet.shared": "%s offre il pasto. Ospiti a tavola: %s. Ti rinvigorisce per %s minuti.",
+  "dune.why.banquet": "Banchetto a Kaitain"
 }

@@ -869,5 +869,11 @@
   "dune.guild.seen.sietch": "岩の奥のシーチが見える：x %s、z %s。",
   "dune.guild.seen.ecological_station": "生態観測所が見える：x %s、z %s。",
   "dune.guild.seen.harkonnen_fort": "ハルコンネンの要塞が見える：x %s、z %s。",
-  "dune.guild.seen.harvester_wreck": "砂蟲が残していった採取機が見える：x %s、z %s。"
+  "dune.guild.seen.harvester_wreck": "砂蟲が残していった採取機が見える：x %s、z %s。",
+  "dune.camp.banquet": "カイテインの宴会場。大きな鉢で代金を払った者が、食卓の全員をもてなす。",
+  "dune.banquet.ask": "鉢は空だ。食卓全員分の食事は%sソラリ。",
+  "dune.banquet.done": "今日はもう食事を済ませた。明日また来るといい。",
+  "dune.banquet.alone": "長い食卓で一人食事をとる。%s分間、体に力がみなぎる。",
+  "dune.banquet.shared": "%sが食事をふるまった。客の数：%s。%s分間、体に力がみなぎる。",
+  "dune.why.banquet": "カイテインの宴"
 }

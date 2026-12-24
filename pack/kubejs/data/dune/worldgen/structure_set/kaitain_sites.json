@@ -7,6 +7,10 @@
   {
    "structure": "dune:kaitain_theatre",
    "weight": 2
+  },
+  {
+   "structure": "dune:kaitain_banquet",
+   "weight": 2
   }
  ],
  "placement": {

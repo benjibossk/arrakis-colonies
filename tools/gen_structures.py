@@ -33,6 +33,7 @@ S = [  # name, template, biomes, adaptation
     ('giedi_arena', 'giedi_arena', ['giedi_industrial', 'giedi_wastes'], 'beard_thin'),
     ('kaitain_pavilion', 'kaitain_pavilion', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 'beard_thin'),
     ('kaitain_theatre', 'kaitain_theatre', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 'beard_thin'),
+    ('kaitain_banquet', 'kaitain_banquet', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 'beard_thin'),
     ('salusa_parade', 'salusa_parade', ['salusa_barrens', 'salusa_ridges'], 'beard_thin'),
     ('salusa_prison', 'salusa_prison', ['salusa_barrens', 'salusa_scars', 'salusa_ridges'], 'beard_thin'),
     ('wallach_school', 'wallach_school', ['wallach_moors', 'wallach_cliffs', 'wallach_flats'], 'beard_thin'),
@@ -43,7 +44,7 @@ S = [  # name, template, biomes, adaptation
 SOUGHT = ('guild_house', 'terraformer', 'fremen_ruins', 'sietch', 'ecological_station', 'harkonnen_fort', 'harvester_wreck')   # told by the Guild (dune_guild.js), like the rings
 JOINED = {'enfeil_battlefield': {'tower': 'enfeil_okimora', 'landing': 'enfeil_landing'}}   # further pools, named by the jigsaw blocks of the pieces
 PREFERRED = {'enfeil_battlefield': ['dune:enfeil_plain']}   # looked for first; the other biomes of the place are allowed
-GROUND = {'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -2, 'terraformer': -2, 'guild_house': -2, 'enfeil_battlefield': -7}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
+GROUND = {'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -2, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
 # Both rings draw the same angle from the world seed: Carthag stands beyond Arrakeen, in the same direction, over twice as far, the temple between them, and the Keep of Muad'Dib beyond all three
 RING = {'arrakeen': (12, 51004), 'carthag': (28, 51011), 'alia_temple': (20, 51019), 'imperial_keep': (36, 51020), 'veterans_district': (6, 51021), 'enfeil_battlefield': (6, 51018)}   # one per world
 CITIES = {'arrakeen': 8, 'carthag': 8, 'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8}
@@ -62,7 +63,7 @@ SETS = {
     'caladan_hamlet': ({'caladan_hamlet': 1}, 16, 7, 51006, {'caladan_keep': 6}, (20, 9, 64)),
     'giedi_sites': ({'giedi_factory': 3, 'giedi_arena': 2}, 24, 11, 51009, {}, (36, 14, -64)),
     'giedi_outpost': ({'giedi_outpost': 1}, 16, 7, 51008, {'giedi_sites': 6}, (10, 7, -64)),
-    'kaitain_sites': ({'kaitain_pavilion': 3, 'kaitain_theatre': 2}, 24, 11, 51010, {}, (36, 14, 32)),
+    'kaitain_sites': ({'kaitain_pavilion': 3, 'kaitain_theatre': 2, 'kaitain_banquet': 2}, 24, 11, 51010, {}, (36, 14, 32)),
     'salusa_sites': ({'salusa_parade': 2, 'salusa_prison': 3}, 24, 11, 51016, {}, (32, 14, 58)),
     'wallach_school': ({'wallach_school': 1}, 26, 12, 51017, {}, (38, 14, 64)),
     'wallach_domes': ({'wallach_domes': 1}, 30, 13, 51022, {'wallach_school': 8}, (44, 12, 64)),

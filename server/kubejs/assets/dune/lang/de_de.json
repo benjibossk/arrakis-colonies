@@ -869,5 +869,11 @@
   "dune.guild.seen.sietch": "Er sieht einen Sietch hinter dem Fels: x %s, z %s.",
   "dune.guild.seen.ecological_station": "Er sieht eine ökologische Station: x %s, z %s.",
   "dune.guild.seen.harkonnen_fort": "Er sieht eine Harkonnen-Festung: x %s, z %s.",
-  "dune.guild.seen.harvester_wreck": "Er sieht einen Ernter, den der Wurm zurückließ: x %s, z %s."
+  "dune.guild.seen.harvester_wreck": "Er sieht einen Ernter, den der Wurm zurückließ: x %s, z %s.",
+  "dune.camp.banquet": "Der Bankettsaal von Kaitain. Wer an der großen Schale zahlt, speist die ganze Tafel.",
+  "dune.banquet.ask": "Die Schale ist leer. Ein Mahl für die ganze Tafel kostet %s Solari.",
+  "dune.banquet.done": "Du hast heute schon gegessen. Komm morgen wieder.",
+  "dune.banquet.alone": "Du speist allein an der langen Tafel. Das Mahl stärkt dich %s Minuten lang.",
+  "dune.banquet.shared": "%s bezahlt das Mahl. Gäste an der Tafel: %s. Es stärkt dich %s Minuten lang.",
+  "dune.why.banquet": "Bankett auf Kaitain"
 }
