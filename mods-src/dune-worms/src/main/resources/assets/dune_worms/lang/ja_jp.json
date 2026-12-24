@@ -1,0 +1,11 @@
+{
+  "block.dune_worms.thumper": "サンダー",
+  "death.attack.worm": "%1$sは丸呑みにされた",
+  "entity.dune_worms.worm_chain": "サンドワーム",
+  "entity.dune_worms.worm_head_segment": "サンドワームの頭",
+  "entity.dune_worms.worm_segment": "サンドワームの体",
+  "item.dune_worms.sandworm_tooth": "サンドワームの歯",
+  "msg.dune_worms.stage_1": "§eサンドワームがあなたを感じている...",
+  "msg.dune_worms.stage_2": "§cサンドワームがまもなく目覚める！",
+  "msg.dune_worms.spawn": "§4来た！！！"
+}

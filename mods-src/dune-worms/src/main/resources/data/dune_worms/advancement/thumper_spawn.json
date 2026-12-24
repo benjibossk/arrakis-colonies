@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "dune_worms:thumper"
+    },
+    "title": "Stirring the Sands",
+    "description": "Summon a sandworm with a thumper",
+    "show_toast": true,
+    "frame": "task",
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "dune_worms:root",
+  "criteria": {
+    "requirement": {
+      "trigger": "dune_worms:thumper"
+    }
+  }
+}

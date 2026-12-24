@@ -1,0 +1,11 @@
+{
+  "block.dune_worms.thumper": "Манняк",
+  "death.attack.worm": "%1$s було проковтнуто живцем",
+  "entity.dune_worms.worm_chain": "Піщаний хробак",
+  "entity.dune_worms.worm_head_segment": "Голова піщаного хробака",
+  "entity.dune_worms.worm_segment": "Тіло піщаного хробака",
+  "item.dune_worms.sandworm_tooth": "Зуб піщаного хробака",
+  "msg.dune_worms.stage_1": "§eПіщаний хробак відчуває тебе...",
+  "msg.dune_worms.stage_2": "§cПіщаний хробак скоро прокидається!",
+  "msg.dune_worms.spawn": "§4ВІН ЙДЕ!!!"
+}

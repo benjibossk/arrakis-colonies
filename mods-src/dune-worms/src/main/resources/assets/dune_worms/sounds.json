@@ -1,0 +1,34 @@
+{
+  "worm_warning_1": {
+    "subtitle": "Desert sands shift",
+    "sounds": ["dune_worms:worm_warning_1"]
+  },
+  "worm_warning_2": {
+    "subtitle": "Desert sands tremble",
+    "sounds": ["dune_worms:worm_warning_2"]
+  },
+  "worm_spawn": {
+    "subtitle": "Sandworm emerges",
+    "sounds": ["dune_worms:worm_spawn"]
+  },
+  "worm_breach": {
+    "subtitle": "Sandworm breaches",
+    "sounds": ["dune_worms:worm_breach"]
+  },
+  "worm_land": {
+    "subtitle": "Sandworm lands",
+    "sounds": ["dune_worms:worm_land1", "dune_worms:worm_land2"]
+  },
+  "worm_burrow": {
+    "subtitle": "Sandworm burrows",
+    "sounds": ["dune_worms:worm_burrow1","dune_worms:worm_burrow2","dune_worms:worm_burrow3","dune_worms:worm_burrow4","dune_worms:worm_burrow5"]
+  },
+  "worm_roar": {
+    "subtitle": "Sandworm roars",
+    "sounds": ["dune_worms:worm_roar1", "dune_worms:worm_roar2"]
+  },
+  "thumper": {
+    "subtitle": "Thumper thumps",
+    "sounds": ["dune_worms:thumper1","dune_worms:thumper2","dune_worms:thumper3","dune_worms:thumper4","dune_worms:thumper5","dune_worms:thumper6"]
+  }
+}

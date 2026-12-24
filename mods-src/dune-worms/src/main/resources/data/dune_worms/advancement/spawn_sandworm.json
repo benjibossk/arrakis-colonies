@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:leather_boots"
+    },
+    "title": "Shai Hulud",
+    "description": "Awaken an ancient sandworm through careless treading",
+    "show_toast": true,
+    "frame": "task",
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "dune_worms:root",
+  "criteria": {
+    "requirement": {
+      "trigger": "dune_worms:shai_hulud"
+    }
+  }
+}

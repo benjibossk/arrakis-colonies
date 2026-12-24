@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "fr.dune.worms.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FireworkMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

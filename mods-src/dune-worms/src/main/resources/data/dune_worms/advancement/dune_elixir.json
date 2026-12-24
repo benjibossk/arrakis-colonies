@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "dune_worms:sandworm_tooth"
+    },
+    "title": "Elixir of the Dune",
+    "description": "Use a sandworm tooth to brew powerful upgraded potions",
+    "show_toast": true,
+    "frame": "goal",
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "dune_worms:sandworm_flee",
+  "criteria": {
+    "requirement": {
+      "trigger": "dune_worms:dune_elixir"
+    }
+  }
+}

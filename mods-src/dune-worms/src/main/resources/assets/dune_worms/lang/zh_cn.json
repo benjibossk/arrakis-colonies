@@ -1,0 +1,11 @@
+{
+  "death.attack.worm": "%1$s葬身虫腹",
+  "block.dune_worms.thumper": "震击器",
+  "entity.dune_worms.worm_chain": "沙虫",
+  "entity.dune_worms.worm_head_segment": "沙虫头部",
+  "entity.dune_worms.worm_segment": "沙虫躯体",
+  "item.dune_worms.sandworm_tooth": "沙虫牙齿",
+  "msg.dune_worms.stage_1": "§e沙虫感受到了震动...",
+  "msg.dune_worms.stage_2": "§c沙虫即将苏醒！",
+  "msg.dune_worms.spawn": "§4它来了！！！"
+}
