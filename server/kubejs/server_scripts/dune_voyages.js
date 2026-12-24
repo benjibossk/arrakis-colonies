@@ -96,7 +96,7 @@ function dvBuild(server, key, x, z) {
   const ok = lvl.getBlock(x, y + 2, z - 4).id === 'minecraft:lodestone'
   if (ok) {
     run(`kill @e[type=minecraft:text_display,tag=dune_port_label,x=${x},y=${y + 4},z=${z - 4},distance=..6]`)
-    run(`summon minecraft:text_display ${x + 0.5} ${y + 3.6} ${z - 3.5} {Tags:["dune_port_label"],billboard:"center",text:'${TJ('voyage.booth', 'gold')}'}`)
+    run(`summon minecraft:text_display ${x + 0.5} ${y + 3.6} ${z - 3.5} {Tags:["dune_port_label"],billboard:"center",alignment:"center",text:'${TJ('voyage.booth', 'gold')}'}`)
     let d = server.persistentData
     d.putBoolean(`dune_port_${key}`, true)
     d.putBoolean(`dune_port_${key}_staff`, false)
