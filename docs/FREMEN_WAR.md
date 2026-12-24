@@ -1,6 +1,6 @@
 # The Fremen war beyond Arrakis (proposal)
 
-**Nothing on this page is built, except the [transport ship](ships/BLOCK_FREMEN.md).** It proposes a war dress for the Fremen, an opponent, and a place for both after the Fremen story.
+**Built: the [transport ship](ships/BLOCK_FREMEN.md) and the [war dress](#war-dress). Neither has been tested in the game.** The rest is a proposal: an opponent, and a place for all of it after the Fremen story.
 
 ## Sources
 
@@ -16,27 +16,53 @@ In the novels Enfeil is only a name, mentioned in *Dune Messiah*. The film shows
 
 Rule of `docs/HOUSE_STYLE.md`: on Arrakis the Fremen keep the turban. The war dress is for **other worlds only**, so a player reads at once where the fighter belongs. The blue eyes stay.
 
-Base: `garde_fr` in `tools/habitants_dune.py`, as `worm_master` already does in `tools/pnj_dune.py`.
+**Built, not placed.** The models, textures and items exist. No fighter wears the dress in the world, and nothing gives the player set.
 
-| Part | Today (`garde_fr`) | War dress |
-|---|---|---|
-| Head | Turban in bands | Round dark steel helmet with a small peak, over a black hood |
-| Face | Veil, goggles, nose tube | Face open under the hood, blue eyes; nose tube kept on one variant |
-| Chest | Stone-coloured plates | One dark, worn breastplate, belly plates below |
-| Shoulders | Pads | Pads plus a plate on the upper arm |
-| Body | Sand burnous | No cape: waxed olive-brown jacket |
-| Belt | Pouches | Pouches kept, more of them |
-| Back | Cape | Large pack |
+### Characters
 
-Colours: a new palette made with `dict(P['fr'], ...)`, as `na` and `wm` are. Charcoal for the suit, olive brown for the jacket, dark steel for the plates, the lighter `m` tube colour kept as the link with the desert dress.
+`tools/tenue_guerre_fremen.py` draws three variants. `habitants_dune.py` calls it, so a full regeneration keeps them.
 
-Three variants are enough:
+| Variant | Marker | Relief | Told apart by |
+|---|---|---|---|
+| Fighter | `dune:fremenwar/knight` | `fw_garde` | Black cowl, large pack |
+| Marksman | `dune:fremenwar/archer` | `fw_tireur` | Olive cowl, eyepiece, rifle case on the back, satchel |
+| Leader | `dune:fremenwar/noble` | `fw_chef` | Copper helmet edge, brick scarf and sash, crysknife |
 
-1. **Fighter**: crysknife and rifle.
-2. **Marksman**: the `tir` option of `garde_fr` (satchel and eyepiece).
-3. **Leader**: `fremen_naib` with the breastplate and the helmet, no cape.
+`fremenwar` is a marker house, not a playable House. To dress an entity, give it the marker, as for the other characters.
 
-The helmet is the only new shape. `casque_h` and `casque_s` in `tools/relief_pillards.py` show how to build one. It must not look like the Sardaukar helmet: round, low, with a peak and no visor.
+### Player set
+
+`dune:fremen_war_helmet`, `_chestplate`, `_leggings` and `_boots`: the outfit of the Fighter (`fw_garde`), cut by slot by `tools/tenues_joueur.py`; icons by `tools/armures_dune.py`, registration in `server/kubejs/startup_scripts/dune_armures.js`.
+
+- Defense 3/7/6/2, as Atreides and Harkonnen, with toughness 1. The desert set is 2/6/5/2.
+- A full set recycles water: `isStillsuit` accepts every `dune:fremen_` item.
+- Same volumes and same pixels as the Fighter. The face stays the player's.
+- One set for the three variants.
+
+### Seen and invented
+
+| Seen in the film images | Invented |
+|---|---|
+| Round dark steel bowl, polished edge, short peak, no visor | Helmet from behind, low neck guard |
+| Black cowl, scarf on the chest, open face, blue eyes | Olive cowl of the marksman |
+| Smooth worn breastplate, belly plates, wide belt, pouches | Eyepiece, satchel and way of carrying the case |
+| Waxed olive cloth at the shoulders, oval plate on the upper arm | Every sign of rank: copper edge, brick scarf and sash |
+| Bundles of lighter tubes at shoulders, arms, waist and thighs | Exact place and number of the tubes |
+| Large pack, small cord box on the right hip | Details of the pack; what the cord box does in the game (nothing) |
+
+The images are brightened, so all tints are estimates.
+
+### How to obtain it (proposal)
+
+Nothing below is coded. The current progression does not change.
+
+1. **Who:** players sworn to the Fremen (`getFaction(p) == 'fremen'`) who served in the war. `warHonour` in `dune_war.js` already checks both, once per triumph and also after an absence.
+2. **When:** after the Fremen win the war (`dune_war_won_fremen`).
+3. **How:** the naib of "The call" (below) gives the set once per player, with its own flag. A lost piece is bought back from him for plasteel and spice, not crafted.
+4. **No other source:** no recipe, loot or trade. The set stays a proof of service.
+5. **After leaving the Fremen:** the player keeps the set, but the naib no longer replaces it. Blocking the wearing itself would need a check every tick for little gain.
+
+To decide: whether an ally from another House who fights at the landing also receives it. Recommended answer: no, give allies another reward.
 
 ## Opponent: the warriors of Enfeil
 
@@ -68,7 +94,8 @@ Limits:
 
 | Step | Size | Test |
 |---|---|---|
-| Fremen helmet and war dress, three variants | M | Relief preview next to the Sardaukar and the desert fighter |
+| Fremen war dress: three variants and player set | Done | Previews checked next to the Sardaukar and the desert fighter. To do: see them in the game |
+| Gift of the player set by the naib | S | Sworn Fremen after a triumph, then a player of another House |
 | Enfeil warrior, two variants | M | Same sheet, silhouette readable from afar |
 | Battlefield with the landed transport | M | Walk from the hold to the objective |
 | Quest and waves after `dune_war_won_fremen` | L | Alone, then with an ally from another House |

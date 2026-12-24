@@ -22,7 +22,7 @@ def boite(tex, uv, fr, sz, gr, M, T):
         p = c+I[..., None]*a+J[..., None]*b
         q.append(((p@M.T+T).reshape(-1, 3), t[(J*fh).astype(int), (I*fw).astype(int)].reshape(-1, 4), k))
     return q
-def rendu(skin, rels, yaw, S=5):
+def rendu(skin, rels, yaw, S=5, OS=OS):
     W, H = 30*S, 48*S; img = np.zeros((H, W, 3)); img[:] = (196, 160, 108); zb = np.full((H, W), 1e9); V = rot((14, 0, 0))@rot((0, yaw, 0))
     qs = []
     for px, py, pz, x, y, z, w, h, d, u, v in OS.values(): qs += boite(skin, (u, v), (x, y, z), (w, h, d), 0., np.eye(3), np.array((px, py, pz)))
