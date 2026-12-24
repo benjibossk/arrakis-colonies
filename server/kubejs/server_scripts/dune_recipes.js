@@ -23,6 +23,11 @@ ServerEvents.recipes(e => {
   e.remove({ id: 'dune_vehicles:ornithopter' })
   e.shaped('dune_vehicles:ornithopter', ['MPM', 'SES', 'PIP'], { M: 'minecraft:phantom_membrane', P: 'dune:plasteel_sheet', S: 'create:brass_ingot',
     E: 'create:precision_mechanism', I: 'dune:schematic_ornithopter' }).keepIngredient('dune:schematic_ornithopter')
+  // block-built ships (mods-src/dune-ships): the kit unfolds into the ship; the shield is its Holtzman lift
+  if (Platform.isLoaded('dune_ships')) {
+    e.shaped(Item.of('dune_ships:ship_kit[dune_ships:ship="dune_ships:transport"]'), ['PHP', 'OEO', 'BIB'], { P: 'dune:plasteel_sheet', H: 'dune:holtzman_shield',
+      O: 'dune_vehicles:ornithopter', E: 'create:precision_mechanism', B: 'minecraft:iron_block', I: 'dune:schematic_ornithopter' }).keepIngredient('dune:schematic_ornithopter')
+  }
   // thumper: we use the functional block dune_worms:thumper (the mod's recipe)
   e.shaped('dune:windtrap', ['PBP', 'PTP', 'PSP'], { P: 'minecraft:copper_ingot', B: 'minecraft:iron_ingot', T: 'minecraft:bucket', S: 'minecraft:iron_ingot' })
   e.shaped('dune:maker_hook', ['  P', ' S ', 'S  '], { P: 'dunemm:wormteeth', S: 'minecraft:stick' })

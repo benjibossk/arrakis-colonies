@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "dune_ships:block/helm"
+  },
+  "facing=east": {
+   "model": "dune_ships:block/helm",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "dune_ships:block/helm",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "dune_ships:block/helm",
+   "y": 270
+  }
+ }
+}
