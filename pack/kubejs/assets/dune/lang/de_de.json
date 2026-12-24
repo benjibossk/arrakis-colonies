@@ -642,5 +642,10 @@
   "dune.story.trance_lost": "Die Trance ist gebrochen. Iss bei Einbruch der Nacht eine weitere Gewürzration, um es erneut zu versuchen.",
   "dune.harvest.schematic": "In den Sachen der Besatzung findest du den Bauplan der Erntemaschine.",
   "dune.oath.claim": "Der Eid ist abgehakt, aber du hast noch nicht geschworen. Öffne dein Haus im Questbuch und klicke auf das Banner unter Belohnungen.",
-  "dune.oath.open": "[Buch öffnen]"
+  "dune.oath.open": "[Buch öffnen]",
+  "dune.defect.offer": "%s hat genug von dir gekauft, um dir einen Eid anzubieten.",
+  "dune.defect.button": "[Angebot anhören]",
+  "dune.defect.ask": "%1$s für %2$s verlassen? Dein altes Haus wird dich jagen, seine Geschichte endet, und du kannst nie wieder wechseln.",
+  "dune.defect.confirm": "[Verraten und schwören]",
+  "dune.defect.early": "%1$s traut dir noch nicht: %2$s von %3$s Befehlen verkauft."
 }

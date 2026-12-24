@@ -642,5 +642,10 @@
   "dune.story.trance_lost": "La transe est rompue. Mangez une autre ration épicée à la tombée de la nuit pour réessayer.",
   "dune.harvest.schematic": "Dans les affaires de l'équipage, vous trouvez le schéma de la moissonneuse.",
   "dune.oath.claim": "Le serment est coché, mais tu ne l'as pas encore prêté. Ouvre ta Maison dans le livre de quêtes et clique sur la bannière sous Récompenses.",
-  "dune.oath.open": "[Ouvrir le livre]"
+  "dune.oath.open": "[Ouvrir le livre]",
+  "dune.defect.offer": "%s vous a assez acheté pour vous proposer un serment.",
+  "dune.defect.button": "[Écouter l'offre]",
+  "dune.defect.ask": "Quitter %1$s pour %2$s ? Votre ancienne Maison vous traquera, son histoire se ferme, et vous ne pourrez plus jamais changer.",
+  "dune.defect.confirm": "[Trahir et jurer]",
+  "dune.defect.early": "%1$s ne vous fait pas encore confiance : %2$s ordres vendus sur %3$s."
 }

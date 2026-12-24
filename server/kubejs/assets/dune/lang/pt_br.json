@@ -642,5 +642,10 @@
   "dune.story.trance_lost": "O transe foi quebrado. Coma outra ração com especiaria ao anoitecer para tentar de novo.",
   "dune.harvest.schematic": "Entre as coisas da tripulação você encontra o esquema da colheitadeira.",
   "dune.oath.claim": "O juramento está marcado, mas você ainda não jurou. Abra sua Casa no livro de missões e clique no estandarte em Recompensas.",
-  "dune.oath.open": "[Abrir o livro]"
+  "dune.oath.open": "[Abrir o livro]",
+  "dune.defect.offer": "%s já comprou o bastante de você para lhe oferecer um juramento.",
+  "dune.defect.button": "[Ouvir a oferta]",
+  "dune.defect.ask": "Trocar %1$s por %2$s? Sua antiga Casa vai caçar você, a história dela se encerra e você nunca mais poderá mudar.",
+  "dune.defect.confirm": "[Trair e jurar]",
+  "dune.defect.early": "%1$s ainda não confia em você: %2$s de %3$s ordens vendidas."
 }

@@ -155,6 +155,7 @@ function warSell(s, p, to) {
   p.give(Item.of('dune:solari', 24))
   addRep(p, 5, 'war_leak', to)
   p.tell(TR('war.betray.sold', warHouse(to)).color('dark_red'))
+  defectOffers(s, p) // dune_defection.js
   if (Math.random() >= WAR_LEAK_RISK) return
   addRep(p, -12, 'war_traitor', h)
   s.tell(TR('war.traitor.' + h, p.username).color('dark_red'))
@@ -171,7 +172,7 @@ function warShow(s, p) {
   })
   if (mine == 'bene_gesserit') WAR_KEYS.filter(h => st.agents[h] > 0).forEach(h => p.tell(TR('war.line.sisters', warHouse(h), st.agents[h]).color('light_purple')))
   if (st.ruler) p.tell(TR('war.line.ruler', warHouse(st.ruler)).color('gold'))
-  if (mine) warShowOrder(s, p, st)
+  if (mine) { warShowOrder(s, p, st); defectOffers(s, p) }
   else p.tell(TR('war.houseless').color('gray'))
 }
 
@@ -181,6 +182,7 @@ PlayerEvents.loggedIn(e => {
     if (!playerNamed(s, p.username) || !getFaction(p)) return
     warHonour(s, p)
     warShowOrder(s, p, warGet(s))
+    defectOffers(s, p)
     dvTellraw(s, p, [dvButton('war.button.map', 'aqua', '/dune_war')])
   })
 })
@@ -195,6 +197,11 @@ ServerEvents.commandRegistry(e => {
   }
   let betray = C.literal('betray').executes(later(warTraitorMenu))
   WAR_KEYS.forEach(h => { betray = betray.then(C.literal(h).executes(later((s, p) => warSell(s, p, h)))) })
+  let defect = C.literal('defect')
+  WAR_KEYS.forEach(h => {
+    defect = defect.then(C.literal(h).executes(later((s, p) => defectAsk(s, p, h)))
+      .then(C.literal('swear').executes(later((s, p) => defectSwear(s, p, h)))))
+  })
   // operators: the next day at once, a gauge moved, an order chosen, to test
   let aim = C.literal('aim').requires(x => x.hasPermission(2))
   WAR_KEYS.forEach(h => {
@@ -207,7 +214,7 @@ ServerEvents.commandRegistry(e => {
   })
   e.register(C.literal('dune_war').executes(later(warShow))
     .then(C.literal('obey').executes(later(warDeliver)))
-    .then(betray).then(aim)
+    .then(betray).then(defect).then(aim)
     .then(C.literal('turn').requires(x => x.hasPermission(2)).executes(c => {
       const s = c.source.server
       s.scheduleInTicks(1, () => warDawn(s))

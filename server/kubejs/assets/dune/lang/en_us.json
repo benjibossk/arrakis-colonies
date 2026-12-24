@@ -642,5 +642,10 @@
   "dune.story.trance_lost": "The trance is broken. Eat another spiced ration at nightfall to try again.",
   "dune.harvest.schematic": "Among the belongings of the crew you find the schematic of the harvester.",
   "dune.oath.claim": "The oath is ticked, but you have not sworn yet. Open your House in the quest book and click the banner under Rewards.",
-  "dune.oath.open": "[Open the book]"
+  "dune.oath.open": "[Open the book]",
+  "dune.defect.offer": "%s has bought enough from you to offer you an oath.",
+  "dune.defect.button": "[Hear the offer]",
+  "dune.defect.ask": "Leave %1$s for %2$s? Your old House will hunt you, its story closes, and you can never change again.",
+  "dune.defect.confirm": "[Betray and swear]",
+  "dune.defect.early": "%1$s does not trust you yet: %2$s of %3$s orders sold."
 }

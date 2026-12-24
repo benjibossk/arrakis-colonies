@@ -642,5 +642,10 @@
   "dune.story.trance_lost": "무아경이 깨졌습니다. 해가 질 때 스파이스 식량을 다시 먹고 도전하세요.",
   "dune.harvest.schematic": "승무원의 짐에서 수확기 설계도를 찾았습니다.",
   "dune.oath.claim": "서약에 체크했지만 아직 맹세하지 않았습니다. 퀘스트 북에서 가문을 열고 보상 아래의 깃발을 클릭하세요.",
-  "dune.oath.open": "[책 열기]"
+  "dune.oath.open": "[책 열기]",
+  "dune.defect.offer": "%s: 당신에게서 충분히 사들였다며 서약을 제안합니다.",
+  "dune.defect.button": "[제안 듣기]",
+  "dune.defect.ask": "%1$s에서 %2$s(으)로 옮기겠습니까? 옛 가문이 당신을 쫓고, 그 이야기는 닫히며, 다시는 바꿀 수 없습니다.",
+  "dune.defect.confirm": "[배신하고 서약하기]",
+  "dune.defect.early": "%1$s: 아직 당신을 믿지 않습니다. 판 명령 %2$s/%3$s."
 }

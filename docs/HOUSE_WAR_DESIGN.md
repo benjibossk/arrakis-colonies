@@ -47,8 +47,10 @@ back to 40, the others lose 15, and for 10 days every House may attack the winne
 
 ## Defaults taken, open to change
 - A home planet cannot be lost.
-- A player keeps one oath; treason is measured (`war_leaks_<house>`) and can later open a defection.
+- A player keeps one oath, and may break it once: after five orders sold to the same House (`war_leaks_<house>`), that House
+  offers a new oath (`dune_defection.js`). The old House falls to -60 of reputation, its story closes, and 3 points of the
+  war aim change hands. Nobody can defect twice.
 - Friends of different Houses play together: each one has their own order.
 
 ## Later
-Final quests of each House, defection after several leaks, prices that follow the spice of the war, a map screen.
+Prices that follow the spice of the war, a map screen.
