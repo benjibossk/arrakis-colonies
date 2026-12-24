@@ -3,7 +3,7 @@
   "entity.dune_worms.worm_chain": "Sandworm",
   "entity.dune_worms.worm_head_segment": "Sandworm Head",
   "entity.dune_worms.maker_hook": "Maker Hook",
-  "entity.dune_worms.ride_sail": "Rider's Sail",
+  "entity.dune_worms.ride_sail": "Fremkite",
   "entity.dune_worms.worm_segment": "Sandworm Body",
   "item.dune_worms.sandworm_tooth": "Sandworm Tooth",
   "block.dune_worms.thumper": "Thumper",

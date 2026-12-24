@@ -4,7 +4,7 @@
   "entity.dune_worms.worm_chain": "サンドワーム",
   "entity.dune_worms.worm_head_segment": "サンドワームの頭",
   "entity.dune_worms.maker_hook": "創造主のフック",
-  "entity.dune_worms.ride_sail": "騎手の帆",
+  "entity.dune_worms.ride_sail": "Fremkite",
   "entity.dune_worms.worm_segment": "サンドワームの体",
   "item.dune_worms.sandworm_tooth": "サンドワームの歯",
   "msg.dune_worms.stage_1": "§eサンドワームがあなたを感じている...",

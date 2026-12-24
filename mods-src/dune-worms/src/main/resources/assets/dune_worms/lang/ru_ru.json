@@ -4,7 +4,7 @@
   "entity.dune_worms.worm_chain": "Песчаный червь",
   "entity.dune_worms.worm_head_segment": "Голова песчаного червя",
   "entity.dune_worms.maker_hook": "Крюк Создателя",
-  "entity.dune_worms.ride_sail": "Парус наездника",
+  "entity.dune_worms.ride_sail": "Fremkite",
   "entity.dune_worms.worm_segment": "Тело песчаного червя",
   "item.dune_worms.sandworm_tooth": "Зуб песчаного червя",
   "msg.dune_worms.stage_1": "§eПесчаный червь чувствует тебя...",

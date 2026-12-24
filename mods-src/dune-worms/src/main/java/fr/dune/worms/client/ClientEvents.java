@@ -8,6 +8,7 @@ import fr.dune.worms.client.ride.RideModels;
 import fr.dune.worms.client.ride.RideSailRenderer;
 import fr.dune.worms.entity.IK.worm.WormHeadSegmentRenderer;
 import fr.dune.worms.entity.IK.worm.WormSegment;
+import fr.dune.worms.entity.ride.RideSailEntity;
 import fr.dune.worms.entity.IK.worm.WormSegmentRenderer;
 import fr.dune.worms.entity.ModEntities;
 import net.minecraft.client.CameraType;
@@ -80,6 +81,7 @@ public final class ClientEvents {
         @SubscribeEvent
         public static void tick(ClientTickEvent.Post event) {
             ScreenShake.tick();
+            restoreView();
         }
 
         @SubscribeEvent
@@ -87,12 +89,31 @@ public final class ClientEvents {
             ScreenShake.clear();
         }
 
+        /** The view the player had before the ride; it comes back once the sail is folded. */
+        private static CameraType viewBefore;
+        private static int onFoot;
+
+        private static void restoreView() {
+            Minecraft minecraft = Minecraft.getInstance();
+            LocalPlayer player = minecraft.player;
+            if (viewBefore == null || player == null) return;
+            boolean busy = player.getVehicle() instanceof WormSegment || !player.level().getEntitiesOfClass(RideSailEntity.class,
+                    player.getBoundingBox().inflate(16), sail -> sail.owner() == player).isEmpty();
+            onFoot = busy ? 0 : onFoot + 1;
+            if (onFoot < 10) return;
+            minecraft.options.setCameraType(viewBefore);
+            viewBefore = null;
+        }
+
         @SubscribeEvent
         public static void mount(EntityMountEvent event) {
             if (!event.getLevel().isClientSide()) return;
             Minecraft minecraft = Minecraft.getInstance();
             if (event.getEntityBeingMounted() instanceof WormSegment && event.getEntityMounting() == minecraft.player) {
-                minecraft.options.setCameraType(event.isMounting() ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
+                if (event.isMounting()) {
+                    if (viewBefore == null) viewBefore = minecraft.options.getCameraType();
+                    minecraft.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                }
             }
         }
     }

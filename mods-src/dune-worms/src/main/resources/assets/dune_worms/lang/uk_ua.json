@@ -4,7 +4,7 @@
   "entity.dune_worms.worm_chain": "Піщаний хробак",
   "entity.dune_worms.worm_head_segment": "Голова піщаного хробака",
   "entity.dune_worms.maker_hook": "Гак Творця",
-  "entity.dune_worms.ride_sail": "Вітрило вершника",
+  "entity.dune_worms.ride_sail": "Fremkite",
   "entity.dune_worms.worm_segment": "Тіло піщаного хробака",
   "item.dune_worms.sandworm_tooth": "Зуб піщаного хробака",
   "msg.dune_worms.stage_1": "§eПіщаний хробак відчуває тебе...",

@@ -4,7 +4,7 @@
   "entity.dune_worms.worm_chain": "沙虫",
   "entity.dune_worms.worm_head_segment": "沙虫头部",
   "entity.dune_worms.maker_hook": "造物者钩",
-  "entity.dune_worms.ride_sail": "骑手之帆",
+  "entity.dune_worms.ride_sail": "Fremkite",
   "entity.dune_worms.worm_segment": "沙虫躯体",
   "item.dune_worms.sandworm_tooth": "沙虫牙齿",
   "msg.dune_worms.stage_1": "§e沙虫感受到了震动...",

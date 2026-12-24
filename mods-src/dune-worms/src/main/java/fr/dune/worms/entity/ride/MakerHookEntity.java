@@ -62,7 +62,7 @@ public class MakerHookEntity extends Entity {
         hook.rein = true;
         hook.entityData.set(OWNER, player.getId());
         hook.entityData.set(SIDE, side);
-        hook.entityData.set(BITE, new org.joml.Vector3f(side * 0.5f, 0.85f, 0.9f));
+        hook.entityData.set(BITE, new org.joml.Vector3f(side * 0.42f, 1f, 0.8f));
         hook.entityData.set(TARGET, segment.getId());
         hook.setPos(hook.anchor(segment, 1));
         player.level().addFreshEntity(hook);

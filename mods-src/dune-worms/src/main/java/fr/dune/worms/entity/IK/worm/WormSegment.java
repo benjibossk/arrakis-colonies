@@ -148,9 +148,21 @@ public class WormSegment extends AbstractIKSegment implements GeoEntity {
     @Override
     protected void positionRider(Entity pPassenger, Entity.MoveFunction pCallback) {
         if (this.hasPassenger(pPassenger)) {
-            // 0.35 is how far a seated player's legs hang
-            double d0 = this.getY() + this.getBbHeight() * 0.75D - 0.35D + 1.75D * getSizeFactor();
-            pCallback.accept(pPassenger, this.getX(), d0, this.getZ());
+            // standing on the scales, on the side of the body that faces the sky
+            Vec3 scale = getVisualScale(), front = getDirectionVector();
+            Vec3 up = new Vec3(0, 1, 0).subtract(front.scale(front.y));
+            up = up.lengthSqr() < 0.05 ? new Vec3(0, 1, 0) : up.normalize();
+            Vec3 feet = position().add(0, scale.y / 2, 0).add(up.scale(scale.x / 2 * STAND));
+            pCallback.accept(pPassenger, feet.x, feet.y, feet.z);
         }
     }
+
+    /** Riders stand, a hook in each hand. */
+    @Override
+    public boolean shouldRiderSit() {
+        return false;
+    }
+
+    /** Top of the scales, in radii of the body. */
+    private static final double STAND = 1.1;
 }

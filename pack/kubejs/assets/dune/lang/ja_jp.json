@@ -189,7 +189,7 @@
   "dune.surv.ride_end": "フックを放すと、帆があなたをワームから引き離す。帆は地上でひとりでに畳まれる。急いで離れろ!",
   "dune.surv.no_worm": "フックはワームに届かなかった。届くのは26ブロックまで。",
   "dune.surv.ride_start": "フックが環節に食い込む:シャイ・フルードに騎乗した! ",
-  "dune.surv.ride_hint": "進路に注意。スニークで帆を開き、ワームから離れる。",
+  "dune.surv.ride_hint": "進路に注意。スニークでフレムカイト（騎手の帆）を開き、ワームから離れる。",
   "dune.voice.stop": "止まれ",
   "dune.voice.drop": "落とせ",
   "dune.voice.come": "来い",
