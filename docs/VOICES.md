@@ -1,7 +1,7 @@
 # NPC voices
 
-Spoken lines for the named NPCs (issue #178). The voices are AI-generated and provisional. The 12 pilot lines are
-recorded in English (2026-12-24); the others stay text only, with nothing in the logs.
+Spoken lines for the named NPCs (issue #178). The voices are AI-generated and provisional. All 27 lines are
+recorded in English (2026-12-24); other languages play the English voice and show their own text.
 
 ## In game
 
