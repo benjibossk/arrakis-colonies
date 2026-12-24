@@ -1,0 +1,56 @@
+# Player guide
+
+Short version of how a game goes. The quest book in the game says the same thing step by step, in 11 languages.
+
+## The first hour
+1. **Swear an oath.** Open the quest book (button at the top left of the inventory), chapter *The Oath*, and tick one of the six powers. The oath opens the story of that House and closes the others. Near the wreck nothing can hurt you before you have sworn.
+2. **Your home world.** Atreides go to Caladan, Harkonnen to Giedi Prime, Corrino and Bene Gesserit to Kaitain. Meet your contact there, then take the free ship to Arrakis from the button in the chat. Fremen and smugglers start on Arrakis.
+3. **Water, shade, stillsuit.** The sun kills by day. Shelter against the rock, build a windtrap, then a stillsuit.
+4. **Settle on rock, not on sand.** Open sand belongs to the worm. Your MineColonies town takes the building style of your House.
+
+| House | Difficulty | You start with | You live with |
+| --- | --- | --- | --- |
+| Atreides | easy | a sword, a windtrap, bread | a little less heat |
+| Harkonnen | normal | a pistol, iron, coal, plasteel | 2 more hearts; more heat and thirst; the worm hears you sooner |
+| Corrino | normal | a Sardaukar blade, 60 solari | half the tribute, and a fine instead of soldiers |
+| Smugglers | hard | a blade, solari, spice, a spyglass | cheaper caravans, a lighter step |
+| Bene Gesserit | hard | 2 literjons, spice | heat is easier, camps look for you less; 2 hearts fewer |
+| Fremen | very hard | a full stillsuit, a thumper | the desert spares you most; a higher tribute, dearer metal |
+
+## The worm
+Running, jumping and walking at a steady pace on sand all make noise. A yellow message warns you: change your pace, stop, or reach rock. Thumpers and harvesters call it for certain.
+
+## The Emperor's tribute
+The team owes spice at a fixed interval (5 days of play by default). If it is not paid, Sardaukar come for one of you. They leave once they have killed, or after 10 minutes.
+
+## The war of the Houses
+Six Houses fight for spice and planets on their own. Every 20 minutes of play a new day begins: news, then one order from your House.
+- **Obey**: your House gets closer to its aim, and you gain reputation and solari.
+- **Betray**: sell the order to a rival. It pays better, and you may be found out.
+- After five orders sold to the same House, it offers you a new oath. You can change sides once, and only once.
+- When a House reaches its aim, those who served it are rewarded. The war then goes on.
+
+Type `/dune_war` to see the state of the war and today's order. The war waits when nobody is online.
+
+## Skills
+Press `K`. Your House has its own tree. A point comes from each step of its story and from every three orders obeyed. The five schools (Bene Gesserit, Ginaz, Mentat, Planetologist, Trooper) are open to everybody.
+
+## Travel
+Ships of the Spacing Guild leave from the spaceports. They open to a team after its first spice harvest, or with 25 of reputation. The team boards together and each traveller pays.
+
+| To | Solari | or spice |
+| --- | --- | --- |
+| Arrakis | 30 | 12 |
+| Caladan, Giedi Prime | 40 | 16 |
+| Kaitain | 80 | 32 |
+
+## The shield
+`X` turns the Holtzman shield on and off. It stops fast shots, not a slow blade, and it wears out: watch the gauge, repair it on an anvil. Never use it on open sand, and never near a lasgun.
+
+## Playing together
+- Make a party with FTB Teams: quests, tribute and base are shared.
+- Friends of different Houses can play in one party. Each keeps their own story and their own order.
+
+## For the server owner
+- Use a **new world**: ores, animals and places only appear in new terrain.
+- `/dune_difficulty story|standard|harsh` can be changed at any time.

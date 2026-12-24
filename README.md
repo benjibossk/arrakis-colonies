@@ -46,8 +46,8 @@ Survive, found the colony, gather spice, pay tribute or trade, unlock, defend, b
 | Atreides | Caladan | Sea, green, calm start |
 | Corrino | Kaitain | Palace, politics, Sardaukar |
 | Fremen | Arrakis, sietch | Deep desert survival |
-| Smugglers | Arrakis free port **[proposal]** | Trade, fast craft |
-| Bene Gesserit | Wallach IX **[proposal]** | Knowledge, influence |
+| Smugglers | Arrakis | Trade, fast craft |
+| Bene Gesserit | Kaitain for now, Wallach IX **[proposal]** | Knowledge, influence |
 
 **Travel.** Two kinds of ships, two jobs. Craft you build yourself (Create Aeronautics, or our sandbike, buggy and ornithopter) fly and drive inside one world. Going from one world to another is the business of the Spacing Guild: you board at a spaceport and pay in solari or spice. Worms attack ground machines and vibrations, not flying craft. The reasons are in [docs/SHIPS.md](docs/SHIPS.md).
 
@@ -62,7 +62,7 @@ Survive, found the colony, gather spice, pay tribute or trade, unlock, defend, b
 
 ### Still open
 
-1. Start worlds for Smugglers and Bene Gesserit. Today every player starts on Arrakis, whatever the House.
+1. The start world of the Bene Gesserit: Kaitain, as today, or a Wallach IX of their own.
 2. Balance of the Guild fares, once several players have used them.
 
 ## Current state, honestly
@@ -83,7 +83,7 @@ Survive, found the colony, gather spice, pay tribute or trade, unlock, defend, b
 | Bene Gesserit | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 1 |
 | Guild, Mentats, CHOAM, Saluskans | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-Still missing: a start world per House, buildings in the style of each House (only Harkonnen has a full village), skills tied to Houses, voice lines, and surface water on Arrakis by design (dig for buried ice or trade for it). Server load with several players is not measured.
+Each House now has a start world, a building style, a story, a skill tree and an aim in the war of the Houses. Checked with four simulated players on one server: about 7 ms per tick. Still missing: an evening with real players, tuned quest costs, voice lines. There is no surface water on Arrakis, by design: dig for buried ice or trade for it.
 
 ## The Houses (what exists today)
 
@@ -177,6 +177,10 @@ If a step fails, open an issue: that is the most useful report you can make.
 `python tools/build_release.py --out <folder outside the repo>` builds and checks the CurseForge zip and the server pack. It needs Python 3.11+ and takes our compiled jars with `--jar` and the music folder with `--music` (made by `tools/build_music.py`, not in git). The publication steps are in [docs/curseforge/README.md](docs/curseforge/README.md).
 
 For development, `pack/pack.toml` is a regular [packwiz](https://packwiz.infra.link/) pack. A plain packwiz install does not include our own jars or the Arrakis dimensions data pack.
+
+### How to play
+
+The [player guide](docs/PLAYER_GUIDE.md) covers the first hour, the Houses, the tribute, the war and travel on one page.
 
 ### Difficulty of a server
 
