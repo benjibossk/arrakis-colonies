@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "dune:arrakeen",
+  "dune:carthag",
+  "dune:alia_temple",
+  "dune:imperial_keep",
+  "dune:veterans_district",
+  "dune:terraformer"
+ ]
+}

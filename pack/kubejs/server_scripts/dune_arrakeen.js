@@ -29,7 +29,7 @@ const DUNE_CITIES = {
       { key: 'steel', item: 'dune:plasteel_sheet', n: 8, pay: 100 }
     ]
   },
-  // Not a city: many stations, one planetologist in each. No guards, nobody to fight.
+  // Not a city: many stations, one planetologist in each, and in the terraformer, which is guarded.
   ecological_station: {
     many: true, side: 'fremen', k: 'eco', officer: 'planetologist', mark: 'eco_station', posts: 'eco_g', why: 'orders_eco',
     refuse: ['harkonnen'], prey: [], reward: 'dune:windtrap', task: '4B19E6D27C80F35A', color: 'green',
@@ -67,8 +67,9 @@ function cityStaff(server, p) {
   server.runCommandSilent(`execute in ${dim} run easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${who}.npc.snbt ${m.x} ${m.y} ${m.z}`)
   if (!p.level.getEntities().find(en => en.tags.contains('dune_npc_' + who) && en.distanceToEntity(m) < 3))
     console.error(`[dune] the officer of ${found.name} did not appear at ${m.x} ${m.y} ${m.z}`)
+  const quiet = m.tags.contains('terraformer_lead')   // the terraformer has its own words of arrival (dune_camps.js)
   m.discard()
-  return found.name
+  return quiet ? null : found.name
 }
 
 // ---------- the orders ----------

@@ -18,6 +18,22 @@
    {
     "set": "dune:carthag",
     "chunks": 5
+   },
+   {
+    "set": "dune:alia_temple",
+    "chunks": 5
+   },
+   {
+    "set": "dune:imperial_keep",
+    "chunks": 5
+   },
+   {
+    "set": "dune:veterans_district",
+    "chunks": 5
+   },
+   {
+    "set": "dune:terraformer",
+    "chunks": 5
    }
   ]
  }

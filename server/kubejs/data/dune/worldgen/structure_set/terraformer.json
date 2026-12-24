@@ -1,0 +1,49 @@
+{
+ "structures": [
+  {
+   "structure": "dune:terraformer",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 40,
+  "separation": 18,
+  "salt": 51023,
+  "clear_of": [
+   {
+    "set": "dune:arrakeen",
+    "chunks": 8
+   },
+   {
+    "set": "dune:carthag",
+    "chunks": 8
+   },
+   {
+    "set": "dune:alia_temple",
+    "chunks": 8
+   },
+   {
+    "set": "dune:imperial_keep",
+    "chunks": 8
+   },
+   {
+    "set": "dune:veterans_district",
+    "chunks": 8
+   },
+   {
+    "set": "dune:arrakis_sites",
+    "chunks": 7
+   },
+   {
+    "set": "dune:fremen_village",
+    "chunks": 7
+   }
+  ],
+  "ground": {
+   "radius": 30,
+   "max_rise": 12,
+   "min_y": -64
+  }
+ }
+}

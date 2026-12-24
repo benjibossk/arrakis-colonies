@@ -23,6 +23,7 @@ Checked on 2026-12-22, for issue #28. Question: does anything we publish come fr
 | `kaitain_pavilion`, `kaitain_theatre` | `tools/place_kaitain.py` | redrawn / new 2026-12-24 |
 | `salusa_parade`, `salusa_prison` | `tools/place_salusa.py` | new 2026-12-24 |
 | `wallach_school` | `tools/place_wallach.py` | new 2026-12-24; same day: ribbed domes on the roofs, round hall of the Reverend Mother, tube-shaped wings |
+| `terraformer` | `tools/place_terraformer.py` | new 2026-12-24: a floating pyramid of brown plates that rains on an oasis; stair in the mast, deck of condensers, garden and planetologist under the roof |
 | `wallach_domes` | `tools/place_wallach_domes.py` | new 2026-12-24: cluster of ribbed domes, office of the Reverend Mother, ringed corridor, landing disc with an egg-shaped ship |
 | `enfeil_okimora`, `enfeil_okimora_fallen`, `enfeil_trenches`, `enfeil_landing` | `tools/gen_enfeil.py` | new 2026-12-24, one battlefield on Enfeil (the fallen tower is only placed by a script); shape from written descriptions, detail invented ([ENFEIL.md](ENFEIL.md)) |
 | `ecological_station` | `tools/gen_places.py` | identical |

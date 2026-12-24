@@ -18,6 +18,7 @@ S = [  # name, template, biomes, adaptation
     ('alia_temple', 'alia_temple', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
     ('imperial_keep', 'imperial_keep', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
     ('veterans_district', 'veterans_district', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
+    ('terraformer', 'terraformer', ['erg', 'deep_desert', 'salt_flats'], 'beard_box'),
     ('fremen_ruins', 'fremen_ruins', ['erg', 'deep_desert'], 'none'),   # brings its own rock, dug into the sand
     ('harvester_wreck', 'spice_harvester', ['deep_desert', 'erg'], 'beard_thin'),
     # whole harvesters at work, built by gen_harvesters.py
@@ -40,15 +41,16 @@ S = [  # name, template, biomes, adaptation
 ]
 JOINED = {'enfeil_battlefield': {'tower': 'enfeil_okimora', 'landing': 'enfeil_landing'}}   # further pools, named by the jigsaw blocks of the pieces
 PREFERRED = {'enfeil_battlefield': ['dune:enfeil_plain']}   # looked for first; the other biomes of the place are allowed
-GROUND = {'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -2, 'enfeil_battlefield': -7}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
+GROUND = {'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -2, 'terraformer': -2, 'enfeil_battlefield': -7}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
 # Both rings draw the same angle from the world seed: Carthag stands beyond Arrakeen, in the same direction, over twice as far, the temple between them, and the Keep of Muad'Dib beyond all three
 RING = {'arrakeen': (12, 51004), 'carthag': (28, 51011), 'alia_temple': (20, 51019), 'imperial_keep': (36, 51020), 'veterans_district': (6, 51021), 'enfeil_battlefield': (6, 51018)}   # one per world
 CITIES = {'arrakeen': 8, 'carthag': 8, 'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8}
-SMALL = {**CITIES, 'arrakis_sites': 5, 'fremen_village': 6}
+SMALL = {**CITIES, 'terraformer': 5, 'arrakis_sites': 5, 'fremen_village': 6}
 # Big places of a planet share one set: a set never puts two of its structures closer than its separation.
 # name: ({structure: weight}, spacing, separation, salt, {set to stay clear of: chunks}, (radius, max_rise, min_y) of flat dry ground). Never let two sets avoid each other.
 SETS = {
     'arrakis_sites': ({'sietch': 5, 'ecological_station': 5, 'harkonnen_fort': 3, 'harkonnen_outpost': 6, 'fremen_ruins': 4}, 17, 9, 51001, {**CITIES, 'fremen_village': 7}, (28, 14, -64)),
+    'terraformer': ({'terraformer': 1}, 40, 18, 51023, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7}, (30, 12, -64)),
     'harvester_wreck': ({'harvester_wreck': 1}, 22, 8, 51003, SMALL, (16, 10, -64)),
     'harvester_harkonnen': ({'harvester_harkonnen': 1}, 32, 15, 51013, SMALL, (24, 10, -64)),
     'harvester_smugglers': ({'harvester_smugglers': 1}, 38, 17, 51014, SMALL, (20, 10, -64)),
