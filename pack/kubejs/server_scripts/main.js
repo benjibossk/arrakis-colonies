@@ -26,15 +26,35 @@ function soundAt(level, x, y, z, sound, source, volume, pitch) {
   level.server.runCommandSilent(`execute in ${level.dimension} positioned ${x} ${y} ${z} run playsound ${sound} ${source} @a[distance=..${16 * Math.max(1, volume)}] ~ ~ ~ ${volume} ${pitch}`)
 }
 
+// server.getPlayer(name) only takes a UUID in KubeJS: a name throws, and silently inside a scheduled task
+function playerNamed(server, name) {
+  let found = null
+  server.players.forEach(p => { if (String(p.username) === String(name)) found = p })
+  return found
+}
+
 // World events pick one player: the one who has waited longest for that kind of event, so that nobody is left out.
-function fairPick(list, what) {
-  let best = null, since = 0
+// weight (optional): how fast each player's turn comes back, 1 by default.
+function fairPick(list, what, weight) {
+  let best = null, most = 0
   list.forEach(p => {
-    let t = p.persistentData.getLong('fair_' + what) + Math.random()
-    if (best == null || t < since) { best = p; since = t }
+    let waited = (p.server.overworld().time - p.persistentData.getLong('fair_' + what) + Math.random()) * (weight ? weight(p) : 1)
+    if (best == null || waited > most) { best = p; most = waited }
   })
   if (best) best.persistentData.putLong('fair_' + what, best.server.overworld().time)
   return best
+}
+
+// Splits players into groups: same world, each one within dist blocks of another of the group
+function playerGroups(list, dist) {
+  const groups = []
+  list.forEach(p => {
+    const near = groups.filter(g => g.some(q => String(q.level.dimension) == String(p.level.dimension) && Math.hypot(q.x - p.x, q.z - p.z) < dist))
+    if (near.length == 0) { groups.push([p]); return }
+    near[0].push(p)
+    near.slice(1).forEach(g => { g.forEach(q => near[0].push(q)); groups.splice(groups.indexOf(g), 1) })
+  })
+  return groups
 }
 
 // Runs a command silently and returns its result (0 when it fails). runCommandSilent itself returns nothing.

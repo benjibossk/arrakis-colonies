@@ -30,9 +30,10 @@
    "Difficulté : 4 sur 5, très difficile",
    "Avantages : un literjon ; des caravanes des Atréides et des contrebandiers",
    "Handicaps : aucune arme au départ, les Harkonnen et l'Empereur te traquent",
+   "Ta Maison : un distille complet et un marteleur au départ ; chaleur, soif et vers t'épargnent le plus ; tribut plus élevé, métal plus cher",
    "Pour qui : ceux qui connaissent le modpack",
    "",
-   "Le peuple libre du désert. Stilgar, naib du sietch Tabr, garde le secret de l'eau et de Shai-Hulud. Les Fremen attendent le Lisan al-Gaib, celui qui changera Arrakis. Vous commencez comme Ami du sietch (+15)."
+   "Le peuple libre du désert. Stilgar, naib du sietch Tabr, garde le secret de l'eau et de Shai-Hulud. Les Fremen attendent le Lisan al-Gaib, celui qui changera Arrakis."
   ]
  ],
  "c00s/o_atreides": [
@@ -41,6 +42,7 @@
    "Difficulté : 1 sur 5, facile",
    "Avantages : une épée ; des caravanes des Fremen, des contrebandiers et du Bene Gesserit",
    "Handicaps : les Harkonnen et l'Empereur t'attaquent",
+   "Ta Maison : un piège à vent et du pain au départ ; tu supportes un peu mieux la chaleur",
    "Pour qui : une première partie, seul ou en groupe",
    "",
    "Le duc Leto a reçu Arrakis de l'Empereur : un cadeau empoisonné. Avec Thufir Hawat, Gurney Halleck et Duncan Idaho, tenez Arrakeen et gagnez la confiance des Fremen."
@@ -52,6 +54,7 @@
    "Difficulté : 2 sur 5, normale",
    "Avantages : un pistolet dès le départ ; des caravanes de l'Empereur",
    "Handicaps : les Fremen, les Atréides et les contrebandiers sont tes ennemis",
+   "Ta Maison : fer, charbon et plastacier au départ ; 2 cœurs de plus ; tu souffres plus de la chaleur et de la soif, et le ver t'entend plus tôt",
    "Pour qui : les combattants",
    "",
    "Le baron Vladimir Harkonnen veut reprendre Arrakis et son épice à tout prix. Les Fremen vous haïront (-50) : leurs caravanes ne viendront plus."
@@ -63,6 +66,7 @@
    "Difficulté : 2 sur 5, normale",
    "Avantages : une lame de Sardaukar ; des caravanes des Harkonnen et du Bene Gesserit",
    "Handicaps : les Atréides, les Fremen et les contrebandiers te sont fermés",
+   "Ta Maison : 60 solaris au départ ; moitié moins de tribut, une amende au lieu des Sardaukar",
    "Pour qui : ceux qui aiment le pouvoir et la cour",
    "",
    "L'empereur Padishah règne par la peur de ses Sardaukar. Servez le trône du Lion d'or et que l'épice coule. Les Harkonnen sont alliés ; Atréides, Fremen et Contrebandiers sont ennemis."
@@ -74,6 +78,7 @@
    "Difficulté : 3 sur 5, difficile",
    "Avantages : une lame ; des caravanes des Fremen",
    "Handicaps : les Harkonnen et l'Empereur te traquent, peu d'amis",
+   "Ta Maison : solaris, épice et longue-vue au départ ; caravanes un quart moins chères ; un pas plus léger sur le sable",
    "Pour qui : une deuxième partie, les explorateurs",
    "",
    "Marchands d'eau et passeurs d'épice des pôles et des creux, dans la lignée d'Esmar Tuek. Aucune bannière, seulement le profit et un code. Les Harkonnen et l'Empereur veulent vos têtes."
@@ -85,6 +90,7 @@
    "Difficulté : 3 sur 5, difficile",
    "Avantages : aucun ennemi ; des caravanes des Fremen, des Atréides et de l'Empereur",
    "Handicaps : aucun allié",
+   "Ta Maison : 2 literjons et de l'épice au départ ; tu supportes la chaleur ; les camps te cherchent moins ; 2 cœurs de moins",
    "Pour qui : ceux qui évitent les combats",
    "",
    "La Communauté des sœurs travaille depuis des générations à une lignée et a semé des légendes chez le peuple du désert. Pas d'ennemis, pas de guerre ouverte : patience, voix et poison."
@@ -173,7 +179,7 @@
  "c045": "Le tribut de l'Empereur",
  "c045/decree": [
   "Le décret impérial",
-  "L'Empereur exige l'épice d'Arrakis. Chaque livraison de tribut remet la taxe impériale à zéro : trois jours sans tribut et les Sardaukar débarquent. Livrez-la à la Guilde spatiale : en échange, elle vend ses schémas. Pas de schéma, pas de technologie avancée. L'épice livrée est consommée."
+  "L'Empereur exige l'épice d'Arrakis. Chaque livraison de tribut remet la taxe impériale à zéro : attendez trop et les Sardaukar débarquent. Votre Maison décide du prix : la Guilde rend le trop-perçu ou réclame le reste. Livrez-la à la Guilde spatiale : en échange, elle vend ses schémas. Pas de schéma, pas de technologie avancée. L'épice livrée est consommée."
  ],
  "c045/s_orni": [
   "Schéma : Ornithoptère",

@@ -10,8 +10,7 @@
 //       /dune_camp_liste                (active camps)
 
 const CAMP = {
-  periode: 6000,      // attempt every 5 min
-  chance: 0.35,       // probability per attempt
+  periode: 6000,      // attempt every 5 min, its chance is in dune_difficulty.js
   max: 4,             // simultaneous active camps
   duree: 144000,      // a camp is struck after 2 h of game time (if nobody is around)
   ecart: 250,         // minimum distance between two camps
@@ -325,10 +324,10 @@ const lancerCamp = (p, force, f) => {
 // Periodic spawning
 ServerEvents.tick(e => {
   const s = e.server
-  if (s.tickCount % CAMP.periode != 0 || Math.random() > CAMP.chance) return
+  if (s.tickCount % CAMP.periode != 0 || Math.random() > difficulty(s).camp) return
   const ps = joueurs(s).filter(p => !p.isSpectator() && !p.isCreative())
   if (ps.length == 0) return
-  lancerCamp(fairPick(ps, 'camp'), false, null)
+  lancerCamp(fairPick(ps, 'camp', p => houseTraits(p).camp), false, null)
 })
 
 // Proximity message, survivors leaving broken camps, friend or foe

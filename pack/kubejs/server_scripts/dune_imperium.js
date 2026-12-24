@@ -1,48 +1,141 @@
-// Imperial tax: the "The imperial order" / "Export" quest resets dune_tax to 0.
-// Each game day, +1 for players already under decree. 2 = warning, 3+ = Sardaukar raid.
+// The Emperor's tribute. A team is under his decree from its first delivery (quest "decree", dune_decree below).
+// Its clock counts the time played by the team, not the uptime of the server, and is the same for all its members,
+// so leaving or joining a team does not clear it. Deadline: dune_difficulty.js. Price: dune_houses.js, the cheapest
+// House of the team decides. Unpaid, the Sardaukar land; the Emperor only fines his own House.
+// Server data: dune_tribute { uuid: ticks }, dune_tribute_debt { uuid: spice }
+const TributeTag = Java.loadClass('net.minecraft.nbt.CompoundTag')
+const TRIBUTE_DAY = 24000
+const TRIBUTE_BOOK = 64      // what the quest book takes, see tools/build_quests.py
+const TRIBUTE_FINE = 32
+const TRIBUTE_DEBT_MAX = 96
+const TRIBUTE_ON_TIME = 2    // reputation of a servant of the throne who pays on time
+
 ServerEvents.loaded(e => {
-  e.server.runCommandSilent('scoreboard objectives add dune_tax dummy ' + TJ('imperium.tax_objective'))
+  // older worlds: the tribute was a scoreboard counting server days
+  e.server.runCommandSilent('scoreboard objectives remove dune_tax')
 })
 
-// The three men sent for an unpaid tribute, by rank: a Levenbrech, a Bator and the Bashar who leads them.
+// Everybody in the team of a player, online or not, as text ids
+function tributeTeam(p) {
+  const ids = []
+  const api = FactionTeams.api()
+  const team = api.isManagerLoaded() ? api.getManager().getTeamForPlayerID(p.uuid) : null
+  if (team && team.isPresent()) team.get().getMembers().forEach(id => ids.push(String(id)))
+  if (ids.indexOf(String(p.uuid)) < 0) ids.push(String(p.uuid))
+  return ids
+}
+// Highest value written for a member of the team, -1 when there is none
+function tributeRead(s, name, ids) {
+  const d = s.persistentData.getCompound(name)
+  let v = -1
+  ids.forEach(id => { if (d.contains(id)) v = Math.max(v, d.getInt(id)) })
+  return v
+}
+function tributeWrite(s, name, ids, v) {
+  const d = s.persistentData.contains(name) ? s.persistentData.getCompound(name) : new TributeTag()
+  ids.forEach(id => d.putInt(id, v))
+  s.persistentData.put(name, d)
+}
+function tributePrice(s, ids) {
+  const oaths = s.persistentData.getCompound('dune_oaths')
+  let price = 0
+  ids.forEach(id => {
+    let t = HOUSE_TRAITS[String(oaths.getString(id))]
+    if (t && (price == 0 || t.tribute < price)) price = t.tribute
+  })
+  return (price || HOUSE_NEUTRAL.tribute) + Math.max(0, tributeRead(s, 'dune_tribute_debt', ids))
+}
+// Whole days since the last tribute, -1 for somebody under no decree
+function tributeDays(s, p) {
+  const t = tributeRead(s, 'dune_tribute', tributeTeam(p))
+  return t < 0 ? -1 : Math.floor(t / TRIBUTE_DAY)
+}
+const tributeLeft = (s, p) => Math.max(1, difficulty(s).days - Math.max(0, tributeDays(s, p)))
+
+function tributeSettle(s, p, ids, debt) {
+  const before = tributeRead(s, 'dune_tribute', ids)
+  tributeWrite(s, 'dune_tribute', ids, 0)
+  tributeWrite(s, 'dune_tribute_debt', ids, debt)
+  if (getFaction(p) == 'corrino' && debt == 0 && before >= TRIBUTE_DAY) addRep(p, TRIBUTE_ON_TIME, 'tribute', 'corrino')
+}
+// The quest book has just taken TRIBUTE_BOOK. Each member of the team claims the reward of the quest: only the
+// first one settles the account, the others find a clock that has just started again.
+function tributeBook(s, p) {
+  const ids = tributeTeam(p), clock = tributeRead(s, 'dune_tribute', ids)
+  if (clock >= 0 && clock < TRIBUTE_DAY) return
+  const more = tributePrice(s, ids) - TRIBUTE_BOOK
+  if (more < 0) {
+    p.give(Item.of('dunemm:spice', -more))
+    p.tell(TR('imperium.refund', -more).color('gold'))
+  }
+  const paid = more > 0 ? Math.min(more, dvCount(p, 'dunemm:spice')) : 0
+  if (paid > 0) dvTake(p, 'dunemm:spice', paid)
+  const debt = Math.max(0, more - paid)
+  if (paid > 0) p.tell(TR('imperium.extra', paid).color('gold'))
+  if (debt > 0) p.tell(TR('imperium.debt', debt).color('red'))
+  tributeSettle(s, p, ids, debt)
+}
+
+// The men sent for an unpaid tribute: a Levenbrech, a Bator and the Bashar who leads them, then more of the same.
 const SARDAUKAR_SQUAD = [
-  { rank: 'levenbrech', type: 'campshieldmaiden', at: -6, hp: 36 },
-  { rank: 'bator', type: 'campnorsemenchief', at: 6, hp: 40 },
-  { rank: 'bashar', type: 'campnorsemenchief', at: 8, hp: 48 }
+  { rank: 'levenbrech', type: 'campshieldmaiden', hp: 36 },
+  { rank: 'bator', type: 'campnorsemenchief', hp: 40 },
+  { rank: 'bashar', type: 'campnorsemenchief', hp: 48 }
 ]
-const summonSardaukar = m => `summon minecolonies:${m.type} ~${m.at} ~ ~${-m.at} {CustomName:'{"translate":"entity.dune.sardaukar_${m.rank}","color":"dark_red","bold":true}',CustomNameVisible:1b,` +
+const summonSardaukar = (m, x, z) => `summon minecolonies:${m.type} ~${x} ~ ~${z} {CustomName:'{"translate":"entity.dune.sardaukar_${m.rank}","color":"dark_red","bold":true}',CustomNameVisible:1b,` +
   `Tags:["sardaukar"],PersistenceRequired:1b,attributes:[{id:"minecraft:generic.max_health",base:${m.hp}d},{id:"minecraft:generic.movement_speed",base:0.3d},{id:"minecraft:generic.attack_damage",base:7d},{id:"minecraft:generic.armor",base:20d},{id:"minecraft:generic.armor_toughness",base:12d}],Health:${m.hp}f,` +
   `HandItems:[{id:"dune:lame_sardaukar",count:1},{}],HandDropChances:[0.05f,0f],` +
   `DeathLootTable:"dune:entities/sardaukar"}`
 
+
+// One more than the players around, from 2 to 5
+function squadSize(s, p) {
+  const D = difficulty(s)
+  if (D.squad) return D.squad
+  const near = s.players.filter(q => !q.isSpectator() && String(q.level.dimension) == String(p.level.dimension) && Math.hypot(q.x - p.x, q.z - p.z) < 48).length
+  return Math.max(2, Math.min(5, 1 + near)) + D.squadMore
+}
 function sendSardaukar(s, p) {
   s.runCommandSilent(`title ${p.username} title ${TJ('imperium.sardaukar_title', 'dark_red')}`)
   s.runCommandSilent(`title ${p.username} subtitle ${TJ('imperium.sardaukar_sub', 'gray')}`)
-  SARDAUKAR_SQUAD.forEach(m => s.runCommandSilent(`execute at ${p.username} positioned over motion_blocking run ${summonSardaukar(m)}`))
-  s.runCommandSilent(`scoreboard players set ${p.username} dune_tax 1`)
+  const n = squadSize(s, p)
+  for (let i = 0; i < n; i++) {
+    let m = SARDAUKAR_SQUAD[i % 3], a = Math.PI * 2 * i / n + 0.8
+    s.runCommandSilent(`execute at ${p.username} positioned over motion_blocking run ${summonSardaukar(m, Math.round(Math.cos(a) * 9), Math.round(Math.sin(a) * 9))}`)
+  }
 }
 
+// The tribute was not paid. false when nobody of the team can answer for it now: tried again a minute later.
+function tributeUnpaid(s, ids, online) {
+  const here = online.filter(p => p.isAlive() && !p.isCreative() && !p.isSpectator())
+  if (here.length == 0) return false
+  const prey = here.filter(p => getFaction(p) != 'corrino')
+  if (prey.length > 0) { sendSardaukar(s, fairPick(prey, 'sardaukar')); return true }
+  // the Emperor does not send his soldiers against his own House
+  const debt = Math.max(0, tributeRead(s, 'dune_tribute_debt', ids))
+  tributeWrite(s, 'dune_tribute_debt', ids, Math.min(TRIBUTE_DEBT_MAX, debt + TRIBUTE_FINE))
+  here.forEach(p => p.tell(TR('imperium.fine', TRIBUTE_FINE, tributePrice(s, ids)).color('red')))
+  return true
+}
+function tributeMinute(s, p, seen) {
+  if (seen.indexOf(String(p.uuid)) >= 0) return
+  const ids = tributeTeam(p)
+  ids.forEach(id => seen.push(id))
+  const before = tributeRead(s, 'dune_tribute', ids)
+  if (before < 0) return
+  const online = s.players.filter(q => ids.indexOf(String(q.uuid)) >= 0)
+  const due = difficulty(s).days * TRIBUTE_DAY, now = before + 1200
+  if (now >= due && tributeUnpaid(s, ids, online)) { tributeWrite(s, 'dune_tribute', ids, Math.max(0, due - 2 * TRIBUTE_DAY)); return }
+  if (before < due - TRIBUTE_DAY && now >= due - TRIBUTE_DAY) online.forEach(q => q.tell(TR('imperium.tribute_warning').color('gold')))
+  tributeWrite(s, 'dune_tribute', ids, Math.min(now, due))
+}
 ServerEvents.tick(e => {
-  const s = e.server
-  if (s.tickCount % 24000 != 0) return
-  s.runCommandSilent('scoreboard players add @a[scores={dune_tax=0..}] dune_tax 1')
-  s.runCommandSilent('title @a[scores={dune_tax=2}] actionbar ' + TJ('imperium.tribute_warning', 'gold'))
-  s.players.forEach(p => {
-    // the Emperor does not tax his own House
-    if (getFaction(p) === 'corrino') { s.runCommandSilent(`execute if score ${p.username} dune_tax matches 1.. run scoreboard players set ${p.username} dune_tax 0`); return }
-    const raid = resultat(s, `execute if entity @a[name=${p.username},scores={dune_tax=3..}]`)
-    if (!raid) return
-    sendSardaukar(s, p)
-  })
+  if (e.server.tickCount % 1200 != 300) return
+  const seen = []
+  e.server.players.forEach(p => tributeMinute(e.server, p, seen))
 })
 
 // ---------- the Bashar of the Kaitain spaceport: where one stands, and paying on the spot ----------
-const TRIBUTE_SPICE = 64
-// Days counted since the last tribute, -1 for somebody under no decree. Not from inside a command (delayed there).
-function tributeDays(s, p) {
-  if (!resultat(s, `execute if score ${p.username} dune_tax matches 0..`)) return -1
-  return resultat(s, `scoreboard players get ${p.username} dune_tax`)
-}
 function basharSays(p, text) {
   p.tell(Text.translate('entity.dune.npc_sardaukar_bashar').color('gold').append(Text.of(': ').color('gold')).append(text.color('gray')))
 }
@@ -54,12 +147,12 @@ function payTribute(s, p) {
   if (!basharNear(p)) { p.tell(TR('imperium.bashar_far').color('red')); return }
   const days = tributeDays(s, p)
   if (days < 0) { basharSays(p, TR('imperium.bashar_free')); return }
-  if (days == 0) { basharSays(p, TR('imperium.bashar_paid', 3)); return }
-  const has = dvCount(p, 'dunemm:spice')
-  if (has < TRIBUTE_SPICE) { basharSays(p, TR('imperium.bashar_short', TRIBUTE_SPICE, has)); return }
-  dvTake(p, 'dunemm:spice', TRIBUTE_SPICE)
-  s.runCommandSilent(`scoreboard players set ${p.username} dune_tax 0`)
-  basharSays(p, TR('imperium.bashar_done', 3))
+  if (days == 0) { basharSays(p, TR('imperium.bashar_paid', tributeLeft(s, p))); return }
+  const ids = tributeTeam(p), price = tributePrice(s, ids), has = dvCount(p, 'dunemm:spice')
+  if (has < price) { basharSays(p, TR('imperium.bashar_short', price, has)); return }
+  dvTake(p, 'dunemm:spice', price)
+  tributeSettle(s, p, ids, 0)
+  basharSays(p, TR('imperium.bashar_done', tributeLeft(s, p)))
 }
 
 ItemEvents.entityInteracted(e => {
@@ -69,9 +162,9 @@ ItemEvents.entityInteracted(e => {
   if (homePlanet(p) !== '' && getFaction(p) === 'corrino') return // he gives the mission first (dune_homeworld.js)
   const days = tributeDays(e.server, p)
   if (days < 0) { basharSays(p, TR('imperium.bashar_free')); return }
-  if (days == 0) { basharSays(p, TR('imperium.bashar_paid', 3)); return }
-  basharSays(p, TR('imperium.bashar_due', Math.max(1, 3 - days)))
-  dvTellraw(e.server, p, [dvButton('imperium.bashar_button', 'gold', '/dune_tribute', TRIBUTE_SPICE)])
+  if (days == 0) { basharSays(p, TR('imperium.bashar_paid', tributeLeft(e.server, p))); return }
+  basharSays(p, TR('imperium.bashar_due', tributeLeft(e.server, p)))
+  dvTellraw(e.server, p, [dvButton('imperium.bashar_button', 'gold', '/dune_tribute', tributePrice(e.server, tributeTeam(p)))])
 })
 
 ServerEvents.commandRegistry(e => {
@@ -89,5 +182,20 @@ ServerEvents.commandRegistry(e => {
       const p = A.PLAYER.getResult(c, 'player')
       p.server.scheduleInTicks(1, () => sendSardaukar(p.server, p))
       return 1
-    }))))
+    })))
+    // operators: sets the clock of a team, in minutes played since its last tribute
+    .then(C.literal('clock').requires(s => s.hasPermission(2)).then(C.argument('player', A.PLAYER.create(e)).then(C.argument('minutes', A.INTEGER.create(e)).executes(c => {
+      const p = A.PLAYER.getResult(c, 'player'), n = A.INTEGER.getResult(c, 'minutes')
+      p.server.scheduleInTicks(1, () => tributeWrite(p.server, 'dune_tribute', tributeTeam(p), Math.max(0, n) * 1200))
+      return 1
+    })))))
+  // Rewards of the quest book: the tribute of the decree, or another delivery that the Emperor counts as one
+  const decree = fn => c => {
+    const p = A.PLAYER.getResult(c, 'player')
+    p.server.scheduleInTicks(1, () => fn(p.server, p))
+    return 1
+  }
+  e.register(C.literal('dune_decree').requires(s => s.hasPermission(2)).then(C.argument('player', A.PLAYER.create(e))
+    .executes(decree(tributeBook))
+    .then(C.literal('export').executes(decree((s, p) => tributeWrite(s, 'dune_tribute', tributeTeam(p), 0))))))
 })

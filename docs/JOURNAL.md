@@ -161,3 +161,11 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - New terrain and scenery on the four planets (`docs/PLANET_BIOMES.md`).
 - The people of a sietch now appear up to 64 blocks from the Naib (24 before: two were missing in the larger sietch).
 - Checked in game with one player: the places generate in fresh chunks, guards and messages appear, animals spawn on each planet. Not checked: light in every room, walking every staircase, several players.
+
+## 2026-12-24: House kits, tribute per team, difficulty
+- With the oath each House gives its kit and its traits: hearts, heat, thirst on Arrakis, noise on the sand, price of the tribute, caravan prices, attention of the camps (`dune_houses.js`, `docs/GAMEPLAY_DESIGN.md` sections 5.4 and 6.2).
+- The tribute is owed once per team, at the price of its cheapest House, and its clock counts played time only. The Guild refunds or claims the difference with the 64 spice of the book. Corrino pays a fine and never sees the Sardaukar.
+- With several players: spice eruptions, caravans, camps, the squad and the weekly Landsraad goal follow the number of players, and events go to whoever has waited longest.
+- `/dune_difficulty story|standard|harsh` for operators. Standard asks for the tribute every 5 days instead of 3. Heat mode of the server: NORMAL instead of HARD.
+- Fixed: the order of the day was never shown at login, and the Landsraad rewards could stop on an error (a player was looked up by name where a UUID is required).
+- Checked in game with one player: six kits, attributes after login and death, temperature, prices of a smuggler caravan, refund, debt, fine, squad of each difficulty. Not checked: several players or a mixed team, noise and thirst by House, the Landsraad payment, a full tribute delay at normal speed.

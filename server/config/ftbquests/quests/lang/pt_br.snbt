@@ -62,7 +62,7 @@
 	quest.0F7BF1D797C09909.title: "Caladan"
 	quest.10280A45C88C5BC9.quest_desc: ["Conquiste a confiança de duas Casas que se odeiam, como Atreides e Harkonnen: 10 de reputação com ambas."]
 	quest.10280A45C88C5BC9.title: "Duas cortes, dois ouvidos"
-	quest.11BB28ACE300213D.quest_desc: ["Dificuldade: 3 de 5, difícil", "Vantagens: nenhum inimigo; caravanas dos Fremen, dos Atreides e do Imperador", "Desvantagens: nenhum aliado", "Para quem: quem evita combates", "", "A Irmandade trabalha há gerações numa linhagem e semeou lendas entre o povo do deserto. Sem inimigos, sem guerra aberta: paciência, voz e veneno."]
+	quest.11BB28ACE300213D.quest_desc: ["Dificuldade: 3 de 5, difícil", "Vantagens: nenhum inimigo; caravanas dos Fremen, dos Atreides e do Imperador", "Desvantagens: nenhum aliado", "Sua Casa: 2 literjons e especiaria no início; você suporta o calor; os acampamentos o procuram menos; 2 corações a menos", "Para quem: quem evita combates", "", "A Irmandade trabalha há gerações numa linhagem e semeou lendas entre o povo do deserto. Sem inimigos, sem guerra aberta: paciência, voz e veneno."]
 	quest.11BB28ACE300213D.title: "Juramento: a Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Leve a água do coletor de vento até as plantações."]
 	quest.1231C0C63144D523.title: "Bomba e Tanque"
@@ -118,7 +118,7 @@
 	quest.265942E80E943531.title: "Os ladrões do deserto"
 	quest.26A6E8BED1AAE7C7.quest_desc: ["Os leais ao duque ainda têm acampamentos no deserto. Destruam a guarda e o capitão."]
 	quest.26A6E8BED1AAE7C7.title: "O problema Atreides"
-	quest.26F659912D7A1040.quest_desc: ["Dificuldade: 4 de 5, muito difícil", "Vantagens: um literjon; caravanas dos Atreides e dos contrabandistas", "Desvantagens: nenhuma arma no início, os Harkonnen e o Imperador caçam você", "Para quem: quem já conhece o modpack", "", "O povo livre do deserto. Stilgar, naib do Sietch Tabr, guarda o segredo da água e de Shai-Hulud. Os Fremen aguardam o Lisan al-Gaib, aquele que mudará Arrakis. Você começa como Amigo do Sietch (+15)."]
+	quest.26F659912D7A1040.quest_desc: ["Dificuldade: 4 de 5, muito difícil", "Vantagens: um literjon; caravanas dos Atreides e dos contrabandistas", "Desvantagens: nenhuma arma no início, os Harkonnen e o Imperador caçam você", "Sua Casa: um trajestilador completo e um martelador no início; calor, sede e vermes o poupam mais que a todos; tributo maior, metal mais caro", "Para quem: quem já conhece o modpack", "", "O povo livre do deserto. Stilgar, naib do Sietch Tabr, guarda o segredo da água e de Shai-Hulud. Os Fremen aguardam o Lisan al-Gaib, aquele que mudará Arrakis."]
 	quest.26F659912D7A1040.title: "Juramento: Os Fremen"
 	quest.27136BDC7CD1F219.quest_desc: ["A ordem vem primeiro: garantam especiaria às Madres. Escolham este caminho ou o outro."]
 	quest.27136BDC7CD1F219.title: "O interesse da Irmandade"
@@ -150,7 +150,7 @@
 	quest.341A8F633D394AB8.title: "O conselho"
 	quest.348B242C56F9003D.quest_desc: ["Alguns soldados do duque fugiram para a areia. Persigam os lanceiros dos acampamentos deles."]
 	quest.348B242C56F9003D.title: "Nenhum Atreides sobra"
-	quest.35335908BEAF13D9.quest_desc: ["Dificuldade: 1 de 5, fácil", "Vantagens: uma espada; caravanas dos Fremen, dos contrabandistas e das Bene Gesserit", "Desvantagens: os Harkonnen e o Imperador atacam você", "Para quem: um primeiro jogo, sozinho ou em grupo", "", "O Duque Leto recebeu Arrakis do Imperador: um presente envenenado. Com Thufir Hawat, Gurney Halleck e Duncan Idaho, defenda Arrakeen e conquiste a confiança dos Fremen."]
+	quest.35335908BEAF13D9.quest_desc: ["Dificuldade: 1 de 5, fácil", "Vantagens: uma espada; caravanas dos Fremen, dos contrabandistas e das Bene Gesserit", "Desvantagens: os Harkonnen e o Imperador atacam você", "Sua Casa: uma armadilha de vento e pão no início; você suporta um pouco melhor o calor", "Para quem: um primeiro jogo, sozinho ou em grupo", "", "O Duque Leto recebeu Arrakis do Imperador: um presente envenenado. Com Thufir Hawat, Gurney Halleck e Duncan Idaho, defenda Arrakeen e conquiste a confiança dos Fremen."]
 	quest.35335908BEAF13D9.title: "Juramento: Casa Atreides"
 	quest.368A167CC8FAEC64.quest_desc: ["Cumpra cinco ordens. A sua Casa agora conta com você, e os rivais conhecem o seu nome."]
 	quest.368A167CC8FAEC64.title: "Braço direito"
@@ -190,7 +190,7 @@
 	quest.463F8001169ACF83.title: "A nave para Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Construam juntos um coletor de vento: ele condensa a umidade do ar. É o coração do acampamento da equipe."]
 	quest.46A2113649BA3F89.title: "O Coletor de Vento"
-	quest.46C23584AD4D3127.quest_desc: ["Dificuldade: 2 de 5, normal", "Vantagens: uma lâmina Sardaukar; caravanas dos Harkonnen e das Bene Gesserit", "Desvantagens: Atreides, Fremen e contrabandistas fecham as portas para você", "Para quem: quem gosta do poder e da corte", "", "O imperador Padixá governa pelo medo de seus Sardaukar. Sirvam o trono do Leão Dourado e mantenham a especiaria fluindo. Os Harkonnen são aliados; Atreides, Fremen e Contrabandistas são inimigos."]
+	quest.46C23584AD4D3127.quest_desc: ["Dificuldade: 2 de 5, normal", "Vantagens: uma lâmina Sardaukar; caravanas dos Harkonnen e das Bene Gesserit", "Desvantagens: Atreides, Fremen e contrabandistas fecham as portas para você", "Sua Casa: 60 solaris no início; metade do tributo, uma multa em vez dos Sardaukar", "Para quem: quem gosta do poder e da corte", "", "O imperador Padixá governa pelo medo de seus Sardaukar. Sirvam o trono do Leão Dourado e mantenham a especiaria fluindo. Os Harkonnen são aliados; Atreides, Fremen e Contrabandistas são inimigos."]
 	quest.46C23584AD4D3127.title: "Juramento: Casa Corrino"
 	quest.4758DDA3355E1CB9.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
 	quest.4758DDA3355E1CB9.title: "Primeira ordem"
@@ -200,7 +200,7 @@
 	quest.4BBDF8B95D80CDBA.title: "Sobreviventes"
 	quest.4BE9131DD01C3873.quest_desc: ["Domínio do corpo antes da arte da lâmina. E levem a lâmina mesmo assim."]
 	quest.4BE9131DD01C3873.title: "O modo estranho de lutar"
-	quest.4BEA34C5B4157D43.quest_desc: ["O Imperador exige a especiaria de Arrakis. Cada entrega de tributo zera o imposto imperial: passe três dias sem tributo e os Sardaukar desembarcam. Entregue-a à Guilda Espacial: em troca, ela vende seus esquemas. Sem esquema, sem tecnologia avançada. A especiaria entregue é consumida."]
+	quest.4BEA34C5B4157D43.quest_desc: ["O Imperador exige a especiaria de Arrakis. Cada entrega de tributo zera o imposto imperial: demore demais e os Sardaukar desembarcam. Sua Casa decide o preço: a Guilda devolve o excedente ou cobra o restante. Entregue-a à Guilda Espacial: em troca, ela vende seus esquemas. Sem esquema, sem tecnologia avançada. A especiaria entregue é consumida."]
 	quest.4BEA34C5B4157D43.title: "O Decreto Imperial"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["Quando o verme chega, o carryall ergue a colheitadeira. São necessários dois jogadores: um colhendo, outro no céu."]
 	quest.4C0B0D9C67D8E9F0.title: "O Carryall"
@@ -256,7 +256,7 @@
 	quest.61923CE29F455CF7.title: "Monte Shai-Hulud"
 	quest.623632696D95576A.quest_desc: ["O mentat distorcido do Barão quer acabar com os contrabandistas que vendem aos Fremen. Achem o acampamento e derrubem-nos."]
 	quest.623632696D95576A.title: "Piter de Vries"
-	quest.63857FF6B1E52720.quest_desc: ["Dificuldade: 2 de 5, normal", "Vantagens: uma pistola desde o início; caravanas do Imperador", "Desvantagens: Fremen, Atreides e contrabandistas são seus inimigos", "Para quem: combatentes", "", "O Barão Vladimir Harkonnen quer retomar Arrakis e sua especiaria a qualquer preço. Os Fremen vão odiar você (-50): suas caravanas não virão mais."]
+	quest.63857FF6B1E52720.quest_desc: ["Dificuldade: 2 de 5, normal", "Vantagens: uma pistola desde o início; caravanas do Imperador", "Desvantagens: Fremen, Atreides e contrabandistas são seus inimigos", "Sua Casa: ferro, carvão e plastaço no início; 2 corações a mais; você sofre mais com o calor e a sede, e o verme o ouve antes", "Para quem: combatentes", "", "O Barão Vladimir Harkonnen quer retomar Arrakis e sua especiaria a qualquer preço. Os Fremen vão odiar você (-50): suas caravanas não virão mais."]
 	quest.63857FF6B1E52720.title: "Juramento: Casa Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["Uma Reverenda Madre os recebe. Marquem quando a equipe se reunir com calma para ouvir a tarefa."]
 	quest.648D47A06BC0E10A.title: "A casa capitular"
@@ -310,7 +310,7 @@
 	quest.744BD355C84F3DB2.title: "Transe de especiaria"
 	quest.74D7E59DA7FB289E.quest_desc: ["Objetivo supremo: nenhuma Casa forte o bastante para recusar o Imperador. Ajude a Casa Corrino a alcançar 100 pontos de influência na guerra."]
 	quest.74D7E59DA7FB289E.title: "O trono sem rival"
-	quest.771A6DE31AE81305.quest_desc: ["Dificuldade: 3 de 5, difícil", "Vantagens: uma lâmina; caravanas dos Fremen", "Desvantagens: os Harkonnen e o Imperador caçam você, poucos amigos", "Para quem: um segundo jogo, exploradores", "", "Vendedores de água e corredores de especiaria dos polos e das baixadas, na linha de Esmar Tuek. Sem estandarte, só lucro e um código. Os Harkonnen e o Imperador querem suas cabeças."]
+	quest.771A6DE31AE81305.quest_desc: ["Dificuldade: 3 de 5, difícil", "Vantagens: uma lâmina; caravanas dos Fremen", "Desvantagens: os Harkonnen e o Imperador caçam você, poucos amigos", "Sua Casa: solaris, especiaria e uma luneta no início; caravanas um quarto mais baratas; um passo mais leve na areia", "Para quem: um segundo jogo, exploradores", "", "Vendedores de água e corredores de especiaria dos polos e das baixadas, na linha de Esmar Tuek. Sem estandarte, só lucro e um código. Os Harkonnen e o Imperador querem suas cabeças."]
 	quest.771A6DE31AE81305.title: "Juramento: os Contrabandistas"
 	quest.778CD27F3238C65D.quest_desc: ["Cumpra cinco ordens. A sua Casa agora conta com você, e os rivais conhecem o seu nome."]
 	quest.778CD27F3238C65D.title: "Braço direito"

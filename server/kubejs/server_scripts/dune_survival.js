@@ -166,6 +166,7 @@ function sandRhythm(p, t) {
     if (p.isSprinting()) n += 2
     if (!p.onGround()) n += 2
   }
+  if (n > 0) n *= houseTraits(p).noise * difficulty(p.server).noise
   st.noise = Math.max(0, st.noise + n)
   if (st.noise >= 12 && !st.warned) { st.warned = true; p.tell(TR('surv.steps_regular').color('yellow')) }
   if (st.noise >= 20) {
@@ -220,10 +221,8 @@ ServerEvents.tick(e => {
     }
   })
 
-  // Spice eruption: every 5 min, near the player on sand who has waited longest
-  if (t % 6000 == 0) {
-    eruptionEpice(e)
-  }
+  // Spice eruptions: every 5 min, one for two players, near those on sand who have waited longest
+  if (t % 6000 == 0) eruptionsEpice(e)
 })
 
 // Storms and spice blows are Arrakis news: players on the other worlds do not hear about them
@@ -232,9 +231,13 @@ function tellArrakis(server, msg) {
 }
 
 // In its own function: Rhino refuses to redeclare a block const on the 2nd pass
-function eruptionEpice(e) {
-  const list = e.server.players.filter(p => onSand(p) && !p.isSpectator() && String(p.level.dimension) === 'dune:arrakis')
-  if (list.length == 0) return
+function eruptionsEpice(e) {
+  const here = e.server.players.filter(p => !p.isSpectator() && String(p.level.dimension) === 'dune:arrakis')
+  let list = here.filter(p => onSand(p))
+  for (let left = Math.ceil(here.length / 2); left > 0 && list.length > 0; left--) list = eruptionEpice(e, list)
+}
+// One eruption. Returns the players who may still get one: nobody within 100 blocks of this one.
+function eruptionEpice(e, list) {
   const p = fairPick(list, 'eruption')
   const a = Math.random() * Math.PI * 2, d = 20 + Math.random() * 20
   const x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
@@ -245,6 +248,7 @@ function eruptionEpice(e) {
   cmd('playsound minecraft:entity.generic.explode block @a[distance=..80] ~ ~ ~ 2 0.6')
   tellArrakis(e.server, TR('surv.eruption', p.username, x, z).color('gold'))
   e.server.scheduleInTicks(1200, () => callWorm(p, 45))
+  return list.filter(q => Math.hypot(q.x - p.x, q.z - p.z) >= 100)
 }
 
 // ---------- Maker hooks: mount and steer the worm ----------

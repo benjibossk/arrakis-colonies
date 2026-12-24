@@ -58,7 +58,8 @@ def contract(faction, item, count, solari, deps, x, y):
     return Q('contract', [(item, count)], [('dune:solari', solari), rep(3, faction)], deps, x, y, consume=1, repeat=1)
 
 
-NO_TAX = '/scoreboard players set {p} dune_tax 0'
+NO_TAX = '/dune_decree {p} export' # any delivery the Emperor counts as a tribute
+TRIBUTE = '/dune_decree {p}'             # the tribute itself: price of the House, dune_imperium.js
 MC = 'minecolonies:'
 
 # The first quests open with any oath: a player chooses a House before anything else
@@ -127,7 +128,7 @@ CH = [
         Q('hook', [('dune:maker_hook', 2)], [('dunemm:spice_block', 4)], ['teeth'], 6, 1),
     ]),
     ('c045', 'dunemm:emperor_assignment', [
-        Q('decree', [('dunemm:spice', 64)], [('dunemm:emperor_assignment', 1), NO_TAX], [], 0, 0, consume=1, repeat=1),
+        Q('decree', [('dunemm:spice', 64)], [('dunemm:emperor_assignment', 1), TRIBUTE], [], 0, 0, consume=1, repeat=1),
         Q('s_orni', [('dunemm:spice', 128)], [('dune:schematic_ornithopter', 1)], ['decree'], 2, -1, consume=1, repeat=1),
         Q('s_harv', [('dunemm:spice', 256)], [('dune:schematic_harvester', 1)], ['decree'], 2, 1, consume=1, repeat=1),
         Q('s_carry', [('dunemm:spice_block', 32)], [('dune:schematic_carryall', 1)], ['s_harv'], 4, 1, consume=1, repeat=1),

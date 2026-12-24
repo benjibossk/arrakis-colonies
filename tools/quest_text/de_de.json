@@ -30,9 +30,10 @@
    "Schwierigkeit: 4 von 5, sehr schwer",
    "Vorteile: ein Literjon; Karawanen der Atreides und der Schmuggler",
    "Nachteile: keine Waffe zu Beginn, die Harkonnen und der Imperator jagen dich",
+   "Dein Haus: ein vollständiger Destillanzug und ein Klopfer zu Beginn; Hitze, Durst und Würmer verschonen dich am meisten; höherer Tribut, Metall ist teurer",
    "Für wen: alle, die das Modpack kennen",
    "",
-   "Das freie Volk der Wüste. Stilgar, Naib des Sietch Tabr, hütet das Geheimnis des Wassers und Shai-Huluds. Die Fremen erwarten den Lisan al-Gaib, den, der Arrakis verändern wird. Du beginnst als Freund des Sietch (+15)."
+   "Das freie Volk der Wüste. Stilgar, Naib des Sietch Tabr, hütet das Geheimnis des Wassers und Shai-Huluds. Die Fremen erwarten den Lisan al-Gaib, den, der Arrakis verändern wird."
   ]
  ],
  "c00s/o_atreides": [
@@ -41,6 +42,7 @@
    "Schwierigkeit: 1 von 5, leicht",
    "Vorteile: ein Schwert; Karawanen der Fremen, der Schmuggler und der Bene Gesserit",
    "Nachteile: die Harkonnen und der Imperator greifen dich an",
+   "Dein Haus: eine Windfalle und Brot zu Beginn; du erträgst Hitze etwas besser",
    "Für wen: ein erstes Spiel, allein oder in der Gruppe",
    "",
    "Herzog Leto erhielt Arrakis vom Imperator: ein vergiftetes Geschenk. Haltet mit Thufir Hawat, Gurney Halleck und Duncan Idaho Arrakeen und gewinnt das Vertrauen der Fremen."
@@ -52,6 +54,7 @@
    "Schwierigkeit: 2 von 5, normal",
    "Vorteile: eine Pistole von Anfang an; Karawanen des Imperators",
    "Nachteile: Fremen, Atreides und Schmuggler sind deine Feinde",
+   "Dein Haus: Eisen, Kohle und Plaststahl zu Beginn; 2 Herzen mehr; Hitze und Durst treffen dich härter, und der Wurm hört dich früher",
    "Für wen: Kämpfer",
    "",
    "Baron Vladimir Harkonnen will Arrakis und sein Spice um jeden Preis zurückerobern. Die Fremen werden dich hassen (-50): Ihre Karawanen kommen nicht mehr."
@@ -63,6 +66,7 @@
    "Schwierigkeit: 2 von 5, normal",
    "Vorteile: eine Sardaukar-Klinge; Karawanen der Harkonnen und der Bene Gesserit",
    "Nachteile: Atreides, Fremen und Schmuggler bleiben dir verschlossen",
+   "Dein Haus: 60 Solari zu Beginn; halber Tribut, eine Geldstrafe statt der Sardaukar",
    "Für wen: alle, die Macht und den Hof mögen",
    "",
    "Der Padischah-Imperator herrscht durch die Furcht vor seinen Sardaukar. Dient dem Goldenen Löwenthron und lasst das Gewürz fließen. Harkonnen sind Verbündete; Atreides, Fremen und Schmuggler sind Feinde."
@@ -74,6 +78,7 @@
    "Schwierigkeit: 3 von 5, schwer",
    "Vorteile: eine Klinge; Karawanen der Fremen",
    "Nachteile: die Harkonnen und der Imperator jagen dich, wenige Freunde",
+   "Dein Haus: Solari, Spice und ein Fernrohr zu Beginn; Karawanen ein Viertel billiger; ein leichterer Schritt im Sand",
    "Für wen: ein zweites Spiel, Entdecker",
    "",
    "Wasserhändler und Gewürzläufer der Pole und Senken in der Linie von Esmar Tuek. Kein Banner, nur Gewinn und ein Kodex. Harkonnen und Imperator wollen eure Köpfe."
@@ -85,6 +90,7 @@
    "Schwierigkeit: 3 von 5, schwer",
    "Vorteile: keine Feinde; Karawanen der Fremen, der Atreides und des Imperators",
    "Nachteile: keine Verbündeten",
+   "Dein Haus: 2 Literjons und Spice zu Beginn; du erträgst Hitze; Lager suchen dich seltener; 2 Herzen weniger",
    "Für wen: alle, die Kämpfe meiden",
    "",
    "Die Schwesternschaft arbeitet seit Generationen an einer Blutlinie und hat Legenden beim Wüstenvolk gesät. Keine Feinde, kein offener Krieg: Geduld, Stimme und Gift."
@@ -173,7 +179,7 @@
  "c045": "Der Tribut des Imperators",
  "c045/decree": [
   "Das imperiale Dekret",
-  "Der Imperator fordert das Spice von Arrakis. Jede Tributlieferung setzt die imperiale Steuer auf null zurück: Vergehen drei Tage ohne Tribut, landen die Sardaukar. Liefere ihn an die Raumgilde: Im Gegenzug verkauft sie ihre Baupläne. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."
+  "Der Imperator fordert das Spice von Arrakis. Jede Tributlieferung setzt die imperiale Steuer auf null zurück: Wartest du zu lange, landen die Sardaukar. Dein Haus bestimmt den Preis: Die Gilde gibt zu viel Gezahltes zurück oder fordert den Rest. Liefere ihn an die Raumgilde: Im Gegenzug verkauft sie ihre Baupläne. Kein Bauplan, keine fortgeschrittene Technik. Gelieferter Spice wird verbraucht."
  ],
  "c045/s_orni": [
   "Bauplan: Ornithopter",

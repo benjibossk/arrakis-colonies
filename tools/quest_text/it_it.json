@@ -30,9 +30,10 @@
    "Difficoltà: 4 su 5, molto difficile",
    "Vantaggi: un literjon; carovane degli Atreides e dei contrabbandieri",
    "Svantaggi: nessuna arma all'inizio, gli Harkonnen e l'Imperatore ti danno la caccia",
+   "La tua Casa: una distilltuta completa e un martellatore all'inizio; caldo, sete e vermi ti risparmiano più di tutti; tributo più alto, metallo più caro",
    "Per chi: chi conosce il modpack",
    "",
-   "Il libero popolo del deserto. Stilgar, naib del Sietch Tabr, custodisce il segreto dell'acqua e di Shai-Hulud. I Fremen attendono il Lisan al-Gaib, colui che cambierà Arrakis. Inizi come Amico del Sietch (+15)."
+   "Il libero popolo del deserto. Stilgar, naib del Sietch Tabr, custodisce il segreto dell'acqua e di Shai-Hulud. I Fremen attendono il Lisan al-Gaib, colui che cambierà Arrakis."
   ]
  ],
  "c00s/o_atreides": [
@@ -41,6 +42,7 @@
    "Difficoltà: 1 su 5, facile",
    "Vantaggi: una spada; carovane dei Fremen, dei contrabbandieri e delle Bene Gesserit",
    "Svantaggi: gli Harkonnen e l'Imperatore ti attaccano",
+   "La tua Casa: una trappola a vento e pane all'inizio; sopporti un po' meglio il caldo",
    "Per chi: una prima partita, da soli o in gruppo",
    "",
    "Il Duca Leto ha ricevuto Arrakis dall'Imperatore: un dono avvelenato. Con Thufir Hawat, Gurney Halleck e Duncan Idaho, difendi Arrakeen e conquista la fiducia dei Fremen."
@@ -52,6 +54,7 @@
    "Difficoltà: 2 su 5, normale",
    "Vantaggi: una pistola fin dall'inizio; carovane dell'Imperatore",
    "Svantaggi: Fremen, Atreides e contrabbandieri sono tuoi nemici",
+   "La tua Casa: ferro, carbone e plastacciaio all'inizio; 2 cuori in più; soffri di più il caldo e la sete, e il verme ti sente prima",
    "Per chi: i combattenti",
    "",
    "Il Barone Vladimir Harkonnen vuole riprendere Arrakis e la sua spezia a qualsiasi costo. I Fremen ti odieranno (-50): le loro carovane non verranno più."
@@ -63,6 +66,7 @@
    "Difficoltà: 2 su 5, normale",
    "Vantaggi: una lama Sardaukar; carovane degli Harkonnen e delle Bene Gesserit",
    "Svantaggi: Atreides, Fremen e contrabbandieri ti sono preclusi",
+   "La tua Casa: 60 solari all'inizio; metà tributo, una multa al posto dei Sardaukar",
    "Per chi: chi ama il potere e la corte",
    "",
    "L'imperatore Padishah regna col terrore dei suoi Sardaukar. Servite il trono del Leone d'oro e fate scorrere la spezia. Gli Harkonnen sono alleati; Atreides, Fremen e Contrabbandieri sono nemici."
@@ -74,6 +78,7 @@
    "Difficoltà: 3 su 5, difficile",
    "Vantaggi: una lama; carovane dei Fremen",
    "Svantaggi: gli Harkonnen e l'Imperatore ti danno la caccia, pochi amici",
+   "La tua Casa: solari, spezia e un cannocchiale all'inizio; carovane un quarto meno care; un passo più leggero sulla sabbia",
    "Per chi: una seconda partita, gli esploratori",
    "",
    "Mercanti d'acqua e corrieri di spezia dei poli e delle conche, nel solco di Esmar Tuek. Nessuno stendardo, solo guadagno e un codice. Harkonnen e Imperatore vogliono le vostre teste."
@@ -85,6 +90,7 @@
    "Difficoltà: 3 su 5, difficile",
    "Vantaggi: nessun nemico; carovane dei Fremen, degli Atreides e dell'Imperatore",
    "Svantaggi: nessun alleato",
+   "La tua Casa: 2 literjon e spezia all'inizio; sopporti il caldo; gli accampamenti ti cercano meno; 2 cuori in meno",
    "Per chi: chi evita i combattimenti",
    "",
    "La Sorellanza lavora da generazioni a una linea di sangue e ha seminato leggende tra la gente del deserto. Nessun nemico, nessuna guerra aperta: pazienza, voce e veleno."
@@ -173,7 +179,7 @@
  "c045": "Il tributo dell'Imperatore",
  "c045/decree": [
   "Il decreto imperiale",
-  "L'Imperatore esige la spezia di Arrakis. Ogni consegna del tributo azzera la tassa imperiale: tre giorni senza tributo e i Sardaukar sbarcano. Consegnala alla Gilda Spaziale: in cambio, ti vende i suoi schemi. Senza schema, niente tecnologia avanzata. La spezia consegnata viene consumata."
+  "L'Imperatore esige la spezia di Arrakis. Ogni consegna del tributo azzera la tassa imperiale: se aspetti troppo, i Sardaukar sbarcano. La tua Casa decide il prezzo: la Gilda rende ciò che avanza o chiede il resto. Consegnala alla Gilda Spaziale: in cambio, ti vende i suoi schemi. Senza schema, niente tecnologia avanzata. La spezia consegnata viene consumata."
  ],
  "c045/s_orni": [
   "Schema: ornitottero",

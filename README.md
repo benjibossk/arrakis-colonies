@@ -178,6 +178,18 @@ If a step fails, open an issue: that is the most useful report you can make.
 
 For development, `pack/pack.toml` is a regular [packwiz](https://packwiz.infra.link/) pack. A plain packwiz install does not include our own jars or the Arrakis dimensions data pack.
 
+### Difficulty of a server
+
+`/dune_difficulty` shows the setting; an operator changes it at any time, and it is kept with the world.
+
+| Setting | Days played between two tributes | Sardaukar squad | Chance of a camp every 5 min | Noise on the sand | Length of storms |
+|---|---|---|---|---|---|
+| `story` | 8 | 1 | 20 % | x0.6 | x0.5 |
+| `standard` (default) | 5 | 2 to 5, with the players nearby | 35 % | x1 | x1 |
+| `harsh` | 3 | one more | 50 % | x1.25 | x1.25 |
+
+Heat is a separate setting, read when the server starts: `Temperature Difficulty Mode` in `config/legendarysurvivaloverhaul-common.toml`. We suggest `EASY` with `story`, `NORMAL` (default) with `standard`, `HARD` with `harsh`.
+
 ## Reporting a bug
 
 In game, type `/bug` followed by what happened, then click the link in chat. Your browser opens a new GitHub issue already filled in with your description, the pack, Minecraft and NeoForge versions, the dimension and the type of server. Read it, then submit it with your own GitHub account. `/bug coords <what happened>` also adds your position.

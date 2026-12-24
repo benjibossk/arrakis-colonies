@@ -62,7 +62,7 @@
 	quest.0F7BF1D797C09909.title: "Caladan"
 	quest.10280A45C88C5BC9.quest_desc: ["Win the trust of two Houses that hate each other, such as Atreides and Harkonnen: 10 reputation with both."]
 	quest.10280A45C88C5BC9.title: "Two Ears, Two Courts"
-	quest.11BB28ACE300213D.quest_desc: ["Difficulty: 3 of 5, hard", "Advantages: no enemy; caravans from the Fremen, the Atreides and the Emperor", "Handicaps: no ally", "For whom: those who avoid fights", "", "The Sisterhood has worked for generations on a bloodline and planted legends among the desert people. No enemies, no open war: patience, voice and poison."]
+	quest.11BB28ACE300213D.quest_desc: ["Difficulty: 3 of 5, hard", "Advantages: no enemy; caravans from the Fremen, the Atreides and the Emperor", "Handicaps: no ally", "Your House: 2 literjons and spice at the start; you bear the heat; camps look for you less; 2 hearts fewer", "For whom: those who avoid fights", "", "The Sisterhood has worked for generations on a bloodline and planted legends among the desert people. No enemies, no open war: patience, voice and poison."]
 	quest.11BB28ACE300213D.title: "Oath: The Bene Gesserit"
 	quest.1231C0C63144D523.quest_desc: ["Move the water from the windtrap to the crops."]
 	quest.1231C0C63144D523.title: "Pump and Tank"
@@ -118,7 +118,7 @@
 	quest.265942E80E943531.title: "The Thieves of the Desert"
 	quest.26A6E8BED1AAE7C7.quest_desc: ["The Duke's loyalists still hold camps in the desert. Destroy their guard and their captain."]
 	quest.26A6E8BED1AAE7C7.title: "The House Atreides Problem"
-	quest.26F659912D7A1040.quest_desc: ["Difficulty: 4 of 5, very hard", "Advantages: a literjon; caravans from the Atreides and the Smugglers", "Handicaps: no weapon at the start, the Harkonnen and the Emperor hunt you", "For whom: those who know the pack", "", "The free people of the desert. Stilgar, naib of Sietch Tabr, keeps the secret of water and of Shai-Hulud. The Fremen await the Lisan al-Gaib, the one who will change Arrakis. You start as Friend of the Sietch (+15)."]
+	quest.26F659912D7A1040.quest_desc: ["Difficulty: 4 of 5, very hard", "Advantages: a literjon; caravans from the Atreides and the Smugglers", "Handicaps: no weapon at the start, the Harkonnen and the Emperor hunt you", "Your House: a full stillsuit and a thumper at the start; heat, thirst and worms spare you the most; higher tribute, metal costs more", "For whom: those who know the pack", "", "The free people of the desert. Stilgar, naib of Sietch Tabr, keeps the secret of water and of Shai-Hulud. The Fremen await the Lisan al-Gaib, the one who will change Arrakis."]
 	quest.26F659912D7A1040.title: "Oath: The Fremen"
 	quest.27136BDC7CD1F219.quest_desc: ["The order comes first: secure spice for the Mothers. Choose this road, or the other."]
 	quest.27136BDC7CD1F219.title: "The Sisterhood's Interest"
@@ -150,7 +150,7 @@
 	quest.341A8F633D394AB8.title: "The Council"
 	quest.348B242C56F9003D.quest_desc: ["Some of the Duke's soldiers escaped into the sand. Run down the spearmen of their camps."]
 	quest.348B242C56F9003D.title: "No Atreides Left"
-	quest.35335908BEAF13D9.quest_desc: ["Difficulty: 1 of 5, easy", "Advantages: a sword; caravans from the Fremen, the Smugglers and the Bene Gesserit", "Handicaps: the Harkonnen and the Emperor attack you", "For whom: a first game, alone or in a group", "", "Duke Leto received Arrakis from the Emperor: a poisoned gift. With Thufir Hawat, Gurney Halleck and Duncan Idaho, hold Arrakeen and win the trust of the Fremen."]
+	quest.35335908BEAF13D9.quest_desc: ["Difficulty: 1 of 5, easy", "Advantages: a sword; caravans from the Fremen, the Smugglers and the Bene Gesserit", "Handicaps: the Harkonnen and the Emperor attack you", "Your House: a windtrap and bread at the start; you bear the heat a little better", "For whom: a first game, alone or in a group", "", "Duke Leto received Arrakis from the Emperor: a poisoned gift. With Thufir Hawat, Gurney Halleck and Duncan Idaho, hold Arrakeen and win the trust of the Fremen."]
 	quest.35335908BEAF13D9.title: "Oath: House Atreides"
 	quest.368A167CC8FAEC64.quest_desc: ["Carry out five orders. Your House now counts on you, and its rivals know your name."]
 	quest.368A167CC8FAEC64.title: "A Trusted Hand"
@@ -190,7 +190,7 @@
 	quest.463F8001169ACF83.title: "The Ship to Arrakis"
 	quest.46A2113649BA3F89.quest_desc: ["Build a windtrap together: it condenses moisture from the air. It is the heart of the team's camp."]
 	quest.46A2113649BA3F89.title: "The Windtrap"
-	quest.46C23584AD4D3127.quest_desc: ["Difficulty: 2 of 5, normal", "Advantages: a Sardaukar blade; caravans from the Harkonnen and the Bene Gesserit", "Handicaps: the Atreides, the Fremen and the Smugglers are closed to you", "For whom: those who like power and the court", "", "The Padishah Emperor rules through fear of his Sardaukar. Serve the Golden Lion throne and keep the spice flowing. Harkonnen are allies; Atreides, Fremen and Smugglers are enemies."]
+	quest.46C23584AD4D3127.quest_desc: ["Difficulty: 2 of 5, normal", "Advantages: a Sardaukar blade; caravans from the Harkonnen and the Bene Gesserit", "Handicaps: the Atreides, the Fremen and the Smugglers are closed to you", "Your House: 60 solari at the start; half the tribute, a fine instead of the Sardaukar", "For whom: those who like power and the court", "", "The Padishah Emperor rules through fear of his Sardaukar. Serve the Golden Lion throne and keep the spice flowing. Harkonnen are allies; Atreides, Fremen and Smugglers are enemies."]
 	quest.46C23584AD4D3127.title: "Oath: House Corrino"
 	quest.4758DDA3355E1CB9.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
 	quest.4758DDA3355E1CB9.title: "First Order"
@@ -200,7 +200,7 @@
 	quest.4BBDF8B95D80CDBA.title: "Survivors"
 	quest.4BE9131DD01C3873.quest_desc: ["Body control before blade skill. Then carry the blade anyway."]
 	quest.4BE9131DD01C3873.title: "The Weirding Way"
-	quest.4BEA34C5B4157D43.quest_desc: ["The Emperor demands the spice of Arrakis. Each tribute delivery resets the imperial tax to zero: go three days without tribute and the Sardaukar land. Deliver it to the Spacing Guild: in exchange, it sells its schematics. No schematic, no advanced technology. Delivered spice is consumed."]
+	quest.4BEA34C5B4157D43.quest_desc: ["The Emperor demands the spice of Arrakis. Each tribute delivery resets the imperial tax to zero: wait too long and the Sardaukar land. Your House decides the price: the Guild gives back what it does not owe, or asks for the rest. Deliver it to the Spacing Guild: in exchange, it sells its schematics. No schematic, no advanced technology. Delivered spice is consumed."]
 	quest.4BEA34C5B4157D43.title: "The Imperial Decree"
 	quest.4C0B0D9C67D8E9F0.quest_desc: ["When the worm arrives, the carryall lifts the harvester. It takes two players: one harvesting, one in the sky."]
 	quest.4C0B0D9C67D8E9F0.title: "The Carryall"
@@ -256,7 +256,7 @@
 	quest.61923CE29F455CF7.title: "Ride Shai-Hulud"
 	quest.623632696D95576A.quest_desc: ["The Baron's twisted Mentat wants an end to the smugglers who sell to the Fremen. Find their camp and cut them down."]
 	quest.623632696D95576A.title: "Piter de Vries"
-	quest.63857FF6B1E52720.quest_desc: ["Difficulty: 2 of 5, normal", "Advantages: a pistol from the start; caravans from the Emperor", "Handicaps: the Fremen, the Atreides and the Smugglers are your enemies", "For whom: fighters", "", "Baron Vladimir Harkonnen wants to retake Arrakis and its spice at any price. The Fremen will hate you (-50): their caravans will no longer come."]
+	quest.63857FF6B1E52720.quest_desc: ["Difficulty: 2 of 5, normal", "Advantages: a pistol from the start; caravans from the Emperor", "Handicaps: the Fremen, the Atreides and the Smugglers are your enemies", "Your House: iron, coal and plasteel at the start; 2 more hearts; you suffer more from heat and thirst, and the worm hears you sooner", "For whom: fighters", "", "Baron Vladimir Harkonnen wants to retake Arrakis and its spice at any price. The Fremen will hate you (-50): their caravans will no longer come."]
 	quest.63857FF6B1E52720.title: "Oath: House Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["A Reverend Mother receives you. Check this off once the team has gathered somewhere quiet to hear the task."]
 	quest.648D47A06BC0E10A.title: "The Chapter House"
@@ -310,7 +310,7 @@
 	quest.744BD355C84F3DB2.title: "Spice Trance"
 	quest.74D7E59DA7FB289E.quest_desc: ["Supreme aim: no House strong enough to refuse the Emperor. Help House Corrino reach 100 points of influence in the war."]
 	quest.74D7E59DA7FB289E.title: "The Throne Unchallenged"
-	quest.771A6DE31AE81305.quest_desc: ["Difficulty: 3 of 5, hard", "Advantages: a blade; caravans from the Fremen", "Handicaps: the Harkonnen and the Emperor hunt you, few friends", "For whom: a second game, explorers", "", "Water sellers and spice runners of the pole and the sinks, in the line of Esmar Tuek. No banner, only profit and a code. The Harkonnen and the Emperor want your heads."]
+	quest.771A6DE31AE81305.quest_desc: ["Difficulty: 3 of 5, hard", "Advantages: a blade; caravans from the Fremen", "Handicaps: the Harkonnen and the Emperor hunt you, few friends", "Your House: solari, spice and a spyglass at the start; caravans a quarter cheaper; a lighter step on the sand", "For whom: a second game, explorers", "", "Water sellers and spice runners of the pole and the sinks, in the line of Esmar Tuek. No banner, only profit and a code. The Harkonnen and the Emperor want your heads."]
 	quest.771A6DE31AE81305.title: "Oath: The Smugglers"
 	quest.778CD27F3238C65D.quest_desc: ["Carry out five orders. Your House now counts on you, and its rivals know your name."]
 	quest.778CD27F3238C65D.title: "A Trusted Hand"

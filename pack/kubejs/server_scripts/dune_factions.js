@@ -102,7 +102,7 @@ ItemEvents.rightClicked('dune:maker_hook', e => {
       let last = p.persistentData.getLong('rep_worm')
       // World time, not tickCount: tickCount restarts at 0 with the server
       let now = p.level.time
-      if (now - last > 12000 || last == 0 || last > now) { p.persistentData.putLong('rep_worm', now); addRep(p, 5, 'worm', 'fremen'); lrAdd(p, 'ver', 1) }
+      if (now - last > 12000 || last == 0 || last > now) { p.persistentData.putLong('rep_worm', now); addRep(p, 3, 'worm', 'fremen'); lrAdd(p, 'ver', 1) }
     }
   })
 })
@@ -123,9 +123,10 @@ ItemEvents.rightClicked('patchouli:guide_book', e => {
   e.cancel()
 })
 
-// Offers of each faction according to the rank of the player who brings the caravan
-function offers(f, r) {
-  const o = (bc, sid, sc, uses) => `{buy:{id:"dunemm:spice",count:${bc}},sell:{id:"${sid}",count:${sc}},maxUses:${uses},rewardExp:0b}`
+// Offers of each faction according to the rank and the House (housePrice) of the player who brings the caravan
+function offers(f, p) {
+  const r = getRep(p, f)
+  const o = (bc, sid, sc, uses) => `{buy:{id:"dunemm:spice",count:${housePrice(p, f, sid, bc)}},sell:{id:"${sid}",count:${sc}},maxUses:${uses},rewardExp:0b}`
   const list = [o(4, 'dune:solari', 10, 32), `{buy:{id:"dune:solari",count:12},sell:{id:"dunemm:spice",count:4},maxUses:32,rewardExp:0b}`]
   // Off-world imports: nothing of this grows or lies under the sand of Arrakis
   list.push(o(2, 'minecraft:andesite', 16, 32), o(3, 'create:zinc_ingot', 4, 32), o(3, 'minecraft:copper_ingot', 8, 32), o(4, 'minecraft:iron_ingot', 4, 32),
@@ -183,17 +184,19 @@ function sendCaravan(p, f) {
   const a = Math.random() * Math.PI * 2
   const x = Math.floor(p.x + Math.cos(a) * 12), z = Math.floor(p.z + Math.sin(a) * 12)
   p.server.runCommandSilent(`execute in ${p.level.dimension} positioned ${x} ${Math.floor(p.y)} ${z} positioned over motion_blocking_no_leaves run summon minecraft:wandering_trader ~ ~ ~ ` +
-    `{CustomName:'${TJ('merchant.' + f, REP[f].couleur)}',Tags:["${f}"],DespawnDelay:6000,Offers:{Recipes:[${offers(f, getRep(p, f))}]}}`)
+    `{CustomName:'${TJ('merchant.' + f, REP[f].couleur)}',Tags:["${f}"],DespawnDelay:6000,Offers:{Recipes:[${offers(f, p)}]}}`)
   p.tell(TR('caravan.approach', TR('merchant.' + f)).color(REP[f].couleur))
 }
 
-// Caravan: roughly every 10 min, near a player liked by a faction (rep >= 5)
+// Caravan: roughly every 10 min for each group of players, near one of them liked by a faction (rep >= 5)
 ServerEvents.tick(e => {
   const s = e.server
-  if (s.tickCount % 6000 != 0 || Math.random() > 0.5) return
+  if (s.tickCount % 6000 != 0) return
+  playerGroups(s.players.filter(p => !p.isSpectator()), 200).forEach(g => { if (Math.random() < 0.5) caravanFor(s, g) })
+})
+function caravanFor(s, group) {
   const choix = []
-  s.players.forEach(p => {
-    if (p.isSpectator()) return
+  group.forEach(p => {
     for (let f in REP) if (getRep(p, f) >= 5 && caravanMayCome(p, f)) choix.push([p, f])
   })
   if (choix.length == 0) return
@@ -202,7 +205,7 @@ ServerEvents.tick(e => {
   const f = liked[Math.floor(Math.random() * liked.length)][1]
   if (resultat(s, `execute as ${p.username} at @s if entity @e[tag=${f},type=minecraft:wandering_trader,distance=..150]`)) return
   sendCaravan(p, f)
-})
+}
 
 // Operators: /dune_caravan <faction> <player>, for events and tests (no rule applied)
 ServerEvents.commandRegistry(e => {
@@ -224,12 +227,12 @@ ServerEvents.commandRegistry(e => {
 // Quest progress is shared by the FTB team but rewards are claimed by each player,
 // so the starting item (don) is given here, with the oath, and never by the quest.
 const FACTIONS = {
-  fremen:    { couleur: 'gold', don: 'dune:literjon', rep: { fremen: 15, atreides: 5, harkonnen: -30, corrino: -20, smugglers: 5, bene_gesserit: 0 } },
-  atreides:  { couleur: 'green', don: 'dunemm:plasteel_sword', rep: { fremen: 5, atreides: 15, harkonnen: -30, corrino: -10, smugglers: 5, bene_gesserit: 5 } },
-  harkonnen: { couleur: 'red', don: 'dunemm:maula_pistol', rep: { fremen: -50, atreides: -30, harkonnen: 15, corrino: 5, smugglers: -10, bene_gesserit: 0 } },
-  corrino:   { couleur: 'yellow', don: 'dune:lame_sardaukar', rep: { fremen: -30, atreides: -10, harkonnen: 5, corrino: 15, smugglers: -30, bene_gesserit: 5 } },
-  smugglers: { couleur: 'dark_aqua', don: 'dune:lame_contrebande', rep: { fremen: 5, atreides: 0, harkonnen: -10, corrino: -30, smugglers: 15, bene_gesserit: 0 } },
-  bene_gesserit: { couleur: 'light_purple', don: 'dune:lame_kindjal', rep: { fremen: 5, atreides: 5, harkonnen: 0, corrino: 5, smugglers: 0, bene_gesserit: 15 } }
+  fremen:    { couleur: 'gold', don: 'dune:literjon', rep: { fremen: 5, atreides: 5, harkonnen: -30, corrino: -20, smugglers: 5, bene_gesserit: 0 } },
+  atreides:  { couleur: 'green', don: 'dunemm:plasteel_sword', rep: { fremen: 5, atreides: 5, harkonnen: -30, corrino: -10, smugglers: 5, bene_gesserit: 5 } },
+  harkonnen: { couleur: 'red', don: 'dunemm:maula_pistol', rep: { fremen: -50, atreides: -30, harkonnen: 5, corrino: 5, smugglers: -10, bene_gesserit: 0 } },
+  corrino:   { couleur: 'yellow', don: 'dune:lame_sardaukar', rep: { fremen: -30, atreides: -10, harkonnen: 5, corrino: 5, smugglers: -30, bene_gesserit: 5 } },
+  smugglers: { couleur: 'dark_aqua', don: 'dune:lame_contrebande', rep: { fremen: 5, atreides: 0, harkonnen: -10, corrino: -30, smugglers: 5, bene_gesserit: 0 } },
+  bene_gesserit: { couleur: 'light_purple', don: 'dune:lame_kindjal', rep: { fremen: 5, atreides: 5, harkonnen: 0, corrino: 5, smugglers: 0, bene_gesserit: 5 } }
 }
 // Quest ids of chapter "The oath" (c00s/o_<faction>), see tools/build_quests.py
 const QUEST_IDS = {
@@ -274,6 +277,8 @@ function serment(p, f) {
   p.tags.add('faction_' + f)
   noteOath(p)
   p.give(F.don)
+  houseKit(p)
+  houseBody(p.server, p)
   // Added, not replaced: what was earned before the oath is kept
   for (let k in F.rep) p.persistentData.putInt('rep_' + k, Math.max(-100, Math.min(100, getRep(p, k) + F.rep[k])))
   oathGrace(p)
@@ -307,30 +312,42 @@ const LR_OBJ = [
 ]
 const lrWeek = () => Math.floor(Date.now() / 604800000)
 const lrObj = () => LR_OBJ[lrWeek() % LR_OBJ.length]
+// The goal follows the average number of players of the week: 0.6 of the base alone, 1.6 from six players
+function lrGoal(s) {
+  const d = lrData(s), n = d.getInt('lr_samples')
+  const average = n > 0 ? d.getInt('lr_players') / n : 1
+  return Math.round(lrObj().but * Math.max(0.4, Math.min(1.6, 0.4 + 0.2 * average)))
+}
+ServerEvents.tick(e => {
+  if (e.server.tickCount % 1200 != 600 || e.server.players.length == 0) return
+  const d = lrData(e.server)
+  d.putInt('lr_samples', d.getInt('lr_samples') + 1)
+  d.putInt('lr_players', d.getInt('lr_players') + e.server.players.length)
+})
 
 function lrData(s) {
   const d = s.persistentData
   if (d.getInt('lr_week') != lrWeek()) {
-    d.putInt('lr_week', lrWeek()); d.putInt('lr_prog', 0); d.putBoolean('lr_done', false); d.put('lr_who', new $CompoundTag())
+    d.putInt('lr_week', lrWeek()); d.putInt('lr_prog', 0); d.putInt('lr_samples', 0); d.putInt('lr_players', 0); d.putBoolean('lr_done', false); d.put('lr_who', new $CompoundTag())
   }
   return d
 }
 const $CompoundTag = Java.loadClass('net.minecraft.nbt.CompoundTag')
 
 function lrAdd(p, obj, n) {
-  const s = p.server, d = lrData(s), o = lrObj()
+  const s = p.server, d = lrData(s), o = lrObj(), goal = lrGoal(s)
   if (o.id != obj || d.getBoolean('lr_done')) return
   const who = d.getCompound('lr_who')
   who.putInt(p.username, who.getInt(p.username) + n); d.put('lr_who', who)
-  const prog = Math.min(o.but, d.getInt('lr_prog') + n); d.putInt('lr_prog', prog)
-  if (prog % Math.max(1, Math.floor(o.but / 10)) == 0 && prog < o.but)
-    s.players.forEach(q => q.tell(TR('landsraad.progress', TR('landsraad.obj.' + o.id), prog, o.but).color('aqua')))
-  if (prog >= o.but) {
+  const prog = Math.min(goal, d.getInt('lr_prog') + n); d.putInt('lr_prog', prog)
+  if (prog % Math.max(1, Math.floor(goal / 10)) == 0 && prog < goal)
+    s.players.forEach(q => q.tell(TR('landsraad.progress', TR('landsraad.obj.' + o.id), prog, goal).color('aqua')))
+  if (prog >= goal) {
     d.putBoolean('lr_done', true)
     s.players.forEach(q => q.tell(TR('landsraad.done', TR('landsraad.obj.' + o.id)).color('gold')))
     let owed = d.getCompound('lr_owed')
     who.getAllKeys().forEach(name => {
-      const q = s.getPlayer(name)
+      const q = playerNamed(s, name)
       if (!q) { owed.putInt(name, 1); return }
       lrReward(q, o, who.getInt(name))
     })
@@ -348,7 +365,7 @@ function landsraadInfo(p) {
   const d = lrData(p.server), o = lrObj()
   const jours = Math.ceil((604800000 - Date.now() % 604800000) / 86400000)
   p.tell(TR('landsraad.header', jours).color('aqua'))
-  p.tell(TR('landsraad.status', TR('landsraad.obj.' + o.id), d.getInt('lr_prog'), o.but, d.getBoolean('lr_done') ? ' ✔' : '', d.getCompound('lr_who').getInt(p.username)).color('aqua'))
+  p.tell(TR('landsraad.status', TR('landsraad.obj.' + o.id), d.getInt('lr_prog'), lrGoal(p.server), d.getBoolean('lr_done') ? ' ✔' : '', d.getCompound('lr_who').getInt(p.username)).color('aqua'))
 }
 
 EntityEvents.death(e => {

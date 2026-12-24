@@ -30,9 +30,10 @@
    "Dificultad: 4 de 5, muy difícil",
    "Ventajas: un literjon; caravanas de los Atreides y los contrabandistas",
    "Desventajas: ningún arma al principio, los Harkonnen y el Emperador te persiguen",
+   "Tu Casa: un destiltraje completo y un martilleador al empezar; el calor, la sed y los gusanos te perdonan más que a nadie; tributo mayor, metal más caro",
    "Para quién: quienes ya conocen el modpack",
    "",
-   "El pueblo libre del desierto. Stilgar, naib del sietch Tabr, guarda el secreto del agua y de Shai-Hulud. Los fremen esperan al Lisan al-Gaib, aquel que cambiará Arrakis. Empiezas como Amigo del sietch (+15)."
+   "El pueblo libre del desierto. Stilgar, naib del sietch Tabr, guarda el secreto del agua y de Shai-Hulud. Los fremen esperan al Lisan al-Gaib, aquel que cambiará Arrakis."
   ]
  ],
  "c00s/o_atreides": [
@@ -41,6 +42,7 @@
    "Dificultad: 1 de 5, fácil",
    "Ventajas: una espada; caravanas de los Fremen, los contrabandistas y las Bene Gesserit",
    "Desventajas: los Harkonnen y el Emperador te atacan",
+   "Tu Casa: una trampa de viento y pan al empezar; soportas algo mejor el calor",
    "Para quién: una primera partida, en solitario o en grupo",
    "",
    "El duque Leto recibió Arrakis del Emperador: un regalo envenenado. Con Thufir Hawat, Gurney Halleck y Duncan Idaho, mantén Arrakeen y gánate la confianza de los fremen."
@@ -52,6 +54,7 @@
    "Dificultad: 2 de 5, normal",
    "Ventajas: una pistola desde el principio; caravanas del Emperador",
    "Desventajas: los Fremen, los Atreides y los contrabandistas son tus enemigos",
+   "Tu Casa: hierro, carbón y plastiacero al empezar; 2 corazones más; sufres más el calor y la sed, y el gusano te oye antes",
    "Para quién: combatientes",
    "",
    "El barón Vladimir Harkonnen quiere reconquistar Arrakis y su especia a cualquier precio. Los fremen te odiarán (-50): sus caravanas dejarán de venir."
@@ -63,6 +66,7 @@
    "Dificultad: 2 de 5, normal",
    "Ventajas: una hoja Sardaukar; caravanas de los Harkonnen y las Bene Gesserit",
    "Desventajas: los Atreides, los Fremen y los contrabandistas te cierran sus puertas",
+   "Tu Casa: 60 solaris al empezar; la mitad de tributo, una multa en vez de los Sardaukar",
    "Para quién: quienes aman el poder y la corte",
    "",
    "El emperador Padishah gobierna por el miedo a sus Sardaukar. Servid al trono del León Dorado y que la especia fluya. Los Harkonnen son aliados; Atreides, Fremen y Contrabandistas, enemigos."
@@ -74,6 +78,7 @@
    "Dificultad: 3 de 5, difícil",
    "Ventajas: una hoja; caravanas de los Fremen",
    "Desventajas: los Harkonnen y el Emperador te persiguen, pocos amigos",
+   "Tu Casa: solaris, especia y un catalejo al empezar; caravanas una cuarta parte más baratas; un paso más ligero en la arena",
    "Para quién: una segunda partida, exploradores",
    "",
    "Vendedores de agua y corredores de especia de los polos y las hondonadas, herederos de Esmar Tuek. Sin estandarte, solo ganancia y un código. Los Harkonnen y el Emperador quieren vuestras cabezas."
@@ -85,6 +90,7 @@
    "Dificultad: 3 de 5, difícil",
    "Ventajas: ningún enemigo; caravanas de los Fremen, los Atreides y el Emperador",
    "Desventajas: ningún aliado",
+   "Tu Casa: 2 literjons y especia al empezar; soportas el calor; los campamentos te buscan menos; 2 corazones menos",
    "Para quién: quienes evitan los combates",
    "",
    "La Hermandad lleva generaciones cultivando un linaje y ha sembrado leyendas entre el pueblo del desierto. Sin enemigos ni guerra abierta: paciencia, voz y veneno."
@@ -173,7 +179,7 @@
  "c045": "El tributo del Emperador",
  "c045/decree": [
   "El decreto imperial",
-  "El Emperador exige la especia de Arrakis. Cada entrega de tributo reinicia el impuesto imperial a cero: si pasáis tres días sin tributo, los Sardaukar desembarcan. Entregadlo al Gremio Espacial: a cambio, os vende sus esquemas. Sin esquema, no hay tecnología avanzada. La especia entregada se consume."
+  "El Emperador exige la especia de Arrakis. Cada entrega de tributo reinicia el impuesto imperial a cero: si tardáis demasiado, los Sardaukar desembarcan. Vuestra Casa decide el precio: el Gremio devuelve lo que sobra o reclama el resto. Entregadlo al Gremio Espacial: a cambio, os vende sus esquemas. Sin esquema, no hay tecnología avanzada. La especia entregada se consume."
  ],
  "c045/s_orni": [
   "Esquema: ornitóptero",

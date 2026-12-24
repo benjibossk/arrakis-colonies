@@ -30,9 +30,10 @@
    "Dificuldade: 4 de 5, muito difícil",
    "Vantagens: um literjon; caravanas dos Atreides e dos contrabandistas",
    "Desvantagens: nenhuma arma no início, os Harkonnen e o Imperador caçam você",
+   "Sua Casa: um trajestilador completo e um martelador no início; calor, sede e vermes o poupam mais que a todos; tributo maior, metal mais caro",
    "Para quem: quem já conhece o modpack",
    "",
-   "O povo livre do deserto. Stilgar, naib do Sietch Tabr, guarda o segredo da água e de Shai-Hulud. Os Fremen aguardam o Lisan al-Gaib, aquele que mudará Arrakis. Você começa como Amigo do Sietch (+15)."
+   "O povo livre do deserto. Stilgar, naib do Sietch Tabr, guarda o segredo da água e de Shai-Hulud. Os Fremen aguardam o Lisan al-Gaib, aquele que mudará Arrakis."
   ]
  ],
  "c00s/o_atreides": [
@@ -41,6 +42,7 @@
    "Dificuldade: 1 de 5, fácil",
    "Vantagens: uma espada; caravanas dos Fremen, dos contrabandistas e das Bene Gesserit",
    "Desvantagens: os Harkonnen e o Imperador atacam você",
+   "Sua Casa: uma armadilha de vento e pão no início; você suporta um pouco melhor o calor",
    "Para quem: um primeiro jogo, sozinho ou em grupo",
    "",
    "O Duque Leto recebeu Arrakis do Imperador: um presente envenenado. Com Thufir Hawat, Gurney Halleck e Duncan Idaho, defenda Arrakeen e conquiste a confiança dos Fremen."
@@ -52,6 +54,7 @@
    "Dificuldade: 2 de 5, normal",
    "Vantagens: uma pistola desde o início; caravanas do Imperador",
    "Desvantagens: Fremen, Atreides e contrabandistas são seus inimigos",
+   "Sua Casa: ferro, carvão e plastaço no início; 2 corações a mais; você sofre mais com o calor e a sede, e o verme o ouve antes",
    "Para quem: combatentes",
    "",
    "O Barão Vladimir Harkonnen quer retomar Arrakis e sua especiaria a qualquer preço. Os Fremen vão odiar você (-50): suas caravanas não virão mais."
@@ -63,6 +66,7 @@
    "Dificuldade: 2 de 5, normal",
    "Vantagens: uma lâmina Sardaukar; caravanas dos Harkonnen e das Bene Gesserit",
    "Desvantagens: Atreides, Fremen e contrabandistas fecham as portas para você",
+   "Sua Casa: 60 solaris no início; metade do tributo, uma multa em vez dos Sardaukar",
    "Para quem: quem gosta do poder e da corte",
    "",
    "O imperador Padixá governa pelo medo de seus Sardaukar. Sirvam o trono do Leão Dourado e mantenham a especiaria fluindo. Os Harkonnen são aliados; Atreides, Fremen e Contrabandistas são inimigos."
@@ -74,6 +78,7 @@
    "Dificuldade: 3 de 5, difícil",
    "Vantagens: uma lâmina; caravanas dos Fremen",
    "Desvantagens: os Harkonnen e o Imperador caçam você, poucos amigos",
+   "Sua Casa: solaris, especiaria e uma luneta no início; caravanas um quarto mais baratas; um passo mais leve na areia",
    "Para quem: um segundo jogo, exploradores",
    "",
    "Vendedores de água e corredores de especiaria dos polos e das baixadas, na linha de Esmar Tuek. Sem estandarte, só lucro e um código. Os Harkonnen e o Imperador querem suas cabeças."
@@ -85,6 +90,7 @@
    "Dificuldade: 3 de 5, difícil",
    "Vantagens: nenhum inimigo; caravanas dos Fremen, dos Atreides e do Imperador",
    "Desvantagens: nenhum aliado",
+   "Sua Casa: 2 literjons e especiaria no início; você suporta o calor; os acampamentos o procuram menos; 2 corações a menos",
    "Para quem: quem evita combates",
    "",
    "A Irmandade trabalha há gerações numa linhagem e semeou lendas entre o povo do deserto. Sem inimigos, sem guerra aberta: paciência, voz e veneno."
@@ -173,7 +179,7 @@
  "c045": "O Tributo do Imperador",
  "c045/decree": [
   "O Decreto Imperial",
-  "O Imperador exige a especiaria de Arrakis. Cada entrega de tributo zera o imposto imperial: passe três dias sem tributo e os Sardaukar desembarcam. Entregue-a à Guilda Espacial: em troca, ela vende seus esquemas. Sem esquema, sem tecnologia avançada. A especiaria entregue é consumida."
+  "O Imperador exige a especiaria de Arrakis. Cada entrega de tributo zera o imposto imperial: demore demais e os Sardaukar desembarcam. Sua Casa decide o preço: a Guilda devolve o excedente ou cobra o restante. Entregue-a à Guilda Espacial: em troca, ela vende seus esquemas. Sem esquema, sem tecnologia avançada. A especiaria entregue é consumida."
  ],
  "c045/s_orni": [
   "Esquema: Ornitóptero",

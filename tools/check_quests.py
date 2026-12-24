@@ -181,7 +181,7 @@ def check_command(command, where):
     factions = 'fremen|atreides|harkonnen|corrino|smugglers|bene_gesserit'
     if not (re.match(r'/dune_serment \{p\} (%s)$' % factions, command)
             or re.match(r'/dune_rep \{p\} -?\d+ (%s)$' % factions, command)
-            or command in ('/scoreboard players set {p} dune_tax 0', '/dune_style {p} muaddib')):
+            or command in ('/dune_decree {p}', '/dune_decree {p} export', '/dune_style {p} muaddib')):
         errors.append('%s: unexpected command %s' % (where, command))
 
 

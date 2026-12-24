@@ -61,7 +61,7 @@ function stormWarn(server, great, delay) {
 
 function stormStart(server) {
   let d = server.persistentData, great = d.getBoolean('storm_great')
-  let time = great ? STORM_GREAT_TIME : STORM_TIME
+  let time = Math.round((great ? STORM_GREAT_TIME : STORM_TIME) * difficulty(server).storm / 10) * 10
   d.putInt('storm_warn', 0)
   d.putInt('storm_left', time)
   server.runCommandSilent('weather thunder ' + time + 't')

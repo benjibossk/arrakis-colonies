@@ -30,9 +30,10 @@
    "Trudność: 4 z 5, bardzo trudna",
    "Zalety: literjon; karawany Atreidów i przemytników",
    "Wady: brak broni na początku, ścigają cię Harkonnenowie i Imperator",
+   "Twój Ród: pełny filtrfrak i dudnik na start; upał, pragnienie i czerwie oszczędzają cię najbardziej; wyższa danina, droższy metal",
    "Dla kogo: dla tych, którzy znają modpack",
    "",
-   "Wolny lud pustyni. Stilgar, naib Siczy Tabr, strzeże tajemnicy wody i Shai-Huluda. Fremeni czekają na Lisan al-Gaiba, tego, który odmieni Arrakis. Zaczynasz jako Przyjaciel Siczy (+15)."
+   "Wolny lud pustyni. Stilgar, naib Siczy Tabr, strzeże tajemnicy wody i Shai-Huluda. Fremeni czekają na Lisan al-Gaiba, tego, który odmieni Arrakis."
   ]
  ],
  "c00s/o_atreides": [
@@ -41,6 +42,7 @@
    "Trudność: 1 z 5, łatwa",
    "Zalety: miecz; karawany Fremenów, przemytników i Bene Gesserit",
    "Wady: atakują cię Harkonnenowie i Imperator",
+   "Twój Ród: chwytacz wiatru i chleb na start; nieco lepiej znosisz upał",
    "Dla kogo: na pierwszą grę, solo lub w grupie",
    "",
    "Książę Leto otrzymał Arrakis od Imperatora: zatruty dar. Z Thufirem Hawatem, Gurneyem Halleckiem i Duncanem Idaho utrzymaj Arrakeen i zdobądź zaufanie Fremenów."
@@ -52,6 +54,7 @@
    "Trudność: 2 z 5, normalna",
    "Zalety: pistolet od początku; karawany Imperatora",
    "Wady: Fremeni, Atreidzi i przemytnicy to twoi wrogowie",
+   "Twój Ród: żelazo, węgiel i plastal na start; 2 serca więcej; mocniej cierpisz od upału i pragnienia, a czerw słyszy cię wcześniej",
    "Dla kogo: dla wojowników",
    "",
    "Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremeni będą cię nienawidzić (-50): ich karawany już nie przybędą."
@@ -63,6 +66,7 @@
    "Trudność: 2 z 5, normalna",
    "Zalety: ostrze Sardaukarów; karawany Harkonnenów i Bene Gesserit",
    "Wady: Atreidzi, Fremeni i przemytnicy są dla ciebie zamknięci",
+   "Twój Ród: 60 solari na start; połowa daniny, grzywna zamiast Sardaukarów",
    "Dla kogo: dla tych, którzy lubią władzę i dwór",
    "",
    "Padyszach Imperator rządzi strachem przed sardaukarami. Służcie Tronowi Złotego Lwa i niech przyprawa płynie. Harkonnenowie to sojusznicy; Atreidzi, Fremeni i Przemytnicy to wrogowie."
@@ -74,6 +78,7 @@
    "Trudność: 3 z 5, trudna",
    "Zalety: ostrze; karawany Fremenów",
    "Wady: ścigają cię Harkonnenowie i Imperator, niewielu przyjaciół",
+   "Twój Ród: solari, przyprawa i luneta na start; karawany tańsze o jedną czwartą; lżejszy krok na piasku",
    "Dla kogo: na drugą grę, dla odkrywców",
    "",
    "Handlarze wodą i przewoźnicy przyprawy z biegunów i niecek, w tradycji Esmara Tueka. Bez sztandaru, tylko zysk i kodeks. Harkonnenowie i Imperator chcą waszych głów."
@@ -85,6 +90,7 @@
    "Trudność: 3 z 5, trudna",
    "Zalety: brak wrogów; karawany Fremenów, Atreidów i Imperatora",
    "Wady: brak sojuszników",
+   "Twój Ród: 2 literjony i przyprawa na start; dobrze znosisz upał; obozy rzadziej cię szukają; 2 serca mniej",
    "Dla kogo: dla tych, którzy unikają walki",
    "",
    "Zgromadzenie od pokoleń pracuje nad linią krwi i zasiało legendy wśród ludu pustyni. Bez wrogów i otwartej wojny: cierpliwość, głos i trucizna."
@@ -173,7 +179,7 @@
  "c045": "Danina dla Imperatora",
  "c045/decree": [
   "Dekret imperialny",
-  "Imperator żąda przyprawy z Arrakis. Każda dostawa daniny zeruje podatek imperialny: bez daniny przez trzy dni lądują Sardaukarzy. Dostarcz ją Gildii Kosmicznej: w zamian sprzedaje swoje schematy. Bez schematu nie ma zaawansowanej technologii. Dostarczona przyprawa zostaje zużyta."
+  "Imperator żąda przyprawy z Arrakis. Każda dostawa daniny zeruje podatek imperialny: gdy zwlekasz zbyt długo, lądują Sardaukarzy. Cena zależy od twojego Rodu: Gildia oddaje nadwyżkę albo żąda reszty. Dostarcz ją Gildii Kosmicznej: w zamian sprzedaje swoje schematy. Bez schematu nie ma zaawansowanej technologii. Dostarczona przyprawa zostaje zużyta."
  ],
  "c045/s_orni": [
   "Schemat: ornitopter",

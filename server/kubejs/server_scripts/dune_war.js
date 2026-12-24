@@ -178,7 +178,7 @@ function warShow(s, p) {
 PlayerEvents.loggedIn(e => {
   const p = e.player, s = e.server
   s.scheduleInTicks(160, () => {
-    if (!s.getPlayer(p.username) || !getFaction(p)) return
+    if (!playerNamed(s, p.username) || !getFaction(p)) return
     warHonour(s, p)
     warShowOrder(s, p, warGet(s))
     dvTellraw(s, p, [dvButton('war.button.map', 'aqua', '/dune_war')])

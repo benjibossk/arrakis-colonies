@@ -30,9 +30,10 @@
    "Difficulty: 4 of 5, very hard",
    "Advantages: a literjon; caravans from the Atreides and the Smugglers",
    "Handicaps: no weapon at the start, the Harkonnen and the Emperor hunt you",
+   "Your House: a full stillsuit and a thumper at the start; heat, thirst and worms spare you the most; higher tribute, metal costs more",
    "For whom: those who know the pack",
    "",
-   "The free people of the desert. Stilgar, naib of Sietch Tabr, keeps the secret of water and of Shai-Hulud. The Fremen await the Lisan al-Gaib, the one who will change Arrakis. You start as Friend of the Sietch (+15)."
+   "The free people of the desert. Stilgar, naib of Sietch Tabr, keeps the secret of water and of Shai-Hulud. The Fremen await the Lisan al-Gaib, the one who will change Arrakis."
   ]
  ],
  "c00s/o_atreides": [
@@ -41,6 +42,7 @@
    "Difficulty: 1 of 5, easy",
    "Advantages: a sword; caravans from the Fremen, the Smugglers and the Bene Gesserit",
    "Handicaps: the Harkonnen and the Emperor attack you",
+   "Your House: a windtrap and bread at the start; you bear the heat a little better",
    "For whom: a first game, alone or in a group",
    "",
    "Duke Leto received Arrakis from the Emperor: a poisoned gift. With Thufir Hawat, Gurney Halleck and Duncan Idaho, hold Arrakeen and win the trust of the Fremen."
@@ -52,6 +54,7 @@
    "Difficulty: 2 of 5, normal",
    "Advantages: a pistol from the start; caravans from the Emperor",
    "Handicaps: the Fremen, the Atreides and the Smugglers are your enemies",
+   "Your House: iron, coal and plasteel at the start; 2 more hearts; you suffer more from heat and thirst, and the worm hears you sooner",
    "For whom: fighters",
    "",
    "Baron Vladimir Harkonnen wants to retake Arrakis and its spice at any price. The Fremen will hate you (-50): their caravans will no longer come."
@@ -63,6 +66,7 @@
    "Difficulty: 2 of 5, normal",
    "Advantages: a Sardaukar blade; caravans from the Harkonnen and the Bene Gesserit",
    "Handicaps: the Atreides, the Fremen and the Smugglers are closed to you",
+   "Your House: 60 solari at the start; half the tribute, a fine instead of the Sardaukar",
    "For whom: those who like power and the court",
    "",
    "The Padishah Emperor rules through fear of his Sardaukar. Serve the Golden Lion throne and keep the spice flowing. Harkonnen are allies; Atreides, Fremen and Smugglers are enemies."
@@ -74,6 +78,7 @@
    "Difficulty: 3 of 5, hard",
    "Advantages: a blade; caravans from the Fremen",
    "Handicaps: the Harkonnen and the Emperor hunt you, few friends",
+   "Your House: solari, spice and a spyglass at the start; caravans a quarter cheaper; a lighter step on the sand",
    "For whom: a second game, explorers",
    "",
    "Water sellers and spice runners of the pole and the sinks, in the line of Esmar Tuek. No banner, only profit and a code. The Harkonnen and the Emperor want your heads."
@@ -85,6 +90,7 @@
    "Difficulty: 3 of 5, hard",
    "Advantages: no enemy; caravans from the Fremen, the Atreides and the Emperor",
    "Handicaps: no ally",
+   "Your House: 2 literjons and spice at the start; you bear the heat; camps look for you less; 2 hearts fewer",
    "For whom: those who avoid fights",
    "",
    "The Sisterhood has worked for generations on a bloodline and planted legends among the desert people. No enemies, no open war: patience, voice and poison."
@@ -173,7 +179,7 @@
  "c045": "The Emperor's Tribute",
  "c045/decree": [
   "The Imperial Decree",
-  "The Emperor demands the spice of Arrakis. Each tribute delivery resets the imperial tax to zero: go three days without tribute and the Sardaukar land. Deliver it to the Spacing Guild: in exchange, it sells its schematics. No schematic, no advanced technology. Delivered spice is consumed."
+  "The Emperor demands the spice of Arrakis. Each tribute delivery resets the imperial tax to zero: wait too long and the Sardaukar land. Your House decides the price: the Guild gives back what it does not owe, or asks for the rest. Deliver it to the Spacing Guild: in exchange, it sells its schematics. No schematic, no advanced technology. Delivered spice is consumed."
  ],
  "c045/s_orni": [
   "Schematic: Ornithopter",

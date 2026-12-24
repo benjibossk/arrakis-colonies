@@ -38,7 +38,7 @@ hash = "060751747ebc3fe2d1f0508cc645e616836173216824963b9f9f71cbd2a943e5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c045.snbt"
-hash = "ef5c7dc82ffa1e175e1ba50e1814daaf4ac5a7d72d19aedbf3204d639e90447c"
+hash = "8e5cb5f173db3354daf7558fb6527f9870ad50ef314d84bdd990ceb2045c0d4c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c05.snbt"
@@ -46,7 +46,7 @@ hash = "7615a1306a6f6ba095cfb9438ce6953b249bd8a604d5a797c6556a6655e13438"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c06.snbt"
-hash = "125687e946c9802754025eab32a4c7400e37b60c9bf25121912cb4d81030f7b2"
+hash = "a832f0520303d40d9da61f74ae7dcf9fa4d40361491240118521ba087676e37e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c07.snbt"
@@ -86,7 +86,7 @@ hash = "693f513e6f072968af9a125d7de1997860cb692a6955aa034c0c25842b65ab14"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_harkonnen.snbt"
-hash = "cde785b95d7c688207f19438b2195f94bcb34ae2aaf4f81c1d2b031ecd3ba78c"
+hash = "87793b9d6375972cd277b87520cb0295e73beb071a6b0a4e45b149747d165c4b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_smugglers.snbt"
@@ -98,47 +98,47 @@ hash = "7e8c00cecee7ddbf2bb0377737eaf65fc419bf2b94db304ec1f132483b0c2639"
 
 [[files]]
 file = "config/ftbquests/quests/lang/de_de.snbt"
-hash = "a831ce236d49eab0143820121091e6267d52428b31b37df03149b709e5c36b8b"
+hash = "a05ff310e06abafb61acc6a984b8ee4252f0c38a14fd87dc26bdee48c6acdc83"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "b04b12393fb13b2eb693295a7b43461bd1ac8ed2a9a62e98ea728fd1bd7cb982"
+hash = "e5dd3c21ffa5a4a5f3b69655cb237a5f050d537dea50a8e31202a4c1a088d834"
 
 [[files]]
 file = "config/ftbquests/quests/lang/es_es.snbt"
-hash = "b1e40179e538e0a2ea1f6002d1666429f3d5b4fbb34637bd86da1f934aeefefb"
+hash = "9b98630da6126ee0b53a8ac94c47ff8af991e65251eb3a12c90e9d0f24a82964"
 
 [[files]]
 file = "config/ftbquests/quests/lang/fr_fr.snbt"
-hash = "a46f84657683e405e4c443ddb55a5ba8570598acaf1b90a63ebea1798b7db89f"
+hash = "063906c059a8b3ac678cfb1cbab488b46531541e4421af8079903c2e6a719f94"
 
 [[files]]
 file = "config/ftbquests/quests/lang/it_it.snbt"
-hash = "4887dfc27fe1633f99be7151234d0fdc2db1bff4902a4fbaa4b24d703626aacc"
+hash = "219c3e443e3604f18421a5d44d5581af9bc675a55f93b10eb6b1a0641e248a79"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ja_jp.snbt"
-hash = "0350620f648926de70b16a232ed297b51763fe8f0917cfb51ecf3d6ad589be5b"
+hash = "f533d3a5e426953168d7ad96fc435fb049c5b3ad294cc5d44946d2e04e33ba55"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "780d1a85706d97ce60d5cae9aae31f713c2add5b7c5bac2596cbdbfcc48272fa"
+hash = "8ef62003538aa708c6010390c26e1535b7b3a56711f7fc56f58d47ccb02ffc7e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/pl_pl.snbt"
-hash = "05dd6fdfc6f67f15161fb3602422ce7a748be0028264a39279f8005d8868945a"
+hash = "8a6b9550a135753d8c1906116b76a0097bd13ea87a6760869f9677005b92c30e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/pt_br.snbt"
-hash = "145313556e4caa46bd23254964b4c5f11301dd8a5af5785d8d9d376f7f7cef9e"
+hash = "8773ed8b9b6f45f6a36e34e1ecab32a12ef8ffc8f38435331ec8c6e793d2af46"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ru_ru.snbt"
-hash = "3115a7a716158b9624a58bb562691caf7cf9df082193b0408b77a401a60fed9c"
+hash = "c31951358485791a142ed9dbbe9302884a34aa2e23e2d0451e20589f9850fc23"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn.snbt"
-hash = "07b957ea156c3e28466158684f5bbfb39a6b13404da9d9e66446f8e05681d87e"
+hash = "e3b59f8e1912a61f7ce05516f62389511c5466b4c806c4d54909ebb407de9ffd"
 
 [[files]]
 file = "config/legendarysurvivaloverhaul-common.toml"
@@ -170,47 +170,47 @@ hash = "d2d30af0495aa1ed92a7e1d35a3987642dd0a47005ca450a817eaf492af771af"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "5805b4471ecadae4884bea2d1054eb495ee748148cb61a028a29da5f5d4f1bbc"
+hash = "f3e5d6c82873e5bf5104b71adef8125f3654da5bc11f1b4c560d5058d73f2c36"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "1c9f4cf0938af0b563e8dd529e0e58bfa3ad00fe7d9441e282a8f793ce1885c1"
+hash = "8958bc2e54ae64a43886a7f27cbede3e71b0a053b86255b6ad0d76a33561e0f2"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "ab68e713be7a5d932d55d45733e6fa4d290ab537373af148111f7d16d3bc7a37"
+hash = "a57a783694cd5690dda7d35b8c85ebc3ef2bfb81370391d9eca19fe9e460ec31"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "0e377b707f155e1b4c99ef107ceaa4a0978e57a1a287dca0374adba149e27b05"
+hash = "f0cfe1493cc06280a5f4fdcccc1f7e8abfa2294ad22b10cbfa6d8eb324a88f76"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "1964d0b088305291c856a174364021643ddea3a15cb55ba307ec3d86db7f3ef4"
+hash = "5a67e699630456e5ecb4882e83962ef0ae207fb9ef617a5e81c3e3d4c0f4ee59"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "4acdd2f064f9f9a80ec6c4ab92b95b33b9ac88cccfd3ed09044bfa36da862e14"
+hash = "fd47eb797d498fdce793f11094283e4e25b70018a5a70214366bf465bd0e0a6c"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "94a4da22005e4220a57075e10938fd144b89085bbe7794b0bd03ece5d8e55a5b"
+hash = "d2f622fd95c31024caeb407fe43e1031cd5058136bef89c7a3e20f9332ef64cc"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "f51b964e1df01fdfbba2dd1203ce52893e964e9c9cae9e658a60de8c915a0059"
+hash = "eece4359ce61c5e125dfdb72a11e6606d79e0ad495f436cb07719da2c51dfc18"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "7c037543b0454942e423502eb2042c7c69a675e91bf63bd51d2d2131a13b0ab1"
+hash = "d76ea992eece56537443a0007cd6000ad55bdd000cff784d51c8073bfd5c5e46"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "f57e24503839320507327f3dad68e96972ca864052281c63563183aa52319e53"
+hash = "639d2bac8da00e6c72edf7529b6bba7e37face4b9223b6d3ee93c1bc4c9d9661"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "50614a4d25475d0cbd934144d310065205bf5059ae8562a1ffc7a02c8ceedad6"
+hash = "545bcbc06170f21178357ef1fe702666f592cac2ade71e3c4356889d3ecd0030"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/stilltent.json"
@@ -14178,15 +14178,19 @@ hash = "3614a5f08289702c8c3628736c1af9ec7918cb457343488ec07ed43ed81f0c07"
 
 [[files]]
 file = "kubejs/server_scripts/dune_camps.js"
-hash = "5404db04f1df3f140dfb2ed3b630c32978b6b5ce5e8411208dc4455f001918d6"
+hash = "4a80566059229831aa70d767fb3deeda7520e93dbf59b688db7dcd4be8b975ac"
 
 [[files]]
 file = "kubejs/server_scripts/dune_colonies.js"
 hash = "2d37405f6b0eda0d34a6f89ee94381d61683dc55168b9dc55440aa553403a330"
 
 [[files]]
+file = "kubejs/server_scripts/dune_difficulty.js"
+hash = "4b8121d8409e905c4c4d8974fe5920cf3df11f26f82c8bd12b6f9cfd44c5c652"
+
+[[files]]
 file = "kubejs/server_scripts/dune_factions.js"
-hash = "d83584faa3f94eee952bbd400eefac91bdd22e8a8e9e69f392e04061aaffd6f3"
+hash = "8e812f93a74ddb499f756aa6c4fc68b5939e9d650953bbee29e414e3c8e38c5e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_harvest.js"
@@ -14197,12 +14201,16 @@ file = "kubejs/server_scripts/dune_homeworld.js"
 hash = "18c84d154fbe03d35199d6285a71eb9581b1c78bc522ea8c62225679f5eb88fa"
 
 [[files]]
+file = "kubejs/server_scripts/dune_houses.js"
+hash = "92fdc0695e94e6f5846c3b1c5faa29c0802c70b006519506b58aafdcd2303407"
+
+[[files]]
 file = "kubejs/server_scripts/dune_immersion.js"
 hash = "6a7d9d7c43b118651893d8cd97dd6f677d6ce64c5b42da0b62608f155504ae06"
 
 [[files]]
 file = "kubejs/server_scripts/dune_imperium.js"
-hash = "ee403e4eade1f6050bb691154eb4bbfc393992799c4c68edef4a5240d9b252ea"
+hash = "c869d1d7ba6bb0bf65b9f6606d05906ff034e5d1a8e7dcc52ccd28785967436d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_landing.js"
@@ -14250,7 +14258,7 @@ hash = "3dee46b565a9a95e60d082e09ef27260bafbfa80efb41c4c682c3550e34c7781"
 
 [[files]]
 file = "kubejs/server_scripts/dune_storms.js"
-hash = "56e9b1261a42edee3531beb49372715de285300762c113256b4808e882f34499"
+hash = "ce0b9ad8af6f41ce405a2799ce89bbe6b22b1ea38c0896f588d39b4f9a2d9ddb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story.js"
@@ -14262,7 +14270,7 @@ hash = "eae2f101a88016f5b638356ff76e1b3174b497c298b803c2fa69ad4f28638777"
 
 [[files]]
 file = "kubejs/server_scripts/dune_survival.js"
-hash = "7ad7146ca61d42dd0cd103c8a52356d76458a9b4ef7fbd135c82ce183c9663a2"
+hash = "1b9f7e8f1edb1bf07704ec22a3b014d636d2308f5e2a580a97dbd5e64ed431bb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_team.js"
@@ -14286,7 +14294,7 @@ hash = "61534f949aefbfbd00fa7104d916a49fa55b9a72b6158c1131a2f3a51a48227f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_war.js"
-hash = "3957949f696057f1c4543df454f130ca08e543bf31d0106a998ef89db80c5957"
+hash = "6fc168c61b19429f95346692d8dd486b58a1257510e7087f9e9d45bb534647d1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_war_engine.js"
@@ -14298,7 +14306,7 @@ hash = "89e49c58eaccccc149a53a15e2ae7e1158dbbed121d06db429d81405c15a67cd"
 
 [[files]]
 file = "kubejs/server_scripts/main.js"
-hash = "60db86f3a7fce940cff28dc69b70dc9d59ec6185fd0c09c615f5a279e4788fde"
+hash = "00613b27516125611e15864e1880d2497c36f2efa7918646d0b61a87cb8e0456"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_armures.js"
