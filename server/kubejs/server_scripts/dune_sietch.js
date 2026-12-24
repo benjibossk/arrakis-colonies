@@ -118,7 +118,7 @@ function dressTalk(p) {
   sietchSays(p, 'fremen_naib', TR('sietch.dress_lost', String(DRESS_SHEETS), String(DRESS_SPICE)))
   lost.forEach(piece => dvTellraw(p.server, p, [dvButton('sietch.dress_button', 'gold', '/dune_dress ' + piece,
     { translate: String(Item.of(dressId(piece)).getDescriptionId()) })]))
-  return true
+  return false   // a lost piece must not silence the rest of what the naib has to say
 }
 function dressBuy(p, piece) {
   if (!dressOwed(p) || p.persistentData.getInt('war_dress') == 0) return
