@@ -16,7 +16,7 @@ import org.joml.Vector3f;
 public abstract class AbstractIKSegment extends Entity {
     // note position() is used as the end position (head) of the chain segment
     private static final EntityDataAccessor<Vector3f> DIR_VEC = SynchedEntityData.defineId(AbstractIKSegment.class, EntityDataSerializers.VECTOR3);
-    private static final EntityDataAccessor<Float> LENGTH = SynchedEntityData.defineId(AbstractIKSegment.class, EntityDataSerializers.FLOAT);
+    protected static final EntityDataAccessor<Float> LENGTH = SynchedEntityData.defineId(AbstractIKSegment.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Vector3f> VISUAL_SCALE = SynchedEntityData.defineId(AbstractIKSegment.class, EntityDataSerializers.VECTOR3);
     private static final EntityDataAccessor<Vector3f> UP_VEC = SynchedEntityData.defineId(AbstractIKSegment.class, EntityDataSerializers.VECTOR3);
     private AbstractIKController owner = null;
@@ -101,7 +101,7 @@ public abstract class AbstractIKSegment extends Entity {
     // synch data
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(LENGTH, 1.0f);
+        builder.define(LENGTH, 1.75f);
         builder.define(VISUAL_SCALE, new Vec3(1,1,1).toVector3f());
         builder.define(DIR_VEC, new Vec3(0,1,0).toVector3f());
         builder.define(UP_VEC, new Vec3(0,1,0).toVector3f());

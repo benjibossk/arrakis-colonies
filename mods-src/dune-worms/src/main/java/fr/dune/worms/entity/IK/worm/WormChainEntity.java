@@ -14,7 +14,9 @@ import fr.dune.worms.network.ShakePayload;
 import fr.dune.worms.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -39,7 +41,11 @@ import java.util.List;
 import static fr.dune.worms.helper.BiomeHelper.isDesertBiome;
 
 public class WormChainEntity extends AbstractWormController {
-    private static float SPEED_SCALE = 1.3f;
+    public static final float ADULT_SEGMENT_LENGTH = 1.75f;
+    /** Ordinal of the {@link WormSize}, or -1 until it is chosen. */
+    private static final EntityDataAccessor<Integer> SIZE = SynchedEntityData.defineId(WormChainEntity.class, EntityDataSerializers.INT);
+    // speed the distances of the hunt were tuned for
+    private static final float HUNT_SCALE = 1.3f;
     // every non-head segment gets its own gravity/ground-conforming physics point, so the body
     // can sag/conform to terrain between the head and the tail instead of just draping in a
     // straight geometric line behind wherever the head has been. Tuned per-bond (~1.75 blocks),
@@ -79,9 +85,15 @@ public class WormChainEntity extends AbstractWormController {
 
     public void initWorm() {
         if(segmentCount == 0) {
-            for(int i=0; i<10; i++) addWormSegment(0.35f*5, new Vec3(1,0,0), new Vec3(7.5*((i+2)/11f),7.5*((i+2)/11f),5));
-            for(int i=0; i<80; i++) addWormSegment(0.35f*5, new Vec3(1,0,0), new Vec3(7.5,7.5,5));
-            addHeadSegment(0.35f*5, new Vec3(1,0,0), new Vec3(7.5,7.5,5));
+            WormSize size = pickWormSize();
+            float length = ADULT_SEGMENT_LENGTH * size.scale;
+            Vec3 full = new Vec3(7.5, 7.5, 5).scale(size.scale);
+            int tail = size.segments / 9;
+            for(int i=0; i<size.segments; i++) {
+                double taper = Math.min(1, (i + 2) / (tail + 1.0));
+                addWormSegment(length, new Vec3(1,0,0), new Vec3(full.x * taper, full.y * taper, full.z));
+            }
+            addHeadSegment(length, new Vec3(1,0,0), full);
             if(aggroTargetEntity == null && thumperTarget == null) {
                 retarget(50);
             }
@@ -95,6 +107,37 @@ public class WormChainEntity extends AbstractWormController {
             }
             initControlPoints();
         }
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SIZE, -1);
+    }
+
+    /** Adult until the size is chosen. */
+    public WormSize getWormSize() {
+        int size = this.entityData.get(SIZE);
+        return size < 0 || size >= WormSize.values().length ? WormSize.ADULT : WormSize.values()[size];
+    }
+
+    /** Only before the first tick: the segments are built once. */
+    public void setWormSize(WormSize size) {
+        if (segmentCount == 0) this.entityData.set(SIZE, size.ordinal());
+    }
+
+    private WormSize pickWormSize() {
+        if (this.entityData.get(SIZE) < 0) setWormSize(WormSize.random(this.random));
+        return getWormSize();
+    }
+
+    public int totalHealth() {
+        return Math.max(3, Math.round(ServerConfigs.HEALTH.get() * getWormSize().health));
+    }
+
+    /** Chooses the size if nobody did, so that the call fits the animal. */
+    public void playSpawnSound() {
+        this.playSound(ModSounds.WORM_SPAWN.get(), 100, pickWormSize().pitch);
     }
 
     private void initControlPoints() {
@@ -152,17 +195,22 @@ public class WormChainEntity extends AbstractWormController {
         }
     }
 
+    /** Length of a leap while the worm closes in from afar. */
+    private double stride() {
+        return 20 * Math.max(1, getWormSize().scale);
+    }
+
     private void dolphinBehavior() {
         Vec3 targetedObjectPos = getTargetedObjectPos();
         if(!isChasing) {
-            Vec3 towardTarget = (targetedObjectPos.subtract(head.position())).normalize().multiply(20,0,20);
+            Vec3 towardTarget = (targetedObjectPos.subtract(head.position())).normalize().multiply(stride(),0,stride());
             goal = head.position().add(towardTarget.x, 0, towardTarget.z);
             goal = new Vec3(goal.x, targetedObjectPos.y, goal.z);
 //            System.out.println("chasing:" + goal);
             isChasing = true;
         }
-        else if(head.position().subtract(goal).horizontalDistance() <= 10) {
-            Vec3 towardTarget = (targetedObjectPos.subtract(head.position())).normalize().multiply(20,0,20);
+        else if(head.position().subtract(goal).horizontalDistance() <= stride() / 2) {
+            Vec3 towardTarget = (targetedObjectPos.subtract(head.position())).normalize().multiply(stride(),0,stride());
             goal = head.position().add(towardTarget.x, 0, towardTarget.z);
             goal = new Vec3(goal.x, targetedObjectPos.y, goal.z);
 //            System.out.println("re chasing:" + goal);
@@ -183,21 +231,25 @@ public class WormChainEntity extends AbstractWormController {
         ServerLevel level = (ServerLevel) this.level();
         if (burstTicks > 0) {
             burstTicks--;
-            SandEffects.burst(level, burstPos, 1.25f, ServerConfigs.ENABLE_BREACH_SMOKE_PARTICLES.get());
+            SandEffects.burst(level, burstPos, 1.25f * getWormSize().scale, ServerConfigs.ENABLE_BREACH_SMOKE_PARTICLES.get());
         }
         ripples.removeIf(ripple -> ripple.ticksLeft <= 0);
-        for (Ripple ripple : ripples) SandEffects.sinkHole(level, ripple.pos, ripple.ticksLeft--, 1f);
+        for (Ripple ripple : ripples) SandEffects.sinkHole(level, ripple.pos, ripple.ticksLeft--, getWormSize().scale);
         if (rippleCooldown > 0) rippleCooldown--;
     }
 
     private void VFXSFXBehavior() {
+        WormSize size = getWormSize();
+        float loudness = size.shakeRange / 100f;
         // if burrowing
         if (this.level().collidesWithSuffocatingBlock(null, head.getBoundingBox())) {
             // tremor: a short shake renewed every few ticks while the worm is under the sand
             if (this.tickCount % 4 == 0) {
                 for (ServerPlayer player : ((ServerLevel) this.level()).players()) {
                     float dist = player.distanceTo(head);
-                    if (dist <= 100) ShakePayload.send(player, 20, 0.65f * rumble(dist), false);
+                    if (dist <= size.shakeRange) {
+                        ShakePayload.send(player, 20, 0.65f * size.shake * rumble(dist * 100 / size.shakeRange), false);
+                    }
                 }
             }
             // burrowing sounds (serverside)
@@ -206,8 +258,8 @@ public class WormChainEntity extends AbstractWormController {
                 double dist = targetedObjectPos.distanceTo(head.position());
                 float intensity = rumble(dist);
                 if (soundFrequencyCount >= 10 - (intensity * 10)) {
-                    head.playSound(SoundEvents.SAND_BREAK, 80f * intensity, intensity);
-                    head.playSound(ModSounds.WORM_BURROW.get(), 80f * intensity, intensity);
+                    head.playSound(SoundEvents.SAND_BREAK, 80f * intensity * loudness, intensity * size.pitch);
+                    head.playSound(ModSounds.WORM_BURROW.get(), 80f * intensity * loudness, intensity * size.pitch);
                     soundFrequencyCount = 0;
                 } else soundFrequencyCount++;
             }
@@ -215,20 +267,22 @@ public class WormChainEntity extends AbstractWormController {
         // breaching vfx
         if(!breaching && predictBreach(this.level(), head)) {
             breaching = true;
-            Vec3 particlePos = head.position().add(head.getDirectionVector().scale(8));
+            Vec3 particlePos = head.position().add(head.getDirectionVector().scale(8 * size.scale));
             startBurst(particlePos);
-            if (!escaping) this.playSound(ModSounds.WORM_BREACH.get(), 10f, 1f);
+            if (!escaping) this.playSound(ModSounds.WORM_BREACH.get(), 10f * loudness, size.pitch);
         }
         else if(breaching && !predictBreach(this.level(), head)) {
             breaching = false;
-            Vec3 particlePos = head.position().add(head.getDirectionVector().scale(8));
+            Vec3 particlePos = head.position().add(head.getDirectionVector().scale(8 * size.scale));
             startBurst(particlePos);
-            if (!escaping) this.playSound(ModSounds.WORM_LAND.get(), 10f, 1f);
+            if (!escaping) this.playSound(ModSounds.WORM_LAND.get(), 10f * loudness, size.pitch);
         }
     }
 
     // returns
     private void wormAIBehavior() {
+        WormSize size = getWormSize();
+        double huntScale = HUNT_SCALE * size.depth;
         // retarget if target entity is gone
         if(thumperTarget == null && (aggroTargetEntity == null || aggroTargetEntity.isRemoved() || aggroTargetEntity.isDeadOrDying() || !isDesertBiome(aggroTargetEntity))) {
             retarget(50);
@@ -241,7 +295,7 @@ public class WormChainEntity extends AbstractWormController {
                 target = head.position().add(targetV);
                 return;
             }
-            if (head.position().subtract(targetedObjectPos).horizontalDistance() > 50) {
+            if (head.position().subtract(targetedObjectPos).horizontalDistance() > 2.5 * stride()) {
                 dolphinBehavior();
             }
             else isChasing = false;
@@ -249,7 +303,7 @@ public class WormChainEntity extends AbstractWormController {
             // if not chasing, assign goal accordingly
             if(!isChasing) {
                 // assign goal to aggro entity until close enough
-                if (!(stage == 0 && targetedObjectPos.distanceTo(head.position()) < 22 * SPEED_SCALE))
+                if (!(stage == 0 && targetedObjectPos.distanceTo(head.position()) < 22 * huntScale))
                     goal = targetedObjectPos;
                 else if (goal == null) goal = targetedObjectPos;
                 else if (stage == 0) sinkHole(goal);
@@ -261,7 +315,7 @@ public class WormChainEntity extends AbstractWormController {
 
             // stage 0: controlled movement
             if (stage == 0) {
-                applyAcceleration(moveTowardVec.scale(0.1 * SPEED_SCALE));
+                applyAcceleration(moveTowardVec.scale(0.1 * size.speed));
 
                 // make vulnerable to attacks again
                 vulnerable = true;
@@ -276,22 +330,22 @@ public class WormChainEntity extends AbstractWormController {
                 if (!(this.level().collidesWithSuffocatingBlock(null, head.getBoundingBox()))) {
                     if(targetedObjectPos.y - head.position().y > 30) retarget(50);
                     // gravity
-                    applyAcceleration(new Vec3(0, -0.0375, 0));
+                    applyAcceleration(new Vec3(0, -size.gravity, 0));
                     // small
                     // targeting acceleration
                     if (moveTowardVec.y < 0) moveTowardVec = new Vec3(moveTowardVec.x, 0, moveTowardVec.z);
                     if (goal.y - head.position().y < 20) applyAcceleration(moveTowardVec.scale(0.01));
                 }
                 // otherwise, must be 16 blocks away & at least 10 blocks deeper than target to lock back onto target entity
-                else if (head.position().distanceTo(goal) > 4 * SPEED_SCALE && (goal.y - head.position().y >= 20 * SPEED_SCALE))
+                else if (head.position().distanceTo(goal) > 4 * huntScale && (goal.y - head.position().y >= 20 * huntScale))
                     stage = 0;
-                else applyAcceleration(new Vec3(0, -0.02 * SPEED_SCALE, 0));
+                else applyAcceleration(new Vec3(0, -0.02 * size.speed, 0));
             }
         }
 
         // escape behavior
         if(escaping) {
-            applyAcceleration(new Vec3(0, -0.0375, 0));
+            applyAcceleration(new Vec3(0, -size.gravity, 0));
             target = head.position().add(targetV);
         }
 
@@ -438,7 +492,7 @@ public class WormChainEntity extends AbstractWormController {
     private boolean predictBreach(Level level, WormSegment head) {
         Vec3 targetedObjectPos = getTargetedObjectPos();
         if(targetedObjectPos != null && targetedObjectPos.y - head.getY() > 20) return false;
-        Vec3 futurePos = head.position().add(head.getDirectionVector().scale(10));
+        Vec3 futurePos = head.position().add(head.getDirectionVector().scale(10 * Math.max(1, getWormSize().scale)));
         BlockPos futureBPos = new BlockPos((int)futurePos.x,(int)futurePos.y,(int)futurePos.z);
         return (!level.getBlockState(futureBPos).isSuffocating(level, futureBPos) && !level.getBlockState(futureBPos).is(Blocks.CAVE_AIR));
     }
@@ -505,14 +559,15 @@ public class WormChainEntity extends AbstractWormController {
     @Override
     public void applyAcceleration(Vec3 accel) {
         super.applyAcceleration(accel);
-        if(targetV.length() > SPEED_SCALE) targetV = targetV.normalize().scale(SPEED_SCALE);
+        double topSpeed = getWormSize().speed;
+        if(targetV.length() > topSpeed) targetV = targetV.normalize().scale(topSpeed);
     }
 
     public void blastHit(int dmg) {
         if(head == null || (!mounted && !vulnerable) || escaping) return;
         vulnerable = false;
-        int totalHealth = ServerConfigs.HEALTH.get();
-        head.playSound(ModSounds.WORM_ROAR.get(), 10f, 1f);
+        int totalHealth = totalHealth();
+        head.playSound(ModSounds.WORM_ROAR.get(), 10f * getWormSize().shakeRange / 100f, getWormSize().pitch);
         if((dmgTaken < totalHealth/3 && dmgTaken+dmg >= totalHealth/3) || (dmgTaken < 2*totalHealth/3 && dmgTaken+dmg >= 2*totalHealth/3)) {
             targetV = new Vec3(targetV.x*0.075, targetV.y+1.2, targetV.z*0.075);
             mountableTimer = 240;
@@ -560,9 +615,9 @@ public class WormChainEntity extends AbstractWormController {
     private void sonicBoom() {
         if(head == null) return;
         ServerLevel level = (ServerLevel) this.level();
-        SandEffects.shockWave(level, head.position().add(0, head.getBbHeight() / 2, 0), 1f);
+        SandEffects.shockWave(level, head.position().add(0, head.getBbHeight() / 2, 0), getWormSize().scale);
         for (ServerPlayer player : level.players()) {
-            if (player.distanceTo(head) <= 100) ShakePayload.send(player, 80, 0.85f, false);
+            if (player.distanceTo(head) <= getWormSize().shakeRange) ShakePayload.send(player, 80, 0.85f * getWormSize().shake, false);
         }
     }
 
@@ -586,11 +641,16 @@ public class WormChainEntity extends AbstractWormController {
     protected void readAdditionalSaveData(CompoundTag pCompound) {
         super.readAdditionalSaveData(pCompound);
         this.removed = pCompound.getBoolean("removed");
+        // a worm saved before the sizes existed is an adult; an unknown name is drawn at random
+        WormSize size = WormSize.byName(pCompound.getString("size"));
+        if (size == null && segmentCount > 0) size = WormSize.ADULT;
+        this.entityData.set(SIZE, size == null ? -1 : size.ordinal());
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag pCompound) {
         super.addAdditionalSaveData(pCompound);
         pCompound.putBoolean("removed", removed);
+        if (this.entityData.get(SIZE) >= 0) pCompound.putString("size", getWormSize().getSerializedName());
     }
 }

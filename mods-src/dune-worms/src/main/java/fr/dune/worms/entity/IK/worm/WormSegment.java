@@ -9,7 +9,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FireworkRocketEntity;
@@ -75,8 +78,26 @@ public class WormSegment extends AbstractIKSegment implements GeoEntity {
         }
     }
 
-    protected double getDamage() { return (10.0f * ServerConfigs.DAMAGE_SCALE.get()); }
-    protected Vec3 getKB() {return new Vec3(3,2,3); }
+    /** Size compared with an adult. The segment length says it on both sides. */
+    public float getSizeFactor() {
+        return getLength() / WormChainEntity.ADULT_SEGMENT_LENGTH;
+    }
+
+    @Override
+    public EntityDimensions getDimensions(Pose pose) {
+        return super.getDimensions(pose).scale(getSizeFactor());
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (LENGTH.equals(key)) refreshDimensions();
+    }
+
+    protected double getDamage() {
+        return 10.0f * ServerConfigs.DAMAGE_SCALE.get() * (owner == null ? 1 : owner.getWormSize().damage);
+    }
+    protected Vec3 getKB() { return new Vec3(3,2,3).scale(Math.sqrt(getSizeFactor())); }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
@@ -128,7 +149,7 @@ public class WormSegment extends AbstractIKSegment implements GeoEntity {
     protected void positionRider(Entity pPassenger, Entity.MoveFunction pCallback) {
         if (this.hasPassenger(pPassenger)) {
             // 0.35 is how far a seated player's legs hang
-            double d0 = this.getY() + this.getBbHeight() * 0.75D - 0.35D + 1.75D;
+            double d0 = this.getY() + this.getBbHeight() * 0.75D - 0.35D + 1.75D * getSizeFactor();
             pCallback.accept(pPassenger, this.getX(), d0, this.getZ());
         }
     }

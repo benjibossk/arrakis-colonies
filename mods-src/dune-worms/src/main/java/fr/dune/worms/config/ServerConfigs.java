@@ -4,7 +4,10 @@ import fr.dune.worms.vehicle.VehicleMatcher;
 import fr.dune.worms.vehicle.VehicleTriggerMode;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
+import fr.dune.worms.entity.IK.worm.WormSize;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 public class ServerConfigs {
     public static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
@@ -12,6 +15,7 @@ public class ServerConfigs {
 
     public static final ModConfigSpec.ConfigValue<Integer> SPAWNWORM_WORMSIGN;
     public static final ModConfigSpec.ConfigValue<Integer> HEALTH;
+    public static final Map<WormSize, ModConfigSpec.IntValue> SIZE_WEIGHTS = new EnumMap<>(WormSize.class);
     public static final ModConfigSpec.ConfigValue<Integer> RESPAWN_DURATION;
     public static final ModConfigSpec.ConfigValue<Integer> DESPAWN_TIMER;
     public static final ModConfigSpec.ConfigValue<Double> DAMAGE_SCALE;
@@ -38,6 +42,13 @@ public class ServerConfigs {
 
     static {
         BUILDER.push("sandworm");
+
+        BUILDER.comment("Chance of each worm size, as weights: 50 is twice as likely as 25. 0 removes a size.").push("size_weights");
+        int[] weights = {25, 50, 20, 5};
+        for (WormSize size : WormSize.values()) {
+            SIZE_WEIGHTS.put(size, BUILDER.defineInRange(size.getSerializedName(), weights[size.ordinal()], 0, 10000));
+        }
+        BUILDER.pop();
 
         SPAWNWORM_WORMSIGN = BUILDER.comment("Value at which sandworm will spawn. Higher values mean the worm will take longer to spawn. Default 4000.")
                 .defineInRange("max_wormsign", 4000, 1000, 100000);

@@ -19,7 +19,7 @@ public class WormHeadSegment extends WormSegment implements GeoEntity {
     @Override
     protected double getDamage() { return super.getDamage()* ServerConfigs.HEAD_MULTIPLIER.get(); }
     @Override
-    protected Vec3 getKB() {return new Vec3(5,2,5); }
+    protected Vec3 getKB() { return new Vec3(5,2,5).scale(Math.sqrt(getSizeFactor())); }
 
     public void hitSandwormHead(Entity sourcePlayer, int dmg) {
         WormChainEntity wormChain = this.getOwner();
@@ -30,7 +30,7 @@ public class WormHeadSegment extends WormSegment implements GeoEntity {
         }
         if(sourcePlayer instanceof ServerPlayer) {
             AdvancementTriggerRegistry.FIRST_BLAST.get().trigger((ServerPlayer) sourcePlayer);
-            if (wormChain != null && wormChain.dmgTaken >= ServerConfigs.HEALTH.get()) AdvancementTriggerRegistry.SANDWORM_FLEE.get().trigger((ServerPlayer) sourcePlayer);
+            if (wormChain != null && wormChain.dmgTaken >= wormChain.totalHealth()) AdvancementTriggerRegistry.SANDWORM_FLEE.get().trigger((ServerPlayer) sourcePlayer);
         }
     }
 }

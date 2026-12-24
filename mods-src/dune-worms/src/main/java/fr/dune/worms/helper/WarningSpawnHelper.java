@@ -82,7 +82,7 @@ public class WarningSpawnHelper {
         sandWorm.moveTo(sandWormSpawnPos);
         sandWorm.setAggroTargetEntity(player);
         player.level().addFreshEntity(sandWorm);
-        sandWorm.playSound(ModSounds.WORM_SPAWN.get(), 100, 1);
+        sandWorm.playSpawnSound();
 
         LOGGER.info("Sandworm triggered by {}!", player.getDisplayName().getString());
 
@@ -109,7 +109,7 @@ public class WarningSpawnHelper {
         sandWorm.moveTo(sandWormSpawnPos);
         sandWorm.thumperTarget = pos;
         level.addFreshEntity(sandWorm);
-        sandWorm.playSound(ModSounds.WORM_SPAWN.get(), 100, 1);
+        sandWorm.playSpawnSound();
         return sandWorm;
     }
 
