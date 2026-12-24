@@ -15,7 +15,7 @@ Checked on 2026-12-22, for issue #28. Question: does anything we publish come fr
 | `arrakeen` | `tools/place_arrakeen.py` | redrawn 2026-12-24 from the films; same day: round arches, throne bay, glazed garden basins, jettied upper storeys |
 | `carthag`, `harkonnen_fort`, `harkonnen_bunker`, `harkonnen_watchtower` | `tools/place_harkonnen.py` | redrawn 2026-12-24 from the films |
 | `giedi_factory`, `giedi_arena` | `tools/place_giedi.py` | redrawn / new 2026-12-24 |
-| `caladan_keep`, `caladan_hamlet` | `tools/place_caladan.py` | redrawn 2026-12-24 from the films |
+| `caladan_keep`, `caladan_hamlet` | `tools/place_caladan.py` | redrawn 2026-12-24 from the films; same day: vaulted hearth, square piers and stone walls in the great hall of the keep |
 | `kaitain_pavilion`, `kaitain_theatre` | `tools/place_kaitain.py` | redrawn / new 2026-12-24 |
 | `salusa_parade`, `salusa_prison` | `tools/place_salusa.py` | new 2026-12-24 |
 | `wallach_school` | `tools/place_wallach.py` | new 2026-12-24 |
