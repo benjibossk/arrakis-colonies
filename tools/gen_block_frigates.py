@@ -681,6 +681,11 @@ def troop():
             for X in (7, 8): v.set(x * X, 10, z, M + 'dark_oak_slab[type=top]')
     v.lights(4, M + 'shroomlight', (-4, 0, 4), (-10, -4, 1, 6, 11)); v.lights(8, M + 'shroomlight', (-5, 5), (-11, -7, -2, 3, 8, 13)); v.lights(12, M + 'shroomlight', (-3, 3), (-6, -1, 6, 11))
     for x, z in ((6, -8), (6, 13)): v.leg(x, z, TILE, DARK[0], 1)
+    for x in (-6, 6):                                                     # mess tables, staff table
+        for z in (13, 14, 15): v.set(x, 9, z, M + 'dark_oak_slab[type=top]')
+        for z in (13, 15): v.set(x - 1 if x > 0 else x + 1, 9, z, seat('gray'))
+    for z in (12, 13): v.set(4, 13, z, M + 'dark_oak_slab[type=top]'); v.set(6, 13, z, seat('red'))
+    v.store((-7, 13, 6), (-7, 13, 7), (-7, 5, 9), (-7, 5, 10), (7, 5, 9), (7, 5, 10))
     # drives: three hexagons
     for cx, cy, r in ((.5, 6, 3.4), (-5.2, 11, 3.6), (6.2, 11, 3.6)):
         for x in range(-12, 13):
@@ -693,7 +698,129 @@ def troop():
     return v
 
 
-SHIPS = collections.OrderedDict(shuttle=shuttle, atreides=atreides, harkonnen=harkonnen, corrino=corrino, smugglers=smugglers, troop=troop)
+# ================================================================ heighliner ================================================================
+def heighliner():
+    """Heighliner: a cut of the Guild's great cylinder around one docking hall. A place, not a craft: it never flies."""
+    F, G = 8, 16; v = Ship('block_heighliner', [F, G], 34000); cy = 19
+    def oval(a, b, y0=cy):
+        """Oval tunnel along z; a and b may depend on z."""
+        def f(X, Y, Z):
+            p, q = (a(Z) if callable(a) else a), (b(Z) if callable(b) else b); u, w = (X - .5) / p, (Y - y0) / q; r = np.sqrt(u * u + w * w) + 1e-9
+            return (r - 1) * r / np.sqrt((u / p) ** 2 + (w / q) ** 2 + 1e-12)
+        return f
+    lip = lambda Z: np.maximum(0, -Z - 31); end = lambda Z: np.maximum(0, Z - 37)
+    hull = inter(oval(lambda Z: 25 - lip(Z) * .55 - end(Z) * .9, lambda Z: 21 - lip(Z) * .55 - end(Z) * .9), plane(0, -1, 0, 0), plane(0, 0, -1, 36), plane(0, 0, 1, 46))
+    hall = lambda d: oval(lambda Z: 18 - d + lip(Z) * .5, lambda Z: 16 - d + lip(Z) * .5)
+    B = (-29, 0, -37, 30, 43, 48)
+    MAIN, BAND, SEAM = TUFF, fam(C + 'polished_cut_andesite'), TBRICK
+    v.sculpt(hull, B, lambda x, y, z: MAIN, shell=.8)
+    ring = inter(grow(hull, 1), every('z', 12, 2, 1), plane(0, 0, -1, 28), plane(0, 0, 1, 40), plane(0, -1, 0, 0))
+    v.sculpt(minus(ring, grow(hull, -.3)), B, lambda x, y, z: BAND, shell=None)
+    v.sculpt(inter(hall(0), plane(0, 0, 1, 29)), (-29, 0, -36, 30, 43, 30), lambda x, y, z: (DBRICK if (z + 34) % 8 < 2 else BAND)[0], shell=.8)
+    def coat(x, y, z, out):
+        if not out: return None
+        if z >= 44: return DARK if (x / 17) ** 2 + ((y - cy) / 13) ** 2 > .8 else CTUFF if zlib.crc32(f'{x // 6},{y // 4}'.encode()) % 3 == 0 else MAIN
+        a = np.degrees(np.arctan2(y + .5 - cy, abs(x)))
+        if z <= -33: return DARK
+        if (z - 1) % 12 in (0, 1, 2): return None
+        if -4 < a < 4 or 40 < a < 44: return SEAM
+        if a > 82: return DARK
+        if zlib.crc32(f'{int(a // 12)},{x > 0},{z // 6}'.encode()) % 5 == 0: return CTUFF
+    v.paint(coat)
+    # everything over the hall floor is cleared, whatever the ground looks like where it is placed
+    inside = hall(.2)
+    for x in range(-20, 21):
+        for y in range(2, 38):
+            for z in range(-36, 28):
+                if v.get(x, y, z) is None and float(inside(np.float64(x + .5), np.float64(y + .5), np.float64(z + .5))) < 0: v.set(x, y, z, AIR)
+    # ---- docking hall ----
+    pad = lambda x, z: M + 'yellow_terracotta' if abs(x) == 10 and z % 6 < 4 and -33 < z < 19 else M + 'polished_deepslate' if x == 0 or z % 9 == 0 else D + 'industrial_iron_sheet_metal'
+    v.deck(F, pad, DBRICK[0], (-17, 17, -36, 27))
+    v.ramp(0, F, -37, 'north', 4, DARK, DARK[0], M + 'polished_blackstone_wall'); v.open = [(-26, 26, 0, 42, -50, -36)]
+    for z in range(-32, 20, 6):
+        for s in (-1, 1): v.set(s * 11, F, z, M + 'pearlescent_froglight')
+    for z in range(-30, 27, 4):                                          # lamp lines along the vault
+        for s in (-1, 1):
+            for x in (6, 15):
+                y = next(y for y in range(20, 40) if v.get(s * x, y, z) != AIR); v.set(s * x, y, z, M + 'pearlescent_froglight')
+    # ---- upper level: galleries, balcony, Navigator's chamber ----
+    CARP = lambda x, z: M + 'polished_deepslate' if (x + z) % 2 else M + 'deepslate_tiles'
+    for s in (-1, 1): v.deck(G, CARP, TBRICK[0], (17, 24, -31, 27) if s > 0 else (-24, -17, -31, 27))
+    v.deck(G, CARP, TBRICK[0], (-24, 24, 29, 43))
+    BARS = D + 'industrial_iron_bars'
+    for x in range(-17, 18):
+        for z in range(20, 28):
+            if v.get(x, G, z) == AIR and (z >= 24 or abs(x) >= 12): v.set(x, G, z, DBRICK[0] if z in (20, 24) else CARP(x, z))
+    for x in range(-17, 18):
+        z = 20 if abs(x) >= 12 else 24
+        if v.isair(x, G + 1, z): v.set(x, G + 1, z, BARS)
+    for s in (-1, 1):                                                    # two flights along the end wall
+        d = 'east' if s > 0 else 'west'
+        for i in range(8):
+            x = s * (4 + i)
+            for z in (21, 22, 23):
+                v.set(x, F + 1 + i, z, st(DARK, d))
+                if i: v.set(x, F + i, z, st(DARK, OPP[d], 'top'))
+            for z in (20, 24):
+                for y in (F + 1 + i, F + 2 + i):
+                    if v.isair(x, y, z): v.set(x, y, z, BARS if y == F + 2 + i else DBRICK[0])
+        for z in range(20, 25):                                          # closed under the steps
+            for x in range(6, 12):
+                for y in range(F + 1, x + 4):
+                    if v.isair(s * x, y, z): v.set(s * x, y, z, DBRICK[0])
+        for x in range(15, 20):                                          # balcony to gallery
+            for z in (24, 25, 26):
+                for y in (G + 1, G + 2, G + 3):
+                    if v.get(s * x, y, z) is not None: v.set(s * x, y, z, AIR)
+                v.set(s * x, G, z, CARP(x, z))
+    for x in (-1, 0, 1):                                                 # balcony to the chamber
+        for z in (27, 28, 29):
+            for y in (G + 1, G + 2, G + 3): v.set(x, y, z, AIR)
+            v.set(x, G, z, DBRICK[0])
+    for x in range(-18, 19):
+        if abs(x) > 5 and v.isair(x, F + 1, -36): v.set(x, F + 1, -36, BARS)
+    for z in (-32, -31): v.wallz(z, G, TBRICK[0], (), h=9, x1=-25, x2=-18); v.wallz(z, G, TBRICK[0], (), h=9, x1=18, x2=25)
+    v.wallz(28, G, TBRICK[0], (), h=9, x1=-25, x2=-17); v.wallz(28, G, TBRICK[0], (), h=9, x1=17, x2=25)
+    for z in range(-29, 23):                                             # bay windows over the hall, portholes to space
+        if (z + 34) % 8 < 2: continue
+        for s in (-1, 1):
+            for y in (G + 1, G + 2, G + 3):
+                for x in range(16, 20):
+                    if v.get(s * x, y, z) not in (None, AIR) and v.get(s * (x - 1), y, z) == AIR:
+                        v.set(s * x, y, z, M + 'light_gray_stained_glass')
+                        for q in range(x + 1, 20):
+                            if v.get(s * q, y, z) == BAND[0]: v.set(s * q, y, z, AIR)
+                        break
+            if (z + 34) % 8 in (4, 5): v.side_windows(G + 2, (z,), M + 'orange_stained_glass')
+    for z in range(-28, 24, 8):
+        for s in (-1, 1):
+            for k in (0, 1, 2):
+                x = next((x for x in range(24, 18, -1) if v.isair(s * x, G + 1, z + k)), None)
+                if x: v.set(s * x, G + 1, z + k, seat('orange'))
+    # the Navigator: a tank of spice gas on a plinth
+    cz = 37
+    v.sculpt(ell(.5, 23.5, cz + .5, 5.6, 6.2, 5.6), B, lambda x, y, z: (M + 'orange_stained_glass',) * 3, shell=.8)
+    v.sculpt(inter(cyl('y', .5, cz + .5, 5, G + 1, G + 4)), B, lambda x, y, z: DARK, shell=None)
+    for y in range(G + 1, G + 3): v.set(0, y, cz, M + 'shroomlight')
+    for (x, y, z) in [(0, y, cz) for y in range(18, 27)] + [(0, 26, cz - 1), (0, 27, cz), (-1, 24, cz), (1, 24, cz), (-2, 24, cz), (2, 24, cz), (-2, 23, cz), (2, 23, cz), (0, 21, cz + 1)]: v.set(x, y, z, M + ('shroomlight' if y == 18 else 'smooth_sandstone'))
+    for s in (-1, 1):
+        for z in (33, 41):
+            for y in range(G + 1, 40):
+                if v.isair(s * 8, y, z): v.set(s * 8, y, z, IRON)
+                else: break
+    v.station('Navigator', 0, G + 1, 31, 'south', 'orange'); v.station('Steersman', -4, G + 1, 31, 'south', 'black', st(DARK, 'north', 'top')); v.station('Steersman 2', 4, G + 1, 31, 'south', 'black', st(DARK, 'north', 'top'))
+    v.store(*[(s * 13, G + 1, z) for s in (-1, 1) for z in (33, 34)])
+    v.lights(G, M + 'pearlescent_froglight', (-21, 21), range(-27, 27, 6)); v.lights(G, M + 'ochre_froglight', (-14, -7, 7, 14), (31, 35, 39)); v.lights(G, M + 'pearlescent_froglight', (-9, 0, 9), (25,))
+    for z in (-33, -21, -9, 3, 15): v.set(0, F, z, M + 'pearlescent_froglight')
+    v.rooms = [('docking hall', 5, F + 1, 0), ('gallery port', -21, G + 1, 0), ('gallery starboard', 21, G + 1, 0), ('balcony', 5, G + 1, 26), ('chamber', 10, G + 1, 36)]
+    # the hall must really take a frigate
+    ship = atreides().b; miss = [k for k, t in ship.items() if t != AIR and v.get(k[0], k[1] + F + 1, k[2] - 8) not in (None, AIR)]
+    if miss: raise SystemExit(f'the Atreides frigate does not fit in the hall: {len(miss)} cells, e.g. {miss[:4]}')
+    zs = [k[2] for k, t in ship.items() if t != AIR]; print('frigate in the hall from z', min(zs) - 8, 'to', max(zs) - 8)
+    return v
+
+
+SHIPS = collections.OrderedDict(shuttle=shuttle, atreides=atreides, harkonnen=harkonnen, corrino=corrino, smugglers=smugglers, troop=troop, heighliner=heighliner)
 def main(a):
     only = plans = js = None; out = 'server/kubejs/data/dune/structure'; reps = []
     while a:
