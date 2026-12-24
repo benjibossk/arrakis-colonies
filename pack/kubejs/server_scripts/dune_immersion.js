@@ -47,6 +47,7 @@ BlockEvents.placed(e => {
   const p = e.player
   if (!p || p.isCreative() || !e.block.hasTag('c:ores')) return
   p.setStatusMessage(TR('ore_placed').color('yellow'))
+  p.server.scheduleInTicks(1, () => p.inventoryMenu.sendAllDataToRemote())   // the client thinks it used one
   e.cancel()
 })
 // Washing the gravel of a cobblestone generator, or the red sand of the dunes, gave metal without end
