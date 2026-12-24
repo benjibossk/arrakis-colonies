@@ -482,3 +482,5 @@ Without an answer, the default applies.
 | 3 | May Fremen be the hardest House, although it is the most attractive? | **Yes**, with the card saying so and Atreides recommended for a first game |
 | 4 | Remove most iron and all diamond from the Arrakis ground? | **Yes**, in new chunks, after PR 8 |
 | 5 | May a player change House once? | **Yes, once, before the end of act 1**, by an operator command; no second kit. Final afterwards |
+
+The review of 2026-12-24 in [VISION.md](VISION.md) challenges several choices of this document: the single difficulty note (section 6.1), the Bene Gesserit start (5.2), the war aim longer than the story (2.1) and the common ending of the six stories (7). Until the owner answers its proposals, the rules written here apply.

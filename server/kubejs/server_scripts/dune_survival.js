@@ -18,7 +18,11 @@ function hydrate(player, amount) {
   } catch (err) { console.warn('[dune] hydrate : ' + err); return false }
 }
 
+// Shai-Hulud lives on Arrakis only: a beach of Caladan is only a beach
+function wormWorld(player) { return String(player.level.dimension) === 'dune:arrakis' }
+
 function onSand(player) {
+  if (!wormWorld(player)) return false
   const below = player.block.down
   return SAND.includes(String(below.id)) && player.level.canSeeSky(player.block.pos)
 }
@@ -45,7 +49,7 @@ const WORM_REST = 1200 // one worm per player and per minute
 let wormPending = {} // uuid -> true while a worm is on its way or has just struck
 function callWorm(player, dist) {
   const k = String(player.uuid), server = player.server, dim = String(player.level.dimension)
-  if (wormPending[k] || awaitingOath(player) || wormSpares(player)) return
+  if (!wormWorld(player) || wormPending[k] || awaitingOath(player) || wormSpares(player)) return
   wormPending[k] = true
   player.tell(TR('surv.worm_near').color('red'))
   const rumble = v => {
@@ -177,12 +181,28 @@ function sandRhythm(p, t) {
   if (st.noise < 6) st.warned = false
 }
 
+// ---------- Shield on the sand: its hum always draws a worm, even from a player who stands still ----------
+// Counted in seconds with the shield switched on, on sand under the sky. Off, or on rock, it fades twice as fast.
+const HUM_WARN = 15
+const HUM_CALL = 30
+let hum = {} // uuid -> seconds
+function shieldHum(p) {
+  const k = String(p.uuid), was = hum[k] || 0
+  if (wormPending[k] || awaitingOath(p) || wormSpares(p)) { hum[k] = 0; return }
+  if (!onSand(p) || !BOUCLIER.isOn(p)) { hum[k] = Math.max(0, was - 2); return }
+  hum[k] = was + 1
+  if (hum[k] === HUM_WARN) p.tell(TR('surv.shield_vibrates').color('red'))
+  if (hum[k] >= HUM_CALL) { hum[k] = 0; callWorm(p, 45) }
+}
+
 let drumCd = {} // uuid -> tick of the last call by drum sand
 ServerEvents.tick(e => {
   const t = e.server.tickCount
   // Every second: drum sand and soft sand underfoot
   if (t % 20 == 0) e.server.players.forEach(p => {
-    if (p.isSpectator() || p.isCreative() || p.vehicle) return
+    if (p.isSpectator() || p.isCreative()) return
+    shieldHum(p)
+    if (p.vehicle) return
     sandRhythm(p, t)
     const id = String(p.block.down.id)
     if (id == 'dune:soft_sand') {
@@ -205,12 +225,6 @@ ServerEvents.tick(e => {
     // Full stillsuit (dunemm or Fremen): recycles body water
     const suit = ['head', 'chest', 'legs', 'feet'].every(s => isStillsuit(p, s))
     if (suit) hydrate(p, 1)
-
-    // Shield switched on (worn in its slot) on sand: the worm goes mad (about a 1 in 5 chance every 20 s)
-    if (BOUCLIER.isOn(p) && onSand(p) && !wormPending[String(p.uuid)] && Math.random() < 0.2) {
-      p.tell(TR('surv.shield_vibrates').color('red'))
-      callWorm(p, 45)
-    }
 
     // The desert shifts: patches of drum sand or soft sand near players
     if (onSand(p) && Math.random() < 1 / 12) {
