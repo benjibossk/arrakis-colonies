@@ -70,7 +70,9 @@ public class WormSegment extends AbstractIKSegment implements GeoEntity {
                 if (target.getVehicle() instanceof WormSegment) continue;
                 if (target.hurtTime == 0) {
                     Vec3 vec3 = (target.position().subtract(this.position())).normalize();
-                    target.hurt(dmgSource, (float) getDamage());
+                    // No push without a wound: hurtTime stays at 0 for a target that cannot be hurt (creative, just respawned,
+                    // hit stopped by a shield), so each segment would push it again every tick until its speed hangs the server.
+                    if (!target.hurt(dmgSource, (float) getDamage())) continue;
                     Vec3 knockback = getKB();
                     target.addDeltaMovement(new Vec3(vec3.x * knockback.x, vec3.y * knockback.y, vec3.z * knockback.z));
                 }
