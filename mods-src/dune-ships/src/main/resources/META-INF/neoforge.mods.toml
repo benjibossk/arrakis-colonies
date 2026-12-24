@@ -1,0 +1,30 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "GPL-3.0 and CC-BY-SA-4.0"
+issueTrackerURL = "https://github.com/benjibossk/arrakis-colonies/issues"
+
+[[mods]]
+modId = "dune_ships"
+version = "1.0.0"
+authors = "Arrakis Colonies team"
+credits = "Arrakis Colonies contributors. Unofficial fan project; Dune names belong to their owners. Moving blocks by Sable (ryanhcode and contributors)."
+displayURL = "https://github.com/benjibossk/arrakis-colonies"
+displayName = "Dune - Ships"
+description = "Block-built ships that fly on suspensors, with a deck to walk on, for Arrakis Colonies."
+
+[[mixins]]
+config = "dune_ships.mixins.json"
+
+[[dependencies.dune_ships]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.dune_ships]]
+modId = "sable"
+type = "required"
+versionRange = "[2.0.6,)"
+ordering = "AFTER"
+side = "BOTH"

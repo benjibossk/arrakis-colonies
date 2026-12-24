@@ -23,6 +23,42 @@ ServerEvents.recipes(e => {
   e.remove({ id: 'dune_vehicles:ornithopter' })
   e.shaped('dune_vehicles:ornithopter', ['MPM', 'SES', 'PIP'], { M: 'minecraft:phantom_membrane', P: 'dune:plasteel_sheet', S: 'create:brass_ingot',
     E: 'create:precision_mechanism', I: 'dune:schematic_ornithopter' }).keepIngredient('dune:schematic_ornithopter')
+  // block-built ships (mods-src/dune-ships): a kit unfolds into the ship; the shield is its Holtzman lift
+  if (Platform.isLoaded('dune_ships')) {
+    let shipParts = { P: 'dune:plasteel_sheet', H: 'dune:holtzman_shield', O: 'dune_vehicles:ornithopter', U: 'dune_vehicles:buggy',
+      E: 'create:precision_mechanism', B: 'minecraft:iron_block' }
+    let shipKit = (ship, plan, pattern) => {
+      let keys = { I: plan }
+      for (let part in shipParts) if (pattern.join('').indexOf(part) >= 0) keys[part] = shipParts[part]
+      e.shaped(Item.of('dune_ships:ship_kit[dune_ships:ship="dune_ships:' + ship + '"]'), pattern, keys).keepIngredient(plan).id('dune:ship_kit_' + ship)
+    }
+    shipKit('crawler', 'dune:schematic_harvester', ['PPP', 'UHE', 'BIB'])
+    shipKit('scout', 'dune:schematic_ornithopter', [' P ', 'EOH', 'PIP'])
+    shipKit('assault', 'dune:schematic_ornithopter', ['PHP', 'EOE', 'BIB'])
+    shipKit('transport', 'dune:schematic_ornithopter', ['PHP', 'OEO', 'BIB'])
+    shipKit('carryall', 'dune:schematic_carryall', ['HPH', 'OEO', 'BIB'])
+    shipKit('harvester', 'dune:schematic_harvester', ['HBH', 'UEU', 'BIB'])
+    shipKit('shuttle', 'dune:schematic_guild', ['PHP', 'EOE', 'PIP'])
+    shipParts.Q = 'dunemm:plasteel_block'
+    shipKit('escape_pod', 'dune:schematic_guild', ['P P', 'PEP', 'HIP'])
+    shipKit('manta', 'dune:schematic_ornithopter', ['QHQ', 'OEO', 'BIB'])
+    shipKit('worm_tractor', 'dune:schematic_harvester', ['QHQ', 'UEU', 'BIB'])
+    shipKit('troop_transport', 'dune:schematic_guild', ['QHQ', 'OEO', 'BIB'])
+    // ships of a House: the mod gives a result only to those sworn to it, and keeps the plan in the grid
+    let houseKit = (ship, flag, plan, pattern) => {
+      let keys = { I: { item: plan }, F: { item: 'dune:etendard_' + flag } }
+      for (let part in shipParts) if (pattern.join('').indexOf(part) >= 0) keys[part] = { item: shipParts[part] }
+      e.custom({ type: 'dune_ships:house_kit', pattern: pattern, key: keys, keep: { item: plan },
+        result: { id: 'dune_ships:ship_kit', count: 1, components: { 'dune_ships:ship': 'dune_ships:' + ship } } }).id('dune:ship_kit_' + ship)
+    }
+    houseKit('frigate_atreides', 'atreides', 'dune:schematic_guild', ['HFH', 'OQO', 'QIQ'])
+    houseKit('frigate_harkonnen', 'harkonnen', 'dune:schematic_guild', ['HFH', 'OQO', 'QIQ'])
+    houseKit('frigate_corrino', 'corrino', 'dune:schematic_guild', ['HFH', 'OQO', 'QIQ'])
+    houseKit('frigate_smugglers', 'contrebande', 'dune:schematic_guild', ['HFH', 'OPO', 'QIQ'])
+    houseKit('fremen_transport', 'fremen', 'dune:schematic_ornithopter', ['QFQ', 'OHO', 'BIB'])
+    houseKit('harkonnen_transport', 'harkonnen', 'dune:schematic_ornithopter', ['QFQ', 'OHO', 'BIB'])
+    houseKit('irulan_ship', 'corrino', 'dune:schematic_guild', ['PFP', 'OHO', 'QIQ'])
+  }
   // thumper: we use the functional block dune_worms:thumper (the mod's recipe)
   e.shaped('dune:windtrap', ['PBP', 'PTP', 'PSP'], { P: 'minecraft:copper_ingot', B: 'minecraft:iron_ingot', T: 'minecraft:bucket', S: 'minecraft:iron_ingot' })
   e.shaped('dune:maker_hook', ['  P', ' S ', 'S  '], { P: 'dunemm:wormteeth', S: 'minecraft:stick' })

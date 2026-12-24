@@ -8,6 +8,10 @@ Everything is painted on a `Canvas` that stores a material and a tone (0 dark ..
 A shape gets a lit top edge, a shaded bottom edge and a dark contact line on what lies under it, so
 plates read as volumes. Ramps are resolved to colours at the very end.
 
+What a player wears is NOT drawn here: tools/tenues_joueur.py cuts it out of the NPC outfit and dune-pillards draws it
+in volume. The worn layers below are only the fallback of a client that cannot read that outfit; icons that would
+not match the outfit are taken from it (tenues_joueur.ICONES).
+
 Usage:  python tools/armures_dune.py [--preview FILE] [--icons FILE]
 """
 import argparse
@@ -16,8 +20,11 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+import tenues_joueur
+
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'server/kubejs/assets/dune/textures'
+RELIEF = ROOT / 'mods-src/dune-pillards/src/main/resources/assets/dune_pillards'
 
 # Five tones per material, dark to light. plate: armour, cloth: fabric, trim: metal, accent: faction colour.
 COMMON = {'glass': ((9, 11, 13), (20, 25, 29), (38, 48, 54), (80, 102, 110), (160, 190, 196))}
@@ -42,6 +49,13 @@ PAL = {
         'cloth': ((96, 73, 46), (130, 101, 65), (164, 132, 89), (193, 163, 117), (218, 194, 152)),
         'trim': ((22, 21, 21), (36, 35, 35), (54, 52, 51), (74, 72, 70), (98, 96, 92)),
         'accent': ((60, 76, 82), (84, 104, 110), (112, 136, 142), (144, 168, 172), (182, 202, 204))},
+    'fremen_war': {                                        # off-world war dress: steel, charcoal suit, black cowl, waxed olive
+        'plate': ((33, 35, 38), (52, 55, 59), (75, 79, 84), (102, 107, 113), (146, 152, 158)),
+        'cloth': ((18, 19, 21), (28, 29, 32), (41, 43, 47), (57, 60, 64), (76, 79, 84)),
+        'trim': ((12, 12, 14), (21, 21, 24), (32, 32, 36), (45, 45, 50), (62, 62, 67)),
+        'accent': ((44, 43, 25), (66, 63, 37), (89, 85, 52), (112, 106, 68), (138, 131, 90)),
+        'tube': ((74, 70, 59), (103, 98, 84), (133, 126, 110), (158, 151, 133), (184, 177, 158)),
+        'strap': ((40, 27, 18), (62, 43, 29), (86, 61, 42), (110, 80, 57), (136, 103, 76))},
     'smugglers': {
         'plate': ((50, 35, 24), (79, 56, 38), (111, 81, 55), (143, 109, 76), (174, 140, 102)),
         'cloth': ((46, 42, 36), (68, 62, 53), (92, 85, 72), (118, 110, 94), (146, 137, 118)),
@@ -227,6 +241,16 @@ def helmet(fac):
         b.poly([(1, 3), (15, 3), (14, 16), (9, 14), (3, 16)], 'cloth', 2)
         b.tint(3, 4, 16, 16, -1, 4, 'x')
         O.flanks(lambda c: (c.poly([(0, 4), (7, 4), (4, 15), (0, 16)], 'cloth', 2), c.tint(2, 5, 8, 16, -1, 3, 'x')))
+    elif fac == 'fremen_war':                              # round steel bowl, short peak, black cowl, open face
+        a.rect(0, 0, 64, 16, 'trim', 2), top.rect(0, 0, 16, 16, 'plate', 2, 0)
+        a.tint(0, 9, 64, 16, -1, 3)
+        H.on('front').cut(2, 6, 14, 12)
+        o = O.on('all')
+        o.rect(0, 0, 64, 6, 'plate', 2), o.rect(0, 0, 64, 2, 'plate', 3, 0, 0), o.rect(0, 5, 64, 6, 'plate', 1, 0, 0)
+        O.on('front').rect(1, 4, 15, 6, 'plate', 4), O.on('front').rect(0, 13, 16, 16, 'trim', 3)
+        O.on('back').rect(1, 5, 15, 8, 'plate', 2)
+        O.t.rect(0, 0, 16, 16, 'plate', 2, 0), O.t.oval(2, 2, 14, 14, 'plate', 3, 0, 0), O.t.oval(5, 5, 11, 11, 'plate', 4, 0, 0)
+        O.flanks(lambda c: c.rect(5, 6, 12, 16, 'trim', 2))
     elif fac == 'smugglers':                               # hood, two round goggles, gas mask
         a.rect(0, 0, 64, 16, 'cloth', 2)
         top.rect(0, 0, 16, 16, 'cloth', 3, 0)
@@ -465,6 +489,32 @@ def chest(fac):
         a.rect(0, 18, 32, 20, 'trim', 2), a.rect(0, 20, 32, 24, 'trim', 1)
         A.on('right').line([(3, 13), (3, 18)], 'accent', 2)
         A.t.rect(0, 0, 8, 8, 'cloth', 3), A.t.tint(2, 0, 8, 8, -1, 3, 'x')
+    elif fac == 'fremen_war':                              # smooth breastplate over a charcoal suit, light tubes, pack
+        b.rect(0, 0, 48, 24, 'cloth', 2), a.rect(0, 0, 32, 24, 'cloth', 2)
+        B.t.rect(0, 0, 16, 8, 'accent', 2), B.t.rect(4, 1, 12, 7, 'trim', 1)
+        f = B.on('front')
+        for y in (3, 5, 7):                                # tube bundles at the shoulder gussets
+            f.line([(0, y + 1), (3, y - 1)], 'tube', 3, True)
+        f.poly([(3, 2), (13, 2), (14, 6), (13, 13), (3, 13), (2, 6)], 'plate', 2), f.rect(5, 4, 11, 11, 'plate', 3, 1, 0)
+        f.rect(3, 13, 13, 16, 'plate', 2), f.rect(3, 16, 13, 18, 'plate', 1)
+        f.rect(3, 0, 5, 18, 'strap', 2), f.rect(11, 0, 13, 18, 'strap', 2)
+        f.poly([(5, 0), (12, 0), (11, 6), (7, 7)], 'trim', 3)
+        f.rect(0, 18, 16, 21, 'trim', 1), f.rect(7, 18, 9, 21, 'plate', 4), f.rect(1, 18, 6, 23, 'strap', 2, 1, 1, True)
+        k = B.on('back')
+        k.rect(1, 2, 15, 18, 'accent', 1), k.rect(3, 7, 13, 16, 'cloth', 4), k.rect(1, 1, 15, 4, 'cloth', 3)
+        k.rect(4, 1, 6, 18, 'strap', 2, 1, 1, True), k.rect(0, 18, 16, 21, 'trim', 1)
+
+        def waist(c):
+            for x in (1, 3, 5):
+                c.rect(x, 9, x + 1, 17, 'tube', 2)
+            c.rect(0, 18, 8, 21, 'trim', 1), c.rect(2, 17, 6, 21, 'plate', 2)
+        B.flanks(waist)
+        a = A.on('all')
+        a.rect(0, 0, 32, 7, 'accent', 2), a.tint(1, 1, 32, 7, -1, 6, 'x'), a.rect(0, 16, 32, 19, 'cloth', 4), a.rect(0, 19, 32, 24, 'trim', 1)
+        A.on('right').oval(1, 6, 7, 12, 'plate', 4)
+        for face in ('front', 'back'):
+            A.on(face).rect(2, 9, 3, 16, 'tube', 3), A.on(face).rect(5, 9, 6, 16, 'tube', 3)
+        A.t.rect(0, 0, 8, 8, 'accent', 3)
     elif fac == 'smugglers':                               # leather jerkin, scarf on one shoulder
         b.rect(0, 0, 48, 24, 'plate', 2), a.rect(0, 0, 32, 24, 'cloth', 2)
         B.t.rect(0, 0, 16, 8, 'accent', 2), B.t.rect(4, 2, 12, 7, 'cloth', 1)
@@ -512,11 +562,11 @@ def chest(fac):
 def boots(fac):
     L = Part('leg')
     a = L.on('all')
-    mat, y0 = {'atreides': ('plate', 15), 'harkonnen': ('plate', 12), 'corrino': ('plate', 14), 'fremen': ('plate', 13),
+    mat, y0 = {'atreides': ('plate', 15), 'harkonnen': ('plate', 12), 'corrino': ('plate', 14), 'fremen': ('plate', 13), 'fremen_war': ('trim', 14),
                'smugglers': ('plate', 12), 'bene_gesserit': ('plate', 18)}[fac]
     a.rect(0, y0, 32, 24, mat, 2)
     a.rect(0, 22, 32, 24, 'glass' if fac != 'fremen' else 'trim', 1)
-    a.rect(0, y0, 32, y0 + 2, {'atreides': 'plate', 'corrino': 'cloth', 'fremen': 'cloth'}.get(fac, 'plate'), 3)
+    a.rect(0, y0, 32, y0 + 2, {'atreides': 'plate', 'corrino': 'cloth', 'fremen': 'cloth', 'fremen_war': 'cloth'}.get(fac, 'plate'), 3)
     f = L.on('front')
     if fac == 'atreides':
         f.rect(0, 17, 8, 19, 'trim', 2), f.rect(1, 19, 7, 22, 'plate', 4)
@@ -534,6 +584,8 @@ def boots(fac):
         for y in (16, 18, 20):                             # soft pleated leather
             a.line([(0, y), (31, y)], 'plate', 1)
         f.line([(1, 16), (6, 20)], 'cloth', 1), f.line([(6, 16), (1, 20)], 'cloth', 1)
+    elif fac == 'fremen_war':
+        f.rect(1, 20, 7, 22, 'plate', 2), a.line([(0, 18), (31, 18)], 'trim', 3)
     elif fac == 'smugglers':
         f.rect(3, 14, 5, 22, 'plate', 0, 0)
         for y in (14, 16, 18, 20):
@@ -579,6 +631,14 @@ def leggings(fac):
         c.line([(3, 0), (3, 20)], 'accent', 2), c.rect(1, 5, 7, 9, 'trim', 2)
         B.on('front').rect(6, 17, 10, 21, 'accent', 3)
         L.on('back').rect(1, 2, 7, 8, 'plate', 3)
+    elif fac == 'fremen_war':
+        c = L.on('front')
+        c.rect(2, 1, 3, 9, 'tube', 3), c.rect(5, 1, 6, 9, 'tube', 3), c.poly([(1, 10), (7, 10), (6, 15), (2, 15)], 'plate', 3)
+        c = L.on('right')
+        c.poly([(0, 0), (8, 0), (7, 5), (1, 5)], 'accent', 2)
+        for x in (1, 3, 5):
+            c.rect(x, 6, x + 1, 14, 'tube', 2)
+        B.on('all').rect(0, 17, 48, 20, 'trim', 1), B.on('front').rect(6, 17, 10, 20, 'plate', 4)
     elif fac == 'smugglers':
         L.on('all').tint(0, 3, 32, 21, -1, 5)
         L.on('right').rect(1, 5, 7, 12, 'plate', 2), L.on('right').rect(1, 5, 7, 7, 'plate', 3)
@@ -648,6 +708,13 @@ def ic_helmet(c, fac):
         c.poly([(12, 18), (20, 18), (22, 27), (18, 30), (14, 30), (10, 27)], 'plate', 3)
         c.oval(13, 22, 19, 28, 'trim', 2), c.rect(14, 24, 18, 25, 'trim', 0, 0), c.rect(14, 26, 18, 27, 'trim', 0, 0)
         c.line([(17, 19), (22, 21), (26, 19)], 'accent', 3), c.line([(17, 20), (22, 22), (26, 20)], 'accent', 1)
+    elif fac == 'fremen_war':                              # tall round bowl, thin polished edge, cowl round an open face
+        c.poly([(6, 14), (26, 14), (27, 25), (23, 30), (9, 30), (5, 25)], 'trim', 3)
+        c.poly([(10, 16), (22, 16), (22, 23), (19, 25), (13, 25), (10, 23)], 'trim', 0, 0)
+        c.line([(7, 26), (16, 28), (25, 26)], 'trim', 1)
+        c.poly([(16, 1), (21, 2), (25, 5), (27, 9), (28, 16), (4, 16), (5, 9), (7, 5), (11, 2)], 'plate', 2)
+        c.poly([(11, 3), (17, 3), (13, 7), (9, 13), (7, 13), (8, 7)], 'plate', 3, 0, 0), c.line([(9, 9), (12, 5)], 'plate', 4)
+        c.line([(4, 15), (27, 15)], 'plate', 1), c.rect(8, 14, 24, 16, 'plate', 4)
     elif fac == 'smugglers':
         c.poly([(15, 1), (20, 3), (26, 10), (28, 20), (30, 30), (2, 30), (4, 20), (6, 10), (11, 3)], 'cloth', 2)
         c.line([(9, 7), (6, 17), (5, 28)], 'cloth', 1), c.line([(23, 8), (26, 18), (27, 28)], 'cloth', 1)
@@ -719,6 +786,13 @@ def ic_chest(c, fac):
         c.line([(9, 10), (7, 29)], 'cloth', 1, True), c.line([(5, 11), (4, 19)], 'cloth', 1, True)
         c.poly([(8, 3), (16, 6), (24, 3), (26, 7), (16, 11), (6, 7)], 'cloth', 2), c.line([(8, 6), (16, 9), (23, 6)], 'cloth', 1)
         c.line([(18, 10), (13, 14), (13, 22)], 'accent', 3)
+    elif fac == 'fremen_war':
+        c.poly([(8, 5), (24, 5), (23, 28), (9, 28)], 'cloth', 2)
+        c.poly([(3, 9), (9, 6), (10, 14), (2, 15)], 'accent', 3, 1, 1, True), c.poly([(2, 15), (8, 14), (8, 23), (3, 23)], 'cloth', 2, 1, 1, True)
+        c.rect(3, 16, 4, 22, 'tube', 3, 1, 1, True), c.rect(6, 16, 7, 22, 'tube', 3, 1, 1, True)
+        c.poly([(10, 7), (22, 7), (23, 12), (21, 19), (11, 19), (9, 12)], 'plate', 3), c.rect(11, 19, 21, 23, 'plate', 2)
+        c.rect(11, 5, 13, 23, 'strap', 2, 1, 1, True), c.poly([(12, 4), (20, 4), (18, 11), (14, 11)], 'trim', 2)
+        c.rect(9, 23, 23, 26, 'trim', 1), c.rect(14, 23, 18, 26, 'plate', 4)
     elif fac == 'smugglers':
         c.poly([(3, 9), (9, 7), (9, 22), (4, 24), (1, 17)], 'cloth', 2, 1, 1, True), c.tint(1, 12, 9, 24, -1, 3, 'y', True)
         c.poly([(8, 5), (24, 5), (24, 20), (25, 30), (7, 30), (8, 20)], 'plate', 2)
@@ -779,6 +853,10 @@ def ic_leggings(c, fac):
         c.rect(8, 17, 14, 22, 'trim', 3, 1, 1, True), c.rect(9, 24, 13, 29, 'plate', 3, 1, 1, True)
         c.line([(6, 7), (6, 20), (8, 29)], 'accent', 3, True), c.rect(4, 11, 8, 15, 'trim', 2, 1, 1, True)
         c.rect(7, 3, 25, 6, 'trim', 1), c.rect(14, 2, 18, 7, 'accent', 3)
+    elif fac == 'fremen_war':
+        c.rect(9, 7, 10, 16, 'tube', 3, 1, 1, True), c.rect(12, 7, 13, 16, 'tube', 3, 1, 1, True)
+        c.poly([(8, 17), (14, 17), (13, 23), (9, 23)], 'plate', 3, 1, 1, True), c.poly([(5, 6), (8, 6), (8, 13), (5, 14)], 'accent', 3, 1, 1, True)
+        c.rect(7, 3, 25, 6, 'trim', 1), c.rect(14, 2, 18, 7, 'plate', 4)
     else:
         c.line([(10, 7), (9, 19)], 'cloth', 1, True), c.line([(9, 21), (13, 20)], 'cloth', 1, True)
         c.rect(8, 20, 14, 26, 'plate', 2, 1, 1, True), c.dots([(8, 20), (13, 20), (8, 25), (13, 25)], 'trim', 4, True)
@@ -790,8 +868,8 @@ def ic_leggings(c, fac):
 def ic_boot(c, fac, x, y):
     """One boot, toe to the left; the pair is drawn far one first."""
     p = lambda *q: [(a + x, b + y) for a, b in q]
-    top = {'harkonnen': 0, 'fremen': 1, 'smugglers': 0, 'corrino': 3, 'atreides': 6, 'bene_gesserit': 8}[fac]
-    c.poly(p((6, top), (14, top), (14, 21), (1, 21), (1, 17), (6, 13)), 'cloth' if fac == 'corrino' else 'plate', 2)
+    top = {'harkonnen': 0, 'fremen': 1, 'fremen_war': 3, 'smugglers': 0, 'corrino': 3, 'atreides': 6, 'bene_gesserit': 8}[fac]
+    c.poly(p((6, top), (14, top), (14, 21), (1, 21), (1, 17), (6, 13)), 'cloth' if fac in ('corrino', 'fremen_war') else 'plate', 2)
     R = lambda x0, y0, x1, y1, *a: c.rect(x0 + x, y0 + y, x1 + x, y1 + y, *a)
     if fac == 'atreides':
         R(5, 6, 15, 10, 'plate', 3), R(5, 11, 15, 14, 'trim', 2), R(9, 11, 12, 14, 'accent', 3)
@@ -808,6 +886,8 @@ def ic_boot(c, fac, x, y):
             c.line(p((6, q + 1), (13, q)), 'plate', 0), c.line(p((6, q + 2), (13, q + 1)), 'plate', 3)
         c.poly(p((5, 1), (15, 0), (15, 5), (5, 5)), 'cloth', 2), c.line(p((6, 7), (13, 12)), 'cloth', 2), c.line(p((13, 7), (6, 12)), 'cloth', 2)
         c.line(p((2, 17), (7, 16)), 'plate', 3)
+    elif fac == 'fremen_war':
+        R(5, 3, 15, 6, 'cloth', 4), R(6, 10, 14, 11, 'cloth', 4), c.poly(p((1, 17), (5, 14), (7, 16), (7, 20), (1, 20)), 'plate', 2)
     elif fac == 'smugglers':
         R(5, 0, 15, 3, 'plate', 3), R(5, 4, 15, 5, 'trim', 3)
         for q in range(6, 15, 2):
@@ -917,7 +997,7 @@ def main():
             sheet.alpha_composite(figure(l1, l2, .55), (i * 240, 5))
             sheet.alpha_composite(figure(l1, l2, .55 + math.pi), (i * 240, 340))
         for j, piece in enumerate(PIECES):
-            im = icon(fac, piece)
+            im = tenues_joueur.icone(RELIEF, fac, piece) if piece in tenues_joueur.ICONES.get(fac, ()) else icon(fac, piece)
             im.save(ASSETS / f'item/{fac}_{piece}.png')
             slots.alpha_composite(im.resize((128, 128), Image.NEAREST), (i * 180 + 4, j * 140 + 4))
             slots.alpha_composite(im, (i * 180 + 138, j * 140 + 50))

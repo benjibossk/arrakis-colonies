@@ -171,7 +171,7 @@ def soldat_co(r, p, tir=False):
     m = 'ivoire2' if tir else 'ivoire'
     casque_s(r, m); torse_s(r, m); dos_s(r, m); bras_s(r, m); jambes_s(r, m); pans_s(r, m, 'cuir')
     for i in range(3): r.b('head', -4.2+i*1.5, -10.1, -5.3, .8, 3.4, .9, 'vif', (0, 0, 10)); r.b('right_arm', -4.4+i*1.5, -3.7, -3.7, .7, 2.6, .8, 'vif', (0, 0, 8))
-    if not tir: r.b('body', -4.9, 9.8, 4.6, 9.8, 9, .8, 'k_pourpre', anim='cape', force=.6, piv=(0, 9.8, 4.6), bord='k_or')
+    if not tir: r.b('body', -4.9, 9.8, 4.6, 9.8, 9, .8, 'k_pourpre', anim='cape', force=.6, piv=(0, 9.8, 4.6), bord='k_or'); r.lr('body', -2.6, 7.8, 3.6, 1.2, 2.6, 1.3, 'cuir')   # straps from the backpack
 def soldat_ct(r, p, tir=False):
     # smuggler guard: leather cap, face scarf, goggles, copper pauldrons, bandolier, canvas cape
     cu, ca, co, cn = 'c_cuir', 'c_toile', 'c_cuivre', 'c_noir'
@@ -244,7 +244,7 @@ def garde(r, p, h):
     if h == 'fr': return garde_fr(r, p)
     if h == 'ct': return soldat_ct(r, p)
     from relief_pillards import casque_h, torse_h, bras_h, tabard, flancs, jambes_h, dos_h, cape_h
-    if h == 'hk': casque_h(r); torse_h(r); bras_h(r); dos_h(r); tabard(r); flancs(r); jambes_h(r); cape_h(r, 8.6, 15, z=5); return
+    if h == 'hk': casque_h(r); torse_h(r); bras_h(r); dos_h(r); tabard(r); flancs(r); jambes_h(r); cape_h(r, 8.6, 15, z=5); r.lr('body', -3.2, -.4, 2.7, 1.6, 1, 1.4, 'h_noir'); return   # two brackets carry the cape roll
     tete(r, p, h, False); buste(r, p, h); ceinture(r, p); bas(r, p, h); armure(r, p, h)
     lunettes(r, p)
 def tireur(r, p, h):
@@ -381,6 +381,8 @@ if __name__ == '__main__':
         print(maison, n, 'textures')
     import tetes_dune; tetes_dune.ecrire_tetes(P, MAISONS.values(), CL, reliefs)
     import pnj_dune; regles['citoyens']['pnj'] = pnj_dune.ecrire(reliefs, mc)  # named NPCs
+    import tenue_guerre_fremen; regles['citoyens']['fremenwar'] = tenue_guerre_fremen.ecrire(reliefs, mc)  # war dress worn beyond Arrakis
+    import tenues_joueur; tenues_joueur.ecrire(reliefs)  # the armour worn by players, cut out of the NPC outfits above
     for d in reliefs: json.dump(regles, open(d+'/relief/_regles.json', 'w'), indent=1)
     if len(sys.argv) > 4:
         os.makedirs(sys.argv[4], exist_ok=True)

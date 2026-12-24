@@ -1,5 +1,10 @@
 // Immersion: hide items that lead nowhere in this pack (JEI).
 
+// one ship kit per ship in the recipe viewer, not a single entry for all of them
+RecipeViewerEvents.registerSubtypes('item', e => {
+  if (Platform.isLoaded('dune_ships')) e.useComponents('dune_ships:ship_kit')
+})
+
 RecipeViewerEvents.removeEntries('item', e => {
   // Cataclysm: only the pieces of the ancient desert quest stay visible
   e.remove(/^cataclysm:(?!(necklace_of_the_desert|desert_eye|sandstorm_in_a_bottle|remnant_skull|ancient_metal_(ingot|block|nugget))$).*/)
