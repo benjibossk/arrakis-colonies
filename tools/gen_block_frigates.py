@@ -644,7 +644,56 @@ def smugglers():
     return v
 
 
-SHIPS = collections.OrderedDict(shuttle=shuttle, atreides=atreides, harkonnen=harkonnen, corrino=corrino, smugglers=smugglers)
+# ================================================================ troop ================================================================
+def troop():
+    """Troop transport: a dark hexagonal prism cut like a gem at the bow, chevron ribs, and a ramp as wide as a squad."""
+    F = 4; v = Ship('block_troop_transport', [4, 8, 12], 11000)
+    hexa = mirror(inter(plane(.806, .591, 0, .806 * .5 + .591 * 9.5 + 9.27), plane(.806, -.591, 0, .806 * .5 - .591 * 9.5 + 9.27), plane(0, 1, 0, 17), plane(0, -1, 0, -2)))
+    bow = mirror(inter(plane(.42, 0, -.907, 17.2), plane(0, .55, -.835, 22.4), plane(0, -.5, -.866, 14.6), plane(0, 0, -1, 20.5)))
+    aft = mirror(inter(plane(.45, 0, .893, 21.2), plane(0, .5, .866, 23.6), plane(0, 0, 1, 20)))
+    hull = inter(hexa, bow, aft)
+    chev = lambda X, Y, Z: np.abs((Z + np.abs(Y - 9.5) * .8 + 3) % 8 - 4) - 1.0
+    ribs = inter(grow(hull, 1.1), chev, plane(0, 0, -1, 11), plane(0, 0, 1, 17))
+    v.sculpt(union(hull, ribs), (-16, 0, -24, 17, 20, 24), lambda x, y, z: DARK, shell=1.0)
+    def coat(x, y, z, out):
+        c = abs((z + .5 + abs(y + .5 - 9.5) * .8 + 3) % 8 - 4)
+        if -11 <= z <= 17 and c < 1.3: return TILE
+        if -11 <= z <= 17 and 1.3 <= c < 2.1 and 5 <= y <= 14: return COPPER
+        if z < -11 and abs(y - 9) < 1: return TILE
+        if z < -13 and y in (4, 5, 6, 7, 8) and abs(x) in (4, 5): return COPPER
+        if z < -11 and 13 <= y <= 15 and abs(x) in (6, 7): return COPPER
+        if y >= 16 and abs(x) <= 2: return TILE
+        if y <= 3: return BLACK
+    v.paint(coat)
+    v.deck(4, D + 'industrial_iron_sheet_metal', DBRICK[0]); v.deck(8, M + 'deepslate_tiles', DBRICK[0]); v.deck(12, M + 'polished_deepslate', DBRICK[0])
+    v.ramp(0, 4, -15, 'north', 3, DARK, DARK[0], M + 'polished_blackstone_wall'); v.open = [(-6, 6, 0, 9, -28, -13)]
+    v.flight(0, 4, 12, 'south', 1, DARK, D + 'industrial_iron_bars'); v.flight(0, 8, 9, 'north', 1, DARK, D + 'industrial_iron_bars')
+    v.store(*[(x, 5, 15) for x in (-1, 0, 1)], *[(x, 9, 6) for x in (-1, 0, 1)])
+    v.wallz(-5, 8, DBRICK[0], ((0, 1),)); v.wallz(3, 12, DBRICK[0], ((0, 1),))
+    for x in range(-5, 6): v.bore(x, 14, -40, 'south', M + 'red_stained_glass', 4)
+    v.station('Commander', 0, 13, -5, 'north', 'red'); v.station('Pilot', -2, 13, -8, 'north', 'black', st(DARK, 'south', 'top')); v.station('Copilot', 2, 13, -8, 'north', 'black', st(DARK, 'south', 'top'))
+    v.station('Gunner port', -7, 9, -9, 'west', 'red'); v.station('Gunner starboard', 7, 9, -9, 'east', 'red')
+    v.side_windows(10, (-10, -9, -8), M + 'red_stained_glass')
+    v.seats('black', [(x, 5, z) for x in (-6, 6) for z in (-9, -7, -5, -3, 0, 2, 4)], 'Trooper')
+    for x in (-1, 1):
+        for z in (-2, 1, 4):
+            v.bed(x * 7, 9, z, 'east' if x > 0 else 'west', 'gray'); v.bed(x * 7, 11, z, 'east' if x > 0 else 'west', 'gray')
+            for X in (7, 8): v.set(x * X, 10, z, M + 'dark_oak_slab[type=top]')
+    v.lights(4, M + 'shroomlight', (-4, 0, 4), (-10, -4, 1, 6, 11)); v.lights(8, M + 'shroomlight', (-5, 5), (-11, -7, -2, 3, 8, 13)); v.lights(12, M + 'shroomlight', (-3, 3), (-6, -1, 6, 11))
+    for x, z in ((6, -8), (6, 13)): v.leg(x, z, TILE, DARK[0], 1)
+    # drives: three hexagons
+    for cx, cy, r in ((.5, 6, 3.4), (-5.2, 11, 3.6), (6.2, 11, 3.6)):
+        for x in range(-12, 13):
+            for y in range(2, 18):
+                q = max(abs(y + .5 - cy), .87 * abs(x + .5 - cx) + .5 * abs(y + .5 - cy))
+                if q < r:
+                    for z in range(19, 22 if q > r - 1.1 else 20): v.set(x, y, z, BLACK[0] if q > r - 1.1 else M + 'shroomlight')
+    v.pipe(12, 9, -17, -9); v.pipe(12, 8, -15, -9, DARK[0])
+    v.rooms = [('troop deck', 0, 5, 0), ('gun deck', 0, 9, -9), ('dormitory', 0, 9, 0), ('mess', 4, 9, 14), ('staff room', 4, 13, 8)]
+    return v
+
+
+SHIPS = collections.OrderedDict(shuttle=shuttle, atreides=atreides, harkonnen=harkonnen, corrino=corrino, smugglers=smugglers, troop=troop)
 def main(a):
     only = plans = js = None; out = 'server/kubejs/data/dune/structure'; reps = []
     while a:
