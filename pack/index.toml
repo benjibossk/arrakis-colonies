@@ -1038,11 +1038,11 @@ hash = "c3278597d89620a2baee8b03a288ffda1f6161b7c18bd6fc62dfba166ffc7f19"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/banner/maison_harkonnen.png"
-hash = "441353281007c0b9768a5de0ab00431e6cc59f44ec4f546e33082286a61a4ba4"
+hash = "645b6d4ccd789c36687581293c97613be13152cc10ae268c69f442fe2ab82e1d"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/banner/maison_harkonnen_toile.png"
-hash = "c5499cd31a6c9f856c484c043a3fb09fb0d6ac775579ccefd171618d36cf0b1c"
+hash = "6672219d9f078d877898ed944845a28696d4cca9e2c07170e84af594ea564123"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/npc/atreides_officer.png"
@@ -1150,11 +1150,11 @@ hash = "384767e8ad05d41cf12355e6f89aaa009ed9bc734c840307a60ab38b89306494"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/shield/maison_harkonnen.png"
-hash = "737932c868f1c70f5d11c400ae59e5c3ec6ba69f055060229be3559370bd668e"
+hash = "6297223271976dcad09015e9876845ad75acdeadbcaf7c8259ee5c85e3b12c42"
 
 [[files]]
 file = "kubejs/assets/dune/textures/entity/shield/maison_harkonnen_toile.png"
-hash = "a55b5f36f4a5070700f635823fb2765d3da6038eeb41607f016ceb1ea9bce861"
+hash = "f2ff1cff06951e950779eaef6112263a5b4fe4c58d6ec091dfabbbccfe5ee97f"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/atreides_boots.png"

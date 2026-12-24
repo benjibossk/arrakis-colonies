@@ -1,12 +1,11 @@
 """House flags: textures (cloth + raised emblem), banner patterns, sheet.
 Usage : python -I -X utf8 drapeaux.py <dune_pillards assets> <kubejs client> <kubejs server> <sheet.png>"""
-import os, sys, json, math, glob, random
+import sys, json, math, random
 from pathlib import Path
 from PIL import Image, ImageDraw
 
 SS = 8
-SEULES = sys.argv[5:]                                  # the Harkonnen cloth needs the reference image, the others do not
-REF = os.environ.get('DRAPEAUX_REF', 'ref_drapeaux_*')
+SEULES = sys.argv[5:]                                  # optional list of Houses to redraw
 
 
 def voulue(n): return not SEULES or n in SEULES
@@ -152,19 +151,47 @@ def pointe(im, prof):
             if y + .5 > lim: px[x, y] = (0, 0, 0, 0)
 
 
-def ref_hk(w, h):
-    """The reference banner, downscaled and thresholded: red mask."""
-    i = Image.open(glob.glob(REF)[0]).convert('RGB')
-    r = i.split()[0].point(lambda v: 255 if v > 100 else 0)
-    b = r.getbbox()
-    return r.crop(b).resize((w, h), Image.BOX).point(lambda v: 255 if v > 120 else 0)
+def belier(cx, cy, e, v=255, vide=0):
+    """Our own ram: two coiled horns, a wedge-shaped skull, slanted eyes (about 44 x 30 units)."""
+    def f(p, c):
+        P = lambda pts, k=v: sym(p, cx, [(x * e, cy + y * e) for x, y in pts], k)
+        # horn: heavy at the brow, sweeping up and out, hanging low, the tip hooked outwards
+        axe = [(3.5, -6.5, 3.4), (8, -11, 4), (14, -12, 4), (19, -8.5, 3.7), (21, -2.5, 3.2), (20, 4, 2.6),
+               (16.5, 8.5, 2), (12.5, 9, 1.4), (10.8, 6, .9), (12.2, 3.4, .5), (14.6, 3.6, .3)]
+        bords = []
+        for i in range(len(axe) - 1):                                                            # smoothed (Catmull-Rom)
+            a, b, c2, d = axe[max(0, i - 1)], axe[i], axe[i + 1], axe[min(len(axe) - 1, i + 2)]
+            for u in (0, .2, .4, .6, .8):
+                bords.append([.5 * (2 * b[q] + (c2[q] - a[q]) * u + (2 * a[q] - 5 * b[q] + 4 * c2[q] - d[q]) * u * u
+                                    + (3 * b[q] - a[q] - 3 * c2[q] + d[q]) * u ** 3) for q in range(3)])
+        bords.append(list(axe[-1]))
+        ext, inn = [], []
+        for i, (x, y, r) in enumerate(bords):
+            a, b = bords[max(0, i - 1)], bords[min(len(bords) - 1, i + 1)]
+            dx, dy = b[0] - a[0], b[1] - a[1]; l = math.hypot(dx, dy) or 1
+            ext.append((x + dy / l * r, y - dx / l * r)); inn.append((x - dy / l * r, y + dx / l * r))
+        for i in range(len(bords) - 1): P([ext[i], ext[i + 1], inn[i + 1], inn[i]])
+        P([(0, -7), (3, -9), (6.5, -4), (7.4, .5), (5.2, 4.5), (3.4, 9), (4, 13), (2.4, 16), (0, 17.5)])   # skull and muzzle
+        P([(1.9, 3.6), (6, .4), (4.9, 4)], vide)                                                 # eyes
+    return f
+
+
+def champ_hk(w, h):
+    """Red field of the Harkonnen cloth: pointed panel, three chevrons, the ram left in black."""
+    def f(p, c):
+        cx, k = w / 2, min(w * .40, h * .16)                                                                  # k = drop of the points
+        p([(0, 0), (w, 0), (w, h * .43), (cx, h * .43 + k), (0, h * .43)])
+        for y, ep in ((.50, .055), (.62, .055), (.74, .10)):
+            p([(0, h * y), (cx, h * y + k), (w, h * y), (w, h * (y + ep)), (cx, h * (y + ep) + k), (0, h * (y + ep))])
+        belier(cx, h * .185, w / 52, 0, 255)(p, c)
+    return masque(w, h, f)
 
 
 def hk():
     w, h = 48, 120
     im = plein(w, h, '121214')
     m = Image.new('L', (w, h), 0)
-    m.paste(ref_hk(w - 6, h - 9), (3, 3))
+    m.paste(champ_hk(w - 6, h - 9), (3, 3))
     e = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     poser(e, m, 'b01d28')
     pointe(im, 18)
@@ -279,8 +306,7 @@ def fanion(im, e, sens, hk=False):
 
 
 def masque_belier():
-    m = ref_hk(100, 252).crop((6, 4, 94, 78))
-    m = m.point(lambda v: 255 - v)
+    m = masque(100, 80, belier(50, 36, 2))
     return m.crop(m.getbbox())
 
 
@@ -342,7 +368,7 @@ def motifs(cli, srv):
     k = 4; w, h = 20 * k, 40 * k
     cx = w / 2
     champ = Image.new('L', (w, h), 0)
-    if voulue('harkonnen'): champ.paste(ref_hk(w - 8, h - 8), (4, 4))
+    champ.paste(champ_hk(w - 8, h - 8), (4, 4))
     liste = {
         'harkonnen': champ,
         'atreides': masque(w, h, faucon_at(cx, 70, 1.6)),
@@ -375,10 +401,10 @@ def toiles():
     """One vertical 80x160 cloth per House, ready to be placed on the vanilla banner."""
     w, h = 80, 160
     r = {}
-    # Harkonnen: the reference banner as is, black ram and red chevrons
+    # Harkonnen: black ram and red chevrons
     i = plein(w, h, '121214')
     m = Image.new('L', (w, h), 0)
-    if voulue('harkonnen'): m.paste(ref_hk(w - 8, h - 8), (4, 4))
+    m.paste(champ_hk(w - 8, h - 8), (4, 4))
     poser(i, m, 'b01d28'); r['harkonnen'] = i, .3
     # Atreides: green, black bands edged in silver, white falcon
     i = plein(w, h, '1f4a40'); d = ImageDraw.Draw(i)

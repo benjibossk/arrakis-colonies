@@ -18,8 +18,8 @@ No page read covers fan works of a book or film, or a server pack that downloads
 
 ## 0. Decisions before anything
 
-1. **Harkonnen banner.** `tools/drapeaux.py` traces its emblem from a reference picture (`ref_drapeaux_*`) that is not in the repository and whose author is unknown. It ships in `dune-pillards` and shows on the logo and banner. Confirm the picture is free to reuse and credit it, or have the emblem redrawn.
-2. **Music.** Confirm the 38 tracks were generated while on a paid Suno plan. If not, build without `--music` and remove the music line from the description.
+1. **Harkonnen banner.** Settled: the ram and chevrons are drawn by `tools/drapeaux.py`, no reference picture is used any more.
+2. **Music.** Settled: the author confirmed on 2026-12-24 that the 38 tracks come from a paid Suno plan.
 3. **Sandworms.** See step 3.
 
 ## 1. After the test evening
