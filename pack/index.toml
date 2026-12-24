@@ -12305,6 +12305,10 @@ file = "kubejs/assets/minecraft/models/item/crossbow.json"
 hash = "a213b0d6f2f84be9ea5f5c0d0b42c7851dc199da06496a3d8fbf3463c62133b6"
 
 [[files]]
+file = "kubejs/assets/minecraft/texts/splashes.txt"
+hash = "6b473af9b78c110c2086160d42f9fd1728b93383b1690057d3df905a6aae8f97"
+
+[[files]]
 file = "kubejs/assets/minecraft/textures/entity/illager/evoker.png"
 hash = "014645b5276892dcffae5e0c76f775e07340c3511544e1d85c36fefa498a6611"
 
@@ -12319,6 +12323,42 @@ hash = "f65d72c122d9b6862233c71e4b00929d86551359903dcfe5740bc7566b947d36"
 [[files]]
 file = "kubejs/assets/minecraft/textures/entity/illager/vindicator.png"
 hash = "c5bdbd0e21c905065b87e39a825a660418ecce7a37de0fefdae8d620c66f3924"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/title/background/panorama_0.png"
+hash = "9cf1d6b6ce5175109816d2f386223ab8615d6f6f349ae96f2a1358808c015b82"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/title/background/panorama_1.png"
+hash = "ee6f4eb9c441a106f03369bee7bc5984bc56acf9c559ca0b49eeffb939a99501"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/title/background/panorama_2.png"
+hash = "82fec011de7d14c20fb09eaa87058ce9a809d132fa99f3135ab446afb2e2e3d4"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/title/background/panorama_3.png"
+hash = "2b25d09191fed5fc239e9f6e349672179bb34f9e55a7d268be56dd993df77813"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/title/background/panorama_4.png"
+hash = "934893e403be064066b6b419af31e945447999eaa3e66a5c4c79e9a1c444a5b7"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/title/background/panorama_5.png"
+hash = "5069baaefc915324f8237f8effe0491ee3657710792a8f508105fb9fb93edf70"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/title/edition.png"
+hash = "49247da3aa589fc1311d41aaa485f45f5a0184f4827488383810bbd377868b3e"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/title/minceraft.png"
+hash = "8cabe355141ab5bd5e1d09ef7ffa56c5410adb276af62b6b09584a4ecf05c574"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/title/minecraft.png"
+hash = "8cabe355141ab5bd5e1d09ef7ffa56c5410adb276af62b6b09584a4ecf05c574"
 
 [[files]]
 file = "kubejs/client_scripts/dune_immersion.js"
