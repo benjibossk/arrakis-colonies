@@ -151,23 +151,23 @@ def skid(v, x, y, z, reach, mat, n=1):
 # ---------------------------------------------------------------- transport thopter: pilot, copilot, six passengers
 def transport():
     v = Ship('block_thopter_transport', 'Transport ornithopter, crew of 8', 1500)
-    body = hull([(-13, 1.2, 2.8, 4.2, 1.5), (-11.4, 2.4, 2.0, 5.6, 1.5), (-9, 3.3, 1.4, 6.9, 1.55), (-6, 3.6, 1.0, 7.4, 1.6), (-2, 3.7, 1.0, 8.0, 1.6), (1, 3.4, 1.1, 8.0, 1.6), (2.2, 3.0, 5.0, 7.9, 1.6),
-                 (4.5, 1.9, 5.9, 7.9, 1.6), (9, 1.3, 6.2, 7.8, 1.7), (17, .7, 6.6, 7.6, 2)])
+    body = union(prow(-13.4, 4.4, 1.35, 1.0, 1.5, 3.6, 1, 8, 2.0),
+                 hull([(2.0, 2.6, 5.6, 8.0, 1.6), (4, 1.6, 6.0, 8.0, 1.6), (7, 1.0, 6.4, 8.0, 2), (12.9, .9, 6.7, 8.0, 2), (13, 1.5, 6.1, 8.1, 1.6), (15.6, 1.5, 6.1, 8.1, 1.6), (17, .9, 6.4, 7.9, 2)]))
     def skin(x, y, z):
-        if y <= 1: return SCORCH
-        if z >= 13 or z in (-7, 2): return DEEP
-        if y >= 7 and abs(x) <= 1 and -7 < z < 9: return DEEP                      # spine
-        return VTILE
+        if y <= 1 or z >= 13: return SCORIA
+        if z in (-6, 2) or y == 2: return TUFF
+        return DRIP if y >= 7 and abs(x) <= 1 or z in (-4, -3) and y in (3, 4) else CTUFF
     v.sculpt(body, (-5, 0, -14, 5, 9, 17), skin, shell=.8, inside=AIR)
-    nose(v, -8, 3)
+    screen(v, -7, 4, 6, OLV, SCORIA, bar=True)
     # inside
     v.fill(-3, 2, -7, 3, 2, 1, SHEET); v.fill(-2, 2, -10, 2, 2, -8, SHEET)
     v.room(-2, 3, -7, 2, 5, 1); v.room(-1, 3, -10, 1, 5, -8)
     v.room(-1, 3, 2, 1, 5, 6)
-    ramp(v, -1, 1, 2, 2, DEEP, SCORCH)
-    for x in (-2, 2):
-        for z, h in ((2, 5), (3, 3)): v.fill(x, 1, z, x, h, z, TUFF[0])
-        v.set(x, 4, 3, stair(TUFF, 'north')); v.set(x, 0, 3, SCORCH[0]); v.set(x, 0, 2, stair(SCORCH, 'south', 'top')); v.set(x, 1, 4, stair(SCORCH, 'north')); v.set(x, 0, 4, SCORCH[0])
+    # long ribbed ramp in the middle under the tail, between a door frame and two jacks
+    tailramp(v, 1, 2, 2, CDEEP, DEEP, SCORIA)
+    v.fill(-2, 6, 2, 2, 6, 2, TUFF[0]); v.sym(2, 5, 3, stair(TUFF, 'north', 'top')); v.sym(2, 6, 3, stair(TUFF, 'north'))
+    for y in range(1, 6): v.sym(2, y, 2, TUFF[0])
+    for y, z, st in ((1, 3, slab(SCORIA)), (0, 3, SCORIA[0]), (0, 4, stair(SCORIA, 'north')), (0, 2, stair(SCORIA, 'south', 'top')), (0, 5, slab(SCORIA))): v.sym(2, y, z, st)
     v.station('pilot', -1, 3, -8, 'black'); v.station('copilot', 1, 3, -8, 'black')
     v.control('steering wheel', -1, 3, -9); v.control('throttle levers', 1, 3, -9)
     for i, z in enumerate((-5, -3, -1)):
@@ -175,25 +175,31 @@ def transport():
     for s in (-1, 1):
         v.set(2 * s, 3, 1, M + 'barrel[facing=up]'); v.set(2 * s, 4, 1, M + 'barrel[facing=up]')
         for z in (-4, 0): v.light(2 * s, 5, z, 'west' if s > 0 else 'east')
-    v.light(0, 5, -7, 'down')
+    v.set(0, 6, -7, OLV[0]); v.light(0, 5, -7, 'down')
     v.walkway('cabin', -1, 3, -7, 1, 1)
-    # shoulders: a rounded hump that carries the four joints of each side
-    v.sculpt(mirror(ellipsoid(3.2, 6.6, -1.5, 2.2, 1.6, 5.6)), (-4, 4, -8, 4, 8, 4), lambda x, y, z: DEEP, keep=True)
-    for i, (z, sw, ri) in enumerate(((-5, -.34, .05), (-3, -.10, .02), (-1, .14, -.01), (1, .38, -.04))):
-        v.sym(4, 6, z, IRON)
-        v.pair(f'wing_{i + 1}', blade(5, 6.5, z, 16, sw, ri, CTUFF, SCORCH), [(4, 6, z)])
-    # engine pods under the wings: round intake in front, nozzle behind
-    v.sculpt(mirror(cyl('z', 5.1, 3.1, 1.45, -5, 3)), (-7, 1, -6, 7, 5, 4), lambda x, y, z: DEEP if z in (-5, 2) else TUFF, keep=True)
+    for z in range(-7, 2): v.sym(3, 7, z, stair(OLV if z == -7 else CTUFF, 'west'))
+    # two round hubs on each flank, one behind the other, right behind the cabin: two blades each
+    for z in (-4, 0): hub(v, 4, 4, 6, z, SCORIA); v.sym(4, 6, z, IRON)
+    for i, (y, z, sw, ri) in enumerate(((7, -5, -.36, .05), (5, -3, -.10, .0), (7, -1, .10, .03), (5, 1, .36, .0))):
+        v.sym(4, y, z, IRON); v.pair(f'wing_{i + 1}', blade(5, y + .5 * (y > 6), z, 16, sw, ri, CTUFF, SCORIA, wide=3.4, arm=5, tip=DRIP), [(4, y, z)])
+    v.sym(4, 6, -2, SCORIA[0])
+    # machinery and engine nacelles under the hubs: open intake in front, nozzle behind
+    v.sculpt(mirror(cyl('z', 5.1, 3.1, 1.45, -5, 3)), (-7, 1, -6, 7, 4, 4), lambda x, y, z: SCORIA if z in (-5, 2) else TUFF if z in (-2, -1) else DEEP, keep=True)
     for s in (-1, 1):
         v.set(5 * s, 3, -5, COPPER); v.mounts.append(('engine or propeller, front of the pod', 5 * s, 3, -5)); v.set(5 * s, 3, 2, COPPER); v.mounts.append(('engine or propeller, rear of the pod', 5 * s, 3, 2))
-    # insect legs: an oblique strut and a flat foot
-    for z, d in ((-6, -1), (1, 1)):
-        for x, y, zz, st in ((4, 1, z, slab(SCORCH)), (5, 1, z, slab(SCORCH)), (5, 0, z, SCORCH[0]), (5, 0, z + d, stair(SCORCH, 'north' if d > 0 else 'south')), (5, 0, z - d, slab(SCORCH)), (3, 1, z, SCORCH[0]), (4, 0, z, stair(SCORCH, 'east', 'top')), (6, 0, z, stair(SCORCH, 'west'))): v.sym(x, y, zz, st)
-    # tail fins
-    for z, w in ((14, 1), (15, 2), (16, 3)):
-        for x in range(1, w + 1): v.sym(x, 7, z, slab(DEEP))
-    v.set(0, 8, 15, stair(DEEP, 'south')); v.set(0, 8, 16, DEEP[0]); v.set(0, 6, 16, stair(DEEP, 'south', 'top')); v.set(0, 9, 16, stair(DEEP, 'south'))
-    v.men = [(-3, 0, -11), (0, 3, -4)]
+    for z in (-3, 1): v.sym(5, 4, z, AIR)            # clear of the lower blades
+    # hump over the hubs with its air intake
+    v.fill(-2, 8, -5, 2, 8, 1, DRIP[0]); v.fill(-2, 8, -6, 2, 8, -6, stair(DRIP, 'south')); v.fill(-2, 8, 2, 2, 8, 2, stair(DRIP, 'north'))
+    
+    v.fill(-1, 9, -4, 1, 9, -1, slab(SCORIA)); v.fill(-1, 8, 3, 1, 8, 5, slab(DRIP))
+    # twin guns or sensors under the chin, pipes under the belly (nothing of it touches the ground)
+    for x in (1, 2): v.sym(x, 1, -10, SMOKE); v.sym(x, 1, -9, SCORIA[0]); v.sym(x, 1, -8, SCORIA[0])
+    v.sym(1, 0, -9, slab(SCORIA, 'top')); v.sym(1, 0, -8, slab(SCORIA, 'top'))
+    for z in range(-6, 1): v.sym(2, 0, z, slab(DEEP if z % 3 else SCORIA, 'top'))
+    for z in (-5, -2): v.fill(-1, 0, z, 1, 0, z, slab(CDEEP, 'top'))
+    # jointed legs on flat pads
+    for z in (-6, 1): skid(v, 3, 1, z, 3, SCORIA, 1)
+    v.men = [(-3, 0, -13), (0, 3, -4)]
     v.cuts = [('cut along the middle', 'side', 'x>-1'), ('cabin from above, roof off', '20,62', 'y<5'), ('cross-section at the seats', 'front', 'z>-4'), ('rear ramp', '160,12', '')]
     return v
 
