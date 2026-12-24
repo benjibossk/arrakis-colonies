@@ -13298,7 +13298,7 @@ hash = "16edf620e624baa4e2d5f25d0582d93472f6544638943077a942df2cf2a1bfbc"
 
 [[files]]
 file = "kubejs/data/dune/structure/arrakeen.nbt"
-hash = "020b9622d347f02a7cd1efcce19ff7b1516a5b8963185b9b78a74c1618793dac"
+hash = "72a5ef20767ec148b393f36dd0090c64aad30ea31aa095ac5f392b869c4d1f51"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_carryall.nbt"
@@ -13386,7 +13386,7 @@ hash = "8bd891b20b789487a66f72f26811ccaefdf3adde214806c0c8b1d865a0c7b5fb"
 
 [[files]]
 file = "kubejs/data/dune/structure/caladan_keep.nbt"
-hash = "db0d8d61a8a1815686bd05195d00439e127f0b3904d65931214d7537ff0eadb1"
+hash = "29e797a11e7da4786961beb9596b8c15be2339ab84441a53f7ea6e40469e4268"
 
 [[files]]
 file = "kubejs/data/dune/structure/carryall.nbt"
@@ -13403,6 +13403,14 @@ hash = "d3c33eb4bc443f5ef5ba1e49bc02b0dc69070f4efe479485bbcf4ef7d4397631"
 [[files]]
 file = "kubejs/data/dune/structure/ecological_station.nbt"
 hash = "c23516f52348856656b7777295d3bc2034a4c2b011f59330be3fe102a1750728"
+
+[[files]]
+file = "kubejs/data/dune/structure/fremen_home_dome.nbt"
+hash = "1c6b169ca0b42ccb6d6693e9888a2b520a8d11a211c0533c71ca7cbcd22de86b"
+
+[[files]]
+file = "kubejs/data/dune/structure/fremen_home_enfilade.nbt"
+hash = "002c59375f07d57be7fe70bd4a35580d055d339ffc52638aa41bdf6ab434297d"
 
 [[files]]
 file = "kubejs/data/dune/structure/giedi_arena.nbt"
@@ -13786,7 +13794,7 @@ hash = "658c3da81e72e4efc04f04d455f7c0ecd4bf6b894703ce6668abc52315516408"
 
 [[files]]
 file = "kubejs/data/dune/structure/sietch.nbt"
-hash = "aa51faa39d601962d2d9f84a78d2c475dc9c323b603b1aa6cb562cc40ec2d42d"
+hash = "5aa83ea6ddbf21a7d29b5c832e4d67793d2049d267dfde8a67e9e2453402781a"
 
 [[files]]
 file = "kubejs/data/dune/structure/spaceport.nbt"
@@ -13810,7 +13818,7 @@ hash = "1f6824537e2e52d9c8fec2258754772b3bdfc4752ecad72eba3a6df39ef13aa2"
 
 [[files]]
 file = "kubejs/data/dune/structure/wallach_school.nbt"
-hash = "4c32296422f7d5d31cde0b37eb2328f9ab2d5a766611dd794b165037ef9be67a"
+hash = "1ebbbddf365a4969686d74d3faeb5e9f8c4d2074646afafedd362f872c86e3e9"
 
 [[files]]
 file = "kubejs/data/dune/tags/entity_type/patrols.json"
@@ -14906,7 +14914,7 @@ hash = "3cd14bfe7ca3a419f0aed1278cd7da174d686f8fde5e75d125d12291bbb0f1dc"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/template_pool/village/desert/houses.json"
-hash = "28288c8b73a9c04b09f04dc5770ba24e0dfd476cb2f45ad619b22d6e95adcfeb"
+hash = "6c20820c340e3dc5b191987a983b4646a7ba48c65dc0df6c3bb190a5901acbff"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/template_pool/village/desert/streets.json"
