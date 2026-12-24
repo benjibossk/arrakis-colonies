@@ -1,6 +1,6 @@
 # NPC voices
 
-Spoken lines for the named NPCs (issue #178). The voices are AI-generated and provisional. All 27 lines are
+Spoken lines for the named NPCs (issue #178). The voices are AI-generated and provisional. The 27 dialogue lines are
 recorded in English and French (2026-12-24); other languages play the English voice and show their own text.
 
 ## In game
@@ -9,6 +9,9 @@ recorded in English and French (2026-12-24); other languages play the English vo
 - The sound plays at the NPC, only for the player spoken to, on the "Voice/Speech" slider, within 16 blocks.
 - One line at a time; a player hears the same line again after 30 seconds at the earliest.
 - The player's language is used when its files exist, else English.
+- Easter egg (`dune_lisan.js`): craft, kill, drop or pick up something within 10 blocks of Stilgar on Arrakis and he
+  shouts "Lisan al-Gaib!" to everyone within 32 blocks, one shout at a time. Saying the name in the chat works too.
+  The four shouts are the English files in every language.
 - The chat line is the text of what is said. The vanilla subtitle ("Fremen Naib speaks") is in the 11 languages.
 
 ## Generate the voices
@@ -55,7 +58,7 @@ Sources: [terms (EEA)](https://elevenlabs.io/terms-of-use-eu) (updated 2026-10-0
 
 What this means for the pack:
 
-- The voice files are not under CC BY-SA or GPL: `server/kubejs/assets/dune_voice/NOTICE.txt`.
+- The voice files are not under CC BY-SA or GPL: `server/kubejs/assets/dune_voice/notice.txt`.
 - Say "NPC voices are AI-generated (ElevenLabs)" on the CurseForge page.
 - The author decided on 2026-12-24 to ship the voices with the pack. Written confirmation from ElevenLabs support
   about a public repository has not been asked for.

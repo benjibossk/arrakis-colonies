@@ -379,6 +379,54 @@
         "fr_fr": "Ta place est sur Arrakis maintenant. La Maison compte sur toi."
       },
       "direction": "Knowing, unhurried."
+    },
+    {
+      "id": "fremen_naib.sietch.lisan_1",
+      "npc": "fremen_naib",
+      "house": "fremen",
+      "key": "dune.sietch.lisan_1",
+      "batch": "rest",
+      "text": {
+        "en_us": "LISAN AL-GAIB!",
+        "fr_fr": "LISAN AL-GAIB !"
+      },
+      "direction": "Shouted, fervent awe."
+    },
+    {
+      "id": "fremen_naib.sietch.lisan_2",
+      "npc": "fremen_naib",
+      "house": "fremen",
+      "key": "dune.sietch.lisan_2",
+      "batch": "rest",
+      "text": {
+        "en_us": "Lisan al-Gaib...!",
+        "fr_fr": "Lisan al-Gaib…!"
+      },
+      "direction": "A gasp, overwhelmed, the voice trembles."
+    },
+    {
+      "id": "fremen_naib.sietch.lisan_3",
+      "npc": "fremen_naib",
+      "house": "fremen",
+      "key": "dune.sietch.lisan_3",
+      "batch": "rest",
+      "text": {
+        "en_us": "Lisan al-Gaib! LISAN AL-GAIB!",
+        "fr_fr": "Lisan al-Gaib ! LISAN AL-GAIB !"
+      },
+      "direction": "Shouted to a crowd, ecstatic."
+    },
+    {
+      "id": "fremen_naib.sietch.lisan_4",
+      "npc": "fremen_naib",
+      "house": "fremen",
+      "key": "dune.sietch.lisan_4",
+      "batch": "rest",
+      "text": {
+        "en_us": "As it was written!",
+        "fr_fr": "Comme c'était écrit !"
+      },
+      "direction": "Awed, absolutely convinced."
     }
   ]
 }

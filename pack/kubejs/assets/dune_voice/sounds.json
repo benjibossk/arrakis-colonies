@@ -29,6 +29,30 @@
     ],
     "subtitle": "subtitles.dune_voice.atreides_officer"
   },
+  "en_us.fremen_naib.sietch.lisan_1": {
+    "sounds": [
+      "dune_voice:en_us/fremen_naib/sietch_lisan_1"
+    ],
+    "subtitle": "subtitles.dune_voice.fremen_naib"
+  },
+  "en_us.fremen_naib.sietch.lisan_2": {
+    "sounds": [
+      "dune_voice:en_us/fremen_naib/sietch_lisan_2"
+    ],
+    "subtitle": "subtitles.dune_voice.fremen_naib"
+  },
+  "en_us.fremen_naib.sietch.lisan_3": {
+    "sounds": [
+      "dune_voice:en_us/fremen_naib/sietch_lisan_3"
+    ],
+    "subtitle": "subtitles.dune_voice.fremen_naib"
+  },
+  "en_us.fremen_naib.sietch.lisan_4": {
+    "sounds": [
+      "dune_voice:en_us/fremen_naib/sietch_lisan_4"
+    ],
+    "subtitle": "subtitles.dune_voice.fremen_naib"
+  },
   "en_us.fremen_naib.sietch.naib_known": {
     "sounds": [
       "dune_voice:en_us/fremen_naib/sietch_naib_known"
