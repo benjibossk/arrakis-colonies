@@ -46,7 +46,7 @@ public class WormSegment extends AbstractIKSegment implements GeoEntity {
         super.tick();
         if (owner == null) owner = getOwner();
         this.lookAt(EntityAnchorArgument.Anchor.FEET, this.position().add(this.getDirectionVector()));
-        if (this.level().isClientSide()) return;
+        if (this.level().isClientSide() || isPosed()) return;
         if (dmgSource == null) {
             dmgSource = new DamageSource(this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypesRegistry.WORM));
         }

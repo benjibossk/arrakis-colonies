@@ -21,6 +21,8 @@ public abstract class AbstractIKSegment extends Entity {
     private static final EntityDataAccessor<Vector3f> UP_VEC = SynchedEntityData.defineId(AbstractIKSegment.class, EntityDataSerializers.VECTOR3);
     private AbstractIKController owner = null;
     private int discardTimer = 0;
+    /** A still segment, shown for inspection: no owner, no damage, kept until it is killed. */
+    private boolean posed = false;
 
     // vanilla Entity (unlike LivingEntity) does not smooth incoming network position/rotation
     // updates over multiple ticks -> snaps & jerky movement
@@ -113,11 +115,14 @@ public abstract class AbstractIKSegment extends Entity {
             clientInterpolationTick();
         }
         super.tick();
-        if(!this.level().isClientSide()) {
+        if(!this.level().isClientSide() && !posed) {
             discardTimer++;
             if (discardTimer > 120) this.discard();
         }
     }
+
+    public boolean isPosed() { return posed; }
+    public void setPosed(boolean posed) { this.posed = posed; }
 
     public float getLength() { return entityData.get(LENGTH);}
     public void setLength(float length) { entityData.set(LENGTH, length);}
@@ -133,6 +138,7 @@ public abstract class AbstractIKSegment extends Entity {
     // save as persistent data
     @Override
     protected void readAdditionalSaveData(CompoundTag pCompound) {
+        this.posed = pCompound.getBoolean("posed");
         this.entityData.set(LENGTH, pCompound.getFloat("segment_length"));
         this.entityData.set(DIR_VEC, new Vector3f(pCompound.getFloat("dir_vec_x"),
                 pCompound.getFloat("dir_vec_y"),
@@ -145,6 +151,7 @@ public abstract class AbstractIKSegment extends Entity {
 
     @Override
     protected void addAdditionalSaveData(CompoundTag pCompound) {
+        if (posed) pCompound.putBoolean("posed", true);
         pCompound.putFloat("segment_length", this.entityData.get(LENGTH));
         Vector3f dir_vec = this.entityData.get(DIR_VEC);
         pCompound.putFloat("dir_vec_x", dir_vec.get(0));
