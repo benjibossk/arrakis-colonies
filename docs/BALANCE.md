@@ -59,6 +59,8 @@ The base game rewards farms. What a determined group could have used to skip the
 | Five team mates claiming five times the solari of one delivery | items of a repeatable quest go to the team once | `reward()`, `tools/build_quests.py` |
 | Breeding sietch or hamlet villagers, trading hall | no births, trades with emeralds removed | `dune_immersion.js` |
 | Iron golem farm | only golems built by a player appear | `dune_immersion.js` |
+| Skill points from one ore, placed and mined again with Silk Touch | ore blocks cannot be placed | `dune_immersion.js` |
+| Skill points from kills | 15 kills per chunk and 5 minutes, level 50 at most | `puffish_skills/categories/*/experience.json` |
 | Iron from a cobblestone generator, gold from red sand (Create washing) | 2 % of a nugget instead of 12.5 % | `dune_immersion.js` |
 
 Already safe: city orders (one a day), spice sand (does not grow back), caravans (buying and selling loses), loot of

@@ -54,6 +54,7 @@
   "dune.rank.harkonnen.3": "陌生人",
   "dune.rank.harkonnen.4": "目标",
   "dune.rep.change": "%1$s %2$s（%3$s）— %4$s",
+  "dune.ore_placed": "矿石无法重新长回岩石。",
   "dune.rep.kill_cap": "你今天的战绩已广为人知：明天之前，战斗带来的声望或索拉里会减少。",
   "dune.rep.rank_up": "%1$s：你现在是“%2$s”",
   "dune.rep.header": "── 声望 ──",

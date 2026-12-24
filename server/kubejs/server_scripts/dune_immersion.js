@@ -42,6 +42,13 @@ ItemEvents.entityInteracted(e => {
   const emerald = s => String(s.id) == 'minecraft:emerald'
   e.target.getOffers().removeIf(o => emerald(o.getResult()) || emerald(o.getBaseCostA()) || emerald(o.getCostB()))
 })
+// Mined ore gives skill experience: an ore taken with Silk Touch could be placed and mined again without end
+BlockEvents.placed(e => {
+  const p = e.player
+  if (!p || p.isCreative() || !e.block.hasTag('c:ores')) return
+  p.setStatusMessage(TR('ore_placed').color('yellow'))
+  e.cancel()
+})
 // Washing the gravel of a cobblestone generator, or the red sand of the dunes, gave metal without end
 ServerEvents.recipes(e => {
   const wash = (from, results) => {

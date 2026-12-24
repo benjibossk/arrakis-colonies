@@ -54,6 +54,7 @@
   "dune.rank.harkonnen.3": "よそ者",
   "dune.rank.harkonnen.4": "標的",
   "dune.rep.change": "%1$s %2$s (%3$s) — %4$s",
+  "dune.ore_placed": "鉱石を岩に戻すことはできない。",
   "dune.rep.kill_cap": "今日の武勲はもう知れ渡った:明日まで、戦いで得られる評判やソラリは減る。",
   "dune.rep.rank_up": "%1$s:あなたは今や「%2$s」だ",
   "dune.rep.header": "── 名声 ──",
