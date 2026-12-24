@@ -15,11 +15,11 @@ flown in the game yet. Everything said here about weight is a judgement from the
 
 | Ship | Size x, y, z | Blocks | Block entities | Walkable cells | Crew stations | Other places | Suggested use |
 |---|---|---|---|---|---|---|---|
-| `block_shuttle` | 15 x 12 x 26 | 1138 | 4 | 122 | 6 | 4 of the 6 are passenger seats | first one to try in flight |
-| `block_frigate_atreides` | 25 x 19 x 52 | 6270 | 28 | 1092 | 5 | 6 beds, 3 mess seats | landed base until weight is measured |
-| `block_frigate_harkonnen` | 43 x 23 x 46 | 6173 | 22 | 853 | 5 | 6 beds, 4 seats | landed base until weight is measured |
+| `block_shuttle` | 15 x 12 x 26 | 1243 | 4 | 136 | 6 | 4 of the 6 are passenger seats | first one to try in flight |
+| `block_frigate_atreides` | 25 x 19 x 52 | 6352 | 28 | 1076 | 5 | 6 beds, 3 mess seats, 6 hold seats | landed base until weight is measured |
+| `block_frigate_harkonnen` | 43 x 23 x 46 | 6815 | 28 | 1439 | 5 | 6 beds, 4 seats | landed base until weight is measured |
 | `block_frigate_corrino` | 23 x 28 x 60 | 4396 | 23 | 636 | 5 | 6 beds, 2 seats, throne | second group to try |
-| `block_frigate_smugglers` | 25 x 14 x 46 | 3580 | 19 | 460 | 5 | 3 beds | second group to try |
+| `block_frigate_smugglers` | 25 x 14 x 46 | 3592 | 23 | 460 | 5 | 5 beds | second group to try |
 | `block_troop_transport` | 25 x 18 x 41 | 5665 | 36 | 1233 | 19 | 12 bunks; 14 of the 19 are trooper seats | landed base until weight is measured |
 | `block_heighliner` | 53 x 41 x 91 | 31030 | 4 | 2888 | 3 | gallery seats | fixed place, never assembled |
 
@@ -53,11 +53,11 @@ frigate** in any source. All crew sizes and room lists below are therefore ours.
 
 ## Shuttle (Guild lighter): `block_shuttle`
 
-15 x 12 x 26 blocks (x, y, z), 1138 blocks, 4 block entities.
+15 x 12 x 26 blocks (x, y, z), 1243 blocks, 4 block entities.
 
-A ribbed seed whose stern is an open ring, a small echo of the heighliner it serves. Orange visor and portholes.
+An off-white faceted wedge with a stepped belt, an undercut belly, a raked grey windscreen and trapezoid side windows.
 
-- **Deck 3**: the only deck. Rear ramp and porch inside the ring, hold with barrels, four passenger seats along the
+- **Deck 3**: the only deck. Rear ramp and porch at the stern, hold with barrels, four passenger seats along the
   walls, then the cockpit with two seats behind the visor.
 
 | Station | Seat | Controls | Faces |
@@ -77,16 +77,17 @@ A ribbed seed whose stern is an open ring, a small echo of the heighliner it ser
 |---|---|---|
 | Wiki | `Shield_Wall`: Shaddam IV came down "in a Starship Lighter with a Hutment full of Sardaukar". | The ship is a lighter: it links the ground and the big Guild ship. |
 | Wiki | No "Shuttle" page, no size or crew. | Nothing to follow for the plan. |
-| Film | Ribbed, pale, worn hulls and orange glass around the Guild. | Limestone ribs over andesite, orange glass. |
-| Ours | - | 2 crew and 4 passengers, one deck, ring-shaped stern. |
+| Film | Dune: Part Three concept art (private picture): faceted off-white shuttle, stepped belt, undercut belly, grey raked windscreen, roof light strips, pale benches. | Hull, windows, roof lights, light grey seats. |
+| Film | A second picture shows a far larger ship, a split double cone. | Not built: it does not fit in 15 x 12 x 26. |
+| Ours | - | 2 crew and 4 passengers, one deck, legs, mast, stern ramp (the film ship opens on its side). |
 
 ## Atreides frigate: `block_frigate_atreides`
 
-25 x 19 x 52 blocks (x, y, z), 6270 blocks, 28 block entities.
+25 x 19 x 52 blocks (x, y, z), 6352 blocks, 28 block entities.
 
 A long grey-green hull with a pale edge, olive bands, a red hawk on both flanks, twin swept fins and two glowing drives.
 
-- **Deck 4**: hold with crates, engine room aft. The entrance is the ramp under the chin.
+- **Deck 4**: hold with crates and six green seats, engine room aft with two copper machines. The entrance is the ramp under the chin.
 - **Deck 8**: mess at the bow, a gun sponson on each side, crew quarters with 6 beds, a free cabin aft to furnish.
 - **Deck 12**: bridge with commander, pilot and copilot behind the front window.
 
@@ -112,17 +113,21 @@ A long grey-green hull with a pale edge, olive bands, a red hawk on both flanks,
 | Wiki | House colours green, black and red. | Olive bands, red hawk, dark waterline. |
 | Wiki | `Shield`: ships can carry Holtzman shields. | Not built: there is no matching block. |
 | Film | Heavy, sober, stone-like Atreides ships. | Tuff hull, few openings. |
-| Ours | - | Fins, sponsons, all rooms and the crew of 5. |
+| Ours | - | Fins, sponsons, all rooms and the crew of 5. Roof seams, inlaid panels, radiators, sensor boxes and hatch. |
 
 ## Harkonnen frigate: `block_frigate_harkonnen`
 
-43 x 23 x 46 blocks (x, y, z), 6173 blocks, 22 block entities.
+43 x 23 x 46 blocks (x, y, z), 6815 blocks, 28 block entities.
 
-A black cross: a ball with a dome bridge, an arm on each side ending in a gun post, a ribbed tail with two pods. Red slits.
+A plated egg lying on its side: dark seams, red bridge windows like two eyes over a dark field, rows of pale spheres under the
+belly, a ribbed roller on each side that holds a gunner, our red ram on both flanks.
 
-- **Deck 4**: hold, entered by a five-wide ramp in the mouth of the ball.
-- **Deck 8**: great cabin with 4 seats, a corridor through each arm to its gunner, quarters with 6 beds, tail room free to furnish.
-- **Deck 16**: bridge under the dome, reached by a ladder from deck 8.
+The egg of the reference stands **upright**. Inside this footprint (23 blocks high, stations kept in place) it cannot, so the
+ship keeps its lying orientation.
+
+- **Deck 4**: hold, entered by a five-wide ramp under the bow.
+- **Deck 8**: war room with a table and 4 red seats, a corridor through each roller to its gunner, weapon racks, quarters with 6 beds, tail room free to furnish.
+- **Deck 16**: bridge in a closed box behind the red windows, reached by a ladder from deck 8.
 
 | Station | Seat | Controls | Faces |
 |---|---|---|---|
@@ -143,8 +148,8 @@ A black cross: a ball with a dome bridge, an arm on each side ending in a gun po
 |---|---|---|
 | Wiki | `Crushers`: Harkonnen military ships that join into a larger vessel, among the 2,000 ships used against the Atreides in 10,191. | Reads as an assembly of heavy modules. It does not really join with others. |
 | Wiki | House colours blue and orange; the film crest is a black sun. | Orange is kept for the interior lights only. Blue is not used. |
-| Film | 1984: round masses and side arms. Villeneuve: black, swollen, almost no windows. | Cross plan, blackstone, narrow red slits. |
-| Ours | - | All rooms, the gun posts in the arms, the crew of 5. |
+| Film | Two private pictures of a parade. The user and we read them as House Harkonnen (bald crowd, Giedi Prime architecture); **no written source confirms it**. Upright egg, open belly with rows of spheres, two side rollers. | Egg, plates, spheres, rollers, two sunk recesses at the stern. |
+| Ours | - | Drives, legs, ramp, all rooms, the gun posts, the crew of 5, and the emblem: ours, not the one of the pictures. |
 
 ## Corrino frigate: `block_frigate_corrino`
 
@@ -181,16 +186,16 @@ A pale lance pointed at both ends, with a gold waterline and a stepped tower cro
 
 ## Smugglers' freighter: `block_frigate_smugglers`
 
-25 x 14 x 46 blocks (x, y, z), 3580 blocks, 19 block entities.
+25 x 14 x 46 blocks (x, y, z), 3592 blocks, 23 block entities.
 
 Unequal modules bolted to a corridor: cockpit off-centre on one side, gun prong on the other, an open cargo deck with a
 crane, two different engines, an orange gun blister on the roof.
 
-- **Deck 4**: ramp (three wide) into the corridor; cockpit with 3 seats, bow gun, quarters with 3 beds, hold, engine
+- **Deck 4**: ramp (three wide) into the corridor; cockpit with 3 seats, bow gun, quarters with 5 beds, hold, engine
   room, open cargo deck with railings.
 - **Deck 8**: roof gun in the blister, reached by a ladder.
 
-There are 3 beds for 5 stations: the crew sleeps in shifts, or adds beds in the hold.
+Five beds for five stations.
 
 | Station | Seat | Controls | Faces |
 |---|---|---|---|
@@ -259,7 +264,7 @@ A dark hexagonal prism with a cut-gem bow, chevron ribs with copper lines, one r
 | Wiki | `Desert_War`, `Thufir_Hawat`: a troop carrier with about 300 Sardaukar was destroyed by a Fremen ornithopter. | Function of the ship. Reduced to 14 seats and 12 bunks at our scale. |
 | Wiki | `Battle_of_Arrakeen`: Fremen boarded captured Sardaukar ships under Atreides banners. | No fixed crest on the hull, so it can change hands. |
 | Film | Dark, sharp-edged, monolithic military ships. | Hexagonal section, deepslate, one eye slot. |
-| Ours | - | Capacity, side guns, dormitory, mess, staff room. |
+| Ours | - | Capacity, side guns, dormitory, mess, staff room, tuff and deepslate faces, yellow and black lane on the troop deck. |
 
 ## Guild heighliner (docking hall section): `block_heighliner`
 
@@ -312,8 +317,12 @@ The file also holds the air of the hall (about 130,000 entries, 359 KB) so that 
 - Not tested in the game: placement, glue, assembly, lift, balance, Create seats on a moving ship, several players aboard.
 - No engine, propeller, balloon or levitite is included. The glowing drives are decoration.
 - The guns are decoration too: a gunner has a seat and a free cell, not a weapon.
-- Some ceiling lights show on the outer skin (Harkonnen tail, Corrino tower, shuttle belly).
-- The Harkonnen frigate and the troop transport are very dark from outside. The Atreides roof is plain.
+- The Harkonnen ram is distorted by the curve of the flank.
+
+## Retouch of the hulls: what moved
+
+No station (seat or control), size, file name or orientation changed on any of these ships, and the heighliner file is the
+same byte for byte. On the shuttle the stern ring is gone; the ramp is still at the stern.
 
 ## Rebuild
 
