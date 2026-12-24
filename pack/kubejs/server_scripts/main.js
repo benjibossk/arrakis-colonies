@@ -79,6 +79,19 @@ function duneOriginFits(lvl, cx, cz) {
   }
   return true
 }
+// Places of Arrakis that must not fall on the arrival site, and the distance kept, in chunks.
+// Reads where the generator would put them, no chunk is generated.
+const ORIGIN_CLEAR = ['arrakis_sites', 'carryall_drop', 'crashed_ornithopter', 'fremen_village', 'harvester_harkonnen', 'harvester_smugglers',
+  'harvester_wreck', 'thopter_landing', 'arrakeen', 'carthag']
+const ORIGIN_CLEAR_CHUNKS = 5
+function duneOriginSets(state) {
+  const sets = []
+  state.possibleStructureSets().forEach(h => { if (ORIGIN_CLEAR.indexOf(String(h.getRegisteredName()).replace('dune:', '')) >= 0) sets.push(h) })
+  return sets
+}
+function duneOriginClear(state, sets, x, z) {
+  return !sets.some(h => state.hasStructureChunkInRange(h, x >> 4, z >> 4, ORIGIN_CLEAR_CHUNKS))
+}
 function duneOrigin(server) {
   const d = server.persistentData
   if (d.getBoolean('dune_origin_done')) return { x: d.getInt('dune_origin_x'), z: d.getInt('dune_origin_z') }
@@ -88,14 +101,20 @@ function duneOrigin(server) {
   var r, i, j
   // worlds started before this rule keep their crash site at 0,0
   if (d.getBoolean('dune_crash_done')) found = { x: 0, z: 0 }
+  let sandOnly = null   // open sand, but with a place nearby
+  const state = lvl.getChunkSource().getGeneratorState()
+  const sets = found ? [] : duneOriginSets(state)
   for (r = 0; r <= 40 && !found; r++) {
     for (i = -r; i <= r && !found; i++) {
       for (j = -r; j <= r && !found; j++) {
         if (Math.max(Math.abs(i), Math.abs(j)) !== r) continue
-        if (duneOriginFits(lvl, i * 160, j * 160)) found = { x: i * 160, z: j * 160 }
+        if (!duneOriginFits(lvl, i * 160, j * 160)) continue
+        if (duneOriginClear(state, sets, i * 160, j * 160)) found = { x: i * 160, z: j * 160 }
+        else if (!sandOnly) sandOnly = { x: i * 160, z: j * 160 }
       }
     }
   }
+  if (!found) found = sandOnly
   if (!found) found = { x: 0, z: 0 }
   d.putBoolean('dune_origin_done', true)
   d.putInt('dune_origin_x', found.x)

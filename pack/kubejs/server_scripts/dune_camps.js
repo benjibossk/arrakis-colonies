@@ -500,6 +500,8 @@ ServerEvents.tick(e => {
     s.runCommandSilent(`${at}smuggler_g] at @s run ${garde('smugglers', '~ ~ ~', '', Math.random() < 0.6)}`)
     s.runCommandSilent(`${at}smuggler_chief] at @s run ${capitaine('smugglers', '~ ~ ~', '')}`)
     s.runCommandSilent(`${at}corrino_g] at @s run ${garde('corrino', '~ ~ ~', '', false)}`)
+    // scrap hunters around a crashed ornithopter
+    s.runCommandSilent(`${at}scavenger] at @s run summon dune_creatures:brigand ~ ~ ~ {PersistenceRequired:1b}`)
     s.runCommandSilent(`${at}caladan_pecheur] at @s run ${CAMP_PECHEUR}`)
     CAMP_SITES.forEach(l => {
       if (resultat(s, `${at}${l[0]},limit=1] if entity @s`)) p.tell(TR(`camp.${l[1]}`).color(l[2]))

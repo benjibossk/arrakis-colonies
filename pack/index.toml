@@ -12754,7 +12754,7 @@ hash = "860c997f9e411d1a4a9463121b2de3d8f810336c33b498db0cf4c6e1ae2b34fc"
 
 [[files]]
 file = "kubejs/data/dune/structure/carryall_wreck.nbt"
-hash = "e3f6c2640a193a642646ac375406973f22a56a0f9096e35726c20aefbc5b4181"
+hash = "2a0cbafa744d0a547c6805ed8f19bfa35c596b1b3987d1f18b849a6df5c8db7b"
 
 [[files]]
 file = "kubejs/data/dune/structure/carthag.nbt"
@@ -14194,7 +14194,7 @@ hash = "3614a5f08289702c8c3628736c1af9ec7918cb457343488ec07ed43ed81f0c07"
 
 [[files]]
 file = "kubejs/server_scripts/dune_camps.js"
-hash = "6ae1fec0566cf646e85bf324dd5bc8b6ece9d42d76dd6e24104d1c7ee0b11217"
+hash = "e24b27b28faa67b49d3e14accdcfbe6fbd204e26e897b10850d69f195b5c1e75"
 
 [[files]]
 file = "kubejs/server_scripts/dune_colonies.js"
@@ -14322,7 +14322,7 @@ hash = "89e49c58eaccccc149a53a15e2ae7e1158dbbed121d06db429d81405c15a67cd"
 
 [[files]]
 file = "kubejs/server_scripts/main.js"
-hash = "00613b27516125611e15864e1880d2497c36f2efa7918646d0b61a87cb8e0456"
+hash = "de67dd4780514a80c2824acbbccbf1183f94499f6efb089f991129f4041d65f0"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_armures.js"

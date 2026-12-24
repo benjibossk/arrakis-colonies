@@ -180,7 +180,8 @@ def carryall(seed, name):
             t.set(x, 1, z, pick(r, (PL, 2), ('minecraft:iron_bars', 2), ('minecraft:polished_blackstone_slab', 2), ('minecraft:chain', 1)))
         if (x, 0, z) not in t.b: t.set(x, 0, z, pick(r, ('minecraft:black_concrete_powder', 1), ('minecraft:red_sand', 2), ('minecraft:coal_block', 1)))
     dune(t, r, -W - 2, 18, 5, 14, 5); dune(t, r, 4, Lc + 3, 9, 5, 5); dune(t, r, W + 1, 12, 3, 8, 3)
-    t.mark(0, 1, 5, 'harkonnen'); t.mark(6, 1, 16, 'harkonnen'); t.mark(-6, 1, 24, 'harkonnen_capitaine')
+    t.mark(0, 1, 5, 'harkonnen', 'harkonnen_g'); t.mark(6, 1, 16, 'harkonnen', 'harkonnen_g')
+    t.mark(-6, 1, 24, 'harkonnen', 'harkonnen_chef')  # an officer: 'harkonnen_capitaine' is the Warden of the forts
     ground(t, -W - 14, -9, W + 14, Lc + 11)
     t.save(name)
 
