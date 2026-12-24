@@ -64,5 +64,5 @@ def check(n):
     print(('BAD ' if bad else 'ok  ') + n, size, len(solid), 'blocks,', len(ms), 'markers,', len(chests), 'chests'); [print('    ' + v) for v in bad[:14]]
     return not bad
 if __name__ == '__main__':
-    r = [check(n) for n in sys.argv[1:] or ['arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district@2', 'fremen_ruins@17', 'sietch', 'ecological_station', 'harkonnen_fort', 'harkonnen_bunker', 'harkonnen_watchtower', 'giedi_factory', 'giedi_arena', 'caladan_keep', 'caladan_hamlet', 'kaitain_pavilion', 'kaitain_theatre', 'salusa_parade', 'salusa_prison', 'wallach_school', 'wallach_domes@2', 'terraformer@2']]
+    r = [check(n) for n in sys.argv[1:] or ['arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district@2', 'fremen_ruins@17', 'sietch', 'ecological_station', 'harkonnen_fort', 'harkonnen_bunker', 'harkonnen_watchtower', 'giedi_factory', 'giedi_arena', 'caladan_keep', 'caladan_hamlet', 'kaitain_pavilion', 'kaitain_theatre', 'salusa_parade', 'salusa_prison', 'wallach_school', 'wallach_domes@2', 'terraformer@2', 'guild_house@2']]
     sys.exit(not all(r))

@@ -857,5 +857,17 @@
   "dune.temple.veterans": "El barrio de los veteranos: x %s, z %s. Allí viven los que volvieron de la guerra. Pregunta por Farok.",
   "dune.farok.stranger": "Mi puerta está abierta a quienes las tribus conocen. Tú aún no eres uno de ellos. Ve en paz y deja mi agua donde está.",
   "dune.farok.sea": "Seguí la guerra por una sola razón: ver un mar. En un mundo lejano entré en él hasta el cuello. Cuando salí, la guerra me había abandonado. Toma esta jarra. Ya no temo a la sed.",
-  "dune.farok.known": "Mis vecinos cuentan sus batallas. Yo cuento las olas que recuerdo. Siéntate, si tienes las piernas cansadas."
+  "dune.farok.known": "Mis vecinos cuentan sus batallas. Yo cuento las olas que recuerdo. Siéntate, si tienes las piernas cansadas.",
+  "dune.camp.guild_house": "Una casa de la Cofradía Espacial. La sala está abierta a todos. Arriba, un Navegante flota en su gas y mira lo que aún no ha ocurrido.",
+  "dune.guild.where": "La casa de la Cofradía: x %s, z %s. Allí recibe un Navegante, a cambio de especia.",
+  "dune.guild.ask": "La placa de cobre está tibia. Deja %s de especia aquí y el Navegante mirará por ti.",
+  "dune.guild.done": "El casco calla. El Navegante solo mira una vez al día para el mismo visitante.",
+  "dune.guild.blind": "El Navegante mira y no encuentra nada nuevo por aquí. Conservas tu especia.",
+  "dune.guild.vision": "Una voz sin boca: «Muchos caminos. En la mayoría mueres de sed. En este, caminas».",
+  "dune.guild.seen.terraformer": "Ve lluvia que cae sobre la arena, bajo una máquina: x %s, z %s.",
+  "dune.guild.seen.fremen_ruins": "Ve ruinas más antiguas que los Fremen: x %s, z %s.",
+  "dune.guild.seen.sietch": "Ve un sietch, tras la roca: x %s, z %s.",
+  "dune.guild.seen.ecological_station": "Ve una estación ecológica: x %s, z %s.",
+  "dune.guild.seen.harkonnen_fort": "Ve una fortaleza Harkonnen: x %s, z %s.",
+  "dune.guild.seen.harvester_wreck": "Ve una cosechadora que el gusano dejó atrás: x %s, z %s."
 }

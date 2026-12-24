@@ -857,5 +857,17 @@
   "dune.temple.veterans": "Das Viertel der Veteranen: x %s, z %s. Dort leben jene, die aus dem Krieg heimkamen. Frag nach Farok.",
   "dune.farok.stranger": "Meine Tür steht denen offen, die die Stämme kennen. Du gehörst noch nicht dazu. Geh in Frieden und lass mein Wasser, wo es ist.",
   "dune.farok.sea": "Ich folgte dem Krieg aus einem einzigen Grund: um ein Meer zu sehen. Auf einer fernen Welt ging ich hinein, bis zum Hals. Als ich herauskam, hatte der Krieg mich verlassen. Nimm diesen Krug. Ich fürchte den Durst nicht mehr.",
-  "dune.farok.known": "Meine Nachbarn zählen ihre Schlachten. Ich zähle die Wellen, an die ich mich erinnere. Setz dich, wenn deine Beine müde sind."
+  "dune.farok.known": "Meine Nachbarn zählen ihre Schlachten. Ich zähle die Wellen, an die ich mich erinnere. Setz dich, wenn deine Beine müde sind.",
+  "dune.camp.guild_house": "Ein Haus der Raumgilde. Die Halle steht allen offen. Oben schwebt ein Navigator in seinem Gas und betrachtet, was noch nicht geschehen ist.",
+  "dune.guild.where": "Das Haus der Gilde: x %s, z %s. Dort empfängt ein Navigator, gegen Spice.",
+  "dune.guild.ask": "Die Kupferplatte ist warm. Lege %s Spice hierher, und der Navigator blickt für dich voraus.",
+  "dune.guild.done": "Die Hülle schweigt. Der Navigator blickt für denselben Besucher nur einmal am Tag voraus.",
+  "dune.guild.blind": "Der Navigator blickt voraus und findet hier nichts Neues. Du behältst dein Spice.",
+  "dune.guild.vision": "Eine Stimme ohne Mund: „Viele Pfade. Auf den meisten verdurstest du. Auf diesem gehst du.“",
+  "dune.guild.seen.terraformer": "Er sieht Regen auf den Sand fallen, unter einer Maschine: x %s, z %s.",
+  "dune.guild.seen.fremen_ruins": "Er sieht Ruinen, älter als die Fremen: x %s, z %s.",
+  "dune.guild.seen.sietch": "Er sieht einen Sietch hinter dem Fels: x %s, z %s.",
+  "dune.guild.seen.ecological_station": "Er sieht eine ökologische Station: x %s, z %s.",
+  "dune.guild.seen.harkonnen_fort": "Er sieht eine Harkonnen-Festung: x %s, z %s.",
+  "dune.guild.seen.harvester_wreck": "Er sieht einen Ernter, den der Wurm zurückließ: x %s, z %s."
 }

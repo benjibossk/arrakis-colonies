@@ -857,5 +857,17 @@
   "dune.temple.veterans": "老兵街区：x %s，z %s。从战争中归来的人住在那里。去找法罗克。",
   "dune.farok.stranger": "我的门向各部落认识的人敞开。你还不是。平安地走吧，别动我的水。",
   "dune.farok.sea": "我随军出征只为一个缘由：看一看海。在一个遥远的世界，我走进海里，水没到脖子。等我出来，战争已离我而去。拿着这只水罐吧。我不再惧怕干渴。",
-  "dune.farok.known": "邻居们数着自己的战斗。我数着还记得的海浪。腿累了就坐下吧。"
+  "dune.farok.known": "邻居们数着自己的战斗。我数着还记得的海浪。腿累了就坐下吧。",
+  "dune.camp.guild_house": "宇航公会的馆舍。大厅向所有人开放。楼上，一名领航员悬浮在气体之中，凝视着尚未发生之事。",
+  "dune.guild.where": "公会馆舍：x %s，z %s。领航员在那里接见来客，以香料为酬。",
+  "dune.guild.ask": "铜板微温。在此放上 %s 份香料，领航员便会为你观望。",
+  "dune.guild.done": "船壳沉默不语。领航员每天只为同一位来客观望一次。",
+  "dune.guild.blind": "领航员望去，附近没有新的东西。香料仍归你。",
+  "dune.guild.vision": "一个没有嘴的声音：“道路很多。在大多数路上，你死于干渴。在这条路上，你在行走。”",
+  "dune.guild.seen.terraformer": "它看见机器之下，雨落在沙上：x %s，z %s。",
+  "dune.guild.seen.fremen_ruins": "它看见比弗雷曼人更古老的废墟：x %s，z %s。",
+  "dune.guild.seen.sietch": "它看见岩石后的穴地：x %s，z %s。",
+  "dune.guild.seen.ecological_station": "它看见一座生态站：x %s，z %s。",
+  "dune.guild.seen.harkonnen_fort": "它看见一座哈克南要塞：x %s，z %s。",
+  "dune.guild.seen.harvester_wreck": "它看见沙虫留下的采集机：x %s，z %s。"
 }

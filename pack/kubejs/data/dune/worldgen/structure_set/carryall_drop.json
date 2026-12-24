@@ -34,6 +34,10 @@
    {
     "set": "dune:terraformer",
     "chunks": 5
+   },
+   {
+    "set": "dune:guild_house",
+    "chunks": 5
    }
   ]
  }

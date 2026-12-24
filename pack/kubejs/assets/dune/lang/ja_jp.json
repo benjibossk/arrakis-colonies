@@ -857,5 +857,17 @@
   "dune.temple.veterans": "古参兵の街区: x %s, z %s。戦から戻った者たちが住んでいる。ファロークを訪ねよ。",
   "dune.farok.stranger": "わしの戸は、部族に知られた者には開いている。おまえはまだ違う。安らかに去れ。わしの水には触れるな。",
   "dune.farok.sea": "戦に従った理由はただ一つ、海を見るためだ。遠い星で、首まで海に入った。上がったとき、戦はわしから去っていた。この水瓶を持っていけ。もう渇きは恐れん。",
-  "dune.farok.known": "隣人たちは戦の数を数える。わしは覚えている波を数える。足が疲れたなら、座るがいい。"
+  "dune.farok.known": "隣人たちは戦の数を数える。わしは覚えている波を数える。足が疲れたなら、座るがいい。",
+  "dune.camp.guild_house": "宇宙ギルドの館。広間は誰にでも開かれている。階上では航宙士がガスの中に浮かび、まだ起きていないことを見つめている。",
+  "dune.guild.where": "ギルドの館：x %s、z %s。スパイスと引き換えに航宙士が迎える。",
+  "dune.guild.ask": "銅の板は温かい。ここにスパイスを%s個置けば、航宙士があなたのために見る。",
+  "dune.guild.done": "船殻は沈黙している。航宙士が同じ客のために見るのは一日に一度だけだ。",
+  "dune.guild.blind": "航宙士は見たが、この辺りに新しいものはない。スパイスは手元に残る。",
+  "dune.guild.vision": "口のない声：「道は多い。そのほとんどで、おまえは渇いて死ぬ。この道では、おまえは歩いている」",
+  "dune.guild.seen.terraformer": "機械の下、砂に降る雨が見える：x %s、z %s。",
+  "dune.guild.seen.fremen_ruins": "フレメンより古い遺跡が見える：x %s、z %s。",
+  "dune.guild.seen.sietch": "岩の奥のシーチが見える：x %s、z %s。",
+  "dune.guild.seen.ecological_station": "生態観測所が見える：x %s、z %s。",
+  "dune.guild.seen.harkonnen_fort": "ハルコンネンの要塞が見える：x %s、z %s。",
+  "dune.guild.seen.harvester_wreck": "砂蟲が残していった採取機が見える：x %s、z %s。"
 }

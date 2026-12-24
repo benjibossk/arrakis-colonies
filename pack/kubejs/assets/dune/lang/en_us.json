@@ -857,5 +857,17 @@
   "dune.temple.veterans": "The veterans' quarter: x %s, z %s. Those who came back from the war live there. Ask for Farok.",
   "dune.farok.stranger": "My door is open to those the tribes know. You are not one of them yet. Go in peace, and leave my water where it stands.",
   "dune.farok.sea": "I followed the war for one reason: to see a sea. On a far world I walked into it, up to the neck. When I came out, the war had left me. Take this jar. I no longer fear thirst.",
-  "dune.farok.known": "My neighbours count their battles. I count the waves I remember. Sit, if your legs are tired."
+  "dune.farok.known": "My neighbours count their battles. I count the waves I remember. Sit, if your legs are tired.",
+  "dune.camp.guild_house": "A house of the Spacing Guild. The hall is open to all. Upstairs a Navigator hangs in its gas and looks at what has not happened yet.",
+  "dune.guild.where": "The house of the Guild: x %s, z %s. A Navigator receives there, for spice.",
+  "dune.guild.ask": "The copper plate is warm. Lay %s spice here and the Navigator will look for you.",
+  "dune.guild.done": "The hull is silent. The Navigator looks only once a day for the same visitor.",
+  "dune.guild.blind": "The Navigator looks and finds nothing new around here. Your spice stays yours.",
+  "dune.guild.vision": "A voice without a mouth: \"Many paths. In most of them you die thirsty. In this one, you walk.\"",
+  "dune.guild.seen.terraformer": "It sees rain falling on the sand, under a machine: x %s, z %s.",
+  "dune.guild.seen.fremen_ruins": "It sees ruins older than the Fremen: x %s, z %s.",
+  "dune.guild.seen.sietch": "It sees a sietch, behind the rock: x %s, z %s.",
+  "dune.guild.seen.ecological_station": "It sees an ecological station: x %s, z %s.",
+  "dune.guild.seen.harkonnen_fort": "It sees a Harkonnen fortress: x %s, z %s.",
+  "dune.guild.seen.harvester_wreck": "It sees a harvester that the worm left behind: x %s, z %s."
 }

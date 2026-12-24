@@ -357,6 +357,7 @@ function dvMenu(server, p) {
     let at = cityPos(server, name)
     if (at) p.tell(TR(DUNE_CITIES[name].k + '.where', at.x, at.z).color('aqua'))
   })
+  if (here === 'arrakis') guildWhere(server, p)   // dune_guild.js
   const place = dvPlace(server, here)
   if (place) p.tell(TR('voyage.place', place.x, place.z).color('aqua'))
   p.tell(TR('voyage.vehicles').color('gray'))

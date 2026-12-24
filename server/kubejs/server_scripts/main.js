@@ -82,7 +82,7 @@ function duneOriginFits(lvl, cx, cz) {
 // Places of Arrakis that must not fall on the arrival site, and the distance kept, in chunks.
 // Reads where the generator would put them, no chunk is generated.
 const ORIGIN_CLEAR = ['arrakis_sites', 'carryall_drop', 'crashed_ornithopter', 'fremen_village', 'harvester_harkonnen', 'harvester_smugglers',
-  'harvester_wreck', 'thopter_landing', 'arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district']
+  'harvester_wreck', 'thopter_landing', 'arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district', 'terraformer', 'guild_house']
 const ORIGIN_CLEAR_CHUNKS = 5
 function duneOriginSets(state) {
   const sets = []

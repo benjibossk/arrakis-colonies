@@ -36,6 +36,10 @@
     "chunks": 5
    },
    {
+    "set": "dune:guild_house",
+    "chunks": 5
+   },
+   {
     "set": "dune:arrakis_sites",
     "chunks": 5
    },

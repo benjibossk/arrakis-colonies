@@ -857,5 +857,17 @@
   "dune.temple.veterans": "Dzielnica weteranów: x %s, z %s. Mieszkają tam ci, którzy wrócili z wojny. Pytaj o Faroka.",
   "dune.farok.stranger": "Moje drzwi są otwarte dla tych, których znają plemiona. Ty jeszcze do nich nie należysz. Idź w pokoju i zostaw moją wodę tam, gdzie stoi.",
   "dune.farok.sea": "Poszedłem na wojnę z jednego powodu: by zobaczyć morze. Na dalekim świecie wszedłem w nie po szyję. Kiedy wyszedłem, wojna mnie opuściła. Weź ten dzban. Nie boję się już pragnienia.",
-  "dune.farok.known": "Moi sąsiedzi liczą swoje bitwy. Ja liczę fale, które pamiętam. Usiądź, jeśli masz zmęczone nogi."
+  "dune.farok.known": "Moi sąsiedzi liczą swoje bitwy. Ja liczę fale, które pamiętam. Usiądź, jeśli masz zmęczone nogi.",
+  "dune.camp.guild_house": "Dom Gildii Kosmicznej. Sala jest otwarta dla wszystkich. Na piętrze Nawigator unosi się w swoim gazie i patrzy na to, co jeszcze się nie stało.",
+  "dune.guild.where": "Dom Gildii: x %s, z %s. Nawigator przyjmuje tam w zamian za przyprawę.",
+  "dune.guild.ask": "Miedziana płyta jest ciepła. Połóż tu przyprawę (%s), a Nawigator spojrzy dla ciebie.",
+  "dune.guild.done": "Kadłub milczy. Nawigator patrzy dla tego samego gościa tylko raz dziennie.",
+  "dune.guild.blind": "Nawigator patrzy i nie znajduje tu nic nowego. Zachowujesz przyprawę.",
+  "dune.guild.vision": "Głos bez ust: „Wiele ścieżek. Na większości umierasz z pragnienia. Na tej idziesz.”",
+  "dune.guild.seen.terraformer": "Widzi deszcz padający na piasek pod maszyną: x %s, z %s.",
+  "dune.guild.seen.fremen_ruins": "Widzi ruiny starsze niż Fremeni: x %s, z %s.",
+  "dune.guild.seen.sietch": "Widzi sicz za skałą: x %s, z %s.",
+  "dune.guild.seen.ecological_station": "Widzi stację ekologiczną: x %s, z %s.",
+  "dune.guild.seen.harkonnen_fort": "Widzi twierdzę Harkonnenów: x %s, z %s.",
+  "dune.guild.seen.harvester_wreck": "Widzi żniwiarkę, którą zostawił czerw: x %s, z %s."
 }

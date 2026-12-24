@@ -19,6 +19,7 @@ S = [  # name, template, biomes, adaptation
     ('imperial_keep', 'imperial_keep', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
     ('veterans_district', 'veterans_district', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
     ('terraformer', 'terraformer', ['erg', 'deep_desert', 'salt_flats'], 'beard_box'),
+    ('guild_house', 'guild_house', ['shield_wall', 'erg', 'salt_flats'], 'beard_box'),
     ('fremen_ruins', 'fremen_ruins', ['erg', 'deep_desert'], 'none'),   # brings its own rock, dug into the sand
     ('harvester_wreck', 'spice_harvester', ['deep_desert', 'erg'], 'beard_thin'),
     # whole harvesters at work, built by gen_harvesters.py
@@ -39,18 +40,20 @@ S = [  # name, template, biomes, adaptation
     # trenches in the middle, the tower and the landing join their two ends; no adaptation, it would dig a moat around their own ground
     ('enfeil_battlefield', 'enfeil_trenches', ['enfeil_plain', 'enfeil_shore', 'enfeil_flats'], 'none'),
 ]
+SOUGHT = ('guild_house', 'terraformer', 'fremen_ruins', 'sietch', 'ecological_station', 'harkonnen_fort', 'harvester_wreck')   # told by the Guild (dune_guild.js), like the rings
 JOINED = {'enfeil_battlefield': {'tower': 'enfeil_okimora', 'landing': 'enfeil_landing'}}   # further pools, named by the jigsaw blocks of the pieces
 PREFERRED = {'enfeil_battlefield': ['dune:enfeil_plain']}   # looked for first; the other biomes of the place are allowed
-GROUND = {'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -2, 'terraformer': -2, 'enfeil_battlefield': -7}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
+GROUND = {'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -2, 'terraformer': -2, 'guild_house': -2, 'enfeil_battlefield': -7}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
 # Both rings draw the same angle from the world seed: Carthag stands beyond Arrakeen, in the same direction, over twice as far, the temple between them, and the Keep of Muad'Dib beyond all three
 RING = {'arrakeen': (12, 51004), 'carthag': (28, 51011), 'alia_temple': (20, 51019), 'imperial_keep': (36, 51020), 'veterans_district': (6, 51021), 'enfeil_battlefield': (6, 51018)}   # one per world
 CITIES = {'arrakeen': 8, 'carthag': 8, 'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8}
-SMALL = {**CITIES, 'terraformer': 5, 'arrakis_sites': 5, 'fremen_village': 6}
+SMALL = {**CITIES, 'terraformer': 5, 'guild_house': 5, 'arrakis_sites': 5, 'fremen_village': 6}
 # Big places of a planet share one set: a set never puts two of its structures closer than its separation.
 # name: ({structure: weight}, spacing, separation, salt, {set to stay clear of: chunks}, (radius, max_rise, min_y) of flat dry ground). Never let two sets avoid each other.
 SETS = {
     'arrakis_sites': ({'sietch': 5, 'ecological_station': 5, 'harkonnen_fort': 3, 'harkonnen_outpost': 6, 'fremen_ruins': 4}, 17, 9, 51001, {**CITIES, 'fremen_village': 7}, (28, 14, -64)),
     'terraformer': ({'terraformer': 1}, 40, 18, 51023, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7}, (30, 12, -64)),
+    'guild_house': ({'guild_house': 1}, 44, 20, 51024, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7}, (40, 12, -64)),
     'harvester_wreck': ({'harvester_wreck': 1}, 22, 8, 51003, SMALL, (16, 10, -64)),
     'harvester_harkonnen': ({'harvester_harkonnen': 1}, 32, 15, 51013, SMALL, (24, 10, -64)),
     'harvester_smugglers': ({'harvester_smugglers': 1}, 38, 17, 51014, SMALL, (20, 10, -64)),
@@ -70,7 +73,7 @@ def spread(sp, sep, salt, clear, ground):
     return {'type': 'dune_creatures:clear_of', 'spacing': sp, 'separation': sep, 'salt': salt, **({'clear_of': [{'set': f'dune:{k}', 'chunks': n} for k, n in clear.items()]} if clear else {}),
             'ground': {'radius': r, 'max_rise': rise, 'min_y': low}}
 for name, tpl, biomes, adapt in S:
-    if name in RING: w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})  # looked up by the scripts
+    if name in RING or name in SOUGHT: w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})  # looked up by the scripts
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
     w(f'worldgen/template_pool/{name}/start.json', {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
         'element_type': 'minecraft:single_pool_element', 'location': f'dune:{k}', 'processors': 'minecraft:empty', 'projection': 'rigid'}}

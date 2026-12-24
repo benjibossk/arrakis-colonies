@@ -857,5 +857,17 @@
   "dune.temple.veterans": "Le quartier des vétérans : x %s, z %s. Ceux qui sont revenus de la guerre y vivent. Demande Farok.",
   "dune.farok.stranger": "Ma porte est ouverte à ceux que les tribus connaissent. Tu n'en es pas encore. Va en paix, et laisse mon eau où elle est.",
   "dune.farok.sea": "J'ai suivi la guerre pour une seule raison : voir une mer. Sur un monde lointain, j'y suis entré jusqu'au cou. Quand j'en suis sorti, la guerre m'avait quitté. Prends cette jarre. Je ne crains plus la soif.",
-  "dune.farok.known": "Mes voisins comptent leurs batailles. Moi, je compte les vagues dont je me souviens. Assieds-toi, si tes jambes sont lasses."
+  "dune.farok.known": "Mes voisins comptent leurs batailles. Moi, je compte les vagues dont je me souviens. Assieds-toi, si tes jambes sont lasses.",
+  "dune.camp.guild_house": "Une maison de la Guilde spatiale. La salle est ouverte à tous. À l'étage, un Navigateur flotte dans son gaz et regarde ce qui n'est pas encore arrivé.",
+  "dune.guild.where": "La maison de la Guilde : x %s, z %s. Un Navigateur y reçoit, contre de l'épice.",
+  "dune.guild.ask": "La plaque de cuivre est tiède. Posez %s épices ici et le Navigateur regardera pour vous.",
+  "dune.guild.done": "La coque se tait. Le Navigateur ne regarde qu'une fois par jour pour le même visiteur.",
+  "dune.guild.blind": "Le Navigateur regarde et ne trouve rien de nouveau par ici. Vous gardez votre épice.",
+  "dune.guild.vision": "Une voix sans bouche : « Beaucoup de chemins. Dans la plupart, vous mourez de soif. Dans celui-ci, vous marchez. »",
+  "dune.guild.seen.terraformer": "Il voit la pluie tomber sur le sable, sous une machine : x %s, z %s.",
+  "dune.guild.seen.fremen_ruins": "Il voit des ruines plus vieilles que les Fremen : x %s, z %s.",
+  "dune.guild.seen.sietch": "Il voit un sietch, derrière la roche : x %s, z %s.",
+  "dune.guild.seen.ecological_station": "Il voit une station écologique : x %s, z %s.",
+  "dune.guild.seen.harkonnen_fort": "Il voit une forteresse Harkonnen : x %s, z %s.",
+  "dune.guild.seen.harvester_wreck": "Il voit une moissonneuse que le ver a laissée derrière lui : x %s, z %s."
 }
