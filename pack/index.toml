@@ -258,47 +258,47 @@ hash = "d2d30af0495aa1ed92a7e1d35a3987642dd0a47005ca450a817eaf492af771af"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "89de1e32ced9ae621006960beb3f88cdc785df1bcf71d8bcdfe10ecd9cbfc5d0"
+hash = "8b20825772290b66ac6beb406850ea850bcea9c1aa342ad714ca6d7696a133d7"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "2859323852bf7d6f5a907e843b8992257796f620152786289796e668ca763804"
+hash = "b594393fc1b2368b20749bc981f7c21e9fc42aa2d986dcef880d8c603e45ec2a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "af18f67176442794302d2b4f6a0e150a64d78374a3944c47acfe2e9befc0733b"
+hash = "8c493cddf91e2bfde7f49919dd69fd1f21f77557230e3746e2cac660afe6ebf4"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "fd17f3a6bd58bcf70f0945a7245e22eff2c292c028da7daad234b7f39fa0cd1a"
+hash = "858f9749934f9a8f400db3cb665aa9deed3609c946f9a45d68b1e390a923e073"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "232ff60838a30f09433c22d6a685b925c51ec936cb1ce7f3b999964470178516"
+hash = "5ae659e055ad51c4103e13bb90b5e0d237a78e58e45a7ef6cd798faab0e1a63f"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "bab75ab0e93cfd8c82fd97ccafba684ca2a55ff2995b266471a58304f32a3ddc"
+hash = "f4f89c4931a94d0e20e686d266b43a1330660c3f96b5601e0537e63c569e05e5"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "7a66149b46a2d461f5e76f1ab3454bca19bd48c2fc31d685c49bb7c8a98d5a8a"
+hash = "8e1b11eceb602d969ce75f2041bb29caa1b8a00f4622617bd026a012dc9a9b1a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "4ea61ff99311fc84ea1495094facaf869d1128d91d4dd3bb5d5e85ae22781d0a"
+hash = "93a837d882f5a266860aeffa1616b1b87f23250430ce6d5bcfcfae8e43de4e78"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "ec18cf9c5d5cf8d6f4b08931b4a67c20fc94e08e19ad59db8ecda60c0692d539"
+hash = "b22cd55b26f96bd3647f8f9851c96acae7632686eff86db730e63f305f19ab3a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "6d7bc39ff098e8526278c734afa6ae1e8884a015b253c6e03044f2878ed53ba6"
+hash = "c9b03d2cf43c9b88083ca044ef8a2b50cf59bc99cf4bcc48254ba9f51d34e19b"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "ad34a8af29319805f9685bdd8b6367e4b2f085b183f2cc237ddc27381e3125f2"
+hash = "fc54003e6f4b7718127a2269a4a518cd7b6859cabe580ed0f061a8dbddf5f11e"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/death_still.json"
@@ -16766,11 +16766,19 @@ hash = "b3f2af5ac741474372cb9e4c4e8ba4ac4b54fb26e6258f7c6bf7c4085c761b4b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_eras.js"
-hash = "ef5446031b47b4ad49a3e0a0f0b5d89cc3faae55097c11f2efc9c4445e634ad7"
+hash = "6fcae5ae15369213771e9093a56083c17c21d9bf79067dd67e3d1f675706f41d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_eras_engine.js"
-hash = "5e37c6ebae1af6cd20420fbb92c61664c29ac2731d1b61ad74147552ac57d5b7"
+hash = "c36c8b457f902431d031c4e1d03b31d76ce8e56a224cbe536c88e52022e081f7"
+
+[[files]]
+file = "kubejs/server_scripts/dune_exodus.js"
+hash = "f29d03b20694544e65954932b36513a83b418f1b285fccd216ff61e929c5558a"
+
+[[files]]
+file = "kubejs/server_scripts/dune_exodus_engine.js"
+hash = "54e6d4918e6837252a4a1168b4945f9ca8064bc303aa87e49752fd4e2bf8400f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"
@@ -16894,7 +16902,7 @@ hash = "e2f9a24a7bb7133cebf269e4dd3e1d71e6b7d31dd123b6162f255e6adf44b0c8"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops.js"
-hash = "9e3ab8ca6e93799aea12bdbee1d8bcd89e715fb28d54de72d73f547d4012b61d"
+hash = "47f85a5a72c5f8d14787d79be7caeafbf72f1d877de75c2fa9d42275bc5328a8"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_engine.js"
@@ -17027,6 +17035,10 @@ hash = "13f907de01133f383c535406f0628a011cf0b91f0d1bb76606c3df451fde0632"
 [[files]]
 file = "kubejs/server_scripts/dune_story_c6.js"
 hash = "eb72acbe3adea1489608cb6bf835fb4f1feb16775f8f07b2fe423a8ae37670ca"
+
+[[files]]
+file = "kubejs/server_scripts/dune_story_c7.js"
+hash = "a44b52c00d273eba512742e42ab22f7fd9bba990c3213570069eb6477238363d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_d1.js"
