@@ -444,6 +444,21 @@ materials come from the line); one `dune:relic` item with no per-find name, the 
 eight sites, the museum halls and the looters wait for the measure in play. The finished dig counts as the era deed `dig`
 (listed in `ERA_DEEDS` by lot A).
 
+**Second slice built** (`dune_dig_more.js`, `dune_dig_fields.js`): four field sites on Arrakis beside the camp, each an existing structure with one puzzle of its own, solved by looking.
+
+| Site | Structure | Puzzle |
+| --- | --- | --- |
+| Forgotten station | `ecological_station` | Five old beds and how far each plant grew: find the one right mix of 27. Three cuttings |
+| Broken cliff | `scenery/rock_arch_1` | Three columns of rock, one of them upside down: put seven samples in order of age. Three tries |
+| Round shrine | `scenery/round_platform_2` | Ten missing tiles in a floor that follows one hidden symmetry. Three tries |
+| Lost freight yard | `ship_cargo_yard` | Nine crates, one of another weight: three weighings. Two tries |
+
+- A test solves every puzzle from what the player can see, and checks that only one answer fits.
+- **No limit of one dig per world.** One file is open at a time. The next one names the site worked least often. A site worked before pays half the solari and no new trust.
+- **The ground comes back.** It is saved before the first block. It is given back when everybody is 40 blocks away, unless a claim, a colony or a new chest is there. Camps dug before this version are left as they are.
+- **Nothing stays stuck.** A spoiled puzzle closes the file and it can be started again. `/dune_dig leave` closes a file; anybody can use it when the whole team is offline.
+- Not built: the four sites on other worlds, the looters, the halls of the museum.
+
 ---
 
 ### Addition 7. Giedi Prime made again
@@ -530,6 +545,20 @@ This is the one large addition with a lasting change of land. The page says it p
 **Risks:** soldiers must hold a quiet state without attacking at sight: check first in one tower with six guards. Better Combat must not break a silent strike.
 
 **First slice, as built** (`/dune_raid`). One aim (copy the orders), one own copy of `harkonnen_bunker`, six guards for one player and up to eleven. The commander plays one answer, chosen from the way in (drain, gate, roof, breach), not two of eight: barred drain, lamps on the gate, a second man on the roof, a wall watch. Time of day and weapons are recorded but not used; the temper is only a word. Not built: password, dogs, false prisoner, plan at the command table, tools, the other aims, rewards on the map. No jar change: the guards are calm because soldiers of that side only go for front fighters, and the script decides what they see. The deed `raid` is reported to the eras.
+
+**Second slice built** (`dune_raid_more.js`, `dune_raid_aims.js`): three forts, five aims, eight pairs.
+
+| Fort | Aims |
+| --- | --- |
+| Bunker | Copy the orders, steal the pay chest, take the overseer alive |
+| Watchtower | Free a prisoner, steal the pay chest |
+| Fort | Burn the store, free a prisoner, take the overseer alive |
+
+- **Each aim is another act.** The chest opens with three words overheard from three guards. The prisoner is under one of three hatches and one man carries the key. The overseer walks out in front of you. The store burns with two lights if you read the wind; a third light raises the alarm.
+- **Memory.** One commander meets you three times, with three aims (two in the tower). He keeps his answer to your way in. He also plays one answer to your habit: a listener if you came by night, a count of his men if you killed three, horns if you were heard, checks of every noise if nobody saw you. Each answer empties a post. A way used twice running is shut, and nobody watches it any more.
+- **Pay.** Only those who took part are paid. Before, any player within 200 blocks during the approach was paid.
+- **Nothing stays stuck.** If the bearer dies or leaves for 60 seconds, the raid goes back to the step that won the load. If no ground suits a fort, another kind is tried.
+- Not built: dogs (a listener does that work), false prisoner, the plan at the command table, the tools, the sixth aim, the outpost as a reward.
 
 ---
 
@@ -661,6 +690,13 @@ This is the one large addition with a lasting change of land. The page says it p
 
 **Risks:** the longest texts of the list. In a group of four one player runs the town: others must be able to vote on each matter. Several colonies: one council per colony, and matters pay once per team.
 
+**As built** (`dune_council_more.js` completes the first three matters): thirty matters, each with at least one answer that asks for an act in the town.
+
+- **Works.** Blocks placed where a rule wants them, goods, a building level, visits, a trail of three signs outside the town, an inquiry among four citizens of whom one lies, a fight.
+- **Later effects.** Some answers bring another matter back later. Laws close or help answers.
+- **Pay.** Trust is paid once for each card kept, at most 20 for one House, team and era. Losses have no limit.
+- **Safety.** The men of the council count in the 120 soldiers. The blocks of a finished work belong to the town: the first blow warns, a second within ten seconds breaks the block and gives nothing. Explosions and machines are not covered.
+
 ---
 
 ### Addition 12. Named companies
@@ -760,6 +796,27 @@ This is the one large addition with a lasting change of land. The page says it p
 | **Total, normal reading** | **223.5** | **221** | **215.5** | **221.5** |
 
 A player who does only the tasks of one profile gets these hours. A player alone who does everything gets more, but the four columns must not be added for a group.
+
+### 4.1 Digs, raids and council as built
+
+Calculated from the code on 25 December 2026, not measured. Active play only: no waiting, no second visit to the same site, aim or matter.
+
+- **Low:** the player knows the way and has the goods. **Probable:** a first game.
+- **Digs.** Camp 0.2 / 1.4 h, plus four field sites at about 4 / 9.5 min.
+- **Raids.** Eight pairs, 119 min in all for a first game (13 to 16 min each); low is about 45 % of that.
+- **Council.** Every path through the thirty matters, each answer with the same chance: 12.8 min for one matter, reading included. Low takes the shortest path: 3.4 min. A building level counts 3 min only, because its blocks are already in the colony line.
+- **Other profiles** join part of the work. Their share is the one of the recount before this lot (about a quarter).
+
+| Hours, low / probable | Builder | Explorer | Fighter | Colony |
+| --- | --- | --- | --- | --- |
+| Digs | 0.1 / 0.4 | 0.5 / 2.0 | 0.1 / 0.4 | 0.1 / 0.4 |
+| Raids | 0.2 / 0.5 | 0.2 / 0.5 | 0.9 / 2.0 | 0.2 / 0.5 |
+| Council | 0.4 / 1.6 | 0.4 / 1.6 | 0.4 / 1.6 | 1.7 / 6.4 |
+| **Sum** | **0.7 / 2.5** | **1.1 / 4.1** | **1.4 / 4.0** | **2.0 / 7.3** |
+| The same three before this lot | 0.0 / 0.8 | 0.2 / 1.9 | 0.1 / 1.2 | 0.1 / 1.8 |
+| **Added** | **0.7 / 1.7** | **0.9 / 2.2** | **1.3 / 2.8** | **1.9 / 5.5** |
+
+This is far below the table above (17 to 20 h for these three additions). A puzzle or a quiet raid is a matter of minutes, not of an hour. No profile gets near 200 hours with it.
 
 ---
 
