@@ -261,6 +261,33 @@ for (const [n, cap] of [[1, 0], [4, 40], [8, 0], [8, 120]]) {
   assert(w.players.every(p => !p.tags.has('dune_front_fighter')))
   assert.deepStrictEqual(w.bad, [])
 }
+// ---------- their sappers: a minute to come back and defuse, 5 seconds near the gun ----------
+{
+  const { w, api } = start(1, { seed: 3 }), p = w.players[0]
+  const theirs = () => api.g.battleMem.run.fuses.filter(f => f.theirs)
+  const click = f => {
+    let held = false
+    api.fire('BlockEvents.rightClicked', { player: p, server: api.s, hand: 'MAIN_HAND', item: { id: 'minecraft:air' }, block: api.blockAt(f.x, f.y, f.z), cancel() { held = true } })
+    assert(held, 'the click on the charge is ours')
+  }
+  // stops at the first alert of the counter-attack
+  let alert = 0
+  for (let i = 0; i < 1400 && !alert && fight(w, api, i); i++) { seconds(w, api, 1); if (api.g.battleMem.run && theirs().length) alert = theirs()[0].t }
+  assert(alert >= 50 && alert <= 60, 'an alert of ' + alert + ' s')
+  const run = api.g.battleMem.run, guns = run.b.guns, left = run.b.charges.length, f = theirs()[0]
+  // too far: the job stops at once and the charge still burns
+  p.x = f.x + 40; p.z = f.z; click(f); seconds(w, api, 2)
+  assert(!Object.keys(api.g.battleMem.jobs).length && theirs().length == 1)
+  // near, with an empty hand
+  p.x = f.x + 2; click(f); seconds(w, api, 6)
+  assert.strictEqual(theirs().length, 0, 'defused')
+  assert.strictEqual(run.b.charges.length, left - 1)
+  assert.strictEqual(run.b.guns, guns, 'the gun is saved')
+  // it does not blow later, and the next one is told a minute before too
+  let next = 0
+  for (let i = 0; i < 130 && !next; i++) { seconds(w, api, 1); if (theirs().length) next = theirs()[0].t }
+  if (left > 1) assert(next >= 50, 'the next alert: ' + next + ' s')
+}
 // ---------- everybody leaves, then a restart: the charge is given back, no soldier twice ----------
 {
   const { w, api } = start(4, { seed: 5 })

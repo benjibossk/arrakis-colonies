@@ -313,13 +313,14 @@ function battleCharges(s) {
     return false
   })
   if (blown) battleSaveRun(s)                   // or a restart would give it back
-  // their sappers: 20 seconds before the charge blows, it is seen on one of our guns
-  if (b.charges.length && b.charges[0] - b.t <= BATTLE_FUSE && run.shownCharge != b.charges[0]) {
-    run.shownCharge = b.charges[0]
+  // their sappers: BATTLE_ALERT seconds before the charge blows, it is seen on one of our guns. When that gun is not
+  // in the world yet, the alert waits for it.
+  if (b.charges.length && b.charges[0] - b.t <= BATTLE_ALERT && run.shownCharge != b.charges[0]) {
     let gun = battleMem.guns['o' + Math.max(0, b.guns - 1)]
     if (gun && gun.up) {
-      run.fuses.push({ x: gun.x, y: gun.y, z: gun.z, t: battleClamp(b.charges[0] - b.t, 3, BATTLE_FUSE), theirs: true, at: b.charges[0] })
-      s.tell(TR('battle.sapper', gun.x, gun.z).color('red'))
+      run.shownCharge = b.charges[0]
+      run.fuses.push({ x: gun.x, y: gun.y, z: gun.z, t: battleClamp(b.charges[0] - b.t, 3, BATTLE_ALERT), theirs: true, at: b.charges[0] })
+      s.tell(TR('battle.sapper', gun.x, gun.z, Math.max(3, b.charges[0] - b.t)).color('red'))
     }
   }
 }

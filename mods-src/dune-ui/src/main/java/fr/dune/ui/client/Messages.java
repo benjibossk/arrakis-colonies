@@ -25,10 +25,12 @@ final class Messages {
     private static final int JUST_NOW = 40;    // ticks after a click on somebody, during which an answer opens a window
     private static final int KEPT = 300;
     private static final int SHOWN = 4;
+    private static final int LATE = 200;       // ticks: older news stays in the journal only
+    private static final int HURRIED = 60;     // ticks a card stays when others wait
 
     private static final List<Entry> JOURNAL = new ArrayList<>();
     private static final List<Entry> GATHERED = new ArrayList<>();
-    private static final Deque<Entry> WAITING = new ArrayDeque<>();
+    private static final Deque<Card> WAITING = new ArrayDeque<>();
     private static final List<Card> CARDS = new ArrayList<>();
     private static final Deque<Card> WARNINGS = new ArrayDeque<>();
     @Nullable
@@ -40,12 +42,37 @@ final class Messages {
 
     private static final class Card {
         final Entry entry;
+        final Component text;
+        final boolean more;
         final int life;
         int age;
+        int waited;
+        boolean drawn;
 
         Card(Entry entry, int life) {
             this.entry = entry;
+            this.text = entry.text();
+            this.more = false;
             this.life = life;
+        }
+
+        Card(Entry entry) {
+            this.entry = entry;
+            int brief = entry.brief();
+            this.text = entry.text(brief);
+            this.more = brief < entry.lines().size();
+            this.life = 80 + Math.min(200, text.getString().length() * 2);
+        }
+
+        /** Too late, or its time is over. */
+        boolean done(boolean hurry) {
+            if (!drawn) {
+                return ++waited > LATE && !danger();
+            }
+            if (hurry && age >= HURRIED) {
+                age = Math.max(age, life - 12); // it fades
+            }
+            return ++age >= life;
         }
 
         boolean danger() {
@@ -127,18 +154,23 @@ final class Messages {
             return; // nothing is drawn behind them: what is said waits
         }
         boolean covered = covered(minecraft);
-        CARDS.removeIf(card -> (!covered || card.danger()) && ++card.age >= card.life);
+        if (!minecraft.options.hideGui) {
+            CARDS.removeIf(card -> (!covered || card.danger()) && card.done(!WAITING.isEmpty()));
+        }
         if (!WARNINGS.isEmpty() && ++WARNINGS.peek().age >= WARNINGS.peek().life) {
             WARNINGS.poll();
         }
-        for (Iterator<Entry> waiting = WAITING.iterator(); waiting.hasNext(); ) {
-            Entry entry = waiting.next();
+        if (!covered) {
+            WAITING.removeIf(card -> ++card.waited > LATE && !card.danger());
+        }
+        for (Iterator<Card> waiting = WAITING.iterator(); waiting.hasNext(); ) {
+            Card next = waiting.next();
             long taken = CARDS.stream().filter(card -> !covered || card.danger()).count();
             if (taken >= SHOWN) {
                 break;
             }
-            if (!covered || entry.topic() == Topic.DANGER) {
-                CARDS.add(new Card(entry, 80 + Math.min(200, entry.text().getString().length() * 2)));
+            if (!covered || next.danger()) {
+                CARDS.add(next);
                 waiting.remove();
             }
         }
@@ -190,7 +222,7 @@ final class Messages {
         if (entry.topic() == Topic.DANGER && entry.red()) {
             WARNINGS.add(new Card(entry, 120));
         } else {
-            WAITING.add(entry);
+            WAITING.add(new Card(entry));
         }
     }
 
@@ -223,15 +255,16 @@ final class Messages {
     /** Returns the height for the next card, or -1 when there is no room left. */
     private static int card(GuiGraphics g, Font font, int width, int y, int w, int floor, Card card, float partial) {
         Entry entry = card.entry;
-        List<FormattedCharSequence> lines = font.split(entry.text(), w - 34);
-        boolean asks = !entry.answers().isEmpty() && entry == question;
-        int room = Math.max(1, Math.min(9, (floor - y - (asks ? 34 : 24)) / 10));
+        List<FormattedCharSequence> lines = font.split(card.text, w - 34);
+        boolean asks = !entry.answers().isEmpty() && entry == question, hint = asks || card.more;
+        int room = Math.max(1, Math.min(9, (floor - y - (hint ? 34 : 24)) / 10));
         boolean cut = lines.size() > room;
         int shown = Math.min(lines.size(), room);
-        int h = 22 + shown * 10 + (asks ? 11 : 0);
+        int h = 22 + shown * 10 + (hint ? 11 : 0);
         if (y + h > floor) {
             return -1;
         }
+        card.drawn = true;
         float light = card.light(partial);
         int x = width - w - 4 + Math.round((1 - Math.min(1, (card.age + partial) / 5)) * 14);
         int color = Theme.alpha(entry.color(), light);
@@ -246,8 +279,8 @@ final class Messages {
                     g.drawString(font, "...", Math.min(end, x + w - 12), y + 18 + i * 10, Theme.alpha(Theme.DIM, light));
                 }
             }
-            if (asks) {
-                g.drawString(font, Component.translatable("dune.ui.answer", UiClient.JOURNAL.getTranslatedKeyMessage()),
+            if (hint) {
+                g.drawString(font, Component.translatable(asks ? "dune.ui.answer" : "dune.ui.more", UiClient.JOURNAL.getTranslatedKeyMessage()),
                         x + 27, y + 19 + shown * 10, Theme.alpha(Theme.SPICE, light));
             }
         }

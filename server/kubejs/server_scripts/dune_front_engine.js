@@ -100,7 +100,7 @@ function frontHouse(st) {
 // a House that a teammate of the attackers serves (st.leadFriends, set by dune_leaders.js)
 function frontFair(st, house, l) {
   let owner = st.own[l], friends = (st.leadFriends || {})[house] || []
-  return warFoes(st, house).indexOf(owner) >= 0 && owner != 'bene_gesserit' && owner != house && l != st.frontLast &&
+  return warFoes(st, house).indexOf(owner) >= 0 && owner != 'bene_gesserit' && owner != house && l != st.frontLast && !warFresh(st, l) &&
     warLandsOf(st, owner).length >= 2 && friends.indexOf(owner) < 0
 }
 // The richest of them, a little by chance
@@ -145,7 +145,7 @@ function frontClose(st, result) {
   st.frontStock = {}
   Object.keys(f.need).forEach(k => { st.frontStock[k] = Math.min(f.have[k], Math.floor(f.need[k] / 2)) })
   if (result == 'won') {
-    st.own[f.land] = f.house
+    warTake(st, f.land, f.house)
     st.men[f.land] = 12
     warAim(st, f.house, 3)
     warAim(st, f.foe, -2)

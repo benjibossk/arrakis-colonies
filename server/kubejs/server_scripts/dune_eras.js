@@ -71,7 +71,9 @@ function eraCard(s, p) {
       let mine = (st.vote.votes[String(p.uuid)] || {})[q.id]
       p.tell(TR('era.hinge.' + q.id).color('white'))
       let buttons = []
-      q.options.forEach(o => buttons.push(dvButton('era.option.' + q.id + '.' + o, mine == o ? 'green' : 'gray', `/dune_era vote ${q.id} ${o}`), ' '))
+      // the answer already given is told in words, not by its colour alone
+      q.options.forEach(o => buttons.push(dvButton(mine == o ? 'era.choice.mine' : 'era.choice', mine == o ? 'green' : 'white',
+        `/dune_era vote ${q.id} ${o}`, TO('era.option.' + q.id + '.' + o)), ' '))
       dvTellraw(s, p, buttons)
     })
   } else if (eraReady(st, facts)) {

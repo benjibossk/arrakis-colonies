@@ -191,9 +191,10 @@ function opsDetail(p, run) {
   if (step.kind == 'build') p.tell(TR('op.built', String(run.built.length), String(step.count)).color('gray'))
   if (step.kind == 'escort') p.tell(TR('op.wounded', String(opsWoundedAlive(run)), String(opsWoundedNeed(step))).color('gray'))
 }
-function opsCard(s, p) {
+// brief: after the line that names the next step, what to do and where, not the whole card again
+function opsCard(s, p, brief) {
   let data = opsLoad(s), run = data.run
-  p.tell(TR('op.title').color('gold'))
+  if (!brief) p.tell(TR('op.title').color('gold'))
   if (!opsLive(data)) {
     p.tell(TR('op.none').color('gray'))
     Object.keys(OPS).filter(id => typeof eraShows != 'function' || eraShows(s, id) === true).forEach(id => {
@@ -206,11 +207,11 @@ function opsCard(s, p) {
     return
   }
   let step = opsNow(run)
-  p.tell(opsName(run).color('white'))
-  p.tell(TR('op.step', String(run.step + 1), String(opsSteps(run).length), opsStepName(run, step.id)).color('white'))
+  if (!brief) p.tell(opsName(run).color('white'))
+  if (!brief) p.tell(TR('op.step', String(run.step + 1), String(opsSteps(run).length), opsStepName(run, step.id)).color('white'))
   opsDetail(p, run)
   p.tell(opsWhere(p, run.places[step.place]))
-  p.tell((step.roles.length > 1 ? TR('op.roles2', TR('op.role.' + step.roles[0]), TR('op.role.' + step.roles[1])) : TR('op.roles1', TR('op.role.' + step.roles[0]))).color('dark_aqua'))
+  if (!brief) p.tell((step.roles.length > 1 ? TR('op.roles2', TR('op.role.' + step.roles[0]), TR('op.role.' + step.roles[1])) : TR('op.roles1', TR('op.role.' + step.roles[0]))).color('dark_aqua'))
   let row = []
   if (step.kind == 'give') row.push(dvButton('op.button.give', 'green', '/dune_mission give'), ' ')
   row.push(dvButton('op.button.card', 'aqua', '/dune_mission'), ' ', dvButton('op.button.stop', 'red', '/dune_mission stop'))
@@ -268,7 +269,7 @@ function opsAdvance(s, data, skipped) {
   s.tell(TR('op.next', opsName(run), opsStepName(run, opsNow(run).id)).color('gold'))
   opsSave(s, data)
   opsBar(s, run)
-  joueurs(s).forEach(p => opsCard(s, p))
+  joueurs(s).forEach(p => opsCard(s, p, true))
 }
 function opsLose(s, data, counts) {
   opsFail(data.run)

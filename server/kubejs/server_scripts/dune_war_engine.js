@@ -28,6 +28,7 @@ const WAR_KEYS = Object.keys(WAR_HOUSES)
 const WAR_CAP = 40            // troops kept in reserve at most
 const WAR_AFTER = 40          // gauge of a House the day after its triumph
 const WAR_SHAKEN = 15         // what the other Houses lose that day
+const WAR_KEEP = 2            // days during which a land just taken is left alone, the day of the conquest included
 const WAR_ANGER = 10          // days during which everybody turns against the winner
 
 function warNew() {
@@ -85,13 +86,21 @@ const warFoes = (st, h) => {
   return typeof leadTruce == 'function' ? foes.filter(k => !leadTruce(st, h, k)) : foes
 }
 
+// A land just conquered: its new master digs in, nobody attacks it yet. Saves without st.taken have none.
+const warFresh = (st, l) => !!st.taken && st.taken[l] !== undefined && st.day - st.taken[l] < WAR_KEEP
+function warTake(st, l, h) {
+  st.own[l] = h
+  if (!st.taken) st.taken = {}
+  st.taken[l] = st.day
+}
+
 // Best land to take: rich, badly kept, held by a House close to its aim. null = stay home
 function warTarget(st, h, rnd) {
   const foes = warFoes(st, h), led = typeof leadOdds == 'function'
   const need = led ? leadOdds(st, h) : 1.05
   const best = { land: null, score: 0 }
   Object.keys(WAR_LANDS).forEach(l => {
-    if (foes.indexOf(st.own[l]) < 0) return
+    if (foes.indexOf(st.own[l]) < 0 || warFresh(st, l)) return
     // the land of an open operation waits for the players (dune_front_engine.js)
     if (st.front && (st.front.state == 'open' || st.front.state == 'battle') && st.front.land == l) return
     let odds = st.pool[h] / (st.men[l] * WAR_LANDS[l].wall + 1)
@@ -110,7 +119,7 @@ function warBattle(st, h, l, rnd) {
   st.pool[h] -= sent
   st.fought = true
   if (a > d) {
-    st.own[l] = h
+    warTake(st, l, h)
     st.men[l] = Math.max(5, sent * 0.6)
     warAim(st, from, -2); warAim(st, h, 1)
     st.news.push(['taken', h, l, from])

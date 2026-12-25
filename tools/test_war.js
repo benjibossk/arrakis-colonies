@@ -60,5 +60,22 @@ for (let g = 1; g <= 50; g++) {
   W.warTurn(st, W.warSeeded(st.seed))
   assert.strictEqual(JSON.stringify(told), JSON.stringify(st.news.filter(n => n[0] == 'taken' || n[0] == 'held')))
 }
+// a land just taken is left alone for WAR_KEEP (2) days: no land won and lost on the same day or the next one
+{
+  let taken = 0
+  for (let g = 1; g <= 60; g++) {
+    const st = W.warNew(), last = {}, rnd = W.warSeeded(g * 7919)
+    delete st.taken // a save made before this rule
+    for (let d = 0; d < 200; d++) {
+      W.warTurn(st, rnd)
+      st.news.filter(n => n[0] == 'taken').forEach(n => {
+        assert(last[n[2]] === undefined || st.day - last[n[2]] >= 2, n[2] + ' taken again after ' + (st.day - last[n[2]]) + ' day(s)')
+        last[n[2]] = st.day
+        taken++
+      })
+    }
+  }
+  assert(taken > 60, 'the war stands still')
+}
 if (games >= 200) for (const h of W.WAR_KEYS) assert((wins[h] || 0) / games > 0.03 && (wins[h] || 0) / games < 0.45, h + ' is out of balance')
 console.log('ok')

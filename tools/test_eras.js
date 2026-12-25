@@ -268,6 +268,18 @@ test('texts: every key of the eras, the council and the chapter is in the 11 lan
   assert.strictEqual(fs.readdirSync(dir).length, 11)
 })
 
+test('the answers of the council are buttons in brackets, and the one given is told in words', () => {
+  const code = src('dune_eras.js')
+  assert.ok(/mine == o \? 'era\.choice\.mine' : 'era\.choice'/.test(code))
+  const dir = path.join(__dirname, '../server/kubejs/assets/dune/lang')
+  fs.readdirSync(dir).forEach(file => {
+    const lang = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'))
+    ;['choice', 'choice.mine', 'button.council', 'button.chronicle', 'button.card', 'button.leaders'].forEach(k =>
+      assert.ok(/^\[.+\]$/.test(lang['dune.era.' + k] || ''), file + ' ' + k))
+    assert.ok(lang['dune.era.choice.mine'].length > lang['dune.era.choice'].length + 1, file)
+  })
+})
+
 test('the reset of a new cycle names nothing of a base or a colony', () => {
   const code = src('dune_eras.js'), reset = code.slice(code.indexOf('function eraReset('), code.indexOf('// end of the reset'))
   assert.ok(reset.length > 100)

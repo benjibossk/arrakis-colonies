@@ -6,6 +6,9 @@
 const BATTLE_STEP = 10                        // seconds of battle in one step of figures
 const BATTLE_PHASES = [['guns', 0], ['assault', 480], ['counter', 1200], ['command', 1680]]
 const BATTLE_WARN = 120                       // the counter-attack is announced this long before
+// their sappers in the counter-attack: the first charge blows after BATTLE_SAP_FIRST, then one each BATTLE_ALERT.
+// It is told and seen BATTLE_ALERT before: time to cross the field (about 150 blocks at a run) and 5 s to defuse.
+const BATTLE_SAP_FIRST = 90, BATTLE_ALERT = 60
 const BATTLE_END = 2700                       // 45 minutes
 const BATTLE_WAVES = 3, BATTLE_WAVE = 600     // supply is taken at 0, 10 and 20 minutes
 const BATTLE_COMPANY = 12
@@ -262,7 +265,7 @@ function battleStep(b) {
     // companies with no leader follow the plan of the phase
     b.companies.forEach(c => { if (!c.owner) c.order = phase == 'counter' ? 'hold' : 'attack' })
     // their sappers bring one charge for each gun of ours
-    if (phase == 'counter') for (let i = 0; i < b.guns; i++) b.charges.push(b.t + 30 + i * 40)
+    if (phase == 'counter') for (let i = 0; i < b.guns; i++) b.charges.push(b.t + BATTLE_SAP_FIRST + i * BATTLE_ALERT)
   }
   if (b.t % BATTLE_WAVE == 0 && b.t < BATTLE_WAVE * BATTLE_WAVES) battleWave(b, events)
 

@@ -144,7 +144,7 @@ One player alone gives general orders before the battle, then takes one role at 
 | Field guns | 2 to 4 | Red mark on the ground 3 s before impact. Hurt soldiers and players | Turrets of `dune_enfeil.js` |
 | Buggy and sandbike | 1 or 2 | Carry a crew, enemy ones attack a post, destroyed by a charge or a gun | `dune-vehicles` (sandbike, buggy, ornithopter). **They have no weapon and no NPC driver today** |
 | Ornithopter | 1 | Drops one load on a marked zone, then leaves | `dune-vehicles`; the NPC version can be a moving display |
-| Placed charge | As supplied | 20 s of fuse, seen and heard by both camps | Fuse of `dune_atomics.js`, 8 s planting of Enfeil |
+| Placed charge | As supplied | Ours: 20 s of fuse. Theirs, on our guns: told 60 s before, one a minute. Seen and heard by both camps | Fuse of `dune_atomics.js`, 8 s planting of Enfeil |
 | Worm | 0 or 1 | Comes if the guns fire too long on open sand, and spares nobody | `dune-worms`, `dune_noise.js` |
 
 **No explosion breaks a block.** This is already the rule of the atomics and of Enfeil. Create Big Cannons shells break blocks, so the guns of the battle are ours; `ENFEIL.md` reached the same conclusion. The field stands at least 250 blocks from any colony.

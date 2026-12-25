@@ -16,6 +16,7 @@ import org.jetbrains.annotations.Nullable;
 record Entry(Topic topic, String key, @Nullable Component speaker, List<Component> lines, List<Answer> answers,
              boolean red, long day) {
     static final String CHARACTER = "entity.dune.npc_";
+    private static final int BRIEF = 130; // characters
 
     record Answer(Component label, Style style) {
     }
@@ -105,8 +106,21 @@ record Entry(Topic topic, String key, @Nullable Component speaker, List<Componen
     }
 
     Component text() {
+        return text(lines.size());
+    }
+
+    /** How many of the lines go on a card: a whole menu is read in its window or in the journal. */
+    int brief() {
+        int count = 1, length = lines.isEmpty() ? 0 : lines.getFirst().getString().length();
+        while (count < lines.size() && length + lines.get(count).getString().length() <= BRIEF) {
+            length += lines.get(count++).getString().length();
+        }
+        return Math.min(count, lines.size());
+    }
+
+    Component text(int count) {
         MutableComponent all = Component.empty();
-        for (int i = 0; i < lines.size(); i++) {
+        for (int i = 0; i < count; i++) {
             all.append(i == 0 ? "" : " ").append(lines.get(i));
         }
         return all;
