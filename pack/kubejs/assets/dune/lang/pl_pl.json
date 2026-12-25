@@ -803,6 +803,8 @@
   "dune.hskill.bene_gesserit.truth": "Zmysł prawdy",
   "dune.hskill.bene_gesserit.mother": "Matka Wielebna",
   "dune.raid.attacker": "Najazd na %s. Napastnik: %s.",
+  "dune.raid.recalled_small": "%s: Sardaukarzy zostali odwołani. Żaden inny wróg nie nadchodzi: kolonia jest jeszcze zbyt mała, by przyciągnąć najazd.",
+  "dune.raid.recalled": "%s: Sardaukarzy zostali odwołani. Tym razem żaden inny wróg nie zdołał dotrzeć do kolonii.",
   "dune.duel.shield_off": "W tym pojedynku nie ma tarcz: wyłącz swoją.",
   "dune.duel.on_foot": "Pojedynek toczy się pieszo. Najpierw zsiądź.",
   "dune.duel.no_room": "Nie ma tu miejsca na pojedynek. Odejdź kilka kroków.",
