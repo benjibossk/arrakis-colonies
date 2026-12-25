@@ -535,6 +535,10 @@
   "Ein Lager brechen",
   "Wählt ein feindliches Lager, besiegt Wache und Hauptmann und plündert es. Die Quest ist erfüllt, wenn der Hauptmann fällt."
  ],
+ "c08/front": [
+  "Die Front",
+  "Bereitet ein Haus einen Angriff vor, wartet ein Depot in der Wüste. Füllt es, stellt mit Marschbefehlen Soldaten auf, greift an und gewinnt eine Schlacht. Mit /dune_front lest ihr den Plan."
+ ],
  "c08/envoys": [
   "Freunde in der Wüste",
   "Besucht das Lager eines Verbündeten: Der Hauptmann teilt Wasser und Rationen. Die Quest ist mit eurem Besuch erfüllt."

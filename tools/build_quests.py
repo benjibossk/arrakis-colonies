@@ -287,6 +287,7 @@ CH = [
         Q('scout', [('minecraft:spyglass', 1)], [('dunemm:spiced_ration', 8)],
           ['c00s/o_' + f for f in FACTIONS], 0, 0, any_dep=1),
         Q('clear', ['custom:dune:lame_harkonnen'], [('dunemm:plasteel_ingot', 8)], ['scout'], 2, 0, icon='dune:lame_harkonnen'),
+        Q('front', ['custom:dune:command_baton'], [('dune:solari', 32)], OATHS, 6, 0, any_dep=1, icon='dune:command_baton'),
         Q('envoys', ['custom:dune:solari'], [('dune:literjon', 2), ('dune:solari', 16)], ['clear'], 4, 0, icon='dune:solari'),
     ]),
     ('c09', 'minecraft:compass', [

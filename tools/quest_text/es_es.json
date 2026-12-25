@@ -535,6 +535,10 @@
   "Romper un campamento",
   "Elegid un campamento enemigo, venced a su guardia y capitán y saqueadlo. La misión se completa cuando cae el capitán."
  ],
+ "c08/front": [
+  "El frente",
+  "Cuando una Casa prepara un ataque, un depósito espera en el desierto. Llénalo, aposta soldados con órdenes de leva, ataca y gana una batalla. Escribe /dune_front para leer el plan."
+ ],
  "c08/envoys": [
   "Amigos en el desierto",
   "Visitad el campamento de un aliado: el capitán comparte agua y raciones. La misión se completa con tu visita."

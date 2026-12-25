@@ -535,6 +535,10 @@
   "Briser un camp",
   "Choisissez un camp ennemi, battez sa garde et son capitaine, puis pillez-le. La quête se valide à la mort du capitaine."
  ],
+ "c08/front": [
+  "Le front",
+  "Quand une Maison prépare une attaque, un dépôt attend dans le désert. Remplissez-le, placez des soldats avec des ordres de levée, puis attaquez et gagnez une bataille. Tapez /dune_front pour lire le plan."
+ ],
  "c08/envoys": [
   "Des amis dans le désert",
   "Visitez le camp d'un allié : le capitaine partage eau et rations. La quête se valide à votre visite."

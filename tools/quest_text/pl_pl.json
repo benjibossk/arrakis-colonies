@@ -535,6 +535,10 @@
   "Rozbić obóz",
   "Wybierzcie wrogi obóz, pokonajcie straż i kapitana, a potem go złupcie. Zadanie zalicza się, gdy padnie kapitan."
  ],
+ "c08/front": [
+  "Front",
+  "Gdy Ród szykuje atak, na pustyni czeka skład. Napełnij go, rozstaw żołnierzy rozkazami mobilizacji, zaatakuj i wygraj bitwę. Wpisz /dune_front, aby przeczytać plan."
+ ],
  "c08/envoys": [
   "Przyjaciele na pustyni",
   "Odwiedźcie obóz sojusznika: kapitan dzieli się wodą i racjami. Zadanie zalicza się po wizycie."

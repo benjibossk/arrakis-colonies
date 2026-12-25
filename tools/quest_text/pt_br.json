@@ -535,6 +535,10 @@
   "Arrasar um acampamento",
   "Escolham um acampamento inimigo, vençam a guarda e o capitão e saqueiem-no. A missão se completa quando o capitão cai."
  ],
+ "c08/front": [
+  "A frente",
+  "Quando uma Casa prepara um ataque, um depósito espera no deserto. Encha-o, posicione soldados com ordens de convocação, ataque e vença uma batalha. Digite /dune_front para ler o plano."
+ ],
  "c08/envoys": [
   "Amigos no deserto",
   "Visitem o acampamento de um aliado: o capitão divide água e rações. A missão se completa com a sua visita."

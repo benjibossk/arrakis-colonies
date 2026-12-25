@@ -535,6 +535,10 @@
   "Break a Camp",
   "Pick an enemy camp, defeat its guard and captain, then loot it. The quest completes when the captain falls."
  ],
+ "c08/front": [
+  "The Front",
+  "When a House prepares an attack, a depot waits in the desert. Fill it, post soldiers with muster orders, then attack and win one battle. Type /dune_front to read the plan."
+ ],
  "c08/envoys": [
   "Friends in the Desert",
   "Visit the camp of an ally: the captain shares water and rations. The quest completes on your visit."

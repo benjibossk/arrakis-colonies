@@ -535,6 +535,10 @@
   "Sfondare un accampamento",
   "Scegliete un accampamento nemico, sconfiggete guardie e capitano e saccheggiatelo. La missione si completa quando cade il capitano."
  ],
+ "c08/front": [
+  "Il fronte",
+  "Quando una Casa prepara un attacco, un deposito attende nel deserto. Riempilo, schiera soldati con gli ordini di leva, poi attacca e vinci una battaglia. Scrivi /dune_front per leggere il piano."
+ ],
  "c08/envoys": [
   "Amici nel deserto",
   "Visitate l'accampamento di un alleato: il capitano divide acqua e razioni. La missione si completa con la tua visita."
