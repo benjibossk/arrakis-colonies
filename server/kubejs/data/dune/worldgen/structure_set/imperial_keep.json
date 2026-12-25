@@ -6,11 +6,13 @@
   }
  ],
  "placement": {
-  "type": "minecraft:concentric_rings",
+  "type": "dune_creatures:one_site",
   "distance": 36,
-  "spread": 1,
-  "count": 1,
-  "preferred_biomes": "#dune:has_structure/imperial_keep",
-  "salt": 51020
+  "salt": 51020,
+  "ground": {
+   "radius": 46,
+   "max_rise": 24,
+   "min_y": -64
+  }
  }
 }

@@ -6,11 +6,13 @@
   }
  ],
  "placement": {
-  "type": "minecraft:concentric_rings",
+  "type": "dune_creatures:one_site",
   "distance": 20,
-  "spread": 1,
-  "count": 1,
-  "preferred_biomes": "#dune:has_structure/alia_temple",
-  "salt": 51019
+  "salt": 51019,
+  "ground": {
+   "radius": 46,
+   "max_rise": 24,
+   "min_y": -64
+  }
  }
 }
