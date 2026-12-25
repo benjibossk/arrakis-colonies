@@ -47,7 +47,7 @@ g.companyCard(s, p)
 
 // the officer: first squad at the front, wounded when it is lost
 g.companyOfficer(s, p, 'atreides')
-g.frontForceOpen(s, p, 'atreides')
+g.frontForceOpen(s, p, 'atreides', 'imperial_basin')
 seconds(w, api, 3)
 const f = () => g.warGet(s).front
 assert(f(), 'an operation')
