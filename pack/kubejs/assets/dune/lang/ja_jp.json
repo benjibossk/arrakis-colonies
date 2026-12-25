@@ -1880,6 +1880,7 @@
  "dune.outpost.men": "守備隊：%s／%s人。",
  "dune.outpost.collected": "スパイスを%s個受け取りました。",
  "dune.outpost.left": "前哨基地を撤去しました。食料、スパイス、欠員のない分隊が戻ります。",
+ "dune.outpost.left_paid": "輸送隊の食料は家がすでに支払ったため、戻りません。",
  "dune.outpost.busy": "襲撃中はできません。",
  "dune.outpost.card": "前哨基地%s、位置 %s、%s。",
  "dune.outpost.state": "兵：%s／%s。食料は戦争日%s日分。受け取れるスパイス：%s。",

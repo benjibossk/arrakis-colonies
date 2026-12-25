@@ -179,6 +179,11 @@ for (const n of [1, 2, 4, 8]) {
   p.x = o.x; p.z = o.z; seconds(w, api, 7)
   assert.strictEqual(men(w), 6)
   assert.strictEqual(tagged(w, 'dune_field_cart').length, 0)
+  // the solari were paid for this food: taking the post down does not give it back as well
+  const had = p.items[BREAD] || 0
+  g.outpostLeave(api.s, p)
+  assert.strictEqual(p.items[BREAD] || 0, had)
+  assert(said(p, 'left_paid'))
   assert.deepStrictEqual(w.bad, [])
 }
 // a post that falls while a convoy is on its way: the goods come home

@@ -34,7 +34,7 @@ function outpostJoin(s, to, men) {
 function outpostStock(s, to, goods) {
   const o = outpostTo(s, to)
   if (!o) return
-  Object.keys(goods).forEach(k => outpostFill(o, k, goods[k]))
+  Object.keys(goods).forEach(k => outpostSold(o, k, goods[k]))
   outpostPut(s)
 }
 
@@ -172,10 +172,11 @@ function outpostLeave(s, p) {
   if (outpostMem.busy == o.id) { p.tell(TR('outpost.busy').color('red')); return }
   outpostRemove(d, o.id)
   outpostPut(s)
-  Object.keys(o.food).forEach(k => fieldGive(s, o.owner, FRONT_NEEDS[k].item, o.food[k]))
+  Object.keys(o.food).forEach(k => fieldGive(s, o.owner, FRONT_NEEDS[k].item, outpostBack(o, k)))
   fieldGive(s, o.owner, 'dunemm:spice', o.spice)
   fieldGive(s, o.owner, 'dune:muster_mercenary', Math.floor(o.men.length / 3))
   p.tell(TR('outpost.left').color('gray'))
+  if (Object.keys(o.food).some(k => outpostBack(o, k) < o.food[k])) p.tell(TR('outpost.left_paid').color('gray'))
 }
 
 // ---------- the war day (dune_war.js) ----------

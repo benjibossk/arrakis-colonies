@@ -391,8 +391,9 @@ function frontFoe(s, st, post, troop, extra) {
   frontSummon(s, f.id, troop, 'theirs', 0, frontCampAt(site), frontPostAt(site, f, post), 'attack', extra, '')
 }
 const frontFoeLimit = (s, mine) => {
-  const cap = s.persistentData.getInt('dune_front_soldiers')
-  return Math.min(FRONT_FOES_ALIVE, Math.max(4, (cap ? cap - (typeof fieldLive == 'function' ? fieldLive() : 0) : FRONT_ARMY + FRONT_FOES_ALIVE) - mine))
+  // convoys and outposts share the limit of the planet (120, dune_field.js)
+  const free = (s.persistentData.getInt('dune_front_soldiers') || 120) - (typeof fieldLive == 'function' ? fieldLive() : 0)
+  return Math.min(FRONT_FOES_ALIVE, Math.max(4, Math.min(free, FRONT_ARMY + FRONT_FOES_ALIVE) - mine))
 }
 function frontNextWave(s, st, mine) {
   const f = st.front, bat = frontMem.bat, short = frontSpend(f)

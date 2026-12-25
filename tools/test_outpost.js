@@ -2,7 +2,7 @@
 const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert')
 const DIR = path.join(__dirname, '../server/kubejs/server_scripts'), ctx = vm.createContext({ console })
 const names = ['outpostNew', 'outpostAdd', 'outpostOf', 'outpostsOf', 'outpostRemove', 'outpostRoom', 'outpostFill', 'outpostEnlist', 'outpostFall', 'outpostLasts', 'outpostFoes', 'outpostEnough',
-  'outpostTurn', 'outpostStep', 'outpostAnnounce', 'OUTPOST_MEN', 'OUTPOST_HUNGER', 'OUTPOST_SPICE_MAX', 'OUTPOST_FIGHT', 'OUTPOST_DAYS', 'FRONT_SQUADS']
+  'outpostSold', 'outpostBack', 'OUTPOST_AWAY', 'outpostTurn', 'outpostStep', 'outpostAnnounce', 'OUTPOST_MEN', 'OUTPOST_HUNGER', 'OUTPOST_SPICE_MAX', 'OUTPOST_FIGHT', 'OUTPOST_DAYS', 'FRONT_SQUADS']
 ;['dune_war_engine.js', 'dune_front_engine.js', 'dune_outpost_engine.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(DIR, f), 'utf8'), ctx, { filename: f }))
 vm.runInContext(`;this.g = { ${names.join(', ')} }`, ctx)
 const g = ctx.g, foe = () => 'harkonnen', never = () => 1, always = () => 0
@@ -52,8 +52,28 @@ const whats = list => list.map(e => e.what).join()
 {
   const { d, o } = make(1)
   d.raid = { id: o.id, foe: 'harkonnen', day: 3, state: 'told', foes: 8, flag: 100, t: 0 }
-  for (let day = 2; day < 60; day++) assert.strictEqual(whats(g.outpostTurn(d, day, see({ houses: ['fremen'] }), foe, always)), day == 3 ? 'raid_now' : '')
-  assert(o.hunger == 0 && d.posts.length == 1 && d.raid)
+  for (let day = 2; day < 60; day++) assert.strictEqual(whats(g.outpostTurn(d, day, see({ houses: ['fremen'] }), foe, always)), '')
+  assert(o.hunger == 0 && d.posts.length == 1)
+  assert(!d.raid, 'the raiders do not keep the other Houses waiting')
+}
+// back after two days away: it still has a whole war day to defend its post
+{
+  const { d, o } = make(1, true)
+  d.raid = { id: o.id, foe: 'harkonnen', day: 3, state: 'told', foes: 8, flag: 100, t: 0 }
+  for (const day of [3, 4]) g.outpostTurn(d, day, see({ houses: [] }), foe, never)
+  assert.strictEqual(whats(g.outpostTurn(d, 5, see(), foe, never)), 'raid_now')
+  assert.strictEqual(whats(g.outpostTurn(d, 6, see(), foe, never)), 'fell')
+}
+// the food of a convoy was paid: it feeds the men first, and is not given back
+{
+  const { o, d } = make(1)
+  g.outpostFill(o, 'bread', 20); g.outpostFill(o, 'water', 20)
+  assert.strictEqual(g.outpostSold(o, 'bread', 30), 30)
+  assert.strictEqual(g.outpostBack(o, 'bread'), 20)
+  g.outpostTurn(d, 2, see(), foe, never)
+  assert.deepStrictEqual([o.food.bread, g.outpostBack(o, 'bread')], [44, 20])
+  for (let day = 3; day < 8; day++) g.outpostTurn(d, day, see(), foe, never)
+  assert.deepStrictEqual([o.food.bread, g.outpostBack(o, 'bread')], [14, 14])
 }
 // a raid: told a day before, due, then settled by the figures; never on a young or an empty post, one at a time
 {

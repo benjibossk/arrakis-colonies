@@ -1880,6 +1880,7 @@
  "dune.outpost.men": "Garrison: %s of %s men.",
  "dune.outpost.collected": "You collect %s spice.",
  "dune.outpost.left": "The outpost is taken down. Food, spice and whole squads come back to you.",
+ "dune.outpost.left_paid": "The food of the convoys, already paid by the House, stays behind.",
  "dune.outpost.busy": "Not during a raid.",
  "dune.outpost.card": "Outpost %s, at %s, %s.",
  "dune.outpost.state": "Men: %s of %s. Food for %s war days. Spice to collect: %s.",

@@ -1880,6 +1880,7 @@
  "dune.outpost.men": "수비대: %s/%s명.",
  "dune.outpost.collected": "스파이스 %s개를 거두었습니다.",
  "dune.outpost.left": "전초기지를 철거했습니다. 식량, 스파이스, 온전한 분대가 돌아옵니다.",
+ "dune.outpost.left_paid": "수송대의 식량은 가문이 이미 값을 치렀으므로 남습니다.",
  "dune.outpost.busy": "습격 중에는 할 수 없습니다.",
  "dune.outpost.card": "전초기지 %s, 위치 %s, %s.",
  "dune.outpost.state": "병사: %s/%s. 식량: 전쟁일 %s일분. 거둘 스파이스: %s.",

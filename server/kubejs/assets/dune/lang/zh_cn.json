@@ -1880,6 +1880,7 @@
  "dune.outpost.men": "守军：%s/%s人。",
  "dune.outpost.collected": "你收取了%s份香料。",
  "dune.outpost.left": "前哨站已拆除。食物、香料和满员小队归还给你。",
+ "dune.outpost.left_paid": "车队运来的食物已由家族付款，不予归还。",
  "dune.outpost.busy": "袭击期间不可。",
  "dune.outpost.card": "前哨站%s，位于%s，%s。",
  "dune.outpost.state": "士兵：%s/%s。食物可供%s个战争日。可收取香料：%s。",

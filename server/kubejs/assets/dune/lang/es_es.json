@@ -1880,6 +1880,7 @@
  "dune.outpost.men": "Guarnición: %s de %s hombres.",
  "dune.outpost.collected": "Recoges %s de especia.",
  "dune.outpost.left": "El puesto se desmonta. Recuperas víveres, especia y escuadras completas.",
+ "dune.outpost.left_paid": "Los víveres de los convoyes, ya pagados por la Casa, se quedan.",
  "dune.outpost.busy": "No durante un asalto.",
  "dune.outpost.card": "Puesto avanzado %s, en %s, %s.",
  "dune.outpost.state": "Hombres: %s de %s. Víveres para %s días de guerra. Especia por recoger: %s.",

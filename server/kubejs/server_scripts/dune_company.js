@@ -9,16 +9,17 @@ const companyDay = s => warGet(s).day
 // The barracks of the colonies this player manages: [{ id, x, z, level }], best first
 function companyBarracks(s, p) {
   const out = []
-  try {
-    FrontColonies.getInstance().getColonies(frontLevel(s)).forEach(c => {
+  // MineColonies 1.1.1451. One colony that cannot be read does not hide the others
+  FrontColonies.getInstance().getColonies(frontLevel(s)).forEach(c => {
+    try {
       if (!c.getPermissions().getRank(p.uuid).isColonyManager()) return
       let level = 0
       c.getServerBuildingManager().getBuildings().values().forEach(b => {
         if (String(b.getBuildingType().getRegistryName().getPath()) == 'barracks') level = Math.max(level, b.getBuildingLevel())
       })
       out.push({ id: 'c' + c.getID(), x: c.getCenter().getX(), z: c.getCenter().getZ(), level: level })
-    })
-  } catch (err) { console.warn('company: colonies not read: ' + err) }
+    } catch (err) { console.warn('company: a colony was not read: ' + err) }
+  })
   return out.sort((a, b) => b.level - a.level)
 }
 

@@ -11,6 +11,7 @@ const OUTPOST_DAYS = 6                // war days of food the store holds, for a
 const OUTPOST_SPICE_MAX = 15          // spice waiting at the post
 const OUTPOST_WARN = 7, OUTPOST_HUNGER = 10 // war days without food: the warning, the end
 const OUTPOST_RAID = 0.35             // chance of a new raid on a war day
+const OUTPOST_AWAY = 5                // war days raiders wait for a House that is away, then they leave
 const OUTPOST_YOUNG = 2               // war days before a new post is raided
 const OUTPOST_FLAG = 100              // seconds of one enemy alone at the flag
 const OUTPOST_GRAB = 4                // no more enemies than this pull at the flag
@@ -43,6 +44,14 @@ function outpostFill(o, k, n) {
   if (take) o.food[k] += take
   return take
 }
+// Food of a convoy: the House has paid the road, so this part is never given back
+function outpostSold(o, k, n) {
+  const take = outpostFill(o, k, n)
+  o.sold = o.sold || {}
+  o.sold[k] = (o.sold[k] || 0) + take
+  return take
+}
+const outpostBack = (o, k) => Math.max(0, o.food[k] - (o.sold && o.sold[k] || 0))
 // Whole squads only: a squad that does not fit stays out
 function outpostEnlist(o, men) {
   if (!men.length || o.men.length + men.length > OUTPOST_MEN) return 0
@@ -68,8 +77,15 @@ function outpostTurn(data, day, see, foeOf, rnd) {
   const out = [], here = o => see.houses.indexOf(o.house) >= 0
   const raid = data.raid, target = raid ? outpostOf(data, raid.id) : null
   if (raid && !target) data.raid = null
-  // a raid that waited a whole war day for its defenders is settled by the figures, never while its House is away
-  else if (raid && day > raid.day && here(target) && see.busy != raid.id) {
+  // the House is away: the attack is put off, so that it has a whole war day when it is back; after a time it is given up,
+  // because there is one raid at a time for everybody
+  else if (raid && !here(target)) {
+    raid.away = (raid.away || 0) + 1
+    if (raid.away >= OUTPOST_AWAY) data.raid = null
+    else if (raid.state == 'told') raid.day = Math.max(raid.day, day + 1)
+  }
+  // a raid that waited a whole war day for its defenders is settled by the figures
+  else if (raid && day > raid.day && see.busy != raid.id) {
     let held = target.men.length >= outpostEnough(raid.foes)
     data.raid = null
     if (held) {
@@ -82,7 +98,11 @@ function outpostTurn(data, day, see, foeOf, rnd) {
   } else if (raid && day == raid.day) out.push({ what: 'raid_now', post: target, foe: raid.foe, foes: raid.foes })
   data.posts.slice().filter(here).forEach(o => {
     if (outpostLasts(o) >= 1) {
-      Object.keys(OUTPOST_EATS).forEach(k => { o.food[k] -= OUTPOST_EATS[k] * o.men.length })
+      Object.keys(OUTPOST_EATS).forEach(k => {
+        let eaten = OUTPOST_EATS[k] * o.men.length
+        o.food[k] -= eaten
+        if (o.sold && o.sold[k]) o.sold[k] = Math.max(0, o.sold[k] - eaten)
+      })
       o.hunger = 0
       o.spice = Math.min(OUTPOST_SPICE_MAX, o.spice + outpostYield(o))
       if (outpostLasts(o) < 1) out.push({ what: 'last_food', post: o })

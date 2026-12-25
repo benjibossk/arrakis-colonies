@@ -1880,6 +1880,7 @@
  "dune.outpost.men": "Garnizon: %s z %s ludzi.",
  "dune.outpost.collected": "Odbierasz przyprawę: %s.",
  "dune.outpost.left": "Placówka rozebrana. Wracają do ciebie żywność, przyprawa i pełne drużyny.",
+ "dune.outpost.left_paid": "Żywność z konwojów, już opłacona przez Ród, zostaje na miejscu.",
  "dune.outpost.busy": "Nie podczas napadu.",
  "dune.outpost.card": "Placówka %s, na %s, %s.",
  "dune.outpost.state": "Ludzie: %s z %s. Żywność na dni wojny: %s. Przyprawa do odbioru: %s.",

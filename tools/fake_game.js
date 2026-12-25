@@ -135,7 +135,7 @@ function boot(w, files, names, extra) {
   const M = Object.create(Math, { random: { value: w.random } })
   Object.getOwnPropertyNames(Math).forEach(k => { if (k != 'random') Object.defineProperty(M, k, { value: Math[k] }) })
   const values = list => ({ values: () => ({ forEach: fn => list.forEach(x => fn(x)) }) })
-  const colonies = () => w.colonies.map(c => ({ getID: () => c.id || 1, getCenter: () => ({ getX: () => c.x, getZ: () => c.z }),
+  const colonies = () => w.colonies.map(c => c === null ? {} : ({ getID: () => c.id || 1, getCenter: () => ({ getX: () => c.x, getZ: () => c.z }),
     getPermissions: () => ({ getOwner: () => c.owner, getRank: id => ({ isColonyManager: () => c.owner == id }) }),
     getServerBuildingManager: () => ({ getBuildings: () => values((c.buildings || []).map(b => ({ getBuildingLevel: () => b[1], getBuildingType: () => ({ getRegistryName: () => ({ getPath: () => b[0] }) }) }))) }) }))
   const ctx = vm.createContext(Object.assign({

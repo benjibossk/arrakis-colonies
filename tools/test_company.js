@@ -32,6 +32,7 @@ const said = k => p.told.indexOf('company.' + k) >= 0
 g.companyLevy(s, p)
 assert(said('no_barracks'))
 w.colonies.push({ id: 1, x: 1010, z: 1000, owner: p.uuid, buildings: [['townhall', 5], ['barrackstower', 5], ['barracks', 3]] })
+w.colonies.push(null) // one that cannot be read
 w.colonies.push({ id: 2, x: 1010, z: 1000, owner: 'someone', buildings: [['barracks', 5]] })
 g.companyLevy(s, p)
 assert(said('price') && !p.items[ORDER], 'food first')
@@ -39,6 +40,9 @@ Object.assign(p.items, { [BREAD]: 100, [WATER]: 40 })
 for (let i = 0; i < 4; i++) g.companyLevy(s, p)
 assert.deepStrictEqual([p.items[ORDER], p.items[BREAD], p.items[WATER]], [2, 52, 24], 'two squads, paid twice')
 assert(said('tomorrow'))
+assert(w.bad.length && w.bad.every(m => /a colony was not read/.test(m)))
+w.colonies = w.colonies.filter(c => c)
+w.bad.length = 0
 api = restart(w, FILES, NAMES); g = api.g; s = api.s; p.server = s
 g.companyLevy(s, p)
 assert.strictEqual(p.items[ORDER], 2, 'a restart gives no recruit')

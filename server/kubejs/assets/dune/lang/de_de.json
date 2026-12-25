@@ -1880,6 +1880,7 @@
  "dune.outpost.men": "Garnison: %s von %s Mann.",
  "dune.outpost.collected": "Du holst %s Spice ab.",
  "dune.outpost.left": "Der Außenposten ist abgebaut. Nahrung, Spice und volle Trupps kommen zu dir zurück.",
+ "dune.outpost.left_paid": "Die Nahrung aus den Konvois, vom Haus schon bezahlt, bleibt zurück.",
  "dune.outpost.busy": "Nicht während eines Überfalls.",
  "dune.outpost.card": "Außenposten %s, bei %s, %s.",
  "dune.outpost.state": "Leute: %s von %s. Nahrung für %s Kriegstage. Spice zum Abholen: %s.",

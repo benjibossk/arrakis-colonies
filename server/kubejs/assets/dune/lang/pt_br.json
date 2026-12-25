@@ -1880,6 +1880,7 @@
  "dune.outpost.men": "Guarnição: %s de %s homens.",
  "dune.outpost.collected": "Você recolhe %s de especiaria.",
  "dune.outpost.left": "O posto foi desmontado. Comida, especiaria e esquadras completas voltam para você.",
+ "dune.outpost.left_paid": "A comida dos comboios, já paga pela Casa, fica para trás.",
  "dune.outpost.busy": "Não durante um ataque.",
  "dune.outpost.card": "Posto avançado %s, em %s, %s.",
  "dune.outpost.state": "Homens: %s de %s. Comida para %s dias de guerra. Especiaria a recolher: %s.",

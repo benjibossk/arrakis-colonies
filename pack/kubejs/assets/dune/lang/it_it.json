@@ -1880,6 +1880,7 @@
  "dune.outpost.men": "Guarnigione: %s uomini su %s.",
  "dune.outpost.collected": "Raccogli %s di spezia.",
  "dune.outpost.left": "L'avamposto è smontato. Viveri, spezia e squadre complete tornano a te.",
+ "dune.outpost.left_paid": "I viveri dei convogli, già pagati dalla Casa, restano sul posto.",
  "dune.outpost.busy": "Non durante un assalto.",
  "dune.outpost.card": "Avamposto %s, a %s, %s.",
  "dune.outpost.state": "Uomini: %s su %s. Viveri per %s giorni di guerra. Spezia da raccogliere: %s.",

@@ -1880,6 +1880,7 @@
  "dune.outpost.men": "Garnison : %s hommes sur %s.",
  "dune.outpost.collected": "Vous récupérez %s épice.",
  "dune.outpost.left": "L'avant-poste est démonté. Vivres, épice et escouades complètes vous reviennent.",
+ "dune.outpost.left_paid": "Les vivres des convois, déjà payés par la Maison, restent sur place.",
  "dune.outpost.busy": "Pas pendant un assaut.",
  "dune.outpost.card": "Avant-poste %s, en %s, %s.",
  "dune.outpost.state": "Hommes : %s sur %s. Vivres pour %s jours de guerre. Épice à récupérer : %s.",
