@@ -1050,5 +1050,19 @@
   "dune.kanly.busy": "Esa Casa ya está envuelta en un kanly.",
   "dune.kanly.poor": "La declaración cuesta %s solaris.",
   "dune.kanly.far": "El kanly se declara ante un oficial de tu Casa.",
-  "dune.kanly.hint": "Agachado + clic derecho con la mano vacía: kanly, la guerra de asesinos."
+  "dune.kanly.hint": "Agachado + clic derecho con la mano vacía: kanly, la guerra de asesinos.",
+  "item.dune.family_atomics": "Atómicas familiares",
+  "dune.atomic.claim": "[Tomar las atómicas familiares: %s solaris]",
+  "dune.atomic.given": "Una sola carga para toda la vida de tu Casa. Colócala sobre roca desnuda, lejos de todos. La Gran Convención la prohíbe contra personas.",
+  "dune.atomic.gone": "Tu Casa ya ha recibido su única carga.",
+  "dune.atomic.poor": "El armero pide %s solaris.",
+  "dune.atomic.rock": "Las atómicas se colocan sobre roca desnuda de Arrakis, a cielo abierto.",
+  "dune.atomic.busy": "Ya hay otra carga armada.",
+  "dune.atomic.warn": "Aquí hay gente. Romperías la Gran Convención. Úsala otra vez en 10 segundos para hacerlo igualmente.",
+  "dune.atomic.armed": "Armada. %s segundos: aléjate al menos %s bloques.",
+  "dune.atomic.fuse": "Atómicas: %s s",
+  "dune.atomic.breach": "%s ha abierto la Muralla Escudo con las atómicas familiares. La tormenta irrumpe y las otras Grandes Casas retroceden.",
+  "dune.atomic.crime": "%s ha usado atómicas contra personas. La Gran Convención está rota: todas las facciones lo condenan y el Emperador envía a los Sardaukar.",
+  "dune.why.atomic_breach": "Muralla Escudo abierta",
+  "dune.why.atomic_crime": "Gran Convención rota"
 }

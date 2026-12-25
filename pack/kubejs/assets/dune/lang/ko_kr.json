@@ -1050,5 +1050,19 @@
   "dune.kanly.busy": "그 가문은 이미 칸리에 묶여 있다.",
   "dune.kanly.poor": "선포에는 %s 솔라리가 든다.",
   "dune.kanly.far": "칸리는 자기 가문의 장교 앞에서 선포한다.",
-  "dune.kanly.hint": "빈손으로 웅크린 채 우클릭: 암살 전쟁 칸리."
+  "dune.kanly.hint": "빈손으로 웅크린 채 우클릭: 암살 전쟁 칸리.",
+  "item.dune.family_atomics": "가문 핵무기",
+  "dune.atomic.claim": "[가문 핵무기 받기: %s 솔라리]",
+  "dune.atomic.given": "가문 평생에 단 한 발. 아무도 없는 맨바위에 설치하라. 대협약은 사람에게 쓰는 것을 금한다.",
+  "dune.atomic.gone": "가문의 유일한 한 발은 이미 지급되었다.",
+  "dune.atomic.poor": "병기 담당은 %s 솔라리를 요구한다.",
+  "dune.atomic.rock": "핵무기는 아라키스의 하늘이 트인 맨바위에 설치한다.",
+  "dune.atomic.busy": "다른 폭탄이 이미 작동 중이다.",
+  "dune.atomic.warn": "여기에는 사람이 있다. 대협약을 깨게 된다. 그래도 하려면 10초 안에 다시 사용하라.",
+  "dune.atomic.armed": "작동했다. %s초 안에 %s블록 이상 벗어나라.",
+  "dune.atomic.fuse": "폭발까지 %s초",
+  "dune.atomic.breach": "%s이(가) 가문 핵무기로 방벽산맥을 뚫었다. 폭풍이 밀려들고 다른 대가문들이 밀려난다.",
+  "dune.atomic.crime": "%s이(가) 사람에게 핵무기를 썼다. 대협약이 깨졌다. 모든 세력이 규탄하고 황제가 사다우카를 보낸다.",
+  "dune.why.atomic_breach": "방벽산맥 돌파",
+  "dune.why.atomic_crime": "대협약 위반"
 }

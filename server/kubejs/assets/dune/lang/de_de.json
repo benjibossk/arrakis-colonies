@@ -1050,5 +1050,19 @@
   "dune.kanly.busy": "Dieses Haus ist bereits in ein Kanly verwickelt.",
   "dune.kanly.poor": "Die Erklärung kostet %s Solari.",
   "dune.kanly.far": "Kanly wird vor einem Offizier deines Hauses erklärt.",
-  "dune.kanly.hint": "Schleichen + Rechtsklick mit leerer Hand: Kanly, der Krieg der Assassinen."
+  "dune.kanly.hint": "Schleichen + Rechtsklick mit leerer Hand: Kanly, der Krieg der Assassinen.",
+  "item.dune.family_atomics": "Familienatomwaffen",
+  "dune.atomic.claim": "[Familienatomwaffen nehmen: %s Solari]",
+  "dune.atomic.given": "Eine einzige Ladung für das ganze Leben deines Hauses. Setze sie auf nackten Fels, fern von allen. Die Große Konvention verbietet sie gegen Menschen.",
+  "dune.atomic.gone": "Dein Haus hat seine einzige Ladung bereits erhalten.",
+  "dune.atomic.poor": "Der Waffenmeister verlangt %s Solari.",
+  "dune.atomic.rock": "Atomwaffen setzt man auf nackten Fels von Arrakis, unter freiem Himmel.",
+  "dune.atomic.busy": "Eine andere Ladung ist bereits scharf.",
+  "dune.atomic.warn": "Hier sind Menschen. Das würde die Große Konvention brechen. Innerhalb von 10 Sekunden erneut benutzen, um es trotzdem zu tun.",
+  "dune.atomic.armed": "Scharf. %s Sekunden: entferne dich mindestens %s Blöcke.",
+  "dune.atomic.fuse": "Atomladung: %s s",
+  "dune.atomic.breach": "%s hat mit Familienatomwaffen den Schildwall durchbrochen. Der Sturm dringt ein, die anderen Großen Häuser verlieren Boden.",
+  "dune.atomic.crime": "%s hat Atomwaffen gegen Menschen eingesetzt. Die Große Konvention ist gebrochen: alle Fraktionen verurteilen die Tat, der Imperator schickt die Sardaukar.",
+  "dune.why.atomic_breach": "Schildwall durchbrochen",
+  "dune.why.atomic_crime": "Große Konvention gebrochen"
 }

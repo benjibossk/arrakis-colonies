@@ -1050,5 +1050,19 @@
   "dune.kanly.busy": "Cette Maison est déjà engagée dans un kanly.",
   "dune.kanly.poor": "La déclaration coûte %s solaris.",
   "dune.kanly.far": "Le kanly se déclare devant un officier de votre Maison.",
-  "dune.kanly.hint": "Accroupi + clic droit à main nue : le kanly, la guerre des assassins."
+  "dune.kanly.hint": "Accroupi + clic droit à main nue : le kanly, la guerre des assassins.",
+  "item.dune.family_atomics": "Atomiques familiales",
+  "dune.atomic.claim": "[Prendre les atomiques familiales : %s solaris]",
+  "dune.atomic.given": "Une seule charge pour toute la vie de votre Maison. Posez-la sur la roche nue, loin de tous. La Grande Convention l'interdit contre les personnes.",
+  "dune.atomic.gone": "Votre Maison a déjà reçu son unique charge.",
+  "dune.atomic.poor": "L'armurier demande %s solaris.",
+  "dune.atomic.rock": "Les atomiques se posent sur la roche nue d'Arrakis, à ciel ouvert.",
+  "dune.atomic.busy": "Une autre charge est déjà amorcée.",
+  "dune.atomic.warn": "Il y a des gens ici. Ce serait briser la Grande Convention. Réutilisez dans les 10 secondes pour le faire quand même.",
+  "dune.atomic.armed": "Amorcée. %s secondes : éloignez-vous d'au moins %s blocs.",
+  "dune.atomic.fuse": "Atomiques : %s s",
+  "dune.atomic.breach": "%s a ouvert le Bouclier avec les atomiques familiales. La tempête s'engouffre, les autres Grandes Maisons reculent.",
+  "dune.atomic.crime": "%s a utilisé les atomiques contre des personnes. La Grande Convention est brisée : toutes les factions condamnent, l'Empereur envoie les Sardaukar.",
+  "dune.why.atomic_breach": "Le Bouclier ouvert",
+  "dune.why.atomic_crime": "Grande Convention brisée"
 }

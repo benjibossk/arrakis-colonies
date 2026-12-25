@@ -1050,5 +1050,19 @@
   "dune.kanly.busy": "Quella Casa è già impegnata in un kanly.",
   "dune.kanly.poor": "La dichiarazione costa %s solari.",
   "dune.kanly.far": "Il kanly si dichiara davanti a un ufficiale della tua Casa.",
-  "dune.kanly.hint": "Accovacciati + clic destro a mano vuota: il kanly, la guerra degli assassini."
+  "dune.kanly.hint": "Accovacciati + clic destro a mano vuota: il kanly, la guerra degli assassini.",
+  "item.dune.family_atomics": "Atomiche di famiglia",
+  "dune.atomic.claim": "[Prendi le atomiche di famiglia: %s solari]",
+  "dune.atomic.given": "Una sola carica per tutta la vita della tua Casa. Ponila sulla roccia nuda, lontano da tutti. La Grande Convenzione la vieta contro le persone.",
+  "dune.atomic.gone": "La tua Casa ha già avuto la sua unica carica.",
+  "dune.atomic.poor": "L'armaiolo chiede %s solari.",
+  "dune.atomic.rock": "Le atomiche si pongono sulla roccia nuda di Arrakis, a cielo aperto.",
+  "dune.atomic.busy": "Un'altra carica è già innescata.",
+  "dune.atomic.warn": "Qui c'è gente. Violeresti la Grande Convenzione. Usala di nuovo entro 10 secondi per farlo comunque.",
+  "dune.atomic.armed": "Innescata. %s secondi: allontanati di almeno %s blocchi.",
+  "dune.atomic.fuse": "Atomiche: %s s",
+  "dune.atomic.breach": "%s ha squarciato il Muro Scudo con le atomiche di famiglia. La tempesta irrompe, le altre Grandi Case arretrano.",
+  "dune.atomic.crime": "%s ha usato le atomiche contro delle persone. La Grande Convenzione è violata: ogni fazione condanna, l'Imperatore manda i Sardaukar.",
+  "dune.why.atomic_breach": "Muro Scudo aperto",
+  "dune.why.atomic_crime": "Grande Convenzione violata"
 }

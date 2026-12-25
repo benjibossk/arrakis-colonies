@@ -1050,5 +1050,19 @@
   "dune.kanly.busy": "その大公家はすでにカンリの最中だ。",
   "dune.kanly.poor": "宣言には %s ソラリかかる。",
   "dune.kanly.far": "カンリは自家の士官の前で宣言する。",
-  "dune.kanly.hint": "素手でスニーク+右クリック: カンリ(暗殺戦争)。"
+  "dune.kanly.hint": "素手でスニーク+右クリック: カンリ(暗殺戦争)。",
+  "item.dune.family_atomics": "家門の核兵器",
+  "dune.atomic.claim": "［家門の核兵器を受け取る：%sソラリ］",
+  "dune.atomic.given": "家門の生涯でただ一発。人のいない裸の岩に置け。大協定は人への使用を禁じている。",
+  "dune.atomic.gone": "家門の唯一の一発はすでに渡された。",
+  "dune.atomic.poor": "武器係は%sソラリを求めている。",
+  "dune.atomic.rock": "核兵器はアラキスの露天の裸岩に設置する。",
+  "dune.atomic.busy": "別の一発がすでに起爆準備中だ。",
+  "dune.atomic.warn": "ここには人がいる。大協定を破ることになる。それでもやるなら10秒以内にもう一度使え。",
+  "dune.atomic.armed": "起爆準備完了。%s秒以内に%sブロック以上離れろ。",
+  "dune.atomic.fuse": "起爆まで%s秒",
+  "dune.atomic.breach": "%sが家門の核兵器で遮蔽壁を破った。嵐がなだれ込み、他の大家門は後退する。",
+  "dune.atomic.crime": "%sが人に核兵器を使った。大協定は破られた。全勢力が非難し、皇帝はサルダウカーを送る。",
+  "dune.why.atomic_breach": "遮蔽壁の突破",
+  "dune.why.atomic_crime": "大協定違反"
 }

@@ -16,6 +16,7 @@ StartupEvents.registry('item', e => {
   e.create('dune:fremkit').displayName('Fremkit').maxStackSize(1)
   e.create('dune:contraband_crate').displayName('Sealed Crate').maxStackSize(1)
   e.create('dune:thumper').displayName('Thumper').maxStackSize(16)
+  e.create('dune:family_atomics').displayName('Family Atomics').maxStackSize(1).rarity('epic')
 
   // House flags: great mast, carried standard, pennant (3D rendering by the dune_pillards mod)
   const maisons = { harkonnen: 'Harkonnen', atreides: 'Atreides', fremen: 'Fremen', corrino: 'Corrino', contrebande: 'Smuggler', bene_gesserit: 'Bene Gesserit' }

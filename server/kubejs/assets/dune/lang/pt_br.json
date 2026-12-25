@@ -1050,5 +1050,19 @@
   "dune.kanly.busy": "Essa Casa já está envolvida em um kanly.",
   "dune.kanly.poor": "A declaração custa %s solaris.",
   "dune.kanly.far": "O kanly é declarado diante de um oficial da sua Casa.",
-  "dune.kanly.hint": "Agachado + clique direito de mão vazia: kanly, a guerra de assassinos."
+  "dune.kanly.hint": "Agachado + clique direito de mão vazia: kanly, a guerra de assassinos.",
+  "item.dune.family_atomics": "Atômicas da família",
+  "dune.atomic.claim": "[Pegar as atômicas da família: %s solaris]",
+  "dune.atomic.given": "Uma única carga para toda a vida da sua Casa. Coloque-a em rocha nua, longe de todos. A Grande Convenção a proíbe contra pessoas.",
+  "dune.atomic.gone": "Sua Casa já recebeu sua única carga.",
+  "dune.atomic.poor": "O armeiro pede %s solaris.",
+  "dune.atomic.rock": "As atômicas são postas em rocha nua de Arrakis, a céu aberto.",
+  "dune.atomic.busy": "Outra carga já está armada.",
+  "dune.atomic.warn": "Há pessoas aqui. Isso quebraria a Grande Convenção. Use de novo em 10 segundos para fazer assim mesmo.",
+  "dune.atomic.armed": "Armada. %s segundos: afaste-se pelo menos %s blocos.",
+  "dune.atomic.fuse": "Atômicas: %s s",
+  "dune.atomic.breach": "%s rompeu a Muralha Escudo com as atômicas da família. A tempestade invade e as outras Grandes Casas recuam.",
+  "dune.atomic.crime": "%s usou atômicas contra pessoas. A Grande Convenção foi quebrada: todas as facções condenam e o Imperador envia os Sardaukar.",
+  "dune.why.atomic_breach": "Muralha Escudo rompida",
+  "dune.why.atomic_crime": "Grande Convenção quebrada"
 }

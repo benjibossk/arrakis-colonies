@@ -1050,5 +1050,19 @@
   "dune.kanly.busy": "That House is already bound in a kanly.",
   "dune.kanly.poor": "The declaration costs %s solari.",
   "dune.kanly.far": "Kanly is declared before an officer of your House.",
-  "dune.kanly.hint": "Sneak + right-click with an empty hand: kanly, the war of assassins."
+  "dune.kanly.hint": "Sneak + right-click with an empty hand: kanly, the war of assassins.",
+  "item.dune.family_atomics": "Family Atomics",
+  "dune.atomic.claim": "[Take the family atomics: %s solari]",
+  "dune.atomic.given": "One charge, for the whole life of your House. Set it on bare rock, far from everyone. The Great Convention forbids it against people.",
+  "dune.atomic.gone": "Your House has already used its only charge.",
+  "dune.atomic.poor": "The armourer asks %s solari.",
+  "dune.atomic.rock": "Atomics are set on bare rock of Arrakis, under the open sky.",
+  "dune.atomic.busy": "Another charge is already armed.",
+  "dune.atomic.warn": "There are people here. This would break the Great Convention. Use it again within 10 seconds to do it anyway.",
+  "dune.atomic.armed": "Armed. %s seconds: get at least %s blocks away.",
+  "dune.atomic.fuse": "Atomics: %s s",
+  "dune.atomic.breach": "%s has breached the Shield Wall with family atomics. The storm pours in, the other Great Houses lose ground.",
+  "dune.atomic.crime": "%s has used atomics against people. The Great Convention is broken: every faction condemns the deed, the Emperor sends the Sardaukar.",
+  "dune.why.atomic_breach": "The Shield Wall breached",
+  "dune.why.atomic_crime": "Great Convention broken"
 }

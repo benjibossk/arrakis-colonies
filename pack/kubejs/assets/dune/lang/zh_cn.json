@@ -1050,5 +1050,19 @@
   "dune.kanly.busy": "该家族已陷入另一场坎利。",
   "dune.kanly.poor": "宣告需要 %s 索拉里。",
   "dune.kanly.far": "须当着本家族军官的面宣告坎利。",
-  "dune.kanly.hint": "空手潜行并右键点击：坎利，刺客之战。"
+  "dune.kanly.hint": "空手潜行并右键点击：坎利，刺客之战。",
+  "item.dune.family_atomics": "家族核武器",
+  "dune.atomic.claim": "［领取家族核武器：%s索拉里］",
+  "dune.atomic.given": "整个家族一生只有一枚。放在远离众人的裸岩上。大公约禁止对人使用。",
+  "dune.atomic.gone": "你的家族已经领过唯一的那一枚。",
+  "dune.atomic.poor": "军械官要价%s索拉里。",
+  "dune.atomic.rock": "核武器只能放在厄拉科斯露天的裸岩上。",
+  "dune.atomic.busy": "另一枚已经启动。",
+  "dune.atomic.warn": "这里有人。这会违反大公约。若执意如此，请在10秒内再次使用。",
+  "dune.atomic.armed": "已启动。%s秒内撤到%s格以外。",
+  "dune.atomic.fuse": "引爆倒计时 %s 秒",
+  "dune.atomic.breach": "%s用家族核武器炸开了屏蔽场城墙。风暴涌入，其他大家族节节败退。",
+  "dune.atomic.crime": "%s对人使用了核武器。大公约被打破：各方势力群起声讨，皇帝派出了萨多卡。",
+  "dune.why.atomic_breach": "炸开屏蔽场城墙",
+  "dune.why.atomic_crime": "违反大公约"
 }

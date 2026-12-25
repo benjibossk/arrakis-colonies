@@ -1050,5 +1050,19 @@
   "dune.kanly.busy": "Ten ród jest już związany kanly.",
   "dune.kanly.poor": "Ogłoszenie kosztuje %s solari.",
   "dune.kanly.far": "Kanly ogłasza się przed oficerem swojego rodu.",
-  "dune.kanly.hint": "Skradanie + prawy przycisk pustą ręką: kanly, wojna skrytobójców."
+  "dune.kanly.hint": "Skradanie + prawy przycisk pustą ręką: kanly, wojna skrytobójców.",
+  "item.dune.family_atomics": "Atomówki rodowe",
+  "dune.atomic.claim": "[Weź atomówki rodowe: %s solari]",
+  "dune.atomic.given": "Jeden ładunek na całe życie twojego Rodu. Ustaw go na nagiej skale, z dala od wszystkich. Wielka Konwencja zakazuje użycia go przeciw ludziom.",
+  "dune.atomic.gone": "Twój Ród dostał już swój jedyny ładunek.",
+  "dune.atomic.poor": "Zbrojmistrz żąda %s solari.",
+  "dune.atomic.rock": "Atomówki ustawia się na nagiej skale Arrakis, pod gołym niebem.",
+  "dune.atomic.busy": "Inny ładunek jest już uzbrojony.",
+  "dune.atomic.warn": "Tu są ludzie. To złamałoby Wielką Konwencję. Użyj ponownie w ciągu 10 sekund, by zrobić to mimo wszystko.",
+  "dune.atomic.armed": "Uzbrojony. %s sekund: oddal się o co najmniej %s bloków.",
+  "dune.atomic.fuse": "Atomówka: %s s",
+  "dune.atomic.breach": "%s przebił Mur Tarczowy atomówkami rodowymi. Burza wdziera się do środka, pozostałe Wielkie Rody tracą grunt.",
+  "dune.atomic.crime": "%s użył atomówek przeciw ludziom. Wielka Konwencja złamana: wszystkie frakcje potępiają czyn, Imperator wysyła Sardaukarów.",
+  "dune.why.atomic_breach": "Przebity Mur Tarczowy",
+  "dune.why.atomic_crime": "Złamana Wielka Konwencja"
 }
