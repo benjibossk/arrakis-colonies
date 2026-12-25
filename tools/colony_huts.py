@@ -137,6 +137,11 @@ SOIL = 'minecraft:coarse_dirt'
 CAMPFIRE = 'minecraft:campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]'
 
 
+# What the supply camp brings: without the town hall and the build tool no colony can start
+SUPPLIES = [('minecolonies:blockhuttownhall', 1), ('structurize:sceptergold', 1), ('minecraft:stone_axe', 1), ('minecraft:stone_pickaxe', 1), ('minecraft:stone_shovel', 1),
+            ('minecraft:stone_hoe', 1), ('minecraft:bread', 16), ('dune:literjon', 1), ('dunemm:mesquite_planks', 32), ('minecraft:sandstone', 32), ('minecraft:torch', 16)]
+
+
 class Town:
     CHAIR = 'dunemm:mesquite_stair'
     ARENA = 'minecraft:red_sandstone'
@@ -598,6 +603,7 @@ class Town:
         p.rack(3, 2, 8, 'west'); p.set(6, 2, 3, CAMPFIRE); p.fill(4, 2, 3, 4, 2, 3, s.WOOD_LOG + '[axis=z]'); p.fill(8, 2, 3, 8, 2, 3, s.WOOD_LOG + '[axis=z]')
         p.fill(1, 2, 1, 1, 6, 1, s.WOOD + '_fence')
         p.set(10, 2, 1, GOODS['hay']); p.set(11, 2, 1, 'minecraft:barrel[facing=up,open=false]')
+        p.te[(11, 2, 1)] = {'id': [8, 'minecraft:barrel'], 'Items': [9, (10, [{'Slot': [1, i], 'id': [8, item], 'count': [3, n]} for i, (item, n) in enumerate(SUPPLIES)])]}
         s_ = p.anchor; p.tag(s_[0], 1, s_[2], 'groundlevel'); return s.node(p)
 
     # ------------------------------------------------------------ last pass

@@ -6,7 +6,7 @@
 	icon: { id: "dunemm:plasteel_ingot" }
 	id: "6AAE5B44BB1947E2"
 	images: [ ]
-	order_index: 5
+	order_index: 6
 	quest_links: [ ]
 	quests: [
 		{

@@ -90,9 +90,11 @@ function choamMenu(s, p) {
   if (st.votes[String(p.uuid)]) { line('choam.voted', 'gray', ''); return }
   line('choam.ballot', 'aqua', String(CHOAM.fee))
   CHOAM.types.forEach(type => {
-    let row = [Object.assign(TO('choam.row_' + type), { color: 'white' })]
+    // each button says what it votes: dune-ui makes one window of the menu, a heading in front of a row is lost there
+    let row = []
     CHOAM.houses.filter(h => h != f && h != st.last).forEach(h => {
-      row.push(' ', Object.assign(TO('choam.pick', TO('house.' + h)), { color: WAR_TONES[h], clickEvent: { action: 'run_command', value: `/dune_choam vote ${type} ${h}` } }))
+      if (row.length) row.push(' ')
+      row.push(Object.assign(TO('choam.pick', { translate: '%s %s', with: [TO('choam.row_' + type), TO('house.' + h)] }), { color: WAR_TONES[h], clickEvent: { action: 'run_command', value: `/dune_choam vote ${type} ${h}` } }))
     })
     dvTellraw(s, p, row)
   })

@@ -3,10 +3,12 @@
 Short version of how a game goes. The quest book in the game says the same thing step by step, in 11 languages.
 
 ## The first hour
-1. **Swear an oath.** Open the quest book (button at the top left of the inventory), chapter *The Oath*, and tick one of the six powers. The oath opens the story of that House and closes the others. Near the wreck nothing can hurt you before you have sworn.
-2. **Your home world.** Atreides go to Caladan, Harkonnen to Giedi Prime, Corrino to Kaitain, Bene Gesserit to Wallach IX. Meet your contact there, then take the free ship to Arrakis from the button in the chat. Fremen and smugglers start on Arrakis.
-3. **Water, shade, stillsuit.** The sun kills by day. Shelter against the rock, build a windtrap, then a stillsuit.
-4. **Settle on rock, not on sand.** Open sand belongs to the worm. Your MineColonies town takes the building style of your House.
+1. **Swear an oath.** A full screen opens on your first arrival, with the six powers, their home world, their difficulty and their goal. Choose one, click twice. The oath opens the story of that House and closes the others. Nothing can hurt you near the wreck before you have sworn, nor while the ship gets ready.
+2. **Your home world.** Atreides go to Caladan, Harkonnen to Giedi Prime, Corrino to Kaitain, Bene Gesserit to Wallach IX. Meet your contact there, then take the free ship to Arrakis from the button that appears. Fremen and smugglers start on Arrakis.
+3. **Messages.** What the pack tells you appears on the right of the screen, warnings at the top. When somebody talks to you, a window opens with the answers (click, or keys 1 to 9). The key Z opens the last question, or the journal with everything said since you joined; the journal can also turn the messages back on in the chat.
+4. **Water, shade, stillsuit.** The sun kills by day. Shelter against the rock, build a windtrap, then a stillsuit.
+5. **Settle on rock, not on sand.** Open sand belongs to the worm. Your MineColonies town takes the building style of your House.
+6. **Found a colony.** Five chests make a supply camp: use it on flat rock and pick the style of your House. The barrel of the camp holds a town hall, a build tool and the first supplies. The chapter *The First Colony* then goes from the first builder to a level 2 town, and ticks itself as the buildings go up.
 
 | House | Difficulty | You start with | You live with |
 | --- | --- | --- | --- |
@@ -18,7 +20,13 @@ Short version of how a game goes. The quest book in the game says the same thing
 | Fremen | very hard | a full stillsuit, a thumper | the desert spares you most; a higher tribute, dearer metal |
 
 ## The worm
-Running, jumping and walking at a steady pace on sand all make noise. A yellow message warns you: change your pace, stop, or reach rock. Thumpers and harvesters call it for certain.
+Running, jumping and walking at a steady pace on sand all make noise. A yellow message warns you: change your pace, stop, or reach rock. Thumpers and harvesters call it for certain. So do machines on open sand: a ship or an ornithopter that lands or takes off, engines left running close to the sand for 30 seconds (leave the controls to cut them), and a harvester that has worked the spice for a minute. After a landing you have about 20 seconds; after a take-off, climb. Rock is always safe.
+
+## Lifting the harvester
+At worm sign the crew of a patrol harvester calls for a carryall. Hover just above the machine, press U to hook it, and fly it to the spaceport of Arrakis; go low and slow over the port and it is unloaded.
+- **Saved crew**: the House must not be your enemy. 60 solari and half the spice of the hold, shared by everybody aboard, and standing with that House.
+- **Prize**: kill the captain first and the machine is yours to bring in: 120 solari and all the spice.
+- Press U twice to let go in flight. The harvester breaks up, and a House whose crew was inside remembers it. Anything else you stowed in the machine is handed back at the port.
 
 ## The water of the dead
 A fighter you kill leaves a body. Carry it to the death-still of a sietch, beside the water seller, and use the body on the still. The water goes to the tribe: the first six bodies of a day raise your standing with the Fremen, and every third one earns you a literjon. Harkonnen and Corrino are turned away.

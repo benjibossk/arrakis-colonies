@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "After the crash, the $(l)The Oath$() chapter of the quest book makes you choose your side. The choice is final: a second oath is refused.$(br2)Your team shares its progress: agree among yourselves before swearing."
+   "text": "On your first arrival a full screen shows the six powers, their home world, their difficulty and their goal: that is where you choose your side. The choice is final: a second oath is refused.$(br2)Everyone swears for themselves, but your team shares its progress: agree first.$(br2)Messages appear on the right of the screen; the $(l)Z$() key opens the journal, which keeps them all."
   },
   {
    "type": "patchouli:text",

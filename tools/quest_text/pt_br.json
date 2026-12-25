@@ -139,6 +139,35 @@
   "Latão",
   "Desbloqueia a automação avançada."
  ],
+ "c025": "A primeira colônia",
+ "c025/camp": [
+  "Acampamento de suprimentos",
+  "Cinco baús formam um acampamento de suprimentos. Use-o sobre rocha plana e firme, longe da areia aberta, e escolha o estilo da sua Casa. O barril ao lado do feno guarda uma prefeitura, uma ferramenta de construção e os primeiros suprimentos."
+ ],
+ "c025/hall": [
+  "Fundar a colônia",
+  "Coloque a prefeitura com a ferramenta de construção, no estilo da sua Casa, e use o bloco para fundar a colônia. Os quatro primeiros colonos chegam sozinhos. O terreno em volta agora é seu."
+ ],
+ "c025/builder": [
+  "O primeiro construtor",
+  "Fabrique uma cabana do construtor e coloque-a perto da prefeitura. Abra o bloco e encomende a obra: o construtor ergue primeiro a própria cabana. Leve o que ele pedir."
+ ],
+ "c025/homes": [
+  "Um teto para cada um",
+  "Um colono sem cama fica amargo. Mande construir uma residência, depois outras: novos colonos só vêm quando há espaço."
+ ],
+ "c025/food": [
+  "Comida e água",
+  "Mande construir um refeitório e mantenha-o abastecido, ou seus colonos passarão fome. Ponha um coletor de vento ao lado: uma colônia sem água não dura."
+ ],
+ "c025/guard": [
+  "Alguém de vigia",
+  "Os saqueadores acabam achando todas as colônias. Mande construir uma torre de guarda e dê ao guarda uma arma e uma armadura."
+ ],
+ "c025/town": [
+  "Uma cidade de verdade",
+  "Mande elevar ao nível 2 a cabana do construtor e depois a prefeitura. O deserto agora leva o seu nome."
+ ],
  "c03": "Aço e Plasteel",
  "c03/iron": [
   "Ferro recolhido",
