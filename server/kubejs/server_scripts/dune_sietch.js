@@ -72,6 +72,7 @@ function naibTalk(p) {
   const key = p.persistentData.getInt('dune_trial') === 3 ? 'naib_rider' : getRep(p, 'fremen') >= TRIAL_REP ? 'naib_known' : 'naib_stranger'
   sietchSays(p, 'fremen_naib', TR('sietch.' + key))
   if (key != 'naib_stranger') templeTold(p)   // dune_temple.js
+  agonyOffer(p)   // dune_agony.js
 }
 function masterTalk(server, p) {
   const state = p.persistentData.getInt('dune_trial'), rep = getRep(p, 'fremen')

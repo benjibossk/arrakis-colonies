@@ -42,7 +42,7 @@ Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun 
 
 | Idea | Source | State | What the player gets | Effort |
 |---|---|---|---|---|
-| Water of Life and spice agony | Water of Life, Reverend Mother | Text only | Take and drown a small worm, drink, survive; feast of the sietch | L |
+| Water of Life and spice agony | Water of Life, Reverend Mother | Done | Take and drown a small worm, drink, survive; feast of the sietch | L |
 | Green Arrakis | Liet-Kynes | Text only | Planting and stored water turn a region green and make spice rarer there | L |
 | Aboard the Heighliner | Heighliner | Planned | The hold, the porthole, the Navigator in the tank, rival Houses under truce | L |
 | Jihad after a Fremen or Atreides triumph | Jihad | Partial | Ten days of commandos on the other worlds | L |

@@ -340,8 +340,12 @@ const actAgonies = {}          // uuid of the player -> { step, left, right }
 function actAgonyStart(s, p) {
   const id = String(p.uuid)
   if (getFaction(p) != 'bene_gesserit' || !actOpen(p) || !smugNear(p, 'reverend_mother') || actAgonies[id]) return
-  actAgonies[id] = { step: 0, left: 5, right: -1 }
   sietchSays(p, 'reverend_mother', TR('act.agony.drink', ACT_AGONY_TIME))
+  actAgonyBegin(s, p, false)
+}
+// rite: drunk from the Water of Life (dune_agony.js), otherwise the Bene Gesserit last act
+function actAgonyBegin(s, p, rite) {
+  actAgonies[String(p.uuid)] = { step: 0, left: 5, right: -1, rite: rite }
   s.runCommandSilent(`effect give ${p.username} minecraft:nausea 120 0 true`)
   s.runCommandSilent(`effect give ${p.username} minecraft:slowness 120 6 true`)
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.generic.drink', 'player', 1, 0.6)
@@ -373,6 +377,7 @@ function actAgonyAnswer(s, p, n) {
   if (n % 10 != a.right) return actAgonyDie(s, p)
   if (a.step < ACT_AGONY) return actAgonyNext(s, p, a)
   actAgonyClear(s, p)
+  if (a.rite) return agonyWon(s, p)
   sietchSays(p, 'reverend_mother', TR('act.agony.won'))
   musicMoment(p, 'victory')
   actTriumph(s, p)
@@ -453,6 +458,7 @@ const ACT_TALK = {
   reverend_mother: (s, p, h) => {
     if (h != 'bene_gesserit' || homePlanet(p) != '' || actAgonies[String(p.uuid)]) return
     if (!storyWon(p, 'mohiam')) { storyStep(s, p, 'mohiam'); return sietchSays(p, 'reverend_mother', TR('act.mohiam.met')) }
+    agonyOffer(p)   // dune_agony.js
     if (!actOpen(p)) return
     sietchSays(p, 'reverend_mother', TR('act.mohiam.last'))
     dvTellraw(s, p, [dvButton('act.agony.accept', 'light_purple', '/dune_act drink')])
