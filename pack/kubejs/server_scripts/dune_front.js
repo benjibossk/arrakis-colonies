@@ -285,7 +285,7 @@ function frontBuy(s, p, price, item, said) {
 }
 function frontAttack(s, p) {
   const st = warGet(s), f = st.front, site = frontSite(s), id = frontId(p)
-  if (!frontLive(st) || f.state != 'open' || frontMem.muster) return
+  if (!frontLive(st) || f.state != 'open' || frontMem.muster)|| (typeof battleBusy == 'function' && battleBusy())) return
   if (!frontAtDepot(s, p)) return
   if (frontEmptyPosts(f) > 0 && !(frontNow(s) - (frontMem.confirm[id] || -999) <= 30)) {
     frontMem.confirm[id] = frontNow(s)

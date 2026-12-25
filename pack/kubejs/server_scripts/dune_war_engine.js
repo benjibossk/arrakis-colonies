@@ -41,7 +41,7 @@ const warClamp = (v, a, b) => Math.max(a, Math.min(b, v))
 const warPick = (list, rnd) => list[Math.floor(rnd() * list.length)]
 
 // n points towards the supreme aim of House h (negative = set back)
-function warAim(st, h, n) { st.aim[h] = warClamp(Math.round((st.aim[h] + n) * 100) / 100, 0, 100) }
+function warAim(st, h, n) { st.aim[h] = warClamp(Math.round((st.aim[h] + n) * 100) / 100, 0, typeof battleCeiling == 'function' ? battleCeiling(st, h) : 100) } // 95 before its great battle
 
 // Lands of the biggest House besides h
 const warBiggest = (st, h) => Math.max.apply(null, WAR_KEYS.filter(k => k != h).map(k => warLandsOf(st, k).length))

@@ -71,6 +71,7 @@ function actTriumph(s, p) {
   const h = getFaction(p), won = s.persistentData.getInt('dune_war_won_' + h) > 0
   actMates(s, p, ACT_NEAR).forEach(q => storyStep(s, q, 'last'))
   if (won) return // the House already rules, this player only ends the story
+  if (typeof battleActHeld == 'function' && battleActHeld(s, p, h)) return // the great battle first (dune_battle.js)
   const st = warGet(s)
   warTriumph(st, h)
   warPut(s, st)

@@ -137,7 +137,7 @@ function battleOrder(b, id, order, sector, owner) {
   const c = b.companies.filter(x => x.id == id && x.n > 0)[0]
   if (!c) return 'none'
   if (order == 'attack' && c.order != 'attack') {
-    const cost = Math.ceil(c.n / 3)
+    let cost = Math.ceil(c.n / 3)
     if ((b.stock.powder || 0) < cost) return 'powder'
     b.stock.powder -= cost
   }
@@ -150,7 +150,7 @@ function battleOrder(b, id, order, sector, owner) {
 function battleLoss(b, i, side, n) {
   const s = b.sectors[i]
   if (side == 'foe') {
-    const k = Math.min(Math.round(s.foe), n)
+    let k = Math.min(Math.round(s.foe), n)
     s.foe = Math.round(s.foe) - k
     b.killed += k
     s.foeMorale = Math.max(0, s.foeMorale - k * 1.5)
@@ -301,7 +301,7 @@ function battleReinforce(b, events) {
   const need = [0, 1, 2].filter(i => b.sectors[i].wait == 0 && battleOurs(b, i) < b.sectors[i].foe * 1.05 + 1)
     .sort((x, y) => (battleOurs(b, x) - b.sectors[x].foe) - (battleOurs(b, y) - b.sectors[y].foe))
   if (behind.length && need.length) {
-    const c = behind[0], i = need[0]
+    let c = behind[0], i = need[0]
     c.sector = i
     c.order = b.phase == 'counter' || b.phase == 'guns' ? 'hold' : 'attack'
     b.sectors[i].wait = 30
