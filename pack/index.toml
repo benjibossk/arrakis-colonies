@@ -13097,6 +13097,10 @@ file = "kubejs/assets/minecraft/textures/gui/title/minecraft.png"
 hash = "8cabe355141ab5bd5e1d09ef7ffa56c5410adb276af62b6b09584a4ecf05c574"
 
 [[files]]
+file = "kubejs/assets/structurize/gui/windowswitchpack.xml"
+hash = "a1b15784003748737f035cdbfac1ab2d58f02fdba821eae80f6203a8fcd4c3a9"
+
+[[files]]
 file = "kubejs/client_scripts/dune_distant_storm.js"
 hash = "22e926f4ca291ed1401881daa7a9107998def545d5b0129ce96431f833c597bb"
 
