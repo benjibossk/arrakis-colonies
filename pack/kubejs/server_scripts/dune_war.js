@@ -7,6 +7,7 @@ function warGet(s) {
   const raw = String(s.persistentData.getString('dune_war') || '')
   const st = raw == '' ? warNew() : JSON.parse(raw)
   if (!st.orders) { warOrders(st); warPut(s, st) }
+  if (!st.seed) { st.seed = warNewSeed(); warPut(s, st) }
   return st
 }
 const warPut = (s, st) => s.persistentData.putString('dune_war', JSON.stringify(st))
@@ -30,7 +31,8 @@ function warNews(s, st) {
 }
 function warDawn(s) {
   const st = warGet(s)
-  const winner = warTurn(st, Math.random)
+  const winner = warTurn(st, warSeeded(st.seed))
+  st.seed = warNewSeed()
   warOrders(st)
   if (winner) warTriumph(st, winner)
   warPut(s, st)
@@ -75,6 +77,7 @@ function warToday(p, st) {
   return String(d.getString('war_state'))
 }
 function warOrderText(o) {
+  if (o.kind == 'burn') return TO('war.order.burn', String(o.n), warHouseO(o.foe))
   if (o.kind == 'strike') return TO('war.order.strike', String(o.n), warHouseO(o.foe))
   if (o.kind == 'sister') return TO('war.order.sister', String(o.n), warHouseO(o.foe))
   return TO('war.order.' + o.kind, String(o.n), { translate: String(Item.of(o.item).getDescriptionId()) })
@@ -85,7 +88,8 @@ function warShowOrder(s, p, st) {
   const o = st.orders[h], state = warToday(p, st)
   dvTellraw(s, p, [Object.assign(TO('war.order.title', warHouseO(h)), { color: 'gold' }), ' ', Object.assign(warOrderText(o), { color: 'white' })])
   if (state != '') { p.tell(TR('war.state.' + state).color('gray')); return }
-  const row = o.kind == 'strike'
+  const row = o.kind == 'burn' ? [burnHint(p)] // dune_war_burn.js
+    : o.kind == 'strike'
     ? [Object.assign(TO('war.order.count', String(p.persistentData.getInt('war_kills')), String(o.n)), { color: 'gray' })]
     : [dvButton('war.button.obey', 'green', '/dune_war obey')]
   dvTellraw(s, p, row.concat(['  ', dvButton('war.button.betray', 'dark_red', '/dune_war betray')]))
@@ -97,6 +101,7 @@ function warDone(s, p, st, h) {
   warObey(st, h, st.orders[h], warSworn(s, h))
   warPut(s, st)
   p.give(Item.of('dune:solari', WAR_PAY))
+  if (st.orders[h].kind == 'burn') p.give(Item.of('dune:solari', WAR_BURN_PAY - WAR_PAY)) // the fares
   addRep(p, 2, 'war_order', h)
   storyOrder(s, p, h)
   p.tell(TR('war.done', warHouse(h), share).color('green'))
@@ -105,7 +110,7 @@ function warDeliver(s, p) {
   const h = getFaction(p), st = warGet(s)
   if (!h) { p.tell(TR('war.houseless').color('gray')); return }
   const o = st.orders[h]
-  if (warToday(p, st) != '' || o.kind == 'strike') { warShowOrder(s, p, st); return }
+  if (warToday(p, st) != '' || o.kind == 'strike' || o.kind == 'burn') { warShowOrder(s, p, st); return }
   if (dvCount(p, o.item) < o.n) { p.tell(TR('war.short', dvCount(p, o.item), o.n).color('red')); return }
   dvTake(p, o.item, o.n)
   warDone(s, p, st, h)
@@ -161,6 +166,20 @@ function warSell(s, p, to) {
   addRep(p, -12, 'war_traitor', h)
   s.tell(TR('war.traitor.' + h, p.username).color('dark_red'))
 }
+
+// ---------- the House Mentat ----------
+// A dose of sapho and the Mentat computes the next day's battles
+ItemEvents.rightClicked('dune:sapho', e => {
+  const p = e.player, s = p.server
+  if (!getFaction(p)) { p.tell(TR('war.houseless').color('gray')); return }
+  if (!p.isCreative()) { e.item.count--; p.give(Item.of('minecraft:glass_bottle')) }
+  soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.generic.drink', 'players', 1, 0.9)
+  const battles = warForecast(warGet(s))
+  p.tell(TR('war.mentat.title').color('dark_red'))
+  if (battles.length == 0) p.tell(TR('war.mentat.none').color('gray'))
+  battles.forEach(n => p.tell(TR('war.mentat.attack', warHouse(n[1]), TR('war.land.' + n[2]), warHouse(n[3])).color('gray')))
+  p.tell(TR('war.mentat.caveat').color('dark_gray'))
+})
 
 // ---------- the state of the war ----------
 function warShow(s, p) {

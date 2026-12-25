@@ -134,6 +134,20 @@ function warTurn(st, rnd) {
   return warWinner(st)
 }
 
+// Dice that can be thrown again: the day is drawn from st.seed, so the Mentat can play it in advance
+function warSeeded(seed) {
+  let x = seed % 2147483647 || 1
+  return () => { x = (x * 48271) % 2147483647; return x / 2147483647 }
+}
+const warNewSeed = () => 1 + Math.floor(Math.random() * 2147483646)
+
+// The battles of tomorrow, computed from the figures of today: [what, attacker, land, defender]
+function warForecast(st) {
+  const copy = JSON.parse(JSON.stringify(st))
+  warTurn(copy, warSeeded(st.seed))
+  return copy.news.filter(n => n[0] == 'taken' || n[0] == 'held')
+}
+
 const warWinner = st => WAR_KEYS.find(h => st.aim[h] >= 100) || ''
 
 // A House reaches its aim: it rules for a time, everybody turns against it, and the war goes on
@@ -158,6 +172,7 @@ function warRaider(st, m, rnd) {
 // ---------- the order of the day: one for each House, its players obey it or sell it ----------
 const WAR_KILLS = 6, WAR_SPICE = 8, WAR_BRIBE = 16
 const WAR_PAY = 24            // solari for an order obeyed or sold; must cover what the order costs, see docs/BALANCE.md
+const WAR_BURN_PAY = 72      // the Guild there and back: 40 + 30 solari
 const WAR_ORDER_AIM = 2       // points for the House, shared out when several of its players are online
 const WAR_LEAK_RISK = 0.35    // chance that a traitor is found out
 const WAR_SUPPLY = {
@@ -167,6 +182,8 @@ const WAR_SUPPLY = {
 function warOrder(st, h, rnd) {
   const roll = rnd()
   if (h == 'bene_gesserit' && roll < 0.5) return { kind: 'sister', foe: warPick(WAR_KEYS.filter(k => k != h), rnd), n: WAR_BRIBE, item: 'dune:solari' }
+  // part of the strikes against Harkonnen go for the Baron's hidden store on Giedi Prime instead
+  if (roll >= 0.35 && roll < 0.5 && WAR_HOUSES[h].foes.indexOf('harkonnen') >= 0) return { kind: 'burn', foe: 'harkonnen', n: 1, item: '' }
   if (h != 'bene_gesserit' && roll < 0.5) return { kind: 'strike', foe: warPick(WAR_HOUSES[h].foes, rnd), n: WAR_KILLS, item: '' }
   if (roll < 0.75) return { kind: 'spice', foe: '', n: WAR_SPICE, item: 'dunemm:spice' }
   return { kind: 'supply', foe: '', n: WAR_SUPPLY[h][1], item: WAR_SUPPLY[h][0] }
@@ -176,6 +193,7 @@ const warShare = online => Math.round(WAR_ORDER_AIM / Math.sqrt(Math.max(1, onli
 function warObey(st, h, o, online) {
   warAim(st, h, warShare(online))
   st.pool[h] = Math.min(WAR_CAP, st.pool[h] + 2)
+  if (o.kind == 'burn') st.pool[o.foe] = Math.max(0, st.pool[o.foe] - 6)   // that spice will pay no soldier
   if (o.kind == 'sister') st.agents[o.foe] = Math.min(3, st.agents[o.foe] + 1)
 }
 // The order sold to another House

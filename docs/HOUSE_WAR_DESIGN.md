@@ -36,6 +36,11 @@ back to 40, the others lose 15, and for 10 days every House may attack the winne
 - The order: slay six soldiers of a rival, deliver spice, supply the troops, or for the Sisterhood pay for a new sister.
 - Obeying moves the gauge by 2 points, shared by square root between the players of that House online, so that
   two friends weigh more than one but not twice as much.
+- A House whose foes include Harkonnen may instead be told to burn the Baron's hidden spice store on Giedi Prime
+  (`dune_war_burn.js`): flint and steel, 72 solari for the two Guild fares, and Harkonnen has 6 troops fewer. The store
+  does not officially exist, so its soldiers cost no reputation.
+- A dose of sapho (`dune:sapho`) has the House Mentat tell the next day's battles. The day is drawn from a seed kept
+  with the war, so the forecast is exact unless orders obeyed or sold in the meantime change the figures.
 - Selling the order moves another House instead, pays better, and has a 35 % risk of being found out (reputation, public
   shame). One order a day, obeyed or sold.
 

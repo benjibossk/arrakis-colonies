@@ -20,8 +20,6 @@ Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun 
 | Sardaukar in Harkonnen livery | Sardaukar, Desert War | Text only | In a Harkonnen raid some soldiers hit much harder; what they drop proves the Emperor's hand and is worth something at the Landsraad | S |
 | Ritual duel | Amtal Rule, Kanly, Jamis | Absent | A circle, blades only, a stake; between players, or against a champion in a sietch or a House | S-M |
 | Glowglobes | Glowglobe | Absent | A floating lamp that follows its owner or stays where it is put | S |
-| Mentat forecast | Mentat, Sapho | Partial | The House Mentat tells the next attack of the war a day ahead, for a dose of sapho | S-M |
-| Burn the hidden spice store | Harkonnen | Text only | War order on Giedi Prime; nobody can complain, the store was illegal | S |
 | Death still | Deathstill | Partial | Today water drops from the dead at random. A block in the sietch takes the body and gives the water back to the tribe | M |
 
 ## Second batch: one system each

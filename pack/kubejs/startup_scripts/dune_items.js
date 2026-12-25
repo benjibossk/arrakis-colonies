@@ -4,6 +4,7 @@ StartupEvents.registry('item', e => {
   e.create('dune:holtzman_shield').displayName('Holtzman Shield').maxStackSize(1).maxDamage(600).rarity('rare')
   e.create('dune:water_ring').displayName('Water Ring')
   e.create('dune:literjon').displayName('Literjon').maxStackSize(16)
+  e.create('dune:sapho').displayName('Sapho Juice').maxStackSize(16)
     .food(f => f.nutrition(1).saturation(0.5).alwaysEdible())
   e.create('dune:maker_hook').displayName('Maker Hook').maxStackSize(1)
   e.create('dune:fremkit').displayName('Fremkit').maxStackSize(1)
