@@ -115,7 +115,6 @@ styles="".join(shot(n,"Colony buildings in the style: "+c,c,"crop",True) for n,c
 latest="".join(f'''<article class="panel card"><a href="showcase.html#{p["slug"]}">{pic(p["img"][0][0],p["img"][0][5],True)[1]}<h3>{e(p["title"])}</h3><time datetime="{p["date"]}">{longd(p["date"])}</time></a></article>
 ''' for p in M[:6])
 steps=["Survive the heat and the thirst","Found a colony","Gather spice","Pay the tribute and trade","Unlock new crafts","Defend what you built","Build your craft","Reach a new world","Play the story of your House","Come back to a larger colony"]
-iss=lambda n,t:f'<li>{t} (<a href="{R}/issues/{n}">#{n}</a>)</li>'
 np,ni=len(M),sum(len(p["img"]) for p in M)
 index=head("Arrakis Colonies - a Dune fan modpack for Minecraft","Found a colony on Arrakis, swear to one of six Houses, build ships and travel seven worlds. An unofficial Dune fan modpack for Minecraft 1.21.1, in early beta.","")+nav(True)+f'''<main id="main">
 <header class="hero"><div class="wrap"><div class="panel">
@@ -163,7 +162,7 @@ index=head("Arrakis Colonies - a Dune fan modpack for Minecraft","Found a colony
 <section class="band bg-arrakeen" id="war"><div class="wrap">
 {H("War, trade and intrigue","Each in-game day your House gives an order. Obey it, or sell it to a rival.")}
 <div class="split"><div class="panel"><h3>More than battles</h3>
-<p>The Emperor wants his tribute. CHOAM shares and Landsraad votes can be bought. Kanly has rules, and so do ritual duels.</p>
+<p>The Emperor wants his tribute. CHOAM shares and Landsraad votes can be bought. Spice prices follow the war, and a board shows who holds the six worlds. Kanly has rules, and so do ritual duels.</p>
 <p>Watch for poison with a snooper, take smuggling contracts, and mind the Truthsayer when you lie. Officers can be taken alive, and Giedi Prime has an arena.</p></div>
 {shot("war-of-the-houses-1",IM["war-of-the-houses-1"][5],"The war of the Houses")}</div>
 <div class="grid c3 gap">{shot("sardaukar-ranks-2",IM["sardaukar-ranks-2"][5],"The Sardaukar of the Emperor","crop",True)}{shot("carthag-1",IM["carthag-1"][5],"Carthag, the Harkonnen city","crop",True)}{shot("war-of-the-houses-2",IM["war-of-the-houses-2"][5],"A Harkonnen patrol","crop",True)}</div>
@@ -184,9 +183,9 @@ index=head("Arrakis Colonies - a Dune fan modpack for Minecraft","Found a colony
 <section class="band" id="progress"><div class="wrap">
 {H("Where the project stands","Early beta for Minecraft 1.21.1 with NeoForge. Plan for about 8 GB of memory.")}
 <div class="status">
-<div class="panel atreides"><h3>In the pack</h3><ul><li>Six Houses, seven worlds, eight colony styles</li><li>Worms, ships and machines from our own mods</li><li>Tribute, House war, trade and duels</li><li>21 quest chapters and the late game</li></ul></div>
-<div class="panel corrino"><h3>In the pack, lightly tested</h3><ul><li>Checked by hand by one person, and with four simulated players</li><li>No session with two real players yet</li><li>Gamepad support never tried with a real gamepad</li><li>Enfeil and walking on moving ships: one player only</li></ul></div>
-<div class="panel fremen"><h3>In progress</h3><ul>{iss(307,"Full-screen House choice")}{iss(308,"New interface")}{iss(310,"First-colony chapter")}{iss(232,"Carryall for the harvester")}{iss(161,"War market and map")}{iss(286,"Last tasks at the Keep of Muad'Dib")}{iss(18,"Roles and schools")}</ul></div>
+<div class="panel atreides"><h3>In the pack</h3><ul><li>Six Houses, seven worlds, eight colony styles</li><li>Worms, ships and machines from our own mods</li><li>Tribute, House war, trade and duels</li><li>21 quest chapters and the late game</li><li>A carryall that lifts a harvester, four great schools, spice prices that follow the war</li></ul></div>
+<div class="panel corrino"><h3>In the pack, lightly tested</h3><ul><li>Checked by hand by one person, and with four simulated players</li><li>No session with two real players yet</li><li>Gamepad support never tried with a real gamepad</li><li>Enfeil and walking on moving ships: one player only</li><li>Carryall delivery to a far port: not tested</li></ul></div>
+<div class="panel fremen"><h3>In progress</h3><ul><li>Minimap and bottom bar</li><li>The approach of the worm</li><li>House ships</li><li>Raider heads</li><li>The voice of Farok</li></ul></div>
 <div class="panel harkonnen"><h3>Not done</h3><ul><li>An approved CurseForge release: today the pack can only be built from source</li><li>Balanced quest costs and pace</li><li>Translations read by native speakers</li><li>Art by real artists</li></ul></div>
 </div></div></section>
 

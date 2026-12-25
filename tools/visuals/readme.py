@@ -107,11 +107,12 @@ def status(c):
     y = c.heading('WHERE IT STANDS', 'Playable, early beta. Built fast and still young: expect bugs and rough balance.')
     for head, t, col in (
             ('IN THE PACK', 'Six Houses with their own gear, colony style and story. Seven worlds to visit. '
-             'Worms, spice, ships, a war between the Houses, contracts, duels and late-game events.', ATREIDES),
+             'Worms, spice, ships, a war between the Houses, spice prices that follow it, a carryall that '
+             'lifts a harvester, four great schools, contracts, duels and late-game events.', ATREIDES),
             ('LIGHTLY TESTED', 'Checked by one player in game, and by simulated players for server load. No '
              'session yet with two real players at once. Gamepad never tried with a real pad.', CORRINO),
-            ('IN PROGRESS', 'The carryall that lifts a harvester. A map of the war and spice prices that '
-             'follow it. The last tasks at the Keep. The five skill schools.', FREMEN),
+            ('IN PROGRESS', 'The rest of the game interface (minimap and bottom bar). The approach of the '
+             'worm. The House ships. Raider heads. The voice of Farok.', FREMEN),
             ('NOT DONE', 'Tuned quest costs and pace, proofread translations, art by real artists, a release '
              'approved on CurseForge.', HARKONNEN)):
         y = grid_cards(c, y + 1, [(head, t, col)], 1)

@@ -62,6 +62,14 @@ An outfit modelled in volume for an NPC is also the armour of the player, with n
 - The bare stillsuit (`dunemm:stillsuit_*`) follows the same path without an NPC: `tools/tenue_distille.py` draws it with the shared engine, `tools/tenues_joueur.py` cuts it. It is the close-fitting suit alone: grey-brown ribbed pads, nose tube, filter mask worn low, hood rolled on the nape, heel pumps. Bare head and no robe keep it apart from `fremen` (sand robe, turban) and `fremen_war` (helmet, pack, pale tubes). `tools/armures_dune.py` writes its four icons over those of dunemm.
 - A new wearable set needs an entry in `REFS` and in the `PIECE` pattern of `TenueJoueur.java`.
 
+## Hearts, bars and minimap
+`python tools/hud_assets.py` draws the whole HUD: hotbar, hearts, food, armour, air, experience and mount bars, the thirst and temperature sheet of Legendary Survival Overhaul, the AppleSkin outlines, the JourneyMap theme and player arrow. Colours are those of `Theme.java` in `mods-src/dune-ui`. Change the script, never the PNG files.
+
+- No House variant: a player's House is not always known to the client, so the HUD stays sandstone and bronze for everyone.
+- Each gauge has its own shape: heart, drop, drumstick, breastplate, bubble, plate for the temperature.
+- The JourneyMap theme is in `pack/journeymap/icon/theme/flat` to reuse the toolbar icons that JourneyMap installs there. `default.theme.config` only sets the default: a theme already saved by a player wins.
+- When Legendary Survival Overhaul or AppleSkin is updated, check that the cells of their sheets have not moved.
+
 ## Check before a merge
 
 1. Contact sheet with `apercu_relief.py`, men and women, next to the House banner.

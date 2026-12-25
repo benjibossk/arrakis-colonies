@@ -1,6 +1,126 @@
 [
  {
   "date": "2026-12-25",
+  "slug": "carryall-lift",
+  "title": "The carryall lifts the harvester",
+  "text": "A carryall can hook a patrol harvester, lift it and fly it to the spaceport, and machines at work on open sand call the worm. Hook, lift, flight and worm calls were tried in game. A full delivery flight to a far port was not, and a loaded carryall can get stuck in the Shield Wall at great height.",
+  "img": [
+   [
+    "2026-12-25-carryall-lift-1",
+    1600,
+    900,
+    640,
+    360,
+    "A carryall in flight with a harvester hooked under it"
+   ],
+   [
+    "2026-12-25-carryall-lift-2",
+    1600,
+    900,
+    640,
+    360,
+    "The carryall and its harvester over the dunes and rocks of Arrakis"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "great-schools",
+  "title": "Four great schools, by choice",
+  "text": "A player may enrol in one great school: Bene Gesserit, Swordmaster, Mentat or Planetologist. Each has a teacher, a fee of 64 solari and 16 spice, and one ability. Changing school costs the fee again. Tested with one real client. The pictures were taken with the game set to French.",
+  "img": [
+   [
+    "2026-12-25-great-schools-1",
+    1200,
+    675,
+    640,
+    360,
+    "The Reverend Mother offers to take a pupil, with the fee and the ability"
+   ],
+   [
+    "2026-12-25-great-schools-2",
+    1200,
+    675,
+    640,
+    360,
+    "The Imperial Planetologist offers to take a pupil"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "worlds-and-enfeil",
+  "title": "A board of the six worlds, and the way to Enfeil",
+  "text": "Spice prices follow the war of the Houses, and a board shows who holds the six worlds. The expedition to Enfeil now leaves from the esplanade of the Keep of Muad'Dib. Tested with one real client and simulated players; the battle has so far been won by one player only. The pictures were taken with the game set to French.",
+  "img": [
+   [
+    "2026-12-25-worlds-and-enfeil-1",
+    1200,
+    675,
+    640,
+    360,
+    "A message about who holds each land of Arrakis, at the top right, in front of the Imperial Planetologist"
+   ],
+   [
+    "2026-12-25-worlds-and-enfeil-2",
+    1200,
+    675,
+    640,
+    360,
+    "Messages saying that the Enfeil expedition leaves from the esplanade of the Keep"
+   ],
+   [
+    "2026-12-25-worlds-and-enfeil-3",
+    1200,
+    675,
+    640,
+    360,
+    "The hold of the transport during the crossing to Enfeil"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "npcs-in-relief",
+  "title": "Merchants and masters in relief",
+  "text": "The Mentat Master, the merchants, the fisherfolk and the sietch Fremen now have 3D outfits like the other people of the worlds. A check in the repository fails if one is missing. Tested with one real client.",
+  "img": [
+   [
+    "2026-12-25-npcs-in-relief-1",
+    1440,
+    576,
+    640,
+    256,
+    "Renders of four NPC models, not a screenshot: a merchant in red, the Mentat Master from the front and from behind, and an official in grey"
+   ],
+   [
+    "2026-12-25-npcs-in-relief-2",
+    700,
+    335,
+    640,
+    306,
+    "The Mentat Master with his parasol next to the CHOAM factor, in game set to French"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "harvest-patrols",
+  "title": "Harvest patrols closer to the players",
+  "text": "The site of a patrol harvester now stays close to the players and is no longer refused for desert rocks. In a test the harvest was announced 14 to 47 seconds after the call, and the ground was restored afterwards. Not tested with two real players.",
+  "img": [
+   [
+    "2026-12-25-harvest-patrols-1",
+    985,
+    515,
+    640,
+    335,
+    "A harvester on the sand of Arrakis, seen from above"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
   "slug": "heighliner",
   "title": "Aboard the Heighliner, and the Tleilaxu",
   "text": "Take a paid passage in the Guild's hold instead of a loading screen: the planet grows in the porthole and envoys of rival Houses trade under truce. Strike one and the Guild fines you. At a spaceport, someone you know may stand there twice: ask two questions, then name the face dancer. The Tleilaxu can also sell you back the dead as a ghola. Tested with one player so far.",

@@ -169,8 +169,80 @@ file = "config/minecolonies-server.toml"
 hash = "0e2afdd03aa06517e41642cb30093ba8992d60a96974a61f31b5afca503f7a08"
 
 [[files]]
+file = "journeymap/icon/theme/default.theme.config"
+hash = "3f49c0819e815212e05286a7898ba3ecd9b8b74ed322e4710748eee327679300"
+
+[[files]]
+file = "journeymap/icon/theme/flat/Dune.theme2.json"
+hash = "9fa476a6e8805e1470ee31e80bb270b002053483e428fde192e04e521dab5783"
+
+[[files]]
+file = "journeymap/icon/theme/flat/minimap/circle/dune_compass_point.png"
+hash = "9ac36d1eb5c4817eac1b74bc153959723fbae60c7e2d4e93e2a978c9e698a8d5"
+
+[[files]]
+file = "journeymap/icon/theme/flat/minimap/circle/dune_mask_256.png"
+hash = "f5a31509999659448310903dabe9da05f8334d2712edc5bae84366e1da172dff"
+
+[[files]]
+file = "journeymap/icon/theme/flat/minimap/circle/dune_mask_512.png"
+hash = "82c96e4634fb2667c59ebb5312cd2f6c4000fb7abaa7f13d4b679ac47d90319a"
+
+[[files]]
+file = "journeymap/icon/theme/flat/minimap/circle/dune_rim_256.png"
+hash = "29fe6db5f5563fee0d5215808208f1f548896eaea9bea6e57579c81aeca83ef7"
+
+[[files]]
+file = "journeymap/icon/theme/flat/minimap/circle/dune_rim_512.png"
+hash = "39411278d4b786187d28a58c644818a5a3f2af848434aa677cc038afd0414eb9"
+
+[[files]]
+file = "journeymap/icon/theme/flat/minimap/square/dune_bottom.png"
+hash = "6be9b1dbddc5ba09ac5f2d872dc11c4af1c9efca9e9907fcad99af7b35a38b11"
+
+[[files]]
+file = "journeymap/icon/theme/flat/minimap/square/dune_bottomleft.png"
+hash = "e0ca68b13272090d390bad311485c2b293c9947b703c7eaddf8a09bd1773b489"
+
+[[files]]
+file = "journeymap/icon/theme/flat/minimap/square/dune_bottomright.png"
+hash = "d10cc15245812be5dec999645b0b1cec6a9f22a501438101e625a43f90d4385d"
+
+[[files]]
+file = "journeymap/icon/theme/flat/minimap/square/dune_compass_point.png"
+hash = "9ac36d1eb5c4817eac1b74bc153959723fbae60c7e2d4e93e2a978c9e698a8d5"
+
+[[files]]
+file = "journeymap/icon/theme/flat/minimap/square/dune_left.png"
+hash = "4c21be15875fab04a2c1e184cf566339815766cbde6e5abe9e22014bc13785cb"
+
+[[files]]
+file = "journeymap/icon/theme/flat/minimap/square/dune_right.png"
+hash = "455cafb7493ffc5783c168d9e71d83c7e1a088056c8dbf320fb9aac58a9e916a"
+
+[[files]]
+file = "journeymap/icon/theme/flat/minimap/square/dune_top.png"
+hash = "845c6c9e210c79e225c34b1ef32af30cdb65b273abc03977b206c7ddec223815"
+
+[[files]]
+file = "journeymap/icon/theme/flat/minimap/square/dune_topleft.png"
+hash = "ae057cbd58aa68dcf3aa8dac8aa32605afef09de6b673ef4774dbe64c6b935e5"
+
+[[files]]
+file = "journeymap/icon/theme/flat/minimap/square/dune_topright.png"
+hash = "d4665a950993c124d31a36b9c1f581c8cb777424b74d4dd12915b077eeba108b"
+
+[[files]]
 file = "kubejs/README.txt"
 hash = "989f3737ae4621b8ff6730bce4cbeeee756921e7e510e0c281c8a350501d98af"
+
+[[files]]
+file = "kubejs/assets/appleskin/textures/gui/sprites/tooltip_hunger_outline.png"
+hash = "1d5d22ff661c4faf7ab874fe01821f6c6ebae5e6dc6cbd23da2a3024816a9812"
+
+[[files]]
+file = "kubejs/assets/appleskin/textures/icons.png"
+hash = "eb2b1cb399395f9553054b388d218b312ecf5cef1b5eb80fb71c94bbbc2e6193"
 
 [[files]]
 file = "kubejs/assets/controlify/controllers/default_bind/default.json"
@@ -2283,6 +2355,18 @@ hash = "e9e37ba1623475a49f766501ca8480746c1a5c9b9cdac5342a188c4a2db2c66e"
 [[files]]
 file = "kubejs/assets/dunemm/textures/item/stillsuit_leggings.png"
 hash = "b75b62fde68c92db55df4adeeaa092b7b0263e518df0940d3945b8a748bcd108"
+
+[[files]]
+file = "kubejs/assets/journeymap/ui/img/marker-player-160.png"
+hash = "e92fad4065c52a0ce5d5b29e08bae270e1eff75d8332f2fdbcb6e69a95cb1d27"
+
+[[files]]
+file = "kubejs/assets/journeymap/ui/img/marker-player-bg-160.png"
+hash = "32146a24fcec47a5a62079d106415b0794d4bec3b9d58b8df996830a10624fe0"
+
+[[files]]
+file = "kubejs/assets/legendarysurvivaloverhaul/textures/gui/overlay.png"
+hash = "85759fde809bd5dc2a01c50701c9d1cdd0684799a00eee091d033c3c25543169"
 
 [[files]]
 file = "kubejs/assets/minecolonies/lang/en_us.json"
@@ -13115,6 +13199,282 @@ hash = "f65d72c122d9b6862233c71e4b00929d86551359903dcfe5740bc7566b947d36"
 [[files]]
 file = "kubejs/assets/minecraft/textures/entity/illager/vindicator.png"
 hash = "c5bdbd0e21c905065b87e39a825a660418ecce7a37de0fefdae8d620c66f3924"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/air.png"
+hash = "9dbda0c3142489128365f37821e9c0d6b0e7d043fe357ebf44862db6e970fe0e"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/air_bursting.png"
+hash = "34bd280343f32fb2ee3da127d0cf67408b9e4c5b4e77835f3497b4382082f8c1"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/armor_empty.png"
+hash = "e12e3ca7a21386f95d7ae6dd8c79e0183b68bffee3e791531d016274f3e2437c"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/armor_full.png"
+hash = "d82aab7ed87905ff33ed6c2976f0c185b0a2081443ede02f632ab5862804e392"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/armor_half.png"
+hash = "9ce27baebb5828285bcc7b20c53dfe0e283e0be5db289560abebd58db6a7d403"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/experience_bar_background.png"
+hash = "5d04b1bd78eb672d3466b4122b5039c7a78d50f41974eaa128f1f6bf9d39f33c"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/experience_bar_progress.png"
+hash = "83de9bacde256480d7c8257ee064c34820d2d153d626c0dcdc5a2abaf1057cc6"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/food_empty.png"
+hash = "a9c3a299bbdc85ccb1f813830e6bf98db197349d646fc2d861466777ed3bafbc"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/food_empty_hunger.png"
+hash = "3c8f226de05716981b6184faf192dc6568a9862bfd8132940f3eaf6039d78b1a"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/food_full.png"
+hash = "70988de9ad5ba164b117f9a4d7d5dac305998140211cbd5bd56a01e2cdd96272"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/food_full_hunger.png"
+hash = "61eec72fdf5e3132d00b150c691f41bb615da38bb0d9f6c0b27ac24d442da443"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/food_half.png"
+hash = "841c0ede9770331ccd74dceea6dff19a8e433bc856403925f3c6df2c9907a609"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/food_half_hunger.png"
+hash = "bf72ad73b912a33d7ce0dec499fb8a9fe2cb64e938fc9c0e0ffa8b8bb69c14b7"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/absorbing_full.png"
+hash = "570d36584a9011e96dd906c4d82675cd9f00f1d1f28c315c88054eb3c63b24ab"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/absorbing_full_blinking.png"
+hash = "da50094e4ad1d1cfd9632dd847c768d4a2f0729ef6e391be55ce6e264e52d1d9"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/absorbing_half.png"
+hash = "49f18801220a20036f592ce7d1389c5eae2c96fff0fe960c16383a2a7e38d024"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/absorbing_half_blinking.png"
+hash = "033206c6a2b56be8c945e53b55b3dd27c467c8982925edb20af733a260b90205"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/absorbing_hardcore_full.png"
+hash = "58fe14752dc2f4c426277c3985f6e28280be76ca85feb2faa3978cecfa67e84e"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/absorbing_hardcore_full_blinking.png"
+hash = "adee005a4071bc9e293a1ec75cf31456f3c8eac5a05ebd32640300eb62d42b15"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/absorbing_hardcore_half.png"
+hash = "ab86d991adc1bb47cadc15eee64d9290a4da06f7e3580b0afefe76cb36fd6fa2"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/absorbing_hardcore_half_blinking.png"
+hash = "b24b31f34cea36430e2c40553f4ff128a2aabaff3b476789ea0445efb7d03fe2"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/container.png"
+hash = "d7a9a5370dff127be54e74d947a692ebdcddea3d822d54f5d6cbd7ae6c9f2f3b"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/container_blinking.png"
+hash = "7f0e118c58930cedfaae05e2eb9c37fa69d14f6b7e5cc280a4837e5ec58f4166"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/container_hardcore.png"
+hash = "49d294e6f8574456dcbea9cb7f9bfd38999629d696088ee3545c8e3f0245b674"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/container_hardcore_blinking.png"
+hash = "45df32d1add224cf0febcf94f0ff111544e37b1640a4d5bf4b9b152e38dafde7"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/frozen_full.png"
+hash = "f167ee1ca5dba318e3746f7508a99b48647899423a64abd365f59897f775e402"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/frozen_full_blinking.png"
+hash = "9f7b48a352ecc31b43f8bb5ec1033ef50001a1e3b4d4760c500d338ddbca9dc8"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/frozen_half.png"
+hash = "2cf021b238cd78e9f4ae391fbed6b3d454e21b70f74a5eef6a81fc89ff4cc84b"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/frozen_half_blinking.png"
+hash = "6fe1eea645d559e913c6c8d7170c540beacd8453d2eca8a5b8af69953bd8b2c7"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/frozen_hardcore_full.png"
+hash = "193e0efa880745eb9be61807319e213cc2fa14d17aa87acec8df7f63ac85c9e6"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/frozen_hardcore_full_blinking.png"
+hash = "6ef16354ec222c84f6d1db4b49be31d9108d3dd38a0bcdbaec95f3cf58ae24ff"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/frozen_hardcore_half.png"
+hash = "ad3046012859eb067ed2c13ad4bad8a57b823b403a7aa924ac2d2fe45ccd4546"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/frozen_hardcore_half_blinking.png"
+hash = "d90bc9212766d48e6ef628a3b39b578473407ed0d39993b8b784805a0351335c"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/full.png"
+hash = "1f870447316d1f9ce3c9dfc7b5e283a163d9c1ae8598a25d53e5545c6f7a82ff"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/full_blinking.png"
+hash = "1136eab3de26ee79c9f22f4d28f2f3f547a4f61551ef4d97599249c2584c8be7"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/half.png"
+hash = "dbc0d973e11c7afaa80e1d61d32d5e2a0fdcfdf5b437fe7f45c3079615718e3a"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/half_blinking.png"
+hash = "4b60d7eb4323c18a01480534a43d21fcde7abbdd159d6630871c2692e8526bf0"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/hardcore_full.png"
+hash = "76f65f66908fdad826d013a3a1608263a159e1e4ee0316205760ea8fdbb4fd43"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/hardcore_full_blinking.png"
+hash = "ad20557374f90969a9ce6f040a8f580cf2cafbb82c319ea6c3327c471f01e1f4"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/hardcore_half.png"
+hash = "f3299d3e351bfd7f9a8aa6a6ec90df6503a6a85a4807934fc2bbd612d0474f76"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/hardcore_half_blinking.png"
+hash = "5b84e935d742f23326c1bc68b1afeda3b2d3775ffea9fd397f0e9a451fa78df7"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/poisoned_full.png"
+hash = "74becf78f2a5c2f4b326f4b656366249ee928cf09e9c7327640745288f270db0"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/poisoned_full_blinking.png"
+hash = "0aba17b2bcca0dd41aa3c30b312e1b9df200285181918420d127bb82e4ed6ae7"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/poisoned_half.png"
+hash = "8362d69934a8c3ca27fa37a4316ad44e6df0614a2f536cb1f8ce99f7c24ea0d7"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/poisoned_half_blinking.png"
+hash = "4d0988b135ef0ee45f70784ef75769a3221f157018f4d86e6032a68fd81664b5"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/poisoned_hardcore_full.png"
+hash = "42b923078ea9222d4cc1aca7d3ae5326c9e16c716760daa2d96c195312fbec67"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/poisoned_hardcore_full_blinking.png"
+hash = "3a0f7fd88ac322c7f752e2ad10d330ebe663276f2173c8da69e43d2775615012"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/poisoned_hardcore_half.png"
+hash = "2441bda57df59d21690577907f7a09949b4a4d5bacdd1ce0d4076613e3a3854e"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/poisoned_hardcore_half_blinking.png"
+hash = "7a936118de221db397e9f6f3e95ca44b0894c6dab5bda999166694be57ec35c8"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/vehicle_container.png"
+hash = "a48625b80514f21340b9af50abccf32d2755c2d1b56c20e096e7b1209abe96f1"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/vehicle_full.png"
+hash = "1df0f928ba358307c5f982c3e3c86e5e664bed184e9d521b62efdc138d2b6fd3"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/vehicle_half.png"
+hash = "78fbba17f077713c8bb25378b8b28e3a1f321e540508fe8bf7003f9aa4d2c487"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/withered_full.png"
+hash = "77e7f33c30dacd6e4e2b0139cdeefb543968f7aa44d1ea7615f61dac7b342ca1"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/withered_full_blinking.png"
+hash = "0f0fbeac86c76a2c55fa39fbca95856070bad87d9cf0706f7fd992a31fe48ffd"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/withered_half.png"
+hash = "ddfa53cab23a5dfbee1ca6c6fbf4aeda4f4398b25d963dd7ea16463a404add15"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/withered_half_blinking.png"
+hash = "60d9c7cb0dc726de24fe4613fc0d3f041def0b5764cb5a53f6d439729b318461"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/withered_hardcore_full.png"
+hash = "8d48946afe8393b2564e99fdf2719767318a660d5162a206489527482a07896d"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/withered_hardcore_full_blinking.png"
+hash = "a59f451b8b8c21c5a2d9313ae8fd8676511c9a503157a3df77f918e51d0c5114"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/withered_hardcore_half.png"
+hash = "9df6a8cdee955c5c24ee742bf5e3d0659a53b2e8a333a2bbb421af3a62f612a4"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/heart/withered_hardcore_half_blinking.png"
+hash = "2b401a7660ee5f08f2c53e5aed230d6f465ba91a5c8df7cc8a56901a8f239e3c"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/hotbar.png"
+hash = "9959885bb878c10c9f8613328c872a6ae8345e74dd32c6c7d14f020838d4325c"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/hotbar_attack_indicator_background.png"
+hash = "7577f74ad34e1129c1201efee97154a7b37241dedef8046202aeb70a084742aa"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/hotbar_attack_indicator_progress.png"
+hash = "77abb880b502efd3d2bcced1c359809e633e49ae3cbff23ac7e40a527f8171eb"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/hotbar_offhand_left.png"
+hash = "6c7aa68f407e2194c39277e271d78982032f72528e6999fbbcd17427709e1b1b"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/hotbar_offhand_right.png"
+hash = "40ada4e02e93bb1e1a75c37ffa7cdcb0553e81c216c68c0323fc9ec1d6426e68"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/hotbar_selection.png"
+hash = "e13c93959ec8d63511b4552f3b5bfeb5b39f6fcd7266fdfbb3d0a28bb6d13a71"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/jump_bar_background.png"
+hash = "5d04b1bd78eb672d3466b4122b5039c7a78d50f41974eaa128f1f6bf9d39f33c"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/jump_bar_cooldown.png"
+hash = "7ad89309d773fe839226d9f7150a4fcf1cb7600621bd402bcb1163350b439ef4"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/jump_bar_progress.png"
+hash = "bad2ce09f76c7703da14c263cfa14f22d0876aa824bff2ccb66eb93239106340"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/title/background/panorama_0.png"

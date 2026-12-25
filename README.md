@@ -30,10 +30,11 @@ A co-op (or solo) PvE adventure. The full text, with the open questions, is in [
 
 Still in progress, not finished:
 
-- The carryall that lifts a harvester ([issue 232](https://github.com/benjibossk/arrakis-colonies/issues/232)).
-- A map of the war and spice prices that follow it ([issue 161](https://github.com/benjibossk/arrakis-colonies/issues/161)).
-- The last tasks at the Keep of Muad'Dib ([issue 286](https://github.com/benjibossk/arrakis-colonies/issues/286)).
-- The five skill schools ([issue 18](https://github.com/benjibossk/arrakis-colonies/issues/18)).
+- The rest of the game interface: a minimap and a bottom bar.
+- The approach of the worm.
+- The House ships.
+- The heads of the raiders.
+- The voice of Farok.
 
 The gamepad has never been tried with a real pad. More detail: [docs/GAPS.md](docs/GAPS.md), [docs/WIKI_GAPS.md](docs/WIKI_GAPS.md) and [ROADMAP.md](ROADMAP.md).
 
@@ -43,7 +44,7 @@ The pictures below are screenshots from the game, taken on test worlds, except w
 
 ### Six Houses, one start each
 
-The oath you swear decides your home world and your difficulty. Your House changes your gear, your buildings, your story and your skill tree (key `K`). Arrakis is where every House ends up, for the spice.
+The oath you swear decides your home world and your difficulty. Your House changes your gear, your buildings, your story and your skill tree (key `K`). Arrakis is where every House ends up, for the spice. On top of its tree, a player may enrol in one of four great schools (Bene Gesserit, Swordmaster, Mentat, Planetologist): each has a teacher, a fee and an ability.
 
 ![Table of the six Houses with their start world and difficulty: Atreides on Caladan (easy), Harkonnen on Giedi Prime (normal), Corrino on Kaitain (normal), Smugglers on Arrakis (hard), Bene Gesserit on Wallach IX (hard), Fremen on Arrakis (very hard)](docs/img/worlds.png)
 
@@ -75,13 +76,13 @@ MineColonies is the spine of the game: citizens, guards, buildings and a tribute
 
 ### Worms, spice and the desert
 
-The sandworms are our own mod, in four sizes. With maker hooks you can climb one and ride it standing. Vibrations draw them and they attack ground machines, not flying craft. A shield on open sand and several giant worms at once have not been tested.
+The sandworms are our own mod, in four sizes. With maker hooks you can climb one and ride it standing. Vibrations draw them, and so do machines at work on open sand, engines left running, landings and take-offs. They attack machines on the ground, not craft in flight. A shield on open sand and several giant worms at once have not been tested.
 
 ![Four sandworm sizes on a test platform, a rider on a young worm, a spice blow with a harvester, and the wildlife and patrols](docs/img/tour_worm.jpg)
 
 ### Ships and vehicles
 
-A kit unfolds into a craft that flies or drives, then folds back: ornithopters, a carryall, a harvester, a crawler, House frigates and more. Walking on the deck of a moving ship has only been checked with one player.
+A kit unfolds into a craft that flies or drives, then folds back: ornithopters, a carryall, a harvester, a crawler, House frigates and more. A carryall can hook a patrol harvester, lift it and fly it to the spaceport; a full delivery flight to a far port has not been tested. Walking on the deck of a moving ship has only been checked with one player.
 
 ![A transport ornithopter in flight and a scout ornithopter in game](docs/img/tour_ships.jpg)
 
@@ -91,13 +92,13 @@ A kit unfolds into a craft that flies or drives, then folds back: ornithopters, 
 
 ### War, trade and intrigue
 
-Six Houses fight for spice and planets. Each in-game day your House gives an order: obey it, or sell it to a rival (`/dune_war`). Around that war: the Emperor's tribute, CHOAM shares and Landsraad votes, kanly, ritual duels, poison and snoopers, smuggler contracts and the Truthsayer, officers taken alive and the arena of Giedi Prime. The quest book has 21 chapters and 178 quests, with a story for each House, in 11 languages.
+Six Houses fight for spice and planets. Each in-game day your House gives an order: obey it, or sell it to a rival (`/dune_war`). Around that war: the Emperor's tribute, CHOAM shares and Landsraad votes, kanly, ritual duels, poison and snoopers, smuggler contracts and the Truthsayer, officers taken alive and the arena of Giedi Prime. Spice prices follow the war, and a board shows who holds the six worlds. The quest book has 21 chapters and 178 quests, with a story for each House, in 11 languages.
 
 ![A raid on a colony, the CHOAM counter, the arena of Giedi Prime and the quest book with one story per House](docs/img/tour_war.jpg)
 
 ### Late game
 
-Greening Arrakis, family atomics, the night Arrakeen falls, the spice agony, the Jihad, Tleilaxu face dancers and gholas, the hold of the Heighliner (optional, off by default) and the battle of Enfeil, which has so far been won by a single player.
+Greening Arrakis, family atomics, the night Arrakeen falls, the spice agony, the Jihad, Tleilaxu face dancers and gholas, the hold of the Heighliner (optional, off by default) and the battle of Enfeil, whose expedition leaves from the esplanade of the Keep of Muad'Dib and which has so far been won by a single player.
 
 ![Greening Arrakis, family atomics, the hold of the Heighliner, the Jihad on other worlds and two views of Enfeil](docs/img/tour_late.jpg)
 

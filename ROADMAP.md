@@ -39,7 +39,7 @@ Principle: reuse existing mods and improve them with KubeJS; Create for all the 
 ## Phase 5 — Co-op endgame (inspired by Dune: Awakening)
 - [ ] Deep desert regenerated every week
 - [x] Weekly Landsraad board (team objectives)
-- [ ] Roles / schools (Bene Gesserit, Mentat, Swordmaster, Planetologist)
+- [x] Roles / schools (Bene Gesserit, Mentat, Swordmaster, Planetologist), tested with one client only
 - [x] Solari currency (loot + merchant change)
 - [x] Lasgun (+ shield explosion), hunter-seeker
 
