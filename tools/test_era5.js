@@ -337,12 +337,15 @@ function world() {
   const text = (key, ...a) => ({ key, a, color() { return this } })
   const Y = vm.createContext({ Math, Object, JSON, String, console })
   const at = (x, y, z) => [x, y, z].join()
+  w.colony = null // the town the barrels stand in, w.claimed: a claim of another team
   w.level = {
     dimension: 'minecraft:overworld', isLoaded: () => true, canSeeSky: () => w.sky,
     getBlock: (x, y, z) => w.blocks[at(x, y, z)] || { id: 'minecraft:air' },
     structureManager: () => ({ getStructureWithPieceAt: (p, tag) => tag == 'dune:' + w.place ? { isValid: () => true } : null })
   }
   Object.assign(Y, {
+    Java: { loadClass: () => ({ OPEN_CONTAINER: 'open', INTERACT_BLOCK: 'use' }) }, ImmColonies: { getInstance: () => ({ getColonyByPosFromWorld: () => w.colony }) },
+    ImmClaims: { api: () => ({ isManagerLoaded: () => true, getManager: () => ({ shouldPreventInteraction: (p, hand, pos, what) => { assert.strictEqual(what, 'use'); return !!w.claimed } }) }) },
     ServerEvents: { commandRegistry() {}, tick: f => { w.tick = f } }, EntityEvents: { spawned: (id, f) => { w.spawned = f } },
     TR: text, TO: key => ({ translate: key }), TJ: key => key, dvTellraw: (s, p, line) => w.told.push(JSON.stringify(line)), frontPlayerCount: () => 1,
     joueurs: s => s.players, eraLoad: () => ({ era: w.era, tally: w.tally }), Item: { of: (id, n) => ({ id, n, getDescriptionId: () => id }) },
@@ -363,6 +366,22 @@ function world() {
   w.last = () => w.told[w.told.length - 1]
   w.x = () => Y.exodusRead(w.s)
   w.Y = Y
+  return w
+}
+// a barrel, its slots in reach of the test
+function barrel(w, x, y, z) {
+  const slots = Array.from({ length: 27 }, () => ({ id: 'minecraft:air', n: 0 }))
+  w.put(x, y, z, 'minecraft:barrel', { entity: { getContainerSize: () => 27, setChanged() {}, removeItem: (i, n) => { slots[i].n -= n; assert.ok(slots[i].n >= 0) },
+    getItem: i => ({ get id() { return slots[i].id }, isEmpty: () => slots[i].n <= 0, getCount: () => slots[i].n }) } })
+  return slots
+}
+// a world at a given stage of a plan
+function worldAt(work, plan, stage) {
+  const w = world()
+  w.store.dune_exodus = JSON.stringify({ works: { [work]: { plan, stage, got: {} } } })
+  w.pulse = () => { for (let i = 0; i < X.EXODUS.pulse; i++) w.tick({ server: w.s }) }
+  w.work = () => w.x().works[work]
+  w.do = () => w.Y.exodusDo(w.s, w.p, work)
   return w
 }
 const said = (w, key) => w.told.indexOf(key) >= 0
@@ -451,6 +470,79 @@ test('game: goods, ports, places, deeds and the town', () => {
   u.tally.raid = 4
   u.Y.exodusDo(u.s, u.p, 'arms')
   assert.strictEqual(u.x().works.arms.stage, 1)
+})
+
+test('game: another plan looked at does not cost the deposits already paid', () => {
+  const w = world(), Y = w.Y
+  Y.exodusChoose(w.s, w.p, 'trade', 'charter')
+  w.bag['dune:solari'] = 90
+  ;['caladan', 'giedi'].forEach(d => { w.level.dimension = 'dune:' + d; Y.exodusDo(w.s, w.p, 'trade') })
+  Y.exodusChoose(w.s, w.p, 'trade', 'stores')
+  assert.deepStrictEqual(plain(w.x().works.trade.got), {}, 'the deposits are not signs')
+  Y.exodusChoose(w.s, w.p, 'trade', 'charter')
+  w.level.dimension = 'dune:caladan'
+  Y.exodusDo(w.s, w.p, 'trade')
+  assert.strictEqual(w.bag['dune:solari'], 30, 'a port is not paid twice')
+  w.level.dimension = 'dune:kaitain'
+  Y.exodusDo(w.s, w.p, 'trade')
+  assert.deepStrictEqual([w.x().works.trade.stage, w.bag['dune:solari']], [1, 0])
+})
+
+test('game: the town of another player does not erase the growth of the first', () => {
+  const w = worldAt('colony', 'camp', 1), mine = { id: 1, buildings: [{ type: 'residence', level: 2 }] }, other = { id: 2, buildings: [{ type: 'residence', level: 1 }] }
+  const look = town => { w.town = town; w.do() }
+  look(mine)
+  mine.buildings[0].level = 4
+  look(other)
+  look(mine)
+  assert.strictEqual(w.work().stage, 1)
+  mine.buildings[0].level = 5
+  look(mine)
+  assert.strictEqual(w.work().stage, 2)
+})
+
+test('game: the same barrel shown again is not a new delivery', () => {
+  const w = worldAt('factory', 'hull', 1), slots = barrel(w, 1, 64, 0)
+  Object.keys(X.EXODUS_WORKS.factory.hull[1].parts).forEach((id, i) => { slots[i] = { id, n: 64 } })
+  for (let i = 0; i < 5; i++) { w.do(); w.pulse() }
+  assert.strictEqual(w.work().got.beat, 1)
+})
+
+test('game: the line waits while nobody is there to be paid', () => {
+  const w = worldAt('factory', 'hull', 2), slots = barrel(w, 1, 64, 0)
+  w.do()
+  const x = plain(w.x())
+  x.works.factory.got.beat = X.EXODUS.beat - 1
+  w.store.dune_exodus = JSON.stringify(x)
+  Object.keys(X.EXODUS_WORKS.factory.hull[2].parts).forEach((id, i) => { slots[i] = { id, n: 4 } })
+  w.s.players = []
+  w.pulse()
+  assert.strictEqual(w.work().stage, 2)
+  w.s.players = [w.p]
+  w.pulse()
+  assert.deepStrictEqual([w.work().stage, w.given.length], [3, 1])
+})
+
+test('game: a barrel the player may not open is not taken from', () => {
+  const w = worldAt('factory', 'hull', 1)
+  barrel(w, 1, 64, 0)
+  w.claimed = true
+  w.do()
+  assert.ok(said(w, 'e5_ex.no_barrel') && !w.work().got.at)
+  w.claimed = false
+  let may = false
+  w.colony = { getPermissions: () => ({ hasPermission: (p, what) => what == 'open' && may }) }
+  w.do()
+  assert.ok(!w.work().got.at)
+  may = true
+  w.do()
+  assert.deepStrictEqual(plain(w.work().got.at), [1, 64, 0])
+})
+
+test('what the texts name is what counts: torches, a great battle on Enfeil', () => {
+  ;['minecraft:torch', 'minecraft:wall_torch'].forEach(id => assert.strictEqual(X.exodusUse(id), 'light', id))
+  ;[['trade', 'charter', 1], ['arms', 'escort', 0]].forEach(([work, plan, n]) => assert.ok(X.EXODUS_WORKS[work][plan][n].deeds.indexOf('battle_enfeil') >= 0, plan))
+  assert.ok(!/sandbag/i.test(texts['dune.e5_ex.need.wall'] + texts['dune.e5_ex.stage.line.posts']), 'the sandbag of the pack cannot be placed')
 })
 
 test('game: a mission tells what it meets, the ships leave once, and another era is left alone', () => {

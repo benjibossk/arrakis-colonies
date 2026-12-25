@@ -2,6 +2,8 @@
 // State of the group: persistentData 'dune_exodus', kept across a restart. Command: /dune_exodus.
 // Nothing here places or removes a block: the group builds, this file looks. Goods are taken only from the hands of the
 // player who gives, and from the barrel that player has shown, and only the goods of the stage.
+const ExodusAction = Java.loadClass('com.minecolonies.api.colony.permissions.Action')
+const ExodusProtection = Java.loadClass('dev.ftb.mods.ftbchunks.api.Protection')
 const EXODUS_REACH = { barrel: 3, side: 11, down: 4, up: 7 }
 const exodusMem = { looked: {} } // player -> last look at a site, in ticks of the server
 
@@ -120,8 +122,9 @@ const EXODUS_DO = {
     if (String(p.level.dimension) != OPS_ARRAKIS) { p.tell(TR('e5_ex.on_arrakis').color('red')); return false }
     const at = exodusBarrel(p)
     if (!at) { p.tell(TR('e5_ex.no_barrel').color('red')); return false }
-    // another barrel: what it holds already is counted from now, what was delivered stays
-    w.got = { beat: w.got.beat || 0, at: at }
+    // another barrel: what it holds already is counted from now, what was delivered stays.
+    // The same one shown again changes nothing: its goods have been counted
+    if (String(w.got.at) != String(at)) w.got = { beat: w.got.beat || 0, at: at }
     exodusWrite(s, x)
     p.tell(TR('e5_ex.barrel', String(at[0]), String(at[1]), String(at[2])).color('green'))
     return false
@@ -154,11 +157,11 @@ const EXODUS_DO = {
     const c = councilMine(p) // dune_council.js: the colony the player runs
     if (!c) { p.tell(TR('e5_ex.no_colony').color('red')); return false }
     const levels = exodusLevels(stage, councilFacts(c).buildings), key = councilKey(c)
-    // another town than the first time: counted from its own state
-    if (w.got.town != key) w.got = { town: key }
-    const ok = exodusGrown(stage, w, levels)
+    // each town is counted from its own state: another player's town does not erase the first one
+    const towns = w.got.towns || (w.got.towns = {}), town = towns[key] || (towns[key] = { got: {} })
+    const ok = exodusGrown(stage, town, levels)
     exodusWrite(s, x)
-    if (!ok) p.tell(TR('e5_ex.grown', String(Math.max(0, levels - w.got.from)), String(stage.gain)).color('red'))
+    if (!ok) p.tell(TR('e5_ex.grown', String(Math.max(0, levels - town.got.from)), String(stage.gain)).color('red'))
     return ok
   },
   ports: (s, p, x, w, stage) => {
@@ -206,12 +209,19 @@ function exodusLook(p) {
   }
   return { found: found, open: sky >= 60 } // of 81
 }
+// The rights a hand would need: the town's, then the claim's
+function exodusMay(p, at) {
+  const pos = new ArkPos(at[0], at[1], at[2]), c = ImmColonies.getInstance().getColonyByPosFromWorld(p.level, pos) // dune_immersion.js
+  if (c != null && c.getPermissions().hasPermission(p, ExodusAction.OPEN_CONTAINER) != true) return false
+  const claims = ImmClaims.api()
+  return !claims.isManagerLoaded() || claims.getManager().shouldPreventInteraction(p, 'MAIN_HAND', pos, ExodusProtection.INTERACT_BLOCK, null) != true
+}
 function exodusBarrel(p) {
   const r = EXODUS_REACH.barrel
   let best = null, far = 99
   for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) for (let dz = -r; dz <= r; dz++) {
     let at = [Math.floor(p.x) + dx, Math.floor(p.y) + dy, Math.floor(p.z) + dz], d = Math.abs(dx) + Math.abs(dy) + Math.abs(dz)
-    if (d < far && String(p.level.getBlock(at[0], at[1], at[2]).id) == 'minecraft:barrel') { best = at; far = d }
+    if (d < far && String(p.level.getBlock(at[0], at[1], at[2]).id) == 'minecraft:barrel' && exodusMay(p, at)) { best = at; far = d }
   }
   return best
 }
@@ -262,6 +272,7 @@ let exodusTicks = 0
 ServerEvents.tick(e => {
   if (++exodusTicks % EXODUS.pulse != 0) return
   const s = e.server
+  if (!joueurs(s).length) return // a kept chunk still runs: the last beat would pay nobody
   if (!String(s.persistentData.getString('dune_exodus') || '') || !exodusIn(exodusEra(s))) return
   Object.keys(EXODUS_WORKS).forEach(work => {
     const x = exodusRead(s), stage = exodusStage(x, work)
