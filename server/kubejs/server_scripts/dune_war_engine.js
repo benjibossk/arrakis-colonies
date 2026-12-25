@@ -134,6 +134,20 @@ function warTurn(st, rnd) {
   return warWinner(st)
 }
 
+// Dice that can be thrown again: the day is drawn from st.seed, so the Mentat can play it in advance
+function warSeeded(seed) {
+  let x = seed % 2147483647 || 1
+  return () => { x = (x * 48271) % 2147483647; return x / 2147483647 }
+}
+const warNewSeed = () => 1 + Math.floor(Math.random() * 2147483646)
+
+// The battles of tomorrow, computed from the figures of today: [what, attacker, land, defender]
+function warForecast(st) {
+  const copy = JSON.parse(JSON.stringify(st))
+  warTurn(copy, warSeeded(st.seed))
+  return copy.news.filter(n => n[0] == 'taken' || n[0] == 'held')
+}
+
 const warWinner = st => WAR_KEYS.find(h => st.aim[h] >= 100) || ''
 
 // A House reaches its aim: it rules for a time, everybody turns against it, and the war goes on

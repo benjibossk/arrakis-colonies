@@ -7,6 +7,7 @@ function warGet(s) {
   const raw = String(s.persistentData.getString('dune_war') || '')
   const st = raw == '' ? warNew() : JSON.parse(raw)
   if (!st.orders) { warOrders(st); warPut(s, st) }
+  if (!st.seed) { st.seed = warNewSeed(); warPut(s, st) }
   return st
 }
 const warPut = (s, st) => s.persistentData.putString('dune_war', JSON.stringify(st))
@@ -30,7 +31,8 @@ function warNews(s, st) {
 }
 function warDawn(s) {
   const st = warGet(s)
-  const winner = warTurn(st, Math.random)
+  const winner = warTurn(st, warSeeded(st.seed))
+  st.seed = warNewSeed()
   warOrders(st)
   if (winner) warTriumph(st, winner)
   warPut(s, st)
@@ -164,6 +166,20 @@ function warSell(s, p, to) {
   addRep(p, -12, 'war_traitor', h)
   s.tell(TR('war.traitor.' + h, p.username).color('dark_red'))
 }
+
+// ---------- the House Mentat ----------
+// A dose of sapho and the Mentat computes the next day's battles
+ItemEvents.rightClicked('dune:sapho', e => {
+  const p = e.player, s = p.server
+  if (!getFaction(p)) { p.tell(TR('war.houseless').color('gray')); return }
+  if (!p.isCreative()) { e.item.count--; p.give(Item.of('minecraft:glass_bottle')) }
+  soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.generic.drink', 'players', 1, 0.9)
+  const battles = warForecast(warGet(s))
+  p.tell(TR('war.mentat.title').color('dark_red'))
+  if (battles.length == 0) p.tell(TR('war.mentat.none').color('gray'))
+  battles.forEach(n => p.tell(TR('war.mentat.attack', warHouse(n[1]), TR('war.land.' + n[2]), warHouse(n[3])).color('gray')))
+  p.tell(TR('war.mentat.caveat').color('dark_gray'))
+})
 
 // ---------- the state of the war ----------
 function warShow(s, p) {

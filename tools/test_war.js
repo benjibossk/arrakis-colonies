@@ -3,7 +3,7 @@
 const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert')
 const src = fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_war_engine.js'), 'utf8')
 const ctx = vm.createContext({ Math, Object, JSON })
-vm.runInContext(src + ';this.api={warNew,warTurn,warTriumph,warAim,warWinner,WAR_KEYS,WAR_LANDS,WAR_HOUSES,warOrder,warObey,warLeak,warRaider}', ctx)
+vm.runInContext(src + ';this.api={warNew,warTurn,warForecast,warSeeded,warTriumph,warAim,warWinner,WAR_KEYS,WAR_LANDS,WAR_HOUSES,warOrder,warObey,warLeak,warRaider}', ctx)
 const W = ctx.api, games = +process.argv[2] || 200, days = +process.argv[3] || 500
 const rng = seed => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296 }
 const run = (seed, helped, every, whole) => {
@@ -50,6 +50,15 @@ const again = JSON.parse(JSON.stringify(run(5).st)); W.warTurn(again, Math.rando
 for (const m of ['', ...W.WAR_KEYS]) for (let i = 0; i < 200; i++) { // nobody is raided by its own side
   const by = W.warRaider(W.warNew(), m, Math.random)
   assert(by && by != m && by != 'bene_gesserit' && !(m == 'harkonnen' && by == 'corrino') && !(m == 'corrino' && by == 'harkonnen') && !(m == 'fremen' && by == 'atreides'))
+}
+// the Mentat plays tomorrow in advance: same seed, same battles, and the war itself is left untouched
+for (let g = 1; g <= 50; g++) {
+  const st = W.warNew()
+  st.seed = g * 104729
+  const before = JSON.stringify(st), told = W.warForecast(st)
+  assert(JSON.stringify(st) == before)
+  W.warTurn(st, W.warSeeded(st.seed))
+  assert.strictEqual(JSON.stringify(told), JSON.stringify(st.news.filter(n => n[0] == 'taken' || n[0] == 'held')))
 }
 if (games >= 200) for (const h of W.WAR_KEYS) assert((wins[h] || 0) / games > 0.03 && (wins[h] || 0) / games < 0.45, h + ' is out of balance')
 console.log('ok')
