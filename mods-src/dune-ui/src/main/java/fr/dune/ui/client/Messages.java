@@ -39,6 +39,7 @@ final class Messages {
     private static int firstGathered;
     private static int lastGathered;
     private static int touched = -JUST_NOW;
+    private static int spoke = -JUST_NOW; // same, but only for somebody, an answer or a command typed
 
     private static final class Card {
         final Entry entry;
@@ -108,6 +109,12 @@ final class Messages {
         touched = now;
     }
 
+    /** The player talks to somebody, answers one or types a command. */
+    static void talk() {
+        spoke = now;
+        touch();
+    }
+
     static void clear() {
         JOURNAL.clear();
         GATHERED.clear();
@@ -117,6 +124,7 @@ final class Messages {
         question = null;
         now = 0;
         touched = -JUST_NOW;
+        spoke = -JUST_NOW;
     }
 
     static void received(ClientChatReceivedEvent.System event) {
@@ -214,7 +222,9 @@ final class Messages {
             question = entry;
             boolean free = minecraft.screen == null || minecraft.screen instanceof TalkScreen;
             boolean safe = minecraft.player != null && minecraft.player.isAlive() && minecraft.player.hurtTime == 0;
-            if (free && safe && now - touched < JUST_NOW) {
+            // a mission's step often follows a block placed or a bottle drunk: it must not stop the player
+            boolean asked = now - (entry.key().startsWith("dune.op.") ? spoke : touched) < JUST_NOW;
+            if (free && safe && asked) {
                 minecraft.setScreen(new TalkScreen(entry));
                 return;
             }
