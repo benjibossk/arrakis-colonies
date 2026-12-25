@@ -49,6 +49,10 @@ StartupEvents.registry('block', e => {
   e.create('dune:stilltent', 'cardinal').displayName('Stilltent')
     .soundType('wool').hardness(0.5).resistance(1)
     .notSolid().noCollision().box(0, 0, 0, 16, 14, 16)
+  // Glowglobe: a lamp on suspensors, placed anywhere or following its owner (server_scripts/dune_glowglobe.js)
+  e.create('dune:glowglobe').displayName('Glowglobe')
+    .soundType('glass').hardness(0.2).resistance(1).lightLevel(1.0)
+    .notSolid().noCollision().box(5, 5, 5, 11, 11, 11)
   // Drum sand: resonates underfoot and calls the worm. Soft sand: you sink into it.
   e.create('dune:drum_sand').displayName('Drum Sand')
     .soundType('sand').hardness(0.6).tagBlock('minecraft:mineable/shovel')
