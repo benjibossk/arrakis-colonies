@@ -166,7 +166,11 @@ function ctHurt(o, tick) {
 }
 const ctKill = o => ctLoaded(o, 'blood') ? ctFail(o, 'blood') : null
 const ctDeath = o => ctLoaded(o) ? ctFail(o, 'dead') : null
-const ctLate = (o, warDay) => ctLoaded(o, 'deadline') && warDay > o.job.due ? ctFail(o, 'late') : null
+function ctLate(o, warDay) {
+  if (!ctLoaded(o, 'deadline')) return null
+  o.job.due = Math.min(o.job.due, warDay + 1) // a new cycle counts the days of the war from 0 again
+  return warDay > o.job.due ? ctFail(o, 'late') : null
+}
 // Given up: everything still on board comes back, the offer is gone for the day
 function ctAbandon(o) {
   if (!o.job) return false

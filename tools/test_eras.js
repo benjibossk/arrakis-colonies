@@ -310,6 +310,11 @@ test('the reset of a new cycle names nothing of a base or a colony', () => {
   assert.ok(!/colony|base|minecolonies|setblock|fill |dune_oaths|House\b.*=|addStage|removeStage/i.test(reset))
 })
 
+test('the reset gives new days to what waits for a day of the war', () => {
+  const code = src('dune_eras.js'), reset = code.slice(code.indexOf('function eraReset('), code.indexOf('// end of the reset'))
+  assert.ok(/cwPut\(s, cwRestart\(cwGet\(s\), old\.day\)\)/.test(reset))
+})
+
 test('banners: one per age even after a long chronicle, and nothing blocked after a forget', () => {
   same(erasState('{"past":[{"era":1},{"era":2}]}').pages, 2)
   const st = erasNew()

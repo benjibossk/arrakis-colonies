@@ -189,6 +189,7 @@ function eraReset(s) {
   // these two remember a day of the war, which starts again at 0
   d.putString('dune_front_seen', '')
   d.putString('dune_choam', '')
+  cwPut(s, cwRestart(cwGet(s), old.day)) // the wounded and their beds keep the time they had left
   d.putString('dune_quota', quotaKept(d.getString('dune_quota'))) // dune_quota_engine.js: the hidden spice stays
 }
 // What each player loses of it, at once or at the next visit

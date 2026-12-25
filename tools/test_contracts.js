@@ -76,6 +76,11 @@ E.CT_RULES.forEach(rule => {
     if (rule == 'split') E.ctDeliver(o, goodCtx(E, o), DAY, true, '')
     const before = JSON.stringify(o), after = restart(o), A = engine()
     assert.strictEqual(JSON.stringify(after), before)
+    // a new cycle counts the days of the war from 0: the deadline does not become endless
+    if (rule == 'deadline') {
+      const late = engine(), again = restart(o)
+      assert.strictEqual(late.ctLate(again, 0), null); assert.strictEqual(late.ctLate(again, 1), null); assert.strictEqual(late.ctLate(again, 2), 'late')
+    }
     // days away: only the deadline runs
     assert.strictEqual(A.ctLate(after, 30) !== null, rule == 'deadline')
     if (rule != 'deadline') finish(A, after)

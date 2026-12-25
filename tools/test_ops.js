@@ -188,6 +188,23 @@ Object.keys(A.OPS).forEach(id => Object.keys(A.OPS[id].ways).forEach(w => consol
 // every text the game side asks for exists
 const lang = JSON.parse(fs.readFileSync(path.join(root, '..', 'assets', 'dune', 'lang', 'en_us.json'), 'utf8'))
 const game = fs.readFileSync(path.join(root, 'dune_ops.js'), 'utf8')
+// a mark never takes the place of a block of a player: only wild grass gives way
+{
+  const from = game.indexOf('function opsClear('), box = vm.createContext({ sent: [], opsCmd: (s, dim, cmd) => box.sent.push(cmd) })
+  vm.runInContext(game.slice(from, game.indexOf('\n}', from) + 2), box)
+  const run = blocks => {
+    const spot = [5, 70, 5]
+    box.sent.length = 0
+    box.opsClear({ getLevel: () => ({ getBlock: (x, y, z) => ({ blockState: { canBeReplaced: () => ['air', 'grass'].indexOf(blocks[y - 70] || 'air') >= 0 } }) }) }, 'd', spot)
+    return [spot[1], box.sent.length]
+  }
+  assert.deepStrictEqual(run([]), [70, 1])
+  assert.deepStrictEqual(run(['grass']), [70, 1])
+  assert.deepStrictEqual(run(['torch']), [71, 1])
+  assert.deepStrictEqual(run(['a', 'b', 'c', 'd']), [73, 0], 'nothing free: nothing removed')
+  const at = game.indexOf('function opsCaches(')
+  assert(!/setblock/.test(game.slice(at, game.indexOf('\n}', at))), 'the marks are cleared by opsClear only')
+}
 const want = (game.match(/(TR|TO|TJ|dvButton)\('op\.[a-z_.0-9]*[a-z0-9]'[,)]/g) || []).map(m => m.split("'")[1])
 ;['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'].forEach(d => want.push('op.dir.' + d))
 A.OPS_ROLES.forEach(r => want.push('op.role.' + r))
