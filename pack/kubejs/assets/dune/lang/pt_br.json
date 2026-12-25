@@ -171,7 +171,6 @@
   "dune.surv.stilltent_busy": "A tenda destiladora ainda está recuperando sua água...",
   "dune.surv.stilltent_rest": "Você descansa um momento. A tenda devolve a sua própria água.",
   "dune.surv.fremkit_open": "Você desempacota o fremkit.",
-  "dune.surv.water_return": "Você devolve a água dos mortos à tribo.",
   "dune.surv.steps_regular": "Seus passos são regulares demais... ande sem ritmo, agache-se ou zigue-zague.",
   "dune.surv.lasgun_shield": "O raio laser atingiu um escudo Holtzman: as duas pontas explodem!",
   "dune.surv.worm_near": "O chão ronca: um verme está subindo. Chegue à rocha, rápido!",
@@ -892,5 +891,15 @@
   "dune.banquet.done": "Você já comeu hoje. Volte amanhã.",
   "dune.banquet.alone": "Você janta a sós na longa mesa. A refeição o fortalece por %s minutos.",
   "dune.banquet.shared": "%s paga a refeição. Convidados à mesa: %s. Ela o fortalece por %s minutos.",
-  "dune.why.banquet": "Banquete em Kaitain"
+  "dune.why.banquet": "Banquete em Kaitain",
+  "block.dune.death_still": "Alambique mortuário",
+  "item.dune.fallen_body": "Corpo de um caído",
+  "dune.still.dropped": "O corpo pode ser levado ao alambique mortuário de um sietch.",
+  "dune.still.hint": "O deserto não desperdiça água. Leve o corpo ao alambique mortuário de um sietch, ao lado do vendedor de água, e use-o no alambique.",
+  "dune.still.empty": "O alambique mortuário recebe um corpo e dá sua água à tribo. Traga-lhe um dos caídos.",
+  "dune.still.given": "O alambique recebe o corpo. Sua água vai para a tribo (corpos destilados: %s).",
+  "dune.still.share": "A tribo lhe entrega a sua parte da água.",
+  "dune.still.enough": "A tribo já contou água suficiente sua por hoje. O alambique recebe o corpo mesmo assim.",
+  "dune.still.refused": "Os Fremen não deixam você tocar no alambique deles.",
+  "dune.why.deathstill": "Água entregue à tribo"
 }

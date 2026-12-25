@@ -171,7 +171,6 @@
   "dune.surv.stilltent_busy": "Das Destillzelt gewinnt dein Wasser noch zurück …",
   "dune.surv.stilltent_rest": "Du ruhst einen Moment. Das Zelt gibt dir dein eigenes Wasser zurück.",
   "dune.surv.fremkit_open": "Du packst das Fremkit aus.",
-  "dune.surv.water_return": "Du gibst das Wasser der Toten dem Stamm zurück.",
   "dune.surv.steps_regular": "Deine Schritte sind zu gleichmäßig... geh ohne Rhythmus, schleiche oder laufe im Zickzack.",
   "dune.surv.lasgun_shield": "Lasgun-Strahl trifft Holtzman-Schild: Beide Enden explodieren!",
   "dune.surv.worm_near": "Der Boden grollt: Ein Wurm steigt auf. Zum Felsen, schnell!",
@@ -892,5 +891,15 @@
   "dune.banquet.done": "Du hast heute schon gegessen. Komm morgen wieder.",
   "dune.banquet.alone": "Du speist allein an der langen Tafel. Das Mahl stärkt dich %s Minuten lang.",
   "dune.banquet.shared": "%s bezahlt das Mahl. Gäste an der Tafel: %s. Es stärkt dich %s Minuten lang.",
-  "dune.why.banquet": "Bankett auf Kaitain"
+  "dune.why.banquet": "Bankett auf Kaitain",
+  "block.dune.death_still": "Totenbrennblase",
+  "item.dune.fallen_body": "Leichnam eines Gefallenen",
+  "dune.still.dropped": "Der Leichnam kann zur Totenbrennblase eines Sietch gebracht werden.",
+  "dune.still.hint": "Die Wüste verschwendet kein Wasser. Bring den Leichnam zur Totenbrennblase eines Sietch, neben dem Wasserverkäufer, und benutze ihn an der Blase.",
+  "dune.still.empty": "Die Totenbrennblase nimmt einen Leichnam und gibt sein Wasser dem Stamm. Bring ihr einen Gefallenen.",
+  "dune.still.given": "Die Blase nimmt den Leichnam. Sein Wasser geht an den Stamm (verarbeitete Körper: %s).",
+  "dune.still.share": "Der Stamm gibt dir deinen Anteil am Wasser.",
+  "dune.still.enough": "Der Stamm hat für heute genug von deinem Wasser gezählt. Die Blase nimmt den Leichnam trotzdem.",
+  "dune.still.refused": "Die Fremen lassen dich ihre Blase nicht anrühren.",
+  "dune.why.deathstill": "Wasser für den Stamm"
 }

@@ -171,7 +171,6 @@
   "dune.surv.stilltent_busy": "蒸馏帐篷仍在回收你的水分……",
   "dune.surv.stilltent_rest": "你歇息片刻，帐篷把你自身的水还给了你。",
   "dune.surv.fremkit_open": "你打开了弗雷曼工具包。",
-  "dune.surv.water_return": "你将死者的水归还给了部族。",
   "dune.surv.steps_regular": "你的脚步太有规律了……请无节奏地行走，潜行或之字形前进。",
   "dune.surv.lasgun_shield": "激光束击中霍尔茨曼护盾：两端同时爆炸！",
   "dune.surv.worm_near": "地面轰鸣：沙虫正在上升。快到岩石上去！",
@@ -892,5 +891,15 @@
   "dune.banquet.done": "你今天已经吃过了。明天再来吧。",
   "dune.banquet.alone": "你独自在长桌旁用餐。这一餐让你在%s分钟内体魄强健。",
   "dune.banquet.shared": "%s请客。入席人数：%s。这一餐让你在%s分钟内体魄强健。",
-  "dune.why.banquet": "凯坦的宴会"
+  "dune.why.banquet": "凯坦的宴会",
+  "block.dune.death_still": "亡者蒸馏器",
+  "item.dune.fallen_body": "阵亡者的遗体",
+  "dune.still.dropped": "可以把遗体送到穴地的亡者蒸馏器。",
+  "dune.still.hint": "沙漠不浪费一滴水。把遗体带到穴地水贩旁的亡者蒸馏器前，对蒸馏器使用它。",
+  "dune.still.empty": "亡者蒸馏器接收遗体，把其中的水交给部落。给它带一位阵亡者来。",
+  "dune.still.given": "蒸馏器收下了遗体。它的水归于部落（已蒸馏遗体：%s）。",
+  "dune.still.share": "部落把你应得的那份水给了你。",
+  "dune.still.enough": "部落今天已经记下了你足够多的水。蒸馏器仍然收下了遗体。",
+  "dune.still.refused": "弗雷曼人不许你碰他们的蒸馏器。",
+  "dune.why.deathstill": "献给部落的水"
 }

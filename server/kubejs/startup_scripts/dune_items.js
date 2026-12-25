@@ -4,6 +4,8 @@ StartupEvents.registry('item', e => {
   e.create('dune:holtzman_shield').displayName('Holtzman Shield').maxStackSize(1).maxDamage(600).rarity('rare')
   e.create('dune:water_ring').displayName('Water Ring')
   e.create('dune:literjon').displayName('Literjon').maxStackSize(16)
+  // The body of a fallen fighter, carried to the death-still of a sietch (server_scripts/dune_deathstill.js)
+  e.create('dune:fallen_body').displayName('Fallen Body').maxStackSize(4)
   e.create('dune:sapho').displayName('Sapho Juice').maxStackSize(16)
     .food(f => f.nutrition(1).saturation(0.5).alwaysEdible())
   e.create('dune:maker_hook').displayName('Maker Hook').maxStackSize(1)
@@ -57,6 +59,10 @@ StartupEvents.registry('block', e => {
   e.create('dune:glowglobe').displayName('Glowglobe')
     .soundType('glass').hardness(0.2).resistance(1).lightLevel(1.0)
     .notSolid().noCollision().box(5, 5, 5, 11, 11, 11)
+  // Death-still of the sietch: placed by server_scripts/dune_deathstill.js, cannot be broken or taken
+  e.create('dune:death_still').displayName('Death-Still')
+    .soundType('metal').hardness(-1).resistance(3600000)
+    .notSolid()
   // Drum sand: resonates underfoot and calls the worm. Soft sand: you sink into it.
   e.create('dune:drum_sand').displayName('Drum Sand')
     .soundType('sand').hardness(0.6).tagBlock('minecraft:mineable/shovel')

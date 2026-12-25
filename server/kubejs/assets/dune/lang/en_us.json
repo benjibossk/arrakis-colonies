@@ -171,7 +171,6 @@
   "dune.surv.stilltent_busy": "The stilltent is still reclaiming your water...",
   "dune.surv.stilltent_rest": "You rest a moment. The tent gives your own water back.",
   "dune.surv.fremkit_open": "You unpack the fremkit.",
-  "dune.surv.water_return": "You return the dead's water to the tribe.",
   "dune.surv.steps_regular": "Your steps are too regular... walk without rhythm, sneak or zigzag.",
   "dune.surv.lasgun_shield": "Lasgun beam meets Holtzman shield: both ends explode!",
   "dune.surv.worm_near": "The ground rumbles: a worm is rising. Reach rock, now!",
@@ -892,5 +891,15 @@
   "dune.banquet.done": "You have already eaten today. Come back tomorrow.",
   "dune.banquet.alone": "You dine alone at the long table. The meal keeps you strong for %s minutes.",
   "dune.banquet.shared": "%s pays for the meal. %s guests at the table: it keeps you strong for %s minutes.",
-  "dune.why.banquet": "Banquet at Kaitain"
+  "dune.why.banquet": "Banquet at Kaitain",
+  "block.dune.death_still": "Death-Still",
+  "item.dune.fallen_body": "Fallen Body",
+  "dune.still.dropped": "The body can go to the death-still of a sietch.",
+  "dune.still.hint": "The desert wastes no water. Carry the body to the death-still of a sietch, beside the water seller, and use it on the still.",
+  "dune.still.empty": "The death-still takes a body and gives its water to the tribe. Bring it one of the fallen.",
+  "dune.still.given": "The still takes the body. Its water goes to the tribe (bodies rendered: %s).",
+  "dune.still.share": "The tribe gives you your share of the water.",
+  "dune.still.enough": "The tribe has counted enough of your water for today. The still takes the body all the same.",
+  "dune.still.refused": "The Fremen will not let you touch their still.",
+  "dune.why.deathstill": "Water given to the tribe"
 }

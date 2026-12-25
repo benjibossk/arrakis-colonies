@@ -171,7 +171,6 @@
   "dune.surv.stilltent_busy": "La tenda distillante sta ancora recuperando la tua acqua...",
   "dune.surv.stilltent_rest": "Riposi un momento. La tenda ti restituisce la tua stessa acqua.",
   "dune.surv.fremkit_open": "Apri il fremkit.",
-  "dune.surv.water_return": "Restituisci l'acqua dei morti alla tribù.",
   "dune.surv.steps_regular": "I tuoi passi sono troppo regolari... cammina senza ritmo, furtivo o a zigzag.",
   "dune.surv.lasgun_shield": "Il raggio laser colpisce uno scudo Holtzman: esplodono entrambe le estremità!",
   "dune.surv.worm_near": "Il suolo rimbomba: un verme sta salendo. Raggiungi la roccia, presto!",
@@ -892,5 +891,15 @@
   "dune.banquet.done": "Hai già mangiato oggi. Torna domani.",
   "dune.banquet.alone": "Ceni in solitudine alla lunga tavola. Il pasto ti rinvigorisce per %s minuti.",
   "dune.banquet.shared": "%s offre il pasto. Ospiti a tavola: %s. Ti rinvigorisce per %s minuti.",
-  "dune.why.banquet": "Banchetto a Kaitain"
+  "dune.why.banquet": "Banchetto a Kaitain",
+  "block.dune.death_still": "Distillatore funebre",
+  "item.dune.fallen_body": "Corpo di un caduto",
+  "dune.still.dropped": "Il corpo può essere portato al distillatore funebre di un sietch.",
+  "dune.still.hint": "Il deserto non spreca acqua. Porta il corpo al distillatore funebre di un sietch, accanto al venditore d'acqua, e usalo sul distillatore.",
+  "dune.still.empty": "Il distillatore funebre prende un corpo e dona la sua acqua alla tribù. Portagli uno dei caduti.",
+  "dune.still.given": "Il distillatore prende il corpo. La sua acqua va alla tribù (corpi distillati: %s).",
+  "dune.still.share": "La tribù ti dà la tua parte d'acqua.",
+  "dune.still.enough": "La tribù ha contato abbastanza della tua acqua per oggi. Il distillatore prende comunque il corpo.",
+  "dune.still.refused": "I Fremen non ti lasciano toccare il loro distillatore.",
+  "dune.why.deathstill": "Acqua donata alla tribù"
 }

@@ -171,7 +171,6 @@
   "dune.surv.stilltent_busy": "Filtrnamiot wciąż odzyskuje twoją wodę...",
   "dune.surv.stilltent_rest": "Odpoczywasz chwilę. Namiot oddaje ci twoją własną wodę.",
   "dune.surv.fremkit_open": "Rozpakowujesz fremkit.",
-  "dune.surv.water_return": "Oddajesz wodę zmarłych plemieniu.",
   "dune.surv.steps_regular": "Twoje kroki są zbyt równe... idź bez rytmu, skradaj się lub zygzakuj.",
   "dune.surv.lasgun_shield": "Promień lasera trafił w tarczę Holtzmana: wybuch na obu końcach!",
   "dune.surv.worm_near": "Ziemia dudni: czerw się wynurza. Na skałę, szybko!",
@@ -892,5 +891,15 @@
   "dune.banquet.done": "Dziś już jadłeś. Wróć jutro.",
   "dune.banquet.alone": "Jesz w samotności przy długim stole. Posiłek wzmacnia cię na %s min.",
   "dune.banquet.shared": "%s płaci za posiłek. Goście przy stole: %s. Wzmacnia cię na %s min.",
-  "dune.why.banquet": "Bankiet na Kaitain"
+  "dune.why.banquet": "Bankiet na Kaitain",
+  "block.dune.death_still": "Trupi destylator",
+  "item.dune.fallen_body": "Ciało poległego",
+  "dune.still.dropped": "Ciało można zanieść do trupiego destylatora w siczy.",
+  "dune.still.hint": "Pustynia nie marnuje wody. Zanieś ciało do trupiego destylatora w siczy, obok sprzedawcy wody, i użyj go na destylatorze.",
+  "dune.still.empty": "Trupi destylator przyjmuje ciało i oddaje jego wodę plemieniu. Przynieś mu jednego z poległych.",
+  "dune.still.given": "Destylator przyjmuje ciało. Jego woda trafia do plemienia (przetworzone ciała: %s).",
+  "dune.still.share": "Plemię daje ci twoją część wody.",
+  "dune.still.enough": "Plemię policzyło już dziś dość twojej wody. Destylator i tak przyjmuje ciało.",
+  "dune.still.refused": "Fremeni nie pozwalają ci dotknąć swojego destylatora.",
+  "dune.why.deathstill": "Woda oddana plemieniu"
 }

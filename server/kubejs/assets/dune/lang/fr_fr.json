@@ -171,7 +171,6 @@
   "dune.surv.stilltent_busy": "La tente-distille récupère encore ton eau…",
   "dune.surv.stilltent_rest": "Tu te reposes un moment. La tente te rend ta propre eau.",
   "dune.surv.fremkit_open": "Tu déballes le fremkit.",
-  "dune.surv.water_return": "Vous rendez l'eau du mort à la tribu.",
   "dune.surv.steps_regular": "Tes pas sont trop réguliers… marche sans rythme, accroupi ou en zigzag.",
   "dune.surv.lasgun_shield": "Le rayon laser a touché un bouclier Holtzman : explosion aux deux bouts !",
   "dune.surv.worm_near": "Le sol gronde : un ver remonte. Rejoins la roche, vite !",
@@ -892,5 +891,15 @@
   "dune.banquet.done": "Vous avez déjà mangé aujourd'hui. Revenez demain.",
   "dune.banquet.alone": "Vous dînez seul à la longue table. Le repas vous fortifie pendant %s minutes.",
   "dune.banquet.shared": "%s offre le repas. Convives à table : %s. Il vous fortifie pendant %s minutes.",
-  "dune.why.banquet": "Banquet à Kaitain"
+  "dune.why.banquet": "Banquet à Kaitain",
+  "block.dune.death_still": "Alambic des morts",
+  "item.dune.fallen_body": "Corps d'un mort",
+  "dune.still.dropped": "Le corps peut être porté à l'alambic des morts d'un sietch.",
+  "dune.still.hint": "Le désert ne gaspille pas l'eau. Porte le corps à l'alambic des morts d'un sietch, près du marchand d'eau, et utilise-le sur l'alambic.",
+  "dune.still.empty": "L'alambic des morts prend un corps et donne son eau à la tribu. Apporte-lui un des morts.",
+  "dune.still.given": "L'alambic prend le corps. Son eau va à la tribu (corps rendus : %s).",
+  "dune.still.share": "La tribu te remet ta part de l'eau.",
+  "dune.still.enough": "La tribu a assez compté ton eau pour aujourd'hui. L'alambic prend tout de même le corps.",
+  "dune.still.refused": "Les Fremen ne te laissent pas toucher à leur alambic.",
+  "dune.why.deathstill": "Eau donnée à la tribu"
 }

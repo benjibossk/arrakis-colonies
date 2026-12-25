@@ -171,7 +171,6 @@
   "dune.surv.stilltent_busy": "La destiltienda aún está recuperando tu agua...",
   "dune.surv.stilltent_rest": "Descansas un momento. La tienda te devuelve tu propia agua.",
   "dune.surv.fremkit_open": "Desempaquetas el fremkit.",
-  "dune.surv.water_return": "Devuelves el agua de los muertos a la tribu.",
   "dune.surv.steps_regular": "Tus pasos son demasiado regulares... camina sin ritmo, agáchate o zigzaguea.",
   "dune.surv.lasgun_shield": "¡El rayo láser toca un escudo Holtzman: explotan ambos extremos!",
   "dune.surv.worm_near": "El suelo retumba: un gusano asciende. ¡Llega a la roca, rápido!",
@@ -892,5 +891,15 @@
   "dune.banquet.done": "Ya has comido hoy. Vuelve mañana.",
   "dune.banquet.alone": "Cenas a solas en la larga mesa. La comida te fortalece durante %s minutos.",
   "dune.banquet.shared": "%s paga la comida. Invitados a la mesa: %s. Te fortalece durante %s minutos.",
-  "dune.why.banquet": "Banquete en Kaitain"
+  "dune.why.banquet": "Banquete en Kaitain",
+  "block.dune.death_still": "Destilador mortuorio",
+  "item.dune.fallen_body": "Cuerpo de un caído",
+  "dune.still.dropped": "El cuerpo puede llevarse al destilador mortuorio de un sietch.",
+  "dune.still.hint": "El desierto no desperdicia agua. Lleva el cuerpo al destilador mortuorio de un sietch, junto al vendedor de agua, y úsalo sobre el destilador.",
+  "dune.still.empty": "El destilador mortuorio toma un cuerpo y entrega su agua a la tribu. Tráele a uno de los caídos.",
+  "dune.still.given": "El destilador toma el cuerpo. Su agua va a la tribu (cuerpos destilados: %s).",
+  "dune.still.share": "La tribu te da tu parte del agua.",
+  "dune.still.enough": "La tribu ya ha contado suficiente agua tuya por hoy. El destilador toma el cuerpo igualmente.",
+  "dune.still.refused": "Los Fremen no te dejan tocar su destilador.",
+  "dune.why.deathstill": "Agua entregada a la tribu"
 }

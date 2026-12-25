@@ -20,7 +20,7 @@ Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun 
 | Sardaukar in Harkonnen livery | Sardaukar, Desert War | Text only | In a Harkonnen raid some soldiers hit much harder; what they drop proves the Emperor's hand and is worth something at the Landsraad | S |
 | Ritual duel | Amtal Rule, Kanly, Jamis | Absent | A circle, blades only, a stake; between players, or against a champion in a sietch or a House | S-M |
 | Glowglobes | Glowglobe | Absent | A floating lamp that follows its owner or stays where it is put | S |
-| Death still | Deathstill | Partial | Today water drops from the dead at random. A block in the sietch takes the body and gives the water back to the tribe | M |
+| Death still | Deathstill | Done (not yet tested in game) | A fallen fighter leaves a body; the death-still beside a sietch's water seller takes it for the tribe (standing, and water on every third) | M |
 
 ## Second batch: one system each
 

@@ -124,15 +124,18 @@ ItemEvents.foodEaten('dune:literjon', e => {
 })
 
 // ---------- Death still: the water of the dead returns to the tribe ----------
+// A fallen fighter leaves a body; the death-still of a sietch takes it (dune_deathstill.js).
 const HUMANOIDS = ['minecraft:villager', 'minecraft:player', 'easy_npc:humanoid', 'easy_npc:humanoid_slim']
 EntityEvents.death(e => {
   const killer = e.source.player
   if (!killer) return
-  if (!HUMANOIDS.includes(String(e.entity.type)) && !/^(minecolonies:.*(barbarian|norsemen|shieldmaiden)|dune_creatures:(harkonnen|sardaukar|brigand|fremen))/.test(String(e.entity.type))) return
-  if (Math.random() < 0.35) {
-    e.entity.block.popItem(Item.of('dune:literjon'))
-    killer.setStatusMessage(TR('surv.water_return').color('aqua'))
-  }
+  if (!HUMANOIDS.includes(String(e.entity.type)) && !e.entity.tags.contains('dune_camp') &&
+    !/^(minecolonies:.*(barbarian|norsemen|shieldmaiden)|dune_creatures:(harkonnen|sardaukar|brigand|fremen))/.test(String(e.entity.type))) return
+  e.entity.block.popItem(Item.of('dune:fallen_body'))
+  killer.setStatusMessage(TR('still.dropped').color('aqua'))
+  if (killer.persistentData.getBoolean('still_hint')) return
+  killer.persistentData.putBoolean('still_hint', true)
+  killer.tell(TR('still.hint').color('aqua'))
 })
 
 // ---------- Holtzman shield ----------
