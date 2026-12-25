@@ -67,6 +67,7 @@ The base game rewards farms. What a determined group could have used to skip the
 | Skill points from one ore, placed and mined again with Silk Touch | ore blocks cannot be placed | `dune_immersion.js` |
 | Skill points from kills | 15 kills per chunk and 5 minutes, level 50 at most | `puffish_skills/categories/*/experience.json` |
 | Iron from a cobblestone generator, gold from red sand (Create washing) | 2 % of a nugget instead of 12.5 % | `dune_immersion.js` |
+| CHOAM shares as a money pump | 10 shares at most, resale 70 of 100, one dividend per dawn and only while online, first one the dawn after buying | `dune_choam.js` |
 
 Already safe: city orders (one a day), spice sand (does not grow back), caravans (buying and selling loses), loot of
 patrols (needs a kill by a player), sleeping (does not move the war, whose clock counts time played). The aim of a House

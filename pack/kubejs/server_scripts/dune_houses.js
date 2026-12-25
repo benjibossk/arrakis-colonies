@@ -69,5 +69,6 @@ function housePrice(p, f, item, spice) {
   else if (mine == 'smugglers' || (mine == 'bene_gesserit' && getRep(p, f) >= 10)) k = 0.75
   else if (mine == 'fremen' && HOUSE_METALS.indexOf(item) >= 0) k = 1.25
   if (item != 'dune:solari' && houseSkill(p, 'price')) k *= 0.9
+  if (item != 'dune:solari' && choamEmbargoed(p.server, mine)) k *= CHOAM.dearer   // Landsraad embargo (dune_choam.js)
   return Math.max(1, Math.round(spice * k))
 }

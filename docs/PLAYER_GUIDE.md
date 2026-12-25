@@ -58,6 +58,12 @@ Sneak and right-click a smuggler (spaceports): chaumurky 25, antidote 10, snoope
 - **Banquet:** right-click the great bowl of Kaitain with a vial: the next meal is poisoned, unless a guest carries a snooper.
 - **Contract:** one a game day, against the Atreides or Harkonnen officer (right-click them with the vial). 80 solari if it works; 30% of the time their own snooper catches you, at the cost of standing.
 
+## CHOAM shares and Landsraad votes
+
+Sneak and right-click any CHOAM factor (spaceports, Kaitain). The counter sells shares at 100 solari (ten at most) and buys them back at 70. At each dawn, while you are online, a share pays half a solari per spice point of the lands your House holds in the war of the Houses.
+
+The same counter takes your Landsraad vote (10 solari, one a day, sworn players only, never against your own House). The ballot is counted at dawn and the leading motion holds for three days; a tie passes nothing. An **embargo** makes that House's caravans ask a quarter more spice and halves its dividends. A **sanction** takes eight from its war reserve and sets back its progress, once. The same House cannot be struck twice in a row.
+
 ## The Emperor's tribute
 The team owes spice at a fixed interval (5 days of play by default). If it is not paid, Sardaukar come for one of you. They leave once they have killed, or after 10 minutes.
 
