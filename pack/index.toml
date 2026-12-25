@@ -16754,7 +16754,7 @@ hash = "20e521464b888c4dc524df3837eb73cc24369f87d22df3c13ef5a6355d8f2612"
 
 [[files]]
 file = "kubejs/server_scripts/dune_raid.js"
-hash = "a0b1f4089b3e87dc921d730c1270a64793cb74420653facc91e859e6e754280e"
+hash = "b224aa136c941a5fca64064b629b321567ace845a8400b36b7963dcf4dc8523e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_raid_engine.js"

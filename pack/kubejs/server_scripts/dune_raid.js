@@ -304,7 +304,7 @@ function drdEnd(s, data) {
       else data.owed[name] = (data.owed[name] || 0) + pay
     })
     s.tell(TR(drdClean(run) ? 'raid.won_clean' : 'raid.won').color('green'))
-    if (typeof eraDeed == 'function') eraDeed(s, 'raid_fort')   // dune_eras.js
+    if (typeof eraDeed == 'function') eraDeed(s, 'raid')   // dune_eras.js
     let before = data.com
     data.com = drdLearn(before, run, Math.floor(Math.random() * 1e6))
     if (data.com.won == 0) {
