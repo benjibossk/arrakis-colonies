@@ -95,8 +95,9 @@ const opsBlockId = (s, dim, x, y, z) => String(s.getLevel(dim).getBlock(x, y, z)
 function opsPut(s, run, dim, x, y, z, id, more) {
   if (['minecraft:air', 'minecraft:cave_air'].indexOf(opsBlockId(s, dim, x, y, z)) < 0) return
   opsCmd(s, dim, `setblock ${x} ${y} ${z} ${id}${more || ''} keep`)
-  if (!run.marks) run.marks = []
-  if (!run.marks.some(m => m[0] == dim && m[1] == x && m[2] == y && m[3] == z)) run.marks.push([dim, x, y, z, id])
+  // one line per spot, with the block that stands there now: the clearing compares it
+  opsUnmark(run, dim, x, y, z)
+  run.marks.push([dim, x, y, z, id])
 }
 // taken by a player: the spot is free again
 function opsUnmark(run, dim, x, y, z) {
@@ -121,7 +122,8 @@ function opsTrash(s, data) {
 // the lowest of a few spots: a street rather than a roof. Never one of `taken`, nor ground that is not loaded (its height is unknown)
 function opsSpot(s, at, spread, taken) {
   let best = null
-  const free = (x, z) => !(taken || []).some(c => c[0] == x && c[2] == z)
+  // nor the foot of the lantern (opsLantern)
+  const free = (x, z) => !(x == at.x + 2 && z == at.z + 2) && !(taken || []).some(c => c[0] == x && c[2] == z)
   for (let i = 0; i < 8; i++) {
     let x = Math.floor(at.x + (Math.random() * 2 - 1) * spread), z = Math.floor(at.z + (Math.random() * 2 - 1) * spread)
     if (!free(x, z) || !opsLoaded(s, { dim: at.dim, x: x, z: z })) continue
