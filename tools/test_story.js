@@ -93,7 +93,7 @@ function boot(w) {
   return g
 }
 const goTo = (p, at) => { p.dim = at.dim; p.x = at.x; p.z = at.z }
-const BLOCK = { _bed: 'minecraft:red_bed', furnace: 'minecraft:furnace', ladder: 'minecraft:ladder', campfire: 'minecraft:campfire', chest: 'minecraft:chest', _rod: 'minecraft:lightning_rod',
+const BLOCK = { _bed: 'minecraft:red_bed', furnace: 'minecraft:furnace', ladder: 'minecraft:ladder', campfire: 'minecraft:campfire', chest: 'minecraft:chest', _rod: 'minecraft:lightning_rod', brass_casing: 'create:brass_casing',
   lantern: 'minecraft:lantern', _banner: 'minecraft:red_banner', iron_bars: 'minecraft:iron_bars', _wall: 'minecraft:sandstone_wall', cauldron: 'minecraft:cauldron', bookshelf: 'minecraft:bookshelf',
   _fence: 'minecraft:oak_fence' }
 

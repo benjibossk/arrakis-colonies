@@ -13,7 +13,10 @@ Object.assign(OPS_PLACES, {
   // the legions come home: a night halt in the rock, a Fremen village, and its old cistern
   halt: { planet: 'arrakis', from: 'landing', near: 320, far: 420, rock: true },
   village: { planet: 'arrakis', find: 'fremen_village' },
-  cistern: { planet: 'arrakis', from: 'village', near: 100, far: 140 }
+  cistern: { planet: 'arrakis', from: 'village', near: 100, far: 140 },
+  // Ix has no world to land on: its blockade is played at the door of the Guild, on Arrakis
+  yard: { planet: 'arrakis', find: 'guild_house' },
+  drop: { planet: 'arrakis', from: 'yard', near: 260, far: 360, rock: true }
 })
 
 Object.assign(OPS, {
@@ -77,18 +80,40 @@ Object.assign(OPS, {
         opsStep('village', 'go', 'village', ['explorer'], 1, {}),
         opsStep('beds', 'build', 'village', ['builder'], 1, { block: '_bed', count: 10 }),
         opsStep('water', 'carry', 'village', ['colony', 'fighter'], 5, { from: 'cistern', loads: 4, ambush: 4, troops: ['brigand', 'brigand_rifleman'] }),
-        opsStep('names', 'search', 'village', ['explorer'], 2, { caches: 7, need: 4, spread: 40 }),
+        opsStep('names', 'search', 'village', ['explorer'], 3, { caches: 7, need: 4, spread: 40 }),
         opsStep('pay', 'give', 'village', ['colony'], 3, { items: [[OPS_SOLARI, 60], [OPS_WOOL, 20]] })
+      ]
+    }
+  },
+  // the blockade of Ix: nothing leaves the Guild house for the Confederacy, or its machines pass anyway
+  d2_ix: {
+    era: 2, house: 'fremen', solari: 240, rep: 8, hunt: true,
+    win: { aim: { fremen: 4 }, pool: { corrino: -1 } },
+    lose: { aim: { fremen: -2 }, pool: { corrino: 1 } },
+    ways: {
+      enforce: [
+        opsStep('yard', 'go', 'yard', ['explorer'], 2, {}),
+        opsStep('crates', 'search', 'yard', ['explorer', 'builder'], 3, { caches: 8, need: 4, spread: 40 }),
+        opsStep('buyers', 'clear', 'yard', ['fighter'], 2, { troops: ['smuggler_trooper'], guards: 7 }),
+        opsStep('gate', 'hold', 'yard', ['fighter'], 8, { sec: 420, waves: 3, guards: 5, troops: ['smuggler_trooper'] }),
+        opsStep('terms', 'go', 'post', ['colony'], 2, {})
+      ],
+      run: [
+        opsStep('machines', 'give', 'post', ['builder', 'colony'], 9, { items: [[OPS_IRON, 24], ['create:brass_ingot', 12], ['create:precision_mechanism', 2]] }),
+        opsStep('cargo', 'carry', 'drop', ['colony', 'fighter'], 13, { from: 'yard', loads: 4, ambush: 4, troops: ['fremen_rifleman'] }),
+        opsStep('cradle', 'build', 'drop', ['builder', 'explorer'], 1, { block: 'brass_casing', count: 6 }),
+        opsStep('patrol', 'clear', 'drop', ['fighter'], 1, { troops: ['fremen_warrior', 'fremen_rifleman'], guards: 6 })
       ]
     }
   }
 })
 
 CHAPTERS.push({
-  id: 'd2b', era: 2, free: true, parts: ['d2_salusa', 'd2_landing', 'd2_legions'],
+  id: 'd2b', era: 2, free: true, parts: ['d2_salusa', 'd2_landing', 'd2_legions', 'd2_ix'],
   voices: {
     d2_salusa: { ground: 'irulan', stores: 'stilgar', officers: 'bashar', orders: 'irulan', roll: 'irulan', recruits: 'bashar', rations: 'stilgar', return: 'bashar' },
     d2_landing: { strand: 'farok', fires: 'farok', barges: 'stilgar', beach: 'stilgar', dunes: 'elder', guns: 'stilgar', gunners: 'farok', beacons: 'stilgar', first: 'farok', camp: 'elder' },
-    d2_legions: { port: 'farok', march: 'stilgar', fires: 'farok', dreams: 'farok', village: 'chani', beds: 'chani', water: 'stilgar', names: 'chani', pay: 'stilgar' }
+    d2_legions: { port: 'farok', march: 'stilgar', fires: 'farok', dreams: 'farok', village: 'chani', beds: 'chani', water: 'stilgar', names: 'chani', pay: 'stilgar' },
+    d2_ix: { yard: 'korba', crates: 'korba', buyers: 'staban', gate: 'korba', terms: 'stilgar', machines: 'envoy', cargo: 'staban', cradle: 'envoy', patrol: 'stilgar' }
   }
 })
