@@ -38,6 +38,26 @@ function dffGiveBack(s, id, site) {
 }
 
 // ---------- the ground of finished digs ----------
+// Somebody's goods in this box of ground: a chest that is not empty, or a block of another mod that keeps things.
+// The chests of our own templates are emptied when they are placed; chunks that are not loaded are not looked at.
+function dffHeld(lvl, x0, y0, z0, w, h, d) {
+  const src = lvl.getChunkSource()
+  let held = false
+  for (let cx = x0 >> 4; cx <= (x0 + w - 1) >> 4; cx++) for (let cz = z0 >> 4; cz <= (z0 + d - 1) >> 4; cz++) {
+    let chunk = src.getChunkNow(cx, cz)
+    if (chunk) chunk.getBlockEntities().forEach((pos, be) => {
+      const x = pos.getX(), y = pos.getY(), z = pos.getZ()
+      if (held || !be || x < x0 || x >= x0 + w || z < z0 || z >= z0 + d || y < y0 || y >= y0 + h) return
+      if (typeof be.isEmpty == 'function') held = !be.isEmpty()
+      else held = ['minecraft', 'dune'].indexOf(String(lvl.getBlock(x, y, z).id).split(':')[0]) < 0
+    })
+  }
+  return held
+}
+const dffHeldAt = (lvl, id, site) => {
+  const c = dffCorner(id, site), b = dffBox(id)
+  return dffHeld(lvl, c.x, site.base - b.under, c.z, b.w, b.under + b.h, b.d)
+}
 // chests, beds and the like in the box: more than when it was written means that somebody lives there
 function dffThings(lvl, id, site) {
   const c = dffCorner(id, site), b = dffBox(id), src = lvl.getChunkSource()
@@ -67,7 +87,7 @@ function dffRestore(s, data) {
     if (players.some(p => Math.hypot(p.x - o.x, p.z - o.z) < Math.max(b.w, b.d) / 2 + DFF_NEAR) || !dffLoaded(lvl, o.id, o)) return true
     // a claim, a colony or somebody's chest there since: the place is theirs now
     const free = [0, 0.5, 1].every(i => [0, 0.5, 1].every(j => greenFree(lvl, c.x + Math.floor(i * (b.w - 1)), c.z + Math.floor(j * (b.d - 1)))))
-    if (free && dffThings(lvl, o.id, o) <= o.things) dffGiveBack(s, o.id, o)
+    if (free && dffThings(lvl, o.id, o) <= o.things && !dffHeldAt(lvl, o.id, o)) dffGiveBack(s, o.id, o)
     return false
   })
   if (left.length == data.old.length) return
@@ -89,7 +109,7 @@ function dffGround(lvl, id, x, z) {
     if (dx % 3 == 0 && dz % 3 == 0 && !deepNatural(String(lvl.getBlock(c.x + dx, y, c.z + dz).id))) return null   // dune_storms.js
     if ((dx % 8 == 0 || dx == b.w - 1) && (dz % 8 == 0 || dz == b.d - 1) && !greenFree(lvl, c.x + dx, c.z + dz)) return null   // dune_green.js
   }
-  return high
+  return dffHeldAt(lvl, id, { x: x, z: z, base: high }) ? null : high
 }
 function dffPrepare(s, data) {
   const run = data.run, site = data.site, lvl = s.getLevel('dune:arrakis'), id = run.site

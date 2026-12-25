@@ -97,7 +97,7 @@ assert.strictEqual(A.DIG_STEPS.reduce((s, x) => s + x[1], 0), 80, 'explorer 60 a
 
 // ---------- a whole dig against a fake world ----------
 function world() {
-  const blocks = new Map(), store = {}, said = [], commands = [], handlers = {}, templates = [], saved = {}, things = new Set()
+  const blocks = new Map(), store = {}, said = [], commands = [], handlers = {}, templates = [], saved = {}, things = new Set(), full = new Set()
   const on = name => f => { (handlers[name] = handlers[name] || []).push(f) }
   let claimed = () => false, loaded = () => true, relief = () => 0
   let natural = 'minecraft:sand'
@@ -107,7 +107,7 @@ function world() {
     dimension: 'dune:arrakis',
     getChunkSource: () => ({ getChunkNow: (cx, cz) => loaded(cx, cz) ? { getBlockEntities: () => ({ forEach: f => things.forEach(k => {
       const [x, y, z] = k.split(',').map(Number)
-      if (x >> 4 == cx && z >> 4 == cz) f({ getX: () => x, getY: () => y, getZ: () => z }, null)
+      if (x >> 4 == cx && z >> 4 == cz) f({ getX: () => x, getY: () => y, getZ: () => z }, { isEmpty: () => !full.has(k) })
     }) }) } : null, randomState: () => 0, getGenerator: () => ({ getBaseHeight: () => 71 }) }),
     getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:erg' }),
     getHeight: (t, x, z) => 71 + relief(x, z),
@@ -187,7 +187,7 @@ function world() {
   }
   const state = () => JSON.parse(store.dune_dig)
   const hit = (p, block) => { let kept = false; handlers.broken.forEach(f => f({ player: p, server: server, block: block, cancel: () => { kept = true } })); return kept }
-  return { c, lvl, server, blocks, store, said, commands, templates, things, player, tick, click, hit, state, idAt, load: start, key, natural: v => { natural = v },
+  return { c, lvl, server, blocks, store, said, commands, templates, things, full, player, tick, click, hit, state, idAt, load: start, key, natural: v => { natural = v },
     claim: f => { claimed = f }, load_: f => { loaded = f }, relief: f => { relief = f } }
 }
 
@@ -479,6 +479,7 @@ function field(id, opts) {
   p.x = w.state().site.x
   p.z = w.state().site.z
   q.x = q.z = 90000
+  if (opts.goods) for (let i = -96; i <= 96; i += 4) for (let j = -96; j <= 96; j += 4) { const k = [p.x + i, 70, p.z + j].join(); w.things.add(k); if (opts.goods == 'full') w.full.add(k) }
   w.tick(20)
   const d = w.state(), sheet = A.DIG_FIELDS[id]
   if (d.run.phase != 'field') return { w, p, q, c }
@@ -579,6 +580,17 @@ FIELDS.forEach(id => {
   g.w.tick(200)
   assert.strictEqual(g.w.state().old.length, 0)
   assert(!g.w.commands.slice(before).some(t => /place template/.test(t)), 'never over a new home')
+  // or put goods in a chest of the place itself: as many chests as before, but not empty any more
+  g = field(id)
+  solve[id](g)
+  g.c.digChoose(g.w.server, g.p, 'sell')
+  const kept = g.w.commands.length, own = [g.box.x + 2, g.d.site.base + 1, g.box.z + 2].join()
+  g.w.things.add(own); g.w.full.add(own)
+  vm.runInContext('digData.old.forEach(o => { o.things = 9 })', g.w.c)
+  g.p.x = g.p.z = 90000
+  g.w.tick(200)
+  assert.strictEqual(g.w.state().old.length, 0)
+  assert(!g.w.commands.slice(kept).some(t => /place template/.test(t)), 'never over goods')
   g = field(id)
   g.c.dffLeave(g.w.server, g.q)
   assert.strictEqual(g.w.state().run.phase, 'field', 'a stranger cannot close it')
@@ -592,6 +604,25 @@ FIELDS.forEach(id => {
 // built or claimed ground is refused, and a slightly wrong place moves instead of failing
 let far = field('yard', { relief: (x, z) => 30 * (((x % 6) + 6) % 6) })
 assert(far.w.blocks.size == 0 && far.w.said.includes('dig.moved') && far.w.state().run.phase == 'seek')
+// somebody's goods under the sand or in a hut too small to be noticed: another place
+far = field('yard', { goods: 'full' })
+assert(far.w.blocks.size == 0 && far.w.said.includes('dig.moved') && far.w.state().run.phase == 'seek', 'goods are never covered')
+assert(field('yard', { goods: 'empty' }).box, 'empty chests are given back with the ground')
+// a new site keeps away from the ground of a finished dig that is still to be given back
+{
+  const w = world(), p = w.player('ana'), c = w.c
+  w.server.players.push(p)
+  w.load_(() => false)
+  let met = 0
+  for (let i = 0; i < 40; i++) {
+    c.dffTry(w.server, p, 'yard')
+    vm.runInContext('digData.old = []; for (let x = -12; x <= 12; x++) for (let z = -12; z <= 12; z++) if ((x + z) % 2) digData.old.push({ id: "yard", x: x * 200, z: z * 200, base: 70, n: 5, things: 0 })', c)
+    w.tick(20)
+    const st = w.state()
+    if (st.run.phase == 'clue') { met++; assert(!st.old.some(o => Math.hypot(o.x - st.site.x, o.z - st.site.z) < 120), 'over ground still to be given back') }
+  }
+  assert(met > 5, 'places are still found')
+}
 // the team is gone for good: anybody closes the file
 far = field('cliff')
 far.w.server.players.splice(0, 1)

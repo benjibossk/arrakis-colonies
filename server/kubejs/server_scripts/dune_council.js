@@ -298,9 +298,21 @@ function councilGive(s, p) {
     if (w.have >= w.n) councilSettle(s, c, data, col)
   })
 }
+// goods already handed over for a work that is dropped go back to the manager who drops it
+function councilRefund(p, w) {
+  if (!w || w.type !== 'give') return
+  let left = w.have
+  while (left > 0) {
+    let n = Math.max(1, Math.min(left, Item.of(w.item).getMaxStackSize()))
+    p.give(Item.of(w.item, n))
+    left -= n
+  }
+}
 function councilBack(s, p) {
   councilAct(s, p, (c, data, col) => {
+    const w = col.cur && col.cur.work
     if (!councilReconsider(col)) { p.tell(TR('council.why.not_now').color('red')); return }
+    councilRefund(p, w)
     councilSweep(s, c)
     councilShowCard(s, p, c, col)
   })
@@ -308,6 +320,7 @@ function councilBack(s, p) {
 function councilStop(s, p) {
   councilAct(s, p, (c, data, col) => {
     if (!col.cur) { p.tell(TR('council.why.not_now').color('red')); return }
+    councilRefund(p, col.cur.work)
     councilDrop(col)
     councilSweep(s, c)
     councilTell(s, c, [TR('council.stopped').color('gray')])
@@ -673,6 +686,19 @@ BlockEvents.broken(e => {
     return true
   })
   if (councilKeeps(e)) e.cancel()
+})
+
+// Soldiers left in ground that was not loaded when their fight ended, or from before a restart, go as they come back.
+// The troops of COUNCIL_FOES, written out: that list loads after this file.
+;['brigand', 'brigand_rifleman', 'harkonnen_trooper', 'harkonnen_overseer', 'smuggler_trooper', 'corrino_trooper'].forEach(type => {
+  EntityEvents.spawned('dune_creatures:' + type, e => {
+    const tags = e.entity.getTags()
+    if (!tags.contains('dco') || !e.server) return
+    const all = councilData(e.server).colonies
+    const fights = Object.keys(all).some(key => all[key].cur && all[key].cur.work && all[key].cur.work.type === 'fight' &&
+      tags.contains('dco_' + key.split(':')[1].replace('#', '_')) == true)
+    if (!fights || !tags.contains(COUNCIL_SESSION)) e.cancel()
+  })
 })
 
 EntityEvents.death(e => {

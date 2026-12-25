@@ -240,7 +240,7 @@ function sixLook(s) {
     let tags = en.getTags()
     if (tags.isEmpty() || !en.isAlive()) return
     let front = tags.contains('dune_front')
-    if (!front && !tags.contains('dune_battle') && !tags.contains('dop') && !tags.contains('dune_field') && !tags.contains('drd')) return
+    if (!front && !tags.contains('dune_battle') && !tags.contains('dop') && !tags.contains('dune_field') && !tags.contains('drd') && !tags.contains('dco')) return
     all.live++
     if (!front || !tags.contains(FRONT_SESSION)) return
     if (tags.contains('dune_front_ours')) all.ours.push(en)

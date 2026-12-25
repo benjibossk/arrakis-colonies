@@ -294,7 +294,7 @@ const boot = () => {
       : { getInstance: () => ({ getColonyByPosFromWorld: (l, p) => inColony(p), getAllColonies: () => [colony] }) } },
     ServerEvents: events('server'), BlockEvents: events('block'), EntityEvents: events('entity'), PlayerEvents: events('player'),
     TR: k => text(k), TO: k => ({ translate: k }), TJ: k => JSON.stringify({ translate: k }),
-    Text: { translate: k => text(k), of: k => text(k) }, Item: { of: (id, n) => ({ id: id, n: n, getHoverName: () => text(id) }) },
+    Text: { translate: k => text(k), of: k => text(k) }, Item: { of: (id, n) => ({ id: id, n: n, getMaxStackSize: () => 16, getHoverName: () => text(id) }) },
     joueurs: () => online, playerNamed: (s, n) => online.filter(p => p.username === n)[0],
     frontJson: (s, k, d) => world.data[k] ? JSON.parse(world.data[k]) : d, frontKeep: (s, k, v) => { world.data[k] = JSON.stringify(v) },
     frontId: p => p.uuid, FrontPos: BlockPos, frontPlayerCount: () => 1, attribut: (id, v) => id + v,
@@ -461,5 +461,27 @@ boot(); eq(hit('dune:glowglobe', 10, 64, 50), 1, 'known after a restart'); eq(hi
 eq(hit('dune:glowglobe', 10, 64, 50), 0, 'a new block there is free')
 eq(hit('dune:glowglobe', 500, 64, 50), 0, 'other lamps are free')
 ok(call('councilTimes', server, owner) > 0, 'times of the new works')
+
+// ---------- a work dropped halfway ----------
+// what was handed over comes back to the manager who drops it, once
+online = [owner]; call('councilOperator', server, owner, 'reset')
+const handOver = () => { hear('water'); call('councilChoose', server, owner, 'ration'); if (state().cur.card !== 'well') call('councilChoose', server, owner, 'pardon')
+  eq(state().cur.work.type, 'give', 'goods are asked'); owner.bag['dune:literjon'] = 2; stand(owner, of('townhall')[0]); call('councilGive', server, owner)
+  eq(state().cur.work.have, 2, 'two handed over'); owner.got.length = 0 }
+const back = () => owner.got.filter(i => i.id === 'dune:literjon').reduce((n, i) => n + i.n, 0)
+handOver(); call('councilStop', server, owner); eq(back(), 2, 'set aside: the goods come back')
+call('councilStop', server, owner); eq(back(), 2, 'only once')
+handOver(); call('councilBack', server, owner); eq(back(), 2, 'chosen again: the goods come back')
+call('councilStop', server, owner); eq(back(), 2, 'not a second time')
+owner.got.length = 0; call('councilRefund', owner, { type: 'give', item: 'dune:solari', n: 90, have: 40 })
+eq(owner.got.map(i => i.n).join(), '16,16,8', 'never more than a stack at a time')
+// soldiers in ground that was not loaded when their fight ended do not come back with it
+const joins = tags => { let gone = false; world.on['entity.spawned'][0]({ server: server, entity: { getTags: () => ({ contains: t => tags.indexOf(t) >= 0 }) }, cancel: () => { gone = true } }); return !gone }
+const session = vm.runInContext('COUNCIL_SESSION', G), town = vm.runInContext('councilTag', G)(colony)
+ok(!joins(['dco', session, town]), 'the fight is over: the straggler goes')
+ok(joins(['dune_front']), 'soldiers of others are left alone')
+hear('press'); call('councilChoose', server, owner, 'ambush')
+ok(joins(['dco', session, town]), 'the band of a fight under way comes'); ok(!joins(['dco', 'dcos1', town]), 'not the one of a former session')
+eq(world.on['entity.spawned'].length, new Set([].concat(...Object.keys(E.FOES).map(f => E.FOES[f].troops))).size, 'every kind of soldier is watched')
 
 console.log('test_council: ' + checks + ' checks passed, ' + paths + ' paths')

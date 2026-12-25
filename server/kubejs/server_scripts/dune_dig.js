@@ -126,6 +126,8 @@ function digSeek(s, data) {
     if (DIG_BIOMES.indexOf(String(lvl.getUncachedNoiseBiome(x >> 2, 20, z >> 2).getRegisteredName())) < 0) continue
     if (greenStage(s, x, z) > 0 || !greenFree(lvl, x, z)) continue
     if (deepSites(s).some(d => Math.hypot(d.x - x, d.z - z) < 150)) continue
+    // the ground of a finished dig is still to be given back there: it would be written over this one
+    if ((data.old || []).some(o => Math.hypot(o.x - x, o.z - z) < 120)) continue
     let h = [[0, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]].map(c => digSurface(lvl, x + c[0] * half[0], z + c[1] * half[1]))
     if (Math.max.apply(null, h) - Math.min.apply(null, h) > (site.tries < 60 ? 6 : 10) || h[0] > 160 || h[0] < -40) break
     site.x = x
@@ -173,7 +175,7 @@ function digPrepare(s, data) {
     let x = x0 + dx, z = z0 + dz, y = Number(lvl.getHeight($Hauteur.MOTION_BLOCKING_NO_LEAVES, x, z)) - 1
     bad = Math.abs(y - base) > 6 || !deepNatural(String(lvl.getBlock(x, y, z).id)) || !greenFree(lvl, x, z)
   }
-  if (bad) {
+  if (bad || dffHeldAt(lvl, data.run.site, { x: site.x, z: site.z, base: base })) {
     // someone has built there, or the ground is not what the generator promised: another camp
     data.run.phase = 'seek'
     site.tries = 0
