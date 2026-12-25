@@ -944,5 +944,11 @@
   "dune.arena.set": "The middle of the arena is set here.",
   "dune.duel.pit_slave": "Pit slave",
   "dune.duel.drugged": "Drugged gladiator",
-  "dune.duel.woke": "He was not given the full dose! His eyes clear."
+  "dune.duel.woke": "He was not given the full dose! His eyes clear.",
+  "item.dune.imperial_disc": "Sardaukar Disc",
+  "dune.why.livery": "the Emperor's hand exposed",
+  "dune.livery.warn": "No Harkonnen strikes like that. A Sardaukar in the Baron's colours: what he carries would prove it.",
+  "dune.livery.sold": "The Landsraad will want to see this. %s solari, and you never met me.",
+  "dune.livery.enough": "No more today. Too many discs at once and someone starts asking where they come from.",
+  "dune.livery.not_here": "Not here. The CHOAM factor of Kaitain, under the eyes of the Landsraad, can do something with that."
 }

@@ -57,6 +57,7 @@ The base game rewards farms. What a determined group could have used to skip the
 | --- | --- | --- |
 | Dark room full of soldiers: +1 to +3 standing and 1 to 5 solari per kill | per player and game day: +10 standing for each faction, 60 solari; losses are not limited | `KILL_CAP`, `dune_factions.js` |
 | Arena of Giedi Prime farmed for bets | one bet per game day (20 or 50, paid double); the purse of 40 counts in the 60 solari of fighting money | `ARENA`, `dune_arena.js` |
+| Sardaukar Discs sold in bulk | three a game day per player, 30 solari each, outside the cap of fighting money; about 1 Harkonnen soldier in 12 carries one | `LIVERY`, `dune_livery.js` |
 | Repeatable contract and tribute delivered in a loop | once per 20 minutes | `DAY`, `tools/build_quests.py` |
 | Five team mates claiming five times the solari of one delivery | items of a repeatable quest go to the team once | `reward()`, `tools/build_quests.py` |
 | Breeding sietch or hamlet villagers, trading hall | no births, trades with emeralds removed | `dune_immersion.js` |

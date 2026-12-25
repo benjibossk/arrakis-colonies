@@ -7,6 +7,7 @@ StartupEvents.registry('item', e => {
   // The body of a fallen fighter, carried to the death-still of a sietch (server_scripts/dune_deathstill.js)
   e.create('dune:fallen_body').displayName('Fallen Body').maxStackSize(4)
   e.create('dune:sapho').displayName('Sapho Juice').maxStackSize(16)
+  e.create('dune:imperial_disc').displayName('Sardaukar Disc').maxStackSize(16).rarity('uncommon')
     .food(f => f.nutrition(1).saturation(0.5).alwaysEdible())
   e.create('dune:maker_hook').displayName('Maker Hook').maxStackSize(1)
   e.create('dune:fremkit').displayName('Fremkit').maxStackSize(1)

@@ -944,5 +944,11 @@
   "dune.arena.set": "Środek areny ustawiono tutaj.",
   "dune.duel.pit_slave": "Niewolnik z areny",
   "dune.duel.drugged": "Odurzony gladiator",
-  "dune.duel.woke": "Nie dostał pełnej dawki! Jego wzrok się rozjaśnia."
+  "dune.duel.woke": "Nie dostał pełnej dawki! Jego wzrok się rozjaśnia.",
+  "item.dune.imperial_disc": "Krążek sardaukara",
+  "dune.why.livery": "zdemaskowana ręka Imperatora",
+  "dune.livery.warn": "Żaden Harkonnen tak nie uderza. To sardaukar w barwach Barona: to, co nosi, byłoby dowodem.",
+  "dune.livery.sold": "Landsraad zechce to zobaczyć. %s solari, a my się nigdy nie widzieliśmy.",
+  "dune.livery.enough": "Na dziś dość. Za dużo krążków naraz i ktoś zacznie pytać, skąd są.",
+  "dune.livery.not_here": "Nie tutaj. Faktor CHOAM na Kaitain, na oczach Landsraadu, coś z tym zrobi."
 }

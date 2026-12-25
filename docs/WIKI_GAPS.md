@@ -17,7 +17,7 @@ Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun 
 | The worm is seen coming | Sandworm | In work | Half the body out of the sand when it charges, a wake seen from afar, a funnel of sand when it strikes | M |
 | Thumper as a decoy | Thumper | Partial | A running thumper pulls a worm away from the harvester it hunts; delayed start | M |
 | Spotter | Spotter | Text only | A player in an ornithopter sees the wake and warns the harvester crew earlier than anyone on the ground | M |
-| Sardaukar in Harkonnen livery | Sardaukar, Desert War | Text only | In a Harkonnen raid some soldiers hit much harder; what they drop proves the Emperor's hand and is worth something at the Landsraad | S |
+| Sardaukar in Harkonnen livery | Sardaukar, Desert War | Done (not yet tested in game) | In a Harkonnen raid some soldiers hit much harder; what they drop proves the Emperor's hand and is worth something at the Landsraad | S |
 | Ritual duel | Amtal Rule, Kanly, Jamis | Absent | A circle, blades only, a stake; between players, or against a champion in a sietch or a House | S-M |
 | Glowglobes | Glowglobe | Absent | A floating lamp that follows its owner or stays where it is put | S |
 | Death still | Deathstill | Done (not yet tested in game) | A fallen fighter leaves a body; the death-still beside a sietch's water seller takes it for the tribe (standing, and water on every third) | M |

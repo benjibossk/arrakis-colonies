@@ -944,5 +944,11 @@
   "dune.arena.set": "Le milieu de l'arène est fixé ici.",
   "dune.duel.pit_slave": "Esclave de la fosse",
   "dune.duel.drugged": "Gladiateur drogué",
-  "dune.duel.woke": "Il n'a pas reçu la dose entière ! Son regard s'éclaire."
+  "dune.duel.woke": "Il n'a pas reçu la dose entière ! Son regard s'éclaire.",
+  "item.dune.imperial_disc": "Disque sardaukar",
+  "dune.why.livery": "la main de l'Empereur dévoilée",
+  "dune.livery.warn": "Aucun Harkonnen ne frappe ainsi. Un Sardaukar aux couleurs du Baron : ce qu'il porte le prouverait.",
+  "dune.livery.sold": "Le Landsraad voudra voir cela. %s solari, et vous ne m'avez jamais vu.",
+  "dune.livery.enough": "Plus aujourd'hui. Trop de disques d'un coup et quelqu'un demandera d'où ils viennent.",
+  "dune.livery.not_here": "Pas ici. Le facteur de la CHOM sur Kaitain, sous les yeux du Landsraad, saura quoi en faire."
 }

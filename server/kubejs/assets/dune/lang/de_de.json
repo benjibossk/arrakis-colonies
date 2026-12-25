@@ -944,5 +944,11 @@
   "dune.arena.set": "Die Mitte der Arena ist hier festgelegt.",
   "dune.duel.pit_slave": "Arenasklave",
   "dune.duel.drugged": "Betäubter Gladiator",
-  "dune.duel.woke": "Er bekam nicht die volle Dosis! Sein Blick wird klar."
+  "dune.duel.woke": "Er bekam nicht die volle Dosis! Sein Blick wird klar.",
+  "item.dune.imperial_disc": "Sardaukar-Plakette",
+  "dune.why.livery": "die Hand des Imperators entlarvt",
+  "dune.livery.warn": "So schlägt kein Harkonnen zu. Ein Sardaukar in den Farben des Barons: Was er bei sich trägt, würde es beweisen.",
+  "dune.livery.sold": "Das wird den Landsraad interessieren. %s Solari, und Sie haben mich nie gesehen.",
+  "dune.livery.enough": "Heute nicht mehr. Zu viele Plaketten auf einmal, und jemand fragt, woher sie stammen.",
+  "dune.livery.not_here": "Nicht hier. Der CHOAM-Faktor auf Kaitain, unter den Augen des Landsraads, kann damit etwas anfangen."
 }

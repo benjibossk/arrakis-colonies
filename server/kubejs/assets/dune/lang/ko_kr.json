@@ -944,5 +944,11 @@
   "dune.arena.set": "투기장 중앙을 여기로 정했다.",
   "dune.duel.pit_slave": "투기장 노예",
   "dune.duel.drugged": "약에 취한 검투사",
-  "dune.duel.woke": "약을 다 먹인 게 아니었다! 눈빛이 또렷해진다."
+  "dune.duel.woke": "약을 다 먹인 게 아니었다! 눈빛이 또렷해진다.",
+  "item.dune.imperial_disc": "사다우카 인식표",
+  "dune.why.livery": "황제의 개입을 폭로함",
+  "dune.livery.warn": "하코넨은 그렇게 치지 않는다. 남작의 색을 걸친 사다우카다. 그가 지닌 것이 증거가 될 것이다.",
+  "dune.livery.sold": "란드스라드가 보고 싶어 할 겁니다. %s 솔라리, 그리고 우린 만난 적 없습니다.",
+  "dune.livery.enough": "오늘은 여기까지. 한꺼번에 너무 많으면 출처를 캐묻는 사람이 나옵니다.",
+  "dune.livery.not_here": "여기선 안 됩니다. 란드스라드의 눈이 닿는 카이테인의 CHOAM 대리인이라면 처리할 수 있습니다."
 }

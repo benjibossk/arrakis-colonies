@@ -944,5 +944,11 @@
   "dune.arena.set": "闘技場の中央をここに設定した。",
   "dune.duel.pit_slave": "闘技場の奴隷",
   "dune.duel.drugged": "薬を盛られた剣闘士",
-  "dune.duel.woke": "薬は全量ではなかった！目に光が戻る。"
+  "dune.duel.woke": "薬は全量ではなかった！目に光が戻る。",
+  "item.dune.imperial_disc": "サーダカーの認識票",
+  "dune.why.livery": "皇帝の関与を暴いた",
+  "dune.livery.warn": "ハルコンネンにこんな打撃はできない。男爵の色をまとったサーダカーだ。持ち物がその証拠になる。",
+  "dune.livery.sold": "ランドスラードはこれを見たがるでしょう。%sソラリです。私とは会わなかったことに。",
+  "dune.livery.enough": "今日はここまで。一度に多すぎると、出どころを探る者が出ます。",
+  "dune.livery.not_here": "ここでは無理です。ランドスラードの目が届くカイテインのCHOAM代理人なら扱えます。"
 }

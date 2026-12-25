@@ -944,5 +944,11 @@
   "dune.arena.set": "Il centro dell'arena è fissato qui.",
   "dune.duel.pit_slave": "Schiavo della fossa",
   "dune.duel.drugged": "Gladiatore drogato",
-  "dune.duel.woke": "Non ha avuto la dose intera! Il suo sguardo si schiarisce."
+  "dune.duel.woke": "Non ha avuto la dose intera! Il suo sguardo si schiarisce.",
+  "item.dune.imperial_disc": "Disco sardaukar",
+  "dune.why.livery": "la mano dell'Imperatore smascherata",
+  "dune.livery.warn": "Nessun Harkonnen colpisce così. Un Sardaukar con i colori del Barone: ciò che porta lo proverebbe.",
+  "dune.livery.sold": "Il Landsraad vorrà vederlo. %s solari, e non mi ha mai incontrato.",
+  "dune.livery.enough": "Per oggi basta. Troppi dischi insieme e qualcuno chiederà da dove vengono.",
+  "dune.livery.not_here": "Non qui. Il fattore della CHOAM di Kaitain, sotto gli occhi del Landsraad, saprà cosa farne."
 }
