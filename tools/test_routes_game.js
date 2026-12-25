@@ -70,6 +70,94 @@ test('no work between two commands', w => {
   assert.strictEqual(w.sent.length + w.walks, 0)
 })
 
+// ---------- champions ----------
+const CF = PF.concat(['dune_champions_engine.js', 'dune_champions.js']), CN = PN.concat(['CHAMPIONS', 'champMem', 'champStray', 'champLoad'])
+const ready = (w, k, dim, extra) => {
+  const api = boot(w, CF, CN), list = ['Ann'].concat(extra || []).map((n, i) => api.enter(n, dim, 10 + i, 10))
+  api.run(list[0], 'dune_champion ' + k)
+  return { api, list, a: list[0], foes: () => w.entities.filter(e => e.getTags().contains('dune_champion')) }
+}
+test('a champion alone: rule told, blows, reward once', w => {
+  const { api, a, foes } = ready(w, 'atreides', 'dune:caladan')
+  assert.ok(a.told.includes('champ.rule.shield'))
+  api.ticks(110)
+  assert.strictEqual(foes().length, 1); assert.ok(foes()[0].getTags().contains('dune_shield')); assert.strictEqual(foes()[0].prey, a)
+  const s = api.enter('Sly', 'dune:caladan', 12, 10)
+  assert.strictEqual(api.hurt(foes()[0], s, 50), false); assert.strictEqual(api.hurt(foes()[0], null, 50), false)
+  assert.strictEqual(api.hurt(s, foes()[0], 5), false)
+  api.hurt(foes()[0], a, 200); api.ticks(10)
+  assert.strictEqual(api.g.champMem.run, null)
+  assert.strictEqual(a.items['dune:solari'], 120); assert.strictEqual(a.items['dune:trophy_atreides'], 1); assert.strictEqual(held(api, a), 1)
+  assert.strictEqual(s.items['dune:solari'], undefined)
+  api.run(a, 'dune_champion atreides'); assert.ok(a.told.includes('champ.no.wait'))
+  w.time += 5 * 24000
+  api.run(a, 'dune_champion atreides'); api.ticks(410); api.hurt(foes().find(e => e.alive), a, 200); api.ticks(10)
+  assert.strictEqual(a.items['dune:solari'], 240); assert.strictEqual(a.items['dune:trophy_atreides'], 1)
+  api.run(a, 'dune_champion'); assert.deepStrictEqual(Object.keys(w.bars), [])
+})
+test('refused: wrong world, a base, no room, a battle, a fight under way', w => {
+  const { api, a } = ready(w, 'harkonnen', 'dune:caladan')
+  assert.ok(a.told.includes('champ.no.world')); a.dim = 'dune:giedi_prime'
+  w.colony = {}; api.run(a, 'dune_champion harkonnen'); assert.ok(a.told.includes('champ.no.base')); w.colony = null
+  w.noRoom = true; api.run(a, 'dune_champion harkonnen'); assert.ok(a.told.includes('champ.no.room')); w.noRoom = false
+  w.battle.run = {}; api.run(a, 'dune_champion harkonnen'); assert.ok(a.told.includes('champ.no.busy')); w.battle.run = null
+  a.told.length = 0; api.run(a, 'dune_champion harkonnen'); api.run(a, 'dune_champion harkonnen'); assert.ok(a.told.includes('champ.no.busy'))
+  api.ticks(110); w.battle.run = {}; api.ticks(10); assert.ok(a.told.includes('champ.lost.void')); assert.strictEqual(w.entities.length, 0)
+})
+test('the poisoned blade spares who took the antidote', w => {
+  const { api, a, foes } = ready(w, 'harkonnen', 'dune:giedi_prime'); api.ticks(110)
+  api.hurt(a, foes()[0], 1); assert.ok(a.effects['minecraft:poison']); delete a.effects['minecraft:poison']
+  a.data.poison_immune = w.time + 1000; api.hurt(a, foes()[0], 1); assert.ok(!a.effects['minecraft:poison'])
+})
+test('friends join, one dead and one gone are paid later, once', w => {
+  w.teams.t = ['id-Ann', 'id-Bob']
+  const { api, a, list, foes } = ready(w, 'smugglers', 'dune:arrakis', ['Bob', 'Cid']), b = list[1], c = list[2]
+  api.run(b, 'dune_champion join'); api.run(b, 'dune_champion join'); api.run(c, 'dune_champion join')
+  api.ticks(410)
+  assert.strictEqual(foes()[0].max, 240)
+  ;[a, b, c].forEach(p => api.hurt(foes()[0], p, 10))
+  b.alive = false; api.ticks(10); api.leave(c)
+  assert.strictEqual(api.hurt(foes()[0], b, 10), false)
+  api.hurt(foes()[0], a, 900); api.ticks(10)
+  assert.deepStrictEqual([a, b, c].map(p => p.items['dune:solari']), [120, undefined, undefined])
+  const api2 = again(w, CF, CN)
+  Object.assign(b, { alive: true, hp: 20 }); api2.fire('PlayerEvents.respawned', { player: b }); api2.ticks(30)
+  api2.enter('Cid', 'dune:arrakis', 0, 0); api2.ticks(50); api2.leave(c); api2.enter('Cid'); api2.ticks(50)
+  assert.deepStrictEqual([a, b, c].map(p => p.items['dune:solari']), [120, 120, 120])
+  assert.strictEqual(held(api2, a), 1); assert.strictEqual(held(api2, c), 1)
+})
+test('the pair rises, then falls together', w => {
+  const { api, a, foes } = ready(w, 'corrino', 'dune:salusa_secundus'); api.ticks(110)
+  const live = () => foes().filter(e => e.alive)
+  assert.strictEqual(live().length, 2)
+  api.hurt(live()[0], a, 500); api.ticks(320, () => { a.hp = 20 })
+  assert.strictEqual(live().length, 2); assert.ok(a.told.includes('champ.rise'))
+  live().forEach(e => api.hurt(e, a, 500)); api.ticks(10)
+  assert.strictEqual(a.items['dune:trophy_corrino'], 1)
+})
+test('Voice, worm and mines hurt who ignores them', w => {
+  ;[['bene_gesserit', 'dune:wallach_ix', 5], ['fremen', 'dune:arrakis', 8], ['smugglers', 'dune:arrakis', 7]].forEach(([k, dim, n]) => {
+    const w2 = makeWorld(), { api, a } = ready(w2, k, dim); api.ticks(400)
+    assert.ok(a.hp <= 20 - n, k); assert.deepStrictEqual(w2.bad, []); (w2.keys || []).forEach(x => spoken.add(x))
+  })
+})
+test('restart, unloaded chunk, flight: nothing kept, nothing spent', w => {
+  const { api, a, foes } = ready(w, 'atreides', 'dune:caladan'); api.ticks(110)
+  const stray = foes()[0], api2 = again(w, CF, CN)
+  assert.strictEqual(api2.g.champStray(stray), true); stray.discard()
+  api2.run(a, 'dune_champion atreides'); api2.ticks(110)
+  foes()[0].alive = false; api2.ticks(10); assert.ok(a.told.includes('champ.lost.void')); w.entities = []
+  api2.run(a, 'dune_champion atreides'); api2.ticks(110); a.x = 500; w.view = 9999; api2.ticks(230)
+  assert.ok(a.told.includes('champ.lost.gone')); assert.strictEqual(foes().filter(e => e.alive).length, 0)
+  assert.strictEqual(a.items['dune:solari'], undefined)
+  a.x = 10; api2.run(a, 'dune_champion atreides'); a.x = 500; api2.ticks(110); assert.ok(a.told.includes('champ.off')); assert.strictEqual(api2.g.champMem.call, null)
+  assert.strictEqual(api2.run(a, 'dune_champion again'), false)
+})
+test('no champion, no work', w => {
+  const api = boot(w, CF, CN); api.enter('Ann', 'dune:arrakis', 0, 0); api.ticks(45); w.sent.length = w.walks = 0; api.ticks(1200)
+  assert.strictEqual(w.sent.length + w.walks, 0)
+})
+
 // ---------- every text said exists ----------
 test('texts', w => {
   const lost = Array.from(spoken).filter(k => !/voyage\.dest/.test(k) && !words[k])

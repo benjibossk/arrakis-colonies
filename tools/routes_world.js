@@ -48,6 +48,8 @@ function boot(w, files, names) {
     }
     m = /^tp (\S+) (\S+) (\S+) (\S+)$/.exec(cmd)
     if (m) { const p = w.players.find(q => q.username == m[1]); if (p) { p.x = +m[2]; p.y = +m[3]; p.z = +m[4] } return }
+    m = /^damage (\S+) (\S+) /.exec(cmd)
+    if (m) { const p = w.players.find(q => q.username == m[1]); if (p) p.setHealth(p.hp - m[2]); return }
     m = /^bossbar (\w+) (\S+) ?(\w*) ?(.*)$/.exec(cmd)
     if (m && m[1] == 'add') w.bars[m[2]] = {}
     else if (m && m[1] == 'remove') delete w.bars[m[2]]
@@ -81,7 +83,8 @@ function boot(w, files, names) {
     deepSites: () => w.wrecks || [], deepBox: () => ({ w: 30, h: 10, l: 30 }), getRep: (p, f) => p.rep === undefined ? 50 : p.rep, addRep() {}, getFaction: p => p.house || 'atreides', leadEmbargo: () => !!w.embargo, warGet: () => ({}),
     eraLegacy: (sv, id) => w.legacy == id, musicMoment() {}, musicTell() {}, soundAt() {}, immInBase: () => w.base, foeAim: (en, p) => { en.prey = p },
     duelSpot: (l, x, y, z, far) => w.noRoom ? null : { x: x + far, y, z }, duelOf: () => null, boutOf: () => null, playerNamed: (sv, n) => w.players.find(p => p.username == n) || null, shieldIsShot: src => !!src.shot,
-    frontActive: () => w.front || {}, poisonNow: () => w.time, warHouse: h => h,
+    frontActive: () => w.front || {}, battleMem: w.battle = w.battle || { run: null, muster: null }, DUEL_TYPE: 'minecolonies:camppirate',
+    MusicColonies: { getInstance: () => ({ getColonyByPosFromWorld: () => w.colony || null }) }, poisonNow: () => w.time, warHouse: h => h,
     dvCount: count, dvTake: (p, id, n) => { if (count(p, id) < n) throw new Error('took too much ' + id); p.items[id] = count(p, id) - n },
     dvButton: (k, color, value) => { TO(k); return { translate: k, color, clickEvent: { value } } }, dvTellraw: (sv, p, parts) => { command('tellraw ' + p.username + ' ' + JSON.stringify([''].concat(parts))) },
     dvKeyOfDim: d => Object.keys(dims).find(k => dims[k] == String(d)) || null, dvName: k => text('voyage.dest.' + k), dvAtTerminal: (sv, p) => p.port ? Object.keys(dims).find(k => dims[k] == p.dim) : null,
@@ -121,7 +124,7 @@ function boot(w, files, names) {
     const kept = w.away && w.away[name]
     const p = kept || { username: name, uuid: 'id-' + name, items: {}, data: {}, told: [], effects: {}, hp: 20, alive: true, crouch: false, y: 64, isPlayer: () => true,
       isAlive() { return this.alive }, getHealth() { return this.hp }, getMaxHealth: () => 20, setHealth(h) { this.hp = h; if (h <= 0) this.alive = false }, tell(t) { this.told.push(t.key) }, setStatusMessage(t) { this.told.push(t.key) },
-      give(it) { const id = typeof it == 'string' ? it : it.id; this.items[id] = (this.items[id] || 0) + (it.n || 1) }, isCrouching() { return this.crouch }, isPassenger: () => false, isCreative: () => false, isSpectator: () => false,
+      give(it) { const id = typeof it == 'string' ? it : it.id; this.items[id] = (this.items[id] || 0) + (it.n || 1) }, isCrouching() { return this.crouch }, isPassenger: () => false, getTags: () => new Tags([]), blockPosition: () => ({}), isCreative: () => false, isSpectator: () => false,
       attack(src, n) { this.hp -= typeof n == 'number' ? n : src; if (this.hp <= 0) this.alive = false } }
     if (!kept) { p.persistentData = nbt(p.data); p.potionEffects = effects(p); Object.defineProperty(p, 'level', { get: () => level(p.dim) }) }
     Object.assign(p, { dim: dim || p.dim, x: x === undefined ? p.x || 0 : x, z: z === undefined ? p.z || 0 : z })
@@ -136,8 +139,9 @@ function boot(w, files, names) {
     fire('PlayerEvents.loggedOut', { player: p })
   }
   api.hurt = (victim, from, amount, extra) => {
-    const stop = fire('EntityEvents.beforeHurt', { entity: victim, source: Object.assign({ actual: from }, extra), damage: amount })
-    if (!stop) victim.setHealth(victim.getHealth() - amount)
+    const ev = { entity: victim, source: Object.assign({ actual: from }, extra), damage: amount }
+    const stop = fire('EntityEvents.beforeHurt', ev)
+    if (!stop) victim.setHealth(victim.getHealth() - ev.damage)
     return !stop
   }
   return api

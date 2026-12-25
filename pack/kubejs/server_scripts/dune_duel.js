@@ -164,7 +164,7 @@ ServerEvents.tick(e => {
 function duelSweep(s) {
   s.getAllLevels().forEach(level => {
     let old = []
-    level.getAllEntities().forEach(en => { if ((duelIsFoe(en) && !duelOwner(en)) || actStray(en)) old.push(en) })
+    level.getAllEntities().forEach(en => { if ((duelIsFoe(en) && !duelOwner(en)) || actStray(en) || champStray(en)) old.push(en) })
     old.forEach(en => en.discard())
   })
 }

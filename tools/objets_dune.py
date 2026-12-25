@@ -742,10 +742,64 @@ def fremkit():
     return m
 
 
+def trophy(kind):
+    """Trophy of a champion of a House (dune_champions.js): his weapon or his trick on a plinth."""
+    m = Model('trophy_' + kind, size=128)
+    m.box((3.5, 0, 3.5), (12.5, 1.4, 12.5), 'gun')
+    m.box((4.3, 1.4, 4.3), (11.7, 3.2, 11.7), 'black')
+    m.box((4, 3.2, 4), (12, 3.9, 12), 'gold')
+    m.box((6, 1.8, 3.9), (10, 2.8, 4.3), 'bronze')
+
+    def blade(x, z, mat, top=14.4, w=.55, guard='bronze'):
+        m.box((x - .5, 3.9, z - .5), (x + .5, 5.8, z + .5), 'hide')
+        m.box((x - 1.5, 5.8, z - .5), (x + 1.5, 6.5, z + .5), guard)
+        m.box((x - w, 6.5, z - .25), (x + w, top - 1.4, z + .25), mat)
+        m.box((x - w * .5, top - 1.4, z - .25), (x + w * .5, top, z + .25), mat)
+    if kind == 'atreides':                               # the slow blade in the ring of the shield
+        blade(8, 8, 'pale', guard='gold')
+        m.ring((8, 9.4, 8), 4.6, .5, .5, 'blue')
+    elif kind == 'harkonnen':                            # the short blade and the vial of poison
+        blade(6.4, 8, 'steel', 12.6, .7, 'black')
+        m.drum((10.2, 0, 8), 1.1, 3.9, 8.4, 'red', 'y')
+        m.drum((10.2, 0, 8), .6, 8.4, 9.5, 'pale', 'y')
+        m.drum((10.2, 0, 8), .8, 9.5, 10.2, 'black', 'y')
+    elif kind == 'fremen':                               # the crysknife over the mouth of the worm
+        m.drum((8, 0, 8), 3.4, 3.9, 5, 'spice', 'y', 16)
+        m.drum((8, 0, 8), 2.3, 5, 5.2, 'black', 'y', 16)
+        for i in range(8):
+            a = i * math.pi / 4
+            x, z = 8 + 2.8 * math.cos(a), 8 + 2.8 * math.sin(a)
+            m.box((x - .25, 5, z - .25), (x + .25, 6.4, z + .25), 'pale')
+        blade(8, 8, 'pale', 15, .6, 'hide')
+    elif kind == 'bene_gesserit':                        # the veiled head, the ring of the Voice in front
+        m.box((5.2, 3.9, 6), (10.8, 6.2, 10.4), 'black')
+        m.box((6, 6.2, 6.2), (10, 12.4, 10.2), 'black')
+        m.box((6.6, 12.4, 6.8), (9.4, 13.2, 9.6), 'black')
+        m.box((6.9, 7.4, 5.9), (9.1, 11.2, 6.3), 'pale')
+        m.box((6.9, 9.6, 5.7), (9.1, 10, 6), 'gun')
+        m.ring((8, 8.2, 5.2), 1.7, .3, .3, 'gold')
+    elif kind == 'smugglers':                            # one of his mines
+        m.drum((8, 0, 8), 3.4, 3.9, 6.6, 'gun', 'y', 16)
+        m.drum((8, 0, 8), 2.5, 6.6, 7.6, 'steel', 'y', 16)
+        m.drum((8, 0, 8), 1, 7.6, 8.8, 'red', 'y')
+        for i in range(4):
+            a = i * math.pi / 2 + math.pi / 4
+            x, z = 8 + 2.6 * math.cos(a), 8 + 2.6 * math.sin(a)
+            m.box((x - .35, 6.6, z - .35), (x + .35, 9.4, z + .35), 'bronze')
+    else:                                                # the two blades of the pair
+        blade(6, 7.4, 'steel', guard='gold')
+        blade(10, 8.6, 'steel', guard='gold')
+        m.box((5.6, 8.1, 7.2), (10.4, 8.7, 8.8), 'bronze')   # bound together
+        m.box((7.2, 7.6, 7), (8.8, 9.2, 9), 'gold')
+    show(m, (14, 202, 0), 1.0, (0, 0, 0), 'object', .55)
+    return m
+
+
 OBJECTS = {f.__name__: f for f in (thumper, literjon, maker_hook, hook_head_item, ride_sail, plasteel_sheet, holtzman_shield, water_ring,
                                    contraband_crate, solari, spice_fuel, spice, hunter_seeker, windtrap,
                                    stilltent, fremkit, fallen_body, death_still)}
 OBJECTS.update({'schematic_' + k: (lambda k=k: schematic(k)) for k in BLUEPRINTS})
+OBJECTS.update({'trophy_' + k: (lambda k=k: trophy(k)) for k in ('atreides', 'harkonnen', 'fremen', 'bene_gesserit', 'smugglers', 'corrino')})
 
 
 # ------------------------------------------------------------------ offline preview
