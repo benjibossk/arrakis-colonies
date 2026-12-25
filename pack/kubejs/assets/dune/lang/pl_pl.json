@@ -680,6 +680,7 @@
   "dune.story.sign_cartography_table": "Na mapie sicze zaznaczone pismem, które znasz ze szkoły. Każdą nauczono pomagać Siostrze.",
   "dune.story.sign_brewing_stand": "W alembiku ślad trucizny i jej odtrutka. Kogoś tu poddawano próbie.",
   "dune.harvest.schematic": "Wśród rzeczy załogi znajdujesz schemat żniwiarki.",
+  "dune.harvest.nowhere": "W zasięgu nie ma otwartego piasku dla żniwiarki: patrol zawraca i spróbuje ponownie później.",
   "dune.oath.claim": "Przysięga jest zaznaczona, ale jeszcze nie złożona. Otwórz swój Ród w księdze zadań i kliknij sztandar w Nagrodach.",
   "dune.oath.open": "[Otwórz księgę]",
   "dune.defect.offer": "%s: kupiono od ciebie dość, by zaproponować ci przysięgę.",

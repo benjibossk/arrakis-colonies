@@ -680,6 +680,7 @@
   "dune.story.sign_cartography_table": "地図には、学院で見慣れた筆跡でシエチが記されている。どのシエチも修道女を助けるよう教えられている。",
   "dune.story.sign_brewing_stand": "醸造台には毒とその解毒剤の跡。ここで誰かが試されていた。",
   "dune.harvest.schematic": "乗員の荷物からハーベスターの設計図を見つけました。",
+  "dune.harvest.nowhere": "届く範囲に収穫機を降ろせる砂地がありません。巡回隊は引き返し、後でもう一度試みます。",
   "dune.oath.claim": "誓約にチェックは入っているが、まだ誓っていない。クエストブックで自分の家を開き、報酬欄の旗をクリックしよう。",
   "dune.oath.open": "[本を開く]",
   "dune.defect.offer": "%sはあなたから十分に買い取り、誓約を持ちかけてきた。",

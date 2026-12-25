@@ -680,6 +680,7 @@
   "dune.story.sign_cartography_table": "지도에는 학교에서 익힌 필체로 시에치가 표시되어 있습니다. 모두 자매를 돕도록 가르침을 받았습니다.",
   "dune.story.sign_brewing_stand": "양조기에는 독과 해독제의 흔적이 있습니다. 이곳에서 누군가 시험을 받았습니다.",
   "dune.harvest.schematic": "승무원의 짐에서 수확기 설계도를 찾았습니다.",
+  "dune.harvest.nowhere": "닿는 거리에 수확기를 내릴 만한 모래밭이 없습니다. 순찰대는 돌아갔다가 나중에 다시 시도합니다.",
   "dune.oath.claim": "서약에 체크했지만 아직 맹세하지 않았습니다. 퀘스트 북에서 가문을 열고 보상 아래의 깃발을 클릭하세요.",
   "dune.oath.open": "[책 열기]",
   "dune.defect.offer": "%s: 당신에게서 충분히 사들였다며 서약을 제안합니다.",

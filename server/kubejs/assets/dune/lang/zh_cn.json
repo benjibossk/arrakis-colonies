@@ -680,6 +680,7 @@
   "dune.story.sign_cartography_table": "地图上用你在学校熟悉的笔迹标出了各个穴地。每一处都被教导要帮助姐妹。",
   "dune.story.sign_brewing_stand": "酿造台里残留着毒药和解药。有人曾在这里接受考验。",
   "dune.harvest.schematic": "你在机组的物品中找到了采集机的图纸。",
+  "dune.harvest.nowhere": "可及范围内没有适合采收机降落的开阔沙地：巡逻队返航，稍后再试。",
   "dune.oath.claim": "誓言已勾选，但你尚未立誓。请在任务书中打开你的家族，点击奖励下方的旗帜。",
   "dune.oath.open": "[打开任务书]",
   "dune.defect.offer": "%s已从你手中买下足够多的命令，愿意接受你的誓言。",

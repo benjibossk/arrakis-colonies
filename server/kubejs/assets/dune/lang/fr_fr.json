@@ -680,6 +680,7 @@
   "dune.story.sign_cartography_table": "Sur la carte, des sietchs marqués d'une écriture apprise à l'école. Chacun a été instruit d'aider une Sœur.",
   "dune.story.sign_brewing_stand": "Dans l'alambic, une trace de poison et son antidote. On mettait quelqu'un à l'épreuve ici.",
   "dune.harvest.schematic": "Dans les affaires de l'équipage, vous trouvez le schéma de la moissonneuse.",
+  "dune.harvest.nowhere": "Aucune étendue de sable à portée pour une moissonneuse : la patrouille fait demi-tour et réessaiera plus tard.",
   "dune.oath.claim": "Le serment est coché, mais tu ne l'as pas encore prêté. Ouvre ta Maison dans le livre de quêtes et clique sur la bannière sous Récompenses.",
   "dune.oath.open": "[Ouvrir le livre]",
   "dune.defect.offer": "%s vous a assez acheté pour vous proposer un serment.",

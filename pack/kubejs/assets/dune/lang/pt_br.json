@@ -680,6 +680,7 @@
   "dune.story.sign_cartography_table": "No mapa, sietches marcados com uma letra que você conhece da escola. Cada um foi ensinado a ajudar uma Irmã.",
   "dune.story.sign_brewing_stand": "No alambique, um traço de veneno e seu antídoto. Alguém era posto à prova aqui.",
   "dune.harvest.schematic": "Entre as coisas da tripulação você encontra o esquema da colheitadeira.",
+  "dune.harvest.nowhere": "Não há areia aberta ao alcance para uma colheitadeira: a patrulha dá meia-volta e tentará de novo mais tarde.",
   "dune.oath.claim": "O juramento está marcado, mas você ainda não jurou. Abra sua Casa no livro de missões e clique no estandarte em Recompensas.",
   "dune.oath.open": "[Abrir o livro]",
   "dune.defect.offer": "%s já comprou o bastante de você para lhe oferecer um juramento.",
