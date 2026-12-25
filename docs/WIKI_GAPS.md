@@ -70,7 +70,6 @@ Fixed with this page, in the 11 languages:
 
 To decide or to do:
 
-- The maula pistol and rifle fire iron nuggets (`dune_tirs.js`). In the books they are spring weapons with poisoned darts, and we have `dunemm:dart`.
 - Arrakeen and Carthag may generate in the deep desert and on erg (`tools/gen_structures.py`). They belong behind the Shield Wall.
 - "Build the rocket engine" after the Guild licence: in the books only the Guild leaves a system. It stays because Ad Astra needs it.
 - Bene Gesserit start on Kaitain (issue #43).

@@ -15626,7 +15626,7 @@ hash = "9c07787c222251718d61d0ff63bd3299d1f136b7e819b7110f1c3e846dbe3de2"
 
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"
-hash = "abeff416f24de76a3520912a2478591a58ac141043131e4e17d0ef912c37c9ca"
+hash = "924d1e6d395e74a5ef84962b6de7936ea3528d18fc6934d3eb3cedfeaa42d8b0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_guild.js"
@@ -15738,7 +15738,7 @@ hash = "efe46fef39d0728ff91d98ce9a87a333e318fe184f67d257a86572e62e33fbed"
 
 [[files]]
 file = "kubejs/server_scripts/dune_tirs.js"
-hash = "40510457e361df8b9dbaeabcfaebfae8258418474f7535373462a61778e4bb50"
+hash = "6fa7d8d163d51e49cf1980d02bae4ae467bf3cf76cff79e584cce02f12e8cd2c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voice_ready.js"
