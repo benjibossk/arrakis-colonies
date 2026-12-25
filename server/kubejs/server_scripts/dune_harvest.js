@@ -1,5 +1,6 @@
 // Harvest patrols: a harvester settles on the spice of the deep desert with its escort. Attack it or let it be.
 // The hold fills with time, so waiting pays; but the noise calls the worm, and the crew is gone before it comes.
+// A thumper beating away from the machine draws the worm off once: the crew stays longer.
 // Placing, burying and claims are those of the storm wrecks (dune_storms.js); the crew is a camp (dune_camps.js).
 
 const HARV_SLOT = 20                    // site number, away from those of the wrecks
@@ -14,6 +15,8 @@ const HARV_CREW = [[10.5, 8, 10.5], [20.5, 8, 21.5], [6.5, 8, 25.5], [16.5, 8, 3
 const HARV_FIFTH = { harkonnen: [24.5, 7, 27.5], smugglers: [2.5, 7, 27.5] }
 const HARV_CHIEF = [13.5, 8, 33.5], HARV_HOLD = [5, 8, 28]
 const HARV_HEAR = 2500, HARV_WORM = 64
+const HARV_DECOY = [80, 400], HARV_LURED = 4800   // blocks from the machine, ticks gained
+const HarvThumper = Java.loadClass('fr.dune.worms.block.ThumperBlockEntity')
 
 let harvMem = null
 
@@ -77,6 +80,12 @@ function harvInstall(server, lvl, site) {
   stormPlayers(server).forEach(p => harvTell(site, p))
 }
 
+function harvDecoy(lvl, site) {
+  let b = deepBox(site)
+  try { return HarvThumper.runningBetween(lvl, site.x + b.w / 2, site.z + b.l / 2, HARV_DECOY[0], HARV_DECOY[1]) }
+  catch (err) { return false }                                              // dune_worms jar older than the pack
+}
+
 function harvWorm(server, site) {
   harvHeard(server, site, HARV_WORM).forEach(p => callWorm(p, 48))    // whoever is off the sand when it arrives is safe
 }
@@ -125,7 +134,12 @@ function harvWork(server, lvl, site) {
     harvHeard(server, site, HARV_HEAR).forEach(p => p.tell(TR('harvest.sign').color('red')))
     soundAt(lvl, site.x + 25, site.g, site.z + 38, 'minecraft:entity.warden.nearby_closest', 'hostile', 6, 0.5)
   }
-  if (age >= HARV_WORK) {
+  if (site.sign && !site.lured && harvDecoy(lvl, site)) {
+    site.lured = true
+    harvSave(server, site)
+    harvHeard(server, site, HARV_HEAR).forEach(p => p.tell(TR('harvest.lured').color('yellow')))
+  }
+  if (age >= HARV_WORK + (site.lured ? HARV_LURED : 0)) {
     harvEnd(server, site, 'left')
     finirCamp(server, site.id)
     harvWorm(server, site)
@@ -215,7 +229,7 @@ ServerEvents.commandRegistry(event => {
     .then(Commands.literal('end').requires(s => s.hasPermission(2)).executes(c => {
       let server = c.source.server, site = harvSite(server)
       if (site == null) { c.source.sendFailure(Component.literal('No harvest patrol')); return 0 }
-      if (site.s === 'live' && site.phase === 'work') site.t0 = campNow(server) - HARV_WORK
+      if (site.s === 'live' && site.phase === 'work') site.t0 = campNow(server) - HARV_WORK - HARV_LURED
       else if (site.s === 'live' && site.phase != null) site.end = campNow(server) - HARV_STAY
       else { c.source.sendFailure(Component.literal('Busy: ' + site.s)); return 0 }
       harvSave(server, site)

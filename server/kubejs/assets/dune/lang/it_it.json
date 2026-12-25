@@ -196,6 +196,8 @@
   "dune.harvest.taken": "La mietitrice è vostra. Svuotate la stiva prima che arrivi il verme.",
   "dune.harvest.left": "L'equipaggio è partito con la sua spezia. Il verme si prende la macchina.",
   "dune.harvest.none": "Nessuna mietitrice è al lavoro nel deserto profondo.",
+  "dune.surv.thumper_delayed": "Il thumper partirà tra %s secondi.",
+  "dune.harvest.lured": "Un thumper attira altrove il verme: l'equipaggio della mietitrice resta qualche minuto in più.",
   "dune.surv.storm_end": "La tempesta di Coriolis si placa.",
   "dune.surv.storm_start": "Tempesta di Coriolis! Mettiti al riparo o indossa una maschera della tuta distillante.",
   "dune.surv.eruption": "Eruzione di spezia vicino a %s (%s, %s)! Raccogli in fretta: il verme sta arrivando.",

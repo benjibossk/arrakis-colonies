@@ -196,6 +196,8 @@
   "dune.harvest.taken": "The harvester is yours. Empty its hold before the worm comes.",
   "dune.harvest.left": "The crew has left with its spice. The worm takes the machine.",
   "dune.harvest.none": "No harvester is at work in the deep desert.",
+  "dune.surv.thumper_delayed": "The thumper will start in %s seconds.",
+  "dune.harvest.lured": "A thumper draws the worm away: the harvester crew stays a few minutes more.",
   "dune.surv.storm_end": "The Coriolis storm subsides.",
   "dune.surv.storm_start": "Coriolis storm! Take shelter or wear a stillsuit mask.",
   "dune.surv.eruption": "Spice blow near %s (%s, %s)! Harvest quickly: the worm is coming.",

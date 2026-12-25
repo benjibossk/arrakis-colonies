@@ -196,6 +196,8 @@
   "dune.harvest.taken": "La moissonneuse est à vous. Videz sa soute avant l'arrivée du ver.",
   "dune.harvest.left": "L'équipage est parti avec son épice. Le ver prend la machine.",
   "dune.harvest.none": "Aucune moissonneuse n'est à l'œuvre dans le désert profond.",
+  "dune.surv.thumper_delayed": "Le batteur se mettra en route dans %s secondes.",
+  "dune.harvest.lured": "Un batteur détourne le ver : l'équipage de la moissonneuse reste quelques minutes de plus.",
   "dune.surv.storm_end": "La tempête de Coriolis se calme.",
   "dune.surv.storm_start": "Tempête de Coriolis ! Abritez-vous ou portez un masque de distille.",
   "dune.surv.eruption": "Éruption d'épice près de %s (%s, %s) ! Récoltez vite : le ver arrive.",

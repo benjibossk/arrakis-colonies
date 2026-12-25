@@ -196,6 +196,8 @@
   "dune.harvest.taken": "La cosechadora es vuestra. Vaciad la bodega antes de que llegue el gusano.",
   "dune.harvest.left": "La tripulación se ha ido con su especia. El gusano se queda con la máquina.",
   "dune.harvest.none": "Ninguna cosechadora trabaja en el desierto profundo.",
+  "dune.surv.thumper_delayed": "El thumper arrancará en %s segundos.",
+  "dune.harvest.lured": "Un thumper desvía al gusano: la tripulación de la cosechadora se queda unos minutos más.",
   "dune.surv.storm_end": "La tormenta Coriolis remite.",
   "dune.surv.storm_start": "¡Tormenta Coriolis! Busca refugio o ponte una máscara de destiltraje.",
   "dune.surv.eruption": "¡Estallido de especia cerca de %s (%s, %s)! Recolecta rápido: el gusano se acerca.",

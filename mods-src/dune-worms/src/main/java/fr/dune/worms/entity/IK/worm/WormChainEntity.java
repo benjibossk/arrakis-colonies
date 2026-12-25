@@ -541,6 +541,15 @@ public class WormChainEntity extends AbstractWormController {
         noTargetEscapeTimer = 0;
     }
 
+    /** A running thumper is a decoy: the worm leaves what it was hunting for the beat in the sand. */
+    public void lure(Vec3 thumper) {
+        if (mounted || escaping || rageTicks > 0 || thumperTarget != null) return;
+        thumperTarget = thumper;
+        aggroTargetEntity = null;
+        noTargetEscapeTimer = 0;
+        isChasing = false;
+    }
+
     private double rage() {
         return rageTicks > 0 ? RAGE_SPEED : 1;
     }

@@ -196,6 +196,8 @@
   "dune.harvest.taken": "A colheitadeira é sua. Esvazie o porão antes que o verme chegue.",
   "dune.harvest.left": "A tripulação partiu com a especiaria. O verme fica com a máquina.",
   "dune.harvest.none": "Nenhuma colheitadeira trabalha no deserto profundo.",
+  "dune.surv.thumper_delayed": "O thumper vai começar em %s segundos.",
+  "dune.harvest.lured": "Um thumper desvia o verme: a tripulação da colheitadeira fica mais alguns minutos.",
   "dune.surv.storm_end": "A tempestade de Coriolis se dissipa.",
   "dune.surv.storm_start": "Tempestade de Coriolis! Abrigue-se ou use uma máscara de traje destilador.",
   "dune.surv.eruption": "Erupção de especiaria perto de %s (%s, %s)! Colha rápido: o verme está vindo.",

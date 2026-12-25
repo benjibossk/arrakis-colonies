@@ -6,6 +6,10 @@ import fr.dune.worms.config.ServerConfigs;
 import fr.dune.worms.entity.IK.worm.WormChainEntity;
 import fr.dune.worms.sound.ModSounds;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import java.util.HashMap;
+import java.util.Map;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -34,6 +38,24 @@ public class ThumperBlockEntity extends BlockEntity implements GeoBlockEntity {
     private int pauseTicks = 0;
     private int soundTimer = 50;
     private boolean startAnimation = false;
+
+    /** How far a thumper draws a worm that already hunts, in blocks. */
+    private static final double LURE_RANGE = 250;
+    /** The thumpers that beat right now, with the game time of their last tick. */
+    private static final Map<GlobalPos, Long> RUNNING = new HashMap<>();
+
+    /** Does a thumper beat between min and max blocks (horizontally) of x, z? Asked by the harvest patrols. */
+    public static boolean runningBetween(Level level, double x, double z, double min, double max) {
+        long now = level.getGameTime();
+        RUNNING.values().removeIf(last -> last > now || now - last > 40);
+        for (GlobalPos thumper : RUNNING.keySet()) {
+            if (thumper.dimension() != level.dimension()) continue;
+            double dx = thumper.pos().getX() - x, dz = thumper.pos().getZ() - z;
+            double distance = dx * dx + dz * dz;
+            if (distance >= min * min && distance <= max * max) return true;
+        }
+        return false;
+    }
 
     public ThumperBlockEntity(BlockPos pPos, BlockState pBlockState) {
         super(ModBlockEntities.THUMPER_ENTITY.get(), pPos, pBlockState);
@@ -80,6 +102,14 @@ public class ThumperBlockEntity extends BlockEntity implements GeoBlockEntity {
         // below all serverside
         if(level.isClientSide()) return;
         if(!level.getBlockState(blockPos.below()).isSolid()) level.destroyBlock(blockPos, true);
+
+        // once a second a beating thumper draws the worms that hunt around it
+        if(e.thumping && level.getGameTime() % 20 == 0 && isDesertBiome((ServerLevel)level, blockPos)) {
+            RUNNING.put(GlobalPos.of(level.dimension(), blockPos), level.getGameTime());
+            Vec3 beat = blockPos.getCenter();
+            for (WormChainEntity worm : level.getEntitiesOfClass(WormChainEntity.class,
+                    new AABB(blockPos).inflate(LURE_RANGE, 200, LURE_RANGE))) worm.lure(beat);
+        }
 
         // if warning is playing
         if(e.pauseTicks > 0) {
