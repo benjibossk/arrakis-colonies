@@ -139,6 +139,35 @@
   "Latón",
   "Desbloquea la automatización avanzada."
  ],
+ "c025": "La primera colonia",
+ "c025/camp": [
+  "Campamento de provisiones",
+  "Cinco cofres forman un campamento de provisiones. Úsalo sobre roca llana y firme, lejos de la arena abierta, y elige el estilo de tu Casa. El barril junto al heno guarda un ayuntamiento, una herramienta de construcción y las primeras provisiones."
+ ],
+ "c025/hall": [
+  "Fundar la colonia",
+  "Coloca el ayuntamiento con la herramienta de construcción, en el estilo de tu Casa, y usa el bloque para fundar la colonia. Los cuatro primeros colonos llegan solos. El terreno de alrededor ya es tuyo."
+ ],
+ "c025/builder": [
+  "El primer constructor",
+  "Fabrica un taller del constructor y colócalo cerca del ayuntamiento. Abre el bloque y encarga la obra: el constructor levanta primero su propio taller. Llévale lo que pida."
+ ],
+ "c025/homes": [
+  "Un techo para cada uno",
+  "Un colono sin cama se amarga. Haz construir una residencia y luego otras: solo llegan colonos nuevos si hay sitio."
+ ],
+ "c025/food": [
+  "Comida y agua",
+  "Haz construir un comedor y mantenlo abastecido, o tus colonos pasarán hambre. Pon un atrapavientos al lado: una colonia sin agua no dura."
+ ],
+ "c025/guard": [
+  "Alguien de guardia",
+  "Los saqueadores acaban encontrando todas las colonias. Haz construir una torre de guardia y da al guardia un arma y una armadura."
+ ],
+ "c025/town": [
+  "Una ciudad de verdad",
+  "Haz subir al nivel 2 el taller del constructor y después el ayuntamiento. El desierto ya lleva tu nombre."
+ ],
  "c03": "Acero y plasacero",
  "c03/iron": [
   "Hierro rescatado",
@@ -491,7 +520,7 @@
  ],
  "c07/d_boss": [
   "Una noche al raso",
-  "Pasad juntos una noche entera en el desierto profundo, sin muros. Marcadlo al alba, si seguís todos con vida."
+  "Pasad juntos una noche entera en el desierto profundo, sin muros. La misión se completa sola al alba, si todo el equipo conectado ha seguido fuera, despierto y con vida."
  ],
  "c07/d_relic": [
   "Los muertos son agua",

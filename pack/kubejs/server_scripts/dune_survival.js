@@ -7,7 +7,7 @@
 const WORM = 'dune_worms:worm_chain'
 const SAND = ['minecraft:sand', 'minecraft:red_sand', 'dunemm:spice_sand', 'dunemm:rocksand', 'dune:drum_sand', 'dune:soft_sand']
 let AttachmentUtil = null
-try { AttachmentUtil = Java.loadClass('sfiomn.legendarysurvivaloverhaul.util.AttachmentUtil') } catch (err) { console.warn('[dune] LSO introuvable : ' + err) }
+try { AttachmentUtil = Java.loadClass('sfiomn.legendarysurvivaloverhaul.util.AttachmentUtil') } catch (err) { console.warn('[dune] LSO not found: ' + err) }
 
 function hydrate(player, amount) {
   try {
@@ -47,11 +47,12 @@ function overSand(player) {
 const WORM_DELAY = 120
 const WORM_REST = 1200 // one worm per player and per minute
 let wormPending = {} // uuid -> true while a worm is on its way or has just struck
-function callWorm(player, dist) {
+// wait: ticks before it surfaces (WORM_DELAY). reach(p): may it still take that player? By default, whoever is over the sand
+function callWorm(player, dist, wait, reach) {
   const k = String(player.uuid), server = player.server, dim = String(player.level.dimension)
   if (!wormWorld(player) || wormPending[k] || awaitingOath(player) || wormSpares(player)) return
   wormPending[k] = true
-  player.tell(TR('surv.worm_near').color('red'))
+  if (!reach) player.tell(TR('surv.worm_near').color('red')) // a machine has its own words
   const rumble = v => {
     let p = server.players.find(q => String(q.uuid) == k)
     if (p) soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.warden.dig', 'hostile', v, 0.5)
@@ -59,14 +60,15 @@ function callWorm(player, dist) {
   rumble(0.6)
   server.scheduleInTicks(40, () => rumble(1))
   server.scheduleInTicks(80, () => rumble(1.6))
-  server.scheduleInTicks(WORM_DELAY, () => {
+  server.scheduleInTicks(wait || WORM_DELAY, () => {
     let p = server.players.find(q => String(q.uuid) == k)
     if (!p || !p.isAlive() || p.isCreative() || p.isSpectator() || String(p.level.dimension) != dim) { delete wormPending[k]; return }
-    if (!overSand(p)) { delete wormPending[k]; p.tell(TR('surv.worm_lost').color('green')); return }
+    let machine = reach ? reach(p) : false
+    if (!machine && !overSand(p)) { delete wormPending[k]; p.tell(TR(reach ? 'noise.lost' : 'surv.worm_lost').color('green')); return }
     if (pranaStill(p)) { delete wormPending[k]; p.tell(TR('prana.worm_blind').color('green')); return }
     let a = Math.random() * Math.PI * 2
     let x = Math.floor(p.x + Math.cos(a) * dist), z = Math.floor(p.z + Math.sin(a) * dist)
-    server.runCommandSilent(`execute in ${dim} run summon ${WORM} ${x} ${Math.floor(p.y) - 4} ${z}`)
+    server.runCommandSilent(`execute in ${dim} run summon ${WORM} ${x} ${Math.floor(machine ? wormSand(p.level, p.x, p.z) : p.y) - 4} ${z}`)
     server.scheduleInTicks(WORM_REST, () => { delete wormPending[k] })
   })
 }

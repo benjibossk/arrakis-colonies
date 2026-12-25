@@ -17,12 +17,15 @@ Edit them in `ASSUME`, at the top of the script. All of them are estimates.
 ## Rules the model checks
 
 1. The book and the tribute take at most a quarter of the time of a player alone.
-2. A quest gives its spice blocks once per team, since the team pays once.
+2. A quest gives its spice, in blocks or loose, once per team, since the team pays once.
 3. A House story takes at most 300 spice net.
 4. A contract pays less than its goods cost, and at least half of what a caravan pays (Fremen excepted).
 5. Obeying a war order pays at least what the order costs.
 6. The loot of the raid for an unpaid tribute is worth less than the tribute.
 7. Buying and selling again never brings solari, and a House's own offer is never dearer than the common one.
+
+The price of spice at a caravan follows the war (`WAR_PRICES`, `dune_war_engine.js`): 9, 10 or 11 solari paid for
+4 spice, 11, 12 or 14 asked. The tables use the normal price; rules 4, 5 and 7 are checked at the worst one.
 
 ## Before and after
 
@@ -32,7 +35,8 @@ Edit them in `ASSUME`, at the top of the script. All of them are estimates.
 | Digging for it, alone | 5.7 h, 19 % | 2.9 h, 9 % | |
 | Same, with the tribute paid on time | 29 % | 20 % | rule 1 |
 | Spice blocks given by a quest | once per player | once per team | four players got back four times what the team paid |
-| `c07` boss tick box | 16 blocks, 64 solari | 4 blocks, 32 solari | large reward for a box to tick |
+| Loose spice given by a quest, four players, optional quests and one House | 448 (37 % of the main line) | 112 (9 %) | same reason; eight water rings, 12 copper, gave 64 to each player |
+| `c07/d_boss`, a night in the open | 16 blocks, 64 solari | 4 blocks, 32 solari | large reward for a box to tick; since then the night is checked by `dune_night.js` |
 | Harkonnen story, net | 344 spice | 280 | rule 3 |
 | Contract of 64 spice (Atreides, Harkonnen, Corrino) | 16 solari | 96 | a caravan pays 160 |
 | Contract, smugglers | 20 solari | 112 | same |

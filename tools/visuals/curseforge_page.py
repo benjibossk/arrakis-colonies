@@ -6,6 +6,7 @@ RENDERS holds the local item, vehicle and ship renders, SCREENSHOTS the 1920x108
 """
 import sys
 from discord_cards import *
+from ui_style import flag
 R, S, O = [a.rstrip('/')+'/' for a in sys.argv[1:4]]
 W = 1200
 
@@ -38,7 +39,7 @@ def shots():
                  ('sandworm', '04-sandworm'), ('spice', '06-spice-field'), ('flight', '07-ornithopter')]:
         save(Image.open(S+f+'.png').convert('RGB').resize((1200, 675), Image.LANCZOS), n)
 
-FLAG = {'hk': (12, 224), 'at': (234, 538), 'fr': (552, 858), 'co': (868, 1080), 'ct': (1092, 1394)}
+FLAG = {'hk': 'harkonnen', 'at': 'atreides', 'fr': 'fremen', 'co': 'corrino', 'ct': 'contrebande'}
 HOUSES = [('hk', 'HOUSE HARKONNEN', LRED, 'Industry, fear and profit', (0, 4, 5, 7, 8)),
           ('at', 'HOUSE ATREIDES', TEAL, 'Honour, duty and loyalty', (0, 4, 5, 7, 8)),
           ('fr', 'THE FREMEN', (110, 170, 240), 'The desert is their home', (0, 4, 5, 7, 8)),
@@ -55,7 +56,8 @@ def houses():
         if k == 'bg':
             b = Image.open(R+'armes/bannieres.png').crop((20, 20, 285, 520))
         else:
-            x0, x1 = FLAG[k]; b = Image.open(IMG+'drapeaux.png').crop((x0, 0, x1, 640))
+            f = flag(FLAG[k]); b = Image.new('RGBA', (f.width+8, f.height+8), (222, 180, 120, 255))
+            b.alpha_composite(f, (4, 4)); b = b.resize((b.width*4, b.height*4), Image.NEAREST)
         put(img, fit(cut(b), 250, 360), 170, 200)
         step = 820/len(who)
         for j, c in enumerate(who):

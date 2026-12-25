@@ -82,15 +82,19 @@ function choamMenu(s, p) {
   const line = (key, color, a, b) => dvTellraw(s, p, [Object.assign(b === undefined ? TO(key, a) : TO(key, a, b), { color: color })])
   line('choam.title', 'gold', String(p.persistentData.getInt('choam_shares')), String(CHOAM.max))
   line('choam.yield', 'gray', String(choamSpice(s, f)), String(choamDividend(s, p)))
+  warMarketLines(warGet(s)).forEach(x => p.tell(x)) // dune_war.js
+  dvTellraw(s, p, [warBoardButton()])
   dvTellraw(s, p, [dvButton('choam.buy', 'green', '/dune_choam buy', String(CHOAM.price)), ' ', dvButton('choam.sell', 'yellow', '/dune_choam sell', String(CHOAM.resale))])
   if (st.law) { line('choam.law_' + st.law.type, 'red', warHouseO(st.law.house), String(st.law.until)); return }
   if (f == '') { line('choam.no_house', 'gray', ''); return }
   if (st.votes[String(p.uuid)]) { line('choam.voted', 'gray', ''); return }
   line('choam.ballot', 'aqua', String(CHOAM.fee))
   CHOAM.types.forEach(type => {
-    let row = [Object.assign(TO('choam.row_' + type), { color: 'white' })]
+    // each button says what it votes: dune-ui makes one window of the menu, a heading in front of a row is lost there
+    let row = []
     CHOAM.houses.filter(h => h != f && h != st.last).forEach(h => {
-      row.push(' ', Object.assign(TO('choam.pick', TO('house.' + h)), { color: WAR_TONES[h], clickEvent: { action: 'run_command', value: `/dune_choam vote ${type} ${h}` } }))
+      if (row.length) row.push(' ')
+      row.push(Object.assign(TO('choam.pick', { translate: '%s %s', with: [TO('choam.row_' + type), TO('house.' + h)] }), { color: WAR_TONES[h], clickEvent: { action: 'run_command', value: `/dune_choam vote ${type} ${h}` } }))
     })
     dvTellraw(s, p, row)
   })

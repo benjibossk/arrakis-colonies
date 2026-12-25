@@ -139,6 +139,35 @@
   "Laiton",
   "Débloque l'automatisation avancée."
  ],
+ "c025": "La première colonie",
+ "c025/camp": [
+  "Camp de ravitaillement",
+  "Cinq coffres donnent un camp de ravitaillement. Utilisez-le sur de la roche plate et solide, loin du sable ouvert, et choisissez le style de votre Maison. Le tonneau près du foin contient un hôtel de ville, un outil de construction et les premières provisions."
+ ],
+ "c025/hall": [
+  "Fonder la colonie",
+  "Placez l'hôtel de ville avec l'outil de construction, dans le style de votre Maison, puis utilisez le bloc pour fonder la colonie. Les quatre premiers colons arrivent seuls. Le terrain alentour est désormais à vous."
+ ],
+ "c025/builder": [
+  "Le premier bâtisseur",
+  "Fabriquez une hutte du bâtisseur et placez-la près de l'hôtel de ville. Ouvrez le bloc et commandez sa construction : le bâtisseur monte d'abord sa propre hutte. Apportez-lui ce qu'il demande."
+ ],
+ "c025/homes": [
+  "Un toit pour chacun",
+  "Un colon sans lit devient amer. Faites construire une habitation, puis d'autres : de nouveaux colons ne viennent que s'il y a de la place."
+ ],
+ "c025/food": [
+  "À boire et à manger",
+  "Faites construire une salle à manger et gardez-la garnie, sinon vos colons mourront de faim. Posez un piège à vent à côté : une colonie sans eau ne dure pas."
+ ],
+ "c025/guard": [
+  "Quelqu'un de garde",
+  "Les pillards finissent par trouver toutes les colonies. Faites construire une tour de garde et donnez au garde une arme et une armure."
+ ],
+ "c025/town": [
+  "Une vraie ville",
+  "Faites passer la hutte du bâtisseur, puis l'hôtel de ville, au niveau 2. Le désert porte désormais votre nom."
+ ],
  "c03": "Acier et plastacier",
  "c03/iron": [
   "Fer de récupération",
@@ -491,7 +520,7 @@
  ],
  "c07/d_boss": [
   "Une nuit à découvert",
-  "Passez une nuit entière ensemble dans le grand désert, sans murs. Cochez à l'aube, si vous êtes tous encore en vie."
+  "Passez une nuit entière ensemble dans le grand désert, sans murs. La quête se valide seule à l'aube, si toute l'équipe en ligne est restée dehors, éveillée et en vie."
  ],
  "c07/d_relic": [
   "Les morts sont de l'eau",

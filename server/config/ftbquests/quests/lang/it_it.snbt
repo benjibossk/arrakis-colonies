@@ -13,6 +13,7 @@
 	chapter.354724E76B83927B.title: "Il Giuramento"
 	chapter.3B5DD82A1C756A44.title: "Lo schianto"
 	chapter.3E2C211B44A2F821.title: "Accampamenti di guerra"
+	chapter.4052A12E6F8FCC7E.title: "La prima colonia"
 	chapter.4310E3E7A5890265.title: "Oltre Arrakis"
 	chapter.47CFC27C36F07700.title: "Il verdetto del deserto"
 	chapter.49E8F76092D28E8E.title: "Macchine di Dune"
@@ -42,6 +43,8 @@
 	quest.06B8CC66C6FD9EEC.title: "Acqua per Arrakis"
 	quest.080B47911098D412.quest_desc: ["Nessun convoglio d'acqua arriverà prima dell'alba. Resta sveglio e in vita nel tuo luogo di arrivo per cinque minuti della stessa notte."]
 	quest.080B47911098D412.title: "Una notte nel bunker"
+	quest.09541184933BFCC5.quest_desc: ["Fabbrica una capanna del muratore e posala vicino al municipio. Apri il blocco e ordina la costruzione: il muratore innalza prima la propria capanna. Porta ciò che chiede."]
+	quest.09541184933BFCC5.title: "Il primo costruttore"
 	quest.0A33B79BB36F2325.quest_desc: ["Ultimo atto. Le Grandi Case sospettano che siano stati i Sardaukar a distruggere gli Atreides. Quando Casa Corrino raggiungerà 60 punti di influenza nella guerra, il conte Fenring ne comprerà i voti nel Landsraad, una Casa dopo l'altra. Portagli spezia o solari: cinque voti, ognuno più caro del precedente, e tutta la Casa può pagare."]
 	quest.0A33B79BB36F2325.title: "Il prezzo del silenzio"
 	quest.0A71892E3C4E6F25.quest_desc: ["Parla con l'ufficiale Atreides, dietro il banco della Gilda nello spazioporto di Caladan."]
@@ -78,6 +81,8 @@
 	quest.124266623C1F95C4.title: "Rugiada e cactus"
 	quest.1246EF336B0CDF9B.quest_desc: ["La sabbia fertile permette di coltivare lontano dalle oasi."]
 	quest.1246EF336B0CDF9B.title: "Fattoria nella sabbia"
+	quest.129B69320A7AD925.quest_desc: ["Un colono senza letto si amareggia. Fai costruire una residenza, poi altre: nuovi coloni arrivano solo se c'è posto."]
+	quest.129B69320A7AD925.title: "Un tetto per ciascuno"
 	quest.12BB06B69539E688.quest_desc: ["L'Acqua della Vita, bile di un giovane verme annegato resa bevibile da una Reverenda Madre, apre la porta della prescienza. La tribù ti conosce già come Usul; ora segue Muad'Dib."]
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["L'ultima consegna: una montagna di spezia da tutti i mondi calpestati. Arrakis ricorderà i vostri nomi."]
@@ -160,7 +165,7 @@
 	quest.2F7A90C31D5B6E84.title: "Ordini da Arrakeen"
 	quest.3000D969C4183DD9.quest_desc: ["Una mietitrice Harkonnen sfrutta le sabbie che erano di Leto. Quando viene annunciata una pattuglia, abbatti il suo capitano restando vicino. Vattene prima del verme."]
 	quest.3000D969C4183DD9.title: "La spezia rubata"
-	quest.31D8F4ED2DC1FAFE.quest_desc: ["Passate insieme un'intera notte nel deserto profondo, senza mura. Spuntate all'alba, se siete ancora tutti vivi."]
+	quest.31D8F4ED2DC1FAFE.quest_desc: ["Passate insieme un'intera notte nel deserto profondo, senza mura. La missione si completa da sola all'alba, se tutta la squadra connessa è rimasta fuori, sveglia e viva."]
 	quest.31D8F4ED2DC1FAFE.title: "Una notte allo scoperto"
 	quest.33DB1A10198DB701.quest_desc: ["Ultimo atto. Nessuna nave attraversa lo spazio senza un Navigatore, e nessun Navigatore senza spezia. Quando i Contrabbandieri raggiungeranno 60 punti di influenza nella guerra, Staban ti indicherà dove si trova un carico nascosto. Recuperalo su Arrakis e consegnalo all'agente della Gilda entro venti minuti, con le pattuglie Harkonnen alle calcagna."]
 	quest.33DB1A10198DB701.title: "La spezia del Navigatore"
@@ -178,6 +183,8 @@
 	quest.39CF562036BCF985.title: "La mano dietro ogni trono"
 	quest.3AC9CBD833F8F361.quest_desc: ["La Sorellanza non dimentica nulla. Allestite un piccolo archivio con un leggio e degli scaffali."]
 	quest.3AC9CBD833F8F361.title: "La memoria delle sorelle"
+	quest.3B6AEAD8FE7BCD38.quest_desc: ["Fai portare al livello 2 la capanna del muratore, poi il municipio. Il deserto ora porta il tuo nome."]
+	quest.3B6AEAD8FE7BCD38.title: "Una vera città"
 	quest.3C07A87C090885C8.quest_desc: ["Nascosta tra i Fremen, dama Jessica insegna ancora ciò che la Sorellanza insegnò a lei: la paura si può osservare, sopportare e lasciar andare. Prepara un luogo in cui studiare."]
 	quest.3C07A87C090885C8.title: "Le lezioni di dama Jessica"
 	quest.3C16BA786A2E6E41.quest_desc: ["Il duca Leto è morto. Pochi fedeli tengono ancora un quartiere di Arrakeen e rifiutano di ammainare il vessillo verde e nero. Rialzate le mura insieme a loro."]
@@ -252,6 +259,8 @@
 	quest.5221E0609FC927F2.title: "Schema: ornitottero"
 	quest.522E67C6FC49A3AF.quest_desc: ["Mostrate ai capitani una borsa piena. Seguono solo chi può pagare."]
 	quest.522E67C6FC49A3AF.title: "Il tesoro nascosto"
+	quest.523846F6787FE0E2.quest_desc: ["Cinque casse formano un campo di approvvigionamento. Usalo su roccia piana e solida, lontano dalla sabbia aperta, e scegli lo stile della tua Casata. Il barile accanto al fieno contiene un municipio, uno strumento di costruzione e le prime provviste."]
+	quest.523846F6787FE0E2.title: "Campo di approvvigionamento"
 	quest.524461CDE1B45518.quest_desc: ["Si dice che Gurney Halleck sia fuggito vivo con un pugno di uomini. Le sue lezioni restano: lo scudo devia il colpo rapido, perciò la tua lama deve arrivare con pazienza. Porta scudo e spada."]
 	quest.524461CDE1B45518.title: "Le lezioni di Gurney Halleck"
 	quest.52EC49A887FDB1B3.quest_desc: ["Sei potenze si contendono Arrakis. Giurate fedeltà a UNA sola: il giuramento apre la sua storia e chiude le altre. Fremen, Atreides, Harkonnen, Corrino, Contrabbandieri o Bene Gesserit.", "Per giurare, apri una Casa, spunta il suo giuramento, poi clicca sullo stendardo sotto Ricompense. Un giuramento è definitivo.", "Prenditi il tuo tempo: vicino al relitto nulla può ferirti finché non hai giurato."]
@@ -288,6 +297,8 @@
 	quest.61923CE29F455CF7.title: "Cavalca Shai-Hulud"
 	quest.623632696D95576A.quest_desc: ["Il mentat che il Barone ha catturato ad Arrakeen vuole farla finita con i contrabbandieri che vendono ai Fremen. Trovate il loro accampamento e abbatteteli."]
 	quest.623632696D95576A.title: "Thufir Hawat"
+	quest.635D114EB0A9F0AD.quest_desc: ["Fai costruire una sala da pranzo (Dining Hall) e tienila rifornita, o i tuoi coloni moriranno di fame. Metti accanto una trappola del vento: una colonia senz'acqua non dura."]
+	quest.635D114EB0A9F0AD.title: "Cibo e acqua"
 	quest.63857FF6B1E52720.quest_desc: ["Difficoltà: 2 su 5, normale", "Vantaggi: una pistola fin dall'inizio; carovane dell'Imperatore", "Svantaggi: Fremen, Atreides e contrabbandieri sono tuoi nemici", "La tua Casa: ferro, carbone e plastacciaio all'inizio; 2 cuori in più; soffri di più il caldo e la sete, e il verme ti sente prima", "Per chi: i combattenti", "", "Il Barone Vladimir Harkonnen vuole riprendere Arrakis e la sua spezia a qualsiasi costo. I Fremen ti odieranno (-50): le loro carovane non verranno più."]
 	quest.63857FF6B1E52720.title: "Giuramento: Casa Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["Su Wallach IX sorge la Scuola Madre, dove ogni Sorella impara a comandare il proprio corpo, poi la propria voce, poi gli altri. Spuntate quando la squadra si è riunita in un luogo tranquillo per ascoltare l'incarico."]
@@ -318,6 +329,8 @@
 	quest.6CDE29D3B9723201.title: "Acqua nascosta"
 	quest.6D511415EE25B728.quest_desc: ["Accordatevi coi Fremen: anelli d'acqua in pegno di fiducia, e vi lasciano attraversare le sabbie. Scegliete questa strada o l'altra."]
 	quest.6D511415EE25B728.title: "Il patto del sietch"
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Posa il municipio con lo strumento di costruzione, nello stile della tua Casata, poi usa il blocco per fondare la colonia. I primi quattro coloni arrivano da soli. Il terreno intorno ora è tuo."]
+	quest.6F46A2B2E7F60FA1.title: "Fondare la colonia"
 	quest.6F75A7446E12D4BD.quest_desc: ["Il pianeta prigione dell'Imperatore, dove si forgiano i Sardaukar. Il terminale della Gilda indica il luogo più vicino: una piazza d'armi o una prigione. Andateci armati, nessuno vi darà il benvenuto."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
 	quest.6FD050087327BEE9.quest_desc: ["Fabbricate un piccone di ferro. La sabbia nasconde poco ferro: il relitto, le carovane e gli accampamenti di guerra ne danno di più."]
@@ -360,6 +373,8 @@
 	quest.78DC9B6156FDF7CD.title: "Il carico di nessuno"
 	quest.794853A4E5854B35.quest_desc: ["Un'eruzione di spezia attira sempre il verme. Una vedetta, qualche raccoglitore, e andate via prima che arrivi. Questo primo raccolto apre i passaggi della Gilda verso altri mondi."]
 	quest.794853A4E5854B35.title: "Primo raccolto"
+	quest.796F10C802B821CE.quest_desc: ["Prima o poi i razziatori trovano ogni colonia. Fai costruire una torre di guardia e dai alla guardia un'arma e un'armatura."]
+	quest.796F10C802B821CE.title: "Qualcuno di guardia"
 	quest.796F2F3377672667.quest_desc: ["Fuggirono su un ornitottero, dritti in una tempesta dove nessuno osò seguirli. Prendi la stessa via: vola nel deserto profondo e unisciti ai Fremen."]
 	quest.796F2F3377672667.title: "La via di Paul e Jessica"
 	quest.7A9E5264B3593AC9.quest_desc: ["La lama sacra, ricavata da un dente di Shai-Hulud. Una lama fremen sguainata deve assaggiare la vita prima di tornare nel fodero."]

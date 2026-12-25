@@ -97,6 +97,12 @@ too: from the tower at `X Z`, the trenches start at `X Z+72`, `X-72 Z`, `X Z-72`
 
 ## 3. How it plays
 
+**Departure (#286).** The expedition leaves from the esplanade of the Keep of Muad'Dib (marker `keep_pad`, within 32
+blocks). The script keeps the place of the marker the first time a player comes near it; until then, and in worlds
+where the Keep was never generated, the war party is called beside a Fremen Naib or at a spaceport as before. Once the
+place is known, the Naib and the refusal message give its coordinates, and a sworn Fremen who steps onto it gets the
+call button. A warrior already in the party who died can also come back by the old places.
+
 About 15 minutes. It is the "crossing" and "landing" part of the expedition proposed in
 `docs/FREMEN_WAR.md`; the call, the war dress and the choice about the defeated belong there.
 

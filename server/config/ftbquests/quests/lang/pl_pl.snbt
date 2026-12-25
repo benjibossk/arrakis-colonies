@@ -13,6 +13,7 @@
 	chapter.354724E76B83927B.title: "Przysięga"
 	chapter.3B5DD82A1C756A44.title: "Katastrofa"
 	chapter.3E2C211B44A2F821.title: "Obozy wojenne"
+	chapter.4052A12E6F8FCC7E.title: "Pierwsza kolonia"
 	chapter.4310E3E7A5890265.title: "Poza Arrakis"
 	chapter.47CFC27C36F07700.title: "Wyrok pustyni"
 	chapter.49E8F76092D28E8E.title: "Maszyny Diuny"
@@ -42,6 +43,8 @@
 	quest.06B8CC66C6FD9EEC.title: "Woda dla Arrakis"
 	quest.080B47911098D412.quest_desc: ["Przed świtem nie dotrze żaden konwój z wodą. Wytrwaj bez snu i przy życiu w miejscu lądowania przez pięć minut tej samej nocy."]
 	quest.080B47911098D412.title: "Noc w bunkrze"
+	quest.09541184933BFCC5.quest_desc: ["Wytwórz chatę budowniczego i postaw ją blisko ratusza. Otwórz blok i zleć budowę: budowniczy najpierw wznosi własną chatę. Przynieś to, o co prosi."]
+	quest.09541184933BFCC5.title: "Pierwszy budowniczy"
 	quest.0A33B79BB36F2325.quest_desc: ["Ostatni akt. Wielkie Rody podejrzewają, że Atrydów zniszczyli Sardaukarzy. Gdy Ród Corrino zdobędzie w wojnie 60 punktów wpływów, hrabia Fenring zacznie kupować ich głosy w Landsraadzie, Ród po Rodzie. Przynieście mu przyprawę albo solari: pięć głosów, każdy droższy od poprzedniego, a płacić może cały Ród."]
 	quest.0A33B79BB36F2325.title: "Cena milczenia"
 	quest.0A71892E3C4E6F25.quest_desc: ["Porozmawiaj z oficerem Atreidów za ladą Gildii w porcie kosmicznym na Kaladanie."]
@@ -78,6 +81,8 @@
 	quest.124266623C1F95C4.title: "Rosa i kaktusy"
 	quest.1246EF336B0CDF9B.quest_desc: ["Żyzny piasek pozwala uprawiać ziemię z dala od oaz."]
 	quest.1246EF336B0CDF9B.title: "Piaskowa farma"
+	quest.129B69320A7AD925.quest_desc: ["Osadnik bez łóżka gorzknieje. Zleć budowę rezydencji, potem kolejnych: nowi osadnicy przybywają tylko wtedy, gdy jest miejsce."]
+	quest.129B69320A7AD925.title: "Dach dla każdego"
 	quest.12BB06B69539E688.quest_desc: ["Woda Życia, żółć utopionego młodego czerwia, którą Wielebna Matka czyni zdatną do picia, otwiera drzwi do prekognicji. Plemię zna cię już jako Usula; teraz idzie za Muad'Dibem."]
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["Ostatnia dostawa: góra przyprawy ze wszystkich odwiedzonych światów. Arrakis zapamięta wasze imiona."]
@@ -160,7 +165,7 @@
 	quest.2F7A90C31D5B6E84.title: "Rozkazy z Arrakeen"
 	quest.3000D969C4183DD9.quest_desc: ["Żniwiarka Harkonnenów pracuje na piaskach Leto. Gdy usłyszysz o patrolu, pokonaj jego kapitana i trzymaj się blisko. Odejdź, zanim przyjdzie czerw."]
 	quest.3000D969C4183DD9.title: "Skradziona przyprawa"
-	quest.31D8F4ED2DC1FAFE.quest_desc: ["Spędźcie razem całą noc na głębokiej pustyni, bez murów. Odhaczcie o świcie, jeśli wszyscy żyjecie."]
+	quest.31D8F4ED2DC1FAFE.quest_desc: ["Spędźcie razem całą noc na głębokiej pustyni, bez murów. Zadanie zaliczy się samo o świcie, jeśli wszyscy z drużyny, którzy są online, zostali na zewnątrz, przytomni i żywi."]
 	quest.31D8F4ED2DC1FAFE.title: "Noc pod gołym niebem"
 	quest.33DB1A10198DB701.quest_desc: ["Ostatni akt. Żaden statek nie przemierzy kosmosu bez Nawigatora, a żaden Nawigator nie obejdzie się bez przyprawy. Gdy Przemytnicy zdobędą w wojnie 60 punktów wpływów, Staban wskaże wam miejsce ukrytego ładunku. Odbierzcie go na Arrakis i w dwadzieścia minut dostarczcie agentowi Gildii, mając za plecami patrole Harkonnenów."]
 	quest.33DB1A10198DB701.title: "Przyprawa Nawigatora"
@@ -178,6 +183,8 @@
 	quest.39CF562036BCF985.title: "Dłoń za każdym tronem"
 	quest.3AC9CBD833F8F361.quest_desc: ["Zgromadzenie niczego nie zapomina. Urządźcie małe archiwum z pulpitem i regałami."]
 	quest.3AC9CBD833F8F361.title: "Pamięć sióstr"
+	quest.3B6AEAD8FE7BCD38.quest_desc: ["Zleć rozbudowę chaty budowniczego, a potem ratusza, do poziomu 2. Pustynia nosi teraz twoje imię."]
+	quest.3B6AEAD8FE7BCD38.title: "Prawdziwe miasto"
 	quest.3C07A87C090885C8.quest_desc: ["Ukryta wśród Fremenów lady Jessika wciąż naucza tego, co przekazało jej Zgromadzenie: strach można obserwować, znieść i pozwolić mu przejść. Przygotujcie miejsce do nauki."]
 	quest.3C07A87C090885C8.title: "Lekcje lady Jessiki"
 	quest.3C16BA786A2E6E41.quest_desc: ["Książę Leto nie żyje. Garstka wiernych wciąż broni jednej dzielnicy Arrakin i nie chce opuścić zielono-czarnego sztandaru. Odbudujcie razem z nimi mury."]
@@ -252,6 +259,8 @@
 	quest.5221E0609FC927F2.title: "Schemat: ornitopter"
 	quest.522E67C6FC49A3AF.quest_desc: ["Pokażcie kapitanom pełną sakiewkę. Idą tylko za tym, kto płaci."]
 	quest.522E67C6FC49A3AF.title: "Ukryty skarb"
+	quest.523846F6787FE0E2.quest_desc: ["Pięć skrzyń tworzy obóz zaopatrzeniowy. Użyj go na płaskiej, litej skale, z dala od otwartego piasku, i wybierz styl swojego Rodu. Beczka obok siana zawiera ratusz, narzędzie budowlane i pierwsze zapasy."]
+	quest.523846F6787FE0E2.title: "Obóz zaopatrzeniowy"
 	quest.524461CDE1B45518.quest_desc: ["Powiadają, że Gurney Halleck uszedł z życiem wraz z garstką ludzi. Jego lekcje zostały: tarcza odbija szybki cios, więc ostrze musi nadejść cierpliwie. Przynieście tarczę i miecz."]
 	quest.524461CDE1B45518.title: "Lekcje Gurneya Hallecka"
 	quest.52EC49A887FDB1B3.quest_desc: ["Sześć potęg walczy o Arrakis. Przysięgnijcie wierność TYLKO JEDNEJ: przysięga otwiera jej historię i zamyka pozostałe. Fremeni, Atreidzi, Harkonnenowie, Corrino, Przemytnicy albo Bene Gesserit.", "Aby złożyć przysięgę, otwórz Ród, zaznacz jego przysięgę, a potem kliknij sztandar w Nagrodach. Przysięga jest ostateczna.", "Nie spiesz się: w pobliżu wraku nic cię nie zrani, dopóki nie złożysz przysięgi."]
@@ -288,6 +297,8 @@
 	quest.61923CE29F455CF7.title: "Ujeżdżaj Shai-Huluda"
 	quest.623632696D95576A.quest_desc: ["Mentat, którego Baron pojmał w Arrakin, chce skończyć z przemytnikami handlującymi z Fremenami. Znajdźcie ich obóz i wybijcie ich."]
 	quest.623632696D95576A.title: "Thufir Hawat"
+	quest.635D114EB0A9F0AD.quest_desc: ["Zleć budowę jadłodajni i dbaj o jej zapasy, inaczej osadnicy będą głodować. Postaw obok łapacz wiatru: kolonia bez wody długo nie przetrwa."]
+	quest.635D114EB0A9F0AD.title: "Jedzenie i woda"
 	quest.63857FF6B1E52720.quest_desc: ["Trudność: 2 z 5, normalna", "Zalety: pistolet od początku; karawany Imperatora", "Wady: Fremeni, Atreidzi i przemytnicy to twoi wrogowie", "Twój Ród: żelazo, węgiel i plastal na start; 2 serca więcej; mocniej cierpisz od upału i pragnienia, a czerw słyszy cię wcześniej", "Dla kogo: dla wojowników", "", "Baron Vladimir Harkonnen chce za wszelką cenę odzyskać Arrakis i jej przyprawę. Fremeni będą cię nienawidzić (-50): ich karawany już nie przybędą."]
 	quest.63857FF6B1E52720.title: "Przysięga: Ród Harkonnenów"
 	quest.648D47A06BC0E10A.quest_desc: ["Na Wallach IX wznosi się Szkoła Macierzysta, w której każda Siostra uczy się władać swoim ciałem, potem głosem, a wreszcie innymi. Odhaczcie to zadanie, gdy drużyna zbierze się w spokojnym miejscu, by wysłuchać swojej misji."]
@@ -318,6 +329,8 @@
 	quest.6CDE29D3B9723201.title: "Ukryta woda"
 	quest.6D511415EE25B728.quest_desc: ["Dogadajcie się z Fremenami: wodne pierścienie na znak zaufania, a przepuszczą was przez swoje piaski. Wybierzcie tę drogę albo drugą."]
 	quest.6D511415EE25B728.title: "Układ z siczą"
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Postaw ratusz narzędziem budowlanym w stylu swojego Rodu, a potem użyj bloku, by założyć kolonię. Pierwszych czterech osadników przybędzie samo. Ziemia wokół należy teraz do ciebie."]
+	quest.6F46A2B2E7F60FA1.title: "Założenie kolonii"
 	quest.6F75A7446E12D4BD.quest_desc: ["Więzienna planeta Imperatora, gdzie kuje się Sardaukarów. Terminal Gildii wskazuje tam najbliższe miejsce: plac apelowy albo więzienie. Idźcie uzbrojeni, nikt was nie powita."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
 	quest.6FD050087327BEE9.quest_desc: ["Zróbcie żelazny kilof. Piasek kryje mało żelaza: więcej dają wrak, karawany i obozy wojenne."]
@@ -360,6 +373,8 @@
 	quest.78DC9B6156FDF7CD.title: "Niczyj ładunek"
 	quest.794853A4E5854B35.quest_desc: ["Wyrzut przyprawy zawsze przyciąga czerwia. Czujka, kilku zbieraczy i szybki odwrót, zanim się pojawi. Te pierwsze zbiory otwierają przeloty Gildii na inne światy."]
 	quest.794853A4E5854B35.title: "Pierwsze żniwa"
+	quest.796F10C802B821CE.quest_desc: ["Najeźdźcy w końcu znajdują każdą kolonię. Zleć budowę wieży strażniczej i daj strażnikowi broń oraz zbroję."]
+	quest.796F10C802B821CE.title: "Ktoś na warcie"
 	quest.796F2F3377672667.quest_desc: ["Uciekli ornitopterem prosto w burzę, w którą nikt nie odważył się za nimi polecieć. Obierzcie tę samą drogę: lećcie na głęboką pustynię i dołączcie do Fremenów."]
 	quest.796F2F3377672667.title: "Droga Paula i Jessiki"
 	quest.7A9E5264B3593AC9.quest_desc: ["Święte ostrze wycięte z zęba Szej-huluda. Obnażone ostrze Fremenów musi zakosztować życia, nim wróci do pochwy."]

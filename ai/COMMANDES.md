@@ -27,7 +27,7 @@ export DUNE_RCON_PASSWORD='...'      # bash; in PowerShell: $env:DUNE_RCON_PASSW
 cd tools; PYTHONPATH=. python -X utf8 rcon.py "list" "save-all flush"
 ```
 
-`rcon.py` uses the `mcrcon` library and must read `DUNE_RCON_PASSWORD` [TO VERIFY: the source copy of `rcon.py` still hard-coded a password; check that the public version really reads the variable, and that `save_vehicles.py` does too]. Clean shutdown: `save-all flush` then `stop`.
+`rcon.py` uses the `mcrcon` library. It reads the password from `DUNE_RCON_PASSWORD`, as `save_vehicles.py` and `build_vehicles.py` do, and stops if the variable is not set. Clean shutdown: `save-all flush` then `stop`.
 
 ## Building the client mod
 

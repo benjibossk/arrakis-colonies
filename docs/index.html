@@ -3,133 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arrakis Colonies</title>
-<meta name="description" content="An unofficial cooperative Dune modpack for Minecraft 1.21.1: survive the desert, choose a faction and grow a colony with your friends.">
-<meta property="og:title" content="Arrakis Colonies">
-<meta property="og:description" content="Survive the desert, choose a faction and grow a colony with your friends. Unofficial Dune modpack for Minecraft 1.21.1.">
+<title>Arrakis Colonies - a Dune fan modpack for Minecraft</title>
+<meta name="description" content="Found a colony on Arrakis, swear to one of six Houses, build ships and travel seven worlds. An unofficial Dune fan modpack for Minecraft 1.21.1, in early beta.">
+<meta name="theme-color" content="#181414">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Arrakis Colonies - a Dune fan modpack for Minecraft">
+<meta property="og:description" content="Found a colony on Arrakis, swear to one of six Houses, build ships and travel seven worlds. An unofficial Dune fan modpack for Minecraft 1.21.1, in early beta.">
 <meta property="og:url" content="https://benjibossk.github.io/arrakis-colonies/">
 <meta property="og:image" content="https://benjibossk.github.io/arrakis-colonies/curseforge/img/header.jpg">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="curseforge/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700&family=Pixelify+Sans:wght@500;600&display=swap">
-<style>
-:root{color-scheme:light;--sky:#e4b383;--sand:#f3d9a8;--spice:#c4500f;--ink:#2a1610;--rock:#4a2115}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
-h1,h2,h3{font-family:"Pixelify Sans",Overpass,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(44px,8vw,88px)}
-h2{font-size:clamp(32px,4.4vw,50px)}
-h3{font-size:24px}
-p{margin:12px 0 0;max-width:62ch}
-a{color:inherit;text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.band{padding:clamp(40px,6vw,84px) max(5vw,18px)}
-.in{max-width:1240px;margin:auto}
-nav{display:flex;flex-wrap:wrap;gap:4px 22px;padding:10px max(5vw,18px);background:var(--ink);color:var(--sand)}
-nav a{padding:10px 0;font-weight:600;text-decoration:none}
-nav a:hover{text-decoration:underline}
-.hero{background:var(--sky)}
-.hero .band{padding-block:clamp(32px,4vw,60px) 12px;text-align:center}
-.hero p{margin-inline:auto;font-size:20px}
-.hero img{width:100%;height:clamp(300px,56vh,680px);object-fit:cover;object-position:50% 70%}
-.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.hero .go{justify-content:center}
-.go a{padding:12px 22px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
-.go a+a{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.go a:hover{background:var(--spice);color:#fff}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
-.two img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:18px}
-.spice{background:var(--spice);color:#fff}
-.rock{background:var(--rock);color:#fbe9cd}
-.houses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
-.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px;align-items:start}
-.kit h3{margin-top:14px}
-ul{margin:20px 0 0;padding-left:20px;max-width:70ch}
-li{margin-top:8px}
-footer{background:var(--ink);color:var(--sand);font-size:15px}
-footer p{max-width:90ch}
-@media(max-width:700px){.two,.houses,.kit{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="preload" href="fonts/arrakis-title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
 <body>
-<nav aria-label="Main">
-<a href="#desert">The desert</a><a href="#factions">Factions</a><a href="#gear">Gear</a><a href="#status">Status</a><a href="#join">Take part</a>
-</nav>
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="top" aria-label="Main"><div class="wrap">
+<a class="brand" href="./">ARRAKIS <b>COLONIES</b></a>
+<button class="menu btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<ul id="nav"><li><a href="#houses">Houses</a></li><li><a href="#worlds">Worlds</a></li><li><a href="#war">War</a></li><li><a href="#colonies">Colonies</a></li><li><a href="showcase.html">Showcase</a></li><li><a href="#progress">Progress</a></li><li><a href="#join">Take part</a></li></ul>
+</div></nav>
+<main id="main">
+<header class="hero"><div class="wrap"><div class="panel">
+<h1><span>ARRAKIS</span><span>COLONIES</span></h1><span class="relief"></span>
+<p class="lead">Found a colony, build, travel the worlds.</p>
+<div class="cloths" aria-hidden="true"><img src="img/ui/cloth-atreides.png" width="77" height="158" alt=""><img src="img/ui/cloth-harkonnen.png" width="77" height="158" alt=""><img src="img/ui/cloth-corrino.png" width="77" height="158" alt=""><img src="img/ui/cloth-smugglers.png" width="77" height="158" alt=""><img src="img/ui/cloth-bene.png" width="77" height="158" alt=""><img src="img/ui/cloth-fremen.png" width="77" height="158" alt=""></div>
+<p class="note">An unofficial Dune fan modpack for Minecraft. Early beta: there is no public download yet.</p>
+<div class="btns"><a class="btn main" href="showcase.html">See the showcase</a><a class="btn" href="https://discord.gg/n4HpGjGFJe">Discord</a><a class="btn" href="https://github.com/benjibossk/arrakis-colonies">GitHub</a></div>
+</div></div></header>
 
-<header class="hero">
-<div class="band">
-<h1>Arrakis Colonies</h1>
-<p>Crash in the deep desert, find water, swear an oath to a faction and grow a colony with your friends while the worms circle outside.</p>
-<div class="go"><a href="https://discord.gg/n4HpGjGFJe">Join the Discord</a><a href="https://github.com/benjibossk/arrakis-colonies">View on GitHub</a></div>
+<section class="band"><div class="wrap intro">
+<div class="panel"><h3>A survival game that becomes a colony</h3>
+<p>You arrive on Arrakis with a guide book, little water and a desert that listens to your steps. You find shade, then people, then spice.</p>
+<p>From there you choose: raise a town with MineColonies, serve one of six Houses, trade behind the Emperor's back, or build a ship and leave.</p>
+<p>The quest book has 21 chapters and 178 quests, with a story for each House, in 11 languages.</p>
+<p><a href="https://github.com/benjibossk/arrakis-colonies/blob/main/docs/PLAYER_GUIDE.md">Read the player guide</a></p></div>
+<div class="panel"><h3>How a game goes</h3><ol class="steps"><li>Survive the heat and the thirst</li><li>Found a colony</li><li>Gather spice</li><li>Pay the tribute and trade</li><li>Unlock new crafts</li><li>Defend what you built</li><li>Build your craft</li><li>Reach a new world</li><li>Play the story of your House</li><li>Come back to a larger colony</li></ol></div>
+</div></section>
+
+<section class="band bg-giedi" id="houses"><div class="wrap">
+<div class="head"><h2>Choose a House</h2><span class="relief"></span><p>Each one starts elsewhere, wants something else from the war and changes how you survive.</p></div>
+<div class="houses"><article class="house panel atreides"><img src="img/ui/cloth-atreides.png" width="77" height="158" alt="" loading="lazy"><div>
+<h3>Atreides</h3><div class="pips"><i class="on"></i><i></i><i></i><i></i><i></i><span>Easy</span></div>
+<p>Unite the desert behind the Duke.</p><p>Starts on Caladan.</p><p class="perk">The heat weighs a little less on you.</p></div></article>
+<article class="house panel harkonnen"><img src="img/ui/cloth-harkonnen.png" width="77" height="158" alt="" loading="lazy"><div>
+<h3>Harkonnen</h3><div class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><span>Normal</span></div>
+<p>Buy the throne with spice.</p><p>Starts on Giedi Prime.</p><p class="perk">Two more hearts, but heat and thirst come faster.</p></div></article>
+<article class="house panel corrino"><img src="img/ui/cloth-corrino.png" width="77" height="158" alt="" loading="lazy"><div>
+<h3>Corrino</h3><div class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><span>Normal</span></div>
+<p>No House outgrows the throne.</p><p>Starts on Kaitain.</p><p class="perk">Half the tribute, and a fine instead of soldiers if you miss it.</p></div></article>
+<article class="house panel smugglers"><img src="img/ui/cloth-smugglers.png" width="77" height="158" alt="" loading="lazy"><div>
+<h3>Smugglers</h3><div class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><span>Hard</span></div>
+<p>Own the trade the Guild does not see.</p><p>Starts on Arrakis.</p><p class="perk">Cheaper caravans and a lighter step on the sand.</p></div></article>
+<article class="house panel bene"><img src="img/ui/cloth-bene.png" width="77" height="158" alt="" loading="lazy"><div>
+<h3>Bene Gesserit</h3><div class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><span>Hard</span></div>
+<p>A sister beside every ruler.</p><p>Starts on Wallach IX.</p><p class="perk">Heat is easier to bear, with two hearts fewer.</p></div></article>
+<article class="house panel fremen"><img src="img/ui/cloth-fremen.png" width="77" height="158" alt="" loading="lazy"><div>
+<h3>Fremen</h3><div class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><span>Very hard</span></div>
+<p>Make Arrakis green.</p><p>Starts on Arrakis.</p><p class="perk">The desert spares you most. The tribute is higher and metal costs more.</p></div></article>
 </div>
-<img src="curseforge/img/colony.jpg" alt="A desert colony with blue domes, awnings and citizens in the street">
-</header>
-
-<main>
-<section class="band" id="desert"><div class="in two">
-<div><img src="curseforge/img/sandworm.jpg" alt="A giant sandworm bursting out of the sand" loading="lazy">
-<h2>Survive the open sand</h2>
-<p>Heat and thirst kill. Put on a stillsuit, carry water and look for shade. Sandworms hunt on the open sand: stay on the rock, or be quick.</p></div>
-<div><img src="curseforge/img/spice.jpg" alt="A player and a buggy in an orange spice field" loading="lazy">
-<h2>Harvest the spice</h2>
-<p>Drive out to a spice field, gather what you can and leave before something hears you. Trade it, or spend it on a Guild fare.</p></div>
+<div class="wide"><figure class="shot "><a class="z" href="img/ui/outfits.webp"><img src="img/ui/outfits.webp" width="1600" height="367" alt="Seven player outfits side by side, in full volume" loading="lazy"></a><figcaption>What the soldiers of a House wear, you can wear too.</figcaption></figure></div>
 </div></section>
 
-<section class="band rock" id="factions"><div class="in">
-<h2>Six factions, one oath</h2>
-<p>Swear your oath in the quest book. Reputation unlocks trades and gear. Each faction has its own people, armour, weapons, banners, camps and quest chapter.</p>
-<div class="houses">
-<img src="curseforge/img/house_at.jpg" alt="House Atreides: honour, duty and loyalty" loading="lazy">
-<img src="curseforge/img/house_hk.jpg" alt="House Harkonnen: industry, fear and profit" loading="lazy">
-<img src="curseforge/img/house_fr.jpg" alt="The Fremen: the desert is their home" loading="lazy">
-<img src="curseforge/img/house_co.jpg" alt="House Corrino: the throne and its soldiers" loading="lazy">
-<img src="curseforge/img/house_ct.jpg" alt="The Smugglers: everything has a price" loading="lazy">
-<img src="curseforge/img/house_bg.jpg" alt="Bene Gesserit: patience, plans and the voice" loading="lazy">
+<section class="band bg-arrakis" id="worlds"><div class="wrap">
+<div class="head"><h2>Seven worlds</h2><span class="relief"></span><p>Only the Spacing Guild crosses space, for solari or spice. Your own craft stay on the planet where they fly.</p></div>
+<div class="grid c3"><figure class="shot full crop"><a class="z" href="img/showcase/2026-12-24-four-landscapes-1.webp"><img src="img/showcase/2026-12-24-four-landscapes-1.webp" width="1600" height="900" alt="The open desert of Arrakis" loading="lazy"></a><figcaption><strong>Arrakis</strong><br>Where the spice is, and where everyone comes to take it</figcaption></figure><figure class="shot crop"><a class="z" href="img/showcase/2026-12-24-four-landscapes-2.webp"><img src="img/showcase/2026-12-24-four-landscapes-2-s.webp" width="640" height="360" alt="The green coast of Caladan" loading="lazy"></a><figcaption><strong>Caladan</strong><br>Sea, rain and the old home of the Atreides</figcaption></figure><figure class="shot crop"><a class="z" href="img/showcase/2026-12-24-four-landscapes-4.webp"><img src="img/showcase/2026-12-24-four-landscapes-4-s.webp" width="640" height="360" alt="The dark industrial ground of Giedi Prime" loading="lazy"></a><figcaption><strong>Giedi Prime</strong><br>Harkonnen industry and the arena</figcaption></figure><figure class="shot crop"><a class="z" href="img/showcase/2026-12-24-four-landscapes-5.webp"><img src="img/showcase/2026-12-24-four-landscapes-5-s.webp" width="640" height="360" alt="The gardens of Kaitain" loading="lazy"></a><figcaption><strong>Kaitain</strong><br>The Emperor's court and its banquets</figcaption></figure><figure class="shot crop"><a class="z" href="img/showcase/2026-12-24-wallach-domes-1.webp"><img src="img/showcase/2026-12-24-wallach-domes-1-s.webp" width="640" height="360" alt="The domes of the Bene Gesserit on Wallach IX" loading="lazy"></a><figcaption><strong>Wallach IX</strong><br>The school of the Bene Gesserit</figcaption></figure><figure class="shot crop"><a class="z" href="img/ui/salusa.webp"><img src="img/ui/salusa.webp" width="960" height="540" alt="The landscape of Salusa Secundus" loading="lazy"></a><figcaption><strong>Salusa Secundus</strong><br>The prison world of the Sardaukar</figcaption></figure><figure class="shot crop"><a class="z" href="img/showcase/2026-12-25-battle-of-enfeil-1.webp"><img src="img/showcase/2026-12-25-battle-of-enfeil-1-s.webp" width="640" height="360" alt="The battlefield of Enfeil" loading="lazy"></a><figcaption><strong>Enfeil</strong><br>A late battle, won so far by one player only</figcaption></figure></div>
+</div></section>
+
+<section class="band" id="worm"><div class="wrap">
+<div class="head"><h2>Shai-Hulud</h2><span class="relief"></span><p>Walk without rhythm. Vibrations draw the worms.</p></div>
+<div class="split flip"><figure class="shot "><a class="z" href="img/showcase/2026-12-24-shai-hulud-1.webp"><img src="img/showcase/2026-12-24-shai-hulud-1.webp" width="1600" height="720" alt="The four sizes, with player-sized figures" loading="lazy"></a><figcaption>The worm, rebuilt from scratch</figcaption></figure>
+<div class="panel"><h3>Four sizes, one appetite</h3><p>Worms come to steps, machines and harvesters. They attack what stands on the sand, not what flies above it.</p>
+<p>With maker hooks you can climb one and ride it standing.</p><p class="note">Still to be tested: shields on open sand, and several giant worms at once.</p></div></div>
+</div></section>
+
+<section class="band" id="ships"><div class="wrap">
+<div class="head"><h2>Ships and machines</h2><span class="relief"></span><p>A kit unfolds into a craft that flies or drives, then folds back into your bag.</p></div>
+<div class="split flip"><figure class="shot "><a class="z" href="img/showcase/2026-12-24-first-flight-2.webp"><img src="img/showcase/2026-12-24-first-flight-2.webp" width="1600" height="900" alt="The same flight from further away" loading="lazy"></a><figcaption>A walkable ship in flight</figcaption></figure><figure class="shot "><a class="z" href="img/showcase/2026-12-24-ornithopter-tails-1.webp"><img src="img/showcase/2026-12-24-ornithopter-tails-1.webp" width="1600" height="1350" alt="Scout, assault and transport ornithopters in game" loading="lazy"></a><figcaption>Scout, assault and transport ornithopters</figcaption></figure></div>
+<div class="gap"><figure class="shot "><a class="z" href="img/showcase/2026-12-24-eighteen-ships-1.webp"><img src="img/showcase/2026-12-24-eighteen-ships-1.webp" width="1600" height="1350" alt="The eighteen ships, side by side" loading="lazy"></a><figcaption>Eighteen models, from the ornithopter to the House frigates</figcaption></figure></div>
+<p class="center note">Carryall, harvester and crawler are in the pack too. Walking on the deck of a moving ship has only been checked with one player.</p>
+</div></section>
+
+<section class="band bg-arrakeen" id="war"><div class="wrap">
+<div class="head"><h2>War, trade and intrigue</h2><span class="relief"></span><p>Each in-game day your House gives an order. Obey it, or sell it to a rival.</p></div>
+<div class="split"><div class="panel"><h3>More than battles</h3>
+<p>The Emperor wants his tribute. CHOAM shares and Landsraad votes can be bought. Spice prices follow the war, and a board shows who holds the six worlds. Kanly has rules, and so do ritual duels.</p>
+<p>Watch for poison with a snooper, take smuggling contracts, and mind the Truthsayer when you lie. Officers can be taken alive, and Giedi Prime has an arena.</p></div>
+<figure class="shot "><a class="z" href="img/showcase/2026-12-23-war-of-the-houses-1.webp"><img src="img/showcase/2026-12-23-war-of-the-houses-1.webp" width="1600" height="900" alt="Atreides troops inside a Harkonnen colony" loading="lazy"></a><figcaption>The war of the Houses</figcaption></figure></div>
+<div class="grid c3 gap"><figure class="shot crop"><a class="z" href="img/showcase/2026-12-22-sardaukar-ranks-2.webp"><img src="img/showcase/2026-12-22-sardaukar-ranks-2-s.webp" width="640" height="360" alt="Sardaukar under the Corrino banner" loading="lazy"></a><figcaption>The Sardaukar of the Emperor</figcaption></figure><figure class="shot crop"><a class="z" href="img/showcase/2026-12-22-carthag-1.webp"><img src="img/showcase/2026-12-22-carthag-1-s.webp" width="640" height="360" alt="The walls of Carthag" loading="lazy"></a><figcaption>Carthag, the Harkonnen city</figcaption></figure><figure class="shot crop"><a class="z" href="img/showcase/2026-12-23-war-of-the-houses-2.webp"><img src="img/showcase/2026-12-23-war-of-the-houses-2-s.webp" width="640" height="360" alt="A Harkonnen patrol" loading="lazy"></a><figcaption>A Harkonnen patrol</figcaption></figure></div>
+<div class="panel gap"><h3>Late in the game</h3><p>Make Arrakis green, use the family atomics, live through the night Arrakeen falls, drink the water of life, face the Jihad and the Tleilaxu, and fight for Enfeil.</p></div>
+</div></section>
+
+<section class="band bg-wallach" id="colonies"><div class="wrap">
+<div class="head"><h2>Colonies in eight styles</h2><span class="relief"></span><p>Your builders raise the plans of your House. The Arrakeen of Emperor Paul is for the end of the game.</p></div>
+<div class="grid c4"><figure class="shot crop"><a class="z" href="img/showcase/2026-12-23-style-atreides-1.webp"><img src="img/showcase/2026-12-23-style-atreides-1-s.webp" width="640" height="360" alt="Colony buildings in the style: Atreides of Arrakis" loading="lazy"></a><figcaption>Atreides of Arrakis</figcaption></figure><figure class="shot crop"><a class="z" href="img/showcase/2026-12-23-style-caladan-3.webp"><img src="img/showcase/2026-12-23-style-caladan-3-s.webp" width="640" height="360" alt="Colony buildings in the style: Atreides of Caladan" loading="lazy"></a><figcaption>Atreides of Caladan</figcaption></figure><figure class="shot crop"><a class="z" href="img/showcase/2026-12-23-style-harkonnen-3.webp"><img src="img/showcase/2026-12-23-style-harkonnen-3-s.webp" width="640" height="360" alt="Colony buildings in the style: Harkonnen" loading="lazy"></a><figcaption>Harkonnen</figcaption></figure><figure class="shot crop"><a class="z" href="img/showcase/2026-12-23-style-corrino-3.webp"><img src="img/showcase/2026-12-23-style-corrino-3-s.webp" width="640" height="360" alt="Colony buildings in the style: Corrino" loading="lazy"></a><figcaption>Corrino</figcaption></figure><figure class="shot crop"><a class="z" href="img/showcase/2026-12-23-style-fremen-3.webp"><img src="img/showcase/2026-12-23-style-fremen-3-s.webp" width="640" height="360" alt="Colony buildings in the style: Fremen sietch" loading="lazy"></a><figcaption>Fremen sietch</figcaption></figure><figure class="shot crop"><a class="z" href="img/showcase/2026-12-23-style-smugglers-3.webp"><img src="img/showcase/2026-12-23-style-smugglers-3-s.webp" width="640" height="360" alt="Colony buildings in the style: Smugglers&#x27; canyon" loading="lazy"></a><figcaption>Smugglers' canyon</figcaption></figure><figure class="shot crop"><a class="z" href="img/showcase/2026-12-23-style-bene-gesserit-3.webp"><img src="img/showcase/2026-12-23-style-bene-gesserit-3-s.webp" width="640" height="360" alt="Colony buildings in the style: Bene Gesserit" loading="lazy"></a><figcaption>Bene Gesserit</figcaption></figure><figure class="shot crop"><a class="z" href="img/showcase/2026-12-23-style-emperor-paul-1.webp"><img src="img/showcase/2026-12-23-style-emperor-paul-1-s.webp" width="640" height="360" alt="Colony buildings in the style: Arrakeen of Emperor Paul" loading="lazy"></a><figcaption>Arrakeen of Emperor Paul</figcaption></figure></div>
+</div></section>
+
+<section class="band" id="latest"><div class="wrap">
+<div class="head"><h2>Latest from the showcase</h2><span class="relief"></span><p>What we posted most recently. The full showcase has 68 entries and 190 pictures.</p></div>
+<div class="grid c3"><article class="panel card"><a href="showcase.html#carryall-lift"><img src="img/showcase/2026-12-25-carryall-lift-1-s.webp" width="640" height="360" alt="A carryall in flight with a harvester hooked under it" loading="lazy"><h3>The carryall lifts the harvester</h3><time datetime="2026-12-25">December 25, 2026</time></a></article>
+<article class="panel card"><a href="showcase.html#great-schools"><img src="img/showcase/2026-12-25-great-schools-1-s.webp" width="640" height="360" alt="The Reverend Mother offers to take a pupil, with the fee and the ability" loading="lazy"><h3>Four great schools, by choice</h3><time datetime="2026-12-25">December 25, 2026</time></a></article>
+<article class="panel card"><a href="showcase.html#worlds-and-enfeil"><img src="img/showcase/2026-12-25-worlds-and-enfeil-1-s.webp" width="640" height="360" alt="A message about who holds each land of Arrakis, at the top right, in front of the Imperial Planetologist" loading="lazy"><h3>A board of the six worlds, and the way to Enfeil</h3><time datetime="2026-12-25">December 25, 2026</time></a></article>
+<article class="panel card"><a href="showcase.html#npcs-in-relief"><img src="img/showcase/2026-12-25-npcs-in-relief-1-s.webp" width="640" height="256" alt="Renders of four NPC models, not a screenshot: a merchant in red, the Mentat Master from the front and from behind, and an official in grey" loading="lazy"><h3>Merchants and masters in relief</h3><time datetime="2026-12-25">December 25, 2026</time></a></article>
+<article class="panel card"><a href="showcase.html#harvest-patrols"><img src="img/showcase/2026-12-25-harvest-patrols-1-s.webp" width="640" height="335" alt="A harvester on the sand of Arrakis, seen from above" loading="lazy"><h3>Harvest patrols closer to the players</h3><time datetime="2026-12-25">December 25, 2026</time></a></article>
+<article class="panel card"><a href="showcase.html#heighliner"><img src="img/showcase/2026-12-25-heighliner-1-s.webp" width="640" height="360" alt="Arrakis seen from the hold of the Heighliner" loading="lazy"><h3>Aboard the Heighliner, and the Tleilaxu</h3><time datetime="2026-12-25">December 25, 2026</time></a></article>
+</div>
+<p class="center"><a class="btn main" href="showcase.html">See the showcase</a></p>
+</div></section>
+
+<section class="band" id="progress"><div class="wrap">
+<div class="head"><h2>Where the project stands</h2><span class="relief"></span><p>Early beta for Minecraft 1.21.1 with NeoForge. Plan for about 8 GB of memory.</p></div>
+<div class="status">
+<div class="panel atreides"><h3>In the pack</h3><ul><li>Six Houses, seven worlds, eight colony styles</li><li>Worms, ships and machines from our own mods</li><li>Tribute, House war, trade and duels</li><li>21 quest chapters and the late game</li><li>A carryall that lifts a harvester, four great schools, spice prices that follow the war</li></ul></div>
+<div class="panel corrino"><h3>In the pack, lightly tested</h3><ul><li>Checked by hand by one person, and with four simulated players</li><li>No session with two real players yet</li><li>Gamepad support never tried with a real gamepad</li><li>Enfeil and walking on moving ships: one player only</li><li>Carryall delivery to a far port: not tested</li></ul></div>
+<div class="panel fremen"><h3>In progress</h3><ul><li>Minimap and bottom bar</li><li>The approach of the worm</li><li>House ships</li><li>Raider heads</li><li>The voice of Farok</li></ul></div>
+<div class="panel harkonnen"><h3>Not done</h3><ul><li>An approved CurseForge release: today the pack can only be built from source</li><li>Balanced quest costs and pace</li><li>Translations read by native speakers</li><li>Art by real artists</li></ul></div>
 </div></div></section>
 
-<section class="band" id="gear"><div class="in">
-<h2>Arm up, ride out, take off</h2>
-<p>Pay the Guild in Solari or spice to visit Caladan, Giedi Prime and Kaitain. Ships you build with Create Aeronautics fly within a planet; only the Guild travels between worlds.</p>
-<div class="kit">
-<div><img src="curseforge/img/gear.jpg" alt="Weapons and armour of the six factions" loading="lazy"><h3>Weapons and armour</h3></div>
-<div><img src="curseforge/img/ships.jpg" alt="Faction ships: Spacing Guild, Atreides, Harkonnen, Corrino and Smugglers" loading="lazy"><h3>Faction ships</h3></div>
-<div><img src="curseforge/img/vehicles.jpg" alt="Vehicles: sandbike, dune buggy and ornithopter" loading="lazy"><h3>Sandbike, buggy, ornithopter</h3></div>
+<section class="band" id="join"><div class="wrap">
+<div class="head"><h2>Take part</h2><span class="relief"></span><p>Say what you like to make and we will find you a task. No GitHub experience needed.</p></div>
+<div class="grid c2">
+<div class="panel"><h3>Help build it</h3><p>We are looking above all for real artists, designers and mappers. Much of the art is made with AI tools for now, and we want to replace it.</p><p>Modellers, builders, testers, writers, translators and developers are welcome too.</p>
+<div class="btns"><a class="btn main" href="https://discord.gg/n4HpGjGFJe">Join the Discord</a><a class="btn" href="https://github.com/benjibossk/arrakis-colonies/blob/main/CONTRIBUTING.md">How to contribute</a><a class="btn" href="https://github.com/benjibossk/arrakis-colonies/issues">Open tasks</a></div></div>
+<div class="panel"><h3>Follow and talk</h3><p>News and pictures come out on Discord first. Ideas and questions can also go in the GitHub discussions, and all the source is on GitHub.</p><p>Our code is under GPL-3.0 and our own assets under CC BY-SA 4.0.</p>
+<div class="btns"><a class="btn" href="https://github.com/benjibossk/arrakis-colonies/discussions">Discussions</a><a class="btn" href="https://github.com/benjibossk/arrakis-colonies">GitHub</a></div></div>
 </div></div></section>
-
-<section class="band spice" id="status"><div class="in two">
-<div><h2>Not released yet</h2>
-<p>Version 0.1.0 will be a first public beta on CurseForge. The release date will be announced on Discord.</p>
-<p>You will need Minecraft 1.21.1 through the CurseForge App, and 8 GB of memory for the pack.</p></div>
-<div><h3>What to expect from the beta</h3>
-<ul>
-<li>House Harkonnen is the most detailed faction. The others still need polish.</li>
-<li>The other planets have terrain, a port and local dangers, but few buildings.</li>
-<li>The quest book is in 11 languages. The translations need review by native speakers.</li>
-<li>Ship flight has not been fully tested in survival yet.</li>
-<li>Performance with many players has not been measured.</li>
-</ul></div>
-</div></section>
-
-<section class="band" id="join"><div class="in two">
-<div><h2>Help build it</h2>
-<p>We are looking for builders, mappers, artists, translators and testers. Pick an open task, or show us what you made.</p>
-<div class="go"><a href="https://github.com/benjibossk/arrakis-colonies/issues">Open tasks</a><a href="https://github.com/benjibossk/arrakis-colonies/blob/main/CONTRIBUTING.md">How to contribute</a></div></div>
-<div><h2>Talk to us</h2>
-<p>Ask a question, suggest an idea or share a build in the GitHub discussions. For a quick answer, use Discord.</p>
-<div class="go"><a href="https://github.com/benjibossk/arrakis-colonies/discussions">Discussions</a><a href="https://discord.gg/n4HpGjGFJe">Discord</a></div></div>
-</div></section>
 </main>
-
-<footer class="band"><div class="in">
+<footer><div class="wrap">
 <p><strong>Unofficial fan project.</strong> Not affiliated with, endorsed by or sponsored by Herbert Properties, Legendary Entertainment or any other rights holder of Dune.</p>
 <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
-<p>The pack is built on the work of many mod authors, including DuneCraft, MineColonies and Create. See the <a href="https://github.com/benjibossk/arrakis-colonies/blob/main/pack/licenses/THIRD-PARTY.txt">full credits and licences</a>.</p>
+<p>The pack is built on the work of many mod authors, including DuneCraft, MineColonies and Create. See the <a href="https://github.com/benjibossk/arrakis-colonies/blob/main/pack/licenses/THIRD-PARTY.txt">full credits and licences</a>. Body font: Jersey 20, under the <a href="fonts/OFL-Jersey20.txt">SIL Open Font License</a>.</p>
 </div></footer>
+<dialog id="box" aria-label="Enlarged picture">
+<div class="bar"><span><button class="btn prev" type="button">Previous</button> <button class="btn next" type="button">Next</button></span><button class="btn close" type="button">Close</button></div>
+<div class="pic"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></div>
+<p></p>
+</dialog>
 </body>
 </html>

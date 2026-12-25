@@ -199,7 +199,7 @@ final class Messages {
         Entry entry = card.entry;
         List<FormattedCharSequence> lines = font.split(entry.text(), w - 34);
         boolean asks = !entry.answers().isEmpty() && entry == question;
-        int room = Math.max(1, Math.min(6, (floor - y - (asks ? 34 : 24)) / 10));
+        int room = Math.max(1, Math.min(9, (floor - y - (asks ? 34 : 24)) / 10));
         boolean cut = lines.size() > room;
         int shown = Math.min(lines.size(), room);
         int h = 22 + shown * 10 + (asks ? 11 : 0);

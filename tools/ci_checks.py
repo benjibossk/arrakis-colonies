@@ -7,6 +7,7 @@ The base ref limits the commit checks to the commits of the branch.
 import hashlib
 import json
 import os
+import pathlib
 import re
 import subprocess
 import sys
@@ -95,6 +96,32 @@ def check_commits(base):
     return errors
 
 
+def check_npc_relief():
+    """Owner's rule: every NPC wears relief clothes. A preset or a summoned villager needs a marker "dune:<house>/<job>" with its outfit."""
+    errors = []
+    relief = pathlib.Path(ROOT) / 'mods-src/dune-pillards/src/main/resources/assets/dune_pillards/relief'
+    skins = pathlib.Path(ROOT) / 'server/kubejs/assets/minecolonies/textures/entity/citizen'
+    for path in sorted((pathlib.Path(ROOT) / 'server/kubejs/data').glob('*/easy_npc/preset/**/*.npc.snbt')):
+        found = re.search(r'"insertion":"dune:pnj/([a-z]+)"', path.read_text(encoding='utf-8'))
+        if not found:
+            errors.append('%s: flat NPC, no "insertion":"dune:pnj/<job>" in its name' % path.name)
+        elif not (relief / ('pn_%s.json' % found[1])).exists() or not (skins / 'pnj' / (found[1] + 'male1.png')).exists():
+            errors.append('%s: no relief outfit "%s", draw it in tools/pnj_dune.py' % (path.name, found[1]))
+    for path in sorted((pathlib.Path(ROOT) / 'server/kubejs/server_scripts').glob('**/*.js')):
+        text = path.read_text(encoding='utf-8')
+        for found in re.finditer(r'summon (?:minecraft:)?(?:villager|wandering_trader)\b', text):
+            # the command only, up to the next one: a marker in its name, or a name object that receives one
+            command = text[found.end():found.end() + 600].split('summon ')[0]
+            name = re.search(r'JSON\.stringify\((\w+)\)', command)
+            if not re.search(r'"insertion":"dune:', command) and not (name and re.search(name[1] + r'\.insertion = [`\'"]dune:', text)):
+                errors.append('%s:%d: villager without a "dune:<house>/<job>" insertion, it would look flat'
+                              % (path.name, text.count('\n', 0, found.start()) + 1))
+        for house, job in re.findall(r'"insertion":"dune:([a-z]+)/([a-z]+)"', text):
+            if not list((skins / house).glob(job + 'male1*.png')):
+                errors.append('%s: unknown outfit dune:%s/%s' % (path.name, house, job))
+    return errors
+
+
 def run(*command):
     result = subprocess.run(command, cwd=ROOT)
     return [] if result.returncode == 0 else ['%s failed' % ' '.join(command[1:])]
@@ -114,6 +141,7 @@ def main():
     errors += check_pack_index()
     errors += check_web_server()
     errors += check_duel_damage()
+    errors += check_npc_relief()
     errors += check_commits(base)
     for error in errors:
         print('FAIL: ' + error)

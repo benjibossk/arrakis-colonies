@@ -32,7 +32,11 @@ final class TalkScreen extends Screen {
     }
 
     private int columns() {
-        return entry.answers().size() > 4 && x1 - left > 260 ? 2 : 1;
+        if (entry.answers().size() <= 4 || x1 - left <= 260) {
+            return 1;
+        }
+        int room = (x1 - left - 18) / 2 - 26; // a label is never cut to make two columns
+        return entry.answers().stream().allMatch(a -> font.width(a.label()) <= room) ? 2 : 1;
     }
 
     @Override

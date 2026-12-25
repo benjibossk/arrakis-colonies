@@ -139,6 +139,35 @@
   "Messing",
   "Schaltet fortgeschrittene Automatisierung frei."
  ],
+ "c025": "Die erste Kolonie",
+ "c025/camp": [
+  "Versorgungscamp",
+  "Fünf Truhen ergeben ein Versorgungscamp. Benutzt es auf flachem, festem Fels, weit weg vom offenen Sand, und wählt den Stil eures Hauses. Das Fass neben dem Heu enthält ein Rathaus, ein Bauwerkzeug und die ersten Vorräte."
+ ],
+ "c025/hall": [
+  "Die Kolonie gründen",
+  "Setzt das Rathaus mit dem Bauwerkzeug im Stil eures Hauses und benutzt dann den Block, um die Kolonie zu gründen. Die ersten vier Siedler kommen von selbst. Das Land ringsum gehört nun euch."
+ ],
+ "c025/builder": [
+  "Der erste Baumeister",
+  "Stellt eine Bauhütte her und setzt sie in die Nähe des Rathauses. Öffnet den Block und gebt den Bau in Auftrag: Zuerst entsteht die Bauhütte selbst. Bringt, was verlangt wird."
+ ],
+ "c025/homes": [
+  "Ein Dach für jeden",
+  "Siedler ohne Bett werden verbittert. Lasst ein Wohnhaus bauen, dann weitere: Neue Siedler kommen nur, wenn Platz ist."
+ ],
+ "c025/food": [
+  "Nahrung und Wasser",
+  "Lasst einen Speisesaal bauen und haltet ihn gefüllt, sonst verhungern eure Siedler. Stellt eine Windfalle daneben: Ohne Wasser hält keine Kolonie durch."
+ ],
+ "c025/guard": [
+  "Jemand hält Wache",
+  "Plünderer finden am Ende jede Kolonie. Lasst einen Wachturm bauen und gebt der Wache Waffe und Rüstung."
+ ],
+ "c025/town": [
+  "Eine richtige Stadt",
+  "Lasst die Bauhütte und dann das Rathaus auf Stufe 2 ausbauen. Die Wüste trägt nun euren Namen."
+ ],
  "c03": "Stahl und Plasstahl",
  "c03/iron": [
   "Gesammeltes Eisen",
@@ -491,7 +520,7 @@
  ],
  "c07/d_boss": [
   "Eine Nacht im Freien",
-  "Verbringt eine ganze Nacht gemeinsam in der tiefen Wüste, ohne Mauern. Hakt dies im Morgengrauen ab, falls alle noch leben."
+  "Verbringt eine ganze Nacht gemeinsam in der tiefen Wüste, ohne Mauern. Die Quest endet im Morgengrauen von selbst, wenn alle Teammitglieder, die online sind, wach und lebend draußen geblieben sind."
  ],
  "c07/d_relic": [
   "Die Toten sind Wasser",

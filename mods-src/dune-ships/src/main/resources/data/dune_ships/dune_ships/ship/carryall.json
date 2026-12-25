@@ -8,5 +8,6 @@
   "descend": 3.5,
   "turn": 20.0,
   "tank": 72000,
-  "burn": 2.0
+  "burn": 2.0,
+  "hook": true
 }

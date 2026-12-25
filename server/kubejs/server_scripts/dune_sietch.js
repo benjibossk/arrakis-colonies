@@ -28,7 +28,7 @@ function sietchStaff(server, p) {
   put('fremen_naib', chief)
   guards.forEach((m, i) => {
     if (i < 2) put(i ? 'water_seller' : 'worm_master', m)
-    else server.runCommandSilent(`execute in ${dim} positioned ${m.x} ${m.y} ${m.z} run ${FREM('{"translate":"dune.faction.fremen","color":"gold"}', 'leatherworker')}`)
+    else server.runCommandSilent(`execute in ${dim} positioned ${m.x} ${m.y} ${m.z} run ${FREM('leatherworker')}`)
     m.discard()
   })
   chief.discard()

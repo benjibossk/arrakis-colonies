@@ -139,6 +139,35 @@
   "Ottone",
   "Sblocca l'automazione avanzata."
  ],
+ "c025": "La prima colonia",
+ "c025/camp": [
+  "Campo di approvvigionamento",
+  "Cinque casse formano un campo di approvvigionamento. Usalo su roccia piana e solida, lontano dalla sabbia aperta, e scegli lo stile della tua Casata. Il barile accanto al fieno contiene un municipio, uno strumento di costruzione e le prime provviste."
+ ],
+ "c025/hall": [
+  "Fondare la colonia",
+  "Posa il municipio con lo strumento di costruzione, nello stile della tua Casata, poi usa il blocco per fondare la colonia. I primi quattro coloni arrivano da soli. Il terreno intorno ora è tuo."
+ ],
+ "c025/builder": [
+  "Il primo costruttore",
+  "Fabbrica una capanna del muratore e posala vicino al municipio. Apri il blocco e ordina la costruzione: il muratore innalza prima la propria capanna. Porta ciò che chiede."
+ ],
+ "c025/homes": [
+  "Un tetto per ciascuno",
+  "Un colono senza letto si amareggia. Fai costruire una residenza, poi altre: nuovi coloni arrivano solo se c'è posto."
+ ],
+ "c025/food": [
+  "Cibo e acqua",
+  "Fai costruire una sala da pranzo (Dining Hall) e tienila rifornita, o i tuoi coloni moriranno di fame. Metti accanto una trappola del vento: una colonia senz'acqua non dura."
+ ],
+ "c025/guard": [
+  "Qualcuno di guardia",
+  "Prima o poi i razziatori trovano ogni colonia. Fai costruire una torre di guardia e dai alla guardia un'arma e un'armatura."
+ ],
+ "c025/town": [
+  "Una vera città",
+  "Fai portare al livello 2 la capanna del muratore, poi il municipio. Il deserto ora porta il tuo nome."
+ ],
  "c03": "Acciaio e plasteel",
  "c03/iron": [
   "Ferro di recupero",
@@ -491,7 +520,7 @@
  ],
  "c07/d_boss": [
   "Una notte allo scoperto",
-  "Passate insieme un'intera notte nel deserto profondo, senza mura. Spuntate all'alba, se siete ancora tutti vivi."
+  "Passate insieme un'intera notte nel deserto profondo, senza mura. La missione si completa da sola all'alba, se tutta la squadra connessa è rimasta fuori, sveglia e viva."
  ],
  "c07/d_relic": [
   "I morti sono acqua",

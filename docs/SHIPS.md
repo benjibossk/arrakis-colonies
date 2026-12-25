@@ -90,7 +90,7 @@ Cards: #39 (planet travel), #41 (ship designs for each House).
 | Ornithopter, scout | 2 | no, seated | pilot, spotter |
 | Ornithopter, assault | 4 | no, seated | pilot, gunner, two passengers |
 | Ornithopter, transport | 8 | no, seated | pilot and seven passengers, the 2021 film rescue once the shields are dropped |
-| Carryall | 6 stations | yes | about 40 x 12 x 30 blocks, lifts the harvester |
+| Carryall | 6 stations | yes | about 40 x 12 x 30 blocks, lifts the patrol harvester (key U) and flies it to the spaceport |
 | Harvester | 5 | to be tested | the 27 x 21 x 53 structure of the pack |
 | House frigate | 5 to 10 | yes, and a base once landed | 40 to 80 blocks, one design per House |
 | Guild heighliner | a place to visit | yes | a structure or an interior of its own, never a flying ship |
