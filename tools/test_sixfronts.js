@@ -12,6 +12,16 @@ const S = ctx.api
 const plain = x => JSON.parse(JSON.stringify(x))
 const HOUSES = ['atreides', 'harkonnen', 'corrino', 'fremen', 'smugglers']
 
+// ---------- the room on the planet: the soldiers of a council fight are counted like the others ----------
+{
+  const src = read('dune_sixfronts.js'), from = src.indexOf('function sixLook(s)'), body = src.slice(from, src.indexOf('\n}', from) + 2)
+  const men = [['dune_front', 'now', 'dune_front_theirs'], ['dune_battle'], ['dop'], ['dune_field'], ['drd'], ['dco'], ['dco'], ['someone']]
+  const list = men.map(t => ({ isAlive: () => true, getTags: () => ({ isEmpty: () => !t.length, contains: k => t.includes(k) }) }))
+  const world = vm.createContext({ FRONT_SESSION: 'now', frontLevel: () => ({ getEntities: () => list }) })
+  const all = vm.runInContext(body + ';sixLook(null)', world)
+  assert.strictEqual(all.live, 7, 'every fighter of the war takes room, those of a council too')
+  assert.strictEqual(all.theirs.length, 1)
+}
 // ---------- the choice comes from the war ----------
 // An operation of one aim, on a war that has just begun
 function open(aim, n, diff, day) {

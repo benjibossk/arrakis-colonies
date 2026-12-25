@@ -192,9 +192,11 @@ assert.deepStrictEqual(missing, [], 'missing texts')
 
 // ---------- the game file against a false desert ----------
 function desert() {
-  const W = { ents: [], later: [], seconds: 0, cmds: [], told: [], free: true, saved: [], sweeps: 0, tick: 13, players: [], store: {}, on: {}, paid: [], reps: [], plans: 0 }
+  const W = { chests: [], ents: [], later: [], seconds: 0, cmds: [], told: [], free: true, saved: [], sweeps: 0, tick: 13, players: [], store: {}, on: {}, paid: [], reps: [], plans: 0 }
   const text = k => ({ k: k, color() { return this } })
-  const lvl = { isLoaded: () => true, getHeight: () => 71, getBlock: () => ({ id: 'minecraft:sand' }), getEntities: () => { W.sweeps++; return W.ents } }
+  const lvl = { isLoaded: () => true, getHeight: () => 71, getBlock: () => ({ id: 'minecraft:sand' }),
+    getChunkSource: () => ({ getChunkNow: (cx, cz) => ({ getBlockEntities: () => ({ forEach: f => W.chests.filter(c => c.at[0] >> 4 == cx && c.at[2] >> 4 == cz)
+      .forEach(c => f({ getX: () => c.at[0], getY: () => c.at[1], getZ: () => c.at[2] }, { isEmpty: () => !c.full })) }) }) }), getEntities: () => { W.sweeps++; return W.ents } }
   W.s = { getLevel: () => lvl, getTickCount: () => W.tick, runCommandSilent: c => { W.cmds.push(c) }, tell: () => {}, scheduleInTicks: (n, fn) => { W.later.push(fn) },
     persistentData: { getString: k => W.store[k] || '', putString: (k, v) => { W.store[k] = v }, getInt: () => 0 },
     getStructureManager: () => ({ getOrCreate: () => ({ fillFromWorld: (l, a, b) => W.saved.push([a, b]) }), save: () => true }) }
@@ -204,8 +206,8 @@ function desert() {
     CampHeightmap: {}, joueurs: () => W.players, playerNamed: (s, n) => W.players.filter(p => p.username == n)[0] || null, greenFree: () => W.free, deepNatural: () => true, TR: text, TO: text, TJ: k => k,
     frontPlayerCount: () => 2, difficultyName: () => 'standard', soundAt() {}, dvButton: text, dvTellraw() {}, frontGive: (s, p, n) => W.paid.push([p.username, n]), addReps: (p, m) => W.reps.push(m), planGift: () => { W.plans++ }, opsTime: String, opsWhere: text }
   vm.createContext(g)
-  vm.runInContext(read('dune_ops_engine.js') + read('dune_raid_engine.js') + read('dune_raid_more.js') + game + `
-this.f = { drdBuild, drdRestore, drdSecondTick, drdLoad, drdMem, drdStartCmd, drdStopCmd, drdSayCmd, drdSetAim, drdLook, drdScout, drdOperator, drdFree, drdEnd,
+  vm.runInContext(read('dune_ops_engine.js') + read('dune_raid_engine.js') + read('dune_raid_more.js') + read('dune_dig_fields.js').match(/function dffHeld\([^]*?\n}/)[0] + game + `
+this.f = { drdBuild, drdRestore, drdSecondTick, drdLoad, drdMem, drdStartCmd, drdStopCmd, drdSayCmd, drdSetAim, drdLook, drdScout, drdOperator, drdFree, drdFits, drdEnd,
   restart: () => { drdRun = null; drdForget() } }`, g)
   W.f = g.f
   W.player = name => { const p = { username: name, uuid: name, x: 0, y: 72, z: 0, level: { dimension: 'dune:arrakis' }, isAlive: () => true, isSpectator: () => false,
@@ -242,6 +244,20 @@ const site = () => ({ x: 0, y: 70, z: 0, n: 1 })
   W.sweeps = 0
   for (W.tick = 13; W.tick < 413; W.tick += 20) W.f.drdSecondTick(W.s)
   assert.strictEqual(W.sweeps, 2)
+}
+{
+  // somebody's goods in a fort nobody claimed: neither the next raid nor the ground given back is written over them
+  const W = desert(), data = W.f.drdLoad(W.s), p = W.player('ana')
+  data.com = A.drdCommander(5)
+  const again = () => { data.site = Object.assign(site(), { saved: true }); data.run = A.drdStart('orders', 1, 1, 'standard', 4, null); W.cmds.length = 0; W.f.drdSecondTick(W.s) }
+  W.chests = [{ at: [6, 71, 6], full: true }]; again()
+  assert(!data.run && !data.site && !W.cmds.some(c => / place | fill /.test(c)), 'a full chest in the fort is kept')
+  data.old = [site()]; p.x = 300; W.f.drdRestore(W.s, data)
+  assert(!data.old.length && !W.cmds.some(c => / place /.test(c)), 'and stays when the ground is given back')
+  assert(!W.f.drdFits(W.s, 'bunker', 0, 0), 'no new fort over a small camp')
+  W.chests = [{ at: [6, 71, 6], full: false }, { at: [60, 71, 6], full: true }]; p.x = 0
+  assert(W.f.drdFits(W.s, 'bunker', 0, 0)); again()
+  assert(data.run && data.run.built, 'the empty chests of the fort and those of a neighbour change nothing')
 }
 {
   // the bearer of the copy is gone for good: the others copy it again
@@ -349,7 +365,7 @@ function troops(W) {
     if (!m) return
     const tags = new Set(m[5].split(',').map(x => x.replace(/"/g, ''))), id = 'e' + W.cmds.length
     const en = { type: m[1], x: Number(m[2]), y: Number(m[3]), z: Number(m[4]), order: 'hold', yaw: 0, server: W.s,
-      getTags: () => ({ contains: x => tags.has(x), forEach: fn => tags.forEach(x => fn(x)) }), removeTag: x => tags.delete(x), isAlive: () => W.ents.includes(en),
+      getTags: () => ({ contains: x => tags.has(x), forEach: fn => tags.forEach(x => fn(x)) }), removeTag: x => tags.delete(x), addTag: x => tags.add(x), isAlive: () => W.ents.includes(en),
       getStringUUID: () => id, goalSelector: { removeAllGoals() {} }, hasLineOfSight: () => false, getYHeadRot: () => en.yaw, setYRot(y) { en.yaw = y }, setYHeadRot() {}, setYBodyRot() {},
       frontOrder(o, x, y, z) { en.order = o }, frontOrderName: () => en.order, setTarget() {}, getTarget: () => null, setGlowing(b) { en.glow = b }, setInvulnerable(b) { en.safe = b },
       discard() { W.ents = W.ents.filter(x => x != en) }, kill() { W.fire('death', { entity: en, source: { actual: W.players[0] }, server: W.s }, 0); en.discard() }, teleportTo(x, y, z) { Object.assign(en, { x, y, z }) },
@@ -477,6 +493,16 @@ A.DRD_ROUND.forEach(place => A.DRD_PLACES[place].aims.forEach(aim => {
 {
   let T = begin('fort', 'capture'); T.W.find('officer').kill()
   assert(!T.data.run, 'no officer, no capture')
+  // struck from behind without a sound he dies by kill(), which names no killer: it is still the raider's doing
+  T = begin('fort', 'capture')
+  {
+    const en = T.W.find('officer'), blow = Object.assign(T.ana, { x: en.x, y: en.y, z: en.z - 1, crouch: true })
+    en.yaw = 0
+    en.kill = () => { T.W.fire('death', { entity: en, source: { actual: null }, server: T.W.s }, 0); en.discard() }
+    const hit = T.W.fire('beforeHurt', { entity: en, source: { actual: blow, immediate: blow }, server: T.W.s })
+    assert(hit.cancelled, 'a silent blow'); T.W.flush()
+    assert(!T.data.run && JSON.parse(T.W.store.dune_raid_history)[0].won === false, 'the overseer killed in silence loses the capture too')
+  }
   T = begin('tower', 'free'); T.W.find('officer').kill(); assert(T.data.run.key)
   // a wrong hatch leaves a trace, the right one still opens
   T = begin('bunker', 'steal'); win(T); assert(T.W.cmds.some(c => /minecraft:slowness/.test(c)), 'the load weighs')

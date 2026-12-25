@@ -37,10 +37,12 @@ const drdGround = (s, x, z) => Number(s.getLevel(DRD_DIM).getHeight(CampHeightma
 const drdTag = data => 'drr' + data.run.num
 
 // ---------- the place ----------
-// Open flat ground, natural, outside every colony and claim: looked at every 18 blocks at most, 8 blocks around too
+// Open flat ground, natural, without anybody's goods, outside every colony and claim: looked at every 18 blocks at most, 8 blocks around too
 const drdSteps = len => { const n = Math.ceil((len + 15) / 18); return Array.from({ length: n + 1 }, (x, i) => Math.round(-8 + (len + 15) * i / n)) }
 const drdFree = (s, site) => drdSteps(drdPlaceOf(site).size[0]).every(dx => drdSteps(drdPlaceOf(site).size[2])
   .every(dz => greenFree(s.getLevel(DRD_DIM), site.x + dx, site.z + dz)))   // dune_green.js
+  && !dffHeld(s.getLevel(DRD_DIM), site.x - 1, site.y - drdUnder(site), site.z - 1, drdPlaceOf(site).size[0] + 2, // dune_dig_fields.js
+    drdPlaceOf(site).size[1] + drdUnder(site) + 1, drdPlaceOf(site).size[2] + 2)
 function drdFits(s, id, x, z) {
   const lvl = s.getLevel(DRD_DIM), at = { place: id, x: x, y: 0, z: z }, place = DRD_PLACES[id]
   if (!drdFortLoaded(s, at)) return null
@@ -52,8 +54,9 @@ function drdFits(s, id, x, z) {
   }
   heights.sort((a, b) => a - b)
   if (heights[heights.length - 1] - heights[0] > (place.tol || 3)) return null
+  at.y = heights[Math.floor(heights.length / 2)]
   if (!drdFree(s, at)) return null
-  return { place: id, x: x, y: heights[Math.floor(heights.length / 2)], z: z }
+  return { place: id, x: x, y: at.y, z: z }
 }
 // A large fort is looked for a little nearer, so that all of it is loaded, and never over the one who asks
 function drdFind(s, p, id) {
@@ -540,6 +543,8 @@ EntityEvents.beforeHurt(e => {
   const at = { x: Math.floor(p.x), y: Math.floor(p.y), z: Math.floor(p.z) }
   const direct = e.source.immediate && e.source.immediate.isPlayer()
   if (direct && drdSilent(data.run, g, { x: en.x, z: en.z, yaw: Number(en.getYHeadRot()) }, { x: p.x, z: p.z, crouch: p.isCrouching() })) {
+    // the game does not say who gave such a death: the man carries it
+    en.addTag('drd_blow')
     s.scheduleInTicks(1, () => en.kill())
     e.cancel()
     return
@@ -551,7 +556,7 @@ EntityEvents.death(e => {
   if (!tags.contains('drd') || !tags.contains(DRD_SESSION)) return
   const s = en.server, data = drdLoad(s)
   if (!drdLive(data) || !tags.contains(drdTag(data))) return
-  const by = e.source ? e.source.actual : null, id = drdIdOf(en), byPlayer = !!by && by.isPlayer()
+  const by = e.source ? e.source.actual : null, id = drdIdOf(en), byPlayer = tags.contains('drd_blow') || (!!by && by.isPlayer())
   // a man lost to the desert comes back; only the raiders empty the fort
   if (id == 'escort') return
   if (byPlayer || data.run.id != 'capture' || id != 'officer') drdKill(data.run, id, { x: Math.floor(en.x), y: Math.floor(en.y), z: Math.floor(en.z) })
