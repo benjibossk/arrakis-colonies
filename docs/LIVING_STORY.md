@@ -98,10 +98,10 @@ Per squad of 3 and per wave: 1 water, 2 bread, 1 gunpowder. Each shortage has on
 
 **As built (batch 4, `dune_convoy_engine.js`, `dune_convoy.js`, `dune_field.js`; not tried in game).** Where this differs, the code is right:
 
-- One convoy at a time, for the front depot or an outpost. Players load real goods (400 at most); they are taken from them at that moment.
-- The cart is a buggy moved by script at 2.5 blocks a second, because an NPC cannot drive. It waits when no player is near.
+- One convoy at a time for each House (a player with no House has their own), for the front depot or an outpost. There is no other limit: with seven Houses there are few carts, one walk over the entities serves them all, and the soldiers share the limit of 120. Players load real goods (400 at most); they are taken from them at that moment.
+- The cart is a buggy moved by script at 2.5 blocks a second, because an NPC cannot drive. It waits when no friend is near: an enemy player alone can neither move it nor lose it.
 - The raiders are House soldiers, not the camp guards. Their number follows the players present, the difficulty and the load; each squad of escort (two at most) takes a fifth away.
-- A lost convoy still delivers half of its goods. A convoy forgotten for 2 war days goes home and the goods are given back, also after a restart.
+- A lost convoy gives half of its goods back to those who loaded them. A convoy left on the road for 2 war days, or not sent within 10 minutes, goes home and all the goods come back, also after a restart. Left during an ambush, it counts as lost: walking away saves nothing.
 - Going to an outpost it pays each player a sixth of the value in solari instead of front pay.
 
 **Fronts that move.** A victory moves the depot to the next land and keeps half of the unused stock. A land won but not supplied for 10 war days loses its men, and the enemy may take it back. That is the only thing lost, never a player's property.
@@ -264,7 +264,8 @@ A **group** is 3 to 12 soldiers of the same army. A player commands up to three 
 - A man eats 2 bread and 1 water per war day. The store holds 6 days. A warning comes after 7 days without food, the post is lost after 10.
 - A fed post makes 1 spice a day, plus 1 per squad, and keeps 15 at most until a player collects it.
 - A raid is announced one war day before (35 % a war day, never in the first 2 days). The enemy must hold the flag alone; the fight lasts 5 minutes at most. If nobody comes, the number of men decides.
-- Nothing is counted while no player of the House is online.
+- Nothing is counted while no player of the House is online. A raid announced before an absence waits: it comes one full war day after the return, and is dropped after 5 war days away.
+- Taking a post down gives its food, spice and full squads back, except the food brought by a convoy, which was paid for.
 - The Escort order exists in the soldiers (`dune-creatures`), for the baton of the front and for convoys.
 
 FTB Chunks claims and MineColonies borders protect what players build. **They are never conquered**, and an outpost cannot be placed inside them. A House that loses all its outposts keeps its bases.
