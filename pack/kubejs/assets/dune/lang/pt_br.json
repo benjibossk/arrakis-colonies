@@ -803,6 +803,8 @@
   "dune.hskill.bene_gesserit.truth": "Senso da verdade",
   "dune.hskill.bene_gesserit.mother": "Reverenda Madre",
   "dune.raid.attacker": "Ataque a %s. Agressor: %s.",
+  "dune.raid.recalled_small": "%s: os Sardaukar foram chamados de volta. Nenhum outro inimigo vem: a colônia ainda é pequena demais para atrair um ataque.",
+  "dune.raid.recalled": "%s: os Sardaukar foram chamados de volta. Desta vez nenhum outro inimigo conseguiu alcançar a colônia.",
   "dune.duel.shield_off": "Não há escudo neste duelo: desligue o seu.",
   "dune.duel.on_foot": "Um duelo se luta a pé. Desça primeiro.",
   "dune.duel.no_room": "Não há espaço para um duelo aqui. Afaste-se alguns passos.",

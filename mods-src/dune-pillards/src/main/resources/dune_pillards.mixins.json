@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "fr.dune.pillards.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["StyleLockMixin"],
+  "mixins": ["StyleLockMixin", "RaidVictoryMixin", "RaidShipMixin", "RaidMessageMixin"],
   "client": ["StyleListMixin"],
   "injectors": { "defaultRequire": 1 }
 }
