@@ -1,7 +1,7 @@
 // Excavations: the rules and the site cards. No call to the game here, so tools/test_dig.js plays
 // them under Node. The game side is dune_dig.js.
 // The digs are an invention of the pack: nothing in the books speaks of excavation.
-// One more site is one more card in DIGS, plus its texts under dune.dig.<id>.* in the 11 languages.
+// This is the camp, which is dug square by square; the field sites and their puzzles are in dune_dig_more.js.
 
 const DIGS = {
   zensunni_camp: {
@@ -197,18 +197,20 @@ function digDecide(sheet, run, choice) {
   return reward
 }
 
+// the steps of a run: a field site brings its own (dune_dig_more.js)
+function digSteps(run) { return run.steps || DIG_STEPS }
 // the clock counts only while somebody is at work (same idea as dune_ops_engine.js)
 function digClock(run, sec, names) {
-  if (run.step >= DIG_STEPS.length || !names.length) return
+  if (run.step >= digSteps(run).length || !names.length) return
   run.cur.sec += sec
   names.forEach(n => { run.cur.players[n] = (run.cur.players[n] || 0) + sec })
 }
 // closes every step up to the one named, which becomes the current one; 'end' closes them all
 function digReach(run, id) {
-  let target = id == 'end' ? DIG_STEPS.length : DIG_STEPS.findIndex(s => s[0] == id)
+  let target = id == 'end' ? digSteps(run).length : digSteps(run).findIndex(s => s[0] == id)
   let closed = []
   while (run.step < target) {
-    let s = DIG_STEPS[run.step]
+    let s = digSteps(run)[run.step]
     let entry = { step: s[0], sec: Math.round(run.cur.sec), min: s[1], players: run.cur.players }
     run.log.push(entry); closed.push(entry)
     run.cur = { sec: 0, players: {} }
