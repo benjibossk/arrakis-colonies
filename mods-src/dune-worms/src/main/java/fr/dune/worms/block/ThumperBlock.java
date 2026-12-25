@@ -5,6 +5,7 @@ import net.minecraft.advancements.CriteriaTriggers;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -34,6 +35,7 @@ import org.jetbrains.annotations.Nullable;
 public class ThumperBlock extends BaseEntityBlock {
     public static final MapCodec<ThumperBlock> CODEC = simpleCodec(ThumperBlock::new);
     public static final VoxelShape SHAPE = Block.box(5,0,5,11,17,11);
+    private static final int START_DELAY = 600;
     public static final BooleanProperty THUMPING = BooleanProperty.create("thumping");
 
     public ThumperBlock(Properties pProperties) {
@@ -61,9 +63,19 @@ public class ThumperBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, BlockHitResult pHit) {
         if (!pLevel.isClientSide()) {
-            pLevel.setBlock(pPos, pState.cycle(THUMPING), Block.UPDATE_ALL);
+            // sneaking sets a delayed start: time to get clear before the beat calls the worm
+            if (pPlayer.isShiftKeyDown() && !pState.getValue(THUMPING)) {
+                pLevel.scheduleTick(pPos, this, START_DELAY);
+                pPlayer.displayClientMessage(Component.translatable("dune.surv.thumper_delayed", START_DELAY / 20), true);
+            }
+            else pLevel.setBlock(pPos, pState.cycle(THUMPING), Block.UPDATE_ALL);
         }
         return InteractionResult.sidedSuccess(pLevel.isClientSide());
+    }
+
+    @Override
+    protected void tick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
+        pLevel.setBlock(pPos, pState.setValue(THUMPING, true), Block.UPDATE_ALL);
     }
 
     @Override
