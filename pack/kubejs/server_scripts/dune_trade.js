@@ -34,7 +34,8 @@ function tradeSellIn(s, p, k, n) {
   dvTake(p, tradeItem(k), held)
   const got = tradeSell(book, String(p.uuid), k, held, tradeNow(s))
   tradeSave(s, book)
-  routesPay(p, got.solari)   // dune_plans.js
+  // a contract paid ahead of the day comes off the profit (dune_contracts.js)
+  routesPay(p, got.solari - (typeof ctLevy == 'function' ? ctLevy(p, got.solari - held * TRADE[k].cost) : 0))   // dune_plans.js
   p.tell(TR('trade.sold', String(held), tradeName(k), String(got.solari)).color('green'))
 }
 function tradeAsk(s, p, k) {
