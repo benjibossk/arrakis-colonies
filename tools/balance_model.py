@@ -289,6 +289,17 @@ def main():
     rule('quotaIn(era) ?' in quota.split('const quotaLevy')[1].split('\n')[0], 'quota: the levy goes on after the fourth era')
     print('\nQUOTA  fourth era: %d counts of %d spice, all paid: %.0f spice net (the tribute stands still meanwhile); levy on profits at most %d %%' % (played, due, net, 100 * max(levy)))
 
+    # the fifth era: four works, each paid once in a cycle
+    exo = JS('dune_exodus_engine')
+    works, cargo = 4, int(re.search(r"dunemm:spice', Math.ceil\((\d+) /", JS('dune_exodus')).group(1))
+    pay, ports = num(exo, r'pay: (\d+)'), re.search(r"n: (\d+), price: (\d+)", exo)
+    contract = int(re.search(r"\['dune:solari', (\d+)\]", exo).group(1)) + int(ports.group(1)) * int(ports.group(2))
+    rule(pay * works <= 500, 'exodus: the four works pay more than 500 solari')
+    rule(contract > pay, 'exodus: the contract with the Guild pays more than it costs')
+    rule(cargo * v['sell_max'] < pay, 'exodus: the tanks give back more than the pay of a plan')
+    rule('exodusIn(era) ?' in exo.split('function exodusFoe')[1], 'exodus: the Honored Matres stay swift after the fifth era')
+    print('\nEXODUS  fifth era: %d works paid %d solari each, once; the contract costs %d; the tanks give %d spice' % (works, pay, contract, cargo))
+
     print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
     return 1 if bad and '--check' in sys.argv else 0
 

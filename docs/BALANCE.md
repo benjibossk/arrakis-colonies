@@ -25,6 +25,7 @@ Edit them in `ASSUME`, at the top of the script. All of them are estimates.
 7. Buying and selling again never brings solari, and a House's own offer is never dearer than the common one.
 8. The town never makes soldiers or solari out of the war: at best two healed soldiers for three lost, and their care is paid.
 9. The quota of the fourth era takes at most 300 spice net, pays less than the caravans, keeps at most a fifth of a profit, and is neutral in every other era.
+10. The Exodus of the fifth era pays each work once, 500 solari at most in all; the Guild contract costs more than its plan pays, and the spice of the tanks sells for less than one plan, even at the best price of the war.
 
 The price of spice at a caravan follows the war (`WAR_PRICES`, `dune_war_engine.js`): 9, 10 or 11 solari paid for
 4 spice, 11, 12 or 14 asked. The tables use the normal price; rules 4, 5 and 7 are checked at the worst one.

@@ -168,18 +168,18 @@ Sources: [Heretics of Dune](https://en.wikipedia.org/wiki/Heretics_of_Dune), [Ar
 | Element | Kind | State | Value | Cost |
 | --- | --- | --- | --- | --- |
 | Rakis, desert again, worms back from Leto's sandtrout | World rule | planned | high | small |
-| Sheeana, whose village a worm destroyed when she was eight, and who rode it to Keen (W) | Character | planned | high | small |
-| Honored Matres, very fast fighters | Faction | planned | high | large: outfit, voices, combat |
-| Miles Teg: speed and sight of hidden ships after a probe; veterans who still answer him; famous for truces (W) | Character | planned | high | medium |
+| Sheeana, whose village a worm destroyed when she was eight, and who rode it to Keen (W) | Character | built, 6.7 | high | small |
+| Honored Matres, very fast fighters | Faction | built, 6.7 | high | large: outfit, voices, combat |
+| Miles Teg: speed and sight of hidden ships after a probe; veterans who still answer him; famous for truces (W) | Character | built, 6.7 | high | medium |
 | Gammu and the sealed Harkonnen no-globe | Place | absent, the world exists | high | medium |
 | Leto's hoard and message, found through Sheeana, then shared between three powers (W) | Event | absent | high for explorers | small |
-| Spice made in tanks | Technology | planned | high for builders | small |
-| No-ship | Machine | absent | high for builders | medium |
-| Destruction of Rakis, one worm saved | Battle | planned, corrected | high | large |
+| Spice made in tanks | Technology | built as a cargo, 6.7 | high for builders | small |
+| No-ship | Machine | told, 6.7 | high for builders | medium |
+| Destruction of Rakis, one worm saved | Battle | built, 6.7 | high | large |
 | Famine Times: machines replace Navigators, cheap no-ships, people leave (W) | Event, economy | absent | high for builders and traders | medium |
-| Attack on the Keep of Gammu (W) | Battle | absent | high | medium |
+| Attack on the Keep of Gammu (W) | Battle | built, 6.7 | high | medium |
 | Tleilax burned from orbit; its masters blow up what they value (W) | Event | absent | high | medium |
-| City of Keen: priests led by Hedley Tuek, replaced by a Face Dancer; Tleilaxu Master Waff (W) | Factions, place | absent, now in D9 | high | medium |
+| City of Keen: priests led by Hedley Tuek, replaced by a Face Dancer; Tleilaxu Master Waff (W) | Factions, place | built, 6.7 | high | medium |
 | Taraza held on a Heighliner and freed by wits (W) | Event | absent, now in D9 | medium | small |
 | Ysai, a Matre town on Gammu; Lucilla in disguise, Burzmali (W) | Place, event | absent, now in D9 | medium | small |
 | Leto's Citadel pulled down by hoard hunters (W) | Event | absent, now in D9 | medium | small |
@@ -338,6 +338,8 @@ Places, people and events are (W) unless marked. The steps, the choices offered 
 - **Roles.** Builder: open and restart the no-globe, then a hold where a worm survives. Explorer: the way through the forest, then the call of the worm with Sheeana. Fighter: hold the Keep, then the last line on Rakis. Colony: load the people of Keen, with fewer places than families.
 - **Consequence.** The families saved become settlers of era 6. If the ghola was woken early, he leads a company at Junction.
 
+*Built: LIVING_STORY 6.7. In: the Keep, the ghola, Sheeana and the message, the captive ship, the council, both ends, and the Exodus as the long work of the four roles. Not in: the no-globe to open and restart, Burzmali and Schwangyu, the settlers of era 6.*
+
 #### C8. Buzzell and Junction (era 6)
 
 - **Place.** Chapterhouse, a hidden world being dried on purpose (**another planet than Wallach IX**, which only lends us its land); Buzzell, a cold sea with a few rocks and the stones called soostones; Junction, the Guild world held by the Matres.
@@ -426,6 +428,8 @@ In the role column, **B** is the builder, **E** the explorer and trader, **F** t
 | Taraza on the Heighliner | Taraza, head of the Sisterhood, held on a Guild ship; Teg frees her by wits | Free her without a shot | Which debt to call: Guild, Matres or Teg | B: a fault that only we can mend. E: papers and prices. F: stay still, armed, in full view. C: passengers as witnesses | The Guild is neutral in C7, or not |
 | The old soldiers | Gammu. Teg's retired veterans live there and come when called | Find them, equip them, make them one company | Take the willing only, or all who are able | B: weapons from farm tools. E: names and villages. F: train tactics, not strength. C: who looks after their farms | This company takes the no-ship in C7 |
 | Two strangers in Ysai | Lucilla passes for a Matre, with Burzmali beside her | Cross a town held by the enemy without a fight | Keep the disguise while someone is beaten, or step in | B: clothes and a false pass. E: rules of the street. F: hands off the weapon. C: a family that hides them | First knowledge of Matre customs, or a warned enemy |
+
+*Built: Sheeana's village, the false priest, the old soldiers, and a drill of our own against the speed of the Matres (LIVING_STORY 6.7). Not built: the Citadel, Taraza on the Heighliner, Ysai.*
 
 **D10. The war of the Sisterhoods (era 6), 5 operations, 5 hours, cost medium, on the Far Worlds**
 

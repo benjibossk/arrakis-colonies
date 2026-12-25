@@ -472,10 +472,10 @@ These facts were checked on 2026-12-25, with three offline exports of the Dune w
 | 2 | Conspiracy chain, ghola, fronts off Arrakis | `dune_jihad.js`, `dune_enfeil.js`, `dune_tleilax.js`, `dune_atomics.js` | M | 10-12 h |
 | 3 | Green against desert, civil war, Jacurutu site, Salusa, Alia | `dune_green.js`, `dune_sietch.js`, `dune_schools.js`, `laza_tiger` | M | Planned 10-12 h, built 1.1-2.5 h (6.5) |
 | 4 | Quota economy, Fish Speakers, Leto as an event more than a fight | `dune_choam.js`, `dune_imperium.js` | L | Planned 10 h, built 1.0-2.3 h (6.6) |
-| 5 | Honored Matres, Gammu, last stand on Rakis | front, `dune_prana.js`, `dune_lift.js`, Giedi Prime | L | 10 h |
+| 5 | Honored Matres, Gammu, the Exodus of Rakis, last stand | factories, colony, trade, front, Giedi Prime | L | Planned 10 h, built 3.7-10 h (6.7) |
 | 6 | Make a desert, carry worms, Junction | `dune_green.js` reversed, `dune_lift.js`, great battle | L | 8-10 h |
 
-Eras 4 to 6 need new outfits, voices and bosses, so they come last. They are part of the plan, not an option. The nine added chapters and the 64 operations are not counted here (`BOOKS_COVERAGE.md`, section 6).
+Eras 4 to 6 deserve new outfits, voices and bosses, so they come last; 4 and 5 were built with the people we have (6.6, 6.7). They are part of the plan, not an option. The nine added chapters and the 64 operations are not counted here (`BOOKS_COVERAGE.md`, section 6).
 
 ### 6.3 Start again without losing the base
 
@@ -565,6 +565,53 @@ Data in `dune_story_c6.js`; the quota in `dune_quota_engine.js` (rules) and `dun
 The 10 h of 6.2 are **not** reached. The depth is in the consequences: 88 different series of steps come out of the 128 campaigns of the test. That is a reason to play again, not more hours. Digging the spice of the counts is not added.
 
 **Would deserve a real model:** Leto II; the Royal Cart; the Fish Speakers (today the guards of the Atreides); the D-wolves (today the Laza tigers); the Face Dancers (today Fremen in arms); then Siona, Moneo, Hwi Noree, Nayla and Anteac, who speak by text only. And places: the bridge, Onn, Goygoa.
+
+### 6.7 Era 5 as built (batch 7, third part)
+
+Missions in `dune_story_c7.js`; the Exodus in `dune_exodus_engine.js` (rules) and `dune_exodus.js` (game, `/dune_exodus`); small hooks in the eras and operations scripts. Not played in the game yet: `test_era5.js` and `test_story.js` play it on a false world.
+
+| Chapter | Missions, two ways each | When |
+| --- | --- | --- |
+| C7 | The boy in the Keep (go to Gammu, or make ready his camp); twelve lives (teach the ghola, or wake him); the girl and the worms (share Sheeana with the Tleilaxu, or hide her gift); the captive (seize a ship, or receive envoys); the council of the ships (leave, or stand) | In this order |
+| C7, Rakis is lost | The worm and the whirlwind (bring the worm aboard, or draw the fire with Teg) | The council left. The book's end |
+| C7, Rakis is saved | The day that was not written (raise the worms, or close the doors) | The council stood. **Our own branch** |
+| D9 | Sheeana's village; the drill of the Bashar; the old soldiers; the face of the High Priest | Free, any order |
+
+- **The Exodus** is the long work of the era. Four works, one for each taste, each with two plans of three stages. The first plan gives *berths* in the ships, the second gives *walls* on Rakis. Once its first stage is done, the other plan is closed until a new cycle.
+
+| Work | Plan for the ships | Plan for the walls |
+| --- | --- | --- |
+| Factory | Hull: a yard, a line for plates, a line for the engines | Shields: a hall, a line for cells, a line for screens |
+| Colony | Camp: a camp, houses of families, food | Refuge: a shelter under a roof, houses of workers, seeds |
+| Trade | Charter: deposits on 3 other worlds, a deed (a tender, or Enfeil), a contract with the Guild | Stores: 4 kinds of old places, a dig, a catalogue |
+| Arms | Escort: a raid or Enfeil won, gear, a champion beaten | Line: a line of walls, guns, a great battle or the last act |
+
+- **A line, not a chest.** The two factory stages take 18 beats from a barrel, one look every 10 seconds, and a full chest emptied by hand counts once. The run itself lasts 3 minutes: the work is to build the line. A chest that drips through a funnel also passes; its goods still had to be made.
+- **Fewer places than cargo.** Two berths at the start, one more for each stage of a ship plan, 14 at most. Families take 4, tanks, veterans and sandtrout 3 each, the library 2: 15 in all. Something always stays behind. What left gives its thanks once, when the last mission is won.
+- **Choices that come back.** The plans, the berths, the walls, the cargo and the ways of earlier missions add, change or drop steps of later ones, and the group is told which. The run keeps them when it starts. The 320 campaigns of the test give 272 different series of steps.
+- **The Honored Matres** are an army come back from the Scattering, and nothing more is told of them. They are swift. The drill answers it for the rest of the era: seen before they move, or slowed to the speed of a soldier.
+- **Two choices that last:** the answer to the Matres (refused, or a treaty) and the end of Rakis (lost, or saved). The first win decides.
+- **Rakis is lost in the story only.** No script places fire, removes a block or closes the world. Bases, colonies and chests stay.
+- **Never stuck.** No mission asks for the Exodus. Few berths or thin walls mean a harder step, not a closed door.
+- **When the era ends** every effect reads the era and becomes neutral. A new cycle forgets the works, not what was built.
+
+**Hours (calculated, not measured).** Missions: same method as 6.5. Works: the rates of `HOURS.md` (one kind of goods 3 / 8 min, one production line 0.5 / 1.75 h), mean of the two plans, for one player alone.
+
+| What | Low | Probable |
+| --- | --- | --- |
+| The main story alone, 6 missions, one way each | 0.9 h | 2.1 h |
+| The four free missions | 0.6 h | 1.4 h |
+| Factory: one site, two lines | 1.3 h | 4.0 h |
+| Colony: one site, food or seeds | 0.4 h | 1.1 h |
+| Trade: worlds or old places, contract or catalogue | 0.3 h | 0.8 h |
+| Arms: line or gear | 0.2 h | 0.6 h |
+| **All of it, one way each** | **3.7 h** | **10 h** |
+
+The 10 h of 6.2 are reached **only** at the probable rate, by one player who does all four works; a third of it is the design of two production lines. A factory that already makes the parts brings it to about 6.5 h at that rate, and a group that shares the works needs less again. Not added, because they are counted elsewhere: the deeds (tender, dig, raid, champion, great battle) and the three colony levels. Both ways of the missions take two cycles, 3.4 to 7.7 h.
+
+**Left for later:** Ysai, Taraza on the Heighliner, the Citadel taken apart, a price of spice changed by the tanks, the settlers in era 6.
+
+**Would deserve a real model:** the Honored Matres (today the Harkonnen overseers) and their men; the priests of Rakis (today Fremen); Teg's veterans (today the Atreides guards); the Tleilaxu (today smugglers); then Sheeana, the young Duncan, Teg, Odrade and Waff. And places: the Keep, Keen, the no-ship.
 
 ## 7. One long loop per profile
 

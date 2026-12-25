@@ -497,6 +497,7 @@ function opsClose(s, data, won, counts) {
   s.tell(TR(won ? 'op.' + run.id + '.won' : 'op.lost', opsName(run)).color(won ? 'green' : 'red'))
   if (first && OPS[run.id].deeds && OPS[run.id].deeds[run.way]) eraDeed(s, OPS[run.id].deeds[run.way]) // dune_eras.js
   if (first && typeof quotaCount == 'function') quotaCount(s, run) // dune_quota.js
+  if (first && typeof exodusLeaves == 'function') exodusLeaves(s, run) // dune_exodus.js
   opsForget(data)
   opsBarOff(s)
   opsMem.ready = {}
@@ -595,6 +596,7 @@ function opsStartCmd(s, p, id, way) {
   data.num++
   let run = opsStart(id, way, frontPlayerCount(s), difficultyName(s), data.num)
   if (typeof quotaStart == 'function') quotaStart(s, run) // dune_quota.js, before the places: the steps depend on it
+  if (typeof exodusStart == 'function') exodusStart(s, run) // dune_exodus.js, the same for the fifth era
   run.places = opsPlaces(s, p, run)
   data.run = run
   data.dims = opsDims(data)
