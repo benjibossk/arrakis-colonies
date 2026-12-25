@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 from lib import *
-ban=load('bannieres.png'); fl=load('drapeaux.png')
+from ui_style import flag
+ban=load('bannieres.png')
 bseg=[(30,270),(300,540),(570,810),(840,1080),(1110,1350)]
-fseg=[(20,161),(242,383),(560,701),(878,1019),(1100,1241)]
+PENNANTS=['harkonnen','atreides','fremen','corrino','contrebande']
 houses=[
  ('HARKONNEN',RED,[(24,22,24),(196,32,40),(110,16,22)],"Giedi Prime","Black stone fort, red banner and chevrons",'hab_harkonnen.png'),
  ('ATREIDES',GREEN,[(20,80,60),(70,170,100),(230,230,220)],"Caladan","White eagle on green, loyal house",'hab_atreides.png'),
@@ -24,7 +25,8 @@ for i,(n,col,sw,sub,desc,res) in enumerate(houses):
     ptext(img,(x+16,y+54),sub,8,2,(200,180,150),w_center=CW-32)
     b=ban.crop(bseg[i][0]-4,0,bseg[i][1]+4,540) if False else ban.crop((bseg[i][0]-4,0,bseg[i][1]+4,540))
     b=b.resize((int(b.width*0.4),int(b.height*0.4)),Image.NEAREST)
-    f=fl.crop((fseg[i][0]-4,516,fseg[i][1]+4,607)); f=f.resize((int(f.width*0.6),int(f.height*0.6)),Image.NEAREST)
+    p=flag('fanion_'+PENNANTS[i]); f=Image.new('RGB',(p.width+4,p.height+4),(222,180,120)); f.paste(p,(2,2),p)
+    f=f.resize((f.width*2,f.height*2),Image.NEAREST)
     bx=x+34; frame(img,b,(bx,y+90),accent=col)
     frame(img,f,(x+CW-30-f.width,y+120),accent=col)
     ptext(img,(x+CW-30-f.width-2,y+120+f.height+14),'flag',8,2,(200,180,150))
