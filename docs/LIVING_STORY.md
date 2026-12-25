@@ -1,0 +1,651 @@
+# Living story: armies, supply, Houses that decide, and the books
+
+Written 2026-12-25. This page answers the owner's questions: how long the pack lasts, whether an AI can lead each House, whether a group can play through all the books, and how supply and armies of soldiers can decide the war. It adds to [GAMEPLAY_DESIGN.md](GAMEPLAY_DESIGN.md) and [HOUSE_WAR_DESIGN.md](HOUSE_WAR_DESIGN.md). The acts, locks and pace decided there stay valid, with one change: the end of the story now needs an army (section 3.6).
+
+How sure is each figure:
+
+- **(M)** measured: counted in the files, or printed by a test run.
+- **(C)** calculated by a model of the repository (`tools/test_war.js`, `tools/balance_model.py`). Nobody has played it.
+- **(E)** estimated. Issue #147, an evening of play with a watch, must replace these figures.
+
+This is an unofficial fan project. It uses ideas, facts and names of the novels. Every text is written by us: nothing is copied from the books or the films. "Soldiers" always means NPC soldiers.
+
+Effort: **S** one script or one table, **M** a new system on top of existing files, **L** new worlds, models or Java code.
+
+## 1. In short
+
+1. The pack has a story of 20 to 30 hours, then repeats small tasks. Builders and boss fighters run out first.
+2. **The war is won by armies.** Players raise, equip, carry and direct soldiers. Their own skill is not enough to finish the story. A player alone can do it too, with a larger share of soldiers lent by the House.
+3. **Supply comes before the leaders.** A leader with nothing to command only writes chat lines. A front gives work to the factory, the pilot and the fighter on the same evening, and later gives the leaders something to decide.
+4. The leaders of the Houses should be **scripted**, free and offline. A language model must not decide anything.
+5. Players command groups of soldiers with four orders, and conquer the lands of the war map. We recommend our own soldiers, which exist as patrols, and no new mod (section 3.9).
+6. The books become six eras. The base, the machines and the colony are kept from one era to the next.
+7. Difficulty follows an average number of players, is frozen for each battle, and can be fixed by the host.
+
+## 2. Hours today
+
+### 2.1 What is counted
+
+| Fact | Value | Source |
+| --- | --- | --- |
+| Quests in the book | 185: 79 common, 106 in the six House chapters | (M) `pack/config/ftbquests` |
+| Quests one player can see | 94 to 99 | (M) |
+| Main story | 30 h alone, 25 h for two, 20 h for four | (E) `GAMEPLAY_DESIGN.md` |
+| Last act of a House opens | after 14 to 17 h with one sworn player, 8 to 9 h with four | (C) `balance_model.py` |
+| Supreme aim of a House, orders alone | 27 to 30 h with one, 13 to 15 h with four | (C) `balance_model.py` |
+| War with no player orders | first winner on day 261 (median), about 87 h of play | (C) `test_war.js` |
+| One war day | 20 minutes of play, stopped when nobody is online | (M) `dune_war.js` |
+
+### 2.2 Per profile
+
+Hours from the first minute until the profile has nothing new to do. The main story is included. Free building for its own sake is not counted. All (E).
+
+| Profile | Alone | Four players | Where it runs out |
+| --- | --- | --- | --- |
+| Create builder | 30-35 | 20-25 | Nobody buys what a factory makes. A supply order asks for 8 iron ingots |
+| Explorer and trader | 35-40 | 25-30 | After one visit to each world, the runs are the same and the four schematics are owned |
+| Boss fighter | 30 | 20-22 | One large boss, the Warden, in chapter c10. Then duels, the arena, the Jihad and Enfeil, 5 to 7 h in all |
+| Colony builder | 45-60 | 35-45 | MineColonies carries it alone. The story hardly uses the colony (`VISION.md`, gap 3) |
+
+### 2.3 Per House
+
+House hours are inside the main story, except the end of the war. The hours suppose 15 minutes a quest and one hour for the last act (E), rounded.
+
+| House | Quests (M) | House hours | What is thin afterwards |
+| --- | --- | --- | --- |
+| Atreides | 20 | 6 | After the Jihad, only the daily order |
+| Harkonnen | 18 | 5-6 | After the arena, no use for its industry |
+| Corrino | 15 | 5 | Votes and shares, little action |
+| Fremen | 16 | 5, plus Enfeil 1-2 | Has the longest end, if Enfeil works in play |
+| Smugglers | 19 | 6 | Three prices for the same run |
+| Bene Gesserit | 18 | 5-6 | No troops, so no part in battles |
+
+A second game with another House brings about 6 to 8 new hours, not 25 (E).
+
+## 3. Supply and armies
+
+### 3.1 The idea
+
+The war engine already moves eight lands between Houses, but only as figures in the chat. The front gives one of these moves a place, a depot, a list of needs and a battle.
+
+| Profile | Its part |
+| --- | --- |
+| Create builder | Makes parts, ammunition, bread, fuel, guns, in quantity |
+| Explorer, pilot | Carries goods and soldiers, scouts, flies during the battle |
+| Fighter | Breaks assaults, plants charges, kills the captain |
+| Colony builder | Trains the soldiers and feeds them |
+
+| Kind of battle | When | Length | Batch |
+| --- | --- | --- | --- |
+| **Operation** | Any time, one at a time | 10-15 min | 1 |
+| **Great battle** | A milestone of an era, the end of a House story | 30-40 min | 2 |
+
+### 3.2 What an army consumes
+
+| Need | Item | Made by | If it is missing |
+| --- | --- | --- | --- |
+| Water | purified water bottle | windtrap | Soldiers have half their health |
+| Food | bread | colony farm, Create mill | Soldiers do not recover between waves |
+| Ammunition | gunpowder | crafting, smugglers | No soldier shoots, guns are silent |
+| Parts | iron sheet | Create press | No walls at the posts, broken guns stay broken |
+| Fuel (batch 2) | spice fuel | `dune_recipes.js` | No vehicles, no evacuation |
+
+Per squad of 3 and per wave: 1 water, 2 bread, 1 gunpowder. Each shortage has one visible effect. The card says before the battle what will happen.
+
+**Transport.** The depot is a normal container. Anything that fills a container should work: a hand, a hopper, a Create funnel, a train station beside it, a ship that lands next to it. The script takes what is needed at once, so nothing can be stolen. No new cargo system is needed.
+
+**Convoys (batch 4).** A player may declare a convoy. It pays 50 % more and the enemy knows its road: one ambush, made with the camp guards of `dune_camps.js`. An undeclared delivery is safe and pays the normal price. The risk is a choice.
+
+**Fronts that move.** A victory moves the depot to the next land and keeps half of the unused stock. A land won but not supplied for 10 war days loses its men, and the enemy may take it back. That is the only thing lost, never a player's property.
+
+### 3.3 Why players alone cannot win
+
+The rule must have a reason the player can see. A battlefield has **posts**, and only soldiers can hold them, three per post. While a post is empty the enemy keeps sending men through it, so the battle does not end. Players go where the line breaks.
+
+| Where soldiers come from | Cost | Condition | Batch |
+| --- | --- | --- | --- |
+| House levy | Free, taken from the House's troops (`pool`) | Reputation 10 | 1 |
+| Mercenaries, a squad of 3 | 24 solari | None: the path for a player alone | 1 |
+| Fremen allies | 8 water bottles a squad | Fremen reputation 20, Fremen not the enemy | 3 |
+| Colony barracks | Food | A barracks in the colony; reading its level by script is **unverified** | 4 |
+| Officer turned to your House (`dune_officers.js`) | The one already captured | Leads one squad, which gets 25 % more health | 4 |
+
+Colony guards never leave and never die at the front: the barracks only decides how many recruits you get.
+
+**Carrying soldiers.** In batch 1 a squad is an item, a **muster order**. A player on foot carries one, a pilot in a craft carries up to four. The soldiers appear when it is handed in at the depot. In a great battle one order is a company of 12. Passengers seated in the troop transport come later, after a test with Sable.
+
+**Command.** Follow, hold, attack, escort: see section 3.8. Soldiers left alone hold their post.
+
+### 3.4 The great battle
+
+Three sectors side by side: left, centre, right. Each has two lines of posts for each camp.
+
+| Phase | Minutes | Objective | Army | Players |
+| --- | --- | --- | --- | --- |
+| 1. Muster | before | Fill the depot, choose how many companies go to each sector | Arrives by transport | Supply, carry, scout |
+| 2. Guns | 0-8 | Silence the enemy guns, or the advance costs twice as many men | Holds the first line | Fire a gun, fly over, plant charges on the guns |
+| 3. Assault | 8-20 | Take two of the three enemy first lines | Advances when a flag is moved | Break the strong points, drive, repair |
+| 4. Counter-attack | 20-28 | Keep the line; enemy sappers bring charges | Holds, reserves come up | Defuse, bring the reserves, resupply the guns |
+| 5. Command post | 28-35 | Take the last post, defeat the commander | Holds everything else | Boss fight |
+
+| Player role | What it does | Exists today? |
+| --- | --- | --- |
+| Commander | Gives orders to groups, moves reserves between sectors from a map table | No. One player, or shared |
+| Pilot | Brings companies and ammunition, spots guns | Craft exist, with no weapon |
+| Gunner | Fires a field gun at a marked zone | No. Turret logic of Enfeil can be reused |
+| Sapper | Plants a charge in 8 s, defuses one in 5 s | Planting exists at Enfeil (piercers, stone burner) |
+| Supplier | Carries ammunition from depot to guns, repairs with sheets | No |
+| Fighter | Strong points, captains, commander | Yes |
+
+One player alone gives general orders before the battle, then takes one role at a time. Sectors without a player follow their orders. The flag can wait: no phase starts while the player is running to another role, except the counter-attack, which is announced two minutes before.
+
+| Weapon | Each camp | Rule | Reuses |
+| --- | --- | --- | --- |
+| Field guns | 2 to 4 | Red mark on the ground 3 s before impact. Hurt soldiers and players | Turrets of `dune_enfeil.js` |
+| Buggy and sandbike | 1 or 2 | Carry a crew, enemy ones attack a post, destroyed by a charge or a gun | `dune-vehicles` (sandbike, buggy, ornithopter). **They have no weapon and no NPC driver today** |
+| Ornithopter | 1 | Drops one load on a marked zone, then leaves | `dune-vehicles`; the NPC version can be a moving display |
+| Placed charge | As supplied | 20 s of fuse, seen and heard by both camps | Fuse of `dune_atomics.js`, 8 s planting of Enfeil |
+| Worm | 0 or 1 | Comes if the guns fire too long on open sand, and spares nobody | `dune-worms`, `dune_noise.js` |
+
+**No explosion breaks a block.** This is already the rule of the atomics and of Enfeil. Create Big Cannons shells break blocks, so the guns of the battle are ours; `ENFEIL.md` reached the same conclusion. The field stands at least 250 blocks from any colony.
+
+**Enemies that exist:** the soldiers of `dune-creatures` (Harkonnen trooper, rifleman and overseer, Sardaukar, two Fremen, two brigands), which already fight enemy Houses; guard, marksman and captain of Harkonnen, Corrino (Sardaukar), Atreides, Fremen and smugglers (`dune_camps.js`); four soldiers of House Synoche; the Warden; Feyd-Rautha as a duellist. **To make:** a gunner, a sapper, a standard bearer (#10), a commander per House.
+
+**Victory:** the command post taken with four of the six posts of your side held. **Defeat:** the army has no reserve left and holds fewer than two posts, or 45 minutes have passed. After a defeat the depot keeps half of its stock, the lines already taken are kept until the next war day, and the House sends one company free. A defeat is a delay, not the loss of a save.
+
+### 3.5 What we ask from the technical study
+
+The way to do it, and the cost, are studied in `BIG_BATTLES_PERF.md` (separate branch, not merged when this was written). These are the needs of the design.
+
+| Need | Operation | Great battle | Final battle of an era |
+| --- | --- | --- | --- |
+| Soldiers in the whole battle, both camps | 25-60 | 240-400 | 600 |
+| Soldiers **visible** at once, wanted | 24-36 | 80 | 120 |
+| Smallest number that still feels right | 18 | 40 | 60 |
+| Guns, both camps | 1 | 4-8 | 8 |
+| Vehicles moving, both camps | 0 | 2-4 | 6 |
+| Length | 10-15 min | 30-40 min | 45 min |
+| Field | 100 x 60 blocks | 200 x 120 | 240 x 120 |
+| Distance at which soldiers must be seen | 48 | 96 | 96 |
+| Battles at once on the server | 1 | 1 | 1 |
+
+**The battle is larger than what is shown.** Most of the army is a figure:
+
+- A sector with no player within 96 blocks is fought by figures every 10 seconds, like `warBattle`: men, guns, supply, posts.
+- A sector with players shows soldiers. Each one who falls is replaced from the reserve of the sector, so the crowd does not shrink while men remain.
+- When a player changes sector, the visible soldiers are set from the figures, out of sight. The losses must be the same with or without a witness.
+- Far soldiers may be cheaper copies with no mind of their own. Only those near a player need to fight for real.
+
+If the study gives lower limits, reduce the visible number first, never the total.
+
+### 3.6 The end of the story needs an army
+
+| Step | Today | Proposed |
+| --- | --- | --- |
+| Acts 0 to 3 | No battle | Unchanged, no army needed |
+| Act 4 | House story | One operation won, small: this teaches supply and squads |
+| Act 5 | Warden, final battle | The Warden stays a player's boss. The final battle becomes a great battle |
+| Gauge of a House with a sworn player who was online in the last 10 war days | 100 is the triumph | Stops at 95 until the House's great battle is won |
+| Gauge of the other Houses | 100 is the triumph | Unchanged |
+| End of each era | - | One final battle |
+
+The rules of `GAMEPLAY_DESIGN.md` are kept. There are two paths to the army: work (produce, deliver) or people (reputation, allies, solari). The House always gives a base army, so nobody is blocked. The Bene Gesserit have no troops: a player of the Sisterhood calls the army of an allied House and pays with influence.
+
+Until batch 2 is ready, nothing is locked.
+
+### 3.7 Known before the battle
+
+```
+Operation: Carthag against the Harkonnen           2 days left
+Enemy     about 11 men in 3 waves, 1 captain, 1 gun
+Posts     2       soldiers needed 6      you have 3      MISSING 3
+Bread     32 / 32    Water 8 / 8    Gunpowder 4 / 8    Iron sheet 48 / 48
+If you attack now: one post stays empty, the battle cannot be won.
+[Hire a squad: 24 solari]  [Show the way]  [Attack]
+```
+
+A scout who comes within 64 blocks of the enemy camp replaces "about" by the exact figure and the type of soldiers. For a great battle the card has one line per sector and a forecast: "holds", "uncertain" or "breaks".
+
+### 3.8 Commanding groups
+
+A **group** is 3 to 12 soldiers of the same army. A player commands up to three groups. The tool is a command baton: look at a place or a target, choose the group, choose the order. The same orders are on the card and on the war map, for players who prefer buttons.
+
+| Order | What the group does | Link with supply and the war |
+| --- | --- | --- |
+| Follow | Walks behind the player, up to 32 blocks, then holds | Brings soldiers from the depot to a post |
+| Hold | Keeps a post or a flag | The only order that keeps a land |
+| Attack | Goes to the marked place or enemy, 48 blocks at most, then holds there | An attack costs the ammunition of one wave (section 3.2) |
+| Escort | Stays with a marked player, vehicle or craft that carries goods | Convoys (batch 4). A convoy with an escort is attacked by fewer enemies |
+
+- A group with no order holds. If its player leaves, it holds, and another player of the same side may take it.
+- A group follows one point; soldiers keep their place around it. Formations come later, if at all.
+- In a great battle a visible group stands for a company, and its losses are taken from the reserve.
+- Colony guards are not in groups. MineColonies already has a rallying banner for them, with a limited distance; it stays the tool for defending the colony.
+
+**Conquering land.** There is one kind of conquest: the eight lands of the war map.
+
+| Step | Rule | Batch |
+| --- | --- | --- |
+| Take | Win the operation: the land changes owner on the map and in the market | 1 |
+| Hold | The site stays as an outpost with a flag and a garrison (one group on Hold). At most three outposts | 4 |
+| Gain | A garrison that is fed gives its House a little spice each war day, collected at the outpost | 4 |
+| Lose | No food for 10 war days, or a lost defence announced one war day before, with a player online | 4 |
+
+FTB Chunks claims and MineColonies borders protect what players build. **They are never conquered**, and an outpost cannot be placed inside them. A House that loses all its outposts keeps its bases.
+
+### 3.9 Use an existing mod, or our own soldiers?
+
+Pages, public source and the MineColonies class names were read on 2026-12-25. **No mod was installed or tried**, and none gives figures for large battles.
+
+| | A. Villager Recruits | B. Colonies at War | C. Our own soldiers |
+| --- | --- | --- | --- |
+| State | 1.15.2 for NeoForge 1.21.1, release of 2026-11-04. The port is recent | 0.4.5, beta, 2026-12-17 | `Soldier.java` in `mods-src/dune-creatures`, in the pack today as patrols |
+| Licence | All rights reserved. No code reused, no modified jar. The page allows modpacks with a link and no money made, but **the sentence names "Small Ships Mod"**: ask the author first | GPLv3. Fine as a dependency; copying its code would put our mod under GPLv3 | Ours |
+| Groups and orders | Yes: groups, follow, hold, move, protect, target modes. The most complete | Campaigns of 2 to 12 guards from a War Room, no orders on the field found | To write: groups and four orders |
+| Conquest | Factions claim chunks. By default 10 units inside for 10 minutes take the claim | A beaten colony pays tribute for a week. A raze goal breaches walls. An empty town is decided by a dice roll | The war map |
+| Fit with our war | A second system of factions and claims, beside FTB Teams, FTB Chunks, MineColonies and the six Houses. Claims can be turned off (`AllowClaiming`) | Between colonies only. Our NPC Houses have no colony. Goes against "a colony is never damaged" and "nothing happens to absent players" | Same Houses, same relations |
+| Look | Villager bodies. The House rule wants outfits in relief, so a new renderer for a mod we may not modify | MineColonies guards | Already in House outfits |
+| Orders from a House leader | No documented server API found. Public methods exist (`setFollowState`, `setHoldPos`, `setGroupUUID`); calling them from KubeJS is unverified and may break at any update | Guard patrol points are a MineColonies API; campaigns are for players | Yes, written for it |
+| Size of armies | 100 recruits a player by default, asynchronous path search in its options. Not measured | 12 guards | Not measured. Subject of `BIG_BATTLES_PERF.md` |
+| If the mod stops | We cannot repair it. Soldiers in saves disappear with it | We may continue it, under GPLv3 | No outside risk, but the work is ours |
+
+Also seen: **War 'N Taxes** (all rights reserved; war, siege and vassals, no orders to soldiers described) and **Warhost** (GPLv3, beta, about 550 downloads, soldiers with orders and siege engines, many dependencies). Neither solves the points above.
+
+**Recommendation: C, our own soldiers.** The hard part exists: `Soldier.java` has melee and ranged troops of the Harkonnen, Sardaukar, Fremen and brigands, attacks soldiers of enemy Houses, and already follows a leader. Missing: an owner side, a group, an order, a post, and Atreides, Corrino and smuggler troops. That is effort M, less than adapting the look, factions and claims of A.
+
+- **Taken as ideas from A and B, with no code:** groups that can be split or given to another player; war aims; captives returned for a ransom.
+- **When to look at A again:** if our soldiers fail the test of batch 0. Then try it in a separate copy of the pack, with claims off, after the author has answered about modpack use.
+- **Protection for ourselves:** `dune_front_engine.js` speaks only of groups, orders and numbers. The soldier behind it can be replaced without touching the rules, the saves or the war.
+
+## 4. Difficulty from the number of players
+
+### 4.1 What already adapts (M)
+
+| Element | Today |
+| --- | --- |
+| Warden | 300 health, +150 per extra attacker, counted up to 5 attackers |
+| Camps | +2 guards per extra attacker, up to 6 |
+| Sieges and Jihad | wave x (1 + 0.5 per extra player), counted up to 4, computed again at each wave |
+| Enfeil | guns and defenders from the number of players, counted at each step (`ENFEIL.md`) |
+| Landsraad goal of the week | from the average players of the week, x0.6 alone to x1.6 |
+| War orders | 2 points divided by the square root of the sworn players online |
+| `/dune_difficulty` | tribute, camps, noise, storms; nothing about battles |
+
+### 4.2 The rule
+
+- **`N`, for stocks and the army:** players online on the whole server, sampled each minute as the Landsraad already does, averaged over the last three war days, rounded, from 1 to 8. It is frozen when the battle is announced. A friend who connects for ten minutes changes nothing.
+- **`B`, for enemies near players and bosses:** the players who pressed "I fight" and stand within 96 blocks when the battle starts. It is frozen until the end. A late friend helps, and nothing grows.
+- Not the members of the House: friends in one group often serve different Houses, and an absent member must not make the battle harder.
+- Other numbers of players are interpolated. Sieges should use the frozen `B` too.
+
+| Operation | 1 | 2 | 4 | 8 |
+| --- | --- | --- | --- | --- |
+| Enemies in a wave of base 3 (x1, x1.5, x2.5, x3.5) | 3 | 5 | 8 | 11 |
+| Captain or boss health, Warden rule | 300 | 450 | 750 | 900 |
+| Stock factor, 0.4 + 0.6 `N` | x1 | x1.6 | x2.8 | x5.2 |
+| Stock per person | 1 | 0.8 | 0.7 | 0.65 |
+| Posts | 2 | 2 | 3 | 4 |
+| Soldiers needed | 6 | 6 | 9 | 12 |
+| Solari shared by the contributors | 100 | 160 | 280 | 520 |
+| Points for the House | 3 | 3 | 3 | 3 |
+
+| Great battle | 1 | 2 | 4 | 8 |
+| --- | --- | --- | --- | --- |
+| Your army | 120 | 140 | 170 | 200 |
+| of which given by the House | 84 | 80 | 74 | 56 |
+| of which the players raise | 36 (3 companies) | 60 (5) | 96 (8) | 144 (12) |
+| Enemy army | 120 | 140 | 170 | 200 |
+| Guns, each camp | 2 | 2 | 3 | 4 |
+| Commander health | 300 | 450 | 750 | 900 |
+| Operations needed before it opens | 2 | 2 | 3 | 3 |
+
+A player alone sees a battle of the same kind, with about the same crowd. What changes is how much of the army they must raise. Points do not grow with the group, so a large server does not finish the war in one evening.
+
+### 4.3 Host settings
+
+| Command (operators) | Effect |
+| --- | --- |
+| `/dune_players auto` or `1` to `8` | Average, or a fixed number |
+| `/dune_difficulty story, standard, harsh` | Existing command. Adds enemies x0.75, x1, x1.25 and stocks x0.75, x1, x1.25 |
+| `/dune_front soldiers <n>` | Largest number of soldiers visible, for a weak machine. The total of the battle does not change |
+
+## 5. Living Houses
+
+### 5.1 What exists and what is missing
+
+`dune_war_engine.js` already gives each House land, troops, a pace, foes and an aim. It has no leader, no memory, no plan, no alliance. Issue #162 asks for this.
+
+### 5.2 Three ways compared
+
+| | (a) Scripted leader | (b) Language model decides | (c) Script decides, model writes |
+| --- | --- | --- | --- |
+| Cost for the host | None | One call per war day: about 300 calls for 100 h, paid by each host | Same number of calls, shorter |
+| Key | None | One per host, kept outside the repository | Optional |
+| No internet | Works | Falls back to (a), which must exist anyway | Falls back to our texts |
+| Delay | A few ms at most, once per war day (E) | Seconds; must never block the tick | Same, only for a text |
+| Fairness | Hundreds of days tested by `test_war.js` | Cannot be tested in advance | Same as (a) |
+| Mentat forecast | Stays right, the seed is known | Impossible | Stays right |
+| Languages | 11, translated in advance | Any, not checked | Any, not checked |
+| Content | Reviewed by us | Can write anything, and a player's text can push it | Lower risk, still needs a filter |
+| Privacy | Nothing leaves | Names and acts of players may leave | Send no name |
+| Platform rules | Nothing new | Must be disclosed | Must be disclosed |
+| Surprise | Limited by the list of plans | High | Same plans, varied words |
+
+Rules read on 2026-12-25:
+
+- [Modrinth content rules](https://modrinth.com/legal/rules): data sent to a remote server the player did not choose must be clearly disclosed (1.11); a project whose function relies on generative AI must say so (6.1).
+- [CurseForge moderation policies](https://support.curseforge.com/support/solutions/articles/9000197279-moderation-policies): no rule found on network calls; projects must respect the game's EULA.
+- **Not checked:** the Minecraft EULA (the page did not answer), and whether KubeJS allows an HTTP call from a script.
+
+### 5.3 Recommendation: (a)
+
+The scripted leader is the only one that works for every host, offline and free, and that can be tested before release. A leader feels alive through memory, plans announced in advance, and consequences. None of this needs a model. If the owner wants (c) one day, it should be a separate small program run by the host, which reads the news of the day and returns one paragraph. The pack must work the same without it.
+
+### 5.4 A leader
+
+| Field | Meaning |
+| --- | --- |
+| `temper` | Four traits from 0 to 1: bold, greedy, loyal, patient. Drawn around a base value at each new era |
+| `purse` | Income from spice lands, spent on plans |
+| `mood` | -100 to 100 toward each House, moves back to 0 by 2 a day |
+| `favour` | Same toward the players of each House as a group, never toward one person |
+| `plan` | One plan at a time: kind, target, day it happens |
+| `memory` | Last six events, used to choose the text |
+
+Default speakers: Gurney Halleck, the Baron, Shaddam IV, Stilgar, Staban Tuek, Mohiam.
+
+### 5.5 Decisions
+
+| Plan | Effect | Limit | How players change it | Reuses |
+| --- | --- | --- | --- | --- |
+| Offensive | Opens an operation or a great battle | 1 on the server | Supply it, or fight it | engine, front |
+| Factory order | Large order of Create goods, price announced | 1 per House | Deliver, in part or whole | front depot |
+| Embargo | Dearer caravans for 3 days | 1 per 10 days | Vote, or deliver a gift | `dune_choam.js` |
+| Truce | Two Houses do not attack for 5 days | 2 on the server | Carry the message | `warFoes` |
+| Expedition | Sends for a plan or a relic, opens a site | 1 per 5 days | Go first | `dune_storms.js` |
+| Marriage | Truce of 10 days, and one company lent in the next great battle | 1 per era | Escort, banquet, or sabotage | `dune_banquet.js` |
+| Betrayal | Breaks a truce, first attack x1.25 | Needs mood under -30 | Discover it one day before | `dune_kanly.js` |
+| Assassination | A leader is hurt: no new plan for 3 days | 1 per 15 days | Guard, poison snooper | `dune_poison.js` |
+
+Choice: each possible plan gets a score from temper, mood, purse and the map, then one of the best three is drawn. A kind of plan that players stopped twice in a row loses half its score, so the leader changes method.
+
+### 5.6 What the script checks before any decision
+
+| Check | Rule |
+| --- | --- |
+| Absence | No clock runs with nobody online. No plan targets a House because its players are away |
+| Colony | No plan destroys, moves or takes a block, a colonist or an item of a player. A leader never starts a colony raid. MineColonies raids stay as they are; their raiders can break blocks (`raidersbreakblocks = true`), an existing setting to review separately |
+| Notice | Every plan is announced at least one war day before |
+| Pace | One new large plan a day on the server, two active in total |
+| Balance | Plans alone never push a gauge below 15 or above 95. No House loses its last land to a plan |
+| Prices | Between x0.75 and x1.25, all effects of plans together |
+| Locks | No plan touches water, food, heat protection, the bed or the return to Arrakis |
+| Friends | No plan asks a player to fight a member of their group |
+| Forecast | Dice come from `st.seed` and the state lives inside `dune_war`, so the Mentat sees plans too |
+
+## 6. The books as six eras
+
+### 6.1 How an era works
+
+1. An era has **three milestones** and **two hinges**. A milestone is an act of the group: an expedition, a boss, and last a final battle. A hinge is a choice with two outcomes, by deed or by vote.
+2. The leaders act during the era. If players do nothing, the era waits. It does not finish without them.
+3. After the milestones, the group votes to go on. Nothing forces it.
+4. The two hinges are written in the chronicle and change the next era, also when they leave the books.
+
+| Era | Facts used | What changes in the world | Final battle | Two hinges |
+| --- | --- | --- | --- | --- |
+| 1. Dune, 10191 | Fall of Arrakeen, Muad'Dib, defeat of the Emperor | The present game | Plain of Arrakeen | Who takes the throne; is the spice threatened |
+| 2. Messiah, 12 years later | The Jihad, the conspiracy, the ghola, the stone burner | Fremen patrols in the cities, pilgrims, Tleilaxu sellers, fronts on the other worlds | Enfeil, enlarged | Is the conspiracy found; is the ghola trusted |
+| 3. Children, about 9 years later | Regency of Alia, the Preacher, Jacurutu, green land spreading | Green regions grow, water is cheaper, fewer worms near them, spice dearer | The Keep, against Alia's guard | Alia falls or is saved; the desert is kept or not |
+| 4. God Emperor, 3,500 years later | Leto II, the Fish Speakers, the Ixians, the Sareer, Siona | Most regions green except the last desert. Spice by quota, House armies forbidden, one ruler sets the orders | A rebel army raised in secret, or the Fish Speakers led against it | Serve or rebel; who keeps the hidden spice |
+| 5. Heretics, 1,500 years later | Rakis is desert again, Sheeana, Honored Matres, Miles Teg, spice from the tanks | Worms return in number, a second source of spice lowers prices, a new enemy with fast fighters | Defence of Rakis | Save Rakis or lose it; join or refuse the Matres |
+| 6. Chapterhouse, just after | A green world made into desert, the last worms, two orders that merge | A region of Wallach IX, which stands in for Chapterhouse, turned into desert by the players, worms carried there | Assault on the Matres' stronghold | Merge the orders or fight; where the worms live |
+
+Dates and facts are from memory of the novels and must be checked against the wiki export before texts are written.
+
+**The base is safe.** Rakis is lost only on the war map, never in the world. New green regions (`dune_green.js`) do not start within 200 blocks of a colony unless its owner asks.
+
+### 6.2 What each era needs
+
+| Era | Main work | Reuses | Effort | Time gained, for two (E) |
+| --- | --- | --- | --- | --- |
+| 1 | Chronicle, two hinges, vote | `dune_acts.js`, `dune_war.js`, great battle | S | 2-3 h |
+| 2 | Conspiracy chain, ghola, fronts off Arrakis | `dune_jihad.js`, `dune_enfeil.js`, `dune_tleilax.js`, `dune_atomics.js` | M | 10-12 h |
+| 3 | Green against desert, Jacurutu site, Alia | `dune_green.js`, `dune_sietch.js`, `dune_schools.js` | M | 10-12 h |
+| 4 | Quota economy, Fish Speakers, Leto as an event more than a fight | `dune_choam.js`, `dune_imperium.js` | L | 10 h |
+| 5 | Honored Matres, siege of Rakis | front, `dune_prana.js` | L | 10 h |
+| 6 | Make a desert, carry worms | `dune_green.js` reversed, `dune_lift.js` | L | 8-10 h |
+
+Eras 4 to 6 need new outfits, voices and bosses, so they come last.
+
+### 6.3 Start again without losing the base
+
+| Kept | Reset | Gained |
+| --- | --- | --- |
+| World, colony, machines, ships, items, schematics, quest book | War map, gauges, leaders and moods, operations | A chronicle page, a banner, one legacy |
+| House, unless the player asks to change | Reputation moves halfway to 0 | |
+
+One **legacy** per era, chosen by the group and small: one more free squad per operation, a caravan 10 % cheaper, one more plan fragment per site, or veterans (one company with 25 % more health).
+
+After any era the group may also choose **a new cycle**: back to era 1 with other tempers, another first ruler, and hinges that remember the last cycle. An era played again should take 6 to 8 h (E), because the base is ready.
+
+## 7. One long loop per profile
+
+| Profile | Loop | Needs from others |
+| --- | --- | --- |
+| Builder | Order seen, line built, goods shipped, a better plan received, a faster line | Pilot to deliver; explorer for plans |
+| Explorer | Rumour, expedition, plan or site found, sold or shared, next rumour farther | Builder for ships and fuel; fighter for guarded sites |
+| Fighter | Scout, battle, captain, clue to the boss of the era, boss | Supplies and soldiers |
+| Colony | Barracks and farms, companies and bread, House rank, new buildings | Parts from the factory; protection |
+
+| Content | Detail | Time gained (E) | Effort | Reuses |
+| --- | --- | --- | --- | --- |
+| Operations | Differ by land, enemy and gun | 12-15 h | M | `dune_war*.js`, `dune_camps.js`, `dune_acts.js` |
+| Great battles | Preparation 4-6 h, battle under 1 h. One per House story, one per era | 5-7 h each | L | operations, `dune_enfeil.js` |
+| Factory orders | Three sizes; the largest is too long to make by hand | 10-15 h for the builder | S after the front | depot, `housePrice` |
+| Rare plans | In 3 fragments: found at a site, bought from a leader, or taken from a boss. Open side machines, gun and ship parts, never an essential step | 10-15 h for the explorer | M | `dune_schematics.js`, `dune_guild.js`, `deepSites` |
+| Negotiated trade | A route between two worlds; its price falls when repeated and recovers in 5 days | 5-8 h | S | `dune_smugglers.js`, `dune_choam.js` |
+| House champions | Six captains with one rule each: shield, poison, worm, Voice, traps, Sardaukar pair | 6-8 h | M | `dune_boss.js`, `dune_duel.js` |
+| Boss of the era | One per era, two variants depending on the hinge | 1-2 h each | M each | `dune_boss.js`, `dune_enfeil.js` |
+
+Plan fragments always have two paths, work or people. A plan is unlocked for the team.
+
+### Target hours (E)
+
+First full pass, alone / four players.
+
+| Profile | Today | After batches 1 to 3 | After batch 6 (eras 1 and 2) | With all eras |
+| --- | --- | --- | --- | --- |
+| Builder | 30-35 / 20-25 | 55 / 40 | 75 / 55 | 110 / 85 |
+| Explorer | 35-40 / 25-30 | 50 / 35 | 75 / 55 | 110 / 85 |
+| Fighter | 30 / 20-22 | 45 / 35 | 65 / 50 | 100 / 80 |
+| Colony | 45-60 / 35-45 | 65 / 50 | 80 / 65 | 115 / 95 |
+
+These hours are only worth it if battles stay different from each other. If the timed evening shows that the third operation is boring, add variety before adding eras.
+
+## 8. Batches, in order
+
+| Batch | Content | Effort | Why here |
+| --- | --- | --- | --- |
+| 0 | Timed evening (#147). Test: 20 of our soldiers against 20. Results of `BIG_BATTLES_PERF.md` | S | Replaces the guesses |
+| 1 | **The front**: operation, depot, groups with follow, hold and attack, one gun, charges, card, player scaling | M | Serves the four profiles at once, and is the base of everything else |
+| 2 | **The great battle**: three sectors, reserves in figures, guns, first vehicles, the end of the story needs an army | L | The owner's first wish; needs batch 1 and the study |
+| 3 | **Leaders**: temper, mood, five plans (offensive, factory order, embargo, truce, expedition), Fremen squads | M | Makes batches 1 and 2 vary by themselves |
+| 4 | Convoys and the escort order, outposts and their defence, colony companies, marriage, betrayal, assassination | M-L | Depth for groups |
+| 5 | Plan fragments, trade routes, six champions | M | Explorers and fighters |
+| 6 | Chronicle, votes, legacy, eras 1 and 2 | M | Long game |
+| 7 | Era 3, then 4, 5, 6 one at a time | M, then L each | High cost per hour |
+
+**Why not the leaders first.** They were the first idea and are cheaper to code. But most plans of 5.5 need something in the world that players can answer, and the front is that thing. In batch 1 the House's speaker already announces the operation.
+
+**Why not the great battle first.** It needs the depot, the squads, the card and the scaling, and its size depends on the performance study. Batch 1 is the same battle in small, playable alone.
+
+If batch 1 is late, batch 3 can start in parallel: they only share `st.front`.
+
+## 9. Batch 1: the front, ready to code
+
+### 9.1 Scope
+
+One operation at a time on the server, always an attack, on Arrakis. Not included: sectors, reserves in figures, vehicles, convoys, defence, moods, fuel, colony companies, any lock on the story.
+
+| File | Role |
+| --- | --- |
+| `dune_front_engine.js` (new) | Rules only, no game call, tested with Node |
+| `dune_front.js` (new) | Depot, card, soldiers, battle, commands |
+| `Soldier.java`, `Troop.java` in `mods-src/dune-creatures` | Side, group, order and post, saved with the soldier; three missing troops; one goal that obeys the order |
+| `dune_war_engine.js` | `warTarget` ignores the land of the open operation; `frontOpen` is called at the end of `warTurn` |
+| `dune_war.js` | News line at dawn |
+| `dune_acts.js` | Reuse `actSpot`; `actSiegeTick` uses a frozen player count |
+| `tools/test_front.js` (new), `tools/test_war.js`, `tools/balance_model.py` | Checks |
+| Language files, `tools/build_quests.py` | Texts in 11 languages, one optional quest "The front" |
+
+### 9.2 Saved data
+
+Inside `dune_war`, so that a copy of the state gives a right forecast:
+
+```
+st.front = {
+  id, day, until,             // war day opened, last day
+  house, foe, land,
+  n,                          // frozen player number for stocks and posts
+  need: { bread, water, powder, sheet },
+  have: { bread, water, powder, sheet },
+  posts, squads,              // squads handed in
+  levy,                       // free squad already taken
+  scouted, state              // 'open', 'battle', 'won', 'lost', 'late'
+}
+st.frontNext                  // war day of the next operation
+st.frontHouses                // Houses that may be chosen, refreshed by dune_war.js before each turn
+st.frontN                     // average players, refreshed at the same time
+```
+
+The last two are inputs of the engine: it must not read players itself.
+
+In `persistentData` of the server: `dune_front_site` (dimension, x, y, z of depot and enemy camp), `dune_front_gave` (value given, per player id), `dune_front_players` (samples and sum for each of the last three days), `dune_players` and `dune_front_soldiers` (host settings), `dune_front_off`.
+
+A battle in progress is in memory only, like the sieges. After a restart the operation returns to `open`, with its stocks and squads as they were at the start of the battle. Soldiers carry a session tag, as in `dune_acts.js`, and those of an older session are removed.
+
+### 9.3 Cadence
+
+| Moment | What happens |
+| --- | --- |
+| Every 5 s, if the depot's chunk is loaded | The container is read, needed items are taken and counted |
+| Every minute | Player sample |
+| Each war day | If there is no operation and `st.day >= st.frontNext`, open one |
+| Open | 4 war days, 80 minutes of play, stopped when nobody is online |
+| End of an operation | Next one 1 day later after a victory, 2 days later otherwise |
+
+### 9.4 List of decisions
+
+1. **House:** the Houses with a sworn player online in the last three days, in turn. The Sisterhood has no troops: on a server with only Bene Gesserit players, it helps a foe of the House that leads the war.
+2. **Land:** among lands held by its foes, highest `spice + aim of the owner / 20`, times a draw between 0.7 and 1.3 from the seed. The last land of a House is never chosen, nor the land of the previous operation.
+3. **No land possible:** no operation, try again next day.
+4. **Site:** flat sand, 250 to 500 blocks from the colony of a sworn player, or from the spaceport if there is none; at least 250 from every colony. Tests of `campPlat` and `campRelief`. The enemy camp stands 80 blocks from the depot. The land gives its name and look, not its exact place: the lands of the engine have no coordinates.
+5. **Needs:** base bread 32, water 8, gunpowder 8, iron sheet 48, times the stock factor and the difficulty.
+6. **Enemy:** three waves of base 3, 3, 4, then a captain. `dune-creatures` soldiers of the foe; Sardaukar if it is Corrino. One gun.
+7. **Any player may deliver, hire and fight**, whatever their House. Points go to the House of the operation. A member of the attacked House is told about it and loses nothing by staying out.
+
+### 9.5 The battle
+
+- It starts when a player presses Attack at the depot. Others within 96 blocks have 30 s to press "I fight". Then `B` is frozen.
+- Posts are 24 blocks in front of the depot, 12 blocks apart. Squads walk to them.
+- A post is held while one of its soldiers lives. Each squad is one group: follow, hold, attack, by baton or by button.
+- From an empty post, 2 enemies arrive every 30 s, within the limit of enemies alive (24).
+- **Gun:** fires every 12 s at the post with most soldiers, red mark 3 s before. A charge planted for 8 s destroys it. Charges are made from 4 gunpowder and 1 iron sheet, or bought.
+- **Won:** all waves and the captain dead, every post held. **Lost:** no post held for 30 s, no fighter within 64 blocks for 60 s, or 15 minutes.
+- An attack with too few squads is allowed after a second confirmation. A new squad may be handed in during the battle, so a mistake can be repaired.
+- Each wave uses 1 water, 2 bread and 1 gunpowder per squad.
+- A death gives the usual consequences and the player may return.
+
+### 9.6 Results
+
+| Result | War | Players |
+| --- | --- | --- |
+| Won | Land changes hands with 12 men; House +3 in all, former owner -2; market follows | Solari of table 4.2: 80 % by value given, 20 % for fighters; reputation +3 |
+| Lost | House troops -4, land unchanged | Half of the solari for goods given |
+| Late or ignored | Nothing | Half of the solari for goods given |
+
+Stocks left over stay for the next operation, up to half of its needs.
+
+Money check: buying 48 iron from caravans costs about 48 spice, or 120 solari, and one mercenary squad 24, for a reward of 100 alone. Buying everything loses money; making it earns some. `balance_model.py` must confirm that no loop creates solari before the values are frozen.
+
+### 9.7 Messages
+
+Keys in `front.*`, at most three chat lines a day, everything else in the card.
+
+| Key | English text |
+| --- | --- |
+| `front.open` | %1$s prepares an attack on %2$s. The depot needs supplies and soldiers. |
+| `front.card` | Operation: %1$s against %2$s. %3$s days left. |
+| `front.missing` | Missing: %1$s |
+| `front.cannot` | One post would stay empty. This battle cannot be won yet. |
+| `front.ready` | The depot is full and the posts are manned. Attack when you wish. |
+| `front.post_lost` | The post to the %1$s has fallen. |
+| `front.gun` | Their gun is silent. |
+| `front.won` | %1$s holds %2$s. |
+| `front.lost` | The attack on %1$s has failed. The land stays with %2$s. |
+| `front.late` | The attack on %1$s is called off. |
+
+### 9.8 Commands
+
+| Command | Who |
+| --- | --- |
+| `/dune_front`, then `way`, `levy`, `hire`, `attack`, `join`, `order <group> follow, hold or attack` | All, through buttons |
+| `/dune_front on` or `off`, `soldiers <n>`, `/dune_players auto` or `<1-8>` | Operators |
+| `/dune_front open <house> <land>`, `fill`, `squads <n>`, `win`, `lose` | Operators, for tests |
+
+`off` closes the operation, pays for the goods in full and leaves the war as it is today.
+
+### 9.9 Server cost
+
+Outside a battle: one container read every 5 s when its chunk is loaded, one sample a minute, one JSON write per change. The depot does not force load its chunk. In a battle: at most 12 soldiers of ours and 24 enemies, targets chosen once a second, no path longer than 48 blocks. Goal: less than 10 ms per tick added at the 95th percentile. Today a server tick is 7 to 8 ms with one player (M, `PERFORMANCE.md`); a battle and five players were never measured. The methods come from `BIG_BATTLES_PERF.md`.
+
+### 9.10 Test with one client
+
+1. `node tools/test_front.js`: tables for 1, 2, 4, 8 players; 500 days with operations always won, never won, always ignored. The forecast equals the next day. `test_war.js` still passes.
+2. `/dune_players 1`, `/dune_front open atreides carthag`, read the card, follow the way.
+3. Put 48 sheets in the depot with a hopper, the rest by hand. Check the counters.
+4. Attack with no squad: the card warns, enemies come through both posts, the battle is lost.
+5. Take the levy, hire one squad, silence the gun, win. Check the payment, and the land in `/dune_war`.
+6. `/dune_players 8`, `fill`, `squads 4`, attack: read `spark` for the cost.
+7. Restart the server during a battle: the operation is open again, no soldier is left, nothing lost.
+8. Log out for ten minutes: the days left have not changed.
+
+### 9.11 To verify before coding
+
+| Point | If it fails |
+| --- | --- |
+| Our soldiers fight by House relation (`Relations.java`). In a battle they must follow the **side**, or they may shoot a player of another House who came to help | Compare the side first when a soldier has one |
+| They see 28 blocks and may leave a post to chase | The order limits the chase to 12 blocks from the post |
+| They are monsters, and may disappear far from players | Mark battle soldiers as persistent, and remove them by session tag |
+| A funnel, a train and a landed Sable ship can fill the depot | Deliver by hand or hopper in batch 1 |
+| 36 soldiers in one place | Lower the limit, more health each |
+
+Test 20 soldiers against 20 alone, before the rest: it decides batches 1 and 2.
+
+## 10. Risks
+
+| Risk | Answer |
+| --- | --- |
+| Hours are guesses | Batch 0 before batch 2 |
+| Great battles are too heavy for a small server | Total in figures, visible number set by the host, floor of 40 |
+| Players feel useless among soldiers | Guns, charges, flags and the commander need a player; soldiers hold, they do not win |
+| Supply becomes a chore | One operation at a time, no penalty when ignored, factories can fill the depot alone |
+| A player alone is crushed | Mercenaries, free levy, x1 stocks, 70 % of the great army given by the House |
+| Soldiers get stuck on dunes | Short paths, posts near the depot, follow limited to 32 blocks |
+| Our soldier code costs more than expected | The rules do not depend on it; Villager Recruits stays a second choice (section 3.9) |
+| Factory goods create money | `balance_model.py` in the checks |
+| Too many chat lines, 11 languages | Three lines a day for the front; few keys, sentences with parameters |
+| Eras need many models and voices | Eras 1 to 3 first, with what exists |
+| Scripted leaders become predictable | Tempers drawn at each era, method changed after two failures |
+| Platform rules on AI | No model in the pack. Separately, check the disclosure rules for content already made with AI before release (#172 to #174) |
+
+## 11. Questions for the owner
+
+| # | Question | Default |
+| --- | --- | --- |
+| 1 | Small front first, then the great battle, then the leaders? | Yes. The great battle is built on the front |
+| 2 | If the great battle is lost, what is lost? | Time and half of the stock. Never the base or the save |
+| 3 | Must every end of the story need an army, also for the Bene Gesserit and the smugglers? | Yes, they call an ally's army and pay for it |
+| 4 | Do eras follow the books, or may players change them? | Players may change them at two hinges per era |
+| 5 | A new era resets the war and halves reputation, and keeps the base. Is that right? | Yes, after a vote |
