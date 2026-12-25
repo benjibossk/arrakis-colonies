@@ -189,7 +189,7 @@ function opsCard(s, p) {
   p.tell(TR('op.title').color('gold'))
   if (!opsLive(data)) {
     p.tell(TR('op.none').color('gray'))
-    Object.keys(OPS).forEach(id => {
+    Object.keys(OPS).filter(id => typeof eraShows != 'function' || eraShows(s, id) === true).forEach(id => {
       p.tell(TR('op.' + id + '.name').color(data.done[id] ? 'green' : 'white'))
       p.tell(TR('op.' + id + '.about').color('gray'))
       let row = []
@@ -304,6 +304,7 @@ function opsStartCmd(s, p, id, way) {
   let data = opsLoad(s)
   if (opsLive(data)) { p.tell(TR('op.busy').color('red')); return }
   if (!OPS[id] || !OPS[id].ways[way]) { p.tell(TR('op.unknown').color('red')); return }
+  if (typeof eraShows == 'function' && !eraShows(s, id)) { p.tell(TR('era.locked').color('red')); return } // dune_eras.js
   if (String(p.level.dimension) != OPS_ARRAKIS) { p.tell(TR('op.from_arrakis').color('red')); return }
   if (OPS[id].ways[way].some(step => step.place == 'store') && (!dvTravelOpen(p) || dvShut(s, 'giedi'))) { p.tell(TR('op.no_travel').color('red')); return }
   data.num++

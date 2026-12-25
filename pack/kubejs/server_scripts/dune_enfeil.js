@@ -635,6 +635,7 @@ function enfMelee(s, run) {
 
 // ---------- the end ----------
 function enfWin(s, run) {
+  if (typeof eraDeed == 'function') eraDeed(s, 'enfeil_won') // dune_eras.js
   enfHere(s, run).forEach(p => {
     enfUp(s, p)
     musicMoment(p, 'victory')
