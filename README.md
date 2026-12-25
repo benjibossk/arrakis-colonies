@@ -123,7 +123,7 @@ It contains no Minecraft files, no third-party mod jars, no film or game images 
 
 ## Installing
 
-The pack is in early beta. Until the first release is approved on CurseForge, you can only build it yourself (see below).
+The pack is in early beta. Until the first release is approved on CurseForge, you can only build it yourself (see below). Full steps: [docs/INSTALL.md](docs/INSTALL.md).
 
 ### Players
 
@@ -151,7 +151,7 @@ If a step fails, open an issue: that is the most useful report you can make.
 
 ### Building the release files
 
-`python tools/build_release.py --out <folder outside the repo>` builds and checks the CurseForge zip and the server pack. It needs Python 3.11+ and takes our compiled jars with `--jar` and the music folder with `--music` (made by `tools/build_music.py`, not in git). The publication steps are in [docs/curseforge/README.md](docs/curseforge/README.md).
+`python tools/build_release.py --out <folder outside the repo>` builds and checks the CurseForge zip and the server pack. It needs Python 3.11+ and takes our compiled jars with `--jar` and the music folder with `--music` (made by `tools/build_music.py`, not in git). `python tools/check_release.py <folder> --online` checks the two archives without starting the game. The publication steps are in [docs/curseforge/README.md](docs/curseforge/README.md).
 
 For development, `pack/pack.toml` is a regular [packwiz](https://packwiz.infra.link/) pack. A plain packwiz install does not include our own jars or the Arrakis dimensions data pack.
 
