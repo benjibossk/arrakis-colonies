@@ -82,16 +82,18 @@ def mode_de(h, c):
     return dict(noble='d', savant='s', technicien='r', courrier='r').get(c, 'n')
 
 def tete_var(h, v, fem, mode, p, genre='a'):
-    """hair, headgear, beard and gear of variant v (tools/tetes_traits.py)"""
+    """hair, House cap and skull of variant v (tools/tetes_traits.py)"""
     r = R(f"{h}_t{v:02d}{'f' if fem else 'm'}_{mode}{genre}")
     col = TEINTES[(v + v//10) % len(TEINTES)]
     if h == 'hk':
-        if mode != 'cas': T_.harkonnen(r, v, genre)
+        if mode != 'cas':                           # same skin as the face of the variant
+            peau = PEAUX[h][(VISAGES[v][0] + bool(fem)) % 6]
+            T_.harkonnen(r, v, genre, m_(peau), m_(teinte_(peau, .84)))
     elif h == 'bg': T_.soeur(r, v, col)
-    elif mode == 'cas':                             # closed helmet or body turban: only the women's strands show
-        if fem and v % 2: hair(r, 'tresse' if v % 4 == 1 else 'queue', col, False, -4.2, True)
-    elif h == 'fr': T_.fremen(r, v, fem, genre, col, hair, p)
-    else: T_.civil(r, h, v, fem, mode, genre, p, col, hair, coiffe_maison)
+    elif mode == 'cas' or h == 'fr':                # casque ou turban du corps : seules les meches des femmes depassent
+        if fem and v % 2: hair(r, ['tresse', 'queue', 'natte2', 'long'][v//2 % 4] if mode != 'cas' else 'tresse' if v % 4 == 1 else 'queue', col, False, -4.2 if mode == 'cas' else -2.2, True)
+        if v in T_.RARE and genre != 'e' and mode != 'cas': T_.balafre(r)
+    else: T_.civil(r, h, v, fem, mode, genre, p, col, hair, coupe, coiffe_maison)
     return r
 
 # ---------------------------------------------------------------- faces
@@ -348,7 +350,7 @@ def etoffe(nom, v):
     y, z = (-1.1, -5.55) if garde else (-2.25, -4.85) if fr else (-2.6, -5.25)
     if (k+t) % 3 == 1: b('head', -4.75, y+.2, z-.12, 9.5, .6, .5, c2)
     elif (k+t) % 3 == 2: b('head', 0 if s > 0 else -4.6, y+.1, z-.15, 4.6, 1.7, .5, c)
-    if garde: T_.couvre_chef(r, v, T)
+    if fr: T_.plis(r, v, ht+.6, c)
     return r
 
 # ---------------------------------------------------------------- sets
@@ -385,6 +387,7 @@ def ecrire_tetes(P, MAISONS, CL, reliefs):
                 l += pose(tete_var(h, v, fem, mode, P[h], genre))
                 if ferme: l += pose(usure(ferme, v))
                 elif mode == 'cas': l += pose(etoffe(h+'_garde', v))
+                elif h == 'fr': l += pose(etoffe('fr_turban', v))
                 return l
             man['jeux'][f'{h}_{c}'] = jeu(ferme and f'{h}_{ferme}' or f'{h}_{mode}{genre}', calques)
     for n, j in FIXES.items():

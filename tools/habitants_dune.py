@@ -60,12 +60,11 @@ def tablier(r, p, m=None):
     r.b('body', -1.8, 4.6, -3.7, 3.6, 2.4, .9, p['s'])
 
 # ---------------------------------------------------------------- tetes et bustes propres a chaque Maison
-TISSU_EN_CALQUE = False    # colony citizens: the Fremen headcloth is a head layer of tetes_dune, so that it varies
 def tete(r, p, h, coiffe=True, cheveux=0):
     # neutral body: only the pieces of the House. Face, nose, ears, hair, marks and House cap = layers of tetes_dune (NV variants)
     if h == 'hk':
         r.b('head', -1.4, -6.4, 3.6, 2.8, 4.6, 1.2, p['m']); r.b('head', -.5, -4.8, 4.2, 1, 1.4, .9, p['l'])
-    elif h == 'fr' and not TISSU_EN_CALQUE:
+    elif h == 'fr':
         r.b('head', -4.9, -9, -4.4, 9.8, 2, 9.6, p['t']); r.b('head', -4.9, -7.4, -4, 1.2, 7.2, 9, p['t']); r.b('head', 3.7, -7.4, -4, 1.2, 7.2, 9, p['t'])
         r.b('head', -4.6, -7.4, 4, 9.2, 7.8, 1.3, p['t']); r.b('head', -4.7, -2.3, -4.8, 9.4, 2.4, 4.6, p['a'])
         r.b('head', -4.7, -7.7, -5.2, 9.4, 1.3, 1.2, p['a'])
@@ -366,8 +365,7 @@ if __name__ == '__main__':
         for c, f in CL.items():
             r = R(f'{h}_{c}')
             if h == 'bg': bg_robe(r, P[h], c in BG_CL)
-            else:
-                TISSU_EN_CALQUE = True; f(r, P[h], h); TISSU_EN_CALQUE = False
+            else: f(r, P[h], h)
             r.ecrit(reliefs)
         regles['citoyens'][maison] = dict(defaut=h+'_civil', **{j: f'{h}_{c}' for j, c in JOB.items()}, **SOLDATS.get(maison, {}))
         cache = {}; n = 0
