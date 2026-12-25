@@ -271,7 +271,7 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     g.w.mobs.slice().forEach(m => { if (m.tags.indexOf('dop_angry') >= 0) g.kill(m) })
   } else {
     if (step.kind == 'hold') play(g, p, g.run(), true)
-    g.w.players.forEach(q => { q.dim = 'dune:caladan' })
+    g.w.players.forEach(q => { q.x += 9000 }) // far away in the same world: a place may be on any planet
     g.w.mobs.slice().forEach(m => g.kill(m))
     g.second(20 * 60)
   }

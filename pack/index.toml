@@ -258,47 +258,47 @@ hash = "d2d30af0495aa1ed92a7e1d35a3987642dd0a47005ca450a817eaf492af771af"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "319f5e793dd7ce89cc0e7feeb69033db9d35042ee025b801f3e96efd5e3cfc9e"
+hash = "87d5ecdcfabb995d391701d4c19e845d640501e461e32df5f1745dc24906de75"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "44c8707e09f4424f7084c2debc8abbdea33cc6549b48ce31f44f17c967c3fa55"
+hash = "8b798ef61cb8b8ac68b4a35ce4d16a4b4bab4f61e058f095a3ff5b91661c0e47"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "57895f5fc7e2ad8f0cd45733ff9f6524c6a5db2255022bebb8709178af1acea1"
+hash = "b6f8b4ff92c4d2368a70b5f1f32ff025c4816d80c8bba39b0568db2fa2b1a0d6"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "9690fca56a33e4efeca9413b76a45fd6d4fc11a74ab2d8fd48159c9d11a1af59"
+hash = "4559dab61e76c988829b548beca5935f8a3aa31407f93cd72c09ccf257cf4768"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "847e3b4b328edf6182851b0b53e16166c185251aba23e1f0b410fffa58a5433c"
+hash = "b56e9aed3fd1c1af7a7b1faddd959cac98a80ef3b9e0d5a5ddd335155834d493"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "e64feeaa4537f6c76e6cdbc8cb3952a4c14500d3750d1e9a0fd1bf75156056d8"
+hash = "27763dd36f14ba3563a883ec47d9dd6bb43b257f533b938fe0091524aef272c0"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "8123327c46a88a571cefbf972b5aaa452afcf3fa2b7d618ea6b6885c732c648f"
+hash = "474211c06ddc61e29eed234556ed4c2c4a739d8f8511fe922ce320ae6f8284a5"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "d0209d25b3f86015f1ea89a36f86a0da41833d351cea65cc725620a1e77820dd"
+hash = "7df8bd382393af8a7958c190239dfb339ad62e2c3d0e6f6a650bfb76e206fe45"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "bb047d5c627f46e8ca6a55a2d274db9d14f01f18e7a2883f3478217bd5ab86d8"
+hash = "5909989daf9188c38959dd065415b84be74b0c61ee174232d4256178dc0bedf4"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "17c5abc91c3869b697c4a6c999eb8f88d7f0c43b863ceaad53e7965a918b58d6"
+hash = "93891bc3339bb1e85586b0bc5e3e4b70d4389b732e8feeaf1afd35157d654ef3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "426c3727f8230b9489d174dce1479f6d564708ada93f8d7af81308801f23af5a"
+hash = "6fa00378753dab8fee06a0a210044147e550f5c977b8aa77aa6902ad24f44818"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/death_still.json"
@@ -14885,6 +14885,14 @@ file = "kubejs/data/dune/tags/worldgen/structure/arrakeen.json"
 hash = "cc366d9ae207767afb7f003f8b1974b9f81e6e9a66eddfbc76bb6acbe616a88c"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/caladan_hamlet.json"
+hash = "331da24962830fe07027eaec8c807f76578488e0aad6110a9dabfedf40149fd2"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/caladan_keep.json"
+hash = "5603d379d08c9bb0e7672474407cd47429d669a0c3f3e5682c4644ea79f3c0dd"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/caladan_places.json"
 hash = "d4485a52c58a10ceadac05b0f2af27955cba16e4ce37f2fd2ac9e7f9746032bb"
 
@@ -14907,6 +14915,10 @@ hash = "4e121ecab126abf2816cffebe2e67c13394f7c5db452a4f4c07f3a820f3b624e"
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/fremen_ruins.json"
 hash = "72b457d9d3504387a3b01b3b94dcf8c9dd7b6f0d3e6918320e836fff8e7cbdb3"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/fremen_village.json"
+hash = "5477c1b7176d297d0bcaa14a097dfe9abd62566502c71e8d9834c4eec6615084"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/giedi_arena.json"
@@ -14941,6 +14953,10 @@ file = "kubejs/data/dune/tags/worldgen/structure/imperial_keep.json"
 hash = "eb6f437fcf6ddaa9c38b39a2625a8cec412ab5c23a9d5b2fe60c22fff507867f"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/kaitain_pavilion.json"
+hash = "f351c62918d53fd223a27fc0b1ddd95115008eb3460cb5f4720ef0294b5f2437"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/kaitain_places.json"
 hash = "3c68aeceac5a861163aa3b2e709af5afb5092818db1d55ae4ef75d1f79a152b9"
 
@@ -14949,8 +14965,16 @@ file = "kubejs/data/dune/tags/worldgen/structure/kaitain_theatre.json"
 hash = "3d19de59999fd79481dbb1d785e34dbb664aab01dcf8555afda8acca538088a6"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/salusa_parade.json"
+hash = "d83c8e715fd868734a064b93ad6d203d3d79054769735c822777935f6a963330"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/salusa_places.json"
 hash = "62884cac43a8d9969f6f677ee591a3102ec5a7533e2246d3e47099adbd8c98fa"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/salusa_prison.json"
+hash = "03af0b96faa0777f5035e5fa197e20741f6d0475efe4bb52fb4ef3f0453e63af"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/sietch.json"
@@ -16618,7 +16642,7 @@ hash = "023019152526c28b8570df53cfd8ab3ce9b45e09013a5b24a27009223758eb75"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_d1b.js"
-hash = "26d904d141d807c0353394b7df7bea0cb4186f11b2bad81194e1b3300da22381"
+hash = "d73f1cce166c460ab86a619ffe0d89e875d22624e1731dd99a1b5c80f04c38d7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_d2.js"
