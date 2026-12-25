@@ -96,6 +96,14 @@ Per squad of 3 and per wave: 1 water, 2 bread, 1 gunpowder. Each shortage has on
 
 **Convoys (batch 4).** A player may declare a convoy. It pays 50 % more and the enemy knows its road: one ambush, made with the camp guards of `dune_camps.js`. An undeclared delivery is safe and pays the normal price. The risk is a choice.
 
+**As built (batch 4, `dune_convoy_engine.js`, `dune_convoy.js`, `dune_field.js`; not tried in game).** Where this differs, the code is right:
+
+- One convoy at a time, for the front depot or an outpost. Players load real goods (400 at most); they are taken from them at that moment.
+- The cart is a buggy moved by script at 2.5 blocks a second, because an NPC cannot drive. It waits when no player is near.
+- The raiders are House soldiers, not the camp guards. Their number follows the players present, the difficulty and the load; each squad of escort (two at most) takes a fifth away.
+- A lost convoy still delivers half of its goods. A convoy forgotten for 2 war days goes home and the goods are given back, also after a restart.
+- Going to an outpost it pays each player a sixth of the value in solari instead of front pay.
+
 **Fronts that move.** A victory moves the depot to the next land and keeps half of the unused stock. A land won but not supplied for 10 war days loses its men, and the enemy may take it back. That is the only thing lost, never a player's property.
 
 ### 3.3 Why players alone cannot win
@@ -107,10 +115,16 @@ The rule must have a reason the player can see. A battlefield has **posts**, and
 | House levy | Free, taken from the House's troops (`pool`) | Reputation 10 | 1 |
 | Mercenaries, a squad of 3 | 24 solari | None: the path for a player alone | 1 |
 | Fremen allies | 8 water bottles a squad | Fremen reputation 20, Fremen not the enemy | 3 |
-| Colony barracks | Food | A barracks in the colony; reading its level by script is **unverified** | 4 |
+| Colony barracks | Food | A barracks in the colony; its level is read from the building named `barracks` (not tried in game) | 4 |
 | Officer turned to your House (`dune_officers.js`) | The one already captured | Leads one squad, which gets 25 % more health | 4 |
 
 Colony guards never leave and never die at the front: the barracks only decides how many recruits you get.
+
+**As built (batch 4, `dune_company_engine.js` and `dune_company.js`; not tried in game).** `/dune_company` shows the card.
+
+- `/dune_company levy` turns 24 bread and 8 purified water into one muster order of your House (mercenaries for the Bene Gesserit). You must stand within 128 blocks of a colony you manage.
+- Squads per war day and colony: 1 at barracks level 1 or 2, 2 at 3 or 4, 3 at 5.
+- The officer you turned leads your first squad of each front operation of his House. If that squad is lost he is wounded for 5 war days, never dead. One officer per player, and he does not go to great battles.
 
 **Carrying soldiers.** In batch 1 a squad is an item, a **muster order**. A player on foot carries one, a pilot in a craft carries up to four. The soldiers appear when it is handed in at the depot. In a great battle one order is a company of 12. Passengers seated in the troop transport come later, after a test with Sable.
 
@@ -243,6 +257,15 @@ A **group** is 3 to 12 soldiers of the same army. A player commands up to three 
 | Hold | The site stays as an outpost with a flag and a garrison (one group on Hold). At most three outposts | 4 |
 | Gain | A garrison that is fed gives its House a little spice each war day, collected at the outpost | 4 |
 | Lose | No food for 10 war days, or a lost defence announced one war day before, with a player online | 4 |
+
+**As built (batch 4, `dune_outpost_engine.js` and `dune_outpost.js`; not tried in game).**
+
+- `/dune_outpost build` costs one muster order and 32 iron sheets. The sheets are free within 80 blocks of an operation just won. Three posts per House; the garrison is 9 men at most.
+- A man eats 2 bread and 1 water per war day. The store holds 6 days. A warning comes after 7 days without food, the post is lost after 10.
+- A fed post makes 1 spice a day, plus 1 per squad, and keeps 15 at most until a player collects it.
+- A raid is announced one war day before (35 % a war day, never in the first 2 days). The enemy must hold the flag alone; the fight lasts 5 minutes at most. If nobody comes, the number of men decides.
+- Nothing is counted while no player of the House is online.
+- The Escort order exists in the soldiers (`dune-creatures`) and is used by convoys. The command baton is not part of this batch.
 
 FTB Chunks claims and MineColonies borders protect what players build. **They are never conquered**, and an outpost cannot be placed inside them. A House that loses all its outposts keeps its bases.
 
@@ -410,12 +433,13 @@ Rules in `dune_leaders_engine.js`, game link in `dune_leaders.js`, tests in `too
 | Truce | Carried with one sheet of paper, adds 2 days | |
 | Expedition | Goes to a deep wreck that already exists. No new site | The wreck may already be looted: the first to stand there settles it |
 | Betrayal | Included, although batch 3 lists five plans. Stopped with a paid informer | It gives the truce a stake |
-| Marriage, assassination | Not done | Marriage needs the great battle; both are batch 4 |
+| Marriage | Announced 2 war days before. A House never marries into the one it hates. An escort (one muster order) adds 3 days of peace; a banquet given by a player of either House adds one lent company; a player of a third House can spoil it for 24 solari, and both Houses then hold a grudge in public | Batch 4. Lent companies join the next great battle, never against the other spouse |
+| Assassination | A rumour 2 war days before names the target and the means, not the author. A guard (one muster order) always stops it. A poison snooper stops poison only, and names the author. Sent by the Baron, Shaddam and Staban Tuek only | Batch 4. The wounded leader makes no new plan for 3 days; the front, run by the war itself, can still open |
 
 - Variety: no leader spends more than half of the plans on one kind, and each shows at least three kinds (checked by the tests). Mohiam mediates, starves one of the two Houses closest to their aim, and sends searches; never an offensive.
 - "Fremen squads" of batch 3 already exist since batch 1.
 - The leaders are saved in `dune_war` as `st.lead`; an older save without it loads and gets new leaders. `/dune_leaders off` gives back the war as before.
-- Operators: `/dune_leaders on`, `off`, `reset`, `plan <house> <kind>`. Players: `/dune_leaders`, `chronicle`, `give`, `gift`, `carry`, `watch`.
+- Operators: `/dune_leaders on`, `off`, `reset`, `plan <house> <kind>`. Players: `/dune_leaders`, `chronicle`, `give`, `gift`, `carry`, `watch`, `escort`, `sabotage`, `guard`, `snooper`.
 
 ## 6. The books as six eras
 
