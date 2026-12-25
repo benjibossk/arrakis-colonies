@@ -32,7 +32,7 @@ Needs a Java 21 JDK, 8 GB of free memory and an internet connection for the firs
 Needs git, Python 3.11+, a Java 21 JDK (`JAVA_HOME`). From the repository root, in a POSIX shell (Git Bash works):
 
 ```sh
-for m in creatures pillards ships ui vehicles worms; do (cd mods-src/dune-$m && ./gradlew --no-daemon build) || break; done
+for m in creatures pillards ships ui vehicles worms; do (cd mods-src/dune-$m && ./gradlew --no-daemon clean build) || break; done
 J=""; for m in creatures pillards ships ui vehicles worms; do J="$J --jar mods-src/dune-$m/build/libs/dune-$m-1.0.0.jar"; done
 python tools/build_release.py --out ../arrakis-release $J          # add --music <folder> if you have the tracks
 python tools/check_release.py ../arrakis-release --online

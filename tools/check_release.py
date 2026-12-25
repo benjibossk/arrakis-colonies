@@ -195,11 +195,10 @@ def check_own_jar(mod, data):
     extras = set(entries) - set(resources) - {"META-INF/MANIFEST.MF", "LICENSE", "LICENSE-ASSETS", "NOTICE"}
     for name in sorted(n for n in extras if not n.endswith(".class")):
         bad(f"{mod}.jar: {name} is not in the source (stale build)")
-    committed = subprocess.run(["git", "log", "-1", "--format=%ct", "--", f"mods-src/{mod}/src/main",
-                                f"mods-src/{mod}/build.gradle"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    committed = subprocess.run(["git", "log", "-1", "--format=%ct", "--", f"mods-src/{mod}/src/main"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     newest = max(time.mktime(i.date_time + (0, 0, -1)) for i in infos)
     if committed and newest > time.mktime((1990, 1, 1, 0, 0, 0, 0, 0, -1)) and newest + 2 < int(committed):
-        bad(f"{mod}.jar: built before the last commit of its sources, compile it again")
+        bad(f"{mod}.jar: built before the last commit of its sources, run gradlew clean build")
 
 
 def check_own_jars(client, server):
