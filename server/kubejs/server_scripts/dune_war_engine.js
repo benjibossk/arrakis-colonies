@@ -90,6 +90,8 @@ function warTarget(st, h, rnd) {
   const best = { land: null, score: 0 }
   Object.keys(WAR_LANDS).forEach(l => {
     if (foes.indexOf(st.own[l]) < 0) return
+    // the land of an open operation waits for the players (dune_front_engine.js)
+    if (st.front && (st.front.state == 'open' || st.front.state == 'battle') && st.front.land == l) return
     let odds = st.pool[h] / (st.men[l] * WAR_LANDS[l].wall + 1)
     if (odds < 1.05) return
     let score = Math.min(odds, 2) * (2 + warYield(st, l) + st.aim[st.own[l]] / 20) * (0.7 + 0.6 * rnd())
@@ -148,6 +150,7 @@ function warTurn(st, rnd) {
   })
   warSisters(st, rnd)
   WAR_KEYS.forEach(h => warAim(st, h, warDaily(st, h)))
+  if (typeof frontOpen == 'function') frontOpen(st, rnd)
   return warWinner(st)
 }
 
