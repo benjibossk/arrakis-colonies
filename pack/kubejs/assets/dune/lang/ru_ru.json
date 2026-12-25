@@ -915,5 +915,14 @@
   "dune.officer.escaped": "Вы слишком долго медлили: капитан снова взялся за клинок.",
   "dune.why.ransom": "Офицер выкуплен",
   "dune.why.turned": "Офицер переманен",
-  "dune.why.executed": "Пленник казнён"
+  "dune.why.executed": "Пленник казнён",
+  "dune.smug.truth_button": "[Вещающая Истину: %s соляри]",
+  "dune.smug.truth_poor": "Сестра слушает за %s соляри, не меньше.",
+  "dune.smug.truth_intro": "Сестра Бене Гессерит выслушивает главаря и тихо говорит с вами.",
+  "dune.smug.truth_own": "Вас учили слышать ложь в голосе.",
+  "dune.smug.truth_true": "%s: он говорит правду.",
+  "dune.smug.truth_trap": "%s: ловушка. Солдаты ждут этот ящик.",
+  "dune.smug.truth_false": "%s: груз поддельный. В ящике только песок.",
+  "dune.smug.contact_false": "Песок! Ящик набит песком. Я не заплачу ничего, и ваши %s соляри не вернутся.",
+  "dune.smug.trap_sprung": "Вас ждали!"
 }

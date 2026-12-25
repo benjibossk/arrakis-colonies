@@ -915,5 +915,14 @@
   "dune.officer.escaped": "待ちすぎた。隊長は再び刃を取った。",
   "dune.why.ransom": "士官の身代金",
   "dune.why.turned": "士官の寝返り",
-  "dune.why.executed": "捕虜の処刑"
+  "dune.why.executed": "捕虜の処刑",
+  "dune.smug.truth_button": "[真実審判師：%sソラリ]",
+  "dune.smug.truth_poor": "修女が耳を傾けるのは%sソラリからだ。",
+  "dune.smug.truth_intro": "ベネ・ゲセリットの修女が親方の言葉を聞き、そっとあなたに告げた。",
+  "dune.smug.truth_own": "あなたは声に潜む嘘を聞き分ける訓練を受けている。",
+  "dune.smug.truth_true": "%s：彼は真実を語っている。",
+  "dune.smug.truth_trap": "%s：罠だ。兵がこの箱を待ち構えている。",
+  "dune.smug.truth_false": "%s：積荷は偽物だ。箱の中身は砂だけ。",
+  "dune.smug.contact_false": "砂だ！この箱は砂ばかりじゃないか。金は払わん。お前の%sソラリも返らんぞ。",
+  "dune.smug.trap_sprung": "待ち伏せされていた！"
 }

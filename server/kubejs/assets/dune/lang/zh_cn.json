@@ -915,5 +915,14 @@
   "dune.officer.escaped": "你犹豫得太久，队长又拿起了刀。",
   "dune.why.ransom": "军官已赎回",
   "dune.why.turned": "军官倒戈",
-  "dune.why.executed": "处决俘虏"
+  "dune.why.executed": "处决俘虏",
+  "dune.smug.truth_button": "[真言师：%s 索拉里]",
+  "dune.smug.truth_poor": "这位姐妹至少要收 %s 索拉里才肯倾听。",
+  "dune.smug.truth_intro": "一位贝尼·杰瑟里特姐妹听完头目的话，低声对你说。",
+  "dune.smug.truth_own": "你受过训练，能听出话语中的谎言。",
+  "dune.smug.truth_true": "%s：他说的是实话。",
+  "dune.smug.truth_trap": "%s：是个圈套。军队正等着这只箱子。",
+  "dune.smug.truth_false": "%s：货物是假的。箱子里只有沙子。",
+  "dune.smug.contact_false": "沙子！这箱子里全是沙子。我一分钱也不付，你的 %s 索拉里也别想拿回去。",
+  "dune.smug.trap_sprung": "他们早就在等你了！"
 }

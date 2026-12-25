@@ -2,6 +2,7 @@
 // hands out one sealed crate at a time; a contact waits at every other spaceport. A deposit is paid for
 // the crate and comes back on delivery. Off Caladan, the local troops may search the traveller.
 //   /dune_contract <caladan|giedi|kaitain>   accept, next to the boss (the chat buttons run it)
+//   /dune_contract truth                     pay a Truthsayer to weigh the boss's words
 //   /dune_contract drop                      give up, the deposit is lost
 //   /dune_contract reset <player>            op: forget everything
 const SmugList = Java.loadClass('java.util.ArrayList')
@@ -16,6 +17,38 @@ const SMUG_RUNS = {
   caladan: { rep: 0, pay: 130, gain: 3, search: 0 },
   giedi: { rep: 10, pay: 170, gain: 4, search: 0.5 },
   kaitain: { rep: 25, pay: 240, gain: 5, search: 0.75 }
+}
+
+// Not every offer is honest: some are traps (the troops know), some crates hold nothing but sand. A Truthsayer hears it;
+// the Bene Gesserit hear it by themselves. The truth of an offer holds for the game day.
+const SMUG_TRUTH = { fee: 30, trap: 0.15, fake: 0.1 }
+function smugFate(p, k) {
+  const d = p.persistentData, day = Math.floor(Number(p.server.overworld().time) / SMUG_DAY) + 1, key = 'smug_fate_' + k
+  if (d.getInt(key + '_day') != day) {
+    let r = Math.random()
+    d.putString(key, r < SMUG_TRUTH.fake ? 'false' : SMUG_RUNS[k].search > 0 && r < SMUG_TRUTH.fake + SMUG_TRUTH.trap ? 'trap' : 'true')
+    d.putInt(key + '_day', day)
+  }
+  return String(d.getString(key))
+}
+const smugOpen = p => Object.keys(SMUG_RUNS).filter(k => getRep(p, 'smugglers') >= SMUG_RUNS[k].rep)
+const SMUG_TONES = { 'true': 'green', trap: 'red', 'false': 'yellow' }
+function smugHeard(p) {
+  smugOpen(p).forEach(k => {
+    const fate = smugFate(p, k)
+    p.tell(TR('smug.truth_' + fate, TR('voyage.dest.' + k)).color(SMUG_TONES[fate]))
+  })
+}
+function smugTruth(server, p) {
+  if (!smugNear(p, 'smuggler_boss')) { p.tell(TR('smug.boss_far').color('red')); return }
+  if (smugDest(p) || smugNow(server) < p.persistentData.getDouble('smug_next') || getRep(p, 'smugglers') < 0) { smugBoss(server, p); return }
+  if (getFaction(p) != 'bene_gesserit') {
+    if (dvCount(p, DV_MONEY.solari) < SMUG_TRUTH.fee) { p.tell(TR('smug.truth_poor', SMUG_TRUTH.fee).color('red')); return }
+    dvTake(p, DV_MONEY.solari, SMUG_TRUTH.fee)
+    p.tell(TR('smug.truth_intro').color('light_purple'))
+  }
+  soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.amethyst_block.chime', 'player', 1, 0.7)
+  smugHeard(p)
 }
 
 function smugNow(server) { return Number(server.overworld().time) }
@@ -41,8 +74,12 @@ function smugBoss(server, p) {
   if (rep < 0) { sietchSays(p, 'smuggler_boss', TR('smug.boss_refuse')); return }
   if (now < d.getDouble('smug_next')) { sietchSays(p, 'smuggler_boss', TR('smug.boss_wait')); return }
   sietchSays(p, 'smuggler_boss', TR('smug.boss_offer', SMUG_DEPOSIT, SMUG_DAYS))
-  Object.keys(SMUG_RUNS).filter(k => rep >= SMUG_RUNS[k].rep).forEach(k =>
+  smugOpen(p).forEach(k =>
     dvTellraw(server, p, [dvButton('smug.offer', 'gold', '/dune_contract ' + k, TO('voyage.dest.' + k), SMUG_RUNS[k].pay)]))
+  if (getFaction(p) == 'bene_gesserit') {
+    p.tell(TR('smug.truth_own').color('light_purple'))
+    smugHeard(p)
+  } else dvTellraw(server, p, [dvButton('smug.truth_button', 'light_purple', '/dune_contract truth', SMUG_TRUTH.fee)])
 }
 
 function smugAccept(server, p, dest) {
@@ -53,6 +90,8 @@ function smugAccept(server, p, dest) {
   if (dvCount(p, DV_MONEY.solari) < SMUG_DEPOSIT) { sietchSays(p, 'smuggler_boss', TR('smug.poor', SMUG_DEPOSIT)); return }
   dvTake(p, DV_MONEY.solari, SMUG_DEPOSIT)
   dvTake(p, SMUG_CRATE, 99)   // a crate left over from a lost contract is worth nothing
+  d.putString('smug_fate', smugFate(p, dest))
+  d.putInt('smug_fate_' + dest + '_day', 0)   // the next offer is another one
   d.putString('smug_dest', dest)
   d.putDouble('smug_until', now + SMUG_DAYS * SMUG_DAY)
   d.putBoolean('smug_seen', false)
@@ -76,6 +115,12 @@ function smugContact(server, p) {
     return
   }
   if (dvCount(p, SMUG_CRATE) < 1) { sietchSays(p, 'smuggler_contact', TR('smug.contact_nocrate')); return }
+  if (String(p.persistentData.getString('smug_fate')) == 'false') {
+    smugClose(p, SMUG_DAY)
+    dvTake(p, SMUG_CRATE, 99)
+    sietchSays(p, 'smuggler_contact', TR('smug.contact_false', SMUG_DEPOSIT))
+    return
+  }
   const run = SMUG_RUNS[dest]
   // written before the payment: a second click finds no contract
   smugClose(p, SMUG_DAY)
@@ -89,13 +134,13 @@ function smugContact(server, p) {
 }
 
 // The search: troops come out from behind the booth, between the ships and the traveller
-function smugSearch(server, p, key, port) {
+function smugSearch(server, p, key, port, trap) {
   const at = `execute in ${DV_PLANETS[key].dim} positioned ${port.x + 0.5} ${port.y + 1} ${port.z - 11.5} run `
   if (key === 'kaitain') {
-    [2, -2].forEach(x => server.runCommandSilent(at + summonSardaukar({ rank: 'levenbrech', type: 'campshieldmaiden', at: x, hp: 36 })
+    ;(trap ? [4, 2, -2, -4] : [2, -2]).forEach(x => server.runCommandSilent(at + summonSardaukar({ rank: 'levenbrech', type: 'campshieldmaiden', at: x, hp: 36 })
       .replace('Tags:["sardaukar"]', 'Tags:["sardaukar","dune_patrol"]')))
   } else {
-    [-3, 0, 3].forEach(x => server.runCommandSilent(at + garde('harkonnen', `~${x} ~ ~`, ',"dune_patrol"', false)))
+    ;(trap ? [-6, -3, 0, 3, 6] : [-3, 0, 3]).forEach(x => server.runCommandSilent(at + garde('harkonnen', `~${x} ~ ~`, ',"dune_patrol"', false)))
   }
   server.persistentData.putDouble(`smug_patrol_${key}`, smugNow(server) + SMUG_PATROL_TICKS)
   server.runCommandSilent(`title ${p.username} title ${TJ('smug.search_title', 'dark_red')}`)
@@ -130,7 +175,9 @@ ServerEvents.tick(e => {
     const port = dvStored(server, key)
     if (!port || dvTerminalDist(p, port) > 40) return
     d.putBoolean('smug_seen', true)
-    if (Math.random() < SMUG_RUNS[dest].search) smugSearch(server, p, key, port)
+    const trap = String(d.getString('smug_fate')) == 'trap'
+    if (trap) p.tell(TR('smug.trap_sprung').color('dark_red'))
+    if (trap || Math.random() < SMUG_RUNS[dest].search) smugSearch(server, p, key, port, trap)
   })
 })
 
@@ -151,11 +198,13 @@ ServerEvents.commandRegistry(e => {
   const cmd = C.literal('dune_contract')
   Object.keys(SMUG_RUNS).forEach(k => { cmd.then(C.literal(k).executes(later((s, p) => smugAccept(s, p, k)))) })
   cmd.then(C.literal('drop').executes(later(smugDrop)))
+  cmd.then(C.literal('truth').executes(later(smugTruth)))
   cmd.then(C.literal('reset').requires(s => s.hasPermission(2)).then(C.argument('player', A.PLAYER.create(e)).executes(c => {
     const d = A.PLAYER.getResult(c, 'player').persistentData
     d.putString('smug_dest', '')
     d.putDouble('smug_next', 0)
     d.putInt('smug_done', 0)
+    Object.keys(SMUG_RUNS).forEach(k => d.putInt('smug_fate_' + k + '_day', 0))
     return 1
   })))
   e.register(cmd)

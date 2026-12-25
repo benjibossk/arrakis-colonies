@@ -915,5 +915,14 @@
   "dune.officer.escaped": "Du hast zu lange gewartet: Der Hauptmann greift wieder zur Klinge.",
   "dune.why.ransom": "Offizier ausgelöst",
   "dune.why.turned": "Offizier übergelaufen",
-  "dune.why.executed": "Gefangener hingerichtet"
+  "dune.why.executed": "Gefangener hingerichtet",
+  "dune.smug.truth_button": "[Wahrsagerin: %s Solari]",
+  "dune.smug.truth_poor": "Die Schwester hört erst ab %s Solari zu.",
+  "dune.smug.truth_intro": "Eine Schwester der Bene Gesserit hört dem Boss zu und spricht dann leise zu dir.",
+  "dune.smug.truth_own": "Du bist darin geschult, die Lüge in einer Stimme zu hören.",
+  "dune.smug.truth_true": "%s: Er sagt die Wahrheit.",
+  "dune.smug.truth_trap": "%s: eine Falle. Die Truppen warten schon auf diese Kiste.",
+  "dune.smug.truth_false": "%s: Die Fracht ist falsch. In der Kiste ist nur Sand.",
+  "dune.smug.contact_false": "Sand! Diese Kiste ist voller Sand. Ich zahle nichts, und deine %s Solari siehst du nicht wieder.",
+  "dune.smug.trap_sprung": "Sie haben auf dich gewartet!"
 }

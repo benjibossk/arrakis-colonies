@@ -915,5 +915,14 @@
   "dune.officer.escaped": "Tu as trop attendu : le capitaine a repris sa lame.",
   "dune.why.ransom": "Officier rançonné",
   "dune.why.turned": "Officier retourné",
-  "dune.why.executed": "Prisonnier exécuté"
+  "dune.why.executed": "Prisonnier exécuté",
+  "dune.smug.truth_button": "[Diseuse de vérité : %s solari]",
+  "dune.smug.truth_poor": "La Sœur écoute pour %s solari, pas moins.",
+  "dune.smug.truth_intro": "Une Sœur du Bene Gesserit écoute le patron, puis te parle à voix basse.",
+  "dune.smug.truth_own": "Tu as appris à entendre le mensonge dans une voix.",
+  "dune.smug.truth_true": "%s : il dit la vérité.",
+  "dune.smug.truth_trap": "%s : un piège. Les troupes attendent cette caisse.",
+  "dune.smug.truth_false": "%s : la cargaison est fausse. La caisse ne contient que du sable.",
+  "dune.smug.contact_false": "Du sable ! Cette caisse est pleine de sable. Je ne paie rien, et tes %s solari restent où ils sont.",
+  "dune.smug.trap_sprung": "Ils t'attendaient !"
 }

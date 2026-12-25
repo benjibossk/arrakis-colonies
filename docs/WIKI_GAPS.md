@@ -34,7 +34,7 @@ Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun 
 | Great Convention and family atomics | Great Convention | Absent | One charge per House, allowed on rock, forbidden on people | M |
 | Landsraad votes, CHOAM shares | Landsraad, CHOAM | Partial | Players vote an embargo or a sanction; dividends follow the spice fields held | M |
 | Poison and snooper | Poison snooper | Absent | Poisoned food and drink, detector, antidote, contracts, the House banquet | M |
-| Truthsayer | Truthsayer | Text only | Tell when a contract is a trap or a cargo is false | M |
+| Truthsayer | Truthsayer | Done (not yet tested in game) | Some smuggler contracts are traps or false cargo; a Truthsayer (30 solari at the boss, free for the Bene Gesserit) hears which | M |
 | Prana-bindu as actions | Weirding Way | Partial (statistics only) | A sudden sidestep, a stillness that hides from the worm | M |
 | Playable arena on Giedi Prime | Giedi Prime | Partial | Waves, bets in solari, the drugged gladiator | M |
 

@@ -915,5 +915,14 @@
   "dune.officer.escaped": "Czekałeś zbyt długo: kapitan znów chwycił za broń.",
   "dune.why.ransom": "Wykupiony oficer",
   "dune.why.turned": "Przewerbowany oficer",
-  "dune.why.executed": "Stracony jeniec"
+  "dune.why.executed": "Stracony jeniec",
+  "dune.smug.truth_button": "[Jasnosłysząca: %s solarów]",
+  "dune.smug.truth_poor": "Siostra słucha za %s solarów, nie mniej.",
+  "dune.smug.truth_intro": "Siostra Bene Gesserit słucha szefa, po czym cicho do ciebie mówi.",
+  "dune.smug.truth_own": "Nauczono cię słyszeć kłamstwo w głosie.",
+  "dune.smug.truth_true": "%s: mówi prawdę.",
+  "dune.smug.truth_trap": "%s: pułapka. Żołnierze czekają na tę skrzynię.",
+  "dune.smug.truth_false": "%s: ładunek jest fałszywy. W skrzyni jest tylko piasek.",
+  "dune.smug.contact_false": "Piasek! Skrzynia jest pełna piasku. Nic nie płacę, a twoje %s solarów przepada.",
+  "dune.smug.trap_sprung": "Czekali na ciebie!"
 }

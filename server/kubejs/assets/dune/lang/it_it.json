@@ -915,5 +915,14 @@
   "dune.officer.escaped": "Hai aspettato troppo: il capitano ha ripreso la lama.",
   "dune.why.ransom": "Ufficiale riscattato",
   "dune.why.turned": "Ufficiale passato dall'altra parte",
-  "dune.why.executed": "Prigioniero giustiziato"
+  "dune.why.executed": "Prigioniero giustiziato",
+  "dune.smug.truth_button": "[Veridica: %s solari]",
+  "dune.smug.truth_poor": "La Sorella ascolta per %s solari, non meno.",
+  "dune.smug.truth_intro": "Una Sorella Bene Gesserit ascolta il capo, poi ti parla sottovoce.",
+  "dune.smug.truth_own": "Sei stata addestrata a sentire la menzogna in una voce.",
+  "dune.smug.truth_true": "%s: dice la verità.",
+  "dune.smug.truth_trap": "%s: una trappola. Le truppe aspettano questa cassa.",
+  "dune.smug.truth_false": "%s: il carico è falso. La cassa contiene solo sabbia.",
+  "dune.smug.contact_false": "Sabbia! La cassa è piena di sabbia. Non pago nulla, e i tuoi %s solari restano dove sono.",
+  "dune.smug.trap_sprung": "Ti stavano aspettando!"
 }

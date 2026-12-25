@@ -915,5 +915,14 @@
   "dune.officer.escaped": "You waited too long: the captain has taken up his blade again.",
   "dune.why.ransom": "Officer ransomed",
   "dune.why.turned": "Officer turned",
-  "dune.why.executed": "Prisoner executed"
+  "dune.why.executed": "Prisoner executed",
+  "dune.smug.truth_button": "[Truthsayer: %s solari]",
+  "dune.smug.truth_poor": "The Sister listens for %s solari, not less.",
+  "dune.smug.truth_intro": "A Sister of the Bene Gesserit listens to the boss, and then speaks softly to you.",
+  "dune.smug.truth_own": "You were trained to hear the lie in a voice.",
+  "dune.smug.truth_true": "%s: he speaks the truth.",
+  "dune.smug.truth_trap": "%s: a trap. The troops are waiting for this crate.",
+  "dune.smug.truth_false": "%s: the cargo is false. The crate holds only sand.",
+  "dune.smug.contact_false": "Sand! This crate is full of sand. I pay nothing, and your %s solari stay where they are.",
+  "dune.smug.trap_sprung": "They were waiting for you!"
 }

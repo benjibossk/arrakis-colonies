@@ -915,5 +915,14 @@
   "dune.officer.escaped": "Você esperou demais: o capitão voltou a empunhar a lâmina.",
   "dune.why.ransom": "Oficial resgatado",
   "dune.why.turned": "Oficial cooptado",
-  "dune.why.executed": "Prisioneiro executado"
+  "dune.why.executed": "Prisioneiro executado",
+  "dune.smug.truth_button": "[Reveladora da Verdade: %s solari]",
+  "dune.smug.truth_poor": "A Irmã escuta por %s solari, não menos.",
+  "dune.smug.truth_intro": "Uma Irmã Bene Gesserit ouve o chefe e depois fala baixinho com você.",
+  "dune.smug.truth_own": "Você foi treinada para ouvir a mentira numa voz.",
+  "dune.smug.truth_true": "%s: ele diz a verdade.",
+  "dune.smug.truth_trap": "%s: uma armadilha. As tropas esperam esta caixa.",
+  "dune.smug.truth_false": "%s: a carga é falsa. A caixa só tem areia.",
+  "dune.smug.contact_false": "Areia! A caixa está cheia de areia. Não pago nada, e os seus %s solari ficam onde estão.",
+  "dune.smug.trap_sprung": "Eles estavam esperando por você!"
 }

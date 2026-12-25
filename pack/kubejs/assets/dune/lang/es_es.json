@@ -915,5 +915,14 @@
   "dune.officer.escaped": "Has esperado demasiado: el capitán ha vuelto a empuñar su hoja.",
   "dune.why.ransom": "Oficial rescatado",
   "dune.why.turned": "Oficial pasado al otro bando",
-  "dune.why.executed": "Prisionero ejecutado"
+  "dune.why.executed": "Prisionero ejecutado",
+  "dune.smug.truth_button": "[Decidora de verdad: %s solaris]",
+  "dune.smug.truth_poor": "La hermana escucha por %s solaris, no menos.",
+  "dune.smug.truth_intro": "Una hermana Bene Gesserit escucha al jefe y luego te habla en voz baja.",
+  "dune.smug.truth_own": "Te entrenaron para oír la mentira en una voz.",
+  "dune.smug.truth_true": "%s: dice la verdad.",
+  "dune.smug.truth_trap": "%s: una trampa. Las tropas esperan esta caja.",
+  "dune.smug.truth_false": "%s: la carga es falsa. En la caja solo hay arena.",
+  "dune.smug.contact_false": "¡Arena! La caja está llena de arena. No pago nada, y tus %s solaris se quedan donde están.",
+  "dune.smug.trap_sprung": "¡Te estaban esperando!"
 }
