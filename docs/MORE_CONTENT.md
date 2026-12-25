@@ -437,6 +437,13 @@ The first station is the operation already built in D1. Seven follow.
 
 **Risks:** two people must be able to dig without spoiling the puzzle: the finds belong to the site, not to the player. The hoards of Leto stay in C7.
 
+**First slice built** (`dune_dig_engine.js`, `dune_dig.js`, `tools/test_dig.js`): one site, the camp of the
+Wanderers (a pack invention), from the clue to the choice, with a single display case. Changes to the plan: no
+`dune_museum.js` and no copy made on a Create line yet (cleaning at a cauldron, joining at a smithing table, the
+materials come from the line); one `dune:relic` item with no per-find name, the ledger being the truth; the other
+eight sites, the museum halls and the looters wait for the measure in play. The finished dig counts as the era deed `dig`
+(listed in `ERA_DEEDS` by lot A).
+
 ---
 
 ### Addition 7. Giedi Prime made again

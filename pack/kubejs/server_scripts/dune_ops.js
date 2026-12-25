@@ -772,7 +772,8 @@ function opsTimes(s, p) {
   past.slice(0, 3).forEach(h => opsTimesOf(s, p, h.id, h.way, h.n, h.log, h.won ? 'won' : 'lost'))
   let tenders = typeof tenderTimes == 'function' && tenderTimes(s, p) // dune_tender.js
   const raided = typeof drdTimes == 'function' && drdTimes(s, p) // dune_raid.js
-  if (!opsLive(data) && !past.length && !tenders && !raided) p.tell(TR('op.time.none').color('gray'))
+  const dug = typeof digTimes == 'function' && digTimes(s, p)   // dune_dig.js
+  if (!opsLive(data) && !past.length && !tenders && !raided && !dug) p.tell(TR('op.time.none').color('gray'))
 }
 function opsOperator(s, p, what) {
   let data = opsLoad(s)

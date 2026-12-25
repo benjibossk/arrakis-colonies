@@ -1,0 +1,4 @@
+{"parent":"minecraft:block/block","render_type":"minecraft:cutout","textures":{"base":"minecraft:block/smooth_stone","glass":"minecraft:block/glass","particle":"minecraft:block/smooth_stone"},"elements":[
+{"from":[1,0,1],"to":[15,7,15],"faces":{"north":{"texture":"#base"},"south":{"texture":"#base"},"east":{"texture":"#base"},"west":{"texture":"#base"},"up":{"texture":"#base"},"down":{"texture":"#base","cullface":"down"}}},
+{"from":[2,7,2],"to":[14,15,14],"faces":{"north":{"texture":"#glass"},"south":{"texture":"#glass"},"east":{"texture":"#glass"},"west":{"texture":"#glass"},"up":{"texture":"#glass"}}}
+]}
