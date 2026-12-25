@@ -345,14 +345,16 @@ The scripted leader is the only one that works for every host, offline and free,
 
 | Field | Meaning |
 | --- | --- |
-| `temper` | Four traits from 0 to 1: bold, greedy, loyal, patient. Drawn around a base value at each new era |
-| `purse` | Income from spice lands, spent on plans |
+| `temper` | Four traits from 0 to 1: bold, greedy, loyal, patient. Drawn around a base value once per war (eras come with batch 6) |
+| `purse` | Income from spice lands, spent on plans (the offensive is paid by the war itself) |
 | `mood` | -100 to 100 toward each House, moves back to 0 by 2 a day |
 | `favour` | Same toward the players of each House as a group, never toward one person |
 | `plan` | One plan at a time: kind, target, day it happens |
 | `memory` | Last six events, used to choose the text |
 
 Default speakers: Gurney Halleck, the Baron, Shaddam IV, Stilgar, Staban Tuek, Mohiam.
+
+The Baron hates the Atreides, Stilgar and Gurney the Harkonnens. Shaddam goes after whoever is closest to winning.
 
 ### 5.5 Decisions
 
@@ -382,6 +384,24 @@ Choice: each possible plan gets a score from temper, mood, purse and the map, th
 | Locks | No plan touches water, food, heat protection, the bed or the return to Arrakis |
 | Friends | No plan asks a player to fight a member of their group |
 | Forecast | Dice come from `st.seed` and the state lives inside `dune_war`, so the Mentat sees plans too |
+
+### 5.7 Checked against the code (batch 3)
+
+Rules in `dune_leaders_engine.js`, game link in `dune_leaders.js`, tests in `tools/test_leaders.js`. Not tried in game.
+
+| Plan in 5.5 | What the code does | Why |
+| --- | --- | --- |
+| Offensive | The leader picks the land of the front operation. It does not count in the two active plans | It is the front of batch 1, one at a time already. The great battle is batch 2 |
+| Factory order | Handed in by command (`/dune_leaders give`), not at the front depot. Iron sheet, copper sheet or brass ingot, paid under the caravan price | The depot only exists during an operation |
+| Embargo | Lifted by a gift of spice. No vote | The Landsraad votes are bound to their own cycle |
+| Truce | Carried with one sheet of paper, adds 2 days | |
+| Expedition | Goes to a deep wreck that already exists. No new site | The wreck may already be looted: the first to stand there settles it |
+| Betrayal | Included, although batch 3 lists five plans. Stopped with a paid informer | It gives the truce a stake |
+| Marriage, assassination | Not done | Marriage needs the great battle; both are batch 4 |
+
+- "Fremen squads" of batch 3 already exist since batch 1.
+- The leaders are saved in `dune_war` as `st.lead`; an older save without it loads and gets new leaders. `/dune_leaders off` gives back the war as before.
+- Operators: `/dune_leaders on`, `off`, `reset`, `plan <house> <kind>`. Players: `/dune_leaders`, `chronicle`, `give`, `gift`, `carry`, `watch`.
 
 ## 6. The books as six eras
 
