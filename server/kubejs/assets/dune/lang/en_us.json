@@ -1673,6 +1673,7 @@
   "dune.battle.no_house": "Swear to a House that fights in open war first.",
   "dune.battle.other": "The depot is preparing for %s.",
   "dune.battle.busy": "Another battle is already being fought.",
+  "dune.battle.moved": "A colony now stands on the battlefield. The depot has moved.",
   "dune.battle.no_field": "No open ground found for the battle.",
   "dune.battle.muster": "%s musters for the great battle. 30 seconds.",
   "dune.battle.none": "No great battle is being fought.",

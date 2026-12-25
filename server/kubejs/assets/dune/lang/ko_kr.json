@@ -1673,6 +1673,7 @@
   "dune.battle.no_house": "먼저 전쟁 중인 가문에 충성하라.",
   "dune.battle.other": "창고는 %s의 전투를 준비 중이다.",
   "dune.battle.busy": "다른 전투가 진행 중이다.",
+  "dune.battle.moved": "전장에 식민지가 들어서서 전쟁 창고를 옮겼습니다.",
   "dune.battle.no_field": "전장으로 쓸 땅이 없다.",
   "dune.battle.muster": "%s 가문이 대전투에 집결한다. 30초.",
   "dune.battle.none": "진행 중인 대전투가 없다.",

@@ -61,6 +61,9 @@ function frontPlace(s) {
   const sworn = joueurs(s).filter(p => getFaction(p)).map(frontId)
   const home = colonies.filter(c => sworn.indexOf(c.owner) >= 0)[0]
   const from = home ? { x: home.x, z: home.z } : duneOrigin(s)
+  // the field of the great battle (dune_battle.js) is kept clear like a colony
+  const field = typeof battleSite == 'function' ? battleSite(s) : null
+  if (field) battlePoints(field).forEach(q => colonies.push({ x: q.x, z: q.z, owner: '' }))
   const old = frontSite(s)
   if (old && frontClear(colonies, old.x, old.z) && Math.hypot(old.x - from.x, old.z - from.z) < 700) return old
   const sides = [[1, 0], [0, 1], [-1, 0], [0, -1]]

@@ -209,7 +209,13 @@ function battleKill(b, i) {
 }
 const battleSilence = b => { if (b.foeGuns > 0) { b.foeGuns--; return true } return false }
 const battleBreakGun = b => { if (b.guns > 0) { b.guns--; b.broken++; return true } return false }
-const battleDefuse = b => { if (b.charges.length) { b.charges.shift(); return true } return false }
+// at: the time of the charge defused, the next one without it. Too late if it has blown.
+const battleDefuse = (b, at) => {
+  const i = at === undefined ? 0 : b.charges.indexOf(at)
+  if (i < 0 || i >= b.charges.length) return false
+  b.charges.splice(i, 1)
+  return true
+}
 // damage of a player on the commander
 const battleHurt = (b, amount) => { if (b.boss) b.hp = Math.max(0, b.hp - amount) }
 

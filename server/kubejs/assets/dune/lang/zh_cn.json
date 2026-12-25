@@ -1673,6 +1673,7 @@
   "dune.battle.no_house": "请先效忠一个公开参战的家族。",
   "dune.battle.other": "军需库正在为%s备战。",
   "dune.battle.busy": "另一场战斗正在进行。",
+  "dune.battle.moved": "战场上已有殖民地，军需库已迁移。",
   "dune.battle.no_field": "找不到可用的战场。",
   "dune.battle.muster": "%s集结参加大会战。30秒。",
   "dune.battle.none": "当前没有大会战。",

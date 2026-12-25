@@ -1673,6 +1673,7 @@
   "dune.battle.no_house": "Jura antes lealtad a una Casa en guerra abierta.",
   "dune.battle.other": "El depósito prepara la batalla de %s.",
   "dune.battle.busy": "Ya se libra otra batalla.",
+  "dune.battle.moved": "Una colonia ocupa el campo de batalla. El depósito ha cambiado de lugar.",
   "dune.battle.no_field": "No hay terreno libre para la batalla.",
   "dune.battle.muster": "%s se reúne para la gran batalla. 30 segundos.",
   "dune.battle.none": "No hay ninguna gran batalla en curso.",

@@ -1673,6 +1673,7 @@
   "dune.battle.no_house": "まず戦う家門に忠誠を誓え。",
   "dune.battle.other": "軍需庫は%sの戦いを準備中だ。",
   "dune.battle.busy": "別の戦闘が進行中だ。",
+  "dune.battle.moved": "戦場にコロニーができたため、軍需庫は移動しました。",
   "dune.battle.no_field": "戦場に使える土地がない。",
   "dune.battle.muster": "%sが大会戦に集結する。30秒。",
   "dune.battle.none": "大会戦は行われていない。",

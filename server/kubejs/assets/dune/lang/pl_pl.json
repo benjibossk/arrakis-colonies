@@ -1673,6 +1673,7 @@
   "dune.battle.no_house": "Najpierw przysięgnij Rodowi, który walczy otwarcie.",
   "dune.battle.other": "Skład szykuje bitwę dla: %s.",
   "dune.battle.busy": "Trwa już inna bitwa.",
+  "dune.battle.moved": "Na polu bitwy stoi kolonia. Skład wojenny został przeniesiony.",
   "dune.battle.no_field": "Brak wolnego pola na bitwę.",
   "dune.battle.muster": "%s zbiera się na wielką bitwę. 30 sekund.",
   "dune.battle.none": "Nie trwa żadna wielka bitwa.",

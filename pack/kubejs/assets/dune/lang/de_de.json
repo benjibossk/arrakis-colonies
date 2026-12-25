@@ -1673,6 +1673,7 @@
   "dune.battle.no_house": "Schwöre erst einem Haus, das offen Krieg führt.",
   "dune.battle.other": "Das Depot rüstet für %s.",
   "dune.battle.busy": "Es wird schon gekämpft.",
+  "dune.battle.moved": "Eine Kolonie steht auf dem Schlachtfeld. Das Depot wurde verlegt.",
   "dune.battle.no_field": "Kein freies Schlachtfeld gefunden.",
   "dune.battle.muster": "%s sammelt sich zur großen Schlacht. 30 Sekunden.",
   "dune.battle.none": "Keine große Schlacht im Gange.",

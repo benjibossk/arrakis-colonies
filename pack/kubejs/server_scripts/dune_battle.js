@@ -17,14 +17,20 @@ const BATTLE_GROUPS = 3, BATTLE_RAIDS = 2
 const BATTLE_SECTORS = ['left', 'centre', 'right', 'reserve']
 
 // run: the battle under way; muster: its count down
-const battleMem = { run: null, muster: null, clock: 0, marks: {}, opener: null, seen: {}, last: {}, gov: null, jobs: {}, guns: {}, shells: [], raid: null }
+const battleMem = { run: null, muster: null, clock: 0, marks: {}, opener: null, seen: {}, last: {}, gov: null, jobs: {}, guns: {}, shells: [], raid: null,
+  ix: null, total: 0, summoning: false, site: { raw: '', it: null } }
 
 // ---------- saved data ----------
 const battleSaved = s => frontJson(s, 'dune_battle', { won: {}, ops: {}, due: {}, crowned: {}, levy: {} })
 const battleKeep = (s, data) => frontKeep(s, 'dune_battle', data)
 const battleDepot = s => frontJson(s, 'dune_battle_depot', { house: '', foe: '', stock: {}, raised: 0, free: 0, lines: null, day: -1, scouted: false })
 const battleStore = (s, d) => frontKeep(s, 'dune_battle_depot', d)
-const battleSite = s => frontJson(s, 'dune_battle_site', null)
+// asked several times a second: read again only when the saved text changed
+const battleSite = s => {
+  const raw = String(s.persistentData.getString('dune_battle_site')), kept = battleMem.site
+  if (raw != kept.raw) { kept.raw = raw; kept.it = raw == '' ? null : JSON.parse(raw) }
+  return kept.it
+}
 const battleSaveRun = s => { s.persistentData.putString('dune_battle_run', battleMem.run ? JSON.stringify(battleMem.run) : '') }
 const battleBusy = () => !!battleMem.run || !!battleMem.muster
 const battleDiffN = s => ({ n: frontPlayerCount(s), diff: difficultyName(s) })
@@ -63,8 +69,19 @@ function battleCountOps(s) {
 // ---------- the field ----------
 // u: from the depot toward them; v: to the right
 const battleAt = (site, u, v) => ({ x: Math.round(site.x + site.dx * u - site.dz * v), z: Math.round(site.z + site.dz * u + site.dx * v) })
-const battleY = (s, at) => frontHigh(frontLevel(s), at.x, at.z)
 const battleLoaded = (s, at) => frontLevel(s).isLoaded(new FrontPos(at.x, 64, at.z))
+// ground that is not loaded says the bottom of the world: the height of the depot is the best guess then
+const battleY = (s, at) => {
+  const site = battleSite(s)
+  return battleLoaded(s, at) || !site || site.y === null ? frontHigh(frontLevel(s), at.x, at.z) : site.y
+}
+// the points of a field that must be far from any colony
+const battlePoints = site => [[0, 0], [90, -60], [90, 60], [180, -60], [180, 60], [90, 0]].map(q => battleAt(site, q[0], q[1]))
+// a colony may be founded on the field after it was chosen
+const battleClear = (s, site) => {
+  const colonies = frontColonies(s)
+  return battlePoints(site).every(q => frontClear(colonies, q.x, q.z))
+}
 const battleFront = (site, b, i, shift) => battleAt(site, BATTLE_LINE[b.sectors[i].line + 2] + (shift || 0), BATTLE_LATERAL[i])
 
 // 300 to 600 blocks from the colony of a sworn player or the spaceport, 250 from any colony and from the front
@@ -73,7 +90,7 @@ function battlePlace(s) {
   const sworn = joueurs(s).filter(p => getFaction(p)).map(frontId)
   const home = colonies.filter(c => sworn.indexOf(c.owner) >= 0)[0]
   const from = home ? { x: home.x, z: home.z } : duneOrigin(s)
-  if (other) colonies.push({ x: other.x, z: other.z })
+  if (other) colonies.push({ x: other.x, z: other.z }, { x: other.x + other.dx * FRONT_CAMP, z: other.z + other.dz * FRONT_CAMP })
   const clear = (x, z) => frontClear(colonies, x, z)
   const sides = [[1, 0], [0, 1], [-1, 0], [0, -1]]
   let found = null
@@ -83,7 +100,7 @@ function battlePlace(s) {
     let side = sides[i % 4]
     site.dx = side[0]
     site.dz = side[1]
-    let points = [[0, 0], [90, -60], [90, 60], [180, -60], [180, 60], [90, 0]].map(q => battleAt(site, q[0], q[1]))
+    let points = battlePoints(site)
     if (points.every(q => clear(q.x, q.z) && (i >= 90 || frontErg(level, q.x, q.z)))) found = site
   }
   if (found) frontKeep(s, 'dune_battle_site', found)
@@ -99,7 +116,37 @@ function battleBuildDepot(s, site) {
   const l = battleAt(site, 0, 3), ly = battleY(s, l)
   for (let i = 0; i < 4; i++) frontRun(s, `setblock ${l.x} ${ly + i} ${l.z} minecraft:dark_oak_fence keep`)
   frontRun(s, `setblock ${l.x} ${ly + 4} ${l.z} minecraft:lantern keep`)
+  site.post = [l.x, ly, l.z]
   frontKeep(s, 'dune_battle_site', site)
+}
+// The field is no longer free: what the depot holds goes to the player who is there, the depot goes elsewhere.
+// The goods already taken in are figures (dune_battle_depot): they follow.
+function battleMove(s, p) {
+  const site = battleSite(s)
+  if (site.y !== null && battleLoaded(s, site)) {
+    battleIntake(s)
+    let block = frontLevel(s).getBlock(site.x, site.y, site.z)
+    if (String(block.id) == 'minecraft:barrel') {
+      let box = block.entity
+      for (let i = 0; i < box.getContainerSize(); i++) {
+        let stack = box.getItem(i)
+        if (!stack.isEmpty()) p.give(box.removeItem(i, stack.getCount()))
+      }
+      frontRun(s, `setblock ${site.x} ${site.y} ${site.z} minecraft:air`)
+    }
+    if (site.post) for (let i = 4; i >= 0; i--) {
+      let kind = i == 4 ? 'lantern' : 'dark_oak_fence', at = `${site.post[0]} ${site.post[1] + i} ${site.post[2]}`
+      frontRun(s, `execute if block ${at} minecraft:${kind} run setblock ${at} minecraft:air`)
+    }
+  }
+  s.persistentData.putString('dune_battle_site', '')
+  const d = battleDepot(s)
+  d.lines = null
+  d.scouted = false
+  battleStore(s, d)
+  const found = battlePlace(s)
+  s.tell(TR(found ? 'battle.moved' : 'battle.no_field').color('red'))
+  if (found) joueurs(s).forEach(q => dvTellraw(s, q, [dvButton('front.button.way', 'gray', '/dune_battle way')]))
 }
 
 // ---------- the guns: two blocks, placed only in air, removed only if still ours ----------
@@ -162,7 +209,7 @@ const battleBoom = (s, at, size) => {
   soundAt(frontLevel(s), at.x, at.y, at.z, 'minecraft:entity.generic.explode', 'hostile', 4, 0.8)
 }
 function battleSilenced(s, i) {
-  if (!battleSilence(battleMem.run.b)) return false
+  if (battleMem.run.downed.indexOf(i) >= 0 || !battleSilence(battleMem.run.b)) return false
   battleMem.run.downed.push(i)
   s.tell(TR('battle.gun.silenced').color('green'))
   return true
@@ -181,11 +228,13 @@ function battleShells(s) {
       return true
     }
     battleBoom(s, at, 1)
-    let near = () => battleSoldiers(s, 'dune_battle_theirs').filter(en => Math.hypot(en.x - at.x, en.z - at.z) <= 4).length
-    let before = near()
+    let near = sh.who == 'theirs' || sh.who == 'ours' ? [] :
+      battleMem.ix.all.filter(r => !r.ours && !r.boss && r.en.isAlive() && Math.hypot(r.en.x - at.x, r.en.z - at.z) <= 4)
     battleHit(s, at, 4, 9, sh.who == 'theirs' ? 'dune_battle_theirs' : 'dune_battle_boss')
     if (sh.who == 'theirs' || sh.who == 'ours') return false
-    s.scheduleInTicks(2, () => { for (let k = near(); k < before; k++) battleKill(b, battleSectorAt(site, at)) })
+    s.scheduleInTicks(2, () => {
+      if (battleMem.run === run) near.forEach(r => { if (!r.en.isAlive()) battleKill(b, battleSectorAt(site, at)) })
+    })
     // a shell on their gun silences it
     for (let i = 0; i < battleScale(b.n).guns; i++) {
       let gun = battleMem.guns['t' + i]
@@ -198,6 +247,32 @@ function battleShells(s) {
 const battleSectorAt = (site, at) => {
   const v = -(at.x - site.x) * site.dz + (at.z - site.z) * site.dx
   return v < -24 ? 0 : v > 24 ? 2 : 1
+}
+
+// A charge planted by a player and never blown is given back: the battle stopped, or the server.
+// Somebody absent or dead gets it later.
+function battleOwe(s, id, n) {
+  const data = battleSaved(s)
+  data.owed = data.owed || {}
+  data.owed[id] = (data.owed[id] || 0) + n
+  battleKeep(s, data)
+}
+function battlePay(s) {
+  const data = battleSaved(s), owed = data.owed || {}
+  let paid = false
+  Object.keys(owed).forEach(id => {
+    let p = frontOnline(s, id)
+    if (!p || !p.isAlive()) return
+    p.give(Item.of('dune:front_charge', owed[id]))
+    delete owed[id]
+    paid = true
+  })
+  if (paid) battleKeep(s, data)
+}
+function battleGiveBack(s, run) {
+  run.fuses.forEach(f => { if (f.by) battleOwe(s, f.by, 1) })
+  run.fuses = []
+  battlePay(s)
 }
 
 // a charge on a gun, a vehicle or the ground: 8 s to plant, 20 s of fuse seen and heard by both camps
@@ -219,13 +294,16 @@ function battleCharges(s) {
     delete battleMem.jobs[id]
     if (job.kind == 'plant') {
       dvTake(p, 'dune:front_charge', 1)
-      run.fuses.push({ x: job.x, y: job.y, z: job.z, t: BATTLE_FUSE, theirs: false })
+      run.fuses.push({ x: job.x, y: job.y, z: job.z, t: BATTLE_FUSE, theirs: false, by: id })
+      battleSaveRun(s)
     } else {
-      run.fuses = run.fuses.filter(f => !(f.theirs && Math.hypot(f.x - job.x, f.z - job.z) <= 3))
-      battleDefuse(b)
-      s.tell(TR('battle.defused', p.username).color('green'))
+      let found = run.fuses.filter(f => f.theirs && Math.hypot(f.x - job.x, f.z - job.z) <= 3)[0]
+      if (!found) return
+      run.fuses = run.fuses.filter(f => f !== found)
+      if (battleDefuse(b, found.at)) s.tell(TR('battle.defused', p.username).color('green'))
     }
   })
+  let blown = false
   run.fuses = run.fuses.filter(f => {
     f.t--
     let loud = f.t < 6 ? 2 : 1.4
@@ -242,39 +320,90 @@ function battleCharges(s) {
         if (gun && gun.up && Math.hypot(gun.x - f.x, gun.z - f.z) <= 5) battleSilenced(s, i)
       }
       battleRaidHit(s, f, 5)
+      blown = true
     }
     return false
   })
+  if (blown) battleSaveRun(s)                   // or a restart would give it back
   // their sappers: 20 seconds before the charge blows, it is seen on one of our guns
   if (b.charges.length && b.charges[0] - b.t <= BATTLE_FUSE && run.shownCharge != b.charges[0]) {
     run.shownCharge = b.charges[0]
     let gun = battleMem.guns['o' + Math.max(0, b.guns - 1)]
     if (gun && gun.up) {
-      run.fuses.push({ x: gun.x, y: gun.y, z: gun.z, t: BATTLE_FUSE, theirs: true })
+      run.fuses.push({ x: gun.x, y: gun.y, z: gun.z, t: battleClamp(b.charges[0] - b.t, 3, BATTLE_FUSE), theirs: true, at: b.charges[0] })
       s.tell(TR('battle.sapper', gun.x, gun.z).color('red'))
     }
   }
 }
 
 // ---------- the soldiers ----------
-const battleSoldiers = (s, tag) => {
-  const out = []
-  frontLevel(s).getEntities().forEach(en => { if (en.getTags().contains(tag) && en.isAlive()) out.push(en) })
-  return out
+// One walk through the entities of the planet a second, not one for each question. What it finds:
+// all: our soldiers and theirs { en, ours, sec, co, raid, boss, mine }; car, loan: vehicles; others: the soldiers of
+// the front and of the missions, who count in the same limit.
+function battleScan(s) {
+  const ix = { all: [], car: [], loan: [], others: 0 }
+  frontLevel(s).getEntities().forEach(en => {
+    let tags = en.getTags()
+    if (tags.isEmpty() || !en.isAlive()) return
+    if (tags.contains('dune_battle')) {
+      let r = { en: en, ours: tags.contains('dune_battle_ours'), sec: -1, co: 0, raid: tags.contains('dune_battle_raid'),
+        boss: tags.contains('dune_battle_boss'), mine: tags.contains(BATTLE_SESSION) }
+      tags.forEach(t => {
+        let tag = String(t)
+        if (tag.indexOf('sec') == 0) r.sec = Number(tag.substring(3))
+        else if (tag.indexOf('dbc') == 0) r.co = Number(tag.substring(3))
+      })
+      ix.all.push(r)
+    } else if (tags.contains('dune_front') || tags.contains('dop')) ix.others++
+    else if (tags.contains('dune_battle_car')) ix.car.push({ en: en, mine: tags.contains(BATTLE_SESSION) })
+    else if (tags.contains('dune_battle_loan')) ix.loan.push(en)
+  })
+  battleMem.ix = ix
+  return ix
+}
+// takes some soldiers of the last walk out of the world and out of its list
+function battleDiscard(some) {
+  some.forEach(r => { r.en.discard(); r.gone = true })
+  battleMem.ix.all = battleMem.ix.all.filter(r => !r.gone)
+}
+// everything of ours goes, but the vehicles on loan
+function battleSweep(s) {
+  const ix = battleScan(s)
+  battleRaidOff(s)
+  battleDiscard(ix.all)
+  ix.car.forEach(r => r.en.discard())
 }
 const battleTagged = (en, prefix) => {
   let out = -1
   en.getTags().forEach(t => { if (String(t).indexOf(prefix) == 0) out = Number(String(t).substring(prefix.length)) })
   return out
 }
+// Soldiers and the raid buggy come in by our own summons only. One that comes back with its ground was left behind
+// (by a restart, by a battle that is over, by a walk out of sight): it is not in the figures of the moment.
+Array.from(['dune_creatures:atreides_trooper', 'dune_creatures:harkonnen_trooper', 'dune_creatures:harkonnen_rifleman',
+  'dune_creatures:harkonnen_overseer', 'dune_creatures:corrino_trooper', 'dune_creatures:sardaukar', 'dune_creatures:fremen_warrior',
+  'dune_creatures:fremen_rifleman', 'dune_creatures:smuggler_trooper', 'dune_creatures:brigand',
+  'dune_creatures:brigand_rifleman', 'dune_vehicles:buggy']).forEach(type => {
+  EntityEvents.spawned(type, e => {
+    if (battleMem.summoning) return
+    const tags = e.entity.getTags()
+    if (tags.contains('dune_battle') || tags.contains('dune_battle_car')) e.cancel()
+  })
+})
+const battleSummonRun = (s, cmd) => {
+  battleMem.summoning = true
+  try { frontRun(s, cmd) } finally { battleMem.summoning = false }
+}
 const battleNearest = (players, x, z) => players.reduce((d, p) => Math.min(d, frontFar(p, x, z)), 1e9)
 
 function battleSummon(s, troop, side, sector, company, at, to, order, extra, tags) {
   const x = Math.floor(at.x + Math.random() * 5 - 2), z = Math.floor(at.z + Math.random() * 5 - 2)
+  if (!battleLoaded(s, { x: x, z: z })) return
   const y = battleY(s, { x: x, z: z }), ty = battleY(s, to)
-  frontRun(s, `summon dune_creatures:${troop} ${x + 0.5} ${y} ${z + 0.5} {Tags:["dune_battle","dune_battle_${side}","${BATTLE_SESSION}",` +
+  // they leave nothing: thousands fall in a battle that nobody pays for
+  battleSummonRun(s, `summon dune_creatures:${troop} ${x + 0.5} ${y} ${z + 0.5} {Tags:["dune_battle","dune_battle_${side}","${BATTLE_SESSION}",` +
     `"sec${sector}","dbc${company}"${tags || ''}],DuneSide:"${side}",DuneGroup:"b${company}",DuneOrder:"${order}",` +
-    `DunePost:[I;${to.x},${ty},${to.z}],PersistenceRequired:1b${extra || ''}}`)
+    `DunePost:[I;${to.x},${ty},${to.z}],PersistenceRequired:1b,HandDropChances:[0.0f,0.0f],DeathLootTable:"minecraft:empty"${extra || ''}}`)
 }
 // enter from behind, never within 48 blocks of a player
 function battleEntry(site, b, i, theirs, players) {
@@ -286,55 +415,68 @@ function battleEntry(site, b, i, theirs, players) {
   return null
 }
 
+function battleSector(r, i) {
+  if (r.sec == i) return
+  r.en.removeTag('sec' + r.sec)
+  r.en.addTag('sec' + i)
+  r.sec = i
+}
 // after a change of phase, of line or of sector: the soldiers already in the world get their new post
 function battleRepost(s) {
   const b = battleMem.run.b, site = battleSite(s)
-  battleSoldiers(s, 'dune_battle').forEach(en => {
-    let tags = en.getTags()
-    if (tags.contains('dune_battle_boss') || tags.contains('dune_battle_raid')) return
-    let c = b.companies.filter(x => x.id == battleTagged(en, 'dbc'))[0]
-    let i = c ? c.sector : battleTagged(en, 'sec')
+  const out = []
+  battleMem.ix.all.forEach(r => {
+    if (r.boss || r.raid || !r.en.isAlive()) return
+    let en = r.en, c = b.companies.filter(x => x.id == r.co)[0], i = c ? c.sector : r.sec
     if (c && c.order == 'follow') return
-    if (i < 0 || i >= BATTLE_RESERVE) { en.discard(); return }
-    ['sec0', 'sec1', 'sec2', 'sec3'].forEach(tag => en.removeTag(tag))
-    en.addTag('sec' + i)
+    if (i < 0 || i >= BATTLE_RESERVE) { out.push(r); return }
+    battleSector(r, i)
     let order = c ? (c.order == 'attack' ? 'attack' : 'hold') : 'attack'
     let to = battleFront(site, b, i, c ? (order == 'attack' ? 12 : -8) : -6)
     en.frontOrder(order, to.x, battleY(s, to), to.z, '')
   })
+  battleDiscard(out)
 }
 
 // What the world shows follows the figures, within the limit
 function battleShow(s) {
   const run = battleMem.run, b = run.b, site = battleSite(s), players = joueurs(s), g = battleMem.gov
-  const limit = Math.max(0, g.limit - (b.boss && b.hp > 0 ? 1 : 0))
+  const chief = b.boss && b.hp > 0 ? 1 : 0       // the commander has his place in the limit
+  const hard = Math.max(0, battleCap(s.persistentData.getInt('dune_front_soldiers')) - battleMem.ix.others - chief)
+  const limit = Math.min(hard, Math.max(0, g.limit - chief))
   const seen = [0, 1, 2].map(i => {
     let at = battleFront(site, b, i)
     if (battleNearest(players, at.x, at.z) <= BATTLE_SEE && battleLoaded(s, at)) battleMem.seen[i] = battleMem.clock
     return battleMem.seen[i] !== undefined && battleMem.clock - battleMem.seen[i] < BATTLE_UNSEEN
   })
   const want = battleSplit(b, seen, limit)
-  const all = battleSoldiers(s, 'dune_battle')
-    .filter(en => !en.getTags().contains('dune_battle_boss') && !en.getTags().contains('dune_battle_raid'))
-  const followers = all.filter(en => battleFollows(b, battleTagged(en, 'dbc')))
-  const posted = all.filter(en => followers.indexOf(en) < 0)
-  let total = all.length + battleSoldiers(s, 'dune_battle_raid').length
-  // too many: first the ones farthest from the players, spare those close to one
+  const all = battleMem.ix.all.filter(r => !r.boss && !r.raid && r.en.isAlive())
+  all.forEach(r => { r.near = battleNearest(players, r.en.x, r.en.z); r.follows = battleFollows(b, r.co) })
+  const followers = all.filter(r => r.follows), posted = all.filter(r => !r.follows)
+  const farFirst = (x, y) => y.near - x.near
+  let total = all.length + battleMem.ix.all.filter(r => r.raid && r.en.isAlive()).length
+  // too many: first the ones farthest from the players
   let extra = []
-  for (let i = 0; i < 3; i++) ['ours', 'theirs'].forEach(side => {
-    let here = posted.filter(en => battleTagged(en, 'sec') == i && en.getTags().contains('dune_battle_' + side))
-    let surplus = here.length - (side == 'ours' ? want[i].ours : want[i].foe)
-    if (surplus > (seen[i] ? 2 : 0)) extra = extra.concat(here.sort((x, y) => battleNearest(players, y.x, y.z) - battleNearest(players, x.x, x.z)).slice(0, surplus))
+  for (let i = 0; i < 3; i++) [true, false].forEach(ours => {
+    let here = posted.filter(r => r.sec == i && r.ours == ours)
+    let surplus = here.length - (ours ? want[i].ours : want[i].foe)
+    if (surplus > (seen[i] ? 2 : 0)) extra = extra.concat(here.sort(farFirst).slice(0, surplus))
   })
-  extra.forEach(en => { en.discard(); total-- })
+  battleDiscard(extra)
+  total -= extra.length
   if (total > limit) {
-    let far = all.filter(en => extra.indexOf(en) < 0)
-      .sort((x, y) => battleNearest(players, y.x, y.z) - battleNearest(players, x.x, x.z))
-    far.slice(0, total - limit).forEach(en => { if (battleNearest(players, en.x, en.z) > BATTLE_KEEP || limit == 0) { en.discard(); total-- } })
+    // a slow server spares those close to a player, the setting of the host spares nobody
+    let must = total - hard, out = all.filter(r => !r.gone).sort(farFirst).slice(0, total - limit)
+      .filter((r, k) => k < must || r.near > BATTLE_KEEP || limit == 0)
+    battleDiscard(out)
+    total -= out.length
   }
+  battleMem.total = total + chief
   if (g.wait && run.shown) return
   // reinforcements take the place of the fallen, a few at a time
-  let budget = run.shown ? 6 : 24
+  let budget = run.shown ? 6 : 12
+  const count = {}
+  all.forEach(r => { if (!r.gone && r.ours) count[r.co] = (count[r.co] || 0) + 1 })
   const spawn = (i, side) => {
     let at = battleEntry(site, b, i, side == 'theirs', players)
     if (!at || !battleLoaded(s, at) || total >= limit) return false
@@ -343,9 +485,9 @@ function battleShow(s) {
       battleSummon(s, kinds[Math.floor(Math.random() * kinds.length)], side, i, 0, at, battleFront(site, b, i, -6), 'attack')
     } else {
       let companies = b.companies.filter(c => c.sector == i && c.n > 0 && c.order != 'follow')
-      let count = c => all.filter(en => battleTagged(en, 'dbc') == c.id).length
-      let c = companies.sort((x, y) => count(x) - count(y))[0]
+      let c = companies.sort((x, y) => (count[x.id] || 0) - (count[y.id] || 0))[0]
       if (!c) return false
+      count[c.id] = (count[c.id] || 0) + 1
       let kinds = FRONT_SQUADS[b.house]
       battleSummon(s, kinds[c.id % kinds.length], side, i, c.id, at, battleFront(site, b, i, c.order == 'attack' ? 12 : -8),
         c.order == 'attack' ? 'attack' : 'hold')
@@ -355,7 +497,7 @@ function battleShow(s) {
     return true
   }
   for (let i = 0; i < 3; i++) ['ours', 'theirs'].forEach(side => {
-    let have = posted.filter(en => en.isAlive() && battleTagged(en, 'sec') == i && en.getTags().contains('dune_battle_' + side)).length
+    let have = posted.filter(r => !r.gone && r.sec == i && r.ours == (side == 'ours')).length
     let need = (side == 'ours' ? want[i].ours : want[i].foe) - have
     while (need-- > 0 && budget > 0 && spawn(i, side)) continue
   })
@@ -365,12 +507,15 @@ function battleShow(s) {
     let p = frontOnline(s, c.owner)
     if (!p || String(p.level.dimension) != FRONT_DIM) return
     let have = 0
-    followers.filter(en => battleTagged(en, 'dbc') == c.id && en.isAlive()).forEach(en => {
-      let far = frontFar(p, en.x, en.z)
-      if (have >= c.n || (far > 40 && battleNearest(players, en.x, en.z) > BATTLE_KEEP)) { en.discard(); total--; return }
+    let lost = []
+    followers.filter(r => r.co == c.id && !r.gone).forEach(r => {
+      let en = r.en, far = frontFar(p, en.x, en.z)
+      if (have >= c.n || (far > 40 && r.near > BATTLE_KEEP)) { lost.push(r); return }
       have++
       if (far <= 30 && String(en.frontOrderName()) != 'follow') en.frontOrder('follow', p.x, p.y, p.z, c.owner)
     })
+    battleDiscard(lost)
+    total -= lost.length
     let back = { x: Math.round(p.x - site.dx * 26), z: Math.round(p.z - site.dz * 26) }
     let near = { x: Math.round(p.x), z: Math.round(p.z) }
     let kinds = FRONT_SQUADS[b.house]
@@ -380,6 +525,7 @@ function battleShow(s) {
       budget--
     }
   })
+  battleMem.total = total + chief
   run.shown = true
 }
 const battleFollows = (b, id) => b.companies.some(c => c.id == id && c.order == 'follow')
@@ -388,7 +534,8 @@ const battleFollows = (b, id) => b.companies.some(c => c.id == id && c.order == 
 function battleBoss(s) {
   const run = battleMem.run, b = run.b, site = battleSite(s), at = battleAt(site, BATTLE_POSTU, 0)
   if (!b.boss) return
-  const mob = battleSoldiers(s, 'dune_battle_boss')[0]
+  const chiefs = battleMem.ix.all.filter(r => r.boss && r.en.isAlive()), mob = chiefs.length ? chiefs[0].en : null
+  if (chiefs.length > 1) battleDiscard(chiefs.slice(1))
   const size = Math.min(1024, b.hpMax), ratio = size / b.hpMax
   if (mob) {
     let hp = mob.getHealth()
@@ -422,19 +569,17 @@ function battleLend(s, d) {
     frontRun(s, `summon dune_vehicles:${kind} ${at.x + 0.5} ${battleY(s, at)} ${at.z + 0.5} {Fuel:12000,Health:40f,Invulnerable:1b,Tags:["dune_battle_loan","${BATTLE_SESSION}"]}`)
   })
 }
-// a loaned vehicle leaves once the battle is over, nobody is aboard and its trunk is empty
+// A loaned vehicle leaves when the battle is over, as soon as it is seen: it never becomes an item (dune-vehicles packs
+// up a vehicle that can be hurt), and what its trunk holds stays on the ground.
 function battleTakeBack(s) {
   if (battleMem.run) return
-  frontLevel(s).getEntities().forEach(en => {
-    if (!en.getTags().contains('dune_battle_loan')) return
-    let nbt = en.nbt
-    if (en.getPassengers().size() > 0 || (nbt && nbt.contains('Trunk') && nbt.getList('Trunk', 10).size() > 0)) {
-      // it stays for now, but not for ever out of harm
-      if (nbt && nbt.getBoolean('Invulnerable')) frontRun(s, `data merge entity ${en.uuid} {Invulnerable:0b}`)
-      return
-    }
+  battleMem.ix.loan.forEach(en => {
+    let nbt = en.nbt, x = en.x, y = en.y, z = en.z, list = nbt && nbt.contains('Trunk') ? nbt.getList('Trunk', 10) : null
+    en.ejectPassengers()
     en.discard()
+    if (list) for (let i = 0; i < list.size(); i++) frontRun(s, `summon minecraft:item ${x} ${y + 0.5} ${z} {Item:${list.getCompound(i)}}`)
   })
+  battleMem.ix.loan = []
 }
 function battleRaidStart(s) {
   const run = battleMem.run, b = run.b, site = battleSite(s)
@@ -442,27 +587,33 @@ function battleRaidStart(s) {
   if (run.raidAt === undefined || b.t < run.raidAt) { if (run.raidAt === undefined) run.raidAt = 660; return }
   const i = Math.floor(Math.random() * 3), from = battleEntry(site, b, i, true, joueurs(s))
   if (!from || !battleLoaded(s, from) || battleMem.seen[i] === undefined || battleMem.clock - battleMem.seen[i] >= BATTLE_UNSEEN) return
-  if (battleSoldiers(s, 'dune_battle').length + 2 > battleMem.gov.limit) return
+  // battleShow ran just before: what it brought in counts too
+  if (battleMem.total + battleMem.ix.others + 2 > battleMem.gov.limit) return
   run.raids++
   run.raidAt = b.t + 420
-  frontRun(s, `summon dune_vehicles:buggy ${from.x + 0.5} ${battleY(s, from)} ${from.z + 0.5} {Invulnerable:1b,Tags:["dune_battle_car","${BATTLE_SESSION}"]}`)
+  battleSummonRun(s, `summon dune_vehicles:buggy ${from.x + 0.5} ${battleY(s, from)} ${from.z + 0.5} {Invulnerable:1b,Tags:["dune_battle_car","${BATTLE_SESSION}"]}`)
   const kinds = FRONT_FOES[b.foe]
   for (let k = 0; k < 2; k++) battleSummon(s, kinds[k % kinds.length], 'theirs', i, 0, from, battleFront(site, b, i, -10), 'attack', '', ',"dune_battle_raid"')
-  battleMem.raid = { sector: i, x: from.x + 0.5, z: from.z + 0.5, seated: false }
+  const ix = battleScan(s), car = ix.car.filter(r => r.mine)[0]
+  if (!car) { battleRaidOff(s); return }
+  battleMem.raid = { sector: i, x: from.x + 0.5, z: from.z + 0.5, car: car.en }
+  ix.all.forEach(r => { if (r.raid && r.mine) r.en.startRiding(car.en, true) })
   s.tell(TR('battle.raid', TR('battle.sector.' + BATTLE_SECTORS[i])).color('red'))
 }
-const battleCar = s => battleSoldiers(s, 'dune_battle_car')[0]
+const battleCar = () => battleMem.raid && battleMem.raid.car.isAlive() ? battleMem.raid.car : null
 function battleRaidOff(s) {
-  battleSoldiers(s, 'dune_battle_raid').forEach(en => {
-    en.stopRiding()
-    en.removeTag('dune_battle_raid')
+  if (battleMem.ix) battleMem.ix.all.forEach(r => {
+    if (!r.raid) return
+    r.raid = false
+    r.en.stopRiding()
+    r.en.removeTag('dune_battle_raid')
   })
-  const car = battleCar(s)
+  const car = battleCar()
   if (car) car.discard()
   battleMem.raid = null
 }
 function battleRaidHit(s, at, radius) {
-  const car = battleCar(s)
+  const car = battleCar()
   if (!car || Math.hypot(car.x - at.x, car.z - at.z) > radius) return false
   battleBoom(s, { x: Math.floor(car.x), y: Math.floor(car.y), z: Math.floor(car.z) }, 1)
   battleRaidOff(s)
@@ -473,12 +624,8 @@ function battleRaidHit(s, at, radius) {
 function battleRaidMove(s) {
   const run = battleMem.run, raid = battleMem.raid
   if (!run || !raid) return
-  const car = battleCar(s)
+  const car = battleCar()
   if (!car) { battleRaidOff(s); return }
-  if (!raid.seated) {
-    raid.seated = true
-    frontRun(s, `execute as @e[tag=dune_battle_raid,tag=${BATTLE_SESSION}] run ride @s mount @e[tag=dune_battle_car,tag=${BATTLE_SESSION},limit=1]`)
-  }
   const to = battleFront(battleSite(s), run.b, raid.sector, -10)
   const dx = to.x - raid.x, dz = to.z - raid.z, d = Math.hypot(dx, dz)
   if (d < 4) {
@@ -490,7 +637,7 @@ function battleRaidMove(s) {
   raid.z += dz / d * 0.55
   const at = { x: Math.floor(raid.x), z: Math.floor(raid.z) }
   if (!battleLoaded(s, at)) { battleRaidOff(s); return }
-  car.moveTo(raid.x, battleY(s, at), raid.z, Math.atan2(-dx, dz) * 180 / Math.PI, 0)
+  car.setPositionAndRotation(raid.x, battleY(s, at), raid.z, Math.atan2(-dx, dz) * 180 / Math.PI, 0)
 }
 
 // ---------- the depot ----------
@@ -518,29 +665,29 @@ function battleIntake(s) {
   }
   if (!changed) return
   box.setChanged()
-  if (!run) battleStore(s, d)
+  if (run) battleSaveRun(s)
+  else battleStore(s, d)
   const p = battleMem.opener && frontOnline(s, battleMem.opener)
   if (p) s.runCommandSilent(`title ${p.username} actionbar ${TJ('battle.taken', 'green')}`)
 }
 // a muster order handed in at the depot: 3 soldiers more; in battle they join the reserve
 function battleEnlist(s, p, item) {
-  const run = battleMem.run, d = battleDepot(s)
-  const t = battleScale(run ? run.b.n : battleDiffN(s).n)
-  const raised = run ? run.raised : d.raised
+  const run = battleMem.run, d = run ? null : battleChoose(s, p), house = run ? run.b.house : d ? d.house : ''
+  const kind = String(item.id).replace('dune:muster_', '')
+  if (!house) return
+  if (kind != 'mercenary' && kind != house) { p.tell(TR('front.wrong_order', TR('house.' + kind)).color('red')); return }
+  const t = battleScale(run ? run.b.n : battleDiffN(s).n), raised = run ? run.b.raised : d.raised
   if (raised >= t.raise) { p.tell(TR('battle.army.full').color('red')); return }
   item.count--
+  const add = Math.min(3, t.raise - raised)
   if (run) {
-    let add = Math.min(3, t.raise - raised)
-    let c = run.b.companies.filter(x => x.sector == BATTLE_RESERVE && x.n + add <= BATTLE_COMPANY && !x.owner)[0]
-    if (!c) { c = { id: run.b.companies.reduce((m, x) => Math.max(m, x.id), 0) + 1, sector: BATTLE_RESERVE, n: 0, order: 'hold', owner: '' }; run.b.companies.push(c) }
-    c.n += add
-    run.b.army += add
-    run.raised += add
+    battleRaise(run.b, add)
+    battleSaveRun(s)
   } else {
-    d.raised = Math.min(t.raise, d.raised + 3)
+    d.raised += add
     battleStore(s, d)
   }
-  p.tell(TR('battle.enlisted', Math.min(t.raise, raised + 3), t.raise).color('green'))
+  p.tell(TR('battle.enlisted', raised + add, t.raise).color('green'))
 }
 
 // ---------- before the battle ----------
@@ -579,7 +726,9 @@ function battleCardSupply(p, stock, need) {
     p.tell(TR('battle.supply', item, stock[k] || 0, need[k]).color((stock[k] || 0) >= need[k] ? 'green' : 'yellow'))
   })
 }
-const battleSend = (c, sectors) => sectors.map(i => dvButton('battle.sector.' + BATTLE_SECTORS[i], 'gray', `/dune_battle send ${c.id} ${BATTLE_SECTORS[i]}`))
+// a row of a card is sent as JSON: TO and dvButton, never TR
+const battleRow = list => list.reduce((out, part) => out.concat([part, ' ']), [])
+const battleSend = (c, sectors) => battleRow(sectors.map(i => dvButton('battle.sector.' + BATTLE_SECTORS[i], 'gray', `/dune_battle send ${c.id} ${BATTLE_SECTORS[i]}`)))
 function battleCardSectors(s, p, b) {
   for (let i = 0; i < 3; i++) {
     let f = battleForecast(b, i), color = f == 'holds' ? 'green' : f == 'uncertain' ? 'yellow' : 'red'
@@ -590,9 +739,10 @@ function battleCardSectors(s, p, b) {
 function battleCardOrders(s, p, b) {
   const me = frontId(p)
   b.companies.filter(c => c.n > 0 && (c.owner == me || !c.owner || !frontOnline(s, c.owner))).slice(0, 8).forEach(c => {
-    let head = TR('battle.company', c.id, c.n, TR('battle.sector.' + BATTLE_SECTORS[c.sector]), TR('front.order.' + c.order)).color(c.owner == me ? 'white' : 'gray')
+    let head = TO('battle.company', c.id, c.n, TO('battle.sector.' + BATTLE_SECTORS[c.sector]), TO('front.order.' + c.order))
+    head.color = c.owner == me ? 'white' : 'gray'
     let orders = ['follow', 'hold', 'attack'].map(o => dvButton('front.order.' + o, 'aqua', `/dune_battle order ${c.id} ${o}`))
-    dvTellraw(s, p, [head].concat(orders))
+    dvTellraw(s, p, battleRow([head].concat(orders)))
     dvTellraw(s, p, battleSend(c, [0, 1, 2, 3].filter(i => i != c.sector)))
   })
 }
@@ -604,8 +754,8 @@ function battleCard(s, p) {
     p.tell(TR('battle.clock', TR('battle.phase.' + b.phase), Math.floor(b.t / 60), battleHeld(b), b.guns, b.foeGuns).color('gray'))
     battleCardSectors(s, p, b)
     battleCardOrders(s, p, b)
-    dvTellraw(s, p, [dvButton('front.button.join', 'green', '/dune_battle join'), dvButton('battle.button.charge', 'gold', '/dune_battle charge'),
-      dvButton('battle.button.hire', 'aqua', '/dune_battle hire')])
+    dvTellraw(s, p, battleRow([dvButton('front.button.join', 'green', '/dune_battle join'), dvButton('battle.button.charge', 'gold', '/dune_battle charge'),
+      dvButton('battle.button.hire', 'aqua', '/dune_battle hire')]))
     return
   }
   const d = battleChoose(s, p)
@@ -617,8 +767,8 @@ function battleCard(s, p) {
   p.tell(TR('battle.army', battleArmy(b), t.army, d.raised, t.raise).color(d.raised >= t.raise ? 'green' : 'yellow'))
   battleCardSupply(p, d.stock, battleNeeds(n.n, n.diff))
   battleCardSectors(s, p, b)
-  dvTellraw(s, p, [dvButton('battle.button.hire', 'aqua', '/dune_battle hire'), dvButton('battle.button.levy', 'aqua', '/dune_battle levy'),
-    dvButton('front.button.way', 'gray', '/dune_battle way'), dvButton('front.button.attack', 'red', '/dune_battle attack')])
+  dvTellraw(s, p, battleRow([dvButton('battle.button.hire', 'aqua', '/dune_battle hire'), dvButton('battle.button.levy', 'aqua', '/dune_battle levy'),
+    dvButton('front.button.way', 'gray', '/dune_battle way'), dvButton('front.button.attack', 'red', '/dune_battle attack')]))
 }
 function battleWay(s, p) {
   const site = battleSite(s) || battlePlace(s)
@@ -650,6 +800,7 @@ function battleAttack(s, p) {
   if (!d || !battleAtDepot(s, p)) return
   if (s.persistentData.getBoolean('dune_front_off') || frontMem.bat || frontMem.muster) { p.tell(TR('battle.busy').color('red')); return }
   if (!battleReady(s, d.house)) { p.tell(TR('battle.locked', battleSaved(s).ops[d.house] || 0, battleScale(battleDiffN(s).n).ops).color('red')); return }
+  if (!battleClear(s, battleSite(s))) { battleMove(s, p); return }
   battleMem.muster = { left: BATTLE_MUSTER, ids: [frontId(p)] }
   p.addTag('dune_front_fighter')
   s.tell(TR('battle.muster', TR('house.' + d.house)).color('gold'))
@@ -667,14 +818,17 @@ function battleBegin(s) {
   const d = battleDepot(s), site = battleSite(s), ids = battleMem.muster.ids
   const here = ids.filter(id => { let p = frontOnline(s, id); return !!p && p.isAlive() && frontFar(p, site.x, site.z) <= BATTLE_SEE })
   battleMem.muster = null
-  if (!here.length) return
+  if (!here.length) { frontFree(s); return }
+  if (!battleClear(s, site)) { frontFree(s); battleMove(s, frontOnline(s, here[0])); return }
   battleDropBlocks(s)
   battleLend(s, d)
   const b = battlePlan(s, d, here.length)
-  battleMem.run = { b: b, ids: ids, raised: d.raised, fuses: [], blocks: {}, downed: [], raids: 0, boss: false, bossHp: null, shown: false }
+  battleMem.run = { b: b, ids: ids, fuses: [], blocks: {}, downed: [], raids: 0, boss: false, bossHp: null, shown: false }
   battleMem.gov = battleGovernNew(battleCap(s.persistentData.getInt('dune_front_soldiers')))
   battleMem.seen = {}
   battleMem.guns = {}
+  battleMem.last = {}
+  battleMem.bossDead = false
   d.stock = {}
   d.raised = 0
   d.free = 0
@@ -709,15 +863,16 @@ function battleCommand(s, p, id, order, sector) {
     sector = battleSectorAt(site, here)
   }
   if (battleOrder(b, id, order, sector, me) == 'powder') { p.tell(TR('battle.no_powder').color('red')); return }
+  battleSaveRun(s)
   if (order != 'follow') {
     if (aim) {
       let y = battleY(s, aim)
-      battleSoldiers(s, 'dbc' + id).forEach(en => {
-        ['sec0', 'sec1', 'sec2', 'sec3'].forEach(tag => en.removeTag(tag))
-        en.addTag('sec' + c.sector)
-        en.frontOrder(order, aim.x, y, aim.z, '')
+      battleScan(s).all.forEach(r => {
+        if (r.co != id || !r.ours || c.sector >= BATTLE_RESERVE) return
+        battleSector(r, c.sector)
+        r.en.frontOrder(order, aim.x, y, aim.z, '')
       })
-    } else battleRepost(s)
+    } else { battleScan(s); battleRepost(s) }
   }
   s.runCommandSilent(`title ${p.username} actionbar ${TJ('front.order.done', 'aqua', String(id), TO('front.order.' + order))}`)
 }
@@ -750,8 +905,7 @@ function battleOver(s) {
   const data = battleSaved(s)
   data.blocks = Object.assign(data.blocks || {}, run.blocks)
   data.levy = {}
-  battleRaidOff(s)
-  battleSoldiers(s, 'dune_battle').forEach(en => en.discard())
+  battleSweep(s)
   d.stock = after.stock
   d.lines = after.lines
   d.day = st.day
@@ -762,6 +916,7 @@ function battleOver(s) {
   battleMem.run = null
   battleMem.shells = []
   battleMem.jobs = {}
+  battleMem.guns = {}
   battleSaveRun(s)
   s.tell(TR('battle.' + b.result, TR('house.' + h)).color(b.result == 'won' ? 'green' : 'red'))
   s.tell(TR('battle.toll', b.lost, b.killed).color('gray'))
@@ -788,7 +943,8 @@ function battleOver(s) {
     battleKeep(s, data)
     s.tell(TR('battle.after').color('gray'))
   }
-  joueurs(s).forEach(p => p.removeTag('dune_front_fighter'))
+  battleGiveBack(s, run)
+  frontFree(s)
   battleDropBlocks(s)
 }
 const battleTickTime = s => {
@@ -797,7 +953,11 @@ const battleTickTime = s => {
     for (let i = 0; i < a.length; i++) list.push(Number(a[i]))
     list.sort((x, y) => x - y)
     return list[Math.floor(list.length * 0.95)] / 1e6
-  } catch (err) { return 0 }
+  } catch (err) {
+    if (!battleMem.blind) console.warn('battle: tick times not read, the soldiers are not limited by the load: ' + err)
+    battleMem.blind = true
+    return 0
+  }
 }
 function battleSecond(s) {
   battleMem.clock++
@@ -811,23 +971,27 @@ function battleSecond(s) {
       battleMem.run = saved
       saved.shown = false
       saved.boss = false
-      saved.fuses = []
+      battleGiveBack(s, saved)
+      delete saved.shownCharge
+      battleSaveRun(s)
       battleMem.guns = {}
       Object.keys(saved.blocks).forEach(k => { let g = saved.blocks[k]; battleMem.guns[k] = { x: g[0], y: g[1], z: g[2], up: true } })
       battleMem.gov = battleGovernNew(battleCap(s.persistentData.getInt('dune_front_soldiers')))
       s.tell(TR('battle.resumed').color('gold'))
     }
   }
-  if (clock % 5 == 0) {
-    // left by a restart; the loaned vehicles stay until empty (battleTakeBack)
-    Array.from(['dune_battle', 'dune_battle_car']).forEach(tag => battleSoldiers(s, tag)
-      .filter(en => !en.getTags().contains(BATTLE_SESSION)).forEach(en => en.discard()))
-    // nothing immortal stays: what sat in unloaded ground when the battle ended leaves when seen again
-    if (!battleMem.run) battleSoldiers(s, 'dune_battle').forEach(en => en.discard())
-    if (!battleMem.raid) battleSoldiers(s, 'dune_battle_car').forEach(en => en.discard())
+  // one walk a second in battle, one every 5 seconds otherwise, none before a field was chosen
+  if (battleMem.run || (clock % 5 == 0 && battleSite(s))) {
+    let ix = battleScan(s), on = !!battleMem.run
+    // left by a restart or by a battle that ended while their ground was not loaded; the loaned vehicles stay until the end
+    battleDiscard(ix.all.filter(r => !on || !r.mine))
+    ix.car.forEach(r => { if (!battleMem.raid || String(r.en.uuid) != String(battleMem.raid.car.uuid)) r.en.discard() })
     battleTakeBack(s)
+  }
+  if (clock % 5 == 0) {
     if (!battleMem.run) battleDropBlocks(s)
     battleIntake(s)
+    battlePay(s)
   }
   if (battleMem.muster) {
     if (--battleMem.muster.left <= 0) battleBegin(s)
@@ -849,7 +1013,7 @@ function battleSecond(s) {
   b.companies.forEach(c => {
     if (c.order != 'follow') return
     let p = frontOnline(s, c.owner)
-    if (p && frontFar(p, site.x, site.z) <= 260) return
+    if (p && p.isAlive() && frontFar(p, site.x, site.z) <= 260) return
     c.order = 'hold'
     c.owner = ''
     if (c.sector >= BATTLE_RESERVE) c.sector = 1
@@ -888,15 +1052,15 @@ function battleEmptied(s) {
   if (!run || battleMem.empty) return
   battleMem.empty = true
   const site = battleSite(s), t = battleScale(run.b.n)
-  battleRaidOff(s)
-  battleSoldiers(s, 'dune_battle').forEach(en => en.discard())
+  battleSweep(s)
   for (let i = 0; i < t.guns; i++) Array.from([false, true]).forEach(theirs => {
     if (battleMem.guns[(theirs ? 't' : 'o') + i]) battleGunBlocks(s, site, theirs, i, false)
   })
   battleMem.shells = []
   battleMem.jobs = {}
   battleMem.seen = {}
-  run.fuses = []
+  battleGiveBack(s, run)
+  delete run.shownCharge
   run.boss = false
   run.shown = false
   battleSaveRun(s)
@@ -943,7 +1107,10 @@ function battleFire(s, p, key) {
 }
 BlockEvents.rightClicked(e => {
   const p = e.player
-  if (!p || !e.server || String(e.hand) != 'MAIN_HAND') return
+  if (!p || !e.server) return
+  // the enemy guns are no chest, with either hand
+  const gunKey = battleMem.run ? battleGunAt(e.block) : undefined
+  if (String(e.hand) != 'MAIN_HAND') { if (gunKey) e.cancel(); return }
   const s = e.server, site = battleSite(s), held = String(e.item.id)
   if (!site || String(e.block.level.dimension) != FRONT_DIM) return
   if (site.y !== null && battleIs(e.block, site.x, site.y, site.z)) {
@@ -955,7 +1122,7 @@ BlockEvents.rightClicked(e => {
     return
   }
   if (!battleMem.run) return
-  const key = battleGunAt(e.block)
+  const key = gunKey
   const at = { x: e.block.x, y: e.block.y, z: e.block.z, t: 0 }
   const enemy = battleMem.run.fuses.some(f => f.theirs && Math.hypot(f.x - at.x, f.z - at.z) <= 3)
   if (enemy) {
@@ -969,12 +1136,20 @@ BlockEvents.rightClicked(e => {
   } else if (key && key.charAt(0) == 'o') {
     battleFire(s, p, key)
     e.cancel()
-  }
+  } else if (key) e.cancel()
 })
+// a gun of a battle that is over, until its ground is loaded and it goes
+const battleOldGun = (s, block) => {
+  const id = String(block.id)
+  if (id != 'minecraft:dispenser' && id != 'minecraft:polished_blackstone_wall') return false
+  const left = battleSaved(s).blocks || {}
+  return Object.keys(left).some(k => battleIs(block, left[k][0], left[k][1], left[k][2]) || battleIs(block, left[k][0], left[k][1] + 1, left[k][2]))
+}
 BlockEvents.broken(e => {
   if (!e.server) return
   const site = battleSite(e.server)
-  if ((site && site.y !== null && battleIs(e.block, site.x, site.y, site.z)) || battleGunAt(e.block)) e.cancel()
+  if ((site && site.y !== null && battleIs(e.block, site.x, site.y, site.z)) || battleGunAt(e.block) ||
+    battleOldGun(e.server, e.block)) e.cancel()
 })
 ItemEvents.rightClicked('dune:command_baton', e => {
   const p = e.player, s = e.server
@@ -1008,7 +1183,7 @@ function battleTest(s, p, what) {
     for (let i = 0; i < 24 && !battleMem.run.b.result; i++) battleStep(battleMem.run.b)
     if (battleMem.run.b.result) battleOver(s)
   } else if (what == 'cancel') {
-    battleMem.muster = null
+    if (battleMem.muster) { battleMem.muster = null; frontFree(s) }
     if (battleMem.run) { battleMem.run.b.result = 'lost'; battleOver(s) }
   }
 }

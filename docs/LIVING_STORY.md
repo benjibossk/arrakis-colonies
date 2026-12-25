@@ -159,9 +159,12 @@ One player alone gives general orders before the battle, then takes one role at 
 - A company is raised by handing in 4 muster orders. Followers appear 26 blocks behind their leader, because soldiers only follow within 32.
 - One great battle per House triumph; the eras are counted elsewhere (`eraDeed`, `battle_arrakeen`). No great battle is fought at Enfeil.
 - The Bene Gesserit have no troops and cannot open one.
-- The guns are ours: two blocks each, placed only in air. A shell or a charge is particles and damage, only on the field, which is chosen at least 250 blocks from a colony known at that time. Create Big Cannons is not used and its settings are untouched.
+- The guns are ours: two blocks each, placed only in air. A shell or a charge is particles and damage, only on the field, which is chosen at least 250 blocks from any colony. This is checked again when the battle is called and when it starts: if a colony was founded there, the depot moves, the goods already taken follow, and what is left in the barrel goes back to the player. Create Big Cannons is not used and its settings are untouched.
 - The number of soldiers shown is one setting (`dune_front_soldiers`, 120 by default; `/dune_front soldiers 40` on a modest host), lowered when the server slows. It has not been measured in game.
-- When the last player leaves, soldiers and guns are removed and the battle waits in figures.
+- When the last player leaves, soldiers and guns are removed and the battle waits in figures. A soldier that comes back with its ground is refused, so none is ever there twice. A charge that never blew is given back, also after a restart.
+- Loaned vehicles always go back at the end; what their trunk holds is dropped on the ground. Soldiers of the battle leave no loot.
+- Effort decides, and by degrees. What the players bring in goods and companies sets how well their side fights and how many enemies it holds: `BATTLE_READY`, `BATTLE_SIZE` and `BATTLE_CROWD` in the engine. `tools/test_battle.js` keeps these rates for 1, 4 and 8 players (standard): no company raised or an empty depot, 10 % of victories at most; half of the goods and companies, 40 to 70 %; everything, 85 to 95 %. The median battle lasts 25 to 40 minutes and the rates stay within 15 points of each other. The skill of the players in that model is a guess.
+- The load on a false server (`tools/test_battle_game.js --load`, 8 players, 120 soldiers): about 4 commands a second, 21 at most, and one walk through the entities a second.
 
 ### 3.5 What we ask from the technical study
 
