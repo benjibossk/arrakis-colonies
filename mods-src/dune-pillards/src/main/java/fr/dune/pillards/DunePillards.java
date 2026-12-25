@@ -98,6 +98,16 @@ public class DunePillards {
         }
     }
 
+    /** head variants of a renderer, read from relief/_tetes.json */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static CouchesTete tetes(LivingEntityRenderer lr) {
+        JsonObject tetes = null;
+        try { tetes = lire("_tetes"); } catch (Exception ex) { LOG.warn("No head layers (relief/_tetes.json): {}", ex.toString()); }
+        if (tetes != null && tetes.get("nv").getAsInt() != NB_TETES)
+            LOG.warn("_tetes.json: nv={} differs from NB_TETES={}", tetes.get("nv").getAsInt(), NB_TETES);
+        return new CouchesTete(tetes, (java.util.function.Function<String, CoucheRelief>) (String n) -> relief(lr, n));
+    }
+
     /** Tenue choisie par la texture (citizen/maison/metier) et porte-drapeau pour un garde sur trois. */
     @SuppressWarnings({"unchecked", "rawtypes"})
     static void habiller(LivingEntityRenderer lr, JsonObject maisons) {
@@ -109,11 +119,7 @@ public class DunePillards {
                     parNom.put(nom, relief(lr, nom));
                 }
             }
-        JsonObject tetes = null;
-        try { tetes = lire("_tetes"); } catch (Exception ex) { LOG.info("Pas de calques de tete (_tetes.json) : tenues sans variantes de visage"); }
-        if (tetes != null && tetes.get("nv").getAsInt() != NB_TETES)
-            LOG.warn("_tetes.json : nv={} different de NB_TETES={}", tetes.get("nv").getAsInt(), NB_TETES);
-        lr.addLayer(new CoucheChoix(lr, maisons, parNom, tetes, (java.util.function.Function<String, CoucheRelief>) (String n) -> relief(lr, n)));
+        lr.addLayer(new CoucheChoix(lr, maisons, parNom, tetes(lr)));
         lr.addLayer(new CouchePorteDrapeau(lr, null, 3));
     }
 
@@ -140,8 +146,14 @@ public class DunePillards {
             if (!(rendu instanceof LivingEntityRenderer lr) || !(lr.getModel() instanceof HumanoidModel)) continue;
             if (!vus.add(rendu)) continue;
             if (fixe) {
-                var c = relief(lr, entites.get(cle.toString()).getAsString());
-                if (c != null) { armures += CoucheArmure.poser(lr, null); lr.addLayer(c); fixes++; }
+                String tenue = entites.get(cle.toString()).getAsString();
+                var c = relief(lr, tenue);
+                if (c != null) {
+                    armures += CoucheArmure.poser(lr, null); lr.addLayer(c); fixes++;
+                    var tetes = tetes(lr);
+                    var jeu = tetes.jeu(tenue, 'm');
+                    if (jeu != null) lr.addLayer(new CouchesTete.Fixe(lr, tetes, jeu));   // a raid shows different people
+                }
                 String nom = cle.getPath();
                 if (!nom.contains("archer"))
                     lr.addLayer(new CouchePorteDrapeau(lr, nom.contains("barbarian") ? "harkonnen" : "corrino", nom.contains("chief") ? 1 : 5));
