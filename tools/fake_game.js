@@ -41,6 +41,8 @@ class Entity {
   frontOrder(o, x, y, z, who) { if ([x, y, z].some(v => !isFinite(v))) this.w.bad.push('order without a place'); this.order = o; this.to = { x, z }; this.leader = who }
   frontOrderName() { return this.order }
   getTarget() { return this.target || null }
+  setTarget(t) { this.target = t }
+  distanceToEntity(p) { return Math.hypot(p.x - this.x, p.z - this.z) }
   teleportTo(x, y, z) { this.x = x; this.y = y; this.z = z; this.w.moved++ }
   setPositionAndRotation(x, y, z) { this.x = x; this.y = y; this.z = z }
   moveTo(x, y, z) { this.x = x; this.y = y; this.z = z }
@@ -110,6 +112,7 @@ function boot(w, files, names, extra) {
   }
   const s = {
     get tickCount() { return w.tick },
+    getTickCount: () => w.tick,
     players: { size: () => w.players.length, forEach: fn => w.players.forEach(p => fn(p)) },
     persistentData: { getString: k => w.data[k] === undefined ? '' : String(w.data[k]), putString: (k, v) => { w.data[k] = v }, getInt: k => Number(w.data[k] || 0),
       putInt: (k, v) => { w.data[k] = v }, getBoolean: k => !!w.data[k], putBoolean: (k, v) => { w.data[k] = v } },
@@ -180,7 +183,8 @@ function player(w, name, x, z, house) {
   const p = { username: name, uuid: 'id-' + name, house: house || 'atreides', x, y: GROUND, z, items: {}, tags: new Set(), alive: true, told: [], server: w.server,
     level: { dimension: { toString: () => DIM } }, isAlive() { return this.alive }, addTag(t) { this.tags.add(t) }, removeTag(t) { this.tags.delete(t) },
     getTags() { return new Tags(this.tags) }, tell(t) { this.told.push(t.key) }, rayTrace: () => null, look: [1, 0, 0],
-    getLookAngle() { return { x: () => this.look[0], y: () => this.look[1], z: () => this.look[2] } }, onGround: () => true, isPassenger: () => false, hasLineOfSight: () => true,
+    getLookAngle() { return { x: () => this.look[0], y: () => this.look[1], z: () => this.look[2] } }, isCrouching: () => false, isCreative: () => false, isSpectator: () => false, setStatusMessage() {},
+    onGround: () => true, isPassenger: () => false, hasLineOfSight: () => true,
     give(it) { const id = typeof it == 'string' ? it : it.id; this.items[id] = (this.items[id] || 0) + (it.n || 1) } }
   w.players.push(p)
   return p
@@ -208,7 +212,7 @@ function seconds(w, api, n, every) {
     if (every && every(i) === false) return
   }
 }
-const kill = (w, api, en) => { en.alive = false; w.entities = w.entities.filter(e => e !== en); api.fire('EntityEvents.death', { entity: en, server: api.s, source: { player: null } }) }
+const kill = (w, api, en) => { en.server = api.s; en.alive = false; w.entities = w.entities.filter(e => e !== en); api.fire('EntityEvents.death', { entity: en, server: api.s, source: { player: null } }, String(en.type)) }
 const tagged = (w, tag) => w.entities.filter(e => e.tags.contains(tag))
 // the server stops: soldiers are saved in their chunks, and come back when those are loaded
 function restart(w, files, names, extra) {

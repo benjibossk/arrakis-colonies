@@ -1,8 +1,9 @@
 // Everything at the same time on a false server (tools/fake_game.js): node tools/test_together_game.js
-// A convoy, an outpost under a raid, a front with soldiers who follow, a great battle. Each system is tried alone in its own test:
+// A convoy, an outpost under a raid, a front with soldiers who follow, a great battle, a mission. Each system is tried alone in its own test:
 // here, none may take the soldiers of another, go over the common limit, or leave something behind.
 const assert = require('assert')
-const { makeWorld, boot, player, seconds, kill, tagged } = require('./fake_game.js')
+const fs = require('fs'), path = require('path'), vm = require('vm')
+const { makeWorld, boot, player, seconds, kill, tagged, read } = require('./fake_game.js')
 const FILES = ['dune_leaders_engine.js', 'dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_war_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js',
   'dune_battle_engine.js', 'dune_battle.js', 'dune_convoy.js', 'dune_outpost.js']
 const NAMES = ['frontColonies', 'frontForceOpen', 'frontTest', 'frontCommandGroup', 'frontSite', 'frontMem', 'frontFree', 'frontEnd', 'warGet', 'warPut',
@@ -21,10 +22,11 @@ const all = w => w.entities.filter(e => ['dune_field', 'dune_front', 'dune_battl
   assert(w.bad.length == 1 && /a colony was not read/.test(w.bad[0]), w.bad.join())
 }
 
-function start(seed) {
+function start(seed, files, names, extra, limit) {
   const w = makeWorld(seed)
   w.data.dune_players = '8'
-  const api = boot(w, FILES, NAMES), g = api.g, s = api.s
+  if (limit) w.data.dune_front_soldiers = limit
+  const api = boot(w, files || FILES, names || NAMES, extra && extra(w)), g = api.g, s = api.s
   // p0: the convoy, p1: the outpost, p2: the front, p3 to p5: the battle
   for (let i = 0; i < 6; i++) { const p = player(w, 'p' + i, 4000 + i, 4000); p.server = s; p.level = s.getLevel(); Object.assign(p.items, GOODS) }
   seconds(w, api, 2)
@@ -134,5 +136,86 @@ for (const seed of [11, 12, 13, 14]) {
   assert(n >= 1 && tagged(w, 'dune_field').length >= n, 'the garrison stays')
   assert.deepStrictEqual(w.bad, [])
   console.log(`seed ${seed}: ${seen.all} soldiers at most${seen.ambush ? ', ambush met' : ''}`)
+}
+
+// ---------- a mission in the middle of all that ----------
+const STORIES = fs.readdirSync(path.join(__dirname, '../server/kubejs/server_scripts')).filter(f => /^dune_story_.*\.js$/.test(f))
+const OPS_FILES = FILES.concat(['dune_eras_engine.js', 'dune_ops_engine.js'], STORIES, ['dune_ops.js'])
+const OPS_NAMES = NAMES.concat(['OPS', 'opsStart', 'opsLoad', 'opsSave', 'opsStopCmd', 'opsLose', 'opsRoom'])
+const voyages = read('dune_voyages.js').replace(/\r/g, ''), from = voyages.indexOf('const DV_PLANETS = {')
+const planets = vm.runInNewContext(voyages.slice(from, voyages.indexOf('\n}', from) + 2) + ';DV_PLANETS')
+// the clock of the missions is the one of the false server
+const world = w => ({ DV_PLANETS: planets, Date: { now: () => w.tick * 50 }, eraDeed() {}, eraShows: () => true, dvTravelOpen: () => true })
+const at = (id, way, kind) => [id, way, kind]
+for (const [seed, limit, [id, way, kind]] of [[21, 120, at('c2_south', 'shelter', 'hold')], [22, 60, at('c2_south', 'shelter', 'hold')], [23, 60, at('c2_south', 'march', 'escort')], [24, 120, at('c4_altar', '', 'hold')]]) {
+  const { w, api, g, s, P, site } = start(seed, OPS_FILES, OPS_NAMES, world, limit)
+  const most = { all: 0, foes: 0 }
+  const count = () => { most.all = Math.max(most.all, all(w)); most.foes = Math.max(most.foes, tagged(w, 'dop_foe').length) }
+  g.frontTest(s, P[2], 'squads', 2)
+  const squad = g.warGet(s).front.squads[0].id
+  g.frontCommandGroup(s, P[2], squad, 'follow')
+  const men = tagged(w, 'dfq' + squad)
+  g.battleTest(s, P[3], 'open')
+  g.battleTest(s, P[3], 'fill')
+  g.battleAttack(s, P[3])
+  g.battleJoin(s, P[4]); g.battleJoin(s, P[5])
+  seconds(w, api, 32, count)
+  assert(g.battleMem.run, 'the battle started')
+  g.outpostTest(s, P[1], 'raid')
+  // the mission stands where p2 is with the squad of the front
+  const op = g.OPS[id] ? id : Object.keys(g.OPS).filter(k => k.indexOf('c4') == 0 && Object.keys(g.OPS[k].ways).some(x => g.OPS[k].ways[x].some(q => q.kind == kind)))[0]
+  const road = g.OPS[op].ways[way] ? way : Object.keys(g.OPS[op].ways).filter(x => g.OPS[op].ways[x].some(q => q.kind == kind))[0]
+  const run = g.opsStart(op, road, 8, 'standard', 1), steps = g.OPS[op].ways[road]
+  run.step = steps.findIndex(q => q.kind == kind)
+  const step = steps[run.step], here = { dim: 'dune:arrakis', x: P[2].x, z: P[2].z }
+  steps.forEach(q => { [q.place, q.from].filter(Boolean).forEach(name => { run.places[name] = here }) })
+  if (kind == 'escort') run.places[step.place] = { dim: 'dune:arrakis', x: here.x, z: here.z - 200 }
+  const data = g.opsLoad(s)
+  data.run = run
+  data.dims = ['dune:arrakis']
+  g.opsSave(s, data)
+  // a soldier of the front, blocked while the enemies of the mission are around: he stays where he is
+  P.forEach(p => { p.look = [1, 0, 0]; p.hasLineOfSight = () => false })
+  const lost = men[0], hold = () => { lost.x = P[2].x - 26; lost.z = P[2].z; lost.to = null }
+  let moved = 0, under = 0, seek = 0
+  const field = tagged(w, 'dune_field').length
+  for (let i = 0; i < 60; i++) {
+    const before = w.moved
+    hold()
+    const near = tagged(w, 'dop_foe').some(e => Math.hypot(e.x - P[2].x, e.z - P[2].z) < 12)
+    seconds(w, api, 1, count)
+    if (near && lost.x != P[2].x - 26 && w.moved != before) under++
+    if (tagged(w, 'dop_foe').some(e => e.target === P[2])) seek++
+    if (kind == 'escort') P[2].z = Math.max(here.z - 200, P[2].z - 2)
+  }
+  assert.strictEqual(under, 0, 'brought back under the eyes of an enemy of the mission')
+  const foes = tagged(w, 'dop_foe')
+  assert(foes.length >= 3 && seek > 0, foes.length + ' enemies of the mission, ' + seek)
+  // four at least for each arrival, even in a full world
+  assert(most.all <= limit + 12, most.all + ' soldiers for a limit of ' + limit)
+  if (kind == 'escort') assert.strictEqual(most.foes, 4, 'the ambush does not look at the limit')
+  assert.strictEqual(g.opsRoom(s, 'dune:arrakis', 500), Math.max(4, limit - all(w)))
+  // the enemies of the mission are killed: the clock goes on, the squad of the front is still under orders
+  const held = () => (g.opsLoad(s).run || {}).held
+  if (kind == 'hold') {
+    foes.forEach(en => kill(w, api, en))
+    const was = held()
+    seconds(w, api, 5, count)
+    assert(held() > was, 'the raid elsewhere stops the clock of the mission')
+  }
+  assert(men.every(e => e.alive && e.order == 'follow'), 'the squad still follows')
+  // the battle is swept, then the mission is given up: each only takes its own
+  const mine = tagged(w, 'dop').length
+  g.battleTest(s, P[3], 'cancel')
+  assert.strictEqual(tagged(w, 'dop').length, mine, 'the battle took soldiers of the mission')
+  const rest = () => ['dune_field', 'dune_front'].map(t => tagged(w, t).map(e => e.uuid).sort().join())
+  const others = rest()
+  const last = g.opsLoad(s)
+  g.opsLose(s, last, false)
+  assert.strictEqual(tagged(w, 'dop').length, 0, 'the mission leaves soldiers')
+  assert.deepStrictEqual(rest(), others, 'the mission took soldiers of the others')
+  assert(field > 0 && men.every(e => e.alive))
+  assert.deepStrictEqual(w.bad, [])
+  console.log(`mission ${op}/${road} ${kind}, limit ${limit}: ${most.all} soldiers at most, ${most.foes} of them its enemies`)
 }
 console.log('together: ok')

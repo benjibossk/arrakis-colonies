@@ -502,6 +502,7 @@ After any era the group may also choose **a new cycle**: back to era 1 with othe
 - In C4 the witnesses are led to an ornithopter 260 to 380 blocks from the quarter, not to the Keep: the Keep can be 2,300 blocks away, too far on foot with an escort.
 - D2 needs Enfeil open for the siege: from the second era on it is open to every House, whoever won the war. Before that, only a Fremen victory opens it.
 - Fremen soldiers met in a mission cost no reputation with the Fremen when they fall: the mission asked for it.
+- Mission enemies share the soldier limit (`dune_front_soldiers`, 120 by default) with the front, battles, convoys and outposts. At least four come with each arrival, so a full battle never blocks a mission. They stand on the same side as front and raid enemies, and do not fight them.
 - A new cycle pays what was given to an open front, keeps its numbering, and forgets the days of the old war (front, CHOAM law).
 
 ## 7. One long loop per profile
