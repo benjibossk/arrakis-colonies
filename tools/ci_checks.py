@@ -4,6 +4,7 @@
 Usage:  python tools/ci_checks.py [base-ref]     (default: origin/main)
 The base ref limits the commit checks to the commits of the branch.
 """
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -181,43 +182,32 @@ def check_citizen_skins():
     return errors[:20]
 
 
-def run(*command):
-    result = subprocess.run(command, cwd=ROOT)
-    return [] if result.returncode == 0 else ['%s failed' % ' '.join(command[1:])]
+def run(command):
+    result = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    return command, result.returncode, result.stdout.decode('utf8', 'replace')
+
+
+def run_all(commands):
+    """Runs independent checks side by side. Every output is printed, in the order given."""
+    errors = []
+    with concurrent.futures.ThreadPoolExecutor(min(6, os.cpu_count() or 2)) as pool:
+        for command, code, out in pool.map(run, commands):
+            print(out.rstrip().encode(sys.stdout.encoding or 'utf8', 'replace').decode(sys.stdout.encoding or 'utf8'))
+            if code:
+                errors.append('%s failed' % ' '.join(command[1:]))
+    return errors
 
 
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
     errors = []
-    errors += run(sys.executable, 'tools/i18n_check.py')
-    errors += run('node', 'tools/test_bug_report.js')
-    errors += run('node', 'tools/test_war.js')
-    errors += run('node', 'tools/test_front.js')
-    errors += run('node', 'tools/test_battle.js')
-    errors += run('node', 'tools/test_battle_game.js')
-    errors += run('node', 'tools/test_leaders.js')
-    errors += run('node', 'tools/test_ops.js')
-    errors += run('node', 'tools/test_raid.js')
-    errors += run('node', 'tools/test_follow.js')
-    errors += run('node', 'tools/test_eras.js')
-    errors += run('node', 'tools/test_convoy.js')
-    errors += run('node', 'tools/test_convoy_game.js')
-    errors += run('node', 'tools/test_outpost.js')
-    errors += run('node', 'tools/test_outpost_game.js')
-    errors += run('node', 'tools/test_company.js')
-    errors += run('node', 'tools/test_intrigue.js')
-    errors += run('node', 'tools/test_plans.js')
-    errors += run('node', 'tools/test_champions.js')
-    errors += run('node', 'tools/test_trade.js')
-    errors += run('node', 'tools/test_orders.js')
-    errors += run('node', 'tools/test_routes_game.js')
-    errors += run('node', 'tools/test_together_game.js')
-    errors += run('node', 'tools/test_story.js')
-    errors += run('node', 'tools/test_council.js')
-    errors += run(sys.executable, 'tools/check_rhino_const.py')
-    errors += run(sys.executable, 'tools/sync_pack_kubejs.py', '--check')
-    errors += run(sys.executable, 'tools/build_quests.py', '--check')
-    errors += run(sys.executable, 'tools/build_house_skills.py', '--check')
+    errors += run_all([
+        [sys.executable, 'tools/i18n_check.py'],
+        [sys.executable, 'tools/check_rhino_const.py'],
+        [sys.executable, 'tools/sync_pack_kubejs.py', '--check'],
+        [sys.executable, 'tools/build_quests.py', '--check'],
+        [sys.executable, 'tools/build_house_skills.py', '--check'],
+    ] + [['node', 'tools/' + t.name] for t in sorted(pathlib.Path(ROOT, 'tools').glob('test_*.js'))])
     errors += check_json()
     errors += check_pack_index()
     errors += check_web_server()
