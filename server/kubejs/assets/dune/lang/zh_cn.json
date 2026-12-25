@@ -1935,5 +1935,7 @@
   "dune.order.full": "已交付：%s。",
   "dune.order.given": "已交付 %s × %s：%s 索拉里。",
   "dune.order.done": "订单完成：%s。",
-  "dune.order.open": "[工厂订单]"
+  "dune.order.open": "[工厂订单]",
+  "dune.plan.open": "[稀有图纸]",
+  "dune.champ.open": "[家族勇士]"
 }

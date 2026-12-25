@@ -352,7 +352,8 @@ function dvMenu(server, p) {
       dvButton('voyage.menu.pay_spice', 'gold', `/dune_voyage board ${k} spice`, P.spice)])
   })
   if (open) hlMenuLine(server, p)   // dune_heighliner.js
-  if (open) dvTellraw(server, p, [dvButton('trade.button.open', 'gold', '/dune_trade'), ' ', dvButton('order.open', 'gold', '/dune_orders')])   // dune_trade.js, dune_orders.js
+  if (open) dvTellraw(server, p, [dvButton('trade.button.open', 'gold', '/dune_trade'), ' ', dvButton('order.open', 'gold', '/dune_orders'), ' ',
+    dvButton('plan.open', 'gold', '/dune_plans'), ' ', dvButton('champ.open', 'gold', '/dune_champion')])   // dune_trade.js, dune_orders.js, dune_plans.js, dune_champions.js
   if (here !== 'arrakis' && !dvCanPay(p, 'arrakis', 'solari') && !dvCanPay(p, 'arrakis', 'spice')) {
     dvTellraw(server, p, [dvButton('voyage.menu.emergency', 'aqua', '/dune_voyage rescue')])
   }

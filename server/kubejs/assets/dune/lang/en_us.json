@@ -1935,5 +1935,7 @@
   "dune.order.full": "Already delivered: %s.",
   "dune.order.given": "Delivered %s × %s: %s solari.",
   "dune.order.done": "Order complete: %s.",
-  "dune.order.open": "[Factory orders]"
+  "dune.order.open": "[Factory orders]",
+  "dune.plan.open": "[Rare plans]",
+  "dune.champ.open": "[House champions]"
 }

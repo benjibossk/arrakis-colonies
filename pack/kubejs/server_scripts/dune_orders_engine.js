@@ -23,7 +23,7 @@ const orderBook = (book, day) => book && book.cycle === orderCycle(day) && book.
 function orderBoard(book, team, online, turn) {
   let b = book.teams.find(x => x.m.indexOf(team[0]) >= 0) || book.teams.find(x => x.m.some(id => team.indexOf(id) >= 0))
   if (!b) {
-    const k = orderScale(online)
+    let k = orderScale(online)
     b = { m: [], o: Object.keys(ORDER_SIZES).map((size, i) => {
       const c = ORDER_SIZES[size]
       return [size, c.goods[Math.abs(book.cycle + turn + i) % c.goods.length], c.n * k, 0]

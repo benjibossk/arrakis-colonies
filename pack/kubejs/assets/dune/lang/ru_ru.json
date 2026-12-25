@@ -1935,5 +1935,7 @@
   "dune.order.full": "Уже сдано: %s.",
   "dune.order.given": "Сдано: %s × %s, %s солари.",
   "dune.order.done": "Заказ выполнен: %s.",
-  "dune.order.open": "[Заводские заказы]"
+  "dune.order.open": "[Заводские заказы]",
+  "dune.plan.open": "[Редкие чертежи]",
+  "dune.champ.open": "[Чемпионы Домов]"
 }

@@ -468,7 +468,7 @@ After any era the group may also choose **a new cycle**: back to era 1 with othe
 - Files: `dune_eras_engine.js` (rules; eras and chapters are data), `dune_eras.js` (game), `dune_story_c1.js` (chapter C1). A later chapter is one data file. Player command `/dune_era`.
 - A final battle is never passed by the war alone. It needs the great battle, which must call `eraDeed(server, 'battle_arrakeen')` or `'battle_enfeil'`, or the personal last act. Operator fallback: `/dune_era deed <id>`.
 - A council is settled at once when more than half of the active players (seen in the last 7 real days) agree; a player alone never waits. Otherwise it stays open for the absent, who are reminded at login, and closes after 24 real hours for an era, 72 for a new cycle, by the majority of the votes cast (none: the group stays).
-- The fragment legacy waits for plan fragments (batch 5) and is not offered yet.
+- The fragment legacy is offered since batch 5: see section 7.
 - Era 2 is a frame only: its milestones use existing deeds and it has no operation of its own.
 - A new cycle resets the victories of the war, so Enfeil stays closed until the Fremen win again.
 - Chapter C1 is three operations in a fixed order (the house, the harvester, the officer). Its length comes from the step estimates and is not measured. It is set before the fall of Arrakeen, while the personal story starts just after it.
@@ -495,6 +495,23 @@ After any era the group may also choose **a new cycle**: back to era 1 with othe
 | Boss of the era | One per era, two variants depending on the hinge | 1-2 h each | M each | `dune_boss.js`, `dune_enfeil.js` |
 
 Plan fragments always have two paths, work or people. A plan is unlocked for the team.
+
+### 7.1 Checked against the code (batch 5)
+
+**As built, not tried in game.** `dune_plans*.js`, `dune_champions*.js`, `dune_trade*.js`, `dune_orders*.js`. Where this differs from the tables above, the code is right. Nothing of it runs while nobody uses it, except a champion's fight.
+
+| Content | As built | Why |
+| --- | --- | --- |
+| Rare plans | Eight plans. A fragment is written in the team's archive, not held as an item. Searched in a place (8 s, once a day per team, each place once), bought from a leader (120 solari, 25 reputation, every 3 days), or won | Nothing to lose, sell or duplicate |
+| House champions | Called by command on their own world, one fight at a time on the server. 120 solari, a trophy once, a fragment per team; 5 days per player and champion. Owed rewards are paid at the next login | A fixed place could be camped or built over |
+| Negotiated trade | Four crates: pundi rice and whale fur from Caladan, spice from Arrakis, shigawire from Salusa Secundus. The price belongs to the player: 8 % less per crate, whole again in 5 days. One bargain a day per route | The best trader, always lucky, stays under 200 solari a day once the fares are paid |
+| Factory orders | A CHOAM board per team for 5 days: 64, 384 and 2048 items for one player, times 1, 2, 4 or 8. Delivered at any spaceport, in several times. At most 392 solari a player, and a fragment for the large one | A depot only exists during an operation |
+
+- No solari is made by buying: at the caravans, the materials of an order always cost more than it pays (`tools/test_orders.js`).
+- The order is sized by the members of the team online when the board is first read. Changing team does not open a second board.
+- An embargo closes the trade counter of the House aimed at, and its leader sells no fragment.
+- The hours of the table above are still estimates.
+- Operators: `/dune_plans give <plan>`, and `again` after `/dune_plans`, `/dune_champion`, `/dune_trade` and `/dune_orders`.
 
 ### Target hours (E)
 

@@ -1935,5 +1935,7 @@
   "dune.order.full": "Już dostarczono: %s.",
   "dune.order.given": "Dostarczono: %s × %s, %s solari.",
   "dune.order.done": "Zamówienie wykonane: %s.",
-  "dune.order.open": "[Zamówienia fabryczne]"
+  "dune.order.open": "[Zamówienia fabryczne]",
+  "dune.plan.open": "[Rzadkie plany]",
+  "dune.champ.open": "[Czempioni Rodów]"
 }

@@ -1935,5 +1935,7 @@
   "dune.order.full": "Bereits geliefert: %s.",
   "dune.order.given": "Geliefert: %s × %s, %s Solari.",
   "dune.order.done": "Auftrag erfüllt: %s.",
-  "dune.order.open": "[Fabrikaufträge]"
+  "dune.order.open": "[Fabrikaufträge]",
+  "dune.plan.open": "[Seltene Pläne]",
+  "dune.champ.open": "[Champions der Häuser]"
 }

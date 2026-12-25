@@ -1935,5 +1935,7 @@
   "dune.order.full": "Ya entregado: %s.",
   "dune.order.given": "Entregado: %s × %s, %s solaris.",
   "dune.order.done": "Pedido completado: %s.",
-  "dune.order.open": "[Pedidos de fábrica]"
+  "dune.order.open": "[Pedidos de fábrica]",
+  "dune.plan.open": "[Planos raros]",
+  "dune.champ.open": "[Campeones de las Casas]"
 }

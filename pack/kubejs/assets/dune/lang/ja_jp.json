@@ -1935,5 +1935,7 @@
   "dune.order.full": "納品済み: %s。",
   "dune.order.given": "%s × %s を納品: %s ソラリ。",
   "dune.order.done": "注文完了: %s。",
-  "dune.order.open": "[工場注文]"
+  "dune.order.open": "[工場注文]",
+  "dune.plan.open": "[希少な設計図]",
+  "dune.champ.open": "[名家の闘士]"
 }

@@ -1935,5 +1935,7 @@
   "dune.order.full": "이미 납품됨: %s.",
   "dune.order.given": "%s × %s 납품: %s 솔라리.",
   "dune.order.done": "주문 완료: %s.",
-  "dune.order.open": "[공장 주문]"
+  "dune.order.open": "[공장 주문]",
+  "dune.plan.open": "[희귀 설계도]",
+  "dune.champ.open": "[가문의 투사]"
 }

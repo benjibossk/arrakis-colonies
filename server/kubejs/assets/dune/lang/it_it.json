@@ -1935,5 +1935,7 @@
   "dune.order.full": "Già consegnato: %s.",
   "dune.order.given": "Consegnato: %s × %s, %s solari.",
   "dune.order.done": "Ordine completato: %s.",
-  "dune.order.open": "[Ordini di fabbrica]"
+  "dune.order.open": "[Ordini di fabbrica]",
+  "dune.plan.open": "[Progetti rari]",
+  "dune.champ.open": "[Campioni delle Casate]"
 }
