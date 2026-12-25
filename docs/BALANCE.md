@@ -39,6 +39,7 @@ Edit them in `ASSUME`, at the top of the script. All of them are estimates.
 | Contract of 32 spice, Bene Gesserit | 8 solari | 48 | a caravan pays 80 |
 | Contract of 8 literjons, Fremen | 24 solari | 8 | materials cost about 10: endless solari |
 | War order obeyed / sold | 8 / 24 solari | 24 / 24 | treason always paid better |
+| War order 'burn the hidden store' | 72 solari | 72 | rule 5: the Guild to Giedi Prime (40) and back (30) |
 | Spice asked by a war order | 24 | 8 | rule 5 |
 | Iron asked by a Harkonnen supply order | 16 | 8 | rule 5 |
 | Harkonnen caravan iron | 5 spice for 4 | 4 spice for 5 | dearer than the common offer (4 for 4) |
