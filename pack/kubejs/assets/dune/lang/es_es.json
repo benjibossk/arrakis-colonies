@@ -1092,5 +1092,19 @@
   "dune.act.flight.lost": "Tu huida termina aquí. Llegarás a los Fremen de otro modo.",
   "dune.act.flight.patrol": "¡Una patrulla Harkonnen sigue tu rastro!",
   "dune.act.bar.flight": "Huida al desierto: %s/%s bloques",
-  "dune.why.flight": "huida al desierto"
+  "dune.why.flight": "huida al desierto",
+  "dune.sietch.rooms_button": "[Muéstrame el sietch]",
+  "dune.sietch.rooms": "El sietch abre sus salas a quienes la tribu confía.",
+  "dune.sietch.room.workshop": "[Taller: reparar el objeto en mano, 8 de especia]",
+  "dune.sietch.room.water": "[Reserva de agua: la ración del día]",
+  "dune.sietch.room.garden": "[Jardín: la cosecha del día]",
+  "dune.sietch.room.quarters": "[Aposentos: descansar y dormir aquí]",
+  "dune.sietch.room_locked": "%s cerrado: se necesita reputación Fremen %s (la tuya: %s)",
+  "dune.sietch.mend_nothing": "Sostén un objeto dañado. Repararlo cuesta %s de especia.",
+  "dune.sietch.mend_poor": "Repararlo cuesta %s de especia.",
+  "dune.sietch.mended": "Los artesanos del sietch lo han reparado.",
+  "dune.sietch.tomorrow": "Vuelve mañana: el sietch cuenta cada gota.",
+  "dune.sietch.got.water": "Dos literjones de la reserva.",
+  "dune.sietch.got.garden": "Un plantón de mezquite y fruta del jardín.",
+  "dune.sietch.got.quarters": "Descansas en los aposentos. Despertarás aquí."
 }

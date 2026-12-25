@@ -1092,5 +1092,19 @@
   "dune.act.flight.lost": "Sua fuga termina aqui. Você chegará aos Fremen de outro modo.",
   "dune.act.flight.patrol": "Uma patrulha Harkonnen segue seu rastro!",
   "dune.act.bar.flight": "Fuga para o deserto: %s/%s blocos",
-  "dune.why.flight": "fuga para o deserto"
+  "dune.why.flight": "fuga para o deserto",
+  "dune.sietch.rooms_button": "[Mostre-me o sietch]",
+  "dune.sietch.rooms": "O sietch abre suas salas a quem a tribo confia.",
+  "dune.sietch.room.workshop": "[Oficina: consertar o item na mão, 8 especiaria]",
+  "dune.sietch.room.water": "[Reserva de água: a ração do dia]",
+  "dune.sietch.room.garden": "[Jardim: a colheita do dia]",
+  "dune.sietch.room.quarters": "[Aposentos: descansar e dormir aqui]",
+  "dune.sietch.room_locked": "%s fechado: exige reputação Fremen %s (a sua: %s)",
+  "dune.sietch.mend_nothing": "Segure um item danificado. O conserto custa %s de especiaria.",
+  "dune.sietch.mend_poor": "O conserto custa %s de especiaria.",
+  "dune.sietch.mended": "Os artesãos do sietch o consertaram.",
+  "dune.sietch.tomorrow": "Volte amanhã: o sietch conta cada gota.",
+  "dune.sietch.got.water": "Dois literjons da reserva.",
+  "dune.sietch.got.garden": "Uma muda de algaroba e frutas do jardim.",
+  "dune.sietch.got.quarters": "Você descansa nos aposentos. Acordará aqui."
 }

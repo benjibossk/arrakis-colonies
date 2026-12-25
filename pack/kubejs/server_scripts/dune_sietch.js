@@ -73,6 +73,7 @@ function naibTalk(p) {
   sietchSays(p, 'fremen_naib', TR('sietch.' + key))
   if (key != 'naib_stranger') templeTold(p)   // dune_temple.js
   agonyOffer(p)   // dune_agony.js
+  if (sietchGuest(p) && getRep(p, 'fremen') >= SIETCH_ROOMS.workshop) dvTellraw(p.server, p, [dvButton('sietch.rooms_button', 'gold', '/dune_sietch rooms')])
 }
 function masterTalk(server, p) {
   const state = p.persistentData.getInt('dune_trial'), rep = getRep(p, 'fremen')
@@ -98,6 +99,47 @@ function acceptTrial(server, p) {
   p.give(Item.of('dune:maker_hook'))
   p.give(Item.of('dune_worms:thumper'))
   sietchSays(p, 'worm_master', TR('sietch.master_accept'))
+}
+
+// ---------- the rooms of the sietch ----------
+// Opened by Fremen reputation, asked from the naib: the workshop mends, the water store, the garden and the quarters
+// give once per game day.
+const SIETCH_ROOMS = { workshop: 10, water: 25, garden: 35, quarters: 50 }
+const SIETCH_MEND = 8   // spice for one repair
+const sietchGuest = p => getFaction(p) != 'harkonnen' && getFaction(p) != 'corrino'
+function sietchRooms(s, p) {
+  if (!sietchGuest(p)) return
+  if (!smugNear(p, 'fremen_naib')) { p.tell(TR('sietch.too_far').color('gray')); return }
+  const rep = getRep(p, 'fremen')
+  p.tell(TR('sietch.rooms').color('gold'))
+  Object.keys(SIETCH_ROOMS).forEach(room => {
+    if (rep >= SIETCH_ROOMS[room]) dvTellraw(s, p, ['  ', dvButton('sietch.room.' + room, 'yellow', '/dune_sietch ' + room)])
+    else p.tell(Text.of('  ').append(TR('sietch.room_locked', TR('sietch.room.' + room), String(SIETCH_ROOMS[room]), String(rep)).color('dark_gray')))
+  })
+}
+function sietchRoom(s, p, room) {
+  if (!sietchGuest(p)) return
+  if (!smugNear(p, 'fremen_naib')) { p.tell(TR('sietch.too_far').color('gray')); return }
+  if (getRep(p, 'fremen') < SIETCH_ROOMS[room]) return sietchRooms(s, p)
+  if (room == 'workshop') {
+    let held = p.mainHandItem
+    if (held.isEmpty() || !held.isDamaged()) { p.tell(TR('sietch.mend_nothing', String(SIETCH_MEND)).color('gray')); return }
+    if (dvCount(p, 'dunemm:spice') < SIETCH_MEND) { p.tell(TR('sietch.mend_poor', String(SIETCH_MEND)).color('gray')); return }
+    dvTake(p, 'dunemm:spice', SIETCH_MEND)
+    held.setDamageValue(0)
+    p.tell(TR('sietch.mended').color('green'))
+    soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.anvil.use', 'player', 0.6, 1.3)
+    return
+  }
+  const day = Math.floor(Number(s.overworld().time) / 24000) + 1, key = 'sietch_day_' + room
+  // the bed is kept at every visit, the gifts only once a day
+  if (room == 'quarters') s.runCommandSilent(`execute in ${p.level.dimension} run spawnpoint ${p.username} ${Math.floor(p.x)} ${Math.floor(p.y)} ${Math.floor(p.z)}`)
+  if (p.persistentData.getInt(key) === day) { p.tell(TR('sietch.tomorrow').color('gray')); return }
+  p.persistentData.putInt(key, day)
+  if (room == 'water') p.give(Item.of('dune:literjon', 2))
+  if (room == 'garden') { p.give(Item.of('dunemm:mesquite_sapling')); p.give(Item.of('minecraft:apple', 4)) }
+  if (room == 'quarters') { p.heal(p.getMaxHealth()); p.potionEffects.add('minecraft:regeneration', 600, 0, false, false) }
+  p.tell(TR('sietch.got.' + room).color('green'))
 }
 
 // ---------- the war dress ----------
@@ -156,6 +198,19 @@ ServerEvents.commandRegistry(e => {
     }))
   })
   e.register(dress)
+  let rooms = C.literal('dune_sietch').then(C.literal('rooms').executes(c => {
+    const p = c.source.player, s = c.source.server
+    s.scheduleInTicks(1, () => sietchRooms(s, p))
+    return 1
+  }))
+  Object.keys(SIETCH_ROOMS).forEach(room => {
+    rooms = rooms.then(C.literal(room).executes(c => {
+      const p = c.source.player, s = c.source.server
+      s.scheduleInTicks(1, () => sietchRoom(s, p, room))
+      return 1
+    }))
+  })
+  e.register(rooms)
   e.register(C.literal('dune_trial')
     .executes(c => {
       const p = c.source.player

@@ -1092,5 +1092,19 @@
   "dune.act.flight.lost": "Ваше бегство окончено. Вы найдёте фрименов иначе.",
   "dune.act.flight.patrol": "Патруль Харконненов идёт по вашему следу!",
   "dune.act.bar.flight": "Бегство в пустыню: %s/%s блоков",
-  "dune.why.flight": "бегство в пустыню"
+  "dune.why.flight": "бегство в пустыню",
+  "dune.sietch.rooms_button": "[Покажите мне сиетч]",
+  "dune.sietch.rooms": "Сиетч открывает покои тем, кому доверяет племя.",
+  "dune.sietch.room.workshop": "[Мастерская: починить предмет в руке, 8 пряности]",
+  "dune.sietch.room.water": "[Водохранилище: дневной паёк]",
+  "dune.sietch.room.garden": "[Сад: урожай дня]",
+  "dune.sietch.room.quarters": "[Жилые покои: отдохнуть и ночевать здесь]",
+  "dune.sietch.room_locked": "%s закрыто: нужна репутация у фрименов %s (ваша: %s)",
+  "dune.sietch.mend_nothing": "Возьмите повреждённый предмет. Починка стоит пряности: %s.",
+  "dune.sietch.mend_poor": "Починка стоит пряности: %s.",
+  "dune.sietch.mended": "Мастера сиетча всё починили.",
+  "dune.sietch.tomorrow": "Приходите завтра: сиетч считает каждую каплю.",
+  "dune.sietch.got.water": "Два литрджона из запасов.",
+  "dune.sietch.got.garden": "Саженец мескита и плоды из сада.",
+  "dune.sietch.got.quarters": "Вы отдыхаете в покоях. Проснётесь здесь."
 }

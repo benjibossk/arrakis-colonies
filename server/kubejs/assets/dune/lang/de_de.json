@@ -1092,5 +1092,19 @@
   "dune.act.flight.lost": "Deine Flucht endet hier. Du findest die Fremen auf anderem Weg.",
   "dune.act.flight.patrol": "Eine Harkonnen-Patrouille ist dir auf der Spur!",
   "dune.act.bar.flight": "Flucht in die Wüste: %s/%s Blöcke",
-  "dune.why.flight": "Flucht in die Wüste"
+  "dune.why.flight": "Flucht in die Wüste",
+  "dune.sietch.rooms_button": "[Zeig mir den Sietch]",
+  "dune.sietch.rooms": "Der Sietch öffnet seine Räume jenen, denen der Stamm vertraut.",
+  "dune.sietch.room.workshop": "[Werkstatt: Gegenstand in der Hand flicken, 8 Gewürz]",
+  "dune.sietch.room.water": "[Wasserlager: die Tagesration]",
+  "dune.sietch.room.garden": "[Garten: die Ernte des Tages]",
+  "dune.sietch.room.quarters": "[Quartiere: hier ruhen und schlafen]",
+  "dune.sietch.room_locked": "%s geschlossen: Fremen-Ruf %s nötig (deiner: %s)",
+  "dune.sietch.mend_nothing": "Halte einen beschädigten Gegenstand. Flicken kostet %s Gewürz.",
+  "dune.sietch.mend_poor": "Flicken kostet %s Gewürz.",
+  "dune.sietch.mended": "Die Handwerker des Sietch haben es geflickt.",
+  "dune.sietch.tomorrow": "Komm morgen wieder: der Sietch zählt jeden Tropfen.",
+  "dune.sietch.got.water": "Zwei Literjons aus dem Lager.",
+  "dune.sietch.got.garden": "Ein Mesquite-Setzling und Früchte aus dem Garten.",
+  "dune.sietch.got.quarters": "Du ruhst im Quartier. Hier wirst du erwachen."
 }

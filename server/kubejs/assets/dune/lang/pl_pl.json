@@ -1092,5 +1092,19 @@
   "dune.act.flight.lost": "Twoja ucieczka kończy się tutaj. Dotrzesz do Fremenów inaczej.",
   "dune.act.flight.patrol": "Patrol Harkonnenów idzie twoim śladem!",
   "dune.act.bar.flight": "Ucieczka na pustynię: %s/%s bloków",
-  "dune.why.flight": "ucieczka na pustynię"
+  "dune.why.flight": "ucieczka na pustynię",
+  "dune.sietch.rooms_button": "[Pokaż mi sicz]",
+  "dune.sietch.rooms": "Sicz otwiera swe komnaty przed tymi, którym plemię ufa.",
+  "dune.sietch.room.workshop": "[Warsztat: napraw przedmiot w ręce, 8 przyprawy]",
+  "dune.sietch.room.water": "[Zbiornik wody: dzienna racja]",
+  "dune.sietch.room.garden": "[Ogród: dzienne zbiory]",
+  "dune.sietch.room.quarters": "[Kwatery: odpocznij i śpij tutaj]",
+  "dune.sietch.room_locked": "%s zamknięte: wymagana reputacja u Fremenów %s (twoja: %s)",
+  "dune.sietch.mend_nothing": "Weź do ręki uszkodzony przedmiot. Naprawa kosztuje %s przyprawy.",
+  "dune.sietch.mend_poor": "Naprawa kosztuje %s przyprawy.",
+  "dune.sietch.mended": "Rzemieślnicy siczy naprawili przedmiot.",
+  "dune.sietch.tomorrow": "Wróć jutro: sicz liczy każdą kroplę.",
+  "dune.sietch.got.water": "Dwa literjony ze zbiornika.",
+  "dune.sietch.got.garden": "Sadzonka mesquite i owoce z ogrodu.",
+  "dune.sietch.got.quarters": "Odpoczywasz w kwaterach. Tu się obudzisz."
 }

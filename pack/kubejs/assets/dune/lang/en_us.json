@@ -1092,5 +1092,19 @@
   "dune.act.flight.lost": "Your flight ends here. You will reach the Fremen another way.",
   "dune.act.flight.patrol": "A Harkonnen patrol is on your trail!",
   "dune.act.bar.flight": "Flee into the desert: %s/%s blocks",
-  "dune.why.flight": "flight into the desert"
+  "dune.why.flight": "flight into the desert",
+  "dune.sietch.rooms_button": "[Show me the sietch]",
+  "dune.sietch.rooms": "The sietch opens its rooms to those the tribe trusts.",
+  "dune.sietch.room.workshop": "[Workshop: mend the item in hand, 8 spice]",
+  "dune.sietch.room.water": "[Water store: the day's ration]",
+  "dune.sietch.room.garden": "[Garden: the day's harvest]",
+  "dune.sietch.room.quarters": "[Quarters: rest and sleep here]",
+  "dune.sietch.room_locked": "%s closed: Fremen reputation %s needed (yours: %s)",
+  "dune.sietch.mend_nothing": "Hold a damaged item. Mending costs %s spice.",
+  "dune.sietch.mend_poor": "Mending costs %s spice.",
+  "dune.sietch.mended": "The artisans of the sietch have mended it.",
+  "dune.sietch.tomorrow": "Come back tomorrow: the sietch counts every drop.",
+  "dune.sietch.got.water": "Two literjons from the store.",
+  "dune.sietch.got.garden": "A mesquite sapling and fruit from the garden.",
+  "dune.sietch.got.quarters": "You rest in the quarters. You will wake here."
 }

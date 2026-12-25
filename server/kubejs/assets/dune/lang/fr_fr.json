@@ -1092,5 +1092,19 @@
   "dune.act.flight.lost": "Ta fuite s'arrête là. Tu rejoindras les Fremen autrement.",
   "dune.act.flight.patrol": "Une patrouille Harkonnen suit tes traces !",
   "dune.act.bar.flight": "Fuite dans le désert : %s/%s blocs",
-  "dune.why.flight": "fuite dans le désert"
+  "dune.why.flight": "fuite dans le désert",
+  "dune.sietch.rooms_button": "[Fais-moi visiter le sietch]",
+  "dune.sietch.rooms": "Le sietch ouvre ses salles à ceux en qui la tribu a confiance.",
+  "dune.sietch.room.workshop": "[Atelier : réparer l'objet en main, 8 épices]",
+  "dune.sietch.room.water": "[Réserve d'eau : la ration du jour]",
+  "dune.sietch.room.garden": "[Jardin : la récolte du jour]",
+  "dune.sietch.room.quarters": "[Quartiers : se reposer et dormir ici]",
+  "dune.sietch.room_locked": "%s fermé : réputation Fremen %s requise (la tienne : %s)",
+  "dune.sietch.mend_nothing": "Tiens un objet abîmé. La réparation coûte %s épices.",
+  "dune.sietch.mend_poor": "La réparation coûte %s épices.",
+  "dune.sietch.mended": "Les artisans du sietch l'ont réparé.",
+  "dune.sietch.tomorrow": "Reviens demain : le sietch compte chaque goutte.",
+  "dune.sietch.got.water": "Deux litrejons de la réserve.",
+  "dune.sietch.got.garden": "Un plant de mesquite et des fruits du jardin.",
+  "dune.sietch.got.quarters": "Tu te reposes dans les quartiers. Tu te réveilleras ici."
 }

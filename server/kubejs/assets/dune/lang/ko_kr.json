@@ -1092,5 +1092,19 @@
   "dune.act.flight.lost": "도주는 여기서 끝났다. 다른 길로 프레멘에게 닿게 될 것이다.",
   "dune.act.flight.patrol": "하코넨 순찰대가 뒤를 쫓는다!",
   "dune.act.bar.flight": "사막으로 도주: %s/%s블록",
-  "dune.why.flight": "사막으로의 도주"
+  "dune.why.flight": "사막으로의 도주",
+  "dune.sietch.rooms_button": "[시에치를 안내해 주게]",
+  "dune.sietch.rooms": "시에치는 부족이 신뢰하는 자에게 방을 연다.",
+  "dune.sietch.room.workshop": "[작업장: 손에 든 물건 수리, 스파이스 8]",
+  "dune.sietch.room.water": "[저수고: 오늘의 배급]",
+  "dune.sietch.room.garden": "[정원: 오늘의 수확]",
+  "dune.sietch.room.quarters": "[거처: 이곳에서 쉬고 잠들기]",
+  "dune.sietch.room_locked": "%s 잠김: 프레멘 평판 %s 필요 (현재: %s)",
+  "dune.sietch.mend_nothing": "손상된 물건을 들어라. 수리에는 스파이스 %s개가 든다.",
+  "dune.sietch.mend_poor": "수리에는 스파이스 %s개가 든다.",
+  "dune.sietch.mended": "시에치의 장인들이 수리했다.",
+  "dune.sietch.tomorrow": "내일 다시 오게. 시에치는 물 한 방울도 센다.",
+  "dune.sietch.got.water": "저장고의 리터존 두 개.",
+  "dune.sietch.got.garden": "정원의 메스키트 묘목과 과일.",
+  "dune.sietch.got.quarters": "거처에서 쉬었다. 이곳에서 깨어날 것이다."
 }

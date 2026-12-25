@@ -1092,5 +1092,19 @@
   "dune.act.flight.lost": "逃避行はここまでだ。フレメンには別の道でたどり着くだろう。",
   "dune.act.flight.patrol": "ハルコンネンの巡回隊が追ってくる！",
   "dune.act.bar.flight": "砂漠への逃亡: %s/%sブロック",
-  "dune.why.flight": "砂漠への逃亡"
+  "dune.why.flight": "砂漠への逃亡",
+  "dune.sietch.rooms_button": "[シーチを案内してくれ]",
+  "dune.sietch.rooms": "シーチは部族が信じる者に部屋を開く。",
+  "dune.sietch.room.workshop": "[工房: 手の道具を修理、スパイス8]",
+  "dune.sietch.room.water": "[貯水庫: 本日の配給]",
+  "dune.sietch.room.garden": "[庭園: 本日の収穫]",
+  "dune.sietch.room.quarters": "[居室: ここで休み眠る]",
+  "dune.sietch.room_locked": "%sは閉ざされている: フレメン評判%sが必要 (現在: %s)",
+  "dune.sietch.mend_nothing": "傷んだ道具を手に持て。修理にはスパイス%sが必要だ。",
+  "dune.sietch.mend_poor": "修理にはスパイス%sが必要だ。",
+  "dune.sietch.mended": "シーチの職人が直してくれた。",
+  "dune.sietch.tomorrow": "また明日来い。シーチは一滴も無駄にしない。",
+  "dune.sietch.got.water": "貯水庫からリタージョンを2つ。",
+  "dune.sietch.got.garden": "庭園のメスキートの苗と果実。",
+  "dune.sietch.got.quarters": "居室で休んだ。次はここで目覚める。"
 }

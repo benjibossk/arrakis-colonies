@@ -1092,5 +1092,19 @@
   "dune.act.flight.lost": "你的逃亡到此为止。你将另寻途径找到弗雷曼人。",
   "dune.act.flight.patrol": "哈克南巡逻队正在追踪你！",
   "dune.act.bar.flight": "逃入沙漠：%s/%s格",
-  "dune.why.flight": "逃入沙漠"
+  "dune.why.flight": "逃入沙漠",
+  "dune.sietch.rooms_button": "[带我看看穴地]",
+  "dune.sietch.rooms": "穴地只向部落信任之人开放。",
+  "dune.sietch.room.workshop": "[工坊：修理手中物品，8香料]",
+  "dune.sietch.room.water": "[储水室：今日配给]",
+  "dune.sietch.room.garden": "[花园：今日收成]",
+  "dune.sietch.room.quarters": "[居所：在此休息安眠]",
+  "dune.sietch.room_locked": "%s未开放：需要弗雷曼声望%s（当前：%s）",
+  "dune.sietch.mend_nothing": "请手持受损物品。修理需要%s香料。",
+  "dune.sietch.mend_poor": "修理需要%s香料。",
+  "dune.sietch.mended": "穴地的工匠修好了它。",
+  "dune.sietch.tomorrow": "明天再来：穴地的每一滴水都有数。",
+  "dune.sietch.got.water": "从储水室取得两个水囊。",
+  "dune.sietch.got.garden": "花园里的牧豆树苗和果实。",
+  "dune.sietch.got.quarters": "你在居所歇息。此后将在此苏醒。"
 }
