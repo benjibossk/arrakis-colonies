@@ -16314,11 +16314,11 @@ hash = "03856565dacdc8b3b8785697f0de7e594a91dc267f64c37b8e8e21fa3263b4ef"
 
 [[files]]
 file = "kubejs/server_scripts/dune_front.js"
-hash = "e0bcf136a8b926aa15216f6b6ebac6b8a5586885a57ccc438d6fc5769c50b273"
+hash = "afca10bb9261fc22d7b2f609baeb46e3d20563df9fb6c2d60c86db46b2e34f4f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_front_engine.js"
-hash = "78b0e5a37393c9e50377de01bfdb0201ccee7e620b86fae8cb540077667b11c2"
+hash = "b3f759f7273c46895f919a97b66b371194b01f95fa55005c9294923cbadaed83"
 
 [[files]]
 file = "kubejs/server_scripts/dune_glowglobe.js"
@@ -16418,7 +16418,7 @@ hash = "9097a5b935d1ed4a43ad36dbbea22a6ee8465368c9c7cde01ae8e4d7ebde1687"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops.js"
-hash = "434ec60427e759ee429b07ad7bcbc8e6bbd44d8b8155f0e4ec3d6eae04e82b2f"
+hash = "bc33facd7b74786ad76117fc887f3e63b4d89223f89d5578ed0032313b42a355"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_engine.js"
