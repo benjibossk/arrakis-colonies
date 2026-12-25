@@ -1106,5 +1106,16 @@
   "dune.sietch.tomorrow": "Komm morgen wieder: der Sietch zählt jeden Tropfen.",
   "dune.sietch.got.water": "Zwei Literjons aus dem Lager.",
   "dune.sietch.got.garden": "Ein Mesquite-Setzling und Früchte aus dem Garten.",
-  "dune.sietch.got.quarters": "Du ruhst im Quartier. Hier wirst du erwachen."
+  "dune.sietch.got.quarters": "Du ruhst im Quartier. Hier wirst du erwachen.",
+  "dune.why.green": "Begrünung von Arrakis",
+  "dune.green.status": "Grünes Arrakis, diese Region: Stufe %s von 3. Bäume %s/%s, gespeichertes Wasser %s/%s Literjons.",
+  "dune.green.up.1": "Das erste Moos fasst Fuß. Die Gewürzausbrüche werden hier seltener, und die Erntemaschinen drehen ab.",
+  "dune.green.up.2": "Das Grün breitet sich von Baum zu Baum aus. Hier bricht kaum noch Gewürz aus.",
+  "dune.green.up.3": "Liet-Kynes: „Ein grünes Land, offenes Wasser unter dem Himmel. Die Wüste hat diesen Ort vergessen, und das Gewürz auch.“",
+  "dune.green.down": "Die Sonne hat das Wasser dieser Region getrunken. Die Wüste holt sie zurück.",
+  "dune.green.none": "Hier wächst noch nichts: Pflanze Mesquite auf Felssand und gieße Literjons an seinen Fuß.",
+  "dune.green.full": "Der Boden hier hält schon so viel Wasser, wie er kann.",
+  "dune.green.too_many": "Es werden schon zu viele Orte bewässert. Lass erst einen austrocknen.",
+  "dune.green.day": "Ein Tag vergeht über den grünen Landen.",
+  "dune.green.reset": "Die grünen Lande sind vergessen."
 }

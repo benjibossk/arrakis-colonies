@@ -330,7 +330,11 @@ BlockEvents.placed('dunemm:mesquite_sapling', e => {
   if (p == null || getFaction(p) != 'fremen' || !storyOnArrakis(p) || !actOpen(p)) return
   const b = e.block
   if (!b.canSeeSky) { p.tell(TR('act.garden.sky').color('red')); return }
-  actSiege(e.server, p, 'garden', b.x, b.y, b.z, (s, q) => { q.tell(TR('act.garden.won').color('green')); actTriumph(s, q) })
+  actSiege(e.server, p, 'garden', b.x, b.y, b.z, (s, q) => {
+    q.tell(TR('act.garden.won').color('green'))
+    greenWater(s, q, b.x, b.z, 20)      // the tribe waters the first green land (dune_green.js)
+    actTriumph(s, q)
+  })
 })
 
 // ---------- Corrino: the votes of the Landsraad ----------

@@ -43,7 +43,7 @@ Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun 
 | Idea | Source | State | What the player gets | Effort |
 |---|---|---|---|---|
 | Water of Life and spice agony | Water of Life, Reverend Mother | Done | Take and drown a small worm, drink, survive; feast of the sietch | L |
-| Green Arrakis | Liet-Kynes | Text only | Planting and stored water turn a region green and make spice rarer there | L |
+| Green Arrakis | Liet-Kynes | Done (not yet tested in game): mesquite planted and literjons poured on it turn a 96-block region green in 3 stages (moss on the sand, up to 64 regions); spice blows rarer, never at stage 3, no harvest patrol; the water dries up day by day. Worms still hear the moss. Not tied to the war regions, which are not places | Planting and stored water turn a region green and make spice rarer there | L |
 | Aboard the Heighliner | Heighliner | Planned | The hold, the porthole, the Navigator in the tank, rival Houses under truce | L |
 | Jihad after a Fremen or Atreides triumph | Jihad | Partial | Ten days of commandos on the other worlds | L |
 | Tleilaxu: face dancers, gholas | Bene Tleilax | Absent | An infiltrator with a known face, a dead character who comes back | M-L |

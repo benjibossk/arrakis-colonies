@@ -1106,5 +1106,16 @@
   "dune.sietch.tomorrow": "また明日来い。シーチは一滴も無駄にしない。",
   "dune.sietch.got.water": "貯水庫からリタージョンを2つ。",
   "dune.sietch.got.garden": "庭園のメスキートの苗と果実。",
-  "dune.sietch.got.quarters": "居室で休んだ。次はここで目覚める。"
+  "dune.sietch.got.quarters": "居室で休んだ。次はここで目覚める。",
+  "dune.why.green": "アラキス緑化",
+  "dune.green.status": "緑のアラキス、この地域: 段階 %s/3。木 %s/%s、蓄えた水 %s/%s リットジョン。",
+  "dune.green.up.1": "最初の苔が根付いた。ここではスパイス噴出が減り、採掘機も寄りつかない。",
+  "dune.green.up.2": "緑が木から木へと広がる。ここではスパイスはもうほとんど噴き出さない。",
+  "dune.green.up.3": "リエト・カインズ「緑の土地、空の下の開かれた水。砂漠はこの場所を忘れた。スパイスもだ」",
+  "dune.green.down": "太陽がこの地域の水を飲み干した。砂漠が取り戻していく。",
+  "dune.green.none": "ここにはまだ何も育っていない。岩砂にメスキートを植え、根元にリットジョンを注ごう。",
+  "dune.green.full": "この土はもうこれ以上の水を蓄えられない。",
+  "dune.green.too_many": "水をまく場所が多すぎる。まずどこかを干上がらせよう。",
+  "dune.green.day": "緑の地に一日が過ぎる。",
+  "dune.green.reset": "緑の地は忘れられた。"
 }

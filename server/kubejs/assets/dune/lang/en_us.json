@@ -1106,5 +1106,16 @@
   "dune.sietch.tomorrow": "Come back tomorrow: the sietch counts every drop.",
   "dune.sietch.got.water": "Two literjons from the store.",
   "dune.sietch.got.garden": "A mesquite sapling and fruit from the garden.",
-  "dune.sietch.got.quarters": "You rest in the quarters. You will wake here."
+  "dune.sietch.got.quarters": "You rest in the quarters. You will wake here.",
+  "dune.why.green": "Greening Arrakis",
+  "dune.green.status": "Green Arrakis, this region: stage %s of 3. Trees %s/%s, stored water %s/%s literjons.",
+  "dune.green.up.1": "The first moss takes hold. The spice blows grow rarer here and the harvesters turn away.",
+  "dune.green.up.2": "The green spreads from tree to tree. The spice barely blows here any more.",
+  "dune.green.up.3": "Liet-Kynes: \"A green land, open water under the sky. The desert has forgotten this place, and so has the spice.\"",
+  "dune.green.down": "The sun has drunk the water of this region. The desert takes it back.",
+  "dune.green.none": "Nothing grows here yet: plant mesquite on rocksand and pour literjons at its foot.",
+  "dune.green.full": "The ground here holds all the water it can.",
+  "dune.green.too_many": "Too many places are being watered already. Let one of them dry out first.",
+  "dune.green.day": "A day passes over the green lands.",
+  "dune.green.reset": "The green lands are forgotten."
 }

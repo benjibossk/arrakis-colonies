@@ -1106,5 +1106,16 @@
   "dune.sietch.tomorrow": "Wróć jutro: sicz liczy każdą kroplę.",
   "dune.sietch.got.water": "Dwa literjony ze zbiornika.",
   "dune.sietch.got.garden": "Sadzonka mesquite i owoce z ogrodu.",
-  "dune.sietch.got.quarters": "Odpoczywasz w kwaterach. Tu się obudzisz."
+  "dune.sietch.got.quarters": "Odpoczywasz w kwaterach. Tu się obudzisz.",
+  "dune.why.green": "Zazielenianie Arrakis",
+  "dune.green.status": "Zielona Arrakis, ten region: etap %s z 3. Drzewa %s/%s, zmagazynowana woda %s/%s literjonów.",
+  "dune.green.up.1": "Pierwszy mech się przyjmuje. Wybuchy przyprawy są tu rzadsze, a żniwiarki omijają to miejsce.",
+  "dune.green.up.2": "Zieleń rozchodzi się od drzewa do drzewa. Przyprawa prawie już tu nie wybucha.",
+  "dune.green.up.3": "Liet-Kynes: „Zielona ziemia, otwarta woda pod niebem. Pustynia zapomniała o tym miejscu, i przyprawa też.”",
+  "dune.green.down": "Słońce wypiło wodę tego regionu. Pustynia go odbiera.",
+  "dune.green.none": "Nic tu jeszcze nie rośnie: posadź mesquite na skalistym piasku i wylewaj literjony u jego stóp.",
+  "dune.green.full": "Ziemia trzyma tu już tyle wody, ile może.",
+  "dune.green.too_many": "Zbyt wiele miejsc jest już nawadnianych. Pozwól najpierw któremuś wyschnąć.",
+  "dune.green.day": "Mija dzień nad zielonymi ziemiami.",
+  "dune.green.reset": "Zielone ziemie zostały zapomniane."
 }

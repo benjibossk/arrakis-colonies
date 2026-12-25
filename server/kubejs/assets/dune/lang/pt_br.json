@@ -1106,5 +1106,16 @@
   "dune.sietch.tomorrow": "Volte amanhã: o sietch conta cada gota.",
   "dune.sietch.got.water": "Dois literjons da reserva.",
   "dune.sietch.got.garden": "Uma muda de algaroba e frutas do jardim.",
-  "dune.sietch.got.quarters": "Você descansa nos aposentos. Acordará aqui."
+  "dune.sietch.got.quarters": "Você descansa nos aposentos. Acordará aqui.",
+  "dune.why.green": "Reverdecimento de Arrakis",
+  "dune.green.status": "Arrakis verde, esta região: estágio %s de 3. Árvores %s/%s, água armazenada %s/%s literjons.",
+  "dune.green.up.1": "O primeiro musgo se firma. As erupções de especiaria rareiam aqui e as colheitadeiras desviam.",
+  "dune.green.up.2": "O verde se espalha de árvore em árvore. A especiaria quase não irrompe mais aqui.",
+  "dune.green.up.3": "Liet-Kynes: \"Uma terra verde, água a céu aberto. O deserto esqueceu este lugar, e a especiaria também.\"",
+  "dune.green.down": "O sol bebeu a água desta região. O deserto a toma de volta.",
+  "dune.green.none": "Nada cresce aqui ainda: plante algaroba na areia rochosa e despeje literjons ao pé dela.",
+  "dune.green.full": "O solo daqui já guarda toda a água que consegue.",
+  "dune.green.too_many": "Já há lugares demais sendo regados. Deixe um secar primeiro.",
+  "dune.green.day": "Um dia passa sobre as terras verdes.",
+  "dune.green.reset": "As terras verdes foram esquecidas."
 }

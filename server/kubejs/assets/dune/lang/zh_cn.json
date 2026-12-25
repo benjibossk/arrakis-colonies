@@ -1106,5 +1106,16 @@
   "dune.sietch.tomorrow": "明天再来：穴地的每一滴水都有数。",
   "dune.sietch.got.water": "从储水室取得两个水囊。",
   "dune.sietch.got.garden": "花园里的牧豆树苗和果实。",
-  "dune.sietch.got.quarters": "你在居所歇息。此后将在此苏醒。"
+  "dune.sietch.got.quarters": "你在居所歇息。此后将在此苏醒。",
+  "dune.why.green": "绿化厄拉科斯",
+  "dune.green.status": "绿色厄拉科斯，本区域：第 %s/3 阶段。树木 %s/%s，储水 %s/%s 升桶。",
+  "dune.green.up.1": "第一片苔藓扎下了根。这里的香料喷发变少了，采收机也绕道而行。",
+  "dune.green.up.2": "绿意从一棵树蔓延到另一棵。这里几乎不再喷发香料。",
+  "dune.green.up.3": "列特-凯恩斯：“一片绿地，露天的清水。沙漠忘记了这里，香料也是。”",
+  "dune.green.down": "太阳喝干了这片区域的水。沙漠把它收了回去。",
+  "dune.green.none": "这里还什么都没长：在岩沙上种下牧豆树，再往树根倒升桶水。",
+  "dune.green.full": "这里的土地已经蓄满了水。",
+  "dune.green.too_many": "浇灌的地方太多了。先让其中一处干涸吧。",
+  "dune.green.day": "绿地上又过了一天。",
+  "dune.green.reset": "绿地已被遗忘。"
 }

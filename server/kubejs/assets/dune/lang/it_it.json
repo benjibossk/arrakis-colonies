@@ -1106,5 +1106,16 @@
   "dune.sietch.tomorrow": "Torna domani: il sietch conta ogni goccia.",
   "dune.sietch.got.water": "Due literjon dalla riserva.",
   "dune.sietch.got.garden": "Un alberello di mesquite e frutta dal giardino.",
-  "dune.sietch.got.quarters": "Riposi negli alloggi. Ti risveglierai qui."
+  "dune.sietch.got.quarters": "Riposi negli alloggi. Ti risveglierai qui.",
+  "dune.why.green": "Rinverdimento di Arrakis",
+  "dune.green.status": "Arrakis verde, questa regione: stadio %s di 3. Alberi %s/%s, acqua accumulata %s/%s literjon.",
+  "dune.green.up.1": "Il primo muschio attecchisce. Qui le eruzioni di spezia si fanno rare e le mietitrici girano al largo.",
+  "dune.green.up.2": "Il verde si allarga di albero in albero. Qui la spezia non erompe quasi più.",
+  "dune.green.up.3": "Liet-Kynes: «Una terra verde, acqua a cielo aperto. Il deserto ha dimenticato questo luogo, e anche la spezia.»",
+  "dune.green.down": "Il sole ha bevuto l'acqua di questa regione. Il deserto se la riprende.",
+  "dune.green.none": "Qui non cresce ancora nulla: pianta mesquite sulla sabbia rocciosa e versa literjon ai suoi piedi.",
+  "dune.green.full": "Il suolo qui trattiene già tutta l'acqua che può.",
+  "dune.green.too_many": "Si innaffiano già troppi luoghi. Lasciane seccare uno.",
+  "dune.green.day": "Un giorno passa sulle terre verdi.",
+  "dune.green.reset": "Le terre verdi sono dimenticate."
 }
