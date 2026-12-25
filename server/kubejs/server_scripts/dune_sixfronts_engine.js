@@ -88,6 +88,14 @@ function sixApply(st, pick) {
   })
   return f
 }
+// A harvest that found no ground for its machine becomes a defence of the same land, before the battle
+function sixTurn(st) {
+  const f = st.front
+  f.aim = 'hold'
+  f.why = 'hold'
+  st.frontAims = (st.frontAims || []).slice(0, -1).concat(['hold'])
+  return f
+}
 // frontStart with an aim; without one it is chosen
 function sixStart(st, house, land, n, diff) {
   const pick = sixChoose(st, house, land)
@@ -141,7 +149,7 @@ function sixPlan(aim, site, posts) {
     sides.forEach(q => { p.posts.push(at(q[0], q[1])); p.from.push(at(q[0] * 2.4, q[1] * 2.4)) })
   } else if (aim == 'harvest') {
     // the machine lies along z whatever the site (27 x 54): its sides are those of the world
-    let c = at(-84, 0)
+    let c = site.rig || at(-84, 0)
     p.rig = c
     p.posts = [[21, 0], [-21, 0], [0, 35], [0, -35]].slice(0, posts).map(q => ({ x: c.x + q[0], z: c.z + q[1] }))
     p.from = [[56, 0], [-56, 0], [0, 62], [0, -62]].slice(0, posts).map(q => ({ x: c.x + q[0], z: c.z + q[1] }))

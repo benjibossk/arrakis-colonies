@@ -21,7 +21,7 @@ function batonSquad(s, p, id) {
   const q = batonSquads(s, p).filter(x => x.id == id)[0]
   if (!q) { p.tell(TR('front.order.not_yours').color('red')); return }
   // a cart on the road may be escorted (dune_convoy.js)
-  const cart = typeof convoyCarts == 'function' && convoyCarts().length ? [dvButton('front.order.escort', 'aqua', `/dune_front order ${q.id} escort`)] : []
+  const cart = (typeof convoyCarts == 'function' && convoyCarts().length) || (typeof sixWalks == 'function' && sixWalks()) ? [dvButton('front.order.escort', 'aqua', `/dune_front order ${q.id} escort`)] : []
   batonOpen(s, p, TO('front.group', String(q.id), String(q.men.length)), batonOrders('dune_front', q.id).concat(cart))
 }
 

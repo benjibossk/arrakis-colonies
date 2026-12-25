@@ -41,6 +41,10 @@ function leadFact(st, n) {
   if (what == 'plan.truce' || what == 'begins.truce' || what == 'plan.marriage' || what == 'begins.marriage' || what == 'stopped.marriage') return extra ? TR('lead.' + what, house(target), house(extra)) : TR('lead.' + what, house(h), house(target))
   if (what == 'plan.expedition') return TR('lead.plan.expedition', house(h), extra.split(' ')[0], extra.split(' ')[1])
   if (what == 'plan.betrayal') return TR('lead.plan.betrayal', house(target)) // a rumour: it does not say who
+  if (what.indexOf('front.') == 0 && what.split('.').length == 3) { // the other aims of a front, dune_sixfronts.js
+    let way = what.split('.')
+    return TR('sf_log_' + way[2], house(h), TR('sf_aim_' + way[1]), TR('war.land.' + extra))
+  }
   if (what == 'front.won' || what == 'front.lost') return TR('lead.' + what, house(h), TR('war.land.' + extra), house(target))
   if (what == 'end.truce' || what == 'end.marriage') return TR('lead.' + what, house(h), house(target))
   return TR('lead.' + what, house(h), target ? house(target) : '')

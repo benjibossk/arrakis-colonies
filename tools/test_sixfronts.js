@@ -323,5 +323,188 @@ for (const aim of S.SIX_AIMS.slice(1)) {
   while (!x.end) S.sixStep(f, x, x.t < x.go + 30 ? { ...o, guard: [1, 1, 1] } : o)
   assert.strictEqual(x.end, 'lost', 'nobody took them')
 }
+// ---------- the scripts of the game, with a false server ----------
+// Every entity the scripts summon exists here, stands where it is put and dies when it is told to
+function world(aim) {
+  const noop = () => {}, chain = new Proxy(function () {}, { get: () => chain, apply: () => chain })
+  const events = {}, on = name => new Proxy({}, { get: (_, k) => (...a) => { (events[name + '.' + String(k)] = events[name + '.' + String(k)] || []).push(a[a.length - 1]) } })
+  const w = { told: [], blocks: {}, ents: [], items: {}, wakes: [], loaded: true, near: false, refuse: 0, kept: 0, data: {} }
+  const list = a => { a.size = () => a.length; a.isEmpty = () => a.length == 0; a.contains = v => a.includes(v); return a }
+  const text = (k, ...a) => ({ k, a, color() { return this } })
+  const box = { Math, Object, JSON, Array, Number, String, Date, console, isNaN,
+    Java: { loadClass: n => n.includes('Thumper') ? { runningBetween: () => !!w.thump } : function (x, y, z) { this.at = [x, y, z] } }, HarvThumper: { runningBetween: () => !!w.thump },
+    joueurs: s => s.players, TR: text, TO: () => ({}), TJ: k => k, soundAt: noop, direction: () => 'east', dvButton: () => ({}), dvTellraw: noop, CampHeightmap: {},
+    dvCount: (p, id) => w.items[id] || 0, dvTake: (p, id, n) => { w.items[id] -= n }, Item: { of: (id, n) => ({ id, n }) },
+    getFaction: () => 'atreides', difficultyName: () => 'standard', warGet: s => JSON.parse(s.war), warPut: (s, st) => { s.war = JSON.stringify(st) }, WAR_TONES: {},
+    fieldLoaded: () => w.loaded, deepNatural: id => id == 'minecraft:sand', deepRock: () => false, deepNear: () => w.near, DEEP_TICKET: {}, $DeepChunk: function () {}, DEEP_KINDS: {},
+    DEEP_STEPS: { new: (s, l, r) => { r.s = w.refuse-- > 0 ? 'seek' : 'shape'; return true }, shape: (s, l, r) => { r.s = 'live'; return true }, bury: (s, l, r) => { r.s = 'clean'; return true }, clean: (s, l, r) => { r.s = 'gone'; return true } },
+    wakeStart: () => { w.wakes.push('on'); return 7 }, wakeDrop: () => { w.wakes.push('off') }, addRep: noop, followFront: noop }
+  for (const n of ['ServerEvents', 'EntityEvents', 'BlockEvents', 'ItemEvents', 'PlayerEvents']) box[n] = on(n)
+  const game = vm.createContext(box)
+  vm.runInContext(['dune_war_engine.js', 'dune_front_engine.js', 'dune_sixfronts_engine.js', 'dune_front.js', 'dune_sixfronts.js'].map(read).join(';\n') +
+    ';this.api = { frontMem, sixMem, frontBegin, frontAddSquad, frontStart, sixApply, sixScores, sixAsk, sixReady, sixCard, sixScout, sixRoadAt, sixGuide, frontPostAt, SIX_LOOKS }', game)
+  const A = game.api, st = JSON.parse(JSON.stringify(open(aim)))
+  Object.keys(st.front.need).forEach(k => { st.front.have[k] = st.front.need[k] })
+  st.front.squads = []
+  A.frontAddSquad(st.front, 'a', st.front.house); A.frontAddSquad(st.front, 'a', st.front.house)
+  w.data.dune_front_site = JSON.stringify({ x: 0, y: 64, z: 0, dx: 1, dz: 0, gun: [] })
+  const key = (x, y, z) => x + ' ' + y + ' ' + z
+  const level = { isLoaded: () => true, dimension: 'dune:arrakis', getHeight: (_, x, z) => { let y = 64; while (w.blocks[key(x, y, z)]) y++; return y }, getEntities: () => w.ents.filter(e => e.up),
+    getBlock: (x, y, z) => ({ id: w.blocks[key(x, y, z)] || (y < 64 ? 'minecraft:sand' : 'minecraft:air') }), getChunkSource: () => ({ addRegionTicket: () => { w.kept++ }, getChunkNow: () => w.loaded ? {} : null }) }
+  const p = { uuid: 'a', username: 'a', x: 0, y: 64, z: 0, level, sneak: true, isAlive: () => true, isCreative: () => false, isSpectator: () => false, isCrouching: () => p.sneak,
+    tell: t => w.told.push(t.k), addTag: noop, removeTag: noop, give: i => { w.items[i.id] = (w.items[i.id] || 0) + i.n }, getTags: () => list([]), persistentData: { getString: () => '' } }
+  const players = list([p])
+  const run = c => {
+    let m = /^execute in \S+ run (.*)$/.exec(c)
+    if (m) c = m[1]
+    if ((m = /^setblock (\S+) (\S+) (\S+) (\S+)/.exec(c))) { if (!m[4].startsWith('create:') && m[4] != 'minecraft:air') return; if (m[4] == 'minecraft:air') delete w.blocks[key(m[1], m[2], m[3])]; else w.blocks[key(m[1], m[2], m[3])] = m[4] }
+    if (!(m = /^summon (\S+) (\S+) (\S+) (\S+) (.*)$/.exec(c))) return
+    const tags = list(/Tags:\[([^\]]*)\]/.exec(m[5])[1].split(',').map(t => t.slice(1, -1)))
+    const e = { id: m[1], x: +m[2], y: +m[3], z: +m[4], yaw: 0, up: true, hp: 20, uuid: 'e' + w.ents.length, noAi: m[5].includes('NoAI:1b'), order: '', getTags: () => tags, isAlive: () => e.up, discard: () => { e.up = false },
+      getHealth: () => e.hp, getMaxHealth: () => 20, setHealth: v => { e.hp = v }, isNoAi: () => e.noAi, setNoAi: v => { e.noAi = v }, hasLineOfSight: () => true, setYHeadRot: noop, setYBodyRot: noop,
+      frontOrder: (o, x, y, z, who) => { e.order = o; e.who = who; if (o == 'hold') { e.x = x; e.z = z } }, frontOrderName: () => e.order, frontNoShot: noop, setPositionAndRotation: (x, y, z, yaw) => { e.x = x; e.y = y; e.z = z; e.yaw = yaw } }
+    w.ents.push(e)
+  }
+  const s = { war: JSON.stringify(st), players, tickCount: 0, getLevel: () => level, overworld: () => ({ time: 2000 }), tell: t => w.told.push(t.k), scheduleInTicks: noop, runCommandSilent: run,
+    getEntities: () => [], persistentData: { getString: k => w.data[k] || '', putString: (k, v) => { w.data[k] = v }, getInt: () => 0, getBoolean: () => false, putBoolean: noop } }
+  level.server = s
+  Object.assign(w, { A, s, p, level, events, box, front: () => JSON.parse(s.war).front, run: () => A.frontMem.bat && A.frontMem.bat.six,
+    ours: () => w.ents.filter(e => e.up && e.getTags().includes('dune_front_ours')), foes: () => w.ents.filter(e => e.up && e.getTags().includes('dune_front_theirs')),
+    six: () => w.ents.filter(e => e.up && e.getTags().includes('dune_six')),
+    tick: (n, each) => { for (let i = 0; i < n * 20; i++) { s.tickCount++; events['ServerEvents.tick'].forEach(f => f({ server: s })); if (each && s.tickCount % 20 == 0) each() } },
+    click: (x, y, z) => { let stop = false; events['BlockEvents.rightClicked'].forEach(f => f({ player: p, server: s, hand: 'MAIN_HAND', item: { id: 'dune:front_charge' }, block: { x, y, z, level, id: 'x' }, cancel: () => { stop = true } })); return stop },
+    begin: () => { A.frontMem.muster = { left: 0, ids: ['a'] }; const now = JSON.parse(s.war); A.frontBegin(s, now); assert.strictEqual(w.front().state, 'battle', aim + ' begins') } })
+  // our squads stand at the depot, as the clock of dune_front.js would have put them
+  for (let i = 0; i < 6; i++) run(`summon dune_creatures:x ${i} 64 0 {Tags:["dune_front","dune_front_ours","${''}"]}`)
+  w.join = () => { w.ents = w.ents.filter(e => e.getTags().some(t => t.startsWith('dfo'))); for (let q = 0; q < 2; q++) for (let i = 0; i < 6; i++) run(`summon dune_creatures:x ${i} 64 0 {Tags:["dune_front","dune_front_ours",${JSON.stringify(vm.runInContext('FRONT_SESSION', game))},"dfo${st.front.id}","dfq${q + 1}"]}`) }
+  w.join()
+  return w
+}
+const clean = (w, how) => {
+  assert.strictEqual(w.front().state, how)
+  assert(!w.A.frontMem.bat)
+  w.p.x = -300
+  w.tick(90)
+  assert.strictEqual(w.six().length + w.foes().length, 0, 'nobody left behind')
+  assert.deepStrictEqual(Object.keys(w.blocks), [], 'the ground is given back')
+  assert(!w.data.dune_six_blocks && !w.data.dune_six_rig, 'nothing left in the save')
+}
+const kill = list => list.forEach(e => { e.up = false })
+const stand = (w, i, at) => w.ours().filter((e, k) => at.length && k % at.length == i).forEach(e => { e.x = at[i].x; e.z = at[i].z })
+{ // hold: soldiers at every post, who kill what comes
+  const w = world('hold'), key = S.SIX_HOLD
+  w.begin()
+  w.tick(key.long + 20, () => { const r = w.run(); if (!r) return; r.plan.posts.forEach((q, i) => stand(w, i, r.plan.posts)); if (w.s.tickCount % 400 == 0) kill(w.foes()) })
+  assert(w.told.includes('sf_warn'))
+  clean(w, 'won')
+}
+{ // nobody there: lost, nothing left
+  const w = world('hold')
+  w.begin(); w.ents = []; w.p.x = 500
+  w.tick(70)
+  clean(w, 'lost')
+}
+{ // harvest: refused grounds are tried again, no start without the machine, then the carryall
+  const w = world('harvest')
+  w.refuse = 2; w.near = true
+  w.tick(20)
+  assert(!w.A.sixReady(w.s, w.p, w.front()), 'not while the machine is missing')
+  w.near = false
+  w.tick(20)
+  assert(w.A.sixReady(w.s, w.p, w.front()))
+  w.begin()
+  const rig = () => w.run().plan.rig
+  w.tick(2); w.p.x = rig().x; w.p.z = rig().z
+  let asked = 0
+  w.tick(400, () => { const r = w.run(); if (!r) return; r.plan.posts.forEach((q, i) => stand(w, i, r.plan.posts)); if (w.s.tickCount % 300 == 0) kill(w.foes()); if (r.x.load > 65 && !asked++) w.A.sixAsk(w.s, w.p, 'lift') })
+  assert(asked && w.told.includes('sf_lift'))
+  clean(w, 'won')
+}
+{ // no ground at all: the operation becomes a defence, and can be begun
+  const w = world('harvest'), land = w.front().land
+  w.refuse = 99
+  w.tick(200)
+  assert.strictEqual(w.front().aim, 'hold')
+  assert.strictEqual(w.front().land, land)
+  assert(w.told.includes('sf_turned') && !w.data.dune_six_rig)
+}
+{ // the worm takes a machine left too long; its wake is not left running
+  const w = world('harvest')
+  w.tick(20); w.begin(); w.tick(2)
+  const rig = w.run().plan.rig
+  w.p.x = rig.x + 200; w.ents = []
+  w.box.noisePrey = () => false
+  w.tick(380, () => { w.p.x = w.run() ? rig.x + 60 : w.p.x; kill(w.foes()) })
+  assert(w.told.includes('sf_worm') && w.told.includes('sf_worm_took'))
+  assert(w.wakes.includes('off'))
+  clean(w, 'lost')
+}
+{ // sabotage: charges from the depot, two targets, away
+  const w = world('sabotage')
+  w.begin()
+  assert.strictEqual(w.items['dune:front_charge'], 3)
+  assert.strictEqual(w.front().have.powder, 0)
+  w.tick(4)
+  const spots = w.run().targets
+  assert.strictEqual(Object.keys(w.blocks).length, 6)
+  assert.strictEqual(w.foes().length, 5)
+  assert(w.foes().every(e => e.noAi))
+  let stop = false
+  w.events['BlockEvents.broken'].forEach(f => f({ server: w.s, block: { x: spots[0].x, y: spots[0].y, z: spots[0].z, level: w.level }, cancel: () => { stop = true }, player: w.p }))
+  assert(stop, 'a target cannot be mined')
+  kill(w.foes().slice(0, 4)) // too fast: seen, but the alarm only makes it shorter
+  for (const t of spots.slice(0, 2)) { w.p.x = t.x + 1; w.p.z = t.z; assert(w.click(t.x, t.y, t.z)); w.tick(9) }
+  assert.strictEqual(w.items['dune:front_charge'], 1)
+  w.p.x = 0
+  w.tick(3)
+  clean(w, 'won')
+}
+{ // everybody leaves in the middle of a sabotage: open again, the blocks go when somebody is back
+  const w = world('sabotage')
+  w.begin(); w.tick(4)
+  w.s.players.length = 0
+  w.tick(3)
+  assert.strictEqual(w.front().state, 'open')
+  assert.strictEqual(w.front().have.powder, 0, 'the charges are out: the powder does not come back')
+  w.s.players.push(w.p)
+  w.tick(12)
+  assert.deepStrictEqual(Object.keys(w.blocks), [])
+}
+{ // ambush: a charge on the road, a wall across it, the escort killed, two carts taken
+  const w = world('ambush')
+  w.begin(); w.tick(2)
+  const plan = w.run().plan, at = w.A.sixRoadAt(plan, 30)
+  assert(!w.click(at.x + 20, 63, at.z), 'not beside the road')
+  w.p.x = at.x + 4; w.p.z = at.z
+  assert(w.click(Math.floor(at.x), 63, Math.floor(at.z)))
+  let most = 0
+  w.tick(300, () => { const r = w.run(); if (!r) return; most = Math.max(most, w.six().length); if (!r.x.carts.some(c => c.state == 'halt')) return
+    kill(w.foes()); const c = w.six()[0]; if (c) w.ours().forEach(e => { e.x = c.x + 1; e.z = c.z }) })
+  assert(most >= 2, 'the carts are drawn')
+  assert(w.told.includes('sf_halt') && w.told.filter(k => k == 'sf_taken').length >= 2)
+  clean(w, 'won')
+}
+{ // evacuate: groups sent when there is room, soldiers beside them
+  const w = world('evacuate')
+  w.begin(); w.tick(2)
+  assert(w.six().every(e => e.id == 'minecraft:villager'))
+  w.tick(470, () => { const r = w.run(); if (!r) return; kill(w.foes()); w.p.x = r.plan.wait.x; w.p.z = r.plan.wait.z; w.A.sixAsk(w.s, w.p, 'send')
+    const i = r.x.cols.findIndex(c => c.state == 'walk'), c = i >= 0 && w.six().find(e => e.getTags().includes('dsf' + i)); if (c) { assert(w.A.sixGuide(w.s, [c])); w.ours().forEach(e => { e.x = c.x; e.z = c.z }) } })
+  assert(w.told.includes('sf_safe'))
+  clean(w, 'won')
+}
+{ // ground that never loads: the operation opens again instead of hanging
+  const w = world('evacuate')
+  w.loaded = false
+  w.begin(); w.tick(95)
+  assert.strictEqual(w.front().state, 'open')
+}
+for (const aim of S.SIX_AIMS.filter(a => a != 'attack')) { // the card and the scout before the battle; every House has its people
+  const w = world(aim), f = w.front()
+  w.A.sixCard(w.s, w.p, JSON.parse(w.s.war)); f.scouted = true
+  w.A.sixCard(w.s, w.p, { ...JSON.parse(w.s.war), front: f })
+  assert(w.told.includes('sf_how_' + aim) && w.told.includes(aim == 'evacuate' || aim == 'hold' ? 'sf_seen_lanes' : 'sf_seen_' + aim))
+  assert(w.A.SIX_LOOKS[f.house])
+}
 console.log('six fronts: ok')
 module.exports = { fight, open, S, PREP }
