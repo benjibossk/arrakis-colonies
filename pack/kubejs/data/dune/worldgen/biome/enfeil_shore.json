@@ -20,6 +20,15 @@
     "type": "minecraft:white_ash"
    },
    "probability": 0.04
+  },
+  "ambient_sound": {
+   "sound_id": "dune_ambience:enfeil"
+  },
+  "additions_sound": {
+   "sound": {
+    "sound_id": "dune_ambience:gust"
+   },
+   "tick_chance": 0.0006
   }
  },
  "spawners": {},

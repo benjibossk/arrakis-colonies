@@ -14,7 +14,10 @@
    "tick_delay": 6000
   },
   "grass_color": 7981402,
-  "foliage_color": 6274890
+  "foliage_color": 6274890,
+  "ambient_sound": {
+   "sound_id": "dune_ambience:kaitain"
+  }
  },
  "spawners": {
   "creature": [

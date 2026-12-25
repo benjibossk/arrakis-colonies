@@ -1,5 +1,6 @@
 """Ground, biome map and scenery of the seven planets. Patches the worldgen files in place, everything not named here is kept.
 Palettes: docs/PLANET_BIOMES.md. Scenery templates: tools/gen_scenery.py (run it first).
+Afterwards run tools/build_ambience.py --bind, which puts the ambience back on the biomes.
 Usage: python tools/gen_planets.py [server/kubejs]"""
 import glob, json, os, sys
 

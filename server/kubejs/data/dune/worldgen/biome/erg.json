@@ -17,6 +17,15 @@
     }
    },
    "probability": 0.0012
+  },
+  "ambient_sound": {
+   "sound_id": "dune_ambience:arrakis_sand"
+  },
+  "additions_sound": {
+   "sound": {
+    "sound_id": "dune_ambience:gust"
+   },
+   "tick_chance": 0.0012
   }
  },
  "spawners": {},

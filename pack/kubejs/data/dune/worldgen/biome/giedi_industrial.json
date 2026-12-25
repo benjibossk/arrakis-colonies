@@ -20,6 +20,15 @@
     "type": "minecraft:ash"
    },
    "probability": 0.02
+  },
+  "ambient_sound": {
+   "sound_id": "dune_ambience:giedi"
+  },
+  "additions_sound": {
+   "sound": {
+    "sound_id": "dune_ambience:groan"
+   },
+   "tick_chance": 0.0008
   }
  },
  "spawners": {
