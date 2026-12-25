@@ -167,7 +167,7 @@ const colony = {
 }
 const inColony = p => Math.hypot(p.x, p.z) < 250 ? colony : null
 const text = key => { const t = { key: key, color: () => t, append: () => t }; return t }
-const player = (name, uuid) => ({ username: name, uuid: uuid, x: 0, y: 64, z: 0, bag: {}, got: [],
+const player = (name, uuid) => ({ isCreative: () => false, isSpectator: () => false, isCrouching() { return !!this.sneak }, username: name, uuid: uuid, x: 0, y: 64, z: 0, bag: {}, got: [],
   blockPosition() { return pos(this.x, this.y, this.z) }, tell(t) { world.said.push(t.key) }, give(i) { this.got.push(i) } })
 const owner = player('Owner', 'owner'), mate = player('Mate', 'mate'), guest = player('Guest', 'guest')
 let online = [owner]
@@ -181,7 +181,8 @@ const server = {
     const m = c.match(/summon dune_creatures:brigand .*Tags:\[([^\]]*)\]/)
     if (!m) return
     const tags = m[1].split(',').map(t => t.replace(/"/g, '').replace(/'/g, ''))
-    const mob = { gone: false, getTags: () => ({ contains: t => tags.indexOf(t) >= 0 }), isAlive() { return !this.gone }, discard() { this.gone = true } }
+    const mob = { gone: false, getTags: () => ({ contains: t => tags.indexOf(t) >= 0 }), isAlive() { return !this.gone }, discard() { this.gone = true },
+      side: c.match(/DuneSide:"(\w+)"/)[1], prey: null, getTarget() { return this.prey }, setTarget(p) { this.prey = p }, distanceToEntity: p => p.far || 0 }
     world.mobs.push(mob)
   }
 }
@@ -252,6 +253,13 @@ boot(); online = [owner]
 place(owner, 'dune:windtrap', 4); second()
 eq(state().cur.card, 'well', 'the chain goes on'); eq(state().g.water, 68, 'the gauge moved')
 ok(owner.got.some(i => i.id === 'dune:literjon'), 'the guild gift'); eq(world.reps.length, 1, 'reputation')
+// set aside, the matter changes nothing; heard again, the same card does not pay twice
+call('councilStop', server, owner)
+ok(!state().cur && state().g.water === 50 && !state().opened.length, 'set aside: the gauges go back')
+stand(owner, { x: 5, y: 64, z: 100 }); call('councilHear', server, owner, 'water'); stand(owner, of('residence')[0]); second()
+call('councilChoose', server, owner, 'windtraps')
+;[5, 6, 7].forEach(x => place(owner, 'dune:windtrap', x)); second()
+eq(state().cur.card, 'well', 'played again'); eq(state().g.water, 68, 'the gauge moved once'); eq(world.reps.length, 1, 'paid once')
 call('councilChoose', server, owner, 'common')
 ok(!state().cur && state().done.water, 'matter closed'); eq(state().laws.join(), 'water_first', 'law kept'); eq(world.deeds.join(), 'matter', 'deed once')
 
@@ -264,8 +272,11 @@ call('councilChoose', server, mate, 'paid'); eq(state().cur.phase, 'work', 'both
 const at = state().cur.work.at
 ok(Math.hypot(at.x, at.z) > 100, 'away from the buildings: ' + at.x + ' ' + at.z)
 second(3); eq(world.mobs.length, 0, 'nobody near: nothing is summoned')
+owner.far = 15; owner.sneak = true
 stand(owner, { x: state().cur.work.at.x, y: 64, z: state().cur.work.at.z }); second(2)
 eq(world.mobs.length, 3, 'the paymaster and two men')
+ok(world.mobs.every(m => m.side === 'theirs' && !m.getTarget()), 'a sneaking manager is not seen at 15 blocks')
+owner.sneak = false; second(); ok(world.mobs.every(m => m.getTarget() === owner), 'the men go for the manager they see')
 const die = mob => { mob.gone = true; world.on['entity.death'].forEach(fn => fn({ server: server, entity: mob })) }
 die(world.mobs[0]); eq(state().cur.work.dead, 1, 'a death counts')
 boot(); second(2)

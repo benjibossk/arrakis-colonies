@@ -64,8 +64,15 @@ function councilClosed(col, facts, a) {
 function councilBegin(col, id, n, cycle, names) {
   const m = COUNCIL_MATTERS[id]
   col.cur = { id: id, n: n, cycle: cycle, card: m.first, phase: m.cards[m.first].see ? 'see' : 'choose', votes: {}, answer: null, work: null,
-    path: [], names: names, log: [], sec: 0, players: {} }
+    path: [], names: names, log: [], sec: 0, players: {},
+    was: { g: Object.assign({}, col.g), laws: col.laws.slice(), opened: col.opened.slice() } }
   return col.cur
+}
+// a matter set aside changes nothing: gauges, laws and houses go back to what they were before it was heard
+function councilDrop(col) {
+  const was = col.cur.was
+  if (was) { col.g = was.g; col.laws = was.laws; col.opened = was.opened }
+  col.cur = null
 }
 const councilCard = cur => COUNCIL_MATTERS[cur.id].cards[cur.card]
 const councilAnswer = cur => cur.answer ? councilCard(cur).answers[cur.answer] : null
