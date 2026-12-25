@@ -806,6 +806,8 @@
   "dune.hskill.bene_gesserit.truth": "Sens de la vérité",
   "dune.hskill.bene_gesserit.mother": "Révérende Mère",
   "dune.raid.attacker": "Raid sur %s. Assaillant : %s.",
+  "dune.raid.recalled_small": "%s : les Sardaukar sont rappelés. Aucun autre ennemi ne vient : la colonie est encore trop petite pour attirer un raid.",
+  "dune.raid.recalled": "%s : les Sardaukar sont rappelés. Aucun autre ennemi n'a pu atteindre la colonie cette fois.",
   "dune.duel.shield_off": "Pas de bouclier dans ce duel : éteins le tien.",
   "dune.duel.on_foot": "Un duel se livre à pied. Descends d'abord.",
   "dune.duel.no_room": "Il n'y a pas la place pour un duel ici. Éloigne-toi de quelques pas.",

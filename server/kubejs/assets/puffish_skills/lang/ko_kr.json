@@ -1,0 +1,14 @@
+{
+  "text.puffish_skills.skills": "스킬",
+  "text.puffish_skills.points_left": "남은 포인트: ",
+  "text.puffish_skills.buy_point": "포인트 구매",
+  "tooltip.puffish_skills.current_level": "현재 레벨: %s",
+  "tooltip.puffish_skills.experience_progress": "경험치: %s/%s (%s%%)",
+  "tooltip.puffish_skills.to_next_level": "다음 레벨까지: %s",
+  "tooltip.puffish_skills.earned_points": "받은 포인트: %s",
+  "tooltip.puffish_skills.spent_points": "사용한 포인트: %s",
+  "tooltip.puffish_skills.cost": "비용: %s",
+  "category.puffish_skills.skills": "스킬",
+  "key.puffish_skills.open": "스킬트리 열기",
+  "chat.puffish_skills.new_point": "새로운 스킬 포인트가 생겼습니다. 스킬트리를 열려면 %s 키를 누르세요."
+}

@@ -806,6 +806,8 @@
   "dune.hskill.bene_gesserit.truth": "진실 감각",
   "dune.hskill.bene_gesserit.mother": "대모",
   "dune.raid.attacker": "%s 습격. 공격자: %s",
+  "dune.raid.recalled_small": "%s: 사다우카가 소환되었습니다. 다른 적은 오지 않습니다. 콜로니가 아직 습격을 받기에는 너무 작습니다.",
+  "dune.raid.recalled": "%s: 사다우카가 소환되었습니다. 이번에는 다른 적도 콜로니에 도달하지 못했습니다.",
   "dune.duel.shield_off": "이 결투에서는 방어막을 쓸 수 없습니다. 방어막을 끄십시오.",
   "dune.duel.on_foot": "결투는 두 발로 서서 합니다. 먼저 내리십시오.",
   "dune.duel.no_room": "여기는 결투할 공간이 없습니다. 몇 걸음 물러나십시오.",

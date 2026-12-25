@@ -806,6 +806,8 @@
   "dune.hskill.bene_gesserit.truth": "Truthsense",
   "dune.hskill.bene_gesserit.mother": "Reverend Mother",
   "dune.raid.attacker": "Raid on %s. Attacker: %s.",
+  "dune.raid.recalled_small": "%s: the Sardaukar are called off. No other foe comes: the colony is still too small to draw a raid.",
+  "dune.raid.recalled": "%s: the Sardaukar are called off. No other foe could reach the colony this time.",
   "dune.duel.shield_off": "No shield in this duel: turn yours off.",
   "dune.duel.on_foot": "A duel is fought on foot. Step down first.",
   "dune.duel.no_room": "There is no room for a duel here. Move a few steps away.",

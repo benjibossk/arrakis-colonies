@@ -806,6 +806,8 @@
   "dune.hskill.bene_gesserit.truth": "真実の感覚",
   "dune.hskill.bene_gesserit.mother": "教母",
   "dune.raid.attacker": "%s が襲撃を受けています。襲撃者: %s",
+  "dune.raid.recalled_small": "%s：サルダウカーは呼び戻された。代わりの敵は来ない。コロニーはまだ襲撃を受けるには小さすぎる。",
+  "dune.raid.recalled": "%s：サルダウカーは呼び戻された。今回は他の敵もコロニーに到達できなかった。",
   "dune.duel.shield_off": "この決闘ではシールドは禁じられている。自分のシールドを切れ。",
   "dune.duel.on_foot": "決闘は己の足で立って行うもの。まず降りろ。",
   "dune.duel.no_room": "ここには決闘をする場所がない。数歩離れろ。",

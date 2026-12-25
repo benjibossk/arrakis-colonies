@@ -806,6 +806,8 @@
   "dune.hskill.bene_gesserit.truth": "Wahrsinn",
   "dune.hskill.bene_gesserit.mother": "Ehrwürdige Mutter",
   "dune.raid.attacker": "Überfall auf %s. Angreifer: %s.",
+  "dune.raid.recalled_small": "%s: Die Sardaukar werden zurückgerufen. Kein anderer Feind kommt: Die Kolonie ist noch zu klein für einen Überfall.",
+  "dune.raid.recalled": "%s: Die Sardaukar werden zurückgerufen. Diesmal konnte kein anderer Feind die Kolonie erreichen.",
   "dune.duel.shield_off": "Kein Schild in diesem Duell: Schalte deinen aus.",
   "dune.duel.on_foot": "Ein Duell wird zu Fuß ausgetragen. Steig erst ab.",
   "dune.duel.no_room": "Hier ist kein Platz für ein Duell. Geh ein paar Schritte weiter.",
