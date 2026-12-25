@@ -407,10 +407,9 @@ def survival():
 
 
 def shade(img, ox, oy):
+    # exhaustion: a thin line under the icons (the usual chequered strip shows between the drops)
     for x in range(81):
-        for y in range(9):
-            if (x + y) % 2:
-                img.putpixel((ox + x, oy + y), rgb(GROOVE))
+        img.putpixel((ox + x, oy + 8), rgb(GROOVE))
 
 
 def saturation():
