@@ -7,7 +7,8 @@
 
 const HARV_SLOT = 20                    // site number, away from those of the wrecks
 const HARV_WORK = 14400                 // 12 minutes of harvest, then the crew leaves
-const HARV_SIGN = 10800                 // worm sign, 3 minutes before
+const HARV_COME = WORMSIGN.harvester.s * 20   // ticks between worm sign and the worm
+const HARV_SIGN = HARV_WORK - HARV_COME // worm sign: time to fetch a carryall and hook the machine (dune_lift.js)
 const HARV_LOADS = 18, HARV_LOAD = 8    // 18 loads of 8 spice over the whole harvest
 const HARV_STAY = 12000                 // an empty machine stays 10 minutes, then the sand takes it
 const HARV_FIRST = 12000, HARV_RETRY = 6000
@@ -18,7 +19,8 @@ const HARV_FIFTH = { harkonnen: [24.5, 7, 27.5], smugglers: [2.5, 7, 27.5] }
 const HARV_CHIEF = [13.5, 8, 33.5], HARV_HOLD = [5, 8, 28]
 const HARV_HEAR = 2500, HARV_WORM = 64
 const HARV_DECOY = [80, 400], HARV_LURED = 4800   // blocks from the machine, ticks gained
-const HARV_SPOT = 7200                  // the wake shows from the air 3 minutes before worm sign
+const HARV_SPOT = 5400                  // the wake shows from the air 3 minutes before worm sign
+const HARV_TRACK = [2400, 1200, 400], HARV_NEAR = 400   // reminders: ticks before the worm, blocks around the machine
 const HARV_SPOT_UP = 20, HARV_SPOT_RANGE = 600
 const HarvThumper = Java.loadClass('fr.dune.worms.block.ThumperBlockEntity')
 
@@ -101,6 +103,7 @@ function harvSpotter(server, site) {
 function harvSpotted(server, site, p, age) {
   let b = deepBox(site), a = Math.random() * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a)
   site.spotted = true
+  site.way = a                            // worm sign comes from the same side
   harvSave(server, site)
   // the wake: a line of dust running at the machine, shown to the spotter only
   for (let d = 90; d <= 270; d += 20) deepRun(server, `particle minecraft:campfire_signal_smoke ${Math.round(site.x + b.w / 2 + dx * d)} ${site.g + 2} ${Math.round(site.z + b.l / 2 + dz * d)} 2 0.5 2 0.01 6 force ${p.username}`)
@@ -109,8 +112,42 @@ function harvSpotted(server, site, p, age) {
   if (getRep(p, site.f) >= 0) addRep(p, 3, 'spotter', site.f)
 }
 
+// The worm that comes for the machine. Only a number here: after a restart it starts again, as close as the time left says
+let harvWakeId = null
+function harvWake(server, lvl, site, left) {
+  let b = deepBox(site), x = site.x + b.w / 2, z = site.z + b.l / 2, due = campNow(server) + left
+  if (duneWakes == null || left <= 0) return
+  if (harvWakeId == null || !duneWakes.running(harvWakeId)) {
+    harvWakeId = wakeStart(lvl, 'harvester', x, site.g, z, left / 20, site.way)
+    if (site.due == null || Math.abs(site.due - due) > 100) {        // told once, not again after a restart
+      site.due = due
+      site.way = Math.atan2(duneWakes.z(harvWakeId) - z, duneWakes.x(harvWakeId) - x)
+      harvSave(server, site)
+      let far = String(Math.round(Math.hypot(duneWakes.x(harvWakeId) - x, duneWakes.z(harvWakeId) - z) / 50) * 50)
+      harvHeard(server, site, HARV_HEAR).forEach(p => p.tell(TR('harvest.sign', direction(Math.cos(site.way), Math.sin(site.way)), far, String(Math.round(left / 120) / 10)).color('red')))
+    }
+  }
+  if (HARV_TRACK.some(m => left <= m && left > m - 20)) harvHeard(server, site, HARV_NEAR).forEach(p => {
+    let seen = wakeSeen(harvWakeId, p)
+    p.setStatusMessage(TR('wake.track', seen.way, seen.d).color('gold'))
+  })
+}
+
+function harvWakeStop() { wakeDrop(harvWakeId); harvWakeId = null }
+
+// It is there: the one closest to the machine is hunted, whoever is off the sand or in the air is safe
 function harvWorm(server, site) {
-  harvHeard(server, site, HARV_WORM).forEach(p => callWorm(p, 48))    // whoever is off the sand when it arrives is safe
+  let id = harvWakeId, prey = null
+  harvWakeId = null
+  if (id == null) { harvHeard(server, site, HARV_WORM).forEach(p => callWorm(p, 'walk')); return }
+  harvHeard(server, site, HARV_WORM).filter(p => noisePrey(p) && !immInBase(p) && !pranaStill(p) && (overSand(p) || noiseReach(p)))
+    .forEach(p => { if (!prey || harvDist(site, p).d < harvDist(site, prey).d) prey = p })
+  if (prey == null) { wakeDrop(id); return }
+  let k = String(prey.uuid)
+  if (wormRuns[k]) wormLost(server, k, null, null)      // one worm is enough
+  if (!duneWakes.surface(id, prey)) return
+  wormPending[k] = true
+  wormRest(server, k)
 }
 
 function harvEnd(server, site, phase) {
@@ -139,8 +176,10 @@ function harvWork(server, lvl, site) {
   let age = campNow(server) - site.t0, hold = harvAt(site, HARV_HOLD)
   if (!getCamps(server).some(c => c.id === site.id)) {      // the chief is dead
     harvEnd(server, site, 'taken')
+    // the worm on its way still comes; if there was none yet, the fight has called it
+    site.worm = harvWakeId != null && site.due != null ? site.due : campNow(server) + HARV_COME
+    harvSave(server, site)
     harvSchematic(server, site)
-    server.scheduleInTicks(900, () => harvWorm(server, site))
     return
   }
   storyBeside(server, site)
@@ -158,7 +197,7 @@ function harvWork(server, lvl, site) {
   if (!site.sign && age >= HARV_SIGN) {
     site.sign = true
     harvSave(server, site)
-    if (!site.lured) harvHeard(server, site, HARV_HEAR).forEach(p => p.tell(TR('harvest.sign').color('red')))
+    if (duneWakes == null && !site.lured) harvHeard(server, site, HARV_HEAR).forEach(p => p.tell(TR('surv.worm_near').color('red')))
     harvHeard(server, site, HARV_HEAR).filter(p => liftWelcome(p, site.f)).forEach(p => p.tell(TR('harvest.lift_call').color('gold')))
     soundAt(lvl, site.x + 25, site.g, site.z + 38, 'minecraft:entity.warden.nearby_closest', 'hostile', 6, 0.5)
   }
@@ -167,7 +206,11 @@ function harvWork(server, lvl, site) {
     harvSave(server, site)
     harvHeard(server, site, HARV_HEAR).forEach(p => p.tell(TR('harvest.lured').color('yellow')))
   }
-  if (age >= HARV_WORK + (site.lured ? HARV_LURED : 0)) {
+  // drawn aside by a thumper, the worm turns away, then comes back
+  let left = HARV_WORK + (site.lured ? HARV_LURED : 0) - age
+  if (site.sign && left <= HARV_COME) harvWake(server, lvl, site, left)
+  else if (harvWakeId != null) harvWakeStop()
+  if (left <= 0) {
     harvEnd(server, site, 'left')
     finirCamp(server, site.id)
     harvWorm(server, site)
@@ -218,6 +261,10 @@ function harvTick(server) {
   liftOffer(lvl, site)
   if (site.phase === 'work') { harvWork(server, lvl, site); return }
   harvEmpty(server, lvl, site)
+  if (site.worm != null) {                // taken from its crew: the worm comes all the same
+    if (now < site.worm) harvWake(server, lvl, site, site.worm - now)
+    else { site.worm = null; harvSave(server, site); harvWorm(server, site) }
+  }
   if (harvKeep(server, site)) return
   if (now - site.end >= HARV_STAY) { site.s = 'bury'; harvSave(server, site) }
 }
@@ -225,7 +272,15 @@ function harvTick(server) {
 let harvError = ''
 ServerEvents.tick(e => {
   if (e.server.tickCount % 20 != 10) return
-  try { harvTick(e.server) } catch (err) {
+  try {
+    harvTick(e.server)
+    let site = harvSite(e.server)
+    // lifted by its carryall, or built in: nothing left to hear
+    if (harvWakeId != null && (site == null || site.s !== 'live')) {
+      harvWakeStop()
+      if (site != null) harvHeard(e.server, site, HARV_HEAR).forEach(p => p.tell(TR('wake.gone').color('green')))
+    }
+  } catch (err) {
     if (String(err) !== harvError) console.error('[dune] harvest patrol: ' + err)
     harvError = String(err)
   }
@@ -273,6 +328,14 @@ ServerEvents.commandRegistry(event => {
       } else { c.source.sendFailure(Component.literal('Busy: ' + site.s)); return 0 }
       harvSave(server, site)
       c.source.sendSuccess(Component.literal('Harvest patrol: next step'), false)
+      return 1
+    }))
+    .then(Commands.literal('sign').requires(s => s.hasPermission(2)).executes(c => {     // straight to worm sign
+      let server = c.source.server, site = harvSite(server)
+      if (site == null || site.s !== 'live' || site.phase !== 'work' || site.sign) { c.source.sendFailure(Component.literal('No harvester at work before worm sign')); return 0 }
+      site.t0 = campNow(server) - HARV_SIGN
+      harvSave(server, site)
+      c.source.sendSuccess(Component.literal('Harvest patrol: worm sign'), false)
       return 1
     })))
 })

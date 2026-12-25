@@ -1,6 +1,70 @@
 [
  {
   "date": "2026-12-25",
+  "slug": "worm-approach",
+  "title": "You see the worm coming",
+  "text": "A column of dust now rises on the horizon before the worm arrives. With a harvester running, there are about two minutes to flee or call the carryall, and once the machine is in the air the worm turns away. The dust is harder to see at night and with a short render distance.",
+  "img": [
+   [
+    "2026-12-25-worm-approach-1",
+    1200,
+    675,
+    640,
+    360,
+    "A carryall lifts a harvester above the dunes"
+   ],
+   [
+    "2026-12-25-worm-approach-2",
+    896,
+    504,
+    640,
+    360,
+    "A column of dust on the horizon marks a worm on its way"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "dune-interface",
+  "title": "A Dune interface, from the oath to the hotbar",
+  "text": "The House is chosen on a full screen before anything else. Traders, teachers and the Guild speak in one window with named buttons. The hotbar, the gauges and the minimap are redrawn in the same style. The first two screenshots are from a game set to French.",
+  "img": [
+   [
+    "2026-12-25-dune-interface-1",
+    1200,
+    675,
+    640,
+    360,
+    "Full-screen choice between the six Houses, each with its banner"
+   ],
+   [
+    "2026-12-25-dune-interface-2",
+    1200,
+    675,
+    640,
+    360,
+    "Trade window of the CHOAM factor with named buttons"
+   ],
+   [
+    "2026-12-25-dune-interface-3",
+    1600,
+    900,
+    640,
+    360,
+    "Hotbar, gauges and minimap in the Dune style, by day"
+   ],
+   [
+    "2026-12-25-dune-interface-4",
+    1600,
+    900,
+    640,
+    360,
+    "The same interface by night"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
   "slug": "carryall-lift",
   "title": "The carryall lifts the harvester",
   "text": "A carryall can hook a patrol harvester, lift it and fly it to the spaceport, and machines at work on open sand call the worm. Hook, lift, flight and worm calls were tried in game. A full delivery flight to a far port was not, and a loaded carryall can get stuck in the Shield Wall at great height.",

@@ -20,10 +20,10 @@ Short version of how a game goes. The quest book in the game says the same thing
 | Fremen | very hard | a full stillsuit, a thumper | the desert spares you most; a higher tribute, dearer metal |
 
 ## The worm
-Running, jumping and walking at a steady pace on sand all make noise. A yellow message warns you: change your pace, stop, or reach rock. Thumpers and harvesters call it for certain. So do machines on open sand: a ship or an ornithopter that lands or takes off, engines left running close to the sand for 30 seconds (leave the controls to cut them), and a harvester that has worked the spice for a minute. After a landing you have about 20 seconds; after a take-off, climb. Rock is always safe.
+Running, jumping and walking at a steady pace on sand all make noise. A yellow message warns you: change your pace, stop, or reach rock. Thumpers and harvesters call it for certain. So do machines on open sand: a ship or an ornithopter that lands or takes off, engines left running close to the sand for 30 seconds (leave the controls to cut them), and a harvester that has worked the spice for a minute. The worm is seen from afar: a crest of sand and a plume of dust, with its direction and distance in the chat. On foot you have about 40 seconds, after a landing 90; after a take-off, climb. It goes to the last noise it heard: rock is always safe, and a silent or broken step may lose it.
 
 ## Lifting the harvester
-At worm sign the crew of a patrol harvester calls for a carryall. Hover just above the machine, press U to hook it, and fly it to the spaceport of Arrakis; go low and slow over the port and it is unloaded.
+At worm sign the crew of a patrol harvester calls for a carryall: the worm is there four and a half minutes later. Hover just above the machine, press U to hook it, and fly it to the spaceport of Arrakis; go low and slow over the port and it is unloaded.
 - **Saved crew**: the House must not be your enemy. 60 solari and half the spice of the hold, shared by everybody aboard, and standing with that House.
 - **Prize**: kill the captain first and the machine is yours to bring in: 120 solari and all the spice.
 - Press U twice to let go in flight. The harvester breaks up, and a House whose crew was inside remembers it. Anything else you stowed in the machine is handed back at the port.
