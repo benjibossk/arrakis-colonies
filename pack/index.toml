@@ -15034,7 +15034,7 @@ hash = "f9b429fbbae13481361005fb9fc22bdff18c197202265671554d5d39d6e964d4"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/alia_temple.json"
-hash = "78cca73091028d0ca39c6954e139d0eac030a123fb9c5c80e150993d3930f861"
+hash = "c013fd7f3ce6241a8de3ae0cae6b9bd445e6792d5715bb121ec2924b4bc96873"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/arrakeen.json"
@@ -15098,7 +15098,7 @@ hash = "20c30b3c9b7d13a0181a891f29f5169d36e1ebfd95db7955b8dd0c44af9ee1fe"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/imperial_keep.json"
-hash = "b0e72bf749489d0b30dc4594863feb8b2933618f582aab43173fa5eafdaaf574"
+hash = "e3b2d80257436776523d3986ff2e23a6ec27dd971f56578883f04640357f5437"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/kaitain_sites.json"
@@ -15118,7 +15118,7 @@ hash = "9c89dd94eb6c54a2ae77218fbe00e2a26d8e3c1abc4ec87dc7f85228f25bea65"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/veterans_district.json"
-hash = "af00ba78266c1325d19a5942a528c97a519d4051727d3e2d19ddaee6bfb77e5e"
+hash = "69a0e84108811d8c24172f04678ea6d0b891e44a3855b4738dc478c17324cdbc"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/wallach_domes.json"
