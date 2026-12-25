@@ -50,6 +50,14 @@ About one Harkonnen soldier in twelve (raids, camps, patrols) is the Emperor's o
 
 **Between players.** Sneak and right-click the other player with a blade, pick a stake (0, 10 or 30 solari), they click Accept or Refuse (one minute). Blades only, both shields off. The first to fall to three hearts, leave the ring, die or disconnect loses the pot. After a server restart, or five minutes without a result, both stakes come back.
 
+## Poison and snooper
+Sneak and right-click a smuggler (spaceports): chaumurky 25, antidote 10, snooper 40 solari. The antidote and the snooper can also be crafted (glass bottle + spice + sugar; pane over plasteel sheet with redstone on each side, iron ingot below).
+- **Poison:** vial in the main hand, food or drink in the other, right-click. One portion is poisoned and looks like the others.
+- **Snooper:** carried, it stops you from eating poisoned food. Right-click it to search your bags.
+- **Antidote:** right-click. Clears the poison and protects for 5 minutes.
+- **Banquet:** right-click the great bowl of Kaitain with a vial: the next meal is poisoned, unless a guest carries a snooper.
+- **Contract:** one a game day, against the Atreides or Harkonnen officer (right-click them with the vial). 80 solari if it works; 30% of the time their own snooper catches you, at the cost of standing.
+
 ## The Emperor's tribute
 The team owes spice at a fixed interval (5 days of play by default). If it is not paid, Sardaukar come for one of you. They leave once they have killed, or after 10 minutes.
 

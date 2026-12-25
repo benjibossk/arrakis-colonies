@@ -33,7 +33,7 @@ Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun 
 | Officers taken alive | Desert War | Done (not yet tested in game) | A captain struck to his last quarter yields; ransom him, turn him to your House, or execute him | M |
 | Great Convention and family atomics | Great Convention | Absent | One charge per House, allowed on rock, forbidden on people | M |
 | Landsraad votes, CHOAM shares | Landsraad, CHOAM | Partial | Players vote an embargo or a sanction; dividends follow the spice fields held | M |
-| Poison and snooper | Poison snooper | Absent | Poisoned food and drink, detector, antidote, contracts, the House banquet | M |
+| Poison and snooper | Poison snooper | Done (not yet tested in game) | Poisoned food and drink, detector, antidote, contracts, the House banquet | M |
 | Truthsayer | Truthsayer | Done (not yet tested in game) | Some smuggler contracts are traps or false cargo; a Truthsayer (30 solari at the boss, free for the Bene Gesserit) hears which | M |
 | Prana-bindu as actions | Weirding Way | Done (not yet tested in game) | Bene Gesserit school: Reflexes gives a sidestep (sneak twice), Silent Step a stillness that makes a coming worm lose you | M |
 | Playable arena on Giedi Prime | Giedi Prime | Done (not yet tested in game) | In the triangular arena: three waves ending on the drugged gladiator, bets on oneself in solari | M |

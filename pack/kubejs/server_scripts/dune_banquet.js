@@ -15,6 +15,7 @@ function banquetServe(p) {
     const dx = q.x - p.x, dy = q.y - p.y, dz = q.z - p.z
     if (dx * dx + dy * dy + dz * dz <= BANQUET.reach * BANQUET.reach) guests.push(q)
   })
+  if (poisonBowlCaught(p.server, guests)) return   // dune_poison.js
   guests.forEach(q => q.persistentData.putInt('banquet_day', day))   // first, so that two quick clicks pay for one meal
   dvTake(p, 'dune:solari', BANQUET.price)
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.bell.use', 'player', 0.6, 0.7)
@@ -28,11 +29,15 @@ function banquetServe(p) {
     q.persistentData.putInt('banquet_count', n)
     if (n <= BANQUET.paid) addRep(q, BANQUET.rep, 'banquet', 'corrino')
   })
+  poisonBowlServed(p.server, guests)
 }
 BlockEvents.rightClicked('create:basin', e => {
   const p = e.player, b = e.block
   if (!p || String(p.level.dimension) != 'dune:kaitain') return
   if (!resultat(e.server, `execute in dune:kaitain positioned ${b.x} ${b.y} ${b.z} if entity @e[type=marker,tag=banquet_table,distance=..3]`)) return
-  if (String(e.hand) == 'MAIN_HAND') banquetServe(p)
+  if (String(e.hand) == 'MAIN_HAND') {
+    if (String(p.mainHandItem.id) == 'dune:poison_vial') poisonBowl(p)
+    else banquetServe(p)
+  }
   e.cancel()   // both hands: nothing may be put into the bowl
 })

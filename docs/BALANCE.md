@@ -59,6 +59,7 @@ The base game rewards farms. What a determined group could have used to skip the
 | Arena of Giedi Prime farmed for bets | one bet per game day (20 or 50, paid double); the purse of 40 counts in the 60 solari of fighting money | `ARENA`, `dune_arena.js` |
 | Sardaukar Discs sold in bulk | three a game day per player, 30 solari each, outside the cap of fighting money; about 1 Harkonnen soldier in 12 carries one | `LIVERY`, `dune_livery.js` |
 | Duel stakes farmed | champions: one bout a game day, 15 staked, 30 paid; between players the pot only moves solari from one to the other | `BOUT`, `dune_challenge.js` |
+| Poison contracts repeated | one a game day, 80 solari, fails 30% of the time (-8 standing) | `POISON`, `dune_poison.js` |
 | Repeatable contract and tribute delivered in a loop | once per 20 minutes | `DAY`, `tools/build_quests.py` |
 | Five team mates claiming five times the solari of one delivery | items of a repeatable quest go to the team once | `reward()`, `tools/build_quests.py` |
 | Breeding sietch or hamlet villagers, trading hall | no births, trades with emeralds removed | `dune_immersion.js` |
