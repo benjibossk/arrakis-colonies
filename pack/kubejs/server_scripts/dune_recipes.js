@@ -80,6 +80,7 @@ ServerEvents.recipes(e => {
   e.shaped('dune:lame_crys', ['D', 'D', 'C'], { D: 'dunemm:wormteeth', C: C })
   e.shaped('dune:lame_contrebande', [' F', 'FF', 'BC'], { F: F, B: B, C: C })
   e.shaped('dune:lame_gom_jabbar', ['P', 'S', 'N'], { P: P, S: 'minecraft:spider_eye', N: 'minecraft:black_dye' })
+  e.shaped('dune:glowglobe', [' G ', 'GTG', ' C '], { G: 'minecraft:glass_pane', T: 'minecraft:torch', C: 'minecraft:copper_ingot' })
   e.shaped('dune:fusil_maula', ['PPK', 'CRB'], { P: P, K: K, C: C, R: 'minecraft:redstone', B: B })
   e.shaped('dune:fusil_harkonnen', ['PPP', 'NRP', 'BM '], { P: P, N: 'minecraft:black_dye', R: 'minecraft:redstone', B: B, M: 'create:precision_mechanism' })
   e.shaped('dune:fusil_pistolet_harkonnen', ['PPN', 'BR '], { P: P, N: 'minecraft:black_dye', R: 'minecraft:redstone', B: B })
