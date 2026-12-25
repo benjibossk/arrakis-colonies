@@ -20,6 +20,12 @@ StartupEvents.registry('item', e => {
   e.create('dune:little_maker').displayName('Young Maker').maxStackSize(1).rarity('rare')
   e.create('dune:water_of_life').displayName('Water of Life').maxStackSize(1).rarity('epic')
 
+  // The front (server_scripts/dune_front.js): muster orders, one per House and one for mercenaries
+  const levees = { atreides: 'Atreides', harkonnen: 'Harkonnen', corrino: 'Corrino', fremen: 'Fremen', smugglers: 'Smugglers', mercenary: 'Mercenaries' }
+  Object.keys(levees).forEach(m => e.create('dune:muster_' + m).displayName('Muster Order: ' + levees[m]).maxStackSize(16))
+  e.create('dune:command_baton').displayName('Command Baton').maxStackSize(1)
+  e.create('dune:front_charge').displayName('Sapper Charge').maxStackSize(16)
+
   // House flags: great mast, carried standard, pennant (3D rendering by the dune_pillards mod)
   const maisons = { harkonnen: 'Harkonnen', atreides: 'Atreides', fremen: 'Fremen', corrino: 'Corrino', contrebande: 'Smuggler', bene_gesserit: 'Bene Gesserit' }
   Object.keys(maisons).forEach(m => {

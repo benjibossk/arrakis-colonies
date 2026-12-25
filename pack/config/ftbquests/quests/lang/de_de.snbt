@@ -237,6 +237,8 @@
 	quest.4C803F6E0D511780.title: "Ein Harkonnen auf dem Thron"
 	quest.4D86A801E9B36E3B.quest_desc: ["Alte, sorgsam gesäte Legenden öffnen die Türen der Sietche. Entzündet die Lampen der Prophezeiung."]
 	quest.4D86A801E9B36E3B.title: "Die Missionaria Protectiva"
+	quest.4E3CAF1B17296CDA.quest_desc: ["Bereitet ein Haus einen Angriff vor, wartet ein Depot in der Wüste. Füllt es, stellt mit Marschbefehlen Soldaten auf, greift an und gewinnt eine Schlacht. Mit /dune_front lest ihr den Plan."]
+	quest.4E3CAF1B17296CDA.title: "Die Front"
 	quest.4E713A32DE4618B1.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
 	quest.4E713A32DE4618B1.title: "Das Schiff nach Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Nimm einen Vertrag beim Schmugglerboss am Raumhafen von Arrakis an und übergib die versiegelte Kiste dem Kontakt auf einem anderen Planeten. Außerhalb von Caladan können die Truppen dich durchsuchen."]

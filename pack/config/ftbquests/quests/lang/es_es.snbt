@@ -237,6 +237,8 @@
 	quest.4C803F6E0D511780.title: "Un Harkonnen en el trono"
 	quest.4D86A801E9B36E3B.quest_desc: ["Viejas leyendas, bien sembradas, abren las puertas de los sietches. Encended las lámparas de la profecía."]
 	quest.4D86A801E9B36E3B.title: "La Missionaria Protectiva"
+	quest.4E3CAF1B17296CDA.quest_desc: ["Cuando una Casa prepara un ataque, un depósito espera en el desierto. Llénalo, aposta soldados con órdenes de leva, ataca y gana una batalla. Escribe /dune_front para leer el plan."]
+	quest.4E3CAF1B17296CDA.title: "El frente"
 	quest.4E713A32DE4618B1.quest_desc: ["Toma la nave gratuita a Arrakis: haz clic en el botón del chat o pregunta en el mostrador de la Cofradía. Puedes salir enseguida o mirar primero los alrededores. Un compañero ya instalado en Arrakis puede acogerte."]
 	quest.4E713A32DE4618B1.title: "La nave a Arrakis"
 	quest.4E7A19C5D2083B6F.quest_desc: ["Acepta un contrato del jefe de los contrabandistas en el puerto espacial de Arrakis y entrega la caja sellada al contacto en otro planeta. Fuera de Caladan, las tropas pueden registrarte."]

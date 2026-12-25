@@ -67,6 +67,8 @@ ServerEvents.recipes(e => {
   e.shapeless('dune:sapho', ['minecraft:glass_bottle', 'minecraft:beetroot', 'dunemm:spice']) // juice of a root
   e.shaped('dune:stilltent', ['FLF', 'LRL', 'FLF'], { F: 'dunemm:plastic_fibers', L: 'minecraft:leather', R: 'dune:water_ring' })
   e.shapeless('dune:fremkit', ['dune:stilltent', 'dune:literjon', 'dune:literjon', 'dune_worms:thumper', 'minecraft:compass', 'minecraft:leather'])
+  // against the gun of an enemy camp (dune_front.js)
+  e.shapeless('dune:front_charge', ['minecraft:gunpowder', 'minecraft:gunpowder', 'minecraft:gunpowder', 'minecraft:gunpowder', 'create:iron_sheet'])
 })
 
 // House weapons and flags
