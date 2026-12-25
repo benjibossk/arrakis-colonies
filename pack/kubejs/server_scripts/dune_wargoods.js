@@ -1,5 +1,6 @@
 // War goods in the game: recipes, card, effects in the battle. Data and rules: dune_wargoods_engine.js.
 // Called by dune_front.js: wgLine (card of the front), wgWave (a wave begins), wgSecond (each second of the battle).
+// dune_sixfronts.js calls the last two in the five other aims; bat.six is then the battle under way.
 
 ServerEvents.recipes(e => {
   Object.keys(WG_LINES).forEach(id => WG_LINES[id].filter(x => x.ours).forEach(x => e.custom(x.r).id('dune:war_goods/' + x.ours)))
@@ -29,7 +30,7 @@ function wgCard(s, p, all) {
   ids.forEach(id => {
     let line = wgName(WG + id).color('light_purple')
     if (live && f.need[WG + id]) line.append(Text.of(' ' + f.have[WG + id] + '/' + f.need[WG + id]))
-    p.tell(line.append(Text.of(': ').color('gray')).append(TR('wg_fx.' + id).color('white')))
+    p.tell(line.append(Text.of(': ').color('gray')).append(TR(live && wgUseful(f, id) ? wgText(f, id) : 'wg_fx.' + id).color('white')))
     p.tell(Text.of('  ').append(frontList(wgSteps(id).map(wgStepName))).color('dark_aqua'))
   })
   p.tell(TR('wg_bonus').color('gray'))
@@ -41,22 +42,39 @@ function wgCard(s, p, all) {
 // Damage waits one tick: the deaths must be written after the state of this second
 const wgLater = (s, cmds) => { s.scheduleInTicks(1, () => cmds.forEach(c => frontRun(s, c))) }
 const wgPosts = (s, f) => {
-  const site = frontSite(s), out = []
-  for (let i = 0; i < f.posts; i++) {
-    let at = frontPostAt(site, f, i), x = Math.floor(at.x), z = Math.floor(at.z)
-    out.push({ x: x, y: frontHigh(frontLevel(s), x, z), z: z })
-  }
-  return out
+  const site = frontSite(s), run = frontMem.bat ? frontMem.bat.six : null
+  let spots = []
+  if (run) spots = wgSpots(run)
+  else for (let i = 0; i < f.posts; i++) spots.push(frontPostAt(site, f, i))
+  return spots.map(at => { let x = Math.floor(at.x), z = Math.floor(at.z); return { x: x, y: frontHigh(frontLevel(s), x, z), z: z } })
+}
+// What stands for the posts in the other aims: those who leave and the depot they wait at, the road, the camp
+const WG_ROAD = [28, 56, 84] // blocks from the start of the road
+function wgSpots(run) {
+  const plan = run.plan, x = run.x
+  if (x.aim == 'evacuate') return [plan.wait].concat(x.cols.filter(c => c.state == 'walk').map(c => sixWalkAt(plan, c.d)))
+  if (x.aim == 'ambush') return WG_ROAD.map(d => sixRoadAt(plan, d))
+  return x.aim == 'sabotage' ? [plan.camp] : plan.posts
+}
+// The middle of the fight, and where the enemy comes from
+const wgMiddle = (s, run) => run ? sixCentre(run.plan, run.site, run.x.aim) : frontSite(s)
+const wgFrom = (s, run) => run ? run.x.lanes ? run.plan.from[run.x.lanes[Math.max(0, run.x.k - 1)]] : run.plan.camp : frontCampAt(frontSite(s))
+// Where the soldiers brought back stand up: at the depot. The harvester is far from it: beside the machine, on the side
+// of the depot, out of the way of the assaults
+function wgBack(site, run, q) {
+  if (!run || run.x.aim != 'harvest') return frontWaitAt(site, q)
+  const c = run.plan.rig
+  return { x: c.x + (site.x < c.x ? -24 : 24), z: c.z + (site.z < c.z ? -38 : 38) }
 }
 const wgNear = (at, r) => `x=${at.x},y=${at.y},z=${at.z},distance=..${r}`
 
-// bat.wave: the wave that begins, 1 to 3
+// bat.wave: the wave that begins, 1 to 3; the only one of a sabotage and of an ambush
 function wgWave(s, st, mine) {
   const f = st.front, bat = frontMem.bat, site = frontSite(s)
   const used = wgAsked(f).filter(id => f.have[WG + id] > 0)
   if (bat.wave == 1 && used.length) {
     s.tell(TR('wg_used').color('light_purple'))
-    used.forEach(id => s.tell(Text.of('  ').append(wgName(WG + id)).append(Text.of(': ')).append(TR('wg_fx.' + id)).color('gray')))
+    used.forEach(id => s.tell(Text.of('  ').append(wgName(WG + id)).append(Text.of(': ')).append(TR(wgText(f, id))).color('gray')))
   }
   const strong = Math.round(wgFx(f, 'belt', 'strength')), cover = Math.round(wgFx(f, 'sandbag', 'cover'))
   if (strong) frontRun(s, `effect give @e[tag=dune_front_ours] minecraft:strength ${strong} 0 true`)
@@ -64,7 +82,7 @@ function wgWave(s, st, mine) {
   if (bat.wave > 1) wgFallen(f).slice(0, wgRevive(f)).forEach(x => {
     x.q.men.push(x.troop)
     if (typeof cwRevived == 'function') cwRevived(s, f, x.q) // dune_colonywar.js
-    frontSummon(s, f.id, x.troop, 'ours', x.q.id, frontWaitAt(site, x.q), frontPostAt(site, f, x.q.post), 'hold', '', `,"dfq${x.q.id}"`)
+    frontSummon(s, f.id, x.troop, 'ours', x.q.id, wgBack(site, bat.six, x.q), frontPostAt(site, f, x.q.post), 'hold', '', `,"dfq${x.q.id}"`)
   })
   if (bat.gun && wgCounter(f) && bat.wave >= wgCounter(f)) {
     let c = frontCampAt(site), y = frontHigh(frontLevel(s), c.x, c.z)
@@ -79,7 +97,7 @@ function wgWave(s, st, mine) {
 function wgSecond(s, st, mine, foes) {
   const f = st.front, bat = frontMem.bat
   if (!wgAsked(f).some(id => f.have[WG + id] > 0)) return
-  const t = bat.since, on = id => wgShare(f, id) > 0, later = []
+  const run = bat.six, t = bat.since, on = id => wgShare(f, id) > 0, later = []
   if (on('wire')) wgPosts(s, f).forEach(at => frontRun(s, `effect give @e[tag=dune_front_theirs,${wgNear(at, wgFx(f, 'wire', 'slow').toFixed(1))}] minecraft:slowness 2 1 true`))
   if (on('caltrop')) {
     let who = at => `@e[tag=dune_front_theirs,tag=!wg_pricked,${wgNear(at, WAR_GOODS.caltrop.fx.radius)}]`
@@ -88,15 +106,20 @@ function wgSecond(s, st, mine, foes) {
   }
   // regeneration heals every 50 ticks: given again each second it would never stop healing
   if (on('filter') && t % 5 == 0) wgPosts(s, f).forEach(at => frontRun(s, `effect give @a[tag=dune_front_fighter,${wgNear(at, wgFx(f, 'filter', 'breath').toFixed(1))}] minecraft:regeneration 6 0 true`))
-  if (on('flare') && t <= wgFx(f, 'flare', 'light')) frontRun(s, 'effect give @e[tag=dune_front_theirs] minecraft:glowing 2 0 true')
+  const quiet = !!run && (run.x.aim == 'sabotage' ? run.x.alarm < 0 : run.x.aim == 'ambush' && !run.x.spotted && !run.x.carts.some(c => c.state == 'halt' || c.state == 'taken'))
+  // a sabotage: the flares show the sentries, as many as the share of the delivery, until the alarm
+  if (on('flare') && run && run.x.aim == 'sabotage') {
+    if (quiet) foes.slice(0, Math.max(1, Math.round(foes.length * wgShare(f, 'flare')))).forEach(en => frontRun(s, `effect give ${en.uuid} minecraft:glowing 2 0 true`))
+  } else if (on('flare') && t <= wgFx(f, 'flare', 'light')) frontRun(s, 'effect give @e[tag=dune_front_theirs] minecraft:glowing 2 0 true')
+  // hidden players: the smoke only covers their approach (sixHaze in dune_sixfronts.js)
   if (on('smoke') && bat.wave > 0) {
-    let blind = t <= wgFx(f, 'smoke', 'blind'), c = frontCampAt(frontSite(s))
-    foes.forEach(en => en.frontNoShot(blind))
-    if (blind && t % 3 == 0) frontRun(s, `particle minecraft:campfire_signal_smoke ${c.x} ${frontHigh(frontLevel(s), c.x, c.z) + 1} ${c.z} 6 1 6 0.01 30 force`)
+    let hides = !!run && !run.x.lanes, blind = hides ? quiet : t <= wgFx(f, 'smoke', 'blind'), c = wgFrom(s, run), x = Math.floor(c.x), z = Math.floor(c.z)
+    if (!hides) foes.forEach(en => en.frontNoShot(blind))
+    if (blind && t % 3 == 0) frontRun(s, `particle minecraft:campfire_signal_smoke ${x} ${frontHigh(frontLevel(s), x, z) + 1} ${z} 6 1 6 0.01 30 force`)
   }
   if (on('fuel') && t == WAR_GOODS.fuel.fx.at && foes.length) {
-    let site = frontSite(s), n = Math.max(1, Math.round(wgFx(f, 'fuel', 'foes')))
-    soundAt(frontLevel(s), site.x, site.y + 20, site.z, 'minecraft:item.elytra.flying', 'neutral', 4, 1.4)
+    let site = wgMiddle(s, run), n = Math.max(1, Math.round(wgFx(f, 'fuel', 'foes')))
+    soundAt(frontLevel(s), site.x, frontSite(s).y + 20, site.z, 'minecraft:item.elytra.flying', 'neutral', 4, 1.4)
     foes.slice().sort((a, b) => Math.hypot(a.x - site.x, a.z - site.z) - Math.hypot(b.x - site.x, b.z - site.z)).slice(0, n).forEach(en => {
       later.push(`particle minecraft:flame ${en.x} ${en.y + 1} ${en.z} 0.4 1 0.4 0.05 40 force`, `damage ${en.uuid} ${WAR_GOODS.fuel.fx.strafe} minecraft:in_fire`)
     })
@@ -129,9 +152,10 @@ function wgSecond(s, st, mine, foes) {
 function wgTest(s, p, ids, part) {
   const st = warGet(s), f = st.front
   if (!frontLive(st)) { p.tell(TR('front.none').color('gray')); return }
+  if (ids && !wgUseful(f, ids[0])) { p.tell(TR('wg_no_use').color('red')); return }
   if (ids) {
-    wgAsked(f).forEach(id => { delete f.need[WG + id]; delete f.have[WG + id] })
-    ids.forEach(id => wgAsk(f, id, frontScale(f.n).stock * FRONT_DIFFICULTY[f.diff]))
+    wgAsked(f).forEach(id => wgDrop(f, id))
+    ids.forEach(id => wgAsk(f, id, wgSize(f)))
   } else wgAsked(f).forEach(id => { f.have[WG + id] = Math.round(f.need[WG + id] * part / 100) })
   warPut(s, st)
   wgCard(s, p, false)

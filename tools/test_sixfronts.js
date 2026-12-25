@@ -325,15 +325,16 @@ for (const aim of S.SIX_AIMS.slice(1)) {
 }
 // ---------- the scripts of the game, with a false server ----------
 // Every entity the scripts summon exists here, stands where it is put and dies when it is told to
-function world(aim) {
+// more: other scripts to load after them (tools/test_sixgoods.js)
+function world(aim, more) {
   const noop = () => {}, chain = new Proxy(function () {}, { get: () => chain, apply: () => chain })
   const events = {}, on = name => new Proxy({}, { get: (_, k) => (...a) => { (events[name + '.' + String(k)] = events[name + '.' + String(k)] || []).push(a[a.length - 1]) } })
   const w = { told: [], blocks: {}, ents: [], items: {}, wakes: [], loaded: true, near: false, refuse: 0, kept: 0, data: {} }
   const list = a => { a.size = () => a.length; a.isEmpty = () => a.length == 0; a.contains = v => a.includes(v); return a }
-  const text = (k, ...a) => ({ k, a, color() { return this } })
+  const text = (k, ...a) => ({ k, a, color() { return this }, append(o) { this.a.push(o); return this } })
   const box = { Math, Object, JSON, Array, Number, String, Date, console, isNaN,
     Java: { loadClass: n => n.includes('Thumper') ? { runningBetween: () => !!w.thump } : function (x, y, z) { this.at = [x, y, z] } }, HarvThumper: { runningBetween: () => !!w.thump },
-    joueurs: s => s.players, TR: text, TO: () => ({}), TJ: k => k, soundAt: noop, direction: () => 'east', dvButton: () => ({}), dvTellraw: noop, CampHeightmap: {},
+    joueurs: s => s.players, Text: { of: text, translate: text }, TR: text, TO: () => ({}), TJ: k => k, soundAt: noop, direction: () => 'east', dvButton: () => ({}), dvTellraw: noop, CampHeightmap: {},
     dvCount: (p, id) => w.items[id] || 0, dvTake: (p, id, n) => { w.items[id] -= n }, Item: { of: (id, n) => ({ id, n }) },
     getFaction: () => 'atreides', difficultyName: () => 'standard', warGet: s => JSON.parse(s.war), warPut: (s, st) => { s.war = JSON.stringify(st) }, WAR_TONES: {},
     fieldLoaded: () => w.loaded, deepNatural: id => id == 'minecraft:sand', deepRock: () => false, deepNear: () => w.near, DEEP_TICKET: {}, $DeepChunk: function () {}, DEEP_KINDS: {},
@@ -341,7 +342,7 @@ function world(aim) {
     wakeStart: () => { w.wakes.push('on'); return 7 }, wakeDrop: () => { w.wakes.push('off') }, addRep: noop, followFront: noop }
   for (const n of ['ServerEvents', 'EntityEvents', 'BlockEvents', 'ItemEvents', 'PlayerEvents']) box[n] = on(n)
   const game = vm.createContext(box)
-  vm.runInContext(['dune_war_engine.js', 'dune_front_engine.js', 'dune_sixfronts_engine.js', 'dune_front.js', 'dune_sixfronts.js'].map(read).join(';\n') +
+  vm.runInContext(['dune_war_engine.js', 'dune_front_engine.js', 'dune_sixfronts_engine.js', 'dune_front.js', 'dune_sixfronts.js'].concat(more || []).map(read).join(';\n') +
     ';this.api = { frontMem, sixMem, frontBegin, frontAddSquad, frontStart, sixApply, sixScores, sixAsk, sixReady, sixCard, sixScout, sixRoadAt, sixGuide, frontPostAt, SIX_LOOKS }', game)
   const A = game.api, st = JSON.parse(JSON.stringify(open(aim)))
   Object.keys(st.front.need).forEach(k => { st.front.have[k] = st.front.need[k] })
@@ -507,4 +508,4 @@ for (const aim of S.SIX_AIMS.filter(a => a != 'attack')) { // the card and the s
   assert(w.A.SIX_LOOKS[f.house])
 }
 console.log('six fronts: ok')
-module.exports = { fight, open, S, PREP }
+module.exports = { fight, open, S, PREP, world }

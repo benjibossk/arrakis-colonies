@@ -60,6 +60,9 @@ function cwSpare(d, colony, key, stock, citizens) {
   return Math.max(0, stock - keep * citizens)
 }
 const cwNeedKey = item => item == 'minecraft:bread' ? 'bread' : ''
+// Does this support change something in this operation? The works need an enemy gun; the kitchen needs assaults, the only
+// moments that use bread and water. An operation without an aim is an attack
+const cwServes = (f, aid) => !f.aim || f.aim == 'attack' || (aid != 'works' && (aid != 'kitchen' || (f.aim != 'sabotage' && f.aim != 'ambush')))
 // Why an aid cannot be sent: order, slots, building, sent, queue, goods, or ''. A support counts once for the whole front
 function cwWhy(d, colony, aid, player, levels, stock, citizens) {
   const a = CW_AIDS[aid]

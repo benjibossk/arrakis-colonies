@@ -76,17 +76,20 @@ function sixApply(st, pick) {
   f.foe = pick.foe
   f.land = pick.land
   st.frontAims = (st.frontAims || []).concat([a]).slice(-6)
-  if (a == 'attack') return f
+  if (a != 'attack') sixNeeds(f, a)
+  if (typeof wgDraw == 'function') wgDraw(st) // the war goods that serve this aim: dune_wargoods_engine.js
+  return f
+}
+function sixNeeds(f, a) {
   f.worth = SIX_WORTH[a]
   f.posts = a == 'sabotage' || a == 'ambush' ? 0 : a == 'evacuate' ? 2 : f.posts
   f.over = {}
-  Object.keys(f.need).forEach(k => {
+  Object.keys(f.need).filter(k => SIX_NEEDS[a][k] !== undefined).forEach(k => {
     f.need[k] = Math.round(f.need[k] * SIX_NEEDS[a][k])
     // what the last front left and this one has no use for waits for the next one
     let more = f.have[k] - Math.floor(f.need[k] / 2)
     if (more > 0) { f.over[k] = more; f.have[k] -= more }
   })
-  return f
 }
 // A harvest that found no ground for its machine becomes a defence of the same land, before the battle
 function sixTurn(st) {
@@ -100,7 +103,7 @@ function sixTurn(st) {
 function sixStart(st, house, land, n, diff) {
   const pick = sixChoose(st, house, land)
   if (!pick) return null
-  frontStart(st, house, pick.land, n, diff)
+  frontStart(st, house, pick.land, n, diff, true)
   return sixApply(st, pick)
 }
 

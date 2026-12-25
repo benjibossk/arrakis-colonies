@@ -114,7 +114,8 @@ function frontLand(st, house, rnd) {
   })
   return best
 }
-function frontStart(st, house, land, n, diff) {
+// aimed: sixApply still has to give the aim, and draws the war goods after it
+function frontStart(st, house, land, n, diff, aimed) {
   let need = frontNeed(n, diff), have = {}, kept = st.frontStock || {}
   Object.keys(need).forEach(k => { have[k] = Math.min(kept[k] || 0, Math.floor(need[k] / 2)) })
   st.frontStock = {}
@@ -122,7 +123,7 @@ function frontStart(st, house, land, n, diff) {
   st.frontTurn = (st.frontTurn || 0) + 1
   st.front = { id: st.frontCount, day: st.day, until: st.day + FRONT_DAYS, house: house, foe: st.own[land], land: land, n: n, diff: diff,
     need: need, have: have, posts: frontScale(n).posts, squads: [], seq: 0, levy: false, scouted: false, state: 'open' }
-  if (typeof wgDraw == 'function') wgDraw(st) // dune_wargoods_engine.js
+  if (!aimed && typeof wgDraw == 'function') wgDraw(st) // dune_wargoods_engine.js
   return st.front
 }
 // Called at the end of every war day (dune_war_engine.js). st.frontN, frontD, frontHouses are set by the game before.

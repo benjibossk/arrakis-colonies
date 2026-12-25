@@ -17,9 +17,21 @@ const WAR_GOODS = {
   filter: { item: 'dune:wg_filter', family: 'men', base: 12, value: 2, fx: { breath: 24 } },                         // blocks around a post, for players
   lens: { item: 'create:polished_rose_quartz', family: 'eyes', base: 8, value: 3, fx: { chief: 0.25 } },             // part of the captain's health
   flare: { item: 'dune:wg_flare', family: 'eyes', base: 12, value: 2, fx: { light: 60 } },                           // seconds of each wave
-  smoke: { item: 'dune:wg_smoke', family: 'eyes', base: 12, value: 2, fx: { blind: 30 } },                           // seconds of each wave
+  smoke: { item: 'dune:wg_smoke', family: 'eyes', base: 12, value: 2, fx: { blind: 30, haze: 0.5 } },                // seconds of each wave; part of what hidden eyes miss
   cell: { item: 'dune:wg_cell', family: 'gun', base: 6, value: 4, fx: { shield: 6 } },                               // shots stopped
   sights: { item: 'create:precision_mechanism', family: 'gun', base: 2, value: 13, fx: { counter: 2 } }              // wave at which the gun is silenced
+}
+
+// The goods that change something in each aim of dune_sixfronts_engine.js; an attack takes them all.
+// The word is the text that tells the effect there: wg_fx_<word>.<good>, or the usual wg_fx.<good> when it is empty.
+// No gun and no captain outside an attack: never lens, cell or sights. A sabotage has no assault and no post: two families only.
+const WG_HOLD = { belt: 'wave', fuel: 'wave', mortar: '', wire: '', caltrop: '', sandbag: 'wave', dressing: 'wave', filter: '', flare: 'wave', smoke: 'wave' }
+const WG_AIMS = {
+  hold: WG_HOLD,
+  harvest: WG_HOLD, // the same as hold: a harvest without a machine becomes a defence (sixTurn)
+  evacuate: Object.assign({}, WG_HOLD, { wire: 'evac', caltrop: 'evac', filter: 'evac' }),
+  ambush: { fuel: 'ambush', mortar: '', wire: 'ambush', caltrop: 'ambush', filter: 'ambush', flare: 'ambush', smoke: 'ambush' },
+  sabotage: { filter: 'sabotage', flare: 'sabotage', smoke: 'ambush' }
 }
 
 const wgI = id => ({ item: id }), wgT = tag => ({ tag: tag }), wgF = (id, n) => ({ type: 'neoforge:single', amount: n, fluid: id })
@@ -105,12 +117,29 @@ Object.keys(WAR_GOODS).forEach(id => { FRONT_NEEDS[WG + id] = { item: WAR_GOODS[
 const wgAsked = f => Object.keys(f.need).filter(k => k.indexOf(WG) == 0).map(k => k.slice(WG.length))
 const wgShare = (f, id) => f.need[WG + id] ? Math.min(1, f.have[WG + id] / f.need[WG + id]) : 0
 
-// Three goods for a new operation: the ones not asked for the longest, never two of a family. No chance: the forecast must hold
+const wgSix = f => typeof sixOn == 'function' && sixOn(f)
+// Is this good worth bringing to this operation?
+function wgUseful(f, id) {
+  const word = wgSix(f) ? WG_AIMS[f.aim][id] : ''
+  if (word === undefined) return false
+  // smoke that stops shots is for an enemy that shoots
+  return id != 'smoke' || (word != 'wave' && word != '') || FRONT_FOES[f.foe].some(t => t.indexOf('rifleman') > 0)
+}
+// The text of what a good does in this operation
+const wgText = (f, id) => { let word = f && wgSix(f) ? WG_AIMS[f.aim][id] : ''; return 'wg_fx' + (word ? '_' + word : '') + '.' + id }
+// An operation that asks for less bread, water, powder and iron asks for fewer war goods too: their pay stays a bonus
+function wgSize(f) {
+  const size = frontScale(f.n).stock * FRONT_DIFFICULTY[f.diff]
+  if (!wgSix(f)) return size
+  const usual = frontNeed(f.n, f.diff), sum = need => Object.keys(usual).reduce((n, k) => n + FRONT_NEEDS[k].value * need[k], 0)
+  return size * sum(f.need) / sum(usual)
+}
+// Up to three goods for a new operation: the ones not asked for the longest, never two of a family. No chance: the forecast must hold
 function wgDraw(st) {
-  const f = st.front, used = st.wgUsed || {}, ids = Object.keys(WAR_GOODS), size = frontScale(f.n).stock * FRONT_DIFFICULTY[f.diff]
+  const f = st.front, used = st.wgUsed || {}, ids = Object.keys(WAR_GOODS), size = wgSize(f)
   const mix = id => (f.id * 7919 + (ids.indexOf(id) + 1) * (104729 + f.id * 31)) % 1009
-  // smoke is for an enemy that shoots
-  const order = ids.filter(id => id != 'smoke' || FRONT_FOES[f.foe].some(t => t.indexOf('rifleman') > 0)).sort((a, b) => (used[a] || 0) - (used[b] || 0) || mix(a) - mix(b))
+  wgAsked(f).forEach(id => wgDrop(f, id))
+  const order = ids.filter(id => wgUseful(f, id)).sort((a, b) => (used[a] || 0) - (used[b] || 0) || mix(a) - mix(b))
   let families = []
   order.forEach(id => {
     if (families.length >= WG_PER_FRONT || families.indexOf(WAR_GOODS[id].family) >= 0) return
@@ -120,6 +149,14 @@ function wgDraw(st) {
   })
   st.wgUsed = used
 }
+// An open operation of an older save: goods without a number, or without a use there, are drawn again. True when it changed
+function wgMend(st) {
+  const f = st.front
+  if (!f || f.state != 'open' || !wgSix(f) || !wgAsked(f).some(id => !(f.need[WG + id] > 0) || !wgUseful(f, id))) return false
+  wgDraw(st)
+  return true
+}
+function wgDrop(f, id) { delete f.need[WG + id]; delete f.have[WG + id] }
 function wgAsk(f, id, size) {
   f.need[WG + id] = Math.max(1, Math.round(WAR_GOODS[id].base * size))
   f.have[WG + id] = 0
