@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Après le crash, le chapitre $(l)Le serment$() du livre de quêtes te fait choisir ton camp. Le choix est définitif : un second serment est refusé.$(br2)Ton équipe partage sa progression : mettez-vous d'accord avant de jurer."
+   "text": "À ta première arrivée, un écran montre les six puissances, leur planète, leur difficulté et leur but : c'est là que tu choisis ton camp. Le choix est définitif : un second serment est refusé.$(br2)Chacun jure pour soi, mais ton équipe partage sa progression : mettez-vous d'accord avant.$(br2)Les messages s'affichent à droite de l'écran ; la touche $(l)Z$() ouvre le journal, qui les garde tous."
   },
   {
    "type": "patchouli:text",

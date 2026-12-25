@@ -1,12 +1,9 @@
 package fr.dune.ui;
 
-import fr.dune.ui.client.CloudRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -18,12 +15,15 @@ public final class DuneUi {
 
     public DuneUi(IEventBus mod) {
         mod.addListener(Clouds::register);
+        mod.addListener(Oaths::register);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> catchUp(event));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent event) -> catchUp(event));
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> Clouds.clear());
-        if (FMLEnvironment.dist == Dist.CLIENT) {
-            CloudRenderer.listen(NeoForge.EVENT_BUS);
-        }
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) ->
+                Oaths.forget(event.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
+            Clouds.clear();
+            Oaths.clear();
+        });
     }
 
     private static void catchUp(PlayerEvent event) {

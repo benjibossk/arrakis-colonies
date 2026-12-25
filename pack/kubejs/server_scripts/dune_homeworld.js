@@ -24,6 +24,7 @@ function homeButton(server, p) { dvTellraw(server, p, [dvButton('home.leave', 'a
 function homeStart(server, p, key) {
   p.persistentData.putString('dune_prologue', key)
   p.persistentData.putBoolean('dune_prologue_there', false)
+  OathScreens.leaving(p, getFaction(p))
   p.tell(TR('home.depart', dvName(key)).color('gold'))
   landReady(server, getFaction(p)) // the site on Arrakis is built during the prologue
   if (homeWork[key]) { homeWork[key].push(dvId(p)); return }
@@ -63,6 +64,7 @@ function homeArrive(server, p, key) {
   try { sent = dvSend(server, p, key) } catch (err) { console.error(`[dune] ${key} home world: ${err}`) }
   if (!sent) { landGo(server, p); return } // no spaceport: straight to Arrakis
   p.persistentData.putBoolean('dune_prologue_there', true)
+  OathScreens.done(p)
   const port = dvStored(server, key)
   server.runCommandSilent(`execute in ${DV_PLANETS[key].dim} run spawnpoint ${p.username} ${port.x} ${port.y + 1} ${port.z}`)
   graceful(server, p)

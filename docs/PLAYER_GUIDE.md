@@ -3,10 +3,11 @@
 Short version of how a game goes. The quest book in the game says the same thing step by step, in 11 languages.
 
 ## The first hour
-1. **Swear an oath.** Open the quest book (button at the top left of the inventory), chapter *The Oath*, and tick one of the six powers. The oath opens the story of that House and closes the others. Near the wreck nothing can hurt you before you have sworn.
-2. **Your home world.** Atreides go to Caladan, Harkonnen to Giedi Prime, Corrino to Kaitain, Bene Gesserit to Wallach IX. Meet your contact there, then take the free ship to Arrakis from the button in the chat. Fremen and smugglers start on Arrakis.
-3. **Water, shade, stillsuit.** The sun kills by day. Shelter against the rock, build a windtrap, then a stillsuit.
-4. **Settle on rock, not on sand.** Open sand belongs to the worm. Your MineColonies town takes the building style of your House.
+1. **Swear an oath.** A full screen opens on your first arrival, with the six powers, their home world, their difficulty and their goal. Choose one, click twice. The oath opens the story of that House and closes the others. Nothing can hurt you near the wreck before you have sworn, nor while the ship gets ready.
+2. **Your home world.** Atreides go to Caladan, Harkonnen to Giedi Prime, Corrino to Kaitain, Bene Gesserit to Wallach IX. Meet your contact there, then take the free ship to Arrakis from the button that appears. Fremen and smugglers start on Arrakis.
+3. **Messages.** What the pack tells you appears on the right of the screen, warnings at the top. When somebody talks to you, a window opens with the answers (click, or keys 1 to 9). The key Z opens the last question, or the journal with everything said since you joined; the journal can also turn the messages back on in the chat.
+4. **Water, shade, stillsuit.** The sun kills by day. Shelter against the rock, build a windtrap, then a stillsuit.
+5. **Settle on rock, not on sand.** Open sand belongs to the worm. Your MineColonies town takes the building style of your House.
 
 | House | Difficulty | You start with | You live with |
 | --- | --- | --- | --- |
