@@ -242,7 +242,7 @@ hash = "1d5d22ff661c4faf7ab874fe01821f6c6ebae5e6dc6cbd23da2a3024816a9812"
 
 [[files]]
 file = "kubejs/assets/appleskin/textures/icons.png"
-hash = "792dea6c6f04098fbbbe8fc5af243ff87407b6316cd88778e1b6c486cfea7222"
+hash = "eb2b1cb399395f9553054b388d218b312ecf5cef1b5eb80fb71c94bbbc2e6193"
 
 [[files]]
 file = "kubejs/assets/controlify/controllers/default_bind/default.json"
@@ -2322,7 +2322,7 @@ hash = "32146a24fcec47a5a62079d106415b0794d4bec3b9d58b8df996830a10624fe0"
 
 [[files]]
 file = "kubejs/assets/legendarysurvivaloverhaul/textures/gui/overlay.png"
-hash = "f09dea84b655d4a3a4038f8e8b6d78523c2fa9f277e4c14bef66d537aaf4d837"
+hash = "85759fde809bd5dc2a01c50701c9d1cdd0684799a00eee091d033c3c25543169"
 
 [[files]]
 file = "kubejs/assets/minecolonies/lang/en_us.json"
