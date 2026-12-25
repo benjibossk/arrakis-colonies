@@ -9,9 +9,13 @@ public enum Troop {
     BRIGAND("brigand", House.BRIGANDS, 20, 2, .29, 1, "lame_contrebande", 0x6b5a45, 0xb08a4a),
     BRIGAND_RIFLEMAN("brigand_rifleman", House.BRIGANDS, 18, 0, .28, 1, "fusil_maula", 0x6b5a45, 0x3f6f73),
     FREMEN_WARRIOR("fremen_warrior", House.FREMEN, 28, 3, .33, 2, "lame_crys", 0x8c7452, 0x2f6fd0),
-    FREMEN_RIFLEMAN("fremen_rifleman", House.FREMEN, 24, 2, .32, 1, "fusil_maula", 0x8c7452, 0xd9c59a);
+    FREMEN_RIFLEMAN("fremen_rifleman", House.FREMEN, 24, 2, .32, 1, "fusil_maula", 0x8c7452, 0xd9c59a),
+    // the three armies that had no soldiers yet; they only come when a script calls them
+    ATREIDES_TROOPER("atreides_trooper", House.ATREIDES, 24, 4, .30, 1.5, "lame_atreides", 0x2f4a38, 0xc8c8c0),
+    CORRINO_TROOPER("corrino_trooper", House.CORRINO, 26, 4, .29, 1.5, "lame_kindjal", 0xb9b09a, 0x8a1c1c),
+    SMUGGLER_TROOPER("smuggler_trooper", House.SMUGGLERS, 22, 2, .31, 1.5, "lame_contrebande", 0x3f6f73, 0x6b5a45);
 
-    public enum House { HARKONNEN, CORRINO, BRIGANDS, FREMEN }
+    public enum House { HARKONNEN, CORRINO, BRIGANDS, FREMEN, ATREIDES, SMUGGLERS }
 
     public final String id;
     public final House house;
@@ -46,7 +50,9 @@ public enum Troop {
         return switch (house) {
             case HARKONNEN -> dice < 4 ? HARKONNEN_RIFLEMAN : dice < 9 || this == HARKONNEN_OVERSEER
                     ? HARKONNEN_TROOPER : HARKONNEN_OVERSEER;
-            case CORRINO -> SARDAUKAR;
+            case CORRINO -> this == CORRINO_TROOPER ? CORRINO_TROOPER : SARDAUKAR;
+            case ATREIDES -> ATREIDES_TROOPER;
+            case SMUGGLERS -> SMUGGLER_TROOPER;
             case BRIGANDS -> dice < 5 ? BRIGAND_RIFLEMAN : BRIGAND;
             case FREMEN -> dice < 3 ? FREMEN_RIFLEMAN : FREMEN_WARRIOR;
         };

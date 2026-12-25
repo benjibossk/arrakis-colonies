@@ -40,6 +40,8 @@ final class Relations {
                 yield rep <= -10 || rep < 25 && (oath.equals("harkonnen") || oath.equals("corrino"));
             }
             case CORRINO -> !oath.equals("corrino") && data.getInt("rep_corrino") <= -25;
+            case ATREIDES -> !oath.equals("atreides") && data.getInt("rep_atreides") <= -25;
+            case SMUGGLERS -> !oath.equals("smugglers") && data.getInt("rep_smugglers") <= -25;
         };
     }
 
@@ -50,6 +52,12 @@ final class Relations {
         if (a == House.BRIGANDS || b == House.BRIGANDS) {
             return true;
         }
-        return a == House.FREMEN || b == House.FREMEN;
+        boolean throneA = a == House.HARKONNEN || a == House.CORRINO;
+        boolean throneB = b == House.HARKONNEN || b == House.CORRINO;
+        if (a == House.FREMEN || b == House.FREMEN) {
+            return a != House.ATREIDES && b != House.ATREIDES && a != House.SMUGGLERS && b != House.SMUGGLERS;
+        }
+        // Atreides and smugglers fight the Harkonnen and the Emperor, not each other
+        return throneA != throneB;
     }
 }

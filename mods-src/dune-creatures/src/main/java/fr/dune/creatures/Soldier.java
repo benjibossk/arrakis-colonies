@@ -1,9 +1,11 @@
 package fr.dune.creatures;
 
 import java.util.EnumSet;
+import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -32,6 +34,7 @@ import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -44,6 +47,14 @@ public class Soldier extends Monster implements RangedAttackMob {
     private static final int SHOT_TICKS = 40;
 
     public final Troop troop;
+
+    /** A soldier of an army (dune_front.js). Empty side: a patrol soldier, who behaves as before. */
+    private String side = ""; // "ours" or "theirs"
+    private String group = "";
+    private String order = "hold"; // "follow", "hold" or "attack"
+    private BlockPos post; // where the order keeps the soldier; also the place of an attack
+    private UUID leader; // the player followed
+    private boolean noShot; // the depot has no gunpowder left
 
     public Soldier(EntityType<? extends Soldier> type, Level level, Troop troop) {
         super(type, level);
@@ -70,11 +81,17 @@ public class Soldier extends Monster implements RangedAttackMob {
     // Not registerGoals(): it runs before the troop is known
     private void addGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new FollowOrder());
         goalSelector.addGoal(2, troop.ranged()
                 ? new RangedAttackGoal(this, 1.0, 30, 45, 18)
                 : new MeleeAttackGoal(this, 1.15, false));
         goalSelector.addGoal(4, new FollowLeader());
-        goalSelector.addGoal(5, new RandomStrollGoal(this, 0.75, 50, false));
+        goalSelector.addGoal(5, new RandomStrollGoal(this, 0.75, 50, false) {
+            @Override
+            public boolean canUse() {
+                return side.isEmpty() && super.canUse();
+            }
+        });
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 10));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this) {
@@ -86,13 +103,86 @@ public class Soldier extends Monster implements RangedAttackMob {
             }
         }.setAlertOthers());
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
-                target -> target instanceof Player player && Relations.hostile(troop.house, player)));
+                target -> target instanceof Player player && (side.isEmpty() ? Relations.hostile(troop.house, player)
+                        : side.equals("theirs") && player.getTags().contains("dune_front_fighter"))));
         targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Soldier.class, 20, true, false,
-                target -> target instanceof Soldier other && Relations.enemies(troop.house, other.troop.house)));
+                target -> target instanceof Soldier other && opposes(other)));
+    }
+
+    /** In a battle the side decides; between patrols, the Houses. */
+    private boolean opposes(Soldier other) {
+        return side.isEmpty() || other.side.isEmpty()
+                ? Relations.enemies(troop.house, other.troop.house) : !side.equals(other.side);
+    }
+
+    /** Sets or changes the order. Called by the scripts. */
+    public void frontOrder(String order, double x, double y, double z, String player) {
+        this.order = order;
+        post = BlockPos.containing(x, y, z);
+        leader = player.isEmpty() ? null : UUID.fromString(player);
+        setTarget(null);
+        getNavigation().stop();
+    }
+
+    public void frontNoShot(boolean value) {
+        noShot = value;
+    }
+
+    public String frontOrderName() {
+        return order;
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (side.isEmpty()) {
+            return;
+        }
+        tag.putString("DuneSide", side);
+        tag.putString("DuneGroup", group);
+        tag.putString("DuneOrder", order);
+        tag.putBoolean("DuneNoShot", noShot);
+        if (post != null) {
+            tag.putIntArray("DunePost", new int[] {post.getX(), post.getY(), post.getZ()});
+        }
+        if (leader != null) {
+            tag.putUUID("DuneLeader", leader);
+        }
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        side = tag.getString("DuneSide");
+        group = tag.getString("DuneGroup");
+        order = tag.contains("DuneOrder") ? tag.getString("DuneOrder") : "hold";
+        noShot = tag.getBoolean("DuneNoShot");
+        int[] p = tag.getIntArray("DunePost");
+        post = p.length == 3 ? new BlockPos(p[0], p[1], p[2]) : null;
+        leader = tag.hasUUID("DuneLeader") ? tag.getUUID("DuneLeader") : null;
+        if (!side.isEmpty()) {
+            setPersistenceRequired(); // an army does not vanish when the players walk away
+        }
+    }
+
+    @Override
+    public boolean canAttack(LivingEntity target) {
+        if (!side.isEmpty()) {
+            if (target instanceof Soldier other && !opposes(other)) {
+                return false;
+            }
+            if (side.equals("ours") && target instanceof Player) {
+                return false;
+            }
+        }
+        return super.canAttack(target);
     }
 
     @Override
     public boolean isAlliedTo(Entity other) {
+        if (!side.isEmpty() && other instanceof Soldier soldier && !soldier.side.isEmpty()) {
+            return side.equals(soldier.side);
+        }
         return other instanceof Soldier soldier && soldier.troop.house == troop.house
                 || other instanceof Animal animal && animal.species == Species.WAR_HOUND
                         && troop.house == Troop.House.HARKONNEN
@@ -140,6 +230,9 @@ public class Soldier extends Monster implements RangedAttackMob {
 
     @Override
     public void performRangedAttack(LivingEntity target, float power) {
+        if (noShot) {
+            return;
+        }
         boolean lasgun = troop.weapon.equals("fusil_lasgun");
         Arrow shot = new Arrow(level(), this, new ItemStack(Items.ARROW), null) {
             @Override
@@ -148,6 +241,13 @@ public class Soldier extends Monster implements RangedAttackMob {
                 if (tickCount > SHOT_TICKS) {
                     discard();
                 }
+            }
+
+            @Override
+            protected boolean canHitEntity(Entity hit) {
+                // a volley of an army passes through its own side
+                return super.canHitEntity(hit)
+                        && !(!side.isEmpty() && hit instanceof Soldier other && !opposes(other));
             }
         };
         shot.pickup = AbstractArrow.Pickup.DISALLOWED;
@@ -187,6 +287,94 @@ public class Soldier extends Monster implements RangedAttackMob {
         return SoundEvents.PLAYER_DEATH;
     }
 
+    /**
+     * The order comes before the fight: a soldier who holds a post does not chase further than 12 blocks from
+     * it, one who follows stays with the player, one who attacks walks to the place and then holds it.
+     */
+    private final class FollowOrder extends Goal {
+        private static final int CHASE = 12;
+        private static final int REACH = 32; // further than this, a follower stops and holds
+        private Vec3 to;
+
+        FollowOrder() {
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        private Vec3 destination() {
+            if (side.isEmpty() || post == null) {
+                return null;
+            }
+            boolean busy = getTarget() != null;
+            if (order.equals("follow")) {
+                Player player = leader == null ? null : level().getPlayerByUUID(leader);
+                if (player == null || !player.isAlive() || distanceTo(player) > REACH) {
+                    order = "hold";
+                    post = blockPosition();
+                    return null;
+                }
+                post = player.blockPosition();
+                return distanceTo(player) > (busy ? CHASE : 4) ? player.position() : null;
+            }
+            Vec3 place = Vec3.atBottomCenterOf(post);
+            double far = Math.hypot(getX() - place.x, getZ() - place.z);
+            if (order.equals("attack")) {
+                if (far < 6) {
+                    order = "hold";
+                    return null;
+                }
+                return busy && distanceTo(getTarget()) < 10 ? null : place;
+            }
+            return far > (busy ? CHASE : 2.5) ? place : null;
+        }
+
+        @Override
+        public boolean canUse() {
+            if ((tickCount + getId()) % 10 != 0) {
+                return false;
+            }
+            to = destination();
+            return to != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return to != null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void start() {
+            walk();
+        }
+
+        @Override
+        public void tick() {
+            if ((tickCount + getId()) % 10 == 0) {
+                to = destination();
+                if (to != null) {
+                    walk();
+                }
+            }
+        }
+
+        private void walk() {
+            // a target out of reach is dropped, or the soldier would turn back to it at once
+            if (getTarget() != null && !order.equals("attack")) {
+                setTarget(null);
+            }
+            getNavigation().moveTo(to.x, to.y, to.z, 1.1);
+        }
+
+        @Override
+        public void stop() {
+            getNavigation().stop();
+        }
+    }
+
     /** The leader is the soldier of the same House with the lowest id nearby: nothing to save or to replace. */
     private final class FollowLeader extends Goal {
         private Soldier leader;
@@ -197,7 +385,7 @@ public class Soldier extends Monster implements RangedAttackMob {
 
         @Override
         public boolean canUse() {
-            if (getTarget() != null || random.nextInt(reducedTickDelay(20)) != 0) {
+            if (!side.isEmpty() || getTarget() != null || random.nextInt(reducedTickDelay(20)) != 0) {
                 return false;
             }
             leader = Soldier.this;

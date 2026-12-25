@@ -28,11 +28,18 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
     private static PnjRenderer moi;
     private static final Map<String, Optional<ResourceLocation>> TEXTURES = new HashMap<>();
     private static HumanoidModel.ArmPose poseAvant;
-    private static final Map<String, String> PATROUILLES = Map.of(
-        "harkonnen_trooper", "dune:harkonnen/knight", "harkonnen_rifleman", "dune:harkonnen/archer",
-        "harkonnen_overseer", "dune:harkonnen/noble", "sardaukar", "dune:corrino/guardsardaukar",
-        "brigand", "dune:contrebande/knight", "brigand_rifleman", "dune:contrebande/archer",
-        "fremen_warrior", "dune:fremen/knight", "fremen_rifleman", "dune:fremen/archer");
+    private static final Map<String, String> PATROUILLES = Map.ofEntries(
+        Map.entry("harkonnen_trooper", "dune:harkonnen/knight"),
+        Map.entry("harkonnen_rifleman", "dune:harkonnen/archer"),
+        Map.entry("harkonnen_overseer", "dune:harkonnen/noble"),
+        Map.entry("sardaukar", "dune:corrino/guardsardaukar"),
+        Map.entry("brigand", "dune:contrebande/knight"),
+        Map.entry("brigand_rifleman", "dune:contrebande/archer"),
+        Map.entry("fremen_warrior", "dune:fremen/knight"),
+        Map.entry("fremen_rifleman", "dune:fremen/archer"),
+        Map.entry("atreides_trooper", "dune:atreides/knight"),
+        Map.entry("corrino_trooper", "dune:corrino/knight"),
+        Map.entry("smuggler_trooper", "dune:contrebande/knight"));
 
     PnjRenderer(EntityRendererProvider.Context c) {
         super(c, new HumanoidModel<>(LayerDefinition.create(PlayerModel.createMesh(CubeDeformation.NONE, false), 128, 64).bakeRoot()), .5f);
