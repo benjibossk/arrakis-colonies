@@ -4,6 +4,7 @@ const root = path.join(__dirname, '..', 'server', 'kubejs', 'server_scripts')
 const ctx = vm.createContext({ Math, Object, JSON })
 vm.runInContext(fs.readFileSync(path.join(root, 'dune_ops_engine.js'), 'utf8') + `
 this.api = { OPS, OPS_ROLES, opsStart, opsNow, opsNext, opsFail, opsClock, opsMissing, opsGive, opsUse, opsBuild, opsUnbuild,
+  opsFresh, opsFound, opsLoads, opsPick, opsDrop, opsBring, opsHold, opsGrip, opsWaveDue, opsCalm, opsCalmLost, opsLeft, opsStep,
   opsDone, opsDeath, opsEscortLost, opsWoundedNeed, opsGuards, opsItems, opsPay, opsEstimate, opsConsequence }`, ctx)
 const A = ctx.api
 const plain = x => JSON.parse(JSON.stringify(x))
@@ -99,6 +100,56 @@ run = A.opsStart('hoard', 'assault', 1, 'standard', 5)
 let fell = 0
 while (!A.opsDeath(run)) fell++
 assert.strictEqual(fell, 5)
+
+// ---------- the kinds the chapters added (their whole runs are in test_story.js) ----------
+const one = (step, n) => {
+  A.OPS.trial = { era: 1, solari: 10, rep: 1, ways: { only: [step] }, win: { aim: {}, pool: {} }, lose: { aim: {}, pool: {} } }
+  return A.opsStart('trial', 'only', n || 1, 'standard', 9)
+}
+// search: only the true marks count, an empty one is told apart
+run = one(A.opsStep('s', 'search', 'x', [], 5, { caches: 5, need: 2 }))
+assert.deepStrictEqual([4, 1, 1, 0].map(i => A.opsUse(run, i, 'minecraft:air', false)), ['empty', 'ok', 'done', 'ok'])
+assert(A.opsDone(run, {}))
+// carry: one load each, back in its place when the bearer falls
+run = one(A.opsStep('c', 'carry', 'x', [], 5, { from: 'y', loads: 2 }))
+assert.deepStrictEqual([[0, 'a'], [1, 'a'], [0, 'b'], [1, 'b'], [2, 'c']].map(l => A.opsPick(run, l[0], l[1])), ['ok', 'full', 'done', 'ok', 'no'])
+assert(A.opsDrop(run, 'b') && !A.opsDrop(run, 'b'))
+assert(A.opsBring(run, 'a') && !A.opsBring(run, 'a'))
+assert.strictEqual(A.opsPick(run, 1, 'a'), 'ok')
+assert(!A.opsDone(run, {}))
+A.opsBring(run, 'a')
+assert(A.opsDone(run, {}))
+assert(A.opsLoads(one(A.opsStep('c', 'carry', 'x', [], 5, { loads: 4 }), 8)) == 8)
+// hold: the clock waits while soldiers are inside, an empty place is lost after a while, never before it was taken
+run = one(A.opsStep('h', 'hold', 'x', [], 5, { sec: 90, waves: 3, grip: 60 }))
+assert(A.opsHold(run, 500, false, false) && run.grip == 0)
+assert(A.opsWaveDue(run))
+run.wave = 1
+assert(A.opsHold(run, 29, true, false) && !A.opsWaveDue(run))
+A.opsHold(run, 50, true, true)
+assert.strictEqual(run.held, 29)
+A.opsHold(run, 1, true, false)
+assert(A.opsWaveDue(run))
+assert(A.opsHold(run, 59, false, false) && !A.opsHold(run, 1, false, false))
+run.grip = 50
+A.opsHold(run, 60, true, false)
+assert(run.grip == 0 && A.opsDone(run, {}))
+// calm: with the item only, and lost when more than a third are killed
+run = one(A.opsStep('m', 'calm', 'x', [], 5, { item: 'minecraft:bread' }))
+run.spawned = 6
+assert.deepStrictEqual(['minecraft:dirt', 'minecraft:bread'].map(i => A.opsCalm(run, i)), ['item', 'ok'])
+run.dead = 2
+assert(!A.opsCalmLost(run))
+run.calm = 4
+assert(A.opsDone(run, {}) && A.opsCalm(run, 'minecraft:bread') == 'no')
+run.dead = 3
+assert(A.opsCalmLost(run) && !A.opsDone(run, {}))
+// limit: seconds of play, none by default
+run = one(A.opsStep('g', 'go', 'x', [], 5, { limit: 2 }))
+A.opsClock(run, 90, ['a'])
+assert.strictEqual(A.opsLeft(run), 30)
+assert.strictEqual(A.opsLeft(one(A.opsStep('g', 'go', 'x', [], 5))), -1)
+delete A.OPS.trial
 
 // war: inside the limits
 const st = { aim: { atreides: 99, harkonnen: 1, corrino: 0, fremen: 0 }, pool: { harkonnen: 1, atreides: 0, fremen: 0 } }

@@ -3,9 +3,10 @@ const fs = require('fs'), vm = require('vm'), path = require('path'), assert = r
 
 const root = path.join(__dirname, '..', 'server', 'kubejs')
 const src = name => fs.readFileSync(path.join(root, 'server_scripts', name), 'utf8')
+const stories = fs.readdirSync(path.join(root, 'server_scripts')).filter(f => /^dune_story_.*\.js$/.test(f)).sort()
 const ctx = vm.createContext({ Math, Object, JSON })
-vm.runInContext(['dune_war_engine.js', 'dune_front_engine.js', 'dune_eras_engine.js', 'dune_ops_engine.js', 'dune_story_c1.js'].map(src).join('\n') +
-  '\n;Object.assign(this, { ERAS, CHAPTERS, LEGACIES, OPS, ERA_VOTE_HOURS, erasNew, erasState, eraOf, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraLeft, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway, eraLegacies, opsEstimate, eraOwed, eraKeep, frontRecent })', ctx)
+vm.runInContext(['dune_war_engine.js', 'dune_front_engine.js', 'dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories).map(src).join('\n') +
+  '\n;Object.assign(this, { ERAS, CHAPTERS, LEGACIES, OPS, OPS_PLACES, opsEstimate, ERA_VOTE_HOURS, erasNew, erasState, eraOf, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraLeft, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway, eraLegacies, opsEstimate, eraOwed, eraKeep, frontRecent })', ctx)
 const { ERAS, CHAPTERS, LEGACIES, OPS, ERA_VOTE_HOURS, erasNew, erasState, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraLeft, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway, eraOwed, eraKeep, frontRecent } = ctx
 
 let count = 0
@@ -218,22 +219,40 @@ test('data: hinges have two options, milestones have ways, only the first era ha
   })
 })
 
-test('chapter C1: its operations exist, each step fits one evening, about four hours in all', () => {
-  const c1 = CHAPTERS.filter(c => c.id == 'c1')[0]
-  let total = 0
-  c1.parts.forEach(id => {
-    assert.ok(OPS[id], id)
-    const ways = Object.keys(OPS[id].ways)
-    assert.strictEqual(ways.length, 2)
-    ways.forEach(w => {
-      const min = ctx.opsEstimate(id, w)
-      assert.ok(min >= 60 && min <= 90, id + ' ' + w + ' ' + min)
-      ;['builder', 'explorer', 'fighter', 'colony'].forEach(r => assert.ok(OPS[id].ways[w].some(s => s.roles.indexOf(r) >= 0), id + ' ' + w + ' ' + r))
+test('chapters: their operations exist, each fits one evening, C1 is about four hours in all', () => {
+  const seen = {}
+  CHAPTERS.forEach(c => {
+    let total = 0
+    assert.ok(ERAS.some(e => e.n == c.era) && (!c.after || CHAPTERS.some(x => x.id == c.after && x.era <= c.era)), c.id)
+    c.parts.forEach(id => {
+      assert.ok(OPS[id] && !seen[id], id)
+      seen[id] = true
+      const ways = Object.keys(OPS[id].ways)
+      assert.strictEqual(ways.length, 2)
+      ways.forEach(w => {
+        const min = ctx.opsEstimate(id, w)
+        assert.ok(min >= 60 && min <= 90, id + ' ' + w + ' ' + min)
+        ;['builder', 'explorer', 'fighter', 'colony'].forEach(r => assert.ok(OPS[id].ways[w].some(s => s.roles.indexOf(r) >= 0), id + ' ' + w + ' ' + r))
+        assert.ok(OPS[id].ways[w].some(s => c.voices[id][s.id]), id + ' ' + w + ': nobody speaks')
+      })
+      total += ctx.opsEstimate(id, ways[0])
+      Object.keys(c.voices[id]).forEach(step => assert.ok(ways.some(w => OPS[id].ways[w].some(s => s.id == step)), id + ' voice ' + step))
+      Object.keys(OPS[id].deeds || {}).forEach(w => assert.ok(OPS[id].ways[w] && ERAS[c.era - 1].hinges.some(h => (h.deed || []).some(d => d[0] == OPS[id].deeds[w])), id + ' deed ' + w))
     })
-    total += ctx.opsEstimate(id, ways[0])
-    Object.keys(c1.voices[id]).forEach(step => assert.ok(ways.some(w => OPS[id].ways[w].some(s => s.id == step)), id + ' voice ' + step))
+    if (c.id == 'c1') assert.ok(total >= 210 && total <= 270, 'total ' + total)
+    console.log('  ' + c.id + ': ' + total + ' min estimated')
   })
-  assert.ok(total >= 210 && total <= 270, 'total ' + total)
+})
+
+test('a chapter waits for its age and for the one before, a free one gives its operations in any order', () => {
+  const st = erasNew(), done = {}
+  assert.ok(!eraGate(st, 'c2_south', done))
+  ;['c1_house', 'c1_harvester', 'c1_officer'].forEach(x => { done[x] = true })
+  assert.ok(eraGate(st, 'c2_south', done) && !eraGate(st, 'c2_spice', done))
+  CHAPTERS.forEach(c => c.parts.forEach((id, i) => {
+    if (c.free) assert.ok(eraGate({ era: c.era }, id, done), id)
+    if (c.era > 1) assert.ok(!eraGate(st, id, done), id)
+  }))
 })
 
 test('texts: every key of the eras, the council and the chapter is in the 11 languages, without a date', () => {
@@ -262,7 +281,7 @@ test('texts: every key of the eras, the council and the chapter is in the 11 lan
   fs.readdirSync(dir).forEach(file => {
     const lang = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'))
     keys.forEach(k => assert.ok(lang[k], file + ' misses ' + k))
-    Object.keys(lang).filter(k => k.indexOf('dune.era.') == 0 || k.indexOf('dune.op.c1') == 0)
+    Object.keys(lang).filter(k => k.indexOf('dune.era.') == 0 || /^dune\.op\.[cd]\d/.test(k))
       .forEach(k => assert.ok(!/10[0-9]{3}|13[0-9]{3}/.test(lang[k]) || k == 'dune.era.year', file + ' date in ' + k))
   })
   assert.strictEqual(fs.readdirSync(dir).length, 11)
@@ -298,7 +317,7 @@ test('the chronicle keeps facts, never a plan nor a factory order, and reads wit
 test('every place of the chapter exists for both ways, and every soldier is a known troop', () => {
   const code = src('dune_ops.js'), at = code.indexOf('function opsPlaces(')
   const spot = () => ({ x: 9, z: 9 })
-  const box = vm.createContext({ Math, Array, OPS_ARRAKIS: 'a', OPS_GIEDI: 'g', DV_PLANETS: { giedi: { x: 0, z: 0 } }, opsFind: () => null, opsAround: spot, opsSteps: run => OPS[run.id].ways[run.way] })
+  const box = vm.createContext({ Math, Array, OPS_ARRAKIS: 'a', OPS_GIEDI: 'g', OPS_PLACES: ctx.OPS_PLACES, DV_PLANETS: { arrakis: { x: 0, z: 0 }, giedi: { x: 0, z: 0 }, kaitain: { x: 0, z: 0 }, enfeil: { x: 0, z: 0 } }, opsFind: () => null, opsAround: spot, opsSteps: run => OPS[run.id].ways[run.way] })
   vm.runInContext(code.slice(at, code.indexOf('\n}', at) + 2), box)
   const troops = fs.readdirSync(path.join(__dirname, '..', 'mods-src', 'dune-creatures'), { recursive: true }).filter(f => /Troop\.java$/.test(f))[0]
   const java = fs.readFileSync(path.join(__dirname, '..', 'mods-src', 'dune-creatures', troops), 'utf8')

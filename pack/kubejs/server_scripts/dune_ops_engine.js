@@ -3,12 +3,26 @@
 // An operation is data: ways (the choice of approach), and for each way a list of steps.
 
 // Step kinds: give (hand real items in), go (reach a place), clear (beat the soldiers of a place),
-// use (act on each cache with an item in hand), build (place blocks), escort (bring the wounded to the post).
+// use (act on each cache with an item in hand), build (place blocks), escort (bring people from `from` to the place),
+// hold (stay in a place against waves: nobody there for `grip` seconds loses it), carry (loads from `from` to the place,
+// one each at a time), search (find the `need` true marks among `caches`), calm (win angry men over with an item, not a blade).
+// limit: minutes of play the step may take before the operation is lost.
 // min: estimated minutes for a quick group of four (docs/BOOKS_COVERAGE.md, 9.2), compared with the real times.
 const OPS_ROLES = ['builder', 'explorer', 'fighter', 'colony']
 const OPS_BREAD = 'minecraft:bread', OPS_WATER = 'legendarysurvivaloverhaul:purified_water_bottle'
 const OPS_IRON = 'create:iron_sheet', OPS_COPPER = 'create:copper_sheet', OPS_WIRE = 'minecraft:redstone'
 const OPS_SOLARI = 'dune:solari', OPS_WOOL = 'minecraft:white_wool', OPS_CHARGE = 'dune:front_charge'
+
+// Places that are data: planet (key of DV_PLANETS), find (a structure, by its tag) or a point near..far blocks
+// from another place (the post, or the arrival point of the planet). A chapter adds its own (Object.assign).
+// The older ones are written in opsPlaces, dune_ops.js.
+const OPS_PLACES = {
+  rocks: { planet: 'arrakis', near: 250, far: 350, rock: true },
+  south: { planet: 'arrakis', from: 'sietch', near: 380, far: 520, rock: true },
+  crawler: { planet: 'arrakis', find: 'harvester_harkonnen' },
+  band: { planet: 'arrakis', find: 'harvester_smugglers' },
+  fort: { planet: 'arrakis', find: 'harkonnen_fort' }
+}
 
 const opsStep = (id, kind, place, roles, min, more) => Object.assign({ id: id, kind: kind, place: place, roles: roles, min: min }, more || {})
 
@@ -107,6 +121,13 @@ function opsFresh(run) {
   run.used = []
   run.built = []
   run.spawned = 0
+  run.ambushed = false
+  run.held = 0 // hold: seconds held, waves sent, seconds left empty
+  run.wave = 0
+  run.grip = 0
+  run.carry = {} // carry: load in the arms of each player, loads brought
+  run.brought = 0
+  run.calm = 0
   run.cur = { sec: 0, players: {} }
 }
 
@@ -162,13 +183,66 @@ function opsGive(run, item, count) {
 // ----- use -----
 function opsUse(run, cache, item, sneaking) {
   let step = opsNow(run)
-  if (step.kind != 'use' || cache < 0 || cache >= step.caches) return 'no'
+  if ((step.kind != 'use' && step.kind != 'search') || cache < 0 || cache >= step.caches) return 'no'
   if (run.used.indexOf(cache) >= 0) return 'done'
-  if (item != step.item) return 'item'
+  if (step.item && item != step.item) return 'item'
   if (step.sneak && !sneaking) return 'sneak'
   run.used.push(cache)
+  return step.kind == 'search' && cache >= step.need ? 'empty' : 'ok'
+}
+// search: the first `need` marks are the true ones (their spots are drawn at random)
+const opsFound = run => run.used.filter(i => i < opsNow(run).need).length
+
+// ----- carry -----
+const opsLoads = run => Math.ceil(opsNow(run).loads * opsRow(run.n)[1])
+function opsPick(run, load, name) {
+  if (opsNow(run).kind != 'carry' || load < 0 || load >= opsLoads(run)) return 'no'
+  if (run.used.indexOf(load) >= 0) return 'done'
+  if (run.carry[name] !== undefined) return 'full'
+  run.used.push(load)
+  run.carry[name] = load
   return 'ok'
 }
+// The bearer fell or left: the load is back where it was
+function opsDrop(run, name) {
+  if (!run.carry || run.carry[name] === undefined) return false
+  run.used.splice(run.used.indexOf(run.carry[name]), 1)
+  delete run.carry[name]
+  return true
+}
+function opsBring(run, name) {
+  if (!run.carry || run.carry[name] === undefined) return false
+  delete run.carry[name]
+  run.brought++
+  return true
+}
+
+// ----- hold -----
+const OPS_GRIP = 240
+const opsGrip = step => step.grip || OPS_GRIP
+// The clock stands still while soldiers are in the place, and runs against the group when nobody is there.
+function opsHold(run, sec, there, foes) {
+  if (there) {
+    run.grip = Math.max(0, run.grip - sec)
+    if (!foes) run.held += sec
+  } else if (run.held > 0) run.grip += sec
+  return run.grip < opsGrip(opsNow(run))
+}
+const opsWaveDue = run => run.wave < opsNow(run).waves && run.held >= run.wave * opsNow(run).sec / opsNow(run).waves
+
+// ----- calm -----
+function opsCalm(run, item) {
+  let step = opsNow(run)
+  if (step.kind != 'calm' || run.calm + run.dead >= run.spawned) return 'no'
+  if (item != step.item) return 'item'
+  run.calm++
+  return 'ok'
+}
+// more than a third of them killed: nobody listens any more
+const opsCalmLost = run => opsNow(run).kind == 'calm' && run.dead * 3 > run.spawned
+
+// ----- limit -----
+const opsLeft = run => opsNow(run).limit ? Math.max(0, opsNow(run).limit * 60 - run.cur.sec) : -1
 
 // ----- build -----
 function opsBuild(run, block, spot) {
@@ -205,6 +279,10 @@ function opsDone(run, facts) {
   if (step.kind == 'use') return run.used.length >= step.caches
   if (step.kind == 'build') return run.built.length >= step.count
   if (step.kind == 'escort') return !!facts.there && facts.arrived >= opsWoundedNeed(step)
+  if (step.kind == 'hold') return run.held >= step.sec
+  if (step.kind == 'carry') return run.brought >= opsLoads(run)
+  if (step.kind == 'search') return opsFound(run) >= step.need
+  if (step.kind == 'calm') return run.spawned > 0 && run.calm + run.dead >= run.spawned && !opsCalmLost(run)
   return false
 }
 
