@@ -3,7 +3,6 @@ const GUIDE_BOOK = () => Item.of('patchouli:guide_book', '[patchouli:book="dune:
 function showGuide(p) {
   p.tell(TR('welcome.header').color('gold'))
   p.tell(TR('welcome.guide').color('yellow'))
-  p.tell(TR('welcome.oath').color('gold'))
   p.tell(TR('bug.hint').color('gray'))
 }
 
@@ -96,14 +95,21 @@ const noPatrolNearLanding = e => {
   'dune_creatures:sardaukar', 'dune_creatures:war_hound', 'dune_creatures:scorpion')
   .forEach(t => EntityEvents.checkSpawn(t, noPatrolNearLanding))
 
-// ---------- Waiting for the oath ----------
-// Near the wreck, a player without a House cannot be hurt, for as long as reading takes:
+// ---------- The oath ----------
+// A player without a House chooses it on a full screen (mods-src/dune-ui), which gives the oath.
+// Near the wreck, before the choice, and anywhere until the ship leaves, the player cannot be hurt:
 // no damage, no heat, no thirst, no worm (callWorm and sandRhythm ask awaitingOath).
+const OathScreens = Java.loadClass('fr.dune.ui.Oaths')
 const WAIT_RADIUS = 24
-const WAIT_PROPOSE = 12000 // ticks near the wreck before a House is suggested; nothing is chosen for the player
-const waitState = {} // uuid -> { ticks, safe, proposed }
+function undecided(p) {
+  return !p.isCreative() && !p.isSpectator() && getFaction(p) == '' && String(p.level.dimension) === 'dune:arrakis'
+}
 function awaitingOath(p) {
-  if (p.isCreative() || p.isSpectator() || getFaction(p) != '' || String(p.level.dimension) !== 'dune:arrakis') return false
+  if (p.isCreative() || p.isSpectator() || String(p.level.dimension) !== 'dune:arrakis') return false
+  if (getFaction(p) != '') {
+    return p.persistentData.getBoolean('dune_site_wait')
+      || homePlanet(p) !== '' && !p.persistentData.getBoolean('dune_prologue_there')
+  }
   const o = duneOrigin(p.server)
   const dx = p.x - o.x, dz = p.z - o.z
   return dx * dx + dz * dz < WAIT_RADIUS * WAIT_RADIUS
@@ -111,25 +117,14 @@ function awaitingOath(p) {
 ServerEvents.tick(e => {
   if (e.server.tickCount % 40 != 7) return
   e.server.players.forEach(p => {
-    const k = String(p.uuid)
     if (!p.isAlive()) return
-    if (!awaitingOath(p)) {
-      let old = waitState[k]
-      if (old && old.safe) {
-        old.safe = false
-        if (getFaction(p) == '') p.tell(TR('wait.left').color('red'))
-      }
-      return
-    }
-    const st = waitState[k] || (waitState[k] = { ticks: 0, safe: false, proposed: false })
-    if (!st.safe) { st.safe = true; p.tell(TR('wait.safe').color('green')) }
+    if (undecided(p)) OathScreens.ask(p) // sent once per connection
+    if (!awaitingOath(p)) return
     // A little longer than the interval: the protection ends soon after walking away
     p.potionEffects.add('minecraft:resistance', 100, 4, true, false)
     p.potionEffects.add('minecraft:fire_resistance', 100, 0, true, false)
     p.potionEffects.add('legendarysurvivaloverhaul:temperature_immunity', 100, 0, true, false)
     hydrate(p, 20)
-    st.ticks += 40
-    if (st.ticks >= WAIT_PROPOSE && !st.proposed) { st.proposed = true; p.tell(TR('wait.propose').color('yellow')) }
   })
 })
 // The first quests start with the oath, however long the reading took

@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Dopo lo schianto, il capitolo $(l)Il Giuramento$() del libro delle missioni ti fa scegliere da che parte stare. La scelta è definitiva: un secondo giuramento viene rifiutato.$(br2)La tua squadra condivide i progressi: mettetevi d'accordo prima di giurare."
+   "text": "Al tuo primo arrivo, una schermata mostra le sei potenze, il loro pianeta, la difficoltà e l'obiettivo: è lì che scegli da che parte stare. La scelta è definitiva: un secondo giuramento viene rifiutato.$(br2)Ognuno giura per sé, ma la squadra condivide i progressi: mettetevi d'accordo prima.$(br2)I messaggi appaiono a destra dello schermo; il tasto $(l)Z$() apre il diario, che li conserva tutti."
   },
   {
    "type": "patchouli:text",
