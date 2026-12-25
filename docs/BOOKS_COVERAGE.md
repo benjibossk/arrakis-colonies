@@ -261,7 +261,7 @@ Hours are unique story for a group of four (E). Sites, enemies and prices are ne
 | C2 | The years of the desert | Era 1, before the last battle | FH | 5 | medium |
 | C3 | Four memories | From the Water of Life on | BH/KJA | 13 | medium each |
 | C4 | The hidden face | Era 2 | FH | 6 | medium |
-| C5 | The lion's prison | Era 3 | FH | 6 | medium |
+| C5 | The lion's prison | Era 3 | FH | 6 (built: 1 to 2.5, LIVING_STORY 6.5) | medium |
 | C6 | The last desert and the makers of Ix | Era 4 | FH | 10 | large |
 | C7 | Gammu | Era 5 | FH | 8 | medium |
 | C8 | Buzzell and Junction | Era 6 | FH | 7 | medium |

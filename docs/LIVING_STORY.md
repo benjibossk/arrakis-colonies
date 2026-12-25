@@ -470,7 +470,7 @@ These facts were checked on 2026-12-25, with three offline exports of the Dune w
 | --- | --- | --- | --- | --- |
 | 1 | Chronicle, two hinges, vote | `dune_acts.js`, `dune_war.js`, great battle | S | 2-3 h |
 | 2 | Conspiracy chain, ghola, fronts off Arrakis | `dune_jihad.js`, `dune_enfeil.js`, `dune_tleilax.js`, `dune_atomics.js` | M | 10-12 h |
-| 3 | Green against desert, civil war, Jacurutu site, Salusa, Alia | `dune_green.js`, `dune_sietch.js`, `dune_schools.js`, `laza_tiger` | M | 10-12 h |
+| 3 | Green against desert, civil war, Jacurutu site, Salusa, Alia | `dune_green.js`, `dune_sietch.js`, `dune_schools.js`, `laza_tiger` | M | Planned 10-12 h, built 1.1-2.5 h (6.5) |
 | 4 | Quota economy, Fish Speakers, Leto as an event more than a fight | `dune_choam.js`, `dune_imperium.js` | L | 10 h |
 | 5 | Honored Matres, Gammu, last stand on Rakis | front, `dune_prana.js`, `dune_lift.js`, Giedi Prime | L | 10 h |
 | 6 | Make a desert, carry worms, Junction | `dune_green.js` reversed, `dune_lift.js`, great battle | L | 8-10 h |
@@ -505,6 +505,34 @@ After any era the group may also choose **a new cycle**: back to era 1 with othe
 - Fremen soldiers met in a mission cost no reputation with the Fremen when they fall: the mission asked for it.
 - Mission enemies share the soldier limit (`dune_front_soldiers`, 120 by default) with the front, battles, convoys and outposts. At least four come with each arrival, so a full battle never blocks a mission. They stand on the same side as front and raid enemies, and do not fight them.
 - A new cycle pays what was given to an open front, keeps its numbering, and forgets the days of the old war (front, CHOAM law).
+
+### 6.5 Era 3 as built (batch 7, first part)
+
+One data file, `dune_story_c5.js`, and small hooks in `dune_eras_engine.js`, `dune_eras.js`, `dune_green.js` and `dune_survival.js`. Not played in the game yet: the rules and every mission run on a false world only (`test_era3.js`, `test_story.js`).
+
+| Chapter | Missions, two ways each | When |
+| --- | --- | --- |
+| C5 | The two cloaks (hunt the tigers, or go to the prison that trained them); Jacurutu (guest or raid); the qanats (mend or break); Tabr (leave, or keep the peace) | In this order |
+| C5, she falls | The steps of the temple (storm it, or enter with the crowd) | Tabr was left |
+| C5, she is saved | The trial (a watch in the temple, or a walk in the desert). Our own branch, and its text says so | The peace of Tabr was kept |
+| D3 | The pupil of Salusa; the Preacher in the square | Free, any order |
+
+- **Two choices that last.** The qanats settle the desert: mended, a green region loses 1 water a day whatever its stage; broken, it loses 1 more, and the spice blows one stage closer. Tabr settles Alia: her answer opens one end and closes the other, and moves the war (Fremen or Atreides). The first win decides; a mission played again changes nothing.
+- **Never stuck.** The end needs one of the two last chapters or the great battle of Arrakeen. A choice made by no mission is asked by the council. Each mission of the main story has a way that stays on Arrakis. A new cycle keeps the old desert until the choice is made again.
+- **After era 3** there is no era 4 yet: the council offers to stay or to start a new cycle, as era 2 did before.
+- **Changed from the plan.** `laza_tiger` takes no orders, so it is only hunted or met on the road of an escort. The civil war is told by the missions, not by a new front. No raid on the qanats runs outside the mission.
+
+**Hours (calculated, not measured).** Same method as `d1b` and `d2b`: distances, counts and fights of each step, low for a player who knows the way and has the goods, probable for a first game.
+
+| What | Low | Probable |
+| --- | --- | --- |
+| The main story alone, 5 missions, one way each | 0.8 h | 1.8 h |
+| With the two free missions, 7 in all | 1.1 h | 2.5 h |
+| Both ways of all 8 missions, which takes two cycles | 2.6 h | 5.7 h |
+
+The 10 to 12 h of the table in 6.2 are **not** reached. That figure was a guess at one hour a mission; counted, a mission lasts 6 to 28 minutes. The fields to water, the great battle and the factory add time, but they were already counted elsewhere and are not added here.
+
+**Left for later:** D5, the last two of D7, the memories of Salusa and Selim, the timed evening. **Would deserve something new:** models and voices for Ghanima, the Preacher, Farad'n, Tyekanik, Namri and Javid (they speak by text only); a site for Jacurutu (today `fremen_ruins`); a qanat to see in a village; a fight of its own for the trainer of the tigers.
 
 ## 7. One long loop per profile
 
@@ -572,7 +600,7 @@ These hours are only worth it if battles stay different from each other. If the 
 | 5 | Plan fragments, trade routes, six champions | M | Explorers and fighters |
 | 6 | Chronicle, votes, legacy, eras 1 and 2 | M | Long game |
 | 6b | Chapters C1, C2 and C4, new cycle, card of the evening; operations D1, D2 and part of D7 | L | Mostly existing systems; opens the endless game early |
-| 7 | Era 3 with chapter C5, D5 and two memories. **Then play and measure the quick group**, to correct what follows. Then eras 4, 5, 6 with C6 to C9, D3, D4 and D8 to D10, released one at a time | M, then L each | High cost per hour |
+| 7 | Era 3 with chapter C5 (**built, see 6.5**), D5 and two memories (not built). **Then play and measure the quick group**, to correct what follows. Then eras 4, 5, 6 with C6 to C9, D3, D4 and D8 to D10, released one at a time | M, then L each | High cost per hour |
 | 8 | The Scattering: expeditions drawn from lists | L | Needs the shared world built for era 4 |
 
 **Why not the leaders first.** They were the first idea and are cheaper to code. But most plans of 5.5 need something in the world that players can answer, and the front is that thing. In batch 1 the House's speaker already announces the operation.
