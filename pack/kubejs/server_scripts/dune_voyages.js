@@ -350,6 +350,7 @@ function dvMenu(server, p) {
       dvButton('voyage.menu.pay_solari', 'green', `/dune_voyage board ${k} solari`, P.solari), '  ',
       dvButton('voyage.menu.pay_spice', 'gold', `/dune_voyage board ${k} spice`, P.spice)])
   })
+  if (open) hlMenuLine(server, p)   // dune_heighliner.js
   if (here !== 'arrakis' && !dvCanPay(p, 'arrakis', 'solari') && !dvCanPay(p, 'arrakis', 'spice')) {
     dvTellraw(server, p, [dvButton('voyage.menu.emergency', 'aqua', '/dune_voyage rescue')])
   }
@@ -429,7 +430,7 @@ function dvDepart(server, id, key, cur, from) {
   const price = DV_PLANETS[key][cur]
   dvTake(p, DV_MONEY[cur], price)
   p.tell(TR('voyage.paid', price, TR('voyage.money.' + cur)).color('gray'))
-  dvSend(server, p, key)
+  if (!hlBoard(server, p, key)) dvSend(server, p, key)   // dune_heighliner.js
 }
 
 function dvTickBoarding(server) {

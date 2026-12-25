@@ -114,3 +114,11 @@ work with one player on a small balloon. Before building anything large, on a co
   game kicks pilots and passengers.
 - Operators: `/dune_voyage <planet> [player]` (free, instant), `/dune_voyage port <planet>`,
   `/dune_voyage port <planet> here` (rebuild the spaceport around you).
+
+## The hold of the Heighliner
+
+- Off by default. The Guild menu has a toggle; with it on, a paid passage (not the free way home, not the rescue) goes through the hold for 90 seconds.
+- The hold is the void dimension `dune:heighliner`, one bay per destination, placed once from `block_heighliner.nbt`.
+- Truce: no damage, no building, no containers; striking someone costs 20 Solari (once per crossing).
+- `/dune_heighliner leave` disembarks at once. A disconnection or a restart resumes the crossing.
+- Operators: `/dune_heighliner go <planet>`, `left <seconds>`, `build <planet>`.
