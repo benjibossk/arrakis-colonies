@@ -257,6 +257,13 @@ def main():
         for i, _, val in needs:
             rule(bought[i] * v['buy_min'] > 0.8 * pay * val / full, 'front, %d players: %s bought and handed in brings solari' % (n, i))
 
+    lead = JS('dune_leaders_engine')
+    goods = re.findall(r"\['(create:\w+)', \d+, ([\d.]+)\]", lead.split('LEAD_GOODS = ')[1].split('\n')[0])
+    rule(len(goods) == 3, 'leaders: factory goods not found in the code')
+    for i, unit in goods:
+        cost = spice({'create:iron_sheet': 'minecraft:iron_ingot', 'create:copper_sheet': 'minecraft:copper_ingot'}.get(i, i)) * v['buy_min']
+        rule(float(unit) * 1.25 < cost, 'leaders: a factory order pays more than the caravans sell ' + i + ' for: endless solari')
+
     print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
     return 1 if bad and '--check' in sys.argv else 0
 
