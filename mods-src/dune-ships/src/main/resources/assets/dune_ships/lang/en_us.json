@@ -38,6 +38,7 @@
  "ship.dune_ships.escape_pod": "Escape Pod",
  "ship.dune_ships.worm_tractor": "Worm Catcher",
  "ship.dune_ships.irulan_ship": "Princess Irulan’s Ship",
+ "ship.dune_ships.sisterhood_ship": "Ship of the Sisterhood",
  "ship.dune_ships.manta": "Manta Ornithopter",
  "tooltip.dune_ships.house": "Crafted only by those sworn to: %s",
  "message.dune_ships.oath": "This kit needs an oath: %s",

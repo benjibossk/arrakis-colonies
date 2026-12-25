@@ -27,7 +27,7 @@ Output: `mods-src/dune-pillards/src/main/resources/assets/dune_pillards/relief/*
 1. Board of the House and of the role (costume from front, back, side; headgear; weapon).
 2. Two or three colours from the House palette. One strong shape per role that reads at 20 blocks: cape, collar, pack, helmet, apron.
 3. Add the outfit to the generator, reusing the parts of the same House. Real volume (boxes standing off the body), not paint on the skin.
-4. Heads: same cut and headgear for a given job; variants change hair shade, women's hair, a rare wrinkle or scar. No beard, crest, jewel, nor headgear in another colour.
+4. Heads: same cut and headgear for a given job; the 20 variants change the face (complexion, brow, eyes, nose, ears, jaw, mouth, natural mark), the Harkonnen skull, the Fremen folds and, on closed helmets, the wear only. An outfit never draws nose, ears or brow itself: they come from the layers. No beard, crest, jewel, nor headgear in another colour.
 5. Generate, then a sheet of men and women next to the House banner:
    `python -X utf8 tools/apercu_relief.py out.png <assets/dune_pillards> <assets/minecolonies> <house>=<prefix>,... <class>=<job>,... 28`
    Named NPCs: `python tools/pnj_dune.py <assets/dune_pillards> <assets/minecolonies> --preview out.png`.

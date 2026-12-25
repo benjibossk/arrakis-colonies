@@ -185,7 +185,7 @@ index=head("Arrakis Colonies - a Dune fan modpack for Minecraft","Found a colony
 <div class="status">
 <div class="panel atreides"><h3>In the pack</h3><ul><li>Six Houses, seven worlds, eight colony styles</li><li>Worms, ships and machines from our own mods</li><li>Tribute, House war, trade and duels</li><li>21 quest chapters and the late game</li><li>A carryall that lifts a harvester, four great schools, spice prices that follow the war</li></ul></div>
 <div class="panel corrino"><h3>In the pack, lightly tested</h3><ul><li>Checked by hand by one person, and with four simulated players</li><li>No session with two real players yet</li><li>Gamepad support never tried with a real gamepad</li><li>Enfeil and walking on moving ships: one player only</li><li>Carryall delivery to a far port: not tested</li></ul></div>
-<div class="panel fremen"><h3>In progress</h3><ul><li>Minimap and bottom bar</li><li>The approach of the worm</li><li>House ships</li><li>Raider heads</li><li>The voice of Farok</li></ul></div>
+<div class="panel fremen"><h3>In progress</h3><ul><li>A front line between the Houses, chiefs who lead them, large battles</li><li>House ships</li><li>Raider heads</li><li>The voice of Farok</li></ul></div>
 <div class="panel harkonnen"><h3>Not done</h3><ul><li>An approved CurseForge release: today the pack can only be built from source</li><li>Balanced quest costs and pace</li><li>Translations read by native speakers</li><li>Art by real artists</li></ul></div>
 </div></div></section>
 

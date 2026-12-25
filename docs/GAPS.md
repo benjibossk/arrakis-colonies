@@ -76,7 +76,7 @@ Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colo
 | 2 | More Giedi Prime content (foundries and outposts generate since #17; next: a city, quests there) | L07 Giedi Prime; L10 architecture | High | MAP |
 | 3 | Done: Carthag city (`dune:carthag`) and the Arrakis outposts (`harkonnen_outpost`) | L07 Carthag; ROADMAP Phase 3 and 4 | High | MAP |
 | 4 | Slip-tip knife as a usable item (the kindjal exists) | L04 weapons table | Medium | 3D, DEV |
-| 5 | Heads: at least 20 deterministic variants per family | ROADMAP Phase 6; user request | High | 2D |
+| 5 | Done: 20 heads per outfit and sex, raiders included (`tools/tetes_dune.py`); open: `sy_guard`, `sy_archer` and `sy_officer` still have one head | ROADMAP Phase 6; user request | High | 2D |
 | 7 | Harkonnen harvester as a drivable craft | L10 vehicles | Medium | 3D |
 | 8 | Voice lines | not in lore notes | Low | WRI |
 | 9 | Harkonnen colours settled (see contradictions) | L12 | High | WRI |
@@ -309,7 +309,7 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 | Quests per House | 6 House chapters plus the faction choice "The Oath" | Per story version (book / 1984 / 2021 / 2024) is unchecked in ROADMAP |
 | Translation | Quests, messages, items and guide book in 11 languages | Proofreading by native speakers | WRI |
 | Items out of universe | Audit done (`docs/MOD_AUDIT.md`), TaCZ removed, illagers redrawn, Nether and End closed | Norse raiders (#27) | DEV |
-| Sandworm | `mods-src/dune-worms` 1.0.0 (GeckoLib) | Tested in game: regular walk (6 s to reach rock, the worm loses you there), running zigzag, drum sand, thumper. Tested with our fork (2026-12-24): four sizes, own model, hook thrown and missed, standing ride with reins, sail, ride ended between rocks, charges and tooth. Not tested: shield on sand, frame rate with several giants | DEV |
+| Sandworm | `mods-src/dune-worms` 1.0.0 (GeckoLib) | Tested in game: regular walk (6 s to reach rock at the time, 40 s with a wake in sight since 2026-12-25, not tested in game; the worm loses you there), running zigzag, drum sand, thumper. Tested with our fork (2026-12-24): four sizes, own model, hook thrown and missed, standing ride with reins, sail, ride ended between rocks, charges and tooth. Not tested: shield on sand, frame rate with several giants | DEV |
 | Multiplayer | Two players online at the same time (2026-12-22): camps that call for reinforcements and pay every attacker, own oath and reputation, colony rights through the FTB team, shared house quests, claims, and a safe arrival (no husks within 64 blocks, 20 s of protection on respawn) | Groups of three or more players | DEV |
 
 ---

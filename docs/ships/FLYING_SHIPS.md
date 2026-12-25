@@ -22,6 +22,7 @@ A kit unfolds into the ship; a helm steers it. One JSON file per ship in
 | escape_pod | 9 x 5 x 21 | 316 | 244 | 10 | 45 | flown |
 | worm_tractor | 35 x 20 x 17 | 2405 | 2013 | 6 | 18 | flown |
 | irulan_ship | 15 x 14 x 47 | 2892 | 2335 | 16 | 30 | flown |
+| sisterhood_ship | 17 x 19 x 63 | 3751 | 3158 | 15 | 26 | flown |
 | manta | 41 x 11 x 52 | 2026 | 1661 | 14 | 30 | flown |
 
 - **Size limits**: a Sable plot is 128 x 128 chunks (2048 x 2048 blocks), and nothing in `dune_ships` caps a ship. No
@@ -48,6 +49,7 @@ counted as 0, so these are lower bounds.
 | worm_tractor | harvester | - | QHQ / UEU / BIB | 78 + 2 buggies |
 | harkonnen_transport | ornithopter | harkonnen | QFQ / OHO / BIB | 96 |
 | irulan_ship | guild | corrino | PFP / OHO / QIQ | 102 |
+| sisterhood_ship | guild | bene_gesserit | PFP / OHO / QIQ | 102 |
 | frigate_smugglers | guild | smugglers | HFH / OPO / QIQ | 123 |
 | frigate_atreides, _harkonnen, _corrino | guild | own House | HFH / OQO / QIQ | 147 |
 
@@ -59,7 +61,7 @@ spice alone and 9 minutes for five. The model does not read these recipes: the t
 (`dune_styles.js`); they now tell `HouseLock` too. The recipe type `dune_ships:house_kit` gives a result only to a sworn player
 at a crafting table, and says why when it refuses. Automatic crafters and colonists have no oath and get nothing. Only the
 crafting is reserved: a finished kit can be given, sold, stolen, and flown by anyone. The troop transport is open to all, as Sardaukar and
-Harkonnen both use it. The Bene Gesserit have no ship of their own.
+Harkonnen both use it.
 
 ## Carrying the harvester with the carryall (idea, no code)
 

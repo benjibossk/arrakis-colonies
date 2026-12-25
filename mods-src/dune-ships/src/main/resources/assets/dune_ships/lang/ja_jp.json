@@ -38,6 +38,7 @@
  "ship.dune_ships.escape_pod": "脱出ポッド",
  "ship.dune_ships.worm_tractor": "ワーム捕獲船",
  "ship.dune_ships.irulan_ship": "イルーラン姫の船",
+ "ship.dune_ships.sisterhood_ship": "教団の船",
  "ship.dune_ships.manta": "マンタ・オーニソプター",
  "tooltip.dune_ships.house": "製作できるのは誓いを立てた者のみ：%s",
  "message.dune_ships.oath": "このキットには誓いが必要：%s",

@@ -80,6 +80,9 @@ is a war won, 14 hours of play or more with four players: no farm shortens that 
 
 ## What to measure during the evening
 
+The time of each quest is kept by FTB Quests: after the evening, run `python tools/evening_report.py <world folder>`
+(`--csv` for a spreadsheet). Spice and solari are still written down by hand.
+
 Write down the time, the spice and the solari of each player at the end of each chapter, then change one number at a time.
 
 | Measure | Expected | If not | Number to change |

@@ -16,7 +16,9 @@ The House banners are the first reference: `docs/curseforge/img/house_{at,co,ct,
 - Same body build for everyone: layered boxes over a plain skin, few colours, no fine detail.
 - Two or three colours per House, taken from the palette `P` in `tools/habitants_dune.py`.
 - One outfit, one haircut and one headgear per job. The job must be readable from afar.
-- Variants stay discreet: natural hair shades, women's hairstyles, a rare scar or wrinkles.
+- 20 heads per outfit and sex, chosen by the entity UUID, raiders included. Two people of one House differ by the face itself: complexion, brow, eyes, nose, ears, jaw, mouth, then a natural mark (scar, burn, wrinkles, moles, stubble). Hair keeps natural shades.
+- Harkonnen stay bald and pale: the skull and the bony ridge vary instead of hair. Fremen keep turban, veil and blue eyes: the folds and the cloth colours of the House vary.
+- Closed helmets keep their shape: only wear varies (claw marks, replaced plate, field sign, side plate, radio, dust, one dead lens), in the colours of the uniform.
 - No beards, mohawks, jewels, tattoos or headgear in a colour outside the House palette.
 - Harkonnen are bald and pale. Fremen keep the turban and blue eyes. Bene Gesserit are
   veiled (sisters) or wear the gold-trimmed hood (Reverend Mother). Guards wear closed helmets.
@@ -30,7 +32,7 @@ The House banners are the first reference: `docs/curseforge/img/house_{at,co,ct,
 | `tools/habitants_dune.py` | House palettes, clothes and bodies per job |
 | `tools/tenues_joueur.py` | Player armour cut out of the NPC outfits, called by `habitants_dune.py`; `--check`, `--preview` |
 | `tools/tenue_distille.py` | Bare stillsuit of the player (`dunemm:stillsuit_*`), with its own preview boards |
-| `tools/tetes_dune.py` | Heads: cuts, headgear, variants (`NV` must equal `DunePillards.NB_TETES`) |
+| `tools/tetes_dune.py` | Heads: cuts, headgear, variants (`NV` must equal `DunePillards.NB_TETES`). Writes the layers and `relief/_tetes.json` (outfit -> set of heads -> sex -> layers), read by `CouchesTete.java` |
 | `tools/pnj_dune.py` | Named NPCs (CHOAM factor, Guild agent, officers...): one unique outfit each, own palettes |
 | `tools/synoche_dune.py` | Army of Enfeil (House Synoche): foot soldier, marksman, officer, tower guard. Not summoned yet, see `docs/ENFEIL.md` |
 | `tools/apercu_relief.py` | Contact sheet without starting the game |

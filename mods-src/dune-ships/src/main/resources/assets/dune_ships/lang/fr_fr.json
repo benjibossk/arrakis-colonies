@@ -38,6 +38,7 @@
  "ship.dune_ships.escape_pod": "Capsule de secours",
  "ship.dune_ships.worm_tractor": "Attrape-ver",
  "ship.dune_ships.irulan_ship": "Vaisseau de la princesse Irulan",
+ "ship.dune_ships.sisterhood_ship": "Vaisseau de la Sororité",
  "ship.dune_ships.manta": "Ornithoptère Manta",
  "tooltip.dune_ships.house": "Fabriqué seulement par les assermentés : %s",
  "message.dune_ships.oath": "Ce kit demande un serment : %s",

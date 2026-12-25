@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
+import fr.dune.worms.wake.WormWakes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -71,6 +72,7 @@ public class WarningSpawnHelper {
 
     public static void spawnWorm(Player player) {
         if(player.level().isClientSide()) return;
+        if (player instanceof ServerPlayer caller && WormWakes.handled(caller)) return;
         WormChainEntity sandWorm = new WormChainEntity(ModEntities.WORM_CHAIN.get(), player.level());
         Vec3 sandWormSpawnPos = player.position().add(spawnPosOffset());
         int spawnChecks = 0;

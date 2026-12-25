@@ -1,7 +1,7 @@
 # NPC voices
 
-Spoken lines for the named NPCs (issue #178). The voices are AI-generated and provisional. The 27 dialogue lines are
-recorded in English and French (2026-12-24); other languages play the English voice and show their own text.
+Spoken lines for the named NPCs (issue #178). The voices are AI-generated and provisional. The 30 dialogue lines are
+recorded in English and French (2026-12-24, Farok 2026-12-25); other languages play the English voice and show their own text.
 
 ## In game
 
@@ -21,7 +21,7 @@ recorded in English and French (2026-12-24); other languages play the English vo
    voice for new lines. Never clone a voice, never imitate an actor, and reject any voice that sounds like someone
    from the films. The pilot used `eleven_v4` with a short direction tag, such as `[cold, final]`.
 3. `python tools/build_voices.py --dry-run` lists the lines: 12 pilot lines, 904 characters in English
-   (985 in French). `--batch all`: 27 lines, 2166 characters (2319). Do not use a model marked beta or alpha.
+   (985 in French). `--batch all`: 34 lines, 2631 characters (2852). Do not use a model marked beta or alpha.
 4. Save each take as `<id>.mp3` in one folder per language, outside the repository.
 5. `FFMPEG=... python tools/build_voices.py <folder>` (French: `--locale fr_fr`), then `git add server/kubejs`,
    `python tools/sync_pack_kubejs.py`, `packwiz refresh` in `pack/`.
@@ -37,6 +37,7 @@ recorded in English and French (2026-12-24); other languages play the English vo
 | planetologist | Maria - Manchester Literary Narrator |
 | sardaukar_bashar | Edward - British, Dark, Low |
 | reverend_mother | Beatrice - Mature, Gentle and Engaging |
+| farok | English: Arkadius - Old Storyteller; French: Zion Aquila - Deep, Aged & Warm |
 
 English comes first (the issue names no language); the French texts are ready. Lines that hold a value (price,
 destination, order) are not voiced: they cannot be recorded as they are.

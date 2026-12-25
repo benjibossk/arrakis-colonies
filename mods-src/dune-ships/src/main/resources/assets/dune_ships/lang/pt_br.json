@@ -38,6 +38,7 @@
  "ship.dune_ships.escape_pod": "Cápsula de fuga",
  "ship.dune_ships.worm_tractor": "Captor de vermes",
  "ship.dune_ships.irulan_ship": "Nave da princesa Irulan",
+ "ship.dune_ships.sisterhood_ship": "Nave da Irmandade",
  "ship.dune_ships.manta": "Ornitóptero Manta",
  "tooltip.dune_ships.house": "Fabricado apenas por quem jurou lealdade a: %s",
  "message.dune_ships.oath": "Este kit exige um juramento: %s",
