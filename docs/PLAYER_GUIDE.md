@@ -7,6 +7,7 @@ Short version of how a game goes. The quest book in the game says the same thing
 2. **Your home world.** Atreides go to Caladan, Harkonnen to Giedi Prime, Corrino to Kaitain, Bene Gesserit to Wallach IX. Meet your contact there, then take the free ship to Arrakis from the button in the chat. Fremen and smugglers start on Arrakis.
 3. **Water, shade, stillsuit.** The sun kills by day. Shelter against the rock, build a windtrap, then a stillsuit.
 4. **Settle on rock, not on sand.** Open sand belongs to the worm. Your MineColonies town takes the building style of your House.
+5. **Found a colony.** Five chests make a supply camp: use it on flat rock and pick the style of your House. The barrel of the camp holds a town hall, a build tool and the first supplies. The chapter *The First Colony* then goes from the first builder to a level 2 town, and ticks itself as the buildings go up.
 
 | House | Difficulty | You start with | You live with |
 | --- | --- | --- | --- |

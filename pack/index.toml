@@ -37,68 +37,72 @@ file = "config/ftbquests/quests/chapters/c02.snbt"
 hash = "c9bc22984851fe8510644f9687c05d5d66befc8329779d0e45fc0f63763ba2a0"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/c025.snbt"
+hash = "105a36e0b5ff1018e45247f4168647626f53c609cad77158410e3b44a99ed752"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/c03.snbt"
-hash = "7c495f209025fc028c861423f07255676272a529c29f0eb178e24ac3cf7a8b9a"
+hash = "a9a3a2146d37ee8685a0750cd98c1628f1ffc6ecbca6079ae541e0a3e077498e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c04.snbt"
-hash = "dcd9fc087a816fc7fbbc462bcb261e9006949464a69a718634b84e50f8ae69b8"
+hash = "66bc35048b52e0e13ed1415cdee8732a56c3e00e5edf5748d8ecc00092484776"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c045.snbt"
-hash = "654786d4c0289c2ad7e1fdb105690e2bff04664ae3e6c9e12fd910445889302e"
+hash = "16774dc0451e81788691b3ff8735e2c2c10c8d2ff1892c48af3685b365484b3a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c05.snbt"
-hash = "c1d57665118ef9edbfd444bd9a552df74ce32bd8f23ae8e62f97a6764f040112"
+hash = "81c8a0fa234412e226b0bf4c79ce8012a543a7d79e19ffbe41f4ce07b58ced4b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c06.snbt"
-hash = "2607de580aa265fdc22c622e2bc1f60f51d2a0bce4a1458ab17d253f66145783"
+hash = "a96fa89e9abf6b48d63a8b6256cc85f378603804ce0fe4d73fec1ce44b3a60e5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c07.snbt"
-hash = "9e50da78602f81cf18a71b325e00e4a5a629a62b057ae5eae9a388daf3cf2cd0"
+hash = "ab2364a49032ed63bb47b46665dfbfa3251f0a4c80be9094805ef5c9e9b4d570"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c08.snbt"
-hash = "134e7781157ad9f48e91841c0ddc05feeedf60d8f8b018927150585d89c6277a"
+hash = "88f316b13fcbe1ec02029eb872c443d6d6e51b8bc25ea714735f380d488082f9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c09.snbt"
-hash = "9cde261c0e4eeccad13358c6348a3450ecc2558742e308f9997874a8cfccd0c9"
+hash = "0d7a8072b43d5c82323f097f0124f3175448b28d8fe4892722d4a322367bba4c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c10.snbt"
-hash = "2433961accdb34407c7aff084cf8c9196297c7046fca403e7603961731131743"
+hash = "a497a23f72a8f6a6690c58ff4601d0e9e2981f96db1235c8ee1bf0e12f21f509"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c11.snbt"
-hash = "48168b49133ce129539d381505e93bb1908ed832c4683ecfe8a9271169e9419e"
+hash = "352bdb177a5c3ecd3458083d47625381744352051aa843bf12bbff123b7e4714"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_atreides.snbt"
-hash = "7e5e4de0551f072ad992792e3c61c6640854015b0eed78453f64254769880750"
+hash = "47b211ae3be4ed47674886fbbca982b930a9a23c62678304239a255c5172a726"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_bene_gesserit.snbt"
-hash = "1de13fe85a9c688e490a5aa7581f476bcebbf105e05a62007d5027599d2e91f8"
+hash = "93cbb5abb0647c51d6597a68e2781cf7f29620897da728965c349dc854a9bcc1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_corrino.snbt"
-hash = "010e48303cea185112812813cea7e50a74ce4ff0937400a131b385ba5847838e"
+hash = "3d88d0270fc99fc3578ca10add9a4881ee3316428571517df5d5e4862dcae5e7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_fremen.snbt"
-hash = "3ce291ab4dc20712264a97e2b34291bfbbfa92624ae7f36277dc4adf1066010c"
+hash = "e9150e09e8525ae888216888b756aa662e35bc16bb75edff2a50bc1d40d67cf9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_harkonnen.snbt"
-hash = "0bdced6fa95771b6849f34f6d822b835a425754092d00dffc8f995e3d77466cc"
+hash = "08fdbd80588a2ff66b94cc6882be933a5cb3a08034a22176e8f2d0dbb77678f5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_smugglers.snbt"
-hash = "4380302acce846ed69c450b5e79b57ee63b44bd409c88460595b6a36089efb7f"
+hash = "684c5caba53c45309ec6410dd745d837fca854b2d68f8b1b93d5e98c4e10072d"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -106,47 +110,47 @@ hash = "7e8c00cecee7ddbf2bb0377737eaf65fc419bf2b94db304ec1f132483b0c2639"
 
 [[files]]
 file = "config/ftbquests/quests/lang/de_de.snbt"
-hash = "40703d7c69a35faa24d6e3cb23c9914338c1b24ab434a4b196515f61856bbfba"
+hash = "1fa165dc516a1a8c9ccb962baf1e74dd13820cbbf560d6fe5dfcb4a2159f818d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "61c9a3c190c05357257887e643be012ff22f886e1592bccbb775077cf33d024c"
+hash = "cb95270f4d8d51e1a4be3650dfc2658d0a20510267295d91b7e4c7b19f0e8480"
 
 [[files]]
 file = "config/ftbquests/quests/lang/es_es.snbt"
-hash = "b82c42b8e98cd58f9a34210d0382973f7e714627aef4d0ad821c9aead4f81e30"
+hash = "e45b215d6f5e023177a86a83d0e34cd6e5f8ae3d3f333afd168511847e712829"
 
 [[files]]
 file = "config/ftbquests/quests/lang/fr_fr.snbt"
-hash = "a2266352266a3874492f27a9e42e548d1254e5f5e5d62076993a7ba7a91429ed"
+hash = "3ed515e638153c23ba4e6e85f59b72d312363a45c5f0dd7a158ef32cf9836a31"
 
 [[files]]
 file = "config/ftbquests/quests/lang/it_it.snbt"
-hash = "a167bdec9617b4b62cf55af72e8bd30e27eb64c532cfc05db6e4df68c64ac65d"
+hash = "2a6ad70fa22117ecc89b601a41f8fd960dc52c511aa901d873bc0b267f906ae5"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ja_jp.snbt"
-hash = "ff7747221b0bcb844714c955567ce278bd9c8a9da65d1706b15b3be5b003bd78"
+hash = "a3f304184b9f3cac7a0283f54739b646bd4a33cc36855b4c8c6fbe534e716d6c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "62265d5c3d31e8c58abd60e38fc31e14a7760554b0de77661d9a87cf44e41e50"
+hash = "2f55751eccd61f80b4c8ba77737f4c4b27fce7b0b16337ce8504f682fc4e6f35"
 
 [[files]]
 file = "config/ftbquests/quests/lang/pl_pl.snbt"
-hash = "2e4b858cf0ce9f79f1f7cd4d60876847da960e29516c341655cc175f97265839"
+hash = "bea383782cf899ae86e5c7256de6b3e9cea4d27aec9fe420705115dee2e54797"
 
 [[files]]
 file = "config/ftbquests/quests/lang/pt_br.snbt"
-hash = "b56fc3b343182f13b01c881fb1e9a81253806f04a405effb6fa97b859a46fba0"
+hash = "9680934dce90c9f82d71e07e4f9ea08b706bfbb69e4d2c469af7b4ca2e35fb7a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ru_ru.snbt"
-hash = "defafb07ca4db92b1533ee23e67daef14b3840605fe7774f988a47af123c0292"
+hash = "025f05db1a3f3c4c259c0b24aa83646d6b4c48e93c351db4ad44733746bb7a82"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn.snbt"
-hash = "1d13563c24255760aa051953b11e6be0a6f039d9b5e85acff9ea14159f089cd3"
+hash = "30c66805deda646fbc44d1d413391cc4551a4abec6a80d36495f3e6d63d02100"
 
 [[files]]
 file = "config/legendarysurvivaloverhaul-common.toml"
@@ -15895,6 +15899,10 @@ hash = "78cdf250dbc08a1a3e4569bcb1c7b28501e722f2c13684ee5d5059e455b89b4e"
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"
 hash = "12e580b7bd51e61b4a62cd781904b14ab8ecad4591b443eb75d7327c236e1ff1"
+
+[[files]]
+file = "kubejs/server_scripts/dune_first_colony.js"
+hash = "03856565dacdc8b3b8785697f0de7e594a91dc267f64c37b8e8e21fa3263b4ef"
 
 [[files]]
 file = "kubejs/server_scripts/dune_glowglobe.js"

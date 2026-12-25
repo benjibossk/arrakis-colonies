@@ -13,6 +13,7 @@
 	chapter.354724E76B83927B.title: "Le serment"
 	chapter.3B5DD82A1C756A44.title: "Le crash"
 	chapter.3E2C211B44A2F821.title: "Camps de guerre"
+	chapter.4052A12E6F8FCC7E.title: "La première colonie"
 	chapter.4310E3E7A5890265.title: "Au-delà d'Arrakis"
 	chapter.47CFC27C36F07700.title: "Le jugement du désert"
 	chapter.49E8F76092D28E8E.title: "Les machines de Dune"
@@ -42,6 +43,8 @@
 	quest.06B8CC66C6FD9EEC.title: "De l'eau pour Arrakis"
 	quest.080B47911098D412.quest_desc: ["Aucun convoi d'eau ne viendra avant l'aube. Restez en vie et sans dormir sur votre site d'arrivée, cinq minutes de la même nuit."]
 	quest.080B47911098D412.title: "Une nuit au bunker"
+	quest.09541184933BFCC5.quest_desc: ["Fabriquez une hutte du bâtisseur et placez-la près de l'hôtel de ville. Ouvrez le bloc et commandez sa construction : le bâtisseur monte d'abord sa propre hutte. Apportez-lui ce qu'il demande."]
+	quest.09541184933BFCC5.title: "Le premier bâtisseur"
 	quest.0A33B79BB36F2325.quest_desc: ["Dernier acte. Les Grandes Maisons soupçonnent les Sardaukar d'avoir détruit les Atréides. Quand la Maison Corrino atteint 60 points d'influence dans la guerre, le comte Fenring achète leurs voix au Landsraad, une Maison après l'autre. Apportez-lui de l'épice ou des solari : cinq voix, chacune plus chère que la précédente, et toute la Maison peut payer."]
 	quest.0A33B79BB36F2325.title: "Le prix du silence"
 	quest.0A71892E3C4E6F25.quest_desc: ["Parle à l'officier Atréides, derrière le comptoir de la Guilde au port spatial de Caladan."]
@@ -78,6 +81,8 @@
 	quest.124266623C1F95C4.title: "Rosée et cactus"
 	quest.1246EF336B0CDF9B.quest_desc: ["Le sable fertile permet de cultiver loin des oasis."]
 	quest.1246EF336B0CDF9B.title: "Ferme de sable"
+	quest.129B69320A7AD925.quest_desc: ["Un colon sans lit devient amer. Faites construire une habitation, puis d'autres : de nouveaux colons ne viennent que s'il y a de la place."]
+	quest.129B69320A7AD925.title: "Un toit pour chacun"
 	quest.12BB06B69539E688.quest_desc: ["L'Eau de Vie, bile d'un jeune ver noyé rendue buvable par une Révérende Mère, ouvre la porte de la prescience. La tribu vous connaît déjà sous le nom d'Usul ; désormais elle suit Muad'Dib."]
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["La livraison finale : une montagne d'épice venue de tous les mondes foulés. Arrakis retiendra vos noms."]
@@ -178,6 +183,8 @@
 	quest.39CF562036BCF985.title: "La main derrière chaque trône"
 	quest.3AC9CBD833F8F361.quest_desc: ["La Communauté n'oublie rien. Montez une petite archive avec un lutrin et des étagères."]
 	quest.3AC9CBD833F8F361.title: "La mémoire des sœurs"
+	quest.3B6AEAD8FE7BCD38.quest_desc: ["Faites passer la hutte du bâtisseur, puis l'hôtel de ville, au niveau 2. Le désert porte désormais votre nom."]
+	quest.3B6AEAD8FE7BCD38.title: "Une vraie ville"
 	quest.3C07A87C090885C8.quest_desc: ["Cachée chez les Fremen, dame Jessica enseigne encore ce que l'Ordre lui a appris : la peur se regarde, s'endure et se laisse passer. Préparez un lieu d'étude."]
 	quest.3C07A87C090885C8.title: "Les leçons de dame Jessica"
 	quest.3C16BA786A2E6E41.quest_desc: ["Le duc Leto est mort. Quelques fidèles tiennent encore un quartier d'Arrakeen et refusent de baisser la bannière verte et noire. Relevez les murs avec eux."]
@@ -252,6 +259,8 @@
 	quest.5221E0609FC927F2.title: "Schéma : Ornithoptère"
 	quest.522E67C6FC49A3AF.quest_desc: ["Montrez aux capitaines une bourse pleine. Ils ne suivent que qui peut payer."]
 	quest.522E67C6FC49A3AF.title: "Le magot caché"
+	quest.523846F6787FE0E2.quest_desc: ["Cinq coffres donnent un camp de ravitaillement. Utilisez-le sur de la roche plate et solide, loin du sable ouvert, et choisissez le style de votre Maison. Le tonneau près du foin contient un hôtel de ville, un outil de construction et les premières provisions."]
+	quest.523846F6787FE0E2.title: "Camp de ravitaillement"
 	quest.524461CDE1B45518.quest_desc: ["On dit que Gurney Halleck s'en est sorti vivant avec une poignée d'hommes. Ses leçons restent : le bouclier détourne le coup rapide, votre lame doit donc arriver avec patience. Apportez bouclier et épée."]
 	quest.524461CDE1B45518.title: "Les leçons de Gurney Halleck"
 	quest.52EC49A887FDB1B3.quest_desc: ["Six puissances se disputent Arrakis. Jurez fidélité à UNE seule : votre serment ouvre son histoire et ferme les autres. Fremen, Atréides, Harkonnen, Corrino, Contrebandiers ou Bene Gesserit.", "Pour prêter serment, ouvre une Maison, coche son serment, puis clique sur la bannière sous Récompenses. Un serment est définitif.", "Prends ton temps : près de l'épave, rien ne peut te blesser tant que tu n'as pas prêté serment."]
@@ -288,6 +297,8 @@
 	quest.61923CE29F455CF7.title: "Chevaucher Shai-Hulud"
 	quest.623632696D95576A.quest_desc: ["Le Mentat capturé par le Baron à Arrakeen veut en finir avec les contrebandiers qui vendent aux Fremen. Trouvez leur camp et abattez-les."]
 	quest.623632696D95576A.title: "Thufir Hawat"
+	quest.635D114EB0A9F0AD.quest_desc: ["Faites construire une salle à manger et gardez-la garnie, sinon vos colons mourront de faim. Posez un piège à vent à côté : une colonie sans eau ne dure pas."]
+	quest.635D114EB0A9F0AD.title: "À boire et à manger"
 	quest.63857FF6B1E52720.quest_desc: ["Difficulté : 2 sur 5, normale", "Avantages : un pistolet dès le départ ; des caravanes de l'Empereur", "Handicaps : les Fremen, les Atréides et les contrebandiers sont tes ennemis", "Ta Maison : fer, charbon et plastacier au départ ; 2 cœurs de plus ; tu souffres plus de la chaleur et de la soif, et le ver t'entend plus tôt", "Pour qui : les combattants", "", "Le baron Vladimir Harkonnen veut reprendre Arrakis et son épice à tout prix. Les Fremen vous haïront (-50) : leurs caravanes ne viendront plus."]
 	quest.63857FF6B1E52720.title: "Serment : Maison Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["Sur Wallach IX se dresse l'École Mère, où chaque Sœur apprend à commander à son corps, puis à sa voix, puis aux autres. Cochez quand l'équipe s'est réunie au calme pour entendre sa mission."]
@@ -318,6 +329,8 @@
 	quest.6CDE29D3B9723201.title: "L'eau cachée"
 	quest.6D511415EE25B728.quest_desc: ["Traitez avec les Fremen : des anneaux d'eau en gage de confiance, et ils vous laissent franchir leurs sables. Choisissez cette route, ou l'autre."]
 	quest.6D511415EE25B728.title: "Le pacte du sietch"
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Placez l'hôtel de ville avec l'outil de construction, dans le style de votre Maison, puis utilisez le bloc pour fonder la colonie. Les quatre premiers colons arrivent seuls. Le terrain alentour est désormais à vous."]
+	quest.6F46A2B2E7F60FA1.title: "Fonder la colonie"
 	quest.6F75A7446E12D4BD.quest_desc: ["La planète-prison de l'Empereur, où l'on forge les Sardaukar. Le terminal de la Guilde y indique le lieu le plus proche : un terrain de revue ou une prison. Allez-y armé, personne ne vous accueillera."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
 	quest.6FD050087327BEE9.quest_desc: ["Fabriquez une pioche en fer. Le sable cache peu de fer : l'épave, les caravanes et les camps de guerre en donnent plus."]
@@ -360,6 +373,8 @@
 	quest.78DC9B6156FDF7CD.title: "La cargaison de personne"
 	quest.794853A4E5854B35.quest_desc: ["Une éruption d'épice attire toujours le ver. Un guetteur, quelques récolteurs, et partez avant son arrivée. Cette première récolte ouvre les passages de la Guilde vers les autres mondes."]
 	quest.794853A4E5854B35.title: "Première récolte"
+	quest.796F10C802B821CE.quest_desc: ["Les pillards finissent par trouver toutes les colonies. Faites construire une tour de garde et donnez au garde une arme et une armure."]
+	quest.796F10C802B821CE.title: "Quelqu'un de garde"
 	quest.796F2F3377672667.quest_desc: ["Ils se sont échappés en ornithoptère, droit dans une tempête où personne n'a osé les suivre. Prenez la même route : volez vers le désert profond et rejoignez les Fremen."]
 	quest.796F2F3377672667.title: "La route de Paul et Jessica"
 	quest.7A9E5264B3593AC9.quest_desc: ["La lame sacrée, taillée dans une dent de Shai-Hulud. Une lame fremen mise à nu doit goûter la vie avant d'être rengainée."]
