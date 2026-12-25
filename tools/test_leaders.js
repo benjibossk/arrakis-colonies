@@ -6,7 +6,7 @@ function load(files) {
   const names = `warNew, warTurn, warForecast, warSeeded, warLandsOf, warFoes, warTriumph, warAim, WAR_KEYS, WAR_LANDS, WAR_AFTER,
     frontClose, frontOpen, frontFair`
   const more = `, leadNew, leadTruce, leadEmbargo, leadSwitch, leadGive, leadOrder, leadGift, leadCarry, leadWatch, leadReach, leadForce,
-    leadNote, leadVoice, leadStopped, leadLand, leadOptions, LEAD_HOUSES, LEAD_PLANS, LEAD_GOODS, LEAD_ACTIVE, LEAD_TRUCES, LEAD_FLOOR, LEAD_CEIL, LEAD_DEARER`
+    leadNote, leadPact, leadEscort, leadFeast, leadSpoil, leadKin, leadKinUse, leadPrey, leadShield, leadVoice, leadStopped, leadLand, leadOptions, LEAD_HOUSES, LEAD_PLANS, LEAD_GOODS, LEAD_ACTIVE, LEAD_TRUCES, LEAD_FLOOR, LEAD_CEIL, LEAD_DEARER`
   vm.runInContext(files.map(read).join(';\n') + `\n;this.api = { ${names}${files.length > 2 ? more : ''} }`, ctx)
   return ctx.api
 }
@@ -30,6 +30,7 @@ function campaign(api, seed, days, mode, houses) {
   ARMED.concat('bene_gesserit').forEach(h => { out.landDays[h] = 0 })
   let lastFront = 0
   for (let d = 0; d < days; d++) {
+    st.leadEra = Math.floor(d / 25) + 1
     const before = plain(st)
     const forecast = api.warForecast(st)
     const winner = api.warTurn(st, api.warSeeded(st.seed))
@@ -62,6 +63,10 @@ function answer(api, st, rnd) {
   if (rnd() < 0.2) api.leadGift(st, mine)
   if (rnd() < 0.2) api.leadCarry(st, mine)
   if (rnd() < 0.2) api.leadWatch(st, mine)
+  if (rnd() < 0.2) api.leadEscort(st, mine)
+  if (rnd() < 0.2) api.leadFeast(st, mine)
+  if (rnd() < 0.1) api.leadSpoil(st, mine)
+  if (rnd() < 0.2) api.leadShield(st, mine, rnd() < 0.5 ? 'guard' : 'snooper')
   st.lead.plans.filter(p => p.kind == 'expedition').forEach(p => { if (rnd() < 0.2) api.leadReach(st, p.id, mine) })
   if (rnd() < 0.1) api.leadNote(st, 'strike', ARMED[Math.floor(rnd() * 5)], mine)
 }
@@ -76,8 +81,8 @@ function check(api, before, st, seed, out) {
   lead.plans.forEach(p => assert(p.day > st.day, at + ': a plan without a day of warning'))
   const running = lead.effects.length + lead.plans.filter(p => p.kind != 'offensive').length
   assert(running <= api.LEAD_ACTIVE, at + ': too many plans at once: ' + running)
-  assert(lead.effects.filter(e => e.kind == 'truce').length <= api.LEAD_TRUCES, at)
-  lead.effects.filter(e => e.kind == 'truce').forEach(e => assert(api.warFoes(st, e.a).indexOf(e.b) < 0, at + ': attack under truce'))
+  assert(lead.effects.filter(api.leadPact).length <= api.LEAD_TRUCES, at)
+  lead.effects.filter(api.leadPact).forEach(e => assert(api.warFoes(st, e.a).indexOf(e.b) < 0, at + ': attack under truce'))
   api.WAR_KEYS.filter(h => h != 'bene_gesserit').forEach(h => assert(api.warFoes(st, h).length >= 1, at + ': no foe left for ' + h))
   api.WAR_KEYS.forEach(h => assert(lead.purse[h] >= 0 && lead.memory[h].length <= 6, at))
   assert(lead.chronicle.length <= 30, at)
@@ -232,7 +237,13 @@ assert(share.harkonnen.betrayal > Math.max(...others('harkonnen', 'betrayal')), 
 eq([share.atreides.betrayal, share.fremen.betrayal, share.bene_gesserit.betrayal], [0, 0, 0])
 assert(share.fremen.expedition > Math.max(...others('fremen', 'expedition')), 'Stilgar leads the expeditions')
 assert(share.smugglers.factory > Math.max(...others('smugglers', 'factory')), 'Staban orders most')
-assert(share.bene_gesserit.truce > Math.max(...others('bene_gesserit', 'truce')), 'Mohiam mediates most')
+const peace = h => share[h].truce + share[h].marriage
+ARMED.forEach(h => assert(peace('bene_gesserit') > peace(h) && share.bene_gesserit.marriage > share[h].marriage, 'Mohiam mediates most'))
+ARMED.concat('bene_gesserit').forEach(h => assert((share[h].assassination > 0) == ['harkonnen', 'corrino', 'smugglers'].includes(h), h + ': who sends assassins'))
+after.runs.forEach(r => {
+  const eras = r.log.filter(p => p[1] == 'marriage').map(p => Math.floor((p[0] - 1) / 25))
+  assert.strictEqual(new Set(eras).size, eras.length, 'two marriages in an era')
+})
 assert.strictEqual(share.bene_gesserit.offensive, 0)
 assert(share.atreides.truce > share.atreides.embargo && share.harkonnen.embargo > share.atreides.embargo)
 assert(share.corrino.embargo > share.fremen.embargo)
@@ -254,6 +265,45 @@ assert((after.firsts.corrino || 0) >= (before.firsts.corrino || 0) * 0.7, 'the l
 // eight lands: seven for one House is half the map and more
 assert(after.most <= Math.max(before.most, 6) && after.crushed <= before.crushed + 2, 'a House overruns the map too soon')
 assert(after.opened >= before.opened * 0.6, 'the front dried up')
+
+// ---------- marriage and murder ----------
+const wedding = () => { const x = fresh(); x.lead.plans.push({ id: 1, kind: 'marriage', h: 'corrino', a: 'corrino', b: 'atreides', day: 11 }); return x }
+s = wedding()
+assert.strictEqual(L.leadEscort(s, 'fremen'), '')
+assert.strictEqual(L.leadEscort(s, 'atreides'), 'corrino')
+assert.strictEqual(L.leadEscort(s, 'corrino'), '', 'one escort')
+assert.strictEqual(L.leadFeast(s, 'corrino'), 'atreides')
+L.warTurn(s, L.warSeeded(3))
+let wed = s.lead.effects.find(e => e.kind == 'marriage')
+eq([wed.until - s.day, wed.lent], [13, { corrino: 2, atreides: 2 }])
+assert(L.warFoes(s, 'corrino').indexOf('atreides') < 0, 'the spouses do not fight')
+assert.strictEqual(L.leadFeast(s, 'atreides'), '', 'one banquet')
+assert.strictEqual(L.leadKin(s, 'atreides', 'corrino'), 0, 'never against the family')
+eq([L.leadKinUse(s, 'atreides', 'harkonnen'), L.leadKinUse(s, 'atreides', 'harkonnen'), L.leadKin(s, 'corrino', 'fremen'), L.leadKin(s, 'fremen', 'corrino')], [2, 0, 2, 0])
+L.warTriumph(s, 'atreides')
+assert(!s.lead.effects.some(e => e.kind == 'marriage'), 'a triumph ends the peace')
+s = wedding()
+L.warTurn(s, L.warSeeded(3))
+assert.strictEqual(L.leadFeast(s, 'atreides'), 'corrino', 'a late banquet counts')
+eq(s.lead.effects.find(e => e.kind == 'marriage').lent, { corrino: 2, atreides: 2 })
+s = wedding()
+assert.strictEqual(L.leadSpoil(s, 'atreides'), null)
+eq(L.leadSpoil(s, 'fremen'), ['corrino', 'atreides'])
+assert(!s.lead.plans.length && L.leadVoice(s, 'corrino', 'fremen') == 'grudge' && L.leadVoice(s, 'atreides', 'fremen') == 'grudge')
+const murder = way => { const x = fresh(); x.lead.plans.push({ id: 1, kind: 'assassination', h: 'harkonnen', target: 'atreides', way: way, day: 11 }); return x }
+s = murder('seeker')
+assert(L.leadPrey(s, 'atreides') && !L.leadPrey(s, 'fremen'))
+assert.strictEqual(L.leadShield(s, 'atreides', 'snooper'), '', 'a snooper does not find a hunter-seeker')
+assert.strictEqual(L.leadShield(s, 'atreides', 'guard'), 'harkonnen')
+assert(!s.lead.plans.length)
+s = murder('poison')
+assert.strictEqual(L.leadShield(s, 'atreides', 'snooper'), 'harkonnen')
+s = murder('poison')
+L.warTurn(s, L.warSeeded(3))
+assert(s.lead.effects.some(e => e.kind == 'hurt' && e.h == 'atreides' && e.until - s.day == 3))
+eq(L.leadOptions(s, 'atreides'), [])
+for (let i = 0; i < 3; i++) { assert(!s.lead.plans.some(p => p.h == 'atreides' && p.kind != 'offensive'), 'he rests'); L.warTurn(s, L.warSeeded(3 + i)) }
+assert(!s.lead.effects.some(e => e.kind == 'hurt'), 'back at work')
 
 // ---------- what the leaders never touch ----------
 const touch = /setblock|fill |summon|destroyBlock|\.setBlock|raid|colony|\.kill|\.give\(/i

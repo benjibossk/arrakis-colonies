@@ -8,12 +8,12 @@
 // hates: a House they never forgive; jealous: they go after whoever is closest to its aim.
 // Speakers: Gurney Halleck, the Baron, Shaddam IV, Stilgar, Staban Tuek, Mohiam.
 const LEAD_HOUSES = {
-  atreides:      { temper: { bold: 0.55, greedy: 0.2, loyal: 0.85, patient: 0.6 }, hates: 'harkonnen', taste: { factory: 1, embargo: 0.4, truce: 0.95, expedition: 1, betrayal: 0 } },
-  harkonnen:     { temper: { bold: 0.65, greedy: 0.8, loyal: 0.1, patient: 0.6 }, hates: 'atreides', taste: { factory: 0.6, embargo: 1.7, truce: 0.9, expedition: 0.4, betrayal: 3 } },
-  corrino:       { temper: { bold: 0.45, greedy: 0.55, loyal: 0.25, patient: 0.8 }, jealous: true, taste: { factory: 0.8, embargo: 1.5, truce: 1.2, expedition: 0.6, betrayal: 1.2 } },
-  fremen:        { temper: { bold: 0.7, greedy: 0.15, loyal: 0.9, patient: 0.85 }, hates: 'harkonnen', taste: { factory: 0.5, embargo: 0.3, truce: 0.65, expedition: 1.7, betrayal: 0 } },
-  smugglers:     { temper: { bold: 0.4, greedy: 0.85, loyal: 0.4, patient: 0.5 }, taste: { factory: 2.2, embargo: 0.4, truce: 0.6, expedition: 1.4, betrayal: 0.8 } },
-  bene_gesserit: { temper: { bold: 0.15, greedy: 0.3, loyal: 0.5, patient: 0.95 }, taste: { factory: 0.5, embargo: 1.2, truce: 0.95, expedition: 1.3, betrayal: 0 } }
+  atreides:      { temper: { bold: 0.55, greedy: 0.2, loyal: 0.85, patient: 0.6 }, hates: 'harkonnen', taste: { factory: 1, embargo: 0.4, truce: 0.95, expedition: 1, betrayal: 0, marriage: 0.9, assassination: 0 } },
+  harkonnen:     { temper: { bold: 0.65, greedy: 0.8, loyal: 0.1, patient: 0.6 }, hates: 'atreides', taste: { factory: 0.6, embargo: 1.7, truce: 0.9, expedition: 0.4, betrayal: 3, marriage: 0.6, assassination: 1.6 } },
+  corrino:       { temper: { bold: 0.45, greedy: 0.55, loyal: 0.25, patient: 0.8 }, jealous: true, taste: { factory: 0.8, embargo: 1.5, truce: 1.2, expedition: 0.6, betrayal: 1.2, marriage: 1.2, assassination: 1.1 } },
+  fremen:        { temper: { bold: 0.7, greedy: 0.15, loyal: 0.9, patient: 0.85 }, hates: 'harkonnen', taste: { factory: 0.5, embargo: 0.3, truce: 0.65, expedition: 1.7, betrayal: 0, marriage: 0.5, assassination: 0 } },
+  smugglers:     { temper: { bold: 0.4, greedy: 0.85, loyal: 0.4, patient: 0.5 }, taste: { factory: 2.2, embargo: 0.4, truce: 0.6, expedition: 1.4, betrayal: 0.8, marriage: 0.5, assassination: 0.7 } },
+  bene_gesserit: { temper: { bold: 0.15, greedy: 0.3, loyal: 0.5, patient: 0.95 }, taste: { factory: 0.5, embargo: 1.2, truce: 0.95, expedition: 1.3, betrayal: 0, marriage: 1.5, assassination: 0 } }
 }
 // cost: taken from the purse; rest: war days before the same kind of plan comes back on the server
 const LEAD_PLANS = {
@@ -22,15 +22,19 @@ const LEAD_PLANS = {
   embargo:    { cost: 15, rest: 10 },
   truce:      { cost: 6, rest: 3 },
   expedition: { cost: 10, rest: 5 },
-  betrayal:   { cost: 15, rest: 8 }
+  betrayal:   { cost: 15, rest: 8 },
+  marriage:   { cost: 16, rest: 30 }, // and one an era (st.leadEra)
+  assassination: { cost: 15, rest: 15 }
 }
 // item, how many, solari for one: always under what the piece costs at a caravan (tools/balance_model.py)
 const LEAD_GOODS = [['create:iron_sheet', 128, 1.25], ['create:copper_sheet', 128, 0.6], ['create:brass_ingot', 64, 1.8]]
 // what players of a House do, and what the leader who suffers or enjoys it remembers
-const LEAD_DEEDS = { strike: -5, leak: 10, kanly: -25, delivered: 20, gift: 15, carry: 10, watch: -10, thwart: -10, beaten: -15 }
+const LEAD_DEEDS = { strike: -5, leak: 10, kanly: -25, delivered: 20, gift: 15, carry: 10, watch: -10, thwart: -10, beaten: -15, sabotage: -15 }
 const LEAD_ACTIVE = 2        // plans waiting or running at the same time, the front apart
 const LEAD_TRUCES = 2
 const LEAD_TRUCE_DAYS = 5, LEAD_CARRY_DAYS = 2
+const LEAD_WED_DAYS = 10, LEAD_ESCORT_DAYS = 3, LEAD_HURT_DAYS = 3 // a marriage, with its escort, a leader hurt
+const LEAD_SABOTAGE = 24     // solari
 const LEAD_ORDER_DAYS = 3, LEAD_EMBARGO_DAYS = 3
 const LEAD_DEARER = 1.25
 const LEAD_HATE = -30        // mood under which a leader may break a truce
@@ -62,9 +66,9 @@ function leadNew(seed) {
 }
 
 // ---------- truces, prices, memory ----------
-const leadTruce = (st, a, b) => leadOn(st) && st.lead.effects.some(e => e.kind == 'truce' && ((e.a == a && e.b == b) || (e.a == b && e.b == a)))
-const leadBound = (L, h) => L.effects.some(e => e.kind == 'truce' && (e.a == h || e.b == h)) ||
-  L.plans.some(p => p.kind == 'truce' && (p.a == h || p.b == h))
+const leadPact = x => x.kind == 'truce' || x.kind == 'marriage' // two Houses that do not attack each other
+const leadTruce = (st, a, b) => leadOn(st) && st.lead.effects.some(e => leadPact(e) && ((e.a == a && e.b == b) || (e.a == b && e.b == a)))
+const leadBound = (L, h) => L.effects.concat(L.plans).some(x => leadPact(x) && (x.a == h || x.b == h))
 const leadEmbargo = (st, h) => leadOn(st) && st.lead.effects.some(e => e.kind == 'embargo' && e.target == h)
 
 function leadLog(st, what, h, target, extra) {
@@ -157,6 +161,7 @@ function leadOptions(st, h) {
     p.score = score * LEAD_HOUSES[h].taste[kind] * (leadStopped(st, h, kind) ? 0.5 : 1)
     if (p.score > 0) out.push(p)
   }
+  if (leadHas(L, 'hurt', h)) return out // a wounded leader decides nothing
   const ready = kind => L.purse[h] >= LEAD_PLANS[kind].cost && !(st.day < (L.rest[kind] || 0))
   const foes = warFoes(st, h).filter(k => k != 'bene_gesserit')
 
@@ -169,7 +174,8 @@ function leadOptions(st, h) {
     targets.forEach(y => add('embargo', 0.2 + 0.4 * t.greedy + 0.3 * t.patient + 0.6 * leadHate(L, h, y) + (LEAD_HOUSES[h].jealous ? 0.9 : 0.3) * st.aim[y] / 100, { target: y }))
   }
 
-  if (ready('truce') && L.effects.concat(L.plans).filter(x => x.kind == 'truce').length < LEAD_TRUCES) {
+  const quiet = ready('truce'), wed = ready('marriage') && (!st.leadEra || L.wed != st.leadEra)
+  if ((quiet || wed) && L.effects.concat(L.plans).filter(leadPact).length < LEAD_TRUCES) {
     let pairs = []
     if (h == 'bene_gesserit') WAR_KEYS.forEach((a, i) => WAR_KEYS.forEach((b, j) => { if (i < j && warFoes(st, a).indexOf(b) >= 0) pairs.push([a, b]) }))
     else foes.forEach(y => pairs.push([h, y]))
@@ -179,7 +185,9 @@ function leadOptions(st, h) {
       if (frontLive(st) && ((st.front.house == a && st.front.foe == b) || (st.front.house == b && st.front.foe == a))) return
       let weaker = h != 'bene_gesserit' && warLandsOf(st, b).length > warLandsOf(st, h).length ? 0.5 : 0
       // the loyal want peace; the others want a quiet border next to those they hate
-      add('truce', 0.3 + 0.5 * t.loyal + 0.3 * t.patient - 0.3 * t.bold + weaker + (1 - t.loyal) * leadHate(L, h, a == h ? b : a), { a: a, b: b })
+      if (quiet) add('truce', 0.3 + 0.5 * t.loyal + 0.3 * t.patient - 0.3 * t.bold + weaker + (1 - t.loyal) * leadHate(L, h, a == h ? b : a), { a: a, b: b })
+      // nobody marries into the House they never forgive
+      if (wed && LEAD_HOUSES[a].hates != b && LEAD_HOUSES[b].hates != a) add('marriage', 0.3 + 0.4 * t.loyal + 0.5 * t.patient + 0.4 * t.greedy, { a: a, b: b })
     })
   }
 
@@ -189,9 +197,13 @@ function leadOptions(st, h) {
   }
 
   if (ready('betrayal') && !leadHas(L, 'betrayal')) L.effects.forEach(e => {
-    if (e.kind != 'truce' || (e.a != h && e.b != h) || e.until <= st.day + 2) return
+    if (!leadPact(e) || (e.a != h && e.b != h) || e.until <= st.day + 2) return
     let y = e.a == h ? e.b : e.a
     if ((L.mood[h][y] || 0) < LEAD_HATE || LEAD_HOUSES[h].hates == y) add('betrayal', 0.3 + 0.9 * (1 - t.loyal) + 0.5 * t.bold, { target: y })
+  })
+
+  if (ready('assassination') && !leadHas(L, 'assassination')) foes.forEach(y => {
+    if (!leadHas(L, 'hurt', y)) add('assassination', 0.2 + 0.6 * (1 - t.loyal) + 0.8 * leadHate(L, h, y) + 0.4 * st.aim[y] / 100, { target: y })
   })
   return out
 }
@@ -212,7 +224,17 @@ function leadAnnounce(st, p, rnd) {
   let plan = { id: ++L.seq, kind: p.kind, h: p.h, day: st.day + 1 }, target = p.target || '', extra = ''
   if (p.kind == 'offensive') { plan.land = p.land; target = st.own[p.land]; extra = p.land }
   if (p.kind == 'embargo' || p.kind == 'betrayal') plan.target = p.target
-  if (p.kind == 'truce') {
+  if (p.kind == 'assassination') {
+    plan.target = p.target
+    plan.way = rnd() < 0.5 ? 'poison' : 'seeker' // a snooper only finds poison
+    plan.day = st.day + 2
+    extra = plan.way
+  }
+  if (p.kind == 'marriage') {
+    plan.day = st.day + 2 // time for an escort, a banquet or worse
+    L.wed = st.leadEra || 0
+  }
+  if (leadPact(p)) {
     plan.a = p.a
     plan.b = p.b
     target = p.a == p.h ? p.b : p.a
@@ -282,6 +304,21 @@ function leadRun(st, p) {
     L.effects.push({ id: p.id, kind: 'truce', h: p.h, a: p.a, b: p.b, until: leadTruceUntil(st, p) })
     leadLog(st, 'begins.truce', p.h, p.a == p.h ? p.b : p.a, p.h == p.a || p.h == p.b ? '' : p.b)
   }
+  if (p.kind == 'marriage') {
+    let far = p.h == p.a || p.h == p.b ? '' : p.b, other = p.a == p.h ? p.b : p.a
+    if (warFoes(st, p.a).indexOf(p.b) < 0 || (st.anger > 0 && (p.a == st.ruler || p.b == st.ruler))) { leadLog(st, 'stopped.marriage', p.h, other, far); return }
+    let lent = {}
+    lent[p.a] = lent[p.b] = p.feast ? 2 : 1 // companies each House owes the other's players
+    L.effects.push({ id: p.id, kind: 'marriage', h: p.h, a: p.a, b: p.b, until: st.day + LEAD_WED_DAYS + (p.escort ? LEAD_ESCORT_DAYS : 0), lent: lent, feast: !!p.feast })
+    leadResult(st, p.h, 'marriage', true)
+    leadLog(st, 'begins.marriage', p.h, other, far)
+  }
+  if (p.kind == 'assassination') {
+    L.effects.push({ id: p.id, kind: 'hurt', h: p.target, by: p.h, until: st.day + LEAD_HURT_DAYS })
+    leadMood(L.mood, p.target, p.h, -40)
+    leadResult(st, p.h, 'assassination', true)
+    leadLog(st, 'done.assassination', p.h, p.target, '')
+  }
   if (p.kind == 'expedition') {
     st.pool[p.h] = Math.min(WAR_CAP, st.pool[p.h] + 4)
     leadAim(st, p.h, 2)
@@ -290,7 +327,7 @@ function leadRun(st, p) {
   }
   if (p.kind == 'betrayal') {
     if (!leadTruce(st, p.h, p.target)) return
-    L.effects = L.effects.filter(e => e.kind != 'truce' || !((e.a == p.h && e.b == p.target) || (e.b == p.h && e.a == p.target)))
+    L.effects = L.effects.filter(e => !leadPact(e) || !((e.a == p.h && e.b == p.target) || (e.b == p.h && e.a == p.target)))
     L.blade = { h: p.h, foe: p.target, until: st.day + 2 }
     leadMood(L.mood, p.target, p.h, -50)
     leadResult(st, p.h, 'betrayal', true)
@@ -319,10 +356,11 @@ function leadExpire(st, e) {
     leadResult(st, e.h, 'embargo', true)
     leadLog(st, 'end.embargo', e.h, e.target, '')
   }
-  if (e.kind == 'truce') {
+  if (e.kind == 'hurt') leadLog(st, 'end.hurt', e.h, '', '')
+  if (leadPact(e)) {
     leadMood(L.mood, e.a, e.b, 20)
     leadMood(L.mood, e.b, e.a, 20)
-    leadLog(st, 'end.truce', e.a, e.b, '')
+    leadLog(st, 'end.' + e.kind, e.a, e.b, '')
   }
 }
 
@@ -370,8 +408,8 @@ function leadEnd(st, rnd) {
 function leadTriumph(st, h) {
   if (!leadOn(st)) return
   const L = st.lead
-  L.effects = L.effects.filter(e => e.kind != 'truce' || (e.a != h && e.b != h))
-  L.plans = L.plans.filter(p => (p.kind != 'truce' || (p.a != h && p.b != h)) && (p.kind != 'betrayal' || (p.h != h && p.target != h)))
+  L.effects = L.effects.filter(e => !leadPact(e) || (e.a != h && e.b != h))
+  L.plans = L.plans.filter(p => (!leadPact(p) || (p.a != h && p.b != h)) && (p.kind != 'betrayal' || (p.h != h && p.target != h)))
   WAR_KEYS.filter(k => k != h).forEach(k => leadMood(L.mood, k, h, -20))
 }
 
@@ -442,6 +480,71 @@ function leadWatch(st, mine) {
   return p.h
 }
 
+// The marriage a House has its word in, announced or running
+const leadWedding = (st, mine, list) => leadOn(st) ? leadFind(list || st.lead.plans, 'marriage', p => p.a == mine || p.b == mine) : null
+// A squad escorts the betrothed: the peace lasts longer. Returns the other House, or ''
+const leadToEscort = (st, mine) => { const p = leadWedding(st, mine); return p && !p.escort ? p : null }
+function leadEscort(st, mine) {
+  const p = leadToEscort(st, mine)
+  if (!p) return ''
+  p.escort = true
+  const other = p.a == mine ? p.b : p.a
+  leadNote(st, 'carry', other, mine)
+  return other
+}
+// A banquet for the marriage: each House lends one company more. Returns the other House, or ''
+const leadToFeast = (st, mine) => {
+  const p = leadWedding(st, mine) || (leadOn(st) ? leadWedding(st, mine, st.lead.effects) : null)
+  return p && !p.feast ? p : null
+}
+function leadFeast(st, mine) {
+  const p = leadToFeast(st, mine)
+  if (!p) return ''
+  p.feast = true
+  if (p.lent) { p.lent[p.a]++; p.lent[p.b]++ }
+  const other = p.a == mine ? p.b : p.a
+  leadNote(st, 'gift', other, mine)
+  return other
+}
+// Players of a third House may spoil it before it happens, and both Houses remember. Returns the two Houses, or null
+const leadToSpoil = (st, mine) => leadOn(st) ? leadFind(st.lead.plans, 'marriage', p => p.a != mine && p.b != mine && p.h != mine) : null
+function leadSpoil(st, mine) {
+  const p = leadToSpoil(st, mine)
+  if (!p) return null
+  st.lead.plans = st.lead.plans.filter(x => x != p)
+  leadResult(st, p.h, 'marriage', false)
+  leadNote(st, 'sabotage', p.a, mine)
+  leadNote(st, 'sabotage', p.b, mine)
+  leadLog(st, 'stopped.marriage', p.h, p.a == p.h ? p.b : p.a, p.h == p.a || p.h == p.b ? '' : p.b)
+  return [p.a, p.b]
+}
+// Companies the family of the other House sends to the next great battle, unless it is the enemy there
+const leadKin = (st, h, foe) => {
+  const e = leadOn(st) && h ? leadWedding(st, h, st.lead.effects) : null
+  return e && e.lent && e.a != foe && e.b != foe ? e.lent[h] || 0 : 0
+}
+function leadKinUse(st, h, foe) {
+  const n = leadKin(st, h, foe)
+  if (n) leadWedding(st, h, st.lead.effects).lent[h] = 0
+  return n
+}
+
+// An assassin is on the way to the leader of House `mine`. how: 'guard', a squad at the door, always enough;
+// 'snooper', only against poison, but it says who sent it. Returns the author, or ''
+const leadPrey = (st, mine) => leadOn(st) ? leadFind(st.lead.plans, 'assassination', p => p.target == mine) : null
+function leadShield(st, mine, how) {
+  const p = leadPrey(st, mine)
+  if (!p || (how == 'snooper' && p.way != 'poison')) return ''
+  st.lead.plans = st.lead.plans.filter(x => x != p)
+  leadResult(st, p.h, 'assassination', false)
+  if (how == 'snooper') {
+    leadMood(st.lead.mood, mine, p.h, -20)
+    leadNote(st, 'watch', p.h, mine)
+    leadLog(st, 'stopped.assassination', p.h, mine, '')
+  } else leadLog(st, 'stopped.guard', mine, '', '')
+  return p.h
+}
+
 // A player of House `mine` stands on the wreck first. 'own': for their House, which keeps it; 'thwart': taken from another
 function leadReach(st, id, mine) {
   const p = leadOn(st) ? leadFind(st.lead.plans, 'expedition', x => x.id == id) : null
@@ -466,6 +569,7 @@ function leadForce(st, h, kind, rnd) {
   if (!st.lead) st.lead = leadNew(st.seed || 1)
   st.lead.purse[h] = LEAD_PURSE
   delete st.lead.rest[kind]
+  if (kind == 'marriage') delete st.lead.wed
   if (kind == 'offensive') {
     let land = h == 'bene_gesserit' || leadHas(st.lead, 'offensive') ? '' : leadLand(st, h, rnd)
     if (land) leadAnnounce(st, { kind: kind, h: h, land: land }, rnd)
