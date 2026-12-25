@@ -13,6 +13,7 @@ MAT.update(cf_vin='5e1f2a', cf_vin2='431720', cf_sarc='1f5553', cf_ivoire='d5ccb
   ws_bleu='2d5f86', ws_bleu2='1f4562', ws_sable='c4a873', ws_toile='dccb9f', ws_terre='9a5b38',
   na_brique='8a3a26', na_brique2='64291c', wm_brun='4b382a', wm_nuit='2f2822', wm_ocre='8a6238', ct_ardoise='46586a', ct_ardoise2='33414f',
   gy_cuir='5b4431', gy_encre='7a2438', gy_vert='3f5140', gy_vert2='2b392d', gy_bois='7a4a26', gy_bois2='4a2c18', ja_terre='7d6242', ja_terre2='54402c', fe_gris='6d6a70', fe_gris2='4b4850',
+  me_ard='5b5638', me_nuit='38351f', me_clair='787250', me_sapho='3a0d14', me_toile='d8ccb0',
   fa_terre='8f7a5a', fa_terre2='5f4d38', fa_lin='b9a883', fa_mer='2f8f8a', fa_mer2='1f625f')
 P.update(
   cf=dict(a='cf_vin', b='cf_sarc', c='k_or', m='a_laiton', s='sombre', l='lueur_o', t='cf_ivoire', p='peau_c', n='k_or'),
@@ -23,6 +24,7 @@ P.update(
   na=dict(P['fr'], t='na_brique', c='na_brique2', n='c_cuivre'),
   cb=dict(P['ct'], b='ct_ardoise', t='ct_ardoise', c='ct_ardoise2'),
   gy=dict(P['ct'], a='gy_cuir', b='gy_vert', c='gy_vert2', n='gy_vert2'), ja=dict(P['fr'], a='ja_terre', c='ja_terre2', t='f_brun'), fe=dict(P['co'], a='fe_gris', b='fe_gris2', t='k_nuit'),
+  me=dict(a='me_ard', b='me_nuit', c='me_clair', m='acier', s='f_noir', l='lueur_b', t='me_nuit', p='peau_c', n='acier'),
   fa=dict(P['fr'], a='fa_terre', c='fa_terre2', t='fa_lin'))
 
 def corps(r):
@@ -189,6 +191,26 @@ def fenring(r):
     r.b('body', -4.2, -2.8, 1.4, 8.4, 3.2, 1.2, p['a'], (-8, 0, 0), bord=p['n']); r.lr('body', -4.6, -2.4, -2.4, 1, 3, 4.6, p['a'], bord=p['n'])
     r.b('body', -3, 1, -4, 6, .9, .8, p['n']); r.b('body', -1.2, 1.6, -4.3, 2.4, 2.6, .9, p['n']); r.b('body', -.6, 2.3, -4.8, 1.2, 1.2, .6, 'na_brique'); H.cotes(r, p['a'], 10, p['c']); r.b('right_arm', -3.6, 6.4, -2.6, 4.9, 3.8, 5.2, p['s'])
 
+def mentat_master(r):
+    p = P['me']; H.nez(r, p); H.oreilles(r, p); T.coupe(r, 0, 'hr_gris')
+    # human computer (Hawat in the 2021 film): dark sapho mark on the lower lip, plain olive tunic with a high collar,
+    # black belt and shoulder strap, pale open parasol resting on the shoulder
+    r.b('head', -.6, -1.7, -4.6, 1.2, 1.7, .8, 'me_sapho')
+    r.b('body', -4.7, -1.8, -2.9, 9.4, 2.4, 5.8, p['a'], bord=p['c']); r.b('body', -5.2, .4, -3.2, 10.4, 9, 6.4, p['a'])
+    r.b('body', -.5, .8, -3.8, 1, 8.4, .8, p['b']); r.b('body', 1.6, 2.6, -3.9, 2.4, .8, .9, p['m'])
+    r.b('body', -1, -1.6, -4.2, 2, 12.6, 1, p['s'], (0, 0, 32), (0, 4.6, -3.6)); r.b('body', -1, -1.6, 3.1, 2, 12.6, .8, p['s'], (0, 0, -32), (0, 4.6, 3.4))
+    r.b('body', -5.5, 8.8, -3.6, 11, 2, 7.2, p['s']); r.b('body', -1.5, 8.5, -4.2, 3, 2.6, .9, p['m'])
+    r.lr('body', -5.2, 10.6, -3.5, 5, 7.2, 1.1, p['a'], anim='pan', force=.35, piv=(-2.6, 10.8, -3), bord=p['b']); H.cotes(r, p['a'], 7, p['b'])
+    r.b('body', -5, 10.6, 2.6, 10, 7.4, 1, p['a'], (4, 0, 0), (0, 10.6, 3), 'cape', bord=p['b'])
+    r.lr('right_arm', -4, -2.6, -2.9, 5.6, 2.6, 5.8, p['a'], bord=p['c']); r.lr('right_arm', -3.6, 0, -2.6, 4.8, 7.4, 5.2, p['a']); r.lr('right_arm', -3.9, 6.8, -2.9, 5.4, 2, 5.8, p['b'])
+    # calculating slate at the belt
+    r.b('body', 5, 10.4, -2.4, 1.4, 5, 4.4, p['m'], (0, 0, -5)); r.b('body', 6.3, 11.2, -1.7, .6, 3.2, 3, p['l'], (0, 0, -5))
+    t, o = (-56, 0, 0), (0, 2, 4.4)
+    r.b('body', -4.6, -10, 4, 1, 16, 1, 'gy_bois2', t, o)
+    for w, d in ((20, 8.4), (8.4, 20), (15.4, 15.4)): r.b('body', -4.1 - w / 2, -9.2, 4.5 - d / 2, w, .8, d, 'me_toile', t, o, bord='gy_bois2')
+    r.b('body', -8.6, -10, 0, 9, .9, 9, 'me_toile', t, o, bord='gy_bois2'); r.b('body', -4.9, -11.2, 3.7, 1.6, 1.4, 1.6, 'gy_bois2', t, o)
+    H.bottes(r, p, 5)
+
 # name of the preset -> (drawing, palette, class of the base paint, blue spice eyes, woman)
 GENS = dict(choam_factor=(choam_factor, 'cf', 'civil', 0, 0), guild_agent=(guild_agent, 'gu', 'civil', 1, 0), planetologist=(planetologist, 'pl', 'civil', 1, 0),
   water_seller=(water_seller, 'ws', 'civil', 1, 0), worm_master=(worm_master, 'wm', 'garde', 1, 0), fremen_naib=(fremen_naib, 'na', 'noble', 1, 0),
@@ -196,7 +218,7 @@ GENS = dict(choam_factor=(choam_factor, 'cf', 'civil', 0, 0), guild_agent=(guild
   harkonnen_officer=(harkonnen_officer, 'hk', 'garde', 0, 0), sardaukar_bashar=(sardaukar_bashar, 'co', 'garde', 0, 0),
   reverend_mother=(reverend_mother, 'bg', 'noble', 1, 1), sister_a=(sister_a, 'bg', 'civil', 0, 1), sister_b=(sister_b, 'bg', 'civil', 0, 1),
   gurney=(gurney, 'gy', 'garde', 0, 0), jamis=(jamis, 'ja', 'garde', 1, 0), farok=(farok, 'fa', 'civil', 1, 0), rabban=(rabban, 'hk', 'garde', 0, 0), baron=(baron, 'hk', 'noble', 0, 0),
-  feyd=(feyd, 'hk', 'garde', 0, 0), fenring=(fenring, 'fe', 'noble', 0, 0))
+  feyd=(feyd, 'hk', 'garde', 0, 0), fenring=(fenring, 'fe', 'noble', 0, 0), mentat_master=(mentat_master, 'me', 'civil', 0, 0))
 def job(nom): return nom.replace('_', '')  # the marker only accepts [a-z]+
 
 def peau(nom):

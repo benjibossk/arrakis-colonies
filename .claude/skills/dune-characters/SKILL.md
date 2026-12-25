@@ -6,6 +6,9 @@ description: Generate people of Arrakis Colonies in the approved House style - c
 
 The owner approved this style ("this is the style we aim for"). Every character comes from the same generators; no hand-painted skin, no vanilla look. Rules and palettes: `docs/HOUSE_STYLE.md`. Boards first: skill `dune-reference-boards`.
 
+## Mandatory: relief, never flat
+Every NPC wears relief clothes, no exception: named NPC, merchant, guard, extra, player. No flat skin, no vanilla villager body. The name must carry `"insertion":"dune:<house>/<job>"` (or `dune:pnj/<name>`, drawn in `tools/pnj_dune.py`); without it the game shows the flat fallback. `tools/ci_checks.py` (`check_npc_relief`) blocks the merge. Compare a new NPC side by side with the ones already done: two NPCs must never share an outfit.
+
 ## Pieces
 | Tool | Draws |
 |---|---|

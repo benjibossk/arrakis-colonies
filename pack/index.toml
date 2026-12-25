@@ -1181,6 +1181,10 @@ file = "kubejs/assets/dune/textures/entity/npc/jamis.png"
 hash = "0897f4e5df6c1a6a9c36aabac347eb4784b4ca816f884c814c5dd936215bd6b2"
 
 [[files]]
+file = "kubejs/assets/dune/textures/entity/npc/mentat_master.png"
+hash = "6fc33921c6de84cdec01b5e928fdaeb4bff01d94ea3631a6173d6abdb4b19e1a"
+
+[[files]]
 file = "kubejs/assets/dune/textures/entity/npc/planetologist.png"
 hash = "0196a6f9f402b3844a37a4a866fc254c6083dd76efad2a5c329c86f04cdce1fc"
 
@@ -12897,6 +12901,10 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/jamismale1.png"
 hash = "55de7d2f9521f24286380e3c5af4106fbf86b671fdfd2df7bee8faf1d642f92b"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/mentatmastermale1.png"
+hash = "d890d571a49e980b7d1acacd8b8fff2ef93da1534c0894224be65d8269451e99"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/planetologistmale1.png"
 hash = "f0a34e5efea1202c512adf6863fc8388cfdc1324a08e00982c5a99e3406df668"
 
@@ -15314,7 +15322,7 @@ hash = "c5f20e98268561477a9ecb7c08fe1188e29421d26c5c038fd920df994ffa2d2f"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/mentat_master.npc.snbt"
-hash = "940ce7a4d0a9671c8113c0f3f52359cdb0c600d038ae9d5a82e5f6985b7ea4dd"
+hash = "cb6c67dccd0ea682b2a5766f27c19a0715167319ede983da44aa03f30e2e5a02"
 
 [[files]]
 file = "kubejs/data/dune_peuples/easy_npc/preset/humanoid/planetologist.npc.snbt"
@@ -15862,7 +15870,7 @@ hash = "3614a5f08289702c8c3628736c1af9ec7918cb457343488ec07ed43ed81f0c07"
 
 [[files]]
 file = "kubejs/server_scripts/dune_camps.js"
-hash = "f3933e61a4ab13727105ea389fec7996cfaecb0d9c364922c824a7cbea591f80"
+hash = "1b47d5e6c8f2024e2d0aac2a9450fc17adecbe988590d2151974cd0b2c5f49eb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_challenge.js"
@@ -15898,7 +15906,7 @@ hash = "a725078f3fd50449ebb61eeb97567875d5011f77115846f1fb7094f143b44f9e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"
-hash = "e37ed1c0f4d048bb1c807b13df601d0c1675bf60e4010ca692349aca92b86e6b"
+hash = "99e0f8d6966be1a0f9e4e009d42e043233cdc5e9e574d11798a4ab94fb84a31a"
 
 [[files]]
 file = "kubejs/server_scripts/dune_glowglobe.js"
@@ -16014,7 +16022,7 @@ hash = "204e9dd2fe1d7c12786ad209c8fb57c83695ce0b19201e82175112d8e5a5bc12"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sietch.js"
-hash = "75ab7969e55c2672cf0d876f7c14f7c96173abc8a84ff79472bb4ed579970b3b"
+hash = "3f17a67aa12fb5cf0f8210094eb5e6998b66d51a0afc794a443d7b20024e7f4b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_smugglers.js"

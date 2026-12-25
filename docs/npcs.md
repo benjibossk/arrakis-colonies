@@ -73,5 +73,6 @@ As an operator, standing where the NPC should appear:
 | `baron` | Baron Vladimir Harkonnen, on Giedi Prime |
 | `feyd` | Feyd-Rautha Harkonnen, on Giedi Prime |
 | `fenring` | Count Hasimir Fenring, on Kaitain |
+| `mentat_master` | Mentat master: olive tunic, sapho mark, pale parasol |
 | `jamis` | Jamis, in the sietch of Stilgar |
 | `farok` | Farok, veteran of the Jihad, in his house of the veterans' quarter |

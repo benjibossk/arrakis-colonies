@@ -200,11 +200,16 @@ function caravanMayCome(p, f) {
   // Fremen cross the open sand at night only
   return f != 'fremen' || p.server.overworld().dayTime() % 24000 > 13000
 }
+// House folder of the relief outfit worn by the merchant of each faction
+const CARAVAN_LOOK = { smugglers: 'contrebande', bene_gesserit: 'benegesserit' }
 function sendCaravan(p, f) {
+  const name = TO('merchant.' + f)
+  name.color = REP[f].couleur
+  name.insertion = `dune:${CARAVAN_LOOK[f] || f}/courier`
   const a = Math.random() * Math.PI * 2
   const x = Math.floor(p.x + Math.cos(a) * 12), z = Math.floor(p.z + Math.sin(a) * 12)
   p.server.runCommandSilent(`execute in ${p.level.dimension} positioned ${x} ${Math.floor(p.y)} ${z} positioned over motion_blocking_no_leaves run summon minecraft:wandering_trader ~ ~ ~ ` +
-    `{CustomName:'${TJ('merchant.' + f, REP[f].couleur)}',Tags:["${f}"],DespawnDelay:6000,Offers:{Recipes:[${offers(f, p)}]}}`)
+    `{CustomName:'${JSON.stringify(name)}',Tags:["${f}"],DespawnDelay:6000,Offers:{Recipes:[${offers(f, p)}]}}`)
   p.tell(TR('caravan.approach', TR('merchant.' + f)).color(REP[f].couleur))
   warMarketLines(warGet(p.server)).forEach(line => p.tell(line)) // dune_war.js
 }
