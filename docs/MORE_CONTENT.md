@@ -906,3 +906,41 @@ Hours, guessed with the rates of the recount (3 / 8 min a trip), each job done o
 (enemy buyers depend on the House, 24 for the Bene Gesserit), so **1.3 h low, 3.5 h probable**. Nine are a first
 time under their rule, the rest is half varied. Days of waiting and the crafting of the goods are not counted.
 Jobs with a plan copy also need that plan.
+
+## War goods (built)
+
+`/dune_wargoods`, or the button on the card of the front. Table, lines and rules in `dune_wargoods_engine.js`, game side in
+`dune_wargoods.js`, test in `tools/test_wargoods.js` (`-v` prints the 78 pairs), textures in `tools/wargoods_textures.py`.
+
+Each operation asks for three goods of three families, the ones asked for the longest ago. They are a bonus: the front
+opens, fights and wins without them. They go in the depot by hand or by convoy, like bread. A part of the delivery gives
+that part of the effect. What is left is lost with that front.
+
+| Good | Its line | At the front |
+| --- | --- | --- |
+| Cartridge belt | assembly in series: saw, two deployers, press, twice | our soldiers hit harder as a wave starts |
+| Spice fuel | mixer over a lit burner | an ornithopter burns the closest enemies, once a wave |
+| Field mortar | mechanical crafters, 3 by 5 | shells on the biggest enemy group |
+| Barbed wire | press, then rolling mill | enemies slowed near the posts |
+| Sandbag | crushing wheels, then deployer | our soldiers take less damage as a wave starts |
+| Caltrop | saw, then fan behind fire | each enemy hurt once |
+| Field dressing | seed oil by compacting, then spout | fallen soldiers come back at the next wave |
+| Mask filter | mixer with water, then fan behind water | fighting players heal near the posts |
+| Polished rose quartz | sandpaper, by hand or by deployer | the enemy captain starts wounded |
+| Signal flare | millstone, then compacting | enemies glow |
+| Smoke canister | seed oil by compacting, then cold mixer | enemy riflemen cannot shoot as a wave starts |
+| Shield cell | tesla coil: electricity is the limit | stops the first shells of their gun |
+| Precision mechanism | three deployers, five times, failed pieces to sort | silences their gun at wave 2 or 3 |
+
+Choices made:
+
+- 13 goods, not 20: past these, a new good repeated a line or an effect. A test refuses a good whose line is contained in another.
+- Quantities, values and strengths are all in `WAR_GOODS`. They are guesses, to be set after a measure in the game.
+- Smoke is asked for only against an enemy with riflemen (Harkonnen, Fremen).
+- Pay: each good adds its value to the pool, half as much again at most. Nobody else is paid less for it.
+- Without a factory: bread, water, gunpowder, iron, squads and fighting count as before. The quartz can be polished by hand.
+- Our recipes only go from materials to war goods, and nothing takes a war good back: no free matter.
+
+Hours, guessed: spice fuel and quartz ask for no new line, so 11 lines. At 45 min each (the low case of the recount) **8 h**,
+at 1.5 h each (its guess) **16 h**, for the builder only and once. Nothing is counted for the other players nor for
+making the same good again. Seeing the 13 goods takes five fronts at least. Time two different lines before trusting this.

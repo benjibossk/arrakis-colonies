@@ -1,0 +1,17 @@
+// War goods and their half-finished pieces (server_scripts/dune_wargoods_engine.js). Textures: tools/wargoods_textures.py
+StartupEvents.registry('item', e => {
+  e.create('dune:wg_belt_open').displayName('Unfinished Cartridge Belt')
+  e.create('dune:wg_belt').displayName('Cartridge Belt')
+  e.create('dune:wg_mortar').displayName('Field Mortar').maxStackSize(16)
+  e.create('dune:wg_ballast').displayName('Ballast')
+  e.create('dune:wg_sandbag').displayName('Sandbag')
+  e.create('dune:wg_caltrop_raw').displayName('Soft Caltrop')
+  e.create('dune:wg_caltrop').displayName('Caltrop')
+  e.create('dune:wg_dressing').displayName('Field Dressing')
+  e.create('dune:wg_felt').displayName('Raw Felt')
+  e.create('dune:wg_filter').displayName('Mask Filter')
+  e.create('dune:wg_flash').displayName('Flash Powder')
+  e.create('dune:wg_flare').displayName('Signal Flare')
+  e.create('dune:wg_smoke').displayName('Smoke Canister')
+  e.create('dune:wg_cell').displayName('Shield Cell').maxStackSize(16)
+})

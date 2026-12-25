@@ -200,6 +200,7 @@ function frontCard(s, p) {
   p.tell(TR('front.posts', f.posts, need, have, Math.max(0, need - have)).color(have < need ? 'red' : 'green'))
   p.tell(TR('front.supplies', f.have.bread + '/' + f.need.bread, f.have.water + '/' + f.need.water,
     f.have.powder + '/' + f.need.powder, f.have.sheet + '/' + f.need.sheet).color('gray'))
+  if (typeof wgLine == 'function') wgLine(p, f) // dune_wargoods.js
   const missing = frontMissing(f)
   if (missing.length) p.tell(TR('front.missing', frontList(missing.map(k => TR('front.need.' + k)))).color('yellow'))
   if (frontEmptyPosts(f) > 0) p.tell(TR('front.cannot').color('red'))
@@ -212,7 +213,7 @@ function frontCard(s, p) {
   dvTellraw(s, p, row)
   dvTellraw(s, p, [dvButton('front.button.charge', 'gray', '/dune_front charge', FRONT_CHARGE), ' ',
     dvButton('front.button.baton', 'gray', '/dune_front baton'), ' ', dvButton('convoy.button.card', 'gray', '/dune_convoy'), ' ',
-    dvButton('company.button.card', 'gray', '/dune_company')])
+    dvButton('company.button.card', 'gray', '/dune_company'), ' ', dvButton('wg_button.card', 'gray', '/dune_wargoods')])
 }
 
 // ---------- the depot ----------
@@ -406,6 +407,7 @@ function frontNextWave(s, st, mine) {
     else if (!short.bread) en.setHealth(en.getMaxHealth())
     en.frontNoShot(short.powder)
   })
+  if (typeof wgWave == 'function') wgWave(s, st, mine) // dune_wargoods.js
   warPut(s, st)
 }
 function frontGunShot(s, f, site, mine) {
@@ -456,6 +458,7 @@ function frontFightSecond(s, st) {
   const mine = frontSoldiers(s, 'dune_front_ours'), foes = frontSoldiers(s, 'dune_front_theirs')
   const spent = bat.wave >= 3 && bat.pending <= 0, chiefOut = bat.captain
   bat.since++
+  if (typeof wgSecond == 'function') wgSecond(s, st, mine, foes) // dune_wargoods.js
   // the next wave, after a breath
   if (bat.pending <= 0 && bat.wave < 3 && (foes.length == 0 || bat.since > 90)) {
     if (bat.rest > 0) bat.rest--

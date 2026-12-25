@@ -53,7 +53,7 @@ function frontScale(n) {
 }
 function frontNeed(n, diff) {
   let out = {}, f = frontScale(n).stock * FRONT_DIFFICULTY[diff]
-  Object.keys(FRONT_NEEDS).forEach(k => { out[k] = Math.round(FRONT_NEEDS[k].base * f) })
+  Object.keys(FRONT_NEEDS).filter(k => FRONT_NEEDS[k].base).forEach(k => { out[k] = Math.round(FRONT_NEEDS[k].base * f) })
   return out
 }
 // b: the players who fight; the three waves of the battle
@@ -122,6 +122,7 @@ function frontStart(st, house, land, n, diff) {
   st.frontTurn = (st.frontTurn || 0) + 1
   st.front = { id: st.frontCount, day: st.day, until: st.day + FRONT_DAYS, house: house, foe: st.own[land], land: land, n: n, diff: diff,
     need: need, have: have, posts: frontScale(n).posts, squads: [], seq: 0, levy: false, scouted: false, state: 'open' }
+  if (typeof wgDraw == 'function') wgDraw(st) // dune_wargoods_engine.js
   return st.front
 }
 // Called at the end of every war day (dune_war_engine.js). st.frontN, frontD, frontHouses are set by the game before.
@@ -166,12 +167,13 @@ function frontRewind(f) {
 function frontTake(f, item, count) {
   let key = Object.keys(FRONT_NEEDS).filter(k => FRONT_NEEDS[k].item == item)[0]
   if (!key) return { key: '', take: 0 }
-  let take = Math.max(0, Math.min(count, f.need[key] - f.have[key]))
+  let take = Math.max(0, Math.min(count, (f.need[key] || 0) - (f.have[key] || 0)))
+  if (!take) return { key: '', take: 0 }
   f.have[key] += take
   return { key: key, take: take }
 }
 const frontValue = (key, n) => FRONT_NEEDS[key].value * n
-const frontMissing = f => Object.keys(f.need).filter(k => f.have[k] < f.need[k])
+const frontMissing = f => Object.keys(f.need).filter(k => FRONT_NEEDS[k].base && f.have[k] < f.need[k])
 
 // ---------- squads ----------
 const frontMen = f => f.squads.reduce((s, q) => s + q.men.length, 0)
@@ -209,7 +211,7 @@ function frontFall(f, squad, troop) {
 // Each wave uses water, bread and gunpowder for every squad; what is missing is told
 function frontSpend(f) {
   let squads = f.squads.filter(q => q.men.length > 0).length, short = {}
-  Object.keys(FRONT_NEEDS).forEach(k => {
+  Object.keys(FRONT_NEEDS).filter(k => FRONT_NEEDS[k].base).forEach(k => {
     let want = FRONT_NEEDS[k].wave * squads
     short[k] = f.have[k] < want
     f.have[k] = Math.max(0, f.have[k] - want)
@@ -229,10 +231,11 @@ function frontVerdict(bat, held, posts, fighters, clear, now) {
 // gave: { player: value of the goods given }; fighters: [player]. 80 % for goods, 20 % for the fight.
 function frontPay(f, gave, fighters, result) {
   let pool = frontScale(f.n).solari * Math.min(1, FRONT_DIFFICULTY[f.diff]), out = {}
-  let full = Object.keys(f.need).reduce((s, k) => s + frontValue(k, f.need[k]), 0)
+  let full = Object.keys(f.need).filter(k => FRONT_NEEDS[k].base).reduce((s, k) => s + frontValue(k, f.need[k]), 0)
+  let extra = typeof wgWorth == 'function' ? wgWorth(f) : 0 // war goods are paid on top: dune_wargoods_engine.js
   let total = Object.keys(gave).reduce((s, id) => s + gave[id], 0)
   let rate = result == 'lost' || result == 'late' ? 0.5 : 1
-  Object.keys(gave).forEach(id => { out[id] = 0.8 * pool * rate * gave[id] / Math.max(total, full) })
+  Object.keys(gave).forEach(id => { out[id] = 0.8 * pool * (1 + extra / full) * rate * gave[id] / Math.max(total, full + extra) })
   if (result == 'won') fighters.forEach(id => { out[id] = (out[id] || 0) + 0.2 * pool / fighters.length })
   Object.keys(out).forEach(id => { out[id] = Math.floor(out[id] + 1e-9) })
   return out

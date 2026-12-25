@@ -45,7 +45,7 @@ function convoyPlaces(s, mine) {
 const convoyPlace = (s, c) => convoyPlaces(s, c.house).filter(q => q.to == c.to && (q.op || 0) == c.op)[0] || null
 const convoyPlaceName = to => to == 'front' ? TR('convoy.place.front') : TR('convoy.place.post', to.substring(4))
 const convoyPlaceJson = to => to == 'front' ? TO('convoy.place.front') : TO('convoy.place.post', to.substring(4))
-const convoyGoods = c => frontList(Object.keys(FRONT_NEEDS).filter(k => convoyCount(c, k)).map(k => TR('convoy.goods', convoyCount(c, k), TR('front.need.' + k))))
+const convoyGoods = c => frontList(Object.keys(FRONT_NEEDS).filter(k => convoyCount(c, k)).map(k => TR('convoy.goods', convoyCount(c, k), FRONT_NEEDS[k].base ? TR('front.need.' + k) : wgName(k))))
 const convoyMates = (s, c) => joueurs(s).filter(p => convoyMate(c, frontId(p)))
 
 // ---------- the card ----------

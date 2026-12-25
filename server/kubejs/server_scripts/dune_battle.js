@@ -644,7 +644,7 @@ function battleIntake(s) {
   const need = battleNeeds(run ? run.b.n : n.n, run ? run.b.diff : n.diff)
   const stock = run ? run.b.stock : d.stock
   const items = { fuel: 'dunemm:spice_fuel' }
-  Object.keys(FRONT_NEEDS).forEach(k => { items[k] = FRONT_NEEDS[k].item })
+  Object.keys(FRONT_NEEDS).filter(k => FRONT_NEEDS[k].base).forEach(k => { items[k] = FRONT_NEEDS[k].item })
   let changed = false
   for (let i = 0; i < box.getContainerSize(); i++) {
     let stack = box.getItem(i)
