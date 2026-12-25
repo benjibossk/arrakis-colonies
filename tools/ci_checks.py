@@ -139,6 +139,8 @@ def main():
     errors += run('node', 'tools/test_leaders.js')
     errors += run('node', 'tools/test_ops.js')
     errors += run('node', 'tools/test_eras.js')
+    errors += run('node', 'tools/test_plans.js')
+    errors += run('node', 'tools/test_routes_game.js')
     errors += run(sys.executable, 'tools/check_rhino_const.py')
     errors += run(sys.executable, 'tools/sync_pack_kubejs.py', '--check')
     errors += run(sys.executable, 'tools/build_quests.py', '--check')

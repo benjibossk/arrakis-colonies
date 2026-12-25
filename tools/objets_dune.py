@@ -487,6 +487,32 @@ BLUEPRINTS = {
     'guild': ((190, 132, 240), lambda d, c: (
         d.rounded_rectangle((3, 8, 36, 20), 5, outline=c), d.ellipse((29, 8, 37, 20), outline=c),
         d.ellipse((31, 11, 35, 17), fill=c), [d.line((x, 8, x, 20), fill=c) for x in (10, 17, 24)])),
+    # the rare plans in three fragments (dune_plans.js)
+    'accumulator': ((236, 212, 84), lambda d, c: (
+        [d.rectangle((x, 8, x + 7, 23), outline=c) for x in (5, 16, 27)], [d.rectangle((x + 2, 5, x + 5, 8), fill=c) for x in (5, 16, 27)],
+        d.line((8, 3, 31, 3), fill=c), [d.line((x + 3, 3, x + 3, 5), fill=c) for x in (5, 16, 27)],
+        [d.rectangle((x + 2, y, x + 5, y + 1), fill=c) for x in (5, 16, 27) for y in (12, 16, 20)])),
+    'interface': ((98, 230, 208), lambda d, c: (
+        d.rectangle((3, 7, 14, 21), outline=c), d.rectangle((26, 7, 37, 21), outline=c), d.rectangle((14, 11, 17, 17), fill=c),
+        d.rectangle((23, 11, 26, 17), fill=c), d.line([(21, 9), (19, 14), (21, 14), (19, 19)], fill=c), d.ellipse((6, 11, 11, 16), outline=c))),
+    'quickfiring': ((240, 120, 96), lambda d, c: (
+        d.rectangle((3, 10, 24, 18), outline=c), d.rectangle((24, 7, 31, 21), fill=c), d.line((31, 9, 37, 5), fill=c, width=2),
+        d.line((3, 14, 22, 14), fill=c), d.ellipse((12, 19, 20, 27), outline=c), d.ellipse((15, 22, 17, 24), fill=c))),
+    'loader': ((228, 172, 96), lambda d, c: (
+        d.rectangle((25, 8, 37, 20), outline=c), d.line((3, 14, 20, 14), fill=c, width=2), d.rectangle((14, 10, 20, 18), fill=c),
+        d.line([(28, 11), (34, 14), (28, 17)], fill=c), d.rectangle((3, 22, 24, 24), outline=c), [d.point((x, 23), c) for x in (6, 11, 16, 21)])),
+    'fuze': ((232, 96, 140), lambda d, c: (
+        d.polygon([(20, 3), (25, 13), (25, 23), (15, 23), (15, 13)], outline=c), d.line((15, 13, 25, 13), fill=c), d.rectangle((18, 16, 22, 20), fill=c),
+        [d.arc((20 - r, 6 - r + 4, 20 + r, 6 + r + 4), 200, 340, fill=c) for r in (12, 16)])),
+    'manta': ((120, 150, 240), lambda d, c: (
+        d.polygon([(20, 5), (25, 10), (38, 17), (27, 17), (20, 21), (13, 17), (2, 17), (15, 10)], fill=c), d.line((20, 21, 20, 27), fill=c),
+        d.line((20, 7, 20, 14), fill=(16, 26, 38, 255)))),
+    'worm_tractor': ((214, 180, 110), lambda d, c: (
+        d.rectangle((3, 12, 17, 19), outline=c), [d.ellipse((x, 18, x + 5, 23), outline=c) for x in (3, 8, 13)], d.line((17, 15, 25, 15), fill=c),
+        d.arc((22, 5, 38, 23), 90, 270, fill=c, width=2), d.ellipse((29, 9, 38, 19), outline=c), d.ellipse((32, 12, 35, 16), fill=c))),
+    'troop_transport': ((150, 214, 130), lambda d, c: (
+        d.polygon([(3, 9), (31, 9), (37, 14), (31, 19), (3, 19)], outline=c), d.rectangle((3, 5, 8, 9), fill=c), d.rectangle((3, 19, 8, 23), fill=c),
+        [(d.ellipse((x, 11, x + 2, 13), fill=c), d.line((x + 1, 13, x + 1, 17), fill=c)) for x in (8, 13, 18, 23)])),
 }
 
 
@@ -511,7 +537,7 @@ def schematic(kind):
         m.box((x, 4.2, 6.9), (x + 1.8, 12.2, 9.1), 'hide')
         m.box((x + .2, 12, 6.7), (x + 1.6, 13.4, 9.3), 'bronze')
         m.box((x + .2, 2.8, 6.6), (x + 1.6, 4.2, 9.4), 'bronze')
-    tint = {'ornithopter': 'blue', 'harvester': 'spice', 'carryall': 'pale', 'guild': 'blue'}[kind]
+    tint = {'ornithopter': 'blue', 'harvester': 'spice', 'carryall': 'pale', 'guild': 'blue'}.get(kind, 'spice')
     for i in range(3):
         m.box((6 + i * 1.6, 3.2, 6.6), (6.9 + i * 1.6, 3.9, 7), tint if i == 0 else 'gun')
     m.drum((0, 14.1, 8), .8, 4, 12, 'gun', 'x')          # rolled film above
