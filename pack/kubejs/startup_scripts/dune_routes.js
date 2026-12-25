@@ -6,4 +6,7 @@ StartupEvents.registry('item', e => {
   ;['atreides', 'harkonnen', 'fremen', 'bene_gesserit', 'smugglers', 'corrino'].forEach(k => {
     e.create('dune:trophy_' + k).displayName('Trophy: ' + k.replace('_', ' ')).maxStackSize(1).rarity('epic')
   })
+  ;['rice', 'fur', 'spice', 'shigawire'].forEach(k => {
+    e.create('dune:cargo_' + k).displayName('Trade crate: ' + k).maxStackSize(4)
+  })
 })

@@ -158,6 +158,61 @@ test('no champion, no work', w => {
   assert.strictEqual(w.sent.length + w.walks, 0)
 })
 
+// ---------- negotiated trade ----------
+const TF = ['dune_trade_engine.js', 'dune_trade.js'], TN = ['TRADE', 'tradeLoad']
+test('a voyage of trade: bought here, sold there, the price falls and lives through a restart', w => {
+  const api = boot(w, TF, TN), a = api.enter('Ann', 'dune:caladan', 0, 0)
+  a.items['dune:solari'] = 200; a.port = true
+  api.run(a, 'dune_trade buy rice 4'); api.ticks(3)
+  assert.strictEqual(a.items['dune:cargo_rice'], 4); assert.strictEqual(a.items['dune:solari'], 40)
+  api.run(a, 'dune_trade buy rice 4'); api.ticks(3); assert.ok(a.told.includes('trade.no.money'))
+  api.run(a, 'dune_trade sell rice 4'); api.ticks(3); assert.ok(a.told.includes('trade.no.sell'))
+  assert.strictEqual(a.items['dune:solari'], 40)
+  a.dim = 'dune:arrakis'; api.run(a, 'dune_trade sell rice 1'); api.ticks(3)
+  assert.strictEqual(a.items['dune:solari'], 130)
+  const api2 = again(w, TF, TN)
+  api2.run(a, 'dune_trade sell rice 4'); api2.ticks(3)
+  assert.ok(!a.items['dune:cargo_rice']); assert.ok(a.items['dune:solari'] < 130 + 3 * 90 && a.items['dune:solari'] > 300)
+  const had = a.items['dune:solari']
+  api2.run(a, 'dune_trade sell rice 4'); api2.ticks(3); assert.ok(a.told.includes('trade.no.crate')); assert.strictEqual(a.items['dune:solari'], had)
+  a.port = null; api2.run(a, 'dune_trade buy rice 1'); api2.ticks(3); assert.ok(a.told.includes('trade.no.buy'))
+})
+test('one bargain a day, none without goods; an embargo closes the counter', w => {
+  const api = boot(w, TF, TN), a = api.enter('Ann', 'dune:arrakis', 0, 0); a.port = true
+  api.run(a, 'dune_trade bargain rice'); api.ticks(3); assert.ok(a.told.includes('trade.no.crate'))
+  a.items['dune:cargo_rice'] = 3
+  api.run(a, 'dune_trade bargain rice'); api.ticks(3); assert.ok(a.told.includes('trade.deal') || a.told.includes('trade.refused'))
+  api.run(a, 'dune_trade bargain rice'); api.ticks(3); assert.ok(a.told.includes('trade.no.asked'))
+  w.embargo = 'smugglers'
+  api.run(a, 'dune_trade sell rice 1'); api.ticks(3); assert.ok(a.told.includes('trade.no.embargo')); assert.strictEqual(a.items['dune:cargo_rice'], 3)
+  assert.strictEqual(api.run(a, 'dune_trade again'), false)
+  ;['dune.trade.deal', 'dune.trade.refused'].forEach(k => spoken.add(k))
+})
+
+// ---------- factory orders ----------
+const OF = ['dune_plans_engine.js', 'dune_plans.js', 'dune_orders_engine.js', 'dune_orders.js'], ON = ['orderLoad', 'plansLoad', 'PLANS']
+test('orders: shared by a team, paid once, a fragment for the large one, through a restart', w => {
+  const api = boot(w, OF, ON), a = api.enter('Ann', 'dune:arrakis', 0, 0), b = api.enter('Bob', 'dune:arrakis', 2, 0)
+  w.teams.t = ['id-Ann', 'id-Bob']
+  api.run(a, 'dune_orders'); api.ticks(3); assert.ok(a.told.includes('order.where'))
+  const row = i => api.g.orderLoad(api.s).teams[0].o[i], id = i => 'create:' + row(i)[1]
+  assert.strictEqual(api.g.orderLoad(api.s).teams.length, 1)
+  a.items[id(2)] = 100; api.run(a, 'dune_orders deliver large'); api.ticks(3); assert.strictEqual(a.items[id(2)], 100)   // no spaceport here
+  a.port = b.port = true
+  const need = row(2)[2], good = id(2)
+  api.run(a, 'dune_orders deliver large'); api.ticks(3)
+  assert.ok(!a.items[good]); assert.strictEqual(a.items['dune:solari'], 12); assert.strictEqual(row(2)[3], 100)
+  const api2 = again(w, OF, ON)
+  b.items[good] = need; api2.run(b, 'dune_orders deliver large'); api2.ticks(3)
+  assert.strictEqual(b.items[good], 100); assert.strictEqual(a.items['dune:solari'] + b.items['dune:solari'], Math.floor(need * 0.12))
+  assert.ok(b.told.includes('order.done')); assert.ok(b.told.includes('plan.found')); assert.ok(a.told.includes('order.done'))
+  const had = b.items['dune:solari']
+  api2.run(b, 'dune_orders deliver large'); api2.ticks(3); assert.ok(b.told.includes('order.full')); assert.strictEqual(b.items['dune:solari'], had); assert.strictEqual(b.items[good], 100)
+  api2.run(b, 'dune_orders deliver small'); api2.ticks(3); assert.ok(b.told.includes('order.none'))
+  w.time += 5 * 24000; api2.run(b, 'dune_orders'); api2.ticks(3); assert.strictEqual(api2.g.orderLoad(api2.s).teams[0].o[2][3], 0)
+  assert.strictEqual(api2.run(b, 'dune_orders again'), false)
+})
+
 // ---------- every text said exists ----------
 test('texts', w => {
   const lost = Array.from(spoken).filter(k => !/voyage\.dest/.test(k) && !words[k])

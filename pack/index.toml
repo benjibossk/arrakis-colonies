@@ -258,47 +258,47 @@ hash = "d2d30af0495aa1ed92a7e1d35a3987642dd0a47005ca450a817eaf492af771af"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "a01a34452da857a1740fbd1f62ab0fbd21f4de1381bad7ecfe4872b0761be563"
+hash = "4473404bd9356177ff0a8b2902ef5b77fb28a369b35833368ea0e7e8e9958560"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "85373fc5cc3abfb017de8e7bba2d07c2eb5b4257e8d5b4c92728c02dbd275ddb"
+hash = "65024113a3ad203763b1ea6ba0ffde514bdf478dda47ed4a3fb9676e1e4e9101"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "319c63f443cbfb2a7f6280be46c9cbb0cbcaa7399a994cfb91a3f13264f878fe"
+hash = "780559042672cf725bcce3c5164bcf2b94763ae97b203cc1b929420d245193e5"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "c166f06fa600de24e34a9268fd015d4b779bf1b184c109afb7ddd35396156d9c"
+hash = "e2a2813fba64b59badab1ace541d8ea01be508420289cd1a015e8d32a56eafe3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "f7cd5d10cc7e075563f8b6fcf6fb8e66b63d29ddb8bd66fdde47cb3a81d053d4"
+hash = "170100d05fa3e93fa7844d89762313a09e4097947a0ba5d305d878570e15e951"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "f4cf2859c6c09185330fbb06ddd52ee6f61552fbb4c36f89b237fd1da8339c66"
+hash = "a26f85c0986299d5d10d58eb496ed0dcae1bd86c7d2be60d57e6c3b45e708e06"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "717c0df571ce86a7e85e0eac9fe70498c11652281049c788552c01c189bb838c"
+hash = "45f817c7e9b0ffa5637de5955215cec370147f663686964b2b000e02d506db35"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "627a589dbbccee8eb67332c9fbcce79d6fd486c3761cc440b4312795a1d1da9f"
+hash = "2cefde7f7586d99300c233f055ed5831b49ec15dba0cbd5adaf6e3ad27870340"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "cb5c3303757daaf3b953cfa335b173dfe8509bf1d2cc4a0716bb4db3f9a7fbf7"
+hash = "cacc69a936b45b2d55cd8c8696aab50d05cecef2ceb42821fc06d0406ad6bb1c"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "ad528c9b0faf898d38936def271a79b094bc3fab654d8531a6c8e24d7bfa88b6"
+hash = "fa2472b9c61be2ca7ad61f5bb1dac6e012de60291f20177696788501648d0968"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "43d9c2b9b8ed6c589ba4dd8d52c10babd163458ea234a660769bc7505b90cad3"
+hash = "daef2e301bcb55bba5e63cd32e8f8d2cf138c50bc5e24eb6f73434adfb0b482b"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/death_still.json"
@@ -315,6 +315,22 @@ hash = "3c0d6d2e2ed008150dcd16b492e3d201f402abfa92f051e0dc19f79e410f19b4"
 [[files]]
 file = "kubejs/assets/dune/models/block/windtrap.json"
 hash = "1d6b6a6f1033caa99122dade1bdbe7afbfecd9f514a1df7ecf49d0b7b9020556"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/cargo_fur.json"
+hash = "9896386b1cd8cf4c61a74f055d29e86028207563fac560af55ff3f6ad1935b8a"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/cargo_rice.json"
+hash = "5bb8ae537a6fa1d6b67a7216cd97f2ce9ecf8dc38a40a41a8673917123bd2a4f"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/cargo_shigawire.json"
+hash = "e1d6363c98d8a8353b3c846a24ad75a6d906529262985709ca40def20d1df2ac"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/cargo_spice.json"
+hash = "5c3a7057d72acdd14319a45a7fc45671ccdec433adec8ec476965b1050f5ced4"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/contraband_crate.json"
@@ -1579,6 +1595,22 @@ hash = "367d563d4e591a440decc6a5bf7827759fe9a9ff84efe4fe061dd4f2f6eb00ff"
 [[files]]
 file = "kubejs/assets/dune/textures/item/muster_smugglers.png"
 hash = "ca0896d3cbe4533f95c36d09f2f9c510c25b795983b21bc6523f0a38ab5e0900"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/cargo_fur.png"
+hash = "f90f2fb0ea69367ab5cf7fb06ba03d63f2ba4db71dca73f80d4e7e545e91d99e"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/cargo_rice.png"
+hash = "e04eed9ca9949c969f0e6551d0efda04fe7f3bf98d1c0701b5fa6da0f03801bf"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/cargo_shigawire.png"
+hash = "dee9d76ce6d22b202a9c8443b175ee7c0ea6fbedee9f1a6db7839e84a23d9383"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/obj/cargo_spice.png"
+hash = "4dc7da1333ded045af43da184352720343982a16115bfe397e28e80b99f8b8d7"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/obj/contraband_crate.png"
@@ -16649,6 +16681,14 @@ file = "kubejs/server_scripts/dune_ops_engine.js"
 hash = "910435ef0909caa22be50f3d12f8cca5cec29884ca48fdb49bcbaa7529d5556b"
 
 [[files]]
+file = "kubejs/server_scripts/dune_orders.js"
+hash = "392c22ed1bb6474972a9280fde0c7973b8118bcac8686844f1ed45bd7e485d05"
+
+[[files]]
+file = "kubejs/server_scripts/dune_orders_engine.js"
+hash = "1f344ae0b634ec5f54ca05e39faf0404e1ee721932dfdc96d8fff7880e6b8322"
+
+[[files]]
 file = "kubejs/server_scripts/dune_pillards.js"
 hash = "cde0cd101a052c2b56e819b6d3fd9ddda385ba3acc706a4a3fd90326362438ce"
 
@@ -16741,6 +16781,14 @@ file = "kubejs/server_scripts/dune_tleilax.js"
 hash = "584d8671bbe27965253d5ed9323f126f0f4e0c094d06dfd586835df8ad737768"
 
 [[files]]
+file = "kubejs/server_scripts/dune_trade.js"
+hash = "d5920cd110c7c212375eed0c84901b4014f55246862acf61b3ea087a746b1295"
+
+[[files]]
+file = "kubejs/server_scripts/dune_trade_engine.js"
+hash = "79d1d4215e3cf05aa035dbfcf5aa065c314243c334bf910a7c1ed0f0aaf0996e"
+
+[[files]]
 file = "kubejs/server_scripts/dune_voice_ready.js"
 hash = "9dd6124cf3e6dcffea132d48f303524028dca15f33acfc8fd3c5c95da423ccce"
 
@@ -16750,7 +16798,7 @@ hash = "7a3e6a2c03674688436477499be001c959c5ccd3215ee43ceaf63caa14e91cd6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voyages.js"
-hash = "2b13681db74939c11712f860b7aef8a4c43035e5e74ad27bf71969461a3ac5b7"
+hash = "e5ddbf86f221b7db25cb031667bec8ef83ef1cdf96cccf3d74297245f935fef3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_war.js"
@@ -16786,7 +16834,7 @@ hash = "88650d9c003d77fd9c1338d8872321f002fadcb1d197f7e8aec5e1abc3ae07aa"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_routes.js"
-hash = "3f4f643c9e0af78e3ac3b802976457ba213789d336356166be92c892c002fe11"
+hash = "a37919c9718dd1768da78b2182b558736788123d39112f5b15369511c8207e55"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_schematics.js"

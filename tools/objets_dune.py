@@ -742,6 +742,47 @@ def fremkit():
     return m
 
 
+def cargo(kind):
+    """Trade crate (dune_trade.js): an open crate whose goods show, one shape and colour per route."""
+    m = Model('cargo_' + kind, size=128)
+    m.box((1.5, .8, 2.5), (14.5, 2, 13.5), 'gun')
+    for z in (2.6, 12.6):                                # low open sides
+        m.box((2, 2.6, z), (14, 4.2, z + .8), 'hide')
+        m.box((2, 5, z), (14, 6.6, z + .8), 'hide')
+    for x in (2, 13.2):
+        m.box((x, 2.6, 3.4), (x + .8, 4.2, 12.6), 'hide')
+        m.box((x, 5, 3.4), (x + .8, 6.6, 12.6), 'hide')
+    for x in (1.4, 13):
+        for z in (2.2, 12.2):
+            m.box((x, 1.2, z), (x + 1.6, 8, z + 1.6), 'steel')
+    if kind == 'rice':                                   # three tied sacks
+        for x, z, h in ((5.3, 8, 9.4), (10.7, 6.2, 10.4), (10.5, 10, 8.4)):
+            m.box((x - 2.2, 2, z - 2.2), (x + 2.2, h, z + 2.2), 'canvas')
+            m.box((x - 1.6, h, z - 1.6), (x + 1.6, h + .8, z + 1.6), 'canvas')
+            m.box((x - .7, h + .8, z - .7), (x + .7, h + 1.5, z + .7), 'red')
+            m.box((x - 1.1, h + 1.5, z - 1.1), (x + 1.1, h + 2.3, z + 1.1), 'canvas')
+    elif kind == 'fur':                                  # rolled furs, strapped
+        for x, y in ((5.2, 4.6), (10.8, 4.6), (8, 9.2)):
+            m.drum((x, y, 0), 2.6, 3.6, 12.4, 'bone', 'z', 12)
+            m.drum((x, y, 0), 1.3, 3.3, 12.7, 'hide', 'z')
+        for z in (5.4, 9.6):
+            m.box((7.2, 11.6, z), (8.8, 12.2, z + 1), 'bronze')
+    elif kind == 'spice':                                # two sealed drums of spice
+        for x in (5.1, 10.9):
+            m.drum((x, 0, 8), 2.6, 2, 10, 'gun', 'y', 12)
+            m.drum((x, 0, 8), 2.75, 5.4, 7.6, 'spice', 'y', 12)
+            m.drum((x, 0, 8), 2.8, 9.4, 10.2, 'bronze', 'y', 12)
+            m.drum((x, 0, 8), 1.7, 10.2, 11, 'spice', 'y')
+    else:                                                # two reels of shigawire
+        for x in (4.9, 11.1):
+            m.drum((x, 7.2, 8), 1.9, x - 1.6, x + 1.6, 'ruby', 'x', 12)
+            for q in (-2, 1.6):
+                m.drum((x, 7.2, 8), 3.9, x + q, x + q + .4, 'steel', 'x', 16)
+        m.drum((0, 7.2, 8), .6, 2.2, 13.8, 'bronze', 'x')
+    show(m, (28, 212, 0), .86, (0, .8, 0), 'object', .55)
+    return m
+
+
 def trophy(kind):
     """Trophy of a champion of a House (dune_champions.js): his weapon or his trick on a plinth."""
     m = Model('trophy_' + kind, size=128)
@@ -799,6 +840,7 @@ OBJECTS = {f.__name__: f for f in (thumper, literjon, maker_hook, hook_head_item
                                    contraband_crate, solari, spice_fuel, spice, hunter_seeker, windtrap,
                                    stilltent, fremkit, fallen_body, death_still)}
 OBJECTS.update({'schematic_' + k: (lambda k=k: schematic(k)) for k in BLUEPRINTS})
+OBJECTS.update({'cargo_' + k: (lambda k=k: cargo(k)) for k in ('rice', 'fur', 'spice', 'shigawire')})
 OBJECTS.update({'trophy_' + k: (lambda k=k: trophy(k)) for k in ('atreides', 'harkonnen', 'fremen', 'bene_gesserit', 'smugglers', 'corrino')})
 
 
