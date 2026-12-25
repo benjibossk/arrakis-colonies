@@ -469,10 +469,14 @@ After any era the group may also choose **a new cycle**: back to era 1 with othe
 - A final battle is never passed by the war alone. It needs the great battle, which must call `eraDeed(server, 'battle_arrakeen')` or `'battle_enfeil'`, or the personal last act. Operator fallback: `/dune_era deed <id>`.
 - A council is settled at once when more than half of the active players (seen in the last 7 real days) agree; a player alone never waits. Otherwise it stays open for the absent, who are reminded at login, and closes after 24 real hours for an era, 72 for a new cycle, by the majority of the votes cast (none: the group stays).
 - The fragment legacy waits for plan fragments (batch 5) and is not offered yet.
-- Era 2 is a frame only: its milestones use existing deeds and it has no operation of its own.
+- The milestones of era 2 use existing deeds.
 - A new cycle resets the victories of the war, so Enfeil stays closed until the Fremen win again.
 - Chapter C1 is three operations in a fixed order (the house, the harvester, the officer). Its length comes from the step estimates and is not measured. It is set before the fall of Arrakeen, while the personal story starts just after it.
 - A council waits for any fight: mission, front (muster too), Enfeil, last act, duel. An operator cannot close it earlier.
+- Chapters C2 (era 1, after C1) and C4 (era 2), and the free operations D1 (era 1) and D2 (era 2), are one data file each: `dune_story_c2.js`, `_c4`, `_d1`, `_d2`. New kinds of step: hold, carry, search, calm. Places are data too (`OPS_PLACES`). Era 2 now has operations of its own.
+- In C4 the witnesses are led to an ornithopter 260 to 380 blocks from the quarter, not to the Keep: the Keep can be 2,300 blocks away, too far on foot with an escort.
+- D2 needs Enfeil open for the siege (a Fremen victory in the war), as any voyage there does.
+- Fremen soldiers met in a mission cost no reputation with the Fremen when they fall: the mission asked for it.
 - A new cycle pays what was given to an open front, keeps its numbering, and forgets the days of the old war (front, CHOAM law).
 
 ## 7. One long loop per profile

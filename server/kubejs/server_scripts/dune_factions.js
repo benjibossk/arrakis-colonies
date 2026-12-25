@@ -84,7 +84,7 @@ EntityEvents.death(e => {
   else if (camp) killReps(p, duneKillRep(mine, camp), camp == 'harkonnen' ? 'camp_soldier' : 'guard_slain')
   else if (HARKONNEN.includes(id) && !ent.tags.contains('dune_store')) killReps(p, mine == 'harkonnen' ? { harkonnen: -3 } : { fremen: 1, atreides: 1, harkonnen: -1 }, 'harkonnen')
   else if (SARDAUKAR.includes(id)) killReps(p, mine == 'corrino' ? { corrino: -3 } : { fremen: 3, atreides: 2, harkonnen: -1, corrino: -1 }, 'sardaukar')
-  else if (FREMEN_PATROL.includes(id)) killReps(p, mine == 'harkonnen' || mine == 'corrino' ? { fremen: -1, harkonnen: 1 } : { fremen: -4 }, 'patrol_fremen')
+  else if (FREMEN_PATROL.includes(id)) { if (!ent.tags.contains('dop')) killReps(p, mine == 'harkonnen' || mine == 'corrino' ? { fremen: -1, harkonnen: 1 } : { fremen: -4 }, 'patrol_fremen') } // those of a mission (dune_ops.js) cost no name
   else if (BRIGANDS.includes(id)) killReps(p, mine == 'smugglers' ? { smugglers: -1 } : { atreides: 1, corrino: 1 }, 'brigand')
   else if (ent.tags.contains('fremen')) killReps(p, { fremen: -50, harkonnen: 5 }, 'fremen_murdered')
   else if (ent.tags.contains('atreides')) killReps(p, { atreides: -50, harkonnen: 5 }, 'atreides_murdered')
