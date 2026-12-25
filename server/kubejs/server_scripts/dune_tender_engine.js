@@ -103,10 +103,11 @@ function tenderSeal(tender, found) {
 }
 // The check after the run. made: goods in the crate; used: raw goods gone from the plot; back: goods in the crate
 // when the sealed store was given back
-function tenderVerdict(tender, made, used, back) {
+// cut: the goods still to be worked that the sealed store held. A line that had already finished has nothing to start again.
+function tenderVerdict(tender, made, used, back, cut) {
   if (made < tender.target) return { why: 'short', args: [made, tender.target] }
   if (made > used + TENDER_RUN.slack) return { why: 'source', args: [made, used] }
-  if (made - back < TENDER_RUN.recover) return { why: 'recover', args: [] }
+  if (made - back < Math.min(TENDER_RUN.recover, Math.floor(cut))) return { why: 'recover', args: [] }
   return null
 }
 const tenderFaultAt = rand => TENDER_RUN.faultFrom + Math.floor(rand * (TENDER_RUN.faultTo - TENDER_RUN.faultFrom))

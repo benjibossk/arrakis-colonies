@@ -62,7 +62,7 @@ function game() {
     getTickCount: () => 13
   }
   const ctx = {
-    console: { info: () => {}, error: m => { throw new Error(m) } },
+    console: { info: () => {}, warn: () => {}, error: m => { throw new Error(m) } },
     Date: { now: () => G.now },
     Java: { loadClass: () => null },
     Text: { translate: key => text(key), of: () => text('') },
@@ -224,6 +224,28 @@ test('a line that does not start again is refused, and keeps its raw goods', () 
   run(G, 200, (i, make) => { if (G.input.count('minecraft:iron_ingot') == 0) jammed = true; if (!jammed) make() })
   refused(G, 'recover')
   assert.strictEqual(G.crate.count('create:iron_sheet') + G.input.count('minecraft:iron_ingot'), 400)
+})
+test('a line that has nearly finished before the fault is not asked to start again', () => {
+  const G = game(), p = factory(G)
+  G.input.extractItem(0, 999); G.input.add('minecraft:iron_ingot', 50)
+  inspect(G, p)
+  let sealed = false
+  run(G, 200, (i, make) => {
+    if (!sealed && G.state().restore.length) sealed = true
+    // the first 48 at once, the two last ones when the store is back
+    if (!sealed && i <= 10) for (let k = 0; k < 5 && G.input.count('minecraft:iron_ingot') > 2; k++) make()
+    if (sealed) make()
+  })
+  assert.ok(sealed, 'the store was sealed')
+  assert.strictEqual(G.state().teams[0].patents.length, 1, G.refusals.join(','))
+})
+test('a walk that stops on an error closes the inspection', () => {
+  const G = game(), p = factory(G)
+  G.f.tenderLook = () => { throw new Error('block') }
+  inspect(G, p)
+  G.f.tenderSecond(G.server)
+  assert.strictEqual(G.state().teams[0].run, null)
+  assert.deepStrictEqual(G.refusals, [], 'nothing counted against the team')
 })
 test('a player in the plot fails the run; first call free, then 40 solari', () => {
   const G = game(), p = factory(G)
