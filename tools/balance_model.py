@@ -158,7 +158,8 @@ def main():
     towns = {h: (['carthag'] if h in ('harkonnen', 'corrino') else ['arrakeen', 'ecological_station']) for h in HOUSES}
     towns['bene_gesserit'] = ['arrakeen', 'carthag', 'ecological_station']
 
-    each = 1 if getattr(v['book'], 'TEAM_REWARDS', ()) else 4  # claims of a spice block reward in a team of four
+    team = getattr(v['book'], 'TEAM_REWARDS', ())
+    each = 1 if 'dunemm:spice_block' in team else 4  # claims of a spice block reward in a team of four
     print('\nMAIN LINE, spice taken by the team        taken  given back x1   x4')
     clock = {1: 0.0, 4: 0.0}
     total = 0
@@ -175,6 +176,12 @@ def main():
     print('  with a tribute of 64 on time          solo %d %%, four %d %%' % ((clock[1] + taxes[1]) / .30, (clock[4] + taxes[4]) / .20))
     rule((clock[1] + taxes[1]) / 30 <= 0.25, 'one hour in four or more goes to digging spice for the book and the tribute')
     rule(each == 1, 'the book gives four players four times the spice it took once')
+    loose = {k: sum(n for i, n in (r for r in x['rewards'] if isinstance(r, tuple)) if i == 'dunemm:spice') for k, x in q.items()}
+    side = sum(n for k, n in loose.items() if not k.startswith('cf_'))
+    top = side + max(sum(n for k, n in loose.items() if k.startswith('cf_%s/' % h)) for h in HOUSES)
+    four = top * (1 if 'dunemm:spice' in team else 4)
+    print('  loose spice given by quests, one House at most %d for one player, %d for four (%d %% of the main line)' % (top, four, 100 * four / total))
+    rule(four == top, 'the book gives loose spice to each of four players, for goods the team brought once')
 
     print('\nHOUSES              story spice  back  solari/h*  own rep/h*  h to rep 50   h to the last act (1 / 4 sworn)   h to the aim by orders alone')
     hours = war_hours()

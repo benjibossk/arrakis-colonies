@@ -58,7 +58,7 @@ hash = "2607de580aa265fdc22c622e2bc1f60f51d2a0bce4a1458ab17d253f66145783"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c07.snbt"
-hash = "85b0d7150b56831fdda593e3b90aaff2878cb1ca6f72a36db27d329cc3390991"
+hash = "4554c80319949e628719b314dc5c80c0382deaff26aca4c92c7ba95cae48036c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c08.snbt"
@@ -74,7 +74,7 @@ hash = "2433961accdb34407c7aff084cf8c9196297c7046fca403e7603961731131743"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/c11.snbt"
-hash = "48168b49133ce129539d381505e93bb1908ed832c4683ecfe8a9271169e9419e"
+hash = "d609db9befdd163eff1971e06051fe0cecdfa4836ea943e2bc593d10e0273014"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_atreides.snbt"
@@ -82,15 +82,15 @@ hash = "7e5e4de0551f072ad992792e3c61c6640854015b0eed78453f64254769880750"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_bene_gesserit.snbt"
-hash = "1de13fe85a9c688e490a5aa7581f476bcebbf105e05a62007d5027599d2e91f8"
+hash = "4d55a8b68e1078cee82740e2f91202db113bf7d06178f9d820a6b3a8b1b3aa66"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_corrino.snbt"
-hash = "010e48303cea185112812813cea7e50a74ce4ff0937400a131b385ba5847838e"
+hash = "f5b6e05877ba41730a6ae9db80c890e4432d334842cb7dee863430c8047dba9d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_fremen.snbt"
-hash = "3ce291ab4dc20712264a97e2b34291bfbbfa92624ae7f36277dc4adf1066010c"
+hash = "d09f30d63a789ca41ae9094dc19768da52ad71f4b82a6ba24e3464e9b4efd336"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/cf_harkonnen.snbt"

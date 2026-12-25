@@ -64,7 +64,7 @@
 			dependencies: ["31D8F4ED2DC1FAFE"]
 			id: "7F8E70B9B8C389CE"
 			rewards: [
-				{ count: 64, id: "405136268939E4FE", item: { count: 1, id: "dunemm:spice" }, type: "item" }
+				{ count: 64, id: "405136268939E4FE", item: { count: 1, id: "dunemm:spice" }, team_reward: true, type: "item" }
 				{ count: 32, id: "30BB390307ECDECE", item: { count: 1, id: "dune:solari" }, type: "item" }
 			]
 			tasks: [

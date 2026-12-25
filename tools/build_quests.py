@@ -65,7 +65,7 @@ def contract(faction, item, count, solari, deps, x, y):
 NO_TAX = '/dune_decree {p} export' # any delivery the Emperor counts as a tribute
 TRIBUTE = '/dune_decree {p}'             # the tribute itself: price of the House, dune_imperium.js
 MC = 'minecolonies:'
-TEAM_REWARDS = ('dunemm:spice_block',)     # claimed once per team, like every item of a repeatable quest; the rest once per player
+TEAM_REWARDS = ('dunemm:spice_block', 'dunemm:spice')     # claimed once per team, like every item of a repeatable quest; the rest once per player
 
 # The first quests open with any oath: a player chooses a House before anything else
 OATHS = ['c00s/o_' + f for f in FACTIONS]
@@ -386,7 +386,7 @@ def reward(rid, spec, repeat=None):
         return '{ command: %s, icon: %s, id: "%s", permission_level: 2, silent: true, type: "command" }' % (
             q(spec), stack(reward_icon(spec)), rid)
     item, n = spec
-    # The book takes spice once per team, so it gives spice blocks back once per team: with one claim
+    # The book takes spice once per team, so it gives spice back once per team: with one claim
     # for each player, four friends got back more than the main line asks for (docs/BALANCE.md)
     team = 'team_reward: true, ' if repeat or item in TEAM_REWARDS else ''
     return '{ %sid: "%s", item: %s, %stype: "item" }' % ('count: %d, ' % n if n > 1 else '', rid, stack(item), team)
