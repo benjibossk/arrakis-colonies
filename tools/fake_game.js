@@ -66,7 +66,7 @@ function boot(w, files, names, extra) {
   const key = (x, y, z) => x + ',' + y + ',' + z
   const dimension = { toString: () => DIM }
   const blockAt = (x, y, z) => { const b = w.blocks[key(x, y, z)]; return { id: b ? b.id : 'minecraft:air', x, y, z, level: { dimension }, entity: b ? b.box : null,
-    blockState: { blocksMotion: () => y < GROUND || !!b, isAir: () => y >= GROUND && !b } } }
+    blockState: { blocksMotion: () => y < GROUND || !!b, isAir: () => y >= GROUND && !b, canBeReplaced: () => y >= GROUND && (!b || b.wild === true) } } }
   const level = {
     dimension, isLoaded: p => w.loaded(p.x, p.z), getBlock: blockAt, getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:erg' }),
     getHeight(m, x, z) { if (!w.loaded(x, z)) return -64; let y = GROUND; while (w.blocks[key(x, y, z)]) y++; return y },

@@ -210,7 +210,7 @@ function cwCall(s, p) {
 // to: beds or home. Only those who stand near the player count
 function cwArrive(s, p, to) {
   const d = cwGet(s), id = frontId(p), h = cwHurt(d, id, cwDay(s))
-  if (!h || !h.walking) { cwNo(p, 'wounded'); return }
+  if (!h || !h.walking) { cwSweep(s, d); cwNo(p, 'wounded'); return }
   const t = cwHere(s, p)
   if (!t) return
   const men = cwWalkers(s, p, h, CW_NEAR)
@@ -233,6 +233,13 @@ function cwArrive(s, p, to) {
     p.tell(TR('cw_home', n).color('green'))
   }
   men.slice(0, n).forEach(en => en.discard())
+  cwSweep(s, d)
+}
+// A wounded soldier who still belongs to someone; the others leave
+const cwStill = (d, day, en) => Object.keys(d.hurt).some(id => cwHurt(d, id, day) && d.hurt[id].walking && en.getTags().contains(cwTag(d.hurt[id], id)) == true)
+function cwSweep(s, d) {
+  const day = cwDay(s)
+  frontSoldiers(s, 'dune_wounded').forEach(en => { if (!cwStill(d, day, en)) en.discard() })
 }
 // the town trusts its council more (dune_council.js)
 function cwCouncil(s, t) {
@@ -258,8 +265,8 @@ const CW_TROOPS = ['atreides_trooper', 'harkonnen_trooper', 'corrino_trooper', '
 CW_TROOPS.forEach(troop => {
   EntityEvents.spawned('dune_creatures:' + troop, e => {
     if (e.entity.getTags().contains('dune_wounded') != true) return
-    const s = e.entity.level.server, d = cwGet(s), day = cwDay(s)
-    if (!Object.keys(d.hurt).some(id => cwHurt(d, id, day) && d.hurt[id].walking && e.entity.getTags().contains(cwTag(d.hurt[id], id)) == true)) e.cancel()
+    const s = e.entity.level.server
+    if (!cwStill(cwGet(s), cwDay(s), e.entity)) e.cancel()
   })
 })
 
@@ -291,6 +298,7 @@ function cwRevived(s, f, q) {
   const d = cwTurn(cwGet(s), f)
   cwUnfall(d, q.owner)
   cwPut(s, d)
+  cwKindOf(s, f, q) // he is a soldier of this kind again; those who stand keep theirs
 }
 // The battle is taken back: nobody fell
 function cwForget(s, f) {
@@ -309,6 +317,7 @@ function cwEnd(s, f, result, by, fighters) {
     if (owners.indexOf(id) < 0 && !(p && towns.some(t => cwRuns(t.c, p)))) delete d.fell[id]
   })
   const hurt = site ? cwAfter(d, site, day) : {}
+  cwSweep(s, d) // new wounded take the place of those of a former battle
   Object.keys(hurt).forEach(id => {
     let p = frontOnline(s, id)
     if (!p) return

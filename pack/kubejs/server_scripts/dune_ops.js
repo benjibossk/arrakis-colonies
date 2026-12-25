@@ -224,6 +224,12 @@ function opsClearMarks(s, run) {
   run.caches = null
 }
 const opsMarkCount = (run, step) => step.kind == 'carry' ? Math.ceil(step.loads * opsRow(run.n)[1]) : step.caches
+// The height map does not see a torch, a rail, a carpet nor a crop: only wild grass is taken away, the mark goes above the rest
+function opsClear(s, dim, spot) {
+  const level = s.getLevel(dim), free = () => level.getBlock(spot[0], spot[1], spot[2]).blockState.canBeReplaced() == true
+  for (let i = 0; i < 3 && !free(); i++) spot[1]++
+  if (free()) opsCmd(s, dim, `setblock ${spot[0]} ${spot[1]} ${spot[2]} minecraft:air`)
+}
 function opsCaches(s, run, step, at) {
   let label = step.kind == 'carry' ? 'op.load' : step.kind == 'search' ? 'op.trace' : step.label ? 'op.mark' : 'op.cache'
   let more = `[facing=up]{CustomName:'${TJ(label, 'gold')}'}`
@@ -247,8 +253,7 @@ function opsCaches(s, run, step, at) {
       let o = step.kind == 'carry' ? [(i % 4) * 2, Math.floor(i / 4) * -2] : [[0, 0], [5, 2], [-3, 5]][i % 3]
       spot = [at.x + o[0], opsHigh(s, at, at.x + o[0], at.z + o[1]), at.z + o[1]]
     }
-    // the height map stops above the ground: only a plant may stand there
-    opsCmd(s, at.dim, `setblock ${spot[0]} ${spot[1]} ${spot[2]} minecraft:air`)
+    opsClear(s, at.dim, spot)
     opsPut(s, run, at.dim, spot[0], spot[1], spot[2], 'minecraft:barrel', more)
     run.caches.at.push(spot)
   }

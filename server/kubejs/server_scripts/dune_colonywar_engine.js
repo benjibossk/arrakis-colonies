@@ -122,6 +122,13 @@ function cwHeal(d, player, colony, near, level, stock, day) {
   d.beds[colony] = (d.beds[colony] || []).concat([{ n: n, ready: day + (d.last[colony] ? CW_ORDERS[d.last[colony]].heal : CW_HEAL) }])
   return n
 }
+// A new cycle counts the days of the war from 0 again: what waits for a day keeps the time it had left
+function cwRestart(d, day) {
+  Object.keys(d.hurt).forEach(id => { d.hurt[id].until -= day })
+  Object.keys(d.marks).forEach(key => { d.marks[key].until -= day })
+  Object.keys(d.beds).forEach(key => d.beds[key].forEach(b => { b.ready -= day }))
+  return d
+}
 // All who walk with the player go back to their families: nothing comes back to the war
 function cwHome(d, player, near, day) {
   const h = cwHurt(d, player, day)

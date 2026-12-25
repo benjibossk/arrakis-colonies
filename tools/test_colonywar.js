@@ -61,6 +61,15 @@ eq([R.cwRecall(d, 'c1', 5), R.cwRecall(d, 'c1', 6), R.cwRecall(d, 'c1', 6)], [0,
   assert(orders == 0 && spent <= 300, 'the army runs out: ' + spent + ' squads from 100 orders')
 }
 
+// a new cycle: the war starts again at day 0, what waits keeps the time it had left
+{
+  const e = R.cwNew()
+  e.hurt.me = { op: 'x', n: 3, until: 42, walking: true }; e.beds.c1 = [{ n: 3, ready: 43 }]; e.marks.c1 = { until: 41 }
+  c.cwRestart(e, 40)
+  eq([e.hurt.me.until, e.beds.c1[0].ready, e.marks.c1.until], [2, 3, 1])
+  assert.strictEqual(c.cwRecall(e, 'c1', 2), 0); assert.strictEqual(c.cwRecall(e, 'c1', 3), 1)
+}
+
 // ---------- game ----------
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_company_engine.js', 'dune_colonywar_engine.js', 'dune_war_engine.js', 'dune_colonywar.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js', 'dune_outpost.js', 'dune_company.js']
 const NAMES = ['cwCard', 'cwDecide', 'cwAid', 'cwSendGoods', 'cwFetch', 'cwCall', 'cwArrive', 'cwBack', 'cwRevived', 'cwFell', 'cwGet', 'cwPut', 'cwTest', 'cwRacks', 'cwMine', 'CW_TROOPS', 'FRONT_SQUADS', 'FRONT_NEEDS',
@@ -163,9 +172,11 @@ q.forEach(x => tagged(w, 'dfq' + x.id).forEach(en => kill(w, api, en)))
 assert.strictEqual(g.cwGet(s).fell[p.uuid], 6)
 // a soldier brought back by a dressing (dune_wargoods.js) is no longer one of the fallen
 st = g.warGet(s)
+const changed = mods().length
 g.cwRevived(s, st.front, q[0]); assert.strictEqual(g.cwGet(s).fell[p.uuid], 5)
 g.cwFell(s, st.front, q[0]); assert.strictEqual(g.cwGet(s).fell[p.uuid], 6)
 st = g.warGet(s); st.front.state = 'battle'; g.frontEnd(s, st, 'lost'); seconds(w, api, 1)
+assert(mods().length > changed, 'a soldier back in the line is of the kind of his squad')
 assert(said('wounded'))
 eq([g.cwGet(s).hurt[p.uuid].n, g.cwGet(s).marks.c1.result], [2, 'lost'])
 assert(people.every(x => x.moods.dune_war.value == 0.6))
@@ -195,6 +206,10 @@ g.cwBack(s, p); assert(said('recalled')); assert.strictEqual(p.items[ORDER], had
 g.cwBack(s, p); assert.strictEqual(p.items[ORDER], had + 1)
 g.cwTest(s, p, 'wounded'); g.cwFetch(s, p); seconds(w, api, 1); said('')
 g.cwArrive(s, p, 'home'); assert(said('home')); assert(people.every(x => x.moods.dune_war.value == 1.4))
+// home: those who lagged behind leave with the others
+g.cwTest(s, p, 'wounded'); g.cwFetch(s, p); seconds(w, api, 1); said('')
+men()[0].x += 200
+g.cwArrive(s, p, 'home'); assert(said('home')); assert.strictEqual(men().length, 0, 'nobody is left without a town')
 // those of a record that is gone do not come back
 api.join(new Entity(w, 'dune_creatures:atreides_trooper', p.x, 70, p.z, ['dune_wounded', 'dcwold_x']))
 assert.strictEqual(men().length, 0)
