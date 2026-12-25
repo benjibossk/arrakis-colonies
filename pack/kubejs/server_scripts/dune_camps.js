@@ -132,7 +132,8 @@ const aAttaque = (ent, p) => { const m = ent.getLastHurtByMob(); return m != nul
 const campAssaillants = (s, c) => joueurs(s).filter(q => !q.isSpectator() && String(q.level.dimension) == c.dim &&
   Math.hypot(q.x - c.x, q.z - c.z) <= CAMP.partage && (c.rancune || []).indexOf(String(q.username)) >= 0 &&
   !duneIsFriend(getFaction(q), c.f))
-const direction = (dx, dz) => TR('dir.' + ((Math.round(Math.atan2(dz, dx) / (Math.PI / 4)) + 8) % 8))
+const directionKey = (dx, dz) => 'dir.' + ((Math.round(Math.atan2(dz, dx) / (Math.PI / 4)) + 8) % 8)
+const direction = (dx, dz) => TR(directionKey(dx, dz))
 
 // Does the camp of faction f treat this player as an enemy? rancune = players who struck that camp.
 const campHostile = (p, f, rancune) => {
