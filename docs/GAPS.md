@@ -309,7 +309,7 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 | Quests per House | 6 House chapters plus the faction choice "The Oath" | Per story version (book / 1984 / 2021 / 2024) is unchecked in ROADMAP |
 | Translation | Quests, messages, items and guide book in 11 languages | Proofreading by native speakers | WRI |
 | Items out of universe | Audit done (`docs/MOD_AUDIT.md`), TaCZ removed, illagers redrawn, Nether and End closed | Norse raiders (#27) | DEV |
-| Sandworm | `mods-src/dune-worms` 1.0.0 (GeckoLib) | Tested in game: regular walk (6 s to reach rock, the worm loses you there), running zigzag, drum sand, thumper. Tested with our fork (2026-12-24): four sizes, own model, hook thrown and missed, standing ride with reins, sail, ride ended between rocks, charges and tooth. Not tested: shield on sand, frame rate with several giants | DEV |
+| Sandworm | `mods-src/dune-worms` 1.0.0 (GeckoLib) | Tested in game: regular walk (6 s to reach rock at the time, 40 s with a wake in sight since 2026-12-25, not tested in game; the worm loses you there), running zigzag, drum sand, thumper. Tested with our fork (2026-12-24): four sizes, own model, hook thrown and missed, standing ride with reins, sail, ride ended between rocks, charges and tooth. Not tested: shield on sand, frame rate with several giants | DEV |
 | Multiplayer | Two players online at the same time (2026-12-22): camps that call for reinforcements and pay every attacker, own oath and reputation, colony rights through the FTB team, shared house quests, claims, and a safe arrival (no husks within 64 blocks, 20 s of protection on respawn) | Groups of three or more players | DEV |
 
 ---

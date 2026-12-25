@@ -42,36 +42,7 @@ function overSand(player) {
   return false
 }
 
-// The worm never strikes at once: the ground rumbles for 6 s, then it surfaces.
-// Reaching rock (or any roof) before that saves the player.
-const WORM_DELAY = 120
-const WORM_REST = 1200 // one worm per player and per minute
-let wormPending = {} // uuid -> true while a worm is on its way or has just struck
-// wait: ticks before it surfaces (WORM_DELAY). reach(p): may it still take that player? By default, whoever is over the sand
-function callWorm(player, dist, wait, reach) {
-  const k = String(player.uuid), server = player.server, dim = String(player.level.dimension)
-  if (!wormWorld(player) || wormPending[k] || awaitingOath(player) || wormSpares(player)) return
-  wormPending[k] = true
-  if (!reach) player.tell(TR('surv.worm_near').color('red')) // a machine has its own words
-  const rumble = v => {
-    let p = server.players.find(q => String(q.uuid) == k)
-    if (p) soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.warden.dig', 'hostile', v, 0.5)
-  }
-  rumble(0.6)
-  server.scheduleInTicks(40, () => rumble(1))
-  server.scheduleInTicks(80, () => rumble(1.6))
-  server.scheduleInTicks(wait || WORM_DELAY, () => {
-    let p = server.players.find(q => String(q.uuid) == k)
-    if (!p || !p.isAlive() || p.isCreative() || p.isSpectator() || String(p.level.dimension) != dim) { delete wormPending[k]; return }
-    let machine = reach ? reach(p) : false
-    if (!machine && !overSand(p)) { delete wormPending[k]; p.tell(TR(reach ? 'noise.lost' : 'surv.worm_lost').color('green')); return }
-    if (pranaStill(p)) { delete wormPending[k]; p.tell(TR('prana.worm_blind').color('green')); return }
-    let a = Math.random() * Math.PI * 2
-    let x = Math.floor(p.x + Math.cos(a) * dist), z = Math.floor(p.z + Math.sin(a) * dist)
-    server.runCommandSilent(`execute in ${dim} run summon ${WORM} ${x} ${Math.floor(machine ? wormSand(p.level, p.x, p.z) : p.y) - 4} ${z}`)
-    server.scheduleInTicks(WORM_REST, () => { delete wormPending[k] })
-  })
-}
+// How a worm is called, seen coming and lost: dune_wormsign.js
 
 // ---------- Wind trap: drink (empty hand) or fill a bottle ----------
 BlockEvents.rightClicked('dune:windtrap', e => {
@@ -162,7 +133,7 @@ function sandRhythm(p, t) {
   const st = rhythm[k] || (rhythm[k] = { x: p.x, z: p.z, ang: null, noise: 0, warned: false })
   const dx = p.x - st.x, dz = p.z - st.z, dist = Math.sqrt(dx * dx + dz * dz)
   st.x = p.x; st.z = p.z
-  if (wormPending[k] || awaitingOath(p)) { st.noise = 0; st.ang = null; st.warned = false; return }
+  if (awaitingOath(p)) { st.noise = 0; st.ang = null; st.warned = false; return }
   if (!onSand(p)) { st.noise = Math.max(0, st.noise - 2); st.ang = null; return }
   let n = 0
   if (dist < 0.5) n = -2
@@ -176,13 +147,15 @@ function sandRhythm(p, t) {
     if (p.isSprinting()) n += 2
     if (!p.onGround()) n += 2
   }
+  // a worm on its way follows every step in rhythm; the others no longer tell it anything
+  if (wormPending[k]) { if (n > 0) wormHear(p); st.noise = 0; st.warned = false; return }
   if (n > 0) n *= houseTraits(p).noise * difficulty(p.server).noise * (houseSkill(p, 'noise') ? 0.75 : 1) * (houseSkill(p, 'noise2') ? 0.75 : 1)
   st.noise = Math.max(0, st.noise + n)
   if (st.noise >= 12 && !st.warned) { st.warned = true; p.tell(TR('surv.steps_regular').color('yellow')) }
   if (st.noise >= 20) {
     st.noise = 6; st.warned = false
     p.tell(TR('surv.steps_heard').color('red'))
-    callWorm(p, 45)
+    callWorm(p, 'walk')
   }
   if (st.noise < 6) st.warned = false
 }
@@ -197,11 +170,12 @@ function shieldHum(p) {
   // the tag is read by the worms (dune_worms): one already about goes mad and comes for the bearer
   if (overSand(p) && wormWorld(p) && BOUCLIER.isOn(p) && !awaitingOath(p) && !wormSpares(p) && !immInBase(p)) p.addTag('dune_humming')
   else p.removeTag('dune_humming')
+  if (wormPending[k] && BOUCLIER.isOn(p) && overSand(p)) wormHear(p)
   if (wormPending[k] || awaitingOath(p) || wormSpares(p)) { hum[k] = 0; return }
   if (!onSand(p) || !BOUCLIER.isOn(p)) { hum[k] = Math.max(0, was - 2); return }
   hum[k] = was + 1
   if (hum[k] === HUM_WARN) p.tell(TR('surv.shield_vibrates').color('red'))
-  if (hum[k] >= HUM_CALL) { hum[k] = 0; callWorm(p, 45) }
+  if (hum[k] >= HUM_CALL) { hum[k] = 0; callWorm(p, 'walk') }
 }
 
 let drumCd = {} // uuid -> tick of the last call by drum sand
@@ -223,7 +197,7 @@ ServerEvents.tick(e => {
       if (!wormPending[k] && !awaitingOath(p) && (!drumCd[k] || t - drumCd[k] > 1200)) {
         drumCd[k] = t
         p.tell(TR('surv.drum').color('red'))
-        callWorm(p, 45)
+        callWorm(p, 'walk')
       }
     }
   })
@@ -272,7 +246,7 @@ function eruptionEpice(e, list) {
   cmd('particle minecraft:campfire_cosy_smoke ~ ~1 ~ 1.5 3 1.5 0.02 120 force')
   cmd('playsound minecraft:entity.generic.explode block @a[distance=..80] ~ ~ ~ 2 0.6')
   tellArrakis(e.server, TR('surv.eruption', p.username, x, z).color('gold'))
-  e.server.scheduleInTicks(1200, () => callWorm(p, 45))
+  e.server.scheduleInTicks(1200, () => callWorm(p, 'walk'))
   return list.filter(q => Math.hypot(q.x - p.x, q.z - p.z) >= 100)
 }
 
