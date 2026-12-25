@@ -206,6 +206,7 @@ function deepSeek(server, lvl, site) {
     let p = players[Math.floor(Math.random() * players.length)]
     let a = Math.random() * Math.PI * 2, d = (site.near ? 250 : 600) + Math.random() * (site.near && site.t <= 15 ? 650 : site.t > 20 ? 4400 : 1900)
     let x = Math.floor(p.x + Math.cos(a) * d - b.w / 2), z = Math.floor(p.z + Math.sin(a) * d - b.l / 2)
+    if (Math.abs(p.x) > 1e7) break      // still in the hold space of a ship
     if (!deepBiome(lvl, x, z) || !deepBiome(lvl, x + b.w, z + b.l)) continue
     // no harvest on green land (dune_green.js)
     if (site.k.indexOf('harvester_') == 0 && greenStage(server, x + b.w / 2, z + b.l / 2) > 0) continue

@@ -2,6 +2,7 @@
 // The hold fills with time, so waiting pays; but the noise calls the worm, and the crew is gone before it comes.
 // A thumper beating away from the machine draws the worm off once: the crew stays longer.
 // A spotter in the air sees the wake minutes before the crew hears it, and warns everybody.
+// A carryall can lift the whole machine and bring it to the spaceport (dune_lift.js).
 // Placing, burying and claims are those of the storm wrecks (dune_storms.js); the crew is a camp (dune_camps.js).
 
 const HARV_SLOT = 20                    // site number, away from those of the wrecks
@@ -156,6 +157,7 @@ function harvWork(server, lvl, site) {
     site.sign = true
     harvSave(server, site)
     if (!site.lured) harvHeard(server, site, HARV_HEAR).forEach(p => p.tell(TR('harvest.sign').color('red')))
+    harvHeard(server, site, HARV_HEAR).filter(p => liftWelcome(p, site.f)).forEach(p => p.tell(TR('harvest.lift_call').color('gold')))
     soundAt(lvl, site.x + 25, site.g, site.z + 38, 'minecraft:entity.warden.nearby_closest', 'hostile', 6, 0.5)
   }
   if ((site.sign || site.spotted) && !site.lured && harvDecoy(lvl, site)) {
@@ -206,6 +208,7 @@ function harvTick(server) {
     return
   }
   if (site.phase == null) { harvInstall(server, lvl, site); return }
+  liftOffer(lvl, site)
   if (site.phase === 'work') { harvWork(server, lvl, site); return }
   harvEmpty(server, lvl, site)
   if (harvKeep(server, site)) return
@@ -255,7 +258,11 @@ ServerEvents.commandRegistry(event => {
       if (site == null) { c.source.sendFailure(Component.literal('No harvest patrol')); return 0 }
       if (site.s === 'live' && site.phase === 'work') site.t0 = campNow(server) - HARV_WORK - HARV_LURED
       else if (site.s === 'live' && site.phase != null) site.end = campNow(server) - HARV_STAY
-      else { c.source.sendFailure(Component.literal('Busy: ' + site.s)); return 0 }
+      else if (site.s === 'new' || site.s === 'seek') {      // not on the ground yet: give the place up
+        if (site.x != null) deepForce(server, site, false)
+        site = null
+        harvNext(server, HARV_RETRY)
+      } else { c.source.sendFailure(Component.literal('Busy: ' + site.s)); return 0 }
       harvSave(server, site)
       c.source.sendSuccess(Component.literal('Harvest patrol: next step'), false)
       return 1
