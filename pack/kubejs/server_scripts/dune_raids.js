@@ -12,6 +12,9 @@ const RAID_SARDAUKAR_TYPES = ['minecolonies:shieldmaiden', 'minecolonies:norseme
 const RaidGestion = Java.loadClass('com.minecolonies.api.colony.IColonyManager')
 const RaidReglages = Java.loadClass('com.minecolonies.api.colony.managers.interfaces.IRaiderManager$RaidSettings')
 const RaidStatut = Java.loadClass('com.minecolonies.api.colony.colonyEvents.EventStatus')
+// dune-pillards mutes MineColonies' victory message for a recalled raid (null with an older jar)
+let RaidMuet = null
+try { RaidMuet = Java.loadClass('fr.dune.pillards.RappelRaids') } catch (e) { console.warn('dune_raids: ' + e) }
 const raidsPrevus = {}
 let raidsTick = 0
 
@@ -51,6 +54,7 @@ function raidRappeler(server, raids, colonie, maison) {
     if (RAID_SARDAUKAR_ALL.indexOf(String(ev.getEventTypeID().getPath())) < 0) return
     let statut = String(ev.getStatus())
     if (statut == 'DONE' || statut == 'CANCELED') return
+    if (RaidMuet) RaidMuet.rappeler(ev)
     ev.setStatus(RaidStatut.DONE) // MineColonies then removes the raiders and their campfires
     lieu = ev.getSpawnPos()
     called++
@@ -59,6 +63,13 @@ function raidRappeler(server, raids, colonie, maison) {
   raidCurrent(server, colonie, maison)
   const resultat = raids.raiderEvent(new RaidReglages(true, RAID_BARBARES, false, null, lieu))
   console.info('dune_raids: colony ' + colonie.getID() + ' (' + maison + '), Sardaukar called off, replaced: ' + resultat)
+  if (String(resultat) != 'SUCCESS') raidSansRemplacant(colonie, String(resultat))
+}
+
+// no foe can come instead (a colony too small is refused even a forced raid): say so
+function raidSansRemplacant(colonie, resultat) {
+  const key = resultat == 'TOO_SMALL' ? 'raid.recalled_small' : 'raid.recalled'
+  colonie.getMessagePlayerEntities().forEach(p => p.tell(TR(key, colonie.getName()).color('gold')))
 }
 
 // MineColonies only speaks of "mysterious warriors": name the House, once per raid

@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "fr.dune.ui.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "StyleCategoryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

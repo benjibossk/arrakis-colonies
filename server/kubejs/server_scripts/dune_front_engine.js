@@ -143,6 +143,16 @@ function frontClose(st, result) {
   } else if (result == 'lost') st.pool[f.house] = Math.max(0, st.pool[f.house] - 4)
 }
 
+// Back to the moment before the attack
+function frontRewind(f) {
+  if (f.snap) {
+    f.have = f.snap.have
+    f.squads = f.snap.squads
+    delete f.snap
+  }
+  f.state = 'open'
+}
+
 // ---------- the depot ----------
 function frontTake(f, item, count) {
   let key = Object.keys(FRONT_NEEDS).filter(k => FRONT_NEEDS[k].item == item)[0]

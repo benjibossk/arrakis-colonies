@@ -30,8 +30,7 @@ A co-op (or solo) PvE adventure. The full text, with the open questions, is in [
 
 Still in progress, not finished:
 
-- The rest of the game interface: a minimap and a bottom bar.
-- The approach of the worm.
+- A front line between the Houses, chiefs who lead them, missions played together and large battles.
 - The House ships.
 - The heads of the raiders.
 - The voice of Farok.

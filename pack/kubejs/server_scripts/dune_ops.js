@@ -101,7 +101,13 @@ function opsLantern(s, at) {
 }
 function opsCaches(s, run) {
   let at = run.places.store
-  if (run.places.caches) return
+  if (run.places.caches) {
+    // a cache blown up before it was burnt comes back
+    if (opsNow(run).kind == 'use') run.places.caches.forEach((c, i) => {
+      if (run.used.indexOf(i) < 0) opsCmd(s, at.dim, `setblock ${c[0]} ${c[1]} ${c[2]} minecraft:barrel[facing=up]{CustomName:'${TJ('op.cache', 'gold')}'} keep`)
+    })
+    return
+  }
   run.places.caches = []
   Array.from([[0, 0], [5, 2], [-3, 5]]).forEach(o => {
     let x = at.x + o[0], z = at.z + o[1], y = opsHigh(s, at, x, z)
@@ -114,7 +120,7 @@ function opsWounded(s, run, step) {
   let at = run.places.hurt || run.places.cave
   if (!opsLoaded(s, at)) return
   for (let i = run.lost; i < step.wounded; i++) opsSummon(s, run, 'atreides_trooper', 'ours', at, 'hold', ['dop_hurt'])
-  for (let i = 0; i < (step.friends || 0); i++) opsSummon(s, run, 'fremen_warrior', 'ours', at, 'hold', ['dop_friend'])
+  if (!opsSoldiers(s, at.dim, 'dop_friend').length) for (let i = 0; i < (step.friends || 0); i++) opsSummon(s, run, 'fremen_warrior', 'ours', at, 'hold', ['dop_friend'])
   s.runCommandSilent(`effect give @e[tag=dop_hurt] minecraft:slowness infinite 0 true`)
   opsMem.ready.hurt = true
 }
@@ -285,6 +291,12 @@ function opsSecond(s) {
   if (step.kind == 'escort') {
     if (opsEscortLost(run)) { opsLose(s, data, true); return }
     facts.arrived = opsEscort(s, run, players)
+    // same for the wounded: those still alive are found again where they were last seen
+    let last = run.places.hurt || run.places.cave
+    if (opsMem.ready.hurt && players.some(p => opsFar(p, last) <= 24) && !opsSoldiers(s, OPS_ARRAKIS, 'dop_hurt').length) {
+      opsMem.gone = (opsMem.gone || 0) + 1
+      if (opsMem.gone >= 30) { opsMem.gone = 0; opsMem.ready.hurt = false }
+    } else opsMem.gone = 0
   }
   // soldiers that vanished without dying (a worm, a void) do not block the step
   if (step.kind == 'clear' && opsMem.ready.guards && players.some(p => opsFar(p, at) <= 24) && !opsSoldiers(s, at.dim, 'dop_foe' + run.step).length) {

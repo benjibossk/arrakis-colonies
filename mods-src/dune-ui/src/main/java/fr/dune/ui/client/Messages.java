@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
+import java.util.Iterator;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -45,6 +46,10 @@ final class Messages {
         Card(Entry entry, int life) {
             this.entry = entry;
             this.life = life;
+        }
+
+        boolean danger() {
+            return entry.topic() == Topic.DANGER;
         }
 
         float light(float partial) {
@@ -121,14 +126,31 @@ final class Messages {
         if (minecraft.screen instanceof OathScreen || minecraft.screen instanceof JournalScreen) {
             return; // nothing is drawn behind them: what is said waits
         }
-        CARDS.removeIf(card -> ++card.age >= card.life);
+        boolean covered = covered(minecraft);
+        CARDS.removeIf(card -> (!covered || card.danger()) && ++card.age >= card.life);
         if (!WARNINGS.isEmpty() && ++WARNINGS.peek().age >= WARNINGS.peek().life) {
             WARNINGS.poll();
         }
-        while (CARDS.size() < SHOWN && !WAITING.isEmpty()) {
-            Entry entry = WAITING.poll();
-            CARDS.add(new Card(entry, 80 + Math.min(200, entry.text().getString().length() * 2)));
+        for (Iterator<Entry> waiting = WAITING.iterator(); waiting.hasNext(); ) {
+            Entry entry = waiting.next();
+            long taken = CARDS.stream().filter(card -> !covered || card.danger()).count();
+            if (taken >= SHOWN) {
+                break;
+            }
+            if (!covered || entry.topic() == Topic.DANGER) {
+                CARDS.add(new Card(entry, 80 + Math.min(200, entry.text().getString().length() * 2)));
+                waiting.remove();
+            }
         }
+    }
+
+    /**
+     * A window that is neither the chat nor one of the pack (a building tool, an inventory): the cards
+     * would be drawn over it, so they wait, without ageing. Dangers are still shown.
+     */
+    private static boolean covered(Minecraft minecraft) {
+        return minecraft.screen != null && !(minecraft.screen instanceof ChatScreen || minecraft.screen instanceof TalkScreen
+                || minecraft.screen instanceof JournalScreen || minecraft.screen instanceof OathScreen);
     }
 
     /** After a click on somebody, a menu sent line by line is one window, whatever its lines talk about. */
@@ -186,7 +208,11 @@ final class Messages {
         int w = Math.min(172, width * 38 / 100);
         int y = Math.max(height * 36 / 100, 88); // the map is above
         int floor = height - (minecraft.screen instanceof ChatScreen ? 16 : 30);
+        boolean covered = covered(minecraft);
         for (Card card : CARDS) {
+            if (covered && !card.danger()) {
+                continue;
+            }
             y = card(g, font, width, y, w, floor, card, partial);
             if (y < 0) {
                 return;

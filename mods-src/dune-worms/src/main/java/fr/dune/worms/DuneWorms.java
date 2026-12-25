@@ -9,6 +9,7 @@ import fr.dune.worms.config.ServerConfigs;
 import fr.dune.worms.entity.ModEntities;
 import fr.dune.worms.item.ModItems;
 import fr.dune.worms.network.ShakePayload;
+import fr.dune.worms.network.WakePayload;
 import fr.dune.worms.sound.ModSounds;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -32,6 +33,7 @@ public class DuneWorms {
         ModAttachments.ATTACHMENTS.register(bus);
         AdvancementTriggerRegistry.TRIGGERS.register(bus);
         bus.addListener(ShakePayload::register);
+        bus.addListener(WakePayload::register);
 
         alias(ModBlocks.BLOCKS, "thumper");
         alias(ModBlockEntities.BLOCK_ENTITIES, "animated_block_entity");

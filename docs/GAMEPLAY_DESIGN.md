@@ -20,7 +20,7 @@ What comes after this story (supply, armies of soldiers, House leaders, eras of 
 | 0:00 | Lands in open sand 8 to 11 blocks south of the crashed ornithopter. Same place for everybody, no House yet | `dune_welcome.js:42-53` |
 | 0:00 | Kit: guide, quest book, canteen, 4 water bottles, 8 bread, 1 torch, 6 plastic fibers | `dune_welcome.js:85-88` |
 | 0:00 | 20 s of resistance, no Harkonnen patrol within 64 blocks. Worms are not held back | `dune_welcome.js:55-70` |
-| 0:20 | Walking straight on sand for 20 s calls a worm 45 blocks away; sprinting straight takes 7 s | `dune_survival.js:162-189` |
+| 0:20 | Walking straight on sand for 20 s calls a worm, seen coming for 40 s; sprinting straight takes 7 s | `dune_survival.js:162-189` |
 | 0:01 to 0:10 | The first player to open the only wreck chest takes 6 iron, 8 copper, 16 dried kelp, 8 string. The next friend finds it empty | `dune_welcome.js:34-36` |
 | 0:03 to 0:20 | c00: 16 sand, iron pickaxe, 16 sandstone, chest | `tools/build_quests.py:63-68` |
 | 0:10 | Comment in the code: end of the heat immunity. The unit of the setting (1800) is to be checked in game | `dune_welcome.js:87` |
