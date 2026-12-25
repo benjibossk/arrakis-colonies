@@ -38,6 +38,7 @@
  "ship.dune_ships.escape_pod": "Rettungskapsel",
  "ship.dune_ships.worm_tractor": "Wurmfänger",
  "ship.dune_ships.irulan_ship": "Schiff der Prinzessin Irulan",
+ "ship.dune_ships.sisterhood_ship": "Schiff der Schwesternschaft",
  "ship.dune_ships.manta": "Manta-Ornithopter",
  "tooltip.dune_ships.house": "Nur für Vereidigte herstellbar: %s",
  "message.dune_ships.oath": "Dieser Bausatz verlangt einen Eid: %s",

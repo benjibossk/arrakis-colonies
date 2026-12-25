@@ -38,6 +38,7 @@
  "ship.dune_ships.escape_pod": "Спасательная капсула",
  "ship.dune_ships.worm_tractor": "Ловец червей",
  "ship.dune_ships.irulan_ship": "Корабль принцессы Ирулан",
+ "ship.dune_ships.sisterhood_ship": "Корабль Ордена сестёр",
  "ship.dune_ships.manta": "Орнитоптер «Манта»",
  "tooltip.dune_ships.house": "Создают только присягнувшие: %s",
  "message.dune_ships.oath": "Для этого набора нужна присяга: %s",

@@ -305,12 +305,13 @@ The file also holds the air of the hall (about 130,000 entries, 359 KB) so that 
 | Film | Plain, worn, huge tube; the black mouth is the main feature. | Dark bevelled lip, plain hull with rings. |
 | Ours | - | Closed south end, balcony, seats, all dimensions. |
 
-## Fremen and Bene Gesserit: no ship built
+## Fremen and Bene Gesserit: no frigate, another ship
 
-- **Fremen**: the wiki gives them no ship of their own. In `Battle_of_Arrakeen` they use captured Sardaukar ships. A
-  Fremen crew should take over `block_troop_transport`.
+- **Fremen**: the wiki gives them no frigate. In `Battle_of_Arrakeen` they use captured Sardaukar ships. Their own ship is
+  the assault transport of the film *Part Three*: [BLOCK_FREMEN.md](BLOCK_FREMEN.md).
 - **Bene Gesserit**: the wiki gives them no ship class of their own. The Reverend Mother Mohiam travels by heighliner, and
-  the no-ship of the late books is stolen Ixian technology. They should be passengers of the shuttle and the heighliner.
+  the no-ship of the late books is stolen Ixian technology. Their own ship is the one seen on Wallach IX in the series
+  *Dune: Prophecy*: [BLOCK_BENE_GESSERIT.md](BLOCK_BENE_GESSERIT.md).
 
 ## Known limits
 
