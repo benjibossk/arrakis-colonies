@@ -37,7 +37,7 @@
   "dune.ui.oath.level": "Trudność",
   "dune.ui.oath.goal": "Cel",
   "dune.ui.oath.swear": "Złóż przysięgę",
-  "dune.ui.oath.confirm": "Jeszcze raz, by przysiąc",
+  "dune.ui.oath.confirm": "Potwierdź",
   "dune.ui.oath.wait": "Przysięga wysłuchana...",
   "dune.ui.oath.leaving.site": "Twoje miejsce na Arrakis jest przygotowywane",
   "dune.ui.oath.leaving.world": "Statek jest przygotowywany",

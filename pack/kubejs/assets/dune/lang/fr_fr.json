@@ -37,7 +37,7 @@
   "dune.ui.oath.level": "Difficulté",
   "dune.ui.oath.goal": "But",
   "dune.ui.oath.swear": "Prêter serment",
-  "dune.ui.oath.confirm": "Encore une fois pour jurer",
+  "dune.ui.oath.confirm": "Confirmer",
   "dune.ui.oath.wait": "Le serment est entendu...",
   "dune.ui.oath.leaving.site": "Ta place sur Arrakis se prépare",
   "dune.ui.oath.leaving.world": "Le vaisseau se prépare",

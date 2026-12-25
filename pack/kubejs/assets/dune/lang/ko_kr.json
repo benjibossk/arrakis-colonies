@@ -37,7 +37,7 @@
   "dune.ui.oath.level": "난이도",
   "dune.ui.oath.goal": "목표",
   "dune.ui.oath.swear": "맹세하기",
-  "dune.ui.oath.confirm": "한 번 더 선택하여 맹세",
+  "dune.ui.oath.confirm": "맹세 확정",
   "dune.ui.oath.wait": "맹세가 받아들여졌습니다...",
   "dune.ui.oath.leaving.site": "아라키스에 당신의 자리를 준비하는 중",
   "dune.ui.oath.leaving.world": "함선을 준비하는 중",

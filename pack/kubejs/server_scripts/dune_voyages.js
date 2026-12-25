@@ -339,7 +339,8 @@ function dvTellraw(server, p, parts) {
 function dvMenu(server, p) {
   const here = dvKeyOfDim(p.level.dimension)
   if (!here) return
-  dvTellraw(server, p, [Object.assign(TO('voyage.menu.title'), { color: 'gold' })])
+  // said by the agent, so that the window bears a name (dune_ui)
+  p.tell(Text.translate('entity.dune.npc_guild_agent').color('gold').append(Text.of(': ').color('gold')).append(TR('voyage.menu.title').color('gold')))
   if (homePlanet(p) !== '' && here !== 'arrakis') homeButton(server, p)
   const open = dvTravelOpen(p)
   if (!open) p.tell(TR('voyage.locked', DV_VOUCH).color('gray'))

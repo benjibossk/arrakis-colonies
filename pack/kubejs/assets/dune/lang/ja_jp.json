@@ -37,7 +37,7 @@
   "dune.ui.oath.level": "難易度",
   "dune.ui.oath.goal": "目的",
   "dune.ui.oath.swear": "誓いを立てる",
-  "dune.ui.oath.confirm": "もう一度選んで誓う",
+  "dune.ui.oath.confirm": "誓いを確定",
   "dune.ui.oath.wait": "誓いは聞き届けられた...",
   "dune.ui.oath.leaving.site": "アラキスでの居場所を準備中",
   "dune.ui.oath.leaving.world": "船を準備中",

@@ -37,7 +37,7 @@
   "dune.ui.oath.level": "Schwierigkeit",
   "dune.ui.oath.goal": "Ziel",
   "dune.ui.oath.swear": "Den Eid schwören",
-  "dune.ui.oath.confirm": "Zum Schwören noch einmal bestätigen",
+  "dune.ui.oath.confirm": "Eid bestätigen",
   "dune.ui.oath.wait": "Der Eid ist gehört...",
   "dune.ui.oath.leaving.site": "Dein Platz auf Arrakis wird vorbereitet",
   "dune.ui.oath.leaving.world": "Das Schiff wird vorbereitet",
