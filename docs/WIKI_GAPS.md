@@ -26,7 +26,7 @@ Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun 
 
 | Idea | Source | State | What the player gets | Effort |
 |---|---|---|---|---|
-| Carryall that really lifts the harvester | Carryall | Partial | The best two-player moment of the books: hook it and leave before the worm | L |
+| Carryall that really lifts the harvester | Carryall | Partial (needs Java, plan below) | The best two-player moment of the books: hook it and leave before the worm | L |
 | Living sietch | Sietch | Done | Rooms opened by reputation: workshop, water store, garden, quarters | L |
 | Kanly, the war of assassins | Kanly, War of Assassins | Done (not yet tested in game) | A formal declaration between Houses, legal targets, a penalty for the rest | M |
 | Night of the betrayal | Yueh, Desert War | Done | The House shield goes down from the inside, attack by night, flight into the desert | M |
@@ -71,3 +71,20 @@ To decide or to do:
 - Arrakeen and Carthag behind the Shield Wall (#249): Done (not yet tested in game). Both stand in the `shield_wall` biome only, at the nearest fitting spot to where their ring stood (placement `dune_creatures:one_site`, so the rebuilt dune-creatures jar is needed on server and clients). New worlds only.
 - "Build the rocket engine" after the Guild licence: in the books only the Guild leaves a system. It stays because Ad Astra needs it.
 - Bene Gesserit start on Kaitain (issue #43).
+
+## Carryall lift: plan (#232, not started)
+
+Scripts cannot do it. The patrol harvester (dune_harvest.js) is plain blocks in the world, 42 x 20 at the
+base, and only the carryall is a Sable craft (dune-ships). Steps, the first one deciding whether the rest is worth it:
+
+1. Prototype in dune-ships: an operator command that assembles the harvester under a hovering carryall with
+   SubLevelAssemblyHelper (as ShipBuilder does) and joins the two crafts with a fixed constraint (HelmBlockEntity
+   already anchors a craft to the world). Measure: server time of the assembly, flight with that mass, chest and
+   decorations surviving, a restart while hooked (the constraint has to be made again from saved data).
+2. A winch block in the carryall floor and a hook key for the pilot: it takes only a harvester of a patrol,
+   marked by its site, never blocks of a claim, a colony or a player build.
+3. Game: the crew calls for the lift at worm sign; a second player holds the hatch or rides the harvester; hooked in
+   time, the hold is saved and paid at a spaceport; too late, the worm takes the harvester and breaks the hook.
+4. Setting the harvester down, or removing it at the port: never leave a Sable craft adrift.
+
+If step 1 is too heavy for the server, fall back on a smaller dedicated harvester, a new model.
