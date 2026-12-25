@@ -1226,5 +1226,7 @@
   "dune.war.market.dear": "L'épice est chère. Plus grosse part : %1$s, avec %2$s des %3$s mesures d'épice d'Arrakis.",
   "dune.war.market.normal": "L'épice garde son prix. Plus grosse part : %1$s, avec %2$s des %3$s mesures d'épice.",
   "dune.war.market.cheap": "L'épice est bon marché, les terres sont divisées. Plus grosse part : %1$s, avec seulement %2$s des %3$s mesures d'épice.",
-  "dune.war.market.rate": "Les caravanes paient %1$s solaris pour 4 épices et vendent 4 épices %2$s solaris."
+  "dune.war.market.rate": "Les caravanes paient %1$s solaris pour 4 épices et vendent 4 épices %2$s solaris.",
+  "dune.enfeil.call.pad": "L'expédition part de l'esplanade du Keep de Muad'Dib : %1$s %2$s %3$s.",
+  "dune.enfeil.pad.here": "Vous êtes sur l'esplanade du Keep. C'est d'ici que la troupe part pour Enfeil."
 }

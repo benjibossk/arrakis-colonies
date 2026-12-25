@@ -196,15 +196,64 @@ function enfHold(s, q, run) {
   enfMove(s, q, enfAt(run.f, 32 + i, 10, 145), enfYaw(run.f))
 }
 function enfFriend(p) { return getFaction(p) == 'fremen' || getRep(p, 'fremen') >= ENF_TRUST }
-// Where a player may call or join a war party
-function enfNear(s, p) {
+// ---------- the departure point (#286) ----------
+// The esplanade of the Keep of Muad'Dib, marker `keep_pad`. Its place is kept once a player has seen it, so worlds where
+// the Keep was never generated keep the old departure points: a naib or a spaceport.
+function enfPad(s) {
+  const d = s.persistentData
+  return d.getBoolean('enf_pad') ? { x: d.getInt('enf_pad_x'), y: d.getInt('enf_pad_y'), z: d.getInt('enf_pad_z') } : null
+}
+function enfPadSet(s, at) {
+  const d = s.persistentData
+  d.putBoolean('enf_pad', true)
+  d.putInt('enf_pad_x', Math.floor(at.x)); d.putInt('enf_pad_y', Math.floor(at.y)); d.putInt('enf_pad_z', Math.floor(at.z))
+}
+function enfOnPad(p, pad, far) {
+  return String(p.level.dimension) == 'dune:arrakis' && Math.abs(p.y - pad.y) < 16 && Math.hypot(p.x - pad.x, p.z - pad.z) < far
+}
+const enfPadGreeted = {}       // uuid -> already shown the call button during this visit
+ServerEvents.tick(e => {
+  const s = e.server
+  if (s.tickCount % 40 != 0) return
+  const pad = enfPad(s)
+  s.players.forEach(p => {
+    if (String(p.level.dimension) != 'dune:arrakis') return
+    if (!pad) {
+      if (s.tickCount % 200 != 0 || enfPad(s)) return
+      let mark = p.level.getEntities().find(en => String(en.type) == 'minecraft:marker' && en.getTags().contains('keep_pad'))
+      if (mark) enfPadSet(s, mark)
+      return
+    }
+    const id = dvId(p)
+    if (!enfOnPad(p, pad, 8)) { if (!enfOnPad(p, pad, 32)) delete enfPadGreeted[id]; return }
+    if (enfPadGreeted[id] || enfRun || getFaction(p) != 'fremen' || !(s.persistentData.getInt('dune_war_won_fremen') > 0)) return
+    enfPadGreeted[id] = true
+    p.tell(TR('enfeil.pad.here').color('gold'))
+    enfOffer(s, p)
+  })
+})
+
+// Where a player may call or join a war party. Somebody already in it may come back by the old places too,
+// so that death far from the Keep does not end their night
+function enfNear(s, p, member) {
+  const pad = enfPad(s)
+  if (pad) {
+    if (String(p.level.dimension) == ENF_DIM || enfOnPad(p, pad, 32)) return true
+    if (!member) return false
+  }
   if (String(p.level.dimension) == ENF_DIM || smugNear(p, 'fremen_naib')) return true
   const key = dvKeyOfDim(p.level.dimension), port = key ? dvStored(s, key) : null
   return !!port && dvTerminalDist(p, port) < 48
 }
 
+function enfAway(s, p) {
+  const pad = enfPad(s)
+  p.tell((pad ? TR('enfeil.call.pad', pad.x, pad.y, pad.z) : TR('enfeil.call.where')).color('red'))
+}
 function enfOffer(s, p) {
   if (getFaction(p) != 'fremen' || !(s.persistentData.getInt('dune_war_won_fremen') > 0)) return
+  const pad = enfPad(s)
+  if (pad && !enfOnPad(p, pad, 32) && !(enfRun && enfRun.members[dvId(p)])) { p.tell(TR('enfeil.call.pad', pad.x, pad.y, pad.z).color('yellow')); return }
   dvTellraw(s, p, [enfRun ? dvButton('enfeil.join.button', 'gold', '/dune_enfeil join') : dvButton('enfeil.call.button', 'gold', '/dune_enfeil call')])
 }
 function enfCall(s, p) {
@@ -212,7 +261,7 @@ function enfCall(s, p) {
   if (enfRun) { enfJoin(s, p); return }
   if (!(s.persistentData.getInt('dune_war_won_fremen') > 0)) { no('enfeil.locked'); return }
   if (getFaction(p) != 'fremen') { no('enfeil.call.only'); return }
-  if (!enfNear(s, p)) { no('enfeil.call.where'); return }
+  if (!enfNear(s, p)) { enfAway(s, p); return }
   const d = enfLoad(s), wait = Math.ceil(((d.over || 0) - Date.now()) / 60000)
   if (wait > 0) { p.tell(TR('enfeil.call.wait', wait).color('red')); return }
   const kept = d.step && Date.now() - (d.at || 0) < ENF_KEEP ? d.step : 2
@@ -222,6 +271,8 @@ function enfCall(s, p) {
   enfPrepare(s, enfRun)
   s.players.forEach(q => {
     q.tell(TR('enfeil.call.ask', p.username).color('gold'))
+    const pad = enfPad(s)
+    if (pad) q.tell(TR('enfeil.call.pad', pad.x, pad.y, pad.z).color('yellow'))
     if (dvId(q) != dvId(p) && enfFriend(q)) dvTellraw(s, q, [dvButton('enfeil.join.button', 'green', '/dune_enfeil join')])
   })
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:event.raid.horn', 'hostile', 24, 0.7)
@@ -232,7 +283,7 @@ function enfJoin(s, p) {
   if (run.members[dvId(p)] && (run.step == 0 || String(p.level.dimension) == ENF_DIM)) return
   if (!enfFriend(p)) { p.tell(TR('enfeil.call.friend', ENF_TRUST).color('red')); return }
   if (!run.members[dvId(p)] && run.step > 3) { p.tell(TR('enfeil.call.late').color('red')); return }
-  if (!enfNear(s, p)) { p.tell(TR('enfeil.call.where').color('red')); return }
+  if (!enfNear(s, p, !!run.members[dvId(p)])) { enfAway(s, p); return }
   run.members[dvId(p)] = String(p.username)
   enfSay(s, run, TR('enfeil.joined', p.username).color('green'))
   if (run.step == 1) enfHold(s, p, run)
@@ -822,6 +873,10 @@ ServerEvents.commandRegistry(e => {
     })))
     .then(C.literal('stop').requires(op).executes(c => { if (enfRun) enfFail(c.source.server, enfRun, 'enfeil.failed'); return 1 }))
     .then(C.literal('reset').requires(op).executes(c => { enfSave(c.source.server, { over: 0, step: 0 }); return 1 }))
+    .then(C.literal('pad').requires(op)
+      .then(C.literal('here').executes(later((s, p) => { enfPadSet(s, p); p.tell(Text.of('keep_pad ' + JSON.stringify(enfPad(s)))) })))
+      .then(C.literal('forget').executes(c => { c.source.server.persistentData.putBoolean('enf_pad', false); return 1 }))
+      .then(C.literal('state').executes(c => { c.source.sendSystemMessage(Text.of('keep_pad ' + JSON.stringify(enfPad(c.source.server)))); return 1 })))
     .then(C.literal('state').requires(op).executes(c => {
       const r = enfRun
       c.source.sendSystemMessage(Text.of(JSON.stringify(r ? { step: r.step, t: r.t, n: r.n, f: r.f, jobs: r.jobs.length, troops: enfAlive(r), guns: r.guns.map(g => g.state).join(''), data: r.data, down: r.down } : enfLoad(c.source.server))))

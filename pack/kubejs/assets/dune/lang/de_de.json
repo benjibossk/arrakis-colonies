@@ -1226,5 +1226,7 @@
   "dune.war.market.dear": "Gewürz ist teuer. Größter Anteil: %1$s mit %2$s von %3$s Gewürzmaßen auf Arrakis.",
   "dune.war.market.normal": "Der Gewürzpreis ist stabil. Größter Anteil: %1$s mit %2$s von %3$s Gewürzmaßen.",
   "dune.war.market.cheap": "Gewürz ist billig, die Gebiete sind zersplittert. Größter Anteil: %1$s mit nur %2$s von %3$s Gewürzmaßen.",
-  "dune.war.market.rate": "Karawanen zahlen %1$s Solari für 4 Gewürz und verkaufen 4 Gewürz für %2$s."
+  "dune.war.market.rate": "Karawanen zahlen %1$s Solari für 4 Gewürz und verkaufen 4 Gewürz für %2$s.",
+  "dune.enfeil.call.pad": "Der Kriegszug bricht vom Vorplatz der Feste des Muad'Dib auf: %1$s %2$s %3$s.",
+  "dune.enfeil.pad.here": "Du stehst auf dem Vorplatz der Feste. Von hier bricht der Kriegszug nach Enfeil auf."
 }

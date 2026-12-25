@@ -1226,5 +1226,7 @@
   "dune.war.market.dear": "Przyprawa jest droga. Największy udział: %1$s, %2$s z %3$s miar przyprawy na Arrakis.",
   "dune.war.market.normal": "Cena przyprawy się trzyma. Największy udział: %1$s, %2$s z %3$s miar przyprawy.",
   "dune.war.market.cheap": "Przyprawa jest tania, ziemie są podzielone. Największy udział: %1$s, tylko %2$s z %3$s miar przyprawy.",
-  "dune.war.market.rate": "Karawany płacą %1$s solari za 4 przyprawy i sprzedają 4 przyprawy za %2$s."
+  "dune.war.market.rate": "Karawany płacą %1$s solari za 4 przyprawy i sprzedają 4 przyprawy za %2$s.",
+  "dune.enfeil.call.pad": "Wyprawa wyrusza z esplanady Twierdzy Muad'Diba: %1$s %2$s %3$s.",
+  "dune.enfeil.pad.here": "Stoisz na esplanadzie Twierdzy. Stąd wyrusza wyprawa na Enfeil."
 }

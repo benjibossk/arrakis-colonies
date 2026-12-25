@@ -1226,5 +1226,7 @@
   "dune.war.market.dear": "La spezia è cara. Quota maggiore: %1$s, con %2$s delle %3$s misure di spezia di Arrakis.",
   "dune.war.market.normal": "La spezia tiene il prezzo. Quota maggiore: %1$s, con %2$s delle %3$s misure di spezia.",
   "dune.war.market.cheap": "La spezia è a buon mercato, le terre sono divise. Quota maggiore: %1$s, con solo %2$s delle %3$s misure di spezia.",
-  "dune.war.market.rate": "Le carovane pagano %1$s solari per 4 spezie e vendono 4 spezie per %2$s."
+  "dune.war.market.rate": "Le carovane pagano %1$s solari per 4 spezie e vendono 4 spezie per %2$s.",
+  "dune.enfeil.call.pad": "La spedizione parte dalla spianata della Rocca di Muad'Dib: %1$s %2$s %3$s.",
+  "dune.enfeil.pad.here": "Sei sulla spianata della Rocca. Da qui parte la schiera per Enfeil."
 }

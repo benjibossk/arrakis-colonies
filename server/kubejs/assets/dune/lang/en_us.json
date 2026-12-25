@@ -1226,5 +1226,7 @@
   "dune.war.market.dear": "Spice is dear. Largest share: %1$s with %2$s of the %3$s spice measures of Arrakis.",
   "dune.war.market.normal": "Spice holds its price. Largest share: %1$s with %2$s of the %3$s spice measures.",
   "dune.war.market.cheap": "Spice is cheap, the lands are split. Largest share: %1$s with only %2$s of the %3$s spice measures.",
-  "dune.war.market.rate": "Caravans pay %1$s solari for 4 spice and sell 4 spice for %2$s."
+  "dune.war.market.rate": "Caravans pay %1$s solari for 4 spice and sell 4 spice for %2$s.",
+  "dune.enfeil.call.pad": "The expedition leaves from the esplanade of the Keep of Muad'Dib: %1$s %2$s %3$s.",
+  "dune.enfeil.pad.here": "You stand on the esplanade of the Keep. The war party for Enfeil leaves from here."
 }

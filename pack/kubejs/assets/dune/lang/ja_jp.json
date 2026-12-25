@@ -1226,5 +1226,7 @@
   "dune.war.market.dear": "スパイス高騰。最大勢力：%1$s（アラキスのスパイス%3$sのうち%2$s）",
   "dune.war.market.normal": "スパイス価格は安定。最大勢力：%1$s（スパイス%3$sのうち%2$s）",
   "dune.war.market.cheap": "スパイス下落、領地は分裂状態。最大勢力でも%1$s（スパイス%3$sのうち%2$sのみ）",
-  "dune.war.market.rate": "隊商はスパイス4個を%1$sソラリで買い、4個を%2$sソラリで売る。"
+  "dune.war.market.rate": "隊商はスパイス4個を%1$sソラリで買い、4個を%2$sソラリで売る。",
+  "dune.enfeil.call.pad": "遠征軍はムアッディブの城塞の前庭から出発する：%1$s %2$s %3$s",
+  "dune.enfeil.pad.here": "ここは城塞の前庭。エンフェイルへの戦士団はここから発つ。"
 }

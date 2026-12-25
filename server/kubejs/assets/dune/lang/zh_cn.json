@@ -1226,5 +1226,7 @@
   "dune.war.market.dear": "香料昂贵。最大份额：%1$s，占厄拉科斯%3$s份香料中的%2$s份。",
   "dune.war.market.normal": "香料价格平稳。最大份额：%1$s，占%3$s份香料中的%2$s份。",
   "dune.war.market.cheap": "香料便宜，领地四分五裂。最大份额：%1$s，仅占%3$s份香料中的%2$s份。",
-  "dune.war.market.rate": "商队以%1$s索拉里收购4份香料，以%2$s索拉里出售4份香料。"
+  "dune.war.market.rate": "商队以%1$s索拉里收购4份香料，以%2$s索拉里出售4份香料。",
+  "dune.enfeil.call.pad": "远征队从穆阿迪布堡垒的广场出发：%1$s %2$s %3$s。",
+  "dune.enfeil.pad.here": "你站在堡垒的广场上。前往恩菲尔的战团从这里出发。"
 }
