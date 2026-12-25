@@ -369,7 +369,7 @@ The Baron hates the Atreides, Stilgar and Gurney the Harkonnens. Shaddam goes af
 | Betrayal | Breaks a truce, first attack x1.25 | Needs mood under -30 | Discover it one day before | `dune_kanly.js` |
 | Assassination | A leader is hurt: no new plan for 3 days | 1 per 15 days | Guard, poison snooper | `dune_poison.js` |
 
-Choice: each possible plan gets a score from temper, mood, purse and the map, then one of the best three is drawn. A kind of plan that players stopped twice in a row loses half its score, so the leader changes method.
+Choice: each possible plan gets a score from temper, mood, purse and the map, then one of the three best kinds is drawn. A kind of plan that players stopped twice in a row loses half its score, so the leader changes method.
 
 ### 5.6 What the script checks before any decision
 
@@ -399,6 +399,7 @@ Rules in `dune_leaders_engine.js`, game link in `dune_leaders.js`, tests in `too
 | Betrayal | Included, although batch 3 lists five plans. Stopped with a paid informer | It gives the truce a stake |
 | Marriage, assassination | Not done | Marriage needs the great battle; both are batch 4 |
 
+- Variety: no leader spends more than half of the plans on one kind, and each shows at least three kinds (checked by the tests). Mohiam mediates, starves one of the two Houses closest to their aim, and sends searches; never an offensive.
 - "Fremen squads" of batch 3 already exist since batch 1.
 - The leaders are saved in `dune_war` as `st.lead`; an older save without it loads and gets new leaders. `/dune_leaders off` gives back the war as before.
 - Operators: `/dune_leaders on`, `off`, `reset`, `plan <house> <kind>`. Players: `/dune_leaders`, `chronicle`, `give`, `gift`, `carry`, `watch`.

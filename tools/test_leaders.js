@@ -238,12 +238,19 @@ assert(share.atreides.truce > share.atreides.embargo && share.harkonnen.embargo 
 assert(share.corrino.embargo > share.fremen.embargo)
 ARMED.concat('bene_gesserit').forEach(h => assert(share[h].n > SEEDS * DAYS * 0.02, h + ' is silent'))
 
+// no leader is a one-trick: nothing above half, at least three kinds seen regularly (one plan in ten)
+ARMED.concat('bene_gesserit').forEach(h => {
+  kinds.forEach(k => assert(share[h][k] <= 50, h + ' does ' + k + ' ' + share[h][k] + '% of the time'))
+  assert(kinds.filter(k => share[h][k] >= 10).length >= 3, h + ' always does the same')
+})
+
 // nobody falls or rules too fast, compared with the war without leaders
 assert(after.earliest >= 100, 'a triumph too early: day ' + after.earliest)
 assert(after.median >= before.median * 0.75 && after.median <= before.median * 1.4, 'the first triumph moved too much')
 const total = Object.values(after.firsts).reduce((a, b) => a + b, 0)
 ARMED.concat('bene_gesserit').forEach(h => assert((after.firsts[h] || 0) <= total * 0.4, h + ' wins too often'))
 ARMED.forEach(h => assert(after.lands[h] >= 0.6 && after.lands[h] <= 3.2, h + ' holds ' + after.lands[h] + ' lands on average'))
+assert((after.firsts.corrino || 0) >= (before.firsts.corrino || 0) * 0.7, 'the leaders hold Corrino back')
 // eight lands: seven for one House is half the map and more
 assert(after.most <= Math.max(before.most, 6) && after.crushed <= before.crushed + 2, 'a House overruns the map too soon')
 assert(after.opened >= before.opened * 0.6, 'the front dried up')

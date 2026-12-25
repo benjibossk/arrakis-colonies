@@ -8,12 +8,12 @@
 // hates: a House they never forgive; jealous: they go after whoever is closest to its aim.
 // Speakers: Gurney Halleck, the Baron, Shaddam IV, Stilgar, Staban Tuek, Mohiam.
 const LEAD_HOUSES = {
-  atreides:      { temper: { bold: 0.55, greedy: 0.2, loyal: 0.85, patient: 0.6 }, hates: 'harkonnen', taste: { factory: 1, embargo: 0.4, truce: 1.5, expedition: 1, betrayal: 0 } },
+  atreides:      { temper: { bold: 0.55, greedy: 0.2, loyal: 0.85, patient: 0.6 }, hates: 'harkonnen', taste: { factory: 1, embargo: 0.4, truce: 0.95, expedition: 1, betrayal: 0 } },
   harkonnen:     { temper: { bold: 0.65, greedy: 0.8, loyal: 0.1, patient: 0.6 }, hates: 'atreides', taste: { factory: 0.6, embargo: 1.7, truce: 0.9, expedition: 0.4, betrayal: 3 } },
   corrino:       { temper: { bold: 0.45, greedy: 0.55, loyal: 0.25, patient: 0.8 }, jealous: true, taste: { factory: 0.8, embargo: 1.5, truce: 1.2, expedition: 0.6, betrayal: 1.2 } },
-  fremen:        { temper: { bold: 0.7, greedy: 0.15, loyal: 0.9, patient: 0.85 }, hates: 'harkonnen', taste: { factory: 0.5, embargo: 0.3, truce: 0.5, expedition: 2.2, betrayal: 0 } },
+  fremen:        { temper: { bold: 0.7, greedy: 0.15, loyal: 0.9, patient: 0.85 }, hates: 'harkonnen', taste: { factory: 0.5, embargo: 0.3, truce: 0.65, expedition: 1.7, betrayal: 0 } },
   smugglers:     { temper: { bold: 0.4, greedy: 0.85, loyal: 0.4, patient: 0.5 }, taste: { factory: 2.2, embargo: 0.4, truce: 0.6, expedition: 1.4, betrayal: 0.8 } },
-  bene_gesserit: { temper: { bold: 0.15, greedy: 0.3, loyal: 0.5, patient: 0.95 }, taste: { factory: 0.5, embargo: 0.6, truce: 2.4, expedition: 0.7, betrayal: 0 } }
+  bene_gesserit: { temper: { bold: 0.15, greedy: 0.3, loyal: 0.5, patient: 0.95 }, taste: { factory: 0.5, embargo: 1.2, truce: 0.95, expedition: 1.3, betrayal: 0 } }
 }
 // cost: taken from the purse; rest: war days before the same kind of plan comes back on the server
 const LEAD_PLANS = {
@@ -165,7 +165,7 @@ function leadOptions(st, h) {
 
   if (ready('embargo') && !leadHas(L, 'embargo')) {
     // the Sisterhood has no foe: she starves the House that is closest to its aim
-    let targets = h == 'bene_gesserit' ? WAR_KEYS.filter(k => k != h).sort((a, b) => st.aim[b] - st.aim[a]).slice(0, 1) : foes
+    let targets = h == 'bene_gesserit' ? WAR_KEYS.filter(k => k != h).sort((a, b) => st.aim[b] - st.aim[a]).slice(0, 2) : foes
     targets.forEach(y => add('embargo', 0.2 + 0.4 * t.greedy + 0.3 * t.patient + 0.6 * leadHate(L, h, y) + (LEAD_HOUSES[h].jealous ? 0.9 : 0.3) * st.aim[y] / 100, { target: y }))
   }
 
@@ -250,7 +250,9 @@ function leadPlan(st, rnd) {
   if (leadActive(L) >= LEAD_ACTIVE || rnd() < 0.2) return // some days nobody moves
   let offers = []
   WAR_KEYS.forEach(h => {
-    let best = leadOptions(st, h).sort((a, b) => b.score - a.score).slice(0, 3)
+    let best = leadOptions(st, h).sort((a, b) => b.score - a.score)
+    // the three best kinds, not three flavours of the same one
+    best = best.filter(p => !!(best.filter(q => q.kind == p.kind)[0] === p)).slice(0, 3)
     if (!best.length) return
     let offer = leadDraw(best, rnd)
     offer.score *= leadClamp((st.day - L.spoke[h]) / 4, 0.25, 2) // the silent ones speak up
