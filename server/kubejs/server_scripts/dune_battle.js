@@ -343,7 +343,7 @@ function battleScan(s) {
         else if (tag.indexOf('dbc') == 0) r.co = Number(tag.substring(3))
       })
       ix.all.push(r)
-    } else if (tags.contains('dune_front') || tags.contains('dop') || tags.contains('dune_field')) {
+    } else if (tags.contains('dune_front') || tags.contains('dop') || tags.contains('dune_field') || tags.contains('drd')) {
       ix.others++
       if (followIsFoe(tags)) ix.foes.push(en) // dune_follow.js
     }
