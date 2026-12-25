@@ -160,6 +160,7 @@ function frontStand(s, f, site, q) {
   q.men.forEach(troop => frontSummon(s, f.id, troop, 'ours', q.id, at, to, 'hold', '', `,"dfq${q.id}"`))
   frontMem.spawned[f.id + ':' + q.id] = true
   if (typeof eraVeterans == 'function') eraVeterans(s, f.id, q.id) // dune_eras.js
+  if (typeof companyLead == 'function') companyLead(s, f, q) // dune_company.js
 }
 
 // ---------- messages and card ----------
@@ -203,7 +204,8 @@ function frontCard(s, p) {
   row.push(dvButton('front.button.way', 'aqua', '/dune_front way'), ' ', dvButton('front.button.attack', 'red', '/dune_front attack'))
   dvTellraw(s, p, row)
   dvTellraw(s, p, [dvButton('front.button.charge', 'gray', '/dune_front charge', FRONT_CHARGE), ' ',
-    dvButton('front.button.baton', 'gray', '/dune_front baton'), ' ', dvButton('convoy.button.card', 'gray', '/dune_convoy')])
+    dvButton('front.button.baton', 'gray', '/dune_front baton'), ' ', dvButton('convoy.button.card', 'gray', '/dune_convoy'), ' ',
+    dvButton('company.button.card', 'gray', '/dune_company')])
 }
 function frontGroupLine(s, p, q) {
   const name = TO('front.group', String(q.id), String(q.men.length))
@@ -619,6 +621,7 @@ EntityEvents.death(e => {
   const q = f.squads.filter(x => en.getTags().contains('dfq' + x.id))[0]
   if (!q) return
   frontFall(f, q.id, String(en.type).replace('dune_creatures:', ''))
+  if (typeof companyLoss == 'function') companyLoss(s, f, q) // dune_company.js
   warPut(s, st)
   const site = frontSite(s)
   if (frontMem.bat && site && !f.squads.some(x => x.post == q.post && x.men.length)) {

@@ -1905,5 +1905,20 @@
  "dune.outpost.button.stock": "[Nahrung abgeben]",
  "dune.outpost.button.hire": "[Soldaten hinzufügen]",
  "dune.outpost.button.collect": "[Spice abholen]",
- "dune.outpost.button.leave": "[abbauen]"
+ "dune.outpost.button.leave": "[abbauen]",
+ "dune.company.no_barracks": "Du leitest keine Kolonie mit Kaserne. Baue eine, um eigene Soldaten auszuheben.",
+ "dune.company.barracks": "Kaserne, Stufe %s: noch %s von %s Trupps an diesem Kriegstag.",
+ "dune.company.price": "Ein Trupp kostet %s Brote und %s Flaschen gereinigtes Wasser.",
+ "dune.company.sworn": "Diene zuerst einem Haus.",
+ "dune.company.far": "Geh in deine Kolonie, um Soldaten auszuheben.",
+ "dune.company.tomorrow": "Keine Rekruten mehr. Komm am nächsten Kriegstag wieder.",
+ "dune.company.raised": "Ein Trupp ist bereit: Gib seinen Musterungsbefehl an Front, Konvoi oder Außenposten ab. Heute übrig: %s.",
+ "dune.company.officer.none": "Kein Offizier dient dir. Fange einen in einem feindlichen Lager und gewinne ihn für dein Haus.",
+ "dune.company.officer.ready": "Dein Offizier wartet auf den nächsten Einsatz von %s. Sein Trupp hat ein Viertel mehr Leben.",
+ "dune.company.officer.hurt": "Dein Offizier ist verwundet. Kriegstage bis zur Rückkehr: %s.",
+ "dune.company.officer.sworn": "Er wird einen deiner Trupps an der Front führen.",
+ "dune.company.officer.leads": "Dein Offizier führt Trupp %s: ein Viertel mehr Leben.",
+ "dune.company.officer.fell": "Dein Offizier hat seinen Trupp verloren und ist verwundet. Er kehrt in %s Kriegstagen zurück.",
+ "dune.company.button.card": "[Meine Soldaten]",
+ "dune.company.button.levy": "[Trupp ausheben]"
 }

@@ -1905,5 +1905,20 @@
  "dune.outpost.button.stock": "[食料を預ける]",
  "dune.outpost.button.hire": "[兵を加える]",
  "dune.outpost.button.collect": "[スパイスを受け取る]",
- "dune.outpost.button.leave": "[撤去する]"
+ "dune.outpost.button.leave": "[撤去する]",
+ "dune.company.no_barracks": "兵舎のある植民地を管理していません。建てれば自分の兵を集められます。",
+ "dune.company.barracks": "兵舎 レベル%s:この戦争日に集められる分隊は残り%s/%s。",
+ "dune.company.price": "分隊の費用:パン%s個、浄化水%s本。",
+ "dune.company.sworn": "まず家に仕えてください。",
+ "dune.company.far": "兵を集めるには自分の植民地へ行ってください。",
+ "dune.company.tomorrow": "新兵はもういません。次の戦争日に来てください。",
+ "dune.company.raised": "分隊の準備ができました。召集令状を前線、輸送隊、前哨で渡してください。本日の残り:%s。",
+ "dune.company.officer.none": "あなたに仕える士官はいません。敵の野営地で捕らえ、自分の家に寝返らせてください。",
+ "dune.company.officer.ready": "士官は%sの次の作戦を待っています。率いる分隊の体力は四分の一増えます。",
+ "dune.company.officer.hurt": "士官は負傷中です。復帰までの戦争日数:%s。",
+ "dune.company.officer.sworn": "彼は前線であなたの分隊を一つ率います。",
+ "dune.company.officer.leads": "士官が分隊%sを率います:体力が四分の一増加。",
+ "dune.company.officer.fell": "士官は分隊を失い負傷しました。%s戦争日後に戻ります。",
+ "dune.company.button.card": "[自分の兵]",
+ "dune.company.button.levy": "[分隊を集める]"
 }

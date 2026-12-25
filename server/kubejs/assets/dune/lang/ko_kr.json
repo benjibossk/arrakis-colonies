@@ -1905,5 +1905,20 @@
  "dune.outpost.button.stock": "[식량 넣기]",
  "dune.outpost.button.hire": "[병사 추가]",
  "dune.outpost.button.collect": "[스파이스 거두기]",
- "dune.outpost.button.leave": "[철거]"
+ "dune.outpost.button.leave": "[철거]",
+ "dune.company.no_barracks": "병영이 있는 식민지를 관리하고 있지 않습니다. 병영을 지으면 병사를 모을 수 있습니다.",
+ "dune.company.barracks": "병영 레벨 %s: 이번 전쟁일에 남은 분대 %s/%s.",
+ "dune.company.price": "분대 비용: 빵 %s개, 정수된 물 %s병.",
+ "dune.company.sworn": "먼저 가문을 섬기세요.",
+ "dune.company.far": "병사를 모으려면 식민지로 가세요.",
+ "dune.company.tomorrow": "남은 신병이 없습니다. 다음 전쟁일에 다시 오세요.",
+ "dune.company.raised": "분대가 준비되었습니다. 소집 명령서를 전선, 호송대, 전초기지에 내세요. 오늘 남은 수: %s.",
+ "dune.company.officer.none": "당신을 섬기는 장교가 없습니다. 적 진영에서 사로잡아 가문으로 전향시키세요.",
+ "dune.company.officer.ready": "장교가 %s의 다음 작전을 기다립니다. 그가 이끄는 분대는 체력이 4분의 1 늘어납니다.",
+ "dune.company.officer.hurt": "장교가 부상당했습니다. 복귀까지 전쟁일: %s.",
+ "dune.company.officer.sworn": "그가 전선에서 당신의 분대 하나를 이끕니다.",
+ "dune.company.officer.leads": "장교가 분대 %s을(를) 이끕니다: 체력 4분의 1 증가.",
+ "dune.company.officer.fell": "장교가 분대를 잃고 부상당했습니다. %s전쟁일 뒤 돌아옵니다.",
+ "dune.company.button.card": "[내 병사]",
+ "dune.company.button.levy": "[분대 모집]"
 }

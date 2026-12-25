@@ -1905,5 +1905,20 @@
  "dune.outpost.button.stock": "[存放食物]",
  "dune.outpost.button.hire": "[增派士兵]",
  "dune.outpost.button.collect": "[收取香料]",
- "dune.outpost.button.leave": "[拆除]"
+ "dune.outpost.button.leave": "[拆除]",
+ "dune.company.no_barracks": "你没有管理带兵营的殖民地。建一座兵营即可征召士兵。",
+ "dune.company.barracks": "兵营 %s 级:本战争日还可征召 %s/%s 个小队。",
+ "dune.company.price": "每个小队需要 %s 个面包和 %s 瓶净化水。",
+ "dune.company.sworn": "请先效忠一个家族。",
+ "dune.company.far": "前往你的殖民地征召士兵。",
+ "dune.company.tomorrow": "没有新兵了。请在下一个战争日再来。",
+ "dune.company.raised": "小队已就绪:在前线、车队或前哨交出征召令。今日剩余:%s。",
+ "dune.company.officer.none": "没有军官为你效力。在敌营俘虏一名并让其投靠你的家族。",
+ "dune.company.officer.ready": "你的军官等待%s的下一次行动。他率领的小队生命值增加四分之一。",
+ "dune.company.officer.hurt": "你的军官受伤了。归队还需战争日:%s。",
+ "dune.company.officer.sworn": "他将在前线率领你的一个小队。",
+ "dune.company.officer.leads": "你的军官率领小队 %s:生命值增加四分之一。",
+ "dune.company.officer.fell": "你的军官失去了小队并受伤。%s 个战争日后归队。",
+ "dune.company.button.card": "[我的士兵]",
+ "dune.company.button.levy": "[征召小队]"
 }

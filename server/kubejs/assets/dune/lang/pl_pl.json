@@ -1905,5 +1905,20 @@
  "dune.outpost.button.stock": "[zostaw żywność]",
  "dune.outpost.button.hire": "[dodaj żołnierzy]",
  "dune.outpost.button.collect": "[odbierz przyprawę]",
- "dune.outpost.button.leave": "[rozbierz]"
+ "dune.outpost.button.leave": "[rozbierz]",
+ "dune.company.no_barracks": "Nie zarządzasz kolonią z koszarami. Zbuduj je, by zaciągać własnych żołnierzy.",
+ "dune.company.barracks": "Koszary, poziom %s: zostało oddziałów %s z %s na ten dzień wojny.",
+ "dune.company.price": "Oddział kosztuje: chleb %s, butelki oczyszczonej wody %s.",
+ "dune.company.sworn": "Najpierw wstąp na służbę Rodu.",
+ "dune.company.far": "Idź do swojej kolonii, by zaciągnąć żołnierzy.",
+ "dune.company.tomorrow": "Brak rekrutów. Wróć następnego dnia wojny.",
+ "dune.company.raised": "Oddział gotowy: oddaj rozkaz poboru na froncie, w konwoju lub placówce. Zostało dziś: %s.",
+ "dune.company.officer.none": "Nie służy ci żaden oficer. Pojmij jednego we wrogim obozie i przeciągnij do swojego Rodu.",
+ "dune.company.officer.ready": "Twój oficer czeka na następną operację: %s. Jego oddział ma o ćwierć więcej zdrowia.",
+ "dune.company.officer.hurt": "Twój oficer jest ranny. Dni wojny do powrotu: %s.",
+ "dune.company.officer.sworn": "Poprowadzi jeden z twoich oddziałów na froncie.",
+ "dune.company.officer.leads": "Twój oficer prowadzi oddział %s: o ćwierć więcej zdrowia.",
+ "dune.company.officer.fell": "Twój oficer stracił oddział i jest ranny. Dni wojny do powrotu: %s.",
+ "dune.company.button.card": "[Moi żołnierze]",
+ "dune.company.button.levy": "[Zaciągnij oddział]"
 }

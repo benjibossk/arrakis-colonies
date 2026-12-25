@@ -1905,5 +1905,20 @@
  "dune.outpost.button.stock": "[déposer des vivres]",
  "dune.outpost.button.hire": "[ajouter des soldats]",
  "dune.outpost.button.collect": "[récupérer l'épice]",
- "dune.outpost.button.leave": "[démonter]"
+ "dune.outpost.button.leave": "[démonter]",
+ "dune.company.no_barracks": "Vous ne gérez aucune colonie avec une caserne. Bâtissez-en une pour lever vos soldats.",
+ "dune.company.barracks": "Caserne, niveau %s : %s escouades sur %s à lever ce jour de guerre.",
+ "dune.company.price": "Une escouade coûte %s pains et %s bouteilles d'eau purifiée.",
+ "dune.company.sworn": "Servez d'abord une Maison.",
+ "dune.company.far": "Allez dans votre colonie pour lever des soldats.",
+ "dune.company.tomorrow": "Plus aucune recrue. Revenez au prochain jour de guerre.",
+ "dune.company.raised": "Une escouade est prête : remettez son ordre de levée à un front, un convoi ou un avant-poste. Reste aujourd'hui : %s.",
+ "dune.company.officer.none": "Aucun officier ne vous sert. Capturez-en un dans un camp ennemi et ralliez-le à votre Maison.",
+ "dune.company.officer.ready": "Votre officier attend la prochaine opération de %s. L'escouade qu'il mène a un quart de vie en plus.",
+ "dune.company.officer.hurt": "Votre officier est blessé. Jours de guerre avant son retour : %s.",
+ "dune.company.officer.sworn": "Il mènera une de vos escouades au front.",
+ "dune.company.officer.leads": "Votre officier mène l'escouade %s : un quart de vie en plus.",
+ "dune.company.officer.fell": "Votre officier a perdu son escouade et il est blessé. Il revient dans %s jours de guerre.",
+ "dune.company.button.card": "[Mes soldats]",
+ "dune.company.button.levy": "[Lever une escouade]"
 }

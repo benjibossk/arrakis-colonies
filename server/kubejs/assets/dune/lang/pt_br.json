@@ -1905,5 +1905,20 @@
  "dune.outpost.button.stock": "[deixar comida]",
  "dune.outpost.button.hire": "[adicionar soldados]",
  "dune.outpost.button.collect": "[recolher a especiaria]",
- "dune.outpost.button.leave": "[desmontar]"
+ "dune.outpost.button.leave": "[desmontar]",
+ "dune.company.no_barracks": "Você não gere nenhuma colônia com quartel. Construa um para recrutar soldados.",
+ "dune.company.barracks": "Quartel, nível %s: restam %s de %s esquadrões neste dia de guerra.",
+ "dune.company.price": "Um esquadrão custa %s pães e %s garrafas de água purificada.",
+ "dune.company.sworn": "Sirva primeiro a uma Casa.",
+ "dune.company.far": "Vá à sua colônia para recrutar soldados.",
+ "dune.company.tomorrow": "Não há mais recrutas. Volte no próximo dia de guerra.",
+ "dune.company.raised": "Um esquadrão está pronto: entregue a ordem de convocação numa frente, num comboio ou num posto avançado. Restam hoje: %s.",
+ "dune.company.officer.none": "Nenhum oficial serve você. Capture um num acampamento inimigo e traga-o para a sua Casa.",
+ "dune.company.officer.ready": "Seu oficial espera a próxima operação de %s. O esquadrão que ele lidera tem um quarto a mais de vida.",
+ "dune.company.officer.hurt": "Seu oficial está ferido. Dias de guerra até voltar: %s.",
+ "dune.company.officer.sworn": "Ele vai liderar um dos seus esquadrões na frente.",
+ "dune.company.officer.leads": "Seu oficial lidera o esquadrão %s: um quarto a mais de vida.",
+ "dune.company.officer.fell": "Seu oficial perdeu o esquadrão e está ferido. Ele volta em %s dias de guerra.",
+ "dune.company.button.card": "[Meus soldados]",
+ "dune.company.button.levy": "[Recrutar um esquadrão]"
 }

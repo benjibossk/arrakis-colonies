@@ -1905,5 +1905,20 @@
  "dune.outpost.button.stock": "[сдать еду]",
  "dune.outpost.button.hire": "[добавить солдат]",
  "dune.outpost.button.collect": "[забрать пряность]",
- "dune.outpost.button.leave": "[разобрать]"
+ "dune.outpost.button.leave": "[разобрать]",
+ "dune.company.no_barracks": "У вас нет колонии с казармой. Постройте её, чтобы набирать солдат.",
+ "dune.company.barracks": "Казарма, уровень %s: в этот день войны осталось отрядов %s из %s.",
+ "dune.company.price": "Отряд стоит: хлеб %s, бутылки очищенной воды %s.",
+ "dune.company.sworn": "Сначала поступите на службу Дому.",
+ "dune.company.far": "Чтобы набрать солдат, идите в свою колонию.",
+ "dune.company.tomorrow": "Новобранцев не осталось. Вернитесь в следующий день войны.",
+ "dune.company.raised": "Отряд готов: сдайте приказ о сборе на фронте, в конвое или на заставе. Осталось сегодня: %s.",
+ "dune.company.officer.none": "Вам не служит ни один офицер. Захватите его во вражеском лагере и склоните на сторону своего Дома.",
+ "dune.company.officer.ready": "Ваш офицер ждёт следующей операции: %s. У его отряда на четверть больше здоровья.",
+ "dune.company.officer.hurt": "Ваш офицер ранен. Дней войны до возвращения: %s.",
+ "dune.company.officer.sworn": "Он поведёт один из ваших отрядов на фронте.",
+ "dune.company.officer.leads": "Ваш офицер ведёт отряд %s: на четверть больше здоровья.",
+ "dune.company.officer.fell": "Ваш офицер потерял отряд и ранен. Дней войны до возвращения: %s.",
+ "dune.company.button.card": "[Мои солдаты]",
+ "dune.company.button.levy": "[Набрать отряд]"
 }

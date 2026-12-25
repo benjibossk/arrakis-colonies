@@ -101,6 +101,7 @@ function officerDecide(server, p, choice) {
   addRep(p, 3, 'turned', mine)
   addRep(p, -5, 'turned', f)
   p.tell(TR('officer.recruited', TR('house.' + mine)).color('green'))
+  if (mine) companyOfficer(server, p, mine) // dune_company.js: he leads one squad
 }
 
 ServerEvents.commandRegistry(e => {

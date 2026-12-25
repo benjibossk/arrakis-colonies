@@ -1905,5 +1905,20 @@
  "dune.outpost.button.stock": "[leave food]",
  "dune.outpost.button.hire": "[add soldiers]",
  "dune.outpost.button.collect": "[collect the spice]",
- "dune.outpost.button.leave": "[take it down]"
+ "dune.outpost.button.leave": "[take it down]",
+ "dune.company.no_barracks": "You manage no colony with a barracks. Build one to raise your own soldiers.",
+ "dune.company.barracks": "Barracks, level %s: %s of %s squads left to raise this war day.",
+ "dune.company.price": "A squad costs %s bread and %s bottles of purified water.",
+ "dune.company.sworn": "Serve a House first.",
+ "dune.company.far": "Go to your colony to raise soldiers.",
+ "dune.company.tomorrow": "No recruit is left. Come back the next war day.",
+ "dune.company.raised": "A squad is ready: hand its muster order in at a front, a convoy or an outpost. Left today: %s.",
+ "dune.company.officer.none": "No officer serves you. Capture one in an enemy camp and turn him to your House.",
+ "dune.company.officer.ready": "Your officer waits for the next operation of %s. The squad he leads has a quarter more health.",
+ "dune.company.officer.hurt": "Your officer is wounded. War days before he returns: %s.",
+ "dune.company.officer.sworn": "He will lead one of your squads at the front.",
+ "dune.company.officer.leads": "Your officer leads squad %s: a quarter more health.",
+ "dune.company.officer.fell": "Your officer lost his squad and is wounded. He returns in %s war days.",
+ "dune.company.button.card": "[My soldiers]",
+ "dune.company.button.levy": "[Raise a squad]"
 }

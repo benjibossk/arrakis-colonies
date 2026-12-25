@@ -1905,5 +1905,20 @@
  "dune.outpost.button.stock": "[dejar víveres]",
  "dune.outpost.button.hire": "[añadir soldados]",
  "dune.outpost.button.collect": "[recoger la especia]",
- "dune.outpost.button.leave": "[desmontar]"
+ "dune.outpost.button.leave": "[desmontar]",
+ "dune.company.no_barracks": "No diriges ninguna colonia con cuartel. Construye uno para reclutar soldados.",
+ "dune.company.barracks": "Cuartel, nivel %s: quedan %s de %s escuadras en este día de guerra.",
+ "dune.company.price": "Una escuadra cuesta %s panes y %s botellas de agua purificada.",
+ "dune.company.sworn": "Sirve antes a una Casa.",
+ "dune.company.far": "Ve a tu colonia para reclutar soldados.",
+ "dune.company.tomorrow": "No quedan reclutas. Vuelve el próximo día de guerra.",
+ "dune.company.raised": "Una escuadra está lista: entrega su orden de leva en un frente, un convoy o un puesto avanzado. Quedan hoy: %s.",
+ "dune.company.officer.none": "Ningún oficial te sirve. Captura uno en un campamento enemigo y gánalo para tu Casa.",
+ "dune.company.officer.ready": "Tu oficial espera la próxima operación de %s. La escuadra que dirige tiene un cuarto más de vida.",
+ "dune.company.officer.hurt": "Tu oficial está herido. Días de guerra hasta que vuelva: %s.",
+ "dune.company.officer.sworn": "Dirigirá una de tus escuadras en el frente.",
+ "dune.company.officer.leads": "Tu oficial dirige la escuadra %s: un cuarto más de vida.",
+ "dune.company.officer.fell": "Tu oficial perdió su escuadra y está herido. Vuelve en %s días de guerra.",
+ "dune.company.button.card": "[Mis soldados]",
+ "dune.company.button.levy": "[Reclutar una escuadra]"
 }

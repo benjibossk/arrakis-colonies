@@ -1905,5 +1905,20 @@
  "dune.outpost.button.stock": "[lascia viveri]",
  "dune.outpost.button.hire": "[aggiungi soldati]",
  "dune.outpost.button.collect": "[raccogli la spezia]",
- "dune.outpost.button.leave": "[smonta]"
+ "dune.outpost.button.leave": "[smonta]",
+ "dune.company.no_barracks": "Non gestisci colonie con una caserma. Costruiscine una per arruolare soldati.",
+ "dune.company.barracks": "Caserma, livello %s: %s squadre su %s ancora da arruolare in questo giorno di guerra.",
+ "dune.company.price": "Una squadra costa %s pani e %s bottiglie d'acqua purificata.",
+ "dune.company.sworn": "Prima servi una Casata.",
+ "dune.company.far": "Vai nella tua colonia per arruolare soldati.",
+ "dune.company.tomorrow": "Nessuna recluta rimasta. Torna il prossimo giorno di guerra.",
+ "dune.company.raised": "Una squadra è pronta: consegna l'ordine di leva a un fronte, un convoglio o un avamposto. Rimaste oggi: %s.",
+ "dune.company.officer.none": "Nessun ufficiale ti serve. Catturane uno in un campo nemico e portalo alla tua Casata.",
+ "dune.company.officer.ready": "Il tuo ufficiale attende la prossima operazione di %s. La squadra che guida ha un quarto di vita in più.",
+ "dune.company.officer.hurt": "Il tuo ufficiale è ferito. Giorni di guerra prima del ritorno: %s.",
+ "dune.company.officer.sworn": "Guiderà una delle tue squadre al fronte.",
+ "dune.company.officer.leads": "Il tuo ufficiale guida la squadra %s: un quarto di vita in più.",
+ "dune.company.officer.fell": "Il tuo ufficiale ha perso la squadra ed è ferito. Torna tra %s giorni di guerra.",
+ "dune.company.button.card": "[I miei soldati]",
+ "dune.company.button.levy": "[Arruola una squadra]"
 }
