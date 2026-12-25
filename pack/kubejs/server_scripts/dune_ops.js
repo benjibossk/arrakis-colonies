@@ -57,7 +57,8 @@ function opsPlaces(s, p, run) {
   }
   if (wants.indexOf('cave') >= 0) places.cave = opsAround(s, OPS_ARRAKIS, post.x, post.z, 300, 420, true)
   if (wants.indexOf('sietch') >= 0) places.sietch = opsFind(s, 'sietch', post.x, post.z) || opsAround(s, OPS_ARRAKIS, post.x, post.z, 500, 700, true)
-  if (wants.indexOf('station_a') >= 0) {
+  // an operation may use the second station only (c1_officer)
+  if (wants.indexOf('station_a') >= 0 || wants.indexOf('station_b') >= 0) {
     let a = opsFind(s, 'ecological_station', post.x, post.z) || opsAround(s, OPS_ARRAKIS, post.x, post.z, 600, 800, false)
     let b = null
     Array.from([[1500, 0], [0, 1500], [-1500, 0], [0, -1500]]).forEach(o => {
@@ -195,7 +196,7 @@ function opsCard(s, p) {
   p.tell(TR('op.title').color('gold'))
   if (!opsLive(data)) {
     p.tell(TR('op.none').color('gray'))
-    Object.keys(OPS).forEach(id => {
+    Object.keys(OPS).filter(id => typeof eraShows != 'function' || eraShows(s, id) === true).forEach(id => {
       p.tell(TR('op.' + id + '.name').color(data.done[id] ? 'green' : 'white'))
       p.tell(TR('op.' + id + '.about').color('gray'))
       let row = []
@@ -316,6 +317,7 @@ function opsStartCmd(s, p, id, way) {
   let data = opsLoad(s)
   if (opsLive(data)) { p.tell(TR('op.busy').color('red')); return }
   if (!OPS[id] || !OPS[id].ways[way]) { p.tell(TR('op.unknown').color('red')); return }
+  if (typeof eraShows == 'function' && !eraShows(s, id)) { p.tell(TR('era.locked').color('red')); return } // dune_eras.js
   if (String(p.level.dimension) != OPS_ARRAKIS) { p.tell(TR('op.from_arrakis').color('red')); return }
   if (OPS[id].ways[way].some(step => step.place == 'store') && (!dvTravelOpen(p) || dvShut(s, 'giedi'))) { p.tell(TR('op.no_travel').color('red')); return }
   data.num++

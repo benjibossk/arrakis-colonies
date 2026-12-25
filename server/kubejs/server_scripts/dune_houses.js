@@ -70,5 +70,6 @@ function housePrice(p, f, item, spice) {
   else if (mine == 'fremen' && HOUSE_METALS.indexOf(item) >= 0) k = 1.25
   if (item != 'dune:solari' && houseSkill(p, 'price')) k *= 0.9
   if (item != 'dune:solari' && (choamEmbargoed(p.server, mine) || leadPriced(p.server, mine))) k *= CHOAM.dearer   // Landsraad embargo (dune_choam.js) or a leader's (dune_leaders.js), never both
+  if (item != 'dune:solari' && typeof eraLegacy == 'function' && eraLegacy(p.server, 'caravan')) k *= 0.9 // dune_eras.js
   return Math.max(1, Math.round(spice * k))
 }

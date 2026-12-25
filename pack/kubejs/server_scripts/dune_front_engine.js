@@ -74,6 +74,15 @@ function frontPlayers(samples) {
   samples.forEach(x => { sum += x.sum; n += x.n })
   return n == 0 ? 1 : Math.max(1, Math.min(8, Math.round(sum / n)))
 }
+// The same samples also keep who came: { uuid: real time last seen }, for seven real days.
+// The council of the ages counts its active players there.
+const FRONT_RECENT_MS = 7 * 24 * 3600 * 1000
+function frontRecent(seen, now, online) {
+  const out = {}
+  Object.keys(seen).forEach(id => { if (now - seen[id] < FRONT_RECENT_MS) out[id] = seen[id] })
+  online.forEach(id => { out[id] = now })
+  return out
+}
 
 // ---------- the operation ----------
 const frontLive = st => !!st.front && (st.front.state == 'open' || st.front.state == 'battle')

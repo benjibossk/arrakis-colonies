@@ -22,6 +22,8 @@ const frontJson = (s, key, empty) => {
 const frontKeep = (s, key, value) => s.persistentData.putString(key, JSON.stringify(value))
 const frontSite = s => frontJson(s, 'dune_front_site', null)
 const frontId = p => String(p.uuid)
+// who was here in the last seven real days, those online included
+const frontActive = s => frontRecent(frontJson(s, 'dune_front_recent', {}), Date.now(), joueurs(s).map(frontId))
 const frontOnline = (s, id) => joueurs(s).filter(p => frontId(p) == id)[0]
 const frontRun = (s, cmd) => s.runCommandSilent(`execute in ${FRONT_DIM} run ${cmd}`)
 const frontLevel = s => s.getLevel(FRONT_DIM)
@@ -155,6 +157,7 @@ function frontStand(s, f, site, q) {
   if (site.y === null || !frontLevel(s).isLoaded(new FrontPos(site.x, site.y, site.z))) return // the clock stands them later
   q.men.forEach(troop => frontSummon(s, f.id, troop, 'ours', q.id, at, to, 'hold', '', `,"dfq${q.id}"`))
   frontMem.spawned[f.id + ':' + q.id] = true
+  if (typeof eraVeterans == 'function') eraVeterans(s, f.id, q.id) // dune_eras.js
 }
 
 // ---------- messages and card ----------
@@ -276,7 +279,8 @@ function frontLevy(s, p) {
     f.levy = true
     st.pool[f.house] = Math.max(0, st.pool[f.house] - FRONT_LEVY_POOL)
     warPut(s, st)
-    p.give('dune:muster_' + f.house)
+    // a legacy of the eras gives one company more (dune_eras.js)
+    p.give(Item.of('dune:muster_' + f.house, typeof eraLegacy == 'function' && eraLegacy(s, 'squad') ? 2 : 1))
     p.tell(TR('front.order_given').color('green'))
   }
 }
@@ -566,6 +570,7 @@ function frontSecond(s) {
     joueurs(s).filter(p => getFaction(p)).forEach(p => { seen[getFaction(p)] = day })
     frontKeep(s, 'dune_front_seen', seen)
     frontKeep(s, 'dune_front_players', frontSample(frontJson(s, 'dune_front_players', []), day, joueurs(s).length))
+    frontKeep(s, 'dune_front_recent', frontActive(s))
   }
   // strays of a former session go as soon as their ground is loaded
   const st = warGet(s), f = st.front

@@ -1,0 +1,230 @@
+// The ages of the story: the rules, without a single game call (tested by tools/test_eras.js).
+// docs/LIVING_STORY.md, section 6. The game side is in dune_eras.js. An era and a chapter are data:
+// a later one is added to ERAS or CHAPTERS with its texts, no rule changes.
+
+// Real hours a council waits for the absent when no majority of the active players settles it before
+const ERA_VOTE_HOURS = { next: 24, cycle: 72 }
+const ERA_HISTORY = 24, ERA_LINES = 5
+
+// milestones: done when any of its [fact, need] is reached, counted since the era began.
+// hinges: two options, the first is the choice of the books. deed: [fact, option] settles it without a vote.
+// war: what an option moves in the war map when the next era opens. year: only the first era has one.
+const ERAS = [
+  {
+    n: 1, id: 'dune', year: '10191',
+    banner: 'orange_banner[banner_patterns=[{pattern:"minecraft:half_horizontal_bottom",color:"brown"},{pattern:"minecraft:circle",color:"yellow"}]',
+    milestones: [
+      { id: 'expedition', any: [['mission', 1], ['c1', 1]] },
+      { id: 'boss', any: [['warden', 1], ['mission', 3]] },
+      // never the war won on its own: somebody has to have fought it
+      { id: 'final', any: [['battle_arrakeen', 1], ['last_act', 1]] }
+    ],
+    hinges: [
+      { id: 'throne', options: ['muaddib', 'other'], deed: [['crown_muaddib', 'muaddib'], ['crown_other', 'other']], war: {} },
+      { id: 'spice', options: ['threatened', 'spared'], war: { threatened: { aim: { fremen: 5 }, pool: { fremen: 4 } }, spared: { aim: { corrino: 5 }, pool: { corrino: 4 } } } }
+    ]
+  },
+  {
+    // a frame for now: its chapters and its operations are still to be written
+    n: 2, id: 'messiah',
+    banner: 'white_banner[banner_patterns=[{pattern:"minecraft:stripe_middle",color:"gray"},{pattern:"minecraft:circle",color:"blue"}]',
+    milestones: [
+      { id: 'expedition', any: [['enfeil_won', 1], ['warden', 1]] },
+      { id: 'boss', any: [['warden', 2], ['last_act', 1]] },
+      { id: 'final', any: [['battle_enfeil', 1], ['enfeil_won', 1]] }
+    ],
+    hinges: [
+      { id: 'conspiracy', options: ['found', 'missed'], war: {} },
+      { id: 'ghola', options: ['trusted', 'refused'], war: {} }
+    ]
+  }
+]
+
+// The chapters of the books (docs/BOOKS_COVERAGE.md, 9): filled by dune_story_<id>.js
+// { id, era, parts: [operation, in order], voices: { operation: { step: speaker } } }
+const CHAPTERS = []
+
+// One per era, chosen by the group, kept through the eras and the cycles. off: the system it helps does not exist yet.
+const LEGACIES = {
+  squad: {},
+  caravan: {},
+  fragment: { off: true }, // plan fragments come with the schematics (docs/LIVING_STORY.md, lot 5)
+  veterans: {}
+}
+
+// ---------- the saved state ----------
+function erasNew() {
+  return { era: 1, cycle: 1, completed: 0, base: {}, tally: {}, past: [], pages: 0, legacy: [], vote: null }
+}
+// an older or missing save is completed, never refused
+function erasState(raw) {
+  const st = Object.assign(erasNew(), raw ? JSON.parse(raw) : {})
+  st.pages = Math.max(st.pages, st.past.length)
+  return st
+}
+// pages: ages closed since the start, `past` only keeps the last ones. seen: banners a player already has.
+const eraOwed = (st, seen) => seen >= st.pages ? [] : st.past.slice(-Math.min(st.past.length, st.pages - seen))
+// Lines of the leaders worth a page: what happened, not a plan that is only true on its day
+const eraKeep = lines => lines.filter(n => String(n[1]).indexOf('plan.') != 0 && n[1] != 'begins.factory').slice(-ERA_LINES)
+const eraOf = st => ERAS.filter(e => e.n == st.era)[0] || ERAS[ERAS.length - 1]
+const eraNext = st => ERAS.filter(e => e.n == st.era + 1)[0] || null
+const eraHas = (st, legacy) => st.legacy.indexOf(legacy) >= 0
+
+// ---------- chapters ----------
+const chapterOf = op => CHAPTERS.filter(c => c.parts.indexOf(op) >= 0)[0] || null
+const chapterDone = (c, done) => c.parts.filter(op => !done[op]).length == 0
+// may this operation be offered: its era has come and the parts before it are done
+function eraGate(st, op, done) {
+  const c = chapterOf(op)
+  if (!c) return true
+  if (st.era < c.era) return false
+  return c.parts.slice(0, c.parts.indexOf(op)).filter(x => !done[x]).length == 0
+}
+// facts the chapters and the operations give by themselves
+function eraFacts(done, tally) {
+  const facts = Object.assign({}, tally)
+  facts.mission = Object.keys(done).length
+  CHAPTERS.forEach(c => { facts[c.id] = chapterDone(c, done) ? 1 : 0 })
+  return facts
+}
+
+// ---------- the milestones ----------
+const eraSince = (st, facts, key) => Math.max(0, (facts[key] || 0) - (st.base[key] || 0))
+function eraProgress(st, facts) {
+  return eraOf(st).milestones.map(m => {
+    let ways = m.any.map(w => [w[0], Math.min(w[1], eraSince(st, facts, w[0])), w[1]])
+    return { id: m.id, ways: ways, done: ways.filter(w => w[1] >= w[2]).length > 0 }
+  })
+}
+const eraReady = (st, facts) => eraProgress(st, facts).filter(m => !m.done).length == 0
+// What counts from here on starts now
+function eraBegin(st, facts) { st.base = Object.assign({}, facts) }
+
+// ---------- the council ----------
+const eraDeedOf = (st, hinge, facts) => (hinge.deed || []).filter(d => eraSince(st, facts, d[0]) > 0)[0] || null
+const eraLegacies = st => Object.keys(LEGACIES).filter(k => !LEGACIES[k].off && !eraHas(st, k))
+// what the group chose the last time it came to this hinge
+function eraLast(st, hinge) {
+  const pages = st.past.filter(p => !!p.hinges[hinge])
+  return pages.length ? pages[pages.length - 1].hinges[hinge] : ''
+}
+// "no" stays in the era. A new cycle opens once the second era has been lived.
+function eraGoOptions(st) {
+  const options = []
+  if (eraNext(st)) options.push('yes')
+  options.push('no')
+  if (st.completed >= 2 || st.era >= 2) options.push('cycle')
+  return options
+}
+function eraQuestions(st, facts) {
+  const list = eraOf(st).hinges.filter(h => !eraDeedOf(st, h, facts)).map(h => ({ id: h.id, options: h.options }))
+  if (eraLegacies(st).length) list.push({ id: 'legacy', options: eraLegacies(st) })
+  list.push({ id: 'go', options: eraGoOptions(st) })
+  return list
+}
+function eraOpen(st, facts, now) {
+  if (st.vote || !eraReady(st, facts)) return false
+  st.vote = { questions: eraQuestions(st, facts), votes: {}, at: now }
+  return true
+}
+// Anybody may answer while the council is open, a newcomer too
+function eraVote(st, who, question, choice) {
+  if (!st.vote) return false
+  const q = st.vote.questions.filter(x => x.id == question)[0]
+  if (!q || q.options.indexOf(choice) < 0) return false
+  if (!st.vote.votes[who]) st.vote.votes[who] = {}
+  st.vote.votes[who][question] = choice
+  return true
+}
+const eraAnswered = (vote, who) => !!vote.votes[who] && vote.questions.filter(q => !vote.votes[who][q.id]).length == 0
+function eraCount(vote, question) {
+  const count = {}
+  Object.keys(vote.votes).forEach(who => {
+    let choice = vote.votes[who][question]
+    if (choice) count[choice] = (count[choice] || 0) + 1
+  })
+  return count
+}
+// What more than half of the votes cast ask for; without it the group does not move
+function eraGoes(vote) {
+  const count = eraCount(vote, 'go'), cast = Object.keys(count).reduce((sum, o) => sum + count[o], 0)
+  return Object.keys(count).filter(o => count[o] * 2 > cast)[0] || 'no'
+}
+// Milliseconds the council may wait for the absent: longer when a new cycle is at stake
+function eraLimit(vote) {
+  const go = vote.questions.filter(q => q.id == 'go')[0]
+  const cycle = go.options.indexOf('yes') < 0 || (eraCount(vote, 'go').cycle > 0 && eraGoes(vote) != 'yes')
+  return (cycle ? ERA_VOTE_HOURS.cycle : ERA_VOTE_HOURS.next) * 3600000
+}
+const eraLeft = (vote, now) => Math.max(0, vote.at + eraLimit(vote) - now)
+// active: those seen in the last seven real days. More than half of them for the same choice settle at once
+// (alone on a server: one of one), as soon as they have answered everything. Otherwise the time decides.
+function eraDue(st, active, now) {
+  const vote = st.vote
+  if (!vote) return false
+  if (eraLeft(vote, now) == 0) return true
+  const voters = Object.keys(vote.votes), all = voters.concat(active.filter(who => voters.indexOf(who) < 0))
+  return ['yes', 'no', 'cycle'].some(o =>
+    voters.filter(who => vote.votes[who].go == o && eraAnswered(vote, who)).length * 2 > all.length)
+}
+// Most votes; on a tie, the first of `order`
+function eraWinner(count, order) {
+  let best = order[0]
+  order.forEach(o => { if ((count[o] || 0) > (count[best] || 0)) best = o })
+  return best
+}
+
+// Closes the council. Returns 'none' (no council), 'lapsed' (nobody voted), 'stay', 'next' or 'cycle'.
+// more: what the page of the chronicle keeps of the game (day, ruler, names, lines)
+function eraClose(st, facts, more) {
+  const vote = st.vote
+  if (!vote) return 'none'
+  st.vote = null
+  if (!Object.keys(vote.votes).length) return 'lapsed'
+  const asked = {}
+  vote.questions.forEach(q => { asked[q.id] = q })
+  const go = eraGoes(vote)
+  if (go == 'no') return 'stay'
+  const hinges = {}
+  eraOf(st).hinges.forEach(h => {
+    let deed = eraDeedOf(st, h, facts)
+    hinges[h.id] = deed ? deed[1] : eraWinner(eraCount(vote, h.id), h.options)
+  })
+  let legacy = ''
+  if (asked.legacy) {
+    legacy = eraWinner(eraCount(vote, 'legacy'), asked.legacy.options)
+    if (!eraHas(st, legacy)) st.legacy.push(legacy)
+  }
+  st.past.push(Object.assign({ cycle: st.cycle, era: st.era, hinges: hinges, legacy: legacy }, more || {}))
+  st.pages++
+  if (st.past.length > ERA_HISTORY) st.past.shift()
+  st.completed = Math.max(st.completed, st.era)
+  if (go == 'cycle') {
+    st.cycle++
+    st.era = 1
+    return 'cycle'
+  }
+  st.era++
+  return 'next'
+}
+// What the chosen hinges of a page move in the war: [['aim'|'pool', House, points]]
+function eraWar(page) {
+  const out = [], era = ERAS.filter(e => e.n == page.era)[0]
+  if (!era) return out
+  era.hinges.forEach(h => {
+    let move = h.war[page.hinges[h.id]]
+    if (!move) return
+    Object.keys(move).forEach(kind => Object.keys(move[kind]).forEach(house => out.push([kind, house, move[kind][house]])))
+  })
+  return out
+}
+
+// ---------- a new cycle, for those who were away too ----------
+// cycles lived by the server since this player was last seen (0 for a newcomer of the first)
+const eraMissed = (st, seen) => Math.max(0, st.cycle - Math.max(1, seen))
+// reputation goes halfway back to zero, once per cycle missed
+function eraHalfway(r, times) {
+  let v = r
+  for (let i = 0; i < times; i++) v = v > 0 ? Math.floor(v / 2) : -Math.floor(-v / 2)
+  return v
+}

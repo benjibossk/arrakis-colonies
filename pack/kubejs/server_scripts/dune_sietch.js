@@ -147,7 +147,8 @@ function sietchRoom(s, p, room) {
 // to a sworn Fremen honoured after a won war (warHonour, dune_war.js), then sells back the pieces that were lost.
 const DRESS_PIECES = ['helmet', 'chestplate', 'leggings', 'boots']
 const DRESS_SHEETS = 4, DRESS_SPICE = 16
-const dressOwed = p => getFaction(p) == 'fremen' && p.persistentData.getInt('war_honoured_fremen') > 0
+// a new cycle clears the honour, not the dress already given
+const dressOwed = p => getFaction(p) == 'fremen' && (p.persistentData.getInt('war_honoured_fremen') > 0 || p.persistentData.getInt('war_dress') > 0)
 const dressId = piece => 'dune:fremen_war_' + piece
 function dressTalk(p) {
   if (!dressOwed(p)) return false
