@@ -183,8 +183,10 @@ test('no new cycle before the second era', () => {
 })
 
 test('a legacy that helps nothing yet is not offered', () => {
-  assert.ok(LEGACIES.fragment.off)
+  assert.ok(ctx.eraLegacies(erasNew()).indexOf('fragment') >= 0)
+  LEGACIES.fragment.off = true
   assert.ok(ctx.eraLegacies(erasNew()).indexOf('fragment') < 0)
+  delete LEGACIES.fragment.off
 })
 
 test('those away lose half their reputation per cycle missed, newcomers nothing', () => {

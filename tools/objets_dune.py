@@ -487,6 +487,32 @@ BLUEPRINTS = {
     'guild': ((190, 132, 240), lambda d, c: (
         d.rounded_rectangle((3, 8, 36, 20), 5, outline=c), d.ellipse((29, 8, 37, 20), outline=c),
         d.ellipse((31, 11, 35, 17), fill=c), [d.line((x, 8, x, 20), fill=c) for x in (10, 17, 24)])),
+    # the rare plans in three fragments (dune_plans.js)
+    'accumulator': ((236, 212, 84), lambda d, c: (
+        [d.rectangle((x, 8, x + 7, 23), outline=c) for x in (5, 16, 27)], [d.rectangle((x + 2, 5, x + 5, 8), fill=c) for x in (5, 16, 27)],
+        d.line((8, 3, 31, 3), fill=c), [d.line((x + 3, 3, x + 3, 5), fill=c) for x in (5, 16, 27)],
+        [d.rectangle((x + 2, y, x + 5, y + 1), fill=c) for x in (5, 16, 27) for y in (12, 16, 20)])),
+    'interface': ((98, 230, 208), lambda d, c: (
+        d.rectangle((3, 7, 14, 21), outline=c), d.rectangle((26, 7, 37, 21), outline=c), d.rectangle((14, 11, 17, 17), fill=c),
+        d.rectangle((23, 11, 26, 17), fill=c), d.line([(21, 9), (19, 14), (21, 14), (19, 19)], fill=c), d.ellipse((6, 11, 11, 16), outline=c))),
+    'quickfiring': ((240, 120, 96), lambda d, c: (
+        d.rectangle((3, 10, 24, 18), outline=c), d.rectangle((24, 7, 31, 21), fill=c), d.line((31, 9, 37, 5), fill=c, width=2),
+        d.line((3, 14, 22, 14), fill=c), d.ellipse((12, 19, 20, 27), outline=c), d.ellipse((15, 22, 17, 24), fill=c))),
+    'loader': ((228, 172, 96), lambda d, c: (
+        d.rectangle((25, 8, 37, 20), outline=c), d.line((3, 14, 20, 14), fill=c, width=2), d.rectangle((14, 10, 20, 18), fill=c),
+        d.line([(28, 11), (34, 14), (28, 17)], fill=c), d.rectangle((3, 22, 24, 24), outline=c), [d.point((x, 23), c) for x in (6, 11, 16, 21)])),
+    'fuze': ((232, 96, 140), lambda d, c: (
+        d.polygon([(20, 3), (25, 13), (25, 23), (15, 23), (15, 13)], outline=c), d.line((15, 13, 25, 13), fill=c), d.rectangle((18, 16, 22, 20), fill=c),
+        [d.arc((20 - r, 6 - r + 4, 20 + r, 6 + r + 4), 200, 340, fill=c) for r in (12, 16)])),
+    'manta': ((120, 150, 240), lambda d, c: (
+        d.polygon([(20, 5), (25, 10), (38, 17), (27, 17), (20, 21), (13, 17), (2, 17), (15, 10)], fill=c), d.line((20, 21, 20, 27), fill=c),
+        d.line((20, 7, 20, 14), fill=(16, 26, 38, 255)))),
+    'worm_tractor': ((214, 180, 110), lambda d, c: (
+        d.rectangle((3, 12, 17, 19), outline=c), [d.ellipse((x, 18, x + 5, 23), outline=c) for x in (3, 8, 13)], d.line((17, 15, 25, 15), fill=c),
+        d.arc((22, 5, 38, 23), 90, 270, fill=c, width=2), d.ellipse((29, 9, 38, 19), outline=c), d.ellipse((32, 12, 35, 16), fill=c))),
+    'troop_transport': ((150, 214, 130), lambda d, c: (
+        d.polygon([(3, 9), (31, 9), (37, 14), (31, 19), (3, 19)], outline=c), d.rectangle((3, 5, 8, 9), fill=c), d.rectangle((3, 19, 8, 23), fill=c),
+        [(d.ellipse((x, 11, x + 2, 13), fill=c), d.line((x + 1, 13, x + 1, 17), fill=c)) for x in (8, 13, 18, 23)])),
 }
 
 
@@ -511,7 +537,7 @@ def schematic(kind):
         m.box((x, 4.2, 6.9), (x + 1.8, 12.2, 9.1), 'hide')
         m.box((x + .2, 12, 6.7), (x + 1.6, 13.4, 9.3), 'bronze')
         m.box((x + .2, 2.8, 6.6), (x + 1.6, 4.2, 9.4), 'bronze')
-    tint = {'ornithopter': 'blue', 'harvester': 'spice', 'carryall': 'pale', 'guild': 'blue'}[kind]
+    tint = {'ornithopter': 'blue', 'harvester': 'spice', 'carryall': 'pale', 'guild': 'blue'}.get(kind, 'spice')
     for i in range(3):
         m.box((6 + i * 1.6, 3.2, 6.6), (6.9 + i * 1.6, 3.9, 7), tint if i == 0 else 'gun')
     m.drum((0, 14.1, 8), .8, 4, 12, 'gun', 'x')          # rolled film above
@@ -716,10 +742,106 @@ def fremkit():
     return m
 
 
+def cargo(kind):
+    """Trade crate (dune_trade.js): an open crate whose goods show, one shape and colour per route."""
+    m = Model('cargo_' + kind, size=128)
+    m.box((1.5, .8, 2.5), (14.5, 2, 13.5), 'gun')
+    for z in (2.6, 12.6):                                # low open sides
+        m.box((2, 2.6, z), (14, 4.2, z + .8), 'hide')
+        m.box((2, 5, z), (14, 6.6, z + .8), 'hide')
+    for x in (2, 13.2):
+        m.box((x, 2.6, 3.4), (x + .8, 4.2, 12.6), 'hide')
+        m.box((x, 5, 3.4), (x + .8, 6.6, 12.6), 'hide')
+    for x in (1.4, 13):
+        for z in (2.2, 12.2):
+            m.box((x, 1.2, z), (x + 1.6, 8, z + 1.6), 'steel')
+    if kind == 'rice':                                   # three tied sacks
+        for x, z, h in ((5.3, 8, 9.4), (10.7, 6.2, 10.4), (10.5, 10, 8.4)):
+            m.box((x - 2.2, 2, z - 2.2), (x + 2.2, h, z + 2.2), 'canvas')
+            m.box((x - 1.6, h, z - 1.6), (x + 1.6, h + .8, z + 1.6), 'canvas')
+            m.box((x - .7, h + .8, z - .7), (x + .7, h + 1.5, z + .7), 'red')
+            m.box((x - 1.1, h + 1.5, z - 1.1), (x + 1.1, h + 2.3, z + 1.1), 'canvas')
+    elif kind == 'fur':                                  # rolled furs, strapped
+        for x, y in ((5.2, 4.6), (10.8, 4.6), (8, 9.2)):
+            m.drum((x, y, 0), 2.6, 3.6, 12.4, 'bone', 'z', 12)
+            m.drum((x, y, 0), 1.3, 3.3, 12.7, 'hide', 'z')
+        for z in (5.4, 9.6):
+            m.box((7.2, 11.6, z), (8.8, 12.2, z + 1), 'bronze')
+    elif kind == 'spice':                                # two sealed drums of spice
+        for x in (5.1, 10.9):
+            m.drum((x, 0, 8), 2.6, 2, 10, 'gun', 'y', 12)
+            m.drum((x, 0, 8), 2.75, 5.4, 7.6, 'spice', 'y', 12)
+            m.drum((x, 0, 8), 2.8, 9.4, 10.2, 'bronze', 'y', 12)
+            m.drum((x, 0, 8), 1.7, 10.2, 11, 'spice', 'y')
+    else:                                                # two reels of shigawire
+        for x in (4.9, 11.1):
+            m.drum((x, 7.2, 8), 1.9, x - 1.6, x + 1.6, 'ruby', 'x', 12)
+            for q in (-2, 1.6):
+                m.drum((x, 7.2, 8), 3.9, x + q, x + q + .4, 'steel', 'x', 16)
+        m.drum((0, 7.2, 8), .6, 2.2, 13.8, 'bronze', 'x')
+    show(m, (28, 212, 0), .86, (0, .8, 0), 'object', .55)
+    return m
+
+
+def trophy(kind):
+    """Trophy of a champion of a House (dune_champions.js): his weapon or his trick on a plinth."""
+    m = Model('trophy_' + kind, size=128)
+    m.box((3.5, 0, 3.5), (12.5, 1.4, 12.5), 'gun')
+    m.box((4.3, 1.4, 4.3), (11.7, 3.2, 11.7), 'black')
+    m.box((4, 3.2, 4), (12, 3.9, 12), 'gold')
+    m.box((6, 1.8, 3.9), (10, 2.8, 4.3), 'bronze')
+
+    def blade(x, z, mat, top=14.4, w=.55, guard='bronze'):
+        m.box((x - .5, 3.9, z - .5), (x + .5, 5.8, z + .5), 'hide')
+        m.box((x - 1.5, 5.8, z - .5), (x + 1.5, 6.5, z + .5), guard)
+        m.box((x - w, 6.5, z - .25), (x + w, top - 1.4, z + .25), mat)
+        m.box((x - w * .5, top - 1.4, z - .25), (x + w * .5, top, z + .25), mat)
+    if kind == 'atreides':                               # the slow blade in the ring of the shield
+        blade(8, 8, 'pale', guard='gold')
+        m.ring((8, 9.4, 8), 4.6, .5, .5, 'blue')
+    elif kind == 'harkonnen':                            # the short blade and the vial of poison
+        blade(6.4, 8, 'steel', 12.6, .7, 'black')
+        m.drum((10.2, 0, 8), 1.1, 3.9, 8.4, 'red', 'y')
+        m.drum((10.2, 0, 8), .6, 8.4, 9.5, 'pale', 'y')
+        m.drum((10.2, 0, 8), .8, 9.5, 10.2, 'black', 'y')
+    elif kind == 'fremen':                               # the crysknife over the mouth of the worm
+        m.drum((8, 0, 8), 3.4, 3.9, 5, 'spice', 'y', 16)
+        m.drum((8, 0, 8), 2.3, 5, 5.2, 'black', 'y', 16)
+        for i in range(8):
+            a = i * math.pi / 4
+            x, z = 8 + 2.8 * math.cos(a), 8 + 2.8 * math.sin(a)
+            m.box((x - .25, 5, z - .25), (x + .25, 6.4, z + .25), 'pale')
+        blade(8, 8, 'pale', 15, .6, 'hide')
+    elif kind == 'bene_gesserit':                        # the veiled head, the ring of the Voice in front
+        m.box((5.2, 3.9, 6), (10.8, 6.2, 10.4), 'black')
+        m.box((6, 6.2, 6.2), (10, 12.4, 10.2), 'black')
+        m.box((6.6, 12.4, 6.8), (9.4, 13.2, 9.6), 'black')
+        m.box((6.9, 7.4, 5.9), (9.1, 11.2, 6.3), 'pale')
+        m.box((6.9, 9.6, 5.7), (9.1, 10, 6), 'gun')
+        m.ring((8, 8.2, 5.2), 1.7, .3, .3, 'gold')
+    elif kind == 'smugglers':                            # one of his mines
+        m.drum((8, 0, 8), 3.4, 3.9, 6.6, 'gun', 'y', 16)
+        m.drum((8, 0, 8), 2.5, 6.6, 7.6, 'steel', 'y', 16)
+        m.drum((8, 0, 8), 1, 7.6, 8.8, 'red', 'y')
+        for i in range(4):
+            a = i * math.pi / 2 + math.pi / 4
+            x, z = 8 + 2.6 * math.cos(a), 8 + 2.6 * math.sin(a)
+            m.box((x - .35, 6.6, z - .35), (x + .35, 9.4, z + .35), 'bronze')
+    else:                                                # the two blades of the pair
+        blade(6, 7.4, 'steel', guard='gold')
+        blade(10, 8.6, 'steel', guard='gold')
+        m.box((5.6, 8.1, 7.2), (10.4, 8.7, 8.8), 'bronze')   # bound together
+        m.box((7.2, 7.6, 7), (8.8, 9.2, 9), 'gold')
+    show(m, (14, 202, 0), 1.0, (0, 0, 0), 'object', .55)
+    return m
+
+
 OBJECTS = {f.__name__: f for f in (thumper, literjon, maker_hook, hook_head_item, ride_sail, plasteel_sheet, holtzman_shield, water_ring,
                                    contraband_crate, solari, spice_fuel, spice, hunter_seeker, windtrap,
                                    stilltent, fremkit, fallen_body, death_still)}
 OBJECTS.update({'schematic_' + k: (lambda k=k: schematic(k)) for k in BLUEPRINTS})
+OBJECTS.update({'cargo_' + k: (lambda k=k: cargo(k)) for k in ('rice', 'fur', 'spice', 'shigawire')})
+OBJECTS.update({'trophy_' + k: (lambda k=k: trophy(k)) for k in ('atreides', 'harkonnen', 'fremen', 'bene_gesserit', 'smugglers', 'corrino')})
 
 
 # ------------------------------------------------------------------ offline preview

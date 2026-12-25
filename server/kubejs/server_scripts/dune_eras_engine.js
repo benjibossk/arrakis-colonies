@@ -48,7 +48,7 @@ const CHAPTERS = []
 const LEGACIES = {
   squad: {},
   caravan: {},
-  fragment: { off: true }, // plan fragments come with the schematics (docs/LIVING_STORY.md, lot 5)
+  fragment: {}, // one more plan fragment in each place searched (dune_plans.js)
   veterans: {}
 }
 

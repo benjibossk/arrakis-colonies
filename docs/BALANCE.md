@@ -72,11 +72,31 @@ The base game rewards farms. What a determined group could have used to skip the
 | Skill points from kills | 15 kills per chunk and 5 minutes, level 50 at most | `puffish_skills/categories/*/experience.json` |
 | Iron from a cobblestone generator, gold from red sand (Create washing) | 2 % of a nugget instead of 12.5 % | `dune_immersion.js` |
 | CHOAM shares as a money pump | 10 shares at most, resale 70 of 100, one dividend per dawn and only while online, first one the dawn after buying | `dune_choam.js` |
+| One route of trade sold without end | each crate lowers the price by 8 %, down to 35 %; even a won bargain then pays less than the crate cost | `TRADE_RULE`, `dune_trade_engine.js` |
+| One player keeping the only champion fight | whoever was refused during a fight is first in line for one minute | `CHAMP.turn`, `dune_champions_engine.js` |
 | Kanly declared again and again for the blood price | 40 solari to declare, 3 days, one blood price of 80 per player and kanly, one kanly per House | `dune_kanly.js` |
 
 Already safe: city orders (one a day), spice sand (does not grow back), caravans (buying and selling loses), loot of
 patrols (needs a kill by a player), sleeping (does not move the war, whose clock counts time played). The aim of a House
 is a war won, 14 hours of play or more with four players: no farm shortens that clock.
+
+## Side roads: plans, champions, trade, factory orders
+
+Upper limits for one player, computed from the rules by the tests. **Estimated, not measured**: nobody has played them.
+A game day is 20 minutes. For comparison, spice alone in the middle of the game is assumed to bring 300 an hour, about 750 solari.
+
+| Source | Most it can bring | How it is known |
+| --- | --- | --- |
+| Trade, both fares paid for each load | 198 solari a day on the four routes, bargain won every day | `tools/test_trade.js` |
+| Trade, crates stored in advance | 148 a day at one counter without moving; 279 a day on a round of the four counters, a fare for each | same test, limits 155 and 400 |
+| Trade, no fare at all | 453 a day on the four routes: a ceiling only, since every traveller pays his own seat | same test, limit 460 |
+| Factory orders | 392 every 5 days, so 78 a day; the materials cost more when bought at the caravans | `tools/test_orders.js` |
+| Champions | 120 each, six every 5 days: 144 a day; 216 when every plan is known (60 instead of the fragment) | by hand, from `dune_champions.js` |
+| Plan fragments | cost 120 each from a leader, one every 3 days | `dune_plans_engine.js` |
+
+A real bargain is won 30 to 80 % of the time, so trade brings less than this. The round of the four counters equals
+digging spice (about 840 an hour against 750), but only with luck every day and four voyages every 20 minutes: accepted.
+If trade turns out to be the best income of the evening, lower `pay` in `dune_trade_engine.js` before anything else.
 
 ## What to measure during the evening
 
@@ -92,6 +112,7 @@ Write down the time, the spice and the solari of each player at the end of each 
 | Time from 15 to 50 reputation, orders alone | 1 to 2 h | under 40 min: lower `CITY_REP` | `dune_arrakeen.js` |
 | Contracts done one after the other | 2 or 3 per hour | in a loop: lower the reputation (+3) or the solari | House chapters in `tools/build_quests.py` |
 | Deaths against a Sardaukar squad | under half of the fights | more: remove a man; none: add one | `squad`, `squadMore` in `dune_difficulty.js` |
+| Solari from trade in one hour | under 400 | more: lower `pay` by a tenth | `TRADE`, `dune_trade_engine.js` |
 | Camps met in one hour | 2 to 4 for the server | too few with four players: raise `camp` | `dune_difficulty.js` |
 | Small storms in one hour | about 2, of 3 min each | too many: lower the chance `1 / 90`; too long: lower `storm` (it sets the length only) | `dune_storms.js`; `dune_difficulty.js` |
 | Deaths by a worm, by thirst | 1 or 2 each per player | more by worms: raise `WORM_REST`; thirst: the first water quest comes too late | `dune_survival.js`, `tools/build_quests.py` |

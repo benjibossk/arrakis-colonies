@@ -23,6 +23,21 @@ ServerEvents.recipes(e => {
   e.remove({ id: 'dune_vehicles:ornithopter' })
   e.shaped('dune_vehicles:ornithopter', ['MPM', 'SES', 'PIP'], { M: 'minecraft:phantom_membrane', P: 'dune:plasteel_sheet', S: 'create:brass_ingot',
     E: 'create:precision_mechanism', I: 'dune:schematic_ornithopter' }).keepIngredient('dune:schematic_ornithopter')
+  // side machines and gun parts asked for by no quest: a rare plan stays in the grid (dune_plans.js)
+  const planned = (id, item, plan, pattern, keys) => {
+    e.remove({ id: id })
+    e.shaped(item, pattern, Object.assign({ Z: 'dune:schematic_' + plan }, keys)).keepIngredient('dune:schematic_' + plan).id(id)
+  }
+  planned('createaddition:crafting/modular_accumulator', 'createaddition:modular_accumulator', 'accumulator', [' R ', 'CBC', 'ZW '],
+    { R: '#c:rods/copper', C: 'createaddition:capacitor', B: 'create:brass_casing', W: '#c:wires/electrum' })
+  planned('createaddition:crafting/portable_energy_interface', 'createaddition:portable_energy_interface', 'interface', ['BC', 'SZ'],
+    { B: 'create:brass_casing', C: 'create:chute', S: 'createaddition:copper_spool' })
+  planned('createbigcannons:quickfiring_mechanism', 'createbigcannons:quickfiring_mechanism', 'quickfiring', ['ZL', 'cC'],
+    { L: 'minecraft:lever', c: 'create:cogwheel', C: 'create:large_cogwheel' })
+  planned('createbigcannons:cannon_loader', 'createbigcannons:cannon_loader', 'loader', ['G ', 'CZ', 'P '],
+    { G: '#createbigcannons:gunpowder', C: 'create:andesite_casing', P: 'create:piston_extension_pole' })
+  planned('createbigcannons:proximity_fuze', '4x createbigcannons:proximity_fuze', 'fuze', [' A ', 'RCR', ' IZ'],
+    { A: 'minecraft:iron_bars', R: '#createbigcannons:dusts_redstone', C: '#createbigcannons:gems_quartz', I: '#c:ingots/iron' })
   // block-built ships (mods-src/dune-ships): a kit unfolds into the ship; the shield is its Holtzman lift
   if (Platform.isLoaded('dune_ships')) {
     let shipParts = { P: 'dune:plasteel_sheet', H: 'dune:holtzman_shield', O: 'dune_vehicles:ornithopter', U: 'dune_vehicles:buggy',
@@ -41,9 +56,9 @@ ServerEvents.recipes(e => {
     shipKit('shuttle', 'dune:schematic_guild', ['PHP', 'EOE', 'PIP'])
     shipParts.Q = 'dunemm:plasteel_block'
     shipKit('escape_pod', 'dune:schematic_guild', ['P P', 'PEP', 'HIP'])
-    shipKit('manta', 'dune:schematic_ornithopter', ['QHQ', 'OEO', 'BIB'])
-    shipKit('worm_tractor', 'dune:schematic_harvester', ['QHQ', 'UEU', 'BIB'])
-    shipKit('troop_transport', 'dune:schematic_guild', ['QHQ', 'OEO', 'BIB'])
+    shipKit('manta', 'dune:schematic_manta', ['QHQ', 'OEO', 'BIB'])
+    shipKit('worm_tractor', 'dune:schematic_worm_tractor', ['QHQ', 'UEU', 'BIB'])
+    shipKit('troop_transport', 'dune:schematic_troop_transport', ['QHQ', 'OEO', 'BIB'])
     // ships of a House: the mod gives a result only to those sworn to it, and keeps the plan in the grid
     let houseKit = (ship, flag, plan, pattern) => {
       let keys = { I: { item: plan }, F: { item: 'dune:etendard_' + flag } }
