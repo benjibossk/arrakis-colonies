@@ -1,0 +1,863 @@
+# More content: thirteen additions to pass 200 hours
+
+This document adds to `LIVING_STORY.md` and `BOOKS_COVERAGE.md`. The owner's rule: **at least 200 hours for each player profile**, no maximum, real content, never waiting or repetition.
+
+**Marks.** (M) measured in game. (E) estimated, never timed. (W) read in the downloaded wiki pages. *Ours*: invented by us, no claim to the books. *Memory*: taken from the books of Brian Herbert and Kevin J. Anderson, always optional and shown as a memory.
+
+**Short answer**
+
+- With the plan as written, a quick group of four reaches **164 to 168 hours** per profile (E).
+- The thirteen additions bring **51.5 to 59.5 hours** per profile (E): **215.5 to 223.5**. Every profile passes 200, by 15 to 23 hours.
+- **In the low reading no profile passes 200**: 177 to 182. Section 6 says what would close the gap, and at what cost.
+- One step of the whole pack has been timed, once. It took 27 % of its estimate. No total here is a promise.
+
+---
+
+## 1. Hours per profile, counted again
+
+### 1.1 What is measured and what is not
+
+| Figure | State |
+| --- | --- |
+| Way home of the wounded: 3 min 11 s, against 12 minutes estimated | (M), one step, once |
+| Walking with an escort: about 2 blocks a second | (M), same test |
+| Everything else: quests, chapters, operations, great works, battles, additions | (E) |
+
+### 1.2 The quick group of four, before the additions
+
+This is the group that decides, because the rule is a minimum. Same method as `BOOKS_COVERAGE.md`, section 9.2.
+
+| Hours (E) | Builder | Explorer | Fighter | Colony |
+| --- | --- | --- | --- | --- |
+| Playable today | 14 | 18 | 14 | 25 |
+| Six eras and nine chapters | 118 | 120 | 118 | 122 |
+| 64 operations at 30 minutes | 32 | 32 | 32 | 32 |
+| Six great works | 14 | 14 | 14 | 14 |
+| **Plan, normal reading** | **164** | **166** | **164** | **168** |
+| Missing to 200 | 36 | 34 | 36 | 32 |
+| **Plan, low reading** (60 % instead of 70 %) | **146** | **147** | **146** | **148** |
+
+The low line starts from the 173, 174, 173 and 175 of section 9.2 and removes half of the operations, cut to 60 % like the rest: 27 hours. The 34 unused events are not in this table. At 30 minutes each they are worth 17 hours (14.6 in the low reading), and 13 of them rest on very little text.
+
+### 1.3 Where the holes are
+
+| Profile | What it has | What it lacks |
+| --- | --- | --- |
+| Builder | Orders by size, great works, side tasks inside operations | **Reasons to design a new line.** One plate, one mixing and one deploying recipe are ours. After the first factory an order is the same factory, larger |
+| Explorer | Sites, contracts, plan fragments, routes | **Places to read.** Most trips end with a chest or a fight. Nothing asks the player to observe, compare and conclude |
+| Fighter | Front, great battles, duels, bosses of the eras | **An enemy who adapts, and a skill that grows.** Forts are attacked the same way each time |
+| Colony | Companies, bread, outposts, four worlds of buildings | **Decisions about the town itself.** The town feeds the war but has no life of its own |
+
+Most of the additions therefore are systems with drawn cards, in which the player decides, rather than new single missions.
+
+---
+
+## 2. All ideas, sorted
+
+Sources: five sets of reading notes, checked again in the wiki pages for everything kept.
+
+### 2.1 Already in the pack
+
+| Idea | Where |
+| --- | --- |
+| Harvester, spotter, carryall lift, thumper as decoy | `dune_harvest.js`, `dune_lift.js` |
+| Worm called by vibration, trial ride | `dune_wormsign.js`, `dune_sietch.js` |
+| Banquet, poison, snooper, antidote | `dune_banquet.js`, `dune_poison.js` |
+| Ritual duel, arena, champions for a stake | `dune_duel.js`, `dune_arena.js`, `dune_challenge.js` |
+| Kanly between Houses, family atomics, captives | `dune_kanly.js`, `dune_atomics.js`, `dune_officers.js` |
+| Agony, small maker, Water of Life | `dune_agony.js` |
+| Death still, water of the dead | `dune_deathstill.js` |
+| Face Dancer at the spaceport, ghola of a captain | `dune_tleilax.js` |
+| Navigator who sells a place, crossing by Heighliner | `dune_guild.js`, `dune_heighliner.js` |
+| CHOAM shares and dividends, vote of the Landsraad | `dune_choam.js` |
+| Four schools, truth check on contracts | `dune_schools.js`, `dune_smugglers.js` |
+| Disguised Sardaukar, night of the betrayal | `dune_raids.js`, `dune_night.js` |
+| Storms that bury and uncover wrecks | `dune_storms.js` |
+
+### 2.2 Already planned: do not write twice
+
+| Idea | Where in the plan |
+| --- | --- |
+| Rebel plot, forest and wolves, journals of Leto | C6 |
+| Search for hidden spice stores, Navigator's debt | C7, great work of era 5 |
+| Junction, the trap after the victory, Dama and Logno | C8, D10 |
+| Spice tanks, no-ship, first course | Great works of eras 5 and 6 |
+| Plot of the stone burner, Bijaz, Lichna, Korba | C4, D7, unused events |
+| Traps in the cloaks, pair of tigers as boss of era 3 | C5, unused events |
+| Raid on the spice store of Giedi Prime | D1, built |
+| Naraj, Sembou, Tupile, Ix, Buzzell | D2, D7, D10 |
+| Preacher, false priest, records of Lampadas | D7, D9, D4 |
+| Journey of the Zensunni, world by world | D5. A trail over the present worlds would tell it twice |
+| Futars and Handlers, exiled Sisters, the Rabbi's people | D10, D4 |
+| Six House champions, one rule each | `LIVING_STORY.md`, section 7 |
+
+### 2.3 To enrich: an existing base, too thin today
+
+| Idea | Becomes |
+| --- | --- |
+| CHOAM seat won by deliveries | Addition 1 |
+| Plasteel, today one ingot and one plate | Addition 2 |
+| One operation about the stations of Kynes | Addition 5 |
+| Companies without names | Addition 12 |
+| Kanly, today a count of dead soldiers | Addition 4 |
+| Sword school, today one fee and one ability | Addition 10 |
+| Green land, three stages | Used by additions 5 and 11, not rewritten |
+
+### 2.4 New
+
+| Idea | Becomes |
+| --- | --- |
+| Spice fibre: paper, cloth, rope | Addition 2 |
+| Shigawire, a vine from Salusa | Addition 2 |
+| Machines close to the ban, inspections | Addition 3 |
+| Search for a traitor with false trails | Addition 4 |
+| Hunter-seeker and its hidden operator | Addition 4 |
+| Relics, museum, halls of portraits | Addition 6 |
+| Giedi Prime taken apart and planted again | Addition 7 |
+| Enemy who learns from our raids | Addition 8 |
+| Prison world as a trial | Addition 9 |
+| Water riots, strikes, pilgrims in the town | Addition 11 |
+| Goods of Caladan: rice, wine, fruit, fish | Addition 13 |
+
+### 2.5 Rejected
+
+| Idea | Reason |
+| --- | --- |
+| New worlds: Poritrin, Chusuk, Tleilax with Bandalong | One world for one visit. Nothing below needs a new world |
+| War in space, fleets, orbital fire | No system, and the first books show almost none |
+| Synthetic spice of the *memories* | Too close to the spice tanks |
+| Self-copying Ixian swarm, thinking machine as a guard | Closes a mystery of the endless game; far from the first books |
+| Wing wear and tear on ornithopters, pilot licence | A chore, not content |
+| Tax to the governor, fixed ration, daily chores | Repetition |
+| Taking a sietch by killing its Naib | Players would destroy a neutral place that all need |
+| Cargo that ripens, waits of several days | Waiting |
+| Bank robbery in Carthag | One mission. Can be a raid card in addition 8 |
+| Anything about seduction, breeding, torture; what the tanks of the Tleilaxu are | Not for this pack |
+| Trained animals as messengers | Pretty, no game behind it |
+| Revolt of the Suboids, Great Spice War, Selim | *Memories*, optional, zero hours toward the floor |
+
+---
+
+## 3. The thirteen additions
+
+### 3.0 Rules common to all
+
+- **Engine and data.** Each addition is one file of rules without any game call, tested by a script, one file for the game side, and its cards as data. This is the pattern of `dune_ops_engine.js`.
+- **Never twice the same.** A pair of cards does not come back in the same era. When the cards are used up, the giver offers nothing.
+- **Paid once.** Only the first success of a pair pays and counts.
+- **Needed.** Each addition gives `eraDeed` entries. The last battle of an era asks for deeds of the four profiles, so these hours belong to the main path.
+- **Players.** `N` is the average number of players present, from 1 to 8. Goods asked: x (0.4 + 0.6 N). Enemies: x 1, 1.5, 2.5 and 3.5 for 1, 2, 4 and 8 players. Captains: 300, 450, 750 and 900 health. All frozen when the task starts. Puzzles do not change with N.
+- **Safety.** A failure never breaks a base, a claim or a colony. Every site built by a script keeps the blocks it replaced, as `dune_storms.js` does.
+- **People.** Our own soldiers and people in relief only. No vanilla monster. At most 24 enemies alive for one task, 120 soldiers on the server.
+- **Counters.** `/dune_mission times` records the real time of each step from the first version.
+- **Hours** below are quick-group times (E), written as number x minutes, active play only. A machine running alone is not counted.
+
+---
+
+### Addition 1. CHOAM tenders and the director's seat
+
+**Profile:** builder first. **In one line:** each order adds a constraint that makes the last factory useless as it stands.
+
+**Loop**
+
+1. At the CHOAM desk of a spaceport, three sealed tenders are shown. Each is one product card and one constraint card.
+2. The player marks a plot with two corner posts, 32 x 24 x 32 blocks at most, and builds the line inside.
+3. An inspector comes for a **proof run** of three minutes. The goods must fall into a sealed crate.
+4. During the run one **fault card** is played: an input stops, the power drops by a third, or the crate asks for another ratio. The line must recover without a hand touching it.
+5. Accepted: the patent carries the name of the team. Refused: the inspector names the exact reason, and one more try is free.
+
+**Product cards (16):** plates in two metals, precision parts, glass, rations, water bottles from windtraps, dyed cloth, fuel, rails, shells, spice in sealed cans, then the products of addition 2.
+
+**Constraint cards (8)**
+
+| Card | Checked by |
+| --- | --- |
+| Small plot, 12 x 12 | Size of the plot |
+| No open water | Block scan; only windtrap water enters |
+| No fire | No burner of any kind in the plot |
+| One shaft | One source of rotation in the plot |
+| Two products, fixed ratio | Content of the crate |
+| Leaves by rail | Crate loaded on a train at a station inside the plot |
+| Quiet, for the open sand | Level of `dune_noise.js` under the worm threshold |
+| Fed only with scrap | Every input is on the scrap list |
+
+**Rival bids.** A rival House also bids, with the temper of its leader. The explorer can learn that bid: a talk with a clerk on Kaitain, a load counted at a dock, or a smuggler who may lie. A lower price wins the tender, a higher one pays better.
+
+**Reward that lasts.** Each patent opens a standing buyer. Three patents in an era give a **director's seat** for that era. The director plays one agenda card per era: open a route, close a rival's port, lower the price of a class of goods, or feed our front.
+
+**On return:** the desk lists our patents, clerks greet the director, the buyer's crates carry our mark, and rivals bid lower.
+
+**Hours**
+
+| Profile | Calculation | Hours |
+| --- | --- | --- |
+| Builder | 12 tenders x 55 (design 20, build 25, proof and repair 10), 4 agenda cards x 15 | 12 |
+| Explorer | 6 rival bids x 30 | 3 |
+| Fighter | none | 0 |
+| Colony | 6 deliveries of town goods that a tender needs x 20 | 2 |
+
+**Reuses:** `dune_choam.js`, `dune_leaders_engine.js` (temper), `dune_smugglers.js`, `dune_noise.js`, Create, Steam 'n' Rails. **New:** `dune_tender_engine.js`, `dune_tender.js`, `tools/test_tender.js`.
+
+**Cost:** a scan of 24,576 blocks at most, 2,000 a tick, only when the inspector is called. No loop otherwise.
+
+**Books:** CHOAM: company of shareholders, directorships as real power, long list of luxury goods (W). Cards and inspector are *ours*.
+
+**Risks:** overlaps with the *factory orders* of `LIVING_STORY.md`: tenders must replace the largest size, not add to it. The one-shaft card must be tried early: reading a Create network from a script is not proven. If it fails, count source blocks.
+
+---
+
+### Addition 2. Three new industries
+
+**Profile:** builder first. **In one line:** three long Create chains with side products, defects and a real use at the end.
+
+**A. Grown plasteel.** Crystals must grow around the fibres.
+
+1. Find the ore that carries the fibres (*ours*, deep sites and Guild plans).
+2. Crush, wash, then spin the fibres on a line of presses and deployers.
+3. Mix fibres and molten metal at great heat.
+4. **Cooling line:** the hot block crosses three baths on a belt. Wrong order or wrong speed gives brittle metal, which goes back to the start as scrap.
+5. Press into plates. Three grades, by the number of correct baths.
+
+**B. Spice fibre.** The Fremen make paper and fibre from spice (W).
+
+1. Residue of spice, plant fibre and a little water become pulp.
+2. The same pulp becomes paper, cloth, rope or a hard plate, by four different ends of the line.
+3. Waste water must go back into the line. A line that loses water stops in a sietch.
+
+**C. Shigawire.** The vine grows only on Salusa Secundus and one other world (W).
+
+1. Cut the vine on Salusa, between two storms. It dies if it is planted elsewhere.
+2. Soak, strip and draw the metal thread through finer and finer dies.
+3. Wind it on reels. A reel broken by too much speed is lost.
+
+**Who needs it**
+
+| Product | Used by |
+| --- | --- |
+| Grown plasteel | Additions 3 and 7, gate of the last battle in eras 2 to 4 |
+| Spice paper, cloth, rope | Additions 6 (copies), 11 (clothes, tents), 13 (sails, sacks) |
+| Shigawire | Additions 3 (memory), 4 (alarm wire), 6 (filmbooks) |
+
+**Reward that lasts.** The simple plate keeps its present recipe: nobody is blocked. The good grades open parts for ships, doors and machines. A **weavers' quarter** in the colony takes one step of chain B and gives cloth in the colours of the House.
+
+**On return:** citizens wear the cloth, the town sells it, and a Fremen buyer comes for rope and paper.
+
+| Profile | Calculation | Hours |
+| --- | --- | --- |
+| Builder | 3 chains x (first line 75, side products 60, better grade 60) | 10 (9.75) |
+| Explorer | 3 sources to find, reach and secure x 80 | 4 |
+| Fighter | 3 guarded sources x 20 | 1 |
+| Colony | 3 workshops in the town x 60 | 3 |
+
+**Reuses:** `dune_recipes.js` as a model, sequenced assembly, mixing, spouts, `dune_schematics.js`, Salusa biomes. **New:** `dune_industry.js` (recipes), `dune_industry_vine.js` (harvest), startup file with about 14 items, `tools/test_industry.js`: every product can be reached, no loop creates matter.
+
+**Cost:** machines of Create only. The vine is placed in 6 spots at most near players.
+
+**Books:** Plasteel, Shigawire, Sietch, Spice Melange, Filmbook, Salusa Secundus (W). The ore, the baths and the four ends are *ours*.
+
+**Risks:** the cooling order needs a small custom step if a belt cannot carry it. Eleven languages for 14 items. Do not raise the price of existing recipes.
+
+---
+
+### Addition 3. Ixian machines under inspection
+
+**Profile:** builder first. **In one line:** six strong machines that come close to the ban; the player decides how much danger to accept.
+
+| Machine | What it does | Suspicion |
+| --- | --- | --- |
+| Counting eye | Signal when a store runs low | 1 |
+| Weather mind | Storm and its path, two minutes earlier | 1 |
+| Loading hand | Fills convoy carts by itself | 2 |
+| Copying press | Copies one plan fragment per era | 2 |
+| Watching eye | Marks strangers within 48 blocks | 3 |
+| Harvest mind | One more harvest patrol, warned of the worm | 4 |
+
+**Loop**
+
+1. A machine comes in parts: an Ixian dealer, a wreck or a prisoner's debt. It asks for grown plasteel and shigawire.
+2. Installing it is a small puzzle: three inputs to feed in the right order, found by testing.
+3. Suspicion adds up. An inspection is announced one war day ahead, never while the owner is offline.
+4. The owner chooses:
+   - **declare:** fine, half of the effect, no more danger;
+   - **hide:** the machine must be cut off and out of sight. The inspector walks a visible path through the site and looks along lines of sight;
+   - **pay:** works twice with the same inspector, never three times;
+   - **accuse a rival:** needs a proof from addition 4.
+5. Found: sealed for three war days, and the House loses standing. Nothing is destroyed.
+
+**The rule changes with the era.** Under the Emperor and Paul, judges search. Under Alia, priests search and look for heresy. Under Leto, his guards search and also hate hiding places. After Leto the ban fades, and the danger is theft.
+
+**Reward that lasts:** the machines themselves, and a reputation as honest or as clever, which opens different dealers.
+
+**On return:** the same inspector remembers where he found the last machine and starts there.
+
+| Profile | Calculation | Hours |
+| --- | --- | --- |
+| Builder | 6 installs x 40, 6 hiding places x 25, 8 inspections x 10 | 8 (7.75) |
+| Explorer | 4 sources of parts x 30 | 2 |
+| Fighter | 2 thefts to stop x 30 | 1 |
+| Colony | 4 cases of workers who saw too much x 30 | 2 |
+
+**Reuses:** `dune_storms.js`, `dune_convoy_engine.js`, `dune_harvest.js`, `dune_schematics.js`, the walking people of the pack. **New:** `dune_ixian_engine.js`, `dune_ixian.js`, `tools/test_ixian.js`.
+
+**Cost:** one inspector, 40 sight lines a second for a few minutes. The watching eye tests players and tagged people every two seconds.
+
+**Books:** Ix: machines that sometimes ignore the ban, escaped the worst of the Jihad (W). Great Convention, Thinking Machines (W). Inspectors and machines are *ours*.
+
+**Risks:** hiding must work in a normal base: test in three real ones. The machine that steers a ship belongs to D3 and must stay there.
+
+---
+
+### Addition 4. The War of Assassins
+
+**Profiles:** explorer and fighter, with the colony. **In one line:** a hidden opponent plays announced moves against the group; the group finds, foils or turns them.
+
+**Opponent.** A rival House's Master of Assassins. In era 1 it is Piter de Vries, up to his death in the story. Later a twisted Mentat without a name in the books (*ours*). He has a purse, three agents and a habit the group can learn.
+
+**One campaign per era, eras 1 to 4, three cases each.** From era 3 the Convention no longer protects anybody: the opponent stops declaring his weapon, and only his habit gives him away.
+
+**A case**
+
+1. **Notice.** The Convention wants a declaration: the target and the class of weapon, not the day.
+2. **Household.** Five to seven people with a face, a job, a timetable and one secret each. One of them serves the enemy, by greed, fear or blackmail, or is a Face Dancer.
+3. **Clues.** Six are placed: two true ones that are enough together, two that clear an innocent, two planted by the enemy. Kinds: account book, footprint, dust of a drug, broken seal, timetable, contradiction between two people.
+4. **Move.** One of five:
+
+| Move | Answer |
+| --- | --- |
+| Hunter-seeker | Its eye sees badly. Smash or drown it, or stay still (*rule of ours*), then find the operator, who must be close |
+| Poison | Snooper, or change the order of the dishes |
+| Tampered cargo | Weigh and compare two lists |
+| Servant under threat | Free the person he holds, then the servant talks |
+| Marked gift | Find the transmitter and carry it somewhere else |
+
+5. **Judgement.** Accuse, turn the agent and feed him lies, or let him run and follow. A wrong accusation costs a loyal servant, who leaves with a grudge and may return in another case.
+
+**End of a campaign.** With two habits proved, the group predicts the last move and sets the place. Three exits, one captain, a fight with a rule: he drinks an antidote, so poison is useless, and he leaves if more than one exit is open.
+
+**Our turn.** The group can also attack inside the rules: a false report, an officer bribed, a delivery changed. This lowers a gauge of the enemy through the existing war state.
+
+**Reward that lasts:** each foiled habit gives a permanent defence card for the town, such as a taster, a double guard or a sealed kitchen. A turned agent warns one war day earlier of House plans for the rest of the era.
+
+**On return:** the household remembers who was accused. The opponent changes habit.
+
+| Profile | Calculation | Hours |
+| --- | --- | --- |
+| Builder | 3 works x 50: alarm wire, safe room, detector | 2.5 |
+| Explorer | 12 cases x 35 | 7 |
+| Fighter | 4 final hunts x 45, 12 moves to stop x 15 | 6 |
+| Colony | 12 households to place, question and calm x 25 | 5 |
+
+**Reuses:** `dune_kanly.js`, `dune_poison.js`, `dune_tleilax.js`, `dune_banquet.js`, `dune_leaders.js`, `dune_officers.js`, item `hunter_seeker`. Places: imperial keep, Caladan keep, Kaitain pavilion, guild house, a guest house of the colony. **New:** `dune_case_engine.js`, `dune_case.js`, `dune_assassins.js`, `tools/test_case.js`.
+
+**Test that decides:** 10,000 cases drawn by the script must each have exactly one culprit consistent with the true clues.
+
+**Cost:** seven people for one case, two cases at most on the server.
+
+**Books:** War of Assassins, Kanly, Hunter-seeker, Mentat, Piter de Vries, Face Dancer, Great Convention, Ghanima (gift with a transmitter) (W). Cases, habits and campaign are *ours*.
+
+**Risks:** the texts are the real work: 40 clue lines and 30 secrets in eleven languages. The plots of C4 and D6 must not use the same trick: they keep their written story, this one is drawn.
+
+---
+
+### Addition 5. The network of Kynes
+
+**Profiles:** explorer and builder. **In one line:** eight old stations, eight different faults; each repaired station changes what the map tells.
+
+The first station is the operation already built in D1. Seven follow.
+
+| Station | Fault to understand | Answer |
+| --- | --- | --- |
+| 2 The dry slope | Dew collectors laid on the wrong side | Read temperature at dawn and at noon, lay them again |
+| 3 The buried mast | Sand covers it after each storm | Lay wind walls; the shape decides where sand falls |
+| 4 The empty basin | Water disappears underground | Trace sandtrout, choose a basin they cannot reach |
+| 5 The dying grass | Planted in the wrong order | Plant grass first on the slip face, then the others |
+| 6 The silent relay | Two stations do not hear each other | Three points in line of sight, by paracompass |
+| 7 The stolen tools | Cutters taken by smugglers | Buy back, trade or take |
+| 8 The hidden station | Known only from the seven logs | Compare the logs and find it on the map |
+
+**Loop:** find the site, read three instruments and one log, make a guess, repair, then see if the reading changes. A wrong guess costs material, not the site. The clues never give the answer in words.
+
+**Reward that lasts:** each working station opens one layer of a common map: storms, spice blows, worm paths, underground water, wind. Three linked stations give the region one more stage of green in `dune_green.js`, or one more spice blow. The group must choose, and the choice is seen by the Fremen and by the Houses.
+
+**On return:** the station has a keeper who tells what happened since. In era 3 the war around the qanats can stop a station; its fault is a new card. In era 5 the desert is back, and the logs of the group are found as old records.
+
+| Profile | Calculation | Hours |
+| --- | --- | --- |
+| Builder | 7 repairs x 45 | 5 (5.25) |
+| Explorer | 7 stations x 55 (find 15, read 25, check 15) | 6.5 |
+| Fighter | 4 stations held by someone x 30 | 2 |
+| Colony | 7 keepers, seeds and supplies x 25 | 3 |
+
+**Reuses:** `ecological_station`, `fremen_ruins`, `terraformer`, `dune_green.js`, `dune_storms.js`, `dune_story_d1.js`. **New:** a paracompass item (the pack has none), `dune_network_engine.js`, `dune_network.js`, `tools/test_network.js`; seven small additions of blocks around the present structure.
+
+**Cost:** structure search once per station, kept in the saved state. Map layers are text and markers, no scan.
+
+**Books:** Botanical testing station, Pardot Kynes (data collected by the Fremen, sandtrout, order of planting), Dew collector, Windtrap, Planetologist, Paracompass (W). Eight stations with these faults are *ours*.
+
+**Risks:** worlds already explored may lack ruins nearby: place a missing station by script on free land. The water network of the builder (era 3) must connect here and not be counted again.
+
+---
+
+### Addition 6. Digs and the museum
+
+**Profiles:** explorer and colony. **In one line:** a storm uncovers a site; what you dig, how, and to whom you give it changes the town.
+
+**A dig**
+
+1. A great storm, a log or an old map gives a place. Nine sites: four on Arrakis, one each on Caladan, Giedi Prime, Salusa Secundus, Wallach IX and Enfeil.
+2. The site is 24 x 24 blocks and 9 deep, in three layers of age. The group probes six points, then chooses where to open.
+3. Each layer has a rule: loose sand that needs props, a sealed room with bad air, or bones that a tribe wants left alone.
+4. Finds come out broken. The place and layer of each piece tell which pieces belong together.
+5. The next storm is announced. The group cannot take everything: it chooses the last room.
+
+**After the dig:** clean, join and copy the pieces on a small line (press, spout, deployer). Then decide:
+
+| Choice | Effect |
+| --- | --- |
+| Give it back to the people it belongs to | Trust, and one true story that leads to another site |
+| Show it in the museum | Scholars and visitors, plan fragments |
+| Sell it to a collector | Money now; a copy may appear later as a fake |
+
+**The museum** is a building of the colony with five halls: first settlers, water and plants, Houses, war, faith. A hall opens with three finds and an order chosen by the player. Visitors ask questions about what is shown. A good order opens a line of research: one plan, one site or one ally. From era 4, imitation Fremen who no longer understand their own customs come to learn from it.
+
+**On return:** the sites stay as visible trenches with a guard. Halls change with the era: what is recent news in era 1 is legend in era 5.
+
+| Profile | Calculation | Hours |
+| --- | --- | --- |
+| Builder | 9 supports and restorations x 20 | 3 |
+| Explorer | 9 digs x 60 (find 10, probe 10, dig 30, read 10) | 9 |
+| Fighter | 5 bands of looters x 20 | 1.5 |
+| Colony | 5 halls x 45, 6 groups of visitors x 20 | 6 (5.75) |
+
+**Reuses:** `dune_storms.js` (save and give back the land), `fremen_ruins`, `alia_temple`, colony visitors, Domum Ornamentum. **New:** `dune_dig_engine.js`, `dune_dig.js`, `dune_museum.js`, `tools/test_dig.js`, one item type for all relics with 36 names and 12 looks.
+
+**Cost:** one open site per world, 5,184 blocks written 400 a tick. No creature needed.
+
+**Books:** Fremen (last part, on the museum Fremen), Botanical testing station, Spice hoard, Zensunni Wanderers, Kaitain (W). Enfeil has no page in the export: texts about that world need another source. Nothing in the pages speaks of digging: the activity is *ours*.
+
+**Risks:** two people must be able to dig without spoiling the puzzle: the finds belong to the site, not to the player. The hoards of Leto stay in C7.
+
+---
+
+### Addition 7. Giedi Prime made again
+
+**Profile:** all four. **In one line:** after the fall of the Harkonnens, five districts of their world are searched, freed, taken apart and planted.
+
+This is the one large addition with a lasting change of land. The page says it plainly: the world was given to people of Caladan, Gurney Halleck directed the work, the machines were dismantled, names changed and forests planted (W). It fits era 2, and era 5 uses its result.
+
+**Districts:** the foundry, the slave quarters, the oil lake, the rail yard, the reserve around the Keep. One area of 64 x 64 blocks each, on the present structures.
+
+| Step | Profile | What happens |
+| --- | --- | --- |
+| 1 Survey | Explorer | Find the three things that keep the district alive: a pump, a store, a loyal overseer. Papers and former slaves disagree |
+| 2 Break the hold | Fighter | The last loyal troops defend one of the three. Cutting the right one first changes the fight |
+| 3 Take apart | Builder | Machines must be stopped in the right order. A wrong valve floods or burns a part of the district. Metal goes out by rail |
+| 4 Clean and plant | Colony | Drain oil, lay soil, choose trees by ground, bring water |
+| 5 Settle | Colony | Freed slaves, people of Caladan or former overseers: two groups at most, each with a need |
+
+**The choice in each district:** *take it all apart*: forest, clean water, good will; *keep the heart*: one great machine serves the builder for ever, the air stays grey and the people distrust you.
+
+**Reward that lasts:** the land itself, a name chosen by the group from a list, a train line, and one industry or one forest per district.
+
+**On return:** each district grows by stages when somebody is there. In era 5 the world is called Gammu. Its forest, its people and the veterans of D9 come from what was planted. C7 already wants the forest partly cut in the Famine Times: the script cuts a third of the group's forest and spares the reserve.
+
+**If the Harkonnens won the first hinge:** same districts, other owner. The group is asked to modernise, former slaves organise, and the group chooses a side.
+
+| Profile | Calculation | Hours |
+| --- | --- | --- |
+| Builder | 5 districts x 85 | 7 |
+| Explorer | 5 x 55 | 4.5 |
+| Fighter | 5 x 65 | 5.5 |
+| Colony | 5 x 90 | 7.5 |
+
+**Reuses:** `giedi_factory`, `giedi_arena`, `giedi_outpost`, `dune_ops_engine.js` for the steps, `dune_front.js` for step 2, `dune_green.js` as a model of growth, addition 2 for metal. **New:** `dune_giedi_engine.js`, `dune_giedi.js`, `tools/place_giedi_districts.py`, `tools/test_giedi.js`.
+
+**Cost:** 40 blocks changed per 5 seconds near a player. 24 enemies per district. The five areas are marked once and never moved.
+
+**Books:** House Harkonnen, Giedi Prime, Caladan, Miles Teg (W). Districts, valves and the choice to keep a machine are *ours*.
+
+**Risks:** the largest work of this list. If time is short, build three districts and count 60 %. Must be agreed with C7 and D9 before the first block.
+
+---
+
+### Addition 8. Garrisons that learn
+
+**Profile:** fighter first. **In one line:** raids with a silent part, in forts whose commander prepares against what you did last time.
+
+**A raid = place + aim + state of the commander**
+
+| Aims (6) | Ways in (5) |
+| --- | --- |
+| Free a prisoner | Gate, by force |
+| Copy the orders and leave no trace | Wall, by night |
+| Break one gun before a great battle | Drain or cave |
+| Take an officer alive | False papers and livery |
+| Burn a store without touching the barracks | Under a storm, when shields fail |
+| Bring out a deserter who may be bait | |
+
+**Alarm.** Calm, doubt, search, alarm. Guards have a round, a view and a voice. A missed round starts doubt. In *search* they go in pairs. In *alarm* help arrives after 90 seconds from the nearest post.
+
+**Memory.** The commander counts how you came, when, with what weapon and what you left. Before the next raid he plays two of eight answers: lamps on the wall, dogs of the guard (our own creatures), barred drain, password of the day, double gate, false prisoner, no shields and more guns, empty store. Each answer weakens something else, and a scout can see both.
+
+**Commander.** He has a name and a temper. He leaves when his fort falls and returns in another one, up to three times. The third meeting is the last, with a rule made from the group's own habit: he has prepared for it.
+
+**Between raids:** the group draws the plan of the fort at the command table, places its squads and chooses one tool made by the builder: line thrower, muffled charge, false seal, wind mask or worm lure.
+
+**Reward that lasts:** the fort becomes ours, an outpost or a ruin. A captured order shows one enemy plan. A gun broken here is missing in the great battle.
+
+**On return:** the empty fort is held by whoever the group left it to.
+
+| Profile | Calculation | Hours |
+| --- | --- | --- |
+| Builder | 5 tools x 35 | 3 |
+| Explorer | 10 scouting trips x 30 | 5 |
+| Fighter | 10 raids x 50, 3 last meetings x 50 | 11 (10.8) |
+| Colony | 4 deserters or prisoners to house x 15 | 1 |
+
+**Reuses:** `harkonnen_fort`, `harkonnen_bunker`, `harkonnen_watchtower`, `giedi_outpost`, `veterans_district`, `dune_camps.js`, `dune_front_engine.js`, `dune_leaders_engine.js`, soldiers of `dune-creatures`. **New:** `dune_raid_engine.js`, `dune_raid.js`, `tools/test_raid.js`.
+
+**Cost:** 24 guards alive. View test every 10 ticks, 24 blocks, players only. Two raids at once on the server.
+
+**Books:** Desert War, Sardaukar, Siege of Arrakeen, Coriolis storm (shields overloaded) (W). Alarm and memory are *ours*.
+
+**Risks:** soldiers must hold a quiet state without attacking at sight: check first in one tower with six guards. Better Combat must not break a silent strike.
+
+---
+
+### Addition 9. The trial of Salusa Secundus
+
+**Profile:** fighter first, with an explorer. **In one line:** cross the prison world with what you find, by a road drawn anew each time.
+
+**Entry.** A gate on Salusa refuses shields, guns and food from outside. Nothing is taken from the player: the gate only opens when the bag is light. Death brings back to the gate with one's things.
+
+**A run** has six legs of about six minutes, drawn from twelve, joined by a choice of two roads each time.
+
+| Legs (12) |
+| --- |
+| Ash slope with gusts, bridge of cables, flooded cells, field of vines, prisoners at war with each other, night without a lamp |
+| Cold pass, tower with a gun, wounded rival who offers a pact, hunting ground, well with one ration of water, wall to climb under watch |
+
+**One law per run:** no fire, one weapon for the group, carry a wounded companion, silence, or be hunted from start to end.
+
+**Last place, three guardians**
+
+| Guardian | Rule |
+| --- | --- |
+| Three Sardaukar, back to back | They cover each other. Pull one out by terrain or bait, then the others turn |
+| Tigers and their operator | They obey a signal. Find the operator, or lure the tigers between him and his guards |
+| The head of the prisoners | He offers a duel. If the group shared water on the way, half of his people refuse to help him |
+
+**Reward that lasts:** each guardian beaten once gives a mark: formation of three for our squads, a tiger's collar that shows operators in later cases, or prisoners who join a company. Marks count in the last battles of eras 2 and 3.
+
+**On return:** prisoners remember a pact or a betrayal. In era 3 the trial is held by the court in exile.
+
+| Profile | Calculation | Hours |
+| --- | --- | --- |
+| Builder | 2 emergency works for the road x 30 | 1 |
+| Explorer | 8 roads to read and choose x 30 | 4 |
+| Fighter | 8 runs x 40, 3 guardians x 45 | 7.5 (7.6) |
+| Colony | none | 0 |
+
+**Reuses:** `salusa_prison`, `salusa_parade`, Salusa biomes, `laza_tiger`, `dune_duel.js`, `dune_ops_engine.js`. **New:** `dune_trial_engine.js`, `dune_trial.js`, twelve small pieces from `tools/place_trial.py`, `tools/test_trial.js` (every draw can be finished).
+
+**Cost:** one run at a time, legs loaded one by one, 16 enemies at most.
+
+**Books:** Salusa Secundus, Sardaukar (trios, back to back), Laza tiger (implant and distant operator) (W). The gate, the legs and the pact are *ours*. The pages say that Salusa is only *suspected* of forming the Sardaukar: the texts must say the same.
+
+**Risks:** D2 (officers on Salusa) and C5 (tigers) use the same ground: other places, other aims. After 8 runs only the law changes: do not count more.
+
+---
+
+### Addition 10. The ladder of blades
+
+**Profile:** fighter. **In one line:** twelve opponents with a style to read, six guards to learn, three tournaments.
+
+**Styles.** Six, each with a visible sign and a true weakness: high guard, low guard, shield and slow blade, two blades, provocation, patience. An opponent mixes two and changes at half health.
+
+**Loop**
+
+1. The explorer finds where a master lives and what is said of them.
+2. Watch one fight, or buy an account that may be wrong.
+3. Fight in the ring. No armour difference: both use the weapon and shield of the place.
+4. A win opens a **guard**, an answer the player can use everywhere, with a timing of about half a second. A loss shows which sign was missed.
+5. The last two opponents of each row ask for two guards in the same fight.
+
+**Tournaments:** Caladan (honour, to first blood), Giedi Prime (crowd and cheating: find the drugged blade before the bout), Kaitain (before the court: winning too fast offends a House).
+
+**Reward that lasts:** the six guards; the rank of Swordmaster, which lets one's own squads use a guard; a pupil in the colony who takes over the training of a company.
+
+**On return:** masters greet a former winner, give a pupil, or ask for a return bout with another pair of styles, without pay.
+
+| Profile | Calculation | Hours |
+| --- | --- | --- |
+| Builder | none | 0 |
+| Explorer | 6 masters to find x 20 | 2 |
+| Fighter | 12 opponents x 25, 3 tournaments x 45, 3 lessons x 20 | 8 (8.25) |
+| Colony | none | 0 |
+
+**Reuses:** `dune_duel.js` (table `DUELS`, ring), `dune_schools.js`, `dune_arena.js`, `dune_shield.js`, `giedi_arena`, `caladan_keep`, `kaitain_theatre`. **New:** `dune_blade_engine.js`, `dune_blade.js`, `tools/test_blade.js`.
+
+**Cost:** one opponent per ring, six rings at most.
+
+**Books:** Ginaz Swordmasters, Duncan Idaho, Shield, Amtal Rule, Feyd-Rautha Harkonnen (W). The teachers named on the page come from the *memories*: ours have other names, and Ginaz itself stays in D1.
+
+**Risks:** signs must be readable with the present animations. If they are not, use a sound and a stance of the arm. The lag of a server makes a half-second hard: test with two players.
+
+---
+
+### Addition 11. The council of the town
+
+**Profile:** colony first. **In one line:** the town has five needs, people who disagree, and problems that are solved with real works.
+
+**Five gauges:** water, order, faith, trade, health. From 0 to 100, shown on a board in the town hall. They move only by decisions and works, never by a clock.
+
+**A matter** is a chain of two or three cards. Twenty-five matters, about five per era for eras 1 to 5.
+
+1. Two or three citizens come with opposite views. One hides something.
+2. The player walks to see it: a dry cistern, a shrine built on a road, a workshop that stopped.
+3. Three answers. At least one needs a **work** in the town, checked by blocks or by the level of a building. One needs another profile.
+4. A later card depends on the answer.
+
+| Examples | Era |
+| --- | --- |
+| New families arrive and the old ones fear for the water: more windtraps, a ration, or an open account of every litre | 1 |
+| Workers stop the machines after an accident; one of them is paid to go too far | 1 |
+| Pilgrims camp on the only field | 2 |
+| Veterans want land, farmers want the same land | 2 |
+| Green trees drink the reserve; a sietch asks to stop | 3 |
+| A guard of the God Emperor asks for names | 4 |
+| A family with something to hide asks for a house | 4 |
+| Hungry people arrive for a hoard that does not exist | 5 |
+
+**Laws.** The council keeps four laws at most, such as *water before trade* or *no weapon in the hall*. A law helps some matters and closes some answers. Changing a law has a price with those who lived by it.
+
+**What the gauges do:** at 60 and more, a gauge opens something: a guild of water sellers, a watch, a school, a market day, a house of healing. Below 25, a **crisis** starts: one evening of real problems, never destruction and never a dead citizen by script.
+
+**Reward that lasts:** the laws, the houses opened, two notables with a name who follow the player to the last battle and speak for the town.
+
+**On return:** citizens mention past decisions. The town is judged at the end of each era, and the next era starts from that text.
+
+| Profile | Calculation | Hours |
+| --- | --- | --- |
+| Builder | 8 works for the town x 30 | 4 |
+| Explorer | 6 things to find or buy outside x 20 | 2 |
+| Fighter | 6 crises to calm without a dead man x 20 | 2 |
+| Colony | 25 matters x 30 | 12.5 |
+
+**Reuses:** `dune_colonies.js`, `dune_eras_engine.js` (votes and memory), MineColonies levels and visitors, `dune_green.js`, `dune_outpost_engine.js`. **New:** `dune_council_engine.js`, `dune_council.js`, `dune_council_cards.js`, `tools/test_council.js`: every chain ends, no gauge locks the game.
+
+**Cost:** no loop. A check when a card is opened and when a work is declared finished.
+
+**Books:** Windtrap (water riots when newcomers arrived, calmed by new windtraps), Faufreluches, Fremen, Fish Speakers, Leto Atreides II (W). The council, gauges and matters are *ours*. The revolt of the Suboids stays a *memory*.
+
+**Risks:** the longest texts of the list. In a group of four one player runs the town: others must be able to vote on each matter. Several colonies: one council per colony, and matters pay once per team.
+
+---
+
+### Addition 12. Named companies
+
+**Profiles:** colony and fighter. **In one line:** the squads of the colony become people with a past.
+
+**Loop**
+
+1. After a great battle or an operation, one soldier of a squad gets a name, a home and a **trait** from what really happened: held a gate, carried a wounded man, fled.
+2. Twelve at most in the company. Traits change orders: *steady* holds without a leader, *scout* sees farther, *stubborn* does not retreat even when told.
+3. Each has one story in two parts: a debt, a brother on the other side, a farm without hands, a fear of the worm. Ten stories, drawn without repeat.
+4. The colony solves the home part, the fighter the field part. The order matters: a man sent to battle with his farm unsolved fights worse and may leave.
+5. A veteran can be lost in battle. The company keeps the name on a wall, and the family stays in the town with a request.
+
+**Three endings for each:** officer, teacher in the barracks, or civilian who gives the town one lasting service.
+
+**Reward that lasts:** a company with its own banner and one formation learned from its story. Survivors take part in the last battle of each era. In era 5 their descendants answer the call of the old soldiers (D9).
+
+**On return:** the wall, the banner, and greetings by name.
+
+| Profile | Calculation | Hours |
+| --- | --- | --- |
+| Builder | none | 0 |
+| Explorer | none | 0 |
+| Fighter | 10 stories, field part x 30 | 5 |
+| Colony | 10 stories, home part x 30 | 5 |
+
+**Reuses:** `dune_company_engine.js`, `dune_follow.js`, `dune_battle_engine.js`, `dune_officers.js`, soldiers with their present looks. **New:** `dune_veteran_engine.js`, `dune_veteran.js`, `tools/test_veteran.js`.
+
+**Cost:** names and traits are data on squads that exist. No more soldiers.
+
+**Books:** Miles Teg (veterans who come when called), Fedaykin, Sardaukar (W). People and stories are *ours*.
+
+**Risks:** needs batch 4 merged. A battle must report who did what: one more counter per squad, not per blow.
+
+---
+
+### Addition 13. The goods of the homeland
+
+**Profiles:** colony, explorer and builder. **In one line:** make the fields of Caladan live, then carry four fragile goods to people who want them for different reasons.
+
+**Goods:** rice, wine, fruit of the orchards, fish. The page names all four for Caladan (W).
+
+**On Caladan.** For each good, one site to lay out with a real rule:
+
+| Good | Rule of the site | Rule of the road |
+| --- | --- | --- |
+| Rice | Terraces: water must fall from step to step without running dry | Fears damp |
+| Wine | Slope and light decide the taste; three blends | Fears heat and speed |
+| Fruit | Mixed orchard; neighbours help or harm each other | Fears time: shortest route |
+| Fish | Nets and tide, a cold room | Fears a warm hold |
+
+**Freight.** The Guild sells room in the hold by weight. The group chooses what to load and what to leave. Six routes to open, each with one obstacle: a tax, a rival, a quarantine, a clerk, a pirate of the sands, a rich buyer who wants all of it.
+
+**The use at the end.** Colonists from Caladan miss their food: it raises *health* and *faith* in the council. Fremen first refuse wet goods, then accept them as a gift under conditions. A banquet on Kaitain gives a vote. The same crate cannot do all three.
+
+**Reward that lasts:** four sites that supply the banquets, a brand, and a treaty per route with a lasting price. In era 2 the closed ports of Caladan (D7) weigh on every route.
+
+**On return:** farmers ask for help with the next season's choice, once per era: more fields, or land kept for the fishermen.
+
+| Profile | Calculation | Hours |
+| --- | --- | --- |
+| Builder | 4 sheds: mill, press, drying house, cold room x 60 | 4 |
+| Explorer | 6 routes x 60 | 6 |
+| Fighter | 3 attacks x 20 | 1 |
+| Colony | 4 sites x 95 | 6.5 (6.3) |
+
+**Reuses:** `caladan_hamlet`, `caladan_keep`, `dune_voyages.js`, `dune_heighliner.js`, `dune_convoy.js`, `dune_banquet.js`, `dune_smugglers.js`. **New:** `dune_freight_engine.js`, `dune_freight.js`, `dune_freight_sites.js`, `tools/test_freight.js`.
+
+**Cost:** sites are checked on request. Convoys obey the present limits.
+
+**Books:** Caladan (orchards, rice, wine, fish), CHOAM, Spacing Guild, Heighliner (W). The rules of site and road are *ours*.
+
+**Risks:** overlaps with *negotiated trade* (5 to 8 hours) in `LIVING_STORY.md`: these six routes are that content, made concrete. If both are kept, take 3 hours off the explorer.
+
+---
+
+## 4. Hours after the additions
+
+| Addition | Builder | Explorer | Fighter | Colony |
+| --- | --- | --- | --- | --- |
+| 1 CHOAM tenders | 12 | 3 | 0 | 2 |
+| 2 Three industries | 10 | 4 | 1 | 3 |
+| 3 Ixian machines | 8 | 2 | 1 | 2 |
+| 4 War of Assassins | 2.5 | 7 | 6 | 5 |
+| 5 Network of Kynes | 5 | 6.5 | 2 | 3 |
+| 6 Digs and museum | 3 | 9 | 1.5 | 6 |
+| 7 Giedi Prime | 7 | 4.5 | 5.5 | 7.5 |
+| 8 Garrisons that learn | 3 | 5 | 11 | 1 |
+| 9 Trial of Salusa | 1 | 4 | 7.5 | 0 |
+| 10 Ladder of blades | 0 | 2 | 8 | 0 |
+| 11 Council | 4 | 2 | 2 | 12.5 |
+| 12 Named companies | 0 | 0 | 5 | 5 |
+| 13 Goods of the homeland | 4 | 6 | 1 | 6.5 |
+| **Sum (E)** | **59.5** | **55** | **51.5** | **53.5** |
+| Plan before | 164 | 166 | 164 | 168 |
+| **Total, normal reading** | **223.5** | **221** | **215.5** | **221.5** |
+
+A player who does only the tasks of one profile gets these hours. A player alone who does everything gets more, but the four columns must not be added for a group.
+
+---
+
+## 5. Four lots
+
+Each lot is one worktree. The rules files have no common line.
+
+| Lot | Additions | Main places | Size |
+| --- | --- | --- | --- |
+| **A. Workshops** | 1, 2, 3 | Colony, spaceports, Salusa for the vine | Medium |
+| **B. Blades and shadows** | 4, 8, 9, 10 | Forts, keeps, Salusa | Large |
+| **C. Old ground** | 5, 6, 7 | Stations, digs, Giedi Prime | Large |
+| **D. Town and roads** | 11, 12, 13 | Colony, Caladan | Medium |
+
+**Common files, and how to share them**
+
+| File | Rule |
+| --- | --- |
+| Lang files, eleven languages | One prefix per addition: `dune.tender.`, `dune.case.`, `dune.raid.` and so on. Added as one block |
+| `tools/build_quests.py` | One new chapter file per lot, called by one line |
+| Items | One new startup file per lot |
+| `dune_eras_engine.js` | Only the list of deeds. Changed once, by lot A, for all |
+| `dune_company_engine.js`, `dune_green.js`, `dune_choam.js`, `dune_duel.js` | One function called from the new file, no rewriting |
+
+**Between lots:** 3 and 7 ask for grown plasteel (2). 6 uses spice paper (2). 13 speaks to the gauges of 11. Until the other lot is merged, use an iron plate, plain paper or a fixed value behind one constant.
+
+**Order**
+
+1. **First slices, all four lots at once.** One tender with two constraints; one fort with six guards; one dig; three matters of the council. Nothing more.
+2. **Play them, with the timer.** This is the real decision point.
+3. Then 1, 8, 5 and 11: the four systems that carry most of the hours of each profile.
+4. Then 2, 4, 6 and 12.
+5. Then 3, 9, 10 and 13.
+6. **Giedi Prime last**, with C7 and D9 agreed. It is the largest and touches a later era.
+
+Lot D waits for batch 4 to be merged before starting 12.
+
+---
+
+## 6. The same count, without kindness
+
+### 6.1 Low reading
+
+All additions at 60 % of their estimate, on top of the low line of 1.2.
+
+| Hours (E) | Builder | Explorer | Fighter | Colony |
+| --- | --- | --- | --- | --- |
+| Plan, low | 146 | 147 | 146 | 148 |
+| Additions at 60 % | 35.7 | 33 | 30.9 | 32.1 |
+| **Total, low** | **182** | **180** | **177** | **180** |
+| Passes 200? | **No, 18 short** | **No, 20 short** | **No, 23 short** | **No, 20 short** |
+| With the 34 unused events | 196 | 195 | 191 | 195 |
+| With the reserve below as well | 203 | 201 | 200 | 204 |
+
+**No profile passes 200 in the low reading with this document alone.** Even with every unused event, all stay under. With the reserve they pass by 0 to 4 hours, which is not a margin.
+
+### 6.2 The reserve
+
+More cards for the same systems. To be written **only** if the first slices, once timed, are liked and come out short.
+
+| Profile | Cards | Hours at full estimate |
+| --- | --- | --- |
+| Builder | 8 more tenders (x 55), one more industry, stillsuits (195) | 10.5 |
+| Explorer | 6 more digs (x 60), 8 more cases (x 35) | 10.5 |
+| Fighter | 8 more raids (x 50), 8 more runs (x 40), 6 more opponents (x 25) | 14.5 |
+| Colony | 15 more matters (x 30), 4 second sites (x 95), 2 halls (x 45) | 15.5 |
+
+The fighter's reserve is the weakest: eighteen raids and sixteen runs may start to feel alike. New aims are worth more than new numbers.
+
+### 6.3 If the only measure were the rule
+
+The one timed step took 27 % of its estimate. If the additions came out at 27 % too, they would give 14 to 16 hours, and the profiles would stop near **180**, even with the plan left at its normal reading. One escort in a straight line proves little about a factory or an inquiry, but it is the only evidence there is.
+
+### 6.4 Where the count may be wrong
+
+- **Overlap.** Tenders with factory orders, freight with negotiated trade, companies with batch 4. If all three overlap fully with what the plan already counts, take off about 6 hours for the builder, 3 for the explorer and 2 for the others.
+- **The renewing part of the plan** counts for half. If a third is the true figure, take off about 10 hours more.
+- **Skill.** A practised Create player may design a tender in 25 minutes instead of 55.
+- **Interest.** From the fourth case or the sixth raid, players may skip the reading. The timer sees it: steps that get much shorter are no longer content.
+
+### 6.5 Decision after the first slices
+
+| Measured time of the slices, against the estimate | What to do |
+| --- | --- |
+| 80 % or more | Build the thirteen. The reserve is not needed |
+| 60 to 80 % | Build the thirteen, and the unused events that rest on enough text |
+| 40 to 60 % | Add the reserve, and lengthen by stages and choices, not by distance |
+| Under 40 % | Stop. The estimates are wrong everywhere: count the whole plan again before writing more |
+
+---
+
+## 7. Pages to read before coding
+
+| Addition | Pages |
+| --- | --- |
+| 1 | CHOAM, Landsraad, Solari |
+| 2 | Plasteel, Shigawire, Sietch, Spice Melange, Filmbook, Salusa Secundus |
+| 3 | Ix, Butlerian Jihad, Thinking Machines, Great Convention |
+| 4 | War of Assassins, Kanly, Hunter-seeker, Mentat, Piter de Vries, Face Dancer, Poison snooper, Ghanima Atreides, Judge of the Change |
+| 5 | Botanical testing station, Pardot Kynes, Planetologist, Dew collector, Windtrap, Sandtrout, Paracompass |
+| 6 | Fremen, Zensunni Wanderers, Kaitain, Spice hoard, Coriolis storm |
+| 7 | House Harkonnen, Giedi Prime, Gurney Halleck, Caladan |
+| 8 | Desert War, Siege of Arrakeen, Sardaukar, Coriolis storm |
+| 9 | Salusa Secundus, Sardaukar, Laza tiger |
+| 10 | Ginaz Swordmasters, Duncan Idaho, Shield, Amtal Rule, Feyd-Rautha Harkonnen |
+| 11 | Windtrap, Faufreluches, Fremen, Fish Speakers, Leto Atreides II |
+| 12 | Miles Teg, Fedaykin, Sardaukar |
+| 13 | Caladan, CHOAM, Spacing Guild, Heighliner |
+
+Some pages mix the first books, the *memories*, films and games. Read the reference of each sentence, not only the page. *Assassins' Handbook*, *Master of Assassins* and *Mimic film* are named by other pages but have no page of their own in the export, nor has Enfeil. *Desert War* mixes the first books with later ones.
