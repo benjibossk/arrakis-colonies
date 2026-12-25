@@ -503,12 +503,13 @@ Plan fragments always have two paths, work or people. A plan is unlocked for the
 | Content | As built | Why |
 | --- | --- | --- |
 | Rare plans | Eight plans. A fragment is written in the team's archive, not held as an item. Searched in a place (8 s, once a day per team, each place once), bought from a leader (120 solari, 25 reputation, every 3 days), or won | Nothing to lose, sell or duplicate |
-| House champions | Called by command on their own world, one fight at a time on the server. 120 solari, a trophy once, a fragment per team; 5 days per player and champion. Owed rewards are paid at the next login | A fixed place could be camped or built over |
-| Negotiated trade | Four crates: pundi rice and whale fur from Caladan, spice from Arrakis, shigawire from Salusa Secundus. The price belongs to the player: 8 % less per crate, whole again in 5 days. One bargain a day per route | The best trader, always lucky, stays under 200 solari a day once the fares are paid |
+| House champions | Called by command on their own world, one fight at a time on the server; a player refused during a fight is first in line afterwards, for one minute. 120 solari, a trophy once, a fragment per team; 5 days per player and champion. Owed rewards are paid at the next login | A fixed place could be camped or built over |
+| Negotiated trade | Four crates: pundi rice and whale fur from Caladan, spice from Arrakis, shigawire from Salusa Secundus. The price belongs to the player: 8 % less per crate, whole again in 5 days. One bargain a day per route | The last price is always under the cost of the crate, even after a won bargain. The best trader, always lucky: 198 solari a day with both fares paid each time, 279 with a warehouse of crates |
 | Factory orders | A CHOAM board per team for 5 days: 64, 384 and 2048 items for one player, times 1, 2, 4 or 8. Delivered at any spaceport, in several times. At most 392 solari a player, and a fragment for the large one | A depot only exists during an operation |
 
 - No solari is made by buying: at the caravans, the materials of an order always cost more than it pays (`tools/test_orders.js`).
 - The order is sized by the members of the team online when the board is first read. Changing team does not open a second board.
+- Until the voyages open for a player (`dvTravelOpen`), these commands show their windows but give nothing.
 - An embargo closes the trade counter of the House aimed at, and its leader sells no fragment.
 - The hours of the table above are still estimates.
 - Operators: `/dune_plans give <plan>`, and `again` after `/dune_plans`, `/dune_champion`, `/dune_trade` and `/dune_orders`.
