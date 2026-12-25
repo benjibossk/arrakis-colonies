@@ -24,11 +24,18 @@ function officerMenu(server, p, f) {
   parts.push(dvButton('officer.execute', 'red', '/dune_officer execute'))
   dvTellraw(server, p, parts)
 }
+// Game time: a restart, or a captain unloaded with his chunk, loses the timer below; the next blow then frees him.
+const officerClock = server => Number(server.overworld().time)
+function officerFree(server, v) {
+  v.removeTag('dune_prisoner')
+  server.runCommandSilent(`data merge entity ${v.uuid} {NoAI:0b}`)
+}
 function officerYield(server, p, v) {
   const id = String(v.uuid), f = duneCampOf(v)
   v.addTag('dune_prisoner')
   v.addTag('dune_yielded')
   v.persistentData.putString('officer_by', String(p.username))
+  v.persistentData.putDouble('officer_until', officerClock(server) + OFFICER.wait)
   server.scheduleInTicks(1, () => {
     server.runCommandSilent(`data merge entity ${id} {NoAI:1b,Health:${Math.max(6, Math.floor(v.maxHealth * OFFICER.yieldAt))}f}`)
     p.tell(TR('officer.yields', TR('faction.' + f)).color('gold'))
@@ -36,15 +43,17 @@ function officerYield(server, p, v) {
   })
   server.scheduleInTicks(OFFICER.wait, () => {
     if (!v.isAlive() || !v.tags.contains('dune_prisoner')) return
-    v.removeTag('dune_prisoner')
-    server.runCommandSilent(`data merge entity ${id} {NoAI:0b}`)
+    officerFree(server, v)
     if (p.isAlive()) p.tell(TR('officer.escaped').color('red'))
   })
 }
 
 EntityEvents.beforeHurt(e => {
   const v = e.entity
-  if (v.tags.contains('dune_prisoner')) return e.cancel()   // a prisoner is not struck: decide
+  if (v.tags.contains('dune_prisoner')) {
+    if (officerClock(v.server) > v.persistentData.getDouble('officer_until')) { officerFree(v.server, v); return }
+    return e.cancel()   // a prisoner is not struck: decide
+  }
   const p = e.source.actual
   if (!p || !p.isPlayer() || !officerMayYield(v, p, e.damage)) return
   officerYield(p.server, p, v)

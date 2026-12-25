@@ -8,8 +8,8 @@
 // Pay: a purse of 40 solari (within the daily cap of fighting money, KILL_CAP), and a winning bet pays twice the stake.
 // One bet per game day.
 const ARENA_WAVES = ['pit1', 'pit2', 'drugged']
-const ARENA = { purse: 40, stakes: [20, 50], rest: 100, reach: 8 }
-let arenaRuns = {}   // uuid -> { wave, stake, x, y, z }
+const ARENA = { purse: 40, stakes: [20, 50], rest: 100, reach: 8, stray: 16 }
+let arenaRuns = {}   // uuid -> { wave, stake, x, y, z, dim, restUntil }
 let arenaSeen = {}   // uuid -> true while the menu has been shown for this visit
 
 const arenaNear = (s, p) => resultat(s, `execute at ${p.username} if entity @e[type=marker,tag=giedi_arene,distance=..${ARENA.reach}]`)
@@ -40,10 +40,14 @@ function arenaNext(s, p) {
   run.wave++
   if (run.wave < ARENA_WAVES.length) {
     p.tell(TR('arena.next').color('gray'))
+    run.restUntil = s.tickCount + ARENA.rest + 5
     s.scheduleInTicks(ARENA.rest, () => {
       const q = s.players.find(o => String(o.uuid) == k)
       if (!q || arenaRuns[k] !== run || duelOf(q)) return
-      if (!q.isAlive() || !arenaNear(s, q)) { delete arenaRuns[k]; q.tell(TR('arena.gone').color('red')); return }
+      // the ring is wider than the reach of the marker, and people push: whoever stayed on the sand is put back in the middle
+      let strays = String(q.level.dimension) != run.dim || Math.hypot(q.x - run.x, q.z - run.z) > ARENA.stray
+      if (!q.isAlive() || strays) { delete arenaRuns[k]; q.tell(TR('arena.gone').color('red')); return }
+      q.teleportTo(run.x, run.y, run.z)
       arenaWave(s, q)
     })
     return
@@ -69,9 +73,17 @@ function arenaFight(s, p, stake) {
     dvTake(p, DV_MONEY.solari, stake)
     p.persistentData.putInt('arena_bet_day', day)
   }
-  arenaRuns[String(p.uuid)] = { wave: 0, stake: stake, x: marker.x, y: marker.y, z: marker.z }
+  arenaRuns[String(p.uuid)] = { wave: 0, stake: stake, x: marker.x, y: marker.y, z: marker.z, dim: String(p.level.dimension), restUntil: 0 }
   arenaWave(s, p)
 }
+
+// Between two waves the guards of the arena keep their blades down, as they do during the bout (dune_duel.js)
+EntityEvents.beforeHurt(e => {
+  const v = e.entity
+  if (!v.isPlayer() || !e.source.actual) return
+  const run = arenaRuns[String(v.uuid)]
+  if (run && v.server.tickCount < run.restUntil) e.cancel()
+})
 
 ServerEvents.tick(e => {
   const s = e.server
@@ -79,6 +91,7 @@ ServerEvents.tick(e => {
   s.players.forEach(p => {
     const k = String(p.uuid)
     if (p.isSpectator() || duelOf(p)) return
+    if (arenaRuns[k] && s.tickCount < arenaRuns[k].restUntil) return   // between two waves
     if (!arenaNear(s, p)) { delete arenaSeen[k]; return }
     if (arenaSeen[k]) return
     arenaSeen[k] = true

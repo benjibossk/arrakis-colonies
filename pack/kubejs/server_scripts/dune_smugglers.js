@@ -42,9 +42,12 @@ function smugHeard(p) {
 function smugTruth(server, p) {
   if (!smugNear(p, 'smuggler_boss')) { p.tell(TR('smug.boss_far').color('red')); return }
   if (smugDest(p) || smugNow(server) < p.persistentData.getDouble('smug_next') || getRep(p, 'smugglers') < 0) { smugBoss(server, p); return }
-  if (getFaction(p) != 'bene_gesserit') {
+  const d = p.persistentData, day = Math.floor(smugNow(server) / SMUG_DAY) + 1
+  // paid once a day: the same offers are told again for nothing
+  if (getFaction(p) != 'bene_gesserit' && d.getInt('smug_heard') != day) {
     if (dvCount(p, DV_MONEY.solari) < SMUG_TRUTH.fee) { p.tell(TR('smug.truth_poor', SMUG_TRUTH.fee).color('red')); return }
     dvTake(p, DV_MONEY.solari, SMUG_TRUTH.fee)
+    d.putInt('smug_heard', day)
     p.tell(TR('smug.truth_intro').color('light_purple'))
   }
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.amethyst_block.chime', 'player', 1, 0.7)
@@ -92,6 +95,7 @@ function smugAccept(server, p, dest) {
   dvTake(p, SMUG_CRATE, 99)   // a crate left over from a lost contract is worth nothing
   d.putString('smug_fate', smugFate(p, dest))
   d.putInt('smug_fate_' + dest + '_day', 0)   // the next offer is another one
+  d.putInt('smug_heard', 0)
   d.putString('smug_dest', dest)
   d.putDouble('smug_until', now + SMUG_DAYS * SMUG_DAY)
   d.putBoolean('smug_seen', false)
@@ -204,6 +208,7 @@ ServerEvents.commandRegistry(e => {
     d.putString('smug_dest', '')
     d.putDouble('smug_next', 0)
     d.putInt('smug_done', 0)
+    d.putInt('smug_heard', 0)
     Object.keys(SMUG_RUNS).forEach(k => d.putInt('smug_fate_' + k + '_day', 0))
     return 1
   })))

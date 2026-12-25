@@ -31,7 +31,8 @@ ServerEvents.tick(e => {
     const dx = p.x - st.x, dz = p.z - st.z
     st.x = p.x; st.z = p.z
     // the way one was going before the taps: sneaking slows the feet at once
-    if (!down && t - st.tap > PRANA.tap) { st.mx = dx; st.mz = dz }
+    // (averaged: the moves of a client come in bunches, and a single tick may well show none)
+    if (!down && t - st.tap > PRANA.tap) { st.mx = st.mx * 0.7 + dx * 0.3; st.mz = st.mz * 0.7 + dz * 0.3 }
     if (down && !st.down) {
       if (t - st.tap <= PRANA.tap && t >= st.ready && p.onGround() && !p.vehicle) {
         sidestep(p, st)
