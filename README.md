@@ -1,6 +1,6 @@
 # Arrakis Colonies (working title)
 
-![Banner](docs/img/banner.png)
+![Arrakis Colonies, unofficial fan project: an ornithopter flying over the desert](docs/img/banner.png)
 
 **[Join us on Discord](https://discord.gg/n4HpGjGFJe)** to follow the project, ask questions, show your work or pick a task.
 
@@ -18,126 +18,103 @@ Free and non-commercial. Work in progress, not a finished release.
 
 > Found a colony for a Great House on Arrakis, grow it, build machines and craft, and travel between the worlds of Dune, the Minecraft way.
 
-A co-op (or solo) PvE adventure. The full text, with the open questions, is in [docs/VISION.md](docs/VISION.md). Play time, locks, landing sites and difficulty per House are designed in [docs/GAMEPLAY_DESIGN.md](docs/GAMEPLAY_DESIGN.md). Everything below the vision (state, gaps, tasks) is measured against it.
+A co-op (or solo) PvE adventure. The full text, with the open questions, is in [docs/VISION.md](docs/VISION.md). Play time, locks, landing sites and difficulty per House are designed in [docs/GAMEPLAY_DESIGN.md](docs/GAMEPLAY_DESIGN.md).
 
-![The vision](docs/img/vision.png)
+![The vision: seven pillars (co-op first, the colony loop, House identity, machines, several worlds, a Minecraft reading of Dune, people first) and the game loop](docs/img/vision.png)
 
-### Seven pillars
+## Where it stands
 
-1. **Co-op first.** A shared colony and a team. Solo works too. PvE only.
-2. **The colony is the loop.** MineColonies is the spine: citizens, guards, tribute.
-3. **House identity.** The House you pick changes your look, buildings, skills and quests.
-4. **Machines and flight.** Create for spice, water and power. Create Aeronautics for craft.
-5. **Several worlds.** Arrakis is home. Other worlds are reached by ship and through the Spacing Guild.
-6. **Minecraft reading of Dune.** Same themes, built from Minecraft rules so it stays playable.
-7. **People first.** AI saves time. It never replaces real artists, designers and mappers.
+![Status: playable early beta. What is in the pack, what is only lightly tested, what is in progress and what is not done](docs/img/status.png)
 
-### The loop
+**This is an early beta.** It was built fast. One person has checked things by hand in a running game, and simulated players have been used to measure server load (four of them, about 7.7 ms per tick). **There has been no session with two real players at once**, and no full campaign. Expect bugs and rough balance.
 
-Survive, found the colony, gather spice, pay tribute or trade, unlock, defend, build craft, reach a new world, do the House quest, then back to the colony.
+Still in progress, not finished:
 
-### One world per House
+- The carryall that lifts a harvester ([issue 232](https://github.com/benjibossk/arrakis-colonies/issues/232)).
+- A map of the war and spice prices that follow it ([issue 161](https://github.com/benjibossk/arrakis-colonies/issues/161)).
+- The last tasks at the Keep of Muad'Dib ([issue 286](https://github.com/benjibossk/arrakis-colonies/issues/286)).
+- The five skill schools ([issue 18](https://github.com/benjibossk/arrakis-colonies/issues/18)).
 
-![One world per House](docs/img/worlds.png)
+The gamepad has never been tried with a real pad. More detail: [docs/GAPS.md](docs/GAPS.md), [docs/WIKI_GAPS.md](docs/WIKI_GAPS.md) and [ROADMAP.md](ROADMAP.md).
 
-| House | Start world | Feel |
-| --- | --- | --- |
-| Harkonnen | Giedi Prime | Industrial, dark, hard |
-| Atreides | Caladan | Sea, green, calm start |
-| Corrino | Kaitain | Palace, politics, Sardaukar |
-| Fremen | Arrakis, sietch | Deep desert survival |
-| Smugglers | Arrakis | Trade, fast craft |
-| Bene Gesserit | Wallach IX | Knowledge, influence |
+## A tour
 
-**Travel.** Two kinds of ships, two jobs. Craft you build yourself (Create Aeronautics, or our sandbike, buggy and ornithopter) fly and drive inside one world. Going from one world to another is the business of the Spacing Guild: you board at a spaceport and pay in solari or spice. Worms attack ground machines and vibrations, not flying craft. The reasons are in [docs/SHIPS.md](docs/SHIPS.md).
+The pictures below are screenshots from the game, taken on test worlds, except where a caption says otherwise. How to play each part is in the [player guide](docs/PLAYER_GUIDE.md).
 
-**Order of work.** Arrakis first, then Caladan and Giedi Prime, then the rest.
+### Six Houses, one start each
 
-### Decisions made (2026-12-21)
+The oath you swear decides your home world and your difficulty. Your House changes your gear, your buildings, your story and your skill tree (key `K`). Arrakis is where every House ends up, for the spice.
 
-1. Skills are per player.
-2. Each House spawns in its own world. Travel is by ship. The Guild can be paid for portals and safe routes.
-3. Each House has its own story (quest chapter).
-4. The books come first, adapted so it plays well. The recent films and the series are visual and event references.
+![Table of the six Houses with their start world and difficulty: Atreides on Caladan (easy), Harkonnen on Giedi Prime (normal), Corrino on Kaitain (normal), Smugglers on Arrakis (hard), Bene Gesserit on Wallach IX (hard), Fremen on Arrakis (very hard)](docs/img/worlds.png)
 
-### Still open
+![Inhabitants of the six Houses standing in rows, each House in its own colours](docs/img/tour_people.jpg)
 
-1. Balance of the Guild fares, once several players have used them.
+![The armour sets of the six Houses, each with its weapon](docs/img/tour_armour.jpg)
 
-## Current state, honestly
+![House banners](docs/img/drapeaux.png)
 
-![State](docs/img/status.png)
+![Weapons of the pack](docs/img/armes.png)
 
-*Early screenshots. The weapons have been redrawn since.*
+The visual rules are in [docs/HOUSE_STYLE.md](docs/HOUSE_STYLE.md) and in the [House visual charter](CONTRIBUTING.md#house-visual-charter).
 
-**Harkonnen is the most advanced House. The five others are now usable from start to finish, but less polished.** Scores go from 0 (nothing) to 3 (finished); 2 means usable. They come from the files and from checks in a running game by one player. Nobody has played a full campaign with friends yet, so expect balance problems. Details and the task list per House: [docs/GAPS.md](docs/GAPS.md).
+### Worlds and places
 
-| House | Citizens | Armour | Weapons | Banners | Buildings, camps | Quests | World | Ships |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Harkonnen | 3 | 3 | 3 | 3 | 2 | 2 | 2 | 2 |
-| Atreides | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
-| Fremen | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 1 |
-| Corrino / Sardaukar | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 1 |
-| Smugglers | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 2 |
-| Bene Gesserit | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 1 |
-| Guild, Mentats, CHOAM, Saluskans | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+Only the Spacing Guild crosses space: you board at a spaceport and pay in solari or spice. Your own craft stay on their planet ([docs/SHIPS.md](docs/SHIPS.md)). Besides the home worlds you can reach Salusa Secundus and the battlefield of Enfeil ([docs/ENFEIL.md](docs/ENFEIL.md)).
 
-Each House now has a start world, a building style, a story, a skill tree and an aim in the war of the Houses. Checked with four simulated players on one server: about 7 ms per tick. Still missing: an evening with real players, tuned quest costs, voice lines. There is no surface water on Arrakis, by design: dig for buried ice or trade for it.
+![The worlds: the rocks of Arrakis, the coast of Caladan, Giedi Prime, the gardens of Kaitain, Wallach IX and Salusa Secundus](docs/img/tour_worlds.jpg)
 
-## The Houses (what exists today)
+![Places of Arrakis: the Keep of Muad'Dib, Carthag behind the Shield Wall, the terraformer, the House of the Guild, the veterans' quarter, Fremen ruins, a desert temple and a Fremen sietch](docs/img/tour_places_arrakis.jpg)
 
-Each House has its own palette, banner and gear, drawn in 3D layers over the vanilla models. The visual rules are in [CONTRIBUTING.md](CONTRIBUTING.md#house-visual-charter). Every sheet shows the 12 colonist types, front and back.
+![Places of the other worlds: the keep on Caladan, the arena on Giedi Prime, the banquet hall of Kaitain and the Bene Gesserit domes](docs/img/tour_places_worlds.jpg)
 
-### Harkonnen (the most advanced)
+### Colonies
 
-![Harkonnen](docs/img/houses_hk.png)
+MineColonies is the spine of the game: citizens, guards, buildings and a tribute to pay. There are eight building styles: one per House, two for the Atreides (Arrakis and Caladan) and an end-game style, Arrakeen under Emperor Paul.
 
-Random faces: each citizen gets a variant from its UUID. We have 4 so far and are building at least 20 per House (issue 44).
+![The eight colony styles: Atreides of Arrakis, Atreides of Caladan, Harkonnen, Corrino, Fremen, Smugglers, Bene Gesserit and Arrakeen of the Emperor](docs/img/tour_colonies.jpg)
 
-![Faces](docs/img/faces_hk.png)
+### Worms, spice and the desert
 
-![Harkonnen armour](docs/img/armure_harkonnen.png)
-![Harkonnen fort](docs/img/fort_harkonnen.png)
+The sandworms are our own mod, in four sizes. With maker hooks you can climb one and ride it standing. Vibrations draw them and they attack ground machines, not flying craft. A shield on open sand and several giant worms at once have not been tested.
 
-### Atreides
+![Four sandworm sizes on a test platform, a rider on a young worm, a spice blow with a harvester, and the wildlife and patrols](docs/img/tour_worm.jpg)
 
-![Atreides](docs/img/houses_at.png)
+### Ships and vehicles
 
-### Fremen
+A kit unfolds into a craft that flies or drives, then folds back: ornithopters, a carryall, a harvester, a crawler, House frigates and more. Walking on the deck of a moving ship has only been checked with one player.
 
-![Fremen](docs/img/houses_fr.png)
+![A transport ornithopter in flight and a scout ornithopter in game](docs/img/tour_ships.jpg)
 
-### Corrino
+![Design boards of the 18 ship models (renders made by the project, not game screenshots)](docs/img/tour_ship_models.jpg)
 
-![Corrino](docs/img/houses_co.png)
+*The boards above are renders of the models, not screenshots.*
 
-### Smugglers
+### War, trade and intrigue
 
-![Smugglers](docs/img/houses_ct.png)
+Six Houses fight for spice and planets. Each in-game day your House gives an order: obey it, or sell it to a rival (`/dune_war`). Around that war: the Emperor's tribute, CHOAM shares and Landsraad votes, kanly, ritual duels, poison and snoopers, smuggler contracts and the Truthsayer, officers taken alive and the arena of Giedi Prime. The quest book has 21 chapters and 178 quests, with a story for each House, in 11 languages.
 
-### Bene Gesserit
+![A raid on a colony, the CHOAM counter, the arena of Giedi Prime and the quest book with one story per House](docs/img/tour_war.jpg)
 
-![Bene Gesserit](docs/img/houses_bg.png)
+### Late game
 
-### Banners and weapons
+Greening Arrakis, family atomics, the night Arrakeen falls, the spice agony, the Jihad, Tleilaxu face dancers and gholas, the hold of the Heighliner (optional, off by default) and the battle of Enfeil, which has so far been won by a single player.
 
-![Banners](docs/img/drapeaux.png)
-![Weapons](docs/img/armes.png)
+![Greening Arrakis, family atomics, the hold of the Heighliner, the Jihad on other worlds and two views of Enfeil](docs/img/tour_late.jpg)
 
 ## Off-theme content
 
-The pack is assembled from general mods. What does not belong to the setting is now blocked; details and the remaining points are in [docs/MOD_AUDIT.md](docs/MOD_AUDIT.md).
+The pack is assembled from general mods. What does not belong to the setting is blocked; details and the remaining points are in [docs/MOD_AUDIT.md](docs/MOD_AUDIT.md).
 
 - Generic dimensions, portals, vanilla villages and dungeons, vanilla raids, wandering traders, phantoms and off-theme mobs are blocked. Blocked resources have a spice-based recipe.
 - Ad Astra rockets only reach the Dune worlds. Cataclysm only serves the ancient desert quest.
 - Waystones, Balm, Create Diesel Generators and Stylecolonies are removed.
-- Still open: MineColonies building styles, and our own jars, which must be published or approved on CurseForge. Release files are built by `tools/build_release.py`.
+- Still open: our own jars must be published or approved on CurseForge. Release files are built by `tools/build_release.py`.
 
 ## What is in this repository
 
-- KubeJS scripts and data, configuration files, the desert dimension data pack
-- Java source of our own mod (`dune-pillards`, needed on the client and the server: layered 3D reliefs on raiders and inhabitants, shields, music)
-- Python tools that generate our models, textures and structures (`tools/`)
+- KubeJS scripts and data, configuration files, data packs and the colony styles
+- Java source of our own mods in `mods-src/`: raiders, inhabitants and shields (`dune-pillards`), worms, ships, vehicles, creatures, voices, the guide book, and tools for testing
+- Python tools that generate our models, textures, structures and the pictures of this page (`tools/`, pictures in `tools/visuals/`)
 - A list of the third-party mods with their official download pages
 - `ai/`: a guide for people who help with an AI assistant
 
@@ -203,11 +180,9 @@ No GitHub account? Tell us on [Discord](https://discord.gg/n4HpGjGFJe).
 
 ## Helping
 
-[![What we are looking for: join the Discord](docs/img/discord_wanted.png)](https://discord.gg/n4HpGjGFJe)
-
 **Start here: [join the Discord](https://discord.gg/n4HpGjGFJe).** Say what you like to make and we will find you a task. No GitHub experience needed.
 
-![Contributing](docs/img/contribute.png)
+[![How to contribute: join the Discord and pick what you like to make](docs/img/contribute.png)](https://discord.gg/n4HpGjGFJe)
 
 **We are above all looking for real artists, designers and mappers.** The project owner is not a skilled artist, has no budget to pay anyone, and AI is only a stopgap to save time: it never replaces talented people, and everything it produced here is meant to be redone or improved by them. If you draw, model, texture, build or map, you are the person this project needs most.
 
@@ -221,7 +196,7 @@ We do not have time to do everything ourselves. See [CONTRIBUTING.md](CONTRIBUTI
 
 ## AI assistance
 
-![AI](docs/img/ia.png)
+![AI users are welcome: skills and agents can generate structures, textures, quests and translations; every contribution is reviewed](docs/img/ia.png)
 
 Part of the code, scripts and generated assets was made with the help of an AI assistant (Claude). Contributions made with AI are accepted if you say so and have checked them. See [ai/README.md](ai/README.md).
 

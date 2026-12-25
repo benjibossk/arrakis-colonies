@@ -1,6 +1,6 @@
-import random, numpy as np
+import os, random, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-IMG='D:/Dev/dune-modpack-github/docs/img/'
+IMG=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','docs','img','')
 FONT='C:/Windows/Fonts/consolab.ttf'
 OCRE=(214,168,98); SAND=(232,196,130); DARK=(24,22,24); STONE=(44,42,46)
 RED=(196,32,40); BLUE=(60,130,200); GREEN=(70,170,100); GOLD=(240,200,90); WHITE=(240,232,216); VIOLET=(130,70,170); BROWN=(150,100,60)
