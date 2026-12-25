@@ -509,6 +509,8 @@ ServerEvents.tick(e => {
     s.runCommandSilent(`${at}keep_g] at @s run ${garde('fremen', '~ ~ ~', '', Math.random() < 0.3)}`)
     s.runCommandSilent(`${at}veteran] at @s run ${garde('fremen', '~ ~ ~', '', Math.random() < 0.2)}`)
     s.runCommandSilent(`${at}farok] at @s run easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/farok.npc.snbt ~ ~ ~`)   // talks in dune_acts.js
+    s.runCommandSilent(`${at}giedi_arene] run tag @s remove harkonnen_chef`)   // its captain has come, once
+    s.runCommandSilent(`${at}giedi_arene] run tag @s remove dune_spawn`)   // stays: the middle of the arena (dune_arena.js)
     s.runCommandSilent(`${at}keep_pad] run tag @s remove dune_spawn`)   // stays: the landing pad of the Keep
     s.runCommandSilent(`${at}alia_shrine] run tag @s remove dune_spawn`)   // stays: the offerings look for it (dune_temple.js)
     s.runCommandSilent(`${at}navigator] run tag @s remove dune_spawn`)   // stays: the Navigator (dune_guild.js)

@@ -1,4 +1,4 @@
-// Ritual duels: one player, one opponent, a ring drawn on the ground, blades only (docs/VISION.md, "One last act per House").
+// Ritual duels: one player, one opponent (the waves of the arena, dune_arena.js, bring more), a ring drawn on the ground, blades only (docs/VISION.md, "One last act per House").
 // The Fremen call it the Amtal, the Great Houses kanly. A duel is opened by the story (dune_acts.js) and wins a story step.
 // Rules: nobody else can strike or be struck, no shot counts, nobody leaves the ring, and without shields when the
 // opponent carries none (bare). Death, a disconnection or a teleport lose the duel; it can always be asked again.
@@ -10,9 +10,14 @@ const DUEL_SESSION = 'duel_s' + Math.floor(Math.random() * 1e9) // an opponent w
 const DUELS = {
   jamis: { name: 'entity.dune.npc_jamis', color: 'gold', look: 'pnj/jamis', blade: 'dune:lame_crys', hp: 36, hit: 4, armor: 4, bare: true },
   slave: { name: 'dune.duel.slave', color: 'green', look: 'atreides/knight', blade: 'dune:lame_atreides', hp: 60, hit: 6, armor: 8, bare: true },
-  feyd: { name: 'entity.dune.npc_feyd', color: 'red', look: 'pnj/feyd', blade: 'dune:lame_kindjal', hp: 80, hit: 7, armor: 10, bare: true, spur: true }
+  feyd: { name: 'entity.dune.npc_feyd', color: 'red', look: 'pnj/feyd', blade: 'dune:lame_kindjal', hp: 80, hit: 7, armor: 10, bare: true, spur: true },
+  // the waves of the arena (dune_arena.js). drugged: the elacca drug makes him slow and deaf to pain, until half health,
+  // where it shows that he was given less than the crowd was told
+  pit1: { name: 'dune.duel.pit_slave', color: 'green', look: 'atreides/knight', blade: 'dune:lame_atreides', hp: 20, hit: 3, armor: 2, bare: true, count: 2 },
+  pit2: { name: 'dune.duel.pit_slave', color: 'green', look: 'atreides/knight', blade: 'dune:lame_atreides', hp: 26, hit: 4, armor: 4, bare: true, count: 3 },
+  drugged: { name: 'dune.duel.drugged', color: 'red', look: 'atreides/knight', blade: 'dune:lame_atreides', hp: 70, hit: 7, armor: 8, bare: true, drugged: true }
 }
-const duels = {}               // uuid of the player -> { key, foe, name, dim, x, y, z, last, won, after }
+const duels = {}               // uuid of the player -> { key, foes: [uuid], ents: [entity], name, dim, x, y, z, last, won }
 
 // The raiders of MineColonies ignore the vanilla target: they strike whoever is first in their threat table
 function foeAim(en, prey) {
@@ -24,7 +29,7 @@ function foeAim(en, prey) {
 const duelBar = p => 'dune:duel_' + String(p.uuid)
 const duelOf = p => duels[String(p.uuid)]
 const duelIsFoe = en => en.getTags().contains('dune_duel')
-const duelOwner = en => Object.keys(duels).find(id => duels[id].foe == String(en.uuid))
+const duelOwner = en => Object.keys(duels).find(id => duels[id].foes.indexOf(String(en.uuid)) >= 0)
 
 function duelFree(level, x, y, z) {   // room for a person standing on something
   const solid = dy => level.getBlock(Math.floor(x), Math.floor(y) + dy, Math.floor(z)).blockState.blocksMotion()
@@ -44,30 +49,39 @@ function duelSpot(level, x, y, z, far, near) {
 
 // won(server, player) runs once, on victory. Returns false, with the reason told to the player, when it cannot start.
 // Never call it inside a command: nested commands are delayed (scheduleInTicks first).
-function duelStart(s, p, key, won) {
+// at { x, y, z }: the middle of the ring, when it is not where the player stands
+function duelStart(s, p, key, won, at) {
   const k = DUELS[key], level = p.level, dim = String(level.dimension)
   if (duelOf(p)) return false
   const refuse = why => { p.tell(TR('duel.' + why).color('red')); return false }
   if (k.bare && BOUCLIER.isOn(p)) return refuse('shield_off')
   if (p.isPassenger()) return refuse('on_foot')
-  const spot = duelSpot(level, p.x, p.y, p.z, 6, 3)
-  if (!spot) return refuse('no_room')
-  const mark = 'duel_' + Math.floor(Math.random() * 1e9)
-  s.runCommandSilent(`execute in ${dim} run summon ${DUEL_TYPE} ${spot.x} ${spot.y} ${spot.z} ` +
+  const mid = at || p, ents = []
+  for (let i = 0; i < (k.count || 1); i++) {
+    // several foes come from different sides
+    let turn = i * 2 * Math.PI / (k.count || 1)
+    let spot = k.count ? duelSpot(level, mid.x + Math.cos(turn) * 5, mid.y, mid.z + Math.sin(turn) * 5, 3, 0) : duelSpot(level, mid.x, mid.y, mid.z, 6, 3)
+    if (!spot) { ents.forEach(en => en.discard()); return refuse('no_room') }
+    let mark = 'duel_' + Math.floor(Math.random() * 1e9)
+    s.runCommandSilent(`execute in ${dim} run summon ${DUEL_TYPE} ${spot.x} ${spot.y} ${spot.z} ` +
     `{CustomName:'{"translate":"${k.name}","color":"${k.color}","bold":true,"insertion":"dune:${k.look}"}',CustomNameVisible:1b,` +
     `Tags:["dune_duel","${DUEL_SESSION}","${mark}"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",` +
     `HandItems:[{id:"${k.blade}",count:1},{}],HandDropChances:[0f,0f],Health:${k.hp}f,` +
     `attributes:[${attribut('minecraft:generic.max_health', k.hp)},${attribut('minecraft:generic.armor', k.armor)},` +
     `${attribut('minecraft:generic.knockback_resistance', 0.5)},${attribut('minecolonies:mc_mob_damage', k.hit)}]}`)
-  const foe = level.getEntities().find(en => en.getTags().contains(mark))
-  if (!foe) { console.error(`[dune] the opponent of the duel ${key} did not appear at ${spot.x} ${spot.y} ${spot.z}`); return false }
-  duels[String(p.uuid)] = { key: key, foe: String(foe.uuid), ent: foe, name: String(p.username), dim: dim, x: p.x, y: p.y, z: p.z,
-    last: [p.x, p.y, p.z], won: won }
-  foeAim(foe, p)
+    let foe = level.getEntities().find(en => en.getTags().contains(mark))
+    if (!foe) { console.error(`[dune] the opponent of the duel ${key} did not appear at ${spot.x} ${spot.y} ${spot.z}`); ents.forEach(en => en.discard()); return false }
+    if (k.drugged) foe.potionEffects.add('minecraft:slowness', 12000, 1, false, false)
+    if (k.drugged) foe.potionEffects.add('minecraft:resistance', 12000, 1, false, false)
+    ents.push(foe)
+  }
+  duels[String(p.uuid)] = { key: key, foes: ents.map(en => String(en.uuid)), ents: ents, name: String(p.username), dim: dim,
+    x: mid.x, y: mid.y, z: mid.z, last: [p.x, p.y, p.z], won: won }
+  ents.forEach(en => foeAim(en, p))
   const bar = duelBar(p)
   s.runCommandSilent(`bossbar add ${bar} {"translate":"${k.name}","color":"${k.color}"}`)
-  s.runCommandSilent(`bossbar set ${bar} max ${k.hp}`)
-  s.runCommandSilent(`bossbar set ${bar} value ${k.hp}`)
+  s.runCommandSilent(`bossbar set ${bar} max ${k.hp * ents.length}`)
+  s.runCommandSilent(`bossbar set ${bar} value ${k.hp * ents.length}`)
   s.runCommandSilent(`bossbar set ${bar} color ${k.color == 'gold' ? 'yellow' : k.color}`)
   s.runCommandSilent(`bossbar set ${bar} players ${p.username}`)
   p.tell(TR('duel.start').color('gold'))
@@ -83,7 +97,7 @@ function duelEnd(s, id, why) {
   if (!d) return
   delete duels[id]
   s.runCommandSilent('bossbar remove dune:duel_' + id)
-  if (why != 'won' && d.ent && d.ent.isAlive()) d.ent.discard()
+  if (why != 'won') d.ents.forEach(en => { if (en.isAlive()) en.discard() })
   const p = s.players.find(q => String(q.uuid) == id)
   if (!p) return
   musicTell(p)
@@ -113,15 +127,26 @@ ServerEvents.tick(e => {
     if (!p.isAlive()) return duelEnd(s, id, 'dead')
     let far = en => Math.sqrt((en.x - d.x) * (en.x - d.x) + (en.z - d.z) * (en.z - d.z))
     if (String(p.level.dimension) != d.dim || far(p) > DUEL_LOST) return duelEnd(s, id, 'left')
-    if (!d.ent.isAlive()) return duelEnd(s, id, d.ent.getHealth() <= 0 ? 'won' : 'left')
+    let living = d.ents.filter(en => en.isAlive() == true)
+    // one that is gone without having been killed (unloaded, removed) voids the fight
+    if (d.ents.some(en => !en.isAlive() && en.getHealth() > 0)) return duelEnd(s, id, 'left')
+    if (living.length == 0) return duelEnd(s, id, 'won')
     if (far(p) > DUEL_RING) {
       s.runCommandSilent(`execute in ${d.dim} run tp ${d.name} ${d.last.map(v => v.toFixed(2)).join(' ')}`)
       p.setStatusMessage(TR('duel.ring').color('red'))
     } else if (far(p) < DUEL_RING - 0.5 && p.onGround()) d.last = [p.x, p.y, p.z]
-    if (far(d.ent) > DUEL_RING + 1 || Math.abs(d.ent.y - p.y) > 6) d.ent.teleportTo(d.last[0], d.last[1], d.last[2])
-    if (t % 10 == 2) foeAim(d.ent, p)
+    living.forEach(en => {
+      if (far(en) > DUEL_RING + 1 || Math.abs(en.y - p.y) > 6) en.teleportTo(d.last[0], d.last[1], d.last[2])
+      if (t % 10 == 2) foeAim(en, p)
+    })
+    if (DUELS[d.key].drugged && !d.woke && living[0].getHealth() <= living[0].getMaxHealth() / 2) {
+      d.woke = true
+      s.runCommandSilent(`effect clear ${d.foes[0]} minecraft:slowness`)
+      living[0].potionEffects.add('minecraft:speed', 12000, 0, false, false)
+      p.tell(TR('duel.woke').color('dark_red'))
+    }
     if (t % 20 == 2) duelRing(s, d)
-    s.runCommandSilent(`bossbar set dune:duel_${id} value ${Math.max(0, Math.ceil(d.ent.getHealth()))}`)
+    s.runCommandSilent(`bossbar set dune:duel_${id} value ${living.reduce((n, en) => n + Math.max(0, Math.ceil(en.getHealth())), 0)}`)
   })
 })
 // Opponents left behind by a restart or a reload of the scripts
@@ -152,7 +177,7 @@ EntityEvents.beforeHurt(e => {
     }
     return
   }
-  if (v.isPlayer() && duelOf(v) && foe && foe.isPlayer()) e.cancel()   // nor does anyone strike the fighter
+  if (v.isPlayer() && duelOf(v) && foe) e.cancel()   // nor does anyone else strike the fighter: player, guard or beast
 })
 PlayerEvents.loggedOut(e => duelEnd(e.server, String(e.player.uuid), 'off'))
 PlayerEvents.loggedIn(e => { e.server.runCommandSilent('bossbar remove ' + duelBar(e.player)) })

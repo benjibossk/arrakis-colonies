@@ -39,6 +39,9 @@ Two skills of the Bene Gesserit school (press K, open to everybody) are things y
 - **Reflexes**: tap sneak twice for a sudden sidestep, the way you were moving (to your right when standing). Nothing hurts you for the half second it lasts; 4 s before the next.
 - **Silent Step**: sneak without moving for 3 seconds. A worm on its way finds nothing to strike. A humming shield breaks the stillness, and a worm already out of the sand hunts by its own senses.
 
+## The arena of Giedi Prime
+Find the triangular arena on Giedi Prime and walk to the middle of the sand. Fight for sport, or bet 20 or 50 solari on yourself (one bet per game day). Three waves: two pit slaves, three pit slaves, then the drugged gladiator, slow and deaf to pain, who is not as drugged as he looks. Blades only, shield off. Winning all three pays 40 solari (within the daily cap of fighting money) and twice your stake; dying or leaving the ring loses the stake. An operator sets the middle of an arena generated before this update with `/dune_arena here`.
+
 ## The Emperor's tribute
 The team owes spice at a fixed interval (5 days of play by default). If it is not paid, Sardaukar come for one of you. They leave once they have killed, or after 10 minutes.
 
