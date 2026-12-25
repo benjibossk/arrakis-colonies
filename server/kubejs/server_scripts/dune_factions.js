@@ -305,6 +305,9 @@ function serment(p, f) {
   p.server.runCommandSilent(`title ${p.username} subtitle ${TJ('oath.subtitle')}`)
   p.tell(TR('oath.' + f).color(F.couleur))
   p.server.tell(TR('oath.announce', p.username, TR('house.' + f)).color('gray'))
+  // The quest of the oath follows, whatever the way: the screen, the book or a command
+  const server = p.server, name = p.username
+  server.scheduleInTicks(1, () => server.runCommandSilent(`ftbquests change_progress ${name} complete ${QUEST_IDS[f]}`))
   landOath(p)
   return 1
 }
@@ -341,7 +344,7 @@ function watchOath(p, quests, tick) {
     fresh.forEach(f => serment(p, f)) // a second House is refused and its quest reset
     return
   }
-  if (getFaction(p) || !done.length || tick - last < 1200) return
+  if (getFaction(p) || !done.length || undecided(p) || tick - last < 1200) return // the screen asks already
   oathSeen[key].told = tick
   const open = Object.assign(TO('oath.open'), { color: 'aqua', underlined: true })
   open.clickEvent = { action: 'run_command', value: '/ftbquests open_book' }

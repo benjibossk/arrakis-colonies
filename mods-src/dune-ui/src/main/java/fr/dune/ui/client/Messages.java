@@ -1,0 +1,304 @@
+package fr.dune.ui.client;
+
+import com.mojang.logging.LogUtils;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.List;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.ChatScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
+import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
+
+/** Takes the messages of the pack out of the chat: a card, a warning, a conversation, and the journal. */
+final class Messages {
+    private static final Logger LOGGER = LogUtils.getLogger();
+    private static final int GATHER = 3;       // ticks without a new message before a group is shown
+    private static final int LONGEST_GATHER = 12;
+    private static final int JUST_NOW = 40;    // ticks after a click on somebody, during which an answer opens a window
+    private static final int KEPT = 300;
+    private static final int SHOWN = 4;
+
+    private static final List<Entry> JOURNAL = new ArrayList<>();
+    private static final List<Entry> GATHERED = new ArrayList<>();
+    private static final Deque<Entry> WAITING = new ArrayDeque<>();
+    private static final List<Card> CARDS = new ArrayList<>();
+    private static final Deque<Card> WARNINGS = new ArrayDeque<>();
+    @Nullable
+    private static Entry question;
+    private static int now;
+    private static int firstGathered;
+    private static int lastGathered;
+    private static int touched = -JUST_NOW;
+
+    private static final class Card {
+        final Entry entry;
+        final int life;
+        int age;
+
+        Card(Entry entry, int life) {
+            this.entry = entry;
+            this.life = life;
+        }
+
+        float light(float partial) {
+            return Math.clamp(Math.min((age + partial) / 5, (life - age - partial) / 12), 0, 1);
+        }
+    }
+
+    private Messages() {
+    }
+
+    static List<Entry> journal() {
+        return JOURNAL;
+    }
+
+    /** The last message that waits for an answer. */
+    @Nullable
+    static Entry question() {
+        return question;
+    }
+
+    static void answered(Entry entry) {
+        if (question == entry) {
+            question = null;
+        }
+    }
+
+    /** The player has just used something or somebody: what comes back is an answer. */
+    static void touch() {
+        touched = now;
+    }
+
+    static void clear() {
+        JOURNAL.clear();
+        GATHERED.clear();
+        WAITING.clear();
+        CARDS.clear();
+        WARNINGS.clear();
+        question = null;
+        now = 0;
+        touched = -JUST_NOW;
+    }
+
+    static void received(ClientChatReceivedEvent.System event) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (event.isOverlay() || minecraft.level == null) {
+            return;
+        }
+        Entry entry = Entry.read(event.getMessage(), minecraft.level.getDayTime() / 24000 + 1);
+        if (entry == null) {
+            return;
+        }
+        if (!UiClient.ALSO_CHAT.get()) {
+            event.setCanceled(true);
+            LOGGER.info("[CHAT] {}", event.getMessage().getString()); // the chat would have written it
+        }
+        if (GATHERED.isEmpty()) {
+            firstGathered = now;
+        }
+        lastGathered = now;
+        int last = GATHERED.size() - 1;
+        if (last >= 0 && entry.follows(GATHERED.get(last))) {
+            GATHERED.set(last, GATHERED.get(last).with(entry));
+        } else {
+            GATHERED.add(entry);
+        }
+    }
+
+    static void tick(Minecraft minecraft) {
+        now++;
+        if (!GATHERED.isEmpty() && (now - lastGathered >= GATHER || now - firstGathered >= LONGEST_GATHER)) {
+            conversation(GATHERED).forEach(entry -> show(minecraft, entry));
+            GATHERED.clear();
+        }
+        if (minecraft.screen instanceof OathScreen || minecraft.screen instanceof JournalScreen) {
+            return; // nothing is drawn behind them: what is said waits
+        }
+        CARDS.removeIf(card -> ++card.age >= card.life);
+        if (!WARNINGS.isEmpty() && ++WARNINGS.peek().age >= WARNINGS.peek().life) {
+            WARNINGS.poll();
+        }
+        while (CARDS.size() < SHOWN && !WAITING.isEmpty()) {
+            Entry entry = WAITING.poll();
+            CARDS.add(new Card(entry, 80 + Math.min(200, entry.text().getString().length() * 2)));
+        }
+    }
+
+    /** After a click on somebody, a menu sent line by line is one window, whatever its lines talk about. */
+    private static List<Entry> conversation(List<Entry> gathered) {
+        if (now - touched >= JUST_NOW || gathered.stream().allMatch(entry -> entry.answers().isEmpty())) {
+            return List.copyOf(gathered);
+        }
+        List<Entry> shown = new ArrayList<>();
+        int window = -1;
+        for (Entry entry : gathered) {
+            if (window >= 0 && entry.belongs(shown.get(window))) {
+                shown.set(window, shown.get(window).with(entry));
+                continue;
+            }
+            if (entry.belongs(entry)) {
+                window = shown.size();
+            }
+            shown.add(entry);
+        }
+        return shown;
+    }
+
+    private static void show(Minecraft minecraft, Entry entry) {
+        JOURNAL.add(entry);
+        if (JOURNAL.size() > KEPT) {
+            JOURNAL.removeFirst();
+        }
+        if (!entry.answers().isEmpty()) {
+            question = entry;
+            boolean free = minecraft.screen == null || minecraft.screen instanceof TalkScreen;
+            boolean safe = minecraft.player != null && minecraft.player.isAlive() && minecraft.player.hurtTime == 0;
+            if (free && safe && now - touched < JUST_NOW) {
+                minecraft.setScreen(new TalkScreen(entry));
+                return;
+            }
+        }
+        if (entry.topic() == Topic.DANGER && entry.red()) {
+            WARNINGS.add(new Card(entry, 120));
+        } else {
+            WAITING.add(entry);
+        }
+    }
+
+    // ---------- drawing ----------
+    static void render(GuiGraphics g, float partial) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.options.hideGui || minecraft.screen instanceof OathScreen || minecraft.screen instanceof JournalScreen) {
+            return;
+        }
+        Font font = minecraft.font;
+        int width = g.guiWidth(), height = g.guiHeight();
+        if (!WARNINGS.isEmpty()) {
+            warning(g, font, width, WARNINGS.peek(), partial);
+        }
+        int w = Math.min(172, width * 38 / 100);
+        int y = Math.max(height * 36 / 100, 88); // the map is above
+        int floor = height - (minecraft.screen instanceof ChatScreen ? 16 : 30);
+        for (Card card : CARDS) {
+            y = card(g, font, width, y, w, floor, card, partial);
+            if (y < 0) {
+                return;
+            }
+        }
+    }
+
+    /** Returns the height for the next card, or -1 when there is no room left. */
+    private static int card(GuiGraphics g, Font font, int width, int y, int w, int floor, Card card, float partial) {
+        Entry entry = card.entry;
+        List<FormattedCharSequence> lines = font.split(entry.text(), w - 34);
+        boolean asks = !entry.answers().isEmpty() && entry == question;
+        int room = Math.max(1, Math.min(9, (floor - y - (asks ? 34 : 24)) / 10));
+        boolean cut = lines.size() > room;
+        int shown = Math.min(lines.size(), room);
+        int h = 22 + shown * 10 + (asks ? 11 : 0);
+        if (y + h > floor) {
+            return -1;
+        }
+        float light = card.light(partial);
+        int x = width - w - 4 + Math.round((1 - Math.min(1, (card.age + partial) / 5)) * 14);
+        int color = Theme.alpha(entry.color(), light);
+        Theme.panel(g, x, y, x + w, y + h, color, Theme.alpha(Theme.BASALT, light), 2, 2);
+        entry.topic().icon(g, x + 9, y + 8, color);
+        Component heading = Theme.title(entry.heading());
+        Theme.text(g, heading, x + 27, y + 7, Theme.fit(heading, 1, w - 34), color, false);
+        if (light > 0.05F) {
+            for (int i = 0; i < shown; i++) {
+                int end = g.drawString(font, lines.get(i), x + 27, y + 18 + i * 10, Theme.alpha(Theme.BONE, light));
+                if (cut && i == shown - 1) {
+                    g.drawString(font, "...", Math.min(end, x + w - 12), y + 18 + i * 10, Theme.alpha(Theme.DIM, light));
+                }
+            }
+            if (asks) {
+                g.drawString(font, Component.translatable("dune.ui.answer", UiClient.JOURNAL.getTranslatedKeyMessage()),
+                        x + 27, y + 19 + shown * 10, Theme.alpha(Theme.SPICE, light));
+            }
+        }
+        return y + h + 4;
+    }
+
+    private static void warning(GuiGraphics g, Font font, int width, Card card, float partial) {
+        int w = Math.min(300, width - 40);
+        List<FormattedCharSequence> lines = font.split(card.entry.text(), w - 28);
+        int h = 32 + lines.size() * 10, x = (width - w) / 2, y = 18; // under a boss bar
+        float light = card.light(partial);
+        int red = Theme.alpha(Theme.DANGER, light);
+        Theme.panel(g, x, y, x + w, y + h, red, Theme.alpha(Theme.BASALT, light));
+        Theme.text(g, Theme.title(card.entry.heading()), width / 2F, y + 9, 1.5F, red, true);
+        if (light > 0.05F) {
+            for (int i = 0; i < lines.size(); i++) {
+                FormattedCharSequence line = lines.get(i);
+                g.drawString(font, line, (width - font.width(line)) / 2, y + 23 + i * 10, Theme.alpha(Theme.BONE, light));
+            }
+        }
+        int left = Math.round((w - 40) * (1 - (card.age + partial) / card.life));
+        g.fill(x + 20, y + h - 6, x + 20 + Math.max(0, left), y + h - 5, red);
+    }
+
+    /** The titles of the game, in the title face. */
+    static void title(GuiGraphics g, float partial) {
+        Minecraft minecraft = Minecraft.getInstance();
+        Gui gui = minecraft.gui;
+        if (minecraft.options.hideGui || gui.title == null || gui.titleTime <= 0 || minecraft.screen instanceof OathScreen) {
+            return;
+        }
+        float age = gui.titleFadeInTime + gui.titleStayTime + gui.titleFadeOutTime - gui.titleTime + partial;
+        float left = gui.titleTime - partial;
+        float light = Math.clamp(Math.min(gui.titleFadeInTime == 0 ? 1 : age / gui.titleFadeInTime,
+                gui.titleFadeOutTime == 0 ? 1 : left / gui.titleFadeOutTime), 0, 1);
+        int width = g.guiWidth(), y = g.guiHeight() / 2 - 44;
+        Component title = Theme.title(gui.title);
+        int color = Theme.alpha(color(gui.title, Theme.BONE), light);
+        float scale = Theme.fit(title, 3, width - 40);
+        int w = Math.round(minecraft.font.width(title) * scale);
+        Theme.text(g, title, width / 2F, y, scale, color, true);
+        if (light > 0.05F && w > 0) {
+            int half = Math.min(width / 2 - 10, w / 2 + 20), under = y + Math.round(9 * scale) + 3;
+            Theme.relief(g, width / 2 - half, width / 2 + half, under, Theme.alpha(Theme.SANDSTONE, light));
+            if (gui.subtitle != null) {
+                List<FormattedCharSequence> lines = minecraft.font.split(gui.subtitle, Math.min(340, width - 40));
+                for (int i = 0; i < lines.size(); i++) {
+                    FormattedCharSequence line = lines.get(i);
+                    g.drawString(minecraft.font, line, (width - minecraft.font.width(line)) / 2, under + 13 + i * 10,
+                            Theme.alpha(Theme.BONE, light));
+                }
+            }
+        }
+    }
+
+    /** The line above the hotbar, on a slab. */
+    static void overlay(GuiGraphics g, float partial) {
+        Minecraft minecraft = Minecraft.getInstance();
+        Gui gui = minecraft.gui;
+        if (minecraft.options.hideGui || gui.overlayMessageString == null || gui.overlayMessageTime <= 0) {
+            return;
+        }
+        float light = Math.clamp((gui.overlayMessageTime - partial) / 12, 0, 1);
+        if (light < 0.05F) {
+            return;
+        }
+        int w = minecraft.font.width(gui.overlayMessageString);
+        if (w == 0) {
+            return;
+        }
+        int x = (g.guiWidth() - w) / 2, y = g.guiHeight() - Math.max(72, Math.max(gui.leftHeight, gui.rightHeight) + 13);
+        Theme.panel(g, x - 9, y - 4, x + w + 9, y + 12, Theme.alpha(Theme.BRONZE, light),
+                Theme.alpha(Theme.BASALT, light * 0.85F), 2, 2);
+        g.drawString(minecraft.font, gui.overlayMessageString, x, y, Theme.alpha(Theme.BONE, light));
+    }
+
+    private static int color(Component text, int otherwise) {
+        return text.getStyle().getColor() == null ? otherwise : 0xFF000000 | text.getStyle().getColor().getValue();
+    }
+}
