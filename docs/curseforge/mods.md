@@ -57,6 +57,14 @@ Description: A data-only mod that adds the dimensions, biomes and structures of 
 
 Relations: Ad Astra.
 
+## Dune - Interface
+
+Summary: The choice of a House, messages, conversations and a journal in the style of the desert.
+
+Description: Replaces the chat lines of the Arrakis Colonies pack with cards, warnings and conversation windows, keeps them in a journal, and opens the full-screen choice of a House on the first arrival. It also draws the cloud of an atomic explosion. It only shows messages of the pack scripts, so it does nothing alone.
+
+Relations: none required.
+
 ## Dune - Sandworms
 
 Summary: Giant sandworms that hunt by vibration, for desert worlds.

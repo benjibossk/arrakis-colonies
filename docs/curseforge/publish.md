@@ -30,14 +30,14 @@ Once a project exists, files can be sent with `tools/upload_curseforge.py` (offi
 ## 1. Before the first file
 
 1. Fix what the evening found and set the version.
-2. Build the five code mods, from each of `mods-src/dune-creatures`, `dune-vehicles`, `dune-pillards`, `dune-worms` and `dune-ships`: `gradlew jar` (Java 21).
+2. Build the six code mods, from each of `mods-src/dune-creatures`, `dune-vehicles`, `dune-pillards`, `dune-worms`, `dune-ships` and `dune-ui`: `gradlew jar` (Java 21).
 3. Write the two data jars, from the repository root:
    `python -c "import sys,pathlib; sys.path.insert(0,'tools'); import build_release as b; [pathlib.Path('..',n).write_bytes(d) for n,d in (b.guide_jar(), b.world_jar('0.1.0'))]"`
-4. Keep the seven jars in one folder. These exact files are uploaded and later used in the pack.
+4. Keep the eight jars in one folder. These exact files are uploaded and later used in the pack.
 
 ## 2. Publish our mods (issue #173)
 
-For each mod, in this order: `dune-guide`, `dune-world`, `dune-pillards`, `dune-creatures`, `dune-vehicles`, `dune-worms`, `dune-ships`.
+For each mod, in this order: `dune-guide`, `dune-world`, `dune-pillards`, `dune-creatures`, `dune-vehicles`, `dune-worms`, `dune-ships`, `dune-ui`.
 
 1. Create a Minecraft mod project with the texts of `mods.md`, licence GNU GPL v3, source and issues links to the GitHub repository.
 2. Upload the jar: Beta, 1.21.1, NeoForge. Set the relations given in `mods.md`.

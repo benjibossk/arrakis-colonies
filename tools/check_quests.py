@@ -215,7 +215,7 @@ def check_scripts(quest_ids):
             p = path.replace('\\', '/').split('/')
             OTHER_IDS.add(p[-3] + ':' + p[-1][:-5])
         namespaces = {i.split(':')[0] for i in items}
-        for ref in set(re.findall(r"""['" ]((?:[a-z0-9_]+):[a-z0-9_/]+)(?=['" \[{])""", src)):
+        for ref in set(re.findall(r"""['" ]((?:[a-z0-9_]+):[a-z0-9_/]+)(?=['" \[{])""", re.sub(r'"insertion":"[^"]*"', "", src))):
             if ref.split(':')[0] not in namespaces:
                 continue
             if ref.endswith('_') or "startsWith('%s')" % ref in src:  # prefix of a family of ids

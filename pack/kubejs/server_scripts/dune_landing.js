@@ -206,6 +206,7 @@ function landDone(server, f, ok) {
 function landMove(p, key, message) {
   const server = p.server, n = p.username
   const home = homePlanet(p) !== '' // the prologue ends here, whatever the way (dune_homeworld.js)
+  OathScreens.done(p)
   p.persistentData.remove('dune_site_wait')
   p.persistentData.remove('dune_prologue')
   p.persistentData.remove('dune_prologue_there')
@@ -234,6 +235,7 @@ function landGo(server, p) {
   if (!LAND_SITES[f]) { landMove(p, 'atreides', 'landing.atreides'); return }
   if (landAll(server)[f]) { landMove(p, f, 'landing.' + f); return }
   p.persistentData.putBoolean('dune_site_wait', true) // resumed at login after a logout or a restart
+  OathScreens.leaving(p, f)
   p.tell(TR('landing.wait').color('gray'))
   if (landWork[f]) { landWork[f].push(dvId(p)); return }
   landWork[f] = [dvId(p)]
@@ -265,6 +267,7 @@ function landOath(p) {
       if (getFaction(q) === 'atreides') q.persistentData.putString('dune_site', 'atreides')
       else landGo(server, q)
     } else {
+      OathScreens.done(q)
       dvOfferHome(server, q)
       q.tell(TR('landing.offer').color('gold'))
       dvTellraw(server, q, [dvButton('landing.go', 'aqua', '/dune_landing go')])

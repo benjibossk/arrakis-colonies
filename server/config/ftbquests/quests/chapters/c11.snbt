@@ -6,7 +6,7 @@
 	icon: { id: "dune_vehicles:sandbike" }
 	id: "19C91B979D234058"
 	images: [ ]
-	order_index: 19
+	order_index: 20
 	quest_links: [ ]
 	quests: [
 		{

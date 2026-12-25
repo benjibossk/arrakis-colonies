@@ -24,6 +24,9 @@ Edit them in `ASSUME`, at the top of the script. All of them are estimates.
 6. The loot of the raid for an unpaid tribute is worth less than the tribute.
 7. Buying and selling again never brings solari, and a House's own offer is never dearer than the common one.
 
+The price of spice at a caravan follows the war (`WAR_PRICES`, `dune_war_engine.js`): 9, 10 or 11 solari paid for
+4 spice, 11, 12 or 14 asked. The tables use the normal price; rules 4, 5 and 7 are checked at the worst one.
+
 ## Before and after
 
 | | Before | After | Why |

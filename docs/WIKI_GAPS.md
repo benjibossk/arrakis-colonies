@@ -26,7 +26,7 @@ Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun 
 
 | Idea | Source | State | What the player gets | Effort |
 |---|---|---|---|---|
-| Carryall that really lifts the harvester | Carryall | Partial (needs Java, plan below) | The best two-player moment of the books: hook it and leave before the worm | L |
+| Carryall that really lifts the harvester | Carryall | Done | The best two-player moment of the books: hook it and leave before the worm | L |
 | Living sietch | Sietch | Done | Rooms opened by reputation: workshop, water store, garden, quarters | L |
 | Kanly, the war of assassins | Kanly, War of Assassins | Done (not yet tested in game) | A formal declaration between Houses, legal targets, a penalty for the rest | M |
 | Night of the betrayal | Yueh, Desert War | Done | The House shield goes down from the inside, attack by night, flight into the desert | M |
@@ -72,9 +72,9 @@ To decide or to do:
 - "Build the rocket engine" after the Guild licence: in the books only the Guild leaves a system. It stays because Ad Astra needs it.
 - Bene Gesserit start on Kaitain (issue #43).
 
-## Carryall lift: plan (#232, not started)
+## Carryall lift: the plan it was built from (#232, done)
 
-Scripts cannot do it. The patrol harvester (dune_harvest.js) is plain blocks in the world, 42 x 20 at the
+The code is in `mods-src/dune-ships` (`Lifts.java`, `Cargo.java`) and `dune_lift.js`. Scripts alone cannot do it. The patrol harvester (dune_harvest.js) is plain blocks in the world, 42 x 20 at the
 base, and only the carryall is a Sable craft (dune-ships). Steps, the first one deciding whether the rest is worth it:
 
 1. Prototype in dune-ships: an operator command that assembles the harvester under a hovering carryall with

@@ -13,6 +13,7 @@
 	chapter.354724E76B83927B.title: "O Juramento"
 	chapter.3B5DD82A1C756A44.title: "A Queda"
 	chapter.3E2C211B44A2F821.title: "Acampamentos de guerra"
+	chapter.4052A12E6F8FCC7E.title: "A primeira colônia"
 	chapter.4310E3E7A5890265.title: "Além de Arrakis"
 	chapter.47CFC27C36F07700.title: "O veredicto do deserto"
 	chapter.49E8F76092D28E8E.title: "Máquinas de Duna"
@@ -42,6 +43,8 @@
 	quest.06B8CC66C6FD9EEC.title: "Água para Arrakis"
 	quest.080B47911098D412.quest_desc: ["Nenhum comboio de água virá antes do amanhecer. Fique acordado e vivo no seu local de chegada por cinco minutos da mesma noite."]
 	quest.080B47911098D412.title: "Uma noite no bunker"
+	quest.09541184933BFCC5.quest_desc: ["Fabrique uma cabana do construtor e coloque-a perto da prefeitura. Abra o bloco e encomende a obra: o construtor ergue primeiro a própria cabana. Leve o que ele pedir."]
+	quest.09541184933BFCC5.title: "O primeiro construtor"
 	quest.0A33B79BB36F2325.quest_desc: ["Último ato. As Grandes Casas suspeitam que os Sardaukar destruíram os Atreides. Quando a Casa Corrino alcançar 60 pontos de influência na guerra, o conde Fenring comprará os votos delas no Landsraad, uma Casa após a outra. Levem a ele especiaria ou solari: cinco votos, cada um mais caro que o anterior, e a Casa inteira pode pagar."]
 	quest.0A33B79BB36F2325.title: "O preço do silêncio"
 	quest.0A71892E3C4E6F25.quest_desc: ["Fale com o oficial Atreides, atrás do balcão da Guilda no espaçoporto de Caladan."]
@@ -78,6 +81,8 @@
 	quest.124266623C1F95C4.title: "Orvalho e cactos"
 	quest.1246EF336B0CDF9B.quest_desc: ["A areia fértil permite cultivar longe dos oásis."]
 	quest.1246EF336B0CDF9B.title: "Fazenda de Areia"
+	quest.129B69320A7AD925.quest_desc: ["Um colono sem cama fica amargo. Mande construir uma residência, depois outras: novos colonos só vêm quando há espaço."]
+	quest.129B69320A7AD925.title: "Um teto para cada um"
 	quest.12BB06B69539E688.quest_desc: ["A Água da Vida, bile de um verme jovem afogado que uma Reverenda Madre torna potável, abre a porta da presciência. A tribo já o conhece como Usul; agora ela segue Muad'Dib."]
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["A entrega final: uma montanha de especiaria de todos os mundos que pisaram. Arrakis lembrará seus nomes."]
@@ -178,6 +183,8 @@
 	quest.39CF562036BCF985.title: "A mão por trás de cada trono"
 	quest.3AC9CBD833F8F361.quest_desc: ["A Irmandade não esquece nada. Montem um pequeno arquivo com um atril e estantes."]
 	quest.3AC9CBD833F8F361.title: "A memória das irmãs"
+	quest.3B6AEAD8FE7BCD38.quest_desc: ["Mande elevar ao nível 2 a cabana do construtor e depois a prefeitura. O deserto agora leva o seu nome."]
+	quest.3B6AEAD8FE7BCD38.title: "Uma cidade de verdade"
 	quest.3C07A87C090885C8.quest_desc: ["Escondida entre os Fremen, Lady Jessica ainda ensina o que a Irmandade lhe ensinou: o medo pode ser observado, suportado e deixado passar. Preparem um lugar de estudo."]
 	quest.3C07A87C090885C8.title: "As lições de Lady Jessica"
 	quest.3C16BA786A2E6E41.quest_desc: ["O duque Leto está morto. Alguns poucos leais ainda mantêm um bairro de Arrakeen e se recusam a baixar o estandarte verde e negro. Ergam de novo as muralhas com eles."]
@@ -252,6 +259,8 @@
 	quest.5221E0609FC927F2.title: "Esquema: Ornitóptero"
 	quest.522E67C6FC49A3AF.quest_desc: ["Mostrem aos capitães uma bolsa cheia. Eles só seguem quem pode pagar."]
 	quest.522E67C6FC49A3AF.title: "O tesouro escondido"
+	quest.523846F6787FE0E2.quest_desc: ["Cinco baús formam um acampamento de suprimentos. Use-o sobre rocha plana e firme, longe da areia aberta, e escolha o estilo da sua Casa. O barril ao lado do feno guarda uma prefeitura, uma ferramenta de construção e os primeiros suprimentos."]
+	quest.523846F6787FE0E2.title: "Acampamento de suprimentos"
 	quest.524461CDE1B45518.quest_desc: ["Dizem que Gurney Halleck escapou com vida junto de um punhado de homens. Suas lições permanecem: o escudo desvia o golpe rápido, por isso a lâmina precisa chegar com paciência. Tragam escudo e espada."]
 	quest.524461CDE1B45518.title: "As lições de Gurney Halleck"
 	quest.52EC49A887FDB1B3.quest_desc: ["Seis poderes disputam Arrakis. Jurem lealdade a UM só: o juramento abre a história dele e fecha as outras. Fremen, Atreides, Harkonnen, Corrino, Contrabandistas ou Bene Gesserit.", "Para jurar, abra uma Casa, marque o juramento dela e clique no estandarte em Recompensas. Um juramento é definitivo.", "Não tenha pressa: perto dos destroços, nada pode ferir você até que tenha jurado."]
@@ -288,6 +297,8 @@
 	quest.61923CE29F455CF7.title: "Monte Shai-Hulud"
 	quest.623632696D95576A.quest_desc: ["O mentat que o Barão capturou em Arrakeen quer acabar com os contrabandistas que vendem aos Fremen. Achem o acampamento e derrubem-nos."]
 	quest.623632696D95576A.title: "Thufir Hawat"
+	quest.635D114EB0A9F0AD.quest_desc: ["Mande construir um refeitório e mantenha-o abastecido, ou seus colonos passarão fome. Ponha um coletor de vento ao lado: uma colônia sem água não dura."]
+	quest.635D114EB0A9F0AD.title: "Comida e água"
 	quest.63857FF6B1E52720.quest_desc: ["Dificuldade: 2 de 5, normal", "Vantagens: uma pistola desde o início; caravanas do Imperador", "Desvantagens: Fremen, Atreides e contrabandistas são seus inimigos", "Sua Casa: ferro, carvão e plastaço no início; 2 corações a mais; você sofre mais com o calor e a sede, e o verme o ouve antes", "Para quem: combatentes", "", "O Barão Vladimir Harkonnen quer retomar Arrakis e sua especiaria a qualquer preço. Os Fremen vão odiar você (-50): suas caravanas não virão mais."]
 	quest.63857FF6B1E52720.title: "Juramento: Casa Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["Em Wallach IX ergue-se a Escola Materna, onde cada Irmã aprende a comandar o próprio corpo, depois a própria voz e, por fim, os outros. Marquem esta missão quando a equipe estiver reunida em um lugar tranquilo para ouvir sua tarefa."]
@@ -318,6 +329,8 @@
 	quest.6CDE29D3B9723201.title: "Água escondida"
 	quest.6D511415EE25B728.quest_desc: ["Negociem com os Fremen: anéis de água como prova de confiança, e eles deixam vocês cruzar suas areias. Escolham este caminho ou o outro."]
 	quest.6D511415EE25B728.title: "O acordo do sietch"
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Coloque a prefeitura com a ferramenta de construção, no estilo da sua Casa, e use o bloco para fundar a colônia. Os quatro primeiros colonos chegam sozinhos. O terreno em volta agora é seu."]
+	quest.6F46A2B2E7F60FA1.title: "Fundar a colônia"
 	quest.6F75A7446E12D4BD.quest_desc: ["O planeta-prisão do Imperador, onde os Sardaukar são forjados. O terminal da Guilda aponta para o lugar mais próximo: um campo de parada ou uma prisão. Vá armado, ninguém dará boas-vindas."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
 	quest.6FD050087327BEE9.quest_desc: ["Façam uma picareta de ferro. A areia esconde pouco ferro: os destroços, as caravanas e os acampamentos de guerra dão mais."]
@@ -360,6 +373,8 @@
 	quest.78DC9B6156FDF7CD.title: "Carga de ninguém"
 	quest.794853A4E5854B35.quest_desc: ["Uma erupção de especiaria sempre atrai o verme. Um vigia, alguns coletores, e partam antes que ele chegue. Esta primeira colheita abre as passagens da Guilda para outros mundos."]
 	quest.794853A4E5854B35.title: "Primeira Colheita"
+	quest.796F10C802B821CE.quest_desc: ["Os saqueadores acabam achando todas as colônias. Mande construir uma torre de guarda e dê ao guarda uma arma e uma armadura."]
+	quest.796F10C802B821CE.title: "Alguém de vigia"
 	quest.796F2F3377672667.quest_desc: ["Eles escaparam em um ornitóptero, direto para uma tempestade onde ninguém ousou segui-los. Tomem o mesmo caminho: voem para o deserto profundo e juntem-se aos Fremen."]
 	quest.796F2F3377672667.title: "O caminho de Paul e Jessica"
 	quest.7A9E5264B3593AC9.quest_desc: ["A lâmina sagrada, talhada de um dente de Shai-Hulud. Uma lâmina fremen desembainhada precisa provar a vida antes de voltar à bainha."]

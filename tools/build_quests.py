@@ -126,8 +126,19 @@ CH = [
         Q('farm', [('dunemm:farmsand', 16)], [('minecraft:wheat_seeds', 16)], ['pump'], 6, 0),
         Q('brass', [('create:brass_ingot', 16)], [('create:electron_tube', 4)], ['press'], 4, 2),
     ]),
+    # Completed by dune_first_colony.js, which reads the state of the colony
+    ('c025', MC + 'blockhuttownhall', [
+        Q('camp', [(MC + 'supplycampdeployer', 1)], [('minecraft:bread', 16)], ['c00/wood'], 0, 0),
+        Q('hall', ['custom:' + MC + 'blockhuttownhall'], [('dunemm:mesquite_planks', 32)], ['camp'], 2, 0, size=1.5),
+        # the apple and the bow are hard to find in the desert and go into the huts of the next quests
+        Q('builder', ['custom:' + MC + 'blockhutbuilder'], [('minecraft:sandstone', 64), ('minecraft:apple', 1)], ['hall'], 4, 0),
+        Q('homes', ['custom:' + MC + 'blockhutcitizen'], [('minecraft:torch', 32), ('minecraft:bow', 1)], ['builder'], 6, -1),
+        Q('food', ['custom:' + MC + 'blockhutcook'], [('minecraft:bread', 32), ('dune:literjon', 1)], ['builder'], 6, 1),
+        Q('guard', ['custom:' + MC + 'blockhutguardtower'], [('minecraft:iron_sword', 1), ('minecraft:shield', 1)], ['homes'], 8, -1),
+        Q('town', ['custom:' + MC + 'blockhuttownhall'], [('dune:solari', 32), ('minecraft:iron_ingot', 16)], ['food', 'guard'], 10, 0, size=1.5),
+    ]),
     ('c03', 'dunemm:plasteel_ingot', [
-        Q('iron', [('minecraft:iron_ingot', 32)], [('create:iron_sheet', 8)], [], 0, 0),
+        Q('iron', [('minecraft:iron_ingot', 32)], [('create:iron_sheet', 8)], ['c02/brass'], 0, 0),
         Q('plasteel', [('dunemm:plasteel_ingot', 8)], [('dune:plasteel_sheet', 4)], ['iron'], 2, 0),
         Q('armor', [('dunemm:plasteel_chestplate', 1)], [('dunemm:plasteel_sword', 1)], ['plasteel'], 4, -1),
         Q('shield', [('dune:holtzman_shield', 1)], [('dune_worms:thumper', 1)], ['plasteel'], 4, 1),

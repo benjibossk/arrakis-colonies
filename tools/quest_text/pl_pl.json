@@ -139,6 +139,35 @@
   "Mosiądz",
   "Odblokowuje zaawansowaną automatyzację."
  ],
+ "c025": "Pierwsza kolonia",
+ "c025/camp": [
+  "Obóz zaopatrzeniowy",
+  "Pięć skrzyń tworzy obóz zaopatrzeniowy. Użyj go na płaskiej, litej skale, z dala od otwartego piasku, i wybierz styl swojego Rodu. Beczka obok siana zawiera ratusz, narzędzie budowlane i pierwsze zapasy."
+ ],
+ "c025/hall": [
+  "Założenie kolonii",
+  "Postaw ratusz narzędziem budowlanym w stylu swojego Rodu, a potem użyj bloku, by założyć kolonię. Pierwszych czterech osadników przybędzie samo. Ziemia wokół należy teraz do ciebie."
+ ],
+ "c025/builder": [
+  "Pierwszy budowniczy",
+  "Wytwórz chatę budowniczego i postaw ją blisko ratusza. Otwórz blok i zleć budowę: budowniczy najpierw wznosi własną chatę. Przynieś to, o co prosi."
+ ],
+ "c025/homes": [
+  "Dach dla każdego",
+  "Osadnik bez łóżka gorzknieje. Zleć budowę rezydencji, potem kolejnych: nowi osadnicy przybywają tylko wtedy, gdy jest miejsce."
+ ],
+ "c025/food": [
+  "Jedzenie i woda",
+  "Zleć budowę jadłodajni i dbaj o jej zapasy, inaczej osadnicy będą głodować. Postaw obok łapacz wiatru: kolonia bez wody długo nie przetrwa."
+ ],
+ "c025/guard": [
+  "Ktoś na warcie",
+  "Najeźdźcy w końcu znajdują każdą kolonię. Zleć budowę wieży strażniczej i daj strażnikowi broń oraz zbroję."
+ ],
+ "c025/town": [
+  "Prawdziwe miasto",
+  "Zleć rozbudowę chaty budowniczego, a potem ratusza, do poziomu 2. Pustynia nosi teraz twoje imię."
+ ],
  "c03": "Stal i plastal",
  "c03/iron": [
   "Żelazo z odzysku",

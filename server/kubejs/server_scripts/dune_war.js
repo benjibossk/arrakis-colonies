@@ -30,13 +30,14 @@ function warNews(s, st) {
   })
 }
 function warDawn(s) {
-  const st = warGet(s)
+  const st = warGet(s), was = warMarket(st).state
   const winner = warTurn(st, warSeeded(st.seed))
   st.seed = warNewSeed()
   warOrders(st)
   if (winner) warTriumph(st, winner)
   warPut(s, st)
   warNews(s, st)
+  if (warMarket(st).state != was) warMarketLines(st).forEach(line => s.tell(line))
   if (winner) warCrown(s, st, winner)
   s.players.forEach(p => warShowOrder(s, p, st))
 }
@@ -183,6 +184,31 @@ ItemEvents.rightClicked('dune:sapho', e => {
 })
 
 // ---------- the state of the war ----------
+// The price of spice and its reason
+function warMarketLines(st) {
+  const m = warMarket(st), pr = WAR_PRICES[m.state]
+  return [TR('war.market.' + m.state, warHouse(m.house), m.share, m.total).color(m.state == 'dear' ? 'gold' : m.state == 'cheap' ? 'aqua' : 'yellow'),
+    TR('war.market.rate', pr.sell, pr.buy).color('gray')]
+}
+const warBoardButton = () => dvButton('war.button.worlds', 'aqua', '/dune_war worlds')
+
+// The home worlds of the board: nobody can take them
+const WAR_HOMES = { caladan: 'atreides', giedi: 'harkonnen', kaitain: 'corrino', salusa: 'corrino', wallach: 'bene_gesserit' }
+// Who holds what: Arrakis land by land, then the five other worlds
+function warWorlds(s, p) {
+  const st = warGet(s), here = dvKeyOfDim(p.level.dimension)
+  const mark = key => here == key ? TR('war.worlds.here').color('white') : ''
+  p.tell(TR('war.worlds.title').color('gold'))
+  p.tell(TR('war.worlds.arrakis', TR('voyage.dest.arrakis'), mark('arrakis')).color('yellow'))
+  Object.keys(WAR_LANDS).forEach(l => {
+    const news = st.news.filter(n => (n[0] == 'taken' || n[0] == 'held') && n[2] == l)[0]
+    const note = !news ? '' : news[0] == 'taken' ? TR('war.worlds.taken', warHouse(news[3])) : TR('war.worlds.held', warHouse(news[1]))
+    p.tell(TR('war.worlds.land', TR('war.land.' + l), warHouse(st.own[l]), WAR_LANDS[l].spice, note).color('gray'))
+  })
+  warMarketLines(st).forEach(line => p.tell(line))
+  Object.keys(WAR_HOMES).forEach(w => p.tell(TR('war.worlds.home', TR('voyage.dest.' + w), warHouse(WAR_HOMES[w]), mark(w)).color('gray')))
+}
+
 function warShow(s, p) {
   const st = warGet(s), mine = getFaction(p)
   p.tell(TR('war.title', st.day).color('gold'))
@@ -195,6 +221,7 @@ function warShow(s, p) {
   if (st.ruler) p.tell(TR('war.line.ruler', warHouse(st.ruler)).color('gold'))
   if (mine) { warShowOrder(s, p, st); defectOffers(s, p) }
   else p.tell(TR('war.houseless').color('gray'))
+  dvTellraw(s, p, [warBoardButton()])
 }
 
 PlayerEvents.loggedIn(e => {
@@ -204,7 +231,7 @@ PlayerEvents.loggedIn(e => {
     warHonour(s, p)
     warShowOrder(s, p, warGet(s))
     defectOffers(s, p)
-    dvTellraw(s, p, [dvButton('war.button.map', 'aqua', '/dune_war')])
+    dvTellraw(s, p, [dvButton('war.button.map', 'aqua', '/dune_war'), ' ', warBoardButton()])
   })
 })
 
@@ -235,6 +262,7 @@ ServerEvents.commandRegistry(e => {
   })
   e.register(C.literal('dune_war').executes(later(warShow))
     .then(C.literal('obey').executes(later(warDeliver)))
+    .then(C.literal('worlds').executes(later(warWorlds)))
     .then(betray).then(defect).then(aim)
     .then(C.literal('turn').requires(x => x.hasPermission(2)).executes(c => {
       const s = c.source.server

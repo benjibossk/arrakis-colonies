@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Nach dem Absturz lässt dich das Kapitel $(l)Der Eid$() im Questbuch deine Seite wählen. Die Wahl ist endgültig: Ein zweiter Eid wird verweigert.$(br2)Dein Team teilt seinen Fortschritt: Einigt euch, bevor ihr schwört."
+   "text": "Bei deiner ersten Ankunft zeigt ein Bildschirm die sechs Mächte, ihre Heimatwelt, ihre Schwierigkeit und ihr Ziel: Dort wählst du deine Seite. Die Wahl ist endgültig: Ein zweiter Eid wird abgelehnt.$(br2)Jeder schwört für sich, aber dein Team teilt den Fortschritt: Sprecht euch vorher ab.$(br2)Nachrichten erscheinen rechts im Bild; die Taste $(l)Z$() öffnet das Tagebuch, das alle aufbewahrt."
   },
   {
    "type": "patchouli:text",

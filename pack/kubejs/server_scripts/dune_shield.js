@@ -25,7 +25,7 @@ BOUCLIER.rule((v, source) => {
     }
     return true
   }
-  if (v.isPlayer() || SHIELD_NOT_A_BLADE.test(type) || shooter.isCrouching()) return false
+  if (v.isPlayer() || SHIELD_NOT_A_BLADE.test(type) || shooter.isCrouching() || schoolBlade(shooter)) return false
   BOUCLIER.stop(v, shooter)
   return true
 })
@@ -42,7 +42,7 @@ EntityEvents.beforeHurt(e => {
   if (type == 'sting') { BOUCLIER.pierce(v, direct); return }
   // blows only from here: an explosion or a spell is not a blade
   if (!direct || !shooter || shieldIsShot(e.source) || SHIELD_NOT_A_BLADE.test(type)) return
-  if (shooter.isCrouching()) { BOUCLIER.pierce(v, shooter); return }
+  if (shooter.isCrouching() || schoolBlade(shooter)) { BOUCLIER.pierce(v, shooter); return }
   BOUCLIER.stop(v, shooter)
   if (v.isPlayer()) {
     BOUCLIER.wear(v, e.damage * (1 - SHIELD_FAST_BLOW))

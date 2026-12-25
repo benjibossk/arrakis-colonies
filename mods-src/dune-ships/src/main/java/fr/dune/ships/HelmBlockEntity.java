@@ -5,12 +5,14 @@ import dev.ryanhcode.sable.api.block.BlockEntitySubLevelActor;
 import dev.ryanhcode.sable.api.physics.constraint.FixedConstraintConfiguration;
 import dev.ryanhcode.sable.api.physics.constraint.FixedConstraintHandle;
 import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
+import dev.ryanhcode.sable.companion.math.BoundingBox3d;
 import dev.ryanhcode.sable.companion.math.BoundingBox3dc;
 import dev.ryanhcode.sable.companion.math.Pose3d;
 import dev.ryanhcode.sable.physics.config.dimension_physics.DimensionPhysicsData;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import dev.ryanhcode.sable.sublevel.system.SubLevelPhysicsSystem;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -66,6 +68,17 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     /** A ground machine stops before a step higher than this. */
     private static final int MAX_STEP = 6;
     private static final double COLUMN_STEP = 8;
+    /** With a cargo a ship is this much slower. */
+    private static final double LADEN = 0.8;
+    /** How far above the ground a load is kept. */
+    private static final double LADEN_CLEAR = 3;
+    /** A laden ship that leans more than 35 degrees for ten seconds is stuck. */
+    private static final double SNAG_LEVEL = 0.82;
+    private static final int SNAG_TICKS = 200;
+    /** The cargo is let go when the key is pressed again within this time. */
+    private static final int RELEASE_TICKS = 60;
+    /** A cargo that does not come back with its carrier for this long is lost. */
+    private static final int MISSING_TICKS = 600;
 
     @Nullable
     private ResourceLocation ship;
@@ -85,6 +98,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     private int inputAge;
     private int orderTicks;
     private int clock;
+    private int releaseAsked = -RELEASE_TICKS;
     private int stillTicks;
     private int touchTicks;
     private int landingTicks;
@@ -97,6 +111,10 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     /** Holds a landed ship to the world, so that the physics engine can put it to sleep. */
     @Nullable
     private FixedConstraintHandle anchor;
+    @Nullable
+    private Cargo cargo;
+    private int snagged;
+    private int missing;
     private int restGround = Integer.MIN_VALUE;
     private double targetYaw;
     private final Vector3d target = new Vector3d();
@@ -142,6 +160,85 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
     ServerSubLevel craft() {
         SubLevel subLevel = level == null ? null : Sable.HELPER.getContaining(level, worldPosition);
         return subLevel instanceof ServerSubLevel server && !server.isRemoved() ? server : null;
+    }
+
+    // ---------- the cargo ----------
+
+    @Nullable
+    Cargo cargo() {
+        return cargo;
+    }
+
+    /** The craft that hangs under this one, null without one or while it is not loaded. */
+    @Nullable
+    private ServerSubLevel load(ServerSubLevel craft) {
+        return cargo == null ? null : cargo.craft(craft.getLevel());
+    }
+
+    void hook(ServerSubLevel craft, ServerSubLevel load) {
+        unhook();
+        take(Cargo.of(craft, load, ""), load);
+    }
+
+    /** Pulls the load up to its place under the hull; the ship keeps still meanwhile. */
+    void winch(ServerSubLevel craft, ServerSubLevel load, String key) {
+        unhook();
+        take(Cargo.winch(craft, load, getBlockState().getValue(HelmBlock.FACING), key), load);
+    }
+
+    private void take(Cargo taken, ServerSubLevel load) {
+        CompoundTag mark = load.getUserDataTag() == null ? new CompoundTag() : load.getUserDataTag();
+        mark.putString(Lifts.CARGO, taken.key);
+        load.setUserDataTag(mark);
+        load.setName(Lifts.CARGO);
+        cargo = taken;
+        landed = false;
+        holdY = Double.NaN;
+        setChanged();
+    }
+
+    /** The hook key of the pilot: take what is under the ship, or, pressed twice, let it go. */
+    void hookKey(ServerPlayer player) {
+        ShipDefinition def = definition();
+        ServerSubLevel craft = craft();
+        if (def == null || !def.hook() || craft == null || player != pilot || !isPilot(player)) {
+            return;
+        }
+        if (cargo == null) {
+            Lifts.hook(this, craft, player);
+        } else if (clock - releaseAsked <= RELEASE_TICKS) {
+            unhook();
+            releaseAsked = -RELEASE_TICKS;
+        } else {
+            releaseAsked = clock;
+            player.displayClientMessage(Component.translatable("message.dune_ships.release"), true);
+        }
+    }
+
+    void unhook() {
+        if (cargo != null) {
+            cargo.release();
+            cargo = null;
+            setChanged();
+        }
+    }
+
+    /** The ship and what hangs under it: that is what must not touch the ground. */
+    private BoundingBox3dc box(ServerSubLevel craft) {
+        ServerSubLevel load = load(craft);
+        return load == null ? craft.boundingBox() : new BoundingBox3d(craft.boundingBox()).expandTo(load.boundingBox());
+    }
+
+    @Override
+    public Iterable<SubLevel> sable$getLoadingDependencies() {
+        return sable$getConnectionDependencies();
+    }
+
+    @Override
+    public Iterable<SubLevel> sable$getConnectionDependencies() {
+        ServerSubLevel craft = cargo == null ? null : craft();
+        ServerSubLevel load = craft == null ? null : load(craft);
+        return load == null ? List.of() : List.of(load);
     }
 
     // ---------- the pilot ----------
@@ -270,13 +367,30 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         } else if (pilot != null && ++inputAge > INPUT_TIMEOUT) {
             release();
         }
-        boolean manned = pilot != null || orderTicks > 0;
+        boolean winching = false;
+        if (cargo != null) {
+            if (load(craft) != null) {
+                Lifts.holds(this, cargo.id);
+                winching = cargo.winching();
+            } else if (++missing > MISSING_TICKS) {
+                // the cargo is gone for good
+                unhook();
+            }
+        } else {
+            missing = 0;
+        }
+        if (winching) {
+            // still, with or without a pilot, until the load is in place
+            release();
+        }
+        boolean manned = pilot != null || orderTicks > 0 || winching;
         double y = craft.logicalPose().position().y();
         double moved = Double.isNaN(lastY) ? 0 : y - lastY;
         lastY = y;
 
         if (landed && manned && up > 0 && fuel > 0) {
             landed = false;
+            noise(Noise.TAKEOFF, world, craft);
             stillTicks = 0;
             touchTicks = 0;
             holdY = Double.NaN;
@@ -287,7 +401,7 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
             unmanned = HOVER_TICKS;
         }
         if (landed && clock % GROUND_CHECK == 0) {
-            int ground = ground(world, craft.boundingBox(), 0, 0);
+            int ground = ground(world, box(craft), 0, 0);
             if (restGround == Integer.MIN_VALUE) {
                 restGround = ground;
             } else if (ground < restGround - 1) {
@@ -296,6 +410,13 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
             }
         }
         active = !landed;
+        // whoever sits at the controls keeps the engines running, on the ground too
+        if (pilot != null && fuel > 0 && clock % 20 == 0) {
+            BoundingBox3dc box = box(craft);
+            if (landed || box.minY() - ground(world, box, 0, 0) <= Noise.LOW) {
+                noise(Noise.ENGINE, world, craft);
+            }
+        }
         if (landed) {
             blocked = false;
             report(world, craft, def);
@@ -310,9 +431,14 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         report(world, craft, def);
     }
 
+    private void noise(String kind, ServerLevel world, ServerSubLevel craft) {
+        BoundingBox3dc box = box(craft);
+        Noise.add(kind, world, (box.minX() + box.maxX()) / 2, box.minY(), (box.minZ() + box.maxZ()) / 2, pilot);
+    }
+
     private void plan(ServerLevel world, ServerSubLevel craft, ShipDefinition def, boolean manned, double y,
                       double moved) {
-        BoundingBox3dc box = craft.boundingBox();
+        BoundingBox3dc box = box(craft);
         boolean powered = fuel > 0;
         boolean hover = def.mode() == ShipDefinition.Mode.HOVER;
 
@@ -327,6 +453,9 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         heading.normalize();
 
         double speed = !manned ? 0 : forward >= 0 ? forward * def.speed() : forward * def.speed() * 0.4;
+        if (cargo != null) {
+            speed *= LADEN;
+        }
         if (!powered) {
             speed *= 0.4;
         }
@@ -348,7 +477,21 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
 
         boolean overVoid = ground <= world.getMinBuildHeight();
         double clearance = box.minY() - ground;
-        boolean leaving = !powered || !manned && unmanned >= HOVER_TICKS || hover && manned && up < 0;
+        // what hangs on the hook never stands on the ground: a dune would tip it over, and the ship with it. A laden ship
+        // waits in the air for its pilot, and drops its load when it runs dry.
+        boolean laden = cargo != null;
+        if (laden && !powered && clearance < LADEN_CLEAR) {
+            unhook();
+            return;
+        }
+        // caught in the rocks: a drive this gentle never pulls it out, so the hook gives way
+        snagged = laden && !cargo.winching() && top(craft).y < SNAG_LEVEL ? snagged + 1 : 0;
+        if (snagged > SNAG_TICKS) {
+            snagged = 0;
+            unhook();
+            return;
+        }
+        boolean leaving = !powered || !laden && !manned && unmanned >= HOVER_TICKS || hover && manned && up < 0;
         double climb;
         if (leaving) {
             climb = overVoid && !manned ? 0 : -GLIDE;
@@ -369,6 +512,9 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         if (climb < 0 && !overVoid) {
             climb = Math.max(climb, -Math.max(TOUCHDOWN, clearance * 0.7));
         }
+        if (laden && powered && !cargo.winching() && !overVoid) {
+            climb = Math.max(climb, Math.min(1.5, (LADEN_CLEAR - clearance) * 0.7));
+        }
         if (climb > 0 && box.maxY() > world.getMaxBuildHeight() - 3) {
             climb = 0;
             blocked = true;
@@ -378,11 +524,12 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         }
 
         // down is asked for and nothing gives way: the ship stands on something
-        boolean landing = (leaving || !hover && manned && up < 0) && climb <= -0.5 && speed == 0;
+        boolean landing = !(laden && powered) && (leaving || !hover && manned && up < 0) && climb <= -0.5 && speed == 0;
         touchTicks = landing && moved > climb / 20 * 0.5 ? touchTicks + 1 : 0;
         landingTicks = touchTicks > 0 ? landingTicks + 1 : Math.max(0, landingTicks - 1);
         if (landing && settled(y) && (top(craft).y > LEVEL || landingTicks > GIVE_UP_TICKS)) {
             landed = true;
+            noise(Noise.LAND, world, craft);
             restGround = ground;
             landingTicks = 0;
             active = false;
@@ -446,11 +593,16 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         if (pilot == null || clock % 5 != 0) {
             return;
         }
-        BoundingBox3dc box = craft.boundingBox();
+        BoundingBox3dc box = box(craft);
         int ground = ground(world, box, 0, 0);
         int height = ground <= world.getMinBuildHeight() ? -1 : Math.max(0, Mth.floor(box.minY() - ground));
         double speed = Math.hypot(craft.latestLinearVelocity.x, craft.latestLinearVelocity.z);
         int flags = (landed ? ShipNetwork.Status.LANDED : 0) | (blocked ? ShipNetwork.Status.BLOCKED : 0);
+        if (cargo != null) {
+            flags |= cargo.winching() ? ShipNetwork.Status.WINCHING : ShipNetwork.Status.LADEN;
+        } else if (def.hook() && Lifts.ready(craft)) {
+            flags |= ShipNetwork.Status.HOOK;
+        }
         PacketDistributor.sendToPlayer(pilot, new ShipNetwork.Status(worldPosition, percent(def),
                 (int) Math.round(speed * 10), height, (byte) flags));
     }
@@ -465,6 +617,10 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         }
         if (landed) {
             hold(craft, handle);
+            ServerSubLevel load = load(craft);
+            if (load != null) {
+                cargo.tie(craft, load);
+            }
             return;
         }
         letGo();
@@ -502,6 +658,12 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         limit(angular, 5.0 * step);
 
         handle.addLinearAndAngularVelocity(linear, angular);
+        ServerSubLevel load = load(craft);
+        if (load != null) {
+            // gravity already holds what it adds in this step
+            Vector3d speed = handle.getLinearVelocity(new Vector3d()).add(gravity);
+            cargo.carry(craft, load, speed, handle.getAngularVelocity(new Vector3d()), gravity, step);
+        }
     }
 
     private static Vector3d top(ServerSubLevel craft) {
@@ -553,6 +715,9 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         tag.putDouble("Fuel", fuel);
         tag.putBoolean("Landed", landed);
         tag.putInt("Unmanned", unmanned);
+        if (cargo != null) {
+            tag.put("Cargo", cargo.save());
+        }
     }
 
     @Override
@@ -564,5 +729,6 @@ public final class HelmBlockEntity extends BlockEntity implements BlockEntitySub
         fuel = tag.getDouble("Fuel");
         landed = tag.getBoolean("Landed");
         unmanned = tag.contains("Unmanned") ? tag.getInt("Unmanned") : HOVER_TICKS;
+        cargo = tag.contains("Cargo") ? Cargo.load(tag.getCompound("Cargo")) : null;
     }
 }

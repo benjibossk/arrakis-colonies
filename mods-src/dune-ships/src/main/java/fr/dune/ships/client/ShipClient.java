@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.ryanhcode.sable.mixinhelpers.camera.new_camera_types.SableCameraTypes;
 import fr.dune.ships.DuneShips;
 import fr.dune.ships.PilotView;
+import fr.dune.ships.ShipNetwork;
 import fr.dune.ships.ShipNetwork.Input;
 import fr.dune.ships.ShipNetwork.Status;
 import net.minecraft.client.CameraType;
@@ -48,6 +49,8 @@ public final class ShipClient {
     /** Same key as the ornithopter; sneak would leave the seat. */
     private static final KeyMapping DESCEND = new KeyMapping("key.dune_ships.descend", AT_HELM,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_CONTROL, "key.categories.dune_ships");
+    private static final KeyMapping HOOK = new KeyMapping("key.dune_ships.hook", AT_HELM,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_U, "key.categories.dune_ships");
 
     @Nullable
     private static Input sent;
@@ -55,7 +58,10 @@ public final class ShipClient {
     private static boolean shipView;
 
     public ShipClient(IEventBus modBus) {
-        modBus.addListener((RegisterKeyMappingsEvent event) -> event.register(DESCEND));
+        modBus.addListener((RegisterKeyMappingsEvent event) -> {
+            event.register(DESCEND);
+            event.register(HOOK);
+        });
         modBus.addListener((RegisterGuiLayersEvent event) ->
                 event.registerAboveAll(DuneShips.id("helm"), ShipClient::render));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> tick());
@@ -120,6 +126,9 @@ public final class ShipClient {
             sent = input;
             sentAgo = 0;
         }
+        while (HOOK.consumeClick()) {
+            PacketDistributor.sendToServer(new ShipNetwork.Hook(status.helm()));
+        }
     }
 
     private static byte axis(boolean plus, boolean minus) {
@@ -153,6 +162,12 @@ public final class ShipClient {
                     minecraft.options.keyJump.getTranslatedKeyMessage(), DESCEND.getTranslatedKeyMessage());
         } else if ((status.flags() & Status.BLOCKED) != 0) {
             hint = Component.translatable("hud.dune_ships.blocked");
+        } else if ((status.flags() & Status.WINCHING) != 0) {
+            hint = Component.translatable("hud.dune_ships.winching");
+        } else if ((status.flags() & Status.HOOK) != 0) {
+            hint = Component.translatable("hud.dune_ships.hook", HOOK.getTranslatedKeyMessage());
+        } else if ((status.flags() & Status.LADEN) != 0) {
+            hint = Component.translatable("hud.dune_ships.laden", HOOK.getTranslatedKeyMessage());
         }
         if (hint != null) {
             graphics.drawString(minecraft.font, hint, 8, 54, 0xFFE8C070);

@@ -50,8 +50,13 @@ def read():
     spec.loader.exec_module(book)
     v = {'book': book, 'quests': {ck + '/' + x['key']: x for ck, _, qs in book.CH for x in qs}}
     fac, eng, war, city = JS('dune_factions'), JS('dune_war_engine'), JS('dune_war'), JS('dune_arrakeen')
-    v['caravan_sell'] = num(fac, r"o\(4, 'dune:solari', (\d+)") / 4
-    v['caravan_buy'] = num(fac, r'dune:solari",count:(\d+)\},sell:\{id:"dunemm:spice"') / 4
+    # solari per spice at a caravan: the price follows the war (WAR_PRICES), tables use the normal one
+    prices = {k: (int(a) / 4, int(b) / 4) for k, a, b in re.findall(r'(cheap|normal|dear): \{ sell: (\d+), buy: (\d+) \}', eng)}
+    if len(prices) != 3:
+        sys.exit('balance_model: WAR_PRICES not found in the code')
+    v['caravan_sell'], v['caravan_buy'] = prices['normal']
+    v['sell_max'] = max(p[0] for p in prices.values())
+    v['buy_min'] = min(p[1] for p in prices.values())
     common, own = fac.split('// Off-world imports')[1].split("if (f == 'fremen')")
     offer = r"o\((\d+), '([\w:]+)', (\d+)"
     v['goods'] = {i: int(a) / int(n) for a, i, n in re.findall(offer, common)}
@@ -214,6 +219,7 @@ def main():
         # the Fremen canteen can be made from fibers bought with solari
         buy = min(buy, n * v['goods']['dunemm:plastic_fibers'] * v['caravan_buy']) if h == 'fremen' else buy
         rule(x['flags'].get('cooldown', 0) >= 1200, h + ': the contract can be delivered again at once')
+        buy, worth = buy * v['buy_min'] / v['caravan_buy'], worth * v['sell_max'] / v['caravan_sell']  # worst prices of the war
         rule(paid < buy, h + ': the contract pays more than its goods cost (%d for %d): endless solari' % (paid, buy))
         rule(h == 'fremen' or paid >= worth / 2, h + ': the contract pays less than half of a caravan')
 
@@ -221,14 +227,14 @@ def main():
     for h in HOUSES:
         c = order_cost(v, h)
         print('  %-15s %27.0f %7.0f %7.0f' % (h, c['spice'], c['supply'], c['sister']))
-        rule(max(c.values()) <= v['war_obey'], h + ': an order costs more than it pays, treason always wins')
+        rule(max(c['spice'] * v['sell_max'] / v['caravan_sell'], c['supply'] * v['sell_max'] / v['caravan_sell'], c['sister']) <= v['war_obey'], h + ': an order costs more than it pays, treason always wins')
 
     print('\nTRIBUTE every %d days (%.0f min)   spice/h   loot of the raid when unpaid: 2 men %d, 5 men %d' % (v['days'], v['days'] * 20, raid(v, 2), raid(v, 5)))
     for h in HOUSES:
         print('  %-15s %6d %16d' % (h, v['tribute'][h], v['tribute'][h] / (v['days'] / 3)))
     rule(raid(v, 5) < 64, 'an unpaid tribute brings more than it costs')
 
-    rule(v['caravan_buy'] > v['caravan_sell'], 'spice bought and sold again brings solari')
+    rule(v['buy_min'] >= v['sell_max'], 'spice bought and sold again brings solari')
     for i, p in v['own_goods']:
         rule(p <= v['goods'].get(i, p), 'House offer dearer than the common one: ' + i)
 
