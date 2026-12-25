@@ -221,9 +221,9 @@
   "dune.skill.bene_gesserit.prana.title": "普拉那-宾度",
   "dune.skill.bene_gesserit.prana.description": "对肌肉的绝对控制。移动速度 +5%。",
   "dune.skill.bene_gesserit.pas_furtif.title": "无声之步",
-  "dune.skill.bene_gesserit.pas_furtif.description": "无节奏地行走。潜行速度 +30%。",
+  "dune.skill.bene_gesserit.pas_furtif.description": "无节奏地行走。潜行速度 +30%。潜行静止3秒：正在逼近的沙虫会失去你的踪迹。",
   "dune.skill.bene_gesserit.reflexes.title": "闪电反射",
-  "dune.skill.bene_gesserit.reflexes.description": "攻击速度 +10%。",
+  "dune.skill.bene_gesserit.reflexes.description": "攻击速度 +10%。连按两次潜行：瞬间侧身闪避。",
   "dune.skill.bene_gesserit.voix.title": "声音",
   "dune.skill.bene_gesserit.voix.description": "解锁“声音”：注视目标，并在聊天中说出 Halt（停下）、Drop（丢下）、Come（过来）、Back（后退）或 Sleep（入睡）。冷却 60 秒。",
   "dune.skill.bene_gesserit.litanie.title": "对抗恐惧的祷词",
@@ -924,5 +924,7 @@
   "dune.smug.truth_trap": "%s：是个圈套。军队正等着这只箱子。",
   "dune.smug.truth_false": "%s：货物是假的。箱子里只有沙子。",
   "dune.smug.contact_false": "沙子！这箱子里全是沙子。我一分钱也不付，你的 %s 索拉里也别想拿回去。",
-  "dune.smug.trap_sprung": "他们早就在等你了！"
+  "dune.smug.trap_sprung": "他们早就在等你了！",
+  "dune.prana.still": "你已与静止合一。",
+  "dune.prana.worm_blind": "沙虫走了：它只找到一片寂静。"
 }

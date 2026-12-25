@@ -221,9 +221,9 @@
   "dune.skill.bene_gesserit.prana.title": "プラーナ・ビンドゥ",
   "dune.skill.bene_gesserit.prana.description": "完全な筋肉制御。移動速度+5%。",
   "dune.skill.bene_gesserit.pas_furtif.title": "無音の歩み",
-  "dune.skill.bene_gesserit.pas_furtif.description": "リズムのない歩行。スニーク速度+30%。",
+  "dune.skill.bene_gesserit.pas_furtif.description": "リズムのない歩行。スニーク速度+30%。3秒間しゃがんで静止すると、迫る砂虫はあなたを見失う。",
   "dune.skill.bene_gesserit.reflexes.title": "電光の反射",
-  "dune.skill.bene_gesserit.reflexes.description": "攻撃速度+10%。",
+  "dune.skill.bene_gesserit.reflexes.description": "攻撃速度+10%。スニークを2回押すと瞬時に身をかわす。",
   "dune.skill.bene_gesserit.voix.title": "ヴォイス",
   "dune.skill.bene_gesserit.voix.description": "ヴォイスを解放する。対象を見据え、チャットで「止まれ」「落とせ」「来い」「下がれ」「眠れ」のいずれかを唱える。クールダウン60秒。",
   "dune.skill.bene_gesserit.litanie.title": "恐怖に抗する連祷",
@@ -924,5 +924,7 @@
   "dune.smug.truth_trap": "%s：罠だ。兵がこの箱を待ち構えている。",
   "dune.smug.truth_false": "%s：積荷は偽物だ。箱の中身は砂だけ。",
   "dune.smug.contact_false": "砂だ！この箱は砂ばかりじゃないか。金は払わん。お前の%sソラリも返らんぞ。",
-  "dune.smug.trap_sprung": "待ち伏せされていた！"
+  "dune.smug.trap_sprung": "待ち伏せされていた！",
+  "dune.prana.still": "あなたは静寂そのものだ。",
+  "dune.prana.worm_blind": "砂虫は通り過ぎた。そこには静寂しかなかった。"
 }

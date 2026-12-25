@@ -221,9 +221,9 @@
   "dune.skill.bene_gesserit.prana.title": "Prana-bindu",
   "dune.skill.bene_gesserit.prana.description": "Controle muscular absoluto. +5% de velocidade de movimento.",
   "dune.skill.bene_gesserit.pas_furtif.title": "Passo Silencioso",
-  "dune.skill.bene_gesserit.pas_furtif.description": "Andar sem ritmo. +30% de velocidade ao agachar.",
+  "dune.skill.bene_gesserit.pas_furtif.description": "Andar sem ritmo. +30% de velocidade ao agachar. Fique agachado sem se mover por 3 s: o verme a caminho perde você.",
   "dune.skill.bene_gesserit.reflexes.title": "Reflexos Relâmpago",
-  "dune.skill.bene_gesserit.reflexes.description": "+10% de velocidade de ataque.",
+  "dune.skill.bene_gesserit.reflexes.description": "+10% de velocidade de ataque. Toque duas vezes em agachar: uma esquiva súbita.",
   "dune.skill.bene_gesserit.voix.title": "A Voz",
   "dune.skill.bene_gesserit.voix.description": "Libera a Voz: olhe para um alvo e diga Parar, Largar, Vir, Recuar ou Dormir no chat. Recarga de 60 s.",
   "dune.skill.bene_gesserit.litanie.title": "Litania Contra o Medo",
@@ -924,5 +924,7 @@
   "dune.smug.truth_trap": "%s: uma armadilha. As tropas esperam esta caixa.",
   "dune.smug.truth_false": "%s: a carga é falsa. A caixa só tem areia.",
   "dune.smug.contact_false": "Areia! A caixa está cheia de areia. Não pago nada, e os seus %s solari ficam onde estão.",
-  "dune.smug.trap_sprung": "Eles estavam esperando por você!"
+  "dune.smug.trap_sprung": "Eles estavam esperando por você!",
+  "dune.prana.still": "Você é quietude.",
+  "dune.prana.worm_blind": "O verme segue adiante: só encontrou quietude."
 }

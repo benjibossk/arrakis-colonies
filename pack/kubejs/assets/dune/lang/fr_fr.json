@@ -221,9 +221,9 @@
   "dune.skill.bene_gesserit.prana.title": "Prana-bindu",
   "dune.skill.bene_gesserit.prana.description": "Contrôle absolu des muscles. +5 % vitesse de déplacement.",
   "dune.skill.bene_gesserit.pas_furtif.title": "Pas silencieux",
-  "dune.skill.bene_gesserit.pas_furtif.description": "Marcher sans rythme. +30 % vitesse accroupi.",
+  "dune.skill.bene_gesserit.pas_furtif.description": "Marcher sans rythme. +30 % vitesse accroupi. Reste accroupi 3 s sans bouger : le ver en approche te perd.",
   "dune.skill.bene_gesserit.reflexes.title": "Réflexes fulgurants",
-  "dune.skill.bene_gesserit.reflexes.description": "+10 % vitesse d'attaque.",
+  "dune.skill.bene_gesserit.reflexes.description": "+10 % vitesse d'attaque. Appuie deux fois sur s'accroupir : un pas de côté soudain.",
   "dune.skill.bene_gesserit.voix.title": "La Voix",
   "dune.skill.bene_gesserit.voix.description": "Débloque la Voix : regarde une cible et dis dans le chat Arrête, Lâche, Viens, Recule ou Dors. Recharge 60 s.",
   "dune.skill.bene_gesserit.litanie.title": "Litanie contre la peur",
@@ -924,5 +924,7 @@
   "dune.smug.truth_trap": "%s : un piège. Les troupes attendent cette caisse.",
   "dune.smug.truth_false": "%s : la cargaison est fausse. La caisse ne contient que du sable.",
   "dune.smug.contact_false": "Du sable ! Cette caisse est pleine de sable. Je ne paie rien, et tes %s solari restent où ils sont.",
-  "dune.smug.trap_sprung": "Ils t'attendaient !"
+  "dune.smug.trap_sprung": "Ils t'attendaient !",
+  "dune.prana.still": "Tu es immobilité.",
+  "dune.prana.worm_blind": "Le ver passe : il n'a trouvé que l'immobilité."
 }

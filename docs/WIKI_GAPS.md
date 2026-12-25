@@ -35,7 +35,7 @@ Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun 
 | Landsraad votes, CHOAM shares | Landsraad, CHOAM | Partial | Players vote an embargo or a sanction; dividends follow the spice fields held | M |
 | Poison and snooper | Poison snooper | Absent | Poisoned food and drink, detector, antidote, contracts, the House banquet | M |
 | Truthsayer | Truthsayer | Done (not yet tested in game) | Some smuggler contracts are traps or false cargo; a Truthsayer (30 solari at the boss, free for the Bene Gesserit) hears which | M |
-| Prana-bindu as actions | Weirding Way | Partial (statistics only) | A sudden sidestep, a stillness that hides from the worm | M |
+| Prana-bindu as actions | Weirding Way | Done (not yet tested in game) | Bene Gesserit school: Reflexes gives a sidestep (sneak twice), Silent Step a stillness that makes a coming worm lose you | M |
 | Playable arena on Giedi Prime | Giedi Prime | Partial | Waves, bets in solari, the drugged gladiator | M |
 
 ## Third batch: the long goals

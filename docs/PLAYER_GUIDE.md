@@ -34,6 +34,11 @@ Either way his camp is broken. If you wait more than three minutes, he takes up 
 ## Smugglers and the Truthsayer
 Some of the smuggler boss's offers are not honest. A trap brings a patrol for certain, and a larger one. A false cargo is sand in a sealed crate: the contact pays nothing and the deposit is gone. Below the offers, **Truthsayer** tells you which is which for 30 solari. The Bene Gesserit hear it for themselves, free. What is heard holds until the next game day.
 
+## Prana-bindu
+Two skills of the Bene Gesserit school (press K, open to everybody) are things you do, not only numbers.
+- **Reflexes**: tap sneak twice for a sudden sidestep, the way you were moving (to your right when standing). Nothing hurts you for the half second it lasts; 4 s before the next.
+- **Silent Step**: sneak without moving for 3 seconds. A worm on its way finds nothing to strike. A humming shield breaks the stillness, and a worm already out of the sand hunts by its own senses.
+
 ## The Emperor's tribute
 The team owes spice at a fixed interval (5 days of play by default). If it is not paid, Sardaukar come for one of you. They leave once they have killed, or after 10 minutes.
 

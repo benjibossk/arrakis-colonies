@@ -221,9 +221,9 @@
   "dune.skill.bene_gesserit.prana.title": "Prana-bindu",
   "dune.skill.bene_gesserit.prana.description": "Control absoluto de los músculos. +5 % de velocidad de movimiento.",
   "dune.skill.bene_gesserit.pas_furtif.title": "Paso silencioso",
-  "dune.skill.bene_gesserit.pas_furtif.description": "Caminar sin ritmo. +30 % de velocidad al agacharse.",
+  "dune.skill.bene_gesserit.pas_furtif.description": "Caminar sin ritmo. +30 % de velocidad al agacharse. Agáchate sin moverte 3 s: el gusano que viene te pierde.",
   "dune.skill.bene_gesserit.reflexes.title": "Reflejos fulgurantes",
-  "dune.skill.bene_gesserit.reflexes.description": "+10 % de velocidad de ataque.",
+  "dune.skill.bene_gesserit.reflexes.description": "+10 % de velocidad de ataque. Pulsa agacharse dos veces: un quiebro repentino.",
   "dune.skill.bene_gesserit.voix.title": "La Voz",
   "dune.skill.bene_gesserit.voix.description": "Desbloquea la Voz: mira a un objetivo y di Alto, Suelta, Ven, Retrocede o Duerme en el chat. Reutilización de 60 s.",
   "dune.skill.bene_gesserit.litanie.title": "Letanía contra el miedo",
@@ -924,5 +924,7 @@
   "dune.smug.truth_trap": "%s: una trampa. Las tropas esperan esta caja.",
   "dune.smug.truth_false": "%s: la carga es falsa. En la caja solo hay arena.",
   "dune.smug.contact_false": "¡Arena! La caja está llena de arena. No pago nada, y tus %s solaris se quedan donde están.",
-  "dune.smug.trap_sprung": "¡Te estaban esperando!"
+  "dune.smug.trap_sprung": "¡Te estaban esperando!",
+  "dune.prana.still": "Eres quietud.",
+  "dune.prana.worm_blind": "El gusano pasa de largo: solo halló quietud."
 }

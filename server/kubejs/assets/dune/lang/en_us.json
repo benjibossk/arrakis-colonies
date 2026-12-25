@@ -221,9 +221,9 @@
   "dune.skill.bene_gesserit.prana.title": "Prana-bindu",
   "dune.skill.bene_gesserit.prana.description": "Absolute muscle control. +5% movement speed.",
   "dune.skill.bene_gesserit.pas_furtif.title": "Silent Step",
-  "dune.skill.bene_gesserit.pas_furtif.description": "Walking without rhythm. +30% sneaking speed.",
+  "dune.skill.bene_gesserit.pas_furtif.description": "Walking without rhythm. +30% sneaking speed. Sneak without moving for 3 s: the worm on its way loses you.",
   "dune.skill.bene_gesserit.reflexes.title": "Lightning Reflexes",
-  "dune.skill.bene_gesserit.reflexes.description": "+10% attack speed.",
+  "dune.skill.bene_gesserit.reflexes.description": "+10% attack speed. Tap sneak twice: a sudden sidestep.",
   "dune.skill.bene_gesserit.voix.title": "The Voice",
   "dune.skill.bene_gesserit.voix.description": "Unlocks the Voice: look at a target and say Halt, Drop, Come, Back or Sleep in chat. 60 s cooldown.",
   "dune.skill.bene_gesserit.litanie.title": "Litany Against Fear",
@@ -924,5 +924,7 @@
   "dune.smug.truth_trap": "%s: a trap. The troops are waiting for this crate.",
   "dune.smug.truth_false": "%s: the cargo is false. The crate holds only sand.",
   "dune.smug.contact_false": "Sand! This crate is full of sand. I pay nothing, and your %s solari stay where they are.",
-  "dune.smug.trap_sprung": "They were waiting for you!"
+  "dune.smug.trap_sprung": "They were waiting for you!",
+  "dune.prana.still": "You are stillness.",
+  "dune.prana.worm_blind": "The worm passes: it found only stillness."
 }

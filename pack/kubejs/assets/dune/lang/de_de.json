@@ -221,9 +221,9 @@
   "dune.skill.bene_gesserit.prana.title": "Prana-Bindu",
   "dune.skill.bene_gesserit.prana.description": "Absolute Muskelkontrolle. +5 % Bewegungstempo.",
   "dune.skill.bene_gesserit.pas_furtif.title": "Lautloser Schritt",
-  "dune.skill.bene_gesserit.pas_furtif.description": "Gehen ohne Rhythmus. +30 % Schleichtempo.",
+  "dune.skill.bene_gesserit.pas_furtif.description": "Gehen ohne Rhythmus. +30 % Schleichtempo. 3 s reglos schleichen: Der nahende Wurm verliert dich.",
   "dune.skill.bene_gesserit.reflexes.title": "Blitzreflexe",
-  "dune.skill.bene_gesserit.reflexes.description": "+10 % Angriffstempo.",
+  "dune.skill.bene_gesserit.reflexes.description": "+10 % Angriffstempo. Zweimal schleichen tippen: ein jäher Ausfallschritt.",
   "dune.skill.bene_gesserit.voix.title": "Die Stimme",
   "dune.skill.bene_gesserit.voix.description": "Schaltet die Stimme frei: Sieh ein Ziel an und sag im Chat Halt, Fallenlassen, Komm, Zurück oder Schlaf. 60 s Abklingzeit.",
   "dune.skill.bene_gesserit.litanie.title": "Litanei gegen die Furcht",
@@ -924,5 +924,7 @@
   "dune.smug.truth_trap": "%s: eine Falle. Die Truppen warten schon auf diese Kiste.",
   "dune.smug.truth_false": "%s: Die Fracht ist falsch. In der Kiste ist nur Sand.",
   "dune.smug.contact_false": "Sand! Diese Kiste ist voller Sand. Ich zahle nichts, und deine %s Solari siehst du nicht wieder.",
-  "dune.smug.trap_sprung": "Sie haben auf dich gewartet!"
+  "dune.smug.trap_sprung": "Sie haben auf dich gewartet!",
+  "dune.prana.still": "Du bist Stille.",
+  "dune.prana.worm_blind": "Der Wurm zieht vorbei: Er fand nur Stille."
 }

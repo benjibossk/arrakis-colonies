@@ -221,9 +221,9 @@
   "dune.skill.bene_gesserit.prana.title": "Prana-bindu",
   "dune.skill.bene_gesserit.prana.description": "Absolutna kontrola mięśni. +5% szybkości ruchu.",
   "dune.skill.bene_gesserit.pas_furtif.title": "Cichy krok",
-  "dune.skill.bene_gesserit.pas_furtif.description": "Chód bez rytmu. +30% szybkości skradania.",
+  "dune.skill.bene_gesserit.pas_furtif.description": "Chód bez rytmu. +30% szybkości skradania. Skradaj się bez ruchu przez 3 s: nadciągający czerw cię gubi.",
   "dune.skill.bene_gesserit.reflexes.title": "Błyskawiczny refleks",
-  "dune.skill.bene_gesserit.reflexes.description": "+10% szybkości ataku.",
+  "dune.skill.bene_gesserit.reflexes.description": "+10% szybkości ataku. Dwa razy naciśnij skradanie: nagły unik.",
   "dune.skill.bene_gesserit.voix.title": "Głos",
   "dune.skill.bene_gesserit.voix.description": "Odblokowuje Głos: spójrz na cel i wpisz na czacie Halt, Drop, Come, Back lub Sleep. Odnowienie: 60 s.",
   "dune.skill.bene_gesserit.litanie.title": "Litania przeciwko strachowi",
@@ -924,5 +924,7 @@
   "dune.smug.truth_trap": "%s: pułapka. Żołnierze czekają na tę skrzynię.",
   "dune.smug.truth_false": "%s: ładunek jest fałszywy. W skrzyni jest tylko piasek.",
   "dune.smug.contact_false": "Piasek! Skrzynia jest pełna piasku. Nic nie płacę, a twoje %s solarów przepada.",
-  "dune.smug.trap_sprung": "Czekali na ciebie!"
+  "dune.smug.trap_sprung": "Czekali na ciebie!",
+  "dune.prana.still": "Jesteś bezruchem.",
+  "dune.prana.worm_blind": "Czerw mija cię: znalazł tylko bezruch."
 }

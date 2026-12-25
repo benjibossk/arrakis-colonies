@@ -221,9 +221,9 @@
   "dune.skill.bene_gesserit.prana.title": "Prana-bindu",
   "dune.skill.bene_gesserit.prana.description": "Controllo assoluto dei muscoli. +5% velocità di movimento.",
   "dune.skill.bene_gesserit.pas_furtif.title": "Passo silenzioso",
-  "dune.skill.bene_gesserit.pas_furtif.description": "Camminare senza ritmo. +30% velocità furtiva.",
+  "dune.skill.bene_gesserit.pas_furtif.description": "Camminare senza ritmo. +30% velocità furtiva. Resta accovacciato immobile 3 s: il verme in arrivo ti perde.",
   "dune.skill.bene_gesserit.reflexes.title": "Riflessi fulminei",
-  "dune.skill.bene_gesserit.reflexes.description": "+10% velocità d'attacco.",
+  "dune.skill.bene_gesserit.reflexes.description": "+10% velocità d'attacco. Premi due volte accovacciati: uno scarto improvviso.",
   "dune.skill.bene_gesserit.voix.title": "La Voce",
   "dune.skill.bene_gesserit.voix.description": "Sblocca la Voce: guarda un bersaglio e scrivi in chat Fermo, Lascia, Vieni, Indietro o Dormi. Ricarica 60 s.",
   "dune.skill.bene_gesserit.litanie.title": "Litania contro la paura",
@@ -924,5 +924,7 @@
   "dune.smug.truth_trap": "%s: una trappola. Le truppe aspettano questa cassa.",
   "dune.smug.truth_false": "%s: il carico è falso. La cassa contiene solo sabbia.",
   "dune.smug.contact_false": "Sabbia! La cassa è piena di sabbia. Non pago nulla, e i tuoi %s solari restano dove sono.",
-  "dune.smug.trap_sprung": "Ti stavano aspettando!"
+  "dune.smug.trap_sprung": "Ti stavano aspettando!",
+  "dune.prana.still": "Sei immobilità.",
+  "dune.prana.worm_blind": "Il verme passa oltre: ha trovato solo immobilità."
 }

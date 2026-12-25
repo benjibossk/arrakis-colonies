@@ -63,6 +63,7 @@ function callWorm(player, dist) {
     let p = server.players.find(q => String(q.uuid) == k)
     if (!p || !p.isAlive() || p.isCreative() || p.isSpectator() || String(p.level.dimension) != dim) { delete wormPending[k]; return }
     if (!overSand(p)) { delete wormPending[k]; p.tell(TR('surv.worm_lost').color('green')); return }
+    if (pranaStill(p)) { delete wormPending[k]; p.tell(TR('prana.worm_blind').color('green')); return }
     let a = Math.random() * Math.PI * 2
     let x = Math.floor(p.x + Math.cos(a) * dist), z = Math.floor(p.z + Math.sin(a) * dist)
     server.runCommandSilent(`execute in ${dim} run summon ${WORM} ${x} ${Math.floor(p.y) - 4} ${z}`)

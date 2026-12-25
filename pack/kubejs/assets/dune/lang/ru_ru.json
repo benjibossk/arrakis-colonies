@@ -221,9 +221,9 @@
   "dune.skill.bene_gesserit.prana.title": "Прана-бинду",
   "dune.skill.bene_gesserit.prana.description": "Абсолютный контроль над мышцами. +5% к скорости движения.",
   "dune.skill.bene_gesserit.pas_furtif.title": "Бесшумный шаг",
-  "dune.skill.bene_gesserit.pas_furtif.description": "Ходьба без ритма. +30% к скорости при подкрадывании.",
+  "dune.skill.bene_gesserit.pas_furtif.description": "Ходьба без ритма. +30% к скорости при подкрадывании. Замрите пригнувшись на 3 с: идущий червь вас потеряет.",
   "dune.skill.bene_gesserit.reflexes.title": "Молниеносные рефлексы",
-  "dune.skill.bene_gesserit.reflexes.description": "+10% к скорости атаки.",
+  "dune.skill.bene_gesserit.reflexes.description": "+10% к скорости атаки. Дважды нажмите «красться»: внезапный уход в сторону.",
   "dune.skill.bene_gesserit.voix.title": "Голос",
   "dune.skill.bene_gesserit.voix.description": "Открывает Голос: посмотрите на цель и скажите в чате «Стой», «Брось», «Иди ко мне», «Назад» или «Спи». Перезарядка 60 с.",
   "dune.skill.bene_gesserit.litanie.title": "Литания против страха",
@@ -924,5 +924,7 @@
   "dune.smug.truth_trap": "%s: ловушка. Солдаты ждут этот ящик.",
   "dune.smug.truth_false": "%s: груз поддельный. В ящике только песок.",
   "dune.smug.contact_false": "Песок! Ящик набит песком. Я не заплачу ничего, и ваши %s соляри не вернутся.",
-  "dune.smug.trap_sprung": "Вас ждали!"
+  "dune.smug.trap_sprung": "Вас ждали!",
+  "dune.prana.still": "Вы — сама неподвижность.",
+  "dune.prana.worm_blind": "Червь прошёл мимо: он нашёл лишь неподвижность."
 }

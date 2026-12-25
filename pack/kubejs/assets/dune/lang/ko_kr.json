@@ -221,9 +221,9 @@
   "dune.skill.bene_gesserit.prana.title": "프라나 빈두",
   "dune.skill.bene_gesserit.prana.description": "완전한 근육 통제. 이동 속도 +5%.",
   "dune.skill.bene_gesserit.pas_furtif.title": "소리 없는 걸음",
-  "dune.skill.bene_gesserit.pas_furtif.description": "리듬 없이 걷기. 웅크려 걷는 속도 +30%.",
+  "dune.skill.bene_gesserit.pas_furtif.description": "리듬 없이 걷기. 웅크려 걷는 속도 +30%. 3초 동안 웅크린 채 멈추면 다가오던 모래벌레가 너를 놓친다.",
   "dune.skill.bene_gesserit.reflexes.title": "번개 같은 반사신경",
-  "dune.skill.bene_gesserit.reflexes.description": "공격 속도 +10%.",
+  "dune.skill.bene_gesserit.reflexes.description": "공격 속도 +10%. 웅크리기를 두 번 누르면 순식간에 옆으로 피한다.",
   "dune.skill.bene_gesserit.voix.title": "목소리",
   "dune.skill.bene_gesserit.voix.description": "목소리를 해금합니다: 대상을 바라보고 채팅에 멈춰, 내려놔, 와, 물러서, 잠들어 중 하나를 말하십시오. 재사용 대기 60초.",
   "dune.skill.bene_gesserit.litanie.title": "공포에 대한 기도문",
@@ -924,5 +924,7 @@
   "dune.smug.truth_trap": "%s: 함정이다. 병사들이 이 상자를 기다리고 있다.",
   "dune.smug.truth_false": "%s: 화물이 가짜다. 상자 안에는 모래뿐이다.",
   "dune.smug.contact_false": "모래잖아! 상자에 모래만 가득해. 돈은 못 주고, 네 %s 솔라리도 돌려줄 수 없어.",
-  "dune.smug.trap_sprung": "그들이 너를 기다리고 있었다!"
+  "dune.smug.trap_sprung": "그들이 너를 기다리고 있었다!",
+  "dune.prana.still": "너는 고요 그 자체다.",
+  "dune.prana.worm_blind": "모래벌레가 지나간다. 고요밖에 찾지 못했다."
 }
