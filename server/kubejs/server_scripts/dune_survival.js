@@ -345,10 +345,11 @@ function glideWorm(st, p) {
     if (typeof y == 'number' && (top === undefined || y > top)) top = y
   }
   if (top === undefined) top = st.sand ? st.sand[1] : h.y
+  const cruise = st.cruise || WORM_CRUISE   // the young worm of dune_agony.js is slower
   const climb = Math.max(-0.5, Math.min(0.8, (top + WORM_HEAD_ABOVE - h.y) * 0.12))
   st.chain.stage = 1
   st.chain.applyAcceleration(new WormVec(
-    (dx / d * WORM_CRUISE - vx) * 0.25, (climb - vy) * 0.5 + 0.06, (dz / d * WORM_CRUISE - vz) * 0.25))
+    (dx / d * cruise - vx) * 0.25, (climb - vy) * 0.5 + 0.06, (dz / d * cruise - vz) * 0.25))
 }
 
 // The rider lets go up in the air or deep under the sand: bring them to the surface unhurt (back to

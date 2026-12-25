@@ -15806,7 +15806,7 @@ hash = "58a5a0c518ba0cada25c5de8548999a26fb6a2ca180a59653b2e529ea4dd6db5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_agony.js"
-hash = "f8f53f26865abaa9faff1f0eeb8810b840267fb6a6c35b8c998ad48f30526360"
+hash = "64394948f476112d32a3a5ea59327366f9c0b29404e7015127cb654f12377ddc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_arena.js"
@@ -15822,7 +15822,7 @@ hash = "24df5edf96748f17c78f0e0b321d8595eaf0e01789d7c3d2206f0ec87316cd74"
 
 [[files]]
 file = "kubejs/server_scripts/dune_atomics.js"
-hash = "ff425a2fde144f6f87aa2d1d88d01360b6f219ee7eb094550625a0204363e1f0"
+hash = "bec9ad75adedd230d076a5eff3a09143b84962b6dd5039758068157465de4e59"
 
 [[files]]
 file = "kubejs/server_scripts/dune_banquet.js"
@@ -15994,7 +15994,7 @@ hash = "5bc470b5791ffbb5aa1acf097d5d0a3f013b269685b161c355daceb084ce1457"
 
 [[files]]
 file = "kubejs/server_scripts/dune_survival.js"
-hash = "3fa4d860eb33dd34ad4817fa4220f8c9508e9db67fef2212c033469a79c9a206"
+hash = "5d8a57476430e7e0c9d0c10786c861cb605e98a2a1462aa69cf04fa64da522b0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_team.js"

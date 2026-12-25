@@ -60,6 +60,23 @@ ItemEvents.rightClicked('dune:maker_hook', e => {
   e.cancel()
 })
 
+// A worm left to itself dives 26 blocks under the sand, out of reach of the hook: until it is ridden, the young one
+// circles its caller at the surface (glideWorm of dune_survival.js).
+const AGONY_CIRCLE = 13
+function agonyCircle(s, id, y) {
+  if (wormRiders[id]) { y.glide = null; return }
+  const p = s.getPlayer(UUIDj.fromString(id))
+  if (!p || String(p.level.dimension) != 'dune:arrakis') return
+  if (!y.chain) y.chain = p.level.getEntities().find(en => en.tags.contains(y.tag) ? true : false)
+  if (!y.chain || !y.chain.isAlive() || y.chain.segments.size() == 0) return
+  const head = y.chain.segments.get(y.chain.segments.size() - 1)
+  if (!y.glide) y.glide = { chain: y.chain, lure: { x: p.x, z: p.z }, cruise: 0.45 }
+  const a = Math.atan2(head.z - p.z, head.x - p.x) + 0.6
+  y.glide.lure.x = p.x + Math.cos(a) * AGONY_CIRCLE
+  y.glide.lure.z = p.z + Math.sin(a) * AGONY_CIRCLE
+  glideWorm(y.glide, { vehicle: head, level: p.level })
+}
+
 function agonyTaken(p, st) {
   delete wormRiders[String(p.uuid)]
   p.stopRiding()
@@ -74,6 +91,7 @@ function agonyTaken(p, st) {
 }
 ServerEvents.tick(e => {
   const s = e.server
+  if (s.tickCount % 2 == 0) Object.keys(agonyYoung).forEach(id => agonyCircle(s, id, agonyYoung[id]))
   if (s.tickCount % 10 == 0) {
     Object.keys(wormRiders).forEach(id => {
       let st = wormRiders[id], p = s.getPlayer(UUIDj.fromString(id))
@@ -99,6 +117,7 @@ BlockEvents.rightClicked('minecraft:water_cauldron', e => {
   e.item.shrink(1)
   e.block.set('minecraft:cauldron')
   p.give(Item.of('dune:water_of_life'))
+  p.addItemCooldown('dune:water_of_life', 40)   // the client uses the hand again on the same click: it would be drunk at once
   p.tell(TR('agony.drowned').color('light_purple'))
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.generic.splash', 'player', 1, 0.6)
   e.cancel()
