@@ -15382,19 +15382,19 @@ hash = "6c9e75d03224688f86ea5f37517d58b5397a6077731aca9fd5e90a45e54ff2dd"
 
 [[files]]
 file = "kubejs/data/minecolonies/citizennames/contrebande.json"
-hash = "7dbd81b9007e94744a628a990d6a542c0ef7af734bafff265d70e5e897920d42"
+hash = "c623f9fd242610f980ef95e653b9353bf18a5ab0055b8892e59f6e46d60e4c99"
 
 [[files]]
 file = "kubejs/data/minecolonies/citizennames/corrino.json"
-hash = "504b5390be9221c237fc8a6ffba5a0f3dd8719b1fc572a75c6f2bc17a63a8563"
+hash = "a76746b85355dce69c076eeea8e2360fe29c5bb0b6b6e26585a9a24885f57016"
 
 [[files]]
 file = "kubejs/data/minecolonies/citizennames/fremen.json"
-hash = "650438a6828c68ac8e297010b915fe38f43355a9cee1abc569c4207a5d8ea753"
+hash = "1cacd6adac8b9f371206da79015555644f9efc709a98c5f0271110a43d60a0c0"
 
 [[files]]
 file = "kubejs/data/minecolonies/citizennames/harkonnen.json"
-hash = "b8aa0672d6bc995c34e608ea90f813a3815d65bc1e18c61fa39c57491c8dbdca"
+hash = "eaf8df429018adc344ee396f16d508a531003af8f291f0a0fde87c2f9419a33b"
 
 [[files]]
 file = "kubejs/data/minecolonies/damage_type/dune.duel.champ_atreides.json"
