@@ -59,7 +59,7 @@ BlockEvents.rightClicked('dune:windtrap', e => {
     hydrate(p, night ? 8 : 4)
   } else return
   p.persistentData.putLong('dune_windtrap', now)
-  soundAt(p.level, e.block.x + 0.5, e.block.y + 0.5, e.block.z + 0.5, 'minecraft:item.bottle.fill', 'blocks', 1, 1)
+  soundAt(p.level, e.block.x + 0.5, e.block.y + 0.5, e.block.z + 0.5, 'minecraft:item.bottle.fill', 'block', 1, 1)
   p.setStatusMessage(TR(night ? 'surv.windtrap_night' : 'surv.windtrap_day').color('aqua'))
   e.cancel()
 })
@@ -76,7 +76,7 @@ BlockEvents.rightClicked('dune:stilltent', e => {
   hydrate(p, 6)
   p.potionEffects.add('minecraft:regeneration', 200, 0, false, false)
   p.persistentData.putLong('dune_stilltent', now)
-  soundAt(p.level, e.block.x + 0.5, e.block.y + 0.5, e.block.z + 0.5, 'minecraft:item.armor.equip_leather', 'blocks', 1, 0.7)
+  soundAt(p.level, e.block.x + 0.5, e.block.y + 0.5, e.block.z + 0.5, 'minecraft:item.armor.equip_leather', 'block', 1, 0.7)
   p.setStatusMessage(TR('surv.stilltent_rest').color('aqua'))
   e.cancel()
 })
@@ -192,7 +192,7 @@ ServerEvents.tick(e => {
       p.potionEffects.add('minecraft:slowness', 30, 2, false, false)
       if (!p.isCrouching()) p.potionEffects.add('minecraft:mining_fatigue', 30, 0, false, false)
     } else if (id == 'dune:drum_sand' && !p.isCrouching()) {
-      soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.note_block.basedrum', 'blocks', 2, 0.5)
+      soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.note_block.basedrum', 'block', 2, 0.5)
       let k = String(p.uuid)
       if (!wormPending[k] && !awaitingOath(p) && (!drumCd[k] || t - drumCd[k] > 1200)) {
         drumCd[k] = t

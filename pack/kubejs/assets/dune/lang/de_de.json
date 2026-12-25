@@ -1596,6 +1596,7 @@
   "dune.lead.button.carry": "Botschaft bringen",
   "dune.lead.button.watch": "Spitzel bezahlen",
   "dune.lead.button.chronicle": "Chronik",
+  "dune.lead.button.list": "Anführer",
   "dune.lead.mentat.title": "Was die Anführer treiben:",
   "dune.lead.mentat.author": "Meine Berechnung: Dahinter steckt %s.",
   "dune.lead.now.factory": "Bestellung von %1$s: %2$s/%3$s %4$s, Tage übrig: %5$s.",

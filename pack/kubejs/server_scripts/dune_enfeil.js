@@ -430,7 +430,7 @@ function enfBeachDown(s, run) {
   ENF_BEACH.forEach(g => {
     enfFill(s, run.f, g[0] - 2, 8, g[1] + 74, g[0] + 2, 10, g[1] + 80, 'air')
     const a = enfAt(run.f, g[0], 8, g[1] + 76)
-    soundAt(s.getLevel(ENF_DIM), a[0], a[1], a[2], 'minecraft:block.piston.contract', 'blocks', 3, 0.5)
+    soundAt(s.getLevel(ENF_DIM), a[0], a[1], a[2], 'minecraft:block.piston.contract', 'block', 3, 0.5)
   })
 }
 
@@ -518,11 +518,11 @@ function enfPierce(s, run, p, i) {
   d.by = d.by || {}
   d.by[dvId(p)] = i
   p.setStatusMessage(TR('enfeil.pierce', Math.min(100, Math.round(d.done[i] / 1.6))).color('aqua'))
-  if (run.t % 8 < 4) soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.grindstone.use', 'blocks', 1.5, 0.6)
+  if (run.t % 8 < 4) soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.grindstone.use', 'block', 1.5, 0.6)
   if (d.done[i] < 160) return
   const q = ENF_PIERCERS[i], a = enfAt(run.f, q[0], 9, q[1])
   enfFill(s, run.f, q[0], 8, q[1], q[0], 9, q[1], 'air')
-  soundAt(p.level, a[0], a[1], a[2], 'minecraft:block.beacon.deactivate', 'blocks', 4, 0.5)
+  soundAt(p.level, a[0], a[1], a[2], 'minecraft:block.beacon.deactivate', 'block', 4, 0.5)
   const done = d.done.filter(v => v >= 160).length
   enfSay(s, run, TR('enfeil.pierced', done).color('aqua'))
   if (done == 3) { enfStep(s, run, 5); return }
@@ -574,7 +574,7 @@ function enfCarry(s, run, level) {
   enfBar(s, run, 0.8 + d.arm / 800)
   if (d.arm % 20 == 0) {
     q.setStatusMessage(TR('enfeil.arm', 8 - Math.floor(d.arm / 20)).color('gold'))
-    soundAt(level, q.x, q.y, q.z, 'minecraft:block.beacon.ambient', 'blocks', 2, 0.6 + d.arm / 160)
+    soundAt(level, q.x, q.y, q.z, 'minecraft:block.beacon.ambient', 'block', 2, 0.6 + d.arm / 160)
   }
   if (d.arm < 160) return
   enfDrop(s, run, q)
@@ -588,7 +588,7 @@ function enfFall(s, run, level) {
   enfBar(s, run, left / 400)
   if (left > 0) {
     if (left % 20 == 0 && (left % 100 == 0 || left <= 100)) enfHere(s, run).forEach(q => q.setStatusMessage(TR('enfeil.count', left / 20).color('red')))
-    if (left % 20 == 0) { let a = enfAt(run.f, 36, 8, 36); soundAt(level, a[0], a[1], a[2], 'minecraft:block.beacon.power_select', 'blocks', 6, 1.6 - left / 400) }
+    if (left % 20 == 0) { let a = enfAt(run.f, 36, 8, 36); soundAt(level, a[0], a[1], a[2], 'minecraft:block.beacon.power_select', 'block', 6, 1.6 - left / 400) }
     return
   }
   if (left == 0) {
@@ -728,7 +728,7 @@ function enfTick(s, run) {
     for (let i = 1; i <= 3; i++) if (run.t == Math.round(long * i / 4)) enfSay(s, run, TR('enfeil.brief.' + i).color('yellow'))
     if (run.t < long) return
     enfFill(s, run.f, 28, 10, 138, 40, 12, 138, 'air replace minecraft:polished_deepslate')
-    soundAt(level, enfAt(run.f, 35, 10, 138)[0], run.f.y + 10, enfAt(run.f, 35, 10, 138)[2], 'minecraft:block.piston.extend', 'blocks', 4, 0.5)
+    soundAt(level, enfAt(run.f, 35, 10, 138)[0], run.f.y + 10, enfAt(run.f, 35, 10, 138)[2], 'minecraft:block.piston.extend', 'block', 4, 0.5)
     enfStep(s, run, run.first)
     return
   }

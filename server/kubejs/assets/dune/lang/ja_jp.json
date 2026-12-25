@@ -1596,6 +1596,7 @@
   "dune.lead.button.carry": "書状を届ける",
   "dune.lead.button.watch": "密偵を雇う",
   "dune.lead.button.chronicle": "年代記",
+  "dune.lead.button.list": "指導者",
   "dune.lead.mentat.title": "指導者たちの動き:",
   "dune.lead.mentat.author": "推算では、黒幕は%sです。",
   "dune.lead.now.factory": "%1$sの注文: %4$s %2$s/%3$s、残り%5$s日。",

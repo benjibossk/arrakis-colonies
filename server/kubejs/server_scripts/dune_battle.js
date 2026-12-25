@@ -277,7 +277,7 @@ function battleCharges(s) {
     let need = job.kind == 'plant' ? BATTLE_PLANT : BATTLE_DEFUSE
     job.t++
     s.runCommandSilent(`title ${p.username} actionbar ${TJ('battle.' + job.kind, 'gold', String(Math.max(0, need - job.t)))}`)
-    soundAt(frontLevel(s), job.x, job.y, job.z, 'minecraft:block.note_block.hat', 'blocks', 2, 1.5)
+    soundAt(frontLevel(s), job.x, job.y, job.z, 'minecraft:block.note_block.hat', 'block', 2, 1.5)
     if (job.t < need) return
     delete battleMem.jobs[id]
     if (job.kind == 'plant') {
@@ -1094,7 +1094,7 @@ function battleFire(s, p, key) {
   if ((b.stock.powder || 0) < 1) { p.tell(TR('battle.no_powder').color('red')); return }
   b.stock.powder--
   battleMem.last[key] = battleMem.clock
-  soundAt(frontLevel(s), gun.x, gun.y, gun.z, 'minecraft:entity.generic.explode', 'blocks', 3, 1.4)
+  soundAt(frontLevel(s), gun.x, gun.y, gun.z, 'minecraft:entity.generic.explode', 'block', 3, 1.4)
   battleShell(s, { x: aim.x, z: aim.z }, frontId(p))
 }
 BlockEvents.rightClicked(e => {

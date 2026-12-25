@@ -55,14 +55,18 @@ public final class UiClient {
         bus.addListener((PlayerInteractEvent.RightClickItem event) -> touched(event));
         bus.addListener((ScreenEvent.Closing event) -> {
             if (event.getScreen() instanceof ChatScreen) { // a command typed by the player
-                Messages.touch();
+                Messages.talk();
             }
         });
     }
 
     private static void touched(PlayerInteractEvent event) {
         if (event.getLevel().isClientSide) {
-            Messages.touch();
+            if (event instanceof PlayerInteractEvent.EntityInteract) {
+                Messages.talk();
+            } else {
+                Messages.touch();
+            }
         }
     }
 

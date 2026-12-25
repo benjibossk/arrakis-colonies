@@ -132,7 +132,7 @@ final class TalkScreen extends Screen {
         onClose();
         if (i < entry.answers().size()) {
             Messages.answered(entry);
-            Messages.touch(); // the next window follows this one
+            Messages.talk(); // the next window follows this one
             handleComponentClicked(entry.answers().get(i).style());
         }
     }

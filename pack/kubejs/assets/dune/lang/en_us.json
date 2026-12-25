@@ -1596,6 +1596,7 @@
   "dune.lead.button.carry": "Carry the message",
   "dune.lead.button.watch": "Pay an informer",
   "dune.lead.button.chronicle": "Chronicle",
+  "dune.lead.button.list": "Leaders",
   "dune.lead.mentat.title": "What the leaders are doing:",
   "dune.lead.mentat.author": "My reckoning: the hand behind it is %s.",
   "dune.lead.now.factory": "Order of %1$s: %2$s/%3$s %4$s, days left: %5$s.",
