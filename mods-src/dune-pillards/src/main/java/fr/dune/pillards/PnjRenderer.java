@@ -130,7 +130,8 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
                 String maison = marque(e);
                 boolean harko = maison != null ? maison.startsWith("dune:harkonnen/")
                     : BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().contains("barbarian");
-                var fusil = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("dune", harko ? "fusil_harkonnen" : "fusil_lasgun"));
+                var fusil = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("dune", harko ? "fusil_harkonnen"
+                    : maison != null && maison.startsWith("dune:synoche/") ? "fusil_synoche" : "fusil_lasgun"));
                 e.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(fusil));
             }
             poseAvant = m.rightArmPose;

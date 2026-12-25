@@ -10,8 +10,11 @@ const DV_PLANETS = {
   kaitain: { dim: 'dune:kaitain', x: 0, z: 0, solari: 80, spice: 32, ships: ['corrino:1:-1', 'guild:1:1', 'cargo_yard:-1:-1', 'cargo_yard:-1:1'] },
   // nobody's home: worlds to visit, the dearest of the Guild's fares
   salusa: { dim: 'dune:salusa_secundus', x: 0, z: 0, solari: 100, spice: 40, ships: ['corrino:1:-1', 'guild:1:1', 'cargo_yard:-1:1'] },
-  wallach: { dim: 'dune:wallach_ix', x: 0, z: 0, solari: 100, spice: 40, ships: ['guild:1:1', 'cargo_yard:-1:-1'] }
+  wallach: { dim: 'dune:wallach_ix', x: 0, z: 0, solari: 100, spice: 40, ships: ['guild:1:1', 'cargo_yard:-1:-1'] },
+  // the world of House Synoche: closed until the Fremen have won their war (dune_enfeil.js)
+  enfeil: { dim: 'dune:enfeil', x: 0, z: 0, solari: 100, spice: 40, ships: ['guild:1:1'], needs: 'dune_war_won_fremen' }
 }
+const dvShut = (server, key) => !!DV_PLANETS[key].needs && !(server.persistentData.getInt(DV_PLANETS[key].needs) > 0)
 const DV_SHIP_SIZE = { harkonnen: [21, 23], atreides: [21, 23], corrino: [17, 21], smugglers: [16, 22], guild: [17, 23], cargo_yard: [20, 18] } // [x, z] of the templates, printed by tools/gen_ships.py
 const DV_MONEY = { solari: 'dune:solari', spice: 'dunemm:spice' }
 
@@ -315,6 +318,7 @@ function dvRefusal(server, p, key, cur) {
   if (dvInCombat(server, p)) return TR('voyage.combat')
   if (p.isPassenger()) return TR('voyage.riding')
   if (key !== 'arrakis' && !dvTravelOpen(p)) return TR('voyage.locked', DV_VOUCH)
+  if (dvShut(server, key)) return TR('enfeil.locked')
   if (!dvCanPay(p, key, cur)) return TR('voyage.funds', DV_PLANETS[key][cur], TR('voyage.money.' + cur))
   return null
 }
@@ -340,6 +344,7 @@ function dvMenu(server, p) {
   const open = dvTravelOpen(p)
   if (!open) p.tell(TR('voyage.locked', DV_VOUCH).color('gray'))
   Object.keys(DV_PLANETS).filter(k => k !== here && (open || k === 'arrakis')).forEach(k => {
+    if (dvShut(server, k)) { p.tell(TR('enfeil.locked').color('dark_gray')); return }
     const P = DV_PLANETS[k]
     dvTellraw(server, p, [Object.assign(TO('voyage.dest.' + k), { color: 'yellow' }), '  ',
       dvButton('voyage.menu.pay_solari', 'green', `/dune_voyage board ${k} solari`, P.solari), '  ',
@@ -557,7 +562,7 @@ ServerEvents.tick(e => {
   // a planet gets its spaceport the first time anybody is there, however they arrived
   if (t % 200 === 0) server.players.forEach(p => {
     const key = dvKeyOfDim(p.level.dimension)
-    if (key && !dvStored(server, key) && !dvFailed[key] && !dvPort(server, key)) dvFailed[key] = true
+    if (key && !dvShut(server, key) && !dvStored(server, key) && !dvFailed[key] && !dvPort(server, key)) dvFailed[key] = true
     const port = key ? dvStored(server, key) : null
     if (port && dvTerminalDist(p, port) < 48) dvStaff(server, key, port)
   })

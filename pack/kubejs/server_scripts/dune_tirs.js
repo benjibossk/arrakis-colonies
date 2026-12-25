@@ -7,6 +7,7 @@ const FUSILS = {
   'dune:fusil_harkonnen': { degats: 1.8, recharge: 12, munition: 'minecraft:iron_nugget' },
   'dune:fusil_pistolet_harkonnen': { degats: 1.4, recharge: 8, munition: 'minecraft:iron_nugget' },
   'dune:fusil_maula': { degats: 1.3, recharge: 8, munition: 'minecraft:iron_nugget' },
+  'dune:fusil_synoche': { degats: 1.8, recharge: 12, munition: 'minecraft:iron_nugget' },
   'dune:fusil_lasgun': { degats: 3, recharge: 40, munition: 'minecraft:redstone' }
 }
 

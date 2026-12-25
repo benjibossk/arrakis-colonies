@@ -16,7 +16,8 @@ const PILLARDS_MAISONS = {
   atreides: { dossier: 'atreides', metier: 'knight', lame: 'dune:lame_atreides', nom: 'entity.dune.pillard_atreides' },
   fremen: { dossier: 'fremen', metier: 'knight', lame: 'dune:lame_crys', nom: 'entity.dune.pillard_fremen' },
   smugglers: { dossier: 'contrebande', metier: 'citizen', lame: 'dune:lame_contrebande', nom: 'entity.dune.pillard_smugglers' },
-  corrino: { dossier: 'corrino', metier: 'guardsardaukar', lame: 'dune:lame_sardaukar', nom: 'entity.dune.pillard_corrino' }
+  corrino: { dossier: 'corrino', metier: 'guardsardaukar', lame: 'dune:lame_sardaukar', nom: 'entity.dune.pillard_corrino' },
+  synoche: { dossier: 'synoche', metier: 'knight', lame: 'dune:lame_synoche', nom: 'entity.dune.pillard_synoche' }
 }
 let pillardsTick = 0
 

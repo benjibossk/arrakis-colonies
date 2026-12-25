@@ -23,6 +23,7 @@ StartupEvents.registry('item', e => {
     lame_harkonnen: ['Harkonnen Dirk', 'iron', 3, -2.1, 700],
     lame_sardaukar: ['Sardaukar Blade', 'diamond', 4, -2.4, 1200],
     lame_atreides: ['Atreides Saber', 'iron', 4, -2.3, 800],
+    lame_synoche: ['Synoche Saber', 'iron', 4, -2.3, 800],
     lame_kindjal: ['Kindjal', 'iron', 2, -1.8, 500],
     lame_crys: ['Crysknife', 'diamond', 3, -1.7, 1500],
     lame_contrebande: ['Smuggler Cutlass', 'iron', 3, -2.4, 450],
@@ -34,6 +35,8 @@ StartupEvents.registry('item', e => {
   })
   e.create('dune:fusil_maula').displayName('Maula Pistol').maxStackSize(1)
   e.create('dune:fusil_lasgun').displayName('Lasgun').maxStackSize(1)
+  e.create('dune:fusil_synoche').displayName('Synoche Rifle').maxStackSize(1)
+  e.create('dune:stone_burner').displayName('Stone Burner').maxStackSize(1)
   e.create('dune:fusil_harkonnen').displayName('Harkonnen Dart Rifle').maxStackSize(1)
   e.create('dune:fusil_pistolet_harkonnen').displayName('Harkonnen Dart Pistol').maxStackSize(1)
   e.create('dune:hunter_seeker').displayName('Hunter-Seeker').maxStackSize(16)

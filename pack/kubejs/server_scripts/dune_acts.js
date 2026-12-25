@@ -462,7 +462,10 @@ const ACT_TALK = {
     sietchSays(p, 'atreides_officer', TR('act.feyd.challenge'))
     dvTellraw(s, p, [dvButton('act.feyd.accept', 'red', '/dune_act feyd')])
   },
-  fremen_naib: (s, p, h) => { if (h == 'fremen' && actOpen(p)) sietchSays(p, 'fremen_naib', TR('act.naib.last')) },
+  fremen_naib: (s, p, h) => {
+    enfOffer(s, p)   // dune_enfeil.js
+    if (h == 'fremen' && actOpen(p)) sietchSays(p, 'fremen_naib', TR('act.naib.last'))
+  },
   guild_agent: (s, p, h) => actCargoPay(s, p)
 }
 ItemEvents.entityInteracted(e => {
