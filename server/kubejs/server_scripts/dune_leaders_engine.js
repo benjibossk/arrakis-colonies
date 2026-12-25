@@ -76,7 +76,7 @@ function leadLog(st, what, h, target, extra) {
 function leadMood(table, h, k, n) { table[h][k] = leadClamp((table[h][k] || 0) + n, -100, 100) }
 // Players of House `by` did something to the leader of House h
 function leadNote(st, what, h, by) {
-  if (!leadOn(st) || h == by || !by) return
+  if (!leadOn(st) || (h == by && what != 'delivered') || !by) return // a House only remembers its own deliveries
   leadMood(st.lead.favour, h, by, LEAD_DEEDS[what])
   st.lead.memory[h].unshift([what, by, st.day])
   if (st.lead.memory[h].length > 6) st.lead.memory[h].pop()
@@ -396,14 +396,17 @@ function leadGive(st, mine, count) {
   let take = Math.min(count, e.need - e.got)
   let pay = Math.floor((e.got + take) * e.unit + 1e-9) - Math.floor(e.got * e.unit + 1e-9)
   e.got += take
+  if (e.got >= e.need) leadNote(st, 'delivered', mine, mine)
   return { take: take, pay: pay, full: e.got >= e.need }
 }
 
-// A gift lifts the embargo on the House, announced or running. Returns the House that had decreed it, or ''
+// The embargo on the House, running or announced
+const leadEmbargoBy = (st, mine) => !leadOn(st) ? null :
+  leadFind(st.lead.effects, 'embargo', x => x.target == mine) || leadFind(st.lead.plans, 'embargo', x => x.target == mine)
+
+// A gift lifts it. Returns the House that had decreed it, or ''
 function leadGift(st, mine) {
-  if (!leadOn(st)) return ''
-  const fit = x => x.target == mine
-  const found = leadFind(st.lead.effects, 'embargo', fit) || leadFind(st.lead.plans, 'embargo', fit)
+  const found = leadEmbargoBy(st, mine)
   if (!found) return ''
   st.lead.effects = st.lead.effects.filter(x => x != found)
   st.lead.plans = st.lead.plans.filter(x => x != found)
@@ -433,6 +436,7 @@ function leadWatch(st, mine) {
   leadResult(st, p.h, 'betrayal', false)
   leadMood(st.lead.mood, mine, p.h, -20)
   leadNote(st, 'watch', p.h, mine)
+  leadLog(st, 'stopped.betrayal', p.h, mine, '')
   return p.h
 }
 
