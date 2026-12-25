@@ -399,7 +399,7 @@ function leadEnd(st, rnd) {
     L.seen = f.id
     leadResult(st, f.house, 'offensive', f.state == 'won')
     if (f.state == 'won') { leadNote(st, 'beaten', f.foe, f.house); leadMood(L.mood, f.foe, f.house, -25) }
-    leadLog(st, 'front.' + (f.state == 'won' ? 'won' : 'lost'), f.house, f.foe, f.land)
+    leadLog(st, 'front.' + (typeof sixOn == 'function' && sixOn(f) ? f.aim + '.' : '') + (f.state == 'won' ? 'won' : 'lost'), f.house, f.foe, f.land)
   }
   leadPlan(st, rnd)
 }

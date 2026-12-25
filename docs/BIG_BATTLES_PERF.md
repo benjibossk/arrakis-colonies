@@ -456,3 +456,18 @@ R1, current soldiers, measured (M) with `/dunebattle bench vanilla`. Flat sand w
 - Another program was using about two cores during part of the runs with 100 and 200 soldiers, so these figures are more likely too high than too low.
 - Not measured: a real world with colonies and factories, shaders, network traffic, several players, 400 soldiers.
 - The cap stays at 120 until a full battle has been measured in a real world.
+
+## The six aims of the front
+
+Not measured. What the code allows (`dune_sixfronts.js`):
+
+| Point | Limit |
+| --- | --- |
+| Entities of one operation, ours, theirs, carts and people | 32 at most in the simulation, inside the shared cap of 120 |
+| Rules and searches | Once a second; walls counted every 10 s |
+| Carts and people | Moved every 2 ticks, no path search |
+| Sentries | No AI; they turn their head every 6 s |
+| Chunks | Tickets renewed every 20 s, no forced chunk |
+| Outside a battle | One look a second at saved data; the harvester is built in small steps |
+
+To measure: `/spark profiler` during a hold with `/dune_players 8`.

@@ -96,6 +96,7 @@ A game day is 20 minutes. For comparison, spice alone in the middle of the game 
 | Factory orders | 392 every 5 days, so 78 a day; the materials cost more when bought at the caravans | `tools/test_orders.js` |
 | War goods | half of the supply pay again at most: 38 more solari for a front alone, 192 for eight players | `tools/test_wargoods.js` |
 | Champions | 120 each, six every 5 days: 144 a day; 216 when every plan is known (60 instead of the fragment) | by hand, from `dune_champions.js` |
+| Front operations | the pay of an attack for hold, harvest and evacuate, 70 % for an ambush, 60 % for a sabotage; one operation at a time | `SIX_WORTH` in `dune_sixfronts_engine.js` |
 | Plan fragments | cost 120 each from a leader, one every 3 days | `dune_plans_engine.js` |
 
 A real bargain is won 30 to 80 % of the time, so trade brings less than this. The round of the four counters equals

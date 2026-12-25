@@ -138,6 +138,9 @@ function frontDropGun(s) {
   frontKeep(s, 'dune_front_site', site)
 }
 
+// the five other aims are in dune_sixfronts.js; an operation without an aim (an older save) is an attack
+const frontIsSix = f => typeof sixOn == 'function' && sixOn(f)
+
 // ---------- the soldiers ----------
 const frontSoldiers = (s, tag) => {
   const out = []
@@ -153,6 +156,7 @@ function frontSummon(s, op, troop, side, group, at, to, order, extra, tags) {
     `DuneSide:"${side}",DuneGroup:"${group}",DuneOrder:"${order}",DunePost:[I;${Math.floor(to.x)},${ty},${Math.floor(to.z)}],PersistenceRequired:1b${extra || ''}}`)
 }
 const frontPostAt = (site, f, i) => {
+  if (frontIsSix(f)) return sixPostAt(site, f, i)
   const off = (i - (f.posts - 1) / 2) * FRONT_APART
   return { x: site.x + site.dx * FRONT_POST - site.dz * off, z: site.z + site.dz * FRONT_POST + site.dx * off }
 }
@@ -174,8 +178,9 @@ function frontStand(s, f, site, q) {
 const frontNames = (h, land) => [TR('house.' + h).color(WAR_TONES[h]), TR('war.land.' + land)]
 function frontAnnounce(s, st) {
   const f = st.front, n = frontNames(f.house, f.land)
-  s.tell(TR('front.open', n[0], n[1]).color('gold'))
-  joueurs(s).filter(p => getFaction(p) == f.foe).forEach(p => p.tell(TR('front.told', n[1]).color('red')))
+  s.tell(frontIsSix(f) ? sixTitle(st, f).color('gold') : TR('front.open', n[0], n[1]).color('gold'))
+  if (f.why) s.tell(TR('sf_why_' + f.why).color('gray'))
+  if (!frontIsSix(f)) joueurs(s).filter(p => getFaction(p) == f.foe).forEach(p => p.tell(TR('front.told', n[1]).color('red')))
   joueurs(s).forEach(p => dvTellraw(s, p, [dvButton('front.button.card', 'aqua', '/dune_front')]))
 }
 const frontList = parts => {
@@ -189,28 +194,29 @@ function frontCard(s, p) {
     p.tell(TR(s.persistentData.getBoolean('dune_front_off') ? 'front.closed' : 'front.none').color('gray'))
     return
   }
-  const foe = TR('house.' + f.foe).color(WAR_TONES[f.foe])
-  p.tell(TR('front.card', TR('war.land.' + f.land), foe, Math.max(0, f.until - st.day)).color('gold'))
+  const foe = TR('house.' + f.foe).color(WAR_TONES[f.foe]), six = frontIsSix(f)
+  if (six) sixCard(s, p, st)
+  else p.tell(TR('front.card', TR('war.land.' + f.land), foe, Math.max(0, f.until - st.day)).color('gold'))
   const men = frontMenOfFoe(f.n, f.diff)
-  p.tell(TR(f.scouted ? 'front.enemy.seen' : 'front.enemy', men).color('gray'))
+  if (!six) p.tell(TR(f.scouted ? 'front.enemy.seen' : 'front.enemy', men).color('gray'))
   if (f.scouted) {
     let kinds = FRONT_FOES[f.foe].filter((t, i, l) => l.indexOf(t) == i)
     p.tell(TR('front.enemy.kinds', frontList(kinds.map(t => Text.translate('entity.dune_creatures.' + t)))).color('gray'))
   }
   const need = frontScale(f.n).soldiers, have = frontMen(f)
-  p.tell(TR('front.posts', f.posts, need, have, Math.max(0, need - have)).color(have < need ? 'red' : 'green'))
+  if (f.posts) p.tell(TR('front.posts', f.posts, need, have, Math.max(0, need - have)).color(have < need ? 'red' : 'green'))
   p.tell(TR('front.supplies', f.have.bread + '/' + f.need.bread, f.have.water + '/' + f.need.water,
     f.have.powder + '/' + f.need.powder, f.have.sheet + '/' + f.need.sheet).color('gray'))
   if (typeof wgLine == 'function') wgLine(p, f) // dune_wargoods.js
   const missing = frontMissing(f)
   if (missing.length) p.tell(TR('front.missing', frontList(missing.map(k => TR('front.need.' + k)))).color('yellow'))
   if (frontEmptyPosts(f) > 0) p.tell(TR('front.cannot').color('red'))
-  else if (!missing.length) p.tell(TR('front.ready').color('green'))
+  else if (!missing.length) p.tell(TR(six ? 'sf_ready' : 'front.ready').color('green'))
   const picks = batonFrontPicks(s, p) // dune_baton.js
   if (picks.length) batonOpen(s, p, TO('front.picks'), picks)
   const row = [dvButton('front.button.hire', 'yellow', '/dune_front hire', FRONT_HIRE), ' ']
   if (!f.levy) row.push(dvButton('front.button.levy', 'green', '/dune_front levy'), ' ')
-  row.push(dvButton('front.button.way', 'aqua', '/dune_front way'), ' ', dvButton('front.button.attack', 'red', '/dune_front attack'))
+  row.push(dvButton('front.button.way', 'aqua', '/dune_front way'), ' ', dvButton(six ? 'sf_button_go' : 'front.button.attack', 'red', '/dune_front attack'))
   dvTellraw(s, p, row)
   dvTellraw(s, p, [dvButton('front.button.charge', 'gray', '/dune_front charge', FRONT_CHARGE), ' ',
     dvButton('front.button.baton', 'gray', '/dune_front baton'), ' ', dvButton('convoy.button.card', 'gray', '/dune_convoy'), ' ',
@@ -299,7 +305,7 @@ function frontBuy(s, p, price, item, said) {
 function frontAttack(s, p) {
   const st = warGet(s), f = st.front, site = frontSite(s), id = frontId(p)
   if (!frontLive(st) || f.state != 'open' || frontMem.muster || (typeof battleBusy == 'function' && battleBusy())) return
-  if (!frontAtDepot(s, p)) return
+  if (!frontAtDepot(s, p) || (frontIsSix(f) && !sixReady(s, p, f))) return
   if (frontEmptyPosts(f) > 0 && !(frontNow(s) - (frontMem.confirm[id] || -999) <= 30)) {
     frontMem.confirm[id] = frontNow(s)
     p.tell(TR('front.cannot').color('red'))
@@ -309,7 +315,7 @@ function frontAttack(s, p) {
   frontMem.muster = { left: 30, ids: [id] }
   p.addTag('dune_front_fighter')
   joueurs(s).filter(q => frontFar(q, site.x, site.z) <= FRONT_JOIN && frontId(q) != id).forEach(q => {
-    q.tell(TR('front.muster', TR('war.land.' + f.land)).color('gold'))
+    q.tell(TR(frontIsSix(f) ? 'sf_muster' : 'front.muster', TR('war.land.' + f.land)).color('gold'))
     dvTellraw(s, q, [dvButton('front.button.join', 'green', '/dune_front join')])
   })
   p.tell(TR('front.muster.wait').color('gray'))
@@ -336,7 +342,7 @@ function frontCommandGroup(s, p, gid, order) {
   if (!q || (q.owner != frontId(p) && frontOnline(s, q.owner))) { p.tell(TR('front.order.not_yours').color('red')); return }
   const men = frontSoldiers(s, 'dfq' + q.id)
   if (!men.length) return
-  let place = { x: men[0].x, z: men[0].z }, cart = order == 'escort' ? convoyGuide(men) : null
+  let place = { x: men[0].x, z: men[0].z }, cart = order == 'escort' ? (frontIsSix(f) && sixGuide(s, men)) || convoyGuide(men) : null
   if (order == 'escort') {
     if (!cart) { p.tell(TR('convoy.no_cart').color('red')); return }
     place = { x: cart.x, z: cart.z }
@@ -362,6 +368,7 @@ function frontCommandGroup(s, p, gid, order) {
 
 // ---------- the battle ----------
 function frontForce(s, site, f, on) {
+  if (on && frontIsSix(f)) return // its own tickets
   const c = frontCampAt(site), px = -site.dz * 24, pz = site.dx * 24
   const xs = [site.x + px, site.x - px, c.x + px, c.x - px], zs = [site.z + pz, site.z - pz, c.z + pz, c.z - pz]
   frontRun(s, `forceload ${on ? 'add' : 'remove'} ${Math.min.apply(null, xs)} ${Math.min.apply(null, zs)} ${Math.max.apply(null, xs)} ${Math.max.apply(null, zs)}`)
@@ -378,6 +385,7 @@ function frontBegin(s, st) {
   Object.assign(bat, { ids: ids, pending: 0, since: 0, extra: [], gunT: 0, mark: 0, plant: null, fallen: {} })
   frontMem.bat = bat
   frontMem.follow = {}
+  if (frontIsSix(f)) sixMuster(s, f, here)
   warPut(s, st)
   f.squads.filter(q => q.men.length).forEach(q => {
     let at = frontPostAt(site, f, q.post), y = frontHigh(frontLevel(s), Math.floor(at.x), Math.floor(at.z))
@@ -455,6 +463,7 @@ function frontPlanting(s, site) {
   s.tell(TR('front.gun').color('green'))
 }
 function frontFightSecond(s, st) {
+  if (frontIsSix(st.front)) { sixSecond(s, st); return }
   // a gun that was blown up stays down
   const f = st.front, bat = frontMem.bat, site = bat.gun ? frontBuildGun(s, frontSite(s)) : frontSite(s)
   const mine = frontSoldiers(s, 'dune_front_ours'), foes = frontSoldiers(s, 'dune_front_theirs')
@@ -523,7 +532,8 @@ function frontSettle(s, st, result) {
     s.runCommandSilent(`ftbquests change_progress ${p.username} complete ${FRONT_TASK}`)
   })
   const n = frontNames(f.house, f.land), foe = TR('house.' + f.foe).color(WAR_TONES[f.foe])
-  if (result == 'won') s.tell(TR('front.won', n[0], n[1]).color('gold'))
+  if (frontIsSix(f)) sixTold(s, f, result)
+  else if (result == 'won') s.tell(TR('front.won', n[0], n[1]).color('gold'))
   else if (result == 'lost') s.tell(TR('front.lost', n[1], foe).color('red'))
   else s.tell(TR('front.late', n[1]).color('gray'))
   f.paid = true
@@ -558,7 +568,7 @@ function frontDawn(s, st, before) {
   } else if (f.id != before && f.state == 'open') {
     frontPlace(s)
     frontAnnounce(s, st)
-  } else if (f.state == 'open') s.tell(TR('front.card', TR('war.land.' + f.land), TR('house.' + f.foe), Math.max(0, f.until - st.day)).color('gray'))
+  } else if (f.state == 'open') s.tell(frontIsSix(f) ? sixTitle(st, f).color('gray') : TR('front.card', TR('war.land.' + f.land), TR('house.' + f.foe), Math.max(0, f.until - st.day)).color('gray'))
 }
 
 // ---------- the clock ----------
@@ -610,13 +620,14 @@ function frontSecond(s) {
   if (!site) return
   site = frontBuildDepot(s, site)
   if (site.y === null) return
-  frontBuildGun(s, site)
+  if (!frontIsSix(f)) frontBuildGun(s, site)
+  else if (site.gun.length) frontDropGun(s)
   const loaded = frontLevel(s).isLoaded(new FrontPos(site.x, site.y, site.z))
   if (loaded && joueurs(s).some(p => frontFar(p, site.x, site.z) <= FRONT_NEAR))
     f.squads.filter(q => q.men.length && !frontMem.spawned[f.id + ':' + q.id]).forEach(q => frontStand(s, f, site, q))
   let changed = frontIntake(s, st)
   const c = frontCampAt(site)
-  if (!f.scouted && joueurs(s).some(p => frontFar(p, c.x, c.z) <= FRONT_NEAR)) { f.scouted = true; changed = true }
+  if (!f.scouted && (frontIsSix(f) ? sixScout(s, f, site) : joueurs(s).some(p => frontFar(p, c.x, c.z) <= FRONT_NEAR))) { f.scouted = true; changed = true }
   if (changed) warPut(s, st)
 }
 ServerEvents.tick(e => {
@@ -637,7 +648,7 @@ EntityEvents.death(e => {
   if (typeof cwFell == 'function') cwFell(s, f, q) // dune_colonywar.js
   warPut(s, st)
   const site = frontSite(s)
-  if (frontMem.bat && site && !f.squads.some(x => x.post == q.post && x.men.length)) {
+  if (frontMem.bat && site && f.posts && !f.squads.some(x => x.post == q.post && x.men.length)) {
     let at = frontPostAt(site, f, q.post)
     s.tell(TR('front.post_lost', direction(at.x - site.x, at.z - site.z)).color('red'))
   }

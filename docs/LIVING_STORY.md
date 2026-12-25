@@ -645,7 +645,7 @@ If batch 1 is late, batch 3 can start in parallel: they only share `st.front`.
 
 ### 9.1 Scope
 
-One operation at a time on the server, always an attack, on Arrakis. Not included: sectors, reserves in figures, vehicles, convoys, defence, moods, fuel, colony companies, any lock on the story.
+One operation at a time on the server, on Arrakis. This batch knew only the attack; the five other aims are in 9.12. Not included: sectors, reserves in figures, vehicles, convoys, defence, moods, fuel, colony companies, any lock on the story.
 
 | File | Role |
 | --- | --- |
@@ -673,12 +673,14 @@ st.front = {
   levy,                       // free squad already taken
   scouted, state              // 'open', 'battle', 'won', 'lost', 'late'
 }
+st.front.aim, why, worth, over // the aim, its reason, its share of the pay, stock kept for the next front (9.12)
+st.frontAims                  // the last six aims
 st.frontNext                  // war day of the next operation
 st.frontHouses                // Houses that may be chosen, refreshed by dune_war.js before each turn
 st.frontN                     // average players, refreshed at the same time
 ```
 
-The last two are inputs of the engine: it must not read players itself.
+`st.frontHouses` and `st.frontN` are inputs of the engine: it must not read players itself.
 
 In `persistentData` of the server: `dune_front_site` (dimension, x, y, z of depot and enemy camp), `dune_front_gave` (value given, per player id), `dune_front_players` (samples and sum for each of the last three days), `dune_players` and `dune_front_soldiers` (host settings), `dune_front_off`.
 
@@ -789,6 +791,60 @@ Differences between the code and 9.1 to 9.10:
 - A sworn Bene Gesserit with 10 reputation may call the levy of the House of the operation.
 - The enemy gun hurts soldiers and players, not blocks.
 - The site is on the erg when 60 draws find one, else on any ground far from colonies.
+
+### 9.12 The six aims
+
+An operation is no longer always an attack. `dune_sixfronts_engine.js` holds the rules, `dune_sixfronts.js` the game side; `dune_front.js` keeps the depot, the stock, the squads and the orders. `f.aim` is saved with the operation. An operation without it, from an older save, is an attack and ends as before.
+
+| Aim | Won | Lost | What to prepare |
+| --- | --- | --- | --- |
+| Attack | As in 9.5 | As in 9.5 | As in 9.5 |
+| Hold | 500 s with soldiers left at the posts | The breach reaches 100 | A squad at each side, walls at the posts, squads moved to the side that is attacked |
+| Harvest | The carryall takes the machine with 60 of spice or more | The hull is broken, or the worm comes first | Soldiers around the machine, a thumper 80 to 400 blocks away |
+| Sabotage | 2 charges of 3 set, everybody 40 blocks away | The alarm runs out (60 s) | Powder, a scouted camp, soldiers shown at 30 to 60 blocks to draw the sentries |
+| Ambush | 2 carts of 3 taken | 2 carts through | Charges on the road, or a wall across it |
+| Evacuate | Two thirds of the people safe | More than a third dead, or too few safe after 480 s | Soldiers at the depot and 2 beside each group, bread and water for the walk |
+
+All but the attack are also lost when nobody fights within reach for 60 s, or after 900 s. After a restart the operation is open again, with the stock and squads it had before the battle.
+
+**Who does what.** Soldiers hold the posts, escort or draw the eyes of the camp; the baton orders are the same. The builder raises walls (hold, evacuate) or bars the road. The explorer scouts: going to look tells where the first assaults come from, how many sentries there are, or when the convoy leaves. The colony gives its companies and its goods, as for an attack; it has no act of its own in one aim only.
+
+**The choice.** `sixScores` gives a note to each aim from the war: soldiers and walls on the target, strength of both Houses, spice and garrison of the lands held. Aims not seen for a while gain points, and the last one is never taken again. There is no dice. Over about 12 000 simulated operations: hold 23 %, sabotage 22 %, harvest 20 %, attack 14 %, ambush 13 %, evacuate 9 %.
+
+**In the war.** A lost hold or evacuation gives the land to the enemy, never the last land of a House. A won sabotage halves the garrison. A won ambush takes 5 from the enemy pool. A won harvest pays the House by the spice loaded. No result touches a colony or a base.
+
+**The ground.** The harvester is the machine of the worm event. Its ground is saved, refused when it is not natural, and given back when no player is near. It is placed only when no player is within 100 blocks. If nine places are refused, or after 15 minutes, the operation becomes a defence.
+
+**Simulation** (`tools/test_sixfronts.js`, 200 battles for 1, 2, 4 and 8 players). It is a model of players and soldiers written with the rules, not a measure in game.
+
+| Aim | Prepared | Not prepared | Prepared, no soldiers | Mean length |
+| --- | --- | --- | --- | --- |
+| Hold | 79 to 100 % | 0 | 0 | 495 s |
+| Harvest | 84 to 100 % | 0 | 0 | 220 s |
+| Sabotage | 100 % | 0 | 79 to 100 % | 163 s |
+| Ambush | 100 % | 0 | 100 % | 147 s |
+| Evacuate | 97 to 100 % | 0 | 0 | 230 to 354 s |
+
+**Hours.** Length of the battle from the simulation, preparation guessed, walking and waiting left out. The plan hoped for 27 minutes a game, 8 good games of each aim and +22 h for the fighter. The code does not give that.
+
+| Aim | Battle | Preparation and goods | One game |
+| --- | --- | --- | --- |
+| Hold | 8.3 min | 9 min | 17.3 min |
+| Harvest | 3.7 min | 7 min | 10.7 min |
+| Sabotage | 2.7 min | 5 min | 7.7 min |
+| Ambush | 2.5 min | 6 min | 8.5 min |
+| Evacuate | 5 min | 6 min | 11 min |
+
+Low: 3 games of each still feel new, with half the preparation. Probable: 5 games.
+
+| Profile | Aims counted | Low | Probable |
+| --- | --- | --- | --- |
+| Fighter | all five | +1.9 h | +4.6 h |
+| Builder | hold, evacuate | +1.0 h | +2.4 h |
+| Explorer | harvest, sabotage, ambush | +0.9 h | +2.2 h |
+| Colony | goods and companies of hold and evacuate | +0.4 h | +1.2 h |
+
+These hours are not measured. The test: time one game of each aim, then ask after the third front of the evening whether it was still new.
 
 ## 10. Risks
 

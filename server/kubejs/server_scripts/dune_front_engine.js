@@ -135,7 +135,9 @@ function frontOpen(st, rnd) {
   let house = go ? go.h : frontHouse(st)
   if (!house) return
   let land = go && frontFair(st, house, go.land) ? go.land : frontLand(st, house, rnd)
-  if (land) frontStart(st, house, land, st.frontN || 1, st.frontD || 'standard')
+  // the aim comes from the state of the war (dune_sixfronts_engine.js)
+  if (typeof sixStart == 'function') sixStart(st, house, land, st.frontN || 1, st.frontD || 'standard')
+  else if (land) frontStart(st, house, land, st.frontN || 1, st.frontD || 'standard')
 }
 // result: won, lost, late, off. The war changes here; the solari are frontPay.
 function frontClose(st, result) {
@@ -145,6 +147,7 @@ function frontClose(st, result) {
   st.frontNext = st.day + (result == 'won' ? 1 : 2)
   st.frontStock = {}
   Object.keys(f.need).forEach(k => { st.frontStock[k] = Math.min(f.have[k], Math.floor(f.need[k] / 2)) })
+  if (typeof sixClose == 'function' && sixClose(st, f, result)) return
   if (result == 'won') {
     warTake(st, f.land, f.house)
     st.men[f.land] = 12
@@ -230,7 +233,7 @@ function frontVerdict(bat, held, posts, fighters, clear, now) {
 // ---------- solari ----------
 // gave: { player: value of the goods given }; fighters: [player]. 80 % for goods, 20 % for the fight.
 function frontPay(f, gave, fighters, result) {
-  let pool = frontScale(f.n).solari * Math.min(1, FRONT_DIFFICULTY[f.diff]), out = {}
+  let pool = frontScale(f.n).solari * Math.min(1, FRONT_DIFFICULTY[f.diff]) * (f.worth || 1), out = {}
   let full = Object.keys(f.need).filter(k => FRONT_NEEDS[k].base).reduce((s, k) => s + frontValue(k, f.need[k]), 0)
   let extra = typeof wgWorth == 'function' ? wgWorth(f) : 0 // war goods are paid on top: dune_wargoods_engine.js
   let total = Object.keys(gave).reduce((s, id) => s + gave[id], 0)
