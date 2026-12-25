@@ -6,7 +6,7 @@ One ship made of real blocks: the black ship that lands on Wallach IX in the ser
 - Generator: `python tools/gen_block_bene_gesserit.py [--sheets directory]` (set `DUNE_CLIENT_DIR`; `DUNE_MODS_DIR` if the mods are elsewhere). It reuses the helpers of `tools/gen_block_flyers.py`. Same input, same bytes.
 - Checks: `tools/ship_check.py`, run before the file is written: 0 errors.
 
-**It has not been assembled or flown in the game yet.** The checks read the block grid.
+Assembled, flown from the keyboard, landed and folded in the game (one player). Beds and seats have not been tried one by one.
 
 | Ship | Size x, y, z | Blocks | Mass (kpg) | Block entities | Crew |
 |---|---|---|---|---|---|
