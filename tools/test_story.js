@@ -43,7 +43,7 @@ function boot(w) {
   const level = dim => ({
     dimension: dim, isLoaded: pos => !w.unloaded && !(w.edge !== undefined && pos && pos.x > w.edge), getHeight: () => 65,
     getBlock: (x, y, z) => ({ x, y, z, id: w.blocks[w.key(dim, x, y, z)] || (y < 65 ? (w.water ? 'minecraft:water' : 'dune:sand') : 'minecraft:air'), level: { dimension: dim } }),
-    getEntities: () => w.mobs.filter(m => m.dim == dim), getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:rock' }),
+    getEntities: () => w.mobs.filter(m => m.dim == dim), getUncachedNoiseBiome: (x, y, z) => ({ getRegisteredName: () => w.biome ? w.biome(x * 4, z * 4) : 'dune:rock' }),
     findNearestMapStructure: (tag, at) => { w.asked[tag] = dim; const apart = 700 + 600 * Object.keys(w.asked).indexOf(tag); return w.find ? { getX: () => at.x + apart, getZ: () => at.z + 700 } : null }
   })
   const run = cmd => {
@@ -76,7 +76,7 @@ function boot(w) {
     ItemEvents: { entityInteracted: hook('talk') }, ServerEvents: { tick: hook('tick'), commandRegistry() {} } }
   vm.createContext(box)
   vm.runInContext(planets + '\n' + ['dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js']).map(src).join('\n') +
-    '\nthis.X = { OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard }', box)
+    '\nthis.X = { OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround }', box)
   const g = { w, s, X: box.X, on }
   g.flush = () => { while (late.length) late.shift()() }
   g.second = n => { for (let i = 0; i < (n || 1); i++) { w.now += 1000; on.tick.forEach(h => h.fn({ server: s })); g.flush() } }
@@ -93,7 +93,7 @@ function boot(w) {
   return g
 }
 const goTo = (p, at) => { p.dim = at.dim; p.x = at.x; p.z = at.z }
-const BLOCK = { _bed: 'minecraft:red_bed', furnace: 'minecraft:furnace', ladder: 'minecraft:ladder', campfire: 'minecraft:campfire', chest: 'minecraft:chest', _rod: 'minecraft:lightning_rod',
+const BLOCK = { _bed: 'minecraft:red_bed', furnace: 'minecraft:furnace', ladder: 'minecraft:ladder', campfire: 'minecraft:campfire', chest: 'minecraft:chest', _rod: 'minecraft:lightning_rod', brass_casing: 'create:brass_casing',
   lantern: 'minecraft:lantern', _banner: 'minecraft:red_banner', iron_bars: 'minecraft:iron_bars', _wall: 'minecraft:sandstone_wall', cauldron: 'minecraft:cauldron', bookshelf: 'minecraft:bookshelf',
   _fence: 'minecraft:oak_fence' }
 
@@ -261,6 +261,17 @@ ways.forEach(([id, way]) => [false, true].forEach(find => {
 }))
 assert.deepStrictEqual(missing, {}, 'texts')
 
+// a place may ask for a biome by its name (the landing of Enfeil), or for anything but the sand
+{
+  const [g] = begin('d2_landing', 'tide', false), biome = (x, z) => ['dune:enfeil_plain', 'dune:enfeil_shore', 'dune:enfeil_sea', 'dune:erg'][((Math.floor(x / 32) % 4) + 4) % 4]
+  g.w.biome = biome
+  for (let i = 0; i < 50; i++) {
+    const at = name => { const c = g.X.opsAround(g.s, 'dune:enfeil', 0, 0, 100, 400, name); return biome(c.x >> 2 << 2, c.z) }
+    ;['dune:enfeil_shore', 'dune:enfeil_sea'].forEach(b => assert.strictEqual(at(b), b))
+    assert.notStrictEqual(at(true), 'dune:erg')
+  }
+}
+
 // losing: a held place left empty, a limit passed, angry men killed
 ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
   if (step.kind != 'hold' && step.kind != 'calm' && !step.limit) return
@@ -272,7 +283,7 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     g.w.mobs.slice().forEach(m => { if (m.tags.indexOf('dop_angry') >= 0) g.kill(m) })
   } else {
     if (step.kind == 'hold') play(g, p, g.run(), true)
-    g.w.players.forEach(q => { q.dim = 'dune:caladan' })
+    g.w.players.forEach(q => { q.x += 9000 }) // far away in the same world: a place may be on any planet
     g.w.mobs.slice().forEach(m => g.kill(m))
     g.second(20 * 60)
   }
