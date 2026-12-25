@@ -120,9 +120,10 @@ public final class DistantWakes {
     private static void puff(Minecraft minecraft, double x, double y, double z, double rise, float scale, int life, RandomSource random) {
         Particle puff = minecraft.particleEngine.createParticle(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, x, y, z, 0, rise, 0);
         if (puff == null) return;
-        // darker than the sand and the sky, or nobody sees it by day
+        // darker than the sand and the sky, or nobody sees it by day; paler at night, or it melts into the black sky
         float shade = 0.75f + 0.25f * random.nextFloat();
-        puff.setColor(0.58f * shade, 0.42f * shade, 0.27f * shade);
+        float night = Mth.clamp((1 - minecraft.level.getSkyDarken(1)) / 0.8f, 0, 1);
+        puff.setColor(shade * Mth.lerp(night, 0.58f, 1f), shade * Mth.lerp(night, 0.42f, 0.9f), shade * Mth.lerp(night, 0.27f, 0.75f));
         puff.scale(scale);
         puff.setLifetime(life);
     }
