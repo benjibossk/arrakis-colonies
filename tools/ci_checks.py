@@ -134,6 +134,7 @@ def main():
     errors += run('node', 'tools/test_bug_report.js')
     errors += run('node', 'tools/test_war.js')
     errors += run('node', 'tools/test_front.js')
+    errors += run('node', 'tools/test_ops.js')
     errors += run(sys.executable, 'tools/check_rhino_const.py')
     errors += run(sys.executable, 'tools/sync_pack_kubejs.py', '--check')
     errors += run(sys.executable, 'tools/build_quests.py', '--check')
