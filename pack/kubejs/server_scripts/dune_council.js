@@ -171,6 +171,8 @@ function councilHear(s, p, forced) {
 // the consequences of a finished work
 function councilSettle(s, c, data, col) {
   const cur = col.cur, team = councilTeam(c), key = team + '/' + cur.id + '/' + cur.cycle, pay = !data.paid[key]
+  // each card pays once: a matter set aside then heard again does not pay twice
+  const share = key + '/' + cur.card
   const work = councilAnswer(cur).work, min = work ? councilAnswer(cur).min : 0
   if (work) councilLog(cur, 'work', min)
   const id = cur.id, log = cur.log, n = cur.n
@@ -180,7 +182,8 @@ function councilSettle(s, c, data, col) {
     (out.gauges[k] > 0 ? '+' : '') + out.gauges[k], String(col.g[k])).color(out.gauges[k] > 0 ? 'green' : 'red')))
   if (out.law) told.push(TR('council.law.adopted', TR('council.law.' + out.law)).color('aqua'))
   councilTell(s, c, told)
-  if (pay) councilManagers(s, c).forEach(p => addReps(p, out.reps, 'council'))
+  if (pay && !data.paid[share]) councilManagers(s, c).forEach(p => addReps(p, out.reps, 'council'))
+  data.paid[share] = true
   out.opened.forEach(k => {
     let house = COUNCIL_HOUSES[k], gift = 'house/' + team + '/' + house.id
     councilTell(s, c, [TR('council.house.' + house.id).color('green')])
@@ -265,7 +268,7 @@ function councilBack(s, p) {
 function councilStop(s, p) {
   councilAct(s, p, (c, data, col) => {
     if (!col.cur) { p.tell(TR('council.why.not_now').color('red')); return }
-    col.cur = null
+    councilDrop(col)
     councilSweep(s, c)
     councilTell(s, c, [TR('council.stopped').color('gray')])
   })
@@ -304,7 +307,7 @@ function councilSummon(s, c, w, captain) {
   const tags = ['dco', COUNCIL_SESSION, councilTag(c)].concat(captain ? ['dco_captain'] : [])
   const head = captain ? `CustomName:'${TJ('council.paymaster', 'red')}',Health:${w.hp}f,attributes:[${attribut('minecraft:generic.max_health', w.hp)}],` : ''
   s.runCommandSilent(`execute in ${dim} run summon dune_creatures:brigand ${x} ${y} ${z} {${head}Tags:[${tags.map(t => '"' + t + '"').join(',')}],` +
-    `DuneSide:"foe",DuneOrder:"hold",DunePost:[I;${x},${y},${z}],PersistenceRequired:1b,DeathLootTable:"minecraft:empty"}`)
+    `DuneSide:"theirs",DuneOrder:"hold",DunePost:[I;${x},${y},${z}],PersistenceRequired:1b,DeathLootTable:"minecraft:empty"}`)
 }
 function councilFight(s, c, w, managers) {
   if (!w.at) councilPlace(c, w)
@@ -326,7 +329,14 @@ function councilFight(s, c, w, managers) {
   // strays of a former session or of a dropped choice
   const foes = councilFoes(s, c)
   foes.filter(en => !en.getTags().contains(COUNCIL_SESSION)).forEach(en => en.discard())
-  const alive = foes.filter(en => en.getTags().contains(COUNCIL_SESSION)).length
+  const band = foes.filter(en => en.getTags().contains(COUNCIL_SESSION)), alive = band.length
+  // soldiers of a side only look for soldiers: they are shown the managers they can see, late if they sneak
+  band.forEach(en => {
+    if (en.getTarget()) return
+    let prey = managers.filter(p => String(p.level.dimension) === dim && !p.isCreative() && !p.isSpectator() &&
+      en.distanceToEntity(p) < (p.isCrouching() ? 7 : 22))[0]
+    if (prey) en.setTarget(prey)
+  })
   const left = w.men - w.dead
   if (w.spawned !== COUNCIL_SESSION) {
     // after a restart, what was left comes back; the captain leads it if they were not beaten

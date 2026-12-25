@@ -16614,7 +16614,7 @@ hash = "acbd61bc9f5b1a819cd0ff0a80293662c63a2d6094785ea49e556ce16ab81270"
 
 [[files]]
 file = "kubejs/server_scripts/dune_council.js"
-hash = "f4e93083755c7a0b5d0c2eb53990d7c4862f07aa0708903c749ae624006a2cc4"
+hash = "68d4e0a4a4c9ceddb660de9be9306d42ef945195cf35b1c2950ce01c612bb950"
 
 [[files]]
 file = "kubejs/server_scripts/dune_council_cards.js"
@@ -16622,7 +16622,7 @@ hash = "ccacba9e9e26d3224a21df85bbba118eb3ba4293076ad174e41d3572420abb1d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_council_engine.js"
-hash = "c44ac8801b174836653f5c177b3ceeb6c80768d494b51f015a668a0ffd3f1d8e"
+hash = "c98a25f17035a895f138569191f6f01bbb4490ad80583c8f51d0f37e21e01f0f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_deathstill.js"
@@ -16642,7 +16642,7 @@ hash = "4b8121d8409e905c4c4d8974fe5920cf3df11f26f82c8bd12b6f9cfd44c5c652"
 
 [[files]]
 file = "kubejs/server_scripts/dune_dig.js"
-hash = "98b4e71d797f7d20ee0a641135b2cd58a12e90ec678c91d4bdeaea3537b005a7"
+hash = "aaae68eb534551178a06addf42f59ee2e3d03a4068566a9ed451a3899934f70a"
 
 [[files]]
 file = "kubejs/server_scripts/dune_dig_engine.js"
@@ -16786,7 +16786,7 @@ hash = "e2f9a24a7bb7133cebf269e4dd3e1d71e6b7d31dd123b6162f255e6adf44b0c8"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops.js"
-hash = "0f2959472b496ccdaf1f74310244c0e4d2a8fcfc0c55e0d42ef5dacd1a920049"
+hash = "3f42c3e1740671be873ce4313e50bc108ea16d5c73e9efded09b85a05a217b17"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_engine.js"
@@ -16830,7 +16830,7 @@ hash = "20e521464b888c4dc524df3837eb73cc24369f87d22df3c13ef5a6355d8f2612"
 
 [[files]]
 file = "kubejs/server_scripts/dune_raid.js"
-hash = "b224aa136c941a5fca64064b629b321567ace845a8400b36b7963dcf4dc8523e"
+hash = "b829a6d5b8a3d7e2e4d6e4eb7bbab0c1c0866836280949d8c0c34628283e3cfc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_raid_engine.js"
@@ -16914,11 +16914,11 @@ hash = "d799633effcbf4820b770141c7bb5082291cff23dc8f01dd89e07e06ac774755"
 
 [[files]]
 file = "kubejs/server_scripts/dune_tender.js"
-hash = "3b839d01565f38740fb587389dd9a5b3664d6b79c08fb8a89feeba0f5563ce2e"
+hash = "0bc87669b0e3d4680bdbde371b8258b4c3fa4d5ae8093636250de34fe43006d9"
 
 [[files]]
 file = "kubejs/server_scripts/dune_tender_engine.js"
-hash = "9d45d4a4e1bd206424b452283f4fb183782ee9372af6a97d5a8db904d8301e37"
+hash = "c81d538cb4b940f771609713238cee639a6fe4dbe056e500bd62571f0cfec010"
 
 [[files]]
 file = "kubejs/server_scripts/dune_terrain.js"

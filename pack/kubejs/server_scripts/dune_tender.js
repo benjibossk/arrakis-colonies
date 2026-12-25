@@ -125,6 +125,9 @@ function tenderCut(s, st, team) {
     if (!got.isEmpty()) taken.push([i, id, got.getCount()])
   }
   if (!taken.length) return null
+  let held = {}
+  taken.forEach(x => { held[x[1]] = (held[x[1]] || 0) + x[2] })
+  run.cut = tenderRaw(t.product, held)
   // written down at once: a stop of the server must never lose what was taken
   st.restore.push({ num: run.num, dim: run.box.dim, x: at[0], y: at[1], z: at[2], items: taken, due: false })
   tenderSave(s, st)
@@ -220,8 +223,14 @@ function tenderScanStep(s, num) {
   if (!team || !tenderLoaded(s, team.run.box)) { delete tenderMem.scans[num]; return }
   let box = team.run.box, level = s.getLevel(box.dim), wx = box.x2 - box.x1 + 3, wz = box.z2 - box.z1 + 3, h = box.y2 - box.y1 + 3
   let end = Math.min(wx * wz * h, scan.i + TENDER_PER_TICK)
-  for (; scan.i < end; scan.i++) {
-    tenderLook(level, box, box.x1 - 1 + scan.i % wx, box.y1 - 1 + Math.floor(scan.i / (wx * wz)), box.z1 - 1 + Math.floor(scan.i / wx) % wz, scan, team.t.crate)
+  try {
+    for (; scan.i < end; scan.i++) {
+      tenderLook(level, box, box.x1 - 1 + scan.i % wx, box.y1 - 1 + Math.floor(scan.i / (wx * wz)), box.z1 - 1 + Math.floor(scan.i / wx) % wz, scan, team.t.crate)
+    }
+  } catch (err) {
+    console.warn('[mission] tender: the walk stopped: ' + err)
+    delete tenderMem.scans[num]
+    return
   }
   if (scan.i < wx * wz * h) { s.scheduleInTicks(1, () => tenderScanStep(s, num)); return }
   delete tenderMem.scans[num]
@@ -244,6 +253,8 @@ function tenderRunSecond(s, st, team) {
   if (run.session != TENDER_SESSION) { tenderAbort(s, st, team, 'restart'); return }
   if (!tenderHere(s, team).length) { tenderAbort(s, st, team, 'left'); return }
   if (!tenderLoaded(s, box)) { tenderAbort(s, st, team, 'unloaded'); return }
+  // the walk stopped on its way (a chunk out, an error): the inspection never stays open
+  if (run.phase == 'scan' && !tenderMem.scans[run.num]) { tenderAbort(s, st, team, 'unloaded'); return }
   if (run.phase != 'run') return
   let inside = joueurs(s).find(q => !q.isSpectator() && tenderInside(box, String(q.level.dimension), Math.floor(q.x), Math.floor(q.y), Math.floor(q.z)))
   if (inside) { tenderRefuse(s, st, team, 'hands', [String(inside.username)]); return }
@@ -266,7 +277,7 @@ function tenderRunSecond(s, st, team) {
     let turn = tenderKinetic(level.getBlock(a[0], a[1], a[2]).entity, box)
     return turn ? Object.assign({ x: a[0], y: a[1], z: a[2] }, turn) : null
   }).filter(x => !!x)
-  let bad = tenderShaft(t.cards, turning) || tenderVerdict(t, now.made, run.raw0 - now.raw, run.back)
+  let bad = tenderShaft(t.cards, turning) || tenderVerdict(t, now.made, run.raw0 - now.raw, run.back, run.cut || 0)
   if (bad) tenderRefuse(s, st, team, bad.why, bad.args)
   else tenderAccepted(s, st, team)
 }

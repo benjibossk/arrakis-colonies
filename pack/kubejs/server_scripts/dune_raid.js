@@ -8,7 +8,7 @@ const DRD_SESSION = 'drds' + Math.floor(Math.random() * 1e9)
 const DRD_DIM = 'dune:arrakis'
 const DRD_BAR = 'dune:raid'
 const DRD_SOLDIERS = ['dune_front', 'dune_battle', 'dop', 'dune_field', 'drd'] // what counts in the limit of soldiers
-const drdMem = { eyes: {}, round: {}, notes: {}, told: {}, look: {}, confirm: {}, loaded: 0, last: 0, seen: false, bar: '', full: false }
+const drdMem = { eyes: {}, round: {}, notes: {}, told: {}, look: {}, confirm: {}, loaded: 0, last: 0, away: 0, seen: false, bar: '', full: false }
 let drdRun = null   // the live raid, read once from the save then kept here
 
 const $DrdLook = Java.loadClass('net.minecraft.world.entity.ai.goal.LookAtPlayerGoal')
@@ -37,6 +37,8 @@ const drdTag = data => 'drr' + data.run.num
 
 // ---------- the place ----------
 // Open flat ground, natural, outside every colony and claim
+const drdFree = (s, site) => [[-8, -8], [28, -8], [-8, 28], [28, 28], [10, 10]]
+  .every(c => greenFree(s.getLevel(DRD_DIM), site.x + c[0], site.z + c[1]))   // dune_green.js
 function drdFits(s, x, z) {
   const lvl = s.getLevel(DRD_DIM), at = { x: x, y: 0, z: z }
   if (!drdFortLoaded(s, at)) return null
@@ -48,7 +50,7 @@ function drdFits(s, x, z) {
   }
   heights.sort((a, b) => a - b)
   if (heights[heights.length - 1] - heights[0] > 3) return null
-  if (![[-8, -8], [28, -8], [-8, 28], [28, 28], [10, 10]].every(c => greenFree(lvl, x + c[0], z + c[1]))) return null   // dune_green.js
+  if (!drdFree(s, at)) return null
   return { x: x, y: heights[Math.floor(heights.length / 2)], z: z }
 }
 function drdFind(s, p) {
@@ -59,17 +61,20 @@ function drdFind(s, p) {
   }
   return null
 }
+const DRD_UNDER = 4 // blocks saved under the floor, with what is filled there
 // The ground is saved once, then the fort is put back whole before every raid, with the commander's last idea
 function drdBuild(s, data) {
   const site = data.site, run = data.run, place = DRD_PLACES[DRD_RAIDS[run.id].place]
   const lvl = s.getLevel(DRD_DIM), x = site.x, y = site.y, z = site.z
   if (!site.saved) {
     let manager = s.getStructureManager(), id = 'dune:raid_' + site.n
-    manager.getOrCreate(id).fillFromWorld(lvl, new FrontPos(x - 1, y - 1, z - 1), new FrontPos(place.size[0] + 2, place.size[1] + 2, place.size[2] + 2), false, null)
+    manager.getOrCreate(id).fillFromWorld(lvl, new FrontPos(x - 1, y - DRD_UNDER, z - 1), new FrontPos(place.size[0] + 2, place.size[1] + DRD_UNDER + 1, place.size[2] + 2), false, null)
     if (!manager.save(id)) { console.error('[raid] the ground could not be saved, no fort'); return false }
     site.saved = true
   }
   drdCmd(s, `place template ${place.template} ${x} ${y} ${z}`)
+  // the ground may be three blocks lower on one side: the fort never hangs in the air
+  drdCmd(s, `fill ${x} ${y - 3} ${z} ${x + place.size[0] - 1} ${y - 1} ${z + place.size[2] - 1} minecraft:sandstone replace minecraft:air`)
   // the garrison of the template would add its own people (dune_camps.js)
   drdCmd(s, `kill @e[type=minecraft:marker,tag=dune_spawn,x=${x},y=${y},z=${z},dx=${place.size[0]},dy=${place.size[1]},dz=${place.size[2]}]`)
   place.caches.forEach(c => drdCmd(s, `data remove block ${x + c.at[0]} ${y + c.at[1]} ${z + c.at[2]} LootTable`))
@@ -81,9 +86,12 @@ function drdBuild(s, data) {
 }
 // Fallen commanders' forts: the ground is given back when someone is near enough for it to be loaded
 function drdRestore(s, data) {
-  const left = data.old.filter(site => !drdFortLoaded(s, site))
+  // not on somebody's head, and never over the base of a player who settled there since
+  const ready = site => drdFortLoaded(s, site) && !joueurs(s).some(p => drdDist(p, site) <= 40)
+  const left = data.old.filter(site => !ready(site))
   if (left.length == data.old.length) return
-  data.old.filter(site => drdFortLoaded(s, site)).forEach(site => drdCmd(s, `place template dune:raid_${site.n} ${site.x - 1} ${site.y - 1} ${site.z - 1}`))
+  data.old.filter(site => ready(site) && drdFree(s, site))
+    .forEach(site => drdCmd(s, `place template dune:raid_${site.n} ${site.x - 1} ${site.y - DRD_UNDER} ${site.z - 1}`))
   data.old = left
   drdSave(s)
 }
@@ -328,12 +336,18 @@ function drdAdvance(s, data, skipped) {
   drdSave(s)
 }
 
+function drdCopyLost(run) {
+  run.copied = false
+  run.step = DRD_RAIDS[run.id].steps.findIndex(x => x.id == 'copy')
+}
+
 // ---------- every second ----------
 function drdSecondTick(s) {
   const data = drdLoad(s)
   if (data.old.length) drdRestore(s, data)
   // the men of a former session, or of a finished raid, leave
-  drdSoldiers(s, 'drd').forEach(en => {
+  // (without a raid, one look every ten seconds is enough)
+  if (drdLive(data) || s.getTickCount() % 200 == 13) drdSoldiers(s, 'drd').forEach(en => {
     if (!en.getTags().contains(DRD_SESSION) || !drdLive(data) || !en.getTags().contains(drdTag(data))) en.discard()
   })
   const now = Date.now(), sec = drdMem.last ? Math.min(5, (now - drdMem.last) / 1000) : 1
@@ -345,7 +359,16 @@ function drdSecondTick(s) {
   if (!raiders.length || !drdFortLoaded(s, site)) { drdMem.loaded = 0; drdSave(s); return }
   drdMem.loaded++
   if (!run.built) {
-    if (!drdBuild(s, data)) { data.run = null; drdSave(s); return }
+    // somebody settled there since the last raid: the place is theirs
+    if (!drdFree(s, site)) {
+      raiders.forEach(p => p.tell(TR('raid.no_place').color('red')))
+      drdBarOff(s)
+      data.run = null
+      data.site = null
+      drdSave(s)
+      return
+    }
+    if (!drdBuild(s, data)) { drdBarOff(s); data.run = null; drdSave(s); return }
     run.built = true
     drdMem.loaded = 0
     drdSave(s)
@@ -384,6 +407,13 @@ function drdSecondTick(s) {
   if (step == 'exit') {
     let holder = raiders.filter(p => String(p.username) == run.holder)[0]
     if (holder && drdDist(holder, site) >= drdOutNeed(run) && !drdMem.seen) { drdAdvance(s, data, false); return }
+    // the bearer has left the planet or the game: a minute later the others may copy the orders again
+    drdMem.away = holder ? 0 : drdMem.away + 1
+    if (drdMem.away >= 60) {
+      drdMem.away = 0
+      drdCopyLost(run)
+      near.forEach(p => p.tell(TR('raid.copy_lost').color('red')))
+    }
   }
   drdSave(s)
 }
@@ -406,7 +436,7 @@ ServerEvents.tick(e => {
 
 // ---------- what the players do ----------
 function drdForget() {
-  Object.assign(drdMem, { eyes: {}, round: {}, notes: {}, told: {}, look: {}, loaded: 0, seen: false, bar: '', full: false })
+  Object.assign(drdMem, { eyes: {}, round: {}, notes: {}, told: {}, look: {}, loaded: 0, away: 0, seen: false, bar: '', full: false })
 }
 function drdStartCmd(s, p) {
   const data = drdLoad(s)
@@ -416,6 +446,7 @@ function drdStartCmd(s, p) {
     if (data.site.saved) data.old.push(data.site)
     data.site = null
   }
+  if (data.site && !drdFree(s, data.site)) data.site = null // a player settled there
   if (!data.site) {
     let found = drdFind(s, p)
     if (!found) { p.tell(TR('raid.no_place').color('red')); return }
@@ -512,8 +543,7 @@ EntityEvents.death('minecraft:player', e => {
   if (drdDeath(run)) { drdEnd(s, data); return }
   // the copy falls with the one who carried it
   if (run.copied && run.holder == String(p.username)) {
-    run.copied = false
-    run.step = DRD_RAIDS[run.id].steps.findIndex(x => x.id == 'copy')
+    drdCopyLost(run)
     p.tell(TR('raid.copy_lost').color('red'))
   }
   drdSave(s)
