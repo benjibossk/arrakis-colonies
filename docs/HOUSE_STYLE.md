@@ -18,7 +18,7 @@ The House banners are the first reference: `docs/curseforge/img/house_{at,co,ct,
 - One outfit, one haircut and one headgear per job. The job must be readable from afar.
 - 20 heads per outfit and sex, chosen by the entity UUID, raiders included. Two people of one House differ by the face itself: complexion, brow, eyes, nose, ears, jaw, mouth, then a natural mark (scar, burn, wrinkles, moles, stubble). Hair keeps natural shades.
 - Harkonnen stay bald and pale: the skull and the bony ridge vary instead of hair. Fremen keep turban, veil and blue eyes: the folds and the cloth colours of the House vary.
-- Closed helmets keep their shape: only wear varies (claw marks, replaced plate, field sign, side plate, radio, dust, one dead lens), in the colours of the uniform.
+- Closed helmets keep their shape: only wear and small fittings vary (claw marks, replaced plate, field sign, side plate, radio, dust, one dead lens, crown stripes, neck pieces), in the colours of the uniform. Sardaukar ranks read from a few blocks: plain helmet (soldier), scope and aerial (marksman), gold crest (Bashar).
 - No beards, mohawks, jewels, tattoos or headgear in a colour outside the House palette.
 - Harkonnen are bald and pale. Fremen keep the turban and blue eyes. Bene Gesserit are
   veiled (sisters) or wear the gold-trimmed hood (Reverend Mother). Guards wear closed helmets.

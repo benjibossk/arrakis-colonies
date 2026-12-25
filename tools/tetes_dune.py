@@ -1,5 +1,6 @@
 """Head layers of the House inhabitants and raiders. The reference head is the one of the House pictures (docs/curseforge/img/house_*.jpg):
-one haircut and one headgear per job, no beard, mohawk, jewel, tattoo or headgear in another colour.
+one haircut and one headgear per job, House colours only. The traits that tell 20 people apart (beards, tattoos, gear, wraps, helmet
+fittings) are in tools/tetes_traits.py.
 Bodies ({h}_{class}, barbarian...) are neutral. Java draws the layers of variant v = UUID % NV on top, listed in relief/_tetes.json:
   face    {h}_v{kind}{vv}{m|f}  complexion, brows, eyes, nose, ears, jaw, wrinkles, scars (kinds: a adult, m medic with a mask, e child, g big Harkonnen officer)
   hair    {h}_t{vv}{m|f}_{mode} hair and House cap. Modes: c = House cap, d = noble, n = bare head, r = parting, s = scholar, h = hair under a job hat,
@@ -7,6 +8,7 @@ Bodies ({h}_{class}, barbarian...) are neutral. Java draws the layers of variant
   wear    {helmet}_u{vv}        closed helmets and turbans: scratches, plates, dead lenses, dust, notches, folds"""
 import json, hashlib, io, contextlib, os, glob, re, math
 from relief_pillards import R, MAT
+import tetes_traits as T_
 
 NV = 20  # nombre de variantes de tete par Maison et par sexe : DOIT etre egal a DunePillards.NB_TETES (Java)
 MAT.update(cheveu='2e211a', hr_noir='15110f', hr_chat='4a3322', hr_brun='5c4028', hr_auburn='47271b', hr_gris='8c8a86',
@@ -61,8 +63,8 @@ def hair(r, cut, col, top, bas, fem):
         if top: b('head', -4.5, -7.3, -4.9, 9, 1.6, .9, col)
         else: b('head', -4.3, y0+.2, -4.5, 8.6, 1.1, .6, col)
     elif cut == 'meche':
-        if top: b('head', -4.6, -9.1, -4.8, 4.2, 2.9, 8.8, col, (0, 0, -9)); b('head', -4.4, -7.3, -4.9, 3.2, 3.6, .9, col, (0, 0, -8))
-        else: b('head', -4.3, y0+.2, -4.5, 3.2, 3, .8, col, (0, 0, -8))
+        if top: b('head', -4.6, -9.1, -4.8, 4.2, 2.9, 8.8, col, (0, 0, -9)); b('head', -4.4, -7.3, -4.9, 3.2, 2.1, .9, col, (0, 0, -8))
+        else: b('head', -4.3, y0+.2, -4.5, 3.2, 1.9, .8, col, (0, 0, -8))
 
 def coiffe_maison(r, h, p):
     b = r.b
@@ -79,18 +81,19 @@ def mode_de(h, c):
     if c in ('ouvrier', 'fermier', 'cuisine'): return 'h'
     return dict(noble='d', savant='s', technicien='r', courrier='r').get(c, 'n')
 
-def tete_var(h, v, fem, mode, p):
-    r = R(f"{h}_t{v:02d}{'f' if fem else 'm'}_{mode}")
-    col = TEINTES[(v + v//10) % len(TEINTES)]; cut = CUTS_F[(v + v//5) % len(CUTS_F)]
-    if h in ('hk', 'bg'): pass                      # Harkonnen chauves, soeurs voilees : le corps suffit
+def tete_var(h, v, fem, mode, p, genre='a'):
+    """hair, House cap and skull of variant v (tools/tetes_traits.py)"""
+    r = R(f"{h}_t{v:02d}{'f' if fem else 'm'}_{mode}{genre}")
+    col = TEINTES[(v + v//10) % len(TEINTES)]
+    if h == 'hk':
+        if mode != 'cas':                           # same skin as the face of the variant
+            peau = PEAUX[h][(VISAGES[v][0] + bool(fem)) % 6]
+            T_.harkonnen(r, v, genre, m_(peau), m_(teinte_(peau, .84)))
+    elif h == 'bg': T_.soeur(r, v, col)
     elif mode == 'cas' or h == 'fr':                # casque ou turban du corps : seules les meches des femmes depassent
-        if fem and v % 2: hair(r, 'tresse' if v % 4 == 1 else 'queue', col, False, -4.2 if mode == 'cas' else -2.2, True)
-    else:
-        coiffe = mode == 'c' or mode == 'd' and h != 'at'
-        if fem: hair(r, cut, col, mode != 'h', -6.7, True)
-        elif mode == 'h': hair(r, 'court', col, False, -6.7, False)
-        else: coupe(r, dict(d=1, r=2, s=3).get(mode, 0), col)
-        if coiffe: coiffe_maison(r, h, p)
+        if fem and v % 2: hair(r, ['tresse', 'queue', 'natte2', 'long'][v//2 % 4] if mode != 'cas' else 'tresse' if v % 4 == 1 else 'queue', col, False, -4.2 if mode == 'cas' else -2.2, True)
+        if v in T_.RARE and genre != 'e' and mode != 'cas': T_.balafre(r)
+    else: T_.civil(r, h, v, fem, mode, genre, p, col, hair, coupe, coiffe_maison)
     return r
 
 # ---------------------------------------------------------------- faces
@@ -147,8 +150,10 @@ def visage(h, v, fem, genre='a'):
         for x in (1, 2, 5, 6): f[5][x] = creux if oeil == 2 else ombre
     if oeil == 2: f[4][0] = f[4][7] = creux
     acolyte = h == 'bg'
-    if acolyte:
-        for x in (1, 2, 5, 6): f[4][x] = creux
+    if acolyte:                                  # the sisters' eyes sit one row higher, above the veil
+        for x in (1, 2, 5, 6): f[4][x] = creux; f[3][x] = peau
+        f[3][1] = f[3][6] = blanc; f[3][2] = f[3][5] = iris
+        for x in (1, 2, 5, 6): f[2][x] = rang
     else:
         f[4][1] = f[4][6] = blanc; f[4][2] = f[4][5] = iris
         if oeil == 4: f[4][5] = 'c9cdd0'; f[4][6] = 'dad6d0'
@@ -213,6 +218,7 @@ def visage(h, v, fem, genre='a'):
             w, y, hh, d, a = {0: (.6, -4.6, 1.6, 1.4, 0), 1: (.8, -4.9, 2.3, 1.8, 0), 2: (.7, -5.3, 2.9, 2.2, 24), 3: (.8, -4.9, 2.3 if s < 0 else 1.1, 1.8, 0)}[oreille]
             x = 4.05 if s > 0 else -4.05-w
             b('head', x, y, -.9, w, hh, d, P_, (0, a*s, 0), (4.05*s, y, -.9) if a else None, bord=O_)
+    if acolyte: T_.yeux_soeur(r, m_(iris))
     # brows
     zb = -4.45
     if chauve:   # a bare bony ridge
@@ -282,6 +288,7 @@ CASQUES = dict(
     griffe='a_blanc', plaque=('a_beige', 'a_grisf', 'a_clair'), poudre='a8936c', lampes=((-3.4, -5.2, -5.2, 2, .6, .5), (1.4, -5.2, -5.2, 2, .6, .5))),
   sy_ferme=dict(haut=(1, 4, -8.7, -5.6, -5.9), bas=(-4, 4, -3.9, -.2, -5.9), cote=(5.8, -6.8, -1.4, -2.4, 2.4), dessus=(-9.4, 4.9, -4.8, 4.8), cape=(-11, 4),
     griffe='sy_acier', plaque=('sy_brun', 'sy_acier2', 'sy_paille'), poudre='8d8266', lampes=((-3.7, -5.2, -6.2, 2.7, .8, .7), (1, -5.2, -6.2, 2.7, .8, .7))))
+CASQUES['sa_tireur'] = CASQUES['sa_bashar'] = CASQUES['sa_ferme']     # same helmet, the ranks add to it
 # 20 combinations: brow mark, mask mark, side piece, crown, dead lens. Two variants share at most three of them.
 USURES = [(0, 0, 2, 1, 0), (1, 0, 1, 2, 0), (2, 1, 0, 3, 0), (3, 2, 2, 2, 0), (0, 3, 3, 2, 1), (4, 0, 4, 3, 0), (1, 4, 0, 2, 0), (5, 1, 1, 4, 0), (2, 2, 3, 1, 1), (0, 5, 2, 3, 0),
   (3, 4, 1, 0, 1), (4, 3, 0, 4, 0), (5, 0, 4, 1, 1), (1, 2, 4, 4, 0), (3, 5, 1, 4, 0), (3, 3, 4, 1, 0), (4, 1, 2, 2, 1), (5, 4, 3, 3, 0), (0, 2, 1, 2, 1), (1, 5, 3, 4, 1)]
@@ -318,6 +325,7 @@ def usure(nom, v):
     elif dessus == 4: b('head', -.5, yc-.3, -wc+.3, 1, .8, 2*wc-.6, pl); b('head', -wc+.3, yc-.25, -.5, 2*wc-.6, .7, 1, pl)  # welded cross
     if lampe and G['lampes']:
         L = G['lampes'][v//4 % len(G['lampes'])]; b('head', L[0]-.12, L[1]-.12, L[2]-.1, L[3]+.24, L[4]+.24, L[5]+.1, 'h_sous')
+    T_.fittings(r, nom, G, v); T_.rang(r, nom)
     return r
 
 # ---------------------------------------------------------------- folds of the turbans, scarves and caps (cloth of the House only)
@@ -342,12 +350,13 @@ def etoffe(nom, v):
     y, z = (-1.1, -5.55) if garde else (-2.25, -4.85) if fr else (-2.6, -5.25)
     if (k+t) % 3 == 1: b('head', -4.75, y+.2, z-.12, 9.5, .6, .5, c2)
     elif (k+t) % 3 == 2: b('head', 0 if s > 0 else -4.6, y+.1, z-.15, 4.6, 1.7, .5, c)
+    if fr: T_.plis(r, v, ht+.6, c)
     return r
 
 # ---------------------------------------------------------------- sets
 # relief that is not a House class -> set of heads
-FIXES = dict(barbarian='hk_assaut', archerbarbarian='hk_capuche', chiefbarbarian='hk_chef', shieldmaiden='sa_ferme', norsemenarcher='sa_ferme', norsemenchief='sa_ferme', sy_knight='sy_ferme')
-FERMES = {('hk', 'garde'): 'hk_ligne', ('hk', 'tireur'): 'hk_capuche', ('co', 'garde'): 'sa_ferme', ('co', 'tireur'): 'sa_ferme', ('at', 'garde'): 'at_ferme', ('at', 'tireur'): 'at_ferme'}
+FIXES = dict(barbarian='hk_assaut', archerbarbarian='hk_capuche', chiefbarbarian='hk_chef', shieldmaiden='sa_ferme', norsemenarcher='sa_tireur', norsemenchief='sa_bashar', sy_knight='sy_ferme')
+FERMES = {('hk', 'garde'): 'hk_ligne', ('hk', 'tireur'): 'hk_capuche', ('co', 'garde'): 'sa_ferme', ('co', 'tireur'): 'sa_tireur', ('at', 'garde'): 'at_ferme', ('at', 'tireur'): 'at_ferme'}
 
 def signature(r): return hashlib.md5(json.dumps(r.p, sort_keys=True, default=str).encode()).hexdigest()
 
@@ -375,14 +384,14 @@ def ecrire_tetes(P, MAISONS, CL, reliefs):
             genre = 'a' if h == 'bg' else {'medic': 'm', 'enfant': 'e'}.get(c, 'a')
             def calques(v, fem):
                 l = [] if ferme else pose(visage(h, v, fem, genre))
-                l += pose(tete_var(h, v, fem, mode, P[h]))
+                l += pose(tete_var(h, v, fem, mode, P[h], genre))
                 if ferme: l += pose(usure(ferme, v))
                 elif mode == 'cas': l += pose(etoffe(h+'_garde', v))
                 elif h == 'fr': l += pose(etoffe('fr_turban', v))
                 return l
             man['jeux'][f'{h}_{c}'] = jeu(ferme and f'{h}_{ferme}' or f'{h}_{mode}{genre}', calques)
     for n, j in FIXES.items():
-        man['jeux'][n] = jeu(j, (lambda v, fem: pose(visage('hk', v, False, 'g'))) if j == 'hk_chef' else (lambda v, fem, j=j: pose(usure(j, v))))
+        man['jeux'][n] = jeu(j, (lambda v, fem: pose(visage('hk', v, False, 'g')) + pose(tete_var('hk', v, False, 'c', P['hk'], 'g'))) if j == 'hk_chef' else (lambda v, fem, j=j: pose(usure(j, v))))
     for n, j in man['tetes'].items(): print(n, *(f"{x}: {len({tuple(l) for l in j[x]})}/{NV}" for x in 'mf'))
     for d in reliefs: json.dump(man, open(d+'/relief/_tetes.json', 'w'), separators=(',', ':'))
     return man
