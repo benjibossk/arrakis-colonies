@@ -65,7 +65,7 @@ def contract(faction, item, count, solari, deps, x, y):
 NO_TAX = '/dune_decree {p} export' # any delivery the Emperor counts as a tribute
 TRIBUTE = '/dune_decree {p}'             # the tribute itself: price of the House, dune_imperium.js
 MC = 'minecolonies:'
-TEAM_REWARDS = ('dunemm:spice_block',)     # claimed once per team, like every item of a repeatable quest; the rest once per player
+TEAM_REWARDS = ('dunemm:spice_block', 'dunemm:spice')     # claimed once per team, like every item of a repeatable quest; the rest once per player
 
 # The first quests open with any oath: a player chooses a House before anything else
 OATHS = ['c00s/o_' + f for f in FACTIONS]
@@ -126,8 +126,19 @@ CH = [
         Q('farm', [('dunemm:farmsand', 16)], [('minecraft:wheat_seeds', 16)], ['pump'], 6, 0),
         Q('brass', [('create:brass_ingot', 16)], [('create:electron_tube', 4)], ['press'], 4, 2),
     ]),
+    # Completed by dune_first_colony.js, which reads the state of the colony
+    ('c025', MC + 'blockhuttownhall', [
+        Q('camp', [(MC + 'supplycampdeployer', 1)], [('minecraft:bread', 16)], ['c00/wood'], 0, 0),
+        Q('hall', ['custom:' + MC + 'blockhuttownhall'], [('dunemm:mesquite_planks', 32)], ['camp'], 2, 0, size=1.5),
+        # the apple and the bow are hard to find in the desert and go into the huts of the next quests
+        Q('builder', ['custom:' + MC + 'blockhutbuilder'], [('minecraft:sandstone', 64), ('minecraft:apple', 1)], ['hall'], 4, 0),
+        Q('homes', ['custom:' + MC + 'blockhutcitizen'], [('minecraft:torch', 32), ('minecraft:bow', 1)], ['builder'], 6, -1),
+        Q('food', ['custom:' + MC + 'blockhutcook'], [('minecraft:bread', 32), ('dune:literjon', 1)], ['builder'], 6, 1),
+        Q('guard', ['custom:' + MC + 'blockhutguardtower'], [('minecraft:iron_sword', 1), ('minecraft:shield', 1)], ['homes'], 8, -1),
+        Q('town', ['custom:' + MC + 'blockhuttownhall'], [('dune:solari', 32), ('minecraft:iron_ingot', 16)], ['food', 'guard'], 10, 0, size=1.5),
+    ]),
     ('c03', 'dunemm:plasteel_ingot', [
-        Q('iron', [('minecraft:iron_ingot', 32)], [('create:iron_sheet', 8)], [], 0, 0),
+        Q('iron', [('minecraft:iron_ingot', 32)], [('create:iron_sheet', 8)], ['c02/brass'], 0, 0),
         Q('plasteel', [('dunemm:plasteel_ingot', 8)], [('dune:plasteel_sheet', 4)], ['iron'], 2, 0),
         Q('armor', [('dunemm:plasteel_chestplate', 1)], [('dunemm:plasteel_sword', 1)], ['plasteel'], 4, -1),
         Q('shield', [('dune:holtzman_shield', 1)], [('dune_worms:thumper', 1)], ['plasteel'], 4, 1),
@@ -269,7 +280,7 @@ CH = [
         Q('d_eye', [('minecraft:calcite', 32)], [('dune:literjon', 2), ('minecraft:torch', 32)], ['c03/armor'], 0, 0),
         Q('d_brush', [('minecraft:packed_ice', 16)], [('dunemm:spiced_ration', 8)], ['d_eye'], 2, 0),
         Q('d_neck', [('dunemm:spice_lamp', 8)], [('dune:holtzman_shield', 1)], ['d_brush'], 4, 0),
-        Q('d_boss', ['check'], [('dunemm:spice_block', 4), ('dune:solari', 32)], ['d_neck'], 6, 0, icon='dunemm:crysknife'),
+        Q('d_boss', ['custom:dunemm:crysknife'], [('dunemm:spice_block', 4), ('dune:solari', 32)], ['d_neck'], 6, 0, icon='dunemm:crysknife'),
         Q('d_relic', [('dune:water_ring', 8)], [('dunemm:spice', 64), ('dune:solari', 32)], ['d_boss'], 8, 0),
     ]),
     ('c08', 'minecraft:spyglass', [
@@ -386,7 +397,7 @@ def reward(rid, spec, repeat=None):
         return '{ command: %s, icon: %s, id: "%s", permission_level: 2, silent: true, type: "command" }' % (
             q(spec), stack(reward_icon(spec)), rid)
     item, n = spec
-    # The book takes spice once per team, so it gives spice blocks back once per team: with one claim
+    # The book takes spice once per team, so it gives spice back once per team: with one claim
     # for each player, four friends got back more than the main line asks for (docs/BALANCE.md)
     team = 'team_reward: true, ' if repeat or item in TEAM_REWARDS else ''
     return '{ %sid: "%s", item: %s, %stype: "item" }' % ('count: %d, ' % n if n > 1 else '', rid, stack(item), team)

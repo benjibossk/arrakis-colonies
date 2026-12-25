@@ -6,7 +6,7 @@
 	icon: { id: "dunemm:crysknife" }
 	id: "2AAA17A5D31BAF5E"
 	images: [ ]
-	order_index: 10
+	order_index: 11
 	quest_links: [ ]
 	quests: [
 		{
@@ -25,7 +25,7 @@
 			dependencies: ["7ECC0A40F196DB86"]
 			id: "25ED37DA386A1716"
 			rewards: [
-				{ count: 16, id: "65D6C59570920138", item: { count: 1, id: "dunemm:spice" }, type: "item" }
+				{ count: 16, id: "65D6C59570920138", item: { count: 1, id: "dunemm:spice" }, team_reward: true, type: "item" }
 			]
 			tasks: [
 				{ id: "33FB4341F6106A3E", item: { count: 1, id: "dune:water_ring" }, type: "item" }

@@ -139,6 +139,35 @@
   "Brass",
   "Unlocks advanced automation."
  ],
+ "c025": "The First Colony",
+ "c025/camp": [
+  "Supply Camp",
+  "Five chests make a supply camp. Use it on flat, solid rock, well away from open sand, and choose the style of your House. The barrel by the hay holds a town hall, a build tool and the first supplies."
+ ],
+ "c025/hall": [
+  "Found the Colony",
+  "Place the town hall with the build tool, in the style of your House, then use the block to found the colony. The first four settlers arrive on their own. The ground around it now belongs to you."
+ ],
+ "c025/builder": [
+  "The First Builder",
+  "Craft a builder's hut and place it near the town hall. Open the block and order its construction: the builder raises their own hut first. Bring what they ask for."
+ ],
+ "c025/homes": [
+  "A Roof for Each",
+  "Settlers without a bed grow bitter. Have a residence built, then others: new settlers only come when there is room."
+ ],
+ "c025/food": [
+  "Food and Water",
+  "Have a dining hall built and keep it stocked, or your settlers will starve. Set a windtrap beside it: a colony without water does not last."
+ ],
+ "c025/guard": [
+  "Someone on Watch",
+  "Raiders find every colony in the end. Have a guard tower built and give the guard a weapon and armor."
+ ],
+ "c025/town": [
+  "A Real Town",
+  "Have the builder raise their own hut, then the town hall, to level 2. The desert now has your name on it."
+ ],
  "c03": "Steel and Plasteel",
  "c03/iron": [
   "Scavenged Iron",
@@ -491,7 +520,7 @@
  ],
  "c07/d_boss": [
   "A Night in the Open",
-  "Spend a whole night together in the deep desert, without walls. Check this off at dawn, if you are all still alive."
+  "Spend a whole night together in the deep desert, without walls. The quest ends by itself at dawn, if everyone online in the team stayed out there, awake and alive."
  ],
  "c07/d_relic": [
   "The Dead Are Water",

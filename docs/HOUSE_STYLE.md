@@ -10,6 +10,9 @@ The House banners are the first reference: `docs/curseforge/img/house_{at,co,ct,
 
 ## Rules
 
+- **Mandatory: every NPC wears relief clothes.** No flat skin, no vanilla villager, whether it is a named NPC, a
+  merchant, a guard or an extra. Its name carries the marker `"insertion":"dune:<house>/<job>"` (`dune:pnj/<name>` for
+  a named NPC, drawn in `tools/pnj_dune.py`). `tools/ci_checks.py` refuses a preset or a summoned villager without one.
 - Same body build for everyone: layered boxes over a plain skin, few colours, no fine detail.
 - Two or three colours per House, taken from the palette `P` in `tools/habitants_dune.py`.
 - One outfit, one haircut and one headgear per job. The job must be readable from afar.

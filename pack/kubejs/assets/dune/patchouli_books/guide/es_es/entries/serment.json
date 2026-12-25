@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Tras el accidente, el capítulo $(l)El Juramento$() del libro de misiones te hace elegir bando. La elección es definitiva: no se admite un segundo juramento.$(br2)Tu equipo comparte el progreso: poneos de acuerdo antes de jurar."
+   "text": "En tu primera llegada, una pantalla muestra las seis potencias, su mundo natal, su dificultad y su objetivo: ahí eliges tu bando. La elección es definitiva: un segundo juramento se rechaza.$(br2)Cada uno jura por sí mismo, pero tu equipo comparte el progreso: poneos de acuerdo antes.$(br2)Los mensajes aparecen a la derecha de la pantalla; la tecla $(l)Z$() abre el diario, que los guarda todos."
   },
   {
    "type": "patchouli:text",

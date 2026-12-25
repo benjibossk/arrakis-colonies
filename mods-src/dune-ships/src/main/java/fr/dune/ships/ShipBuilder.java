@@ -283,6 +283,9 @@ public final class ShipBuilder {
         if (!helm.landed()) {
             return Result.refused("not_landed").message();
         }
+        if (helm.cargo() != null) {
+            return Result.refused("laden").message();
+        }
         for (Entity entity : passengers(craft)) {
             if (entity != player) {
                 return Result.refused("aboard", entity.getDisplayName()).message();
