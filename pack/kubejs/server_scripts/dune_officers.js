@@ -81,6 +81,7 @@ function officerDecide(server, p, choice) {
     // a true blow of the player: the camp falls, the body is left and the tasks count, as for any captain killed
     server.runCommandSilent(`damage ${v.uuid} 100000 minecraft:player_attack by ${p.username}`)
     addRep(p, -5, 'executed', f)
+    tlRemember(p, f)      // dune_tleilax.js
     p.tell(TR('officer.executed').color('red'))
     return
   }

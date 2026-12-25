@@ -145,6 +145,11 @@ ServerEvents.tick(e => {
       if (far(en) > DUEL_RING + 1 || Math.abs(en.y - p.y) > 6) en.teleportTo(d.last[0], d.last[1], d.last[2])
       if (t % 10 == 2) foeAim(en, p)
     })
+    // one who is not to be killed stops before it (a ghola, dune_tleilax.js)
+    if (DUELS[d.key].yields && living[0].getHealth() <= living[0].getMaxHealth() * DUELS[d.key].yields) {
+      living[0].discard()
+      return duelEnd(s, id, 'won')
+    }
     if (DUELS[d.key].drugged && !d.woke && living[0].getHealth() <= living[0].getMaxHealth() / 2) {
       d.woke = true
       s.runCommandSilent(`effect clear ${d.foes[0]} minecraft:slowness`)
