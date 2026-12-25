@@ -78,6 +78,7 @@ function stormEnd(server) {
   server.runCommandSilent('weather clear')
   tellArrakis(server, TR(great ? 'storm.great_end' : 'surv.storm_end').color('yellow'))
   if (great) deepRenew(server)
+  if (great && typeof digStorm == 'function') digStorm(server)   // dune_dig.js
 }
 
 function stormExposed(p) {

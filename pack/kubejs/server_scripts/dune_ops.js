@@ -497,7 +497,8 @@ function opsTimes(s, p) {
   }
   let past = opsHistory(s)
   past.slice(0, 3).forEach(h => opsTimesOf(s, p, h.id, h.way, h.n, h.log, h.won ? 'won' : 'lost'))
-  if (!opsLive(data) && !past.length) p.tell(TR('op.time.none').color('gray'))
+  const dug = typeof digTimes == 'function' && digTimes(s, p)   // dune_dig.js
+  if (!opsLive(data) && !past.length && !dug) p.tell(TR('op.time.none').color('gray'))
 }
 function opsOperator(s, p, what) {
   let data = opsLoad(s)
