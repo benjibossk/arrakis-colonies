@@ -19,7 +19,7 @@ Effort: **S** one script or one table, **M** a new system on top of existing fil
 3. **Supply comes before the leaders.** A leader with nothing to command only writes chat lines. A front gives work to the factory, the pilot and the fighter on the same evening, and later gives the leaders something to decide.
 4. The leaders of the Houses should be **scripted**, free and offline. A language model must not decide anything.
 5. Players command groups of soldiers with four orders, and conquer the lands of the war map. We recommend our own soldiers, which exist as patrols, and no new mod (section 3.9).
-6. The books become six eras. The base, the machines and the colony are kept from one era to the next.
+6. The books become six eras. The base, the machines and the colony are kept from one era to the next. [BOOKS_COVERAGE.md](BOOKS_COVERAGE.md) compares the plan with all the books and adds nine chapters: about 200 hours per profile with four players if everything is built, then an endless game (E).
 7. Difficulty follows an average number of players, is frozen for each battle, and can be fixed by the host.
 
 ## 2. Hours today
@@ -395,13 +395,13 @@ Choice: each possible plan gets a score from temper, mood, purse and the map, th
 | Era | Facts used | What changes in the world | Final battle | Two hinges |
 | --- | --- | --- | --- | --- |
 | 1. Dune, 10191 | Fall of Arrakeen, Muad'Dib, defeat of the Emperor | The present game | Plain of Arrakeen | Who takes the throne; is the spice threatened |
-| 2. Messiah, 12 years later | The Jihad, the conspiracy, the ghola, the stone burner | Fremen patrols in the cities, pilgrims, Tleilaxu sellers, fronts on the other worlds | Enfeil, enlarged | Is the conspiracy found; is the ghola trusted |
-| 3. Children, about 9 years later | Regency of Alia, the Preacher, Jacurutu, green land spreading | Green regions grow, water is cheaper, fewer worms near them, spice dearer | The Keep, against Alia's guard | Alia falls or is saved; the desert is kept or not |
-| 4. God Emperor, 3,500 years later | Leto II, the Fish Speakers, the Ixians, the Sareer, Siona | Most regions green except the last desert. Spice by quota, House armies forbidden, one ruler sets the orders | A rebel army raised in secret, or the Fish Speakers led against it | Serve or rebel; who keeps the hidden spice |
-| 5. Heretics, 1,500 years later | Rakis is desert again, Sheeana, Honored Matres, Miles Teg, spice from the tanks | Worms return in number, a second source of spice lowers prices, a new enemy with fast fighters | Defence of Rakis | Save Rakis or lose it; join or refuse the Matres |
-| 6. Chapterhouse, just after | A green world made into desert, the last worms, two orders that merge | A region of Wallach IX, which stands in for Chapterhouse, turned into desert by the players, worms carried there | Assault on the Matres' stronghold | Merge the orders or fight; where the worms live |
+| 2. Messiah, after 12 years of Paul's reign | The Jihad, the conspiracy, the ghola, the stone burner | Fremen patrols in the cities, pilgrims, Tleilaxu sellers, fronts on the other worlds | Enfeil, enlarged (content of the film, not of the book) | Is the conspiracy found; is the ghola trusted |
+| 3. Children, 9 years after Paul leaves for the desert | Regency of Alia, the Preacher, Jacurutu, Farad'n on Salusa Secundus, tigers sent at the twins, qanats broken to slow the green land | Green regions grow or are held back, water is cheaper, fewer worms near them, spice dearer | The Fremen civil war, around the qanats. *Our branch*: the Keep, against Alia's guard | Alia falls or is saved; the desert is kept or not |
+| 4. God Emperor, about 3,500 years later | Leto II, the Fish Speakers, the Ixians, the Sareer, Siona | Most regions green except the last desert. **No worms except Leto.** Spice by quota, Houses without power, one ruler sets the orders | The ambush at Onn, then the bridge near Tuono. *Our branch*: a rebel army raised in secret, or the Fish Speakers led against it | Serve or rebel; who keeps the hidden spice |
+| 5. Heretics, about 1,500 years after Leto's death | Rakis is desert again, Sheeana, Honored Matres, Miles Teg, Gammu (the former Giedi Prime), spice from the tanks | Worms are back, born from Leto's sandtrout. A second source of spice lowers prices, a new enemy with fast fighters | Rakis: hold until one worm is taken away. In the book the planet is lost on purpose | One worm leaves, or, *our branch*, Rakis is saved; join or refuse the Matres |
+| 6. Chapterhouse, soon after | A green world made into desert, the last worms, two orders joined by Murbella | A region of Wallach IX, which stands in for Chapterhouse, turned into desert by the players, worms carried there | Gammu, then Junction, where victory is a trap | Merge the orders or fight; where the worms live |
 
-Dates and facts are from memory of the novels and must be checked against the wiki export before texts are written.
+These facts were checked on 2026-12-25; the corrections and what stays unverified are in [BOOKS_COVERAGE.md](BOOKS_COVERAGE.md), sections 2 and 14. *Our branch* marks an outcome that is not in the books. Sources disagree on exact years, so no date is shown in game after era 1. Read the wiki page or the book of a chapter before writing its texts.
 
 **The base is safe.** Rakis is lost only on the war map, never in the world. New green regions (`dune_green.js`) do not start within 200 blocks of a colony unless its owner asks.
 
@@ -411,12 +411,12 @@ Dates and facts are from memory of the novels and must be checked against the wi
 | --- | --- | --- | --- | --- |
 | 1 | Chronicle, two hinges, vote | `dune_acts.js`, `dune_war.js`, great battle | S | 2-3 h |
 | 2 | Conspiracy chain, ghola, fronts off Arrakis | `dune_jihad.js`, `dune_enfeil.js`, `dune_tleilax.js`, `dune_atomics.js` | M | 10-12 h |
-| 3 | Green against desert, Jacurutu site, Alia | `dune_green.js`, `dune_sietch.js`, `dune_schools.js` | M | 10-12 h |
+| 3 | Green against desert, civil war, Jacurutu site, Salusa, Alia | `dune_green.js`, `dune_sietch.js`, `dune_schools.js`, `laza_tiger` | M | 10-12 h |
 | 4 | Quota economy, Fish Speakers, Leto as an event more than a fight | `dune_choam.js`, `dune_imperium.js` | L | 10 h |
-| 5 | Honored Matres, siege of Rakis | front, `dune_prana.js` | L | 10 h |
-| 6 | Make a desert, carry worms | `dune_green.js` reversed, `dune_lift.js` | L | 8-10 h |
+| 5 | Honored Matres, Gammu, last stand on Rakis | front, `dune_prana.js`, `dune_lift.js`, Giedi Prime | L | 10 h |
+| 6 | Make a desert, carry worms, Junction | `dune_green.js` reversed, `dune_lift.js`, great battle | L | 8-10 h |
 
-Eras 4 to 6 need new outfits, voices and bosses, so they come last.
+Eras 4 to 6 need new outfits, voices and bosses, so they come last. The nine added chapters are not counted here (`BOOKS_COVERAGE.md`, section 6).
 
 ### 6.3 Start again without losing the base
 
@@ -427,7 +427,7 @@ Eras 4 to 6 need new outfits, voices and bosses, so they come last.
 
 One **legacy** per era, chosen by the group and small: one more free squad per operation, a caravan 10 % cheaper, one more plan fragment per site, or veterans (one company with 25 % more health).
 
-After any era the group may also choose **a new cycle**: back to era 1 with other tempers, another first ruler, and hinges that remember the last cycle. An era played again should take 6 to 8 h (E), because the base is ready.
+After any era the group may also choose **a new cycle**: back to era 1 with other tempers, another first ruler, and hinges that remember the last cycle. An era played again should take 6 to 8 h (E), because the base is ready. New cycles open after era 2, so that the endless game does not wait for era 6.
 
 ## 7. One long loop per profile
 
@@ -454,12 +454,14 @@ Plan fragments always have two paths, work or people. A plan is unlocked for the
 
 First full pass, alone / four players.
 
-| Profile | Today | After batches 1 to 3 | After batch 6 (eras 1 and 2) | With all eras |
-| --- | --- | --- | --- | --- |
-| Builder | 30-35 / 20-25 | 55 / 40 | 75 / 55 | 110 / 85 |
-| Explorer | 35-40 / 25-30 | 50 / 35 | 75 / 55 | 110 / 85 |
-| Fighter | 30 / 20-22 | 45 / 35 | 65 / 50 | 100 / 80 |
-| Colony | 45-60 / 35-45 | 65 / 50 | 80 / 65 | 115 / 95 |
+| Profile | Today | After batches 1 to 3 | After batch 6 (eras 1 and 2) | With all eras | With the nine chapters, four players |
+| --- | --- | --- | --- | --- | --- |
+| Builder | 30-35 / 20-25 | 55 / 40 | 75 / 55 | 110 / 85 | 200 |
+| Explorer | 35-40 / 25-30 | 50 / 35 | 75 / 55 | 110 / 85 | 201 |
+| Fighter | 30 / 20-22 | 45 / 35 | 65 / 50 | 100 / 80 | 200 |
+| Colony | 45-60 / 35-45 | 65 / 50 | 80 / 65 | 115 / 95 | 202 |
+
+The last column holds 135 to 152 hours seen once and 50 to 65 hours of renewing systems. The second part is a budget, not a forecast: real play could give 130 to 240 (`BOOKS_COVERAGE.md`, section 9).
 
 These hours are only worth it if battles stay different from each other. If the timed evening shows that the third operation is boring, add variety before adding eras.
 
@@ -474,7 +476,9 @@ These hours are only worth it if battles stay different from each other. If the 
 | 4 | Convoys and the escort order, outposts and their defence, colony companies, marriage, betrayal, assassination | M-L | Depth for groups |
 | 5 | Plan fragments, trade routes, six champions | M | Explorers and fighters |
 | 6 | Chronicle, votes, legacy, eras 1 and 2 | M | Long game |
-| 7 | Era 3, then 4, 5, 6 one at a time | M, then L each | High cost per hour |
+| 6b | Chapters C1, C2 and C4, new cycle, card of the evening | M | Cheap, mostly existing systems; opens the endless game early |
+| 7 | Era 3 with chapter C5 and two memories. **Then stop, play and measure.** Then eras 4, 5, 6 with C6 to C9, one at a time | M, then L each | High cost per hour |
+| 8 | The Scattering: expeditions drawn from lists | L | Needs the shared world built for era 4 |
 
 **Why not the leaders first.** They were the first idea and are cheaper to code. But most plans of 5.5 need something in the world that players can answer, and the front is that thing. In batch 1 the House's speaker already announces the operation.
 
@@ -636,7 +640,8 @@ Test 20 soldiers against 20 alone, before the rest: it decides batches 1 and 2.
 | Our soldier code costs more than expected | The rules do not depend on it; Villager Recruits stays a second choice (section 3.9) |
 | Factory goods create money | `balance_model.py` in the checks |
 | Too many chat lines, 11 languages | Three lines a day for the front; few keys, sentences with parameters |
-| Eras need many models and voices | Eras 1 to 3 first, with what exists |
+| Eras need many models and voices | Eras 1 to 3 first, with what exists. One shared world for all distant places |
+| 200 hours become filler | Never the same place, enemy and plan twice in an era; a real ending after each era; stop and measure after era 3 |
 | Scripted leaders become predictable | Tempers drawn at each era, method changed after two failures |
 | Platform rules on AI | No model in the pack. Separately, check the disclosure rules for content already made with AI before release (#172 to #174) |
 
@@ -649,3 +654,5 @@ Test 20 soldiers against 20 alone, before the rest: it decides batches 1 and 2.
 | 3 | Must every end of the story need an army, also for the Bene Gesserit and the smugglers? | Yes, they call an ally's army and pay for it |
 | 4 | Do eras follow the books, or may players change them? | Players may change them at two hinges per era |
 | 5 | A new era resets the war and halves reputation, and keeps the base. Is that right? | Yes, after a vote |
+| 6 | Are the books of Brian Herbert and Kevin J. Anderson welcome? | Yes, as optional memories, never needed to finish |
+| 7 | After era 3, do we build eras 4 to 6? | Decide with hours measured in play |
