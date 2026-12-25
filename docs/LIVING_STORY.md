@@ -153,6 +153,16 @@ One player alone gives general orders before the battle, then takes one role at 
 
 **Victory:** the command post taken with four of the six posts of your side held. **Defeat:** the army has no reserve left and holds fewer than two posts, or 45 minutes have passed. After a defeat the depot keeps half of its stock, the lines already taken are kept until the next war day, and the House sends one company free. A defeat is a delay, not the loss of a save.
 
+**As built (lot 2, `dune_battle_engine.js` and `dune_battle.js`; not tried in game).** Where this differs from the rest of 3.4 to 3.8 and section 8, the code is right:
+
+- No ornithopter and no worm yet. The vehicles are a loaned buggy and sandbike (4 spice fuel each) and an enemy buggy moved by script, without an NPC driver.
+- A company is raised by handing in 4 muster orders. Followers appear 26 blocks behind their leader, because soldiers only follow within 32.
+- One great battle per House triumph; the eras are counted elsewhere (`eraDeed`, `battle_arrakeen`). No great battle is fought at Enfeil.
+- The Bene Gesserit have no troops and cannot open one.
+- The guns are ours: two blocks each, placed only in air. A shell or a charge is particles and damage, only on the field, which is chosen at least 250 blocks from a colony known at that time. Create Big Cannons is not used and its settings are untouched.
+- The number of soldiers shown is one setting (`dune_front_soldiers`, 120 by default; `/dune_front soldiers 40` on a modest host), lowered when the server slows. It has not been measured in game.
+- When the last player leaves, soldiers and guns are removed and the battle waits in figures.
+
 ### 3.5 What we ask from the technical study
 
 The way to do it, and the cost, are studied in `BIG_BATTLES_PERF.md` (separate branch, not merged when this was written). These are the needs of the design.
