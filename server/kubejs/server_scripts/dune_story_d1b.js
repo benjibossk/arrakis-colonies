@@ -4,7 +4,7 @@
 Object.assign(OPS_PLACES, {
   // an empty flat at the foot of the sietch, and the caves where nobody lives any more
   lure: { planet: 'arrakis', from: 'sietch', near: 120, far: 180 },
-  refuge: { planet: 'arrakis', from: 'sietch', near: 320, far: 420, rock: true },
+  overhang: { planet: 'arrakis', from: 'sietch', near: 320, far: 420, rock: true },
   // Caladan under Count Fenring: a fishing hamlet, the dead Duke's castle, and a cove between the two
   hamlet: { planet: 'caladan', find: 'caladan_hamlet' },
   castle: { planet: 'caladan', find: 'caladan_keep' },
@@ -29,9 +29,9 @@ Object.assign(OPS, {
         opsStep('child', 'search', 'sietch', ['explorer'], 2, { caches: 6, need: 2, spread: 36 })
       ],
       leave: [
-        opsStep('drum', 'use', 'lure', ['explorer'], 3, { caches: 3, item: 'dune:thumper', label: true, sneak: true, spread: 24 }),
-        opsStep('people', 'escort', 'refuge', ['fighter', 'explorer'], 3, { from: 'sietch', people: 'fremen_rifleman', radius: 20, wounded: 6, ambush: 5, troops: ['sardaukar', 'harkonnen_rifleman'] }),
-        opsStep('water', 'carry', 'refuge', ['colony'], 10, { from: 'sietch', loads: 3, ambush: 4, troops: ['harkonnen_trooper', 'harkonnen_rifleman'] }),
+        opsStep('drum', 'use', 'lure', ['explorer', 'builder'], 3, { caches: 3, item: 'dune:thumper', label: true, sneak: true, spread: 24 }),
+        opsStep('people', 'escort', 'overhang', ['fighter', 'explorer'], 3, { from: 'sietch', people: 'fremen_rifleman', radius: 20, wounded: 6, ambush: 5, troops: ['sardaukar', 'harkonnen_rifleman'] }),
+        opsStep('water', 'carry', 'overhang', ['colony'], 10, { from: 'sietch', loads: 3, ambush: 4, troops: ['harkonnen_trooper', 'harkonnen_rifleman'] }),
         opsStep('ship', 'clear', 'lure', ['fighter'], 3, { troops: ['sardaukar'], guards: 6 })
       ]
     }
@@ -45,18 +45,17 @@ Object.assign(OPS, {
       quota: [
         opsStep('hamlet', 'go', 'hamlet', ['explorer'], 5, {}),
         opsStep('table', 'give', 'hamlet', ['colony'], 7, { items: [['minecraft:cooked_cod', 32], [OPS_BREAD, 16]] }),
-        opsStep('ledgers', 'use', 'castle', ['explorer'], 3, { caches: 3, item: 'minecraft:paper', label: true, sneak: true, spread: 20, limit: 20 }),
+        opsStep('ledgers', 'use', 'castle', ['explorer', 'builder'], 3, { caches: 3, item: 'minecraft:paper', label: true, sneak: true, spread: 20 }),
         opsStep('nets', 'carry', 'hamlet', ['colony', 'fighter'], 5, { from: 'cove', loads: 4, ambush: 4, troops: ['corrino_trooper'] })
       ],
       banner: [
         opsStep('veterans', 'calm', 'hamlet', ['colony'], 6, { item: OPS_BREAD, troops: ['atreides_trooper'], guards: 6 }),
         opsStep('banner', 'build', 'castle', ['builder'], 2, { block: '_banner', count: 8 }),
-        opsStep('garrison', 'clear', 'castle', ['fighter'], 2, { troops: ['corrino_trooper', 'corrino_trooper', 'sardaukar'], guards: 7 }),
+        opsStep('garrison', 'clear', 'castle', ['fighter', 'explorer'], 2, { troops: ['corrino_trooper', 'corrino_trooper', 'sardaukar'], guards: 7 }),
         opsStep('night', 'hold', 'castle', ['fighter'], 7, { sec: 420, waves: 3, guards: 5, troops: ['corrino_trooper', 'sardaukar'] }),
         opsStep('winter', 'give', 'hamlet', ['colony'], 5, { items: [[OPS_WATER, 16], [OPS_WOOL, 16]] })
       ]
-    },
-    d1_caladan: { hamlet: 'fisher', ledgers: 'margot', nets: 'fisher', veterans: 'fisher', banner: 'gurney', night: 'gurney', winter: 'fisher' }
+    }
   },
   // the school of Ginaz against House Moritani, as Duncan Idaho told it: fight with the last pupils, or win before the Houses
   d1_ginaz: {
@@ -74,18 +73,19 @@ Object.assign(OPS, {
       law: [
         opsStep('court', 'go', 'pavilion', ['explorer'], 5, {}),
         opsStep('proofs', 'search', 'pavilion', ['explorer'], 2, { caches: 7, need: 4, spread: 40 }),
-        opsStep('plates', 'use', 'pavilion', ['explorer'], 3, { caches: 4, item: 'minecraft:paper', label: true, sneak: true, spread: 26, limit: 20 }),
+        opsStep('plates', 'use', 'pavilion', ['explorer', 'builder'], 3, { caches: 4, item: 'minecraft:paper', label: true, sneak: true, spread: 26, limit: 20 }),
         opsStep('sons', 'calm', 'pavilion', ['colony'], 1, { item: OPS_WATER, troops: ['atreides_trooper'], guards: 6 }),
         opsStep('answer', 'clear', 'pavilion', ['fighter'], 2, { troops: ['brigand', 'brigand', 'brigand_rifleman'], guards: 7 })
       ]
-    },
-    d1_ginaz: { shore: 'idaho', swords: 'idaho', duel: 'moritani', lesson: 'idaho', pupils: 'idaho', court: 'jessica', proofs: 'jessica', plates: 'jessica', sons: 'idaho', answer: 'moritani' }
+    }
   }
 })
 
 CHAPTERS.push({
   id: 'd1b', era: 1, free: true, parts: ['d1_sietch', 'd1_caladan', 'd1_ginaz'],
   voices: {
-    d1_sietch: { elders: 'chani', galleries: 'jessica', raid: 'chani', child: 'jessica', drum: 'stilgar', people: 'chani', water: 'jessica', ship: 'stilgar' }
+    d1_sietch: { elders: 'chani', galleries: 'jessica', raid: 'chani', child: 'jessica', drum: 'stilgar', people: 'chani', water: 'jessica', ship: 'stilgar' },
+    d1_caladan: { hamlet: 'fisher', ledgers: 'margot', nets: 'fisher', veterans: 'fisher', banner: 'gurney', night: 'gurney', winter: 'fisher' },
+    d1_ginaz: { shore: 'idaho', swords: 'idaho', duel: 'moritani', lesson: 'idaho', pupils: 'idaho', court: 'jessica', proofs: 'jessica', plates: 'jessica', sons: 'idaho', answer: 'moritani' }
   }
 })

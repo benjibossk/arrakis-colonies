@@ -41,8 +41,8 @@ function boot(w) {
   const on = {}, late = []
   const hook = name => (a, b) => { (on[name] = on[name] || []).push(b ? { type: a, fn: b } : { fn: a }) }
   const level = dim => ({
-    dimension: dim, isLoaded: () => !w.unloaded, getHeight: () => 65,
-    getBlock: (x, y, z) => ({ x, y, z, id: w.blocks[w.key(dim, x, y, z)] || (y < 65 ? 'dune:sand' : 'minecraft:air'), level: { dimension: dim } }),
+    dimension: dim, isLoaded: pos => !w.unloaded && !(w.edge !== undefined && pos && pos.x > w.edge), getHeight: () => 65,
+    getBlock: (x, y, z) => ({ x, y, z, id: w.blocks[w.key(dim, x, y, z)] || (y < 65 ? (w.water ? 'minecraft:water' : 'dune:sand') : 'minecraft:air'), level: { dimension: dim } }),
     getEntities: () => w.mobs.filter(m => m.dim == dim), getUncachedNoiseBiome: (x, y, z) => ({ getRegisteredName: () => w.biome ? w.biome(x * 4, z * 4) : 'dune:rock' }),
     findNearestMapStructure: (tag, at) => { w.asked[tag] = dim; const apart = 700 + 600 * Object.keys(w.asked).indexOf(tag); return w.find ? { getX: () => at.x + apart, getZ: () => at.z + 700 } : null }
   })
@@ -69,8 +69,8 @@ function boot(w) {
     joueurs: () => w.players.slice(), playerNamed: (_, n) => w.players.find(p => p.username == n) || null, soundAt() {}, frontGive: (_, p, n) => { w.paid += n }, addRep() {},
     warGet: () => ({ aim: { atreides: 25, harkonnen: 25, corrino: 25, fremen: 25 }, pool: { atreides: 9, harkonnen: 9, corrino: 9, fremen: 9 } }), warPut() {},
     dvButton: k => text(w, k, []), dvTellraw() {}, dvCount: (p, i) => p.bag[i] || 0, dvTake: (p, i, n) => { assert((p.bag[i] || 0) >= n, 'took what was not there: ' + i); p.bag[i] -= n },
-    dvTravelOpen: () => true, dvShut: () => false, frontPlayerCount: () => w.players.length, difficultyName: () => 'standard', Item: { of: i => ({ getHoverName: () => i }) },
-    FrontPos: function () {}, CampHeightmap: {}, ArkPos: function (x, y, z) { this.x = x; this.z = z }, ArkRegistries: {}, ArkRL: { parse: x => x }, ArkTagKey: { create: (_, x) => x },
+    dvTravelOpen: () => true, dvShut: (_, k) => k == w.shut, frontPlayerCount: () => w.players.length, difficultyName: () => 'standard', Item: { of: i => ({ getHoverName: () => i }) },
+    FrontPos: function (x) { this.x = x }, CampHeightmap: {}, ArkPos: function (x, y, z) { this.x = x; this.z = z }, ArkRegistries: {}, ArkRL: { parse: x => x }, ArkTagKey: { create: (_, x) => x },
     eraDeed: (_, d) => w.deeds.push(d), eraShows: () => true,
     BlockEvents: { rightClicked: hook('click'), placed: hook('placed'), broken: hook('broken') }, EntityEvents: { death: hook('death') }, PlayerEvents: { loggedIn: hook('login') },
     ItemEvents: { entityInteracted: hook('talk') }, ServerEvents: { tick: hook('tick'), commandRegistry() {} } }
@@ -81,7 +81,7 @@ function boot(w) {
   g.flush = () => { while (late.length) late.shift()() }
   g.second = n => { for (let i = 0; i < (n || 1); i++) { w.now += 1000; on.tick.forEach(h => h.fn({ server: s })); g.flush() } }
   g.run = () => g.X.opsLoad(s).run
-  g.kill = m => { m.alive = false; w.mobs.splice(w.mobs.indexOf(m), 1); m.server = s; m.getTags = () => ({ contains: t => m.tags.indexOf(t) >= 0 }); on.death.filter(h => !h.type).forEach(h => h.fn({ entity: m })) }
+  g.kill = (m, by) => { m.alive = false; w.mobs.splice(w.mobs.indexOf(m), 1); m.server = s; m.getTags = () => ({ contains: t => m.tags.indexOf(t) >= 0 }); on.death.filter(h => !h.type).forEach(h => h.fn({ entity: m, source: { player: by === undefined ? w.players[0] : by } })) }
   g.fall = p => { p.getTags = () => ({ contains: () => false }); p.server = s; on.death.forEach(h => h.fn({ entity: p })) }
   g.click = (p, x, y, z) => {
     let stopped = false
@@ -290,6 +290,73 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
   assert(!JSON.parse(g.w.saved.dune_ops_history)[0].won)
   clean(g, id + '/' + way + ' lost')
 }))
+
+// ---------- a hostile world ----------
+const dist = (a, b) => a.dim == b.dim ? Math.hypot(a.x - b.x, a.z - b.z) : 0
+// a load is carried on foot and a limit runs from the step before: both ends stay within reach, wherever the sites are
+ways.forEach(([id, way]) => [false, true].forEach(find => {
+  const run = begin(id, way, find)[0].run()
+  X.OPS[id].ways[way].forEach((step, n, all) => {
+    const from = step.kind == 'carry' ? step.from : step.limit && n ? all[n - 1].place : null
+    if (from) assert(dist(run.places[from], run.places[step.place]) <= 600, `${id}/${way}/${step.id}: ${Math.round(dist(run.places[from], run.places[step.place]))} blocks to go`)
+  })
+}))
+ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
+  const name = `${id}/${way}/${step.id}`
+  const upTo = () => { const [g, p] = begin(id, way, false); for (let i = 0; i < n; i++) play(g, p, g.run()); return [g, p] }
+  if (step.caches) {
+    // water everywhere: every mark still has its own spot
+    let [g, p] = upTo()
+    g.w.water = true
+    play(g, p, g.run())
+    assert(!g.run() || g.run().step == n + 1, name + ': not finished on water')
+    // half of the place is not loaded: no mark goes there (unless they stand already, set with the step before)
+    ;[g, p] = upTo()
+    const from = g.run().places[step.kind == 'carry' ? step.from : step.place]
+    const early = g.run().caches && g.run().caches.step == step.id
+    g.w.edge = from.x
+    play(g, p, g.run(), true)
+    if (!early && step.spread) g.run().caches.at.forEach(c => assert(c[0] <= from.x, name + ': a mark on ground that is not loaded'))
+    // a block set on a mark: the mark climbs over it, and the block can be broken
+    ;[g, p] = upTo()
+    goTo(p, g.run().places[step.kind == 'carry' ? step.from : step.place])
+    g.second(2)
+    const run = g.run(), c = run.caches.at[0].slice(), key = g.w.key(p.dim, c[0], c[1], c[2])
+    const broken = () => { let stopped = false; g.on.broken.forEach(h => h.fn({ player: p, server: g.s, block: { id: g.w.blocks[key], x: c[0], y: c[1], z: c[2], level: { dimension: p.dim } }, cancel: () => { stopped = true } })); return stopped }
+    if (g.w.blocks[key] == 'minecraft:barrel') assert(broken(), name + ': a mark can be broken')
+    g.w.blocks[key] = 'minecraft:stone'
+    assert(!broken(), name + ': a block nobody can break')
+    g.second(6)
+    assert.strictEqual(g.run().caches.at[0][1], c[1] + 1, name + ': the mark stays under the block')
+    play(g, p, g.run())
+    assert(!g.run() || g.run().step == n + 1, name + ': not finished after a block was set on a mark')
+    if (g.run()) { g.X.opsOperator(g.s, p, 'fail'); g.flush() }
+    delete g.w.blocks[key]
+    clean(g, name + ' block on a mark')
+  }
+  if (step.kind == 'calm') {
+    // men killed by a worm or a fall are not held against the players
+    const [g, p] = upTo()
+    goTo(p, g.run().places[step.place])
+    g.second(2)
+    g.w.mobs.slice().forEach(m => { if (m.tags.indexOf('dop_angry') >= 0) g.kill(m, null) })
+    g.second(3)
+    assert(g.run() && g.run().step == n + 1 || !g.run() && JSON.parse(g.w.saved.dune_ops_history)[0].won, name + ': lost without a player to blame')
+  }
+}))
+// a mission with soldiers to fight sends them at the players
+ways.forEach(([id, way]) => { if (X.OPS[id].ways[way].some(s => s.kind == 'clear')) assert(X.OPS[id].hunt, id + ': its enemies only answer blows') })
+// killing Fremen costs reputation, but for the enemies of a mission
+assert(/!ent\.tags\.contains\('dop_foe'\)\) killReps/.test(src('dune_factions.js')))
+// Enfeil: closed in the first era until the Fremen win, open to all from the second
+{
+  const at = voyages.indexOf('const dvShut'), box = { era: 1, won: 0 }
+  vm.createContext(Object.assign(box, { eraLoad: () => ({}), eraOf: () => ({ n: box.era }), server: { persistentData: { getInt: () => box.won } } }))
+  vm.runInContext(planets + '\n' + voyages.slice(at, voyages.indexOf('\n', at)) + '\nthis.shut = k => dvShut(server, k)', box)
+  assert(box.shut('enfeil') && !box.shut('giedi'))
+  box.won = 1; assert(!box.shut('enfeil'))
+  box.won = 0; box.era = 2; assert(!box.shut('enfeil'))
+}
 
 // ---------- what the data names exists ----------
 const java = src2('mods-src/dune-creatures', /Troop\.java$/), tags = path.join(kube, 'data', 'dune', 'tags', 'worldgen', 'structure'), built = path.join(kube, 'data', 'dune', 'worldgen', 'structure')

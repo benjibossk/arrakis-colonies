@@ -23,7 +23,7 @@ Object.assign(OPS, {
         opsStep('ground', 'go', 'parade', ['explorer'], 5, {}),
         opsStep('stores', 'use', 'parade', ['explorer', 'builder'], 2, { caches: 4, item: OPS_CHARGE, label: true, spread: 30, limit: 20 }),
         opsStep('officers', 'clear', 'parade', ['fighter'], 2, { troops: ['sardaukar'], guards: 8 }),
-        opsStep('orders', 'search', 'parade', ['explorer'], 2, { caches: 7, need: 3, spread: 40 }),
+        opsStep('orders', 'search', 'parade', ['explorer', 'colony'], 2, { caches: 7, need: 3, spread: 40 }),
         opsStep('leave', 'go', 'ravine', ['explorer', 'fighter'], 1, { limit: 10 })
       ],
       recruits: [
@@ -49,20 +49,20 @@ Object.assign(OPS, {
         opsStep('dunes', 'clear', 'battery', ['fighter'], 2, { troops: ['brigand', 'brigand_rifleman'], guards: 6 })
       ],
       cape: [
-        opsStep('guns', 'use', 'battery', ['explorer'], 8, { caches: 3, item: OPS_CHARGE, label: true, sneak: true, spread: 26 }),
+        opsStep('guns', 'use', 'battery', ['explorer'], 6, { caches: 3, item: OPS_CHARGE, label: true, sneak: true, spread: 26 }),
         opsStep('gunners', 'clear', 'battery', ['fighter'], 2, { troops: ['brigand_rifleman', 'brigand'], guards: 7 }),
         opsStep('beacons', 'build', 'battery', ['builder'], 1, { block: '_rod', count: 4 }),
         opsStep('first', 'escort', 'battery', ['fighter', 'explorer'], 2, { from: 'strand', people: 'fremen_warrior', radius: 18, wounded: 6, friends: 3, ambush: 6, troops: ['brigand', 'brigand_rifleman'] }),
         opsStep('camp', 'give', 'battery', ['colony'], 4, { items: [[OPS_WATER, 16], [OPS_BREAD, 16]] })
       ]
-    },
-    d2_landing: { strand: 'farok', fires: 'farok', barges: 'stilgar', beach: 'stilgar', dunes: 'elder', guns: 'stilgar', gunners: 'farok', beacons: 'stilgar', first: 'farok', camp: 'elder' }
+    }
   }
 })
 
 CHAPTERS.push({
   id: 'd2b', era: 2, free: true, parts: ['d2_salusa', 'd2_landing'],
   voices: {
-    d2_salusa: { ground: 'irulan', stores: 'stilgar', officers: 'bashar', orders: 'irulan', roll: 'irulan', recruits: 'bashar', rations: 'stilgar', return: 'bashar' }
+    d2_salusa: { ground: 'irulan', stores: 'stilgar', officers: 'bashar', orders: 'irulan', roll: 'irulan', recruits: 'bashar', rations: 'stilgar', return: 'bashar' },
+    d2_landing: { strand: 'farok', fires: 'farok', barges: 'stilgar', beach: 'stilgar', dunes: 'elder', guns: 'stilgar', gunners: 'farok', beacons: 'stilgar', first: 'farok', camp: 'elder' }
   }
 })
