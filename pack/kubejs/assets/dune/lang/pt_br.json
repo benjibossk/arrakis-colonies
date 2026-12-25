@@ -901,5 +901,19 @@
   "dune.still.share": "A tribo lhe entrega a sua parte da água.",
   "dune.still.enough": "A tribo já contou água suficiente sua por hoje. O alambique recebe o corpo mesmo assim.",
   "dune.still.refused": "Os Fremen não deixam você tocar no alambique deles.",
-  "dune.why.deathstill": "Água entregue à tribo"
+  "dune.why.deathstill": "Água entregue à tribo",
+  "dune.officer.yields": "O capitão de %s depõe a lâmina. A vida dele é sua: decida.",
+  "dune.officer.ransom": "[Resgate: %s solari]",
+  "dune.officer.recruit": "[Recrutar]",
+  "dune.officer.execute": "[Executar]",
+  "dune.officer.ransomed": "A Casa dele paga o resgate (%s solari). Ele volta para casa.",
+  "dune.officer.recruited": "Ele jura lealdade a %s e conta o que sabe. A guerra pende para o seu lado.",
+  "dune.officer.executed": "A lâmina cai. A Casa dele vai se lembrar.",
+  "dune.officer.no_recruit": "Ele não vai servir você hoje: é preciso ter jurado a uma Casa rival, e só um oficial por dia.",
+  "dune.officer.none": "Você não tem prisioneiro aqui.",
+  "dune.officer.not_yours": "Este prisioneiro pertence a outra pessoa.",
+  "dune.officer.escaped": "Você esperou demais: o capitão voltou a empunhar a lâmina.",
+  "dune.why.ransom": "Oficial resgatado",
+  "dune.why.turned": "Oficial cooptado",
+  "dune.why.executed": "Prisioneiro executado"
 }

@@ -23,6 +23,14 @@ Running, jumping and walking at a steady pace on sand all make noise. A yellow m
 ## The water of the dead
 A fighter you kill leaves a body. Carry it to the death-still of a sietch, beside the water seller, and use the body on the still. The water goes to the tribe: the first six bodies of a day raise your standing with the Fremen, and every third one earns you a literjon. Harkonnen and Corrino are turned away.
 
+## Officers taken alive
+Strike an enemy captain down to a quarter of his strength and he yields instead of dying. Choose in the chat (click the captain to see the choices again):
+- **Ransom**: his House pays 40 solari (within the daily limit for fighting).
+- **Recruit** (if you have sworn): your House moves closer to its aim in the war; his House resents it. Once a day.
+- **Execute**: it counts as a kill, and his House will remember it.
+
+Either way his camp is broken. If you wait more than three minutes, he takes up his blade again.
+
 ## The Emperor's tribute
 The team owes spice at a fixed interval (5 days of play by default). If it is not paid, Sardaukar come for one of you. They leave once they have killed, or after 10 minutes.
 

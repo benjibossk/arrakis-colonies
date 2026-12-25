@@ -901,5 +901,19 @@
   "dune.still.share": "La tribu te remet ta part de l'eau.",
   "dune.still.enough": "La tribu a assez compté ton eau pour aujourd'hui. L'alambic prend tout de même le corps.",
   "dune.still.refused": "Les Fremen ne te laissent pas toucher à leur alambic.",
-  "dune.why.deathstill": "Eau donnée à la tribu"
+  "dune.why.deathstill": "Eau donnée à la tribu",
+  "dune.officer.yields": "Le capitaine (%s) dépose sa lame. Sa vie est à toi : décide.",
+  "dune.officer.ransom": "[Rançon : %s solari]",
+  "dune.officer.recruit": "[Recruter]",
+  "dune.officer.execute": "[Exécuter]",
+  "dune.officer.ransomed": "Sa Maison paie la rançon (%s solari). Il rentre chez lui.",
+  "dune.officer.recruited": "Il prête serment à %s et dit ce qu'il sait. La guerre penche de ton côté.",
+  "dune.officer.executed": "La lame tombe. Sa Maison s'en souviendra.",
+  "dune.officer.no_recruit": "Il ne te servira pas aujourd'hui : il faut avoir juré à une Maison rivale, et un seul officier par jour.",
+  "dune.officer.none": "Tu ne tiens aucun prisonnier ici.",
+  "dune.officer.not_yours": "Ce prisonnier appartient à un autre.",
+  "dune.officer.escaped": "Tu as trop attendu : le capitaine a repris sa lame.",
+  "dune.why.ransom": "Officier rançonné",
+  "dune.why.turned": "Officier retourné",
+  "dune.why.executed": "Prisonnier exécuté"
 }

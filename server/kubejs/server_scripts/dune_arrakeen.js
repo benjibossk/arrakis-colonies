@@ -179,11 +179,8 @@ ItemEvents.entityInteracted(e => {
   })
 })
 
-EntityEvents.death(e => {
-  const en = e.entity
-  if (!en.tags.contains('dune_capitaine')) return
-  const p = e.source.player
-  if (!p) return
+function cityStrike(en, p) {
+  if (!p || !en.tags.contains('dune_capitaine')) return
   CITY_NAMES.forEach(name => {
     const c = DUNE_CITIES[name]
     if (!c.prey.some(f => en.tags.contains('camp_' + f))) return
@@ -192,7 +189,8 @@ EntityEvents.death(e => {
     p.persistentData.putBoolean(c.k + '_hit', true)
     p.tell(TR(c.k + '.hit').color('gold'))
   })
-})
+}
+EntityEvents.death(e => cityStrike(e.entity, e.source.player))
 
 ServerEvents.commandRegistry(e => {
   const { commands: C, arguments: A } = e

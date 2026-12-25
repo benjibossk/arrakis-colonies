@@ -901,5 +901,19 @@
   "dune.still.share": "部族が水の分け前を渡してくれた。",
   "dune.still.enough": "今日はもう部族が十分に水を数えた。それでも蒸留器は亡骸を受け取る。",
   "dune.still.refused": "フレメンは蒸留器に触れることを許さない。",
-  "dune.why.deathstill": "部族に捧げた水"
+  "dune.why.deathstill": "部族に捧げた水",
+  "dune.officer.yields": "%sの隊長が刃を置いた。命はお前のものだ。決めろ。",
+  "dune.officer.ransom": "[身代金：%sソラリ]",
+  "dune.officer.recruit": "[配下にする]",
+  "dune.officer.execute": "[処刑する]",
+  "dune.officer.ransomed": "彼の家が身代金を払った（%sソラリ）。彼は帰っていく。",
+  "dune.officer.recruited": "彼は%sに忠誠を誓い、知ることを話した。戦況はこちらに傾く。",
+  "dune.officer.executed": "刃が振り下ろされた。彼の家は忘れないだろう。",
+  "dune.officer.no_recruit": "今日は仕えようとしない。敵対する家への誓いが必要で、士官は一日一人までだ。",
+  "dune.officer.none": "ここにお前の捕虜はいない。",
+  "dune.officer.not_yours": "この捕虜は別の者のものだ。",
+  "dune.officer.escaped": "待ちすぎた。隊長は再び刃を取った。",
+  "dune.why.ransom": "士官の身代金",
+  "dune.why.turned": "士官の寝返り",
+  "dune.why.executed": "捕虜の処刑"
 }

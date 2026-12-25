@@ -901,5 +901,19 @@
   "dune.still.share": "部落把你应得的那份水给了你。",
   "dune.still.enough": "部落今天已经记下了你足够多的水。蒸馏器仍然收下了遗体。",
   "dune.still.refused": "弗雷曼人不许你碰他们的蒸馏器。",
-  "dune.why.deathstill": "献给部落的水"
+  "dune.why.deathstill": "献给部落的水",
+  "dune.officer.yields": "%s的队长放下了刀。他的性命归你，做决定吧。",
+  "dune.officer.ransom": "[赎金：%s 索拉里]",
+  "dune.officer.recruit": "[招募]",
+  "dune.officer.execute": "[处决]",
+  "dune.officer.ransomed": "他的家族付了赎金（%s 索拉里）。他回家了。",
+  "dune.officer.recruited": "他向%s宣誓效忠，说出了所知的一切。战局向你倾斜。",
+  "dune.officer.executed": "刀落下了。他的家族会记住此事。",
+  "dune.officer.no_recruit": "他今天不会为你效力：你须向敌对家族宣誓，且每天只能招募一名军官。",
+  "dune.officer.none": "这里没有你的俘虏。",
+  "dune.officer.not_yours": "这个俘虏属于别人。",
+  "dune.officer.escaped": "你犹豫得太久，队长又拿起了刀。",
+  "dune.why.ransom": "军官已赎回",
+  "dune.why.turned": "军官倒戈",
+  "dune.why.executed": "处决俘虏"
 }

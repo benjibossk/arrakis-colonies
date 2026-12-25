@@ -901,5 +901,19 @@
   "dune.still.share": "La tribu te da tu parte del agua.",
   "dune.still.enough": "La tribu ya ha contado suficiente agua tuya por hoy. El destilador toma el cuerpo igualmente.",
   "dune.still.refused": "Los Fremen no te dejan tocar su destilador.",
-  "dune.why.deathstill": "Agua entregada a la tribu"
+  "dune.why.deathstill": "Agua entregada a la tribu",
+  "dune.officer.yields": "El capitán de %s depone su hoja. Su vida es tuya: decide.",
+  "dune.officer.ransom": "[Rescate: %s solaris]",
+  "dune.officer.recruit": "[Reclutar]",
+  "dune.officer.execute": "[Ejecutar]",
+  "dune.officer.ransomed": "Su Casa paga el rescate (%s solaris). Vuelve a casa.",
+  "dune.officer.recruited": "Jura lealtad a %s y cuenta lo que sabe. La guerra se inclina hacia tu bando.",
+  "dune.officer.executed": "La hoja cae. Su Casa lo recordará.",
+  "dune.officer.no_recruit": "Hoy no te servirá: hace falta jurar a una Casa rival, y un solo oficial al día.",
+  "dune.officer.none": "No tienes ningún prisionero aquí.",
+  "dune.officer.not_yours": "Este prisionero es de otro.",
+  "dune.officer.escaped": "Has esperado demasiado: el capitán ha vuelto a empuñar su hoja.",
+  "dune.why.ransom": "Oficial rescatado",
+  "dune.why.turned": "Oficial pasado al otro bando",
+  "dune.why.executed": "Prisionero ejecutado"
 }

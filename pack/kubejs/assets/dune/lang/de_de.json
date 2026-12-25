@@ -901,5 +901,19 @@
   "dune.still.share": "Der Stamm gibt dir deinen Anteil am Wasser.",
   "dune.still.enough": "Der Stamm hat für heute genug von deinem Wasser gezählt. Die Blase nimmt den Leichnam trotzdem.",
   "dune.still.refused": "Die Fremen lassen dich ihre Blase nicht anrühren.",
-  "dune.why.deathstill": "Wasser für den Stamm"
+  "dune.why.deathstill": "Wasser für den Stamm",
+  "dune.officer.yields": "Der Hauptmann (%s) legt die Klinge nieder. Sein Leben gehört dir: entscheide.",
+  "dune.officer.ransom": "[Lösegeld: %s Solari]",
+  "dune.officer.recruit": "[Anwerben]",
+  "dune.officer.execute": "[Hinrichten]",
+  "dune.officer.ransomed": "Sein Haus zahlt das Lösegeld (%s Solari). Er kehrt heim.",
+  "dune.officer.recruited": "Er schwört %s die Treue und verrät, was er weiß. Der Krieg neigt sich dir zu.",
+  "dune.officer.executed": "Die Klinge fällt. Sein Haus wird es nicht vergessen.",
+  "dune.officer.no_recruit": "Er dient dir heute nicht: dafür brauchst du einen Eid auf ein rivalisierendes Haus, und nur ein Offizier pro Tag.",
+  "dune.officer.none": "Du hast hier keinen Gefangenen.",
+  "dune.officer.not_yours": "Dieser Gefangene gehört einem anderen.",
+  "dune.officer.escaped": "Du hast zu lange gewartet: Der Hauptmann greift wieder zur Klinge.",
+  "dune.why.ransom": "Offizier ausgelöst",
+  "dune.why.turned": "Offizier übergelaufen",
+  "dune.why.executed": "Gefangener hingerichtet"
 }

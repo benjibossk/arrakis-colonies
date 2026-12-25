@@ -901,5 +901,19 @@
   "dune.still.share": "La tribù ti dà la tua parte d'acqua.",
   "dune.still.enough": "La tribù ha contato abbastanza della tua acqua per oggi. Il distillatore prende comunque il corpo.",
   "dune.still.refused": "I Fremen non ti lasciano toccare il loro distillatore.",
-  "dune.why.deathstill": "Acqua donata alla tribù"
+  "dune.why.deathstill": "Acqua donata alla tribù",
+  "dune.officer.yields": "Il capitano di %s depone la lama. La sua vita è tua: decidi.",
+  "dune.officer.ransom": "[Riscatto: %s solari]",
+  "dune.officer.recruit": "[Arruolare]",
+  "dune.officer.execute": "[Giustiziare]",
+  "dune.officer.ransomed": "La sua Casa paga il riscatto (%s solari). Torna a casa.",
+  "dune.officer.recruited": "Giura fedeltà a %s e rivela ciò che sa. La guerra pende dalla tua parte.",
+  "dune.officer.executed": "La lama cala. La sua Casa se ne ricorderà.",
+  "dune.officer.no_recruit": "Oggi non ti servirà: occorre aver giurato a una Casa rivale, e un solo ufficiale al giorno.",
+  "dune.officer.none": "Qui non hai nessun prigioniero.",
+  "dune.officer.not_yours": "Questo prigioniero è di un altro.",
+  "dune.officer.escaped": "Hai aspettato troppo: il capitano ha ripreso la lama.",
+  "dune.why.ransom": "Ufficiale riscattato",
+  "dune.why.turned": "Ufficiale passato dall'altra parte",
+  "dune.why.executed": "Prigioniero giustiziato"
 }

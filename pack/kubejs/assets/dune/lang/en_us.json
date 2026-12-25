@@ -901,5 +901,19 @@
   "dune.still.share": "The tribe gives you your share of the water.",
   "dune.still.enough": "The tribe has counted enough of your water for today. The still takes the body all the same.",
   "dune.still.refused": "The Fremen will not let you touch their still.",
-  "dune.why.deathstill": "Water given to the tribe"
+  "dune.why.deathstill": "Water given to the tribe",
+  "dune.officer.yields": "The captain of %s lays down his blade. His life is yours: decide.",
+  "dune.officer.ransom": "[Ransom: %s solari]",
+  "dune.officer.recruit": "[Recruit]",
+  "dune.officer.execute": "[Execute]",
+  "dune.officer.ransomed": "His House pays the ransom (%s solari). He goes home.",
+  "dune.officer.recruited": "He swears to %s and tells what he knows. The war tilts your way.",
+  "dune.officer.executed": "The blade falls. His House will remember it.",
+  "dune.officer.no_recruit": "He will not serve you today: swear to a rival House, and one officer a day.",
+  "dune.officer.none": "You hold no prisoner here.",
+  "dune.officer.not_yours": "This prisoner belongs to another.",
+  "dune.officer.escaped": "You waited too long: the captain has taken up his blade again.",
+  "dune.why.ransom": "Officer ransomed",
+  "dune.why.turned": "Officer turned",
+  "dune.why.executed": "Prisoner executed"
 }

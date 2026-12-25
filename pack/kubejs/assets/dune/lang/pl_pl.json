@@ -901,5 +901,19 @@
   "dune.still.share": "Plemię daje ci twoją część wody.",
   "dune.still.enough": "Plemię policzyło już dziś dość twojej wody. Destylator i tak przyjmuje ciało.",
   "dune.still.refused": "Fremeni nie pozwalają ci dotknąć swojego destylatora.",
-  "dune.why.deathstill": "Woda oddana plemieniu"
+  "dune.why.deathstill": "Woda oddana plemieniu",
+  "dune.officer.yields": "Kapitan (%s) składa broń. Jego życie należy do ciebie: zdecyduj.",
+  "dune.officer.ransom": "[Okup: %s solarów]",
+  "dune.officer.recruit": "[Zwerbuj]",
+  "dune.officer.execute": "[Strać]",
+  "dune.officer.ransomed": "Jego ród płaci okup (%s solarów). Wraca do domu.",
+  "dune.officer.recruited": "Przysięga wierność (%s) i mówi, co wie. Wojna przechyla się na twoją stronę.",
+  "dune.officer.executed": "Ostrze opada. Jego ród to zapamięta.",
+  "dune.officer.no_recruit": "Dziś nie będzie ci służył: trzeba przysięgi wobec wrogiego rodu, a oficer tylko jeden dziennie.",
+  "dune.officer.none": "Nie masz tu żadnego jeńca.",
+  "dune.officer.not_yours": "Ten jeniec należy do kogoś innego.",
+  "dune.officer.escaped": "Czekałeś zbyt długo: kapitan znów chwycił za broń.",
+  "dune.why.ransom": "Wykupiony oficer",
+  "dune.why.turned": "Przewerbowany oficer",
+  "dune.why.executed": "Stracony jeniec"
 }

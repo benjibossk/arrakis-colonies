@@ -901,5 +901,19 @@
   "dune.still.share": "부족이 물의 몫을 나눠 주었다.",
   "dune.still.enough": "부족은 오늘 네 물을 충분히 헤아렸다. 그래도 증류기는 시신을 받는다.",
   "dune.still.refused": "프레멘은 그들의 증류기에 손대게 하지 않는다.",
-  "dune.why.deathstill": "부족에게 바친 물"
+  "dune.why.deathstill": "부족에게 바친 물",
+  "dune.officer.yields": "%s의 대장이 칼을 내려놓았다. 그의 목숨은 네 것이다. 결정하라.",
+  "dune.officer.ransom": "[몸값: %s 솔라리]",
+  "dune.officer.recruit": "[영입]",
+  "dune.officer.execute": "[처형]",
+  "dune.officer.ransomed": "그의 가문이 몸값을 치렀다(%s 솔라리). 그는 고향으로 돌아간다.",
+  "dune.officer.recruited": "그는 %s에 충성을 맹세하고 아는 것을 털어놓았다. 전쟁이 너희 쪽으로 기운다.",
+  "dune.officer.executed": "칼날이 떨어졌다. 그의 가문은 이를 기억할 것이다.",
+  "dune.officer.no_recruit": "오늘은 너를 섬기지 않는다. 적대 가문에 맹세해야 하며, 장교는 하루에 한 명뿐이다.",
+  "dune.officer.none": "여기에는 네 포로가 없다.",
+  "dune.officer.not_yours": "이 포로는 다른 사람의 것이다.",
+  "dune.officer.escaped": "너무 오래 기다렸다. 대장이 다시 칼을 들었다.",
+  "dune.why.ransom": "장교 몸값 석방",
+  "dune.why.turned": "장교 전향",
+  "dune.why.executed": "포로 처형"
 }

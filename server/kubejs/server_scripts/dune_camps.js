@@ -408,9 +408,8 @@ EntityEvents.beforeHurt(e => {
 // Custom tasks of chapter c08 (tools/build_quests.py)
 const CAMP_TASKS = { broken: '3FE0805E7BE35489', visited: '6FBB05D4B720D00B' }
 
-// The captain falls (or the Reverend Mother): the camp is broken
-EntityEvents.death(e => {
-  const ent = e.entity
+// The captain falls (or the Reverend Mother), or is taken alive (dune_officers.js): the camp is broken
+function campBroken(ent, p) {
   if (!ent.tags.contains('dune_capitaine')) return
   const id = campIdDe(ent)
   if (id == '') return                              // captains of the generated sites; the Warden pays in dune_boss.js
@@ -419,7 +418,7 @@ EntityEvents.death(e => {
   const camp = getCamps(s).find(c => c.id == id)     // read before the camp is struck off the list
   finirCamp(s, id)
   if (ent.tags.contains('bene_gesserit')) return
-  const f = duneCampOf(ent), p = e.source.player
+  const f = duneCampOf(ent)
   const gagnants = camp ? campAssaillants(s, camp) : []
   // no spoils for turning on your own
   if (p && !duneIsFriend(getFaction(p), f) && !gagnants.some(q => q.username == p.username)) gagnants.push(p)
@@ -432,12 +431,13 @@ EntityEvents.death(e => {
     q.tell(TR('camp.broken', TR('faction.' + f)).color('gold'))
     musicMoment(q, 'victory')
   })
-})
+}
+EntityEvents.death(e => campBroken(e.entity, e.source.player))
 
 // Friends of a camp: the captain (or the Reverend Mother) hands out rations once per camp
 ItemEvents.entityInteracted(e => {
   const ent = e.target, p = e.entity
-  if (String(e.hand) != 'MAIN_HAND' || !ent.tags.contains('dune_capitaine')) return
+  if (String(e.hand) != 'MAIN_HAND' || !ent.tags.contains('dune_capitaine') || ent.tags.contains('dune_prisoner')) return
   const id = campIdDe(ent)
   if (id == '') return
   const soeurs = ent.tags.contains('bene_gesserit')
