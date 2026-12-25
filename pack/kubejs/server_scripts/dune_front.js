@@ -52,6 +52,8 @@ function frontColonies(s) {
       out.push({ x: c.getCenter().getX(), z: c.getCenter().getZ(), owner: String(c.getPermissions().getOwner()) })
     })
   } catch (err) { console.warn('front: colonies not read: ' + err) }
+  // the outposts (dune_outpost.js) are kept clear like a colony
+  if (typeof outpostPoints == 'function') outpostPoints(s).forEach(q => out.push(q))
   return out
 }
 const frontClear = (colonies, x, z) => !colonies.some(c => Math.hypot(c.x - x, c.z - z) < 250)
@@ -161,6 +163,7 @@ function frontStand(s, f, site, q) {
   q.men.forEach(troop => frontSummon(s, f.id, troop, 'ours', q.id, at, to, 'hold', '', `,"dfq${q.id}"`))
   frontMem.spawned[f.id + ':' + q.id] = true
   if (typeof eraVeterans == 'function') eraVeterans(s, f.id, q.id) // dune_eras.js
+  if (typeof companyLead == 'function') companyLead(s, f, q) // dune_company.js
 }
 
 // ---------- messages and card ----------
@@ -205,7 +208,8 @@ function frontCard(s, p) {
   row.push(dvButton('front.button.way', 'aqua', '/dune_front way'), ' ', dvButton('front.button.attack', 'red', '/dune_front attack'))
   dvTellraw(s, p, row)
   dvTellraw(s, p, [dvButton('front.button.charge', 'gray', '/dune_front charge', FRONT_CHARGE), ' ',
-    dvButton('front.button.baton', 'gray', '/dune_front baton')])
+    dvButton('front.button.baton', 'gray', '/dune_front baton'), ' ', dvButton('convoy.button.card', 'gray', '/dune_convoy'), ' ',
+    dvButton('company.button.card', 'gray', '/dune_company')])
 }
 
 // ---------- the depot ----------
@@ -327,8 +331,11 @@ function frontCommandGroup(s, p, gid, order) {
   if (!q || (q.owner != frontId(p) && frontOnline(s, q.owner))) { p.tell(TR('front.order.not_yours').color('red')); return }
   const men = frontSoldiers(s, 'dfq' + q.id)
   if (!men.length) return
-  let place = { x: men[0].x, z: men[0].z }
-  if (order == 'follow') place = { x: p.x, z: p.z }
+  let place = { x: men[0].x, z: men[0].z }, cart = order == 'escort' ? convoyGuide(men) : null
+  if (order == 'escort') {
+    if (!cart) { p.tell(TR('convoy.no_cart').color('red')); return }
+    place = { x: cart.x, z: cart.z }
+  } else if (order == 'follow') place = { x: p.x, z: p.z }
   else {
     let aim = frontAim(s, p)
     if (aim) place = aim
@@ -344,7 +351,7 @@ function frontCommandGroup(s, p, gid, order) {
   warPut(s, st)
   frontMem.follow[f.id + ':' + q.id] = order == 'follow' ? frontId(p) : ''
   const y = frontHigh(frontLevel(s), Math.floor(place.x), Math.floor(place.z))
-  men.forEach(en => en.frontOrder(order, place.x, y, place.z, order == 'follow' ? frontId(p) : ''))
+  men.forEach(en => en.frontOrder(order, place.x, y, place.z, order == 'follow' ? frontId(p) : cart ? String(cart.uuid) : ''))
   s.runCommandSilent(`title ${p.username} actionbar ${TJ('front.order.done', 'aqua', String(q.id), TO('front.order.' + order))}`)
 }
 
@@ -382,8 +389,9 @@ function frontFoe(s, st, post, troop, extra) {
   frontSummon(s, f.id, troop, 'theirs', 0, frontCampAt(site), frontPostAt(site, f, post), 'attack', extra, '')
 }
 const frontFoeLimit = (s, mine) => {
-  const cap = s.persistentData.getInt('dune_front_soldiers')
-  return Math.min(FRONT_FOES_ALIVE, Math.max(4, (cap || FRONT_ARMY + FRONT_FOES_ALIVE) - mine))
+  // convoys and outposts share the limit of the planet (120, dune_field.js)
+  const free = (s.persistentData.getInt('dune_front_soldiers') || 120) - (typeof fieldLive == 'function' ? fieldLive() : 0)
+  return Math.min(FRONT_FOES_ALIVE, Math.max(4, Math.min(free, FRONT_ARMY + FRONT_FOES_ALIVE) - mine))
 }
 function frontNextWave(s, st, mine) {
   const f = st.front, bat = frontMem.bat, short = frontSpend(f)
@@ -615,6 +623,7 @@ EntityEvents.death(e => {
   const q = f.squads.filter(x => en.getTags().contains('dfq' + x.id))[0]
   if (!q) return
   frontFall(f, q.id, String(en.type).replace('dune_creatures:', ''))
+  if (typeof companyLoss == 'function') companyLoss(s, f, q) // dune_company.js
   warPut(s, st)
   const site = frontSite(s)
   if (frontMem.bat && site && !f.squads.some(x => x.post == q.post && x.men.length)) {
@@ -715,7 +724,7 @@ ServerEvents.commandRegistry(e => {
   }
   const op = x => x.hasPermission(2)
   const group = C.argument('group', A.INTEGER.create(e))
-  Array.from(['follow', 'hold', 'attack']).forEach(o => group.then(C.literal(o).executes(c => {
+  Array.from(['follow', 'hold', 'attack', 'escort']).forEach(o => group.then(C.literal(o).executes(c => {
     const p = c.source.player, id = A.INTEGER.getResult(c, 'group')
     if (!p) return 0
     p.server.scheduleInTicks(1, () => frontCommandGroup(p.server, p, id, o))

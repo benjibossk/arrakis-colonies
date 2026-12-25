@@ -30,6 +30,7 @@ function banquetServe(p) {
     if (n <= BANQUET.paid) addRep(q, BANQUET.rep, 'banquet', 'corrino')
   })
   poisonBowlServed(p.server, guests)
+  if (typeof leadBanquet == 'function') leadBanquet(p.server, p) // dune_leaders.js: a marriage to celebrate
 }
 BlockEvents.rightClicked('create:basin', e => {
   const p = e.player, b = e.block

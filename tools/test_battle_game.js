@@ -127,7 +127,7 @@ function boot(w, file) {
   })
   const war = "\nfunction warGet(s) { const raw = s.persistentData.getString('war'); if (raw) return JSON.parse(raw); const st = warNew(); warPut(s, st); return st }" +
     "\nfunction warPut(s, st) { s.persistentData.putString('war', JSON.stringify(st)) }\n"
-  ;['dune_war_engine.js', 'dune_front_engine.js', 'dune_battle_engine.js'].forEach(f => vm.runInContext(read(f), ctx, { filename: f }))
+  ;['dune_leaders_engine.js', 'dune_war_engine.js', 'dune_front_engine.js', 'dune_battle_engine.js'].forEach(f => vm.runInContext(read(f), ctx, { filename: f }))
   vm.runInContext(war, ctx)
   const keep = Object.assign({}, on)
   vm.runInContext(read('dune_front.js'), ctx, { filename: 'dune_front.js' })
@@ -135,7 +135,7 @@ function boot(w, file) {
   ;['dune_depots.js', 'dune_baton.js', 'dune_follow.js'].forEach(f => vm.runInContext(read(f), ctx, { filename: f }))
   vm.runInContext(fs.readFileSync(file || path.join(DIR, 'dune_battle.js'), 'utf8') +
     '\n;this.g = { battleMem, frontBuildDepot, batonCompany, battleSite, battleAt, battleAttack, battleJoin, battleCard, battleCommand, battleTest, battlePlace, battleDepot, battleEnlist, battleClear: typeof battleClear == \'function\' ? battleClear : null, frontPlace, ' +
-    'FRONT_SQUADS, FRONT_FOES, FRONT_CHIEFS, battleScale }', ctx, { filename: 'dune_battle.js' })
+    'FRONT_SQUADS, FRONT_FOES, FRONT_CHIEFS, battleScale, battleStore, BATTLE_COMPANY, warGet, warPut, leadNew, leadKin }', ctx, { filename: 'dune_battle.js' })
   const fire = (name, e) => (on[name] || []).forEach(a => a[a.length - 1](e))
   return { s, g: ctx.g, on, fire, summon, join, blockAt, command }
 }
@@ -224,6 +224,56 @@ if (loadOnly) {
   const w = makeWorld(), api = boot(w), types = new Set((api.on['EntityEvents.spawned'] || []).map(a => a[0].split(':')[1]))
   Object.keys(api.g.FRONT_SQUADS).forEach(h => api.g.FRONT_SQUADS[h].forEach(t => assert(types.has(t), t)))
   Object.keys(api.g.FRONT_FOES).forEach(h => api.g.FRONT_FOES[h].concat(api.g.FRONT_CHIEFS[h]).forEach(t => assert(types.has(t), t)))
+}
+// ---------- companies lent by a marriage ----------
+{
+  const saved = w => JSON.parse(w.data.war), lent = w => saved(w).lead.effects[0].lent
+  const wed = (w, api, a, b, set) => {
+    const st = api.g.warGet(api.s)
+    st.lead = api.g.leadNew(1)
+    st.lead.effects.push({ id: 1, kind: 'marriage', h: a, a, b, until: st.day + 10, lent: { [a]: 2, [b]: 1 } })
+    if (set) set(st)
+    api.g.warPut(api.s, st)
+  }
+  const told = w => w.said.filter(k => k == 'lead.kin').length
+  // empty depot: the army is far from its limit, so every company counts
+  const run = (a, b, set) => start(1, { seed: 5, empty: true, before: a && ((w, api) => wed(w, api, a, b, set)) })
+  const army = r => r.api.g.battleMem.run.b.companies.reduce((n, c) => n + c.n, 0)
+  const alone = run(), foe = JSON.parse(alone.w.data.dune_battle || '{}').foe || alone.api.g.battleMem.run.b.foe
+  const third = ['corrino', 'fremen', 'smugglers', 'harkonnen'].filter(h => h != foe)[0]
+  const kin = run(third, 'atreides')
+  assert.strictEqual(army(kin), army(alone) + alone.api.g.BATTLE_COMPANY, 'the family sends its company')
+  assert.strictEqual(kin.api.g.battleMem.run.b.raised, 0, 'it is no effort of the players')
+  assert.strictEqual(told(kin.w), 1)
+  assert.deepStrictEqual(lent(kin.w), { [third]: 2, atreides: 0 }, 'used once, and the other House keeps its own')
+  // a second battle of the same marriage brings nobody
+  const st = saved(kin.w)
+  assert.strictEqual(kin.api.g.leadKin(st, 'atreides', foe), 0)
+  // the server stops during the battle: the men are still there, and the loan is not taken again
+  const men = army(kin)
+  seconds(kin.w, kin.api, 5)
+  const again = boot(kin.w)
+  seconds(kin.w, again, 5)
+  assert(again.g.battleMem.run, 'the battle goes on')
+  assert(army({ api: again }) > 0 && army({ api: again }) <= men, 'no company twice')
+  assert.strictEqual(told(kin.w), 0, 'nor said twice')
+  assert.strictEqual(lent(kin.w).atreides, 0)
+  // the battle was prepared against a House that marries ours since: its family does not fight itself, and the loan is kept
+  const enemy = start(1, { seed: 5, empty: true, before: (w, api) => { api.g.battleTest(api.s, w.players[0], 'open'); wed(w, api, foe, 'atreides')
+    const d = api.g.battleDepot(api.s); d.raised = 1; api.g.battleStore(api.s, d) } })
+  assert.strictEqual(enemy.api.g.battleMem.run.b.foe, foe)
+  assert.strictEqual(army(enemy), army(alone) + 1)
+  assert.strictEqual(told(enemy.w), 0)
+  assert.strictEqual(lent(enemy.w).atreides, 1)
+  // every company is raised: there is no room, so the family is not asked and its company waits for another battle
+  const full = start(1, { seed: 5, before: (w, api) => wed(w, api, third, 'atreides') })
+  assert.strictEqual(army(full), full.api.g.battleScale(1).army)
+  assert.strictEqual(told(full.w), 0)
+  assert.strictEqual(lent(full.w).atreides, 1)
+  // the leaders are switched off: as before them
+  const off = run(third, 'atreides', st => { st.leadOff = true })
+  assert.strictEqual(army(off), army(alone))
+  for (const r of [alone, kin, enemy, off]) assert.deepStrictEqual(r.w.bad, [])
 }
 // ---------- a whole battle: the limit, the load, nothing left ----------
 for (const [n, cap] of [[1, 0], [4, 40], [8, 0], [8, 120]]) {
