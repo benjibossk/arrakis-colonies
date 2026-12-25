@@ -16,9 +16,9 @@ enum Topic {
     STANDING(0xFF5CAA80, "rep", "why", "rank", "skill", "hskill"),
     WORLD(0xFFDEBE82);
 
-    /** Said by the survival script without being a warning. */
+    /** Said by the survival or the poison script without being a warning. */
     private static final Pattern HARMLESS = Pattern.compile(
-            "dune\\.surv\\.(windtrap|stilltent|fremkit|ride|no_worm|worm_lost|thumper|storm_end|eruption).*");
+            "dune\\.(surv\\.(windtrap|stilltent|fremkit|ride|no_worm|worm_lost|thumper|storm_end|eruption)|poison\\.(hint|how)).*");
 
     final int color;
     private final String[] keys;
@@ -42,6 +42,9 @@ enum Topic {
         }
         if (key.equals("dune.harvest.sign") || key.equals("dune.harvest.left")) {
             return DANGER; // the worm is coming
+        }
+        if (key.startsWith("dune.harvest.")) {
+            return WORLD; // a patrol or a hook, not a sale
         }
         for (Topic topic : values()) {
             for (String start : topic.keys) {
