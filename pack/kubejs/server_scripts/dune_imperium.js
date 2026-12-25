@@ -150,6 +150,8 @@ function tributeUnpaid(s, ids, online) {
   return true
 }
 function tributeMinute(s, p, seen) {
+  // under the God Emperor the quota takes its place (dune_quota.js): the clock of the tribute stands still
+  if (typeof quotaEra == 'function' && quotaIn(quotaEra(s))) return
   if (seen.indexOf(String(p.uuid)) >= 0) return
   const ids = tributeTeam(p)
   ids.forEach(id => seen.push(id))

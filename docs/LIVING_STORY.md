@@ -471,7 +471,7 @@ These facts were checked on 2026-12-25, with three offline exports of the Dune w
 | 1 | Chronicle, two hinges, vote | `dune_acts.js`, `dune_war.js`, great battle | S | 2-3 h |
 | 2 | Conspiracy chain, ghola, fronts off Arrakis | `dune_jihad.js`, `dune_enfeil.js`, `dune_tleilax.js`, `dune_atomics.js` | M | 10-12 h |
 | 3 | Green against desert, civil war, Jacurutu site, Salusa, Alia | `dune_green.js`, `dune_sietch.js`, `dune_schools.js`, `laza_tiger` | M | Planned 10-12 h, built 1.1-2.5 h (6.5) |
-| 4 | Quota economy, Fish Speakers, Leto as an event more than a fight | `dune_choam.js`, `dune_imperium.js` | L | 10 h |
+| 4 | Quota economy, Fish Speakers, Leto as an event more than a fight | `dune_choam.js`, `dune_imperium.js` | L | Planned 10 h, built 1.0-2.3 h (6.6) |
 | 5 | Honored Matres, Gammu, last stand on Rakis | front, `dune_prana.js`, `dune_lift.js`, Giedi Prime | L | 10 h |
 | 6 | Make a desert, carry worms, Junction | `dune_green.js` reversed, `dune_lift.js`, great battle | L | 8-10 h |
 
@@ -519,7 +519,7 @@ One data file, `dune_story_c5.js`, and small hooks in `dune_eras_engine.js`, `du
 
 - **Two choices that last.** The qanats settle the desert: mended, a green region loses 1 water a day whatever its stage; broken, it loses 1 more, and the spice blows one stage closer. Tabr settles Alia: her answer opens one end and closes the other, and moves the war (Fremen or Atreides). The first win decides; a mission played again changes nothing.
 - **Never stuck.** The end needs one of the two last chapters or the great battle of Arrakeen. A choice made by no mission is asked by the council. Each mission of the main story has a way that stays on Arrakis. A new cycle keeps the old desert until the choice is made again.
-- **After era 3** there is no era 4 yet: the council offers to stay or to start a new cycle, as era 2 did before.
+- **After era 3** the council offers era 4 (6.6), a new cycle, or to stay.
 - **Changed from the plan.** `laza_tiger` takes no orders, so it is only hunted or met on the road of an escort. The civil war is told by the missions, not by a new front. No raid on the qanats runs outside the mission.
 
 **Hours (calculated, not measured).** Same method as `d1b` and `d2b`: distances, counts and fights of each step, low for a player who knows the way and has the goods, probable for a first game.
@@ -533,6 +533,38 @@ One data file, `dune_story_c5.js`, and small hooks in `dune_eras_engine.js`, `du
 The 10 to 12 h of the table in 6.2 are **not** reached. That figure was a guess at one hour a mission; counted, a mission lasts 6 to 28 minutes. The fields to water, the great battle and the factory add time, but they were already counted elsewhere and are not added here.
 
 **Left for later:** D5, the last two of D7, the memories of Salusa and Selim, the timed evening. **Would deserve something new:** models and voices for Ghanima, the Preacher, Farad'n, Tyekanik, Namri and Javid (they speak by text only); a site for Jacurutu (today `fremen_ruins`); a qanat to see in a village; a fight of its own for the trainer of the tigers.
+
+### 6.6 Era 4 as built (batch 7, second part)
+
+Data in `dune_story_c6.js`; the quota in `dune_quota_engine.js` (rules) and `dune_quota.js` (game, `/dune_quota`); small hooks in the eras, operations, tribute, trade, CHOAM and green scripts. Not played in the game yet: `test_era4.js` and `test_story.js` play it on a false world.
+
+| Chapter | Missions, two ways each | When |
+| --- | --- | --- |
+| C6 | The stolen journals (help Siona, or report to Moneo); the order from Ix (deliver, or build a hidden room too); the river (stand by the cart, or unmask the dancers); a roof for the rebels (hide them, or bring them to swear) | In this order |
+| C6, he falls | The bridge | The rebels were hidden |
+| C6, he reigns on | The road to Tuono, with the Fish Speakers. Our own branch | The rebels swore |
+| D4 | The faces of the embassy; the green village (Goygoa) | Free, any order |
+
+- **The quota.** Every mission won for the first time brings a count of 32 spice, more for a group. *Pay*: 1.5 solari a spice, less than a caravan gives, and the watch falls. *Hide*: half is handed over, half goes to a reserve of the group. *Refuse*: nothing is taken, the watch rises by 3. No clock runs, and a count left alone is a refusal when the next mission starts.
+- **The watch**, 0 to 10, also moves with the way chosen in each mission. From 4 the Fish Speakers keep 10 % of trade profits and CHOAM dividends, from 7 they keep 20 %, search villages and find half of the reserve when more is hidden.
+- **Choices that come back.** `turns` replaces, adds or drops a step of a later mission after an earlier way, the watch or the reserve; the group is told which. The flags are written in the run when it starts, so a restart or an answer given meanwhile changes nothing under way.
+- **Two choices that last.** The roof settles Leto, the last mission settles his hidden spice. The first win decides.
+- **The desert.** Green land keeps the spice one stage further away. A desert kept in era 3 makes up for it.
+- **When the era ends** every effect reads the era and becomes neutral; the tribute of the present game stood still and goes on from the same day. A new cycle forgets the watch, but never the spice of the reserve, which can be taken back in any era.
+- **Leto on the stage.** No model was made. A closed cart of about fifty plain blocks floats near the lantern in the steps where he is present; he speaks as "a voice from the cart", and Moneo, Hwi Noree and Nayla carry his word. The cart is placed only in the air and taken away with the mission.
+- **Not done from the plan:** no worms left but Leto; no shields and no private atomics; Houses without power and one ruler who sets the orders of the war; the walled Sareer and the Citadel as places. They would take things from players or change the war for everybody.
+
+**Hours (calculated, not measured).** Same method as 6.5.
+
+| What | Low | Probable |
+| --- | --- | --- |
+| The main story alone, 5 missions, one way each | 0.7 h | 1.7 h |
+| With the two free missions, 7 in all | 1.0 h | 2.3 h |
+| Both ways of all 8 missions, which takes two cycles | 2.3 h | 5.4 h |
+
+The 10 h of 6.2 are **not** reached. The depth is in the consequences: 88 different series of steps come out of the 128 campaigns of the test. That is a reason to play again, not more hours. Digging the spice of the counts is not added.
+
+**Would deserve a real model:** Leto II; the Royal Cart; the Fish Speakers (today the guards of the Atreides); the D-wolves (today the Laza tigers); the Face Dancers (today Fremen in arms); then Siona, Moneo, Hwi Noree, Nayla and Anteac, who speak by text only. And places: the bridge, Onn, Goygoa.
 
 ## 7. One long loop per profile
 

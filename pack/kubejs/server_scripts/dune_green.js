@@ -96,7 +96,7 @@ const greenDesert = server => eraChoice(eraLoad(server), 'desert')
 // Water a region loses a day: the qanats spare the wide ones, the open desert takes one more everywhere
 const greenThirst = (stage, desert) => desert == 'green' ? 1 : (stage >= 2 ? 2 : 1) + (desert == 'kept' ? 1 : 0)
 // The stage that keeps the spice away: with the desert kept, the worms come back one stage closer
-const greenBlow = (server, x, z) => Math.max(0, greenStage(server, x, z) - (greenDesert(server) == 'kept' ? 1 : 0))
+const greenBlow = (server, x, z) => Math.max(0, greenStage(server, x, z) - (greenDesert(server) == 'kept' ? 1 : 0) + (typeof quotaEra == 'function' ? quotaGreen(quotaEra(server)) : 0))
 // The sun takes one literjon a day, two from a region that is already green enough to sweat; dead trees are struck off
 function greenDay(server) {
   const data = greenData(server), lvl = server.getLevel('dune:arrakis'), desert = greenDesert(server)

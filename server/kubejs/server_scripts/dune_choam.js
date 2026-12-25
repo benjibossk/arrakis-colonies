@@ -54,7 +54,8 @@ function choamSpice(s, house) {
 function choamDividend(s, p) {
   const f = getFaction(p)
   const gain = p.persistentData.getInt('choam_shares') * choamSpice(s, f) / 2
-  return Math.floor(choamEmbargoed(s, f) ? gain / 2 : gain)
+  const paid = Math.floor(choamEmbargoed(s, f) ? gain / 2 : gain)
+  return paid - (typeof quotaTakes == 'function' ? quotaTakes(s, paid) : 0) // dune_quota.js
 }
 
 ServerEvents.tick(event => {

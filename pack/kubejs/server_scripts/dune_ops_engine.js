@@ -117,10 +117,23 @@ const opsGuards = (step, n, diff) => Math.max(1, Math.round(step.guards * opsRow
 // money stays the same; goods follow the group, never more than twice the solo list
 const opsItems = (step, n) => step.items.map(i => [i[0], i[0] == OPS_SOLARI ? i[1] : Math.ceil(i[1] * opsRow(n)[1])])
 const opsPay = (id, n) => Math.round(OPS[id].solari * opsRow(n)[3])
-const opsEstimate = (id, way) => OPS[id].ways[way].reduce((sum, s) => sum + s.min, 0)
+const opsEstimate = (id, way, flags) => opsSteps({ id: id, way: way, flags: flags }).reduce((sum, s) => sum + s.min, 0)
 
 // ---------- the running operation ----------
-const opsSteps = run => OPS[run.id].ways[run.way]
+// turns: { way: [{ when: flag, at: step replaced (null drops it) | before: step it comes before, step }] }.
+// The flags are written in the run when it starts: a mission never changes under the players.
+function opsSteps(run) {
+  const steps = OPS[run.id].ways[run.way], turns = (OPS[run.id].turns || {})[run.way]
+  if (!turns || !run.flags || !run.flags.length) return steps
+  const mine = turns.filter(t => run.flags.indexOf(t.when) >= 0), list = []
+  steps.forEach(step => {
+    mine.forEach(t => { if (t.before == step.id) list.push(t.step) })
+    const other = mine.filter(t => t.at == step.id)[0]
+    if (!other) list.push(step)
+    else if (other.step) list.push(other.step)
+  })
+  return list
+}
 const opsNow = run => opsSteps(run)[run.step]
 
 function opsFresh(run) {
