@@ -148,4 +148,56 @@ for (const how of ['won', 'lost', 'ignored']) {
   assert(sum.opened > 100, how + ': operations keep opening')
   console.log(('operations ' + how).padEnd(20), JSON.stringify(sum))
 }
+// ---------- the scripts of the game, with a false server ----------
+{
+  const noop = () => {}, chain = new Proxy(function () {}, { get: () => chain, apply: () => chain })
+  const events = {}, on = name => new Proxy({}, { get: (_, k) => (...a) => { (events[name + '.' + String(k)] = events[name + '.' + String(k)] || []).push(a[a.length - 1]) } })
+  const box = { Math, Object, JSON, Array, Number, String, Date, console, Java: { loadClass: () => function (x, y, z) { this.at = [x, y, z] } },
+    joueurs: s => s.players, TR: () => chain, TO: () => ({}), TJ: () => '{}', soundAt: noop, dvCount: () => 0, CampHeightmap: {},
+    getFaction: () => 'atreides', difficultyName: () => 'standard', warGet: s => JSON.parse(s.war), warPut: (s, st) => { s.war = JSON.stringify(st) } }
+  for (const n of ['ServerEvents', 'EntityEvents', 'BlockEvents', 'ItemEvents', 'PlayerEvents']) box[n] = on(n)
+  const game = vm.createContext(box)
+  vm.runInContext(read('dune_war_engine.js') + ';\n' + read('dune_front_engine.js') + ';\n' + read('dune_front.js') + ';this.api = { frontMem, frontFightSecond, frontBattle }', game)
+  const war = F.warNew(), o = F.frontStart(war, 'atreides', 'carthag', 1, 'standard')
+  F.frontAddSquad(o, 'a', 'atreides')
+  const data = { dune_front_site: JSON.stringify({ x: 0, y: 64, z: 0, dx: 1, dz: 0, gun: [] }) }, ran = []
+  const level = { isLoaded: () => true, getHeight: () => 64, getEntities: () => [], getBlock: () => ({ id: 'minecraft:barrel' }) }
+  const players = []
+  players.size = () => players.length
+  const s = { war: '', players, tickCount: 20, getLevel: () => level, overworld: () => ({ time: 2000 }), tell: noop, scheduleInTicks: noop, runCommandSilent: c => ran.push(c),
+    persistentData: { getString: k => data[k] || '', putString: (k, v) => { data[k] = v }, getInt: () => 0, getBoolean: () => false } }
+  const begin = () => {
+    o.snap = { have: plain(o.have), squads: plain(o.squads) }
+    o.state = 'battle'
+    s.war = JSON.stringify(war)
+    game.api.frontMem.bat = Object.assign(game.api.frontBattle(1, 100), { ids: ['a'], pending: 0, since: 0, extra: [], gunT: 0, mark: 0, plant: null, fallen: {} })
+  }
+  const guns = () => ran.filter(c => c.includes('minecraft:dispenser')).length
+  begin()
+  game.api.frontFightSecond(s, JSON.parse(s.war))
+  assert.strictEqual(guns(), 1, 'the gun stands when the battle begins')
+  // blown up: the site has no gun any more, and it must stay so
+  data.dune_front_site = JSON.stringify({ x: 0, y: 64, z: 0, dx: 1, dz: 0, gun: [] })
+  begin()
+  game.api.frontMem.bat.gun = false
+  game.api.frontFightSecond(s, JSON.parse(s.war))
+  assert.strictEqual(guns(), 1, 'a gun that was blown up is not built again')
+  // everybody left in the middle: ground given back, operation open with its men and its stock
+  begin()
+  const during = JSON.parse(s.war)
+  during.front.squads[0].men.pop()
+  during.front.have.bread = 0
+  s.war = JSON.stringify(during)
+  ran.length = 0
+  events['ServerEvents.tick'][0]({ server: s })
+  const after = JSON.parse(s.war).front
+  assert.strictEqual(after.state, 'open')
+  eq(after.squads, o.snap.squads)
+  eq(after.have, o.snap.have)
+  assert(!after.snap && !game.api.frontMem.bat)
+  assert.strictEqual(ran.filter(c => c.includes('forceload remove')).length, 1)
+  ran.length = 0
+  events['ServerEvents.tick'][0]({ server: s })
+  assert.strictEqual(ran.length, 0, 'nothing to do on an empty server')
+}
 console.log('front rules: ok')

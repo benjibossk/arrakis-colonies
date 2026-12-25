@@ -169,3 +169,9 @@ To test in game with a player: LSO hydration via AttachmentUtil, shield against 
 - `/dune_difficulty story|standard|harsh` for operators. Standard asks for the tribute every 5 days instead of 3. Heat mode of the server: NORMAL instead of HARD.
 - Fixed: the order of the day was never shown at login, and the Landsraad rewards could stop on an error (a player was looked up by name where a UUID is required).
 - Checked in game with one player: six kits, attributes after login and death, temperature, prices of a smuggler caravan, refund, debt, fine, squad of each difficulty. Not checked: several players or a mixed team, noise and thirst by House, the Landsraad payment, a full tribute delay at normal speed.
+
+## 2026-12-25: worms seen coming from afar
+- A worm used to appear 45 blocks from its prey, already under the sand, and struck a few seconds later. It now comes as a wake (crest, dust, rumble, tremor) seen from hundreds of blocks away: 40 s on foot, 90 s after a landing, 4.5 minutes for a patrol harvester. Table and rules: `docs/SANDWORM_WALKING_TRIGGER.md`.
+- Harvest patrols: worm sign after 7.5 minutes instead of 9, the crew still leaves after 12. A machine taken from its crew has the same 4.5 minutes instead of 45 seconds. One worm comes for the machine and hunts whoever is closest, instead of one worm per player.
+- Thumpers and the ride are unchanged. Needs the new `dune-worms` jar on the server and the clients; with the old one worms strike without a wake.
+- Checked: build, syntax, translations in 11 languages. Not tested in game.

@@ -81,12 +81,14 @@ public final class ClientEvents {
         @SubscribeEvent
         public static void tick(ClientTickEvent.Post event) {
             ScreenShake.tick();
+            DistantWakes.tick();
             restoreView();
         }
 
         @SubscribeEvent
         public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
             ScreenShake.clear();
+            DistantWakes.clear();
         }
 
         /** The view the player had before the ride; it comes back once the sail is folded. */

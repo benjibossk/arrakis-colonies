@@ -111,8 +111,8 @@ def status(c):
              'lifts a harvester, four great schools, contracts, duels and late-game events.', ATREIDES),
             ('LIGHTLY TESTED', 'Checked by one player in game, and by simulated players for server load. No '
              'session yet with two real players at once. Gamepad never tried with a real pad.', CORRINO),
-            ('IN PROGRESS', 'The rest of the game interface (minimap and bottom bar). The approach of the '
-             'worm. The House ships. Raider heads. The voice of Farok.', FREMEN),
+            ('IN PROGRESS', 'A front line between the Houses, chiefs who lead them, missions played '
+             'together and large battles. The House ships. Raider heads. The voice of Farok.', FREMEN),
             ('NOT DONE', 'Tuned quest costs and pace, proofread translations, art by real artists, a release '
              'approved on CurseForge.', HARKONNEN)):
         y = grid_cards(c, y + 1, [(head, t, col)], 1)

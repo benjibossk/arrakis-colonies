@@ -426,9 +426,13 @@ function battleLend(s, d) {
 function battleTakeBack(s) {
   if (battleMem.run) return
   frontLevel(s).getEntities().forEach(en => {
-    if (!en.getTags().contains('dune_battle_loan') || en.getPassengers().size() > 0) return
+    if (!en.getTags().contains('dune_battle_loan')) return
     let nbt = en.nbt
-    if (nbt && nbt.contains('Trunk') && nbt.getList('Trunk', 10).size() > 0) return
+    if (en.getPassengers().size() > 0 || (nbt && nbt.contains('Trunk') && nbt.getList('Trunk', 10).size() > 0)) {
+      // it stays for now, but not for ever out of harm
+      if (nbt && nbt.getBoolean('Invulnerable')) frontRun(s, `data merge entity ${en.uuid} {Invulnerable:0b}`)
+      return
+    }
     en.discard()
   })
 }
@@ -778,6 +782,8 @@ function battleOver(s) {
     battleKeep(s, data)
     if (due) warCrown(s, st, h)
     joueurs(s).filter(p => run.ids.indexOf(frontId(p)) >= 0).forEach(p => p.give(Item.of('dune:solari', 32)))
+    // dune_eras.js counts the great battle of the place it was fought: this one is for Arrakeen
+    if (typeof eraDeed === 'function') eraDeed(s, (battleSite(s) || {}).place == 'enfeil' ? 'battle_enfeil' : 'battle_arrakeen')
   } else {
     battleKeep(s, data)
     s.tell(TR('battle.after').color('gray'))
@@ -816,6 +822,9 @@ function battleSecond(s) {
     // left by a restart; the loaned vehicles stay until empty (battleTakeBack)
     Array.from(['dune_battle', 'dune_battle_car']).forEach(tag => battleSoldiers(s, tag)
       .filter(en => !en.getTags().contains(BATTLE_SESSION)).forEach(en => en.discard()))
+    // nothing immortal stays: what sat in unloaded ground when the battle ended leaves when seen again
+    if (!battleMem.run) battleSoldiers(s, 'dune_battle').forEach(en => en.discard())
+    if (!battleMem.raid) battleSoldiers(s, 'dune_battle_car').forEach(en => en.discard())
     battleTakeBack(s)
     if (!battleMem.run) battleDropBlocks(s)
     battleIntake(s)
@@ -872,9 +881,33 @@ function battleSecond(s) {
     if (battleLoaded(s, at)) frontRun(s, `particle minecraft:dust{color:[${b.sectors[i].line > 0 ? '0.2,0.9,0.3' : '0.95,0.8,0.2'}],scale:4.0} ${at.x} ${battleY(s, at) + 4} ${at.z} 0.2 2 0.2 0 30 force`)
   }
 }
+// The last player left: the ground is given back at once, the battle waits in figures for the players
+function battleEmptied(s) {
+  battleMem.muster = null
+  const run = battleMem.run
+  if (!run || battleMem.empty) return
+  battleMem.empty = true
+  const site = battleSite(s), t = battleScale(run.b.n)
+  battleRaidOff(s)
+  battleSoldiers(s, 'dune_battle').forEach(en => en.discard())
+  for (let i = 0; i < t.guns; i++) Array.from([false, true]).forEach(theirs => {
+    if (battleMem.guns[(theirs ? 't' : 'o') + i]) battleGunBlocks(s, site, theirs, i, false)
+  })
+  battleMem.shells = []
+  battleMem.jobs = {}
+  battleMem.seen = {}
+  run.fuses = []
+  run.boss = false
+  run.shown = false
+  battleSaveRun(s)
+}
 ServerEvents.tick(e => {
   const s = e.server
-  if (s.players.size() == 0) return
+  if (s.players.size() == 0) {
+    if (s.tickCount % 20 == 10) battleEmptied(s)
+    return
+  }
+  battleMem.empty = false
   if (s.tickCount % 20 == 10) battleSecond(s)
   if (s.tickCount % 2 == 0) battleRaidMove(s)
 })

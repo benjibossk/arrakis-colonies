@@ -5,7 +5,7 @@
 
 const NOISE_WARN = 15, NOISE_CALL = 30          // seconds at the controls, close to the sand
 const NOISE_DIG_CALL = 60                       // seconds of drilling before the worm comes
-const NOISE_LAND = 400, NOISE_OFF = 200         // ticks between the noise and the worm: time to leave, or to climb
+// Time between the noise and the worm: WORMSIGN in dune_wormsign.js
 const NOISE_HIGH = 24                           // blocks above the sand where the worm cannot reach anybody
 const NOISE_NEAR = 64, NOISE_DIG_NEAR = 96      // who is hunted when nobody holds the controls
 const NOISE_LOW = 12                            // an ornithopter lower than this is heard
@@ -41,19 +41,20 @@ function noiseReach(p) {
   return y != null && p.y >= y - 1 && p.y <= y + NOISE_HIGH
 }
 
-function noiseCall(p, why, delay) {
-  if (!noisePrey(p) || wormPending[String(p.uuid)]) return
+// why: also the kind of worm sign
+function noiseCall(p, why) {
+  if (!noisePrey(p) || wormPending[String(p.uuid)] || immInBase(p)) return
   p.tell(TR('noise.' + why).color('red'))
-  callWorm(p, 48, delay, noiseReach)
+  callWorm(p, why, noiseReach)
   noiseRun[String(p.uuid)] = 0
 }
 
 function noiseEngine(p) {
   const k = String(p.uuid)
-  if (!noisePrey(p) || wormPending[k]) { noiseRun[k] = 0; return }
+  if (!noisePrey(p) || wormPending[k]) { noiseRun[k] = 0; wormHear(p); return }
   noiseRun[k] = (noiseRun[k] || 0) + 1
   if (noiseRun[k] == NOISE_WARN) p.tell(TR('noise.engine_warn').color('yellow'))
-  if (noiseRun[k] >= NOISE_CALL) noiseCall(p, 'engine', NOISE_OFF)
+  if (noiseRun[k] >= NOISE_CALL) noiseCall(p, 'engine')
 }
 
 function noiseDrill(level, x, z, t) {
@@ -71,7 +72,7 @@ function noiseDrill(level, x, z, t) {
   let p = noiseNearest(level, x, z, NOISE_DIG_NEAR)
   if (!p || wormPending[String(p.uuid)]) return
   dig.n = 0
-  noiseCall(p, 'drill', NOISE_LAND)
+  noiseCall(p, 'drill')
 }
 
 function noiseVehicle(p, heard) {
@@ -84,9 +85,10 @@ function noiseVehicle(p, heard) {
   else if (flies && !now.up && high > 3) now.up = true
   noiseFly[k] = now
   if (v.fuel() <= 0 || wormSand(p.level, v.x, v.z) == null) return
-  if (was && was.id == id && was.up != now.up) noiseCall(p, now.up ? 'takeoff' : 'land', now.up ? NOISE_OFF : NOISE_LAND)
+  if (was && was.id == id && was.up != now.up) noiseCall(p, now.up ? 'takeoff' : 'land')
   const still = was && Math.abs(was.x - v.x) + Math.abs(was.z - v.z) < 1
   if (flies ? high <= NOISE_LOW : still) { heard[k] = true; noiseEngine(p) }
+  else if (!flies) wormHear(p)      // on the move: its driver is heard too
 }
 
 ServerEvents.tick(e => {
@@ -99,7 +101,7 @@ ServerEvents.tick(e => {
     if (kind == 'drill') { noiseDrill(level, x, z, t); return }
     if (!noiseSand(level, x, z, 6)) return
     if (kind == 'engine') { if (pilot != null && !heard[String(pilot.uuid)]) { heard[String(pilot.uuid)] = true; noiseEngine(pilot) } return }
-    noiseCall(noisePrey(pilot) ? pilot : noiseNearest(level, x, z, NOISE_NEAR), kind, kind == 'land' ? NOISE_LAND : NOISE_OFF)
+    noiseCall(noisePrey(pilot) ? pilot : noiseNearest(level, x, z, NOISE_NEAR), kind)
   })
   e.server.players.forEach(p => {
     let k = String(p.uuid)

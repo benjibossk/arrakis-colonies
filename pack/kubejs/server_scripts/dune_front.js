@@ -285,7 +285,7 @@ function frontBuy(s, p, price, item, said) {
 }
 function frontAttack(s, p) {
   const st = warGet(s), f = st.front, site = frontSite(s), id = frontId(p)
-  if (!frontLive(st) || f.state != 'open' || frontMem.muster)|| (typeof battleBusy == 'function' && battleBusy())) return
+  if (!frontLive(st) || f.state != 'open' || frontMem.muster || (typeof battleBusy == 'function' && battleBusy())) return
   if (!frontAtDepot(s, p)) return
   if (frontEmptyPosts(f) > 0 && !(frontNow(s) - (frontMem.confirm[id] || -999) <= 30)) {
     frontMem.confirm[id] = frontNow(s)
@@ -434,7 +434,8 @@ function frontPlanting(s, site) {
   s.tell(TR('front.gun').color('green'))
 }
 function frontFightSecond(s, st) {
-  const f = st.front, bat = frontMem.bat, site = frontBuildGun(s, frontSite(s))
+  // a gun that was blown up stays down
+  const f = st.front, bat = frontMem.bat, site = bat.gun ? frontBuildGun(s, frontSite(s)) : frontSite(s)
   const mine = frontSoldiers(s, 'dune_front_ours'), foes = frontSoldiers(s, 'dune_front_theirs')
   const spent = bat.wave >= 3 && bat.pending <= 0, chiefOut = bat.captain
   bat.since++
@@ -537,6 +538,23 @@ function frontDawn(s, st, before) {
 }
 
 // ---------- the clock ----------
+// A battle that nobody can finish (restart, everybody left): all is as it was when it began
+function frontReopen(s, st) {
+  frontRewind(st.front) // dune_front_engine.js
+  if (frontSite(s)) frontForce(s, frontSite(s), st.front, false)
+  frontFree(s)
+  warPut(s, st)
+}
+// The last player left: the ground is given back at once, the battle waits for the players
+function frontEmptied(s) {
+  if (frontMem.muster) frontFree(s)
+  if (!frontMem.bat) return
+  const st = warGet(s)
+  frontSoldiers(s, 'dune_front').forEach(en => en.discard())
+  frontMem.bat = null
+  frontMem.spawned = {}
+  if (st.front && st.front.state == 'battle') frontReopen(s, st)
+}
 function frontSecond(s) {
   frontMem.clock++
   const clock = frontMem.clock
@@ -553,14 +571,7 @@ function frontSecond(s) {
     frontSoldiers(s, 'dune_front').filter(en => !en.getTags().contains(FRONT_SESSION) || !en.getTags().contains(op)).forEach(en => en.discard())
   }
   if (!frontLive(st)) return
-  if (f.state == 'battle' && !frontMem.bat) {
-    // the server restarted during the battle: everything is as it was when it began
-    if (f.snap) { f.have = f.snap.have; f.squads = f.snap.squads; delete f.snap }
-    f.state = 'open'
-    if (frontSite(s)) frontForce(s, frontSite(s), f, false)
-    frontFree(s)
-    warPut(s, st)
-  }
+  if (f.state == 'battle' && !frontMem.bat) frontReopen(s, st)
   if (frontMem.muster) {
     if (--frontMem.muster.left <= 0) frontBegin(s, st)
     return
@@ -581,7 +592,9 @@ function frontSecond(s) {
   if (changed) warPut(s, st)
 }
 ServerEvents.tick(e => {
-  if (e.server.tickCount % 20 == 0 && e.server.players.size() > 0) frontSecond(e.server)
+  if (e.server.tickCount % 20) return
+  if (e.server.players.size() > 0) frontSecond(e.server)
+  else frontEmptied(e.server)
 })
 
 EntityEvents.death(e => {
