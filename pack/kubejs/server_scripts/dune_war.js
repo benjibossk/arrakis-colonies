@@ -41,6 +41,7 @@ function warDawn(s) {
   s.players.forEach(p => warShowOrder(s, p, st))
 }
 function warCrown(s, st, h) {
+  jihadStart(s, st.day, h) // dune_jihad.js
   s.persistentData.putInt('dune_war_won_' + h, st.day)
   s.runCommandSilent(`title @a title ${TJ('house.' + h, WAR_TONES[h])}`)
   s.runCommandSilent(`title @a subtitle ${TJ('war.crown.sub', 'white')}`)

@@ -88,7 +88,11 @@ function actCall(s, p) {
 // waves: one list per wave of [House, number]; tree: the enemies trample it when they reach it
 const ACT_SIEGES = {
   betrayal: { waves: [[['harkonnen', 2]], [['harkonnen', 2]], [['harkonnen', 3]]], far: 20 },
-  garden: { waves: [[['harkonnen', 3]], [['harkonnen', 4]], [['corrino', 3]], [['harkonnen', 3], ['corrino', 2]], [['corrino', 4]]], far: 24, tree: 100, chief: 'harkonnen' }
+  garden: { waves: [[['harkonnen', 3]], [['harkonnen', 4]], [['corrino', 3]], [['harkonnen', 3], ['corrino', 2]], [['corrino', 4]]], far: 24, tree: 100, chief: 'harkonnen' },
+  // the Jihad (dune_jihad.js): a garrison to break, or a commando to hold off
+  jihad_harkonnen: { waves: [[['harkonnen', 3]], [['harkonnen', 4]], [['harkonnen', 3]]], far: 24, chief: 'harkonnen' },
+  jihad_corrino: { waves: [[['corrino', 2]], [['corrino', 3]], [['corrino', 3]]], far: 24, chief: 'corrino' },
+  jihad_hold: { waves: [[['fremen', 2]], [['fremen', 3]], [['fremen', 3]]], far: 24, chief: 'fremen' }
 }
 const actSieges = {}           // uuid of the player -> the siege
 
