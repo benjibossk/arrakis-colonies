@@ -60,11 +60,12 @@ def tablier(r, p, m=None):
     r.b('body', -1.8, 4.6, -3.7, 3.6, 2.4, .9, p['s'])
 
 # ---------------------------------------------------------------- tetes et bustes propres a chaque Maison
+TISSU_EN_CALQUE = False    # colony citizens: the Fremen headcloth is a head layer of tetes_dune, so that it varies
 def tete(r, p, h, coiffe=True, cheveux=0):
     # neutral body: only the pieces of the House. Face, nose, ears, hair, marks and House cap = layers of tetes_dune (NV variants)
     if h == 'hk':
         r.b('head', -1.4, -6.4, 3.6, 2.8, 4.6, 1.2, p['m']); r.b('head', -.5, -4.8, 4.2, 1, 1.4, .9, p['l'])
-    elif h == 'fr':
+    elif h == 'fr' and not TISSU_EN_CALQUE:
         r.b('head', -4.9, -9, -4.4, 9.8, 2, 9.6, p['t']); r.b('head', -4.9, -7.4, -4, 1.2, 7.2, 9, p['t']); r.b('head', 3.7, -7.4, -4, 1.2, 7.2, 9, p['t'])
         r.b('head', -4.6, -7.4, 4, 9.2, 7.8, 1.3, p['t']); r.b('head', -4.7, -2.3, -4.8, 9.4, 2.4, 4.6, p['a'])
         r.b('head', -4.7, -7.7, -5.2, 9.4, 1.3, 1.2, p['a'])
@@ -228,7 +229,6 @@ def bg_robe(r, p, rev=False):
     else:
         r.b('head', -4.6, -3.6, -5.2, 9.2, 3.6, 1, t); r.b('head', -4.9, -1.6, -5, 9.8, 2.4, 9.8, a, (5, 0, 0)); r.b('head', -4.7, -3.8, -5.5, 9.4, .6, .7, c)
         r.b('body', -5.3, -2, -3.3, 10.6, 3.2, 6.6, a, bord=b)
-    r.lr('head', -3.2, -5, -4.7, 2, .8, .5, 'lueur_b')
     r.b('body', -4.6, 1, -2.7, 9.2, 9.4, 5.4, a); r.b('body', -1.6, .6, -3.1, 3.2, 10.2, .8, b if not rev else n, bord=c)
     r.b('body', -4.8, 8.4, -2.9, 9.6, 1.2, 5.8, c); r.b('body', .8, 9, -3.4, .9, 5.4, .8, c); r.b('body', .7, 14.2, -3.5, 1.1, 1.2, .9, n)
     r.lr('right_arm', -5, -3.8, -3.2, 6, 2.6, 6.4, a, (0, 0, -8), bord=b)
@@ -366,7 +366,8 @@ if __name__ == '__main__':
         for c, f in CL.items():
             r = R(f'{h}_{c}')
             if h == 'bg': bg_robe(r, P[h], c in BG_CL)
-            else: f(r, P[h], h)
+            else:
+                TISSU_EN_CALQUE = True; f(r, P[h], h); TISSU_EN_CALQUE = False
             r.ecrit(reliefs)
         regles['citoyens'][maison] = dict(defaut=h+'_civil', **{j: f'{h}_{c}' for j, c in JOB.items()}, **SOLDATS.get(maison, {}))
         cache = {}; n = 0

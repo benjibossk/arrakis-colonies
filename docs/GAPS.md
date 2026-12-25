@@ -302,7 +302,7 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 
 | Topic | State | Missing | Skill |
 |---|---|---|---|
-| Heads and variety | Reliefs are one body per type; deterministic random heads for ALL Houses, per-individual size variation: unchecked in ROADMAP Phase 6 | At least 20 heads per family (user request), seeded by citizen id; faces must differ so colonies are not repetitive | 2D, DEV |
+| Heads and variety | 20 heads per House, outfit and sex, chosen by UUID, raiders and soldiers included (`tools/tetes_dune.py`, `tools/tetes_traits.py`); checked on Python renders only | Check in game; veiled acolytes and Harkonnen children differ only by small traits; `sy_guard`, `sy_archer`, `sy_officer` have one head | 2D |
 | Dimensions | `arrakis`, `caladan`, `giedi_prime`, `kaitain`, `salusa_secundus`, `wallach_ix` with their own biomes and ports; Guild travel paid in Solari or spice. Create ships stay inside one planet (`docs/SHIPS.md`) | Quests and larger landmarks beyond the ports and the first generated structures; Wallach IX, Salusa (proposals) | MAP, DEV |
 | Ships | VISION: travel by ship, Guild sells portals and safe routes; `ornithopter`, `spice_harvester`, `carryall` NBT and voxel designs exist | Aeronautics craft for quests, heighliner, per-House vehicle skins, crusher (L10) | 3D, DEV |
 | Skills per player | 5 class trees (bene_gesserit, ginaz, mentat, planetologue, troupier); skills are per player in VISION | Not tied to Houses; four great schools by choice, with a teacher, a fee and an ability (2026-12-25); per-House trees not designed. Whether class trees map to the Houses is not in lore notes | DEV, WRI |
