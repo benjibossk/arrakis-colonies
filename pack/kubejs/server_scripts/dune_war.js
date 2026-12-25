@@ -44,6 +44,7 @@ function warDawn(s) {
   if (warMarket(st).state != was) warMarketLines(st).forEach(line => s.tell(line))
   if (winner) warCrown(s, st, winner)
   frontDawn(s, st, front)
+  if (typeof outpostDawn == 'function') outpostDawn(s, st) // dune_outpost.js
   s.players.forEach(p => warShowOrder(s, p, st))
 }
 function warCrown(s, st, h) {

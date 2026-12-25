@@ -354,7 +354,7 @@ function battleScan(s) {
         else if (tag.indexOf('dbc') == 0) r.co = Number(tag.substring(3))
       })
       ix.all.push(r)
-    } else if (tags.contains('dune_front') || tags.contains('dop')) ix.others++
+    } else if (tags.contains('dune_front') || tags.contains('dop') || tags.contains('dune_field')) ix.others++
     else if (tags.contains('dune_battle_car')) ix.car.push({ en: en, mine: tags.contains(BATTLE_SESSION) })
     else if (tags.contains('dune_battle_loan')) ix.loan.push(en)
   })
@@ -718,7 +718,7 @@ const battleReady = (s, h) => {
 function battlePlan(s, d, fighters) {
   const st = warGet(s), n = battleDiffN(s)
   return battleNew({ house: d.house, foe: d.foe, n: n.n, b: Math.max(1, fighters), diff: n.diff, stock: JSON.parse(JSON.stringify(d.stock)),
-    raised: d.raised, free: d.free, lines: d.day == st.day ? d.lines : null, seed: Math.floor(Math.random() * 1e8) + 1 })
+    raised: d.raised, free: (d.free || 0) + (typeof leadKin == 'function' ? leadKin(st, d.house, d.foe) : 0), lines: d.day == st.day ? d.lines : null, seed: Math.floor(Math.random() * 1e8) + 1 })
 }
 function battleCardSupply(p, stock, need) {
   Object.keys(need).forEach(k => {
@@ -823,6 +823,10 @@ function battleBegin(s) {
   battleDropBlocks(s)
   battleLend(s, d)
   const b = battlePlan(s, d, here.length)
+  if (typeof leadKinUse == 'function') { // the family of a marriage sends its companies once (dune_leaders_engine.js)
+    let st = warGet(s), kin = leadKinUse(st, d.house, d.foe)
+    if (kin) { warPut(s, st); s.tell(TR('lead.kin', TR('house.' + d.house), kin).color('aqua')) }
+  }
   battleMem.run = { b: b, ids: ids, fuses: [], blocks: {}, downed: [], raids: 0, boss: false, bossHp: null, shown: false }
   battleMem.gov = battleGovernNew(battleCap(s.persistentData.getInt('dune_front_soldiers')))
   battleMem.seen = {}

@@ -24,6 +24,7 @@ function leadInputs(s, st) {
     })
   })
   st.leadFriends = friends
+  if (typeof eraLoad == 'function') { let era = eraLoad(s); st.leadEra = era.cycle * 100 + era.era } // one marriage an era
 }
 
 // The plain facts of a line of the chronicle: [day, what, House, target, extra]
@@ -36,11 +37,12 @@ function leadFact(st, n) {
     let e = !st || !st.lead ? null : st.lead.plans.concat(st.lead.effects).filter(x => x.kind == 'factory' && x.h == h)[0]
     return e ? TR('lead.' + what, house(h), e.need, leadThing(e.item), Math.floor(e.need * e.unit)) : TR('lead.plan.over', house(h))
   }
-  if (what == 'plan.truce' || what == 'begins.truce') return extra ? TR('lead.' + what, house(target), house(extra)) : TR('lead.' + what, house(h), house(target))
+  if (what == 'plan.assassination') return TR('lead.plan.assassination.' + extra, house(target)) // a rumour too
+  if (what == 'plan.truce' || what == 'begins.truce' || what == 'plan.marriage' || what == 'begins.marriage' || what == 'stopped.marriage') return extra ? TR('lead.' + what, house(target), house(extra)) : TR('lead.' + what, house(h), house(target))
   if (what == 'plan.expedition') return TR('lead.plan.expedition', house(h), extra.split(' ')[0], extra.split(' ')[1])
   if (what == 'plan.betrayal') return TR('lead.plan.betrayal', house(target)) // a rumour: it does not say who
   if (what == 'front.won' || what == 'front.lost') return TR('lead.' + what, house(h), TR('war.land.' + extra), house(target))
-  if (what == 'end.truce') return TR('lead.end.truce', house(h), house(target))
+  if (what == 'end.truce' || what == 'end.marriage') return TR('lead.' + what, house(h), house(target))
   return TR('lead.' + what, house(h), target ? house(target) : '')
 }
 
@@ -51,8 +53,15 @@ function leadAnswer(st, mine) {
   if (leadEmbargoBy(st, mine)) row.push(dvButton('lead.button.gift', 'gold', '/dune_leaders gift'), ' ')
   if (leadMessage(st, mine)) row.push(dvButton('lead.button.carry', 'aqua', '/dune_leaders carry'), ' ')
   if (leadThreat(st, mine)) row.push(dvButton('lead.button.watch', 'red', '/dune_leaders watch'), ' ')
+  if (leadToEscort(st, mine)) row.push(dvButton('lead.button.escort', 'green', '/dune_leaders escort'), ' ')
+  if (leadToSpoil(st, mine)) row.push(dvButton('lead.button.sabotage', 'red', '/dune_leaders sabotage'), ' ')
+  const prey = leadPrey(st, mine)
+  if (prey) row.push(dvButton('lead.button.guard', 'green', '/dune_leaders guard'), ' ')
+  if (prey && prey.way == 'poison') row.push(dvButton('lead.button.snooper', 'aqua', '/dune_leaders snooper'), ' ')
   return row
 }
+
+const leadSecret = what => what == 'plan.betrayal' || what == 'plan.assassination'
 
 // After the news of the war day: what the leaders announced or did
 function leadDawn(s, st) {
@@ -60,11 +69,11 @@ function leadDawn(s, st) {
   st.lead.news.forEach(n => {
     let what = n[1], h = n[2]
     if (what.indexOf('front.') == 0) return // the front says it itself
-    // the word of the leader; never before a betrayal, it would give the author away
-    let word = what.indexOf('plan.') == 0 && what != 'plan.betrayal' ? what.slice(5) : what == 'done.betrayal' ? 'betrayal' : ''
+    // the word of the leader; never before a betrayal or a murder, it would give the author away
+    let word = what.indexOf('plan.') == 0 && !leadSecret(what) ? what.slice(5) : what == 'done.betrayal' || what == 'done.assassination' ? what.slice(5) : ''
     if (word) s.tell(TR('lead.quote', leadName(h), TR('lead.say.' + h + '.' + word)))
     s.tell(leadFact(st, n).color('gray'))
-    if (word && what != 'done.betrayal') joueurs(s).forEach(p => {
+    if (word && what.indexOf('plan.') == 0) joueurs(s).forEach(p => {
       let mine = getFaction(p), voice = mine ? leadVoice(st, h, mine) : ''
       if (voice) p.tell(TR('lead.quote', leadName(h), TR('lead.say.' + h + '.' + voice)))
     })
@@ -75,22 +84,24 @@ function leadDawn(s, st) {
   })
 }
 
-// The lines of everything announced or running. author: a Mentat also reads who prepares a betrayal
+// The lines of everything announced or running. author: a Mentat also reads who prepares a betrayal or a murder
 function leadAhead(p, st, author) {
   const L = st.lead
   L.plans.forEach(x => {
     let line = [st.day, 'plan.' + x.kind, x.h, x.target || '', '']
     if (x.kind == 'offensive') { line[3] = st.own[x.land]; line[4] = x.land }
-    if (x.kind == 'truce') { line[3] = x.a == x.h ? x.b : x.a; line[4] = x.h == x.a || x.h == x.b ? '' : x.b }
+    if (x.kind == 'assassination') line[4] = x.way
+    if (leadPact(x)) { line[3] = x.a == x.h ? x.b : x.a; line[4] = x.h == x.a || x.h == x.b ? '' : x.b }
     if (x.kind == 'expedition') line[4] = x.x + ' ' + x.z
     p.tell(leadFact(st, line).color('gray'))
-    if (author && x.kind == 'betrayal') p.tell(TR('lead.mentat.author', warHouse(x.h)).color('dark_red'))
+    if (author && leadSecret('plan.' + x.kind)) p.tell(TR('lead.mentat.author', warHouse(x.h)).color('dark_red'))
   })
   L.effects.forEach(x => {
     let left = x.until - st.day
     if (x.kind == 'factory') p.tell(TR('lead.now.factory', warHouse(x.h), x.got, x.need, leadThing(x.item), left).color('gray'))
     if (x.kind == 'embargo') p.tell(TR('lead.now.embargo', warHouse(x.h), warHouse(x.target), left).color('gray'))
-    if (x.kind == 'truce') p.tell(TR('lead.now.truce', warHouse(x.a), warHouse(x.b), left).color('gray'))
+    if (x.kind == 'hurt') p.tell(TR('lead.now.hurt', leadName(x.h), left).color('gray'))
+    if (leadPact(x)) p.tell(TR('lead.now.' + x.kind, warHouse(x.a), warHouse(x.b), left).color('gray'))
   })
   return L.plans.length + L.effects.length
 }
@@ -175,6 +186,56 @@ function leadInform(s, p) {
   s.tell(TR('lead.stopped.betrayal', warHouse(author), warHouse(mine)).color('gold'))
 }
 
+// ---------- marriage and murder ----------
+// A muster order of the House or of mercenaries: the squad leaves with it. false: the player has none
+function leadSquad(p, mine) {
+  const kind = outpostKind(p, mine) // dune_outpost.js
+  if (!kind) { p.tell(TR('lead.need_squad').color('red')); return false }
+  dvTake(p, 'dune:muster_' + kind, 1)
+  return true
+}
+function leadConvey(s, p) {
+  const mine = getFaction(p), st = warGet(s)
+  if (!mine || !leadToEscort(st, mine)) { p.tell(TR('lead.no_marriage').color('gray')); return }
+  if (!leadSquad(p, mine)) return
+  const other = leadEscort(st, mine)
+  warPut(s, st)
+  addRep(p, 2, 'lead_escort', other)
+  s.tell(TR('lead.escort.done', String(p.username), LEAD_WED_DAYS + LEAD_ESCORT_DAYS).color('aqua'))
+}
+function leadRuin(s, p) {
+  const mine = getFaction(p), st = warGet(s)
+  if (!mine || !leadToSpoil(st, mine)) { p.tell(TR('lead.no_marriage').color('gray')); return }
+  if (dvCount(p, 'dune:solari') < LEAD_SABOTAGE) { p.tell(TR('lead.watch.poor', LEAD_SABOTAGE).color('red')); return }
+  const both = leadSpoil(st, mine)
+  warPut(s, st)
+  dvTake(p, 'dune:solari', LEAD_SABOTAGE)
+  both.forEach(h => { addRep(p, -3, 'lead_sabotage', h) })
+  s.tell(TR('lead.stopped.marriage', warHouse(both[0]), warHouse(both[1])).color('gold'))
+  p.tell(TR('lead.sabotage.known').color('red'))
+}
+// dune_banquet.js: a player of one of the two Houses paid for a banquet
+function leadBanquet(s, p) {
+  const mine = getFaction(p), st = warGet(s)
+  if (!mine || !leadToFeast(st, mine)) return
+  const other = leadFeast(st, mine)
+  warPut(s, st)
+  s.tell(TR('lead.feast.done', String(p.username), warHouse(mine), warHouse(other)).color('gold'))
+}
+function leadProtect(s, p, how) {
+  const mine = getFaction(p), st = warGet(s), prey = mine ? leadPrey(st, mine) : null
+  if (!prey || (how == 'snooper' && prey.way != 'poison')) { p.tell(TR('lead.no_assassin').color('gray')); return }
+  if (how == 'guard' && !leadSquad(p, mine)) return
+  if (how == 'snooper') {
+    if (!dvCount(p, 'dune:snooper')) { p.tell(TR('lead.need_snooper').color('red')); return }
+    dvTake(p, 'dune:snooper', 1)
+  }
+  const author = leadShield(st, mine, how)
+  warPut(s, st)
+  addRep(p, 3, 'lead_guard', mine)
+  s.tell((how == 'guard' ? TR('lead.stopped.guard', warHouse(mine)) : TR('lead.stopped.assassination', warHouse(author), warHouse(mine))).color('gold'))
+}
+
 // An expedition: the first player to stand on the wreck settles it
 ServerEvents.tick(e => {
   const s = e.server
@@ -238,6 +299,10 @@ ServerEvents.commandRegistry(e => {
     .then(C.literal('gift').executes(later(leadOffer)))
     .then(C.literal('carry').executes(later(leadTake)))
     .then(C.literal('watch').executes(later(leadInform)))
+    .then(C.literal('escort').executes(later(leadConvey)))
+    .then(C.literal('sabotage').executes(later(leadRuin)))
+    .then(C.literal('guard').executes(later((s, p) => leadProtect(s, p, 'guard'))))
+    .then(C.literal('snooper').executes(later((s, p) => leadProtect(s, p, 'snooper'))))
     .then(op('on', (s, st) => leadSwitch(st, true)))
     .then(op('off', (s, st) => leadSwitch(st, false)))
     .then(op('reset', (s, st) => { delete st.lead }))
