@@ -264,6 +264,18 @@ def main():
         cost = spice({'create:iron_sheet': 'minecraft:iron_ingot', 'create:copper_sheet': 'minecraft:copper_ingot'}.get(i, i)) * v['buy_min']
         rule(float(unit) * 1.25 < cost, 'leaders: a factory order pays more than the caravans sell ' + i + ' for: endless solari')
 
+    town = JS('dune_colonywar_engine')
+    saved = [int(a) / int(b) for a, b in re.findall(r'CW_(?:SAVED|SURGEONS) = \[(\d+), (\d+)\]', town)]
+    care = dict((k, int(n)) for k, n in re.findall(r'(\w+): (\d+)', re.search(r'CW_CARE = \{([^}]*)\}', town).group(1)))
+    men, squad = num(town, r'CW_ORDER_MEN = (\d+)'), num(front, r'FRONT_SQUAD = (\d+)')
+    aids = [(i, int(n)) for i, n in re.findall(r"item: '([\w:]+)', n: (\d+)", town)]
+    rule(len(saved) == 2 and len(aids) == 6 and all(n > 0 for _, n in aids), 'town: aids or wounded not found in the code')
+    rule(max(saved) * squad / men < 1, 'town: the healed give back as many squads as fell: endless soldiers')
+    rule(care.get('bread', 0) > 0 and care.get('water', 0) > 0, 'town: care of the wounded is free')
+    rule('solari' not in town and 'solari' not in JS('dune_colonywar'), 'town: the war aids pay solari')
+    cost = men * (care['bread'] * bought['minecraft:bread'] + care['water'] * bought['legendarysurvivaloverhaul:purified_water_bottle']) * v['buy_min']
+    print('\nTOWN  one squad of healed soldiers: care worth %.0f solari at the caravans (a hired squad: %d); at best %.2f squad back for one lost' % (cost, hire, max(saved) * squad / men))
+
     print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
     return 1 if bad and '--check' in sys.argv else 0
 
