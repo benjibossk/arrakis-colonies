@@ -739,7 +739,7 @@ function battleCardSectors(s, p, b) {
 function battleCardOrders(s, p, b) {
   const me = frontId(p)
   b.companies.filter(c => c.n > 0 && (c.owner == me || !c.owner || !frontOnline(s, c.owner))).slice(0, 8).forEach(c => {
-    let head = TO('battle.company', c.id, c.n, TO('battle.sector.' + BATTLE_SECTORS[c.sector]), TO('front.order.' + c.order))
+    let head = TO('battle.company', c.id, c.n, TO('battle.sector.' + BATTLE_SECTORS[c.sector]), TO('front.state.' + c.order))
     head.color = c.owner == me ? 'white' : 'gray'
     let orders = ['follow', 'hold', 'attack'].map(o => dvButton('front.order.' + o, 'aqua', `/dune_battle order ${c.id} ${o}`))
     dvTellraw(s, p, battleRow([head].concat(orders)))
