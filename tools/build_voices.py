@@ -96,8 +96,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('audio', nargs='?', type=Path, help='folder of generated audio files')
     ap.add_argument('--dry-run', action='store_true', help='list the lines and the characters, write nothing')
-    ap.add_argument('--batch', choices=('pilot', 'all', 'local'), default='pilot',
-                    help='all: every ElevenLabs line; local: the lines of synth_voices.py')
+    ap.add_argument('--batch', choices=('pilot', 'all'), default='pilot')
     ap.add_argument('--locale', default='en_us')
     ap.add_argument('--partial', action='store_true', help='convert what is there even if files are missing')
     ap.add_argument('--kubejs', type=Path, default=ROOT / 'server' / 'kubejs', help='for tests')
@@ -105,7 +104,7 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
 
     data = json.loads(LINES.read_text(encoding='utf-8'))
-    lines = [l for l in data['lines'] if (l['batch'] != 'local' if args.batch == 'all' else l['batch'] == args.batch)]
+    lines = [l for l in data['lines'] if args.batch == 'all' or l['batch'] == args.batch]
     if any(args.locale not in l['text'] for l in lines):
         sys.exit(f'no text for {args.locale} in {LINES.name}')
     drift = check_text(data['lines'], ROOT / 'server' / 'kubejs')
