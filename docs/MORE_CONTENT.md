@@ -736,6 +736,33 @@ This is the one large addition with a lasting change of land. The page says it p
 
 **Risks:** overlaps with *negotiated trade* (5 to 8 hours) in `LIVING_STORY.md`: these six routes are that content, made concrete. If both are kept, take 3 hours off the explorer.
 
+### The town behind the front (built)
+
+**Profiles:** colony and fighter. **In one line:** one order for each front, and the town lives with it. Command: `/dune_town`, or [My town] on the card of the front.
+
+| Order | Supports | Warehouse | Wounded heal in | Citizens |
+| --- | --- | --- | --- | --- |
+| Feed the town | 1 | keeps 2 bread and 1 water for each citizen | 1 war day | unchanged |
+| Feed the front | 2 | everything may leave | 3 war days | eat less, unhappy for 2 days |
+
+| Support | Opened by | Paid from the warehouse | Effect |
+| --- | --- | --- | --- |
+| Armoured squad | Blacksmith 3 | 32 iron ingots | more armour, slower |
+| Swift squad | Guard Tower 3 | 16 leather | faster, less health |
+| Assault squad | Combat Academy 2 or Barracks 3 | 24 cooked beef | stronger hand to hand, less health |
+| Field kitchen | Dining Hall 3 | 24 bread | the battle uses no bread or water |
+| Surgeons | Hospital 2 | 16 white wool | two fallen in three are only wounded, not one in three |
+| Shelters | Builder 3 or Stonemason 3 | 64 stone bricks | the enemy gun starts 90 seconds later |
+
+- **Goods.** What the front lacks leaves the racks for the hands of the player. The road stays to be done, on foot or by convoy.
+- **Wounded.** They wait three war days at the depot and walk home behind the player. Then a choice: hospital beds and paid care (three healed soldiers make one muster order), or back to their families (the town is happier and trusts its council).
+- **After the battle.** Fireworks and a word above the town hall for a victory; a bell, smoke and a word for a defeat; the mood of the citizens follows. No block is ever placed or broken.
+- **Without a colony** nothing is asked and nothing is missing: the front works as before.
+
+**Hours:** about 3 minutes to choose and load, 3 to 4 to walk the wounded home, so 6 to 7 minutes for each front. The recount gives a colony or a fighter 3 to 6 fronts: **0.3 to 0.6 hour**, not added to the table below. Levels of buildings are already counted with the colony, and waiting for a war day counts for nothing. The gain is in the choice, not in the hours.
+
+**Files:** `dune_colonywar_engine.js` (rules), `dune_colonywar.js`, `tools/test_colonywar.js`. **Cost:** nothing runs on a clock but a look every 5 seconds while a word stands above a town hall. The rules are *ours*: the wiki says nothing of them.
+
 ---
 
 ## 4. Hours after the additions

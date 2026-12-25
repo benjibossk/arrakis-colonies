@@ -167,6 +167,7 @@ function frontStand(s, f, site, q) {
   frontMem.spawned[f.id + ':' + q.id] = true
   if (typeof eraVeterans == 'function') eraVeterans(s, f.id, q.id) // dune_eras.js
   if (typeof companyLead == 'function') companyLead(s, f, q) // dune_company.js
+  if (typeof cwKindOf == 'function') cwKindOf(s, f, q) // dune_colonywar.js
 }
 
 // ---------- messages and card ----------
@@ -212,7 +213,7 @@ function frontCard(s, p) {
   dvTellraw(s, p, row)
   dvTellraw(s, p, [dvButton('front.button.charge', 'gray', '/dune_front charge', FRONT_CHARGE), ' ',
     dvButton('front.button.baton', 'gray', '/dune_front baton'), ' ', dvButton('convoy.button.card', 'gray', '/dune_convoy'), ' ',
-    dvButton('company.button.card', 'gray', '/dune_company')])
+    dvButton('company.button.card', 'gray', '/dune_company'), ' ', dvButton('cw_button.card', 'gray', '/dune_town')])
 }
 
 // ---------- the depot ----------
@@ -397,7 +398,7 @@ const frontFoeLimit = (s, mine) => {
   return Math.min(FRONT_FOES_ALIVE, Math.max(4, Math.min(free, FRONT_ARMY + FRONT_FOES_ALIVE) - mine))
 }
 function frontNextWave(s, st, mine) {
-  const f = st.front, bat = frontMem.bat, short = frontSpend(f)
+  const f = st.front, bat = frontMem.bat, short = typeof cwSpend == 'function' ? cwSpend(s, f, bat) : frontSpend(f) // dune_colonywar.js
   bat.pending = frontWaves(bat.b, f.diff)[bat.wave]
   bat.wave++
   bat.since = 0
@@ -522,6 +523,7 @@ function frontSettle(s, st, result) {
   else if (result == 'lost') s.tell(TR('front.lost', n[1], foe).color('red'))
   else s.tell(TR('front.late', n[1]).color('gray'))
   f.paid = true
+  if (typeof cwEnd == 'function') cwEnd(s, f, result, by, fighters) // dune_colonywar.js
 }
 // Removes what an operation left in the world
 function frontSweep(s) {
@@ -559,6 +561,7 @@ function frontDawn(s, st, before) {
 // A battle that nobody can finish (restart, everybody left): all is as it was when it began
 function frontReopen(s, st) {
   frontRewind(st.front) // dune_front_engine.js
+  if (typeof cwForget == 'function') cwForget(s, st.front) // dune_colonywar.js
   if (frontSite(s)) frontForce(s, frontSite(s), st.front, false)
   frontFree(s)
   warPut(s, st)
@@ -627,6 +630,7 @@ EntityEvents.death(e => {
   if (!q) return
   frontFall(f, q.id, String(en.type).replace('dune_creatures:', ''))
   if (typeof companyLoss == 'function') companyLoss(s, f, q) // dune_company.js
+  if (typeof cwFell == 'function') cwFell(s, f, q) // dune_colonywar.js
   warPut(s, st)
   const site = frontSite(s)
   if (frontMem.bat && site && !f.squads.some(x => x.post == q.post && x.men.length)) {
