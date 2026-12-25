@@ -14,6 +14,15 @@
     "type": "minecraft:snowflake"
    },
    "probability": 0.003
+  },
+  "ambient_sound": {
+   "sound_id": "dune_ambience:arrakis_ice"
+  },
+  "additions_sound": {
+   "sound": {
+    "sound_id": "dune_ambience:gust"
+   },
+   "tick_chance": 0.001
   }
  },
  "spawners": {},

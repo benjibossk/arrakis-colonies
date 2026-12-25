@@ -20,6 +20,9 @@
     "type": "minecraft:cherry_leaves"
    },
    "probability": 0.0006
+  },
+  "ambient_sound": {
+   "sound_id": "dune_ambience:kaitain"
   }
  },
  "spawners": {

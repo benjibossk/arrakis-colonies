@@ -14,7 +14,10 @@
    "tick_delay": 6000
   },
   "grass_color": 7106632,
-  "foliage_color": 5922880
+  "foliage_color": 5922880,
+  "ambient_sound": {
+   "sound_id": "dune_ambience:wallach"
+  }
  },
  "spawners": {},
  "spawn_costs": {},

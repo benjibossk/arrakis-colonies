@@ -20,6 +20,15 @@
     "type": "minecraft:rain"
    },
    "probability": 0.02
+  },
+  "ambient_sound": {
+   "sound_id": "dune_ambience:salusa"
+  },
+  "additions_sound": {
+   "sound": {
+    "sound_id": "dune_ambience:thunder"
+   },
+   "tick_chance": 0.0007
   }
  },
  "spawners": {},

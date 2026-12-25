@@ -1,0 +1,100 @@
+{
+  "arrakis_ice": {
+    "sounds": [
+      {
+        "name": "dune_ambience:arrakis_ice",
+        "stream": true
+      }
+    ]
+  },
+  "arrakis_rock": {
+    "sounds": [
+      {
+        "name": "dune_ambience:arrakis_rock",
+        "stream": true
+      }
+    ]
+  },
+  "arrakis_sand": {
+    "sounds": [
+      {
+        "name": "dune_ambience:arrakis_sand",
+        "stream": true
+      }
+    ]
+  },
+  "caladan_land": {
+    "sounds": [
+      {
+        "name": "dune_ambience:caladan_land",
+        "stream": true
+      }
+    ]
+  },
+  "caladan_sea": {
+    "sounds": [
+      {
+        "name": "dune_ambience:caladan_sea",
+        "stream": true
+      }
+    ]
+  },
+  "enfeil": {
+    "sounds": [
+      {
+        "name": "dune_ambience:enfeil",
+        "stream": true
+      }
+    ]
+  },
+  "giedi": {
+    "sounds": [
+      {
+        "name": "dune_ambience:giedi",
+        "stream": true
+      }
+    ]
+  },
+  "kaitain": {
+    "sounds": [
+      {
+        "name": "dune_ambience:kaitain",
+        "stream": true
+      }
+    ]
+  },
+  "salusa": {
+    "sounds": [
+      {
+        "name": "dune_ambience:salusa",
+        "stream": true
+      }
+    ]
+  },
+  "wallach": {
+    "sounds": [
+      {
+        "name": "dune_ambience:wallach",
+        "stream": true
+      }
+    ]
+  },
+  "gust": {
+    "sounds": [
+      "dune_ambience:gust_1",
+      "dune_ambience:gust_2"
+    ]
+  },
+  "groan": {
+    "sounds": [
+      "dune_ambience:groan_1",
+      "dune_ambience:groan_2"
+    ]
+  },
+  "thunder": {
+    "sounds": [
+      "dune_ambience:thunder_1",
+      "dune_ambience:thunder_2"
+    ]
+  }
+}

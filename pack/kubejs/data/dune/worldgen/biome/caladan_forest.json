@@ -14,7 +14,10 @@
    "tick_delay": 6000
   },
   "grass_color": 6063177,
-  "foliage_color": 4353598
+  "foliage_color": 4353598,
+  "ambient_sound": {
+   "sound_id": "dune_ambience:caladan_land"
+  }
  },
  "spawners": {
   "creature": [

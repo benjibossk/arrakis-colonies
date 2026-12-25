@@ -8,7 +8,16 @@
   "water_color": 4159204,
   "water_fog_color": 329011,
   "grass_color": 12558432,
-  "foliage_color": 11440208
+  "foliage_color": 11440208,
+  "ambient_sound": {
+   "sound_id": "dune_ambience:arrakis_rock"
+  },
+  "additions_sound": {
+   "sound": {
+    "sound_id": "dune_ambience:gust"
+   },
+   "tick_chance": 0.0008
+  }
  },
  "spawners": {},
  "spawn_costs": {},
