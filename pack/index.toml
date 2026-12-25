@@ -182,47 +182,47 @@ hash = "d2d30af0495aa1ed92a7e1d35a3987642dd0a47005ca450a817eaf492af771af"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "3b0a0d2f9da63a0b1c08f62bd503bf62b730b30046d5745b5411583809655271"
+hash = "e8af6c4a4b8332dda9dd1ba45f0cc71e7b82b33f70a4c4193d023174904e170f"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "8b52a90c469ff928e7030858b3e134e1c0a7d827678505956e31d6d6f96c07b4"
+hash = "b47bd19b48333689c1b3b038f0346618f1fee83b5851ad6456116a6dc4ab469d"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "abb9d00c92bc81db3997c0416d97a71767cb06d5400a20b4bc53edec955218d1"
+hash = "5b75480e1f9b5249378125e5b64744fc9c1f7fc67c632ac092ecb30b461c62f4"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "67ac307051a88233238854925fd82587f989d34a62339bcc56912aabbc4aa42f"
+hash = "533f8efe1defc50de89683a0bb647dd4b86f164aa69c4c4b3142caa8222f56e2"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "7a4ab83dd548e7e0fca65109bd6f0f71d0cce8ae4abb7d01ce7e3b31eb6f0c00"
+hash = "4e3edc074a8615144afbe5a4ef587515a427d1f1ac8b31fb482c970039109706"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "1a4340e817dc6b325e9268e6c1f739035fba2566b74bfba72a1a654ac8ef829d"
+hash = "6a77ebc1d0f3c90774c8ede686c177abd3bceb0dd654fd0cc4d316bd9a9f5997"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "5fb57401b3385fe2e8fa85e4f4301dfc9de511471457ebc3cf9a4435d75022ce"
+hash = "de706235894e5004d87bdb87ec96c3e27f099d9908bfc4a5a947cb527298e320"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "34a3b81be208cdc6e95bf82baba902afab4cec089d72f4ba01f4187cb6d27487"
+hash = "39a09b7fe53db92a27af32ebc15e400fa29b58c803351a2c791e106cf2756650"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "8d25d0525d8f729d6fd45e0d5c4a2cd600d17630a203fe87e508822bb462d80b"
+hash = "b80fea73de9641652d5f6796880e676405542c145adf8cf2ccbd7d52abb49f82"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "a4d115eba6481372ebfda7f28fd0e9031d02117001e715352c57a46734138755"
+hash = "e0f37f8880f33a14d72b50d1a7a24127a96110ab146bebebca6a27218f7df911"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "ef94d887006dd937573c502e9ab4ced239a23f32e74e9fabb57383595bed85cf"
+hash = "dc78e0ae1c3013e8549b60f836da3547f44a80d7786234c7325ca8a294c501c0"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/death_still.json"

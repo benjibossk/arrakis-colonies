@@ -1,5 +1,6 @@
 package fr.dune.ui.client;
 
+import java.util.regex.Pattern;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
@@ -14,6 +15,10 @@ enum Topic {
     DANGER(0xFFD63A28, "surv", "storm", "seeker", "poison", "atomic", "noise"),
     STANDING(0xFF5CAA80, "rep", "why", "rank", "skill", "hskill"),
     WORLD(0xFFDEBE82);
+
+    /** Said by the survival script without being a warning. */
+    private static final Pattern HARMLESS = Pattern.compile(
+            "dune\\.surv\\.(windtrap|stilltent|fremkit|ride|no_worm|worm_lost|thumper|storm_end|eruption).*");
 
     final int color;
     private final String[] keys;
@@ -31,6 +36,12 @@ enum Topic {
         String[] parts = key.split("\\.");
         if (key.startsWith("entity.")) {
             return PEOPLE;
+        }
+        if (HARMLESS.matcher(key).matches()) {
+            return WORLD;
+        }
+        if (key.equals("dune.harvest.sign") || key.equals("dune.harvest.left")) {
+            return DANGER; // the worm is coming
         }
         for (Topic topic : values()) {
             for (String start : topic.keys) {

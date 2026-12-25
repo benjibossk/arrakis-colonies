@@ -88,8 +88,8 @@ final class TalkScreen extends Screen {
                     hot ? Theme.mix(0x181414, entry.color(), 0.4F) : Theme.SLAB, 1, 2);
             Component label = close ? Component.translatable("dune.ui.close") : entry.answers().get(i).label();
             int color = close ? Theme.DIM : Theme.BONE, room = box[2] - box[0] - 26;
-            if (!close && i < 9) {
-                g.drawString(font, String.valueOf(i + 1), box[0] + 6, box[1] + 4, Theme.DIM);
+            if (!close && i < 10) {
+                g.drawString(font, String.valueOf((i + 1) % 10), box[0] + 6, box[1] + 4, Theme.DIM);
             }
             Theme.text(g, label, box[0] + 18, box[1] + 4, 1, color, false, room);
         }
@@ -151,8 +151,8 @@ final class TalkScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
-        int i = key - GLFW.GLFW_KEY_1;
-        if (i >= 0 && i < Math.min(9, entry.answers().size())) {
+        int i = key == GLFW.GLFW_KEY_0 ? 9 : key - GLFW.GLFW_KEY_1;
+        if (i >= 0 && i < Math.min(10, entry.answers().size())) {
             answer(i);
             return true;
         }

@@ -115,7 +115,7 @@ final class Messages {
     static void tick(Minecraft minecraft) {
         now++;
         if (!GATHERED.isEmpty() && (now - lastGathered >= GATHER || now - firstGathered >= LONGEST_GATHER)) {
-            List.copyOf(GATHERED).forEach(entry -> show(minecraft, entry));
+            conversation(GATHERED).forEach(entry -> show(minecraft, entry));
             GATHERED.clear();
         }
         if (minecraft.screen instanceof OathScreen || minecraft.screen instanceof JournalScreen) {
@@ -129,6 +129,26 @@ final class Messages {
             Entry entry = WAITING.poll();
             CARDS.add(new Card(entry, 80 + Math.min(200, entry.text().getString().length() * 2)));
         }
+    }
+
+    /** After a click on somebody, a menu sent line by line is one window, whatever its lines talk about. */
+    private static List<Entry> conversation(List<Entry> gathered) {
+        if (now - touched >= JUST_NOW || gathered.stream().allMatch(entry -> entry.answers().isEmpty())) {
+            return List.copyOf(gathered);
+        }
+        List<Entry> shown = new ArrayList<>();
+        int window = -1;
+        for (Entry entry : gathered) {
+            if (window >= 0 && entry.belongs(shown.get(window))) {
+                shown.set(window, shown.get(window).with(entry));
+                continue;
+            }
+            if (entry.belongs(entry)) {
+                window = shown.size();
+            }
+            shown.add(entry);
+        }
+        return shown;
     }
 
     private static void show(Minecraft minecraft, Entry entry) {

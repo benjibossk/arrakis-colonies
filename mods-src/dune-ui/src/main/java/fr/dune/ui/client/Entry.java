@@ -53,12 +53,33 @@ record Entry(Topic topic, String key, @Nullable Component speaker, List<Componen
     }
 
     /** Messages of the same moment read as one: a line and its buttons, a character who says three sentences. */
-    Entry with(Entry next) {
+    Entry with(Entry added) {
+        Entry next = added.row();
         List<Component> allLines = new ArrayList<>(lines);
         allLines.addAll(next.lines);
         List<Answer> allAnswers = new ArrayList<>(answers);
         allAnswers.addAll(next.answers);
         return new Entry(topic, key, speaker, allLines, allAnswers, red || next.red, day);
+    }
+
+    /** A line of a menu, a name then its buttons: the name goes on the buttons, or nobody knows what they are for. */
+    private Entry row() {
+        if (speaker != null || answers.isEmpty() || lines.size() != 1) {
+            return this;
+        }
+        String name = lines.getFirst().getString().strip();
+        if (name.length() > 48 || name.isEmpty() || ".?!:\u3002\uFF1F\uFF01\uFF1A\u2026".indexOf(name.charAt(name.length() - 1)) >= 0) {
+            return this;
+        }
+        List<Answer> named = answers.stream()
+                .map(answer -> new Answer(Component.literal(name + " - ").append(answer.label), answer.style)).toList();
+        return new Entry(topic, key, null, List.of(), named, red, day);
+    }
+
+    /** Part of what somebody answers to a click, and not news that came at the same moment. */
+    boolean belongs(Entry first) {
+        return topic != Topic.STANDING && topic != Topic.DANGER && !red
+                && (speaker == null || first.speaker != null && speaker.getString().equals(first.speaker.getString()));
     }
 
     boolean follows(Entry first) {
