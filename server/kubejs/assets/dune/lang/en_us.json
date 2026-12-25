@@ -198,6 +198,8 @@
   "dune.harvest.none": "No harvester is at work in the deep desert.",
   "dune.surv.thumper_delayed": "The thumper will start in %s seconds.",
   "dune.harvest.lured": "A thumper draws the worm away: the harvester crew stays a few minutes more.",
+  "dune.harvest.spotted": "%1$s sees the wake from the air (direction: %2$s): the harvester crew will leave in %3$s minutes.",
+  "dune.why.spotter": "Worm spotted from the air",
   "dune.surv.storm_end": "The Coriolis storm subsides.",
   "dune.surv.storm_start": "Coriolis storm! Take shelter or wear a stillsuit mask.",
   "dune.surv.eruption": "Spice blow near %s (%s, %s)! Harvest quickly: the worm is coming.",

@@ -198,6 +198,8 @@
   "dune.harvest.none": "Ninguna cosechadora trabaja en el desierto profundo.",
   "dune.surv.thumper_delayed": "El thumper arrancará en %s segundos.",
   "dune.harvest.lured": "Un thumper desvía al gusano: la tripulación de la cosechadora se queda unos minutos más.",
+  "dune.harvest.spotted": "%1$s ve la estela desde el aire (dirección: %2$s): la tripulación de la cosechadora partirá en %3$s minutos.",
+  "dune.why.spotter": "Gusano avistado desde el aire",
   "dune.surv.storm_end": "La tormenta Coriolis remite.",
   "dune.surv.storm_start": "¡Tormenta Coriolis! Busca refugio o ponte una máscara de destiltraje.",
   "dune.surv.eruption": "¡Estallido de especia cerca de %s (%s, %s)! Recolecta rápido: el gusano se acerca.",

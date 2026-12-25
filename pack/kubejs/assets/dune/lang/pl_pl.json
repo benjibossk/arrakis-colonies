@@ -198,6 +198,8 @@
   "dune.harvest.none": "Na głębokiej pustyni nie pracuje żadna żniwiarka.",
   "dune.surv.thumper_delayed": "Stukacz ruszy za %s s.",
   "dune.harvest.lured": "Stukacz odciąga czerwia: załoga żniwiarki zostaje jeszcze kilka minut.",
+  "dune.harvest.spotted": "%1$s widzi z powietrza ślad czerwia (kierunek: %2$s): załoga żniwiarki odleci za %3$s min.",
+  "dune.why.spotter": "Czerw wypatrzony z powietrza",
   "dune.surv.storm_end": "Burza Coriolisa cichnie.",
   "dune.surv.storm_start": "Burza Coriolisa! Schroń się albo załóż maskę filtrfraka.",
   "dune.surv.eruption": "Wyrzut przyprawy w okolicy %s (%s, %s)! Zbieraj szybko: czerw nadchodzi.",

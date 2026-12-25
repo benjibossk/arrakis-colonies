@@ -198,6 +198,8 @@
   "dune.harvest.none": "深漠中没有正在作业的采集机。",
   "dune.surv.thumper_delayed": "震击器将在%s秒后启动。",
   "dune.harvest.lured": "震击器引开了沙虫：采收机乘员还会多停留几分钟。",
+  "dune.harvest.spotted": "%1$s从空中发现虫迹（采收机%2$s方向）：乘员将在%3$s分钟后撤离。",
+  "dune.why.spotter": "从空中发现沙虫",
   "dune.surv.storm_end": "科里奥利风暴渐渐平息。",
   "dune.surv.storm_start": "科里奥利风暴！快找掩蔽处，或戴上蒸馏服面罩。",
   "dune.surv.eruption": "%s 附近出现香料喷发（%s，%s）！快去采集：沙虫就要来了。",

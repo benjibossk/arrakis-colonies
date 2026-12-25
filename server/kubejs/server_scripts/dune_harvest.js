@@ -1,6 +1,7 @@
 // Harvest patrols: a harvester settles on the spice of the deep desert with its escort. Attack it or let it be.
 // The hold fills with time, so waiting pays; but the noise calls the worm, and the crew is gone before it comes.
 // A thumper beating away from the machine draws the worm off once: the crew stays longer.
+// A spotter in the air sees the wake minutes before the crew hears it, and warns everybody.
 // Placing, burying and claims are those of the storm wrecks (dune_storms.js); the crew is a camp (dune_camps.js).
 
 const HARV_SLOT = 20                    // site number, away from those of the wrecks
@@ -16,6 +17,8 @@ const HARV_FIFTH = { harkonnen: [24.5, 7, 27.5], smugglers: [2.5, 7, 27.5] }
 const HARV_CHIEF = [13.5, 8, 33.5], HARV_HOLD = [5, 8, 28]
 const HARV_HEAR = 2500, HARV_WORM = 64
 const HARV_DECOY = [80, 400], HARV_LURED = 4800   // blocks from the machine, ticks gained
+const HARV_SPOT = 7200                  // the wake shows from the air 3 minutes before worm sign
+const HARV_SPOT_UP = 20, HARV_SPOT_RANGE = 600
 const HarvThumper = Java.loadClass('fr.dune.worms.block.ThumperBlockEntity')
 
 let harvMem = null
@@ -86,6 +89,23 @@ function harvDecoy(lvl, site) {
   catch (err) { return false }                                              // dune_worms jar older than the pack
 }
 
+// Whoever flies over the machine: seated in something well above the sand (a ridden worm is not flying)
+function harvSpotter(server, site) {
+  return harvHeard(server, site, HARV_SPOT_RANGE).filter(p => !p.isSpectator() && p.y >= site.g + HARV_SPOT_UP &&
+    p.vehicle != null && String(p.vehicle.type).indexOf('dune_worms:') != 0)[0]
+}
+
+function harvSpotted(server, site, p, age) {
+  let b = deepBox(site), a = Math.random() * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a)
+  site.spotted = true
+  harvSave(server, site)
+  // the wake: a line of dust running at the machine, shown to the spotter only
+  for (let d = 90; d <= 270; d += 20) deepRun(server, `particle minecraft:campfire_signal_smoke ${Math.round(site.x + b.w / 2 + dx * d)} ${site.g + 2} ${Math.round(site.z + b.l / 2 + dz * d)} 2 0.5 2 0.01 6 force ${p.username}`)
+  let minutes = String(Math.ceil((HARV_WORK - age) / 1200))
+  harvHeard(server, site, HARV_HEAR).forEach(q => q.tell(TR('harvest.spotted', p.username, direction(dx, dz), minutes).color('yellow')))
+  if (getRep(p, site.f) >= 0) addRep(p, 3, 'spotter', site.f)
+}
+
 function harvWorm(server, site) {
   harvHeard(server, site, HARV_WORM).forEach(p => callWorm(p, 48))    // whoever is off the sand when it arrives is safe
 }
@@ -128,13 +148,17 @@ function harvWork(server, lvl, site) {
     harvSave(server, site)
     for (let i = from; i < due; i++) deepRun(server, `item replace block ${hold} container.${i} with dunemm:spice ${HARV_LOAD}`)
   }
+  if (!site.spotted && !site.sign && age >= HARV_SPOT) {
+    let spotter = harvSpotter(server, site)
+    if (spotter) harvSpotted(server, site, spotter, age)
+  }
   if (!site.sign && age >= HARV_SIGN) {
     site.sign = true
     harvSave(server, site)
-    harvHeard(server, site, HARV_HEAR).forEach(p => p.tell(TR('harvest.sign').color('red')))
+    if (!site.lured) harvHeard(server, site, HARV_HEAR).forEach(p => p.tell(TR('harvest.sign').color('red')))
     soundAt(lvl, site.x + 25, site.g, site.z + 38, 'minecraft:entity.warden.nearby_closest', 'hostile', 6, 0.5)
   }
-  if (site.sign && !site.lured && harvDecoy(lvl, site)) {
+  if ((site.sign || site.spotted) && !site.lured && harvDecoy(lvl, site)) {
     site.lured = true
     harvSave(server, site)
     harvHeard(server, site, HARV_HEAR).forEach(p => p.tell(TR('harvest.lured').color('yellow')))

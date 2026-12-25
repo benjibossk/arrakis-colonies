@@ -198,6 +198,8 @@
   "dune.harvest.none": "In der tiefen Wüste arbeitet kein Ernter.",
   "dune.surv.thumper_delayed": "Der Stampfer beginnt in %s Sekunden.",
   "dune.harvest.lured": "Ein Stampfer lockt den Wurm fort: Die Besatzung der Erntemaschine bleibt noch einige Minuten.",
+  "dune.harvest.spotted": "%1$s sieht aus der Luft die Wurmspur (Richtung: %2$s): Die Besatzung der Erntemaschine bricht in %3$s Minuten auf.",
+  "dune.why.spotter": "Wurm aus der Luft gesichtet",
   "dune.surv.storm_end": "Der Coriolis-Sturm lässt nach.",
   "dune.surv.storm_start": "Coriolis-Sturm! Such Schutz oder trag eine Destillanzug-Maske.",
   "dune.surv.eruption": "Spice-Eruption bei %s (%s, %s)! Ernte schnell: Der Wurm kommt.",

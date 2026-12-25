@@ -198,6 +198,8 @@
   "dune.harvest.none": "深砂漠で稼働中の採取機はありません。",
   "dune.surv.thumper_delayed": "サンダーは%s秒後に動き出す。",
   "dune.harvest.lured": "サンダーが砂虫を引きつけた。採取機の乗員はあと数分とどまる。",
+  "dune.harvest.spotted": "%1$sが空から砂虫の航跡を発見（採取機の%2$s）。乗員は%3$s分後に撤収する。",
+  "dune.why.spotter": "空から砂虫を発見",
   "dune.surv.storm_end": "コリオリの嵐が収まった。",
   "dune.surv.storm_start": "コリオリの嵐だ!避難するか、スティルスーツのマスクを着けろ。",
   "dune.surv.eruption": "%s付近でスパイス噴出(%s, %s)!急いで採取せよ:ワームが来る。",
