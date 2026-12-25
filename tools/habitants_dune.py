@@ -340,19 +340,19 @@ NOMS = dict(
   "Mohiam Aldrin Valdis Tarsen Hessia Gaius Vorel Lenthe Ravenne Sorel Tarquin Bethune".split()),
  harkonnen=("Vorik Drask Ulgar Radek Gorvan Krell Osmund Brakk Teodor Varn Hesk Morgul Yarek Skarn Volkar Dmitar Kasimir Ruskan Zoltar Igorn Malek Torvic Grisk Anselm Bogdar Severin Uldrik Korvin Rogan Jorgen".split(),
   "Vesna Irulka Drazia Mordena Skadia Helga Yarina Ravka Nadezh Olvira Kseny Zorka Vashti Morwen Taliska Brunha Sevka Marzena Gudrika Ilsabet Rusalka Danika Katrin Velmora Ludmira".split(),
-  "Rabbar Krudev Umman Vrask Gieden Dravenko Nefarin Piterov Koskar Ironveil Baronsk Skolnik Ferrok Harkov Oskarat Barsak Volgrim Kryzak Drovast Tarnok Schlagen Gorodek Malvakh Slagmar Vultrin Noirfer Cendrak Suifort Huilenoire Fondrak".split()),
+  "Rabbar Krudev Umman Vrask Gieden Dravenko Nefarin Piterov Koskar Ironveil Baronsk Skolnik Ferrok Harkov Oskarat Barsak Volgrim Kryzak Drovast Tarnok Schlagen Gorodek Malvakh Slagmar Vultrin Blackiron Cendrak Tallowfort Blackoil Fondrak".split()),
  atreides=("Leandros Damian Orestes Theron Aldric Kastor Nikanor Marius Evander Lucan Dorian Anders Philon Adrian Hector Corin Lysander Pellas Rowan Cassian Tobias Ivarn Galen Matthias Ariston".split(),
   "Helene Ariane Lyra Calista Thessa Daphne Ione Marisa Elena Cassandra Iris Rhea Selene Corinne Phaedra Alcina Melia Danae Livia Rowena".split(),
   "Calador Castellan Maren Hautemer Thalassos Vernier Aigremont Caladon Pellandre Faucon Orsino Verdemer Rivemont Attikos Delmare Halloran Brisemer Kallistos Montfaucon Pluvier Ventecume Galanis Marisol Tharros".split()),
  fremen=("Rashad Tahir Idrun Hamal Farouq Zahid Kaleff Nasim Tariq Sulem Ommar Khalis Yazid Azhar Harun Dhamir Rafiq Salim Bachir Mirza Jalal Qadir Umar Shoab Walid".split(),
   "Samira Nahla Zaina Layali Marjan Safiya Thurayya Yasmina Aliyah Dunya Farah Halima Inaya Jamila Khadra Leilat Maysa Nour Rania Shadi Tamar Zohra".split(),
-  "de Tabr|du Sable-Rouge|ibn Rashad|du Sietch-Haut|de Makab|ibn Sulem|des Dunes|du Vent-Ancien|de Jacurin|ibn Tahir|de l'Eau-Cachée|du Roc-Fendu|de Bilar|du Ver-Gris|ibn Harun|de l'Erg|du Faux-Mur|de Tuono".split('|')),
+  "of Tabr|of the Red Sand|ibn Rashad|of the High Sietch|of Makab|ibn Sulem|of the Dunes|of the Old Wind|of Jacurin|ibn Tahir|of the Hidden Water|of the Split Rock|of Bilar|of the Grey Worm|ibn Harun|of the Erg|of the False Wall|of Tuono".split('|')),
  corrino=("Valerian Aurelius Caspian Honorius Lucius Maximin Octavian Priscus Severian Tiberon Ulpian Flavian Galerian Constans Decian Justin Marcian Valens Zenon Elrod".split(),
   "Aurelia Valeria Octavia Livilla Honoria Serena Augusta Domitia Flavia Justina Lucilla Marcia Placidia Theodora Zenobia Irenia Chalisse Wensia".split(),
-  "de Kaitain|de Salusa|Corrinald|Fenrith|Imperion|de l'Orbe|Shaddal|Hautcour|Lysandre|d'Ecaz|Solarien|Trônes-d'Or|de Selusar|Vernal|Sardane|Aurifex".split('|')),
+  "of Kaitain|of Salusa|Corrinald|Fenrith|Imperion|of the Orb|Shaddal|Hautcour|Lysandre|of Ecaz|Solarien|Goldthrone|of Selusar|Vernal|Sardane|Aurifex".split('|')),
  contrebande=("Staban Esmer Joss Rikard Tuek Bram Dorn Fenn Garrick Hobb Jace Kip Lorn Mako Nash Otho Pike Quill Rusk Silas Tam Wex Yorrick Zed Corso".split(),
   "Brisa Cade Dessa Etta Fay Greta Hanna Isla Jett Kira Lena Mags Nell Orla Petra Rook Sable Tess Vera Wren".split(),
-  "Tuekson Sans-Balise Pique-Epice Courtedune Mainlourde Brisecale Faux-Sceau Doubleaile Longue-Vue Sable-Sec Cinq-Solaris Passe-Muraille Vire-Cap Rouillard Contrevent Boucanier Demi-Lune Coupe-Vent".split()))
+  "Tuekson|No-Beacon|Spicethief|Shortdune|Heavyhand|Holdbreaker|False-Seal|Twinwing|Longsight|Drysand|Five-Solaris|Wallwalker|Turncourse|Rusty|Headwind|Buccaneer|Half-Moon|Windcutter".split('|')))
 
 # soldats hors MineColonies (camp NPCs, husk Sardaukar) : textures dans dune_pillards, reliefs des pillards
 SOLDATS = {'harkonnen': {'guardsoldat': 'barbarian', 'guardcapitaine': 'chiefbarbarian'}, 'corrino': {'guardsardaukar': 'shieldmaiden'}}

@@ -1,0 +1,427 @@
+{
+  "schema": 2,
+  "author": "Arrakis Colonies",
+  "name": "Dune",
+  "directory": "flat",
+  "container": {
+    "toolbar": {
+      "horizontal": {
+        "useThemeImages": true,
+        "prefix": "h",
+        "margin": 4,
+        "padding": 0,
+        "begin": {
+          "width": 0,
+          "height": 20,
+          "color": "#000000",
+          "alpha": 0.0
+        },
+        "inner": {
+          "width": 20,
+          "height": 20,
+          "color": "#000000",
+          "alpha": 0.0
+        },
+        "end": {
+          "width": 0,
+          "height": 20,
+          "color": "#000000",
+          "alpha": 0.0
+        }
+      },
+      "vertical": {
+        "useThemeImages": true,
+        "prefix": "v",
+        "margin": 4,
+        "padding": 0,
+        "begin": {
+          "width": 20,
+          "height": 0,
+          "color": "#000000",
+          "alpha": 0.0
+        },
+        "inner": {
+          "width": 20,
+          "height": 20,
+          "color": "#000000",
+          "alpha": 0.0
+        },
+        "end": {
+          "width": 20,
+          "height": 0,
+          "color": "#000000",
+          "alpha": 0.0
+        }
+      }
+    }
+  },
+  "control": {
+    "button": {
+      "useThemeImages": false,
+      "width": 20,
+      "height": 20,
+      "prefix": "",
+      "tooltipOnStyle": "§6",
+      "tooltipOffStyle": "§7",
+      "tooltipDisabledStyle": "§8",
+      "iconOn": {
+        "color": "#ece0c6",
+        "alpha": 1.0
+      },
+      "iconOff": {
+        "color": "#ece0c6",
+        "alpha": 1.0
+      },
+      "iconHoverOn": {
+        "color": "#e6802c",
+        "alpha": 1.0
+      },
+      "iconHoverOff": {
+        "color": "#e6802c",
+        "alpha": 1.0
+      },
+      "iconDisabled": {
+        "color": "#5b4c44",
+        "alpha": 1.0
+      },
+      "buttonOn": {
+        "color": "#c9a56b",
+        "alpha": 1.0
+      },
+      "buttonOff": {
+        "color": "#7a5838",
+        "alpha": 1.0
+      },
+      "buttonHoverOn": {
+        "color": "#ece0c6",
+        "alpha": 1.0
+      },
+      "buttonHoverOff": {
+        "color": "#c9a56b",
+        "alpha": 1.0
+      },
+      "buttonDisabled": {
+        "color": "#5b4c44",
+        "alpha": 1.0
+      }
+    },
+    "toggle": {
+      "useThemeImages": false,
+      "width": 20,
+      "height": 20,
+      "prefix": "",
+      "tooltipOnStyle": "§6",
+      "tooltipOffStyle": "§7",
+      "tooltipDisabledStyle": "§8",
+      "iconOn": {
+        "color": "#ece0c6",
+        "alpha": 1.0
+      },
+      "iconOff": {
+        "color": "#a8967c",
+        "alpha": 1.0
+      },
+      "iconHoverOn": {
+        "color": "#e6802c",
+        "alpha": 1.0
+      },
+      "iconHoverOff": {
+        "color": "#e6802c",
+        "alpha": 1.0
+      },
+      "iconDisabled": {
+        "color": "#5b4c44",
+        "alpha": 1.0
+      },
+      "buttonOn": {
+        "color": "#c9a56b",
+        "alpha": 1.0
+      },
+      "buttonOff": {
+        "color": "#7a5838",
+        "alpha": 1.0
+      },
+      "buttonHoverOn": {
+        "color": "#ece0c6",
+        "alpha": 1.0
+      },
+      "buttonHoverOff": {
+        "color": "#c9a56b",
+        "alpha": 1.0
+      },
+      "buttonDisabled": {
+        "color": "#5b4c44",
+        "alpha": 1.0
+      }
+    }
+  },
+  "fullscreen": {
+    "background": {
+      "color": "#181414",
+      "alpha": 0.9
+    },
+    "statusLabel": {
+      "margin": 0,
+      "background": {
+        "color": "#181414",
+        "alpha": 0.86
+      },
+      "foreground": {
+        "color": "#ece0c6",
+        "alpha": 1.0
+      },
+      "highlight": {
+        "color": "#e6802c",
+        "alpha": 1.0
+      },
+      "shadow": false
+    }
+  },
+  "icon": {
+    "width": 20,
+    "height": 20,
+    "color": "#ffffff",
+    "alpha": 1.0
+  },
+  "minimap": {
+    "circle": {
+      "rim256": {
+        "width": 256,
+        "height": 256,
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "mask256": {
+        "width": 256,
+        "height": 256,
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "rim512": {
+        "width": 512,
+        "height": 512,
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "mask512": {
+        "width": 512,
+        "height": 512,
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "rotates": false,
+      "margin": 8,
+      "labelTop": {
+        "margin": 0,
+        "background": {
+          "color": "#181414",
+          "alpha": 0.86
+        },
+        "foreground": {
+          "color": "#ece0c6",
+          "alpha": 1.0
+        },
+        "highlight": {
+          "color": "#e6802c",
+          "alpha": 1.0
+        },
+        "shadow": false
+      },
+      "labelTopInside": false,
+      "labelBottom": {
+        "margin": 0,
+        "background": {
+          "color": "#181414",
+          "alpha": 0.86
+        },
+        "foreground": {
+          "color": "#ece0c6",
+          "alpha": 1.0
+        },
+        "highlight": {
+          "color": "#e6802c",
+          "alpha": 1.0
+        },
+        "shadow": false
+      },
+      "labelBottomInside": false,
+      "compassLabel": {
+        "margin": 0,
+        "background": {
+          "color": "#181414",
+          "alpha": 0.0
+        },
+        "foreground": {
+          "color": "#ece0c6",
+          "alpha": 1.0
+        },
+        "highlight": {
+          "color": "#e6802c",
+          "alpha": 1.0
+        },
+        "shadow": false
+      },
+      "compassPoint": {
+        "width": 18,
+        "height": 18,
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "compassPointLabelPad": 0,
+      "compassPointOffset": -4.0,
+      "compassShowNorth": true,
+      "compassShowSouth": true,
+      "compassShowEast": true,
+      "compassShowWest": true,
+      "waypointOffset": 0.0,
+      "reticle": {
+        "color": "#0e0b0b",
+        "alpha": 0.22
+      },
+      "reticleHeading": {
+        "color": "#e6802c",
+        "alpha": 0.55
+      },
+      "reticleThickness": 1.0,
+      "reticleHeadingThickness": 1.5,
+      "reticleOffsetOuter": 30,
+      "reticleOffsetInner": 22,
+      "frame": {
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "prefix": "dune_"
+    },
+    "square": {
+      "topLeft": {
+        "width": 8,
+        "height": 8,
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "top": {
+        "width": 1,
+        "height": 8,
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "topRight": {
+        "width": 8,
+        "height": 8,
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "right": {
+        "width": 8,
+        "height": 1,
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "bottomRight": {
+        "width": 8,
+        "height": 8,
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "bottom": {
+        "width": 1,
+        "height": 8,
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "bottomLeft": {
+        "width": 8,
+        "height": 8,
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "left": {
+        "width": 8,
+        "height": 1,
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "margin": 8,
+      "labelTop": {
+        "margin": 0,
+        "background": {
+          "color": "#181414",
+          "alpha": 0.86
+        },
+        "foreground": {
+          "color": "#ece0c6",
+          "alpha": 1.0
+        },
+        "highlight": {
+          "color": "#e6802c",
+          "alpha": 1.0
+        },
+        "shadow": false
+      },
+      "labelTopInside": false,
+      "labelBottom": {
+        "margin": 0,
+        "background": {
+          "color": "#181414",
+          "alpha": 0.86
+        },
+        "foreground": {
+          "color": "#ece0c6",
+          "alpha": 1.0
+        },
+        "highlight": {
+          "color": "#e6802c",
+          "alpha": 1.0
+        },
+        "shadow": false
+      },
+      "labelBottomInside": false,
+      "compassLabel": {
+        "margin": 0,
+        "background": {
+          "color": "#181414",
+          "alpha": 0.0
+        },
+        "foreground": {
+          "color": "#ece0c6",
+          "alpha": 1.0
+        },
+        "highlight": {
+          "color": "#e6802c",
+          "alpha": 1.0
+        },
+        "shadow": false
+      },
+      "compassPoint": {
+        "width": 18,
+        "height": 18,
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "compassPointLabelPad": 0,
+      "compassPointOffset": -4.0,
+      "compassShowNorth": true,
+      "compassShowSouth": true,
+      "compassShowEast": true,
+      "compassShowWest": true,
+      "waypointOffset": 0.0,
+      "reticle": {
+        "color": "#0e0b0b",
+        "alpha": 0.22
+      },
+      "reticleHeading": {
+        "color": "#e6802c",
+        "alpha": 0.55
+      },
+      "reticleThickness": 1.0,
+      "reticleHeadingThickness": 1.5,
+      "reticleOffsetOuter": 30,
+      "reticleOffsetInner": 22,
+      "frame": {
+        "color": "#ffffff",
+        "alpha": 1.0
+      },
+      "prefix": "dune_"
+    }
+  }
+}

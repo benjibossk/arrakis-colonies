@@ -6,7 +6,7 @@
 	icon: { id: "dune:lame_sardaukar" }
 	id: "59B5FC3F6ECEAAEF"
 	images: [ ]
-	order_index: 13
+	order_index: 14
 	quest_links: [ ]
 	quests: [
 		{
@@ -51,7 +51,7 @@
 			id: "682A4B7EEDB8BAF0"
 			rewards: [
 				{ command: "/dune_rep {p} 15 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "2AFFCD2194AEE5BD", permission_level: 2, silent: true, type: "command" }
-				{ count: 32, id: "30AE036E45F0544E", item: { count: 1, id: "dunemm:spice" }, type: "item" }
+				{ count: 32, id: "30AE036E45F0544E", item: { count: 1, id: "dunemm:spice" }, team_reward: true, type: "item" }
 			]
 			tasks: [
 				{ consume_items: true, count: 8L, id: "71DB6989FC53D5FD", item: { count: 1, id: "dune:literjon" }, type: "item" }

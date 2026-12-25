@@ -37,7 +37,7 @@ ServerEvents.commandRegistry(event => {
                 let maison = duneMaison(Arguments.STRING.getResult(ctx, 'maison'))
                 let type = Arguments.STRING.getResult(ctx, 'type')
                 if (!DUNE_DRAPEAUX[maison] || ['mat', 'fanion', 'etendard'].indexOf(String(type)) < 0) {
-                  ctx.source.sendFailure(Component.literal('mat|fanion|etendard, puis ' + Object.keys(DUNE_DRAPEAUX).join(', '))); return 0
+                  ctx.source.sendFailure(TR('colony.flag_usage', Object.keys(DUNE_DRAPEAUX).join(', '))); return 0
                 }
                 duneMat(ctx.source.level, type, maison, p.x, p.y, p.z, Arguments.INTEGER.getResult(ctx, 'angle'))
                 return 1
@@ -53,7 +53,7 @@ ServerEvents.commandRegistry(event => {
             if (!duneDrapeau(ctx, pos, maison)) return 0
             let colonie = Java.loadClass('com.minecolonies.api.colony.IColonyManager').getInstance().getColonyByPosFromWorld(ctx.source.level, pos)
             let n = duneHabiller(colonie, maison)
-            ctx.source.sendSuccess(Component.literal(n + ' habitants ' + maison), true)
+            ctx.source.sendSuccess(TR('colony.residents', n, maison), true)
             return n + 1
           })))
   )
@@ -68,7 +68,7 @@ function duneFonderColonie(ctx, pos, pack, nom) {
     let joueur = src.playerOrException
     let hut = level.getBlockEntity(pos)
     if (hut == null || !Packs.hasPack(pack)) {
-      src.sendFailure(Component.literal('Pas d\'hotel de ville ici, ou style inconnu : ' + pack))
+      src.sendFailure(TR('colony.no_hall', String(pack)))
       return 0
     }
     hut.setStructurePack(Packs.getStructurePack(pack))
@@ -85,11 +85,11 @@ function duneFonderColonie(ctx, pos, pack, nom) {
         duneMat(level, 'mat', maison, pos.x - 3, pos.y, pos.z - 3, 0)
       }
     }
-    src.sendSuccess(Component.literal('Colonie fondee : ' + nom + ' (id ' + colonie.getID() + ')'), true)
+    src.sendSuccess(TR('colony.founded', String(nom), colonie.getID()), true)
     return 1
   } catch (e) {
     console.error('dune_colonie: ' + e)
-    src.sendFailure(Component.literal('Echec : ' + e))
+    src.sendFailure(TR('colony.failed', String(e)))
     return 0
   }
 }
@@ -97,7 +97,7 @@ function duneFonderColonie(ctx, pos, pack, nom) {
 function duneReparerHutte(ctx, pos) {
   try {
     let hut = ctx.source.level.getBlockEntity(pos)
-    if (hut == null) { ctx.source.sendFailure(Component.literal('Pas de hutte ici')); return 0 }
+    if (hut == null) { ctx.source.sendFailure(TR('colony.no_hut')); return 0 }
     let chemin = String(hut.getBlueprintPath())
     chemin = chemin.split('\\').join('/')
     if (chemin.length > 0 && !chemin.endsWith('.blueprint')) chemin += '.blueprint'
@@ -105,10 +105,10 @@ function duneReparerHutte(ctx, pos) {
     // the colony keeps its own copy of the path: fix it too, otherwise it overwrites the block's
     let bat = hut.getBuilding()
     if (bat != null) { bat.setBlueprintPath(chemin); bat.markDirty() }
-    ctx.source.sendSuccess(Component.literal('Plan : ' + chemin), false)
+    ctx.source.sendSuccess(TR('colony.blueprint', chemin), false)
     return 1
   } catch (e) {
-    ctx.source.sendFailure(Component.literal('Echec : ' + e))
+    ctx.source.sendFailure(TR('colony.failed', String(e)))
     return 0
   }
 }
@@ -139,16 +139,16 @@ function duneDrapeau(ctx, pos, maison) {
   try {
     maison = duneMaison(maison)
     let motifs = DUNE_DRAPEAUX[maison]
-    if (!motifs) { ctx.source.sendFailure(Component.literal('Maisons : ' + Object.keys(DUNE_DRAPEAUX).join(', '))); return 0 }
+    if (!motifs) { ctx.source.sendFailure(TR('colony.houses', Object.keys(DUNE_DRAPEAUX).join(', '))); return 0 }
     let colonie = Java.loadClass('com.minecolonies.api.colony.IColonyManager').getInstance().getColonyByPosFromWorld(ctx.source.level, pos)
-    if (colonie == null) { ctx.source.sendFailure(Component.literal('Pas de colonie ici')); return 0 }
+    if (colonie == null) { ctx.source.sendFailure(TR('colony.none')); return 0 }
     let liste = motifs.map(m => '{pattern:"' + (m[0].includes(':') ? m[0] : 'minecraft:' + m[0]) + '",color:"' + m[1] + '"}').join(',')
     let objet = Item.of('minecraft:white_banner[banner_patterns=[' + liste + ']]')
     colonie.setColonyFlag(objet.get(Java.loadClass('net.minecraft.core.component.DataComponents').BANNER_PATTERNS))
-    ctx.source.sendSuccess(Component.literal('Drapeau ' + maison + ' : ' + colonie.getName()), false)
+    ctx.source.sendSuccess(TR('colony.flag_set', maison, String(colonie.getName())), false)
     return 1
   } catch (e) {
-    ctx.source.sendFailure(Component.literal('Echec : ' + e))
+    ctx.source.sendFailure(TR('colony.failed', String(e)))
     return 0
   }
 }
@@ -229,8 +229,8 @@ ServerEvents.commandRegistry(event => {
   event.register(Commands.literal('dune_reprend').requires(s => s.hasPermission(2))
     .then(Commands.argument('pos', Arguments.BLOCK_POS.create(event)).executes(c => {
       let p = Arguments.BLOCK_POS.getResult(c, 'pos'), o = duneReprend(c.source.level, p.x, p.y, p.z)
-      if (o) c.source.sendSuccess(Component.literal('Repris : ' + o), false)
-      else c.source.sendFailure(Component.literal('Aucun drapeau ici'))
+      if (o) c.source.sendSuccess(TR('colony.picked_up', String(o)), false)
+      else c.source.sendFailure(TR('colony.no_flag'))
       return o ? 1 : 0
     })))
 })
@@ -240,9 +240,9 @@ const DUNE_LAME_GARDE = { harkonnen: 'lame_harkonnen', atreides: 'lame_atreides'
 function duneArmer(ctx, pos, maison) {
   try {
     maison = duneMaison(maison)
-    if (!DUNE_LAME_GARDE[maison]) { ctx.source.sendFailure(Component.literal('Maisons : ' + Object.keys(DUNE_LAME_GARDE).join(', '))); return 0 }
+    if (!DUNE_LAME_GARDE[maison]) { ctx.source.sendFailure(TR('colony.houses', Object.keys(DUNE_LAME_GARDE).join(', '))); return 0 }
     let colonie = Java.loadClass('com.minecolonies.api.colony.IColonyManager').getInstance().getColonyByPosFromWorld(ctx.source.level, pos)
-    if (colonie == null) { ctx.source.sendFailure(Component.literal('Pas de colonie ici')); return 0 }
+    if (colonie == null) { ctx.source.sendFailure(TR('colony.none')); return 0 }
     let n = 0, gardes = 0
     colonie.getCitizenManager().getCitizens().forEach(c => {
       let job = c.getJob()
@@ -256,9 +256,9 @@ function duneArmer(ctx, pos, maison) {
       if (arme || libre < 0) return
       inv.insertItem(libre, Item.of('dune:' + DUNE_LAME_GARDE[maison]), false); c.markDirty(0); n++
     })
-    ctx.source.sendSuccess(Component.literal(n + ' lames donnees, ' + gardes + ' gardes'), false)
+    ctx.source.sendSuccess(TR('colony.armed', n, gardes), false)
     return 1
-  } catch (e) { ctx.source.sendFailure(Component.literal('Echec : ' + e)); return 0 }
+  } catch (e) { ctx.source.sendFailure(TR('colony.failed', String(e))); return 0 }
 }
 ServerEvents.commandRegistry(event => {
   const { commands: Commands, arguments: Arguments } = event

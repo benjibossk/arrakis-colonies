@@ -7,6 +7,9 @@ description: How to build the picture boards and palettes of Arrakis Colonies be
 Nothing is designed from memory. The first Atreides colony was, and it looked Fremen. It was redone from pictures.
 
 ## 1. Collect
+- **Mandatory: the saved wiki pages first, always.** Before any drawing, story, quest, name or text about Dune, look in the local wiki export: `python tools/ref_wiki.py find "<word>"`, then `python tools/ref_wiki.py read "<page>"`. Go online only for what it does not hold, and say which page was missing. It is a fan wiki: never copy its text, and never commit the export.
+- **Then the pictures of the page.** `python tools/ref_wiki.py list "Thufir Hawat"` lists the pictures of a Dune wiki page: read it to know which scenes, people and objects to look for, before downloading anything.
+- **A picture site blocks a plain download? Open it with Playwright**: `python tools/ref_wiki.py page refs/<subject> <article address> [filter]` opens the page in a real browser, refuses the cookies and saves its large pictures. If the browser is refused too (403, "prove you are human"; the wiki picture pages do this), do not work around it: search the web for an article about the same scene (Slashfilm works well) and open that one.
 - Villeneuve films first (Part One, Two, Three), then what surrounds them: concept art, art books, set and miniature photos, VFX breakdowns, production designer interviews. Books for what the films do not show; say so in the notes.
 - Aim for 20 pictures per subject at least, a hundred or more for a House or a planet. Cover: wide view, facade, door, roof, interior, light, materials close up, people for scale, emblem and banners.
 - Sort by House AND planet: Atreides on Caladan and Atreides in Arrakeen are two different architectures.

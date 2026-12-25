@@ -13,6 +13,7 @@
 	chapter.354724E76B83927B.title: "The Oath"
 	chapter.3B5DD82A1C756A44.title: "The Crash"
 	chapter.3E2C211B44A2F821.title: "War Camps"
+	chapter.4052A12E6F8FCC7E.title: "The First Colony"
 	chapter.4310E3E7A5890265.title: "Beyond Arrakis"
 	chapter.47CFC27C36F07700.title: "The Desert's Verdict"
 	chapter.49E8F76092D28E8E.title: "Machines of Dune"
@@ -42,6 +43,8 @@
 	quest.06B8CC66C6FD9EEC.title: "Water for Arrakis"
 	quest.080B47911098D412.quest_desc: ["No water convoy will come before dawn. Stay awake and alive at your landing site for five minutes of the same night."]
 	quest.080B47911098D412.title: "One Night in the Bunker"
+	quest.09541184933BFCC5.quest_desc: ["Craft a builder's hut and place it near the town hall. Open the block and order its construction: the builder raises their own hut first. Bring what they ask for."]
+	quest.09541184933BFCC5.title: "The First Builder"
 	quest.0A33B79BB36F2325.quest_desc: ["Last act. The Great Houses suspect that Sardaukar destroyed the Atreides. When House Corrino reaches 60 points of influence in the war, Count Fenring buys their votes in the Landsraad, one House after another. Bring him spice or solari: five votes, each dearer than the last, and the whole House can pay."]
 	quest.0A33B79BB36F2325.title: "The Price of Silence"
 	quest.0A71892E3C4E6F25.quest_desc: ["Speak to the Atreides Officer, behind the Guild counter of the Caladan spaceport."]
@@ -78,6 +81,8 @@
 	quest.124266623C1F95C4.title: "Dew and Cactus"
 	quest.1246EF336B0CDF9B.quest_desc: ["Fertile sand makes it possible to farm away from the oases."]
 	quest.1246EF336B0CDF9B.title: "Sand Farm"
+	quest.129B69320A7AD925.quest_desc: ["Settlers without a bed grow bitter. Have a residence built, then others: new settlers only come when there is room."]
+	quest.129B69320A7AD925.title: "A Roof for Each"
 	quest.12BB06B69539E688.quest_desc: ["The Water of Life, the bile of a drowned young worm, made safe by a Reverend Mother, opens the door to prescience. The tribe already knows you as Usul; now it follows Muad'Dib."]
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["The final delivery: a mountain of spice from every world you touched. Arrakis will remember your names."]
@@ -160,7 +165,7 @@
 	quest.2F7A90C31D5B6E84.title: "Orders from Arrakeen"
 	quest.3000D969C4183DD9.quest_desc: ["A Harkonnen harvester works the sands that were Leto's. When a patrol is announced, take its captain down and stay close. Leave before the worm comes."]
 	quest.3000D969C4183DD9.title: "The Stolen Spice"
-	quest.31D8F4ED2DC1FAFE.quest_desc: ["Spend a whole night together in the deep desert, without walls. Check this off at dawn, if you are all still alive."]
+	quest.31D8F4ED2DC1FAFE.quest_desc: ["Spend a whole night together in the deep desert, without walls. The quest ends by itself at dawn, if everyone online in the team stayed out there, awake and alive."]
 	quest.31D8F4ED2DC1FAFE.title: "A Night in the Open"
 	quest.33DB1A10198DB701.quest_desc: ["Last act. No ship crosses space without a Navigator, and no Navigator without spice. When the Smugglers reach 60 points of influence in the war, Staban gives you the place of a hidden cargo. Fetch it on Arrakis and bring it to the Guild agent within twenty minutes, with the Harkonnen patrols behind you."]
 	quest.33DB1A10198DB701.title: "The Navigator's Spice"
@@ -178,6 +183,8 @@
 	quest.39CF562036BCF985.title: "The Hand Behind Every Throne"
 	quest.3AC9CBD833F8F361.quest_desc: ["The Sisterhood forgets nothing. Build a small archive with a lectern and shelves."]
 	quest.3AC9CBD833F8F361.title: "Memory of the Sisters"
+	quest.3B6AEAD8FE7BCD38.quest_desc: ["Have the builder raise their own hut, then the town hall, to level 2. The desert now has your name on it."]
+	quest.3B6AEAD8FE7BCD38.title: "A Real Town"
 	quest.3C07A87C090885C8.quest_desc: ["Hidden among the Fremen, Lady Jessica still teaches what the Sisterhood taught her: fear can be watched, endured and let go. Prepare a place to study."]
 	quest.3C07A87C090885C8.title: "The Lessons of Lady Jessica"
 	quest.3C16BA786A2E6E41.quest_desc: ["Duke Leto is dead. A few loyal men still hold a quarter of Arrakeen and refuse to lower the green and black banner. Raise the walls again with them."]
@@ -252,6 +259,8 @@
 	quest.5221E0609FC927F2.title: "Schematic: Ornithopter"
 	quest.522E67C6FC49A3AF.quest_desc: ["Show the captains a full purse. They only follow someone who can pay."]
 	quest.522E67C6FC49A3AF.title: "The Hidden Hoard"
+	quest.523846F6787FE0E2.quest_desc: ["Five chests make a supply camp. Use it on flat, solid rock, well away from open sand, and choose the style of your House. The barrel by the hay holds a town hall, a build tool and the first supplies."]
+	quest.523846F6787FE0E2.title: "Supply Camp"
 	quest.524461CDE1B45518.quest_desc: ["They say Gurney Halleck got out alive with a handful of men. His lessons remain: a shield turns the quick thrust, so your blade must arrive patiently. Bring shield and sword."]
 	quest.524461CDE1B45518.title: "Gurney Halleck's Lessons"
 	quest.52EC49A887FDB1B3.quest_desc: ["Six powers fight for Arrakis. Swear to ONE: your oath opens its story and closes the others. Fremen, Atreides, Harkonnen, Corrino, Smugglers or Bene Gesserit.", "To swear, open a House, tick its oath, then click the banner under Rewards. An oath is final.", "Take your time: near the wreck, nothing can hurt you until you have sworn."]
@@ -288,6 +297,8 @@
 	quest.61923CE29F455CF7.title: "Ride Shai-Hulud"
 	quest.623632696D95576A.quest_desc: ["The Mentat the Baron captured at Arrakeen wants an end to the smugglers who sell to the Fremen. Find their camp and cut them down."]
 	quest.623632696D95576A.title: "Thufir Hawat"
+	quest.635D114EB0A9F0AD.quest_desc: ["Have a dining hall built and keep it stocked, or your settlers will starve. Set a windtrap beside it: a colony without water does not last."]
+	quest.635D114EB0A9F0AD.title: "Food and Water"
 	quest.63857FF6B1E52720.quest_desc: ["Difficulty: 2 of 5, normal", "Advantages: a pistol from the start; caravans from the Emperor", "Handicaps: the Fremen, the Atreides and the Smugglers are your enemies", "Your House: iron, coal and plasteel at the start; 2 more hearts; you suffer more from heat and thirst, and the worm hears you sooner", "For whom: fighters", "", "Baron Vladimir Harkonnen wants to retake Arrakis and its spice at any price. The Fremen will hate you (-50): their caravans will no longer come."]
 	quest.63857FF6B1E52720.title: "Oath: House Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["On Wallach IX stands the Mother School, where every Sister learns to command her body, then her voice, then others. Check this off once the team has gathered somewhere quiet to hear the task."]
@@ -318,6 +329,8 @@
 	quest.6CDE29D3B9723201.title: "Hidden Water"
 	quest.6D511415EE25B728.quest_desc: ["Deal with the Fremen: water rings as a token of trust, and they let you cross their sands. Choose this road, or the other."]
 	quest.6D511415EE25B728.title: "The Sietch Deal"
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Place the town hall with the build tool, in the style of your House, then use the block to found the colony. The first four settlers arrive on their own. The ground around it now belongs to you."]
+	quest.6F46A2B2E7F60FA1.title: "Found the Colony"
 	quest.6F75A7446E12D4BD.quest_desc: ["The Emperor's prison planet, where the Sardaukar are made. The Guild terminal there points to the nearest place: a parade ground or a prison. Go in armed, nobody will welcome you."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
 	quest.6FD050087327BEE9.quest_desc: ["Make an iron pickaxe. The sand hides little iron: the wreck, the caravans and the war camps give more."]
@@ -360,6 +373,8 @@
 	quest.78DC9B6156FDF7CD.title: "Nobody's Cargo"
 	quest.794853A4E5854B35.quest_desc: ["A spice blow always draws the worm. A lookout, some gatherers, and leave before it arrives. This first harvest opens the Guild's passages to other worlds."]
 	quest.794853A4E5854B35.title: "First Harvest"
+	quest.796F10C802B821CE.quest_desc: ["Raiders find every colony in the end. Have a guard tower built and give the guard a weapon and armor."]
+	quest.796F10C802B821CE.title: "Someone on Watch"
 	quest.796F2F3377672667.quest_desc: ["They escaped in an ornithopter, straight into a storm where nobody dared to follow. Take the same road: fly into the deep desert and join the Fremen."]
 	quest.796F2F3377672667.title: "The Road of Paul and Jessica"
 	quest.7A9E5264B3593AC9.quest_desc: ["The sacred blade, carved from a tooth of Shai-Hulud. Once bared, a Fremen blade must taste life before it is sheathed."]

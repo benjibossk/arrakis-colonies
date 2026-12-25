@@ -256,8 +256,8 @@ Reference: L08 (Navigators, Heighliners; Mentats with sapho lips; CHOAM), L10 (h
 | Group | NPCs | Other | Evidence |
 |---|---|---|---|
 | Guild | 1 | Paid passages between planets; a Guild agent at each spaceport opens the travel menu (checked in game on Giedi Prime, 2026-12-22) | No flag, no heighliner model |
-| Mentats | 1 | Skill tree `mentat` (10 skills); no NPC or armour | Puffish category |
-| CHOAM | 1 | A CHOAM factor at each spaceport buys spice and crops for solaris and sells materials (purchase checked in game, 2026-12-22) | Prices not balanced over a long game; restock not observed |
+| Mentats | 2 | Skill tree `mentat` (10 skills); a Mentat Master by the CHOAM factor takes pupils into the school (2026-12-25); no armour | Puffish category; tested with one client |
+| CHOAM | 1 | A CHOAM factor at each spaceport buys spice and crops for solaris and sells materials (purchase checked in game, 2026-12-22) | Spice prices follow the war of the Houses (2026-12-25). Prices not balanced over a long game; restock not observed |
 
 ### Missing according to the lore
 
@@ -305,7 +305,7 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 | Heads and variety | Reliefs are one body per type; deterministic random heads for ALL Houses, per-individual size variation: unchecked in ROADMAP Phase 6 | At least 20 heads per family (user request), seeded by citizen id; faces must differ so colonies are not repetitive | 2D, DEV |
 | Dimensions | `arrakis`, `caladan`, `giedi_prime`, `kaitain`, `salusa_secundus`, `wallach_ix` with their own biomes and ports; Guild travel paid in Solari or spice. Create ships stay inside one planet (`docs/SHIPS.md`) | Quests and larger landmarks beyond the ports and the first generated structures; Wallach IX, Salusa (proposals) | MAP, DEV |
 | Ships | VISION: travel by ship, Guild sells portals and safe routes; `ornithopter`, `spice_harvester`, `carryall` NBT and voxel designs exist | Aeronautics craft for quests, heighliner, per-House vehicle skins, crusher (L10) | 3D, DEV |
-| Skills per player | 5 class trees (bene_gesserit, ginaz, mentat, planetologue, troupier); skills are per player in VISION | Not tied to Houses; per-House trees not designed. Whether class trees map to the Houses is not in lore notes | DEV, WRI |
+| Skills per player | 5 class trees (bene_gesserit, ginaz, mentat, planetologue, troupier); skills are per player in VISION | Not tied to Houses; four great schools by choice, with a teacher, a fee and an ability (2026-12-25); per-House trees not designed. Whether class trees map to the Houses is not in lore notes | DEV, WRI |
 | Quests per House | 6 House chapters plus the faction choice "The Oath" | Per story version (book / 1984 / 2021 / 2024) is unchecked in ROADMAP |
 | Translation | Quests, messages, items and guide book in 11 languages | Proofreading by native speakers | WRI |
 | Items out of universe | Audit done (`docs/MOD_AUDIT.md`), TaCZ removed, illagers redrawn, Nether and End closed | Norse raiders (#27) | DEV |

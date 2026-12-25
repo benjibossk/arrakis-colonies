@@ -476,10 +476,11 @@ ServerEvents.commandRegistry(e => {
 })
 
 // Worldgen structures (sietch, fortress): the "dune_spawn" markers become NPCs when a player approaches.
-const FREM = (nom, prof) => `summon minecraft:villager ~ ~ ~ {CustomName:'${nom}',Tags:["fremen"],PersistenceRequired:1b,` +
+// The insertion is the marker read by PnjRenderer (dune_pillards): without it a villager has no relief outfit (rule in docs/HOUSE_STYLE.md)
+const FREM = prof => `summon minecraft:villager ~ ~ ~ {CustomName:'{"translate":"dune.faction.fremen","color":"gold","insertion":"dune:fremen/citizen"}',Tags:["fremen"],PersistenceRequired:1b,` +
   `VillagerData:{profession:"minecraft:${prof}",type:"minecraft:desert",level:3}}`
 // Caladan fisherfolk: they sell what the sea gives, for solaris (level 5 so that no vanilla trade is ever added)
-const CAMP_PECHEUR = 'summon minecraft:villager ~ ~ ~ {CustomName:\'{"translate":"dune.npc.caladan_fisher"}\',Tags:["caladan"],PersistenceRequired:1b,' +
+const CAMP_PECHEUR = 'summon minecraft:villager ~ ~ ~ {CustomName:\'{"translate":"dune.npc.caladan_fisher","insertion":"dune:atreides/fisherman"}\',Tags:["caladan"],PersistenceRequired:1b,' +
   'VillagerData:{profession:"minecraft:fisherman",type:"minecraft:taiga",level:5},Offers:{Recipes:[' +
   [['minecraft:cooked_cod', 6, 3], ['minecraft:cooked_salmon', 4, 3], ['minecraft:dried_kelp', 12, 2], ['minecraft:fishing_rod', 1, 8]]
     .map(o => `{buy:{id:"dune:solari",count:${o[2]}},sell:{id:"${o[0]}",count:${o[1]}},maxUses:16,rewardExp:0b}`).join(',') + ']}}'

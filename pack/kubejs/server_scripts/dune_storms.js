@@ -18,6 +18,9 @@ const DEEP_ROUGH = 14      // height difference accepted on the first look (9 po
 const DEEP_STEEP = 22      // and once every column is known
 const DEEP_TOP = 160       // above it: a rock plateau, as flat as a dune but far too high
 const DEEP_KEEP = 8        // blocks placed by players from which a site is theirs
+// A harvest lasts twelve minutes, so its site stays close: farthest draw after 1, 11 and 26 tries, then give up
+const DEEP_REACH = [700, 1200, 1800]
+const DEEP_REACH_TRIES = 40
 const DEEP_KINDS = {
   ornithopter_atreides: { w: 35, h: 7, l: 45, name: 'ornithopter' },
   ornithopter_harkonnen: { w: 35, h: 7, l: 45, name: 'ornithopter' },
@@ -204,7 +207,9 @@ function deepSeek(server, lvl, site) {
   // Reading a biome costs next to nothing, a height does not: many draws, few looks at the relief
   for (let i = 0; i < 200 && looks < 5; i++) {
     let p = players[Math.floor(Math.random() * players.length)]
-    let a = Math.random() * Math.PI * 2, d = (site.near ? 250 : 600) + Math.random() * (site.near && site.t <= 15 ? 650 : site.t > 20 ? 4400 : 1900)
+    let reach = DEEP_REACH[site.t > 25 ? 2 : site.t > 10 ? 1 : 0]
+    let a = Math.random() * Math.PI * 2
+    let d = site.near ? 250 + Math.random() * (reach - 250) : 600 + Math.random() * (site.t > 20 ? 4400 : 1900)
     let x = Math.floor(p.x + Math.cos(a) * d - b.w / 2), z = Math.floor(p.z + Math.sin(a) * d - b.l / 2)
     if (Math.abs(p.x) > 1e7) break      // still in the hold space of a ship
     if (!deepBiome(lvl, x, z) || !deepBiome(lvl, x + b.w, z + b.l)) continue
@@ -221,7 +226,7 @@ function deepSeek(server, lvl, site) {
     site.x = x; site.z = z; site.s = 'new'
     return true
   }
-  if (site.t >= 60) site.s = 'gone'
+  if (site.t >= (site.near ? DEEP_REACH_TRIES : 60)) site.s = 'gone'
   return true
 }
 
@@ -233,25 +238,36 @@ function deepReject(server, site) {
   return true
 }
 
+// The rock spires, fins and arches of the deep desert. They are decoration: deepSeek cannot see them before the chunks
+// exist, and they are too common to refuse a harvest site for one of them. Lifted with the site, back with its burial.
+function deepRock(id) { return id === 'minecraft:packed_mud' || id === 'minecraft:dripstone_block' || id.endsWith('terracotta') }
+
 // Dead bushes do not count: the height taken is that of the blocks that stop a player
 function deepNatural(id) { return DEEP_NATURAL.includes(id) || id.endsWith('_terracotta') || id.endsWith('_ore') }
 
 function deepPlace(server, lvl, site) {
   if (!deepLoaded(server, lvl, site)) return true
   let b = deepBox(site), k = DEEP_KINDS[site.k], inner = [], lo = 9999, hi = -9999
+  let harvest = site.k.indexOf('harvester_') == 0, rocks = 0, top = -9999
   if (deepOwned(lvl, site) || deepNear(server, site, 100)) return deepReject(server, site)
   for (let x = site.x; x < site.x + b.w; x++) for (let z = site.z; z < site.z + b.l; z++) {
     let y = Number(lvl.getHeight($Hauteur.MOTION_BLOCKING, x, z)) - 1
+    let id = String(lvl.getBlock(x, y, z).id)
+    if (harvest && deepRock(id)) {        // a quarter of rock is no longer open sand
+      top = Math.max(top, y)
+      if (++rocks > b.w * b.l / 4) return deepReject(server, site)
+      continue
+    }
     lo = Math.min(lo, y); hi = Math.max(hi, y)
     if (hi - lo > DEEP_STEEP || hi > DEEP_TOP) return deepReject(server, site)
-    if (!deepNatural(String(lvl.getBlock(x, y, z).id))) return deepReject(server, site)
+    if (!deepNatural(id)) return deepReject(server, site)
     if (deepSlope(site, b, x, z) == 0) inner.push(y)
   }
   inner.sort((m, n) => m - n)
   let base = inner[Math.floor(inner.length * 0.4)]
   site.g = base
   site.y = Math.min(lo, base) - DEEP_DEPTH
-  site.h = Math.max(hi, base + k.h) + DEEP_ABOVE - site.y + 1
+  site.h = Math.max(hi, top, base + k.h) + DEEP_ABOVE - site.y + 1
   b = deepBox(site)
 
   // The terrain is saved first: no save, no wreck
@@ -281,6 +297,8 @@ function deepShape(server, lvl, site) {
     for (let x = Math.max(site.x, cx * 16); x <= Math.min(site.x + b.w - 1, cx * 16 + 15); x++) {
       for (let z = Math.max(site.z, cz * 16); z <= Math.min(site.z + b.l - 1, cz * 16 + 15); z++) {
         let h = Number(lvl.getHeight($Hauteur.MOTION_BLOCKING, x, z)) - 1, t = deepSlope(site, b, x, z)
+        // the rock around a harvester stays; only what stands under the machine is taken away
+        if (t > 0 && site.k.indexOf('harvester_') == 0 && deepRock(String(lvl.getBlock(x, h, z).id))) continue
         let v = Math.round(site.g * (1 - t) + h * t)
         for (let y = h + 1; y <= v; y++) lvl.setBlock(new $Pos(x, y, z), sand, 18)
         if (v >= h) continue

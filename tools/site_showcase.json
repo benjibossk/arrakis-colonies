@@ -1,0 +1,2106 @@
+[
+ {
+  "date": "2026-12-25",
+  "slug": "dune-interface",
+  "title": "A Dune interface, from the oath to the hotbar",
+  "text": "The House is chosen on a full screen before anything else. Traders, teachers and the Guild speak in one window with named buttons. The hotbar, the gauges and the minimap are redrawn in the same style. The first two screenshots are from a game set to French.",
+  "img": [
+   [
+    "2026-12-25-dune-interface-1",
+    1200,
+    675,
+    640,
+    360,
+    "Full-screen choice between the six Houses, each with its banner"
+   ],
+   [
+    "2026-12-25-dune-interface-2",
+    1200,
+    675,
+    640,
+    360,
+    "Trade window of the CHOAM factor with named buttons"
+   ],
+   [
+    "2026-12-25-dune-interface-3",
+    1600,
+    900,
+    640,
+    360,
+    "Hotbar, gauges and minimap in the Dune style, by day"
+   ],
+   [
+    "2026-12-25-dune-interface-4",
+    1600,
+    900,
+    640,
+    360,
+    "The same interface by night"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "carryall-lift",
+  "title": "The carryall lifts the harvester",
+  "text": "A carryall can hook a patrol harvester, lift it and fly it to the spaceport, and machines at work on open sand call the worm. Hook, lift, flight and worm calls were tried in game. A full delivery flight to a far port was not, and a loaded carryall can get stuck in the Shield Wall at great height.",
+  "img": [
+   [
+    "2026-12-25-carryall-lift-1",
+    1600,
+    900,
+    640,
+    360,
+    "A carryall in flight with a harvester hooked under it"
+   ],
+   [
+    "2026-12-25-carryall-lift-2",
+    1600,
+    900,
+    640,
+    360,
+    "The carryall and its harvester over the dunes and rocks of Arrakis"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "great-schools",
+  "title": "Four great schools, by choice",
+  "text": "A player may enrol in one great school: Bene Gesserit, Swordmaster, Mentat or Planetologist. Each has a teacher, a fee of 64 solari and 16 spice, and one ability. Changing school costs the fee again. Tested with one real client. The pictures were taken with the game set to French.",
+  "img": [
+   [
+    "2026-12-25-great-schools-1",
+    1200,
+    675,
+    640,
+    360,
+    "The Reverend Mother offers to take a pupil, with the fee and the ability"
+   ],
+   [
+    "2026-12-25-great-schools-2",
+    1200,
+    675,
+    640,
+    360,
+    "The Imperial Planetologist offers to take a pupil"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "worlds-and-enfeil",
+  "title": "A board of the six worlds, and the way to Enfeil",
+  "text": "Spice prices follow the war of the Houses, and a board shows who holds the six worlds. The expedition to Enfeil now leaves from the esplanade of the Keep of Muad'Dib. Tested with one real client and simulated players; the battle has so far been won by one player only. The pictures were taken with the game set to French.",
+  "img": [
+   [
+    "2026-12-25-worlds-and-enfeil-1",
+    1200,
+    675,
+    640,
+    360,
+    "A message about who holds each land of Arrakis, at the top right, in front of the Imperial Planetologist"
+   ],
+   [
+    "2026-12-25-worlds-and-enfeil-2",
+    1200,
+    675,
+    640,
+    360,
+    "Messages saying that the Enfeil expedition leaves from the esplanade of the Keep"
+   ],
+   [
+    "2026-12-25-worlds-and-enfeil-3",
+    1200,
+    675,
+    640,
+    360,
+    "The hold of the transport during the crossing to Enfeil"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "npcs-in-relief",
+  "title": "Merchants and masters in relief",
+  "text": "The Mentat Master, the merchants, the fisherfolk and the sietch Fremen now have 3D outfits like the other people of the worlds. A check in the repository fails if one is missing. Tested with one real client.",
+  "img": [
+   [
+    "2026-12-25-npcs-in-relief-1",
+    1440,
+    576,
+    640,
+    256,
+    "Renders of four NPC models, not a screenshot: a merchant in red, the Mentat Master from the front and from behind, and an official in grey"
+   ],
+   [
+    "2026-12-25-npcs-in-relief-2",
+    700,
+    335,
+    640,
+    306,
+    "The Mentat Master with his parasol next to the CHOAM factor, in game set to French"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "harvest-patrols",
+  "title": "Harvest patrols closer to the players",
+  "text": "The site of a patrol harvester now stays close to the players and is no longer refused for desert rocks. In a test the harvest was announced 14 to 47 seconds after the call, and the ground was restored afterwards. Not tested with two real players.",
+  "img": [
+   [
+    "2026-12-25-harvest-patrols-1",
+    985,
+    515,
+    640,
+    335,
+    "A harvester on the sand of Arrakis, seen from above"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "heighliner",
+  "title": "Aboard the Heighliner, and the Tleilaxu",
+  "text": "Take a paid passage in the Guild's hold instead of a loading screen: the planet grows in the porthole and envoys of rival Houses trade under truce. Strike one and the Guild fines you. At a spaceport, someone you know may stand there twice: ask two questions, then name the face dancer. The Tleilaxu can also sell you back the dead as a ghola. Tested with one player so far.",
+  "img": [
+   [
+    "2026-12-25-heighliner-1",
+    1120,
+    630,
+    640,
+    360,
+    "Arrakis seen from the hold of the Heighliner"
+   ],
+   [
+    "2026-12-25-heighliner-2",
+    1600,
+    637,
+    640,
+    255,
+    "A water seller and a ghola captain"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "green-arrakis",
+  "title": "Green Arrakis, the Jihad and two hidden capitals",
+  "text": "Plant trees and water them from a literjon: moss spreads from the trunks and the dune turns green. Neglect it and the sand comes back. Fremen can carry the banner to other worlds in three waves. Arrakeen and Carthag stand behind the Shield Wall in every new world.",
+  "img": [
+   [
+    "2026-12-25-green-arrakis-1",
+    1200,
+    675,
+    640,
+    360,
+    "Moss spreading down a dune from the first trees"
+   ],
+   [
+    "2026-12-25-green-arrakis-2",
+    1200,
+    675,
+    640,
+    360,
+    "Fedaykin planting their banner on a green world"
+   ],
+   [
+    "2026-12-25-green-arrakis-3",
+    980,
+    675,
+    640,
+    441,
+    "Carthag behind the Shield Wall"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "atomics",
+  "title": "Family atomics, the fall of Arrakeen and the spice agony",
+  "text": "Each Great House holds one atomic charge for the whole world. On bare rock it breaches the Shield Wall and lets the storm in. Near people it breaks the Great Convention, and every faction turns on you. The cloud is only for show: no build is ever damaged. Fremen can call a young worm, ride it, and drown it for the Water of Life.",
+  "img": [
+   [
+    "2026-12-25-atomics-1",
+    1200,
+    675,
+    640,
+    360,
+    "The cloud of a family atomic over the desert"
+   ],
+   [
+    "2026-12-25-atomics-2",
+    970,
+    1000,
+    640,
+    660,
+    "Riding a young worm past a village"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "kanly",
+  "title": "Kanly, poison and the price of a vote",
+  "text": "Crouch before your officer to declare a three-day war of assassins. Duel the champion of a House, blades only. Buy poison, the antidote and a snooper from Staban Tuek. Hold CHOAM shares, collect a dividend at dawn, and vote on which House gets the embargo.",
+  "img": [
+   [
+    "2026-12-25-kanly-1",
+    1600,
+    900,
+    640,
+    360,
+    "The Atreides champion waits for a duel"
+   ],
+   [
+    "2026-12-25-kanly-2",
+    1600,
+    900,
+    640,
+    360,
+    "Staban Tuek sells poison, and the antidote"
+   ],
+   [
+    "2026-12-25-kanly-3",
+    1600,
+    900,
+    640,
+    360,
+    "The CHOAM factor: shares and the Landsraad ballot"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "arena-officers",
+  "title": "The arena, live officers and the deathstill",
+  "text": "Three waves on the white sand of Giedi Prime, blades only, with a bet on yourself. A beaten captain drops his blade: recruit, ransom or execute him. Pay a Truthsayer to learn which smuggler run is a trap. Carry the fallen to the still, because the water belongs to the tribe.",
+  "img": [
+   [
+    "2026-12-25-arena-officers-1",
+    1600,
+    900,
+    640,
+    360,
+    "The arena of Giedi Prime"
+   ],
+   [
+    "2026-12-25-arena-officers-2",
+    1600,
+    900,
+    640,
+    360,
+    "A Harkonnen captain lays down his blade"
+   ],
+   [
+    "2026-12-25-arena-officers-3",
+    1600,
+    900,
+    640,
+    360,
+    "A smuggler contract, with a Truthsayer for hire"
+   ],
+   [
+    "2026-12-25-arena-officers-4",
+    1600,
+    900,
+    640,
+    360,
+    "The deathstill of a sietch"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "desert-errands",
+  "title": "Errands for the desert war",
+  "text": "Your House can order you to Giedi Prime to burn a spice store that officially does not exist. Bring a flint and steel, and mind the four guards. Also added: glowglobes that float at your shoulder, thumpers that lure a worm away from a harvester, and maula pistols that fire poisoned darts.",
+  "img": [
+   [
+    "2026-12-25-desert-errands-1",
+    1600,
+    900,
+    640,
+    360,
+    "The secret spice store on fire"
+   ],
+   [
+    "2026-12-25-desert-errands-2",
+    1600,
+    900,
+    640,
+    360,
+    "A glowglobe follows its owner at night"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "battle-of-enfeil",
+  "title": "The battle of Enfeil",
+  "text": "The Fremen story ends on another planet. Speak to Stilgar, gather your friends and land under the guns of House Synoche. Cross the beach, clear the trenches, open the shield, then carry the stone burner into the pit. The tower really comes down. Playable alone or in a group.",
+  "img": [
+   [
+    "2026-12-25-battle-of-enfeil-1",
+    1600,
+    900,
+    640,
+    360,
+    "The gun tower behind its trenches"
+   ],
+   [
+    "2026-12-25-battle-of-enfeil-2",
+    1600,
+    900,
+    640,
+    360,
+    "The tower seen from the side, at dusk"
+   ],
+   [
+    "2026-12-25-battle-of-enfeil-3",
+    1600,
+    900,
+    640,
+    360,
+    "What is left after the stone burner"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "kaitain-banquet",
+  "title": "The banquet hall of Kaitain",
+  "text": "Two leaning walls of ribbed stone meet at a slot of light, over one long table watched by Sardaukar. Once a day a player pays 8 solari at the great bowl and the whole table eats. The more guests, the longer the meal keeps you strong.",
+  "img": [
+   [
+    "2026-12-24-kaitain-banquet-1",
+    1600,
+    900,
+    640,
+    360,
+    "The long table under the slot of light"
+   ],
+   [
+    "2026-12-24-kaitain-banquet-2",
+    1600,
+    900,
+    640,
+    360,
+    "The table, watched by Sardaukar"
+   ],
+   [
+    "2026-12-24-kaitain-banquet-3",
+    1600,
+    900,
+    640,
+    360,
+    "The hall from the Emperor's gardens"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "house-of-the-guild",
+  "title": "The house of the Guild",
+  "text": "A hall in the desert of Arrakis, open to all, with a Guild agent and a CHOAM factor at work. Upstairs, a Navigator hangs in its hull of spice gas. Lay 8 spice on the copper plate and, once a day, it gives the position of a place nobody has found yet.",
+  "img": [
+   [
+    "2026-12-24-house-of-the-guild-1",
+    1600,
+    900,
+    640,
+    360,
+    "The house on the white salt"
+   ],
+   [
+    "2026-12-24-house-of-the-guild-2",
+    1600,
+    900,
+    640,
+    360,
+    "The Navigator's hull above the copper plate"
+   ],
+   [
+    "2026-12-24-house-of-the-guild-3",
+    1600,
+    900,
+    640,
+    360,
+    "The hall of the agents"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "terraformer",
+  "title": "The terraformer",
+  "text": "A machine on one leg, out on the open sand. It takes water from the air of Arrakis and rains it on an oasis below: the dream of Kynes, already green. Walk in through the leg, climb past the condensers and find the garden under the roof.",
+  "img": [
+   [
+    "2026-12-24-terraformer-1",
+    1600,
+    900,
+    640,
+    360,
+    "The terraformer over its oasis"
+   ],
+   [
+    "2026-12-24-terraformer-2",
+    1600,
+    900,
+    640,
+    360,
+    "Water falls around the leg"
+   ],
+   [
+    "2026-12-24-terraformer-3",
+    1600,
+    900,
+    640,
+    360,
+    "The condenser floor"
+   ],
+   [
+    "2026-12-24-terraformer-4",
+    1600,
+    900,
+    640,
+    360,
+    "The garden under the roof"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "wallach-domes",
+  "title": "Wallach IX: the domes of the Bene Gesserit",
+  "text": "Weathered concrete domes half sunk in the moor, the office of the Reverend Mother under its high oval windows, a ringed corridor, and a stair that climbs to an egg-shaped ship. Everything can be walked, from the porch to the cabin.",
+  "img": [
+   [
+    "2026-12-24-wallach-domes-1",
+    1600,
+    900,
+    640,
+    360,
+    "The domes and the landing disc"
+   ],
+   [
+    "2026-12-24-wallach-domes-2",
+    1600,
+    900,
+    640,
+    360,
+    "The office of the Reverend Mother"
+   ],
+   [
+    "2026-12-24-wallach-domes-3",
+    1600,
+    900,
+    640,
+    360,
+    "The ringed corridor"
+   ],
+   [
+    "2026-12-24-wallach-domes-4",
+    1600,
+    900,
+    640,
+    360,
+    "The ship on its landing disc"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "veterans-quarter",
+  "title": "The veterans' quarter",
+  "text": "A street of leaning houses on Arrakis, where those who came back from the war live in the shade. Eight homes stand open, with fires in the street and Fedaykin on guard. Farok lives there. He went to war to see a sea, and he will tell you about it once the tribes know your name.",
+  "img": [
+   [
+    "2026-12-24-veterans-quarter-1",
+    1600,
+    900,
+    640,
+    360,
+    "The street, with its fires"
+   ],
+   [
+    "2026-12-24-veterans-quarter-2",
+    864,
+    702,
+    640,
+    520,
+    "Inside one of the homes"
+   ],
+   [
+    "2026-12-24-veterans-quarter-3",
+    800,
+    450,
+    640,
+    360,
+    "The quarter from the roofs"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "keep-of-muaddib",
+  "title": "The Keep of Muad'Dib",
+  "text": "Built once per world, far beyond Carthag. A gate of nested rings, a landing esplanade, and rooms to walk through: the sanctum with its cross of light, Irulan's apartment behind the keyhole window, the armoury and the cell. Stilgar tells you where it stands once the Fremen trust you.",
+  "img": [
+   [
+    "2026-12-24-keep-of-muaddib-1",
+    1600,
+    900,
+    640,
+    360,
+    "The gate of nested rings"
+   ],
+   [
+    "2026-12-24-keep-of-muaddib-2",
+    1600,
+    900,
+    640,
+    360,
+    "The Keep and its landing esplanade"
+   ],
+   [
+    "2026-12-24-keep-of-muaddib-3",
+    1600,
+    900,
+    640,
+    360,
+    "The sanctum and its cross of light"
+   ],
+   [
+    "2026-12-24-keep-of-muaddib-4",
+    1600,
+    900,
+    640,
+    360,
+    "Irulan's apartment"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "fremen-ruins",
+  "title": "Fremen ruins",
+  "text": "Older than the tribes, half swallowed by the dunes. From above, a fan of stone slabs around a square of light. On foot, a crevice in the sand, a hall left in the dark, then the chamber where the tribes meet. They are guarded.",
+  "img": [
+   [
+    "2026-12-24-fremen-ruins-1",
+    1600,
+    900,
+    640,
+    360,
+    "The fan of slabs from above"
+   ],
+   [
+    "2026-12-24-fremen-ruins-2",
+    1600,
+    900,
+    640,
+    360,
+    "The crevice that leads in"
+   ],
+   [
+    "2026-12-24-fremen-ruins-3",
+    1600,
+    900,
+    640,
+    360,
+    "The chamber where the tribes meet"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "lisan-al-gaib",
+  "title": "Easter egg: Lisan al-Gaib",
+  "text": "Stand next to Stilgar and do anything: craft, kill, drop an item, pick it up. He sees the prophecy in it and shouts it to the whole sietch. Tell him you are not the one, and he only believes it more. The four shouts use an AI-generated voice, not the film actor.",
+  "img": [
+   [
+    "2026-12-24-lisan-al-gaib-1",
+    960,
+    531,
+    640,
+    354,
+    "Stilgar, convinced"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "desert-temple",
+  "title": "The temple of the desert",
+  "text": "One per world, somewhere between Arrakeen and Carthag. Cross the plaza, climb to the round gate, walk past the Fremen guards to the meditation pool, then find the way down to the red shrine. Leave 4 spice there once a day for a blessing. Harkonnen and Corrino get nothing.",
+  "img": [
+   [
+    "2026-12-24-desert-temple-1",
+    1600,
+    900,
+    640,
+    360,
+    "The round gate, the guarded passage and the red shrine"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "ornithopter-tails",
+  "title": "New tails for the ornithopters",
+  "text": "All three ornithopters were redrawn: two long pierced beams from the upper rear of the hull, a dark sloping panel between them, and wider blades on thin arms for the scout and the transport. Each one was unfolded, flown, landed and folded again in the game.",
+  "img": [
+   [
+    "2026-12-24-ornithopter-tails-1",
+    1600,
+    1350,
+    640,
+    540,
+    "Scout, assault and transport ornithopters in game"
+   ],
+   [
+    "2026-12-24-ornithopter-tails-2",
+    1400,
+    1690,
+    640,
+    773,
+    "The three models from every side (renders)"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "enfeil-first-look",
+  "title": "Enfeil, seen in the game for the first time",
+  "text": "A shore of black sand under a dawn that never ends. The gun tower of the Synoche hangs over its pit on four chains, behind two lines of trenches and a beach full of wrecks. The trenches, the emblem and parts of the armour are our own invention.",
+  "img": [
+   [
+    "2026-12-24-enfeil-first-look-1",
+    1600,
+    1350,
+    640,
+    540,
+    "The tower, the beach and the soldiers of House Synoche"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "house-stories",
+  "title": "The six House stories, rewritten after the books",
+  "text": "Every House has its own playable last act: the duel against Feyd-Rautha, the arena of Giedi Prime, the five votes of the Landsraad, the amtal rite against Jamis, the spice agony, or a hidden cargo for the Guild. Six new faces to meet on the way.",
+  "img": [
+   [
+    "2026-12-24-house-stories-1",
+    1406,
+    1500,
+    640,
+    683,
+    "Gurney Halleck, Jamis, Rabban, the Baron, Feyd-Rautha and Count Fenring"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "places-reworked",
+  "title": "Places reworked",
+  "text": "Castle Caladan has its great fireplace, Arrakeen its palm court and audience hall, the school of Wallach IX its round court, and Fremen villages get new homes.",
+  "img": [
+   [
+    "2026-12-24-places-reworked-1",
+    1600,
+    1350,
+    640,
+    540,
+    "Caladan, Arrakeen, Wallach IX and a Fremen village"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "eighteen-ships",
+  "title": "Eighteen ships built in blocks",
+  "text": "Every hull was redrawn, and five craft are new: the manta ornithopter, the worm catcher, the escape pod, the Harkonnen transport and Irulan's ship. All of them unfold from a kit, fly, land and fold back in game.",
+  "img": [
+   [
+    "2026-12-24-eighteen-ships-1",
+    1600,
+    1350,
+    640,
+    540,
+    "The eighteen ships, side by side"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "stillsuit",
+  "title": "The stillsuit, now in relief",
+  "text": "The stillsuit is no longer flat armour. Catch-pocket ribs on the chest and thighs, a collar with the hood down, a nose tube, heel pads. It follows the same rule as the House outfits: what the people of Arrakis wear, the player wears too.",
+  "img": [
+   [
+    "2026-12-24-stillsuit-1",
+    1000,
+    650,
+    640,
+    416,
+    "The stillsuit worn in game"
+   ],
+   [
+    "2026-12-24-stillsuit-2",
+    1350,
+    908,
+    640,
+    430,
+    "The stillsuit on both player shapes (renders)"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "player-outfits",
+  "title": "Player outfits, now in full volume",
+  "text": "What the soldiers of a House wear is exactly what you wear: same helmets, same shoulder plates, same belts and pouches. Every piece can be worn on its own.",
+  "img": [
+   [
+    "2026-12-24-player-outfits-1",
+    1600,
+    384,
+    640,
+    154,
+    "Atreides, Harkonnen, Corrino, Fremen, Fremen war dress, smugglers and Bene Gesserit (renders)"
+   ],
+   [
+    "2026-12-24-player-outfits-2",
+    1600,
+    2354,
+    640,
+    942,
+    "Every set, one piece at a time (renders)"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "house-synoche",
+  "title": "Enfeil and House Synoche",
+  "text": "The first designs for the enemy of the late game: four soldiers, their own sabre and long gun, their own banner, and a palette of black stone, dark steel and burnt straw. These are renders of the models and builds. The battle itself came later, see above.",
+  "img": [
+   [
+    "2026-12-24-house-synoche-1",
+    1500,
+    1920,
+    640,
+    819,
+    "Line soldier, marksman, officer and tower guard (renders)"
+   ],
+   [
+    "2026-12-24-house-synoche-2",
+    1600,
+    427,
+    640,
+    171,
+    "The sabre and the long gun (renders)"
+   ],
+   [
+    "2026-12-24-house-synoche-3",
+    274,
+    540,
+    274,
+    540,
+    "The banner of House Synoche"
+   ],
+   [
+    "2026-12-24-house-synoche-4",
+    1600,
+    1457,
+    640,
+    583,
+    "The gun tower (render)"
+   ],
+   [
+    "2026-12-24-house-synoche-5",
+    1600,
+    1095,
+    640,
+    438,
+    "The tower after its fall (render)"
+   ],
+   [
+    "2026-12-24-house-synoche-6",
+    1600,
+    1033,
+    640,
+    413,
+    "The beach and the trenches (render)"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "fremen-war-dress",
+  "title": "Fremen war dress",
+  "text": "The stillsuit the Fremen wear when the war leaves Arrakis: charcoal suit, pale tubes, round helmet. Three versions: the fighter, the marksman with an eyepiece, and the leader with a copper rim, a red sash and a crysknife. Players get their own set of four pieces.",
+  "img": [
+   [
+    "2026-12-24-fremen-war-dress-1",
+    1350,
+    1296,
+    640,
+    614,
+    "Fighter, marksman and leader (renders)"
+   ],
+   [
+    "2026-12-24-fremen-war-dress-2",
+    917,
+    680,
+    640,
+    475,
+    "The player's stillsuit and war dress (renders)"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "first-flight",
+  "title": "First flight of a walkable ship",
+  "text": "The block-built transport ornithopter flies in game. One pilot at the helm, and passengers can stand up and walk around the cabin. It burns charcoal, coal or spice: run dry and it sinks slowly instead of dropping. It folds back into a kit you can carry.",
+  "img": [
+   [
+    "2026-12-24-first-flight-1",
+    1600,
+    900,
+    640,
+    360,
+    "The transport ornithopter over the dunes"
+   ],
+   [
+    "2026-12-24-first-flight-2",
+    1600,
+    900,
+    640,
+    360,
+    "The same flight from further away"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "house-frigates",
+  "title": "Frigates of the Houses, and the Guild Heighliner",
+  "text": "Every hull has a full interior: bridge, quarters, hold and a ramp to walk in. The Heighliner is 91 blocks long and made of 31,000 blocks. It does not fly: it is a place to visit. These are design renders, with a small blue figure for scale.",
+  "img": [
+   [
+    "2026-12-24-house-frigates-1",
+    1400,
+    988,
+    640,
+    452,
+    "Shuttle (render)"
+   ],
+   [
+    "2026-12-24-house-frigates-2",
+    1400,
+    988,
+    640,
+    452,
+    "Atreides frigate (render)"
+   ],
+   [
+    "2026-12-24-house-frigates-3",
+    1400,
+    988,
+    640,
+    452,
+    "Harkonnen frigate (render)"
+   ],
+   [
+    "2026-12-24-house-frigates-4",
+    1400,
+    988,
+    640,
+    452,
+    "Corrino frigate (render)"
+   ],
+   [
+    "2026-12-24-house-frigates-5",
+    1400,
+    988,
+    640,
+    452,
+    "Smugglers' frigate (render)"
+   ],
+   [
+    "2026-12-24-house-frigates-6",
+    1400,
+    988,
+    640,
+    452,
+    "Troop transport (render)"
+   ],
+   [
+    "2026-12-24-house-frigates-7",
+    1400,
+    988,
+    640,
+    452,
+    "Guild Heighliner (render)"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "walkable-ships",
+  "title": "Walkable ships, built from blocks",
+  "text": "Six craft for Arrakis, each a real block build with seats for the whole crew, room to stand, and ramps, steps or ladders to get on board. These are the first design renders, with a small blue figure for scale. The ornithopters have been redrawn since.",
+  "img": [
+   [
+    "2026-12-24-walkable-ships-1",
+    1400,
+    784,
+    640,
+    358,
+    "Scout ornithopter, crew of 2 (render)"
+   ],
+   [
+    "2026-12-24-walkable-ships-2",
+    1400,
+    917,
+    640,
+    419,
+    "Assault ornithopter, crew of 4 (render)"
+   ],
+   [
+    "2026-12-24-walkable-ships-3",
+    1400,
+    1078,
+    640,
+    493,
+    "Transport ornithopter, crew of 8 (render)"
+   ],
+   [
+    "2026-12-24-walkable-ships-4",
+    1400,
+    1288,
+    640,
+    589,
+    "Carryall, crew of 6 (render)"
+   ],
+   [
+    "2026-12-24-walkable-ships-5",
+    1400,
+    1589,
+    640,
+    726,
+    "Spice harvester, crew of 5 (render)"
+   ],
+   [
+    "2026-12-24-walkable-ships-6",
+    1400,
+    959,
+    640,
+    438,
+    "Spice crawler, crew of 4 (render)"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "shai-hulud",
+  "title": "Shai-Hulud, rebuilt from scratch",
+  "text": "The sandworm has a new model: a hide, then plates, then scales and spikes on top. The mouth has a thick lip and a throat full of baleen. Four sizes, and the bigger the worm, the rarer it is and the harder it hits. These worms were posed on a test platform.",
+  "img": [
+   [
+    "2026-12-24-shai-hulud-1",
+    1600,
+    720,
+    640,
+    288,
+    "The four sizes, with player-sized figures"
+   ],
+   [
+    "2026-12-24-shai-hulud-2",
+    1600,
+    900,
+    640,
+    360,
+    "The mouth of the large worm"
+   ],
+   [
+    "2026-12-24-shai-hulud-3",
+    1600,
+    900,
+    640,
+    360,
+    "The hide, from behind"
+   ],
+   [
+    "2026-12-24-shai-hulud-4",
+    1260,
+    420,
+    640,
+    213,
+    "The maker hook (render)"
+   ],
+   [
+    "2026-12-24-shai-hulud-5",
+    1600,
+    450,
+    640,
+    180,
+    "Maker hooks in hand, in front of the worms"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "two-new-worlds",
+  "title": "Two new worlds: Salusa Secundus and Wallach IX",
+  "text": "Wallach IX, home of the Bene Gesserit: moors, grey stone and the Mother School. Salusa Secundus, the Emperor's prison world: ash plains, black spires, a Sardaukar review ground and a prison pit guarded by laza tigers. Both can be reached from the Guild spaceports.",
+  "img": [
+   [
+    "2026-12-24-two-new-worlds-1",
+    1600,
+    900,
+    640,
+    360,
+    "Wallach IX and the Mother School"
+   ],
+   [
+    "2026-12-24-two-new-worlds-2",
+    1600,
+    900,
+    640,
+    360,
+    "Salusa Secundus and its prison pit"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "main-menu",
+  "title": "The main menu of the pack",
+  "text": "The game opens on Arrakeen: our own title, our own lines, and a turning view over the city and the dunes, taken in the game without shaders. A one-page player guide was added to the repository the same day.",
+  "img": [
+   [
+    "2026-12-24-main-menu-1",
+    1200,
+    621,
+    640,
+    331,
+    "The main menu, over Arrakeen"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "skill-trees",
+  "title": "House skill trees",
+  "text": "Each House has its own small skill tree, opened with K once you have sworn your oath. Points come from the steps of its story and the war orders you carry out. Betray your House and you lose its tree.",
+  "img": [
+   [
+    "2026-12-24-skill-trees-1",
+    1200,
+    675,
+    640,
+    360,
+    "The Atreides tree, with two skills left to take"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "builder-house-plans",
+  "title": "The colony builder raises the House plans himself",
+  "text": "We gave a residence of several styles to a normal MineColonies builder, and he placed every block, level after level. The wooden fence marks a building site still in progress.",
+  "img": [
+   [
+    "2026-12-24-builder-house-plans-1",
+    1120,
+    630,
+    640,
+    360,
+    "Imperial Corrino"
+   ],
+   [
+    "2026-12-24-builder-house-plans-2",
+    1120,
+    630,
+    640,
+    360,
+    "Smugglers of the canyon"
+   ],
+   [
+    "2026-12-24-builder-house-plans-3",
+    1120,
+    630,
+    640,
+    360,
+    "Atreides of Caladan"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "four-landscapes",
+  "title": "Four planets, four landscapes",
+  "text": "The ground of every planet was rebuilt. Arrakis: long dunes, banded cliffs, rock spires and white salt flats. Caladan: green hills, sea stacks and dark pines. Giedi Prime: black ground, pale ash and smoking vents. Kaitain: trimmed gardens, cypresses and blossom.",
+  "img": [
+   [
+    "2026-12-24-four-landscapes-1",
+    1600,
+    900,
+    640,
+    360,
+    "Rock spires on Arrakis"
+   ],
+   [
+    "2026-12-24-four-landscapes-2",
+    1600,
+    900,
+    640,
+    360,
+    "The coast of Caladan"
+   ],
+   [
+    "2026-12-24-four-landscapes-3",
+    1600,
+    900,
+    640,
+    360,
+    "The highlands of Caladan"
+   ],
+   [
+    "2026-12-24-four-landscapes-4",
+    1600,
+    900,
+    640,
+    360,
+    "The ash of Giedi Prime"
+   ],
+   [
+    "2026-12-24-four-landscapes-5",
+    1600,
+    900,
+    640,
+    360,
+    "The gardens of Kaitain"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "places-of-the-films",
+  "title": "The great places, now in the world",
+  "text": "Arrakeen, Carthag, the sietch in its rock and the Harkonnen forts on Arrakis. The keep and the fishing hamlet on Caladan. The arena on Giedi Prime. The Emperor's palace on Kaitain. They generate on their own, with their guards, their people and their loot.",
+  "img": [
+   [
+    "2026-12-24-places-of-the-films-1",
+    1600,
+    900,
+    640,
+    360,
+    "Arrakeen"
+   ],
+   [
+    "2026-12-24-places-of-the-films-2",
+    1600,
+    900,
+    640,
+    360,
+    "Carthag"
+   ],
+   [
+    "2026-12-24-places-of-the-films-3",
+    1600,
+    900,
+    640,
+    360,
+    "A Fremen sietch in its rock"
+   ],
+   [
+    "2026-12-24-places-of-the-films-4",
+    1600,
+    900,
+    640,
+    360,
+    "A Harkonnen fort"
+   ],
+   [
+    "2026-12-24-places-of-the-films-5",
+    1600,
+    900,
+    640,
+    360,
+    "The Atreides keep on Caladan"
+   ],
+   [
+    "2026-12-24-places-of-the-films-6",
+    1600,
+    900,
+    640,
+    360,
+    "The fishing hamlet on Caladan"
+   ],
+   [
+    "2026-12-24-places-of-the-films-7",
+    1600,
+    900,
+    640,
+    360,
+    "The arena of Giedi Prime"
+   ],
+   [
+    "2026-12-24-places-of-the-films-8",
+    1600,
+    900,
+    640,
+    360,
+    "The Emperor's palace on Kaitain"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "planet-life",
+  "title": "Every planet has its own life",
+  "text": "Vanilla monsters are gone. In their place, 23 new models: patrols, desert foxes and scorpions on Arrakis, the bulls of the Old Duke on Caladan, war hounds on Giedi Prime, lions and peacocks on Kaitain. Patrols know your House and your reputation.",
+  "img": [
+   [
+    "2026-12-24-planet-life-1",
+    1600,
+    876,
+    640,
+    350,
+    "Wildlife and patrols of Arrakis, Caladan, Giedi Prime and Kaitain"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "house-quests",
+  "title": "The stories of the Houses",
+  "text": "Every House has its own road to the end of the war. Go home to Caladan, guard a harvester, stop the machines that eat the desert, inspect a harvest without drawing a weapon, run past the patrols, or survive the spice trance. Every step counts for the whole House.",
+  "img": [
+   [
+    "2026-12-23-house-quests-1",
+    1600,
+    900,
+    640,
+    360,
+    "The Atreides chapter in the quest book"
+   ],
+   [
+    "2026-12-23-house-quests-2",
+    1600,
+    900,
+    640,
+    360,
+    "The Bene Gesserit chapter in the quest book"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "war-of-the-houses",
+  "title": "The war of the Houses",
+  "text": "Six powers fight over Arrakis and the spice, whether you help them or not. Each day your House gives you one order: obey and its influence grows, or sell the plan to a rival and live with the consequences. Enemy Houses raid your colony at night with their own soldiers.",
+  "img": [
+   [
+    "2026-12-23-war-of-the-houses-1",
+    1600,
+    900,
+    640,
+    360,
+    "Atreides troops inside a Harkonnen colony"
+   ],
+   [
+    "2026-12-23-war-of-the-houses-2",
+    1000,
+    562,
+    640,
+    360,
+    "A Harkonnen patrol"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "style-fremen",
+  "title": "Colony style: Fremen sietch",
+  "text": "From outside, only rocks. Each building is a desert rock with a cave inside: a narrow crack to enter, then a vaulted hall, lit niches and a basin of stored water. Every MineColonies building, five levels each, 255 original plans.",
+  "img": [
+   [
+    "2026-12-23-style-fremen-1",
+    1600,
+    900,
+    640,
+    360,
+    "The whole Fremen town"
+   ],
+   [
+    "2026-12-23-style-fremen-2",
+    1600,
+    900,
+    640,
+    360,
+    "The town from its corner"
+   ],
+   [
+    "2026-12-23-style-fremen-3",
+    1600,
+    900,
+    640,
+    360,
+    "A street between the rocks"
+   ],
+   [
+    "2026-12-23-style-fremen-4",
+    1600,
+    900,
+    640,
+    360,
+    "Inside, with its basin of water"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "style-smugglers",
+  "title": "Colony style: smugglers' canyon town",
+  "text": "A town made of what fell from the sky: ship hulls, stacked containers, tanks, cranes and orange canvas. Every level bolts one more piece on. 255 original plans.",
+  "img": [
+   [
+    "2026-12-23-style-smugglers-1",
+    1600,
+    900,
+    640,
+    360,
+    "The whole smugglers' town"
+   ],
+   [
+    "2026-12-23-style-smugglers-2",
+    1600,
+    900,
+    640,
+    360,
+    "The town from its corner"
+   ],
+   [
+    "2026-12-23-style-smugglers-3",
+    1600,
+    900,
+    640,
+    360,
+    "A street of hulls and containers"
+   ],
+   [
+    "2026-12-23-style-smugglers-4",
+    1600,
+    900,
+    640,
+    360,
+    "Inside a workshop"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "style-caladan",
+  "title": "Colony style: Atreides of Caladan",
+  "text": "Home, before the desert. A grey castle on mossy rock for the town hall, the schools and the guards, and steep timber houses in rust and verdigris for everyone else. 255 original plans.",
+  "img": [
+   [
+    "2026-12-23-style-caladan-1",
+    1600,
+    900,
+    640,
+    360,
+    "The whole Caladan town"
+   ],
+   [
+    "2026-12-23-style-caladan-2",
+    1600,
+    900,
+    640,
+    360,
+    "The town from its corner"
+   ],
+   [
+    "2026-12-23-style-caladan-3",
+    1600,
+    900,
+    640,
+    360,
+    "The castle, a guard tower and a timber house"
+   ],
+   [
+    "2026-12-23-style-caladan-4",
+    1600,
+    900,
+    640,
+    360,
+    "Inside a timber house"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "style-corrino",
+  "title": "Colony style: Corrino of Kaitain",
+  "text": "The Emperor's city: wide white plates stacked over screens of thin fins, gilded lattices, straight water and cypresses. Everything is symmetrical, everything is on display. 255 original plans.",
+  "img": [
+   [
+    "2026-12-23-style-corrino-1",
+    1600,
+    900,
+    640,
+    360,
+    "The whole Corrino town"
+   ],
+   [
+    "2026-12-23-style-corrino-2",
+    1600,
+    900,
+    640,
+    360,
+    "The town from its corner"
+   ],
+   [
+    "2026-12-23-style-corrino-3",
+    1600,
+    900,
+    640,
+    360,
+    "White plates and gilded lattices"
+   ],
+   [
+    "2026-12-23-style-corrino-4",
+    1600,
+    900,
+    640,
+    360,
+    "Inside a Corrino hall"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "style-bene-gesserit",
+  "title": "Colony style: Bene Gesserit of Wallach IX",
+  "text": "The Sisterhood builds in smooth grey stone, cut by tall dark slots, with one small square niche repeated everywhere. Dark green needles stand above it all. 255 original plans.",
+  "img": [
+   [
+    "2026-12-23-style-bene-gesserit-1",
+    1600,
+    900,
+    640,
+    360,
+    "The whole Bene Gesserit town"
+   ],
+   [
+    "2026-12-23-style-bene-gesserit-2",
+    1600,
+    900,
+    640,
+    360,
+    "The town from its corner"
+   ],
+   [
+    "2026-12-23-style-bene-gesserit-3",
+    1600,
+    900,
+    640,
+    360,
+    "A green needle among the grey towers"
+   ],
+   [
+    "2026-12-23-style-bene-gesserit-4",
+    1600,
+    900,
+    640,
+    360,
+    "Inside, with a Sister"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "style-harkonnen",
+  "title": "Colony style: Harkonnen of Giedi Prime",
+  "text": "Black, swollen and almost windowless. Ribbed walls stand side by side like teeth, cold white light leaks from narrow slots, and chimneys smoke over the forges. 255 original plans.",
+  "img": [
+   [
+    "2026-12-23-style-harkonnen-1",
+    1600,
+    900,
+    640,
+    360,
+    "The whole Harkonnen town"
+   ],
+   [
+    "2026-12-23-style-harkonnen-2",
+    1600,
+    900,
+    640,
+    360,
+    "The town from its corner"
+   ],
+   [
+    "2026-12-23-style-harkonnen-3",
+    1600,
+    900,
+    640,
+    360,
+    "Ribbed walls and a guard tower"
+   ],
+   [
+    "2026-12-23-style-harkonnen-4",
+    1600,
+    900,
+    640,
+    360,
+    "Inside a Harkonnen hall"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "style-emperor-paul",
+  "title": "The Arrakeen of Emperor Paul: an end-game colony style",
+  "text": "Pale sandstone, split towers and one great disc set into the main fronts. You cannot pick it on day one: it opens when you kill the Warden of the deep desert, and any House can earn it. 255 original plans.",
+  "img": [
+   [
+    "2026-12-23-style-emperor-paul-1",
+    1600,
+    900,
+    640,
+    360,
+    "The town and its great disc"
+   ],
+   [
+    "2026-12-23-style-emperor-paul-2",
+    1600,
+    900,
+    640,
+    360,
+    "The disc on the main front"
+   ],
+   [
+    "2026-12-23-style-emperor-paul-3",
+    1600,
+    900,
+    640,
+    360,
+    "Split towers"
+   ],
+   [
+    "2026-12-23-style-emperor-paul-4",
+    1600,
+    900,
+    640,
+    360,
+    "A canal between the houses"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "style-atreides",
+  "title": "Colony style: Atreides of Arrakis",
+  "text": "The first complete House colony: leaning sand-coloured masses, louvred roofs, deep slits and long green hangings. Each level has its own outline. The plans were checked in game and raised by a real builder.",
+  "img": [
+   [
+    "2026-12-23-style-atreides-1",
+    1600,
+    900,
+    640,
+    360,
+    "The town and its guard tower"
+   ],
+   [
+    "2026-12-23-style-atreides-2",
+    1600,
+    900,
+    640,
+    360,
+    "The whole town"
+   ],
+   [
+    "2026-12-23-style-atreides-3",
+    1600,
+    684,
+    640,
+    274,
+    "The town hall"
+   ],
+   [
+    "2026-12-23-style-atreides-4",
+    1600,
+    900,
+    640,
+    360,
+    "A building site and its fence"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "holtzman-shields",
+  "title": "Holtzman shields, now visible",
+  "text": "A shielded fighter is wrapped in a blue field that follows the body. When something hits it, the field flares red at the exact point of impact, then settles back to blue. The generator is worn on the belt, so you can tell who carries one before you pick a fight.",
+  "img": [
+   [
+    "2026-12-23-holtzman-shields-1",
+    640,
+    480,
+    640,
+    480,
+    "A shield taking hits (animation)"
+   ],
+   [
+    "2026-12-23-holtzman-shields-2",
+    1600,
+    597,
+    640,
+    239,
+    "Before and at the moment of impact"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "named-characters",
+  "title": "The named characters match the Houses",
+  "text": "Smuggler Boss, Fremen Naib, Worm Master, Water Seller, Planetologist, Guild Agent, CHOAM Factor, the Sisters and the officers: each one has a unique outfit with real relief, in the same style as the House citizens.",
+  "img": [
+   [
+    "2026-12-23-named-characters-1",
+    1600,
+    541,
+    640,
+    216,
+    "The named characters, side by side"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "house-citizens",
+  "title": "The people of the Houses",
+  "text": "Every inhabitant matches the House banners: green caps for the Atreides, gold circlets for the Corrino, turbans for the Fremen, bald heads for the Harkonnen. Each House has its own clothes for every job.",
+  "img": [
+   [
+    "2026-12-23-house-citizens-1",
+    1240,
+    440,
+    640,
+    227,
+    "Smugglers, Corrino and Atreides"
+   ],
+   [
+    "2026-12-23-house-citizens-2",
+    1240,
+    440,
+    640,
+    227,
+    "Bene Gesserit, Harkonnen and Fremen"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "house-armour",
+  "title": "Six sets of House armour",
+  "text": "Atreides, Harkonnen, Sardaukar, Fremen, smugglers and Bene Gesserit, each shown with a weapon from its own side.",
+  "img": [
+   [
+    "2026-12-23-house-armour-1",
+    1600,
+    495,
+    640,
+    198,
+    "The six sets, each with its weapon"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "throne-room",
+  "title": "The throne room, a ship and the spaceport",
+  "text": "The rebuilt Arrakeen throne room and its guarded hall, a Harkonnen ship hovering over the desert, and the spaceport from above.",
+  "img": [
+   [
+    "2026-12-23-throne-room-1",
+    1600,
+    900,
+    640,
+    360,
+    "The throne room of Arrakeen"
+   ],
+   [
+    "2026-12-23-throne-room-2",
+    1600,
+    900,
+    640,
+    360,
+    "The guarded hall"
+   ],
+   [
+    "2026-12-23-throne-room-3",
+    1600,
+    900,
+    640,
+    360,
+    "A Harkonnen ship over the desert"
+   ],
+   [
+    "2026-12-23-throne-room-4",
+    1600,
+    900,
+    640,
+    360,
+    "The spaceport from above"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "coriolis-storm",
+  "title": "The deep desert changes every week",
+  "text": "Once a week the great Coriolis storm sweeps the deep desert. When it dies down, new wrecks lie on the sand, with their guards and their loot. The next great storm buries them again. Settle in one, and the storms leave it alone.",
+  "img": [
+   [
+    "2026-12-22-coriolis-storm-1",
+    1600,
+    900,
+    640,
+    360,
+    "A carryall wreck at night"
+   ],
+   [
+    "2026-12-22-coriolis-storm-2",
+    1600,
+    900,
+    640,
+    360,
+    "A crashed ornithopter"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "ecological-stations",
+  "title": "Ecological stations",
+  "text": "Old Imperial testing stations stand out in the desert: a glass house where things actually grow, a laboratory, and windtraps on the terrace. The planetologist inside has work for you, and a windtrap to give in return.",
+  "img": [
+   [
+    "2026-12-22-ecological-stations-1",
+    1600,
+    900,
+    640,
+    360,
+    "A station in the dunes"
+   ],
+   [
+    "2026-12-22-ecological-stations-2",
+    1600,
+    900,
+    640,
+    360,
+    "The glass house"
+   ],
+   [
+    "2026-12-22-ecological-stations-3",
+    1600,
+    900,
+    640,
+    360,
+    "The laboratory"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "carthag",
+  "title": "Carthag, the Harkonnen city",
+  "text": "A second city on Arrakis, walled, guarded and run by an officer who pays in solari for coal, spice, plasteel and strikes on the enemy. Atreides and Fremen are not welcome: the guards open fire. This is its first look: the city was redrawn on December 24.",
+  "img": [
+   [
+    "2026-12-22-carthag-1",
+    1600,
+    900,
+    640,
+    360,
+    "The walls of Carthag"
+   ],
+   [
+    "2026-12-22-carthag-2",
+    1600,
+    900,
+    640,
+    360,
+    "The gate and its guards"
+   ],
+   [
+    "2026-12-22-carthag-3",
+    1600,
+    900,
+    640,
+    360,
+    "The city from above"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "harkonnen-warden",
+  "title": "The Harkonnen Warden",
+  "text": "Every Harkonnen fortress has a boss waiting in it. His Holtzman shield stops arrows and fast strikes: the slow blade penetrates the shield. Crouch and strike slowly to bring it down for ten seconds. A lasgun works too. We do not recommend it at close range.",
+  "img": [
+   [
+    "2026-12-22-harkonnen-warden-1",
+    1600,
+    900,
+    640,
+    360,
+    "The Warden in his fortress"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "other-planets",
+  "title": "The other planets are no longer empty",
+  "text": "Fishing hamlets and Atreides keeps on Caladan, Harkonnen foundries with an overseer on Giedi Prime, imperial pavilions guarded by Sardaukar on Kaitain. An early look: these places have been redrawn since.",
+  "img": [
+   [
+    "2026-12-22-other-planets-1",
+    1600,
+    900,
+    640,
+    360,
+    "An Atreides keep on the coast"
+   ],
+   [
+    "2026-12-22-other-planets-2",
+    1600,
+    900,
+    640,
+    360,
+    "A fishing hamlet on Caladan"
+   ],
+   [
+    "2026-12-22-other-planets-3",
+    1600,
+    900,
+    640,
+    360,
+    "A foundry on Giedi Prime"
+   ],
+   [
+    "2026-12-22-other-planets-4",
+    1600,
+    900,
+    640,
+    360,
+    "An imperial pavilion on Kaitain"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "harkonnen-outposts",
+  "title": "Harkonnen outposts",
+  "text": "Black bunkers and watchtowers stand in the desert, each with its own garrison and supply chests. They keep their distance from Fremen villages, so if you see one, you are on Harkonnen ground.",
+  "img": [
+   [
+    "2026-12-22-harkonnen-outposts-1",
+    1600,
+    900,
+    640,
+    360,
+    "A bunker in the sand"
+   ],
+   [
+    "2026-12-22-harkonnen-outposts-2",
+    1600,
+    900,
+    640,
+    360,
+    "A watchtower between the cliffs"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "raid-camps",
+  "title": "Camps worth raiding together",
+  "text": "Attack a House camp with friends and it calls for reinforcements: two more guards for each extra attacker. Bring down the captain and everyone who fought gets the full reward.",
+  "img": [
+   [
+    "2026-12-22-raid-camps-1",
+    1600,
+    900,
+    640,
+    360,
+    "A Harkonnen camp on Arrakis"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "arrakeen",
+  "title": "Arrakeen, seat of House Atreides",
+  "text": "A walled residence with its guards, courtyard and landing pad. The officer in the hall has orders for you: feed the garrison, bring spice, take down a Harkonnen captain. Finish them all and a Holtzman shield is yours. This is its first look: the city was redrawn on December 24.",
+  "img": [
+   [
+    "2026-12-22-arrakeen-1",
+    1600,
+    900,
+    640,
+    360,
+    "The walls of the residence"
+   ],
+   [
+    "2026-12-22-arrakeen-2",
+    1600,
+    900,
+    640,
+    360,
+    "The courtyard and the landing pad"
+   ],
+   [
+    "2026-12-22-arrakeen-3",
+    1600,
+    900,
+    640,
+    360,
+    "The officer in the hall"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "smuggling-contracts",
+  "title": "Smuggling contracts",
+  "text": "The Smuggler Boss at the Arrakis spaceport pays you to carry sealed crates to other worlds. You leave a deposit and you get three days. On Giedi Prime and Kaitain the cargo may be inspected when you land: reach the contact before the patrol reaches you.",
+  "img": [
+   [
+    "2026-12-22-smuggling-contracts-1",
+    1600,
+    900,
+    640,
+    360,
+    "The Smuggler Boss, in his first outfit"
+   ],
+   [
+    "2026-12-22-smuggling-contracts-2",
+    1600,
+    738,
+    640,
+    295,
+    "A cargo inspection at the spaceport"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "fremen-trial",
+  "title": "The Fremen trial",
+  "text": "Sietches have a naib, a water seller and a worm master. Earn enough trust, take the thumper and the hooks, call a worm and stay on its back for 300 blocks. The naib names you Water Brother and gives you a crysknife. The worm and the characters have new models since.",
+  "img": [
+   [
+    "2026-12-22-fremen-trial-1",
+    1600,
+    900,
+    640,
+    360,
+    "Riding the first worm model"
+   ],
+   [
+    "2026-12-22-fremen-trial-2",
+    1600,
+    900,
+    640,
+    360,
+    "The ride, from behind"
+   ],
+   [
+    "2026-12-22-fremen-trial-3",
+    1600,
+    787,
+    640,
+    315,
+    "The Worm Master, in his first outfit"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "sardaukar-ranks",
+  "title": "The Sardaukar have ranks",
+  "text": "A Bashar stands at the Kaitain spaceport. Ask him where you stand with the imperial tribute, and pay it on the spot in spice. Let the days run out and he sends his men: a Levenbrech, a Bator and a Bashar, straight to you.",
+  "img": [
+   [
+    "2026-12-22-sardaukar-ranks-1",
+    1600,
+    900,
+    640,
+    360,
+    "A Bashar and his men"
+   ],
+   [
+    "2026-12-22-sardaukar-ranks-2",
+    1600,
+    900,
+    640,
+    360,
+    "Sardaukar under the Corrino banner"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "first-week",
+  "title": "Work in progress from the first week",
+  "text": "Guild booths sell you passage to another planet. Sandworms come to a thumper, and you can climb on one. Spice blows out of the open sand, and a worm follows about a minute later. Ornithopters cross all of it from above. Most of these models have been replaced since.",
+  "img": [
+   [
+    "2026-12-22-first-week-1",
+    1024,
+    589,
+    640,
+    368,
+    "A Guild booth, with the CHOAM Factor and the Guild Agent"
+   ],
+   [
+    "2026-12-22-first-week-2",
+    1200,
+    675,
+    640,
+    360,
+    "The first sandworm model"
+   ],
+   [
+    "2026-12-22-first-week-3",
+    1200,
+    675,
+    640,
+    360,
+    "A spice blow"
+   ],
+   [
+    "2026-12-22-first-week-4",
+    1200,
+    675,
+    640,
+    360,
+    "Over the desert in the first ornithopter"
+   ]
+  ]
+ }
+]

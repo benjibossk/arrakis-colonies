@@ -16,7 +16,7 @@ ServerEvents.commandRegistry(event => {
       for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++)
         h.push(Number(src.getGenerator().getBaseHeight(x + Math.round(i * r / 4), z + Math.round(j * r / 4), $Hauteur.WORLD_SURFACE_WG, niveau, src.randomState())))
       h.sort((a, b) => a - b)
-      ctx.source.sendSuccess(Component.literal('relief ' + h[0] + ' ' + h[80] + ' ' + h[40]), false)
+      ctx.source.sendSuccess(TR('terrain.relief', h[0], h[80], h[40]), false)
       return 1
     })))))
   event.register(Commands.literal('dune_terrasse').requires(s => s.hasPermission(2))
@@ -25,11 +25,11 @@ ServerEvents.commandRegistry(event => {
       let m = c.r + c.w + 8
       for (let a = (c.x - m) >> 4; a <= (c.x + m) >> 4; a++)
         for (let b = (c.z - m) >> 4; b <= (c.z + m) >> 4; b++) duneChantier.push({ c: c, a: a, b: b })
-      ctx.source.sendSuccess(Component.literal('chantier ' + duneChantier.length + ' chunks'), false)
+      ctx.source.sendSuccess(TR('terrain.queued', duneChantier.length), false)
       return 1
     })))))))
   event.register(Commands.literal('dune_chantier').requires(s => s.hasPermission(2)).executes(ctx => {
-    ctx.source.sendSuccess(Component.literal('reste ' + duneChantier.length), false)
+    ctx.source.sendSuccess(TR('terrain.left', duneChantier.length), false)
     return 1
   }))
 })

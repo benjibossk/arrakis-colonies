@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Após a queda, o capítulo $(l)O Juramento$() do livro de missões obriga você a escolher um lado. A escolha é definitiva: um segundo juramento é recusado.$(br2)Sua equipe compartilha o progresso: combinem entre vocês antes de jurar."
+   "text": "Na sua primeira chegada, uma tela mostra as seis potências, seu mundo natal, sua dificuldade e seu objetivo: é ali que você escolhe seu lado. A escolha é definitiva: um segundo juramento é recusado.$(br2)Cada um jura por si, mas sua equipe compartilha o progresso: combinem antes.$(br2)As mensagens aparecem à direita da tela; a tecla $(l)Z$() abre o diário, que guarda todas."
   },
   {
    "type": "patchouli:text",

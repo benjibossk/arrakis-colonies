@@ -72,6 +72,8 @@ function harvInstall(server, lvl, site) {
   site.t0 = campNow(server)
   site.got = 0
   harvSave(server, site)
+  server.persistentData.putBoolean('harvest_nowhere', false)
+  console.info('[dune] harvest patrol: site ' + site.x + ' ' + site.z + ' after ' + site.t + ' tries')
   deepRun(server, 'kill ' + marks)
   let hold = harvAt(site, HARV_HOLD), tag = `,"dune_camp_${site.id}"`
   // A chest keeps its loot table until something looks inside, whatever /data says: look first, then empty it
@@ -246,6 +248,11 @@ function harvTick(server) {
   if (DEEP_STEPS[site.s] != null) {
     if (!DEEP_STEPS[site.s](server, lvl, site)) return
     if (site.s !== 'gone') { harvSave(server, site); return }
+    // no site in reach: said once, until a harvest settles again or an operator asks for one
+    if (site.phase == null && !server.persistentData.getBoolean('harvest_nowhere')) {
+      server.persistentData.putBoolean('harvest_nowhere', true)
+      stormPlayers(server).forEach(p => p.tell(TR('harvest.nowhere').color('gray')))
+    }
     harvSave(server, null)
     harvNext(server, site.phase == null ? HARV_RETRY : HARV_REST[0] + Math.random() * (HARV_REST[1] - HARV_REST[0]))
     return
@@ -294,6 +301,7 @@ ServerEvents.commandRegistry(event => {
   const { commands: Commands } = event
   let start = f => Commands.literal(f).requires(s => s.hasPermission(2)).executes(c => {
     if (harvSite(c.source.server) != null) { c.source.sendFailure(Component.literal('A harvest patrol is already out: /dune_harvest end')); return 0 }
+    c.source.server.persistentData.putBoolean('harvest_nowhere', false)
     harvStart(c.source.server, f)
     c.source.sendSuccess(Component.literal('Harvest patrol on its way: ' + f), false)
     return 1

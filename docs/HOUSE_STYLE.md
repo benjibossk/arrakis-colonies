@@ -10,6 +10,9 @@ The House banners are the first reference: `docs/curseforge/img/house_{at,co,ct,
 
 ## Rules
 
+- **Mandatory: every NPC wears relief clothes.** No flat skin, no vanilla villager, whether it is a named NPC, a
+  merchant, a guard or an extra. Its name carries the marker `"insertion":"dune:<house>/<job>"` (`dune:pnj/<name>` for
+  a named NPC, drawn in `tools/pnj_dune.py`). `tools/ci_checks.py` refuses a preset or a summoned villager without one.
 - Same body build for everyone: layered boxes over a plain skin, few colours, no fine detail.
 - Two or three colours per House, taken from the palette `P` in `tools/habitants_dune.py`.
 - One outfit, one haircut and one headgear per job. The job must be readable from afar.
@@ -58,6 +61,14 @@ An outfit modelled in volume for an NPC is also the armour of the player, with n
 - `TenueJoueur.java` draws the pieces on players, armour stands and every humanoid that has an armour layer. An NPC that already wears a House outfit does not show them.
 - The bare stillsuit (`dunemm:stillsuit_*`) follows the same path without an NPC: `tools/tenue_distille.py` draws it with the shared engine, `tools/tenues_joueur.py` cuts it. It is the close-fitting suit alone: grey-brown ribbed pads, nose tube, filter mask worn low, hood rolled on the nape, heel pumps. Bare head and no robe keep it apart from `fremen` (sand robe, turban) and `fremen_war` (helmet, pack, pale tubes). `tools/armures_dune.py` writes its four icons over those of dunemm.
 - A new wearable set needs an entry in `REFS` and in the `PIECE` pattern of `TenueJoueur.java`.
+
+## Hearts, bars and minimap
+`python tools/hud_assets.py` draws the whole HUD: hotbar, hearts, food, armour, air, experience and mount bars, the thirst and temperature sheet of Legendary Survival Overhaul, the AppleSkin outlines, the JourneyMap theme and player arrow. Colours are those of `Theme.java` in `mods-src/dune-ui`. Change the script, never the PNG files.
+
+- No House variant: a player's House is not always known to the client, so the HUD stays sandstone and bronze for everyone.
+- Each gauge has its own shape: heart, drop, drumstick, breastplate, bubble, plate for the temperature.
+- The JourneyMap theme is in `pack/journeymap/icon/theme/flat` to reuse the toolbar icons that JourneyMap installs there. `default.theme.config` only sets the default: a theme already saved by a player wins.
+- When Legendary Survival Overhaul or AppleSkin is updated, check that the cells of their sheets have not moved.
 
 ## Check before a merge
 

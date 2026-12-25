@@ -13,6 +13,7 @@
 	chapter.354724E76B83927B.title: "Der Eid"
 	chapter.3B5DD82A1C756A44.title: "Der Absturz"
 	chapter.3E2C211B44A2F821.title: "Kriegslager"
+	chapter.4052A12E6F8FCC7E.title: "Die erste Kolonie"
 	chapter.4310E3E7A5890265.title: "Jenseits von Arrakis"
 	chapter.47CFC27C36F07700.title: "Das Urteil der Wüste"
 	chapter.49E8F76092D28E8E.title: "Maschinen von Dune"
@@ -42,6 +43,8 @@
 	quest.06B8CC66C6FD9EEC.title: "Wasser für Arrakis"
 	quest.080B47911098D412.quest_desc: ["Vor der Dämmerung kommt kein Wasserkonvoi. Bleibe an deinem Landeplatz fünf Minuten derselben Nacht wach und am Leben."]
 	quest.080B47911098D412.title: "Eine Nacht im Bunker"
+	quest.09541184933BFCC5.quest_desc: ["Stellt eine Bauhütte her und setzt sie in die Nähe des Rathauses. Öffnet den Block und gebt den Bau in Auftrag: Zuerst entsteht die Bauhütte selbst. Bringt, was verlangt wird."]
+	quest.09541184933BFCC5.title: "Der erste Baumeister"
 	quest.0A33B79BB36F2325.quest_desc: ["Letzter Akt. Die Großen Häuser argwöhnen, dass Sardaukar die Atreides vernichtet haben. Wenn das Haus Corrino im Krieg 60 Punkte Einfluss erreicht, kauft Graf Fenring im Landsraad ihre Stimmen, ein Haus nach dem anderen. Bring ihm Spice oder Solari: fünf Stimmen, jede teurer als die vorige, und das ganze Haus darf zahlen."]
 	quest.0A33B79BB36F2325.title: "Der Preis des Schweigens"
 	quest.0A71892E3C4E6F25.quest_desc: ["Sprich mit dem Atreides-Offizier hinter dem Schalter der Gilde im Raumhafen von Caladan."]
@@ -78,6 +81,8 @@
 	quest.124266623C1F95C4.title: "Tau und Kakteen"
 	quest.1246EF336B0CDF9B.quest_desc: ["Fruchtbarer Sand macht Ackerbau abseits der Oasen möglich."]
 	quest.1246EF336B0CDF9B.title: "Sandfarm"
+	quest.129B69320A7AD925.quest_desc: ["Siedler ohne Bett werden verbittert. Lasst ein Wohnhaus bauen, dann weitere: Neue Siedler kommen nur, wenn Platz ist."]
+	quest.129B69320A7AD925.title: "Ein Dach für jeden"
 	quest.12BB06B69539E688.quest_desc: ["Das Wasser des Lebens, die Galle eines ertränkten jungen Wurms, von einer Ehrwürdigen Mutter trinkbar gemacht, öffnet das Tor zur Präszienz. Der Stamm kennt dich längst als Usul; nun folgt er Muad'Dib."]
 	quest.12BB06B69539E688.title: "Usul, Muad'Dib"
 	quest.13B9F517DDED0EBA.quest_desc: ["Die letzte Lieferung: ein Berg Gewürz von allen Welten, die ihr betreten habt. Arrakis wird sich eure Namen merken."]
@@ -160,7 +165,7 @@
 	quest.2F7A90C31D5B6E84.title: "Befehle aus Arrakeen"
 	quest.3000D969C4183DD9.quest_desc: ["Ein Ernter der Harkonnen plündert den Sand, der Leto gehörte. Wird eine Patrouille gemeldet, besiege ihren Hauptmann und bleib in der Nähe. Geh, bevor der Wurm kommt."]
 	quest.3000D969C4183DD9.title: "Das gestohlene Gewürz"
-	quest.31D8F4ED2DC1FAFE.quest_desc: ["Verbringt eine ganze Nacht gemeinsam in der tiefen Wüste, ohne Mauern. Hakt dies im Morgengrauen ab, falls alle noch leben."]
+	quest.31D8F4ED2DC1FAFE.quest_desc: ["Verbringt eine ganze Nacht gemeinsam in der tiefen Wüste, ohne Mauern. Die Quest endet im Morgengrauen von selbst, wenn alle Teammitglieder, die online sind, wach und lebend draußen geblieben sind."]
 	quest.31D8F4ED2DC1FAFE.title: "Eine Nacht im Freien"
 	quest.33DB1A10198DB701.quest_desc: ["Letzter Akt. Kein Schiff durchquert den Raum ohne Navigator, und kein Navigator kommt ohne Spice aus. Wenn die Schmuggler im Krieg 60 Punkte Einfluss erreichen, nennt dir Staban den Ort einer verborgenen Fracht. Hole sie auf Arrakis und bring sie binnen zwanzig Minuten zum Agenten der Gilde, die Patrouillen der Harkonnen im Nacken."]
 	quest.33DB1A10198DB701.title: "Das Spice des Navigators"
@@ -178,6 +183,8 @@
 	quest.39CF562036BCF985.title: "Die Hand hinter jedem Thron"
 	quest.3AC9CBD833F8F361.quest_desc: ["Die Schwesternschaft vergisst nichts. Richtet ein kleines Archiv mit Lesepult und Regalen ein."]
 	quest.3AC9CBD833F8F361.title: "Gedächtnis der Schwestern"
+	quest.3B6AEAD8FE7BCD38.quest_desc: ["Lasst die Bauhütte und dann das Rathaus auf Stufe 2 ausbauen. Die Wüste trägt nun euren Namen."]
+	quest.3B6AEAD8FE7BCD38.title: "Eine richtige Stadt"
 	quest.3C07A87C090885C8.quest_desc: ["Verborgen unter den Fremen lehrt Lady Jessica noch immer, was die Schwesternschaft sie gelehrt hat: Die Furcht lässt sich betrachten, ertragen und ziehen lassen. Richte einen Ort zum Lernen ein."]
 	quest.3C07A87C090885C8.title: "Die Lektionen der Lady Jessica"
 	quest.3C16BA786A2E6E41.quest_desc: ["Herzog Leto ist tot. Einige Getreue halten noch ein Viertel von Arrakeen und weigern sich, das grün-schwarze Banner einzuholen. Errichtet mit ihnen die Mauern neu."]
@@ -252,6 +259,8 @@
 	quest.5221E0609FC927F2.title: "Bauplan: Ornithopter"
 	quest.522E67C6FC49A3AF.quest_desc: ["Zeigt den Kapitänen eine volle Börse. Sie folgen nur dem, der zahlen kann."]
 	quest.522E67C6FC49A3AF.title: "Der verborgene Schatz"
+	quest.523846F6787FE0E2.quest_desc: ["Fünf Truhen ergeben ein Versorgungscamp. Benutzt es auf flachem, festem Fels, weit weg vom offenen Sand, und wählt den Stil eures Hauses. Das Fass neben dem Heu enthält ein Rathaus, ein Bauwerkzeug und die ersten Vorräte."]
+	quest.523846F6787FE0E2.title: "Versorgungscamp"
 	quest.524461CDE1B45518.quest_desc: ["Man sagt, Gurney Halleck sei mit einer Handvoll Männer lebend entkommen. Seine Lektionen bleiben: Der Schild wehrt den raschen Stoß ab, also muss deine Klinge geduldig ankommen. Bring Schild und Schwert."]
 	quest.524461CDE1B45518.title: "Gurney Hallecks Lektionen"
 	quest.52EC49A887FDB1B3.quest_desc: ["Sechs Mächte kämpfen um Arrakis. Schwört EINER die Treue: Euer Eid öffnet ihre Geschichte und schließt die anderen. Fremen, Atreides, Harkonnen, Corrino, Schmuggler oder Bene Gesserit.", "Um zu schwören, öffne ein Haus, hake seinen Eid ab und klicke dann auf das Banner unter Belohnungen. Ein Eid ist endgültig.", "Lass dir Zeit: In der Nähe des Wracks kann dir nichts geschehen, bis du geschworen hast."]
@@ -288,6 +297,8 @@
 	quest.61923CE29F455CF7.title: "Shai-Hulud reiten"
 	quest.623632696D95576A.quest_desc: ["Der Mentat, den der Baron in Arrakeen gefangen nahm, will die Schmuggler loswerden, die an die Fremen verkaufen. Findet ihr Lager und streckt sie nieder."]
 	quest.623632696D95576A.title: "Thufir Hawat"
+	quest.635D114EB0A9F0AD.quest_desc: ["Lasst einen Speisesaal bauen und haltet ihn gefüllt, sonst verhungern eure Siedler. Stellt eine Windfalle daneben: Ohne Wasser hält keine Kolonie durch."]
+	quest.635D114EB0A9F0AD.title: "Nahrung und Wasser"
 	quest.63857FF6B1E52720.quest_desc: ["Schwierigkeit: 2 von 5, normal", "Vorteile: eine Pistole von Anfang an; Karawanen des Imperators", "Nachteile: Fremen, Atreides und Schmuggler sind deine Feinde", "Dein Haus: Eisen, Kohle und Plaststahl zu Beginn; 2 Herzen mehr; Hitze und Durst treffen dich härter, und der Wurm hört dich früher", "Für wen: Kämpfer", "", "Baron Vladimir Harkonnen will Arrakis und sein Spice um jeden Preis zurückerobern. Die Fremen werden dich hassen (-50): Ihre Karawanen kommen nicht mehr."]
 	quest.63857FF6B1E52720.title: "Eid: Haus Harkonnen"
 	quest.648D47A06BC0E10A.quest_desc: ["Auf Wallach IX steht die Mutterschule, in der jede Schwester lernt, ihren Körper zu beherrschen, dann ihre Stimme, dann die anderen. Hakt dies ab, sobald sich das Team an einem ruhigen Ort versammelt hat, um den Auftrag zu hören."]
@@ -318,6 +329,8 @@
 	quest.6CDE29D3B9723201.title: "Verborgenes Wasser"
 	quest.6D511415EE25B728.quest_desc: ["Einigt euch mit den Fremen: Wasserringe als Pfand, und sie lassen euch ihren Sand durchqueren. Wählt diesen Weg oder den anderen."]
 	quest.6D511415EE25B728.title: "Der Handel mit dem Sietch"
+	quest.6F46A2B2E7F60FA1.quest_desc: ["Setzt das Rathaus mit dem Bauwerkzeug im Stil eures Hauses und benutzt dann den Block, um die Kolonie zu gründen. Die ersten vier Siedler kommen von selbst. Das Land ringsum gehört nun euch."]
+	quest.6F46A2B2E7F60FA1.title: "Die Kolonie gründen"
 	quest.6F75A7446E12D4BD.quest_desc: ["Der Gefängnisplanet des Imperators, auf dem die Sardaukar geformt werden. Das Gildenterminal dort weist zum nächsten Ort: einem Paradeplatz oder einem Gefängnis. Geht bewaffnet hin, niemand wird euch willkommen heißen."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
 	quest.6FD050087327BEE9.quest_desc: ["Stellt eine Eisenspitzhacke her. Der Sand birgt wenig Eisen: Wrack, Karawanen und Kriegslager geben mehr her."]
@@ -360,6 +373,8 @@
 	quest.78DC9B6156FDF7CD.title: "Niemandes Fracht"
 	quest.794853A4E5854B35.quest_desc: ["Eine Spice-Eruption zieht stets den Wurm an. Ein Späher, einige Sammler, und weg, bevor er eintrifft. Diese erste Ernte öffnet die Passagen der Gilde zu anderen Welten."]
 	quest.794853A4E5854B35.title: "Erste Ernte"
+	quest.796F10C802B821CE.quest_desc: ["Plünderer finden am Ende jede Kolonie. Lasst einen Wachturm bauen und gebt der Wache Waffe und Rüstung."]
+	quest.796F10C802B821CE.title: "Jemand hält Wache"
 	quest.796F2F3377672667.quest_desc: ["Sie entkamen in einem Ornithopter, mitten in einen Sturm, in den ihnen niemand zu folgen wagte. Nimm denselben Weg: Flieg in die tiefe Wüste und schließe dich den Fremen an."]
 	quest.796F2F3377672667.title: "Der Weg von Paul und Jessica"
 	quest.7A9E5264B3593AC9.quest_desc: ["Die heilige Klinge, aus einem Zahn Shai-Huluds geschnitzt. Ist eine Fremenklinge entblößt, muss sie Leben kosten, bevor sie zurückkehrt."]

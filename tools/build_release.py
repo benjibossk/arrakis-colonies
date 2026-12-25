@@ -4,7 +4,7 @@
     python tools/build_release.py --out ../release \\
         --jar path/to/dune-pillards-1.0.0.jar --jar path/to/dune-vehicles-1.0.0.jar \\
         --jar path/to/dune-creatures-1.0.0.jar --jar path/to/dune-worms-1.0.0.jar \\
-        --jar path/to/dune-ships-1.0.0.jar
+        --jar path/to/dune-ships-1.0.0.jar --jar path/to/dune-ui-1.0.0.jar
 
 Writes two archives into --out (which must be outside the repository):
 
@@ -45,7 +45,7 @@ CLIENT_ONLY_IDS = set()
 # All Rights Reserved: the server installer asks the owner to fetch it by hand.
 MANUAL_DOWNLOAD = {"dune-minecraft-mod": "https://www.curseforge.com/minecraft/mc-mods/dune-minecraft-mod"}
 # Config files that are edited under server/config and that the pack needs as well.
-SHARED_CONFIGS = ["ad_astra.jsonc", "cataclysm-common.toml", "dunemm-common.toml"]
+SHARED_CONFIGS = ["ad_astra.jsonc", "cataclysm-common.toml", "dunemm-common.toml", "ftbchunks-world.snbt"]
 
 # Paths that must never be distributed (see .gitignore for the reasons).
 FORBIDDEN_PATHS = [

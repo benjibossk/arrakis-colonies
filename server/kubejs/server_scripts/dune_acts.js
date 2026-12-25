@@ -19,7 +19,8 @@ const ACT_PEOPLE = {
   baron: { by: 'harkonnen_officer', dim: 'dune:giedi_prime' },
   feyd: { by: 'harkonnen_officer', dim: 'dune:giedi_prime' },
   fenring: { by: 'sardaukar_bashar', dim: 'dune:kaitain' },
-  jamis: { by: 'fremen_naib', dim: 'dune:arrakis' }
+  jamis: { by: 'fremen_naib', dim: 'dune:arrakis' },
+  mentat_master: { by: 'choam_factor', dim: 'dune:arrakis' } // the Mentat school (dune_schools.js)
 }
 function actPeople(s) {
   s.players.forEach(p => {

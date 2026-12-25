@@ -6,7 +6,7 @@
 	icon: { id: "minecraft:lectern" }
 	id: "214CDFF76552A9E1"
 	images: [ ]
-	order_index: 15
+	order_index: 16
 	quest_links: [ ]
 	quests: [
 		{
@@ -53,7 +53,7 @@
 			id: "4D86A801E9B36E3B"
 			rewards: [
 				{ command: "/dune_rep {p} 5 fremen", icon: { count: 1, id: "dune:fanion_fremen" }, id: "63AFF701524A58F1", permission_level: 2, silent: true, type: "command" }
-				{ count: 16, id: "319894C35F8C2719", item: { count: 1, id: "dunemm:spice" }, type: "item" }
+				{ count: 16, id: "319894C35F8C2719", item: { count: 1, id: "dunemm:spice" }, team_reward: true, type: "item" }
 			]
 			tasks: [
 				{ count: 8L, id: "40EC70F5C3AE2642", item: { count: 1, id: "minecraft:lantern" }, type: "item" }
