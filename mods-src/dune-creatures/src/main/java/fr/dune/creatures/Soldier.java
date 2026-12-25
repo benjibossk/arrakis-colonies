@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
@@ -51,9 +52,9 @@ public class Soldier extends Monster implements RangedAttackMob {
     /** A soldier of an army (dune_front.js). Empty side: a patrol soldier, who behaves as before. */
     private String side = ""; // "ours" or "theirs"
     private String group = "";
-    private String order = "hold"; // "follow", "hold" or "attack"
+    private String order = "hold"; // "follow", "hold", "attack" or "escort"
     private BlockPos post; // where the order keeps the soldier; also the place of an attack
-    private UUID leader; // the player followed
+    private UUID leader; // the player followed, or the cart escorted
     private boolean noShot; // the depot has no gunpowder left
 
     public Soldier(EntityType<? extends Soldier> type, Level level, Troop troop) {
@@ -289,11 +290,13 @@ public class Soldier extends Monster implements RangedAttackMob {
 
     /**
      * The order comes before the fight: a soldier who holds a post does not chase further than 12 blocks from
-     * it, one who follows stays with the player, one who attacks walks to the place and then holds it.
+     * it, one who follows stays with the player, one who attacks walks to the place and then holds it, and one who
+     * escorts keeps his place around a moving cart (dune_convoy.js).
      */
     private final class FollowOrder extends Goal {
         private static final int CHASE = 12;
         private static final int REACH = 32; // further than this, a follower stops and holds
+        private static final int ESCORT_REACH = 56; // a cart may be ordered from 48 blocks away
         private Vec3 to;
 
         FollowOrder() {
@@ -314,6 +317,18 @@ public class Soldier extends Monster implements RangedAttackMob {
                 }
                 post = player.blockPosition();
                 return distanceTo(player) > (busy ? CHASE : 4) ? player.position() : null;
+            }
+            if (order.equals("escort")) {
+                Entity cart = leader == null ? null : ((ServerLevel) level()).getEntity(leader);
+                if (cart == null || !cart.isAlive() || distanceTo(cart) > ESCORT_REACH) {
+                    order = "hold";
+                    post = blockPosition();
+                    return null;
+                }
+                post = cart.blockPosition();
+                double angle = getId() * 2.4; // spreads the men around the cart
+                Vec3 beside = cart.position().add(Math.cos(angle) * 4, 0, Math.sin(angle) * 4);
+                return Math.hypot(getX() - beside.x, getZ() - beside.z) > (busy ? CHASE : 2.5) ? beside : null;
             }
             Vec3 place = Vec3.atBottomCenterOf(post);
             double far = Math.hypot(getX() - place.x, getZ() - place.z);

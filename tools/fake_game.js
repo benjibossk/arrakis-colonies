@@ -1,0 +1,207 @@
+// A false server for the scripts of the war: it stands in for Minecraft, not for Rhino (tools/check_rhino_const.py)
+// nor for a real game. Used by tools/test_convoy_game.js and the tests after it; same idea as tools/test_battle_game.js.
+// Soldiers walk toward their order, so that an ambush or a raid really comes close.
+const fs = require('fs'), vm = require('vm'), path = require('path')
+const DIR = path.join(__dirname, '../server/kubejs/server_scripts')
+const LANG = JSON.parse(fs.readFileSync(path.join(__dirname, '../server/kubejs/assets/dune/lang/en_us.json'), 'utf8'))
+const read = f => fs.readFileSync(path.join(DIR, f), 'utf8')
+const DIM = 'dune:arrakis', GROUND = 64
+
+function makeWorld(seed) {
+  let r = seed || 1
+  const random = () => { r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296 }
+  const w = { blocks: {}, entities: [], players: [], colonies: [], data: {}, later: [], tick: 0, commands: 0, walks: 0, bad: [], said: [], bars: [], random, view: 160, next: 0 }
+  w.loaded = (x, z) => w.players.some(p => Math.hypot(p.x - x, p.z - z) <= w.view)
+  return w
+}
+// a java.util.Set as Rhino shows it: contains and forEach, no filter
+class Tags {
+  constructor(list) { this.set = new Set(list) }
+  contains(t) { return this.set.has(t) }
+  isEmpty() { return this.set.size == 0 }
+  size() { return this.set.size }
+  forEach(fn) { this.set.forEach(t => fn(t)) }
+}
+class Entity {
+  constructor(w, type, x, y, z, tags) {
+    const id = ++w.next
+    Object.assign(this, { w, type, x, y, z, tags: new Tags(tags || []), hp: 20, alive: true, order: '', to: null, leader: '', data: {}, uuid: 'f0000000-0000-4000-8000-' + String(id).padStart(12, '0') })
+    this.persistentData = { getString: k => this.data[k] || '', putString: (k, v) => { this.data[k] = v } }
+  }
+  getTags() { return this.tags }
+  addTag(t) { this.tags.set.add(t) }
+  removeTag(t) { this.tags.set.delete(t) }
+  isAlive() { return this.alive }
+  discard() { this.alive = false; this.w.entities = this.w.entities.filter(e => e !== this) }
+  getHealth() { return this.hp }
+  getMaxHealth() { return 20 }
+  setHealth(h) { this.hp = h }
+  frontNoShot() {}
+  frontOrder(o, x, y, z, who) { if ([x, y, z].some(v => !isFinite(v))) this.w.bad.push('order without a place'); this.order = o; this.to = { x, z }; this.leader = who }
+  frontOrderName() { return this.order }
+  setPositionAndRotation(x, y, z) { this.x = x; this.y = y; this.z = z }
+}
+function box() {
+  const slots = Array.from({ length: 27 }, () => null)
+  const stack = it => ({ id: it ? it.id : 'minecraft:air', isEmpty: () => !it, getCount: () => it ? it.n : 0, n: it ? it.n : 0 })
+  return { slots, getContainerSize: () => 27, getItem: i => stack(slots[i]), setChanged() {},
+    removeItem(i, n) { const it = slots[i], out = stack({ id: it.id, n: Math.min(n, it.n) }); it.n -= n; if (it.n <= 0) slots[i] = null; return out } }
+}
+const uuidOf = ints => { const h = ints.map(i => (Number(i) >>> 0).toString(16).padStart(8, '0')).join(''); return [h.slice(0, 8), h.slice(8, 12), h.slice(12, 16), h.slice(16, 20), h.slice(20)].join('-') }
+
+// One run of the scripts: a restart is a second one on the same world. names: what the test wants to call
+function boot(w, files, names, extra) {
+  const on = {}
+  const group = name => new Proxy({}, { get: (t, what) => function () { const a = Array.from(arguments); (on[name + '.' + what] = on[name + '.' + what] || []).push(a) } })
+  const key = (x, y, z) => x + ',' + y + ',' + z
+  const dimension = { toString: () => DIM }
+  const blockAt = (x, y, z) => { const b = w.blocks[key(x, y, z)]; return { id: b ? b.id : 'minecraft:air', x, y, z, level: { dimension }, entity: b ? b.box : null } }
+  const level = {
+    dimension, isLoaded: p => w.loaded(p.x, p.z), getBlock: blockAt, getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:erg' }),
+    getHeight(m, x, z) { if (!w.loaded(x, z)) return -64; let y = GROUND; while (w.blocks[key(x, y, z)]) y++; return y },
+    getEntities() { w.walks++; return w.entities.slice() }
+  }
+  const join = en => {
+    let stop = false
+    ;(on['EntityEvents.spawned'] || []).filter(a => a[0] == en.type).forEach(a => a[1]({ entity: en, cancel: () => { stop = true } }))
+    if (stop) en.alive = false
+    else { en.alive = true; w.entities.push(en) }
+  }
+  const summon = (type, x, y, z, nbt) => {
+    const tags = (/Tags:\[([^\]]*)\]/.exec(nbt) || [, ''])[1].split(',').map(t => t.replace(/"/g, '').trim()).filter(Boolean)
+    const en = new Entity(w, type, x, y, z, tags), post = /DunePost:\[I;(-?\d+),(-?\d+),(-?\d+)\]/.exec(nbt), who = /DuneLeader:\[I;([^\]]+)\]/.exec(nbt)
+    const hp = /Health:([\d.]+)f/.exec(nbt)
+    en.order = (/DuneOrder:"(\w*)"/.exec(nbt) || [, ''])[1]
+    if (post) en.to = { x: +post[1], z: +post[3] }
+    if (who) en.leader = uuidOf(who[1].split(','))
+    if (hp) en.hp = Number(hp[1])
+    if (/dune_creatures/.test(type) && !/DuneSide/.test(nbt)) w.bad.push('soldier without a side')
+    join(en)
+  }
+  const command = text => {
+    w.commands++
+    if (/@e/.test(text)) w.walks++
+    if (/NaN|undefined|\[object/.test(text)) w.bad.push(text.slice(0, 160))
+    if (/actionbar/.test(text)) w.bars.push(text)
+    const cmd = text.replace(/^execute in \S+ run /, '')
+    let m = /^give (\S+) (\S+) (\d+)/.exec(cmd)
+    if (m) { const p = w.players.find(q => q.username == m[1]); p.items[m[2]] = (p.items[m[2]] || 0) + Number(m[3]); return }
+    m = /^summon (\S+) (\S+) (\S+) (\S+) ?(.*)$/.exec(cmd)
+    if (m) { if (w.loaded(+m[2], +m[4])) summon(m[1], +m[2], +m[3], +m[4], m[5]); else w.bad.push('unloaded: ' + cmd.slice(0, 80)); return }
+    m = /^setblock (\S+) (\S+) (\S+) ([^\s[{]+)\S*(?:.*?)( keep)?$/.exec(cmd)
+    if (!m) return
+    const k = key(m[1], m[2], m[3])
+    if (!w.loaded(+m[1], +m[3])) { w.bad.push('unloaded: ' + cmd.slice(0, 80)); return }
+    if (m[5] && w.blocks[k]) return
+    if (m[4] == 'minecraft:air') {
+      const old = w.blocks[k]
+      if (old && old.box) old.box.slots.filter(Boolean).forEach(it => { const en = new Entity(w, 'minecraft:item', +m[1], +m[2], +m[3]); en.item = it; w.entities.push(en) })
+      delete w.blocks[k]
+    } else w.blocks[k] = { id: m[4], box: m[4] == 'minecraft:barrel' ? box() : null }
+  }
+  const s = {
+    get tickCount() { return w.tick },
+    players: { size: () => w.players.length, forEach: fn => w.players.forEach(p => fn(p)) },
+    persistentData: { getString: k => w.data[k] === undefined ? '' : String(w.data[k]), putString: (k, v) => { w.data[k] = v }, getInt: k => Number(w.data[k] || 0),
+      putInt: (k, v) => { w.data[k] = v }, getBoolean: k => !!w.data[k], putBoolean: (k, v) => { w.data[k] = v } },
+    getLevel: () => level, overworld: () => ({ time: w.tick }), runCommandSilent: command,
+    scheduleInTicks: (n, fn) => w.later.push([w.tick + n, fn]), tell: t => w.said.push(t.key)
+  }
+  w.players.forEach(p => { p.server = s })
+  w.server = s
+  // a text must exist in English and be given all it shows
+  const known = (k, n) => {
+    const text = LANG['dune.' + k]
+    if (text === undefined) { w.bad.push('no text: ' + k); return }
+    const want = Math.max(0, (text.match(/%s/g) || []).length, ...(text.match(/%(\d)\$s/g) || []).map(x => +x[1]))
+    if (n < want) w.bad.push(`text ${k}: ${n} of ${want}`)
+  }
+  // TR gives a text component: it cannot be sent in JSON, and takes no plain object
+  const TR = function (k) {
+    const args = Array.prototype.slice.call(arguments, 1)
+    known(k, args.length)
+    args.forEach(a => { if (a === undefined || (a && typeof a == 'object' && !a.component)) throw new Error('TO in TR: ' + k) })
+    const t = { component: true, key: k, args, color: () => t, append: () => t, toJSON() { throw new Error('TR in JSON: ' + k) } }
+    return t
+  }
+  const TO = function (k) {
+    const args = Array.prototype.slice.call(arguments, 1)
+    known(k, args.length)
+    if (args.some(a => a === undefined || (a && a.component))) throw new Error('TR in TO: ' + k)
+    return { translate: 'dune.' + k, with: args }
+  }
+  const text = k => { const t = { component: true, key: k, color: () => t, append: () => t }; return t }
+  const count = (p, id) => p.items[id] || 0
+  const M = Object.create(Math, { random: { value: w.random } })
+  Object.getOwnPropertyNames(Math).forEach(k => { if (k != 'random') Object.defineProperty(M, k, { value: Math[k] }) })
+  const values = list => ({ values: () => ({ forEach: fn => list.forEach(x => fn(x)) }) })
+  const colonies = () => w.colonies.map(c => ({ getID: () => c.id || 1, getCenter: () => ({ getX: () => c.x, getZ: () => c.z }),
+    getPermissions: () => ({ getOwner: () => c.owner, getRank: id => ({ isColonyManager: () => c.owner == id }) }),
+    getServerBuildingManager: () => ({ getBuildings: () => values((c.buildings || []).map(b => ({ getBuildingLevel: () => b[1], getBuildingType: () => ({ getRegistryName: () => ({ getPath: () => b[0] }) }) }))) }) }))
+  const ctx = vm.createContext(Object.assign({
+    Math: M, console: { warn: t => w.bad.push(String(t)), info() {}, log() {} },
+    Java: { loadClass: n => n.indexOf('BlockPos') >= 0 ? function (x, y, z) { this.x = x; this.y = y; this.z = z } : n.indexOf('IColonyManager') >= 0 ? { getInstance: () => ({ getColonies: colonies }) } : {} },
+    CampHeightmap: {}, ServerEvents: group('ServerEvents'), EntityEvents: group('EntityEvents'), BlockEvents: group('BlockEvents'), ItemEvents: group('ItemEvents'),
+    PlayerEvents: group('PlayerEvents'), LevelEvents: group('LevelEvents'), Item: { of: (id, n) => ({ id, n: n || 1 }) }, Text: { of: text, translate: text },
+    TR, TO, TJ: function (k, c) { return JSON.stringify(TO.apply(null, [k].concat(Array.prototype.slice.call(arguments, 2)))) },
+    joueurs: () => w.players.slice(), playerNamed: (sv, n) => w.players.find(p => p.username == n) || null, difficultyName: () => w.diff || 'standard',
+    getFaction: p => p.house, getRep: () => 500, addRep: (p, n) => { p.rep = (p.rep || 0) + n }, duneOrigin: () => ({ x: 0, z: 0 }), immInBase: () => !!w.base,
+    dvButton: function (k, color, value) { return Object.assign(TO.apply(null, [k].concat(Array.prototype.slice.call(arguments, 3))), { color, clickEvent: { value } }) },
+    dvTellraw: (sv, p, parts) => { command('tellraw ' + p.username + ' ' + JSON.stringify([''].concat(parts))) },
+    dvCount: count, dvTake: (p, id, n) => { p.items[id] = count(p, id) - n; if (p.items[id] < 0) w.bad.push('taken more than held: ' + id) },
+    soundAt() {}, direction: () => 'n', campRelief: () => 0, surSable: () => true, warTriumph() {}, warCrown() {}, WAR_TONES: {}
+  }, extra || {}))
+  const war = "\nfunction warGet(s) { const raw = s.persistentData.getString('war'); if (raw) return JSON.parse(raw); const st = warNew(); warPut(s, st); return st }" +
+    "\nfunction warPut(s, st) { s.persistentData.putString('war', JSON.stringify(st)) }\n"
+  // as the game loads them: each file sees the names of the others when it runs
+  files.forEach(f => {
+    vm.runInContext(read(f), ctx, { filename: f })
+    if (f == 'dune_war_engine.js') vm.runInContext(war, ctx)
+  })
+  vm.runInContext(`;this.g = { ${names.join(', ')} }`, ctx)
+  const fire = (name, e, item) => (on[name] || []).filter(a => a.length == 1 || !item || a[0] == item).forEach(a => a[a.length - 1](e))
+  return { s, g: ctx.g, on, fire, join, command, blockAt, ctx }
+}
+function player(w, name, x, z, house) {
+  const p = { username: name, uuid: 'id-' + name, house: house || 'atreides', x, y: GROUND, z, items: {}, tags: new Set(), alive: true, told: [], server: w.server,
+    level: { dimension: { toString: () => DIM } }, isAlive() { return this.alive }, addTag(t) { this.tags.add(t) }, removeTag(t) { this.tags.delete(t) },
+    getTags() { return new Tags(this.tags) }, tell(t) { this.told.push(t.key) }, rayTrace: () => null,
+    give(it) { const id = typeof it == 'string' ? it : it.id; this.items[id] = (this.items[id] || 0) + (it.n || 1) } }
+  w.players.push(p)
+  return p
+}
+function walk(w) {
+  w.entities.forEach(e => {
+    if (!e.to) return
+    const lead = e.leader && w.entities.find(q => q.uuid == e.leader)
+    if (e.order == 'escort' && !lead) { e.order = 'hold'; e.to = { x: e.x, z: e.z } }
+    const to = lead || e.to, far = Math.hypot(to.x - e.x, to.z - e.z)
+    if (far > 3) { e.x += (to.x - e.x) / far * Math.min(4, far); e.z += (to.z - e.z) / far * Math.min(4, far) }
+  })
+}
+// each second is 20 ticks; every: what the players and the fight do
+function seconds(w, api, n, every) {
+  for (let i = 0; i < n; i++) {
+    for (let t = 0; t < 20; t++) {
+      w.tick++
+      const now = w.later.filter(x => x[0] <= w.tick)
+      w.later = w.later.filter(x => x[0] > w.tick)
+      now.forEach(x => x[1]())
+      api.fire('ServerEvents.tick', { server: api.s })
+    }
+    walk(w)
+    if (every && every(i) === false) return
+  }
+}
+const kill = (w, api, en) => { en.alive = false; w.entities = w.entities.filter(e => e !== en); api.fire('EntityEvents.death', { entity: en, server: api.s, source: { player: null } }) }
+const tagged = (w, tag) => w.entities.filter(e => e.tags.contains(tag))
+// the server stops: soldiers are saved in their chunks, and come back when those are loaded
+function restart(w, files, names, extra) {
+  const saved = w.entities.filter(e => e.type != 'minecraft:item')
+  w.entities = w.entities.filter(e => e.type == 'minecraft:item')
+  w.later = []
+  const api = boot(w, files, names, extra)
+  saved.forEach(e => api.join(e))
+  return api
+}
+module.exports = { makeWorld, Entity, boot, player, seconds, kill, tagged, restart, read, GROUND, DIM }
