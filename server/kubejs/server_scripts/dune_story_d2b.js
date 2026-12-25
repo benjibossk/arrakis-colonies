@@ -9,7 +9,11 @@ Object.assign(OPS_PLACES, {
   // Enfeil seen from the sea: a strand, the shallows where the barges sank, and the battery above the landing
   strand: { planet: 'enfeil', from: 'plain', near: 150, far: 900, rock: 'dune:enfeil_shore' },
   surf: { planet: 'enfeil', from: 'strand', near: 50, far: 200, rock: 'dune:enfeil_sea' },
-  battery: { planet: 'enfeil', from: 'strand', near: 90, far: 160, rock: 'dune:enfeil_shore' }
+  battery: { planet: 'enfeil', from: 'strand', near: 90, far: 160, rock: 'dune:enfeil_shore' },
+  // the legions come home: a night halt in the rock, a Fremen village, and its old cistern
+  halt: { planet: 'arrakis', from: 'landing', near: 320, far: 420, rock: true },
+  village: { planet: 'arrakis', find: 'fremen_village' },
+  cistern: { planet: 'arrakis', from: 'village', near: 100, far: 140 }
 })
 
 Object.assign(OPS, {
@@ -56,13 +60,35 @@ Object.assign(OPS, {
         opsStep('camp', 'give', 'battery', ['colony'], 4, { items: [[OPS_WATER, 16], [OPS_BREAD, 16]] })
       ]
     }
+  },
+  // after twelve years a legion is sent home with nothing: walk with it through the night, or make room for it in a village
+  d2_legions: {
+    era: 2, house: 'fremen', solari: 230, rep: 8, hunt: true,
+    win: { aim: { fremen: 4 }, pool: {} },
+    lose: { aim: { fremen: -3 }, pool: { corrino: 1 } },
+    ways: {
+      walk: [
+        opsStep('port', 'give', 'landing', ['colony'], 7, { items: [[OPS_WATER, 24], [OPS_BREAD, 24]] }),
+        opsStep('march', 'escort', 'halt', ['fighter', 'explorer'], 3, { from: 'landing', people: 'fremen_warrior', radius: 20, wounded: 7, friends: 3, ambush: 6, troops: ['brigand', 'brigand_rifleman'] }),
+        opsStep('fires', 'build', 'halt', ['builder'], 1, { block: 'campfire', count: 5 }),
+        opsStep('dreams', 'calm', 'halt', ['colony'], 1, { item: OPS_WATER, troops: ['fremen_rifleman', 'fremen_warrior'], guards: 6 })
+      ],
+      roofs: [
+        opsStep('village', 'go', 'village', ['explorer'], 1, {}),
+        opsStep('beds', 'build', 'village', ['builder'], 1, { block: '_bed', count: 10 }),
+        opsStep('water', 'carry', 'village', ['colony', 'fighter'], 5, { from: 'cistern', loads: 4, ambush: 4, troops: ['brigand', 'brigand_rifleman'] }),
+        opsStep('names', 'search', 'village', ['explorer'], 2, { caches: 7, need: 4, spread: 40 }),
+        opsStep('pay', 'give', 'village', ['colony'], 3, { items: [[OPS_SOLARI, 60], [OPS_WOOL, 20]] })
+      ]
+    }
   }
 })
 
 CHAPTERS.push({
-  id: 'd2b', era: 2, free: true, parts: ['d2_salusa', 'd2_landing'],
+  id: 'd2b', era: 2, free: true, parts: ['d2_salusa', 'd2_landing', 'd2_legions'],
   voices: {
     d2_salusa: { ground: 'irulan', stores: 'stilgar', officers: 'bashar', orders: 'irulan', roll: 'irulan', recruits: 'bashar', rations: 'stilgar', return: 'bashar' },
-    d2_landing: { strand: 'farok', fires: 'farok', barges: 'stilgar', beach: 'stilgar', dunes: 'elder', guns: 'stilgar', gunners: 'farok', beacons: 'stilgar', first: 'farok', camp: 'elder' }
+    d2_landing: { strand: 'farok', fires: 'farok', barges: 'stilgar', beach: 'stilgar', dunes: 'elder', guns: 'stilgar', gunners: 'farok', beacons: 'stilgar', first: 'farok', camp: 'elder' },
+    d2_legions: { port: 'farok', march: 'stilgar', fires: 'farok', dreams: 'farok', village: 'chani', beds: 'chani', water: 'stilgar', names: 'chani', pay: 'stilgar' }
   }
 })
