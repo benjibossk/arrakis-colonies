@@ -611,17 +611,25 @@ Outside a battle: one container read every 5 s when its chunk is loaded, one sam
 7. Restart the server during a battle: the operation is open again, no soldier is left, nothing lost.
 8. Log out for ten minutes: the days left have not changed.
 
-### 9.11 To verify before coding
+### 9.11 Checked against the code
 
-| Point | If it fails |
-| --- | --- |
-| Our soldiers fight by House relation (`Relations.java`). In a battle they must follow the **side**, or they may shoot a player of another House who came to help | Compare the side first when a soldier has one |
-| They see 28 blocks and may leave a post to chase | The order limits the chase to 12 blocks from the post |
-| They are monsters, and may disappear far from players | Mark battle soldiers as persistent, and remove them by session tag |
-| A funnel, a train and a landed Sable ship can fill the depot | Deliver by hand or hopper in batch 1 |
-| 36 soldiers in one place | Lower the limit, more health each |
+| Point | Found | What was done |
+| --- | --- | --- |
+| Our soldiers fight by House relation (`Relations.java`) | True: they could shoot a player of another House who came to help | A soldier with a side compares the side first |
+| They see 28 blocks and may leave a post to chase | True | The order limits the chase to 12 blocks from the post |
+| They are monsters, and may disappear far from players | True | Persistent, tagged with the server session and the operation, removed by tag |
+| A funnel, a train and a landed Sable ship can fill the depot | Not tested | The rule stays: hand or hopper in batch 1 |
+| 36 soldiers in one place, 20 against 20 | Not tested in game | `/dune_front soldiers <n>` caps the count; the test decides batch 2 |
 
-Test 20 soldiers against 20 alone, before the rest: it decides batches 1 and 2.
+Differences between the code and 9.1 to 9.10:
+
+- The solari are multiplied by the difficulty factor when it is under 1 (story pays less, harsh pays the table).
+- The share for goods is divided by the larger of the value given and the value of the full needs.
+- Mercenaries are brigand soldiers.
+- A squad is raised with a muster order (one item per House, one for mercenaries) used on the depot.
+- A sworn Bene Gesserit with 10 reputation may call the levy of the House of the operation.
+- The enemy gun hurts soldiers and players, not blocks.
+- The site is on the erg when 60 draws find one, else on any ground far from colonies.
 
 ## 10. Risks
 
