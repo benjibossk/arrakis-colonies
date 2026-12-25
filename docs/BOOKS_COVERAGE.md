@@ -1,6 +1,6 @@
 # The books against the pack: what is covered, what can be added
 
-Written 2026-12-25. The owner asked two things: compare the plan of [LIVING_STORY.md](LIVING_STORY.md) with the whole history told in the books, and make the game much longer than the 95 hours of that plan. This page answers both. Part A is the comparison, part B the extension, part C the hours.
+Written 2026-12-25. The owner asked three things: compare the plan of [LIVING_STORY.md](LIVING_STORY.md) with the whole history told in the books, make the game much longer than the 95 hours of that plan, and treat **200 hours as a minimum**, with no maximum. This page answers them. Part A is the comparison, part B the extension, part C the hours.
 
 This is an unofficial fan project. Facts are summarised in our own words. No text of a book or a wiki is copied, and no book was downloaded.
 
@@ -17,16 +17,20 @@ This is an unofficial fan project. Facts are summarised in our own words. No tex
 
 **(E)** estimated hours. Nobody has played them. **(u)** unverified: from general knowledge, not confirmed on a page we could read.
 
-**Sources, honestly.** The Dune wiki on Fandom refused our automated reader (error 402). We did not try to get around it. The comparison therefore uses the Wikipedia page of each book, LitCharts and the official reading order, plus the facts the project had already taken from the wiki (`lore/connaissance`, [WIKI_GAPS.md](WIKI_GAPS.md)). SuperSummary and TV Tropes also refused later requests. These pages are short, so small events of each book are missing here. **Before any text is written for a chapter, a person should read the wiki page or the book for that chapter.**
+**(W)** the claim comes from the owner's offline export of the Dune wiki, 139 pages, read on 2026-12-25. The export stays out of the repository and nothing is copied from it. Look there first, with `tools/ref_wiki.py` (`find`, then `read`). The wiki mixes book, film and game content on some pages, and its own dates do not always agree.
+
+**Other sources.** What is not marked (W) comes from the Wikipedia page of each book, LitCharts and the official reading order, plus facts already in the project (`lore/connaissance`, [WIKI_GAPS.md](WIKI_GAPS.md)). The export has almost nothing on eras 4 to 6 or on the BH/KJA books: no page for Leto II, Siona, Honored Matres or Chapterhouse. **Before any text is written for a chapter, a person should read the wiki page or the book for that chapter.**
 
 ## 1. In short
 
 1. The pack covers the first novel well and *Dune Messiah* in part. *Children of Dune* to *Chapterhouse* are planned only. The BH/KJA books are almost absent.
 2. The plan of six eras was right in its shape, but had eight mistakes of fact (section 2). The main ones: no battle at the Keep in *Children*, no worms and no rebel army in *God Emperor*, and Rakis is lost on purpose in *Heretics*.
-3. Nine chapters are worth adding. They use the worlds we have, plus **one** new shared world for all the distant places.
-4. **200 hours per profile with four players can be reached, but only when everything is built**: about 135 to 150 hours of story seen once, and 50 to 65 hours of systems that renew themselves. Without eras 4 to 6 the honest figure is 110 to 125.
-5. The endless game should not wait for era 6. A new cycle with changed rules can open after era 2.
-6. Batch 1 (the front) and batch 2 (the great battle) do not move.
+3. Nine chapters are worth adding, plus forty shared operations (section 6), many of them found in the wiki export. They use the worlds we have, plus **one** new shared world for all the distant places.
+4. **200 hours is a floor, for a quick group of four.** Counted that way, the pack gives about 14 to 25 hours today, and the plan with nine chapters gives only 118 to 122 after era 6. The first count of 200 was an average, not a minimum.
+5. The additions of section 6 bring the quick group to about 200 (E), with no margin. An ordinary group would need more than 300.
+6. **Eras 4 to 6 are part of the plan.** They come out one at a time, and hours are measured after era 3 to correct the rest, not to decide whether to continue.
+7. The endless game should not wait for era 6. A new cycle with changed rules can open after era 2.
+8. Batch 1 (the front) and batch 2 (the great battle) do not move.
 
 # Part A. Comparison
 
@@ -34,10 +38,10 @@ This is an unofficial fan project. Facts are summarised in our own words. No tex
 
 | # | The plan said | The books say | What we do |
 | --- | --- | --- | --- |
-| 1 | *Messiah* is 12 years later | Paul has **reigned** 12 years when it starts. The first novel already covers more than two years after the landing, so this is about 14 years after 10191 (calculated) | Text corrected |
+| 1 | *Messiah* is 12 years later | Paul has **reigned** 12 years when it starts. The wiki dates his crown to 10196, after the Desert War ends (W), so this is about 10208, some **17 years after the landing** (calculated). Our first correction said 14 and was wrong | Text corrected |
 | 2 | *Children*: battle of the Keep against Alia's guard | No such battle. Alia, held by the memory of the Baron, takes her own life. The real violence is the Fremen revolt, the tigers sent at the twins, and the broken qanats | The battle becomes the **Fremen civil war**; the Keep is kept as our own branch |
 | 3 | *Children*: green land simply spreads | Leto first breaks the qanats to slow the change, and it continues later under his rule | Becomes a hinge |
-| 4 | *God Emperor*: worms not mentioned | There are **no worms left** except Leto. This changes spice, thumpers and riding | World rule corrected |
+| 4 | *God Emperor*: worms not mentioned | The worms are gone from Arrakis except Leto. The wiki says nearly extinct, with some smaller ones sent off the planet (W). This changes spice, thumpers and riding | World rule corrected |
 | 5 | *God Emperor*: a rebel army | No large battle in the book. Face Dancers attack his procession at Onn, then he falls at the bridge near Tuono through Siona, Duncan and Nayla | The ambush is the book path. The army is marked as our branch |
 | 6 | *Heretics*: defend Rakis and save it | Rakis is destroyed, and Teg's fight there is a **deliberate provocation**. One worm leaves | "Hold until the worm leaves". Saving Rakis is marked as our branch |
 | 7 | *Heretics*: only Rakis | Much of the book is on **Gammu, the former Giedi Prime** | New chapter, on a world we already have |
@@ -45,10 +49,13 @@ This is an unofficial fan project. Facts are summarised in our own words. No tex
 
 Also to know:
 
-- The date of Leto's death differs between sources: 13724, 13725 or 13728 AG. **Do not show a date in game.** "About 3,500 years" is safe.
-- The gap between *Heretics* and *Chapterhouse* is not given by one agreed figure. "Soon after" is safe.
-- "House armies forbidden" under Leto was not confirmed. The confirmed facts are that the Houses lost their power and that the Fish Speakers replaced the Sardaukar.
-- Our Enfeil battle uses film content (House Synoche, Okimora). `FREMEN_WAR.md` says the name itself is in *Dune Messiah*; we could not confirm it again.
+- **Dates in the export (W)**: landing 10191; battle of Arrakeen, December 10193; Paul crowned 10196; he leaves for the desert in 10210; Alia falls in 10219; Leto dies in 13728; *Heretics* 15229; end of *Chapterhouse* 15240.
+- **The wiki contradicts itself**: one page puts the crown in 10193, another puts Paul's departure in 10207. Other sources give 13724 or 13725 for Leto's death. **Do not show a date in game after era 1.** "About 3,500 years" and "about ten years" are safe.
+- "House armies forbidden" under Leto was **not found in the export**. What it does say: Farad'n handed him the Sardaukar, he used them for a time, his Fish Speakers were led by Duncan, and he outlawed Mentats (W).
+- The feud of **Grumman** in FH is between House Moritani and House **Ginaz**, with the Atreides on the side of Ginaz (W). The Ecaz version is BH/KJA.
+- The name **Enfeil is nowhere in the export**. Our battle there uses film content (House Synoche, Okimora). `FREMEN_WAR.md` says the name is in *Dune Messiah*; still unconfirmed.
+- Leto and the Preacher opened the water stores of the sietches (W). The broken qanats come from our other sources; both can be used.
+- D-wolves appear in the wiki's list of animals of Arrakis (W). Their part in Siona's story is still (u).
 
 ## 3. The six novels (FH)
 
@@ -73,6 +80,13 @@ Sources: [Dune (novel)](https://en.wikipedia.org/wiki/Dune_(novel)), [Sardaukar]
 | Liet-Kynes and the ecological stations | Character, place | part: structure and quest text | medium | small |
 | Gurney among the smugglers | Character | part: present, no story of his own | medium | small |
 | Hawat, captive and misled | Character | part | medium | small |
+| Raid on the secret spice store of Giedi Prime, before the fall (W) | Battle | absent | high | medium |
+| Hawat and his wounded in a cave; Fremen beat Sardaukar and ram a troop carrier (W) | Battle | absent | high | medium |
+| Duncan's last stand at the testing station (W) | Battle | absent | high | small |
+| Hawat's plot in the arena against Feyd (W) | Event | part: the arena exists | medium | small |
+| Sardaukar raid on a sietch, driven off by those who stayed at home (W) | Battle | absent | high | medium |
+| War between Ginaz and Moritani, before the landing (W) | War | absent | medium | medium |
+| Fenring governs Caladan after the Atreides leave (W) | Event, place | absent | medium | small |
 | Southern sietches | Place | absent | medium | medium |
 | Two moons, filmbooks, baliset, fremkit | Details | absent or part | low | small each |
 
@@ -91,6 +105,8 @@ Source: [Dune Messiah](https://en.wikipedia.org/wiki/Dune_Messiah).
 | Hayt, the ghola who may turn on Paul; Bijaz | Characters | planned, Bijaz absent | high | medium |
 | Edric, a Navigator who hides plotters from prescience | Character | part: a Navigator exists | medium | small |
 | Farok and other tired veterans of the Jihad | Characters | absent | medium | small |
+| Ix refuses a tax and is starved by a Guild blockade until it yields (W) | Event, economy | absent | high for builders | medium |
+| Treaty of Tupile (W) | Event, place | absent | medium | small |
 | Blind Paul leaves for the desert | Event | absent | high, as an ending | small |
 
 ### 3.3 Children of Dune
@@ -124,7 +140,9 @@ Sources: [God Emperor of Dune](https://en.wikipedia.org/wiki/God_Emperor_of_Dune
 | Onn, attack by many Face Dancers with Duncan's face | Battle | absent | high | medium |
 | Bridge near Tuono | Final event | absent | high | medium |
 | Ixians and Hwi Noree, a device that hides from prescience | Faction, technology | absent | high for builders | medium |
-| Museum Fremen | Faction | absent | medium | small |
+| Earlier Duncans who served, then tried to kill Leto (W) | Characters | absent | high, one story each | medium |
+| Hidden Mentat school closed on Wallach IX (W) | Event | absent, the world exists | high | small |
+| Museum Fremen (W) | Faction | absent | medium | small |
 | Hidden spice hoard | Place, treasure | planned | high for explorers | small |
 
 ### 3.5 Heretics of Dune
@@ -142,6 +160,9 @@ Sources: [Heretics of Dune](https://en.wikipedia.org/wiki/Heretics_of_Dune), [Ar
 | Spice made in tanks | Technology | planned | high for builders | small |
 | No-ship | Machine | absent | high for builders | medium |
 | Destruction of Rakis, one worm saved | Battle | planned, corrected | high | large |
+| Famine Times: machines replace Navigators, cheap no-ships, people leave (W) | Event, economy | absent | high for builders and traders | medium |
+| Attack on the Keep of Gammu (W) | Battle | absent | high | medium |
+| Tleilax burned from orbit; its masters blow up what they value (W) | Event | absent | high | medium |
 | Priests of Rakis, Tleilaxu Master Waff | Factions | absent | medium | small |
 
 ### 3.6 Chapterhouse: Dune
@@ -152,9 +173,11 @@ Source: [Chapterhouse: Dune](https://en.wikipedia.org/wiki/Chapterhouse:_Dune).
 | --- | --- | --- | --- | --- |
 | A green world turned into desert | World change | planned: `dune_green.js` reversed, on Wallach IX | high | medium |
 | Battle of Gammu, then Junction | Battles | absent by name | high | medium |
+| Junction, a Guild world: landing fields, Heighliner docks, the only school of Navigators (W) | Place | absent | high | medium |
+| Fall of Wallach IX (W) | Battle | absent, the world exists | high | medium |
 | The trap: a weapon that kills without a wound | Event | absent | high, a good twist | small |
 | Murbella joins both orders | Event | planned | high | small |
-| Lampadas lost | Event | absent | low, told only | small |
+| Lampadas lost, Lucilla with it (W) | Event | absent | medium, as a rescue | small |
 | Scytale and his hidden cells | Character | absent | medium | small |
 | Escape of the no-ship with worms | Event | absent | high, opens the endless game | medium |
 | Futars, half man half beast, made to hunt Matres | Creature | absent | medium | medium |
@@ -258,6 +281,37 @@ A House of era 1 cannot simply exist 5,000 years later. From era 4 on, players l
 | Smugglers | Keep the routes under any master | Carry the plotters or sell them | Water and seed, both forbidden | Break the quota with Ix | Run the no-ships |
 | Bene Gesserit | Prepare the legend | Save the bloodline | Recognise Alia's fall | Know what Leto wants | Merge the orders, or refuse |
 
+### Forty shared operations
+
+They fill the gap to the floor (section 9). Hours are **quick-group hours** for four players (E). Each operation has its own aim, and none is a second visit to the same fight.
+
+| Set | When | Operations | Books | Hours | Cost |
+| --- | --- | --- | --- | --- | --- |
+| D1 Around the first novel | Era 1 | **Eight.** Raid the hidden spice store of Giedi Prime. Bring Hawat's wounded out of the cave. Hold the testing station while the thopter is made ready. Restart the stations of Kynes. Turn Hawat's arena plot for or against Feyd. Defend a sietch with those who cannot march. Fight for Ginaz against Moritani, as a memory. Help Caladan under Fenring | FH (W); the Caladan plot is ours | 12 | medium |
+| D2 The Jihad | Era 2 | **Seven campaigns, each with another aim.** A landing from the sea. A siege won by water. Run or enforce the blockade of Ix. Find Tupile, then treat with it. Stop Shaddam's last officers on Salusa. Protect a conquered city from our own soldiers. Bring the legions home | FH frame (W for Ix and Tupile); the rest is ours | 14 | medium |
+| D3 Between the ages | Before eras 4 and 5 | **Four lives of Duncan**: close the Mentat school or let it flee; a plot with an Ixian lasgun; a bomb he regrets; a family in a village. **Four of the Famine Times**: the last cargo of spice; a city without trade; the first machine that steers a ship; a colony that leaves | FH (W for the frame) | 14 | medium |
+| D4 The war of the Matres | Eras 5 and 6 | **Six.** The fall of Wallach IX. The Keep of Gammu. Leave Tleilax before it burns. Save the records of Lampadas. Bring the Navigators' pupils out of Junction. Shelter the hidden community of the Rabbi | FH places (W); the rescues are ours | 12 | medium |
+| D5 The long road | After the Water of Life | **Five memories of the Zensunni**, the ancestors of the Fremen, from world to world until Arrakis: flight, slavery, crossing, thirst, first sietch | FH: descent from the Zensunni Wanderers and end of the migration on Arrakis (W); the stages (u) | 8 | medium |
+| D6 Plots of the great | One per era | **Six written intrigues**, each with two solutions: a marriage, a false heir, a stolen seal, a vote bought, a hostage, a truce with an enemy | ours | 8 | small |
+| | **Total: 40 operations** | | | **68** | |
+
+D5 is the FH answer to C3: a group that refuses the BH/KJA books still has memories to live.
+
+### One great work per era, for each profile
+
+Six per profile, about 14 quick hours in all (E). Each is used in the last battle of its era, so nobody works for a trophy.
+
+| Era | Builder | Explorer and trader | Fighter | Colony builder |
+| --- | --- | --- | --- | --- |
+| 1 | Hidden refinery that a worm cannot hear | Map of the south, on worm back | Train a Fremen troop for one task | A sietch that lives a season alone |
+| 2 | Workshop for lost eyes | Pilgrim route between two worlds | Guard that finds false faces | Quarter for the veterans |
+| 3 | Water network that survives a cut | The road to Jacurutu | School of worm riders in war | A town on the edge of the green |
+| 4 | Room that hides from prescience | Black market under quota | A cell of rebels, or a guard of Leto | A village under one law |
+| 5 | Spice tanks | Catalogue of Leto's stores | Answer to the speed of the Matres | Refuge for a whole people |
+| 6 | The no-ship | Chart of the first course | Joint troop of both orders | A desert made to order, and its settlers |
+
+Some of these take up lines already named for a profile in section 9.1 (no-ship, tank spice, Ixian lines). The 14 hours are for the work itself, on top of learning the system; the overlap must be checked when the first one is timed.
+
 ## 7. The endless game: the Scattering
 
 FH says that people left in great numbers for unknown space and that some came back changed. It does not say where they went. We are free there without breaking the books.
@@ -300,13 +354,11 @@ FH says that people left in great numbers for unknown space and that some came b
 
 ## 9. How long, for each profile
 
-For **a group of four, one full pass, at the table**. "Builder" means an evening seen by the player who mostly builds. The four profiles play the same evenings: the hours do not add up between them.
+**The owner's rule: 200 hours is a minimum, the maximum does not matter.** So the count that decides is the one of a quick group.
 
-- **Unique**: seen once. Quests, chapters, final battles, first builds.
-- **Renewing**: House war, factory orders, expeditions, contracts and rare plans, inside the six eras.
-- **Endless**: fresh hours after the last era.
+### 9.1 The ordinary count, before the additions
 
-All (E). The first two columns split the 80 to 95 hours of LIVING_STORY; the split is ours.
+For **a group of four, one full pass, at the table**. The four profiles play the same evenings: the hours do not add up between them. **Unique** is seen once. **Renewing** is House war, orders, expeditions and contracts inside the six eras. **Endless** is fresh hours after the last era. "For this profile" means no-ship, tank spice and Ixian lines for the builder; records, hoards and routes for the explorer; champions and era bosses for the fighter; one new use of the colony per era. All (E). The first two columns split the 80 to 95 hours of LIVING_STORY; the split is ours.
 
 | Profile | Planned: unique | Planned: renewing | New: chapters | New: for this profile | New: renewing | **Unique** | **Renewing** | **Total** | Endless |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -315,29 +367,62 @@ All (E). The first two columns split the 80 to 95 hours of LIVING_STORY; the spl
 | Fighter | 61 | 19 | 62 | 12 | 46 | **135** | **65** | **200** | 40-60 |
 | Colony | 80 | 15 | 62 | 10 | 35 | **152** | **50** | **202** | 30-40 |
 
-"For this profile" means: no-ship, tank spice and Ixian lines for the builder; records, hoards and routes for the explorer; champions and era bosses for the fighter; one new use of the colony per era for the colony builder.
+### 9.2 The quick group
 
-**What these figures are worth.** The renewing hours were chosen to reach 200: about ten hours per era. They are a budget to deserve, not a forecast. Real play could give 130 to 240. A group that only follows the story could finish in about 120. A player alone should count about a quarter more.
+Hypotheses, all to be replaced by a watch:
 
-### What we must build to get there
+- Unique hours are played in **70 %** of the ordinary time: they share the tasks and do not get lost.
+- Only **half** of the renewing hours count: they stop when an order teaches nothing new.
+- The four BH/KJA memories (C3, 13 hours) count for **zero**, because they are optional.
+- Today: the low end of the present estimate, times 70 %.
 
-| After | Average of the profiles, four players (E) | Work |
-| --- | --- | --- |
-| Batches 0 to 3: front, great battle, leaders | 35-50 | as planned |
-| Batches 4 to 6: plus eras 1 and 2 | 50-65 | as planned |
-| C1, C2, C4, first new cycle | 75-90 | 2 medium, 2 small |
-| Era 3, C5, two memories (Salusa, Selim) | 110-125 | 4 medium, 1 cymek model |
-| Era 4, C6, the Far Worlds | 140-155 | 2 large, 1 world, 2 outfits, Leto's model |
-| Era 5, C7 | 165-180 | 1 large, 1 medium, 2 outfits |
-| Era 6, C8, C9 | 190-205 | 1 large, 2 medium |
-| Last two memories (Grumman, Ix) | 200-215 | 2 medium |
-| Scattering lists | endless | 1 large, then small additions |
+| Quick group of four, hours (E) | Builder | Explorer | Fighter | Colony |
+| --- | --- | --- | --- | --- |
+| Today | 14 | 18 | 14 | 25 |
+| After era 3, nine chapters only | about 70 | about 70 | about 70 | about 70 |
+| After era 6, nine chapters only | 118 | 120 | 118 | 122 |
+| **Missing to 200** | **82** | **80** | **82** | **78** |
+| Added: forty shared operations | 68 | 68 | 68 | 68 |
+| Added: six great works | 14 | 14 | 14 | 14 |
+| **After era 6, with the additions** | **200** | **202** | **200** | **204** |
 
-**Our advice.** Up to 110-125 hours, the work mostly reuses what exists. Past that, each step of 25 to 30 hours asks for models, voices and at least one large system. Stop after era 3, play, measure, then decide. The game must have a real ending after each era, so that stopping is never a failure.
+After era 3 the additions give about 45 hours (D1, D2, D5, half of D6 and of the great works), so the quick group stands near **115**. The figures after era 3 are an average of the profiles.
+
+### 9.3 What this floor is worth
+
+- **There is no margin.** At 60 % instead of 70 %, the same content gives about 175. The optional memories add about 9 hours for those who play them. Do not promise 200 before the measure after era 3.
+- **A floor only holds for what is required.** The operations and the great works of an era must be needed for its last battle. Those who only want the story will still find the shortest way.
+- **An ordinary group will take more than 300 hours** (E): the 200 of 9.1, plus about 115 for the additions at normal pace.
+- **What never counts**: waiting, larger quantities, a fight repeated with more health, a journey made longer.
+- **Correction rule.** After each era, the time of the quickest profile is measured. If it is under the target, new operations are written for the next era. Quantities do not move.
+
+| Measured at the end of | Target of the quick group (E) |
+| --- | --- |
+| Era 1 | 45 |
+| Era 2 | 80 |
+| Era 3 | 115 |
+| Era 4 | 145 |
+| Era 5 | 172 |
+| Era 6 | 200 |
+
+### 9.4 What we must build to get there
+
+| Step | Work |
+| --- | --- |
+| Batches 0 to 6: front, great battle, leaders, eras 1 and 2 | as planned |
+| C1, C2, C4, first new cycle, D1, D2 | 2 medium and 2 small, 15 operations |
+| Era 3, C5, D5, two optional memories (Salusa, Selim) | 4 medium, 1 cymek model, 5 operations |
+| D3 first half, era 4, C6, the Far Worlds | 2 large, 1 world, 2 outfits, Leto's model, 4 operations |
+| D3 second half, era 5, C7, D4 first half | 1 large, 1 medium, 2 outfits, 7 operations |
+| Era 6, C8, C9, D4 second half | 1 large, 2 medium, 3 operations |
+| D6 and the great works | 6 intrigues and 24 works, spread over the eras |
+| Two optional memories (Grumman, Ix), Scattering lists | 2 medium, 1 large, then small additions |
+
+**Frankly.** The additions are the largest part of the plan: 40 operations and 24 works. They are affordable only if operations are **data** on shared systems (front, memory, escort, siege, trade), not forty scripts. Build that frame with the first three operations of D1, and time them, before writing the others. Eras 4 to 6 also need models, voices and at least one large system each. The game must have a real ending after each era.
 
 ## 10. Three hours a week
 
-At three hours a week, 200 hours are about 67 weeks, or fifteen months. An era lasts around eleven evenings. That works only if each evening has an end.
+At three hours a week, the 200 hours of a quick group are about 67 weeks, or fifteen months. An ordinary group should count two years. An era lasts eleven to eighteen evenings. That works only if each evening has an end.
 
 1. **The card of the evening.** At login: where the story stands, and three proposals, each with a length: one of about 30 minutes, one of 90, one that prepares the next milestone. The group picks one.
 2. **One evening, one result.** Every step of a chapter fits in 60 to 90 minutes and ends with something visible: a post taken, a plan found, a page in the chronicle.
@@ -375,7 +460,7 @@ What the player should see at once:
 - **Another map**: if the desert was kept last time, green it now. Worms, water and spice prices follow.
 - **Another end**: the throne, Alia, Leto, Rakis and the two orders each have two outcomes. The chronicle keeps both games side by side.
 
-The rest, about 100 hours of shared story, will be known. Say so to the players, and let a second game skip it by a vote.
+The rest of the shared story will be known. Say so to the players, and let a second game skip it by a vote.
 
 ## 13. Proposed order
 
@@ -385,21 +470,23 @@ Batches 0 to 6 of LIVING_STORY keep their place and content.
 | --- | --- | --- |
 | Batch 1, 2 | Front, great battle | **Not moved** |
 | Batch 3 to 6 | Leaders, convoys, plans, eras 1 and 2 | Not moved |
-| 6b | C1, C2, C4, new cycle, card of the evening | Cheap, FH only, and it opens the endless game early |
-| 7a | Era 3 with C5; memories of Salusa and Selim | Salusa, tigers, worms and green land exist |
-| | **Stop, play, measure** | Decide on the rest with real hours |
-| 7b | Era 4 with C6, the Far Worlds | Opens the shared world used by all that follows |
-| 7c | Era 5 with C7 | Giedi Prime becomes Gammu |
-| 7d | Era 6 with C8, C9; memories of Grumman and Ix | Needs the great battle in its best form |
+| 6b | C1, C2, C4, new cycle, card of the evening; then D1 and D2 | FH, mostly existing systems, and it opens the endless game early |
+| 7a | Era 3 with C5; D5; memories of Salusa and Selim | Salusa, tigers, worms and green land exist |
+| | **Play and measure the quick group** | Corrects the number of operations in the next eras. Eras 4 to 6 are built in any case |
+| 7b | First half of D3, era 4 with C6, the Far Worlds | Opens the shared world used by all that follows |
+| 7c | Second half of D3, era 5 with C7, first half of D4 | Giedi Prime becomes Gammu |
+| 7d | Era 6 with C8, C9, second half of D4; memories of Grumman and Ix | Needs the great battle in its best form |
 | 8 | Scattering | Needs the Far Worlds |
+
+Each era also brings its intrigue (D6) and its great works.
 
 If the owner wants one BH/KJA chapter early, take the liberation of Ix: it is the strongest for Create.
 
 ## 14. Not verified
 
-- Every hour on this page.
-- Details marked (u), and small events missing from the short pages we could read.
-- The name Enfeil in *Dune Messiah*, a ban on House armies under Leto II, and the wolves of Leto's forest.
-- Exact years: end of Leto's reign, gap between the last two FH novels.
+- Every hour on this page, and above all the 70 % and the half of section 9.2.
+- Not found in the wiki export: the Harkonnen sabotage left for the Duke, the name Enfeil, a ban on House armies under Leto II, the part of the wolves in Siona's story, the stages of the Zensunni migration (D5), and the Rabbi's community beyond the name.
+- Eras 4 to 6 and the BH/KJA books: the export has only passing mentions, so most of it still rests on short pages.
+- Exact years: the wiki contradicts itself (section 2).
 - The end of *Navigators of Dune* and the plot of *The Duke of Caladan*: the pages have too little detail.
-- In code: borrowed equipment that never touches the player's own, saving a battle between phases, and the cost of the Far Worlds on a small server.
+- In code: borrowed equipment that never touches the player's own, saving a battle between phases, operations written as data, and the cost of the Far Worlds on a small server.
