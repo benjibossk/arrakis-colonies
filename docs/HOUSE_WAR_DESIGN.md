@@ -28,6 +28,18 @@ One turn every 20 minutes of play. The clock stops when nobody is online: no lan
 When a player has finished the story of the House and its gauge reaches 60, the last act opens (`dune_acts.js`). Winning it
 reaches the aim at once. A House that plays no last act still wins at 100, by its orders.
 
+## Three sisters hold a court
+
+- A House with three sisters that reaches its aim (by the war, its last act or its great battle) wins for the
+  Sisterhood: the Bene Gesserit rule, the chat says which House reached its aim and why the victory is theirs.
+  One sister stays at that court, its gauge falls back to 40. The Sisterhood can still win by its own gauge.
+- From two sisters on, the players of the House are warned (login, every dawn, `/dune_war`) and their order of the
+  day is to send one away: the 16 solari the Sisterhood pays to place one, against the 24 of any order.
+- No sister is placed with a House that has three; a Sisterhood order naming it is moved to another court, unpaid.
+- Balance, 1000 simulated wars of 500 days with nobody playing (before > after): first triumph by the Sisterhood
+  8 % > 9 % (11 % with the leaders), all its triumphs 24 % > 13 %. To get there: a sister placed 20 % of the days
+  (22 % before), 10 % more chance of unmasking when three share a court, pace 0.76 (0.53 before).
+
 ## A triumph does not end the game
 At 100 the House dominates: titles, a reward for the players who served it (kept for those who were away). Its gauge falls
 back to 40, the others lose 15, and for 10 days every House may attack the winner. Then the war goes on.

@@ -22,7 +22,7 @@ const WAR_HOUSES = {
   corrino:       { pace: 1.17, levy: 4.4, nerve: 0.45, foes: ['atreides', 'fremen', 'smugglers'] },
   fremen:        { pace: 1.74, levy: 3.0, nerve: 0.4, foes: ['harkonnen', 'corrino'] },
   smugglers:     { pace: 1.34, levy: 2.6, nerve: 0.25, foes: ['harkonnen', 'corrino'] },
-  bene_gesserit: { pace: 0.53, levy: 0, nerve: 0, foes: [] }
+  bene_gesserit: { pace: 0.76, levy: 0, nerve: 0, foes: [] }
 }
 const WAR_KEYS = Object.keys(WAR_HOUSES)
 const WAR_CAP = 40            // troops kept in reserve at most
@@ -30,6 +30,10 @@ const WAR_AFTER = 40          // gauge of a House the day after its triumph
 const WAR_SHAKEN = 15         // what the other Houses lose that day
 const WAR_KEEP = 2            // days during which a land just taken is left alone, the day of the conquest included
 const WAR_ANGER = 10          // days during which everybody turns against the winner
+const WAR_SISTERS = 3         // sisters that hold a House: its victory is the Sisterhood's, and no more can be sent
+const WAR_SISTERS_WARN = 2    // from this many on, the players of the House are warned and ordered to send one away
+const WAR_SISTER_ODDS = 0.2   // chance a day that the Sisterhood places a sister
+const WAR_SISTER_CAUGHT = 0.1 // added to the chance of unmasking when a House has three of them
 
 function warNew() {
   const st = { day: 0, own: {}, men: {}, pool: {}, aim: {}, agents: {}, ruler: '', anger: 0, news: [] }
@@ -133,9 +137,10 @@ function warBattle(st, h, l, rnd) {
 // The Sisterhood: place a sister, or whisper against the House that leads
 function warSisters(st, rnd) {
   const others = WAR_KEYS.filter(h => h != 'bene_gesserit')
-  const host = rnd() < 0.22 ? warPick(others.filter(k => st.agents[k] < 3), rnd) : ''
+  const host = rnd() < WAR_SISTER_ODDS ? warPick(others.filter(k => st.agents[k] < WAR_SISTERS), rnd) : ''
   if (host) { st.agents[host]++; if (rnd() < 0.5) st.news.push(['rumour', host]) }
-  others.forEach(h => { if (st.agents[h] > 0 && rnd() < 0.03) { st.agents[h]--; st.news.push(['unmasked', h]) } })
+  // three sisters at one court do not stay hidden as easily
+  others.forEach(h => { if (st.agents[h] > 0 && rnd() < 0.03 + (st.agents[h] >= WAR_SISTERS ? WAR_SISTER_CAUGHT : 0)) { st.agents[h]--; st.news.push(['unmasked', h]) } })
   const lead = others.slice().sort((a, b) => st.aim[b] - st.aim[a])[0]
   if (st.aim[lead] > 55 && st.agents[lead] > 0 && rnd() < 0.12) { warAim(st, lead, -5); st.news.push(['ruse', lead]) }
 }
@@ -185,12 +190,21 @@ function warForecast(st) {
 
 const warWinner = st => WAR_KEYS.find(h => st.aim[h] >= 100) || ''
 
-// A House reaches its aim: it rules for a time, everybody turns against it, and the war goes on
+// Three sisters hold the court of House h
+const warHeld = (st, h) => h != 'bene_gesserit' && st.agents[h] >= WAR_SISTERS
+// The courts that can still receive a sister
+const warCourts = st => WAR_KEYS.filter(k => k != 'bene_gesserit' && st.agents[k] < WAR_SISTERS)
+
+// A House reaches its aim: it rules for a time, everybody turns against it, and the war goes on.
+// A House held by the sisters wins for the Sisterhood. Returns the House that rules
 function warTriumph(st, h) {
+  const held = warHeld(st, h) ? h : ''
+  if (held) { st.agents[held] = 1; h = 'bene_gesserit' } // the sisters show themselves, one stays
   st.ruler = h
   st.anger = WAR_ANGER
-  WAR_KEYS.forEach(k => { if (k == h) st.aim[k] = WAR_AFTER; else warAim(st, k, -WAR_SHAKEN) })
+  WAR_KEYS.forEach(k => { if (k == h || k == held) st.aim[k] = WAR_AFTER; else warAim(st, k, -WAR_SHAKEN) })
   if (typeof leadTriumph == 'function') leadTriumph(st, h)
+  return h
 }
 
 // Which House raids a colony of House m tonight: its foes, the strongest more often
@@ -217,9 +231,11 @@ const WAR_SUPPLY = {
 }
 function warOrder(st, h, rnd) {
   const roll = rnd()
+  // sisters at the court: the order is to send one away, for the price the Sisterhood pays to place one
+  if (h != 'bene_gesserit' && st.agents[h] >= WAR_SISTERS_WARN) return { kind: 'unveil', foe: '', n: WAR_BRIBE, item: 'dune:solari' }
   // orders never ask to strike a House under truce
   const foes = typeof leadTruce == 'function' ? WAR_HOUSES[h].foes.filter(k => !leadTruce(st, h, k)) : WAR_HOUSES[h].foes
-  if (h == 'bene_gesserit' && roll < 0.5) return { kind: 'sister', foe: warPick(WAR_KEYS.filter(k => k != h), rnd), n: WAR_BRIBE, item: 'dune:solari' }
+  if (h == 'bene_gesserit' && roll < 0.5 && warCourts(st).length > 0) return { kind: 'sister', foe: warPick(warCourts(st), rnd), n: WAR_BRIBE, item: 'dune:solari' }
   // part of the strikes against Harkonnen go for the Baron's hidden store on Giedi Prime instead
   if (roll >= 0.35 && roll < 0.5 && foes.indexOf('harkonnen') >= 0) return { kind: 'burn', foe: 'harkonnen', n: 1, item: '' }
   if (h != 'bene_gesserit' && roll < 0.5) return { kind: 'strike', foe: warPick(foes, rnd), n: WAR_KILLS, item: '' }
@@ -232,7 +248,8 @@ function warObey(st, h, o, online) {
   warAim(st, h, warShare(online))
   st.pool[h] = Math.min(WAR_CAP, st.pool[h] + 2)
   if (o.kind == 'burn') st.pool[o.foe] = Math.max(0, st.pool[o.foe] - 6)   // that spice will pay no soldier
-  if (o.kind == 'sister') st.agents[o.foe] = Math.min(3, st.agents[o.foe] + 1)
+  if (o.kind == 'sister') st.agents[o.foe] = Math.min(WAR_SISTERS, st.agents[o.foe] + 1)
+  if (o.kind == 'unveil') st.agents[h] = Math.max(0, st.agents[h] - 1)
 }
 // The order sold to another House
 function warLeak(st, h, to, online) {

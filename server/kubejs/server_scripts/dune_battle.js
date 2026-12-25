@@ -918,7 +918,8 @@ function battleOver(s) {
     delete data.due[h]
     st.gate = (st.gate || []).filter(k => k != h)
     // the last act was waiting: the triumph is given now and uses up the victory. Otherwise the gauge is free
-    if (due) warTriumph(st, h)
+    let crowned = ''
+    if (due) crowned = warTriumph(st, h)
     else {
       data.won[h] = st.day
       data.crowned[h] = s.persistentData.getInt('dune_war_won_' + h)
@@ -926,7 +927,7 @@ function battleOver(s) {
     }
     warPut(s, st)
     battleKeep(s, data)
-    if (due) warCrown(s, st, h)
+    if (due) warCrown(s, st, crowned, h)
     joueurs(s).filter(p => run.ids.indexOf(frontId(p)) >= 0).forEach(p => p.give(Item.of('dune:solari', 32)))
     // dune_eras.js counts the great battle of the place it was fought: this one is for Arrakeen
     if (typeof eraDeed === 'function') eraDeed(s, (battleSite(s) || {}).place == 'enfeil' ? 'battle_enfeil' : 'battle_arrakeen')

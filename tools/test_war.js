@@ -16,7 +16,7 @@ const run = (seed, helped, every, whole) => {
     Object.values(st.own).forEach(h => held[h] = (held[h] || 0) + 1)
     W.WAR_KEYS.forEach(h => assert(st.aim[h] >= 0 && st.aim[h] <= 100 && st.pool[h] >= 0 && !Number.isNaN(st.pool[h])))
     Object.values(st.men).forEach(m => assert(m > 0))
-    if (w) { W.warTriumph(st, w); assert(W.warWinner(st) == ''); if (!first.h) { first.h = w; first.day = d + 1 } if (!whole) break }
+    if (w) { const by = W.warTriumph(st, w); assert(W.warWinner(st) == ''); if (!first.h) { first.h = by; first.day = d + 1 } if (!whole) break }
   }
   return { first, taken, held, st }
 }

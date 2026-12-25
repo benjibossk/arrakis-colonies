@@ -37,21 +37,23 @@ function warDawn(s) {
   const winner = warTurn(st, warSeeded(st.seed))
   st.seed = warNewSeed()
   warOrders(st)
-  if (winner) warTriumph(st, winner)
+  const crowned = winner ? warTriumph(st, winner) : ''
   warPut(s, st)
   warNews(s, st)
   leadDawn(s, st)
   if (warMarket(st).state != was) warMarketLines(st).forEach(line => s.tell(line))
-  if (winner) warCrown(s, st, winner)
+  if (winner) warCrown(s, st, crowned, winner)
   frontDawn(s, st, front)
   if (typeof outpostDawn == 'function') outpostDawn(s, st) // dune_outpost.js
   s.players.forEach(p => warShowOrder(s, p, st))
 }
-function warCrown(s, st, h) {
+// h rules; reached = the House whose goal was reached, another one when the sisters held it
+function warCrown(s, st, h, reached) {
   jihadStart(s, st.day, h) // dune_jihad.js
   s.persistentData.putInt('dune_war_won_' + h, Math.max(1, st.day)) // 0 means not won
   s.runCommandSilent(`title @a title ${TJ('house.' + h, WAR_TONES[h])}`)
   s.runCommandSilent(`title @a subtitle ${TJ('war.crown.sub', 'white')}`)
+  if (reached && reached != h) s.tell(TR('war.crown.sisters', warHouse(reached)).color(WAR_TONES[h]))
   s.tell(TR('war.crown.' + h).color(WAR_TONES[h]))
   s.tell(TR('war.crown.after', WAR_ANGER).color('gray'))
   s.players.forEach(p => warHonour(s, p))
@@ -94,6 +96,8 @@ function warShowOrder(s, p, st) {
   const h = getFaction(p)
   if (!h || !st.orders[h]) return
   const o = st.orders[h], state = warToday(p, st)
+  if (h != 'bene_gesserit' && st.agents[h] >= WAR_SISTERS_WARN)
+    p.tell(TR(warHeld(st, h) ? 'war.sisters.held' : 'war.sisters.warn').color('light_purple'))
   dvTellraw(s, p, [Object.assign(TO('war.order.title', warHouseO(h)), { color: 'gold' }), ' ', Object.assign(warOrderText(o), { color: 'white' })])
   if (state != '') { p.tell(TR('war.state.' + state).color('gray')); return }
   const row = o.kind == 'burn' ? [burnHint(p)] // dune_war_burn.js
@@ -114,12 +118,23 @@ function warDone(s, p, st, h) {
   addRep(p, 2, 'war_order', h)
   storyOrder(s, p, h)
   p.tell(TR('war.done', warHouse(h), share).color('green'))
+  if (st.orders[h].kind == 'unveil') p.tell(TR('war.sisters.sent', st.agents[h]).color('light_purple'))
 }
 function warDeliver(s, p) {
   const h = getFaction(p), st = warGet(s)
   if (!h) { p.tell(TR('war.houseless').color('gray')); return }
   const o = st.orders[h]
   if (warToday(p, st) != '' || o.kind == 'strike' || o.kind == 'burn') { warShowOrder(s, p, st); return }
+  // nobody sends a sister to a court that already has three: another court is named, nothing is paid
+  if (o.kind == 'sister' && warHeld(st, o.foe)) {
+    let courts = warCourts(st)
+    p.tell(TR('war.sisters.full', warHouse(o.foe)).color('red'))
+    if (courts.length == 0) return
+    o.foe = warPick(courts, Math.random)
+    warPut(s, st)
+    warShowOrder(s, p, st)
+    return
+  }
   if (dvCount(p, o.item) < o.n) { p.tell(TR('war.short', dvCount(p, o.item), o.n).color('red')); return }
   dvTake(p, o.item, o.n)
   warDone(s, p, st, h)
