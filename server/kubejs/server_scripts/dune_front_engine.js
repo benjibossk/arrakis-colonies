@@ -87,12 +87,19 @@ function frontHouse(st) {
   let leader = WAR_KEYS.filter(h => h != 'bene_gesserit').sort((a, b) => warLandsOf(st, b).length - warLandsOf(st, a).length)[0]
   return warFoes(st, leader).filter(h => h != 'bene_gesserit')[0] || ''
 }
-// The richest land of a foe, a little by chance; never its last one, nor the land of the previous operation
+// A land House may attack: held by a foe, never its last one, nor the land of the previous operation, nor the land of
+// a House that a teammate of the attackers serves (st.leadFriends, set by dune_leaders.js)
+function frontFair(st, house, l) {
+  let owner = st.own[l], friends = (st.leadFriends || {})[house] || []
+  return warFoes(st, house).indexOf(owner) >= 0 && owner != 'bene_gesserit' && owner != house && l != st.frontLast &&
+    warLandsOf(st, owner).length >= 2 && friends.indexOf(owner) < 0
+}
+// The richest of them, a little by chance
 function frontLand(st, house, rnd) {
-  let foes = warFoes(st, house), best = '', score = 0
+  let best = '', score = 0
   Object.keys(WAR_LANDS).forEach(l => {
+    if (!frontFair(st, house, l)) return
     let owner = st.own[l]
-    if (foes.indexOf(owner) < 0 || owner == 'bene_gesserit' || owner == house || l == st.frontLast || warLandsOf(st, owner).length < 2) return
     let s = (WAR_LANDS[l].spice + st.aim[owner] / 20) * (0.7 + 0.6 * rnd())
     if (s > score) { score = s; best = l }
   })
@@ -112,9 +119,12 @@ function frontStart(st, house, land, n, diff) {
 function frontOpen(st, rnd) {
   if (st.front && st.front.state == 'open' && st.day >= st.front.until) frontClose(st, 'late')
   if (frontLive(st) || st.frontOff || st.day < (st.frontNext || 0)) return
-  let house = frontHouse(st)
+  // with leaders, an operation is the offensive announced the day before (dune_leaders_engine.js)
+  let led = typeof leadOn == 'function' && leadOn(st), go = led ? st.lead.go : null
+  if (led && !go) return
+  let house = go ? go.h : frontHouse(st)
   if (!house) return
-  let land = frontLand(st, house, rnd)
+  let land = go && frontFair(st, house, go.land) ? go.land : frontLand(st, house, rnd)
   if (land) frontStart(st, house, land, st.frontN || 1, st.frontD || 'standard')
 }
 // result: won, lost, late, off. The war changes here; the solari are frontPay.
