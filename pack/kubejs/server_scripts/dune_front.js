@@ -211,7 +211,7 @@ function frontGroupLine(s, p, q) {
   const name = TO('front.group', String(q.id), String(q.men.length))
   name.color = 'white'
   const row = [name, ' ']
-  const cart = typeof convoyMem != 'undefined' && convoyMem.cart ? ['escort'] : []
+  const cart = typeof convoyCarts == 'function' && convoyCarts().length ? ['escort'] : []
   Array.from(['follow', 'hold', 'attack'].concat(cart)).forEach(o => row.push(dvButton('front.order.' + o, 'aqua', `/dune_front order ${q.id} ${o}`), ' '))
   dvTellraw(s, p, row)
 }

@@ -10,7 +10,8 @@ const CONVOY_SQUADS = 2                    // squads of escort
 const CONVOY_COVER = 100                   // seconds of plunder by one raider before the cart is lost
 const CONVOY_PLUNDER = 4                   // no more raiders than this on the cart
 const CONVOY_FIGHT = 240                   // the raiders give up after this
-const CONVOY_DAYS = 2                      // war days before a forgotten convoy goes home
+const CONVOY_DAYS = 2                      // war days before a convoy left on the road goes home, or is lost in a fight
+const CONVOY_LOAD = 600                    // seconds a cart waits for its goods
 const CONVOY_FULL = 160                    // goods from which the enemy sends everybody
 
 // state: load, road, fight. load: { player: { goods: count } }. squads: [{ owner, kind, men }]

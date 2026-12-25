@@ -3,7 +3,7 @@
 const assert = require('assert')
 const { makeWorld, boot, player, seconds, kill, tagged, restart } = require('./fake_game.js')
 const FILES = ['dune_convoy_engine.js', 'dune_war_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js', 'dune_outpost_engine.js', 'dune_outpost.js']
-const NAMES = ['convoyMem', 'convoyGet', 'convoyFill', 'convoyHire', 'convoyLeave', 'convoyCancel', 'convoyCard', 'convoyTest', 'frontForceOpen', 'frontTest', 'frontCommandGroup', 'frontCard', 'frontSite',
+const NAMES = ['convoyMem', 'convoyCarts', 'convoyList', 'convoyGet', 'convoyFill', 'convoyHire', 'convoyLeave', 'convoyCancel', 'convoyCard', 'convoyTest', 'frontForceOpen', 'frontTest', 'frontCommandGroup', 'frontCard', 'frontSite',
   'frontEnd', 'warGet', 'warPut', 'fieldMem', 'FRONT_SQUADS', 'FRONT_FOES', 'FRONT_CHIEFS', 'FRONT_NEEDS']
 const BREAD = 'minecraft:bread', SHEET = 'create:iron_sheet', ORDER = 'dune:muster_atreides'
 const field = w => tagged(w, 'dune_field').length
@@ -26,7 +26,7 @@ const load = (w, api, extra) => {
   Object.assign(p.items, { [BREAD]: 100, [SHEET]: 100, [ORDER]: 2 }, extra)
   api.g.convoyFill(api.s, p, 'front')
 }
-const follow = (w, api) => { const c = api.g.convoyMem.cart; if (c) w.players.forEach((p, i) => { p.x = c.x + 2 + i; p.z = c.z }) }
+const follow = (w, api) => { const c = api.g.convoyCarts()[0]; if (c) w.players.forEach((p, i) => { p.x = c.x + 2 + i; p.z = c.z }) }
 
 // the types that are refused when their ground comes back cover every soldier
 {
@@ -67,9 +67,9 @@ for (const n of [1, 2, 4, 8]) {
     most = Math.max(most, foes.length)
     if (foes.length) { fights++; kill(w, api, foes[0]); assert(p.tags.has('dune_front_fighter')) }
     assert(field(w) <= 32)
-    return !!api.g.convoyGet(api.s)
+    return !!api.g.convoyGet(api.s, 'atreides')
   })
-  assert(!api.g.convoyGet(api.s) && most > 0 && fights > 1, 'an ambush was fought')
+  assert(!api.g.convoyGet(api.s, 'atreides') && most > 0 && fights > 1, 'an ambush was fought')
   assert(w.said.indexOf('convoy.arrived') >= 0)
   assert.strictEqual(f().have.bread, sent)
   assert.strictEqual(f().squads.reduce((a, q) => a + q.men.length, 0), 6, 'the escort joins the operation')
@@ -95,7 +95,7 @@ for (const n of [1, 2, 4, 8]) {
   tagged(w, 'dune_front_ours').forEach(e => { e.x = p.x - 20 })
   api.g.frontCommandGroup(api.s, p, q.id, 'escort')
   const men = tagged(w, 'dune_front_ours')
-  assert(men.length == 3 && men.every(e => e.order == 'escort' && e.leader == api.g.convoyMem.cart.uuid))
+  assert(men.length == 3 && men.every(e => e.order == 'escort' && e.leader == api.g.convoyCarts()[0].uuid))
   api.g.frontCard(api.s, p)
   assert.deepStrictEqual(w.bad, [])
 }
@@ -107,7 +107,7 @@ for (const n of [1, 2, 4, 8]) {
   seconds(w, api, 2)
   api.g.convoyLeave(api.s, p)
   api.g.convoyTest(api.s, p, 'ambush')
-  seconds(w, api, 230, () => { const c = api.g.convoyMem.cart; if (c) w.players.forEach(q => { q.x = c.x + 25; q.z = c.z }); return !!api.g.convoyGet(api.s) })
+  seconds(w, api, 230, () => { const c = api.g.convoyCarts()[0]; if (c) w.players.forEach(q => { q.x = c.x + 25; q.z = c.z }); return !!api.g.convoyGet(api.s, 'atreides') })
   assert(p.told.indexOf('convoy.lost') >= 0)
   assert.strictEqual(p.items[BREAD], 100 - sent + Math.floor(sent / 2))
   seconds(w, api, 3)
@@ -124,7 +124,7 @@ for (const n of [1, 2, 4, 8]) {
   api.g.convoyTest(api.s, p, 'ambush')
   seconds(w, api, 5, () => follow(w, api))
   assert(tagged(w, 'dune_field_theirs').length > 0)
-  const before = api.g.convoyGet(api.s).raiders
+  const before = api.g.convoyGet(api.s, 'atreides').raiders
   api = restart(w, FILES, NAMES)
   assert.strictEqual(field(w), 0, 'soldiers of before the restart')
   seconds(w, api, 6, () => follow(w, api))
@@ -132,11 +132,11 @@ for (const n of [1, 2, 4, 8]) {
   assert.strictEqual(tagged(w, 'dune_field_cart').length, 1)
   assert.strictEqual(tagged(w, 'dune_field_theirs').length, before)
   // the player walks away: the fight waits
-  const cover = api.g.convoyGet(api.s).cover, x = p.x
+  const cover = api.g.convoyGet(api.s, 'atreides').cover, x = p.x
   p.x += 120
   seconds(w, api, 20)
   assert.strictEqual(field(w), 0)
-  assert(api.g.convoyGet(api.s).cover >= cover - 8)
+  assert(api.g.convoyGet(api.s, 'atreides').cover >= cover - 8)
   p.x = x
   seconds(w, api, 5)
   assert(tagged(w, 'dune_field_ours').length == 3 && tagged(w, 'dune_field_theirs').length == before)
@@ -148,7 +148,7 @@ for (const n of [1, 2, 4, 8]) {
   w.players = [p]
   // lost while its owner is dead: the goods wait
   p.alive = false
-  const had = p.items[BREAD], sent = api.g.convoyGet(api.s).load['id-p0'].bread
+  const had = p.items[BREAD], sent = api.g.convoyGet(api.s, 'atreides').load['id-p0'].bread
   api.g.convoyTest(api.s, p, 'lose')
   seconds(w, api, 12)
   assert.strictEqual(p.items[BREAD], had)
@@ -160,13 +160,15 @@ for (const n of [1, 2, 4, 8]) {
   assert.deepStrictEqual(w.bad, [])
 }
 // unloaded by its owner, forgotten for two war days, or the operation is over: all comes back
-for (const how of ['cancel', 'forgotten', 'over']) {
+for (const how of ['cancel', 'never sent', 'forgotten', 'over', 'another operation']) {
   const { w, api } = start(1, 51), p = w.players[0]
   load(w, api)
   api.g.convoyHire(api.s, p)
   seconds(w, api, 3)
   if (how == 'cancel') api.g.convoyCancel(api.s, p)
+  if (how == 'never sent') seconds(w, api, 600)
   if (how == 'forgotten') {
+    api.g.convoyLeave(api.s, p)
     p.x += 500
     const st = api.g.warGet(api.s)
     st.day += 2
@@ -181,10 +183,74 @@ for (const how of ['cancel', 'forgotten', 'over']) {
     api.g.frontEnd(api.s, api.g.warGet(api.s), 'off')
     seconds(w, api, 20, () => follow(w, api))
   }
+  if (how == 'another operation') {
+    // the depot of the next operation did not order these goods
+    api.g.convoyLeave(api.s, p)
+    api.g.convoyTest(api.s, p, 'near')
+    const st = api.g.warGet(api.s)
+    st.front.id++
+    api.g.warPut(api.s, st)
+    const site = api.g.frontSite(api.s)
+    p.x = site.x + 10; p.z = site.z
+    seconds(w, api, 20, () => follow(w, api))
+    assert(p.told.indexOf('convoy.too_late') >= 0 && !st.front.have.bread)
+  }
   seconds(w, api, 3)
-  assert(!api.g.convoyGet(api.s), how)
+  assert(!api.g.convoyGet(api.s, 'atreides'), how)
   assert.deepStrictEqual([p.items[BREAD], p.items[SHEET], p.items[ORDER]], [100, 100, 2], how)
   assert.strictEqual(field(w), 0, how)
+  assert.deepStrictEqual(w.bad, [])
+}
+// left in the middle of a fight, the cart is lost: walking away does not save the goods
+{
+  const { w, api } = start(1, 52), p = w.players[0]
+  load(w, api)
+  const sent = 100 - p.items[BREAD]
+  seconds(w, api, 2)
+  api.g.convoyLeave(api.s, p)
+  api.g.convoyTest(api.s, p, 'ambush')
+  seconds(w, api, 3, () => follow(w, api))
+  assert.strictEqual(api.g.convoyGet(api.s, 'atreides').state, 'fight')
+  p.x += 500
+  const st = api.g.warGet(api.s)
+  st.day += 2
+  api.g.warPut(api.s, st)
+  seconds(w, api, 70)
+  assert(!api.g.convoyGet(api.s, 'atreides') && p.told.indexOf('convoy.lost') >= 0)
+  assert.strictEqual(p.items[BREAD], 100 - sent + Math.floor(sent / 2))
+  assert.deepStrictEqual(w.bad, [])
+}
+// every House has its own convoy: none keeps the others waiting, and an enemy alone decides nothing
+{
+  let { w, api, site } = start(2, 53)
+  const [p, q] = w.players
+  q.house = 'corrino'; q.x = site.x; q.z = site.z + 200
+  load(w, api)
+  Object.assign(q.items, { [BREAD]: 40, 'dune:muster_mercenary': 1 })
+  api.g.convoyFill(api.s, q, 'front')
+  api.g.convoyHire(api.s, p); api.g.convoyHire(api.s, q)
+  assert.deepStrictEqual([api.g.convoyList(api.s).length, q.items['dune:muster_mercenary']], [2, 0], q.told.join())
+  api = restart(w, FILES, NAMES)
+  seconds(w, api, 7)
+  assert.deepStrictEqual([api.g.convoyList(api.s).length, api.g.convoyCarts().length, tagged(w, 'dune_field_ours').length], [2, 2, 6])
+  // the soldiers of each stay with their own cart
+  const mine = api.g.convoyGet(api.s, 'atreides'), his = api.g.convoyGet(api.s, 'corrino')
+  assert.deepStrictEqual([mine, his].map(c => tagged(w, 'dfg_convoy' + c.id).length), [3, 3])
+  // the end of one does not touch the other
+  api.g.convoyTest(api.s, q, 'lose')
+  seconds(w, api, 3)
+  assert.deepStrictEqual([api.g.convoyCarts().length, tagged(w, 'dune_field_ours').length], [1, 3])
+  // the enemy stands by the cart of a House that is away, on the road then in the fight
+  api.g.convoyLeave(api.s, p)
+  p.x += 900
+  q.house = 'harkonnen'; q.x = mine.from.x + 3; q.z = mine.from.z
+  seconds(w, api, 10)
+  assert.strictEqual(mine.d, 0)
+  api.g.convoyCard(api.s, q, mine)
+  mine.state = 'fight'; mine.raiders = 4
+  seconds(w, api, 60)
+  assert.strictEqual(mine.cover, 100)
+  assert(!q.tags.has('dune_front_fighter'))
   assert.deepStrictEqual(w.bad, [])
 }
 console.log('convoys in the game: ok')

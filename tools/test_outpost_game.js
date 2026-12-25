@@ -4,7 +4,7 @@ const assert = require('assert')
 const { makeWorld, boot, player, seconds, kill, tagged, restart } = require('./fake_game.js')
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_war_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js', 'dune_outpost.js']
 const NAMES = ['outpostGet', 'outpostPlace', 'outpostGiveFood', 'outpostHire', 'outpostCollect', 'outpostLeave', 'outpostCard', 'outpostDawn', 'outpostTest', 'outpostPlaces', 'outpostMem',
-  'convoyFill', 'convoyHire', 'convoyLeave', 'convoyGet', 'convoyMem', 'convoyTest', 'convoyCard', 'frontForceOpen', 'frontSite', 'frontPlace', 'warGet', 'warPut', 'fieldMem']
+  'convoyFill', 'convoyHire', 'convoyLeave', 'convoyGet', 'convoyMem', 'convoyCarts', 'convoyList', 'convoyTest', 'convoyCard', 'frontForceOpen', 'frontSite', 'frontPlace', 'warGet', 'warPut', 'fieldMem']
 const BREAD = 'minecraft:bread', WATER = 'legendarysurvivaloverhaul:purified_water_bottle', SHEET = 'create:iron_sheet', ORDER = 'dune:muster_atreides', SPICE = 'dunemm:spice'
 const GOODS = { [BREAD]: 200, [WATER]: 100, [SHEET]: 32, [ORDER]: 3 }
 const men = w => tagged(w, 'dune_field').length
@@ -167,12 +167,12 @@ for (const n of [1, 2, 4, 8]) {
   g.convoyCard(api.s, p)
   g.convoyFill(api.s, p, 'post' + o.id)
   g.convoyHire(api.s, p)
-  assert(g.convoyGet(api.s), p.told.join())
+  assert(g.convoyGet(api.s, 'atreides'), p.told.join())
   g.convoyLeave(api.s, p)
   seconds(w, api, 600, () => {
-    const c = g.convoyMem.cart; if (c) { p.x = c.x + 2; p.z = c.z }
+    const c = g.convoyCarts()[0]; if (c) { p.x = c.x + 2; p.z = c.z }
     tagged(w, 'dune_field_theirs').forEach(en => kill(w, api, en))
-    return !!g.convoyGet(api.s)
+    return !!g.convoyGet(api.s, 'atreides')
   })
   assert(o.food.bread == 60 && o.food.water == 30 && o.men.length == 6)
   assert(p.items['dune:solari'] > 0 && !p.items[ORDER])
@@ -190,9 +190,9 @@ for (const n of [1, 2, 4, 8]) {
   g.convoyFill(api.s, p, 'post' + o.id); g.convoyHire(api.s, p); g.convoyLeave(api.s, p)
   g.outpostGet(api.s).posts = []
   seconds(w, api, 600, () => {
-    const c = g.convoyMem.cart; if (c) { p.x = c.x + 2; p.z = c.z }
+    const c = g.convoyCarts()[0]; if (c) { p.x = c.x + 2; p.z = c.z }
     tagged(w, 'dune_field_theirs').forEach(en => kill(w, api, en))
-    return !!g.convoyGet(api.s)
+    return !!g.convoyGet(api.s, 'atreides')
   })
   assert.strictEqual(p.items[BREAD], 60)
   assert.strictEqual(p.items[ORDER], 1)
