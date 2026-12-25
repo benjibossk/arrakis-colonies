@@ -85,6 +85,7 @@ function choamMenu(s, p) {
   warMarketLines(warGet(s)).forEach(x => p.tell(x)) // dune_war.js
   dvTellraw(s, p, [warBoardButton()])
   dvTellraw(s, p, [dvButton('choam.buy', 'green', '/dune_choam buy', String(CHOAM.price)), ' ', dvButton('choam.sell', 'yellow', '/dune_choam sell', String(CHOAM.resale))])
+  if (typeof tenderCounter == 'function') tenderCounter(s, p) // dune_tender.js
   if (st.law) { line('choam.law_' + st.law.type, 'red', warHouseO(st.law.house), String(st.law.until)); return }
   if (f == '') { line('choam.no_house', 'gray', ''); return }
   if (st.votes[String(p.uuid)]) { line('choam.voted', 'gray', ''); return }

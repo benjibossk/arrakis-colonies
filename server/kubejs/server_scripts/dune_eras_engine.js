@@ -5,6 +5,9 @@
 // Real hours a council waits for the absent when no majority of the active players settles it before
 const ERA_VOTE_HOURS = { next: 24, cycle: 72 }
 const ERA_HISTORY = 24, ERA_LINES = 5
+// useful deeds counted by eraDeed; the content of docs/MORE_CONTENT.md counts under these names
+const ERA_DEEDS = ['warden', 'last_act', 'enfeil_won', 'battle_arrakeen', 'battle_enfeil', 'tender', 'industry', 'inspection', 'case',
+  'station', 'dig', 'giedi', 'raid', 'trial', 'blade', 'matter', 'company', 'goods']
 
 // milestones: done when any of its [fact, need] is reached, counted since the era began.
 // hinges: two options, the first is the choice of the books. deed: [fact, option] settles it without a vote.

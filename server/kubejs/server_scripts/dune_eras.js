@@ -295,7 +295,7 @@ ServerEvents.commandRegistry(e => {
     vote.then(node)
   })
   let deed = C.literal('deed').requires(op)
-  ;['warden', 'last_act', 'enfeil_won', 'battle_arrakeen', 'battle_enfeil'].forEach(id => {
+  ;ERA_DEEDS.forEach(id => {
     deed = deed.then(C.literal(id).executes(server(s => { eraDeed(s, id); s.tell(TR('era.op.deed', id).color('gray')) })))
   })
   e.register(C.literal('dune_era').executes(later((s, p) => eraCard(s, p)))
