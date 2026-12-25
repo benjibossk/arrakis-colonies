@@ -94,14 +94,19 @@ public final class DistantWakes {
         }
         BlockState ground = ground(level, x, z);
         // under a rock or a village the worm is deep: nothing shows. Beyond the chunks, nobody can tell
-        if (ground != null && !ground.is(BlockTags.SAND)) return;
+        if (dist <= horizon && ground != null && !ground.is(BlockTags.SAND)) return;
         double y = ground == null ? wake.y : level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
 
         double speed = Math.max(0.001, Math.hypot(wake.vx, wake.vz)), wayX = wake.vx / speed, wayZ = wake.vz / speed;
-        // the plume: large puffs behind the head, that rise and stay
-        double behind = random.nextDouble() * 12 * size;
-        puff(minecraft, x - wayX * behind + spread(random, 3 * size), y + random.nextDouble() * 2 * size, z - wayZ * behind + spread(random, 3 * size),
-                0.10 * size, (float) (1.3 * size), random);
+        // the plume: a column of dust, some 35 blocks high, that stands out over the dunes. Close by it is lower, not to blind the player
+        double tall = size * Mth.clamp(dist / 120, 0.3, 1);
+        for (int i = 0; i < 2; i++) {
+            double behind = random.nextDouble() * 14 * size;
+            puff(minecraft, x - wayX * behind + spread(random, 3 * tall), y + 1 + random.nextDouble() * 3 * tall, z - wayZ * behind + spread(random, 3 * tall),
+                    (0.18 + 0.16 * random.nextDouble()) * tall, (float) ((5 + 4 * random.nextDouble()) * tall), 100 + random.nextInt(40), random);
+        }
+        // its foot: a wide bank of dust that stays low
+        puff(minecraft, x + spread(random, 11 * tall), y + 1, z + spread(random, 11 * tall), 0.04 * tall, (float) (6 * tall), 70 + random.nextInt(20), random);
         if (dist > horizon) return;
         // the crest: a bow wave of sand, the further aside the further back
         BlockParticleOption sand = new BlockParticleOption(ParticleTypes.DUST_PILLAR, ground == null ? Blocks.SAND.defaultBlockState() : ground);
@@ -112,13 +117,14 @@ public final class DistantWakes {
         }
     }
 
-    private static void puff(Minecraft minecraft, double x, double y, double z, double rise, float scale, RandomSource random) {
+    private static void puff(Minecraft minecraft, double x, double y, double z, double rise, float scale, int life, RandomSource random) {
         Particle puff = minecraft.particleEngine.createParticle(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, x, y, z, 0, rise, 0);
         if (puff == null) return;
-        float shade = 0.88f + 0.12f * random.nextFloat();
-        puff.setColor(0.86f * shade, 0.70f * shade, 0.46f * shade);
+        // darker than the sand and the sky, or nobody sees it by day
+        float shade = 0.75f + 0.25f * random.nextFloat();
+        puff.setColor(0.58f * shade, 0.42f * shade, 0.27f * shade);
         puff.scale(scale);
-        puff.setLifetime(80 + random.nextInt(30));
+        puff.setLifetime(life);
     }
 
     /** The rumble comes from the side of the worm; the tremor is only felt with the feet, or the skids, near the sand. */
