@@ -152,6 +152,7 @@ function frontStand(s, f, site, q) {
   if (site.y === null || !frontLevel(s).isLoaded(new FrontPos(site.x, site.y, site.z))) return // the clock stands them later
   q.men.forEach(troop => frontSummon(s, f.id, troop, 'ours', q.id, at, to, 'hold', '', `,"dfq${q.id}"`))
   frontMem.spawned[f.id + ':' + q.id] = true
+  if (typeof eraVeterans == 'function') eraVeterans(s, f.id, q.id) // dune_eras.js
 }
 
 // ---------- messages and card ----------
@@ -273,7 +274,8 @@ function frontLevy(s, p) {
     f.levy = true
     st.pool[f.house] = Math.max(0, st.pool[f.house] - FRONT_LEVY_POOL)
     warPut(s, st)
-    p.give('dune:muster_' + f.house)
+    // a legacy of the eras gives one company more (dune_eras.js)
+    p.give(Item.of('dune:muster_' + f.house, typeof eraLegacy == 'function' && eraLegacy(s, 'squad') ? 2 : 1))
     p.tell(TR('front.order_given').color('green'))
   }
 }

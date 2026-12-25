@@ -450,6 +450,16 @@ One **legacy** per era, chosen by the group and small: one more free squad per o
 
 After any era the group may also choose **a new cycle**: back to era 1 with other tempers, another first ruler, and hinges that remember the last cycle. An era played again should take 6 to 8 h (E), because the base is ready. New cycles open after era 2, so that the endless game does not wait for era 6.
 
+### 6.4 Checked against the code (batch 6)
+
+- Files: `dune_eras_engine.js` (rules; eras and chapters are data), `dune_eras.js` (game), `dune_story_c1.js` (chapter C1). A later chapter is one data file. Player command `/dune_era`.
+- A final battle is never passed by the war alone. It needs the great battle, which must call `eraDeed(server, 'battle_arrakeen')` or `'battle_enfeil'`, or the personal last act. Operator fallback: `/dune_era deed <id>`.
+- Only the players online count, and an empty server does not use up the vote time.
+- The fragment legacy waits for plan fragments (batch 5) and is not offered yet.
+- Era 2 is a frame only: its milestones use existing deeds and it has no operation of its own.
+- A new cycle resets the victories of the war, so Enfeil stays closed until the Fremen win again.
+- Chapter C1 is three operations in a fixed order (the house, the harvester, the officer). Its length comes from the step estimates and is not measured.
+
 ## 7. One long loop per profile
 
 | Profile | Loop | Needs from others |

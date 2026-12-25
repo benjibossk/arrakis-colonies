@@ -70,6 +70,7 @@ const actMates = (s, p, range) => {
 function actTriumph(s, p) {
   const h = getFaction(p), won = s.persistentData.getInt('dune_war_won_' + h) > 0
   actMates(s, p, ACT_NEAR).forEach(q => storyStep(s, q, 'last'))
+  if (typeof eraDeed == 'function') eraDeed(s, 'last_act') // dune_eras.js
   if (won) return // the House already rules, this player only ends the story
   const st = warGet(s)
   warTriumph(st, h)
