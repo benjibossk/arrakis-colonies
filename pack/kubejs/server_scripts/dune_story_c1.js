@@ -5,7 +5,7 @@
 Object.assign(OPS, {
   // the palace and the town the Harkonnens left behind: traps in the house, workers without a roof
   c1_house: {
-    era: 1, house: 'atreides', solari: 140, rep: 5,
+    era: 1, house: 'atreides', solari: 140, rep: 5, hunt: true,
     win: { aim: { atreides: 3 }, pool: { atreides: 2 } },
     lose: { aim: { harkonnen: 2 }, pool: {} },
     ways: {
@@ -27,7 +27,7 @@ Object.assign(OPS, {
   },
   // the harvesters of the Duke break down one after another: find the part that was changed
   c1_harvester: {
-    era: 1, house: 'atreides', solari: 160, rep: 5,
+    era: 1, house: 'atreides', solari: 160, rep: 5, hunt: true,
     win: { aim: { atreides: 4, harkonnen: -3 }, pool: { atreides: 2 } },
     lose: { aim: { harkonnen: 3 }, pool: {} },
     ways: {
@@ -49,7 +49,7 @@ Object.assign(OPS, {
   },
   // the officer who laid the traps waits in a testing station: the night he is found
   c1_officer: {
-    era: 1, house: 'atreides', solari: 160, rep: 6,
+    era: 1, house: 'atreides', solari: 160, rep: 6, hunt: true,
     win: { aim: { atreides: 5, harkonnen: -5 }, pool: { harkonnen: -3 } },
     lose: { aim: { harkonnen: 3 }, pool: { atreides: -2 } },
     ways: {

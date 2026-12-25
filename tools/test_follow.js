@@ -37,7 +37,7 @@ function leader(w, x, z) {
 }
 function boot(w) {
   const none = new Proxy({}, { get: () => () => {} }), text = k => ({ key: k, color() { return this }, append() { return this } })
-  const s = { get tickCount() { return w.tick }, getLevel: () => w.level, persistentData: { getString: () => '', putString() {} }, tell: t => w.said.push(t.key), players: w.players,
+  const s = { get tickCount() { return w.tick }, getLevel: () => w.level, persistentData: { getString: () => '', putString() {}, getInt: () => 0 }, tell: t => w.said.push(t.key), players: w.players,
     runCommandSilent: c => {
       const m = /summon dune_creatures:(\S+) (\S+) (\S+) (\S+) \{Tags:\[([^\]]*)\].*DuneOrder:"(\w+)",DunePost:\[I;(-?\d+),(-?\d+),(-?\d+)\]/.exec(c)
       if (!m) return

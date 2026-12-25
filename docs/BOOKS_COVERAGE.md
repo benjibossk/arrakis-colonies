@@ -593,6 +593,22 @@ At 60 %, unique hours and additions are both shortened; the renewing half stays 
 
 After era 3 the additions give about 36 hours (D1, D2, D5, D7, half of D6 and of the great works), so the quick group stands near **106**. The figures after era 3 are an average of the profiles.
 
+**Built so far (batch 6b, not yet played).** The table counts what the plan promises, not what exists.
+
+| Set | Plan (hours) | Built | Sum of the step estimates | Prudent, quick group (60 %) |
+| --- | --- | --- | --- | --- |
+| C2 | 5 | 3 operations: the southern sietch, the harvester, Rabban | 3.3 | 2.0 |
+| C4 | 6 | 2 operations: the veterans' quarter, the feast of the temple | 2.4 | 1.4 |
+| D1 | 8 | 5 of 8. New: the testing station, the arena (the three first operations are not in the sums here: 2.7 h, or 1.6 h) | 2.5 | 1.5 |
+| D2 | 7 | 2 of 7: the siege won by water or force, the city protected from our own soldiers | 2.5 | 1.5 |
+| **Total** | **26** | **9 operations, two ways each** | **10.7** | **6.4** |
+
+- One way of each operation is counted. Only the first win pays.
+- With the three first operations, about 13 hours of these four sets are still to be written (18 if the prudent figure is the true one). The totals above hold only when they are.
+- Missing in C2: the hidden workshop as a place that lasts, travel by worm. Missing in C4: detectors for false faces, the Tleilaxu trade line, the ghola as an opponent, Scytale with a stolen face.
+- Missing in D1: a sietch defended by those who cannot march, Ginaz as a memory, Caladan under Fenring. The spice store, Hawat's wounded and the stations of Kynes are the three first operations.
+- Missing in D2: the landing from the sea, the blockade of Ix, Tupile, Shaddam's officers on Salusa, the legions brought home.
+
 ### 9.3 What this floor is worth
 
 - **There is no margin, and the floor is not reached.** At 70 % the total stops at 196 to 200. At 60 % it misses the floor by 25 to 27 hours.

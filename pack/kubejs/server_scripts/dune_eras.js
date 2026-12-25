@@ -176,7 +176,7 @@ function eraReset(s) {
   warOrders(war)
   warPut(s, war) // no st.lead: the leaders draw new tempers
   const ops = opsLoad(s)
-  ops.run = null
+  opsForget(ops) // dune_ops.js: what the mission built is taken away
   ops.done = {}
   opsSave(s, ops)
   WAR_KEYS.forEach(h => { d.putInt('dune_war_won_' + h, 0); d.putBoolean('dune_atomic_' + h, false) })

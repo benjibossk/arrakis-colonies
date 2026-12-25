@@ -17,7 +17,7 @@ const ERAS = [
       { id: 'expedition', any: [['mission', 1], ['c1', 1]] },
       { id: 'boss', any: [['warden', 1], ['mission', 3]] },
       // never the war won on its own: somebody has to have fought it
-      { id: 'final', any: [['battle_arrakeen', 1], ['last_act', 1]] }
+      { id: 'final', any: [['battle_arrakeen', 1], ['last_act', 1], ['c2', 1]] }
     ],
     hinges: [
       { id: 'throne', options: ['muaddib', 'other'], deed: [['crown_muaddib', 'muaddib'], ['crown_other', 'other']], war: {} },
@@ -25,23 +25,23 @@ const ERAS = [
     ]
   },
   {
-    // a frame for now: its chapters and its operations are still to be written
     n: 2, id: 'messiah',
     banner: 'white_banner[banner_patterns=[{pattern:"minecraft:stripe_middle",color:"gray"},{pattern:"minecraft:circle",color:"blue"}]',
     milestones: [
-      { id: 'expedition', any: [['enfeil_won', 1], ['warden', 1]] },
-      { id: 'boss', any: [['warden', 2], ['last_act', 1]] },
-      { id: 'final', any: [['battle_enfeil', 1], ['enfeil_won', 1]] }
+      { id: 'expedition', any: [['enfeil_won', 1], ['warden', 1], ['mission', 1]] },
+      { id: 'boss', any: [['warden', 2], ['last_act', 1], ['mission', 3]] },
+      { id: 'final', any: [['battle_enfeil', 1], ['enfeil_won', 1], ['c4', 1]] }
     ],
     hinges: [
-      { id: 'conspiracy', options: ['found', 'missed'], war: {} },
-      { id: 'ghola', options: ['trusted', 'refused'], war: {} }
+      { id: 'conspiracy', options: ['found', 'missed'], deed: [['conspiracy_found', 'found'], ['conspiracy_missed', 'missed']], war: {} },
+      { id: 'ghola', options: ['trusted', 'refused'], deed: [['ghola_trusted', 'trusted'], ['ghola_refused', 'refused']], war: {} }
     ]
   }
 ]
 
 // The chapters of the books (docs/BOOKS_COVERAGE.md, 9): filled by dune_story_<id>.js
 // { id, era, parts: [operation, in order], voices: { operation: { step: speaker } } }
+// after: the chapter that comes first. free: its operations are offered in any order.
 const CHAPTERS = []
 
 // One per era, chosen by the group, kept through the eras and the cycles. off: the system it helps does not exist yet.
@@ -78,6 +78,8 @@ function eraGate(st, op, done) {
   const c = chapterOf(op)
   if (!c) return true
   if (st.era < c.era) return false
+  if (c.after && CHAPTERS.some(x => x.id == c.after && !chapterDone(x, done))) return false
+  if (c.free) return true
   return c.parts.slice(0, c.parts.indexOf(op)).filter(x => !done[x]).length == 0
 }
 // facts the chapters and the operations give by themselves
