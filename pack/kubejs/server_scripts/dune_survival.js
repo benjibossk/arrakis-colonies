@@ -240,7 +240,7 @@ function eruptionEpice(e, list) {
   const x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
   const dim = p.level.dimension
   // green land (dune_green.js): the higher its stage, the fewer the blows
-  if (Math.random() * 3 < greenStage(e.server, x, z)) return list.filter(q => String(q.uuid) != String(p.uuid))
+  if (Math.random() * 3 < greenBlow(e.server, x, z)) return list.filter(q => String(q.uuid) != String(p.uuid))
   const cmd = c => e.server.runCommandSilent(`execute in ${dim} positioned ${x} ${Math.floor(p.y)} ${z} run ${c}`)
   cmd('fill ~-2 ~-3 ~-2 ~2 ~ ~2 dunemm:spice_sand replace #minecraft:sand')
   cmd('particle minecraft:campfire_cosy_smoke ~ ~1 ~ 1.5 3 1.5 0.02 120 force')

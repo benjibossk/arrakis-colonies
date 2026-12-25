@@ -12,7 +12,7 @@ const { ERAS, CHAPTERS, LEGACIES, OPS, opsRoute, ERA_VOTE_HOURS, erasNew, erasSt
 let count = 0
 const test = (name, fn) => { fn(); count++ }
 const qs = st => st.vote.questions.map(q => q.id)
-const all = { mission: 3, warden: 2, last_act: 1, enfeil_won: 1, crown_muaddib: 1 }
+const all = { mission: 3, warden: 2, last_act: 1, enfeil_won: 1, crown_muaddib: 1, c5fall: 1 }
 const T0 = 1e12, HOUR = 3600000
 const answer = (st, who, go) => qs(st).forEach(q => eraVote(st, who, q, q == 'go' ? go : st.vote.questions.filter(x => x.id == q)[0].options[0]))
 const same = (a, b) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b))
@@ -96,7 +96,7 @@ test('an era waits 24 real hours, then the votes cast decide, those of the absen
 
 test('a new cycle waits 72 real hours', () => {
   const st = erasNew(), active = ['a', 'b', 'c']
-  st.era = 2
+  st.era = ERAS.length
   eraOpen(st, all, T0)
   assert.strictEqual(eraLeft(st.vote, T0), 72 * HOUR)
   answer(st, 'a', 'cycle')
@@ -165,8 +165,8 @@ test('next era: the hinges are written, one legacy is kept', () => {
 
 test('at the last written era the group stays or starts a new cycle, with its legacies', () => {
   const st = erasNew()
-  st.era = 2
-  st.completed = 1
+  st.era = ERAS.length
+  st.completed = ERAS.length - 1
   st.legacy = ['caravan']
   eraOpen(st, all, T0)
   same(st.vote.questions.filter(q => q.id == 'go')[0].options, ['no', 'cycle'])
@@ -221,7 +221,7 @@ test('data: hinges have two options, milestones have ways, only the first era ha
   })
 })
 
-const MEASURED = ['d1b', 'd2b'] // chapters whose step times come from distances, not from a plan
+const MEASURED = ['d1b', 'd2b', 'c5', 'c5fall', 'c5saved', 'd3'] // chapters whose step times come from distances, not from a plan
 test('chapters: their operations exist, each fits one evening, C1 is about four hours in all', () => {
   const seen = {}
   CHAPTERS.forEach(c => {
@@ -343,7 +343,8 @@ test('every place of the chapter exists for both ways, and every soldier is a kn
     const places = box.opsPlaces(world, { x: 0, y: 0, z: 0 }, { id, way })
     OPS[id].ways[way].forEach(s => {
       assert.ok(places[s.place], id + ' ' + way + ' has no place ' + s.place)
-      ;(s.troops || []).forEach(k => assert.ok(java.indexOf('"' + k + '"') >= 0, 'no troop ' + k))
+      // a beast takes no order: it may only be hunted, or wait on the road of an escort
+      ;(s.troops || []).forEach(k => assert.ok(java.indexOf('"' + k + '"') >= 0 || k == 'laza_tiger' && ['clear', 'escort'].indexOf(s.kind) >= 0, 'no troop ' + k))
     })
   }))
 })

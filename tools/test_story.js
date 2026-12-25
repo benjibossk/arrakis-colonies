@@ -95,7 +95,7 @@ function boot(w) {
 const goTo = (p, at) => { p.dim = at.dim; p.x = at.x; p.z = at.z }
 const BLOCK = { _bed: 'minecraft:red_bed', furnace: 'minecraft:furnace', ladder: 'minecraft:ladder', campfire: 'minecraft:campfire', chest: 'minecraft:chest', _rod: 'minecraft:lightning_rod', brass_casing: 'create:brass_casing',
   lantern: 'minecraft:lantern', _banner: 'minecraft:red_banner', iron_bars: 'minecraft:iron_bars', _wall: 'minecraft:sandstone_wall', cauldron: 'minecraft:cauldron', bookshelf: 'minecraft:bookshelf',
-  _fence: 'minecraft:oak_fence' }
+  _fence: 'minecraft:oak_fence', fluid_pipe: 'create:fluid_pipe' }
 
 // What the players do during one step. until: stops there, the step begun but not over.
 function play(g, p, run, until) {
@@ -365,6 +365,7 @@ function src2(dir, name) {
   const base = path.join(__dirname, '..', dir), file = fs.readdirSync(base, { recursive: true }).filter(f => name.test(f))[0]
   return fs.readFileSync(path.join(base, file), 'utf8')
 }
+const beasts = src2('mods-src/dune-creatures', /Species\.java$/), quests = fs.readFileSync(path.join(__dirname, '..', 'pack', 'config', 'ftbquests', 'quests', 'chapters', 'c02.snbt'), 'utf8')
 const others = fs.readdirSync(scripts).filter(f => !/^dune_(ops|story)/.test(f)).map(src).join('\n') + fs.readdirSync(path.join(kube, 'startup_scripts')).map(f => fs.readFileSync(path.join(kube, 'startup_scripts', f), 'utf8')).join('\n')
 Object.keys(asked).forEach(tag => {
   const file = path.join(tags, tag.replace('dune:', '') + '.json')
@@ -380,10 +381,10 @@ const used = {}
 ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach(step => {
   const name = `${id}/${way}/${step.id}`
   if (step.people) assert(java.indexOf('"' + step.people + '"') >= 0, name + ': ' + step.people)
-  ;(step.troops || []).forEach(t => assert(java.indexOf('"' + t + '"') >= 0, name + ': ' + t))
+  ;(step.troops || []).forEach(t => assert(java.indexOf('"' + t + '"') >= 0 || beasts.indexOf('"' + t + '"') >= 0 && ['clear', 'escort'].indexOf(step.kind) >= 0, name + ': ' + t))
   if (step.kind == 'build') assert(BLOCK[step.block], name + ': ' + step.block)
   ;(step.items || []).map(i => i[0]).concat(step.item || []).forEach(i => {
-    assert(i.indexOf('minecraft:') == 0 || others.indexOf(i.replace('dune:', '')) >= 0, name + ': nothing else knows ' + i)
+    assert(i.indexOf('minecraft:') == 0 || others.indexOf(i.replace('dune:', '')) >= 0 || quests.indexOf('"' + i + '"') >= 0, name + ': nothing else knows ' + i)
   })
   if (step.kind == 'search') assert(step.need < step.caches && step.spread, name)
   if (step.kind == 'hold') assert(step.waves > 0 && step.troops && step.guards, name)
