@@ -625,7 +625,8 @@ function frontSecond(s) {
   const loaded = frontLevel(s).isLoaded(new FrontPos(site.x, site.y, site.z))
   if (loaded && joueurs(s).some(p => frontFar(p, site.x, site.z) <= FRONT_NEAR))
     f.squads.filter(q => q.men.length && !frontMem.spawned[f.id + ':' + q.id]).forEach(q => frontStand(s, f, site, q))
-  let changed = frontIntake(s, st)
+  let mended = typeof wgMend == 'function' && wgMend(st) // dune_wargoods_engine.js
+  let changed = frontIntake(s, st) || mended
   const c = frontCampAt(site)
   if (!f.scouted && (frontIsSix(f) ? sixScout(s, f, site) : joueurs(s).some(p => frontFar(p, c.x, c.z) <= FRONT_NEAR))) { f.scouted = true; changed = true }
   if (changed) warPut(s, st)

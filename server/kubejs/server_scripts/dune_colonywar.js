@@ -107,11 +107,11 @@ function cwCard(s, p) {
       Array.from(['town', 'front']).forEach(k => dvTellraw(s, p, [dvButton('cw_button.' + k, k == 'town' ? 'green' : 'red', '/dune_town order ' + k), ' ', TO('cw_order.' + k)]))
     } else {
       p.tell(TR('cw_ordered.' + o.order, cwSlots(d, t.key)).color('green'))
-      if (cwSlots(d, t.key) > 0) Object.keys(CW_AIDS).filter(k => cwOpen(t.levels, k)).forEach(k => dvTellraw(s, p,
+      if (cwSlots(d, t.key) > 0) Object.keys(CW_AIDS).filter(k => cwOpen(t.levels, k) && cwServes(st.front, k)).forEach(k => dvTellraw(s, p,
         [dvButton('cw_button.' + k, 'aqua', '/dune_town aid ' + k, CW_AIDS[k].n, { translate: cwItem(CW_AIDS[k].item) }), ' ', TO('cw_aid.' + k)]))
       if (frontMissing(st.front).length) dvTellraw(s, p, [dvButton('cw_button.ship', 'yellow', '/dune_town ship')])
     }
-    Object.keys(CW_AIDS).filter(k => !cwOpen(t.levels, k)).forEach(k => {
+    Object.keys(CW_AIDS).filter(k => !cwOpen(t.levels, k) && cwServes(st.front, k)).forEach(k => {
       let b = Object.keys(CW_AIDS[k].at)[0]
       p.tell(TR('cw_closed', TR('cw_name.' + k), Text.translate(cwHut(b)), CW_AIDS[k].at[b]).color('gray'))
     })
@@ -149,6 +149,7 @@ function cwAid(s, p, aid) {
   const st = warGet(s), t = cwHere(s, p), a = CW_AIDS[aid]
   if (!t) return
   if (!frontLive(st)) { p.tell(TR('front.none').color('gray')); return }
+  if (!cwServes(st.front, aid)) { cwNo(p, 'aim'); return } // nothing is taken
   const d = cwTurn(cwGet(s), st.front), racks = cwRacks(s, t)
   const why = cwWhy(d, t.key, aid, frontId(p), t.levels, cwCount(racks, a.item), cwCitizens(t))
   if (why) { cwNo(p, why, a.n, Text.translate(cwItem(a.item))); return }

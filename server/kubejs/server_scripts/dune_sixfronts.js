@@ -208,6 +208,7 @@ function sixPlanting(s, run) {
 // ---------- the start ----------
 // Called by frontBegin, before the operation is saved. The powder of the depot is given as charges: it does not come back.
 function sixMuster(s, f, here) {
+  frontMem.bat.gun = false // their gun is only there against an attack
   if (f.aim == 'sabotage' || f.aim == 'ambush') {
     let n = sixCharges(f), p = frontOnline(s, here[0])
     if (f.snap) f.snap.have.powder = 0
@@ -285,6 +286,8 @@ function sixNoticed(eyes, men, ours, turning) {
 const SIX_NEAR = { hold: 64, harvest: 64, sabotage: 130, ambush: 130, evacuate: 110 }
 const sixCentre = (plan, site, aim) => aim == 'harvest' ? plan.rig : aim == 'sabotage' || aim == 'ambush' ? plan.camp : site
 
+// The smoke of the war goods hides those who come near a camp or a road
+const sixHaze = f => typeof wgFx == 'function' ? 1 - wgFx(f, 'smoke', 'haze') : 1
 // The figures sixStep asks for
 const SIX_SEES = {
   hold: (s, f, run, all, men) => ({ guard: sixSort(all.ours.concat(men), run.plan.posts, 14), foes: sixSort(all.theirs, run.plan.posts, 14), works: run.works }),
@@ -310,14 +313,14 @@ const SIX_SEES = {
     })
     const show = all.ours.filter(en => { let d = sixOff(en, camp); return d >= 30 && d <= 60 }).length >= 4 && run.feint < SIX_FEINT
     if (show && ++run.feint == 1) sixTell(s, run, 'sf_feint', 'green')
-    return { notice: sixNoticed(all.sentries, men, all.ours, true) + awake.length * 8, killed: Math.max(0, was - run.sentries),
+    return { notice: sixNoticed(all.sentries, men, all.ours, true) * sixHaze(f) + awake.length * 8, killed: Math.max(0, was - run.sentries),
       away: men.length > 0 && men.every(p => sixOff(p, camp) >= SIX_SAB.away), feint: show }
   },
   ambush: (s, f, run, all, men) => {
     const at = run.x.carts.map(c => sixRoadAt(run.plan, c.d))
     const waits = i => run.queue.filter(q => q.lane == i).reduce((n, q) => n + q.n, 0)
     const ready = run.x.t >= run.x.go
-    return { notice: ready ? sixNoticed(all.theirs, men, all.ours, false) : 0, bar: run.x.carts.map(c => ready && c.state == 'roll' && c.d >= 0 && sixBarred(s, run.plan, c.d)),
+    return { notice: ready ? sixNoticed(all.theirs, men, all.ours, false) * sixHaze(f) : 0, bar: run.x.carts.map(c => ready && c.state == 'roll' && c.d >= 0 && sixBarred(s, run.plan, c.d)),
       guard: at.map((q, i) => all.theirs.filter(en => en.getTags().contains('dse' + i) && sixOff(en, q) <= 24).length + waits(i)),
       grab: at.map(q => sixAt(all.ours.concat(men), q, 4) > 0) }
   },
@@ -333,15 +336,21 @@ const SIX_SEES = {
 const sixFighters = s => frontMem.bat.ids.map(id => frontOnline(s, id)).filter(p => !!p && p.isAlive() == true && String(p.level.dimension) == FRONT_DIM)
 function sixTell(s, run, key, color, a, b) { sixFighters(s).forEach(p => p.tell(TR(key, a, b).color(color))) }
 const sixSide = (run, from, at) => direction(from.x - at.x, from.z - at.z)
-function sixSpend(s, f, run, ours) {
-  const bat = frontMem.bat, short = typeof cwSpend == 'function' ? cwSpend(s, f, bat) : frontSpend(f)
-  bat.wave++
+function sixSpend(s, st, run, ours) {
+  const f = st.front, bat = frontMem.bat, short = typeof cwSpend == 'function' ? cwSpend(s, f, bat) : frontSpend(f)
   run.slow = !!(short.bread || short.water)
   ours.forEach(en => {
     if (short.water) en.setHealth(Math.min(en.getHealth(), en.getMaxHealth() / 2))
     else if (!short.bread) en.setHealth(en.getMaxHealth())
     en.frontNoShot(!!short.powder)
   })
+  sixWave(s, st, ours)
+}
+// The war goods count from here (dune_wargoods.js): assaults 1, 3 and 5, or the only moment of a sabotage and of an ambush
+function sixWave(s, st, ours) {
+  frontMem.bat.wave++
+  frontMem.bat.since = 0
+  if (typeof wgWave == 'function') wgWave(s, st, ours)
 }
 const sixBlast = (s, at) => {
   const y = frontHigh(frontLevel(s), Math.floor(at.x), Math.floor(at.z))
@@ -356,7 +365,7 @@ const SIX_DOES = {
     const at = run.plan.from[e.lane], mid = sixCentre(run.plan, run.site, run.x.aim)
     if (run.x.aim != 'sabotage') sixTell(s, run, 'sf_warn', 'yellow', sixSide(run, at, mid))
   },
-  spend: (s, st, run, all) => sixSpend(s, st.front, run, all.ours),
+  spend: (s, st, run, all) => sixSpend(s, st, run, all.ours),
   sign: (s, st, run, all, e) => {
     const rig = run.plan.rig
     sixMem.wake = wakeStart(frontLevel(s), 'harvester', rig.x, frontHigh(frontLevel(s), Math.floor(rig.x), Math.floor(rig.z)), rig.z, e.n, null)
@@ -368,6 +377,7 @@ const SIX_DOES = {
   sentries: (s, st, run, all, e) => {
     for (let i = 0; i < e.n; i++) run.queue.push({ lane: 0, n: 1, sentry: run.plan.sentries[i] })
     run.sentries = 0
+    sixWave(s, st, all.ours)
   },
   wary: (s, st, run) => sixTell(s, run, 'sf_wary', 'yellow'),
   alarm: (s, st, run, all) => {
@@ -377,6 +387,7 @@ const SIX_DOES = {
   },
   boom: (s, st, run) => run.targets.forEach((t, i) => { if (t && run.x.set[i]) sixBlast(s, t) }),
   convoy: (s, st, run, all, e) => {
+    sixWave(s, st, all.ours)
     for (let i = 0; i < e.n; i++) run.queue.push({ lane: i % 3, n: 1 })
     sixTell(s, run, 'sf_convoy', 'yellow', sixSide(run, run.plan.road[0], run.plan.camp))
   },
@@ -511,6 +522,7 @@ function sixSecond(s, st) {
   if (!bat.six && !sixRaise(s, st, sixGround(f, site), site)) return
   const run = bat.six, x = run.x, plan = run.plan
   run.clock++
+  bat.since++
   if (run.clock % 20 == 0) sixTickets(s, sixBox(plan, site))
   if (run.clock % 10 == 1) run.works = x.aim == 'evacuate' ? [sixWalls(s, plan.wait, 8)] : x.aim == 'hold' ? plan.posts.map(q => sixWalls(s, q, 6)) : []
   const all = sixLook(s), centre = sixCentre(plan, site, x.aim), men = sixFighters(s).filter(p => sixOff(p, centre) <= SIX_NEAR[x.aim])
@@ -523,6 +535,7 @@ function sixSecond(s, st) {
     frontEnd(s, st, x.end)
     return
   }
+  if (typeof wgSecond == 'function') wgSecond(s, st, all.ours, all.theirs) // dune_wargoods.js
   sixPour(s, f, run, all)
   sixPlanting(s, run)
   run.moves = []
@@ -603,7 +616,7 @@ function sixForce(s, p, aim, house) {
   frontInputs(s, st)
   s.persistentData.putBoolean('dune_front_off', false)
   st.frontOff = false
-  frontStart(st, house, pick.land, st.frontN, st.frontD)
+  frontStart(st, house, pick.land, st.frontN, st.frontD, true)
   sixApply(st, { aim: aim, land: pick.land, foe: pick.foe, why: pick.why })
   warPut(s, st)
   if (!frontPlace(s)) p.tell(TR('front.op.no_site').color('red'))

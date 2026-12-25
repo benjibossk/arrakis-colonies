@@ -809,6 +809,17 @@ All but the attack are also lost when nobody fights within reach for 60 s, or af
 
 **Who does what.** Soldiers hold the posts, escort or draw the eyes of the camp; the baton orders are the same. The builder raises walls (hold, evacuate) or bars the road. The explorer scouts: going to look tells where the first assaults come from, how many sentries there are, or when the convoy leaves. The colony gives its companies and its goods, as for an attack; it has no act of its own in one aim only.
 
+**War goods.** Each aim only asks for goods that do something there (`WG_AIMS` in `dune_wargoods_engine.js`). None of the five asks for cells or sights (no gun) or for a lens (no captain). There is no dice, and an operation saved with a useless good gets another one. A smaller operation asks for fewer of them.
+
+| Aim | Goods it can ask for | Asked |
+| --- | --- | --- |
+| Hold, harvest | Belt, sandbag, fuel, flare, smoke at assaults 1, 3 and 5; dressing at 3 and 5; mortar, wire, caltrop, filter at the posts or the sides of the machine | 3 |
+| Evacuate | The same; wire, caltrop and filter follow the people who leave | 3 |
+| Ambush | Fuel once and flare when the convoy comes; wire, caltrop, filter along the road; mortar; smoke hides the players | 3 |
+| Sabotage | Filter near the camp; flare shows the sentries, or smoke hides the players, until the alarm | 2: there are only two honest families |
+
+Smoke that stops shots is not asked for against a House without riflemen. In the same way the colony refuses, before it takes anything, bricks outside an attack, and the kitchen in a sabotage or an ambush (`cwServes`). Test: `tools/test_sixgoods.js` fights each operation with and without each good.
+
 **The choice.** `sixScores` gives a note to each aim from the war: soldiers and walls on the target, strength of both Houses, spice and garrison of the lands held. Aims not seen for a while gain points, and the last one is never taken again. There is no dice. Over about 12 000 simulated operations: hold 23 %, sabotage 22 %, harvest 20 %, attack 14 %, ambush 13 %, evacuate 9 %.
 
 **In the war.** A lost hold or evacuation gives the land to the enemy, never the last land of a House. A won sabotage halves the garrison. A won ambush takes 5 from the enemy pool. A won harvest pays the House by the spice loaded. No result touches a colony or a base.
