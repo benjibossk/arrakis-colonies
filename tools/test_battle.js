@@ -8,7 +8,7 @@ const ctx = vm.createContext({ Math, Object, JSON })
 vm.runInContext(fs.readFileSync(path.join(dir, 'dune_battle_engine.js'), 'utf8') +
   ';this.api={battleScale,battleNeeds,battleCap,battleGovern,battleGovernNew,battleSplit,battleNew,battleStep,battleOrder,' +
   'battleLoss,battleKill,battleSilence,battleDefuse,battleHurt,battleForecast,battleAfter,battleGated,battleCeiling,battleOurs,' +
-  'battleArmy,battleHeld,battleFoeLeft,battleFinish,BATTLE_END}', ctx)
+  'battleArmy,battleHeld,battleFoeLeft,battleFinish,battleRaise,battlePrepared,BATTLE_END}', ctx)
 const E = ctx.api
 
 let failed = 0
@@ -28,11 +28,13 @@ function play(b, n, rnd) {
 }
 const seeded = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647
 
-// kind: full (supplied, all companies raised), dry (empty depot), lazy (no company raised), alone (no soldier)
+// kind: full (supplied, all companies raised), dry (empty depot), lazy (supplied, no company raised),
+// half (half of the goods and of the companies), alone (no soldier)
 function run(n, kind, seed, diff) {
   const t = E.battleScale(n)
-  const b = E.battleNew({ n: n, b: n, diff: diff || 'standard', seed: seed * 977 + 13, raised: kind == 'full' ? t.raise : 0,
-    stock: kind == 'dry' ? {} : E.battleNeeds(n, diff || 'standard'), noArmy: kind == 'alone' })
+  const need = E.battleNeeds(n, diff || 'standard'), stock = {}
+  if (kind != 'dry') Object.keys(need).forEach(k => { stock[k] = Math.floor(need[k] * (kind == 'half' ? 0.5 : 1)) })
+  const b = E.battleNew({ n: n, b: n, diff: diff || 'standard', seed: seed * 977 + 13, raised: Math.round(t.raise * ({ full: 1, half: 0.5 }[kind] || 0)), stock: stock, noArmy: kind == 'alone' })
   const rnd = seeded(seed * 31 + n)
   let guard = 0
   while (!b.result && guard++ < 400) {
@@ -54,22 +56,27 @@ function series(n, kind, count, diff) {
   return { rate: won / count, time: median(times), max: Math.max.apply(null, times) }
 }
 
-// 200 battles: 1, 4 and 8 players
+// 1, 4 and 8 players. The battle is lost without the work of the players, and won by those who prepare it.
 const table = {}
-let total = 0
+const pc = x => Math.round(x * 100)
 ;[1, 4, 8].forEach(n => {
-  table[n] = { full: series(n, 'full', 40), dry: series(n, 'dry', 10), lazy: series(n, 'lazy', 10), alone: series(n, 'alone', 7) }
-  total += 67
-  const r = table[n]
-  console.log(`${n} players: supplied army ${Math.round(r.full.rate * 100)} % won, median ${r.full.time.toFixed(0)} min; ` +
-    `empty depot ${Math.round(r.dry.rate * 100)} %; no company raised ${Math.round(r.lazy.rate * 100)} %; no soldier ${Math.round(r.alone.rate * 100)} %`)
+  const r = table[n] = { full: series(n, 'full', 200), half: series(n, 'half', 200), lazy: series(n, 'lazy', 100),
+    dry: series(n, 'dry', 20), alone: series(n, 'alone', 7) }
+  console.log(`${n} players: full preparation ${pc(r.full.rate)} % won, median ${r.full.time.toFixed(0)} min; ` +
+    `half ${pc(r.half.rate)} %, ${r.half.time.toFixed(0)} min; no company raised ${pc(r.lazy.rate)} %; empty depot ${pc(r.dry.rate)} %; ` +
+    `no soldier ${pc(r.alone.rate)} %`)
   check(r.alone.rate == 0, `${n}: players without soldiers never win`)
-  check(r.full.rate >= 0.6, `${n}: a supplied army can win`)
-  check(r.dry.rate <= 0.15, `${n}: an empty depot loses`)
-  check(r.lazy.rate < r.full.rate, `${n}: raising companies helps`)
-  check(r.full.time >= 25 && r.full.time <= 45 && r.full.max <= 45, `${n}: a reasonable length`)
+  check(r.lazy.rate <= 0.1, `${n}: no company raised, at most one battle in ten`)
+  check(r.dry.rate <= 0.1, `${n}: an empty depot loses`)
+  check(r.half.rate >= 0.4 && r.half.rate <= 0.7, `${n}: half of the work is a gamble`)
+  check(r.full.rate >= 0.85 && r.full.rate <= 0.95, `${n}: full preparation nearly always wins`)
+  ;['full', 'half'].forEach(k => check(r[k].time >= 25 && r[k].time <= 40 && r[k].max <= 45, `${n}: 25 to 40 minutes (${k})`))
 })
-check(total >= 200, '200 battles')
+;['full', 'half', 'lazy'].forEach(k => {
+  const rates = [1, 4, 8].map(n => table[n][k].rate)
+  check(Math.max.apply(null, rates) - Math.min.apply(null, rates) < 0.15, `the number of players does not decide (${k})`)
+})
+check([1, 4, 8].every(n => series(n, 'lazy', 60, 'story').rate <= 0.1), 'the easy setting needs companies too')
 check(series(4, 'full', 30, 'story').rate >= series(4, 'full', 30, 'harsh').rate, 'harsh is not easier than story')
 
 // difficulty
@@ -77,7 +84,7 @@ check(E.battleScale(1).army == 120 && E.battleScale(8).army == 200 && E.battleSc
 check(E.battleScale(3).army == 155 && E.battleScale(6).guns == 4 && E.battleScale(20).army == 200, 'other numbers are interpolated')
 
 // the cap of real soldiers and the governor
-check(E.battleCap(0) == 120 && E.battleCap(40) == 40 && E.battleCap(5000) == 200, 'one setting')
+check(E.battleCap(0) == 120 && E.battleCap(40) == 40 && E.battleCap(5000) == 120, 'one setting')
 const b = E.battleNew({ n: 8, raised: 144, stock: E.battleNeeds(8, 'standard'), seed: 5 })
 for (const limit of [120, 40, 9, 0]) {
   const shown = E.battleSplit(b, [true, true, true], limit).reduce((s, w) => s + w.ours + w.foe, 0)
@@ -108,6 +115,11 @@ check(E.battleOrder(o, 1, 'attack', 0, 'p') == '' && o.stock.powder < powder, 'a
 o.stock.powder = 0
 check(E.battleOrder(o, 2, 'attack', 0, 'p') == 'powder', 'no powder, no attack')
 check(E.battleForecast(E.battleNew({ n: 1, noArmy: true }), 0) == 'breaks', 'an empty sector breaks')
+
+// soldiers raised during the battle join a company of the reserve and count as work done
+const late = E.battleNew({ n: 4, stock: E.battleNeeds(4, 'standard'), seed: 11 }), before = E.battleArmy(late)
+for (let i = 0; i < 96; i++) E.battleRaise(late, 1)
+check(E.battleArmy(late) == before + 96 && E.battlePrepared(late) == 1 && late.companies.every(c => c.n <= 12), 'late soldiers')
 
 // after a defeat: half of the stock, the lines, a free company
 const d = run(4, 'alone', 2)

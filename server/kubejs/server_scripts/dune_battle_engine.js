@@ -1,4 +1,4 @@
-// The great battle, pure rules: no game object here (tools/test_battle.js plays it 200 times).
+// The great battle, pure rules: no game object here (tools/test_battle.js plays it many times).
 // docs/LIVING_STORY.md 3.3 to 3.8 and 4.2, docs/BIG_BATTLES_PERF.md. The game is in dune_battle.js.
 // The figures are the battle: they are the same with or without a player looking. The soldiers in the
 // world only show a part of them, never more than the cap.
@@ -10,7 +10,7 @@ const BATTLE_END = 2700                       // 45 minutes
 const BATTLE_WAVES = 3, BATTLE_WAVE = 600     // supply is taken at 0, 10 and 20 minutes
 const BATTLE_COMPANY = 12
 const BATTLE_RESERVE = 3                      // the "sector" of a company that waits behind
-const BATTLE_CAP = 120, BATTLE_CAP_MIN = 8, BATTLE_CAP_MAX = 200
+const BATTLE_CAP = 120, BATTLE_CAP_MIN = 8, BATTLE_CAP_MAX = 120
 const BATTLE_GATE_AIM = 95, BATTLE_GATE_DAYS = 10
 // values for 1, 2, 4 and 8 players (LIVING_STORY 4.2)
 const BATTLE_TABLE = {
@@ -20,6 +20,14 @@ const BATTLE_TABLE = {
 const BATTLE_KILL = 0.0042                    // losses of a step for each soldier facing
 const BATTLE_HEROES = 0.2                     // share of the enemy army players can account for
 const BATTLE_PUSH = 0.13                      // how fast a line moves
+// Effort decides, not the number of players: a soldier hits more or less hard by the share of the companies raised.
+// With no company raised the army fights at the first figure, with half at the second, with all of them at the last.
+// These figures come from tools/test_battle.js, which holds the chances to win; do not change them by hand.
+const BATTLE_READY = [0.34, 0.86, 0.9]
+const BATTLE_SIZE = 0.4                       // how much a smaller army is made up for (see battleWorth)
+const BATTLE_CROWD = 0.31                     // several players do more than one: the army hits a little less
+// The fortune of war, drawn once for each battle: no effort is ever sure to win.
+const BATTLE_LUCK = 0.27
 
 const battleClamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
 const battleScale = n => {
@@ -71,6 +79,26 @@ function battleSplit(b, seen, limit) {
 }
 
 // ---------- the armies ----------
+// 0: no company raised, 1: all of them. A company sent free by the House fights but is no effort.
+const battlePrepared = b => battleClamp((b.raised || 0) / battleScale(b.n).raise, 0, 1)
+// What a soldier of ours is worth. The army a House gives is a smaller share with more players (LIVING_STORY 4.2):
+// the first factor makes up for it, so that the same effort gives the same chances to 1 and to 8 players.
+function battleWorth(b) {
+  const t = battleScale(b.n), r = battlePrepared(b), q = BATTLE_READY
+  const size = t.army / (t.given + t.raise * r)
+  return { hit: Math.pow(size, BATTLE_SIZE) / (1 + BATTLE_CROWD * (1 - 1 / battleClamp(b.n, 1, 8))) * (r < 0.5 ? q[0] + (q[1] - q[0]) * r * 2 : q[1] + (q[2] - q[1]) * (r * 2 - 1)), size: size }
+}
+// soldiers raised by the players; during a battle they join the reserve
+function battleRaise(b, add) {
+  let c = b.companies.filter(x => x.sector == BATTLE_RESERVE && x.n > 0 && x.n + add <= BATTLE_COMPANY && !x.owner)[0]
+  if (!c) {
+    c = { id: b.companies.reduce((m, x) => Math.max(m, x.id), 0) + 1, sector: BATTLE_RESERVE, n: 0, order: 'hold', owner: '' }
+    b.companies.push(c)
+  }
+  c.n += add
+  b.army += add
+  b.raised += add
+}
 const battleOurs = (b, i) => b.companies.reduce((s, c) => s + (c.sector == i && c.order != 'follow' ? c.n : 0), 0)
 const battleArmy = b => b.companies.reduce((s, c) => s + c.n, 0)
 const battleReserve = b => battleOurs(b, BATTLE_RESERVE)
@@ -91,11 +119,11 @@ const battleRound = (b, x) => Math.floor(x) + (battleRand(b) < x - Math.floor(x)
 //      lines: [3], seed }
 function battleNew(o) {
   const t = battleScale(o.n), diff = o.diff || 'standard', f = battleFactor(diff)
-  const army = o.noArmy ? 0 : t.given + Math.min(t.raise, o.raised || 0) + (o.free || 0) * BATTLE_COMPANY
+  const army = o.noArmy ? 0 : Math.min(t.army, t.given + (o.raised || 0) + (o.free || 0) * BATTLE_COMPANY)
   const b = { house: o.house || '', foe: o.foe || '', n: o.n || 1, diff: diff, seed: (o.seed || 1) % 2147483647 || 1,
     t: 0, phase: 'guns', warned: false, result: '', companies: [], sectors: [], stock: {}, short: {}, army: army,
     guns: t.guns, foeGuns: t.guns, broken: 0, charges: [], hp: 0, hpMax: Math.round(battleScale(o.b || o.n).hp * f), boss: false,
-    lost: 0, killed: 0 }
+    raised: o.noArmy ? 0 : Math.min(t.raise, o.raised || 0), lost: 0, killed: 0 }
   Object.keys(o.stock || {}).forEach(k => { b.stock[k] = o.stock[k] })
   // companies: a quarter waits behind, the rest is spread, the centre first
   let left = army, id = 1
@@ -106,28 +134,36 @@ function battleNew(o) {
     left -= n
     id++
   }
-  const foe = Math.round(t.enemy * f), each = Math.floor(foe / 4)
+  // the easy setting has fewer enemies, but only for those who raise companies: it is not won without them either
+  const foe = Math.round(t.enemy * (f < 1 ? 1 - (1 - f) * Math.min(1, 2 * battlePrepared(b)) : f)), each = Math.floor(foe / 4)
   for (let i = 0; i < 3; i++) b.sectors.push({ foe: each, line: o.lines ? o.lines[i] : 0, push: 0, morale: 100, foeMorale: 100, players: 0, wait: 0 })
   b.foeReserve = foe - each * 3
   b.foeStart = foe
+  for (let i = 0; i < 3; i++) battleRand(b)     // the first draws of near seeds look alike
+  b.luck = 1 + BATTLE_LUCK * (battleRand(b) + battleRand(b) + battleRand(b) - 1.5) / 0.5
   battleWave(b, [])
   return b
 }
 
-// takes what a wave costs; what is missing marks the soldiers until the next wave
+// Takes what a wave costs. A poor depot is shared between the waves to come: half of the goods is half of the need
+// at each wave. short: the missing share, 0 to 1, until the next wave. Told to the players from a fifth missing.
 function battleWave(b, events) {
   const squads = Math.ceil(battleArmy(b) / 3)
   const cost = { water: squads, bread: squads * 2, powder: squads, sheet: 0 }
   if (b.broken > 0 || b.t == 0) cost.sheet = b.t == 0 ? b.guns * 8 : b.broken * 8
+  const waves = Math.max(1, BATTLE_WAVES - Math.floor(b.t / BATTLE_WAVE))
   b.short = {}
   Object.keys(cost).forEach(k => {
     const want = Math.round(cost[k] * battleFactor(b.diff)), have = b.stock[k] || 0
-    b.stock[k] = Math.max(0, have - want)
-    if (have < want && have < want * 0.8) b.short[k] = true
+    const take = Math.min(want, k == 'sheet' ? have : Math.ceil(have / waves))
+    b.stock[k] = have - take
+    b.short[k] = want > 0 ? 1 - take / want : 0
   })
   // broken guns are mended with sheets
-  if (b.t > 0 && b.broken > 0 && !b.short.sheet) { b.guns += b.broken; b.broken = 0 }
-  events.push(['wave', Object.keys(b.short)])
+  const mended = b.t > 0 ? Math.floor(b.broken * (1 - b.short.sheet) + 0.001) : 0
+  b.guns += mended
+  b.broken -= mended
+  events.push(['wave', Object.keys(b.short).filter(k => b.short[k] > 0.2)])
   return events
 }
 
@@ -163,9 +199,10 @@ function battleLoss(b, i, side, n) {
   s.morale = Math.max(0, s.morale - (n - left) * 1.5)
   return n - left
 }
-// An enemy a player killed. All their kills together count for a fifth of the enemy army: the rest is the army's work.
+// An enemy a player killed. All their kills together count for a fifth of the enemy army, little by little over half
+// an hour: the rest is the army's work, and eight players do not empty a sector in five minutes.
 function battleKill(b, i) {
-  if ((b.byPlayers || 0) >= Math.round(b.foeStart * BATTLE_HEROES)) return 0
+  if ((b.byPlayers || 0) >= Math.ceil(b.foeStart * BATTLE_HEROES * Math.min(1, (b.t + 60) / 1800))) return 0
   const k = battleLoss(b, i, 'foe', 1)
   b.byPlayers = (b.byPlayers || 0) + k
   return k
@@ -180,7 +217,7 @@ const battleHurt = (b, amount) => { if (b.boss) b.hp = Math.max(0, b.hp - amount
 function battleForecast(b, i) {
   const ours = battleOurs(b, i), foe = b.sectors[i].foe
   const dry = (b.stock.powder || 0) <= 0 ? 0.45 : 1
-  const r = foe <= 0 ? 9 : ours * dry * (ours > 0 ? 1.25 : 1) / foe
+  const r = foe <= 0 ? 9 : ours * battleWorth(b).hit * dry * (ours > 0 ? 1.25 : 1) / foe
   return ours == 0 || r < 0.8 ? 'breaks' : r < 1.15 ? 'uncertain' : 'holds'
 }
 
@@ -223,16 +260,18 @@ function battleStep(b) {
   }
   if (b.t % BATTLE_WAVE == 0 && b.t < BATTLE_WAVE * BATTLE_WAVES) battleWave(b, events)
 
+  const worth = battleWorth(b)
   // guns: each one fires every 40 s
   if (b.t % 40 == 0) {
     for (let g = 0; g < b.foeGuns; g++) {
       let targets = [0, 1, 2].filter(i => battleOurs(b, i) > 0)
       if (!targets.length) break
       let i = targets[Math.floor(battleRand(b) * targets.length)]
-      battleLoss(b, i, 'ours', battleRound(b, b.short.sheet ? 0.8 : 0.5))
+      battleLoss(b, i, 'ours', battleRound(b, (0.5 + 0.3 * b.short.sheet) / worth.size))
       events.push(['gun', 'theirs', i])
     }
-    for (let g = 0; g < b.guns && !b.short.powder; g++) {
+    for (let g = 0; g < b.guns; g++) {
+      if (battleRand(b) < b.short.powder) continue
       let i = Math.floor(battleRand(b) * 3)
       battleLoss(b, i, 'foe', battleRound(b, 0.5))
       // our guns silence theirs now and then
@@ -252,13 +291,13 @@ function battleStep(b) {
   for (let i = 0; i < 3; i++) {
     let s = b.sectors[i], ours = battleOurs(b, i), foe = s.foe
     let attacking = b.companies.reduce((n, c) => n + (c.sector == i && c.order == 'attack' ? c.n : 0), 0)
-    let ourP = ours * (b.short.powder ? 0.35 : 1) * battleMorale(s.morale) * (1 + Math.min(0.3, s.players * 0.08))
+    let ourP = ours * worth.hit * (b.luck || 1) * (1 - 0.65 * b.short.powder) * battleMorale(s.morale) * (1 + 0.3 * Math.min(1, s.players / battleClamp(b.n, 1, 8)))
     let foeP = foe * battleMorale(s.foeMorale)
     if (ours > 0 && foe > 0) {
       // behind walls the defender loses less; an advance under their guns costs twice as much
-      let walls = !b.short.sheet && attacking * 2 < ours ? 0.7 : 1
+      let walls = attacking * 2 < ours ? 0.7 + 0.3 * b.short.sheet : 1
       let cover = attacking * 2 >= ours && b.foeGuns > 0 && phase == 'assault' ? 2 : 1
-      let lostOurs = battleRound(b, foeP * BATTLE_KILL * strength * walls * cover * (b.short.water ? 1.6 : 1))
+      let lostOurs = battleRound(b, foeP * BATTLE_KILL * strength * walls * cover * (1 + 0.6 * b.short.water) / worth.size)
       let lostFoe = battleRound(b, ourP * BATTLE_KILL * strength * (attacking * 2 < ours ? 1.1 : 0.9))
       battleLoss(b, i, 'ours', lostOurs)
       battleLoss(b, i, 'foe', lostFoe)
@@ -277,10 +316,8 @@ function battleStep(b) {
     s.push = battleClamp(s.push, -1, 1)
     if (s.line != was) events.push(['line', i, s.line > was ? 1 : -1])
     // bread brings morale back
-    if (!b.short.bread) {
-      s.morale = Math.min(100, s.morale + 1)
-      s.foeMorale = Math.min(100, s.foeMorale + 0.5)
-    }
+    s.morale = Math.min(100, s.morale + 1 - b.short.bread)
+    s.foeMorale = Math.min(100, s.foeMorale + 0.5)
     s.wait = Math.max(0, s.wait - BATTLE_STEP)
   }
   battleReinforce(b, events)
@@ -289,7 +326,7 @@ function battleStep(b) {
   if (!b.boss && phase == 'command' && battleTaken(b) >= 2) { b.boss = true; b.hp = b.hpMax; events.push(['boss']) }
   if (b.boss && b.hp > 0) {
     let storm = [0, 1, 2].reduce((n, i) => n + (b.sectors[i].line >= 1 ? battleOurs(b, i) : 0), 0)
-    b.hp = Math.max(0, b.hp - b.hpMax * Math.min(1, storm / (b.foeStart * 0.3)) / 20)
+    b.hp = Math.max(0, b.hp - b.hpMax * Math.min(1, storm * worth.size / (b.foeStart * 0.3)) / 20)
   }
   const result = battleVerdict(b)
   return result ? battleEnd(b, result, events) : events
@@ -298,8 +335,9 @@ function battleStep(b) {
 // Reserves go where the line is weakest: one company of ours every 30 s at most, theirs in small groups
 function battleReinforce(b, events) {
   const behind = b.companies.filter(c => c.sector == BATTLE_RESERVE && c.n > 0 && !c.owner)
-  const need = [0, 1, 2].filter(i => b.sectors[i].wait == 0 && battleOurs(b, i) < b.sectors[i].foe * 1.05 + 1)
-    .sort((x, y) => (battleOurs(b, x) - b.sectors[x].foe) - (battleOurs(b, y) - b.sectors[y].foe))
+  const size = battleWorth(b).size, ours = i => battleOurs(b, i) * size
+  const need = [0, 1, 2].filter(i => b.sectors[i].wait == 0 && ours(i) < b.sectors[i].foe * 1.05 + 1)
+    .sort((x, y) => (ours(x) - b.sectors[x].foe) - (ours(y) - b.sectors[y].foe))
   if (behind.length && need.length) {
     let c = behind[0], i = need[0]
     c.sector = i
@@ -309,9 +347,9 @@ function battleReinforce(b, events) {
   }
   if (b.foeReserve <= 0 || b.phase == 'guns') return
   let weak = 0
-  for (let i = 1; i < 3; i++) if (b.sectors[i].foe - battleOurs(b, i) < b.sectors[weak].foe - battleOurs(b, weak)) weak = i
+  for (let i = 1; i < 3; i++) if (b.sectors[i].foe - ours(i) < b.sectors[weak].foe - ours(weak)) weak = i
   const n = Math.min(b.foeReserve, b.phase == 'counter' ? 3 : 1)
-  if (b.sectors[weak].foe < battleOurs(b, weak) * 1.2 + 3) { b.sectors[weak].foe += n; b.foeReserve -= n }
+  if (b.sectors[weak].foe < ours(weak) * 1.2 + 3) { b.sectors[weak].foe += n; b.foeReserve -= n }
 }
 
 // no witness, a restart or a slow server: the rest is fought in figures
