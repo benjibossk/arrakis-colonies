@@ -16,7 +16,7 @@ math.random = () => roll
 const base = {
   Math: math, console, Java: { loadClass: () => any, tryLoadClass: () => any },
   ServerEvents: new Proxy({}, { get: (t, k) => k === 'tick' ? f => ticks.push(f) : any }),
-  getFaction: () => faction, getRep: () => 0, choamEmbargoed: () => false,
+  getFaction: () => faction, getRep: () => 0, choamEmbargoed: () => false, leadPriced: () => false,
   difficulty: () => ({ noise: 1, camp: 1 }), TR: () => any
 }
 for (const k of ['PlayerEvents', 'EntityEvents', 'BlockEvents', 'ItemEvents', 'LevelEvents', 'NetworkEvents', 'Item', 'Text']) base[k] = any
