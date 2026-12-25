@@ -265,7 +265,7 @@ A **group** is 3 to 12 soldiers of the same army. A player commands up to three 
 - A fed post makes 1 spice a day, plus 1 per squad, and keeps 15 at most until a player collects it.
 - A raid is announced one war day before (35 % a war day, never in the first 2 days). The enemy must hold the flag alone; the fight lasts 5 minutes at most. If nobody comes, the number of men decides.
 - Nothing is counted while no player of the House is online.
-- The Escort order exists in the soldiers (`dune-creatures`) and is used by convoys. The command baton is not part of this batch.
+- The Escort order exists in the soldiers (`dune-creatures`), for the baton of the front and for convoys.
 
 FTB Chunks claims and MineColonies borders protect what players build. **They are never conquered**, and an outpost cannot be placed inside them. A House that loses all its outposts keeps its bases.
 
