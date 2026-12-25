@@ -35,7 +35,7 @@ function campaign(api, seed, days, mode, houses) {
     const forecast = api.warForecast(st)
     const winner = api.warTurn(st, api.warSeeded(st.seed))
     eq(forecast, st.news.filter(n => n[0] == 'taken' || n[0] == 'held'), `seed ${seed} day ${st.day}: the forecast was wrong`)
-    if (winner) { out.winners.push(winner); if (!out.first) out.first = st.day; api.warTriumph(st, winner) }
+    if (winner) { out.winners.push(api.warTriumph(st, winner)); if (!out.first) out.first = st.day }
     out.taken += st.news.filter(n => n[0] == 'taken').length
     api.WAR_KEYS.forEach(h => {
       const n = api.warLandsOf(st, h).length

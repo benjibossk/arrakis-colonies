@@ -74,9 +74,9 @@ function actTriumph(s, p) {
   if (won) return // the House already rules, this player only ends the story
   if (typeof battleActHeld == 'function' && battleActHeld(s, p, h)) return // the great battle first (dune_battle.js)
   const st = warGet(s)
-  warTriumph(st, h)
+  const crowned = warTriumph(st, h)
   warPut(s, st)
-  warCrown(s, st, h)
+  warCrown(s, st, crowned, h)
 }
 // Once, when the last act opens: where to go
 function actCall(s, p) {
