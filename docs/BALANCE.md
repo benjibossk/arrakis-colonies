@@ -90,6 +90,7 @@ A game day is 20 minutes. For comparison, spice alone in the middle of the game 
 | Trade, both fares paid for each load | 198 solari a day on the four routes, bargain won every day | `tools/test_trade.js` |
 | Trade, crates stored in advance | 148 a day at one counter without moving; 279 a day on a round of the four counters, a fare for each | same test, limits 155 and 400 |
 | Trade, no fare at all | 453 a day on the four routes: a ceiling only, since every traveller pays his own seat | same test, limit 460 |
+| Trade contracts | 148 a day, taken back from later trade profits: with the counter, no more than the counter alone | `tools/test_contracts.js` |
 | Factory orders | 392 every 5 days, so 78 a day; the materials cost more when bought at the caravans | `tools/test_orders.js` |
 | Champions | 120 each, six every 5 days: 144 a day; 216 when every plan is known (60 instead of the fragment) | by hand, from `dune_champions.js` |
 | Plan fragments | cost 120 each from a leader, one every 3 days | `dune_plans_engine.js` |

@@ -870,3 +870,39 @@ The one timed step took 27 % of its estimate. If the additions came out at 27 % 
 | 13 | Caladan, CHOAM, Spacing Guild, Heighliner |
 
 Some pages mix the first books, the *memories*, films and games. Read the reference of each sentence, not only the page. *Assassins' Handbook*, *Master of Assassins* and *Mimic film* are named by other pages but have no page of their own in the export, nor has Enfeil. *Desert War* mixes the first books with later ones.
+
+---
+
+## Trade contracts (built)
+
+`/dune_contracts`, or the button beside the trade counter. Rules in `dune_contracts_engine.js`, game side in
+`dune_contracts.js`, test in `tools/test_contracts.js`. Opens with the voyages. One contract at a time.
+
+A contract is a client, goods or a plan copy, one rule and a reward. 28 jobs, four offered a day, four different rules.
+
+| Rule | How it changes the trip |
+| --- | --- |
+| Fragile | three blows, falls or blasts break the cargo |
+| Contraband | no weapon or armour at loading and delivery, or a bribe of 30 % |
+| Sworn peace | no kill at all while loaded |
+| Urgent | before the next war day ends |
+| Enemy buyer | the client fights your House: no colours at delivery, your House minds |
+| Proof of make | the goods are crafted after the contract is taken |
+| Two buyers | one load, choose who gets it; the other remembers |
+| Three deliveries | three places, paid at the last |
+| Hidden origin | pay a broker on Arrakis before delivering |
+
+Choices made:
+
+- Goods are taken at loading. A broken rule or a death gives half back, giving up gives all back and uses the offer.
+- Loading is done at a spaceport of a world where no client of that contract waits.
+- Rewards: solari, a plan fragment (solari once the team has every plan) or standing.
+- Money: 148 solari a day at most, and it is an advance: the trade counter takes it back from later profits
+  (never more than five days of it). A player who does both earns no more than the counter alone paid.
+  The test reads the shop prices: no contract sells bought goods at a profit.
+- Known limit: customs looks at the player at loading and delivery only.
+
+Hours, guessed with the rates of the recount (3 / 8 min a trip), each job done once: 26 jobs for most Houses
+(enemy buyers depend on the House, 24 for the Bene Gesserit), so **1.3 h low, 3.5 h probable**. Nine are a first
+time under their rule, the rest is half varied. Days of waiting and the crafting of the goods are not counted.
+Jobs with a plan copy also need that plan.
