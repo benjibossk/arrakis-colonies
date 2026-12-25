@@ -440,3 +440,19 @@ Two parts can be tested without the game: `FlowField` and `CombatResolver` must 
 - Whether Accelerated Rendering accepts our relief layers.
 - Whether the terms of Recruits allow our use in a modpack. The text on its page is not clear to us.
 - How far a uniform squad feels alive to players. Only a played test can say it.
+
+## First results (2026-12-25)
+
+R1, current soldiers, measured (M) with `/dunebattle bench vanilla`. Flat sand world, no colony, one server and one client on the same PC, fixed camera, 1600x900, view distance 10, no frame limit. 60 s of warm-up, 120 s measured, median of three runs.
+
+| Soldiers | Tick average | Tick P95 | Tick P99 | FPS average | 1% low |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 2.9 ms | 3.4 ms | 3.8 ms | 1659 | 475 |
+| 40 | 4.5 ms | 5.7 ms | 6.6 ms | 262 | 125 |
+| 100 | 6.8 ms | 8.5 ms | 9.6 ms | 118 | 61 |
+| 200 | 10.2 ms | 12.6 ms | 14.3 ms | 73 | 38 |
+
+- The tick and FPS targets for 100 and 200 soldiers hold with the current soldiers, so the light soldier per squad is not needed yet.
+- Another program was using about two cores during part of the runs with 100 and 200 soldiers, so these figures are more likely too high than too low.
+- Not measured: a real world with colonies and factories, shaders, network traffic, several players, 400 soldiers.
+- The cap stays at 120 until a full battle has been measured in a real world.
