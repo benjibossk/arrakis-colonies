@@ -4,6 +4,8 @@
 // at the first era and keeps what was already done. Nothing here touches a base or a colony.
 
 const eraMem = { told: {}, waits: false }
+// deeds that change what follows: the group is told at once what they open and what they cost
+const ERA_TOLD = ['desert_green', 'desert_kept', 'alia_falls', 'alia_saved']
 
 const eraLoad = s => erasState(String(s.persistentData.getString('dune_eras') || ''))
 const eraSave = (s, st) => s.persistentData.putString('dune_eras', JSON.stringify(st))
@@ -23,6 +25,7 @@ function eraDeed(s, id) {
   const st = eraLoad(s)
   st.tally[id] = (st.tally[id] || 0) + 1
   eraSave(s, st)
+  if (ERA_TOLD.indexOf(id) >= 0) s.tell(TR('e3_told.' + id).color('gold'))
 }
 
 // ---------- what other scripts ask ----------

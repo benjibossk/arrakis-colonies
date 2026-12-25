@@ -91,13 +91,19 @@ BlockEvents.rightClicked(e => {
 })
 
 // ---------- the days ----------
+// The desert of the third era (dune_eras_engine.js): 'green' once the qanats are mended, 'kept' once they are broken, else ''
+const greenDesert = server => eraChoice(eraLoad(server), 'desert')
+// Water a region loses a day: the qanats spare the wide ones, the open desert takes one more everywhere
+const greenThirst = (stage, desert) => desert == 'green' ? 1 : (stage >= 2 ? 2 : 1) + (desert == 'kept' ? 1 : 0)
+// The stage that keeps the spice away: with the desert kept, the worms come back one stage closer
+const greenBlow = (server, x, z) => Math.max(0, greenStage(server, x, z) - (greenDesert(server) == 'kept' ? 1 : 0))
 // The sun takes one literjon a day, two from a region that is already green enough to sweat; dead trees are struck off
 function greenDay(server) {
-  const data = greenData(server), lvl = server.getLevel('dune:arrakis')
+  const data = greenData(server), lvl = server.getLevel('dune:arrakis'), desert = greenDesert(server)
   Object.keys(data.cells).forEach(key => {
     let cell = data.cells[key], before = greenOf(cell)
     cell.p = cell.p.filter(t => !lvl.hasChunk(t[0] >> 4, t[2] >> 4) || String(lvl.getBlock(t[0], t[1], t[2]).id).indexOf('mesquite') >= 0)
-    cell.w = Math.max(0, cell.w - (before >= 2 ? 2 : 1))
+    cell.w = Math.max(0, cell.w - greenThirst(before, desert))
     if (greenOf(cell) < before) {
       let at = key.split(',')
       server.players.forEach(q => {

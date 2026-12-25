@@ -7,7 +7,8 @@ const ERA_VOTE_HOURS = { next: 24, cycle: 72 }
 const ERA_HISTORY = 24, ERA_LINES = 5
 // useful deeds counted by eraDeed; the content of docs/MORE_CONTENT.md counts under these names
 const ERA_DEEDS = ['warden', 'last_act', 'enfeil_won', 'battle_arrakeen', 'battle_enfeil', 'tender', 'industry', 'inspection', 'case',
-  'station', 'dig', 'giedi', 'raid', 'trial', 'blade', 'matter', 'company', 'goods']
+  'station', 'dig', 'giedi', 'raid', 'trial', 'blade', 'matter', 'company', 'goods',
+  'desert_green', 'desert_kept', 'alia_falls', 'alia_saved']
 
 // milestones: done when any of its [fact, need] is reached, counted since the era began.
 // hinges: two options, the first is the choice of the books. deed: [fact, option] settles it without a vote.
@@ -39,12 +40,29 @@ const ERAS = [
       { id: 'conspiracy', options: ['found', 'missed'], deed: [['conspiracy_found', 'found'], ['conspiracy_missed', 'missed']], war: {} },
       { id: 'ghola', options: ['trusted', 'refused'], deed: [['ghola_trusted', 'trusted'], ['ghola_refused', 'refused']], war: {} }
     ]
+  },
+  {
+    n: 3, id: 'children',
+    banner: 'green_banner[banner_patterns=[{pattern:"minecraft:half_horizontal_bottom",color:"yellow"},{pattern:"minecraft:circle",color:"blue"}]',
+    milestones: [
+      { id: 'expedition', any: [['warden', 1], ['mission', 1]] },
+      { id: 'boss', any: [['warden', 2], ['last_act', 1], ['mission', 3]] },
+      // two ends for the same chapter, and the great battle for those who would rather fight it there
+      { id: 'final', any: [['c5fall', 1], ['c5saved', 1], ['battle_arrakeen', 1]] }
+    ],
+    hinges: [
+      { id: 'alia', options: ['falls', 'saved'], deed: [['alia_falls', 'falls'], ['alia_saved', 'saved']],
+        war: { falls: { aim: { fremen: 5 }, pool: { fremen: 4 } }, saved: { aim: { atreides: 5 }, pool: { atreides: 4 } } } },
+      // what it changes in the world: greenThirst and greenBlow (dune_green.js)
+      { id: 'desert', options: ['green', 'kept'], deed: [['desert_green', 'green'], ['desert_kept', 'kept']], war: {} }
+    ]
   }
 ]
 
 // The chapters of the books (docs/BOOKS_COVERAGE.md, 9): filled by dune_story_<id>.js
 // { id, era, parts: [operation, in order], voices: { operation: { step: speaker } } }
 // after: the chapter that comes first. free: its operations are offered in any order.
+// need: [hinge, answer] offers it for that answer only: another chapter then takes the other answer.
 const CHAPTERS = []
 
 // One per era, chosen by the group, kept through the eras and the cycles. off: the system it helps does not exist yet.
@@ -82,6 +100,7 @@ function eraGate(st, op, done) {
   if (!c) return true
   if (st.era < c.era) return false
   if (c.after && CHAPTERS.some(x => x.id == c.after && !chapterDone(x, done))) return false
+  if (c.need && eraTook(st, c.need[0], c.era) != c.need[1]) return false
   if (c.free) return true
   return c.parts.slice(0, c.parts.indexOf(op)).filter(x => !done[x]).length == 0
 }
@@ -112,6 +131,17 @@ const eraLegacies = st => Object.keys(LEGACIES).filter(k => !LEGACIES[k].off && 
 function eraLast(st, hinge) {
   const pages = st.past.filter(p => !!p.hinges[hinge])
   return pages.length ? pages[pages.length - 1].hinges[hinge] : ''
+}
+// The answer to a hinge of this era: by a deed while the era runs (never the one of the cycle before), then as its page keeps it
+function eraTook(st, hinge, era) {
+  if (st.era != era) return eraLast(st, hinge)
+  const h = ERAS.filter(e => e.n == era)[0].hinges.filter(x => x.id == hinge)[0], deed = eraDeedOf(st, h, st.tally)
+  return deed ? deed[1] : ''
+}
+// The answer in force in the world: today's deed, else the last page that has one
+function eraChoice(st, hinge) {
+  const era = ERAS.filter(e => e.hinges.some(h => h.id == hinge))[0]
+  return eraTook(st, hinge, era.n) || eraLast(st, hinge)
 }
 // "no" stays in the era. A new cycle opens once the second era has been lived.
 function eraGoOptions(st) {
