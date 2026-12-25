@@ -105,13 +105,13 @@ About 15 minutes. It is the "crossing" and "landing" part of the expedition prop
 | 1. The crossing | One minute in the hold of the transport: prayer, amber light, briefing in three lines. The ship does not fly; it stands on the pad and the players are moved into it | the ramp opens |
 | 2. Under fire | Cross the beach from cover to cover. Beach turrets and the lower rows of the tower fire. A turret sinks for a few seconds after a burst: that is the moment to run | first player in the front trench |
 | 3. The trenches | Clear two lines hand to hand. An officer holds the second one. Once it is taken the beach turrets stay down and the return point moves up | officer dead |
-| 4. The shield | Plant the three piercers at the foot of the tower, eight seconds each. The tower turns red. The upper rows now fire at the foot too | three piercers planted |
-| 5. The stone burner | Bring the case under the tower, at walking pace: anyone who runs is pushed back by the shield. Arm it for eight seconds in the pit, then leave | burner armed |
+| 4. The shield | Plant the three piercers at the foot of the tower, eight seconds each. A stone awning over each one hides the worker from the guns; the first two piercers each bring out reinforcements. The upper rows now fire at the foot too | three piercers planted |
+| 5. The stone burner | Bring the case under the tower, at walking pace: anyone who runs is pushed back by the shield. Arm it for eight seconds in the pit (no gun points straight down, but the soldiers follow), then leave | burner armed |
 | 6. The fall | Twenty seconds to get out. White light, no crater. Whoever stands in the open facing it is blind for ten seconds; behind a wall or with the back turned, nothing | tower down |
 | 7. Hand to hand | No more guns. Three waves come out of the wreck and one from the beach behind, with the last officer | last officer dead |
 
 **Failure is a delay, not a loss.** A dead player comes back at the current return point,
-gear kept, after 10 seconds. The case dropped by a dead carrier lies where it fell and goes back to
+gear kept and wounds healed, after 10 seconds. Each step after the beach starts with eight seconds of regeneration. The case dropped by a dead carrier lies where it fell and goes back to
 the last return point after 60 seconds. The attempt fails after 30 minutes, or when
 nobody is left alive or connected for 60 seconds; the finished steps are kept for the next try that
 evening. Nothing is taken from the players.
@@ -162,7 +162,8 @@ Wallach IX, not in a small private dimension. Everybody shares it, so:
   1. refuse if a player who is not in the group stands in the box; warn that player;
   2. `forceload` the box, wait for the chunks, one piece per second;
   3. kill the soldiers, dropped items and old markers, then
-     `place template <piece> <origin> <rotation>` for tower, trenches, landing. Origins of a turned field: section 2;
+     place tower, trenches and landing with `placeInWorld`. Not with `/place template`: its loading check forgets the
+     rotation and refuses a turned field ("not loaded"). Origins of a turned field: section 2;
   4. empty or refill the two chests, then remove the `forceload`.
 - **Safe zone.** No claim, no colony and no block change in the box plus 32 blocks. The rest of the
   planet follows the ordinary rules, or is refused as a whole: see section 6.
@@ -242,7 +243,7 @@ The barrels are decoration; the script fires.
 
 - One item, `dune:stone_burner`, never craftable, stack of one, given at `burner_case` and
   deleted at the end of the attempt and on leaving the dimension. It does nothing elsewhere.
-- Carrier: Slowness II alone, Slowness I with a partner within six blocks, no sprint, and no
+- Carrier: Slowness I alone, normal walk with a partner within six blocks, no sprint, and no
   weapon since the case must stay in the hand.
 - **No explosion at all**, neither `/summon tnt` nor `level.explode`. The light is a title,
   particles, a sound and `effect give ... blindness 10`.
@@ -251,7 +252,7 @@ The barrels are decoration; the script fires.
 
 1. Move every player still inside the tower box to the nearest `melee` place, before any block changes.
 2. Kill the soldiers, dropped items and `dune_enfeil` markers in the box.
-3. `place template dune:enfeil_okimora_fallen X Y Z`, same origin, under the white light.
+3. Place `dune:enfeil_okimora_fallen` at the same origin, under the white light.
 4. Give everyone Resistance for three seconds and check that nobody stands in a block.
 
 The template is 72x57x72, about 295,000 positions in one tick. **Measure this on the test

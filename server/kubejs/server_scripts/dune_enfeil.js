@@ -63,11 +63,20 @@ function enfFill(s, f, x1, y1, z1, x2, y2, z2, rest) {
   const a = enfAt(f, x1, y1, z1), b = enfAt(f, x2, y2, z2)
   enfDo(s, `fill ${Math.floor(a[0])} ${a[1]} ${Math.floor(a[2])} ${Math.floor(b[0])} ${b[1]} ${Math.floor(b[2])} ${rest}`)
 }
+// Not /place template: its loading check forgets the rotation, so a turned field is refused as "not loaded"
+const EnfPlace = Java.loadClass('net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings')
+const EnfTurn = Java.loadClass('net.minecraft.world.level.block.Rotation')
+const EnfPos = Java.loadClass('net.minecraft.core.BlockPos')
+const EnfId = Java.loadClass('net.minecraft.resources.ResourceLocation')
 function enfPiece(s, f, piece, x, y, z) {
-  const a = enfAt(f, x, y, z)
-  const t0 = Date.now()
-  enfDo(s, `place template dune:${piece} ${Math.floor(a[0])} ${a[1]} ${Math.floor(a[2])} ${['none', 'clockwise_90', '180', 'counterclockwise_90'][f.r]}`)
-  console.info(`Enfeil: ${piece} placed in ${Date.now() - t0} ms`)
+  const a = enfAt(f, x, y, z), level = s.getLevel(ENF_DIM), t0 = Date.now()
+  let ok = false
+  try {
+    let at = new EnfPos(Math.floor(a[0]), a[1], Math.floor(a[2])), found = level.getStructureManager().get(EnfId.parse('dune:' + piece))
+    if (found.isPresent()) ok = found.get().placeInWorld(level, at, at, new EnfPlace().setRotation(EnfTurn.values()[f.r]), level.random, 2)
+  } catch (err) { console.error(`Enfeil: ${piece}: ${err}`) }
+  if (ok) console.info(`Enfeil: ${piece} placed in ${Date.now() - t0} ms`)
+  else console.error(`Enfeil: ${piece} could not be placed`)
 }
 // Every chunk of the field, one command each: generating them all in one tick would freeze the server
 function enfChunks(f, margin) {
@@ -243,6 +252,8 @@ function enfUp(s, p) {
   if (!p.persistentData.getBoolean('enf_down')) return
   p.persistentData.putBoolean('enf_down', false)
   s.runCommandSilent(`gamemode survival ${p.username}`)
+  // the death was cancelled, so the limb wounds of Legendary Survival Overhaul are still there
+  s.runCommandSilent(`bodydamage ${p.username} heal ALL 100`)
 }
 
 // ---------- steps ----------
@@ -256,6 +267,7 @@ function enfStep(s, run, step) {
     enfTitle(s, run, 'enfeil.step.' + step, 'gold', 'enfeil.goal.' + step)
     enfSay(s, run, TR('enfeil.goal.' + step).color('yellow'))
   }
+  if (step > 2) enfHere(s, run).forEach(q => s.runCommandSilent(`effect give ${q.username} minecraft:regeneration 8 2 true`))   // a breath between two fights
   enfDo(s, 'bossbar add dune:enfeil ""')
   enfDo(s, `bossbar set dune:enfeil name ${TJ('enfeil.step.' + step, 'gold')}`)
   enfDo(s, 'bossbar set dune:enfeil color ' + (step == 4 ? 'blue' : step == 6 ? 'white' : 'red'))
@@ -272,6 +284,9 @@ function enfStep(s, run, step) {
     ENF_PIERCERS.forEach(p => {
       enfSet(s, run.f, p[0], 8, p[1], 'create:brass_casing')
       enfSet(s, run.f, p[0], 9, p[1], 'create:mechanical_drill[facing=down]')
+      // an awning of stone: whoever works on the beach side of the piercer is out of the tower's sight
+      ;[[-3, -3], [3, -3], [-3, 3], [3, 3]].forEach(o => enfFill(s, run.f, p[0] + o[0], 8, p[1] + o[1], p[0] + o[0], 10, p[1] + o[1], 'minecraft:polished_blackstone_wall'))
+      enfFill(s, run.f, p[0] - 3, 11, p[1] - 3, p[0] + 3, 11, p[1] + 3, 'minecraft:polished_blackstone_slab')
     })
   }
   if (step == 5) {
@@ -316,6 +331,11 @@ function enfSees(level, g, q) {
   if (d < 4 || d > ENF_RANGE || (dx * g.d[0] + dz * g.d[1]) / d < 0.5) return false
   return enfClear(level, [g.at[0], g.at[1] + 0.5, g.at[2]], [q.x, q.y + 1, q.z], q)
 }
+// The bottom of the pit is straight under the tower: no gun points that far down, only soldiers come
+function enfPit(f, q) {
+  const l = enfIn(f, q.x, q.y, q.z)
+  return l[1] < 7 && Math.hypot(l[0] - 36, l[2] - 36) < 5
+}
 function enfFire(s, run, level) {
   const now = run.fight
   let busy = 0
@@ -325,10 +345,10 @@ function enfFire(s, run, level) {
     if (g.state == 1) {                        // warning: a red line follows the target
       busy++
       let q = s.players.find(o => dvId(o) == g.who)
-      if (!q || q.isSpectator() || String(q.level.dimension) != ENF_DIM) { g.state = 3; g.t = now + 40; return }
+      if (!q || q.isSpectator() || String(q.level.dimension) != ENF_DIM || enfPit(run.f, q)) { g.state = 3; g.t = now + 40; return }
       g.aim = [q.x, q.y + 1, q.z]
       if (now % 5 == 0) enfBeam(level, from, g.aim, ENF_RED, 2)
-      if (now >= g.t) { g.state = 2; g.t = now; g.shots = 0 }
+      if (now >= g.t) { g.state = 2; g.t = now + 9; g.shots = 0 }   // time for a runner to be elsewhere
     } else if (g.state == 2) {                 // three shots at the place where the target was
       busy++
       if (now < g.t) return
@@ -343,7 +363,7 @@ function enfFire(s, run, level) {
     } else if (now >= g.t) g.state = 0
   })
   if (now % 10 != 0 || busy >= 1 + run.n) return
-  const prey = enfFighters(s, run).filter(q => !q.isCreative())
+  const prey = enfFighters(s, run).filter(q => !q.isCreative() && !enfPit(run.f, q))
   if (!prey.length) return
   const q = prey[Math.floor(Math.random() * prey.length)]
   const ready = run.guns.filter(g => g.state == 0).sort((a, b) => Math.hypot(a.at[0] - q.x, a.at[2] - q.z) - Math.hypot(b.at[0] - q.x, b.at[2] - q.z))
@@ -454,7 +474,9 @@ function enfPierce(s, run, p, i) {
   soundAt(p.level, a[0], a[1], a[2], 'minecraft:block.beacon.deactivate', 'blocks', 4, 0.5)
   const done = d.done.filter(v => v >= 160).length
   enfSay(s, run, TR('enfeil.pierced', done).color('aqua'))
-  if (done == 3) enfStep(s, run, 5)
+  if (done == 3) { enfStep(s, run, 5); return }
+  // the garrison comes out for whoever touches its shield
+  for (let k = 0; k < 1 + Math.ceil(run.n / 2); k++) enfTroop(s, run, 'knight', enfSpot(s, run.f, q[0], 8, q[1] - 9, 3))
 }
 function enfCase(s, run, x, z) {
   const a = enfSpot(s, run.f, x, run.step == 5 && z < 100 ? 5 : 8, z, 3)
@@ -488,12 +510,12 @@ function enfCarry(s, run, level) {
   d.lost = 0
   if (run.t % 20 == 0) {
     let helped = enfFighters(s, run).some(o => dvId(o) != dvId(q) && o.distanceToSqr(q) < 36)
-    s.runCommandSilent(`effect give ${q.username} minecraft:slowness 2 ${helped ? 0 : 1} true`)
+    if (!helped) s.runCommandSilent(`effect give ${q.username} minecraft:slowness 2 0 true`)
   }
   if (q.isSprinting()) q.setSprinting(false)
   const l = enfIn(run.f, q.x, q.y, q.z), far = Math.hypot(l[0] - 36, l[2] - 36)
   if (far > 3 || Math.abs(l[1] - 4) > 2) {
-    d.arm = 0
+    d.arm = Math.max(0, (d.arm || 0) - 2)   // pushed out: the work is lost little by little
     enfBar(s, run, Math.max(0, 1 - far / 60) * 0.8)
     return
   }
@@ -746,6 +768,19 @@ BlockEvents.placed(enfKeep)
 LevelEvents.beforeExplosion(e => { if (enfShut(e.level, e.x, e.z)) e.cancel() })
 ItemEvents.dropped('dune:stone_burner', e => { if (e.itemEntity) e.itemEntity.discard() })
 
+// A restart in the middle of a battle leaves its chunks loaded, its soldiers standing and its bar on the screens
+ServerEvents.loaded(e => {
+  const s = e.server, f = enfLoad(s).f
+  if (!f) return
+  s.scheduleInTicks(100, () => {
+    if (enfRun) return
+    s.runCommandSilent('bossbar remove dune:enfeil')
+    enfClean(s, f)
+    const at = dvPlace(s, 'enfeil'), list = enfChunks(f, 16)
+    if (at) for (let i = -6; i <= 6; i++) for (let j = -6; j <= 6; j++) list.push([(at.x >> 4) + i, (at.z >> 4) + j])
+    enfForce(s, list, false)
+  })
+})
 PlayerEvents.loggedIn(e => {
   const p = e.player, s = e.server
   s.scheduleInTicks(40, () => {
@@ -776,8 +811,13 @@ ServerEvents.commandRegistry(e => {
     .then(C.literal('step').requires(op).then(C.argument('n', A.INTEGER.create(e)).executes(c => {
       const n = A.INTEGER.getResult(c, 'n')
       if (!enfRun || !enfRun.f || n < 2 || n > ENF_DONE_AT) return 0
-      Object.keys(enfRun.troops).forEach(id => enfRun.troops[id].ent.discard())
-      enfStep(c.source.server, enfRun, n)
+      // one tick later: commands run from inside a command wait for its end, and the soldiers are looked up at once
+      c.source.server.scheduleInTicks(1, () => {
+        if (!enfRun || !enfRun.f) return
+        Object.keys(enfRun.troops).forEach(id => enfRun.troops[id].ent.discard())
+        enfRun.troops = {}
+        enfStep(c.source.server, enfRun, n)
+      })
       return 1
     })))
     .then(C.literal('stop').requires(op).executes(c => { if (enfRun) enfFail(c.source.server, enfRun, 'enfeil.failed'); return 1 }))

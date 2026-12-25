@@ -104,6 +104,7 @@ function duneCampOf(ent) {
 // Reputation change for killing a guard of faction f
 function duneKillRep(mine, f) {
   const m = {}
+  if (!DUNE_SIDES[f]) return m      // House Synoche of Enfeil: nobody on Arrakis answers for it
   if (duneIsFriend(mine, f)) { m[f] = -3; return m }
   m[f] = -1
   DUNE_SIDES[f].enemies.forEach(x => { if (x != f) m[x] = 1 })

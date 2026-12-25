@@ -15698,11 +15698,11 @@ hash = "9c07787c222251718d61d0ff63bd3299d1f136b7e819b7110f1c3e846dbe3de2"
 
 [[files]]
 file = "kubejs/server_scripts/dune_enfeil.js"
-hash = "330debf85757def0da4057650be51c19650f4c82c2b8b96b6fd6bf76fa08599c"
+hash = "78cdf250dbc08a1a3e4569bcb1c7b28501e722f2c13684ee5d5059e455b89b4e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"
-hash = "abeff416f24de76a3520912a2478591a58ac141043131e4e17d0ef912c37c9ca"
+hash = "32dba21dcd2641eb4d135abc9f5bf7d2ff571b844c932fd4fcaf17e1addc95fb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_guild.js"

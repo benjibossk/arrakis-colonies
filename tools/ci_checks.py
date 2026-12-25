@@ -102,6 +102,7 @@ def main():
     errors += run(sys.executable, 'tools/i18n_check.py')
     errors += run('node', 'tools/test_bug_report.js')
     errors += run('node', 'tools/test_war.js')
+    errors += run(sys.executable, 'tools/check_rhino_const.py')
     errors += run(sys.executable, 'tools/sync_pack_kubejs.py', '--check')
     errors += run(sys.executable, 'tools/build_quests.py', '--check')
     errors += run(sys.executable, 'tools/build_house_skills.py', '--check')
