@@ -31,7 +31,7 @@ public final class DistantWakes {
     private static final int FORGET = 40;
     private static final double HEARD = 700, FELT = 450, CLOSE = 60;
     /** A plume drawn on the horizon is never smaller than this share of its size. */
-    private static final double SMALLEST = 0.4;
+    private static final double SMALLEST = 0.65;
     private static final Map<Integer, Wake> WAKES = new HashMap<>();
 
     private DistantWakes() {
