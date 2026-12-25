@@ -22,7 +22,7 @@ A kit unfolds into the ship; a helm steers it. One JSON file per ship in
 | escape_pod | 9 x 5 x 21 | 316 | 244 | 10 | 45 | flown |
 | worm_tractor | 35 x 20 x 17 | 2405 | 2013 | 6 | 18 | flown |
 | irulan_ship | 15 x 14 x 47 | 2892 | 2335 | 16 | 30 | flown |
-| sisterhood_ship | 17 x 19 x 63 | 3751 | 3158 | 15 | 26 | not flown yet |
+| sisterhood_ship | 17 x 19 x 63 | 3751 | 3158 | 15 | 26 | flown |
 | manta | 41 x 11 x 52 | 2026 | 1661 | 14 | 30 | flown |
 
 - **Size limits**: a Sable plot is 128 x 128 chunks (2048 x 2048 blocks), and nothing in `dune_ships` caps a ship. No
