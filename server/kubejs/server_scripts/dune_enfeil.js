@@ -272,7 +272,7 @@ function enfCall(s, p) {
   s.players.forEach(q => {
     q.tell(TR('enfeil.call.ask', p.username).color('gold'))
     const pad = enfPad(s)
-    if (pad) q.tell(TR('enfeil.call.pad', pad.x, pad.y, pad.z).color('yellow'))
+    q.tell((pad ? TR('enfeil.call.pad', pad.x, pad.y, pad.z) : TR('enfeil.call.join')).color('yellow'))
     if (dvId(q) != dvId(p) && enfFriend(q)) dvTellraw(s, q, [dvButton('enfeil.join.button', 'green', '/dune_enfeil join')])
   })
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:event.raid.horn', 'hostile', 24, 0.7)
