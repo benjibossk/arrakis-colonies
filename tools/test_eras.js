@@ -12,7 +12,7 @@ const { ERAS, CHAPTERS, LEGACIES, OPS, opsRoute, ERA_VOTE_HOURS, erasNew, erasSt
 let count = 0
 const test = (name, fn) => { fn(); count++ }
 const qs = st => st.vote.questions.map(q => q.id)
-const all = { mission: 3, warden: 2, last_act: 1, enfeil_won: 1, crown_muaddib: 1, c5fall: 1 }
+const all = { mission: 3, warden: 2, last_act: 1, enfeil_won: 1, crown_muaddib: 1, c5fall: 1, c6falls: 1 }
 const T0 = 1e12, HOUR = 3600000
 const answer = (st, who, go) => qs(st).forEach(q => eraVote(st, who, q, q == 'go' ? go : st.vote.questions.filter(x => x.id == q)[0].options[0]))
 const same = (a, b) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b))
@@ -221,7 +221,7 @@ test('data: hinges have two options, milestones have ways, only the first era ha
   })
 })
 
-const MEASURED = ['d1b', 'd2b', 'c5', 'c5fall', 'c5saved', 'd3'] // chapters whose step times come from distances, not from a plan
+const MEASURED = ['d1b', 'd2b', 'c5', 'c5fall', 'c5saved', 'd3', 'c6', 'c6falls', 'c6stands', 'd4'] // chapters whose step times come from distances, not from a plan
 test('chapters: their operations exist, each fits one evening, C1 is about four hours in all', () => {
   const seen = {}
   CHAPTERS.forEach(c => {
@@ -241,7 +241,7 @@ test('chapters: their operations exist, each fits one evening, C1 is about four 
         assert.ok(OPS[id].ways[w].some(s => c.voices[id][s.id]), id + ' ' + w + ': nobody speaks')
       })
       total += ctx.opsEstimate(id, ways[0])
-      Object.keys(c.voices[id]).forEach(step => assert.ok(ways.some(w => OPS[id].ways[w].some(s => s.id == step)), id + ' voice ' + step))
+      Object.keys(c.voices[id]).forEach(step => assert.ok(ways.some(w => OPS[id].ways[w].concat(((OPS[id].turns || {})[w] || []).map(t => t.step || {})).some(s => s.id == step)), id + ' voice ' + step))
       Object.keys(OPS[id].deeds || {}).forEach(w => assert.ok(OPS[id].ways[w] && ERAS[c.era - 1].hinges.some(h => (h.deed || []).some(d => d[0] == OPS[id].deeds[w])), id + ' deed ' + w))
     })
     if (c.id == 'c1') assert.ok(total >= 210 && total <= 270, 'total ' + total)

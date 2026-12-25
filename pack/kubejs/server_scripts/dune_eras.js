@@ -6,6 +6,7 @@
 const eraMem = { told: {}, waits: false }
 // deeds that change what follows: the group is told at once what they open and what they cost
 const ERA_TOLD = ['desert_green', 'desert_kept', 'alia_falls', 'alia_saved']
+const ERA_TOLD4 = ['emperor_falls', 'emperor_stands', 'reserve_sealed', 'reserve_shared']
 
 const eraLoad = s => erasState(String(s.persistentData.getString('dune_eras') || ''))
 const eraSave = (s, st) => s.persistentData.putString('dune_eras', JSON.stringify(st))
@@ -26,6 +27,7 @@ function eraDeed(s, id) {
   st.tally[id] = (st.tally[id] || 0) + 1
   eraSave(s, st)
   if (ERA_TOLD.indexOf(id) >= 0) s.tell(TR('e3_told.' + id).color('gold'))
+  if (ERA_TOLD4.indexOf(id) >= 0) s.tell(TR('e4_told.' + id).color('gold'))
 }
 
 // ---------- what other scripts ask ----------
@@ -187,6 +189,7 @@ function eraReset(s) {
   // these two remember a day of the war, which starts again at 0
   d.putString('dune_front_seen', '')
   d.putString('dune_choam', '')
+  d.putString('dune_quota', quotaKept(d.getString('dune_quota'))) // dune_quota_engine.js: the hidden spice stays
 }
 // What each player loses of it, at once or at the next visit
 function eraPlayerReset(p, missed) {

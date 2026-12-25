@@ -35,7 +35,10 @@ function tradeSellIn(s, p, k, n) {
   const got = tradeSell(book, String(p.uuid), k, held, tradeNow(s))
   tradeSave(s, book)
   // a contract paid ahead of the day comes off the profit (dune_contracts.js)
-  routesPay(p, got.solari - (typeof ctLevy == 'function' ? ctLevy(p, got.solari - held * TRADE[k].cost) : 0))   // dune_plans.js
+  const profit = got.solari - held * TRADE[k].cost
+  const levy = typeof quotaTakes == 'function' ? quotaTakes(s, profit) : 0   // dune_quota.js, only in the fourth era
+  routesPay(p, got.solari - levy - (typeof ctLevy == 'function' ? ctLevy(p, profit - levy) : 0))   // dune_plans.js
+  if (levy > 0) p.tell(TR('e4_quota.levy', String(levy)).color('gray'))
   p.tell(TR('trade.sold', String(held), tradeName(k), String(got.solari)).color('green'))
 }
 function tradeAsk(s, p, k) {

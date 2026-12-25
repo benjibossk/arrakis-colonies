@@ -8,7 +8,8 @@ const ERA_HISTORY = 24, ERA_LINES = 5
 // useful deeds counted by eraDeed; the content of docs/MORE_CONTENT.md counts under these names
 const ERA_DEEDS = ['warden', 'last_act', 'enfeil_won', 'battle_arrakeen', 'battle_enfeil', 'tender', 'industry', 'inspection', 'case',
   'station', 'dig', 'giedi', 'raid', 'trial', 'blade', 'matter', 'company', 'goods',
-  'desert_green', 'desert_kept', 'alia_falls', 'alia_saved']
+  'desert_green', 'desert_kept', 'alia_falls', 'alia_saved',
+  'emperor_falls', 'emperor_stands', 'reserve_sealed', 'reserve_shared']
 
 // milestones: done when any of its [fact, need] is reached, counted since the era began.
 // hinges: two options, the first is the choice of the books. deed: [fact, option] settles it without a vote.
@@ -55,6 +56,23 @@ const ERAS = [
         war: { falls: { aim: { fremen: 5 }, pool: { fremen: 4 } }, saved: { aim: { atreides: 5 }, pool: { atreides: 4 } } } },
       // what it changes in the world: greenThirst and greenBlow (dune_green.js)
       { id: 'desert', options: ['green', 'kept'], deed: [['desert_green', 'green'], ['desert_kept', 'kept']], war: {} }
+    ]
+  },
+  // its own economy: dune_quota_engine.js
+  {
+    n: 4, id: 'emperor',
+    banner: 'blue_banner[banner_patterns=[{pattern:"minecraft:curly_border",color:"black"},{pattern:"minecraft:circle",color:"orange"}]',
+    milestones: [
+      { id: 'expedition', any: [['warden', 1], ['mission', 1]] },
+      { id: 'boss', any: [['warden', 2], ['last_act', 1], ['mission', 3]] },
+      { id: 'final', any: [['c6falls', 1], ['c6stands', 1], ['battle_arrakeen', 1]] }
+    ],
+    hinges: [
+      { id: 'emperor', options: ['falls', 'stands'], deed: [['emperor_falls', 'falls'], ['emperor_stands', 'stands']],
+        war: { falls: { aim: { fremen: 5 }, pool: { fremen: 4 } }, stands: { aim: { atreides: 5 }, pool: { atreides: 4 } } } },
+      // the book leaves it hidden for fifteen centuries
+      { id: 'reserve', options: ['sealed', 'shared'], deed: [['reserve_sealed', 'sealed'], ['reserve_shared', 'shared']],
+        war: { sealed: { aim: { atreides: 3 }, pool: {} }, shared: { aim: { fremen: 3 }, pool: {} } } }
     ]
   }
 ]

@@ -356,7 +356,8 @@ test('in the game: customs, colours, and the levy of the counter', () => {
   c.c.ctDeliverIn(c.server, c.player, false); assert.ok(!c.c.ctRead(c.player).job); assert.ok(c.player.rep.fremen < 0)
 })
 test('the counter takes the levy and the spaceport offers the contracts', () => {
-  assert.ok(read('dune_trade.js').indexOf('ctLevy(p, got.solari - held * TRADE[k].cost)') > 0, 'no levy')
+  const trade = read('dune_trade.js')
+  assert.ok(trade.indexOf('const profit = got.solari - held * TRADE[k].cost') > 0 && trade.indexOf('ctLevy(p, profit - levy)') > 0, 'no levy')
   assert.ok(read('dune_voyages.js').indexOf("'/dune_contracts'") > 0)
 })
 test('every message of the game file is written in the language file', () => {

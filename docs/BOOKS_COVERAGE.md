@@ -318,6 +318,8 @@ Places, people and events are (W) unless marked. The steps, the choices offered 
 
 #### C6. The last desert and the makers of Ix (era 4)
 
+*Built in short form, 1 to 2.3 h: LIVING_STORY 6.6. In: the journals, the order, the river, Siona's friends, the bridge, our branch where he reigns on, the embassy, Goygoa. Not in: the Citadel and the walled Sareer as places, Kobat, Malky, Luyseyal and Topri, the ban on shields and atomics, the reader of the journals as an ally of era 5.*
+
 - **Place.** The Sareer, a walled desert of about 1,500 by 500 km in the book, one bounded region here. Inside it the Citadel; at its edge the Forbidden Forest, the Idaho River and its bridge; beyond, Onn, built where Arrakeen stood, and the village of Tuono. **Goygoa**, a village of black stone and orchard terraces on the site of old Shuloch, is where the family of the Duncan before this one lives; Siona takes the new one there.
 - **People.** Leto II; Moneo, once a rebel, now his steward; his daughter Siona; Nayla, a Fish Speaker with orders to obey Siona; the latest Duncan; Hwi Noree, ambassador of Ix. Also Kobat, the ambassador before her, who gave Duncan the lasgun and carried copies of the journals to Ix; Malky, her "uncle", killed by Moneo; the Reverend Mothers Anteac and Luyseyal; Topri, the contact between the rebels and the embassy; Irti, wife of the last Duncan.
 - **Fish Speakers.** Women only under Leto. They are soldiers, and also judges, priests, clerks and spies. Dark blue with a hawk on the left breast; Atreides green for the guard; black and gold with a mask for commanders. Stun clubs, whips and long knives; lasguns only for special troops.

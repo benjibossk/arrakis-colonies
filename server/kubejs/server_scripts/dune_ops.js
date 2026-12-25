@@ -196,6 +196,15 @@ function opsLantern(s, run, at) {
   for (let i = 0; i < 3; i++) opsPut(s, run, at.dim, x, y + i, z, 'minecraft:dark_oak_fence')
   opsPut(s, run, at.dim, x, y + 3, z, 'minecraft:lantern')
 }
+// Something built for one step (OPS_SCENES, dune_story_c6.js): only in the air, and taken away with the mission
+function opsScene(s, run, at, name) {
+  if (at.scene == name) return
+  at.scene = name
+  const x = at.x - 6, z = at.z - 2
+  let y = -999
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j += 2) y = Math.max(y, opsHigh(s, at, x + i, z + j))
+  OPS_SCENES[name].forEach(b => opsPut(s, run, at.dim, x + b[0], y + b[1], z + b[2], b[3].split('[')[0], b[3].indexOf('[') < 0 ? '' : b[3].slice(b[3].indexOf('['))))
+}
 // The step whose marks (caches, loads, traces) stand now: the present one, or the next one in the same place
 function opsMarkStep(run) {
   let steps = opsSteps(run), now = steps[run.step]
@@ -267,6 +276,7 @@ function opsPrepare(s, run, players) {
   }
   if (awake(at)) {
     if (step.place == 'cave' || step.place == 'watch' || step.place.indexOf('halt') == 0 || (OPS_PLACES[step.place] && !OPS_PLACES[step.place].find)) opsLantern(s, run, at)
+    if (step.scene) opsScene(s, run, at, step.scene)
     if (step.kind == 'clear' && !opsMem.ready.guards) {
       opsMem.ready.guards = true
       if (!run.spawned) run.spawned = opsGuards(step, run.n, run.diff)
@@ -486,6 +496,7 @@ function opsClose(s, data, won, counts) {
   }
   s.tell(TR(won ? 'op.' + run.id + '.won' : 'op.lost', opsName(run)).color(won ? 'green' : 'red'))
   if (first && OPS[run.id].deeds && OPS[run.id].deeds[run.way]) eraDeed(s, OPS[run.id].deeds[run.way]) // dune_eras.js
+  if (first && typeof quotaCount == 'function') quotaCount(s, run) // dune_quota.js
   opsForget(data)
   opsBarOff(s)
   opsMem.ready = {}
@@ -583,6 +594,7 @@ function opsStartCmd(s, p, id, way) {
   if (OPS[id].ways[way].some(step => step.place == 'store') && (!dvTravelOpen(p) || dvShut(s, 'giedi'))) { p.tell(TR('op.no_travel').color('red')); return }
   data.num++
   let run = opsStart(id, way, frontPlayerCount(s), difficultyName(s), data.num)
+  if (typeof quotaStart == 'function') quotaStart(s, run) // dune_quota.js, before the places: the steps depend on it
   run.places = opsPlaces(s, p, run)
   data.run = run
   data.dims = opsDims(data)
