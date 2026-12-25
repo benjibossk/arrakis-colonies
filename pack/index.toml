@@ -1842,55 +1842,55 @@ hash = "893cbbf271d81c5814f3bdfacd1350a27dc8b73c26de5c9bd4281ca27c54de95"
 
 [[files]]
 file = "kubejs/assets/dune_voice/lang/de_de.json"
-hash = "a8e4ebf85d75626415ea0de3d9c7ef098326baf89033c792ffe1c6a11ab4869b"
+hash = "19c33d22b8936bb586db9cbb73036fe20fb846a389b132682e4bbdad7b126743"
 
 [[files]]
 file = "kubejs/assets/dune_voice/lang/en_us.json"
-hash = "cffc88fa9246d9373c1f0bd22cbafa8701bd80bd72266572052efc7810442d2b"
+hash = "b17ba0b7cd35c0e4ddd45fa84e2516a8665b43eb89687eab035e8f88adc24a52"
 
 [[files]]
 file = "kubejs/assets/dune_voice/lang/es_es.json"
-hash = "f4837652616927c2ac7ee951cfedddc62e80e3f4f5a613297c5852b9cf2c1759"
+hash = "4b994446666a4dfeea5c4eccb3ad7acb0a6653e52cde89af949ee1befd6da27e"
 
 [[files]]
 file = "kubejs/assets/dune_voice/lang/fr_fr.json"
-hash = "05a528a1200c6bd60326b5dd6937647a141e8cc5bbb3ab330544d4b4fcc57946"
+hash = "7ce06a243c06d33982f23ccc15ef256198f3886a420ea18debeb7be15cb4c714"
 
 [[files]]
 file = "kubejs/assets/dune_voice/lang/it_it.json"
-hash = "e39ff6e9cc501b8cd3a0018b6b816e8ea8fd3ec9f96443b45be4f8c96006f1f4"
+hash = "4270550ffeeca4317b2977b16f89bd83193c04b9e17ac240f44330baced2aee0"
 
 [[files]]
 file = "kubejs/assets/dune_voice/lang/ja_jp.json"
-hash = "9a941415871007f2495390b152a2675dc6e523cf41a65d6e61a40851d290922f"
+hash = "6fa6beed83cea9c2dd65fe939b61ffec17529fa388e13f1c93b738c678d28419"
 
 [[files]]
 file = "kubejs/assets/dune_voice/lang/ko_kr.json"
-hash = "17ceaf726c56b6ad657a5b9225bebf8adf35fa3804986a7cd52c526e76b95033"
+hash = "46ff6d6445a21123e5947f2a1c68094b56d63a1ce7eaa5ab7586e7645c43a25e"
 
 [[files]]
 file = "kubejs/assets/dune_voice/lang/pl_pl.json"
-hash = "e0cfc0c9a959adfcbb35fff8448dfa6b9cf24cbb16d043bdc711c71ff930b7c8"
+hash = "6e23c8c52a5a586d628e8ec76ad22ec51773a2668018e19ef07da27de4e400b2"
 
 [[files]]
 file = "kubejs/assets/dune_voice/lang/pt_br.json"
-hash = "31a8de968197cbdb3ead7a14f970023b91919a63e5d06234297672d811bd73af"
+hash = "a78a1ce64c5925dc25c45d63512f7bd30e5182f4e411dfda16ad0d1f84a79a45"
 
 [[files]]
 file = "kubejs/assets/dune_voice/lang/ru_ru.json"
-hash = "635e54f6e92a751031cf163255197ea0677cebc5831125a6609317a675f8c1c1"
+hash = "77d71155cbe8c17d4533a33dcaa8c8c1e70639c1fe3f0f779a73475473196b7f"
 
 [[files]]
 file = "kubejs/assets/dune_voice/lang/zh_cn.json"
-hash = "44e5076bae6e4ca23b3e3e585e8ab40f4d8034cfa6a5cf4e4d3e0b06898fbf16"
+hash = "33c6117f29f35db9f6251b596a25fa737560f8ebaea153faf96210d4ac1c1ed5"
 
 [[files]]
 file = "kubejs/assets/dune_voice/notice.txt"
-hash = "498e3ade71957cb563d90e0105b43b4c073ea20d63f99955db96a6732eeaf51d"
+hash = "c9da03adc02ca69da802db9f0146609e34e79887c6c96901b27f622717936159"
 
 [[files]]
 file = "kubejs/assets/dune_voice/sounds.json"
-hash = "c98ad98924b2c977e32ae8eadebe1864c8f6250d1e486c40aa32518da8e502ca"
+hash = "d831fb58411a2861592debb19d62fff869e091d75d01761b8acd30eede7e0030"
 
 [[files]]
 file = "kubejs/assets/dune_voice/sounds/en_us/atreides_officer/ark_refuse.ogg"
@@ -1911,6 +1911,18 @@ hash = "23b7015e1f3d3b7230e1fac9b401c5eff63ab6cd2991546194170caa2ed0f1b4"
 [[files]]
 file = "kubejs/assets/dune_voice/sounds/en_us/atreides_officer/home_stranger.ogg"
 hash = "f3c8932c92713e26b5e783a84da23888fe02c16fd9195b0e122b8d963279de2a"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/farok/farok_known.ogg"
+hash = "df33c321c12d10135f425fdf1e11f651b7cad0691164fca780a700ba47f6f625"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/farok/farok_sea.ogg"
+hash = "ed33ca13eb5ce8f2279b233d08b1ca88b0716a51ffd3476012061b189520ee7f"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/en_us/farok/farok_stranger.ogg"
+hash = "ddd276f956bdf74092276821297624e9205975268ee26cee92b34162ae71af8f"
 
 [[files]]
 file = "kubejs/assets/dune_voice/sounds/en_us/fremen_naib/sietch_lisan_1.ogg"
@@ -2035,6 +2047,18 @@ hash = "081d9473500e959b0c8fc4ef761979f4ff75c10a9538494c8f9629da6cc56875"
 [[files]]
 file = "kubejs/assets/dune_voice/sounds/fr_fr/atreides_officer/home_stranger.ogg"
 hash = "3f7ad558b10e3b87ac543a23a2df0f22540cfb5a968839d081340eca9d964b8e"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/fr_fr/farok/farok_known.ogg"
+hash = "0e6072dc3cb0de8b519809525ccfd864dd74f1fcf0a804b6c20e097a54dc209d"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/fr_fr/farok/farok_sea.ogg"
+hash = "1b1e66232e4c18ebdd5b243409f65723180db41177356f11061b6aa814a8e7cc"
+
+[[files]]
+file = "kubejs/assets/dune_voice/sounds/fr_fr/farok/farok_stranger.ogg"
+hash = "e45ac76efca4d9be7dbc2f456be3a6f4dadf6897ad0911f25a3ef9910de24e7c"
 
 [[files]]
 file = "kubejs/assets/dune_voice/sounds/fr_fr/fremen_naib/sietch_naib_known.ogg"
@@ -16066,7 +16090,7 @@ hash = "584d8671bbe27965253d5ed9323f126f0f4e0c094d06dfd586835df8ad737768"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voice_ready.js"
-hash = "9dd6124cf3e6dcffea132d48f303524028dca15f33acfc8fd3c5c95da423ccce"
+hash = "747a5055fe593567726c96277bf5b904f07836a1140cb4fea73ab29fb8dc9059"
 
 [[files]]
 file = "kubejs/server_scripts/dune_voix.js"

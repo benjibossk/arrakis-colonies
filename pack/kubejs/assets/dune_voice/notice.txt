@@ -1,6 +1,15 @@
 NPC voice files (sounds/ in this folder)
 
-AI-generated speech (ElevenLabs), made with voices from the ElevenLabs voice library. No actor is imitated.
+AI-generated speech. No actor is imitated, no voice is cloned.
+
+Every folder except farok: ElevenLabs, with voices from the ElevenLabs voice library. The terms below apply.
 Distributed only as part of Arrakis Colonies. They are NOT covered by the CC BY-SA 4.0 licence of the other
 assets (LICENSE-ASSETS) nor by the GPL-3.0 of the code: do not reuse them on their own, and do not use them to
 train an AI model.
+
+Folders sounds/*/farok: made offline with Piper (https://github.com/OHF-Voice/piper1-gpl) from the
+rhasspy/piper-voices models, then slowed and lowered in pitch.
+- English: en_US-joe-medium, dataset CC0 (https://github.com/OHF-Voice/voice-datasets).
+- French: fr_FR-upmc-medium, speaker "pierre", dataset UPMC Pierre, CC BY-SA 4.0
+  (https://github.com/marytts/upmc-pierre-data).
+The farok files are shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).

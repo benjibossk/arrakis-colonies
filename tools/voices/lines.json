@@ -53,6 +53,15 @@
       "description": "Woman around 70, thin but firm, slightly breathy. Patient, knowing, controlled. Precise formal speech. Slow, deliberate.",
       "voice": "Beatrice - Mature, Gentle and Engaging",
       "voice_id": "kkPJzQOWz2Oz9cUaEaQd"
+    },
+    "farok": {
+      "house": "fremen",
+      "description": "Old Fedaykin veteran. Man, low and quiet, settled, unhurried. Longs for the sea he saw once.",
+      "voice": "Piper en_US-joe (CC0); French: fr_FR-upmc, speaker pierre (CC BY-SA 4.0)",
+      "local": {
+        "en_us": {"model": "en_US-joe-medium", "length_scale": 1.06, "pause": 0.45, "pitch": 0.97},
+        "fr_fr": {"model": "fr_FR-upmc-medium", "speaker": "pierre", "length_scale": 1.06, "pause": 0.45, "pitch": 0.93}
+      }
     }
   },
   "lines": [
@@ -427,6 +436,42 @@
         "fr_fr": "Comme c'était écrit !"
       },
       "direction": "Awed, absolutely convinced."
+    },
+    {
+      "id": "farok.farok.stranger",
+      "npc": "farok",
+      "house": "fremen",
+      "key": "dune.farok.stranger",
+      "batch": "local",
+      "text": {
+        "en_us": "My door is open to those the tribes know. You are not one of them yet. Go in peace, and leave my water where it stands.",
+        "fr_fr": "Ma porte est ouverte à ceux que les tribus connaissent. Tu n'en es pas encore. Va en paix, et laisse mon eau où elle est."
+      },
+      "direction": "Calm refusal at the door, not hostile."
+    },
+    {
+      "id": "farok.farok.sea",
+      "npc": "farok",
+      "house": "fremen",
+      "key": "dune.farok.sea",
+      "batch": "local",
+      "text": {
+        "en_us": "I followed the war for one reason: to see a sea. On a far world I walked into it, up to the neck. When I came out, the war had left me. Take this jar. I no longer fear thirst.",
+        "fr_fr": "J'ai suivi la guerre pour une seule raison : voir une mer. Sur un monde lointain, j'y suis entré jusqu'au cou. Quand j'en suis sorti, la guerre m'avait quitté. Prends cette jarre. Je ne crains plus la soif."
+      },
+      "direction": "A quiet memory, then the gift."
+    },
+    {
+      "id": "farok.farok.known",
+      "npc": "farok",
+      "house": "fremen",
+      "key": "dune.farok.known",
+      "batch": "local",
+      "text": {
+        "en_us": "My neighbours count their battles. I count the waves I remember. Sit, if your legs are tired.",
+        "fr_fr": "Mes voisins comptent leurs batailles. Moi, je compte les vagues dont je me souviens. Assieds-toi, si tes jambes sont lasses."
+      },
+      "direction": "Tired warmth, an old neighbour."
     }
   ]
 }
