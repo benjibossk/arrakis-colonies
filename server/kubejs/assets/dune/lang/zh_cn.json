@@ -1033,5 +1033,22 @@
   "dune.choam.passed_sanction": "兰兹拉德制裁%s：其战争实力受挫。%s 天内不再表决。",
   "dune.choam.tie": "兰兹拉德意见分裂：没有议案通过。",
   "dune.choam.lifted": "兰兹拉德对%s的措施已到期。",
-  "dune.choam.far": "请先找宇联商会代理商。"
+  "dune.choam.far": "请先找宇联商会代理商。",
+  "dune.why.kanly": "坎利血偿",
+  "dune.why.kanly_foul": "违背坎利规矩的杀戮",
+  "dune.kanly.declared": "%s向%s宣告坎利，为期 %s 天。双方士兵互为合法目标。",
+  "dune.kanly.over": "%s与%s之间的坎利结束了。",
+  "dune.kanly.score": "坎利：%s / %s",
+  "dune.kanly.blood": "%s向%s讨还了血债。",
+  "dune.kanly.price": "血偿：%s 索拉里",
+  "dune.kanly.foul": "那不是合法目标。你失去血偿资格，并被罚款 %s 索拉里。",
+  "dune.kanly.running": "与%s的坎利，至第 %s 天。",
+  "dune.kanly.done": "本次坎利中你的血偿已了结。",
+  "dune.kanly.rules": "敌方士兵计一分，队长计三分。不得伤害平民。",
+  "dune.kanly.offer": "宣告坎利（%s 索拉里，%s 天）：",
+  "dune.kanly.declare": "[%s]",
+  "dune.kanly.busy": "该家族已陷入另一场坎利。",
+  "dune.kanly.poor": "宣告需要 %s 索拉里。",
+  "dune.kanly.far": "须当着本家族军官的面宣告坎利。",
+  "dune.kanly.hint": "空手潜行并右键点击：坎利，刺客之战。"
 }

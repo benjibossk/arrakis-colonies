@@ -1033,5 +1033,22 @@
   "dune.choam.passed_sanction": "ランドスラードは %s に制裁を科した。戦力は後退する。%s 日間は投票なし。",
   "dune.choam.tie": "ランドスラードは割れ、どの動議も通らなかった。",
   "dune.choam.lifted": "%s に対するランドスラードの措置は期限を迎えた。",
-  "dune.choam.far": "先にCHOAMの代理人と話すこと。"
+  "dune.choam.far": "先にCHOAMの代理人と話すこと。",
+  "dune.why.kanly": "カンリの血の代価",
+  "dune.why.kanly_foul": "カンリの作法を外れた殺し",
+  "dune.kanly.declared": "%sが%sに%s日間のカンリを宣言した。両家の兵は互いに正当な標的だ。",
+  "dune.kanly.over": "%sと%sのカンリは終わった。",
+  "dune.kanly.score": "カンリ: %s / %s",
+  "dune.kanly.blood": "%sは%sから血の代価を取り立てた。",
+  "dune.kanly.price": "血の代価: %s ソラリ",
+  "dune.kanly.foul": "正当な標的ではなかった。血の代価の権利を失い、罰金 %s ソラリを払う。",
+  "dune.kanly.running": "%sとのカンリ中(%s日目まで)。",
+  "dune.kanly.done": "このカンリでのあなたの血の代価は決着済みだ。",
+  "dune.kanly.rules": "敵兵は1、隊長は3。民間人に手を出すな。",
+  "dune.kanly.offer": "カンリを宣言する(%s ソラリ、%s日間):",
+  "dune.kanly.declare": "[%s]",
+  "dune.kanly.busy": "その大公家はすでにカンリの最中だ。",
+  "dune.kanly.poor": "宣言には %s ソラリかかる。",
+  "dune.kanly.far": "カンリは自家の士官の前で宣言する。",
+  "dune.kanly.hint": "素手でスニーク+右クリック: カンリ(暗殺戦争)。"
 }

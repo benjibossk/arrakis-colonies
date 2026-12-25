@@ -1033,5 +1033,22 @@
   "dune.choam.passed_sanction": "The Landsraad sanctions %s: its war effort is set back. No new ballot for %s days.",
   "dune.choam.tie": "The Landsraad is split: no motion passes.",
   "dune.choam.lifted": "The Landsraad's measure against %s has run its time.",
-  "dune.choam.far": "Speak to a CHOAM factor first."
+  "dune.choam.far": "Speak to a CHOAM factor first.",
+  "dune.why.kanly": "the blood price of kanly",
+  "dune.why.kanly_foul": "a kill outside the forms of kanly",
+  "dune.kanly.declared": "%s declares kanly on %s for %s days. Their soldiers are lawful targets to each other.",
+  "dune.kanly.over": "The kanly between %s and %s is over.",
+  "dune.kanly.score": "Kanly: %s of %s",
+  "dune.kanly.blood": "%s has taken the blood price from %s.",
+  "dune.kanly.price": "Blood price: %s solari",
+  "dune.kanly.foul": "That was no lawful target. You lose your claim to the blood price and pay a fine of %s solari.",
+  "dune.kanly.running": "Kanly against %s, until day %s.",
+  "dune.kanly.done": "Your blood price is settled for this kanly.",
+  "dune.kanly.rules": "Their soldiers count one, their captains three. Harm no civilian.",
+  "dune.kanly.offer": "Declare kanly (%s solari, %s days):",
+  "dune.kanly.declare": "[%s]",
+  "dune.kanly.busy": "That House is already bound in a kanly.",
+  "dune.kanly.poor": "The declaration costs %s solari.",
+  "dune.kanly.far": "Kanly is declared before an officer of your House.",
+  "dune.kanly.hint": "Sneak + right-click with an empty hand: kanly, the war of assassins."
 }

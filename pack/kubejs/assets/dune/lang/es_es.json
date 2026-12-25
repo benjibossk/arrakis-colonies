@@ -1033,5 +1033,22 @@
   "dune.choam.passed_sanction": "El Landsraad sanciona a %s: su esfuerzo de guerra retrocede. No habrá votación en %s días.",
   "dune.choam.tie": "El Landsraad está dividido: ninguna moción prospera.",
   "dune.choam.lifted": "La medida del Landsraad contra %s ha terminado.",
-  "dune.choam.far": "Habla primero con un factor de la CHOAM."
+  "dune.choam.far": "Habla primero con un factor de la CHOAM.",
+  "dune.why.kanly": "precio de sangre del kanly",
+  "dune.why.kanly_foul": "una muerte fuera de las formas del kanly",
+  "dune.kanly.declared": "La %s declara el kanly a la %s durante %s días. Sus soldados son objetivos legítimos entre sí.",
+  "dune.kanly.over": "El kanly entre la %s y la %s ha terminado.",
+  "dune.kanly.score": "Kanly: %s de %s",
+  "dune.kanly.blood": "%s ha cobrado el precio de sangre a la %s.",
+  "dune.kanly.price": "Precio de sangre: %s solaris",
+  "dune.kanly.foul": "Ese no era un objetivo legítimo. Pierdes el precio de sangre y pagas una multa de %s solaris.",
+  "dune.kanly.running": "Kanly contra la %s, hasta el día %s.",
+  "dune.kanly.done": "Tu precio de sangre de este kanly está saldado.",
+  "dune.kanly.rules": "Sus soldados valen uno, sus capitanes tres. No dañes a ningún civil.",
+  "dune.kanly.offer": "Declarar el kanly (%s solaris, %s días):",
+  "dune.kanly.declare": "[%s]",
+  "dune.kanly.busy": "Esa Casa ya está envuelta en un kanly.",
+  "dune.kanly.poor": "La declaración cuesta %s solaris.",
+  "dune.kanly.far": "El kanly se declara ante un oficial de tu Casa.",
+  "dune.kanly.hint": "Agachado + clic derecho con la mano vacía: kanly, la guerra de asesinos."
 }

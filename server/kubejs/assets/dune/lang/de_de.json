@@ -1033,5 +1033,22 @@
   "dune.choam.passed_sanction": "Der Landsraad bestraft %s: seine Kriegsanstrengung wird zurückgeworfen. %s Tage keine neue Abstimmung.",
   "dune.choam.tie": "Der Landsraad ist gespalten: kein Antrag geht durch.",
   "dune.choam.lifted": "Die Maßnahme des Landsraads gegen %s ist abgelaufen.",
-  "dune.choam.far": "Sprich zuerst mit einem CHOAM-Faktor."
+  "dune.choam.far": "Sprich zuerst mit einem CHOAM-Faktor.",
+  "dune.why.kanly": "Blutpreis des Kanly",
+  "dune.why.kanly_foul": "eine Tötung außerhalb der Formen des Kanly",
+  "dune.kanly.declared": "%s erklärt %s für %s Tage Kanly. Ihre Soldaten sind füreinander rechtmäßige Ziele.",
+  "dune.kanly.over": "Das Kanly zwischen %s und %s ist vorüber.",
+  "dune.kanly.score": "Kanly: %s von %s",
+  "dune.kanly.blood": "%s hat %s den Blutpreis abgenommen.",
+  "dune.kanly.price": "Blutpreis: %s Solari",
+  "dune.kanly.foul": "Das war kein rechtmäßiges Ziel. Du verlierst den Anspruch auf den Blutpreis und zahlst %s Solari Strafe.",
+  "dune.kanly.running": "Kanly gegen %s, bis Tag %s.",
+  "dune.kanly.done": "Dein Blutpreis für dieses Kanly ist abgegolten.",
+  "dune.kanly.rules": "Ihre Soldaten zählen eins, ihre Hauptleute drei. Kein Zivilist darf zu Schaden kommen.",
+  "dune.kanly.offer": "Kanly erklären (%s Solari, %s Tage):",
+  "dune.kanly.declare": "[%s]",
+  "dune.kanly.busy": "Dieses Haus ist bereits in ein Kanly verwickelt.",
+  "dune.kanly.poor": "Die Erklärung kostet %s Solari.",
+  "dune.kanly.far": "Kanly wird vor einem Offizier deines Hauses erklärt.",
+  "dune.kanly.hint": "Schleichen + Rechtsklick mit leerer Hand: Kanly, der Krieg der Assassinen."
 }

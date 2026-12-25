@@ -64,6 +64,12 @@ Sneak and right-click any CHOAM factor (spaceports, Kaitain). The counter sells 
 
 The same counter takes your Landsraad vote (10 solari, one a day, sworn players only, never against your own House). The ballot is counted at dawn and the leading motion holds for three days; a tie passes nothing. An **embargo** makes that House's caravans ask a quarter more spice and halves its dividends. A **sanction** takes eight from its war reserve and sets back its progress, once. The same House cannot be struck twice in a row.
 
+## Kanly, the war of assassins
+
+Sworn to Atreides, Harkonnen or Corrino? Sneak and right-click an officer of your House with an empty hand (the officer of Arrakeen or Carthag, the Sardaukar Bashar) and declare kanly on one of the two other Great Houses (40 solari, three days, announced to everyone). The soldiers of both Houses are then lawful targets for both: camp guards, raiders, patrols; a captain counts three, a soldier one. At five you take the blood price: 80 solari, standing with your House, and the rival's progress in the war set back. Once per kanly for each sworn player.
+
+The rest is not fair game: kill a civilian during a kanly (colonist, visitor, villager, trader, townsfolk) and you pay up to 40 solari, lose 10 standing with Corrino and forfeit the blood price.
+
 ## The Emperor's tribute
 The team owes spice at a fixed interval (5 days of play by default). If it is not paid, Sardaukar come for one of you. They leave once they have killed, or after 10 minutes.
 

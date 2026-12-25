@@ -1033,5 +1033,22 @@
   "dune.choam.passed_sanction": "랜드스라드가 %s을(를) 제재했다. 전쟁 역량이 후퇴한다. %s일간 새 표결 없음.",
   "dune.choam.tie": "랜드스라드가 갈려 어떤 안건도 통과되지 못했다.",
   "dune.choam.lifted": "%s에 대한 랜드스라드의 조치가 만료되었다.",
-  "dune.choam.far": "먼저 CHOAM 대리인에게 말을 거시오."
+  "dune.choam.far": "먼저 CHOAM 대리인에게 말을 거시오.",
+  "dune.why.kanly": "칸리의 핏값",
+  "dune.why.kanly_foul": "칸리의 법도를 벗어난 살인",
+  "dune.kanly.declared": "%s이 %s에 %s일간의 칸리를 선포했다. 두 가문의 병사는 서로 합법적인 표적이다.",
+  "dune.kanly.over": "%s과 %s의 칸리가 끝났다.",
+  "dune.kanly.score": "칸리: %s / %s",
+  "dune.kanly.blood": "%s 님이 %s에게서 핏값을 받아냈다.",
+  "dune.kanly.price": "핏값: %s 솔라리",
+  "dune.kanly.foul": "합법적인 표적이 아니었다. 핏값의 권리를 잃고 벌금 %s 솔라리를 낸다.",
+  "dune.kanly.running": "%s과의 칸리, %s일까지.",
+  "dune.kanly.done": "이번 칸리에서 당신의 핏값은 정산되었다.",
+  "dune.kanly.rules": "적 병사는 1점, 대장은 3점. 민간인은 해치지 마시오.",
+  "dune.kanly.offer": "칸리 선포 (%s 솔라리, %s일):",
+  "dune.kanly.declare": "[%s]",
+  "dune.kanly.busy": "그 가문은 이미 칸리에 묶여 있다.",
+  "dune.kanly.poor": "선포에는 %s 솔라리가 든다.",
+  "dune.kanly.far": "칸리는 자기 가문의 장교 앞에서 선포한다.",
+  "dune.kanly.hint": "빈손으로 웅크린 채 우클릭: 암살 전쟁 칸리."
 }

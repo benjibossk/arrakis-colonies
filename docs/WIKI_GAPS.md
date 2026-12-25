@@ -28,7 +28,7 @@ Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun 
 |---|---|---|---|---|
 | Carryall that really lifts the harvester | Carryall | Partial | The best two-player moment of the books: hook it and leave before the worm | L |
 | Living sietch | Sietch | Partial | Rooms opened by reputation: workshop, water store, garden, quarters | L |
-| Kanly, the war of assassins | Kanly, War of Assassins | Partial (weapons only) | A formal declaration between Houses, legal targets, a penalty for the rest | M |
+| Kanly, the war of assassins | Kanly, War of Assassins | Done (not yet tested in game) | A formal declaration between Houses, legal targets, a penalty for the rest | M |
 | Night of the betrayal | Yueh, Desert War | Text only | The House shield goes down from the inside, attack by night, flight into the desert | M |
 | Officers taken alive | Desert War | Done (not yet tested in game) | A captain struck to his last quarter yields; ransom him, turn him to your House, or execute him | M |
 | Great Convention and family atomics | Great Convention | Absent | One charge per House, allowed on rock, forbidden on people | M |

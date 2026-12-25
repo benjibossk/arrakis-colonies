@@ -1033,5 +1033,22 @@
   "dune.choam.passed_sanction": "Landsraad karze %s: jego wysiłek wojenny słabnie. Brak głosowań przez %s dni.",
   "dune.choam.tie": "Landsraad jest podzielony: żaden wniosek nie przechodzi.",
   "dune.choam.lifted": "Środek Landsraadu przeciw %s wygasł.",
-  "dune.choam.far": "Najpierw porozmawiaj z faktorem CHOAM."
+  "dune.choam.far": "Najpierw porozmawiaj z faktorem CHOAM.",
+  "dune.why.kanly": "cena krwi kanly",
+  "dune.why.kanly_foul": "zabójstwo wbrew formom kanly",
+  "dune.kanly.declared": "%s ogłasza kanly. Przeciwnik: %s, na %s dni. Ich żołnierze są dla siebie prawowitymi celami.",
+  "dune.kanly.over": "Kanly dobiegło końca: %s i %s.",
+  "dune.kanly.score": "Kanly: %s z %s",
+  "dune.kanly.blood": "%s odbiera cenę krwi. Dłużnik: %s.",
+  "dune.kanly.price": "Cena krwi: %s solari",
+  "dune.kanly.foul": "To nie był prawowity cel. Tracisz prawo do ceny krwi i płacisz %s solari grzywny.",
+  "dune.kanly.running": "Kanly, przeciwnik: %s, do dnia %s.",
+  "dune.kanly.done": "Twoja cena krwi w tym kanly jest rozliczona.",
+  "dune.kanly.rules": "Ich żołnierze liczą się za jeden, kapitanowie za trzy. Nie krzywdź cywilów.",
+  "dune.kanly.offer": "Ogłoś kanly (%s solari, %s dni):",
+  "dune.kanly.declare": "[%s]",
+  "dune.kanly.busy": "Ten ród jest już związany kanly.",
+  "dune.kanly.poor": "Ogłoszenie kosztuje %s solari.",
+  "dune.kanly.far": "Kanly ogłasza się przed oficerem swojego rodu.",
+  "dune.kanly.hint": "Skradanie + prawy przycisk pustą ręką: kanly, wojna skrytobójców."
 }
