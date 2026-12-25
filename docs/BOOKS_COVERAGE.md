@@ -586,21 +586,22 @@ At 60 %, unique hours and additions are both shortened; the renewing half stays 
 
 After era 3 the additions give about 36 hours (D1, D2, D5, D7, half of D6 and of the great works), so the quick group stands near **106**. The figures after era 3 are an average of the profiles.
 
-**Built so far (batch 6b, not yet played).** The table counts what the plan promises, not what exists.
+**Built so far (batch 6b and the second set of D1 and D2, not yet played).** The table counts what the plan promises, not what exists.
 
 | Set | Plan (hours) | Built | Sum of the step estimates | Prudent, quick group (60 %) |
 | --- | --- | --- | --- | --- |
 | C2 | 5 | 3 operations: the southern sietch, the harvester, Rabban | 3.3 | 2.0 |
 | C4 | 6 | 2 operations: the veterans' quarter, the feast of the temple | 2.4 | 1.4 |
-| D1 | 8 | 5 of 8. New: the testing station, the arena (the three first operations are not in the sums here: 2.7 h, or 1.6 h) | 2.5 | 1.5 |
-| D2 | 7 | 2 of 7: the siege won by water or force, the city protected from our own soldiers | 2.5 | 1.5 |
-| **Total** | **26** | **9 operations, two ways each** | **10.7** | **6.4** |
+| D1 | 8 | 8 of 8. The testing station, the arena, the sietch of those who cannot march, Caladan under Fenring, the memory of Ginaz (the three first operations are not in the sums here: 2.7 h, or 1.6 h) | 3.4 | 2.3 |
+| D2 | 7 | 7 of 7: the siege won by water or force, the city protected from our own soldiers, the landing from the sea, the blockade of Ix, Tupile, Shaddam's officers on Salusa, the legions brought home | 4.1 | 2.8 |
+| **Total** | **26** | **17 operations, two ways each** | **13.2** | **8.5** |
 
 - One way of each operation is counted. Only the first win pays.
-- With the three first operations, about 13 hours of these four sets are still to be written (18 if the prudent figure is the true one). The totals above hold only when they are.
+- The eight operations of the second set (`dune_story_d1b.js`, `dune_story_d2b.js`) are counted from distances, speeds and numbers, not from the plan: 12 to 31 minutes a way, 2.5 hours in all where the plan hoped for one hour each. Their first figure is the mean of the two ways, the prudent one the shorter way. The older operations, of 60 to 90 minutes on paper, were never counted this way and are probably shorter too.
+- With the three first operations, about 10 hours of these four sets are still to be written (16 if the prudent figure is the true one). Every scene of D1 and D2 now exists: the hours that are missing need new scenes, not longer steps. The totals above hold only when they are.
 - Missing in C2: the hidden workshop as a place that lasts, travel by worm. Missing in C4: detectors for false faces, the Tleilaxu trade line, the ghola as an opponent, Scytale with a stolen face.
-- Missing in D1: a sietch defended by those who cannot march, Ginaz as a memory, Caladan under Fenring. The spice store, Hawat's wounded and the stations of Kynes are the three first operations.
-- Missing in D2: the landing from the sea, the blockade of Ix, Tupile, Shaddam's officers on Salusa, the legions brought home.
+- D1 is complete as a list. Ginaz is a memory told by Idaho, on borrowed ground: the world has no Ginaz. The spice store, Hawat's wounded and the stations of Kynes are the three first operations.
+- D2 is complete as a list. Ix and Tupile have no world: the blockade is played at the Guild house on Arrakis, and Tupile is never shown, since only the Guild knows where it is.
 
 ### 9.3 What this floor is worth
 

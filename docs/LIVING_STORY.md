@@ -475,6 +475,7 @@ After any era the group may also choose **a new cycle**: back to era 1 with othe
 - A council waits for any fight: mission, front (muster too), Enfeil, last act, duel. An operator cannot close it earlier.
 - Chapters C2 (era 1, after C1) and C4 (era 2), and the free operations D1 (era 1) and D2 (era 2), are one data file each: `dune_story_c2.js`, `_c4`, `_d1`, `_d2`. New kinds of step: hold, carry, search, calm. Places are data too (`OPS_PLACES`). Era 2 now has operations of its own.
 - In C4 the witnesses are led to an ornithopter 260 to 380 blocks from the quarter, not to the Keep: the Keep can be 2,300 blocks away, too far on foot with an escort.
+- The second set, `dune_story_d1b.js` and `dune_story_d2b.js`, adds the eight scenes the first left out, in any order. Its minutes are counted from distances and numbers (12 to 31 a way), so `test_eras.js` holds these two chapters to 10 to 60 minutes a way, not 60 to 90.
 - D2 needs Enfeil open for the siege: from the second era on it is open to every House, whoever won the war. Before that, only a Fremen victory opens it.
 - Fremen soldiers met in a mission cost no reputation with the Fremen when they fall: the mission asked for it.
 - A new cycle pays what was given to an open front, keeps its numbering, and forgets the days of the old war (front, CHOAM law).
