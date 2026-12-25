@@ -5,6 +5,8 @@
 // Step kinds: give (hand real items in), go (reach a place), clear (beat the soldiers of a place),
 // use (act on each cache with an item in hand), build (place blocks), escort (bring the wounded to the post).
 // min: estimated minutes for a quick group of four (docs/BOOKS_COVERAGE.md, 9.2), compared with the real times.
+// Counted from the distances: 5 blocks a second on foot, 2 with the wounded. Only the second figure comes from a game
+// (300 to 420 blocks and one ambush in 3 min 11 s); fights and gathering are still guesses.
 const OPS_ROLES = ['builder', 'explorer', 'fighter', 'colony']
 const OPS_BREAD = 'minecraft:bread', OPS_WATER = 'legendarysurvivaloverhaul:purified_water_bottle'
 const OPS_IRON = 'create:iron_sheet', OPS_COPPER = 'create:copper_sheet', OPS_WIRE = 'minecraft:redstone'
@@ -20,18 +22,18 @@ const OPS = {
     lose: { aim: { harkonnen: 2 }, pool: {} },
     ways: {
       assault: [
-        opsStep('muster', 'give', 'post', ['colony', 'builder'], 12, { items: [[OPS_BREAD, 16], [OPS_IRON, 16]] }),
-        opsStep('passage', 'go', 'store', ['explorer'], 10, { radius: 48 }),
-        opsStep('yard', 'clear', 'store', ['fighter'], 8, { troops: ['harkonnen_trooper', 'harkonnen_rifleman'], guards: 5 }),
-        opsStep('burn', 'use', 'store', ['builder', 'fighter'], 8, { item: OPS_CHARGE, caches: 3, sneak: false }),
-        opsStep('report', 'go', 'post', ['explorer'], 8, { radius: 16 })
+        opsStep('muster', 'give', 'post', ['colony', 'builder'], 8, { items: [[OPS_BREAD, 16], [OPS_IRON, 16]] }),
+        opsStep('passage', 'go', 'store', ['explorer'], 6, { radius: 48 }),
+        opsStep('yard', 'clear', 'store', ['fighter'], 4, { troops: ['harkonnen_trooper', 'harkonnen_rifleman'], guards: 5 }),
+        opsStep('burn', 'use', 'store', ['builder', 'fighter'], 4, { item: OPS_CHARGE, caches: 3, sneak: false }),
+        opsStep('report', 'go', 'post', ['explorer'], 5, { radius: 16 })
       ],
       guile: [
-        opsStep('bribe', 'give', 'post', ['colony'], 8, { items: [[OPS_SOLARI, 24]] }),
-        opsStep('watch', 'go', 'watch', ['explorer'], 12, { radius: 12 }),
-        opsStep('relief', 'clear', 'watch', ['fighter'], 6, { troops: ['harkonnen_trooper'], guards: 2 }),
-        opsStep('burn', 'use', 'store', ['builder', 'explorer'], 12, { item: OPS_CHARGE, caches: 3, sneak: true }),
-        opsStep('report', 'go', 'post', ['explorer'], 8, { radius: 16 })
+        opsStep('bribe', 'give', 'post', ['colony'], 3, { items: [[OPS_SOLARI, 24]] }),
+        opsStep('watch', 'go', 'watch', ['explorer'], 7, { radius: 12 }),
+        opsStep('relief', 'clear', 'watch', ['fighter'], 2, { troops: ['harkonnen_trooper'], guards: 2 }),
+        opsStep('burn', 'use', 'store', ['builder', 'explorer'], 5, { item: OPS_CHARGE, caches: 3, sneak: true }),
+        opsStep('report', 'go', 'post', ['explorer'], 5, { radius: 16 })
       ]
     }
   },
@@ -42,21 +44,21 @@ const OPS = {
     lose: { aim: {}, pool: {} },
     ways: {
       imperial: [
-        opsStep('first', 'go', 'station_a', ['explorer'], 15, { radius: 40 }),
-        opsStep('parts', 'give', 'station_a', ['builder', 'colony'], 15, { items: [[OPS_IRON, 12], [OPS_COPPER, 12], [OPS_WIRE, 8]] }),
-        opsStep('second', 'go', 'station_b', ['explorer'], 15, { radius: 40 }),
-        opsStep('patrol', 'clear', 'station_b', ['fighter'], 8, { troops: ['harkonnen_trooper', 'harkonnen_rifleman'], guards: 5 }),
-        opsStep('mast', 'build', 'station_b', ['builder'], 5, { block: '_rod', count: 3 }),
-        opsStep('stores', 'give', 'station_b', ['colony'], 8, { items: [[OPS_WATER, 8], [OPS_BREAD, 8]] })
+        opsStep('first', 'go', 'station_a', ['explorer'], 5, { radius: 40 }),
+        opsStep('parts', 'give', 'station_a', ['builder', 'colony'], 10, { items: [[OPS_IRON, 12], [OPS_COPPER, 12], [OPS_WIRE, 8]] }),
+        opsStep('second', 'go', 'station_b', ['explorer'], 6, { radius: 40 }),
+        opsStep('patrol', 'clear', 'station_b', ['fighter'], 3, { troops: ['harkonnen_trooper', 'harkonnen_rifleman'], guards: 5 }),
+        opsStep('mast', 'build', 'station_b', ['builder'], 2, { block: '_rod', count: 3 }),
+        opsStep('stores', 'give', 'station_b', ['colony'], 5, { items: [[OPS_WATER, 8], [OPS_BREAD, 8]] })
       ],
       fremen: [
-        opsStep('sietch', 'go', 'sietch', ['explorer'], 12, { radius: 40 }),
-        opsStep('gift', 'give', 'sietch', ['colony'], 15, { items: [[OPS_WATER, 16]] }),
-        opsStep('first', 'go', 'station_a', ['explorer'], 12, { radius: 40 }),
-        opsStep('parts', 'give', 'station_a', ['builder', 'colony'], 15, { items: [[OPS_IRON, 12], [OPS_COPPER, 12], [OPS_WIRE, 8]] }),
-        opsStep('second', 'go', 'station_b', ['explorer'], 12, { radius: 40 }),
-        opsStep('patrol', 'clear', 'station_b', ['fighter'], 5, { troops: ['harkonnen_trooper'], guards: 3 }),
-        opsStep('mast', 'build', 'station_b', ['builder'], 5, { block: '_rod', count: 3 })
+        opsStep('sietch', 'go', 'sietch', ['explorer'], 4, { radius: 40 }),
+        opsStep('gift', 'give', 'sietch', ['colony'], 8, { items: [[OPS_WATER, 16]] }),
+        opsStep('first', 'go', 'station_a', ['explorer'], 5, { radius: 40 }),
+        opsStep('parts', 'give', 'station_a', ['builder', 'colony'], 10, { items: [[OPS_IRON, 12], [OPS_COPPER, 12], [OPS_WIRE, 8]] }),
+        opsStep('second', 'go', 'station_b', ['explorer'], 6, { radius: 40 }),
+        opsStep('patrol', 'clear', 'station_b', ['fighter'], 2, { troops: ['harkonnen_trooper'], guards: 3 }),
+        opsStep('mast', 'build', 'station_b', ['builder'], 2, { block: '_rod', count: 3 })
       ]
     }
   },
@@ -67,19 +69,24 @@ const OPS = {
     lose: { aim: {}, pool: { atreides: -1 } },
     ways: {
       force: [
-        opsStep('infirmary', 'build', 'post', ['builder'], 10, { block: '_bed', count: 3 }),
-        opsStep('cave', 'go', 'cave', ['explorer'], 10, { radius: 24 }),
-        opsStep('siege', 'clear', 'cave', ['fighter'], 8, { troops: ['harkonnen_trooper', 'harkonnen_rifleman'], guards: 6 }),
-        opsStep('dress', 'give', 'cave', ['colony'], 10, { items: [[OPS_WOOL, 8], [OPS_WATER, 8]] }),
-        opsStep('carry', 'escort', 'post', ['fighter', 'explorer'], 12, { radius: 16, wounded: 4, ambush: 4 })
+        opsStep('infirmary', 'build', 'post', ['builder'], 5, { block: '_bed', count: 3 }),
+        opsStep('cave', 'go', 'cave', ['explorer'], 2, { radius: 24 }),
+        opsStep('siege', 'clear', 'cave', ['fighter'], 3, { troops: ['harkonnen_trooper', 'harkonnen_rifleman'], guards: 6 }),
+        opsStep('dress', 'give', 'cave', ['colony'], 5, { items: [[OPS_WOOL, 8], [OPS_WATER, 8]] }),
+        opsStep('halt', 'escort', 'halt_a', ['fighter', 'explorer'], 3, { radius: 16, wounded: 4, ambush: 3 }),
+        opsStep('pass', 'clear', 'pass', ['fighter'], 3, { troops: ['harkonnen_rifleman', 'harkonnen_trooper'], guards: 4 }),
+        opsStep('ridge', 'escort', 'halt_b', ['fighter', 'explorer'], 3, { radius: 16, wounded: 4, ambush: 3 }),
+        opsStep('carry', 'escort', 'post', ['fighter', 'explorer'], 3, { radius: 16, wounded: 4, ambush: 3 })
       ],
       fremen: [
-        opsStep('infirmary', 'build', 'post', ['builder'], 10, { block: '_bed', count: 3 }),
-        opsStep('sietch', 'go', 'sietch', ['explorer'], 12, { radius: 40 }),
-        opsStep('gift', 'give', 'sietch', ['colony'], 15, { items: [[OPS_WATER, 16]] }),
-        opsStep('cave', 'go', 'cave', ['explorer'], 10, { radius: 24 }),
-        opsStep('dress', 'give', 'cave', ['colony'], 6, { items: [[OPS_WOOL, 8]] }),
-        opsStep('carry', 'escort', 'post', ['fighter', 'explorer'], 12, { radius: 16, wounded: 4, ambush: 2, friends: 3 })
+        opsStep('infirmary', 'build', 'post', ['builder'], 5, { block: '_bed', count: 3 }),
+        opsStep('sietch', 'go', 'sietch', ['explorer'], 4, { radius: 40 }),
+        opsStep('gift', 'give', 'sietch', ['colony'], 8, { items: [[OPS_WATER, 16]] }),
+        opsStep('cave', 'go', 'cave', ['explorer'], 3, { radius: 24 }),
+        opsStep('dress', 'give', 'cave', ['colony'], 3, { items: [[OPS_WOOL, 8]] }),
+        opsStep('halt', 'escort', 'halt_a', ['fighter', 'explorer'], 3, { radius: 16, wounded: 4, ambush: 2, friends: 3 }),
+        opsStep('ridge', 'escort', 'halt_b', ['fighter', 'explorer'], 3, { radius: 16, wounded: 4, ambush: 2 }),
+        opsStep('carry', 'escort', 'post', ['fighter', 'explorer'], 3, { radius: 16, wounded: 4, ambush: 2 })
       ]
     }
   }
@@ -107,6 +114,8 @@ function opsFresh(run) {
   run.used = []
   run.built = []
   run.spawned = 0
+  run.ambushed = false
+  run.leg = 0
   run.cur = { sec: 0, players: {} }
 }
 
@@ -184,6 +193,18 @@ function opsUnbuild(run, spot) {
 }
 
 // ----- escort -----
+// The straight way home is watched: a quarter of the way, then three quarters, both well aside, and a barrier between them.
+// About one and a half times the straight line. side: 1 or -1
+function opsRoute(post, cave, side) {
+  const dx = post.x - cave.x, dz = post.z - cave.z, d = Math.max(1, Math.hypot(dx, dz)), aside = d * 0.42 * side
+  const at = k => ({ dim: post.dim, x: Math.floor(cave.x + dx * k - dz / d * aside), z: Math.floor(cave.z + dz * k + dx / d * aside) })
+  return { halt_a: at(0.25), pass: at(0.5), halt_b: at(0.75) }
+}
+// An ambush once on each stretch, when the first of the wounded is half-way to the next place
+function opsAmbushDue(run, left) {
+  if (!run.leg) run.leg = left
+  return !run.ambushed && left < run.leg / 2
+}
 const opsWoundedNeed = step => Math.ceil(step.wounded / 2)
 const opsWoundedAlive = run => Math.max(0, opsNow(run).wounded - run.lost)
 // After deaths on the way: the escort fails when fewer than half of the wounded are left

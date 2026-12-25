@@ -12,7 +12,7 @@ const FRONT_CAMP = 80, FRONT_POST = 24, FRONT_APART = 12
 const FRONT_JOIN = 96, FRONT_NEAR = 64, FRONT_AT_DEPOT = 16
 const FRONT_GUN = 12, FRONT_MARK = 3, FRONT_PLANT = 8
 // bat, muster: the battle under way. spawned: squads that stand in the world since the server started
-const frontMem = { bat: null, muster: null, spawned: {}, opener: {}, marks: {}, confirm: {}, clock: 0 }
+const frontMem = { bat: null, muster: null, spawned: {}, follow: {}, opener: {}, marks: {}, confirm: {}, clock: 0 }
 
 // ---------- saved data ----------
 const frontJson = (s, key, empty) => {
@@ -80,6 +80,7 @@ function frontPlace(s) {
       if (frontClear(colonies, cx, cz) && (i >= 60 || frontErg(level, cx, cz))) found = { x: x, z: z, y: null, dx: dir[0], dz: dir[1], gun: [] }
     }
   }
+  if (found && old && !old.idle) depotLeave(s, old) // dune_depots.js
   if (found) frontKeep(s, 'dune_front_site', found)
   return found
 }
@@ -106,6 +107,8 @@ function frontBuildDepot(s, site) {
   let lx = site.x - site.dz * 2, lz = site.z + site.dx * 2, ly = frontHigh(level, lx, lz)
   for (let i = 0; i < 3; i++) frontRun(s, `setblock ${lx} ${ly + i} ${lz} minecraft:dark_oak_fence keep`)
   frontRun(s, `setblock ${lx} ${ly + 3} ${lz} minecraft:lantern keep`)
+  site.post = [lx, ly, lz, 3]
+  delete site.idle
   frontKeep(s, 'dune_front_site', site)
   return site
 }
@@ -195,20 +198,14 @@ function frontCard(s, p) {
   if (missing.length) p.tell(TR('front.missing', frontList(missing.map(k => TR('front.need.' + k)))).color('yellow'))
   if (frontEmptyPosts(f) > 0) p.tell(TR('front.cannot').color('red'))
   else if (!missing.length) p.tell(TR('front.ready').color('green'))
-  f.squads.filter(q => q.men.length).forEach(q => frontGroupLine(s, p, q))
+  const picks = batonFrontPicks(s, p) // dune_baton.js
+  if (picks.length) batonOpen(s, p, TO('front.picks'), picks)
   const row = [dvButton('front.button.hire', 'yellow', '/dune_front hire', FRONT_HIRE), ' ']
   if (!f.levy) row.push(dvButton('front.button.levy', 'green', '/dune_front levy'), ' ')
   row.push(dvButton('front.button.way', 'aqua', '/dune_front way'), ' ', dvButton('front.button.attack', 'red', '/dune_front attack'))
   dvTellraw(s, p, row)
   dvTellraw(s, p, [dvButton('front.button.charge', 'gray', '/dune_front charge', FRONT_CHARGE), ' ',
     dvButton('front.button.baton', 'gray', '/dune_front baton')])
-}
-function frontGroupLine(s, p, q) {
-  const name = TO('front.group', String(q.id), String(q.men.length))
-  name.color = 'white'
-  const row = [name, ' ']
-  Array.from(['follow', 'hold', 'attack']).forEach(o => row.push(dvButton('front.order.' + o, 'aqua', `/dune_front order ${q.id} ${o}`), ' '))
-  dvTellraw(s, p, row)
 }
 
 // ---------- the depot ----------
@@ -345,6 +342,7 @@ function frontCommandGroup(s, p, gid, order) {
     if (Math.hypot(at.x - place.x, at.z - place.z) <= 8) q.post = i
   }
   warPut(s, st)
+  frontMem.follow[f.id + ':' + q.id] = order == 'follow' ? frontId(p) : ''
   const y = frontHigh(frontLevel(s), Math.floor(place.x), Math.floor(place.z))
   men.forEach(en => en.frontOrder(order, place.x, y, place.z, order == 'follow' ? frontId(p) : ''))
   s.runCommandSilent(`title ${p.username} actionbar ${TJ('front.order.done', 'aqua', String(q.id), TO('front.order.' + order))}`)
@@ -367,6 +365,7 @@ function frontBegin(s, st) {
   const bat = frontBattle(here.length, frontNow(s))
   Object.assign(bat, { ids: ids, pending: 0, since: 0, extra: [], gunT: 0, mark: 0, plant: null, fallen: {} })
   frontMem.bat = bat
+  frontMem.follow = {}
   warPut(s, st)
   f.squads.filter(q => q.men.length).forEach(q => {
     let at = frontPostAt(site, f, q.post), y = frontHigh(frontLevel(s), Math.floor(at.x), Math.floor(at.z))
@@ -520,6 +519,7 @@ function frontSweep(s) {
   frontSoldiers(s, 'dune_front').forEach(en => en.discard())
   frontMem.bat = null
   frontMem.spawned = {}
+  frontMem.follow = {}
   frontFree(s)
   frontDropGun(s)
 }
@@ -560,6 +560,7 @@ function frontEmptied(s) {
   frontSoldiers(s, 'dune_front').forEach(en => en.discard())
   frontMem.bat = null
   frontMem.spawned = {}
+  frontMem.follow = {}
   if (st.front && st.front.state == 'battle') frontReopen(s, st)
 }
 function frontSecond(s) {
@@ -580,6 +581,7 @@ function frontSecond(s) {
   }
   if (!frontLive(st)) return
   if (f.state == 'battle' && !frontMem.bat) frontReopen(s, st)
+  followFront(s, f) // dune_follow.js
   if (frontMem.muster) {
     if (--frontMem.muster.left <= 0) frontBegin(s, st)
     return
@@ -624,7 +626,8 @@ EntityEvents.death(e => {
 // ---------- the blocks and the baton ----------
 const frontIsDepot = (s, block) => {
   const site = frontSite(s)
-  return !!site && site.y !== null && String(block.level.dimension) == FRONT_DIM && block.x == site.x && block.y == site.y && block.z == site.z
+  return !!site && site.y !== null && String(block.level.dimension) == FRONT_DIM && block.x == site.x && block.y == site.y && block.z == site.z &&
+    String(block.id) == 'minecraft:barrel'
 }
 BlockEvents.rightClicked(e => {
   const p = e.player
@@ -647,16 +650,7 @@ BlockEvents.rightClicked(e => {
 BlockEvents.broken(e => {
   if (e.server && (frontIsDepot(e.server, e.block) || (frontSite(e.server) || { gun: [] }).gun.some(g => g[0] == e.block.x && g[1] == e.block.y && g[2] == e.block.z && String(e.block.level.dimension) == FRONT_DIM))) e.cancel()
 })
-ItemEvents.rightClicked('dune:command_baton', e => {
-  const p = e.player, s = e.server, st = warGet(s)
-  if (!s || !frontLive(st)) return
-  const hit = p.rayTrace(48)
-  if (hit && hit.block) {
-    frontMem.marks[frontId(p)] = { x: hit.block.x, z: hit.block.z, at: frontNow(s) }
-    s.runCommandSilent(`title ${p.username} actionbar ${TJ('front.marked', 'aqua')}`)
-  }
-  st.front.squads.filter(q => q.men.length && (q.owner == frontId(p) || !frontOnline(s, q.owner))).forEach(q => frontGroupLine(s, p, q))
-})
+// the baton: dune_baton.js
 
 PlayerEvents.loggedIn(e => {
   const p = e.player, s = e.server
@@ -742,6 +736,12 @@ ServerEvents.commandRegistry(e => {
     .then(C.literal('attack').executes(later(frontAttack)))
     .then(C.literal('join').executes(later(frontJoin)))
     .then(C.literal('order').then(group))
+    .then(C.literal('group').then(C.argument('group', A.INTEGER.create(e)).executes(c => {
+      const p = c.source.player, id = A.INTEGER.getResult(c, 'group')
+      if (!p) return 0
+      p.server.scheduleInTicks(1, () => batonSquad(p.server, p, id))
+      return 1
+    })))
     .then(open)
     .then(C.literal('fill').requires(op).executes(later((s, p) => frontTest(s, p, 'fill'))))
     .then(C.literal('win').requires(op).executes(later((s, p) => frontTest(s, p, 'win'))))

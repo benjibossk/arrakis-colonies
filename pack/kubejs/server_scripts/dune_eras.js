@@ -71,7 +71,9 @@ function eraCard(s, p) {
       let mine = (st.vote.votes[String(p.uuid)] || {})[q.id]
       p.tell(TR('era.hinge.' + q.id).color('white'))
       let buttons = []
-      q.options.forEach(o => buttons.push(dvButton('era.option.' + q.id + '.' + o, mine == o ? 'green' : 'gray', `/dune_era vote ${q.id} ${o}`), ' '))
+      // the answer already given is told in words, not by its colour alone
+      q.options.forEach(o => buttons.push(dvButton(mine == o ? 'era.choice.mine' : 'era.choice', mine == o ? 'green' : 'white',
+        `/dune_era vote ${q.id} ${o}`, TO('era.option.' + q.id + '.' + o)), ' '))
       dvTellraw(s, p, buttons)
     })
   } else if (eraReady(st, facts)) {
@@ -165,6 +167,7 @@ function eraReset(s) {
   const old = warGet(s), d = s.persistentData
   if (frontLive(old)) frontSettle(s, old, 'late') // what was given to an open front is paid
   frontSweep(s) // dune_front.js: its soldiers leave
+  depotRest(s) // dune_depots.js: so does the depot of a battle that was prepared
   const war = warNew()
   if (old.leadOff) war.leadOff = old.leadOff
   if (old.frontCount) war.frontCount = old.frontCount // an operation keeps its own number
