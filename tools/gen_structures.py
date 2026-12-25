@@ -13,8 +13,8 @@ S = [  # name, template, biomes, adaptation
     ('ecological_station', 'ecological_station', ['shield_wall', 'erg'], 'beard_box'),
     ('harkonnen_fort', 'harkonnen_fort', ['deep_desert', 'salt_flats'], 'beard_thin'),
     ('harkonnen_outpost', ('harkonnen_bunker', 'harkonnen_watchtower'), ['deep_desert', 'erg', 'salt_flats'], 'beard_thin'),
-    ('arrakeen', 'arrakeen', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
-    ('carthag', 'carthag', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
+    ('arrakeen', 'arrakeen', ['shield_wall'], 'beard_box'),
+    ('carthag', 'carthag', ['shield_wall'], 'beard_box'),
     ('alia_temple', 'alia_temple', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
     ('imperial_keep', 'imperial_keep', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
     ('veterans_district', 'veterans_district', ['shield_wall', 'erg', 'deep_desert', 'salt_flats'], 'beard_box'),
@@ -45,8 +45,13 @@ SOUGHT = ('guild_house', 'terraformer', 'fremen_ruins', 'sietch', 'ecological_st
 JOINED = {'enfeil_battlefield': {'tower': 'enfeil_okimora', 'landing': 'enfeil_landing'}}   # further pools, named by the jigsaw blocks of the pieces
 PREFERRED = {'enfeil_battlefield': ['dune:enfeil_plain']}   # looked for first; the other biomes of the place are allowed
 GROUND = {'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -2, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
-# Both rings draw the same angle from the world seed: Carthag stands beyond Arrakeen, in the same direction, over twice as far, the temple between them, and the Keep of Muad'Dib beyond all three
-RING = {'arrakeen': (12, 51004), 'carthag': (28, 51011), 'alia_temple': (20, 51019), 'imperial_keep': (36, 51020), 'veterans_district': (6, 51021), 'enfeil_battlefield': (6, 51018)}   # one per world
+# All rings draw the same angle from the world seed: the temple, then the Keep of Muad'Dib, further out in one direction
+RING = {'alia_temple': (20, 51019), 'imperial_keep': (36, 51020), 'veterans_district': (6, 51021), 'enfeil_battlefield': (6, 51018)}   # one per world
+# Arrakeen and Carthag, one per world too, but behind the Shield Wall only: a ring looks around one point and would miss that
+# rare biome in most worlds, so our own placement (mods-src/dune-creatures) searches around the point where the ring stood.
+# name: (distance, salt, {set to stay clear of: chunks}, (radius, max_rise, min_y)). Carthag keeps its distance from Arrakeen.
+SEATS = {k: (d, salt, {'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8, **more}, (46, 24, -64))
+         for k, d, salt, more in (('arrakeen', 12, 51004, {}), ('carthag', 28, 51011, {'arrakeen': 16}))}
 CITIES = {'arrakeen': 8, 'carthag': 8, 'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8}
 SMALL = {**CITIES, 'terraformer': 5, 'guild_house': 5, 'arrakis_sites': 5, 'fremen_village': 6}
 # Big places of a planet share one set: a set never puts two of its structures closer than its separation.
@@ -84,7 +89,7 @@ for name, tpl, biomes, adapt in S:
             'element_type': 'minecraft:single_pool_element', 'location': f'dune:{piece}', 'processors': 'minecraft:empty', 'projection': 'rigid'}}]})
     # Nothing with its roof above y=200: some mesas reach the build limit, which cut buildings flat, far out of reach on foot.
     # The places of a ring are exempt: each is unique, a refused site would leave the world without it.
-    low = {'dimension_padding': {'bottom': 0, 'top': 120}} if name not in RING else {}
+    low = {'dimension_padding': {'bottom': 0, 'top': 120}} if name not in RING and name not in SEATS else {}
     w(f'worldgen/structure/{name}.json', {'type': 'minecraft:jigsaw', 'biomes': f'#dune:has_structure/{name}', 'step': 'surface_structures',
         'spawn_overrides': {}, 'terrain_adaptation': adapt, 'start_pool': f'dune:{name}/start', 'size': 1,
         'start_height': {'absolute': GROUND.get(name, -1)}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG',
@@ -92,7 +97,11 @@ for name, tpl, biomes, adapt in S:
     if name in RING:
         w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}], 'placement': {'type': 'minecraft:concentric_rings',
             'distance': RING[name][0], 'spread': 1, 'count': 1, 'preferred_biomes': PREFERRED.get(name, f'#dune:has_structure/{name}'), 'salt': RING[name][1]}})
+for name, (distance, salt, clear, ground) in SEATS.items():
+    r, rise, low = ground
+    w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}], 'placement': {'type': 'dune_creatures:one_site',
+        'distance': distance, 'salt': salt, 'clear_of': [{'set': f'dune:{k}', 'chunks': n} for k, n in clear.items()], 'ground': {'radius': r, 'max_rise': rise, 'min_y': low}}})
 for name, (who, sp, sep, salt, clear, ground) in SETS.items():
     w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{k}', 'weight': n} for k, n in who.items()], 'placement': spread(sp, sep, salt, clear, ground)})
-assert sorted([k for v in SETS.values() for k in v[0]] + list(RING)) == sorted(x[0] for x in S), 'every structure needs one set'
+assert sorted([k for v in SETS.values() for k in v[0]] + list(RING) + list(SEATS)) == sorted(x[0] for x in S), 'every structure needs one set'
 print('ok')

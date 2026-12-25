@@ -14254,7 +14254,7 @@ hash = "4d69a5334ed63517f08f44c2ac0e554a8b615e026504b638c0a67d6bd5642249"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/arrakeen.json"
-hash = "4d69a5334ed63517f08f44c2ac0e554a8b615e026504b638c0a67d6bd5642249"
+hash = "aa7cebf0fe32d295af6b3d6f68ea4fff29a68b89a45ed8aa953ae9ccbf6b33b7"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/caladan_hamlet.json"
@@ -14266,7 +14266,7 @@ hash = "2b33ba2d53a55b78fa5afe1ce5fc09daeb4287f0013ef8dec7a8dd2b571bf2d5"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/carthag.json"
-hash = "4d69a5334ed63517f08f44c2ac0e554a8b615e026504b638c0a67d6bd5642249"
+hash = "aa7cebf0fe32d295af6b3d6f68ea4fff29a68b89a45ed8aa953ae9ccbf6b33b7"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/ecological_station.json"
@@ -15038,7 +15038,7 @@ hash = "78cca73091028d0ca39c6954e139d0eac030a123fb9c5c80e150993d3930f861"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/arrakeen.json"
-hash = "1010edc67f7f4f152d1c2f28261c9450e9522da2f321bfe1f047799dc328b9ce"
+hash = "b0cde241f0a75c49ce15b340d8f5a1b10f41f5e90a72df1377a02e6531b074e3"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/arrakis_sites.json"
@@ -15058,7 +15058,7 @@ hash = "8508cf4ed21cdc771ce0140921291a7b3ea36069befc2287afa31c39b53cc4bc"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/carthag.json"
-hash = "9aaaa473ed587d06de3545ec12971163a7f86dce94430c2011b2b4f8d0b6856e"
+hash = "7b895396114b6dd1dbfa88feb9bd93115bbf88c5240cf1c0493ae9623136f3d9"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/crashed_ornithopter.json"

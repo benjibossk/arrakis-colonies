@@ -6,11 +6,31 @@
   }
  ],
  "placement": {
-  "type": "minecraft:concentric_rings",
+  "type": "dune_creatures:one_site",
   "distance": 28,
-  "spread": 1,
-  "count": 1,
-  "preferred_biomes": "#dune:has_structure/carthag",
-  "salt": 51011
+  "salt": 51011,
+  "clear_of": [
+   {
+    "set": "dune:alia_temple",
+    "chunks": 8
+   },
+   {
+    "set": "dune:imperial_keep",
+    "chunks": 8
+   },
+   {
+    "set": "dune:veterans_district",
+    "chunks": 8
+   },
+   {
+    "set": "dune:arrakeen",
+    "chunks": 16
+   }
+  ],
+  "ground": {
+   "radius": 46,
+   "max_rise": 24,
+   "min_y": -64
+  }
  }
 }

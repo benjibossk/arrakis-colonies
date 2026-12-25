@@ -68,6 +68,6 @@ Fixed with this page, in the 11 languages:
 
 To decide or to do:
 
-- Arrakeen and Carthag may generate in the deep desert and on erg (`tools/gen_structures.py`). They belong behind the Shield Wall.
+- Arrakeen and Carthag behind the Shield Wall (#249): Done (not yet tested in game). Both stand in the `shield_wall` biome only, at the nearest fitting spot to where their ring stood (placement `dune_creatures:one_site`, so the rebuilt dune-creatures jar is needed on server and clients). New worlds only.
 - "Build the rocket engine" after the Guild licence: in the books only the Guild leaves a system. It stays because Ad Astra needs it.
 - Bene Gesserit start on Kaitain (issue #43).

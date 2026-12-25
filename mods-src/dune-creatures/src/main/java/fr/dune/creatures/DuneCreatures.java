@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
@@ -29,8 +30,10 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -49,6 +52,9 @@ public final class DuneCreatures {
     private static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, MODID);
     static final DeferredHolder<StructurePlacementType<?>, StructurePlacementType<ClearOfPlacement>> CLEAR_OF =
             PLACEMENTS.register("clear_of", () -> () -> ClearOfPlacement.CODEC);
+    /** dune_creatures:one_site, Arrakeen and Carthag. */
+    static final DeferredHolder<StructurePlacementType<?>, StructurePlacementType<OneSitePlacement>> ONE_SITE =
+            PLACEMENTS.register("one_site", () -> () -> OneSitePlacement.CODEC);
 
     private static final Map<Troop, DeferredHolder<EntityType<?>, EntityType<Soldier>>> TROOPS = new EnumMap<>(Troop.class);
     private static final Map<Species, DeferredHolder<EntityType<?>, EntityType<Animal>>> ANIMALS = new EnumMap<>(Species.class);
@@ -99,6 +105,17 @@ public final class DuneCreatures {
         CONDITIONS.register(modBus);
         modBus.addListener(DuneCreatures::attributes);
         modBus.addListener(DuneCreatures::placements);
+        NeoForge.EVENT_BUS.addListener(DuneCreatures::settlePlaces);
+    }
+
+    private static void settlePlaces(LevelEvent.Load event) {
+        if (event.getLevel() instanceof ServerLevel level) {
+            for (var set : level.getChunkSource().getGeneratorState().possibleStructureSets()) {
+                if (set.value().placement() instanceof OneSitePlacement place) {
+                    place.settle(level, set.value());
+                }
+            }
+        }
     }
 
     public static ResourceLocation id(String path) {
