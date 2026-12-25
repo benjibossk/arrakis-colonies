@@ -53,7 +53,7 @@ function greenGrown(server, p, cell, before) {
       if (String(q.level.dimension) == 'dune:arrakis' && Math.hypot(q.x - p.x, q.z - p.z) < 256) q.tell(TR('green.up.' + stage).color('green'))
     })
     if (stage > cell.m) { cell.m = stage; addRep(p, 4, 'green', 'fremen') }
-    soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.moss.place', 'blocks', 1, 0.8)
+    soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.moss.place', 'block', 1, 0.8)
   }
   greenSave(server)
   greenTell(p, cell)

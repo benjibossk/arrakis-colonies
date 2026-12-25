@@ -440,13 +440,13 @@ function frontPlanting(s, site) {
   }
   job.t++
   s.runCommandSilent(`title ${p.username} actionbar ${TJ('front.plant', 'gold', String(FRONT_PLANT - job.t))}`)
-  soundAt(frontLevel(s), g[0], g[1], g[2], 'minecraft:block.note_block.hat', 'blocks', 2, 1.5)
+  soundAt(frontLevel(s), g[0], g[1], g[2], 'minecraft:block.note_block.hat', 'block', 2, 1.5)
   if (job.t < FRONT_PLANT) return
   dvTake(p, 'dune:front_charge', 1)
   bat.plant = null
   bat.gun = false
   frontRun(s, `particle minecraft:explosion_emitter ${g[0]} ${g[1] + 1} ${g[2]} 0.5 0.5 0.5 0 4 force`)
-  soundAt(frontLevel(s), g[0], g[1], g[2], 'minecraft:entity.generic.explode', 'blocks', 4, 0.6)
+  soundAt(frontLevel(s), g[0], g[1], g[2], 'minecraft:entity.generic.explode', 'block', 4, 0.6)
   frontDropGun(s)
   s.tell(TR('front.gun').color('green'))
 }
