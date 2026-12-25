@@ -253,7 +253,7 @@ function digBrush(s, p, data, sq, probe) {
   }
   digAdvance(s, run, 'dig')
   digClear(lvl, site, sq.col, sq.row, r.layer)
-  soundAt(lvl, p.x, p.y, p.z, 'minecraft:item.brush.brushing.sand.complete', 'blocks', 1, 1)
+  soundAt(lvl, p.x, p.y, p.z, 'minecraft:item.brush.brushing.sand.complete', 'block', 1, 1)
   if (r.piece) {
     digTell(s, run, TR('dig.find', String(p.username), r.piece.n, r.layer, at, digFound(run).length).color('green'))
     p.give(Item.of('dune:relic'))
@@ -444,15 +444,25 @@ function digStatus(s, p) {
     if (digRestored(run).length) digChoices(s, p)
   }
 }
-// the brush, the props and a relic, for whoever lost them or joined late
+// The brush, the props and a relic (three full sets a player for a dig, then the brush alone), for whoever lost them or joined late
+function digSpare(run, what, p) {
+  let key = what + ':' + String(p.username)
+  if (!run.spare) run.spare = {}
+  if ((run.spare[key] || 0) >= 3) return false
+  run.spare[key] = (run.spare[key] || 0) + 1
+  return true
+}
 function digRecover(s, p) {
   let data = digLoad(s)
   if (!digLive(data)) { p.tell(TR('dig.idle').color('gray')); return }
   if (data.run.phase != 'dig' && data.run.phase != 'room' && data.run.phase != 'restore') return
   digJoinTeam(data.run, p)
-  if (data.run.phase == 'dig' && dvCount(p, 'minecraft:brush') == 0) digKit(p)
+  if (data.run.phase == 'dig' && dvCount(p, 'minecraft:brush') == 0) {
+    if (digSpare(data.run, 'kit', p)) digKit(p)
+    else p.give(Item.of('minecraft:brush'))
+  }
   if (digFound(data.run).length && dvCount(p, 'dune:relic') == 0) p.give(Item.of('dune:relic'))
-  if (digRestored(data.run).length && dvCount(p, 'dune:display_case') == 0) p.give(Item.of('dune:display_case'))
+  if (digRestored(data.run).length && dvCount(p, 'dune:display_case') == 0 && digSpare(data.run, 'case', p)) p.give(Item.of('dune:display_case'))
   digSave(s)
 }
 function digClose(s, p) {

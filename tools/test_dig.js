@@ -129,7 +129,7 @@ function world() {
     greenStage: () => 0, greenFree: () => true, deepSites: () => [],
     deepNatural: id => id == 'minecraft:sand' || id == 'minecraft:air',
     frontPlayerCount: () => 2, stormWarn: () => { store.storms = (store.storms || 0) + 1 }, STORM_WARN: 1200,
-    soundAt: () => {}, dvTellraw: () => {}, dvButton: () => ({}),
+    soundAt: (l, x, y, z, id, source) => assert(['block', 'player', 'neutral', 'ambient', 'hostile', 'weather', 'master', 'music', 'record', 'voice'].includes(source), 'no such sound source: ' + source), dvTellraw: () => {}, dvButton: () => ({}),
     dvCount: (p, id) => p.items[id] || 0, dvTake: (p, id, n) => { p.items[id] -= n },
     addRep: (p, n, why, f) => { p.rep[f] = (p.rep[f] || 0) + n },
     routesPay: (p, n) => { p.items['dune:solari'] = (p.items['dune:solari'] || 0) + n },
@@ -187,6 +187,10 @@ function play(choose) {
   assert.strictEqual(w.state().run.budget, budget, 'no prop, no opening')
 
   // a piece under a block a player laid, and a crater above another one: both are still found
+  // lost goods come back, but the command is no mine of wood
+  for (let i = 0; i < 10; i++) { p.items['minecraft:brush'] = 0; c.digRecover(w.server, p) }
+  assert.strictEqual(p.items['minecraft:brush'], 1, 'always a brush')
+  assert.strictEqual(p.items['minecraft:scaffolding'], 32 * 4, 'the first set and three more')
   const pieces = d.run.pieces
   const covered = pieces[0]
   w.blocks.set(w.key(site.x - 12 + covered.col * 3 + 1, base + 1, site.z - 12 + covered.row * 3 + 1), 'minecraft:obsidian')
