@@ -121,4 +121,4 @@ work with one player on a small balloon. Before building anything large, on a co
 - The hold is the void dimension `dune:heighliner`, one bay per destination, placed once from `block_heighliner.nbt`.
 - Truce: no damage, no building, no containers; striking someone costs 20 Solari (once per crossing).
 - `/dune_heighliner leave` disembarks at once. A disconnection or a restart resumes the crossing.
-- Operators: `/dune_heighliner go <planet>`, `left <seconds>`, `build <planet>`.
+- Operators: `/dune_heighliner go <planet>`, `left <seconds>`, `build <planet>`, `reset` (a new day: bargain, Navigator and fine).

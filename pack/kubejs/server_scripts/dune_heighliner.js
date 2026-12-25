@@ -13,8 +13,13 @@ const HL_VERSION = 1       // raise to rebuild every bay
 const HL_FINE = 20         // Solari for striking anyone under the truce
 const HL_SPICE = 8         // the Navigator's price
 const HL_TRADE = 30        // Solari for secrets
-const HL_PLANET_BLOCK = { arrakis: 'orange_concrete', caladan: 'blue_concrete', giedi: 'gray_concrete', kaitain: 'yellow_concrete',
-  salusa: 'brown_concrete', wallach: 'light_gray_concrete', enfeil: 'light_blue_concrete' }
+// what each world is seen as: its ground, its patches (dunes, seas, clouds), its night side
+const HL_PLANET_BLOCK = {
+  arrakis: ['orange_terracotta', 'yellow_terracotta', 'brown_terracotta'], caladan: ['light_blue_concrete', 'white_concrete', 'blue_concrete'],
+  giedi: ['gray_concrete', 'light_gray_concrete', 'black_concrete'], kaitain: ['yellow_concrete', 'white_concrete', 'orange_terracotta'],
+  salusa: ['brown_concrete', 'red_terracotta', 'brown_terracotta'], wallach: ['light_gray_concrete', 'white_concrete', 'gray_concrete'],
+  enfeil: ['lime_terracotta', 'light_blue_concrete', 'green_terracotta'] }
+const HL_SKY = -60         // z of the stars, far behind the planet
 // envoys: preset, House, x and z inside the bay, yaw
 const HL_ENVOYS = [
   { npc: 'atreides_officer', house: 'atreides', x: 19.5, z: 42.5, yaw: -90 },
@@ -31,6 +36,8 @@ const hlBayX = key => Object.keys(DV_PLANETS).indexOf(key) * HL_SPACING
 const hlAboard = p => String(p.persistentData.getString('dune_hold'))
 const hlInHold = ent => String(ent.level.dimension) === HL_DIM
 const hlDay = server => Math.floor(Number(server.overworld().time) / 24000) + 1
+// 0 to 1, always the same for the same numbers
+const hlHash = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v) }
 const hlRun = (server, command) => server.runCommandSilent(`execute in ${HL_DIM} run ${command}`)
 
 // ---------- the bay ----------
@@ -55,7 +62,10 @@ function hlBuild(server, key) {
   if (!check()) { console.error(`[dune] the hold of ${key} could not be placed`); return false }
   // the mouth of the hall is the porthole: a pane nobody can cross
   hlRun(server, `fill ${ox} ${HL_Y + 9} 9 ${ox + 52} ${HL_Y + 35} 9 barrier replace air`)
-  for (let i = 0; i < 36; i++) hlRun(server, `setblock ${ox + 2 + (i * 17) % 49} ${HL_Y + 6 + (i * 11) % 37} -30 sea_lantern`)
+  hlLoad(lvl, ox - 40, HL_SKY, ox + 92, HL_SKY)
+  for (let i = 0; i < 110; i++) {
+    lvl.getBlock(ox - 40 + Math.floor(hlHash(i, 1) * 132), HL_Y - 14 + Math.floor(hlHash(i, 2) * 90), HL_SKY).set('minecraft:sea_lantern')
+  }
   delete hlRadius[key]
   server.persistentData.putInt(flag, HL_VERSION)
   return true
@@ -69,7 +79,12 @@ function hlPlanet(server, key, radius) {
   hlRun(server, `fill ${x - 12} ${y - 12} -20 ${x + 12} ${y + 12} -20 air`)
   for (let dy = -radius; dy <= radius; dy++) {
     var w = Math.floor(Math.sqrt(radius * radius + radius - dy * dy))
-    hlRun(server, `fill ${x - w} ${y + dy} -20 ${x + w} ${y + dy} -20 ${HL_PLANET_BLOCK[key]}`)
+    for (let dx = -w; dx <= w; dx++) {
+      // the lit side is up and to the left; the patches are long and follow the turn of the world
+      var night = dx - dy > radius * 0.75
+      var patch = hlHash(Math.floor((dx + dy * 0.4) / 4), Math.floor(dy / 2)) > 0.7
+      lvl.getBlock(x + dx, y + dy, -20).set('minecraft:' + HL_PLANET_BLOCK[key][night ? 2 : patch ? 1 : 0])
+    }
   }
   hlRadius[key] = radius
 }
@@ -133,11 +148,14 @@ function hlEnvoys(server, key) {
     const sel = `@e[type=easy_npc:humanoid,tag=dune_npc_${w.npc},distance=..3,limit=1,sort=nearest]`
     run(`easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${w.npc}.npc.snbt ~ ~ ~`)
     run(`tp ${sel} ~ ~ ~ ${w.yaw} 0`)
-    // vulnerable so that a blow reaches the truce (which cancels it); without its story tag it opens no story dialog
-    run(`data merge entity ${sel} {Invulnerable:0b}`)
+    // without its story tag it opens no story dialog
     run(`tag ${sel} add dune_envoy`)
     run(`tag ${sel} add ${tag}`)
     run(`tag @e[type=easy_npc:humanoid,tag=${tag},distance=..3] remove dune_npc_${w.npc}`)
+    // Open to blows, so that one reaches the truce (which cancels it): EasyNPC lets no player strike its people
+    // unless told to, and the import would overwrite this within the same tick.
+    server.scheduleInTicks(10, () =>
+      run(`data merge entity @e[type=easy_npc:humanoid,tag=${tag},distance=..4,limit=1] {Invulnerable:0b,EntityAttribute:{IsAttackableByPlayers:1b}}`))
   })
 }
 
@@ -303,6 +321,10 @@ ServerEvents.commandRegistry(e => {
   })
 
   e.register(C.literal('dune_heighliner')
+    .then(C.literal('reset').requires(op).executes(self((server, p) => {
+      ;['dune_hold_deal', 'dune_hold_nav', 'dune_hold_fined'].forEach(k => p.persistentData.remove(k))
+      p.tell('heighliner: a new day')
+    })))
     .then(C.literal('toggle').executes(self((server, p) => {
       const on = !p.persistentData.getBoolean('dune_hold_on')
       p.persistentData.putBoolean('dune_hold_on', on)

@@ -29,11 +29,12 @@ const tlPick = list => list[Math.floor(Math.random() * list.length)]
 const tlAtPort = p => dvAtTerminal(p.server, p, TL.reach)
 
 // ---------- figures ----------
-// A person of the pack who only stands there: the body of an opponent of dune_duel.js, without a mind
+// A person of the pack who only stands there. A villager's body: a raider of MineColonies strikes even with NoAI
 function tlSummon(server, p, name, look, spot, mark) {
-  server.runCommandSilent(`execute in ${p.level.dimension} run summon ${DUEL_TYPE} ${spot.x} ${spot.y} ${spot.z} ` +
+  const yaw = Math.atan2(spot.x - p.x, p.z - spot.z) * 180 / Math.PI   // facing the player
+  server.runCommandSilent(`execute in ${p.level.dimension} run summon minecraft:villager ${spot.x} ${spot.y} ${spot.z} ` +
     `{CustomName:'{"translate":"${name}","color":"yellow","insertion":"dune:${look}"}',CustomNameVisible:1b,` +
-    `Tags:["dune_tl","${TL_SESSION}","${mark}"],PersistenceRequired:1b,NoAI:1b,Invulnerable:1b,Silent:1b,` +
+    `Tags:["dune_tl","${TL_SESSION}","${mark}"],Rotation:[${yaw.toFixed(1)}f,0f],PersistenceRequired:1b,NoAI:1b,Invulnerable:1b,Silent:1b,` +
     `DeathLootTable:"minecraft:empty"}`)
   return p.level.getEntities().find(en => en.tags.contains(mark)) || null
 }
@@ -73,7 +74,7 @@ function tlStartDancer(server, p) {
     falseHouse: tlPick(TL_HOUSES.filter(h => h !== mine)), falseWorld: tlPick(Object.keys(DV_PLANETS).filter(k => k !== 'enfeil' && k !== dvKeyOfDim(p.level.dimension))),
     asked: 0, caught: false, ends: server.getTickCount() + TL.limit }
   p.persistentData.putInt('dune_tl_next', tlDay(server) + TL.days)
-  p.tell(TR('tleilax.twice', TR('entity.dune.npc_' + face.npc)).color('dark_purple'))
+  p.tell(TR('tleilax.twice', Text.translate('entity.dune.npc_' + face.npc)).color('dark_purple'))
   p.tell(TR('tleilax.how', String(TL.asks)).color('gray'))
   // the training of the Sisters (or the Water of Life) hears where the false note is
   if (mine === 'bene_gesserit' || agonyDone(p)) p.tell(TR('tleilax.sense', TR('tleilax.topic.' + tlDancers[id].lie)).color('light_purple'))
@@ -146,7 +147,7 @@ function tlRemember(p, f) {
 // the pack's own people stand in for the dead man's face (Harkonnen and Sardaukar captains have no camp marker)
 const tlLook = f => !f ? 'pnj/jamis' : CAMP_LOOK[f] ? `${CAMP_LOOK[f][0]}/${CAMP_LOOK[f][2]}`
   : f === 'harkonnen' ? 'pnj/harkonnenofficer' : f === 'corrino' ? 'pnj/sardaukarbashar' : 'pnj/smugglercontact'
-const tlName = key => tlOfficer(key) ? TR('tleilax.name.officer', TR('faction.' + tlOfficer(key))) : TR('entity.dune.npc_jamis')
+const tlName = key => tlOfficer(key) ? TR('tleilax.name.officer', TR('faction.' + tlOfficer(key))) : Text.translate('entity.dune.npc_jamis')
 
 function tlOffer(server, p) {
   const key = tlDead(p)

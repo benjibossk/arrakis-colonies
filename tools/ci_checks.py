@@ -45,6 +45,10 @@ def check_duel_damage():
     base = os.path.join(ROOT, 'server', 'kubejs')
     with open(os.path.join(base, 'server_scripts', 'dune_duel.js'), encoding='utf-8') as f:
         names = re.findall(r"^  \w+: \{ name: '([^']+)'", f.read(), re.M)
+    # the opponents that dune_tleilax.js adds while the game runs
+    with open(os.path.join(base, 'server_scripts', 'dune_tleilax.js'), encoding='utf-8') as f:
+        for line in re.findall(r"DUELS\[[^\n]*name: ([^\n]*?), color", f.read()):
+            names += re.findall(r"'([^']+)'", line)
     if not names:
         return ['dune_duel.js: no opponent found, check_duel_damage must be updated']
     return ['%s: no damage type in data/minecolonies/damage_type' % n for n in names
