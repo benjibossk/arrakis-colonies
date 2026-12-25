@@ -537,7 +537,7 @@ Plan fragments always have two paths, work or people. A plan is unlocked for the
 - Until the voyages open for a player (`dvTravelOpen`), these commands show their windows but give nothing.
 - An embargo closes the trade counter of the House aimed at, and its leader sells no fragment.
 - The hours of the table above are still estimates.
-- Operators: `/dune_plans give <plan>`, and `again` after `/dune_plans`, `/dune_champion`, `/dune_trade` and `/dune_orders`.
+- Operators: `/dune_plans give <plan>`, and `again` after `/dune_plans`, `/dune_champion`, `/dune_trade` and `/dune_factory`.
 
 ### Target hours (E)
 

@@ -71,9 +71,8 @@ Array.from(['dune_creatures:atreides_trooper', 'dune_creatures:harkonnen_trooper
 // ---------- players ----------
 // Enemies only aim at players who carry the tag of the front
 function fieldFighters(p) {
-  if (fieldMem.tagged.indexOf(frontId(p)) >= 0) return
-  p.addTag('dune_front_fighter')
-  fieldMem.tagged.push(frontId(p))
+  p.addTag('dune_front_fighter') // every time: the end of a front or of a battle takes the tag from everybody
+  if (fieldMem.tagged.indexOf(frontId(p)) < 0) fieldMem.tagged.push(frontId(p))
 }
 function fieldPeace(s) {
   if (!fieldMem.tagged.length) return

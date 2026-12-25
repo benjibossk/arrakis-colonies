@@ -43,6 +43,11 @@ class Entity {
   getTarget() { return this.target || null }
   teleportTo(x, y, z) { this.x = x; this.y = y; this.z = z; this.w.moved++ }
   setPositionAndRotation(x, y, z) { this.x = x; this.y = y; this.z = z }
+  moveTo(x, y, z) { this.x = x; this.y = y; this.z = z }
+  startRiding() { return true }
+  stopRiding() {}
+  ejectPassengers() {}
+  getPassengers() { return [] }
 }
 function box() {
   const slots = Array.from({ length: 27 }, () => null)
@@ -109,7 +114,8 @@ function boot(w, files, names, extra) {
     persistentData: { getString: k => w.data[k] === undefined ? '' : String(w.data[k]), putString: (k, v) => { w.data[k] = v }, getInt: k => Number(w.data[k] || 0),
       putInt: (k, v) => { w.data[k] = v }, getBoolean: k => !!w.data[k], putBoolean: (k, v) => { w.data[k] = v } },
     getLevel: () => level, overworld: () => ({ time: w.tick }), runCommandSilent: command,
-    scheduleInTicks: (n, fn) => w.later.push([w.tick + n, fn]), tell: t => w.said.push(t.key)
+    scheduleInTicks: (n, fn) => w.later.push([w.tick + n, fn]), tell: t => w.said.push(t.key),
+    getTickTimesNanos: () => Array(100).fill(20e6)
   }
   w.players.forEach(p => { p.server = s })
   w.server = s

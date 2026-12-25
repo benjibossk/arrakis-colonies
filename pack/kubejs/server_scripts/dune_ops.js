@@ -169,7 +169,8 @@ function opsEscort(s, run, players) {
     if (leader && String(en.frontOrderName()) != 'follow') en.frontOrder('follow', en.x, en.y, en.z, String(leader.uuid))
   })
   // those the ground stops: dune_follow.js
-  let foes = opsSoldiers(s, OPS_ARRAKIS, 'dop').filter(en => en.getTags().contains('dop_ambush') || en.getTags().contains('dop_foe'))
+  let foes = []
+  s.getLevel(OPS_ARRAKIS).getEntities().forEach(en => { if (followIsFoe(en.getTags()) && en.isAlive()) foes.push(en) })
   players.filter(p => String(p.level.dimension) == OPS_ARRAKIS).forEach(p => {
     followHelp(s, p, column.filter(en => followGap(p, en) <= 40 && !players.some(q => q != p && opsFar(q, { dim: OPS_ARRAKIS, x: en.x, z: en.z }) < opsFar(p, { dim: OPS_ARRAKIS, x: en.x, z: en.z }))), foes)
   })

@@ -21,6 +21,8 @@ function champPlayers(s, ids) { return joueurs(s).filter(q => ids.indexOf(String
 function champSay(s, r, make) { champPlayers(s, r.f ? r.f.ids : r.ids).forEach(make) }
 
 // Why this player cannot fight here now, or null
+// The soldiers of a front, of a raid or of a patrol aim at who carries this tag: they would strike into the duel
+const champAtWar = p => p.getTags().contains('dune_front_fighter') == true
 function champNo(s, p, k) {
   if (dvKeyOfDim(p.level.dimension) != CHAMPIONS[k].world) return 'world'
   if (!p.isAlive() || p.isSpectator() || p.isPassenger() || duelOf(p) || boutOf(p)) return 'now'
@@ -28,7 +30,7 @@ function champNo(s, p, k) {
   if (MusicColonies.getInstance().getColonyByPosFromWorld(p.level, p.blockPosition()) != null) return 'base'
   if (champWait(champLoad(s), String(p.uuid), k, routesDay(s))) return 'wait'
   if (!duelSpot(p.level, p.x, p.y, p.z, 6, 3)) return 'room'
-  if (battleMem.run || battleMem.muster) return 'busy'   // dune_battle.js
+  if (battleMem.run || battleMem.muster || champAtWar(p)) return 'busy'   // dune_battle.js
   const id = String(p.uuid)
   if (champMem.run || champMem.call) {
     if ((champMem.run ? champMem.run.f.ids : champMem.call.ids).indexOf(id) < 0) champAsk(champMem.line, id)
@@ -87,7 +89,7 @@ function champSummon(s, r, k, hp, max, hit, at) {
 
 function champStart(s, c) {
   champMem.call = null
-  const ready = champPlayers(s, c.ids).filter(q => champHere(c, q) && !duelOf(q) && !boutOf(q))
+  const ready = champPlayers(s, c.ids).filter(q => champHere(c, q) && !duelOf(q) && !boutOf(q) && !champAtWar(q))
   if (!ready.length || battleMem.run) { champSay(s, c, q => q.tell(TR('champ.off').color('gray'))); champNext(s); return }
   const k = c.k, f = champNew(k, ready.map(q => String(q.uuid)), s.tickCount), run = { f: f, dim: c.dim, x: c.x, y: c.y, z: c.z, ents: [], dead: {}, teams: {}, spots: [] }
   ready.forEach(q => { run.teams[String(q.uuid)] = planTeam(q) })   // dune_plans.js

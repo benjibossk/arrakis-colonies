@@ -328,9 +328,9 @@ function battleCharges(s) {
 // ---------- the soldiers ----------
 // One walk through the entities of the planet a second, not one for each question. What it finds:
 // all: our soldiers and theirs { en, ours, sec, co, raid, boss, mine }; car, loan: vehicles; others: the soldiers of
-// the front and of the missions, who count in the same limit.
+// the front, the missions, the convoys and the outposts, who count in the same limit; foes: the enemies among them.
 function battleScan(s) {
-  const ix = { all: [], car: [], loan: [], others: 0 }
+  const ix = { all: [], car: [], loan: [], others: 0, foes: [] }
   frontLevel(s).getEntities().forEach(en => {
     let tags = en.getTags()
     if (tags.isEmpty() || !en.isAlive()) return
@@ -343,7 +343,10 @@ function battleScan(s) {
         else if (tag.indexOf('dbc') == 0) r.co = Number(tag.substring(3))
       })
       ix.all.push(r)
-    } else if (tags.contains('dune_front') || tags.contains('dop') || tags.contains('dune_field')) ix.others++
+    } else if (tags.contains('dune_front') || tags.contains('dop') || tags.contains('dune_field')) {
+      ix.others++
+      if (followIsFoe(tags)) ix.foes.push(en) // dune_follow.js
+    }
     else if (tags.contains('dune_battle_car')) ix.car.push({ en: en, mine: tags.contains(BATTLE_SESSION) })
     else if (tags.contains('dune_battle_loan')) ix.loan.push(en)
   })
@@ -492,7 +495,7 @@ function battleShow(s) {
   })
   // companies that follow a player: a soldier follows within 32 blocks only (dune-creatures), so they come in
   // behind the leader, and one left behind is taken out to come back
-  const foes = battleMem.ix.all.filter(r => !r.ours && !r.gone && r.en.isAlive()).map(r => r.en)
+  const foes = battleMem.ix.all.filter(r => !r.ours && !r.gone && r.en.isAlive()).map(r => r.en).concat(battleMem.ix.foes)
   b.companies.filter(c => c.order == 'follow').forEach(c => {
     let p = frontOnline(s, c.owner)
     if (!p || String(p.level.dimension) != FRONT_DIM) return

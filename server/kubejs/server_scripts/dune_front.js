@@ -47,9 +47,12 @@ function frontInputs(s, st) {
 // ---------- the site ----------
 function frontColonies(s) {
   const out = []
+  // one colony that cannot be read does not hide the others
   try {
     FrontColonies.getInstance().getColonies(frontLevel(s)).forEach(c => {
-      out.push({ x: c.getCenter().getX(), z: c.getCenter().getZ(), owner: String(c.getPermissions().getOwner()) })
+      try {
+        out.push({ x: c.getCenter().getX(), z: c.getCenter().getZ(), owner: String(c.getPermissions().getOwner()) })
+      } catch (err) { console.warn('front: a colony was not read: ' + err) }
     })
   } catch (err) { console.warn('front: colonies not read: ' + err) }
   // the outposts (dune_outpost.js) are kept clear like a colony
@@ -389,8 +392,8 @@ function frontFoe(s, st, post, troop, extra) {
   frontSummon(s, f.id, troop, 'theirs', 0, frontCampAt(site), frontPostAt(site, f, post), 'attack', extra, '')
 }
 const frontFoeLimit = (s, mine) => {
-  // convoys and outposts share the limit of the planet (120, dune_field.js)
-  const free = (s.persistentData.getInt('dune_front_soldiers') || 120) - (typeof fieldLive == 'function' ? fieldLive() : 0)
+  // convoys, outposts (dune_field.js) and missions (dune_ops.js) share the limit of the planet, 120
+  const free = (s.persistentData.getInt('dune_front_soldiers') || 120) - (typeof fieldLive == 'function' ? fieldLive() : 0) - frontSoldiers(s, 'dop').length
   return Math.min(FRONT_FOES_ALIVE, Math.max(4, Math.min(free, FRONT_ARMY + FRONT_FOES_ALIVE) - mine))
 }
 function frontNextWave(s, st, mine) {

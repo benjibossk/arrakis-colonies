@@ -102,6 +102,8 @@ test('refused: wrong world, a base, no room, a battle, a fight under way', w => 
   w.colony = {}; api.run(a, 'dune_champion harkonnen'); assert.ok(a.told.includes('champ.no.base')); w.colony = null
   w.noRoom = true; api.run(a, 'dune_champion harkonnen'); assert.ok(a.told.includes('champ.no.room')); w.noRoom = false
   w.battle.run = {}; api.run(a, 'dune_champion harkonnen'); assert.ok(a.told.includes('champ.no.busy')); w.battle.run = null
+  // nor while an ambush or a raid aims at him (dune_field.js)
+  a.told.length = 0; a.warTags = ['dune_front_fighter']; api.run(a, 'dune_champion harkonnen'); assert.ok(a.told.includes('champ.no.busy')); a.warTags = []
   a.told.length = 0; api.run(a, 'dune_champion harkonnen'); api.run(a, 'dune_champion harkonnen'); assert.ok(a.told.includes('champ.no.busy'))
   api.ticks(110); w.battle.run = {}; api.ticks(10); assert.ok(a.told.includes('champ.lost.void')); assert.strictEqual(w.entities.length, 0)
 })
@@ -211,36 +213,36 @@ const OF = ['dune_plans_engine.js', 'dune_plans.js', 'dune_orders_engine.js', 'd
 test('orders: shared by a team, paid once, a fragment for the large one, through a restart', w => {
   const api = boot(w, OF, ON), a = api.enter('Ann', 'dune:arrakis', 0, 0), b = api.enter('Bob', 'dune:arrakis', 2, 0)
   w.teams.t = ['id-Ann', 'id-Bob']
-  api.run(a, 'dune_orders'); api.ticks(3); assert.ok(a.told.includes('order.where'))
+  api.run(a, 'dune_factory'); api.ticks(3); assert.ok(a.told.includes('order.where'))
   const row = i => api.g.orderLoad(api.s).teams[0].o[i], id = i => 'create:' + row(i)[1]
   assert.strictEqual(api.g.orderLoad(api.s).teams.length, 1)
-  a.items[id(2)] = 100; api.run(a, 'dune_orders deliver large'); api.ticks(3); assert.strictEqual(a.items[id(2)], 100)   // no spaceport here
+  a.items[id(2)] = 100; api.run(a, 'dune_factory deliver large'); api.ticks(3); assert.strictEqual(a.items[id(2)], 100)   // no spaceport here
   a.port = b.port = true
   const need = row(2)[2], good = id(2)
-  api.run(a, 'dune_orders deliver large'); api.ticks(3)
+  api.run(a, 'dune_factory deliver large'); api.ticks(3)
   assert.ok(!a.items[good]); assert.strictEqual(a.items['dune:solari'], 12); assert.strictEqual(row(2)[3], 100)
   const api2 = again(w, OF, ON)
-  b.items[good] = need; api2.run(b, 'dune_orders deliver large'); api2.ticks(3)
+  b.items[good] = need; api2.run(b, 'dune_factory deliver large'); api2.ticks(3)
   assert.strictEqual(b.items[good], 100); assert.strictEqual(a.items['dune:solari'] + b.items['dune:solari'], Math.floor(need * 0.12))
   assert.ok(b.told.includes('order.done')); assert.ok(b.told.includes('plan.found')); assert.ok(a.told.includes('order.done'))
   const had = b.items['dune:solari']
-  api2.run(b, 'dune_orders deliver large'); api2.ticks(3); assert.ok(b.told.includes('order.full')); assert.strictEqual(b.items['dune:solari'], had); assert.strictEqual(b.items[good], 100)
-  api2.run(b, 'dune_orders deliver small'); api2.ticks(3); assert.ok(b.told.includes('order.none'))
-  w.time += 5 * 24000; api2.run(b, 'dune_orders'); api2.ticks(3); assert.strictEqual(api2.g.orderLoad(api2.s).teams[0].o[2][3], 0)
-  assert.strictEqual(api2.run(b, 'dune_orders again'), false)
+  api2.run(b, 'dune_factory deliver large'); api2.ticks(3); assert.ok(b.told.includes('order.full')); assert.strictEqual(b.items['dune:solari'], had); assert.strictEqual(b.items[good], 100)
+  api2.run(b, 'dune_factory deliver small'); api2.ticks(3); assert.ok(b.told.includes('order.none'))
+  w.time += 5 * 24000; api2.run(b, 'dune_factory'); api2.ticks(3); assert.strictEqual(api2.g.orderLoad(api2.s).teams[0].o[2][3], 0)
+  assert.strictEqual(api2.run(b, 'dune_factory again'), false)
 })
 
 test('a large delivery is paid by stacks', w => {
   const api = boot(w, OF, ON), a = api.enter('Ann', 'dune:arrakis', 0, 0); a.port = true
-  api.run(a, 'dune_orders'); const o = api.g.orderLoad(api.s).teams[0].o[2]
-  a.items['create:' + o[1]] = o[2]; api.run(a, 'dune_orders deliver large')   // the false world refuses a pile of more than 64
+  api.run(a, 'dune_factory'); const o = api.g.orderLoad(api.s).teams[0].o[2]
+  a.items['create:' + o[1]] = o[2]; api.run(a, 'dune_factory deliver large')   // the false world refuses a pile of more than 64
   assert.strictEqual(a.items['dune:solari'], Math.floor(o[2] * 0.12))
 })
 
 test('before the voyages open, no champion, no trade and no delivery', w => {
   const api = boot(w, CF.concat(TF.slice(2), OF.slice(2)), CN), a = api.enter('Ann', 'dune:arrakis', 0, 0)
   Object.assign(a, { locked: true, port: true }); Object.assign(a.items, { 'dune:solari': 500, 'dune:cargo_rice': 2 })
-  ;['dune_champion fremen', 'dune_trade buy spice 1', 'dune_trade sell rice 1', 'dune_trade bargain rice', 'dune_orders deliver small'].forEach(line => {
+  ;['dune_champion fremen', 'dune_trade buy spice 1', 'dune_trade sell rice 1', 'dune_trade bargain rice', 'dune_factory deliver small'].forEach(line => {
     a.told.length = 0; api.run(a, line); assert.ok(a.told.includes('voyage.locked'), line)
   })
   assert.strictEqual(api.g.champMem.call, null); assert.deepStrictEqual(a.items, { 'dune:solari': 500, 'dune:cargo_rice': 2 })

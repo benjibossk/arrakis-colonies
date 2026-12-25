@@ -23,7 +23,7 @@ function orderShow(s, p) {
     let done = o[3] >= o[2]
     let row = [Object.assign(TO('order.size.' + o[0]), { color: 'gray' }), ' ', { translate: orderKey(o[1]), color: 'yellow' },
       { text: '  ' + o[3] + ' / ' + o[2] + '  ', color: done ? 'green' : 'white' }, Object.assign(TO('order.pay', String(orderWorth(o[0], o[2]))), { color: 'gold' })]
-    if (!done && port && dvCount(p, 'create:' + o[1]) > 0) row.push('  ', dvButton('order.button', 'green', '/dune_orders deliver ' + o[0]))
+    if (!done && port && dvCount(p, 'create:' + o[1]) > 0) row.push('  ', dvButton('order.button', 'green', '/dune_factory deliver ' + o[0]))
     dvTellraw(s, p, row)
   })
   p.tell(TR('order.hint').color('gray'))
@@ -54,7 +54,7 @@ ServerEvents.commandRegistry(e => {
   }
   let deliver = C.literal('deliver')
   Object.keys(ORDER_SIZES).forEach(size => { deliver = deliver.then(C.literal(size).executes(later((s, p) => { orderDeliver(s, p, size) }))) })
-  e.register(C.literal('dune_orders').executes(later(orderShow)).then(deliver)
+  e.register(C.literal('dune_factory').executes(later(orderShow)).then(deliver)
     // the test: every board of the cycle is written again
     .then(C.literal('again').requires(src => src.hasPermission(2)).executes(later((s, p) => {
       s.persistentData.putString('dune_orders', '')
