@@ -73,6 +73,7 @@ ServerEvents.recipes(e => {
     houseKit('fremen_transport', 'fremen', 'dune:schematic_ornithopter', ['QFQ', 'OHO', 'BIB'])
     houseKit('harkonnen_transport', 'harkonnen', 'dune:schematic_ornithopter', ['QFQ', 'OHO', 'BIB'])
     houseKit('irulan_ship', 'corrino', 'dune:schematic_guild', ['PFP', 'OHO', 'QIQ'])
+    houseKit('sisterhood_ship', 'bene_gesserit', 'dune:schematic_guild', ['PFP', 'OHO', 'QIQ'])
   }
   // thumper: we use the functional block dune_worms:thumper (the mod's recipe)
   e.shaped('dune:windtrap', ['PBP', 'PTP', 'PSP'], { P: 'minecraft:copper_ingot', B: 'minecraft:iron_ingot', T: 'minecraft:bucket', S: 'minecraft:iron_ingot' })

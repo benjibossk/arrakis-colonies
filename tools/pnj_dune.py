@@ -27,6 +27,11 @@ P.update(
   me=dict(a='me_ard', b='me_nuit', c='me_clair', m='acier', s='f_noir', l='lueur_b', t='me_nuit', p='peau_c', n='acier'),
   fa=dict(P['fr'], a='fa_terre', c='fa_terre2', t='fa_lin'))
 
+def tete(r, p, h):
+    """a named NPC has one fixed face: nose, ears and Harkonnen brow, which the inhabitants get from the tetes_dune layers"""
+    H.nez(r, p); H.oreilles(r, p)
+    if h == 'hk': r.b('head', -3.2, -5.9, -4.6, 6.4, 1, 1, p['p'])
+    H.tete(r, p, h)
 def corps(r):
     """drop the helmet or hood of a House outfit: the person shows the face"""
     r.p = [q for q in r.p if q['o'] != 'head']
@@ -42,7 +47,7 @@ def robe(r, m, bord):
     r.lr('right_leg', -2.9, 0, -2.9, 5.8, 8.4, 5.8, m); r.lr('right_leg', -3.1, 7, -3.1, 6.2, 4.4, 6.2, m, bord=bord)
 
 def choam_factor(r):
-    p = P['cf']; H.tete(r, p, 'co'); T.coupe(r, 0, 'cheveu')
+    p = P['cf']; tete(r, p, 'co'); T.coupe(r, 0, 'cheveu')
     # flat merchant cap with a gold band
     r.b('head', -5.2, -10, -5, 10.4, 2, 10.6, p['b']); r.b('head', -4.8, -8.3, -4.8, 9.6, 1.1, 9.6, p['n']); r.b('head', -1.1, -10.4, -5.6, 2.2, 2.6, 1, p['n']); r.b('head', -.5, -9.6, -6, 1, 1, .7, p['l'])
     r.b('body', -2.6, .4, -2.9, 5.2, 9.4, .9, p['t']); r.lr('body', -4.8, .2, -3, 2.4, 10, 1.1, p['a'], bord=p['n'])
@@ -65,7 +70,7 @@ def guild_agent(r):
     r.lr('right_arm', -4.8, -3.6, -3.2, 6, 2.6, 6.4, p['c'], (0, 0, -8), bord=p['n']); r.lr('right_arm', -3.8, -1.2, -2.8, 5, 6.4, 5.6, p['a']); r.lr('right_arm', -4.4, 5, -3.2, 6, 4.8, 6.4, p['a'], (0, 0, -3), bord=p['n']); r.lr('right_arm', -3.4, 9.6, -2.4, 4.8, 1.2, 4.8, p['s'])
     r.b('body', -2.8, .6, 2.6, 5.6, 8.6, 3.4, p['m']); r.b('body', -1.4, 2, 5.6, 2.8, 5, .9, p['l']); r.b('body', -3.1, 1.4, 2.5, 6.2, 1, 3.8, p['s']); r.b('body', -3.1, 7, 2.5, 6.2, 1, 3.8, p['s'])
 def planetologist(r):
-    p = P['pl']; H.tete(r, p, 'co'); T.coupe(r, 2, 'hr_chat'); H.lunettes(r, p, True); tuyau(r, p)
+    p = P['pl']; tete(r, p, 'co'); T.coupe(r, 2, 'hr_chat'); H.lunettes(r, p, True); tuyau(r, p)
     # green hood lowered on the shoulders, field coat, sample tubes, probe and rolled map
     r.b('body', -5.2, -2, -3.4, 10.4, 2.8, 7, p['b'], (4, 0, 0), bord=p['c']); r.b('body', -3.8, -2.6, 2.6, 7.6, 4.4, 2, p['b'])
     r.lr('body', -4.7, .5, -2.9, 3.2, 9.4, 1, p['a']); r.b('body', -1.6, .5, -2.7, 3.2, 9, .8, p['b']); r.lr('body', -4.2, 2, -3.4, 2.2, 2.4, .9, p['t'])
@@ -113,7 +118,7 @@ def atreides_officer(r):
     r.b('body', -5, -2.4, -3, 10, 1.8, 6.4, p['a'], bord=p['n']); r.lr('right_arm', -5, -4, -3.5, 6.2, 1, 7, p['n'], (0, 0, -8)); r.b('body', -3.4, 1.4, -4.6, 1.6, 1.6, .8, p['n']); r.b('body', 1.4, 1.2, -4.8, 2.2, 1, .8, p['n'])
 def harkonnen_officer(r):
     from relief_pillards import torse_h, bras_h, tabard, flancs, jambes_h, dos_h, cape_h
-    p = P['hk']; torse_h(r); bras_h(r); dos_h(r); tabard(r); flancs(r); jambes_h(r); cape_h(r, 8.6, 18, z=5); corps(r); H.tete(r, p, 'hk')
+    p = P['hk']; torse_h(r); bras_h(r); dos_h(r); tabard(r); flancs(r); jambes_h(r); cape_h(r, 8.6, 18, z=5); corps(r); tete(r, p, 'hk')
     # rank: high collar, burgundy sash and lacquered throat plate
     r.b('body', -5.4, -3.6, 1.8, 10.8, 4, 1.1, p['a'], (-12, 0, 0), (0, 0, 2.4), bord=p['n']); r.lr('body', -5.6, -3, -1.6, 1.1, 3.6, 4.6, p['a'], (0, 0, -10), bord=p['n'])
     r.b('body', -.9, -1, -4.8, 1.9, 12.4, .8, p['n'], (0, 0, 40), (0, 4.8, 0)); r.b('body', -1.4, .2, -5.1, 2.8, 2, .9, p['m'])

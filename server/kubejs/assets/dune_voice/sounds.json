@@ -29,6 +29,24 @@
     ],
     "subtitle": "subtitles.dune_voice.atreides_officer"
   },
+  "en_us.farok.farok.known": {
+    "sounds": [
+      "dune_voice:en_us/farok/farok_known"
+    ],
+    "subtitle": "subtitles.dune_voice.farok"
+  },
+  "en_us.farok.farok.sea": {
+    "sounds": [
+      "dune_voice:en_us/farok/farok_sea"
+    ],
+    "subtitle": "subtitles.dune_voice.farok"
+  },
+  "en_us.farok.farok.stranger": {
+    "sounds": [
+      "dune_voice:en_us/farok/farok_stranger"
+    ],
+    "subtitle": "subtitles.dune_voice.farok"
+  },
   "en_us.fremen_naib.sietch.lisan_1": {
     "sounds": [
       "dune_voice:en_us/fremen_naib/sietch_lisan_1"
@@ -214,6 +232,24 @@
       "dune_voice:fr_fr/atreides_officer/home_stranger"
     ],
     "subtitle": "subtitles.dune_voice.atreides_officer"
+  },
+  "fr_fr.farok.farok.known": {
+    "sounds": [
+      "dune_voice:fr_fr/farok/farok_known"
+    ],
+    "subtitle": "subtitles.dune_voice.farok"
+  },
+  "fr_fr.farok.farok.sea": {
+    "sounds": [
+      "dune_voice:fr_fr/farok/farok_sea"
+    ],
+    "subtitle": "subtitles.dune_voice.farok"
+  },
+  "fr_fr.farok.farok.stranger": {
+    "sounds": [
+      "dune_voice:fr_fr/farok/farok_stranger"
+    ],
+    "subtitle": "subtitles.dune_voice.farok"
   },
   "fr_fr.fremen_naib.sietch.naib_known": {
     "sounds": [

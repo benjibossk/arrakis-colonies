@@ -20,7 +20,8 @@ LOCALES = 'de_de en_us es_es fr_fr it_it ja_jp ko_kr pl_pl pt_br ru_ru zh_cn'.sp
 EXTERNAL_DIMENSIONS = {'dune:caladan', 'dune:giedi_prime', 'dune:kaitain', 'dune:salusa_secundus', 'dune:wallach_ix'}
 
 # ids used by the scripts that are neither items nor entities (effect, biome, attribute...)
-OTHER_IDS = {'minecraft:circle', 'minecraft:cleric', 'minecraft:desert', 'minecraft:regeneration',
+OTHER_IDS = {'minecraft:circle', 'minecraft:cleric', 'minecraft:desert', 'minecraft:fisherman', 'minecraft:taiga',
+             'minecraft:regeneration',
              'minecolonies:mc_mob_damage'}
 
 errors = []
