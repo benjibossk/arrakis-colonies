@@ -219,14 +219,104 @@ function actKitOffer(s, p) {
 }
 function actKit(s, p) {
   if (!actKitOpen(p) || !actWreck(s, p) || !p.isAlive()) return
-  // Arrakeen falls whatever the player does: whoever is beaten has fled into the desert, like Paul and Jessica
+  if (!storyNight(p)) { p.tell(TR('act.kit.day').color('gray')); return }
+  actBetrayal(s, p)
+}
+// The traitor lowers the shields, the attack comes, then whoever is left runs into the deep desert.
+// Arrakeen falls whatever the player does: beaten or not, they flee, like Paul and Jessica.
+function actBetrayal(s, p) {
   const night = end => (sv, q) => {
-    actMates(sv, q, ACT_NEAR).forEach(m => { storyStep(sv, m, 'betrayal'); m.tell(TR('act.betrayal.' + end).color('gold')) })
+    actMates(sv, q, ACT_NEAR).forEach(m => {
+      storyStep(sv, m, 'betrayal')
+      m.tell(TR('act.betrayal.' + end).color('gold'))
+      actFlightStart(m)
+    })
   }
   if (!actSiege(s, p, 'betrayal', Math.floor(p.x), Math.floor(p.y), Math.floor(p.z), night('won'), night('fled'))) return
   p.tell(TR('act.kit.letter').color('aqua'))
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:item.book.page_turn', 'player', 1, 0.8)
+  actShieldFalls(s, p.level, p.x, p.y, p.z, actMates(s, p, ACT_NEAR))
 }
+// Effects only: a dome of sparks that sinks ring by ring, then dies
+function actShieldFalls(s, level, x, y, z, seen) {
+  seen.forEach(q => {
+    s.runCommandSilent(`title ${q.username} subtitle ${TJ('act.shield.sub', 'gray')}`)
+    s.runCommandSilent(`title ${q.username} title ${TJ('act.shield.title', 'red')}`)
+  })
+  soundAt(level, x, y, z, 'minecraft:block.beacon.deactivate', 'hostile', 4, 0.6)
+  for (let ring = 0; ring < 8; ring++) {
+    let h = 16 - ring * 2, r = Math.sqrt(18 * 18 - h * h)
+    s.scheduleInTicks(10 + ring * 8, () => {
+      for (let a = 0; a < 36; a++) level.spawnParticles('minecraft:electric_spark', true, x + Math.cos(a * Math.PI / 18) * r, y + h, z + Math.sin(a * Math.PI / 18) * r, 0.4, 0.4, 0.4, 4, 0.05)
+      soundAt(level, x, y + h, z, 'minecraft:block.glass.break', 'hostile', 2, 0.5)
+    })
+  }
+  s.scheduleInTicks(80, () => soundAt(level, x + 30, y, z + 30, 'minecraft:entity.generic.explode', 'hostile', 6, 0.5))
+}
+
+// ---------- the flight into the desert ----------
+// 250 blocks from the place of the attack, Harkonnen patrols behind. persistentData keeps it over a restart.
+const ACT_FLIGHT = { blocks: 250, time: 600, hunt: 45, far: 24 }
+const actFlights = {}          // uuid of the player -> { foes, hunt }
+function actFlightStart(p) {
+  const d = p.persistentData
+  d.putInt('dune_flight', ACT_FLIGHT.time)
+  d.putDouble('dune_flight_x', p.x)
+  d.putDouble('dune_flight_z', p.z)
+  p.tell(TR('act.flight.go', String(ACT_FLIGHT.blocks)).color('red'))
+}
+function actFlightEnd(s, p, why) {
+  const id = String(p.uuid), f = actFlights[id]
+  if (f) f.foes.forEach(en => { if (en.isAlive()) en.discard() })
+  delete actFlights[id]
+  s.runCommandSilent('bossbar remove ' + actBar('flight_' + id))
+  p.persistentData.putInt('dune_flight', 0)
+  if (why == 'away') return
+  if (why != 'safe') { p.tell(TR('act.flight.lost').color('gray')); return }
+  p.tell(TR('act.flight.safe').color('gold'))
+  p.give(Item.of('dune:stilltent'))
+  p.give(Item.of('dune:literjon', 3))
+  addRep(p, 10, 'flight', 'fremen')
+  musicMoment(p, 'victory')
+}
+// once a second
+function actFlightTick(s, p) {
+  const d = p.persistentData, id = String(p.uuid)
+  let left = d.getInt('dune_flight')
+  if (left <= 0 || !p.isAlive() || String(p.level.dimension) != 'dune:arrakis') return   // paused off Arrakis
+  let f = actFlights[id]
+  if (!f) {
+    f = actFlights[id] = { foes: [], hunt: 15 }
+    s.runCommandSilent(`bossbar add ${actBar('flight_' + id)} ${TJ('act.bar.flight', 'yellow', 0, ACT_FLIGHT.blocks)}`)
+    s.runCommandSilent(`bossbar set ${actBar('flight_' + id)} color yellow`)
+    s.runCommandSilent(`bossbar set ${actBar('flight_' + id)} max ${ACT_FLIGHT.blocks}`)
+  }
+  const gone = Math.floor(Math.hypot(p.x - d.getDouble('dune_flight_x'), p.z - d.getDouble('dune_flight_z')))
+  if (gone >= ACT_FLIGHT.blocks) return actFlightEnd(s, p, 'safe')
+  d.putInt('dune_flight', --left)
+  if (left <= 0) return actFlightEnd(s, p, 'time')
+  const bar = actBar('flight_' + id)
+  s.runCommandSilent(`bossbar set ${bar} name ${TJ('act.bar.flight', 'yellow', gone, ACT_FLIGHT.blocks)}`)
+  s.runCommandSilent(`bossbar set ${bar} value ${gone}`)
+  s.runCommandSilent(`bossbar set ${bar} players ${p.username}`)
+  f.foes = f.foes.filter(en => en.isAlive() && en.distanceToSqr(p) < 4096 ? true : (en.discard(), false))
+  f.foes.forEach(en => foeAim(en, p))
+  if (--f.hunt > 0) return
+  f.hunt = ACT_FLIGHT.hunt
+  if (f.foes.length > 0 || p.isPassenger()) return
+  f.foes = actSoldiers(s, p.level, p.x, p.y, p.z, ACT_FLIGHT.far, [['harkonnen', 3]], '')
+  if (f.foes.length > 0) p.tell(TR('act.flight.patrol').color('red'))
+}
+EntityEvents.death('minecraft:player', e => {
+  if (e.entity.persistentData.getInt('dune_flight') > 0) actFlightEnd(e.server, e.entity, 'death')
+})
+PlayerEvents.loggedOut(e => {
+  const f = actFlights[String(e.player.uuid)]
+  if (!f) return
+  f.foes.forEach(en => { if (en.isAlive()) en.discard() })
+  e.server.runCommandSilent('bossbar remove ' + actBar('flight_' + String(e.player.uuid)))
+  delete actFlights[String(e.player.uuid)]
+})
 
 // ---------- Fremen: the first green land ----------
 // The sapling of dunemm grows on rocksand alone and says nothing elsewhere
@@ -488,6 +578,7 @@ ServerEvents.tick(e => {
     Object.keys(actSieges).forEach(id => actSiegeTick(s, id))
     Object.keys(actCargos).forEach(id => actCargoTick(s, id))
     Object.keys(actAgonies).forEach(id => actAgonyTick(s, id))
+    s.players.forEach(p => actFlightTick(s, p))
   }
   if (t % 100 == 31) actPeople(s)
   if (t % 200 == 71) s.players.forEach(p => actCall(s, p))
@@ -507,6 +598,11 @@ ServerEvents.commandRegistry(e => {
   }
   e.register(C.literal('dune_act')
     .then(C.literal('fremkit').executes(later(actKit)))
+    .then(C.literal('betrayal').requires(src => src.hasPermission(2)).then(C.argument('player', A.PLAYER.create(e)).executes(c => {
+      const q = A.PLAYER.getResult(c, 'player'), s = c.source.server
+      s.scheduleInTicks(1, () => actBetrayal(s, q))
+      return 1
+    })))
     .then(C.literal('amtal').executes(later(actAmtal)))
     .then(C.literal('feyd').executes(later(actFeyd)))
     .then(C.literal('arena').executes(later(actArena)))

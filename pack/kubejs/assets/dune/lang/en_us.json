@@ -1083,5 +1083,14 @@
   "dune.agony.feast_poor": "The feast takes %s spice.",
   "dune.agony.feast": "The sietch feasts in honour of %s.",
   "dune.why.agony": "survived the Water of Life",
-  "dune.why.feast": "feast of the sietch"
+  "dune.why.feast": "feast of the sietch",
+  "dune.act.kit.day": "The Harkonnens will strike by night. Wait for nightfall before you open it.",
+  "dune.act.shield.title": "The shields are down",
+  "dune.act.shield.sub": "Someone lowered them from inside",
+  "dune.act.flight.go": "Arrakeen is lost. Flee into the desert: get %s blocks away from here.",
+  "dune.act.flight.safe": "The hunters lose your trail. A stilltent and water wait for you in the sand.",
+  "dune.act.flight.lost": "Your flight ends here. You will reach the Fremen another way.",
+  "dune.act.flight.patrol": "A Harkonnen patrol is on your trail!",
+  "dune.act.bar.flight": "Flee into the desert: %s/%s blocks",
+  "dune.why.flight": "flight into the desert"
 }

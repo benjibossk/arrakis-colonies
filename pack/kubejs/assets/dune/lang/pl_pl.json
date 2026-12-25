@@ -1083,5 +1083,14 @@
   "dune.agony.feast_poor": "Uczta wymaga %s przyprawy.",
   "dune.agony.feast": "Sicz ucztuje na cześć %s.",
   "dune.why.agony": "przeżyta Woda Życia",
-  "dune.why.feast": "uczta siczy"
+  "dune.why.feast": "uczta siczy",
+  "dune.act.kit.day": "Harkonnenowie uderzą nocą. Poczekaj z otwarciem do zmroku.",
+  "dune.act.shield.title": "Tarcze padły",
+  "dune.act.shield.sub": "Ktoś opuścił je od środka",
+  "dune.act.flight.go": "Arrakin przepadło. Uciekaj na pustynię: oddal się o %s bloków.",
+  "dune.act.flight.safe": "Łowcy gubią twój ślad. W piasku czekały destylnamiot i woda.",
+  "dune.act.flight.lost": "Twoja ucieczka kończy się tutaj. Dotrzesz do Fremenów inaczej.",
+  "dune.act.flight.patrol": "Patrol Harkonnenów idzie twoim śladem!",
+  "dune.act.bar.flight": "Ucieczka na pustynię: %s/%s bloków",
+  "dune.why.flight": "ucieczka na pustynię"
 }

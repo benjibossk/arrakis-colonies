@@ -1083,5 +1083,14 @@
   "dune.agony.feast_poor": "La fête demande %s épices.",
   "dune.agony.feast": "Le sietch fête en l'honneur de %s.",
   "dune.why.agony": "a survécu à l'Eau de Vie",
-  "dune.why.feast": "fête du sietch"
+  "dune.why.feast": "fête du sietch",
+  "dune.act.kit.day": "Les Harkonnen frapperont de nuit. Attends la tombée du jour pour l'ouvrir.",
+  "dune.act.shield.title": "Les boucliers tombent",
+  "dune.act.shield.sub": "Quelqu'un les a abaissés de l'intérieur",
+  "dune.act.flight.go": "Arrakeen est perdue. Fuis dans le désert : éloigne-toi de %s blocs.",
+  "dune.act.flight.safe": "Les chasseurs perdent ta trace. Une tente-distille et de l'eau t'attendaient dans le sable.",
+  "dune.act.flight.lost": "Ta fuite s'arrête là. Tu rejoindras les Fremen autrement.",
+  "dune.act.flight.patrol": "Une patrouille Harkonnen suit tes traces !",
+  "dune.act.bar.flight": "Fuite dans le désert : %s/%s blocs",
+  "dune.why.flight": "fuite dans le désert"
 }

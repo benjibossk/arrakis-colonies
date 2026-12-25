@@ -1083,5 +1083,14 @@
   "dune.agony.feast_poor": "Das Fest kostet %s Gewürz.",
   "dune.agony.feast": "Der Sietch feiert zu Ehren von %s.",
   "dune.why.agony": "Wasser des Lebens überlebt",
-  "dune.why.feast": "Fest des Sietch"
+  "dune.why.feast": "Fest des Sietch",
+  "dune.act.kit.day": "Die Harkonnen schlagen nachts zu. Warte auf die Nacht, bevor du es öffnest.",
+  "dune.act.shield.title": "Die Schilde fallen",
+  "dune.act.shield.sub": "Jemand hat sie von innen gesenkt",
+  "dune.act.flight.go": "Arrakeen ist verloren. Flieh in die Wüste: %s Blöcke weit weg.",
+  "dune.act.flight.safe": "Die Jäger verlieren deine Spur. Ein Destillzelt und Wasser warten im Sand.",
+  "dune.act.flight.lost": "Deine Flucht endet hier. Du findest die Fremen auf anderem Weg.",
+  "dune.act.flight.patrol": "Eine Harkonnen-Patrouille ist dir auf der Spur!",
+  "dune.act.bar.flight": "Flucht in die Wüste: %s/%s Blöcke",
+  "dune.why.flight": "Flucht in die Wüste"
 }

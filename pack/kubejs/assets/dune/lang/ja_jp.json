@@ -1083,5 +1083,14 @@
   "dune.agony.feast_poor": "宴にはスパイスが%s必要だ。",
   "dune.agony.feast": "シーチは%sを称えて宴を開く。",
   "dune.why.agony": "命の水を生き延びた",
-  "dune.why.feast": "シーチの宴"
+  "dune.why.feast": "シーチの宴",
+  "dune.act.kit.day": "ハルコンネンは夜に襲う。日が暮れてから開けろ。",
+  "dune.act.shield.title": "シールドが落ちた",
+  "dune.act.shield.sub": "内部の何者かが下ろした",
+  "dune.act.flight.go": "アラキーンは落ちた。砂漠へ逃げろ。ここから%sブロック離れるんだ。",
+  "dune.act.flight.safe": "追手はお前の跡を見失った。砂の中にスティルテントと水が待っていた。",
+  "dune.act.flight.lost": "逃避行はここまでだ。フレメンには別の道でたどり着くだろう。",
+  "dune.act.flight.patrol": "ハルコンネンの巡回隊が追ってくる！",
+  "dune.act.bar.flight": "砂漠への逃亡: %s/%sブロック",
+  "dune.why.flight": "砂漠への逃亡"
 }

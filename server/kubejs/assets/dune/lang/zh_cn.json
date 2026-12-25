@@ -1083,5 +1083,14 @@
   "dune.agony.feast_poor": "盛宴需要%s份香料。",
   "dune.agony.feast": "穴地为%s举行盛宴。",
   "dune.why.agony": "挺过生命之水",
-  "dune.why.feast": "穴地盛宴"
+  "dune.why.feast": "穴地盛宴",
+  "dune.act.kit.day": "哈克南人会在夜间进攻。等入夜再打开。",
+  "dune.act.shield.title": "护盾失效",
+  "dune.act.shield.sub": "有人从内部关闭了它们",
+  "dune.act.flight.go": "阿拉肯已陷落。逃入沙漠：远离此地%s格。",
+  "dune.act.flight.safe": "追兵失去了你的踪迹。沙中有蒸馏帐篷和水在等着你。",
+  "dune.act.flight.lost": "你的逃亡到此为止。你将另寻途径找到弗雷曼人。",
+  "dune.act.flight.patrol": "哈克南巡逻队正在追踪你！",
+  "dune.act.bar.flight": "逃入沙漠：%s/%s格",
+  "dune.why.flight": "逃入沙漠"
 }

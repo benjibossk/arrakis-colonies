@@ -1083,5 +1083,14 @@
   "dune.agony.feast_poor": "잔치에는 스파이스 %s개가 필요하다.",
   "dune.agony.feast": "시에치가 %s을(를) 기리며 잔치를 벌인다.",
   "dune.why.agony": "생명의 물에서 생존",
-  "dune.why.feast": "시에치의 잔치"
+  "dune.why.feast": "시에치의 잔치",
+  "dune.act.kit.day": "하코넨은 밤에 덮친다. 밤이 되면 열어라.",
+  "dune.act.shield.title": "방어막이 무너졌다",
+  "dune.act.shield.sub": "누군가 안에서 내렸다",
+  "dune.act.flight.go": "아라킨은 함락되었다. 사막으로 달아나라. 여기서 %s블록 벗어나라.",
+  "dune.act.flight.safe": "추격자들이 흔적을 놓쳤다. 모래 속에 스틸텐트와 물이 기다리고 있었다.",
+  "dune.act.flight.lost": "도주는 여기서 끝났다. 다른 길로 프레멘에게 닿게 될 것이다.",
+  "dune.act.flight.patrol": "하코넨 순찰대가 뒤를 쫓는다!",
+  "dune.act.bar.flight": "사막으로 도주: %s/%s블록",
+  "dune.why.flight": "사막으로의 도주"
 }

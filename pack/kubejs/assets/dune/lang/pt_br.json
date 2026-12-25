@@ -1083,5 +1083,14 @@
   "dune.agony.feast_poor": "A festa custa %s de especiaria.",
   "dune.agony.feast": "O sietch festeja em honra de %s.",
   "dune.why.agony": "sobreviveu à Água da Vida",
-  "dune.why.feast": "festa do sietch"
+  "dune.why.feast": "festa do sietch",
+  "dune.act.kit.day": "Os Harkonnen atacarão à noite. Espere anoitecer para abri-lo.",
+  "dune.act.shield.title": "Os escudos caíram",
+  "dune.act.shield.sub": "Alguém os baixou por dentro",
+  "dune.act.flight.go": "Arrakeen está perdida. Fuja para o deserto: afaste-se %s blocos.",
+  "dune.act.flight.safe": "Os caçadores perdem seu rastro. Uma tendestiladora e água o esperavam na areia.",
+  "dune.act.flight.lost": "Sua fuga termina aqui. Você chegará aos Fremen de outro modo.",
+  "dune.act.flight.patrol": "Uma patrulha Harkonnen segue seu rastro!",
+  "dune.act.bar.flight": "Fuga para o deserto: %s/%s blocos",
+  "dune.why.flight": "fuga para o deserto"
 }
