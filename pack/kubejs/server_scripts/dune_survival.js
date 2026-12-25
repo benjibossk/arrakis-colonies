@@ -188,6 +188,9 @@ const HUM_CALL = 30
 let hum = {} // uuid -> seconds
 function shieldHum(p) {
   const k = String(p.uuid), was = hum[k] || 0
+  // the tag is read by the worms (dune_worms): one already about goes mad and comes for the bearer
+  if (overSand(p) && wormWorld(p) && BOUCLIER.isOn(p) && !awaitingOath(p) && !wormSpares(p) && !immInBase(p)) p.addTag('dune_humming')
+  else p.removeTag('dune_humming')
   if (wormPending[k] || awaitingOath(p) || wormSpares(p)) { hum[k] = 0; return }
   if (!onSand(p) || !BOUCLIER.isOn(p)) { hum[k] = Math.max(0, was - 2); return }
   hum[k] = was + 1

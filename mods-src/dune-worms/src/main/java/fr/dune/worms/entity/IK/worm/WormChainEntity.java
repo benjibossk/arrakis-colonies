@@ -13,8 +13,10 @@ import fr.dune.worms.helper.SandSink;
 import fr.dune.worms.item.ModItems;
 import fr.dune.worms.network.ShakePayload;
 import fr.dune.worms.sound.ModSounds;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -45,6 +47,13 @@ import static fr.dune.worms.helper.BiomeHelper.isDesertBiome;
 
 public class WormChainEntity extends AbstractWormController {
     public static final float ADULT_SEGMENT_LENGTH = 1.75f;
+    /** Tag the pack puts on a player whose shield hums on the sand (dune_survival.js). */
+    private static final String SHIELD_TAG = "dune_humming";
+    private static final double SHIELD_RANGE = 150;
+    /** How long the rage lasts once the hum stops. */
+    private static final int CALM_TICKS = 300;
+    private static final double RAGE_SPEED = 1.3;
+    private int rageTicks = 0;
     /** Ordinal of the {@link WormSize}, or -1 until it is chosen. */
     private static final EntityDataAccessor<Integer> SIZE = SynchedEntityData.defineId(WormChainEntity.class, EntityDataSerializers.INT);
     // speed the distances of the hunt were tuned for
@@ -242,7 +251,7 @@ public class WormChainEntity extends AbstractWormController {
         // under a village or a rock it goes deep, elsewhere half of its body shows, with a slow swell
         double height = open ? ground + (0.4 + 0.9 * Math.sin(tickCount * 0.09)) * size.scale : ground - 12 * size.scale;
         double climb = Mth.clamp((height - head.getY()) * 0.12, -0.45, 0.4);
-        double speed = 0.65 * size.speed;
+        double speed = 0.65 * size.speed * rage();
         targetV = new Vec3(Mth.lerp(0.12, targetV.x, way.x * speed), Mth.lerp(0.25, targetV.y, climb), Mth.lerp(0.12, targetV.z, way.z * speed));
         target = head.position().add(targetV);
         vulnerable = true;
@@ -472,6 +481,8 @@ public class WormChainEntity extends AbstractWormController {
             // forward inverse kinematics for worm
             fikBehavior();
 
+            shieldRage();
+
             // flee if targeting on non survival player for more than x minutes
             if(aggroTargetEntity != null) {
                 if(!(aggroTargetEntity instanceof Player)) despawnTimer++;
@@ -499,6 +510,39 @@ public class WormChainEntity extends AbstractWormController {
                 fabrik();
             }
         }
+    }
+
+    /** A shield drives the worm mad: it leaves whatever it hunted, thumper included, for the bearer. */
+    private void shieldRage() {
+        if (rageTicks > 0) rageTicks--;
+        if (tickCount % 20 != 1 || mounted || escaping) return;
+        Player bearer = null;
+        double closest = SHIELD_RANGE * SHIELD_RANGE;
+        for (Player p : level().players()) {
+            if (!p.getTags().contains(SHIELD_TAG) || p.isCreative() || p.isSpectator() || !p.isAlive() || !isDesertBiome(p)) continue;
+            double dx = p.getX() - getX(), dz = p.getZ() - getZ();
+            double distance = dx * dx + dz * dz;
+            // the one it is already mad at keeps it
+            if (p == aggroTargetEntity && rageTicks > 0) distance = 0;
+            if (distance <= closest) {
+                closest = distance;
+                bearer = p;
+            }
+        }
+        if (bearer == null) return;
+        if (rageTicks == 0 || bearer != aggroTargetEntity) {
+            playSound(ModSounds.WORM_SPAWN.get(), 100, 0.7f * pickWormSize().pitch);
+            bearer.displayClientMessage(Component.translatable("dune.surv.worm_enraged").withStyle(ChatFormatting.DARK_RED), false);
+            isChasing = false;
+        }
+        rageTicks = CALM_TICKS;
+        thumperTarget = null;
+        aggroTargetEntity = bearer;
+        noTargetEscapeTimer = 0;
+    }
+
+    private double rage() {
+        return rageTicks > 0 ? RAGE_SPEED : 1;
     }
 
     // retarget to an entity in this priority:
@@ -639,8 +683,8 @@ public class WormChainEntity extends AbstractWormController {
 
     @Override
     public void applyAcceleration(Vec3 accel) {
-        super.applyAcceleration(accel);
-        double topSpeed = getWormSize().speed;
+        super.applyAcceleration(accel.scale(rage()));
+        double topSpeed = getWormSize().speed * rage();
         if(targetV.length() > topSpeed) targetV = targetV.normalize().scale(topSpeed);
     }
 
