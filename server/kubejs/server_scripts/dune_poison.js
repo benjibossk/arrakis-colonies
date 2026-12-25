@@ -18,6 +18,7 @@ function poisonSnoops(p) { return dvCount(p, 'dune:snooper') > 0 }
 
 function poisonStrike(p) {
   if (p.persistentData.getBoolean('dune_agony') || p.persistentData.getDouble('poison_immune') > poisonNow(p.server)) { p.tell(TR('poison.immune').color('green')); return }
+  if (schoolPurge(p)) return
   p.potionEffects.add('minecraft:wither', POISON.seconds * 20, 1)
   p.potionEffects.add('minecraft:nausea', POISON.seconds * 20, 0)
   p.tell(TR('poison.struck').color('dark_red'))

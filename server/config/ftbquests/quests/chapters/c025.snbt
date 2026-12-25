@@ -1,0 +1,104 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "c025"
+	group: ""
+	icon: { id: "minecolonies:blockhuttownhall" }
+	id: "4052A12E6F8FCC7E"
+	images: [ ]
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6BA6F925F3DA7668"]
+			id: "523846F6787FE0E2"
+			rewards: [
+				{ count: 16, id: "5845415C4FFFDDFC", item: { count: 1, id: "minecraft:bread" }, type: "item" }
+			]
+			tasks: [
+				{ id: "24BAD0E7AF526816", item: { count: 1, id: "minecolonies:supplycampdeployer" }, type: "item" }
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["523846F6787FE0E2"]
+			id: "6F46A2B2E7F60FA1"
+			rewards: [
+				{ count: 32, id: "3393A7C3AF0814D4", item: { count: 1, id: "dunemm:mesquite_planks" }, type: "item" }
+			]
+			size: 1.5d
+			tasks: [
+				{ icon: { count: 1, id: "minecolonies:blockhuttownhall" }, id: "717465B8769D6221", type: "custom" }
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6F46A2B2E7F60FA1"]
+			id: "09541184933BFCC5"
+			rewards: [
+				{ count: 64, id: "406A76EDC545C6C9", item: { count: 1, id: "minecraft:sandstone" }, type: "item" }
+				{ id: "6F939F8998752193", item: { count: 1, id: "minecraft:apple" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecolonies:blockhutbuilder" }, id: "3BF952D47D65CDDA", type: "custom" }
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["09541184933BFCC5"]
+			id: "129B69320A7AD925"
+			rewards: [
+				{ count: 32, id: "4C3DE8BE9432A22C", item: { count: 1, id: "minecraft:torch" }, type: "item" }
+				{ id: "33BAF215B894A05A", item: { count: 1, id: "minecraft:bow" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecolonies:blockhutcitizen" }, id: "377CEC37EA3C2463", type: "custom" }
+			]
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["09541184933BFCC5"]
+			id: "635D114EB0A9F0AD"
+			rewards: [
+				{ count: 32, id: "7532FA8510596602", item: { count: 1, id: "minecraft:bread" }, type: "item" }
+				{ id: "2C400D965007D10B", item: { count: 1, id: "dune:literjon" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecolonies:blockhutcook" }, id: "105F74B1937CA9DA", type: "custom" }
+			]
+			x: 6.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["129B69320A7AD925"]
+			id: "796F10C802B821CE"
+			rewards: [
+				{ id: "378998D6E07543B8", item: { count: 1, id: "minecraft:iron_sword" }, type: "item" }
+				{ id: "4842B2020AAA862F", item: { count: 1, id: "minecraft:shield" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecolonies:blockhutguardtower" }, id: "6498B9AE34E3D934", type: "custom" }
+			]
+			x: 8.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["635D114EB0A9F0AD", "796F10C802B821CE"]
+			id: "3B6AEAD8FE7BCD38"
+			rewards: [
+				{ count: 32, id: "0B334A01CFBF2363", item: { count: 1, id: "dune:solari" }, type: "item" }
+				{ count: 16, id: "366A2DC4ED344547", item: { count: 1, id: "minecraft:iron_ingot" }, type: "item" }
+			]
+			size: 1.5d
+			tasks: [
+				{ icon: { count: 1, id: "minecolonies:blockhuttownhall" }, id: "601BE2BC9C96B590", type: "custom" }
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+	]
+}

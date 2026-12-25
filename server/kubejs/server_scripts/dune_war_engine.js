@@ -58,6 +58,23 @@ function warStride(st, h) {
   return 0.05 * WAR_KEYS.reduce((s, k) => s + st.agents[k], 0)                                                   // sisters in every House
 }
 
+// ---------- the spice market ----------
+// Solari for 4 spice at a caravan: what it pays (sell) and what it asks (buy), seen from the player.
+// Buying is never cheaper than the best selling price, so no round trip ever brings solari.
+const WAR_PRICES = { cheap: { sell: 9, buy: 11 }, normal: { sell: 10, buy: 12 }, dear: { sell: 11, buy: 14 } }
+const WAR_GLUT = 10           // nobody draws more than this from Arrakis: the lands are split, spice is cheap
+// One House with half the spice measures of Arrakis sets its price: spice is dear
+function warMarket(st) {
+  const total = Object.keys(WAR_LANDS).reduce((s, l) => s + WAR_LANDS[l].spice, 0)
+  const best = { house: WAR_KEYS[0], share: 0 }
+  WAR_KEYS.forEach(h => {
+    const n = warLandsOf(st, h).reduce((s, l) => s + WAR_LANDS[l].spice, 0)
+    if (n > best.share) { best.share = n; best.house = h }
+  })
+  const state = best.share * 2 >= total ? 'dear' : best.share <= WAR_GLUT ? 'cheap' : 'normal'
+  return { state: state, house: best.house, share: best.share, total: total }
+}
+
 // The more the Fremen turn green, the less spice for everybody
 const warYield = (st, l) => WAR_LANDS[l].spice * (1 - st.aim.fremen / 250)
 

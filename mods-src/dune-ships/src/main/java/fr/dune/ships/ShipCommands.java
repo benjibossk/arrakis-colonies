@@ -31,6 +31,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
@@ -50,6 +51,10 @@ final class ShipCommands {
                                 .executes(c -> spawn(c, BlockPosArgument.getLoadedBlockPos(c, "pos"))))))
                 .then(Commands.literal("info").then(id().executes(ShipCommands::info)))
                 .then(Commands.literal("pack").then(id().executes(ShipCommands::pack)))
+                .then(Commands.literal("hook").then(id().then(Commands.argument("from", BlockPosArgument.blockPos())
+                        .then(Commands.argument("to", BlockPosArgument.blockPos()).executes(ShipCommands::hook)))))
+                .then(Commands.literal("unhook").then(id().executes(ShipCommands::unhook)))
+                .then(Commands.literal("board").then(id().executes(ShipCommands::board)))
                 .then(Commands.literal("fuel").then(id().then(Commands.argument("percent",
                         IntegerArgumentType.integer(0, 100)).executes(ShipCommands::fuel))))
                 .then(Commands.literal("drive").then(id().then(axis("forward").then(axis("turn").then(axis("up")
@@ -154,6 +159,12 @@ final class ShipCommands {
                 Math.toDegrees(Math.acos(Math.clamp(top.y, -1.0, 1.0))));
         say(context, "mass %.0f, fuel %d of %d", craft.getMassTracker().getMass(), helm.fuel(),
                 helm.definition() == null ? 0 : helm.definition().tank());
+        if (helm.cargo() != null) {
+            ServerSubLevel load = helm.cargo().craft(craft.getLevel());
+            Vector3d off = load == null ? null : new Vector3d(load.logicalPose().position()).sub(pos);
+            say(context, load == null ? "cargo not loaded" : "cargo at %.2f %.2f %.2f from the ship, bottom %.2f",
+                    load == null ? new Object[0] : new Object[] {off.x, off.y, off.z, load.boundingBox().minY()});
+        }
         ServerPlayer pilot = helm.pilot();
         List<Entity> aboard = ShipBuilder.passengers(craft);
         say(context, "pilot %s, %d aboard: %s", pilot == null ? "none" : pilot.getScoreboardName(), aboard.size(),
@@ -167,6 +178,40 @@ final class ShipCommands {
         helm.order(FloatArgumentType.getFloat(context, "forward"), FloatArgumentType.getFloat(context, "turn"),
                 FloatArgumentType.getFloat(context, "up"), Math.max(1, Math.round(seconds * 20)));
         say(context, "%s obeys for %.1f s", shortId(helm), seconds);
+        return 1;
+    }
+
+    private static int hook(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        HelmBlockEntity helm = find(context);
+        ServerSubLevel craft = helm.craft();
+        BoundingBox box = BoundingBox.fromCorners(BlockPosArgument.getLoadedBlockPos(context, "from"),
+                BlockPosArgument.getLoadedBlockPos(context, "to"));
+        long start = System.nanoTime();
+        ServerSubLevel load = Cargo.lift(craft.getLevel(), box);
+        if (load == null) {
+            throw error("Nothing to lift in this box");
+        }
+        long lifted = System.nanoTime();
+        helm.hook(craft, load);
+        say(context, "%s holds %s, mass %.0f under a ship of %.0f, lifted in %.0f ms", shortId(helm),
+                load.getUniqueId().toString().substring(0, 8), load.getMassTracker().getMass(),
+                craft.getMassTracker().getMass(), (lifted - start) / 1.0E6);
+        return 1;
+    }
+
+    /** Seats the player who runs it at the helm. */
+    private static int board(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        find(context).takeSeat(context.getSource().getPlayerOrException(), null);
+        return 1;
+    }
+
+    private static int unhook(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        HelmBlockEntity helm = find(context);
+        if (helm.cargo() == null) {
+            throw error("This ship holds nothing");
+        }
+        helm.unhook();
+        say(context, "%s let go of its cargo", shortId(helm));
         return 1;
     }
 

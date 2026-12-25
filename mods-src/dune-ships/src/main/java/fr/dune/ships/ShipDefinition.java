@@ -28,10 +28,11 @@ import net.minecraft.util.StringRepresentable;
  * @param tank         fuel units of a full tank
  * @param burn         fuel units burnt per tick when not landed
  * @param house        House whose sworn players alone can craft the kit ({@link KitRecipe}); anyone may fly it
+ * @param hook         can lift the cargo that the scripts offer ({@link Lifts})
  */
 public record ShipDefinition(ResourceLocation structure, BlockPos helm, BlockPos pilotSeat, Mode mode, double speed,
                              double acceleration, double climb, double descend, double turn, double hoverHeight,
-                             int tank, double burn, Optional<String> house) {
+                             int tank, double burn, Optional<String> house, boolean hook) {
     public static final ResourceKey<Registry<ShipDefinition>> REGISTRY =
             ResourceKey.createRegistryKey(DuneShips.id("ship"));
 
@@ -48,7 +49,8 @@ public record ShipDefinition(ResourceLocation structure, BlockPos helm, BlockPos
             Codec.doubleRange(0.5, 8).optionalFieldOf("hover_height", 1.5).forGetter(ShipDefinition::hoverHeight),
             Codec.intRange(1, 1_000_000).optionalFieldOf("tank", 48000).forGetter(ShipDefinition::tank),
             Codec.doubleRange(0, 100).optionalFieldOf("burn", 1.0).forGetter(ShipDefinition::burn),
-            Codec.STRING.optionalFieldOf("house").forGetter(ShipDefinition::house)
+            Codec.STRING.optionalFieldOf("house").forGetter(ShipDefinition::house),
+            Codec.BOOL.optionalFieldOf("hook", false).forGetter(ShipDefinition::hook)
     ).apply(i, ShipDefinition::new));
 
     /** Translated name: {@code ship.<namespace>.<name>}. */

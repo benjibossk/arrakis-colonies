@@ -20,6 +20,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -93,6 +94,12 @@ public final class DuneShips {
                 ShipDefinition.REGISTRY, ShipDefinition.CODEC, ShipDefinition.CODEC));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> ShipCommands.register(event.getDispatcher()));
         NeoForge.EVENT_BUS.addListener(CabinShade::tick);
+        NeoForge.EVENT_BUS.addListener(Lifts::tick);
+        NeoForge.EVENT_BUS.addListener(Noise::drops);
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
+            Lifts.clear();
+            Noise.clear();
+        });
     }
 
     public static ResourceLocation id(String path) {

@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Po katastrofie rozdział $(l)Przysięga$() w księdze zadań każe ci wybrać stronę. Wybór jest ostateczny: druga przysięga zostanie odrzucona.$(br2)Drużyna dzieli postęp: ustalcie to między sobą, zanim złożycie przysięgę."
+   "text": "Przy pierwszym przybyciu ekran pokazuje sześć potęg, ich planetę, trudność i cel: tam wybierasz stronę. Wybór jest ostateczny: druga przysięga zostanie odrzucona.$(br2)Każdy przysięga za siebie, ale drużyna dzieli postępy: uzgodnijcie to wcześniej.$(br2)Wiadomości pojawiają się po prawej stronie ekranu; klawisz $(l)Z$() otwiera dziennik, który przechowuje je wszystkie."
   },
   {
    "type": "patchouli:text",

@@ -57,18 +57,19 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         }
         var t = e.getType();
         boolean husk = t == EntityType.HUSK;
-        if (!husk && t != EntityType.VILLAGER && t != EntityType.WANDERING_TRADER || e.getCustomName() == null) return null;
-        String nom = e.getCustomName().getString().toLowerCase(Locale.ROOT);
+        if (!husk && t != EntityType.VILLAGER && t != EntityType.WANDERING_TRADER || e.isBaby()) return null;
+        String nom = nom(e);
         int h = Math.floorMod(e.getUUID().hashCode() >> 3, 24);
         String cle;
         if (husk) {
             if (!nom.contains("sardaukar")) return null;
             cle = "minecolonies:corrino/guardsardaukarmale1";
         } else {
-            String m = nom.contains("fremen") ? "fremen" : nom.contains("atréide") ? "atreides"
+            String m = nom.contains("fremen") ? "fremen" : nom.contains("atréide") || nom.contains("atreides") ? "atreides"
                 : nom.contains("harkonnen") ? "harkonnen" : nom.contains("contreband") || nom.contains("smuggler") ? "contrebande"
                 : nom.contains("bene gesserit") || nom.contains("bene-gesserit") || nom.contains("bene_gesserit") || nom.contains("benegesserit") ? "benegesserit" : null;   // texture folder of House bene_gesserit
-            if (m == null) return null;
+            // owner's rule: no plain vanilla body, a villager without a marker wears the relief clothes of the House of the planet
+            if (m == null) m = maisonDuMonde(e);
             boolean garde = m.equals("fremen") && t == EntityType.VILLAGER && h % 3 != 0;
             boolean rev = m.equals("benegesserit") && (nom.contains("rév") || nom.contains("rev") || nom.contains("mère") || nom.contains("mere"));
             String metier = nom.contains("naib") || nom.contains("intendant") || rev ? "noble" : garde ? "knight" : "citizen";
@@ -89,6 +90,20 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         var t = e.getType();
         return t == EntityType.PILLAGER ? "dune:harkonnen/archer" : t == EntityType.VINDICATOR ? "dune:harkonnen/knight"
             : t == EntityType.EVOKER ? "dune:harkonnen/noble" : null;
+    }
+
+    /** Name in lower case, with its translation key: the key is the same in every language. */
+    private static String nom(LivingEntity e) {
+        var n = e.getCustomName();
+        if (n == null) return "";
+        String cle = n.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tr ? tr.getKey() + " " : "";
+        return (cle + n.getString()).toLowerCase(Locale.ROOT);
+    }
+
+    private static String maisonDuMonde(LivingEntity e) {
+        String d = e.level().dimension().location().getPath();
+        return d.contains("arrakis") ? "fremen" : d.contains("caladan") ? "atreides" : d.contains("giedi") ? "harkonnen"
+            : d.contains("kaitain") ? "corrino" : d.contains("wallach") ? "benegesserit" : "contrebande";
     }
 
     private static ResourceLocation charger(String cle) {
