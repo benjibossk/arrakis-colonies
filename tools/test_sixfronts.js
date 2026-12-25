@@ -1,0 +1,327 @@
+// Checks the six aims of a front without Minecraft. node tools/test_sixfronts.js [-v]
+const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert')
+const read = f => fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts', f), 'utf8')
+const verbose = process.argv.includes('-v'), say = (...a) => { if (verbose) console.log(...a) }
+const ctx = vm.createContext({ Math, Object, JSON })
+vm.runInContext(['dune_war_engine.js', 'dune_front_engine.js', 'dune_sixfronts_engine.js'].map(read).join(';\n') + `
+;this.api = { warNew, warTurn, warForecast, warSeeded, warLandsOf, warTake, WAR_KEYS, WAR_LANDS, WAR_CAP, frontStart, frontClose, frontRewind,
+  frontPay, frontAddSquad, frontEmptyPosts, frontMissing, frontLive, frontSpend, frontMen, frontMenOfFoe, FRONT_DAYS, FRONT_FOES_ALIVE,
+  SIX_AIMS, SIX_OWN, SIX_LOAD, SIX_SAB, SIX_AMB, SIX_EVA, SIX_HOLD, SIX_SEEN, sixOn, sixAim, sixScores, sixChoose, sixApply, sixPlan, sixBox,
+  sixNotice, sixBegin, sixStep, sixSet, sixCharges, sixSaved, sixAsked, sixRoom, sixRoadAt, sixWalkAt, sixLanes, sixMen, sixGroups }`, ctx)
+const S = ctx.api
+const plain = x => JSON.parse(JSON.stringify(x))
+const HOUSES = ['atreides', 'harkonnen', 'corrino', 'fremen', 'smugglers']
+
+// ---------- the choice comes from the war ----------
+// An operation of one aim, on a war that has just begun
+function open(aim, n, diff, day) {
+  const st = S.warNew()
+  if (day) st.day = day
+  for (const k of HOUSES) st.aim[k] = 20
+  const house = 'harkonnen', all = S.sixScores(st, house, 'arrakeen')
+  assert(all[aim], aim)
+  S.frontStart(st, house, all[aim].land, n || 1, diff || 'standard')
+  S.sixApply(st, Object.assign({ aim }, all[aim]))
+  return st
+}
+{
+  const seen = {}, runs = {}
+  let total = 0, twice = 0, spells = 0
+  for (let seed = 1; seed <= 60; seed++) for (const h of HOUSES) {
+    const st = S.warNew(), rnd = S.warSeeded(seed * 7717 + 13), play = S.warSeeded(seed * 311 + 5)
+    st.seed = seed
+    st.frontHouses = [h]
+    st.frontN = 1 + seed % 8
+    let last = ''
+    for (let d = 0; d < 120; d++) {
+      S.warTurn(st, rnd)
+      for (const l in S.WAR_LANDS) assert(st.men[l] >= 0 && st.men[l] <= S.WAR_CAP)
+      if (!S.frontLive(st)) continue
+      const f = st.front
+      if (f.day == st.day) {
+        total++
+        seen[f.aim] = (seen[f.aim] || 0) + 1
+        runs[h] = runs[h] || {}
+        runs[h][f.aim] = (runs[h][f.aim] || 0) + 1
+        if (f.aim == last) twice++
+        last = f.aim
+        assert(f.why, 'the reason is told')
+        assert(f.foe && f.foe != h && f.foe != 'bene_gesserit')
+        assert.strictEqual(st.own[f.land] == h, S.SIX_OWN.includes(f.aim), f.aim + ' is fought on the right side')
+      }
+      const held = HOUSES.map(k => S.warLandsOf(st, k).length)
+      if (play() < 0.4) S.frontClose(st, play() < 0.65 ? 'won' : 'lost')
+      HOUSES.forEach((k, i) => assert(f.aim == 'attack' || !held[i] || S.warLandsOf(st, k).length, 'a House never loses its last land to a front'))
+      if (S.WAR_KEYS.some(k => st.aim[k] >= 100)) { spells++; break }
+    }
+  }
+  say('choice over', total, 'operations', seen, 'ended', spells)
+  for (const h of HOUSES) say(' ', h, runs[h])
+  assert.strictEqual(twice, 0, 'never the same aim twice running')
+  for (const a of S.SIX_AIMS) assert(seen[a] / total > 0.07 && seen[a] / total < 0.3, a + ' ' + seen[a] / total)
+}
+{ // the war decides: the same war gives the same aim, another one gives another
+  const st = S.warNew()
+  assert.deepStrictEqual(plain(S.sixChoose(st, 'harkonnen', 'arrakeen')), plain(S.sixChoose(st, 'harkonnen', 'arrakeen')))
+  const top = st2 => S.sixChoose(st2, 'harkonnen', 'arrakeen').aim
+  const weak = S.warNew(); weak.men.arrakeen = 2; weak.pool.harkonnen = 30
+  assert.strictEqual(top(weak), 'attack')
+  const wall = S.warNew(); wall.men.arrakeen = 30; wall.pool.harkonnen = 0; wall.pool.atreides = 5
+  assert.strictEqual(top(wall), 'sabotage')
+  const column = S.warNew(); column.pool.atreides = 40; column.pool.harkonnen = 2; column.pool.corrino = column.pool.fremen = column.pool.smugglers = 0; column.men.arrakeen = 12
+  for (const l of S.warLandsOf(column, 'harkonnen')) column.men[l] = 40
+  assert.strictEqual(top(column), 'ambush')
+  const threat = S.warNew(); for (const k of HOUSES) threat.pool[k] = k == 'harkonnen' ? 10 : 38
+  threat.pool.atreides = 10; for (const l of S.warLandsOf(threat, 'harkonnen')) threat.men[l] = 14
+  assert.strictEqual(top(threat), 'hold')
+  const fall = S.warNew(); fall.men.carthag = 1; fall.pool.harkonnen = 2; fall.pool.atreides = 5; fall.men.imperial_basin = fall.men.funeral_plain = 25; fall.men.arrakeen = 20
+  assert.strictEqual(top(fall), 'evacuate')
+  assert(['sabotage', 'ambush', 'attack'].includes(S.sixChoose(S.warNew(), 'corrino', 'arrakeen').aim), 'one land left: never put at stake')
+  // the forecast of the Mentat is the day that comes
+  const real = S.warNew(); real.seed = 4242; real.frontHouses = ['harkonnen']
+  const copy = plain(real)
+  S.warForecast(real)
+  assert.deepStrictEqual(plain(real), copy, 'the forecast changes nothing')
+}
+
+// ---------- the ground ----------
+for (const aim of S.SIX_AIMS.slice(1)) for (const turn of [0, 0.7, 1.57, 3, 4.4]) for (const n of [1, 4, 8]) {
+  const f = open(aim, n).front, site = { x: 1000, z: -2000, dx: Math.cos(turn), dz: Math.sin(turn) }, p = S.sixPlan(aim, site, f.posts)
+  assert.strictEqual(p.posts.length, f.posts, aim)
+  const far = q => Math.hypot(q.x - site.x, q.z - site.z)
+  const all = p.posts.concat(p.from, p.targets || [], p.sentries || [], p.road || [], p.rig || [], p.safe || [], p.wait)
+  for (const q of all) assert(far(q) <= 160, aim + ' ' + far(q)) // colonies are 250 away
+  const box = S.sixBox(p, site)
+  for (const q of all) assert(q.x > box[0] && q.x < box[2] && q.z > box[1] && q.z < box[3])
+  if (aim == 'hold' || aim == 'harvest') p.from.forEach((q, i) => {
+    const d = p.posts.map(o => Math.hypot(o.x - q.x, o.z - q.z))
+    assert.strictEqual(d.indexOf(Math.min(...d)), i, 'the foe reaches its own post first')
+  })
+  if (p.rig) assert(Math.hypot(p.rig.x - site.x, p.rig.z - site.z) - 34 > 40, 'the machine is off the depot')
+}
+for (const f of [open('hold', 4).front, open('hold', 1).front]) for (let i = 1; i < 40; i++) {
+  const l = S.sixLanes({ id: i, land: f.land }, 6, f.posts)
+  for (let k = 1; k < 6; k++) assert(l[k] != l[k - 1])
+}
+assert.strictEqual(S.sixNotice(30, false, true), 0)
+assert.strictEqual(S.sixNotice(5, true, false), 0, 'a wall hides')
+assert(S.sixNotice(10, true, true) < S.sixNotice(10, false, true) / 3)
+assert(S.sixNotice(3, true, true) > S.sixNotice(10, true, true))
+// never more than the limit set for the planet
+for (let cap = 0; cap <= 120; cap += 10) for (let live = 0; live <= 130; live += 7) for (let foes = 0; foes <= 24; foes += 6) {
+  const r = S.sixRoom(cap, live, foes)
+  assert(r >= 0 && (r == 0 || (live + r <= cap && foes + r <= S.FRONT_FOES_ALIVE)))
+}
+
+// ---------- the battles, played by numbers ----------
+// how: men (soldiers who came), stock (0 to 1), works (0 to 1), skill, scout, sneak, plan (aim of the players)
+// The hits are those of a soldier against a soldier; bread and powder missing cost as in dune_front.js.
+function fight(aim, b, how, seed, opt) {
+  opt = opt || {}
+  const st = open(aim, opt.n || b, opt.diff), f = st.front, x = S.sixBegin(f, b), rnd = S.warSeeded(seed * 7907 + 17)
+  const site = { x: 0, z: 0, dx: 1, dz: 0 }, plan = S.sixPlan(aim, site, f.posts)
+  Object.keys(f.need).forEach(k => { f.have[k] = Math.round(f.need[k] * how.stock) })
+  const charges = S.sixCharges(f)
+  for (let left = how.men; left > 0; left -= 3) S.frontAddSquad(f, 'p', 'harkonnen')
+  let squads = f.squads.map(q => ({ n: q.men.length, hp: 1, post: q.post, home: q.post })), foes = []
+  let short = {}, players = b, down = [], most = 0
+  const log = []
+  const total = () => squads.reduce((s, q) => s + q.n, 0)
+  const lanes = Math.max(1, plan.posts.length)
+  let armed = { sentries: 0, escort: [0, 0, 0] }
+  for (let t = 0; t < 1000 && !x.end; t++) {
+    if (opt.leave && t >= opt.leave) players = 0
+    const skill = how.skill * players, power = 1 + (short.powder ? -0.25 : 0), frail = short.bread || short.water ? 1.35 : 1
+    foes.forEach(g => { if (g.walk > 0) g.walk-- })
+    const there = i => foes.filter(g => g.walk <= 0 && g.lane == i).reduce((s, g) => s + g.n, 0)
+    const at = i => squads.filter(q => q.post == i).reduce((s, q) => s + q.n, 0)
+    // both sides hit each other at one place; ours: men; help: players there
+    const clash = (i, men, help, cover) => {
+      const n = there(i)
+      if (!n) return
+      let kill = (men * 0.032 * power + help * 0.055)
+      foes.filter(g => g.walk <= 0 && g.lane == i).slice(0, 1).forEach(g => { if (rnd() < kill) { g.n-- } })
+      foes = foes.filter(g => g.n > 0)
+      if (men > 0 && rnd() < n * 0.021 * frail * (cover || 1)) { const q = squads.filter(s => (i < 0 || s.post == i) && s.n > 0)[0]; if (q) q.n-- }
+      else if (!men && help && rnd() < n * 0.0045 * (cover || 1)) { players = Math.max(0, players - 1); down.push(t + 40) } // comes back
+    }
+    down = down.filter(d => { if (d > t) return true; if (!opt.leave || t < opt.leave) players++; return false })
+    let o = { near: players }
+    if (aim == 'hold' || aim == 'harvest') {
+      const rows = [...Array(lanes).keys()]
+      const hot = rows.slice().sort((a, c) => there(c) - there(a))[0]
+      // a scouted front tells the side of the next assault: a group is moved there in time
+      if (squads.length > lanes || how.scout) {
+        const next = x.k < x.lanes.length ? x.lanes[x.k] : 0
+        squads.forEach((q, i) => { q.post = i >= lanes && how.lead ? (there(hot) ? hot : next) : q.home })
+      }
+      rows.forEach(i => clash(i, at(i), i == hot && there(hot) ? skill : 0, 1 - 0.35 * how.works))
+      squads = squads.filter(q => q.n > 0)
+      o.guard = rows.map(at); o.foes = rows.map(there); o.works = rows.map(() => how.works)
+      o.thump = how.thump; o.lift = x.load >= (how.greed || 60)
+    } else if (aim == 'sabotage') {
+      // the way in, the charges, the way out. A discreet player is seen for a moment only
+      const near = t > 60 && !x.gone
+      let seen = 0
+      if (near) for (let i = 0; i < armed.sentries; i++) if (rnd() < (how.sneak ? 0.3 : 0.75)) seen += S.sixNotice(8 + rnd() * 16, how.sneak, rnd() > how.works * 0.5)
+      if (!how.sneak && near) seen += total() * 0.8
+      o.notice = seen
+      o.feint = how.feint && total() > 0 && t > 50 && t < 140
+      o.killed = 0
+      if (t > 70 && t % 50 == 0 && players > 0) { const i = x.set.indexOf(false); if (i >= 0 && i < charges && (i < 2 || how.greed)) S.sixSet(x, i) }
+      if (x.alarm >= 0) { clash(0, total(), skill, 1); squads = squads.filter(q => q.n > 0) }
+      const done = x.set.filter(v => v).length >= 2
+      o.away = done && ++x.out > 12
+      if (!x.out) x.out = 0
+      if (x.alarm >= 0 && there(0) > 6 && total() == 0 && rnd() < 0.05 * there(0) / Math.max(1, b)) o.away = false
+    } else if (aim == 'ambush') {
+      if (t == 1) x.mines = how.mines.slice(0, charges)
+      const rows = [0, 1, 2]
+      o.notice = x.t > x.go ? (how.sneak ? 2 : 22) : 0
+      const target = rows.filter(i => x.carts[i].state == 'halt' || (how.bar && x.carts[i].stop))[0]
+      if (target !== undefined && armed.escort.some(n => n > 0)) {
+        // a group that waits hidden strikes first
+        const kill = (total() * 0.032 + skill * 0.06) * (how.sneak ? 1.6 : 1)
+        const i = armed.escort.findIndex((n, k) => n > 0 && k >= target) ; const j = i < 0 ? armed.escort.findIndex(n => n > 0) : i
+        if (rnd() < kill) armed.escort[j]--
+        const n = armed.escort.reduce((s, v) => s + v, 0)
+        if (total() && rnd() < n * 0.021) { squads[0].n--; squads = squads.filter(q => q.n > 0) }
+        else if (!total() && rnd() < n * 0.006) { players = Math.max(0, players - 1); down.push(t + 40) }
+      }
+      o.guard = armed.escort.slice()
+      o.bar = rows.map(i => !!how.bar && x.carts[i].d > 50 && x.carts[i].d < 60)
+      o.grab = rows.map(i => i === rows.filter(k => o.guard[k] == 0 && x.carts[k].state != 'taken' && x.carts[k].state != 'gone' && (x.carts[k].state == 'halt' || x.carts[k].stop))[0] && players > 0)
+    } else if (aim == 'evacuate') {
+      const walking = x.cols.map((c, i) => c.state == 'walk' ? i : -1).filter(i => i >= 0)
+      const cap = Math.floor(total() / 2), out = Math.max(0, total() - (how.keep || 0))
+      // an even share of the escort, then the raid falls on a group on the road or on the depot
+      const esc = x.cols.map((c, i) => walking.includes(i) ? Math.floor(out / walking.length) : 0)
+      const home = total() - (walking.length ? out : 0)
+      const road = there(1) + there(2)
+      clash(0, home, walking.length ? 0 : skill, 1 - 0.35 * how.works)
+      clash(1, walking.length ? out : home, skill, 1)
+      clash(2, walking.length ? out : home, skill, 1)
+      squads = squads.filter(q => q.n > 0)
+      o.guard = home; o.home = there(0) + (walking.length ? 0 : road); o.works = how.works
+      o.esc = esc; o.foes = x.cols.map((c, i) => i == walking[0] ? road : 0)
+      o.slow = !!(short.bread || short.water)
+      const calm = !foes.some(g => g.walk < 12)
+      o.send = !walking.length && x.seats && cap >= 1 && (calm || !how.lead) ? Math.max(1, Math.min(how.lead ? 3 : 9, Math.floor(out / 3))) : 0
+    }
+    if (opt.saw) opt.saw(x, o, t)
+    for (const e of S.sixStep(f, x, o)) {
+      log.push([x.t, e.e, e.n || e.lane || 0])
+      if (e.e == 'foes') { const live = foes.reduce((s, g) => s + g.n, 0), n = Math.min(e.n, S.sixRoom(120, live + total(), live)); if (n) foes.push({ lane: aim == 'evacuate' ? e.lane : (e.lane || 0), n, walk: aim == 'sabotage' ? 8 : 14 }) }
+      if (e.e == 'spend') short = S.frontSpend(f)
+      if (e.e == 'sentries') armed.sentries = e.n
+      if (e.e == 'convoy' || e.e == 'spotted') for (let i = 0; i < e.n; i++) armed.escort[i % 3]++
+    }
+    most = Math.max(most, total() + foes.reduce((s, g) => s + g.n, 0) + armed.sentries + armed.escort.reduce((s, n) => s + n, 0))
+  }
+  assert(x.end, aim + ' always ends')
+  if (x.gain) f.gain = x.gain
+  return { end: x.end, t: x.t, x, f, st, log, most, left: total() }
+}
+const ready = { men: 9, stock: 1, works: 1, skill: 1, scout: true, lead: true, sneak: true, thump: true, mines: [40, 41, 42], keep: 0 }
+const bare = { men: 0, stock: 0, works: 0, skill: 1, mines: [] }
+const PREP = {
+  hold: { good: ready, none: { ...bare, men: 3 }, alone: { ...ready, men: 0 } },
+  harvest: { good: ready, none: { ...bare, men: 3 }, alone: { ...ready, men: 0 } },
+  sabotage: { good: { ...ready, men: 3, feint: true }, none: bare, alone: { ...ready, men: 0 } },
+  ambush: { good: { ...ready, men: 3 }, none: bare, alone: { ...ready, men: 0 } },
+  evacuate: { good: ready, none: { ...bare, men: 3 }, alone: { ...ready, men: 0 } }
+}
+const men = (n, b, a) => ({ ...a, men: a.men == 9 && b > 2 ? 12 : a.men })
+const rate = (aim, b, how, diff) => {
+  let won = 0, time = 0, most = 0
+  for (let s = 1; s <= 200; s++) { const r = fight(aim, b, men(0, b, how), s, { diff }); won += r.end == 'won'; time += r.t; most = Math.max(most, r.most) }
+  return { won: won / 200, t: Math.round(time / 200), most }
+}
+for (const aim of S.SIX_AIMS.slice(1)) for (const b of [1, 2, 4, 8]) {
+  const good = rate(aim, b, PREP[aim].good), none = rate(aim, b, PREP[aim].none), alone = rate(aim, b, PREP[aim].alone)
+  say(aim.padEnd(9), 'players', b, 'prepared', good.won, good.t + 's', '| no preparation', none.won, '| no soldiers', alone.won, '| most', Math.max(good.most, none.most))
+  PREP[aim][b] = { good, none, alone }
+}
+for (const aim of S.SIX_AIMS.slice(1)) for (const b of [1, 2, 4, 8]) {
+  const p = PREP[aim][b], small = aim == 'sabotage' || aim == 'ambush'
+  assert(p.good.won >= 0.7, aim + ' is won with a normal preparation')
+  assert(p.none.won <= 0.1, aim + ' is lost without')
+  assert(small ? p.alone.won >= 0.7 : p.alone.won == 0, aim + (small ? ' suits a discreet group' : ' needs soldiers'))
+  assert(p.good.most <= 60, 'far under the 120 soldiers of the planet')
+}
+for (const aim of ['sabotage', 'ambush']) { // the small groups win by being discreet, not by strength
+  const plain4 = { ...ready, men: 0, sneak: false, mines: [] }
+  assert(rate(aim, 1, plain4).won <= 0.1, aim + ' loud and without a plan')
+}
+for (const [aim, less] of [['hold', { works: 0 }], ['hold', { men: 3 }], ['harvest', { men: 3 }], ['evacuate', { men: 3 }], ['sabotage', { stock: 0 }], ['ambush', { stock: 0 }]])
+  assert(rate(aim, 4, { ...PREP[aim].good, ...less }).won < PREP[aim][4].good.won - 0.2, aim + ' feels ' + Object.keys(less))
+
+// ---------- won, lost, left, resumed ----------
+for (const aim of S.SIX_AIMS.slice(1)) {
+  const why = r => aim + ' ' + r, land = open(aim).front.land, before = open(aim), h = 'harkonnen', foe = before.front.foe
+  const end = r => { const st = open(aim); st.front.squads = []; S.frontClose(st, r); return st }
+  const won = end('won'), lost = end('lost'), late = end('late'), off = end('off')
+  for (const st of [won, lost, late, off]) assert(!S.frontLive(st) && st.frontNext > st.day && st.frontLast == land)
+  const worth = st => st.pool[h] - st.pool[foe] + st.aim[h] - st.aim[foe] + (st.own[land] == h ? 10 : 0) + (st.own[land] == h ? 1 : -1) * st.men[land] / 4
+  assert(worth(won) > worth(before), why('won helps'))
+  if (aim != 'evacuate') assert(worth(lost) < worth(before), why('lost hurts'))
+  assert(worth(won) > worth(late) && worth(won) > worth(lost), why('order'))
+  assert.deepStrictEqual([plain(off.own), plain(off.men), plain(off.pool), plain(off.aim)], [plain(before.own), plain(before.men), plain(before.pool), plain(before.aim)], why('closed by an operator changes nothing'))
+  if (aim == 'hold' || aim == 'evacuate') assert.strictEqual(lost.own[land], foe)
+  else assert.strictEqual(won.own[land], before.own[land], why('takes no land'))
+  // the last land is never lost
+  const poor = open(aim); for (const l in S.WAR_LANDS) if (l != land && poor.own[l] == h) poor.own[l] = 'corrino'
+  if (S.SIX_OWN.includes(aim)) { S.frontClose(poor, 'lost'); assert.strictEqual(poor.own[land], h) }
+  // everybody leaves: lost a minute later, never stuck
+  const gone = fight(aim, 1, PREP[aim].good, 3, { leave: 20 })
+  assert.strictEqual(gone.end, 'lost', why('abandoned'))
+  assert(gone.t <= 20 + S.SIX_SEEN + 1)
+  // a restart: the operation is read from the save as it was before the attack, and played again to the end
+  const st = open(aim), f = st.front
+  Object.keys(f.need).forEach(k => { f.have[k] = f.need[k] })
+  S.frontAddSquad(f, 'p', h); S.frontAddSquad(f, 'p', h)
+  f.scouted = true
+  f.snap = plain({ have: f.have, squads: f.squads })
+  f.state = 'battle'
+  S.sixCharges(f); f.squads[0].men.pop(); S.frontSpend(f)
+  const back = plain(st)
+  S.frontRewind(back.front)
+  assert.strictEqual(back.front.state, 'open')
+  assert.strictEqual(back.front.aim, aim)
+  assert.strictEqual(S.frontMissing(back.front).length, 0, why('the stock is back'))
+  assert.strictEqual(S.frontMen(back.front), 6)
+  const again = S.sixBegin(back.front, 1)
+  assert.deepStrictEqual(plain(again), plain(S.sixBegin(f, 1)), why('the same battle after a restart'))
+  // the stock kept back comes back for the next front
+  const rich = S.warNew(); rich.frontStock = { bread: 400, water: 100, powder: 100, sheet: 600 }
+  const pick = S.sixScores(rich, h, 'arrakeen')[aim]
+  S.frontStart(rich, h, pick.land, 1, 'standard')
+  S.sixApply(rich, { aim, ...pick })
+  Object.keys(rich.front.need).forEach(k => assert(rich.front.have[k] <= rich.front.need[k] && rich.front.have[k] >= 0))
+  const sheets = rich.front.have.sheet + rich.front.over.sheet || 0
+  S.frontClose(rich, 'won')
+  assert(rich.frontStock.sheet >= 24, why('keeps the plates ') + sheets)
+  assert(S.frontPay(before.front, { p: 9999 }, ['p'], 'won').p <= 100)
+}
+{ // an operation from an older save has no aim: it is the attack it always was
+  const st = S.warNew()
+  S.frontStart(st, 'harkonnen', 'arrakeen', 1, 'standard')
+  assert(!S.sixOn(st.front) && S.sixAim(st.front) == 'attack')
+  S.frontClose(st, 'won')
+  assert.strictEqual(st.own.arrakeen, 'harkonnen')
+}
+{ // the clock of the worm: a thumper gains time, never without end; the worm takes a machine left too long
+  const f = open('harvest').front, quiet = S.sixBegin(f, 1), loud = S.sixBegin(f, 1)
+  const o = { near: 1, guard: [1, 0], foes: [0, 0], thump: false }
+  while (!quiet.end) S.sixStep(f, quiet, o)
+  while (!loud.end) S.sixStep(f, loud, { ...o, thump: true })
+  assert(quiet.how == 'worm' && loud.how == 'worm')
+  assert.strictEqual(loud.t - quiet.t, S.SIX_LOAD.decoy)
+}
+{ // four carts of soldiers never come out of nothing: the escort dies, the carts stop, someone must stand there
+  const f = open('ambush').front, x = S.sixBegin(f, 1), o = { near: 1, notice: 0, guard: [0, 0, 0], bar: [false, false, false], grab: [false, false, false] }
+  while (!x.end) S.sixStep(f, x, x.t < x.go + 30 ? { ...o, guard: [1, 1, 1] } : o)
+  assert.strictEqual(x.end, 'lost', 'nobody took them')
+}
+console.log('six fronts: ok')
+module.exports = { fight, open, S, PREP }
