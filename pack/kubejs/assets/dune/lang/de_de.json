@@ -1214,5 +1214,21 @@
   "dune.why.wrong_face": "falsches Gesicht beschuldigt",
   "dune.why.face_dancer": "Gestaltwandler enttarnt",
   "dune.why.ghola_water": "Wasser an einen Ghola gegeben",
-  "dune.why.ghola_woken": "ein Ghola erweckt"
+  "dune.why.ghola_woken": "ein Ghola erweckt",
+  "dune.colony.founded": "Kolonie gegründet: %s (ID %s)",
+  "dune.colony.failed": "Fehlgeschlagen: %s",
+  "dune.colony.no_hall": "Hier ist kein Rathaus oder der Stil ist unbekannt: %s",
+  "dune.colony.no_hut": "Hier ist keine Hütte",
+  "dune.colony.blueprint": "Bauplan: %s",
+  "dune.colony.flag_usage": "Typ mat|fanion|etendard, dann ein Haus: %s",
+  "dune.colony.residents": "%s Einwohner: %s",
+  "dune.colony.houses": "Häuser: %s",
+  "dune.colony.none": "Hier ist keine Kolonie",
+  "dune.colony.flag_set": "Flagge %s: %s",
+  "dune.colony.armed": "%s Klingen ausgegeben, %s Wachen",
+  "dune.colony.picked_up": "Aufgehoben: %s",
+  "dune.colony.no_flag": "Hier ist keine Flagge",
+  "dune.terrain.relief": "Geländehöhe: min. %s, max. %s, Median %s",
+  "dune.terrain.queued": "Erdarbeiten: %s Chunks in der Warteschlange",
+  "dune.terrain.left": "Verbleibende Chunks: %s"
 }

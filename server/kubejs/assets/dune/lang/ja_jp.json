@@ -1214,5 +1214,21 @@
   "dune.why.wrong_face": "人違いの告発",
   "dune.why.face_dancer": "フェイスダンサーの正体を暴く",
   "dune.why.ghola_water": "ゴウラに水を与える",
-  "dune.why.ghola_woken": "ゴウラの覚醒"
+  "dune.why.ghola_woken": "ゴウラの覚醒",
+  "dune.colony.founded": "コロニーを設立しました: %s (ID %s)",
+  "dune.colony.failed": "失敗しました: %s",
+  "dune.colony.no_hall": "ここに町役場がないか、不明なスタイルです: %s",
+  "dune.colony.no_hut": "ここに小屋はありません",
+  "dune.colony.blueprint": "設計図: %s",
+  "dune.colony.flag_usage": "種類 mat|fanion|etendard の後に大領家を指定してください: %s",
+  "dune.colony.residents": "住民 %s 人: %s",
+  "dune.colony.houses": "大領家: %s",
+  "dune.colony.none": "ここにコロニーはありません",
+  "dune.colony.flag_set": "%s の旗: %s",
+  "dune.colony.armed": "支給した剣: %s、衛兵: %s",
+  "dune.colony.picked_up": "回収しました: %s",
+  "dune.colony.no_flag": "ここに旗はありません",
+  "dune.terrain.relief": "地形の高さ: 最低 %s、最高 %s、中央値 %s",
+  "dune.terrain.queued": "整地: %s チャンクを予約しました",
+  "dune.terrain.left": "残りチャンク: %s"
 }

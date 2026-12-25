@@ -1214,5 +1214,21 @@
   "dune.why.wrong_face": "volto sbagliato accusato",
   "dune.why.face_dancer": "Danzatore del Volto smascherato",
   "dune.why.ghola_water": "acqua donata a un ghola",
-  "dune.why.ghola_woken": "un ghola risvegliato"
+  "dune.why.ghola_woken": "un ghola risvegliato",
+  "dune.colony.founded": "Colonia fondata: %s (id %s)",
+  "dune.colony.failed": "Operazione fallita: %s",
+  "dune.colony.no_hall": "Qui non c'è un municipio, o stile sconosciuto: %s",
+  "dune.colony.no_hut": "Qui non c'è nessuna capanna",
+  "dune.colony.blueprint": "Progetto: %s",
+  "dune.colony.flag_usage": "Tipo mat|fanion|etendard, poi una Casata: %s",
+  "dune.colony.residents": "%s abitanti: %s",
+  "dune.colony.houses": "Casate: %s",
+  "dune.colony.none": "Qui non c'è nessuna colonia",
+  "dune.colony.flag_set": "Bandiera %s: %s",
+  "dune.colony.armed": "%s lame distribuite, %s guardie",
+  "dune.colony.picked_up": "Raccolto: %s",
+  "dune.colony.no_flag": "Qui non c'è nessuna bandiera",
+  "dune.terrain.relief": "Altezza del terreno: min %s, max %s, mediana %s",
+  "dune.terrain.queued": "Lavori di sterro: %s chunk in coda",
+  "dune.terrain.left": "Chunk rimanenti: %s"
 }

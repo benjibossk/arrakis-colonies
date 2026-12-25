@@ -1214,5 +1214,21 @@
   "dune.why.wrong_face": "обвинён не тот",
   "dune.why.face_dancer": "разоблачён лицедел",
   "dune.why.ghola_water": "вода для гхолы",
-  "dune.why.ghola_woken": "пробуждён гхола"
+  "dune.why.ghola_woken": "пробуждён гхола",
+  "dune.colony.founded": "Колония основана: %s (id %s)",
+  "dune.colony.failed": "Ошибка: %s",
+  "dune.colony.no_hall": "Здесь нет ратуши или стиль неизвестен: %s",
+  "dune.colony.no_hut": "Здесь нет хижины",
+  "dune.colony.blueprint": "Чертёж: %s",
+  "dune.colony.flag_usage": "Тип mat|fanion|etendard, затем Дом: %s",
+  "dune.colony.residents": "Жителей: %s, Дом: %s",
+  "dune.colony.houses": "Дома: %s",
+  "dune.colony.none": "Здесь нет колонии",
+  "dune.colony.flag_set": "Флаг %s: %s",
+  "dune.colony.armed": "Выдано клинков: %s, стражников: %s",
+  "dune.colony.picked_up": "Поднято: %s",
+  "dune.colony.no_flag": "Здесь нет флага",
+  "dune.terrain.relief": "Высота рельефа: мин. %s, макс. %s, медиана %s",
+  "dune.terrain.queued": "Земляные работы: чанков в очереди: %s",
+  "dune.terrain.left": "Осталось чанков: %s"
 }

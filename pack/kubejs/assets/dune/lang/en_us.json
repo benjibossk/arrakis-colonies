@@ -1214,5 +1214,21 @@
   "dune.why.wrong_face": "wrong face accused",
   "dune.why.face_dancer": "face dancer unmasked",
   "dune.why.ghola_water": "water given to a ghola",
-  "dune.why.ghola_woken": "a ghola woken"
+  "dune.why.ghola_woken": "a ghola woken",
+  "dune.colony.founded": "Colony founded: %s (id %s)",
+  "dune.colony.failed": "Failed: %s",
+  "dune.colony.no_hall": "No town hall here, or unknown style: %s",
+  "dune.colony.no_hut": "No hut here",
+  "dune.colony.blueprint": "Blueprint: %s",
+  "dune.colony.flag_usage": "Type mat|fanion|etendard, then a House: %s",
+  "dune.colony.residents": "%s residents: %s",
+  "dune.colony.houses": "Houses: %s",
+  "dune.colony.none": "No colony here",
+  "dune.colony.flag_set": "%s flag: %s",
+  "dune.colony.armed": "%s blades handed out, %s guards",
+  "dune.colony.picked_up": "Picked up: %s",
+  "dune.colony.no_flag": "No flag here",
+  "dune.terrain.relief": "Terrain height: min %s, max %s, median %s",
+  "dune.terrain.queued": "Earthworks: %s chunks queued",
+  "dune.terrain.left": "Chunks left: %s"
 }

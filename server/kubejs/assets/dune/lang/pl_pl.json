@@ -1214,5 +1214,21 @@
   "dune.why.wrong_face": "oskarżona zła twarz",
   "dune.why.face_dancer": "zdemaskowany Tancerz Oblicza",
   "dune.why.ghola_water": "woda dla gholi",
-  "dune.why.ghola_woken": "przebudzony ghola"
+  "dune.why.ghola_woken": "przebudzony ghola",
+  "dune.colony.founded": "Założono kolonię: %s (id %s)",
+  "dune.colony.failed": "Niepowodzenie: %s",
+  "dune.colony.no_hall": "Brak tu ratusza lub nieznany styl: %s",
+  "dune.colony.no_hut": "Brak tu chaty",
+  "dune.colony.blueprint": "Plan budynku: %s",
+  "dune.colony.flag_usage": "Typ mat|fanion|etendard, potem Ród: %s",
+  "dune.colony.residents": "Mieszkańcy (%s): %s",
+  "dune.colony.houses": "Rody: %s",
+  "dune.colony.none": "Brak tu kolonii",
+  "dune.colony.flag_set": "Flaga %s: %s",
+  "dune.colony.armed": "Rozdane ostrza: %s, strażnicy: %s",
+  "dune.colony.picked_up": "Podniesiono: %s",
+  "dune.colony.no_flag": "Brak tu flagi",
+  "dune.terrain.relief": "Wysokość terenu: min. %s, maks. %s, mediana %s",
+  "dune.terrain.queued": "Roboty ziemne: chunki w kolejce: %s",
+  "dune.terrain.left": "Pozostałe chunki: %s"
 }

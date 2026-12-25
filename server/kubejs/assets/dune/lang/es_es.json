@@ -1214,5 +1214,21 @@
   "dune.why.wrong_face": "rostro equivocado acusado",
   "dune.why.face_dancer": "Danzarín Rostro desenmascarado",
   "dune.why.ghola_water": "agua dada a un ghola",
-  "dune.why.ghola_woken": "un ghola despertado"
+  "dune.why.ghola_woken": "un ghola despertado",
+  "dune.colony.founded": "Colonia fundada: %s (id %s)",
+  "dune.colony.failed": "Error: %s",
+  "dune.colony.no_hall": "No hay ayuntamiento aquí o el estilo es desconocido: %s",
+  "dune.colony.no_hut": "No hay ninguna cabaña aquí",
+  "dune.colony.blueprint": "Plano: %s",
+  "dune.colony.flag_usage": "Tipo mat|fanion|etendard y después una Casa: %s",
+  "dune.colony.residents": "%s habitantes: %s",
+  "dune.colony.houses": "Casas: %s",
+  "dune.colony.none": "No hay ninguna colonia aquí",
+  "dune.colony.flag_set": "Bandera %s: %s",
+  "dune.colony.armed": "%s hojas repartidas, %s guardias",
+  "dune.colony.picked_up": "Recogido: %s",
+  "dune.colony.no_flag": "No hay ninguna bandera aquí",
+  "dune.terrain.relief": "Altura del terreno: mín. %s, máx. %s, mediana %s",
+  "dune.terrain.queued": "Movimiento de tierras: %s chunks en cola",
+  "dune.terrain.left": "Chunks restantes: %s"
 }

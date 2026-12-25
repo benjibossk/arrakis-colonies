@@ -1214,5 +1214,21 @@
   "dune.why.wrong_face": "mauvais visage accusé",
   "dune.why.face_dancer": "Danseur-Visage démasqué",
   "dune.why.ghola_water": "eau offerte à un ghola",
-  "dune.why.ghola_woken": "un ghola éveillé"
+  "dune.why.ghola_woken": "un ghola éveillé",
+  "dune.colony.founded": "Colonie fondée : %s (id %s)",
+  "dune.colony.failed": "Échec : %s",
+  "dune.colony.no_hall": "Pas d'hôtel de ville ici, ou style inconnu : %s",
+  "dune.colony.no_hut": "Pas de hutte ici",
+  "dune.colony.blueprint": "Plan : %s",
+  "dune.colony.flag_usage": "Type mat|fanion|etendard, puis une Maison : %s",
+  "dune.colony.residents": "%s habitants : %s",
+  "dune.colony.houses": "Maisons : %s",
+  "dune.colony.none": "Pas de colonie ici",
+  "dune.colony.flag_set": "Drapeau %s : %s",
+  "dune.colony.armed": "%s lames distribuées, %s gardes",
+  "dune.colony.picked_up": "Repris : %s",
+  "dune.colony.no_flag": "Aucun drapeau ici",
+  "dune.terrain.relief": "Relief : min %s, max %s, médiane %s",
+  "dune.terrain.queued": "Terrassement : %s chunks en attente",
+  "dune.terrain.left": "Chunks restants : %s"
 }

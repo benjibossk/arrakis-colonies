@@ -1214,5 +1214,21 @@
   "dune.why.wrong_face": "错指了人",
   "dune.why.face_dancer": "揭穿变脸者",
   "dune.why.ghola_water": "赠水予死灵",
-  "dune.why.ghola_woken": "唤醒死灵"
+  "dune.why.ghola_woken": "唤醒死灵",
+  "dune.colony.founded": "殖民地已建立：%s（ID %s）",
+  "dune.colony.failed": "失败：%s",
+  "dune.colony.no_hall": "这里没有市政厅，或样式未知：%s",
+  "dune.colony.no_hut": "这里没有小屋",
+  "dune.colony.blueprint": "蓝图：%s",
+  "dune.colony.flag_usage": "类型 mat|fanion|etendard，然后是家族：%s",
+  "dune.colony.residents": "%s 名居民：%s",
+  "dune.colony.houses": "家族：%s",
+  "dune.colony.none": "这里没有殖民地",
+  "dune.colony.flag_set": "%s 旗帜：%s",
+  "dune.colony.armed": "已发放 %s 把刀，卫兵 %s 人",
+  "dune.colony.picked_up": "已收回：%s",
+  "dune.colony.no_flag": "这里没有旗帜",
+  "dune.terrain.relief": "地形高度：最低 %s，最高 %s，中位数 %s",
+  "dune.terrain.queued": "土方工程：%s 个区块排队中",
+  "dune.terrain.left": "剩余区块：%s"
 }
