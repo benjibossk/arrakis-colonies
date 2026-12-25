@@ -95,7 +95,7 @@ public final class DistantWakes {
         BlockState ground = ground(level, x, z);
         // under a rock or a village the worm is deep: nothing shows. Beyond the chunks, nobody can tell
         if (dist <= horizon && ground != null && !ground.is(BlockTags.SAND)) return;
-        double y = ground == null ? wake.y : level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+        double y = ground == null ? wake.y : level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
 
         double speed = Math.max(0.001, Math.hypot(wake.vx, wake.vz)), wayX = wake.vx / speed, wayZ = wake.vz / speed;
         // the plume: a column of dust, some 35 blocks high, that stands out over the dunes. Close by it is lower, not to blind the player
@@ -139,7 +139,7 @@ public final class DistantWakes {
         }
         if (dist > FELT || --wake.tremor > 0 || player.getVehicle() instanceof WormSegment) return;
         wake.tremor = 30;
-        if (player.getY() > level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, player.getBlockX(), player.getBlockZ()) + 4) return;
+        if (player.getY() > level.getHeight(Heightmap.Types.MOTION_BLOCKING, player.getBlockX(), player.getBlockZ()) + 4) return;
         float strength = (float) Mth.clamp(1 - (dist - CLOSE) / (FELT - CLOSE), 0, 1);
         ScreenShake.add(new ShakePayload(40, 0.12f + 0.33f * strength, true));
     }
@@ -152,6 +152,6 @@ public final class DistantWakes {
     private static BlockState ground(ClientLevel level, double x, double z) {
         int bx = Mth.floor(x), bz = Mth.floor(z);
         if (level.getChunkSource().getChunk(bx >> 4, bz >> 4, ChunkStatus.FULL, false) == null) return null;
-        return level.getBlockState(new BlockPos(bx, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz) - 1, bz));
+        return level.getBlockState(new BlockPos(bx, level.getHeight(Heightmap.Types.MOTION_BLOCKING, bx, bz) - 1, bz));
     }
 }
