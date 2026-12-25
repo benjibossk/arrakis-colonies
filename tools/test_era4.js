@@ -243,7 +243,7 @@ test('quota: neutral in every other era, whatever is left in its state, and a ne
 // The game side, with a small server: money, spice and messages
 test('the command: pays, hides, refuses, takes back; a count left alone never blocks the next mission', () => {
   const code = src('dune_quota.js'), told = [], bag = { spice: 100, solari: 0 }, store = {}
-  const Y = vm.createContext({ Math, Object, JSON, console, era: 4 })
+  const Y = vm.createContext({ Math, Object, JSON, console, era: 4, opsLoad: () => ({ run: Y.run }) })
   const text = key => ({ key, color() { return this } })
   Object.assign(Y, {
     ServerEvents: { commandRegistry() {} }, TR: text, TO: key => ({ translate: key }), dvTellraw() {}, frontPlayerCount: () => 1,
@@ -285,6 +285,19 @@ test('the command: pays, hides, refuses, takes back; a count left alone never bl
   assert.strictEqual(old.flags, undefined)
   Y.quotaTake(s, p)
   assert.deepStrictEqual([bag.spice, Y.quotaLoad(s).hoard], [67, 6])
+  // the spice a mission counts on cannot be taken back while it runs
+  Y.era = 4
+  store.dune_quota = JSON.stringify({ watch: 0, hoard: 20, counts: 0 })
+  Y.run = Y.opsStart('e4_friends', 'hide', 1, 'standard', 4)
+  Y.quotaStart(s, Y.run)
+  assert.ok(Y.run.flags.indexOf('reserve') >= 0)
+  bag.spice = 0
+  Y.quotaTake(s, p)
+  Y.quotaTake(s, p)
+  assert.deepStrictEqual([bag.spice, Y.quotaLoad(s).hoard, told[told.length - 1]], [4, 16, 'e4_flag.reserve'])
+  Y.run = null
+  Y.quotaTake(s, p)
+  assert.deepStrictEqual([bag.spice, Y.quotaLoad(s).hoard], [20, 0])
 })
 
 test('what a choice opens is told', () => {

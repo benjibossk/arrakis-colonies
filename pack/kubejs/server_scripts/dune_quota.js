@@ -62,9 +62,15 @@ function quotaDo(s, p, how) {
   s.tell(TR('e4_quota.done.' + how, p.username).color('gold'))
   if (out.found) s.tell(TR('e4_quota.found', String(out.found)).color('red'))
 }
+// What a mission under way counts on: it stays in the reserve until the mission ends
+function quotaHeld(s) {
+  const run = opsLoad(s).run
+  return run && quotaTurns(run.id, run.way, run.flags || []).some(t => t.when == 'reserve') ? QUOTA.spend : 0
+}
 // The reserve is open to the group in every era
 function quotaTake(s, p) {
-  const q = quotaLoad(s), n = Math.min(64, q.hoard)
+  const q = quotaLoad(s), held = quotaHeld(s), n = Math.min(64, Math.max(0, q.hoard - held))
+  if (!n && q.hoard && held) { p.tell(TR('e4_flag.reserve').color('gray')); return }
   if (!n) { p.tell(TR('e4_quota.empty').color('gray')); return }
   q.hoard -= n
   quotaSave(s, q)

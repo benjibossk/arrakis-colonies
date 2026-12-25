@@ -16938,7 +16938,7 @@ hash = "20e521464b888c4dc524df3837eb73cc24369f87d22df3c13ef5a6355d8f2612"
 
 [[files]]
 file = "kubejs/server_scripts/dune_quota.js"
-hash = "881707571237fe3245b4b80244017b415baea98f56259ef42e8cb274cf12e639"
+hash = "093dcda0320ca005d2853d73065620b8289c9f8a61135d4bba50990060580a63"
 
 [[files]]
 file = "kubejs/server_scripts/dune_quota_engine.js"
