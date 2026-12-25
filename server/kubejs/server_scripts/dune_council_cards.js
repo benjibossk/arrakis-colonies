@@ -41,7 +41,7 @@ const COUNCIL_MATTERS = {
         say: 1,
         answers: {
           pardon: { work: { type: 'give', item: 'dune:literjon', n: 6 }, min: 20, gauges: { faith: 8, order: -4 }, reps: { fremen: 2 } },
-          punish: { min: 0, gauges: { order: 10, faith: -8, health: -4 }, reps: { harkonnen: 1 } }
+          punish: { work: { type: 'blocks', list: [['minecraft:iron_bars', 16, true]] }, min: 10, gauges: { order: 10, faith: -8, health: -4 }, reps: { harkonnen: 1 } }
         }
       },
       hidden: {
@@ -82,7 +82,7 @@ const COUNCIL_MATTERS = {
         say: 1,
         answers: {
           infirmary: { work: { type: 'level', types: ['hospital', 'cook'] }, min: 30, gauges: { health: 14 }, reps: { atreides: 1 } },
-          silence: { min: 0, gauges: { order: 4, health: -10, faith: -6 }, reps: { harkonnen: 1 } }
+          silence: { work: { type: 'give', item: 'minecraft:bread', n: 24 }, min: 10, gauges: { order: 4, health: -10, faith: -6 }, reps: { harkonnen: 1 } }
         }
       }
     }

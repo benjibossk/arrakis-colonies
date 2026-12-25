@@ -39,9 +39,9 @@ const lawSets = []
 for (let m = 0; m < 1 << lawNames.length; m++) lawSets.push(lawNames.filter((l, i) => m >> i & 1))
 let paths = 0
 const seenAnswers = {}
-const walk = (col, facts, id, depth) => {
+const walk = (col, facts, id, depth, works) => {
   const cur = col.cur
-  if (!cur) { paths++; return }
+  if (!cur) { paths++; ok(works > 0, id + ' settled without a work'); return }
   ok(depth < 6, id + ' does not end')
   if (cur.phase === 'see') cur.phase = 'choose'
   const answers = E.MATTERS[id].cards[cur.card].answers
@@ -53,7 +53,7 @@ const walk = (col, facts, id, depth) => {
     eq(E.take(c, facts, a), null, 'take ' + a)
     E.apply(c)
     E.GAUGES.forEach(g => ok(c.g[g] >= 0 && c.g[g] <= 100, 'gauge in bounds'))
-    walk(c, facts, id, depth + 1)
+    walk(c, facts, id, depth + 1, works + (answers[a].work ? 1 : 0))
   })
 }
 Object.keys(E.MATTERS).forEach(id => {
@@ -66,7 +66,7 @@ Object.keys(E.MATTERS).forEach(id => {
         col.laws = laws.slice()
         E.GAUGES.forEach(g => { col.g[g] = level })
         E.begin(col, id, 1, 0, ['a', 'b', 'c'])
-        walk(col, facts, id, 0)
+        walk(col, facts, id, 0, 0)
       })
     })
   })
@@ -290,6 +290,7 @@ eq(state().cur.card, 'hidden', 'three houses seen'); ok(state().laws.indexOf('op
 call('councilChoose', server, owner, 'pardon')
 call('councilHear', server, owner, 'water'); stand(owner, of('residence')[0]); second()
 call('councilChoose', server, owner, 'ration'); call('councilChoose', server, owner, 'pardon')
+eq(state().cur.work.type, 'give', 'a decree is followed by a work')
 owner.bag['dune:literjon'] = 10; stand(owner, { x: 100, y: 64, z: 100 })
 call('councilGive', server, owner); eq(owner.bag['dune:literjon'], 10, 'only at the town hall')
 stand(owner, of('townhall')[0]); call('councilGive', server, owner)
