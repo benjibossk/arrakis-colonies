@@ -5,7 +5,11 @@ Object.assign(OPS_PLACES, {
   // Salusa Secundus, where Shaddam lives in exile: the parade ground, the prison and a ravine to leave by
   parade: { planet: 'salusa', find: 'salusa_parade' },
   prison: { planet: 'salusa', find: 'salusa_prison' },
-  ravine: { planet: 'salusa', from: 'parade', near: 220, far: 300 }
+  ravine: { planet: 'salusa', from: 'parade', near: 220, far: 300 },
+  // Enfeil seen from the sea: a strand, the shallows where the barges sank, and the battery above the landing
+  strand: { planet: 'enfeil', from: 'plain', near: 150, far: 900, rock: 'dune:enfeil_shore' },
+  surf: { planet: 'enfeil', from: 'strand', near: 50, far: 200, rock: 'dune:enfeil_sea' },
+  battery: { planet: 'enfeil', from: 'strand', near: 90, far: 160, rock: 'dune:enfeil_shore' }
 })
 
 Object.assign(OPS, {
@@ -30,11 +34,34 @@ Object.assign(OPS, {
         opsStep('return', 'hold', 'prison', ['fighter'], 9, { sec: 480, waves: 3, guards: 4, troops: ['sardaukar'] })
       ]
     }
+  },
+  // the landing on Enfeil, by men who have never seen a sea: with the tide, or behind the guns
+  d2_landing: {
+    era: 2, house: 'fremen', solari: 240, rep: 8, hunt: true,
+    win: { aim: { fremen: 4 }, pool: { corrino: -2 } },
+    lose: { aim: { fremen: -3 }, pool: {} },
+    ways: {
+      tide: [
+        opsStep('strand', 'go', 'strand', ['explorer'], 6, {}),
+        opsStep('fires', 'build', 'strand', ['builder'], 1, { block: 'campfire', count: 6 }),
+        opsStep('barges', 'carry', 'strand', ['colony', 'fighter'], 6, { from: 'surf', loads: 5, ambush: 4, troops: ['brigand_rifleman'] }),
+        opsStep('beach', 'hold', 'strand', ['fighter'], 9, { sec: 480, waves: 4, guards: 4, troops: ['brigand', 'brigand_rifleman'] }),
+        opsStep('dunes', 'clear', 'battery', ['fighter'], 2, { troops: ['brigand', 'brigand_rifleman'], guards: 6 })
+      ],
+      cape: [
+        opsStep('guns', 'use', 'battery', ['explorer'], 8, { caches: 3, item: OPS_CHARGE, label: true, sneak: true, spread: 26 }),
+        opsStep('gunners', 'clear', 'battery', ['fighter'], 2, { troops: ['brigand_rifleman', 'brigand'], guards: 7 }),
+        opsStep('beacons', 'build', 'battery', ['builder'], 1, { block: '_rod', count: 4 }),
+        opsStep('first', 'escort', 'battery', ['fighter', 'explorer'], 2, { from: 'strand', people: 'fremen_warrior', radius: 18, wounded: 6, friends: 3, ambush: 6, troops: ['brigand', 'brigand_rifleman'] }),
+        opsStep('camp', 'give', 'battery', ['colony'], 4, { items: [[OPS_WATER, 16], [OPS_BREAD, 16]] })
+      ]
+    },
+    d2_landing: { strand: 'farok', fires: 'farok', barges: 'stilgar', beach: 'stilgar', dunes: 'elder', guns: 'stilgar', gunners: 'farok', beacons: 'stilgar', first: 'farok', camp: 'elder' }
   }
 })
 
 CHAPTERS.push({
-  id: 'd2b', era: 2, free: true, parts: ['d2_salusa'],
+  id: 'd2b', era: 2, free: true, parts: ['d2_salusa', 'd2_landing'],
   voices: {
     d2_salusa: { ground: 'irulan', stores: 'stilgar', officers: 'bashar', orders: 'irulan', roll: 'irulan', recruits: 'bashar', rations: 'stilgar', return: 'bashar' }
   }

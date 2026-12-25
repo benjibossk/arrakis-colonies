@@ -39,13 +39,13 @@ function opsFind(s, name, x, z, dim) {
   } catch (err) { console.warn('mission: ' + name + ' not found: ' + err) }
   return null
 }
-// a point "near" to "far" blocks away; rock asks the noise biome, no chunk is loaded for it
+// a point "near" to "far" blocks away; rock asks the noise biome (true: not the sand; a name: that biome), no chunk is loaded for it
 function opsAround(s, dim, x, z, near, far, rock) {
-  let level = s.getLevel(dim), at = null
-  for (let i = 0; i < 40 && !at; i++) {
+  let level = s.getLevel(dim), at = null, named = typeof rock == 'string', last = named ? 119 : 39
+  for (let i = 0; i <= last && !at; i++) {
     let a = Math.random() * Math.PI * 2, d = near + Math.random() * (far - near)
     let px = Math.floor(x + Math.cos(a) * d), pz = Math.floor(z + Math.sin(a) * d)
-    if (!rock || i == 39 || String(level.getUncachedNoiseBiome(px >> 2, 20, pz >> 2).getRegisteredName()) != 'dune:erg') at = { dim: dim, x: px, z: pz }
+    if (!rock || i == last || (String(level.getUncachedNoiseBiome(px >> 2, 20, pz >> 2).getRegisteredName()) == (named ? rock : 'dune:erg')) == named) at = { dim: dim, x: px, z: pz }
   }
   return at
 }
@@ -80,7 +80,7 @@ function opsPlaces(s, p, run) {
     if (def.from) set(def.from)
     let from = places[def.from] || (def.planet == 'arrakis' ? post : port)
     if (def.find) places[name] = opsFind(s, def.find, from.x, from.z, port.dim)
-    if (!places[name]) places[name] = opsAround(s, port.dim, from.x, from.z, def.near || 200, def.far || 300, !!def.rock)
+    if (!places[name]) places[name] = opsAround(s, port.dim, from.x, from.z, def.near || 200, def.far || 300, def.rock)
   }
   wants.forEach(set)
   return places

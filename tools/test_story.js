@@ -43,7 +43,7 @@ function boot(w) {
   const level = dim => ({
     dimension: dim, isLoaded: () => !w.unloaded, getHeight: () => 65,
     getBlock: (x, y, z) => ({ x, y, z, id: w.blocks[w.key(dim, x, y, z)] || (y < 65 ? 'dune:sand' : 'minecraft:air'), level: { dimension: dim } }),
-    getEntities: () => w.mobs.filter(m => m.dim == dim), getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:rock' }),
+    getEntities: () => w.mobs.filter(m => m.dim == dim), getUncachedNoiseBiome: (x, y, z) => ({ getRegisteredName: () => w.biome ? w.biome(x * 4, z * 4) : 'dune:rock' }),
     findNearestMapStructure: (tag, at) => { w.asked[tag] = dim; const apart = 700 + 600 * Object.keys(w.asked).indexOf(tag); return w.find ? { getX: () => at.x + apart, getZ: () => at.z + 700 } : null }
   })
   const run = cmd => {
@@ -76,7 +76,7 @@ function boot(w) {
     ItemEvents: { entityInteracted: hook('talk') }, ServerEvents: { tick: hook('tick'), commandRegistry() {} } }
   vm.createContext(box)
   vm.runInContext(planets + '\n' + ['dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_ops.js']).map(src).join('\n') +
-    '\nthis.X = { OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard }', box)
+    '\nthis.X = { OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround }', box)
   const g = { w, s, X: box.X, on }
   g.flush = () => { while (late.length) late.shift()() }
   g.second = n => { for (let i = 0; i < (n || 1); i++) { w.now += 1000; on.tick.forEach(h => h.fn({ server: s })); g.flush() } }
@@ -259,6 +259,17 @@ ways.forEach(([id, way]) => [false, true].forEach(find => {
   }))
 }))
 assert.deepStrictEqual(missing, {}, 'texts')
+
+// a place may ask for a biome by its name (the landing of Enfeil), or for anything but the sand
+{
+  const [g] = begin('d2_landing', 'tide', false), biome = (x, z) => ['dune:enfeil_plain', 'dune:enfeil_shore', 'dune:enfeil_sea', 'dune:erg'][((Math.floor(x / 32) % 4) + 4) % 4]
+  g.w.biome = biome
+  for (let i = 0; i < 50; i++) {
+    const at = name => { const c = g.X.opsAround(g.s, 'dune:enfeil', 0, 0, 100, 400, name); return biome(c.x >> 2 << 2, c.z) }
+    ;['dune:enfeil_shore', 'dune:enfeil_sea'].forEach(b => assert.strictEqual(at(b), b))
+    assert.notStrictEqual(at(true), 'dune:erg')
+  }
+}
 
 // losing: a held place left empty, a limit passed, angry men killed
 ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
