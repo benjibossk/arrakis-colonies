@@ -7,7 +7,7 @@
 const DRD_SESSION = 'drds' + Math.floor(Math.random() * 1e9)
 const DRD_DIM = 'dune:arrakis'
 const DRD_BAR = 'dune:raid'
-const DRD_SOLDIERS = ['dune_front', 'dune_battle', 'dop', 'dune_field', 'drd'] // what counts in the limit of soldiers
+const DRD_SOLDIERS = ['dune_front', 'dune_battle', 'dop', 'dune_field', 'drd', 'dco'] // what counts in the limit of soldiers
 const drdMem = { eyes: {}, round: {}, notes: {}, told: {}, look: {}, confirm: {}, loaded: 0, last: 0, away: 0, seen: false, bar: '', full: false }
 let drdRun = null   // the live raid, read once from the save then kept here
 

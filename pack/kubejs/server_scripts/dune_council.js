@@ -1,10 +1,12 @@
 // The town council in the game: the colony read from MineColonies, the works checked, the chronometer and /dune_council.
-// Rules: dune_council_engine.js. Matters: dune_council_cards.js. The council is the pack's own invention.
+// Rules: dune_council_engine.js. Matters: dune_council_cards.js and dune_council_more.js. The council is the pack's own invention.
 const CouncilColonies = Java.loadClass('com.minecolonies.api.colony.IColonyManager')
 const CouncilTeams = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI')
 const COUNCIL_SESSION = 'dcos' + Math.floor(Math.random() * 1e9)
 const COUNCIL_KEY = 'dune_council', COUNCIL_AT = 6, COUNCIL_HALL = 8, COUNCIL_WAKE = 48, COUNCIL_OUT = 64, COUNCIL_HISTORY = 12
-const councilMem = { clock: 0, seen: {} }
+const COUNCIL_KEPT = 'dune_council_kept', COUNCIL_SHOW = 48, COUNCIL_SIGN = 7
+const COUNCIL_SHARE = ['dop', 'dune_front', 'dune_battle', 'dune_field', 'drd', 'dco'] // the soldiers under the common limit
+const councilMem = { clock: 0, seen: {}, kept: null, sure: {}, full: {} }
 
 // the only blocks the two placement handlers look at (worked out late: the cards load after this file)
 function councilBlocks() {
@@ -73,19 +75,21 @@ function councilTeam(c) {
   return String(owner)
 }
 const councilCycle = s => Number(eraLoad(s).cycle) || 0
+const councilAge = s => Number(eraLoad(s).era) || 1
 
 // ---------- what the players read ----------
-const councilTitle = id => TR('council.m.' + id + '.title')
-const councilText = (cur, what) => 'council.m.' + cur.id + '.' + cur.card + '.' + what
+const councilTitle = id => TR(councilMatterKey(id) + '.title')
+const councilText = (cur, what) => councilMatterKey(cur.id) + '.' + cur.card + '.' + what
 const councilTell = (s, c, parts) => councilManagers(s, c).forEach(p => parts.forEach(t => p.tell(t)))
-const councilWhy = why => TR('council.why.' + why.key, why.key === 'building' || why.key === 'level' ? TR('council.building.' + why.arg)
-  : why.key === 'law' ? TR('council.law.' + why.arg) : String(why.arg || ''))
-function councilSeeTypes(card) {
-  return card.see.length > 3 ? TR('council.see.workshop') : TR('council.building.' + card.see[0])
+const councilWhy = why => TR('council.why.' + why.key, why.key === 'building' || why.key === 'level' ? TR(councilWordKey('building', why.arg))
+  : why.key === 'law' ? TR(councilWordKey('law', why.arg)) : String(why.arg || ''))
+function councilSeeTypes(card, facts) {
+  const have = card.see.filter(t => councilOf(facts, [t]).length)
+  return have.length > 3 ? TR('council.see.workshop') : councilList(have.length ? have : [card.see[0]])
 }
 function councilList(types) {
-  const list = TR('council.building.' + types[0])
-  types.slice(1).forEach(t => list.append(Text.of(', ')).append(TR('council.building.' + t)))
+  const list = TR(councilWordKey('building', types[0]))
+  types.slice(1).forEach(t => list.append(Text.of(', ')).append(TR(councilWordKey('building', t))))
   return list
 }
 const councilBlockName = id => Text.translate('block.' + id.replace(':', '.'))
@@ -94,12 +98,37 @@ const councilItemName = id => Item.of(id).getHoverName()
 // the work under way, one line per thing asked
 function councilWorkLines(w) {
   if (!w) return []
-  if (w.type === 'blocks') return w.list.map(x => TR('council.work.blocks', councilBlockName(x.id), String(x.at.length), String(x.n)))
+  if (w.type === 'blocks') {
+    let lines = []
+    w.list.forEach(x => {
+      lines.push(TR('council.work.blocks', councilBlockName(x.id), String(x.at.length), String(x.n)))
+      if (x.rule) lines.push(councilRule(x.rule))
+    })
+    return lines
+  }
+  if (w.type === 'trail' && w.legs) {
+    let leg = w.legs[w.step], mark = TR('tr_trail.' + w.mark)
+    return [leg.seen ? TR('tr_work.follow', mark, String(w.step + 1), String(w.legs.length))
+      : TR('tr_work.trail', String(leg.x), String(leg.z), mark)]
+  }
+  if (w.type === 'inquiry' && w.list) return councilInquiryLines(w)
   if (w.type === 'give') return [TR('council.work.give', councilItemName(w.item), String(w.have), String(w.n))]
   if (w.type === 'level') return [TR('council.work.level', councilList(w.types))]
-  if (w.type === 'visit') return [TR('council.work.visit', TR('council.building.' + w.building), String(w.seen.length), String(w.n))]
+  if (w.type === 'visit') return [TR('council.work.visit', TR(councilWordKey('building', w.building)), String(w.seen.length), String(w.n))]
   const at = w.at ? [String(w.at.x), String(w.at.z)] : ['?', '?']
+  if (w.foe && w.foe !== 'paymaster') return [TR('tr_work.fight', TR('tr_foe.' + w.foe), String(w.men - w.dead), at[0], at[1])]
   return [TR('council.work.fight', String(w.men - w.dead), at[0], at[1])]
+}
+const councilRule = rule => rule.near ? TR('tr_rule.near', councilList(rule.near.slice(0, 3)), String(rule.r))
+  : TR(rule.apart ? 'tr_rule.apart' : 'tr_rule.high', String(rule.apart || rule.high))
+// what each of the four said, once somebody went to hear them
+function councilInquiryLines(w) {
+  const lines = [TR('tr_work.inquiry', String(w.heard.length))]
+  w.list.forEach((st, i) => {
+    if (w.heard.indexOf(i) < 0) lines.push(TR('tr_inq.at', w.names[i], TR(councilWordKey('building', w.where[i].type)), String(w.where[i].x), String(w.where[i].z)))
+    else lines.push(TR('tr_inq.' + st.say, w.names[i], w.names[st.a], st.b >= 0 ? w.names[st.b] : ''))
+  })
+  return lines
 }
 function councilGauges(col) {
   return TR.apply(null, ['council.gauges'].concat(COUNCIL_GAUGES.map(k => String(col.g[k]))))
@@ -110,10 +139,14 @@ function councilShowCard(s, p, c, col) {
   p.tell(TR('council.matter', councilTitle(cur.id)).color('gold'))
   p.tell(TR(councilText(cur, 'intro')))
   for (let i = 1; i <= card.say; i++) p.tell(TR(councilText(cur, 'say' + i), cur.names[(i - 1) % cur.names.length]).color('gray'))
-  if (cur.phase === 'see') { p.tell(TR('council.see', councilSeeTypes(card)).color('yellow')); return }
+  if (cur.phase === 'see') { p.tell(TR('council.see', councilSeeTypes(card, councilFacts(c))).color('yellow')); return }
   if (cur.phase === 'work') {
     p.tell(TR('council.chosen', TR(councilText(cur, 'a.' + cur.answer))).color('yellow'))
     councilWorkLines(cur.work).forEach(line => p.tell(line.color('white')))
+    if (cur.work.type === 'inquiry' && cur.work.list && cur.work.heard.length >= 4) {
+      let row = cur.work.names.map((name, i) => cur.work.cleared.indexOf(i) >= 0 ? null : dvButton('tr_button.accuse', 'red', '/dune_council accuse ' + (i + 1), name)).filter(b => b != null)
+      dvTellraw(s, p, row)
+    }
     let parts = []
     if (cur.work.type === 'give') parts.push(dvButton('council.button.give', 'green', '/dune_council give'))
     parts.push(dvButton('council.button.reconsider', 'gray', '/dune_council reconsider'))
@@ -126,7 +159,7 @@ function councilShowCard(s, p, c, col) {
     if (why) p.tell(TR('council.closed', TR(councilText(cur, 'a.' + id)), councilWhy(why)).color('dark_gray'))
     else {
       dvTellraw(s, p, [dvButton(councilText(cur, 'a.' + id), 'aqua', '/dune_council choose ' + id)])
-      if (a.law) p.tell(TR('council.makes_law', TR('council.law.' + a.law)).color('dark_aqua'))
+      if (a.law) p.tell(TR('council.makes_law', TR(councilWordKey('law', a.law))).color('dark_aqua'))
     }
   })
   if (Object.keys(cur.votes).length) p.tell(TR('council.votes', String(Object.keys(cur.votes).length), String(councilManagers(s, c).length)).color('gray'))
@@ -139,18 +172,18 @@ function councilBoard(s, p) {
   p.tell(TR('council.head', String(c.getName())).color('gold'))
   p.tell(councilGauges(col))
   councilCrisis(col).forEach(k => p.tell(TR('council.crisis', TR('council.gauge.' + k)).color('red')))
-  col.laws.forEach(law => dvTellraw(s, p, [TO('council.law.line', TO('council.law.' + law)),
+  col.laws.forEach(law => dvTellraw(s, p, [TO('council.law.line', TO(councilWordKey('law', law))),
     dvButton('council.button.repeal', 'dark_red', '/dune_council repeal ' + law)]))
   col.opened.forEach(h => p.tell(TR('council.house.' + h).color('green')))
   const past = Object.keys(col.done)
   if (past.length) {
     let id = past[past.length - 1], done = col.done[id], first = done.path[0]
-    p.tell(TR('council.memory', done.names[1], councilTitle(id), TR('council.m.' + id + '.' + first[0] + '.r.' + first[1])).color('gray'))
+    p.tell(TR('council.memory', done.names[1], councilTitle(id), TR(councilMatterKey(id) + '.' + first[0] + '.r.' + first[1])).color('gray'))
   }
   if (col.cur) { councilShowCard(s, p, c, col); return }
-  const next = councilNext(col, councilFacts(c), councilCycle(s))
+  const next = councilNext(col, councilFacts(c), councilCycle(s), councilAge(s))
   if (next.why) { p.tell(councilWhy(next.why).color('gray')); return }
-  dvTellraw(s, p, [TO('council.waiting', TO('council.m.' + next.id + '.title')), dvButton('council.button.hear', 'green', '/dune_council hear')])
+  dvTellraw(s, p, [TO('council.waiting', TO(councilMatterKey(next.id) + '.title')), dvButton('council.button.hear', 'green', '/dune_council hear')])
 }
 
 // ---------- the commands ----------
@@ -160,7 +193,7 @@ function councilHear(s, p, forced) {
   const data = councilData(s), col = councilState(data, councilKey(c))
   if (col.cur) { councilShowCard(s, p, c, col); return }
   const facts = councilFacts(c), cycle = councilCycle(s)
-  let next = forced ? { id: forced } : councilNext(col, facts, cycle)
+  let next = forced ? { id: forced } : councilNext(col, facts, cycle, councilAge(s))
   if (forced && councilMissing(facts, forced)) next = { why: councilMissing(facts, forced) }
   if (next.why) { p.tell(councilWhy(next.why).color('red')); return }
   councilBegin(col, next.id, frontPlayerCount(s), cycle, councilNames(c, next.id))
@@ -175,14 +208,21 @@ function councilSettle(s, c, data, col) {
   const share = key + '/' + cur.card
   const work = councilAnswer(cur).work, min = work ? councilAnswer(cur).min : 0
   if (work) councilLog(cur, 'work', min)
-  const id = cur.id, log = cur.log, n = cur.n
+  const id = cur.id, log = cur.log, n = cur.n, built = cur.work
   const out = councilApply(col)
-  const told = [TR('council.m.' + id + '.' + out.card + '.r.' + out.answer).color('yellow')]
+  const told = [TR(councilMatterKey(id) + '.' + out.card + '.r.' + out.answer).color('yellow')]
   Object.keys(out.gauges).forEach(k => told.push(TR('council.moved', TR('council.gauge.' + k),
     (out.gauges[k] > 0 ? '+' : '') + out.gauges[k], String(col.g[k])).color(out.gauges[k] > 0 ? 'green' : 'red')))
-  if (out.law) told.push(TR('council.law.adopted', TR('council.law.' + out.law)).color('aqua'))
+  if (out.law) told.push(TR('council.law.adopted', TR(councilWordKey('law', out.law))).color('aqua'))
   councilTell(s, c, told)
-  if (pay && !data.paid[share]) councilManagers(s, c).forEach(p => addReps(p, out.reps, 'council'))
+  if (pay && !data.paid[share]) {
+    // never more than COUNCIL_REP_CAP with one house in an age, however many matters are settled
+    let age = team + '/rep/' + cur.cycle
+    if (!data.rep) data.rep = {}
+    let given = councilRepShare(data.rep[age] = data.rep[age] || {}, out.reps)
+    councilManagers(s, c).forEach(p => addReps(p, given, 'council'))
+  }
+  if (work && work.type === 'blocks') councilHold(s, c, built)
   data.paid[share] = true
   out.opened.forEach(k => {
     let house = COUNCIL_HOUSES[k], gift = 'house/' + team + '/' + house.id
@@ -214,7 +254,7 @@ function councilResolve(s, c, data, col) {
   }
   councilTell(s, c, [TR('council.decided', TR(councilText(cur, 'a.' + picked))).color('gold')])
   if (cur.work) {
-    if (cur.work.type === 'fight') councilPlace(c, cur.work)
+    councilDraw(c, cur.work)
     councilManagers(s, c).forEach(p => councilShowCard(s, p, c, col))
   } else councilSettle(s, c, data, col)
   return true
@@ -276,18 +316,156 @@ function councilStop(s, p) {
 function councilLawOff(s, p, law) {
   councilAct(s, p, (c, data, col) => {
     if (!councilRepeal(col, law)) { p.tell(TR('council.why.not_now').color('red')); return }
-    councilTell(s, c, [TR('council.law.repealed', TR('council.law.' + law), TR('council.gauge.' + COUNCIL_LAWS[law]),
+    councilTell(s, c, [TR('council.law.repealed', TR(councilWordKey('law', law)), TR('council.gauge.' + COUNCIL_LAWS[law]),
       String(COUNCIL_REPEAL)).color('red')])
+  })
+}
+
+// ---------- what the town keeps ----------
+// The blocks of a settled work belong to the town: they would otherwise be picked up and placed again for the next matter.
+// Kept apart from the matters, because this list is only read when such a block is broken.
+const councilKeptAll = s => councilMem.kept || (councilMem.kept = frontJson(s, COUNCIL_KEPT, {}))
+function councilHold(s, c, w) {
+  const all = councilKeptAll(s), key = councilKey(c), mine = all[key] = all[key] || {}
+  w.list.forEach(x => x.at.forEach(a => { mine[a.join(',')] = x.id }))
+  frontKeep(s, COUNCIL_KEPT, all)
+}
+// true when the block belongs to a town: the first blow only warns, the second one breaks it and gives nothing back
+function councilKeeps(e) {
+  const p = e.player, b = e.block, id = String(b.id)
+  if (p == null || !e.server || !councilBlocks()[id]) return false
+  const all = councilKeptAll(e.server), dim = String(p.level.dimension) + '#', spot = b.x + ',' + b.y + ',' + b.z
+  const key = Object.keys(all).filter(k => k.indexOf(dim) === 0 && all[k][spot])[0]
+  if (!key) return false
+  if (all[key][spot] !== id) { // something else stands there now
+    delete all[key][spot]
+    frontKeep(e.server, COUNCIL_KEPT, all)
+    return false
+  }
+  const who = frontId(p) + '@' + spot, now = Date.now()
+  if (!councilMem.sure[who] || now - councilMem.sure[who] > 10000) {
+    councilMem.sure = {}
+    councilMem.sure[who] = now
+    p.tell(TR('tr_kept.warn').color('yellow'))
+    return true
+  }
+  councilMem.sure = {}
+  delete all[key][spot]
+  frontKeep(e.server, COUNCIL_KEPT, all)
+  b.set('minecraft:air')
+  p.tell(TR('tr_kept.gone').color('gray'))
+  return true
+}
+
+// ---------- works drawn once for a colony ----------
+function councilShuffle(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    let k = Math.floor(Math.random() * (i + 1)), x = list[i]
+    list[i] = list[k]
+    list[k] = x
+  }
+}
+const councilRadius = c => {
+  const at = c.getCenter()
+  return councilFacts(c).buildings.reduce((m, b) => Math.max(m, Math.hypot(b.x - at.getX(), b.z - at.getZ())), 0)
+}
+function councilDraw(c, w) {
+  if (w.type === 'fight') { if (!w.at) councilPlace(c, w); return }
+  if (w.type === 'trail' && !w.legs) {
+    w.legs = councilTrail(Math.random, c.getCenter().getX(), c.getCenter().getZ(), councilRadius(c) + COUNCIL_OUT)
+    return
+  }
+  if (w.type !== 'inquiry' || w.list) return
+  const facts = councilFacts(c), names = [], drawn = councilInquiry(Math.random)
+  c.getCitizenManager().getCitizens().forEach(d => names.push(String(d.getName())))
+  councilShuffle(names)
+  w.names = [0, 1, 2, 3].map(i => {
+    const name = names.length ? names[i % names.length] : '?'
+    // two citizens of the same name must not be mistaken for each other
+    return names.slice(0, i).indexOf(name) >= 0 || i >= names.length ? name + ' (' + (i + 1) + ')' : name
+  })
+  const homes = facts.buildings.filter(b => b.level >= 1)
+  councilShuffle(homes)
+  // people are met where players can recognise the building: only types that have a name here
+  const known = homes.filter(b => councilKnown(b.type)), list = known.length ? known : homes
+  w.where = [0, 1, 2, 3].map(i => list[i % list.length]).map(b => ({ type: b.type, x: b.x, y: b.y, z: b.z }))
+  w.list = drawn.list
+  w.liar = drawn.liar
+}
+const councilKnown = type => COUNCIL_FIRST_WORDS.building.indexOf(type) >= 0 || COUNCIL_MORE_BUILDINGS.indexOf(type) >= 0
+
+function councilTrailTick(s, c, w, managers, dim, show) {
+  councilDraw(c, w)
+  const level = s.getLevel(dim), leg = w.legs[w.step]
+  const there = managers.filter(p => String(p.level.dimension) === dim)
+  const at = (x, z, r) => there.filter(p => Math.hypot(p.x - x, p.z - z) <= r).length > 0
+  if (!leg.seen && at(leg.x, leg.z, COUNCIL_SIGN)) {
+    leg.seen = true
+    councilTell(s, c, [TR('tr_trail.here', TR('tr_trail.' + w.mark)).color('yellow')])
+  }
+  if (there.length && show) {
+    // the two tracks: heavy steps are wide and close together, light ones small and far apart
+    councilSteps(level, there, leg, leg.good, w.mark === 'deep')
+    if (!leg.wrong) councilSteps(level, there, leg, leg.bad, w.mark !== 'deep')
+  }
+  if (leg.seen && !leg.wrong && at(leg.bad[0], leg.bad[1], COUNCIL_SIGN)) {
+    leg.wrong = true
+    councilTell(s, c, [TR('tr_trail.lost', String(leg.x), String(leg.z)).color('red')])
+  }
+  // walking straight to the end without having read the sign does not count: the place is only known from the tracks
+  if (leg.seen && at(leg.good[0], leg.good[1], COUNCIL_SIGN)) {
+    w.step++
+    if (w.step < w.legs.length) councilTell(s, c, [TR('tr_trail.next', String(w.step), String(w.legs.length)).color('green')])
+  }
+  return w.step >= w.legs.length
+}
+function councilSteps(level, there, from, to, deep) {
+  const dust = deep ? new EnfDust(new EnfVec3f(0.45, 0.25, 0.12), 2.4) : new EnfDust(new EnfVec3f(0.95, 0.9, 0.75), 1.1) // dune_enfeil.js
+  const long = Math.hypot(to[0] - from.x, to[1] - from.z), dx = (to[0] - from.x) / long, dz = (to[1] - from.z) / long
+  for (let d = 2, i = 0; d < long; d += deep ? 2 : 5, i++) {
+    let x = from.x + dx * d + dz * (i % 2 ? 0.4 : -0.4), z = from.z + dz * d - dx * (i % 2 ? 0.4 : -0.4)
+    if (!there.some(p => Math.hypot(p.x - x, p.z - z) < COUNCIL_SHOW)) continue
+    if (!level.isLoaded(new FrontPos(Math.floor(x), 64, Math.floor(z)))) continue
+    let y = Number(level.getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, Math.floor(x), Math.floor(z)))
+    level.spawnParticles(dust, true, x, y + 0.15, z, 0.05, 0, 0.05, deep ? 3 : 1, 0)
+  }
+}
+
+function councilInquiryTick(s, c, col, managers, dim) {
+  const w = col.cur.work
+  councilDraw(c, w)
+  for (let i = 0; i < 4; i++) {
+    if (w.heard.indexOf(i) >= 0) continue
+    if (!managers.filter(p => councilNear(p, w.where[i], dim)).length) continue
+    w.heard.push(i)
+    councilTell(s, c, [TR('tr_inq.' + w.list[i].say, w.names[i], w.names[w.list[i].a], w.list[i].b >= 0 ? w.names[w.list[i].b] : '').color('white')])
+    if (w.heard.length === 4) {
+      councilTell(s, c, [TR('tr_inq.rule').color('yellow')])
+      managers.forEach(p => councilShowCard(s, p, c, col))
+    }
+  }
+  return w.done === true
+}
+function councilName(s, p, n) {
+  councilAct(s, p, (c, data, col) => {
+    const w = col.cur && col.cur.work, out = councilAccuse(col, n - 1)
+    if (out.why) { p.tell(out.why === 'not_now' ? TR('council.why.not_now').color('red') : TR('tr_inq.' + out.why).color('red')); return }
+    if (out.wrong) {
+      councilTell(s, c, [TR('tr_inq.wrong', w.names[n - 1], TR('council.gauge.order'), String(COUNCIL_ACCUSE)).color('red')])
+      return
+    }
+    councilTell(s, c, [TR('tr_inq.right', w.names[n - 1]).color('green')])
+    councilSettle(s, c, data, col)
   })
 }
 
 // ---------- the fight ----------
 const councilTag = c => 'dco_' + String(c.getDimension().location()).split(':')[1] + '_' + c.getID()
 // a place outside the colony, worked out from its buildings, without loading a chunk
-function councilPlace(c, w) {
+function councilPlace(c, w, turn) {
   const at = c.getCenter(), x0 = at.getX(), z0 = at.getZ()
   const far = councilFacts(c).buildings.reduce((m, b) => Math.max(m, Math.hypot(b.x - x0, b.z - z0)), 0) + COUNCIL_OUT
-  const angle = (c.getID() * 137) % 360 * Math.PI / 180
+  const angle = (c.getID() * 137 + (turn || 0)) % 360 * Math.PI / 180
   w.at = { x: Math.round(x0 + Math.cos(angle) * far), z: Math.round(z0 + Math.sin(angle) * far), out: false }
 }
 function councilFoes(s, c) {
@@ -305,12 +483,33 @@ function councilSummon(s, c, w, captain) {
   const x = w.at.x + Math.floor(Math.random() * 9) - 4, z = w.at.z + Math.floor(Math.random() * 9) - 4
   const y = Number(level.getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, x, z))
   const tags = ['dco', COUNCIL_SESSION, councilTag(c)].concat(captain ? ['dco_captain'] : [])
-  const head = captain ? `CustomName:'${TJ('council.paymaster', 'red')}',Health:${w.hp}f,attributes:[${attribut('minecraft:generic.max_health', w.hp)}],` : ''
-  s.runCommandSilent(`execute in ${dim} run summon dune_creatures:brigand ${x} ${y} ${z} {${head}Tags:[${tags.map(t => '"' + t + '"').join(',')}],` +
+  const foe = COUNCIL_FOES[w.foe] ? w.foe : 'paymaster', troops = COUNCIL_FOES[foe].troops
+  const troop = troops[Math.floor(Math.random() * troops.length)]
+  const head = captain ? `CustomName:'${TJ(foe === 'paymaster' ? 'council.paymaster' : 'tr_foe.' + foe + '.captain', 'red')}',Health:${w.hp}f,attributes:[${attribut('minecraft:generic.max_health', w.hp)}],` : ''
+  s.runCommandSilent(`execute in ${dim} run summon dune_creatures:${troop} ${x} ${y} ${z} {${head}Tags:[${tags.map(t => '"' + t + '"').join(',')}],` +
     `DuneSide:"theirs",DuneOrder:"hold",DunePost:[I;${x},${y},${z}],PersistenceRequired:1b,DeathLootTable:"minecraft:empty"}`)
+}
+// how many more soldiers the planet may take; none in a full battle: the band then comes later
+function councilRoom(s, level) {
+  const set = s.persistentData.getInt('dune_front_soldiers')
+  let live = 0
+  level.getEntities().forEach(en => {
+    let tags = en.getTags()
+    if (COUNCIL_SHARE.some(t => tags.contains(t) == true) && en.isAlive()) live++
+  })
+  return Math.max(0, (set > 0 ? set : 120) - live)
 }
 function councilFight(s, c, w, managers) {
   if (!w.at) councilPlace(c, w)
+  // half of the band is down: the rest runs to a second place, where the captain waits
+  if (w.flee && !w.moved && w.dead >= Math.floor(w.men / 2)) {
+    councilSweep(s, c)
+    w.moved = true
+    w.spawned = 0
+    councilPlace(c, w, 75)
+    councilTell(s, c, [TR('tr_foe.flee').color('yellow')].concat(councilWorkLines(w).map(line => line.color('white'))))
+    return
+  }
   const dim = String(c.getDimension().location()), level = s.getLevel(dim)
   if (!managers.filter(p => String(p.level.dimension) === dim && Math.hypot(p.x - w.at.x, p.z - w.at.z) <= COUNCIL_WAKE).length) return
   if (!level.isLoaded(new FrontPos(w.at.x, 64, w.at.z))) return
@@ -340,7 +539,16 @@ function councilFight(s, c, w, managers) {
   const left = w.men - w.dead
   if (w.spawned !== COUNCIL_SESSION) {
     // after a restart, what was left comes back; the captain leads it if they were not beaten
-    for (let i = alive; i < left; i++) councilSummon(s, c, w, i === 0 && !w.captain)
+    // one that flees is not there the first time
+    let lead = !w.captain && (!w.flee || w.moved) && !band.some(en => en.getTags().contains('dco_captain') == true)
+    let come = Math.min(left - alive, councilRoom(s, level))
+    for (let i = 0; i < come; i++) councilSummon(s, c, w, i === 0 && lead)
+    if (alive + come < left) { // the planet is full: the others come as soon as there is room
+      if (!councilMem.full[key]) councilTell(s, c, [TR('tr_foe.wait').color('gray')])
+      councilMem.full[key] = true
+      return
+    }
+    delete councilMem.full[key]
     w.spawned = COUNCIL_SESSION
     councilMem.seen[key] = 0
     return
@@ -403,7 +611,9 @@ function councilColonyTick(s, c, data, col) {
         }
       })
       done = w.seen.length >= w.n
-    } else {
+    } else if (w.type === 'trail') done = councilTrailTick(s, c, w, managers, dim, cur.sec % 2 === 0)
+    else if (w.type === 'inquiry') done = councilInquiryTick(s, c, col, managers, dim)
+    else {
       councilFight(s, c, w, managers)
       done = w.dead >= w.men
     }
@@ -442,23 +652,28 @@ function councilWanted(e, fn) {
   const w = col && col.cur && col.cur.work
   if (!w || w.type !== 'blocks') return
   w.list.filter(x => x.id === id).forEach(x => {
-    if (fn(x, [b.x, b.y, b.z])) {
+    if (fn(x, [b.x, b.y, b.z], c)) {
       councilKeep(e.server, data)
       p.tell(TR('council.work.blocks', councilBlockName(x.id), String(x.at.length), String(x.n)).color('white'))
     }
   })
 }
 const councilSpot = (x, at) => x.at.filter(a => a[0] === at[0] && a[1] === at[1] && a[2] === at[2]).length > 0
-BlockEvents.placed(e => councilWanted(e, (x, at) => {
+BlockEvents.placed(e => councilWanted(e, (x, at, c) => {
   if (councilSpot(x, at) || x.at.length >= x.n) return false
+  const bad = councilUnfit(councilFacts(c), x, at)
+  if (bad) { e.player.tell(TR('tr_rule.not_here').color('red')); e.player.tell(councilRule(x.rule)); return false }
   x.at.push(at)
   return true
 }))
-BlockEvents.broken(e => councilWanted(e, (x, at) => {
-  if (!councilSpot(x, at)) return false
-  x.at = x.at.filter(a => !(a[0] === at[0] && a[1] === at[1] && a[2] === at[2]))
-  return true
-}))
+BlockEvents.broken(e => {
+  councilWanted(e, (x, at) => {
+    if (!councilSpot(x, at)) return false
+    x.at = x.at.filter(a => !(a[0] === at[0] && a[1] === at[1] && a[2] === at[2]))
+    return true
+  })
+  if (councilKeeps(e)) e.cancel()
+})
 
 EntityEvents.death(e => {
   const tags = e.entity.getTags()
@@ -482,7 +697,7 @@ PlayerEvents.loggedIn(e => {
     const c = councilMine(p)
     if (!c) return
     const data = councilData(s), col = data.colonies[councilKey(c)] || councilFresh()
-    if (!col.cur && councilNext(col, councilFacts(c), councilCycle(s)).why) return
+    if (!col.cur && councilNext(col, councilFacts(c), councilCycle(s), councilAge(s)).why) return
     dvTellraw(s, p, [Object.assign(TO(col.cur ? 'council.resume' : 'council.call'), { color: 'gold' }), dvButton('council.button.board', 'green', '/dune_council')])
   })
 })
@@ -495,7 +710,7 @@ function councilTimesOf(p, id, n, log, state) {
     total += line.sec
     plan += line.min
     let who = Object.keys(line.players).map(name => name + ' ' + opsTime(line.players[name])).join(', ')
-    let step = TR('council.step.' + line.kind, line.answer ? TR('council.m.' + id + '.' + line.card + '.a.' + line.answer) : councilTitle(id))
+    let step = TR('council.step.' + line.kind, line.answer ? TR(councilMatterKey(id) + '.' + line.card + '.a.' + line.answer) : councilTitle(id))
     p.tell(TR(line.skipped ? 'op.time.skipped' : 'op.time.line', step, opsTime(line.sec), String(line.min), who).color('gray'))
     console.info(`[mission] council/${id} ${line.card}.${line.answer || '-'} ${line.kind} players=${n} seconds=${line.sec} plan=${line.min}min ${who}`)
   })
@@ -525,6 +740,7 @@ function councilOperator(s, p, what) {
       data.colonies[councilKey(c)] = councilFresh()
       let team = councilTeam(c)
       Object.keys(data.paid).filter(k => k.indexOf(team) >= 0).forEach(k => { delete data.paid[k] })
+      Object.keys(data.rep || {}).filter(k => k.indexOf(team) >= 0).forEach(k => { delete data.rep[k] })
       p.tell(TR('council.reset').color('gray'))
       return
     }
@@ -551,6 +767,8 @@ ServerEvents.commandRegistry(e => {
   }
   const op = x => x.hasPermission(2)
   const choose = C.literal('choose'), repeal = C.literal('repeal'), force = C.literal('force').requires(op)
+  const accuse = C.literal('accuse')
+  ;[1, 2, 3, 4].forEach(n => { accuse.then(C.literal(String(n)).executes(later((s, p) => councilName(s, p, n)))) })
   const seen = {}
   Object.keys(COUNCIL_MATTERS).forEach(id => {
     force.then(C.literal(id).executes(later((s, p) => councilHear(s, p, id))))
@@ -565,6 +783,7 @@ ServerEvents.commandRegistry(e => {
     .then(C.literal('hear').executes(later((s, p) => councilHear(s, p, null))))
     .then(choose)
     .then(C.literal('give').executes(later(councilGive)))
+    .then(accuse)
     .then(C.literal('reconsider').executes(later(councilBack)))
     .then(C.literal('stop').executes(later(councilStop)))
     .then(repeal)
