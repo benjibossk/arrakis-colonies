@@ -420,6 +420,8 @@ After era 3 the additions give about 45 hours (D1, D2, D5, half of D6 and of the
 
 **Frankly.** The additions are the largest part of the plan: 40 operations and 24 works. They are affordable only if operations are **data** on shared systems (front, memory, escort, siege, trade), not forty scripts. Build that frame with the first three operations of D1, and time them, before writing the others. Eras 4 to 6 also need models, voices and at least one large system each. The game must have a real ending after each era.
 
+**The first three are built** (`server/kubejs/server_scripts/dune_ops*.js`, `/dune_mission`, called "joint missions" in game because the front already says "operation"): the hidden spice hoard of Giedi Prime, the stations of Kynes, Hawat's wounded. Each has two approaches. Their estimates are **46 to 76 minutes** for a quick group, not the 90 minutes this plan assumes (8 operations, 12 hours), and they were not padded to reach it. The frame is its own list of steps that reuses the soldiers, the war, the voyages and the eco-stations; it does not run through the front or the siege waves. `/dune_mission times` gives the real time of each step. **Time them before trusting the 68 hours of section 9.2**: at one hour each, forty operations give about 40 hours, not 68.
+
 ## 10. Three hours a week
 
 At three hours a week, the 200 hours of a quick group are about 67 weeks, or fifteen months. An ordinary group should count two years. An era lasts eleven to eighteen evenings. That works only if each evening has an end.

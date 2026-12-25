@@ -135,7 +135,8 @@ function opsPrepare(s, run, players) {
   }
   // the wounded wait in their cave as soon as someone is there
   let escort = opsEscortStep(run)
-  if (escort && !opsMem.ready.hurt && (step.place == 'cave' || step.kind == 'escort')) {
+  // not before the besiegers are beaten
+  if (escort && !opsMem.ready.hurt && ((step.place == 'cave' && step.kind == 'give') || step.kind == 'escort')) {
     let where = run.places.hurt || run.places.cave
     if (players.some(p => opsFar(p, where) <= OPS_WAKE)) opsWounded(s, run, escort)
   }

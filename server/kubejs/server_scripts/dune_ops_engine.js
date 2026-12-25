@@ -8,7 +8,7 @@
 const OPS_ROLES = ['builder', 'explorer', 'fighter', 'colony']
 const OPS_BREAD = 'minecraft:bread', OPS_WATER = 'legendarysurvivaloverhaul:purified_water_bottle'
 const OPS_IRON = 'create:iron_sheet', OPS_COPPER = 'create:copper_sheet', OPS_WIRE = 'minecraft:redstone'
-const OPS_SOLARI = 'dune:solari', OPS_WOOL = 'minecraft:white_wool', OPS_CHARGE = 'minecraft:tnt'
+const OPS_SOLARI = 'dune:solari', OPS_WOOL = 'minecraft:white_wool', OPS_CHARGE = 'dune:front_charge'
 
 const opsStep = (id, kind, place, roles, min, more) => Object.assign({ id: id, kind: kind, place: place, roles: roles, min: min }, more || {})
 

@@ -16410,11 +16410,11 @@ hash = "9097a5b935d1ed4a43ad36dbbea22a6ee8465368c9c7cde01ae8e4d7ebde1687"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops.js"
-hash = "48532609bc0dfe71c61b69e3408ab48009b1266da7644ac4e183eeba81852193"
+hash = "434ec60427e759ee429b07ad7bcbc8e6bbd44d8b8155f0e4ec3d6eae04e82b2f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_engine.js"
-hash = "e97101c1edd964949d76259e81e2931604bb06ef314258f596bc24a3bf2f1bc9"
+hash = "910435ef0909caa22be50f3d12f8cca5cec29884ca48fdb49bcbaa7529d5556b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_pillards.js"
