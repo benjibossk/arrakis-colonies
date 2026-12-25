@@ -12,7 +12,10 @@ const opsMem = { ready: {}, last: 0, seen: {}, confirm: {}, empty: 0, clock: 0 }
 // ---------- saved data ----------
 function opsLoad(s) {
   let raw = String(s.persistentData.getString('dune_ops') || '')
-  return raw == '' ? { run: null, num: 0, done: {}, owed: {} } : JSON.parse(raw)
+  if (raw == '') return { run: null, num: 0, done: {}, owed: {} }
+  let data = JSON.parse(raw), at = data.run ? data.run.places : null
+  if (at && at.cave && !at.halt_a) Object.assign(at, opsRoute(at.post, at.cave, 1)) // a mission begun before the halts
+  return data
 }
 const opsSave = (s, data) => s.persistentData.putString('dune_ops', JSON.stringify(data))
 const opsHistory = s => JSON.parse(String(s.persistentData.getString('dune_ops_history') || '') || '[]')
@@ -56,6 +59,12 @@ function opsPlaces(s, p, run) {
     places.watch = { dim: OPS_GIEDI, x: Math.floor(places.store.x - places.store.x / d * 56), z: Math.floor(places.store.z - places.store.z / d * 56) }
   }
   if (wants.indexOf('cave') >= 0) places.cave = opsAround(s, OPS_ARRAKIS, post.x, post.z, 300, 420, true)
+  if (places.cave) {
+    // the side with more rock: worms
+    let level = s.getLevel(OPS_ARRAKIS), rock = at => String(level.getUncachedNoiseBiome(at.x >> 2, 20, at.z >> 2).getRegisteredName()) != 'dune:erg' ? 1 : 0
+    let sides = [1, -1].map(side => opsRoute(post, places.cave, side)), dry = sides.map(r => rock(r.halt_a) + rock(r.halt_b))
+    Object.assign(places, sides[dry[1] > dry[0] ? 1 : 0])
+  }
   if (wants.indexOf('sietch') >= 0) places.sietch = opsFind(s, 'sietch', post.x, post.z) || opsAround(s, OPS_ARRAKIS, post.x, post.z, 500, 700, true)
   // an operation may use the second station only (c1_officer)
   if (wants.indexOf('station_a') >= 0 || wants.indexOf('station_b') >= 0) {
@@ -73,11 +82,13 @@ function opsPlaces(s, p, run) {
 }
 
 // ---------- soldiers ----------
-function opsSummon(s, run, troop, side, at, order, tags) {
+// to: where the order leads, its own place without it
+function opsSummon(s, run, troop, side, at, order, tags, to) {
   let x = Math.floor(at.x + Math.random() * 9 - 4), z = Math.floor(at.z + Math.random() * 9 - 4)
   let y = opsHigh(s, at, x, z)
+  let px = to ? Math.floor(to.x) : x, pz = to ? Math.floor(to.z) : z, py = to ? opsHigh(s, at, px, pz) : y
   let all = ['dop', OPS_SESSION, opsRunTag(run)].concat(tags)
-  opsCmd(s, at.dim, `summon dune_creatures:${troop} ${x} ${y} ${z} {Tags:[${all.map(t => '"' + t + '"').join(',')}],DuneSide:"${side}",DuneOrder:"${order}",DunePost:[I;${x},${y},${z}],PersistenceRequired:1b}`)
+  opsCmd(s, at.dim, `summon dune_creatures:${troop} ${x} ${y} ${z} {Tags:[${all.map(t => '"' + t + '"').join(',')}],DuneSide:"${side}",DuneOrder:"${order}",DunePost:[I;${px},${py},${pz}],PersistenceRequired:1b}`)
 }
 function opsSoldiers(s, dim, tag) {
   let out = []
@@ -131,7 +142,7 @@ function opsPrepare(s, run, players) {
   let step = opsNow(run), at = run.places[step.place]
   let near = players.some(p => opsFar(p, at) <= OPS_WAKE) && opsLoaded(s, at)
   if (near) {
-    if (step.place == 'cave' || step.place == 'watch') opsLantern(s, at)
+    if (step.place == 'cave' || step.place == 'watch' || step.place.indexOf('halt') == 0) opsLantern(s, at)
     if (step.place == 'store') opsCaches(s, run)
     if (step.kind == 'clear' && !opsMem.ready.guards) {
       opsMem.ready.guards = true
@@ -149,24 +160,29 @@ function opsPrepare(s, run, players) {
   }
 }
 
-// The wounded follow whoever is close; half-way, a patrol falls on them once
+// The wounded follow whoever is close; half-way to each halt, a patrol falls on them
 function opsEscort(s, run, players) {
-  let step = opsNow(run), post = run.places.post, arrived = 0
+  let step = opsNow(run), goal = run.places[step.place], arrived = 0
   let hurt = opsSoldiers(s, OPS_ARRAKIS, 'dop_hurt'), column = hurt.concat(opsSoldiers(s, OPS_ARRAKIS, 'dop_friend'))
   column.forEach(en => {
     let leader = players.filter(p => String(p.level.dimension) == OPS_ARRAKIS && Math.hypot(p.x - en.x, p.z - en.z) < 24)[0]
     if (leader && String(en.frontOrderName()) != 'follow') en.frontOrder('follow', en.x, en.y, en.z, String(leader.uuid))
   })
-  hurt.forEach(en => { if (Math.hypot(en.x - post.x, en.z - post.z) <= step.radius) arrived++ })
+  // those the ground stops: dune_follow.js
+  let foes = opsSoldiers(s, OPS_ARRAKIS, 'dop').filter(en => en.getTags().contains('dop_ambush') || en.getTags().contains('dop_foe'))
+  players.filter(p => String(p.level.dimension) == OPS_ARRAKIS).forEach(p => {
+    followHelp(s, p, column.filter(en => followGap(p, en) <= 40 && !players.some(q => q != p && opsFar(q, { dim: OPS_ARRAKIS, x: en.x, z: en.z }) < opsFar(p, { dim: OPS_ARRAKIS, x: en.x, z: en.z }))), foes)
+  })
+  hurt.forEach(en => { if (Math.hypot(en.x - goal.x, en.z - goal.z) <= step.radius) arrived++ })
   if (!hurt.length) return arrived
-  let first = hurt[0], cave = run.places.cave
+  let first = hurt[0]
   run.places.hurt = { dim: OPS_ARRAKIS, x: Math.floor(first.x), z: Math.floor(first.z) }
-  if (!run.ambushed && Math.hypot(first.x - post.x, first.z - post.z) < Math.hypot(cave.x - post.x, cave.z - post.z) / 2) {
-    run.ambushed = true
+  if (opsAmbushDue(run, Math.hypot(first.x - goal.x, first.z - goal.z))) {
     let from = opsAround(s, OPS_ARRAKIS, run.places.hurt.x, run.places.hurt.z, 24, 32, false)
-    if (opsLoaded(s, from)) {
+    if (opsLoaded(s, from)) { // else the next second, elsewhere
+      run.ambushed = true
       let n = opsGuards({ guards: step.ambush }, run.n, run.diff)
-      for (let i = 0; i < n; i++) opsSummon(s, run, i % 2 ? 'harkonnen_rifleman' : 'harkonnen_trooper', 'foe', from, 'attack', ['dop_ambush'])
+      for (let i = 0; i < n; i++) opsSummon(s, run, i % 2 ? 'harkonnen_rifleman' : 'harkonnen_trooper', 'foe', from, 'attack', ['dop_ambush'], first)
       players.forEach(p => p.tell(TR('op.ambush').color('red')))
     }
   }
@@ -264,6 +280,10 @@ function opsClose(s, data, won, counts) {
 function opsAdvance(s, data, skipped) {
   let run = data.run, out = opsNext(run, skipped)
   opsMem.ready = { bar: opsMem.ready.bar, hurt: opsMem.ready.hurt }
+  // between two stretches the column stays where it is
+  if (out != 'won' && opsNow(run).kind != 'escort') Array.from(['dop_hurt', 'dop_friend']).forEach(tag => {
+    opsSoldiers(s, OPS_ARRAKIS, tag).forEach(en => en.frontOrder('hold', en.x, en.y, en.z, ''))
+  })
   joueurs(s).forEach(p => soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.player.levelup', 'master', 1, 1))
   if (out == 'won') { opsClose(s, data, true, true); return }
   s.tell(TR('op.next', opsName(run), opsStepName(run, opsNow(run).id)).color('gold'))

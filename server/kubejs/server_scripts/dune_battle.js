@@ -492,17 +492,19 @@ function battleShow(s) {
   })
   // companies that follow a player: a soldier follows within 32 blocks only (dune-creatures), so they come in
   // behind the leader, and one left behind is taken out to come back
+  const foes = battleMem.ix.all.filter(r => !r.ours && !r.gone && r.en.isAlive()).map(r => r.en)
   b.companies.filter(c => c.order == 'follow').forEach(c => {
     let p = frontOnline(s, c.owner)
     if (!p || String(p.level.dimension) != FRONT_DIM) return
     let have = 0
-    let lost = []
+    let lost = [], men = []
     followers.filter(r => r.co == c.id && !r.gone).forEach(r => {
       let en = r.en, far = frontFar(p, en.x, en.z)
       if (have >= c.n || (far > 40 && r.near > BATTLE_KEEP)) { lost.push(r); return }
       have++
-      if (far <= 30 && String(en.frontOrderName()) != 'follow') en.frontOrder('follow', p.x, p.y, p.z, c.owner)
+      men.push(en)
     })
+    followHelp(s, p, men, foes) // dune_follow.js: the order again, and those blocked by the ground
     battleDiscard(lost)
     total -= lost.length
     let back = { x: Math.round(p.x - site.dx * 26), z: Math.round(p.z - site.dz * 26) }

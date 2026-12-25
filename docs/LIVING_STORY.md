@@ -114,7 +114,7 @@ Colony guards never leave and never die at the front: the barracks only decides 
 
 **Carrying soldiers.** In batch 1 a squad is an item, a **muster order**. A player on foot carries one, a pilot in a craft carries up to four. The soldiers appear when it is handed in at the depot. In a great battle one order is a company of 12. Passengers seated in the troop transport come later, after a test with Sable.
 
-**Command.** Follow, hold, attack, escort: see section 3.8. Soldiers left alone hold their post.
+**Command.** Follow, hold, attack, escort: see section 3.8. Soldiers left alone hold their post. A follower blocked by the ground for 6 seconds, more than 14 blocks away, is brought behind his leader (`dune_follow.js`): never in sight of a player, never near an enemy, one a second at most.
 
 ### 3.4 The great battle
 
@@ -696,7 +696,7 @@ Differences between the code and 9.1 to 9.10:
 | Too many chat lines, 11 languages | Three lines a day for the front; few keys, sentences with parameters |
 | Eras need many models and voices | Eras 1 to 3 first, with what exists. One shared world for all distant places |
 | 200 hours become filler | Never the same place, enemy and plan twice in an era; a real ending after each era; no waiting, no larger quantities |
-| The 200 hour minimum is not reached | Today it is not (196 to 200 hours, or about 174 for a faster group) (E). 34 unused events could close the gap with little margin. Measure the quickest profile after each era, write new operations if it is short, never promise it before |
+| The 200 hour minimum is not reached | Today it is not (196 to 200 hours, or about 174 for a faster group) (E). Shorter still, about 163 to 167, since the operations were estimated again after a first time taken in the game (BOOKS_COVERAGE.md, 9.2). 34 unused events could close the gap with little margin. Measure the quickest profile after each era, write new operations if it is short, never promise it before |
 | Scripted leaders become predictable | Tempers drawn at each era, method changed after two failures |
 | Platform rules on AI | No model in the pack. Separately, check the disclosure rules for content already made with AI before release (#172 to #174) |
 

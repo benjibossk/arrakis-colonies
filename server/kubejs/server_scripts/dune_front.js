@@ -12,7 +12,7 @@ const FRONT_CAMP = 80, FRONT_POST = 24, FRONT_APART = 12
 const FRONT_JOIN = 96, FRONT_NEAR = 64, FRONT_AT_DEPOT = 16
 const FRONT_GUN = 12, FRONT_MARK = 3, FRONT_PLANT = 8
 // bat, muster: the battle under way. spawned: squads that stand in the world since the server started
-const frontMem = { bat: null, muster: null, spawned: {}, opener: {}, marks: {}, confirm: {}, clock: 0 }
+const frontMem = { bat: null, muster: null, spawned: {}, follow: {}, opener: {}, marks: {}, confirm: {}, clock: 0 }
 
 // ---------- saved data ----------
 const frontJson = (s, key, empty) => {
@@ -342,6 +342,7 @@ function frontCommandGroup(s, p, gid, order) {
     if (Math.hypot(at.x - place.x, at.z - place.z) <= 8) q.post = i
   }
   warPut(s, st)
+  frontMem.follow[f.id + ':' + q.id] = order == 'follow' ? frontId(p) : ''
   const y = frontHigh(frontLevel(s), Math.floor(place.x), Math.floor(place.z))
   men.forEach(en => en.frontOrder(order, place.x, y, place.z, order == 'follow' ? frontId(p) : ''))
   s.runCommandSilent(`title ${p.username} actionbar ${TJ('front.order.done', 'aqua', String(q.id), TO('front.order.' + order))}`)
@@ -364,6 +365,7 @@ function frontBegin(s, st) {
   const bat = frontBattle(here.length, frontNow(s))
   Object.assign(bat, { ids: ids, pending: 0, since: 0, extra: [], gunT: 0, mark: 0, plant: null, fallen: {} })
   frontMem.bat = bat
+  frontMem.follow = {}
   warPut(s, st)
   f.squads.filter(q => q.men.length).forEach(q => {
     let at = frontPostAt(site, f, q.post), y = frontHigh(frontLevel(s), Math.floor(at.x), Math.floor(at.z))
@@ -517,6 +519,7 @@ function frontSweep(s) {
   frontSoldiers(s, 'dune_front').forEach(en => en.discard())
   frontMem.bat = null
   frontMem.spawned = {}
+  frontMem.follow = {}
   frontFree(s)
   frontDropGun(s)
 }
@@ -557,6 +560,7 @@ function frontEmptied(s) {
   frontSoldiers(s, 'dune_front').forEach(en => en.discard())
   frontMem.bat = null
   frontMem.spawned = {}
+  frontMem.follow = {}
   if (st.front && st.front.state == 'battle') frontReopen(s, st)
 }
 function frontSecond(s) {
@@ -577,6 +581,7 @@ function frontSecond(s) {
   }
   if (!frontLive(st)) return
   if (f.state == 'battle' && !frontMem.bat) frontReopen(s, st)
+  followFront(s, f) // dune_follow.js
   if (frontMem.muster) {
     if (--frontMem.muster.left <= 0) frontBegin(s, st)
     return

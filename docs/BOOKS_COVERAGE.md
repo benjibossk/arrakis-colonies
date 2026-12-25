@@ -27,7 +27,7 @@ This is an unofficial fan project. Facts are summarised in our own words. No tex
 2. The plan of six eras was right in its shape, but had eight mistakes of fact (section 2). The main ones: no battle at the Keep in *Children*, no worms and no rebel army in *God Emperor*, and Rakis is lost on purpose in *Heretics*.
 3. Nine chapters are worth adding, plus **64 shared operations** (section 6): 40 from the first reading, 24 from the second. They use the worlds we have, plus **one** new shared world for all the distant places.
 4. **200 hours is a floor, for a quick group of four.** Counted that way, the pack gives about 14 to 25 hours today, and the plan with nine chapters gives only 118 to 122 after era 6. The first count of 200 was an average, not a minimum.
-5. The additions of section 6 bring the quick group to about **196 to 200** (E), not 240 as first written: the first three operations built are estimated at about one hour each, not 90 minutes. At 60 % of the normal time instead of 70 %, it gets about 173 to 175. **So the floor is not reached yet.** 34 unused events (section 6) could bring it back, with no margin worth the name.
+5. The additions of section 6 bring the quick group to about **196 to 200** (E), not 240 as first written: the first three operations built were estimated at about one hour each, not 90 minutes. A first time taken in the game shows that even this is too long: read the correction in 9.2, which brings the total to about **163 to 167** (E). At 60 % of the normal time instead of 70 %, it gets about 173 to 175. **So the floor is not reached yet.** 34 unused events (section 6) could bring it back, with no margin worth the name.
 6. **Eras 4 to 6 are part of the plan.** They come out one at a time, and hours are measured after era 3 to correct the rest, not to decide whether to continue.
 7. The endless game should not wait for era 6. A new cycle with changed rules can open after era 2.
 8. Batch 1 (the front) and batch 2 (the great battle) do not move.
@@ -369,7 +369,7 @@ A House of era 1 cannot simply exist 5,000 years later. From era 4 on, players l
 
 ### Forty operations from the first reading
 
-They fill most of the gap to the floor (section 9). Hours are **quick-group hours** for four players (E), at **one hour per operation**. That is the middle of the 46 to 76 minutes estimated for the first three ones built. It is already a quick time, it has not been timed, and nothing is added to make it longer. Each operation has its own aim, and none is a second visit to the same fight.
+They fill most of the gap to the floor (section 9). Hours are **quick-group hours** for four players (E), at **one hour per operation**. That was the middle of the 46 to 76 minutes first estimated for the three ones built; the estimate is now 22 to 37 minutes (correction in 9.2). Each operation has its own aim, and none is a second visit to the same fight.
 
 | Set | When | Operations | Books | Hours | Cost |
 | --- | --- | --- | --- | --- | --- |
@@ -584,6 +584,13 @@ At 60 %, unique hours and additions are both shortened; the renewing half stays 
 
 **The hour per operation is a quick time**, so it is not cut by 70 % again. It replaces the 90 minutes to two hours of the first version, which nobody had checked. The first three operations built are estimated at 46 to 76 minutes for a quick group: an estimate, not a measure. If the 60 minutes turned out to be a normal time, the total would fall to about 177 to 181; if every operation took 46 minutes, to about 181 to 185. The great works (14 hours) and the chapters are just as untimed.
 
+**Correction after the first play test.**
+
+- **Measured**: one step, once. The way home of the wounded (*Hawat's wounded*) took 3 min 11 s, against 12 minutes estimated. It was 300 to 420 blocks in a straight line with one ambush, so about 2 blocks a second.
+- **Changed**: this way home now has two halts away from the straight line, a barrier to clear (approach by force) and an ambush on each stretch. It is about 1.5 times longer to walk and has three or four fights instead of one. Estimated again at 12 minutes (9 with the Fremen), not timed.
+- **Estimated again (E)**: every other step, from its real distance at 5 blocks a second on foot instead of a guess. Fights and gathering are still guesses. The three operations fall from 46 to 76 minutes to **22 to 37** (hoard 27 and 22, stations 31 and 37, wounded 27 and 32).
+- **What it means**: the tables here still count one hour for each of the 64 operations. At half an hour, about the middle of the new estimates, the total is about 32 hours lower: **163 to 167** instead of 196 to 200 at 70 %. The 34 unused events, at the same pace, would give back about 17 hours: not enough for 200. Time whole operations with `/dune_mission times` before planning more, and lengthen the next ones with stages, not with waiting or quantities.
+
 After era 3 the additions give about 36 hours (D1, D2, D5, D7, half of D6 and of the great works), so the quick group stands near **106**. The figures after era 3 are an average of the profiles.
 
 ### 9.3 What this floor is worth
@@ -622,7 +629,7 @@ After era 3 the additions give about 36 hours (D1, D2, D5, D7, half of D6 and of
 
 **Frankly.** The additions are the largest part of the plan: 64 operations and 24 works. They are affordable only if operations are **data** on shared systems (front, memory, escort, siege, trade, trial, escape), not 64 scripts. Build that frame with the first three operations of D1, and time them, before writing the others. Eras 4 to 6 also need models, voices and at least one large system each. The game must have a real ending after each era.
 
-**The first three are built** (`server/kubejs/server_scripts/dune_ops*.js`, `/dune_mission`, called "joint missions" in game because the front already says "operation"): the hidden spice hoard of Giedi Prime, the stations of Kynes, Hawat's wounded. Each has two approaches. Their estimates are **46 to 76 minutes** for a quick group, not the 90 minutes this plan assumes (8 operations, 12 hours), and they were not padded to reach it. The frame is its own list of steps that reuses the soldiers, the war, the voyages and the eco-stations; it does not run through the front or the siege waves. `/dune_mission times` gives the real time of each step. **Time them before trusting the 68 hours of section 9.2**: at one hour each, forty operations give about 40 hours, not 68.
+**The first three are built** (`server/kubejs/server_scripts/dune_ops*.js`, `/dune_mission`, called "joint missions" in game because the front already says "operation"): the hidden spice hoard of Giedi Prime, the stations of Kynes, Hawat's wounded. Each has two approaches. Their estimates are **22 to 37 minutes** for a quick group (first written 46 to 76, corrected in 9.2), not the 90 minutes this plan assumes (8 operations, 12 hours). The frame is its own list of steps that reuses the soldiers, the war, the voyages and the eco-stations; it does not run through the front or the siege waves. `/dune_mission times` gives the real time of each step. **Time them before trusting the 68 hours of section 9.2**: at one hour each, forty operations give about 40 hours, not 68.
 
 ## 10. Three hours a week
 

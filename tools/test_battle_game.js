@@ -33,6 +33,8 @@ class Entity {
   setHealth(h) { this.hp = h }
   frontOrder(o) { this.order = o }
   frontOrderName() { return this.order }
+  getTarget() { return this.target || null }
+  teleportTo(x, y, z) { this.x = x; this.y = y; this.z = z; this.brought = (this.brought || 0) + 1 }
   startRiding(car) { this.car = car; return true }
   stopRiding() { this.car = null }
   ejectPassengers() { this.ejected = true }
@@ -120,6 +122,7 @@ function boot(w, file) {
     joueurs: () => w.players.slice(), difficultyName: () => w.diff || 'standard', getFaction: p => p.house, getRep: () => 500, duneOrigin: () => ({ x: 0, z: 0 }),
     dvButton: (k, color, value) => ({ translate: k, clickEvent: { value } }), dvTellraw: (sv, p, parts) => { command('tellraw ' + p.username + ' ' + JSON.stringify([''].concat(parts))) },
     dvCount: count, dvTake: (p, id, n) => { p.items[id] = count(p, id) - n }, soundAt() {}, direction: () => 'n', campRelief: () => 0, surSable: () => true,
+    dvSafe: (l, x, y) => y == GROUND, // dune_voyages.js
     warTriumph() {}, warCrown() {}, WAR_TONES: {}
   })
   const war = "\nfunction warGet(s) { const raw = s.persistentData.getString('war'); if (raw) return JSON.parse(raw); const st = warNew(); warPut(s, st); return st }" +
@@ -129,7 +132,7 @@ function boot(w, file) {
   const keep = Object.assign({}, on)
   vm.runInContext(read('dune_front.js'), ctx, { filename: 'dune_front.js' })
   Object.keys(on).forEach(k => delete on[k])       // the front does not play here
-  ;['dune_depots.js', 'dune_baton.js'].forEach(f => vm.runInContext(read(f), ctx, { filename: f }))
+  ;['dune_depots.js', 'dune_baton.js', 'dune_follow.js'].forEach(f => vm.runInContext(read(f), ctx, { filename: f }))
   vm.runInContext(fs.readFileSync(file || path.join(DIR, 'dune_battle.js'), 'utf8') +
     '\n;this.g = { battleMem, frontBuildDepot, batonCompany, battleSite, battleAt, battleAttack, battleJoin, battleCard, battleCommand, battleTest, battlePlace, battleDepot, battleEnlist, battleClear: typeof battleClear == \'function\' ? battleClear : null, frontPlace, ' +
     'FRONT_SQUADS, FRONT_FOES, FRONT_CHIEFS, battleScale }', ctx, { filename: 'dune_battle.js' })
@@ -139,7 +142,8 @@ function boot(w, file) {
 function player(w, name, x, z) {
   const p = { username: name, uuid: 'id-' + name, house: 'atreides', x, y: GROUND, z, items: {}, tags: new Set(), alive: true, level: { dimension: { toString: () => DIM } }, told: [],
     isAlive() { return this.alive }, addTag(t) { this.tags.add(t) }, removeTag(t) { this.tags.delete(t) }, getTags() { return new Tags(this.tags) },
-    tell(t) { this.told.push(t.key) }, give(it) { const id = typeof it == 'string' ? it : it.id; this.items[id] = (this.items[id] || 0) + (it.n || 1) }, rayTrace: () => null }
+    tell(t) { this.told.push(t.key) }, give(it) { const id = typeof it == 'string' ? it : it.id; this.items[id] = (this.items[id] || 0) + (it.n || 1) }, rayTrace: () => null,
+    getLookAngle: () => ({ x: () => 1, y: () => 0, z: () => 0 }), onGround: () => true, isPassenger: () => false, hasLineOfSight: () => false }
   w.players.push(p)
   return p
 }

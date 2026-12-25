@@ -5,8 +5,8 @@ const root = path.join(__dirname, '..', 'server', 'kubejs')
 const src = name => fs.readFileSync(path.join(root, 'server_scripts', name), 'utf8')
 const ctx = vm.createContext({ Math, Object, JSON })
 vm.runInContext(['dune_war_engine.js', 'dune_front_engine.js', 'dune_eras_engine.js', 'dune_ops_engine.js', 'dune_story_c1.js'].map(src).join('\n') +
-  '\n;Object.assign(this, { ERAS, CHAPTERS, LEGACIES, OPS, ERA_VOTE_HOURS, erasNew, erasState, eraOf, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraLeft, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway, eraLegacies, opsEstimate, eraOwed, eraKeep, frontRecent })', ctx)
-const { ERAS, CHAPTERS, LEGACIES, OPS, ERA_VOTE_HOURS, erasNew, erasState, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraLeft, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway, eraOwed, eraKeep, frontRecent } = ctx
+  '\n;Object.assign(this, { ERAS, CHAPTERS, LEGACIES, OPS, opsRoute, ERA_VOTE_HOURS, erasNew, erasState, eraOf, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraLeft, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway, eraLegacies, opsEstimate, eraOwed, eraKeep, frontRecent })', ctx)
+const { ERAS, CHAPTERS, LEGACIES, OPS, opsRoute, ERA_VOTE_HOURS, erasNew, erasState, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraLeft, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway, eraOwed, eraKeep, frontRecent } = ctx
 
 let count = 0
 const test = (name, fn) => { fn(); count++ }
@@ -310,12 +310,13 @@ test('the chronicle keeps facts, never a plan nor a factory order, and reads wit
 test('every place of the chapter exists for both ways, and every soldier is a known troop', () => {
   const code = src('dune_ops.js'), at = code.indexOf('function opsPlaces(')
   const spot = () => ({ x: 9, z: 9 })
-  const box = vm.createContext({ Math, Array, OPS_ARRAKIS: 'a', OPS_GIEDI: 'g', DV_PLANETS: { giedi: { x: 0, z: 0 } }, opsFind: () => null, opsAround: spot, opsSteps: run => OPS[run.id].ways[run.way] })
+  const world = { getLevel: () => ({ getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:erg' }) }) }
+  const box = vm.createContext({ Math, Array, OPS_ARRAKIS: 'a', OPS_GIEDI: 'g', DV_PLANETS: { giedi: { x: 0, z: 0 } }, opsFind: () => null, opsAround: spot, opsSteps: run => OPS[run.id].ways[run.way], opsRoute })
   vm.runInContext(code.slice(at, code.indexOf('\n}', at) + 2), box)
   const troops = fs.readdirSync(path.join(__dirname, '..', 'mods-src', 'dune-creatures'), { recursive: true }).filter(f => /Troop\.java$/.test(f))[0]
   const java = fs.readFileSync(path.join(__dirname, '..', 'mods-src', 'dune-creatures', troops), 'utf8')
   Object.keys(OPS).forEach(id => Object.keys(OPS[id].ways).forEach(way => {
-    const places = box.opsPlaces(null, { x: 0, y: 0, z: 0 }, { id, way })
+    const places = box.opsPlaces(world, { x: 0, y: 0, z: 0 }, { id, way })
     OPS[id].ways[way].forEach(s => {
       assert.ok(places[s.place], id + ' ' + way + ' has no place ' + s.place)
       ;(s.troops || []).forEach(k => assert.ok(java.indexOf('"' + k + '"') >= 0, 'no troop ' + k))

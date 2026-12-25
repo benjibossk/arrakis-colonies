@@ -4,7 +4,7 @@ const root = path.join(__dirname, '..', 'server', 'kubejs', 'server_scripts')
 const ctx = vm.createContext({ Math, Object, JSON })
 vm.runInContext(fs.readFileSync(path.join(root, 'dune_ops_engine.js'), 'utf8') + `
 this.api = { OPS, OPS_ROLES, opsStart, opsNow, opsNext, opsFail, opsClock, opsMissing, opsGive, opsUse, opsBuild, opsUnbuild,
-  opsDone, opsDeath, opsEscortLost, opsWoundedNeed, opsGuards, opsItems, opsPay, opsEstimate, opsConsequence }`, ctx)
+  opsDone, opsDeath, opsEscortLost, opsWoundedNeed, opsGuards, opsItems, opsPay, opsEstimate, opsConsequence, opsRoute, opsAmbushDue }`, ctx)
 const A = ctx.api
 const plain = x => JSON.parse(JSON.stringify(x))
 const KINDS = ['give', 'go', 'clear', 'use', 'build', 'escort']
@@ -80,6 +80,32 @@ assert(A.opsDone(run, { there: true, arrived: 2 }))
 assert(!A.opsDone(run, { there: true, arrived: 1 }))
 run.lost = 3
 assert(A.opsEscortLost(run))
+// the way home: two halts well aside, longer than the straight line, never absurdly
+;[[300, 0], [0, 420], [-250, 260], [210, -230]].forEach(c => [1, -1].forEach(side => {
+  const post = { dim: 'd', x: 100, z: -50 }, cave = { dim: 'd', x: 100 + c[0], z: -50 + c[1] }, r = A.opsRoute(post, cave, side)
+  const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), straight = far(cave, post)
+  const walk = far(cave, r.halt_a) + far(r.halt_a, r.halt_b) + far(r.halt_b, post)
+  assert(walk > straight * 1.4 && walk < straight * 1.6, 'walk ' + walk / straight)
+  assert(Math.abs(far(r.pass, r.halt_a) - far(r.pass, r.halt_b)) < 3 && far(r.pass, r.halt_a) > 60)
+  assert.strictEqual(r.halt_a.dim, 'd')
+}))
+// every place of the escort exists, and one ambush falls on each stretch
+Object.keys(A.OPS.wounded.ways).forEach(way => {
+  const legs = A.OPS.wounded.ways[way].filter(x => x.kind == 'escort')
+  assert.deepStrictEqual(plain(legs.map(x => x.place)), ['halt_a', 'halt_b', 'post'])
+  legs.forEach(x => assert(x.wounded == 4 && x.ambush > 0))
+})
+{
+  const r = A.opsStart('wounded', 'force', 1, 'standard', 6)
+  r.step = 4
+  for (let leg = 0; leg < 2; leg++) {
+    assert(!A.opsAmbushDue(r, 180) && !A.opsAmbushDue(r, 95) && A.opsAmbushDue(r, 85))
+    assert(A.opsAmbushDue(r, 80), 'still due while it could not be set')
+    r.ambushed = true
+    assert(!A.opsAmbushDue(r, 60))
+    A.opsNext(r)
+  }
+}
 // failing keeps the record and stops the clock
 A.opsFail(run)
 assert.strictEqual(run.state, 'lost')
