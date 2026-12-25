@@ -9,7 +9,8 @@ const ERA_HISTORY = 24, ERA_LINES = 5
 const ERA_DEEDS = ['warden', 'last_act', 'enfeil_won', 'battle_arrakeen', 'battle_enfeil', 'tender', 'industry', 'inspection', 'case',
   'station', 'dig', 'giedi', 'raid', 'trial', 'blade', 'matter', 'company', 'goods',
   'desert_green', 'desert_kept', 'alia_falls', 'alia_saved',
-  'emperor_falls', 'emperor_stands', 'reserve_sealed', 'reserve_shared']
+  'emperor_falls', 'emperor_stands', 'reserve_sealed', 'reserve_shared',
+  'matres_refused', 'matres_treaty', 'rakis_lost', 'rakis_saved']
 
 // milestones: done when any of its [fact, need] is reached, counted since the era began.
 // hinges: two options, the first is the choice of the books. deed: [fact, option] settles it without a vote.
@@ -73,6 +74,23 @@ const ERAS = [
       // the book leaves it hidden for fifteen centuries
       { id: 'reserve', options: ['sealed', 'shared'], deed: [['reserve_sealed', 'sealed'], ['reserve_shared', 'shared']],
         war: { sealed: { aim: { atreides: 3 }, pool: {} }, shared: { aim: { fremen: 3 }, pool: {} } } }
+    ]
+  },
+  // its own works: dune_exodus_engine.js
+  {
+    n: 5, id: 'heretics',
+    banner: 'orange_banner[banner_patterns=[{pattern:"minecraft:triangles_bottom",color:"yellow"},{pattern:"minecraft:rhombus",color:"black"}]',
+    milestones: [
+      { id: 'expedition', any: [['warden', 1], ['mission', 1]] },
+      { id: 'boss', any: [['warden', 2], ['last_act', 1], ['mission', 3]] },
+      { id: 'final', any: [['c7lost', 1], ['c7saved', 1], ['battle_arrakeen', 1]] }
+    ],
+    hinges: [
+      { id: 'matres', options: ['refused', 'treaty'], deed: [['matres_refused', 'refused'], ['matres_treaty', 'treaty']],
+        war: { refused: { aim: { atreides: 3 }, pool: {} }, treaty: { aim: { harkonnen: 3 }, pool: {} } } },
+      // the book loses it. Only the map of the war and the words change: the world of the players stays as it is
+      { id: 'rakis', options: ['lost', 'saved'], deed: [['rakis_lost', 'lost'], ['rakis_saved', 'saved']],
+        war: { lost: { aim: { harkonnen: 5 }, pool: { harkonnen: 4 } }, saved: { aim: { fremen: 5 }, pool: { fremen: 4 } } } }
     ]
   }
 ]
