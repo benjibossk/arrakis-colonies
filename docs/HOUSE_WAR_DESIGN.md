@@ -61,5 +61,19 @@ back to 40, the others lose 15, and for 10 days every House may attack the winne
   war aim change hands. Nobody can defect twice.
 - Friends of different Houses play together: each one has their own order.
 
-## Later
-Prices that follow the spice of the war, a map screen.
+## The price of spice (#161)
+Spice follows the war. The measures of the eight lands of Arrakis add up to 26; the caravans read who holds them.
+
+| State | When | Caravan pays for 4 spice | Caravan sells 4 spice for |
+| --- | --- | --- | --- |
+| cheap | no power holds more than 10 measures | 9 solari | 11 solari |
+| normal | in between | 10 solari | 12 solari |
+| dear | one power holds 13 measures or more | 11 solari | 14 solari |
+
+Over simulated wars the state is normal about half of the time, dear and cheap about a quarter each. Buying is never
+cheaper than the best selling price. The CHOAM factor keeps its fixed rate (4 spice for 8 solari). The price and its
+reason are told when a caravan comes, at the CHOAM counter, on the board and at dawn when they change.
+
+## The board of who holds what (#161)
+`/dune_war worlds`, also a button under `/dune_war`, at login and at the CHOAM counter: the eight lands of Arrakis with
+their holder and what was taken or held today, the price of spice, and the five other worlds, which cannot be taken.

@@ -139,7 +139,8 @@ ItemEvents.rightClicked('patchouli:guide_book', e => {
 function offers(f, p) {
   const r = getRep(p, f)
   const o = (bc, sid, sc, uses) => `{buy:{id:"dunemm:spice",count:${housePrice(p, f, sid, bc)}},sell:{id:"${sid}",count:${sc}},maxUses:${uses},rewardExp:0b}`
-  const list = [o(4, 'dune:solari', 10, 32), `{buy:{id:"dune:solari",count:12},sell:{id:"dunemm:spice",count:4},maxUses:32,rewardExp:0b}`]
+  const price = WAR_PRICES[warMarket(warGet(p.server)).state] // dune_war_engine.js: the price follows the war
+  const list = [o(4, 'dune:solari', price.sell, 32), `{buy:{id:"dune:solari",count:${price.buy}},sell:{id:"dunemm:spice",count:4},maxUses:32,rewardExp:0b}`]
   // up to two stacks: [id, count], [id, count]
   const deal = (a, b, sid, uses) => `{buy:{id:"${a[0]}",count:${a[1]}},${b ? `buyB:{id:"${b[0]}",count:${b[1]}},` : ''}sell:{id:"${sid}",count:1},maxUses:${uses},rewardExp:0b}`
   // Off-world imports: nothing of this grows or lies under the sand of Arrakis
@@ -205,6 +206,7 @@ function sendCaravan(p, f) {
   p.server.runCommandSilent(`execute in ${p.level.dimension} positioned ${x} ${Math.floor(p.y)} ${z} positioned over motion_blocking_no_leaves run summon minecraft:wandering_trader ~ ~ ~ ` +
     `{CustomName:'${TJ('merchant.' + f, REP[f].couleur)}',Tags:["${f}"],DespawnDelay:6000,Offers:{Recipes:[${offers(f, p)}]}}`)
   p.tell(TR('caravan.approach', TR('merchant.' + f)).color(REP[f].couleur))
+  warMarketLines(warGet(p.server)).forEach(line => p.tell(line)) // dune_war.js
 }
 
 // Caravan: roughly every 10 min for each group of players, near one of them liked by a faction (rep >= 5)

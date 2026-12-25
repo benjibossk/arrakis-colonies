@@ -1214,5 +1214,17 @@
   "dune.why.wrong_face": "обвинён не тот",
   "dune.why.face_dancer": "разоблачён лицедел",
   "dune.why.ghola_water": "вода для гхолы",
-  "dune.why.ghola_woken": "пробуждён гхола"
+  "dune.why.ghola_woken": "пробуждён гхола",
+  "dune.war.button.worlds": "[Шесть миров]",
+  "dune.war.worlds.title": "Кто чем владеет",
+  "dune.war.worlds.arrakis": "%1$s по землям (меры пряности в скобках):%2$s",
+  "dune.war.worlds.land": "  %1$s: %2$s [%3$s]%4$s",
+  "dune.war.worlds.taken": " - захвачено сегодня, прежний хозяин: %1$s",
+  "dune.war.worlds.held": " - сегодня отбито нападение: %1$s",
+  "dune.war.worlds.home": "%1$s: %2$s, родной мир, захватить нельзя%3$s",
+  "dune.war.worlds.here": " (вы здесь)",
+  "dune.war.market.dear": "Пряность дорога. Крупнейшая доля: %1$s, %2$s из %3$s мер пряности Арракиса.",
+  "dune.war.market.normal": "Цена пряности держится. Крупнейшая доля: %1$s, %2$s из %3$s мер пряности.",
+  "dune.war.market.cheap": "Пряность дёшева, земли поделены. Крупнейшая доля: %1$s, всего %2$s из %3$s мер пряности.",
+  "dune.war.market.rate": "Караваны платят %1$s соляри за 4 пряности и продают 4 пряности за %2$s."
 }

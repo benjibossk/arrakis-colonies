@@ -1214,5 +1214,17 @@
   "dune.why.wrong_face": "엉뚱한 얼굴 고발",
   "dune.why.face_dancer": "페이스 댄서 적발",
   "dune.why.ghola_water": "골라에게 물을 줌",
-  "dune.why.ghola_woken": "골라의 각성"
+  "dune.why.ghola_woken": "골라의 각성",
+  "dune.war.button.worlds": "[여섯 세계]",
+  "dune.war.worlds.title": "누가 무엇을 쥐고 있는가",
+  "dune.war.worlds.arrakis": "%1$s, 영지별 (대괄호 안은 스파이스 산출량):%2$s",
+  "dune.war.worlds.land": "  %1$s: %2$s [%3$s]%4$s",
+  "dune.war.worlds.taken": " - 오늘 빼앗음 (이전 주인: %1$s)",
+  "dune.war.worlds.held": " - 오늘 방어함 (공격자: %1$s)",
+  "dune.war.worlds.home": "%1$s: %2$s, 본거지, 함락되지 않음%3$s",
+  "dune.war.worlds.here": " (현재 위치)",
+  "dune.war.market.dear": "스파이스가 비쌉니다. 최대 지분: %1$s, 아라키스 스파이스 %3$s 중 %2$s.",
+  "dune.war.market.normal": "스파이스 시세가 안정적입니다. 최대 지분: %1$s, 스파이스 %3$s 중 %2$s.",
+  "dune.war.market.cheap": "스파이스가 쌉니다. 영지가 쪼개졌습니다. 최대 지분: %1$s, 스파이스 %3$s 중 겨우 %2$s.",
+  "dune.war.market.rate": "대상은 스파이스 4개를 %1$s솔라리에 사고, 4개를 %2$s솔라리에 팝니다."
 }

@@ -1214,5 +1214,17 @@
   "dune.why.wrong_face": "falsches Gesicht beschuldigt",
   "dune.why.face_dancer": "Gestaltwandler enttarnt",
   "dune.why.ghola_water": "Wasser an einen Ghola gegeben",
-  "dune.why.ghola_woken": "ein Ghola erweckt"
+  "dune.why.ghola_woken": "ein Ghola erweckt",
+  "dune.war.button.worlds": "[Die sechs Welten]",
+  "dune.war.worlds.title": "Wer was hält",
+  "dune.war.worlds.arrakis": "%1$s, Gebiet für Gebiet (Gewürzmaß in Klammern):%2$s",
+  "dune.war.worlds.land": "  %1$s: %2$s [%3$s]%4$s",
+  "dune.war.worlds.taken": " - heute erobert von: %1$s",
+  "dune.war.worlds.held": " - heute gehalten gegen: %1$s",
+  "dune.war.worlds.home": "%1$s: %2$s, Heimatwelt, uneinnehmbar%3$s",
+  "dune.war.worlds.here": " (du bist hier)",
+  "dune.war.market.dear": "Gewürz ist teuer. Größter Anteil: %1$s mit %2$s von %3$s Gewürzmaßen auf Arrakis.",
+  "dune.war.market.normal": "Der Gewürzpreis ist stabil. Größter Anteil: %1$s mit %2$s von %3$s Gewürzmaßen.",
+  "dune.war.market.cheap": "Gewürz ist billig, die Gebiete sind zersplittert. Größter Anteil: %1$s mit nur %2$s von %3$s Gewürzmaßen.",
+  "dune.war.market.rate": "Karawanen zahlen %1$s Solari für 4 Gewürz und verkaufen 4 Gewürz für %2$s."
 }

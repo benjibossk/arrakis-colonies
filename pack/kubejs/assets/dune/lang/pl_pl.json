@@ -1214,5 +1214,17 @@
   "dune.why.wrong_face": "oskarżona zła twarz",
   "dune.why.face_dancer": "zdemaskowany Tancerz Oblicza",
   "dune.why.ghola_water": "woda dla gholi",
-  "dune.why.ghola_woken": "przebudzony ghola"
+  "dune.why.ghola_woken": "przebudzony ghola",
+  "dune.war.button.worlds": "[Sześć światów]",
+  "dune.war.worlds.title": "Kto czym włada",
+  "dune.war.worlds.arrakis": "%1$s, ziemia po ziemi (miary przyprawy w nawiasach):%2$s",
+  "dune.war.worlds.land": "  %1$s: %2$s [%3$s]%4$s",
+  "dune.war.worlds.taken": " - zdobyta dziś, poprzedni pan: %1$s",
+  "dune.war.worlds.held": " - obroniona dziś, atakujący: %1$s",
+  "dune.war.worlds.home": "%1$s: %2$s, świat macierzysty, nie do zdobycia%3$s",
+  "dune.war.worlds.here": " (jesteś tutaj)",
+  "dune.war.market.dear": "Przyprawa jest droga. Największy udział: %1$s, %2$s z %3$s miar przyprawy na Arrakis.",
+  "dune.war.market.normal": "Cena przyprawy się trzyma. Największy udział: %1$s, %2$s z %3$s miar przyprawy.",
+  "dune.war.market.cheap": "Przyprawa jest tania, ziemie są podzielone. Największy udział: %1$s, tylko %2$s z %3$s miar przyprawy.",
+  "dune.war.market.rate": "Karawany płacą %1$s solari za 4 przyprawy i sprzedają 4 przyprawy za %2$s."
 }

@@ -80,7 +80,7 @@ Six Houses fight for spice and planets on their own. Every 20 minutes of play a 
 - After five orders sold to the same House, it offers you a new oath. You can change sides once, and only once.
 - When a House reaches its aim, those who served it are rewarded. The war then goes on.
 
-Type `/dune_war` to see the state of the war and today's order. The war waits when nobody is online.
+Type `/dune_war` to see the state of the war and today's order, `/dune_war worlds` to see who holds each land and world and what spice is worth: it is dear when one House holds half of it, cheap when the lands are split. The war waits when nobody is online.
 
 ## Skills
 Press `K`. Your House has its own tree. A point comes from each step of its story and from every three orders obeyed. The five schools (Bene Gesserit, Ginaz, Mentat, Planetologist, Trooper) are open to everybody.

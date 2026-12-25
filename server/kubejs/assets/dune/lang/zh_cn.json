@@ -1214,5 +1214,17 @@
   "dune.why.wrong_face": "错指了人",
   "dune.why.face_dancer": "揭穿变脸者",
   "dune.why.ghola_water": "赠水予死灵",
-  "dune.why.ghola_woken": "唤醒死灵"
+  "dune.why.ghola_woken": "唤醒死灵",
+  "dune.war.button.worlds": "[六个世界]",
+  "dune.war.worlds.title": "势力分布",
+  "dune.war.worlds.arrakis": "%1$s，逐块领地（括号内为香料份额）：%2$s",
+  "dune.war.worlds.land": "  %1$s：%2$s [%3$s]%4$s",
+  "dune.war.worlds.taken": " - 今日夺取（原主人：%1$s）",
+  "dune.war.worlds.held": " - 今日守住（进攻方：%1$s）",
+  "dune.war.worlds.home": "%1$s：%2$s，母星，不会陷落%3$s",
+  "dune.war.worlds.here": "（你在这里）",
+  "dune.war.market.dear": "香料昂贵。最大份额：%1$s，占厄拉科斯%3$s份香料中的%2$s份。",
+  "dune.war.market.normal": "香料价格平稳。最大份额：%1$s，占%3$s份香料中的%2$s份。",
+  "dune.war.market.cheap": "香料便宜，领地四分五裂。最大份额：%1$s，仅占%3$s份香料中的%2$s份。",
+  "dune.war.market.rate": "商队以%1$s索拉里收购4份香料，以%2$s索拉里出售4份香料。"
 }

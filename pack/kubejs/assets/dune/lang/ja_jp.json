@@ -1214,5 +1214,17 @@
   "dune.why.wrong_face": "人違いの告発",
   "dune.why.face_dancer": "フェイスダンサーの正体を暴く",
   "dune.why.ghola_water": "ゴウラに水を与える",
-  "dune.why.ghola_woken": "ゴウラの覚醒"
+  "dune.why.ghola_woken": "ゴウラの覚醒",
+  "dune.war.button.worlds": "[六つの世界]",
+  "dune.war.worlds.title": "勢力図",
+  "dune.war.worlds.arrakis": "%1$s、領地ごと（括弧内はスパイスの量）：%2$s",
+  "dune.war.worlds.land": "  %1$s：%2$s [%3$s]%4$s",
+  "dune.war.worlds.taken": " - 本日奪取（旧支配者：%1$s）",
+  "dune.war.worlds.held": " - 本日防衛（攻撃側：%1$s）",
+  "dune.war.worlds.home": "%1$s：%2$s（本拠地、陥落しない）%3$s",
+  "dune.war.worlds.here": "（現在地）",
+  "dune.war.market.dear": "スパイス高騰。最大勢力：%1$s（アラキスのスパイス%3$sのうち%2$s）",
+  "dune.war.market.normal": "スパイス価格は安定。最大勢力：%1$s（スパイス%3$sのうち%2$s）",
+  "dune.war.market.cheap": "スパイス下落、領地は分裂状態。最大勢力でも%1$s（スパイス%3$sのうち%2$sのみ）",
+  "dune.war.market.rate": "隊商はスパイス4個を%1$sソラリで買い、4個を%2$sソラリで売る。"
 }

@@ -1214,5 +1214,17 @@
   "dune.why.wrong_face": "rosto errado acusado",
   "dune.why.face_dancer": "Dançarino Facial desmascarado",
   "dune.why.ghola_water": "água dada a um ghola",
-  "dune.why.ghola_woken": "um ghola desperto"
+  "dune.why.ghola_woken": "um ghola desperto",
+  "dune.war.button.worlds": "[Os seis mundos]",
+  "dune.war.worlds.title": "Quem domina o quê",
+  "dune.war.worlds.arrakis": "%1$s, terra por terra (medidas de especiaria entre colchetes):%2$s",
+  "dune.war.worlds.land": "  %1$s: %2$s [%3$s]%4$s",
+  "dune.war.worlds.taken": " - tomada hoje de: %1$s",
+  "dune.war.worlds.held": " - defendida hoje contra: %1$s",
+  "dune.war.worlds.home": "%1$s: %2$s, mundo natal, não pode cair%3$s",
+  "dune.war.worlds.here": " (você está aqui)",
+  "dune.war.market.dear": "A especiaria está cara. Maior parte: %1$s, com %2$s das %3$s medidas de especiaria de Arrakis.",
+  "dune.war.market.normal": "A especiaria mantém o preço. Maior parte: %1$s, com %2$s das %3$s medidas de especiaria.",
+  "dune.war.market.cheap": "A especiaria está barata, as terras estão divididas. Maior parte: %1$s, com apenas %2$s das %3$s medidas de especiaria.",
+  "dune.war.market.rate": "As caravanas pagam %1$s solari por 4 de especiaria e vendem 4 de especiaria por %2$s."
 }

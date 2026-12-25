@@ -1214,5 +1214,17 @@
   "dune.why.wrong_face": "volto sbagliato accusato",
   "dune.why.face_dancer": "Danzatore del Volto smascherato",
   "dune.why.ghola_water": "acqua donata a un ghola",
-  "dune.why.ghola_woken": "un ghola risvegliato"
+  "dune.why.ghola_woken": "un ghola risvegliato",
+  "dune.war.button.worlds": "[I sei mondi]",
+  "dune.war.worlds.title": "Chi tiene cosa",
+  "dune.war.worlds.arrakis": "%1$s, terra per terra (misure di spezia tra parentesi):%2$s",
+  "dune.war.worlds.land": "  %1$s: %2$s [%3$s]%4$s",
+  "dune.war.worlds.taken": " - strappata oggi a: %1$s",
+  "dune.war.worlds.held": " - difesa oggi contro: %1$s",
+  "dune.war.worlds.home": "%1$s: %2$s, mondo natale, inespugnabile%3$s",
+  "dune.war.worlds.here": " (sei qui)",
+  "dune.war.market.dear": "La spezia è cara. Quota maggiore: %1$s, con %2$s delle %3$s misure di spezia di Arrakis.",
+  "dune.war.market.normal": "La spezia tiene il prezzo. Quota maggiore: %1$s, con %2$s delle %3$s misure di spezia.",
+  "dune.war.market.cheap": "La spezia è a buon mercato, le terre sono divise. Quota maggiore: %1$s, con solo %2$s delle %3$s misure di spezia.",
+  "dune.war.market.rate": "Le carovane pagano %1$s solari per 4 spezie e vendono 4 spezie per %2$s."
 }

@@ -1214,5 +1214,17 @@
   "dune.why.wrong_face": "mauvais visage accusé",
   "dune.why.face_dancer": "Danseur-Visage démasqué",
   "dune.why.ghola_water": "eau offerte à un ghola",
-  "dune.why.ghola_woken": "un ghola éveillé"
+  "dune.why.ghola_woken": "un ghola éveillé",
+  "dune.war.button.worlds": "[Les six mondes]",
+  "dune.war.worlds.title": "Qui tient quoi",
+  "dune.war.worlds.arrakis": "%1$s, terre par terre (mesures d'épice entre crochets) :%2$s",
+  "dune.war.worlds.land": "  %1$s : %2$s [%3$s]%4$s",
+  "dune.war.worlds.taken": " - prise aujourd'hui à : %1$s",
+  "dune.war.worlds.held": " - défendue aujourd'hui contre : %1$s",
+  "dune.war.worlds.home": "%1$s : %2$s, monde d'origine, imprenable%3$s",
+  "dune.war.worlds.here": " (vous êtes ici)",
+  "dune.war.market.dear": "L'épice est chère. Plus grosse part : %1$s, avec %2$s des %3$s mesures d'épice d'Arrakis.",
+  "dune.war.market.normal": "L'épice garde son prix. Plus grosse part : %1$s, avec %2$s des %3$s mesures d'épice.",
+  "dune.war.market.cheap": "L'épice est bon marché, les terres sont divisées. Plus grosse part : %1$s, avec seulement %2$s des %3$s mesures d'épice.",
+  "dune.war.market.rate": "Les caravanes paient %1$s solaris pour 4 épices et vendent 4 épices %2$s solaris."
 }

@@ -1214,5 +1214,17 @@
   "dune.why.wrong_face": "wrong face accused",
   "dune.why.face_dancer": "face dancer unmasked",
   "dune.why.ghola_water": "water given to a ghola",
-  "dune.why.ghola_woken": "a ghola woken"
+  "dune.why.ghola_woken": "a ghola woken",
+  "dune.war.button.worlds": "[The six worlds]",
+  "dune.war.worlds.title": "Who holds what",
+  "dune.war.worlds.arrakis": "%1$s, land by land (spice measures in brackets):%2$s",
+  "dune.war.worlds.land": "  %1$s: %2$s [%3$s]%4$s",
+  "dune.war.worlds.taken": " - taken today from: %1$s",
+  "dune.war.worlds.held": " - held today against: %1$s",
+  "dune.war.worlds.home": "%1$s: %2$s, home world, cannot fall%3$s",
+  "dune.war.worlds.here": " (you are here)",
+  "dune.war.market.dear": "Spice is dear. Largest share: %1$s with %2$s of the %3$s spice measures of Arrakis.",
+  "dune.war.market.normal": "Spice holds its price. Largest share: %1$s with %2$s of the %3$s spice measures.",
+  "dune.war.market.cheap": "Spice is cheap, the lands are split. Largest share: %1$s with only %2$s of the %3$s spice measures.",
+  "dune.war.market.rate": "Caravans pay %1$s solari for 4 spice and sell 4 spice for %2$s."
 }

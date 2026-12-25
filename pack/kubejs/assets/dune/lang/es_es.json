@@ -1214,5 +1214,17 @@
   "dune.why.wrong_face": "rostro equivocado acusado",
   "dune.why.face_dancer": "Danzarín Rostro desenmascarado",
   "dune.why.ghola_water": "agua dada a un ghola",
-  "dune.why.ghola_woken": "un ghola despertado"
+  "dune.why.ghola_woken": "un ghola despertado",
+  "dune.war.button.worlds": "[Los seis mundos]",
+  "dune.war.worlds.title": "Quién controla qué",
+  "dune.war.worlds.arrakis": "%1$s, territorio por territorio (medidas de especia entre corchetes):%2$s",
+  "dune.war.worlds.land": "  %1$s: %2$s [%3$s]%4$s",
+  "dune.war.worlds.taken": " - arrebatado hoy a: %1$s",
+  "dune.war.worlds.held": " - resistió hoy contra: %1$s",
+  "dune.war.worlds.home": "%1$s: %2$s, mundo natal, no puede caer%3$s",
+  "dune.war.worlds.here": " (estás aquí)",
+  "dune.war.market.dear": "La especia está cara. Mayor parte: %1$s, con %2$s de las %3$s medidas de especia de Arrakis.",
+  "dune.war.market.normal": "La especia mantiene su precio. Mayor parte: %1$s, con %2$s de las %3$s medidas de especia.",
+  "dune.war.market.cheap": "La especia está barata, las tierras están divididas. Mayor parte: %1$s, con solo %2$s de las %3$s medidas de especia.",
+  "dune.war.market.rate": "Las caravanas pagan %1$s solaris por 4 de especia y venden 4 de especia por %2$s."
 }
