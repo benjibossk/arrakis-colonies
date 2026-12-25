@@ -45,6 +45,11 @@ Find the triangular arena on Giedi Prime and walk to the middle of the sand. Fig
 ## Sardaukar in Harkonnen livery
 About one Harkonnen soldier in twelve (raids, camps, patrols) is the Emperor's own: red colours, but hits far harder and lasts longer. The first blow tells you. He leaves a Sardaukar Disc. Hand it (right-click with the disc) to the CHOAM factor of Kaitain: 30 solari each, at most three a day, and standing with your own House if you are not sworn to Corrino or Harkonnen.
 
+## Ritual duels
+**Champions.** The Fremen naib, the Atreides and Harkonnen officers and the Sardaukar bashar each keep a champion. Sneak and right-click them with a blade in hand: stake 15 solari, win 30 and +1 standing with their House. Blades only, shield off, one bout per game day. Dying or leaving the ring loses the stake; a disconnection returns it.
+
+**Between players.** Sneak and right-click the other player with a blade, pick a stake (0, 10 or 30 solari), they click Accept or Refuse (one minute). Blades only, both shields off. The first to fall to three hearts, leave the ring, die or disconnect loses the pot. After a server restart, or five minutes without a result, both stakes come back.
+
 ## The Emperor's tribute
 The team owes spice at a fixed interval (5 days of play by default). If it is not paid, Sardaukar come for one of you. They leave once they have killed, or after 10 minutes.
 

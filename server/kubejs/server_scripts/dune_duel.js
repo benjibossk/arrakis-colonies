@@ -15,7 +15,12 @@ const DUELS = {
   // where it shows that he was given less than the crowd was told
   pit1: { name: 'dune.duel.pit_slave', color: 'green', look: 'atreides/knight', blade: 'dune:lame_atreides', hp: 20, hit: 3, armor: 2, bare: true, count: 2 },
   pit2: { name: 'dune.duel.pit_slave', color: 'green', look: 'atreides/knight', blade: 'dune:lame_atreides', hp: 26, hit: 4, armor: 4, bare: true, count: 3 },
-  drugged: { name: 'dune.duel.drugged', color: 'red', look: 'atreides/knight', blade: 'dune:lame_atreides', hp: 70, hit: 7, armor: 8, bare: true, drugged: true }
+  drugged: { name: 'dune.duel.drugged', color: 'red', look: 'atreides/knight', blade: 'dune:lame_atreides', hp: 70, hit: 7, armor: 8, bare: true, drugged: true },
+  // the champions anyone may challenge for a stake (dune_challenge.js)
+  champ_fremen: { name: 'dune.duel.champ_fremen', color: 'gold', look: 'fremen/knight', blade: 'dune:lame_crys', hp: 44, hit: 5, armor: 4, bare: true },
+  champ_atreides: { name: 'dune.duel.champ_atreides', color: 'green', look: 'atreides/knight', blade: 'dune:lame_atreides', hp: 44, hit: 5, armor: 8, bare: true },
+  champ_harkonnen: { name: 'dune.duel.champ_harkonnen', color: 'red', look: 'harkonnen/knight', blade: 'dune:lame_harkonnen', hp: 52, hit: 6, armor: 8, bare: true },
+  champ_corrino: { name: 'dune.duel.champ_corrino', color: 'yellow', look: 'corrino/guardsardaukar', blade: 'dune:lame_sardaukar', hp: 64, hit: 7, armor: 10, bare: true }
 }
 const duels = {}               // uuid of the player -> { key, foes: [uuid], ents: [entity], name, dim, x, y, z, last, won }
 
@@ -52,7 +57,7 @@ function duelSpot(level, x, y, z, far, near) {
 // at { x, y, z }: the middle of the ring, when it is not where the player stands
 function duelStart(s, p, key, won, at) {
   const k = DUELS[key], level = p.level, dim = String(level.dimension)
-  if (duelOf(p)) return false
+  if (duelOf(p) || boutOf(p)) return false
   const refuse = why => { p.tell(TR('duel.' + why).color('red')); return false }
   if (k.bare && BOUCLIER.isOn(p)) return refuse('shield_off')
   if (p.isPassenger()) return refuse('on_foot')
@@ -100,6 +105,7 @@ function duelEnd(s, id, why) {
   if (why != 'won') d.ents.forEach(en => { if (en.isAlive()) en.discard() })
   const p = s.players.find(q => String(q.uuid) == id)
   if (!p) return
+  if (d.end) d.end(p, why)
   musicTell(p)
   if (why == 'won') {
     soundAt(p.level, p.x, p.y, p.z, 'minecraft:ui.toast.challenge_complete', 'player', 0.8, 0.8)
