@@ -238,7 +238,7 @@ function deepReject(server, site) {
 }
 
 // The rock spires, fins and arches of the deep desert. They are decoration: deepSeek cannot see them before the chunks
-// exist, and they are too common to refuse a harvest site for one of them. Lifted with the site, back with its burial.
+// exist, and they are too common to refuse a site for one of them. Lifted with the site, back with its burial.
 function deepRock(id) { return id === 'minecraft:packed_mud' || id === 'minecraft:dripstone_block' || id.endsWith('terracotta') }
 
 // Dead bushes do not count: the height taken is that of the blocks that stop a player
@@ -247,12 +247,12 @@ function deepNatural(id) { return DEEP_NATURAL.includes(id) || id.endsWith('_ter
 function deepPlace(server, lvl, site) {
   if (!deepLoaded(server, lvl, site)) return true
   let b = deepBox(site), k = DEEP_KINDS[site.k], inner = [], lo = 9999, hi = -9999
-  let harvest = site.k.indexOf('harvester_') == 0, rocks = 0, top = -9999
+  let rocks = 0, top = -9999
   if (deepOwned(lvl, site) || deepNear(server, site, 100)) return deepReject(server, site)
   for (let x = site.x; x < site.x + b.w; x++) for (let z = site.z; z < site.z + b.l; z++) {
     let y = Number(lvl.getHeight($Hauteur.MOTION_BLOCKING, x, z)) - 1
     let id = String(lvl.getBlock(x, y, z).id)
-    if (harvest && deepRock(id)) {        // a quarter of rock is no longer open sand
+    if (deepRock(id)) {        // a quarter of rock is no longer open sand
       top = Math.max(top, y)
       if (++rocks > b.w * b.l / 4) return deepReject(server, site)
       continue
@@ -296,8 +296,8 @@ function deepShape(server, lvl, site) {
     for (let x = Math.max(site.x, cx * 16); x <= Math.min(site.x + b.w - 1, cx * 16 + 15); x++) {
       for (let z = Math.max(site.z, cz * 16); z <= Math.min(site.z + b.l - 1, cz * 16 + 15); z++) {
         let h = Number(lvl.getHeight($Hauteur.MOTION_BLOCKING, x, z)) - 1, t = deepSlope(site, b, x, z)
-        // the rock around a harvester stays; only what stands under the machine is taken away
-        if (t > 0 && site.k.indexOf('harvester_') == 0 && deepRock(String(lvl.getBlock(x, h, z).id))) continue
+        // the rock around the wreck stays; only what stands under it is taken away
+        if (t > 0 && deepRock(String(lvl.getBlock(x, h, z).id))) continue
         let v = Math.round(site.g * (1 - t) + h * t)
         for (let y = h + 1; y <= v; y++) lvl.setBlock(new $Pos(x, y, z), sand, 18)
         if (v >= h) continue
