@@ -87,6 +87,7 @@ function schoolForecast(s, p) {
   p.tell(TR('war.mentat.title').color('dark_red'))
   if (battles.length == 0) p.tell(TR('war.mentat.none').color('gray'))
   battles.forEach(n => p.tell(TR('war.mentat.attack', warHouse(n[1]), TR('war.land.' + n[2]), warHouse(n[3])).color('gray')))
+  leadMentat(p, st)
   warTurn(next, warSeeded(st.seed))
   p.tell(TR('school.price_tomorrow').color('dark_red'))
   warMarketLines(next).forEach(line => p.tell(line))

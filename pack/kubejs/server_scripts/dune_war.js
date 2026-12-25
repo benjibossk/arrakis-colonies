@@ -32,6 +32,7 @@ function warNews(s, st) {
 function warDawn(s) {
   const st = warGet(s), was = warMarket(st).state
   frontInputs(s, st) // dune_front.js
+  leadInputs(s, st) // dune_leaders.js
   const front = st.front ? st.front.id : ''
   const winner = warTurn(st, warSeeded(st.seed))
   st.seed = warNewSeed()
@@ -39,6 +40,7 @@ function warDawn(s) {
   if (winner) warTriumph(st, winner)
   warPut(s, st)
   warNews(s, st)
+  leadDawn(s, st)
   if (warMarket(st).state != was) warMarketLines(st).forEach(line => s.tell(line))
   if (winner) warCrown(s, st, winner)
   frontDawn(s, st, front)
@@ -104,6 +106,7 @@ function warDone(s, p, st, h) {
   d.putString('war_state', 'done')
   if (d.getInt('war_first_' + h) == 0) d.putInt('war_first_' + h, Math.max(1, st.day))
   warObey(st, h, st.orders[h], warSworn(s, h))
+  if (st.orders[h].kind == 'strike' || st.orders[h].kind == 'burn') leadNote(st, 'strike', st.orders[h].foe, h)
   warPut(s, st)
   p.give(Item.of('dune:solari', WAR_PAY))
   if (st.orders[h].kind == 'burn') p.give(Item.of('dune:solari', WAR_BURN_PAY - WAR_PAY)) // the fares
@@ -162,6 +165,7 @@ function warSell(s, p, to) {
   d.putString('war_state', 'sold')
   d.putInt('war_leaks_' + to, d.getInt('war_leaks_' + to) + 1)
   warLeak(st, h, to, warSworn(s, h))
+  leadNote(st, 'leak', to, h)
   warPut(s, st)
   p.give(Item.of('dune:solari', WAR_PAY))
   addRep(p, 5, 'war_leak', to)
@@ -179,10 +183,11 @@ ItemEvents.rightClicked('dune:sapho', e => {
   if (!getFaction(p)) { p.tell(TR('war.houseless').color('gray')); return }
   if (!p.isCreative()) { e.item.count--; p.give(Item.of('minecraft:glass_bottle')) }
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.generic.drink', 'players', 1, 0.9)
-  const battles = warForecast(warGet(s))
+  const st = warGet(s), battles = warForecast(st)
   p.tell(TR('war.mentat.title').color('dark_red'))
   if (battles.length == 0) p.tell(TR('war.mentat.none').color('gray'))
   battles.forEach(n => p.tell(TR('war.mentat.attack', warHouse(n[1]), TR('war.land.' + n[2]), warHouse(n[3])).color('gray')))
+  leadMentat(p, st) // what the leaders prepare
   p.tell(TR('war.mentat.caveat').color('dark_gray'))
 })
 
@@ -224,7 +229,7 @@ function warShow(s, p) {
   if (st.ruler) p.tell(TR('war.line.ruler', warHouse(st.ruler)).color('gold'))
   if (mine) { warShowOrder(s, p, st); defectOffers(s, p) }
   else p.tell(TR('war.houseless').color('gray'))
-  dvTellraw(s, p, [warBoardButton()])
+  dvTellraw(s, p, [warBoardButton(), ' ', dvButton('lead.button.list', 'gold', '/dune_leaders')])
 }
 
 PlayerEvents.loggedIn(e => {

@@ -81,20 +81,23 @@ const warYield = (st, l) => WAR_LANDS[l].spice * (1 - st.aim.fremen / 250)
 const warFoes = (st, h) => {
   const foes = WAR_HOUSES[h].foes.slice()
   if (st.anger > 0 && st.ruler != h && st.ruler != 'bene_gesserit' && foes.indexOf(st.ruler) < 0) foes.push(st.ruler)
-  return foes
+  // a truce between two leaders (dune_leaders_engine.js)
+  return typeof leadTruce == 'function' ? foes.filter(k => !leadTruce(st, h, k)) : foes
 }
 
 // Best land to take: rich, badly kept, held by a House close to its aim. null = stay home
 function warTarget(st, h, rnd) {
-  const foes = warFoes(st, h)
+  const foes = warFoes(st, h), led = typeof leadOdds == 'function'
+  const need = led ? leadOdds(st, h) : 1.05
   const best = { land: null, score: 0 }
   Object.keys(WAR_LANDS).forEach(l => {
     if (foes.indexOf(st.own[l]) < 0) return
     // the land of an open operation waits for the players (dune_front_engine.js)
     if (st.front && (st.front.state == 'open' || st.front.state == 'battle') && st.front.land == l) return
     let odds = st.pool[h] / (st.men[l] * WAR_LANDS[l].wall + 1)
-    if (odds < 1.05) return
+    if (odds < need) return
     let score = Math.min(odds, 2) * (2 + warYield(st, l) + st.aim[st.own[l]] / 20) * (0.7 + 0.6 * rnd())
+    if (led) score *= leadTaste(st, h, l)
     if (score > best.score) { best.score = score; best.land = l }
   })
   return best.land
@@ -102,7 +105,8 @@ function warTarget(st, h, rnd) {
 
 function warBattle(st, h, l, rnd) {
   const from = st.own[l], sent = st.pool[h] * 0.8
-  const a = sent * (0.75 + 0.5 * rnd()), d = st.men[l] * WAR_LANDS[l].wall * (0.75 + 0.5 * rnd())
+  const edge = typeof leadEdge == 'function' ? leadEdge(st, h, l) : 1
+  const a = sent * edge * (0.75 + 0.5 * rnd()), d = st.men[l] * WAR_LANDS[l].wall * (0.75 + 0.5 * rnd())
   st.pool[h] -= sent
   st.fought = true
   if (a > d) {
@@ -133,6 +137,7 @@ function warTurn(st, rnd) {
   st.news = []
   st.fought = false
   if (st.anger > 0) st.anger--
+  if (typeof leadBegin == 'function') leadBegin(st, rnd) // the plans announced the day before
   WAR_KEYS.forEach(h => {
     let spice = warLandsOf(st, h).reduce((s, l) => s + warYield(st, l), 0)
     st.pool[h] = Math.min(WAR_CAP, st.pool[h] + WAR_HOUSES[h].levy + spice * 0.15)
@@ -141,7 +146,7 @@ function warTurn(st, rnd) {
   const order = WAR_KEYS.filter(h => h != 'bene_gesserit').sort(() => rnd() - 0.5)
   const done = { moves: 0 }
   order.forEach(h => {
-    if (done.moves >= 2 || rnd() > WAR_HOUSES[h].nerve) return
+    if (done.moves >= 2 || rnd() > WAR_HOUSES[h].nerve * (typeof leadNerve == 'function' ? leadNerve(st, h) : 1)) return
     let l = warTarget(st, h, rnd)
     if (l) { warBattle(st, h, l, rnd); done.moves++; return }
     // nothing to win: strengthen the weakest land
@@ -151,6 +156,7 @@ function warTurn(st, rnd) {
   warSisters(st, rnd)
   WAR_KEYS.forEach(h => warAim(st, h, warDaily(st, h)))
   if (typeof frontOpen == 'function') frontOpen(st, rnd)
+  if (typeof leadEnd == 'function') leadEnd(st, rnd)
   return warWinner(st)
 }
 
@@ -175,6 +181,7 @@ function warTriumph(st, h) {
   st.ruler = h
   st.anger = WAR_ANGER
   WAR_KEYS.forEach(k => { if (k == h) st.aim[k] = WAR_AFTER; else warAim(st, k, -WAR_SHAKEN) })
+  if (typeof leadTriumph == 'function') leadTriumph(st, h)
 }
 
 // Which House raids a colony of House m tonight: its foes, the strongest more often
@@ -201,10 +208,12 @@ const WAR_SUPPLY = {
 }
 function warOrder(st, h, rnd) {
   const roll = rnd()
+  // orders never ask to strike a House under truce
+  const foes = typeof leadTruce == 'function' ? WAR_HOUSES[h].foes.filter(k => !leadTruce(st, h, k)) : WAR_HOUSES[h].foes
   if (h == 'bene_gesserit' && roll < 0.5) return { kind: 'sister', foe: warPick(WAR_KEYS.filter(k => k != h), rnd), n: WAR_BRIBE, item: 'dune:solari' }
   // part of the strikes against Harkonnen go for the Baron's hidden store on Giedi Prime instead
-  if (roll >= 0.35 && roll < 0.5 && WAR_HOUSES[h].foes.indexOf('harkonnen') >= 0) return { kind: 'burn', foe: 'harkonnen', n: 1, item: '' }
-  if (h != 'bene_gesserit' && roll < 0.5) return { kind: 'strike', foe: warPick(WAR_HOUSES[h].foes, rnd), n: WAR_KILLS, item: '' }
+  if (roll >= 0.35 && roll < 0.5 && foes.indexOf('harkonnen') >= 0) return { kind: 'burn', foe: 'harkonnen', n: 1, item: '' }
+  if (h != 'bene_gesserit' && roll < 0.5) return { kind: 'strike', foe: warPick(foes, rnd), n: WAR_KILLS, item: '' }
   if (roll < 0.75) return { kind: 'spice', foe: '', n: WAR_SPICE, item: 'dunemm:spice' }
   return { kind: 'supply', foe: '', n: WAR_SUPPLY[h][1], item: WAR_SUPPLY[h][0] }
 }

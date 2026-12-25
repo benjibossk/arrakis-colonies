@@ -73,6 +73,7 @@ function kanlyStrike(p, k, enemy, points) {
   d.putBoolean('kanly_paid', true)
   const war = warGet(p.server)
   warAim(war, enemy, -KANLY.aim)
+  leadNote(war, 'kanly', enemy, getFaction(p))
   warPut(p.server, war)
   p.give(Item.of('dune:solari', KANLY.price))
   addRep(p, KANLY.rep, 'kanly', getFaction(p))
