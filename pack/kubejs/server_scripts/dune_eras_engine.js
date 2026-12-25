@@ -2,8 +2,8 @@
 // docs/LIVING_STORY.md, section 6. The game side is in dune_eras.js. An era and a chapter are data:
 // a later one is added to ERAS or CHAPTERS with its texts, no rule changes.
 
-// Seconds a council stays open, counted only while somebody is on the server
-const ERA_VOTE_SEC = 600
+// Real hours a council waits for the absent when no majority of the active players settles it before
+const ERA_VOTE_HOURS = { next: 24, cycle: 72 }
 const ERA_HISTORY = 24, ERA_LINES = 5
 
 // milestones: done when any of its [fact, need] is reached, counted since the era began.
@@ -122,9 +122,9 @@ function eraQuestions(st, facts) {
   list.push({ id: 'go', options: eraGoOptions(st) })
   return list
 }
-function eraOpen(st, facts) {
+function eraOpen(st, facts, now) {
   if (st.vote || !eraReady(st, facts)) return false
-  st.vote = { questions: eraQuestions(st, facts), votes: {}, sec: 0 }
+  st.vote = { questions: eraQuestions(st, facts), votes: {}, at: now }
   return true
 }
 // Anybody may answer while the council is open, a newcomer too
@@ -137,19 +137,35 @@ function eraVote(st, who, question, choice) {
   return true
 }
 const eraAnswered = (vote, who) => !!vote.votes[who] && vote.questions.filter(q => !vote.votes[who][q.id]).length == 0
-// present: those on the server. Nobody waits for the absent.
-function eraDue(st, present, dt) {
-  if (!st.vote || !present.length) return false
-  st.vote.sec += dt
-  return st.vote.sec >= ERA_VOTE_SEC || present.filter(who => !eraAnswered(st.vote, who)).length == 0
-}
-function eraCount(vote, present, question) {
+function eraCount(vote, question) {
   const count = {}
-  present.forEach(who => {
-    let choice = vote.votes[who] && vote.votes[who][question]
+  Object.keys(vote.votes).forEach(who => {
+    let choice = vote.votes[who][question]
     if (choice) count[choice] = (count[choice] || 0) + 1
   })
   return count
+}
+// What more than half of the votes cast ask for; without it the group does not move
+function eraGoes(vote) {
+  const count = eraCount(vote, 'go'), cast = Object.keys(count).reduce((sum, o) => sum + count[o], 0)
+  return Object.keys(count).filter(o => count[o] * 2 > cast)[0] || 'no'
+}
+// Milliseconds the council may wait for the absent: longer when a new cycle is at stake
+function eraLimit(vote) {
+  const go = vote.questions.filter(q => q.id == 'go')[0]
+  const cycle = go.options.indexOf('yes') < 0 || (eraCount(vote, 'go').cycle > 0 && eraGoes(vote) != 'yes')
+  return (cycle ? ERA_VOTE_HOURS.cycle : ERA_VOTE_HOURS.next) * 3600000
+}
+const eraLeft = (vote, now) => Math.max(0, vote.at + eraLimit(vote) - now)
+// active: those seen in the last seven real days. More than half of them for the same choice settle at once
+// (alone on a server: one of one), as soon as they have answered everything. Otherwise the time decides.
+function eraDue(st, active, now) {
+  const vote = st.vote
+  if (!vote) return false
+  if (eraLeft(vote, now) == 0) return true
+  const voters = Object.keys(vote.votes), all = voters.concat(active.filter(who => voters.indexOf(who) < 0))
+  return ['yes', 'no', 'cycle'].some(o =>
+    voters.filter(who => vote.votes[who].go == o && eraAnswered(vote, who)).length * 2 > all.length)
 }
 // Most votes; on a tie, the first of `order`
 function eraWinner(count, order) {
@@ -160,24 +176,23 @@ function eraWinner(count, order) {
 
 // Closes the council. Returns 'none' (no council), 'lapsed' (nobody voted), 'stay', 'next' or 'cycle'.
 // more: what the page of the chronicle keeps of the game (day, ruler, names, lines)
-function eraClose(st, facts, present, more) {
+function eraClose(st, facts, more) {
   const vote = st.vote
   if (!vote) return 'none'
   st.vote = null
-  if (!present.filter(who => !!vote.votes[who]).length) return 'lapsed'
+  if (!Object.keys(vote.votes).length) return 'lapsed'
   const asked = {}
   vote.questions.forEach(q => { asked[q.id] = q })
-  // on a tie the group does not move
-  const go = eraWinner(eraCount(vote, present, 'go'), ['no'].concat(asked.go.options.filter(o => o != 'no')))
+  const go = eraGoes(vote)
   if (go == 'no') return 'stay'
   const hinges = {}
   eraOf(st).hinges.forEach(h => {
     let deed = eraDeedOf(st, h, facts)
-    hinges[h.id] = deed ? deed[1] : eraWinner(eraCount(vote, present, h.id), h.options)
+    hinges[h.id] = deed ? deed[1] : eraWinner(eraCount(vote, h.id), h.options)
   })
   let legacy = ''
   if (asked.legacy) {
-    legacy = eraWinner(eraCount(vote, present, 'legacy'), asked.legacy.options)
+    legacy = eraWinner(eraCount(vote, 'legacy'), asked.legacy.options)
     if (!eraHas(st, legacy)) st.legacy.push(legacy)
   }
   st.past.push(Object.assign({ cycle: st.cycle, era: st.era, hinges: hinges, legacy: legacy }, more || {}))

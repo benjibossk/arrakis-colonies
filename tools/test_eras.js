@@ -4,14 +4,16 @@ const fs = require('fs'), vm = require('vm'), path = require('path'), assert = r
 const root = path.join(__dirname, '..', 'server', 'kubejs')
 const src = name => fs.readFileSync(path.join(root, 'server_scripts', name), 'utf8')
 const ctx = vm.createContext({ Math, Object, JSON })
-vm.runInContext(['dune_eras_engine.js', 'dune_ops_engine.js', 'dune_story_c1.js'].map(src).join('\n') +
-  '\n;Object.assign(this, { ERAS, CHAPTERS, LEGACIES, OPS, ERA_VOTE_SEC, erasNew, erasState, eraOf, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway, eraLegacies, opsEstimate, eraOwed, eraKeep })', ctx)
-const { ERAS, CHAPTERS, LEGACIES, OPS, ERA_VOTE_SEC, erasNew, erasState, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway, eraOwed, eraKeep } = ctx
+vm.runInContext(['dune_war_engine.js', 'dune_front_engine.js', 'dune_eras_engine.js', 'dune_ops_engine.js', 'dune_story_c1.js'].map(src).join('\n') +
+  '\n;Object.assign(this, { ERAS, CHAPTERS, LEGACIES, OPS, ERA_VOTE_HOURS, erasNew, erasState, eraOf, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraLeft, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway, eraLegacies, opsEstimate, eraOwed, eraKeep, frontRecent })', ctx)
+const { ERAS, CHAPTERS, LEGACIES, OPS, ERA_VOTE_HOURS, erasNew, erasState, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraLeft, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway, eraOwed, eraKeep, frontRecent } = ctx
 
 let count = 0
 const test = (name, fn) => { fn(); count++ }
 const qs = st => st.vote.questions.map(q => q.id)
 const all = { mission: 3, warden: 2, last_act: 1, enfeil_won: 1, crown_muaddib: 1 }
+const T0 = 1e12, HOUR = 3600000
+const answer = (st, who, go) => qs(st).forEach(q => eraVote(st, who, q, q == 'go' ? go : st.vote.questions.filter(x => x.id == q)[0].options[0]))
 const same = (a, b) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b))
 
 test('an old save without eras starts at the first one and keeps what was done', () => {
@@ -24,10 +26,10 @@ test('an old save without eras starts at the first one and keeps what was done',
 
 test('nothing moves while a milestone is missing, and a passive war is not one', () => {
   const st = erasNew()
-  assert.ok(!eraOpen(st, {}))
-  assert.ok(!eraOpen(st, { mission: 3, warden: 1, crown_other: 5 }))
-  assert.ok(eraOpen(st, { mission: 3, last_act: 1 }))
-  assert.ok(!eraOpen(st, all), 'one council at a time')
+  assert.ok(!eraOpen(st, {}, T0))
+  assert.ok(!eraOpen(st, { mission: 3, warden: 1, crown_other: 5 }, T0))
+  assert.ok(eraOpen(st, { mission: 3, last_act: 1 }, T0))
+  assert.ok(!eraOpen(st, all, T0), 'one council at a time')
 })
 
 test('progress counts since the era began', () => {
@@ -39,53 +41,117 @@ test('progress counts since the era began', () => {
 
 test('a hinge settled by a deed is not asked', () => {
   const st = erasNew()
-  eraOpen(st, all)
+  eraOpen(st, all, T0)
   same(qs(st), ['spice', 'legacy', 'go'])
   const other = erasNew()
-  eraOpen(other, { mission: 3, last_act: 1 })
+  eraOpen(other, { mission: 3, last_act: 1 }, T0)
   same(qs(other), ['throne', 'spice', 'legacy', 'go'])
 })
 
-test('the council waits for those present only, and a newcomer may answer', () => {
+test('alone on the server: settled as soon as everything is answered', () => {
+  for (const go of ['yes', 'no']) {
+    const st = erasNew()
+    eraOpen(st, all, T0)
+    eraVote(st, 'a', 'go', go)
+    assert.ok(!eraDue(st, ['a'], T0 + 1), 'the other questions are still open')
+    answer(st, 'a', go)
+    assert.ok(eraDue(st, ['a'], T0 + 1))
+    assert.strictEqual(eraClose(st, all), go == 'yes' ? 'next' : 'stay')
+  }
+})
+
+test('one player online does not decide for the group, more than half does at once', () => {
+  const st = erasNew(), active = ['a', 'b', 'c', 'd']
+  eraOpen(st, all, T0)
+  answer(st, 'a', 'yes')
+  assert.ok(!eraDue(st, active, T0 + HOUR))
+  answer(st, 'b', 'yes')
+  assert.ok(!eraDue(st, active, T0 + 2 * HOUR), 'half is not more than half')
+  answer(st, 'c', 'no')
+  assert.ok(!eraDue(st, active, T0 + 3 * HOUR))
+  answer(st, 'd', 'yes')
+  assert.ok(eraDue(st, active, T0 + 4 * HOUR), 'the absent one voted at the next visit')
+  assert.strictEqual(eraClose(st, all), 'next')
+  assert.ok(!eraVote(st, 'a', 'go', 'yes'), 'closed')
+})
+
+test('a wrong answer is refused', () => {
   const st = erasNew()
-  eraOpen(st, all)
-  assert.ok(!eraDue(st, [], 1e6), 'an empty server does not count')
-  assert.ok(!eraDue(st, ['a'], 1))
-  qs(st).forEach(q => eraVote(st, 'a', q, q == 'spice' ? 'spared' : q == 'legacy' ? 'squad' : 'yes'))
-  assert.ok(!eraDue(st, ['a', 'new'], 1), 'the newcomer has the time to answer')
-  assert.ok(eraDue(st, ['a'], 1), 'the one who left is not waited for')
-  assert.ok(eraDue(st, ['a', 'new'], ERA_VOTE_SEC), 'nor a silent one, for ever')
+  eraOpen(st, all, T0)
   assert.ok(!eraVote(st, 'a', 'go', 'maybe'))
   assert.ok(!eraVote(st, 'a', 'nothing', 'yes'))
 })
 
-test('nobody voted: the council closes and nothing changes', () => {
+test('an era waits 24 real hours, then the votes cast decide, those of the absent too', () => {
+  const st = erasNew(), active = ['a', 'b', 'c', 'd', 'e']
+  eraOpen(st, all, T0)
+  answer(st, 'a', 'yes')
+  answer(st, 'b', 'yes')
+  answer(st, 'c', 'no')
+  assert.ok(!eraDue(st, active, T0 + 24 * HOUR - 1))
+  assert.ok(eraDue(st, active, T0 + 24 * HOUR))
+  assert.strictEqual(eraClose(st, all), 'next')
+})
+
+test('a new cycle waits 72 real hours', () => {
+  const st = erasNew(), active = ['a', 'b', 'c']
+  st.era = 2
+  eraOpen(st, all, T0)
+  assert.strictEqual(eraLeft(st.vote, T0), 72 * HOUR)
+  answer(st, 'a', 'cycle')
+  assert.ok(!eraDue(st, active, T0 + 72 * HOUR - 1))
+  assert.ok(eraDue(st, active, T0 + 72 * HOUR))
+  assert.strictEqual(eraClose(st, all), 'cycle')
+})
+
+test('when both are offered: 24 hours for the era, 72 as long as the cycle may win', () => {
+  const st = erasNew(), active = ['a', 'b', 'c', 'd', 'e', 'f', 'g']
+  st.completed = 2
+  eraOpen(st, all, T0)
+  assert.strictEqual(eraLeft(st.vote, T0), 24 * HOUR)
+  answer(st, 'a', 'cycle')
+  assert.ok(!eraDue(st, active, T0 + 25 * HOUR))
+  answer(st, 'b', 'yes')
+  assert.ok(!eraDue(st, active, T0 + 25 * HOUR), 'even')
+  answer(st, 'c', 'yes')
+  assert.ok(eraDue(st, active, T0 + 25 * HOUR), 'the era has the majority of the votes cast')
+  assert.strictEqual(eraClose(st, all), 'next')
+})
+
+test('active: seen in the last seven real days, online included', () => {
+  const day = 24 * HOUR
+  same(Object.keys(frontRecent({ old: T0 - 7 * day, b: T0 - 6 * day }, T0, ['a'])).sort(), ['a', 'b'])
+  same(frontRecent({ a: T0 - day }, T0, ['a']), { a: T0 })
+})
+
+test('nobody voted: the council closes at its time and nothing changes', () => {
   const st = erasNew()
-  eraOpen(st, all)
-  eraVote(st, 'gone', 'go', 'yes')
-  assert.strictEqual(eraClose(st, all, ['here']), 'lapsed')
+  eraOpen(st, all, T0)
+  assert.ok(!eraDue(st, ['a'], T0 + HOUR))
+  assert.ok(eraDue(st, ['a'], T0 + 24 * HOUR))
+  assert.strictEqual(eraClose(st, all), 'lapsed')
   assert.strictEqual(st.era, 1)
   assert.strictEqual(st.vote, null)
-  assert.ok(eraOpen(st, all), 'and can be opened again')
+  assert.ok(eraOpen(st, all, T0), 'and can be opened again')
 })
 
 test('no and a tie both stay in the era', () => {
   const st = erasNew()
-  eraOpen(st, all)
+  eraOpen(st, all, T0)
   eraVote(st, 'a', 'go', 'yes')
   eraVote(st, 'b', 'go', 'no')
-  assert.strictEqual(eraClose(st, all, ['a', 'b']), 'stay')
+  assert.strictEqual(eraClose(st, all), 'stay')
   assert.strictEqual(st.past.length, 0)
   same(st.legacy, [])
 })
 
 test('next era: the hinges are written, one legacy is kept', () => {
   const st = erasNew()
-  eraOpen(st, all)
+  eraOpen(st, all, T0)
   eraVote(st, 'a', 'go', 'yes')
   eraVote(st, 'a', 'spice', 'spared')
   eraVote(st, 'a', 'legacy', 'caravan')
-  assert.strictEqual(eraClose(st, all, ['a'], { day: 42 }), 'next')
+  assert.strictEqual(eraClose(st, all, { day: 42 }), 'next')
   assert.strictEqual(st.era, 2)
   same(st.past[0].hinges, { throne: 'muaddib', spice: 'spared' })
   assert.strictEqual(st.past[0].day, 42)
@@ -101,11 +167,11 @@ test('at the last written era the group stays or starts a new cycle, with its le
   st.era = 2
   st.completed = 1
   st.legacy = ['caravan']
-  eraOpen(st, all)
+  eraOpen(st, all, T0)
   same(st.vote.questions.filter(q => q.id == 'go')[0].options, ['no', 'cycle'])
   assert.ok(st.vote.questions.filter(q => q.id == 'legacy')[0].options.indexOf('caravan') < 0)
   eraVote(st, 'a', 'go', 'cycle')
-  assert.strictEqual(eraClose(st, all, ['a']), 'cycle')
+  assert.strictEqual(eraClose(st, all), 'cycle')
   assert.strictEqual(st.era, 1)
   assert.strictEqual(st.cycle, 2)
   same(st.legacy, ['caravan', 'squad'])
@@ -212,8 +278,8 @@ test('banners: one per age even after a long chronicle, and nothing blocked afte
   same(erasState('{"past":[{"era":1},{"era":2}]}').pages, 2)
   const st = erasNew()
   for (let i = 0; i < 30; i++) {
-    st.vote = { questions: [{ id: 'go', options: ['no', 'cycle'] }], votes: { a: { go: 'cycle' } }, sec: 0 }
-    same(eraClose(st, {}, ['a'], {}), 'cycle')
+    st.vote = { questions: [{ id: 'go', options: ['no', 'cycle'] }], votes: { a: { go: 'cycle' } }, at: T0 }
+    same(eraClose(st, {}, {}), 'cycle')
   }
   same([st.pages, st.past.length], [30, 24])
   same([eraOwed(st, 30).length, eraOwed(st, 29).length, eraOwed(st, 0).length], [0, 1, 24])

@@ -22,6 +22,8 @@ const frontJson = (s, key, empty) => {
 const frontKeep = (s, key, value) => s.persistentData.putString(key, JSON.stringify(value))
 const frontSite = s => frontJson(s, 'dune_front_site', null)
 const frontId = p => String(p.uuid)
+// who was here in the last seven real days, those online included
+const frontActive = s => frontRecent(frontJson(s, 'dune_front_recent', {}), Date.now(), joueurs(s).map(frontId))
 const frontOnline = (s, id) => joueurs(s).filter(p => frontId(p) == id)[0]
 const frontRun = (s, cmd) => s.runCommandSilent(`execute in ${FRONT_DIM} run ${cmd}`)
 const frontLevel = s => s.getLevel(FRONT_DIM)
@@ -565,6 +567,7 @@ function frontSecond(s) {
     joueurs(s).filter(p => getFaction(p)).forEach(p => { seen[getFaction(p)] = day })
     frontKeep(s, 'dune_front_seen', seen)
     frontKeep(s, 'dune_front_players', frontSample(frontJson(s, 'dune_front_players', []), day, joueurs(s).length))
+    frontKeep(s, 'dune_front_recent', frontActive(s))
   }
   // strays of a former session go as soon as their ground is loaded
   const st = warGet(s), f = st.front

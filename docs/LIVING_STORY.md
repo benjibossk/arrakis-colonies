@@ -454,7 +454,7 @@ After any era the group may also choose **a new cycle**: back to era 1 with othe
 
 - Files: `dune_eras_engine.js` (rules; eras and chapters are data), `dune_eras.js` (game), `dune_story_c1.js` (chapter C1). A later chapter is one data file. Player command `/dune_era`.
 - A final battle is never passed by the war alone. It needs the great battle, which must call `eraDeed(server, 'battle_arrakeen')` or `'battle_enfeil'`, or the personal last act. Operator fallback: `/dune_era deed <id>`.
-- Only the players online count, and an empty server does not use up the vote time.
+- A council is settled at once when more than half of the active players (seen in the last 7 real days) agree; a player alone never waits. Otherwise it stays open for the absent, who are reminded at login, and closes after 24 real hours for an era, 72 for a new cycle, by the majority of the votes cast (none: the group stays).
 - The fragment legacy waits for plan fragments (batch 5) and is not offered yet.
 - Era 2 is a frame only: its milestones use existing deeds and it has no operation of its own.
 - A new cycle resets the victories of the war, so Enfeil stays closed until the Fremen win again.

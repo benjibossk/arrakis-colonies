@@ -3,7 +3,7 @@
 // docs/LIVING_STORY.md, section 6. Saved in persistentData 'dune_eras' of the server; a world without it starts
 // at the first era and keeps what was already done. Nothing here touches a base or a colony.
 
-const eraMem = { last: 0, told: {}, waits: false }
+const eraMem = { told: {}, waits: false }
 
 const eraLoad = s => erasState(String(s.persistentData.getString('dune_eras') || ''))
 const eraSave = (s, st) => s.persistentData.putString('dune_eras', JSON.stringify(st))
@@ -42,6 +42,14 @@ function eraVeterans(s, op, squad) {
 const eraName = era => TR('era.name.' + era.id)
 const eraOption = (q, o) => TR('era.option.' + q + '.' + o)
 
+const eraActive = s => Object.keys(frontActive(s)) // dune_front.js
+function eraOpenLine(s, st) {
+  const active = eraActive(s), voters = Object.keys(st.vote.votes)
+  const all = voters.concat(active.filter(id => voters.indexOf(id) < 0))
+  return TR('era.vote.open', String(Math.max(1, Math.ceil(eraLeft(st.vote, Date.now()) / 3600000))),
+    String(voters.filter(id => eraAnswered(st.vote, id)).length), String(all.length)).color('aqua')
+}
+
 function eraCard(s, p) {
   const st = eraLoad(s), era = eraOf(st), facts = eraNow(s, st)
   p.tell(TR('era.title', String(era.n), eraName(era), String(st.cycle)).color('gold'))
@@ -58,7 +66,7 @@ function eraCard(s, p) {
   st.legacy.forEach(l => p.tell(TR('era.held', eraOption('legacy', l)).color('dark_aqua')))
   const row = []
   if (st.vote) {
-    p.tell(TR('era.vote.open', String(Math.max(1, Math.ceil((ERA_VOTE_SEC - st.vote.sec) / 60)))).color('aqua'))
+    p.tell(eraOpenLine(s, st))
     st.vote.questions.forEach(q => {
       let mine = (st.vote.votes[String(p.uuid)] || {})[q.id]
       p.tell(TR('era.hinge.' + q.id).color('white'))
@@ -93,7 +101,7 @@ function eraHistory(s, p) {
 // ---------- the council ----------
 function eraCouncil(s, p) {
   const st = eraLoad(s)
-  if (!eraOpen(st, eraNow(s, st))) { eraCard(s, p); return }
+  if (!eraOpen(st, eraNow(s, st), Date.now())) { eraCard(s, p); return }
   eraSave(s, st)
   eraMem.told = {}
   eraMem.waits = false
@@ -103,10 +111,13 @@ function eraCouncil(s, p) {
 function eraChoose(s, p, question, choice) {
   const st = eraLoad(s)
   if (!eraVote(st, String(p.uuid), question, choice)) { p.tell(TR('era.vote.no').color('red')); return }
+  st.vote.names = st.vote.names || {}
+  st.vote.names[String(p.uuid)] = String(p.username)
   eraSave(s, st)
   p.tell(TR('era.vote.taken', TR('era.hinge.' + question), eraOption(question, choice)).color('gray'))
-  if (eraAnswered(st.vote, String(p.uuid))) p.tell(TR('era.vote.complete').color('green'))
-  else eraCard(s, p)
+  if (!eraAnswered(st.vote, String(p.uuid))) { eraCard(s, p); return }
+  p.tell(TR('era.vote.complete').color('green'))
+  if (!eraDue(st, eraActive(s), Date.now())) p.tell(eraOpenLine(s, st))
 }
 // a fight or a mission under way: the council ends after it, a new cycle never cuts it short
 function eraBusy(s) {
@@ -119,8 +130,10 @@ function eraSettle(s) {
   if (eraBusy(s)) { s.tell(TR('era.vote.busy').color('gray')); return }
   const st = eraLoad(s), war = warGet(s), players = joueurs(s)
   const lines = war.lead ? eraKeep(war.lead.chronicle) : []
-  const out = eraClose(st, eraNow(s, st), players.map(p => String(p.uuid)),
-    { day: war.day, ruler: war.ruler, names: players.map(p => String(p.username)), lines: lines })
+  // the page names those who are here and those who voted before leaving
+  const names = players.map(p => String(p.username)), voted = (st.vote && st.vote.names) || {}
+  Object.keys(voted).forEach(id => { if (names.indexOf(voted[id]) < 0) names.push(voted[id]) })
+  const out = eraClose(st, eraNow(s, st), { day: war.day, ruler: war.ruler, names: names, lines: lines })
   if (out == 'none') return
   if (out == 'lapsed' || out == 'stay') {
     eraSave(s, st)
@@ -206,9 +219,10 @@ function eraPlayer(s, st, p) {
     eraDeed(s, 'last_act')
     st.tally.last_act = 1 // once, not once per player
   }
+  // at each visit, until every question is answered
   if (st.vote && !eraMem.told[name]) {
     eraMem.told[name] = true
-    eraCard(s, p)
+    if (!eraAnswered(st.vote, String(p.uuid)) && eraLeft(st.vote, Date.now()) > 0) eraCard(s, p)
   }
 }
 // The voice of a chapter when one of its steps begins
@@ -224,26 +238,24 @@ function eraVoices(s, st) {
   if (who) s.tell(TR('lead.quote', TR('era.who.' + who).color('yellow'), TR('era.line.' + run.id + '.' + step)))
 }
 function eraSecond(s) {
-  const now = Date.now(), dt = eraMem.last ? Math.min(5, (now - eraMem.last) / 1000) : 0
-  eraMem.last = now
-  const players = joueurs(s)
+  const players = joueurs(s), told = {}
+  // who left is reminded at the next visit
+  players.forEach(p => { if (eraMem.told[String(p.username)]) told[String(p.username)] = true })
+  eraMem.told = told
   if (!players.length) return
   let st = eraLoad(s)
+  if (st.vote && !st.vote.at) { // a council opened by an older version
+    st.vote.at = Date.now()
+    eraSave(s, st)
+  }
   players.forEach(p => eraPlayer(s, st, p))
   st = eraLoad(s)
   eraVoices(s, st)
-  if (!st.vote) return
-  const here = players.map(p => String(p.uuid))
-  if (eraBusy(s)) {
-    if (!eraMem.waits && here.filter(id => !eraAnswered(st.vote, id)).length == 0) {
-      eraMem.waits = true
-      s.tell(TR('era.vote.busy').color('gray'))
-    }
-    return
-  }
-  const due = eraDue(st, here, dt)
-  eraSave(s, st)
-  if (due) eraSettle(s)
+  if (!st.vote || !eraDue(st, eraActive(s), Date.now())) return
+  if (!eraBusy(s)) { eraSettle(s); return }
+  if (eraMem.waits) return
+  eraMem.waits = true
+  s.tell(TR('era.vote.busy').color('gray'))
 }
 ServerEvents.tick(e => {
   if (e.server.getTickCount() % 20 == 13) eraSecond(e.server)
