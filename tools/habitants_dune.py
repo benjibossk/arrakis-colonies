@@ -331,6 +331,10 @@ def base(h, cl, teinte, femme, S=1):
     for x, y in ((40, 16), (32, 48)):
         r(x, y, 16, 16, hau, .96, .12); r(x+4, y, 4, 4, hau, 1.1); r(x+8, y, 4, 4, peau); r(x, y+13, 16, 3, peau if cl == 'enfant' else S_); r(x, y+8, 16, 1, C, .8)
     for x, y in ((0, 16), (16, 48)): r(x, y, 16, 16, bas_, 1, .15); r(x, y+12, 16, 4, S_); r(x+4, y+6, 4, 2, mul(bas_, 1.2))
+    # What the body does not use stays clear: the job cubes of the MineColonies models read it (beard of every male
+    # model = a pale plate on the upper chest, cook's cloth, healer's gear). tools/ci_checks.py check_citizen_skins.
+    vide = [(0, 0, 8, 8), (24, 0, 8, 8)] + ([(54, 16, 2, 16)] if femme else [])  # female arms are 3 wide: 40..54
+    for x, y, w, hh in vide: im.paste((0, 0, 0, 0), (x, y, x+w, y+hh))
     return im
 
 NOMS = dict(

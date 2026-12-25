@@ -9,9 +9,11 @@ import json
 import os
 import pathlib
 import re
+import struct
 import subprocess
 import sys
 import tomllib
+import zlib
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 # Built from two parts so that this file does not match its own check.
@@ -122,6 +124,63 @@ def check_npc_relief():
     return errors
 
 
+def png_alpha(data):
+    """(width, height, alpha rows) of an 8 bit RGBA PNG without interlace, as Pillow writes them (CI has no Pillow)"""
+    width, height, depth, colour, _, _, interlace = struct.unpack('>IIBBBBB', data[16:29])
+    if (depth, colour, interlace) != (8, 6, 0):
+        raise ValueError('not an 8 bit RGBA PNG')
+    packed, at = b'', 8
+    while at < len(data):
+        size = struct.unpack('>I', data[at:at + 4])[0]
+        if data[at + 4:at + 8] == b'IDAT':
+            packed += data[at + 8:at + 8 + size]
+        at += 12 + size
+    raw, stride, rows, prev = zlib.decompress(packed), width * 4, [], bytearray(width * 4)
+    for y in range(height):
+        kind, line = raw[y * (stride + 1)], bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
+        for i in range(3, stride, 4):  # the filters never mix channels: the alpha bytes are enough
+            a, b, c = line[i - 4] if i >= 4 else 0, prev[i], prev[i - 4] if i >= 4 else 0
+            if kind == 4:
+                p, q, r = abs(b - c), abs(a - c), abs(a + b - 2 * c)
+                line[i] = (line[i] + (a if p <= q and p <= r else b if q <= r else c)) & 255
+            elif kind:
+                line[i] = (line[i] + (a, b, (a + b) // 2)[kind - 1]) & 255
+        rows.append(bytes(line[3::4]))
+        prev = line
+    return width, height, rows
+
+
+def check_citizen_skins():
+    """A job cube of a MineColonies model (beard, apron, bag...) shows whatever our skin painted under its texture
+    zone, such as a pale plate under the chin: these zones must stay fully transparent."""
+    errors, seen = [], {}
+    cubes = json.loads((pathlib.Path(ROOT) / 'tools/citizen_cubes.json').read_text())
+    # the side edge of the female healer's glasses falls on the back of the right arm: sleeve cloth, 1 pixel wide
+    edge = (53, 25, 7, 7, 1)
+    for side in ('pack', 'server'):
+        skins = pathlib.Path(ROOT) / side / 'kubejs/assets/minecolonies/textures/entity/citizen'
+        for path in sorted(skins.glob('*/*.png')):
+            sex = re.search(r'(female|male)\d+', path.name)
+            if not sex or path.name.startswith('guardsardaukar'):  # husk soldier, not a citizen model
+                continue
+            data = path.read_bytes()
+            key = (hashlib.sha256(data).digest(), sex[1])
+            if key not in seen:
+                width, height, rows = png_alpha(data)
+                seen[key] = None
+                for u, v, w, h, d, tw, th in cubes[sex[1]]:
+                    if width * th != height * tw or (u, v, w, h, d) == edge:  # skin of another model
+                        continue
+                    k = width // tw
+                    for x, y, fw, fh in ((u + d, v, w, d), (u + d + w, v, w, d), (u, v + d, 2 * d + 2 * w, h)):
+                        if any(any(row[x * k:(x + fw) * k]) for row in rows[y * k:(y + fh) * k]):
+                            seen[key] = (u, v)
+            if seen[key]:
+                errors.append('%s/%s/%s: paint under the job cube at %d,%d (tools/habitants_dune.py base())'
+                              % (side, path.parent.name, path.name, *seen[key]))
+    return errors[:20]
+
+
 def run(*command):
     result = subprocess.run(command, cwd=ROOT)
     return [] if result.returncode == 0 else ['%s failed' % ' '.join(command[1:])]
@@ -161,6 +220,7 @@ def main():
     errors += check_web_server()
     errors += check_duel_damage()
     errors += check_npc_relief()
+    errors += check_citizen_skins()
     errors += check_commits(base)
     for error in errors:
         print('FAIL: ' + error)
