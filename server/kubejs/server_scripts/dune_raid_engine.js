@@ -1,5 +1,5 @@
 // Rules and data of the quiet raids (docs/MORE_CONTENT.md, addition 8, first slice). No game calls here:
-// the game is in dune_raid.js, the checks in tools/test_raid.js. The step clock is opsClock (dune_ops_engine.js).
+// the game is in dune_raid.js, the other forts and aims in dune_raid_more.js, the checks in tools/test_raid.js. The step clock is opsClock (dune_ops_engine.js).
 // A new raid is one entry of DRD_RAIDS, a new answer of the commander one entry of DRD_ANSWERS.
 // Positions are relative to the origin of the fort (north west corner, y 0 = the floor); a yaw is the game's (0 = south, +z).
 
@@ -35,11 +35,11 @@ const DRD_GUARDS = [
 ]
 
 // ---------- the raids ----------
-// min: minutes planned by the document (30 of scouting, 50 of raid)
+// min: minutes of a first game, as counted in docs/MORE_CONTENT.md; dune_raid_more.js has the other aims
 const DRD_RAIDS = {
   orders: {
-    place: 'bunker', item: 'minecraft:paper',
-    steps: [{ id: 'approach', min: 3 }, { id: 'scout', min: 27 }, { id: 'copy', min: 35 }, { id: 'exit', min: 15 }]
+    item: 'minecraft:paper',
+    steps: [{ id: 'approach', min: 2 }, { id: 'scout', min: 5 }, { id: 'copy', min: 3 }, { id: 'exit', min: 3 }]
   }
 }
 
@@ -47,8 +47,8 @@ const DRD_RAIDS = {
 // move: new round for a guard; add: more guards; bars, lamps: what is put in the fort. Each gives up something.
 const DRD_ANSWERS = {
   bars: { after: 'drain', bars: [[8, 1, 1], [8, 2, 1]], move: { back: { posts: [[2, 1, 22], [6, 1, 22]], out: true } } },
-  lamps: { after: 'gate', lamps: [[8, 4, 19], [12, 4, 19]], move: { roof: { posts: [[10, 6, 14], [13, 6, 14]] } } },
-  roofpair: { after: 'roof', add: [{ id: 'roof_two', troop: 'harkonnen_rifleman', posts: [[13, 6, 6], [7, 6, 6]], n: 1 }],
+  lamps: { after: 'gate', lamps: [[8, 4, 19], [12, 4, 19]], move: { roof: { posts: [[11, 6, 13], [13, 6, 13]] } } },
+  roofpair: { after: 'roof', add: [{ id: 'roof_two', troop: 'harkonnen_rifleman', posts: [[12, 6, 6], [7, 6, 6]], n: 1 }],
     move: { back: { posts: [[10, 1, 12], [6, 1, 12]] } } },
   watch: { after: 'breach', add: [{ id: 'wall_two', troop: 'harkonnen_trooper', posts: [[-2, 1, 10], [-2, 1, -2], [22, 1, -2], [22, 1, 10]], out: true, n: 1 }],
     drop: ['gate_e'] }
@@ -57,21 +57,26 @@ const DRD_NAMES = ['vorr', 'kest', 'ambar']
 const DRD_TEMPERS = ['patient', 'proud', 'wary']
 const DRD_RETURNS = 3   // successes before another commander takes the fort
 
-const drdCommander = seed => ({ name: seed % DRD_NAMES.length, temper: Math.floor(seed / 7) % DRD_TEMPERS.length, won: 0, last: null, seed: seed })
+// place: where he commands (none: the bunker); first: which of its aims comes first
+const drdCommander = (seed, place, first) => ({ name: seed % DRD_NAMES.length, temper: Math.floor(seed / 7) % DRD_TEMPERS.length, won: 0, last: null, seed: seed,
+  place: place || 'bunker', first: first || 0, ways: [] })
+// A way he has shut is not watched any more
 function drdAnswer(com) {
-  if (!com.last) return null
-  return Object.keys(DRD_ANSWERS).filter(id => DRD_ANSWERS[id].after == com.last.way)[0] || null
+  if (!com.last || drdSealed(com)) return null   // dune_raid_more.js
+  const all = drdPlaceOf(com).answers
+  return Object.keys(all).filter(id => all[id].after == com.last.way)[0] || null
 }
 // After a raid: he learns how it was done; a beaten commander leaves after DRD_RETURNS
 function drdLearn(com, run, seed) {
   if (run.state != 'won') return com
   const out = { name: com.name, temper: com.temper, seed: com.seed, won: com.won + 1,
+    place: drdPlaceId(com), first: com.first || 0, ways: (com.ways || []).concat([run.way || 'breach']),
     last: { way: run.way || 'breach', night: !!run.night, kills: run.kills, alarmed: !!run.alarmed } }
-  return out.won >= DRD_RETURNS ? drdCommander(seed) : out
+  return out.won >= DRD_RETURNS ? drdCommander(seed, DRD_ROUND[(DRD_ROUND.indexOf(out.place) + 1) % DRD_ROUND.length], seed % 3) : out
 }
-function drdGuards(n, answer) {
-  const a = answer ? DRD_ANSWERS[answer] : null
-  let list = DRD_GUARDS.concat(a && a.add ? a.add : []).filter(g => n >= g.n && !(a && a.drop && a.drop.indexOf(g.id) >= 0))
+function drdGuards(n, answer, place) {
+  const at = place || DRD_PLACES.bunker, a = answer ? at.answers[answer] : null
+  let list = at.guards.concat(a && a.add ? a.add : []).filter(g => n >= g.n && !(a && a.drop && a.drop.indexOf(g.id) >= 0))
   return list.map(g => a && a.move && a.move[g.id] ? Object.assign({}, g, { out: false }, a.move[g.id]) : g)
 }
 
@@ -123,14 +128,18 @@ const DRD_ALERT = { search: 60, help: 90, fade: 60, burn: 120, missed: 40, death
 const DRD_HELP = [0, 3, 4, 5, 6, 6, 7, 7, 8]
 const drdHelp = (n, diff) => Math.max(2, Math.round(DRD_HELP[Math.max(1, Math.min(8, n))] * drdFactor(diff)))
 
-function drdStart(id, num, n, diff, seed, answer) {
+// more: { place, habit, sealed, short, notes }
+function drdStart(id, num, n, diff, seed, answer, more) {
   if (!DRD_RAIDS[id]) return null
-  return { id: id, num: num, n: n, diff: diff, seed: seed, answer: answer, state: 'run', step: 0, log: [], cur: { sec: 0, players: {} },
+  const run = { id: id, num: num, n: n, diff: diff, seed: seed, answer: answer, state: 'run', step: 0, log: [], cur: { sec: 0, players: {} },
     alert: 'calm', since: 0, loud: 0, helped: false, alarmed: false, dead: {}, kills: 0, deaths: 0, way: null, night: false,
-    clues: {}, tried: {}, trace: false, copied: false, last: null }
+    clues: {}, tried: {}, trace: false, copied: false, last: null, place: 'bunker', notes: {}, part: {} }
+  Object.assign(run, more || {})
+  if (id == 'store') run.store = drdStoreNew(seed)   // dune_raid_more.js
+  return run
 }
 const drdNow = run => DRD_RAIDS[run.id].steps[run.step]
-const drdCache = run => run.seed % DRD_PLACES[DRD_RAIDS[run.id].place].caches.length
+const drdCache = run => run.seed % drdPlaceOf(run).caches.length
 // Closes the step: 'next' or 'won'
 function drdNext(run, skipped) {
   const step = drdNow(run), entry = { step: step.id, sec: Math.round(run.cur.sec), min: step.min, players: run.cur.players }
@@ -173,14 +182,14 @@ function drdSecond(run, seen) {
     const d = run.dead[id]
     if (d.missed) return
     d.sec++
-    if (d.sec >= A.missed) { d.missed = true; if (drdSearch(run, d.at)) out.push('missed') }
+    if (d.sec >= (run.habit == 'pairs' ? A.missed / 2 : A.missed)) { d.missed = true; if (drdSearch(run, d.at)) out.push('missed') }
   })
   if (run.alert == 'calm') return out
   if (run.alert == 'alarm') {
     run.loud++
     run.since = seen ? 0 : run.since + 1
-    if (!run.helped && run.loud >= A.help) { run.helped = true; out.push('help') }
-    if (!run.copied && run.loud >= A.burn) { drdLose(run, 'burnt'); out.push('burnt'); return out }
+    if (!run.helped && run.loud >= (run.habit == 'horn' ? A.help / 2 : A.help)) { run.helped = true; out.push('help') }
+    if (!run.copied && run.loud >= A.burn) { drdLose(run, DRD_RAIDS[run.id].lost); out.push('burnt'); return out }
     if (run.since >= A.fade) { run.alert = 'search'; run.since = 0; out.push('search') }
     return out
   }
@@ -218,14 +227,15 @@ function drdUse(run, cache, item, sneaking) {
 }
 // What watching this guard teaches: the number of a wrong cache, or -1
 function drdClue(run, guard) {
-  if (!guard.clue) return -1
-  const all = DRD_PLACES[DRD_RAIDS[run.id].place].caches.length
+  if (!guard.clue || run.id != 'orders') return -1
+  const all = drdPlaceOf(run).caches.length
   const wrong = (drdCache(run) + guard.clue) % all
   run.clues[guard.id] = wrong
   return wrong
 }
-const drdOutNeed = run => run.alert == 'alarm' ? 64 : 40
+// a larger fort is left from further
+const drdOutNeed = run => (run.alert == 'alarm' ? 64 : 40) + Math.max(0, Math.round(drdPlaceOf(run).size[0] / 2 - 11))
 const drdClean = run => !run.alarmed && !run.kills && !run.trace
 // solari for each raider: more for the first success against a commander, half as much again for a clean one
-const drdPay = (run, first) => Math.round((first ? 150 : 60) * (drdClean(run) ? 1.5 : 1))
+const drdPay = (run, first) => Math.round((first ? 150 : 60) * (drdClean(run) ? 1.5 : 1) * (DRD_RAIDS[run.id].prize == 'gold' ? 1.5 : 1))
 const drdEstimate = id => DRD_RAIDS[id].steps.reduce((n, s) => n + s.min, 0)

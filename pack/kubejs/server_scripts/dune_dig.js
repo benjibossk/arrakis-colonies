@@ -1,4 +1,5 @@
-// Excavations, game side (rules and site cards: dune_dig_engine.js). One dig open per world.
+// Excavations, game side (rules and site card of the camp: dune_dig_engine.js). One dig open at a time; the next
+// file names another site (dfmNext), and the four field sites with their puzzles live in dune_dig_fields.js.
 //  clue (two marks to cross) -> the camp is uncovered -> brush the squares -> a storm, one last room ->
 //  clean and join the pieces -> give them back, show them or sell them.
 // The finds belong to the site: the ledger in persistentData is the truth, never an item or a block,
@@ -8,7 +9,7 @@
 const DIG_KEY = 'dune_dig'
 const DIG_HISTORY = 'dune_dig_history'
 const DIG_TEMPLATE = 'dune:dig_site'
-const DIG_SITE = 'zensunni_camp'      // the only card written so far
+const DIG_SITE = 'zensunni_camp'      // the site that is dug square by square
 const DIG_HALF = 12                   // half of the 24 x 24 pit
 const DIG_WIDE = 26                   // with its sandstone rim, which holds the dunes back
 const DIG_WRITE = 400                 // blocks written each tick while the camp is uncovered
@@ -27,6 +28,15 @@ function digLoad(s) {
     try { digData = JSON.parse(String(s.persistentData.getString(DIG_KEY)) || '{}') } catch (err) { digData = {} }
     digDataServer = s
     if (!digData.owed) digData.owed = {}
+    if (!digData.old) digData.old = []      // grounds still to be given back
+    // a save from before the field sites: its worked camp counts, and stays as it was left
+    if (!digData.done) {
+      digData.done = {}
+      if (digData.run && digData.run.phase == 'done') {
+        if (digData.run.outcome != 'buried') digData.done[digData.run.site] = 1
+        delete digData.site
+      }
+    }
   }
   return digData
 }
@@ -46,22 +56,23 @@ function digEnd(s, run) {
   let list = digHistory(s)
   list.unshift({ site: run.site, n: run.n, log: run.log, outcome: run.outcome })
   s.persistentData.putString(DIG_HISTORY, JSON.stringify(list.slice(0, 3)))
+  dffClosed(s, digLoad(s))
 }
 function digHistory(s) {
   try { return JSON.parse(String(s.persistentData.getString(DIG_HISTORY)) || '[]') } catch (err) { return [] }
 }
 function digTimesOf(p, site, n, log, state) {
-  p.tell(TR('dig.time.head', TR('dig.' + site + '.name'), n, TR('dig.time.' + state)).color('gold'))
+  p.tell(TR('dig.time.head', TR(dffKey(site, 'name')), n, TR('dig.time.' + state)).color('gold'))
   log.forEach(e => {
     let who = Object.keys(e.players).map(k => k + ' ' + Math.round(e.players[k] / 6) / 10).join(', ')
-    p.tell(TR('dig.time.line', TR('dig.step.' + e.step), String(Math.round(e.sec / 6) / 10), e.min, who || '-').color('gray'))
+    p.tell(TR('dig.time.line', TR((DIG_STEPS.some(k => k[0] == e.step) ? 'dig.step.' : 'tr_dig.step.') + e.step), String(Math.round(e.sec / 6) / 10), e.min, who || '-').color('gray'))
   })
 }
 // called by /dune_mission times; true when there was something to show
 function digTimes(s, p) {
   let data = digLoad(s), run = data.run
-  if (digLive(data) && run.step < DIG_STEPS.length) {
-    let now = { step: DIG_STEPS[run.step][0], sec: Math.round(run.cur.sec), min: DIG_STEPS[run.step][1], players: run.cur.players }
+  if (digLive(data) && run.step < digSteps(run).length) {
+    let now = { step: digSteps(run)[run.step][0], sec: Math.round(run.cur.sec), min: digSteps(run)[run.step][1], players: run.cur.players }
     digTimesOf(p, run.site, run.n, run.log.concat([now]), 'run')
   }
   let past = digHistory(s)
@@ -74,13 +85,15 @@ function digStart(s, p) {
   let data = digLoad(s)
   if (digLive(data)) { digStatus(s, p); return }
   if (String(p.level.dimension) !== 'dune:arrakis') { p.tell(TR('dig.arrakis').color('gray')); return }
-  if (data.run && data.run.outcome != 'buried') { p.tell(TR('dig.worked').color('gray')); return }
+  // a spoiled site is opened again, else the file names a site worked less often than the others
+  let id = data.next || (data.run && data.run.outcome == 'buried' ? data.run.site : dfmNext(data.done, Math.random))
+  delete data.next
   let n = typeof frontPlayerCount == 'function' ? frontPlayerCount(s) : digArrakis(s).length
-  data.run = digNew(DIG_SITE, n, Math.random)
+  data.run = DIG_FIELDS[id] ? dfmNew(id, n, Math.random) : digNew(id, n, Math.random)
   data.site = { ax: Math.floor(p.x), az: Math.floor(p.z), tries: 0 }
   digJoinTeam(data.run, p)
   digSave(s)
-  digTell(s, data.run, TR('dig.' + DIG_SITE + '.intro').color('gold'))
+  digTell(s, data.run, TR(dffKey(id, 'intro')).color('gold'))
 }
 
 // a great storm uncovers something, when nothing is being dug; a sold piece comes back to haunt its sellers
@@ -93,7 +106,7 @@ function digStorm(s) {
     digSave(s)
   }
   let players = digArrakis(s)
-  if (!digLive(data) && players.length && (!data.run || data.run.outcome == 'buried')) digStart(s, players[0])
+  if (!digLive(data) && players.length) digStart(s, players[0])
 }
 
 // ---------- finding a place, without generating a single chunk ----------
@@ -102,7 +115,8 @@ function digSurface(lvl, x, z) {
   return src.getGenerator().getBaseHeight(x, z, $Hauteur.WORLD_SURFACE_WG, lvl, src.randomState())
 }
 function digSeek(s, data) {
-  let site = data.site, lvl = s.getLevel('dune:arrakis'), far = DIGS[data.run.site].far
+  let site = data.site, lvl = s.getLevel('dune:arrakis'), far = dffSheet(data.run.site).far
+  let half = [Math.floor(dffBox(data.run.site).w / 2) - 1, Math.floor(dffBox(data.run.site).d / 2) - 1]
   if (!lvl) return
   site.tries++
   // one look at the relief each second; the ground asked for gets rougher if none suits
@@ -112,7 +126,7 @@ function digSeek(s, data) {
     if (DIG_BIOMES.indexOf(String(lvl.getUncachedNoiseBiome(x >> 2, 20, z >> 2).getRegisteredName())) < 0) continue
     if (greenStage(s, x, z) > 0 || !greenFree(lvl, x, z)) continue
     if (deepSites(s).some(d => Math.hypot(d.x - x, d.z - z) < 150)) continue
-    let h = [[0, 0], [-12, -12], [12, -12], [-12, 12], [12, 12]].map(c => digSurface(lvl, x + c[0], z + c[1]))
+    let h = [[0, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]].map(c => digSurface(lvl, x + c[0] * half[0], z + c[1] * half[1]))
     if (Math.max.apply(null, h) - Math.min.apply(null, h) > (site.tries < 60 ? 6 : 10) || h[0] > 160 || h[0] < -40) break
     site.x = x
     site.z = z
@@ -125,15 +139,18 @@ function digSeek(s, data) {
     return
   }
   if (site.tries >= 200) {
-    data.run.outcome = 'buried'
+    data.run.outcome = 'lost'
     data.run.phase = 'done'
     digTell(s, data.run, TR('dig.lost').color('gray'))
   }
   digSave(s)
 }
-function digClue(s, data) {
+function digClueText(data) {
   let m = data.site.marks
-  digTell(s, data.run, TR('dig.' + data.run.site + '.clue', m.east.x, m.east.z, m.northWest.x, m.northWest.z).color('yellow'))
+  return TR(dffIs(data.run) ? 'tr_dig.clue' : 'dig.' + data.run.site + '.clue', m.east.x, m.east.z, m.northWest.x, m.northWest.z).color('yellow')
+}
+function digClue(s, data) {
+  digTell(s, data.run, digClueText(data))
 }
 
 // ---------- uncovering the camp ----------
@@ -164,10 +181,8 @@ function digPrepare(s, data) {
     digSave(s)
     return
   }
-  let manager = s.getStructureManager()
-  manager.getOrCreate(DIG_TEMPLATE).fillFromWorld(lvl, new $Pos(x0, base - 9, z0), new $Pos(DIG_WIDE, 18, DIG_WIDE), false, null)
-  manager.save(DIG_TEMPLATE)
   site.base = base
+  if (!dffSaveGround(s, lvl, data)) return
   site.cursor = 0
   data.run.phase = 'build'
   digSave(s)
@@ -395,15 +410,18 @@ function digChoose(s, p, choice) {
   let data = digLoad(s), run = data.run
   if (!digLive(data)) { p.tell(TR('dig.not_now').color('gray')); return false }
   digJoinTeam(run, p)
+  if (dffIs(run)) return dffChoose(s, p, choice)
   let reward = digDecide(DIGS[run.site], run, choice)
   if (!reward) { p.tell(TR('dig.not_now').color('gray')); return false }
+  if (data.done[run.site] > 0) {
+    reward = dfmAgain(reward, DIGS[run.site].price, digRestored(run).length, run.n)
+    digTell(s, run, TR('tr_dig.again').color('gray'))
+  }
   if (reward.fake) { data.fake = true; data.sellers = run.who.slice() }
   digPay(s, run.who, reward, 'dig_' + choice)
   digTell(s, run, TR('dig.done.' + choice, String(p.username)).color('gold'))
   if (reward.lead) digTell(s, run, TR('dig.' + run.site + '.lead').color('light_purple'))
-  if (typeof eraDeed == 'function') eraDeed(s, 'dig')
-  digEnd(s, run)
-  digSave(s)
+  dffDone(s, data)
   return reward
 }
 // showing: a visitor asks which layer the piece in the case came from
@@ -428,10 +446,10 @@ function digAnswer(s, p, layer) {
 // ---------- status, recovery, operator ----------
 function digStatus(s, p) {
   let data = digLoad(s), run = data.run
-  if (!digLive(data)) { p.tell(TR(run && run.outcome != 'buried' ? 'dig.worked' : 'dig.idle').color('gray')); return }
-  p.tell(TR('dig.' + run.site + '.name').color('gold'))
+  if (!digLive(data)) { p.tell(TR('dig.idle').color('gray')); return }
+  p.tell(TR(dffKey(run.site, 'name')).color('gold'))
   if (run.phase == 'seek') p.tell(TR('dig.seeking').color('gray'))
-  if (run.phase == 'clue') { let m = data.site.marks; p.tell(TR('dig.' + run.site + '.clue', m.east.x, m.east.z, m.northWest.x, m.northWest.z).color('yellow')) }
+  if (run.phase == 'clue') p.tell(digClueText(data))
   if (run.phase == 'build') p.tell(TR('dig.building').color('gray'))
   if (run.phase == 'dig') {
     p.tell(TR('dig.how', run.budget, run.probes).color('yellow'))
@@ -443,6 +461,8 @@ function digStatus(s, p) {
     p.tell(TR('dig.clean.how').color('gray'))
     if (digRestored(run).length) digChoices(s, p)
   }
+  dffStatus(s, p, data)
+  dvTellraw(s, p, [dvButton('tr_dig.leave', 'dark_gray', '/dune_dig leave')])
 }
 // The brush, the props and a relic (three full sets a player for a dig, then the brush alone), for whoever lost them or joined late
 function digSpare(run, what, p) {
@@ -455,6 +475,7 @@ function digSpare(run, what, p) {
 function digRecover(s, p) {
   let data = digLoad(s)
   if (!digLive(data)) { p.tell(TR('dig.idle').color('gray')); return }
+  if (data.run.phase == 'field') { dffRecover(s, p, data); return }
   if (data.run.phase != 'dig' && data.run.phase != 'room' && data.run.phase != 'restore') return
   digJoinTeam(data.run, p)
   if (data.run.phase == 'dig' && dvCount(p, 'minecraft:brush') == 0) {
@@ -475,16 +496,18 @@ function digOperator(s, p, what) {
   let data = digLoad(s), run = data.run, site = data.site
   if (what == 'where') {
     if (site && site.x !== undefined) p.tell(`x=${site.x} z=${site.z} base=${site.base}`)
+    if (run && run.f) p.tell(JSON.stringify(run.f))
     if (run) run.pieces.forEach(q => p.tell(`${q.n} ${q.obj} ${digLabel(q.col, q.row)} layer=${q.layer} found=${!!q.found}`))
     return
   }
   if (what == 'reset') {
     let lvl = s.getLevel('dune:arrakis')
-    if (site && site.base !== undefined && digLoaded(lvl, site))
-      s.runCommandSilent(`execute in dune:arrakis run place template ${DIG_TEMPLATE} ${site.x - DIG_HALF - 1} ${site.base - 9} ${site.z - DIG_HALF - 1}`)
-    else if (site && site.base !== undefined) { p.tell('Stand near the camp first: its ground is not loaded.'); return }
+    if (run && site && site.base !== undefined && dffLoaded(lvl, run.site, site)) dffGiveBack(s, run.site, site)
+    else if (run && site && site.base !== undefined) { p.tell('Stand near the site first: its ground is not loaded.'); return }
     delete data.run
     delete data.site
+    delete data.next
+    data.done = {}
     data.fake = false
     s.persistentData.putString(DIG_HISTORY, '[]')
     digSave(s)
@@ -499,6 +522,9 @@ function digOperator(s, p, what) {
     digJoinTeam(run, p)
     p.give(Item.of('dune:relic'))
     digFinish(s, data)
+  } else if (run.phase == 'field') {
+    digJoinTeam(run, p)
+    dffWon(s, data)
   } else if (run.phase == 'room') digRoom(s, p, 'stores')
   else if (run.phase == 'restore') {
     run.pieces.forEach(q => { q.clean = true })
@@ -522,14 +548,17 @@ ServerEvents.tick(e => {
     let near = here.filter(p => Math.hypot(p.x - data.site.x, p.z - data.site.z) <= DIG_ARRIVE)
     if (near.length) {
       near.forEach(p => digJoinTeam(run, p))
-      digAdvance(s, run, 'probe')
-      digPrepare(s, data)
+      if (dffIs(run)) dffPrepare(s, data)
+      else {
+        digAdvance(s, run, 'probe')
+        digPrepare(s, data)
+      }
     }
   }
   // the clock: finding counts for whoever is on the planet, digging for those at the camp
   let at = []
   if (run.phase == 'clue') at = here
-  else if (run.phase == 'dig' || run.phase == 'room') at = here.filter(p => Math.hypot(p.x - data.site.x, p.z - data.site.z) <= 64)
+  else if (run.phase == 'dig' || run.phase == 'room' || run.phase == 'field') at = here.filter(p => Math.hypot(p.x - data.site.x, p.z - data.site.z) <= 64)
   else s.players.forEach(p => { if (run.who.indexOf(String(p.username)) >= 0) at.push(p) })
   let names = []
   at.forEach(p => names.push(String(p.username)))
@@ -586,11 +615,15 @@ ServerEvents.commandRegistry(e => {
     let k = l
     answer = answer.then(C.literal(String(k)).executes(later((s, p) => digAnswer(s, p, k))))
   }
+  let trial = C.literal('try').requires(op)
+  DFM_SITES.forEach(id => { trial = trial.then(C.literal(id).executes(later((s, p) => dffTry(s, p, id)))) })
   e.register(C.literal('dune_dig').executes(later(digStatus))
     .then(C.literal('start').executes(later(digStart)))
     .then(C.literal('recover').executes(later(digRecover)))
     .then(C.literal('close').executes(later(digClose)))
-    .then(room).then(pick).then(answer)
+    .then(C.literal('leave').executes(later(dffLeave)))
+    .then(room).then(pick).then(answer).then(trial)
+    .then(C.literal('show').executes(later((s, p) => dffChoose(s, p, 'show'))))
     .then(C.literal('give').executes(later((s, p) => digChoose(s, p, 'give'))))
     .then(C.literal('sell').executes(later((s, p) => digChoose(s, p, 'sell'))))
     .then(C.literal('where').requires(op).executes(later((s, p) => digOperator(s, p, 'where'))))

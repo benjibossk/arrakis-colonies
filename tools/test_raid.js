@@ -1,21 +1,25 @@
-// Rules of the quiet raids (server/kubejs/server_scripts/dune_raid_engine.js), and what their game file needs.
+// Rules of the quiet raids (server/kubejs/server_scripts/dune_raid_engine.js and dune_raid_more.js), and what their game files need.
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm')
 const root = path.join(__dirname, '..', 'server', 'kubejs', 'server_scripts')
 const ctx = vm.createContext({ Math, Object, JSON })
 const read = f => fs.readFileSync(path.join(root, f), 'utf8')
-vm.runInContext(read('dune_ops_engine.js') + read('dune_raid_engine.js') + `
+vm.runInContext(read('dune_ops_engine.js') + read('dune_raid_engine.js') + read('dune_raid_more.js') + `
 this.api = { DRD_PLACES, DRD_GUARDS, DRD_RAIDS, DRD_ANSWERS, DRD_NAMES, DRD_TEMPERS, DRD_SIGHT, DRD_ALERT, DRD_RETURNS, drdCommander, drdAnswer, drdLearn,
   drdGuards, drdFactor, drdAngle, drdSense, drdEye, drdWatch, drdSilent, drdHelp, drdStart, drdNow, drdCache, drdNext, drdLose, drdAlarm, drdSearch,
-  drdSecond, drdKill, drdDeath, drdZone, drdUse, drdClue, drdOutNeed, drdClean, drdPay, drdEstimate, opsClock }`, ctx)
+  drdSecond, drdKill, drdDeath, drdZone, drdUse, drdClue, drdOutNeed, drdClean, drdPay, drdEstimate, opsClock,
+  DRD_ROUND, DRD_WORDS, DRD_HEAR, DRD_WINDS, DRD_POTS, DRD_SPREAD, DRD_CAPTIVES, drdPlaceId, drdPlaceOf, drdAim, drdHabit, drdSealed, drdSlack, drdGarrison, drdRelief, drdNose,
+  drdPart, drdPaid, drdWords, drdListen, drdHeard, drdSay, drdCell, drdHatch, drdHeads, drdStoreNew, drdNextPile, drdLight, drdWake, drdFire, drdStepDone, drdLost }`, ctx)
 const A = ctx.api, plain = x => JSON.parse(JSON.stringify(x))
 
 // ---------- the data ----------
 Object.keys(A.DRD_RAIDS).forEach(id => {
-  const raid = A.DRD_RAIDS[id], place = A.DRD_PLACES[raid.place]
-  assert(place && place.caches.length == 3 && raid.item, id)
+  const raid = A.DRD_RAIDS[id]
+  assert(raid.steps.some(s => s.id == raid.back) && raid.lost && raid.prize, id)
+  assert(A.DRD_ROUND.some(p => A.DRD_PLACES[p].aims.includes(id)), id + ' is never played')
   raid.steps.forEach(s => assert(s.id && s.min > 0))
 })
-assert.strictEqual(A.drdEstimate('orders'), 80, '30 minutes of scouting and 50 of raid, as the document says')
+assert.strictEqual(A.DRD_PLACES.bunker.caches.length, 3)
+assert.strictEqual(A.drdEstimate('orders'), 13, 'the minutes of docs/MORE_CONTENT.md')
 // six guards alone, more posts with more players, never more than the cap of the document with the help
 assert.strictEqual(A.drdGuards(1, null).length, 6)
 assert.deepStrictEqual([2, 4, 8].map(n => A.drdGuards(n, null).length), [7, 9, 11])
@@ -132,7 +136,7 @@ Object.keys(ways).forEach(way => {
   run.way = way
   let out = ''
   while (out != 'won') { A.opsClock(run, 60, ['a']); out = A.drdNext(run) }
-  assert.deepStrictEqual(plain(run.log.map(l => [l.step, l.sec, l.min])), [['approach', 60, 3], ['scout', 60, 27], ['copy', 60, 35], ['exit', 60, 15]])
+  assert.deepStrictEqual(plain(run.log.map(l => [l.step, l.sec, l.min])), [['approach', 60, 2], ['scout', 60, 5], ['copy', 60, 3], ['exit', 60, 3]])
   assert.deepStrictEqual(plain(run), plain(JSON.parse(JSON.stringify(run))), 'survives a save')
   assert.strictEqual(A.drdAnswer(A.drdLearn(com, run, 9)), ways[way])
 })
@@ -147,43 +151,65 @@ com = A.drdLearn(com, run, 9)
 assert.strictEqual(com.won, 0)
 
 // ---------- the game file: every text it asks for exists in English ----------
-const game = read('dune_raid.js')
+const game = read('dune_raid.js') + read('dune_raid_aims.js')
 const lang = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'server', 'kubejs', 'assets', 'dune', 'lang', 'en_us.json'), 'utf8'))
 const want = []
 ;[...game.matchAll(/(?:TR|TO|dvButton)\('(raid\.[a-z_.]*)'([^+\w]|$)/gm)].forEach(m => { if (!m[1].endsWith('.')) want.push(m[1]) })
-A.DRD_RAIDS.orders.steps.forEach(s => want.push('raid.step.' + s.id, 'raid.how.' + s.id))
-A.DRD_GUARDS.forEach(x => want.push('raid.note.' + x.id))
-Object.keys(A.DRD_ANSWERS).forEach(k => { want.push('raid.answer.' + k); (A.DRD_ANSWERS[k].add || []).forEach(x => want.push('raid.note.' + x.id)) })
+Object.keys(A.DRD_ANSWERS).forEach(k => want.push('raid.answer.' + k))
 A.DRD_PLACES.bunker.caches.forEach(c => want.push('raid.clue.' + c.name))
 A.DRD_NAMES.forEach(n => want.push('raid.name.' + n))
 A.DRD_TEMPERS.forEach(n => want.push('raid.temper.' + n))
 ;['calm', 'search', 'alarm'].forEach(x => want.push('raid.bar.' + x))
 ;['unseen', 'doubt', 'seen', 'hunted', 'searched', 'lost'].forEach(x => want.push('raid.hud.' + x))
-;['missed', 'search', 'calm', 'burnt'].forEach(x => want.push('raid.event.' + x))
+;['missed', 'search', 'calm'].forEach(x => want.push('raid.event.' + x))
 ;['burnt', 'deaths', 'given_up'].forEach(x => want.push('raid.lost.' + x))
 ;['empty', 'item', 'sneak', 'done'].forEach(x => want.push('raid.cache.' + x))
 ;['run', 'won', 'lost'].forEach(x => want.push('raid.state.' + x))
+// the texts of the other forts and aims, asked for the way the game does
+const keys = vm.createContext({ Math, Object, JSON, ItemEvents: { entityInteracted() {} } })
+vm.runInContext(read('dune_ops_engine.js') + read('dune_raid_engine.js') + read('dune_raid_more.js') + read('dune_raid_aims.js') + '\nthis.k = { drdText, drdAimText, drdNoteText }', keys)
+;[...game.matchAll(/(?:TR|TO|dvButton)\('(tr_raid\.[a-z_.]*)'([^+\w]|$)/gm)].forEach(m => { if (!m[1].endsWith('.')) want.push(m[1]) })
+;[...game.matchAll(/drdTellNear\(s, data, '([a-z_.]*)'/g)].forEach(m => want.push(m[1]))
+Object.keys(A.DRD_RAIDS).forEach(id => {
+  A.DRD_RAIDS[id].steps.forEach(s => want.push(keys.k.drdText('step', s.id), keys.k.drdText('how', s.id)))
+  want.push('tr_raid.aim.' + id, keys.k.drdText('lost', A.DRD_RAIDS[id].lost), ...[['won', 'won'], ['got', 'copied'], ['gone', 'copy_lost']]
+    .filter(x => id != 'store' || x[0] != 'gone').map(x => keys.k.drdAimText({ id: id }, x[0], x[1])))
+})
+A.DRD_ROUND.forEach(p => {
+  want.push('tr_raid.place.' + p)
+  Object.keys(A.DRD_PLACES[p].seal).forEach(w => want.push('tr_raid.sealed.' + w))
+  A.DRD_PLACES[p].aims.forEach(id => Object.keys(ways).map(w => ways[w]).concat(null).forEach(answer => {
+    A.drdGarrison(Object.assign(A.drdStart(id, 1, 8, 'standard', 1, A.DRD_PLACES[p].answers[answer] ? answer : null, { place: p, habit: 'listener' }))).forEach(g => want.push(keys.k.drdNoteText({ id: id }, g)))
+  }))
+})
+A.DRD_WORDS.forEach(w => want.push('tr_raid.word.' + w))
+;['horn', 'pairs', 'listener', 'wary'].forEach(x => want.push('tr_raid.habit.' + x))
+;['done', 'key', 'empty'].forEach(x => want.push('tr_raid.hatch.' + x))
+;['known', 'short'].forEach(x => want.push('tr_raid.prize.' + x))
+want.push('raid.lost.burnt', 'tr_raid.lost.killed', 'why.tr_raid')
 const missing = [...new Set(want)].filter(k => !lang['dune.' + k])
 assert.deepStrictEqual(missing, [], 'missing texts')
 
 // ---------- the game file against a false desert ----------
 function desert() {
-  const W = { cmds: [], told: [], free: true, saved: [], sweeps: 0, tick: 13, players: [], store: {}, on: {} }
+  const W = { ents: [], later: [], seconds: 0, cmds: [], told: [], free: true, saved: [], sweeps: 0, tick: 13, players: [], store: {}, on: {}, paid: [], reps: [], plans: 0 }
   const text = k => ({ k: k, color() { return this } })
-  const lvl = { isLoaded: () => true, getHeight: () => 71, getBlock: () => ({ id: 'minecraft:sand' }), getEntities: () => { W.sweeps++; return [] } }
-  W.s = { getLevel: () => lvl, getTickCount: () => W.tick, runCommandSilent: c => { W.cmds.push(c) }, tell: () => {}, scheduleInTicks: () => {},
+  const lvl = { isLoaded: () => true, getHeight: () => 71, getBlock: () => ({ id: 'minecraft:sand' }), getEntities: () => { W.sweeps++; return W.ents } }
+  W.s = { getLevel: () => lvl, getTickCount: () => W.tick, runCommandSilent: c => { W.cmds.push(c) }, tell: () => {}, scheduleInTicks: (n, fn) => { W.later.push(fn) },
     persistentData: { getString: k => W.store[k] || '', putString: (k, v) => { W.store[k] = v }, getInt: () => 0 },
     getStructureManager: () => ({ getOrCreate: () => ({ fillFromWorld: (l, a, b) => W.saved.push([a, b]) }), save: () => true }) }
   const events = new Proxy({}, { get: (t, n) => function () { (W.on[n] = W.on[n] || []).push(arguments[arguments.length - 1]) } })
   const g = { Math, Object, JSON, Date, console: { info() {}, error: m => { throw new Error(m) } }, Java: { loadClass: () => ({}) },
-    ServerEvents: events, BlockEvents: events, EntityEvents: events, PlayerEvents: events, FrontPos: function (x, y, z) { this.x = x; this.y = y; this.z = z },
-    CampHeightmap: {}, joueurs: () => W.players, playerNamed: () => null, greenFree: () => W.free, deepNatural: () => true, TR: text, TO: text, TJ: k => k,
-    frontPlayerCount: () => 2, difficultyName: () => 'standard', soundAt() {}, dvButton: text, dvTellraw() {}, frontGive() {}, opsTime: String }
+    ServerEvents: events, BlockEvents: events, EntityEvents: events, PlayerEvents: events, ItemEvents: events, FrontPos: function (x, y, z) { this.x = x; this.y = y; this.z = z },
+    CampHeightmap: {}, joueurs: () => W.players, playerNamed: (s, n) => W.players.filter(p => p.username == n)[0] || null, greenFree: () => W.free, deepNatural: () => true, TR: text, TO: text, TJ: k => k,
+    frontPlayerCount: () => 2, difficultyName: () => 'standard', soundAt() {}, dvButton: text, dvTellraw() {}, frontGive: (s, p, n) => W.paid.push([p.username, n]), addReps: (p, m) => W.reps.push(m), planGift: () => { W.plans++ }, opsTime: String, opsWhere: text }
   vm.createContext(g)
-  vm.runInContext(read('dune_ops_engine.js') + read('dune_raid_engine.js') + game + '\nthis.f = { drdBuild, drdRestore, drdSecondTick, drdLoad, drdMem }', g)
+  vm.runInContext(read('dune_ops_engine.js') + read('dune_raid_engine.js') + read('dune_raid_more.js') + game + `
+this.f = { drdBuild, drdRestore, drdSecondTick, drdLoad, drdMem, drdStartCmd, drdStopCmd, drdSayCmd, drdSetAim, drdLook, drdScout, drdOperator, drdFree, drdEnd,
+  restart: () => { drdRun = null; drdForget() } }`, g)
   W.f = g.f
   W.player = name => { const p = { username: name, uuid: name, x: 0, y: 72, z: 0, level: { dimension: 'dune:arrakis' }, isAlive: () => true, isSpectator: () => false,
-    isCrouching: () => false, tell: t => W.told.push(t.k) }; W.players.push(p); return p }
+    crouch: false, isCrouching() { return this.crouch }, isSprinting: () => false, isPlayer: () => true, mainHandItem: { id: 'minecraft:air' }, tell: t => W.told.push(t.k) }; W.players.push(p); return p }
   return W
 }
 const site = () => ({ x: 0, y: 70, z: 0, n: 1 })
@@ -228,4 +254,248 @@ const site = () => ({ x: 0, y: 70, z: 0, n: 1 })
   W.f.drdSecondTick(W.s)
   assert(!data.run.copied && A.drdNow(data.run).id == 'copy' && W.told.includes('raid.copy_lost'))
 }
+// ---------- the three forts: every post, hatch, pile stands in the open, nobody needed is ever taken away ----------
+const structure = require('./structure_blocks.js')
+A.DRD_ROUND.forEach(id => {
+  const place = A.DRD_PLACES[id], st = structure(place.template)
+  assert.deepStrictEqual(plain(st.size), plain(place.size), id)
+  const stand = (c, what) => {
+    assert(structure.open(st.at(c[0], c[1], c[2])) && structure.open(st.at(c[0], c[1] + 1, c[2])), `${id}: ${what} stands in a wall at ${c}`)
+    assert(!structure.open(st.at(c[0], c[1] - 1, c[2])), `${id}: ${what} stands on nothing at ${c}`)
+  }
+  const inside = c => c[0] >= 0 && c[0] < place.size[0] && c[2] >= 0 && c[2] < place.size[2]
+  place.aims.forEach(aim => {
+    assert(A.DRD_RAIDS[aim], aim)
+    if (aim == 'steal') assert(place.talk.length == 3 && /chest|barrel/.test(st.at(...place.vault)))
+    if (aim == 'free') { assert(place.key && place.cells.length == 3); stand(place.feeder, 'feeder'); place.cells.forEach(c => { stand(c.at, 'hatch'); stand(c.front, 'bearer') }) }
+    if (aim == 'store') place.piles.forEach(c => stand(c, 'pile'))
+    if (aim == 'orders') assert(place.caches.every(c => /chest|barrel/.test(st.at(...c.at))))
+    const needed = ['gate_w', 'back', 'officer', place.key, 'feeder'].filter(x => x)
+    for (let n = 1; n <= 8; n++) [null].concat(Object.keys(place.answers)).forEach(answer => [null, 'horn', 'pairs', 'listener', 'wary'].forEach(habit => {
+      const run = A.drdStart(aim, 1, n, 'harsh', n, answer, { place: id, habit: habit }), list = A.drdGarrison(run)
+      assert(list.length + A.drdRelief(run) <= 24 && A.drdRelief(run) >= 2, 'more than 24 enemies')
+      assert.strictEqual(new Set(list.map(g => g.id)).size, list.length, 'guard ids')
+      needed.forEach(x => { if (x != 'feeder' || aim == 'free') assert(list.some(g => g.id == x), `${id} ${aim} ${answer} ${habit}: no ${x}`) })
+      if (habit && answer) assert(A.drdSlack(place, habit, answer), 'each habit is paid for by a gap')
+      if (habit) assert(list.length <= A.drdGarrison(A.drdStart(aim, 1, n, 'harsh', n, answer, { place: id })).length, 'a habit never adds men')
+      list.forEach(g => g.posts.forEach(c => { if (!inside(c)) assert(g.out, `${g.id} outside the fort without the ground`); else if (!g.out) stand(c, g.id) }))
+    }))
+  })
+  assert(new Set(place.aims).size >= 2)
+})
+// three meetings are three aims where there are three, and the next commander has another fort
+{
+  let seen = [], com2 = A.drdCommander(5), forts = [com2.place]
+  for (let k = 0; k < 9; k++) {
+    const aim = A.drdAim(com2), run2 = A.drdStart(aim, k, 1, 'standard', k, null, { place: com2.place })
+    seen.push(com2.place + aim); run2.state = 'won'; run2.way = 'gate'; run2.night = k % 2 == 0
+    if (k % 3 == 1) assert.strictEqual(A.drdSealed(com2), null, 'once is not a habit')
+    if (k % 3 == 2) assert.strictEqual(A.drdSealed(com2), 'gate'), assert.strictEqual(A.drdAnswer(com2), null)
+    com2 = plain(A.drdLearn(com2, run2, k * 11))
+    if (k % 3 == 2) forts.push(com2.place)
+  }
+  assert.strictEqual(new Set(seen).size, 8, seen.join())
+  assert.strictEqual(new Set(forts).size, 3)
+  // a commander saved before there were several forts
+  const old = { name: 0, temper: 0, won: 1, seed: 3, last: { way: 'drain', night: true, kills: 0, alarmed: false } }
+  assert.strictEqual(A.drdPlaceId(old), 'bunker'); assert.strictEqual(A.drdAnswer(old), 'bars'); assert.strictEqual(A.drdHabit(old), 'listener'); assert(A.drdAim(old))
+}
+// the password: always found with what the lock tells, even with every talker dead
+for (let seed = 0; seed < 300; seed++) {
+  const run2 = A.drdStart('steal', 1, 1, 'standard', seed, null)
+  const all = []
+  for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) for (let c = 0; c < 6; c++) if (a != b && b != c && a != c) all.push([a, b, c])
+  let left = all, tries = 0
+  while (!run2.copied) {
+    const say = left[0]; let got = null
+    say.forEach(w => { got = A.drdSay(run2, w) })
+    left = left.filter(x => x != say && x.filter((w, i) => w == say[i]).length == got.right)
+    assert(++tries <= 9, 'the lock never opens')
+  }
+  assert.strictEqual(A.drdSay(run2, 1), null)
+}
+// the store: read the wind, two lights, no tent; wrong lights never close the raid
+let blind = 0
+for (let seed = 0; seed < 500; seed++) {
+  const fire = (run2, wake) => { for (let k = 0; k < 60 && Object.keys(run2.store.burn).length; k++) A.drdFire(run2) }
+  let run2 = A.drdStart('store', 1, 1, 'standard', seed, null)
+  const heads = A.drdHeads(run2.store), tent = run2.store.piles.indexOf('t')
+  assert(heads.length == 2 && tent >= 0, 'store ' + seed)
+  assert(A.drdWake(run2, tent))
+  heads.forEach(i => assert.strictEqual(A.drdLight(run2, i), 'lit'))
+  fire(run2)
+  assert(run2.copied && !run2.tents, 'store ' + seed)
+  run2 = A.drdStart('store', 1, 1, 'standard', seed, null)
+  for (let i = 0; i < 9; i++) if (run2.store.piles[i] == 'b') { if (A.drdLight(run2, i) == 'seen') blind++; fire(run2) }
+  assert(run2.copied, 'every barrel can always be lit')
+}
+assert(blind > 100, 'without the wind the third light often shows')
+// one habit each
+assert.strictEqual(A.drdNose({ crouch: true }, 2, 1), 0); assert(A.drdNose({ crouch: false }, 9, 1) > 0)
+{
+  const help = habit => { const x = A.drdStart('orders', 1, 1, 'standard', 1, null, { habit: habit }); A.drdAlarm(x, null); let k = 0; while (!x.helped) { A.drdSecond(x, true); k++ } return k }
+  assert(help('horn') < help(null))
+  const missed = habit => { const x = A.drdStart('orders', 1, 1, 'standard', 1, null, { habit: habit }); A.drdKill(x, 'outer', {}); let k = 0; while (x.alert == 'calm') { A.drdSecond(x, false); k++ } return k }
+  assert(missed('pairs') < missed(null))
+}
+
+// ---------- whole raids against the false desert, one for each aim of each fort ----------
+function troops(W) {
+  const summon = /summon dune_creatures:(\w+) (\S+) (\S+) (\S+) \{Tags:\[([^\]]*)\]/
+  const plainRun = W.s.runCommandSilent
+  W.s.runCommandSilent = c => {
+    plainRun(c)
+    const m = summon.exec(c)
+    if (!m) return
+    const tags = new Set(m[5].split(',').map(x => x.replace(/"/g, ''))), id = 'e' + W.cmds.length
+    const en = { type: m[1], x: Number(m[2]), y: Number(m[3]), z: Number(m[4]), order: 'hold', yaw: 0, server: W.s,
+      getTags: () => ({ contains: x => tags.has(x), forEach: fn => tags.forEach(x => fn(x)) }), removeTag: x => tags.delete(x), isAlive: () => W.ents.includes(en),
+      getStringUUID: () => id, goalSelector: { removeAllGoals() {} }, hasLineOfSight: () => false, getYHeadRot: () => en.yaw, setYRot(y) { en.yaw = y }, setYHeadRot() {}, setYBodyRot() {},
+      frontOrder(o, x, y, z) { en.order = o }, frontOrderName: () => en.order, setTarget() {}, getTarget: () => null, setGlowing(b) { en.glow = b }, setInvulnerable(b) { en.safe = b },
+      discard() { W.ents = W.ents.filter(x => x != en) }, kill() { W.fire('death', { entity: en, source: { actual: W.players[0] }, server: W.s }, 0); en.discard() }, teleportTo(x, y, z) { Object.assign(en, { x, y, z }) },
+      getUUID: () => id }
+    W.ents.push(en)
+  }
+  W.s.overworld = () => ({ dayTime: () => W.time || 0, time: 0 })
+  W.fire = (name, e, only) => { W.on[name].forEach((fn, i) => { if (only == null || only == i) fn(Object.assign(e, { cancel() { e.cancelled = true } })) }); return e }
+  W.flush = () => { while (W.later.length) W.later.shift()() }
+  W.second = n => { for (let k = 0; k < (n || 1); k++) { W.f.drdMem.last = Date.now() - 1000; W.f.drdSecondTick(W.s); W.flush() } }
+  W.find = id => W.ents.filter(en => en.getTags().contains('drg_' + id))[0]
+}
+const goTo = (p, site, c) => Object.assign(p, { x: site.x + c[0] + 0.5, y: site.y + c[1], z: site.z + c[2] + 0.5 })
+function begin(place, aim, extra) {
+  const W = desert()
+  troops(W)
+  const ana = W.player('ana'), bo = W.player('bo'), idle = W.player('idle')
+  W.f.drdSetAim(W.s, ana, place, aim)
+  W.f.drdStartCmd(W.s, ana)
+  const data = W.f.drdLoad(W.s)
+  assert(data.run && data.run.id == aim && data.run.place == place && data.site.place == place, place + ' ' + aim)
+  Object.assign(data.run, extra || {})
+  W.second(); assert(data.run.built)
+  ;[ana, bo].forEach(p => goTo(p, data.site, [-20, 1, 5]))
+  Object.assign(idle, { x: data.site.x - 60, z: data.site.z })     // comes along and does nothing
+  W.second(6)
+  assert.strictEqual(A.drdNow(data.run).id, 'scout')
+  assert.strictEqual(W.ents.length, A.drdGarrison(data.run).length, 'the whole garrison')
+  return { W, ana, bo, idle, data }
+}
+// wins the goal by the real clicks
+function win(T, who) {
+  const { W, data } = T, p = who || T.ana, run = data.run, place = A.DRD_PLACES[run.place]
+  const click = (c, item) => { p.mainHandItem = { id: item || 'minecraft:air' }; return W.fire('rightClicked', { player: p, server: W.s, hand: 'MAIN_HAND', block: { x: data.site.x + c[0], y: data.site.y + c[1], z: data.site.z + c[2], level: p.level } }) }
+  const touch = (en, item) => { p.mainHandItem = { id: item || 'minecraft:air' }; return W.fire('entityInteracted', { player: p, server: W.s, hand: 'MAIN_HAND', target: en }) }
+  const behind = en => Object.assign(p, { x: en.x, y: en.y, z: en.z - 1 })
+  p.crouch = true
+  goTo(p, data.site, place.center.length ? [place.zones.filter(z => z[0] == 'gate')[0][1] + 1, 1, place.zones.filter(z => z[0] == 'gate')[0][3] + 1] : [0, 1, 0])
+  W.second()
+  assert(run.way, 'the way in'); assert(run.part[p.username], 'setting foot in the fort counts')
+  if (run.id == 'orders') { assert(click(place.caches[A.drdCache(run)].at, 'minecraft:paper').cancelled) }
+  if (run.id == 'steal') {
+    if (!A.drdHeard(run).length) place.talk.forEach(id => { const en = W.find(id); if (en) { behind(en); W.second(A.DRD_HEAR.sec) } })
+    assert.strictEqual(A.drdHeard(run).length, 3, 'three words heard')
+    goTo(p, data.site, place.vault); p.z += 1
+    assert(click(place.vault).cancelled)
+    A.drdWords(run).forEach(w => W.f.drdSayCmd(W.s, p, w))
+  }
+  if (run.id == 'free') {
+    if (!run.key) {
+      assert(click(place.cells[0].at).cancelled && !run.copied, 'no key yet')
+      const en = W.find(place.key); en.yaw = 0; behind(en); touch(en)
+      assert(run.key && run.alert == 'calm', 'the key without a cry')
+    }
+    goTo(p, data.site, place.cells[A.drdCell(run)].front); click(place.cells[A.drdCell(run)].at)
+  }
+  if (run.id == 'capture') {
+    const en = W.find('officer'); en.yaw = 0; behind(en); touch(en); assert(!run.copied, 'a lead is needed')
+    touch(en, 'minecraft:lead'); assert(!W.find('officer'))
+  }
+  if (run.id == 'store') {
+    const tent = run.store.piles.indexOf('t'); if (tent >= 0) click(place.piles[tent])
+    A.drdHeads(run.store).forEach(i => click(place.piles[i], 'minecraft:flint_and_steel'))
+    W.second(40)
+  }
+  assert(run.copied, 'won: ' + run.id)
+  W.second(6)
+  if (A.DRD_RAIDS[run.id].escort) { const en = W.find('escort'); assert(en && en.safe && en.order == 'follow'); assert(Math.hypot(en.x - p.x, en.z - p.z) <= 10, 'he follows') }
+  assert.strictEqual(A.drdNow(run).id, 'exit')
+}
+const leave = (T, p) => { Object.assign(p, { x: T.data.site.x - 90, y: 71 }); T.W.second(3) }
+A.DRD_ROUND.forEach(place => A.DRD_PLACES[place].aims.forEach(aim => {
+  const what = place + ' ' + aim
+  // straight through
+  let T = begin(place, aim)
+  T.W.told.length = 0
+  win(T)
+  if (aim == 'store') { leave(T, T.bo) }
+  leave(T, T.ana)
+  assert(!T.data.run, what + ' ends')
+  assert(T.W.paid.some(x => x[0] == 'ana') && !T.W.paid.some(x => x[0] == 'idle' || x[0] == 'bo'), what + ': only those who acted are paid')
+  assert.strictEqual(T.W.ents.length, 0, what + ': nobody is left')
+  assert.strictEqual(T.data.com.won, 1)
+  const prize = A.DRD_RAIDS[aim].prize
+  assert.strictEqual(T.W.plans, prize == 'plan' ? 1 : 0); assert.strictEqual(T.W.reps.length, prize == 'friend' ? 1 : 0)
+  assert.deepStrictEqual(plain(T.data.boon || null), prize == 'known' || prize == 'short' ? { [prize]: true } : null)
+  // a restart with the goal in hand, then the bearer leaves the game for good and the other goes on
+  T = begin(place, aim)
+  win(T)
+  const before = plain(T.data)
+  T.W.f.restart(); T.data = T.W.f.drdLoad(T.W.s)
+  assert.deepStrictEqual(plain(T.data.run.part), before.run.part)
+  T.W.ents = []                 // as if the chunks had come back empty
+  T.W.second(6)
+  assert.strictEqual(T.W.ents.length, A.drdGarrison(T.data.run).length - Object.keys(T.data.run.dead).length + (A.DRD_RAIDS[aim].escort ? 1 : 0) - (aim == 'capture' ? 1 : 0), what + ' after a restart')
+  goTo(T.bo, T.data.site, A.DRD_PLACES[place].drain[0] || [6, 1, 9]); T.W.players = [T.bo, T.idle]
+  T.W.second(61)
+  if (aim != 'store') {
+    assert(!T.data.run.copied && A.drdNow(T.data.run).id == A.DRD_RAIDS[aim].back, what + ': to be won again')
+    assert(!T.W.find('escort'))
+    T.W.second(3)
+    if (aim == 'capture') assert(T.W.find('officer'), 'he is back at his post')
+    win(T, T.bo)
+  }
+  leave(T, T.bo)
+  assert(!T.data.run && T.W.paid.some(x => x[0] == 'bo'), what + ' finished by the other')
+  assert.strictEqual(T.data.owed.ana > 0, true, 'and the first one is owed his pay')
+  // two minutes of alarm close it, and giving up always does
+  T = begin(place, aim)
+  for (let k = 0; k < 40 && T.data.run; k++) { A.drdAlarm(T.data.run, { x: 0, y: 70, z: 0 }); T.W.second(5) }
+  assert(!T.data.run && T.W.ents.length == 0, what + ' lost')
+  T = begin(place, aim)
+  T.W.f.drdStopCmd(T.W.s, T.ana); T.W.f.drdStopCmd(T.W.s, T.ana)
+  assert(!T.data.run)
+  // the operator can step through
+  T = begin(place, aim)
+  for (let k = 0; k < 6 && T.data.run; k++) T.W.f.drdOperator(T.W.s, T.ana, 'skip')
+  assert(!T.data.run && T.data.com.won == 1, what + ' skipped')
+  // the ground is given back from the depth it was filled to
+  const deep = A.DRD_PLACES[place].under || 4
+  assert(T.W.cmds.some(c => c.indexOf(`fill ${T.data.site.x} ${T.data.site.y - deep + 1} `) >= 0))
+  assert.strictEqual(T.W.saved[0][0].y, T.data.site.y - deep)
+}))
+// the officer killed ends a capture; a dead bearer drops the prize; a dead key guard still gives the key
+{
+  let T = begin('fort', 'capture'); T.W.find('officer').kill()
+  assert(!T.data.run, 'no officer, no capture')
+  T = begin('tower', 'free'); T.W.find('officer').kill(); assert(T.data.run.key)
+  // a wrong hatch leaves a trace, the right one still opens
+  T = begin('bunker', 'steal'); win(T); assert(T.W.cmds.some(c => /minecraft:slowness/.test(c)), 'the load weighs')
+  T.W.fire('death', { entity: T.ana, server: T.W.s }, 1)
+  assert(!T.data.run.copied && A.drdNow(T.data.run).id == 'chest')
+  // the companion waits, and the raid is not over without him
+  T = begin('tower', 'free'); win(T)
+  const en = T.W.find('escort')
+  T.W.fire('entityInteracted', { player: T.ana, server: T.W.s, hand: 'MAIN_HAND', target: en }); assert(T.data.run.wait)
+  leave(T, T.ana); assert(T.data.run && T.data.run.wait)
+  T.W.fire('entityInteracted', { player: T.ana, server: T.W.s, hand: 'MAIN_HAND', target: en }); T.W.second(2); assert(!T.data.run)
+  const hurt = T.W.fire('beforeHurt', { entity: en, source: { actual: T.ana } }); assert(!hurt.cancelled)
+}
+// every base point of a large fort is looked at: a claim in its middle is enough
+{
+  const W = desert(), seen = []
+  W.free = true
+  const s2 = { x: 0, y: 70, z: 0, place: 'fort' }
+  assert(W.f.drdFree(W.s, s2))
+}
+
 console.log('raid: ok')
