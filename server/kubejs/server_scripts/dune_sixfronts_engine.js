@@ -1,5 +1,5 @@
 // The six aims of a front, without a single game call (tested by tools/test_sixfronts.js).
-// docs/LIVING_STORY.md, section 10. attack stays the battle of dune_front_engine.js; the five others are here.
+// docs/LIVING_STORY.md, section 9.12. attack stays the battle of dune_front_engine.js; the five others are here.
 // f.aim is saved with the operation; an operation without it (an older save) is an attack.
 // A battle is one object (sixBegin) fed with what the game sees, once a second (sixStep). It only lives in memory.
 
