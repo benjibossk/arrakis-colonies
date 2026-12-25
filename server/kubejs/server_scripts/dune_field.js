@@ -118,7 +118,7 @@ function fieldSecond(s) {
   if (!fieldMem.clean) { fieldMem.clean = true; fieldScan(s) } // soldiers of before a /reload, loaded already
   if (fieldMem.owed && fieldMem.clock % 5 == 0) fieldPay(s)
   // the systems say whether they have something in the world; without it no entity is looked at
-  const busy = convoyShown(s) || outpostShown(s)
+  const cart = convoyShown(s), busy = outpostShown(s) || cart
   if (!busy && !fieldMem.live) { fieldPeace(s); return }
   const ix = fieldScan(s)
   const war = convoySecond(s, ix), siege = outpostSecond(s, ix)

@@ -2,7 +2,7 @@
 // What must hold: goods and orders are never copied nor lost, nothing stays in the world, almost no cost when idle.
 const assert = require('assert')
 const { makeWorld, boot, player, seconds, kill, tagged, restart } = require('./fake_game.js')
-const FILES = ['dune_convoy_engine.js', 'dune_war_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js', 'dune_outpost.js']
+const FILES = ['dune_convoy_engine.js', 'dune_war_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js', 'dune_outpost_engine.js', 'dune_outpost.js']
 const NAMES = ['convoyMem', 'convoyGet', 'convoyFill', 'convoyHire', 'convoyLeave', 'convoyCancel', 'convoyCard', 'convoyTest', 'frontForceOpen', 'frontTest', 'frontCommandGroup', 'frontCard', 'frontSite',
   'frontEnd', 'warGet', 'warPut', 'fieldMem', 'FRONT_SQUADS', 'FRONT_FOES', 'FRONT_CHIEFS', 'FRONT_NEEDS']
 const BREAD = 'minecraft:bread', SHEET = 'create:iron_sheet', ORDER = 'dune:muster_atreides'

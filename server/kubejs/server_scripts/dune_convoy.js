@@ -154,7 +154,11 @@ function convoyEnd(s, c, how) {
     })
     Object.keys(share.value).forEach(id => { all.by[id] = (all.by[id] || 0) + share.value[id] })
     frontKeep(s, 'dune_front_gave', all)
-  } else if (place) outpostStock(s, place.to, share.have)
+  } else if (place) {
+    outpostStock(s, place.to, share.have)
+    // the House pays for the road; what a post eats in a day keeps this small
+    Object.keys(share.value).forEach(id => fieldGive(s, id, 'dune:solari', Math.floor(share.value[id] / 6)))
+  }
   const joined = convoyDisband(s, c, place, st)
   if (place && place.to == 'front') warPut(s, st)
   convoyRefund(s, share.back)
