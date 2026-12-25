@@ -343,7 +343,7 @@ function battleScan(s) {
         else if (tag.indexOf('dbc') == 0) r.co = Number(tag.substring(3))
       })
       ix.all.push(r)
-    } else if (tags.contains('dune_front') || tags.contains('dop') || tags.contains('dune_field')) ix.others++
+    } else if (tags.contains('dune_front') || tags.contains('dop') || tags.contains('dune_field') || tags.contains('drd')) ix.others++
     else if (tags.contains('dune_battle_car')) ix.car.push({ en: en, mine: tags.contains(BATTLE_SESSION) })
     else if (tags.contains('dune_battle_loan')) ix.loan.push(en)
   })

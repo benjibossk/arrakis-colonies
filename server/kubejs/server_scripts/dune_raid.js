@@ -1,0 +1,597 @@
+// The quiet raids in the game: the fort, the guards who look and listen, the alarm, the times, the commands.
+// The rules and the data are in dune_raid_engine.js (tested by tools/test_raid.js), the step clock in dune_ops_engine.js.
+// Saved in persistentData 'dune_raid' { num, com, run, site, old, owed }, finished raids in 'dune_raid_history'.
+// The guards are calm by themselves: the soldiers of the "theirs" side only go for front fighters, so this script alone
+// decides when they see. After a restart those of the former session are discarded and the living ones put back.
+
+const DRD_SESSION = 'drds' + Math.floor(Math.random() * 1e9)
+const DRD_DIM = 'dune:arrakis'
+const DRD_BAR = 'dune:raid'
+const DRD_SOLDIERS = ['dune_front', 'dune_battle', 'dop', 'dune_field', 'drd'] // what counts in the limit of soldiers
+const drdMem = { eyes: {}, round: {}, notes: {}, told: {}, look: {}, confirm: {}, loaded: 0, last: 0, seen: false, bar: '', full: false }
+let drdRun = null   // the live raid, read once from the save then kept here
+
+const $DrdLook = Java.loadClass('net.minecraft.world.entity.ai.goal.LookAtPlayerGoal')
+const $DrdGlance = Java.loadClass('net.minecraft.world.entity.ai.goal.RandomLookAroundGoal')
+
+// ---------- saved data ----------
+function drdLoad(s) {
+  if (drdRun) return drdRun
+  const raw = String(s.persistentData.getString('dune_raid') || '')
+  drdRun = raw == '' ? { num: 0, com: null, run: null, site: null, old: [], owed: {} } : JSON.parse(raw)
+  return drdRun
+}
+const drdSave = s => s.persistentData.putString('dune_raid', JSON.stringify(drdRun))
+ServerEvents.loaded(e => { drdRun = null })
+const drdHistory = s => JSON.parse(String(s.persistentData.getString('dune_raid_history') || '') || '[]')
+const drdLive = data => !!data.run && data.run.state == 'run'
+const drdCmd = (s, cmd) => s.runCommandSilent(`execute in ${DRD_DIM} run ${cmd}`)
+const drdCenter = site => ({ dim: DRD_DIM, x: site.x + DRD_PLACES.bunker.center[0], z: site.z + DRD_PLACES.bunker.center[1] })
+const drdDist = (p, site) => { const c = drdCenter(site); return String(p.level.dimension) == DRD_DIM ? Math.hypot(p.x - c.x, p.z - c.z) : 1e9 }
+const drdRel = (site, o) => ({ x: o.x - site.x, y: o.y - site.y, z: o.z - site.z })
+const drdRaiders = s => joueurs(s).filter(p => p.isAlive() && !p.isSpectator() && String(p.level.dimension) == DRD_DIM)
+const drdLoaded = (s, x, z) => s.getLevel(DRD_DIM).isLoaded(new FrontPos(x, 64, z))
+const drdFortLoaded = (s, site) => [[-5, -5], [25, -5], [-5, 24], [25, 24]].every(c => drdLoaded(s, site.x + c[0], site.z + c[1]))
+const drdGround = (s, x, z) => Number(s.getLevel(DRD_DIM).getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, x, z))
+const drdTag = data => 'drr' + data.run.num
+
+// ---------- the place ----------
+// Open flat ground, natural, outside every colony and claim
+function drdFits(s, x, z) {
+  const lvl = s.getLevel(DRD_DIM), at = { x: x, y: 0, z: z }
+  if (!drdFortLoaded(s, at)) return null
+  let heights = []
+  for (let dx = -4; dx <= 24; dx += 4) for (let dz = -4; dz <= 24; dz += 4) {
+    let y = drdGround(s, x + dx, z + dz) - 1
+    if (!deepNatural(String(lvl.getBlock(x + dx, y, z + dz).id))) return null   // dune_storms.js
+    heights.push(y)
+  }
+  heights.sort((a, b) => a - b)
+  if (heights[heights.length - 1] - heights[0] > 3) return null
+  if (![[-8, -8], [28, -8], [-8, 28], [28, 28], [10, 10]].every(c => greenFree(lvl, x + c[0], z + c[1]))) return null   // dune_green.js
+  return { x: x, y: heights[Math.floor(heights.length / 2)], z: z }
+}
+function drdFind(s, p) {
+  for (let i = 0; i < 80; i++) {
+    let a = Math.random() * Math.PI * 2, d = i < 50 ? 96 + Math.random() * 48 : 64 + Math.random() * 32
+    let found = drdFits(s, Math.floor(p.x + Math.cos(a) * d) - 10, Math.floor(p.z + Math.sin(a) * d) - 10)
+    if (found) return found
+  }
+  return null
+}
+// The ground is saved once, then the fort is put back whole before every raid, with the commander's last idea
+function drdBuild(s, data) {
+  const site = data.site, run = data.run, place = DRD_PLACES[DRD_RAIDS[run.id].place]
+  const lvl = s.getLevel(DRD_DIM), x = site.x, y = site.y, z = site.z
+  if (!site.saved) {
+    let manager = s.getStructureManager(), id = 'dune:raid_' + site.n
+    manager.getOrCreate(id).fillFromWorld(lvl, new FrontPos(x - 1, y - 1, z - 1), new FrontPos(place.size[0] + 2, place.size[1] + 2, place.size[2] + 2), false, null)
+    if (!manager.save(id)) { console.error('[raid] the ground could not be saved, no fort'); return false }
+    site.saved = true
+  }
+  drdCmd(s, `place template ${place.template} ${x} ${y} ${z}`)
+  // the garrison of the template would add its own people (dune_camps.js)
+  drdCmd(s, `kill @e[type=minecraft:marker,tag=dune_spawn,x=${x},y=${y},z=${z},dx=${place.size[0]},dy=${place.size[1]},dz=${place.size[2]}]`)
+  place.caches.forEach(c => drdCmd(s, `data remove block ${x + c.at[0]} ${y + c.at[1]} ${z + c.at[2]} LootTable`))
+  place.drain.forEach(c => drdCmd(s, `setblock ${x + c[0]} ${y + c[1]} ${z + c[2]} minecraft:air`))
+  const answer = run.answer ? DRD_ANSWERS[run.answer] : null
+  if (answer && answer.bars) answer.bars.forEach(c => drdCmd(s, `setblock ${x + c[0]} ${y + c[1]} ${z + c[2]} minecraft:iron_bars[east=true,west=true]`))
+  if (answer && answer.lamps) answer.lamps.forEach(c => drdCmd(s, `setblock ${x + c[0]} ${y + c[1]} ${z + c[2]} minecraft:sea_lantern`))
+  return true
+}
+// Fallen commanders' forts: the ground is given back when someone is near enough for it to be loaded
+function drdRestore(s, data) {
+  const left = data.old.filter(site => !drdFortLoaded(s, site))
+  if (left.length == data.old.length) return
+  data.old.filter(site => drdFortLoaded(s, site)).forEach(site => drdCmd(s, `place template dune:raid_${site.n} ${site.x - 1} ${site.y - 1} ${site.z - 1}`))
+  data.old = left
+  drdSave(s)
+}
+
+// ---------- the guards ----------
+function drdSoldiers(s, tag) {
+  let found = []
+  s.getLevel(DRD_DIM).getEntities().forEach(en => { if (en.getTags().contains(tag) && en.isAlive()) found.push(en) })
+  return found
+}
+const drdIdOf = en => { let id = ''; en.getTags().forEach(t => { if (String(t).indexOf('drg_') == 0) id = String(t).substring(4) }); return id }
+const drdFiches = run => drdGuards(run.n, run.answer)
+const drdPost = (s, site, fiche, i) => {
+  const c = fiche.posts[i % fiche.posts.length], x = site.x + c[0], z = site.z + c[2]
+  return { x: x, y: fiche.out ? drdGround(s, x, z) : site.y + c[1], z: z }
+}
+function drdRoom(s, wanted) {
+  const limit = s.persistentData.getInt('dune_front_soldiers') || 120
+  let n = 0
+  s.getLevel(DRD_DIM).getEntities().forEach(en => { const tags = en.getTags(); if (DRD_SOLDIERS.some(t => tags.contains(t))) n++ })
+  return Math.max(0, Math.min(wanted, limit - n))
+}
+function drdSummon(s, data, id, troop, at, name) {
+  const named = name ? `,CustomName:'{"translate":"dune.raid.name.${name}","color":"red"}'` : ''
+  drdCmd(s, `summon dune_creatures:${troop} ${at.x + 0.5} ${at.y} ${at.z + 0.5} {Tags:["drd","${DRD_SESSION}","${drdTag(data)}","drg_${id}","drd_new"],` +
+    `DuneSide:"theirs",DuneOrder:"hold",DunePost:[I;${at.x},${at.y},${at.z}],PersistenceRequired:1b${named}}`)
+}
+// A calm man walks slowly and does not turn to stare at whoever comes near
+function drdFresh(s) {
+  drdSoldiers(s, 'drd_new').forEach(en => {
+    en.removeTag('drd_new')
+    try {
+      en.goalSelector.removeAllGoals(g => g instanceof $DrdLook || g instanceof $DrdGlance)
+    } catch (err) { console.warn('[raid] a guard keeps his idle glances: ' + err) }
+    drdPace(s, en, true)
+  })
+}
+function drdPace(s, en, calm) {
+  const who = `${en.getStringUUID()} minecraft:generic.movement_speed modifier`
+  drdCmd(s, `attribute ${who} remove dune:drd_calm`)
+  if (calm) drdCmd(s, `attribute ${who} add dune:drd_calm -0.4 add_multiplied_base`)
+}
+function drdFace(en, yaw) {
+  en.setYRot(yaw)
+  en.setYHeadRot(yaw)
+  en.setYBodyRot(yaw)
+}
+const drdToward = (en, at) => Math.atan2(-(at.x - en.x), at.z - en.z) * 180 / Math.PI
+// Orders are only given when they change: each one starts the walk again
+function drdGo(en, at, key) {
+  const mem = drdMem.round[en.getStringUUID()] || (drdMem.round[en.getStringUUID()] = { i: 0, wait: 0, key: '' })
+  if (mem.key == key) return
+  mem.key = key
+  en.frontOrder('hold', at.x, at.y, at.z, '')
+}
+function drdRound(s, site, en, fiche) {
+  const mem = drdMem.round[en.getStringUUID()] || (drdMem.round[en.getStringUUID()] = { i: 0, wait: 0, key: '' })
+  const at = drdPost(s, site, fiche, mem.i)
+  drdGo(en, at, 'round' + mem.i)
+  if (Math.hypot(en.x - at.x - 0.5, en.z - at.z - 0.5) > 3) return
+  if (fiche.posts.length == 1) { drdFace(en, fiche.face || 0); return }
+  if (++mem.wait >= 6) { mem.wait = 0; mem.i = (mem.i + 1) % fiche.posts.length }
+}
+
+// ---------- alarm ----------
+function drdShout(s, data, en, at) {
+  const run = data.run
+  soundAt(s.getLevel(DRD_DIM), Math.floor(en.x), Math.floor(en.y), Math.floor(en.z), 'minecraft:block.bell.use', 'hostile', 4, 1.2)
+  if (!drdAlarm(run, at)) return
+  drdRaiders(s).filter(p => drdDist(p, data.site) <= 96).forEach(p => p.tell(TR('raid.alarm').color('red')))
+  drdSoldiers(s, drdTag(data)).forEach(g => drdPace(s, g, false))
+  drdSave(s)
+}
+function drdHelpers(s, data) {
+  const run = data.run, c = drdCenter(data.site), a = Math.random() * Math.PI * 2
+  const x = Math.floor(c.x + Math.cos(a) * 40), z = Math.floor(c.z + Math.sin(a) * 40)
+  if (!drdLoaded(s, x, z)) return
+  const n = drdRoom(s, drdHelp(run.n, run.diff))
+  for (let i = 0; i < n; i++) drdSummon(s, data, 'help' + i, 'harkonnen_trooper', { x: x + i % 3, y: drdGround(s, x + i % 3, z + Math.floor(i / 3)), z: z + Math.floor(i / 3) })
+  s.scheduleInTicks(1, () => drdSoldiers(s, 'drd_new').forEach(en => { en.removeTag('drd_new') }))
+  drdRaiders(s).filter(p => drdDist(p, data.site) <= 96).forEach(p => p.tell(TR('raid.help').color('red')))
+}
+
+// ---------- one look ----------
+function drdLook(s, data) {
+  const run = data.run, site = data.site
+  const men = drdSoldiers(s, drdTag(data))
+  if (!men.length) return
+  const near = drdRaiders(s).filter(p => drdDist(p, site) <= 64)
+  const day = Number(s.overworld().dayTime()) % 24000, night = day >= 13000 && day < 23000
+  const fiches = {}, factor = drdFactor(run.diff), state = {}
+  drdFiches(run).forEach(f => { fiches[f.id] = f })
+  drdMem.seen = false
+  // in a search, the two nearest go and look
+  let searchers = {}
+  if (run.alert == 'search' && run.last) men.slice().sort((a, b) => Math.hypot(a.x - run.last.x, a.z - run.last.z) - Math.hypot(b.x - run.last.x, b.z - run.last.z))
+    .slice(0, 2).forEach(en => { searchers[en.getStringUUID()] = true })
+  men.forEach(en => {
+    const id = en.getStringUUID(), g = drdMem.eyes[id] || (drdMem.eyes[id] = drdEye())
+    const eye = { x: en.x, y: en.y, z: en.z, yaw: Number(en.getYHeadRot()) }
+    let best = 0, prey = null
+    near.forEach(p => {
+      if (Math.abs(p.x - en.x) > 30 || Math.abs(p.z - en.z) > 30) return
+      const env = { night: night, lamps: run.answer == 'lamps' && p.z - site.z > 14, los: en.hasLineOfSight(p), factor: factor }
+      const gain = drdSense(eye, { x: p.x, y: p.y, z: p.z, crouch: p.isCrouching(), sprint: p.isSprinting() }, env)
+      if (gain > best) { best = gain; prey = p }
+    })
+    if (prey) { drdMem.seen = true; g.who = String(prey.username) }
+    const out = drdWatch(g, best, prey ? { x: Math.floor(prey.x), y: Math.floor(prey.y), z: Math.floor(prey.z) } : null)
+    if (out == 'doubt') soundAt(s.getLevel(DRD_DIM), Math.floor(en.x), Math.floor(en.y), Math.floor(en.z), 'minecraft:item.armor.equip_leather', 'hostile', 1, 0.8)
+    if (out == 'shout') drdShout(s, data, en, g.at)
+    if (out == 'lost' && g.who) state[g.who] = 'lost'
+    if (g.who && g.full) state[g.who] = 'seen'
+    else if (g.who && g.m > 0 && state[g.who] != 'seen') state[g.who] = 'doubt:' + Math.floor(g.m)
+    const fiche = fiches[drdIdOf(en)]
+    if (run.alert == 'alarm') {
+      if (prey) { en.setTarget(prey); run.last = g.at } else if (!en.getTarget() && run.last) drdGo(en, run.last, 'alarm' + run.last.x + ',' + run.last.z)
+    } else if (g.doubt || g.full) {
+      drdGo(en, { x: Math.floor(en.x), y: Math.floor(en.y), z: Math.floor(en.z) }, 'doubt')
+      if (g.at) drdFace(en, drdToward(en, g.at))
+    } else if (searchers[id]) drdGo(en, run.last, 'search' + run.last.x + ',' + run.last.z)
+    else if (fiche) drdRound(s, site, en, fiche)
+  })
+  // what each raider knows of himself
+  near.forEach(p => {
+    const name = String(p.username)
+    let mine = state[name] || (run.alert == 'alarm' ? 'hunted' : run.alert == 'search' ? 'searched' : 'unseen')
+    const line = mine.indexOf('doubt:') == 0 ? TR('raid.hud.doubt', mine.substring(6)).color('yellow')
+      : TR('raid.hud.' + mine).color(mine == 'unseen' || mine == 'lost' ? 'green' : 'red')
+    p.displayClientMessage(line, true)
+  })
+}
+// Scouting: crouch and keep a man in the middle of the eye
+function drdScout(s, data) {
+  const run = data.run, place = DRD_PLACES[DRD_RAIDS[run.id].place]
+  const fiches = {}
+  drdFiches(run).forEach(f => { fiches[f.id] = f })
+  const men = drdSoldiers(s, drdTag(data))
+  drdRaiders(s).filter(p => p.isCrouching() && drdDist(p, data.site) <= 80).forEach(p => {
+    const look = p.getLookAngle(), name = String(p.username)
+    men.forEach(en => {
+      const id = drdIdOf(en), fiche = fiches[id]
+      if (!fiche || drdMem.notes[id]) return
+      const dx = en.x - p.x, dy = en.y + 1.2 - p.getEyeY(), dz = en.z - p.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz)
+      if (d > 48 || (dx * look.x() + dy * look.y() + dz * look.z()) / d < 0.995 || !p.hasLineOfSight(en)) return
+      const key = name + ':' + id
+      drdMem.look[key] = (drdMem.look[key] || 0) + 1
+      if (drdMem.look[key] < 3) return
+      drdMem.notes[id] = true
+      p.tell(TR('raid.note.' + id).color('aqua'))
+      const wrong = drdClue(run, fiche)
+      if (wrong >= 0) p.tell(TR('raid.clue.' + place.caches[wrong].name).color('yellow'))
+      const a = run.answer ? DRD_ANSWERS[run.answer] : null
+      if (a && !drdMem.told.answer && (a.move && a.move[id] || a.add && a.add.some(g => g.id == id))) {
+        drdMem.told.answer = true
+        p.tell(TR('raid.answer.' + run.answer).color('light_purple'))
+      }
+      drdSave(s)
+    })
+  })
+}
+
+// ---------- the card and the bar ----------
+const drdStepName = step => TR('raid.step.' + step)
+function drdCard(s, p) {
+  const data = drdLoad(s), run = data.run
+  p.tell(TR('raid.title').color('gold'))
+  if (!drdLive(data)) {
+    p.tell(TR('raid.about').color('gray'))
+    if (data.com && data.com.last) p.tell(TR('raid.commander', TR('raid.name.' + DRD_NAMES[data.com.name]), TR('raid.temper.' + DRD_TEMPERS[data.com.temper])).color('red'))
+    dvTellraw(s, p, [dvButton('raid.button.start', 'aqua', '/dune_raid start')])
+    return
+  }
+  const step = drdNow(run).id
+  p.tell(TR('raid.commander', TR('raid.name.' + DRD_NAMES[data.com.name]), TR('raid.temper.' + DRD_TEMPERS[data.com.temper])).color('red'))
+  p.tell(TR('raid.now', String(run.step + 1), String(DRD_RAIDS[run.id].steps.length), drdStepName(step)).color('white'))
+  p.tell(TR('raid.how.' + step).color('gray'))
+  p.tell(opsWhere(p, drdCenter(data.site)))   // dune_ops.js
+  Object.keys(run.clues).forEach(id => p.tell(TR('raid.clue.' + DRD_PLACES[DRD_RAIDS[run.id].place].caches[run.clues[id]].name).color('yellow')))
+  dvTellraw(s, p, [dvButton('raid.button.stop', 'red', '/dune_raid stop')])
+}
+function drdBarOff(s) {
+  s.runCommandSilent(`bossbar remove ${DRD_BAR}`)
+  drdMem.bar = ''
+}
+function drdBar(s, data) {
+  const run = data.run, near = drdRaiders(s).filter(p => drdDist(p, data.site) <= 200).map(p => String(p.username))
+  const key = [run.step, run.alert, near.join()].join('|')
+  if (drdMem.bar == key) return
+  if (!drdMem.bar) {
+    s.runCommandSilent(`bossbar add ${DRD_BAR} ""`)
+    s.runCommandSilent(`bossbar set ${DRD_BAR} max 4`)
+  }
+  drdMem.bar = key
+  const color = run.alert == 'alarm' ? 'red' : run.alert == 'search' ? 'yellow' : 'green'
+  s.runCommandSilent(`bossbar set ${DRD_BAR} name ${JSON.stringify(['', TO('raid.bar.' + run.alert), ' - ', TO('raid.step.' + drdNow(run).id)])}`)
+  s.runCommandSilent(`bossbar set ${DRD_BAR} color ${color}`)
+  s.runCommandSilent(`bossbar set ${DRD_BAR} value ${run.step + 1}`)
+  s.runCommandSilent('tag @a remove drd_bar')
+  near.forEach(name => s.runCommandSilent(`tag ${name} add drd_bar`))
+  s.runCommandSilent(`bossbar set ${DRD_BAR} players @a[tag=drd_bar]`)
+}
+
+// ---------- the end ----------
+function drdEnd(s, data) {
+  const run = data.run, names = {}
+  run.log.forEach(line => Object.keys(line.players).forEach(n => { names[n] = true }))
+  const past = drdHistory(s)
+  past.unshift({ id: run.id, n: run.n, won: run.state == 'won', log: run.log })
+  s.persistentData.putString('dune_raid_history', JSON.stringify(past.slice(0, 12)))
+  drdBarOff(s)
+  drdSoldiers(s, drdTag(data)).forEach(en => en.discard())
+  if (run.state == 'won') {
+    let pay = drdPay(run, data.com.won == 0)
+    Object.keys(names).forEach(name => {
+      const p = playerNamed(s, name)
+      if (p) frontGive(s, p, pay)   // dune_front.js
+      else data.owed[name] = (data.owed[name] || 0) + pay
+    })
+    s.tell(TR(drdClean(run) ? 'raid.won_clean' : 'raid.won').color('green'))
+    if (typeof eraDeed == 'function') eraDeed(s, 'raid_fort')   // dune_eras.js
+    let before = data.com
+    data.com = drdLearn(before, run, Math.floor(Math.random() * 1e6))
+    if (data.com.won == 0) {
+      // a new commander has his own fort: the ground of this one is given back
+      s.tell(TR('raid.commander_gone', TR('raid.name.' + DRD_NAMES[before.name])).color('gold'))
+      if (data.site.saved) data.old.push(data.site)
+      data.site = null
+    }
+  } else s.tell(TR('raid.lost.' + run.why).color('red'))
+  data.run = null
+  drdSave(s)
+}
+// Closes the step in hand
+function drdAdvance(s, data, skipped) {
+  const run = data.run
+  if (drdNext(run, skipped) == 'won') { drdEnd(s, data); return }
+  drdRaiders(s).filter(p => drdDist(p, data.site) <= 200).forEach(p => {
+    p.tell(TR('raid.next', drdStepName(drdNow(run).id)).color('gold'))
+    p.tell(TR('raid.how.' + drdNow(run).id).color('gray'))
+  })
+  drdSave(s)
+}
+
+// ---------- every second ----------
+function drdSecondTick(s) {
+  const data = drdLoad(s)
+  if (data.old.length) drdRestore(s, data)
+  // the men of a former session, or of a finished raid, leave
+  drdSoldiers(s, 'drd').forEach(en => {
+    if (!en.getTags().contains(DRD_SESSION) || !drdLive(data) || !en.getTags().contains(drdTag(data))) en.discard()
+  })
+  const now = Date.now(), sec = drdMem.last ? Math.min(5, (now - drdMem.last) / 1000) : 1
+  drdMem.last = now
+  if (!drdLive(data)) return
+  const run = data.run, site = data.site, raiders = drdRaiders(s)
+  const near = raiders.filter(p => drdDist(p, site) <= (drdNow(run).id == 'approach' ? 200 : 96))
+  opsClock(run, sec, near.map(p => String(p.username)))   // dune_ops_engine.js
+  if (!raiders.length || !drdFortLoaded(s, site)) { drdMem.loaded = 0; drdSave(s); return }
+  drdMem.loaded++
+  if (!run.built) {
+    if (!drdBuild(s, data)) { data.run = null; drdSave(s); return }
+    run.built = true
+    drdMem.loaded = 0
+    drdSave(s)
+    return
+  }
+  // the garrison, once the chunks have had time to bring back their own
+  if (drdMem.loaded >= 3 && raiders.some(p => drdDist(p, site) <= 112)) {
+    let there = {}
+    drdSoldiers(s, drdTag(data)).forEach(en => { there[drdIdOf(en)] = true })
+    let missing = drdFiches(run).filter(f => !there[f.id] && !run.dead[f.id])
+    let room = missing.length ? drdRoom(s, missing.length) : 0
+    missing.slice(0, room).forEach(f => drdSummon(s, data, f.id, f.troop, drdPost(s, site, f, 0), f.id == 'officer' ? DRD_NAMES[data.com.name] : null))
+    if (room < missing.length && !drdMem.full) { drdMem.full = true; raiders.forEach(p => p.tell(TR('raid.full').color('red'))) }
+    if (room) s.scheduleInTicks(1, () => drdFresh(s))
+  }
+  drdBar(s, data)
+  const events = drdSecond(run, drdMem.seen)
+  events.forEach(ev => {
+    if (ev == 'help') drdHelpers(s, data)
+    else near.forEach(p => p.tell(TR('raid.event.' + ev).color(ev == 'calm' ? 'green' : 'yellow')))
+    if (ev == 'search' || ev == 'calm') drdSoldiers(s, drdTag(data)).forEach(en => { en.setTarget(null); drdPace(s, en, true) })
+  })
+  if (run.state == 'lost') { drdEnd(s, data); return }
+  const step = drdNow(run).id
+  // the way in: the first zone of the fort a raider sets foot in
+  near.forEach(p => {
+    const zone = drdZone(DRD_RAIDS[run.id].place, drdRel(site, p))
+    if (!zone || run.way) return
+    run.way = zone
+    const t = Number(s.overworld().dayTime()) % 24000
+    run.night = t >= 13000 && t < 23000
+  })
+  if (step == 'approach' && raiders.some(p => drdDist(p, site) <= 48)) { drdAdvance(s, data, false); return }
+  if (step == 'scout' && run.way) { drdAdvance(s, data, false); return }
+  if (step == 'copy' && run.copied) { drdAdvance(s, data, false); return }
+  if (step == 'exit') {
+    let holder = raiders.filter(p => String(p.username) == run.holder)[0]
+    if (holder && drdDist(holder, site) >= drdOutNeed(run) && !drdMem.seen) { drdAdvance(s, data, false); return }
+  }
+  drdSave(s)
+}
+ServerEvents.tick(e => {
+  const s = e.server, t = s.getTickCount()
+  if (t % DRD_EVERY != 3) return
+  if (t % 20 == 13) drdSecondTick(s)
+  else {
+    let data = drdLoad(s)
+    if (drdLive(data) && data.run.built) drdScout(s, data)
+  }
+})
+// the guards look twice a second, apart from the rest
+ServerEvents.tick(e => {
+  const s = e.server
+  if (s.getTickCount() % DRD_EVERY != 8) return
+  const data = drdLoad(s)
+  if (drdLive(data) && data.run.built) drdLook(s, data)
+})
+
+// ---------- what the players do ----------
+function drdForget() {
+  Object.assign(drdMem, { eyes: {}, round: {}, notes: {}, told: {}, look: {}, loaded: 0, seen: false, bar: '', full: false })
+}
+function drdStartCmd(s, p) {
+  const data = drdLoad(s)
+  if (drdLive(data)) { p.tell(TR('raid.busy').color('red')); return }
+  if (String(p.level.dimension) != DRD_DIM) { p.tell(TR('raid.from_arrakis').color('red')); return }
+  if (data.site && drdDist(p, data.site) > 600) {
+    if (data.site.saved) data.old.push(data.site)
+    data.site = null
+  }
+  if (!data.site) {
+    let found = drdFind(s, p)
+    if (!found) { p.tell(TR('raid.no_place').color('red')); return }
+    data.site = found
+    data.site.n = data.num + 1
+  }
+  data.num++
+  if (!data.com) data.com = drdCommander(Math.floor(Math.random() * 1e6))
+  data.run = drdStart('orders', data.num, frontPlayerCount(s), difficultyName(s), Math.floor(Math.random() * 1e6), drdAnswer(data.com))
+  drdForget()
+  drdMem.last = Date.now()
+  drdSave(s)
+  s.tell(TR('raid.started', p.username).color('gold'))
+  if (data.run.answer) s.tell(TR('raid.changed', TR('raid.name.' + DRD_NAMES[data.com.name])).color('red'))
+  drdCard(s, p)
+}
+function drdStopCmd(s, p) {
+  const data = drdLoad(s), id = String(p.uuid), now = Date.now()
+  if (!drdLive(data)) { p.tell(TR('raid.none').color('gray')); return }
+  if (!drdMem.confirm[id] || now - drdMem.confirm[id] > 10000) {
+    drdMem.confirm[id] = now
+    p.tell(TR('raid.confirm_stop').color('yellow'))
+    return
+  }
+  delete drdMem.confirm[id]
+  drdLose(data.run, 'given_up')
+  drdEnd(s, data)
+}
+BlockEvents.rightClicked(e => {
+  const p = e.player
+  if (!p || !e.server) return
+  const s = e.server, data = drdLoad(s)
+  if (!drdLive(data) || String(e.block.level.dimension) != DRD_DIM) return
+  const run = data.run, site = data.site, b = e.block
+  const caches = DRD_PLACES[DRD_RAIDS[run.id].place].caches
+  let cache = -1
+  caches.forEach((c, i) => { if (b.x == site.x + c.at[0] && b.y == site.y + c.at[1] && b.z == site.z + c.at[2]) cache = i })
+  if (cache < 0) return
+  if (String(e.hand) == 'MAIN_HAND') {
+    let out = drdUse(run, cache, String(p.mainHandItem.id), p.isCrouching())
+    if (out == 'ok') {
+      run.holder = String(p.username)
+      soundAt(b.level, b.x, b.y, b.z, 'minecraft:item.book.page_turn', 'block', 1, 1)
+      p.tell(TR('raid.copied').color('green'))
+    } else p.tell(TR('raid.cache.' + out).color(out == 'empty' ? 'red' : 'yellow'))
+    drdSave(s)
+  }
+  e.cancel()
+})
+// Breaking a block near a guard is heard
+BlockEvents.broken(e => {
+  if (!e.server || !e.player) return
+  const s = e.server, data = drdLoad(s)
+  if (!drdLive(data) || !data.run.built || String(e.block.level.dimension) != DRD_DIM) return
+  const b = e.block, site = data.site
+  if (DRD_PLACES[DRD_RAIDS[data.run.id].place].caches.some(c => b.x == site.x + c.at[0] && b.y == site.y + c.at[1] && b.z == site.z + c.at[2])) { e.cancel(); return }
+  if (Math.hypot(b.x - site.x - 10, b.z - site.z - 10) > 30) return
+  drdSoldiers(s, drdTag(data)).filter(en => Math.hypot(en.x - b.x, en.y - b.y, en.z - b.z) <= 12).forEach(en => {
+    const g = drdMem.eyes[en.getStringUUID()] || (drdMem.eyes[en.getStringUUID()] = drdEye())
+    g.who = String(e.player.username)
+    drdWatch(g, DRD_SIGHT.doubt + 5, { x: b.x, y: b.y, z: b.z })
+  })
+})
+// A blow in the back kills without a cry; any other wound that does not kill raises the alarm
+EntityEvents.beforeHurt(e => {
+  const en = e.entity
+  if (!en.getTags().contains('drd') || !en.getTags().contains(DRD_SESSION)) return
+  const p = e.source.actual, s = en.server
+  if (!p || !p.isPlayer()) return
+  const data = drdLoad(s)
+  if (!drdLive(data) || !en.getTags().contains(drdTag(data))) return
+  const g = drdMem.eyes[en.getStringUUID()] || (drdMem.eyes[en.getStringUUID()] = drdEye())
+  const at = { x: Math.floor(p.x), y: Math.floor(p.y), z: Math.floor(p.z) }
+  const direct = e.source.immediate && e.source.immediate.isPlayer()
+  if (direct && drdSilent(data.run, g, { x: en.x, z: en.z, yaw: Number(en.getYHeadRot()) }, { x: p.x, z: p.z, crouch: p.isCrouching() })) {
+    s.scheduleInTicks(1, () => en.kill())
+    e.cancel()
+    return
+  }
+  s.scheduleInTicks(2, () => { if (en.isAlive() && drdLive(data)) drdShout(s, data, en, at) })
+})
+EntityEvents.death(e => {
+  const en = e.entity, tags = en.getTags()
+  if (!tags.contains('drd') || !tags.contains(DRD_SESSION)) return
+  const s = en.server, data = drdLoad(s)
+  if (!drdLive(data) || !tags.contains(drdTag(data))) return
+  drdKill(data.run, drdIdOf(en), { x: Math.floor(en.x), y: Math.floor(en.y), z: Math.floor(en.z) })
+  drdSave(s)
+})
+EntityEvents.death('minecraft:player', e => {
+  const p = e.entity, s = e.server, data = drdLoad(s)
+  if (!drdLive(data) || drdDist(p, data.site) > 96) return
+  const run = data.run
+  if (drdDeath(run)) { drdEnd(s, data); return }
+  // the copy falls with the one who carried it
+  if (run.copied && run.holder == String(p.username)) {
+    run.copied = false
+    run.step = DRD_RAIDS[run.id].steps.findIndex(x => x.id == 'copy')
+    p.tell(TR('raid.copy_lost').color('red'))
+  }
+  drdSave(s)
+})
+PlayerEvents.loggedIn(e => {
+  const s = e.server, name = String(e.player.username)
+  s.scheduleInTicks(230, () => {
+    const q = playerNamed(s, name)
+    if (!q) return
+    const data = drdLoad(s), n = data.owed[name] || 0
+    if (n > 0) {
+      delete data.owed[name]
+      drdSave(s)
+      frontGive(s, q, n)
+    }
+    if (drdLive(data)) q.tell(TR('raid.resume').color('gold'))
+  })
+})
+
+// ---------- times, for the operators (also shown by /dune_mission times) ----------
+function drdTimesOf(s, p, id, n, log, state) {
+  p.tell(TR('raid.time.head', String(n), TR('raid.state.' + state)).color('gold'))
+  let total = 0, plan = 0
+  log.forEach(line => {
+    total += line.sec
+    plan += line.min
+    const who = Object.keys(line.players).map(name => name + ' ' + opsTime(line.players[name])).join(', ')
+    const key = line.skipped ? 'raid.time.skipped' : line.failed ? 'raid.time.failed' : 'raid.time.line'
+    p.tell(TR(key, drdStepName(line.step), opsTime(line.sec), String(line.min), who).color('gray'))
+    console.info(`[mission] raid/${id} ${line.step} players=${n} seconds=${line.sec} plan=${line.min}min ${who}`)
+  })
+  p.tell(TR('raid.time.total', opsTime(total), String(plan), String(drdEstimate(id))).color('white'))
+}
+// true when there was something to show
+function drdTimes(s, p) {
+  const data = drdLoad(s), past = drdHistory(s), live = drdLive(data)
+  if (live) {
+    let run = data.run, step = drdNow(run)
+    drdTimesOf(s, p, run.id, run.n, run.log.concat([{ step: step.id, sec: Math.round(run.cur.sec), min: step.min, players: run.cur.players }]), 'run')
+  }
+  past.slice(0, 3).forEach(h => drdTimesOf(s, p, h.id, h.n, h.log, h.won ? 'won' : 'lost'))
+  return live || past.length > 0
+}
+function drdOperator(s, p, what) {
+  const data = drdLoad(s)
+  if (what == 'reset') {
+    drdBarOff(s)
+    drdSoldiers(s, 'drd').forEach(en => en.discard())
+    if (data.site && data.site.saved) data.old.push(data.site)
+    Object.assign(data, { com: null, run: null, site: null })
+    drdForget()
+    drdSave(s)
+    p.tell(TR('raid.reset').color('gray'))
+    return
+  }
+  if (!drdLive(data)) { p.tell(TR('raid.none').color('gray')); return }
+  if (what == 'skip') {
+    if (drdNow(data.run).id == 'scout' && !data.run.way) data.run.way = 'gate'
+    if (drdNow(data.run).id == 'copy') { data.run.copied = true; data.run.holder = String(p.username) }
+    drdAdvance(s, data, true)
+  }
+  if (what == 'fail') { drdLose(data.run, 'given_up'); drdEnd(s, data) }
+}
+
+ServerEvents.commandRegistry(e => {
+  const { commands: C } = e
+  const later = fn => c => {
+    const p = c.source.player
+    if (!p) return 0
+    p.server.scheduleInTicks(1, () => fn(p.server, p))
+    return 1
+  }
+  const op = x => x.hasPermission(2)
+  e.register(C.literal('dune_raid').executes(later(drdCard))
+    .then(C.literal('start').executes(later(drdStartCmd)))
+    .then(C.literal('stop').executes(later(drdStopCmd)))
+    .then(C.literal('times').requires(op).executes(later((s, p) => { if (!drdTimes(s, p)) p.tell(TR('raid.time.none').color('gray')) })))
+    .then(C.literal('skip').requires(op).executes(later((s, p) => drdOperator(s, p, 'skip'))))
+    .then(C.literal('fail').requires(op).executes(later((s, p) => drdOperator(s, p, 'fail'))))
+    .then(C.literal('reset').requires(op).executes(later((s, p) => drdOperator(s, p, 'reset')))))
+})

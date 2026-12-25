@@ -138,6 +138,7 @@ def main():
     errors += run('node', 'tools/test_battle_game.js')
     errors += run('node', 'tools/test_leaders.js')
     errors += run('node', 'tools/test_ops.js')
+    errors += run('node', 'tools/test_raid.js')
     errors += run('node', 'tools/test_follow.js')
     errors += run('node', 'tools/test_eras.js')
     errors += run('node', 'tools/test_convoy.js')

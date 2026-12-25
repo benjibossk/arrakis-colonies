@@ -522,6 +522,8 @@ This is the one large addition with a lasting change of land. The page says it p
 
 **Risks:** soldiers must hold a quiet state without attacking at sight: check first in one tower with six guards. Better Combat must not break a silent strike.
 
+**First slice, as built** (`/dune_raid`). One aim (copy the orders), one own copy of `harkonnen_bunker`, six guards for one player and up to eleven. The commander plays one answer, chosen from the way in (drain, gate, roof, breach), not two of eight: barred drain, lamps on the gate, a second man on the roof, a wall watch. Time of day and weapons are recorded but not used; the temper is only a word. Not built: password, dogs, false prisoner, plan at the command table, tools, the other aims, rewards on the map. No jar change: the guards are calm because soldiers of that side only go for front fighters, and the script decides what they see. The deed `raid_fort` is reported to the eras (lot A lists it).
+
 ---
 
 ### Addition 9. The trial of Salusa Secundus
