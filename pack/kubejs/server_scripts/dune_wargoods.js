@@ -17,7 +17,9 @@ const wgItemName = item => Text.translate((item == 'createaddition:barbed_wire' 
 const wgName = key => wgItemName(FRONT_NEEDS[key].item)
 const wgLine = (p, f) => {
   const ids = wgAsked(f)
-  if (ids.length) p.tell(TR('wg_line', frontList(ids.map(id => wgName(WG + id).append(Text.of(' ' + f.have[WG + id] + '/' + f.need[WG + id]))))).color('light_purple'))
+  if (!ids.length) return
+  p.tell(TR('wg_line', frontList(ids.map(id => wgName(WG + id).append(Text.of(' ' + f.have[WG + id] + '/' + f.need[WG + id]))))).color('light_purple'))
+  dvTellraw(p.server, p, [dvButton('wg_button.card', 'light_purple', '/dune_wargoods')])
 }
 function wgCard(s, p, all) {
   const st = warGet(s), f = st.front, live = frontLive(st)

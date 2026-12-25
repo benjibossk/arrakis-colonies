@@ -909,7 +909,7 @@ Jobs with a plan copy also need that plan.
 
 ## War goods (built)
 
-`/dune_wargoods`, or the button on the card of the front. Table, lines and rules in `dune_wargoods_engine.js`, game side in
+`/dune_wargoods`, or the button under their line on the card of the front. Table, lines and rules in `dune_wargoods_engine.js`, game side in
 `dune_wargoods.js`, test in `tools/test_wargoods.js` (`-v` prints the 78 pairs), textures in `tools/wargoods_textures.py`.
 
 Each operation asks for three goods of three families, the ones asked for the longest ago. They are a bonus: the front

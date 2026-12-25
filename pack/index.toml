@@ -16770,7 +16770,7 @@ hash = "cbce2ddb0cb9b23d8dbbaf2f7e259d547faf6ec76373d954e16367106f7e5b28"
 
 [[files]]
 file = "kubejs/server_scripts/dune_front.js"
-hash = "5503d1d5ecac67f54e115bedb7d7e58c11bdca525a9de6e877d7cd550261c31e"
+hash = "4cc846f8a9b17f0bc7704eac120d07f0418898b2fea23939d0791b5c24bfa828"
 
 [[files]]
 file = "kubejs/server_scripts/dune_front_engine.js"
@@ -17062,7 +17062,7 @@ hash = "e242092a427476723b84c970a2260a24bc0d891a1862ed355c6c1e4c06822e02"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wargoods.js"
-hash = "3e8c4875290229131d3e3344c8c2d532ea8e1a92c840709d3659a1741d11deb1"
+hash = "43a35d302695faef323fa2d24b8f21f544ba6e29e865265e5c23bc6210064af0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wargoods_engine.js"

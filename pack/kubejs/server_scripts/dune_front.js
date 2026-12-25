@@ -213,7 +213,7 @@ function frontCard(s, p) {
   dvTellraw(s, p, row)
   dvTellraw(s, p, [dvButton('front.button.charge', 'gray', '/dune_front charge', FRONT_CHARGE), ' ',
     dvButton('front.button.baton', 'gray', '/dune_front baton'), ' ', dvButton('convoy.button.card', 'gray', '/dune_convoy'), ' ',
-    dvButton('company.button.card', 'gray', '/dune_company'), ' ', dvButton('wg_button.card', 'gray', '/dune_wargoods')])
+    dvButton('company.button.card', 'gray', '/dune_company')])
 }
 
 // ---------- the depot ----------
