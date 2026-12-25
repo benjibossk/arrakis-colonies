@@ -1127,6 +1127,7 @@
   "dune.jihad.won.march": "守備隊は陥落した。旗への報酬 %s ソラリ。",
   "dune.jihad.won.hold": "コマンド部隊を打ち破った。持ちこたえた報酬 %s ソラリ。",
   "dune.jihad.where": "ジハードの戦場はカラダン、ジエディ・プライム、カイテイン、サルーサ・セクンドゥス、ワラック第九惑星。",
+  "dune.jihad.truce": "ギルドは宇宙港での戦闘を許さない。%sブロック以上離れよ。",
   "dune.jihad.hunted": "ジハードのコマンド部隊に見つかった。",
   "dune.jihad.offer": "この星には敵の守備隊がいる。",
   "dune.jihad.button": "[旗を掲げる]",

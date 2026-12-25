@@ -1127,6 +1127,7 @@
   "dune.jihad.won.march": "La garnison est tombée. %s solaris pour votre bannière.",
   "dune.jihad.won.hold": "Le commando est brisé. %s solaris pour avoir tenu.",
   "dune.jihad.where": "Le Jihad se livre sur Caladan, Giedi Prime, Kaitain, Salusa Secundus ou Wallach IX.",
+  "dune.jihad.truce": "La Guilde ne tolère aucune bataille à son astroport. Éloignez-vous-en de %s blocs.",
   "dune.jihad.hunted": "Un commando du Jihad vous a trouvé.",
   "dune.jihad.offer": "Une garnison de vos ennemis tient ce monde.",
   "dune.jihad.button": "[Lever la bannière]",

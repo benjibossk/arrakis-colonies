@@ -11,6 +11,7 @@ const JIHAD_WORLDS = { 'dune:caladan': 'harkonnen', 'dune:giedi_prime': 'harkonn
   'dune:salusa_secundus': 'corrino', 'dune:wallach_ix': 'corrino' }
 const JIHAD_WAIT = 12          // steps of five seconds on a world before the war finds a player
 const JIHAD_PAY = 80
+const JIHAD_PORT = 96          // the Guild's truce: no fight this close to a spaceport
 
 function jihadGet(s) {
   const raw = String(s.persistentData.getString('dune_jihad'))
@@ -58,11 +59,17 @@ function jihadWon(s, p, march) {
   jihadPut(s, j)
 }
 
+function jihadTruce(s, p) {
+  const key = dvKeyOfDim(p.level.dimension), port = key ? dvStored(s, key) : null
+  return !!port && Math.hypot(p.x - port.x, p.z - port.z) < JIHAD_PORT
+}
+
 // Never directly inside a command (actSiege)
 function jihadFight(s, p) {
   const j = jihadGet(s), h = getFaction(p), dim = String(p.level.dimension), garrison = JIHAD_WORLDS[dim]
   if (!j || !h) return
   if (!garrison) { p.tell(TR('jihad.where').color('gray')); return }
+  if (jihadTruce(s, p)) { p.tell(TR('jihad.truce', String(JIHAD_PORT)).color('gray')); return }
   const march = JIHAD_SIDE.indexOf(h) >= 0, x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z)
   if (actSiege(s, p, march ? 'jihad_' + garrison : 'jihad_hold', x, y, z, (sv, q) => jihadWon(sv, q, march))) {
     p.persistentData.putInt('jihad_day', warGet(s).day)
@@ -80,7 +87,7 @@ ServerEvents.tick(e => {
   s.players.forEach(p => {
     let h = getFaction(p), dim = String(p.level.dimension), d = p.persistentData
     if (!h || !JIHAD_WORLDS[dim] || !p.isAlive() || p.isSpectator() || p.isCreative() || d.getInt('jihad_day') == day) { d.putInt('jihad_wait', 0); return }
-    if (actSieges[String(p.uuid)] || actSiegeOf(p.level, p.x, p.z) || !p.onGround()) return
+    if (actSieges[String(p.uuid)] || actSiegeOf(p.level, p.x, p.z) || !p.onGround() || jihadTruce(s, p)) return
     let wait = d.getInt('jihad_wait') + 1
     d.putInt('jihad_wait', wait)
     if (wait < JIHAD_WAIT) return

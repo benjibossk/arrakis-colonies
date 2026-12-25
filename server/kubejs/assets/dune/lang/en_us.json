@@ -1127,6 +1127,7 @@
   "dune.jihad.won.march": "The garrison has fallen. %s solari for your banner.",
   "dune.jihad.won.hold": "The commando is broken. %s solari for holding your ground.",
   "dune.jihad.where": "The Jihad is fought on Caladan, Giedi Prime, Kaitain, Salusa Secundus or Wallach IX.",
+  "dune.jihad.truce": "The Guild tolerates no battle at its spaceport. Go %s blocks away from it.",
   "dune.jihad.hunted": "A commando of the Jihad has found you.",
   "dune.jihad.offer": "A garrison of your enemies stands on this world.",
   "dune.jihad.button": "[Raise the banner]",

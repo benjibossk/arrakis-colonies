@@ -132,9 +132,13 @@ function greenMossTick(server, lvl, cell) {
   }
   if (cell.c.length >= want || cell.p.length == 0) return false
   let placed = 0
-  for (let i = 0; i < 24 && placed < 4 && cell.c.length < want; i++) {
+  for (let i = 0; i < 40 && placed < 4 && cell.c.length < want; i++) {
     let t = cell.p[Math.floor(Math.random() * cell.p.length)]
-    let x = t[0] + Math.floor(Math.random() * 17) - 8, z = t[2] + Math.floor(Math.random() * 17) - 8
+    // one time in eight a new tuft near a tree, otherwise the moss creeps from a tree or from a carpet: patches, not confetti
+    let far = Math.random() < 0.125, from = far || cell.c.length == 0 || Math.random() < 0.3 ? t : cell.c[Math.floor(Math.random() * cell.c.length)]
+    let r = far ? 5 : 1
+    let x = from[0] + Math.floor(Math.random() * (2 * r + 1)) - r, z = from[2] + Math.floor(Math.random() * (2 * r + 1)) - r
+    if (!cell.p.some(q => Math.abs(q[0] - x) <= 8 && Math.abs(q[2] - z) <= 8)) continue
     if (greenKey(x, z) != greenKey(t[0], t[2]) || !lvl.hasChunk(x >> 4, z >> 4)) continue
     let y = lvl.getHeight(HM.MOTION_BLOCKING_NO_LEAVES, x, z)
     if (String(lvl.getBlock(x, y, z).id) != 'minecraft:air' || GREEN_GROUND.indexOf(String(lvl.getBlock(x, y - 1, z).id)) < 0 || !greenFree(lvl, x, z)) continue

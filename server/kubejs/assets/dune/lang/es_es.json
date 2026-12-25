@@ -1127,6 +1127,7 @@
   "dune.jihad.won.march": "La guarnición ha caído. %s solaris para tu estandarte.",
   "dune.jihad.won.hold": "El comando está roto. %s solaris por resistir.",
   "dune.jihad.where": "La Yihad se libra en Caladan, Giedi Prime, Kaitain, Salusa Secundus o Wallach IX.",
+  "dune.jihad.truce": "La Cofradía no tolera batallas en su puerto espacial. Aléjate %s bloques.",
   "dune.jihad.hunted": "Un comando de la Yihad te ha encontrado.",
   "dune.jihad.offer": "Una guarnición de tus enemigos ocupa este mundo.",
   "dune.jihad.button": "[Alzar el estandarte]",

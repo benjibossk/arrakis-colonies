@@ -1127,6 +1127,7 @@
   "dune.jihad.won.march": "수비대가 무너졌습니다. 깃발의 몫 %s 솔라리.",
   "dune.jihad.won.hold": "특공대를 물리쳤습니다. 버틴 대가 %s 솔라리.",
   "dune.jihad.where": "지하드의 전장은 칼라단, 지에디 프라임, 카이테인, 살루사 세쿤두스, 월라크 IX입니다.",
+  "dune.jihad.truce": "길드는 우주항에서의 전투를 용납하지 않습니다. %s블록 이상 떨어지세요.",
   "dune.jihad.hunted": "지하드 특공대가 당신을 찾아냈습니다.",
   "dune.jihad.offer": "이 행성에는 적의 수비대가 있습니다.",
   "dune.jihad.button": "[깃발 올리기]",

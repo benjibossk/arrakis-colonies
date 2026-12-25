@@ -14,7 +14,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
@@ -27,6 +29,7 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
  * The site is worked out when the level loads (DuneCreatures), before any of its chunks is made.
  */
 public final class OneSitePlacement extends RandomSpreadStructurePlacement {
+    private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
     private static final ChunkPos NOWHERE = new ChunkPos(1_000_000, 1_000_000);
     private static final int REACH = 384;   // chunks searched around the aimed point, about 6 km
     private static final int STEP = 2;
@@ -93,7 +96,7 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
                     int x = aimX + dx;
                     int z = aimZ + dz;
                     long away = (long) dx * dx + (long) dz * dz;
-                    if (away >= nearest || !inside(source, state, biomes, x * 16, z * 16) || !clear(state, x, z)) {
+                    if (away >= nearest || !inside(source, state, biomes, x * 16, z * 16) || !clear(state, x, z) || !builds(level, state, set, x, z)) {
                         continue;
                     }
                     if (rough == null) {
@@ -106,16 +109,18 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
                 }
             }
             if (best != null) {
-                take(levelSeed, best);
+                take(levelSeed, best, set, "level ground");
                 return;
             }
         }
-        take(levelSeed, rough != null ? rough : new ChunkPos(aimX, aimZ));
+        take(levelSeed, rough != null ? rough : new ChunkPos(aimX, aimZ), set, rough != null ? "uneven ground" : "NO BIOME IN REACH, will not be built");
     }
 
-    private void take(long levelSeed, ChunkPos found) {
+    private void take(long levelSeed, ChunkPos found, StructureSet set, String how) {
         seed = levelSeed;
         site = found;
+        LOG.info("[dune] {} stands at {} {} ({})", set.structures().get(0).structure().unwrapKey().map(k -> k.location().toString()).orElse("?"),
+                found.getMinBlockX(), found.getMinBlockZ(), how);
     }
 
     /**
@@ -135,6 +140,14 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
             }
         }
         return true;
+    }
+
+    /** The very question the game will ask when it makes that chunk, so that a chosen site is always built. */
+    private static boolean builds(ServerLevel level, ChunkGeneratorStructureState state, StructureSet set, int x, int z) {
+        ChunkGenerator generator = level.getChunkSource().getGenerator();
+        Structure structure = set.structures().get(0).structure().value();
+        return structure.findValidGenerationPoint(new Structure.GenerationContext(level.registryAccess(), generator, generator.getBiomeSource(),
+                state.randomState(), level.getStructureManager(), state.getLevelSeed(), new ChunkPos(x, z), level, structure.biomes()::contains)).isPresent();
     }
 
     private boolean clear(ChunkGeneratorStructureState state, int x, int z) {
