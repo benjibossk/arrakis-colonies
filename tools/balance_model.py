@@ -238,6 +238,25 @@ def main():
     for i, p in v['own_goods']:
         rule(p <= v['goods'].get(i, p), 'House offer dearer than the common one: ' + i)
 
+    front = JS('dune_front_engine')
+    fac = JS('dune_factions')
+    spice = lambda i: min(int(a) / int(n) for a, n in re.findall(r"o\((\d+), '%s', (\d+)" % i, fac))
+    bought = {'minecraft:bread': spice('minecraft:bread'), 'legendarysurvivaloverhaul:purified_water_bottle': spice('legendarysurvivaloverhaul:purified_water_bottle'),
+              'minecraft:gunpowder': spice('minecraft:gunpowder'), 'create:iron_sheet': spice('minecraft:iron_ingot')}  # one ingot, one sheet
+    needs = [(i, int(n), int(val)) for i, n, val in re.findall(r"item: '([\w:]+)', base: (\d+), value: (\d+)", front)]
+    table = [(int(n), int(p)) for n, p in re.findall(r'\[(\d), [\d.]+, \d+, \d, (\d+)\]', front)]
+    rule(len(needs) == 4 and len(table) == 4, 'front: needs or pay table not found in the code')
+    hire = num(front, r'FRONT_HIRE = (\d+)')
+    print('\nFRONT (one operation)  players  solari  all goods bought  one hired squad')
+    for n, pay in table:
+        stock = 0.4 + 0.6 * n
+        full = sum(round(base * stock) * val for _, base, val in needs)
+        cost = sum(round(base * stock) * bought[i] * v['buy_min'] for i, base, _ in needs)
+        print('  %28d %7d %17.0f %16d' % (n, pay, cost, hire))
+        rule(cost >= pay, 'front, %d players: goods bought at the caravans are paid back with a gain: endless solari' % n)
+        for i, _, val in needs:
+            rule(bought[i] * v['buy_min'] > 0.8 * pay * val / full, 'front, %d players: %s bought and handed in brings solari' % (n, i))
+
     print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
     return 1 if bad and '--check' in sys.argv else 0
 

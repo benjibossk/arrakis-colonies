@@ -31,6 +31,8 @@ function warNews(s, st) {
 }
 function warDawn(s) {
   const st = warGet(s), was = warMarket(st).state
+  frontInputs(s, st) // dune_front.js
+  const front = st.front ? st.front.id : ''
   const winner = warTurn(st, warSeeded(st.seed))
   st.seed = warNewSeed()
   warOrders(st)
@@ -39,6 +41,7 @@ function warDawn(s) {
   warNews(s, st)
   if (warMarket(st).state != was) warMarketLines(st).forEach(line => s.tell(line))
   if (winner) warCrown(s, st, winner)
+  frontDawn(s, st, front)
   s.players.forEach(p => warShowOrder(s, p, st))
 }
 function warCrown(s, st, h) {

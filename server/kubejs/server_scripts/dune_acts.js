@@ -182,7 +182,8 @@ function actSiegeTick(s, id) {
     if (g.rest <= 0) g.rest = ACT_PAUSE
     g.rest--
     if (g.rest <= 0) {
-      let list = k.waves[g.wave], more = 1 + 0.5 * (Math.min(4, near.length) - 1)
+      g.b = g.b || Math.min(4, near.length) // counted once: who comes or leaves later changes nothing
+      let list = k.waves[g.wave], more = 1 + 0.5 * (g.b - 1)
       g.wave++
       g.time = 0
       g.foes = g.foes.concat(actSoldiers(s, level, g.x, g.y, g.z, k.far, list.map(l => [l[0], Math.round(l[1] * more)]),
