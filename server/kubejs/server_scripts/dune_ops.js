@@ -240,10 +240,10 @@ function opsPrepare(s, run, players) {
       for (let i = run.dead + run.calm; i < run.spawned; i++) opsSummon(s, run, step.troops[i % step.troops.length], 'ours', at, 'hold', ['dop_angry'])
     }
   }
-  // the wounded wait in their cave as soon as someone is there
+  // the people of the escort wait at the step before it, when that step feeds them
   let escort = opsEscortStep(run)
   // not before the besiegers are beaten
-  if (escort && !opsMem.ready.hurt && ((step.place == opsOrigin(escort) && step.kind == 'give') || step.kind == 'escort')) {
+  if (escort && !opsMem.ready.hurt && (step.kind == 'escort' || (step.place == opsOrigin(escort) && step.kind == 'give' && opsSteps(run)[run.step + 1] == escort))) {
     let where = run.places.hurt || run.places[opsOrigin(escort)]
     if (players.some(p => opsFar(p, where) <= OPS_WAKE)) opsWounded(s, run, escort)
   }

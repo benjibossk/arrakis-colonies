@@ -44,7 +44,7 @@ function boot(w) {
     dimension: dim, isLoaded: () => !w.unloaded, getHeight: () => 65,
     getBlock: (x, y, z) => ({ x, y, z, id: w.blocks[w.key(dim, x, y, z)] || (y < 65 ? 'dune:sand' : 'minecraft:air'), level: { dimension: dim } }),
     getEntities: () => w.mobs.filter(m => m.dim == dim), getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:rock' }),
-    findNearestMapStructure: (tag, at) => { w.asked[tag] = dim; return w.find ? { getX: () => at.x + 700, getZ: () => at.z + 700 } : null }
+    findNearestMapStructure: (tag, at) => { w.asked[tag] = dim; const apart = 700 + 600 * Object.keys(w.asked).indexOf(tag); return w.find ? { getX: () => at.x + apart, getZ: () => at.z + 700 } : null }
   })
   const run = cmd => {
     w.cmds++
