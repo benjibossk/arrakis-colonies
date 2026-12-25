@@ -1596,6 +1596,7 @@
   "dune.lead.button.carry": "Доставить послание",
   "dune.lead.button.watch": "Нанять осведомителя",
   "dune.lead.button.chronicle": "Летопись",
+  "dune.lead.button.list": "Вожди",
   "dune.lead.mentat.title": "Что делают вожди:",
   "dune.lead.mentat.author": "Мой расчёт: за этим стоит %s.",
   "dune.lead.now.factory": "Заказ (%1$s): %2$s/%3$s %4$s, осталось дней: %5$s.",

@@ -1596,6 +1596,7 @@
   "dune.lead.button.carry": "서신 전달",
   "dune.lead.button.watch": "정보원 고용",
   "dune.lead.button.chronicle": "연대기",
+  "dune.lead.button.list": "지도자",
   "dune.lead.mentat.title": "지도자들의 움직임:",
   "dune.lead.mentat.author": "제 계산으로 배후는 %s입니다.",
   "dune.lead.now.factory": "%1$s 주문: %4$s %2$s/%3$s, %5$s일 남음.",

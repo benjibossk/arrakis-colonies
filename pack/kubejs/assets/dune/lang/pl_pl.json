@@ -1596,6 +1596,7 @@
   "dune.lead.button.carry": "Zanieś wiadomość",
   "dune.lead.button.watch": "Opłać szpiega",
   "dune.lead.button.chronicle": "Kronika",
+  "dune.lead.button.list": "Przywódcy",
   "dune.lead.mentat.title": "Co robią przywódcy:",
   "dune.lead.mentat.author": "Z moich obliczeń: stoi za tym %s.",
   "dune.lead.now.factory": "Zamówienie (%1$s): %2$s/%3$s %4$s, pozostało dni: %5$s.",

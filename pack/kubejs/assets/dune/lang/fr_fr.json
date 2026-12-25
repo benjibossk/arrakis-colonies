@@ -1596,6 +1596,7 @@
   "dune.lead.button.carry": "Porter le message",
   "dune.lead.button.watch": "Payer un informateur",
   "dune.lead.button.chronicle": "Chronique",
+  "dune.lead.button.list": "Chefs",
   "dune.lead.mentat.title": "Ce que font les chefs :",
   "dune.lead.mentat.author": "Mon calcul : la main derrière est %s.",
   "dune.lead.now.factory": "Commande (%1$s) : %2$s/%3$s %4$s. Jours restants : %5$s.",

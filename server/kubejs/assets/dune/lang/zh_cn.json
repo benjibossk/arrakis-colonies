@@ -1596,6 +1596,7 @@
   "dune.lead.button.carry": "传递消息",
   "dune.lead.button.watch": "收买线人",
   "dune.lead.button.chronicle": "编年史",
+  "dune.lead.button.list": "领袖",
   "dune.lead.mentat.title": "各位首领的动向：",
   "dune.lead.mentat.author": "据我推算，幕后是%s。",
   "dune.lead.now.factory": "%1$s的订单：%4$s %2$s/%3$s，还剩%5$s天。",

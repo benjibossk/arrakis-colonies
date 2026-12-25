@@ -1596,6 +1596,7 @@
   "dune.lead.button.carry": "Porta il messaggio",
   "dune.lead.button.watch": "Paga un informatore",
   "dune.lead.button.chronicle": "Cronaca",
+  "dune.lead.button.list": "Capi",
   "dune.lead.mentat.title": "Cosa fanno i capi:",
   "dune.lead.mentat.author": "Il mio calcolo: dietro c'è %s.",
   "dune.lead.now.factory": "Ordine di %1$s: %2$s/%3$s %4$s, giorni rimasti: %5$s.",
