@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import fr.dune.ui.DuneUi;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -93,6 +94,25 @@ public final class UiClient {
         } else if (event.getName().equals(VanillaGuiLayers.OVERLAY_MESSAGE)) {
             event.setCanceled(true);
             Messages.overlay(event.getGuiGraphics(), partial);
+        } else if (event.getName().equals(VanillaGuiLayers.EXPERIENCE_LEVEL) && level(event.getGuiGraphics())) {
+            event.setCanceled(true);
         }
+    }
+
+    /** The number of the level at its usual place, in bone on a dark plate instead of green. False: leave it to the game. */
+    private static boolean level(GuiGraphics g) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.options.hideGui || minecraft.player == null || minecraft.gameMode == null || !minecraft.gameMode.hasExperience()
+                || minecraft.player.jumpableVehicle() != null || minecraft.player.experienceLevel <= 0) {
+            return false;
+        }
+        String text = Integer.toString(minecraft.player.experienceLevel);
+        int x = (g.guiWidth() - minecraft.font.width(text)) / 2;
+        int y = g.guiHeight() - 35;
+        int right = x + minecraft.font.width(text);
+        g.fill(x - 1, y - 1, right, y + 8, Theme.GROOVE);
+        g.fill(x - 2, y, right + 1, y + 7, Theme.GROOVE);
+        g.drawString(minecraft.font, text, x, y, Theme.BONE, false);
+        return true;
     }
 }

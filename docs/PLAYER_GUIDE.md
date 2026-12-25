@@ -111,6 +111,9 @@ Plug a controller in: there is nothing to set (not yet tried with a real pad). T
 
 Vehicles: left stick drives, `A` climbs, hold `L3` to descend, `R3` gets out. A controller already set up before this version keeps its own settings.
 
+## The map frame
+A new installation starts with the Dune frame on the minimap. If you already played with an older version, JourneyMap keeps your own choice: open the full map, then its options, and pick `Dune` as the interface theme.
+
 ## Playing together
 - Make a party with FTB Teams: quests, tribute and base are shared.
 - Friends of different Houses can play in one party. Each keeps their own story and their own order.
