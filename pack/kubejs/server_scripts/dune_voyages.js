@@ -14,7 +14,8 @@ const DV_PLANETS = {
   // the world of House Synoche: closed until the Fremen have won their war (dune_enfeil.js)
   enfeil: { dim: 'dune:enfeil', x: 0, z: 0, solari: 100, spice: 40, ships: ['guild:1:1'], needs: 'dune_war_won_fremen' }
 }
-const dvShut = (server, key) => !!DV_PLANETS[key].needs && !(server.persistentData.getInt(DV_PLANETS[key].needs) > 0)
+// ... or until the second era, whoever won: its siege is for every House (dune_eras.js)
+const dvShut = (server, key) => !!DV_PLANETS[key].needs && !(server.persistentData.getInt(DV_PLANETS[key].needs) > 0) && eraOf(eraLoad(server)).n < 2
 const DV_SHIP_SIZE = { harkonnen: [21, 23], atreides: [21, 23], corrino: [17, 21], smugglers: [16, 22], guild: [17, 23], cargo_yard: [20, 18] } // [x, z] of the templates, printed by tools/gen_ships.py
 const DV_MONEY = { solari: 'dune:solari', spice: 'dunemm:spice' }
 

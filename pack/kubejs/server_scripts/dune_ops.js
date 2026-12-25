@@ -32,9 +32,12 @@ const opsName = run => TR('op.' + run.id + '.name')
 const opsStepName = (run, step) => TR('op.' + run.id + '.step.' + step)
 
 // ---------- the places ----------
+// cells of the structure grid searched around a point (270 to 610 blocks each): farther is too far to walk, and every
+// cell looked at costs the server a chunk
+const OPS_SEARCH = 8
 function opsFind(s, name, x, z, dim) {
   try {
-    let at = s.getLevel(dim || OPS_ARRAKIS).findNearestMapStructure(ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:' + name)), new ArkPos(x, 80, z), 32, false) // dune_arrakeen.js
+    let at = s.getLevel(dim || OPS_ARRAKIS).findNearestMapStructure(ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:' + name)), new ArkPos(x, 80, z), OPS_SEARCH, false) // dune_arrakeen.js
     if (at) return { dim: dim || OPS_ARRAKIS, x: Number(at.getX()), z: Number(at.getZ()) }
   } catch (err) { console.warn('mission: ' + name + ' not found: ' + err) }
   return null
@@ -115,16 +118,22 @@ function opsTrash(s, data) {
   data.trash = left
   opsSave(s, data)
 }
-// the lowest of a few spots: a street rather than a roof
-function opsSpot(s, at, spread) {
+// the lowest of a few spots: a street rather than a roof. Never one of `taken`, nor ground that is not loaded (its height is unknown)
+function opsSpot(s, at, spread, taken) {
   let best = null
+  const free = (x, z) => !(taken || []).some(c => c[0] == x && c[2] == z)
   for (let i = 0; i < 8; i++) {
     let x = Math.floor(at.x + (Math.random() * 2 - 1) * spread), z = Math.floor(at.z + (Math.random() * 2 - 1) * spread)
+    if (!free(x, z) || !opsLoaded(s, { dim: at.dim, x: x, z: z })) continue
     let y = opsHigh(s, at, x, z)
     if (String(s.getLevel(at.dim).getBlock(x, y - 1, z).id) == 'minecraft:water') continue
     if (!best || y < best[1]) best = [x, y, z]
   }
-  return best || [at.x, opsHigh(s, at, at.x, at.z), at.z]
+  if (best) return best
+  // water all around: side by side from the middle
+  let x = at.x
+  while (!free(x, at.z)) x += 2
+  return [x, opsHigh(s, at, x, at.z), at.z]
 }
 
 // ---------- soldiers ----------
@@ -187,7 +196,12 @@ function opsCaches(s, run, step, at) {
   let more = `[facing=up]{CustomName:'${TJ(label, 'gold')}'}`
   if (run.caches && run.caches.step == step.id) {
     // a cache blown up, or a load put back, is there again
-    if (opsNow(run) == step && opsMem.clock % 5 == 0) run.caches.at.forEach((c, i) => { if (run.used.indexOf(i) < 0) opsPut(s, run, at.dim, c[0], c[1], c[2], 'minecraft:barrel', more) })
+    if (opsNow(run) == step && opsMem.clock % 5 == 0) run.caches.at.forEach((c, i) => {
+      if (run.used.indexOf(i) >= 0 || !opsLoaded(s, { dim: at.dim, x: c[0], z: c[2] })) return
+      // something else stands there now (sand, a block of a player): one block higher
+      if (['minecraft:barrel', 'minecraft:air', 'minecraft:cave_air'].indexOf(opsBlockId(s, at.dim, c[0], c[1], c[2])) < 0) c[1]++
+      opsPut(s, run, at.dim, c[0], c[1], c[2], 'minecraft:barrel', more)
+    })
     return
   }
   opsClearMarks(s, run)
@@ -195,7 +209,7 @@ function opsCaches(s, run, step, at) {
   for (let i = 0; i < opsMarkCount(run, step); i++) {
     let spot = null
     if (step.spread) {
-      for (let k = 0; k < 6 && (!spot || run.caches.at.some(c => c[0] == spot[0] && c[2] == spot[2])); k++) spot = opsSpot(s, at, step.spread)
+      spot = opsSpot(s, at, step.spread, run.caches.at)
     } else {
       let o = step.kind == 'carry' ? [(i % 4) * 2, Math.floor(i / 4) * -2] : [[0, 0], [5, 2], [-3, 5]][i % 3]
       spot = [at.x + o[0], opsHigh(s, at, at.x + o[0], at.z + o[1]), at.z + o[1]]
@@ -298,9 +312,9 @@ function opsHolding(s, run, step, at, players, dt) {
   let there = players.some(p => opsFar(p, at) <= opsReach(step))
   if (opsLoaded(s, at)) {
     // after a restart the soldiers still to beat come back
-    if (!opsMem.ready.guards) {
+    if (there && !opsMem.ready.guards) {
       opsMem.ready.guards = true
-      if (there && run.spawned > run.dead) opsAssault(s, run, step, at, run.spawned - run.dead)
+      if (run.spawned > run.dead) opsAssault(s, run, step, at, run.spawned - run.dead)
     }
     if (there && opsWaveDue(run)) {
       let n = opsGuards(step, run.n, run.diff)
@@ -642,7 +656,8 @@ BlockEvents.broken(e => {
   const s = e.server, data = opsLoad(s)
   if (!opsLive(data)) return
   const b = e.block
-  if (opsCacheAt(data, b) >= 0) { e.cancel(); return }
+  const cache = opsCacheAt(data, b)
+  if (cache >= 0 && data.run.used.indexOf(cache) < 0 && String(b.id) == 'minecraft:barrel') { e.cancel(); return }
   if (opsNow(data.run).kind != 'build' || !data.run.built.length) return
   opsUnbuild(data.run, b.x + ',' + b.y + ',' + b.z)
   opsSave(s, data)
@@ -655,7 +670,9 @@ EntityEvents.death(e => {
   const run = data.run
   if (tags.contains('dop_foe' + run.step)) run.dead++
   else if (tags.contains('dop_angry') && opsNow(run).kind == 'calm') {
-    run.dead++
+    // only those the players kill are held against them
+    if (e.source.player) run.dead++
+    else run.calm++
     if (opsCalmLost(run)) { opsLose(s, data, true); return }
   }
   else if (tags.contains('dop_hurt')) {

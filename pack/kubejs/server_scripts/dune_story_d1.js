@@ -2,6 +2,8 @@
 // Only data, like dune_story_c1.js.
 
 Object.assign(OPS_PLACES, {
+  // the rocks and the cave of the flight, within reach of the station
+  refuge: { planet: 'arrakis', from: 'station_a', near: 300, far: 420, rock: true },
   arena: { planet: 'giedi', find: 'giedi_arena' }
 })
 
@@ -17,14 +19,14 @@ Object.assign(OPS, {
         opsStep('bars', 'build', 'station_a', ['builder'], 15, { block: '_wall', count: 16 }),
         opsStep('shield', 'give', 'station_a', ['colony'], 15, { items: [[OPS_COPPER, 12], [OPS_WIRE, 12]] }),
         opsStep('door', 'hold', 'station_a', ['fighter'], 25, { sec: 420, waves: 3, guards: 3, grip: 120, troops: ['sardaukar'] }),
-        opsStep('leave', 'go', 'rocks', ['explorer'], 10, { limit: 10 })
+        opsStep('leave', 'go', 'refuge', ['explorer'], 10, { limit: 10 })
       ],
       tunnel: [
         opsStep('notes', 'search', 'station_a', ['explorer'], 20, { caches: 6, need: 2, spread: 30 }),
         opsStep('lamps', 'build', 'station_a', ['builder'], 10, { block: 'lantern', count: 6 }),
-        opsStep('cases', 'carry', 'cave', ['colony', 'fighter'], 20, { from: 'station_a', loads: 3, ambush: 4, troops: ['sardaukar'] }),
-        opsStep('hunters', 'clear', 'cave', ['fighter'], 10, { troops: ['sardaukar'], guards: 3 }),
-        opsStep('rest', 'give', 'cave', ['colony'], 15, { items: [[OPS_BREAD, 16], [OPS_WATER, 12]] })
+        opsStep('cases', 'carry', 'refuge', ['colony', 'fighter'], 20, { from: 'station_a', loads: 3, ambush: 4, troops: ['sardaukar'] }),
+        opsStep('hunters', 'clear', 'refuge', ['fighter'], 10, { troops: ['sardaukar'], guards: 3 }),
+        opsStep('rest', 'give', 'refuge', ['colony'], 15, { items: [[OPS_BREAD, 16], [OPS_WATER, 12]] })
       ]
     }
   },

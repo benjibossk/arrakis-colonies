@@ -17,7 +17,8 @@ const OPS_SOLARI = 'dune:solari', OPS_WOOL = 'minecraft:white_wool', OPS_CHARGE 
 // from another place (the post, or the arrival point of the planet). A chapter adds its own (Object.assign).
 // The older ones are written in opsPlaces, dune_ops.js.
 const OPS_PLACES = {
-  rocks: { planet: 'arrakis', near: 250, far: 350, rock: true },
+  // measured from the crawler, wherever the post is: its steps are timed or walked with a load
+  rocks: { planet: 'arrakis', from: 'crawler', near: 250, far: 350, rock: true },
   south: { planet: 'arrakis', from: 'sietch', near: 380, far: 520, rock: true },
   crawler: { planet: 'arrakis', find: 'harvester_harkonnen' },
   band: { planet: 'arrakis', find: 'harvester_smugglers' },
@@ -29,7 +30,7 @@ const opsStep = (id, kind, place, roles, min, more) => Object.assign({ id: id, k
 const OPS = {
   // the Duke has Hawat organise a raid on the hidden, unlawful spice hoard of Giedi Prime
   hoard: {
-    era: 1, house: 'atreides', solari: 160, rep: 6,
+    era: 1, house: 'atreides', solari: 160, rep: 6, hunt: true,
     win: { aim: { atreides: 4, harkonnen: -6 }, pool: { harkonnen: -3 } },
     lose: { aim: { harkonnen: 2 }, pool: {} },
     ways: {
@@ -51,7 +52,7 @@ const OPS = {
   },
   // the testing stations of the planetologist, to be set working again
   stations: {
-    era: 1, house: 'fremen', solari: 140, rep: 6,
+    era: 1, house: 'fremen', solari: 140, rep: 6, hunt: true,
     win: { aim: { fremen: 5 }, pool: { fremen: 2 } },
     lose: { aim: {}, pool: {} },
     ways: {
@@ -76,7 +77,7 @@ const OPS = {
   },
   // Hawat and his last men hold a cave during the attack: the wounded have to come out
   wounded: {
-    era: 1, house: 'atreides', solari: 140, rep: 6,
+    era: 1, house: 'atreides', solari: 140, rep: 6, hunt: true,
     win: { aim: { atreides: 3 }, pool: { atreides: 3 } },
     lose: { aim: {}, pool: { atreides: -1 } },
     ways: {

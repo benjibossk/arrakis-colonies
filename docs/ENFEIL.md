@@ -192,6 +192,9 @@ The lock is `server.persistentData.getInt('dune_war_won_fremen') > 0`, set by `w
 `dune_war.js`. A sworn Fremen opens the attempt; friends from any House may join. PvP is off
 inside the box only: cancel player against player in `EntityEvents.beforeHurt`.
 
+The voyage has a wider door (`dvShut`): it also opens with the second era, whoever won the war, so that every
+House can play the missions there. The great battle keeps the lock above.
+
 **Proposed connection, not coded.** One line in `DV_PLANETS` (`dune_voyages.js`):
 
 ```js
