@@ -13681,6 +13681,10 @@ file = "kubejs/data/dune/structure/arrakeen.nbt"
 hash = "72a5ef20767ec148b393f36dd0090c64aad30ea31aa095ac5f392b869c4d1f51"
 
 [[files]]
+file = "kubejs/data/dune/structure/block_bene_gesserit_ship.nbt"
+hash = "4d2a9a5fc378ae375e70ffd2639eb720826eebe95bfb928bdf245019585b9a62"
+
+[[files]]
 file = "kubejs/data/dune/structure/block_carryall.nbt"
 hash = "07066f08ec3020d7fb20f6a7591a8c3cd44b8a8961768eeb91382ad22a4aca64"
 
@@ -16010,7 +16014,7 @@ hash = "b78bf8b77ff5d70723626ffc273b54164a62142a82c8006324b942b78f86d0e1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_recipes.js"
-hash = "4f09adc7452c4830a47c1ba2bf722e1d038f8d55f220ec8b0784a725203ab01f"
+hash = "ae7ed3a2343879bbe18decc556e08ddf35662d086d275a81132420b696de034f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_schematics.js"

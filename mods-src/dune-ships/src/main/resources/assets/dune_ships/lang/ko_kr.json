@@ -38,6 +38,7 @@
  "ship.dune_ships.escape_pod": "탈출 포드",
  "ship.dune_ships.worm_tractor": "벌레 포획선",
  "ship.dune_ships.irulan_ship": "이룰란 공주의 함선",
+ "ship.dune_ships.sisterhood_ship": "교단의 함선",
  "ship.dune_ships.manta": "만타 오니솝터",
  "tooltip.dune_ships.house": "충성을 맹세한 자만 제작 가능: %s",
  "message.dune_ships.oath": "이 키트에는 맹세가 필요합니다: %s",

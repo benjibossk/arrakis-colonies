@@ -1,0 +1,13 @@
+{
+  "structure": "dune:block_bene_gesserit_ship",
+  "helm": [6, 9, 6],
+  "pilot_seat": [6, 9, 7],
+  "speed": 15.0,
+  "acceleration": 3.5,
+  "climb": 6.0,
+  "descend": 6.0,
+  "turn": 26.0,
+  "tank": 72000,
+  "burn": 1.2,
+  "house": "bene_gesserit"
+}

@@ -38,6 +38,7 @@
  "ship.dune_ships.escape_pod": "逃生舱",
  "ship.dune_ships.worm_tractor": "沙虫捕捉舰",
  "ship.dune_ships.irulan_ship": "伊如兰公主座舰",
+ "ship.dune_ships.sisterhood_ship": "姐妹会座舰",
  "ship.dune_ships.manta": "蝠鲼扑翼机",
  "tooltip.dune_ships.house": "仅宣誓效忠者可制作：%s",
  "message.dune_ships.oath": "此套件需要宣誓：%s",
