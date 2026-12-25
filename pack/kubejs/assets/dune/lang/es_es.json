@@ -998,7 +998,7 @@
   "dune.poison.hint": "Agáchate y haz clic derecho si quieres la otra mercancía.",
   "dune.poison.shop": "Mercancía discreta. Lo que hagas con ella es cosa tuya.",
   "dune.poison.buy": "[Comprar %1$s: %2$s solari]",
-  "dune.poison.contract": "[Aceptar un contrato: %s solari]",
+  "dune.poison.contract": "[Aceptar un contrato: +%s solari]",
   "dune.poison.contract_taken": "El objetivo: el oficial %s. Aquí tienes el frasco. Haz clic derecho sobre él con el frasco en la mano.",
   "dune.poison.contract_open": "Contrato pendiente: el oficial %s.",
   "dune.poison.not_mark": "Nadie te paga por este.",

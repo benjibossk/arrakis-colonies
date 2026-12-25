@@ -11,7 +11,7 @@ const poisonIn = stack => {
   const data = stack.isEmpty() ? null : stack.get($PoisonData.CUSTOM_DATA)
   return data != null && data.copyTag().getBoolean('dune_poison') == true
 }
-const poisonNow = s => Number(s.overworld().getGameTime())
+const poisonNow = s => Number(s.overworld().time)
 const poisonLater = fn => c => { const p = c.source.player, s = c.source.server; s.scheduleInTicks(1, () => fn(s, p, c)); return 1 }
 function poisonDay(s) { return Math.floor(Number(s.overworld().time) / 24000) + 1 }
 function poisonSnoops(p) { return dvCount(p, 'dune:snooper') > 0 }

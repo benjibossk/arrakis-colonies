@@ -998,7 +998,7 @@
   "dune.poison.hint": "Accroupissez-vous et faites un clic droit si vous voulez l'autre marchandise.",
   "dune.poison.shop": "Des marchandises discrètes. Ce que vous en faites vous regarde.",
   "dune.poison.buy": "[Acheter %1$s : %2$s solaris]",
-  "dune.poison.contract": "[Prendre un contrat : %s solaris]",
+  "dune.poison.contract": "[Prendre un contrat : +%s solaris]",
   "dune.poison.contract_taken": "La cible : l'officier %s. Voici la fiole. Faites un clic droit sur lui, fiole en main.",
   "dune.poison.contract_open": "Contrat en cours : l'officier %s.",
   "dune.poison.not_mark": "Personne ne vous paie pour celui-là.",

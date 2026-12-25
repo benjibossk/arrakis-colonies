@@ -75,7 +75,7 @@ function homeArrive(server, p, key) {
 ItemEvents.entityInteracted(e => {
   const p = e.player
   if (!p || !e.server || String(e.hand) !== 'MAIN_HAND' || String(e.target.type) !== 'easy_npc:humanoid') return
-  if (String(p.level.dimension) === LAND_DIM) return
+  if (String(p.level.dimension) === LAND_DIM || p.isCrouching() || String(p.mainHandItem.id) == 'dune:poison_vial') return
   const f = Object.keys(HOME_PEOPLE).find(k => e.target.tags.contains('dune_npc_' + HOME_PEOPLE[k].officer))
   if (!f) return
   if (homePlanet(p) === '' || getFaction(p) !== f) {

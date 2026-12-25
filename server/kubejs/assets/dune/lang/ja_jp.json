@@ -998,7 +998,7 @@
   "dune.poison.hint": "別の品が欲しければ、しゃがんで右クリックしな。",
   "dune.poison.shop": "人目につかない品だ。使い道はあんたの勝手さ。",
   "dune.poison.buy": "［%1$sを購入：%2$sソラリ］",
-  "dune.poison.contract": "［依頼を受ける：%sソラリ］",
+  "dune.poison.contract": "［依頼を受ける：+%sソラリ］",
   "dune.poison.contract_taken": "標的は%sの士官だ。小瓶を渡す。手に持って右クリックしろ。",
   "dune.poison.contract_open": "未完了の依頼：%sの士官。",
   "dune.poison.not_mark": "この相手には誰も金を払わない。",

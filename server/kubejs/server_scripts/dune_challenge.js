@@ -15,6 +15,13 @@ const boutOf = p => {
 }
 const boutPlayer = (s, id) => s.players.find(q => String(q.uuid) == id)
 const boutLater = fn => c => { const p = c.source.player, s = c.source.server; s.scheduleInTicks(1, () => fn(s, p, c)); return 1 }
+// Friends cannot hurt each other on a server with PvP off: it opens for the length of a duel, for the duellists only.
+// The flag is saved, so that a restart or a reload in the middle of a duel closes it again.
+function boutPvp(s) {
+  const forced = s.persistentData.getBoolean('duel_pvp'), any = Object.keys(bouts).length > 0
+  if (any && !forced && !s.isPvpAllowed()) { s.persistentData.putBoolean('duel_pvp', true); s.setPvpAllowed(true) }
+  if (!any && forced) { s.persistentData.remove('duel_pvp'); s.setPvpAllowed(false) }
+}
 function boutDay(s) { return Math.floor(Number(s.overworld().time) / 24000) + 1 }
 
 // hands the held stake back (times 1) or pays a winner (times 2); the hold is cleared first, so it happens once
@@ -125,6 +132,7 @@ function boutEnd(s, b, winner) {
 ServerEvents.tick(e => {
   const s = e.server, t = s.tickCount
   if (t % 5 != 3) return
+  boutPvp(s)
   Object.keys(bouts).forEach(k => {
     let b = bouts[k]
     if (b.gone) return
@@ -147,7 +155,10 @@ EntityEvents.beforeHurt(e => {
   const v = e.entity, foe = e.source.actual
   if (!foe) return
   const mine = v.isPlayer() ? boutOf(v) : null, his = foe.isPlayer() ? boutOf(foe) : null
-  if (!mine && !his) return
+  if (!mine && !his) {
+    if (v.isPlayer() && foe.isPlayer() && v != foe && v.server.persistentData.getBoolean('duel_pvp')) e.cancel()
+    return
+  }
   if (mine !== his || shieldIsShot(e.source)) return e.cancel()
   if (BOUCLIER.isOn(foe) || BOUCLIER.isOn(v)) { foe.setStatusMessage(TR('duel.shield_off').color('red')); e.cancel() }
 })

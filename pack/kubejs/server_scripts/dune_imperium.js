@@ -191,7 +191,7 @@ function payTribute(s, p) {
 ItemEvents.entityInteracted(e => {
   const p = e.player
   if (!p || !e.server || String(e.target.type) !== 'easy_npc:humanoid' || !e.target.tags.contains('dune_npc_sardaukar_bashar')) return
-  if (String(e.hand) !== 'MAIN_HAND') return
+  if (String(e.hand) !== 'MAIN_HAND' || p.isCrouching()) return
   if (homePlanet(p) !== '' && getFaction(p) === 'corrino') return // he gives the mission first (dune_homeworld.js)
   const days = tributeDays(e.server, p)
   if (days < 0) { basharSays(p, TR('imperium.bashar_free')); return }

@@ -998,7 +998,7 @@
   "dune.poison.hint": "Sneak and right-click me if you want the other merchandise.",
   "dune.poison.shop": "Discreet goods. What you do with them is your business.",
   "dune.poison.buy": "[Buy %1$s: %2$s solari]",
-  "dune.poison.contract": "[Take a contract: %s solari]",
+  "dune.poison.contract": "[Take a contract: +%s solari]",
   "dune.poison.contract_taken": "The mark: the %s officer. Here is the vial. Right-click them with it in hand.",
   "dune.poison.contract_open": "Contract still open: the %s officer.",
   "dune.poison.not_mark": "No one paid you for this one.",

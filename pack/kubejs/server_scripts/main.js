@@ -5,7 +5,8 @@
 // Translatable chat component: TR('welcome.header') or TR('camp.signalled', 120, TR('dir.3'))
 function TR(key) {
   const a = []
-  for (let i = 1; i < arguments.length; i++) a.push(typeof arguments[i] === 'number' ? String(arguments[i]) : arguments[i])
+  // an undefined argument cannot be sent: the player who reads it is disconnected
+  for (let i = 1; i < arguments.length; i++) if (arguments[i] !== undefined) a.push(typeof arguments[i] === 'number' ? String(arguments[i]) : arguments[i])
   return Text.translate('dune.' + key, a)
 }
 // Plain-object form of a translation, usable inside JSON text for commands.

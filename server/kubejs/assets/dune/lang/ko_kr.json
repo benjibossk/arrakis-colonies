@@ -998,7 +998,7 @@
   "dune.poison.hint": "다른 물건을 원하면 웅크리고 우클릭하시오.",
   "dune.poison.shop": "은밀한 물건이오. 어디에 쓰든 당신 일이지.",
   "dune.poison.buy": "[%1$s 구매: %2$s 솔라리]",
-  "dune.poison.contract": "[청부 받기: %s 솔라리]",
+  "dune.poison.contract": "[청부 받기: +%s 솔라리]",
   "dune.poison.contract_taken": "표적은 %s의 장교요. 약병을 받으시오. 손에 들고 그를 우클릭하시오.",
   "dune.poison.contract_open": "진행 중인 청부: %s의 장교.",
   "dune.poison.not_mark": "이 상대에게는 아무도 돈을 주지 않습니다.",

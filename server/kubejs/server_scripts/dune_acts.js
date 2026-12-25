@@ -471,6 +471,7 @@ const ACT_TALK = {
 ItemEvents.entityInteracted(e => {
   const p = e.player, s = e.server
   if (!p || !s || String(e.hand) != 'MAIN_HAND' || String(e.target.type) != 'easy_npc:humanoid' || duelOf(p)) return
+  if (p.isCrouching() || String(p.mainHandItem.id) == 'dune:poison_vial') return // challenge, kanly or poisoned cup
   const who = Object.keys(ACT_TALK).find(w => e.target.tags.contains('dune_npc_' + w))
   if (who) s.scheduleInTicks(2, () => ACT_TALK[who](s, p, getFaction(p)))
 })

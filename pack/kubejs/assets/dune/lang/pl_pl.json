@@ -998,7 +998,7 @@
   "dune.poison.hint": "Jeśli chcesz tego innego towaru, przykucnij i kliknij prawym.",
   "dune.poison.shop": "Dyskretny towar. Co z nim zrobisz, to twoja sprawa.",
   "dune.poison.buy": "[Kup %1$s: %2$s solari]",
-  "dune.poison.contract": "[Weź zlecenie: %s solari]",
+  "dune.poison.contract": "[Weź zlecenie: +%s solari]",
   "dune.poison.contract_taken": "Cel: oficer %s. Oto fiolka. Kliknij go prawym, trzymając ją w ręce.",
   "dune.poison.contract_open": "Zlecenie w toku: oficer %s.",
   "dune.poison.not_mark": "Za tego nikt ci nie płaci.",

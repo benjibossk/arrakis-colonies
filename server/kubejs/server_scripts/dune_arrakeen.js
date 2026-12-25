@@ -173,6 +173,7 @@ ServerEvents.tick(e => {
 
 ItemEvents.entityInteracted(e => {
   if (String(e.target.type) !== 'easy_npc:humanoid' || String(e.hand) !== 'MAIN_HAND') return
+  if (e.player.isCrouching() || String(e.player.mainHandItem.id) == 'dune:poison_vial') return // challenge, kanly or poisoned cup
   if (String(e.level.dimension) !== 'dune:arrakis') return // the same officers stand on the home worlds (dune_homeworld.js)
   CITY_NAMES.forEach(name => {
     if (e.target.tags.contains('dune_npc_' + DUNE_CITIES[name].officer)) cityOfficer(e.server, e.player, DUNE_CITIES[name])

@@ -998,7 +998,7 @@
   "dune.poison.hint": "想要另一类货，就潜行右键点我。",
   "dune.poison.shop": "见不得光的货。怎么用是你的事。",
   "dune.poison.buy": "[购买%1$s：%2$s 索拉里]",
-  "dune.poison.contract": "[接下委托：%s 索拉里]",
+  "dune.poison.contract": "[接下委托：+%s 索拉里]",
   "dune.poison.contract_taken": "目标：%s的军官。药瓶给你，手持它右键点击此人。",
   "dune.poison.contract_open": "未完成的委托：%s的军官。",
   "dune.poison.not_mark": "没人为此人付你钱。",

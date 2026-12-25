@@ -998,7 +998,7 @@
   "dune.poison.hint": "Schleichen Sie und klicken Sie rechts, wenn Sie die andere Ware wollen.",
   "dune.poison.shop": "Diskrete Ware. Was Sie damit tun, ist Ihre Sache.",
   "dune.poison.buy": "[%1$s kaufen: %2$s Solari]",
-  "dune.poison.contract": "[Auftrag annehmen: %s Solari]",
+  "dune.poison.contract": "[Auftrag annehmen: +%s Solari]",
   "dune.poison.contract_taken": "Das Ziel: der Offizier der %s. Hier das Fläschchen. Klicken Sie ihn damit rechts an.",
   "dune.poison.contract_open": "Auftrag offen: der Offizier der %s.",
   "dune.poison.not_mark": "Für diesen bezahlt Sie niemand.",
