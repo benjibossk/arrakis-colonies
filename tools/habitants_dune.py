@@ -61,10 +61,8 @@ def tablier(r, p, m=None):
 
 # ---------------------------------------------------------------- tetes et bustes propres a chaque Maison
 def tete(r, p, h, coiffe=True, cheveux=0):
-    # corps neutre : nez, oreilles et pieces propres a la Maison. Cheveux, barbe, marques et coiffe de Maison = calque tetes_dune (NV variantes)
-    nez(r, p); oreilles(r, p)
+    # neutral body: only the pieces of the House. Face, nose, ears, hair, marks and House cap = layers of tetes_dune (NV variants)
     if h == 'hk':
-        r.b('head', -3.2, -5.9, -4.6, 6.4, 1, 1, p['p'])
         r.b('head', -1.4, -6.4, 3.6, 2.8, 4.6, 1.2, p['m']); r.b('head', -.5, -4.8, 4.2, 1, 1.4, .9, p['l'])
     elif h == 'fr':
         r.b('head', -4.9, -9, -4.4, 9.8, 2, 9.6, p['t']); r.b('head', -4.9, -7.4, -4, 1.2, 7.2, 9, p['t']); r.b('head', 3.7, -7.4, -4, 1.2, 7.2, 9, p['t'])
@@ -177,7 +175,7 @@ def soldat_ct(r, p, tir=False):
     cu, ca, co, cn = 'c_cuir', 'c_toile', 'c_cuivre', 'c_noir'
     r.b('head', -4.9, -9.4, -4.9, 9.8, 2.6, 9.8, cu); r.b('head', -4.4, -10.2, -4.3, 8.8, 1, 8.6, cu); r.b('head', -4.8, -7.2, -6, 9.6, 1.2, 1.8, cn)
     r.b('head', -4.9, -7.7, -5.1, 9.8, .8, 10.2, co); r.lr('head', -5.1, -7, -3.8, 1.1, 4, 7.6, cu); r.b('head', -4.7, -7.2, 4, 9.4, 5.4, 1.3, cu)
-    nez(r, p); r.b('head', -4.7, -2.7, -5.2, 9.4, 3, 1, ca); r.b('head', -4.9, -.8, -5, 9.8, 2.2, 9.8, ca, (6, 0, 0)); lunettes(r, p, True)
+    r.b('head', -4.7, -2.7, -5.2, 9.4, 3, 1, ca); r.b('head', -4.9, -.8, -5, 9.8, 2.2, 9.8, ca, (6, 0, 0)); lunettes(r, p, True)
     r.lr('head', -3.8, -6.4, -5.6, 2.8, 1.8, .8, 'lueur_o')
     r.b('body', -5, -1.7, -3.1, 10, 2.2, 6.2, ca)
     r.b('body', -4.7, .3, -2.8, 9.4, 9.2, 5.6, cu); r.b('body', -3.7, 1.2, -3.1, 3.2, 6, .8, ca); r.b('body', .5, 1.2, -3.1, 3.2, 6, .8, ca)
@@ -200,7 +198,7 @@ def garde_fr(r, p, tir=False):
     # turban in bands, veil under the nose, goggles on the forehead
     r.b('head', -4.8, -9.6, -4.7, 9.6, 1.8, 9.8, p['t'], (3, 0, 3)); r.b('head', -5.1, -8.2, -5, 10.2, 1.7, 10.2, p['a'], (0, 0, -3))
     r.lr('head', -5, -6.8, -3.8, 1.1, 6.8, 8.6, p['t']); r.b('head', -4.7, -7, 4, 9.4, 7.4, 1.3, p['t'])
-    nez(r, p); r.b('head', -4.7, -2.6, -5.2, 9.4, 2.8, 4.8, p['t']); r.b('head', -4.9, -1.2, -5.5, 9.8, 1.9, 5, p['a'])
+    r.b('head', -4.7, -2.6, -5.2, 9.4, 2.8, 4.8, p['t']); r.b('head', -4.9, -1.2, -5.5, 9.8, 1.9, 5, p['a'])
     r.lr('head', -3.6, -8.9, -5.9, 3, 2.3, 1.4, 'c_cuivre'); r.lr('head', -3, -8.4, -6.2, 1.8, 1.3, .8, s)
     # stillsuit catch tube from the nose to the chest (Fremen signature)
     r.b('head', 1.1, -3.6, -5.9, .9, 2.4, .8, 'f_tuyau'); r.b('body', 1.6, -1.4, -3.9, .9, 8.4, .8, 'f_tuyau'); r.b('body', -2.4, 6.4, -3.9, 4.8, 1.6, .9, 'f_tuyau')

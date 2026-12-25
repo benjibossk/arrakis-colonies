@@ -34,12 +34,12 @@ def rendu(skin, rels, yaw, S=5, OS=OS, ciel=16):
         X = (pt[:, 0]*S+W/2).astype(int); Y = ((pt[:, 1]+ciel)*S).astype(int); g = (X >= 0)&(X < W)&(Y >= 0)&(Y < H); X, Y, Z, col = X[g], Y[g], pt[g, 2], col[g]
         o = np.argsort(-Z); X, Y, Z, col = X[o], Y[o], Z[o], col[o]; m = Z < zb[Y, X]; zb[Y[m], X[m]] = Z[m]; img[Y[m], X[m]] = col[m, :3]*k
     return Image.fromarray(np.clip(img*1.15, 0, 255).astype('uint8'))
-def tete_de(ar, h, cl, v, sexe):
-    """calque de tete {h}_t{v}{m|f}_{mode} via _tetes.json ; None si absent"""
+def tete_de(ar, tenue, v, sexe):
+    """head layers of variant v for an outfit, from _tetes.json; empty when the outfit has no variants"""
     try: T = json.load(open(f'{ar}/relief/_tetes.json'))
-    except OSError: return None
-    n = f"{h}_t{v:02d}{sexe[0]}_{T['modes'][h+'_'+cl]}"; n = T['tetes'].get(n, n)
-    return n or None
+    except OSError: return []
+    j = T['jeux'].get(tenue)
+    return T['tetes'][j][sexe[0]][v] if j else []
 if __name__ == '__main__':
     out, ar, am, ms, cs = sys.argv[1:6]; yaw = float(sys.argv[6]) if len(sys.argv) > 6 else 28; NV = int(sys.argv[7]) if len(sys.argv) > 7 else 20
     PAR = 10; ouvre = lambda f: np.array(Image.open(f).convert('RGBA')); ld = lambda n: (json.load(open(f'{ar}/relief/{n}.json')), ouvre(f'{ar}/textures/relief/{n}.png'))
@@ -51,7 +51,7 @@ if __name__ == '__main__':
             for sexe in ('male', 'female'):
                 skin = ouvre(f'{am}/textures/entity/citizen/{maison}/{job}{sexe}1_a.png'); corps = ld(f'{h}_{cl}')
                 for v in range(NV):
-                    t = tete_de(ar, h, cl, v, sexe); L.append(rendu(skin, [corps] + ([ld(t)] if t else []), yaw))
+                    L.append(rendu(skin, [corps] + [ld(t) for t in tete_de(ar, f'{h}_{cl}', v, sexe)], yaw))
     w, h = L[0].size; s = Image.new('RGB', (w*PAR, h*((len(L)+PAR-1)//PAR)))
     for i, x in enumerate(L): s.paste(x, (i % PAR*w, i//PAR*h))
     s.save(out)

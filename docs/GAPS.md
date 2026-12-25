@@ -76,7 +76,7 @@ Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colo
 | 2 | More Giedi Prime content (foundries and outposts generate since #17; next: a city, quests there) | L07 Giedi Prime; L10 architecture | High | MAP |
 | 3 | Done: Carthag city (`dune:carthag`) and the Arrakis outposts (`harkonnen_outpost`) | L07 Carthag; ROADMAP Phase 3 and 4 | High | MAP |
 | 4 | Slip-tip knife as a usable item (the kindjal exists) | L04 weapons table | Medium | 3D, DEV |
-| 5 | Heads: at least 20 deterministic variants per family | ROADMAP Phase 6; user request | High | 2D |
+| 5 | Done: 20 heads per outfit and sex, raiders included (`tools/tetes_dune.py`); open: `sy_guard`, `sy_archer` and `sy_officer` still have one head | ROADMAP Phase 6; user request | High | 2D |
 | 7 | Harkonnen harvester as a drivable craft | L10 vehicles | Medium | 3D |
 | 8 | Voice lines | not in lore notes | Low | WRI |
 | 9 | Harkonnen colours settled (see contradictions) | L12 | High | WRI |

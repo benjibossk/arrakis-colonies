@@ -12,8 +12,9 @@ def mul(c, k): return tuple(max(0, min(255, int(x*k))) for x in c)
 
 class R:
     def __init__(s, nom): s.nom, s.p = nom, []
-    def b(s, os_, x, y, z, w, h, d, mat, rot=(0, 0, 0), piv=None, anim=None, force=1.0, bord=None):
-        s.p.append(dict(o=os_, x=x, y=y, z=z, w=w, h=h, d=d, m=mat, r=rot, piv=piv, a=anim, f=force, bord=bord))
+    def b(s, os_, x, y, z, w, h, d, mat, rot=(0, 0, 0), piv=None, anim=None, force=1.0, bord=None, **extra):
+        # extra: n=(w, h, d) texture pixels when they differ from the size, art={face index: rows of hex colours or None}
+        s.p.append(dict(o=os_, x=x, y=y, z=z, w=w, h=h, d=d, m=mat, r=rot, piv=piv, a=anim, f=force, bord=bord, **extra))
     def lr(s, os_, x, y, z, w, h, d, mat, rot=(0, 0, 0), piv=None, **k):
         """piece decrite cote droit (x<0) + son miroir"""
         s.b(os_, x, y, z, w, h, d, mat, rot, piv, **k)
@@ -24,7 +25,7 @@ class R:
         rnd = random.Random(s.nom)
         L = 128; items = []
         for q in s.p:
-            n = [max(1, math.ceil(q[k]-1e-6)) for k in 'whd']
+            n = q.get('n') or [max(1, math.ceil(q[k]-1e-6)) for k in 'whd']
             items.append((q, n, 2*(n[0]+n[2])+1, n[1]+n[2]+1))
         cx = cy = lig = 0; pos = {}
         for q, n, w, h in sorted(items, key=lambda i: -i[3]):
@@ -40,6 +41,11 @@ class R:
             faces = [(u+d, v, w, d, 1.22), (u+d+w, v, w, d, .55), (u, v+d, d, h, .86), (u+d, v+d, w, h, 1.0),
                      (u+d+w, v+d, d, h, .86), (u+2*d+w, v+d, w, h, .92)]
             for i, (fx, fy, fw, fh, k) in enumerate(faces):
+                if q.get('art'):   # painted box (faces of tetes_dune)
+                    for yy, rang in enumerate(q['art'].get(i, ())):
+                        for xx, t in enumerate(rang):
+                            if t: im.putpixel((fx+xx, fy+yy), mul(rgb(t), max(k, .84)*(1+rnd.uniform(-.03, .03)))+(255,))
+                    continue
                 for yy in range(fh):
                     for xx in range(fw):
                         kk = k*(1+rnd.uniform(-.05, .05)); cc = c
@@ -173,13 +179,7 @@ def tireur():
     bras_h(r); carquois_h(r); return r
 def officier():
     r = R('chiefbarbarian')
-    r.b('head', -5.3, -9.3, -5.3, 10.6, 9.4, 10.6, 'peau')
-    r.b('head', -4.4, -10.2, -4.4, 8.8, 1.2, 9, 'peau'); r.b('head', -4.2, -8, 4.8, 8.4, 5, 1.4, 'peau')
-    r.b('head', -4.6, -6.3, -6.1, 9.2, 1.2, 1.4, 'peau', (8, 0, 0))
-    r.b('head', -3.9, -5.1, -5.6, 2.6, 1.2, .6, 'sombre'); r.b('head', 1.3, -5.1, -5.6, 2.6, 1.2, .6, 'sombre')
-    r.b('head', -3, -4.9, -5.8, .9, .9, .5, 'lueur_b'); r.b('head', 2.1, -4.9, -5.8, .9, .9, .5, 'lueur_b')
-    r.b('head', -.9, -5.2, -6.5, 1.8, 2.6, 1.6, 'peau'); r.b('head', -2.1, -1.9, -5.55, 4.2, .8, .6, 'sombre')
-    r.b('head', -2.6, -.9, -5.9, 5.2, 1.3, 1.6, 'peau'); r.lr('head', -6, -5.6, -.8, 1.2, 2.8, 2, 'peau')
+    # bald head: one of the 20 of tetes_dune (set hk_chef)
     torse_h(r, True); jambes_h(r, True); bras_h(r, grand=.8, ailette=True); manteau_h(r); return r
 
 # ---------------------------------------------------------------- Sardaukar
