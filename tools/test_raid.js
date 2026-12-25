@@ -165,4 +165,67 @@ A.DRD_TEMPERS.forEach(n => want.push('raid.temper.' + n))
 ;['run', 'won', 'lost'].forEach(x => want.push('raid.state.' + x))
 const missing = [...new Set(want)].filter(k => !lang['dune.' + k])
 assert.deepStrictEqual(missing, [], 'missing texts')
+
+// ---------- the game file against a false desert ----------
+function desert() {
+  const W = { cmds: [], told: [], free: true, saved: [], sweeps: 0, tick: 13, players: [], store: {}, on: {} }
+  const text = k => ({ k: k, color() { return this } })
+  const lvl = { isLoaded: () => true, getHeight: () => 71, getBlock: () => ({ id: 'minecraft:sand' }), getEntities: () => { W.sweeps++; return [] } }
+  W.s = { getLevel: () => lvl, getTickCount: () => W.tick, runCommandSilent: c => { W.cmds.push(c) }, tell: () => {}, scheduleInTicks: () => {},
+    persistentData: { getString: k => W.store[k] || '', putString: (k, v) => { W.store[k] = v }, getInt: () => 0 },
+    getStructureManager: () => ({ getOrCreate: () => ({ fillFromWorld: (l, a, b) => W.saved.push([a, b]) }), save: () => true }) }
+  const events = new Proxy({}, { get: (t, n) => function () { (W.on[n] = W.on[n] || []).push(arguments[arguments.length - 1]) } })
+  const g = { Math, Object, JSON, Date, console: { info() {}, error: m => { throw new Error(m) } }, Java: { loadClass: () => ({}) },
+    ServerEvents: events, BlockEvents: events, EntityEvents: events, PlayerEvents: events, FrontPos: function (x, y, z) { this.x = x; this.y = y; this.z = z },
+    CampHeightmap: {}, joueurs: () => W.players, playerNamed: () => null, greenFree: () => W.free, deepNatural: () => true, TR: text, TO: text, TJ: k => k,
+    frontPlayerCount: () => 2, difficultyName: () => 'standard', soundAt() {}, dvButton: text, dvTellraw() {}, frontGive() {}, opsTime: String }
+  vm.createContext(g)
+  vm.runInContext(read('dune_ops_engine.js') + read('dune_raid_engine.js') + game + '\nthis.f = { drdBuild, drdRestore, drdSecondTick, drdLoad, drdMem }', g)
+  W.f = g.f
+  W.player = name => { const p = { username: name, uuid: name, x: 0, y: 72, z: 0, level: { dimension: 'dune:arrakis' }, isAlive: () => true, isSpectator: () => false,
+    isCrouching: () => false, tell: t => W.told.push(t.k) }; W.players.push(p); return p }
+  return W
+}
+const site = () => ({ x: 0, y: 70, z: 0, n: 1 })
+{
+  const W = desert(), size = A.DRD_PLACES.bunker.size, data = W.f.drdLoad(W.s)
+  data.site = site(); data.run = A.drdStart('orders', 1, 1, 'standard', 4, null)
+  assert(W.f.drdBuild(W.s, data))
+  // the ground three blocks lower is saved, and filled under the fort
+  assert(W.cmds.some(c => c.indexOf(`fill 0 67 0 ${size[0] - 1} 69 ${size[2] - 1} minecraft:sandstone replace minecraft:air`) >= 0), 'no floating fort')
+  const from = W.saved[0][0], dim = W.saved[0][1]
+  assert(from.y <= 67 && from.y + dim.y >= 70 + size[1], 'all that is written is saved')
+  // given back at the very place it was taken, but never under a player nor over a new base
+  data.run = null; data.old = [data.site]; data.site = null
+  const p = W.player('ana'); p.x = 10; p.z = 10
+  W.cmds.length = 0
+  W.f.drdRestore(W.s, data); assert.strictEqual(data.old.length, 1, 'somebody stands there')
+  p.x = 300; W.f.drdRestore(W.s, data)
+  assert(W.cmds[0].endsWith(`place template dune:raid_1 ${from.x} ${from.y} ${from.z}`), W.cmds[0])
+  W.cmds.length = 0; data.old = [site()]; W.free = false
+  W.f.drdRestore(W.s, data)
+  assert.strictEqual(W.cmds.length + data.old.length, 0, 'a base is never overwritten')
+}
+{
+  // a base on the ground of the fort: the raid is called off, nothing is written
+  const W = desert(), data = W.f.drdLoad(W.s), p = W.player('ana')
+  data.site = Object.assign(site(), { saved: true }); data.run = A.drdStart('orders', 1, 1, 'standard', 4, null)
+  W.free = false; W.f.drdSecondTick(W.s)
+  assert(!data.run && !data.site && !W.cmds.some(c => / place | fill /.test(c)) && W.told.includes('raid.no_place'))
+  // no raid: the men are looked for every ten seconds only
+  W.sweeps = 0
+  for (W.tick = 13; W.tick < 413; W.tick += 20) W.f.drdSecondTick(W.s)
+  assert.strictEqual(W.sweeps, 2)
+}
+{
+  // the bearer of the copy is gone for good: the others copy it again
+  const W = desert(), data = W.f.drdLoad(W.s), p = W.player('ana'); p.x = 60
+  data.com = A.drdCommander(1); data.site = site(); data.run = A.drdStart('orders', 1, 2, 'standard', 4, null)
+  Object.assign(data.run, { built: true, way: 'gate', copied: true, holder: 'bo', step: A.DRD_RAIDS.orders.steps.findIndex(x => x.id == 'exit') })
+  A.drdGuards(8, null).forEach(x => { data.run.dead[x.id] = true })
+  for (let i = 0; i < 59; i++) W.f.drdSecondTick(W.s)
+  assert(data.run.copied, 'a minute to come back')
+  W.f.drdSecondTick(W.s)
+  assert(!data.run.copied && A.drdNow(data.run).id == 'copy' && W.told.includes('raid.copy_lost'))
+}
 console.log('raid: ok')
