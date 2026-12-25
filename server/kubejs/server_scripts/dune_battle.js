@@ -125,21 +125,9 @@ function battleMove(s, p) {
   const site = battleSite(s)
   if (site.y !== null && battleLoaded(s, site)) {
     battleIntake(s)
-    let block = frontLevel(s).getBlock(site.x, site.y, site.z)
-    if (String(block.id) == 'minecraft:barrel') {
-      let box = block.entity
-      for (let i = 0; i < box.getContainerSize(); i++) {
-        let stack = box.getItem(i)
-        if (!stack.isEmpty()) p.give(box.removeItem(i, stack.getCount()))
-      }
-      frontRun(s, `setblock ${site.x} ${site.y} ${site.z} minecraft:air`)
-    }
-    if (site.post) for (let i = 4; i >= 0; i--) {
-      let kind = i == 4 ? 'lantern' : 'dark_oak_fence', at = `${site.post[0]} ${site.post[1] + i} ${site.post[2]}`
-      frontRun(s, `execute if block ${at} minecraft:${kind} run setblock ${at} minecraft:air`)
-    }
   }
   s.persistentData.putString('dune_battle_site', '')
+  depotLeave(s, site, p) // dune_depots.js
   const d = battleDepot(s)
   d.lines = null
   d.scouted = false
@@ -643,7 +631,7 @@ function battleRaidMove(s) {
 // ---------- the depot ----------
 function battleIntake(s) {
   const site = battleSite(s)
-  if (!site || site.y === null || !battleLoaded(s, site)) return
+  if (!site || site.idle || site.y === null || !battleLoaded(s, site)) return
   const level = frontLevel(s), block = level.getBlock(site.x, site.y, site.z)
   if (String(block.id) != 'minecraft:barrel') return
   const box = block.entity, run = battleMem.run, d = battleDepot(s), n = battleDiffN(s)
@@ -728,23 +716,12 @@ function battleCardSupply(p, stock, need) {
 }
 // a row of a card is sent as JSON: TO and dvButton, never TR
 const battleRow = list => list.reduce((out, part) => out.concat([part, ' ']), [])
-const battleSend = (c, sectors) => battleRow(sectors.map(i => dvButton('battle.sector.' + BATTLE_SECTORS[i], 'gray', `/dune_battle send ${c.id} ${BATTLE_SECTORS[i]}`)))
 function battleCardSectors(s, p, b) {
   for (let i = 0; i < 3; i++) {
     let f = battleForecast(b, i), color = f == 'holds' ? 'green' : f == 'uncertain' ? 'yellow' : 'red'
     p.tell(TR('battle.line', TR('battle.sector.' + BATTLE_SECTORS[i]), battleOurs(b, i), Math.round(b.sectors[i].foe), TR('battle.forecast.' + f)).color(color))
   }
   p.tell(TR('battle.reserve', battleReserve(b)).color('gray'))
-}
-function battleCardOrders(s, p, b) {
-  const me = frontId(p)
-  b.companies.filter(c => c.n > 0 && (c.owner == me || !c.owner || !frontOnline(s, c.owner))).slice(0, 8).forEach(c => {
-    let head = TO('battle.company', c.id, c.n, TO('battle.sector.' + BATTLE_SECTORS[c.sector]), TO('front.state.' + c.order))
-    head.color = c.owner == me ? 'white' : 'gray'
-    let orders = ['follow', 'hold', 'attack'].map(o => dvButton('front.order.' + o, 'aqua', `/dune_battle order ${c.id} ${o}`))
-    dvTellraw(s, p, battleRow([head].concat(orders)))
-    dvTellraw(s, p, battleSend(c, [0, 1, 2, 3].filter(i => i != c.sector)))
-  })
 }
 function battleCard(s, p) {
   const run = battleMem.run
@@ -753,7 +730,8 @@ function battleCard(s, p) {
     p.tell(TR('battle.title', TR('house.' + b.house).color(WAR_TONES[b.house]), TR('house.' + b.foe).color(WAR_TONES[b.foe])).color('gold'))
     p.tell(TR('battle.clock', TR('battle.phase.' + b.phase), Math.floor(b.t / 60), battleHeld(b), b.guns, b.foeGuns).color('gray'))
     battleCardSectors(s, p, b)
-    battleCardOrders(s, p, b)
+    let picks = batonBattlePicks(s, p, b) // dune_baton.js
+    if (picks.length) batonOpen(s, p, TO('battle.picks'), picks)
     dvTellraw(s, p, battleRow([dvButton('front.button.join', 'green', '/dune_battle join'), dvButton('battle.button.charge', 'gold', '/dune_battle charge'),
       dvButton('battle.button.hire', 'aqua', '/dune_battle hire')]))
     return
@@ -773,12 +751,13 @@ function battleCard(s, p) {
 function battleWay(s, p) {
   const site = battleSite(s) || battlePlace(s)
   if (!site) { p.tell(TR('battle.no_field').color('red')); return }
+  if (site.idle) { delete site.idle; frontKeep(s, 'dune_battle_site', site) } // the depot is needed again
   if (String(p.level.dimension) != FRONT_DIM) { p.tell(TR('front.way.arrakis', site.x, site.z).color('aqua')); return }
   p.tell(TR('front.way', site.x, site.z, Math.round(Math.hypot(p.x - site.x, p.z - site.z)), direction(site.x - p.x, site.z - p.z)).color('aqua'))
 }
 const battleAtDepot = (s, p) => {
   const site = battleSite(s)
-  if (site && site.y !== null && frontFar(p, site.x, site.z) <= BATTLE_DEPOT) return true
+  if (site && !site.idle && site.y !== null && frontFar(p, site.x, site.z) <= BATTLE_DEPOT) return true
   p.tell(TR('battle.at_depot').color('red'))
   return false
 }
@@ -946,6 +925,7 @@ function battleOver(s) {
   battleGiveBack(s, run)
   frontFree(s)
   battleDropBlocks(s)
+  depotRest(s) // dune_depots.js
 }
 const battleTickTime = s => {
   try {
@@ -1001,7 +981,7 @@ function battleSecond(s) {
   if (!run) {
     if (clock % 5) return
     let site = battleSite(s)
-    if (!site) return
+    if (!site || site.idle) return
     battleBuildDepot(s, site)
     let d = battleDepot(s), camp = battleAt(site, BATTLE_POSTU, 0)
     if (d.house && !d.scouted && joueurs(s).some(p => frontFar(p, camp.x, camp.z) <= 64)) { d.scouted = true; battleStore(s, d) }
@@ -1113,7 +1093,7 @@ BlockEvents.rightClicked(e => {
   if (String(e.hand) != 'MAIN_HAND') { if (gunKey) e.cancel(); return }
   const s = e.server, site = battleSite(s), held = String(e.item.id)
   if (!site || String(e.block.level.dimension) != FRONT_DIM) return
-  if (site.y !== null && battleIs(e.block, site.x, site.y, site.z)) {
+  if (site.y !== null && !site.idle && battleIs(e.block, site.x, site.y, site.z)) {
     battleMem.opener = frontId(p)
     if (held.indexOf('dune:muster_') == 0) {
       battleEnlist(s, p, e.item)
@@ -1148,19 +1128,10 @@ const battleOldGun = (s, block) => {
 BlockEvents.broken(e => {
   if (!e.server) return
   const site = battleSite(e.server)
-  if ((site && site.y !== null && battleIs(e.block, site.x, site.y, site.z)) || battleGunAt(e.block) ||
+  if ((site && site.y !== null && !site.idle && battleIs(e.block, site.x, site.y, site.z)) || battleGunAt(e.block) ||
     battleOldGun(e.server, e.block)) e.cancel()
 })
-ItemEvents.rightClicked('dune:command_baton', e => {
-  const p = e.player, s = e.server
-  if (!s || !battleMem.run) return
-  const hit = p.rayTrace(48)
-  if (hit && hit.block) {
-    battleMem.marks[frontId(p)] = { x: hit.block.x, z: hit.block.z, at: battleMem.clock }
-    s.runCommandSilent(`title ${p.username} actionbar ${TJ('front.marked', 'aqua')}`)
-  }
-  battleCardOrders(s, p, battleMem.run.b)
-})
+// the baton: dune_baton.js
 
 // ---------- commands ----------
 function battleTest(s, p, what) {
@@ -1219,6 +1190,7 @@ ServerEvents.commandRegistry(e => {
     .then(C.literal('join').executes(later(battleJoin)))
     .then(C.literal('order').then(order))
     .then(C.literal('send').then(send))
+    .then(C.literal('group').then(C.argument('company', A.INTEGER.create(e)).executes(byCompany(batonCompany))))
   Array.from(['open', 'fill', 'skip', 'finish', 'cancel']).forEach(w => {
     root.then(C.literal(w).requires(op).executes(later((s, p) => battleTest(s, p, w))))
   })

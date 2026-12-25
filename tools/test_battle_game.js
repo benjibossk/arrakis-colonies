@@ -75,6 +75,7 @@ function boot(w, file) {
   }
   const command = text => {
     w.commands++
+    if (w.heard && /^tellraw/.test(text)) w.heard(text)
     const word = (/run (?:execute .* run )?(\w+)/.exec(text) || [, text.split(' ')[0]])[1]
     w.by[word] = (w.by[word] || 0) + 1
     if (/@e/.test(text)) w.walks++
@@ -128,8 +129,9 @@ function boot(w, file) {
   const keep = Object.assign({}, on)
   vm.runInContext(read('dune_front.js'), ctx, { filename: 'dune_front.js' })
   Object.keys(on).forEach(k => delete on[k])       // the front does not play here
+  ;['dune_depots.js', 'dune_baton.js'].forEach(f => vm.runInContext(read(f), ctx, { filename: f }))
   vm.runInContext(fs.readFileSync(file || path.join(DIR, 'dune_battle.js'), 'utf8') +
-    '\n;this.g = { battleMem, battleSite, battleAt, battleAttack, battleJoin, battleCard, battleCommand, battleTest, battlePlace, battleDepot, battleEnlist, battleClear: typeof battleClear == \'function\' ? battleClear : null, frontPlace, ' +
+    '\n;this.g = { battleMem, frontBuildDepot, batonCompany, battleSite, battleAt, battleAttack, battleJoin, battleCard, battleCommand, battleTest, battlePlace, battleDepot, battleEnlist, battleClear: typeof battleClear == \'function\' ? battleClear : null, frontPlace, ' +
     'FRONT_SQUADS, FRONT_FOES, FRONT_CHIEFS, battleScale }', ctx, { filename: 'dune_battle.js' })
   const fire = (name, e) => (on[name] || []).forEach(a => a[a.length - 1](e))
   return { s, g: ctx.g, on, fire, summon, join, blockAt, command }
@@ -349,5 +351,68 @@ for (const [n, cap] of [[1, 0], [4, 40], [8, 0], [8, 120]]) {
     api.fire('BlockEvents.rightClicked', { player: p, server: api.s, hand, item: { id: 'minecraft:air' }, block: api.blockAt(gun.x, gun.y + 1, gun.z), cancel() { stop = true } })
     assert(stop, hand)
   }
+}
+// ---------- the depot that serves no more (dune_depots.js) ----------
+{
+  const depot = w => Object.values(w.blocks).filter(b => /barrel|fence|lantern/.test(b.id)).length
+  for (const left of [false, true]) {
+    const { w, api } = start(1, { seed: 11 }), p = w.players[0], site = api.g.battleSite(api.s)
+    assert.strictEqual(depot(w), 6)
+    if (left) Object.values(w.blocks).filter(b => b.box)[0].box.slots[5] = { id: 'minecraft:diamond', n: 7 }
+    // everybody is far when it ends: the ground is not loaded
+    p.x = site.x + 5000
+    api.g.battleTest(api.s, p, 'finish')
+    seconds(w, api, 12)
+    assert.strictEqual(depot(w), 6, 'the ground is not loaded: nothing can be removed')
+    p.x = site.x + 60; p.z = site.z
+    seconds(w, api, 12)
+    assert.strictEqual(depot(w), left ? 6 : 0, 'a depot with goods waits for somebody')
+    p.x = site.x + 3
+    seconds(w, api, 12)
+    assert.strictEqual(depot(w), 0)
+    assert.strictEqual(p.items['minecraft:diamond'] || 0, left ? 7 : 0)
+    assert.strictEqual(w.data.dune_old_depots, '[]')
+    seconds(w, api, 20)
+    assert.strictEqual(depot(w), 0, 'it is not built again')
+    // asked for again: the same field serves, and nothing removes it
+    api.g.battleTest(api.s, p, 'open')
+    seconds(w, api, 20)
+    assert.strictEqual(depot(w), 6)
+    assert.deepStrictEqual(w.bad, [])
+  }
+}
+// the front between two operations: its depot too, even from a version that did not write its post down
+for (const old of [false, true]) {
+  const w = makeWorld(3), api = boot(w), site = api.g.frontPlace(api.s)
+  player(w, 'p', site.x + 20, site.z)
+  api.g.frontBuildDepot(api.s, site)
+  assert.strictEqual(Object.keys(w.blocks).length, 5)
+  if (old) w.data.dune_front_site = JSON.stringify(Object.assign({}, site, { post: undefined }))
+  seconds(w, api, 6)
+  assert.strictEqual(Object.keys(w.blocks).length, 0, 'the depot of the front is gone')
+  api.g.frontBuildDepot(api.s, api.g.frontPlace(api.s))
+  assert.strictEqual(Object.keys(w.blocks).length, 5, 'the next operation builds it again')
+}
+// ---------- the command baton (dune_baton.js): one window for each click ----------
+{
+  const { w, api } = start(4, { seed: 13 }), p = w.players[0], sent = []
+  w.heard = c => sent.push(c)
+  const click = () => { sent.length = 0; api.fire('ItemEvents.rightClicked', { player: p, server: api.s }) }
+  const said = () => JSON.parse(sent[0].replace(/^tellraw \S+ /, '')).filter(x => x && x.clickEvent)
+  click()
+  assert.strictEqual(sent.length, 1, 'one message for a click')
+  const picks = said()
+  assert(picks.length > 1 && picks.length <= 8)
+  assert.strictEqual(new Set(picks.map(b => b.clickEvent.value)).size, picks.length)
+  assert(picks.every(b => /^\/dune_battle group \d+$/.test(b.clickEvent.value)))
+  click()
+  assert.strictEqual(sent.length, 0, 'a held button does not repeat the message')
+  seconds(w, api, 1)
+  const id = Number(picks[0].clickEvent.value.split(' ')[2])
+  api.g.batonCompany(api.s, p, id)
+  const orders = said().map(b => b.clickEvent.value)
+  assert.strictEqual(orders.length, 6, 'three orders and the three other sectors')
+  assert.strictEqual(new Set(orders).size, 6)
+  assert(orders.every(o => o.indexOf(' ' + id + ' ') > 0))
 }
 console.log('battle in the game: ok')

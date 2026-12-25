@@ -80,6 +80,7 @@ function frontPlace(s) {
       if (frontClear(colonies, cx, cz) && (i >= 60 || frontErg(level, cx, cz))) found = { x: x, z: z, y: null, dx: dir[0], dz: dir[1], gun: [] }
     }
   }
+  if (found && old && !old.idle) depotLeave(s, old) // dune_depots.js
   if (found) frontKeep(s, 'dune_front_site', found)
   return found
 }
@@ -106,6 +107,8 @@ function frontBuildDepot(s, site) {
   let lx = site.x - site.dz * 2, lz = site.z + site.dx * 2, ly = frontHigh(level, lx, lz)
   for (let i = 0; i < 3; i++) frontRun(s, `setblock ${lx} ${ly + i} ${lz} minecraft:dark_oak_fence keep`)
   frontRun(s, `setblock ${lx} ${ly + 3} ${lz} minecraft:lantern keep`)
+  site.post = [lx, ly, lz, 3]
+  delete site.idle
   frontKeep(s, 'dune_front_site', site)
   return site
 }
@@ -195,20 +198,14 @@ function frontCard(s, p) {
   if (missing.length) p.tell(TR('front.missing', frontList(missing.map(k => TR('front.need.' + k)))).color('yellow'))
   if (frontEmptyPosts(f) > 0) p.tell(TR('front.cannot').color('red'))
   else if (!missing.length) p.tell(TR('front.ready').color('green'))
-  f.squads.filter(q => q.men.length).forEach(q => frontGroupLine(s, p, q))
+  const picks = batonFrontPicks(s, p) // dune_baton.js
+  if (picks.length) batonOpen(s, p, TO('front.picks'), picks)
   const row = [dvButton('front.button.hire', 'yellow', '/dune_front hire', FRONT_HIRE), ' ']
   if (!f.levy) row.push(dvButton('front.button.levy', 'green', '/dune_front levy'), ' ')
   row.push(dvButton('front.button.way', 'aqua', '/dune_front way'), ' ', dvButton('front.button.attack', 'red', '/dune_front attack'))
   dvTellraw(s, p, row)
   dvTellraw(s, p, [dvButton('front.button.charge', 'gray', '/dune_front charge', FRONT_CHARGE), ' ',
     dvButton('front.button.baton', 'gray', '/dune_front baton')])
-}
-function frontGroupLine(s, p, q) {
-  const name = TO('front.group', String(q.id), String(q.men.length))
-  name.color = 'white'
-  const row = [name, ' ']
-  Array.from(['follow', 'hold', 'attack']).forEach(o => row.push(dvButton('front.order.' + o, 'aqua', `/dune_front order ${q.id} ${o}`), ' '))
-  dvTellraw(s, p, row)
 }
 
 // ---------- the depot ----------
@@ -624,7 +621,8 @@ EntityEvents.death(e => {
 // ---------- the blocks and the baton ----------
 const frontIsDepot = (s, block) => {
   const site = frontSite(s)
-  return !!site && site.y !== null && String(block.level.dimension) == FRONT_DIM && block.x == site.x && block.y == site.y && block.z == site.z
+  return !!site && site.y !== null && String(block.level.dimension) == FRONT_DIM && block.x == site.x && block.y == site.y && block.z == site.z &&
+    String(block.id) == 'minecraft:barrel'
 }
 BlockEvents.rightClicked(e => {
   const p = e.player
@@ -647,16 +645,7 @@ BlockEvents.rightClicked(e => {
 BlockEvents.broken(e => {
   if (e.server && (frontIsDepot(e.server, e.block) || (frontSite(e.server) || { gun: [] }).gun.some(g => g[0] == e.block.x && g[1] == e.block.y && g[2] == e.block.z && String(e.block.level.dimension) == FRONT_DIM))) e.cancel()
 })
-ItemEvents.rightClicked('dune:command_baton', e => {
-  const p = e.player, s = e.server, st = warGet(s)
-  if (!s || !frontLive(st)) return
-  const hit = p.rayTrace(48)
-  if (hit && hit.block) {
-    frontMem.marks[frontId(p)] = { x: hit.block.x, z: hit.block.z, at: frontNow(s) }
-    s.runCommandSilent(`title ${p.username} actionbar ${TJ('front.marked', 'aqua')}`)
-  }
-  st.front.squads.filter(q => q.men.length && (q.owner == frontId(p) || !frontOnline(s, q.owner))).forEach(q => frontGroupLine(s, p, q))
-})
+// the baton: dune_baton.js
 
 PlayerEvents.loggedIn(e => {
   const p = e.player, s = e.server
@@ -742,6 +731,12 @@ ServerEvents.commandRegistry(e => {
     .then(C.literal('attack').executes(later(frontAttack)))
     .then(C.literal('join').executes(later(frontJoin)))
     .then(C.literal('order').then(group))
+    .then(C.literal('group').then(C.argument('group', A.INTEGER.create(e)).executes(c => {
+      const p = c.source.player, id = A.INTEGER.getResult(c, 'group')
+      if (!p) return 0
+      p.server.scheduleInTicks(1, () => batonSquad(p.server, p, id))
+      return 1
+    })))
     .then(open)
     .then(C.literal('fill').requires(op).executes(later((s, p) => frontTest(s, p, 'fill'))))
     .then(C.literal('win').requires(op).executes(later((s, p) => frontTest(s, p, 'win'))))

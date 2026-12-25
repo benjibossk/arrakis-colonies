@@ -165,6 +165,7 @@ function eraReset(s) {
   const old = warGet(s), d = s.persistentData
   if (frontLive(old)) frontSettle(s, old, 'late') // what was given to an open front is paid
   frontSweep(s) // dune_front.js: its soldiers leave
+  depotRest(s) // dune_depots.js: so does the depot of a battle that was prepared
   const war = warNew()
   if (old.leadOff) war.leadOff = old.leadOff
   if (old.frontCount) war.frontCount = old.frontCount // an operation keeps its own number
