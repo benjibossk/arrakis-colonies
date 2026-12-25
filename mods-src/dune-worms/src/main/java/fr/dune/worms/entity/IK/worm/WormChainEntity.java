@@ -12,6 +12,8 @@ import fr.dune.worms.helper.SandEffects;
 import fr.dune.worms.helper.SandSink;
 import fr.dune.worms.item.ModItems;
 import fr.dune.worms.network.ShakePayload;
+import fr.dune.worms.network.WakePayload;
+import fr.dune.worms.wake.WormWakes;
 import fr.dune.worms.sound.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -209,6 +211,18 @@ public class WormChainEntity extends AbstractWormController {
         }
     }
 
+    /** Seen coming from afar (WormWakes): it swims at once, even nearer than where a hunt would start that way. */
+    public void arriveSwimming() {
+        surfacing = ServerConfigs.SURFACE_APPROACH.get();
+    }
+
+    /** Its plume, drawn by the clients like that of a worm still too far to be an entity. */
+    private void sendWake(double y, int state) {
+        Vec3 at = head.position();
+        WormWakes.send((ServerLevel) level(), at.x, at.z, 700, new WakePayload(-1 - getId(), (float) at.x, (float) y, (float) at.z,
+                (float) targetV.x, (float) targetV.z, getWormSize().scale, state));
+    }
+
     /** Length of a leap while the worm closes in from afar. */
     private double stride() {
         return 20 * Math.max(1, getWormSize().scale);
@@ -233,6 +247,7 @@ public class WormChainEntity extends AbstractWormController {
         if (dist < diveDistance()) {
             surfacing = false;
             isChasing = false;
+            sendWake(targetPos.y, WakePayload.GONE);
             goal = targetPos;
             // no control until it is deep enough, exactly as after a strike
             stage = 1;
@@ -255,6 +270,7 @@ public class WormChainEntity extends AbstractWormController {
         targetV = new Vec3(Mth.lerp(0.12, targetV.x, way.x * speed), Mth.lerp(0.25, targetV.y, climb), Mth.lerp(0.12, targetV.z, way.z * speed));
         target = head.position().add(targetV);
         vulnerable = true;
+        if (open && tickCount % 10 == 0) sendWake(ground, WakePayload.RUNNING);
         if (open && Math.abs(height - head.getY()) < 4 * size.scale) {
             SandEffects.wake((ServerLevel) level(), head.position(), way, size.scale);
             if (tickCount % 30 == 0) head.playSound(ModSounds.WORM_BURROW.get(), 6f * size.shakeRange / 100f, 0.8f * size.pitch);

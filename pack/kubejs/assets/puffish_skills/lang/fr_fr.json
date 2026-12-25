@@ -1,0 +1,14 @@
+{
+  "text.puffish_skills.skills": "Compétences",
+  "text.puffish_skills.points_left": "Points restants : ",
+  "text.puffish_skills.buy_point": "Acheter un point",
+  "tooltip.puffish_skills.current_level": "Niveau actuel : %s",
+  "tooltip.puffish_skills.experience_progress": "Expérience : %s/%s (%s%%)",
+  "tooltip.puffish_skills.to_next_level": "Avant le niveau suivant : %s",
+  "tooltip.puffish_skills.earned_points": "Points gagnés : %s",
+  "tooltip.puffish_skills.spent_points": "Points dépensés : %s",
+  "tooltip.puffish_skills.cost": "Coût : %s",
+  "category.puffish_skills.skills": "Compétences",
+  "key.puffish_skills.open": "Ouvrir l’arbre de compétences",
+  "chat.puffish_skills.new_point": "Vous avez un nouveau point de compétence. Appuyez sur %s pour ouvrir votre arbre de compétences."
+}
