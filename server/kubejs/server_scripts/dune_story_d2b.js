@@ -16,7 +16,9 @@ Object.assign(OPS_PLACES, {
   cistern: { planet: 'arrakis', from: 'village', near: 100, far: 140 },
   // Ix has no world to land on: its blockade is played at the door of the Guild, on Arrakis
   yard: { planet: 'arrakis', find: 'guild_house' },
-  drop: { planet: 'arrakis', from: 'yard', near: 260, far: 360, rock: true }
+  drop: { planet: 'arrakis', from: 'yard', near: 260, far: 360, rock: true },
+  // Tupile stays hidden, as it must: only its trail is played, from the Guild house to the school of Wallach IX
+  school: { planet: 'wallach', find: 'wallach_places' }
 })
 
 Object.assign(OPS, {
@@ -100,20 +102,43 @@ Object.assign(OPS, {
       ],
       run: [
         opsStep('machines', 'give', 'post', ['builder', 'colony'], 9, { items: [[OPS_IRON, 24], ['create:brass_ingot', 12], ['create:precision_mechanism', 2]] }),
-        opsStep('cargo', 'carry', 'drop', ['colony', 'fighter'], 13, { from: 'yard', loads: 4, ambush: 4, troops: ['fremen_rifleman'] }),
+        opsStep('cargo', 'carry', 'drop', ['colony', 'fighter'], 12, { from: 'yard', loads: 4, ambush: 4, troops: ['fremen_rifleman'] }),
         opsStep('cradle', 'build', 'drop', ['builder', 'explorer'], 1, { block: 'brass_casing', count: 6 }),
         opsStep('patrol', 'clear', 'drop', ['fighter'], 1, { troops: ['fremen_warrior', 'fremen_rifleman'], guards: 6 })
+      ]
+    }
+  },
+  // the sanctuary of the fallen Houses, known to the Guild alone: find who lives there, then make peace with them
+  d2_tupile: {
+    era: 2, house: 'fremen', solari: 250, rep: 8, hunt: true,
+    win: { aim: { fremen: 4 }, pool: { corrino: -2 } },
+    lose: { aim: { corrino: 2 }, pool: {} },
+    ways: {
+      trail: [
+        opsStep('freight', 'search', 'yard', ['explorer', 'builder'], 4, { caches: 7, need: 3, spread: 40 }),
+        opsStep('silence', 'give', 'yard', ['colony'], 2, { items: [[OPS_SOLARI, 80], [OPS_WATER, 12]] }),
+        opsStep('school', 'go', 'school', ['explorer'], 5, {}),
+        opsStep('registers', 'use', 'school', ['explorer'], 2, { caches: 4, item: 'minecraft:paper', label: true, sneak: true, spread: 26, limit: 15 }),
+        opsStep('hunters', 'clear', 'pavilion', ['fighter'], 7, { troops: ['brigand', 'brigand_rifleman'], guards: 7 }),
+        opsStep('exiles', 'calm', 'pavilion', ['colony'], 1, { item: OPS_BREAD, troops: ['corrino_trooper'], guards: 6 })
+      ],
+      treaty: [
+        opsStep('colours', 'build', 'pavilion', ['builder'], 6, { block: '_banner', count: 8 }),
+        opsStep('table', 'give', 'pavilion', ['colony'], 6, { items: [[OPS_BREAD, 24], [OPS_WATER, 20]] }),
+        opsStep('talks', 'hold', 'pavilion', ['fighter'], 9, { sec: 480, waves: 3, guards: 5, troops: ['brigand', 'brigand_rifleman'] }),
+        opsStep('seal', 'go', 'keep', ['explorer'], 10, {})
       ]
     }
   }
 })
 
 CHAPTERS.push({
-  id: 'd2b', era: 2, free: true, parts: ['d2_salusa', 'd2_landing', 'd2_legions', 'd2_ix'],
+  id: 'd2b', era: 2, free: true, parts: ['d2_salusa', 'd2_landing', 'd2_legions', 'd2_ix', 'd2_tupile'],
   voices: {
     d2_salusa: { ground: 'irulan', stores: 'stilgar', officers: 'bashar', orders: 'irulan', roll: 'irulan', recruits: 'bashar', rations: 'stilgar', return: 'bashar' },
     d2_landing: { strand: 'farok', fires: 'farok', barges: 'stilgar', beach: 'stilgar', dunes: 'elder', guns: 'stilgar', gunners: 'farok', beacons: 'stilgar', first: 'farok', camp: 'elder' },
     d2_legions: { port: 'farok', march: 'stilgar', fires: 'farok', dreams: 'farok', village: 'chani', beds: 'chani', water: 'stilgar', names: 'chani', pay: 'stilgar' },
-    d2_ix: { yard: 'korba', crates: 'korba', buyers: 'staban', gate: 'korba', terms: 'stilgar', machines: 'envoy', cargo: 'staban', cradle: 'envoy', patrol: 'stilgar' }
+    d2_ix: { yard: 'korba', crates: 'korba', buyers: 'staban', gate: 'korba', terms: 'stilgar', machines: 'envoy', cargo: 'staban', cradle: 'envoy', patrol: 'stilgar' },
+    d2_tupile: { freight: 'irulan', silence: 'edric', school: 'irulan', registers: 'irulan', hunters: 'stilgar', exiles: 'irulan', colours: 'irulan', table: 'edric', talks: 'stilgar', seal: 'edric' }
   }
 })
