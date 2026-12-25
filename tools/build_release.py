@@ -15,6 +15,8 @@ Two small data-only jars are built from this repository on every run: the guide
 book (mods-src/dune-guide) and the world data (datapacks/arrakis). The other own
 jars are passed with --jar. Nothing is published.
 
+Then run tools/check_release.py on the --out folder.
+
 --mods-dir DIR   folder of downloaded mod jars, used to verify hashes and to
                  take non-CurseForge jars without downloading them.
 --cf-mod P:F     an own mod published as its own CurseForge project: listed in
@@ -69,6 +71,10 @@ SECRET_PATTERNS = {
 }
 TEXT_SUFFIXES = (".json", ".json5", ".jsonc", ".toml", ".js", ".txt", ".cfg", ".properties", ".snbt",
                  ".mcfunction", ".mcmeta", ".lang", ".md", ".sh", ".bat", ".java", ".html")
+
+
+MUSIC_NOTICE = ("Music generated with Suno (AI) for Arrakis Colonies and distributed only as part of it. It is not covered\n"
+                "by the CC BY-SA 4.0 licence of the other assets (LICENSE-ASSETS) nor by the GPL-3.0 of the code.\n")
 
 
 def fail(message):
@@ -151,6 +157,8 @@ def pack_files():
         source = ROOT / "server" / "config" / config
         if "config/" + config not in files and source.is_file():
             files["config/" + config] = source.read_bytes()
+    # The pack ships assets under CC BY-SA 4.0: the text travels with them.
+    files["licenses/LICENSE-ASSETS"] = (ROOT / "LICENSE-ASSETS").read_bytes()
     return files
 
 
@@ -505,6 +513,7 @@ def main():
         errors.append(f"--music: no sounds.json in {args.music}")
     else:
         client["overrides/kubejs/assets/dune_music/sounds.json"] = sounds.read_bytes()
+        client["overrides/kubejs/assets/dune_music/notice.txt"] = MUSIC_NOTICE.encode()
         for ogg in sorted(args.music.glob("sounds/*.ogg")):
             client["overrides/kubejs/assets/dune_music/sounds/" + ogg.name] = ogg.read_bytes()
     server = server_pack(version, neoforge, mods, files, own)
