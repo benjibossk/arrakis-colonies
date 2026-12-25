@@ -823,7 +823,9 @@ function battleBegin(s) {
   battleDropBlocks(s)
   battleLend(s, d)
   const b = battlePlan(s, d, here.length)
-  if (typeof leadKinUse == 'function') { // the family of a marriage sends its companies once (dune_leaders_engine.js)
+  // the family of a marriage sends its companies once (dune_leaders_engine.js), and keeps them when the army is full
+  const mine = (d.raised || 0) + (d.free || 0) * BATTLE_COMPANY
+  if (typeof leadKinUse == 'function' && mine < battleScale(b.n).raise) {
     let st = warGet(s), kin = leadKinUse(st, d.house, d.foe)
     if (kin) { warPut(s, st); s.tell(TR('lead.kin', TR('house.' + d.house), kin).color('aqua')) }
   }

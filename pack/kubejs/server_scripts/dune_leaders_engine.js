@@ -8,12 +8,12 @@
 // hates: a House they never forgive; jealous: they go after whoever is closest to its aim.
 // Speakers: Gurney Halleck, the Baron, Shaddam IV, Stilgar, Staban Tuek, Mohiam.
 const LEAD_HOUSES = {
-  atreides:      { temper: { bold: 0.55, greedy: 0.2, loyal: 0.85, patient: 0.6 }, hates: 'harkonnen', taste: { factory: 1, embargo: 0.4, truce: 0.95, expedition: 1, betrayal: 0, marriage: 0.9, assassination: 0 } },
+  atreides:      { temper: { bold: 0.55, greedy: 0.2, loyal: 0.85, patient: 0.6 }, hates: 'harkonnen', taste: { factory: 1, embargo: 0.4, truce: 0.85, expedition: 1, betrayal: 0, marriage: 0.8, assassination: 0 } },
   harkonnen:     { temper: { bold: 0.65, greedy: 0.8, loyal: 0.1, patient: 0.6 }, hates: 'atreides', taste: { factory: 0.6, embargo: 1.7, truce: 0.9, expedition: 0.4, betrayal: 3, marriage: 0.6, assassination: 1.6 } },
   corrino:       { temper: { bold: 0.45, greedy: 0.55, loyal: 0.25, patient: 0.8 }, jealous: true, taste: { factory: 0.8, embargo: 1.5, truce: 1.2, expedition: 0.6, betrayal: 1.2, marriage: 1.2, assassination: 1.1 } },
   fremen:        { temper: { bold: 0.7, greedy: 0.15, loyal: 0.9, patient: 0.85 }, hates: 'harkonnen', taste: { factory: 0.5, embargo: 0.3, truce: 0.65, expedition: 1.7, betrayal: 0, marriage: 0.5, assassination: 0 } },
   smugglers:     { temper: { bold: 0.4, greedy: 0.85, loyal: 0.4, patient: 0.5 }, taste: { factory: 2.2, embargo: 0.4, truce: 0.6, expedition: 1.4, betrayal: 0.8, marriage: 0.5, assassination: 0.7 } },
-  bene_gesserit: { temper: { bold: 0.15, greedy: 0.3, loyal: 0.5, patient: 0.95 }, taste: { factory: 0.5, embargo: 1.2, truce: 0.95, expedition: 1.3, betrayal: 0, marriage: 1.5, assassination: 0 } }
+  bene_gesserit: { temper: { bold: 0.15, greedy: 0.3, loyal: 0.5, patient: 0.95 }, taste: { factory: 0.5, embargo: 1.2, truce: 1.4, expedition: 1.3, betrayal: 0, marriage: 1.5, assassination: 0 } }
 }
 // cost: taken from the purse; rest: war days before the same kind of plan comes back on the server
 const LEAD_PLANS = {

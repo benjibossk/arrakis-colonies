@@ -237,8 +237,7 @@ assert(share.harkonnen.betrayal > Math.max(...others('harkonnen', 'betrayal')), 
 eq([share.atreides.betrayal, share.fremen.betrayal, share.bene_gesserit.betrayal], [0, 0, 0])
 assert(share.fremen.expedition > Math.max(...others('fremen', 'expedition')), 'Stilgar leads the expeditions')
 assert(share.smugglers.factory > Math.max(...others('smugglers', 'factory')), 'Staban orders most')
-const peace = h => share[h].truce + share[h].marriage
-ARMED.forEach(h => assert(peace('bene_gesserit') > peace(h) && share.bene_gesserit.marriage > share[h].marriage, 'Mohiam mediates most'))
+for (const k of ['truce', 'marriage']) assert(share.bene_gesserit[k] > Math.max(...others('bene_gesserit', k)), 'Mohiam mediates most: ' + k)
 ARMED.concat('bene_gesserit').forEach(h => assert((share[h].assassination > 0) == ['harkonnen', 'corrino', 'smugglers'].includes(h), h + ': who sends assassins'))
 after.runs.forEach(r => {
   const eras = r.log.filter(p => p[1] == 'marriage').map(p => Math.floor((p[0] - 1) / 25))
