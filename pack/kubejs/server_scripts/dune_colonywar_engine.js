@@ -96,6 +96,8 @@ function cwShip(d, colony, need, have, held, stock, citizens) {
 
 // ---------- the wounded ----------
 const cwFall = (d, owner) => { d.fell[owner] = (d.fell[owner] || 0) + 1 }
+// A dressing put a soldier back in the line: no longer one of the fallen
+const cwUnfall = (d, owner) => { if (d.fell[owner] > 1) d.fell[owner]--; else delete d.fell[owner] }
 const cwWounded = (fallen, surgeons) => Math.min(CW_WOUNDED, Math.floor(fallen * (surgeons ? CW_SURGEONS : CW_SAVED)[0] / (surgeons ? CW_SURGEONS : CW_SAVED)[1]))
 // The battle is over. at: { x, z } of the depot. Gives { player: wounded who wait there }
 function cwAfter(d, at, day) {

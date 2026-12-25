@@ -16678,11 +16678,11 @@ hash = "8ae34c0eb18d7f90cc014972b3958d38b9e692e3967cef7d6bcc68950e5e187a"
 
 [[files]]
 file = "kubejs/server_scripts/dune_colonywar.js"
-hash = "6e38ed1051d2e82c3be224f6f704f075382a31c69bc01a5af4d0a28446646520"
+hash = "529cf7483efcb68cfa03f110f54b4b202c4637e8aefe939149339d946f0d0537"
 
 [[files]]
 file = "kubejs/server_scripts/dune_colonywar_engine.js"
-hash = "caec0ca9b0fe73e5bbc44f2830c8fc1a91bb74773820a1a5225e288d0e4f8267"
+hash = "32e12f9e6377ec1763570359800e0dcc0470f075677ae03b5a59576095c6f494"
 
 [[files]]
 file = "kubejs/server_scripts/dune_company.js"
@@ -17074,7 +17074,7 @@ hash = "e242092a427476723b84c970a2260a24bc0d891a1862ed355c6c1e4c06822e02"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wargoods.js"
-hash = "43a35d302695faef323fa2d24b8f21f544ba6e29e865265e5c23bc6210064af0"
+hash = "303cb8fdb94fe76dccbe2f995d9eb4185e1c71ce0e67b15ee564e0f61f183b6c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wargoods_engine.js"

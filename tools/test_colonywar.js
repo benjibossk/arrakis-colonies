@@ -63,7 +63,7 @@ eq([R.cwRecall(d, 'c1', 5), R.cwRecall(d, 'c1', 6), R.cwRecall(d, 'c1', 6)], [0,
 
 // ---------- game ----------
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_company_engine.js', 'dune_colonywar_engine.js', 'dune_war_engine.js', 'dune_colonywar.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js', 'dune_outpost.js', 'dune_company.js']
-const NAMES = ['cwCard', 'cwDecide', 'cwAid', 'cwSendGoods', 'cwFetch', 'cwCall', 'cwArrive', 'cwBack', 'cwGet', 'cwPut', 'cwTest', 'cwRacks', 'cwMine', 'CW_TROOPS', 'FRONT_SQUADS', 'FRONT_NEEDS',
+const NAMES = ['cwCard', 'cwDecide', 'cwAid', 'cwSendGoods', 'cwFetch', 'cwCall', 'cwArrive', 'cwBack', 'cwRevived', 'cwFell', 'cwGet', 'cwPut', 'cwTest', 'cwRacks', 'cwMine', 'CW_TROOPS', 'FRONT_SQUADS', 'FRONT_NEEDS',
   'frontForceOpen', 'frontHandIn', 'frontCard', 'frontNextWave', 'frontEnd', 'frontReopen', 'frontMem', 'warGet', 'warPut']
 const w = makeWorld(5), BREAD = 'minecraft:bread', WATER = 'legendarysurvivaloverhaul:purified_water_bottle', IRON = 'minecraft:iron_ingot', ORDER = 'dune:muster_atreides'
 const slots = [] // what the racks hold: [id, count]
@@ -161,6 +161,10 @@ eq([f().have.bread, f().have.water], [9, 9], 'the kitchen feeds them')
 assert(f().have.powder < 9)
 q.forEach(x => tagged(w, 'dfq' + x.id).forEach(en => kill(w, api, en)))
 assert.strictEqual(g.cwGet(s).fell[p.uuid], 6)
+// a soldier brought back by a dressing (dune_wargoods.js) is no longer one of the fallen
+st = g.warGet(s)
+g.cwRevived(s, st.front, q[0]); assert.strictEqual(g.cwGet(s).fell[p.uuid], 5)
+g.cwFell(s, st.front, q[0]); assert.strictEqual(g.cwGet(s).fell[p.uuid], 6)
 st = g.warGet(s); st.front.state = 'battle'; g.frontEnd(s, st, 'lost'); seconds(w, api, 1)
 assert(said('wounded'))
 eq([g.cwGet(s).hurt[p.uuid].n, g.cwGet(s).marks.c1.result], [2, 'lost'])

@@ -63,6 +63,7 @@ function wgWave(s, st, mine) {
   if (cover) frontRun(s, `effect give @e[tag=dune_front_ours] minecraft:resistance ${cover} 0 true`)
   if (bat.wave > 1) wgFallen(f).slice(0, wgRevive(f)).forEach(x => {
     x.q.men.push(x.troop)
+    if (typeof cwRevived == 'function') cwRevived(s, f, x.q) // dune_colonywar.js
     frontSummon(s, f.id, x.troop, 'ours', x.q.id, frontWaitAt(site, x.q), frontPostAt(site, f, x.q.post), 'hold', '', `,"dfq${x.q.id}"`)
   })
   if (bat.gun && wgCounter(f) && bat.wave >= wgCounter(f)) {

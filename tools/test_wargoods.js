@@ -110,6 +110,7 @@ ok(E.wgFx({ need: {}, have: {} }, 'wire', 'slow') == 0, 'a good that was not ask
 
 // ---------- the game script, with a stand-in for the server ----------
 const cmds = [], said = [], recipes = []
+let revived = 0
 const text = t => ({ t: t, color() { return this }, append(o) { this.t += o.t; return this } })
 Object.assign(ctx, {
   ServerEvents: { recipes: fn => fn({ custom: r => ({ id: i => recipes.push(i) }) }), commandRegistry() {} },
@@ -117,7 +118,7 @@ Object.assign(ctx, {
   frontSite: () => ({ x: 0, z: 0, y: 64, dx: 1, dz: 0, gun: [[40, 64, 0]] }), frontLevel: () => ({}), frontHigh: () => 64,
   frontPostAt: (site, f, i) => ({ x: 16, z: i * 12 - 6 }), frontCampAt: () => ({ x: 40, z: 0 }), frontWaitAt: () => ({ x: -4, z: 0 }),
   frontRun: (s, c) => cmds.push(c), frontDropGun: () => cmds.push('gun down'), frontSummon: (s, op, t) => cmds.push('back ' + t), soundAt() {},
-  FRONT_GUN: 12, frontMem: {}
+  cwRevived: () => revived++, FRONT_GUN: 12, frontMem: {}
 })
 load('dune_wargoods.js')
 ok(recipes.length == Object.values(E.WG_LINES).flat().filter(x => x.ours).length, 'recipes: ' + recipes)
@@ -144,6 +145,8 @@ const play = (id, part) => {
 }
 const none = play(null, 0)
 ok(none.cmds == '' && none.shots == 15, 'something happens without war goods')
+revived = 0; const dressed = play('dressing', 1)
+ok(dressed.back > 1 && revived == dressed.back - 1, 'the colony must not count a revived soldier as fallen: ' + [dressed.back, revived])
 const seen = new Set()
 ids.forEach(id => {
   const all = play(id, 1), key = JSON.stringify(all)

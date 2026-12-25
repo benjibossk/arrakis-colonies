@@ -1,5 +1,5 @@
 // The town behind the front, in the game: /dune_town. Rules: dune_colonywar_engine.js.
-// Everything starts from a command or from the front (dune_front.js calls cwKindOf, cwSpend, cwFell, cwEnd, cwForget).
+// Everything starts from a command or from the front (dune_front.js calls cwKindOf, cwSpend, cwFell, cwRevived (dune_wargoods.js), cwEnd, cwForget).
 // The one clock looks at the word above a town hall, and only while there is one. No block is ever placed or broken.
 // MineColonies 1.1.1451: the racks of the warehouse, the saturation and the mood of the citizens.
 
@@ -285,6 +285,11 @@ function cwFell(s, f, q) {
   if (!frontMem.bat) return
   const d = cwTurn(cwGet(s), f)
   cwFall(d, q.owner)
+  cwPut(s, d)
+}
+function cwRevived(s, f, q) {
+  const d = cwTurn(cwGet(s), f)
+  cwUnfall(d, q.owner)
   cwPut(s, d)
 }
 // The battle is taken back: nobody fell
