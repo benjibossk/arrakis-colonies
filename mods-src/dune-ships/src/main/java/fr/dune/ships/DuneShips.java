@@ -92,6 +92,7 @@ public final class DuneShips {
         modBus.addListener((DataPackRegistryEvent.NewRegistry event) -> event.dataPackRegistry(
                 ShipDefinition.REGISTRY, ShipDefinition.CODEC, ShipDefinition.CODEC));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> ShipCommands.register(event.getDispatcher()));
+        NeoForge.EVENT_BUS.addListener(CabinShade::tick);
     }
 
     public static ResourceLocation id(String path) {
