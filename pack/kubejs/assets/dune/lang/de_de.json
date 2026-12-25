@@ -1898,6 +1898,8 @@
   "dune.champ.off": "Niemand ist gekommen: Der Kampf entfällt.",
   "dune.champ.no.world": "Dieser Champion kämpft auf %s.",
   "dune.champ.no.busy": "Ein anderer Kampf läuft. Später wiederkommen.",
+  "dune.champ.no.turn": "Ein anderer Spieler ist zuerst dran. In einer Minute erneut versuchen.",
+  "dune.champ.free": "Die Champions sind frei: Du hast eine Minute, um deinen zu rufen.",
   "dune.champ.no.now": "Nicht jetzt: zu Fuß und ohne Duell.",
   "dune.champ.no.base": "Zu nah an einer Kolonie. Weiter weg gehen.",
   "dune.champ.no.room": "Kein Platz hier. Offenes, flaches Gelände suchen.",

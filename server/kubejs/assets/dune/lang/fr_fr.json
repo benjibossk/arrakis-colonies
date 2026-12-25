@@ -1898,6 +1898,8 @@
   "dune.champ.off": "Personne au rendez-vous : le combat est annulé.",
   "dune.champ.no.world": "Ce champion se bat sur %s.",
   "dune.champ.no.busy": "Un autre combat est en cours. Revenez plus tard.",
+  "dune.champ.no.turn": "Un autre joueur passe avant vous. Réessayez dans une minute.",
+  "dune.champ.free": "Les champions sont libres : vous avez une minute pour appeler le vôtre.",
   "dune.champ.no.now": "Pas maintenant : soyez à pied et hors de tout duel.",
   "dune.champ.no.base": "Trop près d’une colonie. Éloignez-vous.",
   "dune.champ.no.room": "Pas de place ici. Trouvez un terrain plat et dégagé.",

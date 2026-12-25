@@ -61,6 +61,30 @@ test('no endless solari: the perfect trader, always lucky, with a voyage wheneve
   all.forEach(k => { const b = {}; let gain = 0, top = 0; for (let n = 0; n < 40; n++) { gain += E.tradeSell(b, 'a', k, 1, 0).solari - E.TRADE[k].cost; top = Math.max(top, gain) } assert.ok(top < 330 && gain < top - 60, k + ' ' + top + ' ' + gain) })
   console.log('trade: at most ' + Math.round(total) + ' solari a day for one perfect trader on the four routes')
 })
+test('the last price is under the cost, even after a won bargain', () => {
+  all.forEach(k => {
+    const b = {}; E.tradeSell(b, 'a', k, 30, 0); assert.strictEqual(E.tradeBargain(b, 'a', k, 100, 0, 0), true)
+    assert.ok(E.tradePrice(b, 'a', k, 0) < E.TRADE[k].cost, k + ' pays ' + E.tradePrice(b, 'a', k, 0))
+    assert.ok(E.tradeSell(b, 'a', k, 144, 0).solari < 144 * E.TRADE[k].cost, k)
+  })
+})
+test('a limit with a warehouse of crates: the voyage that brought them no longer counts', () => {
+  // lucky every day, sells only above a chosen price, comes back every few days: the best of those choices, solari a day
+  const income = (k, stop, wait) => {
+    const b = {}, c = E.TRADE[k]; let gain = 0
+    for (let day = 0; day < 120; day += wait) {
+      E.tradeBargain(b, 'a', k, 100, day * DAY, 0)
+      while (E.tradePrice(b, 'a', k, day * DAY) >= c.cost * stop) gain += E.tradeSell(b, 'a', k, 1, day * DAY).solari - c.cost
+    }
+    return gain / 120
+  }
+  const top = (k, wait) => { let best = 0; for (let stop = 1; stop <= 2.6; stop += 0.05) best = Math.max(best, income(k, stop, wait)); return best }
+  const one = Math.max.apply(null, all.map(k => top(k, 1))), free = all.reduce((n, k) => n + top(k, 1), 0)
+  let round = 0   // the four counters one after the other, a fare for each of them
+  for (let wait = 1; wait <= 8; wait++) round = Math.max(round, all.reduce((n, k) => n + top(k, wait) - fares[E.TRADE[k].to] / wait, 0))
+  assert.ok(one < 155, 'one route: ' + one); assert.ok(free < 460, 'four routes: ' + free); assert.ok(round < 400, 'with fares: ' + round)
+  console.log('trade from a warehouse: at most ' + Math.round(one) + ' solari a day at one counter, ' + Math.round(round) + ' on a round of the four, ' + Math.round(free) + ' without any fare')
+})
 test('the crates come from the counter only and go nowhere else', () => {
   const root = path.join(__dirname, '../server/kubejs'), seen = []
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(f => {

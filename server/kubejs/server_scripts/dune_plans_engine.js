@@ -76,7 +76,7 @@ function planBuyNo(st, team, plan, rep, solari, day) {
   if (planOpen(st, team, plan)) return 'known'
   if (rep < PLAN_PRICE.rep) return 'rep'
   const last = planLast(st, team, 'b')
-  if (last && day < last + PLAN_PRICE.days) return 'wait'
+  if (last && day >= last && day < last + PLAN_PRICE.days) return 'wait'   // a clock set back does not close the shop
   return solari < PLAN_PRICE.solari ? 'money' : null
 }
 function planBuy(st, team, plan, day) {

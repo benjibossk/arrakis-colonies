@@ -62,6 +62,11 @@ test('the leader: reputation, money, days', () => {
   E.planAdd(st, t, 'manta', 2)
   assert.strictEqual(E.planBuyNo(st, t, 'manta', 99, 999, 9), 'known')
 })
+test('a clock set back does not close the shop', () => {
+  const st = E.plansNew(); E.planBuy(st, ['a'], 'manta', 50)
+  assert.strictEqual(E.planBuyNo(st, ['a'], 'manta', 100, 999, 51), 'wait')
+  assert.strictEqual(E.planBuyNo(st, ['a'], 'manta', 100, 999, 3), null)
+})
 test('a broken archive is mended', () => {
   const st = E.plansRepair({ of: { a: { f: { manta: 99, nothing: 2, loader: 'x' }, s: 'no' }, b: null } })
   assert.strictEqual(E.planCount(st, ['a'], 'manta'), 3)

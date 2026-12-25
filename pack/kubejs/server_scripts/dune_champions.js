@@ -3,7 +3,7 @@
 // A restart forgets the fight and spends nothing: the champion left behind is removed by the sweep of dune_duel.js.
 const CHAMP_SESSION = 'champ_s' + Math.floor(Math.random() * 1e9)
 const CHAMP_BAR = 'dune:champion'
-const champMem = { run: null, call: null }   // call: { k, dim, x, y, z, ids, t }, run: { f, dim, x, y, z, ents, dead, teams }
+const champMem = { run: null, call: null, line: { ids: [], until: 0 } }   // line: dune_champions_engine.js, call: { k, dim, x, y, z, ids, t }, run: { f, dim, x, y, z, ents, dead, teams }
 
 function champLoad(s) {
   try { return champBook(JSON.parse(String(s.persistentData.getString('dune_champions')) || '{}')) } catch (err) {
@@ -22,18 +22,34 @@ function champSay(s, r, make) { champPlayers(s, r.f ? r.f.ids : r.ids).forEach(m
 
 // Why this player cannot fight here now, or null
 function champNo(s, p, k) {
-  if (champMem.run || champMem.call || battleMem.run || battleMem.muster) return 'busy'   // dune_battle.js
   if (dvKeyOfDim(p.level.dimension) != CHAMPIONS[k].world) return 'world'
   if (!p.isAlive() || p.isSpectator() || p.isPassenger() || duelOf(p) || boutOf(p)) return 'now'
   if (String(p.level.dimension) == 'dune:arrakis' && immInBase(p)) return 'base'
   if (MusicColonies.getInstance().getColonyByPosFromWorld(p.level, p.blockPosition()) != null) return 'base'
   if (champWait(champLoad(s), String(p.uuid), k, routesDay(s))) return 'wait'
-  return duelSpot(p.level, p.x, p.y, p.z, 6, 3) ? null : 'room'
+  if (!duelSpot(p.level, p.x, p.y, p.z, 6, 3)) return 'room'
+  if (battleMem.run || battleMem.muster) return 'busy'   // dune_battle.js
+  const id = String(p.uuid)
+  if (champMem.run || champMem.call) {
+    if ((champMem.run ? champMem.run.f.ids : champMem.call.ids).indexOf(id) < 0) champAsk(champMem.line, id)
+    return 'busy'
+  }
+  if (champTurnOf(champMem.line, id, champOnline(s), s.tickCount)) return null
+  champAsk(champMem.line, id)
+  return 'turn'
+}
+const champOnline = s => joueurs(s).map(q => String(q.uuid))
+// The fight is over: the first who was refused meanwhile is told that it is his turn
+function champNext(s) {
+  const id = champFree(champMem.line, champOnline(s), s.tickCount)
+  if (id) champPlayers(s, [id]).forEach(q => q.tell(TR('champ.free').color('gold')))
 }
 
 function champChallenge(s, p, k) {
+  if (!routesOpen(p)) return   // dune_plans.js
   const why = champNo(s, p, k)
   if (why) { p.tell(TR('champ.no.' + why, dvName(CHAMPIONS[k].world), String(champWait(champLoad(s), String(p.uuid), k, routesDay(s)))).color('red')); return }
+  champTook(champMem.line, String(p.uuid))
   const near = joueurs(s).filter(q => String(q.uuid) != String(p.uuid) && String(q.level.dimension) == String(p.level.dimension) && Math.hypot(q.x - p.x, q.z - p.z) <= CHAMP.gather)
   const call = champMem.call = { k: k, dim: String(p.level.dimension), x: p.x, y: p.y, z: p.z, ids: [String(p.uuid)] }
   const wait = near.length ? CHAMP.muster : CHAMP.alone
@@ -72,7 +88,7 @@ function champSummon(s, r, k, hp, max, hit, at) {
 function champStart(s, c) {
   champMem.call = null
   const ready = champPlayers(s, c.ids).filter(q => champHere(c, q) && !duelOf(q) && !boutOf(q))
-  if (!ready.length || battleMem.run) { champSay(s, c, q => q.tell(TR('champ.off').color('gray'))); return }
+  if (!ready.length || battleMem.run) { champSay(s, c, q => q.tell(TR('champ.off').color('gray'))); champNext(s); return }
   const k = c.k, f = champNew(k, ready.map(q => String(q.uuid)), s.tickCount), run = { f: f, dim: c.dim, x: c.x, y: c.y, z: c.z, ents: [], dead: {}, teams: {}, spots: [] }
   ready.forEach(q => { run.teams[String(q.uuid)] = planTeam(q) })   // dune_plans.js
   for (let i = 0; i < f.foes.length; i++) {
@@ -81,6 +97,7 @@ function champStart(s, c) {
     if (!foe) {
       run.ents.forEach(en => en.discard())
       ready.forEach(q => q.tell(TR('champ.no.room').color('red')))
+      champNext(s)
       return
     }
     run.ents.push(foe)
@@ -117,6 +134,7 @@ function champEnd(s, why) {
     if (why == 'won') { musicMoment(q, 'victory'); champPay(s, q) } else q.tell(TR('champ.lost.' + why, champName(run.f.k)).color('gray'))
     musicTell(q)
   })
+  champNext(s)
 }
 // What is owed to a living, connected player. The book is closed before the items are given: never twice.
 function champPay(s, p) {
@@ -126,7 +144,7 @@ function champPay(s, p) {
   champSave(s, st)
   owed.forEach(o => {
     let plan = !!o.plan && planGift(s, p, Object.keys(PLANS)), sum = CHAMP.solari + (o.plan && !plan ? CHAMP.plain : 0)
-    p.give(Item.of('dune:solari', sum))
+    routesPay(p, sum)
     if (o.trophy) p.give('dune:trophy_' + o.k)
     p.tell(TR('champ.paid', String(sum), champName(o.k)).color('green'))
   })

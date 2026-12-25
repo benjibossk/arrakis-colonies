@@ -1898,6 +1898,8 @@
   "dune.champ.off": "Nikt się nie stawił: walka odwołana.",
   "dune.champ.no.world": "Ten czempion walczy na: %s.",
   "dune.champ.no.busy": "Trwa inna walka. Wróć później.",
+  "dune.champ.no.turn": "Inny gracz jest pierwszy w kolejce. Spróbuj za minutę.",
+  "dune.champ.free": "Czempioni są wolni: masz minutę, aby wezwać swojego.",
   "dune.champ.no.now": "Nie teraz: pieszo i bez trwającego pojedynku.",
   "dune.champ.no.base": "Zbyt blisko kolonii. Odejdź dalej.",
   "dune.champ.no.room": "Brak miejsca. Znajdź płaski, otwarty teren.",

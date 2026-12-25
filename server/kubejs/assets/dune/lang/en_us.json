@@ -1898,6 +1898,8 @@
   "dune.champ.off": "Nobody came to the fight: it is cancelled.",
   "dune.champ.no.world": "This champion fights on %s.",
   "dune.champ.no.busy": "Another fight is under way. Come back later.",
+  "dune.champ.no.turn": "Another player is first in line. Try again in a minute.",
+  "dune.champ.free": "The champions are free: you have one minute to call yours.",
   "dune.champ.no.now": "Not now: be on foot and out of any duel.",
   "dune.champ.no.base": "Too close to a colony. Go further away.",
   "dune.champ.no.room": "No room here. Find open, flat ground.",

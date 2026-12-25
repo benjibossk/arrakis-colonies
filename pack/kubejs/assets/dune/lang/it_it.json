@@ -1898,6 +1898,8 @@
   "dune.champ.off": "Nessuno si è presentato: scontro annullato.",
   "dune.champ.no.world": "Questo campione combatte su %s.",
   "dune.champ.no.busy": "Un altro scontro è in corso. Torna più tardi.",
+  "dune.champ.no.turn": "Un altro giocatore viene prima. Riprova tra un minuto.",
+  "dune.champ.free": "I campioni sono liberi: hai un minuto per chiamare il tuo.",
   "dune.champ.no.now": "Non ora: a piedi e fuori da ogni duello.",
   "dune.champ.no.base": "Troppo vicino a una colonia. Allontanati.",
   "dune.champ.no.room": "Non c’è spazio. Trova un terreno piano e aperto.",

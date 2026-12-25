@@ -15,6 +15,7 @@ const CHAMP = {
   days: 5, solari: 120, plain: 60,          // a reward each five days; more solari when every plan is known
   gather: 96, muster: 400, alone: 100,      // blocks and ticks before the fight
   far: 48, leash: 32, away: 200, limit: 9600,
+  turn: 1200,                               // ticks kept for who was refused first during the last fight
   poison: 160,
   worm: { every: 160, wait: 60, radius: 4, hurt: 8, share: 0.12, stun: 120, hard: 0.35 },
   voice: { every: 240, wait: 50, hurt: 5, slow: 100 },
@@ -90,6 +91,28 @@ function champTurn(f, now, people, foes, pick) {
     }
   }
   return out
+}
+// ---------- whose turn it is ----------
+// line = { ids: [refused during a fight, oldest first], until }. One fight at a time must not belong to whoever calls fastest.
+function champAsk(line, id) { if (line.ids.indexOf(id) < 0) line.ids.push(id) }
+// The arena is free: the first of the line still connected has it for a minute. Returns his id, or null.
+function champFree(line, online, now) {
+  line.ids = line.ids.filter(id => online.indexOf(id) >= 0)
+  line.until = line.ids.length ? now + CHAMP.turn : 0
+  return line.ids.length ? line.ids[0] : null
+}
+// May this player call now? A turn not taken, or left by a disconnection, is lost.
+function champTurnOf(line, id, online, now) {
+  if (!line.until) return true
+  if (line.ids[0] == id) return true
+  if (now < line.until && online.indexOf(line.ids[0]) >= 0) return false
+  line.ids.shift()
+  line.until = 0
+  return true
+}
+function champTook(line, id) {
+  line.ids = line.ids.filter(o => o != id)
+  line.until = 0
 }
 // Share of a blow the champion takes: the sandrider is hard to hurt until his own worm has struck him
 const champTakes = (f, now) => CHAMPIONS[f.k].rule == 'worm' && now > f.stun ? CHAMP.worm.hard : 1

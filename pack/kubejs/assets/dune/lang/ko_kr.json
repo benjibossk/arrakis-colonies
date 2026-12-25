@@ -1898,6 +1898,8 @@
   "dune.champ.off": "아무도 오지 않아 전투가 취소되었습니다.",
   "dune.champ.no.world": "이 챔피언은 %s에서 싸웁니다.",
   "dune.champ.no.busy": "다른 전투가 진행 중입니다. 나중에 오세요.",
+  "dune.champ.no.turn": "먼저 기다린 플레이어가 있습니다. 1분 뒤에 다시 시도하세요.",
+  "dune.champ.free": "챔피언을 부를 차례입니다. 1분 안에 부르세요.",
   "dune.champ.no.now": "지금은 안 됩니다. 탈것에서 내리고 결투를 끝내세요.",
   "dune.champ.no.base": "식민지와 너무 가깝습니다. 더 멀리 가세요.",
   "dune.champ.no.room": "공간이 없습니다. 평평하고 트인 곳을 찾으세요.",

@@ -30,17 +30,18 @@ function orderShow(s, p) {
   if (!port) p.tell(TR('order.where').color('gray'))
 }
 function orderDeliver(s, p, size) {
+  if (!routesOpen(p)) return
   if (!dvAtTerminal(s, p, ORDER_REACH)) return p.tell(TR('order.where').color('red'))
   const book = orderLoad(s), board = orderOf(s, p, book), i = board.o.findIndex(o => o[0] == size), o = board.o[i], id = 'create:' + o[1]
   const got = orderGive(board, i, dvCount(p, id))
   if (!got.n) return p.tell(TR(o[3] >= o[2] ? 'order.full' : 'order.none', Text.translate(orderKey(o[1]))).color('red'))
   dvTake(p, id, got.n)
   orderSave(s, book)
-  if (got.solari > 0) p.give(Item.of('dune:solari', got.solari))
+  routesPay(p, got.solari)   // dune_plans.js
   p.tell(TR('order.given', String(got.n), Text.translate(orderKey(o[1])), String(got.solari)).color('green'))
   if (!got.done) return
   planTell(s, planTeam(p), q => { q.tell(TR('order.done', TR('order.size.' + size)).color('gold')) })
-  if (size == 'large' && !planGift(s, p, Object.keys(PLANS))) p.give(Item.of('dune:solari', ORDER_KNOWN))
+  if (size == 'large' && !planGift(s, p, Object.keys(PLANS))) routesPay(p, ORDER_KNOWN)
 }
 
 ServerEvents.commandRegistry(e => {

@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert')
 const ctx = vm.createContext({})
 vm.runInContext(fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_champions_engine.js'), 'utf8') +
-  ';this.api={CHAMPIONS,CHAMP,champRow,champNew,champTurn,champTakes,champBook,champWait,champReward}', ctx)
+  ';this.api={CHAMPIONS,CHAMP,champRow,champNew,champTurn,champTakes,champBook,champWait,champReward,champAsk,champFree,champTurnOf,champTook}', ctx)
 const E = ctx.api
 let failed = 0
 const test = (name, fn) => { try { fn() } catch (err) { failed++; console.log('FAIL ' + name + ': ' + err.message) } }
@@ -52,6 +52,18 @@ test('nobody left for ten seconds, or eight minutes: lost', () => {
   same(none.all('lost').map(o => [o.t, o.why]), [[205, 'gone']])
   const long = play('atreides', ['a'], 9605, (t, f) => ({ people: [me()], foes: still(f) }))
   same(long.all('lost').map(o => o.why), ['time'])
+})
+test('the line: first refused, first served, and a turn not taken is lost', () => {
+  const line = { ids: [], until: 0 }, all = ['a', 'b', 'c']
+  same(E.champTurnOf(line, 'a', all, 0), true); same(E.champFree(line, all, 0), null)
+  ;['b', 'c', 'b'].forEach(id => E.champAsk(line, id)); same(line.ids, ['b', 'c'])
+  same(E.champFree(line, all, 100), 'b')
+  same(['a', 'c', 'b'].map(id => E.champTurnOf(line, id, all, 200)), [false, false, true])
+  E.champTook(line, 'b'); same(line, { ids: ['c'], until: 0 })
+  same(E.champFree(line, all, 5000), 'c'); same(E.champTurnOf(line, 'a', all, 5000 + E.CHAMP.turn - 1), false)
+  same(E.champTurnOf(line, 'a', all, 5000 + E.CHAMP.turn), true); same(line, { ids: [], until: 0 })
+  E.champAsk(line, 'b'); same(E.champFree(line, ['a'], 9000), null)   // gone before the end of the fight
+  E.champAsk(line, 'b'); E.champFree(line, all, 9000); same(E.champTurnOf(line, 'a', ['a'], 9001), true)
 })
 test('rewards: who struck, once in five days, one fragment for a team, one trophy for ever', () => {
   const st = E.champBook({}), f = E.champNew('atreides', ['a', 'b', 'c', 'd'], 0), team = id => ({ a: ['a', 'b'], b: ['a', 'b'], c: ['c'], d: ['d'] })[id]

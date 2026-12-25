@@ -11,6 +11,14 @@ function plansLoad(s) {
 }
 function plansSave(s, st) { s.persistentData.putString('dune_plans', JSON.stringify(st)) }
 const routesDay = s => Math.floor(Number(s.overworld().time) / 24000) + 1
+// Trade, orders and champions open with the voyages: their buttons are hidden before, their commands say no
+function routesOpen(p) {
+  if (dvTravelOpen(p)) return true   // dune_voyages.js
+  p.tell(TR('voyage.locked', DV_VOUCH).color('red'))
+  return false
+}
+// By stacks: with a full bag the rest falls on the ground, and a pile of more than 99 is lost when the chunk is saved
+function routesPay(p, n) { for (let left = n; left > 0; left -= 64) p.give(Item.of('dune:solari', Math.min(64, left))) }
 const planItem = plan => 'dune:schematic_' + plan
 const planName = plan => Text.translate('item.dune.schematic_' + plan)
 

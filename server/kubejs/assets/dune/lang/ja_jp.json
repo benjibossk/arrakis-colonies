@@ -1898,6 +1898,8 @@
   "dune.champ.off": "誰も来なかった。戦いは中止。",
   "dune.champ.no.world": "このチャンピオンは%sで戦う。",
   "dune.champ.no.busy": "別の戦いの最中だ。後で来い。",
+  "dune.champ.no.turn": "先に待っている者がいる。一分後にもう一度試せ。",
+  "dune.champ.free": "挑戦の番が来た。一分以内にチャンピオンを呼べ。",
   "dune.champ.no.now": "今は無理だ。乗り物を降り、決闘を終えろ。",
   "dune.champ.no.base": "コロニーに近すぎる。もっと離れろ。",
   "dune.champ.no.room": "場所がない。平らで開けた所を探せ。",

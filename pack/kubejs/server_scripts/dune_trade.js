@@ -16,6 +16,7 @@ const tradeNo = (p, key, args) => p.tell(TR.apply(null, ['trade.no.' + key].conc
 const tradeShut = (s, k) => typeof leadEmbargo == 'function' && leadEmbargo(warGet(s), TRADE[k].house) == true   // dune_leaders.js
 
 function tradeBuyIn(s, p, k, n) {
+  if (!routesOpen(p)) return
   if (dvAtTerminal(s, p, TRADE_REACH) != TRADE[k].from) return tradeNo(p, 'buy', [dvName(TRADE[k].from)])
   const cost = TRADE[k].cost * n
   if (dvCount(p, 'dune:solari') < cost) return tradeNo(p, 'money', [String(cost)])
@@ -24,6 +25,7 @@ function tradeBuyIn(s, p, k, n) {
   p.tell(TR('trade.bought', String(n), tradeName(k), String(cost)).color('green'))
 }
 function tradeSellIn(s, p, k, n) {
+  if (!routesOpen(p)) return
   if (dvAtTerminal(s, p, TRADE_REACH) != TRADE[k].to) return tradeNo(p, 'sell', [dvName(TRADE[k].to)])
   if (tradeShut(s, k)) return tradeNo(p, 'embargo', [TR('lead.name.' + TRADE[k].house)])
   const held = Math.min(n, dvCount(p, tradeItem(k)))
@@ -32,10 +34,11 @@ function tradeSellIn(s, p, k, n) {
   dvTake(p, tradeItem(k), held)
   const got = tradeSell(book, String(p.uuid), k, held, tradeNow(s))
   tradeSave(s, book)
-  p.give(Item.of('dune:solari', got.solari))
+  routesPay(p, got.solari)   // dune_plans.js
   p.tell(TR('trade.sold', String(held), tradeName(k), String(got.solari)).color('green'))
 }
 function tradeAsk(s, p, k) {
+  if (!routesOpen(p)) return
   if (dvAtTerminal(s, p, TRADE_REACH) != TRADE[k].to) return tradeNo(p, 'sell', [dvName(TRADE[k].to)])
   if (tradeShut(s, k)) return tradeNo(p, 'embargo', [TR('lead.name.' + TRADE[k].house)])
   if (!dvCount(p, tradeItem(k))) return tradeNo(p, 'crate', [tradeName(k)])

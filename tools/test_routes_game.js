@@ -1,7 +1,8 @@
 // The side roads played on a false server (tools/routes_world.js): plans, champions, trade, orders.
 const fs = require('fs'), path = require('path'), assert = require('assert')
 const { makeWorld, boot } = require('./routes_world.js')
-const words = JSON.parse(fs.readFileSync(path.join(__dirname, '../server/kubejs/assets/dune/lang/en_us.json'), 'utf8'))
+const texts = ns => JSON.parse(fs.readFileSync(path.join(__dirname, '../server/kubejs/assets/' + ns + '/lang/en_us.json'), 'utf8'))
+const words = Object.assign(texts('dune_voyages'), texts('dune'))
 const spoken = new Set()
 let failed = 0
 function test(name, fn) {
@@ -153,13 +154,29 @@ test('restart, unloaded chunk, flight: nothing kept, nothing spent', w => {
   a.x = 10; api2.run(a, 'dune_champion atreides'); a.x = 500; api2.ticks(110); assert.ok(a.told.includes('champ.off')); assert.strictEqual(api2.g.champMem.call, null)
   assert.strictEqual(api2.run(a, 'dune_champion again'), false)
 })
+test('nobody keeps the champions: who was refused during a fight goes first', w => {
+  const { api, a, list, foes } = ready(w, 'atreides', 'dune:caladan', ['Bob']), b = list[1]; api.ticks(410)
+  assert.strictEqual(foes().length, 1)
+  api.run(b, 'dune_champion atreides'); assert.ok(b.told.includes('champ.no.busy'))
+  const lose = p => { p.x = 500; api.ticks(230); p.x = 10 }
+  w.view = 9999; lose(a); assert.ok(a.told.includes('champ.lost.gone')); assert.ok(b.told.includes('champ.free'))
+  api.run(a, 'dune_champion atreides'); assert.ok(a.told.includes('champ.no.turn')); assert.strictEqual(api.g.champMem.call, null)
+  api.run(b, 'dune_champion atreides'); assert.ok(api.g.champMem.call); assert.deepStrictEqual(Array.from(api.g.champMem.call.ids), ['id-Bob'])
+  // his turn over, the one who waited meanwhile is next; a turn left unused is lost after a minute
+  api.ticks(410); lose(b); assert.ok(a.told.includes('champ.free'))
+  api.run(b, 'dune_champion atreides'); assert.ok(b.told.includes('champ.no.turn'))
+  api.ticks(1210); api.run(b, 'dune_champion atreides'); assert.deepStrictEqual(Array.from(api.g.champMem.call.ids), ['id-Bob'])
+  // the next in line has left the server: the others do not wait for him
+  api.run(a, 'dune_champion atreides'); api.ticks(410); lose(b); api.leave(a)
+  api.run(b, 'dune_champion atreides'); assert.ok(api.g.champMem.call)
+})
 test('no champion, no work', w => {
   const api = boot(w, CF, CN); api.enter('Ann', 'dune:arrakis', 0, 0); api.ticks(45); w.sent.length = w.walks = 0; api.ticks(1200)
   assert.strictEqual(w.sent.length + w.walks, 0)
 })
 
 // ---------- negotiated trade ----------
-const TF = ['dune_trade_engine.js', 'dune_trade.js'], TN = ['TRADE', 'tradeLoad']
+const TF = ['dune_plans_engine.js', 'dune_plans.js', 'dune_trade_engine.js', 'dune_trade.js'], TN = ['TRADE', 'tradeLoad']
 test('a voyage of trade: bought here, sold there, the price falls and lives through a restart', w => {
   const api = boot(w, TF, TN), a = api.enter('Ann', 'dune:caladan', 0, 0)
   a.items['dune:solari'] = 200; a.port = true
@@ -211,6 +228,23 @@ test('orders: shared by a team, paid once, a fragment for the large one, through
   api2.run(b, 'dune_orders deliver small'); api2.ticks(3); assert.ok(b.told.includes('order.none'))
   w.time += 5 * 24000; api2.run(b, 'dune_orders'); api2.ticks(3); assert.strictEqual(api2.g.orderLoad(api2.s).teams[0].o[2][3], 0)
   assert.strictEqual(api2.run(b, 'dune_orders again'), false)
+})
+
+test('a large delivery is paid by stacks', w => {
+  const api = boot(w, OF, ON), a = api.enter('Ann', 'dune:arrakis', 0, 0); a.port = true
+  api.run(a, 'dune_orders'); const o = api.g.orderLoad(api.s).teams[0].o[2]
+  a.items['create:' + o[1]] = o[2]; api.run(a, 'dune_orders deliver large')   // the false world refuses a pile of more than 64
+  assert.strictEqual(a.items['dune:solari'], Math.floor(o[2] * 0.12))
+})
+
+test('before the voyages open, no champion, no trade and no delivery', w => {
+  const api = boot(w, CF.concat(TF.slice(2), OF.slice(2)), CN), a = api.enter('Ann', 'dune:arrakis', 0, 0)
+  Object.assign(a, { locked: true, port: true }); Object.assign(a.items, { 'dune:solari': 500, 'dune:cargo_rice': 2 })
+  ;['dune_champion fremen', 'dune_trade buy spice 1', 'dune_trade sell rice 1', 'dune_trade bargain rice', 'dune_orders deliver small'].forEach(line => {
+    a.told.length = 0; api.run(a, line); assert.ok(a.told.includes('voyage.locked'), line)
+  })
+  assert.strictEqual(api.g.champMem.call, null); assert.deepStrictEqual(a.items, { 'dune:solari': 500, 'dune:cargo_rice': 2 })
+  a.locked = false; api.run(a, 'dune_trade sell rice 1'); assert.strictEqual(a.items['dune:solari'], 590)
 })
 
 // ---------- every text said exists ----------

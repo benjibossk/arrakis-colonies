@@ -1898,6 +1898,8 @@
   "dune.champ.off": "无人到场：战斗取消。",
   "dune.champ.no.world": "这位冠军在%s战斗。",
   "dune.champ.no.busy": "另一场战斗正在进行。稍后再来。",
+  "dune.champ.no.turn": "另一名玩家排在前面。请一分钟后再试。",
+  "dune.champ.free": "轮到你了：一分钟内召唤你的冠军。",
   "dune.champ.no.now": "现在不行：需步行且不在决斗中。",
   "dune.champ.no.base": "离殖民地太近。走远一些。",
   "dune.champ.no.room": "这里没有空间。找一片平坦开阔的地面。",

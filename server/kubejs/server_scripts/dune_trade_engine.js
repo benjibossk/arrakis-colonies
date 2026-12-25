@@ -7,7 +7,8 @@ const TRADE = {
   spice: { from: 'arrakis', to: 'kaitain', cost: 55, pay: 120, house: 'corrino' },
   shigawire: { from: 'salusa', to: 'wallach', cost: 60, pay: 140, house: 'bene_gesserit' }
 }
-const TRADE_RULE = { fall: 0.08, low: 0.4, days: 5, deal: 1.15, luck: 0.3, trust: 0.005, most: 0.8 }
+// low x deal x pay stays under the cost of a crate: a won bargain never makes the last price worth a full bag
+const TRADE_RULE = { fall: 0.08, low: 0.35, days: 5, deal: 1.15, luck: 0.3, trust: 0.005, most: 0.8 }
 const tradeDay = time => Math.floor(time / 24000)
 
 function tradeShare(book, id, k, time) {
