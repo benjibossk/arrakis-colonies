@@ -16,6 +16,8 @@ Append to every description:
 | Dune - Guide Book | 1899758 | 10571681 |
 | Arrakis Colonies - World Data | 1899760 | 10571682 |
 | Dune - Sandworms | 1899762 | not sent yet |
+| Dune - Ships | no project yet | not sent yet |
+| Dune - Interface | no project yet | not sent yet |
 
 ## Dune - Vehicles
 
@@ -72,3 +74,11 @@ Summary: Giant sandworms that hunt by vibration, for desert worlds.
 Description: A modified NeoForge 1.21.1 fork of [Desert Behemoths: Sandworms!](https://www.curseforge.com/minecraft/mc-mods/desert-behemoths-sandworms) by JellyCarbonara and frozenhamburgers, under the same GPL-3.0 licence. Not made or supported by the original authors. Worms come in four sizes, from small to giant, each with its own speed, tremor and strength. The list of changes is in the README of the source.
 
 Relations: GeckoLib (required); Desert Behemoths: Sandworms! (incompatible).
+
+## Dune - Ships
+
+Summary: Ships built from blocks that unfold from a kit, fly on suspensors and have a deck to walk on.
+
+Description: Ornithopters, carryalls, a spice harvester, a sand crawler, shuttles, transports and House frigates. Use a ship kit on flat, free ground and the ship unfolds in front of you; take the helm to fly it, and pack a landed, empty, undamaged ship back into its kit. The helm burns coal, charcoal, blaze powder or spice, a closed cabin keeps the desert heat out, and a carrier can hook another machine under its hull. Some kits are crafted only by players sworn to a House. The hulls are made of blocks added by the Arrakis Colonies pack scripts, which also hold the recipes, and the fuel list comes from Dune - Vehicles, so the mod is meant to be used with the pack.
+
+Relations: required Sable; optional Dune - Vehicles, MineColonies.
