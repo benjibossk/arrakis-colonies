@@ -17,9 +17,9 @@ This is an unofficial fan project. Facts are summarised in our own words. No tex
 
 **(E)** estimated hours. Nobody has played them. **(u)** unverified: from general knowledge, not confirmed on a page we could read.
 
-**(W)** the claim comes from the owner's two offline exports of the Dune wiki, 199 pages in all, read on 2026-12-25. They stay out of the repository and nothing is copied from them. Look there first, with `tools/ref_wiki.py` (`find`, then `read`). The wiki mixes book, film and game content on some pages, and its own dates do not always agree.
+**(W)** the claim comes from the owner's three offline exports of the Dune wiki, 239 pages in all, read on 2026-12-25. They stay out of the repository and nothing is copied from them. Look there first, with `tools/ref_wiki.py` (`find`, then `read`). The wiki mixes book, film and game content on some pages, and its own dates do not always agree.
 
-**Other sources.** What is not marked (W) comes from the Wikipedia page of each book, LitCharts and the official reading order, plus facts already in the project (`lore/connaissance`, [WIKI_GAPS.md](WIKI_GAPS.md)). The second export covers the people, places and wars of eras 2 to 6, so their chapters can be written from it. The plots of most BH/KJA books still rest on short pages. Every line of dialogue in the game is our own.
+**Other sources.** What is not marked (W) comes from the Wikipedia page of each book, LitCharts and the official reading order, plus facts already in the project (`lore/connaissance`, [WIKI_GAPS.md](WIKI_GAPS.md)). The second and third exports cover the people, places and wars of eras 2 to 6, so their chapters can be written from them. How the people speak is in [VOICES_LATER_ERAS.md](VOICES_LATER_ERAS.md). The plots of most BH/KJA books still rest on short pages. Every line of dialogue in the game is our own.
 
 ## 1. In short
 
@@ -27,7 +27,7 @@ This is an unofficial fan project. Facts are summarised in our own words. No tex
 2. The plan of six eras was right in its shape, but had eight mistakes of fact (section 2). The main ones: no battle at the Keep in *Children*, no worms and no rebel army in *God Emperor*, and Rakis is lost on purpose in *Heretics*.
 3. Nine chapters are worth adding, plus **64 shared operations** (section 6): 40 from the first reading, 24 from the second. They use the worlds we have, plus **one** new shared world for all the distant places.
 4. **200 hours is a floor, for a quick group of four.** Counted that way, the pack gives about 14 to 25 hours today, and the plan with nine chapters gives only 118 to 122 after era 6. The first count of 200 was an average, not a minimum.
-5. The additions of section 6 bring the quick group to about **240** (E). At 60 % of the normal time instead of 70 %, it still gets about 210. An ordinary group would need more than 350.
+5. The additions of section 6 bring the quick group to about **196 to 200** (E), not 240 as first written: the first three operations built are estimated at about one hour each, not 90 minutes. At 60 % of the normal time instead of 70 %, it gets about 173 to 175. **So the floor is not reached yet.** 34 unused events (section 6) could bring it back, with no margin worth the name.
 6. **Eras 4 to 6 are part of the plan.** They come out one at a time, and hours are measured after era 3 to correct the rest, not to decide whether to continue.
 7. The endless game should not wait for era 6. A new cycle with changed rules can open after era 2.
 8. Batch 1 (the front) and batch 2 (the great battle) do not move.
@@ -55,9 +55,11 @@ Also to know:
 - The feud of **Grumman** in FH is between House Moritani and House **Ginaz**, with the Atreides on the side of Ginaz (W). The Ecaz version is BH/KJA.
 - The name **Enfeil is confirmed** (W): it is a battle of the Jihad in FH, where the veteran Farok saw a sea for the first time. Our battle there still uses film content (House Synoche, Okimora).
 - Leto, and later the Preacher with him, broke the qanats of sietches and villages for months, and opened their water stores (W).
-- D-wolves guard the Forbidden Forest around the Sareer, and kill ten companions of Siona during the theft of the journals (W).
+- D-wolves guard the Forbidden Forest around the Sareer, and kill ten companions of Siona during the theft of the journals; eleven were left at the edge of the forest and she alone crossed the river (W).
 - **Chapterhouse is not Wallach IX** (W). Our use of Wallach IX land is a stand-in, to be said in game.
-- The Jihad (W): twelve years, 61 billion dead, 90 worlds sterilised, 500 broken, 40 religions destroyed. Battles with a name: Enfeil, Naraj, Sembou, Molitor, Tarahell, Zabulon.
+- The Jihad (W): twelve years, 61 billion dead, 90 worlds sterilised, 500 broken, 40 religions destroyed. Battles with a name: Enfeil, Naraj, Sembou, Molitor, Tarahell, Zabulon. The last three are little more than names: do not build on them.
+- **Ix after the attack on Leto** (W): almost the whole Ixian embassy had been replaced by Face Dancers. Anteac then leads the Fish Speakers against Ix, takes Malky and dies there. Siona and Duncan lead the Fish Speakers after Leto.
+- **Who made the Futars** is not settled: one page says the Lost Tleilaxu, another the enemy of the Matres (W). Leave it open in game.
 - Where Leto's hoard lies: one page says old Sietch Tabr, another the Shield Wall (W). We take Sietch Tabr.
 
 ## 3. The six novels (FH)
@@ -296,14 +298,29 @@ Hours are unique story for a group of four (E). Sites, enemies and prices are ne
 
 The Ix memory is the best one for Create: the group enters through the tunnels, restarts one production line in secret, equips the workers, then opens the gates to the allied army. Its battle depends on what was built.
 
+### Chapters C1 to C5: people and places to use
+
+Checked against the 239 pages. All (W), except C3 which is BH/KJA (W) and stays optional.
+
+| # | People | Places | To respect |
+| --- | --- | --- | --- |
+| C1 | Hawat, Gurney, Doctor Yueh, the Shadout Mapes, Margot Fenring, Liet-Kynes, Esmar Tuek | Arrakeen, Carthag, a testing station, the smugglers' polar base | The sabotage itself is ours. Tuek already deals with the Fremen in secret; the Duke tolerates him for a share |
+| C2 | Stilgar, Chani, Jessica, Otheym, Korba, Gurney, Staban Tuek, Rabban | Sietch Tabr, the southern sietches, the smugglers' camp | Staban, son of Esmar, shelters Gurney and thinks the Fremen are a few ragged bands. Rabban, cut off by the Baron, tries to make peace and fails |
+| C3 | Selim and Naib Dhartha; the Titans; the Moritani and the swordmasters of Ginaz; the workers of Ix | Arrakis before the Fremen, Salusa, Grumman, Ix | Never required, counts for zero in section 9 |
+| C4 | Paul, Chani, Irulan, Alia, Hayt, Bijaz, Scytale, Edric, Mohiam, Korba, Farok, Otheym and his daughter Lichna | Arrakeen, its Keep and Temple; Farok's house; Otheym's street | Farok's son was to marry Lichna; Scytale kills her and takes her face, then kills Farok. Edric hides the plot from prescience. Irulan secretly keeps Chani from bearing a child. Stilgar executes Korba |
+| C5 | Leto and Ghanima, Alia, Jessica, Duncan, Stilgar, Irulan, Gurney, Farad'n, Wensicia, Tyekanik, Javid, Namri, Sabiha, Muriz, Assan Tariq, the Preacher | Sietch Tabr, Jacurutu, Shuloch, Salusa, Arrakeen | Jacurutu is led by Namri, Shuloch by Muriz. Javid, son of Namri, is Alia's lover and spies for Wensicia |
+
+**A better hinge for the civil war of C5 (W).** Stilgar wants to stay neutral. Duncan kills Javid on the neutral ground of Sietch Tabr, then insults Stilgar until he must strike. Duncan dies, and Stilgar can no longer stand aside: he leaves for the desert with Ghanima and Irulan. Use this to open the war, instead of a simple attack on a qanat. Gurney believes that his orders at Jacurutu come from Jessica; they come from Alia, through Namri.
+
 ### The four late chapters in detail
 
 Places, people and events are (W) unless marked. The steps, the choices offered to players and the roles are ours: the books have heroes, not a group of four. A step fits in one evening.
 
 #### C6. The last desert and the makers of Ix (era 4)
 
-- **Place.** The Sareer, a walled desert of about 1,500 by 500 km in the book, one bounded region here. Inside it the Citadel; at its edge the Forbidden Forest, the Idaho River and its bridge; beyond, Onn, built where Arrakeen stood, and the village of Tuono.
-- **People.** Leto II; Moneo, once a rebel, now his steward; his daughter Siona; Nayla, a Fish Speaker with orders to obey Siona; the latest Duncan; Hwi Noree, ambassador of Ix.
+- **Place.** The Sareer, a walled desert of about 1,500 by 500 km in the book, one bounded region here. Inside it the Citadel; at its edge the Forbidden Forest, the Idaho River and its bridge; beyond, Onn, built where Arrakeen stood, and the village of Tuono. **Goygoa**, a village of black stone and orchard terraces on the site of old Shuloch, is where the family of the Duncan before this one lives; Siona takes the new one there.
+- **People.** Leto II; Moneo, once a rebel, now his steward; his daughter Siona; Nayla, a Fish Speaker with orders to obey Siona; the latest Duncan; Hwi Noree, ambassador of Ix. Also Kobat, the ambassador before her, who gave Duncan the lasgun and carried copies of the journals to Ix; Malky, her "uncle", killed by Moneo; the Reverend Mothers Anteac and Luyseyal; Topri, the contact between the rebels and the embassy; Irti, wife of the last Duncan.
+- **Fish Speakers.** Women only under Leto. They are soldiers, and also judges, priests, clerks and spies. Dark blue with a hawk on the left breast; Atreides green for the guard; black and gold with a mask for commanders. Stun clubs, whips and long knives; lasguns only for special troops.
 - **Steps.** 1. Take Leto's journals and the plans of the Citadel, and leave through the forest, where D-wolves hunt; in the book ten of Siona's friends die there. 2. Have the journals read, by the Guild, the Sisterhood or Ix. 3. Build the Ixian order. 4. The river crossing on the road to Onn: Face Dancers dressed as Museum Fremen attack, then all take Duncan's face. 5. The bridge, cut on the way to Tuono.
 - **Choice.** Who reads the journals first; then serve or rebel.
 - **Roles.** Builder: the Ixian order, and a way to tell the true Duncan from the copies. Explorer: paths and hiding places of the forest, then the hoard to which the dying Leto points. Fighter: rear guard against the wolves, then the crossing. Colony: hide Siona's friends in a village that Fish Speakers inspect.
@@ -313,8 +330,8 @@ Places, people and events are (W) unless marked. The steps, the choices offered 
 #### C7. Gammu (era 5)
 
 - **Place.** Gammu, the former Giedi Prime: the Keep, forests partly cut in the Famine Times, the town of Ysai, the sealed no-globe of the Harkonnens. Then Rakis: the city of Keen, its Temple, the desert.
-- **People.** Miles Teg and his old companion Patrin; the young Duncan ghola; Lucilla; Burzmali; Sheeana; Odrade; Waff, Master of the Tleilaxu.
-- **Steps.** 1. Leave the Keep under attack while Teg covers the retreat. 2. Live hidden in the no-globe. 3. Teg is taken; a probe wakes in him a speed close to that of the Matres, and the sight of hidden ships. 4. Seize a no-ship. 5. Rakis: Sheeana calls a worm, the group loads it, and Teg's last stand draws the fire that destroys the planet.
+- **People.** Miles Teg and his old companion Patrin; the young Duncan ghola; Lucilla; Burzmali; Sheeana; Odrade; Taraza, head of the Sisterhood, who dies on Rakis and leaves her memories to Odrade; Schwangyu, commander of the Keep, who is against the ghola and dies in the attack; Waff, Master of the Tleilaxu, drawn into an alliance by Odrade's claim to share his faith.
+- **Steps.** 1. Leave the Keep under attack while Teg covers the retreat. 2. Live hidden in the no-globe. 3. Teg is taken; a probe wakes in him a speed close to that of the Matres, and the sight of hidden ships. 4. Seize a no-ship. 5. Rakis: Sheeana leads Odrade and Waff to old Sietch Tabr, where Leto left the Sisterhood a message beside the spice. Then she calls a worm, the group loads it, and Teg's last stand draws the fire that destroys the planet.
 - **Choice.** Wake the ghola's memory early, which gives a stronger ally who trusts nobody, or late; then let Rakis go, or *our branch*, save it.
 - **Roles.** Builder: open and restart the no-globe, then a hold where a worm survives. Explorer: the way through the forest, then the call of the worm with Sheeana. Fighter: hold the Keep, then the last line on Rakis. Colony: load the people of Keen, with fewer places than families.
 - **Consequence.** The families saved become settlers of era 6. If the ghola was woken early, he leads a company at Junction.
@@ -322,8 +339,8 @@ Places, people and events are (W) unless marked. The steps, the choices offered 
 #### C8. Buzzell and Junction (era 6)
 
 - **Place.** Chapterhouse, a hidden world being dried on purpose (**another planet than Wallach IX**, which only lends us its land); Buzzell, a cold sea with a few rocks and the stones called soostones; Junction, the Guild world held by the Matres.
-- **People.** Odrade; Murbella, a Matre who became a Sister; the ghola of Teg, still a child; Dama, the Great Honored Matre; Logno, who poisons her to take her place.
-- **Steps.** 1. Move the sand and the worms while the orchards die. 2. Open the soostone trade. 3. Feint on Gammu. 4. Junction: the child Teg sees the hidden ships, and the attack wins. 5. The Matres fire a weapon that kills without a wound; the victory is lost. 6. Murbella lands as if she had escaped, and kills Logno.
+- **People.** Odrade; Murbella, a Matre who became a Sister; the ghola of Teg, still a child; Dama, the Great Honored Matre; Logno, who poisons her to take her place; Bellonda, who keeps the archives; Dortujla, head of the exiles of Buzzell, sent to arrange the meeting of Junction and killed there; Streggi, the acolyte who carries the child Teg on her shoulders and dies in the battle.
+- **Steps.** 1. Move the sand and the worms while the orchards die. 2. Open the soostone trade. 3. Feint on Gammu. 4. Junction: the child Teg sees the hidden ships, and the attack wins. 5. The Matres fire a weapon that kills without a wound; the victory is lost: Logno's surrender was the trap, and Odrade is killed by the Matre Elpek. 6. Murbella lands as if she had escaped, kills Elpek and Logno, and leads both orders.
 - **Choice.** Who goes down with Murbella: a guard, which warns the Matres, or nobody, which leaves the group outside with the wounded.
 - **Roles.** Builder: water and weather plant that dries a region without killing the town. Explorer: soostones, then the landing fields of Junction. Fighter: feint, assault, and the retreat under the weapon. Colony: move the orchard villages.
 - **Consequence.** The orders join, or split into two states with their own prices and patrols in the endless game.
@@ -331,8 +348,8 @@ Places, people and events are (W) unless marked. The steps, the choices offered 
 #### C9. The ship without a name (after era 6)
 
 - **Place.** The great no-ship grounded on Chapterhouse, where Duncan and Scytale have been kept for years.
-- **People.** Duncan, Sheeana, the child Teg, Scytale, Rebecca and the Rabbi's people, four Futars, and the young worms.
-- **Steps.** 1. Prepare it in secret from the Sisterhood. 2. Choose who comes aboard. 3. Leave under fire.
+- **People.** Duncan, Sheeana, the child Teg, Scytale, Rebecca and the Rabbi's people, four Futars, and the young worms. Garimi and Stokes, Sisters who refuse the union with the Matres, leave with Sheeana.
+- **Steps.** 1. Prepare it in secret from the Sisterhood. 2. Choose who comes aboard. 3. Leave under fire: Duncan erases the navigation records, so that nobody can follow, and nobody aboard knows where they are.
 - **Choice.** Tell Murbella, who may let you go or stop you, or go without a word. Take Scytale, or leave him.
 - **Roles.** Builder: the hold, sand and air. Explorer: the first course. Fighter: the ramp. Colony: the list of those who leave.
 - **Consequence.** The people taken aboard are the first crew of the Scattering (section 7). Those left behind keep the base.
@@ -352,17 +369,17 @@ A House of era 1 cannot simply exist 5,000 years later. From era 4 on, players l
 
 ### Forty operations from the first reading
 
-They fill the gap to the floor (section 9). Hours are **quick-group hours** for four players (E). Each operation has its own aim, and none is a second visit to the same fight.
+They fill most of the gap to the floor (section 9). Hours are **quick-group hours** for four players (E), at **one hour per operation**. That is the middle of the 46 to 76 minutes estimated for the first three ones built. It is already a quick time, it has not been timed, and nothing is added to make it longer. Each operation has its own aim, and none is a second visit to the same fight.
 
 | Set | When | Operations | Books | Hours | Cost |
 | --- | --- | --- | --- | --- | --- |
-| D1 Around the first novel | Era 1 | **Eight.** Raid the hidden spice store of Giedi Prime. Bring Hawat's wounded out of the cave. Hold the testing station while the thopter is made ready. Restart the stations of Kynes. Turn Hawat's arena plot for or against Feyd. Defend a sietch with those who cannot march. Fight for Ginaz against Moritani, as a memory. Help Caladan under Fenring | FH (W); the Caladan plot is ours | 12 | medium |
-| D2 The Jihad | Era 2 | **Seven campaigns, each with another aim.** A landing from the sea. A siege won by water. Run or enforce the blockade of Ix. Find Tupile, then treat with it. Stop Shaddam's last officers on Salusa. Protect a conquered city from our own soldiers. Bring the legions home | FH frame (W for Ix and Tupile); the rest is ours | 14 | medium |
-| D3 Between the ages | Before eras 4 and 5 | **Four lives of Duncan**: close the Mentat school or let it flee; a plot with an Ixian lasgun; a bomb he regrets; a family in a village. **Four of the Famine Times**: the last cargo of spice; a city without trade; the first machine that steers a ship; a colony that leaves | FH (W for the frame) | 14 | medium |
-| D4 The war of the Matres | Eras 5 and 6 | **Six.** The fall of Wallach IX. The Keep of Gammu. Leave Tleilax before it burns. Save the records of Lampadas. Bring the Navigators' pupils out of Junction. Shelter the hidden community of the Rabbi | FH places (W); the rescues are ours | 12 | medium |
-| D5 The long road | After the Water of Life | **Five memories of the Zensunni**, the ancestors of the Fremen, from world to world until Arrakis: flight, slavery, crossing, thirst, first sietch | FH: descent from the Zensunni Wanderers and end of the migration on Arrakis (W); the stages named by the wiki are Poritrin, Salusa Secundus, Bela Tegeuse, Harmonthep, Arrakis among others, not always in one line (W); what happens in each is ours | 8 | medium |
-| D6 Plots of the great | One per era | **Six written intrigues**, each with two solutions: a marriage, a false heir, a stolen seal, a vote bought, a hostage, a truce with an enemy | ours | 8 | small |
-| | **Total: 40 operations** | | | **68** | |
+| D1 Around the first novel | Era 1 | **Eight.** Raid the hidden spice store of Giedi Prime. Bring Hawat's wounded out of the cave. Hold the testing station while the thopter is made ready. Restart the stations of Kynes. Turn Hawat's arena plot for or against Feyd. Defend a sietch with those who cannot march. Fight for Ginaz against Moritani, as a memory. Help Caladan under Fenring | FH (W); the Caladan plot is ours | 8 | medium |
+| D2 The Jihad | Era 2 | **Seven campaigns, each with another aim.** A landing from the sea. A siege won by water. Run or enforce the blockade of Ix. Find Tupile, then treat with it. Stop Shaddam's last officers on Salusa. Protect a conquered city from our own soldiers. Bring the legions home | FH frame (W for Ix and Tupile); the rest is ours | 7 | medium |
+| D3 Between the ages | Before eras 4 and 5 | **Four lives of Duncan**: close the Mentat school or let it flee; a plot with an Ixian lasgun; a bomb he regrets; a family in the village of Goygoa. **Four of the Famine Times**: the last cargo of spice; a city without trade; the first machine that steers a ship; a colony that leaves | FH (W for the frame) | 8 | medium |
+| D4 The war of the Matres | Eras 5 and 6 | **Six.** The fall of Wallach IX. The Keep of Gammu. Leave Tleilax before it burns. Save the records of Lampadas. Bring the Navigators' pupils out of Junction. Shelter the hidden community of the Rabbi | FH places (W); the rescues are ours | 6 | medium |
+| D5 The long road | After the Water of Life | **Five memories of the Zensunni**, the ancestors of the Fremen, from world to world until Arrakis: flight, slavery, crossing, thirst, first sietch | FH: descent from the Zensunni Wanderers and end of the migration on Arrakis (W); the stages named by the wiki are Poritrin, Salusa Secundus, Bela Tegeuse, Harmonthep, Arrakis among others, not always in one line (W); what happens in each is ours | 5 | medium |
+| D6 Plots of the great | One per era | **Six written intrigues**, each with two solutions: a marriage, a false heir, a stolen seal, a vote bought, a hostage, a truce with an enemy | ours | 6 | small |
+| | **Total: 40 operations** | | | **40** | |
 
 D5 is the FH answer to C3: a group that refuses the BH/KJA books still has memories to live.
 
@@ -370,53 +387,103 @@ In D4, Lampadas is the school and library lost with 7.6 million Reverend Mothers
 
 ### Twenty-four operations from the second reading
 
-The 60 new pages gave enough places and people for four more sets. They are the **margin** of section 9. Same rules as above: quick-group hours (E), one aim each. The place and people columns are (W); aims, choices, roles and consequences are ours.
+The 60 new pages gave enough places and people for four more sets. They were meant as the margin of section 9; at one hour each they are part of the floor. Same rules as above: quick-group hours (E), one aim each. The place and people columns are (W); aims, choices, roles and consequences are ours.
 
 In the role column, **B** is the builder, **E** the explorer and trader, **F** the fighter, **C** the colony builder.
 
-**D7. The price of the Jihad (eras 2 and 3), 6 operations, 10 hours, cost medium**
+**D7. The price of the Jihad (eras 2 and 3), 6 operations, 6 hours, cost medium**
 
 | Operation | Place and people | Aim | Choice | Four roles | Consequence |
 | --- | --- | --- | --- | --- | --- |
-| The blind of Naraj (2 h) | Naraj and its moons. Farok commanded there; his son lost his eyes to a stone burner | Bring a blinded company down from a moon before the enemy returns | Save the men, or first take the burner that proves who sold it | B: a guide line with sounds. E: path between the craters. F: walk at the head of men who cannot see. C: beds and work for them | The proof opens a trial, the men fill a veterans' quarter |
-| The treaty of Sembou (1.5 h) | Sembou, whose war ended by a treaty | End a siege without an assault | Terms that feed the city, or terms that please the army | B: repair what the city asks for as a pledge. E: learn what each side hides. F: keep our own troops from firing. C: grain and lodging | A world that trades, or one that must be guarded |
-| Bijaz and the names (2 h) | Otheym, a sick veteran, and Bijaz, who carries the names of the plotters; Korba, high priest | Get Bijaz out of a watched street, then prepare the hearing of Korba before the Naibs | Accuse in public with weak proof, or wait and lose the surprise | B: a room where nobody can listen. E: check each name against trade records. F: the street. C: guests of ten tribes under one roof | Fewer Face Dancers in era 2, or an ally at the Naibs' table |
-| Caladan closes its ports (1.5 h) | Caladan, where Jessica refuses Paul's warriors and pilgrims | Turn away ships full of believers without a dead man | Obey Jessica, or let the sick land | B: harbour chain and a floating quay. E: another port for them. F: board without killing. C: a camp off the coast | Caladan's trust, or the pilgrims' |
-| The prison of Shuloch (1.5 h) | Shuloch, where outcasts keep captive worms and breed sandtrout; Muriz | Enter as buyers and learn who pays for the worms | Free the worms, or keep the farm working for the green land | B: the water ditch that holds a worm. E: the buyer's story. F: the way out. C: take in the prisoners | Wild worms return to one region, or water does |
-| The Preacher in the square (1.5 h) | Arrakeen; the Preacher and his young guide Assan Tariq; Alia's guards | Bring him to the square and let him finish | Pull him out alive, *our branch*, or save the crowd | B: open an old passage. E: read the guards' rounds. F: hold a line without starting a riot. C: hide the witnesses | The civil war starts with the city, or with the desert, on our side |
+| The blind of Naraj | Naraj and its moons. Farok commanded there; his son lost his eyes to a stone burner | Bring a blinded company down from a moon before the enemy returns | Save the men, or first take the burner that proves who sold it | B: a guide line with sounds. E: path between the craters. F: walk at the head of men who cannot see. C: beds and work for them | The proof opens a trial, the men fill a veterans' quarter |
+| The treaty of Sembou | Sembou, whose war ended by a treaty | End a siege without an assault | Terms that feed the city, or terms that please the army | B: repair what the city asks for as a pledge. E: learn what each side hides. F: keep our own troops from firing. C: grain and lodging | A world that trades, or one that must be guarded |
+| Bijaz and the names | Otheym, a sick veteran, and Bijaz, who carries the names of the plotters; Korba, high priest | Get Bijaz out of a watched street, then prepare the hearing of Korba before the Naibs | Accuse in public with weak proof, or wait and lose the surprise | B: a room where nobody can listen. E: check each name against trade records. F: the street. C: guests of ten tribes under one roof | Fewer Face Dancers in era 2, or an ally at the Naibs' table |
+| Caladan closes its ports | Caladan, where Jessica refuses Paul's warriors and pilgrims | Turn away ships full of believers without a dead man | Obey Jessica, or let the sick land | B: harbour chain and a floating quay. E: another port for them. F: board without killing. C: a camp off the coast | Caladan's trust, or the pilgrims' |
+| The prison of Shuloch | Shuloch, where outcasts keep captive worms and breed sandtrout; Muriz, their chief, father of Assan Tariq | Enter as buyers and learn who pays for the worms | Free the worms, or keep the farm working for the green land | B: the water ditch that holds a worm. E: the buyer's story. F: the way out. C: take in the prisoners | Wild worms return to one region, or water does |
+| The Preacher in the square | Arrakeen; the Preacher and his young guide Assan Tariq; Alia's guards | Bring him to the square and let him finish | Pull him out alive, *our branch*, or save the crowd | B: open an old passage. E: read the guards' rounds. F: hold a line without starting a riot. C: hide the witnesses | The civil war starts with the city, or with the desert, on our side |
 
-**D8. Under the God Emperor (era 4), 7 operations, 12 hours, cost medium, after Leto's model and the Fish Speakers' outfit**
-
-| Operation | Place and people | Aim | Choice | Four roles | Consequence |
-| --- | --- | --- | --- | --- | --- |
-| The surrender of the old weapons (2 h) | Early reign. Leto takes the atomics and the spice of every House | Hand over the family store, or make it disappear | Give all, give part, or hide it | B: false bottoms and seals. E: buy an inspector, or a map. F: escort through other Houses. C: what the town loses without spice | Sets the quota and the suspicion for the whole era |
-| The nine historians (2 h) | Nine scholars burned on fires made of their own books | Save what can be saved in one night | The scholars, or the books: there is time for one | B: copy pages with a press. E: find the hidden shelves. F: no killing near the fire. C: a new life under another name | A scholar who teaches, or a library that opens plans |
-| Moneo's maze (1.5 h) | The maze under the Citadel, where Leto tests those who may serve him. Food, and a vial of spice essence | Find the way out together, separated at the start | Drink, and see the way at a cost, or walk in the dark | B: doors and weights. E: marks and memory. F: the thing that follows. C: share the food | Rank in Leto's service, or a secret way in for C6 |
-| The walk with Siona (2 h) | The Sareer, on foot. She does not close her mouth flap, then must drink from Leto | Cross with too little water; no thopter, no worm | Teach her and lose time, or let her fail once | B: repair suits with what is there. E: read the dunes. F: carry, not fight. C: caches placed the day before | She trusts the group, or not. The rain at the end shows Leto's weakness |
-| The warning (1.5 h) | Anteac, Mentat and Reverend Mother, knows of the attack; a guard captain does not believe her | Bring proof through the city in time | Break the peace to be heard, or ask for an audience | B: open an Ixian lock. E: the short way through Onn. F: a duel without a death. C: hospitality for the right witness | The crossing of C6 starts with guards ready, or not |
-| The origin of Hwi Noree (1.5 h) | Raised by Ix in a room hidden from prescience, from the cells of Malky, a former ambassador | Follow deliveries back to a room that no one admits | Tell Leto, tell her, or sell it | B: what the machines in the crates were for. E: the delivery trail. F: get out with one witness. C: win the confidence of workers | Ix as an ally or a debtor |
-| Chenoeh's message (1.5 h) | Sister Chenoeh walks beside Leto and carries his words to her order | Take her home past those who want the message | Read it, or respect the seal | B: a hidden place in a slow cart. E: two routes, one false. F: an escort that must look harmless. C: safe houses | The Sisterhood trusts the group in era 5, or fears it |
-
-**D9. Rakis and Gammu (era 5), 6 operations, 10 hours, cost medium**
+**D8. Under the God Emperor (era 4), 7 operations, 7 hours, cost medium, after Leto's model and the Fish Speakers' outfit**
 
 | Operation | Place and people | Aim | Choice | Four roles | Consequence |
 | --- | --- | --- | --- | --- | --- |
-| The Citadel taken apart (2 h) | The Famine Times. Hoard hunters pull down the Citadel stone by stone | Search it before the crowd does, while it falls | Stop them, lead them, or trade with them | B: hold up a floor, or bring it down. E: read plans from C6. F: keep two bands apart. C: feed people who came for treasure and need bread | Stone and machine parts, or the thanks of a hungry region |
-| Sheeana's village (1.5 h) | A desert village destroyed by a worm; one girl of eight survives and rides it | Find her before the priests do, and follow the worm to Keen | Hand her to the priests, or hide her | B: a sand sled. E: worm signs. F: draw another worm away. C: the few who were absent that day | Where she stands at the start of C7 |
-| The false priest (2 h) | Keen. Hedley Tuek, head of the priests, replaced by a Face Dancer who comes to believe he is Tuek; Waff behind a curtain with poisoned darts | Discover the exchange, survive the attack on the Temple terrace | Expose him, or keep a false priest who does as told | B: a detector in the Temple. E: compare his words. F: the terrace. C: calm the pilgrims | The city of Keen opens its gates in the last stand, or closes them |
-| Taraza on the Heighliner (1.5 h) | Taraza, head of the Sisterhood, held on a Guild ship; Teg frees her by wits | Free her without a shot | Which debt to call: Guild, Matres or Teg | B: a fault that only we can mend. E: papers and prices. F: stay still, armed, in full view. C: passengers as witnesses | The Guild is neutral in C7, or not |
-| The old soldiers (1.5 h) | Gammu. Teg's retired veterans live there and come when called | Find them, equip them, make them one company | Take the willing only, or all who are able | B: weapons from farm tools. E: names and villages. F: train tactics, not strength. C: who looks after their farms | This company takes the no-ship in C7 |
-| Two strangers in Ysai (1.5 h) | Lucilla passes for a Matre, with Burzmali beside her | Cross a town held by the enemy without a fight | Keep the disguise while someone is beaten, or step in | B: clothes and a false pass. E: rules of the street. F: hands off the weapon. C: a family that hides them | First knowledge of Matre customs, or a warned enemy |
+| The surrender of the old weapons | Early reign. Leto takes the atomics and the spice of every House | Hand over the family store, or make it disappear | Give all, give part, or hide it | B: false bottoms and seals. E: buy an inspector, or a map. F: escort through other Houses. C: what the town loses without spice | Sets the quota and the suspicion for the whole era |
+| The nine historians | Nine scholars burned on fires made of their own books | Save what can be saved in one night | The scholars, or the books: there is time for one | B: copy pages with a press. E: find the hidden shelves. F: no killing near the fire. C: a new life under another name | A scholar who teaches, or a library that opens plans |
+| Moneo's maze | The maze under the Citadel, where Leto tests those who may serve him. Food, and a vial of spice essence | Find the way out together, separated at the start | Drink, and see the way at a cost, or walk in the dark | B: doors and weights. E: marks and memory. F: the thing that follows. C: share the food | Rank in Leto's service, or a secret way in for C6 |
+| The walk with Siona | The Sareer, on foot. She does not close her mouth flap, then must drink from Leto | Cross with too little water; no thopter, no worm | Teach her and lose time, or let her fail once | B: repair suits with what is there. E: read the dunes. F: carry, not fight. C: caches placed the day before | She trusts the group, or not. The rain at the end shows Leto's weakness |
+| The warning | Anteac, Reverend Mother and secret Mentat, is warned by Othwi Yake, assistant at the embassy of Ix, who is then replaced by a Face Dancer; a guard captain does not believe her | Bring proof through the city in time | Break the peace to be heard, or ask for an audience | B: open an Ixian lock. E: the short way through Onn. F: a duel without a death. C: hospitality for the right witness | The crossing of C6 starts with guards ready, or not |
+| The origin of Hwi Noree | Raised by Ix in a room hidden from prescience, from the cells of Malky, a former ambassador | Follow deliveries back to a room that no one admits | Tell Leto, tell her, or sell it | B: what the machines in the crates were for. E: the delivery trail. F: get out with one witness. C: win the confidence of workers | Ix as an ally or a debtor |
+| Chenoeh's message | Sister Chenoeh walks beside Leto and carries his words to her order | Take her home past those who want the message | Read it, or respect the seal | B: a hidden place in a slow cart. E: two routes, one false. F: an escort that must look harmless. C: safe houses | The Sisterhood trusts the group in era 5, or fears it |
 
-**D10. The war of the Sisterhoods (era 6), 5 operations, 8 hours, cost medium, on the Far Worlds**
+**D9. Rakis and Gammu (era 5), 6 operations, 6 hours, cost medium**
 
 | Operation | Place and people | Aim | Choice | Four roles | Consequence |
 | --- | --- | --- | --- | --- | --- |
-| The ring of Chapterhouse (1.5 h) | A ring of no-ships and weather satellites hides and dries the planet | A search party comes close: go dark without losing the crops | Lose a satellite, or lose a village's harvest | B: shut down and restart weather in order. E: false trail. F: a crew that must not report. C: a week without rain | Time gained before Gammu, or a more advanced desert |
-| The exiles of Buzzell (2 h) | Rocks in a cold sea; Sisters sent there in disgrace; Matres take the world for its soostones | Live under occupation, then get the exiles out | Pay in stones, or stop work together | B: boats and a diving bell. E: count the stones and those who lie. F: one landing, in fog. C: heat and food on bare rock | A free Buzzell pays in stones; an abandoned one pays the enemy |
-| The cage on Junction (1.5 h) | Dama keeps Lucilla in a cage of cutting wire and talks with her. A Futar nearby obeys only a Handler. One page puts the cage on Lampadas: we take Junction | Bring out what Lucilla knows; in the book she dies there | Use the Futar, or leave it caged | B: open wire that cuts. E: imitate a Handler's call. F: a guard faster than you. C: servants who want to leave | The plan of Junction for C8, or a Futar in the colony |
-| Scytale's price (1.5 h) | The last known Tleilaxu Master, prisoner in the no-ship, with hidden cells of the dead | Get the making of gholas from him, piece by piece | Give him what he asks, or find the cells first | B: a tank that works from half a method. E: catch a lie by comparing three talks. F: a guard who may be a Face Dancer. C: what the town accepts | One lost character returns in C9, or none |
-| Two battles of Teg (1.5 h) | Memories of Teg: Arbelough, three days against Face Dancers; Andioyu, almost a battle | Give the child Teg his past: win the first, avoid the second | Show him the worst, or the best | B: works that make a battle useless. E: scouts who must be seen. F: hold three days in three phases. C: the town between two armies | How the child commands at Junction: bold, or careful |
+| The Citadel taken apart | The Famine Times. Hoard hunters pull down the Citadel stone by stone | Search it before the crowd does, while it falls | Stop them, lead them, or trade with them | B: hold up a floor, or bring it down. E: read plans from C6. F: keep two bands apart. C: feed people who came for treasure and need bread | Stone and machine parts, or the thanks of a hungry region |
+| Sheeana's village | A desert village destroyed by a worm; one girl of eight survives and rides it | Find her before the priests do, and follow the worm to Keen | Hand her to the priests, or hide her | B: a sand sled. E: worm signs. F: draw another worm away. C: the few who were absent that day | Where she stands at the start of C7 |
+| The false priest | Keen. Hedley Tuek, vain head of the priests, killed by a dart from Waff's sleeve and replaced by a Face Dancer who comes to believe he is Tuek | Discover the exchange, survive the attack on the Temple terrace | Expose him, or keep a false priest who does as told | B: a detector in the Temple. E: compare his words. F: the terrace. C: calm the pilgrims | The city of Keen opens its gates in the last stand, or closes them |
+| Taraza on the Heighliner | Taraza, head of the Sisterhood, held on a Guild ship; Teg frees her by wits | Free her without a shot | Which debt to call: Guild, Matres or Teg | B: a fault that only we can mend. E: papers and prices. F: stay still, armed, in full view. C: passengers as witnesses | The Guild is neutral in C7, or not |
+| The old soldiers | Gammu. Teg's retired veterans live there and come when called | Find them, equip them, make them one company | Take the willing only, or all who are able | B: weapons from farm tools. E: names and villages. F: train tactics, not strength. C: who looks after their farms | This company takes the no-ship in C7 |
+| Two strangers in Ysai | Lucilla passes for a Matre, with Burzmali beside her | Cross a town held by the enemy without a fight | Keep the disguise while someone is beaten, or step in | B: clothes and a false pass. E: rules of the street. F: hands off the weapon. C: a family that hides them | First knowledge of Matre customs, or a warned enemy |
+
+**D10. The war of the Sisterhoods (era 6), 5 operations, 5 hours, cost medium, on the Far Worlds**
+
+| Operation | Place and people | Aim | Choice | Four roles | Consequence |
+| --- | --- | --- | --- | --- | --- |
+| The ring of Chapterhouse | A ring of no-ships and weather satellites hides and dries the planet | A search party comes close: go dark without losing the crops | Lose a satellite, or lose a village's harvest | B: shut down and restart weather in order. E: false trail. F: a crew that must not report. C: a week without rain | Time gained before Gammu, or a more advanced desert |
+| The exiles of Buzzell | Rocks in a cold sea; Sisters sent there in disgrace, led by Dortujla, exiled for a love affair; Matres take the world for its soostones | Live under occupation, then get the exiles out | Pay in stones, or stop work together | B: boats and a diving bell. E: count the stones and those who lie. F: one landing, in fog. C: heat and food on bare rock | A free Buzzell pays in stones; an abandoned one pays the enemy |
+| The cage on Junction | Dama keeps Lucilla in a cage of cutting wire and talks with her. A Futar nearby obeys only a Handler. One page puts the cage on Lampadas: we take Junction | Bring out what Lucilla knows; in the book she dies there | Use the Futar, or leave it caged | B: open wire that cuts. E: imitate a Handler's call. F: a guard faster than you. C: servants who want to leave | The plan of Junction for C8, or a Futar in the colony |
+| Scytale's price | The last known Tleilaxu Master, prisoner in the no-ship, with hidden cells of the dead | Get the making of gholas from him, piece by piece | Give him what he asks, or find the cells first | B: a tank that works from half a method. E: catch a lie by comparing three talks. F: a guard who may be a Face Dancer. C: what the town accepts | One lost character returns in C9, or none |
+| Two battles of Teg | Memories of Teg: Arbelough, three days against Face Dancers; Andioyu, almost a battle | Give the child Teg his past: win the first, avoid the second | Show him the worst, or the best | B: works that make a battle useless. E: scouts who must be seen. F: hold three days in three phases. C: the town between two armies | How the child commands at Junction: bold, or careful |
+
+### Unused events that could be played
+
+Found in the 239 pages and used by no chapter or operation above. The event is FH and (W); what the group does in it is ours. One line each, and **no detailed sheet before the first three operations are timed**. Hours are quick-group hours (E), one by default. "Serves" is the profile that gains most; the three others still need a task. **(thin)** means that the pages give only a sentence or two, so most of it would be invented.
+
+| Era | Event | Place | What is at stake | Serves | Hours |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The youths of Windsack | Rocks near Windsack, as a memory | Pardot Kynes steps in alone against six armed thugs; then keep his new friends from silencing him | Fighter | 1 |
+| 1 | The first secret garden | Same years, a hidden sietch | Plant and catch water under the eyes of the Harkonnens, with borrowed or stolen tools | Builder | 1 |
+| 1 | The cave-in of Plaster Basin (thin) | Plaster Basin | The roof falls on Kynes and his helpers: he is lost, the others and his plan can be saved | Builder | 1 |
+| 1 | The family atomics (thin) | Atreides stores, now in enemy land | Find them and carry them out before the Harkonnens understand what they hold | Explorer | 1 |
+| 1 | Spies in Gurney's band | A smugglers' camp | Find the Emperor's men, then let them escape with the story we want told | Explorer | 1 |
+| 1 | Margot's warning | The great house of Arrakeen | A coded note says a trap waits for the family: find it before night | Builder | 1 |
+| 1 | Rabban wants peace (thin) | Neutral rock between two lines | The Baron has cut him off and he offers a truce: use it, refuse it, or turn him | Colony | 1 |
+| 1 | The water that could end the spice (thin) | A very large pre-spice mass | Guard Otheym and the Water of Life, a threat that must be believed and never carried out | Fighter | 1 |
+| 2 | The daughter who came home | Farok's house, then Otheym's street | Lichna has been killed and replaced: find out before she reaches Paul | Explorer | 1 |
+| 2 | Chani's food | The Keep of Arrakeen | Someone keeps her from having a child: find who, and decide what to do with Irulan | Colony | 1 |
+| 2 | The trial of the plotters | Arrakeen, after Paul leaves | Alia wants heads: bring proof, save the one who can still be useful | Colony | 1 |
+| 3 | Leto before the judges (thin) | A public place in Arrakeen | Fire and knives do not mark him: keep the tribes from panic or from killing each other | Colony | 1 |
+| 3 | The two cloaks | Sietch Tabr, then the trade road | A gift hides a signal that calls the tigers: trace it back to who sent it | Builder | 1 |
+| 3 | Jessica disappears | From Arrakis to Salusa | A false abduction, so that she leaves alive: fool Alia's guards without killing them | Fighter | 1 |
+| 3 | The lessons of Farad'n | The palace of Salusa | Jessica teaches the heir of the enemy; the court of his mother must not break it | Explorer | 1 |
+| 3 | Gurney's test | Jacurutu | He thinks he obeys Jessica, but the orders are Alia's: show him before Leto is lost | Fighter | 1 |
+| 3 | Stilgar takes a side | Sietch Tabr, neutral ground | Duncan kills Javid there and forces Stilgar's hand: keep the sietch together afterwards | Colony | 1 |
+| 3 | Hide the princess | Camps of the open desert | Ghanima and Irulan move with Stilgar while Alia searches | Explorer | 1 |
+| 3 | The faith of Tyekanik | A Sardaukar camp on Salusa | Ordered to adopt the Fremen religion, he begins to believe: win him or expose him | Fighter | 1 |
+| 4 | Ten years without spice (thin) | Onn | The envoy Duro Nunepi is shamed in public and his people get nothing: who sells to them now | Explorer | 1 |
+| 4 | Siaynoq (thin) | Onn, once in ten years | Leto's captains gather around Paul's knife: get in, keep order, and learn what binds them | Colony | 1 |
+| 4 | The embassy of false faces | Embassy of Ix in Onn | Almost everyone there has been replaced: get out Othwi Yake's warning, then empty the house | Explorer | 1 |
+| 4 | Anteac takes Ix | Ix, on the Far Worlds | Lead the Fish Speakers through the factories to Malky; she does not come back | Fighter | 2 |
+| 4 | The hidden cult of Alia (thin) | Giedi Prime | A forbidden faith 35 centuries old: report it, protect it, or use it | Colony | 1 |
+| 5 | The manifesto (thin) | Presses on several worlds | Copy and spread a text that shakes every faith, without a trace back to Odrade | Builder | 1 |
+| 5 | One faith, two liars | A sealed room on Rakis | Waff believes the Sisterhood shares his religion: keep the alliance alive while each side cheats | Explorer | 1 |
+| 5 | Schwangyu's doubt | The Keep of Gammu | The commander works against the ghola she guards: answer her without breaking the garrison | Colony | 1 |
+| 5 | The child by the sea (thin) | Gammu coast, as a memory | Odrade is taken from her foster family; choose what she may keep of it | Colony | 1 |
+| 6 | The hard school (thin) | Al Dhanab | A training world kept cruel on purpose: finish the course with everyone | Fighter | 1 |
+| 6 | A dinner with Dama | Junction | A meal where the wine is a weapon and the guest needs a day more | Explorer | 1 |
+| 6 | Three Futars loose (thin) | Junction | They hunt their own keepers: catch, free or follow them | Fighter | 1 |
+| 6 | The offer of the Handlers | Buzzell | They bring Futars as a gift: Dortujla smells a master behind it | Colony | 1 |
+| 6 | Dortujla's embassy | Buzzell to Junction | Carry the request for a meeting to the Matres, and bring back who can be brought back | Explorer | 1 |
+| 6 | Streggi's maps (thin) | The growing desert of Chapterhouse | Chart how fast the sand moves and tell the next village in time | Builder | 1 |
+| | **34 events** | | 21 with enough matter (22 hours), 13 thin | | **35** |
+
+**What this is worth.** All 34 give 35 hours: the floor of 200 then holds at 60 % of the normal time, by 3 to 5 hours only. With the 21 solid ones alone it does not (about 191 to 194). The old target of 240 is out of reach in both cases. The pages do not offer more without invention.
+
+**Not counted:**
+
+- Names without a story: the battles of Renditai, Acline, Kroinin, Markon and Ponciard, the revolt of Cerbol, the incident of Barandiko, the last battles of Molitor and Zabulon, the disease of Tarahell, the Matre hold on Bela Tegeuse.
+- Too close to something already planned: Kobat's crates (C6), the machine that replaces Navigators (D3), Scytale's flight (D4), the message at Sietch Tabr (C7), Garimi's group (C9).
+- Optional, BH/KJA, zero toward the floor: the Great Spice War, the revolt of the Suboids, the raids of Selim.
 
 ### One great work per era, for each profile
 
@@ -503,36 +570,42 @@ Hypotheses, all to be replaced by a watch:
 | After era 3, nine chapters only | about 70 | about 70 | about 70 | about 70 |
 | After era 6, nine chapters only | 118 | 120 | 118 | 122 |
 | **Missing to 200** | **82** | **80** | **82** | **78** |
-| Added: forty shared operations | 68 | 68 | 68 | 68 |
+| Added: forty shared operations, one hour each | 40 | 40 | 40 | 40 |
 | Added: six great works | 14 | 14 | 14 | 14 |
-| Subtotal, first reading | 200 | 202 | 200 | 204 |
-| Added: 24 operations of the second reading (D7 to D10) | 40 | 40 | 40 | 40 |
-| **After era 6, everything required** | **240** | **242** | **240** | **244** |
-| **The same at 60 % of the normal time** | **211** | **211** | **210** | **213** |
+| Subtotal, first reading | 172 | 174 | 172 | 176 |
+| Added: 24 operations of the second reading (D7 to D10) | 24 | 24 | 24 | 24 |
+| **After era 6, everything required** | **196** | **198** | **196** | **200** |
+| **The same at 60 % of the normal time** | **173** | **174** | **173** | **175** |
+| **Still missing to 200**, at 70 % / at 60 % | **4 / 27** | **2 / 26** | **4 / 27** | **0 / 25** |
+| Missing to the old target of 240, at 70 % / at 60 % | 44 / 67 | 42 / 66 | 44 / 67 | 40 / 65 |
+| With the 34 unused events of section 6, at 70 % / at 60 % | 231 / 203 | 233 / 204 | 231 / 203 | 235 / 205 |
 
 At 60 %, unique hours and additions are both shortened; the renewing half stays the same.
 
-After era 3 the additions give about 55 hours (D1, D2, D5, D7, half of D6 and of the great works), so the quick group stands near **125**. The figures after era 3 are an average of the profiles.
+**The hour per operation is a quick time**, so it is not cut by 70 % again. It replaces the 90 minutes to two hours of the first version, which nobody had checked. The first three operations built are estimated at 46 to 76 minutes for a quick group: an estimate, not a measure. If the 60 minutes turned out to be a normal time, the total would fall to about 177 to 181; if every operation took 46 minutes, to about 181 to 185. The great works (14 hours) and the chapters are just as untimed.
+
+After era 3 the additions give about 36 hours (D1, D2, D5, D7, half of D6 and of the great works), so the quick group stands near **106**. The figures after era 3 are an average of the profiles.
 
 ### 9.3 What this floor is worth
 
-- **The margin is about 40 hours.** The floor of 200 holds until a group plays in about 57 % of the normal time. Below that, it breaks.
-- **It covers one mistake, not two.** If operations last a third less than we think, the total falls to about 200 at 70 %, and nothing is left for a faster group. If a third of the renewing hours count instead of half, it falls to about 230.
+- **There is no margin, and the floor is not reached.** At 70 % the total stops at 196 to 200. At 60 % it misses the floor by 25 to 27 hours.
+- **What would close the gap**: the 34 unused events of section 6, and nothing else we have found. They leave 31 to 35 hours of margin at 70 %, and 3 to 5 at 60 %.
+- If a third of the renewing hours count instead of half, take off about 10 hours more.
 - The optional memories add about 9 hours for those who play them. They are not counted. Do not promise 200 before the measure after era 3.
 - **A floor only holds for what is required.** The operations and the great works of an era must be needed for its last battle. Those who only want the story will still find the shortest way.
-- **An ordinary group will take more than 350 hours** (E): the 200 of 9.1, plus about 175 for the additions at normal pace.
+- **An ordinary group will take about 310 hours** (E): the 200 of 9.1, plus about 110 for the additions at normal pace.
 - **The price of a higher floor**: more steps before each last battle. If players find an era too long, cut operations and accept a lower total. Do not make them faster and empty.
 - **What never counts**: waiting, larger quantities, a fight repeated with more health, a journey made longer.
-- **Correction rule.** After each era, the time of the quickest profile is measured. If it is under the target, new operations are written for the next era. Quantities do not move.
+- **Correction rule.** After each era, the time of the quickest profile is measured. If the total is heading under 200, new operations are written for the next era. Quantities do not move.
 
-| Measured at the end of | Target of the quick group (E) |
+| Measured at the end of | Expected for the quick group, without the unused events (E) |
 | --- | --- |
-| Era 1 | 45 |
-| Era 2 | 87 |
-| Era 3 | 125 |
-| Era 4 | 167 |
-| Era 5 | 204 |
-| Era 6 | 240 |
+| Era 1 | 41 |
+| Era 2 | 72 |
+| Era 3 | 106 |
+| Era 4 | 140 |
+| Era 5 | 166 |
+| Era 6 | 196, or 231 with the unused events |
 
 ### 9.4 What we must build to get there
 
@@ -551,7 +624,7 @@ After era 3 the additions give about 55 hours (D1, D2, D5, D7, half of D6 and of
 
 ## 10. Three hours a week
 
-At three hours a week, the 240 hours of a quick group are about 80 weeks, or a year and a half. An ordinary group should count more than two years. An era lasts twelve to fifteen evenings for a quick group. That works only if each evening has an end.
+At three hours a week, the 200 hours of a quick group are about 66 weeks, or fifteen months. An ordinary group should count about two years. An era lasts about ten to fourteen evenings for a quick group. That works only if each evening has an end.
 
 1. **The card of the evening.** At login: where the story stands, and three proposals, each with a length: one of about 30 minutes, one of 90, one that prepares the next milestone. The group picks one.
 2. **One evening, one result.** Every step of a chapter fits in 60 to 90 minutes and ends with something visible: a post taken, a plan found, a page in the chronicle.
@@ -613,8 +686,8 @@ If the owner wants one BH/KJA chapter early, take the liberation of Ix: it is th
 
 ## 14. Not verified
 
-- Every hour on this page, and above all the 70 % and the half of section 9.2.
-- Not found in the two exports: the Harkonnen sabotage left for the Duke, and a ban on House armies under Leto II.
+- Every hour on this page, and above all the 70 %, the half and the hour per operation of section 9.2.
+- Not found in the three exports: the Harkonnen sabotage left for the Duke, and a ban on House armies under Leto II.
 - What we invent on known places: the steps, choices and rescues of C6 to C9 and D7 to D10, and what happens in each stage of D5.
 - The full plots of most BH/KJA books: the exports cover Selim, Corrin, the false spice, Grumman and the New Sisterhood; the rest stands on short pages.
 - Exact years, the place of Leto's hoard, and that of Lucilla's cage: the wiki contradicts itself (section 2).

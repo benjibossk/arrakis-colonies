@@ -19,7 +19,7 @@ Effort: **S** one script or one table, **M** a new system on top of existing fil
 3. **Supply comes before the leaders.** A leader with nothing to command only writes chat lines. A front gives work to the factory, the pilot and the fighter on the same evening, and later gives the leaders something to decide.
 4. The leaders of the Houses should be **scripted**, free and offline. A language model must not decide anything.
 5. Players command groups of soldiers with four orders, and conquer the lands of the war map. We recommend our own soldiers, which exist as patrols, and no new mod (section 3.9).
-6. The books become six eras. The base, the machines and the colony are kept from one era to the next. [BOOKS_COVERAGE.md](BOOKS_COVERAGE.md) compares the plan with all the books and adds nine chapters and 64 operations. **200 hours is a minimum**, counted for a quick group of four (about 240 planned, to keep a margin), once all six eras are built; then an endless game (E).
+6. The books become six eras. The base, the machines and the colony are kept from one era to the next. [BOOKS_COVERAGE.md](BOOKS_COVERAGE.md) compares the plan with all the books and adds nine chapters and 64 operations. **200 hours is a minimum**, counted for a quick group of four (about 196 to 200 planned so far, with no margin yet), once all six eras are built; then an endless game (E).
 7. Difficulty follows an average number of players, is frozen for each battle, and can be fixed by the host.
 
 ## 2. Hours today
@@ -401,7 +401,7 @@ Choice: each possible plan gets a score from temper, mood, purse and the map, th
 | 5. Heretics, about 1,500 years after Leto's death | Rakis is desert again, Sheeana, Honored Matres, Miles Teg, Gammu (the former Giedi Prime), spice from the tanks | Worms are back, born from Leto's sandtrout. A second source of spice lowers prices, a new enemy with fast fighters | Rakis: hold until one worm is taken away. In the book the planet is lost on purpose | One worm leaves, or, *our branch*, Rakis is saved; join or refuse the Matres |
 | 6. Chapterhouse, soon after | A green world made into desert, the last worms, two orders joined by Murbella | A region of Wallach IX, which stands in for Chapterhouse, turned into desert by the players, worms carried there | Gammu, then Junction, where victory is a trap | Merge the orders or fight; where the worms live |
 
-These facts were checked on 2026-12-25, with two offline exports of the Dune wiki; the corrections and what stays unverified are in [BOOKS_COVERAGE.md](BOOKS_COVERAGE.md), sections 2 and 14. *Our branch* marks an outcome that is not in the books. Sources disagree on exact years, so no date is shown in game after era 1. Read the pages of a chapter with `tools/ref_wiki.py` before writing its texts, and write them in our own words.
+These facts were checked on 2026-12-25, with three offline exports of the Dune wiki; the corrections and what stays unverified are in [BOOKS_COVERAGE.md](BOOKS_COVERAGE.md), sections 2 and 14. *Our branch* marks an outcome that is not in the books. Sources disagree on exact years, so no date is shown in game after era 1. Read the pages of a chapter with `tools/ref_wiki.py` before writing its texts, and write them in our own words.
 
 **The base is safe.** Rakis is lost only on the war map, never in the world. New green regions (`dune_green.js`) do not start within 200 blocks of a colony unless its owner asks.
 
@@ -456,12 +456,12 @@ First full pass, alone / four players.
 
 | Profile | Today | After batches 1 to 3 | After batch 6 (eras 1 and 2) | With all eras | With the nine chapters, four players | **Minimum**: quick group of four, all additions |
 | --- | --- | --- | --- | --- | --- | --- |
-| Builder | 30-35 / 20-25 | 55 / 40 | 75 / 55 | 110 / 85 | 200 | 240 |
-| Explorer | 35-40 / 25-30 | 50 / 35 | 75 / 55 | 110 / 85 | 201 | 242 |
-| Fighter | 30 / 20-22 | 45 / 35 | 65 / 50 | 100 / 80 | 200 | 240 |
-| Colony | 45-60 / 35-45 | 65 / 50 | 80 / 65 | 115 / 95 | 202 | 244 |
+| Builder | 30-35 / 20-25 | 55 / 40 | 75 / 55 | 110 / 85 | 200 | 196 |
+| Explorer | 35-40 / 25-30 | 50 / 35 | 75 / 55 | 110 / 85 | 201 | 198 |
+| Fighter | 30 / 20-22 | 45 / 35 | 65 / 50 | 100 / 80 | 200 | 196 |
+| Colony | 45-60 / 35-45 | 65 / 50 | 80 / 65 | 115 / 95 | 202 | 200 |
 
-The owner wants a minimum of 200 hours and sets no maximum. A quick group would finish the plan with its nine chapters in 118 to 122 hours (today 14 to 25), so 64 operations and six great works per profile fill the gap. The last column is that count. It keeps the quick group above 200 hours even at 60 % of the normal time (about 210), but it rests on guesses. An ordinary group would take more than 350 hours (`BOOKS_COVERAGE.md`, section 9).
+The owner wants a minimum of 200 hours and sets no maximum. A quick group would finish the plan with its nine chapters in 118 to 122 hours (today 14 to 25), so 64 operations and six great works per profile are added. The last column is that count, at one hour per operation. **It stops just short of the minimum**, and falls to 173 to 175 at 60 % of the normal time. 34 more events are listed to close the gap; they are written only after the first three operations are timed. An ordinary group would take about 310 hours (`BOOKS_COVERAGE.md`, section 9).
 
 These hours are only worth it if battles stay different from each other. If the timed evening shows that the third operation is boring, add variety before adding eras.
 
@@ -642,7 +642,7 @@ Test 20 soldiers against 20 alone, before the rest: it decides batches 1 and 2.
 | Too many chat lines, 11 languages | Three lines a day for the front; few keys, sentences with parameters |
 | Eras need many models and voices | Eras 1 to 3 first, with what exists. One shared world for all distant places |
 | 200 hours become filler | Never the same place, enemy and plan twice in an era; a real ending after each era; no waiting, no larger quantities |
-| The 200 hour minimum is not reached | The margin is about 40 hours (E), enough for one wrong guess, not two. Measure the quickest profile after each era, write new operations if it is short, never promise it before |
+| The 200 hour minimum is not reached | Today it is not (196 to 200 hours, or about 174 for a faster group) (E). 34 unused events could close the gap with little margin. Measure the quickest profile after each era, write new operations if it is short, never promise it before |
 | Scripted leaders become predictable | Tempers drawn at each era, method changed after two failures |
 | Platform rules on AI | No model in the pack. Separately, check the disclosure rules for content already made with AI before release (#172 to #174) |
 
