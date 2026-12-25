@@ -673,6 +673,8 @@
   "dune.story.trance": "The spice opens your eyes. Stay awake and alive for five minutes.",
   "dune.story.trance_lost": "The trance is broken. Eat another spiced ration at nightfall to try again.",
   "dune.story.signal": "The fire can be seen from far away at night. Stay beside it.",
+  "dune.night.start": "Night falls on the deep desert. Stay under the open sky until dawn, without sleeping.",
+  "dune.night.won": "Dawn. The deep desert let you live through the night.",
   "dune.story.bunker": "Night falls on the bunker. Hold it for five minutes without sleeping.",
   "dune.story.unseen": "The guards have not noticed you. Take the spice and leave without a fight.",
   "dune.story.unseen_lost": "The guards know your face now. Another harvester will come.",

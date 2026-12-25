@@ -32,7 +32,7 @@ Edit them in `ASSUME`, at the top of the script. All of them are estimates.
 | Digging for it, alone | 5.7 h, 19 % | 2.9 h, 9 % | |
 | Same, with the tribute paid on time | 29 % | 20 % | rule 1 |
 | Spice blocks given by a quest | once per player | once per team | four players got back four times what the team paid |
-| `c07` boss tick box | 16 blocks, 64 solari | 4 blocks, 32 solari | large reward for a box to tick |
+| `c07/d_boss`, a night in the open | 16 blocks, 64 solari | 4 blocks, 32 solari | large reward for a box to tick; since then the night is checked by `dune_night.js` |
 | Harkonnen story, net | 344 spice | 280 | rule 3 |
 | Contract of 64 spice (Atreides, Harkonnen, Corrino) | 16 solari | 96 | a caravan pays 160 |
 | Contract, smugglers | 20 solari | 112 | same |

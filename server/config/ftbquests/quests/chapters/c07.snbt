@@ -55,7 +55,7 @@
 				{ count: 32, id: "64A04EECA7644E80", item: { count: 1, id: "dune:solari" }, type: "item" }
 			]
 			tasks: [
-				{ id: "0C2ADD5244B59B26", type: "checkmark" }
+				{ icon: { count: 1, id: "dunemm:crysknife" }, id: "0C2ADD5244B59B26", type: "custom" }
 			]
 			x: 6.0d
 			y: 0.0d

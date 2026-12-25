@@ -160,7 +160,7 @@
 	quest.2F7A90C31D5B6E84.title: "Les ordres d'Arrakeen"
 	quest.3000D969C4183DD9.quest_desc: ["Une moissonneuse Harkonnen exploite les sables de Leto. Quand une patrouille est annoncée, abattez son capitaine en restant tout près. Partez avant le ver."]
 	quest.3000D969C4183DD9.title: "L'épice volée"
-	quest.31D8F4ED2DC1FAFE.quest_desc: ["Passez une nuit entière ensemble dans le grand désert, sans murs. Cochez à l'aube, si vous êtes tous encore en vie."]
+	quest.31D8F4ED2DC1FAFE.quest_desc: ["Passez une nuit entière ensemble dans le grand désert, sans murs. La quête se valide seule à l'aube, si toute l'équipe en ligne est restée dehors, éveillée et en vie."]
 	quest.31D8F4ED2DC1FAFE.title: "Une nuit à découvert"
 	quest.33DB1A10198DB701.quest_desc: ["Dernier acte. Aucun vaisseau ne traverse l'espace sans Navigateur, et aucun Navigateur ne vit sans épice. Quand les Contrebandiers atteignent 60 points d'influence dans la guerre, Staban vous donne l'emplacement d'une cargaison cachée. Récupérez-la sur Arrakis et portez-la à l'agent de la Guilde en vingt minutes, avec les patrouilles harkonnen derrière vous."]
 	quest.33DB1A10198DB701.title: "L'épice du Navigateur"

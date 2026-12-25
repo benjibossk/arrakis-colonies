@@ -673,6 +673,8 @@
   "dune.story.trance": "La especia te abre los ojos. Sigue con vida y sin dormir cinco minutos.",
   "dune.story.trance_lost": "El trance se ha roto. Come otra ración especiada al anochecer para intentarlo de nuevo.",
   "dune.story.signal": "De noche, este fuego se ve desde muy lejos. Quédate a su lado.",
+  "dune.night.start": "Cae la noche en el desierto profundo. Permaneced a cielo abierto hasta el alba, sin dormir.",
+  "dune.night.won": "El alba. El desierto profundo os ha dejado sobrevivir a la noche.",
   "dune.story.bunker": "Cae la noche sobre el búnker. Resiste cinco minutos sin dormir.",
   "dune.story.unseen": "Los guardias no te han visto. Toma la especia y vete sin luchar.",
   "dune.story.unseen_lost": "Los guardias ya conocen tu cara. Vendrá otra cosechadora.",

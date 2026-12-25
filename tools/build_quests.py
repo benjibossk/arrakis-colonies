@@ -269,7 +269,7 @@ CH = [
         Q('d_eye', [('minecraft:calcite', 32)], [('dune:literjon', 2), ('minecraft:torch', 32)], ['c03/armor'], 0, 0),
         Q('d_brush', [('minecraft:packed_ice', 16)], [('dunemm:spiced_ration', 8)], ['d_eye'], 2, 0),
         Q('d_neck', [('dunemm:spice_lamp', 8)], [('dune:holtzman_shield', 1)], ['d_brush'], 4, 0),
-        Q('d_boss', ['check'], [('dunemm:spice_block', 4), ('dune:solari', 32)], ['d_neck'], 6, 0, icon='dunemm:crysknife'),
+        Q('d_boss', ['custom:dunemm:crysknife'], [('dunemm:spice_block', 4), ('dune:solari', 32)], ['d_neck'], 6, 0, icon='dunemm:crysknife'),
         Q('d_relic', [('dune:water_ring', 8)], [('dunemm:spice', 64), ('dune:solari', 32)], ['d_boss'], 8, 0),
     ]),
     ('c08', 'minecraft:spyglass', [

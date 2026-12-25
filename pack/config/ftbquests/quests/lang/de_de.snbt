@@ -160,7 +160,7 @@
 	quest.2F7A90C31D5B6E84.title: "Befehle aus Arrakeen"
 	quest.3000D969C4183DD9.quest_desc: ["Ein Ernter der Harkonnen plündert den Sand, der Leto gehörte. Wird eine Patrouille gemeldet, besiege ihren Hauptmann und bleib in der Nähe. Geh, bevor der Wurm kommt."]
 	quest.3000D969C4183DD9.title: "Das gestohlene Gewürz"
-	quest.31D8F4ED2DC1FAFE.quest_desc: ["Verbringt eine ganze Nacht gemeinsam in der tiefen Wüste, ohne Mauern. Hakt dies im Morgengrauen ab, falls alle noch leben."]
+	quest.31D8F4ED2DC1FAFE.quest_desc: ["Verbringt eine ganze Nacht gemeinsam in der tiefen Wüste, ohne Mauern. Die Quest endet im Morgengrauen von selbst, wenn alle Teammitglieder, die online sind, wach und lebend draußen geblieben sind."]
 	quest.31D8F4ED2DC1FAFE.title: "Eine Nacht im Freien"
 	quest.33DB1A10198DB701.quest_desc: ["Letzter Akt. Kein Schiff durchquert den Raum ohne Navigator, und kein Navigator kommt ohne Spice aus. Wenn die Schmuggler im Krieg 60 Punkte Einfluss erreichen, nennt dir Staban den Ort einer verborgenen Fracht. Hole sie auf Arrakis und bring sie binnen zwanzig Minuten zum Agenten der Gilde, die Patrouillen der Harkonnen im Nacken."]
 	quest.33DB1A10198DB701.title: "Das Spice des Navigators"

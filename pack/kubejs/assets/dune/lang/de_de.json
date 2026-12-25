@@ -673,6 +673,8 @@
   "dune.story.trance": "Das Gewürz öffnet dir die Augen. Bleib fünf Minuten wach und am Leben.",
   "dune.story.trance_lost": "Die Trance ist gebrochen. Iss bei Einbruch der Nacht eine weitere Gewürzration, um es erneut zu versuchen.",
   "dune.story.signal": "Nachts ist dieses Feuer weithin zu sehen. Bleib in seiner Nähe.",
+  "dune.night.start": "Die Nacht senkt sich über die tiefe Wüste. Bleibt bis zum Morgengrauen unter freiem Himmel, ohne zu schlafen.",
+  "dune.night.won": "Morgengrauen. Die tiefe Wüste hat euch die Nacht überleben lassen.",
   "dune.story.bunker": "Die Nacht senkt sich über den Bunker. Halte ihn fünf Minuten, ohne zu schlafen.",
   "dune.story.unseen": "Die Wachen haben dich nicht bemerkt. Nimm das Gewürz und geh ohne Kampf.",
   "dune.story.unseen_lost": "Die Wachen kennen jetzt dein Gesicht. Ein anderer Ernter wird kommen.",

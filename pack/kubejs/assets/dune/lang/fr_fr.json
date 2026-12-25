@@ -673,6 +673,8 @@
   "dune.story.trance": "L'épice vous ouvre les yeux. Restez en vie et sans dormir cinq minutes.",
   "dune.story.trance_lost": "La transe est rompue. Mangez une autre ration épicée à la tombée de la nuit pour réessayer.",
   "dune.story.signal": "La nuit, ce feu se voit de très loin. Restez à côté.",
+  "dune.night.start": "La nuit tombe sur le grand désert. Restez à ciel ouvert jusqu'à l'aube, sans dormir.",
+  "dune.night.won": "L'aube. Le grand désert vous a laissé passer la nuit.",
   "dune.story.bunker": "La nuit tombe sur le bunker. Tenez cinq minutes sans dormir.",
   "dune.story.unseen": "Les gardes ne vous ont pas remarqué. Prenez l'épice et partez sans combattre.",
   "dune.story.unseen_lost": "Les gardes connaissent votre visage. Une autre moissonneuse viendra.",

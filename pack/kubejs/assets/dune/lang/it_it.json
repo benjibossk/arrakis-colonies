@@ -673,6 +673,8 @@
   "dune.story.trance": "La spezia ti apre gli occhi. Resta in vita e senza dormire per cinque minuti.",
   "dune.story.trance_lost": "La trance è spezzata. Mangia un'altra razione speziata al calar della notte per riprovare.",
   "dune.story.signal": "Di notte questo fuoco si vede da molto lontano. Restagli accanto.",
+  "dune.night.start": "Cala la notte sul deserto profondo. Restate a cielo aperto fino all'alba, senza dormire.",
+  "dune.night.won": "L'alba. Il deserto profondo vi ha lasciato superare la notte.",
   "dune.story.bunker": "La notte cala sul bunker. Resisti cinque minuti senza dormire.",
   "dune.story.unseen": "Le guardie non ti hanno notato. Prendi la spezia e vattene senza combattere.",
   "dune.story.unseen_lost": "Ora le guardie conoscono il tuo volto. Arriverà un'altra mietitrice.",
