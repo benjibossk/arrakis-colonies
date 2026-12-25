@@ -1,0 +1,216 @@
+// Shared operations ("missions" in game): the rules, without a single game call (tested by tools/test_ops.js).
+// docs/BOOKS_COVERAGE.md, section 6, "Forty shared operations". The game side is in dune_ops.js.
+// An operation is data: ways (the choice of approach), and for each way a list of steps.
+
+// Step kinds: give (hand real items in), go (reach a place), clear (beat the soldiers of a place),
+// use (act on each cache with an item in hand), build (place blocks), escort (bring the wounded to the post).
+// min: estimated minutes for a quick group of four (docs/BOOKS_COVERAGE.md, 9.2), compared with the real times.
+const OPS_ROLES = ['builder', 'explorer', 'fighter', 'colony']
+const OPS_BREAD = 'minecraft:bread', OPS_WATER = 'legendarysurvivaloverhaul:purified_water_bottle'
+const OPS_IRON = 'create:iron_sheet', OPS_COPPER = 'create:copper_sheet', OPS_WIRE = 'minecraft:redstone'
+const OPS_SOLARI = 'dune:solari', OPS_WOOL = 'minecraft:white_wool', OPS_CHARGE = 'dune:front_charge'
+
+const opsStep = (id, kind, place, roles, min, more) => Object.assign({ id: id, kind: kind, place: place, roles: roles, min: min }, more || {})
+
+const OPS = {
+  // the Duke has Hawat organise a raid on the hidden, unlawful spice hoard of Giedi Prime
+  hoard: {
+    era: 1, house: 'atreides', solari: 160, rep: 6,
+    win: { aim: { atreides: 4, harkonnen: -6 }, pool: { harkonnen: -3 } },
+    lose: { aim: { harkonnen: 2 }, pool: {} },
+    ways: {
+      assault: [
+        opsStep('muster', 'give', 'post', ['colony', 'builder'], 12, { items: [[OPS_BREAD, 16], [OPS_IRON, 16]] }),
+        opsStep('passage', 'go', 'store', ['explorer'], 10, { radius: 48 }),
+        opsStep('yard', 'clear', 'store', ['fighter'], 8, { troops: ['harkonnen_trooper', 'harkonnen_rifleman'], guards: 5 }),
+        opsStep('burn', 'use', 'store', ['builder', 'fighter'], 8, { item: OPS_CHARGE, caches: 3, sneak: false }),
+        opsStep('report', 'go', 'post', ['explorer'], 8, { radius: 16 })
+      ],
+      guile: [
+        opsStep('bribe', 'give', 'post', ['colony'], 8, { items: [[OPS_SOLARI, 24]] }),
+        opsStep('watch', 'go', 'watch', ['explorer'], 12, { radius: 12 }),
+        opsStep('relief', 'clear', 'watch', ['fighter'], 6, { troops: ['harkonnen_trooper'], guards: 2 }),
+        opsStep('burn', 'use', 'store', ['builder', 'explorer'], 12, { item: OPS_CHARGE, caches: 3, sneak: true }),
+        opsStep('report', 'go', 'post', ['explorer'], 8, { radius: 16 })
+      ]
+    }
+  },
+  // the testing stations of the planetologist, to be set working again
+  stations: {
+    era: 1, house: 'fremen', solari: 140, rep: 6,
+    win: { aim: { fremen: 5 }, pool: { fremen: 2 } },
+    lose: { aim: {}, pool: {} },
+    ways: {
+      imperial: [
+        opsStep('first', 'go', 'station_a', ['explorer'], 15, { radius: 40 }),
+        opsStep('parts', 'give', 'station_a', ['builder', 'colony'], 15, { items: [[OPS_IRON, 12], [OPS_COPPER, 12], [OPS_WIRE, 8]] }),
+        opsStep('second', 'go', 'station_b', ['explorer'], 15, { radius: 40 }),
+        opsStep('patrol', 'clear', 'station_b', ['fighter'], 8, { troops: ['harkonnen_trooper', 'harkonnen_rifleman'], guards: 5 }),
+        opsStep('mast', 'build', 'station_b', ['builder'], 5, { block: '_rod', count: 3 }),
+        opsStep('stores', 'give', 'station_b', ['colony'], 8, { items: [[OPS_WATER, 8], [OPS_BREAD, 8]] })
+      ],
+      fremen: [
+        opsStep('sietch', 'go', 'sietch', ['explorer'], 12, { radius: 40 }),
+        opsStep('gift', 'give', 'sietch', ['colony'], 15, { items: [[OPS_WATER, 16]] }),
+        opsStep('first', 'go', 'station_a', ['explorer'], 12, { radius: 40 }),
+        opsStep('parts', 'give', 'station_a', ['builder', 'colony'], 15, { items: [[OPS_IRON, 12], [OPS_COPPER, 12], [OPS_WIRE, 8]] }),
+        opsStep('second', 'go', 'station_b', ['explorer'], 12, { radius: 40 }),
+        opsStep('patrol', 'clear', 'station_b', ['fighter'], 5, { troops: ['harkonnen_trooper'], guards: 3 }),
+        opsStep('mast', 'build', 'station_b', ['builder'], 5, { block: '_rod', count: 3 })
+      ]
+    }
+  },
+  // Hawat and his last men hold a cave during the attack: the wounded have to come out
+  wounded: {
+    era: 1, house: 'atreides', solari: 140, rep: 6,
+    win: { aim: { atreides: 3 }, pool: { atreides: 3 } },
+    lose: { aim: {}, pool: { atreides: -1 } },
+    ways: {
+      force: [
+        opsStep('infirmary', 'build', 'post', ['builder'], 10, { block: '_bed', count: 3 }),
+        opsStep('cave', 'go', 'cave', ['explorer'], 10, { radius: 24 }),
+        opsStep('siege', 'clear', 'cave', ['fighter'], 8, { troops: ['harkonnen_trooper', 'harkonnen_rifleman'], guards: 6 }),
+        opsStep('dress', 'give', 'cave', ['colony'], 10, { items: [[OPS_WOOL, 8], [OPS_WATER, 8]] }),
+        opsStep('carry', 'escort', 'post', ['fighter', 'explorer'], 12, { radius: 16, wounded: 4, ambush: 4 })
+      ],
+      fremen: [
+        opsStep('infirmary', 'build', 'post', ['builder'], 10, { block: '_bed', count: 3 }),
+        opsStep('sietch', 'go', 'sietch', ['explorer'], 12, { radius: 40 }),
+        opsStep('gift', 'give', 'sietch', ['colony'], 15, { items: [[OPS_WATER, 16]] }),
+        opsStep('cave', 'go', 'cave', ['explorer'], 10, { radius: 24 }),
+        opsStep('dress', 'give', 'cave', ['colony'], 6, { items: [[OPS_WOOL, 8]] }),
+        opsStep('carry', 'escort', 'post', ['fighter', 'explorer'], 12, { radius: 16, wounded: 4, ambush: 2, friends: 3 })
+      ]
+    }
+  }
+}
+
+// ---------- size of the group and difficulty ----------
+const OPS_DIFFICULTY = { story: 0.75, standard: 1, harsh: 1.25 }
+// average recent players, goods multiplier, guard multiplier, pay multiplier, deaths allowed
+const OPS_TABLE = [[1, 1, 1, 1, 6], [2, 1.25, 1.4, 1.5, 8], [4, 1.5, 2, 2.5, 12], [8, 2, 2.8, 4, 20]]
+const opsRow = n => OPS_TABLE.filter(r => r[0] <= Math.max(1, n)).slice(-1)[0]
+const opsFactor = diff => OPS_DIFFICULTY[diff] || 1
+const opsGuards = (step, n, diff) => Math.max(1, Math.round(step.guards * opsRow(n)[2] * opsFactor(diff)))
+// money stays the same; goods follow the group, never more than twice the solo list
+const opsItems = (step, n) => step.items.map(i => [i[0], i[0] == OPS_SOLARI ? i[1] : Math.ceil(i[1] * opsRow(n)[1])])
+const opsPay = (id, n) => Math.round(OPS[id].solari * opsRow(n)[3])
+const opsEstimate = (id, way) => OPS[id].ways[way].reduce((sum, s) => sum + s.min, 0)
+
+// ---------- the running operation ----------
+const opsSteps = run => OPS[run.id].ways[run.way]
+const opsNow = run => opsSteps(run)[run.step]
+
+function opsFresh(run) {
+  run.have = {}
+  run.dead = 0
+  run.used = []
+  run.built = []
+  run.spawned = 0
+  run.cur = { sec: 0, players: {} }
+}
+
+function opsStart(id, way, n, diff, num) {
+  if (!OPS[id] || !OPS[id].ways[way]) return null
+  let run = { id: id, way: way, num: num, n: n, diff: diff, step: 0, state: 'run', deaths: 0, lost: 0, log: [], places: {} }
+  opsFresh(run)
+  return run
+}
+
+// Real seconds of the step, in all and per player who was there
+function opsClock(run, sec, names) {
+  if (run.state != 'run' || !names.length) return
+  run.cur.sec += sec
+  names.forEach(name => { run.cur.players[name] = (run.cur.players[name] || 0) + sec })
+}
+
+// Closes the step: 'next' or 'won'
+function opsNext(run, skipped) {
+  let step = opsNow(run), entry = { step: step.id, sec: Math.round(run.cur.sec), min: step.min, players: run.cur.players }
+  if (skipped) entry.skipped = true
+  run.log.push(entry)
+  run.step++
+  opsFresh(run)
+  if (run.step < opsSteps(run).length) return 'next'
+  run.step = opsSteps(run).length - 1
+  run.state = 'won'
+  return 'won'
+}
+
+function opsFail(run) {
+  if (run.state != 'run') return
+  let step = opsNow(run)
+  run.log.push({ step: step.id, sec: Math.round(run.cur.sec), min: step.min, players: run.cur.players, failed: true })
+  run.state = 'lost'
+}
+
+// ----- give -----
+function opsMissing(run) {
+  let step = opsNow(run)
+  if (step.kind != 'give') return []
+  return opsItems(step, run.n).map(i => [i[0], i[1] - (run.have[i[0]] || 0)]).filter(i => i[1] > 0)
+}
+// How many of this item are taken
+function opsGive(run, item, count) {
+  let want = opsMissing(run).filter(i => i[0] == item)[0]
+  if (!want) return 0
+  let take = Math.max(0, Math.min(count, want[1]))
+  if (take) run.have[item] = (run.have[item] || 0) + take
+  return take
+}
+
+// ----- use -----
+function opsUse(run, cache, item, sneaking) {
+  let step = opsNow(run)
+  if (step.kind != 'use' || cache < 0 || cache >= step.caches) return 'no'
+  if (run.used.indexOf(cache) >= 0) return 'done'
+  if (item != step.item) return 'item'
+  if (step.sneak && !sneaking) return 'sneak'
+  run.used.push(cache)
+  return 'ok'
+}
+
+// ----- build -----
+function opsBuild(run, block, spot) {
+  let step = opsNow(run)
+  if (step.kind != 'build' || String(block).slice(-step.block.length) != step.block) return false
+  if (run.built.indexOf(spot) >= 0) return false
+  run.built.push(spot)
+  return true
+}
+function opsUnbuild(run, spot) {
+  let i = run.built.indexOf(spot)
+  if (i >= 0) run.built.splice(i, 1)
+}
+
+// ----- escort -----
+const opsWoundedNeed = step => Math.ceil(step.wounded / 2)
+const opsWoundedAlive = run => Math.max(0, opsNow(run).wounded - run.lost)
+// After deaths on the way: the escort fails when fewer than half of the wounded are left
+const opsEscortLost = run => opsNow(run).kind == 'escort' && opsWoundedAlive(run) < opsWoundedNeed(opsNow(run))
+
+// A player fell during the operation: true when the group has fallen too often
+function opsDeath(run) {
+  run.deaths++
+  return run.deaths >= opsRow(run.n)[4]
+}
+
+// facts: { there: a player is at the place, arrived: wounded at the post, guards: soldiers to beat }
+function opsDone(run, facts) {
+  let step = opsNow(run)
+  if (run.state != 'run') return false
+  if (step.kind == 'go') return !!facts.there
+  if (step.kind == 'give') return opsMissing(run).length == 0
+  if (step.kind == 'clear') return run.spawned > 0 && run.dead >= run.spawned
+  if (step.kind == 'use') return run.used.length >= step.caches
+  if (step.kind == 'build') return run.built.length >= step.count
+  if (step.kind == 'escort') return !!facts.there && facts.arrived >= opsWoundedNeed(step)
+  return false
+}
+
+// Effect on the war of Houses, applied to a war state (dune_war_engine.js)
+function opsConsequence(st, id, won) {
+  let out = OPS[id][won ? 'win' : 'lose']
+  Object.keys(out.aim).forEach(h => { st.aim[h] = Math.max(0, Math.min(100, Math.round((st.aim[h] + out.aim[h]) * 100) / 100)) })
+  Object.keys(out.pool).forEach(h => { st.pool[h] = Math.max(0, st.pool[h] + out.pool[h]) })
+}
