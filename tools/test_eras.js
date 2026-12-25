@@ -5,8 +5,8 @@ const root = path.join(__dirname, '..', 'server', 'kubejs')
 const src = name => fs.readFileSync(path.join(root, 'server_scripts', name), 'utf8')
 const ctx = vm.createContext({ Math, Object, JSON })
 vm.runInContext(['dune_eras_engine.js', 'dune_ops_engine.js', 'dune_story_c1.js'].map(src).join('\n') +
-  '\n;Object.assign(this, { ERAS, CHAPTERS, LEGACIES, OPS, ERA_VOTE_SEC, erasNew, erasState, eraOf, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway, eraLegacies, opsEstimate })', ctx)
-const { ERAS, CHAPTERS, LEGACIES, OPS, ERA_VOTE_SEC, erasNew, erasState, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway } = ctx
+  '\n;Object.assign(this, { ERAS, CHAPTERS, LEGACIES, OPS, ERA_VOTE_SEC, erasNew, erasState, eraOf, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway, eraLegacies, opsEstimate, eraOwed, eraKeep })', ctx)
+const { ERAS, CHAPTERS, LEGACIES, OPS, ERA_VOTE_SEC, erasNew, erasState, eraGate, eraFacts, eraProgress, eraReady, eraBegin, eraOpen, eraVote, eraDue, eraClose, eraQuestions, eraLast, eraWar, eraMissed, eraHalfway, eraOwed, eraKeep } = ctx
 
 let count = 0
 const test = (name, fn) => { fn(); count++ }
@@ -206,6 +206,55 @@ test('the reset of a new cycle names nothing of a base or a colony', () => {
   const code = src('dune_eras.js'), reset = code.slice(code.indexOf('function eraReset('), code.indexOf('// end of the reset'))
   assert.ok(reset.length > 100)
   assert.ok(!/colony|base|minecolonies|setblock|fill |dune_oaths|House\b.*=|addStage|removeStage/i.test(reset))
+})
+
+test('banners: one per age even after a long chronicle, and nothing blocked after a forget', () => {
+  same(erasState('{"past":[{"era":1},{"era":2}]}').pages, 2)
+  const st = erasNew()
+  for (let i = 0; i < 30; i++) {
+    st.vote = { questions: [{ id: 'go', options: ['no', 'cycle'] }], votes: { a: { go: 'cycle' } }, sec: 0 }
+    same(eraClose(st, {}, ['a'], {}), 'cycle')
+  }
+  same([st.pages, st.past.length], [30, 24])
+  same([eraOwed(st, 30).length, eraOwed(st, 29).length, eraOwed(st, 0).length], [0, 1, 24])
+  same(eraOwed(erasNew(), 5).length, 0)
+})
+
+test('the chronicle keeps facts, never a plan nor a factory order, and reads without the war', () => {
+  const lines = [[1, 'plan.factory', 'corrino', '', ''], [1, 'begins.factory', 'corrino', '', ''], [2, 'end.truce', 'atreides', 'fremen', '']]
+  same(eraKeep(lines), [lines[2]])
+  const code = src('dune_leaders.js'), at = code.indexOf('function leadFact(')
+  const box = vm.createContext({ TR: k => k, warHouse: h => h, leadThing: x => x })
+  vm.runInContext(code.slice(at, code.indexOf('\n}', at) + 2), box)
+  lines.forEach(n => assert.ok(box.leadFact(null, n)))
+})
+
+test('every place of the chapter exists for both ways, and every soldier is a known troop', () => {
+  const code = src('dune_ops.js'), at = code.indexOf('function opsPlaces(')
+  const spot = () => ({ x: 9, z: 9 })
+  const box = vm.createContext({ Math, Array, OPS_ARRAKIS: 'a', OPS_GIEDI: 'g', DV_PLANETS: { giedi: { x: 0, z: 0 } }, opsFind: () => null, opsAround: spot, opsSteps: run => OPS[run.id].ways[run.way] })
+  vm.runInContext(code.slice(at, code.indexOf('\n}', at) + 2), box)
+  const troops = fs.readdirSync(path.join(__dirname, '..', 'mods-src', 'dune-creatures'), { recursive: true }).filter(f => /Troop\.java$/.test(f))[0]
+  const java = fs.readFileSync(path.join(__dirname, '..', 'mods-src', 'dune-creatures', troops), 'utf8')
+  Object.keys(OPS).forEach(id => Object.keys(OPS[id].ways).forEach(way => {
+    const places = box.opsPlaces(null, { x: 0, y: 0, z: 0 }, { id, way })
+    OPS[id].ways[way].forEach(s => {
+      assert.ok(places[s.place], id + ' ' + way + ' has no place ' + s.place)
+      ;(s.troops || []).forEach(k => assert.ok(java.indexOf('"' + k + '"') >= 0, 'no troop ' + k))
+    })
+  }))
+})
+
+test('a council never closes during a fight, by the operator either', () => {
+  const code = src('dune_eras.js')
+  assert.ok(/function eraSettle\(s\) \{\n  if \(eraBusy\(s\)\)/.test(code.replace(/\r/g, '')))
+  const at = code.indexOf('function eraBusy('), box = vm.createContext({ Object, opsLive: () => false, opsLoad: () => ({}), warGet: () => ({}), frontMem: { muster: null },
+    enfRun: null, actSieges: {}, actFlights: {}, actCargos: {}, actAgonies: {}, duels: {} })
+  vm.runInContext(code.slice(at, code.indexOf('\n}', at) + 2), box)
+  assert.ok(!box.eraBusy({}))
+  ;['actSieges', 'actFlights', 'actCargos', 'actAgonies', 'duels'].forEach(k => { box[k].x = 1; assert.ok(box.eraBusy({}), k); delete box[k].x })
+  box.enfRun = {}
+  assert.ok(box.eraBusy({}))
 })
 
 console.log('eras: ' + count + ' tests passed')

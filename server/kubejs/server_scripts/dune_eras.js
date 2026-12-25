@@ -3,7 +3,7 @@
 // docs/LIVING_STORY.md, section 6. Saved in persistentData 'dune_eras' of the server; a world without it starts
 // at the first era and keeps what was already done. Nothing here touches a base or a colony.
 
-const eraMem = { last: 0, told: {} }
+const eraMem = { last: 0, told: {}, waits: false }
 
 const eraLoad = s => erasState(String(s.persistentData.getString('dune_eras') || ''))
 const eraSave = (s, st) => s.persistentData.putString('dune_eras', JSON.stringify(st))
@@ -96,6 +96,7 @@ function eraCouncil(s, p) {
   if (!eraOpen(st, eraNow(s, st))) { eraCard(s, p); return }
   eraSave(s, st)
   eraMem.told = {}
+  eraMem.waits = false
   s.tell(TR('era.vote.called', String(p.username)).color('gold'))
   joueurs(s).forEach(q => { eraMem.told[String(q.username)] = true; eraCard(s, q) })
 }
@@ -107,14 +108,17 @@ function eraChoose(s, p, question, choice) {
   if (eraAnswered(st.vote, String(p.uuid))) p.tell(TR('era.vote.complete').color('green'))
   else eraCard(s, p)
 }
-// a mission or a front battle under way: the council ends after it
+// a fight or a mission under way: the council ends after it, a new cycle never cuts it short
 function eraBusy(s) {
-  const front = warGet(s).front
-  return opsLive(opsLoad(s)) || (!!front && front.state == 'battle')
+  const front = warGet(s).front, some = map => Object.keys(map).length > 0
+  if (opsLive(opsLoad(s)) || frontMem.muster || (!!front && front.state == 'battle')) return true
+  if (enfRun) return true // dune_enfeil.js
+  return some(actSieges) || some(actFlights) || some(actCargos) || some(actAgonies) || some(duels) // dune_acts.js, dune_duel.js
 }
 function eraSettle(s) {
+  if (eraBusy(s)) { s.tell(TR('era.vote.busy').color('gray')); return }
   const st = eraLoad(s), war = warGet(s), players = joueurs(s)
-  const lines = war.lead ? war.lead.chronicle.slice(-ERA_LINES) : []
+  const lines = war.lead ? eraKeep(war.lead.chronicle) : []
   const out = eraClose(st, eraNow(s, st), players.map(p => String(p.uuid)),
     { day: war.day, ruler: war.ruler, names: players.map(p => String(p.username)), lines: lines })
   if (out == 'none') return
@@ -146,9 +150,11 @@ function eraSettle(s) {
 // ---------- a new cycle: the war, the leaders, the operations and the stories start again ----------
 function eraReset(s) {
   const old = warGet(s), d = s.persistentData
+  if (frontLive(old)) frontSettle(s, old, 'late') // what was given to an open front is paid
   frontSweep(s) // dune_front.js: its soldiers leave
   const war = warNew()
   if (old.leadOff) war.leadOff = old.leadOff
+  if (old.frontCount) war.frontCount = old.frontCount // an operation keeps its own number
   war.seed = warNewSeed()
   war.ruler = WAR_KEYS[Math.floor(Math.random() * WAR_KEYS.length)]
   warOrders(war)
@@ -159,6 +165,9 @@ function eraReset(s) {
   opsSave(s, ops)
   WAR_KEYS.forEach(h => { d.putInt('dune_war_won_' + h, 0); d.putBoolean('dune_atomic_' + h, false) })
   d.putString('dune_jihad', '')
+  // these two remember a day of the war, which starts again at 0
+  d.putString('dune_front_seen', '')
+  d.putString('dune_choam', '')
 }
 // What each player loses of it, at once or at the next visit
 function eraPlayerReset(p, missed) {
@@ -185,15 +194,18 @@ function eraPlayer(s, st, p) {
   if (d.getInt('era_cycle') != st.cycle) d.putInt('era_cycle', st.cycle)
   // a banner for each age lived, at the next visit for those who were away
   const seen = d.getInt('era_banners')
-  if (seen < st.past.length) {
-    st.past.slice(seen).forEach(page => {
+  if (seen != st.pages) {
+    d.putInt('era_banners', st.pages)
+    eraOwed(st, seen).forEach(page => {
       let era = ERAS.filter(e => e.n == page.era)[0]
       s.runCommandSilent(`give ${name} ${era.banner},custom_name='${TJ('era.name.' + era.id, 'gold')}']`)
     })
-    d.putInt('era_banners', st.past.length)
   }
   // an ending lived before the eras existed counts for the first one
-  if (st.era == 1 && st.cycle == 1 && !st.tally.last_act && getFaction(p) && storyWon(p, 'last')) eraDeed(s, 'last_act')
+  if (st.era == 1 && st.cycle == 1 && !st.tally.last_act && getFaction(p) && storyWon(p, 'last')) {
+    eraDeed(s, 'last_act')
+    st.tally.last_act = 1 // once, not once per player
+  }
   if (st.vote && !eraMem.told[name]) {
     eraMem.told[name] = true
     eraCard(s, p)
@@ -220,8 +232,16 @@ function eraSecond(s) {
   players.forEach(p => eraPlayer(s, st, p))
   st = eraLoad(s)
   eraVoices(s, st)
-  if (!st.vote || eraBusy(s)) return
-  const due = eraDue(st, players.map(p => String(p.uuid)), dt)
+  if (!st.vote) return
+  const here = players.map(p => String(p.uuid))
+  if (eraBusy(s)) {
+    if (!eraMem.waits && here.filter(id => !eraAnswered(st.vote, id)).length == 0) {
+      eraMem.waits = true
+      s.tell(TR('era.vote.busy').color('gray'))
+    }
+    return
+  }
+  const due = eraDue(st, here, dt)
   eraSave(s, st)
   if (due) eraSettle(s)
 }

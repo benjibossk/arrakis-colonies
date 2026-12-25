@@ -48,7 +48,7 @@ function warDawn(s) {
 }
 function warCrown(s, st, h) {
   jihadStart(s, st.day, h) // dune_jihad.js
-  s.persistentData.putInt('dune_war_won_' + h, st.day)
+  s.persistentData.putInt('dune_war_won_' + h, Math.max(1, st.day)) // 0 means not won
   s.runCommandSilent(`title @a title ${TJ('house.' + h, WAR_TONES[h])}`)
   s.runCommandSilent(`title @a subtitle ${TJ('war.crown.sub', 'white')}`)
   s.tell(TR('war.crown.' + h).color(WAR_TONES[h]))

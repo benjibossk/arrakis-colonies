@@ -56,7 +56,7 @@ Object.assign(OPS, {
       storm: [
         opsStep('kit', 'give', 'post', ['colony', 'builder'], 20, { items: [[OPS_BREAD, 16], [OPS_WOOL, 8], [OPS_IRON, 12]] }),
         opsStep('station', 'go', 'station_b', ['explorer'], 20, { radius: 40 }),
-        opsStep('officer', 'clear', 'station_b', ['fighter'], 20, { troops: ['harkonnen_officer', 'harkonnen_trooper', 'harkonnen_rifleman'], guards: 7 }),
+        opsStep('officer', 'clear', 'station_b', ['fighter'], 20, { troops: ['harkonnen_overseer', 'harkonnen_trooper', 'harkonnen_rifleman'], guards: 7 }),
         opsStep('mast', 'build', 'station_b', ['builder'], 10, { block: '_rod', count: 3 }),
         opsStep('home', 'go', 'post', ['explorer'], 15, { radius: 16 })
       ],
@@ -64,7 +64,7 @@ Object.assign(OPS, {
         opsStep('sietch', 'go', 'sietch', ['explorer'], 15, { radius: 40 }),
         opsStep('gift', 'give', 'sietch', ['colony', 'builder'], 20, { items: [[OPS_WATER, 16]] }),
         opsStep('station', 'go', 'station_b', ['explorer'], 20, { radius: 40 }),
-        opsStep('officer', 'clear', 'station_b', ['fighter'], 15, { troops: ['harkonnen_officer', 'harkonnen_trooper'], guards: 4 }),
+        opsStep('officer', 'clear', 'station_b', ['fighter'], 15, { troops: ['harkonnen_overseer', 'harkonnen_trooper'], guards: 4 }),
         opsStep('home', 'go', 'post', ['explorer'], 15, { radius: 16 })
       ]
     }

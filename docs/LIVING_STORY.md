@@ -458,7 +458,9 @@ After any era the group may also choose **a new cycle**: back to era 1 with othe
 - The fragment legacy waits for plan fragments (batch 5) and is not offered yet.
 - Era 2 is a frame only: its milestones use existing deeds and it has no operation of its own.
 - A new cycle resets the victories of the war, so Enfeil stays closed until the Fremen win again.
-- Chapter C1 is three operations in a fixed order (the house, the harvester, the officer). Its length comes from the step estimates and is not measured.
+- Chapter C1 is three operations in a fixed order (the house, the harvester, the officer). Its length comes from the step estimates and is not measured. It is set before the fall of Arrakeen, while the personal story starts just after it.
+- A council waits for any fight: mission, front (muster too), Enfeil, last act, duel. An operator cannot close it earlier.
+- A new cycle pays what was given to an open front, keeps its numbering, and forgets the days of the old war (front, CHOAM law).
 
 ## 7. One long loop per profile
 

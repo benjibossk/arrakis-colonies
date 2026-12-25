@@ -57,7 +57,8 @@ function opsPlaces(s, p, run) {
   }
   if (wants.indexOf('cave') >= 0) places.cave = opsAround(s, OPS_ARRAKIS, post.x, post.z, 300, 420, true)
   if (wants.indexOf('sietch') >= 0) places.sietch = opsFind(s, 'sietch', post.x, post.z) || opsAround(s, OPS_ARRAKIS, post.x, post.z, 500, 700, true)
-  if (wants.indexOf('station_a') >= 0) {
+  // an operation may use the second station only (c1_officer)
+  if (wants.indexOf('station_a') >= 0 || wants.indexOf('station_b') >= 0) {
     let a = opsFind(s, 'ecological_station', post.x, post.z) || opsAround(s, OPS_ARRAKIS, post.x, post.z, 600, 800, false)
     let b = null
     Array.from([[1500, 0], [0, 1500], [-1500, 0], [0, -1500]]).forEach(o => {

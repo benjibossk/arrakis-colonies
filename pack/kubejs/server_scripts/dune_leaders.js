@@ -32,7 +32,8 @@ function leadFact(st, n) {
   const house = k => warHouse(k)
   if (what == 'plan.offensive') return TR('lead.plan.offensive', house(h), TR('war.land.' + extra), house(target))
   if (what == 'plan.factory' || what == 'begins.factory') {
-    let e = st.lead.plans.concat(st.lead.effects).filter(x => x.kind == 'factory' && x.h == h)[0]
+    // no st: a line read again in the chronicle of the ages
+    let e = !st || !st.lead ? null : st.lead.plans.concat(st.lead.effects).filter(x => x.kind == 'factory' && x.h == h)[0]
     return e ? TR('lead.' + what, house(h), e.need, leadThing(e.item), Math.floor(e.need * e.unit)) : TR('lead.plan.over', house(h))
   }
   if (what == 'plan.truce' || what == 'begins.truce') return extra ? TR('lead.' + what, house(target), house(extra)) : TR('lead.' + what, house(h), house(target))

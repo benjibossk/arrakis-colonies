@@ -54,12 +54,18 @@ const LEGACIES = {
 
 // ---------- the saved state ----------
 function erasNew() {
-  return { era: 1, cycle: 1, completed: 0, base: {}, tally: {}, past: [], legacy: [], vote: null }
+  return { era: 1, cycle: 1, completed: 0, base: {}, tally: {}, past: [], pages: 0, legacy: [], vote: null }
 }
 // an older or missing save is completed, never refused
 function erasState(raw) {
-  return Object.assign(erasNew(), raw ? JSON.parse(raw) : {})
+  const st = Object.assign(erasNew(), raw ? JSON.parse(raw) : {})
+  st.pages = Math.max(st.pages, st.past.length)
+  return st
 }
+// pages: ages closed since the start, `past` only keeps the last ones. seen: banners a player already has.
+const eraOwed = (st, seen) => seen >= st.pages ? [] : st.past.slice(-Math.min(st.past.length, st.pages - seen))
+// Lines of the leaders worth a page: what happened, not a plan that is only true on its day
+const eraKeep = lines => lines.filter(n => String(n[1]).indexOf('plan.') != 0 && n[1] != 'begins.factory').slice(-ERA_LINES)
 const eraOf = st => ERAS.filter(e => e.n == st.era)[0] || ERAS[ERAS.length - 1]
 const eraNext = st => ERAS.filter(e => e.n == st.era + 1)[0] || null
 const eraHas = (st, legacy) => st.legacy.indexOf(legacy) >= 0
@@ -175,6 +181,7 @@ function eraClose(st, facts, present, more) {
     if (!eraHas(st, legacy)) st.legacy.push(legacy)
   }
   st.past.push(Object.assign({ cycle: st.cycle, era: st.era, hinges: hinges, legacy: legacy }, more || {}))
+  st.pages++
   if (st.past.length > ERA_HISTORY) st.past.shift()
   st.completed = Math.max(st.completed, st.era)
   if (go == 'cycle') {
