@@ -18,7 +18,7 @@ function newWorld(find) {
 function mob(w, dim, type, x, y, z, tags) {
   const m = { uuid: 'm' + w.now + (w.born = (w.born || 0) + 1), type, x, y, z, dim, alive: true, order: 'hold', target: null, driver: null, nbt: null, ejectPassengers: () => { m.driver = null }, getControllingPassenger: () => m.driver,
     getPassengers: () => ({ isEmpty: () => !m.driver }), teleportTo: (a, b, c) => { m.x = a; m.y = b; m.z = c },
-    getTags: () => ({ contains: t => tags.indexOf(t) >= 0 }), isAlive: () => m.alive, discard: () => { m.alive = false; w.mobs.splice(w.mobs.indexOf(m), 1) },
+    isPlayer: () => false, getTags: () => ({ contains: t => tags.indexOf(t) >= 0 }), isAlive: () => m.alive, discard: () => { m.alive = false; w.mobs.splice(w.mobs.indexOf(m), 1) },
     frontOrderName: () => m.order, frontOrder: (o, a, b, c) => { m.order = o; m.goal = [a, c]; m.orders = (m.orders || 0) + 1; if (o == 'attack') { m.x = a; m.z = c } },
     hasLineOfSight: () => true, getTarget: () => m.target, setTarget: t => { m.target = t }, addTag: t => { if (tags.indexOf(t) < 0) tags.push(t) }, potionEffects: { add: e => { m.effects = (m.effects || []).concat([e]) } }, distanceToEntity: p => p.dim == m.dim ? Math.hypot(p.x - m.x, p.z - m.z) : 1e9, tags }
   w.mobs.push(m)
@@ -26,8 +26,8 @@ function mob(w, dim, type, x, y, z, tags) {
 }
 function player(w, name) {
   const p = { username: name, uuid: 'u-' + name, dim: 'dune:arrakis', x: 0, y: 65, z: 0, alive: true, sneak: false, yaw: 0, hand: 'minecraft:air', bag: {}, told: [],
-    isAlive: () => p.alive, isCreative: () => false, isSpectator: () => p.ghost === true, isCrouching: () => p.sneak, isPassenger: () => false, hasLineOfSight: () => true, stopRiding() {}, getHealth: () => 20, teleportTo: (a, b, c) => { p.x = a; p.y = b; p.z = c }, getLookAngle: () => ({ x: () => (p.look || [1, 0])[0], y: () => (p.look || [])[2] || 0, z: () => (p.look || [1, 0])[1] }), isPlayer: () => true, onGround: () => false /* no recall of a lost friend here: test_follow.js plays it */, tell: m => p.told.push(m), setStatusMessage: () => {},
-    get level() { return { dimension: p.dim } }, get mainHandItem() { return { id: p.hand } } }
+    isAlive: () => p.alive, isCreative: () => false, isSpectator: () => p.ghost === true, isCrouching: () => p.sneak, isPassenger: () => false, hasLineOfSight: () => true, stopRiding() {}, getHealth: () => 20, teleportTo: (a, b, c) => { p.x = a; p.y = b; p.z = c }, getLookAngle: () => ({ x: () => (p.look || [1, 0])[0], y: () => (p.look || [])[2] || 0, z: () => (p.look || [1, 0])[1] }), isPlayer: () => true, potionEffects: { add() {} }, onGround: () => false /* no recall of a lost friend here: test_follow.js plays it */, tell: m => p.told.push(m), setStatusMessage: () => {},
+    get level() { return w.level ? w.level(p.dim) : { dimension: p.dim } }, get mainHandItem() { return { id: p.hand } } }
   w.players.push(p)
   return p
 }
@@ -43,9 +43,9 @@ function boot(w) {
   const hook = name => (a, b) => { (on[name] = on[name] || []).push(b ? { type: a, fn: b } : { fn: a }) }
   const level = dim => ({
     dimension: dim, isLoaded: pos => !w.unloaded && !(w.edge !== undefined && pos && pos.x > w.edge), getHeight: (_, x, z) => w.slope ? w.slope(x, z) : 65,
-    getBlock: (x, y, z) => ({ x, y, z, forced: w.edge !== undefined && x > w.edge ? w.forced = (w.forced || 0) + 1 : 0, id: w.blocks[w.key(dim, x, y, z)] || (y < 65 ? (w.water ? 'minecraft:water' : 'dune:sand') : 'minecraft:air'), level: { dimension: dim },
+    getBlock: (x, y, z) => ({ x, y, z, forced: w.edge !== undefined && x > w.edge ? w.forced = (w.forced || 0) + 1 : 0, id: w.blocks[w.key(dim, x, y, z)] || (y < (w.slope ? w.slope(x, z) : 65) ? (w.water ? 'minecraft:water' : 'dune:sand') : 'minecraft:air'), level: { dimension: dim },
       entity: w.engines && w.engines[w.key(dim, x, y, z)] || (w.full && w.full[w.key(dim, x, y, z)] ? {} : null), getInventory: () => ({ getSlots: () => 1, getStackInSlot: () => ({ isEmpty: () => false }) }),
-      blockState: { canBeReplaced: () => y >= 65 && (w.blocks[w.key(dim, x, y, z)] || 'minecraft:air') == 'minecraft:air' } }),
+      blockState: { canBeReplaced: () => y >= (w.slope ? w.slope(x, z) : 65) && (w.blocks[w.key(dim, x, y, z)] || 'minecraft:air') == 'minecraft:air', blocksMotion: () => !!w.blocks[w.key(dim, x, y, z)] || y < (w.slope ? w.slope(x, z) : 65) } }),
     // the machines of Create, as their chunk knows them
     getChunkSource: () => ({ getChunkNow: (cx, cz) => ({ getBlockEntities: () => ({ forEach: fn => Object.keys(w.engines || {}).forEach(k => {
       const [d, x, y, z] = k.split('|').map((v, i) => i ? +v : v)
@@ -54,6 +54,7 @@ function boot(w) {
     getEntities: () => w.mobs.filter(m => m.dim == dim), getUncachedNoiseBiome: (x, y, z) => ({ getRegisteredName: () => w.biome ? w.biome(x * 4, z * 4) : 'dune:rock' }),
     findNearestMapStructure: (tag, at) => { w.asked[tag] = dim; const apart = 700 + 600 * Object.keys(w.asked).indexOf(tag); return w.find ? { getX: () => at.x + apart, getZ: () => at.z + 700 } : null }
   })
+  w.level = level
   const run = cmd => {
     w.cmds++
     if (/summon minecraft:item /.test(cmd)) w.items = (w.items || 0) + 1
@@ -84,8 +85,8 @@ function boot(w) {
     BlockEvents: { rightClicked: hook('click'), placed: hook('placed'), broken: hook('broken') }, EntityEvents: { death: hook('death'), beforeHurt: hook('hurt') }, PlayerEvents: { loggedIn: hook('login') },
     ItemEvents: { entityInteracted: hook('talk') }, ServerEvents: { tick: hook('tick'), commandRegistry() {} } }
   vm.createContext(box)
-  vm.runInContext(planets + '\n' + ['dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js', 'dune_ops_acts.js', 'dune_ops_acts4.js', 'dune_ops_acts5.js', 'dune_ops_acts6.js']).map(src).join('\n') +
-    '\nthis.X = { M9_WINDS, M9_LEGS, M9_TRIES, M9_ROAD, M9_GONE, M9_QUICK, M9_COVER, M9_NEAR, M9_CALL, M9_HIDE, M9_MARK, m9Course, m9North, m9Reads, m9Mark, m9MarkCmd, m9Chase, m9Links, m9Post, m9Running, m9Rope, m9Ambush, m9Along, m9Road, m9Marching, m9Signal, m9Column, m9Group, m9Trio, m9Men, m9Outs, m9Rings, m9Standing, m9Covered, m9Fell, m9Alive, OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work, m7TermsCmd, m7Terms, m7Offer, m7Set, m7Slip, m7Wanted, m7Bury, m7Rod, M7_OFFERS, M7_CLAUSES, opsSteps, m7Refuses, m7Share, m7Hand, m7Relay, m7Light, m7Dark, m7Tail, m7Watch, m7Power, m7Turning, m7Done, m8SendCmd, m8SpoilCmd, m8ThumpCmd, m8Side, m8Faces, m8Knows, m8Coming, m8Loud, m8Need, m8Stare, m8Sentries, m8Walking, m8Reach, m8Drum, m8Cross, m8Posts, m8Spy, m8Bout, m8Accept, m8Fencing, m8Strike, m8Thump, m8OnWay, m8Stand, m8Fighting, m8Waiting, m8Waves, M8_SPOILS, M8_KNOWN }', box)
+  vm.runInContext(planets + '\n' + ['dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js', 'dune_ops_acts.js', 'dune_ops_acts4.js', 'dune_ops_acts5.js', 'dune_ops_acts6.js', 'dune_ops_acts7.js']).map(src).join('\n') +
+    '\nthis.X = { M10_LINES, M10_MEN, M10_BREATH, M10_EXPOSED, M10_DOME, M10_QUICK, M10_WORK, M10_LULL, M10_WARN, M10_GUST, M10_WRONG, M10_STAKES, M10_SPOTS, M10_CELL, m10State, m10Point, m10LineAt, m10Post, m10Press, m10Order, m10Pressing, m10Pinned, m10Fell, m10Dome, m10Need, m10Inside, m10Shields, m10Refused, m10Doming, m10Gale, m10Blowing, m10Caught, m10Working, m10Shelter, m10Misses, m10Ready, m10Upwind, m10Cells, m10Map, m10Side, m10Survey, m10Stake, m10Fits, m10SendCmd, m10StakeCmd, M9_WINDS, M9_LEGS, M9_TRIES, M9_ROAD, M9_GONE, M9_QUICK, M9_COVER, M9_NEAR, M9_CALL, M9_HIDE, M9_MARK, m9Course, m9North, m9Reads, m9Mark, m9MarkCmd, m9Chase, m9Links, m9Post, m9Running, m9Rope, m9Ambush, m9Along, m9Road, m9Marching, m9Signal, m9Column, m9Group, m9Trio, m9Men, m9Outs, m9Rings, m9Standing, m9Covered, m9Fell, m9Alive, OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work, m7TermsCmd, m7Terms, m7Offer, m7Set, m7Slip, m7Wanted, m7Bury, m7Rod, M7_OFFERS, M7_CLAUSES, opsSteps, m7Refuses, m7Share, m7Hand, m7Relay, m7Light, m7Dark, m7Tail, m7Watch, m7Power, m7Turning, m7Done, m8SendCmd, m8SpoilCmd, m8ThumpCmd, m8Side, m8Faces, m8Knows, m8Coming, m8Loud, m8Need, m8Stare, m8Sentries, m8Walking, m8Reach, m8Drum, m8Cross, m8Posts, m8Spy, m8Bout, m8Accept, m8Fencing, m8Strike, m8Thump, m8OnWay, m8Stand, m8Fighting, m8Waiting, m8Waves, M8_SPOILS, M8_KNOWN }', box)
   const g = { w, s, X: box.X, on }
   g.flush = () => { while (late.length) late.shift()() }
   g.second = n => { for (let i = 0; i < (n || 1); i++) { w.now += 1000; on.tick.forEach(h => h.fn({ server: s })); g.flush() } }
@@ -162,6 +163,28 @@ function lie(g, p, at) {
 }
 const trioOf = (w, i) => w.mobs.find(m => m.tags.indexOf('dop_trio' + i) >= 0)
 
+// on the ground of the map, wherever its hills are
+const foot = (g, p, x, z) => { p.x = x; p.z = z; p.y = g.w.slope ? g.w.slope(Math.floor(x), Math.floor(z)) : 65 }
+// low behind one block, on the side the wind comes from; the block goes with the gust
+function shelter(g, p, spot) {
+  const st = g.run().m10, c = g.X.m10Upwind(st.wind, 1), key = g.w.key(p.dim, spot[0] + c[0], p.y, spot[1] + c[1]), stood = g.w.blocks[key]
+  p.sneak = true
+  g.w.blocks[key] = 'minecraft:stone'
+  for (let i = 0; i < 20 && g.run() && g.run().m10 && g.run().m10.phase == 'warn'; i++) g.second()
+  if (stood) g.w.blocks[key] = stood
+  else delete g.w.blocks[key]
+  p.sneak = false
+}
+// a cell of the map where the stake asked for can stand
+function ground(g, at) {
+  const { X, w } = g, st = g.run().m10, want = st.wants[st.got.length], map = X.m10Map(at, (x, z) => w.slope ? w.slope(x, z) : 65)
+  for (let i = 0; i < map.length; i++) for (let j = 0; j < map.length; j++) {
+    const dx = (i - X.m10Cells) * X.M10_CELL, dz = (j - X.m10Cells) * X.M10_CELL
+    if (X.m10Side(dx, dz) == want[1] && X.m10Fits(map, st, want[0], i, j)) return [at.x + dx, at.z + dz]
+  }
+  assert.fail('a stake nobody can plant: ' + want)
+}
+
 // What the players do during one step. until: stops there, the step begun but not over.
 function play(g, p, run, until) {
   const { X, w } = g, step = X.opsNow(run), at = run.places[step.place]
@@ -169,6 +192,7 @@ function play(g, p, run, until) {
   const foes = () => w.mobs.filter(m => m.tags.indexOf('dop_foe') >= 0)
   const fight = () => foes().forEach(m => g.kill(m))
   let guard = 0
+  p.y = 65 // the step before may have left them on a hill
   if (step.kind == 'go' && until) { goTo(p, { dim: at.dim, x: at.x + 900, z: at.z }); g.second(2); return }
   if (step.from && step.kind != 'escort') goTo(p, run.places[step.from])
   else if (step.kind != 'escort') goTo(p, at)
@@ -435,6 +459,57 @@ function play(g, p, run, until) {
       }
       if (same()) g.second()
     }
+  } else if (step.kind == 'press') {
+    // one squad covers, the other goes round, and they change places when the first is out of breath
+    const line = () => w.mobs.filter(m => m.tags.indexOf('dop_line') >= 0)
+    g.second(2)
+    assert(line().length > 0, run.id + ' ' + step.id + ': no line')
+    let gunner = 0
+    while (same() && guard++ < 400) {
+      const st = g.run().m10
+      if (st.squads[gunner].job != 'cover') {
+        if (st.squads[gunner].breath < 10) gunner = 1 - gunner
+        g.X.m10SendCmd(g.s, p, 1 - gunner, 'rest')
+        g.X.m10SendCmd(g.s, p, gunner, 'cover')
+      }
+      ;['dop_sq0', 'dop_sq1'].forEach(tag => walk(w, tag, 5))
+      g.second()
+      if (until && guard > 6) return
+      const m = line()[0]
+      if (guard % 3 == 0 && m && same()) { g.kill(m); g.flush() }
+    }
+  } else if (step.kind == 'dome') {
+    if (!run.m10 || run.m10.step != run.step) g.second(2)
+    const spot = g.run().m10.spot
+    foot(g, p, spot[0] + 12.5, spot[2] + 0.5)
+    g.second()
+    // crouched, two blocks a second
+    while (p.x > spot[0] + 1.5) { foot(g, p, p.x - 2, p.z); g.second(); assert.strictEqual(p.told.filter(t => t.key == 'm10.dome.fast').length, 0, 'a slow step is refused') }
+    if (until) return
+    while (same() && guard++ < 120) {
+      g.second()
+      if (same() && !g.run().m10.up) w.mobs.filter(m => m.tags.indexOf('dop_dome') >= 0).forEach(m => { if (same()) g.kill(m) })
+    }
+  } else if (step.kind == 'gale') {
+    g.second(2)
+    while (same() && guard++ < 400) {
+      const st = g.run().m10, spot = st.spots[st.work.findIndex(n => n < X.M10_WORK)]
+      foot(g, p, spot[0] + 0.5, spot[1] + 0.5)
+      if (st.phase == 'warn') shelter(g, p, spot)
+      else g.second()
+      if (same()) fight()
+      if (until && guard > 25) return
+    }
+  } else if (step.kind == 'survey') {
+    g.second(2)
+    while (same() && guard++ < 12) {
+      const c = ground(g, at)
+      foot(g, p, c[0], c[1])
+      g.X.m10StakeCmd(g.s, p)
+      if (until) return
+      if (same()) g.second()
+      if (same()) fight()
+    }
   } else {
     g.second(2)
     if (until) return
@@ -551,7 +626,7 @@ assert.deepStrictEqual(missing, {}, 'texts')
 
 // losing: a held place left empty, a limit passed, angry men killed
 ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
-  if (['hold', 'calm', 'guard', 'judge', 'tail', 'lure', 'terms', 'posts', 'spy', 'cross', 'bout', 'course', 'chase', 'ambush'].indexOf(step.kind) < 0 && !step.limit) return
+  if (['hold', 'calm', 'guard', 'judge', 'tail', 'lure', 'terms', 'posts', 'spy', 'cross', 'bout', 'course', 'chase', 'ambush', 'press', 'gale', 'survey'].indexOf(step.kind) < 0 && !step.limit) return
   const [g, p] = begin(id, way, false)
   for (let i = 0; i < n; i++) play(g, p, g.run())
   if (step.kind == 'calm') {
@@ -623,6 +698,19 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     lie(g, p, g.run().places[step.place])
     for (let i = 0; i < 300 && g.run(); i++) g.second()
     p.sneak = false
+  } else if (step.kind == 'press') {
+    goTo(p, g.run().places[step.place])
+    g.second(2)
+    // both squads round the line, and nobody to keep the heads down
+    for (let i = 0; i < 60 && g.run(); i++) { [0, 1].forEach(k => { if (g.run() && g.run().m10.squads[k].job != 'flank') g.X.m10SendCmd(g.s, p, k, 'flank') }); g.second() }
+  } else if (step.kind == 'gale') {
+    goTo(p, g.run().places[step.place])
+    // standing in the open, whatever the wind
+    for (let i = 0; i < 400 && g.run(); i++) g.second()
+  } else if (step.kind == 'survey') {
+    goTo(p, g.run().places[step.place])
+    g.second(2)
+    for (let i = 1; i <= X.M10_WRONG; i++) { assert(g.run() && g.run().step == n, 'a wrong stake too many'); g.X.m10StakeCmd(g.s, p) }
   } else if (step.kind == 'judge') {
     goTo(p, g.run().places[step.place])
     g.second(2)
@@ -1005,10 +1093,10 @@ assert(/!ent\.tags\.contains\('dop_foe'\)\) killReps/.test(src('dune_factions.js
   const start = (q, slope) => { const [g, p] = begin(q.id, q.way, false); for (let i = 0; i < q.n; i++) { if (slope && g.X.opsNow(g.run()).kind != 'relay') g.w.slope = hills; play(g, p, g.run()) } if (slope) g.w.slope = hills; return [g, p] }
   const squad = (g, i) => g.w.mobs.filter(m => m.tags.indexOf('dop_m8g' + i) >= 0)
   // everything stands on the ground of a hill, and the step is won there as on the flat
-  ;['posts', 'spy', 'cross', 'bout', 'course', 'chase', 'ambush', 'trio'].forEach(kind => list(kind).forEach(q => {
+  ;['posts', 'spy', 'cross', 'bout', 'course', 'chase', 'ambush', 'trio', 'press', 'dome', 'gale', 'survey'].forEach(kind => list(kind).forEach(q => {
     const [g, p] = start(q, true)
     play(g, p, g.run(), true)
-    g.w.mobs.filter(m => !m.orders && m.tags.some(t => /^dop_(m8|m9|champ)/.test(t))).forEach(m => assert(Math.abs(m.y - hills(Math.floor(m.x), Math.floor(m.z))) <= 3, `${q.id}/${kind}: somebody at ${m.y}, ground ${hills(Math.floor(m.x), Math.floor(m.z))}`))
+    g.w.mobs.filter(m => !m.orders && m.tags.some(t => /^dop_(m8|m9|m10$|champ)/.test(t))).forEach(m => assert(Math.abs(m.y - hills(Math.floor(m.x), Math.floor(m.z))) <= 3, `${q.id}/${kind}: somebody at ${m.y}, ground ${hills(Math.floor(m.x), Math.floor(m.z))}`))
     play(g, p, g.run())
     assert(!g.run() || g.run().step == q.n + 1, q.id + '/' + q.way + ': ' + kind + ' cannot be won on a slope')
   }))
@@ -1374,7 +1462,7 @@ courses.forEach((c, i) => assert(courses.indexOf(c) == i || i < 6, ways[i].join(
   })
   // what is done well lightens a later step
   ways.forEach(([id, way]) => {
-    ;((X.OPS[id].turns || {})[way] || []).filter(t => /^(course|chase|ambush)\./.test(t.when)).forEach(t => {
+    ;((X.OPS[id].turns || {})[way] || []).filter(t => /^(course|chase|ambush|press|dome|gale|survey)\./.test(t.when)).forEach(t => {
       const run = { id, way, step: 0, n: 1, diff: 'standard', flags: [] }, sum = () => X.opsSteps(run).reduce((a, s) => a + s.min, 0), before = sum()
       run.flags.push(t.when)
       assert(sum() < before, `${id}/${way}: ${t.when} gives nothing`)
@@ -1402,6 +1490,48 @@ courses.forEach((c, i) => assert(courses.indexOf(c) == i || i < 6, ways[i].join(
   g.second(2)
   assert.strictEqual(g.run().m9.phase, 'fight')
   assert(!g.run().m9.clean, 'a shot is not the signal')
+}
+// lot 7, in the world: the orders are obeyed, a shield lets the slow in and no blow through, and nothing goes on alone after a restart
+{
+  const first = kind => { const [id, way] = ways.filter(([i, w]) => X.OPS[i].ways[w][0].kind == kind)[0], [g, p] = begin(id, way, false); goTo(p, g.run().places[X.opsNow(g.run()).place]); return [g, p] }
+  const again = (g, p) => { const w = g.w; g = boot(w); g.second(3); return g }
+  const tagged = (g, tag) => g.w.mobs.filter(m => m.tags.indexOf(tag) >= 0)
+  let [g, p] = first('press')
+  g.second(2)
+  assert.strictEqual(tagged(g, 'dop_sq0').length, X.M10_MEN)
+  assert(tagged(g, 'dop_line').length > 0)
+  // a covering squad does not hurt, a squad that goes round does; nobody asks for three blows of the one who goes round a pinned line
+  g.X.m10SendCmd(g.s, p, 0, 'cover')
+  g.X.m10SendCmd(g.s, p, 1, 'flank')
+  for (let i = 0; i < 10; i++) { ['dop_sq0', 'dop_sq1'].forEach(tag => walk(g.w, tag, 5)); g.second() }
+  const foe = tagged(g, 'dop_line')[0]
+  assert(g.hit(tagged(g, 'dop_sq0')[0], foe) && !g.hit(tagged(g, 'dop_sq1')[0], foe), 'cover pins, the flank strikes')
+  assert(!g.hit(p, foe), 'a pinned line takes every blow')
+  g = again(g, p)
+  assert(g.run().m10.squads.every(q => q.job == 'rest'), 'the squads wait for a new order')
+  ;[g, p] = first('dome')
+  g.second(2)
+  const spot = g.run().m10.spot, fast = () => p.told.filter(t => t.key == 'm10.dome.fast').length
+  foot(g, p, spot[0] + 16, spot[2])
+  g.second()
+  const man = tagged(g, 'dop_dome')[0]
+  man.x = spot[0]
+  man.z = spot[2]
+  assert(g.hit(p, man), 'no blow goes in')
+  foot(g, p, spot[0], spot[2])
+  g.second()
+  assert(fast() == 1 && p.x == spot[0] + 16, 'who runs is pushed back')
+  foot(g, p, spot[0], spot[2])
+  g = again(g, p)
+  assert(fast() == 1 && p.x == spot[0], 'who was inside at the restart stays there')
+  assert(!g.hit(p, tagged(g, 'dop_dome').find(m => Math.hypot(m.x - spot[0], m.z - spot[2]) < 8)), 'inside, the blows count')
+  ;[g, p] = first('gale')
+  g.second(2)
+  foot(g, p, g.run().m10.spots[0][0], g.run().m10.spots[0][1])
+  for (let i = 0; i < 60 && g.run().m10.phase != 'warn'; i++) g.second()
+  assert.strictEqual(g.run().m10.phase, 'warn')
+  g = again(g, p)
+  assert(g.run().m10.phase == 'lull' && g.run().m10.miss == 0, 'nobody is caught by a gust announced before the restart')
 }
 assert(farMen > 0, 'no suspect was ever on land that is out')
 console.log(`stories: ${ways.length} ways of ${Object.keys(X.OPS).length} operations played, cut and lost; kinds ${Object.keys(used).join(', ')}`)

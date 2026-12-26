@@ -14,8 +14,8 @@ let count = 0
 const test = (name, fn) => { try { fn() } catch (err) { err.message = name + ': ' + err.message; throw err } count++ }
 const plain = x => JSON.parse(JSON.stringify(x))
 const T0 = 1e12, ERA = 5
-const MAIN = ['e5_keep', 'e5_ghola', 'e5_sheeana', 'e5_captive', 'e5_council'], FREE = ['e5_village', 'e5_drill', 'e5_soldiers', 'e5_priest', 'm5_manifesto', 'm5_waff', 'm5_schwangyu', 'n5_hoard', 'n5_keen', 'n5_alive', 'p5_famine', 'p5_balat', 'q5_charts', 'q5_hunters']
-const OWN = { course: 'clean', chase: 'quick', ambush: 'clean' }
+const MAIN = ['e5_keep', 'e5_ghola', 'e5_sheeana', 'e5_captive', 'e5_council'], FREE = ['e5_village', 'e5_drill', 'e5_soldiers', 'e5_priest', 'm5_manifesto', 'm5_waff', 'm5_schwangyu', 'n5_hoard', 'n5_keen', 'n5_alive', 'p5_famine', 'p5_balat', 'q5_charts', 'q5_hunters', 'r5_globe', 'r5_burzmali']
+const OWN = { course: 'clean', chase: 'quick', ambush: 'clean', press: 'clean', dome: 'quick', gale: 'clean', survey: 'clean' }
 const ENDS = { leave: 'e5_last', stand: 'e5_saved' }
 const mine = Object.keys(X.OPS).filter(id => X.OPS[id].era == ERA)
 const langs = path.join(root, '..', 'assets', 'dune', 'lang')
@@ -160,7 +160,7 @@ test('turns: every flag exists, has its text, and changes a real step', () => {
       used[t.when] = true
       // share.<role>: a group served in this very mission (dune_story_n0.js), told on the spot
       if (op == 'spy') assert.ok(['guards', 'road', 'stores'].indexOf(way) >= 0 && X.OPS[id].ways[w][0].kind == 'spy', id + ' ' + t.when) // the camp watched first (dune_story_p0.js)
-      else if (OWN[op]) assert.ok(way == OWN[op] && X.OPS[id].ways[w][0].kind == op, id + ' ' + t.when) // the act just played (dune_story_q0.js)
+      else if (OWN[op]) assert.ok(way == OWN[op] && X.OPS[id].ways[w][0].kind == op, id + ' ' + t.when) // the act just played (dune_story_q0.js, dune_story_r0.js)
       else if (op == 'share') assert.ok(['smiths', 'bearers', 'scouts'].indexOf(way) >= 0 && X.OPS[id].ways[w].some(x => x.kind == 'share'), id + ' ' + t.when)
       else if (FLAGS.indexOf(t.when) < 0) assert.ok(X.OPS[op].ways[way] && (FREE.indexOf(op) >= 0 || (MAIN.indexOf(op) >= 0 && (MAIN.indexOf(id) < 0 || MAIN.indexOf(op) < MAIN.indexOf(id)))), id + ' ' + t.when)
       if (op != 'share' && op != 'spy' && !OWN[op]) assert.ok(texts['dune.e5_flag.' + t.when.replace('.', '_')], t.when)

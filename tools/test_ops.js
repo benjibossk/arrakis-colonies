@@ -219,4 +219,98 @@ Object.keys(A.OPS).forEach(id => {
   })
 })
 assert.deepStrictEqual(want.filter(k => !lang['dune.' + k]), [])
+// the four plays of lot 7 (dune_story_r0.js): the rules alone, without a world
+{
+  const R = vm.createContext({ Math, Object, JSON, String, Number })
+  vm.runInContext(fs.readFileSync(path.join(root, 'dune_ops_engine.js'), 'utf8') + '\n' + fs.readFileSync(path.join(root, 'dune_story_r0.js'), 'utf8') + `
+this.api = { M10_BREATH, M10_EXPOSED, M10_MEN, M10_LINES, M10_DOME, M10_QUICK, M10_LULL, M10_WARN, M10_GUST, M10_WORK, M10_WRONG, M10_CELL, m10Cells,
+  m10State, m10Press, m10Order, m10Pressing, m10Pinned, m10Fell, m10Dome, m10Need, m10Shields, m10Refused, m10Doming,
+  m10Gale, m10Blowing, m10Caught, m10Working, m10Shelter, m10Misses, m10Upwind, m10Map, m10Side, m10Fits, m10Survey, m10Stake }`, R)
+  const X = R.api, of = n => ({ id: 'x', way: 'a', step: 0, n: n || 1, diff: 'standard', flags: [] }), both = [true, true]
+  // press: covering costs breath and hurts nobody; a squad that goes round uncovered loses a man, covered it does not
+  let run = of(), st = X.m10Press(run, 0, 3)
+  assert.strictEqual(X.m10Order(run, 0, 'dance'), 'no')
+  assert.strictEqual(X.m10Order(run, 0, 'cover'), 'cover')
+  assert.strictEqual(X.m10Order(run, 1, 'flank'), 'flank')
+  assert(!X.m10Pinned(st, [false, true]), 'who has not arrived covers nobody')
+  for (let i = 1; i < X.M10_BREATH; i++) assert.strictEqual(X.m10Pressing(run, 1, both).shot.length, 0, 'covered')
+  assert.deepStrictEqual(plain(X.m10Pressing(run, 1, both)), { spent: [0], shot: [], lost: false })
+  assert.strictEqual(X.m10Order(run, 0, 'cover'), 'breath')
+  for (let i = 1; i < X.M10_EXPOSED; i++) assert.strictEqual(X.m10Pressing(run, 1, both).shot.length, 0)
+  assert.deepStrictEqual(plain(X.m10Pressing(run, 1, both).shot), [1], 'in the open')
+  assert.strictEqual(X.m10Order(run, 0, 'cover'), 'cover', 'rest gives the breath back')
+  let out = '', guard = 0
+  X.m10Order(run, 0, 'rest')
+  while (!X.m10Pressing(run, 1, both).lost && guard++ < 100) if (!st.squads[1].men) X.m10Order(run, 0, 'flank')
+  assert(guard < 100 && st.lost == 2 * X.M10_MEN, 'two squads sent without cover are lost')
+  assert.strictEqual(X.m10Order(run, 0, 'cover'), 'gone')
+  run = of()
+  st = X.m10Press(run, 0, 3)
+  st.lost = 1
+  st.squads[1].men = 2
+  for (let i = 1; i <= X.M10_LINES * 3; i++) assert.strictEqual(X.m10Fell(run), i == X.M10_LINES * 3 ? 'over' : i % 3 ? '' : 'line')
+  assert(st.squads[1].men == X.M10_MEN && run.flags.join() == 'press.clean')
+  assert.strictEqual(X.m10Fell(run), '', 'a line falls once')
+  // dome: slow gets in, fast does not, nobody is locked in; no blow goes through; the projector asks for more seconds of a larger group
+  run = of()
+  st = X.m10Dome(run, [0, 65, 0], 2)
+  assert(X.m10Refused(st, { x: 12, z: 0 }, 8, 0) && !X.m10Refused(st, { x: 10, z: 0 }, 8.5, 0))
+  assert(!X.m10Refused(st, { x: 8, z: 0 }, 20, 0) && !X.m10Refused(st, null, 1, 0))
+  assert(X.m10Shields(st, { x: 20, z: 0 }, { x: 1, z: 0 }) && X.m10Shields(st, { x: 1, z: 0 }, { x: 20, z: 0 }))
+  assert(!X.m10Shields(st, { x: 1, z: 0 }, { x: 3, z: 0 }) && !X.m10Shields(st, { x: 20, z: 0 }, { x: 22, z: 0 }))
+  for (let i = 0; i < 500; i++) assert.strictEqual(X.m10Doming(run, 1, false), '')
+  const turns = []
+  while (st.up) { let o = X.m10Doming(run, 1, true); if (o) turns.push(o) }
+  assert.deepStrictEqual(turns, ['half', 'fall'])
+  assert(!run.flags.length && !X.m10Shields(st, { x: 20, z: 0 }, { x: 1, z: 0 }), 'late, and down')
+  assert([1, 2, 4, 8].map(n => X.m10Need(of(n))).every((v, i, a) => !i || v > a[i - 1]))
+  // gale: the gust is always announced; a wall upwind shelters, a low one only who crouches, a wall downwind nobody
+  run = of()
+  st = X.m10Gale(run, [[0, 0], [20, 0]])
+  const said = []
+  for (let i = 0; i < X.M10_LULL + X.M10_WARN + X.M10_GUST; i++) { let o = X.m10Blowing(run, 1, () => 0.3); if (o) said.push(o + (i + 1)) }
+  assert.deepStrictEqual(said, ['warn' + X.M10_LULL, 'gust' + (X.M10_LULL + X.M10_WARN), 'lull' + (X.M10_LULL + X.M10_WARN + X.M10_GUST)])
+  for (let w = 0; w < 4; w++) {
+    const c = X.m10Upwind(w, 2), wall = top => (x, y, z) => x == c[0] && z == c[1] && y <= top, back = (x, y, z) => x == -c[0] && z == -c[1]
+    assert(X.m10Shelter(w, false, wall(1)) && X.m10Shelter(w, true, wall(0)))
+    assert(!X.m10Shelter(w, false, wall(0)) && !X.m10Shelter(w, true, back) && !X.m10Shelter(w, true, () => false))
+  }
+  st.phase = 'gust'
+  assert.strictEqual(X.m10Working(run, 99, [{ x: 0, z: 0 }]), '', 'nobody works in a gust')
+  st.phase = 'lull'
+  assert.strictEqual(X.m10Working(run, X.M10_WORK, [{ x: 9, z: 0 }]), '', 'too far')
+  assert.strictEqual(X.m10Working(run, X.M10_WORK, [{ x: 0, z: 0 }]), 'spot')
+  assert.strictEqual(X.m10Working(run, X.M10_WORK, [{ x: 20, z: 0 }]), 'over')
+  assert.deepStrictEqual(plain(run.flags), ['gale.clean'])
+  run = of(4)
+  X.m10Gale(run, [[0, 0]])
+  for (let i = 1; i <= X.m10Misses(run); i++) assert.strictEqual(X.m10Caught(run, 1), i < X.m10Misses(run) ? '' : 'lost')
+  // survey: on any relief every stake asked for has a place, and a dead flat land has no hill to look for
+  const at = { x: 40, z: -80 }
+  for (let k = 0; k < 60; k++) {
+    const n = [1, 2, 4, 8][k % 4], a = 4 + Math.random() * 25, b = Math.random() * 6, h = (x, z) => Math.round(70 + Math.sin(x / a + b) * (k % 12) + Math.cos(z / (a + 3)) * (k % 7))
+    run = of(n)
+    const map = X.m10Map(at, h)
+    st = X.m10Survey(run, map, Math.random)
+    assert(st && st.wants.length > 0, 'relief ' + k)
+    st.wants.forEach((want, i) => {
+      let c = null
+      for (let u = 0; u < map.length && !c; u++) for (let v = 0; v < map.length && !c; v++) {
+        const x = (u - X.m10Cells) * X.M10_CELL, z = (v - X.m10Cells) * X.M10_CELL
+        if (X.m10Side(x, z) == want[1] && X.m10Fits(map, st, want[0], u, v)) c = [at.x + x, at.z + z]
+      }
+      assert(c, want.join())
+      assert.strictEqual(X.m10Stake(run, map, at, c[0], h(c[0], c[1]) + 9, c[1]), 'ground', 'a tower is not a hill')
+      out = X.m10Stake(run, map, at, c[0], h(c[0], c[1]), c[1])
+      assert.strictEqual(out, i == st.wants.length - 1 ? 'over' : 'good')
+    })
+    assert.deepStrictEqual(plain(run.flags), ['survey.clean'])
+  }
+  run = of()
+  const plainMap = X.m10Map(at, () => 70)
+  st = X.m10Survey(run, plainMap, Math.random)
+  assert(st.wants.every(w => w[0] == 'flat'))
+  for (let i = 1; i <= X.M10_WRONG; i++) assert.strictEqual(X.m10Stake(run, plainMap, at, at.x, 70, at.z), i < X.M10_WRONG ? 'side' : 'lost')
+  assert.strictEqual(X.m10Survey(of(), X.m10Map(at, () => null), Math.random), null, 'unknown ground: the act refuses')
+}
 console.log('operation rules: ok')

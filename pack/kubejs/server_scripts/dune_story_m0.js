@@ -131,6 +131,7 @@ function m3Done(run, facts) {
   if (typeof m7Is == 'function' && m7Is(step)) return m7Done(run) // dune_story_n0.js
   if (typeof m8Is == 'function' && m8Is(step)) return m8Done(run) // dune_story_p0.js
   if (typeof m9Is == 'function' && m9Is(step)) return m9Done(run) // dune_story_q0.js
+  if (typeof m10Is == 'function' && m10Is(step)) return m10Done(run) // dune_story_r0.js
   if (!st) return false
   if (step.kind == 'trail') return st.at >= step.signs
   if (step.kind == 'judge') return st.named
