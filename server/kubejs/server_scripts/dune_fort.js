@@ -833,6 +833,20 @@ function frtOwn(s, dim, x, y, z, wide) {
     return more ? y > run.y - FRT_DEEP - 4 && y < run.y + 12 : y >= run.low[dz * size + dx] && y <= run.y + 8
   }) || null
 }
+// the pack's own people do not appear in a fort: whoever brings one near a player asks here (dune_factions.js, dune_tleilax.js)
+function frtHolds(s, dim, x, z) {
+  let st = frtLoad(s)
+  return st.runs.concat(st.trash).some(run => run.dim == dim && x >= run.x - 1 && z >= run.z - 1 && x < run.x + frtSize(run) + 1 && z < run.z + frtSize(run) + 1)
+}
+// a place about r blocks from there, at the angle wished when it is free, farther out when every side is a fort
+function frtClear(s, dim, px, pz, r, angle) {
+  for (let i = 0; i < 40; i++) {
+    let a = angle + (i % 8) * Math.PI / 4, far = r + 10 * Math.floor(i / 8)
+    let x = Math.floor(px + Math.cos(a) * far), z = Math.floor(pz + Math.sin(a) * far)
+    if (!frtHolds(s, dim, x, z)) return [x, z]
+  }
+  return null
+}
 const frtTouch = e => e.server ? frtOwn(e.server, String(e.block.level.dimension), e.block.x, e.block.y, e.block.z, 0) : null
 BlockEvents.broken(e => { if (frtTouch(e)) { opsHandsOff(e.player, 'frt.no.touch'); e.cancel() } })
 BlockEvents.placed(e => { if (frtTouch(e)) { opsHandsOff(e.player, 'frt.no.place'); e.cancel() } })

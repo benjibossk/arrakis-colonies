@@ -183,7 +183,7 @@ function tlShowGhola(server, p) {
   const id = String(p.uuid), key = String(p.persistentData.getString('tl_ghola'))
   if (key === '' || tlGholas[id] || duelOf(p) || boutOf(p)) return false
   const spot = duelSpot(p.level, p.x, p.y, p.z, 5, 2)
-  if (!spot) return false
+  if (!spot || frtHolds(server, String(p.level.dimension), spot.x, spot.z)) return false   // dune_fort.js
   const f = tlOfficer(key)
   const en = tlSummon(server, p, f ? 'dune.tleilax.ghola_officer' : 'dune.tleilax.ghola_jamis', tlLook(f), spot, 'tl_ghola_' + id)
   if (!en) return false
