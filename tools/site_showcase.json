@@ -1,6 +1,62 @@
 [
  {
   "date": "2026-12-26",
+  "slug": "commissions",
+  "title": "Commissions: build it your way, then prove it works",
+  "text": "Fourteen buildings to design freely. There is no model to copy: the game tries what you built. The watchtower and the lift were tried in game, the twelve others only by script tests. There are also missions where you drive a fragile load slowly.",
+  "img": [
+   [
+    "2026-12-26-commissions-1",
+    1200,
+    675,
+    640,
+    360,
+    "A bare test watchtower built for a commission"
+   ],
+   [
+    "2026-12-26-commissions-2",
+    1200,
+    675,
+    640,
+    360,
+    "Driving jars of water across the deep desert"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-26",
+  "slug": "last-ages",
+  "title": "The last ages: Chapterhouse and the Junction",
+  "text": "The story now has six ages. The world of the Sisters dries out around the schools, and the last age ends in a battle at the Junction against the Honored Matres. The groups of the books have their own dress, which players can wear. Played by one test client; the full Junction battle was not.",
+  "img": [
+   [
+    "2026-12-26-last-ages-1",
+    1200,
+    675,
+    640,
+    360,
+    "Honored Matres and their soldiers in their own dress"
+   ],
+   [
+    "2026-12-26-last-ages-2",
+    1200,
+    675,
+    640,
+    360,
+    "A school of the Sisters while the land around it dries out"
+   ],
+   [
+    "2026-12-26-last-ages-3",
+    1200,
+    675,
+    640,
+    360,
+    "D-wolves of the Sareer beside a player in the dress of the Honored Matres"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-26",
   "slug": "five-ages",
   "title": "The story now runs through five ages",
   "text": "The war story now goes from Dune to The Heretics, then starts a new cycle with the legacies you keep. Fronts come in six kinds. There are raids on forts, field digs, contracts, and your colony can help the war. Played by one test client. Not played yet: the colony war with a real colony, a raid from start to end on a fort, a harvest front, or two real players.",
