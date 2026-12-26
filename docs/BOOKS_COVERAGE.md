@@ -451,41 +451,43 @@ Found in the 239 pages and used by no chapter or operation above. The event is F
 
 | Era | Event | Place | What is at stake | Serves | Hours |
 | --- | --- | --- | --- | --- | --- |
-| 1 | The youths of Windsack | Rocks near Windsack, as a memory | Pardot Kynes steps in alone against six armed thugs; then keep his new friends from silencing him | Fighter | 1 |
-| 1 | The first secret garden | Same years, a hidden sietch | Plant and catch water under the eyes of the Harkonnens, with borrowed or stolen tools | Builder | 1 |
+| 1 | The youths of Windsack **built: `m1_windsack`** | Rocks near Windsack, as a memory | Pardot Kynes steps in alone against six armed thugs; then keep his new friends from silencing him | Fighter | 1 |
+| 1 | The first secret garden **built: `m1_garden`** | Same years, a hidden sietch | Plant and catch water under the eyes of the Harkonnens, with borrowed or stolen tools | Builder | 1 |
 | 1 | The cave-in of Plaster Basin (thin) | Plaster Basin | The roof falls on Kynes and his helpers: he is lost, the others and his plan can be saved | Builder | 1 |
 | 1 | The family atomics (thin) | Atreides stores, now in enemy land | Find them and carry them out before the Harkonnens understand what they hold | Explorer | 1 |
-| 1 | Spies in Gurney's band | A smugglers' camp | Find the Emperor's men, then let them escape with the story we want told | Explorer | 1 |
+| 1 | Spies in Gurney's band **built: `m1_spies`** | A smugglers' camp | Find the Emperor's men, then let them escape with the story we want told | Explorer | 1 |
 | 1 | Margot's warning | The great house of Arrakeen | A coded note says a trap waits for the family: find it before night | Builder | 1 |
 | 1 | Rabban wants peace (thin) | Neutral rock between two lines | The Baron has cut him off and he offers a truce: use it, refuse it, or turn him | Colony | 1 |
 | 1 | The water that could end the spice (thin) | A very large pre-spice mass | Guard Otheym and the Water of Life, a threat that must be believed and never carried out | Fighter | 1 |
-| 2 | The daughter who came home | Farok's house, then Otheym's street | Lichna has been killed and replaced: find out before she reaches Paul | Explorer | 1 |
-| 2 | Chani's food | The Keep of Arrakeen | Someone keeps her from having a child: find who, and decide what to do with Irulan | Colony | 1 |
-| 2 | The trial of the plotters | Arrakeen, after Paul leaves | Alia wants heads: bring proof, save the one who can still be useful | Colony | 1 |
+| 2 | The daughter who came home **built: `m2_lichna`** | Farok's house, then Otheym's street | Lichna has been killed and replaced: find out before she reaches Paul | Explorer | 1 |
+| 2 | Chani's food **built: `m2_kitchen`** | The Keep of Arrakeen | Someone keeps her from having a child: find who, and decide what to do with Irulan | Colony | 1 |
+| 2 | The trial of the plotters **built: `m2_trial`** | Arrakeen, after Paul leaves | Alia wants heads: bring proof, save the one who can still be useful | Colony | 1 |
 | 3 | Leto before the judges (thin) | A public place in Arrakeen | Fire and knives do not mark him: keep the tribes from panic or from killing each other | Colony | 1 |
 | 3 | The two cloaks | Sietch Tabr, then the trade road | A gift hides a signal that calls the tigers: trace it back to who sent it | Builder | 1 |
-| 3 | Jessica disappears | From Arrakis to Salusa | A false abduction, so that she leaves alive: fool Alia's guards without killing them | Fighter | 1 |
+| 3 | Jessica disappears **built: `m3_abduction`** | From Arrakis to Salusa | A false abduction, so that she leaves alive: fool Alia's guards without killing them | Fighter | 1 |
 | 3 | The lessons of Farad'n | The palace of Salusa | Jessica teaches the heir of the enemy; the court of his mother must not break it | Explorer | 1 |
 | 3 | Gurney's test | Jacurutu | He thinks he obeys Jessica, but the orders are Alia's: show him before Leto is lost | Fighter | 1 |
-| 3 | Stilgar takes a side | Sietch Tabr, neutral ground | Duncan kills Javid there and forces Stilgar's hand: keep the sietch together afterwards | Colony | 1 |
+| 3 | Stilgar takes a side **built: `m3_stilgar`** | Sietch Tabr, neutral ground | Duncan kills Javid there and forces Stilgar's hand: keep the sietch together afterwards | Colony | 1 |
 | 3 | Hide the princess | Camps of the open desert | Ghanima and Irulan move with Stilgar while Alia searches | Explorer | 1 |
-| 3 | The faith of Tyekanik | A Sardaukar camp on Salusa | Ordered to adopt the Fremen religion, he begins to believe: win him or expose him | Fighter | 1 |
-| 4 | Ten years without spice (thin) | Onn | The envoy Duro Nunepi is shamed in public and his people get nothing: who sells to them now | Explorer | 1 |
+| 3 | The faith of Tyekanik **built: `m3_tyekanik`** | A Sardaukar camp on Salusa | Ordered to adopt the Fremen religion, he begins to believe: win him or expose him | Fighter | 1 |
+| 4 | Ten years without spice (thin) **built: `m4_nunepi`** | Onn | The envoy Duro Nunepi is shamed in public and his people get nothing: who sells to them now | Explorer | 1 |
 | 4 | Siaynoq (thin) | Onn, once in ten years | Leto's captains gather around Paul's knife: get in, keep order, and learn what binds them | Colony | 1 |
 | 4 | The embassy of false faces | Embassy of Ix in Onn | Almost everyone there has been replaced: get out Othwi Yake's warning, then empty the house | Explorer | 1 |
-| 4 | Anteac takes Ix | Ix, on the Far Worlds | Lead the Fish Speakers through the factories to Malky; she does not come back | Fighter | 2 |
-| 4 | The hidden cult of Alia (thin) | Giedi Prime | A forbidden faith 35 centuries old: report it, protect it, or use it | Colony | 1 |
-| 5 | The manifesto (thin) | Presses on several worlds | Copy and spread a text that shakes every faith, without a trace back to Odrade | Builder | 1 |
-| 5 | One faith, two liars | A sealed room on Rakis | Waff believes the Sisterhood shares his religion: keep the alliance alive while each side cheats | Explorer | 1 |
-| 5 | Schwangyu's doubt | The Keep of Gammu | The commander works against the ghola she guards: answer her without breaking the garrison | Colony | 1 |
+| 4 | Anteac takes Ix **built: `m4_anteac`** | Ix, on the Far Worlds | Lead the Fish Speakers through the factories to Malky; she does not come back | Fighter | 2 |
+| 4 | The hidden cult of Alia (thin) **built: `m4_cult`** | Giedi Prime | A forbidden faith 35 centuries old: report it, protect it, or use it | Colony | 1 |
+| 5 | The manifesto (thin) **built: `m5_manifesto`** | Presses on several worlds | Copy and spread a text that shakes every faith, without a trace back to Odrade | Builder | 1 |
+| 5 | One faith, two liars **built: `m5_waff`** | A sealed room on Rakis | Waff believes the Sisterhood shares his religion: keep the alliance alive while each side cheats | Explorer | 1 |
+| 5 | Schwangyu's doubt **built: `m5_schwangyu`** | The Keep of Gammu | The commander works against the ghola she guards: answer her without breaking the garrison | Colony | 1 |
 | 5 | The child by the sea (thin) | Gammu coast, as a memory | Odrade is taken from her foster family; choose what she may keep of it | Colony | 1 |
 | 6 | The hard school (thin) | Al Dhanab | A training world kept cruel on purpose: finish the course with everyone | Fighter | 1 |
 | 6 | A dinner with Dama | Junction | A meal where the wine is a weapon and the guest needs a day more | Explorer | 1 |
-| 6 | Three Futars loose (thin) | Junction | They hunt their own keepers: catch, free or follow them | Fighter | 1 |
-| 6 | The offer of the Handlers | Buzzell | They bring Futars as a gift: Dortujla smells a master behind it | Colony | 1 |
+| 6 | Three Futars loose (thin) **built: `m6_futars`** | Junction | They hunt their own keepers: catch, free or follow them | Fighter | 1 |
+| 6 | The offer of the Handlers **built: `m6_handlers`** | Buzzell | They bring Futars as a gift: Dortujla smells a master behind it | Colony | 1 |
 | 6 | Dortujla's embassy | Buzzell to Junction | Carry the request for a meeting to the Matres, and bring back who can be brought back | Explorer | 1 |
-| 6 | Streggi's maps (thin) | The growing desert of Chapterhouse | Chart how fast the sand moves and tell the next village in time | Builder | 1 |
+| 6 | Streggi's maps (thin) **built: `m6_streggi`** | The growing desert of Chapterhouse | Chart how fast the sand moves and tell the next village in time | Builder | 1 |
 | | **34 events** | | 21 with enough matter (22 hours), 13 thin | | **35** |
+
+*Built: 18 of these events, three an era, two ways each (LIVING_STORY 6.9). Counted from their steps, they add 2.9 h (low) to 6.8 h (probable) to each profile, not the 19 h that this table gives them: a mission lasts about 10 to 23 minutes. Ix is played on Giedi Prime, Junction on Kaitain, Chapterhouse on Wallach IX and Buzzell on Caladan, as in the other missions; the cards say so.*
 
 **What this is worth.** All 34 give 35 hours: the floor of 200 then holds at 60 % of the normal time, by 3 to 5 hours only. With the 21 solid ones alone it does not (about 191 to 194). The old target of 240 is out of reach in both cases. The pages do not offer more without invention.
 
