@@ -258,47 +258,47 @@ hash = "d2d30af0495aa1ed92a7e1d35a3987642dd0a47005ca450a817eaf492af771af"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "c15a3c5588c5d2f324081c39efea2ea5a72af404eecd217ac555f48d7f376efe"
+hash = "9bc6f0ce7b8d73aebfb3c3a0e7b12f3322743b228612035cbba7503a9df8313c"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "85867733790b26e8675d29482b74204aac2bef097229fd367ee3acd0838be166"
+hash = "781f6b2214195afa64eadb7605460257e86523baa3ab71729201567850c5adc2"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "7e2d5ed3fa590b58d6cc5bd8f03cc5354e43541067e9b2b765fe8ba5cbdd094e"
+hash = "ca68989a92a0187bf3f6f1e555d53384844003a9a6e6c865096101ee709fb9ed"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "b16a570a94f31c4e8b11a17eef379c430d1c907de38631a7d2b4f84f845e361d"
+hash = "310906a214e0607dc4077132b262fbe2348d0fb30da97c7bd45c7bd7cc2c4158"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "99af0c0bd3d809270630b4fbcb130459a137fb377cd41319a8c3c501ea4ac12b"
+hash = "606b39a9e8a79de128be3e1cc0730f43ce6bbd12157d2fda89814c0373fe0d79"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "a55cb2676f9ace9e045998c771ad85f27a6bd4fb2b763ab1f5c377731cfcf712"
+hash = "b8c2b18a83ece5409d161da392707772bdef40527361b0eb15c30b0d0ce3b349"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "1cd6587d02cbfaa4e9707d68f42011ee68cc7c058633729f8a76e140dd2ef199"
+hash = "6a67dcc9e36fcfeb8eb058662c1580aca46d2f15e57f17d4eabf0ec3247a7e88"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "a38d957c5bc46ab86e84fecdf380e0b5981a9ee430293ae6084a8caceeed3eea"
+hash = "ea8610e395d6a18232b8ed624ac2beaf598da0ba954aa1353a5a37cbe0c1a2fb"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "ef009ba3bf68a8c1d183233ba1e130f1c5072b22f8438f8a47db4b60bd461e9d"
+hash = "8caf8b2ed3866bb5c352b359e994ea4d96cf1254c4a1096047ebe790ca9c9291"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "7ea3767eb0313637a240fd12a4e1d2dbb2c1cc98bd4b14da59676f240ae3e3bf"
+hash = "1f98dd9b0a9fd307d3ed66565ee24b14aa45553a07b79b8d950e3bf98600e507"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "501c6c552a3b00f40b6a75b74f7b6320eed6765c058512fc84189919d145a954"
+hash = "307fc739a97a7becb7e4d66ce97703e0ddaac09409d53261c6f200a2333dcf84"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/death_still.json"
@@ -9689,102 +9689,6 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/undertakermal
 hash = "1726976aaef39e7115021864f723a99bdceb0657377ba4c5c08da5f3a3c88b2a"
 
 [[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/cantormale1_a.png"
-hash = "f0239b52b8ba883c95d91bdaba1241d6c7267dd6157e5a4c2eae8387161e5f60"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/cantormale1_b.png"
-hash = "7bbec23d2115fafdccf4413f67747fec238c899d0a4fbfd46d2dffd3d07f103e"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/cantormale1_d.png"
-hash = "00dbb5a64c4f638ebb33c9f99e6b5b1398d9ba6d708634a318296344563483d1"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/cantormale1_w.png"
-hash = "2d7de9713e484c951eca52de9dc90e18a92a0bb5803cd302409a8724bfcf4943"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/consulmale1_a.png"
-hash = "f8093dd61308fb72b7a3d481ef860451691cf8ccd1ed9281ad59a83b4af11af0"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/consulmale1_b.png"
-hash = "14d1e30c01610623a8355ecdce9d3490ceb43a033b62c2a8876deb6ff9b8ca01"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/consulmale1_d.png"
-hash = "04664806f2ee16a67ee28015c82cca9770ddf20b90beea3354f006746a72ea8b"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/consulmale1_w.png"
-hash = "26d9555b1bc3dc9a59a254615a484019b33e57d9d0d13f8f9e81807374f92d1b"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/lampwardenmale1_a.png"
-hash = "45fad97f4c58b600978182f18a97070b92a06cbddcdf6d775cae02f14b852da2"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/lampwardenmale1_b.png"
-hash = "828885dcfd14a3e27cf8fc1d1ef81ea7c7a6c0eec51d1e80aace0b6959ef3f14"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/lampwardenmale1_d.png"
-hash = "d349be315f9f6582644b9f64ee3f11b51b10055587d07de2d9afa3d25cfcf6de"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/lampwardenmale1_w.png"
-hash = "4e8a77f7edd9c561add94f63a60c4565ec3163779bc3ab429fbbc1f07ee8f4d7"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/levymale1_a.png"
-hash = "d9b6c19d6ff485b9243c7e01401cdf338b358070221cb0a7dade290af9bec48d"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/levymale1_b.png"
-hash = "d0a0a9e3661c31547e7b11d9474e5672c1b584c496f22fcd2642d529c7f4f0f9"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/levymale1_d.png"
-hash = "f054b909ac99ebb1f79c891a7d64d55a31009ecfc40c577516f6d820e2450b20"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/levymale1_w.png"
-hash = "7195f9653c37f02e0ac7cec0b63152583e9d3158d35a7397be1e6477f8514a43"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/mummermale1_a.png"
-hash = "6b8f8831eedb079053331fbb2dbd60840afc4762d51344a33ee94dbfb1968110"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/mummermale1_b.png"
-hash = "f5df5763b555b6a2030be8a53ead7931014143a10275204f0105c977048afb8c"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/mummermale1_d.png"
-hash = "9319ce76bd08b1d4404b37111da819c61ca94ffc7f90bb0c870e8e4e04a08184"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/mummermale1_w.png"
-hash = "649bd4775b01a03fc41c11b9b1b9be3fb0d8153e10117f1ca7d96a8db75440e3"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/pennonmale1_a.png"
-hash = "236d5c670428abe08a7ba25cfa96744caeb66b5a2d589baebf6c8dab6be89546"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/pennonmale1_b.png"
-hash = "6d1b96884d3263ce9f99f008233a06d2d7d88f27f478a963a80250a81e78c412"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/pennonmale1_d.png"
-hash = "3b95c899c9d32f46420266e694e07be97fa194c4324a72e66831c6121402f7eb"
-
-[[files]]
-file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/pennonmale1_w.png"
-hash = "ec6b5f7b3cc4fe3a9c3ca69c44a2a26a6c49844acd0ea33b8258ef2f5eb0dd89"
-
-[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/alchemistfemale1_a.png"
 hash = "9e64bdcba48f789be86459e10b092172c30fecf40fa804ce93d9119037b7b822"
 
@@ -17130,11 +17034,11 @@ hash = "13f907de01133f383c535406f0628a011cf0b91f0d1bb76606c3df451fde0632"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_c6.js"
-hash = "f3ec496c30a40cb4cc78763ea28cc90b428cc9ef24c2cfb11a966e2a7ae56a71"
+hash = "eb72acbe3adea1489608cb6bf835fb4f1feb16775f8f07b2fe423a8ae37670ca"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_c7.js"
-hash = "5e59ad666085acdab79cea92c7e9ad0bbd97bb3ef02fffbd8857ee1bfdeea6fa"
+hash = "a44b52c00d273eba512742e42ab22f7fd9bba990c3213570069eb6477238363d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_d1.js"
