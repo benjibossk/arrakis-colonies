@@ -5955,6 +5955,7 @@
   "dune.crs.hud.here": "足元だ。そのまま待つ",
   "dune.crs.hud.hot": "すぐ近く",
   "dune.crs.hud.warm": "近い",
+  "dune.crs.hud.rises": "ここに岩がせり上がります。下がってください。",
   "dune.crs.hud.cold": "針はほとんど動かない",
   "dune.crs.hud.stay": "縫う間は動かない: %s秒",
   "dune.crs.hud.heap": "立石に触れ、正しい石板に触れる: %s",

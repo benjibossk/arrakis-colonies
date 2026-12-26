@@ -90,5 +90,21 @@ test('each plan has its item, its model and its recipe', () => {
     assert.ok(recipes.indexOf(`'dune:schematic_${k}'`) >= 0 || new RegExp(`planned\\([^[]*'${k}'`).test(recipes), 'recipe ' + k)
   })
 })
+test('pay earned on the death screen is given once, with the new body', () => {
+  const code = fs.readFileSync(path.join(dir, 'dune_plans.js'), 'utf8').replace(/\r/g, ''), at = code.indexOf('function routesPay'), end = code.indexOf('const planItem')
+  assert.ok(at >= 0 && end > at)
+  let back = null, data = {}
+  const s = { persistentData: { getString: k => data[k] || '', putString: (k, v) => { data[k] = v } } }
+  const pay = new Function('Item', 'PlayerEvents', 'console', code.slice(at, end) + ';return routesPay')({ of: (id, n) => n }, { respawned: f => { back = f } }, console)
+  const body = alive => ({ uuid: 'u', server: s, got: 0, isAlive: () => alive, give(n) { this.got += n } })
+  const dead = body(false), now = body(true), more = body(true)
+  pay(dead, 100)
+  pay(dead, 30)
+  assert.equal(dead.got, 0)
+  back({ server: s, player: now })
+  assert.equal(now.got, 130)
+  back({ server: s, player: more })
+  assert.equal(more.got, 0)
+})
 console.log(failed ? failed + ' failure(s)' : 'plans: all good')
 process.exit(failed ? 1 : 0)

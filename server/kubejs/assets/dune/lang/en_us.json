@@ -5955,6 +5955,7 @@
   "dune.crs.hud.here": "Under your feet. Stay",
   "dune.crs.hud.hot": "Very close",
   "dune.crs.hud.warm": "Close",
+  "dune.crs.hud.rises": "The rock is rising here. Step back.",
   "dune.crs.hud.cold": "The needle hardly moves",
   "dune.crs.hud.stay": "Stand still to sew: %s s",
   "dune.crs.hud.heap": "Touch the standing stones, then the right slab: %s",

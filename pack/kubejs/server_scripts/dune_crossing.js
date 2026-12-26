@@ -6,6 +6,8 @@
 
 const CRS_SESSION = 'crs' + Math.floor(Math.random() * 1e9)
 const CRS_FAR = 200        // blocks from the leg beyond which a player has left the crossing for a while
+const CRS_STAND = 7        // nobody this near while the rock rises
+const CRS_AWAY = 7 * 86400000   // a crossing nobody has come back to for a week is given up, its blocks taken back
 const CRS_SLICE = 80       // blocks put or taken back in a second
 const CRS_FEW = 2          // thirst never falls under this by a crossing
 const CRS_CLEAR = 110      // blocks between the way and the heart of a colony
@@ -13,7 +15,7 @@ const CRS_AIR = ['minecraft:air', 'minecraft:cave_air']
 const CRS_WOOL = { white: 'minecraft:white_wool', red: 'minecraft:red_wool', black: 'minecraft:black_wool', yellow: 'minecraft:yellow_wool' }
 const CRS_FOLK = { wounded: true, patrol: true, watchers: true }
 // keys: the blocks of the crossings, by place. steps: how each player walks. clicks, said: what waits for the next second
-const crsMem = { keys: null, last: 0, steps: {}, clicks: {}, said: {}, dead: {}, summoning: false }
+const crsMem = { keys: null, last: 0, steps: {}, clicks: {}, said: {}, dead: {}, failed: {}, summoning: false }
 
 function crsLoad(s) {
   let st = null
@@ -109,8 +111,14 @@ function crsPut(s, run, x, y, z, id, more) {
   crsMem.keys[crsKey(run.dim, x, y, z)] = run.num
   return true
 }
+const crsRow = run => run.leg.row || crsSpot(crsA(run), crsB(run), 0.95, 0)
+// The rock rises fast: it waits while somebody stands where it goes, or they would be walled in
+const crsUnder = (s, run) => run.leg.kind == 'cliff' && run.leg.rock && run.leg.todo.length ?
+  crsAll(s, run).concat(joueurs(s)).filter(q => String(q.level.dimension) == run.dim && !q.isSpectator() && crsNear(q, [run.leg.rock.x, run.leg.rock.z], CRS_STAND)) : []
 function crsBuild(s, run) {
   let leg = run.leg, left = CRS_SLICE, wait = []
+  let under = crsUnder(s, run)
+  if (under.length) { under.forEach(q => q.setStatusMessage(TR('crs.hud.rises').color('red'))); return }
   leg.todo.forEach(c => {
     if (left <= 0 || !opsLoaded(s, { dim: run.dim, x: c.x, z: c.z })) { wait.push(c); return }
     if (c.y !== undefined) { left--; crsPut(s, run, c.x, c.y, c.z, c.id, c.more); return }
@@ -232,6 +240,8 @@ function crsReady(s, run, here) {
   } else if (leg.kind == 'bearing') {
     leg.hide = crsStakes(leg.seed)
     let row = [0, 1, 2, 3].map(i => crsSpot(a, b, 0.95, (i - 1.5) * 10))
+    // the middle of the row, kept: once the end of the leg is the true stake, a place counted from it would give the answer
+    leg.row = crsSpot(a, b, 0.95, 0)
     leg.todo = row.map((at, i) => crsColumn(at, ['minecraft:dark_oak_fence', 'minecraft:dark_oak_fence', CRS_WOOL[leg.hide.cloths[i]]].concat(leg.hide.lit[i] ? ['minecraft:lantern'] : []), 'pick ' + i))
     // the true stake is the end of this leg and the start of the next, unless the loop closes here
     if (run.i < CRS.legs - 1) run.pts[run.i + 1] = row[leg.hide.right]
@@ -361,11 +371,11 @@ function crsHud(s, run, here) {
     } else if (act.do == 'stay') say = TR('crs.hud.stay', String(leg.left === null ? act.sec : leg.left))
     else if (act.do == 'pick') {
       say = act.of == 'heap' ? TR('crs.hud.heap', at(leg.hide.at)) : act.of == 'wreck' ? TR('crs.hud.wreck', at(leg.wreck)) :
-        act.clues ? TR('crs.hud.stake', at(crsSpot(crsA(run), crsB(run), 0.95, 0))) : TR('crs.hud.cloth', TR('crs.cloth.' + leg.hide.cloths[leg.hide.right]))
+        act.clues ? TR('crs.hud.stake', at(crsRow(run))) : TR('crs.hud.cloth', TR('crs.cloth.' + leg.hide.cloths[leg.hide.right]))
     } else if (act.do == 'escort') say = leg.last && !crsNear(p, leg.last, 28) ? TR('crs.hud.mate', at(leg.last)) : TR('crs.hud.escort', at(crsB(run)))
     else if (act.do == 'kill') say = TR('crs.hud.kill', String(leg.foes === undefined ? 0 : leg.foes - leg.dead.foe), at(crsSpot(crsA(run), crsB(run), 0.5, 0)))
     else if (act.do == 'unseen') say = leg.back ? TR('crs.hud.back', at(crsA(run))) : TR('crs.hud.unseen', at(crsB(run)))
-    else if (act.do == 'aim') say = TR('crs.hud.aim', at(crsSpot(crsA(run), crsB(run), 0.95, 0)))
+    else if (act.do == 'aim') say = TR('crs.hud.aim', at(crsRow(run)))
     else if (act.do == 'quiz') say = TR('crs.hud.quiz')
     if (say) p.setStatusMessage(say.color(leg.solved ? 'green' : 'yellow'))
   })
@@ -390,7 +400,15 @@ function crsTurn(s, run, here, what) {
 function crsRunSecond(s, st, run, dt) {
   let leg = run.leg, here = crsHere(s, run)
   // nobody is there: told once to the save, then nothing
-  if (!here.length) { let first = !leg.gone; leg.gone = true; return first }
+  if (!here.length) {
+    let first = !leg.gone
+    leg.gone = true
+    if (!run.seen) { run.seen = Date.now(); return true }
+    if (Date.now() - run.seen < CRS_AWAY) return first
+    crsStop(s, st, run)
+    return true
+  }
+  run.seen = Date.now()
   if (leg.session != CRS_SESSION) { leg.session = CRS_SESSION; leg.gone = true }
   if (leg.gone) {
     // everybody was away: what runs against the clock begins again
@@ -414,7 +432,7 @@ function crsRunSecond(s, st, run, dt) {
   if (what) crsTurn(s, run, here, what)
   else if (facts.said) crsAsk(s, run)
   if (leg.solved && facts.goal) { crsArrive(s, st, run, here); return true }
-  crsHud(s, run, here)
+  if (!crsUnder(s, run).length) crsHud(s, run, here)
   return true
 }
 function crsArrive(s, st, run, here) {
@@ -480,7 +498,14 @@ function crsSecond(s) {
   crsMem.last = now
   crsKeys(st)
   if (!st.runs.length && !st.trash.length) return
-  let live = st.runs.slice().filter(run => crsRunSecond(s, st, run, dt)).length
+  // an error in one crossing stops neither the others nor the save of the blocks it has put
+  let live = st.runs.slice().filter(run => {
+    try { return crsRunSecond(s, st, run, dt) } catch (err) {
+      if (!crsMem.failed[run.num]) console.error('[dune] crossing ' + run.id + ' ' + run.num + ': ' + err)
+      crsMem.failed[run.num] = 1
+      return true
+    }
+  }).length
   if (crsClean(s, st) || live) crsSave(s, st)
 }
 ServerEvents.tick(e => {
