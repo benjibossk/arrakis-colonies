@@ -132,6 +132,21 @@ def cielago():
     c.bones('wing2_r', (-10, 7, 0), 'wing_r'); c.lr('wing2_r', -18, 6.7, -1.5, 8, .6, 5.5, 'aile', 'veines').lr('wing2_r', -18, 6.5, -2.1, 8, 1, 1, 'os')
     c.lr('body', -1.5, 3, 4.5, 1, 1, 2, 'os')
 
+def cielago_messenger():
+    """the bat that carries a distrans message: paler than the wild one, harness of cloth, brass tab, feet to sit on"""
+    c = C('cielago_messenger', 'bat', .62, dict(poil=('8a7258', 'c2a882'), ventre=('cdb592', 'b39a78'), aile=('5a4034', '3e2b24'), rose=('c08d78',), oeil=NOIR, os=('735643',), toile=('b5642c', '8f4a1f'), laiton=('d8b25a', 'a8823a'), patte=('4a372c',)))
+    c.bone('body', (0, 4.5, 3))   # it sits up on its hips: head and wings follow, the feet stay
+    c.b('body', -2, 4, -2, 4, 4, 7, 'poil').b('body', -1.6, 3.6, -1.6, 3.2, .6, 6, 'ventre').b('body', -1.5, 7.8, -2, 3, .7, 4, 'poil').b('body', -2.6, 5.6, -2.9, 5.2, 2.6, 1.6, 'ventre')
+    c.bone('head', (0, 7, -2), 'body'); c.b('head', -2, 5, -5.8, 4, 4, 3.6, 'poil').b('head', -1, 5, -7, 2, 1.7, 1.3, 'rose', 'uni').b('head', -.5, 6.6, -6.7, 1, 1.2, .8, 'rose', 'uni').b('head', -1.4, 8.6, -5.4, 2.8, .8, 2.6, 'poil')
+    yeux(c, 2, 7.1, -5.3, 1.1); c.lr('head', -1.7, 7.1, -6, .9, 1, .4, 'oeil', 'uni')
+    c.bones('ear_r', (-1.2, 9, -3.8), 'head', (-6, 0, -18)); c.lr('ear_r', -3.1, 8.8, -4.3, 3, 4.4, 1, 'poil').lr('ear_r', -2.7, 13, -4.2, 1.9, 1.7, .8, 'poil').lr('ear_r', -2.6, 9.3, -4.6, 2, 3.8, .4, 'rose', 'uni')
+    # the harness: two bands around the body, one along the back, the tab where the hums are taken
+    c.b('body', -2.3, 3.4, -.3, 4.6, 5.4, 1.1, 'toile').b('body', -2.3, 3.4, 2.9, 4.6, 5, 1.1, 'toile').b('body', -.6, 7.8, .5, 1.2, 1, 2.8, 'toile').b('body', -.9, 8.5, -.4, 1.8, .7, 1.4, 'laiton', 'uni').b('body', -.8, 2.7, -.2, 1.6, 1, 2.2, 'laiton', 'uni')
+    c.bones('wing_r', (-2, 7, 0), 'body'); c.lr('wing_r', -9, 6.7, -1.8, 7, .5, 6.6, 'aile', 'veines').lr('wing_r', -9, 6.4, -2.6, 7, 1.1, 1.1, 'os').lr('wing_r', -6, 6.5, -1.6, .6, .9, 6.2, 'os')
+    c.bones('wing2_r', (-9, 7, 0), 'wing_r'); c.lr('wing2_r', -16, 6.7, -1.4, 7, .5, 5.4, 'aile', 'veines').lr('wing2_r', -16, 6.4, -2.1, 7, 1, 1, 'os').lr('wing2_r', -9.6, 6.5, -1.4, .6, .9, 6, 'os').lr('wing2_r', -13, 6.5, -1.2, .6, .9, 5.4, 'os').lr('wing2_r', -18, 6.7, -1.4, 2, .4, 3, 'aile').lr('wing2_r', -9.6, 6.6, -3.6, .8, .8, 1.4, 'patte', 'uni')
+    c.b('body', -1.5, 4.4, 4.8, 3, .5, 2.6, 'aile', 'veines').b('body', -.4, 4.5, 5, .8, .8, 3.2, 'os')
+    c.bones('leg_r', (-1.2, 4, 3)); c.lr('leg_r', -1.7, 1.4, 2.6, 1, 2.8, 1, 'patte').lr('leg_r', -2, .9, 1.4, 1.6, .7, 2, 'patte')
+
 def sandtrout():
     c = C('sandtrout', 'slide', .9, dict(peau=('a08a68', 'c9b892'), dos=('7e6b50',), bord=('8c7757', 'b8a681'), creux=('4b3d2e',)))
     c.b('body', -4, .3, -6, 8, 2.2, 12, 'peau', 'ecailles').b('body', -2.5, 2.2, -4.5, 5, 1, 9, 'dos', 'bandes').b('body', -3, .3, -8, 6, 1.6, 2, 'peau', 'ecailles').b('body', -1.5, .5, -8.4, 3, .8, .6, 'creux', 'uni')
@@ -304,14 +319,14 @@ def d_wolf():
         c.lr(k, -4.1, 7, z-1.9, 2.9, 6.8, 4 if n == '2' else 3.4, 'robe', 'plumes').lr(k, -3.6, 1.2, z-(.2 if n == '2' else 1), 2, 6.2, 2, 'patte').lr(k, -4, 0, z-2.4, 2.8, 1.5, 4.2, 'pied')
     c.bone('tail', (0, 19, 10), None, (-52, 0, 0)); c.b('tail', -1.2, 17.8, 9, 2.4, 2.4, 6.4, 'robe', 'plumes'); c.bone('tail2', (0, 19, 14.4), 'tail', (14, 0, 0)); c.b('tail2', -1.6, 17.4, 14, 3.2, 3.2, 6.5, 'selle', 'plumes').b('tail2', -1.1, 17.9, 20.3, 2.2, 2.2, 2.2, 'criniere', 'plumes')
 
-for f in (muaddib, cielago, sandtrout, desert_hawk, kit_fox, scorpion, caladan_bull, panther_fish, sea_bird, war_hound, foundry_rat, smog_crow, peacock, park_deer, imperial_lion, laza_tiger, moor_goat, d_wolf): f()
+for f in (muaddib, cielago, sandtrout, desert_hawk, kit_fox, scorpion, caladan_bull, panther_fish, sea_bird, war_hound, foundry_rat, smog_crow, peacock, park_deer, imperial_lion, laza_tiger, moor_goat, d_wolf, cielago_messenger): f()
 
 if __name__ == '__main__':
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     for c in C.tous: c.ecrit(sys.argv[1])
     print(len(C.tous), 'creatures')
     if len(sys.argv) > 2:
-        W, H = 330, 250; s = Image.new('RGB', (W*6, (H+18)*6), (24, 22, 20)); d = ImageDraw.Draw(s)
+        W, H = 330, 250; s = Image.new('RGB', (W*6, (H+18)*((len(C.tous)+2)//3)), (24, 22, 20)); d = ImageDraw.Draw(s)
         FOND = dict(caladan_bull=0, panther_fish=0, sea_bird=0, war_hound=1, foundry_rat=1, smog_crow=1, peacock=2, park_deer=2, imperial_lion=2, laza_tiger=1, moor_goat=0)
         for i, c in enumerate(C.tous):
             fond = [(120, 145, 120), (125, 122, 126), (150, 165, 125)][FOND[c.nom]] if c.nom in FOND else (196, 160, 108)

@@ -23,7 +23,9 @@ public enum Species {
     IMPERIAL_LION("imperial_lion", Nature.NEUTRAL, MobCategory.CREATURE, 1.2F, 1.3F, 36, .30, 7, SoundEvents.POLAR_BEAR_AMBIENT, SoundEvents.POLAR_BEAR_HURT, 0xc99a4f, 0x6a3c1c),
     LAZA_TIGER("laza_tiger", Nature.HOSTILE, MobCategory.MONSTER, 1.2F, 1.3F, 34, .34, 8, SoundEvents.POLAR_BEAR_WARNING, SoundEvents.POLAR_BEAR_HURT, 0xa8692f, 0x1d1512),
     MOOR_GOAT("moor_goat", Nature.SHY, MobCategory.CREATURE, .9F, 1.2F, 14, .28, 0, SoundEvents.GOAT_AMBIENT, SoundEvents.GOAT_HURT, 0x8f8b84, 0x3a3632),
-    D_WOLF("d_wolf", Nature.HOSTILE, MobCategory.MONSTER, 1.1F, 1.4F, 34, .35, 8, SoundEvents.WOLF_GROWL, SoundEvents.WOLF_HURT, 0x8d857a, 0x3a3633);
+    D_WOLF("d_wolf", Nature.HOSTILE, MobCategory.MONSTER, 1.1F, 1.4F, 34, .35, 8, SoundEvents.WOLF_GROWL, SoundEvents.WOLF_HURT, 0x8d857a, 0x3a3633),
+    /** The bat of a distrans message: flies where the server script sends it, never comes by itself. */
+    MESSENGER("cielago_messenger", Nature.FLYING, MobCategory.AMBIENT, .5F, .6F, 5, .40, 0, null, SoundEvents.BAT_HURT, 0x8a7258, 0xb5642c);
 
     public enum Nature { SHY, NEUTRAL, HOSTILE, PLACID, FLYING, FISH }
 

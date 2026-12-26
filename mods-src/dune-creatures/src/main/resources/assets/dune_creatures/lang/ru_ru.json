@@ -32,6 +32,8 @@
   "item.dune_creatures.sandtrout_spawn_egg": "Яйцо призыва: Песчаная форель",
   "entity.dune_creatures.cielago": "Сьелаго",
   "item.dune_creatures.cielago_spawn_egg": "Яйцо призыва: Сьелаго",
+  "entity.dune_creatures.cielago_messenger": "Сьелаго-посыльный",
+  "item.dune_creatures.cielago_messenger_spawn_egg": "Яйцо призыва: Сьелаго-посыльный",
   "entity.dune_creatures.desert_hawk": "Пустынный ястреб",
   "item.dune_creatures.desert_hawk_spawn_egg": "Яйцо призыва: Пустынный ястреб",
   "entity.dune_creatures.caladan_bull": "Каладанский бык",

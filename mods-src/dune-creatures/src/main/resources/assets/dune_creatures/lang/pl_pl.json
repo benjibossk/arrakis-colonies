@@ -32,6 +32,8 @@
   "item.dune_creatures.sandtrout_spawn_egg": "Jajo przyzywające: Piaskopływak",
   "entity.dune_creatures.cielago": "Cielago",
   "item.dune_creatures.cielago_spawn_egg": "Jajo przyzywające: Cielago",
+  "entity.dune_creatures.cielago_messenger": "Cielago posłaniec",
+  "item.dune_creatures.cielago_messenger_spawn_egg": "Jajo przyzywające: Cielago posłaniec",
   "entity.dune_creatures.desert_hawk": "Jastrząb pustynny",
   "item.dune_creatures.desert_hawk_spawn_egg": "Jajo przyzywające: Jastrząb pustynny",
   "entity.dune_creatures.caladan_bull": "Byk z Kaladanu",

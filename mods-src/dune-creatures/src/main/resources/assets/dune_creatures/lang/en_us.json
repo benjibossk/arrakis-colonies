@@ -32,6 +32,8 @@
   "item.dune_creatures.sandtrout_spawn_egg": "Sandtrout Spawn Egg",
   "entity.dune_creatures.cielago": "Cielago",
   "item.dune_creatures.cielago_spawn_egg": "Cielago Spawn Egg",
+  "entity.dune_creatures.cielago_messenger": "Messenger Cielago",
+  "item.dune_creatures.cielago_messenger_spawn_egg": "Messenger Cielago Spawn Egg",
   "entity.dune_creatures.desert_hawk": "Desert Hawk",
   "item.dune_creatures.desert_hawk_spawn_egg": "Desert Hawk Spawn Egg",
   "entity.dune_creatures.caladan_bull": "Caladan Bull",

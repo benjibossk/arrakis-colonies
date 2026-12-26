@@ -32,6 +32,8 @@
   "item.dune_creatures.sandtrout_spawn_egg": "Œuf d'apparition : Truite des sables",
   "entity.dune_creatures.cielago": "Cielago",
   "item.dune_creatures.cielago_spawn_egg": "Œuf d'apparition : Cielago",
+  "entity.dune_creatures.cielago_messenger": "Cielago messager",
+  "item.dune_creatures.cielago_messenger_spawn_egg": "Œuf d'apparition : Cielago messager",
   "entity.dune_creatures.desert_hawk": "Faucon du désert",
   "item.dune_creatures.desert_hawk_spawn_egg": "Œuf d'apparition : Faucon du désert",
   "entity.dune_creatures.caladan_bull": "Taureau de Caladan",

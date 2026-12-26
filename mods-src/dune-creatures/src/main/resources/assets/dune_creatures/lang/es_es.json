@@ -32,6 +32,8 @@
   "item.dune_creatures.sandtrout_spawn_egg": "Huevo generador: Trucha de arena",
   "entity.dune_creatures.cielago": "Ciélago",
   "item.dune_creatures.cielago_spawn_egg": "Huevo generador: Ciélago",
+  "entity.dune_creatures.cielago_messenger": "Ciélago mensajero",
+  "item.dune_creatures.cielago_messenger_spawn_egg": "Huevo generador: Ciélago mensajero",
   "entity.dune_creatures.desert_hawk": "Halcón del desierto",
   "item.dune_creatures.desert_hawk_spawn_egg": "Huevo generador: Halcón del desierto",
   "entity.dune_creatures.caladan_bull": "Toro de Caladan",

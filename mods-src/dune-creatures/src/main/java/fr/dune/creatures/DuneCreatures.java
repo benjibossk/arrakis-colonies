@@ -73,9 +73,13 @@ public final class DuneCreatures {
             if (species.nature == Species.Nature.FISH) {
                 continue;
             }
-            var type = ENTITIES.register(species.id, () -> EntityType.Builder
-                    .<Animal>of((t, level) -> new Animal(t, level, species), species.category)
-                    .sized(species.width, species.height).clientTrackingRange(8).build(species.id));
+            var type = ENTITIES.register(species.id, () -> {
+                var builder = EntityType.Builder
+                        .<Animal>of((t, level) -> new Animal(t, level, species), species.category)
+                        .sized(species.width, species.height).clientTrackingRange(8);
+                // never kept with its chunk: the script summons it again
+                return (species == Species.MESSENGER ? builder.noSave() : builder).build(species.id);
+            });
             ANIMALS.put(species, type);
             egg(species.id, type, species.color1, species.color2);
         }

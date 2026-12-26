@@ -32,6 +32,8 @@
   "item.dune_creatures.sandtrout_spawn_egg": "Spawn-Ei: Sandforelle",
   "entity.dune_creatures.cielago": "Cielago",
   "item.dune_creatures.cielago_spawn_egg": "Spawn-Ei: Cielago",
+  "entity.dune_creatures.cielago_messenger": "Boten-Cielago",
+  "item.dune_creatures.cielago_messenger_spawn_egg": "Spawn-Ei: Boten-Cielago",
   "entity.dune_creatures.desert_hawk": "Wüstenfalke",
   "item.dune_creatures.desert_hawk_spawn_egg": "Spawn-Ei: Wüstenfalke",
   "entity.dune_creatures.caladan_bull": "Stier von Caladan",
