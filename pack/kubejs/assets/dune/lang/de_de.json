@@ -6284,7 +6284,7 @@
   "dune.psg.k.twins": "Zwei Massen",
   "dune.psg.k.trout": "Sandforellen",
   "dune.psg.intro": "Vor einem Gewürzausbruch wölbt sich der Sand. Lies ihn mit Sonden, dann sag, wo und wann.",
-  "dune.psg.paid_count": "%1$s: %2$s von %3$s bezahlt",
+  "dune.psg.paid_count": "%1$s: Lohn erhalten %2$s / %3$s",
   "dune.psg.title": "Tiefer Sand: %1$s",
   "dune.psg.rule.base": "Eine Sonde meldet die volle Wölbung (8 bis 11), minus 1 je Feld Abstand, Ost-West plus Nord-Süd. 0 ist Stille. Ausbruch in 14 minus volle Wölbung Stunden.",
   "dune.psg.rule.clear": "Sonst liegt nichts unter diesem Sand.",

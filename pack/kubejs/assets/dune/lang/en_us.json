@@ -6284,7 +6284,7 @@
   "dune.psg.k.twins": "Two masses",
   "dune.psg.k.trout": "Sandtrout",
   "dune.psg.intro": "Before a spice blow the sand swells. Read it with rods, then say where and when.",
-  "dune.psg.paid_count": "%1$s: %2$s of %3$s paid",
+  "dune.psg.paid_count": "%1$s: pay received %2$s / %3$s",
   "dune.psg.title": "Deep sand: %1$s",
   "dune.psg.rule.base": "A rod answers the full swell (8 to 11) less 1 per square between, east-west plus north-south. 0 is silence. The blow comes 14 minus the full swell hours from now.",
   "dune.psg.rule.clear": "Nothing else lies under this sand.",

@@ -6284,7 +6284,7 @@
   "dune.psg.k.twins": "Due masse",
   "dune.psg.k.trout": "Trote delle sabbie",
   "dune.psg.intro": "Prima di un'eruzione di spezia la sabbia si gonfia. Sondala, poi di' dove e quando.",
-  "dune.psg.paid_count": "%1$s: %2$s di %3$s pagati",
+  "dune.psg.paid_count": "%1$s: paghe ricevute %2$s / %3$s",
   "dune.psg.title": "Sabbia profonda: %1$s",
   "dune.psg.rule.base": "Una sonda risponde il rigonfiamento pieno (da 8 a 11) meno 1 per casella di distanza, est-ovest più nord-sud. 0 è silenzio. L'eruzione arriva tra 14 meno il rigonfiamento pieno, in ore.",
   "dune.psg.rule.clear": "Sotto questa sabbia non c'è altro.",

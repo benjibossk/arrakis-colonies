@@ -6284,7 +6284,7 @@
   "dune.psg.k.twins": "Deux masses",
   "dune.psg.k.trout": "Truites des sables",
   "dune.psg.intro": "Avant une explosion d'épice, le sable gonfle. Sondez-le, puis dites où et quand.",
-  "dune.psg.paid_count": "%1$s : %2$s sur %3$s payés",
+  "dune.psg.paid_count": "%1$s : paies reçues %2$s / %3$s",
   "dune.psg.title": "Sable profond : %1$s",
   "dune.psg.rule.base": "Une sonde répond le gonflement plein (8 à 11) moins 1 par case d'écart, est-ouest plus nord-sud. 0 = silence. L'explosion viendra dans 14 moins le gonflement plein, en heures.",
   "dune.psg.rule.clear": "Rien d'autre sous ce sable.",

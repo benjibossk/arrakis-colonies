@@ -6284,7 +6284,7 @@
   "dune.psg.k.twins": "Dwie masy",
   "dune.psg.k.trout": "Piaskowe pstrągi",
   "dune.psg.intro": "Przed wybuchem przyprawy piasek pęcznieje. Zbadaj go sondami i powiedz, gdzie i kiedy.",
-  "dune.psg.paid_count": "%1$s: opłacone %2$s z %3$s",
+  "dune.psg.paid_count": "%1$s: odebrane wypłaty %2$s / %3$s",
   "dune.psg.title": "Głęboki piasek: %1$s",
   "dune.psg.rule.base": "Sonda podaje pełne wybrzuszenie (8 do 11) minus 1 za każde pole odstępu, wschód-zachód plus północ-południe. 0 to cisza. Wybuch za 14 minus pełne wybrzuszenie godzin.",
   "dune.psg.rule.clear": "Pod tym piaskiem nie ma nic więcej.",

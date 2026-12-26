@@ -6284,7 +6284,7 @@
   "dune.psg.k.twins": "Duas massas",
   "dune.psg.k.trout": "Trutas-da-areia",
   "dune.psg.intro": "Antes de uma erupção de especiaria a areia incha. Sonde-a e diga onde e quando.",
-  "dune.psg.paid_count": "%1$s: %2$s de %3$s pagos",
+  "dune.psg.paid_count": "%1$s: pagamentos recebidos %2$s / %3$s",
   "dune.psg.title": "Areia profunda: %1$s",
   "dune.psg.rule.base": "Uma sonda responde o inchaço pleno (8 a 11) menos 1 por casa de distância, leste-oeste mais norte-sul. 0 é silêncio. A erupção vem em 14 menos o inchaço pleno, em horas.",
   "dune.psg.rule.clear": "Não há mais nada sob esta areia.",

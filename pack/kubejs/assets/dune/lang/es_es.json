@@ -6284,7 +6284,7 @@
   "dune.psg.k.twins": "Dos masas",
   "dune.psg.k.trout": "Truchas de arena",
   "dune.psg.intro": "Antes de una erupción de especia la arena se hincha. Sondéala y di dónde y cuándo.",
-  "dune.psg.paid_count": "%1$s: %2$s de %3$s pagados",
+  "dune.psg.paid_count": "%1$s: pagas cobradas %2$s / %3$s",
   "dune.psg.title": "Arena profunda: %1$s",
   "dune.psg.rule.base": "Una sonda responde la hinchazón plena (8 a 11) menos 1 por casilla de distancia, este-oeste más norte-sur. 0 es silencio. La erupción llega en 14 menos la hinchazón plena, en horas.",
   "dune.psg.rule.clear": "No hay nada más bajo esta arena.",
