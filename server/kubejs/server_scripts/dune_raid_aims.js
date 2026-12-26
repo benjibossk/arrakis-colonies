@@ -22,7 +22,7 @@ const DRD_PILE = { b: ['minecraft:barrel', 'minecraft:barrel'], t: ['minecraft:w
 function drdPrepare(s, data) {
   const run = data.run, site = data.site, place = drdPlaceOf(run)
   // the chests of the fort are not filled again before every raid
-  place.chests.forEach(c => { const at = drdSpot(site, c); drdCmd(s, `data remove block ${at.x} ${at.y} ${at.z} LootTable`) })
+  place.chests.forEach(c => { const at = drdSpot(site, c); emptyChest(s.getLevel('dune:arrakis'), at.x, at.y, at.z) })   // dune_dig_fields.js
   if (run.sealed) place.seal[run.sealed].forEach(c => drdPut(s, drdSpot(site, c), 'minecraft:iron_bars[east=true,west=true]'))
   if (run.id == 'free') place.cells.forEach(c => drdPut(s, drdSpot(site, c.at), 'minecraft:iron_trapdoor'))
   if (run.id == 'store') place.piles.forEach((c, i) => drdPile(s, data, i))

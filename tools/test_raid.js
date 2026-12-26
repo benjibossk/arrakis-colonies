@@ -206,7 +206,7 @@ function desert() {
     CampHeightmap: {}, joueurs: () => W.players, playerNamed: (s, n) => W.players.filter(p => p.username == n)[0] || null, greenFree: () => W.free, deepNatural: () => true, TR: text, TO: text, TJ: k => k,
     frontPlayerCount: () => 2, difficultyName: () => 'standard', soundAt() {}, dvButton: text, dvTellraw() {}, frontGive: (s, p, n) => W.paid.push([p.username, n]), addReps: (p, m) => W.reps.push(m), planGift: () => { W.plans++ }, opsTime: String, opsWhere: text }
   vm.createContext(g)
-  vm.runInContext(read('dune_ops_engine.js') + read('dune_raid_engine.js') + read('dune_raid_more.js') + read('dune_dig_fields.js').match(/function dffHeld\([^]*?\n}/)[0] + game + `
+  vm.runInContext(read('dune_ops_engine.js') + read('dune_raid_engine.js') + read('dune_raid_more.js') + read('dune_dig_fields.js').match(/function dffHeld\([^]*?\n}/)[0] + 'const emptyChest = () => {}\n' + game + `
 this.f = { drdBuild, drdRestore, drdSecondTick, drdLoad, drdMem, drdStartCmd, drdStopCmd, drdSayCmd, drdSetAim, drdLook, drdScout, drdOperator, drdFree, drdFits, drdEnd,
   restart: () => { drdRun = null; drdForget() } }`, g)
   W.f = g.f

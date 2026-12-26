@@ -38,7 +38,7 @@ const drdTag = data => 'drr' + data.run.num
 
 // ---------- the place ----------
 // Open flat ground, natural, without anybody's goods, outside every colony and claim: looked at every 18 blocks at most, 8 blocks around too
-const drdSteps = len => { const n = Math.ceil((len + 15) / 18); return Array.from({ length: n + 1 }, (x, i) => Math.round(-8 + (len + 15) * i / n)) }
+const drdSteps = len => { let n = Math.ceil((len + 15) / 18), list = []; for (let i = 0; i <= n; i++) list.push(Math.round(-8 + (len + 15) * i / n)); return list }
 const drdFree = (s, site) => drdSteps(drdPlaceOf(site).size[0]).every(dx => drdSteps(drdPlaceOf(site).size[2])
   .every(dz => greenFree(s.getLevel(DRD_DIM), site.x + dx, site.z + dz)))   // dune_green.js
   && !dffHeld(s.getLevel(DRD_DIM), site.x - 1, site.y - drdUnder(site), site.z - 1, drdPlaceOf(site).size[0] + 2, // dune_dig_fields.js
@@ -85,7 +85,7 @@ function drdBuild(s, data) {
   drdCmd(s, `fill ${x} ${y - under + 1} ${z} ${x + place.size[0] - 1} ${y - 1} ${z + place.size[2] - 1} minecraft:sandstone replace minecraft:air`)
   // the garrison of the template would add its own people (dune_camps.js)
   drdCmd(s, `kill @e[type=minecraft:marker,tag=dune_spawn,x=${x},y=${y},z=${z},dx=${place.size[0]},dy=${place.size[1]},dz=${place.size[2]}]`)
-  place.caches.forEach(c => drdCmd(s, `data remove block ${x + c.at[0]} ${y + c.at[1]} ${z + c.at[2]} LootTable`))
+  place.caches.forEach(c => emptyChest(s.getLevel('dune:arrakis'), x + c.at[0], y + c.at[1], z + c.at[2]))   // dune_dig_fields.js
   place.drain.forEach(c => drdCmd(s, `setblock ${x + c[0]} ${y + c[1]} ${z + c[2]} minecraft:air`))
   const answer = run.answer ? place.answers[run.answer] : null
   if (answer && answer.bars) answer.bars.forEach(c => drdCmd(s, `setblock ${x + c[0]} ${y + c[1]} ${z + c[2]} minecraft:iron_bars[east=true,west=true]`))

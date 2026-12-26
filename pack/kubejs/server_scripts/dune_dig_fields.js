@@ -37,6 +37,13 @@ function dffGiveBack(s, id, site) {
   s.runCommandSilent(`execute in dune:arrakis run place template ${dffTemplate(site)} ${c.x} ${site.base - dffBox(id).under} ${c.z}`)
 }
 
+// A chest of a template stays empty. "data remove ... LootTable" does nothing: the chest keeps its table and fills
+// itself at the first look, which also made the ground of a dig "somebody's goods" for ever.
+function emptyChest(lvl, x, y, z) {
+  let be = lvl.getBlockEntity(new $Pos(x, y, z))
+  if (be && typeof be.setLootTable == 'function') { be.setLootTable(null); be.setChanged() }
+}
+
 // ---------- the ground of finished digs ----------
 // Somebody's goods in this box of ground: a chest that is not empty, or a block of another mod that keeps things.
 // The chests of our own templates are emptied when they are placed; chunks that are not loaded are not looked at.
@@ -154,7 +161,7 @@ function dffBuild(s, lvl, data) {
   if (sheet.pad) cmd(`fill ${c.x + sheet.pad[0]} ${y} ${c.z + sheet.pad[1]} ${c.x + sheet.pad[2]} ${y} ${c.z + sheet.pad[3]} minecraft:smooth_sandstone`)
   // the people of the template are not at home (dune_camps.js), and its chests are empty
   cmd(`kill @e[type=minecraft:marker,tag=dune_spawn,x=${c.x},y=${y},z=${c.z},dx=${b.w},dy=${b.h},dz=${b.d}]`)
-  sheet.caches.forEach(k => cmd(`data remove block ${c.x + k[0]} ${y + k[1]} ${c.z + k[2]} LootTable`))
+  sheet.caches.forEach(k => emptyChest(lvl, c.x + k[0], y + k[1], c.z + k[2]))
   dffDraw(lvl, data)
 }
 function dffDraw(lvl, data) {
