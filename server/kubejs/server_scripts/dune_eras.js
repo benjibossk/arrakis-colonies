@@ -200,7 +200,7 @@ function eraReset(s) {
   d.putString('dune_choam', '')
   cwPut(s, cwRestart(cwGet(s), old.day)) // the wounded and their beds keep the time they had left
   d.putString('dune_quota', quotaKept(d.getString('dune_quota'))) // dune_quota_engine.js: the hidden spice stays
-  d.putString('dune_exodus', '') // dune_exodus.js: the works and the ways start again
+  if (typeof exodusReset == 'function') exodusReset(s) // dune_exodus.js: the works and the ways start again
   if (typeof dryReset == 'function') dryReset(s) // dune_dry.js: the grass of the desert comes back
   if (typeof jnReset == 'function') jnReset(s) // dune_junction.js
 }

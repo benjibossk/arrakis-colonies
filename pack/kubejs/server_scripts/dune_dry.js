@@ -40,7 +40,7 @@ function dryReset(s) {
   const x = dryRead(s), next = dryState('')
   next.back = x.back
   next.sites = x.sites
-  next.spare = dryKeep(x)
+  next.spare = exodusKeep(x)
   if (x.site) next.back.push({ id: x.site.id, x: x.site.x, z: x.site.z, logs: Math.ceil(x.site.n / DRY.log) })
   dryHide(s)
   dryWrite(s, next)
@@ -67,7 +67,7 @@ function dryCard(s, p) {
     if (stage) dvTellraw(s, p, ['  ', dryInk('e6_dry.stage.' + w.plan + '.' + stage.id, 'gray'), ' ', dryButton('e5_ex.do.' + stage.kind, work + ' do', 'green')])
     if (stage && stage.kind == 'feed') p.tell(TR('e5_ex.beat', String(w.got.beat || 0), String(DRY.beat)).color('gray'))
   })
-  if (Object.keys(x.spare).length) p.tell(TR('e6_dry.spare').color('gray'))
+  exodusSpare(s, p, x)
   if (!x.site) dvTellraw(s, p, [dryInk('e6_dry.no_site', 'yellow'), ' ', dryButton('e6_dry.do.site', 'site', 'aqua', 'e6_dry.about.site')])
   else {
     p.tell(TR('e6_dry.at', String(x.site.x), String(x.site.z), String(Math.floor(100 * x.site.n / dryWant(t.radius)))).color('gray'))
@@ -148,7 +148,7 @@ const DRY_DO = {
 function dryDo(s, p, work) {
   const x = dryRead(s), stage = dryStage(x, work)
   if (!dryIn(dryEra(s)) || !stage) { dryCard(s, p); return }
-  if (stage.kind == 'bring' && drySpend(x, x.works[work], exodusOwed(stage, x.works[work], frontPlayerCount(s)))) {
+  if (stage.kind == 'bring' && exodusSpend(x, x.works[work], exodusOwed(stage, x.works[work], frontPlayerCount(s)))) {
     dryWrite(s, x)
     p.tell(TR('e6_dry.spare_used').color('green'))
   }

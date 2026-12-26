@@ -16758,11 +16758,11 @@ hash = "1af19582015e3089cf7d18bf4274625042ccc2f0e937ef926dc595d4668de085"
 
 [[files]]
 file = "kubejs/server_scripts/dune_dry.js"
-hash = "a3ee189919c9db86fd238c3a38d5ff78423e83f78369dbcf35f414548c688537"
+hash = "d307230210d0365ae11019cfd82dbc88c1d340e7815c6425f210c5174a5959e3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_dry_engine.js"
-hash = "92645e4543b72b41cfd7cda2ee8bb42b38629ea2d36eff611db2ca33aca32862"
+hash = "2f0dc488b71693f462a83dbb659420c9ae3c4d0d5eed219a23d76903c8ceac08"
 
 [[files]]
 file = "kubejs/server_scripts/dune_duel.js"
@@ -16774,7 +16774,7 @@ hash = "b3f2af5ac741474372cb9e4c4e8ba4ac4b54fb26e6258f7c6bf7c4085c761b4b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_eras.js"
-hash = "dceeff257b61061e3791323a0017d5e3c106d0dd1c5da3a521b1902e36e8e54a"
+hash = "c75e5d3a3b83da92e56bb4e2679155f42b8e4fc1fd84a0f733a3fda9fa13d1cb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_eras_engine.js"
@@ -16782,11 +16782,11 @@ hash = "fd82122eb17cf14ec9a1ae4ae5d6dfc5b6cd7b4f04479e0ec1a4487009e8a3ce"
 
 [[files]]
 file = "kubejs/server_scripts/dune_exodus.js"
-hash = "338a27fa12eba5bfff5be6680c2aeb48f5252c7a8c7904ee1bb11cad3651ab9e"
+hash = "23eaad8628e5ea8cfa55f26cffb12a211c774834417efd34f6f50379c7a2d922"
 
 [[files]]
 file = "kubejs/server_scripts/dune_exodus_engine.js"
-hash = "ab905da2915d27f9a98b17142b081fd2bc015a6419e525b5d93d8549eb919113"
+hash = "4d9e84f27c918f8543e307b5f1938e60a460ad30d7693d1321ea85ab6d7cea64"
 
 [[files]]
 file = "kubejs/server_scripts/dune_factions.js"

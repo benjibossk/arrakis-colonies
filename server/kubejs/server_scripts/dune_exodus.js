@@ -49,7 +49,21 @@ function exodusOpens(s, x, work) {
   if (stage && stage.kind == 'deed') exodusSince(x.works[work], exodusDeeds(stage, eraLoad(s).tally))
 }
 
+// dune_eras.js, a new cycle: the works, the ways and the ships start again. Only goods that no finished stage has used stay
+function exodusReset(s) {
+  const next = exodusState('')
+  next.spare = exodusKeep(exodusRead(s))
+  exodusWrite(s, next)
+}
+
 // ---------- the card ----------
+// the goods of the last cycle that wait for a work (also the card of dune_dry.js)
+function exodusSpare(s, p, x) {
+  const ids = Object.keys(x.spare)
+  if (!ids.length) return
+  p.tell(TR('e6_dry.spare').color('gray'))
+  ids.forEach(id => dvTellraw(s, p, [{ text: '  ' + x.spare[id] + ' ', color: 'gray' }, Object.assign(exodusItem(id), { color: 'gray' })]))
+}
 function exodusButton(key, command, color, hover) {
   const out = Object.assign(TO(key), { color: color, clickEvent: { action: 'run_command', value: '/dune_exodus ' + command } })
   if (hover) out.hoverEvent = { action: 'show_text', contents: TO(hover) }
@@ -69,6 +83,7 @@ function exodusCard(s, p) {
     if (stage) dvTellraw(s, p, ['  ', Object.assign(TO('e5_ex.stage.' + w.plan + '.' + stage.id), { color: 'gray' }), ' ', exodusButton('e5_ex.do.' + stage.kind, work + ' do', 'green')])
     if (stage && stage.kind == 'feed') p.tell(TR('e5_ex.beat', String(w.got.beat || 0), String(EXODUS.beat)).color('gray'))
   })
+  exodusSpare(s, p, x)
   if (x.saved) { p.tell(TR('e5_ex.closed').color('gray')); return }
   const cargo = [Object.assign(TO('e5_ex.cargo'), { color: 'yellow' })]
   Object.keys(EXODUS_CARGO).forEach(c => cargo.push(' ', exodusButton('e5_ex.load.' + c, 'load ' + c, x.load.indexOf(c) >= 0 ? 'green' : 'gray', 'e5_ex.why.' + c)))
@@ -191,6 +206,10 @@ const EXODUS_DO = {
 function exodusDo(s, p, work) {
   const x = exodusRead(s), stage = exodusStage(x, work)
   if (!exodusIn(exodusEra(s)) || !stage || x.saved) { exodusCard(s, p); return }
+  if (stage.kind == 'bring' && exodusSpend(x, x.works[work], exodusOwed(stage, x.works[work], frontPlayerCount(s)))) {
+    exodusWrite(s, x)
+    p.tell(TR('e6_dry.spare_used').color('green'))
+  }
   if (EXODUS_DO[stage.kind](s, p, x, x.works[work], stage)) exodusEnd(s, x, work)
 }
 

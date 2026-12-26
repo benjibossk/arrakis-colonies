@@ -67,7 +67,7 @@ const EXODUS_SHIP = ['hull', 'camp', 'charter', 'escort']
 const EXODUS_CARGO = { families: 4, library: 2, tanks: 3, veterans: 3, trout: 3 }
 
 function exodusState(raw) {
-  return Object.assign({ ways: {}, works: {}, load: [], saved: null }, raw ? JSON.parse(raw) : {})
+  return Object.assign({ ways: {}, works: {}, load: [], saved: null, spare: {} }, raw ? JSON.parse(raw) : {})
 }
 const exodusIn = era => era == EXODUS_ERA
 const exodusPlans = work => Object.keys(EXODUS_WORKS[work])
@@ -94,6 +94,31 @@ function exodusPick(x, work, plan) {
   if (w) kept[w.plan] = w.got
   x.works[work] = { plan: plan, stage: 0, got: kept[plan] || {}, kept: kept }
   return true
+}
+// A new cycle: the goods given to a stage that was not finished yet, to whatever plan, wait in x.spare for the next works.
+// Used by the fifth and the sixth era. The entry of the plan in hand in w.kept is an old copy of w.got: it is not counted
+function exodusKeep(x) {
+  const out = Object.assign({}, x.spare)
+  Object.keys(x.works).forEach(work => {
+    const w = x.works[work], kept = w.kept || {}
+    ;[w.got].concat(Object.keys(kept).filter(plan => plan != w.plan).map(plan => kept[plan])).forEach(got => {
+      Object.keys(got).filter(k => k.indexOf(':') > 0).forEach(k => { out[k] = (out[k] || 0) + got[k] }) // an item, not a counter
+    })
+  })
+  return out
+}
+// What waits goes to the stage first. owed: [[item, how many]]. Returns true when something moved
+function exodusSpend(x, w, owed) {
+  let some = false
+  owed.forEach(i => {
+    const take = Math.min(i[1], x.spare[i[0]] || 0)
+    if (take <= 0) return
+    x.spare[i[0]] -= take
+    if (!x.spare[i[0]]) delete x.spare[i[0]]
+    w.got[i[0]] = (w.got[i[0]] || 0) + take
+    some = true
+  })
+  return some
 }
 // ends the stage. Returns 'stage', or 'plan' when the plan is finished
 function exodusNext(x, work) {

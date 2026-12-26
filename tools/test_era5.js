@@ -577,6 +577,40 @@ test('game: a mission tells what it meets, the ships leave once, and another era
   assert.strictEqual(w.last(), 'e5_ex.none')
 })
 
+test('game: a new cycle keeps the goods that were given, once, and the card lists them', () => {
+  const w = worldAt('colony', 'camp', 2), Y = w.Y, bread = 'minecraft:bread', potato = 'minecraft:baked_potato'
+  w.bag = { [bread]: 20, [potato]: 32 }
+  w.do()
+  const x = w.x()
+  x.works.trade = { plan: 'charter', stage: 0, got: { caladan: true }, kept: {} } // a deposit is not goods
+  x.works.factory = { plan: 'hull', stage: 1, got: { beat: 4, at: [1, 65, 1], left: { 'create:iron_sheet': 9 } }, kept: {} }
+  x.load = ['library']
+  x.ways.e5_drill = 'see'
+  w.store.dune_exodus = JSON.stringify(x)
+  assert.ok(/exodusReset\(s\)/.test(src('dune_eras.js')), 'the new cycle calls it')
+  Y.exodusReset(w.s)
+  const goods = { [bread]: 20, [potato]: 32 }
+  assert.deepStrictEqual(plain(w.x()), { ways: {}, works: {}, load: [], saved: null, spare: goods })
+  Y.exodusReset(w.s) // not used in a whole cycle
+  assert.deepStrictEqual(plain(w.x().spare), goods)
+  w.told.length = 0
+  Y.exodusCard(w.s, w.p)
+  assert.ok(said(w, 'e6_dry.spare') && w.told.some(l => l.indexOf('  20 ') >= 0 && l.indexOf(bread) >= 0), 'the card lists them')
+  // the next stage that asks for them takes them, once
+  const y = w.x()
+  y.works = { colony: { plan: 'camp', stage: 2, got: {}, kept: {} } }
+  w.store.dune_exodus = JSON.stringify(y)
+  w.do(); w.do()
+  assert.deepStrictEqual([w.work().got[bread], w.work().got[potato], w.bag[bread]], [20, 32, 0])
+  assert.deepStrictEqual(plain(w.x().spare), {})
+  assert.strictEqual(w.told.filter(k => k == 'e6_dry.spare_used').length, 1)
+  Object.assign(w.bag, { [bread]: 28, 'legendarysurvivaloverhaul:purified_water_bottle': 32 })
+  w.do()
+  assert.strictEqual(w.work().stage, 3)
+  Y.exodusReset(w.s)
+  assert.deepStrictEqual(plain(w.x().spare), {}, 'goods of a finished stage are spent')
+})
+
 test('texts: what the exodus says exists, in every language', () => {
   const need = []
   WORKS.forEach(work => {
