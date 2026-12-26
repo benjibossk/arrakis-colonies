@@ -71,7 +71,7 @@ jobs:
               for h in heads:
                   assert (reliefs[0] / 'relief' / (h + '.json')).exists(), h
                   assert (reliefs[0] / 'textures' / 'entity' / 'relief' / (h + '.png')).exists(), h
-          for outfit in ('sy_guard', 'sy_officer'): bodies = {(reliefs[0] / 'relief' / (h + '.json')).read_text() for h in man[outfit]}; print(outfit, 'distinct relief bodies', len(bodies)); assert len(bodies) == 20er = [k for k in man if k.startswith('er_')]
+          for outfit in ('sy_guard', 'sy_officer'): bodies = {(reliefs[0] / 'relief' / (h + '.json')).read_text() for h in man[outfit]}; print(outfit, 'distinct relief bodies', len(bodies)); assert len(bodies) == 20; er = [k for k in man if k.startswith('er_')]
           er = [k for k in man if k.startswith('er_')]; print('wanderer entries kept', len(er))
           assert er
           PY
