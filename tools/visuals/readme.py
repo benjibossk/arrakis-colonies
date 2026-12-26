@@ -109,8 +109,8 @@ def status(c):
             ('IN THE PACK', 'Six Houses with their own gear, colony style and story. Seven worlds to visit. '
              'Worms, spice, ships, a war between the Houses, spice prices that follow it, a carryall that '
              'lifts a harvester, four great schools, contracts, duels and late-game events. The war story: House '
-             'leaders, six kinds of front, shared missions, a great battle, raids, digs, the colony in the war '
-             'and five ages.', ATREIDES),
+             'leaders, six kinds of front, shared missions, a great battle, raids, digs, the colony in the war, '
+             'commissions and six ages.', ATREIDES),
             ('LIGHTLY TESTED', 'Checked by one player in game, and by simulated players for server load. No '
              'session yet with two real players at once. Not yet played: the colony war with a real colony, a '
              'raid from start to end on a fort, a harvest front. Gamepad never tried with a real pad.', CORRINO),
@@ -124,12 +124,14 @@ WAR = [
     ('THE FRONT', 'Attack, hold, harvest, sabotage, ambush or evacuate. /dune_front', HARKONNEN),
     ('GREAT BATTLE', 'Opens after front operations are won: guns, charges, vehicles. /dune_battle', CORRINO),
     ('SHARED MISSIONS', 'Two ways to win each one. /dune_mission', FREMEN),
-    ('THE FIVE AGES', 'Choices, endings, then a new cycle with legacies. /dune_era', BENE_GESSERIT),
-    ('CONVOYS, OUTPOSTS', 'A real road and an escort; posts to feed and defend. /dune_convoy, /dune_outpost', SANDST),
+    ('THE SIX AGES', 'Choices, endings, then a new cycle with legacies. /dune_era', BENE_GESSERIT),
+    ('CONVOYS', 'A real road, an escort and ambushes. /dune_convoy', SANDST),
     ('COMPANIES, PLANS', 'Squads from your barracks; rare plans in three fragments. /dune_company, /dune_plans', SMUGGLERS),
     ('TRADE, CHAMPIONS', 'Crates between worlds, factory orders, six duels. /dune_trade, /dune_champion', CORRINO),
     ('RAIDS AND DIGS', 'Get into a fort unseen; open an old site. /dune_raid, /dune_dig', ATREIDES),
     ('TOWN AND CONTRACTS', 'Your colony in the war; cargoes with a rule. /dune_town, /dune_contracts', FREMEN),
+    ('OUTPOSTS', 'A fort of your own, to feed and defend. /dune_outpost', SANDST),
+    ('COMMISSIONS', 'Fourteen buildings you design; the game tries them. /dune_commission', BENE_GESSERIT),
 ]
 
 def war(c):

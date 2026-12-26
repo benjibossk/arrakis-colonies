@@ -28,7 +28,7 @@ A co-op (or solo) PvE adventure. The full text, with the open questions, is in [
 
 **This is an early beta.** It was built fast. One person has checked things by hand in a running game, the war story was played with a single client in test runs, and simulated players have been used to measure server load (four of them, about 7.7 ms per tick). **There has been no session with two real players at once**, and no full campaign. Expect bugs and rough balance.
 
-New in the pack: ages three to five of the story, six kinds of front, raids, field digs, contracts and your colony in the war. Not played yet: the colony war with a real colony, a raid from start to end on a fort, and a harvest front.
+New in the pack: ages three to six of the story with the groups of the books in their own dress, 18 more shared missions, fourteen commissions you design freely, six kinds of front, raids, field digs, contracts and your colony in the war. Not played yet: the colony war with a real colony, a raid from start to end on a fort, and a harvest front.
 
 In the pack but still rough: the Sardaukar helmets look too much alike, and the voice of Farok has not been listened to in game.
 
@@ -94,13 +94,13 @@ Six Houses fight for spice and planets. Each in-game day your House gives an ord
 
 ### The war story
 
-The war of the Houses is now something you can play. Each House has a leader who plans, announces and answers you. Front operations come in six kinds (attack, hold, harvest, sabotage, ambush, evacuate) and enough wins open a great battle. Around them: shared missions with two ways each, raids on forts, field digs, contracts, and your colony helping the war. The story moves through five ages, then a new cycle with the legacies you keep; your base and your colony stay. How to play it: [docs/PLAYER_GUIDE.md](docs/PLAYER_GUIDE.md).
+The war of the Houses is now something you can play. Each House has a leader who plans, announces and answers you. Front operations come in six kinds (attack, hold, harvest, sabotage, ambush, evacuate) and enough wins open a great battle. Around them: shared missions with two ways each, raids on forts, field digs, contracts, and your colony helping the war. The story moves through six ages, from Dune to Chapterhouse, then a new cycle with the legacies you keep; your base and your colony stay. How to play it: [docs/PLAYER_GUIDE.md](docs/PLAYER_GUIDE.md).
 
-![The war story: leaders, the front, the great battle, shared missions, the five ages, convoys and outposts, companies and plans, trade and champions, raids and digs, town and contracts, each with its command](docs/img/war_story.png)
+![The war story: leaders, the front, the great battle, shared missions, the six ages, convoys and outposts, companies and plans, trade and champions, raids and digs, town and contracts, commissions, each with its command](docs/img/war_story.png)
 
 ![Choosing a House, squads at a front depot and on the sand, a field dig, a cart and its guards in the fourth age, and the legacies kept in a second cycle](docs/img/tour_warstory.jpg)
 
-**What has been tried, and what has not.** One server and one test client: the story ran on a new world and on an updated one, ages one to five were played, missions survived a restart, and digs, raids up to the alarm, fronts and contracts were played. With one front open and one player it costs about 2 ms per server tick on Arrakis; 120 idle soldiers cost 3.6 to 4.3 ms. Not played: two real players, the colony war with a real colony, a raid from start to end on a fort, a harvest front, war goods from a real factory, five of the six champions, companies with a real barracks.
+**What has been tried, and what has not.** One server and one test client: the story ran on a new world and on an updated one, ages one to six were played, missions survived a restart, and digs, raids up to the alarm, fronts and contracts were played. With one front open and one player it costs about 2 ms per server tick on Arrakis; 120 idle soldiers cost 3.6 to 4.3 ms. Not played: two real players, the colony war with a real colony, a raid from start to end on a fort, a harvest front, war goods from a real factory, five of the six champions, companies with a real barracks, twelve of the fourteen commissions, and most steps of the 18 newest missions (started and skipped to the end only).
 
 ### Late game
 
