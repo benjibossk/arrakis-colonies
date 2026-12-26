@@ -107,6 +107,8 @@ function m8Stare(run, dt, who) {
   })
   return fresh
 }
+// Where one of them stands, out of the places tried ([x, y, z]): neither in a hole nor on a roof, to be seen from the hills
+const m8Stand = tried => tried.slice().sort((a, b) => a[1] - b[1])[Math.floor(tried.length / 2)]
 const m8Ripe = st => st.known.length >= M8_KNOWN
 // The sentries: calm, a warning, then they look round. eyes: { d, low, clear }. '', 'warn', 'sweep', 'calm', 'seen' or 'lost'
 function m8Sentries(run, dt, eyes) {
@@ -157,6 +159,13 @@ function m8Drum(st, x, z) {
   const dx = st.to[0] - st.from[0], dz = st.to[1] - st.from[1], d = Math.max(1, Math.hypot(dx, dz))
   const along = ((x - st.from[0]) * dx + (z - st.from[1]) * dz) / d, aside = Math.abs((x - st.from[0]) * dz - (z - st.from[1]) * dx) / d
   return along > M8_DRUM && along < d - M8_DRUM && aside < M8_DRUM
+}
+// Is somebody at x, z on the way? The straight line, the way round and some ground beside: whoever works farther off has
+// nothing to do with the crossing, makes no noise in it and is not thrown back
+function m8OnWay(st, x, z) {
+  const dx = st.to[0] - st.from[0], dz = st.to[1] - st.from[1], d2 = Math.max(1, dx * dx + dz * dz)
+  const k = Math.max(0, Math.min(1, ((x - st.from[0]) * dx + (z - st.from[1]) * dz) / d2))
+  return Math.hypot(x - st.from[0] - k * dx, z - st.from[1] - k * dz) <= M8_ASIDE + 25
 }
 // How loud is somebody who goes at that speed (blocks a second)?
 function m8Loud(speed, low, ride) {

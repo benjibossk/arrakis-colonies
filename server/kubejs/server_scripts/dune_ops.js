@@ -164,8 +164,8 @@ function opsTrash(s, data) {
   opsSave(s, data)
 }
 // the lowest of a few spots: a street rather than a roof. Never one of `taken`, nor ground that is not loaded (its height is unknown)
-function opsSpot(s, at, spread, taken) {
-  let best = null
+function opsSpot(s, at, spread, taken, pick) {
+  let best = null, dry = []
   // nor the foot of the lantern (opsLantern)
   const free = (x, z) => !(x == at.x + 2 && z == at.z + 2) && !(taken || []).some(c => c[0] == x && c[2] == z)
   for (let i = 0; i < 8; i++) {
@@ -173,8 +173,10 @@ function opsSpot(s, at, spread, taken) {
     if (!free(x, z) || !opsLoaded(s, { dim: at.dim, x: x, z: z })) continue
     let y = opsHigh(s, at, x, z)
     if (String(s.getLevel(at.dim).getBlock(x, y - 1, z).id) == 'minecraft:water') continue
+    dry.push([x, y, z])
     if (!best || y < best[1]) best = [x, y, z]
   }
+  if (best && pick) return pick(dry)
   if (best) return best
   // water all around: side by side from the middle, on both sides, never on ground that is not loaded
   let x = at.x

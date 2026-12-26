@@ -189,7 +189,7 @@ function m8Camp(s, run, st, step, at) {
     let mine = men.filter(en => en.getTags().contains('dop_m8_' + i) == true)
     mine.slice(1).forEach(en => en.discard())
     if (mine.length) continue
-    spot = spot || opsSpot(s, at, 7, st.spots)
+    spot = spot || opsSpot(s, at, 7, st.spots, m8Stand)
     st.spots[i] = spot
     let a = m8Faces(st, i), yaw = Math.round(Math.atan2(-Math.cos(a), Math.sin(a)) * 180 / Math.PI)
     m8Call(s, run, st, step.troops[i % step.troops.length], m8Name(st, i), 'theirs', ['dop_m8_' + i], spot[0], spot[1], spot[2], `,Invulnerable:1b,NoAI:1b,Rotation:[${yaw}.0f,0.0f]`)
@@ -260,21 +260,24 @@ function m8SpoilCmd(s, p, what) {
 
 // ---------- cross ----------
 function m8Crossing(s, run, st, step, at, players, dt) {
-  const mid = { dim: st.dim, x: (st.from[0] + st.to[0]) / 2, z: (st.from[1] + st.to[1]) / 2 }, reach = Math.hypot(st.to[0] - st.from[0], st.to[1] - st.from[1]) / 2 + 90
-  const here = players.filter(p => !p.isSpectator() && !p.isCreative() && opsFar(p, mid) <= reach), pos = opsMem.m8pos || (opsMem.m8pos = {})
+  const here = players.filter(p => !p.isSpectator() && !p.isCreative() && String(p.level.dimension) == st.dim && m8OnWay(st, p.x, p.z)), pos = opsMem.m8pos || (opsMem.m8pos = {})
   if (!here.length) { opsMem.m8pos = {}; return true }
   const tick = Number(s.getTickCount()), walkers = here.map(p => {
     const id = String(p.uuid), old = pos[id], gone = old && dt > 0 ? Math.hypot(p.x - old[0], p.z - old[1]) / dt : 0
     pos[id] = [p.x, p.z]
     // one worm at a time: the others leave those who cross alone (dune_landing.js)
     if (typeof landSpared == 'object' && !(landSpared[id] > tick + 60)) landSpared[id] = tick + 60
+    // the one already on its way to them gives up
+    if (typeof wormRuns == 'object' && wormRuns[id]) wormLost(s, id, null, null)
+    // whoever is at home, in a colony or a claim, is no walker either
+    if (typeof immInBase == 'function' && immInBase(p) == true) return { x: p.x, z: p.z, speed: 0, home: true }
     return { x: p.x, z: p.z, speed: gone > 40 ? 0 : gone, low: p.isCrouching() == true, ride: p.isPassenger() == true }
   })
   const out = m8Walking(run, dt, walkers)
   if (out == 'half') here.forEach(p => { p.tell(TR('m8.cross.half').color('yellow')); soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.warden.dig', 'hostile', 0.5, 0.5) })
   if (out == 'worm' || out == 'lost') {
     s.tell(TR('m8.cross.' + out, String(st.chances)).color('red'))
-    here.forEach((p, i) => { if (!m8Sheltered(st, walkers[i].x, walkers[i].z)) m8Thrown(s, st, p) })
+    here.forEach((p, i) => { if (!walkers[i].home && !m8Sheltered(st, walkers[i].x, walkers[i].z)) m8Thrown(s, st, p) })
     opsMem.m8pos = {}
     if (out == 'lost') return false
   }

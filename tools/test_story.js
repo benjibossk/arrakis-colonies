@@ -85,7 +85,7 @@ function boot(w) {
     ItemEvents: { entityInteracted: hook('talk') }, ServerEvents: { tick: hook('tick'), commandRegistry() {} } }
   vm.createContext(box)
   vm.runInContext(planets + '\n' + ['dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js', 'dune_ops_acts.js', 'dune_ops_acts4.js', 'dune_ops_acts5.js']).map(src).join('\n') +
-    '\nthis.X = { OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work, m7TermsCmd, m7Terms, m7Offer, m7Set, m7Slip, m7Wanted, m7Bury, m7Rod, M7_OFFERS, M7_CLAUSES, opsSteps, m7Refuses, m7Share, m7Hand, m7Relay, m7Light, m7Dark, m7Tail, m7Watch, m7Power, m7Turning, m7Done, m8SendCmd, m8SpoilCmd, m8ThumpCmd, m8Side, m8Faces, m8Knows, m8Coming, m8Loud, m8Need, m8Stare, m8Sentries, m8Walking, m8Reach, m8Drum, m8Cross, m8Posts, m8Spy, m8Bout, m8Accept, m8Fencing, m8Strike, m8Thump, m8Fighting, m8Waiting, m8Waves, M8_SPOILS, M8_KNOWN }', box)
+    '\nthis.X = { OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work, m7TermsCmd, m7Terms, m7Offer, m7Set, m7Slip, m7Wanted, m7Bury, m7Rod, M7_OFFERS, M7_CLAUSES, opsSteps, m7Refuses, m7Share, m7Hand, m7Relay, m7Light, m7Dark, m7Tail, m7Watch, m7Power, m7Turning, m7Done, m8SendCmd, m8SpoilCmd, m8ThumpCmd, m8Side, m8Faces, m8Knows, m8Coming, m8Loud, m8Need, m8Stare, m8Sentries, m8Walking, m8Reach, m8Drum, m8Cross, m8Posts, m8Spy, m8Bout, m8Accept, m8Fencing, m8Strike, m8Thump, m8OnWay, m8Stand, m8Fighting, m8Waiting, m8Waves, M8_SPOILS, M8_KNOWN }', box)
   const g = { w, s, X: box.X, on }
   g.flush = () => { while (late.length) late.shift()() }
   g.second = n => { for (let i = 0; i < (n || 1); i++) { w.now += 1000; on.tick.forEach(h => h.fn({ server: s })); g.flush() } }
@@ -868,6 +868,16 @@ assert(/!ent\.tags\.contains\('dop_foe'\)\) killReps/.test(src('dune_factions.js
     assert(cross(5.6, false, '', len).lost, len + ': running straight on gets through')
     ;[[1.3, true, 'yes'], [4.3, false, 'yes'], [4.3, false, 'aside']].forEach(how => { const r = cross(how[0], how[1], how[2], len); assert(!r.lost && r.worms == 0 && r.t < 420, len + ' ' + how + ': ' + JSON.stringify(r)) })
   })
+  {
+    // whoever works far from the way is not part of it, even in the middle of it; both ways and both ends are
+    const st = X.m8Cross(of('cross'), { x: 0, z: 0 }, { x: 240, z: 0 }, Math.random)
+    st.stops.forEach(list => list.forEach(c => assert(X.m8OnWay(st, c[0], c[1]))))
+    assert(X.m8OnWay(st, 0, 0) && X.m8OnWay(st, -20, 10))
+    ;[[120, 90], [120, -150], [-100, 0], [330, 0]].forEach(c => assert(!X.m8OnWay(st, c[0], c[1]), String(c)))
+    // spy: nobody at the bottom of a hole or on top of a roof
+    assert.strictEqual(X.m8Stand([[0, 60, 0], [1, 70, 0], [2, 71, 0], [3, 95, 0]])[1], 71)
+    assert.strictEqual(X.m8Stand([[0, 60, 0]])[1], 60)
+  }
   {
     // two thumpers, never at the same time
     const run = of('cross'), st = X.m8Cross(run, { x: 0, z: 0 }, { x: 200, z: 0 }, Math.random)
