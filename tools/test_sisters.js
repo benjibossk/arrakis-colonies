@@ -49,4 +49,15 @@ for (let g = 1; g <= 50; g++) {
     if (w) W.warTriumph(s, w)
   }
 }
+// a House held in the morning that reaches its aim that day: the sisters are found out too late
+let crowned = 0, unmasked = 0
+for (let g = 1; g <= 400; g++) {
+  const s = at('harkonnen', 3)
+  s.aim.harkonnen = 99.9
+  W.WAR_KEYS.forEach(h => { if (h != 'harkonnen') s.aim[h] = 0 })
+  const winner = W.warTurn(s, W.warSeeded(g * 7919))
+  if (winner == 'harkonnen') { crowned++; assert.strictEqual(W.warTriumph(s, winner), 'bene_gesserit', 'seed ' + g) }
+  else if (s.agents.harkonnen < 3) unmasked++   // nobody wins: she is unmasked as before
+}
+assert(crowned > 100 && unmasked > 0)
 console.log('sisters: ok')

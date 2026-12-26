@@ -6,7 +6,7 @@ const ctx = vm.createContext({ Math, Object, JSON })
 vm.runInContext(['dune_war_engine.js', 'dune_front_engine.js', 'dune_sixfronts_engine.js'].map(read).join(';\n') + `
 ;this.api = { warNew, warTurn, warForecast, warSeeded, warLandsOf, warTake, WAR_KEYS, WAR_LANDS, WAR_CAP, frontStart, frontClose, frontRewind,
   frontPay, frontAddSquad, frontEmptyPosts, frontMissing, frontLive, frontSpend, frontMen, frontMenOfFoe, FRONT_DAYS, FRONT_FOES_ALIVE,
-  SIX_AIMS, SIX_OWN, SIX_LOAD, SIX_SAB, SIX_AMB, SIX_EVA, SIX_HOLD, SIX_SEEN, sixOn, sixAim, sixScores, sixChoose, sixApply, sixPlan, sixBox,
+  SIX_AIMS, SIX_OWN, SIX_LOAD, SIX_SAB, SIX_AMB, SIX_EVA, SIX_HOLD, SIX_SEEN, sixOn, sixAim, sixScores, sixWhyNot, sixChoose, sixApply, sixPlan, sixBox,
   sixNotice, sixBegin, sixStep, sixSet, sixCharges, sixSaved, sixAsked, sixRoom, sixRoadAt, sixWalkAt, sixLanes, sixMen, sixGroups }`, ctx)
 const S = ctx.api
 const plain = x => JSON.parse(JSON.stringify(x))
@@ -21,6 +21,17 @@ const HOUSES = ['atreides', 'harkonnen', 'corrino', 'fremen', 'smugglers']
   const all = vm.runInContext(body + ';sixLook(null)', world)
   assert.strictEqual(all.live, 7, 'every fighter of the war takes room, those of a council too')
   assert.strictEqual(all.theirs.length, 1)
+}
+// ---------- a forced aim that the war does not give says why ----------
+{
+  const st = S.warNew(), lands = Object.keys(S.WAR_LANDS), house = 'harkonnen'
+  lands.forEach(l => { st.own[l] = 'corrino' })
+  st.own[lands[0]] = st.own[lands[1]] = house
+  assert.deepStrictEqual(plain(S.sixWhyNot(st, house, lands[2], 'evacuate')), ['sf_op_no_lands', 3, 2])
+  st.own[lands[2]] = house
+  const no = S.sixWhyNot(st, house, lands[3], 'evacuate'), given = S.sixScores(st, house, lands[3]).evacuate
+  assert.strictEqual(no === null, !!given)
+  if (no) assert.strictEqual(no[0], 'sf_op_no_foe')
 }
 // ---------- the choice comes from the war ----------
 // An operation of one aim, on a war that has just begun
@@ -339,15 +350,16 @@ for (const aim of S.SIX_AIMS.slice(1)) {
 function world(aim, more) {
   const noop = () => {}, chain = new Proxy(function () {}, { get: () => chain, apply: () => chain })
   const events = {}, on = name => new Proxy({}, { get: (_, k) => (...a) => { (events[name + '.' + String(k)] = events[name + '.' + String(k)] || []).push(a[a.length - 1]) } })
-  const w = { told: [], blocks: {}, ents: [], items: {}, wakes: [], loaded: true, near: false, refuse: 0, kept: 0, data: {} }
+  const w = { told: [], blocks: {}, ents: [], items: {}, wakes: [], loaded: true, near: false, refuse: 0, kept: 0, data: {}, hills: () => false }
   const list = a => { a.size = () => a.length; a.isEmpty = () => a.length == 0; a.contains = v => a.includes(v); return a }
   const text = (k, ...a) => ({ k, a, color() { return this }, append(o) { this.a.push(o); return this } })
   const box = { Math, Object, JSON, Array, Number, String, Date, console, isNaN,
-    Java: { loadClass: n => n.includes('Thumper') ? { runningBetween: () => !!w.thump } : function (x, y, z) { this.at = [x, y, z] } }, HarvThumper: { runningBetween: () => !!w.thump },
+    Java: { loadClass: n => n.includes('Thumper') ? { runningBetween: () => !!w.thump } : n.includes('IColonyManager') ? { getInstance: () => ({ getColonies: () => [] }) } : function (x, y, z) { this.at = [x, y, z] } }, HarvThumper: { runningBetween: () => !!w.thump },
     joueurs: s => s.players, Text: { of: text, translate: text }, TR: text, TO: () => ({}), TJ: k => k, soundAt: noop, direction: () => 'east', dvButton: () => ({}), dvTellraw: noop, CampHeightmap: {},
     dvCount: (p, id) => w.items[id] || 0, dvTake: (p, id, n) => { w.items[id] -= n }, Item: { of: (id, n) => ({ id, n }) },
     getFaction: () => 'atreides', difficultyName: () => 'standard', warGet: s => JSON.parse(s.war), warPut: (s, st) => { s.war = JSON.stringify(st) }, WAR_TONES: {},
-    fieldLoaded: () => w.loaded, deepNatural: id => id == 'minecraft:sand', deepRock: () => false, deepNear: () => w.near, DEEP_TICKET: {}, $DeepChunk: function () {}, DEEP_KINDS: {},
+    fieldLoaded: () => w.loaded, deepNatural: id => id == 'minecraft:sand', deepRock: () => false, deepNear: (s, g, d) => typeof w.near == 'function' ? w.near(g, d) : w.near, stormPlayers: () => [w.p], DEEP_TICKET: {}, $DeepChunk: function () {}, DEEP_KINDS: {},
+    DEEP_ROUGH: 14, DEEP_TOP: 160, deepBiome: () => false, $Hauteur: {},
     DEEP_STEPS: { new: (s, l, r) => { r.s = w.refuse-- > 0 ? 'seek' : 'shape'; return true }, shape: (s, l, r) => { r.s = 'live'; return true }, bury: (s, l, r) => { r.s = 'clean'; return true }, clean: (s, l, r) => { r.s = 'gone'; return true } },
     wakeStart: () => { w.wakes.push('on'); return 7 }, wakeDrop: () => { w.wakes.push('off') }, addRep: noop, followFront: noop }
   for (const n of ['ServerEvents', 'EntityEvents', 'BlockEvents', 'ItemEvents', 'PlayerEvents']) box[n] = on(n)
@@ -361,7 +373,8 @@ function world(aim, more) {
   w.data.dune_front_site = JSON.stringify({ x: 0, y: 64, z: 0, dx: 1, dz: 0, gun: [] })
   const key = (x, y, z) => x + ' ' + y + ' ' + z
   const level = { isLoaded: () => true, dimension: 'dune:arrakis', getHeight: (_, x, z) => { let y = 64; while (w.blocks[key(x, y, z)]) y++; return y }, getEntities: () => w.ents.filter(e => e.up),
-    getBlock: (x, y, z) => ({ id: w.blocks[key(x, y, z)] || (y < 64 ? 'minecraft:sand' : 'minecraft:air') }), getChunkSource: () => ({ addRegionTicket: () => { w.kept++ }, getChunkNow: () => w.loaded ? {} : null }) }
+    getBlock: (x, y, z) => ({ id: w.blocks[key(x, y, z)] || (y < 64 ? 'minecraft:sand' : 'minecraft:air') }), getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:erg' }),
+    getChunkSource: () => ({ addRegionTicket: () => { w.kept++ }, getChunkNow: () => w.loaded ? {} : null, randomState: () => null, getGenerator: () => ({ getBaseHeight: (x, z) => w.hills(x, z) ? 64 + (Math.abs(x + z) % 5) * 10 : 64 }) }) }
   const p = { uuid: 'a', username: 'a', x: 0, y: 64, z: 0, level, sneak: true, isAlive: () => true, isCreative: () => false, isSpectator: () => false, isCrouching: () => p.sneak,
     tell: t => w.told.push(t.k), addTag: noop, removeTag: noop, give: i => { w.items[i.id] = (w.items[i.id] || 0) + i.n }, getTags: () => list([]), persistentData: { getString: () => '' } }
   const players = list([p])
@@ -431,6 +444,43 @@ const stand = (w, i, at) => w.ours().filter((e, k) => at.length && k % at.length
   assert(asked && w.told.includes('sf_lift'))
   clean(w, 'won')
 }
+{ // hilly around the planned place: the machine goes to flat sand farther off, and the House is told
+  const w = world('harvest')
+  w.refuse = 9 // the nine places around the plan
+  w.hills = (x, z) => Math.hypot(x, z) < 190 && !(z > 40) // flat on one side only
+  w.tick(200)
+  assert.strictEqual(w.front().aim, 'harvest')
+  assert(w.A.sixReady(w.s, w.p, w.front()) && w.told.includes('sf_rig_far'))
+  const rig = JSON.parse(w.data.dune_six_rig).site, far = Math.hypot(rig.x + 25, rig.z + 39)
+  assert(far >= 108 && far <= 211, 'a walk from the depot, not more: ' + far)
+  assert(!w.hills(rig.x + 25, rig.z + 39))
+}
+{ // someone stays on the field of the machine: they are told, and the harvest does not turn into a defence for it
+  const w = world('harvest'), mid = S.sixPlan('harvest', { x: 0, y: 64, z: 0, dx: 1, dz: 0 }, w.front().posts).rig
+  w.near = true; w.p.x = mid.x; w.p.z = mid.z
+  w.tick(1100)
+  assert.strictEqual(w.front().aim, 'harvest')
+  assert(w.told.includes('sf_rig_wait'))
+  w.near = false
+  w.tick(60)
+  assert(w.A.sixReady(w.s, w.p, w.front()))
+}
+{ // a player at the depot never holds back a far place
+  const w = world('harvest'), box = (g, d) => Math.hypot(g.x + 25, g.z + 39) > 120 && Math.abs(g.x + 25) < d + 13.5 && Math.abs(g.z + 39) < d + 27
+  w.refuse = 9
+  w.hills = (x, z) => x < 60 || z < 50 // flat on the diagonal only
+  w.near = box
+  w.tick(200)
+  assert(w.A.sixReady(w.s, w.p, w.front()), 'the machine came')
+}
+{ // hills everywhere: no chunk is loaded for nothing
+  const w = world('harvest')
+  w.refuse = 9
+  w.hills = () => true
+  w.tick(200)
+  assert.strictEqual(w.front().aim, 'hold')
+  assert(!w.data.dune_six_rig)
+}
 { // no ground at all: the operation becomes a defence, and can be begun
   const w = world('harvest'), land = w.front().land
   w.refuse = 99
@@ -478,7 +528,7 @@ const stand = (w, i, at) => w.ours().filter((e, k) => at.length && k % at.length
   assert.strictEqual(w.front().state, 'open')
   assert.strictEqual(w.front().have.powder, 0, 'the charges are out: the powder does not come back')
   w.s.players.push(w.p)
-  w.tick(12)
+  w.tick(16)
   assert.deepStrictEqual(Object.keys(w.blocks), [])
 }
 { // ambush: a charge on the road, a wall across it, the escort killed, two carts taken

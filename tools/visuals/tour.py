@@ -92,9 +92,10 @@ GRIDS = [
     ('tour_war.jpg', 'WAR AND TRADE', 'Raids, votes, the arena and the quest book', 2, .5625, [
         ('war_raid', 'A raid on your colony'), ('05.18.30', 'CHOAM shares and votes'),
         ('04.55.43', 'The arena of Giedi Prime'), ('story_bg', 'One quest story per House')]),
-    ('tour_warstory.jpg', 'THE WAR STORY', 'Screenshots from the game', 1, .5625, [
-        ('avantposte', 'An outpost and its garrison'), ('bataille.', 'Soldiers on a battlefield'),
-        ('fenetre_conseil', 'The council closes an age (game set to French)')]),
+    ('tour_warstory.jpg', 'THE WAR STORY', 'Screenshots from the game', 2, .5625, [
+        ('choose_house', 'First, choose your House'), ('front_squads', 'Squads at the front depot'),
+        ('squad_on', 'A squad on the sand'), ('dig_shrine', 'A field dig'),
+        ('era4_cart', 'Age 4: a cart and its guards'), ('age_window', 'A second cycle: legacies kept')]),
     ('tour_late.jpg', 'LATE GAME', 'What waits at the end', 2, .5625, [
         ('show_green', 'Greening Arrakis'), ('show_atomic2', 'Family atomics'),
         ('s6_hold', "In the Heighliner's hold"), ('show_jihad', 'The Jihad on other worlds'),

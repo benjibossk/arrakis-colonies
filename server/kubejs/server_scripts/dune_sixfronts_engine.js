@@ -55,6 +55,15 @@ function sixScores(st, house, land) {
   if (own.length >= 3) out.evacuate = { score: 7.5 + cut((12 - st.men[lost]) * 0.5, 4), land: lost, foe: foe, why: 'evacuate' }
   return out
 }
+// Why the war gives this House no such aim: [text key, figures...], or null when it can be given
+function sixWhyNot(st, house, land, aim) {
+  if (sixScores(st, house, land)[aim]) return null
+  if (SIX_OWN.indexOf(aim) < 0) return ['sf_op_no']
+  const held = warLandsOf(st, house).length, need = aim == 'evacuate' ? 3 : 2
+  if (held < need) return ['sf_op_no_lands', need, held]
+  if (!sixFoeOf(st, house)) return ['sf_op_no_foe']
+  return ['sf_op_no_spice']
+}
 // The aims of the last operations weigh on the choice: never the same twice running, the forgotten ones come back
 function sixChoose(st, house, land) {
   const all = sixScores(st, house, land), past = st.frontAims || []

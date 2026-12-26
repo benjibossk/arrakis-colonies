@@ -90,6 +90,59 @@ Six Houses fight for spice and planets on their own. Every 20 minutes of play a 
 
 Type `/dune_war` to see the state of the war and today's order, `/dune_war worlds` to see who holds each land and world and what spice is worth: it is dear when one House holds half of it, cheap when the lands are split. The war waits when nobody is online.
 
+## The war story
+The war of the Houses is also something you play. Swear to a House first: the leader, the front and the missions all follow from that oath. A player who joins late does the same, then picks up the story where the server is. All of it is done with the commands below; most open a card with buttons.
+
+### Leaders and missions
+- `/dune_leaders`: your leader speaks, plans and announces offensives. You answer with gifts, messages and small services. An announced offensive becomes the front operation the next day. `/dune_leaders chronicle` tells what happened.
+- `/dune_mission`: shared missions, listed by age, each with two ways. One mission at a time. They start on Arrakis, at a post planted where you stand. Ways that go to another world need travel to be open. A won mission can be replayed for free, and pays nothing.
+- `/dune_council`: matters of your colony. You must manage it, stand in it, be on Arrakis, and have at least 4 citizens. Some matters need a building. Laws can be adopted and repealed.
+
+### The front
+`/dune_front` shows the operation of your House. One war day is 20 minutes of play, and an operation stays open for 4 war days. The depot takes bread, purified water, gunpowder and iron sheets, and posts need soldiers. Lost land stays lost, and the war goes on.
+- Bring soldiers: a levy needs 10 reputation with your House, a mercenary squad costs 24 solari. A squad is 3 men, you lead 3 groups at most, and a front holds 12 per army.
+- Command them with the baton (follow, hold, attack, escort).
+- The Bene Gesserit has no troops: its operation helps a foe of the leading House.
+- `/dune_wargoods`: goods from your factory. They are a bonus, never required, and they raise the pay.
+
+The state of the war picks one of six aims, never the same twice in a row. The card says why.
+
+| Aim | What you do |
+| --- | --- |
+| Attack | Three waves against a captain and a gun. Plant a charge on the gun. |
+| Hold | Keep soldiers at every post until the time is up. Walls you build slow the enemy. |
+| Harvest | Guard the harvester while it fills. A thumper 80 to 400 blocks away delays the worm. Call the carryall before the worm comes. |
+| Sabotage | A small group, crouching. Put 2 charges on 3 targets, then get 40 blocks away. |
+| Ambush | Hide near the road, stop the carts with charges or by building across it, kill the escort, take 2 carts of 3. |
+| Evacuate | People wait at the depot. Send a group when the carryall has room, with 2 fighters beside it. |
+
+With no ground fit for a harvest, that operation turns into a defence after 15 minutes of waiting.
+
+`/dune_battle` is the great battle. It needs 2 or 3 operations won, and a House that fights in the open.
+
+### Around the war
+- `/dune_company`: muster orders from your own colony (squads by barracks level), and the officer you turned.
+- `/dune_convoy`: take goods to the front or to an outpost by road. It can be ambushed.
+- `/dune_outpost`: a fort of your own, to feed and defend. It makes a little spice.
+- `/dune_raid`: from Arrakis, with open flat sand in front of you. Get into an enemy fort, copy the orders, leave unseen. Guards patrol, see, hear and raise the alarm. Crouch and keep a guard in view to learn their round.
+- `/dune_dig`: field digs on Arrakis. A clue leads to a camp; probe with a brush, open the layers, clean the pieces on a water cauldron and join them at a smithing table. Then give the object to the Fremen, display it or sell it: one choice, for good.
+- `/dune_town`: your colony in the war, if you manage it and a front is open. Give one order per operation while you are in town: feed the town or feed the front. It sends support squads, a kitchen, surgeons or shelters, by building level. Wounded soldiers walk back to town, where hospital beds heal them.
+- `/dune_contracts`: a cargo to load at a spaceport and deliver under a rule (fragile, contraband, urgent and others). One at a time, 148 solari a day at most.
+- `/dune_tender`: the CHOAM call for tenders. Run one of your factory lines under two constraints.
+- `/dune_plans`, `/dune_champion`, `/dune_trade`, `/dune_factory`: rare plans, House champions, trade crates and factory orders.
+
+Contracts, plans, champions, trade and factory orders open with travel: after the first spice harvest, or at 25 reputation.
+
+### The five ages
+`/dune_era` shows where the story stands: Dune, The Messiah, The Regency, The God Emperor, The Heretics. Each age has three goals and two turning points where you choose, and it does not end without the players. Council votes are decided at once when more than half of the active players (seen in the last 7 days) agree. Otherwise they close after 24 real hours, and no answer means stay.
+- Age 3, The Regency: tigers, Jacurutu and the qanats. Mending or breaking the qanats changes the desert.
+- Age 4, The God Emperor: after each mission won for the first time, a quota of spice is asked (`/dune_quota`). Pay, hide or refuse. The more the Fish Speakers watch you, the more they take from your profits.
+- Age 5, The Heretics: the exodus (`/dune_exodus`). Ships give berths and walls on Rakis defend it. Each work has two plans, and the one you start closes the other until the next cycle. Not everything fits in the ships. Rakis is lost in the story only: nothing you built is destroyed.
+
+After the second age a new cycle can be voted (72 hours). The war map and the leaders start again, reputation moves halfway back to zero, and you keep one legacy for each age lived. Your base, your colony and your goods are safe.
+
+Not yet played: the colony in the war with a real colony, a raid from start to end on a fort, a harvest front, war goods from a real factory, and any of it with two real players.
+
 ## Skills
 Press `K`. Your House has its own tree. A point comes from each step of its story and from every three orders obeyed. The five schools (Bene Gesserit, Ginaz, Mentat, Planetologist, Trooper) are open to everybody. Their trees cost nothing to enter.
 

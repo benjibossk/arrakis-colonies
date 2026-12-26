@@ -167,11 +167,18 @@ function warTurn(st, rnd) {
     let mine = warLandsOf(st, h).sort((a, b) => st.men[a] - st.men[b])
     if (mine.length > 0 && st.pool[h] > 12) { st.men[mine[0]] = Math.min(30, st.men[mine[0]] + 6); st.pool[h] -= 6 }
   })
+  const courts = WAR_KEYS.filter(h => warHeld(st, h)) // held this morning
   warSisters(st, rnd)
   WAR_KEYS.forEach(h => warAim(st, h, warDaily(st, h)))
   if (typeof frontOpen == 'function') frontOpen(st, rnd)
   if (typeof leadEnd == 'function') leadEnd(st, rnd)
-  return warWinner(st)
+  const winner = warWinner(st)
+  // a House held this morning that reaches its aim today: the sisters were found out too late
+  if (courts.indexOf(winner) >= 0 && st.agents[winner] < WAR_SISTERS) {
+    st.agents[winner] = WAR_SISTERS
+    st.news = st.news.filter(n => n[0] != 'unmasked' || n[1] != winner)
+  }
+  return winner
 }
 
 // Dice that can be thrown again: the day is drawn from st.seed, so the Mentat can play it in advance

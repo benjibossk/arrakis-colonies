@@ -352,9 +352,47 @@ built.tick(20)
 built.natural('minecraft:oak_planks')
 eve.x = built.state().site.x
 eve.z = built.state().site.z
-built.tick(20)
+const lookAround = w => { for (let i = 0; i < 30 && w.state().run.phase == 'clue'; i++) w.tick(20) }
+lookAround(built)
 assert.strictEqual(built.blocks.size, 0)
 assert(built.said.includes('dig.moved'))
+
+// a wall or a chest at the very place: the camp goes beside it at once, and the player does not walk for nothing
+for (const spoil of ['wall', 'chest']) {
+  const w = world(), p = w.player('eve')
+  w.server.players.push(p)
+  w.c.digStart(w.server, p)
+  w.tick(20)
+  const asked = w.state().site
+  p.x = asked.x
+  p.z = asked.z
+  // one column, between the places that used to be looked at
+  if (spoil == 'wall') w.blocks.set(w.key(asked.x + 1, 70, asked.z + 2), 'minecraft:oak_planks')
+  else { w.things.add([asked.x, 70, asked.z].join()); w.full.add([asked.x, 70, asked.z].join()) }
+  lookAround(w)
+  const d = w.state()
+  assert.strictEqual(d.run.phase, 'build', spoil + ': another place close by')
+  assert(!w.said.includes('dig.moved') && w.said.includes('dig.near'), spoil)
+  assert(Math.hypot(d.site.x - asked.x, d.site.z - asked.z) <= 64, spoil + ': close by')
+  const kept = spoil == 'wall' ? [1, 2] : [0, 0]
+  assert(Math.abs(asked.x + kept[0] - d.site.x) > 12 || Math.abs(asked.z + kept[1] - d.site.z) > 12, spoil + ': left alone')
+}
+// beside the place even an empty chest is somebody's
+{
+  const w = world(), p = w.player('eve')
+  w.server.players.push(p)
+  w.c.digStart(w.server, p)
+  w.tick(20)
+  const asked = w.state().site
+  p.x = asked.x
+  p.z = asked.z
+  w.blocks.set(w.key(asked.x, 70, asked.z), 'minecraft:oak_planks')
+  for (let i = -96; i <= 96; i += 4) for (let j = -96; j <= 96; j += 4) if (i || j) w.things.add([asked.x + i, 70, asked.z + j].join())
+  lookAround(w)
+  assert(w.blocks.size == 1 && w.said.includes('dig.moved'), 'no camp on an empty chest beside the place')
+}
+// salt and quartz cannot be told from a building: no file sends anybody to the salt flats
+assert(!/DIG_BIOMES = \[[^\]]*salt/.test(read('server_scripts/dune_dig.js')))
 
 // ---------- the field sites: rules ----------
 const P = A.DFM_PUZZLES, FIELDS = Object.keys(A.DIG_FIELDS)
@@ -488,6 +526,7 @@ function field(id, opts) {
   q.x = q.z = 90000
   if (opts.goods) for (let i = -96; i <= 96; i += 4) for (let j = -96; j <= 96; j += 4) { const k = [p.x + i, 70, p.z + j].join(); w.things.add(k); if (opts.goods == 'full') w.full.add(k) }
   w.tick(20)
+  for (let i = 0; i < 30 && w.state().run.phase == 'clue'; i++) w.tick(20)
   const d = w.state(), sheet = A.DIG_FIELDS[id]
   if (d.run.phase != 'field') return { w, p, q, c }
   const corner = c.dffCorner(id, d.site), o = { x: corner.x + sheet.at[0], y: d.site.base + sheet.at[1], z: corner.z + sheet.at[2] }

@@ -250,7 +250,7 @@ function deepPlace(server, lvl, site) {
   if (!deepLoaded(server, lvl, site)) return true
   let b = deepBox(site), k = DEEP_KINDS[site.k], inner = [], lo = 9999, hi = -9999
   let rocks = 0, top = -9999
-  if (deepOwned(lvl, site) || deepNear(server, site, 100)) return deepReject(server, site)
+  if (deepOwned(lvl, site) || deepNear(server, site, site.near || 100)) return deepReject(server, site)
   for (let x = site.x; x < site.x + b.w; x++) for (let z = site.z; z < site.z + b.l; z++) {
     let y = Number(lvl.getHeight($Hauteur.MOTION_BLOCKING, x, z)) - 1
     let id = String(lvl.getBlock(x, y, z).id)
