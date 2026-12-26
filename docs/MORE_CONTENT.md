@@ -6,9 +6,9 @@ This document adds to `LIVING_STORY.md` and `BOOKS_COVERAGE.md`. The owner's rul
 
 **Short answer**
 
-- With the plan as written, a quick group of four reaches **164 to 168 hours** per profile (E).
-- The thirteen additions bring **51.5 to 59.5 hours** per profile (E): **215.5 to 223.5**. Every profile passes 200, by 15 to 23 hours.
-- **In the low reading no profile passes 200**: 177 to 182. Section 6 says what would close the gap, and at what cost.
+- Counted again from the code ([HOURS.md](HOURS.md)), the pack holds **89 to 114 hours** per profile today for one player alone, probable reading, and 31 to 40 in the low one. The old forecast of the plan is dropped.
+- The thirteen additions bring **51.5 to 59.5 hours** per profile in the first forecast (E). The first three built came out at 13 to 28 % of theirs. **No profile passes 200.**
+- Section 6 says what would close the gap, and at what cost.
 - One step of the whole pack has been timed, once. It took 27 % of its estimate. No total here is a promise.
 
 ---
@@ -29,15 +29,17 @@ This is the group that decides, because the rule is a minimum. Same method as `B
 
 | Hours (E) | Builder | Explorer | Fighter | Colony |
 | --- | --- | --- | --- | --- |
-| Playable today | 14 | 18 | 14 | 25 |
+| Playable before eras 3 to 6, quick group of four (one player alone: [HOURS.md](HOURS.md)) | 14 | 18 | 14 | 25 |
 | Six eras and nine chapters | 118 | 120 | 118 | 122 |
 | 64 operations at 30 minutes | 32 | 32 | 32 | 32 |
 | Six great works | 14 | 14 | 14 | 14 |
-| **Plan, normal reading** | **164** | **166** | **164** | **168** |
-| Missing to 200 | 36 | 34 | 36 | 32 |
-| **Plan, low reading** (60 % instead of 70 %) | **146** | **147** | **146** | **148** |
+| **Recount, built today, one player alone, probable** | **114** | **89** | **92** | **107** |
+| Missing to 200 | 86 | 111 | 108 | 93 |
+| **Recount, low** | **40** | **32** | **31** | **35** |
 
-The low line starts from the 173, 174, 173 and 175 of section 9.2 and removes half of the operations, cut to 60 % like the rest: 27 hours. The 34 unused events are not in this table. At 30 minutes each they are worth 17 hours (14.6 in the low reading), and 13 of them rest on very little text.
+The lines above the recount are the old forecast. They no longer add up to a total.
+
+The old low forecast (146 to 148) started from the 173, 174, 173 and 175 of section 9.2 and removed half of the operations, cut to 60 % like the rest: 27 hours. The 34 unused events are not in this table. At 30 minutes each they are worth 17 hours (14.6 in the low reading), and 13 of them rest on very little text.
 
 ### 1.3 Where the holes are
 
@@ -819,8 +821,7 @@ This is the one large addition with a lasting change of land. The page says it p
 | 12 Named companies | 0 | 0 | 5 | 5 |
 | 13 Goods of the homeland | 4 | 6 | 1 | 6.5 |
 | **Sum (E)** | **59.5** | **55** | **51.5** | **53.5** |
-| Plan before | 164 | 166 | 164 | 168 |
-| **Total, normal reading** | **223.5** | **221** | **215.5** | **221.5** |
+| **Recount, built today, probable** ([HOURS.md](HOURS.md); it already holds the additions that are built) | **114** | **89** | **92** | **107** |
 
 A player who does only the tasks of one profile gets these hours. A player alone who does everything gets more, but the four columns must not be added for a group.
 
@@ -887,7 +888,7 @@ Lot D waits for batch 4 to be merged before starting 12.
 
 ### 6.1 Low reading
 
-All additions at 60 % of their estimate, on top of the low line of 1.2.
+All additions at 60 % of their estimate, on top of the old low forecast. **These totals are dropped**: the recount gives 31 to 40 hours in the low reading ([HOURS.md](HOURS.md)).
 
 | Hours (E) | Builder | Explorer | Fighter | Colony |
 | --- | --- | --- | --- | --- |
@@ -898,7 +899,7 @@ All additions at 60 % of their estimate, on top of the low line of 1.2.
 | With the 34 unused events | 196 | 195 | 191 | 195 |
 | With the reserve below as well | 203 | 201 | 200 | 204 |
 
-**No profile passes 200 in the low reading with this document alone.** Even with every unused event, all stay under. With the reserve they pass by 0 to 4 hours, which is not a margin.
+**No profile passes 200, in the low or in the probable reading**, with the unused events and the reserve or without them.
 
 ### 6.2 The reserve
 
