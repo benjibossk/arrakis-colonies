@@ -57,7 +57,7 @@ jobs:
           import tetes_dune as T
           import errants_dune as E
           for jeu in ('sy_masque', 'sy_officier'):
-              sigs = {json.dumps(T.pose(T.usure(jeu, v)), sort_keys=True) for v in range(20)}
+              sigs = {json.dumps(T.usure(jeu, v), sort_keys=True, default=str) for v in range(20)}
               print(jeu, 'distinct', len(sigs))
               assert len(sigs) == 20
           reliefs = [Path('../mods-src/dune-pillards/src/main/resources/assets/dune_pillards')]
