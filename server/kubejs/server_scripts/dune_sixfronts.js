@@ -666,7 +666,7 @@ function sixAsk(s, p, what) {
 // An operation with a given aim, for the operators
 function sixForce(s, p, aim, house) {
   const st = warGet(s), land = Object.keys(WAR_LANDS).filter(l => st.own[l] != house && st.own[l] != 'bene_gesserit')[0], pick = sixScores(st, house, land)[aim]
-  if (!pick) { const no = sixWhyNot(st, house, land, aim); p.tell(TR(no[0], no[1], no[2]).color('red')); return }
+  if (!pick) { let no = sixWhyNot(st, house, land, aim); p.tell(TR(no[0], no[1], no[2]).color('red')); return }
   if (frontLive(st)) frontEnd(s, st, 'off')
   frontInputs(s, st)
   s.persistentData.putBoolean('dune_front_off', false)
