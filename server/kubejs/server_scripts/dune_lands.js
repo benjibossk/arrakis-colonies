@@ -23,55 +23,89 @@ const landsGroup = (op, what) => 'land-' + op.house + '-' + what
 // far blocks from the battery towards the start, side blocks across
 const landsPoint = (op, far, side) => ({ x: op.site.x + op.site.dx * far - op.site.dz * side, z: op.site.z + op.site.dz * far + op.site.dx * side })
 const landsCovers = op => (LANDS_COVER[op.plan] || []).map(c => landsPoint(op, c[0], c[1]))
-const landsPosts = op => Array.from([[0, -40], [35, 20], [-35, 20]]).map(q => ({ x: op.site.x + q[0], z: op.site.z + q[1] }))
+const landsPosts = op => landsSpots('habbanya', op.site)
 const landsFlags = op => op.land == 'habbanya' ? landsPosts(op) : [{ x: op.site.x, z: op.site.z }]
 const landsOff = (en, at) => Math.hypot(en.x - at.x, en.z - at.z)
 const landsNear = (s, op) => op.site ? fieldNear(s, op.site, 90).filter(p => getFaction(p) == op.house) : []
 
-// Open sand 270 to 400 blocks away, clear of everything the war already placed. No chunk is loaded for it
+// Places where people live, or that are worth a visit: no war is brought there. The same reading as duneOriginClear (main.js),
+// with a list of our own; no chunk is loaded for it
+const LANDS_HOMES = ['arrakis_sites', 'fremen_village', 'harvester_harkonnen', 'harvester_smugglers', 'thopter_landing', 'arrakeen', 'carthag', 'alia_temple',
+  'imperial_keep', 'veterans_district', 'terraformer', 'guild_house']
+const LANDS_ALONE = 5 // chunks
+const LANDS_LOOKS = 12, LANDS_MOVES = 5, LANDS_HEIGHTS = 60 // looks at one site, sites, natural heights read in one choice
+function landsHomes(level) {
+  const state = level.getChunkSource().getGeneratorState(), sets = []
+  state.possibleStructureSets().forEach(h => { if (LANDS_HOMES.indexOf(String(h.getRegisteredName()).replace('dune:', '')) >= 0) sets.push(h) })
+  return q => sets.some(h => state.hasStructureChunkInRange(h, Math.floor(q.x) >> 4, Math.floor(q.z) >> 4, LANDS_ALONE) === true)
+}
+// Open sand 270 to 400 blocks away, further after two bad sites, clear of everything the war already placed and of the
+// places of the world. No chunk is loaded for it: the heights are those of the generator, few, and the ground is judged on the spot
 function landsPick(s, op, p) {
   const level = frontLevel(s), points = frontColonies(s), front = frontSite(s), field = typeof battleSite == 'function' ? battleSite(s) : null
-  const from = p && String(p.level.dimension) == FRONT_DIM ? p : duneOrigin(s), sides = [[1, 0], [0, 1], [-1, 0], [0, -1]]
+  const from = p && String(p.level.dimension) == FRONT_DIM ? p : duneOrigin(s), sides = [[1, 0], [0, 1], [-1, 0], [0, -1]], further = 1 + Math.floor((op.moves || 0) / 2)
+  const src = level.getChunkSource(), home = landsHomes(level)
+  const nature = (x, z) => Number(src.getGenerator().getBaseHeight(Math.floor(x), Math.floor(z), $Hauteur.WORLD_SURFACE_WG, level, src.randomState()))
+  let read = 0, spare = null
   if (field) battlePoints(field).forEach(q => points.push({ x: q.x, z: q.z }))
   if (front) points.push({ x: front.x, z: front.z })
   landsOps(s).filter(q => q !== op && !!q.site).forEach(q => points.push({ x: q.site.x, z: q.site.z }))
   for (let i = 0; i < 120; i++) {
-    let a = Math.random() * Math.PI * 2, d = 270 + Math.random() * (130 + i * 3)
+    let a = Math.random() * Math.PI * 2, d = (270 + Math.random() * (130 + i * 3)) * further
     let x = Math.floor(from.x + Math.cos(a) * d), z = Math.floor(from.z + Math.sin(a) * d), dir = sides[i % 4]
-    if (!frontClear(points, x, z) || (i < 90 && !frontErg(level, x, z))) continue
-    return { x: x, z: z, dx: dir[0], dz: dir[1], firm: false, built: [] }
+    if (!frontClear(points, x, z) || !frontErg(level, x, z)) continue
+    let site = { x: x, z: z, dx: dir[0], dz: dir[1], firm: false, built: [] }, spots = landsSpots(op.land, site)
+    if (spots.some(q => !frontErg(level, Math.floor(q.x), Math.floor(q.z))) || (op.land == 'habbanya' ? spots : [site, spots[4]]).some(q => home(q))) continue
+    if (!spare) spare = site
+    if (read >= LANDS_HEIGHTS) break
+    let flat = spots.every(q => {
+      let low = 9999, high = -9999
+      return Array.from([[0, 0], [-8, -8], [8, 8], [-8, 8], [8, -8]]).every(c => {
+        let y = nature(q.x + c[0], q.z + c[1])
+        read++
+        low = Math.min(low, y)
+        high = Math.max(high, y)
+        return high - low <= LANDS_ROUGH
+      })
+    })
+    if (flat) return site
   }
-  return null
+  return spare
 }
-// The ground is seen for the first time: the flattest place around, or another site. Nothing is dug or levelled
-function landsFirm(s, op, near) {
-  const level = frontLevel(s), site = op.site
-  if (op.moves === undefined) op.moves = 0
-  if (near.some(p => immInBase(p) === true) && op.moves < 6) {
-    let other = landsPick(s, op, near[0])
-    op.moves++
-    if (other) { op.site = other; near.forEach(p => p.tell(TR('lnd.moved').color('yellow'))); landsPut(s) }
+// This site will not do: another one, further each time. After the last one the operation is called off, and everything comes back
+function landsMove(s, op, near) {
+  op.moves = (op.moves || 0) + 1
+  if (op.moves > LANDS_MOVES) {
+    Object.keys(op.spent || {}).forEach(id => fieldGive(s, id, 'dune:solari', op.spent[id]))
+    landsDrop(s, op, 'lnd.no.ground')
     return
   }
-  const ends = c => op.land == 'habbanya' ? landsPosts({ site: c }) : [0, 30, LANDS_START].map(k => landsPoint({ site: c }, k, 0))
-  let best = null, rough = 999
-  for (let n = 0; n < 12; n++) {
-    let c = Object.assign({}, site, { x: site.x + (n ? Math.floor(Math.random() * 41) - 20 : 0), z: site.z + (n ? Math.floor(Math.random() * 41) - 20 : 0) }), list = ends(c)
-    if (list.some(q => !fieldLoaded(s, q.x, q.z))) continue
-    let high = list.map(q => frontHigh(level, Math.floor(q.x), Math.floor(q.z)))
-    let bad = Math.max.apply(null, list.map(q => campRelief(level, Math.floor(q.x), Math.floor(q.z)))) + (Math.max.apply(null, high) - Math.min.apply(null, high)) / 3
-    if (bad < rough) { rough = bad; best = c }
-  }
-  if (!best) return // not loaded yet
-  if (rough > 12 && op.moves < 3) {
-    let other = landsPick(s, op, near[0])
-    op.moves++
-    if (other) { op.site = other; near.forEach(p => p.tell(TR('lnd.moved').color('yellow'))); landsPut(s); return }
-  }
-  best.firm = true
-  op.site = best
+  const other = landsPick(s, op, near[0])
+  if (other) { op.site = other; near.forEach(p => p.tell(TR('lnd.moved').color('yellow'))) }
   landsPut(s)
-  near.forEach(p => landsCard(s, p))
+}
+// The ground is seen for the first time: the site itself or a few steps from it, only if every place of the operation is
+// even enough and a soldier can walk from one to the other. A few looks each second. Nothing is dug or levelled
+function landsFirm(s, op, near) {
+  const level = frontLevel(s), site = op.site, high = (x, z) => frontHigh(level, x, z)
+  if (near.some(p => immInBase(p) === true)) { landsMove(s, op, near); return }
+  for (let n = 0; n < 4; n++) {
+    let first = !site.looks, c = Object.assign({}, site, { x: site.x + (first ? 0 : Math.floor(Math.random() * 41) - 20), z: site.z + (first ? 0 : Math.floor(Math.random() * 41) - 20) })
+    let spots = landsSpots(op.land, c).map(q => ({ x: Math.floor(q.x), z: Math.floor(q.z) }))
+    if (spots.some(q => !fieldLoaded(s, q.x - 8, q.z - 8) || !fieldLoaded(s, q.x + 8, q.z + 8))) { if (first) return; continue }
+    site.looks = (site.looks || 0) + 1
+    if (spots.every(q => campRelief(level, q.x, q.z) <= LANDS_ROUGH)) {
+      if (!landsWays(op.land, c).every(way => landsWalk(high, way))) break // one site walked each second
+      delete c.looks
+      c.firm = true
+      op.site = c
+      landsPut(s)
+      near.forEach(p => landsCard(s, p))
+      return
+    }
+    if (site.looks >= LANDS_LOOKS) break
+  }
+  if (site.looks >= LANDS_LOOKS) landsMove(s, op, near)
 }
 function landsRaise(s, op) {
   landsFlags(op).forEach((at, i) => {
@@ -173,6 +207,12 @@ function landsCard(s, p) {
     else p.tell(TR('lnd.ready', Math.round(landsReady(op) * 100), op.men.length, op.foes).color('gray'))
     if (op.plan == 'pay') p.tell(TR('lnd.purse', op.paid.solari || 0, landsCoin(op)).color('gray'))
   }
+  // what the captains said, side by side: the riddle is read here
+  if (op.land == 'habbanya' && op.plan != 'fight') op.posts.forEach((o, i) => {
+    if (!o.met) return
+    let word = landsWord(op, i)
+    p.tell(TR('lnd.heard', landsPostName(i), landsThing(word.self), landsPostName(landsNext(i)), landsThing(word.next)).color('white'))
+  })
   if (op.state == 'work') {
     if (op.land == 'imperial_basin') {
       add('launch', 'gold', 'launch')
@@ -262,6 +302,14 @@ function landsGo(s, p) {
   if (no) return landsNo(p, no)
   if (frontFar(p, at.x, at.z) > 14) { p.tell(TR('lnd.no.start', Math.floor(at.x), Math.floor(at.z)).color('red')); return false }
   landsMeasure(s, op)
+  // no cover at all: said before it is too late
+  const id = frontId(p) + ' bare', now = Date.now()
+  if (landsReady(op) == 0 && (!landsMem.sure[id] || now - landsMem.sure[id] > 10000)) {
+    landsMem.sure[id] = now
+    p.tell(TR('lnd.go.bare').color('red'))
+    return false
+  }
+  delete landsMem.sure[id]
   landsLaunch(op)
   landsBegun(s, op, 'lnd.go.' + op.plan)
   return true
@@ -275,11 +323,18 @@ function landsBegun(s, op, key, a) {
   })
   soundAt(frontLevel(s), op.site.x, frontHigh(frontLevel(s), op.site.x, op.site.z), op.site.z, 'minecraft:event.raid.horn', 'hostile', 4, 1)
 }
+// Work already done is not paid back, unless the operation finds no ground at all (landsMove)
+function landsSpent(op, p, n) {
+  const id = frontId(p)
+  op.spent = op.spent || {}
+  op.spent[id] = (op.spent[id] || 0) + n
+}
 function landsDig(s, p) {
   const op = landsMine(s, p)
   if (!op || op.state != 'work' || op.land != 'imperial_basin' || op.hired) return landsNo(p, 'none')
   if (!landsTakes(s, p, { solari: LANDS_HIRE })) return false
   op.hired = true
+  landsSpent(op, p, LANDS_HIRE)
   landsPut(s)
   p.tell(TR('lnd.hired').color('green'))
   return true
@@ -289,6 +344,7 @@ function landsScout(s, p) {
   if (!op || op.known) return landsNo(p, 'none')
   if (!landsTakes(s, p, { solari: LANDS_LOOK })) return false
   op.known = true
+  landsSpent(op, p, LANDS_LOOK)
   landsPut(s)
   landsFact(p, op)
   return true
@@ -339,10 +395,10 @@ function landsTalk(s, p) {
   const o = op.posts[i], say = (key, a, b) => p.tell(TR('lnd.says', landsPostName(i), TR(key, a === undefined ? '' : a, b === undefined ? '' : b)).color('white'))
   op.hands[frontId(p)] = 1
   if (o.state != 'held') { say('lnd.talk.' + o.state); landsPut(s); return true }
-  const next = landsNext(i), row = []
+  const next = landsNext(i), word = landsWord(op, i), row = []
   say(o.after < 0 ? 'lnd.talk.first' : 'lnd.talk.after', o.after < 0 ? '' : landsPostName(o.after))
-  say('lnd.talk.wants', landsPostName(next), TR('front.need.' + op.posts[next].want))
-  say(landsWord(op, i) ? 'lnd.talk.crook' : 'lnd.talk.straight', landsPostName(next))
+  say('lnd.talk.self', landsThing(word.self))
+  say('lnd.talk.wants', landsPostName(next), landsThing(word.next))
   if (landsMeet(op, i)) landsFact(p, op)
   landsPut(s)
   if (op.plan == 'pay') row.push(dvButton('lnd.button.pay', 'gold', '/dune_lands pay', landsCoin(op)))
@@ -459,10 +515,39 @@ function landsMeasure(s, op) {
 }
 // Where the men stand: [place, order]
 function landsAnchor(op) {
-  if (op.land == 'habbanya') return op.at >= 0 ? [landsPosts(op)[op.at], 'attack'] : op.state == 'fight' && op.hunt ? [op.hunt, 'attack'] : [op.site, 'hold']
+  if (op.state == 'fight' && op.pit) return [op.pit, 'attack']
+  if (op.land == 'habbanya') return op.state != 'fight' ? [op.site, 'hold'] : (op.at < 0 || op.rushed) && op.hunt ? [op.hunt, 'attack'] : op.at >= 0 ? [landsPosts(op)[op.at], 'attack'] : [op.site, 'hold']
   if (op.assault) return [op.site, 'attack']
   if (op.leg == 0) return [landsPoint(op, LANDS_START, 0), 'hold']
   return [landsPoint(op, op.plan == 'wall' ? LANDS_COVER.wall[op.leg - 1][0] : LANDS_START - 15 * op.leg, 0), 'hold']
+}
+// Nobody fell for a while: the two sides cannot reach each other. Both are set down again on the ground where a player stands
+function landsPull(op, near) {
+  op.pit = { x: Math.floor(near[0].x), z: Math.floor(near[0].z) }
+  op.regroup = true
+}
+// The place at this distance whose height is the nearest to that of the middle
+function landsBeside(s, at, far) {
+  const level = frontLevel(s), y = frontHigh(level, Math.floor(at.x), Math.floor(at.z))
+  let best = at, gap = 999
+  Array.from([[1, 0], [0, 1], [-1, 0], [0, -1]]).forEach(d => {
+    let q = { x: at.x + d[0] * far, z: at.z + d[1] * far }
+    if (!fieldLoaded(s, q.x, q.z)) return
+    let g = Math.abs(frontHigh(level, Math.floor(q.x), Math.floor(q.z)) - y)
+    if (g < gap) { gap = g; best = q }
+  })
+  return best
+}
+const landsToward = (a, b, far) => { const n = Math.max(1, landsOff(a, b)); return { x: a.x + (b.x - a.x) / n * far, z: a.z + (b.z - a.z) / n * far } }
+// Where the enemies come from: behind what they hold, away from the players; those of a signal from the side of their post
+function landsSource(s, op, at, from) {
+  if (op.pit) return landsBeside(s, at, 10)
+  if (op.land == 'imperial_basin') return landsPoint(op, -10, 0)
+  const posts = landsPosts(op)
+  if (op.at < 0) return landsBeside(s, at, 24)
+  if (op.rushed && op.hunt) return landsOff(at, posts[op.at]) > 30 ? landsToward(at, posts[op.at], 24) : posts[op.at]
+  if (op.side >= 0) return landsToward(at, posts[op.side], 16)
+  return landsToward(at, from, -Math.min(8, landsOff(at, from)))
 }
 // The view follows the figures: missing men appear, those too many leave, orders change with the place
 function landsStand(s, ix, op) {
@@ -482,27 +567,29 @@ function landsStand(s, ix, op) {
     landsMem.post[op.house] = word
   }
   // they come from the start of the pan, or from where the players are: never out of thin air at the battery
-  const from = op.land == 'habbanya' && fight ? landsRear(s, op, at[0]) : op.assault ? landsPoint(op, 15, 0) : at[0]
+  const from = fight && (op.pit || op.land == 'habbanya') ? landsRear(s, op, at[0]) : op.assault ? landsPoint(op, 15, 0) : at[0]
   Object.keys(have).forEach(k => { for (let n = have[k]; n > 0; n--) fieldSummon(s, ix, key, k, 'ours', from, at[0], at[1], '') })
   if (!fight || (op.land == 'imperial_basin' && !op.assault)) return
-  const kinds = FRONT_FOES[op.foe], aim = op.land == 'imperial_basin' ? at[0] : from
+  const kinds = FRONT_FOES[op.foe], aim = op.land == 'imperial_basin' && !op.pit ? at[0] : from
   const room = Math.min(3, op.foes - g.theirs.length, LANDS_ALIVE - g.theirs.length)
-  // enemies come from behind what they hold, away from the players
-  const out = op.land == 'imperial_basin' ? landsPoint(op, -10, 0) : op.at < 0 ? { x: aim.x + 24, z: aim.z } : { x: 2 * at[0].x - from.x, z: 2 * at[0].z - from.z }
+  const out = landsSource(s, op, at[0], from)
   for (let i = 0; i < room; i++) fieldSummon(s, ix, key, kinds[(op.foes + i) % kinds.length], 'theirs', out, aim, 'attack', '')
 }
-// Behind the players, at most 12 blocks from the first of them
+// Behind the players, at most 12 blocks from the first of them, on ground of the same height; where they fight if the players went away
 function landsRear(s, op, at) {
   const p = landsNear(s, op).sort((a, b) => landsOff(a, at) - landsOff(b, at))[0]
-  if (!p) return at
+  if (!p || landsOff(p, at) > 40) return at
   const far = Math.max(1, landsOff(p, at)), q = { x: p.x + (p.x - at.x) / far * 6, z: p.z + (p.z - at.z) / far * 6 }
-  return fieldLoaded(s, q.x, q.z) ? q : at
+  if (!fieldLoaded(s, q.x, q.z)) return at
+  return Math.abs(frontHigh(frontLevel(s), Math.floor(q.x), Math.floor(q.z)) - p.y) > 4 ? { x: p.x, z: p.z } : q
 }
-// One captain at each post, on the side he serves. During a hunt, those not won over keep out of sight:
-// the men of the players strike down any enemy within 28 blocks, and a captain struck down is no longer for sale
+// One captain at each post, on the side he serves. During any fight, and while soldiers are still on their way back from one,
+// those not won over keep out of sight: the men of the players strike down any enemy within 28 blocks, and a captain struck
+// down is no longer for sale
 function landsCaptainsStand(s, ix, op) {
+  const men = fieldGroup(ix, landsGroup(op, 'm')).ours
   landsPosts(op).forEach((at, i) => {
-    let g = fieldGroup(ix, landsGroup(op, i)), o = op.posts[i], want = o.state == 'held' ? (op.at == i || (op.state == 'fight' && op.at < 0) ? '' : 'theirs') : o.state == 'bought' || o.state == 'turned' ? 'ours' : ''
+    let g = fieldGroup(ix, landsGroup(op, i)), o = op.posts[i], want = o.state == 'held' ? (op.state == 'fight' || men.some(m => landsOff(m, at) < 34) ? '' : 'theirs') : o.state == 'bought' || o.state == 'turned' ? 'ours' : ''
     let all = g.ours.concat(g.theirs), right = want ? g[want] : []
     all.forEach(en => { if (right.indexOf(en) != 0) en.discard() })
     if (!want || right.length || !fieldLoaded(s, at.x, at.z) || !fieldNear(s, at, LANDS_SHOWN).length) return
@@ -552,18 +639,41 @@ function landsBasin(s, op, near) {
     if (ev.what == 'salvo') landsFire(s, op, ev, near)
     else if (ev.what == 'won') landsWon(s, op)
     else if (ev.what == 'lost') landsLost(s, op)
-    else near.forEach(p => p.tell(TR('lnd.fight.' + ev.what).color(ev.what == 'warn' ? 'red' : 'yellow')))
+    else {
+      if (ev.what == 'stuck') landsPull(op, near)
+      near.forEach(p => p.tell(TR('lnd.fight.' + ev.what).color(ev.what == 'warn' ? 'red' : 'yellow')))
+    }
   })
   fieldBar(s, near, op.assault ? TJ('lnd.bar.assault', 'red', String(op.foes), String(op.men.length)) : TJ('lnd.bar.salvo', 'gold', String(op.salvo), String(op.men.length)))
 }
+// What the players read of a fight in Habbanya
+function landsNews(op, ev) {
+  if (ev.what == 'sign') return ev.posts.map(i => TR('lnd.fight.sign', landsPostName(i), op.signs[i].due - op.t).color('red'))
+  if (ev.what == 'cut') return [TR('lnd.fight.cut', landsPostName(ev.post)).color('green')]
+  if (ev.what == 'help') return [TR('lnd.fight.help', landsPostName(ev.post), ev.n).color('red')]
+  return [TR('lnd.fight.' + ev.what).color(ev.what == 'taken' || ev.what == 'clear' ? 'green' : 'yellow')]
+}
 function landsErg(s, op, near) {
+  const posts = landsPosts(op)
   if (op.state == 'fight') {
-    landsBrawl(op, { near: near.length }).forEach(ev => {
+    landsBrawl(op, { near: near.length, at: [0, 1, 2].filter(i => near.some(p => landsOff(p, posts[i]) <= 6)) }).forEach(ev => {
       if (ev.what == 'won') landsWon(s, op)
       else if (ev.what == 'lost') landsLost(s, op)
-      else near.forEach(p => p.tell(TR('lnd.fight.' + ev.what, ev.n || '').color(ev.what == 'help' ? 'red' : 'green')))
+      else {
+        if (ev.what == 'stuck') landsPull(op, near)
+        landsNews(op, ev).forEach(text => near.forEach(p => p.tell(text)))
+      }
     })
-    fieldBar(s, near, TJ('lnd.bar.assault', 'red', String(op.foes), String(op.men.length)))
+    if (op.state != 'fight' || landsGet(s).ops[op.house] !== op) return
+    // a column of smoke and the usual light over each signal still burning
+    const lit = Object.keys(op.signs || {}).map(Number).sort((a, b) => op.signs[a].due - op.signs[b].due), level = frontLevel(s)
+    lit.forEach(i => {
+      let at = posts[i], x = Math.floor(at.x), z = Math.floor(at.z)
+      if (!fieldLoaded(s, x, z)) return
+      if (op.t % 2 == 0) frontRun(s, `particle minecraft:campfire_signal_smoke ${x + 0.5} ${frontHigh(level, x, z) + 2} ${z + 0.5} 0.2 0.5 0.2 0.02 4 force`)
+      near.forEach(p => landsMark(s, p, at))
+    })
+    fieldBar(s, near, lit.length ? TJ('lnd.bar.signal', 'red', TO('lnd.post.' + lit[0]), String(op.signs[lit[0]].due - op.t), String(op.foes)) : TJ('lnd.bar.assault', 'red', String(op.foes), String(op.men.length)))
     return
   }
   if (!landsLeft(op) && op.state == 'work') { landsWon(s, op); return }
@@ -571,6 +681,15 @@ function landsErg(s, op, near) {
     op.hunt = { x: Math.floor(near[0].x), z: Math.floor(near[0].z) }
     landsBegun(s, op, 'lnd.go.hunt')
     return
+  }
+  // the last post does not wait to be attacked
+  if (near.length && op.plan == 'fight' && landsLeft(op) == 1 && !landsHeld(s, op)) {
+    if (landsRush(op)) {
+      op.hunt = { x: Math.floor(near[0].x), z: Math.floor(near[0].z) }
+      landsBegun(s, op, 'lnd.go.rush', landsPostName(op.at))
+      return
+    }
+    if (op.rush > 0) fieldBar(s, near.filter(p => landsHere(p, op) < 0), TJ('lnd.bar.rush', 'red', String(op.rush)))
   }
   near.forEach(p => {
     let i = landsHere(p, op)
@@ -591,6 +710,15 @@ function landsSecond(s, ix) {
     if (d.ops[op.house] !== op) return
     if (was != op.state || (op.state == 'fight' && op.t % 5 == 0)) landsPut(s)
     if (was == 'fight' && op.state != 'fight') { let g = fieldGroup(ix, landsGroup(op, 'm')); g.theirs.forEach(en => en.discard()); g.theirs = [] }
+    if (op.regroup) {
+      let m = fieldGroup(ix, landsGroup(op, 'm'))
+      m.ours.concat(m.theirs).forEach(en => en.discard())
+      m.ours = []
+      m.theirs = []
+      delete op.regroup
+      delete landsMem.post[op.house]
+      landsPut(s)
+    }
     if (!landsSeen(s, op)) return
     if (op.state == 'fight') near.forEach(p => fieldFighters(p))
     if (op.land == 'habbanya') landsCaptainsStand(s, ix, op)

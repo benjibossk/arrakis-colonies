@@ -17,6 +17,9 @@ const LANDS_COVER = { wall: [[45, 0], [30, 0], [15, 0]], guns: [[35, 25]], feint
 const LANDS_START = 60, LANDS_RANGE = 52, LANDS_WIDE = 7   // built columns, two blocks high, that make a full wall
 const LANDS_SALVO = 14, LANDS_WARN = 4, LANDS_BOUND = 6    // seconds
 const LANDS_LIMIT = 900, LANDS_AWAY = 60, LANDS_ALIVE = 12 // seconds, seconds, enemies at the same time
+const LANDS_STILL = 90                                     // seconds of a fight in which nobody falls: the two sides cannot reach each other
+const LANDS_ROUGH = 16, LANDS_LANE = 6                     // blocks: the relief of a place, the half width of a way
+const LANDS_CALL = [35, 55], LANDS_CUT = 3, LANDS_RUSH = 45 // seconds: when the help arrives, to cut a signal, before the last post attacks
 const LANDS_REST = 8, LANDS_IDLE = 6, LANDS_REPLY = 2      // war days
 const LANDS_COIN = 12, LANDS_HIRE = 24, LANDS_LOOK = 12, LANDS_SHARE = 60 // solari
 const LANDS_WANTS = { bread: 24, water: 12, sheet: 12 }
@@ -65,6 +68,56 @@ function landsGarrison(op) {
   const base = { wall: 8, guns: 12, feint: 5 }[op.plan] || 8
   const more = op.fact == 'reserve' ? { wall: 2, guns: 10, feint: 7 }[op.plan] || 2 : op.fact == 'spotter' && op.plan == 'feint' ? 8 : 0
   return Math.min(48, landsSize(op, base + more))
+}
+
+// ---------- the ground ----------
+// The places a soldier or a player has to reach, whatever the plan, and the ways between them. site: { x, z, dx, dz }
+const landsAt = (c, far, side) => ({ x: c.x + c.dx * far - c.dz * side, z: c.z + c.dz * far + c.dx * side })
+const LANDS_POSTS = [[0, -40], [35, 20], [-35, 20]]
+const landsSpots = (land, c) => land == 'habbanya' ? LANDS_POSTS.map(q => ({ x: c.x + q[0], z: c.z + q[1] }))
+  : [[0, 0], [15, 0], [30, 0], [45, 0], [LANDS_START, 0], [35, 25], [40, 25], [40, -25], [-10, 0]].map(q => landsAt(c, q[0], q[1]))
+// [from, to, both ways]: in Habbanya the help goes from any post to any other
+function landsWays(land, c) {
+  const s = landsSpots(land, c)
+  return land == 'habbanya' ? [[s[0], s[1], true], [s[1], s[2], true], [s[2], s[0], true]] : [[s[4], s[0], false], [s[4], s[6], false], [s[4], s[7], false], [s[8], s[0], false]]
+}
+// rows: the heights across the way, one row for each block of it. A soldier climbs one block and drops three at most:
+// can one who starts in the middle of the first row stand in the middle of the last one?
+function landsPass(rows) {
+  const wide = rows[0].length, mid = (wide - 1) / 2, step = (a, b) => b - a <= 1 && a - b <= 3
+  let ok = rows[0].map((h, i) => Math.abs(i - mid) <= 2)
+  for (let k = 0; k < rows.length; k++) {
+    let row = rows[k]
+    if (k) {
+      let old = rows[k - 1], was = ok
+      ok = row.map((h, i) => [i - 1, i, i + 1].some(j => was[j] === true && step(old[j], h)))
+    }
+    for (let i = 1; i < wide; i++) if (ok[i - 1] && step(row[i - 1], row[i])) ok[i] = true
+    for (let i = wide - 2; i >= 0; i--) if (ok[i + 1] && step(row[i + 1], row[i])) ok[i] = true
+    if (!ok.some(x => x)) return false
+  }
+  return ok.some((x, i) => x && Math.abs(i - mid) <= 2)
+}
+// high: (x, z) => height
+function landsWalk(high, way) {
+  const a = way[0], b = way[1], n = Math.max(1, Math.round(Math.hypot(b.x - a.x, b.z - a.z))), ux = (b.x - a.x) / n, uz = (b.z - a.z) / n, rows = []
+  for (let k = 0; k <= n; k++) {
+    let row = []
+    for (let i = -LANDS_LANE; i <= LANDS_LANE; i++) row.push(high(Math.floor(a.x + ux * k - uz * i), Math.floor(a.z + uz * k + ux * i)))
+    rows.push(row)
+  }
+  return landsPass(rows) && (!way[2] || landsPass(rows.reverse()))
+}
+// One second of a fight at close quarters. '' | stuck: brought together again | drawn: it changed nothing, the fight stops
+function landsStill(op) {
+  const mark = op.foes + '/' + op.men.length + '/' + op.falls
+  if (op.mark != mark) { op.mark = mark; op.still = 0; op.pulled = false; return '' }
+  op.still++
+  if (op.still < LANDS_STILL) return ''
+  op.still = 0
+  if (op.pulled) return 'drawn'
+  op.pulled = true
+  return 'stuck'
 }
 
 // ---------- the plan and its stores ----------
@@ -122,6 +175,8 @@ function landsLaunch(op) {
   op.salvo = LANDS_SALVO
   op.away = 0
   op.assault = false
+  op.mark = ''
+  delete op.pit
 }
 // The operation is broken off: the dead stay dead on both sides
 function landsBack(op) {
@@ -130,9 +185,13 @@ function landsBack(op) {
   op.away = 0
   op.assault = false
   op.at = -1
+  op.signs = {}
+  op.side = -1
+  delete op.rush
+  delete op.pit
 }
 // One second. x: { near, leg (0 to 3, the furthest cover where a player stands), close (a player at the battery) }
-// Gives what happened: warn, salvo (aimed, lost), bound, assault, back, won, lost
+// Gives what happened: warn, salvo (aimed, lost), bound, assault, stuck, drawn, back, won, lost
 function landsCross(op, x, rnd) {
   const out = []
   if (!x.near) {
@@ -143,6 +202,11 @@ function landsCross(op, x, rnd) {
   op.t++
   if (op.assault) {
     if (op.foes <= 0) out.push({ what: 'won' })
+    else {
+      let still = landsStill(op)
+      if (still) out.push({ what: still })
+      if (still == 'drawn') { landsBack(op); return out }
+    }
   } else {
     if (x.leg > op.leg && op.t - op.moved >= LANDS_BOUND) { op.leg++; op.moved = op.t; out.push({ what: 'bound', leg: op.leg }) }
     op.salvo--
@@ -174,10 +238,15 @@ function landsCaptains(op, rnd) {
   op.posts = order.map((x, i) => ({ state: 'held', want: wants[i], after: -1, crook: i == crook, cheated: false, met: false, foes: 0 }))
   order.forEach((i, k) => { op.posts[i].after = k ? order[k - 1] : -1 })
   op.last = order[2]
+  op.lie = 1 + Math.floor(rnd() * 2)
 }
 const landsNext = i => (i + 1) % 3
-// Does captain i say the next one sells twice? The truth, unless captain i is that one
-const landsWord = (op, i) => op.posts[landsNext(i)].crook != op.posts[i].crook
+// What captain i says he lacks himself, and what he says the next one lacks. The one who sells twice is wrong both times:
+// his words clash with those of both others, and the two honest captains agree with each other
+function landsWord(op, i) {
+  const all = Object.keys(LANDS_WANTS), o = op.posts[i], told = w => o.crook ? all[(all.indexOf(w) + (op.lie || 1)) % 3] : w
+  return { self: told(o.want), next: told(op.posts[landsNext(i)].want) }
+}
 const landsLeft = op => (op.posts || []).filter(o => o.state == 'held').length
 function landsMeet(op, i) {
   op.posts[i].met = true
@@ -208,14 +277,30 @@ function landsTurn(op, i, have) {
   o.state = 'turned'
   return 'turned'
 }
-// A post is attacked. The others send three men each while they are held, unless they hate each other
+// A post is attacked. Five seconds later each other post still held lights a signal, unless the captains hate each other;
+// its three men arrive later, except if a player reaches the signal first: the post is not taken while help is on its way.
+// The last post waits for nobody: it attacks
 function landsAttack(op, i) {
   if (op.state != 'work' || op.posts[i].state != 'held') return false
   landsLaunch(op)
   op.at = i
   op.sent = false
+  op.rushed = false
+  op.signs = {}
+  op.side = -1
   op.began = op.t
   op.foes = landsSize(op, op.fact == 'armed' ? 11 : 6)
+  return true
+}
+// One second of peace while the last post alone is held: true when its men come. The player may attack first
+function landsRush(op) {
+  if (op.plan != 'fight' || op.state != 'work' || op.alarm >= 2 || landsLeft(op) != 1) return false
+  op.rush = (op.rush === undefined ? LANDS_RUSH : op.rush) - 1
+  if (op.rush > 0) return false
+  let last = 0
+  op.posts.forEach((o, i) => { if (o.state == 'held') last = i })
+  landsAttack(op, last)
+  op.rushed = true
   return true
 }
 // Twice too much noise: men come for the players
@@ -230,7 +315,8 @@ function landsHunt(op, kind) {
   if (op.plan != 'fight') op.men = op.posts.filter(o => o.state == 'bought' || o.state == 'turned').map(o => kind)
   return true
 }
-// One second of a fight in Habbanya. Gives: help (n), taken (post), clear, back, won, lost
+// One second of a fight in Habbanya. x: { near, at (the posts where a player stands) }
+// Gives: sign (posts), cut (post), help (n, post), taken (post), clear, stuck, drawn, back, won, lost
 function landsBrawl(op, x) {
   if (!x.near) {
     if (++op.away < LANDS_AWAY) return []
@@ -241,18 +327,32 @@ function landsBrawl(op, x) {
   op.away = 0
   op.t++
   const out = [], hunt = op.at < 0
-  if (!hunt && !op.sent && op.t - op.began >= 10) {
+  if (!hunt && !op.sent && op.t - op.began >= 5) {
     op.sent = true
-    let more = op.fact == 'feud' ? 0 : 3 * (landsLeft(op) - 1)
-    if (more > 0) { op.foes += more; out.push({ what: 'help', n: more }) }
+    op.signs = op.signs || {} // a fight saved before there were signals
+    let from = op.fact == 'feud' ? [] : [0, 1, 2].filter(i => i != op.at && op.posts[i].state == 'held')
+    from.forEach((i, k) => { op.signs[i] = { due: op.began + LANDS_CALL[k], cut: 0 } })
+    if (from.length) out.push({ what: 'sign', posts: from })
   }
-  if (op.foes <= 0) {
+  Object.keys(op.signs || {}).forEach(i => {
+    let q = op.signs[i]
+    q.cut = (x.at || []).indexOf(Number(i)) >= 0 ? q.cut + 1 : 0
+    if (q.cut >= LANDS_CUT) { delete op.signs[i]; out.push({ what: 'cut', post: Number(i) }) }
+    else if (op.t >= q.due) { delete op.signs[i]; op.foes += 3; op.side = Number(i); out.push({ what: 'help', n: 3, post: Number(i) }) }
+  })
+  let due = Object.keys(op.signs || {}).length > 0
+  if (op.foes <= 0 && !due) {
     if (hunt) out.push({ what: 'clear' })
     else { op.posts[op.at].state = 'beaten'; out.push({ what: 'taken', post: op.at }) }
     landsBack(op)
     if (op.plan != 'fight') op.men = []
     if (!landsLeft(op)) out.push({ what: 'won' })
   } else if (landsBroken(op)) out.push({ what: 'lost' })
+  else {
+    let still = op.foes > 0 ? landsStill(op) : ''
+    if (still) out.push({ what: still })
+    if (still == 'drawn') { landsBack(op); if (op.plan != 'fight') op.men = [] }
+  }
   return out
 }
 // A captain struck down while nobody was at war: his post scatters, and the whole erg hears it.

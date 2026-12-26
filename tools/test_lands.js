@@ -1,16 +1,20 @@
 // The lands of the war map (dune_lands_engine.js, dune_lands.js): node tools/test_lands.js
 // First the rules alone, with a fixed seed and stand-in players; then the game side on the false server (fake_game.js).
 // The stand-in players are guesses: they rank the plans, they do not measure the game.
-const assert = require('assert'), vm = require('vm')
+// At the end, the same checks on scripts broken on purpose: each defect must be seen.
+const assert = require('assert'), vm = require('vm'), fs = require('fs')
 const { makeWorld, boot, player, seconds, kill, tagged, restart, read } = require('./fake_game.js')
 let seed = 1
 const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296 }
 
 // ---------- the rules ----------
-const E = vm.createContext({ console })
-;['dune_front_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_lands_engine.js'].forEach(f => vm.runInContext(read(f), E, { filename: f }))
-const R = vm.runInContext('({ LANDS_RULES, LANDS_PRICE, LANDS_COVER, LANDS_HELD, LANDS_IDLE, LANDS_REPLY, LANDS_REST, LANDS_COIN, LANDS_SHARE, WAR_HOUSES, warNew, warFoes, landsNew, landsPrize, landsFoe, landsClosed, landsOpen, landsChoose,' +
-  'landsRefund, landsLaunch, landsCross, landsBrawl, landsAttack, landsHunt, landsBuy, landsTurn, landsWants, landsWord, landsLeft, landsMurder, landsSettle, landsTurnDay, landsTold, landsAccept, landsIdle, landsCoin, landsNext, landsReady })', E)
+function rules() {
+  const E = vm.createContext({ console })
+  ;['dune_front_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_lands_engine.js'].forEach(f => vm.runInContext(read(f), E, { filename: f }))
+  return vm.runInContext('({ LANDS_RULES, LANDS_PRICE, LANDS_COVER, LANDS_HELD, LANDS_IDLE, LANDS_REPLY, LANDS_REST, LANDS_COIN, LANDS_SHARE, WAR_HOUSES, warNew, warFoes, landsNew, landsPrize, landsFoe, landsClosed, landsOpen, landsChoose,' +
+  'landsRefund, landsLaunch, landsCross, landsBrawl, landsAttack, landsHunt, landsBuy, landsTurn, landsWants, landsWord, landsLeft, landsMurder, landsSettle, landsTurnDay, landsTold, landsAccept, landsIdle, landsCoin, landsNext, landsReady, landsRush, landsPass, landsWalk, landsSpots, landsWays, landsStill, LANDS_STILL, LANDS_ROUGH, LANDS_RUSH, LANDS_CALL })', E)
+}
+let R = rules()
 const HOUSES = Object.keys(R.WAR_HOUSES)
 const TROOP = ['a', 'a', 'a', 'a', 'a', 'a']
 const fresh = (land, plan, fact) => {
@@ -25,9 +29,9 @@ const MAN = 8, MINUTE = 5
 // Arms: a player strikes down one enemy in 5 s, a soldier one in 16 s; an enemy fells a soldier in 60 s, and a player who has taken 60 s of blows falls
 function clash(op, w) {
   const alive = Math.min(op.foes, 12), men = op.men.length
-  op.foes = Math.max(0, op.foes - (rnd() < 1 / 5 + men / 16 ? 1 : 0))
+  op.foes = Math.max(0, op.foes - (rnd() < (w.off ? 0 : 1 / 5) + men / 16 ? 1 : 0))
   if (men && rnd() < alive * (men / (men + 2)) / 60) op.men.pop()
-  w.hurt += alive * (men ? 2 / (men + 2) : 1)
+  if (!w.off || !men) w.hurt += alive * (men ? 2 / (men + 2) : 1) // w.off: the player is away at a signal
   if (w.hurt > 60) { w.hurt = 0; op.falls++ }
 }
 // What a crossing of the Basin leaves: the prize and the garrison when it is won, less the men who fell
@@ -51,7 +55,7 @@ const mean = fn => { let a = 0; for (let i = 0; i < 1000; i++) a += fn(); return
 function ranks(table, land) {
   const best = {}
   R.LANDS_RULES[land].facts.forEach(fact => { best[fact] = Object.keys(table[fact]).sort((a, b) => table[fact][b] - table[fact][a])[0] })
-  if (process.argv[2]) console.log(land, table, best)
+  if (process.argv[2] == 'x') console.log(land, table, best)
   assert.strictEqual(new Set(Object.values(best)).size, 3, land + ': a plan is never the right one ' + JSON.stringify({ table, best }))
   // and the fact at the same place in the list is the one that goes against it
   R.LANDS_RULES[land].plans.forEach((plan, i) => {
@@ -59,19 +63,19 @@ function ranks(table, land) {
     assert(facts.every(f => f == facts[i] || table[f][plan] > table[facts[i]][plan]), `${land}: ${facts[i]} does not hurt ${plan} ` + JSON.stringify(table))
   })
 }
-{
+function testBasinRules() {
   const table = {}, L = R.LANDS_RULES.imperial_basin
   L.facts.forEach(fact => { table[fact] = {}; L.plans.forEach(plan => { table[fact][plan] = mean(() => basin(plan, fact, 1).gain) }) })
   ranks(table, 'imperial_basin')
   // the cover decides: the same plan on bare ground is far worse, and nobody crosses the open in line
   L.plans.forEach((plan, i) => {
     const kind = L.facts[(i + 1) % 3], bare = mean(() => basin(plan, kind, 0).won ? 1 : 0), built = mean(() => basin(plan, kind, 1).won ? 1 : 0)
-    if (process.argv[2]) console.log(plan, 'bare', bare, 'hired', mean(() => basin(plan, kind, 0.5).won ? 1 : 0), 'built', built)
+    if (process.argv[2] == 'x') console.log(plan, 'bare', bare, 'hired', mean(() => basin(plan, kind, 0.5).won ? 1 : 0), 'built', built)
     assert(built > 0.6 && built > bare + 0.15, `cover must matter for ${plan}: ${bare} ${built}`)
   })
 }
 // Habbanya: the price of each way, less the garrison it leaves
-{
+function testErgRules() {
   const left = plan => MAN * R.LANDS_HELD[plan]
   const pay = fact => { // a player who reads the three sentences pays the two honest captains first
     const { op } = fresh('habbanya', 'pay', fact)
@@ -93,39 +97,63 @@ function ranks(table, land) {
     assert.strictEqual(op.alarm, 0)
     return left('turn') - MINUTE * (goods / 16 + 2.5)
   }
-  const storm = fact => {
+  // runs: how many signals the player goes to cut, 70 blocks from post to post; meanwhile the men fight without a leader.
+  // wait: he lets the last post come to him; if not he strikes it first
+  const HIKE = 16
+  const storm = (fact, runs, wait) => {
     const { op } = fresh('habbanya', 'fight', fact), w = { hurt: 0 }
-    let t = 0
+    let t = 0, cuts = 0, helped = 0
     for (let i = 0; i < 3; i++) {
-      assert(R.landsAttack(op, i))
+      if (i < 2 || !wait) assert(R.landsAttack(op, i))
+      else for (let k = 0; k < R.LANDS_RUSH; k++, t++) assert.strictEqual(R.landsRush(op), k == R.LANDS_RUSH - 1, 'the last post does not come on time')
+      let at = i, to = i, left = 0, went = 0
       for (; t < 2000 && op.state == 'fight'; t++) {
-        if (R.landsBrawl(op, { near: true }).some(e => e.what == 'lost')) return { won: false, gain: -MINUTE * t / 60 - MAN * 6 }
+        const lit = Object.keys(op.signs).map(Number)
+        if (left > 0) { if (--left == 0) at = to } else if (at == i || lit.indexOf(at) < 0) {
+          to = went < runs && lit.length ? lit[0] : i
+          if (to != at) { left = HIKE; went += to != i ? 1 : 0 }
+        }
+        w.off = left > 0 || at != i
+        const ev = R.landsBrawl(op, { near: true, at: left > 0 ? [] : [at] })
+        ev.forEach(e => { if (e.what == 'cut') cuts++; if (e.what == 'help') helped++ })
+        if (ev.some(e => e.what == 'lost')) return { won: false, cuts, helped, gain: -MINUTE * t / 60 - MAN * 6 }
         if (op.state == 'fight') clash(op, w)
       }
     }
-    return { won: true, gain: left('fight') - MINUTE * t / 60 - MAN * (6 - op.men.length) }
+    return { won: true, cuts, helped, gain: left('fight') - MINUTE * t / 60 - MAN * (6 - op.men.length) }
   }
   const table = {}, L = R.LANDS_RULES.habbanya
-  L.facts.forEach(fact => { table[fact] = { pay: mean(() => pay(fact)), turn: mean(() => turn(fact)), fight: mean(() => storm(fact).gain) } })
+  if (process.argv[2] == 'x') L.facts.forEach(fact => [0, 1, 2].forEach(runs => [false, true].forEach(wait => console.log(fact, 'runs', runs, 'wait', wait, ...['gain', 'won', 'cuts', 'helped'].map(k => k + ' ' + mean(() => Number(storm(fact, runs, wait)[k])))))))
+  L.facts.forEach(fact => { table[fact] = { pay: mean(() => pay(fact)), turn: mean(() => turn(fact)), fight: mean(() => storm(fact, 2).gain) } })
   ranks(table, 'habbanya')
-  const win = L.facts.map(fact => mean(() => storm(fact).won ? 1 : 0))
-  if (process.argv[2]) console.log('storm won', win)
+  const win = L.facts.map(fact => mean(() => storm(fact, 2).won ? 1 : 0))
+  if (process.argv[2] == 'x') console.log('storm won', win)
   assert(win[0] > 0.6 && win[1] > 0.6, 'the fight must be possible ' + win)
+  // the player has something to do in this fight: to run and cut the signals is worth more than to stay in the crowd
+  const stay = mean(() => storm('purse', 0).gain)
+  assert(table.purse.fight > stay + 2, `the signals change nothing: ${stay} ${table.purse.fight}`)
 }
-// the riddle of the captains has one answer only: what the three say names the one who sells twice
-{
-  const seen = {}
-  for (let c = 0; c < 3; c++) {
+// The riddle of the captains, for every arrangement: the two honest ones tell the truth, and only one pair of neighbours
+// agrees on what one of them lacks. The third is the one who sells twice
+const agree = words => [0, 1, 2].filter(k => words[(k + 1) % 3].next == words[(k + 2) % 3].self)
+function testRiddle() {
+  const all = ['bread', 'water', 'sheet'], orders = []
+  all.forEach(a => all.forEach(b => all.forEach(c => { if (new Set([a, b, c]).size == 3) orders.push([a, b, c]) })))
+  for (let c = 0; c < 3; c++) [1, 2].forEach(lie => orders.forEach(wants => {
     const { op } = fresh('habbanya', '', 'purse')
-    op.posts.forEach((o, i) => { o.crook = i == c })
+    op.lie = lie
+    op.posts.forEach((o, i) => { o.crook = i == c; o.want = wants[i] })
     const words = [0, 1, 2].map(i => R.landsWord(op, i))
-    // for each supposed crook, would the honest two have said this?
-    const fits = [0, 1, 2].filter(k => [0, 1, 2].every(i => k == i || words[i] == (R.landsNext(i) == k)))
-    seen[words.join()] = 1
-    assert(fits.indexOf(c) >= 0)
-    assert.strictEqual(fits.length, 1, 'the riddle has ' + fits.length + ' answers')
+    words.forEach((w, i) => { if (i != c) assert.deepStrictEqual([w.self, w.next], [wants[i], wants[(i + 1) % 3]], 'an honest captain lies') })
+    assert.deepStrictEqual(agree(words), [c], 'the riddle has not one answer: ' + JSON.stringify({ c, wants, words }))
+  }))
+  // every opening gives one of these arrangements
+  for (let i = 0; i < 200; i++) {
+    const { op } = fresh('habbanya', '', 'purse')
+    assert.deepStrictEqual(agree([0, 1, 2].map(k => R.landsWord(op, k))), [op.posts.findIndex(o => o.crook)])
   }
 }
+function testWarRules() {
 // no closed door: every House finds an enemy in both lands, whoever holds them and with every truce signed
 HOUSES.forEach(house => Object.keys(R.LANDS_RULES).forEach(land => HOUSES.concat([house]).forEach(owner => {
   [true, false].forEach(peace => {
@@ -177,6 +205,7 @@ HOUSES.forEach(house => Object.keys(R.LANDS_RULES).forEach(land => HOUSES.concat
   const next = R.landsOpen(d, st, 'atreides', 'imperial_basin', 'harkonnen', 1, 1, rnd)
   assert.strictEqual(next.dug || 0, kind == 'dig' && !act ? 3 : 0)
 }))
+}
 
 // ---------- the game side ----------
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js',
@@ -195,8 +224,9 @@ let most = 0
 // a captain who is not won over never stands within sight (28 blocks) of the men of the players: they would strike him down
 const calm = t => tagged(t.w, 'dune_field_theirs').filter(en => !en.tags.contains('dfg_land-atreides-m')).forEach(c =>
   tagged(t.w, 'dune_field_ours').forEach(m => assert(Math.hypot(c.x - m.x, c.z - m.z) > 28, 'the men of the players strike a captain down')))
-function open(land, plan, n, s) {
+function open(land, plan, n, s, before) {
   const w = makeWorld(s), t = { w }
+  if (before) before(w)
   t.api = boot(w, FILES, NAMES, EXTRA)
   for (let i = 0; i < (n || 1); i++) { const p = player(w, 'p' + i, 1000 + i, 1000); p.server = t.api.s; Object.assign(p.items, PURSE) }
   t.p = w.players[0]
@@ -206,7 +236,14 @@ function open(land, plan, n, s) {
   assert(t.op(), t.p.told.join())
   if (plan) { t.api.g.landsPlan(t.api.s, t.p, plan); assert.strictEqual(t.op().plan, plan, t.p.told.join()) }
   t.run = (sec, every) => seconds(w, t.api, sec, i => { most = Math.max(most, field(w)); assert(field(w) <= 32, 'too many soldiers: ' + field(w)); calm(t); return every ? every(i) : true })
-  t.to = at => w.players.forEach((p, i) => { p.x = at.x + i; p.z = at.z })
+  t.to = at => w.players.forEach((p, i) => { p.x = at.x + i; p.z = at.z; p.y = w.ground(p.x, p.z) })
+  // from the start of the Basin; without any cover a second click is asked for
+  t.launch = () => {
+    t.to(t.api.g.landsPoint(t.op(), 60, 0)); t.p.told = []
+    t.api.g.landsGo(t.api.s, t.p)
+    if (heard(t.p, 'go.bare')) { assert.strictEqual(t.op().state, 'work'); t.api.g.landsGo(t.api.s, t.p) }
+    assert.strictEqual(t.op().state, 'fight', t.p.told.join())
+  }
   t.go = () => { t.to(t.op().site); t.run(3); assert(t.op().site.firm, 'the ground is never firm') }
   t.again = () => { t.api = restart(w, FILES, NAMES, EXTRA); w.players.forEach(p => { p.server = t.api.s }); t.landed = w.entities.length }
   t.day = k => { for (let i = 0; i < (k || 1); i++) { const st = t.api.g.warGet(t.api.s); st.day++; t.api.g.warPut(t.api.s, st); t.api.g.landsDawn(t.api.s, st) } }
@@ -248,7 +285,10 @@ function cross(t) {
     return true
   }
 }
+const near = (t, i) => { const at = t.api.g.landsPosts(t.op())[i]; t.to({ x: at.x + 1, z: at.z + 1 }) }
+const captain = (t, i) => t.w.entities.filter(e => e.tags.contains('dfg_land-atreides-' + i))
 // the Basin, with each plan, from the opening to the victory
+function testGame() {
 ;['wall', 'guns', 'feint'].forEach((plan, k) => {
   const t = open('imperial_basin', plan, 1, 20 + k)
   t.go()
@@ -292,8 +332,6 @@ function cross(t) {
   assert.strictEqual((t.p.items['dune:muster_mercenary'] || 0) - orders, 2)
   empty(t, Object.keys(t.w.blocks).filter(k => t.w.blocks[k].mine).length, 'given up')
 }
-const near = (t, i) => { const at = t.api.g.landsPosts(t.op())[i]; t.to({ x: at.x + 1, z: at.z + 1 }) }
-const captain = (t, i) => t.w.entities.filter(e => e.tags.contains('dfg_land-atreides-' + i))
 // Habbanya bought: the player talks to the captains by hand, pays the honest two, then the last one
 {
   const t = open('habbanya', '', 1, 40), g = () => t.api.g, s = () => t.api.s
@@ -314,19 +352,6 @@ const captain = (t, i) => t.w.entities.filter(e => e.tags.contains('dfg_land-atr
   order.forEach(i => { near(t, i); t.run(2); g().landsDeal(s(), t.p, 'pay') })
   assert(t.w.said.indexOf('lnd.won') >= 0, 'not won by the purse')
   empty(t, 0, 'habbanya pay')
-}
-// an honest captain tells the truth about the next one: the words the player reads, not only the figures
-{
-  const t = open('habbanya', '', 1, 40), g = () => t.api.g, s = () => t.api.s
-  t.go()
-  ;[0, 1, 2].forEach(i => {
-    near(t, i); t.run(2)
-    const posts = t.op().posts, next = (i + 1) % 3, told = [], tell = t.p.tell
-    t.p.tell = m => { told.push(m); t.p.told.push(m.key) }
-    g().landsTalk(s(), t.p); t.p.tell = tell
-    const said = told.filter(m => m.key == 'lnd.says').map(m => m.args[1].key).filter(k => k == 'lnd.talk.straight' || k == 'lnd.talk.crook')
-    assert.deepStrictEqual(said, ['lnd.talk.' + (posts[next].crook != posts[i].crook ? 'crook' : 'straight')], 'post ' + i + ' says the opposite')
-  })
 }
 // Habbanya turned, two players; a gift out of order twice brings hunters, who are fought, and the land is still winnable
 {
@@ -366,7 +391,7 @@ const captain = (t, i) => t.w.entities.filter(e => e.tags.contains('dfg_land-atr
 // a lost operation: nothing left, and it can be opened again at once
 {
   const t = open('imperial_basin', 'feint', 1, 43)
-  t.go(); t.to(t.api.g.landsPoint(t.op(), 60, 0)); t.api.g.landsGo(t.api.s, t.p); t.run(5)
+  t.go(); t.launch(); t.run(5)
   for (let i = 0; i < 3; i++) t.api.fire('EntityEvents.death', { entity: t.p, server: t.api.s }, 'minecraft:player')
   t.run(2)
   assert(t.w.said.indexOf('lnd.lost') >= 0)
@@ -378,7 +403,7 @@ const captain = (t, i) => t.w.entities.filter(e => e.tags.contains('dfg_land-atr
 const STAGES = {
   plan: t => {}, ground: t => t.go(),
   work: t => { t.api.g.landsPlan(t.api.s, t.p, t.op().land == 'habbanya' ? 'fight' : 'wall'); t.go(); if (t.op().land == 'habbanya') near(t, 0); t.run(3) },
-  fight: t => { STAGES.work(t); if (t.op().land == 'habbanya') t.api.g.landsStorm(t.api.s, t.p); else { t.to(t.api.g.landsPoint(t.op(), 60, 0)); t.api.g.landsGo(t.api.s, t.p) } assert.strictEqual(t.op().state, 'fight', t.p.told.slice(-2).join()); t.run(6) },
+  fight: t => { STAGES.work(t); if (t.op().land == 'habbanya') t.api.g.landsStorm(t.api.s, t.p); else t.launch(); assert.strictEqual(t.op().state, 'fight', t.p.told.slice(-2).join()); t.run(6) },
   assault: t => { STAGES.fight(t); if (t.op().land == 'habbanya') return; t.op().leg = 3; t.to(t.api.g.landsPoint(t.op(), 8, 0)); t.run(4); assert(t.op().assault) }
 }
 ;['imperial_basin', 'habbanya'].forEach((land, l) => Object.keys(STAGES).forEach((stage, k) => {
@@ -427,7 +452,7 @@ const STAGES = {
   g.landsGo(s, t.p)
   assert(heard(t.p, 'no.busy')); assert.strictEqual(t.op().state, 'work')
   g.frontMem.muster = null
-  g.landsGo(s, t.p); assert.strictEqual(t.op().state, 'fight')
+  t.launch()
   // a second operation of the same House, a plan during the fight
   g.landsStart(s, t.p, 'habbanya'); assert(heard(t.p, 'no.one'))
   g.landsPlan(s, t.p, 'feint'); assert(heard(t.p, 'no.fight'))
@@ -479,4 +504,223 @@ const STAGES = {
   assert.deepStrictEqual(Array.from(t.op().cover), [1, 1, 1])
   t.api.g.landsTest(t.api.s, t.p, 'win'); empty(t, 0, 'trial victory')
 }
-console.log(`lands: rules, both lands, restarts and refusals hold; at most ${most} soldiers`)
+}
+// The words the player reads, not only the figures: the riddle is solved from the texts, and the card keeps them side by side
+function testWords() {
+  for (let k = 0; k < 6; k++) {
+    const t = open('habbanya', '', 1, 40 + k), g = t.api.g, s = t.api.s, words = []
+    t.go()
+    ;[0, 1, 2].forEach(i => {
+      near(t, i); t.run(2)
+      const told = [], tell = t.p.tell
+      t.p.tell = m => { told.push(m) }
+      g.landsTalk(s, t.p); t.p.tell = tell
+      const said = key => told.filter(m => m.key == 'lnd.says').map(m => m.args[1]).filter(m => m.key == key)[0]
+      assert(said('lnd.talk.self') && said('lnd.talk.wants'), 'post ' + i + ' does not say what they lack')
+      assert.strictEqual(said('lnd.talk.wants').args[0].key, 'lnd.post.' + (i + 1) % 3)
+      words.push({ self: said('lnd.talk.self').args[0].key, next: said('lnd.talk.wants').args[1].key })
+    })
+    assert.deepStrictEqual(agree(words), [t.op().posts.findIndex(o => o.crook)], 'the words name the wrong captain')
+    t.p.told = []; g.landsCard(s, t.p)
+    assert.strictEqual(t.p.told.filter(x => x == 'lnd.heard').length, 3, 'the card forgets what was said')
+  }
+}
+// ---------- the ground ----------
+const LANDS = ['imperial_basin', 'habbanya']
+// goes to the site, and to the next one when it is moved, until it is firm or the operation is over
+function settle(t) {
+  for (let i = 0; i < 12 && t.op() && !t.op().site.firm; i++) { t.to(t.op().site); t.run(5, () => !!t.op() && !t.op().site.firm) }
+  return t.op()
+}
+const spotsOf = t => R.landsSpots(t.op().land, t.op().site)
+function testGround() {
+  // a pillar of 70 blocks on any one of the places: the operation never stands on it
+  LANDS.forEach((land, l) => R.landsSpots(land, { x: 0, z: 0, dx: 1, dz: 0 }).forEach((q, i) => {
+    const t = open(land, '', 1, 100 + i + l * 20), at = spotsOf(t)[i]
+    t.w.hill = (x, z) => Math.hypot(x - at.x, z - at.z) < 10 ? 70 : 0
+    assert(settle(t), 'called off for one pillar')
+    assert(t.op().site.firm, 'the ground is never firm')
+    spotsOf(t).forEach(p => assert(Math.hypot(p.x - at.x, p.z - at.z) > 10, `${land}: place ${i} on a pillar`))
+  }))
+  // a ridge of 10 blocks between two places: each place is even enough, but nobody can walk from one to the other
+  LANDS.forEach((land, l) => {
+    const t = open(land, '', 1, 140 + l), c = Object.assign({}, t.op().site)
+    t.w.hill = (x, z) => {
+      const far = land == 'habbanya' ? z - c.z + 10 : (x - c.x) * c.dx + (z - c.z) * c.dz - 30
+      return Math.abs(far) < 2 && Math.hypot(x - c.x, z - c.z) < 130 ? 10 : 0
+    }
+    assert(settle(t) && t.op().site.firm)
+    assert(heard(t.p, 'moved') && Math.hypot(t.op().site.x - c.x, t.op().site.z - c.z) > 60, land + ': a ridge across the way')
+  })
+  // the usual dunes of Arrakis are good ground, at the first site
+  LANDS.forEach((land, l) => [0, 1, 2, 3].forEach(k => {
+    const t = open(land, '', 1, 150 + k + l * 10, w => { w.hill = (x, z) => 8 + 5 * Math.sin(x / 14) + 3 * Math.sin(z / 11) })
+    assert(settle(t) && t.op().site.firm && !t.op().moves, land + ': the usual dunes are refused')
+  }))
+  // bad ground everywhere: called off after a few sites, never accepted, and everything paid comes back
+  LANDS.forEach((land, l) => {
+    const t = open(land, '', 1, 160 + l), p = t.p, had = Object.assign({}, p.items), orders = () => p.items[ORDER] + (p.items['dune:muster_mercenary'] || 0), men = orders()
+    t.w.hill = (x, z) => (Math.floor(x / 3) * 7 + Math.floor(z / 3) * 13) % 5 * 9 + 40
+    t.api.g.landsPlan(t.api.s, p, land == 'habbanya' ? 'fight' : 'guns')
+    t.api.g.landsScout(t.api.s, p)
+    if (land == 'imperial_basin') t.api.g.landsDig(t.api.s, p)
+    assert(p.items[SOLARI] < had[SOLARI] && orders() < men)
+    t.w.heights = 0
+    assert.strictEqual(settle(t), undefined, land + ': a bad site is accepted')
+    assert(heard(p, 'no.ground'), 'called off without a word')
+    assert.strictEqual(orders(), men, 'orders lost')
+    ;[SOLARI, 'minecraft:gunpowder', 'create:iron_sheet'].forEach(k => assert.strictEqual(p.items[k], had[k], 'not given back: ' + k))
+    assert(t.w.heights <= 5 * 105, 'too many heights read: ' + t.w.heights)
+    empty(t, 0, 'no ground')
+    // and it can be opened again at once
+    t.w.hill = null; t.api.g.landsStart(t.api.s, p, land); assert(t.op())
+  })
+  // never beside a place where people live, never in a base
+  LANDS.forEach((land, l) => { for (let k = 0; k < 12; k++) {
+    const t = open(land, '', 1, 170 + k + l * 20, w => { for (let i = 0; i < 30; i++) w.places.push({ id: i % 2 ? 'arrakis_sites' : 'fremen_village', x: Math.floor(1000 + (w.random() - 0.5) * 1100), z: Math.floor(1000 + (w.random() - 0.5) * 1100) }) })
+    const spots = land == 'habbanya' ? spotsOf(t) : [spotsOf(t)[0], spotsOf(t)[4]]
+    spots.forEach(q => t.w.places.forEach(o => assert(Math.max(Math.abs(q.x - o.x), Math.abs(q.z - o.z)) > 64, land + ': beside ' + o.id)))
+  } })
+  {
+    const t = open('habbanya', '', 1, 210), x = t.op().site.x
+    t.w.base = true; t.to(t.op().site); t.run(1)
+    assert(!t.op().site.firm && t.op().site.x != x, 'in a base')
+  }
+}
+// ---------- a fight that stands still ----------
+function testStill() {
+  ;[['imperial_basin', 'wall'], ['habbanya', 'fight']].forEach(([land, plan], l) => {
+    const t = open(land, plan, 1, 220 + l), g = t.api.g
+    t.go(); t.op().fact = 'feud'
+    if (land == 'habbanya') { near(t, 0); t.run(2); g.landsStorm(t.api.s, t.p) } else { build(t); t.run(4); t.launch(); t.op().leg = 3; t.to(g.landsPoint(t.op(), 8, 0)) }
+    t.run(4)
+    const men = t.op().men.length, foes = t.op().foes
+    assert(men && foes)
+    // nobody can reach anybody: the two sides are set down again beside the player
+    const held = tagged(t.w, 'dfg_land-atreides-m')
+    t.run(100, () => !heard(t.p, 'fight.stuck'))
+    assert(heard(t.p, 'fight.stuck'), land + ': a fight stands still for ever')
+    t.run(3)
+    const all = tagged(t.w, 'dfg_land-atreides-m')
+    assert(all.length > men && all.every(en => held.indexOf(en) < 0), 'nobody was set down again')
+    all.forEach(en => assert(Math.hypot(en.x - t.p.x, en.z - t.p.z) < 25, land + ': still out of reach'))
+    assert.deepStrictEqual([t.op().men.length, t.op().foes], [men, foes], 'the net costs men')
+    // it changed nothing: an honest end, the men are kept, and what is given up is given back
+    t.run(100, () => !!t.op() && t.op().state == 'fight')
+    assert(heard(t.p, 'fight.drawn') && t.op().state == 'work', land + ': never closed')
+    assert.strictEqual(t.op().men.length, men)
+    const orders = t.p.items['dune:muster_mercenary'] || 0
+    g.landsStop(t.api.s, t.p); g.landsStop(t.api.s, t.p)
+    assert.strictEqual((t.p.items['dune:muster_mercenary'] || 0) - orders, Math.floor(men / 3))
+    assert.strictEqual(t.op(), undefined)
+  })
+  // a fight where men fall is never stopped by the net
+  const t = open('habbanya', 'fight', 1, 225)
+  t.go(); t.op().fact = 'feud'; near(t, 0); t.run(2); t.api.g.landsStorm(t.api.s, t.p); t.op().foes = 40
+  let k = 0
+  t.run(400, () => { if (++k % 60 == 0) strike(t, 1); return true })
+  assert(!heard(t.p, 'fight.stuck'), 'a slow fight is taken for a dead one')
+}
+// ---------- the cover and a restart ----------
+function testCover() {
+  const t = open('imperial_basin', 'wall', 1, 230)
+  t.go(); t.op().fact = 'x'; build(t); t.run(4)
+  t.launch()
+  assert(!heard(t.p, 'go.bare'), 'warned although the walls stand')
+  t.to(t.api.g.landsPoint(t.op(), 45, 0)); t.run(12)
+  const men = t.op().men.length
+  assert(t.op().leg == 1 && men > 3, 'not in the crossing')
+  t.again()
+  assert.deepStrictEqual([Array.from(t.op().cover), t.op().leg, t.op().men.length, t.op().state], [[1, 1, 1], 1, men, 'fight'], 'the walls are lost by a restart')
+  t.run(60)
+  assert.deepStrictEqual(Array.from(t.op().cover), [1, 1, 1])
+  assert.strictEqual(t.op().men.length, men, 'men fall behind a full wall')
+  // walls destroyed before the launch: measured again at the launch, and said before it is too late
+  const u = open('imperial_basin', 'wall', 1, 231)
+  u.go(); build(u); u.run(4); assert.deepStrictEqual(Array.from(u.op().cover), [1, 1, 1])
+  Object.keys(u.w.blocks).filter(k => u.w.blocks[k].mine).forEach(k => delete u.w.blocks[k])
+  u.to(u.api.g.landsPoint(u.op(), 60, 0)); u.p.told = []
+  u.api.g.landsGo(u.api.s, u.p)
+  assert(heard(u.p, 'go.bare') && u.op().state == 'work', 'launched on bare ground without a word')
+  u.api.g.landsGo(u.api.s, u.p); assert.strictEqual(u.op().state, 'fight')
+}
+// ---------- the signals, and the last post ----------
+function testSignals() {
+  const begin = (fact, seed) => {
+    const t = open('habbanya', 'fight', 1, seed)
+    t.go(); t.op().fact = fact; near(t, 0); t.run(2); t.api.g.landsStorm(t.api.s, t.p); t.run(7)
+    return t
+  }
+  const t = begin('purse', 240)
+  assert(heard(t.p, 'fight.sign'))
+  assert.deepStrictEqual(Object.keys(t.op().signs), ['1', '2'])
+  // one is cut by hand; the men of the other arrive, and until then the post is not taken
+  near(t, 1); t.run(4)
+  assert(heard(t.p, 'fight.cut')); assert.deepStrictEqual(Object.keys(t.op().signs), ['2'])
+  near(t, 0); t.run(20, () => { strike(t, 3); return true })
+  assert(t.op().foes == 0 && t.op().state == 'fight', 'the post is taken while help is on its way')
+  t.run(30, () => !heard(t.p, 'fight.help'))
+  assert(heard(t.p, 'fight.help') && t.op().foes == 3, 'the help never comes')
+  const fight = u => { let k = 0; u.run(120, () => { strike(u, 3); k++; return u.op() && u.op().state == 'fight' }); return k }
+  fight(t); assert.strictEqual(t.op().posts[0].state, 'beaten')
+  // the second fight has one signal, and the last post comes by itself
+  near(t, 1); t.run(2); t.api.g.landsStorm(t.api.s, t.p); t.run(7)
+  assert.deepStrictEqual(Object.keys(t.op().signs), ['2'])
+  fight(t); t.p.told = []
+  t.run(60, () => t.op().state != 'fight')
+  assert(t.op().state == 'fight' && heard(t.p, 'go.rush'), 'the last post waits to be attacked')
+  t.run(7); assert.strictEqual(Object.keys(t.op().signs).length, 0)
+  t.run(120, () => { strike(t, 3); return !!t.op() })
+  assert(t.w.said.indexOf('lnd.won') >= 0); empty(t, 0, 'signals')
+  // the captains who hate each other call nobody
+  const u = begin('feud', 241)
+  assert(!heard(u.p, 'fight.sign') && !Object.keys(u.op().signs).length)
+  // a restart keeps the signals
+  const v = begin('purse', 242), signs = JSON.stringify(v.op().signs)
+  v.again(); assert.strictEqual(JSON.stringify(v.op().signs), signs)
+}
+
+// ---------- the same checks on broken scripts: each defect must be seen ----------
+const ENGINE = 'dune_lands_engine.js', GAME = 'dune_lands.js'
+const DEFECTS = [
+  ['the place is not looked at', testGround, GAME, 'if (spots.every(q => campRelief(level, q.x, q.z) <= LANDS_ROUGH))', 'if (true)'],
+  ['only the middle is looked at', testGround, GAME, 'spots.every(q => campRelief(level, q.x, q.z)', 'spots.slice(0, 1).every(q => campRelief(level, q.x, q.z)'],
+  ['nobody walks the way', testGround, GAME, "if (!landsWays(op.land, c).every(way => landsWalk(high, way))) break", ''],
+  ['accepted after a few moves, whatever it is', testGround, GAME, "    landsDrop(s, op, 'lnd.no.ground')", '    op.site.firm = true'],
+  ['the work paid is lost with the ground', testGround, GAME, "Object.keys(op.spent || {}).forEach(id => fieldGive(s, id, 'dune:solari', op.spent[id]))", ''],
+  ['too strict for the dunes', testGround, ENGINE, 'LANDS_ROUGH = 16', 'LANDS_ROUGH = 4'],
+  ['beside a village', testGround, GAME, "|| (op.land == 'habbanya' ? spots : [site, spots[4]]).some(q => home(q))", ''],
+  ['heights without a limit', testGround, GAME, 'if (read >= LANDS_HEIGHTS) break', ''],
+  ['in a base', testGround, GAME, 'if (near.some(p => immInBase(p) === true)) { landsMove(s, op, near); return }', ''],
+  ['a dead fight never ends', testStill, ENGINE, 'if (op.still < LANDS_STILL)', 'if (true)'],
+  ['nobody is set down again', testStill, GAME, 'op.regroup = true', ''],
+  ['a slow fight is stopped', testStill, ENGINE, 'if (op.mark != mark)', 'if (op.mark === undefined)'],
+  ['the walls are forgotten by the launch', testCover, ENGINE, "  op.leg = 0\n  op.moved = op.t", "  op.leg = 0\n  op.cover = [0, 0, 0]\n  op.moved = op.t"],
+  ['a launch on bare ground without a word', testCover, GAME, 'if (landsReady(op) == 0 && ', 'if (false && '],
+  ['nothing is written of the fight', testCover, GAME, "if (was != op.state || (op.state == 'fight' && op.t % 5 == 0)) landsPut(s)", ''],
+  ['no signal', testSignals, ENGINE, 'if (from.length) out.push', "op.signs = {}\n    if (false) out.push"],
+  ['a signal cannot be cut', testSignals, ENGINE, 'if (q.cut >= LANDS_CUT)', 'if (false)'],
+  ['the post falls before the help', testSignals, ENGINE, 'if (op.foes <= 0 && !due)', 'if (op.foes <= 0)'],
+  ['the last post waits', testSignals, ENGINE, 'if (op.rush > 0) return false', 'return false'],
+  ['the signals are worth nothing', testErgRules, ENGINE, 'op.foes += 3; op.side', 'op.foes += 0; op.side'],
+  ['the two who sell honestly do not agree', testRiddle, ENGINE, 'told(op.posts[landsNext(i)].want)', "told(o.want)"],
+  ['the liar tells the truth about himself', testRiddle, ENGINE, 'self: told(o.want)', 'self: o.want'],
+  ['the words read are turned round', testWords, GAME, "say('lnd.talk.wants', landsPostName(next), landsThing(word.next))", "say('lnd.talk.wants', landsPostName(next), landsThing(word.self))"],
+  ['the card forgets the words', testWords, GAME, "p.tell(TR('lnd.heard',", "void (TR('lnd.heard',"]
+]
+const TESTS = [testBasinRules, testErgRules, testRiddle, testWarRules, testGame, testWords, testGround, testStill, testCover, testSignals]
+TESTS.forEach(f => f())
+console.log(`lands: rules, both lands, ground, restarts and refusals hold; at most ${most} soldiers`)
+const real = fs.readFileSync, flat = f => read(f).replace(/\r/g, '')
+let missed = 0
+DEFECTS.forEach(([name, test, file, from, to]) => {
+  const src = flat(file)
+  assert(src.indexOf(from) >= 0, `defect "${name}": the line has changed in ${file}`)
+  fs.readFileSync = (path, ...a) => String(path).replace(/\\/g, '/').endsWith('/' + file) ? src.replace(from, () => to) : real(path, ...a)
+  let caught = ''
+  try { R = rules(); test() } catch (x) { if (x.name == 'SyntaxError') throw x; caught = String(x.message).split('\n')[0] } finally { fs.readFileSync = real }
+  if (!caught) missed++
+  if (process.argv[2] == '-v' || !caught) console.log(`  defect "${name}": ${caught || 'NOT SEEN'}`)
+})
+assert.strictEqual(missed, 0, missed + ' defects not seen')
+console.log(`lands ok, ${DEFECTS.length} defects put back and all seen`)

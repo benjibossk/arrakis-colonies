@@ -11,7 +11,9 @@ const FRONT_WITH = ['dune_depots.js', 'dune_baton.js', 'dune_follow.js']
 function makeWorld(seed) {
   let r = seed || 1
   const random = () => { r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296 }
-  const w = { blocks: {}, entities: [], players: [], colonies: [], data: {}, later: [], tick: 0, commands: 0, walks: 0, bad: [], said: [], bars: [], random, view: 160, next: 0, moved: 0 }
+  const w = { blocks: {}, entities: [], players: [], colonies: [], data: {}, later: [], tick: 0, commands: 0, walks: 0, bad: [], said: [], bars: [], random, view: 160, next: 0, moved: 0, hill: null, places: [], heights: 0 }
+  // hill: (x, z) => blocks above the flat ground, for the tests that need a relief; places: { id, x, z } of the world
+  w.ground = (x, z) => GROUND + (w.hill ? Math.floor(w.hill(Number(x), Number(z))) : 0)
   w.loaded = (x, z) => w.players.some(p => Math.hypot(p.x - x, p.z - z) <= w.view)
   return w
 }
@@ -66,10 +68,16 @@ function boot(w, files, names, extra) {
   const key = (x, y, z) => x + ',' + y + ',' + z
   const dimension = { toString: () => DIM }
   const blockAt = (x, y, z) => { const b = w.blocks[key(x, y, z)]; return { id: b ? b.id : 'minecraft:air', x, y, z, level: { dimension }, entity: b ? b.box : null,
-    blockState: { blocksMotion: () => y < GROUND || !!b, isAir: () => y >= GROUND && !b, canBeReplaced: () => y >= GROUND && (!b || b.wild === true) } } }
+    blockState: { blocksMotion: () => y < w.ground(x, z) || !!b, isAir: () => y >= w.ground(x, z) && !b, canBeReplaced: () => y >= w.ground(x, z) && (!b || b.wild === true) } } }
+  const source = {
+    getGenerator: () => ({ getBaseHeight: (x, z) => { w.heights++; return w.ground(x, z) } }), randomState: () => ({}),
+    getGeneratorState: () => ({ possibleStructureSets: () => ({ forEach: fn => Array.from(new Set(w.places.map(q => q.id))).forEach(id => fn({ id, getRegisteredName: () => 'dune:' + id })) }),
+      hasStructureChunkInRange: (h, x, z, r) => w.places.some(q => q.id == h.id && Math.max(Math.abs((q.x >> 4) - x), Math.abs((q.z >> 4) - z)) <= r) })
+  }
   const level = {
+    getChunkSource: () => source,
     dimension, isLoaded: p => w.loaded(p.x, p.z), getBlock: blockAt, getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:erg' }),
-    getHeight(m, x, z) { if (!w.loaded(x, z)) return -64; let y = GROUND; while (w.blocks[key(x, y, z)] && !w.blocks[key(x, y, z)].soft && w.blocks[key(x, y, z)].id != 'minecraft:short_grass') y++; return y },
+    getHeight(m, x, z) { if (!w.loaded(x, z)) return -64; let y = w.ground(x, z); while (w.blocks[key(x, y, z)] && !w.blocks[key(x, y, z)].soft && w.blocks[key(x, y, z)].id != 'minecraft:short_grass') y++; return y },
     getEntities() { w.walks++; return w.entities.slice() }
   }
   const join = en => {
@@ -162,7 +170,11 @@ function boot(w, files, names, extra) {
     dvButton: function (k, color, value) { return Object.assign(TO.apply(null, [k].concat(Array.prototype.slice.call(arguments, 3))), { color, clickEvent: { value } }) },
     dvTellraw: (sv, p, parts) => { command('tellraw ' + p.username + ' ' + JSON.stringify([''].concat(parts))) },
     dvCount: count, dvTake: (p, id, n) => { p.items[id] = count(p, id) - n; if (p.items[id] < 0) w.bad.push('taken more than held: ' + id) },
-    soundAt() {}, direction: () => 'n', campRelief: () => 0, surSable: () => true, warTriumph() {}, warCrown() {}, WAR_TONES: {},
+    soundAt() {}, direction: () => 'n', campRelief: (lvl, x, z) => {
+      let low = 999, high = -999
+      for (let a = -8; w.hill && a <= 8; a += 4) for (let b = -8; b <= 8; b += 4) { const y = w.ground(x + a, z + b); low = Math.min(low, y); high = Math.max(high, y) }
+      return w.hill ? high - low : 0
+    }, $Hauteur: {}, surSable: () => true, warTriumph() {}, warCrown() {}, WAR_TONES: {},
     battleMem: { run: null }, battleSite: () => null, battleBusy: () => false // dune_battle.js takes their place when a test loads it
   }, extra || {}))
   const war = "\nfunction warGet(s) { const raw = s.persistentData.getString('war'); if (raw) return JSON.parse(raw); const st = warNew(); warPut(s, st); return st }" +
