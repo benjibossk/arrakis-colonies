@@ -86,9 +86,9 @@ BANDES = dict(hk=('bordeaux', 'h_arete'), at=('a_clair', 'a_beige'), sa=('sombre
 def fittings(r, nom, G, v):
     """five crown stripes, four side fittings, three neck pieces: the helmet keeps its shape and its colours"""
     b = r.b; fam = nom[:2]; c, c2 = BANDES[fam]; s = 1 if v % 2 else -1
-    y, w, z0, z1 = G['dessus']; X, sy0, sy1, sz0, sz1 = G['cote']; yc, wc = G['cape']
+    y, w, z0, z1 = G['dessus'] or (0, 0, 0, 0); X, sy0, sy1, sz0, sz1 = G['cote']; yc, wc = G['cape']
     haut = min(y, yc) - .25
-    bande = v % 5; cote = v % 4; bas = v % 3
+    bande = v % 5 if G['dessus'] else 0; cote = v % 4; bas = v % 3  # the wide hat hides the crown
     if nom == 'sa_bashar' and bande == 1: bande = 2                          # the crest takes the middle
     if bande == 1: b('head', -1.2, haut, -w, 2.4, .9, 2*w, c); b('head', -1.2, haut, w-.3, 2.4, 6.4, .7, c)
     elif bande == 2:
