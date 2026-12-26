@@ -1154,6 +1154,34 @@ Known limits: a player who spoils a good town before the first reading is paid i
 Hours, calculated with the rates of `HOURS.md`: 53 / 225 min for the five plans, so **0.9 / 3.8 h** for the colony and a quarter of it for the others.
 Water is the shortest plan (23 min at most). Nobody has timed a plan: `/dune_mission times` gives the real time.
 
+## Hunts on Salusa (built)
+
+`/dune_hunt`, or the button at the CHOAM counter. Rules in `dune_hunt_engine.js`, game side in `dune_hunt.js`, tests in
+`tools/test_hunt.js`. This is track 8 of the recount of the hours.
+
+**What is ours.** The Laza tiger of Salusa and the Salusan bull are in the books. Wolf packs and a giant scorpion on Salusa are
+our invention. So are all the habits, the baits and the traps, for the four beasts. The game does not say so, this page does.
+
+| Beast | The signs tell | The act |
+| --- | --- | --- |
+| Laza tiger | which meat, which width and which height of passage | bait one gap of four, lie low downwind, close the net while it eats |
+| Wolf pack | what they fear, how near they let you come | set a pen, then drive the pack in from upwind |
+| Giant scorpion | how many knocks, quick or slow | knock on a post, stand still, strike when it is under it |
+| Salusan bull | how far it runs, to which side it hooks | lay a rope where the charge ends, show yourself, step aside |
+
+Choices made:
+
+- Habits are drawn for each hunt. Each has a fresh sign, and an old one that says otherwise. The fresh signs are always enough; the card repeats what was read, with its age, and never concludes.
+- Only beasts whose model existed. They have no will of their own: the script leads them. Struck, a beast turns on the hunters and the trap is spoiled. Killed, the hunt is lost.
+- A spoiled trap says why, turns the wind and gives one more fresh sign. After three, the hunt is lost, unpaid.
+- Nothing runs while nobody is there. Death, another world, a disconnection or a restart make the hunt wait. After seven days away it is given up.
+- Blocks go in the air only, away from claims and colonies, and are noted. They are removed only if the block is still the same, and when ground out of sight is loaded again.
+- More hunters meet stronger beasts and larger packs. Each player is paid once for a beast: 5 solari a planned minute, a fifth less for each spoiled trap, so 145 solari at most for the four.
+
+Known limits: a piston can move a block of a hunt, and the moved one stays. The operator command `skip` pays; `reset` undoes the mark.
+
+Hours, guessed: 29 min planned for the four. See track 8 in `HOURS.md`. Not played yet.
+
 ## Crossings (built)
 
 `/dune_crossing`, or the button at the CHOAM counter. Rules in `dune_crossing_engine.js`, game side in `dune_crossing.js`,
