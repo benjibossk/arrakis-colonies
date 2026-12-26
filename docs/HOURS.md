@@ -11,6 +11,7 @@ Target of the owner: at least 200 active hours for each kind of player, no upper
 | Before, one player alone, low / probable | 24 / 72 | 21 / 63 | 20 / 66 | 25 / 83 |
 | **Now, one player alone, low / probable** | **40 / 115** | **32 / 90** | **31 / 93** | **36 / 111** |
 | **With everything built since, alone, low / probable** (below) | **48 / 131** | **37 / 101** | **35 / 102** | **41 / 123** |
+| **The same, plus the fourth, fifth and sixth lots of missions and seven hunts** (below) | **52 / 141** | **41 / 111** | **39 / 112** | **45 / 133** |
 | Now, each player of a group of four (guess) | 32 / 91 | 27 / 77 | 28 / 82 | 30 / 91 |
 | Missing to 200, alone, probable | 85 | 110 | 107 | 89 |
 | Now, plus the unbuilt additions and the eight tracks of section 7, probable | 155 | 118 | 118 | 133 |
@@ -18,6 +19,10 @@ Target of the owner: at least 200 active hours for each kind of player, no upper
 - "Everything built since" adds to the row above the 18 later missions, the commissions, the trials of flying machines and the crossings, with the
   figures of `MORE_CONTENT.md`. It is a sum of calculations, not a new count, and the last three were not timed by anyone. The rows below and the
   sections after this one do not hold it yet.
+- The row after it adds what the pages of the later lots calculate, one way of each mission, for every profile alike: fourth lot 1.4 / 2.9 h, fifth
+  1.4 / 3.5 h, sixth 1.4 / 3.2 h (`LIVING_STORY.md`, 6.10 to 6.12), so 4.2 / 9.6 h. The seven hunts add 0.2 / 0.4 h to the explorer and the fighter,
+  lost in the rounding. For these two profiles the sixth lot and its three hunts are worth **1.5 / 3.4 h**. Still 89 probable hours short of 200 for
+  the explorer, 88 for the fighter. The last row of the table does not hold these lots.
 - No profile is at 200 hours. In the probable reading each is at about half of it; in the low reading, at a sixth to a fifth.
 - The new work brought 24 to 42 probable hours a profile. Half of it for three profiles is the story: 35 more missions in one game.
 - The eight tracks do not reach 200 for anyone.
@@ -267,6 +272,8 @@ Lore pages: "Salusa Secundus", "Laza tiger". The wiki names few beasts, so most 
 Files: new `dune_hunt_engine.js`, `dune_hunt.js`, `mods-src/dune-creatures`.
 Risk: eight models are the real cost. Start with two beasts that exist.
 **Built, and far shorter than hoped.** Four beasts and not eight: only those whose model existed. From the script, not from play: 2 to 3 min to track, 2 to think and set, 2 to 3 to act, so 6 to 8 min for a hunt and not 30. The four are **29 min planned**, not 4 h. The false hunter of `tools/test_hunt.js`, who never errs, needs a minute and a half for each. Neither the journey to Salusa, nor buying the bait, nor a spoiled trap is counted. With the habit of section 5 (a quarter to a half of a plan is really played), the fighter and the explorer gain **0.1 to 0.2 h** each, the others less than 0.1 h. A hunt can be done again with other habits, unpaid; that is not counted either. **Written, not played.** The table above keeps the first hope, for comparison. See "Hunts on Salusa (built)" in `MORE_CONTENT.md`.
+
+**Three more beasts since**, again with models that exist: a war hound on Giedi Prime (it follows yours to a cage), a lion on Kaitain (stalk it), sandtrout on Arrakis (draw them to a pot by hand). 19 min planned, so **48 min for the seven**. A quarter to a half of that is 0.2 to 0.4 h for all seven, 0.1 to 0.2 h for the three new ones. Not played either.
 
 **Is 200 credible?** Not for a first game of one profile, for anyone.
 

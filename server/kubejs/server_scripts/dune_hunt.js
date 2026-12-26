@@ -1,10 +1,9 @@
-// Beasts of Salusa in the game: the card, the trail and its signs, the trap, the four acts, the pay.
+// Beasts to trap in the game: the card, the trail and its signs, the trap, the seven acts, the pay. Four on Salusa, one each on Giedi Prime, Kaitain and Arrakis.
 // Rules in dune_hunt_engine.js. Saved in persistentData 'dune_hunt' { runs, done, owed, trash, history, num }.
 // Blocks go in the air only, are noted, and are taken back once nobody stands near. A beast of a hunt is led by this file alone
 // (its own goals are taken away) and never comes back with its chunk. With no hunt under way the second ends at once.
 
 const HNT_SESSION = 'hnt' + Math.floor(Math.random() * 1e9)
-const HNT_WORLD = 'dune:salusa_secundus'
 const HNT_FAR = 150             // blocks from the heart of the ground beyond which a hunter has left for a while
 const HNT_AWAY = 7 * 86400000   // a hunt nobody has come back to for a week is given up
 const HNT_SLICE = 60            // blocks put or taken back in a second
@@ -13,9 +12,12 @@ const HNT_REST = 20             // seconds before a beast shows itself again
 const HNT_RAGE = 8              // seconds it strikes back
 const HNT_CAGE = 6              // seconds it lies in the net before the porters take it
 const HNT_AIR = ['minecraft:air', 'minecraft:cave_air']
+// small plants give way to a trap or a sign, and are put back when it goes (one block high, no state to lose)
+const HNT_PLANTS = ['short_grass', 'fern', 'dead_bush', 'dandelion', 'poppy', 'blue_orchid', 'allium', 'azure_bluet', 'red_tulip', 'orange_tulip', 'white_tulip', 'pink_tulip', 'oxeye_daisy', 'cornflower', 'lily_of_the_valley'].map(k => 'minecraft:' + k)
 // the block of a sign tells what it speaks of, never what it says
 const HNT_BLOCKS = { meat: 'minecraft:bone_block', width: 'minecraft:stripped_dark_oak_wood', height: 'minecraft:smooth_sandstone_slab', fear: 'minecraft:mud_brick_slab', nerve: 'minecraft:packed_mud',
-  beat: 'minecraft:packed_mud', pace: 'minecraft:smooth_sandstone_slab', run: 'minecraft:packed_mud', hook: 'minecraft:stripped_dark_oak_wood' }
+  beat: 'minecraft:packed_mud', pace: 'minecraft:smooth_sandstone_slab', run: 'minecraft:packed_mud', hook: 'minecraft:stripped_dark_oak_wood',
+  rag: 'minecraft:bone_block', nose: 'minecraft:packed_mud', calm: 'minecraft:mud_brick_slab', eye: 'minecraft:stripped_dark_oak_wood', reach: 'minecraft:smooth_sandstone_slab', drop: 'minecraft:packed_mud' }
 const HNT_STONE = 'minecraft:cobbled_deepslate_wall'
 // keys: the blocks of the hunts, by place. pos: where each stood a second ago. charge: the bulls that run now
 const hntMem = { keys: null, last: 0, pos: {}, clicks: {}, knocks: {}, hits: {}, gored: {}, charge: {}, prints: {}, dead: {}, failed: {}, summoning: false }
@@ -43,7 +45,7 @@ const hntSay = (s, run, text) => hntAll(s, run).forEach(q => q.tell(text))
 const hntHard = s => opsFactor(difficultyName(s))   // dune_ops_engine.js
 const hntName = id => TR('hnt.n.' + id)
 const hntWindText = run => TR('op.dir.' + HNT_WINDS[run.wind])
-const hntItem = what => ({ translate: (/(wool|torch|chain|bars)$/.test(what) ? 'block.' : 'item.') + what.replace(':', '.') })
+const hntItem = what => ({ translate: (/(wool|torch|chain|bars|cauldron|cactus)$/.test(what) ? 'block.' : 'item.') + what.replace(':', '.') })
 
 // ---------- the ground ----------
 // nobody's ground: no claim, no colony near. Asks nothing of the chunks
@@ -94,9 +96,12 @@ function hntReady(s, run, here) {
 
 // ---------- blocks ----------
 function hntPut(s, run, x, y, z, id, trap) {
-  if (HNT_AIR.indexOf(opsBlockId(s, run.dim, x, y, z)) < 0) return false
-  opsCmd(s, run.dim, `setblock ${x} ${y} ${z} ${id} keep`)
-  run.marks.push([run.dim, x, y, z, id, trap ? 1 : 0])
+  let was = opsBlockId(s, run.dim, x, y, z), plant = HNT_PLANTS.indexOf(was) >= 0
+  if (!plant && HNT_AIR.indexOf(was) < 0) return false
+  opsCmd(s, run.dim, `setblock ${x} ${y} ${z} ${id} ${plant ? 'replace' : 'keep'}`)
+  let mark = [run.dim, x, y, z, id, trap ? 1 : 0]
+  if (plant) mark.push(was)
+  run.marks.push(mark)
   hntMem.keys[hntKey(run.dim, x, y, z)] = run.num
   return true
 }
@@ -130,7 +135,7 @@ function hntUnset(s, st, run) {
     delete run.spots[m[1] + ' ' + m[2] + ' ' + m[3]]
     if (!opsLoaded(s, { dim: m[0], x: m[1], z: m[3] })) { rest.push(m); hntMem.keys[key] = -1; return }
     delete hntMem.keys[key]
-    if (opsBlockId(s, m[0], m[1], m[2], m[3]) == m[4]) opsCmd(s, m[0], `setblock ${m[1]} ${m[2]} ${m[3]} minecraft:air`)
+    if (opsBlockId(s, m[0], m[1], m[2], m[3]) == m[4]) opsCmd(s, m[0], `setblock ${m[1]} ${m[2]} ${m[3]} ${m[6] || 'minecraft:air'}`)
   })
   if (rest.length) st.trash.push(rest)
   run.trap = null
@@ -152,7 +157,7 @@ function hntClean(s, st) {
       if (!opsLoaded(s, { dim: m[0], x: m[1], z: m[3] }) || all.some(q => String(q.level.dimension) == m[0] && hntGap(q, m[1], m[3]) < 12)) { kept.push(m); if (kept.length > 400) break; continue }
       left--
       delete hntMem.keys[hntKey(m[0], m[1], m[2], m[3])]
-      if (opsBlockId(s, m[0], m[1], m[2], m[3]) == m[4]) opsCmd(s, m[0], `setblock ${m[1]} ${m[2]} ${m[3]} minecraft:air`)
+      if (opsBlockId(s, m[0], m[1], m[2], m[3]) == m[4]) opsCmd(s, m[0], `setblock ${m[1]} ${m[2]} ${m[3]} ${m[6] || 'minecraft:air'}`)
     }
     kept.reverse().forEach(m => pile.unshift(m))
   })
@@ -161,7 +166,7 @@ function hntClean(s, st) {
 }
 
 // ---------- the beast ----------
-const HNT_TYPES = ['laza_tiger', 'd_wolf', 'scorpion', 'caladan_bull']
+const HNT_TYPES = ['laza_tiger', 'd_wolf', 'scorpion', 'caladan_bull', 'war_hound', 'imperial_lion', 'sandtrout']
 // it comes by our own summons only: one that comes back with its ground was left behind
 HNT_TYPES.forEach(type => {
   EntityEvents.spawned('dune_creatures:' + type, e => { if (!hntMem.summoning && e.entity.getTags().contains('hnt') == true) e.cancel() })
@@ -182,12 +187,12 @@ function hntSweep(s, run) {
 function hntSummon(s, run, at) {
   let b = HNT_BEASTS[run.id], row = opsRow(run.n), hard = hntHard(s), n = opsRoom(s, run.dim, hntCount(run.id, row, hard)), hp = hntHealth(run.id, row, hard), done = 0
   for (let i = 0; i < n; i++) {
-    let x = Math.floor(at[0] + (n > 1 ? Math.cos(i * 6.28 / n) * 2 : 0)), z = Math.floor(at[1] + (n > 1 ? Math.sin(i * 6.28 / n) * 2 : 0))
+    let x = Math.floor(at[0] + (n > 1 ? Math.cos(i * 6.28 / n) * (b.apart || 2) : 0)), z = Math.floor(at[1] + (n > 1 ? Math.sin(i * 6.28 / n) * (b.apart || 2) : 0))
     if (!opsLoaded(s, { dim: run.dim, x: x, z: z })) continue
     hntMem.summoning = true
     try {
       opsCmd(s, run.dim, `summon dune_creatures:${b.type} ${x + 0.5} ${opsHigh(s, run, x, z)} ${z + 0.5} {Tags:["hnt","${HNT_SESSION}","hntr${run.num}"],Health:${hp}f,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",` +
-        `attributes:[{id:"minecraft:generic.max_health",base:${hp}d},{id:"minecraft:generic.scale",base:${b.size}d}]}`)
+        `attributes:[{id:"minecraft:generic.max_health",base:${hp}d},{id:"minecraft:generic.scale",base:${b.size}d}${b.speed ? `,{id:"minecraft:generic.movement_speed",base:${b.speed}d}` : ''}]}`)
     } finally { hntMem.summoning = false }
     done++
   }
@@ -230,11 +235,12 @@ function hntFacts(s, run, here, list, dt) {
     if (run.act.stage != 'wait') { f.hit = !!hntMem.hits[run.num]; delete hntMem.hits[run.num]; delete hntMem.knocks[run.num] }
     else if (k.length && now - k[k.length - 1] > 50) { f.beat = hntBeat(k); delete hntMem.knocks[run.num] }
   }
+  if (run.id == 'trout') f.list = list.map(en => ({ id: String(en.uuid), x: en.x, z: en.z }))
   if (run.id == 'bull') { f.gored = hntMem.gored[run.num]; delete hntMem.gored[run.num] }
   return f
 }
-// somebody struck it: there is no winning that way
-const hntHurt = list => list.some(en => en.getLastHurtByMob() != null)
+// a player struck it: there is no winning that way. A soldier who happens to stand by does not spoil the hunt
+const hntHurt = list => list.some(en => { const m = en.getLastHurtByMob(); return m != null && m.isPlayer() == true })
 function hntActSecond(s, st, run, here, dt) {
   if (run.rest > 0) { run.rest -= dt; return }
   if (!run.act) run.act = HNT_ACTS[HNT_BEASTS[run.id].act].make(run.seed + run.misses * 31 + run.log.length)
@@ -252,12 +258,28 @@ function hntActSecond(s, st, run, here, dt) {
     return
   }
   if (out.go) {
-    hntLead(s, run, list, out.go, out.fast ? 1.7 : 1.1)
+    hntLead(s, run, list, out.go, out.pace || (out.fast ? 1.7 : 1.1))
     if (run.id == 'bull' && list.length) hntMem.charge[run.num] = { en: list[0], m: run.m, dim: run.dim }
   }
   if (out.stay || out.stopped) list.forEach(en => en.getNavigation().stop())
   if (out.stopped) { delete hntMem.charge[run.num]; hntSay(s, run, TR('hnt.stopped').color('gray')) }
-  if (out.face) list.forEach(en => en.getLookControl().setLookAt(out.face[0], en.y + 1, out.face[1]))
+  // a drinking head is low, a watching one high
+  if (out.face) list.forEach(en => en.getLookControl().setLookAt(out.face[0], en.y + (run.id != 'lion' ? 1 : out.up ? 2.5 : 0), out.face[1]))
+  if (out.say) hntSay(s, run, TR('hnt.' + out.say).color('yellow'))
+  if (out.head) {
+    list.forEach(en => en.getNavigation().stop())
+    here.forEach(q => { hntNoise(run, q, out.head == 'down' ? 'minecraft:entity.generic.drink' : 'minecraft:block.note_block.hat', out.head == 'down' ? 0.6 : 0.5) })
+  }
+  if (out.take) {
+    list.forEach(en => { if (String(en.uuid) == out.take) en.discard() })
+    here.forEach(q => hntNoise(run, q, 'minecraft:item.bottle.fill', 0.7))
+    hntSay(s, run, TR('hnt.take', String(out.left)).color('green'))
+  }
+  if (out.each) out.each.forEach(step => list.forEach(en => {
+    if (String(en.uuid) != step.id) return
+    if (step.to) hntLead(s, run, [en], step.to, out.pace)
+    else en.getNavigation().stop()
+  }))
   if (out.paw) here.forEach(q => { hntNoise(run, q, 'minecraft:entity.ravager.roar', 0.8); q.tell(hntId(q) == out.paw ? TR('hnt.paw_you').color('red') : TR('hnt.paw', String(here.find(x => hntId(x) == out.paw).username)).color('yellow')) })
   if (out.eats || out.under) here.forEach(q => { hntNoise(run, q, out.eats ? 'minecraft:entity.generic.eat' : 'minecraft:block.gravel.break', 0.6); q.tell(TR(out.eats ? 'hnt.eats' : 'hnt.under').color('yellow')) })
 }
@@ -269,7 +291,7 @@ function hntCalm(s, run, key) {
   run.rest = HNT_REST / 2
   if (key) hntSay(s, run, TR(key).color('gray'))
 }
-const HNT_ANGRY = ['seen', 'smelt', 'close', 'felt', 'early', 'gored', 'hurt']
+const HNT_ANGRY = ['seen', 'smelt', 'close', 'felt', 'early', 'gored', 'hurt', 'caught_you', 'moved', 'loud', 'eye']
 function hntMiss(s, st, run, here, list, out) {
   let who = out.who ? here.find(q => hntId(q) == out.who) : null
   run.misses++
@@ -376,7 +398,7 @@ function hntShowGround(s, run, here) {
   })
 }
 // what the hunters are doing, in one word: rest, or what the act asks now
-const hntStage = run => run.rage ? 'rage' : run.rest > 0 || !run.act ? 'rest' : run.act.stage == 'wait' ? 'wait' : run.id
+const hntStage = run => run.rage ? 'rage' : run.rest > 0 || !run.act ? 'rest' : run.act.stage == 'wait' ? 'wait' : run.id == 'lion' && run.act.stage != 'drink' ? 'lion_up' : run.id
 
 // ---------- the end ----------
 const hntHistory = (st, run, won) => { st.history = [{ id: run.id, n: run.n, won: won, sec: Math.round(run.sec), players: run.players, log: run.log }].concat(st.history).slice(0, 10) }
@@ -427,7 +449,7 @@ function hntSecond(s) {
   let st = hntLoad(s), now = Date.now(), dt = hntMem.last ? Math.min(5, (now - hntMem.last) / 1000) : 0
   // beasts of before a reload of the scripts: nobody leads them any more
   if (!hntMem.last) {
-    let dims = [HNT_WORLD]
+    let dims = [HNT_SALUSA, 'dune:giedi_prime', 'dune:kaitain', 'dune:arrakis']
     st.runs.forEach(run => { if (dims.indexOf(run.dim) < 0) dims.push(run.dim) })
     dims.forEach(dim => { if (s.getLevel(dim)) opsSoldiers(s, dim, 'hnt').forEach(en => { if (en.getTags().contains(HNT_SESSION) != true) en.discard() }) })
   }
@@ -581,7 +603,7 @@ function hntGroup(s, p, st) {
 function hntGo(s, p, id, forced) {
   let st = hntLoad(s), dim = String(p.level.dimension)
   if (hntRunOf(st, p)) { hntShow(s, p); return }
-  if ((dim != HNT_WORLD && !forced) || !p.level.canSeeSky(p.block.pos)) { p.tell(TR('hnt.no.world').color('red')); return }
+  if ((dim != hntWorld(id) && !forced) || !p.level.canSeeSky(p.block.pos)) { p.tell(TR('hnt.no.world', TR(HNT_WORLDS[hntWorld(id)])).color('red')); return }
   let at = hntSite(s, dim, p.x, p.z)
   if (!at) { p.tell(TR('hnt.no.place').color('red')); return }
   let seed = Math.floor(Math.random() * 2e9), draw = hntDraw(id, seed), group = hntGroup(s, p, st)
@@ -607,13 +629,13 @@ function hntSet(s, p, what) {
   if (run.caught || run.rage || (run.act && run.act.stage != 'wait' && run.act.stage != 'graze')) { no('now'); return }
   let gap = run.gaps.filter(g => hntGap(p, g.x + 0.5, g.z + 0.5) <= 5)[0], x = Math.floor(p.x), z = Math.floor(p.z)
   if (run.id == 'tiger' && !gap) { no('gap'); return }
-  if (run.id == 'wolves' && (heart < 22 || heart > 48)) { no('pen'); return }
-  if ((run.id == 'bull' || run.id == 'scorpion') && heart > 34) { no('heart'); return }
+  if ((run.id == 'wolves' || run.id == 'hound') && (heart < 22 || heart > 48)) { no('pen'); return }
+  if (['bull', 'scorpion', 'lion', 'trout'].indexOf(run.id) >= 0 && heart > 34) { no('heart'); return }
   let cost = run.parts[what] ? 0 : set[1]
   if (dvCount(p, set[0]) < cost && !p.isCreative()) { dvTellraw(s, p, [Object.assign(TO('hnt.no.item', String(cost)), { color: 'red' }), ' ', hntItem(set[0])]); return }
   hntUnset(s, st, run)
   if (gap) { x = gap.x; z = gap.z }
-  if (run.id == 'scorpion') x += 2
+  if (['scorpion', 'lion', 'trout'].indexOf(run.id) >= 0) x += 2
   let cells = hntTrapCells(run, what, x, z), done = 0, all = joueurs(s)
   cells.forEach(c => {
     if (c[3] && all.some(q => String(q.level.dimension) == run.dim && hntGap(q, c[0] + 0.5, c[1] + 0.5) < 1.3)) return
@@ -624,6 +646,8 @@ function hntSet(s, p, what) {
   run.trap = { at: [x + 0.5, z + 0.5], what: what }
   if (gap) { run.trap.gap = gap.width == run.nature.width && gap.height == run.nature.height; run.trap.meat = what == run.nature.meat }
   if (run.id == 'wolves') run.trap.fear = what == run.nature.fear
+  if (run.id == 'hound') run.trap.rag = what == run.nature.rag
+  if (run.id == 'trout') run.trap.drop = what == run.nature.drop
   // a bull that grazes goes on; the others have not come yet
   if (!run.act || run.act.stage != 'graze') run.act = null
   if (!HNT_BEASTS[run.id].each) run.parts[what] = 1
@@ -637,6 +661,10 @@ function hntSet(s, p, what) {
 // [x, z, blocks from the ground up, waits for nobody on it]
 function hntTrapCells(run, what, x, z) {
   if (run.id == 'tiger') return [[x, z, ['minecraft:red_carpet'], false]]
+  // the cage is open on its four sides; the rag lies in the middle
+  if (run.id == 'hound') return [[x + 2, z + 2], [x + 2, z - 2], [x - 2, z + 2], [x - 2, z - 2]].map(c => [c[0], c[1], ['minecraft:iron_bars', 'minecraft:iron_bars'], true]).concat([[x, z, ['minecraft:gray_carpet'], false]])
+  if (run.id == 'lion') return [[x, z, ['minecraft:cauldron'], true]]
+  if (run.id == 'trout') return [[x, z, ['minecraft:decorated_pot'], true]]
   if (run.id == 'bull') return [[x, z], [x + 1, z], [x - 1, z], [x, z + 1], [x, z - 1]].map(c => [c[0], c[1], ['minecraft:brown_carpet'], false])
   if (run.id == 'scorpion') return [[x, z, ['minecraft:stripped_dark_oak_log', 'minecraft:stripped_dark_oak_log'], true]]
   // a ring open toward the den; the scare hangs on both sides of the way in

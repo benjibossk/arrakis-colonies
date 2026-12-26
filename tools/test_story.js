@@ -20,12 +20,12 @@ function mob(w, dim, type, x, y, z, tags) {
     getPassengers: () => ({ isEmpty: () => !m.driver }), teleportTo: (a, b, c) => { m.x = a; m.y = b; m.z = c },
     getTags: () => ({ contains: t => tags.indexOf(t) >= 0 }), isAlive: () => m.alive, discard: () => { m.alive = false; w.mobs.splice(w.mobs.indexOf(m), 1) },
     frontOrderName: () => m.order, frontOrder: (o, a, b, c) => { m.order = o; m.goal = [a, c]; m.orders = (m.orders || 0) + 1; if (o == 'attack') { m.x = a; m.z = c } },
-    hasLineOfSight: () => true, getTarget: () => m.target, setTarget: t => { m.target = t }, distanceToEntity: p => p.dim == m.dim ? Math.hypot(p.x - m.x, p.z - m.z) : 1e9, tags }
+    hasLineOfSight: () => true, getTarget: () => m.target, setTarget: t => { m.target = t }, addTag: t => { if (tags.indexOf(t) < 0) tags.push(t) }, potionEffects: { add: e => { m.effects = (m.effects || []).concat([e]) } }, distanceToEntity: p => p.dim == m.dim ? Math.hypot(p.x - m.x, p.z - m.z) : 1e9, tags }
   w.mobs.push(m)
   return m
 }
 function player(w, name) {
-  const p = { username: name, uuid: 'u-' + name, dim: 'dune:arrakis', x: 0, y: 65, z: 0, alive: true, sneak: false, hand: 'minecraft:air', bag: {}, told: [],
+  const p = { username: name, uuid: 'u-' + name, dim: 'dune:arrakis', x: 0, y: 65, z: 0, alive: true, sneak: false, yaw: 0, hand: 'minecraft:air', bag: {}, told: [],
     isAlive: () => p.alive, isCreative: () => false, isSpectator: () => p.ghost === true, isCrouching: () => p.sneak, isPassenger: () => false, hasLineOfSight: () => true, stopRiding() {}, getHealth: () => 20, teleportTo: (a, b, c) => { p.x = a; p.y = b; p.z = c }, getLookAngle: () => ({ x: () => (p.look || [1, 0])[0], y: () => (p.look || [])[2] || 0, z: () => (p.look || [1, 0])[1] }), isPlayer: () => true, onGround: () => false /* no recall of a lost friend here: test_follow.js plays it */, tell: m => p.told.push(m), setStatusMessage: () => {},
     get level() { return { dimension: p.dim } }, get mainHandItem() { return { id: p.hand } } }
   w.players.push(p)
@@ -67,6 +67,11 @@ function boot(w) {
       else w.blocks[k] = m[4]
     } else if (m = c.match(/^summon dune_(?:creatures|vehicles):(\S+) (\S+) (\S+) (\S+) \{Tags:\[([^\]]*)\]/)) {
       assert(!/undefined|NaN/.test(c), c)
+      if (m[5].indexOf('"dop"') >= 0) {
+        const kind = m[1], look = on.spawned.filter(h => h.type == 'dune_creatures:' + kind)
+        assert(look.length, kind + ' is not in OPS_KINDS: it would come back after a restart')
+        look.forEach(h => h.fn({ entity: { getTags: () => ({ contains: t => m[5].indexOf('"' + t + '"') >= 0 }) }, cancel: () => assert.fail(kind + ' of this session was refused') }))
+      }
       mob(w, dim, m[1], +m[2], +m[3], +m[4], m[5].replace(/"/g, '').split(',')).name = (c.match(/CustomName:'([^']*)'/) || [])[1] || ''
     }
   }
@@ -81,11 +86,14 @@ function boot(w) {
     dvTravelOpen: () => true, dvShut: (_, k) => k == w.shut, frontPlayerCount: () => w.players.length, difficultyName: () => 'standard', Item: { of: i => ({ getHoverName: () => i }) },
     FrontPos: function (x) { this.x = x }, CampHeightmap: {}, ArkPos: function (x, y, z) { this.x = x; this.z = z }, ArkRegistries: {}, ArkRL: { parse: x => x }, ArkTagKey: { create: (_, x) => x },
     eraDeed: (_, d) => w.deeds.push(d), eraShows: () => true,
-    BlockEvents: { rightClicked: hook('click'), placed: hook('placed'), broken: hook('broken') }, EntityEvents: { death: hook('death'), beforeHurt: hook('hurt') }, PlayerEvents: { loggedIn: hook('login') },
+    BlockEvents: { rightClicked: hook('click'), placed: hook('placed'), broken: hook('broken') }, EntityEvents: { spawned: hook('spawned'), death: hook('death'), beforeHurt: hook('hurt') }, PlayerEvents: { loggedIn: hook('login') },
     ItemEvents: { entityInteracted: hook('talk') }, ServerEvents: { tick: hook('tick'), commandRegistry() {} } }
   vm.createContext(box)
-  vm.runInContext(planets + '\n' + ['dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js', 'dune_ops_acts.js', 'dune_ops_acts4.js', 'dune_ops_acts5.js']).map(src).join('\n') +
-    '\nthis.X = { OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work, m7TermsCmd, m7Terms, m7Offer, m7Set, m7Slip, m7Wanted, m7Bury, m7Rod, M7_OFFERS, M7_CLAUSES, opsSteps, m7Refuses, m7Share, m7Hand, m7Relay, m7Light, m7Dark, m7Tail, m7Watch, m7Power, m7Turning, m7Done, m8SendCmd, m8SpoilCmd, m8ThumpCmd, m8Side, m8Faces, m8Knows, m8Coming, m8Loud, m8Need, m8Stare, m8Sentries, m8Walking, m8Reach, m8Drum, m8Cross, m8Posts, m8Spy, m8Bout, m8Accept, m8Fencing, m8Strike, m8Thump, m8OnWay, m8Stand, m8Fighting, m8Waiting, m8Waves, M8_SPOILS, M8_KNOWN }', box)
+  vm.runInContext(planets + '\n' + ['dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js', 'dune_ops_acts.js', 'dune_ops_acts4.js', 'dune_ops_acts5.js', 'dune_ops_acts6.js']).map(src).join('\n') +
+    '\nthis.X = { M9_WINDS, M9_LEGS, M9_TRIES, M9_ROAD, M9_GONE, M9_QUICK, M9_COVER, M9_NEAR, M9_CALL, M9_HIDE, M9_MARK, m9Course, m9North, m9Reads, m9Mark, m9MarkCmd, m9Chase, m9Links, m9Post, m9Running, m9Rope, m9Ambush, m9Along, m9Road, m9Marching, m9Signal, m9Column, m9Group, m9Trio, m9Men, m9Outs, m9Rings, m9Standing, m9Covered, m9Fell, m9Alive, OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work, m7TermsCmd, m7Terms, m7Offer, m7Set, m7Slip, m7Wanted, m7Bury, m7Rod, M7_OFFERS, M7_CLAUSES, opsSteps, m7Refuses, m7Share, m7Hand, m7Relay, m7Light, m7Dark, m7Tail, m7Watch, m7Power, m7Turning, m7Done, m8SendCmd, m8SpoilCmd, m8ThumpCmd, m8Side, m8Faces, m8Knows, m8Coming, m8Loud, m8Need, m8Stare, m8Sentries, m8Walking, m8Reach, m8Drum, m8Cross, m8Posts, m8Spy, m8Bout, m8Accept, m8Fencing, m8Strike, m8Thump, m8OnWay, m8Stand, m8Fighting, m8Waiting, m8Waves, M8_SPOILS, M8_KNOWN }', box)
+  // those saved in the world come in again: a soldier of a mission of before the restart is refused
+  w.mobs.slice().forEach(m => on.spawned.filter(h => h.type == 'dune_creatures:' + m.type).forEach(h => h.fn({ entity: m, cancel: () => m.discard() })))
+  assert(!w.mobs.some(m => m.tags.indexOf('dop') >= 0), 'a soldier of before the restart is still there')
   const g = { w, s, X: box.X, on }
   g.flush = () => { while (late.length) late.shift()() }
   g.second = n => { for (let i = 0; i < (n || 1); i++) { w.now += 1000; on.tick.forEach(h => h.fn({ server: s })); g.flush() } }
@@ -105,7 +113,7 @@ function boot(w) {
 const goTo = (p, at) => { p.dim = at.dim; p.x = at.x; p.z = at.z }
 const BLOCK = { _bed: 'minecraft:red_bed', furnace: 'minecraft:furnace', ladder: 'minecraft:ladder', campfire: 'minecraft:campfire', chest: 'minecraft:chest', _rod: 'minecraft:lightning_rod', brass_casing: 'create:brass_casing',
   lantern: 'minecraft:lantern', _banner: 'minecraft:red_banner', iron_bars: 'minecraft:iron_bars', _wall: 'minecraft:sandstone_wall', cauldron: 'minecraft:cauldron', bookshelf: 'minecraft:bookshelf',
-  _fence: 'minecraft:oak_fence', _slab: 'minecraft:oak_slab', glass: 'minecraft:glass', fluid_pipe: 'create:fluid_pipe' }
+  _fence: 'minecraft:oak_fence', _slab: 'minecraft:oak_slab', _stairs: 'minecraft:oak_stairs', glass: 'minecraft:glass', fluid_pipe: 'create:fluid_pipe' }
 // a machine of Create at y 70, turned by an engine `gap` blocks away (none: gap -1)
 function machine(g, p, id, x, z, speed, gap) {
   const pos = (a, b) => ({ getX: () => a, getZ: () => b }), w = g.w
@@ -139,6 +147,28 @@ function fence(g, p) {
   p.z = en.z
   p.sneak = st.phase == 'guard' && st.guard == 'high'
 }
+
+// One player and two ropes: the middle, then the station opposite to him; what is left is a line, and it is walked from one end
+function hunter(X, st, at, him, me) {
+  const to = (c, low) => ({ x: c[0], z: c[1], low: low === true && Math.hypot(c[0] - me.x, c[1] - me.z) < 2 })
+  if (st.ropes.indexOf(6) < 0) return to(X.m9Post(at, 6), true)
+  if (st.ropes.length < 2) return to(X.m9Post(at, (st.node + 3) % 6), true)
+  const shut = st.ropes.filter(i => i != 6)[0], place = (st.node - shut + 6) % 6, before = X.m9Post(at, (shut + Math.max(1, place - 1)) % 6), d = Math.hypot(him[0] - me.x, him[1] - me.z)
+  if (st.corner || place <= 1 || d <= 25) return to(him)
+  // by the middle, so as not to push him the wrong way
+  const mine = Math.hypot(before[0] - me.x, before[1] - me.z), middle = Math.hypot(at.x - me.x, at.z - me.z)
+  return mine > 26 && middle > 3 ? to([at.x, at.z]) : to(before)
+}
+const step9 = (p, c, n) => { const d = Math.hypot(c.x - p.x, c.z - p.z), k = Math.min(n, d) / Math.max(1, d); p.x += (c.x - p.x) * k; p.z += (c.z - p.z) * k }
+const runner = w => w.mobs.find(m => m.tags.indexOf('dop_runner') >= 0)
+// flat on the ground, ten blocks beside the mark
+function lie(g, p, at) {
+  const a = g.run().m9.turn
+  p.x = at.x - Math.sin(a) * 10
+  p.z = at.z + Math.cos(a) * 10
+  p.sneak = true
+}
+const trioOf = (w, i) => w.mobs.find(m => m.tags.indexOf('dop_trio' + i) >= 0)
 
 // What the players do during one step. until: stops there, the step begun but not over.
 function play(g, p, run, until) {
@@ -363,6 +393,57 @@ function play(g, p, run, until) {
       if (same() && g.run().m8.phase == 'open') { g.hit(p, champion(w)); if (until) break }
     }
     p.sneak = false
+  } else if (step.kind == 'course') {
+    g.second(2)
+    while (same() && guard++ < 10) {
+      const st = g.run().m9, c = st.points[st.at + 1]
+      p.x = c[0]; p.z = c[1]
+      if (until && st.at == 2) { g.second(2); return }
+      X.m9MarkCmd(g.s, p)
+      if (same()) { g.second(3); fight() }
+    }
+  } else if (step.kind == 'chase') {
+    g.second(3)
+    while (same() && guard++ < 280) {
+      const m = runner(w), st = g.run().m9
+      if (!m) { g.second(); continue }
+      const c = hunter(X, st, at, [m.x, m.z], p)
+      p.sneak = c.low
+      if (!c.low) step9(p, c, 5.6)
+      walk(w, 'dop_runner', 8.5)
+      g.second()
+      if (same()) fight()
+      if (until && g.run().m9.ropes.length == 2) break
+    }
+    p.sneak = false
+  } else if (step.kind == 'ambush') {
+    const st0 = () => g.run().m9
+    p.x = at.x + 24
+    if (!run.m9 || run.m9.step != run.step) g.second()
+    lie(g, p, at)
+    while (same() && st0().phase != 'fight' && guard++ < 200) {
+      if (st0().phase == 'walk' && Math.abs(X.m9Along(st0(), st0().chief)) <= 3) { g.click(p, Math.floor(p.x), 64, Math.floor(p.z)); g.flush() } else g.second()
+      if (same()) assert(w.mobs.filter(m => m.tags.indexOf('dop_col') >= 0).length <= X.m9Column(run, step), 'the column came twice')
+      if (until && guard > 62) return
+    }
+    p.sneak = false
+    while (same() && guard++ < 300) { w.mobs.filter(m => m.tags.indexOf('dop_col') >= 0).forEach(m => { if (same()) g.kill(m) }); if (same()) g.second() }
+  } else if (step.kind == 'trio') {
+    g.second(3)
+    while (same() && guard++ < 400) {
+      const st = g.run().m9
+      if (st.sec > 0) { g.second(); continue }
+      p.x = st.spot[0] + 11; p.z = st.spot[1]
+      walk(w, 'dop_trio', 6)
+      const alone = X.m9Alive(g.run()).length == 1, i = alone ? X.m9Alive(g.run())[0] : (st.out[0] || {}).i, m = i === undefined ? null : trioOf(w, i)
+      if (m) {
+        m.x = p.x - 2; m.z = p.z
+        assert(!g.hit(p, m), run.id + ': the one who came out cannot be hurt')
+        g.kill(m)
+        if (until) return
+      }
+      if (same()) g.second()
+    }
   } else {
     g.second(2)
     if (until) return
@@ -479,7 +560,7 @@ assert.deepStrictEqual(missing, {}, 'texts')
 
 // losing: a held place left empty, a limit passed, angry men killed
 ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
-  if (['hold', 'calm', 'guard', 'judge', 'tail', 'lure', 'terms', 'posts', 'spy', 'cross', 'bout'].indexOf(step.kind) < 0 && !step.limit) return
+  if (['hold', 'calm', 'guard', 'judge', 'tail', 'lure', 'terms', 'posts', 'spy', 'cross', 'bout', 'course', 'chase', 'ambush'].indexOf(step.kind) < 0 && !step.limit) return
   const [g, p] = begin(id, way, false)
   for (let i = 0; i < n; i++) play(g, p, g.run())
   if (step.kind == 'calm') {
@@ -535,6 +616,22 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     g.second(2)
     g.talk(p, champion(g.w))
     for (let i = 0; i < 60 && g.run(); i++) { p.x = champion(g.w).x + 3.4; p.z = champion(g.w).z; g.second() }
+  } else if (step.kind == 'course') {
+    goTo(p, g.run().places[step.place])
+    g.second(2)
+    for (let i = 1; i <= X.M9_TRIES; i++) { assert(g.run() && g.run().step == n, 'a wrong mark too many'); g.X.m9MarkCmd(g.s, p) }
+  } else if (step.kind == 'chase') {
+    goTo(p, g.run().places[step.place])
+    g.second(3)
+    // always at his heels, without a rope
+    for (let i = 0; i < 400 && g.run(); i++) { const m = runner(g.w); if (m) { walk(g.w, 'dop_runner', 8.5); step9(p, m, 5.6) } g.second(); if (g.run() && g.run().step != n) break }
+  } else if (step.kind == 'ambush') {
+    goTo(p, g.run().places[step.place])
+    p.x += 24
+    g.second()
+    lie(g, p, g.run().places[step.place])
+    for (let i = 0; i < 300 && g.run(); i++) g.second()
+    p.sneak = false
   } else if (step.kind == 'judge') {
     goTo(p, g.run().places[step.place])
     g.second(2)
@@ -917,10 +1014,10 @@ assert(/!ent\.tags\.contains\('dop_foe'\)\) killReps/.test(src('dune_factions.js
   const start = (q, slope) => { const [g, p] = begin(q.id, q.way, false); for (let i = 0; i < q.n; i++) { if (slope && g.X.opsNow(g.run()).kind != 'relay') g.w.slope = hills; play(g, p, g.run()) } if (slope) g.w.slope = hills; return [g, p] }
   const squad = (g, i) => g.w.mobs.filter(m => m.tags.indexOf('dop_m8g' + i) >= 0)
   // everything stands on the ground of a hill, and the step is won there as on the flat
-  ;['posts', 'spy', 'cross', 'bout'].forEach(kind => list(kind).forEach(q => {
+  ;['posts', 'spy', 'cross', 'bout', 'course', 'chase', 'ambush', 'trio'].forEach(kind => list(kind).forEach(q => {
     const [g, p] = start(q, true)
     play(g, p, g.run(), true)
-    g.w.mobs.filter(m => !m.orders && m.tags.some(t => /^dop_(m8|champ)/.test(t))).forEach(m => assert(Math.abs(m.y - hills(Math.floor(m.x), Math.floor(m.z))) <= 3, `${q.id}/${kind}: somebody at ${m.y}, ground ${hills(Math.floor(m.x), Math.floor(m.z))}`))
+    g.w.mobs.filter(m => !m.orders && m.tags.some(t => /^dop_(m8|m9|champ)/.test(t))).forEach(m => assert(Math.abs(m.y - hills(Math.floor(m.x), Math.floor(m.z))) <= 3, `${q.id}/${kind}: somebody at ${m.y}, ground ${hills(Math.floor(m.x), Math.floor(m.z))}`))
     play(g, p, g.run())
     assert(!g.run() || g.run().step == q.n + 1, q.id + '/' + q.way + ': ' + kind + ' cannot be won on a slope')
   }))
@@ -1194,5 +1291,126 @@ X.CHAPTERS.forEach(c => c.parts.forEach(id => {
 }))
 const courses = ways.map(([id, way]) => X.OPS[id].ways[way].map(s => s.kind).join(' '))
 courses.forEach((c, i) => assert(courses.indexOf(c) == i || i < 6, ways[i].join('/') + ' has the same course as ' + ways[courses.indexOf(c)].join('/')))
+// ---------- the four plays of lot 6: rules only ----------
+{
+  const all = [].concat(...ways.map(([id, way]) => X.OPS[id].ways[way].map((step, n) => ({ id, way, step: n, kind: step.kind }))))
+  const of = (kind, n, diff) => { const c = all.filter(r => r.kind == kind)[0]; return { id: c.id, way: c.way, step: c.step, n: n || 1, diff: diff || 'standard', flags: [] } }
+  const seeds = fn => { for (let i = 0; i < 300; i++) fn(i) }
+  // course: the way that the needle and the chart give, corrected by the sun, always leads to the cairn; followed blindly it never does
+  seeds(() => {
+    const run = of('course'), at = { x: 100, z: -50 }, st = X.m9Course(run, at, Math.random)
+    assert.strictEqual(st.points.length, X.M9_LEGS + 1)
+    st.legs.forEach((leg, i) => {
+      const from = st.points[i], to = st.points[i + 1], north = X.M9_WINDS.indexOf(X.m9North(leg)), reads = X.M9_WINDS.indexOf(X.m9Reads(leg))
+      const walk = head => [from[0] + Math.sin(head * Math.PI / 4) * leg.far, from[1] - Math.cos(head * Math.PI / 4) * leg.far]
+      const good = walk((reads + north) % 8), blind = walk(reads)
+      assert(Math.hypot(good[0] - to[0], good[1] - to[1]) <= 2, 'the corrected bearing leads to the cairn')
+      assert(Math.hypot(blind[0] - to[0], blind[1] - to[1]) > 7, 'the needle alone never does')
+      assert.strictEqual(X.m9Mark(run, good[0], good[1]), i == X.M9_LEGS - 1 ? 'over' : 'found')
+    })
+    assert(run.flags.indexOf('course.clean') >= 0)
+  })
+  {
+    const run = of('course'), st = X.m9Course(run, { x: 0, z: 0 }, Math.random), out = []
+    for (let i = 0; i < X.M9_TRIES; i++) out.push(X.m9Mark(run, 900, 900))
+    assert.strictEqual(out.join(), 'miss,miss,miss,miss,miss,lost')
+    assert(run.flags.length == 0 && st.at == 0)
+  }
+  // chase: running after him is useless for one, two ropes always end it, and nobody is caught by a player who does nothing
+  const chase = (speed, ropes, n) => {
+    const run = of('chase', n), at = { x: 0, z: 0 }, st = X.m9Chase(run, Math.random), him = { x: X.m9Post(at, st.node)[0], z: X.m9Post(at, st.node)[1] }, a = Math.random() * 6.28, me = { x: Math.cos(a) * 40, z: Math.sin(a) * 40 }
+    let low = 0
+    for (let t = 1; t < 400; t++) {
+      const c = ropes ? hunter(X, st, at, [him.x, him.z], me) : { x: him.x, z: him.z }
+      if (c.low) { if (++low == 2) X.m9Rope(run, at, me.x, me.z) } else { low = 0; step9(me, c, speed) }
+      const out = X.m9Running(run, 1, at, [him.x, him.z], [me])
+      if (out == 'caught' || out == 'lost') return { out, sec: st.sec, quick: run.flags.indexOf('chase.quick') >= 0 }
+      if (out == 'drag') { him.x = X.m9Post(at, st.node)[0]; him.z = X.m9Post(at, st.node)[1] }
+      if (st.next >= 0) step9(him, { x: X.m9Post(at, st.next)[0], z: X.m9Post(at, st.next)[1] }, 8.5)
+    }
+    return { out: 'endless' }
+  }
+  let bare = 0
+  seeds(() => {
+    ;[4.3, 5.6].forEach(v => { const r = chase(v, true); assert.strictEqual(r.out, 'caught', 'ropes at ' + v); assert(r.sec < 200) })
+    if (chase(5.6, false).out == 'caught') bare++
+  })
+  assert(bare <= 6, `caught ${bare} times of 300 without a rope`)
+  {
+    const run = of('chase'), at = { x: 0, z: 0 }, st = X.m9Chase(run, Math.random), free = [0, 1, 2, 3, 4, 5].filter(i => i != st.node), tie = i => X.m9Rope(run, at, X.m9Post(at, i)[0], X.m9Post(at, i)[1])
+    assert.strictEqual(tie(st.node), 'his')
+    assert.strictEqual(X.m9Rope(run, at, 300, 300), 'far')
+    assert.strictEqual([tie(free[0]), tie(free[1]), tie(free[2]), tie(free[0]), tie(free[2])].join(), 'set,set,none,taken,set')
+    for (let i = 0; i < 1000; i++) assert.strictEqual(X.m9Running(run, 1, at, X.m9Post(at, st.node), [{ x: 90, z: 0 }]), '', 'the time only runs once he is awake')
+  }
+  // ambush: the signal is good when the chief is at the mark, and at no other moment
+  ;[0, 1, 2].forEach(chief => {
+    const seen = {}
+    for (let wait = 0; wait < 90; wait++) {
+      const run = of('ambush'), at = { dim: 'dune:arrakis', x: 0, z: 0 }, st = X.m9Ambush(run, () => (chief + 0.5) / 3), me = [{ x: -Math.sin(st.turn) * 10, z: Math.cos(st.turn) * 10, low: true }]
+      let out = ''
+      assert.strictEqual(X.m9Signal(run), 'no')
+      for (let i = 0; i < X.M9_HIDE; i++) X.m9Marching(run, 1, at, me)
+      for (let i = 0; i < wait && out != 'lost'; i++) { out = X.m9Marching(run, 1, at, me); assert(out != 'seen', 'who lies ten blocks away is never seen') }
+      if (out == 'lost') { seen.lost = 1; continue }
+      const s = X.m9Along(st, st.chief), got = X.m9Signal(run)
+      seen[got] = (seen[got] || 0) + 1
+      assert.strictEqual(got, Math.abs(s) <= X.M9_MARK ? 'clean' : s < 0 ? 'early' : 'late')
+      assert.strictEqual(run.flags.indexOf('ambush.clean') >= 0, got == 'clean')
+    }
+    assert(seen.clean >= 4 && seen.early && seen.late && seen.lost, 'the moment lasts at least four seconds: ' + JSON.stringify(seen))
+  })
+  {
+    const run = of('ambush'), at = { dim: 'dune:arrakis', x: 0, z: 0 }, st = X.m9Ambush(run, Math.random)
+    let out = ''
+    for (let i = 0; i < 200 && out != 'seen' && out != 'lost'; i++) out = X.m9Marching(run, 1, at, [{ x: -Math.sin(st.turn) * 10, z: Math.cos(st.turn) * 10, low: false }])
+    assert.strictEqual(out, 'seen', 'who stands is seen')
+    assert(!st.clean && st.shock == 0 && run.flags.length == 0)
+  }
+  // trio: side by side nobody can be hurt; one comes out for who stands back, never the same twice in a row, and the last is alone
+  ;[1, 2, 3, 5, 8].forEach(n => {
+    const run = of('trio', n), st = X.m9Trio(run), men = X.m9Men(run), at = { x: 0, z: 0 }
+    assert(men >= 3 && men <= 6 && X.m9Outs(run) < men - 1)
+    const all = () => X.m9Alive(run).map(i => ({ i, x: Math.cos(i * Math.PI * 2 / men) * 1.5, z: Math.sin(i * Math.PI * 2 / men) * 1.5 }))
+    assert(all().every(m => X.m9Covered(all(), m.i)))
+    for (let k = 0; k < 60; k++) assert(!X.m9Standing(run, 1, at, all(), [{ id: 'a', x: 4, z: 0 }]).out, 'too close draws nobody')
+    for (let k = 0; k < 60; k++) assert(!X.m9Standing(run, 1, at, all(), [{ id: 'a', x: 30, z: 0 }]).out, 'too far draws nobody')
+    const picks = []
+    for (let k = 0; k < 120; k++) { const d = X.m9Standing(run, 1, at, all(), [{ id: 'a', x: 11, z: 0 }]); if (d.out) picks.push(d.out.i); assert(st.out.length <= X.m9Outs(run)) }
+    assert(picks.length >= 5 && picks.every((c, i) => !i || c != picks[i - 1]), 'n ' + n + ': ' + picks.join())
+    for (let r = 0; r < X.m9Rings({}); r++) for (let i = 0; i < men; i++) assert.strictEqual(X.m9Fell(run, i), i < men - 1 ? '' : r ? 'over' : 'ring')
+    assert(!X.m9Covered([{ i: 2, x: 0, z: 0 }], 2))
+  })
+  // what is done well lightens a later step
+  ways.forEach(([id, way]) => {
+    ;((X.OPS[id].turns || {})[way] || []).filter(t => /^(course|chase|ambush)\./.test(t.when)).forEach(t => {
+      const run = { id, way, step: 0, n: 1, diff: 'standard', flags: [] }, sum = () => X.opsSteps(run).reduce((a, s) => a + s.min, 0), before = sum()
+      run.flags.push(t.when)
+      assert(sum() < before, `${id}/${way}: ${t.when} gives nothing`)
+    })
+  })
+}
+// in the world: the covered man is not hurt, a shot at the column warns it, and a restart keeps what was done
+{
+  const first = kind => { const [id, way] = ways.filter(([i, w]) => X.OPS[i].ways[w][0].kind == kind)[0]; return begin(id, way, false) }
+  let [g, p] = first('trio')
+  p.x = g.run().places[X.opsNow(g.run()).place].x + 14
+  p.z = g.run().places[X.opsNow(g.run()).place].z
+  g.second(4)
+  assert(trioOf(g.w, 0) && g.hit(p, trioOf(g.w, 0)), 'side by side they cannot be hurt')
+  ;[g, p] = first('ambush')
+  const at = g.run().places[X.opsNow(g.run()).place]
+  p.x = at.x + 24
+  p.z = at.z
+  g.second(2)
+  lie(g, p, at)
+  for (let i = 0; i < 90 && !g.w.mobs.some(m => m.tags.indexOf('dop_col') >= 0); i++) g.second()
+  const man = g.w.mobs.find(m => m.tags.indexOf('dop_col') >= 0)
+  assert(man, 'the column comes')
+  g.hit(p, man)
+  g.second(2)
+  assert.strictEqual(g.run().m9.phase, 'fight')
+  assert(!g.run().m9.clean, 'a shot is not the signal')
+}
 assert(farMen > 0, 'no suspect was ever on land that is out')
 console.log(`stories: ${ways.length} ways of ${Object.keys(X.OPS).length} operations played, cut and lost; kinds ${Object.keys(used).join(', ')}`)

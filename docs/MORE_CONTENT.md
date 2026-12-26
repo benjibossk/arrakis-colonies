@@ -1170,6 +1170,16 @@ our invention. So are all the habits, the baits and the traps, for the four beas
 | Giant scorpion | how many knocks, quick or slow | knock on a post, stand still, strike when it is under it |
 | Salusan bull | how far it runs, to which side it hooks | lay a rope where the charge ends, show yourself, step aside |
 
+Three more, each on another world, with a way of its own:
+
+| Beast | World | The act |
+| --- | --- | --- |
+| War hound | Giedi Prime | it hunts you: read how it follows, set a cage on its road, and lead it there |
+| Lion | Kaitain | reach it while it drinks: move when its head is down, keep to its blind side |
+| Sandtrout | Arrakis | draw each to the pot with a low hand, and never let two touch |
+
+Their habits are our invention too.
+
 Choices made:
 
 - Habits are drawn for each hunt. Each has a fresh sign, and an old one that says otherwise. The fresh signs are always enough; the card repeats what was read, with its age, and never concludes.
@@ -1177,11 +1187,11 @@ Choices made:
 - A spoiled trap says why, turns the wind and gives one more fresh sign. After three, the hunt is lost, unpaid.
 - Nothing runs while nobody is there. Death, another world, a disconnection or a restart make the hunt wait. After seven days away it is given up.
 - Blocks go in the air only, away from claims and colonies, and are noted. They are removed only if the block is still the same, and when ground out of sight is loaded again.
-- More hunters meet stronger beasts and larger packs. Each player is paid once for a beast: 5 solari a planned minute, a fifth less for each spoiled trap, so 145 solari at most for the four.
+- More hunters meet stronger beasts and larger packs. Each player is paid once for a beast: 5 solari a planned minute, a fifth less for each spoiled trap, so 145 solari at most for the four of Salusa, 240 for the seven.
 
 Known limits: a piston can move a block of a hunt, and the moved one stays. The operator command `skip` pays; `reset` undoes the mark.
 
-Hours, guessed: 29 min planned for the four. See track 8 in `HOURS.md`. Not played yet.
+Hours, guessed: 29 min planned for the four of Salusa, 48 for the seven. See track 8 in `HOURS.md`. Each was caught by one player in a test; the times were not measured.
 
 ## Crossings (built)
 

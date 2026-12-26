@@ -739,7 +739,7 @@ Three free missions an era, in `dune_story_n1.js` (eras 3 and 4) and `dune_story
 
 ### 6.11 Fifth lot of missions: 12 more, two an era, four new acts
 
-Two free missions an era, in `dune_story_p1.js` (eras 1 to 3) and `dune_story_p2.js` (eras 4 to 6): one mainly for the explorer, one mainly for the fighter, the two profiles with the fewest hours. Like the others, they are a choice, never a lock. The rules of the new acts are in `dune_story_p0.js`, the game side in `dune_ops_acts5.js`. Built, not played in the game yet: `test_story.js` plays, cuts and loses the 24 ways on a false world, tries each new act for a fair chance and for a way round it, and plays it once on hills.
+Two free missions an era, in `dune_story_p1.js` (eras 1 to 3) and `dune_story_p2.js` (eras 4 to 6): one mainly for the explorer, one mainly for the fighter, the two profiles with the fewest hours. Like the others, they are a choice, never a lock. The rules of the new acts are in `dune_story_p0.js`, the game side in `dune_ops_acts5.js`. Each new act was played once in the game by one player; the missions around them were only skipped through to the end. `test_story.js` plays, cuts and loses the 24 ways on a false world, tries each new act for a fair chance and for a way round it, and plays it once on hills.
 
 | Era | For | Mission | Two ways |
 | --- | --- | --- | --- |
@@ -771,6 +771,42 @@ Two free missions an era, in `dune_story_p1.js` (eras 1 to 3) and `dune_story_p2
 - **Balance.** 230 to 240 solari and 8 reputation, as the lots before. The two of era 4 also open a count of the quota: 15 counts instead of 13, 192 spice net instead of 166, under the limit of 300 of `tools/balance_model.py`.
 - **Hours (calculated, not measured).** 1.4 h low, 3.5 h probable, one way of each mission: about 7 minutes low and 17 probable for one. Of the 3.5 h, 0.8 h is the time assumed for the new acts, which nobody has measured. The second ways need another cycle and are not counted.
 - **Left for later:** Lampadas and the new desert of Chapterhouse are played on Wallach IX: neither world exists in the pack. No new model and no voice recording.
+
+### 6.12 Sixth lot of missions: 12 more, two an era, four new acts
+
+Two free missions an era again, in `dune_story_q1.js` (eras 1 to 3) and `dune_story_q2.js` (eras 4 to 6): one mainly for the explorer, one mainly for the fighter. They are a choice, never a lock. The rules of the new acts are in `dune_story_q0.js`, the game side in `dune_ops_acts6.js`. Each new act was played once in the game by one player; the missions around them were only skipped through to the end. `test_story.js` plays, cuts and loses the 24 ways on a false world.
+
+| Era | For | Mission | Two ways |
+| --- | --- | --- | --- |
+| 1 | Explorer | `q1_needle` The Lying Needle | Follow the road of the patrol; or: Catch the seller of charts |
+| 1 | Fighter | `q1_tube` Under the Sand | Wait under the sand; or: Break the men in livery |
+| 2 | Explorer | `q2_fuel` Who Fed the Burner | Catch the courier; or: Follow the road of the fuel |
+| 2 | Fighter | `q2_threes` They Walk in Threes | Break the threes; or: Cut the road in the pass |
+| 3 | Explorer | `q3_marks` The Marks of the Thieves | Follow the marks; or: Catch the man who sells nothing |
+| 3 | Fighter | `q3_column` The Night Column | Wait for the column; or: Open the prison |
+| 4 | Explorer | `q4_wood` Eleven Names | Find where they fell; or: Catch the informer |
+| 4 | Fighter | `q4_levy` The Borrowed Faces | Lie in wait on the road; or: Face the false guards |
+| 5 | Explorer | `q5_charts` The Blank on the Chart | Walk the blank; or: Catch the one who draws |
+| 5 | Fighter | `q5_hunters` Hunters Hunted | Lie in wait for the hunters; or: Break their circle |
+| 6 | Explorer | `q6_stone` A Handful of Soostones | Find the stones first; or: Catch the smuggler |
+| 6 | Fighter | `q6_web` The Column to the Last Meeting | Stop the column; or: Face the three elders |
+
+**The four new acts**
+
+| Kind | What the group does | What goes wrong |
+| --- | --- | --- |
+| `course` | Find four cairns with a chart, a count of paces and a needle that lies. The sun shows by how much the needle is wrong, and the lie changes at each cairn. Correct the bearing, walk, mark the spot. Nothing on the screen shows the way | A mark in the wrong place costs one of six tries. After two misses in a row an old track gives the true bearing. No try left: lost |
+| `chase` | Take a runner who is faster than anybody, on seven stations. Two ropes bar the ways between them: tie them so that no way round is left, then close in | After five minutes the runner is gone: lost |
+| `ambush` | Lie beside a road while a column passes in three groups. The chief walks alone in one of them. Give the signal when the chief is on the mark | Standing up, lying too near, or a signal too early or too late: the chief calls for help, and the fight is harder. The column gets through: lost |
+| `trio` | Fighters back to back turn every blow aside. Stand a little way off until one comes out, and strike while that one is alone. Two circles | Going too near, or striking the circle, does nothing but cost health |
+
+- A clean `course`, a quick `chase` and a clean `ambush` make a later step of the same mission lighter, and the game says so. `trio` has no such reward.
+- The state of each act is saved with the mission and is written to go on after a restart. All four can be done alone. None sets a block.
+- **A weak point known from simulation.** Alone and without ropes, the runner is almost never caught (0 % at normal speed, about 17 % sprinting and jumping). With the ropes a player alone takes the runner in 25 to 35 seconds of running. But three players who surround the runner without any rope succeed in 39 to 63 % of the tries: a group may skip the idea of the act.
+- **Balance.** 240 solari and 8 reputation. The two of era 4 also open a count of the quota: 17 counts instead of 15, 218 spice net instead of 192, under the limit of 300 of `tools/balance_model.py`.
+- **Hours (calculated, not measured).** 1.4 h low, 3.2 h probable, one way of each mission: 5 to 8 minutes low and 13 to 19 probable for one. Rates of `HOURS.md`; the time of the new acts is assumed (1.5 to 2.5 min low, 3.5 to 5 min probable) and makes 0.4 and 0.8 h of these figures. The second ways need another cycle and are not counted.
+- **What is ours.** The twelve stories, the names of the missions and the four acts are ours. Only characters already in the pack are met.
+- **Left for later:** Gammu is played on Giedi Prime, the same world under its later name, and the last meeting is only on the way. No new model and no voice recording.
 
 ## 7. One long loop per profile
 

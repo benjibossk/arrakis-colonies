@@ -277,12 +277,12 @@ def main():
     print('\nTOWN  one squad of healed soldiers: care worth %.0f solari at the caravans (a hired squad: %d); at best %.2f squad back for one lost' % (cost, hire, max(saved) * squad / men))
 
     # the fourth era: spice by quota, counted once per mission won for the first time
-    quota, era4 = JS('dune_quota_engine'), JS('dune_story_c6') + JS('dune_story_m2') + JS('dune_story_n1') + JS('dune_story_p2')
+    quota, era4 = JS('dune_quota_engine'), JS('dune_story_c6') + JS('dune_story_m2') + JS('dune_story_n1') + JS('dune_story_p2') + JS('dune_story_q2')
     due, stipend = num(quota, r'due: (\d+)'), num(quota, r'stipend: ([\d.]+)')
     levy = [float(x) for x in re.search(r'levy: \[([^\]]*)\]', quota).group(1).split(',')]
     played = len(re.findall(r'^    era: 4,', era4, re.M)) - 1  # one of the two ends
     net = played * due * (1 - stipend / v['caravan_sell'])
-    rule(played == 15, 'quota: missions of the fourth era not found in the code')
+    rule(played == 17, 'quota: missions of the fourth era not found in the code')
     rule(stipend < v['caravan_sell'], 'quota: the Emperor pays more than the caravans for spice')
     rule(levy[0] == 0 and max(levy) <= 0.2, 'quota: the levy takes more than one fifth of a profit')
     rule(net <= 300, 'quota: the era takes more than 300 spice net, more than the story of a House')
@@ -348,11 +348,11 @@ def main():
     rule(most_x * 60 <= 400 * mins_x, 'crossings: an hour of crossing pays more than an hour of trade')
     print('\nCROSSINGS  %d roads once each, %.0f min planned (a guess), at most %d solari each: %.0f an hour' % (roads, mins_x, most_x, most_x * 60 / mins_x))
 
-    # hunts on Salusa: each beast paid once, less for each spoiled trap (dune_hunt_engine.js)
+    # hunts: each beast paid once, less for each spoiled trap (dune_hunt_engine.js)
     hnt = JS('dune_hunt_engine')
     rate_h = num(hnt, r'rate: (\d+)')
     mins_h = [sum(int(n) for n in m.split(',')) for m in re.findall(r' min: \[([\d, ]+)\]', hnt)]
-    rule(len(mins_h) == 4, 'hunts: 4 beasts expected')
+    rule(len(mins_h) == 7, 'hunts: 7 beasts expected')
     rule(rate_h * 60 <= 400, 'hunts: an hour of hunting pays more than an hour of trade')
     print('\nHUNTS  %d beasts once each, %d min planned in all (a guess), at most %d solari in all: %d an hour' % (len(mins_h), sum(mins_h), rate_h * sum(mins_h), rate_h * 60))
     # forts drawn by players: each plan paid once to its builder, once against the garrison, once against another player (dune_fort_engine.js)

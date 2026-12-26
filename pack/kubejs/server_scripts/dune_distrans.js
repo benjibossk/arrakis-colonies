@@ -36,13 +36,16 @@ const dstWord = (i, v) => 'dst.w.' + DST.fields[i] + '.' + v
 const dstNo = (p, k, a) => p.tell((a === undefined ? TR('dst.no.' + k) : TR('dst.no.' + k, a)).color('red'))
 
 // ---------- the bat ----------
-// Its round: places around a point some blocks ahead, dry, loaded, about as high as the player. null: no room here
+// Its round: places around a point some blocks ahead, dry, loaded, about as high as the player. null: no room here.
+// Dunes leave little level ground: when the wide round finds none, a tighter one is tried, closer in, under the same rule
+const DST_ROUNDS = [[14, 9], [14, 6], [8, 4]]   // [how far its middle, how wide]
 function dstRound(s, p, dim) {
   let turn = Math.random() * Math.PI * 2, best = null
-  for (let t = 0; t < 8 && !best; t++) {
-    let a = turn + t * Math.PI / 4, cx = p.x + Math.cos(a) * 14, cz = p.z + Math.sin(a) * 14, spots = []
+  for (let t = 0; t < 8 * DST_ROUNDS.length && !best; t++) {
+    let size = DST_ROUNDS[Math.floor(t / 8)]
+    let a = turn + (t % 8) * Math.PI / 4, cx = p.x + Math.cos(a) * size[0], cz = p.z + Math.sin(a) * size[0], spots = []
     for (let i = 0; i < DST.spots; i++) {
-      let b = turn + i * Math.PI * 2 / DST.spots, x = Math.floor(cx + Math.cos(b) * 9), z = Math.floor(cz + Math.sin(b) * 9)
+      let b = turn + i * Math.PI * 2 / DST.spots, x = Math.floor(cx + Math.cos(b) * size[1]), z = Math.floor(cz + Math.sin(b) * size[1])
       if (!opsLoaded(s, { dim: dim, x: x, z: z })) continue
       let y = opsHigh(s, { dim: dim }, x, z)
       if (Math.abs(y - p.y) > 6 || /water|lava/.test(opsBlockId(s, dim, x, y - 1, z))) continue

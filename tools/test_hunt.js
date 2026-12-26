@@ -1,4 +1,4 @@
-// The beasts of Salusa: the rules alone (dune_hunt_engine.js), then the four hunts (dune_hunt.js) on the false server
+// The beasts of Salusa: the rules alone (dune_hunt_engine.js), then the seven hunts (dune_hunt.js) on the false server
 // of tools/fake_game.js. The hunters here know only what the fresh signs tell; the beast walks each tick toward where it is led.
 const assert = require('assert'), vm = require('vm'), fs = require('fs'), path = require('path')
 const { makeWorld, Entity, boot, player, seconds, kill, tagged, read, GROUND, DIM } = require('./fake_game')
@@ -10,8 +10,8 @@ const E = vm.createContext({})
 vm.runInContext(read('dune_ops_engine.js') + '\n' + read('dune_hunt_engine.js') +
   '\n;this.g = { HNT, HNT_BEASTS, HNT_ACTS, HNT_WINDS, hntDraw, hntDeduce, hntMore, hntRandom, hntSignKey, hntGaps, hntTrail, hntPay, hntMinutes, hntCount, hntHealth, hntBeat, hntSmelt, hntTurn, opsRow }', E)
 const R = E.g, IDS = Object.keys(R.HNT_BEASTS)
-assert.deepStrictEqual(IDS, ['tiger', 'wolves', 'scorpion', 'bull'])
-assert.strictEqual(new Set(IDS.map(id => R.HNT_BEASTS[id].act)).size, 4, 'each beast asks for another act')
+assert.deepStrictEqual(IDS, ['tiger', 'wolves', 'scorpion', 'bull', 'hound', 'lion', 'trout'])
+assert.strictEqual(new Set(IDS.map(id => R.HNT_BEASTS[id].act)).size, 7, 'each beast asks for another act')
 const SEEDS = 2000
 IDS.forEach(id => {
   const seen = {}, orders = new Set(), lies = {}
@@ -66,7 +66,7 @@ Object.assign(Entity.prototype, {
 })
 ;['goalSelector', 'targetSelector'].forEach(k => Object.defineProperty(Entity.prototype, k, { get() { return { removeAllGoals: () => { this.tame = true } } } }))
 const FILES = ['dune_ops_engine.js', 'dune_hunt_engine.js', 'dune_hunt.js']
-const NAMES = ['HNT', 'HNT_BEASTS', 'hntMem', 'hntDeduce', 'hntChargeEnd', 'hntWind', 'hntGo', 'hntSet', 'hntDrop', 'hntShow', 'hntRead', 'hntOps', 'hntTimes', 'hntCounter', 'hntPay']
+const NAMES = ['HNT', 'HNT_BEASTS', 'hntMem', 'hntDeduce', 'hntChargeEnd', 'hntWind', 'hntBlind', 'hntGo', 'hntSet', 'hntDrop', 'hntShow', 'hntRead', 'hntOps', 'hntTimes', 'hntCounter', 'hntPay']
 const OPS = (() => {
   const code = read('dune_ops.js').replace(/\r/g, '')
   const line = n => { const m = new RegExp('^const ' + n + ' = .*$', 'm').exec(code); assert(m, n); return m[0] }
@@ -110,11 +110,12 @@ function start(seed, names) {
   up(game)
   return game
 }
-const BAG = () => ({ 'minecraft:mutton': 5, 'minecraft:chicken': 5, 'minecraft:porkchop': 5, 'minecraft:white_wool': 8, 'minecraft:torch': 8, 'minecraft:chain': 8, 'minecraft:iron_bars': 8, 'minecraft:lead': 4 })
+const BAG = () => ({ 'minecraft:mutton': 5, 'minecraft:chicken': 5, 'minecraft:porkchop': 5, 'minecraft:white_wool': 8, 'minecraft:torch': 8, 'minecraft:chain': 8, 'minecraft:iron_bars': 8, 'minecraft:lead': 4, 'minecraft:bone': 8, 'minecraft:leather': 8, 'minecraft:coal': 8, 'minecraft:cauldron': 2, 'minecraft:sugar': 20, 'minecraft:cactus': 20, 'minecraft:dried_kelp': 20 })
 function hunter(w, name, x, z) {
   const p = player(w, name, x, z)
   Object.assign(p, { crouch: false, items: BAG() })
   p.isCrouching = () => p.crouch
+  p.isPlayer = () => true
   // all that is written to them, with the words inside the sentences
   const flat = x => x && x.key ? [x.key].concat(...(x.args || []).map(flat)) : []
   p.tell = x => { p.told.push(...flat(x)) }
@@ -139,7 +140,7 @@ const beasts = game => tagged(game.w, 'hnt')
 const heart = list => [list.reduce((n, e) => n + e.x, 0) / list.length, list.reduce((n, e) => n + e.z, 0) / list.length]
 const away = (p, x, z) => Math.hypot(p.x - x, p.z - z)
 const told = (p, key) => p.told.indexOf('hnt.' + key) >= 0
-const WALK = 0.22, RUN = 0.28
+const WALK = 0.22, RUN = 0.28, CREEP = 0.065
 
 // ---------- hunters who read ----------
 // follow the prints, touch each sign; then the plan of the beast. wrong: what they do badly on purpose
@@ -250,6 +251,79 @@ const PLANS = {
     if (away(lead, v[0], v[1]) > 0.3) { step(lead, v, WALK); return }
     const list = beasts(game)
     if (list.length && away(list[0], b[0], b[1]) < 1) lead.crouch = false
+  },
+  // the cage upwind of the heart, so that one road serves both noses: past the cage, straight on
+  hound(game, run, know, t, wrong) {
+    const { P, g, s } = game, lead = P[0], v = wind(game, run), way = wrong.cold ? 1 : -1, on = d => [run.x + 0.5 + way * v[0] * d, run.z + 0.5 + way * v[1] * d], cage = on(30)
+    const rag = wrong.rag ? ['bone', 'hide', 'coal'].find(m => m != know.rag) : know.rag
+    P.forEach((p, i) => { if (i) step(p, [run.x + v[1] * 30, run.z - v[0] * 30 + i * 2], RUN) })
+    if (!t.set) {
+      if (away(lead, cage[0], cage[1]) > 1 || P.some((p, i) => i && away(p, run.x, run.z) < 24)) { step(lead, cage, RUN); return }
+      g.hntSet(s, lead, rag)
+      t.set = true
+      assert(runOf(game).trap, 'the cage is set: ' + lead.told.slice(-2))
+      return
+    }
+    const stage = run.act && run.act.stage
+    if (!stage || stage == 'wait') { if (run.rest <= 0) step(lead, on(8), WALK); return }
+    if (wrong.caught_you) return
+    step(lead, wrong.cold ? [lead.x + way * v[0] * 3, lead.z + way * v[1] * 3].map((n, k) => away(lead, run.x, run.z) > 55 ? [lead.x, lead.z][k] : n) : on(42), WALK)
+  },
+  lion(game, run, know, t, wrong) {
+    const { P, g, s } = game, lead = P[0], bowl = run.trap ? run.trap.at : [run.x + 6.5, run.z + 0.5], stage = run.act && run.act.stage, list = beasts(game)
+    if (!t.set) {
+      P.forEach(p => { p.crouch = false })
+      step(lead, bowl, RUN)
+      if (away(lead, bowl[0], bowl[1]) > 0.3) return
+      g.hntSet(s, lead, 'bowl')
+      t.set = true
+      assert(runOf(game).trap, 'the bowl is set: ' + lead.told.slice(-2))
+      return
+    }
+    if (!stage || stage == 'wait') {
+      t.abreast = false
+      let ready = true
+      P.forEach((p, i) => { const to = [bowl[0] + 13 + i, bowl[1] + i * 3]; if (away(p, to[0], to[1]) > 0.5) { ready = false; step(p, to, WALK) } })
+      P.forEach(p => { p.crouch = ready })
+      return
+    }
+    if (wrong.seen && stage == 'drink') { lead.crouch = false; return }
+    if (wrong.drunk) return
+    if (stage != 'drink') { t.look = 0; if (wrong.moved && stage == 'look') step(lead, [lead.x + 9, lead.z], CREEP); return }
+    if (wrong.loud) { step(lead, [lead.x, lead.z + 9], WALK); return }
+    // counts the seconds itself, and stops one early
+    t.look = (t.look || 0) + 1
+    if (!list.length || t.look > (know.calm - 1) * 20) return
+    const b = list[0], n = Math.hypot(bowl[0] - b.x, bowl[1] - b.z), d = [(bowl[0] - b.x) / n, (bowl[1] - b.z) / n], left = (know.eye == 'left') != !!wrong.eye ? 1 : -1
+    // first abreast of it on the blind side, out of its good eye, then in
+    const side = [d[1] * left, -d[0] * left], off = (lead.x - b.x) * side[0] + (lead.z - b.z) * side[1], to = !(t.abreast = t.abreast || off > 1) ? [b.x + d[0] * 9 + side[0] * 7, b.z + d[1] * 9 + side[1] * 7] : [b.x + side[0] * 1.5, b.z + side[1] * 1.5]
+    step(lead, to, CREEP)
+  },
+  // lowers a hand by one trout, away from the two others, and walks it to the pot
+  trout(game, run, know, t, wrong) {
+    const { P, g, s } = game, lead = P[0], pot = run.trap ? run.trap.at : [run.x + 0.5, run.z + 0.5], list = beasts(game)
+    P.forEach((p, i) => { if (i) { p.crouch = false; step(p, [pot[0] + 25, pot[1] + 25 + i], RUN) } })
+    if (!t.set) {
+      lead.crouch = false
+      step(lead, pot, RUN)
+      if (away(lead, pot[0], pot[1]) > 0.3) return
+      g.hntSet(s, lead, wrong.drop ? ['sweet', 'green', 'salt'].find(m => m != know.drop) : know.drop)
+      t.set = true
+      assert(runOf(game).trap, 'the pot is set: ' + lead.told.slice(-2))
+      return
+    }
+    if (!list.length || wrong.dried) return
+    if (wrong.joined) {
+      const one = list[0], other = list[1], mark = [one.x + (other.x - one.x) * 0.1, one.z + (other.z - one.z) * 0.1]
+      lead.crouch = away(lead, one.x, one.z) < know.reach
+      step(lead, lead.crouch ? [other.x, other.z] : mark, lead.crouch ? CREEP : WALK)
+      return
+    }
+    const one = list.slice().sort((a, b) => away(a, lead.x, lead.z) - away(b, lead.x, lead.z))[0]
+    if (t.one != one.uuid && away(lead, one.x, one.z) > 2) { lead.crouch = false; step(lead, [one.x, one.z], WALK); return }
+    t.one = one.uuid
+    lead.crouch = true
+    if (away(lead, one.x, one.z) < know.reach - 1.5) step(lead, pot, CREEP)
   }
 }
 const quiet = game => { assert.deepStrictEqual(game.w.bad.filter(x => x != 'soldier without a side'), []); assert.deepStrictEqual(game.w.errors, []) }
@@ -302,10 +376,12 @@ IDS.forEach(id => {
 })
 
 // each way to spoil a trap, its reason told, the hunt goes on; the third time it is lost and nobody is paid
-const SPOIL = { tiger: ['gap', 'meat', 'seen', 'smelt', 'eaten'], wolves: ['fear', 'close', 'away'], scorpion: ['beat', 'early', 'felt', 'gone'], bull: ['gored', 'rope'] }
+const SPOIL = { tiger: ['gap', 'meat', 'seen', 'smelt', 'eaten'], wolves: ['fear', 'close', 'away'], scorpion: ['beat', 'early', 'felt', 'gone'], bull: ['gored', 'rope'],
+  hound: ['rag', 'caught_you', 'cold'], lion: ['seen', 'moved', 'loud', 'eye', 'drunk'], trout: ['joined', 'drop', 'dried'] }
 IDS.forEach(id => SPOIL[id].forEach(why => {
-  const game = start(77, ['Ada', 'Bel'])
-  game.g.hntGo(game.s, game.P[0], id, true)
+  let game = null
+  // only a nose in the wind can lose the scent
+  for (let seed = 77; !game; seed++) { game = start(seed, ['Ada', 'Bel']); game.g.hntGo(game.s, game.P[0], id, true); if (why == 'cold' && runOf(game).nature.nose != 'wind') game = null }
   play(game, { [why]: true }, 900, run => run.misses > 0)
   let run = runOf(game)
   assert(run && run.misses == 1, `${id} ${why}: nothing was spoiled`)
@@ -441,6 +517,14 @@ IDS.forEach(id => {
   gone(game)
   quiet(game)
 }
+// a soldier who stands by struck it: nobody's fault
+{
+  const game = begin('tiger', 6)
+  out(game)
+  beasts(game)[0].hurtBy = { isPlayer: () => false }
+  play(game, {}, 5, run => run.misses > 0)
+  assert(!runOf(game) || !runOf(game).log.some(l => l.why == 'hurt'), 'the blow of a soldier counts against the hunter')
+}
 // what players built stays: chests where the signs and the stones should go, then all around the trap
 {
   const game = begin('tiger', 14), { w, g } = game, run = runOf(game), kept = {}
@@ -451,6 +535,17 @@ IDS.forEach(id => {
   assert(Object.keys(kept).every(k => w.blocks[k] && w.blocks[k].id == 'minecraft:chest'), 'a chest was touched')
   quiet(game)
 }
+// grass everywhere: signs, stones and traps take its place, and it is back when the hunt is over
+IDS.forEach(id => {
+  const game = begin(id, 14), { w } = game, run = runOf(game), kept = {}
+  for (let x = -70; x <= 70; x++) for (let z = -70; z <= 70; z++) { const k = (run.x + x) + ',' + GROUND + ',' + (run.z + z); w.blocks[k] = { id: 'minecraft:short_grass' }; kept[k] = 1 }
+  play(game)
+  assert(data(game).history[0].won, id + ': grass is no reason to lose')
+  assert(!told(game.P[0], 'no.ground'), id + ': a trap goes on grass')
+  gone(game, kept)
+  assert(Object.keys(kept).every(k => w.blocks[k] && w.blocks[k].id == 'minecraft:short_grass'), id + ': the grass is not back')
+  quiet(game)
+})
 // blocks of the hunt: not to be broken; one that a player replaced is theirs
 {
   const game = begin('tiger', 15), { w } = game, p = game.P[0]
@@ -513,7 +608,7 @@ IDS.forEach(id => {
   assert(told(p, 'no.hunt'))
   const walks = w.walks, commands = w.commands
   seconds(w, game.api, 60)
-  assert(w.walks - walks <= 1 && w.commands == commands, 'no hunt, no work')
+  assert(w.walks - walks <= 4 && w.commands == commands, 'no hunt (one look in each of the four worlds at the start), no work ' + [w.walks - walks, w.commands - commands])
   g.hntGo(s, p, 'wolves', true)
   g.hntSet(s, p, 'cloth')
   assert(told(p, 'no.far'))
@@ -552,4 +647,4 @@ IDS.forEach(id => {
   gone(game)
   quiet(game)
 }
-console.log('test_hunt: 4 beasts, ' + SEEDS + ' draws each, every failure, stops and absences: ok (longest hunt of the false game, seconds: ' + JSON.stringify(tale) + ')')
+console.log('test_hunt: 7 beasts, ' + SEEDS + ' draws each, every failure, stops and absences: ok (longest hunt of the false game, seconds: ' + JSON.stringify(tale) + ')')
