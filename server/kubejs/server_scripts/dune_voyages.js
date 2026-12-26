@@ -140,13 +140,44 @@ function dvStaff(server, key, port) {
   if (DV_HOUSE[key]) dvPlaceStaff(server, key, port, DV_HOUSE[key], 'house')
   if (DV_SMUGGLERS[key]) dvPlaceStaff(server, key, port, DV_SMUGGLERS[key], 'smugglers')
 }
+// Placed long ago and missing now. Entities load after their chunk, so one look proves nothing:
+// somebody is gone after three looks in a row, ten seconds apart, with a player near the booth all along.
+const DV_STAFF_LOOKS = 3
+const dvStaffMissed = {}
+function dvStaffGone(server, key, port, dim, names) {
+  const now = server.getTickCount()
+  const here = {}
+  server.getLevel(dim).getEntities().forEach(en => {
+    if (Math.abs(en.x - port.x) > 40 || Math.abs(en.z - port.z) > 40) return
+    names.forEach(name => { if (en.tags.contains(`dune_npc_${name}`)) here[name] = true })
+  })
+  return names.filter(name => {
+    const id = `${key}/${name}`
+    if (here[name]) { delete dvStaffMissed[id]; return false }
+    let m = dvStaffMissed[id]
+    // two players at one booth are one look, and a look from an earlier visit does not count
+    if (m && m.at === now) return false
+    if (!m || now - m.at > 200) m = { n: 0, at: now }
+    m.n++
+    m.at = now
+    dvStaffMissed[id] = m
+    if (m.n < DV_STAFF_LOOKS) return false
+    delete dvStaffMissed[id]
+    return true
+  })
+}
 function dvPlaceStaff(server, key, port, staff, group) {
   const flag = `dune_port_${key}_${group}`
-  if (server.persistentData.getBoolean(flag)) return
   const dim = DV_PLANETS[key].dim
+  let names = Object.keys(staff)
+  if (server.persistentData.getBoolean(flag)) {
+    names = dvStaffGone(server, key, port, dim, names)
+    if (!names.length) return
+    console.info(`[dune] ${key} spaceport: ${names.join(', ')} gone, placed again`)
+  }
   const run = c => server.runCommandSilent(`execute in ${dim} run ${c}`)
   let ok = true
-  Object.keys(staff).forEach(name => {
+  names.forEach(name => {
     let spot = staff[name]
     // a plain number is a place behind the booth, facing the arrival spot to the south
     let dx = typeof spot === 'number' ? spot : spot[0]
