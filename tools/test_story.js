@@ -1174,7 +1174,7 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach(step => {
   const name = `${id}/${way}/${step.id}`
   // since the troops of the late eras have their own dress, nobody plays an Honored Matre or her men in the uniform of Giedi Prime
   if (X.OPS[id].era > 5) (step.troops || []).concat(step.people || []).forEach(t => assert(!/^harkonnen_[a-z]+$/.test(t), name + ': ' + t))
-  if (step.people) assert(java.indexOf('"' + step.people.split('@')[0] + '"') >= 0, name + ': ' + step.people)
+  ;[].concat(step.people || []).forEach(t => assert(java.indexOf('"' + t.split('@')[0] + '"') >= 0, name + ': ' + t))
   ;(step.troops || []).forEach(t => assert(java.indexOf('"' + t.split('@')[0] + '"') >= 0 || beasts.indexOf('"' + t + '"') >= 0 && ['clear', 'escort'].indexOf(step.kind) >= 0, name + ': ' + t))
   if (step.kind == 'build') assert(BLOCK[step.block], name + ': ' + step.block)
   ;(step.items || []).map(i => i[0]).concat(step.item || []).forEach(i => {

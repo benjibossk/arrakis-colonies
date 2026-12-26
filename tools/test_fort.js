@@ -21,7 +21,7 @@ Object.assign(Entity.prototype, {
 ;['goalSelector', 'targetSelector'].forEach(k => Object.defineProperty(Entity.prototype, k, { get() { return { removeAllGoals: () => { this.tame = true } } } }))
 const FILES = ['dune_fort.js', 'dune_fort_engine.js']   // in the order of the game
 const NAMES = ['FRT', 'FRT_PLANS', 'FRT_ANSWERS', 'FRT_BLOCKS', 'FRT_METHODS', 'frtMem', 'frtGo', 'frtTake', 'frtTool', 'frtCross', 'frtCall', 'frtMend', 'frtAttack', 'frtChange', 'frtLeave', 'frtOps', 'frtShow', 'frtList', 'frtTimes',
-  'frtCounter', 'frtSpot', 'frtSize', 'frtAll', 'frtBlockAt', 'frtRoute', 'frtFind', 'frtPay', 'frtAttackPay', 'frtBlank', 'frtDoors']
+  'frtCounter', 'frtSpot', 'frtSize', 'frtAll', 'frtBlockAt', 'frtRoute', 'frtFind', 'frtPay', 'frtAttackPay', 'frtBlank', 'frtDoors', 'frtMeasure', 'frtLoad']
 const OPS = (() => {
   const code = read('dune_ops.js').replace(/\r/g, '')
   const line = n => { const m = new RegExp('^const ' + n + ' = .*$', 'm').exec(code); assert(m, n); return m[0] }
@@ -439,6 +439,23 @@ const spent = []
   until(game, 200, () => !data(game).trash.length, 'the slope is given back')
   assert.strictEqual(JSON.stringify(w.blocks), before, 'exactly as it was')
   clean(game)
+}
+// ---------- a way in which leads nowhere: a wall of rock across the foot of the stairs, then the same wall with a gap ----------
+{
+  const game = start(71, ['Aya']), { g, s, w } = game, rock = { id: 'minecraft:sandstone', box: null }
+  let gap = false
+  // flat, and four blocks high all around at 6 blocks from the rim
+  const x0 = 20, z0 = 20, size = g.frtSize({ plan: 'well' })
+  const wall = (x, z) => Math.max(x0 - x, z0 - z, x - x0 - size + 1, z - z0 - size + 1) == 6 && !(gap && x == x0 - 6 && z == z0 + 3)
+  w.blocks = new Proxy({}, { get: (own, k) => {
+    if (own[k] || typeof k != 'string') return own[k]
+    const at = k.split(',').map(Number)
+    return at.length == 3 && at[1] >= GROUND && at[1] < GROUND + 4 && wall(at[0], at[2]) ? rock : undefined
+  } })
+  const measure = () => g.frtMeasure(s, g.frtLoad(s), String(game.P[0].level.dimension), 'well', x0, z0, [], true)
+  assert.strictEqual(measure(), null, 'shut in on every side: refused')
+  gap = true
+  assert(measure(), 'one gap is enough, wherever it is')
 }
 // ---------- no ground: towns, claims, a house; and nothing done when no fort is open ----------
 {

@@ -702,7 +702,7 @@ Free missions, three an era, in `dune_story_m1.js` (eras 1 to 3) and `dune_story
 
 ### 6.10 Fourth lot of missions: 12 more, eras 3 to 6, seven new acts
 
-Three free missions an era, in `dune_story_n1.js` (eras 3 and 4) and `dune_story_n2.js` (eras 5 and 6), beside the others: a choice, never a lock. The rules of the new acts are in `dune_story_n0.js`, the game side in `dune_ops_acts4.js`. Built, not played in the game yet: `test_story.js` plays, cuts and loses the 24 ways on a false world, and tries each new act for a fair chance and for a way round it.
+Three free missions an era, in `dune_story_n1.js` (eras 3 and 4) and `dune_story_n2.js` (eras 5 and 6), beside the others: a choice, never a lock. The rules of the new acts are in `dune_story_n0.js`, the game side in `dune_ops_acts4.js`. In the game, one player started the 24 ways and brought each to its end, mostly with the operator command that skips a step; a man was followed, a machine and a lure were seen at work. No step was timed. `test_story.js` plays, cuts and loses the 24 ways on a false world, and tries each new act for a fair chance and for a way round it.
 
 | Era | Mission | Two ways |
 | --- | --- | --- |

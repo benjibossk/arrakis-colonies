@@ -129,7 +129,7 @@ Object.assign(OPS, {
     lose: { aim: { atreides: -2 }, pool: {} },
     ways: {
       oath: [
-        opsStep('clauses', 'terms', 'e6_flat', ['colony', 'explorer'], 5, { people: 'atreides_trooper' }),
+        opsStep('clauses', 'terms', 'e6_flat', ['colony', 'explorer'], 5, { people: ['harkonnen_overseer@matre', 'atreides_trooper@benegesserit/noble'] }),
         opsStep('ring', 'build', 'e6_flat', ['builder'], 3, { block: '_wall', count: 14 }),
         opsStep('oath', 'hold', 'e6_flat', ['fighter'], 5, { sec: 240, waves: 2, guards: 5, troops: E6_HUNTERS }),
         opsStep('meal', 'give', 'e6_flat', ['colony'], 4, { items: [[OPS_BREAD, 24], [OPS_WATER, 16]] })

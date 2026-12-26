@@ -1,6 +1,38 @@
 [
  {
   "date": "2026-12-26",
+  "slug": "forts-and-bats",
+  "title": "Forts you draw, bats that carry messages",
+  "text": "Draw the plan of a fort and set it against the squads of the garrison or against another player: the pieces follow the slope and every gate leads somewhere on foot. At night, catch a messenger bat, write down its hums and find the key of the sender. Twelve more missions for ages three to six.",
+  "img": [
+   [
+    "2026-12-26-forts-and-bats-1",
+    1200,
+    675,
+    640,
+    360,
+    "A fort drawn by a player, standing on a slope of Arrakis"
+   ],
+   [
+    "2026-12-26-forts-and-bats-2",
+    1200,
+    675,
+    640,
+    360,
+    "Another fort plan, set on uneven sand"
+   ],
+   [
+    "2026-12-26-forts-and-bats-3",
+    760,
+    500,
+    640,
+    421,
+    "The messenger bat of the Fremen, seen from close"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-26",
   "slug": "hunts-and-deep-sand",
   "title": "Hunts on Salusa and the deep sand",
   "text": "Four beasts of the prison planet to track and trap: follow the prints, read the signs and their age, then set the trap that fits. On Arrakis, sounding rods tell where the spice mass swells before it blows. Four people of the later ages also stand in the world.",

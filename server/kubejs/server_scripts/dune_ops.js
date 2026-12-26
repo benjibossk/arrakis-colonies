@@ -188,7 +188,7 @@ function opsSpot(s, at, spread, taken, pick) {
 // CustomName of somebody who has a name of his own and the dress of a job (troop@job); without a job, that of the troop
 function opsDressed(key, job) {
   const name = Object.assign(TO(key), { color: 'yellow' })
-  if (job) name.insertion = 'dune:errants/' + job
+  if (job) name.insertion = 'dune:' + (job.indexOf('/') < 0 ? 'errants/' : '') + job
   return JSON.stringify(name)
 }
 // height of the soldiers who are not of the common size
