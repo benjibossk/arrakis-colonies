@@ -107,8 +107,8 @@ Object.assign(OPS, {
     ways: {
       shore: [
         opsStep('sea_chart', 'course', 'e6_shore', ['explorer', 'fighter'], 6, { ambush: 3, troops: M3_THIEVES }),
-        opsStep('stones', 'search', 'e6_shore', ['explorer', 'builder'], 4, { caches: 7, need: 3, spread: 28 }),
         opsStep('wreckers', 'clear', 'e6_shore', ['fighter'], 3, { troops: M3_THIEVES, guards: 7 }),
+        opsStep('stones', 'search', 'e6_shore', ['explorer', 'builder'], 4, { caches: 7, need: 3, spread: 28 }),
         opsStep('refugees', 'give', 'e6_shore', ['colony'], 4, { items: [[OPS_BREAD, 16], [OPS_WOOL, 12]] })
       ],
       smuggler: [

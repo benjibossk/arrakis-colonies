@@ -17678,7 +17678,7 @@ hash = "0d73e098c79a44da21f0d39ac42762d4712d55ce370d3555a336c455e0add1a0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_q2.js"
-hash = "d562c675075b5fb75d4c9791df685a306f0bf71fd6f7619748e066258d69fb66"
+hash = "53f167371af83761bd1b9e51d334a8498283a8bb3d964ba1b5a5b74f231069b5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_styles.js"
