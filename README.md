@@ -26,14 +26,14 @@ A co-op (or solo) PvE adventure. The full text, with the open questions, is in [
 
 ![Status: playable early beta. What is in the pack, what is only lightly tested, what is in progress and what is not done](docs/img/status.png)
 
-**This is an early beta.** It was built fast. One person has checked things by hand in a running game, and simulated players have been used to measure server load (four of them, about 7.7 ms per tick). **There has been no session with two real players at once**, and no full campaign. Expect bugs and rough balance.
+**This is an early beta.** It was built fast. One person has checked things by hand in a running game, the war story was played with a single client driven by a bot, and simulated players have been used to measure server load (four of them, about 7.7 ms per tick). **There has been no session with two real players at once**, and no full campaign. Expect bugs and rough balance.
 
-Still in progress, not finished:
+Still in progress, not in the pack yet:
 
-- A front line between the Houses, chiefs who lead them, missions played together and large battles.
-- The House ships.
-- The heads of the raiders.
-- The voice of Farok.
+- The later ages of the story: the first two can be played today.
+- More fronts, contracts, a war that reaches the colonies, war goods, raids and searches.
+
+In the pack but still rough: the Sardaukar helmets look too much alike, and the voice of Farok has not been listened to in game.
 
 The gamepad has never been tried with a real pad. More detail: [docs/GAPS.md](docs/GAPS.md), [docs/WIKI_GAPS.md](docs/WIKI_GAPS.md) and [ROADMAP.md](ROADMAP.md).
 
@@ -91,9 +91,19 @@ A kit unfolds into a craft that flies or drives, then folds back: ornithopters, 
 
 ### War, trade and intrigue
 
-Six Houses fight for spice and planets. Each in-game day your House gives an order: obey it, or sell it to a rival (`/dune_war`). Around that war: the Emperor's tribute, CHOAM shares and Landsraad votes, kanly, ritual duels, poison and snoopers, smuggler contracts and the Truthsayer, officers taken alive and the arena of Giedi Prime. Spice prices follow the war, and a board shows who holds the six worlds. The quest book has 21 chapters and 178 quests, with a story for each House, in 11 languages.
+Six Houses fight for spice and planets. Each in-game day your House gives an order: obey it, or sell it to a rival (`/dune_war`). Around that war: the Emperor's tribute, CHOAM shares and Landsraad votes, kanly, ritual duels, poison and snoopers, smuggler contracts and the Truthsayer, officers taken alive and the arena of Giedi Prime. Spice prices follow the war, and a board shows who holds the six worlds. The quest book has 22 chapters and 186 quests, with a story for each House, in 11 languages.
 
 ![A raid on a colony, the CHOAM counter, the arena of Giedi Prime and the quest book with one story per House](docs/img/tour_war.jpg)
+
+### The war story
+
+The war of the Houses is now something you can play. Each House has a leader who plans, announces and answers you. Front operations are won with supplies, squads and a command baton, and enough of them open a great battle. Shared missions offer two ways each. The story moves through ages, with a council, a chronicle and legacies you keep; your base and your colony stay.
+
+![The war story: leaders, the front, the great battle, shared missions, the ages, convoys and outposts, companies and plans, trade and champions, each with its command](docs/img/war_story.png)
+
+![An outpost and its garrison, soldiers and banners on a battlefield, and the window of the council in a game set to French](docs/img/tour_warstory.jpg)
+
+**What has been tried, and what has not.** One server and one client driven by a bot, with travel skipped: scripts load on a new world and on a copied one, two missions were won, a restart in the middle of a mission lost nothing, and a battle with 40 soldiers, the front, the leaders, the council, plans, trade and one champion were played. 120 idle soldiers cost 3.6 to 4.3 ms per server tick on average. Not tested: two real players, sneaking actions, five of the six champions, companies with a real barracks. The bot did not finish the mission with the wounded on either way.
 
 ### Late game
 

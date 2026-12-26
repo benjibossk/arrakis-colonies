@@ -129,7 +129,7 @@ index=head("Arrakis Colonies - a Dune fan modpack for Minecraft","Found a colony
 <div class="panel"><h3>A survival game that becomes a colony</h3>
 <p>You arrive on Arrakis with a guide book, little water and a desert that listens to your steps. You find shade, then people, then spice.</p>
 <p>From there you choose: raise a town with MineColonies, serve one of six Houses, trade behind the Emperor's back, or build a ship and leave.</p>
-<p>The quest book has 21 chapters and 178 quests, with a story for each House, in 11 languages.</p>
+<p>The quest book has 22 chapters and 186 quests, with a story for each House, in 11 languages.</p>
 <p><a href="{R}/blob/main/docs/PLAYER_GUIDE.md">Read the player guide</a></p></div>
 <div class="panel"><h3>How a game goes</h3><ol class="steps">{"".join(f"<li>{s}</li>" for s in steps)}</ol></div>
 </div></section>
@@ -183,9 +183,9 @@ index=head("Arrakis Colonies - a Dune fan modpack for Minecraft","Found a colony
 <section class="band" id="progress"><div class="wrap">
 {H("Where the project stands","Early beta for Minecraft 1.21.1 with NeoForge. Plan for about 8 GB of memory.")}
 <div class="status">
-<div class="panel atreides"><h3>In the pack</h3><ul><li>Six Houses, seven worlds, eight colony styles</li><li>Worms, ships and machines from our own mods</li><li>Tribute, House war, trade and duels</li><li>21 quest chapters and the late game</li><li>A carryall that lifts a harvester, four great schools, spice prices that follow the war</li></ul></div>
-<div class="panel corrino"><h3>In the pack, lightly tested</h3><ul><li>Checked by hand by one person, and with four simulated players</li><li>No session with two real players yet</li><li>Gamepad support never tried with a real gamepad</li><li>Enfeil and walking on moving ships: one player only</li><li>Carryall delivery to a far port: not tested</li></ul></div>
-<div class="panel fremen"><h3>In progress</h3><ul><li>A front line between the Houses, chiefs who lead them, large battles</li><li>House ships</li><li>Raider heads</li><li>The voice of Farok</li></ul></div>
+<div class="panel atreides"><h3>In the pack</h3><ul><li>Six Houses, seven worlds, eight colony styles</li><li>Worms, ships and machines from our own mods</li><li>Tribute, House war, trade and duels</li><li>22 quest chapters and the late game</li><li>The war story: House leaders, fronts, shared missions, a great battle, convoys, outposts and the first two ages</li><li>A carryall that lifts a harvester, four great schools, spice prices that follow the war</li></ul></div>
+<div class="panel corrino"><h3>In the pack, lightly tested</h3><ul><li>Checked by hand by one person, and with four simulated players</li><li>No session with two real players yet</li><li>Gamepad support never tried with a real gamepad</li><li>Enfeil and walking on moving ships: one player only</li><li>Carryall delivery to a far port: not tested</li><li>War story: played by one bot-driven client, travel skipped</li></ul></div>
+<div class="panel fremen"><h3>In progress</h3><ul><li>The later ages of the story</li><li>More fronts, contracts and raids</li><li>A war that reaches the colonies, and war goods</li></ul></div>
 <div class="panel harkonnen"><h3>Not done</h3><ul><li>An approved CurseForge release: today the pack can only be built from source</li><li>Balanced quest costs and pace</li><li>Translations read by native speakers</li><li>Art by real artists</li></ul></div>
 </div></div></section>
 
