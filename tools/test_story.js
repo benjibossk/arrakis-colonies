@@ -76,7 +76,7 @@ function boot(w) {
       mob(w, dim, m[1], +m[2], +m[3], +m[4], m[5].replace(/"/g, '').split(',')).name = (c.match(/CustomName:'([^']*)'/) || [])[1] || ''
     }
   }
-  const s = { persistentData: { getString: k => w.saved[k] || '', putString: (k, v) => { w.saved[k] = v }, getInt: k => k == 'dune_front_soldiers' ? 0 : 1 }, getLevel: level, runCommandSilent: run,
+  const s = { overworld: () => ({ dayTime: () => 6000 }), persistentData: { getString: k => w.saved[k] || '', putString: (k, v) => { w.saved[k] = v }, getInt: k => k == 'dune_front_soldiers' ? 0 : 1 }, getLevel: level, runCommandSilent: run,
     tell: () => {}, scheduleInTicks: (n, fn) => late.push(fn), getTickCount: () => 7, get tickCount() { return Math.floor(w.now / 50) } }
   const chain = new Proxy(function () {}, { get: () => chain, apply: () => chain })
   const box = { Math, Object, JSON, Array, String, Number, console: { info() {}, warn: x => assert.fail(x) }, Date: { now: () => w.now },

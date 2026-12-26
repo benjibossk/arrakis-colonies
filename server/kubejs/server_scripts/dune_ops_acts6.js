@@ -106,13 +106,22 @@ function m9MarkCmd(s, p) {
 }
 
 // ---------- chase ----------
+// The seven posts, one packet each. A spark is lost on pale sand under the sun and coloured dust is dark at night:
+// by day big dust, blue for a free post and red for a roped one; by night the sparks and the flames, which shine
+const M9_DAY_FREE = 'dust{color:[0.05,0.2,0.9],scale:3.0}', M9_DAY_SHUT = 'dust{color:[0.8,0.05,0.05],scale:3.0}'
+function m9Marks(s, st, at) {
+  const hour = Number(s.overworld().dayTime()) % 24000, dark = hour >= 13000 && hour < 23000
+  for (let i = 0; i < 7; i++) {
+    let c = m9Post(at, i), shut = st.ropes.indexOf(i) >= 0
+    let what = dark ? (shut ? 'flame' : 'end_rod') : shut ? M9_DAY_SHUT : M9_DAY_FREE
+    let n = dark ? (shut ? 24 : 5) : shut ? 16 : 8
+    m8Dust(s, st.dim, c[0] + 0.5, opsHigh(s, at, c[0], c[1]) + (dark ? 0.5 : 1), c[1] + 0.5, what, n)
+  }
+}
 function m9Chasing(s, run, st, step, at, players, dt) {
   const men = m9Mine(s, run, st, 'dop_runner'), en = men[0], from = m9Post(at, st.node)
   men.slice(1).forEach(m => m.discard())
-  if (opsMem.clock % 2 == 0) for (let i = 0; i < 7; i++) {
-    let c = m9Post(at, i), shut = st.ropes.indexOf(i) >= 0
-    m8Dust(s, st.dim, c[0] + 0.5, opsHigh(s, at, c[0], c[1]) + 0.5, c[1] + 0.5, shut ? 'flame' : 'end_rod', shut ? 24 : 5)
-  }
+  if (opsMem.clock % 2 == 0) m9Marks(s, st, at)
   if (!en) {
     // about 8.5 blocks a second (2.2 x (1.1 x 0.4)^2 a tick), a player runs at 5.6; nobody can hurt him, he has to be caught
     if (m9Missing()) {

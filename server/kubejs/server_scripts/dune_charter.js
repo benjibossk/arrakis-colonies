@@ -263,7 +263,7 @@ function chrPass(s, p, how, under) {
   chrTouch(s, t)
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:item.book.page_turn', 'player', 1, 0.8)
   if (r.took.length) chrTell(s, t, TR('chr.seized').color('red'))
-  if (r.end) { chrTell(s, t, TR('chr.turned').color('yellow')); chrAbandon(s, t, 0.75); return }
+  if (r.end) { chrTell(s, t, (chrCrates(t) ? TR('chr.turned') : TR('chr.turned.empty')).color('yellow')); chrAbandon(s, t, 0.75); return }
   chrTell(s, t, (r.caught ? TR('chr.caught', String(r.lost)) : how == 'declare' ? TR('chr.passed', String(r.solari)) : TR('chr.slipped')).color(r.caught ? 'red' : 'green'))
   chrTeam(s, t).forEach(q => chrRoad(s, q, t))
 }

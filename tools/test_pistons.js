@@ -43,13 +43,29 @@ assert.ok(stops(pos(101, 64, 0), true, [pos(102, 64, 0)]), 'a block of a fort is
 assert.ok(stops(pos(98, 64, 0), true, [pos(99, 64, 0)]), 'a block is pushed into a fort')
 assert.ok(stops(pos(99, 64, 0), true), 'the head goes into a fort')
 piston = 'minecraft:sticky_piston'
-world['100 64 0'] = 'minecraft:sandstone'
+// air cannot be drawn: the air of a fort, in front of the piston or beside its slime, never keeps it out
+assert.ok(!stops(pos(98, 64, 0), false), 'the air of a fort keeps a sticky piston out')
+for (const goo of ['slime_block', 'honey_block']) {
+  world = { '99 64 0': 'minecraft:' + goo }
+  assert.ok(!stops(pos(97, 64, 0), false), goo + ' beside the air of a fort keeps the piston out')
+  world['100 64 0'] = 'minecraft:sandstone'
+  assert.ok(stops(pos(97, 64, 0), false), goo + ' draws a block out of a fort')
+}
+// and nothing is drawn into a fort: by the head, or far along a chain of slime
+world = { '109 64 0': 'minecraft:stone' }
+assert.ok(stops(pos(107, 64, 0), false), 'a block is drawn into a fort')
+world = { '111 64 0': 'minecraft:slime_block', '111 65 0': 'minecraft:slime_block', '110 65 0': 'minecraft:slime_block' }
+assert.ok(!stops(pos(109, 64, 0), false), 'a chain of slime which stays out of the fort')
+world['109 65 0'] = 'minecraft:stone'
+assert.ok(stops(pos(109, 64, 0), false), 'a chain of slime draws a block into a fort')
+world = { '100 64 0': 'minecraft:sandstone' }
 assert.ok(stops(pos(98, 64, 0), false), 'a sticky piston draws from a fort')
 assert.ok(!stops(pos(10, 64, 0), false), 'nothing to draw, far from all')
 // a chain of slime, and a block of the hunt at its far end
 Object.assign(world, { '-3 63 0': 'minecraft:slime_block', '-2 63 0': 'minecraft:slime_block', '-1 63 0': 'minecraft:stone' })
 assert.ok(!stops(pos(-5, 63, 0), false), 'slime which holds nothing of ours')
-Object.assign(world, { '-1 63 0': 'minecraft:slime_block', '0 63 0': 'minecraft:slime_block' })
+// the block of the hunt stands on the last of the slime
+Object.assign(world, { '-1 63 0': 'minecraft:slime_block', '0 63 0': 'minecraft:slime_block', '0 64 0': 'minecraft:stone' })
 assert.ok(stops(pos(-5, 63, 0), false), 'slime far down the chain holds a block of a hunt')
 world = {}
 for (let x = 20; x < 60; x++) for (let y = 50; y < 90; y++) world[x + ' ' + y + ' 0'] = 'minecraft:slime_block'
