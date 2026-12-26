@@ -314,6 +314,14 @@ def main():
     rule('DRY_ERA = 6' in dry and 'dryIn' in dry, 'new desert: its effects are not bound to the sixth era')
     print('\nNEW DESERT  sixth era: 4 works paid %d solari each, once; at most %d worms give %d spice a day; a worm sells for %d solari, one time in %d days at most' % (pay6, room6, spice6 * room6, sold6, events6 * 2))
 
+    # Commissions: each card once, half of the pay a day later (dune_commission_engine.js)
+    cms = JS('dune_commission_engine')
+    rate_c = num(cms, r'rate: (\d+)')
+    mins_c = [sum(int(x) for x in m.split(',')) for m in re.findall(r' min: \[([\d, ]+)\]', cms)]
+    rule(len(mins_c) >= 12, 'commissions: fewer than 12 cards read')
+    rule(rate_c * 60 <= 400, 'commissions: an hour of building pays more than an hour of trade')
+    print('\nCOMMISSIONS  %d cards once each, %.1f h planned (a guess), %d solari an hour, %d in all for the whole team' % (len(mins_c), sum(mins_c) / 60, rate_c * 60, rate_c * sum(mins_c)))
+
     print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
     return 1 if bad and '--check' in sys.argv else 0
 
