@@ -415,6 +415,7 @@ function play(g, p, run, until) {
     lie(g, p, at)
     while (same() && st0().phase != 'fight' && guard++ < 200) {
       if (st0().phase == 'walk' && Math.abs(X.m9Along(st0(), st0().chief)) <= 3) { g.click(p, Math.floor(p.x), 64, Math.floor(p.z)); g.flush() } else g.second()
+      if (same()) assert(w.mobs.filter(m => m.tags.indexOf('dop_col') >= 0).length <= X.m9Column(run, step), 'the column came twice')
       if (until && guard > 62) return
     }
     p.sneak = false
