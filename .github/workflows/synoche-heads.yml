@@ -40,7 +40,7 @@ jobs:
           p.write_text(s)
           g = Path('docs/GAPS.md')
           t = g.read_text()
-          t, n1 = re.subn(r'; open: `sy_guard`, `sy_officer` still have one head', '; Synoche guard, archer and officer included', t)
+          t, n1 = re.subn(r'; open: `sy_guard`, `sy_archer` and `sy_officer` still have one head', '; Synoche guard, archer and officer included', t)
           t, n2 = re.subn(r'`sy_guard`, `sy_archer`, `sy_officer` have one head', 'the Synoche guard, archer and officer outfits are included and still want an in game look', t)
           print('gaps replacements', n1, n2)
           assert n1 == 1 and n2 == 1, t[t.find('sy_guard')-200:t.find('sy_guard')+200]
