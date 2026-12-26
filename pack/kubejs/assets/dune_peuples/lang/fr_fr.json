@@ -86,5 +86,21 @@
   "item.dune.tegveteran_helmet": "Calotte de vétéran de Teg",
   "item.dune.tegveteran_chestplate": "Plastron de vétéran de Teg",
   "item.dune.tegveteran_leggings": "Jambières de vétéran de Teg",
-  "item.dune.tegveteran_boots": "Bottes de vétéran de Teg"
+  "item.dune.tegveteran_boots": "Bottes de vétéran de Teg",
+  "item.dune.nursery_helmet": "Coiffe de gardienne des semis",
+  "item.dune.nursery_chestplate": "Manteau de gardienne des semis",
+  "item.dune.nursery_leggings": "Jambières de gardienne des semis",
+  "item.dune.nursery_boots": "Bottes de gardienne des semis",
+  "item.dune.signaller_helmet": "Coiffe de signaleur aux drapeaux",
+  "item.dune.signaller_chestplate": "Manteau de signaleur aux drapeaux",
+  "item.dune.signaller_leggings": "Jambières de signaleur aux drapeaux",
+  "item.dune.signaller_boots": "Bottes de signaleur aux drapeaux",
+  "item.dune.skywatcher_helmet": "Coiffe de guetteuse du ciel",
+  "item.dune.skywatcher_chestplate": "Manteau de guetteuse du ciel",
+  "item.dune.skywatcher_leggings": "Jambières de guetteuse du ciel",
+  "item.dune.skywatcher_boots": "Bottes de guetteuse du ciel",
+  "item.dune.weigher_helmet": "Coiffe de peseur de charges",
+  "item.dune.weigher_chestplate": "Manteau de peseur de charges",
+  "item.dune.weigher_leggings": "Jambières de peseur de charges",
+  "item.dune.weigher_boots": "Bottes de peseur de charges"
 }

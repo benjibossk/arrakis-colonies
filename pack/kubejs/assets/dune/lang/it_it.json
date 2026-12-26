@@ -6259,5 +6259,22 @@
   "dune.fly.reset": "Prove cancellate.",
   "dune.fly.button.craft": "Presenta il velivolo su cui sono",
   "dune.fly.button.load": "Presenta il carico su cui sono",
-  "dune.fly.button.list": "Macchine volanti"
+  "dune.fly.button.list": "Macchine volanti",
+  "dune.lfc.say": "%s: %s",
+  "dune.errant.nursery": "Custode dei germogli",
+  "dune.lfc.nursery.1": "Questi germogli dormono sotto vetro finché il vento non cala.",
+  "dune.lfc.nursery.2": "Ogni vasca che posi tiene in vita una fila.",
+  "dune.lfc.nursery.3": "Non cogliere nulla di verde qui. Non ricrescerebbe.",
+  "dune.errant.signaller": "Segnalatore con bandiere",
+  "dune.lfc.signaller.1": "Bandiera rossa: corri. Bandiera bianca: fermati e respira.",
+  "dune.lfc.signaller.2": "Metti le staccionate dritte. Le gambe stanche seguono una linea dritta.",
+  "dune.lfc.signaller.3": "Non porto un fucile. Le mie bandiere si vedono da più lontano.",
+  "dune.errant.skywatcher": "Osservatrice del cielo",
+  "dune.lfc.skywatcher.1": "Il mio ago tiene il nord quando la polvere copre le stelle.",
+  "dune.lfc.skywatcher.2": "Distanzia le lampade. Da lontano due luci vicine sembrano una.",
+  "dune.lfc.skywatcher.3": "Conto le luci del cielo ogni notte. Stanotte una si è mossa.",
+  "dune.errant.weigher": "Pesatore di carichi",
+  "dune.lfc.weigher.1": "Pane su un piatto, lana sull'altro. Servono entrambi.",
+  "dune.lfc.weigher.2": "Scrivo ciò che arriva, non chi era in ritardo.",
+  "dune.lfc.weigher.3": "Una bilancia onesta chiude più liti di una guardia."
 }

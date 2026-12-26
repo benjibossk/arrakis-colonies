@@ -6259,5 +6259,22 @@
   "dune.fly.reset": "Prüfungen gelöscht.",
   "dune.fly.button.craft": "Gerät unter mir vorführen",
   "dune.fly.button.load": "Last unter mir vorführen",
-  "dune.fly.button.list": "Flugmaschinen"
+  "dune.fly.button.list": "Flugmaschinen",
+  "dune.lfc.say": "%s: %s",
+  "dune.errant.nursery": "Hüterin der Setzlinge",
+  "dune.lfc.nursery.1": "Diese Triebe schlafen unter Glas, bis der Wind nachlässt.",
+  "dune.lfc.nursery.2": "Jedes Becken hält eine Reihe am Leben.",
+  "dune.lfc.nursery.3": "Nehmt nichts Grünes mit. Es wächst nicht nach.",
+  "dune.errant.signaller": "Flaggensignalgeber",
+  "dune.lfc.signaller.1": "Rote Flagge: lauft. Weiße Flagge: halt und durchatmen.",
+  "dune.lfc.signaller.2": "Stellt die Zäune gerade auf. Müde Beine folgen einer geraden Linie.",
+  "dune.lfc.signaller.3": "Ich trage kein Gewehr. Meine Flaggen sieht man von weiter weg.",
+  "dune.errant.skywatcher": "Himmelswächterin",
+  "dune.lfc.skywatcher.1": "Meine Nadel zeigt nach Norden, wenn Staub die Sterne verdeckt.",
+  "dune.lfc.skywatcher.2": "Stellt die Lampen weit auseinander. Von fern wirken zwei nahe Lichter wie eines.",
+  "dune.lfc.skywatcher.3": "Ich zähle jede Nacht die Lichter am Himmel. Heute hat sich eines bewegt.",
+  "dune.errant.weigher": "Lastenwieger",
+  "dune.lfc.weigher.1": "Brot auf die eine Schale, Wolle auf die andere. Man braucht beides.",
+  "dune.lfc.weigher.2": "Ich schreibe auf, was ankommt, nicht, wer zu spät war.",
+  "dune.lfc.weigher.3": "Eine ehrliche Waage beendet mehr Streit als eine Wache."
 }

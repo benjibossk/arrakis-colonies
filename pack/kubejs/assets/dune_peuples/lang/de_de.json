@@ -86,5 +86,21 @@
   "item.dune.tegveteran_helmet": "Kappe des Teg-Veteranen",
   "item.dune.tegveteran_chestplate": "Brustpanzer des Teg-Veteranen",
   "item.dune.tegveteran_leggings": "Beinschutz des Teg-Veteranen",
-  "item.dune.tegveteran_boots": "Stiefel des Teg-Veteranen"
+  "item.dune.tegveteran_boots": "Stiefel des Teg-Veteranen",
+  "item.dune.nursery_helmet": "Hut der Setzlingshüterin",
+  "item.dune.nursery_chestplate": "Mantel der Setzlingshüterin",
+  "item.dune.nursery_leggings": "Beinschutz der Setzlingshüterin",
+  "item.dune.nursery_boots": "Stiefel der Setzlingshüterin",
+  "item.dune.signaller_helmet": "Hut des Flaggensignalgebers",
+  "item.dune.signaller_chestplate": "Mantel des Flaggensignalgebers",
+  "item.dune.signaller_leggings": "Beinschutz des Flaggensignalgebers",
+  "item.dune.signaller_boots": "Stiefel des Flaggensignalgebers",
+  "item.dune.skywatcher_helmet": "Hut der Himmelswächterin",
+  "item.dune.skywatcher_chestplate": "Mantel der Himmelswächterin",
+  "item.dune.skywatcher_leggings": "Beinschutz der Himmelswächterin",
+  "item.dune.skywatcher_boots": "Stiefel der Himmelswächterin",
+  "item.dune.weigher_helmet": "Hut des Lastenwiegers",
+  "item.dune.weigher_chestplate": "Mantel des Lastenwiegers",
+  "item.dune.weigher_leggings": "Beinschutz des Lastenwiegers",
+  "item.dune.weigher_boots": "Stiefel des Lastenwiegers"
 }
