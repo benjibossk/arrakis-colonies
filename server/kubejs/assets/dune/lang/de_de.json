@@ -8030,6 +8030,7 @@
   "dune.chr.b.open": "[Die Schatulle öffnen]",
   "dune.chr.seized": "Der Zoll beschlagnahmt, was du nicht erklärt hast.",
   "dune.chr.turned": "Die Ladung wird abgewiesen. Die Gilde kauft sie zu drei Vierteln.",
+  "dune.chr.turned.empty": "Keine Kiste an Bord: Das Schiff wird abgewiesen, und die Gilde hat nichts zu kaufen.",
   "dune.chr.caught": "Er sucht genau dort. Verlorene Kisten: %s.",
   "dune.chr.passed": "Gestempelt. Zoll bezahlt: %s Solari.",
   "dune.chr.slipped": "Er schließt sein Buch und lässt dich durch.",

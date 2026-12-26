@@ -8030,6 +8030,7 @@
   "dune.chr.b.open": "[Ouvrir le coffret]",
   "dune.chr.seized": "La douane saisit ce que vous n'avez pas déclaré.",
   "dune.chr.turned": "La charge est refoulée. La Guilde la rachète aux trois quarts.",
+  "dune.chr.turned.empty": "Aucune caisse à bord : le navire repart, et la Guilde n'a rien à racheter.",
   "dune.chr.caught": "Il fouille exactement là. Caisses perdues : %s.",
   "dune.chr.passed": "Tamponné. Droits payés : %s solaris.",
   "dune.chr.slipped": "Il ferme son registre et vous laisse passer.",

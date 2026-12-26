@@ -8030,6 +8030,7 @@
   "dune.chr.b.open": "[Open the box]",
   "dune.chr.seized": "The customs seize what you did not declare.",
   "dune.chr.turned": "The load is turned back. The Guild buys it at three quarters.",
+  "dune.chr.turned.empty": "No crate aboard: the ship is sent away, and the Guild has nothing to buy.",
   "dune.chr.caught": "He searches exactly there. Crates lost: %s.",
   "dune.chr.passed": "Stamped. Duty paid: %s solari.",
   "dune.chr.slipped": "He closes his book and lets you pass.",

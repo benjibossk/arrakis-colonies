@@ -8030,6 +8030,7 @@
   "dune.chr.b.open": "[함 열기]",
   "dune.chr.seized": "세관이 신고하지 않은 것을 압수합니다.",
   "dune.chr.turned": "화물이 돌려보내졌습니다. 길드가 4분의 3 값에 삽니다.",
+  "dune.chr.turned.empty": "실린 상자가 하나도 없습니다. 배는 돌려보내지고, 길드가 사들일 것도 없습니다.",
   "dune.chr.caught": "바로 그곳을 뒤집니다. 잃은 상자: %s.",
   "dune.chr.passed": "도장을 받았습니다. 낸 관세: %s 솔라리.",
   "dune.chr.slipped": "그가 장부를 덮고 당신을 보내 줍니다.",

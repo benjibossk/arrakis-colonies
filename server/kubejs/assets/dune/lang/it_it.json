@@ -8030,6 +8030,7 @@
   "dune.chr.b.open": "[Apri il cofanetto]",
   "dune.chr.seized": "La dogana sequestra ciò che non hai dichiarato.",
   "dune.chr.turned": "Il carico è respinto. La Gilda lo compra a tre quarti.",
+  "dune.chr.turned.empty": "Nessuna cassa a bordo: la nave viene respinta e la Gilda non ha nulla da comprare.",
   "dune.chr.caught": "Cerca proprio lì. Casse perse: %s.",
   "dune.chr.passed": "Timbrato. Dazio pagato: %s solari.",
   "dune.chr.slipped": "Chiude il registro e ti lascia passare.",

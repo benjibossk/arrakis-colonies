@@ -8030,6 +8030,7 @@
   "dune.chr.b.open": "[Otwórz szkatułę]",
   "dune.chr.seized": "Celnicy konfiskują to, czego nie zgłosiłeś.",
   "dune.chr.turned": "Ładunek zawrócono. Gildia kupuje go za trzy czwarte.",
+  "dune.chr.turned.empty": "Na pokładzie nie ma ani jednej skrzyni: statek zostaje odesłany, a Gildia nie ma czego kupić.",
   "dune.chr.caught": "Szuka właśnie tam. Stracone skrzynie: %s.",
   "dune.chr.passed": "Podstemplowane. Zapłacone cło: %s solari.",
   "dune.chr.slipped": "Zamyka księgę i cię przepuszcza.",

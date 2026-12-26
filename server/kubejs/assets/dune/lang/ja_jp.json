@@ -8030,6 +8030,7 @@
   "dune.chr.b.open": "[小箱を開ける]",
   "dune.chr.seized": "税関は申告しなかったものを没収する。",
   "dune.chr.turned": "荷は追い返された。ギルドが四分の三の値で買い取る。",
+  "dune.chr.turned.empty": "船には荷箱がひとつもない。船は追い返され、ギルドが買い取る物は何もない。",
   "dune.chr.caught": "まさにそこを調べられた。失った木箱：%s。",
   "dune.chr.passed": "押印された。支払った関税：%sソラリ。",
   "dune.chr.slipped": "検査官は帳簿を閉じ、あなたを通す。",

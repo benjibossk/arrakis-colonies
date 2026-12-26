@@ -8030,6 +8030,7 @@
   "dune.chr.b.open": "[打开匣子]",
   "dune.chr.seized": "海关没收了你没有申报的东西。",
   "dune.chr.turned": "货物被退回。公会以四分之三的价格买下。",
+  "dune.chr.turned.empty": "船上一箱货也没有：飞船被遣返，公会也无货可收购。",
   "dune.chr.caught": "他正好搜了那里。损失货箱：%s。",
   "dune.chr.passed": "盖章了。已付关税：%s 索拉里。",
   "dune.chr.slipped": "他合上登记簿，放你过去。",

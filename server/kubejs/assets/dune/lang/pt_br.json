@@ -8030,6 +8030,7 @@
   "dune.chr.b.open": "[Abrir o cofre]",
   "dune.chr.seized": "A alfândega apreende o que você não declarou.",
   "dune.chr.turned": "A carga é barrada. A Guilda a compra por três quartos.",
+  "dune.chr.turned.empty": "Nenhuma caixa a bordo: a nave é mandada de volta, e a Guilda não tem nada a comprar.",
   "dune.chr.caught": "Ele procura bem ali. Caixas perdidas: %s.",
   "dune.chr.passed": "Carimbado. Taxa paga: %s solaris.",
   "dune.chr.slipped": "Ele fecha o livro e deixa você passar.",

@@ -622,6 +622,7 @@ function testAround() {
   api.click(c, 'declare')
   assert.strictEqual(trip(c), null)
   assert(purseOf(w, c) < 500, 'turned back with a profit')
+  assert(c.told.includes('chr.turned') && !c.told.includes('chr.turned.empty'), 'a load turned back is not said')
   w.shut = ''
   nothingLeft(w, api, 'embargo')
   // the captain never comes back: the voyage ends by itself, sold to the Guild, the place is free, the money waits
@@ -645,6 +646,22 @@ function testAround() {
   api.fire('PlayerEvents.loggedIn', { player: c, server: api.s })
   seconds(w, api, 20)
   nothingLeft(w, api, 'never came back')
+  testEmptyHold()
+}
+// under an embargo with nothing left in the hold: no load is turned back, and none is said to be
+function testEmptyHold() {
+  const w = world(), api = start(w), c = merchant(w, 'Cy', 500), trip = () => api.g.chrOf(api.g.chrGet(api.s), c.uuid)
+  w.shut = 'harkonnen'
+  api.click(c, 'sign'); api.click(c, 'more rice'); api.click(c, 'go')
+  seconds(w, api, 11)
+  api.click(c, 'answer ' + engine().CHR_INCIDENTS[trip().incident].slice(-1)[0])
+  seconds(w, api, 3)
+  assert(trip().banned)
+  CARGO.forEach(k => { trip().load[k] = 0 })
+  api.click(c, 'declare')
+  assert.strictEqual(trip(), null)
+  assert(c.told.includes('chr.turned.empty') && !c.told.includes('chr.turned'), 'an empty hold is said to be turned back')
+  nothingLeft(w, api, 'empty hold')
 }
 
 // ---------- 3. the same checks on broken scripts: each defect must be seen ----------
@@ -655,6 +672,7 @@ const DEFECTS = [
   ['the rice rests as it walks', 'dune_charter_engine.js', 'at.moved > 0.5 ? 5', 'at.moved > 0.5 ? -5'],
   ['running does not harm the wire', 'dune_charter_engine.js', 'at.moved > 5 ? 8', 'at.moved > 5 ? 1'],
   ['the embargo lets everybody in', 'dune_charter_engine.js', 'if (t.banned) { out.end = true', 'if (false) { out.end = true'],
+  ['an empty hold is turned back like a load', 'dune_charter.js', "(chrCrates(t) ? TR('chr.turned') : TR('chr.turned.empty'))", "TR('chr.turned')"],
   ['the inspector finds nothing', 'dune_charter_engine.js', 'if (seen) {', 'if (false) {'],
   ['always the same incident', 'dune_charter_engine.js', 'return fit[0]', "return 'guest'"],
   ['the debt is not written', 'dune_charter_engine.js', 'if (t.credit) o.debt += t.cost', ''],
