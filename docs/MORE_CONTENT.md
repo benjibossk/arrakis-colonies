@@ -1029,3 +1029,53 @@ Choices made:
 Hours, guessed: spice fuel and quartz ask for no new line, so 11 lines. At 45 min each (the low case of the recount) **8 h**,
 at 1.5 h each (its guess) **16 h**, for the builder only and once. Nothing is counted for the other players nor for
 making the same good again. Seeing the 13 goods takes five fronts at least. Time two different lines before trusting this.
+
+## Commissions (built)
+
+`/dune_commission`, or the button at the CHOAM counter. Cards, rules and trials in `dune_commission_engine.js`, game side
+in `dune_commission.js`, test in `tools/test_commissions.js`. This is track 1 of the recount of the hours.
+
+A client asks for a place that does something. The card lists every rule before the first block. The player marks a plot
+on bare ground, builds what he likes, and has it measured as often as he likes. Each rule that fails says what was
+measured and where. Then the trial runs, and the work is judged again.
+
+| Commission | Era | What is judged |
+| --- | --- | --- |
+| Shift dormitory | 1 | ten beds, lit, reached, none in sight of another, six lamps at most |
+| Storm court | 1 | 40 blocks of open court where the sand of three winds does not fall, walls of 4 at most |
+| Dry causeway | 1 | 22 blocks across without touching the sand, 14 over a hollow, nothing far from its support |
+| Sietch basin | 2 | 30 to 45 blocks of water in closed air that stays closed with any door open; no metal, no glass |
+| Dew garden | 2 | 24 plants in the morning sun and in shade at noon, water near and shaded |
+| Suk infirmary | 2 | six beds, a stretcher to each, none seen from outside, four blocks of water at most |
+| Watchtower | 2 | 20 of 24 points of ground seen at 40 blocks, a covered way up, no ladder |
+| Refuge | 3 | two separate ways in; eight attackers in a trial, three firing posts at most, no door |
+| Sorting shed | 3 | three mixed goods parted in 120 s with nothing turning |
+| Assembly hall | 3 | 24 seats see the speaker; everybody out in 20 s with the busiest door lost |
+| Goods lift | 4 | 96 units raised 10 blocks in 90 s, driven from inside the plot, no water |
+| Guild strongroom | 4 | one door, walls of two, two guards who see everything, crates out of sight of each other |
+| Ornithopter hangar | 4 | a clear bay of 9 by 5 by 11 under a roof, no wood, nothing far from its support |
+| Smugglers' lights | 4 | two lights seen from the course and from nowhere else |
+
+Choices made:
+
+- The track only judged buildings standing still. Four trials were added (walk, raid, lift, sort), because a rule on the plan alone lets a dead machine pass.
+- The verdict is computed on the plot as it was read. The figures seen walking or attacking only show it: they have no mind and touch nothing. The raid gives the same result twice for the same refuge, so a failure can be understood.
+- A trial changes no block. The only things put in the plot are the goods of the inspector, in the stores the player marked, and they are taken back.
+- Each card is paid once. The plot must be bare when it is marked, cannot be moved afterwards, and cannot overlap a plot already judged or that of another team.
+- Half of the pay comes at the trial and half a day later, if 22 of 24 blocks picked by the inspector still stand. The wait is not counted as play.
+- Goods: the stores must be empty, and more goods than the inspector brought is a refusal.
+- A restart, a plot too far away or nobody nearby stops the trial. It costs nothing.
+- Pay: 5 solari for a planned minute, 300 an hour, under the 400 an hour of trade.
+
+Known limits: a player can follow the plan of somebody else, and a plain box passes the rules that a plain box answers.
+A test checks that no two cards ask for nearly the same set of rules.
+
+Hours, guessed: the 14 cards are planned at 596 min, **9.9 h**. The recount found that such plans came out at 3 to 46 %, so a
+quarter is taken for the low case and a half for the probable one. The builder does all 14, the colony ten (not the
+causeway, the shed, the lift and the lights), the explorer three (causeway, tower, lights), the fighter the refuge.
+
+| Hours added, low / probable | Builder | Explorer | Fighter | Colony |
+| --- | --- | --- | --- | --- |
+| Commissions | 2.5 / 5.0 | 0.5 / 0.9 | 0.2 / 0.5 | 1.8 / 3.7 |
+
+This is half of the hope of the recount (10 h for the builder). `/dune_mission times` gives the real time of each step: measure two cards before trusting this.
