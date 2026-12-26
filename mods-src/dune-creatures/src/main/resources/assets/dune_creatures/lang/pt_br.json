@@ -32,6 +32,8 @@
   "item.dune_creatures.sandtrout_spawn_egg": "Ovo gerador: Truta da areia",
   "entity.dune_creatures.cielago": "Cielago",
   "item.dune_creatures.cielago_spawn_egg": "Ovo gerador: Cielago",
+  "entity.dune_creatures.cielago_messenger": "Cielago mensageiro",
+  "item.dune_creatures.cielago_messenger_spawn_egg": "Ovo gerador: Cielago mensageiro",
   "entity.dune_creatures.desert_hawk": "Falcão do deserto",
   "item.dune_creatures.desert_hawk_spawn_egg": "Ovo gerador: Falcão do deserto",
   "entity.dune_creatures.caladan_bull": "Touro de Caladan",

@@ -21,6 +21,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.Pose;
 
 /** Model written by tools/creatures_dune.py; bones are animated by their name. */
 final class CreatureModel extends EntityModel<Mob> {
@@ -161,6 +162,16 @@ final class CreatureModel extends EntityModel<Mob> {
                 pair("wing2_#", 0, 0, Mth.sin(age * .55F - .9F) * .5F * beat);
             }
             case "bat" -> {
+                if (mob.getPose() == Pose.SITTING) {
+                    // sits up on its hips, leaning on its folded wings
+                    turn("body", -.6F, 0, 0);
+                    turn("head", .45F + idle * .06F, Mth.sin(age * .05F) * .25F, 0);
+                    pair("wing_#", 0, .5F, -1.2F + idle * .02F);
+                    pair("wing2_#", 0, 0, 2.5F);
+                    pair("ear_#", 0, Math.max(0, Mth.sin(age * .07F) - .8F) * 2, 0);
+                    return;
+                }
+                pair("leg_#", 1.2F, 0, 0);
                 pair("wing_#", 0, 0, Mth.sin(age * 1.1F) * .8F);
                 pair("wing2_#", 0, 0, Mth.sin(age * 1.1F - .9F) * .6F);
             }

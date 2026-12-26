@@ -32,6 +32,8 @@
   "item.dune_creatures.sandtrout_spawn_egg": "沙鳟刷怪蛋",
   "entity.dune_creatures.cielago": "沙漠蝙蝠",
   "item.dune_creatures.cielago_spawn_egg": "沙漠蝙蝠刷怪蛋",
+  "entity.dune_creatures.cielago_messenger": "沙漠蝙蝠信使",
+  "item.dune_creatures.cielago_messenger_spawn_egg": "沙漠蝙蝠信使刷怪蛋",
   "entity.dune_creatures.desert_hawk": "沙漠鹰",
   "item.dune_creatures.desert_hawk_spawn_egg": "沙漠鹰刷怪蛋",
   "entity.dune_creatures.caladan_bull": "卡拉丹公牛",

@@ -32,6 +32,8 @@
   "item.dune_creatures.sandtrout_spawn_egg": "모래송어 생성 알",
   "entity.dune_creatures.cielago": "시엘라고",
   "item.dune_creatures.cielago_spawn_egg": "시엘라고 생성 알",
+  "entity.dune_creatures.cielago_messenger": "전령 시엘라고",
+  "item.dune_creatures.cielago_messenger_spawn_egg": "전령 시엘라고 생성 알",
   "entity.dune_creatures.desert_hawk": "사막매",
   "item.dune_creatures.desert_hawk_spawn_egg": "사막매 생성 알",
   "entity.dune_creatures.caladan_bull": "칼라단 황소",

@@ -3,6 +3,7 @@ package fr.dune.creatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -46,6 +48,10 @@ public class Animal extends PathfinderMob {
     private double angle;
     private double radius;
     private double altitude;
+    // the messenger: the place it is sent to, and the ticks since the last order
+    private Vec3 post;
+    private int orphan;
+    private int underway;
 
     public Animal(EntityType<? extends Animal> type, Level level, Species species) {
         super(type, level);
@@ -148,6 +154,10 @@ public class Animal extends PathfinderMob {
         if (!flies()) {
             return;
         }
+        if (species == Species.MESSENGER) {
+            carry();
+            return;
+        }
         if (center == null || horizontalCollision || random.nextInt(400) == 0) {
             double turn = random.nextDouble() * Math.PI * 2;
             boolean bat = species == Species.CIELAGO;
@@ -168,9 +178,7 @@ public class Animal extends PathfinderMob {
         setDeltaMovement(next);
         if (next.horizontalDistanceSqr() > 1.0E-4) {
             float yaw = (float) Math.toDegrees(Math.atan2(-next.x, next.z));
-            setYRot(yaw);
-            yBodyRot = yaw;
-            yHeadRot = yaw;
+            face(yaw);
         }
         // a cielago hides from the day
         if (species == Species.CIELAGO && level().isDay() && !hasCustomName() && random.nextInt(200) == 0
@@ -189,6 +197,67 @@ public class Animal extends PathfinderMob {
         }
     }
 
+    /** Order of the server script, once a second: fly to this place and sit there. */
+    public void messengerFly(double x, double y, double z) {
+        Vec3 place = new Vec3(x, y, z);
+        if (!place.equals(post)) {
+            post = place;
+            underway = 0;
+        }
+        orphan = 0;
+    }
+
+    private void carry() {
+        // one minute without an order: its message is over
+        if (++orphan > 1200) {
+            discard();
+            return;
+        }
+        if (post == null) {
+            setDeltaMovement(Vec3.ZERO);
+            return;
+        }
+        Vec3 wanted = post.subtract(position());
+        double far = wanted.horizontalDistance();
+        // ten seconds on the way: something is between them
+        if (wanted.lengthSqr() < 0.03 || ++underway > 200) {
+            underway = 0;
+            if (wanted.lengthSqr() > 1.0E-6) {
+                setPos(post);
+            }
+            setDeltaMovement(Vec3.ZERO);
+            setPose(Pose.SITTING);
+            return;
+        }
+        setPose(Pose.STANDING);
+        Vec3 next;
+        if (far < 2.5 && !horizontalCollision) {
+            next = wanted.scale(Math.min(0.25, species.speed / wanted.length()));
+        } else {
+            // over the ground, then down on the place; up along a wall
+            int ground = level().getHeight(Heightmap.Types.MOTION_BLOCKING, getBlockX(), getBlockZ());
+            double climb = horizontalCollision ? 0.35
+                    : Mth.clamp((Math.max(post.y, ground) + 2.5 - getY()) * 0.15, -0.3, 0.35);
+            double speed = species.speed / Math.max(far, 0.01);
+            next = getDeltaMovement().lerp(new Vec3(wanted.x * speed, climb, wanted.z * speed), 0.3);
+        }
+        setDeltaMovement(next);
+        if (next.horizontalDistanceSqr() > 1.0E-4) {
+            face((float) Math.toDegrees(Math.atan2(-next.x, next.z)));
+        }
+    }
+
+    private void face(float yaw) {
+        setYRot(yaw);
+        yBodyRot = yaw;
+        yHeadRot = yaw;
+    }
+
+    @Override
+    public boolean isPushable() {
+        return species != Species.MESSENGER && super.isPushable();
+    }
+
     @Override
     protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {
         if (!flies()) {
@@ -201,7 +270,7 @@ public class Animal extends PathfinderMob {
     /** Animals of the land stay; the small life and the hunters come and go. */
     @Override
     public boolean removeWhenFarAway(double distance) {
-        return species.category != MobCategory.CREATURE;
+        return species.category != MobCategory.CREATURE && species != Species.MESSENGER;
     }
 
     @Override

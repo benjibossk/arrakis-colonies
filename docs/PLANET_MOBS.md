@@ -34,6 +34,7 @@ Human patrols (decided by the owner; no new model needed): Harkonnen patrol (hos
 |---|---|---|---|---|---|---|---|---|
 | Muad'Dib (kangaroo mouse) | CANON, checked | ambient | rock edges, night | hops, flees | 0.4 | small water, quest item | rabbit | M |
 | Cielago (bat) | CANON, checked | ambient | caves, sietch, dusk/night | circles, ignores you; Fremen messenger | 0.5 | message quest item | bat | M |
+| Messenger cielago (bat) | the bat is CANON, its harness is ours | ambient | never by itself: called by `/dune_distrans` | flies where the script sends it, sits, folds its wings; never saved | 0.5 | nothing | bat | S |
 | Sandtrout | CANON, checked (about 9 m in the books; shrink it for play) | neutral | open sand, any time | slides away, splits from sand when disturbed | 0.8 | water, pre-spice | silverfish or slime | M |
 | Desert hawk | CANON (Kynes appendix), checked | ambient | day, sky over rock | circles over carcasses, shows where loot is | 0.8 | feather (arrows) | parrot or phantom | N |
 | Kit fox | CANON, checked | neutral | rock and sand edge, night | hunts mice, shy | 0.6 | hide | fox | N |

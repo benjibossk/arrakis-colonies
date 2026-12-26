@@ -32,6 +32,8 @@
   "item.dune_creatures.sandtrout_spawn_egg": "砂鱒のスポーンエッグ",
   "entity.dune_creatures.cielago": "シエラゴ",
   "item.dune_creatures.cielago_spawn_egg": "シエラゴのスポーンエッグ",
+  "entity.dune_creatures.cielago_messenger": "伝令シエラゴ",
+  "item.dune_creatures.cielago_messenger_spawn_egg": "伝令シエラゴのスポーンエッグ",
   "entity.dune_creatures.desert_hawk": "砂漠タカ",
   "item.dune_creatures.desert_hawk_spawn_egg": "砂漠タカのスポーンエッグ",
   "entity.dune_creatures.caladan_bull": "カラダンの雄牛",

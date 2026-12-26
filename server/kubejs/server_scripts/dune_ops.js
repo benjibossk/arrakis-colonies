@@ -849,7 +849,8 @@ function opsTimes(s, p) {
   const laid = typeof qtrTimes == 'function' && qtrTimes(s, p) // dune_quarters.js
   const crossed = typeof crsTimes == 'function' && crsTimes(s, p) // dune_crossing.js
   const hunted = typeof hntTimes == 'function' && hntTimes(s, p) // dune_hunt.js
-  if (!opsLive(data) && !past.length && !tenders && !raided && !dug && !told && !judged && !flown && !laid && !crossed && !hunted) p.tell(TR('op.time.none').color('gray'))
+  const heard = typeof dstTimes == 'function' && dstTimes(s, p) // dune_distrans.js
+  if (!opsLive(data) && !past.length && !tenders && !raided && !dug && !told && !judged && !flown && !laid && !crossed && !hunted && !heard) p.tell(TR('op.time.none').color('gray'))
 }
 function opsOperator(s, p, what) {
   let data = opsLoad(s)
