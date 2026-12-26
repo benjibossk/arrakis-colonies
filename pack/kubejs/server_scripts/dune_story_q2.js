@@ -42,9 +42,9 @@ Object.assign(OPS, {
       ],
       faces: [
         opsStep('faces', 'trio', 'n4_halt', ['fighter', 'explorer'], 4, { troops: ['smuggler_trooper@facedancer'], rings: 2 }),
+        opsStep('scales', 'build', 'n4_halt', ['builder'], 3, { block: '_slab', count: 14 }),
         opsStep('hands', 'clear', 'n4_halt', ['fighter'], 3, { troops: E4_REBELS, guards: 7 }),
-        opsStep('drivers', 'calm', 'n4_halt', ['colony'], 3, { item: OPS_WATER, troops: ['smuggler_trooper'], guards: 6 }),
-        opsStep('scales', 'build', 'n4_halt', ['builder'], 3, { block: '_slab', count: 14 })
+        opsStep('drivers', 'calm', 'n4_halt', ['colony'], 3, { item: OPS_WATER, troops: ['smuggler_trooper'], guards: 6 })
       ]
     }
   },
@@ -131,13 +131,13 @@ Object.assign(OPS, {
       column: [
         opsStep('envoys', 'ambush', 'e6_flat', ['fighter', 'explorer'], 5, { troops: E5_MATRES, guards: 5, friends: 'atreides_trooper' }),
         opsStep('deserters', 'calm', 'e6_flat', ['colony'], 3, { item: OPS_WATER, troops: ['harkonnen_trooper@matretrooper'], guards: 6 }),
-        opsStep('lodge', 'build', 'e6_flat', ['builder'], 3, { block: '_wall', count: 14 }),
-        opsStep('table', 'give', 'e6_flat', ['colony'], 4, { items: [[OPS_BREAD, 24], [OPS_WATER, 16]] })
+        opsStep('table', 'give', 'e6_flat', ['colony'], 4, { items: [[OPS_BREAD, 24], [OPS_WATER, 16]] }),
+        opsStep('lodge', 'build', 'e6_flat', ['builder'], 3, { block: '_wall', count: 14 })
       ],
       elders: [
         opsStep('elders', 'trio', 'e6_flat', ['fighter', 'explorer'], 4, { troops: ['harkonnen_overseer@matre'], rings: 2 }),
-        opsStep('followers', 'clear', 'e6_flat', ['fighter'], 3, { troops: N2_MATRES, guards: 4 }),
         opsStep('sisters', 'escort', 'e6_citadel', ['explorer', 'fighter', 'colony'], 5, { from: 'e6_flat', people: 'atreides_trooper', radius: 20, wounded: 4, friends: 1, ambush: 2, troops: N2_MATRES }),
+        opsStep('followers', 'clear', 'e6_flat', ['fighter'], 3, { troops: N2_MATRES, guards: 4 }),
         opsStep('hall', 'build', 'e6_citadel', ['builder'], 3, { block: '_slab', count: 14 })
       ]
     }

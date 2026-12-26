@@ -130,14 +130,14 @@ Object.assign(OPS, {
     ways: {
       night: [
         opsStep('priests', 'ambush', 'm3_pass', ['fighter', 'explorer'], 5, { troops: ['fremen_rifleman@rakispriest', 'fremen_warrior'], guards: 6, friends: 'atreides_trooper' }),
+        opsStep('hide', 'build', 'e3_south', ['builder'], 3, { block: '_slab', count: 14 }),
         opsStep('faithful', 'escort', 'e3_south', ['explorer', 'fighter', 'colony'], 5, { from: 'm3_pass', people: 'atreides_trooper', radius: 20, wounded: 4, friends: 1, ambush: 3, troops: M3_TRIBE }),
-        opsStep('welcome', 'give', 'e3_south', ['colony'], 4, { items: [[OPS_BREAD, 16], [OPS_WATER, 16]] }),
-        opsStep('hide', 'build', 'e3_south', ['builder'], 3, { block: '_slab', count: 14 })
+        opsStep('welcome', 'give', 'e3_south', ['colony'], 4, { items: [[OPS_BREAD, 16], [OPS_WATER, 16]] })
       ],
       gate: [
         opsStep('wardens', 'trio', 'e3_south', ['fighter', 'explorer'], 4, { troops: ['fremen_warrior'], rings: 2 }),
-        opsStep('watch', 'clear', 'e3_south', ['fighter'], 3, { troops: M3_TRIBE, guards: 6 }),
         opsStep('shut_in', 'calm', 'e3_south', ['colony'], 3, { item: OPS_WATER, troops: ['atreides_trooper'], guards: 6 }),
+        opsStep('watch', 'clear', 'e3_south', ['fighter'], 3, { troops: M3_TRIBE, guards: 6 }),
         opsStep('door', 'build', 'e3_south', ['builder'], 3, { block: '_fence', count: 14 })
       ]
     }

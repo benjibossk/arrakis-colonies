@@ -17674,11 +17674,11 @@ hash = "6ed789e312ecad692b2d238523f2d5146b8c52ecbb318f0a866df31e8407acf6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_q1.js"
-hash = "f94b3a98bbfc82835db4aadf8d6e5d3e80586f2529d264f3513405854f198d08"
+hash = "0d73e098c79a44da21f0d39ac42762d4712d55ce370d3555a336c455e0add1a0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_q2.js"
-hash = "df636c41a42916fb141d140162c20ec739f98d1657f8f18a45022d6226e10203"
+hash = "d562c675075b5fb75d4c9791df685a306f0bf71fd6f7619748e066258d69fb66"
 
 [[files]]
 file = "kubejs/server_scripts/dune_styles.js"
