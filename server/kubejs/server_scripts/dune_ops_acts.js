@@ -3,7 +3,7 @@
 // What stands in the world: barrels (through opsPut, so written in run.marks and taken away with the mission), four people
 // (tag dop, like every soldier of a mission) and a lent buggy (tag dop_cart: it outlives a restart, not its step).
 
-const M3_NEAR = 40, M3_LIFT = 10
+const M3_NEAR = 40, M3_LIFT = 10, M3_BLAME = 64
 const M3_GOLD = 'gold', M3_RED = 'red'
 
 // ---------- marks ----------
@@ -14,8 +14,10 @@ function m3Put(s, run, st, x, z, spread, kind) {
   opsPut(s, run, st.dim, spot[0], spot[1], spot[2], 'minecraft:barrel', m3Barrel(kind))
   st.marks.push([spot[0], spot[1], spot[2], false])
 }
+// a barrel of a player may stand where a sign was: only what the mission has set is its own
+const m3Ours = (run, dim, m) => (run.marks || []).some(o => o[0] == dim && o[1] == m[0] && o[2] == m[1] && o[3] == m[2])
 function m3Take(s, run, dim, m) {
-  if (!m[3] && opsLoaded(s, { dim: dim, x: m[0], z: m[2] }) && opsBlockId(s, dim, m[0], m[1], m[2]) == 'minecraft:barrel') {
+  if (!m[3] && m3Ours(run, dim, m) && opsLoaded(s, { dim: dim, x: m[0], z: m[2] }) && opsBlockId(s, dim, m[0], m[1], m[2]) == 'minecraft:barrel') {
     opsCmd(s, dim, `setblock ${m[0]} ${m[1]} ${m[2]} minecraft:air`)
     opsUnmark(run, dim, m[0], m[1], m[2])
   }
@@ -26,15 +28,20 @@ function m3Keep(s, run, st, kind) {
   if (opsMem.clock % 5 != 0) return
   st.marks.forEach(m => {
     if (m[3] || !opsLoaded(s, { dim: st.dim, x: m[0], z: m[2] })) return
-    if (['minecraft:barrel', 'minecraft:air', 'minecraft:cave_air'].indexOf(opsBlockId(s, st.dim, m[0], m[1], m[2])) < 0) m[1]++
+    let id = opsBlockId(s, st.dim, m[0], m[1], m[2])
+    if (id == 'minecraft:barrel' ? !m3Ours(run, st.dim, m) : ['minecraft:air', 'minecraft:cave_air'].indexOf(id) < 0) {
+      opsUnmark(run, st.dim, m[0], m[1], m[2])
+      m[1]++
+    }
     opsPut(s, run, st.dim, m[0], m[1], m[2], 'minecraft:barrel', m3Barrel(kind))
   })
 }
-const m3MarkAt = (st, b) => {
+const m3MarkAt = (run, b) => {
+  const st = m3State(run)
   if (!st || !st.marks || String(b.level.dimension) != st.dim) return -1
   for (let i = 0; i < st.marks.length; i++) {
     let m = st.marks[i]
-    if (!m[3] && m[0] == b.x && m[1] == b.y && m[2] == b.z) return i
+    if (!m[3] && m[0] == b.x && m[1] == b.y && m[2] == b.z && m3Ours(run, st.dim, m)) return i
   }
   return -1
 }
@@ -67,11 +74,12 @@ function m3Sweep(s, data) {
     old.forEach(o => { if (o[1]) m3TakeBack(s, dim, o[0]); else o[0].discard() })
   })
 }
-// A false sign followed, an innocent accused: a patrol, once for each mistake
-function m3Patrol(s, run, step, players) {
+// A false sign followed, an innocent accused: a patrol, once for each mistake. It comes at those who are there, never at
+// somebody who stayed in the base; with nobody there, it waits
+function m3Patrol(s, run, step, players, where) {
   const st = m3State(run)
   if (!st.owed) return
-  const p = players.filter(q => String(q.level.dimension) == st.dim)[0]
+  const p = players.filter(q => opsFar(q, where) <= M3_BLAME).sort((a, b) => opsFar(a, where) - opsFar(b, where))[0]
   if (!step.ambush) st.owed = false
   if (!step.ambush || !p) return
   opsAmbush(s, run, step, { dim: st.dim, x: Math.floor(p.x), z: Math.floor(p.z) }, players)
@@ -101,7 +109,7 @@ function m3Trailing(s, run, step, at, players) {
     if (sides.every(o => opsLoaded(s, o))) sides.forEach(o => m3Put(s, run, st, o.x, o.z, 4, 'trail'))
   }
   m3Keep(s, run, st, 'trail')
-  m3Patrol(s, run, step, players)
+  m3Patrol(s, run, step, players, where)
   const left = st.marks.filter(m => !m[3])
   players.forEach(p => {
     if (String(p.level.dimension) != st.dim || !left.length) return
@@ -133,7 +141,7 @@ function m3Sign(s, data, p, i, block) {
 // ---------- judge ----------
 function m3Suspect(s, run, step, at, i) {
   const spot = opsSpot(s, at, 7), tags = ['dop', OPS_SESSION, opsRunTag(run), 'dop_suspect', 'dop_sus' + i]
-  opsCmd(s, at.dim, `summon dune_creatures:${step.troops[0]} ${spot[0]} ${spot[1]} ${spot[2]} {Tags:[${tags.map(t => '"' + t + '"').join(',')}],DuneSide:"ours",DuneOrder:"hold",DunePost:[I;${spot[0]},${spot[1]},${spot[2]}],` +
+  opsCmd(s, at.dim, `summon dune_creatures:${step.troops[0].split('@')[0]} ${spot[0]} ${spot[1]} ${spot[2]} {Tags:[${tags.map(t => '"' + t + '"').join(',')}],DuneSide:"ours",DuneOrder:"hold",DunePost:[I;${spot[0]},${spot[1]},${spot[2]}],` +
     `PersistenceRequired:1b,Invulnerable:1b,CustomNameVisible:1b,CustomName:'${TJ('m3.role.' + m3State(run).men[i].role, 'yellow')}'}`)
 }
 function m3Judging(s, run, step, at, players) {
@@ -154,7 +162,7 @@ function m3Judging(s, run, step, at, players) {
     if (gone.length) gone.slice(0, opsRoom(s, st.dim, gone.length)).forEach(i => m3Suspect(s, run, step, at, i))
   }
   // the other patrols of the mission do not come from here: the accuser is the one they look for
-  m3Patrol(s, run, step.troops[1] ? Object.assign({}, step, { troops: step.troops.slice(1) }) : step, players)
+  m3Patrol(s, run, step.troops[1] ? Object.assign({}, step, { troops: step.troops.slice(1) }) : step, players, at)
 }
 function m3Clue(s, data, p, i) {
   const st = m3State(data.run)
@@ -189,12 +197,16 @@ function m3Guarding(s, run, step, at, players, dt) {
   st.dim = at.dim
   const there = players.some(p => opsFar(p, at) <= opsReach(step))
   if (opsLoaded(s, at)) {
+    // a block on land that is out is taken as standing, and nobody goes for it
+    let read = spot => { let b = m3Xyz(spot); return opsLoaded(s, { dim: at.dim, x: b[0], z: b[2] }) }
     let up = run.work.filter(spot => {
+      if (!read(spot)) return true
       let b = m3Xyz(spot)
       return opsBlockId(s, at.dim, b[0], b[1], b[2]).slice(-step.block.length) == step.block
     })
     if (!m3Stands(run, dt, up.length)) { s.tell(TR('m3.guard.lost').color(M3_RED)); return false }
-    if (up.length) m3Tearing(s, run, st, at, up)
+    let near = up.filter(read)
+    if (near.length) m3Tearing(s, run, st, at, near)
   }
   const low = st.standing < need
   // the attack waits for the work; once begun, its clock stands still while too little is left
@@ -224,7 +236,9 @@ function m3Tearing(s, run, st, at, up) {
       return
     }
     if (!m3Tear(st, best)) return
-    // the block falls as an item: the players put it back
+    // the block falls as an item: the players put it back. Glass gives nothing when it is broken: it is given
+    let id = opsBlockId(s, at.dim, b[0], b[1], b[2])
+    if (/glass$/.test(id) && id != 'minecraft:tinted_glass') opsCmd(s, at.dim, `summon minecraft:item ${b[0] + 0.5} ${b[1] + 0.3} ${b[2] + 0.5} {Item:{id:"${id}",count:1}}`)
     opsCmd(s, at.dim, `setblock ${b[0]} ${b[1]} ${b[2]} minecraft:air destroy`)
     s.tell(TR('m3.guard.fell', String(st.standing - 1), String(m3Work(run))).color(M3_RED))
   })
@@ -340,7 +354,7 @@ BlockEvents.rightClicked(e => {
   if (!p || !e.server || String(e.hand) != 'MAIN_HAND' || String(e.block.id) != 'minecraft:barrel') return
   const s = e.server, data = opsLoad(s)
   if (!opsLive(data)) return
-  const i = m3MarkAt(m3State(data.run), e.block)
+  const i = m3MarkAt(data.run, e.block)
   if (i < 0) return
   if (opsNow(data.run).kind == 'trail') m3Sign(s, data, p, i, e.block)
   else m3Clue(s, data, p, i)
@@ -349,7 +363,7 @@ BlockEvents.rightClicked(e => {
 BlockEvents.broken(e => {
   if (!e.server || String(e.block.id) != 'minecraft:barrel') return
   const data = opsLoad(e.server)
-  if (opsLive(data) && m3MarkAt(m3State(data.run), e.block) >= 0) e.cancel()
+  if (opsLive(data) && m3MarkAt(data.run, e.block) >= 0) e.cancel()
 })
 BlockEvents.placed(e => {
   const p = e.player

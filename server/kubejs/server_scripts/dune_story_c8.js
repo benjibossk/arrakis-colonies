@@ -3,7 +3,7 @@
 // whether the orders join, the last one where the worms live. What the group builds in its desert (dune_dry_engine.js), what
 // it chose in the eras before and the battle of Junction (dune_junction.js) change the steps: `turns`, read with dryFlags.
 // Stand-ins, said in the texts: Wallach IX for Chapterhouse, Kaitain for Junction, Caladan for the cold seas of Buzzell.
-// The characters are those of era 5: overseers for the Honored Matres, guards of the Atreides for the Sisters and their men.
+// The characters are those of era 5, in the same dress; the guards of the Atreides stand for the Sisters.
 
 Object.assign(OPS_PLACES, {
   // Chapterhouse: Central is the school; the orchards around it; the edge of the new sand
@@ -18,7 +18,7 @@ Object.assign(OPS_PLACES, {
   e6_flat: { planet: 'kaitain', from: 'e6_citadel', near: 140, far: 220 }
 })
 
-const E6_SISTERS = ['atreides_trooper'], E6_HUNTERS = ['harkonnen_overseer', 'harkonnen_rifleman']
+const E6_SISTERS = ['atreides_trooper'], E6_HUNTERS = ['harkonnen_overseer@matre', 'harkonnen_rifleman@matretrooper']
 
 Object.assign(OPS, {
   // The orchards of Chapterhouse are dying, by order. Hasten the desert, or save what can be planted elsewhere
@@ -141,7 +141,7 @@ Object.assign(OPS, {
       parley: [
         opsStep('gift', 'give', 'e6_citadel', ['colony'], 2, { items: [[OPS_SOLARI, 40], [OPS_WATER, 12]] }),
         opsStep('halls', 'search', 'e6_citadel', ['explorer'], 4, { caches: 7, need: 3, spread: 32 }),
-        opsStep('servants', 'calm', 'e6_citadel', ['colony'], 2, { item: OPS_BREAD, troops: ['harkonnen_trooper'], guards: 6 }),
+        opsStep('servants', 'calm', 'e6_citadel', ['colony'], 2, { item: OPS_BREAD, troops: ['harkonnen_trooper@matretrooper'], guards: 6 }),
         opsStep('signal', 'use', 'e6_citadel', ['builder', 'explorer'], 3, { caches: 4, item: OPS_WIRE, label: true, sneak: true, spread: 26 }),
         opsStep('poison', 'clear', 'e6_citadel', ['fighter'], 3, { troops: E5_MATRES, guards: 9 }),
         opsStep('retreat', 'escort', 'e6_flat', ['explorer', 'fighter'], 5, { from: 'e6_citadel', people: 'atreides_trooper', radius: 18, wounded: 4, friends: 2, ambush: 4, troops: E5_MATRES })
@@ -158,7 +158,7 @@ Object.assign(OPS, {
         { when: 'junction', before: 'retreat', step: opsStep('open_road', 'go', 'e6_flat', ['explorer'], 2, {}) },
         { when: 'e6_gammu.quiet', at: 'signal', step: opsStep('spare_line', 'use', 'e6_citadel', ['builder', 'explorer'], 2, { caches: 2, item: OPS_WIRE, label: true, sneak: true, spread: 20 }) },
         { when: 'e6_cage.free', at: 'halls', step: opsStep('scent', 'go', 'e6_citadel', ['explorer'], 2, {}) },
-        { when: 'e6_cage.leave', at: 'servants', step: opsStep('keepers', 'calm', 'e6_citadel', ['colony'], 3, { item: OPS_BREAD, troops: ['harkonnen_overseer'], guards: 6 }) }
+        { when: 'e6_cage.leave', at: 'servants', step: opsStep('keepers', 'calm', 'e6_citadel', ['colony'], 3, { item: OPS_BREAD, troops: ['harkonnen_trooper@matretrooper'], guards: 6 }) }
       ]
     }
   },
@@ -172,7 +172,7 @@ Object.assign(OPS, {
       join: [
         opsStep('robes', 'give', 'school', ['colony'], 2, { items: [[OPS_WOOL, 16], [OPS_BREAD, 16]] }),
         opsStep('hall', 'build', 'school', ['builder'], 3, { block: '_banner', count: 4 }),
-        opsStep('quarrel', 'calm', 'school', ['colony'], 3, { item: OPS_WATER, troops: ['atreides_trooper', 'harkonnen_overseer'], guards: 7 }),
+        opsStep('quarrel', 'calm', 'school', ['colony'], 3, { item: OPS_WATER, troops: ['atreides_trooper', 'harkonnen_overseer@matre'], guards: 7 }),
         opsStep('knives', 'search', 'school', ['explorer'], 3, { caches: 6, need: 3, spread: 28 }),
         opsStep('rebels', 'clear', 'e6_hill', ['fighter'], 3, { troops: E5_MATRES, guards: 9 }),
         opsStep('mother', 'escort', 'school', ['explorer', 'fighter'], 4, { from: 'e6_hill', people: 'atreides_trooper', radius: 18, wounded: 3, friends: 2, ambush: 4, troops: E5_MATRES })
@@ -187,7 +187,7 @@ Object.assign(OPS, {
     },
     turns: {
       join: [
-        { when: 'past.matres', at: 'quarrel', step: opsStep('old_word', 'calm', 'school', ['colony'], 2, { item: OPS_WATER, troops: ['harkonnen_overseer'], guards: 4 }) },
+        { when: 'past.matres', at: 'quarrel', step: opsStep('old_word', 'calm', 'school', ['colony'], 2, { item: OPS_WATER, troops: ['harkonnen_overseer@matre'], guards: 4 }) },
         { when: 'e6_junction.parley', at: 'knives', step: opsStep('heard', 'go', 'school', ['explorer'], 1, {}) },
         { when: 'e6_junction.assault', before: 'mother', step: opsStep('widows', 'give', 'school', ['colony'], 2, { items: [[OPS_BREAD, 16]] }) }
       ],
@@ -333,7 +333,7 @@ Object.assign(OPS, {
       leave: [
         opsStep('notes', 'search', 'e6_citadel', ['explorer'], 4, { caches: 7, need: 3, spread: 30 }),
         opsStep('lamps', 'build', 'e6_flat', ['builder'], 2, { block: 'lantern', count: 8 }),
-        opsStep('servants', 'calm', 'e6_citadel', ['colony'], 2, { item: OPS_BREAD, troops: ['harkonnen_trooper'], guards: 6 }),
+        opsStep('servants', 'calm', 'e6_citadel', ['colony'], 2, { item: OPS_BREAD, troops: ['harkonnen_trooper@matretrooper'], guards: 6 }),
         opsStep('patrol', 'clear', 'e6_flat', ['fighter'], 3, { troops: E6_HUNTERS, guards: 8 }),
         opsStep('dawn', 'hold', 'e6_flat', ['fighter'], 4, { sec: 180, waves: 2, guards: 4, troops: E6_HUNTERS })
       ]

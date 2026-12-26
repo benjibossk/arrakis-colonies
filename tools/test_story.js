@@ -43,13 +43,14 @@ function boot(w) {
   const hook = name => (a, b) => { (on[name] = on[name] || []).push(b ? { type: a, fn: b } : { fn: a }) }
   const level = dim => ({
     dimension: dim, isLoaded: pos => !w.unloaded && !(w.edge !== undefined && pos && pos.x > w.edge), getHeight: () => 65,
-    getBlock: (x, y, z) => ({ x, y, z, id: w.blocks[w.key(dim, x, y, z)] || (y < 65 ? (w.water ? 'minecraft:water' : 'dune:sand') : 'minecraft:air'), level: { dimension: dim },
+    getBlock: (x, y, z) => ({ x, y, z, forced: w.edge !== undefined && x > w.edge ? w.forced = (w.forced || 0) + 1 : 0, id: w.blocks[w.key(dim, x, y, z)] || (y < 65 ? (w.water ? 'minecraft:water' : 'dune:sand') : 'minecraft:air'), level: { dimension: dim },
       blockState: { canBeReplaced: () => y >= 65 && (w.blocks[w.key(dim, x, y, z)] || 'minecraft:air') == 'minecraft:air' } }),
     getEntities: () => w.mobs.filter(m => m.dim == dim), getUncachedNoiseBiome: (x, y, z) => ({ getRegisteredName: () => w.biome ? w.biome(x * 4, z * 4) : 'dune:rock' }),
     findNearestMapStructure: (tag, at) => { w.asked[tag] = dim; const apart = 700 + 600 * Object.keys(w.asked).indexOf(tag); return w.find ? { getX: () => at.x + apart, getZ: () => at.z + 700 } : null }
   })
   const run = cmd => {
     w.cmds++
+    if (/summon minecraft:item /.test(cmd)) w.items = (w.items || 0) + 1
     let m = cmd.match(/^execute in (\S+) run (.*)$/), dim = m ? m[1] : '', c = m ? m[2] : cmd
     if (w.unloaded) return
     if (m = c.match(/^setblock (\S+) (\S+) (\S+) ([a-z_:]+)/)) {
@@ -398,6 +399,21 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     clean(g, name + ' block on a mark')
   }
   if (step.kind == 'trail' || step.kind == 'judge') {
+    // a player's own barrel on the spot of a mark blown up: never taken, opened as his, and the mark is above
+    {
+      const [g, p] = upTo()
+      goTo(p, g.run().places[step.from || step.place])
+      g.second(2)
+      if (step.kind == 'trail') { const to = g.run().m3.points[0]; p.x = to[0]; p.z = to[1]; g.second() }
+      const c = g.run().m3.marks[0].slice(), key = g.w.key(p.dim, c[0], c[1], c[2])
+      g.w.blocks[key] = 'minecraft:stone'
+      g.second(6)
+      g.w.blocks[key] = 'minecraft:barrel'
+      play(g, p, g.run())
+      if (g.run()) { g.X.opsOperator(g.s, p, 'fail'); g.flush() }
+      g.second(61)
+      assert.strictEqual(g.w.blocks[key], 'minecraft:barrel', name + ': the barrel of a player was taken')
+    }
     // on water, then with a block set on a mark: it climbs, nobody can break it, and the step can still be finished
     let [g, p] = upTo()
     g.w.water = true
@@ -421,8 +437,10 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     clean(g, name + ' block on a mark')
   }
   if (step.kind == 'trail') {
-    // a plain click only reads; the false sign goes, and somebody comes
+    // a plain click only reads; the false sign goes, and somebody comes: at the one who is there, not at the first of the list
     const [g, p] = upTo()
+    g.w.players.reverse()
+    g.w.players[0].dim = g.run().places[step.place].dim
     goTo(p, g.run().places[step.from])
     g.second(2)
     const to = g.run().m3.points[0]
@@ -437,6 +455,7 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     g.second(8)
     assert(g.run().m3.marks[bad][3] && g.run().m3.at == 0 && g.run().m3.marks.filter(q => !q[3]).length == 1, name + ': the false sign')
     assert(!step.ambush || g.w.mobs.some(q => q.tags.indexOf('dop_foe') >= 0), name + ': a false trail costs nothing')
+    if (step.ambush) assert(g.w.mobs.filter(q => q.tags.indexOf('dop_ambush') >= 0).every(q => Math.abs(q.x - p.x) < 200), name + ': the patrol comes at somebody who is far away')
     play(g, p, g.run())
     assert(!g.run() || g.run().step == n + 1, name + ': not finished after a false trail')
   }
@@ -448,6 +467,7 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     for (let i = 0; i < 300 && Object.keys(g.w.blocks).filter(k => /\|70\|/.test(k)).length >= X.m3Work(g.run()); i++) g.second()
     const up = () => g.run().work.filter(k => g.w.blocks[p.dim + '|' + k.replace(/,/g, '|')])
     assert(up().length < all, name + ': nobody touches the work')
+    if (step.block == 'glass') assert.strictEqual(g.w.items, all - up().length, name + ': glass pulled down is lost')
     const held = g.run().held
     g.second(5)
     assert(g.run().held <= held + 1, name + ': time counts while too little stands')
@@ -456,6 +476,15 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     for (let i = 0; i < step.count; i++) g.place(p, BLOCK[step.block], at.x + i, 70, at.z - 3)
     play(g, p, g.run())
     assert(!g.run() || g.run().step == n + 1, name + ': not finished after building again')
+  }
+  if (step.kind == 'guard') {
+    // the far half of the work is on land that is out: it is not read, and counts as standing
+    const [g, p] = upTo(), at = g.run().places[step.place]
+    goTo(p, at)
+    g.w.edge = at.x
+    g.second(5)
+    assert(!g.w.forced, name + ': land that is out is read')
+    assert.strictEqual(g.run().m3.standing, g.run().work.length)
   }
   if (step.kind == 'drive') {
     const [g, p] = upTo()
@@ -533,6 +562,8 @@ Object.keys(X.OPS_PLACES).forEach(k => {
 const used = {}
 ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach(step => {
   const name = `${id}/${way}/${step.id}`
+  // since the troops of the late eras have their own dress, nobody plays an Honored Matre or her men in the uniform of Giedi Prime
+  if (X.OPS[id].era > 5) (step.troops || []).concat(step.people || []).forEach(t => assert(!/^harkonnen_[a-z]+$/.test(t), name + ': ' + t))
   if (step.people) assert(java.indexOf('"' + step.people.split('@')[0] + '"') >= 0, name + ': ' + step.people)
   ;(step.troops || []).forEach(t => assert(java.indexOf('"' + t.split('@')[0] + '"') >= 0 || beasts.indexOf('"' + t + '"') >= 0 && ['clear', 'escort'].indexOf(step.kind) >= 0, name + ': ' + t))
   if (step.kind == 'build') assert(BLOCK[step.block], name + ': ' + step.block)

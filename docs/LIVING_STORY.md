@@ -658,7 +658,7 @@ The main story alone is 1.0 to 2.4 h; the rest is chosen. Without the battle, 4.
 
 **Left for later:** the lift of a worm by a ship (`dune_lift.js` is tied to the cargo of a harvester, so a player carries it), Buzzell and Junction as places of their own, a money of stones, prices and patrols of two states after the split.
 
-**Would deserve a real model:** the Honored Matres and their men (today the Harkonnen overseers), the Futar (today told, never shown), Scytale; Odrade, Murbella, Sheeana, Bellonda, Dortujla, Streggi, Dama, Logno, Rebecca, Duncan, and Teg as a child. And places: the no-ship, the citadel of Junction, the rocks of Buzzell.
+**Would deserve a real model:** the Honored Matres and their men (today soldiers in their dress), the Futar (today told, never shown), Scytale; Odrade, Murbella, Sheeana, Bellonda, Dortujla, Streggi, Dama, Logno, Rebecca, Duncan, and Teg as a child. And places: the no-ship, the citadel of Junction, the rocks of Buzzell.
 
 ### 6.9 Third lot of missions: 18 more, four new acts
 
