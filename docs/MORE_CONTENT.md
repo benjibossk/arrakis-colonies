@@ -1079,3 +1079,33 @@ causeway, the shed, the lift and the lights), the explorer three (causeway, towe
 | Commissions | 2.5 / 5.0 | 0.5 / 0.9 | 0.2 / 0.5 | 1.8 / 3.7 |
 
 This is half of the hope of the recount (10 h for the builder). `/dune_mission times` gives the real time of each step: measure two cards before trusting this.
+
+## Quarters (built)
+
+`/dune_quarters`, or the button on the page of the council. Plans, rules and readings in `dune_quarters_engine.js`, game side in
+`dune_quarters.js`, test in `tools/test_quarters.js`. This is track 3 of the recount of the hours.
+
+The council asks for a plan of the town. The player has the town read, moves streets, buildings or people, has it read again
+and compares the two layouts on eleven figures. Each rule that fails names the building or the person, how far and which way.
+
+| Plan | Who asks | What is judged |
+| --- | --- | --- |
+| Short ways | mentat | steps really walked from home to work; half of them on a street |
+| Water at every door | planetologist | still water under a roof, reached on foot from each home; few basins |
+| The watch | captain | manned posts in one chain of sight; homes seen from a post |
+| Smoke downwind | Suk doctor | loud trades away from homes, schools and care, close to each other, not too far for their workers |
+| Each at their place | steward | one rank in each residence, the same rank next door, one rank around the town hall |
+
+Choices made:
+
+- Every figure comes from something the game can read: huts, corners and people of MineColonies, blocks of the ground. Patrols and happiness were left out, because they could not be proved. The guards are judged by the sight between the tops of their posts.
+- One player must bring 70 % of the town under each rule, two 75 %, three or more 80 %. The steps allowed go from 48 to 90 with the number of citizens. Three workers in two homes are enough for a plan.
+- The town is read only when a manager asks, a few milliseconds a tick, and no chunk is ever loaded. A building out of sight is said so and never judged. Under 80 % of the town read, nothing is accepted.
+- No block is placed, moved or broken. People are moved by the player, in the screens of MineColonies.
+- Sending people away does not help: the count of the first reading must still be there. A plan already accepted must hold while another is judged.
+- A plan is paid once for a colony, a team and a player, 5 solari a counted minute, shared between the managers online. A town that already meets the plan gets a quarter of it, and no gauge moves.
+
+Known limits: a player who spoils a good town before the first reading is paid in full, once. Water and streets inside a blueprint are not counted.
+
+Hours, calculated with the rates of `HOURS.md`: 53 / 225 min for the five plans, so **0.9 / 3.8 h** for the colony and a quarter of it for the others.
+Water is the shortest plan (23 min at most). Nobody has timed a plan: `/dune_mission times` gives the real time.

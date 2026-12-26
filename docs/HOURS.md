@@ -1,6 +1,7 @@
 # Hours of play: a recount from the code
 
 State counted: branch `feat/era6`, commit `5cfd7e6f`, 26 December 2026. It replaces the count of 25 December (branch `feat/more-all`, commit `fa1dd9f1`).
+Added since: track 3 of section 7, the quarters. Nothing else built after that commit is in these figures, the commissions included.
 Target of the owner: at least 200 active hours for each kind of player, no upper limit. Never by waiting, distance, health points or the same act again.
 
 ## 1. The answer first
@@ -8,14 +9,14 @@ Target of the owner: at least 200 active hours for each kind of player, no upper
 | Active hours, first game | Builder | Explorer, trader | Fighter | Colony |
 | --- | --- | --- | --- | --- |
 | Before, one player alone, low / probable | 24 / 72 | 21 / 63 | 20 / 66 | 25 / 83 |
-| **Now, one player alone, low / probable** | **40 / 114** | **32 / 89** | **31 / 92** | **35 / 107** |
-| Now, each player of a group of four (guess) | 32 / 90 | 27 / 76 | 28 / 81 | 29 / 87 |
-| Missing to 200, alone, probable | 86 | 111 | 108 | 93 |
-| Now, plus the unbuilt additions and the eight tracks of section 7, probable | 156 | 118 | 118 | 134 |
+| **Now, one player alone, low / probable** | **40 / 115** | **32 / 90** | **31 / 93** | **36 / 111** |
+| Now, each player of a group of four (guess) | 32 / 91 | 27 / 77 | 28 / 82 | 30 / 91 |
+| Missing to 200, alone, probable | 85 | 110 | 107 | 89 |
+| Now, plus the unbuilt additions and the eight tracks of section 7, probable | 155 | 118 | 118 | 133 |
 
 - No profile is at 200 hours. In the probable reading each is at about half of it; in the low reading, at a sixth to a fifth.
 - The new work brought 24 to 42 probable hours a profile. Half of it for three profiles is the story: 35 more missions in one game.
-- The eight new tracks do not reach 200 for anyone.
+- The eight tracks do not reach 200 for anyone.
 - These numbers rest on one single timed step and on guessed rates. Low is a player who knows the way and has the goods. Probable is a first game without a guide. Read them as an order of size, not as a promise.
 
 ## 2. How it was counted
@@ -106,12 +107,13 @@ Hours, low / probable. The lines are added before rounding.
 | Digs | H | C+G | 0.1 / 0.4 | 0.5 / 2.0 | 0.1 / 0.4 | 0.1 / 0.4 |
 | Raids, eight aims and places | H | C | 0.2 / 0.4 | 0.2 / 0.4 | 0.8 / 1.7 | 0.2 / 0.4 |
 | Council of the town, 30 matters | V | C | 0.3 / 0.8 | 0.3 / 0.8 | 0.3 / 0.8 | 1.4 / 3.4 |
+| Quarters, five plans of the town | V | C+G | 0.2 / 0.9 | 0.2 / 0.9 | 0.2 / 0.9 | 0.9 / 3.8 |
 | Era 5: works of the exodus | V | C+G | 1.3 / 4.0 | 0.3 / 0.8 | 0.2 / 0.6 | 0.4 / 1.1 |
 | Era 6: works of the new desert | V | C+G | 0.9 / 2.6 | 0.3 / 0.8 | 0.3 / 0.7 | 0.5 / 0.9 |
 | Era 6: four worms, their questions | V | C+G | 0.4 / 1.0 | 0.4 / 1.0 | 0.4 / 1.0 | 0.4 / 1.0 |
 | Battle of Junction, with supplies | V | C | 0.7 / 2.0 | 0.7 / 2.0 | 0.7 / 2.0 | 0.7 / 2.0 |
-| **Total, built today** |  |  | **40 / 114** | **32 / 89** | **31 / 92** | **35 / 107** |
-| of which varied / half / identical (probable) |  |  | 99 / 13 / 2 | 67 / 20 / 2 | 68 / 23 / 1 | 68 / 37 / 1 |
+| **Total, built today** |  |  | **40 / 115** | **32 / 90** | **31 / 93** | **36 / 111** |
+| of which varied / half / identical (probable) |  |  | 100 / 13 / 2 | 68 / 20 / 2 | 69 / 23 / 1 | 72 / 37 / 1 |
 
 Notes on the lines
 
@@ -120,6 +122,10 @@ Notes on the lines
 - **Six aims.** Five new aims, 8 to 17 min a battle, three games of each in the low reading and five in the probable one for the fighter.
 - **Contracts.** 28 jobs, each done once, 3 / 8 min a trip. Only nine are the first under their rule; the others are half new.
 - **Council.** The cards announce 5.9 h for the 30 matters. At the rates of this page they are worth 1.4 / 3.4 h, 3 / 7 min each. The page of that lot says 1.7 / 6.4 h.
+- **Quarters.** Low / probable minutes: short ways 10 / 51, water 9 / 23, guards 18 / 54, smoke 9 / 48, ranks 8 / 50; in all 53 / 225 min. For each plan:
+  - read and choose 5 / 10 min; 3 / 5 readings, each with four faults 40 blocks apart to go and see; 10 / 25 s to give a person another home or job (all G);
+  - 0 to 300 blocks of street or roof; at most one building raised in the place of another (two towers for the guards), 584 to 1,000 blocks for a level 1, read from the blueprints.
+  - The other profiles count a quarter, as for the council. A town that already meets a plan is worth a few minutes. The time the builder takes is waiting, not counted. Nobody has timed a plan yet.
 - **Digs and raids.** They replace the lines "dig" and "raid" of the count before.
 - **Quests.** House chapters differ: Harkonnen 2.0 / 5.0, Corrino 1.6 / 4.0, Smugglers 1.5 / 3.9, Fremen 1.2 / 3.2, Atreides and Bene Gesserit 1.2 / 3.0.
 - **Battles.** One player needs water 120, bread 240, powder 120, sheet 32 and fuel 8.
@@ -128,7 +134,7 @@ Notes on the lines
 
 **A group of four.** What is done together stays whole: missions, fronts, battles, councils, raids. What can be split is multiplied by 0.65: common quests, own base, lines, vehicles, plans, colony, trade, contracts, works. Nobody measured 0.65. A group that shares more goes under this line.
 
-**One player who does everything.** Taking the best profile of each line gives 53 / 164 h. It is a ceiling, and still under 200.
+**One player who does everything.** Taking the best profile of each line gives 54 / 168 h. It is a ceiling, and still under 200.
 
 ## 4. Waiting, kept apart
 
@@ -155,6 +161,7 @@ The seven tracks of the count before are built, at least in part. Probable hours
 | Contracts | +11 explorer | +3.5 | 32 % |
 | Affairs of the town, 30 matters | +11 colony | +2.2 | 20 % |
 | Raids and digs from cards | +10 explorer | +0.8 | 8 % |
+| Quarters, five plans (calculated, never timed) | +5 colony | +3.8 | 76 % |
 | Missions, 35 more in one campaign | +13 all | +12.5 | 96 % |
 
 Lessons
@@ -183,21 +190,21 @@ Still open, in the game code: the minutes announced by the mission files `c1`, `
 
 ## 7. Eight new tracks, best yield first
 
-All days and gains are guesses. Each gain is a number of games times the length of one, written under the track. Section 5 says that such hopes came out at 3 to 46 %, missions apart: **half of these gains would already be a good result.** None of the acts below exists in the pack. A search of the scripts, `MORE_CONTENT.md` and `LIVING_STORY.md` found the nearest idea each time, and it is named.
+All days and gains are guesses. Each gain is a number of games times the length of one, written under the track. Section 5 says that such hopes came out at 3 to 46 %, missions apart: **half of these gains would already be a good result.** Track 3 is built since, and its line gives the hours found. When this page was written none of the acts below existed in the pack. A search of the scripts, `MORE_CONTENT.md` and `LIVING_STORY.md` found the nearest idea each time, and it is named.
 
 | Track | Days | Builder | Explorer | Fighter | Colony | Best profile, h a day | All four, h a day |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1. Commissions: buildings judged by what they do | 8 | +10 | +1.5 | +0.5 | +6 | 1.3 | 2.3 |
 | 2. Trials of flying machines | 7 | +8 | +2 | +0.5 | +0.5 | 1.1 | 1.6 |
-| 3. Quarters: the plan of the town | 6 | +1.5 | +0.5 | +0.5 | +5 | 0.8 | 1.3 |
+| 3. Quarters: the plan of the town (**built**) | 6 | +0.9 | +0.9 | +0.9 | +3.8 | 0.6 | 1.1 |
 | 4. Forts drawn by players | 10 | +7 | +1 | +6 | +2 | 0.7 | 1.6 |
 | 5. Messages of the bats | 6 | +1 | +4 | +1 | +1 | 0.7 | 1.2 |
 | 6. Crossings with one pack | 8 | +1 | +4.5 | +3 | +1 | 0.6 | 1.2 |
 | 7. Reading the deep sand | 5 | +1 | +2.5 | +0.5 | +0.5 | 0.5 | 0.9 |
 | 8. Beasts of Salusa: track and trap | 8 | +0.5 | +2 | +4 | +0.5 | 0.5 | 0.9 |
-| **All eight** | 58 | **+30** | **+18** | **+16** | **+17** |  |  |
+| **All eight** | 58 | **+29** | **+18** | **+16** | **+15** |  |  |
 | Unbuilt additions of `MORE_CONTENT.md`, at 28 % of their forecast | ? | +12 | +11 | +10 | +10 |  |  |
-| **Probable after all** |  | **156** | **118** | **118** | **134** |  |  |
+| **Probable after all** |  | **155** | **118** | **118** | **133** |  |  |
 | Same, with half of the eight tracks |  | 141 | 109 | 110 | 126 |  |  |
 
 For comparison, one more mission written by hand is worth about 0.9 h a day of work to each of the four profiles, so 3.6 for all four. No track beats that sum. Missions are also the only kind that kept its promise.
@@ -214,7 +221,7 @@ Lore pages: "Carryall", "Ornithopter", "Spice mining".
 Files: new `dune_trials_engine.js`, `dune_trials.js`; `dune_schematics.js` for the parts.
 Risk: the highest technical one. This count did not check if a script can read the mass and the height of such a craft, nor its cost on the server. Half a day of trial first; stop if it fails.
 
-**3. Quarters.** The council asks for a plan of the town: short ways from home to work, guards who see each other, water near each home, a quarter for each rank. The player moves streets and buildings and compares two plans. 5 plans at 1 h.
+**3. Quarters (built).** The council asks for a plan of the town: short ways from home to work, guards who see each other, water near each home, a quarter for each rank. The player moves streets and buildings and compares two plans. Hoped: 5 plans at 1 h. Found: 53 / 225 min in all (section 3). What was built: "Quarters" in `MORE_CONTENT.md`.
 New act: town planning. Nearest: council matters, which ask for one building at a time.
 Lore pages: "Arrakeen", "Carthag", "Faufreluches".
 Files: new `dune_quarters_engine.js`, `dune_quarters.js`; `dune_council_engine.js`, `dune_first_colony.js`.
@@ -252,8 +259,8 @@ Risk: eight models are the real cost. Start with two beasts that exist.
 
 **Is 200 credible?** Not for a first game of one profile, for anyone.
 
-- Builder: the closest, about 44 h short after everything. Half of its new hours depend on lines and buildings nobody forces a player to make.
-- Colony: about 66 h short. Its total rests on how much a player likes to build.
+- Builder: the closest, about 45 h short after everything. Half of its new hours depend on lines and buildings nobody forces a player to make.
+- Colony: about 67 h short. Its total rests on how much a player likes to build.
 - Fighter: about 82 h short. A battle lasts 8 to 45 min; more of them would soon repeat.
 - Explorer: about 82 h short. Each place is found once, in a few minutes.
 
@@ -263,7 +270,7 @@ Three honest choices for the owner
 
 1. Announce about 90 to 115 h for a first game alone today, once section 9 confirms it.
 2. Count 200 h over several games: another House, the other branches, the other works. Section 8 says how little of that is new today.
-3. Count 200 h over everything one player does in all four profiles. The ceiling is 53 / 164 h today.
+3. Count 200 h over everything one player does in all four profiles. The ceiling is 54 / 168 h today.
 
 ## 8. Playing again (apart, never in a total above)
 
