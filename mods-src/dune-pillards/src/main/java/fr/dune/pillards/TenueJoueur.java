@@ -45,7 +45,7 @@ final class TenueJoueur<T extends LivingEntity, M extends HumanoidModel<T>> exte
     private static final Pattern PIECE = Pattern.compile(
         "(?:dune:(?!stillsuit)|dunemm:(?=stillsuit))"
             + "(atreides|harkonnen|corrino|fremen_war|fremen|smugglers|bene_gesserit|stillsuit"
-            + "|fishspeaker|fishcommander|facedancer|tleilaxu|matre|matretrooper|rakispriest|tegveteran)_(helmet|chestplate|leggings|boots)");
+            + "|fishspeaker|fishcommander|facedancer|tleilaxu|matre|matretrooper|rakispriest|tegveteran|nursery|signaller|skywatcher|weigher)_(helmet|chestplate|leggings|boots)");
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.HEAD};
 
     /** One armour piece, baked once per resource load for each arm width. */

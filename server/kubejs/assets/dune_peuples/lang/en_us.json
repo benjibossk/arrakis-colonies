@@ -86,5 +86,21 @@
   "item.dune.tegveteran_helmet": "Teg Veteran Cap",
   "item.dune.tegveteran_chestplate": "Teg Veteran Chestplate",
   "item.dune.tegveteran_leggings": "Teg Veteran Leggings",
-  "item.dune.tegveteran_boots": "Teg Veteran Boots"
+  "item.dune.tegveteran_boots": "Teg Veteran Boots",
+  "item.dune.nursery_helmet": "Seedling Keeper Hat",
+  "item.dune.nursery_chestplate": "Seedling Keeper Coat",
+  "item.dune.nursery_leggings": "Seedling Keeper Leggings",
+  "item.dune.nursery_boots": "Seedling Keeper Boots",
+  "item.dune.signaller_helmet": "Flag Signaller Hat",
+  "item.dune.signaller_chestplate": "Flag Signaller Coat",
+  "item.dune.signaller_leggings": "Flag Signaller Leggings",
+  "item.dune.signaller_boots": "Flag Signaller Boots",
+  "item.dune.skywatcher_helmet": "Sky Watcher Hat",
+  "item.dune.skywatcher_chestplate": "Sky Watcher Coat",
+  "item.dune.skywatcher_leggings": "Sky Watcher Leggings",
+  "item.dune.skywatcher_boots": "Sky Watcher Boots",
+  "item.dune.weigher_helmet": "Load Weigher Hat",
+  "item.dune.weigher_chestplate": "Load Weigher Coat",
+  "item.dune.weigher_leggings": "Load Weigher Leggings",
+  "item.dune.weigher_boots": "Load Weigher Boots"
 }

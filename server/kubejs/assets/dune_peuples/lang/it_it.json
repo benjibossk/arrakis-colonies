@@ -86,5 +86,21 @@
   "item.dune.tegveteran_helmet": "Berretto da veterano di Teg",
   "item.dune.tegveteran_chestplate": "Corazza da veterano di Teg",
   "item.dune.tegveteran_leggings": "Gambali da veterano di Teg",
-  "item.dune.tegveteran_boots": "Stivali da veterano di Teg"
+  "item.dune.tegveteran_boots": "Stivali da veterano di Teg",
+  "item.dune.nursery_helmet": "Cappello da custode dei germogli",
+  "item.dune.nursery_chestplate": "Cappotto da custode dei germogli",
+  "item.dune.nursery_leggings": "Gambali da custode dei germogli",
+  "item.dune.nursery_boots": "Stivali da custode dei germogli",
+  "item.dune.signaller_helmet": "Cappello da segnalatore con bandiere",
+  "item.dune.signaller_chestplate": "Cappotto da segnalatore con bandiere",
+  "item.dune.signaller_leggings": "Gambali da segnalatore con bandiere",
+  "item.dune.signaller_boots": "Stivali da segnalatore con bandiere",
+  "item.dune.skywatcher_helmet": "Cappello da osservatrice del cielo",
+  "item.dune.skywatcher_chestplate": "Cappotto da osservatrice del cielo",
+  "item.dune.skywatcher_leggings": "Gambali da osservatrice del cielo",
+  "item.dune.skywatcher_boots": "Stivali da osservatrice del cielo",
+  "item.dune.weigher_helmet": "Cappello da pesatore di carichi",
+  "item.dune.weigher_chestplate": "Cappotto da pesatore di carichi",
+  "item.dune.weigher_leggings": "Gambali da pesatore di carichi",
+  "item.dune.weigher_boots": "Stivali da pesatore di carichi"
 }

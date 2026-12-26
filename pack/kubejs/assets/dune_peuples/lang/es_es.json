@@ -86,5 +86,21 @@
   "item.dune.tegveteran_helmet": "Gorra de veterano de Teg",
   "item.dune.tegveteran_chestplate": "Peto de veterano de Teg",
   "item.dune.tegveteran_leggings": "Grebas de veterano de Teg",
-  "item.dune.tegveteran_boots": "Botas de veterano de Teg"
+  "item.dune.tegveteran_boots": "Botas de veterano de Teg",
+  "item.dune.nursery_helmet": "Sombrero de guardiana de brotes",
+  "item.dune.nursery_chestplate": "Abrigo de guardiana de brotes",
+  "item.dune.nursery_leggings": "Grebas de guardiana de brotes",
+  "item.dune.nursery_boots": "Botas de guardiana de brotes",
+  "item.dune.signaller_helmet": "Sombrero de señalero de banderas",
+  "item.dune.signaller_chestplate": "Abrigo de señalero de banderas",
+  "item.dune.signaller_leggings": "Grebas de señalero de banderas",
+  "item.dune.signaller_boots": "Botas de señalero de banderas",
+  "item.dune.skywatcher_helmet": "Sombrero de vigía del cielo",
+  "item.dune.skywatcher_chestplate": "Abrigo de vigía del cielo",
+  "item.dune.skywatcher_leggings": "Grebas de vigía del cielo",
+  "item.dune.skywatcher_boots": "Botas de vigía del cielo",
+  "item.dune.weigher_helmet": "Sombrero de pesador de cargas",
+  "item.dune.weigher_chestplate": "Abrigo de pesador de cargas",
+  "item.dune.weigher_leggings": "Grebas de pesador de cargas",
+  "item.dune.weigher_boots": "Botas de pesador de cargas"
 }

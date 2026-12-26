@@ -144,7 +144,11 @@ const ERA_OUTFITS = {
   matretrooper: { by: 'smugglers', after: ['e5_keep'] },
   matre: { by: 'bene_gesserit', after: ['e5_captive'] },
   tegveteran: { by: 'bene_gesserit', after: ['e5_soldiers', 'e5_last'] },
-  rakispriest: { by: 'fremen', after: ['e5_village', 'e5_priest'] }
+  rakispriest: { by: 'fremen', after: ['e5_village', 'e5_priest'] },
+  nursery: { by: 'fremen', after: ['e4_goygoa'] }, // the four people of dune_late_faces.js
+  signaller: { by: 'atreides', after: ['e5_drill'] },
+  skywatcher: { by: 'atreides', after: ['e5_drill'] },
+  weigher: { by: 'atreides', after: ['e6_stones'] }
 }
 const ERA_OUTFIT_PRICE = { helmet: 24, chestplate: 40, leggings: 32, boots: 16 }
 // [item, solari] for each piece the caravan of faction f may sell; done: the missions won (opsLoad)

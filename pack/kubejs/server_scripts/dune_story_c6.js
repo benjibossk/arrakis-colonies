@@ -259,7 +259,7 @@ Object.assign(OPS, {
     ways: {
       terraces: [
         opsStep('road', 'go', 'e4_goygoa', ['explorer'], 5, {}),
-        opsStep('basins', 'build', 'e4_orchard', ['builder', 'colony'], 2, { block: 'cauldron', count: 5 }),
+        opsStep('basins', 'build', 'e4_orchard', ['builder', 'colony'], 2, { block: 'cauldron', count: 5, face: 'fremen_rifleman@nursery' }),
         opsStep('seeds', 'give', 'e4_goygoa', ['colony'], 2, { items: [[OPS_WATER, 12], ['minecraft:bone_meal', 16]] }),
         opsStep('thieves', 'clear', 'e4_orchard', ['fighter'], 3, { troops: ['brigand', 'brigand_rifleman'], guards: 7 }),
         opsStep('baskets', 'carry', 'e4_goygoa', ['colony', 'fighter'], 3, { from: 'e4_orchard', loads: 5, ambush: 3, troops: ['brigand'] })

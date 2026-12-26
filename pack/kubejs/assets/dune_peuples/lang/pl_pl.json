@@ -86,5 +86,21 @@
   "item.dune.tegveteran_helmet": "Czapka weterana Tega",
   "item.dune.tegveteran_chestplate": "Napierśnik weterana Tega",
   "item.dune.tegveteran_leggings": "Nogawice weterana Tega",
-  "item.dune.tegveteran_boots": "Buty weterana Tega"
+  "item.dune.tegveteran_boots": "Buty weterana Tega",
+  "item.dune.nursery_helmet": "Kapelusz opiekunki sadzonek",
+  "item.dune.nursery_chestplate": "Płaszcz opiekunki sadzonek",
+  "item.dune.nursery_leggings": "Nogawice opiekunki sadzonek",
+  "item.dune.nursery_boots": "Buty opiekunki sadzonek",
+  "item.dune.signaller_helmet": "Kapelusz sygnalisty z flagami",
+  "item.dune.signaller_chestplate": "Płaszcz sygnalisty z flagami",
+  "item.dune.signaller_leggings": "Nogawice sygnalisty z flagami",
+  "item.dune.signaller_boots": "Buty sygnalisty z flagami",
+  "item.dune.skywatcher_helmet": "Kapelusz obserwatorki nieba",
+  "item.dune.skywatcher_chestplate": "Płaszcz obserwatorki nieba",
+  "item.dune.skywatcher_leggings": "Nogawice obserwatorki nieba",
+  "item.dune.skywatcher_boots": "Buty obserwatorki nieba",
+  "item.dune.weigher_helmet": "Kapelusz ważącego ładunki",
+  "item.dune.weigher_chestplate": "Płaszcz ważącego ładunki",
+  "item.dune.weigher_leggings": "Nogawice ważącego ładunki",
+  "item.dune.weigher_boots": "Buty ważącego ładunki"
 }

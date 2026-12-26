@@ -86,5 +86,21 @@
   "item.dune.tegveteran_helmet": "Шапка ветерана Тега",
   "item.dune.tegveteran_chestplate": "Нагрудник ветерана Тега",
   "item.dune.tegveteran_leggings": "Поножи ветерана Тега",
-  "item.dune.tegveteran_boots": "Ботинки ветерана Тега"
+  "item.dune.tegveteran_boots": "Ботинки ветерана Тега",
+  "item.dune.nursery_helmet": "Шляпа хранительницы ростков",
+  "item.dune.nursery_chestplate": "Пальто хранительницы ростков",
+  "item.dune.nursery_leggings": "Поножи хранительницы ростков",
+  "item.dune.nursery_boots": "Ботинки хранительницы ростков",
+  "item.dune.signaller_helmet": "Шляпа сигнальщика с флагами",
+  "item.dune.signaller_chestplate": "Пальто сигнальщика с флагами",
+  "item.dune.signaller_leggings": "Поножи сигнальщика с флагами",
+  "item.dune.signaller_boots": "Ботинки сигнальщика с флагами",
+  "item.dune.skywatcher_helmet": "Шляпа наблюдательницы за небом",
+  "item.dune.skywatcher_chestplate": "Пальто наблюдательницы за небом",
+  "item.dune.skywatcher_leggings": "Поножи наблюдательницы за небом",
+  "item.dune.skywatcher_boots": "Ботинки наблюдательницы за небом",
+  "item.dune.weigher_helmet": "Шляпа весовщика грузов",
+  "item.dune.weigher_chestplate": "Пальто весовщика грузов",
+  "item.dune.weigher_leggings": "Поножи весовщика грузов",
+  "item.dune.weigher_boots": "Ботинки весовщика грузов"
 }

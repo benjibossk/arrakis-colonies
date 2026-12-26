@@ -86,5 +86,21 @@
   "item.dune.tegveteran_helmet": "테그 노병 모자",
   "item.dune.tegveteran_chestplate": "테그 노병 흉갑",
   "item.dune.tegveteran_leggings": "테그 노병 각반",
-  "item.dune.tegveteran_boots": "테그 노병 부츠"
+  "item.dune.tegveteran_boots": "테그 노병 부츠",
+  "item.dune.nursery_helmet": "새싹 지기 모자",
+  "item.dune.nursery_chestplate": "새싹 지기 외투",
+  "item.dune.nursery_leggings": "새싹 지기 각반",
+  "item.dune.nursery_boots": "새싹 지기 부츠",
+  "item.dune.signaller_helmet": "깃발 신호수 모자",
+  "item.dune.signaller_chestplate": "깃발 신호수 외투",
+  "item.dune.signaller_leggings": "깃발 신호수 각반",
+  "item.dune.signaller_boots": "깃발 신호수 부츠",
+  "item.dune.skywatcher_helmet": "하늘 감시자 모자",
+  "item.dune.skywatcher_chestplate": "하늘 감시자 외투",
+  "item.dune.skywatcher_leggings": "하늘 감시자 각반",
+  "item.dune.skywatcher_boots": "하늘 감시자 부츠",
+  "item.dune.weigher_helmet": "짐 계량사 모자",
+  "item.dune.weigher_chestplate": "짐 계량사 외투",
+  "item.dune.weigher_leggings": "짐 계량사 각반",
+  "item.dune.weigher_boots": "짐 계량사 부츠"
 }

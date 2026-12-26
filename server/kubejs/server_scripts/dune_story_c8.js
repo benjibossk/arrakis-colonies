@@ -63,7 +63,7 @@ Object.assign(OPS, {
     ways: {
       buy: [
         opsStep('landing', 'go', 'e6_shore', ['explorer'], 2, {}),
-        opsStep('stores', 'give', 'e6_keep', ['colony'], 3, { items: [[OPS_BREAD, 20], [OPS_WOOL, 12]] }),
+        opsStep('stores', 'give', 'e6_keep', ['colony'], 3, { items: [[OPS_BREAD, 20], [OPS_WOOL, 12]], face: 'atreides_trooper@weigher' }),
         opsStep('stove', 'build', 'e6_keep', ['builder'], 2, { block: 'campfire', count: 4 }),
         opsStep('beds', 'search', 'e6_shore', ['explorer'], 4, { caches: 7, need: 3, spread: 36 }),
         opsStep('pirates', 'clear', 'e6_shore', ['fighter'], 3, { troops: E5_BANDITS, guards: 8 }),

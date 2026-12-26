@@ -86,5 +86,21 @@
   "item.dune.tegveteran_helmet": "特格老兵便帽",
   "item.dune.tegveteran_chestplate": "特格老兵胸甲",
   "item.dune.tegveteran_leggings": "特格老兵护腿",
-  "item.dune.tegveteran_boots": "特格老兵靴子"
+  "item.dune.tegveteran_boots": "特格老兵靴子",
+  "item.dune.nursery_helmet": "育苗人帽",
+  "item.dune.nursery_chestplate": "育苗人外套",
+  "item.dune.nursery_leggings": "育苗人护腿",
+  "item.dune.nursery_boots": "育苗人靴子",
+  "item.dune.signaller_helmet": "旗语信号员帽",
+  "item.dune.signaller_chestplate": "旗语信号员外套",
+  "item.dune.signaller_leggings": "旗语信号员护腿",
+  "item.dune.signaller_boots": "旗语信号员靴子",
+  "item.dune.skywatcher_helmet": "观天者帽",
+  "item.dune.skywatcher_chestplate": "观天者外套",
+  "item.dune.skywatcher_leggings": "观天者护腿",
+  "item.dune.skywatcher_boots": "观天者靴子",
+  "item.dune.weigher_helmet": "称货人帽",
+  "item.dune.weigher_chestplate": "称货人外套",
+  "item.dune.weigher_leggings": "称货人护腿",
+  "item.dune.weigher_boots": "称货人靴子"
 }

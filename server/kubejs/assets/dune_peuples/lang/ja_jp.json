@@ -86,5 +86,21 @@
   "item.dune.tegveteran_helmet": "テグの古参兵の帽子",
   "item.dune.tegveteran_chestplate": "テグの古参兵のチェストプレート",
   "item.dune.tegveteran_leggings": "テグの古参兵のレギンス",
-  "item.dune.tegveteran_boots": "テグの古参兵のブーツ"
+  "item.dune.tegveteran_boots": "テグの古参兵のブーツ",
+  "item.dune.nursery_helmet": "苗の守り手の帽子",
+  "item.dune.nursery_chestplate": "苗の守り手のコート",
+  "item.dune.nursery_leggings": "苗の守り手のレギンス",
+  "item.dune.nursery_boots": "苗の守り手のブーツ",
+  "item.dune.signaller_helmet": "旗の信号手の帽子",
+  "item.dune.signaller_chestplate": "旗の信号手のコート",
+  "item.dune.signaller_leggings": "旗の信号手のレギンス",
+  "item.dune.signaller_boots": "旗の信号手のブーツ",
+  "item.dune.skywatcher_helmet": "空の見張りの帽子",
+  "item.dune.skywatcher_chestplate": "空の見張りのコート",
+  "item.dune.skywatcher_leggings": "空の見張りのレギンス",
+  "item.dune.skywatcher_boots": "空の見張りのブーツ",
+  "item.dune.weigher_helmet": "荷の計量人の帽子",
+  "item.dune.weigher_chestplate": "荷の計量人のコート",
+  "item.dune.weigher_leggings": "荷の計量人のレギンス",
+  "item.dune.weigher_boots": "荷の計量人のブーツ"
 }

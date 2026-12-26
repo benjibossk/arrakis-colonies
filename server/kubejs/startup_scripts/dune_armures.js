@@ -20,7 +20,11 @@ const DUNE_ARMURES = {
   matre: { nom: 'Honored Matre', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'dunemm:plastic_fibers' },
   matretrooper: { nom: 'Matre Soldier', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' },
   rakispriest: { nom: 'Rakis Priest', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'dunemm:plastic_fibers' },
-  tegveteran: { nom: 'Teg Veteran', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' }
+  tegveteran: { nom: 'Teg Veteran', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' },
+  nursery: { nom: 'Seedling Keeper', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' },
+  signaller: { nom: 'Flag Signaller', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' },
+  skywatcher: { nom: 'Sky Watcher', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' },
+  weigher: { nom: 'Load Weigher', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' }
 }
 // piece: [English label, durability unit (vanilla values)]
 const DUNE_PIECES = { helmet: ['Helmet', 11], chestplate: ['Chestplate', 16], leggings: ['Leggings', 15], boots: ['Boots', 13] }
