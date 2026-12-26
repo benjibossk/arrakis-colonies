@@ -19,10 +19,11 @@ function tenderSave(s, st) {
   tenderMem.sealed = st.teams.filter(x => !!x.run).map(x => x.run.box)
 }
 function tenderTeam(st, p) {
+  rosterPrune(st)   // dune_roster.js
   let ids = planTeam(p)   // dune_plans.js
   let team = st.teams.find(x => x.m.indexOf(ids[0]) >= 0) || st.teams.find(x => x.m.some(id => ids.indexOf(id) >= 0))
   if (!team) {
-    team = { m: [], done: {}, patents: [], offer: null, t: null, run: null, avoid: '' }
+    team = { m: [], done: rosterDone(st, ids[0]), patents: [], offer: null, t: null, run: null, avoid: '' }
     st.teams.push(team)
   }
   ids.forEach(id => { if (!st.teams.some(x => x.m.indexOf(id) >= 0)) team.m.push(id) })
@@ -290,6 +291,7 @@ function tenderSecond(s) {
   // a run lost with a restart gives its goods back
   st.restore.forEach(r => { if (!st.teams.some(x => x.run && x.run.num == r.num)) r.due = true })
   tenderGiveBack(s, st)
+  rosterPrune(st)
   open.forEach(team => {
     tenderClock(team.t, dt, tenderHere(s, team).map(q => String(q.username)))
     if (team.run) tenderRunSecond(s, st, team)
