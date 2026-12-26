@@ -22,7 +22,7 @@ const DRD_PILE = { b: ['minecraft:barrel', 'minecraft:barrel'], t: ['minecraft:w
 function drdPrepare(s, data) {
   const run = data.run, site = data.site, place = drdPlaceOf(run)
   // the chests of the fort are not filled again before every raid
-  place.chests.forEach(c => { const at = drdSpot(site, c); drdCmd(s, `data remove block ${at.x} ${at.y} ${at.z} LootTable`) })
+  place.chests.forEach(c => { const at = drdSpot(site, c); emptyChest(s.getLevel('dune:arrakis'), at.x, at.y, at.z) })   // dune_dig_fields.js
   if (run.sealed) place.seal[run.sealed].forEach(c => drdPut(s, drdSpot(site, c), 'minecraft:iron_bars[east=true,west=true]'))
   if (run.id == 'free') place.cells.forEach(c => drdPut(s, drdSpot(site, c.at), 'minecraft:iron_trapdoor'))
   if (run.id == 'store') place.piles.forEach((c, i) => drdPile(s, data, i))
@@ -134,7 +134,7 @@ function drdEars(s, data, raiders) {
   const run = data.run, talk = drdPlaceOf(run).talk
   if (run.id != 'steal' || run.copied || run.alert != 'calm') return
   drdSoldiers(s, drdTag(data)).forEach(en => {
-    const id = drdIdOf(en), k = talk.indexOf(id), g = drdMem.eyes[en.getStringUUID()]
+    const id = drdIdOf(en), k = talk.indexOf(id), g = drdMem.eyes[String(en.uuid)]
     if (k < 0 || g && (g.doubt || g.full)) return
     const ear = raiders.filter(p => p.isCrouching() && Math.hypot(p.x - en.x, p.y - en.y, p.z - en.z) <= DRD_HEAR.range)
     if (!ear.length) return
@@ -165,7 +165,7 @@ ItemEvents.entityInteracted(e => {
   if (!wantsKey && !wantsMan) return
   if (!p.isCrouching()) { p.tell(TR('tr_raid.crouch').color('yellow')); return }
   if (wantsMan && String(p.mainHandItem.id) != 'minecraft:lead') { p.tell(TR('tr_raid.need_lead').color('yellow')); return }
-  const g = drdMem.eyes[en.getStringUUID()] || (drdMem.eyes[en.getStringUUID()] = drdEye())
+  const g = drdMem.eyes[String(en.uuid)] || (drdMem.eyes[String(en.uuid)] = drdEye())
   drdPart(run, name)
   if (!drdSilent(run, g, { x: en.x, z: en.z, yaw: Number(en.getYHeadRot()) }, { x: p.x, z: p.z, crouch: true })) {
     p.tell(TR('tr_raid.felt').color('red'))

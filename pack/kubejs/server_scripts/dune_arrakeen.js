@@ -120,6 +120,12 @@ function cityAccept(server, p) {
   d.putString(c.k + '_order', o.key)
   sietchSays(p, c.officer, TR(c.k + '.accepted', cityOrderText(c, o)))
 }
+// /dune_orders alone: the orders still open
+function cityStatus(server, p) {
+  const open = CITY_NAMES.map(name => DUNE_CITIES[name]).filter(c => cityOrder(p, c))
+  if (!open.length) p.tell(TR('ark.none').color('gray'))
+  open.forEach(c => p.tell(TR('ark.pending', cityOrderText(c, cityOrder(p, c)))))
+}
 // in front of an officer: his order only; anywhere else: whatever is pending
 function cityDrop(server, p) {
   const near = cityNear(p)
@@ -202,6 +208,7 @@ ServerEvents.commandRegistry(e => {
     return 1
   }
   const cmd = C.literal('dune_orders')
+  cmd.executes(later(cityStatus))
   cmd.then(C.literal('accept').executes(later(cityAccept)))
   cmd.then(C.literal('drop').executes(later(cityDrop)))
   cmd.then(C.literal('reset').requires(s => s.hasPermission(2)).then(C.argument('player', A.PLAYER.create(e)).executes(c => {

@@ -3,6 +3,12 @@
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm')
 const root = path.join(__dirname, '..', 'server', 'kubejs')
 const read = f => fs.readFileSync(path.join(root, f), 'utf8')
+// Rhino gives [null, null, ...] for Array.from({ length }, fn) where Node gives the values: forbidden in the pack's scripts
+for (const d of ['server_scripts', 'startup_scripts', 'client_scripts']) for (const f of fs.existsSync(path.join(root, d)) ? fs.readdirSync(path.join(root, d)) : [])
+  if (f.endsWith('.js')) assert(!/Array\.from\(\s*\{/.test(read(d + '/' + f)), d + '/' + f + ': Array.from({ length }) does not work under Rhino')
+// vanilla keeps a chest's loot table after "data remove ... LootTable": emptyChest (dune_dig_fields.js) is used instead
+for (const f of fs.readdirSync(path.join(root, 'server_scripts')))
+  if (f.endsWith('.js')) assert(!/`data remove block .*LootTable`/.test(read('server_scripts/' + f)), f + ': data remove does not remove a loot table')
 const plain = x => JSON.parse(JSON.stringify(x))
 const structure = require('./structure_blocks.js')
 const engine = read('server_scripts/dune_dig_engine.js') + '\n' + read('server_scripts/dune_dig_more.js')
@@ -112,6 +118,7 @@ function world() {
     getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:erg' }),
     getHeight: (t, x, z) => 71 + relief(x, z),
     getBlock: (x, y, z) => ({ id: idAt(x, y, z) }),
+    getBlockEntity: () => null,
     setBlock: (pos, state) => blocks.set(key(pos.x, pos.y, pos.z), state.id)
   }
   const server = {

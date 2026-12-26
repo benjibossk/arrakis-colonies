@@ -36,7 +36,8 @@ const DIG_FIELDS = {
 const DFM_UNDER = 8                       // blocks saved and filled under the ground level
 const DFM_SITES = ['zensunni_camp'].concat(Object.keys(DIG_FIELDS))
 
-const dfmShuffle = (n, rnd) => digShuffle(Array.from({ length: n }, (x, i) => i), rnd)   // dune_dig_engine.js
+// Rhino ignores the map function of Array.from on { length }: the list is written out
+const dfmShuffle = (n, rnd) => { let list = []; for (let i = 0; i < n; i++) list.push(i); return digShuffle(list, rnd) }   // dune_dig_engine.js
 const dfmSame = (a, b) => a.every((v, i) => v == b[i])
 const dfmMiss = (f, say, args) => { f.tries--; return { say: say, args: args.concat([f.tries]), lost: f.tries <= 0 } }
 

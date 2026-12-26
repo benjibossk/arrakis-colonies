@@ -309,7 +309,7 @@ const SIX_SEES = {
       let yaw = Math.floor((run.clock + i * 3) / 6) % 4 * 90
       en.setPositionAndRotation(en.x, en.y, en.z, yaw, 0)
       en.setYHeadRot(yaw)
-      en.setYBodyRot(yaw)
+      en.setBodyYaw(yaw)
     })
     const show = all.ours.filter(en => { let d = sixOff(en, camp); return d >= 30 && d <= 60 }).length >= 4 && run.feint < SIX_FEINT
     if (show && ++run.feint == 1) sixTell(s, run, 'sf_feint', 'green')
