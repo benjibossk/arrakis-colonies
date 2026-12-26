@@ -1,6 +1,38 @@
 [
  {
   "date": "2026-12-26",
+  "slug": "sixth-batch",
+  "title": "Twelve more missions and three new hunts",
+  "text": "Shared missions now include a chase, an ambush on a marching column, a fight against three soldiers who stand back to back, and a course marked across the sand. The war hound of Giedi Prime, the lion of Kaitain and the sandtrout of Arrakis can be hunted and brought back alive.",
+  "img": [
+   [
+    "2026-12-26-sixth-batch-1",
+    1600,
+    900,
+    640,
+    360,
+    "Three Harkonnen soldiers standing back to back on a rock"
+   ],
+   [
+    "2026-12-26-sixth-batch-2",
+    1600,
+    900,
+    640,
+    360,
+    "The war hound of Giedi Prime, posed on sand"
+   ],
+   [
+    "2026-12-26-sixth-batch-3",
+    1600,
+    900,
+    640,
+    360,
+    "The imperial lion of Kaitain, posed on sand"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-26",
   "slug": "forts-and-bats",
   "title": "Forts you draw, bats that carry messages",
   "text": "Draw the plan of a fort and set it against the squads of the garrison or against another player: the pieces follow the slope and every gate leads somewhere on foot. At night, catch a messenger bat, write down its hums and find the key of the sender. Twelve more missions for ages three to six.",
