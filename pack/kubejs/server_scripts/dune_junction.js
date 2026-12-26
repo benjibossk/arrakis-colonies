@@ -3,7 +3,7 @@
 // stands in its middle, never on a claim or a colony, and no block is placed or broken there: lines, guns and ships are lights.
 // State: persistentData 'dune_junction', saved at each step of the figures. A soldier that is not of this run never comes back.
 const JN_DIM = 'dune:kaitain', JN_SESSION = 'djs' + Math.floor(Math.random() * 1e9)
-const JN_FOES = ['harkonnen_overseer', 'harkonnen_trooper', 'harkonnen_rifleman'], JN_MEN = ['atreides_trooper', 'brigand_rifleman', 'atreides_trooper']
+const JN_FOES = ['harkonnen_overseer@matre', 'harkonnen_trooper@matretrooper', 'harkonnen_rifleman@matretrooper'], JN_MEN = ['atreides_trooper', 'brigand_rifleman', 'atreides_trooper']
 const jnMem = { summoning: false, kills: [0, 0, 0], bossDead: false, posts: {}, stand: {}, gov: null, clock: 0, live: false }
 
 const junctionRead = s => jnState(String(s.persistentData.getString('dune_junction') || ''))
@@ -178,14 +178,16 @@ function jnSweep(s, x) {
 Array.from(['atreides_trooper', 'brigand_rifleman', 'harkonnen_overseer', 'harkonnen_trooper', 'harkonnen_rifleman']).forEach(type => {
   EntityEvents.spawned('dune_creatures:' + type, e => { if (!jnMem.summoning && e.entity.getTags().contains('djn') == true) e.cancel() })
 })
+// troop "<entity>@<job>": in the dress of its order, as opsSummon does; a name given in extra carries its own dress
 function jnSummon(s, troop, side, sector, at, to, order, extra, tags) {
+  const kind = troop.split('@'), look = kind[1] ? `,CustomName:'{"translate":"dune.errant.${kind[1]}","insertion":"dune:errants/${kind[1]}"}'` : ''
   const x = at.x + Math.floor(Math.random() * 7) - 3, z = at.z + Math.floor(Math.random() * 7) - 3
   if (!jnLoaded(s, { x: x, z: z }) || !jnLoaded(s, to)) return false
   jnMem.summoning = true
   try {
-    jnRun(s, `summon dune_creatures:${troop} ${x + 0.5} ${jnY(s, { x: x, z: z })} ${z + 0.5} {Tags:["djn","djn_${side}","${JN_SESSION}","jsec${sector}"${tags || ''}],` +
+    jnRun(s, `summon dune_creatures:${kind[0]} ${x + 0.5} ${jnY(s, { x: x, z: z })} ${z + 0.5} {Tags:["djn","djn_${side}","${JN_SESSION}","jsec${sector}"${tags || ''}],` +
       `DuneSide:"${side}",DuneGroup:"j${sector}",DuneOrder:"${order}",DunePost:[I;${to.x},${jnY(s, to)},${to.z}],PersistenceRequired:1b,` +
-      `HandDropChances:[0.0f,0.0f],DeathLootTable:"minecraft:empty"${extra || ''}}`)
+      `HandDropChances:[0.0f,0.0f],DeathLootTable:"minecraft:empty"${look}${extra || ''}}`)
   } finally { jnMem.summoning = false }
   return true
 }
@@ -237,7 +239,10 @@ function jnBoss(s, x, scan) {
   jnMem.bossDead = false
   if (b.hp <= 0 || jnNear(joueurs(s), at) > JN.reach) return
   run.bossHp = Math.max(1, b.hp * ratio)
-  run.boss = jnSummon(s, 'harkonnen_overseer', 'theirs', 1, at, at, 'hold', `,Health:${run.bossHp}f,CustomName:'${TJ('e6_jn.captain', 'red')}',` +
+  const name = TO('e6_jn.captain')
+  name.color = 'red'
+  name.insertion = 'dune:errants/matre'
+  run.boss = jnSummon(s, 'harkonnen_overseer', 'theirs', 1, at, at, 'hold', `,Health:${run.bossHp}f,CustomName:'${JSON.stringify(name)}',` +
     `attributes:[{id:"minecraft:generic.max_health",base:${size}d},{id:"minecraft:generic.scale",base:1.2d},{id:"minecraft:generic.movement_speed",base:0.4d}]`, ',"djn_boss"')
 }
 EntityEvents.death(e => {

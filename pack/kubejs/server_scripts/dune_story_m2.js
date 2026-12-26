@@ -108,12 +108,12 @@ Object.assign(OPS, {
         opsStep('master', 'trail', 'e5_camp', ['explorer'], 5, { from: 'village', signs: 4, ambush: 3, troops: E5_FACES }),
         opsStep('circle', 'build', 'e5_camp', ['builder'], 4, { block: '_wall', count: 14 }),
         opsStep('circle_held', 'guard', 'e5_camp', ['fighter', 'builder'], 5, { block: '_wall', count: 14, sec: 240, waves: 2, guards: 5, troops: E5_MATRES }),
-        opsStep('retinue', 'calm', 'e5_camp', ['colony'], 3, { item: OPS_WATER, troops: ['smuggler_trooper'], guards: 6 })
+        opsStep('retinue', 'calm', 'e5_camp', ['colony'], 3, { item: OPS_WATER, troops: ['smuggler_trooper@tleilaxu'], guards: 6 })
       ],
       doubt: [
         opsStep('masters', 'judge', 'e5_camp', ['explorer', 'colony'], 5, { spread: 28, ambush: 3, troops: ['smuggler_trooper', 'fremen_warrior'] }),
         opsStep('ears', 'use', 'e5_camp', ['builder'], 4, { caches: 4, item: OPS_COPPER, label: true, sneak: true, spread: 26 }),
-        opsStep('guest', 'escort', 'village', ['explorer', 'fighter'], 5, { from: 'e5_camp', people: 'smuggler_trooper', radius: 20, wounded: 3, friends: 2, ambush: 3, troops: E5_FACES }),
+        opsStep('guest', 'escort', 'village', ['explorer', 'fighter'], 5, { from: 'e5_camp', people: 'smuggler_trooper@tleilaxu', radius: 20, wounded: 3, friends: 2, ambush: 3, troops: E5_FACES }),
         opsStep('doubles', 'clear', 'village', ['fighter'], 3, { troops: E5_FACES, guards: 7 }),
         opsStep('terms', 'give', 'village', ['colony'], 4, { items: [[OPS_COPPER, 16], [OPS_WATER, 12]] })
       ]
@@ -128,7 +128,7 @@ Object.assign(OPS, {
       prove: [
         opsStep('reports', 'search', 'e5_keep', ['explorer'], 5, { caches: 7, need: 3, spread: 30 }),
         opsStep('household', 'judge', 'e5_keep', ['explorer', 'colony'], 5, { spread: 26, ambush: 3, troops: ['atreides_trooper', 'smuggler_trooper'] }),
-        opsStep('acolytes', 'calm', 'e5_keep', ['colony'], 3, { item: OPS_WATER, troops: E5_MEN, guards: 6 }),
+        opsStep('acolytes', 'calm', 'e5_keep', ['colony'], 3, { item: OPS_WATER, troops: E5_GUARDS, guards: 6 }),
         opsStep('rampart', 'build', 'e5_field', ['builder'], 4, { block: '_wall', count: 16 }),
         opsStep('rampart_held', 'guard', 'e5_field', ['fighter', 'builder'], 5, { block: '_wall', count: 16, sec: 240, waves: 2, guards: 5, troops: E5_FACES })
       ],
@@ -155,7 +155,7 @@ Object.assign(OPS, {
         opsStep('pen_held', 'guard', 'e6_flat', ['fighter', 'builder'], 5, { block: '_fence', count: 18, sec: 240, waves: 2, guards: 5, troops: E6_HUNTERS })
       ],
       mislead: [
-        opsStep('watchmen', 'calm', 'e6_citadel', ['colony'], 3, { item: OPS_BREAD, troops: ['harkonnen_trooper'], guards: 6 }),
+        opsStep('watchmen', 'calm', 'e6_citadel', ['colony'], 3, { item: OPS_BREAD, troops: ['harkonnen_trooper@matretrooper'], guards: 6 }),
         opsStep('false_scent', 'drive', 'e6_flat', ['explorer'], 5, { from: 'e6_citadel', ambush: 3, troops: E6_HUNTERS }),
         opsStep('snares', 'use', 'e6_flat', ['builder'], 4, { caches: 4, item: OPS_IRON, label: true, sneak: true, spread: 28 }),
         opsStep('hunters', 'clear', 'e6_flat', ['fighter'], 3, { troops: E6_HUNTERS, guards: 8 })
