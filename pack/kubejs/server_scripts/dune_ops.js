@@ -127,6 +127,10 @@ function opsPut(s, run, dim, x, y, z, id, more) {
 function opsUnmark(run, dim, x, y, z) {
   run.marks = (run.marks || []).filter(m => !(m[0] == dim && m[1] == x && m[2] == y && m[3] == z))
 }
+// a barrel of a player may stand where a cache was: only what the mission has set is its own
+function opsOurs(run, dim, x, y, z) {
+  return (run.marks || []).some(m => m[0] == dim && m[1] == x && m[2] == y && m[3] == z)
+}
 // The mission is over, by any door: its blocks wait for their chunks
 function opsForget(data) {
   if (data.run && data.run.marks) data.trash = (data.trash || []).concat(data.run.marks.slice().reverse())
@@ -258,7 +262,11 @@ function opsCaches(s, run, step, at) {
     if (opsNow(run) == step && opsMem.clock % 5 == 0) run.caches.at.forEach((c, i) => {
       if (run.used.indexOf(i) >= 0 || !opsLoaded(s, { dim: at.dim, x: c[0], z: c[2] })) return
       // something else stands there now (sand, a block of a player): one block higher
-      if (['minecraft:barrel', 'minecraft:air', 'minecraft:cave_air'].indexOf(opsBlockId(s, at.dim, c[0], c[1], c[2])) < 0) c[1]++
+      let id = opsBlockId(s, at.dim, c[0], c[1], c[2])
+      if (id == 'minecraft:barrel' ? !opsOurs(run, at.dim, c[0], c[1], c[2]) : ['minecraft:air', 'minecraft:cave_air'].indexOf(id) < 0) {
+        opsUnmark(run, at.dim, c[0], c[1], c[2])
+        c[1]++
+      }
       opsPut(s, run, at.dim, c[0], c[1], c[2], 'minecraft:barrel', more)
     })
     return
@@ -672,7 +680,7 @@ function opsCacheAt(data, block) {
   if (!caches || String(block.level.dimension) != caches.dim) return -1
   for (let i = 0; i < caches.at.length; i++) {
     let c = caches.at[i]
-    if (block.x == c[0] && block.y == c[1] && block.z == c[2]) return i
+    if (block.x == c[0] && block.y == c[1] && block.z == c[2] && opsOurs(data.run, caches.dim, c[0], c[1], c[2])) return i
   }
   return -1
 }

@@ -86,7 +86,7 @@ Object.assign(OPS, {
         opsStep('paper', 'give', 'e5_keen', ['colony'], 5, { items: [['minecraft:paper', 32], ['minecraft:black_dye', 8]] }),
         opsStep('bales', 'drive', 'temple', ['explorer'], 5, { from: 'e5_keen', ambush: 3, troops: E5_FACES }),
         opsStep('readers', 'calm', 'temple', ['colony'], 3, { item: OPS_WATER, troops: ['fremen_warrior'], guards: 7 }),
-        opsStep('burners', 'clear', 'temple', ['fighter'], 3, { troops: E5_FACES, guards: 7 })
+        opsStep('burners', 'clear', 'temple', ['fighter'], 3, { troops: E5_PRIESTS, guards: 7 })
       ],
       author: [
         opsStep('copies', 'search', 'temple', ['explorer'], 5, { caches: 7, need: 3, spread: 30 }),

@@ -397,6 +397,20 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     if (g.run()) { g.X.opsOperator(g.s, p, 'fail'); g.flush() }
     delete g.w.blocks[key]
     clean(g, name + ' block on a mark')
+    // the barrel of a player on the spot of a cache: never taken, and the cache is above
+    ;[g, p] = upTo()
+    goTo(p, g.run().places[step.kind == 'carry' ? step.from : step.place])
+    g.second(2)
+    {
+      const c = g.run().caches.at[0].slice(), key = g.w.key(p.dim, c[0], c[1], c[2])
+      g.w.blocks[key] = 'minecraft:stone'
+      g.second(6)
+      g.w.blocks[key] = 'minecraft:barrel'
+      play(g, p, g.run())
+      if (g.run()) { g.X.opsOperator(g.s, p, 'fail'); g.flush() }
+      g.second(61)
+      assert.strictEqual(g.w.blocks[key], 'minecraft:barrel', name + ': the barrel of a player was taken')
+    }
   }
   if (step.kind == 'trail' || step.kind == 'judge') {
     // a player's own barrel on the spot of a mark blown up: never taken, opened as his, and the mark is above
