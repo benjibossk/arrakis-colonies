@@ -17474,7 +17474,7 @@ hash = "20e521464b888c4dc524df3837eb73cc24369f87d22df3c13ef5a6355d8f2612"
 
 [[files]]
 file = "kubejs/server_scripts/dune_presage.js"
-hash = "39917e9a6cc07eb4d942276c7e3a93cfbfafada61a29b0bbe32824ae26be993f"
+hash = "b6e3072a56ad200c2ae9cc0b3489e4f8926a8f026bbb0e39aa63a3086f3b286b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_presage_engine.js"

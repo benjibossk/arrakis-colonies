@@ -6,7 +6,7 @@
 
 const PSG_FAR = 200                 // blocks beyond which a player has left the field
 const PSG_AWAY = 7 * 86400000       // a field nobody has come back to for a week is given up
-const PSG_WIDE = PSG.n * 3          // blocks across: a square is 3 by 3
+const PSG_WIDE = 27                 // blocks across: 9 squares of 3 by 3 (PSG is loaded after this file)
 const PSG_ROD = 'minecraft:end_rod'
 const PSG_RIDGE = 'minecraft:red_sandstone_wall', PSG_TRACK = 'minecraft:dark_oak_fence'
 const PSG_APART = 40                // blocks between two fields
