@@ -322,6 +322,17 @@ def main():
     rule(rate_c * 60 <= 400, 'commissions: an hour of building pays more than an hour of trade')
     print('\nCOMMISSIONS  %d cards once each, %.1f h planned (a guess), %d solari an hour, %d in all for the whole team' % (len(mins_c), sum(mins_c) / 60, rate_c * 60, rate_c * sum(mins_c)))
 
+    # Crossings: each road once, half of a leg's pay when it goes wrong (dune_crossing_engine.js)
+    crs = JS('dune_crossing_engine')
+    ways_x = [(int(p), float(m)) for p, m in re.findall(r' pay: (\d+), min: ([\d.]+)', crs)]
+    roads = len(re.findall(r'\{ era: \d, tier: \d, cap: \d+, side: \d+', crs))
+    legs_x, walk_x, fresh_x = num(crs, r'legs: (\d+)'), float(re.search(r'walk: ([\d.]+)', crs).group(1)), num(crs, r'fresh: (\d+)')
+    rule(len(ways_x) == 27 and roads == 9, 'crossings: 27 ways and 9 roads expected')
+    most_x = legs_x * (max(p for p, m in ways_x) + fresh_x) + num(crs, r'finish: (\d+)')
+    mins_x = num(crs, r'prep: (\d+)') + legs_x * (walk_x + sum(m for p, m in ways_x) / len(ways_x))
+    rule(most_x * 60 <= 400 * mins_x, 'crossings: an hour of crossing pays more than an hour of trade')
+    print('\nCROSSINGS  %d roads once each, %.0f min planned (a guess), at most %d solari each: %.0f an hour' % (roads, mins_x, most_x, most_x * 60 / mins_x))
+
     print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
     return 1 if bad and '--check' in sys.argv else 0
 

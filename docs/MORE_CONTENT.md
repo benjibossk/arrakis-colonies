@@ -1079,3 +1079,56 @@ causeway, the shed, the lift and the lights), the explorer three (causeway, towe
 | Commissions | 2.5 / 5.0 | 0.5 / 0.9 | 0.2 / 0.5 | 1.8 / 3.7 |
 
 This is half of the hope of the recount (10 h for the builder). `/dune_mission times` gives the real time of each step: measure two cards before trusting this.
+
+## Crossings (built)
+
+`/dune_crossing`, or the button at the CHOAM counter. Rules in `dune_crossing_engine.js`, game side in `dune_crossing.js`,
+tests in `tools/test_crossing.js` and `tools/test_crossing_game.js`. This is track 6 of the recount of the hours.
+
+The player picks one of three roads offered. Two of its five problems are told, three are not. He packs what he likes under
+a weight limit, has the pack weighed, and leaves. The way is a loop of five legs of 95 to 115 blocks that ends where it began.
+At each stake a problem is waiting, and each answer shows its price before it is chosen.
+
+| Problem | With the right item | Another item, or none |
+| --- | --- | --- |
+| Cliff | a rope up the rock | find the way with the spyglass; climb the ledges by hand |
+| Storm | the stilltent | a roof dug in time; outrun it |
+| Drum sand | a thumper set aside, then a dash | the broken walk; a wide detour |
+| Lost water store | the compass finds the heap | read three standing stones; leave it |
+| Hurt companion | a bandage, then lead him | leave him water; lead him slowly, with an ambush |
+| Lost bearing | the spyglass shows the true stake; spice shows it too | reason from true clues |
+| Patrol | pay the toll | pass unseen; fight |
+| Water leak | a patch of leather | parts from a wreck; run for the stake |
+| Watchers | a gift of water | answer their questions; a wide detour |
+
+| Road | Era | Limit | Told | Does not serve |
+| --- | --- | --- | --- | --- |
+| pan, teeth, gate | 1 | 12, 11, 11 | store and drum; cliff and leak; storm and bearing | nothing |
+| trail, wells, haze | 2 | 10 | patrol and leak; store and watchers; bearing and storm | nothing; compass; spyglass |
+| litter, drums | 3 | 9 | companion and patrol; drum and cliff | coins; thumper |
+| wander | 4 | 8 | watchers and companion | nothing |
+
+Choices made:
+
+- The pack is weighed where it is. Nothing is ever taken away to be kept, so nothing can be lost by a death, a stop or a crash. An item leaves the pack only by the click that uses it, once in a leg.
+- An item found after leaving opens nothing: only what was weighed counts.
+- No dead end: every problem has an answer that asks for no item. It costs thirst, time or part of the pay, and a crossing never brings thirst under 2.
+- Going wrong costs 2 of water and half of the pay. After three failures the group passes, for nothing.
+- Nothing runs while nobody is there. Death, another world, a disconnection or a restart make the crossing wait. What runs against the clock starts again.
+- Blocks go in the air only, away from claims and colonies, and are noted. They are removed when nobody is within 16 blocks, only if the block is still the same. Ground that is not loaded is cleaned when it is loaded again.
+- People are never saved with their ground: one who comes back with a chunk is refused.
+- Several players carry less each, and patrols grow with the group. Each player is paid once for a road, if he was there for three legs.
+- Pay: 5 solari for a planned minute, 5 for an answer never used before, 20 for coming back; at most 145 for a road, under the 400 an hour of trade.
+
+Known limits: a piston can move a block of a crossing, and the moved one stays. A player who gives up earns nothing, even after
+four legs. The operator command `test` pays and marks the road as done; `reset` undoes the mark.
+
+Hours, guessed: a crossing is planned at 23 min (6 to pack, 7.5 to walk, 9.5 of problems), so the nine are **3.5 h**, and not the
+4.5 h hoped. As for the commissions, a quarter is taken for the low case and a half for the probable one. The explorer does
+all nine, the fighter six, the colony three, the builder two.
+
+| Hours added, low / probable | Builder | Explorer | Fighter | Colony |
+| --- | --- | --- | --- | --- |
+| Crossings | 0.2 / 0.4 | 0.9 / 1.7 | 0.6 / 1.2 | 0.3 / 0.6 |
+
+`/dune_mission times` gives the real time of each leg. The time to choose and gather the pack is not measured by it.
