@@ -88,6 +88,7 @@ function choamMenu(s, p) {
   dvTellraw(s, p, [dvButton('choam.buy', 'green', '/dune_choam buy', String(CHOAM.price)), ' ', dvButton('choam.sell', 'yellow', '/dune_choam sell', String(CHOAM.resale))])
   if (typeof tenderCounter == 'function') tenderCounter(s, p) // dune_tender.js
   if (typeof cmsCounter == 'function') cmsCounter(s, p) // dune_commission.js
+  if (typeof flyCounter == 'function') flyCounter(s, p) // dune_trials.js
   if (st.law) { line('choam.law_' + st.law.type, 'red', warHouseO(st.law.house), String(st.law.until)); return }
   if (f == '') { line('choam.no_house', 'gray', ''); return }
   if (st.votes[String(p.uuid)]) { line('choam.voted', 'gray', ''); return }
