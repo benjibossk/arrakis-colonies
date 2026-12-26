@@ -564,7 +564,7 @@ Data in `dune_story_c6.js`; the quota in `dune_quota_engine.js` (rules) and `dun
 
 The 10 h of 6.2 are **not** reached. The depth is in the consequences: 88 different series of steps come out of the 128 campaigns of the test. That is a reason to play again, not more hours. Digging the spice of the counts is not added.
 
-**Would deserve a real model:** Leto II; the Royal Cart; the Fish Speakers (today the guards of the Atreides); the D-wolves (today the Laza tigers); the Face Dancers (today Fremen in arms); then Siona, Moneo, Hwi Noree, Nayla and Anteac, who speak by text only. And places: the bridge, Onn, Goygoa.
+**Drawn since:** the Fish Speakers, their commanders and the Face Dancers (`tools/errants_dune.py`), the D-wolves (`tools/creatures_dune.py`), all our own designs. **Would deserve a real model:** Leto II; the Royal Cart; then Siona, Moneo, Hwi Noree, Nayla and Anteac, who speak by text only. And places: the bridge, Onn, Goygoa.
 
 ### 6.7 Era 5 as built (batch 7, third part)
 
@@ -611,7 +611,7 @@ The 10 h of 6.2 are reached **only** at the probable rate, by one player who doe
 
 **Left for later:** Ysai, Taraza on the Heighliner, the Citadel taken apart, a price of spice changed by the tanks, the settlers in era 6.
 
-**Would deserve a real model:** the Honored Matres (today the Harkonnen overseers) and their men; the priests of Rakis (today Fremen); Teg's veterans (today the Atreides guards); the Tleilaxu (today smugglers); then Sheeana, the young Duncan, Teg, Odrade and Waff. And places: the Keep, Keen, the no-ship.
+**Drawn since:** the Honored Matres and their men, the priests of Rakis, Teg's veterans, the Face Dancers and the Tleilaxu Masters (`tools/errants_dune.py`, our own designs). **Would deserve a real model:** Sheeana, the young Duncan, Teg, Odrade and Waff. And places: the Keep, Keen, the no-ship.
 
 ### 6.8 Era 6 as built (batch 7, last part)
 

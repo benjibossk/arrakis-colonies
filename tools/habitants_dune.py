@@ -383,6 +383,8 @@ if __name__ == '__main__':
     import tetes_dune; tetes_dune.ecrire_tetes(P, MAISONS.values(), CL, reliefs)
     import pnj_dune; regles['citoyens']['pnj'] = pnj_dune.ecrire(reliefs, mc)  # named NPCs
     import synoche_dune; regles['citoyens']['synoche'] = synoche_dune.ecrire(reliefs, mc)  # army of Enfeil
+    import errants_dune  # troops of the late eras
+    if errants_dune.METIERS: regles['citoyens']['errants'] = errants_dune.ecrire(reliefs, mc)
     import tenue_guerre_fremen; regles['citoyens']['fremenwar'] = tenue_guerre_fremen.ecrire(reliefs, mc)  # war dress worn beyond Arrakis
     import tenues_joueur; tenues_joueur.ecrire(reliefs)  # the armour worn by players, cut out of the NPC outfits above
     for d in reliefs: json.dump(regles, open(d+'/relief/_regles.json', 'w'), indent=1)

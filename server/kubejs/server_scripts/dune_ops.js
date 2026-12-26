@@ -163,7 +163,9 @@ function opsSpot(s, at, spread, taken) {
 }
 
 // ---------- soldiers ----------
-// to: where the order leads, its own place without it
+// height of the soldiers who are not of the common size
+const OPS_SIZE = { facedancer: .92, tleilaxu: .84 }
+// to: where the order leads, its own place without it. troop "<entity>@<job>": the same soldier in the dress of a wanderer (tools/errants_dune.py)
 function opsSummon(s, run, troop, side, at, order, tags, to) {
   let x = Math.floor(at.x + Math.random() * 9 - 4), z = Math.floor(at.z + Math.random() * 9 - 4)
   let y = opsHigh(s, at, x, z)
@@ -174,8 +176,10 @@ function opsSummon(s, run, troop, side, at, order, tags, to) {
     z = spot[2]
   }
   let px = to ? Math.floor(to.x) : x, pz = to ? Math.floor(to.z) : z, py = to ? opsHigh(s, at, px, pz) : y
+  let kind = troop.split('@'), look = kind[1] ? `,CustomName:'{"translate":"dune.errant.${kind[1]}","insertion":"dune:errants/${kind[1]}"}'` : ''
+  if (OPS_SIZE[kind[1]]) look += `,attributes:[{id:"minecraft:generic.scale",base:${OPS_SIZE[kind[1]]}d}]`
   let all = ['dop', OPS_SESSION, opsRunTag(run)].concat(tags)
-  opsCmd(s, at.dim, `summon dune_creatures:${troop} ${x} ${y} ${z} {Tags:[${all.map(t => '"' + t + '"').join(',')}],DuneSide:"${side}",DuneOrder:"${order}",DunePost:[I;${px},${py},${pz}],PersistenceRequired:1b}`)
+  opsCmd(s, at.dim, `summon dune_creatures:${kind[0]} ${x} ${y} ${z} {Tags:[${all.map(t => '"' + t + '"').join(',')}],DuneSide:"${side}",DuneOrder:"${order}",DunePost:[I;${px},${py},${pz}],PersistenceRequired:1b${look}}`)
 }
 function opsSoldiers(s, dim, tag) {
   let out = []

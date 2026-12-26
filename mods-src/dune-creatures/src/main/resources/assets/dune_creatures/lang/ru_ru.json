@@ -55,5 +55,7 @@
   "entity.dune_creatures.laza_tiger": "Тигр лаза",
   "item.dune_creatures.laza_tiger_spawn_egg": "Яйцо призыва: Тигр лаза",
   "entity.dune_creatures.moor_goat": "Горная коза",
-  "item.dune_creatures.moor_goat_spawn_egg": "Яйцо призыва: Горная коза"
+  "item.dune_creatures.moor_goat_spawn_egg": "Яйцо призыва: Горная коза",
+  "entity.dune_creatures.d_wolf": "D-волк",
+  "item.dune_creatures.d_wolf_spawn_egg": "Яйцо призыва: D-волк"
 }

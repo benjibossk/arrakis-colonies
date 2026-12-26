@@ -1002,6 +1002,11 @@ def main():
             im.save(ASSETS / f'item/{fac}_{piece}.png')
             slots.alpha_composite(im.resize((128, 128), Image.NEAREST), (i * 180 + 4, j * 140 + 4))
             slots.alpha_composite(im, (i * 180 + 138, j * 140 + 50))
+    for fac in tenues_joueur.ERRANTS:                     # troops of the late eras: icons and flat fallback, all from the outfit
+        for n, l in enumerate(tenues_joueur.repli(fac), 1):
+            l.save(ASSETS / f'models/armor/{fac}_layer_{n}.png')
+        for piece in PIECES:
+            tenues_joueur.icone(RELIEF, fac, piece).save(ASSETS / f'item/{fac}_{piece}.png')
     for piece in tenues_joueur.ICONES['stillsuit']:       # item of the dunemm mod: only its icon is replaced
         STILLSUIT.mkdir(parents=True, exist_ok=True)
         tenues_joueur.icone(RELIEF, 'stillsuit', piece).save(STILLSUIT / f'stillsuit_{piece}.png')
@@ -1009,7 +1014,7 @@ def main():
         sheet.convert('RGB').save(args.preview)
     if args.icons:
         slots.convert('RGB').save(args.icons)
-    print('armour textures written:', len(PAL) * 6)
+    print('armour textures written:', (len(PAL) + len(tenues_joueur.ERRANTS)) * 6)
 
 
 if __name__ == '__main__':

@@ -55,6 +55,7 @@ An outfit modelled in volume for an NPC is also the armour of the player, with n
 | `fremen_war` | Fighter | `fw_garde` |
 | `smugglers` | Smuggler guard | `ct_garde` |
 | `bene_gesserit` | Reverend Mother | `bg_noble` |
+| `fishspeaker`, `fishcommander`, `facedancer`, `tleilaxu`, `matre`, `matretrooper`, `rakispriest`, `tegveteran` | Troop of the late eras with the same name | `er_<name>`, `tools/errants_dune.py` |
 | `dunemm:stillsuit` | none yet | `tools/tenue_distille.py` |
 
 - To change the look of a player set, change the NPC in `tools/habitants_dune.py` and regenerate: it calls `tools/tenues_joueur.py`, which writes `relief/tenue_<faction>.json` and its textures. Never edit these files by hand.
@@ -62,6 +63,7 @@ An outfit modelled in volume for an NPC is also the armour of the player, with n
 - The skin, nose, ears and eyes of the NPC are left out. The clothes painted on its skin become a thin shell. Slim arms have their own widths in the file.
 - `TenueJoueur.java` draws the pieces on players, armour stands and every humanoid that has an armour layer. An NPC that already wears a House outfit does not show them.
 - The bare stillsuit (`dunemm:stillsuit_*`) follows the same path without an NPC: `tools/tenue_distille.py` draws it with the shared engine, `tools/tenues_joueur.py` cuts it. It is the close-fitting suit alone: grey-brown ribbed pads, nose tube, filter mask worn low, hood rolled on the nape, heel pumps. Bare head and no robe keep it apart from `fremen` (sand robe, turban) and `fremen_war` (helmet, pack, pale tubes). `tools/armures_dune.py` writes its four icons over those of dunemm.
+- The late era sets are costumes: leather level, no recipe. A caravan sells each of them once its mission is won (`ERA_OUTFITS` in `dune_factions.js`). The bare-headed ones have a hood (Face Dancer) or a collar (Honored Matre) as head piece.
 - A new wearable set needs an entry in `REFS` and in the `PIECE` pattern of `TenueJoueur.java`.
 
 ## Hearts, bars and minimap

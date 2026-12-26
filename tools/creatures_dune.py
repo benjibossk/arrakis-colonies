@@ -286,7 +286,25 @@ def moor_goat():
     quad(c, 9, 2.5, -4.6, 5, 2.2, 2.4, 'patte', 'sabot')
     c.bone('tail', (0, 16.5, 7), None, (28, 0, 0)); c.b('tail', -1, 15.5, 6.8, 2, 1.6, 3, 'dos')
 
-for f in (muaddib, cielago, sandtrout, desert_hawk, kit_fox, scorpion, caladan_bull, panther_fish, sea_bird, war_hound, foundry_rat, smog_crow, peacock, park_deer, imperial_lion, laza_tiger, moor_goat): f()
+def d_wolf():
+    """Rakis, the last desert of Leto II: the tall lean wolf that guards it. The books name it and do not describe it: this look is ours,
+    dust-grey coat, dark saddle and mane, pale throat, long legs and wide paws for the sand"""
+    c = C('d_wolf', 'walk', 1.12, dict(robe=('8d857a', 'c6b9a2'), selle=('4d4843', '6e675e'), criniere=('3a3633', '5a544d'), gorge=('cfc3ad', 'ddd3bf'), face=('847b70', 'b5a892'), museau=('b9ac96',), nez=('17140f',), gueule=('6b3029',), croc=('efe6d3',), oeil=('e8b13a', 'a8741c'), patte=('8a8175', 'b3a68f'), pied=('57504a', '3f3a36'), oreille=('6b5a50',)))
+    # deep narrow chest, tucked belly, saddle; mane in three steps from the skull to the back
+    c.b('body', -3.8, 11.5, -8.5, 7.6, 9, 9, 'robe', 'plumes').b('body', -3, 13.6, .5, 6, 6.4, 5, 'robe', 'plumes').b('body', -3.4, 12.8, 5, 6.8, 7.4, 5.5, 'robe', 'plumes')
+    c.b('body', -3.2, 19.9, -2, 6.4, 1.1, 11.5, 'selle', 'plumes').b('body', -2.7, 10.6, -8, 5.4, 1.5, 7.5, 'gorge', 'plumes')
+    c.b('body', -4.3, 15.4, -9.3, 8.6, 6.2, 4.6, 'criniere', 'plumes').b('body', -2.2, 21, -7.5, 4.4, 1.4, 7, 'criniere', 'plumes').lr('body', -4, 12.4, 6, 1.2, 6, 4, 'robe', 'plumes')
+    c.bone('neck', (0, 18, -7.5), None, (24, 0, 0)); c.b('neck', -2.9, 15.2, -13, 5.8, 6.4, 6.5, 'criniere', 'plumes').b('neck', -2.3, 14, -12.6, 4.6, 2, 6, 'gorge', 'plumes')
+    c.bone('head', (0, 19.5, -12.2), 'neck', (-20, 0, 0)); c.b('head', -3.1, 17, -17, 6.2, 5.8, 5.6, 'face').b('head', -1.9, 17.7, -22.4, 3.8, 2.9, 5.8, 'museau').b('head', -1.5, 20.3, -21, 3, .9, 4.4, 'face').b('head', -.9, 19.4, -22.9, 1.8, 1.3, .9, 'nez', 'uni')
+    c.lr('head', -4, 16.6, -14.6, 1.6, 5, 2.8, 'gorge', 'plumes').b('head', -2, 22.6, -16, 4, .8, 4.6, 'selle').lr('head', -2.7, 20.3, -17.4, 1.5, 1.1, .6, 'oeil', 'uni').lr('head', -2.9, 21.4, -17.6, 2.1, .7, 1, 'selle', 'uni').lr('head', -1.8, 16.6, -21.8, .6, 1.4, .7, 'croc', 'uni')
+    c.bone('jaw', (0, 17.8, -16.6), 'head', (10, 0, 0)); c.b('jaw', -1.6, 16.4, -21.2, 3.2, 1.3, 5.2, 'museau').b('jaw', -1.1, 17.6, -20.6, 2.2, .4, 4.2, 'gueule', 'uni')
+    c.bones('ear_r', (-2, 22.6, -13.2), 'head', (-6, 0, -10)); c.lr('ear_r', -3.1, 22.2, -13.6, 2.2, 2.6, 1.3, 'selle').lr('ear_r', -2.7, 22.4, -13.9, 1.3, 1.9, .5, 'oreille', 'uni').lr('ear_r', -2.6, 24.7, -13.4, 1.1, .9, .9, 'selle')
+    for n, z, w in (('1', -5.6, 2.5), ('2', 7.4, 2.5)):
+        c.bones('leg_r'+n, (-2.5, 13, z)); k = 'leg_r'+n
+        c.lr(k, -4.1, 7, z-1.9, 2.9, 6.8, 4 if n == '2' else 3.4, 'robe', 'plumes').lr(k, -3.6, 1.2, z-(.2 if n == '2' else 1), 2, 6.2, 2, 'patte').lr(k, -4, 0, z-2.4, 2.8, 1.5, 4.2, 'pied')
+    c.bone('tail', (0, 19, 10), None, (-52, 0, 0)); c.b('tail', -1.2, 17.8, 9, 2.4, 2.4, 6.4, 'robe', 'plumes'); c.bone('tail2', (0, 19, 14.4), 'tail', (14, 0, 0)); c.b('tail2', -1.6, 17.4, 14, 3.2, 3.2, 6.5, 'selle', 'plumes').b('tail2', -1.1, 17.9, 20.3, 2.2, 2.2, 2.2, 'criniere', 'plumes')
+
+for f in (muaddib, cielago, sandtrout, desert_hawk, kit_fox, scorpion, caladan_bull, panther_fish, sea_bird, war_hound, foundry_rat, smog_crow, peacock, park_deer, imperial_lion, laza_tiger, moor_goat, d_wolf): f()
 
 if __name__ == '__main__':
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -3,8 +3,9 @@
 // opens one of two ends: c7lost as in the book, c7saved is our own branch. In neither is a block of the world of the
 // players touched. What the group did before, the works it finished and what the ships carry change the steps: `turns`
 // (opsSteps), read with the flags of dune_exodus_engine.js. `leaves`: the ships go when this mission is won.
-// Stand-ins until they have a model: the overseers and soldiers of Giedi Prime for the Honored Matres and their men,
-// the Fremen for the priests of Rakis, the guards of the Atreides for the old soldiers of Teg, the smugglers for the Tleilaxu.
+// Dress of the late eras: tools/errants_dune.py ("<soldier>@<job>"). Among the Face Dancers one soldier out of two still wears
+// a stolen face, and a Tleilaxu Master walks with the larger groups. Plain Fremen stand for the crowds and the families of Rakis,
+// the guards of the Atreides for those of the Bene Gesserit.
 
 Object.assign(OPS_PLACES, {
   // Gammu, that was Giedi Prime: the streets around the Keep, and a landing field in the country
@@ -36,8 +37,10 @@ Object.assign(OPS_SCENES, {
   })()
 })
 
-const E5_MATRES = ['harkonnen_overseer', 'harkonnen_trooper'], E5_FACES = ['fremen_warrior', 'smuggler_trooper'], E5_BANDITS = ['brigand', 'brigand_rifleman']
-const E5_PRIESTS = ['fremen_rifleman'], E5_MEN = ['atreides_trooper']
+const E5_MATRES = ['harkonnen_overseer@matre', 'harkonnen_trooper@matretrooper']
+const E5_FACES = ['fremen_warrior', 'smuggler_trooper@facedancer', 'fremen_warrior', 'smuggler_trooper@facedancer', 'smuggler_trooper@tleilaxu']
+const E5_BANDITS = ['brigand', 'brigand_rifleman']
+const E5_PRIESTS = ['fremen_rifleman@rakispriest'], E5_FOLK = ['fremen_rifleman'], E5_MEN = ['atreides_trooper@tegveteran'], E5_GUARDS = ['atreides_trooper']
 
 Object.assign(OPS, {
   // The Honored Matres are taking Gammu, where the Sisterhood raises a twelfth Duncan Idaho: go and bring him out,
@@ -56,7 +59,7 @@ Object.assign(OPS, {
       ],
       refugees: [
         opsStep('tents', 'build', 'e5_camp', ['builder', 'colony'], 3, { block: '_bed', count: 6 }),
-        opsStep('crowd', 'calm', 'e5_camp', ['colony'], 3, { item: OPS_BREAD, troops: E5_PRIESTS, guards: 6 }),
+        opsStep('crowd', 'calm', 'e5_camp', ['colony'], 3, { item: OPS_BREAD, troops: E5_FOLK, guards: 6 }),
         opsStep('papers', 'search', 'e5_camp', ['explorer'], 3, { caches: 6, need: 3, spread: 30 }),
         opsStep('spies', 'clear', 'e5_camp', ['fighter'], 3, { troops: E5_FACES, guards: 7 }),
         opsStep('supplies', 'carry', 'e5_camp', ['colony', 'fighter'], 3, { from: 'village', loads: 4, ambush: 3, troops: E5_BANDITS })
@@ -88,7 +91,7 @@ Object.assign(OPS, {
       wake: [
         opsStep('room', 'build', 'e5_yard', ['builder'], 3, { block: '_wall', count: 12 }),
         opsStep('record', 'search', 'e5_ridge', ['explorer'], 4, { caches: 7, need: 3, spread: 36 }),
-        opsStep('sisters', 'calm', 'e5_yard', ['colony'], 3, { item: OPS_WATER, troops: E5_MEN, guards: 6 }),
+        opsStep('sisters', 'calm', 'e5_yard', ['colony'], 3, { item: OPS_WATER, troops: E5_GUARDS, guards: 6 }),
         opsStep('pain', 'hold', 'e5_yard', ['fighter'], 5, { sec: 180, waves: 2, guards: 4, troops: E5_FACES }),
         opsStep('dawn', 'go', 'e5_ridge', ['explorer'], 2, {})
       ]
@@ -155,7 +158,7 @@ Object.assign(OPS, {
         opsStep('banners', 'build', 'e5_keen', ['builder'], 2, { block: '_banner', count: 4 }),
         opsStep('gift', 'give', 'e5_keen', ['colony'], 2, { items: [[OPS_SOLARI, 40], [OPS_WATER, 16]] }),
         opsStep('breakers', 'clear', 'e5_ridge', ['fighter'], 3, { troops: E5_FACES, guards: 8 }),
-        opsStep('envoy', 'escort', 'e5_ridge', ['explorer', 'fighter', 'colony'], 4, { from: 'e5_keen', people: 'harkonnen_overseer', radius: 18, wounded: 3, friends: 2, ambush: 3, troops: E5_FACES })
+        opsStep('envoy', 'escort', 'e5_ridge', ['explorer', 'fighter', 'colony'], 4, { from: 'e5_keen', people: 'harkonnen_overseer@matre', radius: 18, wounded: 3, friends: 2, ambush: 3, troops: E5_FACES })
       ]
     },
     turns: {
@@ -183,7 +186,7 @@ Object.assign(OPS, {
       leave: [
         opsStep('stores', 'carry', 'e5_camp', ['colony', 'fighter'], 4, { from: 'village', loads: 4, ambush: 3, troops: E5_BANDITS }),
         opsStep('lights', 'build', 'e5_yard', ['builder'], 2, { block: 'lantern', count: 10 }),
-        opsStep('crowd', 'calm', 'e5_yard', ['colony'], 3, { item: OPS_BREAD, troops: E5_PRIESTS, guards: 7 }),
+        opsStep('crowd', 'calm', 'e5_yard', ['colony'], 3, { item: OPS_BREAD, troops: E5_FOLK, guards: 7 }),
         opsStep('letters', 'search', 'quarter', ['explorer'], 3, { caches: 6, need: 3, spread: 28 }),
         opsStep('raid', 'clear', 'e5_ridge', ['fighter'], 3, { troops: E5_MATRES, guards: 8 }),
         opsStep('road', 'go', 'e5_ridge', ['explorer'], 2, {})
@@ -206,7 +209,7 @@ Object.assign(OPS, {
       stand: [
         { when: 'line', at: 'barricade', step: opsStep('gaps', 'build', 'village', ['builder'], 1, { block: '_wall', count: 6 }) },
         { when: 'shields', at: 'probe', step: opsStep('storm', 'hold', 'village', ['fighter'], 3, { sec: 120, waves: 2, guards: 4, troops: E5_MATRES }) },
-        { when: 'refuge', at: 'kitchen', step: opsStep('hands', 'calm', 'village', ['colony'], 2, { item: OPS_BREAD, troops: E5_PRIESTS, guards: 5 }) },
+        { when: 'refuge', at: 'kitchen', step: opsStep('hands', 'calm', 'village', ['colony'], 2, { item: OPS_BREAD, troops: E5_FOLK, guards: 5 }) },
         { when: 'e5_captive.treaty', at: 'outposts', step: opsStep('promise', 'go', 'e5_ridge', ['explorer'], 2, {}) },
         { when: 'thin', before: 'probe', step: opsStep('breach', 'clear', 'village', ['fighter'], 3, { troops: E5_MATRES, guards: 6 }) }
       ]
@@ -230,7 +233,7 @@ Object.assign(OPS, {
         opsStep('lines', 'build', 'e5_ridge', ['builder'], 3, { block: '_wall', count: 12 }),
         opsStep('charges', 'use', 'e5_keen', ['builder', 'explorer'], 3, { caches: 4, item: OPS_CHARGE, label: true, sneak: true, spread: 26 }),
         opsStep('matres', 'clear', 'e5_keen', ['fighter'], 3, { troops: E5_MATRES, guards: 9 }),
-        opsStep('wounded', 'escort', 'e5_yard', ['explorer', 'fighter', 'colony'], 4, { from: 'e5_ridge', people: 'atreides_trooper', radius: 18, wounded: 5, friends: 2, ambush: 4, troops: E5_MATRES }),
+        opsStep('wounded', 'escort', 'e5_yard', ['explorer', 'fighter', 'colony'], 4, { from: 'e5_ridge', people: 'atreides_trooper@tegveteran', radius: 18, wounded: 5, friends: 2, ambush: 4, troops: E5_MATRES }),
         opsStep('gate', 'hold', 'e5_yard', ['fighter'], 6, { sec: 300, waves: 3, guards: 5, troops: E5_MATRES, scene: 'e5_ship' }),
         opsStep('names', 'give', 'e5_yard', ['colony'], 1, { items: [[OPS_WATER, 16], [OPS_WOOL, 12]] })
       ]
@@ -349,7 +352,7 @@ Object.assign(OPS, {
         opsStep('names', 'search', 'e5_keep', ['explorer'], 3, { caches: 6, need: 3, spread: 34 }),
         opsStep('purse', 'give', 'e5_keep', ['colony'], 1, { items: [[OPS_SOLARI, 60]] }),
         opsStep('informers', 'clear', 'e5_keep', ['fighter'], 3, { troops: ['harkonnen_trooper', 'harkonnen_rifleman'], guards: 8 }),
-        opsStep('column', 'escort', 'e5_field', ['explorer', 'fighter'], 4, { from: 'e5_keep', people: 'atreides_trooper', radius: 18, wounded: 5, friends: 2, ambush: 4, troops: E5_MATRES })
+        opsStep('column', 'escort', 'e5_field', ['explorer', 'fighter'], 4, { from: 'e5_keep', people: 'atreides_trooper@tegveteran', radius: 18, wounded: 5, friends: 2, ambush: 4, troops: E5_MATRES })
       ]
     }
   },
@@ -370,7 +373,7 @@ Object.assign(OPS, {
         opsStep('robes', 'give', 'temple', ['colony'], 2, { items: [[OPS_WOOL, 16], [OPS_SOLARI, 20]] }),
         opsStep('lights', 'build', 'e5_keen', ['builder'], 2, { block: 'lantern', count: 8 }),
         opsStep('sermon', 'go', 'e5_keen', ['explorer'], 1, {}),
-        opsStep('doubters', 'calm', 'e5_keen', ['colony'], 2, { item: OPS_BREAD, troops: E5_PRIESTS, guards: 6 }),
+        opsStep('doubters', 'calm', 'e5_keen', ['colony'], 2, { item: OPS_BREAD, troops: E5_FOLK, guards: 6 }),
         opsStep('masters', 'clear', 'e5_ridge', ['fighter'], 3, { troops: E5_FACES, guards: 8 })
       ]
     }

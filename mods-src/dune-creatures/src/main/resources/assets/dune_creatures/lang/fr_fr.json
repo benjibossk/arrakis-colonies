@@ -55,5 +55,7 @@
   "entity.dune_creatures.laza_tiger": "Tigre laza",
   "item.dune_creatures.laza_tiger_spawn_egg": "Œuf d'apparition : Tigre laza",
   "entity.dune_creatures.moor_goat": "Chèvre des landes",
-  "item.dune_creatures.moor_goat_spawn_egg": "Œuf d'apparition : Chèvre des landes"
+  "item.dune_creatures.moor_goat_spawn_egg": "Œuf d'apparition : Chèvre des landes",
+  "entity.dune_creatures.d_wolf": "Loup D",
+  "item.dune_creatures.d_wolf_spawn_egg": "Œuf d'apparition : Loup D"
 }
