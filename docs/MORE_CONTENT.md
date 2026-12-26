@@ -1079,3 +1079,47 @@ causeway, the shed, the lift and the lights), the explorer three (causeway, towe
 | Commissions | 2.5 / 5.0 | 0.5 / 0.9 | 0.2 / 0.5 | 1.8 / 3.7 |
 
 This is half of the hope of the recount (10 h for the builder). `/dune_mission times` gives the real time of each step: measure two cards before trusting this.
+
+## Trials of flying machines (built)
+
+`/dune_trials`, or the button at the CHOAM counter. Cards and rules in `dune_trials_engine.js`, game side in
+`dune_trials.js`, test in `tools/test_trials.js`. This is track 2 of the recount of the hours. **Not flown in the game yet.**
+
+A client asks for a machine that does something in the air. The player builds it with Create Aeronautics, stands on it and
+presents it, and presents its load the same way. He has it measured as often as he likes. During the trial the bar shows
+what fails and its measure, and how long the rest was held. A refusal lists every condition missed, and costs nothing.
+
+| Trial | Era | Before the start | In the air |
+| --- | --- | --- | --- |
+| Heavy lift | 1 | a load of 150 kpg and half the craft | 12 blocks up, 15 s |
+| The hanging eye | 1 | no propeller, no levitite, 100 kpg | same height and place for 60 s, nobody aboard |
+| A narrow rock | 1 | 11 blocks long, on a top of 25 squares | stands alone, goes straight up, comes back on it |
+| Off balance | 2 | a load hung 4 blocks from the centre | carried level for 20 s |
+| Turn in place | 2 | 13 blocks long | half a turn within 5 blocks, then stops |
+| The empty courier | 2 | 120 kpg | 20 s straight and level with nobody aboard |
+| Clean release | 3 | a hooked load | the load goes, the craft stays level for 15 s, nobody aboard |
+| Wormsign | 3 | a hooked load of 100 kpg on the sand | 12 blocks up within 25 s of a bell nobody can foresee |
+| Handle as glass | 3 | a hooked load | up, down and released, never faster than 1.5 blocks a second |
+| One engine lost | 4 | four propellers, no hot air, no levitite | the strongest one is named, shut down, and the craft holds 20 s |
+
+Choices made:
+
+- Everything is read from the craft: mass, centre, attitude and box (Sable), thrust and gas (Aeronautics), ropes (the chain of Sable). The craft is never moved, pushed, repaired nor changed.
+- Conditions must hold together. When one slips the count starts again, and only a few faults end a trial at once (a roll at the release, a jolt of the glass).
+- Left out because they could not be measured without touching the craft, or judged the pilot: landing with all engines dead, gusts, docking two craft, flying low.
+- Loads and sizes grow with the number of players when the trial is taken, up to four. The pay is shared, given once for a team.
+- A craft presented by a team cannot be presented by another. The helm of a ship kit is refused.
+- A restart, a craft out of sight or nobody online stops the trial without a count. With no trial taken the server reads nothing.
+- Pay: 5 solari for a planned minute, 300 an hour, 2825 in all.
+
+Known limits: a typewriter left on the ground can still steer a craft that should fly alone; one craft may serve for several trials of its own team;
+a craft held from the side by a wall is not seen as held.
+
+Hours, guessed: the 10 cards are planned at 565 min, **9.4 h**. As above a quarter is the low case and a half the probable one.
+The builder does all 10, the explorer three (eye, rock, courier), the fighter wormsign, the colony the heavy lift.
+
+| Hours added, low / probable | Builder | Explorer | Fighter | Colony |
+| --- | --- | --- | --- | --- |
+| Trials of flying machines | 2.4 / 4.7 | 0.6 / 1.3 | 0.2 / 0.4 | 0.3 / 0.5 |
+
+This is under the hope of the recount (8 h for the builder). `/dune_mission times` gives the real time of each step.

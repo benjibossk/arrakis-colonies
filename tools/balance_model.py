@@ -321,6 +321,13 @@ def main():
     rule(len(mins_c) >= 12, 'commissions: fewer than 12 cards read')
     rule(rate_c * 60 <= 400, 'commissions: an hour of building pays more than an hour of trade')
     print('\nCOMMISSIONS  %d cards once each, %.1f h planned (a guess), %d solari an hour, %d in all for the whole team' % (len(mins_c), sum(mins_c) / 60, rate_c * 60, rate_c * sum(mins_c)))
+    # Trials of flying machines: each card once, all of the pay at once (dune_trials_engine.js)
+    fly = JS('dune_trials_engine')
+    rate_f = num(fly, r'rate: (\d+)')
+    mins_f = [sum(int(x) for x in m.split(',')) for m in re.findall(r' min: \[([\d, ]+)\]', fly)]
+    rule(len(mins_f) >= 10, 'trials: fewer than 10 cards read')
+    rule(rate_f * 60 <= 400, 'trials: an hour of building pays more than an hour of trade')
+    print('TRIALS       %d cards once each, %.1f h planned (a guess), %d solari an hour, %d in all for the whole team' % (len(mins_f), sum(mins_f) / 60, rate_f * 60, rate_f * sum(mins_f)))
 
     print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
     return 1 if bad and '--check' in sys.argv else 0

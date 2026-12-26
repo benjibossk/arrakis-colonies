@@ -213,6 +213,7 @@ New act: design of a craft. Nearest: the carryall that lifts the harvester, whic
 Lore pages: "Carryall", "Ornithopter", "Spice mining".
 Files: new `dune_trials_engine.js`, `dune_trials.js`; `dune_schematics.js` for the parts.
 Risk: the highest technical one. This count did not check if a script can read the mass and the height of such a craft, nor its cost on the server. Half a day of trial first; stop if it fails.
+Built, not flown in the game yet: ten trials, 9.4 h planned, 2.4 to 4.7 h probable for the builder. See "Trials of flying machines (built)" in `MORE_CONTENT.md`. Mass, height, tilt, ropes and thrust can be read by a script; the cost is nothing while no trial is taken.
 
 **3. Quarters.** The council asks for a plan of the town: short ways from home to work, guards who see each other, water near each home, a quarter for each rank. The player moves streets and buildings and compares two plans. 5 plans at 1 h.
 New act: town planning. Nearest: council matters, which ask for one building at a time.
