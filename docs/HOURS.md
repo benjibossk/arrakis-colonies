@@ -10,10 +10,14 @@ Target of the owner: at least 200 active hours for each kind of player, no upper
 | --- | --- | --- | --- | --- |
 | Before, one player alone, low / probable | 24 / 72 | 21 / 63 | 20 / 66 | 25 / 83 |
 | **Now, one player alone, low / probable** | **40 / 115** | **32 / 90** | **31 / 93** | **36 / 111** |
+| **With everything built since, alone, low / probable** (below) | **48 / 131** | **37 / 101** | **35 / 102** | **41 / 123** |
 | Now, each player of a group of four (guess) | 32 / 91 | 27 / 77 | 28 / 82 | 30 / 91 |
 | Missing to 200, alone, probable | 85 | 110 | 107 | 89 |
 | Now, plus the unbuilt additions and the eight tracks of section 7, probable | 155 | 118 | 118 | 133 |
 
+- "Everything built since" adds to the row above the 18 later missions, the commissions, the trials of flying machines and the crossings, with the
+  figures of `MORE_CONTENT.md`. It is a sum of calculations, not a new count, and the last three were not timed by anyone. The rows below and the
+  sections after this one do not hold it yet.
 - No profile is at 200 hours. In the probable reading each is at about half of it; in the low reading, at a sixth to a fifth.
 - The new work brought 24 to 42 probable hours a profile. Half of it for three profiles is the story: 35 more missions in one game.
 - The eight tracks do not reach 200 for anyone.
