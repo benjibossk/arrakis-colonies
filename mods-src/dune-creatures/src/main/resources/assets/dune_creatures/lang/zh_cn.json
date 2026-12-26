@@ -55,5 +55,7 @@
   "entity.dune_creatures.laza_tiger": "拉扎虎",
   "item.dune_creatures.laza_tiger_spawn_egg": "拉扎虎刷怪蛋",
   "entity.dune_creatures.moor_goat": "荒原山羊",
-  "item.dune_creatures.moor_goat_spawn_egg": "荒原山羊刷怪蛋"
+  "item.dune_creatures.moor_goat_spawn_egg": "荒原山羊刷怪蛋",
+  "entity.dune_creatures.d_wolf": "D狼",
+  "item.dune_creatures.d_wolf_spawn_egg": "D狼刷怪蛋"
 }

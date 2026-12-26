@@ -55,5 +55,7 @@
   "entity.dune_creatures.laza_tiger": "Laza-Tiger",
   "item.dune_creatures.laza_tiger_spawn_egg": "Spawn-Ei: Laza-Tiger",
   "entity.dune_creatures.moor_goat": "Moorziege",
-  "item.dune_creatures.moor_goat_spawn_egg": "Spawn-Ei: Moorziege"
+  "item.dune_creatures.moor_goat_spawn_egg": "Spawn-Ei: Moorziege",
+  "entity.dune_creatures.d_wolf": "D-Wolf",
+  "item.dune_creatures.d_wolf_spawn_egg": "Spawn-Ei: D-Wolf"
 }
