@@ -479,7 +479,7 @@ function opsDetail(p, run) {
   if (step.kind == 'hold') p.tell(TR('op.hold.rule', opsTime(step.sec), String(opsGrip(step))).color('gray'))
   if (step.kind == 'carry') p.tell(TR('op.carry.rule', String(run.brought), String(opsLoads(run))).color('gray'))
   if (step.kind == 'search') p.tell(TR('op.search.rule', String(opsFound(run)), String(step.need)).color('gray'))
-  if (step.kind == 'calm') p.tell(TR('op.calm.rule', Item.of(step.item).getHoverName(), String(Math.max(0, run.spawned - run.dead - run.calm))).color('gray'))
+  if (step.kind == 'calm') p.tell(TR('op.calm.rule', Item.of(step.item).getHoverName(), String(run.spawned || !step.guards ? Math.max(0, run.spawned - run.dead - run.calm) : opsGuards(step, run.n, 'standard'))).color('gray'))
   if (step.limit) p.tell(TR('op.limit', opsTime(opsLeft(run))).color('red'))
   if (step.kind == 'escort') p.tell(TR(step.people ? 'op.people' : 'op.wounded', String(opsWoundedAlive(run)), String(opsWoundedNeed(step))).color('gray'))
   if (typeof m3Detail == 'function') m3Detail(p, run) // dune_ops_acts.js
