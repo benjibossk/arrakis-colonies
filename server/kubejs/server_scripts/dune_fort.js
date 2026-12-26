@@ -7,8 +7,10 @@
 
 const FRT_SESSION = 'frt' + Math.floor(Math.random() * 1e9)
 const FRT_AIR = ['minecraft:air', 'minecraft:cave_air']
-const FRT_NATURAL = /(sand|sandstone|stone|terracotta|gravel|dirt|rock|salt|clay)$/, FRT_BUILT = /(smooth|cut|chiseled|polished|cobble)/
+const FRT_NATURAL = /(sand|sandstone|stone|terracotta|gravel|dirt|rock|salt|clay|calcite|packed_mud|dripstone_block)$/, FRT_BUILT = /(smooth|cut|chiseled|polished|cobble)/
 const FRT_FALL = 3              // a stair this high above the ground beside it gets a rail
+const FRT_PANS = 'minecraft:smooth_quartz'   // the salt pans; also the hull of a frigate, which is hollow under its skin
+const FRT_PLANTS = /(dead_bush|short_grass|tall_grass|fern|sapling)$/   // may stay under a floor: a fort only fills air
 const FRT_LOOSE = /(sand|gravel)$/   // what caves in when it lies on a void
 const FRT_SLICE = 120           // blocks put or taken back in a second
 const FRT_CLEAR = 110           // blocks between a fort and the heart of a colony
@@ -224,16 +226,26 @@ function frtMeasure(s, st, dim, plan, x0, z0, towns, sand) {
     min = Math.min(min, y)
     return y
   }
-  const plain = (x, z, y) => {
+  const clear = (x, y, z) => FRT_AIR.indexOf(opsBlockId(s, dim, x, y, z)) >= 0
+  const ground = (x, z, y) => {
     let id = opsBlockId(s, dim, x, y - 1, z)
-    if (!FRT_NATURAL.test(id) || FRT_BUILT.test(id) || (!sand && /sand$/.test(id))) return false
-    return [y, y + 1, y + 2].every(up => FRT_AIR.indexOf(opsBlockId(s, dim, x, up, z)) >= 0)
+    if (id == FRT_PANS) return [2, 3, 4, 5].every(d => !clear(x, y - d, z))
+    return FRT_NATURAL.test(id) && !FRT_BUILT.test(id) && (sand || !/sand$/.test(id))
   }
+  const plain = (x, z, y) => ground(x, z, y) && [y, y + 1, y + 2].every(up => clear(x, up, z))
+  // a plant one block high which the floor or the stair will hide
+  const hidden = (x, z, y, top) => y < top && ground(x, z, y) && FRT_PLANTS.test(opsBlockId(s, dim, x, y, z)) && clear(x, y + 1, z) && clear(x, y + 2, z)
+  let plants = []
   for (let dz = 0; dz < size; dz++) for (let dx = 0; dx < size; dx++) {
     let y = high(x0 + dx, z0 + dz)
-    if (max - min > FRT_DEEP || !plain(x0 + dx, z0 + dz, y)) return null
+    if (max - min > FRT_DEEP) return null
+    if (!plain(x0 + dx, z0 + dz, y)) {
+      if (!hidden(x0 + dx, z0 + dz, y, 999)) return null
+      plants.push(y)
+    }
     run.low.push(y)
   }
+  if (plants.some(y => y >= max)) return null
   run.y = max
   // steps down from each way in, as many as it takes
   let ok = frtDoors(run).every(d => {
@@ -243,7 +255,7 @@ function frtMeasure(s, st, dim, plan, x0, z0, towns, sand) {
       for (let c = 0; c < 2; c++) {
         let x = x0 + 1 + 2 * d.c + c, z = edge + d.dz * k, y = opsHigh(s, run, x, z)
         if (y > run.y - k + 1) { if (y > run.y + 1) return false; done++; continue }
-        if (k > FRT_STEPS || !plain(x, z, y)) return false
+        if (k > FRT_STEPS || !(plain(x, z, y) || hidden(x, z, y, run.y - k))) return false
         run.steps.push([x, z, y, run.y - k])
       }
       if (done == 2) return true

@@ -17310,7 +17310,7 @@ hash = "cbce2ddb0cb9b23d8dbbaf2f7e259d547faf6ec76373d954e16367106f7e5b28"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fort.js"
-hash = "894ba348a2fb5782be9349c6abe729876af68cc3e56978f0b78e6227d0891568"
+hash = "cd0c3789d0c526df7f81fe340476d947193be7ac9e6ff8c7a8b3311b0001dfb3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fort_engine.js"
