@@ -15,8 +15,10 @@ function pstPulls(s, dim, at, face, ours) {
   ;[at, head, far].forEach(c => { seen[c.getX() + ',' + c.getY() + ',' + c.getZ()] = true })
   for (let i = 0; i < list.length; i++) {
     let c = list[i], id = opsBlockId(s, dim, c.getX(), c.getY(), c.getZ())
-    if (ours(c)) return true
-    if (id == 'minecraft:air' || id == 'minecraft:cave_air') continue
+    // air is never drawn: a cell of air of a fort beside the slime stops nothing
+    if (/^minecraft:(cave_|void_)?air$/.test(id)) continue
+    // what moves is neither taken from what is kept nor drawn into it
+    if (ours(c) || ours(c.relative(way))) return true
     add(c.relative(way))
     if (/(slime|honey)_block$/.test(id)) [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].forEach(d => add(c.offset(d[0], d[1], d[2])))
   }
