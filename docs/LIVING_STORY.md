@@ -467,6 +467,39 @@ The last line comes from stand-in players with a fixed skill and a fixed seed, e
 - **Not in this slice:** the other six lands, the final peace, and the choice of who governs a land that was won.
 - **Gate.** If two players who have done both lands say that the second felt like the first, stop there.
 
+### 5.9 The Guild charter: merchant voyages (first slice: three cargoes, two ports)
+
+Written, and tested on a false server only. **Nobody has played it.** The goods and worlds come from the books; the two contacts and these rules are ours. Rules: `dune_charter_engine.js`; game: `dune_charter.js`; test: `tools/test_charter.js`. Players enter by a button at the spaceport or at the CHOAM counter, or by `/dune_charter`.
+
+A voyage: sign at the spaceport of Caladan or Giedi Prime, fill eight places (cash, or credit up to 160 solari), leave, answer one incident, pass the inspector, carry the load about 130 blocks to the person who waits, and choose a price. One charter for a captain and up to three crew; two voyages at once on the server.
+
+| Cargo | What it fears | What the carrier does |
+| --- | --- | --- |
+| Pundi rice (Caladan) | It sweats while one walks, more in the rain | Stops under the open sky, in the dry |
+| Whale fur (both) | The sun | Rests it in the shade, or walks at night |
+| Shigawire (both) | Running; it also needs a partition, one place | Walks, and crouches to tighten it |
+
+At 100 on its gauge a cargo loses a crate. A death on that road costs one crate.
+
+| Incident | Choices |
+| --- | --- |
+| A stowaway | Hide him (a crate may stay behind), pay his passage, hand him over |
+| The cold fails | Save the fur, save the rice, or give a litre of water for both |
+| A sealed box | Carry it for 40 solari, or refuse; it can be opened on the way |
+| A crate is short | Keep quiet, tell the buyer, report it to the Guild |
+
+The incident is the one met the longest ago, so the first four voyages bring four different ones. At the gate: declare (duty, secrets are lost), bribe, or hide everything behind one cargo. The inspector opens one kind of goods that changes each day; friends tell which.
+
+- **The two contacts.** Each has four chapters that ask for goods or a favour. Full price costs trust, a fair price or a gift earns it. The end depends on trust: a friend tells what the inspector opens, a mere customer is paid a little more, and a son lost at the gate closes the story of Giedi Prime.
+- **Demand comes from the war, not from dice.** An embargo by the House of the port: price x 1.5, but the goods are forbidden there: declared, the ship is turned back; the bribe doubles; a hidden load that is found loses half. A factory planned by a leader and the state of the market move the other prices. The reason is shown before loading.
+- **Prices fall** by 8 % for each crate sold and come back in five days, in the same book as the trade routes.
+- **Debt.** Half of what a voyage brings goes to the debt (all of it if the load was on credit). Whoever owes and has nothing carries a load of the Guild: no money asked, at least 20 solari of debt cleared.
+- **What stops it.** Given up: the Guild buys the load at half its cost. Sixty minutes of server time without the captain: the same, by itself, and the money waits. The person is taken away when no voyage needs them. Nothing is built.
+- **What the stand-in merchants earn,** goods and fares paid, one voyage each 25 minutes without a pause: an honest one 114 solari, then about 69, then 13. The cleverest smuggler keeps 47, under 2 solari a minute, where work elsewhere pays about 5. The kindest one loses about 75 at each of the first voyages. They are guesses, not players.
+- **Length, computed and not measured.** Both stories end in six voyages at best. Counted by the rule of the recount (a situation repeated counts 1, 0.5, 0.25, then nothing; today's trade runs taken away; x 0.46): about 14 minutes probable, 5 low.
+- **Not in this slice:** the other ports and cargoes, the CHOAM seat, rival merchants.
+- **Gate.** If two players say after four voyages that the fourth felt like the first, stop there.
+
 ## 6. The books as six eras
 
 ### 6.1 How an era works
