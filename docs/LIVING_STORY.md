@@ -739,7 +739,7 @@ Three free missions an era, in `dune_story_n1.js` (eras 3 and 4) and `dune_story
 
 ### 6.11 Fifth lot of missions: 12 more, two an era, four new acts
 
-Two free missions an era, in `dune_story_p1.js` (eras 1 to 3) and `dune_story_p2.js` (eras 4 to 6): one mainly for the explorer, one mainly for the fighter, the two profiles with the fewest hours. Like the others, they are a choice, never a lock. The rules of the new acts are in `dune_story_p0.js`, the game side in `dune_ops_acts5.js`. Built, not played in the game yet: `test_story.js` plays, cuts and loses the 24 ways on a false world, tries each new act for a fair chance and for a way round it, and plays it once on hills.
+Two free missions an era, in `dune_story_p1.js` (eras 1 to 3) and `dune_story_p2.js` (eras 4 to 6): one mainly for the explorer, one mainly for the fighter, the two profiles with the fewest hours. Like the others, they are a choice, never a lock. The rules of the new acts are in `dune_story_p0.js`, the game side in `dune_ops_acts5.js`. Each new act was played once in the game by one player; the missions around them were only skipped through to the end. `test_story.js` plays, cuts and loses the 24 ways on a false world, tries each new act for a fair chance and for a way round it, and plays it once on hills.
 
 | Era | For | Mission | Two ways |
 | --- | --- | --- | --- |
@@ -774,7 +774,7 @@ Two free missions an era, in `dune_story_p1.js` (eras 1 to 3) and `dune_story_p2
 
 ### 6.12 Sixth lot of missions: 12 more, two an era, four new acts
 
-Two free missions an era again, in `dune_story_q1.js` (eras 1 to 3) and `dune_story_q2.js` (eras 4 to 6): one mainly for the explorer, one mainly for the fighter. They are a choice, never a lock. The rules of the new acts are in `dune_story_q0.js`, the game side in `dune_ops_acts6.js`. Built, not played in the game yet: `test_story.js` plays, cuts and loses the 24 ways on a false world.
+Two free missions an era again, in `dune_story_q1.js` (eras 1 to 3) and `dune_story_q2.js` (eras 4 to 6): one mainly for the explorer, one mainly for the fighter. They are a choice, never a lock. The rules of the new acts are in `dune_story_q0.js`, the game side in `dune_ops_acts6.js`. Each new act was played once in the game by one player; the missions around them were only skipped through to the end. `test_story.js` plays, cuts and loses the 24 ways on a false world.
 
 | Era | For | Mission | Two ways |
 | --- | --- | --- | --- |
