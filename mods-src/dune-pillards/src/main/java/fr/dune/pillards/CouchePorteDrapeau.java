@@ -15,7 +15,7 @@ import java.util.regex.Pattern;
 
 /** Un soldat sur quelques-uns porte l'etendard de sa Maison dans la main gauche ; toujours le meme (UUID). */
 class CouchePorteDrapeau<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
-    private static final Pattern GARDE = Pattern.compile("citizen/([^/]+)/(?:knight|guard)\\w*\\d");
+    private static final Pattern GARDE = Pattern.compile("citizen/([^/]+)/(?:knight|guard|archer)\\w*\\d");
     private final String maison;
     private final int unSur;
 
@@ -26,23 +26,35 @@ class CouchePorteDrapeau<T extends LivingEntity, M extends HumanoidModel<T>> ext
         this.unSur = unSur;
     }
 
+    /** Les dossiers de style et les marques des scripts ne portent pas toujours le nom de la Maison. */
+    private static String normaliser(String m) {
+        return switch (m) {
+            case "benegesserit" -> "bene_gesserit";
+            case "fremenwar" -> "fremen";   // l'armee du desert porte l'etendard fremen
+            case "smugglers" -> "contrebande";
+            default -> m;
+        };
+    }
+
     @Override
     public void render(PoseStack pose, MultiBufferSource buf, int light, T e, float swing, float amount,
                        float partial, float age, float yaw, float pitch) {
         if (e.isInvisible() || Math.floorMod(e.getUUID().hashCode(), unSur) != 0 || !e.getOffhandItem().isEmpty()) return;
-        String m = maison;
+        // la marque de Maison des pillards de camp et des patrouilles prime sur la Maison du type de raid
+        String marque = PnjRenderer.marque(e);
+        String m = marque != null ? normaliser(marque.substring(5, marque.indexOf('/'))) : maison;
         if (m == null) {
             ResourceLocation tex = getTextureLocation(e);
             var r = tex == null ? null : GARDE.matcher(tex.getPath());
             if (r == null || !r.find()) return;
-            m = r.group(1);
+            m = normaliser(r.group(1));
         }
         var main = new PoseStack();
         getParentModel().leftArm.translateAndRotate(main);
         var p = main.last().pose().transformPosition(new Vector3f(1.5f / 16, 10f / 16, -1.5f / 16));
         pose.pushPose();
         pose.translate(p.x, p.y, p.z);
-        pose.mulPose(Axis.XP.rotationDegrees(180 + 6));      // y vers le haut, legere inclinaison
+        pose.mulPose(Axis.XP.rotationDegrees(180 + 6));    // y vers le haut, legere inclinaison
         pose.translate(0, -.72f, 0);
         Drapeau.dessiner(pose, buf, light, LivingEntityRenderer.getOverlayCoords(e, 0f), "porte", m, e.getId() % 13);
         pose.popPose();
