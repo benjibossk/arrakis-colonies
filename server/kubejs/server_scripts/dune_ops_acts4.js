@@ -15,7 +15,7 @@ function m7Man(s, run, st, i) {
 function m7Call(s, run, st, i, troop, key, side, x, y, z) {
   const tags = ['dop', OPS_SESSION, opsRunTag(run), 'dop_m7', 'dop_m7s' + run.step, 'dop_m7_' + i], kind = troop.split('@')
   opsCmd(s, st.dim, `summon dune_creatures:${kind[0]} ${x} ${y} ${z} {Tags:[${tags.map(t => '"' + t + '"').join(',')}],DuneSide:"${side}",DuneOrder:"hold",DunePost:[I;${x},${y},${z}],` +
-    `PersistenceRequired:1b,Invulnerable:1b,CustomNameVisible:1b,CustomName:'${TJ(key, 'yellow')}'}`)
+    `PersistenceRequired:1b,Invulnerable:1b,CustomNameVisible:1b,CustomName:'${opsDressed(key, kind[1])}'}`)
 }
 // People who wait in the place, one of each
 function m7People(s, run, st, step, at, keys) {
@@ -83,7 +83,6 @@ function m7Second(s, run, step, at, players, dt) {
     st.dim = at.dim
     opsMem.m7best = undefined
     opsMem.m7gone = opsMem.m7sec = 0
-    opsMem.m7spot = null
     s.tell(m7Rule(step).color('gold'))
   }
   if (step.kind == 'relay') m7Relaying(s, run, st, step, at, players)
@@ -119,16 +118,20 @@ function m7Tailing(s, run, st, step, players, dt) {
   let en = m7Man(s, run, st, 0)
   if (!en) {
     if (!players.some(p => opsFar(p, where) <= OPS_WAKE)) return true
+    opsMem.m7to = null
     m7Call(s, run, st, 0, step.people, 'm7.quarry', 'theirs', st.man[0], opsHigh(s, st, st.man[0], st.man[1]), st.man[1])
     return true
   }
   st.man = [Math.floor(en.x), Math.floor(en.z)]
   where = { dim: st.dim, x: en.x, z: en.z }
-  const eyes = players.filter(p => String(p.level.dimension) == st.dim).map(p => ({ d: opsFar(p, where), low: p.isCrouching() == true }))
+  const eyes = players.filter(p => !p.isSpectator() && String(p.level.dimension) == st.dim).map(p => ({ d: opsFar(p, where), low: p.isCrouching() == true }))
   const out = m7Watch(run, dt, eyes, Math.hypot(goal[0] - en.x, goal[1] - en.z) <= 4)
   if (out == 'gone') en.discard()
   else if (st.phase == 'walk') m7Lead(s, st, en, goal)
-  else if (out) en.frontOrder('hold', en.x, en.y, en.z, '')
+  else if (out) {
+    en.frontOrder('hold', en.x, en.y, en.z, '')
+    opsMem.m7to = null
+  }
   if (out && out != 'walk') s.tell(TR('m7.tail.' + out, String(M7_SEEN - st.seen)).color(out == 'seen' || out == 'lost' ? 'red' : out == 'gone' ? 'gold' : 'yellow'))
   if (out == 'lost') return false
   m7Patrol(s, run, st, step, players, where)
@@ -149,8 +152,13 @@ function m7Lead(s, st, en, goal) {
   const y = opsHigh(s, st, x, z)
   if (opsMem.m7stuck > 25) {
     opsMem.m7best = undefined
+    opsMem.m7to = null
     en.teleportTo(x + 0.5, y, z + 0.5)
   }
+  // an order stops the soldier for up to half a second: a new one only when the end of the last one is near
+  const to = opsMem.m7to
+  if (to && to.at == st.at && Math.hypot(to.x - en.x, to.z - en.z) > 6) return
+  opsMem.m7to = { at: st.at, x: x, z: z }
   en.frontOrder('hold', x, y, z, '')
 }
 
@@ -196,8 +204,8 @@ function m7Luring(s, run, st, step, at, players) {
   if (next == 'more') {
     let came = send(m7Group(run))
     st.live += came
-    // no room for anybody now: this group is still to come
-    if (!came) st.groups--
+    // no room for all of them now: the rest of this group is still to come
+    if (st.taken + st.live < m7Wanted(run)) st.groups--
     else if (st.groups > 1) s.tell(TR('m7.lure.more', String(st.groups), String(M7_GROUPS)).color('gold'))
   }
   players.forEach(p => { if (opsFar(p, at) < 90) p.setStatusMessage(TR('m7.lure.taken', String(st.taken), String(m7Wanted(run))).color('yellow')) })
@@ -216,33 +224,27 @@ function m7Machine(be) {
   })
   return { speed: Number(be.getSpeed()), gap: gap }
 }
-// The best one around the place: far enough and turning, before one that is only there
+// The best one around the place: far enough and turning, before one that is only there. The chunks know their machines: at most
+// four chunks, no block read one by one, and any height (the place may have a roof by now)
 function m7Look(s, step, at) {
-  const level = s.getLevel(at.dim), y = opsHigh(s, at, at.x, at.z)
+  const level = s.getLevel(at.dim), chunks = level.getChunkSource()
   let best = null
   const worth = m => (m.gap >= step.gap ? 2 : m.gap >= 0 ? 1 : 0) + (Math.abs(m.speed) >= M7_SPEED ? 1 : 0)
-  const read = (x, h, z) => {
-    let b = level.getBlock(x, h, z)
-    if (String(b.id) != step.block) return null
-    try { return m7Machine(b.entity) } catch (err) { console.warn('mission: engine not read: ' + err) }
-    return null
-  }
-  // the one found last time, as long as it is right: no need to look at the others
-  if (opsMem.m7spot) {
-    best = read(opsMem.m7spot[0], opsMem.m7spot[1], opsMem.m7spot[2])
-    if (best && worth(best) == 3) return best
-    best = null
-  }
-  for (let x = at.x - M7_AIR; x <= at.x + M7_AIR; x++) for (let z = at.z - M7_AIR; z <= at.z + M7_AIR; z++) for (let h = y - 6; h <= y + 6; h++) {
-    let m = read(x, h, z)
-    if (m && (!best || worth(m) > worth(best))) { best = m; opsMem.m7spot = [x, h, z] }
+  for (let cx = (at.x - M7_AIR) >> 4; cx <= (at.x + M7_AIR) >> 4; cx++) for (let cz = (at.z - M7_AIR) >> 4; cz <= (at.z + M7_AIR) >> 4; cz++) {
+    let chunk = chunks.getChunkNow(cx, cz)
+    if (chunk) chunk.getBlockEntities().forEach((pos, be) => {
+      if (!be || Math.abs(pos.getX() - at.x) > M7_AIR || Math.abs(pos.getZ() - at.z) > M7_AIR) return
+      if (typeof be.getSpeed != 'function' || String(level.getBlock(pos.getX(), pos.getY(), pos.getZ()).id) != step.block) return
+      let m = null
+      try { m = m7Machine(be) } catch (err) { console.warn('mission: engine not read: ' + err) }
+      if (m && (!best || worth(m) > worth(best))) best = m
+    })
   }
   return best
 }
 function m7Powering(s, run, st, step, at, players, dt) {
   if (!opsLoaded(s, at) || !players.some(p => opsFar(p, at) <= OPS_WAKE)) return
   opsMem.m7sec = (opsMem.m7sec || 0) + dt
-  // up to five thousand blocks read, until the right one is known: every five seconds
   if (opsMem.clock % 5 == 0) {
     let old = st.why, machine = m7Look(s, step, at), why = m7Turning(run, Math.min(10, opsMem.m7sec), machine)
     opsMem.m7sec = 0

@@ -183,6 +183,12 @@ function opsSpot(s, at, spread, taken) {
 }
 
 // ---------- soldiers ----------
+// CustomName of somebody who has a name of his own and the dress of a job (troop@job); without a job, that of the troop
+function opsDressed(key, job) {
+  const name = Object.assign(TO(key), { color: 'yellow' })
+  if (job) name.insertion = 'dune:errants/' + job
+  return JSON.stringify(name)
+}
 // height of the soldiers who are not of the common size
 const OPS_SIZE = { facedancer: .92, tleilaxu: .84 }
 // to: where the order leads, its own place without it. troop "<entity>@<job>": the same soldier in the dress of a wanderer (tools/errants_dune.py)

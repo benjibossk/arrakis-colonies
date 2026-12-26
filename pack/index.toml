@@ -17426,15 +17426,15 @@ hash = "e2f9a24a7bb7133cebf269e4dd3e1d71e6b7d31dd123b6162f255e6adf44b0c8"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops.js"
-hash = "77fdb78a79a3317c2ed2e4d82d67b1f80ffe760d6c0e8daafa2898c00a204776"
+hash = "4ec40e2f02a3475dd49b7abce823249f5813b6c49b1566cffd6368f6d7e49cea"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_acts.js"
-hash = "5d2bda0786f224dc6361aab2a2fb5bf8d01d67c65c16facce3f726969e519ea1"
+hash = "67a8909d4426b1040584d11f910ddd6ba3683ebd4df08972cbb50270b84eac8e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_acts4.js"
-hash = "fcb21bd063d614d0ed5b9cfe76fc294e4dcaa1dcacdf49f43054e670165e22a6"
+hash = "1318ff05bd24bce7861bdba9dda1a780d056e3c2cac4cffb12b89edf1e1674eb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_engine.js"

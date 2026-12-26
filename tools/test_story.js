@@ -19,14 +19,14 @@ function mob(w, dim, type, x, y, z, tags) {
   const m = { uuid: 'm' + w.now + (w.born = (w.born || 0) + 1), type, x, y, z, dim, alive: true, order: 'hold', target: null, driver: null, nbt: null, ejectPassengers: () => { m.driver = null }, getControllingPassenger: () => m.driver,
     getPassengers: () => ({ isEmpty: () => !m.driver }), teleportTo: (a, b, c) => { m.x = a; m.y = b; m.z = c },
     getTags: () => ({ contains: t => tags.indexOf(t) >= 0 }), isAlive: () => m.alive, discard: () => { m.alive = false; w.mobs.splice(w.mobs.indexOf(m), 1) },
-    frontOrderName: () => m.order, frontOrder: (o, a, b, c) => { m.order = o; m.goal = [a, c]; if (o == 'attack') { m.x = a; m.z = c } },
+    frontOrderName: () => m.order, frontOrder: (o, a, b, c) => { m.order = o; m.goal = [a, c]; m.orders = (m.orders || 0) + 1; if (o == 'attack') { m.x = a; m.z = c } },
     getTarget: () => m.target, setTarget: t => { m.target = t }, distanceToEntity: p => p.dim == m.dim ? Math.hypot(p.x - m.x, p.z - m.z) : 1e9, tags }
   w.mobs.push(m)
   return m
 }
 function player(w, name) {
   const p = { username: name, uuid: 'u-' + name, dim: 'dune:arrakis', x: 0, y: 65, z: 0, alive: true, sneak: false, hand: 'minecraft:air', bag: {}, told: [],
-    isAlive: () => p.alive, isCreative: () => false, isSpectator: () => false, isCrouching: () => p.sneak, isPassenger: () => false, onGround: () => false /* no recall of a lost friend here: test_follow.js plays it */, tell: m => p.told.push(m), setStatusMessage: () => {},
+    isAlive: () => p.alive, isCreative: () => false, isSpectator: () => p.ghost === true, isCrouching: () => p.sneak, isPassenger: () => false, onGround: () => false /* no recall of a lost friend here: test_follow.js plays it */, tell: m => p.told.push(m), setStatusMessage: () => {},
     get level() { return { dimension: p.dim } }, get mainHandItem() { return { id: p.hand } } }
   w.players.push(p)
   return p
@@ -46,6 +46,11 @@ function boot(w) {
     getBlock: (x, y, z) => ({ x, y, z, forced: w.edge !== undefined && x > w.edge ? w.forced = (w.forced || 0) + 1 : 0, id: w.blocks[w.key(dim, x, y, z)] || (y < 65 ? (w.water ? 'minecraft:water' : 'dune:sand') : 'minecraft:air'), level: { dimension: dim },
       entity: w.engines && w.engines[w.key(dim, x, y, z)] || (w.full && w.full[w.key(dim, x, y, z)] ? {} : null), getInventory: () => ({ getSlots: () => 1, getStackInSlot: () => ({ isEmpty: () => false }) }),
       blockState: { canBeReplaced: () => y >= 65 && (w.blocks[w.key(dim, x, y, z)] || 'minecraft:air') == 'minecraft:air' } }),
+    // the machines of Create, as their chunk knows them
+    getChunkSource: () => ({ getChunkNow: (cx, cz) => ({ getBlockEntities: () => ({ forEach: fn => Object.keys(w.engines || {}).forEach(k => {
+      const [d, x, y, z] = k.split('|').map((v, i) => i ? +v : v)
+      if (d == dim && x >> 4 == cx && z >> 4 == cz) fn({ getX: () => x, getY: () => y, getZ: () => z }, w.engines[k])
+    }) }) }) }),
     getEntities: () => w.mobs.filter(m => m.dim == dim), getUncachedNoiseBiome: (x, y, z) => ({ getRegisteredName: () => w.biome ? w.biome(x * 4, z * 4) : 'dune:rock' }),
     findNearestMapStructure: (tag, at) => { w.asked[tag] = dim; const apart = 700 + 600 * Object.keys(w.asked).indexOf(tag); return w.find ? { getX: () => at.x + apart, getZ: () => at.z + 700 } : null }
   })
@@ -62,7 +67,7 @@ function boot(w) {
       else w.blocks[k] = m[4]
     } else if (m = c.match(/^summon dune_(?:creatures|vehicles):(\S+) (\S+) (\S+) (\S+) \{Tags:\[([^\]]*)\]/)) {
       assert(!/undefined|NaN/.test(c), c)
-      mob(w, dim, m[1], +m[2], +m[3], +m[4], m[5].replace(/"/g, '').split(','))
+      mob(w, dim, m[1], +m[2], +m[3], +m[4], m[5].replace(/"/g, '').split(',')).name = (c.match(/CustomName:'([^']*)'/) || [])[1] || ''
     }
   }
   const s = { persistentData: { getString: k => w.saved[k] || '', putString: (k, v) => { w.saved[k] = v }, getInt: k => k == 'dune_front_soldiers' ? 0 : 1 }, getLevel: level, runCommandSilent: run,
@@ -816,6 +821,62 @@ assert(/!ent\.tags\.contains\('dop_foe'\)\) killReps/.test(src('dune_factions.js
     assert.strictEqual(st.sec, 0)
     assert.strictEqual(X.m7Turning(run, 5, { speed: -16, gap }), 'ok')
     assert.strictEqual(st.sec, 5)
+  }
+}
+
+// ---------- the seven kinds in the world: what the rules alone cannot tell ----------
+{
+  const at = kind => { const r = [].concat(...ways.map(([id, way]) => X.OPS[id].ways[way].map((step, n) => ({ id, way, step, n })))); return r.filter(q => q.step.kind == kind) }
+  const start = q => { const [g, p] = begin(q.id, q.way, false); for (let i = 0; i < q.n; i++) play(g, p, g.run()); return [g, p] }
+  // tail: a spectator under his nose is nobody, and an order is not repeated every second (each one stops him)
+  {
+    const [g, p] = start(at('tail')[0]), ghost = player(g.w, 'ghost')
+    ghost.ghost = true
+    const from = g.run().places[at('tail')[0].step.from]
+    goTo(p, { dim: from.dim, x: from.x + 25, z: from.z })
+    for (let i = 0; i < 12; i++) {
+      const m = person(g.w, 0)
+      if (m) { goTo(ghost, { dim: p.dim, x: m.x, z: m.z }); p.x = m.x + 25; p.z = m.z }
+      g.second()
+      walk(g.w, 'dop_m7_0', 2)
+    }
+    assert(g.run().m7.phase != 'rest' && g.run().m7.seen == 0, 'tail: a spectator stops the man or gives the others away')
+    assert(person(g.w, 0).orders < 8, 'tail: an order every second')
+  }
+  // the dress of a job: people, suspects
+  at('tail').concat(at('share')).filter(q => /@/.test(q.step.people)).forEach(q => {
+    const [g, p] = start(q), pl = g.run().places[q.step.from || q.step.place]
+    goTo(p, { dim: pl.dim, x: pl.x + 25, z: pl.z })
+    g.second(3)
+    assert(person(g.w, 0).name.indexOf('dune:errants/' + q.step.people.split('@')[1]) > 0, q.id + ': ' + q.step.people + ' has no dress')
+  })
+  // power: the machine is found at any height, and not outside of the place
+  {
+    const q = at('power')[0], [g, p] = start(q), pl = g.run().places[q.step.place]
+    goTo(p, pl)
+    g.second(2)
+    machine(g, p, q.step.block, pl.x + 12, pl.z, 32, 40)
+    g.second(10)
+    assert.strictEqual(g.run().m7.why, 'none')
+    const k = Object.keys(g.w.engines)[0], e = g.w.engines[k], low = g.w.key(p.dim, pl.x - 9, 40, pl.z + 9)
+    g.w.engines = { [low]: e }
+    g.w.blocks[low] = q.step.block
+    g.second(10)
+    assert.strictEqual(g.run().m7.why, 'ok', 'power: a machine under a roof is not seen')
+  }
+  // lure: a planet full of soldiers sends them four by four, and that does not use up the groups
+  {
+    const q = at('lure')[0], [g, p] = start(q), pl = g.run().places[q.step.place]
+    for (let i = 0; i < 200; i++) mob(g.w, pl.dim, 'x', 9999, 65, 9999, ['dune_front'])
+    const run = g.run()
+    run.n = 6
+    run.diff = 'harsh'
+    g.w.saved[Object.keys(g.w.saved).find(k => g.w.saved[k].indexOf('"run"') >= 0)] = JSON.stringify(Object.assign(JSON.parse(g.w.saved[Object.keys(g.w.saved).find(k => g.w.saved[k].indexOf('"run"') >= 0)]), { run }))
+    goTo(p, pl)
+    g.second(6)
+    const st = g.run().m7
+    assert(X.m7Wanted(g.run()) > 4, 'lure: this case needs a large group')
+    assert(st.live >= X.m7Wanted(g.run()) && st.groups == 1, `lure: ${st.live} came, ${st.groups} groups gone`)
   }
 }
 

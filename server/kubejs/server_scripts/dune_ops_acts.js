@@ -146,7 +146,7 @@ function m3Suspect(s, run, step, at, i) {
   if (man.at && !opsLoaded(s, { dim: at.dim, x: man.at[0], z: man.at[1] })) return
   const spot = opsSpot(s, at, 7), tags = ['dop', OPS_SESSION, opsRunTag(run), 'dop_suspect', 'dop_sus' + i]
   opsCmd(s, at.dim, `summon dune_creatures:${step.troops[0].split('@')[0]} ${spot[0]} ${spot[1]} ${spot[2]} {Tags:[${tags.map(t => '"' + t + '"').join(',')}],DuneSide:"ours",DuneOrder:"hold",DunePost:[I;${spot[0]},${spot[1]},${spot[2]}],` +
-    `PersistenceRequired:1b,Invulnerable:1b,CustomNameVisible:1b,CustomName:'${TJ('m3.role.' + man.role, 'yellow')}'}`)
+    `PersistenceRequired:1b,Invulnerable:1b,CustomNameVisible:1b,CustomName:'${opsDressed('m3.role.' + man.role, step.troops[0].split('@')[1])}'}`)
   man.at = [spot[0], spot[2]]
 }
 function m3Judging(s, run, step, at, players) {
