@@ -405,6 +405,41 @@ const spent = []
   clean(game)
 }
 
+// ---------- the real relief of Arrakis: a slope of ten blocks under the fort, a foot, stairs, and the slope given back as it was ----------
+{
+  const game = start(67, ['Aya']), p = game.P[0], { g, s, w } = game
+  // one block up every `every` blocks to the south; only what the fort puts is really in the list
+  const slope = every => {
+    const rock = { id: 'minecraft:sandstone', box: null }
+    w.blocks = new Proxy({}, { get: (own, k) => {
+      if (own[k] || typeof k != 'string') return own[k]
+      const at = k.split(',').map(Number)
+      return at.length == 3 && at[1] >= GROUND && at[1] < GROUND + Math.floor((at[2] + 150) / every) ? rock : undefined
+    } })
+    p.y = GROUND + Math.floor(150 / every)
+    return JSON.stringify(w.blocks)
+  }
+  slope(1)
+  g.frtGo(s, p, 'well', false)
+  assert(told(p, 'no.steep') && !runOf(game), 'a cliff is refused, and the towns are not blamed')
+  const before = slope(2)
+  g.frtGo(s, p, 'well', false)
+  const run = runOf(game)
+  assert(run, 'a slope takes a fort: ' + p.told.slice(-3))
+  assert(run.y - Math.min(...run.low) >= 8, 'it is a real slope')
+  until(game, 120, () => runOf(game).phase != 'lay', 'the fort is laid')
+  g.frtAll(runOf(game)).forEach(a => assert(a[1] <= run.y || w.blocks[a.join()], 'nothing missing'))
+  g.frtDoors(run).forEach(d => {
+    const mine = run.steps.filter(a => (a[1] < run.z) == (d.dz < 0) && Math.abs(a[0] - run.x - 1.5 - 2 * d.c) < 1)
+    const far = mine.map(a => a[3]).sort((a, b) => b - a)
+    far.forEach((y, i) => assert(y == run.y - 1 - Math.floor(i / 2), 'one block down at each step'))
+  })
+  g.frtLeave ? g.frtLeave(s, p) : g.frtClose(s, g.frtLoad(s), g.frtLoad(s).runs[0], 'frt.closed')
+  p.x = run.x - 40
+  until(game, 200, () => !data(game).trash.length, 'the slope is given back')
+  assert.strictEqual(JSON.stringify(w.blocks), before, 'exactly as it was')
+  clean(game)
+}
 // ---------- no ground: towns, claims, a house; and nothing done when no fort is open ----------
 {
   const game = start(61, ['Aya']), p = game.P[0], { g, s, w } = game

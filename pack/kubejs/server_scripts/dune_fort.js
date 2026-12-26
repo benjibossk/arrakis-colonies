@@ -15,7 +15,8 @@ const FRT_NEAR = 48             // a player this near the middle is at the fort
 const FRT_GONE = 100            // its owner farther than this is away
 const FRT_AWAY = 600            // seconds away before the ground is given back; the drawing is kept
 const FRT_MUSTER = 10           // seconds for others to join an attack
-const FRT_STEPS = 4             // steps down to the ground at most
+const FRT_DEEP = 14             // blocks between the lowest and the highest square of a ground: Arrakis is never flat (8 to 14 is what a walk finds)
+const FRT_STEPS = 18            // steps down to the ground at most
 const FRT_BLOCKS = {
   floor: ['minecraft:cut_sandstone', 'minecraft:smooth_sandstone'], base: 'minecraft:sandstone', rim: 'minecraft:smooth_sandstone', bars: 'minecraft:iron_bars',
   wall: 'minecraft:mud_bricks', rampart: 'minecraft:polished_blackstone_bricks', plate: 'minecraft:light_weighted_pressure_plate', sand: 'minecraft:brown_carpet',
@@ -67,7 +68,11 @@ function frtBlockAt(run, x, y, z) {
     return step && y >= step[2] && y <= step[3] ? (y == step[3] ? FRT_BLOCKS.rim : FRT_BLOCKS.base) : null
   }
   let up = y - run.y
-  if (up < 0) return y >= run.low[dz * size + dx] ? FRT_BLOCKS.base : null
+  if (up < 0) {
+    // the foot: a layer under the floor, and walls down to the ground all around. Nothing inside: on a slope it would be thousands of blocks
+    if (y < run.low[dz * size + dx]) return null
+    return up == -1 || dx == 0 || dz == 0 || dx == size - 1 || dz == size - 1 ? FRT_BLOCKS.base : null
+  }
   let i = frtCellAt(run, x, z)
   if (i < 0) {
     if (up == 0) return FRT_BLOCKS.rim
@@ -90,7 +95,7 @@ function frtCellBlock(ch, up) {
 function frtAll(run) {
   let size = frtSize(run), out = [], top = run.y + 4
   run.steps.forEach(a => { for (let y = a[2]; y <= a[3]; y++) out.push([a[0], y, a[1]]) })
-  for (let y = run.y - 4; y <= top; y++) for (let dz = 0; dz < size; dz++) for (let dx = 0; dx < size; dx++) {
+  for (let y = run.y - FRT_DEEP; y <= top; y++) for (let dz = 0; dz < size; dz++) for (let dx = 0; dx < size; dx++) {
     if (frtBlockAt(run, run.x + dx, y, run.z + dz)) out.push([run.x + dx, y, run.z + dz])
   }
   return out
@@ -155,15 +160,12 @@ function frtMeasure(s, st, dim, plan, x0, z0, towns, sand) {
   let run = { plan: plan, grid: frtBlank(plan), dim: dim, x: x0, z: z0, y: 0, low: [], steps: [] }, size = frtSize(run), max = -999, min = 999
   if (!frtReady(s, run)) return null
   for (let dx = -8; dx <= size + 8; dx += 8) for (let dz = -8; dz <= size + 8; dz += 8) if (!frtFree(s, st, dim, x0 + dx, z0 + dz, towns)) return null
-  // a few points first: most places are not flat
   const high = (x, z) => {
     let y = opsHigh(s, run, x, z)
     max = Math.max(max, y)
     min = Math.min(min, y)
     return y
   }
-  for (let dx = 0; dx <= size; dx += size / 2) for (let dz = 0; dz <= size; dz += size / 2) high(x0 + dx, z0 + dz)
-  if (max - min > 3) return null
   const plain = (x, z, y) => {
     let id = opsBlockId(s, dim, x, y - 1, z)
     if (!FRT_NATURAL.test(id) || FRT_BUILT.test(id) || (!sand && /sand$/.test(id))) return false
@@ -171,7 +173,7 @@ function frtMeasure(s, st, dim, plan, x0, z0, towns, sand) {
   }
   for (let dz = 0; dz < size; dz++) for (let dx = 0; dx < size; dx++) {
     let y = high(x0 + dx, z0 + dz)
-    if (max - min > 3 || !plain(x0 + dx, z0 + dz, y)) return null
+    if (max - min > FRT_DEEP || !plain(x0 + dx, z0 + dz, y)) return null
     run.low.push(y)
   }
   run.y = max
@@ -192,15 +194,29 @@ function frtMeasure(s, st, dim, plan, x0, z0, towns, sand) {
   })
   return ok ? run : null
 }
+// a ground, or the reason why there is none
 function frtSite(s, st, p, plan) {
-  let dim = String(p.level.dimension), towns = frtTowns(s, dim), half = FRT_PLANS[plan].n + 1, from = Math.floor(Math.random() * 16)
-  // rock first: the worm does not come there
-  for (let k = 0; k < 96; k++) {
-    let a = (from + k % 16) * Math.PI / 8, far = [60, 80, 105][Math.floor(k / 16) % 3]
-    let run = frtMeasure(s, st, dim, plan, Math.floor(p.x + Math.cos(a) * far) - half, Math.floor(p.z + Math.sin(a) * far) - half, towns, k >= 48)
+  let dim = String(p.level.dimension), towns = frtTowns(s, dim), wide = 2 * FRT_PLANS[plan].n + 2, from = Math.floor(Math.random() * 16), sites = [], free = false
+  for (let k = 0; k < 48; k++) {
+    let a = (from + k % 16) * Math.PI / 8, far = [60, 80, 105][Math.floor(k / 16)], low = 999, high = -999
+    let x0 = Math.floor(p.x + Math.cos(a) * far) - wide / 2, z0 = Math.floor(p.z + Math.sin(a) * far) - wide / 2
+    if (!frtReady(s, { plan: plan, dim: dim, x: x0, z: z0 })) continue
+    if (!frtFree(s, st, dim, x0 + wide / 2, z0 + wide / 2, towns)) continue
+    free = true
+    for (let i = 0; i < 25; i++) {
+      let y = opsHigh(s, { dim: dim }, x0 + Math.floor((i % 5) * (wide - 1) / 4), z0 + Math.floor(Math.floor(i / 5) * (wide - 1) / 4))
+      low = Math.min(low, y)
+      high = Math.max(high, y)
+    }
+    if (high - low <= FRT_DEEP) sites.push({ x: x0, z: z0, rise: high - low })
+  }
+  sites.sort((a, c) => a.rise - c.rise)
+  // rock first: the worm does not come there. The flattest first, and not all of them: each one is read square by square
+  for (let k = 0; k < 2; k++) for (let i = 0; i < sites.length && i < 24; i++) {
+    let run = frtMeasure(s, st, dim, plan, sites[i].x, sites[i].z, towns, k == 1)
     if (run) return run
   }
-  return null
+  return free ? 'steep' : 'site'
 }
 
 // ---------- a fort begins and ends ----------
@@ -210,7 +226,7 @@ function frtBegin(s, p, kind, plan, more) {
   if (String(p.level.dimension) != OPS_ARRAKIS) { p.tell(TR('frt.no.arrakis').color('red')); return null }
   if (st.runs.length >= FRT_GROUNDS) { p.tell(TR('frt.no.room').color('red')); return null }
   let run = frtSite(s, st, p, plan)
-  if (!run) { p.tell(TR('frt.no.site').color('red')); return null }
+  if (typeof run == 'string') { p.tell(TR('frt.no.' + run).color('red')); return null }
   st.num++
   Object.assign(run, { num: st.num, kind: kind, owner: frtId(p), name: String(p.username), phase: 'lay', tool: 'wall', held: {}, way: [], fails: 0, tries: 0, sec: 0, away: 0, spent: {}, miss: {}, players: {} }, more)
   st.runs.push(run)
@@ -786,7 +802,7 @@ function frtOwn(s, dim, x, y, z, wide) {
     if (run.dim != dim) return false
     let size = frtSize(run), dx = x - run.x, dz = z - run.z, more = wide || 0
     if (dx < -more || dz < -more || dx >= size + more || dz >= size + more) return run.steps.some(a => a[0] == x && a[1] == z && y >= a[2] && y <= a[3] + 2)
-    return more ? y > run.y - 8 && y < run.y + 12 : y >= run.low[dz * size + dx] && y <= run.y + 8
+    return more ? y > run.y - FRT_DEEP - 4 && y < run.y + 12 : y >= run.low[dz * size + dx] && y <= run.y + 8
   }) || null
 }
 const frtTouch = e => e.server ? frtOwn(e.server, String(e.block.level.dimension), e.block.x, e.block.y, e.block.z, 0) : null
