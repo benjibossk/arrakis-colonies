@@ -2704,6 +2704,7 @@
   "dune.dig.idle": "No hay excavación abierta. /dune_dig start, en Arrakis.",
   "dune.dig.lost": "No se puede situar el campamento por ahora. Inténtalo desde otro lugar.",
   "dune.dig.moved": "Ese terreno está construido o ha cambiado. Hay que releer el expediente.",
+  "dune.dig.near": "Este terreno no sirve. El yacimiento está muy cerca, en x %s, z %s.",
   "dune.dig.seeking": "Se está leyendo el expediente...",
   "dune.dig.building": "El campamento está quedando al descubierto.",
   "dune.dig.how": "Cepilla una casilla para abrir su siguiente capa (%1$s aperturas). Agachado, cepilla para sondear (%2$s sondeos). Clava una valla para sujetar la arena suelta.",

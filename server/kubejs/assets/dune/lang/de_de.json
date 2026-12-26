@@ -2704,6 +2704,7 @@
   "dune.dig.idle": "Keine Grabung offen. /dune_dig start auf Arrakis.",
   "dune.dig.lost": "Das Lager lässt sich gerade nicht verorten. Versucht es von anderswo.",
   "dune.dig.moved": "Der Boden ist bebaut oder verändert. Die Akte muss neu gelesen werden.",
+  "dune.dig.near": "Dieser Boden taugt nicht. Die Stätte liegt ganz nah, bei x %s, z %s.",
   "dune.dig.seeking": "Die Akte wird gelesen...",
   "dune.dig.building": "Das Lager wird freigelegt.",
   "dune.dig.how": "Ein Feld bürsten öffnet die nächste Schicht (%1$s Öffnungen). Geduckt bürsten sondiert (%2$s Sonden). Ein Zaun hält den losen Sand.",

@@ -2651,6 +2651,7 @@
   "dune.dig.idle": "Aucune fouille en cours. /dune_dig start, sur Arrakis.",
   "dune.dig.lost": "Impossible de situer le camp pour l'instant. Réessayez depuis un autre endroit.",
   "dune.dig.moved": "Ce terrain est bâti ou a changé. Il faut relire le dossier.",
+  "dune.dig.near": "Ce terrain ne convient pas. Le site est tout près, en x %s, z %s.",
   "dune.dig.seeking": "Le dossier est en cours de lecture...",
   "dune.dig.building": "Le camp se découvre.",
   "dune.dig.how": "Brossez une case pour ouvrir sa couche suivante (%1$s ouvertures). Accroupi, brossez pour sonder (%2$s sondages). Plantez une barrière pour tenir le sable meuble.",

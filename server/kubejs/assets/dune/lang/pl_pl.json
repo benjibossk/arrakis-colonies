@@ -2704,6 +2704,7 @@
   "dune.dig.idle": "Nie trwają żadne wykopaliska. /dune_dig start na Arrakis.",
   "dune.dig.lost": "Na razie nie da się ustalić położenia obozu. Spróbujcie z innego miejsca.",
   "dune.dig.moved": "Ten teren jest zabudowany lub zmieniony. Trzeba znów przeczytać akta.",
+  "dune.dig.near": "Ten teren się nie nadaje. Stanowisko jest tuż obok, x %s, z %s.",
   "dune.dig.seeking": "Trwa czytanie akt...",
   "dune.dig.building": "Obóz się odsłania.",
   "dune.dig.how": "Omiećcie pole, by otworzyć kolejną warstwę (zostało otwarć: %1$s). Kucając, omiećcie, by sondować (sondy: %2$s). Płotek przytrzyma luźny piasek.",

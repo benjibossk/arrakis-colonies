@@ -2704,6 +2704,7 @@
   "dune.dig.idle": "Nenhuma escavação aberta. /dune_dig start, em Arrakis.",
   "dune.dig.lost": "Não é possível localizar o acampamento agora. Tente de outro lugar.",
   "dune.dig.moved": "Esse terreno está construído ou mudou. É preciso reler o registro.",
+  "dune.dig.near": "Este terreno não serve. O sítio fica bem perto, em x %s, z %s.",
   "dune.dig.seeking": "O registro está sendo lido...",
   "dune.dig.building": "O acampamento está sendo revelado.",
   "dune.dig.how": "Escove uma casa para abrir a próxima camada (%1$s aberturas). Agachado, escove para sondar (%2$s sondagens). Finque uma cerca para segurar a areia solta.",

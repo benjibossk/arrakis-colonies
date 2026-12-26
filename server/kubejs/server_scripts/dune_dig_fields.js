@@ -118,7 +118,7 @@ function dffGround(lvl, id, x, z) {
     low = Math.min(low, y)
     high = Math.max(high, y)
     if (high - low > DFM_UNDER - 1) return null
-    if (dx % 3 == 0 && dz % 3 == 0 && !deepNatural(String(lvl.getBlock(c.x + dx, y, c.z + dz).id))) return null   // dune_storms.js
+    if (!deepNatural(String(lvl.getBlock(c.x + dx, y, c.z + dz).id))) return null   // dune_storms.js
     if ((dx % 8 == 0 || dx == b.w - 1) && (dz % 8 == 0 || dz == b.d - 1) && !greenFree(lvl, c.x + dx, c.z + dz)) return null   // dune_green.js
   }
   return dffHeldAt(lvl, id, { x: x, z: z, base: high }) ? null : high
@@ -126,23 +126,18 @@ function dffGround(lvl, id, x, z) {
 function dffPrepare(s, data) {
   const run = data.run, site = data.site, lvl = s.getLevel('dune:arrakis'), id = run.site
   if (!dffLoaded(lvl, id, site)) return
-  // the exact place, else one close by: nobody walks twice for a dune
-  let base = null, x = site.x, z = site.z
-  for (let i = 0; base == null && i < 25; i++) {
-    x = site.x + (i % 5 < 3 ? i % 5 : 2 - i % 5) * 14
-    z = site.z + (Math.floor(i / 5) < 3 ? Math.floor(i / 5) : 2 - Math.floor(i / 5)) * 14
-    base = dffGround(lvl, id, x, z)
-  }
-  if (base == null) {
+  const found = digNearPlace(s, data, (x, z) => dffGround(lvl, id, x, z))
+  if (found == 'wait') { digSave(s); return }
+  if (!found) {
     run.phase = 'seek'
     site.tries = 0
     digTell(s, run, TR('dig.moved').color('gray'))
     digSave(s)
     return
   }
-  site.x = x
-  site.z = z
-  site.base = base
+  site.x = found.x
+  site.z = found.z
+  site.base = found.base
   if (!dffSaveGround(s, lvl, data)) return
   dffBuild(s, lvl, data)
   site.things = dffThings(lvl, id, site)

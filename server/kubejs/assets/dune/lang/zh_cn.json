@@ -2704,6 +2704,7 @@
   "dune.dig.idle": "当前没有发掘。在厄拉科斯上输入 /dune_dig start。",
   "dune.dig.lost": "暂时无法确定营地位置。换个地方再试。",
   "dune.dig.moved": "那块地已有建筑或已改变。需要重新查阅档案。",
+  "dune.dig.near": "这块地不合适。遗址就在附近：x %s，z %s。",
   "dune.dig.seeking": "正在查阅档案……",
   "dune.dig.building": "营地正在显露。",
   "dune.dig.how": "用刷子刷一个方格可挖开下一层（剩余 %1$s 次）。潜行时刷是探测（剩余 %2$s 次）。插一根栅栏挡住松沙。",

@@ -2704,6 +2704,7 @@
   "dune.dig.idle": "Nessuno scavo aperto. /dune_dig start, su Arrakis.",
   "dune.dig.lost": "Per ora il campo non si può localizzare. Riprova da un altro luogo.",
   "dune.dig.moved": "Quel terreno è edificato o è cambiato. Bisogna rileggere il dossier.",
+  "dune.dig.near": "Questo terreno non va bene. Il sito è qui vicino, a x %s, z %s.",
   "dune.dig.seeking": "Il dossier è in lettura...",
   "dune.dig.building": "Il campo si sta scoprendo.",
   "dune.dig.how": "Spazzola una casella per aprire lo strato successivo (%1$s aperture). Accovacciato, spazzola per sondare (%2$s sondaggi). Pianta una staccionata per trattenere la sabbia.",
