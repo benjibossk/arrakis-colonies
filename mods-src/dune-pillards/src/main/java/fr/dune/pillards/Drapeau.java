@@ -17,7 +17,7 @@ import java.util.Set;
 /** Drapeaux des Maisons : la banniere du jeu (meme pied, meme forme, meme ondulation) avec la toile de la Maison.
  *  Repere : y vers le haut, bas du pied a l'origine, toile face a +z. */
 final class Drapeau {
-    static final Set<String> MAISONS = Set.of("harkonnen", "atreides", "fremen", "corrino", "contrebande", "bene_gesserit");
+    static final Set<String> MAISONS = Set.of("harkonnen", "atreides", "fremen", "corrino", "contrebande", "bene_gesserit", "synoche");
     private static final ResourceLocation PIED = ResourceLocation.withDefaultNamespace("textures/entity/banner_base.png");
     /** Hauteur d'une banniere du jeu, en blocs. */
     private static final float HAUT = 1.84f;
@@ -62,7 +62,7 @@ final class Drapeau {
         float phase = ((Util.getMillis() / 50f + graine * 13) % 100) / 100;
         toile.xRot = (-.0125f + .01f * Mth.cos(Mth.TWO_PI * phase)) * Mth.PI;
         toile.y = -32;
-        var tex = TOILES.computeIfAbsent(maison, m -> DunePillards.id("textures/drapeau/toile_" + m + ".png"));
+        var tex = TOILES.computeIfAbsent(maison, m -> m.equals("synoche")                 ? ResourceLocation.fromNamespaceAndPath("dune", "textures/entity/banner/maison_synoche_toile.png")                 : DunePillards.id("textures/drapeau/toile_" + m + ".png"));
         toile.render(pose, buf.getBuffer(RenderType.entitySolid(tex)), light, overlay);
         pose.popPose();
     }
