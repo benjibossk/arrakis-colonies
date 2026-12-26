@@ -319,14 +319,14 @@ Object.assign(OPS, {
     lose: { aim: { atreides: -2 }, pool: {} },
     ways: {
       see: [
-        opsStep('lamps', 'use', 'e5_ridge', ['builder'], 2, { caches: 4, item: OPS_COPPER, label: true, spread: 26 }),
+        opsStep('lamps', 'use', 'e5_ridge', ['builder'], 2, { caches: 4, item: OPS_COPPER, label: true, spread: 26, face: 'atreides_trooper@skywatcher' }),
         opsStep('signs', 'search', 'e5_ridge', ['explorer'], 3, { caches: 7, need: 3, spread: 34 }),
         opsStep('shadows', 'clear', 'e5_ridge', ['fighter'], 2, { troops: E5_FACES, guards: 7 }),
         opsStep('dark', 'hold', 'e5_yard', ['fighter'], 4, { sec: 180, waves: 2, guards: 4, troops: E5_FACES }),
         opsStep('water', 'give', 'e5_yard', ['colony'], 1, { items: [[OPS_WATER, 20]] })
       ],
       pace: [
-        opsStep('course', 'build', 'e5_yard', ['builder'], 2, { block: '_fence', count: 10 }),
+        opsStep('course', 'build', 'e5_yard', ['builder'], 2, { block: '_fence', count: 10, face: 'atreides_trooper@signaller' }),
         opsStep('run', 'go', 'e5_ridge', ['explorer'], 2, {}),
         opsStep('bouts', 'clear', 'e5_ridge', ['fighter'], 2, { troops: E5_BANDITS, guards: 8 }),
         opsStep('loads', 'carry', 'e5_yard', ['explorer', 'fighter'], 3, { from: 'e5_ridge', loads: 4, ambush: 3, troops: E5_BANDITS }),

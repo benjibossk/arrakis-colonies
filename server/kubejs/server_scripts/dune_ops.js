@@ -581,6 +581,7 @@ function opsSecond(s) {
   if (!players.length) return
   opsClock(run, dt, joueurs(s).map(p => String(p.username)))
   opsPrepare(s, run, players)
+  if (typeof lfcSecond == 'function') lfcSecond(s, run, players) // dune_late_faces.js
   let step = opsNow(run), at = run.places[step.place]
   let facts = { there: players.some(p => opsFar(p, at) <= opsReach(step)), arrived: 0 }
   if (step.kind == 'escort') {
