@@ -1,6 +1,46 @@
 [
  {
   "date": "2026-12-26",
+  "slug": "five-ages",
+  "title": "The story now runs through five ages",
+  "text": "The war story now goes from Dune to The Heretics, then starts a new cycle with the legacies you keep. Fronts come in six kinds. There are raids on forts, field digs, contracts, and your colony can help the war. Played by one test client. Not played yet: the colony war with a real colony, a raid from start to end on a fort, a harvest front, or two real players.",
+  "img": [
+   [
+    "2026-12-26-five-ages-1",
+    1200,
+    675,
+    640,
+    360,
+    "Squads gathered at a front depot in the desert"
+   ],
+   [
+    "2026-12-26-five-ages-2",
+    1200,
+    675,
+    640,
+    360,
+    "An old round floor uncovered by a field dig"
+   ],
+   [
+    "2026-12-26-five-ages-3",
+    1600,
+    900,
+    640,
+    360,
+    "A cart and its guards under House banners in the fourth age"
+   ],
+   [
+    "2026-12-26-five-ages-4",
+    1200,
+    675,
+    640,
+    360,
+    "The window of a second cycle listing the legacies kept"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-26",
   "slug": "war-story",
   "title": "The war story can be played",
   "text": "Each House now has a leader who plans and answers. Front operations are won with supplies, squads and a command baton, up to a great battle. Shared missions offer two ways each, convoys and outposts keep the war supplied, and a council closes each of the first two ages. Tried with one client driven by a bot, travel skipped; two real players have not tried it yet. The council window is from a game set to French.",
