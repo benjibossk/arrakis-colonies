@@ -348,6 +348,14 @@ def main():
     rule(most_x * 60 <= 400 * mins_x, 'crossings: an hour of crossing pays more than an hour of trade')
     print('\nCROSSINGS  %d roads once each, %.0f min planned (a guess), at most %d solari each: %.0f an hour' % (roads, mins_x, most_x, most_x * 60 / mins_x))
 
+    # Reading the deep sand: each kind of field paid twice, a harvest at best (dune_presage_engine.js)
+    psg = JS('dune_presage_engine')
+    mins_p = [int(m) for m in re.findall(r'\{ min: (\d+) \}', psg)]
+    rate_p, paid_p = num(psg, r'rate: (\d+)'), num(psg, r'paid: (\d+)')
+    rule(len(mins_p) >= 4, 'presage: fewer than 4 kinds of field read')
+    rule(rate_p * 60 <= 400, 'presage: an hour of reading pays more than an hour of trade')
+    print('\nPRESAGE  %d kinds %d times each, %d min planned (a guess), %d solari a minute, %d at most for a player' % (len(mins_p), paid_p, sum(mins_p) * paid_p, rate_p, sum(mins_p) * paid_p * rate_p))
+
     print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
     return 1 if bad and '--check' in sys.argv else 0
 
