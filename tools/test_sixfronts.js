@@ -6,7 +6,7 @@ const ctx = vm.createContext({ Math, Object, JSON })
 vm.runInContext(['dune_war_engine.js', 'dune_front_engine.js', 'dune_sixfronts_engine.js'].map(read).join(';\n') + `
 ;this.api = { warNew, warTurn, warForecast, warSeeded, warLandsOf, warTake, WAR_KEYS, WAR_LANDS, WAR_CAP, frontStart, frontClose, frontRewind,
   frontPay, frontAddSquad, frontEmptyPosts, frontMissing, frontLive, frontSpend, frontMen, frontMenOfFoe, FRONT_DAYS, FRONT_FOES_ALIVE,
-  SIX_AIMS, SIX_OWN, SIX_LOAD, SIX_SAB, SIX_AMB, SIX_EVA, SIX_HOLD, SIX_SEEN, sixOn, sixAim, sixScores, sixChoose, sixApply, sixPlan, sixBox,
+  SIX_AIMS, SIX_OWN, SIX_LOAD, SIX_SAB, SIX_AMB, SIX_EVA, SIX_HOLD, SIX_SEEN, sixOn, sixAim, sixScores, sixWhyNot, sixChoose, sixApply, sixPlan, sixBox,
   sixNotice, sixBegin, sixStep, sixSet, sixCharges, sixSaved, sixAsked, sixRoom, sixRoadAt, sixWalkAt, sixLanes, sixMen, sixGroups }`, ctx)
 const S = ctx.api
 const plain = x => JSON.parse(JSON.stringify(x))
@@ -21,6 +21,17 @@ const HOUSES = ['atreides', 'harkonnen', 'corrino', 'fremen', 'smugglers']
   const all = vm.runInContext(body + ';sixLook(null)', world)
   assert.strictEqual(all.live, 7, 'every fighter of the war takes room, those of a council too')
   assert.strictEqual(all.theirs.length, 1)
+}
+// ---------- a forced aim that the war does not give says why ----------
+{
+  const st = S.warNew(), lands = Object.keys(S.WAR_LANDS), house = 'harkonnen'
+  lands.forEach(l => { st.own[l] = 'corrino' })
+  st.own[lands[0]] = st.own[lands[1]] = house
+  assert.deepStrictEqual(plain(S.sixWhyNot(st, house, lands[2], 'evacuate')), ['sf_op_no_lands', 3, 2])
+  st.own[lands[2]] = house
+  const no = S.sixWhyNot(st, house, lands[3], 'evacuate'), given = S.sixScores(st, house, lands[3]).evacuate
+  assert.strictEqual(no === null, !!given)
+  if (no) assert.strictEqual(no[0], 'sf_op_no_foe')
 }
 // ---------- the choice comes from the war ----------
 // An operation of one aim, on a war that has just begun
