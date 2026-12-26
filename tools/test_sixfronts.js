@@ -358,7 +358,7 @@ function world(aim, more) {
     joueurs: s => s.players, Text: { of: text, translate: text }, TR: text, TO: () => ({}), TJ: k => k, soundAt: noop, direction: () => 'east', dvButton: () => ({}), dvTellraw: noop, CampHeightmap: {},
     dvCount: (p, id) => w.items[id] || 0, dvTake: (p, id, n) => { w.items[id] -= n }, Item: { of: (id, n) => ({ id, n }) },
     getFaction: () => 'atreides', difficultyName: () => 'standard', warGet: s => JSON.parse(s.war), warPut: (s, st) => { s.war = JSON.stringify(st) }, WAR_TONES: {},
-    fieldLoaded: () => w.loaded, deepNatural: id => id == 'minecraft:sand', deepRock: () => false, deepNear: () => w.near, DEEP_TICKET: {}, $DeepChunk: function () {}, DEEP_KINDS: {},
+    fieldLoaded: () => w.loaded, deepNatural: id => id == 'minecraft:sand', deepRock: () => false, deepNear: (s, g, d) => typeof w.near == 'function' ? w.near(g, d) : w.near, stormPlayers: () => [w.p], DEEP_TICKET: {}, $DeepChunk: function () {}, DEEP_KINDS: {},
     DEEP_ROUGH: 14, DEEP_TOP: 160, deepBiome: () => false, $Hauteur: {},
     DEEP_STEPS: { new: (s, l, r) => { r.s = w.refuse-- > 0 ? 'seek' : 'shape'; return true }, shape: (s, l, r) => { r.s = 'live'; return true }, bury: (s, l, r) => { r.s = 'clean'; return true }, clean: (s, l, r) => { r.s = 'gone'; return true } },
     wakeStart: () => { w.wakes.push('on'); return 7 }, wakeDrop: () => { w.wakes.push('off') }, addRep: noop, followFront: noop }
@@ -455,6 +455,25 @@ const stand = (w, i, at) => w.ours().filter((e, k) => at.length && k % at.length
   assert(far >= 108 && far <= 211, 'a walk from the depot, not more: ' + far)
   assert(!w.hills(rig.x + 25, rig.z + 39))
 }
+{ // someone stays on the field of the machine: they are told, and the harvest does not turn into a defence for it
+  const w = world('harvest'), mid = S.sixPlan('harvest', { x: 0, y: 64, z: 0, dx: 1, dz: 0 }, w.front().posts).rig
+  w.near = true; w.p.x = mid.x; w.p.z = mid.z
+  w.tick(1100)
+  assert.strictEqual(w.front().aim, 'harvest')
+  assert(w.told.includes('sf_rig_wait'))
+  w.near = false
+  w.tick(60)
+  assert(w.A.sixReady(w.s, w.p, w.front()))
+}
+{ // a player at the depot never holds back a far place
+  const w = world('harvest'), box = (g, d) => Math.abs(g.x + 25) < d + 13.5 && Math.abs(g.z + 39) < d + 27
+  w.refuse = 9
+  w.hills = (x, z) => x < 60 || z < 50 // flat on the diagonal only
+  w.tick(16)
+  w.near = box
+  w.tick(200)
+  assert(w.A.sixReady(w.s, w.p, w.front()), 'the machine came')
+}
 { // hills everywhere: no chunk is loaded for nothing
   const w = world('harvest')
   w.refuse = 9
@@ -510,7 +529,7 @@ const stand = (w, i, at) => w.ours().filter((e, k) => at.length && k % at.length
   assert.strictEqual(w.front().state, 'open')
   assert.strictEqual(w.front().have.powder, 0, 'the charges are out: the powder does not come back')
   w.s.players.push(w.p)
-  w.tick(12)
+  w.tick(16)
   assert.deepStrictEqual(Object.keys(w.blocks), [])
 }
 { // ambush: a charge on the road, a wall across it, the escort killed, two carts taken

@@ -16998,7 +16998,7 @@ hash = "a7e4258e899b10454d94c43198b4a9ec515f338b334b3f9b65a3197c15c92de4"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sixfronts.js"
-hash = "f5bd81f218a515d01d8515ff8e0fc84c484da4fa5884384c373c58118805e2bd"
+hash = "77d3557b8ff01d7a92d550dc6a24f2f5f762f04e9986e680131d7ea06279e710"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sixfronts_engine.js"
@@ -17010,7 +17010,7 @@ hash = "e2d1591acb1e373cfce4a5a58a5958a4d2beeb62670bb335a8360fe84ba75ff5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_storms.js"
-hash = "3bfe6938815a80a80ab5956c254beb769b5b7460731b04ae0bab65340cfb29ce"
+hash = "62e3126dec51baa442758465eb293af420302dccd36db7a1c541242bc1fc3097"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story.js"

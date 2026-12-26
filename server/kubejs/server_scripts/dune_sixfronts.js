@@ -9,7 +9,7 @@ const SIX_LOOKS = { atreides: 'atreides', harkonnen: 'harkonnen', fremen: 'freme
 const SIX_RIG = 'block_harvester'
 const SIX_RIG_SPOTS = [[0, 0], [0, 30], [0, -30], [-20, 0], [20, 0], [-20, 30], [20, -30], [-20, -30], [20, 30]]
 // Hilly ground around the planned place: flat sand is then looked for farther from the depot, nearest first
-const SIX_RIG_RINGS = [110, 135, 160, 185, 210]
+const SIX_RIG_RINGS = [130, 150, 170, 190, 210]
 const SIX_RIG_TURNS = 16                             // directions tried on each ring, the planned one first
 const SIX_RIG_FAR = 4                                // flat places tried before the operation becomes a defence
 const SIX_RIG_WAIT = 900                             // seconds before a harvest without ground becomes a defence
@@ -128,6 +128,7 @@ function sixRigHunt(s, slot, site) {
     if (!sixRigLevel(level, mid.x, mid.z)) continue
     slot.far++
     slot.site = sixRigSite(mid, 0)
+    slot.site.near = 60
     return true
   }
   return true
@@ -163,7 +164,14 @@ function sixRigSecond(s) {
       return
     }
   }
-  if (want && f.state == 'open' && !(mine && rig.s == 'live') && ++sixMem.late > SIX_RIG_WAIT) { sixMem.late = 0; sixGiveUp(s, st); return }
+  // A player on its field holds the machine back: that time is not counted, and they are told every minute.
+  // A far place only asks for 60 blocks, so that nobody at the depot is ever in the way.
+  const near = rig.near || 100, held = mine && rig.s == 'new' && deepNear(s, rig, near)
+  if (held && sixMem.clock % 60 == 0) {
+    let at = sixRigMid(rig)
+    stormPlayers(s).filter(p => Math.abs(p.x - at.x) < near + 14 && Math.abs(p.z - at.z) < near + 28).forEach(p => p.tell(TR('sf_rig_wait').color('yellow')))
+  }
+  if (want && f.state == 'open' && !held && !(mine && rig.s == 'live') && ++sixMem.late > SIX_RIG_WAIT) { sixMem.late = 0; sixGiveUp(s, st); return }
   if (!mine && (rig.s == 'new' || rig.s == 'hunt')) { sixSlotKeep(s, null); return } // nothing was touched yet
   if (!mine && rig.s == 'live') { rig.s = 'bury'; sixSlotKeep(s, slot) }
   if (rig.s == 'hunt') {
@@ -172,7 +180,7 @@ function sixRigSecond(s) {
     return
   }
   const step = DEEP_STEPS[rig.s]
-  if (!step || (rig.s == 'new' && deepNear(s, rig, 100))) return
+  if (!step || held) return
   if (!step(s, frontLevel(s), rig)) return
   if (rig.s == 'gone') { sixSlotKeep(s, null); return }
   if (rig.s == 'seek') { // this ground was refused
