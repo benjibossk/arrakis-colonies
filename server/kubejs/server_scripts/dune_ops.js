@@ -208,7 +208,7 @@ function opsSoldiers(s, dim, tag) {
 }
 // How many of the soldiers wanted may come: the limit of the planet (120) is shared with the front, the battles, the convoys
 // and the outposts. Four at least, like the front (frontFoeLimit): a full battle elsewhere may not block a mission.
-const OPS_SHARE = ['dop', 'dune_front', 'dune_battle', 'dune_field', 'drd', 'dco', 'djn', 'crs', 'hnt']
+const OPS_SHARE = ['dop', 'dune_front', 'dune_battle', 'dune_field', 'drd', 'dco', 'djn', 'crs', 'hnt', 'frt']
 function opsRoom(s, dim, want) {
   let live = 0, set = s.persistentData.getInt('dune_front_soldiers')
   s.getLevel(dim).getEntities().forEach(en => {
@@ -850,7 +850,8 @@ function opsTimes(s, p) {
   const crossed = typeof crsTimes == 'function' && crsTimes(s, p) // dune_crossing.js
   const hunted = typeof hntTimes == 'function' && hntTimes(s, p) // dune_hunt.js
   const heard = typeof dstTimes == 'function' && dstTimes(s, p) // dune_distrans.js
-  if (!opsLive(data) && !past.length && !tenders && !raided && !dug && !told && !judged && !flown && !laid && !crossed && !hunted && !heard) p.tell(TR('op.time.none').color('gray'))
+  const drawn = typeof frtTimes == 'function' && frtTimes(s, p) // dune_fort.js
+  if (!opsLive(data) && !past.length && !tenders && !raided && !dug && !told && !judged && !flown && !laid && !crossed && !hunted && !heard && !drawn) p.tell(TR('op.time.none').color('gray'))
 }
 function opsOperator(s, p, what) {
   let data = opsLoad(s)
