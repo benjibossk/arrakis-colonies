@@ -737,6 +737,41 @@ Three free missions an era, in `dune_story_n1.js` (eras 3 and 4) and `dune_story
 - **Hours (calculated, not measured).** 1.4 h low, 2.9 h probable, one way of each mission: 5 to 9 minutes low and 12 to 18 probable for one. 0.3 h of both figures is the clock of the `hold`, `guard` and `power` steps. The time of the new acts is assumed, not measured. The second ways need another cycle and are not counted.
 - **Left for later:** Junction is played on Kaitain, as before. No new model and no voice: the new places are points found on the ground.
 
+### 6.11 Fifth lot of missions: 12 more, two an era, four new acts
+
+Two free missions an era, in `dune_story_p1.js` (eras 1 to 3) and `dune_story_p2.js` (eras 4 to 6): one mainly for the explorer, one mainly for the fighter, the two profiles with the fewest hours. Like the others, they are a choice, never a lock. The rules of the new acts are in `dune_story_p0.js`, the game side in `dune_ops_acts5.js`. Built, not played in the game yet: `test_story.js` plays, cuts and loses the 24 ways on a false world, tries each new act for a fair chance and for a way round it, and plays it once on hills.
+
+| Era | For | Mission | Two ways |
+| --- | --- | --- | --- |
+| 1 | Fighter | `p1_guns` The Old Guns | Spoil the battery; or: Hold the last cave |
+| 1 | Explorer | `p1_rhythm` Without Rhythm | Cross the sand; or: Avoid the patrol |
+| 2 | Fighter | `p2_ninth` The Ninth Legion | Hold the spring; or: Bring them from the shore |
+| 2 | Explorer | `p2_guild` What the Guild Cannot See | Watch the meeting; or: Carry the warning |
+| 3 | Explorer | `p3_javid` The Master of Appointments | Watch his callers; or: Follow the accent |
+| 3 | Fighter | `p3_well` Two Clans, One Well | Face the champion; or: Make the elders speak |
+| 4 | Fighter | `p4_onn` The Festival City | Hold the gates; or: Earn a command |
+| 4 | Explorer | `p4_malky` The Man Who Said No | Clear the hills; or: Send out a false Malky |
+| 5 | Fighter | `p5_famine` The Famine Times | Hold the granary; or: Face the chief |
+| 5 | Explorer | `p5_balat` The Hidden Room | Reach the room first; or: Take the sheets back |
+| 6 | Fighter | `p6_lampadas` The Fall of Lampadas | Hold the hill; or: Buy one minute |
+| 6 | Explorer | `p6_desert` The Desert That Is Made | Follow the new desert; or: Watch the strangers |
+
+**The four new acts**
+
+| Kind | What the group does | What goes wrong |
+| --- | --- | --- |
+| `posts` | Command three squads of three soldiers around a place, for three waves. The enemy comes by two sides, one of them in force: the lookouts tell one side, the two others stay in doubt until a player goes and looks. Place the squads, then call the wave or wait two minutes | Enemies in the heart of the place for 40 seconds: lost. A squad gets one man back a wave, so one thrown away stays weak |
+| `spy` | Watch a camp of five from the hills: each person is known only from the side they face. With four known, choose one thing to spoil: the guards, the road or the stores. A later step gets lighter, the two others stay as they are | Too close, or standing while the sentries look round: seen, and a patrol comes. The fourth time, lost |
+| `cross` | Four stretches of open sand between shelters. Noise calls the worm: run, walk, duck, stop, or plant one of two thumpers. The straight way lies on drum sand, the way round is longer and watched | A full bar brings the worm: back to the last shelter. The third time, lost |
+| `bout` | A fight of guards against a champion: duck under the high one, step back from the low one, close in on the wide one, then strike. A second blow counts but makes the next guards faster | A wrong answer costs a touch, five touches lose. Arrows and friends do not count |
+
+- All four are written to go on after a restart and can be finished alone. They grow with the number of players: more enemies in `posts` (within the common limit of 120 soldiers), a champion who takes up to three touches more in `bout`. None sets a block or needs flat ground.
+- What is spoiled in a `spy` step is told on the spot and holds for this mission only.
+- Era 4 has no `cross`: most of the desert is green by then.
+- **Balance.** 230 to 240 solari and 8 reputation, as the lots before. The two of era 4 also open a count of the quota: 15 counts instead of 13, 192 spice net instead of 166, under the limit of 300 of `tools/balance_model.py`.
+- **Hours (calculated, not measured).** 1.4 h low, 3.5 h probable, one way of each mission: about 7 minutes low and 17 probable for one. Of the 3.5 h, 0.8 h is the time assumed for the new acts, which nobody has measured. The second ways need another cycle and are not counted.
+- **Left for later:** Lampadas and the new desert of Chapterhouse are played on Wallach IX: neither world exists in the pack. No new model and no voice recording.
+
 ## 7. One long loop per profile
 
 | Profile | Loop | Needs from others |

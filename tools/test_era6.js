@@ -16,7 +16,7 @@ let count = 0
 const test = (name, fn) => { try { fn() } catch (err) { err.message = name + ': ' + err.message; throw err } count++ }
 const plain = x => JSON.parse(JSON.stringify(x))
 const T0 = 1e12, ERA = 6
-const MAIN = ['e6_grove', 'e6_stones', 'e6_gammu', 'e6_junction', 'e6_murbella'], FREE = ['e6_ring', 'e6_exiles', 'e6_cage', 'e6_scytale', 'e6_memories', 'm6_futars', 'm6_streggi', 'm6_handlers', 'n6_weather', 'n6_rabbi', 'n6_orders']
+const MAIN = ['e6_grove', 'e6_stones', 'e6_gammu', 'e6_junction', 'e6_murbella'], FREE = ['e6_ring', 'e6_exiles', 'e6_cage', 'e6_scytale', 'e6_memories', 'm6_futars', 'm6_streggi', 'm6_handlers', 'n6_weather', 'n6_rabbi', 'n6_orders', 'p6_lampadas', 'p6_desert']
 const ENDS = { join: 'e6_joined', split: 'e6_war' }
 const mine = Object.keys(X.OPS).filter(id => X.OPS[id].era == ERA)
 const langs = path.join(root, '..', 'assets', 'dune', 'lang')
@@ -163,20 +163,21 @@ test('turns: every flag exists, has its text, and changes a real step', () => {
       const [op, way] = t.when.split('.')
       used[t.when] = true
       // share.<role>: a group served in this very mission (dune_story_n0.js), told on the spot
-      if (op == 'share') assert.ok(['smiths', 'bearers', 'scouts'].indexOf(way) >= 0 && X.OPS[id].ways[w].some(x => x.kind == 'share'), id + ' ' + t.when)
+      if (op == 'spy') assert.ok(['guards', 'road', 'stores'].indexOf(way) >= 0 && X.OPS[id].ways[w][0].kind == 'spy', id + ' ' + t.when) // the camp watched first (dune_story_p0.js)
+      else if (op == 'share') assert.ok(['smiths', 'bearers', 'scouts'].indexOf(way) >= 0 && X.OPS[id].ways[w].some(x => x.kind == 'share'), id + ' ' + t.when)
       else if (FLAGS.indexOf(t.when) < 0) assert.ok(X.OPS[op] && X.OPS[op].ways[way] && (FREE.indexOf(op) >= 0 || FREE.indexOf(id) >= 0 || order.indexOf(op) < order.indexOf(id)), id + ' ' + t.when)
-      if (op != 'share') assert.ok(texts['dune.e6_flag.' + t.when.replace('.', '_')], t.when)
+      if (op != 'share' && op != 'spy') assert.ok(texts['dune.e6_flag.' + t.when.replace('.', '_')], t.when)
       assert.ok(base.indexOf(t.at || t.before) >= 0, id + ' ' + w + ' ' + (t.at || t.before))
       assert.ok(!(t.at && t.before))
       if (!t.step) return assert.ok(t.at)
-      assert.ok((op == 'share' ? t.step.id == t.at : base.indexOf(t.step.id) < 0) && !own[t.step.id], id + ' ' + t.step.id + ': a new step has its own name')
+      assert.ok((op == 'share' || op == 'spy' ? t.step.id == t.at : base.indexOf(t.step.id) < 0) && !own[t.step.id], id + ' ' + t.step.id + ': a new step has its own name')
       own[t.step.id] = true
       if (['clear', 'hold', 'calm'].indexOf(t.step.kind) >= 0) assert.ok(t.step.troops.length && t.step.guards)
     })
   }))
   FLAGS.forEach(f => assert.ok(used[f], f + ' changes nothing'))
   // each way of each mission before the last ones is met again somewhere, but for the two that open the last chapters
-  MAIN.concat(FREE).filter(id => id != 'e6_murbella' && !/^[mn]6_/.test(id)).forEach(id => assert.ok(ways(id).some(w => used[id + '.' + w]), id + ' is never met again'))
+  MAIN.concat(FREE).filter(id => id != 'e6_murbella' && !/^[mnp]6_/.test(id)).forEach(id => assert.ok(ways(id).some(w => used[id + '.' + w]), id + ' is never met again'))
   Object.keys(texts).filter(k => k.indexOf('dune.e6_flag.') == 0).forEach(k => assert.ok(Object.keys(used).some(f => 'dune.e6_flag.' + f.replace('.', '_') == k), k))
 })
 
@@ -1074,7 +1075,7 @@ test('texts: what the dry land and Junction say exists, in every language', () =
   ;['back', 'far', 'port', 'home', 'water'].forEach(k => need.push('e6_dry.refused.' + k))
   ;['won', 'cut', 'lost'].forEach(k => need.push('e6_jn.last.' + k, 'e6_jn.end.' + k))
   ;['wait', 'none'].forEach(k => need.push('e6_jn.lift.' + k))
-  mine.forEach(id => Object.values(X.OPS[id].turns || {}).forEach(list => list.forEach(t => need.push(t.when.indexOf('share.') == 0 ? 'm7.share.why.' + t.when.slice(6) : 'e6_flag.' + t.when.replace('.', '_')))))
+  mine.forEach(id => Object.values(X.OPS[id].turns || {}).forEach(list => list.forEach(t => need.push(t.when.indexOf('spy.') == 0 ? 'm8.spy.why.' + t.when.slice(4) : t.when.indexOf('share.') == 0 ? 'm7.share.why.' + t.when.slice(6) : 'e6_flag.' + t.when.replace('.', '_')))))
   X.ERAS[ERA - 1].hinges.forEach(h => h.options.forEach(o => need.push('e6_end.' + h.id + '.' + o)))
   ;['dune_dry.js', 'dune_junction.js'].forEach(f => (src(f).match(/'(e6_dry|e6_jn|e6_event)\.[a-z_.]*[a-z]'/g) || []).forEach(k => need.push(k.slice(1, -1))))
   assert.ok(need.length > 150, 'only ' + need.length)
