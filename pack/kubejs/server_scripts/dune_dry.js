@@ -88,7 +88,10 @@ function dryAsk(s, p, x) {
 // ---------- the works ----------
 function dryOpens(s, x, work) {
   const stage = dryStage(x, work)
-  if (stage && stage.kind == 'deed') exodusSince(x.works[work], exodusDeeds(stage, eraLoad(s).tally))
+  if (!stage || stage.kind != 'deed') return
+  // a worm that lives there already counts: a small desert may have no room for a second one
+  const now = exodusDeeds(stage, eraLoad(s).tally)
+  exodusSince(x.works[work], stage.id == 'catch' && x.worms.length ? now - 1 : now)
 }
 function dryChoose(s, p, work, plan) {
   const x = dryRead(s)
@@ -133,7 +136,8 @@ const DRY_DO = {
     const world = String(p.level.dimension), at = exodusBarrel(p)
     if (world != DRY_DIM && world != OPS_ARRAKIS) { p.tell(TR('e6_dry.on_wallach').color('red')); return false }
     if (!at) { p.tell(TR('e5_ex.no_barrel').color('red')); return false }
-    w.got = { beat: w.got.beat || 0, at: at, world: world }
+    // the same barrel shown again: the goods it held (got.left) are not counted twice
+    if (String(w.got.at) != String(at) || w.got.world != world) w.got = { beat: w.got.beat || 0, at: at, world: world }
     dryWrite(s, x)
     p.tell(TR('e5_ex.barrel', String(at[0]), String(at[1]), String(at[2])).color('green'))
     return false
@@ -159,7 +163,7 @@ function drySite(s, p) {
     let bx = cx + dx, bz = cz + dz
     if (!lvl.hasChunk(bx >> 4, bz >> 4)) { p.tell(TR('e6_dry.refused.far').color('red')); return }
     let top = lvl.getHeight(HM.MOTION_BLOCKING_NO_LEAVES, bx, bz) - 1
-    samples.push({ water: String(lvl.getBlock(bx, top, bz).id) == 'minecraft:water', home: !greenFree(lvl, bx, bz) })
+    samples.push({ water: String(lvl.getBlock(bx, top, bz).id) == 'minecraft:water', home: !greenFree(lvl, bx, bz) || dryHall(lvl, bx, bz) })
   }
   const no = dryRefuses(samples, Math.hypot(cx - port.x, cz - port.z))
   if (no) { p.tell(TR('e6_dry.refused.' + no).color('red')); return }
@@ -180,6 +184,10 @@ function dryLeave(s, p) {
   dryWrite(s, x)
   s.tell(TR('e6_dry.left', p.username).color('yellow'))
 }
+// a school or a town of the Sisterhood
+const dryHall = (lvl, x, z) => lvl.getChunk(x >> 4, z >> 4).hasAnyStructureReferences() == true
+// a chest, a furnace, a bed: somebody lives in this piece of land, even without a claim
+const dryHeld = (lvl, x, z) => !greenFree(lvl, x, z) || dryHall(lvl, x, z) || lvl.getChunk(x >> 4, z >> 4).getBlockEntitiesPos().size() > 0
 const dryTop = (lvl, x, z) => lvl.getHeight(HM.MOTION_BLOCKING_NO_LEAVES, x, z) - 1
 const dryId = (lvl, x, y, z) => String(lvl.getBlock(x, y, z).id)
 const dryPut = (lvl, x, y, z, state) => lvl.setBlock(new $Pos(x, y, z), state, 18)
@@ -196,13 +204,13 @@ function dryDig(s, x) {
   let k = Math.floor(site.n / DRY.log), log = dryLog(s, site.id, k)
   for (let i = 0; i < DRY.batch && site.n < want; i++) {
     let c = DRY_COLUMNS[site.n], bx = site.x + c[0], bz = site.z + c[1]
-    let around = [[-3, 0], [3, 0], [0, -3], [0, 3], [0, 0]].map(d => [bx + d[0], bz + d[1]])
+    let around = DRY_AROUND.concat([[0, 0]]).map(d => [bx + d[0], bz + d[1]])
     if (around.some(a => lvl.hasChunk(a[0] >> 4, a[1] >> 4) != true)) break
     if (Math.floor(site.n / DRY.log) != k) break // the next page of the log, at the next turn
     let key = (bx >> 4) + ',' + (bz >> 4)
-    if (free[key] === undefined) free[key] = greenFree(lvl, bx, bz) // a claim or a colony may have come since
+    if (free[key] === undefined) free[key] = !dryHeld(lvl, bx, bz) // a claim or a house may have come since
     let y = dryTop(lvl, bx, bz), ground = dryId(lvl, bx, y, bz), above = dryId(lvl, bx, y + 1, bz)
-    let how = free[key] ? dryTurns(ground, above, dryId(lvl, bx, y - 1, bz), around.slice(0, 4).map(a => dryId(lvl, a[0], dryTop(lvl, a[0], a[1]), a[1]))) : ''
+    let how = free[key] ? dryTurns(ground, above, dryId(lvl, bx, y - 1, bz), around.slice(0, -1).map(a => dryId(lvl, a[0], dryTop(lvl, a[0], a[1]), a[1]))) : ''
     if (how) {
       log.c.push(how == 'both' ? [site.n, y, dryPal(log, ground), dryPal(log, above)] : [site.n, y, dryPal(log, ground)])
       if (how == 'both') dryPut(lvl, bx, y + 1, bz, dryAir)
@@ -359,7 +367,7 @@ ServerEvents.tick(e => {
   if (x.back.length) { dryBack(s, x); x = dryRead(s) } // also after the era: the ground is always given back
   if (!dryIn(dryEra(s))) return
   if (x.site) dryDig(s, x)
-  if (dryTicks % 200 != 3) return
+  if (dryTicks % 200 != 3 || !joueurs(s).length) return // a kept chunk still runs: the last beat would pay nobody
   Object.keys(DRY_WORKS).forEach(work => {
     x = dryRead(s)
     const stage = dryStage(x, work)
@@ -367,7 +375,7 @@ ServerEvents.tick(e => {
   })
   x = dryRead(s)
   if (!x.site) return
-  if (joueurs(s).length && dryToday(s) != x.day) {
+  if (dryToday(s) != x.day) {
     let day = dryDay(x, dryToday(s))
     dryWrite(s, x)
     if (day.late) s.tell(TR('e6_event.' + day.late + '.late').color('yellow'))

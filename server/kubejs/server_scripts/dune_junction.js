@@ -344,6 +344,7 @@ function jnSecond(s) {
     if (b.result == 'lost') { jnOver(s, x, 0); return }
     if (b.result == 'won') {
       jnTrap(run)
+      scan.all.filter(r => r.boss).forEach(r => r.en.discard()) // the captain too may fall to the army, in figures
       s.tell(TR('e6_jn.trap').color('red'))
       here.forEach(p => jnOrders(s, p, x))
     } else {

@@ -452,7 +452,7 @@ class Tags {
   isEmpty() { return this.set.size == 0 }
 }
 function makeWorld() {
-  const w = { era: ERA, blocks: {}, data: {}, entities: [], players: [], tick: 0, view: 200, day: 1, bad: [], told: [], said: [], cmds: [], claims: {}, deeds: [], placed: 0, war: {}, ops: {}, ms: 20 }
+  const w = { era: ERA, blocks: {}, data: {}, entities: [], players: [], tick: 0, view: 200, day: 1, bad: [], told: [], said: [], cmds: [], claims: {}, halls: {}, deeds: [], placed: 0, war: {}, ops: {}, ms: 20 }
   w.loaded = (x, z) => w.players.some(p => Math.hypot(p.x - (x >> 4) * 16 - 8, p.z - (z >> 4) * 16 - 8) <= w.view) // by whole chunks
   w.at = (x, y, z) => w.blocks[[x, y, z]] || (y > GROUND ? 'minecraft:air' : y == GROUND ? 'minecraft:grass_block' : 'minecraft:dirt')
   w.put = (x, y, z, id) => { if (id == (y > GROUND ? 'minecraft:air' : y == GROUND ? 'minecraft:grass_block' : 'minecraft:dirt')) delete w.blocks[[x, y, z]]; else w.blocks[[x, y, z]] = id }
@@ -467,6 +467,8 @@ function boot6(w) {
   const level = dim => ({
     dimension: dim, hasChunk: (cx, cz) => w.loaded(cx * 16, cz * 16), getHeight: (m, x, z) => top(x, z),
     isLoaded: pos => w.loaded(pos.x, pos.z), canSeeSky: () => true, getBlock: (x, y, z) => ({ id: w.at(Math.floor(x), Math.floor(y), Math.floor(z)) }),
+    getChunk: (cx, cz) => { need(cx * 16, cz * 16, 'chunk'); return { hasAnyStructureReferences: () => !!w.halls[cx + ',' + cz],
+      getBlockEntitiesPos: () => ({ size: () => Object.keys(w.blocks).filter(k => { const c = k.split(','); return /chest|barrel|furnace|_bed/.test(w.blocks[k]) && c[0] >> 4 == cx && c[2] >> 4 == cz }).length }) } },
     setBlock(pos, id) { need(pos.x, pos.z, 'block'); w.placed++; w.put(pos.x, pos.y, pos.z, id) },
     getEntities: () => w.entities.filter(e => e.dim == dim)
   })
@@ -586,6 +588,63 @@ test('game: the ground turns little by little, around what is not ours, and come
   assert.ok(w.at(0, GROUND, 0) == 'minecraft:sand' && w.at(1, GROUND, 0) == 'minecraft:diamond_block')
   ;[[0, GROUND, 0], [0, GROUND + 1, 0], [1, GROUND, 0]].forEach(k => { delete w.blocks[k] })
   assert.deepStrictEqual(Object.entries(w.blocks).sort(), Object.entries(JSON.parse(before)).sort(), 'the rest is as it was, flower included')
+  fine(w)
+})
+
+test('game: a house without a claim, a path one block wide and a school stay green', () => {
+  const { w, api, p, Y } = desert()
+  w.halls['2,2'] = true
+  Y.drySite(api.s, p)
+  assert.ok(heard(w, 'e6_dry.refused.home') && !api.x().site)
+  w.halls = {}
+  // a path at x = 6, one block wide; a post; a chest in another piece of land
+  for (let z = -12; z <= -2; z++) w.put(6, GROUND, z, 'minecraft:dirt_path')
+  w.put(4, GROUND + 1, 9, 'minecraft:oak_fence')
+  w.put(-9, GROUND + 1, 9, 'minecraft:chest')
+  Y.drySite(api.s, p)
+  w.halls['-1,-1'] = true // a town that comes after the choice
+  api.ticks(3000)
+  assert.ok(w.sand() > 250)
+  const sandIn = (cx, cz) => Object.keys(w.blocks).filter(k => { const c = k.split(','); return w.blocks[k] == 'minecraft:sand' && c[0] >> 4 == cx && c[2] >> 4 == cz }).length
+  assert.ok(!sandIn(-1, 0) && !sandIn(-1, -1) && sandIn(0, 0) > 0)
+  for (let z = -11; z <= -3; z++) [5, 7].forEach(x => assert.strictEqual(w.at(x, GROUND, z), 'minecraft:grass_block', 'beside the path ' + x + ' ' + z))
+  for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) assert.strictEqual(w.at(4 + dx, GROUND, 9 + dz), 'minecraft:grass_block', 'around the post')
+  fine(w)
+})
+
+test('game: the same barrel shown twice, nobody there, another plan: nothing is counted twice nor lost', () => {
+  const { w, api, p, Y } = desert()
+  Y.dryChoose(api.s, p, 'arms', 'catchers')
+  let x = api.x()
+  x.works.arms.got = { 'minecraft:chain': 5 }
+  Y.dryWrite(api.s, x)
+  Y.dryChoose(api.s, p, 'arms', 'watch'); Y.dryChoose(api.s, p, 'arms', 'catchers')
+  assert.strictEqual(api.x().works.arms.got['minecraft:chain'], 5, 'the goods wait for their plan')
+  Y.exodusBarrel = () => [1, 65, 1]
+  x = api.x(); x.works.factory = { plan: 'canals', stage: 1, got: {} }; Y.dryWrite(api.s, x)
+  Y.dryDo(api.s, p, 'factory')
+  x = api.x(); x.works.factory.got.left = { a: 9 }; x.works.factory.got.beat = 3; Y.dryWrite(api.s, x)
+  Y.dryDo(api.s, p, 'factory')
+  assert.deepStrictEqual(plain(api.x().works.factory.got), { beat: 3, at: [1, 65, 1], world: WALLACH, left: { a: 9 } })
+  Y.exodusBarrel = () => [2, 65, 1]
+  Y.dryDo(api.s, p, 'factory')
+  assert.deepStrictEqual(plain(api.x().works.factory.got), { beat: 3, at: [2, 65, 1], world: WALLACH })
+  // an empty server with a chunk that is kept loaded
+  let feeds = 0
+  Y.exodusFeed = () => { feeds++ }
+  const list = w.players
+  w.players = []
+  api.ticks(1000)
+  assert.strictEqual(feeds, 0)
+  w.players = list
+  api.ticks(200)
+  assert.strictEqual(feeds, 1)
+  // the catchers of a desert whose only place is taken: the worm that lives there counts
+  x = api.x(); x.works.arms = { plan: 'catchers', stage: 1, got: {} }; x.worms = [{ id: 1, hp: 5 }]
+  Y.dryEnd(api.s, x, 'arms')
+  Y.dryDo(api.s, p, 'arms')
+  assert.ok(X.dryDone(api.x(), 'arms'))
+  assert.strictEqual(X.DRY.beat, X.EXODUS.beat, 'the lines of both eras are run by the same code')
   fine(w)
 })
 
@@ -822,11 +881,11 @@ test('game: a whole battle, the limit of soldiers, the trap, one pay', () => {
     api.ticks(20 * 60 * 60, i => {
       const run = api.j().run
       most = Math.max(most, w.entities.length)
-      if (run && !run.trap && run.b.boss && i % 20 == 0) { // the captain falls to the players
+      if (n != 4 && run && !run.trap && run.b.boss && i % 20 == 0) { // the captain falls to the players, or is still there when the sector is taken
         const boss = soldiers(w).filter(e => e.tags.contains('djn_boss'))[0]
         if (boss) boss.hp -= 40
       }
-      if (run && run.trap && !trap) { trap = true; assert.ok(heard(w, 'e6_jn.trap')) }
+      if (run && run.trap && !trap) { trap = true; assert.ok(heard(w, 'e6_jn.trap')); assert.ok(!soldiers(w).some(e => e.tags.contains('djn_boss')), 'no captain in the trap') }
       if (run && !run.trap && i % 20 == 0) stand(f, run)
       if (run && run.trap && i % 20 == 0) { const c = run.b.companies.filter(q => q.n > 0 && q.sector < 3)[0]; if (c) Y.jnSave(api.s, p, c.id) }
       return chasing(f)(i)

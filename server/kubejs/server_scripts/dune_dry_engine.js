@@ -98,7 +98,9 @@ function dryTotals(x) {
 function dryPick(x, work, plan) {
   const w = x.works[work]
   if (!DRY_WORKS[work] || !DRY_WORKS[work][plan] || (w && (w.stage > 0 || w.plan == plan))) return false
-  x.works[work] = { plan: plan, stage: 0, got: {} }
+  const kept = Object.assign({}, w && w.kept) // what was given to the other plan waits for it
+  if (w) kept[w.plan] = w.got
+  x.works[work] = { plan: plan, stage: 0, got: kept[plan] || {}, kept: kept }
   return true
 }
 function dryNext(x, work) {
@@ -130,6 +132,8 @@ const DRY_GROUND = ['minecraft:grass_block', 'minecraft:dirt', 'minecraft:coarse
 const DRY_STONE = ['minecraft:stone', 'minecraft:andesite', 'minecraft:tuff', 'minecraft:deepslate', 'minecraft:sand', 'minecraft:sandstone']
 const DRY_PLANTS = ['minecraft:short_grass', 'minecraft:fern', 'minecraft:brown_mushroom', 'minecraft:snow', 'minecraft:dandelion', 'minecraft:poppy',
   'minecraft:azure_bluet', 'minecraft:cornflower', 'minecraft:oxeye_daisy', 'minecraft:dead_bush', 'minecraft:moss_carpet']
+// the neighbours of a column that are looked at: those that touch it, and one step of three on each side
+const DRY_AROUND = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1], [-3, 0], [3, 0], [0, -3], [0, 3]]
 const DRY_SAND = 'minecraft:sand'
 // What becomes of a column: '' it stays, 'sand' the ground turns, 'both' its plant goes too. ground, above, below: block ids;
 // near: the ground of its neighbours, where anything that nobody finds in nature is the work of a player
