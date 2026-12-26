@@ -5970,7 +5970,7 @@
   "dune.m9.chase.caught": "Gefasst! Er setzt sich auf den Boden und beginnt zu reden.",
   "dune.m9.chase.rope_set": "Das Seil ist gespannt: Hier kommt er nicht durch.",
   "dune.m9.chase.rope_taken": "Ihr nehmt das Seil zurück.",
-  "dune.m9.chase.rope_far": "Hier ist kein Posten: Sucht die Funken.",
+  "dune.m9.chase.rope_far": "Hier ist kein Posten: Sucht die Zeichen am Boden.",
   "dune.m9.chase.rope_his": "Nicht hier: Er steht auf diesem Posten oder läuft darauf zu.",
   "dune.m9.chase.rope_none": "Kein Seil mehr. Hockt euch auf einen versperrten Posten, um eines zurückzunehmen.",
   "dune.m9.chase.bar": "Läufer: %1$s. Seile: %2$s. Zeit: %3$s",

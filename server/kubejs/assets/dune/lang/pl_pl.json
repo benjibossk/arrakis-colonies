@@ -5970,7 +5970,7 @@
   "dune.m9.chase.caught": "Złapany! Siada na ziemi i zaczyna mówić.",
   "dune.m9.chase.rope_set": "Lina zawiązana: tędy nie przejdzie.",
   "dune.m9.chase.rope_taken": "Zabieracie linę.",
-  "dune.m9.chase.rope_far": "Tu nie ma punktu: szukajcie iskier.",
+  "dune.m9.chase.rope_far": "Tu nie ma punktu: szukajcie znaków na ziemi.",
   "dune.m9.chase.rope_his": "Nie tu: on jest na tym punkcie albo do niego biegnie.",
   "dune.m9.chase.rope_none": "Brak lin. Kucnijcie na zagrodzonym punkcie, by jedną odzyskać.",
   "dune.m9.chase.bar": "Uciekinier: %1$s. Liny: %2$s. Czas: %3$s",

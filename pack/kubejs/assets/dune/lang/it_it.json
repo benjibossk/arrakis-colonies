@@ -5970,7 +5970,7 @@
   "dune.m9.chase.caught": "Preso! Si siede a terra e comincia a parlare.",
   "dune.m9.chase.rope_set": "La corda è tesa: di qui non passerà.",
   "dune.m9.chase.rope_taken": "Riprendete la corda.",
-  "dune.m9.chase.rope_far": "Qui non c'è una posta: cercate le scintille.",
+  "dune.m9.chase.rope_far": "Qui non c'è una posta: cercate i segni a terra.",
   "dune.m9.chase.rope_his": "Non qui: è su questa posta, o ci sta arrivando.",
   "dune.m9.chase.rope_none": "Nessuna corda rimasta. Accovacciatevi su una posta sbarrata per riprenderne una.",
   "dune.m9.chase.bar": "Fuggitivo: %1$s. Corde: %2$s. Tempo: %3$s",

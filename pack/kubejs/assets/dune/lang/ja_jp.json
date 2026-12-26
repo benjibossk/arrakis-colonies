@@ -5970,7 +5970,7 @@
   "dune.m9.chase.caught": "捕まえました！相手は地面に座り、話し始めます。",
   "dune.m9.chase.rope_set": "縄を張りました。ここはもう通れません。",
   "dune.m9.chase.rope_taken": "縄を回収しました。",
-  "dune.m9.chase.rope_far": "ここは地点ではありません。火花を探してください。",
+  "dune.m9.chase.rope_far": "ここは地点ではありません。地面の目印を探してください。",
   "dune.m9.chase.rope_his": "ここは無理です。相手がいるか、向かっています。",
   "dune.m9.chase.rope_none": "縄がありません。ふさいだ地点でしゃがむと回収できます。",
   "dune.m9.chase.bar": "逃走者：%1$s。縄：%2$s。時間：%3$s",

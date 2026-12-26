@@ -5970,7 +5970,7 @@
   "dune.m9.chase.caught": "Attrapé ! Il s'assoit à terre et se met à parler.",
   "dune.m9.chase.rope_set": "La corde est tendue : il ne passera plus ici.",
   "dune.m9.chase.rope_taken": "Vous reprenez la corde.",
-  "dune.m9.chase.rope_far": "Aucun poste ici : cherchez les étincelles.",
+  "dune.m9.chase.rope_far": "Aucun poste ici : cherchez les marques au sol.",
   "dune.m9.chase.rope_his": "Pas ici : il occupe ce poste, ou il y vient.",
   "dune.m9.chase.rope_none": "Plus de corde. Accroupissez-vous sur un poste barré pour en reprendre une.",
   "dune.m9.chase.bar": "Fuyard : %1$s. Cordes : %2$s. Temps : %3$s",

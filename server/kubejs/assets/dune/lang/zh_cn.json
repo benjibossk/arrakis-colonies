@@ -5970,7 +5970,7 @@
   "dune.m9.chase.caught": "抓住了！他坐在地上，开始交代。",
   "dune.m9.chase.rope_set": "绳索已系好：他过不去了。",
   "dune.m9.chase.rope_taken": "您收回了绳索。",
-  "dune.m9.chase.rope_far": "这里没有站点：寻找火花。",
+  "dune.m9.chase.rope_far": "这里没有站点：寻找地面上的标记。",
   "dune.m9.chase.rope_his": "这里不行：他就在这个站点，或正朝这里来。",
   "dune.m9.chase.rope_none": "没有绳索了。在拦住的站点上潜行可收回一根。",
   "dune.m9.chase.bar": "逃跑者：%1$s。绳索：%2$s。时间：%3$s",

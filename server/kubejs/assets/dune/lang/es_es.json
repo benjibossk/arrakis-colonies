@@ -5970,7 +5970,7 @@
   "dune.m9.chase.caught": "¡Atrapado! Se sienta en el suelo y empieza a hablar.",
   "dune.m9.chase.rope_set": "La cuerda está atada: por aquí no pasará.",
   "dune.m9.chase.rope_taken": "Recogéis la cuerda.",
-  "dune.m9.chase.rope_far": "Aquí no hay puesto: buscad las chispas.",
+  "dune.m9.chase.rope_far": "Aquí no hay puesto: buscad las marcas del suelo.",
   "dune.m9.chase.rope_his": "Aquí no: está en este puesto, o viene hacia él.",
   "dune.m9.chase.rope_none": "No quedan cuerdas. Agachaos en un puesto cerrado para recuperar una.",
   "dune.m9.chase.bar": "Fugitivo: %1$s. Cuerdas: %2$s. Tiempo: %3$s",

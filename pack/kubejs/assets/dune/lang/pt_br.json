@@ -5970,7 +5970,7 @@
   "dune.m9.chase.caught": "Pego! Ele se senta no chão e começa a falar.",
   "dune.m9.chase.rope_set": "A corda está atada: por aqui ele não passa.",
   "dune.m9.chase.rope_taken": "Vocês recolhem a corda.",
-  "dune.m9.chase.rope_far": "Não há posto aqui: procurem as faíscas.",
+  "dune.m9.chase.rope_far": "Não há posto aqui: procurem as marcas no chão.",
   "dune.m9.chase.rope_his": "Aqui não: ele está neste posto, ou vindo para ele.",
   "dune.m9.chase.rope_none": "Sem cordas. Agachem-se num posto barrado para recuperar uma.",
   "dune.m9.chase.bar": "Fugitivo: %1$s. Cordas: %2$s. Tempo: %3$s",

@@ -5970,7 +5970,7 @@
   "dune.m9.chase.caught": "잡았습니다! 그가 땅에 주저앉아 말하기 시작합니다.",
   "dune.m9.chase.rope_set": "밧줄을 묶었습니다. 그는 이곳을 지나지 못합니다.",
   "dune.m9.chase.rope_taken": "밧줄을 거두었습니다.",
-  "dune.m9.chase.rope_far": "이곳에는 지점이 없습니다. 불꽃을 찾으십시오.",
+  "dune.m9.chase.rope_far": "이곳에는 지점이 없습니다. 바닥의 표시를 찾으십시오.",
   "dune.m9.chase.rope_his": "여기는 안 됩니다. 그가 이 지점에 있거나 오고 있습니다.",
   "dune.m9.chase.rope_none": "밧줄이 없습니다. 막은 지점에서 웅크려 하나를 거두십시오.",
   "dune.m9.chase.bar": "도망자: %1$s. 밧줄: %2$s. 시간: %3$s",
