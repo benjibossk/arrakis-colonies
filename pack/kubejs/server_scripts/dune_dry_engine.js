@@ -76,7 +76,7 @@ const dryAnswer = (event, answer) => answer == 'hurt' ? { worm: 1 } : DRY_EVENTS
 const dryAnswers = event => Object.keys(DRY_EVENTS[event]).filter(k => k != 'late')
 
 function dryState(raw) {
-  return Object.assign({ key: 'dune_dry', ways: {}, works: {}, site: null, sites: 0, worms: [], tanks: [], trout: 0, next: 1, day: -1, event: null, spice: -1, tend: -1, back: [], halt: false }, raw ? JSON.parse(raw) : {})
+  return Object.assign({ key: 'dune_dry', ways: {}, works: {}, site: null, sites: 0, worms: [], tanks: [], trout: 0, next: 1, day: -1, event: null, spice: -1, tend: -1, back: [], halt: false, spare: {} }, raw ? JSON.parse(raw) : {})
 }
 const dryIn = era => era == DRY_ERA
 const dryPlans = work => Object.keys(DRY_WORKS[work])
@@ -102,6 +102,31 @@ function dryPick(x, work, plan) {
   if (w) kept[w.plan] = w.got
   x.works[work] = { plan: plan, stage: 0, got: kept[plan] || {}, kept: kept }
   return true
+}
+// A new cycle: the goods given to a stage that was not finished yet, to whatever plan, wait in x.spare for the next works.
+// The entry of the plan in hand in w.kept is an old copy of w.got: it is not counted
+function dryKeep(x) {
+  const out = Object.assign({}, x.spare)
+  Object.keys(x.works).forEach(work => {
+    const w = x.works[work], kept = w.kept || {}
+    ;[w.got].concat(Object.keys(kept).filter(plan => plan != w.plan).map(plan => kept[plan])).forEach(got => {
+      Object.keys(got).filter(k => k.indexOf(':') > 0).forEach(k => { out[k] = (out[k] || 0) + got[k] }) // an item, not a counter
+    })
+  })
+  return out
+}
+// What waits goes to the stage first. owed: [[item, how many]]. Returns true when something moved
+function drySpend(x, w, owed) {
+  let some = false
+  owed.forEach(i => {
+    const take = Math.min(i[1], x.spare[i[0]] || 0)
+    if (take <= 0) return
+    x.spare[i[0]] -= take
+    if (!x.spare[i[0]]) delete x.spare[i[0]]
+    w.got[i[0]] = (w.got[i[0]] || 0) + take
+    some = true
+  })
+  return some
 }
 function dryNext(x, work) {
   const w = x.works[work]

@@ -40,6 +40,7 @@ function dryReset(s) {
   const x = dryRead(s), next = dryState('')
   next.back = x.back
   next.sites = x.sites
+  next.spare = dryKeep(x)
   if (x.site) next.back.push({ id: x.site.id, x: x.site.x, z: x.site.z, logs: Math.ceil(x.site.n / DRY.log) })
   dryHide(s)
   dryWrite(s, next)
@@ -66,6 +67,7 @@ function dryCard(s, p) {
     if (stage) dvTellraw(s, p, ['  ', dryInk('e6_dry.stage.' + w.plan + '.' + stage.id, 'gray'), ' ', dryButton('e5_ex.do.' + stage.kind, work + ' do', 'green')])
     if (stage && stage.kind == 'feed') p.tell(TR('e5_ex.beat', String(w.got.beat || 0), String(DRY.beat)).color('gray'))
   })
+  if (Object.keys(x.spare).length) p.tell(TR('e6_dry.spare').color('gray'))
   if (!x.site) dvTellraw(s, p, [dryInk('e6_dry.no_site', 'yellow'), ' ', dryButton('e6_dry.do.site', 'site', 'aqua', 'e6_dry.about.site')])
   else {
     p.tell(TR('e6_dry.at', String(x.site.x), String(x.site.z), String(Math.floor(100 * x.site.n / dryWant(t.radius)))).color('gray'))
@@ -146,6 +148,10 @@ const DRY_DO = {
 function dryDo(s, p, work) {
   const x = dryRead(s), stage = dryStage(x, work)
   if (!dryIn(dryEra(s)) || !stage) { dryCard(s, p); return }
+  if (stage.kind == 'bring' && drySpend(x, x.works[work], exodusOwed(stage, x.works[work], frontPlayerCount(s)))) {
+    dryWrite(s, x)
+    p.tell(TR('e6_dry.spare_used').color('green'))
+  }
   // goods, deeds, colonies, ports and signs are the same as in the Exodus (dune_exodus.js); x.key keeps the states apart
   if ((DRY_DO[stage.kind] || EXODUS_DO[stage.kind])(s, p, x, x.works[work], stage)) dryEnd(s, x, work)
 }
@@ -199,7 +205,7 @@ const dryPal = (log, id) => { if (log.p.indexOf(id) < 0) log.p.push(id); return 
 
 // A few columns turn into sand. The work stops at the first one that is not loaded and goes on from there another time
 function dryDig(s, x) {
-  const lvl = s.getLevel(DRY_DIM), site = x.site, want = dryWant(dryTotals(x).radius), free = {}, from = site.n
+  const lvl = s.getLevel(DRY_DIM), site = x.site, want = dryWant(dryTotals(x).radius), free = {}, from = site.n, turn = []
   if (x.halt || site.n >= want || !lvl.hasChunk(site.x >> 4, site.z >> 4)) return
   let k = Math.floor(site.n / DRY.log), log = dryLog(s, site.id, k)
   for (let i = 0; i < DRY.batch && site.n < want; i++) {
@@ -213,14 +219,19 @@ function dryDig(s, x) {
     let how = free[key] ? dryTurns(ground, above, dryId(lvl, bx, y - 1, bz), around.slice(0, -1).map(a => dryId(lvl, a[0], dryTop(lvl, a[0], a[1]), a[1]))) : ''
     if (how) {
       log.c.push(how == 'both' ? [site.n, y, dryPal(log, ground), dryPal(log, above)] : [site.n, y, dryPal(log, ground)])
-      if (how == 'both') dryPut(lvl, bx, y + 1, bz, dryAir)
-      dryPut(lvl, bx, y, bz, digState(DRY_SAND))
+      turn.push([bx, y, bz, how])
     }
     site.n++
   }
   if (site.n == from) return
+  // written down first, then turned: a fault on the way never leaves sand that nobody knows of. KubeJS saves these data
+  // with the overworld only, so a crash of the server can still lose the columns turned since the last save of the world
   s.persistentData.putString(dryLogKey(site.id, k), JSON.stringify(log))
   dryWrite(s, x)
+  turn.forEach(c => {
+    if (c[3] == 'both') dryPut(lvl, c[0], c[1] + 1, c[2], dryAir)
+    dryPut(lvl, c[0], c[1], c[2], digState(DRY_SAND))
+  })
   if (site.n >= want) s.tell(TR('e6_dry.wide', String(dryTotals(x).radius)).color('gold'))
 }
 // The grass comes back, page after page, where someone is near. A page that is done is thrown away

@@ -24,7 +24,7 @@ const JN_GOODS = () => Object.keys(FRONT_NEEDS).filter(k => FRONT_NEEDS[k].base)
 function jnReset(s) {
   const x = junctionRead(s)
   if (x.run) jnSweep(s, x)
-  jnWrite(s, jnState(''))
+  jnWrite(s, jnRenew(x))
 }
 
 // ---------- the card ----------
@@ -34,6 +34,7 @@ function jnCard(s, p) {
   p.tell(TR('e6_jn.title').color('gold'))
   if (!dryRead(s).ways.e6_gammu) { p.tell(TR('e6_jn.locked').color('gray')); return }
   p.tell(TR('e6_jn.about').color('gray'))
+  p.tell(TR(x.paid[frontId(p)] ? 'e6_jn.pay_had' : 'e6_jn.pay_how').color('gray'))
   if (x.last) p.tell(TR('e6_jn.last.' + x.last, String(x.saved)).color('dark_aqua'))
   if (x.run) { jnOrders(s, p, x); return }
   const d = battleDiffN(s), need = battleNeeds(d.n, d.diff)
@@ -107,6 +108,8 @@ function jnSupply(s, p) {
     s.tell(TR('battle.enlisted', String(raised + orders * 3), String(most)).color('green'))
   }
   if (!any) { p.tell(TR('e6_jn.nothing').color('gray')); return }
+  if (run) run.did[frontId(p)] = 1
+  else if (x.gave.indexOf(frontId(p)) < 0) x.gave.push(frontId(p))
   jnWrite(s, x)
   p.tell(TR('battle.taken').color('green'))
 }
@@ -122,11 +125,12 @@ function jnStart(s, p) {
   jnWrite(s, x)
   s.tell(TR('e6_jn.begins').color('gold'))
   s.tell(TR('battle.phase.guns').color('gold'))
-  here.forEach(q => jnOrders(s, q, x))
+  here.forEach(q => { if (!x.paid[frontId(q)]) q.tell(TR('e6_jn.pay_how').color('gray')); jnOrders(s, q, x) })
 }
 function jnWake(s) {
   jnMem.live = true
   jnMem.kills = [0, 0, 0]
+  jnMem.did = {}
   jnMem.bossDead = false
   jnMem.posts = {}
   jnMem.stand = {}
@@ -239,6 +243,7 @@ function jnBoss(s, x, scan) {
 EntityEvents.death(e => {
   const en = e.entity
   if (!jnMem.live || en.getTags().contains('djn_theirs') != true) return
+  if (e.source && e.source.player) jnMem.did[frontId(e.source.player)] = 1
   if (en.getTags().contains('djn_boss') == true) { jnMem.bossDead = true; return }
   const i = battleTagged(en, 'jsec')
   if (e.source && e.source.player && i >= 0 && i < 3) jnMem.kills[i]++
@@ -261,14 +266,15 @@ function jnDeeds(s, x) {
   if (b.foeGuns > 0) {
     let k = b.foeGuns - 1, at = jnAt(x.site, JN_THEIRS, JN_SIDE[k % 3] + (k >= 3 ? 18 : 0))
     jnLight(s, at, '1.0,0.2,0.1', 3)
-    if (jnStands(s, 'gun' + k, at, JN.gun) && battleSilence(b)) s.tell(TR('battle.gun.silenced').color('green'))
+    let by = jnStands(s, 'gun' + k, at, JN.gun)
+    if (by && battleSilence(b)) { run.did[frontId(by)] = 1; s.tell(TR('battle.gun.silenced').color('green')) }
   }
   if (!b.charges.length || b.charges[0] - b.t > BATTLE_ALERT || b.guns <= 0) return
   const when = b.charges[0], at = jnAt(x.site, JN_OURS, JN_SIDE[(b.guns - 1) % 3])
   if (run.told != when) { run.told = when; s.tell(TR('e6_jn.charge', String(at.x), String(at.z), String(Math.max(1, when - b.t))).color('red')) }
   jnLight(s, at, '1.0,0.8,0.1', 2)
   const who = jnStands(s, 'charge' + when, at, JN.defuse)
-  if (who && battleDefuse(b, when)) s.tell(TR('battle.defused', who.username).color('green'))
+  if (who && battleDefuse(b, when)) { run.did[frontId(who)] = 1; s.tell(TR('battle.defused', who.username).color('green')) }
 }
 
 // ---------- the course of the battle ----------
@@ -305,12 +311,18 @@ function jnWeapon(s, x) {
 function jnOver(s, x, share) {
   const run = x.run, b = run.b
   jnSweep(s, x)
-  const pay = jnClose(x, share)
+  const pay = jnClose(x, share), here = joueurs(s), due = []
+  if (pay) here.forEach(p => {
+    const id = frontId(p)
+    if (x.paid[id] || !jnEarned(run, id)) { if (run.ids.indexOf(id) >= 0) p.tell(TR(x.paid[id] ? 'e6_jn.pay_had' : 'e6_jn.pay_none').color('gray')); return }
+    x.paid[id] = 1
+    due.push(p)
+  })
   jnWrite(s, x)
   s.tell(TR('e6_jn.end.' + x.last, String(Math.round(share * 100))).color(x.last == 'lost' ? 'red' : 'gold'))
   s.tell(TR('battle.toll', String(b.lost), String(b.killed)).color('gray'))
   if (!pay) return
-  joueurs(s).filter(p => run.ids.indexOf(frontId(p)) >= 0).forEach(p => frontGive(s, p, pay))
+  due.forEach(p => frontGive(s, p, pay))
   eraDeed(s, 'battle_junction')
 }
 function jnSecond(s) {
@@ -319,13 +331,15 @@ function jnSecond(s) {
   if (!run) { jnMem.live = false; return }
   if (!jnMem.live) { jnWake(s); s.tell(TR('battle.resumed').color('gold')) } // after a restart
   const b = run.b, here = jnHere(s, x)
-  here.forEach(p => { if (run.ids.indexOf(frontId(p)) < 0) run.ids.push(frontId(p)); p.addTag('dune_front_fighter') })
+  here.forEach(p => { if (run.ids.indexOf(frontId(p)) < 0) run.ids.push(frontId(p)); run.here[frontId(p)] = (run.here[frontId(p)] || 0) + 1; p.addTag('dune_front_fighter') })
+  Object.keys(jnMem.did).forEach(id => { run.did[id] = 1 })
+  jnMem.did = {}
   run.alone = here.length ? 0 : run.alone + 1
   const cap = battleCap(s.persistentData.getInt('dune_front_soldiers')), scan = jnScan(s)
   const g = battleGovern(jnMem.gov, battleTickTime(s), cap)
   // nobody there, or the server cannot follow: the rest is fought in figures
   if (g.abort || run.alone >= JN.alone) {
-    if (g.abort) s.tell(TR('battle.slow').color('red'))
+    if (g.abort) { run.lasted = jnLasted(run); s.tell(TR('battle.slow').color('red')) } // the players did not choose that end
     let won = run.trap ? true : battleFinish(b) == 'won'
     if (won && !run.trap) jnTrap(run)
     let share = 0

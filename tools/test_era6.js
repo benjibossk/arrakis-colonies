@@ -9,7 +9,7 @@ const RULES = ['dune_war_engine.js', 'dune_front_engine.js', 'dune_battle_engine
 const X = vm.createContext({ Math, Object, JSON })
 vm.runInContext(RULES.concat(stories).map(src).join('\n') + `
 ;Object.assign(this, { eraReady, opsNow, opsRow, opsGuards, ERAS, ERA_DEEDS, ERA_LAST, CHAPTERS, OPS, OPS_PLACES, OPS_SCENES, EXODUS, exodusDeeds, exodusUse,
-  DRY, DRY_WORKS, DRY_WIDENS, DRY_EVENTS, DRY_COLUMNS, DRY_PAST, dryAnswer, dryAnswers, dryPlans, dryDone, dryHas, dryRoom, dryCost, dryTurns6, JN, jnState, jnTakes,
+  DRY, DRY_WORKS, DRY_WIDENS, DRY_EVENTS, DRY_COLUMNS, DRY_PAST, dryAnswer, dryAnswers, dryPlans, dryDone, dryHas, dryRoom, dryCost, dryTurns6, JN, jnState, jnTakes, jnEarned,
   battleNeeds, battleScale, battleArmy, battleFinish, battleCap, battleStep, battleKill, battleHurt, battleSilence, battleDefuse })`, X)
 
 let count = 0
@@ -942,6 +942,117 @@ test('game: a restart, a server that is slow, a field that everybody leaves', ()
   h.Y.jnReset(h.api.s)
   assert.ok(!soldiers(h.w).length && !h.api.j().run && !h.api.j().raised && !h.Y.jnBusy())
   fine(w); fine(g.w); fine(h.w)
+})
+
+// the battle is won now, and the Weapon fires until its end
+const winNow = f => { const x = f.api.j(); x.run.b.result = 'won'; f.Y.jnWrite(f.api.s, x); f.api.ticks(20 * (X.JN.trap + 3)); assert.ok(!f.api.j().run, 'the battle is over') }
+test('game: the bonus of Junction asks for a third of the battle or a useful deed, across a restart, once a cycle', () => {
+  const f = field(5), { w } = f, [stays, leaves, kills, gives, third] = w.players
+  let api = f.api
+  fill(f)
+  const x = api.j(), item = f.Y.JN_GOODS(), k = Object.keys(x.stock).filter(g => item[g] && x.stock[g] > 0)[0]
+  x.stock[k]--
+  f.Y.jnWrite(api.s, x)
+  gives.bag[item[k]] = 1
+  f.Y.jnSupply(api.s, gives)
+  assert.deepStrictEqual(plain(api.j().gave), [gives.uuid])
+  begin(f)
+  api.ticks(20 * 30)
+  api.die(soldiers(w).filter(e => e.tags.contains('djn_theirs'))[0], kills)
+  api.ticks(20)
+  ;[leaves, kills, gives].forEach(p => { p.x += 3000 })
+  api.ticks(20 * 100)
+  third.x += 3000
+  // the counters are read again after a restart
+  const seconds = plain(api.j().run.here)
+  assert.ok(seconds[leaves.uuid] >= 30 && seconds[leaves.uuid] < 35 && seconds[stays.uuid] >= 130)
+  api = f.api = boot6(w); f.Y = api.Y
+  w.players.forEach(p => { p.level = api.s.getLevel(JUNCTION) })
+  api.ticks(20 * 100)
+  assert.ok(api.j().run.here[stays.uuid] >= seconds[stays.uuid] + 99 && api.j().run.here[leaves.uuid] == seconds[leaves.uuid])
+  winNow(f)
+  assert.ok(stays.paid > 0 && kills.paid == stays.paid && gives.paid == stays.paid && third.paid == stays.paid, JSON.stringify(w.players.map(p => p.paid)))
+  assert.strictEqual(leaves.paid, 0)
+  assert.ok(heard(w, 'e6_jn.pay_none'))
+  // again in the same cycle: who had it gets nothing, who missed it may still earn it
+  const paid = stays.paid
+  w.players.forEach(p => p.go(api, JUNCTION, 0, 0))
+  begin(Object.assign(f, { p: stays }))
+  api.ticks(20 * 60)
+  winNow(f)
+  assert.ok(stays.paid == paid && kills.paid == paid && gives.paid == paid && leaves.paid > 0)
+  assert.ok(heard(w, 'e6_jn.pay_had'))
+  f.Y.jnReset(api.s)
+  assert.deepStrictEqual(plain(api.j().paid), {}, 'a new cycle pays again')
+  // the end that a slow server forces is not held against the players
+  assert.ok(X.jnEarned({ did: {}, here: { a: 40 }, lasted: 100, b: { t: 3000 }, trap: null }, 'a'))
+  assert.ok(!X.jnEarned({ did: {}, here: { a: 40 }, b: { t: 3000 }, trap: null }, 'a'))
+  fine(w)
+})
+
+test('game: a new cycle keeps the goods that were given, once', () => {
+  const f = field(1)
+  fill(f)
+  const stock = plain(f.api.j().stock), raised = f.api.j().raised
+  f.Y.jnReset(f.api.s)
+  assert.ok(raised > 0)
+  assert.deepStrictEqual([plain(f.api.j().stock), f.api.j().raised], [stock, raised])
+  begin(f)
+  assert.deepStrictEqual(plain(f.api.j().stock), {}, 'spent once')
+  f.api.ticks(40)
+  const left = plain(f.api.j().run.b.stock)
+  f.Y.jnReset(f.api.s)
+  assert.deepStrictEqual([plain(f.api.j().stock), f.api.j().raised], [left, 0])
+  // the desert: chain given to a plan, then the other plan, then a stage of it that is finished
+  const { w, api, p, Y } = desert()
+  Y.dryChoose(api.s, p, 'arms', 'watch')
+  let x = api.x()
+  x.works.arms.got = { 'minecraft:bread': 3 } // waits in w.kept
+  Y.dryWrite(api.s, x)
+  Y.dryChoose(api.s, p, 'arms', 'catchers')
+  p.bag['minecraft:chain'] = 5
+  Y.dryDo(api.s, p, 'arms')
+  assert.strictEqual(api.x().works.arms.got['minecraft:chain'], 5)
+  x = api.x()
+  x.works.factory = { plan: 'canals', stage: 1, got: { beat: 4, at: [1, 65, 1], left: { a: 9 } }, kept: {} }
+  // chosen, left and chosen again, then finished: the old copy in kept is not goods any more
+  x.works.trade = { plan: 'stones', stage: 1, got: {}, kept: { stones: { 'minecraft:cod': 7 } } }
+  Y.dryWrite(api.s, x)
+  Y.dryReset(api.s)
+  assert.deepStrictEqual(plain(api.x().spare), { 'minecraft:chain': 5, 'minecraft:bread': 3 })
+  assert.deepStrictEqual(plain(api.x().works), {})
+  Y.dryReset(api.s) // not used in a whole cycle
+  assert.deepStrictEqual(plain(api.x().spare), { 'minecraft:chain': 5, 'minecraft:bread': 3 })
+  Y.dryChoose(api.s, p, 'arms', 'catchers')
+  Y.dryDo(api.s, p, 'arms'); Y.dryDo(api.s, p, 'arms')
+  assert.strictEqual(api.x().works.arms.got['minecraft:chain'], 5)
+  assert.deepStrictEqual(plain(api.x().spare), { 'minecraft:bread': 3 })
+  assert.ok(heard(w, 'e6_dry.spare_used'))
+  Y.dryReset(api.s)
+  assert.deepStrictEqual(plain(api.x().spare), { 'minecraft:chain': 5, 'minecraft:bread': 3 }, 'neither lost nor doubled')
+  fine(w); fine(f.w)
+})
+
+test('game: the sand is written down before it is laid, and only our sand goes back', () => {
+  const { w, api, p, Y } = desert()
+  Y.drySite(api.s, p)
+  // a fault in the middle of the work: every grain that lies there is in the log
+  const put = w.put
+  let n = 0
+  w.put = (...a) => { if (++n > 10) throw new Error('crash'); put(...a) }
+  assert.throws(() => api.ticks(100), /crash/)
+  w.put = put
+  const logged = Object.keys(w.data).filter(k => /^dune_dry_log/.test(k)).reduce((m, k) => m + JSON.parse(w.data[k]).c.length, 0)
+  assert.ok(w.sand() == 10 && logged >= 10, w.sand() + ' ' + logged)
+  // after the restart, columns that are in the log and were never turned, or are something else now, are left alone
+  const again = boot6(w)
+  p.go(again, WALLACH)
+  w.put(0, GROUND, 0, 'minecraft:gold_block')
+  again.Y.dryLeave(again.s, p)
+  again.ticks(3000)
+  assert.ok(!w.sand() && !w.logs() && !again.x().back.length)
+  assert.deepStrictEqual(Object.values(w.blocks), ['minecraft:gold_block'])
+  fine(w)
 })
 
 test('texts: what the dry land and Junction say exists, in every language', () => {
