@@ -1,0 +1,29 @@
+name: weapon relief audit
+on:
+  push:
+    branches: [fix/weapon-relief-audit]
+permissions:
+  contents: write
+jobs:
+  audit:
+    if: github.repository == 'ShashankS1011/arrakis-colonies'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/weapon-relief-audit
+      - name: Give the stone burner provisional lasgun relief art
+        run: |
+          base=mods-src/dune-pillards/src/main/resources/assets/dune_pillards
+          cp $base/relief/arme_fusil_lasgun.json $base/relief/arme_fusil_stone_burner.json
+          cp $base/textures/relief/arme_fusil_lasgun.png $base/textures/relief/arme_fusil_stone_burner.png
+      - name: Verify every weapon
+        run: python3 tools/check_weapon_relief.py
+      - name: Commit the provisional art and remove this workflow
+        run: |
+          git config user.name ShashankS1011
+          git config user.email 161774859+ShashankS1011@users.noreply.github.com
+          git rm .github/workflows/weapon-relief-audit.yml
+          git add mods-src/dune-pillards/src/main/resources/assets/dune_pillards/relief/arme_fusil_stone_burner.json mods-src/dune-pillards/src/main/resources/assets/dune_pillards/textures/relief/arme_fusil_stone_burner.png
+          git commit -m 'Fix: provisional stone burner relief art from the lasgun'
+          git push origin HEAD:fix/weapon-relief-audit
