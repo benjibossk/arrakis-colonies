@@ -485,6 +485,7 @@ function boot6(w) {
       const m = /^execute in (\S+) run summon (\S+) (\S+) (\S+) (\S+) (.*)$/.exec(text)
       if (!m) return
       need(+m[3], +m[5], 'summon')
+      if (/"djn_theirs"/.test(m[6]) && !/"insertion":"dune:errants\/matre(trooper)?"/.test(m[6])) w.bad.push('not in the dress of the Matres ' + text.slice(0, 160))
       const hp = /Health:([\d.]+)f/.exec(m[6])
       api.join({ type: m[2], dim: m[1], x: +m[3], z: +m[5], tags: new Tags(/Tags:\[([^\]]*)\]/.exec(m[6])[1].split(',').map(t => t.replace(/"/g, ''))), hp: hp ? +hp[1] : 20 })
     }
