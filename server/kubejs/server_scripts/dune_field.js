@@ -117,11 +117,12 @@ function fieldSecond(s) {
   if (!fieldMem.clean) { fieldMem.clean = true; fieldScan(s) } // soldiers of before a /reload, loaded already
   if (fieldMem.owed && fieldMem.clock % 5 == 0) fieldPay(s)
   // the systems say whether they have something in the world; without it no entity is looked at
-  const cart = convoyShown(s), busy = outpostShown(s) || cart
+  const cart = convoyShown(s), post = outpostShown(s), land = typeof landsShown == 'function' && landsShown(s) // dune_lands.js
+  const busy = cart || post || land
   if (!busy && !fieldMem.live) { fieldPeace(s); return }
   const ix = fieldScan(s)
-  const war = convoySecond(s, ix), siege = outpostSecond(s, ix)
-  if (!war && !siege) fieldPeace(s)
+  const war = convoySecond(s, ix), siege = outpostSecond(s, ix), day = typeof landsSecond == 'function' && landsSecond(s, ix)
+  if (!war && !siege && !day) fieldPeace(s)
   fieldMem.live = ix.total
 }
 ServerEvents.tick(e => {

@@ -45,6 +45,7 @@ function warDawn(s) {
   if (winner) warCrown(s, st, crowned, winner)
   frontDawn(s, st, front)
   if (typeof outpostDawn == 'function') outpostDawn(s, st) // dune_outpost.js
+  if (typeof landsDawn == 'function') landsDawn(s, st) // dune_lands.js
   s.players.forEach(p => warShowOrder(s, p, st))
 }
 // h rules; reached = the House whose goal was reached, another one when the sisters held it
@@ -245,7 +246,7 @@ function warShow(s, p) {
   if (st.ruler) p.tell(TR('war.line.ruler', warHouse(st.ruler)).color('gold'))
   if (mine) { warShowOrder(s, p, st); defectOffers(s, p) }
   else p.tell(TR('war.houseless').color('gray'))
-  dvTellraw(s, p, [warBoardButton(), ' ', dvButton('lead.button.list', 'gold', '/dune_leaders')])
+  dvTellraw(s, p, [warBoardButton(), ' ', dvButton('lead.button.list', 'gold', '/dune_leaders'), ' ', dvButton('lnd.button.card', 'green', '/dune_lands')])
 }
 
 PlayerEvents.loggedIn(e => {

@@ -442,6 +442,31 @@ Rules in `dune_leaders_engine.js`, game link in `dune_leaders.js`, tests in `too
 - The leaders are saved in `dune_war` as `st.lead`; an older save without it loads and gets new leaders. `/dune_leaders off` gives back the war as before.
 - Operators: `/dune_leaders on`, `off`, `reset`, `plan <house> <kind>`. Players: `/dune_leaders`, `chronicle`, `give`, `gift`, `carry`, `watch`, `escort`, `sabotage`, `guard`, `snooper`.
 
+### 5.8 Each land its own rule of war (first slice: two of eight)
+
+Written, and tested on a false server only. **Nobody has played it.** Neither land has a page of its own in the wiki export: the names come from the books, these rules are ours. Rules: `dune_lands_engine.js`; game: `dune_lands.js`; test: `tools/test_lands.js`. Players enter by the button of `/dune_war` or by `/dune_lands`.
+
+An operation belongs to a House: open a land, go there, choose one of three plans (cost, risk, effect and garrison are written before the choice), prepare, go. One fact is hidden; finding it is free but takes a moment, or a scout tells it for 12 solari. Each fact goes against one plan and favours another. Before the fight the plan can be changed, and its stores come back.
+
+| | Imperial Basin | Habbanya |
+| --- | --- | --- |
+| The gesture | Build: walls seven wide and two high, on marked places, in blocks that are not natural ground | Talk: three captains, one of whom sells twice and lies |
+| Plan 1 | Three walls: 2 muster orders, the men go from wall to wall | The purse: 36 solari, no battle if the two honest captains are paid first |
+| Plan 2 | Silence the guns: 2 orders, 8 powder, one wall, but every enemy waits at the battery | The right gifts: goods, in the right order, no battle |
+| Plan 3 | The false attack: 8 iron sheets, two false positions, no soldiers | By force: 2 orders, post by post, while the others send help |
+| Hidden fact | Heavy shells / many men in reserve / a good spotter | Rich but hungry / captains who hate each other / well armed posts |
+| Best plan for it | False attack / three walls / silence the guns | Gifts / force / purse |
+
+The last line comes from stand-in players with a fixed skill and a fixed seed, everything counted in solari. It ranks the plans against each other; it does not say how hard they feel. In Habbanya the margins are thin.
+
+- **After a victory** the land changes hands as after a front, with the garrison of the plan. If its holder is no enemy, or the House holds no land, nobody loses it and the players are still paid, 60 solari each: no House finds a closed door.
+- **The leader of the beaten House answers** one war day later, by temper: a strike to come, an offer, or trenches for the next operation. The players have two war days to act, and the price of doing nothing is written.
+- **What stops it.** Nobody near for a minute: the fight is broken off and the work stays. Six war days without a visit: closed, stores returned. A land is closed 8 war days after a victory, never after a defeat. One fight at a time on the server, fronts and battles included.
+- **Limits.** 24 soldiers at most for one operation; 20 seen in the test with eight players. Soldiers are a view of the saved figures, so a restart neither copies nor loses them. The flags are built and taken away by the code of the outposts.
+- **Length, computed and not measured.** About 20 minutes for each land at the rates of the recount (3.5 blocks a second, 2.5 minutes a trip, 16 goods a minute, half a minute an enemy): 40 minutes for the two, about an hour with the answers and one defeat. The usual deduction of 0.46 is not applied here.
+- **Not in this slice:** the other six lands, the final peace, and the choice of who governs a land that was won.
+- **Gate.** If two players who have done both lands say that the second felt like the first, stop there.
+
 ## 6. The books as six eras
 
 ### 6.1 How an era works
