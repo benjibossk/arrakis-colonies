@@ -67,6 +67,11 @@ function boot(w) {
       else w.blocks[k] = m[4]
     } else if (m = c.match(/^summon dune_(?:creatures|vehicles):(\S+) (\S+) (\S+) (\S+) \{Tags:\[([^\]]*)\]/)) {
       assert(!/undefined|NaN/.test(c), c)
+      if (m[5].indexOf('"dop"') >= 0) {
+        const kind = m[1], look = on.spawned.filter(h => h.type == 'dune_creatures:' + kind)
+        assert(look.length, kind + ' is not in OPS_KINDS: it would come back after a restart')
+        look.forEach(h => h.fn({ entity: { getTags: () => ({ contains: t => m[5].indexOf('"' + t + '"') >= 0 }) }, cancel: () => assert.fail(kind + ' of this session was refused') }))
+      }
       mob(w, dim, m[1], +m[2], +m[3], +m[4], m[5].replace(/"/g, '').split(',')).name = (c.match(/CustomName:'([^']*)'/) || [])[1] || ''
     }
   }
@@ -81,11 +86,14 @@ function boot(w) {
     dvTravelOpen: () => true, dvShut: (_, k) => k == w.shut, frontPlayerCount: () => w.players.length, difficultyName: () => 'standard', Item: { of: i => ({ getHoverName: () => i }) },
     FrontPos: function (x) { this.x = x }, CampHeightmap: {}, ArkPos: function (x, y, z) { this.x = x; this.z = z }, ArkRegistries: {}, ArkRL: { parse: x => x }, ArkTagKey: { create: (_, x) => x },
     eraDeed: (_, d) => w.deeds.push(d), eraShows: () => true,
-    BlockEvents: { rightClicked: hook('click'), placed: hook('placed'), broken: hook('broken') }, EntityEvents: { death: hook('death'), beforeHurt: hook('hurt') }, PlayerEvents: { loggedIn: hook('login') },
+    BlockEvents: { rightClicked: hook('click'), placed: hook('placed'), broken: hook('broken') }, EntityEvents: { spawned: hook('spawned'), death: hook('death'), beforeHurt: hook('hurt') }, PlayerEvents: { loggedIn: hook('login') },
     ItemEvents: { entityInteracted: hook('talk') }, ServerEvents: { tick: hook('tick'), commandRegistry() {} } }
   vm.createContext(box)
   vm.runInContext(planets + '\n' + ['dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js', 'dune_ops_acts.js', 'dune_ops_acts4.js', 'dune_ops_acts5.js', 'dune_ops_acts6.js']).map(src).join('\n') +
     '\nthis.X = { M9_WINDS, M9_LEGS, M9_TRIES, M9_ROAD, M9_GONE, M9_QUICK, M9_COVER, M9_NEAR, M9_CALL, M9_HIDE, M9_MARK, m9Course, m9North, m9Reads, m9Mark, m9MarkCmd, m9Chase, m9Links, m9Post, m9Running, m9Rope, m9Ambush, m9Along, m9Road, m9Marching, m9Signal, m9Column, m9Group, m9Trio, m9Men, m9Outs, m9Rings, m9Standing, m9Covered, m9Fell, m9Alive, OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work, m7TermsCmd, m7Terms, m7Offer, m7Set, m7Slip, m7Wanted, m7Bury, m7Rod, M7_OFFERS, M7_CLAUSES, opsSteps, m7Refuses, m7Share, m7Hand, m7Relay, m7Light, m7Dark, m7Tail, m7Watch, m7Power, m7Turning, m7Done, m8SendCmd, m8SpoilCmd, m8ThumpCmd, m8Side, m8Faces, m8Knows, m8Coming, m8Loud, m8Need, m8Stare, m8Sentries, m8Walking, m8Reach, m8Drum, m8Cross, m8Posts, m8Spy, m8Bout, m8Accept, m8Fencing, m8Strike, m8Thump, m8OnWay, m8Stand, m8Fighting, m8Waiting, m8Waves, M8_SPOILS, M8_KNOWN }', box)
+  // those saved in the world come in again: a soldier of a mission of before the restart is refused
+  w.mobs.slice().forEach(m => on.spawned.filter(h => h.type == 'dune_creatures:' + m.type).forEach(h => h.fn({ entity: m, cancel: () => m.discard() })))
+  assert(!w.mobs.some(m => m.tags.indexOf('dop') >= 0), 'a soldier of before the restart is still there')
   const g = { w, s, X: box.X, on }
   g.flush = () => { while (late.length) late.shift()() }
   g.second = n => { for (let i = 0; i < (n || 1); i++) { w.now += 1000; on.tick.forEach(h => h.fn({ server: s })); g.flush() } }

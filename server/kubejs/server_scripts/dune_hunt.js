@@ -12,6 +12,8 @@ const HNT_REST = 20             // seconds before a beast shows itself again
 const HNT_RAGE = 8              // seconds it strikes back
 const HNT_CAGE = 6              // seconds it lies in the net before the porters take it
 const HNT_AIR = ['minecraft:air', 'minecraft:cave_air']
+// small plants give way to a trap or a sign, and are put back when it goes (one block high, no state to lose)
+const HNT_PLANTS = ['short_grass', 'fern', 'dead_bush', 'dandelion', 'poppy', 'blue_orchid', 'allium', 'azure_bluet', 'red_tulip', 'orange_tulip', 'white_tulip', 'pink_tulip', 'oxeye_daisy', 'cornflower', 'lily_of_the_valley'].map(k => 'minecraft:' + k)
 // the block of a sign tells what it speaks of, never what it says
 const HNT_BLOCKS = { meat: 'minecraft:bone_block', width: 'minecraft:stripped_dark_oak_wood', height: 'minecraft:smooth_sandstone_slab', fear: 'minecraft:mud_brick_slab', nerve: 'minecraft:packed_mud',
   beat: 'minecraft:packed_mud', pace: 'minecraft:smooth_sandstone_slab', run: 'minecraft:packed_mud', hook: 'minecraft:stripped_dark_oak_wood',
@@ -94,9 +96,12 @@ function hntReady(s, run, here) {
 
 // ---------- blocks ----------
 function hntPut(s, run, x, y, z, id, trap) {
-  if (HNT_AIR.indexOf(opsBlockId(s, run.dim, x, y, z)) < 0) return false
-  opsCmd(s, run.dim, `setblock ${x} ${y} ${z} ${id} keep`)
-  run.marks.push([run.dim, x, y, z, id, trap ? 1 : 0])
+  let was = opsBlockId(s, run.dim, x, y, z), plant = HNT_PLANTS.indexOf(was) >= 0
+  if (!plant && HNT_AIR.indexOf(was) < 0) return false
+  opsCmd(s, run.dim, `setblock ${x} ${y} ${z} ${id} ${plant ? 'replace' : 'keep'}`)
+  let mark = [run.dim, x, y, z, id, trap ? 1 : 0]
+  if (plant) mark.push(was)
+  run.marks.push(mark)
   hntMem.keys[hntKey(run.dim, x, y, z)] = run.num
   return true
 }
@@ -130,7 +135,7 @@ function hntUnset(s, st, run) {
     delete run.spots[m[1] + ' ' + m[2] + ' ' + m[3]]
     if (!opsLoaded(s, { dim: m[0], x: m[1], z: m[3] })) { rest.push(m); hntMem.keys[key] = -1; return }
     delete hntMem.keys[key]
-    if (opsBlockId(s, m[0], m[1], m[2], m[3]) == m[4]) opsCmd(s, m[0], `setblock ${m[1]} ${m[2]} ${m[3]} minecraft:air`)
+    if (opsBlockId(s, m[0], m[1], m[2], m[3]) == m[4]) opsCmd(s, m[0], `setblock ${m[1]} ${m[2]} ${m[3]} ${m[6] || 'minecraft:air'}`)
   })
   if (rest.length) st.trash.push(rest)
   run.trap = null
@@ -152,7 +157,7 @@ function hntClean(s, st) {
       if (!opsLoaded(s, { dim: m[0], x: m[1], z: m[3] }) || all.some(q => String(q.level.dimension) == m[0] && hntGap(q, m[1], m[3]) < 12)) { kept.push(m); if (kept.length > 400) break; continue }
       left--
       delete hntMem.keys[hntKey(m[0], m[1], m[2], m[3])]
-      if (opsBlockId(s, m[0], m[1], m[2], m[3]) == m[4]) opsCmd(s, m[0], `setblock ${m[1]} ${m[2]} ${m[3]} minecraft:air`)
+      if (opsBlockId(s, m[0], m[1], m[2], m[3]) == m[4]) opsCmd(s, m[0], `setblock ${m[1]} ${m[2]} ${m[3]} ${m[6] || 'minecraft:air'}`)
     }
     kept.reverse().forEach(m => pile.unshift(m))
   })
@@ -234,8 +239,8 @@ function hntFacts(s, run, here, list, dt) {
   if (run.id == 'bull') { f.gored = hntMem.gored[run.num]; delete hntMem.gored[run.num] }
   return f
 }
-// somebody struck it: there is no winning that way
-const hntHurt = list => list.some(en => en.getLastHurtByMob() != null)
+// a player struck it: there is no winning that way. A soldier who happens to stand by does not spoil the hunt
+const hntHurt = list => list.some(en => { const m = en.getLastHurtByMob(); return m != null && m.isPlayer() == true })
 function hntActSecond(s, st, run, here, dt) {
   if (run.rest > 0) { run.rest -= dt; return }
   if (!run.act) run.act = HNT_ACTS[HNT_BEASTS[run.id].act].make(run.seed + run.misses * 31 + run.log.length)

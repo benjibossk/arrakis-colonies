@@ -17310,7 +17310,7 @@ hash = "cbce2ddb0cb9b23d8dbbaf2f7e259d547faf6ec76373d954e16367106f7e5b28"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fort.js"
-hash = "894ba348a2fb5782be9349c6abe729876af68cc3e56978f0b78e6227d0891568"
+hash = "cd0c3789d0c526df7f81fe340476d947193be7ac9e6ff8c7a8b3311b0001dfb3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fort_engine.js"
@@ -17358,7 +17358,7 @@ hash = "d4e2ed46f0ca6938b1867d9f68aa15561d606be46e0706fe222e12ae4fd775ea"
 
 [[files]]
 file = "kubejs/server_scripts/dune_hunt.js"
-hash = "f2693afe3412658236eabf206552d8ccf85bf9a9e8a8eead3063a62d3627202d"
+hash = "56cc93a95252a3af1c2c5e31f4b30cdb83e93ba2bcd99d94bf698194905d7713"
 
 [[files]]
 file = "kubejs/server_scripts/dune_hunt_engine.js"
@@ -17442,7 +17442,7 @@ hash = "e2f9a24a7bb7133cebf269e4dd3e1d71e6b7d31dd123b6162f255e6adf44b0c8"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops.js"
-hash = "ba916d98800063af620a26894207c20520588022e500448968034bd3a0064529"
+hash = "79d52f83129b71ff2ebb48fdb08b6477a9a0e6700b0736d04f0337e8e99c685c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_acts.js"
@@ -17458,7 +17458,7 @@ hash = "917050e18d2053c67e7440e8844aeaff148f5a7c4f4aa238d11517d14262a3cc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_acts6.js"
-hash = "d5a33f1c9037c18b8200bee3293a649ba693926d794717b1f9168bf20ea33c8a"
+hash = "73e4786ab7889bd2b583928a7f46d389ad7cd60553f4ce13b97fbcd06abdf561"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_engine.js"
@@ -17486,7 +17486,7 @@ hash = "cde0cd101a052c2b56e819b6d3fd9ddda385ba3acc706a4a3fd90326362438ce"
 
 [[files]]
 file = "kubejs/server_scripts/dune_pistons.js"
-hash = "3f259404da855367b37cfa3d46331708a1e0da8bd978f065214644d62796b1fb"
+hash = "0a65f876e98a63f7877d1e89bc1f01b9d144f252b1f3a5e94a544ccf74fa0d62"
 
 [[files]]
 file = "kubejs/server_scripts/dune_plans.js"
@@ -17682,7 +17682,7 @@ hash = "6ed789e312ecad692b2d238523f2d5146b8c52ecbb318f0a866df31e8407acf6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_q1.js"
-hash = "0d73e098c79a44da21f0d39ac42762d4712d55ce370d3555a336c455e0add1a0"
+hash = "c722631edfe8d37c568af1a8c4ac49faf77f7e69e22a25eaab4270ea7e02d972"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_q2.js"

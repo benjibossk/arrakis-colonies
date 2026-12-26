@@ -209,6 +209,17 @@ function opsSummon(s, run, troop, side, at, order, tags, to) {
   let all = ['dop', OPS_SESSION, opsRunTag(run)].concat(tags)
   opsCmd(s, at.dim, `summon dune_creatures:${kind[0]} ${x} ${y} ${z} {Tags:[${all.map(t => '"' + t + '"').join(',')}],DuneSide:"${side}",DuneOrder:"${order}",DunePost:[I;${px},${py},${pz}],PersistenceRequired:1b${look}}`)
 }
+// Those of before a restart never come back in: the step calls its own again, and the sweep came up to five seconds after them.
+// Every kind that a mission may call (tools/test_story.js compares).
+const OPS_KINDS = ['harkonnen_trooper', 'harkonnen_rifleman', 'harkonnen_overseer', 'sardaukar', 'brigand', 'brigand_rifleman', 'fremen_warrior',
+  'fremen_rifleman', 'atreides_trooper', 'corrino_trooper', 'smuggler_trooper', 'laza_tiger',
+  'd_wolf', 'war_hound', 'imperial_lion', 'sandtrout']
+OPS_KINDS.forEach(type => {
+  EntityEvents.spawned('dune_creatures:' + type, e => {
+    const tags = e.entity.getTags()
+    if (tags.contains('dop') == true && tags.contains(OPS_SESSION) != true) e.cancel()
+  })
+})
 function opsSoldiers(s, dim, tag) {
   let out = []
   s.getLevel(dim).getEntities().forEach(en => { if (en.getTags().contains(tag) && en.isAlive()) out.push(en) })
