@@ -8,6 +8,7 @@
 const FRT_SESSION = 'frt' + Math.floor(Math.random() * 1e9)
 const FRT_AIR = ['minecraft:air', 'minecraft:cave_air']
 const FRT_NATURAL = /(sand|sandstone|stone|terracotta|gravel|dirt|rock|salt|clay)$/, FRT_BUILT = /(smooth|cut|chiseled|polished|cobble)/
+const FRT_LOOSE = /(sand|gravel)$/   // what caves in when it lies on a void
 const FRT_SLICE = 120           // blocks put or taken back in a second
 const FRT_CLEAR = 110           // blocks between a fort and the heart of a colony
 const FRT_GROUNDS = 4           // forts standing at the same time on the server
@@ -156,13 +157,25 @@ function frtFree(s, st, dim, x, z, towns) {
   let claims = ImmClaims.api()   // dune_immersion.js
   return !claims.isManagerLoaded() || claims.getManager().getChunk(new ImmChunkPos(s.getLevel(dim), new FrontPos(x, 64, z))) == null
 }
+// loose ground over a void: it can give way under whoever walks there. y: the first free block
+function frtHollow(s, dim, x, y, z) {
+  for (let d = 1; d <= 6; d++) {
+    let id = opsBlockId(s, dim, x, y - d, z)
+    if (FRT_AIR.indexOf(id) >= 0) return d > 1
+    if (!FRT_LOOSE.test(id)) return false
+  }
+  return false
+}
 // from each way in, on foot and one block at a time, there and back: away from the fort, not into a hole or against a wall of rock
 function frtPaths(s, run) {
   let size = frtSize(run), last = FRT_STEPS - 1, feet = {}
-  run.steps.forEach(a => { feet[a[0] + ',' + a[1]] = a[3] + 1 })
+    run.steps.forEach(a => { feet[a[0] + ',' + a[1]] = a[3] + 1 })
   const tall = (x, z) => {
     let key = x + ',' + z
-    if (feet[key] === undefined) feet[key] = opsHigh(s, run, x, z)
+    if (feet[key] === undefined) {
+      let y = opsHigh(s, run, x, z)
+      feet[key] = frtHollow(s, run.dim, x, y, z) ? 9999 : y
+    }
     return feet[key]
   }
   return frtDoors(run).every(d => {
