@@ -10,7 +10,7 @@ const OPS = (() => {
   const code = read('dune_ops.js').replace(/\r/g, '')
   const line = n => { const m = new RegExp('^const ' + n + ' = .*$', 'm').exec(code); assert(m, n); return m[0] }
   const fn = n => { const m = new RegExp('^function ' + n + '\\([\\s\\S]*?\\n}\\n', 'm').exec(code); assert(m, n); return m[0] }
-  return ['opsCmd', 'opsLoaded', 'opsHigh', 'OPS_SHARE', 'opsTime', 'opsFar'].map(line).concat(['opsSoldiers', 'opsRoom', 'opsWhere'].map(fn),
+  return ['opsCmd', 'opsLoaded', 'opsHigh', 'OPS_SHARE', 'opsTime', 'opsFar', 'OPS_HANDS'].map(line).concat(['opsSoldiers', 'opsRoom', 'opsWhere', 'opsHandsOff'].map(fn),
     "const OPS_ARRAKIS = 'dune:arrakis', OPS_GIEDI = 'dune:giedi_prime'",
     // the false ground is empty: here it is sand, or what the test wants
     'const opsBlockId = (s, dim, x, y, z) => y < 64 ? String(CRS_TEST.ground) : String(s.getLevel(dim).getBlock(x, y, z).id)').join('\n')

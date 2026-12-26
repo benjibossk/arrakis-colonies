@@ -525,7 +525,7 @@ function crsTouch(e) {
 }
 // the save is read only when the memory is empty
 const crsLoad2 = s => crsMem.keys ? null : crsLoad(s)
-BlockEvents.broken(e => { if (crsTouch(e) !== null) { if (e.player) e.player.tell(TR('crs.no.touch').color('red')); e.cancel() } })
+BlockEvents.broken(e => { if (crsTouch(e) !== null) { opsHandsOff(e.player, 'crs.no.touch'); e.cancel() } })
 // a blast has opened the place and a player builds there: it is his now
 BlockEvents.placed(e => {
   if (crsTouch(e) === null) return

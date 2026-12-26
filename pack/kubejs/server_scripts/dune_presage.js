@@ -372,7 +372,7 @@ function psgTouch(e) {
   let b = e.block, num = psgKeys(e.server)[psgKey(String(b.level.dimension), b.x, b.y, b.z)]
   return num === undefined ? null : num
 }
-BlockEvents.broken(e => { if (psgTouch(e) !== null) { if (e.player) e.player.tell(TR('psg.no.touch').color('red')); e.cancel() } })
+BlockEvents.broken(e => { if (psgTouch(e) !== null) { opsHandsOff(e.player, 'psg.no.touch'); e.cancel() } })
 // a blast has opened the place and a player builds there: it is theirs now
 BlockEvents.placed(e => {
   if (psgTouch(e) === null) return

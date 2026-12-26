@@ -24,6 +24,15 @@ const opsRunTag = run => 'dopr' + run.num
 const opsCmd = (s, dim, cmd) => s.runCommandSilent(`execute in ${dim} run ${cmd}`)
 const opsFar = (p, at) => String(p.level.dimension) == at.dim ? Math.hypot(p.x - at.x, p.z - at.z) : 1e9
 const opsAlive = s => joueurs(s).filter(p => p.isAlive())
+// a block of the script is struck: said once in three seconds, however often the player strikes
+const OPS_HANDS = {}
+function opsHandsOff(p, key) {
+  if (!p) return
+  let who = String(p.uuid), now = Date.now()
+  if (now - (OPS_HANDS[who] || 0) < 3000) return
+  OPS_HANDS[who] = now
+  p.tell(TR(key).color('red'))
+}
 const opsLoaded = (s, at) => s.getLevel(at.dim).isLoaded(new FrontPos(at.x, 64, at.z))
 const opsHigh = (s, at, x, z) => Number(s.getLevel(at.dim).getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, x, z))
 // the point of a structure is one of its corners: give it room

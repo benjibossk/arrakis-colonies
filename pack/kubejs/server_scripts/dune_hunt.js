@@ -467,7 +467,7 @@ function hntTouch(e) {
   let b = e.block, num = hntKeys(hntMem.keys ? null : hntLoad(e.server))[hntKey(String(b.level.dimension), b.x, b.y, b.z)]
   return num === undefined ? null : num
 }
-BlockEvents.broken(e => { if (hntTouch(e) !== null) { if (e.player) e.player.tell(TR('hnt.no.touch').color('red')); e.cancel() } })
+BlockEvents.broken(e => { if (hntTouch(e) !== null) { opsHandsOff(e.player, 'hnt.no.touch'); e.cancel() } })
 // a blast has opened the place and a player builds there: it is theirs now
 BlockEvents.placed(e => {
   if (hntTouch(e) === null) return

@@ -75,7 +75,7 @@ const pick = (file, names, consts) => {
   return consts.map(n => { const m = new RegExp('^const ' + n + ' = .*$', 'm').exec(code); assert(m, n); return m[0] })
     .concat(names.map(n => { const m = new RegExp('^function ' + n + '\\([\\s\\S]*?\\n}\\n', 'm').exec(code); assert(m, n); return m[0] })).join('\n')
 }
-const HELPERS = [pick('dune_ops.js', ['opsWhere'], ['opsCmd', 'opsLoaded', 'opsHigh', 'opsFar']), pick('dune_crossing.js', ['crsFree', 'crsTowns'], ['CRS_AIR', 'CRS_CLEAR']),
+const HELPERS = [pick('dune_ops.js', ['opsWhere', 'opsHandsOff'], ['opsCmd', 'opsLoaded', 'opsHigh', 'opsFar', 'OPS_HANDS']), pick('dune_crossing.js', ['crsFree', 'crsTowns'], ['CRS_AIR', 'CRS_CLEAR']),
   pick('dune_survival.js', ['tellArrakis'], ['SAND']),
   "const OPS_ARRAKIS = 'dune:arrakis', OPS_GIEDI = 'dune:giedi_prime'",
   'const opsBlockId = (s, dim, x, y, z) => { const id = String(s.getLevel(dim).getBlock(x, y, z).id); return id == "minecraft:air" && y < 64 ? String(PSG_TEST.ground) : id }'].join('\n')
