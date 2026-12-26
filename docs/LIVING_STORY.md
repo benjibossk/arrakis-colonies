@@ -808,6 +808,44 @@ Two free missions an era again, in `dune_story_q1.js` (eras 1 to 3) and `dune_st
 - **What is ours.** The twelve stories, the names of the missions and the four acts are ours. Only characters already in the pack are met.
 - **Left for later:** Gammu is played on Giedi Prime, the same world under its later name, and the last meeting is only on the way. No new model and no voice recording.
 
+### 6.13 Seventh lot of missions: 12 more, two an era, four new acts
+
+Two free missions an era again, in `dune_story_r1.js` (eras 1 to 3) and `dune_story_r2.js` (eras 4 to 6): one mainly for the explorer, one mainly for the fighter. They are a choice, never a lock. The rules of the new acts are in `dune_story_r0.js`, the game side in `dune_ops_acts7.js`. Built, not played in the game yet: `test_story.js` plays, cuts and loses the 24 ways on a false world.
+
+| Era | For | Mission | Two ways |
+| --- | --- | --- | --- |
+| 1 | Explorer | `r1_fremkit` Twenty Fremkits | Dig in the storm; or: Read the ground |
+| 1 | Fighter | `r1_shield` The Shield in the Sand | Put out the shield; or: Break the lines |
+| 2 | Explorer | `r2_treaty` The Peace of Sembou | Find the landing ground; or: Light the way in the storm |
+| 2 | Fighter | `r2_molitor` The Heights of Molitor | Take the ridge; or: Strike the staff |
+| 3 | Explorer | `r3_cistern` The Poisoned Cistern | Find the cistern; or: Follow the poison |
+| 3 | Fighter | `r3_shrine` The Toll at the Shrine | Free the relic; or: Break the toll |
+| 4 | Explorer | `r4_sareer` The Edge of the Sareer | Survey the edge again; or: Hold the edge in the storm |
+| 4 | Fighter | `r4_siaynoq` The Road to Siaynoq | Clear the road; or: Unmask the camp |
+| 5 | Explorer | `r5_globe` The House Nobody Sees | Find the globe; or: Through the snowstorm |
+| 5 | Fighter | `r5_burzmali` Burzmali's Retreat | Open the road; or: Strike the huntress |
+| 6 | Explorer | `r6_watch` The Desert Watch | Save the station; or: Survey the dunes |
+| 6 | Fighter | `r6_niushe` The Rebels of Niushe | Take the hills; or: Save the council |
+
+**The four new acts**
+
+| Kind | What the group does | What goes wrong |
+| --- | --- | --- |
+| `press` | Command two squads of three soldiers against three lines of guards. One squad shoots to keep the heads down, the other goes round. Give the orders in the chat, and swap the roles before a squad is out of breath | A squad that goes round without cover loses a man every six seconds. A guard whose head is not down takes one blow in three. Both squads fallen: lost |
+| `dome` | Guards stand under a shield that no blow goes through, either way. Walk in slowly, stay at the projector until it stops, then fight | Too fast at the edge: pushed back. At half of the work more guards come from outside |
+| `gale` | Work at five to eight spots between the gusts of a storm. Each gust is announced with its side: be behind something high enough before it comes | Caught in the open: hurt, and one more on the count. Too many: lost. Halfway, guards come too |
+| `survey` | Read the ground: high, low, flat, or the edge of a drop, on the side asked for. The bar shows height and slope, never the place. Plant a stake there | Six wrong stakes: lost |
+
+- A `press` with one man lost at most, a quick `dome`, and a `gale` or a `survey` with one mistake at most make a later step of the same mission lighter, and the game says so. In `r2_molitor` the choice of the spying step does it too.
+- The size of the group counts: 12 to 24 seconds at the projector, five to eight spots, four to seven stakes, and the guards of the shared operations.
+- The state of each act is saved with the mission. After a restart nothing starts alone: the squads are at rest until somebody gives an order, and the storm begins again with a lull. All four can be done alone. None sets a block.
+- **Weak points to look at in the game.** The path the soldiers take on steep ground, and whether shelter is found near every spot of the storm: neither can be tested on a false world.
+- **Balance.** 230 solari in eras 1 and 3, 240 in the others, and 8 reputation. The two of era 4 also open a count of the quota: 19 counts instead of 17, 243 spice net instead of 218, under the limit of 300 of `tools/balance_model.py`.
+- **Hours (calculated, not measured).** 1.3 h low, 3.1 h probable, one way of each mission: 5 to 8 minutes low and 12 to 20 probable for one. Rates of `HOURS.md`; the time of the new acts is assumed from their own constants and makes 0.3 and 0.6 h of these figures. The second ways need another cycle and are not counted.
+- **What is ours.** The twelve stories and the four acts are ours. The places and the names come from the books: Sembou and Molitor are battles of the Jihad, the poisoned cistern is the one of Jacurutu, the Siaynoq is held at Onn every ten years, and Niushe is one of the worlds of the war between the Sisterhoods. Leto II, Teg and Sheeana are never met.
+- **Stand-ins.** Molitor is played on Salusa Secundus, Niushe on Kaitain, Chapterhouse on Wallach IX and Gammu on Giedi Prime. The first two and Chapterhouse are said in the text of the mission. The peace of Sembou is signed on Arrakis, where its envoys come.
+- **Left for later:** no new model and no voice recording.
+
 ## 7. One long loop per profile
 
 | Profile | Loop | Needs from others |
