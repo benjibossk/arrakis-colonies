@@ -3350,6 +3350,7 @@
   "dune.sf_end_evacuate_won": "Ludzie są bezpieczni: %s.",
   "dune.sf_end_evacuate_lost": "Zbyt wielu ludzi zostało: %s.",
   "dune.sf_late": "Nikt nie przyszedł. Operacja skończona: %1$s, %2$s.",
+  "dune.sf_off": "Operacja odwołana: %1$s, %2$s.",
   "dune.sf_log_won": "%1$s: wygrana operacja, %2$s, %3$s.",
   "dune.sf_log_lost": "%1$s: przegrana operacja, %2$s, %3$s.",
   "dune.sf_op_no": "Ten Ród nie może teraz dostać tego celu.",

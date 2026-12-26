@@ -3350,6 +3350,7 @@
   "dune.sf_end_evacuate_won": "주민은 안전하다: %s.",
   "dune.sf_end_evacuate_lost": "너무 많은 주민이 남겨졌다: %s.",
   "dune.sf_late": "아무도 오지 않았다. 작전 종료: %1$s, %2$s.",
+  "dune.sf_off": "작전이 취소되었다: %1$s, %2$s.",
   "dune.sf_log_won": "%1$s, 작전 승리: %2$s, %3$s.",
   "dune.sf_log_lost": "%1$s, 작전 패배: %2$s, %3$s.",
   "dune.sf_op_no": "이 가문에는 지금 이 목표를 줄 수 없다.",
