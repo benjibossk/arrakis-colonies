@@ -355,6 +355,14 @@ def main():
     rule(len(mins_h) == 4, 'hunts: 4 beasts expected')
     rule(rate_h * 60 <= 400, 'hunts: an hour of hunting pays more than an hour of trade')
     print('\nHUNTS  %d beasts once each, %d min planned in all (a guess), at most %d solari in all: %d an hour' % (len(mins_h), sum(mins_h), rate_h * sum(mins_h), rate_h * 60))
+    # Reading the deep sand: each kind of field paid twice, a harvest at best (dune_presage_engine.js)
+    psg = JS('dune_presage_engine')
+    mins_p = [int(m) for m in re.findall(r'\{ min: (\d+) \}', psg)]
+    rate_p, paid_p = num(psg, r'rate: (\d+)'), num(psg, r'paid: (\d+)')
+    rule(len(mins_p) >= 4, 'presage: fewer than 4 kinds of field read')
+    top_p = max(float(v) for v in re.findall(r'(?:harvest|warn|keep): ([\d.]+)', psg))
+    rule(rate_p * 60 * top_p <= 400, 'presage: an hour of reading pays more than an hour of trade')
+    print('\nPRESAGE  %d kinds %d times each, %d min planned (a guess), %d solari a minute, %d at most for a player' % (len(mins_p), paid_p, sum(mins_p) * paid_p, rate_p, sum(mins_p) * paid_p * rate_p * top_p))
 
     print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
     return 1 if bad and '--check' in sys.argv else 0

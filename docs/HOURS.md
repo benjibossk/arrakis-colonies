@@ -256,6 +256,7 @@ New act: measuring and deducing. Nearest: the puzzle of a dig, on a fixed site.
 Lore pages: "Pre-spice mass", "Spice blow", "Sandtrout".
 Files: new `dune_presage_engine.js`, `dune_presage.js`; `dune_survival.js`.
 Risk: one method solves all. Change what lies between the rods: rock, a worm, a second mass.
+Written, not played: five kinds of field (open sand, rock ridge, passing worm, two masses, sandtrout), each paid twice, 150 minutes planned (10 x 15, still a guess). The rules are checked by `tools/test_presage.js` only; a player who works fast may need far less than 15 minutes. Fields after the paid ones give nothing and are counted nowhere.
 
 **8. Beasts of Salusa.** Eight beasts, each with habits: read tracks, wind and meals, choose a bait and a place, then build the trap. A fight in the open is lost. 8 hunts at 30 min.
 New act: tracking and trapping. Nearest: the tigers of era 3 and the trial of Salusa, which are fights. Trained animals were rejected and stay so.
