@@ -17,7 +17,7 @@ Object.assign(OPS, {
     lose: { aim: { atreides: -2 }, pool: {} },
     ways: {
       word: [
-        opsStep('seller', 'tail', 'n3_shuloch', ['explorer'], 6, { from: 'e3_south', people: 'fremen_warrior', ambush: 3, troops: N1_CASTOUT }),
+        opsStep('seller', 'tail', 'n3_shuloch', ['explorer', 'fighter'], 6, { from: 'e3_south', people: 'fremen_warrior', ambush: 3, troops: N1_CASTOUT }),
         opsStep('price', 'terms', 'n3_shuloch', ['colony'], 5, { people: 'fremen_rifleman' }),
         opsStep('cloth', 'give', 'n3_shuloch', ['colony', 'builder'], 4, { items: [[OPS_WOOL, 16], [OPS_WATER, 16]] }),
         opsStep('wall', 'build', 'n3_shuloch', ['builder'], 3, { block: '_wall', count: 14 })
@@ -38,7 +38,7 @@ Object.assign(OPS, {
     ways: {
       listen: [
         opsStep('drum', 'sound', 'n3_drum', ['explorer', 'builder'], 5, { spread: 60, ambush: 3, troops: N1_CASTOUT }),
-        opsStep('smother', 'use', 'n3_drum', ['builder'], 3, { caches: 3, item: OPS_COPPER, label: true, sneak: false, spread: 20 }),
+        opsStep('smother', 'use', 'n3_drum', ['builder', 'colony'], 3, { caches: 3, item: OPS_COPPER, label: true, sneak: false, spread: 20 }),
         opsStep('listeners', 'escort', 'e3_rest', ['explorer', 'fighter'], 5, { from: 'n3_drum', people: 'fremen_rifleman', radius: 20, wounded: 4, friends: 1, ambush: 3, troops: N1_CASTOUT }),
         opsStep('watchers', 'clear', 'e3_rest', ['fighter'], 3, { troops: N1_CASTOUT, guards: 7 })
       ],
@@ -57,7 +57,7 @@ Object.assign(OPS, {
     lose: { aim: { atreides: -2 }, pool: {} },
     turns: {
       bread: [
-        { when: 'share.bearers', at: 'jars', step: opsStep('jars', 'carry', 'e3_rest', ['colony', 'fighter'], 3, { from: 'temple', loads: 1, ambush: 3, troops: E5_BANDITS }) },
+        { when: 'share.bearers', at: 'jars', step: opsStep('jars', 'carry', 'e3_rest', ['colony', 'fighter', 'explorer'], 3, { from: 'temple', loads: 1, ambush: 3, troops: E5_BANDITS }) },
         { when: 'share.smiths', at: 'roofs', step: opsStep('roofs', 'build', 'e3_rest', ['builder'], 2, { block: '_slab', count: 6 }) },
         { when: 'share.scouts', at: 'robbers', step: opsStep('robbers', 'clear', 'e3_rest', ['fighter'], 2, { troops: E5_BANDITS, guards: 4 }) }
       ]
@@ -67,11 +67,11 @@ Object.assign(OPS, {
         opsStep('lamps', 'relay', 'e3_rest', ['builder', 'explorer'], 6, { from: 'temple', ambush: 3, troops: E5_BANDITS }),
         opsStep('column', 'escort', 'e3_rest', ['explorer', 'fighter'], 6, { from: 'temple', people: 'fremen_rifleman', radius: 20, wounded: 4, friends: 1, ambush: 3, troops: E5_BANDITS }),
         opsStep('thieves', 'clear', 'e3_rest', ['fighter'], 3, { troops: E5_BANDITS, guards: 7 }),
-        opsStep('halt', 'build', 'e3_rest', ['builder'], 3, { block: '_slab', count: 14 })
+        opsStep('halt', 'build', 'e3_rest', ['builder', 'colony'], 3, { block: '_slab', count: 14 })
       ],
       bread: [
         opsStep('crates', 'share', 'e3_rest', ['colony'], 4, { people: 'fremen_rifleman' }),
-        opsStep('jars', 'carry', 'e3_rest', ['colony', 'fighter'], 6, { from: 'temple', loads: 2, ambush: 3, troops: E5_BANDITS }),
+        opsStep('jars', 'carry', 'e3_rest', ['colony', 'fighter', 'explorer'], 6, { from: 'temple', loads: 2, ambush: 3, troops: E5_BANDITS }),
         opsStep('roofs', 'build', 'e3_rest', ['builder'], 3, { block: '_slab', count: 14 }),
         opsStep('robbers', 'clear', 'e3_rest', ['fighter'], 3, { troops: E5_BANDITS, guards: 7 })
       ]
@@ -115,7 +115,7 @@ Object.assign(OPS, {
         opsStep('stalls', 'terms', 'e4_tuono', ['colony'], 5, { people: 'fremen_rifleman' }),
         opsStep('booths', 'build', 'e4_tuono', ['builder'], 3, { block: '_slab', count: 14 }),
         opsStep('booths_held', 'guard', 'e4_tuono', ['fighter', 'builder'], 5, { block: '_slab', count: 14, sec: 240, waves: 2, guards: 5, troops: E4_REBELS }),
-        opsStep('visitors', 'calm', 'e4_tuono', ['colony'], 3, { item: OPS_WATER, troops: ['fremen_rifleman'], guards: 6 })
+        opsStep('visitors', 'calm', 'e4_tuono', ['colony', 'explorer'], 3, { item: OPS_WATER, troops: ['fremen_rifleman'], guards: 6 })
       ],
       road: [
         opsStep('stores', 'share', 'e4_tuono', ['colony'], 4, { people: 'fremen_rifleman' }),
