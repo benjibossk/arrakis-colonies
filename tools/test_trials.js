@@ -40,7 +40,10 @@ function world() {
     b.isRemoved = () => b.gone
     b.getPlot = () => ({
       getBoundingBox: () => box(b.plot, b.plot.map((v, i) => v + b.size[i] - 1)), getBlockEntityActors: () => b.props,
-      getLoadedChunks: () => [{ getChunk: () => ({ getBlockEntities: () => ({ values: () => others }) }) }]
+      getLoadedChunks: () => [{ getChunk: () => ({
+        getBlockEntities: () => ({ values: () => others }),
+        getSections: () => [{ hasOnlyAir: () => true }, { hasOnlyAir: () => false, getStates: () => ({ count: f => { f('Block{minecraft:stone}', 9); Object.keys(b.blocks).forEach(k => f('Block{' + b.blocks[k] + '}[axis=y]', 1)) } }) }]
+      }) }]
     })
     b.logicalPose = () => ({ position: () => vec(b.x, b.y + b.size[1] / 2, b.z), orientation: () => vec(b.q[0], b.q[1], b.q[2], b.q[3]), rotationPoint: () => vec(b.plot[0] + b.size[0] / 2, b.plot[1] + b.size[1] / 2, b.plot[2] + b.size[2] / 2) })
     b.boundingBox = () => box([b.x - b.size[0] / 2, b.y, b.z - b.size[2] / 2], [b.x + b.size[0] / 2, b.y + b.size[1], b.z + b.size[2] / 2])
@@ -217,9 +220,9 @@ const before = [
   ['haul', o => { const st = o.G.state(); st.teams[0].t.load = st.teams[0].t.craft; o.G.data.dune_trials = JSON.stringify(st) }, 'plain'],
   ['spotter', o => { o.b.c.blocks['0,0,0'] = 'dune_ships:helm' }, 'built'],
   ['spotter', o => { const e = o.G.body({ engines: [10] }); o.G.tie(o.b.c, e) }, 'no_props'],
-  ['spotter', o => { o.b.c.float = true }, 'no_float'],
+  ['spotter', o => { o.b.c.float = true; o.b.c.blocks['1,1,1'] = 'aeronautics:pearlescent_levitite' }, 'no_float'],
   ['cradle', o => { o.b.a.x = 1 }, 'arm'], ['perch', o => { o.G.ground = () => 80 }, 'narrow'], ['perch', o => { o.b.c.size = [7, 3, 3] }, 'span'],
-  ['courier', o => { o.b.c.mass = 20 }, 'mass'], ['spare', o => { o.b.c.props.length = 3 }, 'props'], ['spare', o => { o.b.c.float = true }, 'no_float'],
+  ['courier', o => { o.b.c.mass = 20 }, 'mass'], ['spare', o => { o.b.c.props.length = 3 }, 'props'], ['spare', o => { o.b.c.float = true; o.b.c.blocks['1,1,1'] = 'minecraft:end_stone_bricks' }, 'no_float'],
   ['spare', o => { const e = o.G.body({ gas: 1 }); o.G.tie(o.b.c, e) }, 'no_gas']
 ]
 before.forEach((c, i) => test('before the start ' + (i + 1) + ': ' + c[0] + ' without ' + c[2], () => {
@@ -231,6 +234,15 @@ before.forEach((c, i) => test('before the start ' + (i + 1) + ': ' + c[0] + ' wi
   assert.strictEqual(o.G.run0(), null)
   assert.strictEqual(o.G.team(o.p).t.tries, 0, 'nothing is counted')
 }))
+
+test('a balloon is not a floating block: its envelopes only drag', () => {
+  const o = ready('spotter')
+  o.b.c.float = true
+  o.b.c.blocks['1,1,1'] = 'aeronautics:white_envelope'
+  o.G.clear()
+  o.G.run(o.p, 'trial')
+  assert.ok(o.G.run0(), 'the trial starts: ' + o.G.bad())
+})
 
 // ---------- in the air ----------
 const air = [

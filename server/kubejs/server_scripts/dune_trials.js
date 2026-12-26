@@ -104,6 +104,21 @@ function flyParts(level, bodies) {
   }))
   return { gas: gas, helm: helm }
 }
+// blocks that lift by themselves. Sable also calls every balloon envelope a floating block (drag, no lift):
+// its own flag only says that there is something to look at, then the blocks are counted
+const FLY_LIFT = /\{(aeronautics:\w*levitite|minecraft:end_stone\w*)\}/
+function flyFloats(body) {
+  if (!body.getFloatingBlockController().needsTicking()) return false
+  let found = false
+  body.getPlot().getLoadedChunks().forEach(h => {
+    let sections = h.getChunk().getSections()
+    for (let i = 0; i < sections.length && !found; i++) {
+      if (sections[i].hasOnlyAir()) continue
+      sections[i].getStates().count((state, n) => { if (n > 0 && FLY_LIFT.test(String(state))) found = true })
+    }
+  })
+  return found
+}
 // a load is dead weight: nothing on it may fly or blow
 function flyCargo(level, body) {
   let b = body.getPlot().getBoundingBox(), lo = [Number(b.minX()), Number(b.minY()), Number(b.minZ())], hi = [Number(b.maxX()), Number(b.maxY()), Number(b.maxZ())]
@@ -120,7 +135,7 @@ function flyMeasureOf(s, st, team) {
   let level = s.getLevel(t.craft.dim), all = flyChain(body), loadId = load ? flyUuid(load) : '', craft = all.filter(b => flyUuid(b) != loadId || loadId == flyUuid(body))
   let pose = flyPose(level, body), parts = flyParts(level, craft), b = body.getPlot().getBoundingBox(), ids = craft.map(flyUuid)
   let m = {
-    helm: parts.helm, gas: parts.gas, props: flyEngines(craft).length, float: craft.some(x => !!x.getFloatingBlockController().needsTicking()),
+    helm: parts.helm, gas: parts.gas, props: flyEngines(craft).length, float: craft.some(flyFloats),
     mass: craft.reduce((sum, x) => sum + flyMass(x), 0), span: Math.max(Number(b.maxX()) - Number(b.minX()), Number(b.maxZ()) - Number(b.minZ())) + 1,
     other: st.used.some(u => ids.indexOf(u[0]) >= 0 && team.m.indexOf(u[1]) < 0) || st.teams.some(x => x !== team && x.t && x.t.craft && ids.indexOf(x.t.craft.id) >= 0),
     narrow: 0, load: null
