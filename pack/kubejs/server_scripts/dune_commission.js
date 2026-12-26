@@ -393,10 +393,12 @@ function cmsUnload(s, st, team) {
   cmsTakeBack(s, st)
 }
 // The plot was read clean before the goods came and sealed since: what is found there, on a belt or on the ground as well as in
-// the marked stores, is the inspector's, and never more than was brought. A plot that is out waits to be loaded again
+// the marked stores, is the inspector's, and never more than was brought. A plot that is out waits to be loaded again; what lies
+// on its ground comes some seconds after its blocks, so it is looked at again until all is found, CMS_LATE times at most
+const CMS_LATE = 10
 function cmsTakeBack(s, st) {
   st.back = st.back.filter(b => {
-    if (!tenderLoaded(s, b.box)) return true
+    if (!tenderLoaded(s, b.box)) { b.late = CMS_LATE; return true }
     let level = s.getLevel(b.box.dim), left = b.goods, loose = []
     b.held.forEach(c => {
       let block = level.getBlock(c[0], c[1], c[2]), inv = block.entity ? block.getInventory() : null
@@ -415,7 +417,10 @@ function cmsTakeBack(s, st) {
       left[id] -= n
       en.discard()
     })
-    return false
+    // the stores are read once: what is put in them from now on is a player's
+    b.held = []
+    b.late = (b.late || 0) - 1
+    return b.late > 0 && Object.keys(b.goods).some(id => b.goods[id] > 0)
   })
 }
 function cmsLoadSecond(s, st, team) {

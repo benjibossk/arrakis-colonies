@@ -44,6 +44,7 @@ function boot(w) {
   const level = dim => ({
     dimension: dim, isLoaded: pos => !w.unloaded && !(w.edge !== undefined && pos && pos.x > w.edge), getHeight: () => 65,
     getBlock: (x, y, z) => ({ x, y, z, forced: w.edge !== undefined && x > w.edge ? w.forced = (w.forced || 0) + 1 : 0, id: w.blocks[w.key(dim, x, y, z)] || (y < 65 ? (w.water ? 'minecraft:water' : 'dune:sand') : 'minecraft:air'), level: { dimension: dim },
+      entity: w.full && w.full[w.key(dim, x, y, z)] ? {} : null, getInventory: () => ({ getSlots: () => 1, getStackInSlot: () => ({ isEmpty: () => false }) }),
       blockState: { canBeReplaced: () => y >= 65 && (w.blocks[w.key(dim, x, y, z)] || 'minecraft:air') == 'minecraft:air' } }),
     getEntities: () => w.mobs.filter(m => m.dim == dim), getUncachedNoiseBiome: (x, y, z) => ({ getRegisteredName: () => w.biome ? w.biome(x * 4, z * 4) : 'dune:rock' }),
     findNearestMapStructure: (tag, at) => { w.asked[tag] = dim; const apart = 700 + 600 * Object.keys(w.asked).indexOf(tag); return w.find ? { getX: () => at.x + apart, getZ: () => at.z + 700 } : null }
@@ -397,6 +398,19 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     if (g.run()) { g.X.opsOperator(g.s, p, 'fail'); g.flush() }
     delete g.w.blocks[key]
     clean(g, name + ' block on a mark')
+    // a mark blown up, and a full barrel of a player there at once, before the mission looks again: never taken, by a click or by the end
+    ;['click', 'end'].forEach(how => {
+      ;[g, p] = upTo()
+      goTo(p, g.run().places[step.kind == 'carry' ? step.from : step.place])
+      g.second(2)
+      const c = g.run().caches.at[0].slice(), key = g.w.key(p.dim, c[0], c[1], c[2])
+      g.w.blocks[key] = 'minecraft:barrel'
+      g.w.full = { [key]: true }
+      if (how == 'click') play(g, p, g.run())
+      if (g.run()) { g.X.opsOperator(g.s, p, 'fail'); g.flush() }
+      g.second(61)
+      assert.strictEqual(g.w.blocks[key], 'minecraft:barrel', name + ': the full barrel of a player was taken, ' + how)
+    })
     // the barrel of a player on the spot of a cache: never taken, and the cache is above
     ;[g, p] = upTo()
     goTo(p, g.run().places[step.kind == 'carry' ? step.from : step.place])
@@ -428,6 +442,19 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
       g.second(61)
       assert.strictEqual(g.w.blocks[key], 'minecraft:barrel', name + ': the barrel of a player was taken')
     }
+    ;['click', 'end'].forEach(how => {
+      const [g, p] = upTo()
+      goTo(p, g.run().places[step.from || step.place])
+      g.second(2)
+      if (step.kind == 'trail') { const to = g.run().m3.points[0]; p.x = to[0]; p.z = to[1]; g.second() }
+      const c = g.run().m3.marks[0].slice(), key = g.w.key(p.dim, c[0], c[1], c[2])
+      g.w.blocks[key] = 'minecraft:barrel'
+      g.w.full = { [key]: true }
+      if (how == 'click') play(g, p, g.run())
+      if (g.run()) { g.X.opsOperator(g.s, p, 'fail'); g.flush() }
+      g.second(61)
+      assert.strictEqual(g.w.blocks[key], 'minecraft:barrel', name + ': the full barrel of a player was taken, ' + how)
+    })
     // on water, then with a block set on a mark: it climbs, nobody can break it, and the step can still be finished
     let [g, p] = upTo()
     g.w.water = true

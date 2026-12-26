@@ -17,7 +17,7 @@ function m3Put(s, run, st, x, z, spread, kind) {
 // a barrel of a player may stand where a sign was: only what the mission has set is its own
 const m3Ours = (run, dim, m) => (run.marks || []).some(o => o[0] == dim && o[1] == m[0] && o[2] == m[1] && o[3] == m[2])
 function m3Take(s, run, dim, m) {
-  if (!m[3] && m3Ours(run, dim, m) && opsLoaded(s, { dim: dim, x: m[0], z: m[2] }) && opsBlockId(s, dim, m[0], m[1], m[2]) == 'minecraft:barrel') {
+  if (!m[3] && m3Ours(run, dim, m) && opsLoaded(s, { dim: dim, x: m[0], z: m[2] }) && opsBlockId(s, dim, m[0], m[1], m[2]) == 'minecraft:barrel' && !opsFull(s, dim, m[0], m[1], m[2])) {
     opsCmd(s, dim, `setblock ${m[0]} ${m[1]} ${m[2]} minecraft:air`)
     opsUnmark(run, dim, m[0], m[1], m[2])
   }
@@ -29,7 +29,7 @@ function m3Keep(s, run, st, kind) {
   st.marks.forEach(m => {
     if (m[3] || !opsLoaded(s, { dim: st.dim, x: m[0], z: m[2] })) return
     let id = opsBlockId(s, st.dim, m[0], m[1], m[2])
-    if (id == 'minecraft:barrel' ? !m3Ours(run, st.dim, m) : ['minecraft:air', 'minecraft:cave_air'].indexOf(id) < 0) {
+    if (id == 'minecraft:barrel' ? !m3Ours(run, st.dim, m) || opsFull(s, st.dim, m[0], m[1], m[2]) : ['minecraft:air', 'minecraft:cave_air'].indexOf(id) < 0) {
       opsUnmark(run, st.dim, m[0], m[1], m[2])
       m[1]++
     }
@@ -41,7 +41,7 @@ const m3MarkAt = (run, b) => {
   if (!st || !st.marks || String(b.level.dimension) != st.dim) return -1
   for (let i = 0; i < st.marks.length; i++) {
     let m = st.marks[i]
-    if (!m[3] && m[0] == b.x && m[1] == b.y && m[2] == b.z && m3Ours(run, st.dim, m)) return i
+    if (!m[3] && m[0] == b.x && m[1] == b.y && m[2] == b.z && m3Ours(run, st.dim, m)) return opsFilled(b) ? -1 : i
   }
   return -1
 }

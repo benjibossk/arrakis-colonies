@@ -116,6 +116,13 @@ function opsPlaces(s, p, run) {
 // ---------- what the mission puts in the world ----------
 // Each block is written down in run.marks; at the end it goes to data.trash, emptied as its chunks are loaded.
 const opsBlockId = (s, dim, x, y, z) => String(s.getLevel(dim).getBlock(x, y, z).id)
+// The barrels of a mission are empty: one that holds something is a player's, set where ours was blown up, whatever run.marks says
+const opsFull = (s, dim, x, y, z) => opsFilled(s.getLevel(dim).getBlock(x, y, z))
+function opsFilled(block) {
+  let inv = block.entity ? block.getInventory() : null
+  for (let i = 0; inv && i < inv.getSlots(); i++) if (!inv.getStackInSlot(i).isEmpty()) return true
+  return false
+}
 function opsPut(s, run, dim, x, y, z, id, more) {
   if (['minecraft:air', 'minecraft:cave_air'].indexOf(opsBlockId(s, dim, x, y, z)) < 0) return
   opsCmd(s, dim, `setblock ${x} ${y} ${z} ${id}${more || ''} keep`)
@@ -140,7 +147,7 @@ function opsTrash(s, data) {
   if (!data.trash || !data.trash.length) return
   let left = data.trash.filter(m => {
     if (!opsLoaded(s, { dim: m[0], x: m[1], z: m[3] })) return true
-    if (opsBlockId(s, m[0], m[1], m[2], m[3]) == m[4]) opsCmd(s, m[0], `setblock ${m[1]} ${m[2]} ${m[3]} minecraft:air`)
+    if (opsBlockId(s, m[0], m[1], m[2], m[3]) == m[4] && !opsFull(s, m[0], m[1], m[2], m[3])) opsCmd(s, m[0], `setblock ${m[1]} ${m[2]} ${m[3]} minecraft:air`)
     return false
   })
   if (left.length == data.trash.length) return
@@ -242,7 +249,7 @@ function opsClearMarks(s, run) {
   let c = run.caches
   if (c) c.at.forEach(m => {
     if (!opsLoaded(s, { dim: c.dim, x: m[0], z: m[2] })) return
-    if (opsBlockId(s, c.dim, m[0], m[1], m[2]) == 'minecraft:barrel') opsCmd(s, c.dim, `setblock ${m[0]} ${m[1]} ${m[2]} minecraft:air`)
+    if (opsBlockId(s, c.dim, m[0], m[1], m[2]) == 'minecraft:barrel' && opsOurs(run, c.dim, m[0], m[1], m[2]) && !opsFull(s, c.dim, m[0], m[1], m[2])) opsCmd(s, c.dim, `setblock ${m[0]} ${m[1]} ${m[2]} minecraft:air`)
     opsUnmark(run, c.dim, m[0], m[1], m[2])
   })
   run.caches = null
@@ -263,7 +270,7 @@ function opsCaches(s, run, step, at) {
       if (run.used.indexOf(i) >= 0 || !opsLoaded(s, { dim: at.dim, x: c[0], z: c[2] })) return
       // something else stands there now (sand, a block of a player): one block higher
       let id = opsBlockId(s, at.dim, c[0], c[1], c[2])
-      if (id == 'minecraft:barrel' ? !opsOurs(run, at.dim, c[0], c[1], c[2]) : ['minecraft:air', 'minecraft:cave_air'].indexOf(id) < 0) {
+      if (id == 'minecraft:barrel' ? !opsOurs(run, at.dim, c[0], c[1], c[2]) || opsFull(s, at.dim, c[0], c[1], c[2]) : ['minecraft:air', 'minecraft:cave_air'].indexOf(id) < 0) {
         opsUnmark(run, at.dim, c[0], c[1], c[2])
         c[1]++
       }
@@ -680,7 +687,7 @@ function opsCacheAt(data, block) {
   if (!caches || String(block.level.dimension) != caches.dim) return -1
   for (let i = 0; i < caches.at.length; i++) {
     let c = caches.at[i]
-    if (block.x == c[0] && block.y == c[1] && block.z == c[2] && opsOurs(data.run, caches.dim, c[0], c[1], c[2])) return i
+    if (block.x == c[0] && block.y == c[1] && block.z == c[2] && opsOurs(data.run, caches.dim, c[0], c[1], c[2])) return opsFilled(block) ? -1 : i
   }
   return -1
 }

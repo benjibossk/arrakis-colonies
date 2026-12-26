@@ -599,7 +599,7 @@ test('loads: what is on a belt or on the ground at the end of a trial goes back 
     belt.add('minecraft:cobblestone', 5)
     const s = o.w.stores(o.G)
     assert.strictEqual(s.in.count('minecraft:sand'), 96)
-    s.in.take('minecraft:sand', 50); belt.add('minecraft:sand', 30); o.G.drop(1.5, 65, 1.5, 'minecraft:sand', 16)
+    s.in.take('minecraft:sand', 50); belt.add('minecraft:sand', 30); o.G.drop(1.5, 65, 1.5, 'minecraft:sand', 20)
     cut(o)
     assert.ok(!o.G.team(o.p).run)
     assert.strictEqual(belt.count('minecraft:sand'), 0, 'sand left on the way')
@@ -612,6 +612,27 @@ test('loads: what is on a belt or on the ground at the end of a trial goes back 
   // the land goes out in the middle, or the server stops: taken when it is there again
   run(o => { o.G.unloaded = true; o.G.tick(40); assert.strictEqual(o.G.state().back.length, 1); o.G.unloaded = false; o.G.tick(40) })
   run(o => { o.G.unloaded = true; o.G.boot(); o.G.tick(40); o.G.unloaded = false; o.G.tick(40) })
+  // the blocks are there again some seconds before what lies on the ground
+  run(o => {
+    const lying = o.G.entities.splice(0)
+    o.G.unloaded = true; o.G.tick(40); o.G.unloaded = false; o.G.tick(60)
+    assert.strictEqual(o.G.state().back.length, 1)
+    lying.forEach(en => o.G.entities.push(en))
+    o.G.tick(40)
+  })
+  // never waits for ever for goods that a machine has used up
+  const o = built('lift')
+  o.idle = true
+  o.G.run(o.p, 'trial')
+  for (let k = 0; k < 400 && o.G.team(o.p).run.phase != 'live'; k++) o.G.tick(1)
+  const s = o.w.stores(o.G)
+  s.in.take('minecraft:sand', 50)
+  o.G.unloaded = true; o.G.run(o.p, 'stop'); o.G.tick(40); o.G.unloaded = false; o.G.tick(40)
+  assert.strictEqual(o.G.state().back.length, 1)
+  // sand that a player puts in the emptied store meanwhile is the player's
+  s.in.add('minecraft:sand', 7); o.G.tick(300)
+  assert.strictEqual(s.in.count('minecraft:sand'), 7)
+  assert.strictEqual(o.G.state().back.length, 0)
 })
 test('accidents: the end of a trial leaves the figures of the plot beside it', () => {
   const o = built('refuge')
