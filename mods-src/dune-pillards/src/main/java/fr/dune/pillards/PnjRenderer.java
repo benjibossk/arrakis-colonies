@@ -85,7 +85,7 @@ class PnjRenderer extends HumanoidMobRenderer<Mob, HumanoidModel<Mob>> {
         return charger(cle);
     }
 
-    private static String marque(LivingEntity e) {
+    static String marque(LivingEntity e) {
         if (!(e instanceof Mob)) return null;
         var n = e.getCustomName();
         String i = n == null ? null : n.getStyle().getInsertion();
