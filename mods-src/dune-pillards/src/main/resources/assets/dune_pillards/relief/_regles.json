@@ -336,6 +336,17 @@
    "archer": "sy_archer",
    "officer": "sy_officer",
    "knight": "sy_knight"
+  },
+  "errants": {
+   "defaut": "er_fishspeaker",
+   "fishspeaker": "er_fishspeaker",
+   "fishcommander": "er_fishcommander",
+   "facedancer": "er_facedancer",
+   "tleilaxu": "er_tleilaxu",
+   "matre": "er_matre",
+   "matretrooper": "er_matretrooper",
+   "rakispriest": "er_rakispriest",
+   "tegveteran": "er_tegveteran"
   }
  }
 }
