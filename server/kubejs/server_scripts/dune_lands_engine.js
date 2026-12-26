@@ -176,7 +176,7 @@ function landsCaptains(op, rnd) {
   op.last = order[2]
 }
 const landsNext = i => (i + 1) % 3
-// What captain i says about the next one: the truth, unless he sells twice
+// Does captain i say the next one sells twice? The truth, unless captain i is that one
 const landsWord = (op, i) => op.posts[landsNext(i)].crook != op.posts[i].crook
 const landsLeft = op => (op.posts || []).filter(o => o.state == 'held').length
 function landsMeet(op, i) {

@@ -244,7 +244,7 @@ function chrAnswerIn(s, p, a) {
   chrTouch(s, t)
   if (r.solari < 0) fieldGive(s, t.owner, 'dune:solari', -r.solari)
   chrTell(s, t, TR('chr.r.' + t.incident + '.' + a).color('gray'))
-  if (chrCrates(t) < had) chrTell(s, t, TR('chr.quay').color('yellow'))
+  if (chrCrates(t) < had && t.incident != 'weight') chrTell(s, t, TR('chr.quay').color('yellow'))
 }
 function chrOpenIn(s, p) {
   const t = chrMine(s, p, '')

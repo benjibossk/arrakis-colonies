@@ -98,7 +98,7 @@ function landsWall(s, op, i) {
   let row = 0
   for (let side = -4; side <= 4; side++) {
     let found = false
-    for (let k = 1; k <= 4 && !found; k++) {
+    for (let k = 0; k <= 4 && !found; k++) {
       let q = landsPoint(op, c[0] - k, c[1] + side), x = Math.floor(q.x), z = Math.floor(q.z)
       if (!fieldLoaded(s, x, z)) return -1
       if (!sixBuilt(level, x, z)) continue
@@ -342,7 +342,7 @@ function landsTalk(s, p) {
   const next = landsNext(i), row = []
   say(o.after < 0 ? 'lnd.talk.first' : 'lnd.talk.after', o.after < 0 ? '' : landsPostName(o.after))
   say('lnd.talk.wants', landsPostName(next), TR('front.need.' + op.posts[next].want))
-  say(landsWord(op, i) ? 'lnd.talk.straight' : 'lnd.talk.crook', landsPostName(next))
+  say(landsWord(op, i) ? 'lnd.talk.crook' : 'lnd.talk.straight', landsPostName(next))
   if (landsMeet(op, i)) landsFact(p, op)
   landsPut(s)
   if (op.plan == 'pay') row.push(dvButton('lnd.button.pay', 'gold', '/dune_lands pay', landsCoin(op)))

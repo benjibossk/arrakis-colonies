@@ -26,7 +26,7 @@ function mob(w, dim, type, x, y, z, tags) {
 }
 function player(w, name) {
   const p = { username: name, uuid: 'u-' + name, dim: 'dune:arrakis', x: 0, y: 65, z: 0, alive: true, sneak: false, yaw: 0, hand: 'minecraft:air', bag: {}, told: [],
-    isAlive: () => p.alive, isCreative: () => false, isSpectator: () => p.ghost === true, isCrouching: () => p.sneak, isPassenger: () => false, hasLineOfSight: () => true, stopRiding() {}, getHealth: () => 20, teleportTo: (a, b, c) => { p.x = a; p.y = b; p.z = c }, getLookAngle: () => ({ x: () => (p.look || [1, 0])[0], y: () => (p.look || [])[2] || 0, z: () => (p.look || [1, 0])[1] }), isPlayer: () => true, potionEffects: { add() {} }, onGround: () => false /* no recall of a lost friend here: test_follow.js plays it */, tell: m => p.told.push(m), setStatusMessage: () => {},
+    isAlive: () => p.alive, isCreative: () => false, isSpectator: () => p.ghost === true, isCrouching: () => p.sneak, isPassenger: () => false, hasLineOfSight: () => true, stopRiding() {}, getHealth: () => 20, teleportTo: (a, b, c) => { p.x = a; p.y = b; p.z = c }, getLookAngle: () => ({ x: () => (p.look || [1, 0])[0], y: () => (p.look || [])[2] || 0, z: () => (p.look || [1, 0])[1] }), isPlayer: () => true, potionEffects: { add() {} }, onGround: () => false /* no recall of a lost friend here: test_follow.js plays it */, tell: m => p.told.push(m), setStatusMessage: m => { p.status = m },
     get level() { return w.level ? w.level(p.dim) : { dimension: p.dim } }, get mainHandItem() { return { id: p.hand } } }
   w.players.push(p)
   return p
@@ -1553,6 +1553,19 @@ courses.forEach((c, i) => assert(courses.indexOf(c) == i || i < 6, ways[i].join(
   g = again(g, p)
   assert(fast() == 1 && p.x == spot[0], 'who was inside at the restart stays there')
   assert(!g.hit(p, tagged(g, 'dop_dome').find(m => Math.hypot(m.x - spot[0], m.z - spot[2]) < 8)), 'inside, the blows count')
+  // inside the shield is not at the projector (it was said to be, with the count stuck at 0)
+  ;[g, p] = first('dome')
+  g.second(2)
+  const mid = g.run().m10.spot
+  foot(g, p, mid[0] + 6.5, mid[2] + 0.5)
+  g = again(g, p)
+  g.second()
+  assert.strictEqual(p.status.key, 'm10.dome.out', 'six blocks from the projector: ' + p.status.key)
+  foot(g, p, mid[0] + 4.5, mid[2] + 0.5)
+  g.second()
+  foot(g, p, mid[0] + 2.5, mid[2] + 0.5)
+  g.second()
+  assert.strictEqual(p.status.key, 'm10.dome.in', 'at the projector: ' + p.status.key)
   ;[g, p] = first('gale')
   g.second(2)
   foot(g, p, g.run().m10.spots[0][0], g.run().m10.spots[0][1])

@@ -17150,7 +17150,7 @@ hash = "1a742bb71d6b5faf5d7b04d0ac4930052dabaaae669f278d370a818b5a75e494"
 
 [[files]]
 file = "kubejs/server_scripts/dune_charter.js"
-hash = "e5d1fcfcce62e6a41d3c8d44c9068962d3b76598c12cffff70646b82267b5121"
+hash = "f2dfdd639731fa4e0753a9f13286000478e7a83caec7af615a66101bf19afc75"
 
 [[files]]
 file = "kubejs/server_scripts/dune_charter_engine.js"
@@ -17402,11 +17402,11 @@ hash = "df48f45674c1bc1d419e39fd3539869e0286921ec5ad8c73de05592aef78850a"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands.js"
-hash = "4299eb81346beb84a0051ecb22a02480479ca6bc6d5a0fb742581e71e8fcc812"
+hash = "159dbfad0e2771404654c9540142589773d400a6f8ddf9883bb56cb7ccc16c7b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_engine.js"
-hash = "3375a56ab8d4a427d5b54a4b4e5c8cb615eb43bbed07e1930db1e0030c8c1564"
+hash = "7db98eabcad72f84276689c5b00e8c367ed223202347efbb8904849d2a01eb0c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_late_faces.js"
@@ -17478,7 +17478,7 @@ hash = "73e4786ab7889bd2b583928a7f46d389ad7cd60553f4ce13b97fbcd06abdf561"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_acts7.js"
-hash = "78262bf1b899cb969557be044552d458c28d16fd6488996a87f0c1142e50e48c"
+hash = "8c699df708656a388bf98b102fc3cff7de91ba49e8abb6f06eda7329e23494cb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_engine.js"

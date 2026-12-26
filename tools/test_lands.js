@@ -223,11 +223,12 @@ function empty(t, built, why) {
   assert.deepStrictEqual(t.w.bad, [], why)
 }
 // The player builds the covers: 7 columns, two high, towards the battery
-function build(t, wide, id) {
+function build(t, wide, id, ahead) {
   const op = t.op(), g = t.api.g
   let n = 0
   g.landsCovers(op).forEach(c => { for (let side = 0; side < (wide || 7); side++) for (let y = 64; y < 66; y++) {
-    const q = { x: Math.floor(c.x - op.site.dx * 2 - op.site.dz * (side - 3)), z: Math.floor(c.z - op.site.dz * 2 + op.site.dx * (side - 3)) }
+    const k = ahead === undefined ? 2 : ahead
+    const q = { x: Math.floor(c.x - op.site.dx * k - op.site.dz * (side - 3)), z: Math.floor(c.z - op.site.dz * k + op.site.dx * (side - 3)) }
     t.w.blocks[q.x + ',' + y + ',' + q.z] = { id: id || 'minecraft:oak_planks', mine: true }
     n++
   } })
@@ -313,6 +314,19 @@ const captain = (t, i) => t.w.entities.filter(e => e.tags.contains('dfg_land-atr
   order.forEach(i => { near(t, i); t.run(2); g().landsDeal(s(), t.p, 'pay') })
   assert(t.w.said.indexOf('lnd.won') >= 0, 'not won by the purse')
   empty(t, 0, 'habbanya pay')
+}
+// an honest captain tells the truth about the next one: the words the player reads, not only the figures
+{
+  const t = open('habbanya', '', 1, 40), g = () => t.api.g, s = () => t.api.s
+  t.go()
+  ;[0, 1, 2].forEach(i => {
+    near(t, i); t.run(2)
+    const posts = t.op().posts, next = (i + 1) % 3, told = [], tell = t.p.tell
+    t.p.tell = m => { told.push(m); t.p.told.push(m.key) }
+    g().landsTalk(s(), t.p); t.p.tell = tell
+    const said = told.filter(m => m.key == 'lnd.says').map(m => m.args[1].key).filter(k => k == 'lnd.talk.straight' || k == 'lnd.talk.crook')
+    assert.deepStrictEqual(said, ['lnd.talk.' + (posts[next].crook != posts[i].crook ? 'crook' : 'straight')], 'post ' + i + ' says the opposite')
+  })
 }
 // Habbanya turned, two players; a gift out of order twice brings hunters, who are fought, and the land is still winnable
 {
@@ -440,6 +454,12 @@ const STAGES = {
   ;[0, 1, 2].forEach(i => { near(t, i); if (!t.op()) return; t.run(2); captain(t, i).forEach(en => kill(t.w, t.api, en)); t.run(80, () => { strike(t, 1); return t.op() && t.op().state == 'fight' }) })
   t.run(3)
   empty(t, 0, 'captains struck down')
+}
+// the card asks for a wall at each light: built right on the light, it counts
+{
+  const t = open('imperial_basin', 'wall', 1, 93)
+  t.go(); build(t, 7, undefined, 0); t.run(4)
+  assert.deepStrictEqual(Array.from(t.op().cover), [1, 1, 1], 'a wall on the light is not seen')
 }
 // without a purse nothing is taken, and every plan of the card is explained before it is chosen
 {

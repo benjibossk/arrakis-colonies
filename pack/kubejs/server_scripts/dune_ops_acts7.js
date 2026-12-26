@@ -248,7 +248,8 @@ function m10Breaking(s, run, st, step, at, players, dt) {
     en.setTarget(null)
     en.frontOrder('hold', x, opsHigh(s, here, x, z), z, '')
   })
-  const out = m10Doming(run, dt, players.some(p => m10AtHand(st, Number(p.x), Number(p.z)) && Math.abs(Number(p.y) - st.spot[1]) <= 4))
+  const hand = p => m10AtHand(st, Number(p.x), Number(p.z)) && Math.abs(Number(p.y) - st.spot[1]) <= 4, working = players.some(hand)
+  const out = m10Doming(run, dt, working)
   if (out == 'half') {
     let from = opsAround(s, st.dim, here.x, here.z, 24, 32, false), n = opsLoaded(s, from) ? opsRoom(s, st.dim, Math.ceil(opsGuards(step, run.n, run.diff) / 2)) : 0
     for (let i = 0; i < n; i++) {
@@ -269,8 +270,9 @@ function m10Breaking(s, run, st, step, at, players, dt) {
     return true
   }
   players.forEach(p => {
-    const now = m10Inside(st, Number(p.x), Number(p.z))
-    p.setStatusMessage(TR(now ? 'm10.dome.in' : 'm10.dome.out', String(Math.floor(st.at)), String(m10Need(run))).color(now ? 'yellow' : 'red'))
+    const mine = hand(p)
+    if (working && !mine) return // somebody else holds it: neither "you are" nor "nobody is" would be true
+    p.setStatusMessage(TR(mine ? 'm10.dome.in' : 'm10.dome.out', String(Math.floor(st.at)), String(m10Need(run))).color(mine ? 'yellow' : 'red'))
   })
   return true
 }

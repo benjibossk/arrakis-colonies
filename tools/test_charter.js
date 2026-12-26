@@ -530,6 +530,17 @@ function testVoyages() {
   return { purse: base.purse, seconds: base.n }
 }
 // Around the voyage: credit, two at once, a crew, an embargo, one who gives up, one who never comes back
+// A seller reported takes the crate away, refunded: nothing was left on the quay for want of room
+function testReport() {
+  const w = world(), a = merchant(w, 'Ada', 500), api = start(w)
+  const trip = () => api.g.chrOf(api.g.chrGet(api.s), a.uuid)
+  api.click(a, 'sign'); api.click(a, 'more rice'); api.click(a, 'go')
+  trip().incident = 'weight'
+  seconds(w, api, 3)
+  api.run(a, '/dune_charter answer report')
+  assert.strictEqual(api.g.chrCrates(trip()), 0)
+  assert(a.told.indexOf('chr.quay') < 0, 'a reported crate is not "left on the quay"')
+}
 function testAround() {
   let w = world(), a = merchant(w, 'Ada', 0), b = merchant(w, 'Bo', 500), c = merchant(w, 'Cy', 500), api = start(w)
   const trip = p => api.g.chrOf(api.g.chrGet(api.s), p.uuid), person = p => api.g.chrPerson(api.g.chrGet(api.s), p.uuid)
@@ -676,6 +687,7 @@ function all() {
   const gestures = testRoad(R)
   testChoices(R)
   const merchants = testMerchants(R), story = testStory(R), voyage = testVoyages()
+  testReport()
   testAround()
   return { gestures, merchants, story, voyage }
 }
