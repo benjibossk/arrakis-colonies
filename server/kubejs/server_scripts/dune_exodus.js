@@ -6,7 +6,8 @@ const EXODUS_REACH = { barrel: 3, side: 11, down: 4, up: 7 }
 const exodusMem = { looked: {} } // player -> last look at a site, in ticks of the server
 
 const exodusRead = s => exodusState(String(s.persistentData.getString('dune_exodus') || ''))
-const exodusWrite = (s, x) => s.persistentData.putString('dune_exodus', JSON.stringify(x))
+// x.key: the sixth era (dune_dry.js) has works of the same kinds and its own state
+const exodusWrite = (s, x) => s.persistentData.putString(x.key || 'dune_exodus', JSON.stringify(x))
 const exodusEra = s => eraLoad(s).era
 const exodusItem = id => ({ translate: String(Item.of(id).getDescriptionId()) })
 
@@ -228,8 +229,9 @@ function exodusSite(p, stage) {
 }
 
 // ---------- the lines, every ten seconds ----------
-function exodusFeed(s, x, work) {
-  const w = x.works[work], stage = exodusStage(x, work), at = w.got.at, level = s.getLevel(OPS_ARRAKIS)
+// end(s, x, work): what a finished line does. world: where the barrel stands when it is not on Arrakis
+function exodusFeed(s, x, work, stage, end) {
+  const w = x.works[work], at = w.got.at, world = w.got.world || OPS_ARRAKIS, level = s.getLevel(world)
   if (!at || !level.isLoaded(new ArkPos(at[0], at[1], at[2]))) return
   const block = level.getBlock(at[0], at[1], at[2])
   if (String(block.id) != 'minecraft:barrel') return
@@ -251,10 +253,10 @@ function exodusFeed(s, x, work) {
     }
   })
   box.setChanged()
-  if (w.got.beat >= EXODUS.beat) { exodusEnd(s, x, work); return }
+  if (w.got.beat >= EXODUS.beat) { end(s, x, work); return }
   exodusWrite(s, x)
   joueurs(s).forEach(p => {
-    if (String(p.level.dimension) != OPS_ARRAKIS || Math.hypot(p.x - at[0], p.z - at[2]) > 32) return
+    if (String(p.level.dimension) != world || Math.hypot(p.x - at[0], p.z - at[2]) > 32) return
     s.runCommandSilent(`title ${p.username} actionbar ${TJ('e5_ex.beat', 'green', String(w.got.beat), String(EXODUS.beat))}`)
   })
 }
@@ -265,7 +267,7 @@ ServerEvents.tick(e => {
   if (!String(s.persistentData.getString('dune_exodus') || '') || !exodusIn(exodusEra(s))) return
   Object.keys(EXODUS_WORKS).forEach(work => {
     const x = exodusRead(s), stage = exodusStage(x, work)
-    if (stage && stage.kind == 'feed' && !x.saved) exodusFeed(s, x, work)
+    if (stage && stage.kind == 'feed' && !x.saved) exodusFeed(s, x, work, stage, exodusEnd)
   })
 })
 

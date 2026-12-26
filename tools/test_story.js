@@ -96,7 +96,7 @@ function boot(w) {
 const goTo = (p, at) => { p.dim = at.dim; p.x = at.x; p.z = at.z }
 const BLOCK = { _bed: 'minecraft:red_bed', furnace: 'minecraft:furnace', ladder: 'minecraft:ladder', campfire: 'minecraft:campfire', chest: 'minecraft:chest', _rod: 'minecraft:lightning_rod', brass_casing: 'create:brass_casing',
   lantern: 'minecraft:lantern', _banner: 'minecraft:red_banner', iron_bars: 'minecraft:iron_bars', _wall: 'minecraft:sandstone_wall', cauldron: 'minecraft:cauldron', bookshelf: 'minecraft:bookshelf',
-  _fence: 'minecraft:oak_fence', fluid_pipe: 'create:fluid_pipe' }
+  _fence: 'minecraft:oak_fence', _slab: 'minecraft:oak_slab', glass: 'minecraft:glass', fluid_pipe: 'create:fluid_pipe' }
 
 // What the players do during one step. until: stops there, the step begun but not over.
 function play(g, p, run, until) {

@@ -10,7 +10,8 @@ const ERA_DEEDS = ['warden', 'last_act', 'enfeil_won', 'battle_arrakeen', 'battl
   'station', 'dig', 'giedi', 'raid', 'trial', 'blade', 'matter', 'company', 'goods',
   'desert_green', 'desert_kept', 'alia_falls', 'alia_saved',
   'emperor_falls', 'emperor_stands', 'reserve_sealed', 'reserve_shared',
-  'matres_refused', 'matres_treaty', 'rakis_lost', 'rakis_saved']
+  'matres_refused', 'matres_treaty', 'rakis_lost', 'rakis_saved',
+  'orders_joined', 'orders_split', 'worms_home', 'worms_scattered', 'worm_carried', 'battle_junction']
 
 // milestones: done when any of its [fact, need] is reached, counted since the era began.
 // hinges: two options, the first is the choice of the books. deed: [fact, option] settles it without a vote.
@@ -92,8 +93,33 @@ const ERAS = [
       { id: 'rakis', options: ['lost', 'saved'], deed: [['rakis_lost', 'lost'], ['rakis_saved', 'saved']],
         war: { lost: { aim: { harkonnen: 5 }, pool: { harkonnen: 4 } }, saved: { aim: { fremen: 5 }, pool: { fremen: 4 } } } }
     ]
+  },
+  {
+    n: 6, id: 'chapterhouse',
+    banner: 'black_banner[banner_patterns=[{pattern:"minecraft:gradient_up",color:"orange"},{pattern:"minecraft:rhombus",color:"white"}]',
+    milestones: [
+      { id: 'expedition', any: [['warden', 1], ['mission', 1]] },
+      { id: 'boss', any: [['warden', 2], ['worm_carried', 2], ['mission', 3]] },
+      { id: 'final', any: [['c8joined', 1], ['c8war', 1], ['battle_junction', 1]] }
+    ],
+    hinges: [
+      { id: 'orders', options: ['joined', 'war'], deed: [['orders_joined', 'joined'], ['orders_split', 'war']],
+        war: { joined: { aim: { atreides: 3 }, pool: {} }, war: { aim: { harkonnen: 3 }, pool: {} } } },
+      { id: 'worms', options: ['home', 'scattered'], deed: [['worms_home', 'home'], ['worms_scattered', 'scattered']],
+        war: { home: { aim: { fremen: 3 }, pool: {} }, scattered: { aim: { atreides: 2 }, pool: {} } } }
+    ]
   }
 ]
+// The last words of the six eras, in the order of the story: one line for each great choice that the group really met
+const ERA_LAST = [['desert', 3], ['reserve', 4], ['rakis', 5], ['orders', 6], ['worms', 6]]
+function eraEpilogue(past) {
+  const cycle = past.length ? past[past.length - 1].cycle : 0
+  const lines = ERA_LAST.map(w => {
+    const page = past.filter(p => p.cycle == cycle && p.era == w[1] && p.hinges && p.hinges[w[0]]).pop()
+    return page ? 'e6_end.' + w[0] + '.' + page.hinges[w[0]] : ''
+  }).filter(k => k)
+  return ['e6_end.open'].concat(lines, 'e6_end.close')
+}
 
 // The chapters of the books (docs/BOOKS_COVERAGE.md, 9): filled by dune_story_<id>.js
 // { id, era, parts: [operation, in order], voices: { operation: { step: speaker } } }

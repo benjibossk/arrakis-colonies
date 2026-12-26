@@ -300,6 +300,20 @@ def main():
     rule('exodusIn(era) ?' in exo.split('function exodusFoe')[1], 'exodus: the Honored Matres stay swift after the fifth era')
     print('\nEXODUS  fifth era: %d works paid %d solari each, once; the contract costs %d; the tanks give %d spice' % (works, pay, contract, cargo))
 
+    # the sixth era: four works, each paid once in a cycle, and worms that must never be a farm
+    dry = JS('dune_dry_engine')
+    pay6, spice6, tend6, room6 = (num(dry, k + r': (\d+)') for k in (r'\bpay', r'\bspice', r'\btend', r'\bworms'))
+    ports6 = re.search(r"n: (\d+), price: (\d+)", dry)
+    sold6 = num(dry, r'sold: true, solari: (\d+)')
+    events6 = len(re.findall(r', late: ', dry.split('const DRY_EVENTS = {')[1].split('\n}')[0]))
+    rule(pay6 * 4 <= 500, 'new desert: the four works pay more than 500 solari')
+    rule(int(ports6.group(1)) * int(ports6.group(2)) < pay6, 'new desert: finding buyers costs more than its plan pays')
+    rule(spice6 * room6 <= tend6, 'new desert: the worms give more spice in a day than one of them takes to be cared for')
+    rule(spice6 * v['sell_max'] * room6 < pay6, 'new desert: a day of spice is worth more than a plan')
+    rule(sold6 <= pay6 and events6 >= 5, 'new desert: selling worms pays more than the work that keeps them')
+    rule('DRY_ERA = 6' in dry and 'dryIn' in dry, 'new desert: its effects are not bound to the sixth era')
+    print('\nNEW DESERT  sixth era: 4 works paid %d solari each, once; at most %d worms give %d spice a day; a worm sells for %d solari, one time in %d days at most' % (pay6, room6, spice6 * room6, sold6, events6 * 2))
+
     print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
     return 1 if bad and '--check' in sys.argv else 0
 

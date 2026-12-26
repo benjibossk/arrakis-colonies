@@ -8,6 +8,7 @@ const eraMem = { told: {}, waits: false }
 const ERA_TOLD = ['desert_green', 'desert_kept', 'alia_falls', 'alia_saved']
 const ERA_TOLD4 = ['emperor_falls', 'emperor_stands', 'reserve_sealed', 'reserve_shared']
 const ERA_TOLD5 = ['matres_refused', 'matres_treaty', 'rakis_lost', 'rakis_saved']
+const ERA_TOLD6 = ['orders_joined', 'orders_split', 'worms_home', 'worms_scattered']
 
 const eraLoad = s => erasState(String(s.persistentData.getString('dune_eras') || ''))
 const eraSave = (s, st) => s.persistentData.putString('dune_eras', JSON.stringify(st))
@@ -30,6 +31,7 @@ function eraDeed(s, id) {
   if (ERA_TOLD.indexOf(id) >= 0) s.tell(TR('e3_told.' + id).color('gold'))
   if (ERA_TOLD4.indexOf(id) >= 0) s.tell(TR('e4_told.' + id).color('gold'))
   if (ERA_TOLD5.indexOf(id) >= 0) s.tell(TR('e5_told.' + id).color('gold'))
+  if (ERA_TOLD6.indexOf(id) >= 0) s.tell(TR('e6_told.' + id).color('gold'))
 }
 
 // ---------- what other scripts ask ----------
@@ -132,7 +134,7 @@ function eraChoose(s, p, question, choice) {
 function eraBusy(s) {
   const front = warGet(s).front, some = map => Object.keys(map).length > 0
   if (opsLive(opsLoad(s)) || frontMem.muster || (!!front && front.state == 'battle')) return true
-  if (enfRun) return true // dune_enfeil.js
+  if (enfRun || (typeof jnBusy == 'function' && jnBusy())) return true // dune_enfeil.js, dune_junction.js
   return some(actSieges) || some(actFlights) || some(actCargos) || some(actAgonies) || some(duels) // dune_acts.js, dune_duel.js
 }
 function eraSettle(s) {
@@ -165,6 +167,8 @@ function eraSettle(s) {
   s.runCommandSilent(`title @a title ${TJ('era.name.' + eraOf(st).id, 'gold')}`)
   s.tell(TR(out == 'cycle' ? 'era.begins.cycle' : 'era.begins.next', eraName(eraOf(st))).color('gold'))
   if (page.legacy) s.tell(TR('era.held', eraOption('legacy', page.legacy)).color('dark_aqua'))
+  // the story of the books is over: what the group made of it, then the next cycle
+  if (out == 'cycle' && page.era == 6) eraEpilogue(st.past).forEach(k => s.tell(TR(k).color('gold')))
   s.tell(TR('era.safe').color('green'))
   players.forEach(p => { soundAt(p.level, p.x, p.y, p.z, 'minecraft:ui.toast.challenge_complete', 'master', 1, 1) })
 }
@@ -194,6 +198,8 @@ function eraReset(s) {
   cwPut(s, cwRestart(cwGet(s), old.day)) // the wounded and their beds keep the time they had left
   d.putString('dune_quota', quotaKept(d.getString('dune_quota'))) // dune_quota_engine.js: the hidden spice stays
   d.putString('dune_exodus', '') // dune_exodus.js: the works and the ways start again
+  if (typeof dryReset == 'function') dryReset(s) // dune_dry.js: the grass of the desert comes back
+  if (typeof jnReset == 'function') jnReset(s) // dune_junction.js
 }
 // What each player loses of it, at once or at the next visit
 function eraPlayerReset(p, missed) {

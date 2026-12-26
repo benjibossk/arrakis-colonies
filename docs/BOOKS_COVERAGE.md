@@ -196,12 +196,12 @@ Source: [Chapterhouse: Dune](https://en.wikipedia.org/wiki/Chapterhouse:_Dune).
 | Fall of Wallach IX (W) | Battle | absent, the world exists | high | medium |
 | The trap: a weapon that kills without a wound, stolen, with few charges left (W) | Event | absent | high, a good twist | small |
 | Murbella lands as an escaped Matre, kills Logno, leads both orders (W) | Event | planned | high | small |
-| Dama, the "Spider Queen", poisoned by Logno; Lucilla in her cage (W) | Characters | absent, now in D10 | high | small |
-| Buzzell, cold sea, soostones, exiled Sisters (W) | Place, economy | absent, in C8 and D10 | high for explorers | medium |
+| Dama, the "Spider Queen", poisoned by Logno; Lucilla in her cage (W) | Characters | told in C8 and D10, no model | high | small |
+| Buzzell, cold sea, soostones, exiled Sisters (W) | Place, economy | in C8 and D10, on the shore of Caladan | high for explorers | medium |
 | Rebecca, who carries the memories of Lampadas, and the Rabbi's hidden community on Gammu (W) | Characters | absent, in D4 | high | small |
 | Lampadas lost, Lucilla with it (W) | Event | absent | medium, as a rescue | small |
-| Scytale, ten years a prisoner in the no-ship; gives the method of gholas, not that of tank spice (W) | Character | absent, now in D10 | medium | small |
-| Escape of the no-ship with worms | Event | absent | high, opens the endless game | medium |
+| Scytale, ten years a prisoner in the no-ship; gives the method of gholas, not that of tank spice (W) | Character | told in D10, no model | medium | small |
+| Escape of the no-ship with worms | Event | told, end of C8 | high, opens the endless game | medium |
 | Futars, half man half beast, made to hunt Matres; they obey a Handler (W) | Creature | absent | medium | medium |
 | Daniel and Marty | Mystery | absent | low, keep as a mystery | small |
 
@@ -349,6 +349,8 @@ Places, people and events are (W) unless marked. The steps, the choices offered 
 - **Roles.** Builder: water and weather plant that dries a region without killing the town. Explorer: soostones, then the landing fields of Junction. Fighter: feint, assault, and the retreat under the weapon. Colony: move the orchard villages.
 - **Consequence.** The orders join, or split into two states with their own prices and patrols in the endless game.
 
+*Built: LIVING_STORY 6.8. In: the desert and the worms as the long work of the four roles, the stones, the feint, Junction with its trap and its Weapon as a great battle, Murbella, both ends, the close of the six eras. Not in: a planet of its own for Buzzell or Junction, the stones as a money, prices and patrols of two states. Who made the Futars stays open.*
+
 #### C9. The ship without a name (after era 6)
 
 - **Place.** The great no-ship grounded on Chapterhouse, where Duncan and Scytale have been kept for years.
@@ -440,6 +442,8 @@ In the role column, **B** is the builder, **E** the explorer and trader, **F** t
 | The cage on Junction | Dama keeps Lucilla in a cage of cutting wire and talks with her. A Futar nearby obeys only a Handler. One page puts the cage on Lampadas: we take Junction | Bring out what Lucilla knows; in the book she dies there | Use the Futar, or leave it caged | B: open wire that cuts. E: imitate a Handler's call. F: a guard faster than you. C: servants who want to leave | The plan of Junction for C8, or a Futar in the colony |
 | Scytale's price | The last known Tleilaxu Master, prisoner in the no-ship, with hidden cells of the dead | Get the making of gholas from him, piece by piece | Give him what he asks, or find the cells first | B: a tank that works from half a method. E: catch a lie by comparing three talks. F: a guard who may be a Face Dancer. C: what the town accepts | One lost character returns in C9, or none |
 | Two battles of Teg | Memories of Teg: Arbelough, three days against Face Dancers; Andioyu, almost a battle | Give the child Teg his past: win the first, avoid the second | Show him the worst, or the best | B: works that make a battle useless. E: scouts who must be seen. F: hold three days in three phases. C: the town between two armies | How the child commands at Junction: bold, or careful |
+
+*Built: all five, in short form (LIVING_STORY 6.8). The cage stays on Junction. Nobody comes back in C9 yet, and no Futar walks in the colony: its model does not exist.*
 
 ### Unused events that could be played
 

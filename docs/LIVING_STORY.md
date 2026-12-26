@@ -473,9 +473,9 @@ These facts were checked on 2026-12-25, with three offline exports of the Dune w
 | 3 | Green against desert, civil war, Jacurutu site, Salusa, Alia | `dune_green.js`, `dune_sietch.js`, `dune_schools.js`, `laza_tiger` | M | Planned 10-12 h, built 1.1-2.5 h (6.5) |
 | 4 | Quota economy, Fish Speakers, Leto as an event more than a fight | `dune_choam.js`, `dune_imperium.js` | L | Planned 10 h, built 1.0-2.3 h (6.6) |
 | 5 | Honored Matres, Gammu, the Exodus of Rakis, last stand | factories, colony, trade, front, Giedi Prime | L | Planned 10 h, built 3.7-10 h (6.7) |
-| 6 | Make a desert, carry worms, Junction | `dune_green.js` reversed, `dune_lift.js`, great battle | L | 8-10 h |
+| 6 | Make a desert, carry worms, Junction | `dune_green.js` reversed, `dune_lift.js`, great battle | L | Planned 8-10 h, built 4.9-12 h (6.8) |
 
-Eras 4 to 6 deserve new outfits, voices and bosses, so they come last; 4 and 5 were built with the people we have (6.6, 6.7). They are part of the plan, not an option. The nine added chapters and the 64 operations are not counted here (`BOOKS_COVERAGE.md`, section 6).
+Eras 4 to 6 deserve new outfits, voices and bosses, so they come last; 4 to 6 were built with the people we have (6.6 to 6.8). They are part of the plan, not an option. The nine added chapters and the 64 operations are not counted here (`BOOKS_COVERAGE.md`, section 6).
 
 ### 6.3 Start again without losing the base
 
@@ -612,6 +612,53 @@ The 10 h of 6.2 are reached **only** at the probable rate, by one player who doe
 **Left for later:** Ysai, Taraza on the Heighliner, the Citadel taken apart, a price of spice changed by the tanks, the settlers in era 6.
 
 **Would deserve a real model:** the Honored Matres (today the Harkonnen overseers) and their men; the priests of Rakis (today Fremen); Teg's veterans (today the Atreides guards); the Tleilaxu (today smugglers); then Sheeana, the young Duncan, Teg, Odrade and Waff. And places: the Keep, Keen, the no-ship.
+
+### 6.8 Era 6 as built (batch 7, last part)
+
+Missions in `dune_story_c8.js`; the New Desert in `dune_dry_engine.js` (rules) and `dune_dry.js` (game, `/dune_dry`); Junction in `dune_junction_engine.js` and `dune_junction.js` (`/dune_junction`), on the rules of the great battle. Short hooks in the eras, operations, Exodus, battle and front scripts. Not played in the game yet: `test_era6.js` and `test_story.js` play it on a false world.
+
+| Chapter | Missions, two ways each | When |
+| --- | --- | --- |
+| C8 | The last orchard (sand first, or the orchard first); the stones of Buzzell (buy them, or seize them); a child gives the orders (a loud feint on Gammu, or a quiet way in); Junction (attack with Teg, or talk with Odrade); two robes (one order, or two and a border) | In this order |
+| C8, the orders are joined | The first morning of sand (the worms stay, or leave with the ship) | Murbella rules both. The book's end |
+| C8, the orders are split | Two banners (the worms stay under guard, or leave in secret) | **Our own branch** |
+| D10 | The ring of ships; the forgotten on the shore; the cage on Junction; the last Master; what the child remembers | Free, any order |
+
+- **The New Desert** is the long work of the era. The group picks a meadow of Wallach IX, which stands for Chapterhouse and says so. The ground turns to sand from the middle outwards, 16 blocks to 48. Four works, one for each taste, each with two plans of three stages:
+
+| Work | One plan | The other |
+| --- | --- | --- |
+| Factory | Mirrors: a tower, a line for plates of glass, a launch. Wider | Canals: pumps, a line for pipes, locks. More care |
+| Colony | Moving: homes, towns, carts. Wider | Orchard: a glass house, growers, grafts. More care |
+| Trade | Stones: buyers on 3 other worlds, divers, a deed. Wider | Memory: 4 kinds of old places, an archive, a dig. More care |
+| Arms | Catchers: gear, a chase, a worm caught. Wider | Watch: posts, arms, a trial. More care |
+
+- **Width against care.** Width gives room for worms, 4 at most; care keeps them alive. All width and the worms starve; all care and there is room for one. A worm is drawn on Arrakis, carried by a player from port to port, and settled. A dead worm leaves sandtrout, and the sand grows. Every second day of the world, only while somebody is there, one of five questions comes: rain, a stray, a buyer, hunters, children.
+- **Junction** is a great battle with an end of its own. Winning it springs the trap: the Weapon fires three times on the sector where most soldiers stand, seen 12 seconds before. One ship at a time lifts a company out, seven seconds apart. What counts is the share of the army saved. Soldiers stay within the common limit of 120. The feint of Gammu thins the enemy reserve, the quiet way silences a gun.
+- **Choices of older eras change steps:** the desert of era 3, the reserve of era 4, the ghola, the Matres and Rakis of era 5, the trout, the old soldiers and the drill, and the plans, worms and missions of this era. A mission keeps the steps it started with.
+- **The land of players is safe.** Only wild ground turns, 24 columns at a time, in loaded chunks, never beside a block that nature does not place, never on a colony or a claim. The work can be halted, goes on after a restart, and the ground is given back at the new cycle.
+- **Never stuck.** No mission asks for the desert, a worm or the battle. An empty desert makes some steps harder and changes the last words.
+- **The end of the six eras.** The council that closes era 6 reads back what the group decided, from the desert of era 3 to the worms of era 6, and then opens a new cycle. War days and the works start again; the world stays.
+
+**Hours (calculated, not measured).** Same method and rates as 6.7, for one player alone, mean of the two ways or plans.
+
+| What | Low | Probable |
+| --- | --- | --- |
+| The main story alone, 6 missions, one way each | 1.0 h | 2.4 h |
+| The five free missions | 0.8 h | 1.8 h |
+| Factory: one site, one line, goods | 0.9 h | 2.6 h |
+| Colony: one site, goods | 0.5 h | 0.9 h |
+| Trade: worlds or old places, goods | 0.3 h | 0.8 h |
+| Arms: gear, or posts and arms | 0.3 h | 0.7 h |
+| Four worms carried, one round of the five questions | 0.4 h | 1.0 h |
+| Junction, supplies and battle, once | 0.7 h | 2.0 h |
+| **All of it, one way each** | **4.9 h** | **12 h** |
+
+The main story alone is 1.0 to 2.4 h; the rest is chosen. Without the battle, 4.2 to 10 h. Not added, because they are counted elsewhere: the deeds (tender, dig, champion, raid), the colony levels, and the days of the world that pass between questions. Both ways of the missions take two cycles.
+
+**Left for later:** the lift of a worm by a ship (`dune_lift.js` is tied to the cargo of a harvester, so a player carries it), Buzzell and Junction as places of their own, a money of stones, prices and patrols of two states after the split.
+
+**Would deserve a real model:** the Honored Matres and their men (today the Harkonnen overseers), the Futar (today told, never shown), Scytale; Odrade, Murbella, Sheeana, Bellonda, Dortujla, Streggi, Dama, Logno, Rebecca, Duncan, and Teg as a child. And places: the no-ship, the citadel of Junction, the rocks of Buzzell.
 
 ## 7. One long loop per profile
 

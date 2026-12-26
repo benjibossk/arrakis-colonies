@@ -169,7 +169,7 @@ function opsSoldiers(s, dim, tag) {
 }
 // How many of the soldiers wanted may come: the limit of the planet (120) is shared with the front, the battles, the convoys
 // and the outposts. Four at least, like the front (frontFoeLimit): a full battle elsewhere may not block a mission.
-const OPS_SHARE = ['dop', 'dune_front', 'dune_battle', 'dune_field', 'drd', 'dco']
+const OPS_SHARE = ['dop', 'dune_front', 'dune_battle', 'dune_field', 'drd', 'dco', 'djn']
 function opsRoom(s, dim, want) {
   let live = 0, set = s.persistentData.getInt('dune_front_soldiers')
   s.getLevel(dim).getEntities().forEach(en => {
@@ -503,6 +503,7 @@ function opsClose(s, data, won, counts) {
   if (first && OPS[run.id].deeds && OPS[run.id].deeds[run.way]) eraDeed(s, OPS[run.id].deeds[run.way]) // dune_eras.js
   if (first && typeof quotaCount == 'function') quotaCount(s, run) // dune_quota.js
   if (first && typeof exodusLeaves == 'function') exodusLeaves(s, run) // dune_exodus.js
+  if (first && typeof dryWon == 'function') dryWon(s, run) // dune_dry.js
   opsForget(data)
   opsBarOff(s)
   opsMem.ready = {}
@@ -602,6 +603,7 @@ function opsStartCmd(s, p, id, way) {
   let run = opsStart(id, way, frontPlayerCount(s), difficultyName(s), data.num)
   if (typeof quotaStart == 'function') quotaStart(s, run) // dune_quota.js, before the places: the steps depend on it
   if (typeof exodusStart == 'function') exodusStart(s, run) // dune_exodus.js, the same for the fifth era
+  if (typeof dryStart == 'function') dryStart(s, run) // dune_dry.js, and for the sixth
   run.places = opsPlaces(s, p, run)
   data.run = run
   data.dims = opsDims(data)

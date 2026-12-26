@@ -783,7 +783,7 @@ function battleAttack(s, p) {
   if (battleBusy()) { battleJoin(s, p); return }
   const d = battleChoose(s, p)
   if (!d || !battleAtDepot(s, p)) return
-  if (s.persistentData.getBoolean('dune_front_off') || frontMem.bat || frontMem.muster) { p.tell(TR('battle.busy').color('red')); return }
+  if (s.persistentData.getBoolean('dune_front_off') || frontMem.bat || frontMem.muster || (typeof jnBusy == 'function' && jnBusy())) { p.tell(TR('battle.busy').color('red')); return }
   if (!battleReady(s, d.house)) { p.tell(TR('battle.locked', battleSaved(s).ops[d.house] || 0, battleScale(battleDiffN(s).n).ops).color('red')); return }
   if (!battleClear(s, battleSite(s))) { battleMove(s, p); return }
   battleMem.muster = { left: BATTLE_MUSTER, ids: [frontId(p)] }
