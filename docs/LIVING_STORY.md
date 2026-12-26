@@ -700,6 +700,43 @@ Free missions, three an era, in `dune_story_m1.js` (eras 1 to 3) and `dune_story
 - **Hours (calculated, not measured).** 2.9 h low, 6.8 h probable for each of the four profiles, one way of each mission. 0.6 h of both figures is the clock of the `guard` and `hold` steps, where the group fights and repairs. The second ways need another cycle and are not counted.
 - **Left for later:** no Futar walks (no model): the tracks and the card tell it. The cars are the common buggy.
 
+### 6.10 Fourth lot of missions: 12 more, eras 3 to 6, seven new acts
+
+Three free missions an era, in `dune_story_n1.js` (eras 3 and 4) and `dune_story_n2.js` (eras 5 and 6), beside the others: a choice, never a lock. The rules of the new acts are in `dune_story_n0.js`, the game side in `dune_ops_acts4.js`. Built, not played in the game yet: `test_story.js` plays, cuts and loses the 24 ways on a false world, and tries each new act for a fair chance and for a way round it.
+
+| Era | Mission | Two ways |
+| --- | --- | --- |
+| 3 | `n3_shuloch` The Village That Is Not There | Follow a seller, then talk; or: Come openly, with lanterns |
+| 3 | `n3_assan` The Drum Under the Sand | Listen for the drum; or: Follow the boy |
+| 3 | `n3_pilgrims` The Tired Road | Give the road light; or: Give the road bread |
+| 4 | `n4_kobat` The Ambassador Packs | Follow the servant at night; or: Question the household |
+| 4 | `n4_museum` A Road for a Wedding | Settle the quarrel; or: Prepare the road |
+| 4 | `n4_seep` Water in the Sareer | Find the vein and close it; or: Pump the water out |
+| 5 | `n5_hoard` The Tyrant's Store | Sound the ground; or: Drill through the rock |
+| 5 | `n5_keen` The Price of a Cup | Share the water out; or: Build a windtrap that works |
+| 5 | `n5_alive` Not One Corpse | Set a ring for them; or: Follow their courier |
+| 6 | `n6_weather` The Last Rain | Start the weather station again; or: Bring the growers back |
+| 6 | `n6_rabbi` A People in Winter Quarters | Build them winter houses; or: Win them a pact |
+| 6 | `n6_orders` One Robe for Two Orders | Prepare the oath; or: Find the rebels |
+
+**The seven new acts**
+
+| Kind | What the group does | What goes wrong |
+| --- | --- | --- |
+| `relay` | Light a road with lanterns: each within 40 blocks of the last, and in sight of it | A hill between two lanterns, or a broken one, cuts the chain |
+| `share` | Seven crates for three groups that ask for 2, 3 and 4: two of the three can be served in full. Each one served makes a later step lighter | Crates spread over all three serve nobody in full: no help later |
+| `tail` | Follow a man on foot, 12 to 56 blocks behind. When he turns round, sneak | Seen four times, the mission is lost. Too far for 20 seconds: he starts again a little further back |
+| `sound` | Lightning rods on the ground: each tells how far the buried thing is, not where. Three well placed ones are enough to work it out | Every six rods, a patrol |
+| `lure` | Enemies wanted alive: be seen, then lead them into a ring of light | A dead one does not count. After three groups, nobody is left and the mission is lost |
+| `terms` | A treaty of three clauses, four levels each. Both sides say what they want, and how many clauses they refuse, never which | The sixth refusal ends the talks |
+| `power` | A Create machine turned at 16 turns a minute or more for a minute, by an engine at least 24 blocks away | Too slow, stopped, or engine too close: the count waits, and the card says why |
+
+- All seven are written to go on after a restart, and can be finished alone. Soldiers grow with the number of players, within the common limit of 120. These acts set no block: lanterns, rods and machines belong to the players, who keep them.
+- `terms` is never luck: from what the two sides say, careful counting always signs within the six offers (checked on every treaty the test draws).
+- **Balance.** 230 to 240 solari and 8 reputation, as the lot before. The three of era 4 also open a count of the quota: 13 counts instead of 10, 166 spice net instead of 128, under the limit of 300 of `tools/balance_model.py`.
+- **Hours (calculated, not measured).** 1.4 h low, 2.9 h probable, one way of each mission: 5 to 9 minutes low and 12 to 18 probable for one. 0.3 h of both figures is the clock of the `hold`, `guard` and `power` steps. The time of the new acts is assumed, not measured. The second ways need another cycle and are not counted.
+- **Left for later:** Junction is played on Kaitain, as before. No new model and no voice: the new places are points found on the ground.
+
 ## 7. One long loop per profile
 
 | Profile | Loop | Needs from others |

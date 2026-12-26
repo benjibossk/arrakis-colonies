@@ -59,10 +59,11 @@ function m3Second(s, run, step, at, players, dt) {
   if (step.kind == 'judge') m3Judging(s, run, step, at, players)
   if (step.kind == 'drive') m3Driving(s, run, step, at, players)
   if (step.kind == 'guard') return m3Guarding(s, run, step, at, players, dt)
-  return true
+  return typeof m7Second != 'function' || m7Second(s, run, step, at, players, dt) // dune_ops_acts4.js
 }
 // People and buggies of a step that is no longer played
 function m3Sweep(s, data) {
+  if (typeof m7Sweep == 'function') m7Sweep(s, data) // dune_ops_acts4.js
   const run = opsLive(data) ? data.run : null, step = run ? opsNow(run) : null
   opsDims(data).forEach(dim => {
     let old = []
@@ -330,6 +331,7 @@ function m3Lift(s, data, p, en) {
 // ---------- the card ----------
 // Where the card points: the last sign and not the end of the trail; the buggy when nobody drives it
 function m3Aim(run, step) {
+  if (typeof m7Aim == 'function' && m7Is(step)) return m7Aim(run, step)
   if (step.kind != 'trail' && step.kind != 'drive') return run.places[step.place]
   const st = m3State(run)
   if (!st) return run.places[step.from]
@@ -338,6 +340,7 @@ function m3Aim(run, step) {
 }
 function m3Detail(p, run) {
   const step = opsNow(run), st = m3State(run)
+  if (typeof m7Detail == 'function') m7Detail(p, run)
   if (step.kind == 'trail') {
     if (!st) p.tell(TR('m3.trail.wait').color('gray'))
     else if (st.at < st.points.length) {

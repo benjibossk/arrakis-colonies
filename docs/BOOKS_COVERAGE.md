@@ -489,6 +489,8 @@ Found in the 239 pages and used by no chapter or operation above. The event is F
 
 *Built: 18 of these events, three an era, two ways each (LIVING_STORY 6.9). Counted from their steps, they add 2.9 h (low) to 6.8 h (probable) to each profile, not the 19 h that this table gives them: a mission lasts about 10 to 23 minutes. Ix is played on Giedi Prime, Junction on Kaitain, Chapterhouse on Wallach IX and Buzzell on Caladan, as in the other missions; the cards say so.*
 
+*Built since: 12 more missions for eras 3 to 6, three an era, two ways each (LIVING_STORY 6.10), not played yet. Counted the same way, they add 1.4 h (low) to 2.9 h (probable).*
+
 **What this is worth.** All 34 give 35 hours: the floor of 200 then holds at 60 % of the normal time, by 3 to 5 hours only. With the 21 solid ones alone it does not (about 191 to 194). The old target of 240 is out of reach in both cases. The pages do not offer more without invention.
 
 **Not counted:**

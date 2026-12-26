@@ -19,7 +19,7 @@ function mob(w, dim, type, x, y, z, tags) {
   const m = { uuid: 'm' + w.now + (w.born = (w.born || 0) + 1), type, x, y, z, dim, alive: true, order: 'hold', target: null, driver: null, nbt: null, ejectPassengers: () => { m.driver = null }, getControllingPassenger: () => m.driver,
     getPassengers: () => ({ isEmpty: () => !m.driver }), teleportTo: (a, b, c) => { m.x = a; m.y = b; m.z = c },
     getTags: () => ({ contains: t => tags.indexOf(t) >= 0 }), isAlive: () => m.alive, discard: () => { m.alive = false; w.mobs.splice(w.mobs.indexOf(m), 1) },
-    frontOrderName: () => m.order, frontOrder: (o, a, b, c) => { m.order = o; if (o == 'attack') { m.x = a; m.z = c } },
+    frontOrderName: () => m.order, frontOrder: (o, a, b, c) => { m.order = o; m.goal = [a, c]; if (o == 'attack') { m.x = a; m.z = c } },
     getTarget: () => m.target, setTarget: t => { m.target = t }, distanceToEntity: p => p.dim == m.dim ? Math.hypot(p.x - m.x, p.z - m.z) : 1e9, tags }
   w.mobs.push(m)
   return m
@@ -44,7 +44,7 @@ function boot(w) {
   const level = dim => ({
     dimension: dim, isLoaded: pos => !w.unloaded && !(w.edge !== undefined && pos && pos.x > w.edge), getHeight: () => 65,
     getBlock: (x, y, z) => ({ x, y, z, forced: w.edge !== undefined && x > w.edge ? w.forced = (w.forced || 0) + 1 : 0, id: w.blocks[w.key(dim, x, y, z)] || (y < 65 ? (w.water ? 'minecraft:water' : 'dune:sand') : 'minecraft:air'), level: { dimension: dim },
-      entity: w.full && w.full[w.key(dim, x, y, z)] ? {} : null, getInventory: () => ({ getSlots: () => 1, getStackInSlot: () => ({ isEmpty: () => false }) }),
+      entity: w.engines && w.engines[w.key(dim, x, y, z)] || (w.full && w.full[w.key(dim, x, y, z)] ? {} : null), getInventory: () => ({ getSlots: () => 1, getStackInSlot: () => ({ isEmpty: () => false }) }),
       blockState: { canBeReplaced: () => y >= 65 && (w.blocks[w.key(dim, x, y, z)] || 'minecraft:air') == 'minecraft:air' } }),
     getEntities: () => w.mobs.filter(m => m.dim == dim), getUncachedNoiseBiome: (x, y, z) => ({ getRegisteredName: () => w.biome ? w.biome(x * 4, z * 4) : 'dune:rock' }),
     findNearestMapStructure: (tag, at) => { w.asked[tag] = dim; const apart = 700 + 600 * Object.keys(w.asked).indexOf(tag); return w.find ? { getX: () => at.x + apart, getZ: () => at.z + 700 } : null }
@@ -72,15 +72,15 @@ function boot(w) {
     TR: (k, ...a) => text(w, k, a), TO: (k, ...a) => (text(w, k, a), { translate: k }), TJ: k => (text(w, k, []), '{}'),
     joueurs: () => w.players.slice(), playerNamed: (_, n) => w.players.find(p => p.username == n) || null, soundAt() {}, frontGive: (_, p, n) => { w.paid += n }, addRep() {},
     warGet: () => ({ aim: { atreides: 25, harkonnen: 25, corrino: 25, fremen: 25 }, pool: { atreides: 9, harkonnen: 9, corrino: 9, fremen: 9 } }), warPut() {},
-    dvButton: k => text(w, k, []), dvTellraw() {}, dvCount: (p, i) => p.bag[i] || 0, dvTake: (p, i, n) => { assert((p.bag[i] || 0) >= n, 'took what was not there: ' + i); p.bag[i] -= n },
+    dvButton: (k, _c, _r, ...a) => text(w, k, a), dvTellraw() {}, dvCount: (p, i) => p.bag[i] || 0, dvTake: (p, i, n) => { assert((p.bag[i] || 0) >= n, 'took what was not there: ' + i); p.bag[i] -= n },
     dvTravelOpen: () => true, dvShut: (_, k) => k == w.shut, frontPlayerCount: () => w.players.length, difficultyName: () => 'standard', Item: { of: i => ({ getHoverName: () => i }) },
     FrontPos: function (x) { this.x = x }, CampHeightmap: {}, ArkPos: function (x, y, z) { this.x = x; this.z = z }, ArkRegistries: {}, ArkRL: { parse: x => x }, ArkTagKey: { create: (_, x) => x },
     eraDeed: (_, d) => w.deeds.push(d), eraShows: () => true,
     BlockEvents: { rightClicked: hook('click'), placed: hook('placed'), broken: hook('broken') }, EntityEvents: { death: hook('death') }, PlayerEvents: { loggedIn: hook('login') },
     ItemEvents: { entityInteracted: hook('talk') }, ServerEvents: { tick: hook('tick'), commandRegistry() {} } }
   vm.createContext(box)
-  vm.runInContext(planets + '\n' + ['dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js', 'dune_ops_acts.js']).map(src).join('\n') +
-    '\nthis.X = { OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work }', box)
+  vm.runInContext(planets + '\n' + ['dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js', 'dune_ops_acts.js', 'dune_ops_acts4.js']).map(src).join('\n') +
+    '\nthis.X = { OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work, m7TermsCmd, m7Terms, m7Offer, m7Set, m7Slip, m7Wanted, m7Bury, m7Rod, M7_OFFERS, M7_CLAUSES, opsSteps, m7Refuses, m7Share, m7Hand, m7Relay, m7Light, m7Dark, m7Tail, m7Watch, m7Power, m7Turning, m7Done }', box)
   const g = { w, s, X: box.X, on }
   g.flush = () => { while (late.length) late.shift()() }
   g.second = n => { for (let i = 0; i < (n || 1); i++) { w.now += 1000; on.tick.forEach(h => h.fn({ server: s })); g.flush() } }
@@ -100,6 +100,21 @@ const goTo = (p, at) => { p.dim = at.dim; p.x = at.x; p.z = at.z }
 const BLOCK = { _bed: 'minecraft:red_bed', furnace: 'minecraft:furnace', ladder: 'minecraft:ladder', campfire: 'minecraft:campfire', chest: 'minecraft:chest', _rod: 'minecraft:lightning_rod', brass_casing: 'create:brass_casing',
   lantern: 'minecraft:lantern', _banner: 'minecraft:red_banner', iron_bars: 'minecraft:iron_bars', _wall: 'minecraft:sandstone_wall', cauldron: 'minecraft:cauldron', bookshelf: 'minecraft:bookshelf',
   _fence: 'minecraft:oak_fence', _slab: 'minecraft:oak_slab', glass: 'minecraft:glass', fluid_pipe: 'create:fluid_pipe' }
+// a machine of Create at y 70, turned by an engine `gap` blocks away (none: gap -1)
+function machine(g, p, id, x, z, speed, gap) {
+  const pos = (a, b) => ({ getX: () => a, getZ: () => b }), w = g.w
+  w.engines = w.engines || {}
+  w.engines[w.key(p.dim, x, 70, z)] = { getSpeed: () => speed, hasNetwork: () => gap >= 0, getBlockPos: () => pos(x, z),
+    getOrCreateNetwork: () => ({ sources: { keySet: () => [{ getBlockPos: () => pos(x + gap, z) }] } }) }
+  g.place(p, id, x, 70, z)
+}
+// those who walk do it: up to n blocks towards where their order sends them
+const walk = (w, tag, n) => w.mobs.filter(m => m.tags.indexOf(tag) >= 0 && m.goal).forEach(m => {
+  const d = Math.hypot(m.goal[0] - m.x, m.goal[1] - m.z), k = Math.min(n, d) / Math.max(1, d)
+  m.x += (m.goal[0] - m.x) * k
+  m.z += (m.goal[1] - m.z) * k
+})
+const person = (w, i) => w.mobs.find(m => m.tags.indexOf('dop_m7_' + i) >= 0)
 
 // What the players do during one step. until: stops there, the step begun but not over.
 function play(g, p, run, until) {
@@ -209,6 +224,70 @@ function play(g, p, run, until) {
       g.second()
       fight()
     }
+  } else if (step.kind == 'relay') {
+    g.second(2)
+    while (same() && guard++ < 40) {
+      const from = run.places[step.from], l = g.run().m7.lamps, e = l.length ? l[l.length - 1] : [from.x, 0, from.z], d = Math.hypot(at.x - e[0], at.z - e[2]), k = Math.min(34, d) / d
+      const next = [Math.floor(e[0] + (at.x - e[0]) * k), Math.floor(e[2] + (at.z - e[2]) * k)]
+      goTo(p, { dim: at.dim, x: next[0], z: next[1] })
+      g.place(p, BLOCK.lantern, next[0], 70, next[1])
+      if (until) return
+      g.second()
+      fight()
+    }
+  } else if (step.kind == 'share') {
+    g.second(2)
+    p.sneak = true
+    while (same() && guard++ < 20) {
+      const i = g.run().m7.men.findIndex(m => m.got < m.need)
+      assert(person(w, i), run.id + ': nobody asks')
+      g.talk(p, person(w, i))
+      if (until) break
+    }
+    p.sneak = false
+    g.second()
+  } else if (step.kind == 'tail') {
+    let left = 4
+    while (same() && guard++ < 900) {
+      const m = person(w, 0), st = g.run().m7
+      p.x = (m ? m.x : st ? st.man[0] : p.x) + 25
+      p.z = m ? m.z : st ? st.man[1] : p.z
+      p.sneak = !!st && st.phase != 'walk'
+      g.second()
+      walk(w, 'dop_m7_0', 4)
+      if (until && !left--) break
+    }
+    p.sneak = false
+  } else if (step.kind == 'sound') {
+    g.second(2)
+    g.place(p, 'minecraft:lightning_rod', at.x, 70, at.z)
+    if (until) return
+    const hid = g.run().m7.hid
+    g.place(p, 'minecraft:lightning_rod', hid[0] + 1, 70, hid[1])
+    g.second()
+  } else if (step.kind == 'lure') {
+    g.second(3)
+    assert(w.mobs.some(m => m.tags.indexOf('dop_prey') >= 0), run.id + ': nobody to lure')
+    if (until) return
+    while (same() && guard++ < 80) {
+      const pen = g.run().m7.pen, k = Math.max(0, 1 - guard / 20)
+      goTo(p, { dim: at.dim, x: at.x + (pen[0] - at.x) * k, z: at.z + (pen[1] - at.z) * k })
+      g.second()
+      walk(w, 'dop_prey', 5)
+    }
+  } else if (step.kind == 'terms') {
+    g.second(2)
+    ;[0, 1].forEach(i => g.talk(p, person(w, i)))
+    const st = g.run().m7, say = (c, l) => { X.m7TermsCmd(g.s, p, c, l); g.flush() }
+    if (until) { say('water', 2); return }
+    st.list.forEach((c, i) => say(X.M7_CLAUSES[i], c.low + 1))
+    say(null, 0)
+    g.second()
+  } else if (step.kind == 'power') {
+    g.second(2)
+    machine(g, p, step.block, at.x + 2, at.z, 32, step.gap + 2)
+    if (until) { g.second(12); return }
+    while (same() && guard++ < step.sec * 2) { g.second(); fight() }
   } else if (step.kind == 'hold' || step.kind == 'guard') {
     if (until) { g.second(20); return }
     while (same() && guard++ < step.sec * 2) { g.second(); fight() }
@@ -328,13 +407,36 @@ assert.deepStrictEqual(missing, {}, 'texts')
 
 // losing: a held place left empty, a limit passed, angry men killed
 ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
-  if (['hold', 'calm', 'guard', 'judge'].indexOf(step.kind) < 0 && !step.limit) return
+  if (['hold', 'calm', 'guard', 'judge', 'tail', 'lure', 'terms'].indexOf(step.kind) < 0 && !step.limit) return
   const [g, p] = begin(id, way, false)
   for (let i = 0; i < n; i++) play(g, p, g.run())
   if (step.kind == 'calm') {
     goTo(p, g.run().places[step.place])
     g.second(2)
     g.w.mobs.slice().forEach(m => { if (m.tags.indexOf('dop_angry') >= 0) g.kill(m) })
+  } else if (step.kind == 'tail') {
+    // four times under his nose; the third is still forgiven
+    goTo(p, g.run().places[step.from])
+    for (let i = 0, n = 0; i < 400 && g.run(); i++) {
+      const m = person(g.w, 0), st = g.run().m7
+      const close = !!m && !!st && st.phase == 'walk'
+      if (m) { p.x = m.x + (close ? 5 : 25); p.z = m.z }
+      g.second()
+      if (close) assert(++n >= 4 ? !g.run() : g.run().m7.seen == n, `${id}/${way}/${step.id}: seen ${n}`)
+    }
+  } else if (step.kind == 'lure') {
+    goTo(p, g.run().places[step.place])
+    for (let i = 0; i < 6 && g.run(); i++) { g.second(2); g.w.mobs.slice().forEach(m => { if (m.tags.indexOf('dop_prey') >= 0) g.kill(m) }) }
+    g.second()
+  } else if (step.kind == 'terms') {
+    goTo(p, g.run().places[step.place])
+    g.second(2)
+    const c = g.run().m7.list[0]
+    // a level one side refuses, again and again
+    g.X.m7TermsCmd(g.s, p, 'water', c.low > 0 ? 1 : 4)
+    for (let i = 1; i < X.M7_OFFERS; i++) g.X.m7TermsCmd(g.s, p, null, 0)
+    assert(g.run() && g.run().step == n, `${id}/${way}/${step.id}: lost too early`)
+    g.X.m7TermsCmd(g.s, p, null, 0)
   } else if (step.kind == 'judge') {
     goTo(p, g.run().places[step.place])
     g.second(2)
@@ -504,7 +606,7 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
   if (step.kind == 'guard') {
     // with nobody to fight them, the soldiers pull the work down; put back in time, it still counts
     const [g, p] = upTo(), all = g.run().work.length
-    assert(all >= step.count, name + ': what was built is not known')
+    assert(all >= X.opsNow(g.run()).count, name + ': what was built is not known ' + all + ' of ' + X.opsNow(g.run()).count)
     goTo(p, g.run().places[step.place])
     for (let i = 0; i < 300 && Object.keys(g.w.blocks).filter(k => /\|70\|/.test(k)).length >= X.m3Work(g.run()); i++) g.second()
     const up = () => g.run().work.filter(k => g.w.blocks[p.dim + '|' + k.replace(/,/g, '|')])
@@ -611,6 +713,110 @@ assert(/!ent\.tags\.contains\('dop_foe'\)\) killReps/.test(src('dune_factions.js
   assert(box.shut('enfeil') && !box.shut('giedi'))
   box.won = 1; assert(!box.shut('enfeil'))
   box.won = 0; box.era = 2; assert(!box.shut('enfeil'))
+}
+
+// ---------- the seven kinds of dune_story_n0: a fair chance, and no way round ----------
+{
+  const all = [].concat(...ways.map(([id, way]) => X.OPS[id].ways[way].map((step, n) => ({ id, way, step: n, kind: step.kind, n: 1, diff: 'standard' }))))
+  const of = kind => Object.assign({}, all.filter(r => r.kind == kind)[0]), flat = () => 70
+  // terms: whoever listens and keeps count signs before the last offer, whatever the two sides want
+  const secrets = []
+  ;[0, 1, 2].forEach(low => [0, 1].forEach(w => secrets.push({ low, high: low + w })))
+  let most = 0
+  for (let k = 0; k < 300; k++) {
+    const run = of('terms'), st = X.m7Terms(run, Math.random)
+    let open = [[]]
+    st.list.forEach((c, i) => { open = [].concat(...open.map(o => secrets.map(q => o.concat([{ low: q.low, high: q.high, more: c.more }])))) })
+    const told = [0, 1].map(side => X.m7Slip(st, side))
+    open = open.filter(list => told.every(([i, level], side) => (list[i].more == side ? list[i].low : list[i].high) == level))
+    const says = (list, offer) => [0, 1].map(side => list.filter((c, i) => X.m7Refuses(c, side, offer[i])).length).join()
+    let out = '', n = 0
+    while (out != 'signed') {
+      let best = null, most1 = -1
+      for (let o = 0; o < 64; o++) {
+        const offer = [o & 3, o >> 2 & 3, o >> 4], good = open.filter(list => says(list, offer) == '0,0').length
+        if (good > most1) { most1 = good; best = offer }
+      }
+      best.forEach((l, i) => X.m7Set(run, X.M7_CLAUSES[i], l))
+      out = X.m7Offer(run)
+      n++
+      assert(out != 'lost', 'terms: lost by somebody who kept count')
+      const heard = st.last.join()
+      open = open.filter(list => says(list, best) == heard)
+    }
+    most = Math.max(most, n)
+  }
+  assert(most > 1 && most <= X.M7_OFFERS, 'terms: ' + most + ' offers')
+  // sound: the distances are enough to find it before the first patrol, wherever it is
+  for (let k = 0; k < 60; k++) {
+    const run = of('sound'), at = { x: 0, z: 0 }, spread = X.opsNow(run).spread, st = X.m7Bury(run, at, Math.random)
+    let open = []
+    for (let x = -spread - 1; x <= spread + 1; x++) for (let z = -spread - 1; z <= spread + 1; z++) if (Math.hypot(x, z) <= spread + 1) open.push([x, z])
+    let out = '', n = 0, rod = [0, 0]
+    while (out != 'found') {
+      out = X.m7Rod(run, rod[0], rod[1])
+      assert(['heard', 'deaf', 'found'].indexOf(out) >= 0 && n < 12, 'sound: ' + out + ' after ' + n)
+      n++
+      open = open.filter(q => { const d = Math.hypot(rod[0] - q[0], rod[1] - q[1]); return out == 'deaf' ? d > 109 : d > 3 && Math.max(3, Math.round(d / 3) * 3) == st.last })
+      if (out != 'found') rod = open[Math.floor(open.length / 2)]
+    }
+  }
+  // share: any two of the three in full, never all, and each one served makes a step of that way lighter
+  const pairs = {}
+  for (let k = 0; k < 60; k++) {
+    const run = of('share'), st = X.m7Share(run, Math.random), two = [[0, 1], [0, 2], [1, 2]][k % 3]
+    run.flags = []
+    assert(st.men.reduce((n, m) => n + m.need, 0) > st.stock, 'share: enough for all')
+    two.forEach(i => { while (st.men[i].got < st.men[i].need) assert(X.m7Hand(run, i) != 'no', 'share: two of them do not fit') })
+    assert.deepStrictEqual(run.flags, two.map(i => 'share.' + st.men[i].role))
+    pairs[run.flags.slice().sort().join()] = 1
+  }
+  assert.strictEqual(Object.keys(pairs).length, 3)
+  all.filter(r => r.kind == 'share').forEach(r => ['smiths', 'bearers', 'scouts'].forEach(role => {
+    const plain = X.OPS[r.id].ways[r.way], less = X.opsSteps(Object.assign({}, r, { flags: ['share.' + role] })), changed = less.filter((s, i) => s != plain[i])
+    const weight = s => (s.count || 0) + (s.loads || 0) * 9 + (s.guards || 0) * 3 + (s.sec || 0) / 60
+    assert(less.length == plain.length && changed.length == 1, r.id + ': ' + role + ' changes nothing')
+    const was = plain[less.indexOf(changed[0])]
+    assert(was.id == changed[0].id && was.kind == changed[0].kind && weight(changed[0]) < weight(was), r.id + ': ' + role + ' does not help')
+  }))
+  // relay: too far, behind a hill, one put out in the middle and put back
+  {
+    const run = of('relay'), from = { x: 0, z: 0 }, at = { x: 100, z: 0 }, hill = x => x > 45 && x < 55 ? 90 : 70
+    const st = X.m7Relay(run)
+    assert.strictEqual(X.m7Light(run, from, at, [60, 70, 0], flat), 'far')
+    assert.strictEqual(X.m7Light(run, from, at, [36, 71, 0], hill), 'ok')
+    assert.strictEqual(X.m7Light(run, from, at, [70, 71, 0], hill), 'hidden')
+    assert.strictEqual(X.m7Light(run, from, at, [70, 71, 0], flat), 'ok')
+    assert.strictEqual(X.m7Light(run, from, at, [95, 71, 0], flat), 'ok')
+    assert(st.home && X.m7Done(run))
+    assert(X.m7Dark(run, 70, 71, 0) && !st.home && st.lamps.length == 1 && st.spare.length == 1)
+    assert.strictEqual(X.m7Light(run, from, at, [68, 71, 0], flat), 'ok')
+    assert(st.home, 'relay: the lights still standing are forgotten')
+  }
+  // tail: crouched he passes, upright he is seen; nobody near and the man is found again one stop back, without a loss
+  {
+    const run = of('tail'), st = X.m7Tail(run, { x: 0, z: 0 }, { x: 200, z: 0 }, () => 0.5), eye = (d, low) => [{ d, low }]
+    assert.strictEqual(X.m7Watch(run, 1, eye(5, true), false), '', 'he walks under the nose of somebody')
+    assert.strictEqual(X.m7Watch(run, 1, eye(30, false), false), 'walk')
+    assert.strictEqual(X.m7Watch(run, 1, eye(30, false), true), 'warn')
+    let out = ''
+    for (let i = 0; i < 9 && out != 'look'; i++) out = X.m7Watch(run, 1, eye(30, true), false)
+    assert.strictEqual(out, 'look')
+    assert.strictEqual(X.m7Watch(run, 1, eye(30, true), false), '', 'seen while crouched')
+    assert.strictEqual(X.m7Watch(run, 1, eye(30, false), false), 'seen')
+    for (let i = 0; i < 30 && st.phase != 'walk'; i++) X.m7Watch(run, 1, eye(30, true), false)
+    const at = st.at
+    for (let i = 0, end = ''; i < 40 && end != 'gone'; i++) { end = X.m7Watch(run, 1, eye(100, false), false); assert(i < 30, 'he never waits') }
+    assert(st.seen == 1 && st.phase == 'rest' && st.at == Math.max(1, at - 1))
+  }
+  // power: no machine, one that stands still, an engine beside it: the clock does not move
+  {
+    const run = of('power'), st = X.m7Power(run), gap = X.opsNow(run).gap
+    ;[[null, 'none'], [{ speed: 0, gap: 40 }, 'still'], [{ speed: 64, gap: -1 }, 'still'], [{ speed: 64, gap: gap - 1 }, 'close']].forEach(([m, why]) => assert.strictEqual(X.m7Turning(run, 5, m), why))
+    assert.strictEqual(st.sec, 0)
+    assert.strictEqual(X.m7Turning(run, 5, { speed: -16, gap }), 'ok')
+    assert.strictEqual(st.sec, 5)
+  }
 }
 
 // ---------- what the data names exists ----------
