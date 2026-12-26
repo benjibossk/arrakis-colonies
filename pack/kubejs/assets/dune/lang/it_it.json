@@ -1094,6 +1094,7 @@
   "dune.choam.hint": "Accovacciati + clic destro sul fattore: quote CHOAM e voti del Landsraad.",
   "dune.choam.law_embargo": "In vigore: embargo contro %s fino al giorno %s (carovane più care, dividendi dimezzati).",
   "dune.choam.law_sanction": "In vigore: sanzione contro %s fino al giorno %s. Nessun nuovo voto prima.",
+  "dune.choam.vote": "[Votare al Landsraad]",
   "dune.choam.ballot": "Il voto del Landsraad è aperto: un voto (%s solari), conteggio all'alba.",
   "dune.choam.row_embargo": "Embargo:",
   "dune.choam.row_sanction": "Sanzione:",

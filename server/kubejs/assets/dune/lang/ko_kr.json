@@ -1094,6 +1094,7 @@
   "dune.choam.hint": "웅크린 채 대리인 우클릭: CHOAM 지분과 랜드스라드 표결.",
   "dune.choam.law_embargo": "시행 중: %s에 대한 금수 조치, %s일까지 (대상 상단 가격 인상, 배당 절반).",
   "dune.choam.law_sanction": "시행 중: %s에 대한 제재, %s일까지. 그 전에는 새 표결이 없소.",
+  "dune.choam.vote": "[랜드스라드 투표]",
   "dune.choam.ballot": "랜드스라드 표결 진행 중: 한 표(%s 솔라리), 새벽에 개표.",
   "dune.choam.row_embargo": "금수:",
   "dune.choam.row_sanction": "제재:",

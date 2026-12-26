@@ -1094,6 +1094,7 @@
   "dune.choam.hint": "Schleichen + Rechtsklick auf den Faktor: CHOAM-Anteile und Landsraad-Abstimmungen.",
   "dune.choam.law_embargo": "In Kraft: Embargo gegen %s bis Tag %s (teurere Karawanen, halbe Dividenden).",
   "dune.choam.law_sanction": "In Kraft: Sanktion gegen %s bis Tag %s. Vorher keine neue Abstimmung.",
+  "dune.choam.vote": "[Im Landsraad abstimmen]",
   "dune.choam.ballot": "Die Landsraad-Abstimmung läuft: eine Stimme (%s Solari), Auszählung bei Morgendämmerung.",
   "dune.choam.row_embargo": "Embargo:",
   "dune.choam.row_sanction": "Sanktion:",

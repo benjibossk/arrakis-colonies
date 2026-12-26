@@ -1094,6 +1094,7 @@
   "dune.choam.hint": "Sneak + right-click the factor: CHOAM shares and Landsraad votes.",
   "dune.choam.law_embargo": "In force: embargo on %s until day %s (dearer caravans, half dividends).",
   "dune.choam.law_sanction": "In force: sanction on %s until day %s. No new ballot before then.",
+  "dune.choam.vote": "[Vote in the Landsraad]",
   "dune.choam.ballot": "The Landsraad ballot is open: one vote (%s solari), counted at dawn.",
   "dune.choam.row_embargo": "Embargo:",
   "dune.choam.row_sanction": "Sanction:",

@@ -1094,6 +1094,7 @@
   "dune.choam.hint": "スニーク+右クリックで代理人に: CHOAMの株とランドスラードの投票。",
   "dune.choam.law_embargo": "施行中: %s への禁輸、%s 日目まで(隊商は値上がり、配当は半分)。",
   "dune.choam.law_sanction": "施行中: %s への制裁、%s 日目まで。それまで次の投票はない。",
+  "dune.choam.vote": "[ランドスラードで投票]",
   "dune.choam.ballot": "ランドスラードの投票受付中: 1票(%s ソラリ)、夜明けに開票。",
   "dune.choam.row_embargo": "禁輸:",
   "dune.choam.row_sanction": "制裁:",

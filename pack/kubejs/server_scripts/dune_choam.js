@@ -85,7 +85,8 @@ function choamMenu(s, p) {
   line('choam.yield', 'gray', String(choamSpice(s, f)), String(choamDividend(s, p)))
   warMarketLines(warGet(s)).forEach(x => p.tell(x)) // dune_war.js
   dvTellraw(s, p, [warBoardButton()])
-  dvTellraw(s, p, [dvButton('choam.buy', 'green', '/dune_choam buy', String(CHOAM.price)), ' ', dvButton('choam.sell', 'yellow', '/dune_choam sell', String(CHOAM.resale))])
+  dvTellraw(s, p, [dvButton('choam.buy', 'green', '/dune_choam buy', String(CHOAM.price)), ' ', dvButton('choam.sell', 'yellow', '/dune_choam sell', String(CHOAM.resale))]
+    .concat(choamCanVote(st, p) ? [' ', dvButton('choam.vote', 'aqua', '/dune_choam ballot')] : []))
   if (typeof tenderCounter == 'function') tenderCounter(s, p) // dune_tender.js
   if (typeof cmsCounter == 'function') cmsCounter(s, p) // dune_commission.js
   if (typeof flyCounter == 'function') flyCounter(s, p) // dune_trials.js
@@ -95,7 +96,15 @@ function choamMenu(s, p) {
   if (st.law) { line('choam.law_' + st.law.type, 'red', warHouseO(st.law.house), String(st.law.until)); return }
   if (f == '') { line('choam.no_house', 'gray', ''); return }
   if (st.votes[String(p.uuid)]) { line('choam.voted', 'gray', ''); return }
-  line('choam.ballot', 'aqua', String(CHOAM.fee))
+}
+
+function choamCanVote(st, p) { return !st.law && getFaction(p) != '' && !st.votes[String(p.uuid)] }
+
+// The ballot has a window of its own: in the counter it hid the other buttons
+function choamBallot(s, p) {
+  const st = choamState(s), f = getFaction(p)
+  if (!choamCanVote(st, p)) { choamSays(p, TR('choam.closed')); return }
+  dvTellraw(s, p, [Object.assign(TO('choam.ballot', String(CHOAM.fee)), { color: 'aqua' })])
   CHOAM.types.forEach(type => {
     // each button says what it votes: dune-ui makes one window of the menu, a heading in front of a row is lost there
     let row = []
@@ -159,6 +168,7 @@ ServerEvents.commandRegistry(e => {
   const cmd = C.literal('dune_choam')
   cmd.then(C.literal('buy').executes(act((s, p) => choamBuy(s, p))))
   cmd.then(C.literal('sell').executes(act((s, p) => choamSell(s, p))))
+  cmd.then(C.literal('ballot').executes(act((s, p) => choamBallot(s, p))))
   cmd.then(C.literal('vote').then(C.argument('type', A.STRING.create(e)).then(C.argument('house', A.STRING.create(e))
     .executes(act((s, p, c) => choamVote(s, p, String(A.STRING.getResult(c, 'type')), String(A.STRING.getResult(c, 'house'))))))))
   e.register(cmd)

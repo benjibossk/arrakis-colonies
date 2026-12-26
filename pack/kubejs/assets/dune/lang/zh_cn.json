@@ -1094,6 +1094,7 @@
   "dune.choam.hint": "潜行并右键点击代理商：宇联商会股份与兰兹拉德表决。",
   "dune.choam.law_embargo": "生效中：对%s的禁运，至第 %s 天（商队涨价，分红减半）。",
   "dune.choam.law_sanction": "生效中：对%s的制裁，至第 %s 天。此前不再表决。",
+  "dune.choam.vote": "[在兰兹拉德投票]",
   "dune.choam.ballot": "兰兹拉德表决进行中：投一票（%s 索拉里），黎明计票。",
   "dune.choam.row_embargo": "禁运：",
   "dune.choam.row_sanction": "制裁：",

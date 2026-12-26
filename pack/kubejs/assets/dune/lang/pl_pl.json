@@ -1094,6 +1094,7 @@
   "dune.choam.hint": "Skradanie + prawy przycisk na faktorze: udziały CHOAM i głosowania Landsraadu.",
   "dune.choam.law_embargo": "Obowiązuje: embargo na %s do dnia %s (droższe karawany, połowa dywidend).",
   "dune.choam.law_sanction": "Obowiązuje: sankcja wobec %s do dnia %s. Wcześniej nie będzie nowego głosowania.",
+  "dune.choam.vote": "[Głosuj w Landsraadzie]",
   "dune.choam.ballot": "Głosowanie Landsraadu trwa: jeden głos (%s solari), liczony o świcie.",
   "dune.choam.row_embargo": "Embargo:",
   "dune.choam.row_sanction": "Sankcja:",

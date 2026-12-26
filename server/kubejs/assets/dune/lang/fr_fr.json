@@ -1041,6 +1041,7 @@
   "dune.choam.hint": "Accroupi + clic droit sur le facteur : parts de la CHOM et votes du Landsraad.",
   "dune.choam.law_embargo": "En vigueur : embargo contre %s jusqu'au jour %s (caravanes plus chères, dividendes de moitié).",
   "dune.choam.law_sanction": "En vigueur : sanction contre %s jusqu'au jour %s. Pas de nouveau scrutin avant.",
+  "dune.choam.vote": "[Voter au Landsraad]",
   "dune.choam.ballot": "Le scrutin du Landsraad est ouvert : une voix (%s solaris), dépouillée à l'aube.",
   "dune.choam.row_embargo": "Embargo :",
   "dune.choam.row_sanction": "Sanction :",
