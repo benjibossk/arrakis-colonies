@@ -1191,7 +1191,7 @@ Choices made:
 
 Known limits: a piston can move a block of a hunt, and the moved one stays. The operator command `skip` pays; `reset` undoes the mark.
 
-Hours, guessed: 29 min planned for the four of Salusa, 48 for the seven. See track 8 in `HOURS.md`. Not played yet.
+Hours, guessed: 29 min planned for the four of Salusa, 48 for the seven. See track 8 in `HOURS.md`. Each was caught by one player in a test; the times were not measured.
 
 ## Crossings (built)
 

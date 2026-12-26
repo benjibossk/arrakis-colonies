@@ -41,7 +41,7 @@ Object.assign(OPS, {
         opsStep('captives', 'calm', 'm1_burrow', ['colony'], 3, { item: OPS_WATER, troops: ['atreides_trooper'], guards: 6 })
       ],
       livery: [
-        opsStep('livery', 'trio', 'm1_burrow', ['fighter', 'explorer'], 4, { troops: P1_IMPERIAL, rings: 2 }),
+        opsStep('livery', 'trio', 'm1_burrow', ['fighter', 'explorer'], 4, { troops: ['harkonnen_trooper'], rings: 2 }),
         opsStep('escort', 'clear', 'm1_gully', ['fighter'], 3, { troops: M3_BRAVOS, guards: 7 }),
         opsStep('stair', 'build', 'm1_gully', ['builder'], 3, { block: '_stairs', count: 14 }),
         opsStep('caves', 'give', 'm1_burrow', ['colony'], 4, { items: [[OPS_WATER, 16], [OPS_BREAD, 16]] })

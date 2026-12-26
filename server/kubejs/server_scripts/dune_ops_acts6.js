@@ -14,8 +14,9 @@ function m9Call(s, run, st, troop, side, tags, x, z, more) {
 }
 // Those of a step that is no longer played (those of a finished mission go with opsSweep)
 function m9Sweep(s, data) {
-  opsMem.m9came = null
   const run = opsLive(data) ? data.run : null
+  // the sweep runs every five seconds: the column already on the road must not be forgotten
+  if (!run || !m9Is(opsNow(run))) opsMem.m9came = null
   opsDims(data).forEach(dim => {
     opsSoldiers(s, dim, M9_TAG).forEach(en => {
       if (!run || !m9Is(opsNow(run)) || en.getTags().contains('dop_m9s' + run.step) != true) en.discard()
