@@ -156,6 +156,33 @@ function frtFree(s, st, dim, x, z, towns) {
   let claims = ImmClaims.api()   // dune_immersion.js
   return !claims.isManagerLoaded() || claims.getManager().getChunk(new ImmChunkPos(s.getLevel(dim), new FrontPos(x, 64, z))) == null
 }
+// from each way in, on foot and one block at a time, there and back: away from the fort, not into a hole or against a wall of rock
+function frtPaths(s, run) {
+  let size = frtSize(run), last = FRT_STEPS - 1, feet = {}
+  run.steps.forEach(a => { feet[a[0] + ',' + a[1]] = a[3] + 1 })
+  const tall = (x, z) => {
+    let key = x + ',' + z
+    if (feet[key] === undefined) feet[key] = opsHigh(s, run, x, z)
+    return feet[key]
+  }
+  return frtDoors(run).every(d => {
+    let x0 = run.x + 1 + 2 * d.c, z0 = d.dz < 0 ? run.z : run.z + size - 1, todo = [[x0, z0, run.y + 1], [x0 + 1, z0, run.y + 1]], seen = {}
+    while (todo.length) {
+      let at = todo.pop(), dx = at[0] - run.x, dz = at[1] - run.z
+      if (Math.max(-dx, -dz, dx - size + 1, dz - size + 1) >= last) return true
+      // the way straight out is tried first: it is the last one put on the list
+      ;[[0, -d.dz], [1, 0], [-1, 0], [0, d.dz]].forEach(o => {
+        let x = at[0] + o[0], z = at[1] + o[1], key = x + ',' + z
+        if (seen[key] || (x >= run.x && z >= run.z && x < run.x + size && z < run.z + size)) return
+        let y = tall(x, z)
+        if (Math.abs(y - at[2]) > 1) return
+        seen[key] = true
+        todo.push([x, z, y])
+      })
+    }
+    return false
+  })
+}
 function frtMeasure(s, st, dim, plan, x0, z0, towns, sand) {
   let run = { plan: plan, grid: frtBlank(plan), dim: dim, x: x0, z: z0, y: 0, low: [], steps: [] }, size = frtSize(run), max = -999, min = 999
   if (!frtReady(s, run)) return null
@@ -192,7 +219,7 @@ function frtMeasure(s, st, dim, plan, x0, z0, towns, sand) {
     }
     return false
   })
-  return ok ? run : null
+  return ok && frtPaths(s, run) ? run : null
 }
 // a ground, or the reason why there is none
 function frtSite(s, st, p, plan) {
