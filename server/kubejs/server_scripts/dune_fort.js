@@ -8,6 +8,7 @@
 const FRT_SESSION = 'frt' + Math.floor(Math.random() * 1e9)
 const FRT_AIR = ['minecraft:air', 'minecraft:cave_air']
 const FRT_NATURAL = /(sand|sandstone|stone|terracotta|gravel|dirt|rock|salt|clay)$/, FRT_BUILT = /(smooth|cut|chiseled|polished|cobble)/
+const FRT_FALL = 3              // a stair this high above the ground beside it gets a rail
 const FRT_LOOSE = /(sand|gravel)$/   // what caves in when it lies on a void
 const FRT_SLICE = 120           // blocks put or taken back in a second
 const FRT_CLEAR = 110           // blocks between a fort and the heart of a colony
@@ -19,7 +20,7 @@ const FRT_MUSTER = 10           // seconds for others to join an attack
 const FRT_DEEP = 14             // blocks between the lowest and the highest square of a ground: Arrakis is never flat (8 to 14 is what a walk finds)
 const FRT_STEPS = 18            // steps down to the ground at most
 const FRT_BLOCKS = {
-  floor: ['minecraft:cut_sandstone', 'minecraft:smooth_sandstone'], base: 'minecraft:sandstone', rim: 'minecraft:smooth_sandstone', bars: 'minecraft:iron_bars',
+  floor: ['minecraft:cut_sandstone', 'minecraft:smooth_sandstone'], rail: 'minecraft:sandstone_wall', base: 'minecraft:sandstone', rim: 'minecraft:smooth_sandstone', bars: 'minecraft:iron_bars',
   wall: 'minecraft:mud_bricks', rampart: 'minecraft:polished_blackstone_bricks', plate: 'minecraft:light_weighted_pressure_plate', sand: 'minecraft:brown_carpet',
   eye: 'minecraft:chiseled_sandstone', lamp: 'minecraft:ochre_froglight', gate: 'minecraft:gray_carpet', rock: 'minecraft:terracotta', water: 'minecraft:light_blue_carpet', door: 'minecraft:orange_carpet'
 }
@@ -66,7 +67,7 @@ function frtBlockAt(run, x, y, z) {
   let size = frtSize(run), dx = x - run.x, dz = z - run.z
   if (dx < 0 || dz < 0 || dx >= size || dz >= size) {
     let step = run.steps.find(a => a[0] == x && a[1] == z)
-    return step && y >= step[2] && y <= step[3] ? (y == step[3] ? FRT_BLOCKS.rim : FRT_BLOCKS.base) : null
+    return step && y >= step[2] && y <= step[3] ? (y == step[3] ? (step[4] ? FRT_BLOCKS.rail : FRT_BLOCKS.rim) : FRT_BLOCKS.base) : null
   }
   let up = y - run.y
   if (up < 0) {
@@ -166,10 +167,27 @@ function frtHollow(s, dim, x, y, z) {
   }
   return false
 }
+// low walls along the two sides of the stairs, wherever a fall would hurt: written with the steps, so they leave with them
+function frtRails(s, run, plain) {
+  let taken = {}, rails = []
+  run.steps.forEach(a => { taken[a[0] + ',' + a[1]] = true })
+  run.steps.forEach(a => {
+    ;[a[0] - 1, a[0] + 1].forEach(x => {
+      let key = x + ',' + a[1]
+      if (taken[key]) return
+      let y = opsHigh(s, run, x, a[1])
+      if (a[3] + 1 - y < FRT_FALL || !plain(x, a[1], y) || frtHollow(s, run.dim, x, y, a[1])) return
+      taken[key] = true
+      rails.push([x, a[1], y, a[3] + 1, 1])
+    })
+  })
+  run.steps = run.steps.concat(rails)
+}
 // from each way in, on foot and one block at a time, there and back: away from the fort, not into a hole or against a wall of rock
 function frtPaths(s, run) {
   let size = frtSize(run), last = FRT_STEPS - 1, feet = {}
-    run.steps.forEach(a => { feet[a[0] + ',' + a[1]] = a[3] + 1 })
+  // a rail is not a way
+  run.steps.forEach(a => { feet[a[0] + ',' + a[1]] = a[4] ? 9999 : a[3] + 1 })
   const tall = (x, z) => {
     let key = x + ',' + z
     if (feet[key] === undefined) {
@@ -232,7 +250,9 @@ function frtMeasure(s, st, dim, plan, x0, z0, towns, sand) {
     }
     return false
   })
-  return ok && frtPaths(s, run) ? run : null
+  if (!ok) return null
+  frtRails(s, run, plain)
+  return frtPaths(s, run) ? run : null
 }
 // a ground, or the reason why there is none
 function frtSite(s, st, p, plan) {
