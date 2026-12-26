@@ -857,8 +857,9 @@ ServerEvents.tick(e => {
 
 // ---------- hands on the ground ----------
 // the fort, standing or on its way out, which holds this place: its whole box, from our lowest block to the reach of an arm above
-function frtOwn(s, dim, x, y, z, wide) {
-  let st = frtLoad(s)
+function frtOwn(s, dim, x, y, z, wide) { return frtOwnIn(frtLoad(s), dim, x, y, z, wide) }
+// the same against a state already read (dune_pistons.js asks block after block)
+function frtOwnIn(st, dim, x, y, z, wide) {
   return st.runs.concat(st.trash).find(run => {
     if (run.dim != dim) return false
     let size = frtSize(run), dx = x - run.x, dz = z - run.z, more = wide || 0
