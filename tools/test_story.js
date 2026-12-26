@@ -202,6 +202,14 @@ const X = boot(newWorld(false)).X
 const ways = []
 Object.keys(X.OPS).forEach(id => Object.keys(X.OPS[id].ways).forEach(way => ways.push([id, way])))
 const missing = {}, asked = {}
+// the road of an escort or a load is never a few steps long, wherever the dice fall
+ways.forEach(([id, way]) => X.OPS[id].ways[way].filter(step => step.from && X.OPS_PLACES[step.from] && X.OPS_PLACES[step.place]).forEach(step => {
+  if (X.OPS_PLACES[step.place].from == step.from || X.OPS_PLACES[step.from].from == step.place) return
+  for (let i = 0; i < 40; i++) {
+    const at = begin(id, way, false)[0].run().places, a = at[step.from], b = at[step.place]
+    assert(a.dim != b.dim || Math.hypot(a.x - b.x, a.z - b.z) >= 90, id + '/' + way + '/' + step.id + ': ' + step.from + ' and ' + step.place + ' side by side')
+  }
+}))
 ways.forEach(([id, way]) => [false, true].forEach(find => {
   const name = id + '/' + way
   // won by playing it

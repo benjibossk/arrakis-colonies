@@ -86,14 +86,29 @@ function opsPlaces(s, p, run) {
     places.station_b = b || opsAround(s, OPS_ARRAKIS, a.x, a.z, 600, 800, false)
   }
   // the places that are data (OPS_PLACES), each measured from another one
+  const road = 120 // the shortest road of an escort or a load, in blocks
   const set = name => {
     if (places[name] || !OPS_PLACES[name]) return
     let def = OPS_PLACES[name], port = DV_PLANETS[def.planet]
     if (def.from) set(def.from)
     let from = places[def.from] || (def.planet == 'arrakis' ? post : port)
     if (def.find) places[name] = opsFind(s, def.find, from.x, from.z, port.dim)
-    if (!places[name]) places[name] = opsAround(s, port.dim, from.x, from.z, def.near || 200, def.far || 300, def.rock)
+    if (places[name]) return
+    // an escort or a load may not start where it ends: the other end of the road, when this place is not measured from it, stays away
+    let ends = []
+    opsSteps(run).forEach(step => {
+      let other = !step.from ? '' : step.place == name ? step.from : step.from == name ? step.place : ''
+      if (other && other != def.from && places[other] && places[other].dim == port.dim) ends.push(places[other])
+    })
+    let best = -1
+    for (let i = 0; i < 12 && best < road; i++) {
+      let at = opsAround(s, port.dim, from.x, from.z, def.near || 200, def.far || 300, def.rock)
+      let gap = ends.reduce((least, end) => Math.min(least, Math.hypot(at.x - end.x, at.z - end.z)), road)
+      if (gap > best) { best = gap; places[name] = at }
+    }
   }
+  // the buildings of the world first: they cannot be moved
+  wants.filter(name => OPS_PLACES[name] && OPS_PLACES[name].find).forEach(set)
   wants.forEach(set)
   return places
 }
