@@ -62,7 +62,7 @@ final class Drapeau {
         float phase = ((Util.getMillis() / 50f + graine * 13) % 100) / 100;
         toile.xRot = (-.0125f + .01f * Mth.cos(Mth.TWO_PI * phase)) * Mth.PI;
         toile.y = -32;
-        var tex = TOILES.computeIfAbsent(maison, m -> DunePillards.id("textures/drapeau/toile_" + m + ".png"));
+        var tex = TOILES.computeIfAbsent(maison, m -> m.equals("synoche")                 ? ResourceLocation.fromNamespaceAndPath("dune", "textures/entity/banner/maison_synoche_toile.png")                 : DunePillards.id("textures/drapeau/toile_" + m + ".png"));
         toile.render(pose, buf.getBuffer(RenderType.entitySolid(tex)), light, overlay);
         pose.popPose();
     }
