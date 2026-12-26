@@ -14,13 +14,19 @@ function m10Call(s, run, st, troop, side, tags, x, z, key) {
 }
 // Those of a step that is no longer played (those of a finished mission go with opsSweep)
 function m10Sweep(s, data) {
-  opsMem.m10now = null
   const run = opsLive(data) ? data.run : null
+  // this runs every five seconds: what the step in play remembers stays
+  if (!run || !m10Is(opsNow(run))) opsMem.m10now = null
   opsDims(data).forEach(dim => {
     opsSoldiers(s, dim, M10_TAG).forEach(en => {
       if (!run || !m10Is(opsNow(run)) || en.getTags().contains('dop_m10s' + run.step) != true) en.discard()
     })
   })
+}
+// Never more than the plan: those who were called again while the others stood on ground that was not loaded
+function m10Keep(men, n) {
+  men.slice(Math.max(0, n)).forEach(en => en.discard())
+  return men.slice(0, Math.max(0, n))
 }
 // True once somebody has been missed for five seconds
 function m10Missing(gone) {
@@ -138,12 +144,13 @@ function m10Commanding(s, run, st, step, at, players, dt) {
   if (!opsMem.ready.m10) {
     // after a restart everybody is called again, and nobody goes anywhere without an order
     opsMem.ready.m10 = true
+    opsSweep(s, opsLoad(s)) // those of before the restart first, or there are two of each for five seconds
     st.squads.forEach(q => { q.job = 'rest'; q.hits = 0 })
     m10Muster(s, run, st, step, at)
     m10Report(s, st, players)
     return true
   }
-  const squads = [0, 1].map(i => m10Mine(s, run, st, 'dop_sq' + i)), line = m10Mine(s, run, st, 'dop_line')
+  const squads = [0, 1].map(i => m10Keep(m10Mine(s, run, st, 'dop_sq' + i), st.squads[i].men)), line = m10Keep(m10Mine(s, run, st, 'dop_line'), st.left)
   if (m10Missing(line.length < st.left || squads.some((men, i) => men.length < st.squads[i].men))) m10Muster(s, run, st, step, at)
   const there = squads.map((men, i) => {
     const post = m10Post(st, at, i)
@@ -209,8 +216,8 @@ function m10Ring(s, st) {
   }
 }
 function m10Breaking(s, run, st, step, at, players, dt) {
-  const here = m10Spot(st), men = m10Mine(s, run, st, 'dop_dome')
-  if (!opsMem.ready.m10) { opsMem.ready.m10 = true; opsMem.m10was = {}; m10Guard(s, run, st, step); return true }
+  const here = m10Spot(st), men = m10Keep(m10Mine(s, run, st, 'dop_dome'), st.left)
+  if (!opsMem.ready.m10) { opsMem.ready.m10 = true; opsMem.m10was = {}; opsSweep(s, opsLoad(s)); m10Guard(s, run, st, step); return true }
   if (m10Missing(men.length < st.left)) m10Guard(s, run, st, step)
   if (!st.up) {
     if (opsMem.clock % 5 == 0) men.forEach(en => { if (!en.getTarget() && Math.hypot(en.x - here.x, en.z - here.z) > 12) en.frontOrder('attack', here.x, opsHigh(s, here, here.x, here.z), here.z, '') })
@@ -396,7 +403,7 @@ EntityEvents.beforeHurt(e => {
     stop = m10Shields(st, { x: Number(foe.x), z: Number(foe.z) }, { x: Number(v.x), z: Number(v.z) })
     why = 'm10.dome.stopped'
   } else {
-    const pinned = m10Pinned(st, opsMem.m10there || [false, false]), hit = ours(v) && v.getTags().contains('dop_line') == true, shot = ours(foe) && foe.getTags().contains('dop_line') == true
+    let pinned = m10Pinned(st, opsMem.m10there || [false, false]), hit = ours(v) && v.getTags().contains('dop_line') == true, shot = ours(foe) && foe.getTags().contains('dop_line') == true
     // a squad that covers keeps the heads down, it does not aim
     if (hit && !player) stop = [0, 1].some(i => st.squads[i].job != 'flank' && foe.getTags().contains('dop_sq' + i) == true)
     // one blow in three against a line behind its cover, and one in three from a line that is pinned

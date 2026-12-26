@@ -86,10 +86,10 @@ function boot(w) {
     ItemEvents: { entityInteracted: hook('talk') }, ServerEvents: { tick: hook('tick'), commandRegistry() {} } }
   vm.createContext(box)
   vm.runInContext(planets + '\n' + ['dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js', 'dune_ops_acts.js', 'dune_ops_acts4.js', 'dune_ops_acts5.js', 'dune_ops_acts6.js', 'dune_ops_acts7.js']).map(src).join('\n') +
-    '\nthis.X = { M10_LINES, M10_MEN, M10_BREATH, M10_EXPOSED, M10_DOME, M10_QUICK, M10_WORK, M10_LULL, M10_WARN, M10_GUST, M10_WRONG, M10_STAKES, M10_SPOTS, M10_CELL, m10State, m10Point, m10LineAt, m10Post, m10Press, m10Order, m10Pressing, m10Pinned, m10Fell, m10Dome, m10Need, m10Inside, m10Shields, m10Refused, m10Doming, m10Gale, m10Blowing, m10Caught, m10Working, m10Shelter, m10Misses, m10Ready, m10Upwind, m10Cells, m10Map, m10Side, m10Survey, m10Stake, m10Fits, m10SendCmd, m10StakeCmd, M9_WINDS, M9_LEGS, M9_TRIES, M9_ROAD, M9_GONE, M9_QUICK, M9_COVER, M9_NEAR, M9_CALL, M9_HIDE, M9_MARK, m9Course, m9North, m9Reads, m9Mark, m9MarkCmd, m9Chase, m9Links, m9Post, m9Running, m9Rope, m9Ambush, m9Along, m9Road, m9Marching, m9Signal, m9Column, m9Group, m9Trio, m9Men, m9Outs, m9Rings, m9Standing, m9Covered, m9Fell, m9Alive, OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work, m7TermsCmd, m7Terms, m7Offer, m7Set, m7Slip, m7Wanted, m7Bury, m7Rod, M7_OFFERS, M7_CLAUSES, opsSteps, m7Refuses, m7Share, m7Hand, m7Relay, m7Light, m7Dark, m7Tail, m7Watch, m7Power, m7Turning, m7Done, m8SendCmd, m8SpoilCmd, m8ThumpCmd, m8Side, m8Faces, m8Knows, m8Coming, m8Loud, m8Need, m8Stare, m8Sentries, m8Walking, m8Reach, m8Drum, m8Cross, m8Posts, m8Spy, m8Bout, m8Accept, m8Fencing, m8Strike, m8Thump, m8OnWay, m8Stand, m8Fighting, m8Waiting, m8Waves, M8_SPOILS, M8_KNOWN }', box)
-  const g = { w, s, X: box.X, on }
+    '\nthis.X = { opsGuards, M10_LINES, M10_MEN, M10_BREATH, M10_EXPOSED, M10_DOME, M10_QUICK, M10_WORK, M10_LULL, M10_WARN, M10_GUST, M10_WRONG, M10_STAKES, M10_SPOTS, M10_CELL, m10State, m10Point, m10LineAt, m10Post, m10Press, m10Order, m10Pressing, m10Pinned, m10Fell, m10Dome, m10Need, m10Inside, m10Shields, m10Refused, m10Doming, m10Gale, m10Blowing, m10Caught, m10Working, m10Shelter, m10Misses, m10Ready, m10Upwind, m10Cells, m10Map, m10Side, m10Survey, m10Stake, m10Fits, m10SendCmd, m10StakeCmd, M9_WINDS, M9_LEGS, M9_TRIES, M9_ROAD, M9_GONE, M9_QUICK, M9_COVER, M9_NEAR, M9_CALL, M9_HIDE, M9_MARK, m9Course, m9North, m9Reads, m9Mark, m9MarkCmd, m9Chase, m9Links, m9Post, m9Running, m9Rope, m9Ambush, m9Along, m9Road, m9Marching, m9Signal, m9Column, m9Group, m9Trio, m9Men, m9Outs, m9Rings, m9Standing, m9Covered, m9Fell, m9Alive, OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work, m7TermsCmd, m7Terms, m7Offer, m7Set, m7Slip, m7Wanted, m7Bury, m7Rod, M7_OFFERS, M7_CLAUSES, opsSteps, m7Refuses, m7Share, m7Hand, m7Relay, m7Light, m7Dark, m7Tail, m7Watch, m7Power, m7Turning, m7Done, m8SendCmd, m8SpoilCmd, m8ThumpCmd, m8Side, m8Faces, m8Knows, m8Coming, m8Loud, m8Need, m8Stare, m8Sentries, m8Walking, m8Reach, m8Drum, m8Cross, m8Posts, m8Spy, m8Bout, m8Accept, m8Fencing, m8Strike, m8Thump, m8OnWay, m8Stand, m8Fighting, m8Waiting, m8Waves, M8_SPOILS, M8_KNOWN }', box)
+  const g = { w, s, X: box.X, on, last: w.mobs.map(m => m.uuid) }
   g.flush = () => { while (late.length) late.shift()() }
-  g.second = n => { for (let i = 0; i < (n || 1); i++) { w.now += 1000; on.tick.forEach(h => h.fn({ server: s })); g.flush() } }
+  g.second = n => { for (let i = 0; i < (n || 1); i++) { w.now += 1000; on.tick.forEach(h => h.fn({ server: s })); g.flush(); headcount(g) } }
   g.run = () => g.X.opsLoad(s).run
   g.kill = (m, by) => { m.alive = false; w.mobs.splice(w.mobs.indexOf(m), 1); m.server = s; m.getTags = () => ({ contains: t => m.tags.indexOf(t) >= 0 }); on.death.filter(h => !h.type).forEach(h => h.fn({ entity: m, source: { player: by === undefined ? w.players[0] : by } })) }
   g.fall = p => { p.getTags = () => ({ contains: () => false }); p.server = s; on.death.forEach(h => h.fn({ entity: p })) }
@@ -133,6 +133,25 @@ function watch(g, p, i) {
   const up = spot[1] + 1.2 - (p.y + 1.6), far = Math.hypot(32, up)
   p.look = [-Math.cos(a) * 32 / far, -Math.sin(a) * 32 / far, up / far]
 }
+// the acts of lot 7, every second: never more people than the plan, and nobody called again and again
+function headcount(g) {
+  const run = g.run(), st = run && run.state == 'run' && run.m10, ids = g.w.mobs.filter(m => m.tags.indexOf('dop') >= 0).map(m => m.uuid), before = g.last
+  g.last = ids
+  if (!st || st.step != run.step) { g.count = null; return }
+  const { X, w } = g, step = X.opsNow(run), key = run.id + '/' + run.way + '/' + run.step, has = tag => w.mobs.filter(m => m.tags.indexOf(tag) >= 0).length
+  const guards = X.opsGuards(step, run.n, run.diff), extra = step.kind == 'dome' ? Math.ceil(guards / 2) : 0, patrol = step.ambush ? X.opsGuards({ guards: step.ambush }, run.n, run.diff) : 0
+  if (step.kind == 'press') {
+    assert(has('dop_line') <= st.left, `${key}: ${has('dop_line')} on a line of ${st.left}`)
+    st.squads.forEach((q, i) => assert(has('dop_sq' + i) <= q.men, `${key}: ${has('dop_sq' + i)} in a squad of ${q.men}`))
+  }
+  if (step.kind == 'dome') assert(has('dop_dome') <= st.left, `${key}: ${has('dop_dome')} under a shield for ${st.left}`)
+  if (!g.count || g.count.key != key) g.count = { key: key, old: before, seen: {} }
+  ids.filter(id => g.count.old.indexOf(id) < 0).forEach(id => { g.count.seen[id] = true })
+  const seen = Object.keys(g.count.seen).length, plan = step.kind == 'press' ? guards * X.M10_LINES + 2 * (X.M10_MEN + X.M10_LINES - 1) : step.kind == 'dome' ? guards + extra : patrol
+  heads[step.kind] = Math.max(heads[step.kind] || 0, seen)
+  assert(seen <= plan, `${key}: ${seen} people called for a plan of ${plan}`)
+}
+const heads = {}
 // the right answer to the guard of this second
 function fence(g, p) {
   const st = g.run().m8, en = champion(g.w), far = st.phase == 'guard' && st.guard == 'low' ? 6 : 2
@@ -1532,6 +1551,14 @@ courses.forEach((c, i) => assert(courses.indexOf(c) == i || i < 6, ways[i].join(
   assert.strictEqual(g.run().m10.phase, 'warn')
   g = again(g, p)
   assert(g.run().m10.phase == 'lull' && g.run().m10.miss == 0, 'nobody is caught by a gust announced before the restart')
+  // one wrong stake: one patrol comes, and only one
+  ;[g, p] = first('survey')
+  g.second(2)
+  g.X.m10StakeCmd(g.s, p)
+  g.second(40)
+  const patrol = tagged(g, 'dop_ambush').length
+  assert(patrol > 0 && patrol == g.X.opsGuards({ guards: g.X.opsNow(g.run()).ambush }, g.run().n, g.run().diff), 'one patrol: ' + patrol)
 }
+assert(['press', 'dome', 'gale', 'survey'].every(kind => heads[kind] > 0), 'nobody was counted in an act of lot 7: ' + JSON.stringify(heads))
 assert(farMen > 0, 'no suspect was ever on land that is out')
 console.log(`stories: ${ways.length} ways of ${Object.keys(X.OPS).length} operations played, cut and lost; kinds ${Object.keys(used).join(', ')}`)
