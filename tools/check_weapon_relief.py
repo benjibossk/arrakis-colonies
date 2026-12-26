@@ -62,25 +62,28 @@ def check_weapon(name):
     png = texture.read_bytes()
     if png[:8] != b'\x89PNG\r\n\x1a\n' or list(struct.unpack('>II', png[16:24])) != size:
         errors.append('%s: texture PNG size does not match %s' % (name, size))
-    if bool(data.get('fusil')) != name.startswith('fusil_'):
-        errors.append('%s: fusil flag does not match the item name' % name)
-    for key in ('longueur', 'bas'):
-        if not isinstance(data.get(key), (int, float)):
-            errors.append('%s: relief %s is not a number' % (name, key))
     parts = data.get('parts')
     if not parts:
         errors.append('%s: relief geometry has no parts' % name)
         return errors
     for index, part in enumerate(parts):
-        uv = part.get('uv', [])
-        if len(uv) != 4 or not (0 <= uv[0] < uv[2] <= size[0]
-                                and 0 <= uv[1] < uv[3] <= size[1]):
-            errors.append('%s: part %d uv %s is outside the texture'
-                          % (name, index, uv))
-        for key in ('de', 'a'):
-            if len(part.get(key, [])) != 3:
-                errors.append('%s: part %d %s is not a 3D point'
-                              % (name, index, key))
+        boxes = part.get('boxes')
+        if not boxes:
+            errors.append('%s: part %d has no boxes' % (name, index))
+            continue
+        for box_index, box in enumerate(boxes):
+            uv = box.get('uv', [])
+            if len(uv) != 2 or not (0 <= uv[0] < size[0]
+                                    and 0 <= uv[1] < size[1]):
+                errors.append('%s: part %d box %d uv %s is outside the texture'
+                              % (name, index, box_index, uv))
+            for key in ('from', 'size', 'grow'):
+                if len(box.get(key, [])) != 3:
+                    errors.append('%s: part %d box %d %s is not a 3D value'
+                                  % (name, index, box_index, key))
+            if len(box.get('size', [])) == 3 and any(v <= 0 for v in box['size']):
+                errors.append('%s: part %d box %d size is not positive'
+                              % (name, index, box_index))
     return errors
 
 
