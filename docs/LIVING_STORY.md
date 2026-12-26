@@ -508,7 +508,7 @@ After any era the group may also choose **a new cycle**: back to era 1 with othe
 
 ### 6.5 Era 3 as built (batch 7, first part)
 
-One data file, `dune_story_c5.js`, and small hooks in `dune_eras_engine.js`, `dune_eras.js`, `dune_green.js` and `dune_survival.js`. Tried in the game by one test client, with operator commands to move from step to step; `test_era3.js` and `test_story.js` play every mission on a false world.
+One data file, `dune_story_c5.js`, and small hooks in `dune_eras_engine.js`, `dune_eras.js`, `dune_green.js` and `dune_survival.js`. Tried in the game by one test client; no person has played it from start to end yet; `test_era3.js` and `test_story.js` play every mission on a false world.
 
 | Chapter | Missions, two ways each | When |
 | --- | --- | --- |
@@ -536,7 +536,7 @@ The 10 to 12 h of the table in 6.2 are **not** reached. That figure was a guess 
 
 ### 6.6 Era 4 as built (batch 7, second part)
 
-Data in `dune_story_c6.js`; the quota in `dune_quota_engine.js` (rules) and `dune_quota.js` (game, `/dune_quota`); small hooks in the eras, operations, tribute, trade, CHOAM and green scripts. Tried in the game by one test client, with operator commands to move from step to step; `test_era4.js` and `test_story.js` play it on a false world.
+Data in `dune_story_c6.js`; the quota in `dune_quota_engine.js` (rules) and `dune_quota.js` (game, `/dune_quota`); small hooks in the eras, operations, tribute, trade, CHOAM and green scripts. Tried in the game by one test client; no person has played it from start to end yet; `test_era4.js` and `test_story.js` play it on a false world.
 
 | Chapter | Missions, two ways each | When |
 | --- | --- | --- |
@@ -568,7 +568,7 @@ The 10 h of 6.2 are **not** reached. The depth is in the consequences: 88 differ
 
 ### 6.7 Era 5 as built (batch 7, third part)
 
-Missions in `dune_story_c7.js`; the Exodus in `dune_exodus_engine.js` (rules) and `dune_exodus.js` (game, `/dune_exodus`); small hooks in the eras and operations scripts. Tried in the game by one test client, with operator commands to move from step to step; `test_era5.js` and `test_story.js` play it on a false world.
+Missions in `dune_story_c7.js`; the Exodus in `dune_exodus_engine.js` (rules) and `dune_exodus.js` (game, `/dune_exodus`); small hooks in the eras and operations scripts. Tried in the game by one test client; no person has played it from start to end yet; `test_era5.js` and `test_story.js` play it on a false world.
 
 | Chapter | Missions, two ways each | When |
 | --- | --- | --- |
