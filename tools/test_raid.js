@@ -366,7 +366,7 @@ function troops(W) {
     const tags = new Set(m[5].split(',').map(x => x.replace(/"/g, ''))), id = 'e' + W.cmds.length
     const en = { type: m[1], x: Number(m[2]), y: Number(m[3]), z: Number(m[4]), order: 'hold', yaw: 0, server: W.s,
       getTags: () => ({ contains: x => tags.has(x), forEach: fn => tags.forEach(x => fn(x)) }), removeTag: x => tags.delete(x), addTag: x => tags.add(x), isAlive: () => W.ents.includes(en),
-      getStringUUID: () => id, goalSelector: { removeAllGoals() {} }, hasLineOfSight: () => false, getYHeadRot: () => en.yaw, setYRot(y) { en.yaw = y }, setYHeadRot() {}, setYBodyRot() {},
+      uuid: id, goalSelector: { removeAllGoals() {} }, hasLineOfSight: () => false, getYHeadRot: () => en.yaw, setYaw(y) { en.yaw = y }, setYHeadRot() {}, setBodyYaw() {},
       frontOrder(o, x, y, z) { en.order = o }, frontOrderName: () => en.order, setTarget() {}, getTarget: () => null, setGlowing(b) { en.glow = b }, setInvulnerable(b) { en.safe = b },
       discard() { W.ents = W.ents.filter(x => x != en) }, kill() { W.fire('death', { entity: en, source: { actual: W.players[0] }, server: W.s }, 0); en.discard() }, teleportTo(x, y, z) { Object.assign(en, { x, y, z }) },
       getUUID: () => id }

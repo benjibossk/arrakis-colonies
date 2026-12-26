@@ -139,25 +139,25 @@ function drdFresh(s) {
   })
 }
 function drdPace(s, en, calm) {
-  const who = `${en.getStringUUID()} minecraft:generic.movement_speed modifier`
+  const who = `${String(en.uuid)} minecraft:generic.movement_speed modifier`
   drdCmd(s, `attribute ${who} remove dune:drd_calm`)
   if (calm) drdCmd(s, `attribute ${who} add dune:drd_calm -0.4 add_multiplied_base`)
 }
 function drdFace(en, yaw) {
-  en.setYRot(yaw)
+  en.setYaw(yaw)
   en.setYHeadRot(yaw)
-  en.setYBodyRot(yaw)
+  en.setBodyYaw(yaw)
 }
 const drdToward = (en, at) => Math.atan2(-(at.x - en.x), at.z - en.z) * 180 / Math.PI
 // Orders are only given when they change: each one starts the walk again
 function drdGo(en, at, key) {
-  const mem = drdMem.round[en.getStringUUID()] || (drdMem.round[en.getStringUUID()] = { i: 0, wait: 0, key: '' })
+  const mem = drdMem.round[String(en.uuid)] || (drdMem.round[String(en.uuid)] = { i: 0, wait: 0, key: '' })
   if (mem.key == key) return
   mem.key = key
   en.frontOrder('hold', at.x, at.y, at.z, '')
 }
 function drdRound(s, site, en, fiche) {
-  const mem = drdMem.round[en.getStringUUID()] || (drdMem.round[en.getStringUUID()] = { i: 0, wait: 0, key: '' })
+  const mem = drdMem.round[String(en.uuid)] || (drdMem.round[String(en.uuid)] = { i: 0, wait: 0, key: '' })
   const at = drdPost(s, site, fiche, mem.i)
   drdGo(en, at, 'round' + mem.i)
   if (Math.hypot(en.x - at.x - 0.5, en.z - at.z - 0.5) > 3) return
@@ -198,9 +198,9 @@ function drdLook(s, data) {
   // in a search, the two nearest go and look
   let searchers = {}
   if (run.alert == 'search' && run.last) men.slice().sort((a, b) => Math.hypot(a.x - run.last.x, a.z - run.last.z) - Math.hypot(b.x - run.last.x, b.z - run.last.z))
-    .slice(0, 2).forEach(en => { searchers[en.getStringUUID()] = true })
+    .slice(0, 2).forEach(en => { searchers[String(en.uuid)] = true })
   men.forEach(en => {
-    const id = en.getStringUUID(), g = drdMem.eyes[id] || (drdMem.eyes[id] = drdEye())
+    const id = String(en.uuid), g = drdMem.eyes[id] || (drdMem.eyes[id] = drdEye())
     const eye = { x: en.x, y: en.y, z: en.z, yaw: Number(en.getYHeadRot()) }
     let best = 0, prey = null, spot = null
     const fiche = fiches[drdIdOf(en)]
@@ -524,7 +524,7 @@ BlockEvents.broken(e => {
   if (drdKept(data, b)) { e.cancel(); return }   // dune_raid_aims.js
   if (drdDist(e.player, site) > 20 + drdPlaceOf(site).size[0] / 2) return
   drdSoldiers(s, drdTag(data)).filter(en => Math.hypot(en.x - b.x, en.y - b.y, en.z - b.z) <= 12 && drdIdOf(en) != 'escort').forEach(en => {
-    const g = drdMem.eyes[en.getStringUUID()] || (drdMem.eyes[en.getStringUUID()] = drdEye())
+    const g = drdMem.eyes[String(en.uuid)] || (drdMem.eyes[String(en.uuid)] = drdEye())
     g.who = String(e.player.username)
     drdWatch(g, DRD_SIGHT.doubt + 5, { x: b.x, y: b.y, z: b.z })
   })
@@ -539,7 +539,7 @@ EntityEvents.beforeHurt(e => {
   if (!drdLive(data) || !en.getTags().contains(drdTag(data))) return
   if (drdIdOf(en) == 'escort') { e.cancel(); return }
   drdPart(data.run, p.username)
-  const g = drdMem.eyes[en.getStringUUID()] || (drdMem.eyes[en.getStringUUID()] = drdEye())
+  const g = drdMem.eyes[String(en.uuid)] || (drdMem.eyes[String(en.uuid)] = drdEye())
   const at = { x: Math.floor(p.x), y: Math.floor(p.y), z: Math.floor(p.z) }
   const direct = e.source.immediate && e.source.immediate.isPlayer()
   if (direct && drdSilent(data.run, g, { x: en.x, z: en.z, yaw: Number(en.getYHeadRot()) }, { x: p.x, z: p.z, crouch: p.isCrouching() })) {

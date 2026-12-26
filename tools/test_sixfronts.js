@@ -372,7 +372,7 @@ function world(aim, more) {
     if (!(m = /^summon (\S+) (\S+) (\S+) (\S+) (.*)$/.exec(c))) return
     const tags = list(/Tags:\[([^\]]*)\]/.exec(m[5])[1].split(',').map(t => t.slice(1, -1)))
     const e = { id: m[1], x: +m[2], y: +m[3], z: +m[4], yaw: 0, up: true, hp: 20, uuid: 'e' + w.ents.length, noAi: m[5].includes('NoAI:1b'), order: '', getTags: () => tags, isAlive: () => e.up, discard: () => { e.up = false },
-      getHealth: () => e.hp, getMaxHealth: () => 20, setHealth: v => { e.hp = v }, isNoAi: () => e.noAi, setNoAi: v => { e.noAi = v }, hasLineOfSight: () => true, setYHeadRot: noop, setYBodyRot: noop,
+      getHealth: () => e.hp, getMaxHealth: () => 20, setHealth: v => { e.hp = v }, isNoAi: () => e.noAi, setNoAi: v => { e.noAi = v }, hasLineOfSight: () => true, setYHeadRot: noop, setBodyYaw: noop,
       frontOrder: (o, x, y, z, who) => { e.order = o; e.who = who; if (o == 'hold') { e.x = x; e.z = z } }, frontOrderName: () => e.order, frontNoShot: noop, setPositionAndRotation: (x, y, z, yaw) => { e.x = x; e.y = y; e.z = z; e.yaw = yaw } }
     w.ents.push(e)
   }
