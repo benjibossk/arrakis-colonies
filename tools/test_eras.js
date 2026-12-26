@@ -221,7 +221,7 @@ test('data: hinges have two options, milestones have ways, only the first era ha
   })
 })
 
-const MEASURED = ['d1b', 'd2b', 'c5', 'c5fall', 'c5saved', 'd3', 'c6', 'c6falls', 'c6stands', 'd4', 'c7', 'c7lost', 'c7saved', 'c8', 'c8joined', 'c8war', 'd9', 'd10', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6'] // chapters whose step times come from distances, not from a plan
+const MEASURED = ['d1b', 'd2b', 'c5', 'c5fall', 'c5saved', 'd3', 'c6', 'c6falls', 'c6stands', 'd4', 'c7', 'c7lost', 'c7saved', 'c8', 'c8joined', 'c8war', 'd9', 'd10', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'n3', 'n4', 'n5', 'n6'] // chapters whose step times come from distances, not from a plan
 test('chapters: their operations exist, each fits one evening, C1 is about four hours in all', () => {
   const seen = {}
   CHAPTERS.forEach(c => {

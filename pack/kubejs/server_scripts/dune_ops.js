@@ -183,6 +183,12 @@ function opsSpot(s, at, spread, taken) {
 }
 
 // ---------- soldiers ----------
+// CustomName of somebody who has a name of his own and the dress of a job (troop@job); without a job, that of the troop
+function opsDressed(key, job) {
+  const name = Object.assign(TO(key), { color: 'yellow' })
+  if (job) name.insertion = 'dune:errants/' + job
+  return JSON.stringify(name)
+}
 // height of the soldiers who are not of the common size
 const OPS_SIZE = { facedancer: .92, tleilaxu: .84 }
 // to: where the order leads, its own place without it. troop "<entity>@<job>": the same soldier in the dress of a wanderer (tools/errants_dune.py)
@@ -794,7 +800,7 @@ EntityEvents.death('minecraft:player', e => {
   const p = e.entity, s = e.server, data = opsLoad(s)
   if (!opsLive(data)) return
   const run = data.run, step = opsNow(run)
-  if (['clear', 'escort', 'use', 'hold', 'carry', 'trail', 'judge', 'guard', 'drive'].indexOf(step.kind) < 0) return
+  if (['clear', 'escort', 'use', 'hold', 'carry', 'trail', 'judge', 'guard', 'drive', 'relay', 'tail', 'sound', 'lure', 'power'].indexOf(step.kind) < 0) return
   const bore = opsDrop(run, String(p.username)) // a load falls with its bearer
   const at = step.kind == 'escort' ? (run.places.hurt || run.places[opsOrigin(step)]) : typeof m3Aim == 'function' ? m3Aim(run, step) : run.places[step.place]
   if (!bore && opsFar(p, at) > 96) return

@@ -128,6 +128,7 @@ function m3Road(st, x, y, z) {
 // Is the step over? Called by opsDone for the kinds it does not know
 function m3Done(run, facts) {
   const step = opsNow(run), st = m3State(run)
+  if (typeof m7Is == 'function' && m7Is(step)) return m7Done(run) // dune_story_n0.js
   if (!st) return false
   if (step.kind == 'trail') return st.at >= step.signs
   if (step.kind == 'judge') return st.named

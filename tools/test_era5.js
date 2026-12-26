@@ -14,7 +14,7 @@ let count = 0
 const test = (name, fn) => { try { fn() } catch (err) { err.message = name + ': ' + err.message; throw err } count++ }
 const plain = x => JSON.parse(JSON.stringify(x))
 const T0 = 1e12, ERA = 5
-const MAIN = ['e5_keep', 'e5_ghola', 'e5_sheeana', 'e5_captive', 'e5_council'], FREE = ['e5_village', 'e5_drill', 'e5_soldiers', 'e5_priest', 'm5_manifesto', 'm5_waff', 'm5_schwangyu']
+const MAIN = ['e5_keep', 'e5_ghola', 'e5_sheeana', 'e5_captive', 'e5_council'], FREE = ['e5_village', 'e5_drill', 'e5_soldiers', 'e5_priest', 'm5_manifesto', 'm5_waff', 'm5_schwangyu', 'n5_hoard', 'n5_keen', 'n5_alive']
 const ENDS = { leave: 'e5_last', stand: 'e5_saved' }
 const mine = Object.keys(X.OPS).filter(id => X.OPS[id].era == ERA)
 const langs = path.join(root, '..', 'assets', 'dune', 'lang')
@@ -157,12 +157,14 @@ test('turns: every flag exists, has its text, and changes a real step', () => {
     X.OPS[id].turns[w].forEach(t => {
       const [op, way] = t.when.split('.')
       used[t.when] = true
-      if (FLAGS.indexOf(t.when) < 0) assert.ok(X.OPS[op].ways[way] && (FREE.indexOf(op) >= 0 || (MAIN.indexOf(op) >= 0 && (MAIN.indexOf(id) < 0 || MAIN.indexOf(op) < MAIN.indexOf(id)))), id + ' ' + t.when)
-      assert.ok(texts['dune.e5_flag.' + t.when.replace('.', '_')], t.when)
+      // share.<role>: a group served in this very mission (dune_story_n0.js), told on the spot
+      if (op == 'share') assert.ok(['smiths', 'bearers', 'scouts'].indexOf(way) >= 0 && X.OPS[id].ways[w].some(x => x.kind == 'share'), id + ' ' + t.when)
+      else if (FLAGS.indexOf(t.when) < 0) assert.ok(X.OPS[op].ways[way] && (FREE.indexOf(op) >= 0 || (MAIN.indexOf(op) >= 0 && (MAIN.indexOf(id) < 0 || MAIN.indexOf(op) < MAIN.indexOf(id)))), id + ' ' + t.when)
+      if (op != 'share') assert.ok(texts['dune.e5_flag.' + t.when.replace('.', '_')], t.when)
       assert.ok(base.indexOf(t.at || t.before) >= 0, id + ' ' + w + ' ' + (t.at || t.before))
       assert.ok(!(t.at && t.before))
       if (!t.step) return assert.ok(t.at)
-      assert.ok(base.indexOf(t.step.id) < 0 && !own[t.step.id], id + ' ' + t.step.id + ': a new step has its own name')
+      assert.ok((op == 'share' ? t.step.id == t.at : base.indexOf(t.step.id) < 0) && !own[t.step.id], id + ' ' + t.step.id + ': a new step has its own name')
       own[t.step.id] = true
       assert.ok(texts['dune.op.' + id + '.step.' + t.step.id], id + ' ' + t.step.id)
       if (['clear', 'hold', 'calm'].indexOf(t.step.kind) >= 0) assert.ok(t.step.troops.length && t.step.guards)
