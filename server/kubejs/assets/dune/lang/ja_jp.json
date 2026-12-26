@@ -6259,5 +6259,22 @@
   "dune.fly.reset": "試験を消去した。",
   "dune.fly.button.craft": "乗っている機体を見せる",
   "dune.fly.button.load": "乗っている荷を見せる",
-  "dune.fly.button.list": "飛行機械"
+  "dune.fly.button.list": "飛行機械",
+  "dune.lfc.say": "%s：%s",
+  "dune.errant.nursery": "苗の守り手",
+  "dune.lfc.nursery.1": "この芽は風がやむまでガラスの下で眠ります。",
+  "dune.lfc.nursery.2": "水盤を一つ置くたびに、一列が生き延びます。",
+  "dune.lfc.nursery.3": "ここの緑は摘まないでください。もう生えてきません。",
+  "dune.errant.signaller": "旗の信号手",
+  "dune.lfc.signaller.1": "赤い旗は走れ。白い旗は止まって息をつけ。",
+  "dune.lfc.signaller.2": "柵はまっすぐに。疲れた足はまっすぐな線をたどる。",
+  "dune.lfc.signaller.3": "銃は持たない。旗のほうが遠くから見える。",
+  "dune.errant.skywatcher": "空の見張り",
+  "dune.lfc.skywatcher.1": "砂ぼこりが星を隠しても、この針は北を指します。",
+  "dune.lfc.skywatcher.2": "ランプは離して置いて。遠くからは近い二つの光が一つに見えます。",
+  "dune.lfc.skywatcher.3": "毎晩、空の光を数えています。今夜は一つ動きました。",
+  "dune.errant.weigher": "荷の計量人",
+  "dune.lfc.weigher.1": "片方の皿にパン、もう片方に羊毛。どちらも必要だ。",
+  "dune.lfc.weigher.2": "届いた物を書く。誰が遅れたかは書かない。",
+  "dune.lfc.weigher.3": "正しい秤は番兵より多くの争いを収める。"
 }

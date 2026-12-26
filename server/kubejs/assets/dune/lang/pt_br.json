@@ -6259,5 +6259,22 @@
   "dune.fly.reset": "Provas apagadas.",
   "dune.fly.button.craft": "Apresentar a nave onde estou",
   "dune.fly.button.load": "Apresentar a carga onde estou",
-  "dune.fly.button.list": "Máquinas voadoras"
+  "dune.fly.button.list": "Máquinas voadoras",
+  "dune.lfc.say": "%s: %s",
+  "dune.errant.nursery": "Guardiã das mudas",
+  "dune.lfc.nursery.1": "Estes brotos dormem sob o vidro até o vento baixar.",
+  "dune.lfc.nursery.2": "Cada tanque que você coloca mantém uma fileira viva.",
+  "dune.lfc.nursery.3": "Não leve nada verde daqui. Não cresceria de novo.",
+  "dune.errant.signaller": "Sinaleiro de bandeiras",
+  "dune.lfc.signaller.1": "Bandeira vermelha: corra. Bandeira branca: pare e respire.",
+  "dune.lfc.signaller.2": "Deixe as cercas retas. Pernas cansadas seguem uma linha reta.",
+  "dune.lfc.signaller.3": "Não carrego fuzil. Minhas bandeiras são vistas de mais longe.",
+  "dune.errant.skywatcher": "Vigia do céu",
+  "dune.lfc.skywatcher.1": "Minha agulha guarda o norte quando a poeira esconde as estrelas.",
+  "dune.lfc.skywatcher.2": "Afaste as lâmpadas. De longe, duas luzes próximas parecem uma.",
+  "dune.lfc.skywatcher.3": "Conto as luzes do céu toda noite. Hoje uma delas se mexeu.",
+  "dune.errant.weigher": "Pesador de cargas",
+  "dune.lfc.weigher.1": "Pão em um prato, lã no outro. As pessoas precisam dos dois.",
+  "dune.lfc.weigher.2": "Anoto o que chega, não quem se atrasou.",
+  "dune.lfc.weigher.3": "Uma balança justa encerra mais brigas do que um guarda."
 }

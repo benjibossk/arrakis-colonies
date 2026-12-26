@@ -56,6 +56,7 @@ An outfit modelled in volume for an NPC is also the armour of the player, with n
 | `smugglers` | Smuggler guard | `ct_garde` |
 | `bene_gesserit` | Reverend Mother | `bg_noble` |
 | `fishspeaker`, `fishcommander`, `facedancer`, `tleilaxu`, `matre`, `matretrooper`, `rakispriest`, `tegveteran` | Troop of the late eras with the same name | `er_<name>`, `tools/errants_dune.py` |
+| `nursery`, `signaller`, `skywatcher`, `weigher` | Person of our own with the same name (seedling keeper, flag signaller, sky watcher, load weigher) | `er_<name>`, `tools/late_faces_dune.py` |
 | `dunemm:stillsuit` | none yet | `tools/tenue_distille.py` |
 
 - To change the look of a player set, change the NPC in `tools/habitants_dune.py` and regenerate: it calls `tools/tenues_joueur.py`, which writes `relief/tenue_<faction>.json` and its textures. Never edit these files by hand.

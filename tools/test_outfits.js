@@ -9,20 +9,20 @@ const PIECES = ['helmet', 'chestplate', 'leggings', 'boots'], LEATHER = [1, 3, 2
 const armour = vm.runInNewContext(src('startup_scripts', 'dune_armures.js').split('StartupEvents')[0] + ';DUNE_ARMURES')
 const code = src('server_scripts', 'dune_factions.js'), from = code.indexOf('const ERA_OUTFITS'), to = code.indexOf('// Offers of each faction')
 const { ERA_OUTFITS, eraOutfits } = vm.runInNewContext(code.slice(from, to) + ';({ ERA_OUTFITS, eraOutfits })')
-const story = ['c6', 'c7'].map(c => src('server_scripts', `dune_story_${c}.js`)).join('\n')
+const story = ['c6', 'c7', 'c8'].map(c => src('server_scripts', `dune_story_${c}.js`)).join('\n')
 const java = fs.readFileSync(path.join(root, 'mods-src/dune-pillards/src/main/java/fr/dune/pillards/TenueJoueur.java'), 'utf8')
 
 // text of one mission, with the lists of troops (E4_..., E5_...) replaced by their content
 const lists = {}
-;(story.match(/E[45]_[A-Z]+ = \[[^\]]*\]/g) || []).forEach(l => { lists[l.split(' = ')[0]] = l.split(' = ')[1] })
+;(story.match(/E[456]_[A-Z]+ = \[[^\]]*\]/g) || []).forEach(l => { lists[l.split(' = ')[0]] = l.split(' = ')[1] })
 function mission(id) {
   const at = story.indexOf(`\n  ${id}: {\n    era`)
   assert(at >= 0, 'no mission ' + id)
-  return story.slice(at, story.indexOf('\n  }', at)).replace(/E[45]_[A-Z]+/g, n => lists[n] || n)
+  return story.slice(at, story.indexOf('\n  }', at)).replace(/E[456]_[A-Z]+/g, n => lists[n] || n)
 }
 
 const jobs = Object.keys(ERA_OUTFITS), langs = fs.readdirSync(path.join(kube, 'assets/dune_peuples/lang'))
-assert.strictEqual(jobs.length, 8)
+assert.strictEqual(jobs.length, 12)
 assert.strictEqual(langs.length, 11)
 jobs.forEach(job => {
   const a = armour[job], o = ERA_OUTFITS[job]

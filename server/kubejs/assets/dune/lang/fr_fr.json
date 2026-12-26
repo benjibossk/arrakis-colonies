@@ -6259,5 +6259,22 @@
   "dune.fly.reset": "Épreuves effacées.",
   "dune.fly.button.craft": "Présenter l'appareil où je suis",
   "dune.fly.button.load": "Présenter la charge où je suis",
-  "dune.fly.button.list": "Machines volantes"
+  "dune.fly.button.list": "Machines volantes",
+  "dune.lfc.say": "%s : %s",
+  "dune.errant.nursery": "Gardienne des semis",
+  "dune.lfc.nursery.1": "Ces pousses dorment sous verre tant que le vent souffle.",
+  "dune.lfc.nursery.2": "Chaque bassin posé garde une rangée en vie.",
+  "dune.lfc.nursery.3": "Ne cueillez rien de vert ici. Cela ne repousserait pas.",
+  "dune.errant.signaller": "Signaleur aux drapeaux",
+  "dune.lfc.signaller.1": "Drapeau rouge : courez. Drapeau blanc : arrêtez-vous et soufflez.",
+  "dune.lfc.signaller.2": "Posez les barrières bien droites. Des jambes fatiguées suivent une ligne droite.",
+  "dune.lfc.signaller.3": "Je ne porte pas de fusil. Mes drapeaux se voient de plus loin.",
+  "dune.errant.skywatcher": "Guetteuse du ciel",
+  "dune.lfc.skywatcher.1": "Mon aiguille garde le nord quand la poussière cache les étoiles.",
+  "dune.lfc.skywatcher.2": "Espacez les lampes. De loin, deux lumières proches n'en font qu'une.",
+  "dune.lfc.skywatcher.3": "Je compte les lumières du ciel chaque nuit. Ce soir, l'une d'elles a bougé.",
+  "dune.errant.weigher": "Peseur de charges",
+  "dune.lfc.weigher.1": "Du pain sur un plateau, de la laine sur l'autre. Il faut les deux.",
+  "dune.lfc.weigher.2": "J'écris ce qui arrive, pas qui était en retard.",
+  "dune.lfc.weigher.3": "Une balance juste calme plus de querelles qu'un garde."
 }

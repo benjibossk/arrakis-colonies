@@ -6259,5 +6259,22 @@
   "dune.fly.reset": "시험을 지웠소.",
   "dune.fly.button.craft": "서 있는 기체 제시",
   "dune.fly.button.load": "서 있는 짐 제시",
-  "dune.fly.button.list": "비행 기계"
+  "dune.fly.button.list": "비행 기계",
+  "dune.lfc.say": "%s: %s",
+  "dune.errant.nursery": "새싹 지기",
+  "dune.lfc.nursery.1": "이 새싹들은 바람이 잦아들 때까지 유리 아래에서 잠들어 있어요.",
+  "dune.lfc.nursery.2": "수반을 하나 놓을 때마다 한 줄이 살아남아요.",
+  "dune.lfc.nursery.3": "여기서 푸른 것은 가져가지 마세요. 다시 자라지 않아요.",
+  "dune.errant.signaller": "깃발 신호수",
+  "dune.lfc.signaller.1": "붉은 깃발은 달려라. 흰 깃발은 멈춰서 숨을 골라라.",
+  "dune.lfc.signaller.2": "울타리는 곧게 세워라. 지친 다리는 곧은 선을 따라간다.",
+  "dune.lfc.signaller.3": "나는 소총을 들지 않는다. 깃발이 더 멀리서 보인다.",
+  "dune.errant.skywatcher": "하늘 감시자",
+  "dune.lfc.skywatcher.1": "먼지가 별을 가려도 제 바늘은 북쪽을 가리켜요.",
+  "dune.lfc.skywatcher.2": "등불은 간격을 두세요. 멀리서는 가까운 두 불빛이 하나로 보여요.",
+  "dune.lfc.skywatcher.3": "매일 밤 하늘의 빛을 세요. 오늘 밤은 하나가 움직였어요.",
+  "dune.errant.weigher": "짐 계량사",
+  "dune.lfc.weigher.1": "한쪽 접시에는 빵, 다른 쪽에는 양털. 둘 다 필요하다.",
+  "dune.lfc.weigher.2": "나는 들어온 것을 적지, 누가 늦었는지는 적지 않는다.",
+  "dune.lfc.weigher.3": "공정한 저울은 경비병보다 더 많은 다툼을 끝낸다."
 }

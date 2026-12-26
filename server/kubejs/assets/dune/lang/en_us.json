@@ -6259,5 +6259,22 @@
   "dune.fly.reset": "Trials cleared.",
   "dune.fly.button.craft": "Present the craft I stand on",
   "dune.fly.button.load": "Present the load I stand on",
-  "dune.fly.button.list": "Flying machines"
+  "dune.fly.button.list": "Flying machines",
+  "dune.lfc.say": "%s: %s",
+  "dune.errant.nursery": "Seedling Keeper",
+  "dune.lfc.nursery.1": "These shoots sleep under glass until the wind drops.",
+  "dune.lfc.nursery.2": "Each basin you set keeps one row alive.",
+  "dune.lfc.nursery.3": "Take nothing green from here. It would not grow back.",
+  "dune.errant.signaller": "Flag Signaller",
+  "dune.lfc.signaller.1": "Red flag: run. White flag: stop and breathe.",
+  "dune.lfc.signaller.2": "Set the fences straight. Tired legs follow a straight line.",
+  "dune.lfc.signaller.3": "I carry no rifle. My flags are seen from farther away.",
+  "dune.errant.skywatcher": "Sky Watcher",
+  "dune.lfc.skywatcher.1": "My needle keeps the north when dust hides the stars.",
+  "dune.lfc.skywatcher.2": "Space the lamps out. From afar, two close lights look like one.",
+  "dune.lfc.skywatcher.3": "I count the lights in the sky every night. Tonight one of them moved.",
+  "dune.errant.weigher": "Load Weigher",
+  "dune.lfc.weigher.1": "Bread on one pan, wool on the other. People need both.",
+  "dune.lfc.weigher.2": "I write down what comes in, not who was late.",
+  "dune.lfc.weigher.3": "A fair scale ends more quarrels than a guard."
 }

@@ -346,7 +346,11 @@
    "matre": "er_matre",
    "matretrooper": "er_matretrooper",
    "rakispriest": "er_rakispriest",
-   "tegveteran": "er_tegveteran"
+   "tegveteran": "er_tegveteran",
+   "nursery": "er_nursery",
+   "signaller": "er_signaller",
+   "skywatcher": "er_skywatcher",
+   "weigher": "er_weigher"
   }
  }
 }

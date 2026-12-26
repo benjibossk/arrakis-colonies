@@ -6259,5 +6259,22 @@
   "dune.fly.reset": "Próby wyczyszczone.",
   "dune.fly.button.craft": "Zgłoś maszynę, na której stoję",
   "dune.fly.button.load": "Zgłoś ładunek, na którym stoję",
-  "dune.fly.button.list": "Maszyny latające"
+  "dune.fly.button.list": "Maszyny latające",
+  "dune.lfc.say": "%s: %s",
+  "dune.errant.nursery": "Opiekunka sadzonek",
+  "dune.lfc.nursery.1": "Te pędy śpią pod szkłem, dopóki wiatr nie ucichnie.",
+  "dune.lfc.nursery.2": "Każda misa utrzymuje przy życiu jeden rząd.",
+  "dune.lfc.nursery.3": "Nie zabieraj stąd nic zielonego. Już by nie odrosło.",
+  "dune.errant.signaller": "Sygnalista z flagami",
+  "dune.lfc.signaller.1": "Czerwona flaga: biegnij. Biała flaga: stój i odetchnij.",
+  "dune.lfc.signaller.2": "Ustaw płoty prosto. Zmęczone nogi idą po prostej.",
+  "dune.lfc.signaller.3": "Nie noszę karabinu. Moje flagi widać z większej odległości.",
+  "dune.errant.skywatcher": "Obserwatorka nieba",
+  "dune.lfc.skywatcher.1": "Moja igła wskazuje północ, gdy pył zasłania gwiazdy.",
+  "dune.lfc.skywatcher.2": "Rozstaw lampy szerzej. Z daleka dwa bliskie światła wyglądają jak jedno.",
+  "dune.lfc.skywatcher.3": "Co noc liczę światła na niebie. Dziś jedno się poruszyło.",
+  "dune.errant.weigher": "Ważący ładunki",
+  "dune.lfc.weigher.1": "Chleb na jednej szali, wełna na drugiej. Ludzie potrzebują obu.",
+  "dune.lfc.weigher.2": "Zapisuję, co przychodzi, a nie kto się spóźnił.",
+  "dune.lfc.weigher.3": "Uczciwa waga kończy więcej kłótni niż strażnik."
 }

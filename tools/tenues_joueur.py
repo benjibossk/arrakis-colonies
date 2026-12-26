@@ -20,7 +20,8 @@ REFS = dict(
     fremen=('fr_garde', 'fremen', 'knight'), fremen_war=('fw_garde', 'fremenwar', 'knight'), smugglers=('ct_garde', 'contrebande', 'knight'),
     bene_gesserit=('bg_noble', 'benegesserit', 'noble'), stillsuit=('ds_porteur', None, None))
 # troops of the late eras (errants_dune.py): dune:<job>_<piece>, costumes sold by the caravans once their mission is won
-ERRANTS = ('fishspeaker', 'fishcommander', 'facedancer', 'tleilaxu', 'matre', 'matretrooper', 'rakispriest', 'tegveteran')
+ERRANTS = ('fishspeaker', 'fishcommander', 'facedancer', 'tleilaxu', 'matre', 'matretrooper', 'rakispriest', 'tegveteran',
+           'nursery', 'signaller', 'skywatcher', 'weigher')   # our own people (late_faces_dune.py)
 REFS.update({j: ('er_'+j, 'errants', j) for j in ERRANTS})
 COLS = ('er_facedancer', 'er_matre')                       # bare heads: the hood thrown back or the high collar is the head piece
 SLOTS = ('helmet', 'chestplate', 'leggings', 'boots')

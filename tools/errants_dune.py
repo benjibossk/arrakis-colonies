@@ -181,6 +181,10 @@ METIERS = dict(
   matre=(matre, 'em', 1, ('at', 'f', 'nue'), None), matretrooper=(matretrooper, 'eh', 0, ('at', 'm', 'chapeau'), None),
   rakispriest=(rakispriest, 'er', 0, ('fr', 'm', 'voile'), None), tegveteran=(tegveteran, 'ev', 0, ('at', 'm', 'gris'), None))
 
+# the four speakers (late_faces_dune.py): same tools, one face each
+import late_faces_dune
+LFC_UN = {}
+for _n, _g in late_faces_dune.metiers(globals()).items(): METIERS[_n] = _g[:5]; LFC_UN[_n] = _g[5]
 def visage(h, v, femme, casque=False):
     """a face of the Houses (tetes_dune.py) with other features, under our own name: the faces of the Houses stay as they are.
     Men: clean-shaven. Women: thin brows, small mouth, light jaw, no scar; under a helmet, locks of hair at its edge."""
@@ -216,7 +220,7 @@ def jeux_tetes(reliefs):
             if mode == 'gris': return face+[gris[(v*3+v//4) % 4]]
             w = v-4 if sexe == 'f' and v in RARE else v                                  # the hair of these two also carries a scar
             return face+t[mai+('_ha' if mode == 'chapeau' else '_ra')][sexe][w][1:]     # under a hat, bare head
-        l = [tete(v) for v in range(nv)]; t['er_'+n] = dict(m=l, f=l); man['jeux']['er_'+n] = 'er_'+n
+        l = [tete(LFC_UN[n])]*nv if n in LFC_UN else [tete(v) for v in range(nv)]; t['er_'+n] = dict(m=l, f=l); man['jeux']['er_'+n] = 'er_'+n
     for d in reliefs: json.dump(man, open(d+'/relief/_tetes.json', 'w'), separators=(',', ':'))
     return man
 
@@ -226,7 +230,7 @@ def ecrire(reliefs, mc):
     for n, (f, h, fem, _, peintre) in METIERS.items():
         r = R('er_'+n); f(r); r.ecrit(reliefs)
         for t in 'abdw':
-            im = H.base(h, 'garde', 'a' if peintre else t, bool(fem))   # painted faces: one skin tone
+            im = H.base(h, 'garde', 'a' if peintre else 'abdw'[LFC_UN[n] % 4] if n in LFC_UN else t, bool(fem))   # painted faces: one skin tone
             if peintre: peintre(im)
             for d in mc:
                 q = f'{d}/textures/entity/citizen/errants'; os.makedirs(q, exist_ok=True); im.save(f'{q}/{n}male1_{t}.png')
