@@ -349,7 +349,7 @@ test('every place of the chapter exists for both ways, and every soldier is a kn
     OPS[id].ways[way].forEach(s => {
       assert.ok(places[s.place], id + ' ' + way + ' has no place ' + s.place)
       // a beast takes no order: it may only be hunted, or wait on the road of an escort
-      ;(s.troops || []).forEach(k => assert.ok(java.indexOf('"' + k.split('@')[0] + '"') >= 0 || k == 'laza_tiger' && ['clear', 'escort'].indexOf(s.kind) >= 0, 'no troop ' + k))
+      ;(s.troops || []).forEach(k => assert.ok(java.indexOf('"' + k.split('@')[0] + '"') >= 0 || ['laza_tiger', 'd_wolf'].indexOf(k) >= 0 && ['clear', 'escort'].indexOf(s.kind) >= 0, 'no troop ' + k))
     })
   }))
 })

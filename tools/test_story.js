@@ -381,7 +381,7 @@ Object.keys(X.OPS_PLACES).forEach(k => {
 const used = {}
 ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach(step => {
   const name = `${id}/${way}/${step.id}`
-  if (step.people) assert(java.indexOf('"' + step.people + '"') >= 0, name + ': ' + step.people)
+  if (step.people) assert(java.indexOf('"' + step.people.split('@')[0] + '"') >= 0, name + ': ' + step.people)
   ;(step.troops || []).forEach(t => assert(java.indexOf('"' + t.split('@')[0] + '"') >= 0 || beasts.indexOf('"' + t + '"') >= 0 && ['clear', 'escort'].indexOf(step.kind) >= 0, name + ': ' + t))
   if (step.kind == 'build') assert(BLOCK[step.block], name + ': ' + step.block)
   ;(step.items || []).map(i => i[0]).concat(step.item || []).forEach(i => {

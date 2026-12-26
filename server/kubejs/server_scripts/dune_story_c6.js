@@ -2,7 +2,8 @@
 // Only data. The fourth operation settles his fate and opens one of two ends: c6falls as in the book, c6stands is our
 // own branch. Either end settles the hidden spice. What the group did before changes the steps: `turns` (opsSteps),
 // read with the flags of dune_quota_engine.js. `watch` is what a way costs or gives back in the eyes of the Fish Speakers.
-// The Fish Speakers and the wolves have no model yet: the guards of the Atreides and the tigers of Salusa stand for them.
+// Dress of the late eras: tools/errants_dune.py ("<soldier>@<job>"), the wolves of the Sareer: tools/creatures_dune.py. A Face Dancer
+// still wears a stolen face in one soldier out of two.
 
 Object.assign(OPS_PLACES, {
   // the edge of the Forbidden Forest, the river behind it, and the last desert it guards
@@ -34,7 +35,8 @@ const OPS_SCENES = {
   })()
 }
 
-const E4_GUARDS = ['atreides_trooper'], E4_WOLVES = ['laza_tiger'], E4_FACES = ['fremen_warrior', 'fremen_rifleman'], E4_REBELS = ['smuggler_trooper', 'brigand_rifleman']
+const E4_GUARDS = ['atreides_trooper@fishspeaker', 'atreides_trooper@fishspeaker', 'atreides_trooper@fishcommander'], E4_WOLVES = ['d_wolf']
+const E4_FACES = ['fremen_warrior', 'fremen_rifleman@facedancer'], E4_COPIES = ['smuggler_trooper', 'brigand_rifleman@facedancer'], E4_REBELS = ['smuggler_trooper', 'brigand_rifleman']
 const E4_PAPER = 'minecraft:paper'
 
 Object.assign(OPS, {
@@ -112,7 +114,7 @@ Object.assign(OPS, {
         opsStep('robes', 'search', 'e4_onn', ['explorer'], 4, { caches: 7, need: 3, spread: 36 }),
         opsStep('lamps', 'use', 'e4_ford', ['builder', 'explorer'], 3, { caches: 4, item: OPS_WIRE, label: true, sneak: true, spread: 26 }),
         opsStep('dancers', 'clear', 'e4_ford', ['fighter'], 2, { troops: E4_FACES, guards: 6 }),
-        opsStep('duncan', 'escort', 'e4_onn', ['explorer', 'fighter'], 3, { from: 'e4_ford', people: 'atreides_trooper', radius: 18, wounded: 3, friends: 2, ambush: 3, troops: E4_FACES })
+        opsStep('duncan', 'escort', 'e4_onn', ['explorer', 'fighter'], 3, { from: 'e4_ford', people: 'atreides_trooper@fishspeaker', radius: 18, wounded: 3, friends: 2, ambush: 3, troops: E4_FACES })
       ]
     },
     turns: {
@@ -237,12 +239,12 @@ Object.assign(OPS, {
         opsStep('answers', 'search', 'quarter', ['explorer'], 3, { caches: 7, need: 3, spread: 30 }),
         opsStep('servants', 'calm', 'quarter', ['colony'], 2, { item: OPS_BREAD, troops: ['smuggler_trooper'], guards: 5 }),
         opsStep('bars', 'build', 'quarter', ['builder'], 1, { block: 'iron_bars', count: 8 }),
-        opsStep('faces', 'clear', 'quarter', ['fighter'], 2, { troops: E4_REBELS, guards: 7 })
+        opsStep('faces', 'clear', 'quarter', ['fighter'], 2, { troops: E4_COPIES, guards: 7 })
       ],
       doors: [
         opsStep('watch', 'go', 'quarter', ['explorer'], 2, {}),
         opsStep('locks', 'use', 'quarter', ['builder', 'explorer'], 2, { caches: 3, item: OPS_CHARGE, label: true, spread: 24 }),
-        opsStep('faces', 'clear', 'quarter', ['fighter'], 3, { troops: E4_REBELS, guards: 9 }),
+        opsStep('faces', 'clear', 'quarter', ['fighter'], 3, { troops: E4_COPIES, guards: 9 }),
         opsStep('hostages', 'escort', 'e4_onn', ['explorer', 'fighter'], 3, { from: 'quarter', people: 'atreides_trooper', radius: 18, wounded: 4, friends: 2, ambush: 3, troops: E4_REBELS }),
         opsStep('care', 'give', 'e4_onn', ['colony'], 1, { items: [[OPS_WATER, 12], [OPS_BREAD, 12]] })
       ]

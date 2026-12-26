@@ -4706,5 +4706,13 @@
   "dune.era.line.e5_priest.steps": "連中は知った。恐れている。そして武器を持っている。私の前にいてくれ。",
   "dune.era.line.e5_priest.robes": "この袖は私には長すぎる。前からそうだった。そうではなかったか？",
   "dune.era.line.e5_priest.sermon": "今朝は祈った。ふりではなかった。これを誰に話せばいい？",
-  "dune.era.line.e5_priest.masters": "我々は誰にでもなれるように作る。誰かのままでい続けるとは思わなかった。"
+  "dune.era.line.e5_priest.masters": "我々は誰にでもなれるように作る。誰かのままでい続けるとは思わなかった。",
+  "dune.errant.fishspeaker": "フィッシュ・スピーカー",
+  "dune.errant.fishcommander": "フィッシュ・スピーカーの指揮官",
+  "dune.errant.facedancer": "フェイスダンサー",
+  "dune.errant.tleilaxu": "トレイラクスの導師",
+  "dune.errant.matre": "オナード・マトレ",
+  "dune.errant.matretrooper": "オナード・マトレの兵",
+  "dune.errant.rakispriest": "ラキスの司祭",
+  "dune.errant.tegveteran": "テグの古参兵"
 }

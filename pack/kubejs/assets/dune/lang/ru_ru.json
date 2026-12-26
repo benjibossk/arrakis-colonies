@@ -4706,5 +4706,13 @@
   "dune.era.line.e5_priest.steps": "Теперь они знают, им страшно, и у них оружие. Держитесь впереди меня.",
   "dune.era.line.e5_priest.robes": "Эти рукава мне длинны. Всегда были. Ведь так?",
   "dune.era.line.e5_priest.sermon": "Утром я молился и не притворялся. Кому мне об этом сказать?",
-  "dune.era.line.e5_priest.masters": "Мы делаем их, чтобы они становились кем угодно. Мы не думали, что кто-то так и останется."
+  "dune.era.line.e5_priest.masters": "Мы делаем их, чтобы они становились кем угодно. Мы не думали, что кто-то так и останется.",
+  "dune.errant.fishspeaker": "Говорящая с Рыбами",
+  "dune.errant.fishcommander": "Командир Говорящих с Рыбами",
+  "dune.errant.facedancer": "Лицедел",
+  "dune.errant.tleilaxu": "Мастер тлейлаксу",
+  "dune.errant.matre": "Досточтимая Матрона",
+  "dune.errant.matretrooper": "Солдат Досточтимых Матрон",
+  "dune.errant.rakispriest": "Жрец Ракиса",
+  "dune.errant.tegveteran": "Ветеран Тега"
 }
