@@ -16,7 +16,7 @@ let count = 0
 const test = (name, fn) => { try { fn() } catch (err) { err.message = name + ': ' + err.message; throw err } count++ }
 const plain = x => JSON.parse(JSON.stringify(x))
 const T0 = 1e12, ERA = 6
-const MAIN = ['e6_grove', 'e6_stones', 'e6_gammu', 'e6_junction', 'e6_murbella'], FREE = ['e6_ring', 'e6_exiles', 'e6_cage', 'e6_scytale', 'e6_memories']
+const MAIN = ['e6_grove', 'e6_stones', 'e6_gammu', 'e6_junction', 'e6_murbella'], FREE = ['e6_ring', 'e6_exiles', 'e6_cage', 'e6_scytale', 'e6_memories', 'm6_futars', 'm6_streggi', 'm6_handlers']
 const ENDS = { join: 'e6_joined', split: 'e6_war' }
 const mine = Object.keys(X.OPS).filter(id => X.OPS[id].era == ERA)
 const langs = path.join(root, '..', 'assets', 'dune', 'lang')
@@ -174,7 +174,7 @@ test('turns: every flag exists, has its text, and changes a real step', () => {
   }))
   FLAGS.forEach(f => assert.ok(used[f], f + ' changes nothing'))
   // each way of each mission before the last ones is met again somewhere, but for the two that open the last chapters
-  MAIN.concat(FREE).filter(id => id != 'e6_murbella').forEach(id => assert.ok(ways(id).some(w => used[id + '.' + w]), id + ' is never met again'))
+  MAIN.concat(FREE).filter(id => id != 'e6_murbella' && id.indexOf('m6_') < 0).forEach(id => assert.ok(ways(id).some(w => used[id + '.' + w]), id + ' is never met again'))
   Object.keys(texts).filter(k => k.indexOf('dune.e6_flag.') == 0).forEach(k => assert.ok(Object.keys(used).some(f => 'dune.e6_flag.' + f.replace('.', '_') == k), k))
 })
 

@@ -6,6 +6,7 @@
 // use (act on each cache with an item in hand), build (place blocks), escort (bring people from `from` to the place),
 // hold (stay in a place against waves: nobody there for `grip` seconds loses it), carry (loads from `from` to the place,
 // one each at a time), search (find the `need` true marks among `caches`), calm (win angry men over with an item, not a blade).
+// trail, judge, guard, drive: dune_story_m0.js.
 // limit: minutes of play the step may take before the operation is lost.
 // min: estimated minutes for a quick group of four (docs/BOOKS_COVERAGE.md, 9.2), compared with the real times.
 // Counted from the distances: 5 blocks a second on foot, 2 with the wounded. Only the second figure comes from a game
@@ -171,6 +172,7 @@ function opsClock(run, sec, names) {
 function opsNext(run, skipped) {
   let step = opsNow(run), entry = { step: step.id, sec: Math.round(run.cur.sec), min: step.min, players: run.cur.players }
   if (skipped) entry.skipped = true
+  if (step.kind == 'build') run.work = run.built // what a `guard` step defends (dune_story_m0.js)
   run.log.push(entry)
   run.step++
   opsFresh(run)
@@ -317,7 +319,7 @@ function opsDone(run, facts) {
   if (step.kind == 'carry') return run.brought >= opsLoads(run)
   if (step.kind == 'search') return opsFound(run) >= step.need
   if (step.kind == 'calm') return run.spawned > 0 && run.calm + run.dead >= run.spawned && !opsCalmLost(run)
-  return false
+  return typeof m3Done == 'function' && m3Done(run, facts) // trail, judge, guard, drive: dune_story_m0.js
 }
 
 // Effect on the war of Houses, applied to a war state (dune_war_engine.js)

@@ -12,7 +12,7 @@ vm.runInContext(['dune_war_engine.js', 'dune_front_engine.js', 'dune_eras_engine
 let count = 0
 const test = (name, fn) => { fn(); count++ }
 const T0 = 1e12, ERA = 3
-const MAIN = ['e3_tigers', 'e3_jacurutu', 'e3_qanats', 'e3_tabr'], FREE = ['e3_faradn', 'e3_preacher']
+const MAIN = ['e3_tigers', 'e3_jacurutu', 'e3_qanats', 'e3_tabr'], FREE = ['e3_faradn', 'e3_preacher', 'm3_abduction', 'm3_stilgar', 'm3_tyekanik']
 const ENDS = { leave: 'e3_stairs', peace: 'e3_trial' }
 const mine = Object.keys(X.OPS).filter(id => X.OPS[id].era == ERA)
 
@@ -47,7 +47,7 @@ function group(st) {
 
 test('the era is closed before its time, and opens on one mission of the story and two free ones', () => {
   const g = group()
-  assert.deepStrictEqual(g.todo().sort(), ['e3_faradn', 'e3_preacher', 'e3_tigers'])
+  assert.deepStrictEqual(g.todo().sort(), FREE.concat('e3_tigers').sort())
   g.st.era = 2
   assert.strictEqual(g.open().length, 0)
 })

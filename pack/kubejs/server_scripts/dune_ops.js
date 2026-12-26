@@ -205,6 +205,7 @@ function opsSweep(s, data) {
   opsDims(data).forEach(dim => {
     opsSoldiers(s, dim, 'dop').filter(en => !en.getTags().contains(OPS_SESSION) || !en.getTags().contains(tag)).forEach(en => en.discard())
   })
+  if (typeof m3Sweep == 'function') m3Sweep(s, data) // dune_ops_acts.js
 }
 
 // ---------- preparing a step, once its ground is loaded ----------
@@ -339,7 +340,7 @@ function opsAssault(s, run, step, at, count) {
 // Soldiers of a side only look for soldiers: those of the operations with `hunt` also see the players, late if they sneak
 function opsSeek(s, dim, players) {
   opsSoldiers(s, dim, 'dop_foe').forEach(en => {
-    if (en.getTarget()) return
+    if (en.getTarget() || m3Breaks(s, en)) return // half the attackers of a work go for the work
     let prey = players.filter(p => String(p.level.dimension) == dim && !p.isCreative() && !p.isSpectator() && en.distanceToEntity(p) < (p.isCrouching() ? 7 : 22))[0]
     if (prey) en.setTarget(prey)
   })
@@ -449,6 +450,7 @@ function opsDetail(p, run) {
   if (step.kind == 'calm') p.tell(TR('op.calm.rule', Item.of(step.item).getHoverName(), String(Math.max(0, run.spawned - run.dead - run.calm))).color('gray'))
   if (step.limit) p.tell(TR('op.limit', opsTime(opsLeft(run))).color('red'))
   if (step.kind == 'escort') p.tell(TR(step.people ? 'op.people' : 'op.wounded', String(opsWoundedAlive(run)), String(opsWoundedNeed(step))).color('gray'))
+  if (typeof m3Detail == 'function') m3Detail(p, run) // dune_ops_acts.js
 }
 // brief: after the line that names the next step, what to do and where, not the whole card again
 // won: the finished missions, which can be played again
@@ -474,7 +476,7 @@ function opsCard(s, p, brief, won) {
   if (!brief) p.tell(opsName(run).color('white'))
   if (!brief) p.tell(TR('op.step', String(run.step + 1), String(opsSteps(run).length), opsStepName(run, step.id)).color('white'))
   opsDetail(p, run)
-  p.tell(opsWhere(p, run.places[step.place]))
+  p.tell(opsWhere(p, typeof m3Aim == 'function' ? m3Aim(run, step) : run.places[step.place]))
   if (!brief) p.tell((step.roles.length > 1 ? TR('op.roles2', TR('op.role.' + step.roles[0]), TR('op.role.' + step.roles[1])) : TR('op.roles1', TR('op.role.' + step.roles[0]))).color('dark_aqua'))
   let row = []
   if (step.kind == 'give') row.push(dvButton('op.button.give', 'green', '/dune_mission give'), ' ')
@@ -584,6 +586,7 @@ function opsSecond(s) {
   if (step.kind == 'hold' && !opsHolding(s, run, step, at, players, dt)) { opsLose(s, data, true); return }
   if (step.kind == 'carry') opsCarrying(s, run, step, at, players)
   if (step.kind == 'search') opsHint(run, step, players)
+  if (typeof m3Second == 'function' && !m3Second(s, run, step, at, players, dt)) { opsLose(s, data, true); return } // dune_ops_acts.js
   let left = opsLeft(run)
   if (left == 0 && !opsDone(run, facts)) { s.tell(TR('op.late').color('red')); opsLose(s, data, true); return }
   if (left > 0 && opsMem.clock % 60 == 0) s.tell(TR('op.limit', opsTime(left)).color('yellow'))
@@ -766,9 +769,9 @@ EntityEvents.death('minecraft:player', e => {
   const p = e.entity, s = e.server, data = opsLoad(s)
   if (!opsLive(data)) return
   const run = data.run, step = opsNow(run)
-  if (['clear', 'escort', 'use', 'hold', 'carry'].indexOf(step.kind) < 0) return
+  if (['clear', 'escort', 'use', 'hold', 'carry', 'trail', 'judge', 'guard', 'drive'].indexOf(step.kind) < 0) return
   const bore = opsDrop(run, String(p.username)) // a load falls with its bearer
-  const at = step.kind == 'escort' ? (run.places.hurt || run.places[opsOrigin(step)]) : run.places[step.place]
+  const at = step.kind == 'escort' ? (run.places.hurt || run.places[opsOrigin(step)]) : typeof m3Aim == 'function' ? m3Aim(run, step) : run.places[step.place]
   if (!bore && opsFar(p, at) > 96) return
   if (opsDeath(run)) { opsLose(s, data, true); return }
   opsSave(s, data)

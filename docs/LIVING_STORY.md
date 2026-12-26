@@ -660,6 +660,46 @@ The main story alone is 1.0 to 2.4 h; the rest is chosen. Without the battle, 4.
 
 **Would deserve a real model:** the Honored Matres and their men (today the Harkonnen overseers), the Futar (today told, never shown), Scytale; Odrade, Murbella, Sheeana, Bellonda, Dortujla, Streggi, Dama, Logno, Rebecca, Duncan, and Teg as a child. And places: the no-ship, the citadel of Junction, the rocks of Buzzell.
 
+### 6.9 Third lot of missions: 18 more, four new acts
+
+Free missions, three an era, in `dune_story_m1.js` (eras 1 to 3) and `dune_story_m2.js` (eras 4 to 6). Each era opens its three at once, beside the others: they are a choice, never a lock. The rules of the new acts are in `dune_story_m0.js`, the game side in `dune_ops_acts.js`. Not played in the game yet: `test_story.js` plays, cuts and loses the 36 ways on a false world.
+
+| Era | Mission | Two ways |
+| --- | --- | --- |
+| 1 | `m1_windsack` Three against six (a memory of Pardot Kynes) | Fight beside the youths; or: Prove that he speaks true |
+| 1 | `m1_garden` The first garden (a memory of Pardot Kynes) | Take the glass from the stations; or: Ask the tribe for its water |
+| 1 | `m1_spies` Men who stand too straight | Name the spy at the table; or: Say nothing, and set a trap |
+| 2 | `m2_lichna` The daughter who came home | Take off the mask; or: Protect the family first |
+| 2 | `m2_kitchen` Chani's kitchen | Find the hand; or: Give her a kitchen of her own |
+| 2 | `m2_trial` Korba before the naibs | A trial before everybody; or: Find the letters first |
+| 3 | `m3_abduction` The Lady will not be there | Send an empty car; or: Leave by the desert |
+| 3 | `m3_stilgar` The naib takes a side | Go back to the old ways; or: Hold the sietch together |
+| 3 | `m3_tyekanik` An order to believe | Protect those who believe; or: Obey, and only for show |
+| 4 | `m4_nunepi` Ten years without spice | Weigh it before everybody; or: Follow the last chests |
+| 4 | `m4_anteac` The Truthsayer goes to Ix | Break the doors; or: Let the Mentat think |
+| 4 | `m4_cult` Candles for Alia | Find out who profits; or: Let them pray |
+| 5 | `m5_manifesto` A text without a name | Spread it; or: Look for the author, for the priests |
+| 5 | `m5_waff` Two liars, one faith | Trust his faith; or: Believe nothing |
+| 5 | `m5_schwangyu` The guardian's doubt | Bring proof to the Sisterhood; or: Stand between her and the child |
+| 6 | `m6_futars` Three loose on Junction | Find them, and shelter them; or: Mislead the hunters |
+| 6 | `m6_streggi` The maps of Streggi | Measure the ground again; or: Compare the maps |
+| 6 | `m6_handlers` The offer of the Handlers | Refuse politely; or: Listen, and look in the hold |
+
+**The four new acts**
+
+| Kind | What the group does | What goes wrong |
+| --- | --- | --- |
+| `trail` | Two barrels at each point: right-click reads a track, sneak and right-click follows it. The card says what the hunted one leaves | The false track brings a patrol |
+| `judge` | Three clues, four people who each say something. Sneak and right-click accuses one | One mistake is allowed and brings a fight; the second loses the mission |
+| `guard` | Keep standing half of the blocks the group has just built, for 4 minutes. Half of the attackers go for the work, not for the players; rebuilding is allowed | Too little standing for 60 seconds |
+| `drive` | A lent buggy carries 8 jars; 4 must arrive | Over 6.5 blocks a second for 2 seconds, or a fall of more than 3 blocks, breaks a jar. Too few left: a new load, from the start |
+
+- All four go on after a restart and when a player leaves, and take back everything they placed. Everything can be finished alone. Soldiers grow with the number of players, within the common limit of 120.
+- The kitchen, the forge and the crew are shared out by the roles on each step, as before: any player may do any step.
+- **Balance.** 200 to 240 solari and 7 or 8 reputation, as the other free missions. The three of era 4 also open a count of the quota: 10 counts instead of 7, 128 spice net instead of 90, under the limit of 300 of `tools/balance_model.py`.
+- **Hours (calculated, not measured).** 2.9 h low, 6.8 h probable for each of the four profiles, one way of each mission. 0.6 h of both figures is the clock of the `guard` and `hold` steps, where the group fights and repairs. The second ways need another cycle and are not counted.
+- **Left for later:** no Futar walks (no model): the tracks and the card tell it. The cars are the common buggy.
+
 ## 7. One long loop per profile
 
 | Profile | Loop | Needs from others |

@@ -140,7 +140,7 @@ for (const seed of [11, 12, 13, 14]) {
 
 // ---------- a mission in the middle of all that ----------
 const STORIES = fs.readdirSync(path.join(__dirname, '../server/kubejs/server_scripts')).filter(f => /^dune_story_.*\.js$/.test(f))
-const OPS_FILES = FILES.concat(['dune_eras_engine.js', 'dune_ops_engine.js'], STORIES, ['dune_ops.js'])
+const OPS_FILES = FILES.concat(['dune_eras_engine.js', 'dune_ops_engine.js'], STORIES, ['dune_ops.js', 'dune_ops_acts.js'])
 const OPS_NAMES = NAMES.concat(['OPS', 'opsStart', 'opsLoad', 'opsSave', 'opsStopCmd', 'opsLose', 'opsRoom'])
 const voyages = read('dune_voyages.js').replace(/\r/g, ''), from = voyages.indexOf('const DV_PLANETS = {')
 const planets = vm.runInNewContext(voyages.slice(from, voyages.indexOf('\n}', from) + 2) + ';DV_PLANETS')

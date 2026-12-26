@@ -277,12 +277,12 @@ def main():
     print('\nTOWN  one squad of healed soldiers: care worth %.0f solari at the caravans (a hired squad: %d); at best %.2f squad back for one lost' % (cost, hire, max(saved) * squad / men))
 
     # the fourth era: spice by quota, counted once per mission won for the first time
-    quota, era4 = JS('dune_quota_engine'), JS('dune_story_c6')
+    quota, era4 = JS('dune_quota_engine'), JS('dune_story_c6') + JS('dune_story_m2')
     due, stipend = num(quota, r'due: (\d+)'), num(quota, r'stipend: ([\d.]+)')
     levy = [float(x) for x in re.search(r'levy: \[([^\]]*)\]', quota).group(1).split(',')]
     played = len(re.findall(r'^    era: 4,', era4, re.M)) - 1  # one of the two ends
     net = played * due * (1 - stipend / v['caravan_sell'])
-    rule(played == 7, 'quota: missions of the fourth era not found in the code')
+    rule(played == 10, 'quota: missions of the fourth era not found in the code')
     rule(stipend < v['caravan_sell'], 'quota: the Emperor pays more than the caravans for spice')
     rule(levy[0] == 0 and max(levy) <= 0.2, 'quota: the levy takes more than one fifth of a profit')
     rule(net <= 300, 'quota: the era takes more than 300 spice net, more than the story of a House')
