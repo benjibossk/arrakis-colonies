@@ -5955,6 +5955,7 @@
   "dune.crs.hud.here": "就在脚下。别走开",
   "dune.crs.hud.hot": "非常近",
   "dune.crs.hud.warm": "很近",
+  "dune.crs.hud.rises": "岩石正在此处升起。请后退。",
   "dune.crs.hud.cold": "指针几乎不动",
   "dune.crs.hud.stay": "缝补时别动：%s秒",
   "dune.crs.hud.heap": "触摸立石，再触摸正确的石板：%s",

@@ -5955,6 +5955,7 @@
   "dune.crs.hud.here": "발밑입니다. 머무르세요",
   "dune.crs.hud.hot": "아주 가깝다",
   "dune.crs.hud.warm": "가깝다",
+  "dune.crs.hud.rises": "이곳에서 바위가 솟아오릅니다. 물러나세요.",
   "dune.crs.hud.cold": "바늘이 거의 움직이지 않는다",
   "dune.crs.hud.stay": "꿰매는 동안 가만히: %s초",
   "dune.crs.hud.heap": "선돌을 만진 뒤 맞는 석판을 만지세요: %s",

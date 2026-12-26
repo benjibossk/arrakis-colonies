@@ -5955,6 +5955,7 @@
   "dune.crs.hud.here": "Sous vos pieds. Restez là",
   "dune.crs.hud.hot": "Tout près",
   "dune.crs.hud.warm": "Proche",
+  "dune.crs.hud.rises": "Le rocher se dresse ici. Reculez.",
   "dune.crs.hud.cold": "L'aiguille bouge à peine",
   "dune.crs.hud.stay": "Restez immobile pour coudre : %s s",
   "dune.crs.hud.heap": "Touchez les pierres dressées, puis la bonne dalle : %s",

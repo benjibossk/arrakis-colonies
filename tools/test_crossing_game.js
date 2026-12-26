@@ -369,6 +369,70 @@ test('a stop between the note and the gift pays once', () => {
   seconds(game.w, game.api, 45)
   assert.equal(p.paid, all)
 })
+test('the place shown before the four stakes does not lean towards the true one', () => {
+  let nearest = 0, seen = 0
+  for (let n = 0; n < 12; n++) {
+    const game = start(300 + n, ['a']), p = game.P[0], told = []
+    go(game, 'pan')
+    force(game, 'bearing')
+    seconds(game.w, game.api, 2)
+    const run = runOf(game), stakes = [0, 1, 2, 3].map(i => run.leg.tops['pick ' + i])
+    const mid = [0, 2].map(k => (stakes[0][k] + stakes[3][k]) / 2)
+    assert(Math.hypot(run.leg.row[0] - mid[0], run.leg.row[1] - mid[1]) < 2, 'the middle of the row')
+    const far = stakes.map(s => Math.hypot(s[0] - run.leg.row[0], s[2] - run.leg.row[1]))
+    seen++
+    if (far.indexOf(Math.min.apply(null, far)) == run.leg.hide.right) nearest++
+  }
+  assert(nearest < seen, 'the nearest stake is not always the good one')
+})
+test('the rock waits while somebody stands in its place', () => {
+  const game = start(51, ['a']), p = game.P[0]
+  go(game, 'pan')
+  force(game, 'cliff')
+  let run = runOf(game)
+  for (let n = 0; n < 5 && !(run.leg.rock && run.leg.todo.length); n++) { seconds(game.w, game.api, 1); run = runOf(game) }
+  assert(run.leg.rock && run.leg.todo.length, 'the rock is rising')
+  const left = run.leg.todo.length, was = [p.x, p.z]
+  p.x = run.leg.rock.x
+  p.z = run.leg.rock.z
+  seconds(game.w, game.api, 5)
+  assert.equal(runOf(game).leg.todo.length, left, 'it waits')
+  p.x = was[0]
+  p.z = was[1]
+  seconds(game.w, game.api, 40)
+  assert.equal(runOf(game).leg.todo.length, 0, 'then it stands')
+  clean(game)
+})
+test('an error in one crossing leaves the others and the save alone', () => {
+  const game = start(61, ['a', 'b']), [a, b] = game.P
+  a.team = [a.uuid]
+  b.team = [b.uuid]
+  go(game, 'pan')
+  game.g.crsGo(game.s, b, 'pan', true)
+  assert.equal(data(game).runs.length, 2)
+  const st = data(game)
+  st.runs[0].leg = null
+  game.w.data.dune_crossing = JSON.stringify(st)
+  const before = data(game).runs[1].leg.sec
+  seconds(game.w, game.api, 10)
+  assert(data(game).runs[1].leg.sec > before, 'the other goes on')
+  assert.equal(game.w.bad.length, 1, 'said once')
+})
+test('a crossing nobody comes back to is given up after a week', () => {
+  const game = start(71, ['a']), p = game.P[0]
+  go(game, 'pan')
+  seconds(game.w, game.api, 5)
+  p.x += 5000
+  seconds(game.w, game.api, 5)
+  assert(runOf(game), 'it waits first')
+  const st = data(game)
+  st.runs[0].seen -= 8 * 86400000
+  game.w.data.dune_crossing = JSON.stringify(st)
+  seconds(game.w, game.api, 3)
+  assert(!runOf(game))
+  leave(game, 'week')
+  clean(game)
+})
 test('two players: one gives up, the other ends; the one who left has no pay', () => {
   const game = start(31, ['a', 'b']), [a, b] = game.P, free = kind => Object.keys(game.g.CRS_PROBLEMS[kind].ways).find(n => !game.g.CRS_PROBLEMS[kind].ways[n].need)
   go(game, 'teeth')

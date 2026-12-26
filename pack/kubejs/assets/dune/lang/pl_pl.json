@@ -5955,6 +5955,7 @@
   "dune.crs.hud.here": "Pod twoimi stopami. Zostań",
   "dune.crs.hud.hot": "Bardzo blisko",
   "dune.crs.hud.warm": "Blisko",
+  "dune.crs.hud.rises": "Tu wznosi się skała. Cofnij się.",
   "dune.crs.hud.cold": "Igła ledwie drga",
   "dune.crs.hud.stay": "Stój spokojnie i szyj: %s s",
   "dune.crs.hud.heap": "Dotknij stojących kamieni, potem właściwej płyty: %s",

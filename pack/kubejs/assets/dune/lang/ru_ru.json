@@ -5955,6 +5955,7 @@
   "dune.crs.hud.here": "Под вашими ногами. Стойте",
   "dune.crs.hud.hot": "Совсем близко",
   "dune.crs.hud.warm": "Близко",
+  "dune.crs.hud.rises": "Здесь поднимается скала. Отойдите.",
   "dune.crs.hud.cold": "Стрелка едва движется",
   "dune.crs.hud.stay": "Стойте, чтобы шить: %s с",
   "dune.crs.hud.heap": "Коснитесь стоячих камней, затем верной плиты: %s",

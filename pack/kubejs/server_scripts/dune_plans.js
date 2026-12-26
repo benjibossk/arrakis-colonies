@@ -18,7 +18,26 @@ function routesOpen(p) {
   return false
 }
 // By stacks: with a full bag the rest falls on the ground, and a pile of more than 99 is lost when the chunk is saved
-function routesPay(p, n) { for (let left = n; left > 0; left -= 64) p.give(Item.of('dune:solari', Math.min(64, left))) }
+// On the death screen the bag is about to be thrown away: the pay is written down and given with the new body
+function routesPay(p, n) {
+  if (!p.isAlive()) {
+    let due = routesDue(p.server)
+    due[String(p.uuid)] = (due[String(p.uuid)] || 0) + n
+    p.server.persistentData.putString('dune_pay_due', JSON.stringify(due))
+    return
+  }
+  for (let left = n; left > 0; left -= 64) p.give(Item.of('dune:solari', Math.min(64, left)))
+}
+function routesDue(s) {
+  try { return JSON.parse(String(s.persistentData.getString('dune_pay_due')) || '{}') } catch (err) { console.error('[dune] the pay due could not be read: ' + err); return {} }
+}
+PlayerEvents.respawned(e => {
+  let due = routesDue(e.server), id = String(e.player.uuid), n = due[id]
+  if (!n) return
+  delete due[id]
+  e.server.persistentData.putString('dune_pay_due', JSON.stringify(due))
+  routesPay(e.player, n)
+})
 const planItem = plan => 'dune:schematic_' + plan
 const planName = plan => Text.translate('item.dune.schematic_' + plan)
 

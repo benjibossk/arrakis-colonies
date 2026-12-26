@@ -5955,6 +5955,7 @@
   "dune.crs.hud.here": "Unter deinen Füßen. Bleib stehen",
   "dune.crs.hud.hot": "Ganz nah",
   "dune.crs.hud.warm": "Nah",
+  "dune.crs.hud.rises": "Hier erhebt sich der Fels. Tretet zurück.",
   "dune.crs.hud.cold": "Die Nadel bewegt sich kaum",
   "dune.crs.hud.stay": "Steh still zum Nähen: %s s",
   "dune.crs.hud.heap": "Berühre die stehenden Steine, dann die richtige Platte: %s",
