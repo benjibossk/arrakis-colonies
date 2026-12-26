@@ -262,6 +262,7 @@ New act: tracking and trapping. Nearest: the tigers of era 3 and the trial of Sa
 Lore pages: "Salusa Secundus", "Laza tiger". The wiki names few beasts, so most would be ours and must say so.
 Files: new `dune_hunt_engine.js`, `dune_hunt.js`, `mods-src/dune-creatures`.
 Risk: eight models are the real cost. Start with two beasts that exist.
+**Built, and far shorter than hoped.** Four beasts and not eight: only those whose model existed. From the script, not from play: 2 to 3 min to track, 2 to think and set, 2 to 3 to act, so 6 to 8 min for a hunt and not 30. The four are **29 min planned**, not 4 h. The false hunter of `tools/test_hunt.js`, who never errs, needs a minute and a half for each. Neither the journey to Salusa, nor buying the bait, nor a spoiled trap is counted. With the habit of section 5 (a quarter to a half of a plan is really played), the fighter and the explorer gain **0.1 to 0.2 h** each, the others less than 0.1 h. A hunt can be done again with other habits, unpaid; that is not counted either. **Written, not played.** The table above keeps the first hope, for comparison. See "Hunts on Salusa (built)" in `MORE_CONTENT.md`.
 
 **Is 200 credible?** Not for a first game of one profile, for anyone.
 

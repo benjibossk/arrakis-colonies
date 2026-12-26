@@ -90,6 +90,7 @@ function choamMenu(s, p) {
   if (typeof cmsCounter == 'function') cmsCounter(s, p) // dune_commission.js
   if (typeof flyCounter == 'function') flyCounter(s, p) // dune_trials.js
   if (typeof crsCounter == 'function') crsCounter(s, p) // dune_crossing.js
+  if (typeof hntCounter == 'function') hntCounter(s, p) // dune_hunt.js
   if (st.law) { line('choam.law_' + st.law.type, 'red', warHouseO(st.law.house), String(st.law.until)); return }
   if (f == '') { line('choam.no_house', 'gray', ''); return }
   if (st.votes[String(p.uuid)]) { line('choam.voted', 'gray', ''); return }
