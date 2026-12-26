@@ -466,10 +466,9 @@ const stand = (w, i, at) => w.ours().filter((e, k) => at.length && k % at.length
   assert(w.A.sixReady(w.s, w.p, w.front()))
 }
 { // a player at the depot never holds back a far place
-  const w = world('harvest'), box = (g, d) => Math.abs(g.x + 25) < d + 13.5 && Math.abs(g.z + 39) < d + 27
+  const w = world('harvest'), box = (g, d) => Math.hypot(g.x + 25, g.z + 39) > 120 && Math.abs(g.x + 25) < d + 13.5 && Math.abs(g.z + 39) < d + 27
   w.refuse = 9
   w.hills = (x, z) => x < 60 || z < 50 // flat on the diagonal only
-  w.tick(16)
   w.near = box
   w.tick(200)
   assert(w.A.sixReady(w.s, w.p, w.front()), 'the machine came')
