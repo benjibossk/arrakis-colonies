@@ -62,7 +62,7 @@ function chrLoadCard(s, p, t) {
   p.tell(TR('chr.load', String(chrUsed(t)), String(CHR.hold), String(chrBill(t))).color('gold'))
   if (chrWall(t)) p.tell(TR('chr.wall').color('yellow'))
   if (!t.errand) CHR_KEYS.filter(k => CHR_CARGO[k].from.indexOf(t.from) >= 0).forEach(k => {
-    let sale = Math.floor(CHR_CARGO[k].pay * tradeShare(book, t.owner, k, now) * chrDemand(news, k, t.to).x)
+    let sale = chrNext(o, t, k, book, now, chrDemand(news, k, t.to).x)
     let row = [Object.assign(TO('chr.row', chrGoods(k), String(t.load[k]), String(CHR_CARGO[k].cost), String(sale)), { color: 'yellow' })]
     if (mine) row = row.concat(['  ', dvButton('chr.b.more', 'green', '/dune_charter more ' + k), ' ', dvButton('chr.b.less', 'gray', '/dune_charter less ' + k)])
     dvTellraw(s, p, row)
@@ -98,10 +98,11 @@ function chrGate(s, p, t) {
   const o = chrPerson(chrGet(s), t.owner)
   p.tell(TR('chr.gate', TR('chr.habit.' + t.habit)).color('gold'))
   if (chrName(o) == 'shade') p.tell(TR('chr.gate.known').color('red'))
-  if (t.banned) p.tell(TR('chr.gate.banned').color('red'))
+  const bare = chrCrates(t) ? '' : '.empty'
+  if (t.banned) p.tell(TR('chr.gate.banned' + bare).color('red'))
   t.secrets.forEach(x => p.tell(TR('chr.secret.' + x).color('aqua')))
   if (t.owner != frontId(p)) { p.tell(TR('chr.crew.wait', t.name).color('gray')); return }
-  dvTellraw(s, p, [t.banned ? dvButton('chr.b.turn', 'gray', '/dune_charter declare') : dvButton('chr.b.declare', 'green', '/dune_charter declare', String(chrDuty(o, t))), '  ',
+  dvTellraw(s, p, [t.banned ? dvButton('chr.b.turn' + bare, 'gray', '/dune_charter declare') : dvButton('chr.b.declare', 'green', '/dune_charter declare', String(chrDuty(o, t))), '  ',
     dvButton('chr.b.bribe', 'gold', '/dune_charter bribe', String(chrBribe(o, t)))])
   const hide = []
   CHR_KEYS.filter(k => t.load[k] > 0).forEach(k => { hide.push(dvButton('chr.b.hide', 'yellow', '/dune_charter hide ' + k, chrGoods(k))); hide.push(' ') })
@@ -130,13 +131,12 @@ function chrFace(s, p, t) {
   if (chrHas(t, 'guest')) chrSays(p, t.to, TR('chr.guest.home'))
   if (t.owner != frontId(p)) { p.tell(TR('chr.crew.wait', t.name).color('gray')); return }
   if (t.errand) { dvTellraw(s, p, [dvButton('chr.b.hand', 'green', '/dune_charter full')]); return }
-  const book = tradeLoad(s), now = tradeNow(s)
+  const book = tradeLoad(s), now = tradeNow(s), full = chrQuote(o, t, 'full', book, now), fair = chrQuote(o, t, 'fair', book, now)
   CHR_KEYS.filter(k => t.load[k] > 0).forEach(k => {
-    let share = tradeShare(book, t.owner, k, now)
-    dvTellraw(s, p, [Object.assign(TO('chr.price', chrGoods(k), String(t.load[k]), String(chrPrice(o, t, k, 'full', share)), String(chrPrice(o, t, k, 'fair', share))), { color: 'yellow' })])
+    dvTellraw(s, p, [Object.assign(TO('chr.price', chrGoods(k), String(t.load[k]), String(full.by[k]), String(fair.by[k])), { color: 'yellow' })])
   })
-  const parts = [dvButton('chr.b.full', 'gold', '/dune_charter full'), '  ', dvButton('chr.b.fair', 'green', '/dune_charter fair')]
-  if (chrMet(need, t)) parts.push('  ', dvButton('chr.b.gift', 'aqua', '/dune_charter gift', String(need.n), chrGoods(need.k)))
+  const parts = [dvButton('chr.b.full', 'gold', '/dune_charter full', String(full.all)), '  ', dvButton('chr.b.fair', 'green', '/dune_charter fair', String(fair.all))]
+  if (chrMet(need, t)) parts.push('  ', dvButton('chr.b.gift', 'aqua', '/dune_charter gift', String(need.n), chrGoods(need.k), String(chrQuote(o, t, 'gift', book, now).all)))
   dvTellraw(s, p, parts)
 }
 

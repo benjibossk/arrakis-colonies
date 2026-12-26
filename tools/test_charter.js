@@ -13,7 +13,7 @@ function engine() {
   const E = vm.createContext({ console })
   RULES.forEach(f => vm.runInContext(read(f), E, { filename: f }))
   return vm.runInContext(`({ CHR, CHR_CARGO, CHR_PORTS, CHR_STORY, CHR_INCIDENTS, CHR_END, chrNew, chrPerson, chrOf, chrCrates, chrUsed, chrNews, chrDemand, chrSign, chrPack, chrErrand, chrHabit, chrKnows,
-    chrIncident, chrBill, chrGoCheck, chrGo, chrAnswer, chrOpen, chrName, chrDuty, chrBribe, chrCustoms, chrStrain, chrSecond, chrFell, chrNeed, chrMet, chrSettle, chrRepay, chrBack, chrOld, chrClean, chrHas, tradeShare, warNew })`, E)
+    chrIncident, chrBill, chrGoCheck, chrGo, chrAnswer, chrOpen, chrName, chrDuty, chrBribe, chrCustoms, chrStrain, chrSecond, chrFell, chrNeed, chrMet, chrNext, chrQuote, chrSettle, chrRepay, chrBack, chrOld, chrClean, chrHas, tradeShare, warNew })`, E)
 }
 const CALM = { embargo: [], works: [], market: 'normal', rich: '' }
 const signed = (R, from, load) => {
@@ -668,11 +668,59 @@ function testEmptyHold() {
   api.click(c, 'answer ' + engine().CHR_INCIDENTS[trip().incident].slice(-1)[0])
   seconds(w, api, 3)
   assert(trip().banned)
+  const seen = () => { c.told = []; w.offered[c.username] = []; const names = [], plain = api.s.runCommandSilent; api.s.runCommandSilent = x => { names.push(x); return plain(x) }; api.run(c, '/dune_charter'); api.s.runCommandSilent = plain; return c.told.join(' ') + ' ' + names.join(' ') }
+  const full = seen()
+  assert(/chr\.gate\.banned( |$)/.test(full) && /chr\.b\.turn"/.test(full), 'a load is not told of the embargo')
   CARGO.forEach(k => { trip().load[k] = 0 })
+  const bare = seen()
+  assert(/chr\.gate\.banned\.empty/.test(bare) && !/chr\.gate\.banned( |$)/.test(bare), 'the gate speaks of goods to an empty hold')
+  assert(/chr\.b\.turn\.empty"/.test(bare) && !/chr\.b\.turn"/.test(bare), 'the button speaks of goods to an empty hold')
   api.click(c, 'declare')
   assert.strictEqual(trip(), null)
   assert(c.told.includes('chr.turned.empty') && !c.told.includes('chr.turned'), 'an empty hold is said to be turned back')
   nothingLeft(w, api, 'empty hold')
+}
+
+// The amount on the screen is the amount paid: three crates, whatever the way of selling
+function testPrices() {
+  ;['full', 'fair', 'gift'].forEach(how => ['', 'tell'].forEach(short => [false, true].forEach(box => {
+    const w = world(), api = start(w), c = merchant(w, 'Cy', 900), trip = () => api.g.chrOf(api.g.chrGet(api.s), c.uuid)
+    const screen = [], paid = [], tell = c.tell, plain = api.s.runCommandSilent
+    c.tell = t => { if (t.key == 'chr.paid') paid.push(Number(t.args[0])); return tell.call(c, t) }
+    api.s.runCommandSilent = text => { if (/^tellraw/.test(text)) JSON.parse(text.replace(/^tellraw \S+ /, '')).forEach(x => { if (x.translate) screen.push(x) }); return plain(text) }
+    const last = key => screen.filter(x => x.translate == 'dune.chr.' + key).slice(-1)[0]
+    api.click(c, 'sign')
+    // before the departure: the next crate is said to be cheaper than the one before
+    const offers = [0, 1, 2].map(() => { const x = Number(screen.filter(y => y.translate == 'dune.chr.row' && /rice/.test(JSON.stringify(y.with[0]))).slice(-1)[0].with[3]); api.click(c, 'more rice'); return x })
+    assert(offers[0] > offers[1] && offers[1] > offers[2], 'the load card promises the first price for every crate: ' + offers)
+    api.click(c, 'go')
+    const t = trip()
+    Object.assign(t, { state: 'road', incident: '', short, secrets: box ? ['box'] : [] })
+    seconds(w, api, 2)
+    const site = api.g.chrGet(api.s).site.giedi
+    c.x = site.x + 2; c.z = site.z
+    api.run(c, '/dune_charter')
+    const lines = screen.filter(x => x.translate == 'dune.chr.price').slice(-1)[0], button = last('b.' + how), had = c.items['dune:solari']
+    assert(lines && button, 'no price on the screen')
+    const said = Number(button.with[button.with.length - 1])
+    if (how != 'gift') assert.strictEqual(Number(lines.with[how == 'full' ? 2 : 3]) + (box ? api.g.CHR.box : 0), said, 'the line and the button differ')
+    if (how == 'full' && !short) assert.strictEqual(Number(lines.with[2]), offers.reduce((a, b) => a + b, 0), 'the load card and the buyer differ')
+    api.click(c, how)
+    assert.strictEqual(paid[0], said, `announced ${said}, paid ${paid[0]} (${how})`)
+    assert.strictEqual(c.items['dune:solari'] - had, said, 'the purse did not get what was announced')
+  })))
+}
+// A count of one must read well: no text sets a number beside a noun in the plural. Keys: where the count stands among the arguments.
+const COUNTS = { 'chr.need': 1, 'chr.price': 1, 'chr.b.gift': 0, 'chr.gone': 0, 'chr.gone.credit': 0, 'chr.way': 0, 'chr.bar.way': 0, 'chr.caught': 0, 'lnd.where': 0, 'lnd.bar.cover': 3, 'lnd.no.done': 0, 'lnd.fell': 0 }
+function testCounts() {
+  const langs = 'en_us de_de es_es fr_fr it_it pl_pl pt_br ru_ru'.split(' ')
+  langs.forEach(l => {
+    const text = JSON.parse(read('../assets/dune/lang/' + l + '.json'))
+    Object.keys(COUNTS).forEach(k => {
+      const parts = text['dune.' + k].split('%s'), after = parts[COUNTS[k] + 1]
+      assert(!/^\)? (?!x )[^\W\d_]{2,}/.test(after.normalize('NFD').replace(/[\u0300-\u036f]/g, '')) && !/^ [\u0400-\u04ff]{2,}/.test(after), `${l} ${k}: a number before a noun: ${text['dune.' + k]}`)
+    })
+  })
 }
 
 // ---------- 3. the same checks on broken scripts: each defect must be seen ----------
@@ -685,6 +733,14 @@ const DEFECTS = [
   ['the embargo lets everybody in', 'dune_charter_engine.js', 'if (t.banned) { out.end = true', 'if (false) { out.end = true'],
   ['an empty hold is turned back like a load', 'dune_charter.js', "(chrCrates(t) ? TR('chr.turned') : TR('chr.turned.empty'))", "TR('chr.turned')"],
   ['the inspector finds nothing', 'dune_charter_engine.js', 'if (seen) {', 'if (false) {'],
+  ['the screen counts every crate at the first price', 'dune_charter.js', 'String(full.by[k]), String(fair.by[k])', "String(t.load[k] * chrPrice(o, t, k, 'full', tradeShare(book, t.owner, k, now))), String(fair.by[k])"],
+  ['the button promises the first price', 'dune_charter.js', 'String(full.all)', "String(CHR_KEYS.reduce((n, k) => n + t.load[k] * chrPrice(o, t, k, 'full', tradeShare(book, t.owner, k, now)), 0))"],
+  ['the gift is counted as sold', 'dune_charter.js', "String(chrQuote(o, t, 'gift', book, now).all)", 'String(full.all)'],
+  ['looking at the price lowers it', 'dune_charter_engine.js', 'JSON.parse(JSON.stringify(book))', 'book'],
+  ['the load card promises the first price', 'dune_charter_engine.js', ' - t.load[k] * TRADE_RULE.fall), demand', '), demand'],
+  ['the gate turns back an empty hold', 'dune_charter.js', "'chr.gate.banned' + bare", "'chr.gate.banned'"],
+  ['the button turns back an empty hold', 'dune_charter.js', "'chr.b.turn' + bare", "'chr.b.turn'"],
+  ['one crates', '../assets/dune/lang/en_us.json', 'Crates loaded: %s. Paid', '%s crates loaded. Paid'],
   ['always the same incident', 'dune_charter_engine.js', 'return fit[0]', "return 'guest'"],
   ['the debt is not written', 'dune_charter_engine.js', 'if (t.credit) o.debt += t.cost', ''],
   ['an errand pays nothing back', 'dune_charter_engine.js', 'o.debt -= out.cleared', ''],
@@ -707,6 +763,8 @@ function all() {
   const merchants = testMerchants(R), story = testStory(R), voyage = testVoyages()
   testReport()
   testAround()
+  testPrices()
+  testCounts()
   return { gestures, merchants, story, voyage }
 }
 const seen = all()
@@ -719,7 +777,7 @@ let missed = 0
 DEFECTS.forEach(([name, file, from, to]) => {
   const src = read(file)
   assert(from instanceof RegExp ? from.test(src) : src.indexOf(from) >= 0, `defect "${name}": the line has changed in ${file}`)
-  fs.readFileSync = (path, ...a) => String(path).replace(/\\/g, '/').endsWith('/' + file) ? src.replace(from, () => to) : real(path, ...a)
+  fs.readFileSync = (path, ...a) => String(path).replace(/\\/g, '/').endsWith('/' + file.replace('../', '')) ? src.replace(from, () => to) : real(path, ...a)
   let caught = ''
   try { all() } catch (x) { caught = String(x.message).split('\n')[0] } finally { fs.readFileSync = real }
   if (!caught) missed++
