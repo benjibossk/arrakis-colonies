@@ -11,7 +11,16 @@ const DUNE_ARMURES = {
   // worn off Arrakis: no recipe, no loot, no quest yet (docs/FREMEN_WAR.md); counts as a stillsuit, see isStillsuit in dune_survival.js
   fremen_war: { nom: 'Fremen War', defense: [3, 7, 6, 2], dur: 28, ench: 12, tough: 1, kb: 0, repair: 'dune:plasteel_sheet' },
   smugglers: { nom: 'Smuggler', defense: [2, 5, 4, 2], dur: 18, ench: 14, tough: 0, kb: 0, repair: 'minecraft:leather' },
-  bene_gesserit: { nom: 'Bene Gesserit', defense: [2, 5, 4, 1], dur: 20, ench: 25, tough: 1, kb: 0, repair: 'dunemm:plastic_fibers' }
+  bene_gesserit: { nom: 'Bene Gesserit', defense: [2, 5, 4, 1], dur: 20, ench: 25, tough: 1, kb: 0, repair: 'dunemm:plastic_fibers' },
+  // costumes of the late eras: level of leather, no recipe, sold by the caravans once their mission is won (ERA_OUTFITS in dune_factions.js)
+  fishspeaker: { nom: 'Fish Speaker', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' },
+  fishcommander: { nom: 'Fish Speaker Commander', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' },
+  facedancer: { nom: 'Face Dancer', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'dunemm:plastic_fibers' },
+  tleilaxu: { nom: 'Tleilaxu', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'dunemm:plastic_fibers' },
+  matre: { nom: 'Honored Matre', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'dunemm:plastic_fibers' },
+  matretrooper: { nom: 'Matre Soldier', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' },
+  rakispriest: { nom: 'Rakis Priest', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'dunemm:plastic_fibers' },
+  tegveteran: { nom: 'Teg Veteran', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' }
 }
 // piece: [English label, durability unit (vanilla values)]
 const DUNE_PIECES = { helmet: ['Helmet', 11], chestplate: ['Chestplate', 16], leggings: ['Leggings', 15], boots: ['Boots', 13] }

@@ -135,6 +135,28 @@ ItemEvents.rightClicked('patchouli:guide_book', e => {
   e.cancel()
 })
 
+// Costumes of the troops met in the late eras (dune_armures.js): one caravan sells each of them, for solari, once one of its missions is won
+const ERA_OUTFITS = {
+  fishspeaker: { by: 'atreides', after: ['e4_order'] },
+  fishcommander: { by: 'atreides', after: ['e4_friends'] },
+  facedancer: { by: 'smugglers', after: ['e4_crossing'] },
+  tleilaxu: { by: 'smugglers', after: ['e5_sheeana'] },
+  matretrooper: { by: 'smugglers', after: ['e5_keep'] },
+  matre: { by: 'bene_gesserit', after: ['e5_captive'] },
+  tegveteran: { by: 'bene_gesserit', after: ['e5_soldiers', 'e5_last'] },
+  rakispriest: { by: 'fremen', after: ['e5_village', 'e5_priest'] }
+}
+const ERA_OUTFIT_PRICE = { helmet: 24, chestplate: 40, leggings: 32, boots: 16 }
+// [item, solari] for each piece the caravan of faction f may sell; done: the missions won (opsLoad)
+function eraOutfits(f, done) {
+  const list = []
+  Object.keys(ERA_OUTFITS).forEach(job => {
+    if (ERA_OUTFITS[job].by != f || !ERA_OUTFITS[job].after.some(id => !!done[id])) return
+    Object.keys(ERA_OUTFIT_PRICE).forEach(piece => list.push(['dune:' + job + '_' + piece, ERA_OUTFIT_PRICE[piece]]))
+  })
+  return list
+}
+
 // Offers of each faction according to the rank and the House (housePrice) of the player who brings the caravan
 function offers(f, p) {
   const r = getRep(p, f)
@@ -183,6 +205,7 @@ function offers(f, p) {
     if (r >= 25) list.push(o(24, 'dune:holtzman_shield', 1, 1), o(8, 'dune:hunter_seeker', 2, 4))
     if (r >= 50) list.push(o(40, 'dune:fusil_harkonnen', 1, 1))
   }
+  eraOutfits(f, opsLoad(p.server).done).forEach(x => list.push(deal(['dune:solari', x[1]], null, x[0], 1)))
   return list.join(',')
 }
 
