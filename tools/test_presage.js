@@ -53,6 +53,8 @@ test('drawn fields are fields', () => {
   assert(E.psgDraw('worm', () => 0.999999))
 })
 test('the word and the pay', () => {
+  // kept to oneself must be worth the worm, or nobody would choose it
+  assert(E.psgPay('clear', 'keep', 0, 1) > E.psgPay('clear', 'harvest', 0, 1))
   const f = { kind: 'clear', row: -1, x: 2, y: 3, swell: 9 }, say = (x, y, hour) => ({ x, y, hour })
   assert(E.psgRight(f, 'harvest', say(2, 3, 5)) && !E.psgRight(f, 'harvest', say(2, 3, 4)))
   assert(E.psgRight(f, 'warn', say(2, 3, 4)) && !E.psgRight(f, 'warn', say(2, 3, 3)))
@@ -61,7 +63,7 @@ test('the word and the pay', () => {
   assert.equal(E.psgPay('clear', 'harvest', 4, 2), 40)
   assert.equal(E.psgPay('clear', 'harvest', 4, 1), 36)
   assert.equal(E.psgPay('clear', 'harvest', 9, 1), 20)
-  Object.keys(E.PSG_KINDS).forEach(k => assert(E.psgPay(k, 'harvest', 3, 1) * 60 / E.PSG_KINDS[k].min <= 400))
+  Object.keys(E.PSG_KINDS).forEach(k => assert(E.psgPay(k, 'harvest', 3, 1) * E.PSG.share.keep * 60 / E.PSG_KINDS[k].min <= 400))
   assert.equal(E.psgNext({ clear: 2, rock: 2, worm: 2, twins: 2 }, () => 0.3), 'trout')
   assert(E.psgNext({ clear: 2, rock: 2, worm: 2, twins: 2, trout: 2 }, () => 0))
 })

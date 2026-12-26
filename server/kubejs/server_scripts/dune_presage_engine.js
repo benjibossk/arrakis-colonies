@@ -19,7 +19,8 @@ const PSG = {
   rate: 4,          // solari a minute of the plan
   paid: 2,          // fields of one kind that pay, for each player
   rep: 2,
-  share: { harvest: 1, warn: 0.6, keep: 0.8 }
+  // of the plan's pay, to each: kept to oneself pays one player more than a shared harvest, and calls the worm
+  share: { harvest: 1, warn: 0.6, keep: 1.25 }
 }
 // min: minutes planned for one field (a guess)
 const PSG_KINDS = {
