@@ -115,6 +115,7 @@ function hunter(w, name, x, z) {
   const p = player(w, name, x, z)
   Object.assign(p, { crouch: false, items: BAG() })
   p.isCrouching = () => p.crouch
+  p.isPlayer = () => true
   // all that is written to them, with the words inside the sentences
   const flat = x => x && x.key ? [x.key].concat(...(x.args || []).map(flat)) : []
   p.tell = x => { p.told.push(...flat(x)) }
@@ -441,6 +442,14 @@ IDS.forEach(id => {
   gone(game)
   quiet(game)
 }
+// a soldier who stands by struck it: nobody's fault
+{
+  const game = begin('tiger', 6)
+  out(game)
+  beasts(game)[0].hurtBy = { isPlayer: () => false }
+  play(game, {}, 5, run => run.misses > 0)
+  assert(!runOf(game) || !runOf(game).log.some(l => l.why == 'hurt'), 'the blow of a soldier counts against the hunter')
+}
 // what players built stays: chests where the signs and the stones should go, then all around the trap
 {
   const game = begin('tiger', 14), { w, g } = game, run = runOf(game), kept = {}
@@ -451,6 +460,17 @@ IDS.forEach(id => {
   assert(Object.keys(kept).every(k => w.blocks[k] && w.blocks[k].id == 'minecraft:chest'), 'a chest was touched')
   quiet(game)
 }
+// grass everywhere: signs, stones and traps take its place, and it is back when the hunt is over
+IDS.forEach(id => {
+  const game = begin(id, 14), { w } = game, run = runOf(game), kept = {}
+  for (let x = -70; x <= 70; x++) for (let z = -70; z <= 70; z++) { const k = (run.x + x) + ',' + GROUND + ',' + (run.z + z); w.blocks[k] = { id: 'minecraft:short_grass' }; kept[k] = 1 }
+  play(game)
+  assert(data(game).history[0].won, id + ': grass is no reason to lose')
+  assert(!told(game.P[0], 'no.ground'), id + ': a trap goes on grass')
+  gone(game, kept)
+  assert(Object.keys(kept).every(k => w.blocks[k] && w.blocks[k].id == 'minecraft:short_grass'), id + ': the grass is not back')
+  quiet(game)
+})
 // blocks of the hunt: not to be broken; one that a player replaced is theirs
 {
   const game = begin('tiger', 15), { w } = game, p = game.P[0]
