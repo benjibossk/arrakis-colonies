@@ -348,6 +348,14 @@ def main():
     rule(most_x * 60 <= 400 * mins_x, 'crossings: an hour of crossing pays more than an hour of trade')
     print('\nCROSSINGS  %d roads once each, %.0f min planned (a guess), at most %d solari each: %.0f an hour' % (roads, mins_x, most_x, most_x * 60 / mins_x))
 
+    # hunts on Salusa: each beast paid once, less for each spoiled trap (dune_hunt_engine.js)
+    hnt = JS('dune_hunt_engine')
+    rate_h = num(hnt, r'rate: (\d+)')
+    mins_h = [sum(int(n) for n in m.split(',')) for m in re.findall(r' min: \[([\d, ]+)\]', hnt)]
+    rule(len(mins_h) == 4, 'hunts: 4 beasts expected')
+    rule(rate_h * 60 <= 400, 'hunts: an hour of hunting pays more than an hour of trade')
+    print('\nHUNTS  %d beasts once each, %d min planned in all (a guess), at most %d solari in all: %d an hour' % (len(mins_h), sum(mins_h), rate_h * sum(mins_h), rate_h * 60))
+
     print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
     return 1 if bad and '--check' in sys.argv else 0
 
