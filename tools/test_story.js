@@ -16,7 +16,8 @@ function newWorld(find) {
   return w
 }
 function mob(w, dim, type, x, y, z, tags) {
-  const m = { type, x, y, z, dim, alive: true, order: 'hold', target: null,
+  const m = { uuid: 'm' + w.now + (w.born = (w.born || 0) + 1), type, x, y, z, dim, alive: true, order: 'hold', target: null, driver: null, nbt: null, ejectPassengers: () => { m.driver = null }, getControllingPassenger: () => m.driver,
+    getPassengers: () => ({ isEmpty: () => !m.driver }), teleportTo: (a, b, c) => { m.x = a; m.y = b; m.z = c },
     getTags: () => ({ contains: t => tags.indexOf(t) >= 0 }), isAlive: () => m.alive, discard: () => { m.alive = false; w.mobs.splice(w.mobs.indexOf(m), 1) },
     frontOrderName: () => m.order, frontOrder: (o, a, b, c) => { m.order = o; if (o == 'attack') { m.x = a; m.z = c } },
     getTarget: () => m.target, setTarget: t => { m.target = t }, distanceToEntity: p => p.dim == m.dim ? Math.hypot(p.x - m.x, p.z - m.z) : 1e9, tags }
@@ -25,7 +26,7 @@ function mob(w, dim, type, x, y, z, tags) {
 }
 function player(w, name) {
   const p = { username: name, uuid: 'u-' + name, dim: 'dune:arrakis', x: 0, y: 65, z: 0, alive: true, sneak: false, hand: 'minecraft:air', bag: {}, told: [],
-    isAlive: () => p.alive, isCreative: () => false, isSpectator: () => false, isCrouching: () => p.sneak, tell: m => p.told.push(m), setStatusMessage: () => {},
+    isAlive: () => p.alive, isCreative: () => false, isSpectator: () => false, isCrouching: () => p.sneak, isPassenger: () => false, onGround: () => false /* no recall of a lost friend here: test_follow.js plays it */, tell: m => p.told.push(m), setStatusMessage: () => {},
     get level() { return { dimension: p.dim } }, get mainHandItem() { return { id: p.hand } } }
   w.players.push(p)
   return p
@@ -57,7 +58,7 @@ function boot(w) {
       if (/ keep$/.test(c) && w.blocks[k]) return
       if (m[4] == 'minecraft:air') delete w.blocks[k]
       else w.blocks[k] = m[4]
-    } else if (m = c.match(/^summon dune_creatures:(\S+) (\S+) (\S+) (\S+) \{Tags:\[([^\]]*)\]/)) {
+    } else if (m = c.match(/^summon dune_(?:creatures|vehicles):(\S+) (\S+) (\S+) (\S+) \{Tags:\[([^\]]*)\]/)) {
       assert(!/undefined|NaN/.test(c), c)
       mob(w, dim, m[1], +m[2], +m[3], +m[4], m[5].replace(/"/g, '').split(','))
     }
@@ -76,8 +77,8 @@ function boot(w) {
     BlockEvents: { rightClicked: hook('click'), placed: hook('placed'), broken: hook('broken') }, EntityEvents: { death: hook('death') }, PlayerEvents: { loggedIn: hook('login') },
     ItemEvents: { entityInteracted: hook('talk') }, ServerEvents: { tick: hook('tick'), commandRegistry() {} } }
   vm.createContext(box)
-  vm.runInContext(planets + '\n' + ['dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js']).map(src).join('\n') +
-    '\nthis.X = { OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround }', box)
+  vm.runInContext(planets + '\n' + ['dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js', 'dune_ops_acts.js']).map(src).join('\n') +
+    '\nthis.X = { OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work }', box)
   const g = { w, s, X: box.X, on }
   g.flush = () => { while (late.length) late.shift()() }
   g.second = n => { for (let i = 0; i < (n || 1); i++) { w.now += 1000; on.tick.forEach(h => h.fn({ server: s })); g.flush() } }
@@ -106,7 +107,7 @@ function play(g, p, run, until) {
   const fight = () => foes().forEach(m => g.kill(m))
   let guard = 0
   if (step.kind == 'go' && until) { goTo(p, { dim: at.dim, x: at.x + 900, z: at.z }); g.second(2); return }
-  if (step.kind == 'carry') goTo(p, run.places[step.from])
+  if (step.from && step.kind != 'escort') goTo(p, run.places[step.from])
   else if (step.kind != 'escort') goTo(p, at)
   if (step.kind == 'give') {
     X.opsMissing(run).forEach(i => { p.bag[i[0]] = (p.bag[i[0]] || 0) + i[1] })
@@ -167,7 +168,46 @@ function play(g, p, run, until) {
       g.second()
       fight()
     }
-  } else if (step.kind == 'hold') {
+  } else if (step.kind == 'trail') {
+    g.second(2)
+    if (until) return
+    while (same() && guard++ < 20) {
+      const st = g.run().m3
+      goTo(p, { dim: st.dim, x: st.points[st.at][0], z: st.points[st.at][1] })
+      g.second()
+      const m = g.run().m3.marks[X.m3Shows(g.run().m3, 0) == st.look ? 0 : 1]
+      p.sneak = true
+      g.click(p, m[0], m[1], m[2])
+      p.sneak = false
+      g.second()
+      fight()
+    }
+  } else if (step.kind == 'judge') {
+    g.second(2)
+    const st = g.run().m3
+    assert.strictEqual(st.marks.length, 3)
+    st.marks.forEach((m, i) => { if (!m[3] && !(until && i)) g.click(p, m[0], m[1], m[2]) })
+    if (until) return
+    // the three clues leave one person
+    const men = st.men.map((m, i) => i).filter(i => !st.men[i].out && st.men[i].t.join() == st.truth.join())
+    assert.strictEqual(men.length, 1)
+    p.sneak = true
+    g.talk(p, suspect(w, men[0]))
+    p.sneak = false
+    g.second()
+  } else if (step.kind == 'drive') {
+    g.second(3)
+    if (until) return
+    while (same() && guard++ < 200) {
+      const c = cartOf(w), d = Math.hypot(at.x - c.x, at.z - c.z), k = Math.min(6, d) / Math.max(1, d)
+      c.driver = p
+      c.x += (at.x - c.x) * k
+      c.z += (at.z - c.z) * k
+      goTo(p, { dim: c.dim, x: c.x, z: c.z })
+      g.second()
+      fight()
+    }
+  } else if (step.kind == 'hold' || step.kind == 'guard') {
     if (until) { g.second(20); return }
     while (same() && guard++ < step.sec * 2) { g.second(); fight() }
   } else {
@@ -176,6 +216,8 @@ function play(g, p, run, until) {
     if (step.kind == 'clear') { assert(foes().length > 0, run.id + ' ' + step.id + ': no enemy'); fight(); g.second() }
   }
 }
+const suspect = (w, i) => w.mobs.find(m => m.tags.indexOf('dop_sus' + i) >= 0)
+const cartOf = w => w.mobs.find(m => m.tags.indexOf('dop_cart') >= 0)
 const begin = (id, way, find) => {
   const g = boot(newWorld(find)), p = player(g.w, 'Ana')
   player(g.w, 'Bo').x = 9000
@@ -238,7 +280,7 @@ ways.forEach(([id, way]) => [false, true].forEach(find => {
       w.players = all
       g.second(6)
       assert.strictEqual(g.run().step, n, cut)
-      assert(!w.mobs.some(m => m.tags.some(t => /^dops\d+$/.test(t)) && !m.tags.some(t => t == w.mobs[w.mobs.length - 1].tags[1])), cut + ': soldiers of two sessions')
+      assert(new Set(w.mobs.map(m => m.tags.find(t => /^dops\d+$/.test(t))).filter(t => t)).size <= 1, cut + ': soldiers of two sessions')
       play(g, p, g.run())
       assert(!g.run() || g.run().step == n + 1, cut + ': cannot be finished afterwards')
       if (g.run()) { g.X.opsOperator(g.s, p, 'fail'); g.flush() }
@@ -275,15 +317,26 @@ assert.deepStrictEqual(missing, {}, 'texts')
 
 // losing: a held place left empty, a limit passed, angry men killed
 ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
-  if (step.kind != 'hold' && step.kind != 'calm' && !step.limit) return
+  if (['hold', 'calm', 'guard', 'judge'].indexOf(step.kind) < 0 && !step.limit) return
   const [g, p] = begin(id, way, false)
   for (let i = 0; i < n; i++) play(g, p, g.run())
   if (step.kind == 'calm') {
     goTo(p, g.run().places[step.place])
     g.second(2)
     g.w.mobs.slice().forEach(m => { if (m.tags.indexOf('dop_angry') >= 0) g.kill(m) })
+  } else if (step.kind == 'judge') {
+    goTo(p, g.run().places[step.place])
+    g.second(2)
+    const st = g.run().m3, wrong = [0, 1, 2, 3].filter(i => st.men[i].t.join() != st.truth.join())
+    p.sneak = true
+    g.talk(p, suspect(g.w, wrong[0]))
+    g.second(8)
+    assert(g.run() && g.run().step == n && !suspect(g.w, wrong[0]), 'one mistake is allowed')
+    assert(!step.ambush || g.w.mobs.some(m => m.tags.indexOf('dop_foe') >= 0), `${id}/${way}/${step.id}: a mistake costs nothing`)
+    g.talk(p, suspect(g.w, wrong[1]))
+    g.second()
   } else {
-    if (step.kind == 'hold') play(g, p, g.run(), true)
+    if (step.kind == 'hold' || step.kind == 'guard') play(g, p, g.run(), true)
     g.w.players.forEach(q => { q.x += 9000 }) // far away in the same world: a place may be on any planet
     g.w.mobs.slice().forEach(m => g.kill(m))
     g.second(20 * 60)
@@ -299,7 +352,7 @@ const dist = (a, b) => a.dim == b.dim ? Math.hypot(a.x - b.x, a.z - b.z) : 0
 ways.forEach(([id, way]) => [false, true].forEach(find => {
   const run = begin(id, way, find)[0].run()
   X.OPS[id].ways[way].forEach((step, n, all) => {
-    const from = step.kind == 'carry' ? step.from : step.limit && n ? all[n - 1].place : null
+    const from = ['carry', 'trail', 'drive'].indexOf(step.kind) >= 0 ? step.from : step.limit && n ? all[n - 1].place : null
     if (from) assert(dist(run.places[from], run.places[step.place]) <= 600, `${id}/${way}/${step.id}: ${Math.round(dist(run.places[from], run.places[step.place]))} blocks to go`)
   })
 }))
@@ -335,6 +388,97 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     if (g.run()) { g.X.opsOperator(g.s, p, 'fail'); g.flush() }
     delete g.w.blocks[key]
     clean(g, name + ' block on a mark')
+  }
+  if (step.kind == 'trail' || step.kind == 'judge') {
+    // on water, then with a block set on a mark: it climbs, nobody can break it, and the step can still be finished
+    let [g, p] = upTo()
+    g.w.water = true
+    play(g, p, g.run())
+    assert(!g.run() || g.run().step == n + 1, name + ': not finished on water')
+    ;[g, p] = upTo()
+    goTo(p, g.run().places[step.from || step.place])
+    g.second(2)
+    if (step.kind == 'trail') { const to = g.run().m3.points[0]; p.x = to[0]; p.z = to[1]; g.second() }
+    const m = g.run().m3.marks[0], c = m.slice(), key = g.w.key(p.dim, c[0], c[1], c[2])
+    let stopped = false
+    g.on.broken.forEach(h => h.fn({ player: p, server: g.s, block: { id: g.w.blocks[key], x: c[0], y: c[1], z: c[2], level: { dimension: p.dim } }, cancel: () => { stopped = true } }))
+    assert(stopped, name + ': a mark can be broken')
+    g.w.blocks[key] = 'minecraft:stone'
+    g.second(6)
+    assert.strictEqual(g.run().m3.marks[0][1], c[1] + 1, name + ': the mark stays under the block')
+    play(g, p, g.run())
+    assert(!g.run() || g.run().step == n + 1, name + ': not finished after a block was set on a mark')
+    if (g.run()) { g.X.opsOperator(g.s, p, 'fail'); g.flush() }
+    delete g.w.blocks[key]
+    clean(g, name + ' block on a mark')
+  }
+  if (step.kind == 'trail') {
+    // a plain click only reads; the false sign goes, and somebody comes
+    const [g, p] = upTo()
+    goTo(p, g.run().places[step.from])
+    g.second(2)
+    const to = g.run().m3.points[0]
+    p.x = to[0]; p.z = to[1]
+    g.second()
+    const bad = X.m3Shows(g.run().m3, 0) == g.run().m3.look ? 1 : 0, m = g.run().m3.marks[bad]
+    g.click(p, m[0], m[1], m[2])
+    assert(!m[3] && g.run().m3.at == 0)
+    p.sneak = true
+    g.click(p, m[0], m[1], m[2])
+    p.sneak = false
+    g.second(8)
+    assert(g.run().m3.marks[bad][3] && g.run().m3.at == 0 && g.run().m3.marks.filter(q => !q[3]).length == 1, name + ': the false sign')
+    assert(!step.ambush || g.w.mobs.some(q => q.tags.indexOf('dop_foe') >= 0), name + ': a false trail costs nothing')
+    play(g, p, g.run())
+    assert(!g.run() || g.run().step == n + 1, name + ': not finished after a false trail')
+  }
+  if (step.kind == 'guard') {
+    // with nobody to fight them, the soldiers pull the work down; put back in time, it still counts
+    const [g, p] = upTo(), all = g.run().work.length
+    assert(all >= step.count, name + ': what was built is not known')
+    goTo(p, g.run().places[step.place])
+    for (let i = 0; i < 300 && Object.keys(g.w.blocks).filter(k => /\|70\|/.test(k)).length >= X.m3Work(g.run()); i++) g.second()
+    const up = () => g.run().work.filter(k => g.w.blocks[p.dim + '|' + k.replace(/,/g, '|')])
+    assert(up().length < all, name + ': nobody touches the work')
+    const held = g.run().held
+    g.second(5)
+    assert(g.run().held <= held + 1, name + ': time counts while too little stands')
+    g.w.mobs.slice().forEach(m => g.kill(m))
+    const at = g.run().places[step.place]
+    for (let i = 0; i < step.count; i++) g.place(p, BLOCK[step.block], at.x + i, 70, at.z - 3)
+    play(g, p, g.run())
+    assert(!g.run() || g.run().step == n + 1, name + ': not finished after building again')
+  }
+  if (step.kind == 'drive') {
+    const [g, p] = upTo()
+    goTo(p, g.run().places[step.from])
+    g.second(3)
+    const st = () => g.run().m3, to = g.run().places[step.place]
+    // too fast: a jar for every two seconds, then a new load at the start
+    const jars = st().jars
+    for (let i = 0; i < 2; i++) { cartOf(g.w).x += 9; g.second() }
+    assert.strictEqual(st().jars, jars - 1, name + ': speed breaks nothing')
+    cartOf(g.w).y += 10; g.second(); cartOf(g.w).y -= 10; g.second()
+    assert.strictEqual(st().jars, jars - 2, name + ': a fall breaks nothing')
+    for (let i = 0; i < 20 && st().jars < jars; i++) { if (cartOf(g.w)) cartOf(g.w).x += 9; g.second() }
+    assert.strictEqual(st().jars, jars, name + ': no new load')
+    g.second(12)
+    assert.strictEqual(g.w.mobs.filter(m => m.tags.indexOf('dop_cart') >= 0).length, 1, name + ': not one buggy')
+    // carried a little way when it is empty, never with somebody in it, and not twice at once
+    const c = cartOf(g.w), far = () => Math.hypot(to.x - c.x, to.z - c.z), before = far()
+    p.sneak = true
+    c.driver = p; g.talk(p, c); assert.strictEqual(far(), before)
+    c.driver = null; g.talk(p, c); assert(before - far() > 8, name + ': not carried')
+    const once = far(); g.talk(p, c); assert.strictEqual(far(), once)
+    p.sneak = false
+    g.second(2)
+    assert.strictEqual(st().jars, jars, name + ': carrying breaks a jar')
+    // a worm takes it: another one comes
+    c.discard()
+    g.second(12)
+    assert.strictEqual(g.w.mobs.filter(m => m.tags.indexOf('dop_cart') >= 0).length, 1, name + ': the buggy did not come back')
+    play(g, p, g.run())
+    assert(!g.run() || g.run().step == n + 1, name + ': not finished with the second buggy')
   }
   if (step.kind == 'calm') {
     // men killed by a worm or a fall are not held against the players

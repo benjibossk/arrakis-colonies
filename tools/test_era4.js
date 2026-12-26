@@ -13,7 +13,7 @@ let count = 0
 const test = (name, fn) => { fn(); count++ }
 const plain = x => JSON.parse(JSON.stringify(x))
 const T0 = 1e12, ERA = 4
-const MAIN = ['e4_journals', 'e4_order', 'e4_crossing', 'e4_friends'], FREE = ['e4_embassy', 'e4_goygoa']
+const MAIN = ['e4_journals', 'e4_order', 'e4_crossing', 'e4_friends'], FREE = ['e4_embassy', 'e4_goygoa', 'm4_nunepi', 'm4_anteac', 'm4_cult']
 const ENDS = { hide: 'e4_bridge', oath: 'e4_guard' }
 const mine = Object.keys(X.OPS).filter(id => X.OPS[id].era == ERA)
 const texts = JSON.parse(fs.readFileSync(path.join(root, '..', 'assets', 'dune', 'lang', 'en_us.json'), 'utf8'))
@@ -65,7 +65,7 @@ function group() {
 
 test('the era is closed before its time, and opens on one mission of the story and two free ones', () => {
   const g = group()
-  assert.deepStrictEqual(g.open().sort(), ['e4_embassy', 'e4_goygoa', 'e4_journals'])
+  assert.deepStrictEqual(g.open().sort(), FREE.concat('e4_journals').sort())
   g.st.era = 3
   assert.strictEqual(g.open().length, 0)
 })
@@ -170,8 +170,9 @@ test('any set of flags leaves a mission that can be played, with the four tastes
   assert.strictEqual(X.opsSteps({ id: 'e4_order', way: 'copy' }), X.OPS.e4_order.ways.copy)
 })
 
+// the third lot (m4_) goes to the Far Worlds on purpose, and the engine asks for travel there
 test('the story and its free missions stay on Arrakis', () => {
-  mine.forEach(id => ways(id).forEach(w => X.OPS[id].ways[w].forEach(s => [s.place, s.from].filter(Boolean).forEach(p =>
+  mine.filter(id => id.indexOf('m4_') != 0).forEach(id => ways(id).forEach(w => X.OPS[id].ways[w].forEach(s => [s.place, s.from].filter(Boolean).forEach(p =>
     assert.ok(!X.OPS_PLACES[p] || X.OPS_PLACES[p].planet == 'arrakis', id + ' ' + p)))))
 })
 

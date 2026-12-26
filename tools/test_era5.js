@@ -14,7 +14,7 @@ let count = 0
 const test = (name, fn) => { try { fn() } catch (err) { err.message = name + ': ' + err.message; throw err } count++ }
 const plain = x => JSON.parse(JSON.stringify(x))
 const T0 = 1e12, ERA = 5
-const MAIN = ['e5_keep', 'e5_ghola', 'e5_sheeana', 'e5_captive', 'e5_council'], FREE = ['e5_village', 'e5_drill', 'e5_soldiers', 'e5_priest']
+const MAIN = ['e5_keep', 'e5_ghola', 'e5_sheeana', 'e5_captive', 'e5_council'], FREE = ['e5_village', 'e5_drill', 'e5_soldiers', 'e5_priest', 'm5_manifesto', 'm5_waff', 'm5_schwangyu']
 const ENDS = { leave: 'e5_last', stand: 'e5_saved' }
 const mine = Object.keys(X.OPS).filter(id => X.OPS[id].era == ERA)
 const langs = path.join(root, '..', 'assets', 'dune', 'lang')
