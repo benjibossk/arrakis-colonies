@@ -1,0 +1,14 @@
+name: weapon relief audit
+on:
+  pull_request:
+  push:
+    branches: [main, fix/weapon-relief-audit]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify every layered weapon
+        run: python3 tools/check_weapon_relief.py
