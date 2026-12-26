@@ -284,7 +284,7 @@ function psgBlow(s, run) {
   if (!opsLoaded(s, { dim: run.dim, x: b[0], z: b[2] })) return
   let at = `${b[0]} ${b[1] + 1} ${b[2]}`
   opsCmd(s, run.dim, `particle minecraft:campfire_cosy_smoke ${at} 1.5 3 1.5 0.02 120 force`)
-  opsCmd(s, run.dim, `particle dust{color:[0.9,0.45,0.15],scale:4} ${at} 2 4 2 0 150 force`)
+  opsCmd(s, run.dim, `particle dust{color:[0.9,0.45,0.15],scale:2.5} ${at} 2 4 2 0 60 force`)
   opsCmd(s, run.dim, `playsound minecraft:entity.generic.explode block @a[distance=..80] ${at} 2 0.6`)
 }
 function psgSend(s, p, way) {

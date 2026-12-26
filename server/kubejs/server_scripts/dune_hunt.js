@@ -14,8 +14,8 @@ const HNT_RAGE = 8              // seconds it strikes back
 const HNT_CAGE = 6              // seconds it lies in the net before the porters take it
 const HNT_AIR = ['minecraft:air', 'minecraft:cave_air']
 // the block of a sign tells what it speaks of, never what it says
-const HNT_BLOCKS = { meat: 'minecraft:bone_block', width: 'minecraft:stripped_dark_oak_wood', height: 'minecraft:cobbled_deepslate_slab', fear: 'minecraft:mud_brick_slab', nerve: 'minecraft:packed_mud',
-  beat: 'minecraft:packed_mud', pace: 'minecraft:cobbled_deepslate_slab', run: 'minecraft:packed_mud', hook: 'minecraft:stripped_dark_oak_wood' }
+const HNT_BLOCKS = { meat: 'minecraft:bone_block', width: 'minecraft:stripped_dark_oak_wood', height: 'minecraft:smooth_sandstone_slab', fear: 'minecraft:mud_brick_slab', nerve: 'minecraft:packed_mud',
+  beat: 'minecraft:packed_mud', pace: 'minecraft:smooth_sandstone_slab', run: 'minecraft:packed_mud', hook: 'minecraft:stripped_dark_oak_wood' }
 const HNT_STONE = 'minecraft:cobbled_deepslate_wall'
 // keys: the blocks of the hunts, by place. pos: where each stood a second ago. charge: the bulls that run now
 const hntMem = { keys: null, last: 0, pos: {}, clicks: {}, knocks: {}, hits: {}, gored: {}, charge: {}, prints: {}, dead: {}, failed: {}, summoning: false }
@@ -371,7 +371,7 @@ function hntShowGround(s, run, here) {
       shown[i] = true
       left--
       let x = Math.floor(a[0]), z = Math.floor(a[1])
-      opsCmd(s, run.dim, `particle minecraft:dust{color:[0.25,0.1,0.05],scale:1.3} ${a[0].toFixed(2)} ${opsHigh(s, run, x, z) + 0.1} ${a[1].toFixed(2)} 0.06 0 0.06 0 3`)
+      opsCmd(s, run.dim, `particle minecraft:dust{color:[0.6,0.16,0.08],scale:1.9} ${a[0].toFixed(2)} ${opsHigh(s, run, x, z) + 0.1} ${a[1].toFixed(2)} 0.06 0 0.06 0 3`)
     })
   })
 }

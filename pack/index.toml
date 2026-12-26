@@ -17342,7 +17342,7 @@ hash = "d4e2ed46f0ca6938b1867d9f68aa15561d606be46e0706fe222e12ae4fd775ea"
 
 [[files]]
 file = "kubejs/server_scripts/dune_hunt.js"
-hash = "eac6803b4c996675fff84f86082904df2f9aaba18000c2414edf0d2cd3a6ec59"
+hash = "22462399d9b6020e6ba8e1ef75bf8399086cf8ad1eb5fa420b1f1589f47f8146"
 
 [[files]]
 file = "kubejs/server_scripts/dune_hunt_engine.js"
@@ -17474,7 +17474,7 @@ hash = "20e521464b888c4dc524df3837eb73cc24369f87d22df3c13ef5a6355d8f2612"
 
 [[files]]
 file = "kubejs/server_scripts/dune_presage.js"
-hash = "3fdbda42227caecfb0e551031caadc5e20c7121f12ab2c4b6b2618dc4c467eee"
+hash = "ce97213ba4dad75acb50710dd4615db8779d1f4029bb791f339b7f302c4170c5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_presage_engine.js"
