@@ -141,9 +141,9 @@ function opsSpot(s, at, spread, taken) {
     if (!best || y < best[1]) best = [x, y, z]
   }
   if (best) return best
-  // water all around: side by side from the middle
+  // water all around: side by side from the middle, on both sides, never on ground that is not loaded
   let x = at.x
-  while (!free(x, at.z)) x += 2
+  for (let i = 1; i < 64 && !(free(x, at.z) && opsLoaded(s, { dim: at.dim, x: x, z: at.z })); i++) x = at.x + (i % 2 ? i + 1 : -i)
   return [x, opsHigh(s, at, x, at.z), at.z]
 }
 

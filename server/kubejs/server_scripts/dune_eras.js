@@ -67,7 +67,8 @@ function eraCard(s, p) {
     let have = m.ways.map(w => w[1] / w[2]).reduce((a, b) => Math.max(a, b), 0)
     p.tell(TR(m.done ? 'era.done' : 'era.todo', TR('era.goal.' + era.id + '.' + m.id), String(Math.floor(have * 100))).color(m.done ? 'green' : 'white'))
   })
-  era.hinges.forEach(h => {
+  // a question of the open vote is asked below, with its answers
+  era.hinges.filter(h => !(st.vote && st.vote.questions.some(q => q.id == h.id))).forEach(h => {
     let last = eraLast(st, h.id)
     p.tell(TR('era.hinge.' + h.id).color('yellow'))
     if (last) p.tell(TR('era.last', eraOption(h.id, last)).color('dark_gray'))
@@ -78,7 +79,9 @@ function eraCard(s, p) {
     p.tell(eraOpenLine(s, st))
     st.vote.questions.forEach(q => {
       let mine = (st.vote.votes[String(p.uuid)] || {})[q.id]
+      let mark = eraLast(st, q.id)
       p.tell(TR('era.hinge.' + q.id).color('white'))
+      if (mark && q.id != 'go') p.tell(TR('era.last', eraOption(q.id, mark)).color('dark_gray'))
       let buttons = []
       // the answer already given is told in words, not by its colour alone
       q.options.forEach(o => buttons.push(dvButton(mine == o ? 'era.choice.mine' : 'era.choice', mine == o ? 'green' : 'white',

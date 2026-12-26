@@ -40,7 +40,7 @@ const EXODUS_WORKS = {
   trade: {
     charter: [
       { id: 'ports', kind: 'ports', worlds: ['caladan', 'giedi', 'kaitain', 'salusa', 'wallach'], n: 3, price: 30 },
-      { id: 'trust', kind: 'deed', deeds: ['tender', 'enfeil_won'], n: 1 },
+      { id: 'trust', kind: 'deed', deeds: ['tender', 'enfeil_won', 'battle_enfeil'], n: 1 },
       { id: 'contract', kind: 'bring', items: [['dune:solari', 120], ['dunemm:spice', 32], ['minecraft:paper', 24]] }
     ],
     stores: [
@@ -51,7 +51,7 @@ const EXODUS_WORKS = {
   },
   arms: {
     escort: [
-      { id: 'raiders', kind: 'deed', deeds: ['raid', 'enfeil_won'], n: 1 },
+      { id: 'raiders', kind: 'deed', deeds: ['raid', 'enfeil_won', 'battle_enfeil'], n: 1 },
       { id: 'crews', kind: 'bring', items: [['minecraft:iron_ingot', 32], ['dunemm:spice_fuel', 8], ['minecraft:gunpowder', 16]] },
       { id: 'hunter', kind: 'deed', deeds: ['warden', 'last_act'], n: 1 }
     ],
@@ -85,11 +85,14 @@ function exodusTotals(x) {
   x.load.forEach(c => { out.used += EXODUS_CARGO[c] })
   return out
 }
-// A plan can still be changed while its first stage is not finished. After that the other plan is closed
+// A plan can still be changed while its first stage is not finished. After that the other plan is closed.
+// What was already paid or read for the plan left aside waits for it: a click never costs a deposit
 function exodusPick(x, work, plan) {
   const w = x.works[work]
   if (!EXODUS_WORKS[work] || !EXODUS_WORKS[work][plan] || x.saved || (w && (w.stage > 0 || w.plan == plan))) return false
-  x.works[work] = { plan: plan, stage: 0, got: {} }
+  const kept = Object.assign({}, w && w.kept)
+  if (w) kept[w.plan] = w.got
+  x.works[work] = { plan: plan, stage: 0, got: kept[plan] || {}, kept: kept }
   return true
 }
 // ends the stage. Returns 'stage', or 'plan' when the plan is finished
@@ -120,7 +123,7 @@ function exodusBeat(stage, w, held) {
 function exodusUse(id) {
   const name = id.split(':')[1] || id, ends = list => list.some(x => name.length >= x.length && name.lastIndexOf(x) == name.length - x.length)
   if (ends(['_bed'])) return 'bed'
-  if (ends(['lantern', '_lamp', 'glowglobe', 'glowstone', 'froglight'])) return 'light'
+  if (ends(['lantern', '_lamp', 'glowglobe', 'glowstone', 'froglight', 'torch'])) return 'light'
   if (ends(['cauldron', 'fluid_tank'])) return 'water'
   if (ends(['furnace', 'smoker', 'campfire'])) return 'kitchen'
   if (ends(['barrel', 'chest', 'crate', 'item_vault', 'shulker_box', 'racks', 'rack'])) return 'store'
