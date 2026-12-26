@@ -163,6 +163,13 @@ function m7Lead(s, st, en, goal) {
 }
 
 // ---------- lure ----------
+// An order stops a soldier for up to half a second: the same one is not given again before five seconds, unless the goal moved
+function m7Send(en, x, y, z) {
+  const all = opsMem.m7sent || (opsMem.m7sent = {}), id = String(en.uuid), old = all[id]
+  if (old && opsMem.clock - old.t < 5 && Math.hypot(old.x - x, old.z - z) < 3) return
+  all[id] = { x: x, z: z, t: opsMem.clock }
+  en.frontOrder('hold', x, y, z, '')
+}
 function m7Luring(s, run, st, step, at, players) {
   const home = { dim: st.dim, x: st.pen[0], z: st.pen[1] }
   if (!opsLoaded(s, home) || !players.some(p => Math.min(opsFar(p, home), opsFar(p, at)) <= OPS_WAKE)) return true
@@ -191,8 +198,8 @@ function m7Luring(s, run, st, step, at, players) {
     // he goes where the nearest one he sees goes: back to his place when nobody is close
     let lead = players.filter(p => !p.isCreative() && !p.isSpectator() && opsFar(p, { dim: st.dim, x: en.x, z: en.z }) < (p.isCrouching() ? 7 : 22))
       .sort((a, b) => en.distanceToEntity(a) - en.distanceToEntity(b))[0]
-    if (lead) en.frontOrder('hold', Math.floor(lead.x), Math.floor(lead.y), Math.floor(lead.z), '')
-    else if (opsMem.clock % 3 == 0) en.frontOrder('hold', home.x, opsHigh(s, home, home.x, home.z), home.z, '')
+    if (lead) m7Send(en, Math.floor(lead.x), Math.floor(lead.y), Math.floor(lead.z))
+    else if (opsMem.clock % 3 == 0) m7Send(en, home.x, opsHigh(s, home, home.x, home.z), home.z)
   })
   if (opsMem.clock % 2 == 0) for (let i = 0; i < 12; i++) {
     let x = Math.floor(at.x + Math.cos(i * Math.PI / 6) * M7_RING), z = Math.floor(at.z + Math.sin(i * Math.PI / 6) * M7_RING)
