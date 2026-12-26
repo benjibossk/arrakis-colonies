@@ -245,6 +245,7 @@ New act: planning with little, then improvising. Nearest: contracts under a rule
 Lore pages: "Fremkit", "Stilltent", "Paracompass", "Zensunni Wanderers".
 Files: new `dune_crossing_engine.js`, `dune_crossing.js`; `dune_survival.js`, `dune_storms.js`.
 Risk: it becomes a long walk. Legs stay under 150 blocks and count for nothing without a problem.
+**Built, and shorter than hoped.** From the script, not from play: 6 min to choose the pack, then five legs of 1.5 min of walking and about 1.9 min of problem, so 23 min for a crossing and not 30. The nine are **3.5 h planned**, not 4.5 h. No waiting is counted. With the habit of section 5 (a quarter to a half of a plan is really played), the explorer gains **0.9 to 1.7 h**, the fighter with six 0.6 to 1.2 h, the colony with three 0.3 to 0.6 h, the builder with two 0.2 to 0.4 h. The table above keeps the first hope, for comparison. See "Crossings (built)" in `MORE_CONTENT.md`.
 
 **7. Reading the deep sand.** Before a spice blow, a mass swells under the sand. The player sets three sounding rods, compares the answers, finds the centre and the hour, and decides whom to send or to warn. 10 fields at 15 min.
 New act: measuring and deducing. Nearest: the puzzle of a dig, on a fixed site.
