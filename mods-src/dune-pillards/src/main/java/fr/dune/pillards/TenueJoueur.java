@@ -44,7 +44,8 @@ import java.util.regex.Pattern;
 final class TenueJoueur<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
     private static final Pattern PIECE = Pattern.compile(
         "(?:dune:(?!stillsuit)|dunemm:(?=stillsuit))"
-            + "(atreides|harkonnen|corrino|fremen_war|fremen|smugglers|bene_gesserit|stillsuit)_(helmet|chestplate|leggings|boots)");
+            + "(atreides|harkonnen|corrino|fremen_war|fremen|smugglers|bene_gesserit|stillsuit"
+            + "|fishspeaker|fishcommander|facedancer|tleilaxu|matre|matretrooper|rakispriest|tegveteran)_(helmet|chestplate|leggings|boots)");
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.HEAD};
 
     /** One armour piece, baked once per resource load for each arm width. */

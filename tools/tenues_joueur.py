@@ -19,18 +19,26 @@ REFS = dict(
     atreides=('at_garde', 'atreides', 'knight'), harkonnen=('hk_garde', 'harkonnen', 'knight'), corrino=('co_garde', 'corrino', 'knight'),
     fremen=('fr_garde', 'fremen', 'knight'), fremen_war=('fw_garde', 'fremenwar', 'knight'), smugglers=('ct_garde', 'contrebande', 'knight'),
     bene_gesserit=('bg_noble', 'benegesserit', 'noble'), stillsuit=('ds_porteur', None, None))
+# troops of the late eras (errants_dune.py): dune:<job>_<piece>, costumes sold by the caravans once their mission is won
+ERRANTS = ('fishspeaker', 'fishcommander', 'facedancer', 'tleilaxu', 'matre', 'matretrooper', 'rakispriest', 'tegveteran')
+REFS.update({j: ('er_'+j, 'errants', j) for j in ERRANTS})
+COLS = ('er_facedancer', 'er_matre')                       # bare heads: the hood thrown back or the high collar is the head piece
 SLOTS = ('helmet', 'chestplate', 'leggings', 'boots')
 TROIS = ('helmet', 'chestplate', 'leggings')
-ICONES = dict(atreides=TROIS, harkonnen=TROIS, corrino=TROIS, smugglers=TROIS, bene_gesserit=('helmet',), stillsuit=SLOTS)   # icons taken from the outfit; armures_dune.py draws the others
+ICONES = dict(atreides=TROIS, harkonnen=TROIS, corrino=TROIS, smugglers=TROIS, bene_gesserit=('helmet',), stillsuit=SLOTS, **{j: SLOTS for j in ERRANTS})   # icons taken from the outfit; armures_dune.py draws the others
 PEAUX = ('peau', 'peau_h', 'peau_c', 'peau_f')            # NPC skin: nose, ears
 GROW = .33                                                # shell: just above the outer layer of a player skin (.25)
-FERMES = ('atreides', 'harkonnen', 'corrino')              # closed helmets: the outer head layer of the skin is hidden
+FERMES = ('atreides', 'harkonnen', 'corrino', 'fishcommander')   # closed helmets: the outer head layer of the skin is hidden
 TAILLE, BOTTE = 8.9, 5.9                                  # a body part starting lower hangs from the belt; a leg part starting lower is the boot
 
 
 def piece(nom, q):
     """armour slot of one relief part, None = belongs to the NPC's own head"""
     if q['m'] in PEAUX or (nom.startswith('bg_') and q['m'] == 'lueur_b'): return None            # nose, ears, painted eyes
+    if nom.startswith('er_'):
+        import habitants_dune as H, errants_dune as E
+        if q['o'] != 'body' and q['m'] in (H.P[E.METIERS[nom[3:]][1]]['p'], 'er_ras', 'er_iris'): return None      # painted skin, cropped hair, orange eyes
+        if nom in COLS and q['o'] == 'body' and q['y'] < -1: return 'helmet'
     if q['o'] == 'head': return 'helmet'
     if q['o'].endswith('arm'): return 'chestplate'
     if q['o'] == 'body':
@@ -96,12 +104,13 @@ def decoupe(r, src, peau):
 
 def modeles():
     """faction -> (generator object, NPC skin)"""
-    import habitants_dune as H, tenue_guerre_fremen as G, tenue_distille as D
+    import habitants_dune as H, tenue_guerre_fremen as G, tenue_distille as D, errants_dune as E
     from relief_pillards import R
     out = {}
     for fac, (nom, _, _) in REFS.items():
         h, cl = nom.split('_'); r = R(nom)
         if h == 'fw': getattr(G, cl)(r, G.PAL); peau = G.peau(cl)
+        elif h == 'er': dessin, p, *_ = E.METIERS[cl]; dessin(r); peau = H.base(p, 'garde', 'a', False)   # the wide arms of the skin, also for a woman
         elif h == 'ds': D.corps(r); peau = D.peau()
         else:
             H.bg_robe(r, H.P[h], cl in H.BG_CL) if h == 'bg' else H.CL[cl](r, H.P[h], h)
@@ -124,6 +133,17 @@ def ecrire(reliefs):
 
 
 # ---------------------------------------------------------------- what the mod does with the file, for checks and previews
+def repli(fac):
+    """flat fallback of a late era set (shown only if its relief is missing): the clothes painted on the skin of the NPC"""
+    import habitants_dune as H, errants_dune as E
+    pal = E.METIERS[fac][1]; peau = H.base(pal, 'garde', 'a', False); l1, l2 = Image.new('RGBA', (64, 32)), Image.new('RGBA', (64, 32))
+    for z in ((16, 16, 40, 32), (40, 16, 56, 27)): l1.paste(peau.crop(z), z[:2])
+    l1.paste(peau.crop((0, 28, 16, 32)), (0, 28)); l2.paste(peau.crop((0, 16, 16, 28)), (0, 16)); l2.paste(peau.crop((16, 28, 40, 32)), (16, 28))
+    tissu = H.rgb(E.MAT[H.P[pal]['a']])+(255,)
+    for z in ((8, 0, 16, 8), (0, 8, 32, 10), (0, 10, 8, 16), (16, 10, 32, 16)): l1.paste(tissu, z)
+    return l1, l2
+
+
 def porte(j, slots=SLOTS, slim=False):
     """the parts drawn for these worn pieces: same filter and same slim override as TenueJoueur.java"""
     parts = []
