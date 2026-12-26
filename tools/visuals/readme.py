@@ -109,34 +109,35 @@ def status(c):
             ('IN THE PACK', 'Six Houses with their own gear, colony style and story. Seven worlds to visit. '
              'Worms, spice, ships, a war between the Houses, spice prices that follow it, a carryall that '
              'lifts a harvester, four great schools, contracts, duels and late-game events. The war story: House '
-             'leaders, fronts, shared missions, a great battle, convoys, outposts and two ages.', ATREIDES),
+             'leaders, six kinds of front, shared missions, a great battle, raids, digs, the colony in the war '
+             'and five ages.', ATREIDES),
             ('LIGHTLY TESTED', 'Checked by one player in game, and by simulated players for server load. No '
-             'session yet with two real players at once. The war story was played by one bot-driven client, with '
-             'travel skipped. Gamepad never tried with a real pad.', CORRINO),
-            ('IN PROGRESS', 'The later ages of the story. More fronts, contracts, a war that reaches the '
-             'colonies, war goods, raids and searches. Not in the pack yet.', FREMEN),
-            ('NOT DONE', 'Tuned quest costs and pace, proofread translations, art by real artists, a release '
+             'session yet with two real players at once. Not yet played: the colony war with a real colony, a '
+             'raid from start to end on a fort, a harvest front. Gamepad never tried with a real pad.', CORRINO),
+            ('NOT DONE', 'Tuned quest costs and pace, proofread translations beyond French, art by real artists, a release '
              'approved on CurseForge.', HARKONNEN)):
         y = grid_cards(c, y + 1, [(head, t, col)], 1)
     return y
 
 WAR = [
     ('LEADERS', 'Each House has one, who plans, announces and answers. /dune_leaders', ATREIDES),
-    ('THE FRONT', 'Supply a depot, raise squads, command them with a baton. /dune_front', HARKONNEN),
+    ('THE FRONT', 'Attack, hold, harvest, sabotage, ambush or evacuate. /dune_front', HARKONNEN),
     ('GREAT BATTLE', 'Opens after front operations are won: guns, charges, vehicles. /dune_battle', CORRINO),
     ('SHARED MISSIONS', 'Two ways to win each one. /dune_mission', FREMEN),
-    ('THE AGES', 'Council, chronicle and legacies. Two ages so far. /dune_era', BENE_GESSERIT),
+    ('THE FIVE AGES', 'Choices, endings, then a new cycle with legacies. /dune_era', BENE_GESSERIT),
     ('CONVOYS, OUTPOSTS', 'A real road and an escort; posts to feed and defend. /dune_convoy, /dune_outpost', SANDST),
     ('COMPANIES, PLANS', 'Squads from your barracks; rare plans in three fragments. /dune_company, /dune_plans', SMUGGLERS),
     ('TRADE, CHAMPIONS', 'Crates between worlds, factory orders, six duels. /dune_trade, /dune_champion', CORRINO),
+    ('RAIDS AND DIGS', 'Get into a fort unseen; open an old site. /dune_raid, /dune_dig', ATREIDES),
+    ('TOWN AND CONTRACTS', 'Your colony in the war; cargoes with a rule. /dune_town, /dune_contracts', FREMEN),
 ]
 
 def war(c):
     y = c.heading('THE WAR STORY', 'The war between the Houses, played: from the first operation to the '
                   'council that closes an age.')
     y = grid_cards(c, y + 3, WAR, 2)
-    return grid_cards(c, y, [('NOT TESTED YET', 'Two real players, sneaking actions, five of the six champions, '
-                              'companies with a real barracks.', HARKONNEN)], 1)
+    return grid_cards(c, y, [('NOT PLAYED YET', 'Two real players, the colony war with a real colony, a raid from start '
+                              'to end on a fort, a harvest front.', HARKONNEN)], 1)
 
 # name, house texture, colour, start world, difficulty out of 5, its word, a few words
 HOUSES = [
