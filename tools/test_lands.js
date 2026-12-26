@@ -2,7 +2,7 @@
 // First the rules alone, with a fixed seed and stand-in players; then the game side on the false server (fake_game.js).
 // The stand-in players are guesses: they rank the plans, they do not measure the game.
 // At the end, the same checks on scripts broken on purpose: each defect must be seen.
-const assert = require('assert'), vm = require('vm'), fs = require('fs')
+const assert = require('assert'), vm = require('vm'), fs = require('fs'), path = require('path')
 const { makeWorld, boot, player, seconds, kill, tagged, restart, read } = require('./fake_game.js')
 let seed = 1
 const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296 }
@@ -211,7 +211,7 @@ HOUSES.forEach(house => Object.keys(R.LANDS_RULES).forEach(land => HOUSES.concat
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js',
   'dune_lands.js', 'dune_lands_engine.js', 'dune_outpost.js']
 const NAMES = ['landsGet', 'landsMem', 'landsStart', 'landsPlan', 'landsGo', 'landsDig', 'landsScout', 'landsFill', 'landsStop', 'landsTalk', 'landsDeal', 'landsStorm', 'landsAnswer', 'landsCard', 'landsTable',
-  'landsPlans', 'landsTest', 'landsPoint', 'landsPosts', 'landsCovers', 'landsDawn', 'landsPick', 'landsMine', 'frontForceOpen', 'frontSite', 'frontMem', 'outpostGet', 'warGet', 'warPut']
+  'landsPlans', 'landsTest', 'landsPoint', 'landsPosts', 'landsCovers', 'landsDawn', 'landsPick', 'landsHolds', 'landsMine', 'frontForceOpen', 'frontSite', 'frontMem', 'outpostGet', 'warGet', 'warPut']
 const NATURAL = id => id == 'minecraft:sand' || id == 'minecraft:air' || id == 'minecraft:sandstone'
 const EXTRA = {
   deepNatural: NATURAL, deepRock: () => false, leadName: h => 'lead ' + h,
@@ -587,6 +587,17 @@ function testGround() {
     assert(!t.op().site.firm && t.op().site.x != x, 'in a base')
   }
 }
+// ---------- the soldiers' camps of the world ----------
+function testCamps() {
+  LANDS.forEach((land, l) => [0, 1, 2].forEach(k => {
+    const seed = 300 + k + l * 10, free = open(land, '', 1, seed), at = spotsOf(free)[0]
+    const camp = [{ id: 'c', f: 'harkonnen', dim: 'dune:arrakis', x: at.x, z: at.z }]
+    const t = open(land, '', 1, seed, w => { w.data.dune_camps = JSON.stringify(camp) })
+    spotsOf(t).forEach(p => assert(Math.hypot(p.x - at.x, p.z - at.z) >= 80, land + ': the site is taken in a camp'))
+    assert(t.api.g.landsHolds(t.api.s, spotsOf(t)[0].x, spotsOf(t)[0].z, 80) && !t.api.g.landsHolds(t.api.s, 90000, 90000, 80))
+  }))
+  assert(/landsHolds\(s, x, z/.test(require('fs').readFileSync(require('path').join(__dirname, '../server/kubejs/server_scripts/dune_camps.js'), 'utf8')), 'camps ignore the lands')
+}
 // ---------- a fight that stands still ----------
 function testStill() {
   ;[['imperial_basin', 'wall'], ['habbanya', 'fight']].forEach(([land, plan], l) => {
@@ -680,6 +691,19 @@ function testSignals() {
   v.again(); assert.strictEqual(JSON.stringify(v.op().signs), signs)
 }
 
+// the card shows three texts, then the reply window shows only the buttons: each one names its plan
+function testButtons() {
+  ;['habbanya', 'imperial_basin'].forEach(land => {
+    const t = open(land)
+    t.w.rows = []
+    t.api.g.landsCard(t.api.s, t.p)
+    const picks = t.w.rows.filter(q => q.translate == 'dune.lnd.button.plan')
+    assert.strictEqual(picks.length, 3, land + ': ' + picks.length + ' plan buttons')
+    picks.forEach(q => assert.strictEqual(q.with && q.with[0].translate, 'dune.lnd.plan.' + q.clickEvent.value.split(' ').pop(), land + ': a plan button does not name its plan'))
+  })
+  fs.readdirSync(__dirname + '/../server/kubejs/assets/dune/lang').forEach(f => assert(JSON.parse(fs.readFileSync(__dirname + '/../server/kubejs/assets/dune/lang/' + f, 'utf8'))['dune.lnd.button.plan'].indexOf('%s') >= 0, f + ': the plan button has no room for the name'))
+}
+
 // ---------- the same checks on broken scripts: each defect must be seen ----------
 const ENGINE = 'dune_lands_engine.js', GAME = 'dune_lands.js'
 const DEFECTS = [
@@ -706,9 +730,11 @@ const DEFECTS = [
   ['the two who sell honestly do not agree', testRiddle, ENGINE, 'told(op.posts[landsNext(i)].want)', "told(o.want)"],
   ['the liar tells the truth about himself', testRiddle, ENGINE, 'self: told(o.want)', 'self: o.want'],
   ['the words read are turned round', testWords, GAME, "say('lnd.talk.wants', landsPostName(next), landsThing(word.next))", "say('lnd.talk.wants', landsPostName(next), landsThing(word.self))"],
-  ['the card forgets the words', testWords, GAME, "p.tell(TR('lnd.heard',", "void (TR('lnd.heard',"]
+  ['the card forgets the words', testWords, GAME, "p.tell(TR('lnd.heard',", "void (TR('lnd.heard',"],
+  ['a site in a camp', testCamps, GAME, 'camps.some(c => Math.hypot(c.x - q.x, c.z - q.z) < LANDS_CAMP)', 'false'],
+  ['three buttons alike', testButtons, GAME, ", TO('lnd.plan.' + plan))", ')']
 ]
-const TESTS = [testBasinRules, testErgRules, testRiddle, testWarRules, testGame, testWords, testGround, testStill, testCover, testSignals]
+const TESTS = [testBasinRules, testErgRules, testRiddle, testWarRules, testGame, testWords, testGround, testStill, testCover, testSignals, testButtons, testCamps]
 TESTS.forEach(f => f())
 console.log(`lands: rules, both lands, ground, restarts and refusals hold; at most ${most} soldiers`)
 const real = fs.readFileSync, flat = f => read(f).replace(/\r/g, '')
@@ -724,3 +750,17 @@ DEFECTS.forEach(([name, test, file, from, to]) => {
 })
 assert.strictEqual(missed, 0, missed + ' defects not seen')
 console.log(`lands ok, ${DEFECTS.length} defects put back and all seen`)
+
+// closed until an operator opens them; an operation already begun can be finished
+{
+  const src = fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_lands.js'), 'utf8')
+  const cut = src.slice(src.indexOf('function landsLive'), src.indexOf('// For the operators. go'))
+  let on = false, mine = null, ran = 0, told = 0
+  const box = vm.createContext({ TR: () => ({ color: () => 0 }), landsMine: () => mine })
+  vm.runInContext(cut, box)
+  const s = { persistentData: { getBoolean: () => on } }, p = { tell: () => told++ }, go = () => box.landsGate(s, p, () => ran++)
+  go(); if (ran != 0 || told != 1) throw new Error('the lands are open without an operator')
+  mine = {}; go(); if (ran != 1) throw new Error('an operation already begun cannot be finished')
+  mine = null; on = true; go(); if (ran != 2) throw new Error('the lands stay shut after /dune_lands on')
+  if (!/scheduleInTicks\(1, \(\) => landsGate\(/.test(src)) throw new Error('a command of the lands goes round the gate')
+}

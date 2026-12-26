@@ -7866,7 +7866,7 @@
   "dune.lnd.idle": "Ninguém veio por seis dias de guerra. Operação encerrada: %s",
   "dune.lnd.hired": "Os cavadores fizeram buracos rasos: meio abrigo em toda parte. Um muro de verdade é melhor.",
   "dune.lnd.button.open": "[Preparar esta terra]",
-  "dune.lnd.button.plan": "[Escolher este plano]",
+  "dune.lnd.button.plan": "[Escolher: %s]",
   "dune.lnd.button.plans": "[Ver os planos]",
   "dune.lnd.button.launch": "[Lançar]",
   "dune.lnd.button.hire": "[Contratar cavadores: %s solaris]",

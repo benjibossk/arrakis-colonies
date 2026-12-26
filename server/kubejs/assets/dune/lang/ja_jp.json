@@ -7866,7 +7866,7 @@
   "dune.lnd.idle": "戦争の六日間、誰も来ませんでした。作戦終了: %s",
   "dune.lnd.hired": "作業員が浅い穴を掘りました。どこでも半分の遮蔽になります。本物の壁の方が優れています。",
   "dune.lnd.button.open": "[この土地を準備する]",
-  "dune.lnd.button.plan": "[この計画を選ぶ]",
+  "dune.lnd.button.plan": "[%sを選ぶ]",
   "dune.lnd.button.plans": "[計画を見る]",
   "dune.lnd.button.launch": "[開始]",
   "dune.lnd.button.hire": "[作業員を雇う: %sソラリ]",

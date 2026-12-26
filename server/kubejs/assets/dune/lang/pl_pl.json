@@ -7866,7 +7866,7 @@
   "dune.lnd.idle": "Nikt nie przyszedł przez sześć dni wojny. Operacja zamknięta: %s",
   "dune.lnd.hired": "Kopacze zrobili płytkie doły: wszędzie połowa osłony. Prawdziwy mur jest lepszy.",
   "dune.lnd.button.open": "[Przygotuj tę ziemię]",
-  "dune.lnd.button.plan": "[Wybierz ten plan]",
+  "dune.lnd.button.plan": "[Wybierz: %s]",
   "dune.lnd.button.plans": "[Zobacz plany]",
   "dune.lnd.button.launch": "[Ruszaj]",
   "dune.lnd.button.hire": "[Najmij kopaczy: %s solari]",

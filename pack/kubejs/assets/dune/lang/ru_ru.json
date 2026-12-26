@@ -7866,7 +7866,7 @@
   "dune.lnd.idle": "Шесть дней войны никто не приходил. Операция закрыта: %s",
   "dune.lnd.hired": "Землекопы вырыли мелкие ямы: везде половина укрытия. Настоящая стена лучше.",
   "dune.lnd.button.open": "[Готовить эту землю]",
-  "dune.lnd.button.plan": "[Выбрать этот план]",
+  "dune.lnd.button.plan": "[Выбрать: %s]",
   "dune.lnd.button.plans": "[Смотреть планы]",
   "dune.lnd.button.launch": "[Начать]",
   "dune.lnd.button.hire": "[Нанять землекопов: %s солари]",

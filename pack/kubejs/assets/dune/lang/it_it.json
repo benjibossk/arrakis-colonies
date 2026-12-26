@@ -7866,7 +7866,7 @@
   "dune.lnd.idle": "Nessuno è venuto per sei giorni di guerra. Operazione chiusa: %s",
   "dune.lnd.hired": "Gli scavatori hanno fatto buche poco profonde: mezzo riparo ovunque. Un vero muro è meglio.",
   "dune.lnd.button.open": "[Preparare questa terra]",
-  "dune.lnd.button.plan": "[Scegliere questo piano]",
+  "dune.lnd.button.plan": "[Scegli: %s]",
   "dune.lnd.button.plans": "[Vedere i piani]",
   "dune.lnd.button.launch": "[Lanciare]",
   "dune.lnd.button.hire": "[Assumere scavatori: %s solari]",

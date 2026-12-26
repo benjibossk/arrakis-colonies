@@ -33,7 +33,7 @@ const landsNear = (s, op) => op.site ? fieldNear(s, op.site, 90).filter(p => get
 const LANDS_HOMES = ['arrakis_sites', 'fremen_village', 'harvester_harkonnen', 'harvester_smugglers', 'thopter_landing', 'arrakeen', 'carthag', 'alia_temple',
   'imperial_keep', 'veterans_district', 'terraformer', 'guild_house']
 const LANDS_ALONE = 5 // chunks
-const LANDS_LOOKS = 12, LANDS_MOVES = 5, LANDS_HEIGHTS = 60 // looks at one site, sites, natural heights read in one choice
+const LANDS_LOOKS = 12, LANDS_MOVES = 5, LANDS_HEIGHTS = 60, LANDS_CAMP = 80 // looks at one site, sites, natural heights read in one choice
 function landsHomes(level) {
   const state = level.getChunkSource().getGeneratorState(), sets = []
   state.possibleStructureSets().forEach(h => { if (LANDS_HOMES.indexOf(String(h.getRegisteredName()).replace('dune:', '')) >= 0) sets.push(h) })
@@ -41,6 +41,11 @@ function landsHomes(level) {
 }
 // Open sand 270 to 400 blocks away, further after two bad sites, clear of everything the war already placed and of the
 // places of the world. No chunk is loaded for it: the heights are those of the generator, few, and the ground is judged on the spot
+// a soldiers' camp of the world is never set up in the middle of a land operation, nor the reverse
+function landsHolds(s, x, z, d) {
+  return landsOps(s).some(q => !!q.site && landsSpots(q.land, q.site).some(a => Math.hypot(a.x - x, a.z - z) < d))
+}
+
 function landsPick(s, op, p) {
   const level = frontLevel(s), points = frontColonies(s), front = frontSite(s), field = typeof battleSite == 'function' ? battleSite(s) : null
   const from = p && String(p.level.dimension) == FRONT_DIM ? p : duneOrigin(s), sides = [[1, 0], [0, 1], [-1, 0], [0, -1]], further = 1 + Math.floor((op.moves || 0) / 2)
@@ -50,12 +55,14 @@ function landsPick(s, op, p) {
   if (field) battlePoints(field).forEach(q => points.push({ x: q.x, z: q.z }))
   if (front) points.push({ x: front.x, z: front.z })
   landsOps(s).filter(q => q !== op && !!q.site).forEach(q => points.push({ x: q.site.x, z: q.site.z }))
+  const camps = JSON.parse(String(s.persistentData.getString('dune_camps') || '[]')).filter(c => c.dim == FRONT_DIM)
   for (let i = 0; i < 120; i++) {
     let a = Math.random() * Math.PI * 2, d = (270 + Math.random() * (130 + i * 3)) * further
     let x = Math.floor(from.x + Math.cos(a) * d), z = Math.floor(from.z + Math.sin(a) * d), dir = sides[i % 4]
     if (!frontClear(points, x, z) || !frontErg(level, x, z)) continue
     let site = { x: x, z: z, dx: dir[0], dz: dir[1], firm: false, built: [] }, spots = landsSpots(op.land, site)
     if (spots.some(q => !frontErg(level, Math.floor(q.x), Math.floor(q.z))) || (op.land == 'habbanya' ? spots : [site, spots[4]]).some(q => home(q))) continue
+    if (spots.some(q => camps.some(c => Math.hypot(c.x - q.x, c.z - q.z) < LANDS_CAMP))) continue
     if (!spare) spare = site
     if (read >= LANDS_HEIGHTS) break
     let flat = spots.every(q => {
@@ -172,7 +179,7 @@ function landsPlans(s, p, op) {
     p.tell(TR('lnd.cost', Object.keys(price).length ? landsCost(price) : TR('lnd.cost.none')).color('gray'))
     p.tell(TR('lnd.risk', TR('lnd.risk.' + plan)).color('gray'))
     p.tell(TR('lnd.gain', TR('lnd.gain.' + plan), LANDS_HELD[plan]).color('gray'))
-    if (op.plan != plan) dvTellraw(s, p, [dvButton('lnd.button.plan', 'green', '/dune_lands plan ' + plan)])
+    if (op.plan != plan) dvTellraw(s, p, [dvButton('lnd.button.plan', 'green', '/dune_lands plan ' + plan, TO('lnd.plan.' + plan))])
   })
   landsFact(p, op)
 }
@@ -780,6 +787,13 @@ PlayerEvents.loggedIn(e => {
 })
 
 // ---------- commands ----------
+// Closed until the battles have been won in play: an operator opens them with /dune_lands on
+function landsLive(s) { return s.persistentData.getBoolean('dune_lands_on') == true }
+function landsGate(s, p, fn) {
+  // an operation already begun can always be finished
+  if (landsLive(s) || landsMine(s, p)) fn(s, p)
+  else p.tell(TR('front.closed').color('gray'))
+}
 // For the operators. go: to the ground; cover: full walls in the figures only; fact: tells the hidden fact;
 // alarm: hunters; win, lose; day: one war day for the leaders' answers only
 function landsTest(s, p, what) {
@@ -807,7 +821,7 @@ ServerEvents.commandRegistry(e => {
   const later = fn => c => {
     const p = c.source.player
     if (!p) return 0
-    p.server.scheduleInTicks(1, () => fn(p.server, p))
+    p.server.scheduleInTicks(1, () => landsGate(p.server, p, fn))
     return 1
   }
   let root = C.literal('dune_lands').executes(later(landsCard)), open = C.literal('open'), plan = C.literal('plan'), answer = C.literal('answer')
@@ -824,6 +838,12 @@ ServerEvents.commandRegistry(e => {
   })
   Array.from(['go', 'cover', 'fact', 'alarm', 'win', 'lose', 'day']).forEach(what => {
     root = root.then(C.literal(what).requires(x => x.hasPermission(2)).executes(later((s, p) => landsTest(s, p, what))))
+  })
+  Array.from(['on', 'off']).forEach(what => {
+    root = root.then(C.literal(what).requires(x => x.hasPermission(2)).executes(c => {
+      c.source.server.persistentData.putBoolean('dune_lands_on', what == 'on')
+      return 1
+    }))
   })
   e.register(root)
 })

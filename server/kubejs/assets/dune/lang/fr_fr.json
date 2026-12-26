@@ -7866,7 +7866,7 @@
   "dune.lnd.idle": "Personne n'est venu depuis six jours de guerre. Opération close : %s",
   "dune.lnd.hired": "Les terrassiers ont creusé des trous peu profonds : un demi-abri partout. Un vrai mur vaut mieux.",
   "dune.lnd.button.open": "[Préparer cette terre]",
-  "dune.lnd.button.plan": "[Choisir ce plan]",
+  "dune.lnd.button.plan": "[Choisir : %s]",
   "dune.lnd.button.plans": "[Voir les plans]",
   "dune.lnd.button.launch": "[Lancer]",
   "dune.lnd.button.hire": "[Engager des terrassiers : %s solaris]",

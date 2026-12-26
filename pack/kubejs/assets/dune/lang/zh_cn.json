@@ -7866,7 +7866,7 @@
   "dune.lnd.idle": "六个战争日没有人来。行动已结束:%s",
   "dune.lnd.hired": "挖掘工挖了浅坑:处处都有一半掩护。真正的墙更好。",
   "dune.lnd.button.open": "[准备这块土地]",
-  "dune.lnd.button.plan": "[选择这个计划]",
+  "dune.lnd.button.plan": "[选择：%s]",
   "dune.lnd.button.plans": "[查看计划]",
   "dune.lnd.button.launch": "[开始]",
   "dune.lnd.button.hire": "[雇挖掘工:%s索拉里]",

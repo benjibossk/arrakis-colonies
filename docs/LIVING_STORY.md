@@ -444,11 +444,13 @@ Rules in `dune_leaders_engine.js`, game link in `dune_leaders.js`, tests in `too
 
 ### 5.8 Each land its own rule of war (first slice: two of eight)
 
-**Played once, by one tester, with teleports and operator commands.** No real length was measured, and nobody has played either land from start to end without help.
+**Closed by default.** The button on the war table and the commands stay shut until an operator types `/dune_lands on`; `/dune_lands off` shuts them again, and an operation already begun can still be finished. They open once both battles have been won in play.
+
+**Played twice, by one tester, with teleports and operator commands.** No real length was measured, and nobody has played either land from start to end without help.
 
 - Seen in the game: the way in, three plank walls counted at the Imperial Basin, one assault that failed with two men left, the purse of Habbanya won without a battle with real clicks, restarts during the work and during the crossing without a soldier too many.
 - Not seen: a victory by arms (the Basin was won by command), the gifts, the hunters, the answer of the leader, two players. Habbanya by force could not be finished: a post stood on a rock spire.
-- Rewritten since, and **not played again**: the choice of the ground, the net for dead fights, Habbanya by force, the words of the captains, the second click without cover.
+- Second test: ten grounds opened, all of them passable on foot by the reading of the terrain; a refusal gives the stores back; walking away for a minute stops the fight and keeps the men. **Habbanya by force is still the same fight three times**, and six soldiers against six fall in seconds: it was never won with normal gear. The net for dead fights and the second click without cover were not seen.
 
 Neither land has a page of its own in the wiki export: the names come from the books, these rules are ours. Rules: `dune_lands_engine.js`; game: `dune_lands.js`; test: `tools/test_lands.js`. Players enter by the button of `/dune_war` or by `/dune_lands`.
 

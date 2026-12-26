@@ -246,7 +246,9 @@ function warShow(s, p) {
   if (st.ruler) p.tell(TR('war.line.ruler', warHouse(st.ruler)).color('gold'))
   if (mine) { warShowOrder(s, p, st); defectOffers(s, p) }
   else p.tell(TR('war.houseless').color('gray'))
-  dvTellraw(s, p, [warBoardButton(), ' ', dvButton('lead.button.list', 'gold', '/dune_leaders'), ' ', dvButton('lnd.button.card', 'green', '/dune_lands')])
+  const row = [warBoardButton(), ' ', dvButton('lead.button.list', 'gold', '/dune_leaders')]
+  if (typeof landsLive == 'function' && landsLive(s)) row.push(' ', dvButton('lnd.button.card', 'green', '/dune_lands')) // dune_lands.js
+  dvTellraw(s, p, row)
 }
 
 PlayerEvents.loggedIn(e => {

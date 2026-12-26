@@ -7866,7 +7866,7 @@
   "dune.lnd.idle": "Sechs Kriegstage lang kam niemand. Unternehmen beendet: %s",
   "dune.lnd.hired": "Die Gräber haben flache Löcher ausgehoben: überall halbe Deckung. Eine echte Mauer ist besser.",
   "dune.lnd.button.open": "[Dieses Land vorbereiten]",
-  "dune.lnd.button.plan": "[Diesen Plan wählen]",
+  "dune.lnd.button.plan": "[Wählen: %s]",
   "dune.lnd.button.plans": "[Pläne ansehen]",
   "dune.lnd.button.launch": "[Angreifen]",
   "dune.lnd.button.hire": "[Gräber anheuern: %s Solari]",

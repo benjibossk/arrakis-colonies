@@ -7866,7 +7866,7 @@
   "dune.lnd.idle": "전쟁 엿새 동안 아무도 오지 않았습니다. 작전 종료: %s",
   "dune.lnd.hired": "일꾼들이 얕은 구덩이를 팠습니다. 어디서나 절반의 엄폐입니다. 진짜 벽이 더 낫습니다.",
   "dune.lnd.button.open": "[이 땅을 준비하기]",
-  "dune.lnd.button.plan": "[이 계획 고르기]",
+  "dune.lnd.button.plan": "[%s 고르기]",
   "dune.lnd.button.plans": "[계획 보기]",
   "dune.lnd.button.launch": "[시작]",
   "dune.lnd.button.hire": "[일꾼 고용: %s솔라리]",

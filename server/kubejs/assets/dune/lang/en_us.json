@@ -7866,7 +7866,7 @@
   "dune.lnd.idle": "Nobody came for six war days. Operation closed: %s",
   "dune.lnd.hired": "The diggers have made shallow holes: half a cover everywhere. A real wall is better.",
   "dune.lnd.button.open": "[Prepare this land]",
-  "dune.lnd.button.plan": "[Choose this plan]",
+  "dune.lnd.button.plan": "[Choose: %s]",
   "dune.lnd.button.plans": "[See the plans]",
   "dune.lnd.button.launch": "[Launch]",
   "dune.lnd.button.hire": "[Hire diggers: %s Solari]",
