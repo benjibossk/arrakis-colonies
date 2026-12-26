@@ -8,6 +8,10 @@ const SIX_TARGETS = ['create:brass_casing', 'create:andesite_casing', 'create:ra
 const SIX_LOOKS = { atreides: 'atreides', harkonnen: 'harkonnen', fremen: 'fremen', corrino: 'corrino', smugglers: 'contrebande' }
 const SIX_RIG = 'block_harvester'
 const SIX_RIG_SPOTS = [[0, 0], [0, 30], [0, -30], [-20, 0], [20, 0], [-20, 30], [20, -30], [-20, -30], [20, 30]]
+// Hilly ground around the planned place: flat sand is then looked for farther from the depot, nearest first
+const SIX_RIG_RINGS = [110, 135, 160, 185, 210]
+const SIX_RIG_TURNS = 16                             // directions tried on each ring, the planned one first
+const SIX_RIG_FAR = 4                                // flat places tried before the operation becomes a defence
 const SIX_RIG_WAIT = 900                             // seconds before a harvest without ground becomes a defence
 const SIX_THUMP = [80, 400]
 const SIX_WALLS = 24                                 // built columns around a post that make full walls
@@ -93,6 +97,47 @@ function sixGiveUp(s, st) {
   warPut(s, st)
   s.tell(TR('sf_turned', TR('war.land.' + st.front.land)).color('gold'))
 }
+// Candidate j of the wider search: the middle of the machine, or null once all have been seen
+function sixRigPlace(site, j) {
+  const ring = Math.floor(j / SIX_RIG_TURNS), k = j % SIX_RIG_TURNS
+  if (ring >= SIX_RIG_RINGS.length) return null
+  const a = Math.atan2(site.dz, site.dx) + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI * 2 / SIX_RIG_TURNS
+  return { x: Math.floor(site.x + Math.cos(a) * SIX_RIG_RINGS[ring]), z: Math.floor(site.z + Math.sin(a) * SIX_RIG_RINGS[ring]) }
+}
+// Read from the world generator, without loading a chunk: fifteen heights over the field of the machine
+function sixRigLevel(level, x, z) {
+  const src = level.getChunkSource()
+  let lo = 9999, hi = -9999
+  for (let u = 0; u < 3; u++) for (let v = 0; v < 5; v++) {
+    let y = Number(src.getGenerator().getBaseHeight(x - 25 + u * 25, z - 39 + Math.floor(v * 77 / 4), $Hauteur.WORLD_SURFACE_WG, level, src.randomState()))
+    lo = Math.min(lo, y); hi = Math.max(hi, y)
+  }
+  return hi - lo <= DEEP_ROUGH && hi <= DEEP_TOP
+}
+// A few looks at the relief a second; false once nothing is left to try
+function sixRigHunt(s, slot, site) {
+  const level = frontLevel(s), colonies = frontColonies(s)
+  let looks = 0
+  while (looks < 5) {
+    if (slot.far >= SIX_RIG_FAR) return false
+    let mid = sixRigPlace(site, slot.j)
+    if (!mid) return false
+    slot.j++
+    if (!frontClear(colonies, mid.x, mid.z) || !(frontErg(level, mid.x, mid.z) || deepBiome(level, mid.x, mid.z))) continue
+    looks++
+    if (!sixRigLevel(level, mid.x, mid.z)) continue
+    slot.far++
+    slot.site = sixRigSite(mid, 0)
+    return true
+  }
+  return true
+}
+// The machine stands away from where it was planned: the House is told where to go
+function sixRigTell(s, slot, site) {
+  if (slot.j === undefined) return
+  let at = sixRigMid(slot.site)
+  s.tell(TR('sf_rig_far', Math.round(Math.hypot(at.x - site.x, at.z - site.z)), direction(at.x - site.x, at.z - site.z)).color('gold'))
+}
 function sixRigSecond(s) {
   const slot = sixSlot(s)
   if (!slot && sixMem.clock % 5) return
@@ -113,22 +158,32 @@ function sixRigSecond(s) {
     if ((rig.s == 'live' || rig.s == 'bury') && Math.hypot(mid.x - slot.mid.x, mid.z - slot.mid.z) <= 40) {
       rig.s = 'live'
       slot.op = f.id
+      sixRigTell(s, slot, site)
       sixSlotKeep(s, slot)
       return
     }
   }
   if (want && f.state == 'open' && !(mine && rig.s == 'live') && ++sixMem.late > SIX_RIG_WAIT) { sixMem.late = 0; sixGiveUp(s, st); return }
-  if (!mine && rig.s == 'new') { sixSlotKeep(s, null); return } // nothing was touched yet
+  if (!mine && (rig.s == 'new' || rig.s == 'hunt')) { sixSlotKeep(s, null); return } // nothing was touched yet
   if (!mine && rig.s == 'live') { rig.s = 'bury'; sixSlotKeep(s, slot) }
+  if (rig.s == 'hunt') {
+    if (!sixRigHunt(s, slot, site)) { sixSlotKeep(s, null); sixGiveUp(s, st); return }
+    sixSlotKeep(s, slot)
+    return
+  }
   const step = DEEP_STEPS[rig.s]
   if (!step || (rig.s == 'new' && deepNear(s, rig, 100))) return
   if (!step(s, frontLevel(s), rig)) return
   if (rig.s == 'gone') { sixSlotKeep(s, null); return }
   if (rig.s == 'seek') { // this ground was refused
     slot.i++
-    if (slot.i >= SIX_RIG_SPOTS.length) { sixSlotKeep(s, null); sixGiveUp(s, st); return }
-    slot.site = sixRigSite(slot.mid, slot.i)
+    if (slot.i < SIX_RIG_SPOTS.length) slot.site = sixRigSite(slot.mid, slot.i)
+    else {
+      if (slot.j === undefined) { slot.j = 0; slot.far = 0 }
+      slot.site.s = 'hunt'
+    }
   }
+  if (rig.s == 'live') sixRigTell(s, slot, site)
   sixSlotKeep(s, slot)
 }
 // Called by frontAttack
@@ -611,7 +666,7 @@ function sixAsk(s, p, what) {
 // An operation with a given aim, for the operators
 function sixForce(s, p, aim, house) {
   const st = warGet(s), land = Object.keys(WAR_LANDS).filter(l => st.own[l] != house && st.own[l] != 'bene_gesserit')[0], pick = sixScores(st, house, land)[aim]
-  if (!pick) { p.tell(TR('sf_op_no').color('red')); return }
+  if (!pick) { const no = sixWhyNot(st, house, land, aim); p.tell(TR(no[0], no[1], no[2]).color('red')); return }
   if (frontLive(st)) frontEnd(s, st, 'off')
   frontInputs(s, st)
   s.persistentData.putBoolean('dune_front_off', false)

@@ -19,7 +19,8 @@ const DIG_FILL = [['minecraft:sandstone', 'minecraft:smooth_sandstone'], ['minec
   ['minecraft:brown_terracotta', 'minecraft:terracotta']]
 const DIG_FLOOR = 'minecraft:sandstone'
 const DIG_FILL_IDS = [].concat(DIG_FILL[0], DIG_FILL[1], DIG_FILL[2])
-const DIG_BIOMES = ['dune:erg', 'dune:deep_desert', 'dune:salt_flats']
+// not the salt flats: their ground is salt and quartz, which a dig cannot tell from a building
+const DIG_BIOMES = ['dune:erg', 'dune:deep_desert']
 
 let digData = null, digDataServer = null
 
@@ -134,6 +135,7 @@ function digSeek(s, data) {
     site.z = z
     delete site.base
     delete site.cursor
+    delete site.look
     site.marks = digMarks(x, z, Math.random)
     data.run.phase = 'clue'
     digClue(s, data)
@@ -164,26 +166,64 @@ function digLoaded(lvl, site) {
   return true
 }
 function digState(id) { return Block.getBlock(id).defaultBlockState() }
+// ---------- on arrival: the place of the file, else one close by ----------
+// Rocks, dunes and buildings are only seen once the chunks are there: nobody walks twice for that. The places
+// around are tried nearest first, a few each second.
+const DIG_LOOKS = 16
+const digSpots = []
+for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) if (i * i + j * j <= 64) digSpots.push([i * 8, j * 8])
+digSpots.sort((a, b) => a[0] * a[0] + a[1] * a[1] - b[0] * b[0] - b[1] * b[1])
+// away from moss, buried sites and the ground of a finished dig, as when the file chose its place
+function digApart(s, data, x, z) {
+  return !(greenStage(s, x, z) > 0) && !deepSites(s).some(d => Math.hypot(d.x - x, d.z - z) < 150)
+    && !(data.old || []).some(o => Math.hypot(o.x - x, o.z - z) < 120)
+}
+// ground(x, z): the level if the box suits there, else null. -> { x, z, base }, 'wait' or null (nothing around)
+function digNearPlace(s, data, ground) {
+  let site = data.site, lvl = s.getLevel('dune:arrakis'), i = site.look || 0
+  for (let n = 0; n < DIG_LOOKS && i < digSpots.length; n++, i++) {
+    let x = site.x + digSpots[i][0], z = site.z + digSpots[i][1]
+    if (i > 0 && !digApart(s, data, x, z)) continue
+    let base = ground(x, z)
+    // beside the chosen place even an empty chest, a bed or a furnace is somebody's
+    if (base == null || (i > 0 && dffThings(lvl, data.run.site, { x: x, z: z, base: base }) > 0)) continue
+    delete site.look
+    if (i > 0) digTell(s, data.run, TR('dig.near', x, z).color('yellow'))
+    return { x: x, z: z, base: base }
+  }
+  if (i < digSpots.length) { site.look = i; return 'wait' }
+  delete site.look
+  return null
+}
+// the level of the ground if the camp suits there, else null
+function digCampGround(lvl, id, x, z) {
+  if (!digLoaded(lvl, { x: x, z: z })) return null
+  let x0 = x - DIG_HALF - 1, z0 = z - DIG_HALF - 1
+  let base = Number(lvl.getHeight($Hauteur.MOTION_BLOCKING_NO_LEAVES, x, z)) - 1
+  for (let dx = 0; dx < DIG_WIDE; dx++) for (let dz = 0; dz < DIG_WIDE; dz++) {
+    let y = Number(lvl.getHeight($Hauteur.MOTION_BLOCKING_NO_LEAVES, x0 + dx, z0 + dz)) - 1
+    if (Math.abs(y - base) > 6 || !deepNatural(String(lvl.getBlock(x0 + dx, y, z0 + dz).id))) return null
+    if (dx % 5 == 0 && dz % 5 == 0 && !greenFree(lvl, x0 + dx, z0 + dz)) return null
+  }
+  return dffHeldAt(lvl, id, { x: x, z: z, base: base }) ? null : base
+}
 // checks the real ground, saves it, then writes the camp over several ticks
 function digPrepare(s, data) {
   let site = data.site, lvl = s.getLevel('dune:arrakis')
   if (!digLoaded(lvl, site)) return
-  let x0 = site.x - DIG_HALF - 1, z0 = site.z - DIG_HALF - 1
-  let base = Number(lvl.getHeight($Hauteur.MOTION_BLOCKING_NO_LEAVES, site.x, site.z)) - 1
-  let bad = false
-  for (let dx = 0; !bad && dx < DIG_WIDE; dx += 5) for (let dz = 0; !bad && dz < DIG_WIDE; dz += 5) {
-    let x = x0 + dx, z = z0 + dz, y = Number(lvl.getHeight($Hauteur.MOTION_BLOCKING_NO_LEAVES, x, z)) - 1
-    bad = Math.abs(y - base) > 6 || !deepNatural(String(lvl.getBlock(x, y, z).id)) || !greenFree(lvl, x, z)
-  }
-  if (bad || dffHeldAt(lvl, data.run.site, { x: site.x, z: site.z, base: base })) {
-    // someone has built there, or the ground is not what the generator promised: another camp
+  let found = digNearPlace(s, data, (x, z) => digCampGround(lvl, data.run.site, x, z))
+  if (found == 'wait') { digSave(s); return }
+  if (!found) {
+    // someone has built there, or nothing around is what the generator promised: another camp
     data.run.phase = 'seek'
     site.tries = 0
     digTell(s, data.run, TR('dig.moved').color('gray'))
     digSave(s)
     return
   }
-  site.base = base
+  site.x = found.x
+  site.z = found.z
+  site.base = found.base
   if (!dffSaveGround(s, lvl, data)) return
   site.cursor = 0
   data.run.phase = 'build'
