@@ -364,6 +364,18 @@ def main():
     rule(rate_p * 60 * top_p <= 400, 'presage: an hour of reading pays more than an hour of trade')
     print('\nPRESAGE  %d kinds %d times each, %d min planned (a guess), %d solari a minute, %d at most for a player' % (len(mins_p), paid_p, sum(mins_p) * paid_p, rate_p, sum(mins_p) * paid_p * rate_p * top_p))
 
+    # Messages of the bats: each message and each false answer paid once (dune_distrans_engine.js)
+    dst = JS('dune_distrans_engine')
+    rate_d, seal_d, mins_d, back_d = num(dst, r'rate: (\d+)'), num(dst, r'seal: (\d+)'), 0, 0
+    msgs_d = re.findall(r'words: (\d+), habits: \[([^\]]*)\], clues: \[(\d+)', dst)
+    for w, h, k in msgs_d:
+        hums = int(w) + seal_d + ('empty' in h)
+        mins_d += int(2 + hums * .4 + len(h.split(',')) + int(k) * .5 + .5)
+        back_d += int(1 + hums * .3 + .5)
+    rule(len(msgs_d) == 16, 'messages of the bats: 16 messages expected')
+    rule(rate_d * 60 <= 400, 'messages of the bats: an hour pays more than an hour of trade')
+    print('\nBATS  %d messages once each, %d min and %d of false answers planned (a guess), at most %d solari in all: %d an hour' % (len(msgs_d), mins_d, back_d, rate_d * (mins_d + back_d), rate_d * 60))
+
     print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
     return 1 if bad and '--check' in sys.argv else 0
 

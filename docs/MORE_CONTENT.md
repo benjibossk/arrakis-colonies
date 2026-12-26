@@ -1234,3 +1234,43 @@ all nine, the fighter six, the colony three, the builder two.
 | Crossings | 0.2 / 0.4 | 0.9 / 1.7 | 0.6 / 1.2 | 0.3 / 0.6 |
 
 `/dune_mission times` gives the real time of each leg. The time to choose and gather the pack is not measured by it.
+
+## Messages of the bats (built)
+
+`/dune_distrans`, at night, under the open sky of Arrakis. Rules in `dune_distrans_engine.js`, game side in `dune_distrans.js`,
+tests in `tools/test_distrans.js`. This is track 5 of the recount of the hours.
+
+**What is ours.** Bats of Arrakis trained by the Fremen, which carry messages by distrans, are in the books. The code of six hums,
+their signs, the book of signs, the habits, the seal and the four hands (seller, pilot, scout, quiet) are our invention, and so is
+the harness of the bat. The game does not say so, this page does.
+
+| Hand | Its habits | Messages |
+| --- | --- | --- |
+| The seller | swaps low and high, swaps single and double, raises every hum | 4 |
+| The pilot | the same, and says the message backwards | 4 |
+| The scout | raises each hum a little more than the one before, may also swap low and high | 4 |
+| The quiet one | several of these, and slips in one empty hum | 4 |
+
+How it goes: follow the bat from place to place, crouch and take it while it sits, hear the hums and write their signs, try the
+habits on the bench until the seal agrees with it and with the file of the hand, hand in the reading. Then, if wished, say a
+false answer in the same hand and send the bat back with it.
+
+Choices made:
+
+- Signs and sounds, never letters: the same puzzle in the 11 languages. The signs can be shown while they are said, for those who cannot hear them.
+- Every message is drawn. The rules keep a draw only when one reading agrees with the seal and the file; the tests check it on many draws of each of the 16.
+- Three readings, each wrong one costs 15 percent. Two tries for the false answer.
+- One bat for each message under way, six messages at most on the server. Nothing runs when there is none, and the bat leaves when nobody is within 64 blocks. It is never saved with its ground.
+- Pay: 4 solari for a planned minute, so 240 an hour, under the 400 an hour of trade. Each message pays each player once.
+- `cielago_messenger` is a second animal, not the wild cielago, which circles where it likes, flees the day and is saved with the world. The new one is paler, wears a cloth harness, sits on the ground, and never comes by itself.
+
+Hours, guessed: 117 min of messages and 48 min of false answers, so **2.75 h** and not the 4 h hoped. A quarter is taken for the low
+case and a half for the probable one. The explorer does the sixteen, the others the four of the first hand.
+
+| Hours added, low / probable | Builder | Explorer | Fighter | Colony |
+| --- | --- | --- | --- | --- |
+| Messages of the bats | 0.1 / 0.3 | 0.7 / 1.4 | 0.1 / 0.3 | 0.1 / 0.3 |
+
+Known limits: a player who writes a small program outside the game can try all the habits at once; nothing prevents it.
+**Not played in the game yet**: the flight of the bat, how well three pitches are told apart, and every minute above. The operator
+commands `test`, `skip`, `answer` and `reset` are for that trial. The jar of `dune-creatures` must be the same on the server and the clients.
