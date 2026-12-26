@@ -164,8 +164,8 @@ function opsTrash(s, data) {
   opsSave(s, data)
 }
 // the lowest of a few spots: a street rather than a roof. Never one of `taken`, nor ground that is not loaded (its height is unknown)
-function opsSpot(s, at, spread, taken) {
-  let best = null
+function opsSpot(s, at, spread, taken, pick) {
+  let best = null, dry = []
   // nor the foot of the lantern (opsLantern)
   const free = (x, z) => !(x == at.x + 2 && z == at.z + 2) && !(taken || []).some(c => c[0] == x && c[2] == z)
   for (let i = 0; i < 8; i++) {
@@ -173,8 +173,10 @@ function opsSpot(s, at, spread, taken) {
     if (!free(x, z) || !opsLoaded(s, { dim: at.dim, x: x, z: z })) continue
     let y = opsHigh(s, at, x, z)
     if (String(s.getLevel(at.dim).getBlock(x, y - 1, z).id) == 'minecraft:water') continue
+    dry.push([x, y, z])
     if (!best || y < best[1]) best = [x, y, z]
   }
+  if (best && pick) return pick(dry)
   if (best) return best
   // water all around: side by side from the middle, on both sides, never on ground that is not loaded
   let x = at.x
@@ -477,7 +479,7 @@ function opsDetail(p, run) {
   if (step.kind == 'hold') p.tell(TR('op.hold.rule', opsTime(step.sec), String(opsGrip(step))).color('gray'))
   if (step.kind == 'carry') p.tell(TR('op.carry.rule', String(run.brought), String(opsLoads(run))).color('gray'))
   if (step.kind == 'search') p.tell(TR('op.search.rule', String(opsFound(run)), String(step.need)).color('gray'))
-  if (step.kind == 'calm') p.tell(TR('op.calm.rule', Item.of(step.item).getHoverName(), String(Math.max(0, run.spawned - run.dead - run.calm))).color('gray'))
+  if (step.kind == 'calm') p.tell(TR('op.calm.rule', Item.of(step.item).getHoverName(), String(run.spawned || !step.guards ? Math.max(0, run.spawned - run.dead - run.calm) : opsGuards(step, run.n, 'standard'))).color('gray'))
   if (step.limit) p.tell(TR('op.limit', opsTime(opsLeft(run))).color('red'))
   if (step.kind == 'escort') p.tell(TR(step.people ? 'op.people' : 'op.wounded', String(opsWoundedAlive(run)), String(opsWoundedNeed(step))).color('gray'))
   if (typeof m3Detail == 'function') m3Detail(p, run) // dune_ops_acts.js
@@ -800,7 +802,7 @@ EntityEvents.death('minecraft:player', e => {
   const p = e.entity, s = e.server, data = opsLoad(s)
   if (!opsLive(data)) return
   const run = data.run, step = opsNow(run)
-  if (['clear', 'escort', 'use', 'hold', 'carry', 'trail', 'judge', 'guard', 'drive', 'relay', 'tail', 'sound', 'lure', 'power'].indexOf(step.kind) < 0) return
+  if (['clear', 'escort', 'use', 'hold', 'carry', 'trail', 'judge', 'guard', 'drive', 'relay', 'tail', 'sound', 'lure', 'power', 'posts', 'spy', 'cross', 'bout'].indexOf(step.kind) < 0) return
   const bore = opsDrop(run, String(p.username)) // a load falls with its bearer
   const at = step.kind == 'escort' ? (run.places.hurt || run.places[opsOrigin(step)]) : typeof m3Aim == 'function' ? m3Aim(run, step) : run.places[step.place]
   if (!bore && opsFar(p, at) > 96) return

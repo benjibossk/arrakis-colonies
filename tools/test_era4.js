@@ -13,7 +13,7 @@ let count = 0
 const test = (name, fn) => { fn(); count++ }
 const plain = x => JSON.parse(JSON.stringify(x))
 const T0 = 1e12, ERA = 4
-const MAIN = ['e4_journals', 'e4_order', 'e4_crossing', 'e4_friends'], FREE = ['e4_embassy', 'e4_goygoa', 'm4_nunepi', 'm4_anteac', 'm4_cult', 'n4_kobat', 'n4_museum', 'n4_seep']
+const MAIN = ['e4_journals', 'e4_order', 'e4_crossing', 'e4_friends'], FREE = ['e4_embassy', 'e4_goygoa', 'm4_nunepi', 'm4_anteac', 'm4_cult', 'n4_kobat', 'n4_museum', 'n4_seep', 'p4_onn', 'p4_malky']
 const ENDS = { hide: 'e4_bridge', oath: 'e4_guard' }
 const mine = Object.keys(X.OPS).filter(id => X.OPS[id].era == ERA)
 const texts = JSON.parse(fs.readFileSync(path.join(root, '..', 'assets', 'dune', 'lang', 'en_us.json'), 'utf8'))
@@ -137,13 +137,14 @@ test('turns: every flag exists, has its text, and changes a real step', () => {
       const [op, way] = t.when.split('.')
       // a choice made earlier in the story, never a later one
       // share.<role>: a group served in this very mission (dune_story_n0.js), told on the spot
-      if (op == 'share') assert.ok(['smiths', 'bearers', 'scouts'].indexOf(way) >= 0 && X.OPS[id].ways[w].some(x => x.kind == 'share'), id + ' ' + t.when)
+      if (op == 'spy') assert.ok(['guards', 'road', 'stores'].indexOf(way) >= 0 && X.OPS[id].ways[w][0].kind == 'spy', id + ' ' + t.when) // the camp watched first (dune_story_p0.js)
+      else if (op == 'share') assert.ok(['smiths', 'bearers', 'scouts'].indexOf(way) >= 0 && X.OPS[id].ways[w].some(x => x.kind == 'share'), id + ' ' + t.when)
       else if (FLAGS.indexOf(t.when) < 0) assert.ok(MAIN.indexOf(op) >= 0 && X.OPS[op].ways[way] && (MAIN.indexOf(id) < 0 || MAIN.indexOf(op) < MAIN.indexOf(id)), id + ' ' + t.when)
-      if (op != 'share') assert.ok(texts['dune.e4_flag.' + t.when.replace('.', '_')], t.when)
+      if (op != 'share' && op != 'spy') assert.ok(texts['dune.e4_flag.' + t.when.replace('.', '_')], t.when)
       assert.ok(base.indexOf(t.at || t.before) >= 0, id + ' ' + w + ' ' + (t.at || t.before))
       assert.ok(!(t.at && t.before))
       if (!t.step) return assert.ok(t.at)
-      assert.ok((op == 'share' ? t.step.id == t.at : base.indexOf(t.step.id) < 0) && !own[t.step.id], 'a new step has its own name')
+      assert.ok((op == 'share' || op == 'spy' ? t.step.id == t.at : base.indexOf(t.step.id) < 0) && !own[t.step.id], 'a new step has its own name')
       own[t.step.id] = true
       assert.ok(texts['dune.op.' + id + '.step.' + t.step.id], id + ' ' + t.step.id)
       ;[t.step.place, t.step.from].filter(Boolean).forEach(p => assert.ok(!X.OPS_PLACES[p] || X.OPS_PLACES[p].planet == 'arrakis', p))

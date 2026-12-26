@@ -222,8 +222,9 @@ final class Messages {
             question = entry;
             boolean free = minecraft.screen == null || minecraft.screen instanceof TalkScreen;
             boolean safe = minecraft.player != null && minecraft.player.isAlive() && minecraft.player.hurtTime == 0;
-            // a mission's step often follows a block placed or a bottle drunk: it must not stop the player
-            boolean asked = now - (entry.key().startsWith("dune.op.") ? spoke : touched) < JUST_NOW;
+            // a mission's step or news of the war often follows a block placed or a bottle drunk: it must not stop the player
+            boolean busy = entry.topic() == Topic.WAR || entry.key().startsWith("dune.op.");
+            boolean asked = now - (busy ? spoke : touched) < JUST_NOW;
             if (free && safe && asked) {
                 minecraft.setScreen(new TalkScreen(entry));
                 return;

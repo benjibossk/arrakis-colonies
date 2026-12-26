@@ -133,7 +133,7 @@ function sandRhythm(p, t) {
   const st = rhythm[k] || (rhythm[k] = { x: p.x, z: p.z, ang: null, noise: 0, warned: false })
   const dx = p.x - st.x, dz = p.z - st.z, dist = Math.sqrt(dx * dx + dz * dz)
   st.x = p.x; st.z = p.z
-  if (awaitingOath(p)) { st.noise = 0; st.ang = null; st.warned = false; return }
+  if (awaitingOath(p) || wormSpares(p)) { st.noise = 0; st.ang = null; st.warned = false; return }
   if (!onSand(p)) { st.noise = Math.max(0, st.noise - 2); st.ang = null; return }
   let n = 0
   if (dist < 0.5) n = -2
