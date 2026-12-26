@@ -288,6 +288,11 @@ CASQUES = dict(
     griffe='a_blanc', plaque=('a_beige', 'a_grisf', 'a_clair'), poudre='a8936c', lampes=((-3.4, -5.2, -5.2, 2, .6, .5), (1.4, -5.2, -5.2, 2, .6, .5))),
   sy_ferme=dict(haut=(1, 4, -8.7, -5.6, -5.9), bas=(-4, 4, -3.9, -.2, -5.9), cote=(5.8, -6.8, -1.4, -2.4, 2.4), dessus=(-9.4, 4.9, -4.8, 4.8), cape=(-11, 4),
     griffe='sy_acier', plaque=('sy_brun', 'sy_acier2', 'sy_paille'), poudre='8d8266', lampes=((-3.7, -5.2, -6.2, 2.7, .8, .7), (1, -5.2, -6.2, 2.7, .8, .7))))
+# guard and archer wear their marks on the half mask; the wide hat hides the crown, so no crown mark
+CASQUES['sy_masque'] = dict(haut=(.8, 4, -3.4, -1.7, -4.95), bas=(-3.6, 3.6, -1.5, -.1, -4.95), cote=(4.45, -3.4, -.2, -3.2, .5), dessus=None, cape=(0, 4.5),
+    griffe='sy_acier', plaque=('sy_brun', 'sy_acier2', 'sy_paille'), poudre='8d8266', lampes=())
+CASQUES['sy_officier'] = dict(haut=(-4, 4, -6.7, -6, -5.85), bas=(-3.2, 3.2, -2.5, .2, -5.35), cote=(4.95, -4.5, -.5, -3.5, 1.5), dessus=(-8.2, 4.2, -4.2, 4.2), cape=(-8.7, 4.2),
+    griffe='sy_acier', plaque=('sy_brun', 'sy_acier2', 'sy_paille'), poudre='8d8266', lampes=())
 CASQUES['sa_tireur'] = CASQUES['sa_bashar'] = CASQUES['sa_ferme']     # same helmet, the ranks add to it
 # 20 combinations: brow mark, mask mark, side piece, crown, dead lens. Two variants share at most three of them.
 USURES = [(0, 0, 2, 1, 0), (1, 0, 1, 2, 0), (2, 1, 0, 3, 0), (3, 2, 2, 2, 0), (0, 3, 3, 2, 1), (4, 0, 4, 3, 0), (1, 4, 0, 2, 0), (5, 1, 1, 4, 0), (2, 2, 3, 1, 1), (0, 5, 2, 3, 0),
@@ -318,7 +323,8 @@ def usure(nom, v):
     elif cote == 3: b('head', d(.8), -1.7, -4.4, .8, .9, 8.6, 'souple'); b('head', d(1), -2, -4.9, 1, 1.5, 1.3, pl)         # breathing hose
     elif cote == 4:                                                                                                    # scratches on both cheeks
         for i in (0, 1, 2): r.lr('head', -X-.12, y0+.1, z0+.6+i*1.5, .4, 1.9, .4, g, (24, 0, 0))
-    y, w, z0, z1 = G['dessus']; yc, wc = G['cape']
+    if not G['dessus']: dessus = 0  # the wide hat hides the crown
+    y, w, z0, z1 = G['dessus'] or (0, 0, 0, 0); yc, wc = G['cape']
     if dessus == 1: b('head', -wc-.05, yc-.1, -wc-.05, 2*wc+.1, .5, wc+.6, pou)                                           # dust on the crown
     elif dessus == 2: b('head', s*w*.5-.7, y-.25, z0+.2, 1.4, 1.2, 2.6, pl, bord=g); b('head', s*w*.5-.25, y-.35, z0+.8, .5, 1, 1.4, g)
     elif dessus == 3: b('head', -w-.4, y+.35, z0-.4, 2*w+.8, .7, z1-z0+.8, pl2)                                           # strap around the crown
@@ -355,7 +361,7 @@ def etoffe(nom, v):
 
 # ---------------------------------------------------------------- sets
 # relief that is not a House class -> set of heads
-FIXES = dict(barbarian='hk_assaut', archerbarbarian='hk_capuche', chiefbarbarian='hk_chef', shieldmaiden='sa_ferme', norsemenarcher='sa_tireur', norsemenchief='sa_bashar', sy_knight='sy_ferme')
+FIXES = dict(barbarian='hk_assaut', archerbarbarian='hk_capuche', chiefbarbarian='hk_chef', shieldmaiden='sa_ferme', norsemenarcher='sa_tireur', norsemenchief='sa_bashar', sy_knight='sy_ferme', sy_guard='sy_masque', sy_archer='sy_masque', sy_officer='sy_officier')
 FERMES = {('hk', 'garde'): 'hk_ligne', ('hk', 'tireur'): 'hk_capuche', ('co', 'garde'): 'sa_ferme', ('co', 'tireur'): 'sa_tireur', ('at', 'garde'): 'at_ferme', ('at', 'tireur'): 'at_ferme'}
 
 def signature(r): return hashlib.md5(json.dumps(r.p, sort_keys=True, default=str).encode()).hexdigest()
