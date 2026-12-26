@@ -1,38 +1,45 @@
 # Hours of play: a recount from the code
 
-State counted: branch `feat/more-all`, commit `fa1dd9f1`, 25 December 2026.
-Target of the owner: at least 200 active hours for each kind of player, no upper limit.
+State counted: branch `feat/era6`, commit `5cfd7e6f`, 26 December 2026. It replaces the count of 25 December (branch `feat/more-all`, commit `fa1dd9f1`).
+Target of the owner: at least 200 active hours for each kind of player, no upper limit. Never by waiting, distance, health points or the same act again.
 
 ## 1. The answer first
 
-| Active hours, first game, one player alone | Builder | Explorer, trader | Fighter | Colony |
+| Active hours, first game | Builder | Explorer, trader | Fighter | Colony |
 | --- | --- | --- | --- | --- |
-| Built today, low | 24 | 21 | 20 | 25 |
-| **Built today, probable** | **72** | **63** | **66** | **83** |
-| Whole old plan at the lengths found, low | 50 | 46 | 46 | 50 |
-| Whole old plan at the lengths found, probable | 130 | 119 | 122 | 137 |
-| What the old plan announced | 223 | 221 | 215 | 221 |
-| Built today plus the seven tracks of section 7, probable | 136 | 111 | 124 | 150 |
+| Before, one player alone, low / probable | 24 / 72 | 21 / 63 | 20 / 66 | 25 / 83 |
+| **Now, one player alone, low / probable** | **40 / 114** | **32 / 89** | **31 / 92** | **35 / 107** |
+| Now, each player of a group of four (guess) | 32 / 90 | 27 / 76 | 28 / 81 | 29 / 87 |
+| Missing to 200, alone, probable | 86 | 111 | 108 | 93 |
+| Now, plus the unbuilt additions and the eight tracks of section 7, probable | 156 | 118 | 118 | 134 |
 
-- No profile is at 200 hours. Today each is at about a third of it (probable reading).
-- Finishing the old plan as written would not reach 200 for anyone.
-- The seven tracks (about 60 days of writing) do not reach it either.
-- These numbers rest on one single timed mission and on guessed rates. The low reading is a player who knows the way and has the goods. The probable reading is a first game without a guide. Read them as an order of size, not as a promise.
+- No profile is at 200 hours. In the probable reading each is at about half of it; in the low reading, at a sixth to a fifth.
+- The new work brought 24 to 42 probable hours a profile. Half of it for three profiles is the story: 35 more missions in one game.
+- The eight new tracks do not reach 200 for anyone.
+- These numbers rest on one single timed step and on guessed rates. Low is a player who knows the way and has the goods. Probable is a first game without a guide. Read them as an order of size, not as a promise.
 
 ## 2. How it was counted
 
 **Marks.** M: measured in the game. C: calculated from the code or the data, with the rates below. G: guessed.
-Even a line marked C depends on guessed rates: the counts are sure, the seconds are not.
+Even a line marked C depends on guessed rates: the counts are sure, the minutes are not.
 
 **Kinds.** V: varied, each time is a different thing. H: half, the same act on another place, foe or good. I: identical.
+
+**What is measured, calculated, guessed**
+
+- Measured in play: one thing, the escort of the wounded, 3 min 11 s for 12 min announced, by a bot that walks straight on.
+- Calculated: missions, council, colony blocks, quests, fronts, raids, battles.
+- Taken from the pages of each lot, not counted again step by step: the works of eras 5 and 6, the six aims, contracts, digs, Junction, the town behind the front. Their battle lengths come from simulations.
+- Guessed: every rate marked G, own base, vehicles, schools, the time of a production line, the council votes of the six eras, how many times a player plays the same aim, the whole line of the group of four.
 
 **What is not counted**
 
 - Waiting: war days, builders at work, gates between chapters, retry delays.
-- The same minutes twice: the quests about the colony, vehicles and great works are counted on their own lines.
-- Skill trees: 11 categories, but the points come from fights, orders and the story. They add 0 hours.
-- The second way of a mission: a House plays one way in one game.
-- Another game with another House (section 8).
+- The same minutes twice: colony, vehicles and great works have their own lines, so their quests are left out. A council work that raises a building counts only the order: its blocks are in the colony line.
+- What excludes itself. 62 missions exist, one campaign plays 58: `e3_stairs` or `e3_trial`, `e4_bridge` or `e4_guard`, `e5_last` or `e5_saved`, `e6_joined` or `e6_war`. One way of each mission, one plan of the exodus, one path through each council matter.
+- A new cycle or another House (section 8).
+- War goods in each aim: the same goods act in another way. No new hours.
+- Digging the spice of the era 4 counts, and skill trees: 0 hours.
 
 **Rates (low / probable)**
 
@@ -56,8 +63,11 @@ Even a line marked C depends on guessed rates: the counts are sure, the seconds 
 **Formulas**
 
 - Quests = sum over the quests one player sees (about 94 to 99 of 186) of items, kills, trips, spice and reading.
-- Mission = sum of its steps: distance / speed + guards x time + goods x time + seconds to hold + talks. One way only.
+- Mission = sum of its steps: distance / speed + guards x time + goods x time + seconds to hold + talks.
 - Front = (supplies + attack) x number of fronts the profile plays. Battle = supplies + phases, 45 min at most.
+- Council = mean of all the paths of each of the 30 matters, at the rates above, not at the minutes written in the cards. The three other profiles play a quarter of them.
+- Raid = 6 / 13 min. The fighter plays the eight aims and places, the others two.
+- War goods = 11 new lines at 0.5 / 1.25 h. The usual line is 0.5 / 1.75 h, but several of these need only two or three machines.
 - Colony = blocks / rate + orders x time + care.
   - Low: 20 building families at level 2, 22,500 blocks, 40 orders, 1 h of care.
   - Probable: 35 families at level 3, 44,000 blocks, 105 orders, 4 h of care.
@@ -71,9 +81,9 @@ Hours, low / probable. The lines are added before rounding.
 | --- | --- | --- | --- | --- | --- | --- |
 | Quests: common book | V | C+G | 5.8 / 14.6 | 5.8 / 14.6 | 5.8 / 14.6 | 5.8 / 14.6 |
 | Quests: House chapter (mean of six) | V | C+G | 1.5 / 3.7 | 1.5 / 3.7 | 1.5 / 3.7 | 1.5 / 3.7 |
-| Joint missions, 23, one way each | V | C | 3.0 / 7.1 | 3.0 / 7.1 | 3.0 / 7.1 | 3.0 / 7.1 |
+| Joint missions, 58, one way each | V | C | 8.4 / 19.6 | 8.4 / 19.6 | 8.4 / 19.6 | 8.4 / 19.6 |
 | Own base, water, suit, first deaths | V | G | 1.0 / 4.0 | 1.0 / 4.0 | 1.0 / 4.0 | 1.0 / 4.0 |
-| Eras: councils, hinges, last act | V | C+G | 0.4 / 1.3 | 0.4 / 1.3 | 0.4 / 1.3 | 0.4 / 1.3 |
+| Eras: councils and hinges of six eras, last act | V | C+G | 1.0 / 3.0 | 1.0 / 3.0 | 1.0 / 3.0 | 1.0 / 3.0 |
 | Front operations | H | C | 0.4 / 2.1 | 0.4 / 2.1 | 0.8 / 4.2 | 0.6 / 3.3 |
 | Great battles, two, with supplies | V | C | 1.4 / 4.0 | 1.4 / 4.0 | 1.4 / 5.5 | 1.4 / 4.0 |
 | Enfeil | V | C | 0.2 / 0.8 | 0.2 / 0.8 | 0.2 / 1.5 | 0.2 / 0.8 |
@@ -89,26 +99,36 @@ Hours, low / probable. The lines are added before rounding.
 | Schools, agony, ghola, shares, banquet | V | G | 0.4 / 1.5 | 0.4 / 1.5 | 0.4 / 1.5 | 0.4 / 1.5 |
 | Colony | H | C+G | 2.0 / 3.8 | 2.0 / 3.8 | 2.0 / 3.8 | 7.5 / 27.4 |
 | Addition: factory tender | H | C | 0.2 / 1.1 | 0.0 / 0.4 | 0.0 / 0.4 | 0.0 / 0.4 |
-| Addition: dig | H | C | 0.0 / 0.3 | 0.2 / 1.4 | 0.0 / 0.3 | 0.0 / 0.3 |
-| Addition: raid | H | C | 0.0 / 0.2 | 0.0 / 0.2 | 0.1 / 0.7 | 0.0 / 0.2 |
-| Addition: council of the town | V | C | 0.0 / 0.3 | 0.0 / 0.3 | 0.0 / 0.3 | 0.1 / 1.2 |
-| **Total, built today** |  |  | **24 / 72** | **21 / 63** | **20 / 66** | **25 / 83** |
-| of which varied / half / identical (probable) |  |  | 60 / 10 / 2 | 48 / 14 / 2 | 49 / 16 / 1 | 47 / 35 / 1 |
+| Six aims of a front, the five new ones | H | C+G | 1.0 / 2.4 | 0.9 / 2.2 | 1.9 / 4.6 | 0.4 / 1.2 |
+| War goods, 11 new lines | V | C+G | 5.5 / 13.8 | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 |
+| Contracts under a rule, 28 jobs | H | C+G | 0.0 / 0.4 | 1.3 / 3.5 | 0.2 / 0.8 | 0.0 / 0.4 |
+| Town behind the front | H | C | 0.0 / 0.1 | 0.0 / 0.1 | 0.3 / 0.6 | 0.3 / 0.6 |
+| Digs | H | C+G | 0.1 / 0.4 | 0.5 / 2.0 | 0.1 / 0.4 | 0.1 / 0.4 |
+| Raids, eight aims and places | H | C | 0.2 / 0.4 | 0.2 / 0.4 | 0.8 / 1.7 | 0.2 / 0.4 |
+| Council of the town, 30 matters | V | C | 0.3 / 0.8 | 0.3 / 0.8 | 0.3 / 0.8 | 1.4 / 3.4 |
+| Era 5: works of the exodus | V | C+G | 1.3 / 4.0 | 0.3 / 0.8 | 0.2 / 0.6 | 0.4 / 1.1 |
+| Era 6: works of the new desert | V | C+G | 0.9 / 2.6 | 0.3 / 0.8 | 0.3 / 0.7 | 0.5 / 0.9 |
+| Era 6: four worms, their questions | V | C+G | 0.4 / 1.0 | 0.4 / 1.0 | 0.4 / 1.0 | 0.4 / 1.0 |
+| Battle of Junction, with supplies | V | C | 0.7 / 2.0 | 0.7 / 2.0 | 0.7 / 2.0 | 0.7 / 2.0 |
+| **Total, built today** |  |  | **40 / 114** | **32 / 89** | **31 / 92** | **35 / 107** |
+| of which varied / half / identical (probable) |  |  | 99 / 13 / 2 | 67 / 20 / 2 | 68 / 23 / 1 | 68 / 37 / 1 |
 
 Notes on the lines
 
-- **Quests.** The tasks are small: 8 to 64 items, 1 to 12 kills. House chapters differ: Harkonnen 2.0 / 5.0, Corrino 1.6 / 4.0, Smugglers 1.5 / 3.9, Fremen 1.2 / 3.2, Atreides and Bene Gesserit 1.2 / 3.0.
-- **Missions.** 23 are built of 64 planned. Mean 7.9 / 18.5 min for each. The minutes written in the files add up to 18.9 h; the recount gives 3.0 / 7.1 h.
-- **Fronts.** Eight lands and five foes, but always the same aim: attack. That is why it is only half varied.
-- **Battles.** 45 min at most. One player needs water 120, bread 240, powder 120, sheet 32 and fuel 8.
-- **Convoys.** At most 900 blocks at 2.5 blocks a second, so 6 min.
-- **Factory orders.** Eight goods, one cycle in five war days. Once the line stands, delivery is identical work.
-- **Additions.** One compact dry line without fire answers all 12 tender cards. The dig has one site card, the raid one bunker with four ways in, the council three matters with two cards each.
-- **Colony.** One of each of the 51 building families to level 5 takes 73,000 to 95,000 blocks by style (three styles read). About 68 % of the blocks are in level 1 (Atreides style), so later levels bring little new work. The pack itself only asks for town hall 2, a barracks and a council. The rest is the free choice of the player.
+- **Missions.** Mean 8.7 / 20.3 min each. The 62 files announce 28.8 h for one way each; the count gives 9.2 / 21.1 h, and 8.4 / 19.6 h for the 58 of one campaign. Eras 3 to 6 are inside this line, not added again.
+- **War goods.** They are a bonus: every front opens and is won without them. A builder who does not care loses this whole line (5.5 / 13.8 h). It is the largest new line and the least sure.
+- **Six aims.** Five new aims, 8 to 17 min a battle, three games of each in the low reading and five in the probable one for the fighter.
+- **Contracts.** 28 jobs, each done once, 3 / 8 min a trip. Only nine are the first under their rule; the others are half new.
+- **Council.** The cards announce 5.9 h for the 30 matters. At the rates of this page they are worth 1.4 / 3.4 h, 3 / 7 min each. The page of that lot says 1.7 / 6.4 h.
+- **Digs and raids.** They replace the lines "dig" and "raid" of the count before.
+- **Quests.** House chapters differ: Harkonnen 2.0 / 5.0, Corrino 1.6 / 4.0, Smugglers 1.5 / 3.9, Fremen 1.2 / 3.2, Atreides and Bene Gesserit 1.2 / 3.0.
+- **Battles.** One player needs water 120, bread 240, powder 120, sheet 32 and fuel 8.
+- **Tender.** One compact dry line without fire answers all 12 cards.
+- **Colony.** One of each of the 51 building families to level 5 takes 73,000 to 95,000 blocks by style. About 68 % of them are in level 1, so later levels bring little new work. The pack itself only asks for town hall 2, a barracks and a council. The rest is the free choice of the player.
 
-**Varied or not.** Of the probable hours, the varied part is 60 of 72 for the builder, 48 of 63 for the explorer, 49 of 66 for the fighter and 47 of 83 for the colony. The colony total is the highest and the least varied.
+**A group of four.** What is done together stays whole: missions, fronts, battles, councils, raids. What can be split is multiplied by 0.65: common quests, own base, lines, vehicles, plans, colony, trade, contracts, works. Nobody measured 0.65. A group that shares more goes under this line.
 
-**A group of four** shares the gathering, so each player has fewer hours. No factor is measured; 0.65 is a guess.
+**One player who does everything.** Taking the best profile of each line gives 53 / 164 h. It is a ceiling, and still under 200.
 
 ## 4. Waiting, kept apart
 
@@ -123,105 +143,135 @@ Notes on the lines
 
 The active hours above can be played during this waiting. Adding the two would count the same evening twice.
 
-## 5. Gaps with the old plan
+## 5. Hoped and found
 
-1. **Unbuilt eras counted at full length.** The plan carries about 118 to 122 h for "six eras and nine chapters". Only two eras exist. At the length found for the additions (28 % of the forecast), the unbuilt part is worth about 27 to 29 h.
-2. **Missions.** The older chapters announce 60 to 85 min a way; the steps are worth about 4 to 23 min. The one timed escort took 3 min 11 s for 12 min announced. The newer files (`d1b`, `d2b`) already carry shorter minutes; `c1`, `c2`, `c4` and the first missions of `d1` and `d2` do not.
-3. **Great battles and additions.** Battles were put at 5 to 7 h each; the code gives about 0.7 to 2.7 h with the supplies. A tender is 10 to 23 min for 55, a dig 11 to 21 for 80, a raid 6 to 12 for 80: 13 to 28 % of the forecast.
+The seven tracks of the count before are built, at least in part. Probable hours, for the profile that gains most.
 
-The rule of the plan says to stop under 40 %. All three additions, and most of the older missions, are under it.
+| Track | Hoped | Found | Share |
+| --- | --- | --- | --- |
+| War goods (13 of 20 goods, 11 new lines) | +30 builder | +13.8 | 46 % |
+| Six aims of a front | +22 fighter | +4.6 | 21 % |
+| Colony feeds the war | +20 colony | +0.6 | 3 % |
+| Contracts | +11 explorer | +3.5 | 32 % |
+| Affairs of the town, 30 matters | +11 colony | +2.2 | 20 % |
+| Raids and digs from cards | +10 explorer | +0.8 | 8 % |
+| Missions, 35 more in one campaign | +13 all | +12.5 | 96 % |
 
-**Corrections to make in the other documents**
+Lessons
 
-- `MORE_CONTENT.md`: "playable today 14 / 18 / 14 / 25" was the figure of a quick group of four. Name it so, and point here for one player alone.
-- `MORE_CONTENT.md` and `LIVING_STORY.md` section 6: replace the totals of 164 to 168 h and 215 to 223 h.
-- Mission files `c1`, `c2`, `c4`, `d1`, `d2`: bring the announced minutes down to the measured ones once section 9 is done.
+1. Cards and rules give a quarter of the hours hoped. An act of 5 to 15 min stays an act of 5 to 15 min.
+2. Missions are the only track that kept its promise, and they serve the four profiles at once.
+3. Hours come in number where the player must **invent** something: a line, a building, a machine. Section 7 starts from there.
+
+**Corrected in the other documents with this page**
+
+- `MORE_CONTENT.md`: "playable today 14 / 18 / 14 / 25" was the figure of a quick group of four, and is now named so.
+- `MORE_CONTENT.md` and `LIVING_STORY.md`: the totals of 164 to 168 h, 215 to 223 h and 196 to 200 h were forecasts. They now point here.
+
+Still open, in the game code: the minutes announced by the mission files `c1`, `c2`, `c4`, `d1` and `d2` are too long. Correct them after the measures of section 9.
 
 ## 6. What we know least
 
 | Source | Low to probable, widest profile | Why |
 | --- | --- | --- |
 | Colony | 7.5 to 27.4 h | how far a player wants to build, speed of making blocks |
+| Missions | 8.4 to 19.6 h | one step timed out of 62 missions |
 | Production lines | 4 to 14 h | no line was ever timed with a person |
 | Common quests | 5.8 to 14.6 h | time to find goods on a first game |
+| War goods | 0 to 13.8 h | not needed to win, so perhaps never made |
 | Vehicles, ships, rocket | 1.5 to 7 h | guess only |
-| Great battles | 1.4 to 5.5 h | supplies made by hand or by a factory |
 
-The only time measured in play so far is the escort of the wounded: 3 min 11 s, by a bot that walks straight on. A person is slower. By how much is not known.
+## 7. Eight new tracks, best yield first
 
-## 7. Ways to more active hours, best yield first
+All days and gains are guesses. Each gain is a number of games times the length of one, written under the track. Section 5 says that such hopes came out at 3 to 46 %, missions apart: **half of these gains would already be a good result.** None of the acts below exists in the pack. A search of the scripts, `MORE_CONTENT.md` and `LIVING_STORY.md` found the nearest idea each time, and it is named.
 
-Days and gains are guesses built on the lengths found above. Yield is for the profile that gains most. None of these uses waiting, longer roads, more health points or the same act again.
+| Track | Days | Builder | Explorer | Fighter | Colony | Best profile, h a day | All four, h a day |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Commissions: buildings judged by what they do | 8 | +10 | +1.5 | +0.5 | +6 | 1.3 | 2.3 |
+| 2. Trials of flying machines | 7 | +8 | +2 | +0.5 | +0.5 | 1.1 | 1.6 |
+| 3. Quarters: the plan of the town | 6 | +1.5 | +0.5 | +0.5 | +5 | 0.8 | 1.3 |
+| 4. Forts drawn by players | 10 | +7 | +1 | +6 | +2 | 0.7 | 1.6 |
+| 5. Messages of the bats | 6 | +1 | +4 | +1 | +1 | 0.7 | 1.2 |
+| 6. Crossings with one pack | 8 | +1 | +4.5 | +3 | +1 | 0.6 | 1.2 |
+| 7. Reading the deep sand | 5 | +1 | +2.5 | +0.5 | +0.5 | 0.5 | 0.9 |
+| 8. Beasts of Salusa: track and trap | 8 | +0.5 | +2 | +4 | +0.5 | 0.5 | 0.9 |
+| **All eight** | 58 | **+30** | **+18** | **+16** | **+17** |  |  |
+| Unbuilt additions of `MORE_CONTENT.md`, at 28 % of their forecast | ? | +12 | +11 | +10 | +10 |  |  |
+| **Probable after all** |  | **156** | **118** | **118** | **134** |  |  |
+| Same, with half of the eight tracks |  | 141 | 109 | 110 | 126 |  |  |
 
-| Track | Days | Builder | Explorer | Fighter | Colony | Best profile, h a day |
-| --- | --- | --- | --- | --- | --- | --- |
-| War goods that need new lines (20 goods) | 9 | +30 | +2 | +2 | +8 | 3.3 |
-| Fronts: 6 aims x ground x foe | 8 | +6 | +8 | +22 | +8 | 2.8 |
-| Colony feeds the war, trades of the town | 8 | +6 | +2 | +3 | +20 | 2.5 |
-| Contracts drawn from the catalogue | 6 | +5 | +11 | +9 | +5 | 1.8 |
-| Affairs of the town (30 matters) | 7 | +2 | +2 | +2 | +11 | 1.6 |
-| Raids and digs from cards (8 plans, 8 sites) | 8 | +2 | +10 | +8 | +2 | 1.2 |
-| Operations written one by one (41 left) | 14 | +13 | +13 | +13 | +13 | 0.9 |
-| **Probable after all** | 60 | **136** | **111** | **124** | **150** |  |
-| Still missing to 200 |  | 64 | 89 | 76 | 50 |  |
-| With eras 3 to 6, nine chapters, great works | ? | 169 | 143 | 157 | 181 |  |
+For comparison, one more mission written by hand is worth about 0.9 h a day of work to each of the four profiles, so 3.6 for all four. No track beats that sum. Missions are also the only kind that kept its promise.
 
-The last line adds the unwritten eras 3 to 6, the open chapters and the great works, cut to 28 % of their forecast. That share comes from the additions, so it is a guess here. No day count was made for them. It stays under 200 for all four.
+**1. Commissions.** A client gives a plot, a need and a small list of blocks; the player draws the building by hand. The game judges what it does: closed volume, light, a view on three points, two ways out, water kept out of the sun. 12 briefs at 50 min for the builder, 8 at 45 min for the colony.
+New act: architecture. Nearest: the tender, which judges a machine and not a place.
+Lore pages: "Sietch", "Windtrap", "Dew collector", "Castle Caladan".
+Files: new `dune_commission_engine.js`, `dune_commission.js`, `tools/test_commission.js`; pattern of `dune_tender_engine.js`.
+Risk: an ugly box passes every test. Each brief must break the box of the brief before. Scans must be cut in slices.
 
-**1. War goods that need new lines.** The front asks for goods whose making differs in kind: wet, hot, several shafts, by-products to use up. 20 goods, 1.5 h of design each.
-Lore: carryalls are often short of parts, and windtraps need parts to give water (pages "Carryall", "Windtrap").
-Risk: one universal line answers everything, as with the tender today. Each good must break the line before it.
-Files: `dune_tender_engine.js`, `dune_orders.js`, `dune_front_engine.js`, recipes, `BALANCE.md`.
-Test: time two different goods with one person. Under 45 min for the second, the gain is half.
+**2. Flying machines.** The pack has Create Aeronautics, but asks nothing of what a player draws. Ten briefs for a machine, never for a pilot: lift a load, stay level when it is dropped, land on a narrow rock, fly with one engine lost. 8 briefs at 1 h.
+New act: design of a craft. Nearest: the carryall that lifts the harvester, which is given ready; pilot licences were rejected and stay so.
+Lore pages: "Carryall", "Ornithopter", "Spice mining".
+Files: new `dune_trials_engine.js`, `dune_trials.js`; `dune_schematics.js` for the parts.
+Risk: the highest technical one. This count did not check if a script can read the mass and the height of such a craft, nor its cost on the server. Half a day of trial first; stop if it fails.
 
-**2. Fronts with six aims.** Attack, hold, protect the harvest, sabotage, ambush, evacuate; each changes with ground and foe. About 8 good games of each aim at 27 min.
-Lore: spotters and the lift of the harvester, desert fighters striking supply lines (pages "Spice mining", "Spotter", "Fedaykin").
-Risk: aims that differ only in name; server load.
-Files: `dune_front.js`, `dune_front_engine.js`, `dune_convoy_engine.js`.
-Test: a third front in one evening. If the player acts as in the first, the aim is not new.
+**3. Quarters.** The council asks for a plan of the town: short ways from home to work, guards who see each other, water near each home, a quarter for each rank. The player moves streets and buildings and compares two plans. 5 plans at 1 h.
+New act: town planning. Nearest: council matters, which ask for one building at a time.
+Lore pages: "Arrakeen", "Carthag", "Faufreluches".
+Files: new `dune_quarters_engine.js`, `dune_quarters.js`; `dune_council_engine.js`, `dune_first_colony.js`.
+Risk: moving a finished building costs waiting for the builder. Judge roads, walls and new buildings first.
 
-**3. The colony feeds the war.** Trades of the town make what companies and fronts use, and each lack asks for another building or trade.
-Lore: water of the town and calm through new windtraps (page "Windtrap").
-Risk: it turns into carrying crates. The builder speed is not measured.
-Files: `dune_company_engine.js`, `dune_first_colony.js`, `dune_council_cards.js`, `dune_front_engine.js`.
-Test: measure 2 of section 9.
+**4. Forts drawn by players.** A builder draws a small fort with a limit of pieces and must first cross it alone, so a way always exists. Others attack it, then the roles change. Alone, squads of soldiers try six methods against it. Builder 4 forts at 1.5 h and repairs, fighter 12 attacks at 30 min.
+New act: defence design, and content that players make for each other. Nearest: addition 8, garrisons that learn, where the game draws the fort.
+Lore pages: "Shield Wall", "Siege of Arrakeen", "Salusa Secundus".
+Files: new `dune_fort_engine.js`, `dune_fort.js`; `dune_raid.js`, `dune_raid_engine.js`.
+Risk: path finding of soldiers in free shapes; much weaker for one player alone. Copy the fort to a closed place, never fight in the real base.
 
-**4. Contracts drawn from the catalogue.** Good, client, road, rival and clause are drawn; the clause must change the act.
-Lore: trade goods and shares, trade agreements, a smuggler paying a percentage (pages "CHOAM", "Landsraad", "Esmar Tuek").
-Risk: the same delivery with new words. Best path for the explorer, still far from enough.
-Files: `dune_trade.js`, `dune_trade_engine.js`, `dune_plans_engine.js`, `dune_convoy_engine.js`.
-Test: ten contracts in a row, count how many needed another method.
+**5. Messages of the bats.** At night a bat carries a message in hums. The player catches it, writes down the sounds, finds the key from what is known of the sender, then may send a false answer. 16 messages at 15 min.
+New act: listening and breaking a code. Nearest: the inquiry of the council, four witnesses and one liar.
+Lore pages: "Distrans", "Cielago".
+Files: new `dune_distrans_engine.js`, `dune_distrans.js`, a small bat in `mods-src/dune-creatures`.
+Risk: solved by a tool outside the game, or too hard in some of the 11 languages. Use signs, not letters. Node can prove that each message has one answer only.
 
-**5. Affairs of the town.** 30 matters at 22 min, with effects that come back later.
-Lore: water riots, disputes between Houses (pages "Windtrap", "Landsraad").
-Risk: a choice in a window is one minute, not 22. A matter needs an act in the town.
-Files: `dune_council_cards.js`, `dune_council_engine.js`.
-Test: time three matters from call to end.
+**6. Crossings with one pack.** Before leaving, choose what fits in one pack. Then five short legs, each with a problem drawn from nine: a cliff, a storm, a drum sand, a lost water store, a hurt companion. A good pack opens other answers. 9 crossings at 30 min for the explorer, 6 for the fighter.
+New act: planning with little, then improvising. Nearest: contracts under a rule, and the network of Kynes, which repairs stations.
+Lore pages: "Fremkit", "Stilltent", "Paracompass", "Zensunni Wanderers".
+Files: new `dune_crossing_engine.js`, `dune_crossing.js`; `dune_survival.js`, `dune_storms.js`.
+Risk: it becomes a long walk. Legs stay under 150 blocks and count for nothing without a problem.
 
-**6. Raids and digs from cards.** Eight plans and eight sites in place of one each.
-Lore: a race for a spice blow against the worm it calls (page "Spice blow").
-Risk: needs new structures, so it is slower to write than cards alone.
-Files: `dune_raid_engine.js`, `dune_dig_engine.js`, structures.
-Test: `/dune_raid times` over three raids with other ways in.
+**7. Reading the deep sand.** Before a spice blow, a mass swells under the sand. The player sets three sounding rods, compares the answers, finds the centre and the hour, and decides whom to send or to warn. 10 fields at 15 min.
+New act: measuring and deducing. Nearest: the puzzle of a dig, on a fixed site.
+Lore pages: "Pre-spice mass", "Spice blow", "Sandtrout".
+Files: new `dune_presage_engine.js`, `dune_presage.js`; `dune_survival.js`.
+Risk: one method solves all. Change what lies between the rods: rock, a worm, a second mass.
 
-**7. Missions written one by one.** 41 left, 18.5 min each. The best story and the lowest yield: about 0.9 h a day of writing. Keep them for the turning points, not to fill hours.
-Files: `dune_story_*.js`.
-Test: measure 5 of section 9.
+**8. Beasts of Salusa.** Eight beasts, each with habits: read tracks, wind and meals, choose a bait and a place, then build the trap. A fight in the open is lost. 8 hunts at 30 min.
+New act: tracking and trapping. Nearest: the tigers of era 3 and the trial of Salusa, which are fights. Trained animals were rejected and stay so.
+Lore pages: "Salusa Secundus", "Laza tiger". The wiki names few beasts, so most would be ours and must say so.
+Files: new `dune_hunt_engine.js`, `dune_hunt.js`, `mods-src/dune-creatures`.
+Risk: eight models are the real cost. Start with two beasts that exist.
 
-**Is 200 credible?** Not for a first game, for any profile, with what is planned.
+**Is 200 credible?** Not for a first game of one profile, for anyone.
 
-- Colony: the closest, about 50 h short after all seven tracks.
-- Builder: about 64 h short. New lines are the only path with a good yield.
-- Fighter: about 76 h short. Beyond this, more fights would soon repeat.
-- Explorer: about 89 h short, the least credible. The world has 32 kinds of places, and each is short.
+- Builder: the closest, about 44 h short after everything. Half of its new hours depend on lines and buildings nobody forces a player to make.
+- Colony: about 66 h short. Its total rests on how much a player likes to build.
+- Fighter: about 82 h short. A battle lasts 8 to 45 min; more of them would soon repeat.
+- Explorer: about 82 h short. Each place is found once, in a few minutes.
 
-Two honest choices for the owner: accept a first figure of about 110 to 150 h a profile, or count 200 h over all the profiles one player tries in the same game. The second is a change of the rule, and nobody has counted the overlap yet.
+At 0.5 to 1.3 h a day of work, closing the last gap would take months more for each profile, and the ideas get weaker as they go. The low reading, a player in a hurry, will not come near 200 with any plan of this size.
 
-## 8. Playing again with another House (apart, never in a total above)
+Three honest choices for the owner
+
+1. Announce about 90 to 115 h for a first game alone today, once section 9 confirms it.
+2. Count 200 h over several games: another House, the other branches, the other works. Section 8 says how little of that is new today.
+3. Count 200 h over everything one player does in all four profiles. The ceiling is 53 / 164 h today.
+
+## 8. Playing again (apart, never in a total above)
 
 - New House chapter: 1.2 to 5.0 h.
-- Second ways of the 23 missions: another 3 to 7 h of content, if the other House takes them.
-- `LIVING_STORY.md` says 6 to 8 h of new play. The recount allows about 4 to 12 h. The rest of the second game repeats the first.
+- The four missions of the other branches: 0.7 / 1.5 h.
+- Second ways of the missions, if the other House takes them: at most about 8 to 20 h of content, much of it the same places.
+- The other plan of the exodus and of the new desert: part of the works lines again.
+- The rest of a second game repeats the first.
 
 ## 9. The five measures that help most
 
@@ -229,18 +279,19 @@ Commands for an operator. First `/dune_players 1`, at the end `/dune_players aut
 
 1. **First evening of a new player, 2 to 3 h, no help.** Then `python tools/evening_report.py <world folder> --csv`. Settles quests and own base.
 2. **Colony, from nothing to town hall 2, and one building from level 1 to 3.** Note active minutes and waiting apart, and blocks a minute of the builder. No command; a stopwatch. Settles the widest gap.
-3. **Two production lines.** `/dune_tender test iron_plate.no_water.small_plot`, then a really different good from `/dune_factory`. Read `/dune_mission times` for the tender, a stopwatch for the other. Settles builder hours and track 1.
+3. **Two production lines.** `/dune_tender test iron_plate.no_water.small_plot`, then a really different good from `/dune_factory`. Read `/dune_mission times` for the tender, a stopwatch for the other. Settles builder hours. Then one of the war goods, timed the same way.
 4. **One front and one great battle.** `/dune_front open atreides imperial_basin`, `/dune_front way`, `/dune_front attack`; then `/dune_battle open`, `/dune_battle way`, `/dune_battle attack`. Do not use `fill`, `skip` or `win`. Then two more fronts, and ask if the third was still new.
 5. **Three missions and one raid.** `/dune_mission start wounded force`, `/dune_mission start c1_house palace`, `/dune_mission start d1_caladan banner`, then `/dune_mission times`; `/dune_raid start`, then `/dune_raid times`. Gives the factor between the calculation and a person.
 
-After the measures, change the rates at the top of the script and run it again. Do not write new content before measures 3 and 4: they decide tracks 1 and 2.
+After the measures, change the rates at the top of the script and run it again. Do not write new content before measures 3 and 4: they decide what is worth writing.
 
 ## 10. Running the count again
 
 ```
-python hours_model.py <root of the pack>          all tables of this page
-node ops_minutes.js <root of the pack> [--json]   minutes of each mission and way
-python colony.py <root of the pack> <style>       blocks of each building level
+python hours_model6.py <root of the pack>            all tables of this page
+node ops_minutes.js <root of the pack> [--json]      minutes of each mission and way
+node council_minutes.js <folder of server_scripts>   minutes of each council matter
+python colony.py <root of the pack> <style>          blocks of each building level
 ```
 
-`RATES` holds the rates, `S` the sources, `T` the tracks. The scripts only read.
+`RATES` holds the rates, `S` the sources, `SPLIT` what a group shares, `T` the tracks. The scripts only read. They are kept outside the pack.
