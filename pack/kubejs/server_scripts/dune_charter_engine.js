@@ -233,10 +233,32 @@ function chrFell(t, id) {
 // ---------- face to face ----------
 const chrNeed = (o, port) => CHR_STORY[port][o.step[port]] || null
 const chrMet = (need, t) => !!need && !!need.k && !t.errand && t.load[need.k] >= need.n
-function chrPrice(o, t, k, how, share) {
+function chrPrice(o, t, k, how, share, demand) {
   const old = o.step[t.to] >= CHR_END && o.mark[t.to] <= 0 && o.mark[t.to] > -9
-  return Math.floor(CHR_CARGO[k].pay * share * (t.demand[k] || 1) * (how == 'fair' ? 0.9 : 1) * (old ? 1.1 : 1))
+  return Math.floor(CHR_CARGO[k].pay * share * (demand || t.demand[k] || 1) * (how == 'fair' ? 0.9 : 1) * (old ? 1.1 : 1))
 }
+// While loading: what one more crate would bring, behind those already aboard
+const chrNext = (o, t, k, book, now, demand) => chrPrice(o, t, k, 'full', Math.max(TRADE_RULE.low, tradeShare(book, t.owner, k, now) - t.load[k] * TRADE_RULE.fall), demand)
+// Sells crate by crate, each one a little cheaper, and writes it in the book: { all, by: { cargo: solari } }
+function chrSell(o, t, how, book, now) {
+  const need = chrNeed(o, t.to), out = { all: 0, by: {} }
+  let half = t.short == 'tell'
+  CHR_KEYS.forEach(k => {
+    const n = t.load[k] - (how == 'gift' && need.k == k ? need.n : 0)
+    out.by[k] = 0
+    for (let i = 0; i < n; i++) {
+      let share = tradeShare(book, t.owner, k, now), one = chrPrice(o, t, k, how, share)
+      if (half && k == chrFull(t)) { one = Math.floor(one / 2); half = false }
+      out.by[k] += one
+      tradeWrite(book, t.owner, k, share - TRADE_RULE.fall, now, tradeOld(book, t.owner, k, 2), tradeOld(book, t.owner, k, 3))
+    }
+    out.all += out.by[k]
+  })
+  if (chrHas(t, 'box') && !t.opened) out.all += CHR.box
+  return out
+}
+// What the screen announces: the same sale, on a copy of the book
+const chrQuote = (o, t, how, book, now) => chrSell(o, t, how, JSON.parse(JSON.stringify(book)), now)
 // how: full, fair, gift. Takes the trip out of the list. { why } or { income, step, trust, cleared }
 function chrSettle(d, t, how, book, now) {
   if (t.state != 'road') return { why: 'late' }
@@ -248,19 +270,10 @@ function chrSettle(d, t, how, book, now) {
     chrEnd(d, t)
     return out
   }
-  let half = t.short == 'tell'
-  CHR_KEYS.forEach(k => {
-    const n = t.load[k] - (how == 'gift' && need.k == k ? need.n : 0)
-    for (let i = 0; i < n; i++) {
-      let share = tradeShare(book, t.owner, k, now), one = chrPrice(o, t, k, how, share)
-      if (half && k == chrFull(t)) { one = Math.floor(one / 2); half = false }
-      out.income += one
-      tradeWrite(book, t.owner, k, share - TRADE_RULE.fall, now, tradeOld(book, t.owner, k, 2), tradeOld(book, t.owner, k, 3))
-    }
-  })
+  out.income = chrSell(o, t, how, book, now).all
   out.trust = (how == 'full' ? -1 : how == 'fair' ? 1 : 2) + (t.short == 'keep' ? -1 : t.short == 'tell' ? 1 : 0) + (chrHas(t, 'guest') ? 1 : 0)
   if (chrHas(t, 'guest')) o.tip = true
-  if (chrHas(t, 'box')) { if (t.opened) out.trust++; else { out.income += CHR.box; out.box = true } }
+  if (chrHas(t, 'box')) { if (t.opened) out.trust++; else out.box = true }
   o.mark[t.to] = Math.max(-9, o.mark[t.to] + out.trust)
   if (chrHas(t, 'nephew')) o.step.giedi = CHR_END
   if (chrHas(t, 'letter')) o.step.caladan = 3

@@ -207,12 +207,15 @@ function m10Guard(s, run, st, step) {
     m10Call(s, run, st, step.troops[i % step.troops.length], 'theirs', st.up ? ['dop_dome'] : ['dop_dome', 'dop_foe'], c[0], c[2])
   }
 }
+// The edge must be read from outside: small blue dust by day, sparks by night (dune_ops_acts6.js), half of the ring each second,
+// so that one half is still there when the other comes. Never more than 100 particles in two seconds
+const M10_DAY = 'dust{color:[0.05,0.2,0.9],scale:1.2}'
 function m10Ring(s, st) {
-  const here = m10Spot(st), foot = opsHigh(s, here, here.x, here.z)
-  for (let i = 0; i < 16; i++) {
+  const here = m10Spot(st), foot = opsHigh(s, here, here.x, here.z), what = m9Dark(s) ? 'end_rod' : M10_DAY
+  for (let i = opsMem.clock % 2; i < 16; i += 2) {
     let a = i * Math.PI / 8, x = here.x + 0.5 + Math.cos(a) * M10_DOME, z = here.z + 0.5 + Math.sin(a) * M10_DOME
-    m8Dust(s, st.dim, x.toFixed(1), opsHigh(s, here, Math.floor(x), Math.floor(z)) + 1, z.toFixed(1), 'enchanted_hit', 5)
-    if (i % 4 == 0) m8Dust(s, st.dim, (here.x + 0.5 + Math.cos(a) * 5).toFixed(1), foot + 7, (here.z + 0.5 + Math.sin(a) * 5).toFixed(1), 'enchanted_hit', 5)
+    m8Dust(s, st.dim, x.toFixed(1), opsHigh(s, here, Math.floor(x), Math.floor(z)) + 1, z.toFixed(1), what, 5)
+    if (i % 4 == 0) m8Dust(s, st.dim, (here.x + 0.5 + Math.cos(a) * 5).toFixed(1), foot + 7, (here.z + 0.5 + Math.sin(a) * 5).toFixed(1), what, 5)
   }
 }
 function m10Breaking(s, run, st, step, at, players, dt) {
@@ -224,7 +227,7 @@ function m10Breaking(s, run, st, step, at, players, dt) {
     players.forEach(p => p.setStatusMessage(TR('m10.dome.left', String(Math.max(0, st.left))).color('green')))
     return true
   }
-  if (opsMem.clock % 2 == 0) m10Ring(s, st)
+  m10Ring(s, st)
   // only what is slow gets in
   const was = opsMem.m10was || (opsMem.m10was = {})
   players.forEach(p => {
