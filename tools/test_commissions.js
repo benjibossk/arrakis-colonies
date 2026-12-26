@@ -589,6 +589,40 @@ test('loads: a lift too slow and a sorter that mixes say so', () => {
   trial(o)
   assert.ok(o.G.said('cms.abort.small'))
 })
+test('loads: what is on a belt or on the ground at the end of a trial goes back too, and nothing of the player', () => {
+  const run = cut => {
+    const o = built('lift'), belt = o.G.put(5, 64, 1, 'barrel', { inv: store(4) })
+    o.idle = true
+    o.G.run(o.p, 'trial')
+    for (let k = 0; k < 400 && o.G.team(o.p).run.phase != 'live'; k++) o.G.tick(1)
+    o.G.tick(2)
+    belt.add('minecraft:cobblestone', 5)
+    const s = o.w.stores(o.G)
+    assert.strictEqual(s.in.count('minecraft:sand'), 96)
+    s.in.take('minecraft:sand', 50); belt.add('minecraft:sand', 30); o.G.drop(1.5, 65, 1.5, 'minecraft:sand', 16)
+    cut(o)
+    assert.ok(!o.G.team(o.p).run)
+    assert.strictEqual(belt.count('minecraft:sand'), 0, 'sand left on the way')
+    assert.strictEqual(belt.count('minecraft:cobblestone'), 5)
+    assert.strictEqual(s.in.count(), 0)
+    assert.strictEqual(o.G.entities.length, 0, 'sand left on the ground')
+    assert.strictEqual(o.G.state().back.length, 0)
+  }
+  run(o => o.G.run(o.p, 'stop'))
+  // the land goes out in the middle, or the server stops: taken when it is there again
+  run(o => { o.G.unloaded = true; o.G.tick(40); assert.strictEqual(o.G.state().back.length, 1); o.G.unloaded = false; o.G.tick(40) })
+  run(o => { o.G.unloaded = true; o.G.boot(); o.G.tick(40); o.G.unloaded = false; o.G.tick(40) })
+})
+test('accidents: the end of a trial leaves the figures of the plot beside it', () => {
+  const o = built('refuge')
+  o.G.run(o.p, 'trial')
+  for (let k = 0; k < 400 && o.G.team(o.p).run.phase != 'live'; k++) o.G.tick(1)
+  const mine = o.G.entities.filter(e => e.type == 'dune_creatures:brigand').length
+  assert.ok(mine > 0)
+  o.G.server.runCommandSilent('execute in minecraft:overworld run summon minecraft:villager 45 64 5 {Tags:["cms_figure","cms99_0"]}')
+  o.G.run(o.p, 'stop')
+  assert.strictEqual(o.G.entities.length, 1)
+})
 test('accidents: everybody leaves, the land goes out, the player gives up', () => {
   ;[[o => { o.G.players.length = 0 }, 'left', o => { o.G.players.push(o.p) }], [o => { o.G.unloaded = true }, 'unloaded', o => { o.G.unloaded = false }], [o => { o.G.run(o.p, 'stop') }, 'stopped', () => {}]].forEach(c => {
     const o = built('refuge')

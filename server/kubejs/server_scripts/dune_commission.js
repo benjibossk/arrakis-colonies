@@ -1,5 +1,5 @@
 // Commissions in the game: the card, the plot, the measure, the trial, the second look.
-// Rules in dune_commission_engine.js. Saved in persistentData 'dune_commission' { teams, taken, owed, stray, history, num }.
+// Rules in dune_commission_engine.js. Saved in persistentData 'dune_commission' { teams, taken, owed, stray, back, history, num }.
 // The inspector only reads: no block of the player is ever changed. The figures of a trial are a view of it, never the truth.
 // Nothing runs while no commission is open: one look a second; a plot is read a slice a tick, then one rule a tick.
 
@@ -7,13 +7,14 @@ const CmsAxis = Java.loadClass('net.minecraft.core.Direction$Axis')
 const CmsLayer = Java.loadClass('net.minecraft.world.level.LightLayer')
 const CMS_SESSION = 'cms' + Math.floor(Math.random() * 1e9)
 const CMS_PER_TICK = 1000
+const CMS_HELD = 400 // stores of a plot searched for the goods of a trial: the saved text has a limit
 // sealed: the plots on trial. jobs: the walks under way and shows: the figures on the move, both lost by a restart
 const cmsMem = { sealed: null, jobs: {}, shows: {}, last: 0 }
 
 function cmsLoad(s) {
   let st = null
   try { st = JSON.parse(String(s.persistentData.getString('dune_commission')) || 'null') } catch (err) { console.error('[dune] the commissions could not be read: ' + err) }
-  return Object.assign({ teams: [], taken: [], owed: [], stray: [], history: [], num: 0 }, st || {})
+  return Object.assign({ teams: [], taken: [], owed: [], stray: [], back: [], history: [], num: 0 }, st || {})
 }
 function cmsSave(s, st) {
   s.persistentData.putString('dune_commission', JSON.stringify(st))
@@ -63,6 +64,7 @@ function cmsLook(level, box, x, y, z, job) {
     let items = tenderItems(block)
     if (items) {
       bits |= B.store
+      if (job.held.length < CMS_HELD) job.held.push([x, y, z])
       let names = Object.keys(items), goods = CMS_CARDS[job.id].goods || {}, i = job.g.bits.length
       if (names.length) job.g.goods.full[i] = true
       if (names.some(n => !!goods[n]) && job.g.goods.dirty < 0) job.g.goods.dirty = i
@@ -88,7 +90,7 @@ function cmsJob(s, t, kind) {
   let g = cmsGrid(cmsBox(t))
   g.y0 = Math.max(t.a.y, t.b.y)
   g.goods = { full: {}, dirty: -1 }
-  cmsMem.jobs[t.num] = { kind: kind, id: t.id, i: 0, g: g, base: t.base ? cmsUnpack(t.base, g.n) : null, flags: [], n: 0, res: [] }
+  cmsMem.jobs[t.num] = { kind: kind, id: t.id, i: 0, g: g, base: t.base ? cmsUnpack(t.base, g.n) : null, flags: [], n: 0, res: [], held: [] }
   let num = t.num
   s.scheduleInTicks(1, () => cmsJobStep(s, num))
 }
@@ -159,6 +161,8 @@ function cmsJudged(s, st, team, job) {
     return
   }
   if (!team.run) return
+  // the money goes to those who are there: with nobody, it would be lost
+  if (!cmsHere(s, team.m).length) { cmsAbort(s, st, team, 'left'); return }
   if (bad.length) { cmsRefuse(s, st, team, bad); return }
   if (job.kind == 'again') { cmsAccepted(s, st, team, cmsProof(job.g)); return }
   cmsLive(s, st, team, job)
@@ -185,19 +189,20 @@ function cmsStop(s, st, team) {
   let run = team.run, num = team.t.num, card = CMS_CARDS[team.t.id]
   delete cmsMem.jobs[num]
   delete cmsMem.shows[num]
-  if (card.goods && tenderLoaded(s, run.box)) cmsUnload(s, team)
+  if (card.goods) cmsUnload(s, st, team)
   if (run.cast) st.stray.push(cmsShort(run.box))
   if (run.phase != 'scan') tenderInspectorOut(s, run.box)   // dune_tender.js
   team.run = null
   cmsStray(s, st)
 }
-// the figures of a trial go with it; those left in a plot that was not loaded go when it is again
+// the figures of a trial go with it; those left in a plot that was not loaded go when it is again.
+// They never leave the grid of their plot: those of a neighbour are not touched
 function cmsStray(s, st) {
   st.stray = st.stray.filter(b => {
     let box = { dim: b[0], x1: b[1], y1: b[2], z1: b[3], x2: b[4], y2: b[5], z2: b[6] }
     if (!tenderLoaded(s, box) || st.teams.some(x => x.run && x.run.cast && cmsMeet(cmsShort(x.run.box), b))) return true
     let gone = []
-    s.getLevel(box.dim).getEntities().forEach(en => { if (en.tags.contains('cms_figure') && Math.abs(en.x - box.x1) < 60 && Math.abs(en.z - box.z1) < 60) gone.push(en) })
+    s.getLevel(box.dim).getEntities().forEach(en => { if (en.tags.contains('cms_figure') && en.x > box.x1 - 3 && en.x < box.x2 + 4 && en.z > box.z1 - 3 && en.z < box.z2 + 4) gone.push(en) })
     gone.forEach(en => en.discard())
     return false
   })
@@ -271,6 +276,7 @@ function cmsLive(s, st, team, job) {
   // he waits on the ground beside the plot, not at the foot of what was dug
   tenderInspectorIn(s, Object.assign({}, run.box, { y1: Math.max(t.a.y, t.b.y) - 1 }))
   if (card.goods) {
+    run.held = Object.keys(card.marks).map(k => t.marks[k]).map(c => [c.x, c.y, c.z]).concat(job.held)
     if (!cmsFill(s, team)) { cmsAbort(s, st, team, 'small'); return }
   } else {
     let show = { t: 0, ents: null, raid: null, tracks: [], g: job.g }
@@ -379,16 +385,37 @@ function cmsFill(s, team) {
   }
   return true
 }
-function cmsUnload(s, team) {
-  let goods = CMS_CARDS[team.t.id].goods
-  if (!team.run.loaded) return
-  team.run.loaded = false
-  Object.keys(CMS_CARDS[team.t.id].marks).forEach(mark => {
-    let inv = cmsStoreAt(s, team, mark)
-    for (let i = 0; inv && i < inv.getSlots(); i++) {
-      let stack = inv.getStackInSlot(i)
-      if (!stack.isEmpty() && goods[String(stack.id)]) inv.extractItem(i, stack.getCount(), false)
-    }
+function cmsUnload(s, st, team) {
+  let run = team.run
+  if (!run.loaded) return
+  run.loaded = false
+  st.back.push({ box: run.box, held: run.held || [], goods: Object.assign({}, CMS_CARDS[team.t.id].goods) })
+  cmsTakeBack(s, st)
+}
+// The plot was read clean before the goods came and sealed since: what is found there, on a belt or on the ground as well as in
+// the marked stores, is the inspector's, and never more than was brought. A plot that is out waits to be loaded again
+function cmsTakeBack(s, st) {
+  st.back = st.back.filter(b => {
+    if (!tenderLoaded(s, b.box)) return true
+    let level = s.getLevel(b.box.dim), left = b.goods, loose = []
+    b.held.forEach(c => {
+      let block = level.getBlock(c[0], c[1], c[2]), inv = block.entity ? block.getInventory() : null
+      for (let i = 0; inv && i < inv.getSlots(); i++) {
+        let stack = inv.getStackInSlot(i), id = String(stack.id), n = Math.min(stack.getCount(), left[id] || 0)
+        if (stack.isEmpty() || n <= 0) continue
+        left[id] -= inv.extractItem(i, n, false).getCount()
+      }
+    })
+    level.getEntities().forEach(en => {
+      if (String(en.type) == 'minecraft:item' && tenderInside(b.box, b.box.dim, Math.floor(en.x), Math.floor(en.y), Math.floor(en.z))) loose.push(en)
+    })
+    loose.forEach(en => {
+      let id = String(en.item.id), n = en.item.getCount()
+      if (!left[id] || n > left[id]) return
+      left[id] -= n
+      en.discard()
+    })
+    return false
   })
 }
 function cmsLoadSecond(s, st, team) {
@@ -396,7 +423,7 @@ function cmsLoadSecond(s, st, team) {
   Object.keys(card.marks).forEach(mark => { let c = t.marks[mark]; held[mark] = tenderItems(s.getLevel(dim).getBlock(c.x, c.y, c.z)) || {} })
   let res = cmsLoadVerdict(t.id, held, run.t >= card.seconds)
   if (!res.over) return
-  if (res.ok) { cmsUnload(s, team); cmsAgain(s, st, team); return }
+  if (res.ok) { cmsUnload(s, st, team); cmsAgain(s, st, team); return }
   let rule = CMS_LIVE[card.live]
   cmsRefuse(s, st, team, [{ k: rule[0], need: rule.slice(1), ok: false, got: null, at: t.marks[res.mark || (card.live == 'lift' ? 'out' : 'in')], why: res.why, args: res.args }])
 }
@@ -422,7 +449,7 @@ function cmsSecond(s) {
   let dt = cmsMem.last ? Math.min(5, (now - cmsMem.last) / 1000) : 0
   cmsMem.last = now
   let open = st.teams.filter(x => !!x.t)
-  if (!open.length && !st.stray.length) { cmsMem.sealed = []; return }
+  if (!open.length && !st.stray.length && !st.back.length) { cmsMem.sealed = []; return }
   open.forEach(team => {
     let names = cmsHere(s, team.m).map(q => String(q.username)), t = team.t
     if (names.length) t.sec += dt
@@ -430,6 +457,7 @@ function cmsSecond(s) {
     if (team.run) cmsRunSecond(s, st, team)
   })
   cmsStray(s, st)
+  if (st.back.length) cmsTakeBack(s, st)
   cmsSave(s, st)
 }
 ServerEvents.tick(e => {
@@ -663,7 +691,7 @@ ServerEvents.commandRegistry(e => {
       st.teams.forEach(team => { if (team.run) cmsStop(s, st, team) })
       cmsMem.jobs = {}
       cmsMem.shows = {}
-      cmsSave(s, { teams: [], taken: [], owed: [], stray: st.stray, history: [], num: st.num })
+      cmsSave(s, { teams: [], taken: [], owed: [], stray: st.stray, back: st.back, history: [], num: st.num })
       p.tell(TR('cms.reset').color('gray'))
     }))))
 })
