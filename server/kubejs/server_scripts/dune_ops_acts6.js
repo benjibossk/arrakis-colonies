@@ -106,16 +106,20 @@ function m9MarkCmd(s, p) {
 }
 
 // ---------- chase ----------
-// The seven posts, one packet each. A spark is lost on pale sand under the sun and coloured dust is dark at night:
-// by day big dust, blue for a free post and red for a roped one; by night the sparks and the flames, which shine
+// The seven posts. A spark is lost on pale sand under the sun and coloured dust is dark at night: by day big dust, blue for
+// a free post and red for a roped one. By night sparks, low on a free post; a flame is small and gone in a second, so a
+// roped post is a tall column of the same sparks, which last three seconds, with a few flames at its foot
 const M9_DAY_FREE = 'dust{color:[0.05,0.2,0.9],scale:3.0}', M9_DAY_SHUT = 'dust{color:[0.8,0.05,0.05],scale:3.0}'
+const m9Dark = s => Math.abs(Number(s.overworld().dayTime()) % 24000 - 17999.5) < 5000   // 13000 to 22999
 function m9Marks(s, st, at) {
-  const hour = Number(s.overworld().dayTime()) % 24000, dark = hour >= 13000 && hour < 23000
+  const dark = m9Dark(s)
   for (let i = 0; i < 7; i++) {
     let c = m9Post(at, i), shut = st.ropes.indexOf(i) >= 0
+    let y = opsHigh(s, at, c[0], c[1])
+    if (dark && shut) opsCmd(s, st.dim, `particle minecraft:end_rod ${c[0] + 0.5} ${y + 4} ${c[1] + 0.5} 0.1 2 0.1 0 18 force`)
     let what = dark ? (shut ? 'flame' : 'end_rod') : shut ? M9_DAY_SHUT : M9_DAY_FREE
-    let n = dark ? (shut ? 24 : 5) : shut ? 16 : 8
-    m8Dust(s, st.dim, c[0] + 0.5, opsHigh(s, at, c[0], c[1]) + (dark ? 0.5 : 1), c[1] + 0.5, what, n)
+    let n = dark ? (shut ? 6 : 5) : shut ? 16 : 8
+    m8Dust(s, st.dim, c[0] + 0.5, y + (dark ? 0.5 : 1), c[1] + 0.5, what, n)
   }
 }
 function m9Chasing(s, run, st, step, at, players, dt) {
