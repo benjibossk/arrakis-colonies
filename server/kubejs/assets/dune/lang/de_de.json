@@ -3306,6 +3306,7 @@
   "dune.sf_seen_ambush": "Ausgespäht. Der Konvoi kommt %1$s nach Beginn. Richtung: %2$s.",
   "dune.sf_rig_wait": "Der Ernter steht noch nicht. Bleibt eine Minute 100 Blöcke von seinem Feld entfernt, auf der anderen Seite des Depots.",
   "dune.sf_turned": "Kein Boden eignet sich für den Ernter. Die Operation wird zur Verteidigung: %s.",
+  "dune.sf_rig_far": "Die Erntemaschine steht auf flachem Sand, %s Blöcke vom Lager, %s.",
   "dune.sf_ready": "Das Depot ist voll. Beginnt, wann ihr wollt.",
   "dune.sf_muster": "Die Operation sammelt sich: %s. Kämpft ihr mit?",
   "dune.sf_button_go": "[Beginnen]",

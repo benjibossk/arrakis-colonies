@@ -3306,6 +3306,7 @@
   "dune.sf_seen_ambush": "Explorado. El convoy llega %1$s tras el inicio. Dirección: %2$s.",
   "dune.sf_rig_wait": "La cosechadora aún no está en su sitio. Quedaos un minuto a 100 bloques de su campo, al otro lado del depósito.",
   "dune.sf_turned": "Ningún terreno sirve para la cosechadora. La operación pasa a ser una defensa: %s.",
+  "dune.sf_rig_far": "La cosechadora está en arena llana a %s bloques del depósito, %s.",
   "dune.sf_ready": "El depósito está lleno. Empezad cuando queráis.",
   "dune.sf_muster": "Se reúne la operación: %s. ¿Combatirás?",
   "dune.sf_button_go": "[Empezar]",

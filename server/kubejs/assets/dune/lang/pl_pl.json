@@ -3306,6 +3306,7 @@
   "dune.sf_seen_ambush": "Zwiad. Konwój nadjedzie %1$s po rozpoczęciu. Kierunek: %2$s.",
   "dune.sf_rig_wait": "Żniwiarki jeszcze nie ma na miejscu. Odejdźcie na minutę 100 bloków od jej pola, po drugiej stronie składu.",
   "dune.sf_turned": "Żaden teren nie nadaje się dla żniwiarki. Operacja staje się obroną: %s.",
+  "dune.sf_rig_far": "Kombajn stoi na płaskim piasku %s bloków od składu, %s.",
   "dune.sf_ready": "Skład jest pełny. Zacznijcie, kiedy chcecie.",
   "dune.sf_muster": "Zbiera się operacja: %s. Walczysz?",
   "dune.sf_button_go": "[Zacznij]",

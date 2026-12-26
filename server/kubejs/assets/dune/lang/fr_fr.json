@@ -3253,6 +3253,7 @@
   "dune.sf_seen_ambush": "Observé. Le convoi vient %1$s après le début. Direction : %2$s.",
   "dune.sf_rig_wait": "La moissonneuse n'est pas encore en place. Restez une minute à 100 blocs de son champ, de l'autre côté du dépôt.",
   "dune.sf_turned": "Aucun terrain ne convient à la moissonneuse. L'opération devient une défense : %s.",
+  "dune.sf_rig_far": "La moissonneuse est sur du sable plat à %s blocs du dépôt, %s.",
   "dune.sf_ready": "Le dépôt est plein. Commencez quand vous voulez.",
   "dune.sf_muster": "L'opération se rassemble : %s. Combattrez-vous ?",
   "dune.sf_button_go": "[Commencer]",

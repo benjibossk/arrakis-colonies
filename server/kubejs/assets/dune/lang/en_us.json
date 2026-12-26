@@ -3306,6 +3306,7 @@
   "dune.sf_seen_ambush": "Scouted. The convoy comes %1$s after the start. Direction: %2$s.",
   "dune.sf_rig_wait": "The harvester is not in place yet. Stay 100 blocks away from its field, on the far side of the depot, for a minute.",
   "dune.sf_turned": "No ground is fit for the harvester. The operation becomes a defence: %s.",
+  "dune.sf_rig_far": "The harvester is on flat sand %s blocks from the depot, %s.",
   "dune.sf_ready": "The depot is full. Begin when you wish.",
   "dune.sf_muster": "The operation at %s is mustering. Will you fight?",
   "dune.sf_button_go": "[Begin]",

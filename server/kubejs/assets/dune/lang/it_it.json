@@ -3306,6 +3306,7 @@
   "dune.sf_seen_ambush": "Osservato. Il convoglio arriva %1$s dopo l'inizio. Direzione: %2$s.",
   "dune.sf_rig_wait": "La mietitrice non è ancora al suo posto. Restate un minuto a 100 blocchi dal suo campo, dall'altra parte del deposito.",
   "dune.sf_turned": "Nessun terreno va bene per la mietitrice. L'operazione diventa una difesa: %s.",
+  "dune.sf_rig_far": "La mietitrice è su sabbia piana a %s blocchi dal deposito, %s.",
   "dune.sf_ready": "Il deposito è pieno. Iniziate quando volete.",
   "dune.sf_muster": "Si raduna l'operazione: %s. Combatterai?",
   "dune.sf_button_go": "[Inizia]",

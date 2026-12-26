@@ -3306,6 +3306,7 @@
   "dune.sf_seen_ambush": "Observado. O comboio chega %1$s após o início. Direção: %2$s.",
   "dune.sf_rig_wait": "A colheitadeira ainda não está no lugar. Fiquem um minuto a 100 blocos do campo dela, do outro lado do depósito.",
   "dune.sf_turned": "Nenhum terreno serve para a colheitadeira. A operação vira uma defesa: %s.",
+  "dune.sf_rig_far": "A colheitadeira está em areia plana a %s blocos do depósito, %s.",
   "dune.sf_ready": "O depósito está cheio. Comecem quando quiserem.",
   "dune.sf_muster": "A operação está se reunindo: %s. Vai lutar?",
   "dune.sf_button_go": "[Começar]",
