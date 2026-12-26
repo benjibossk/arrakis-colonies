@@ -130,6 +130,9 @@ With no ground fit for a harvest, that operation turns into a defence after 15 m
 - `/dune_contracts`: a cargo to load at a spaceport and deliver under a rule (fragile, contraband, urgent and others). One at a time, 148 solari a day at most.
 - `/dune_tender`: the CHOAM call for tenders. Run one of your factory lines under two constraints.
 - `/dune_commission`: fourteen buildings ordered from you. There is no model to copy: you design it, then the game tries it. A watchtower must see the ground, a lift must raise its goods in time, a refuge must hold against a raid.
+- `/dune_trials`: a client wants a machine that does something in the air. Build it, stand on it, present it and its load, then fly the trial. You can have it measured as often as you like, and a refusal costs nothing.
+- `/dune_crossing`: a road through the desert, on foot, in five legs. You choose the road and pack for it under a weight limit; only two of the five problems are told before you leave. Each answer shows its price before you choose it.
+- `/dune_quarters`: the council asks for a plan of the town. Have the town read, move streets, buildings or people, then have it read again and compare.
 - `/dune_plans`, `/dune_champion`, `/dune_trade`, `/dune_factory`: rare plans, House champions, trade crates and factory orders.
 
 Contracts, plans, champions, trade and factory orders open with travel: after the first spice harvest, or at 25 reputation.
@@ -145,7 +148,7 @@ From age 4 on, the groups of the books have their own dress. After a mission of 
 
 After the second age a new cycle can be voted (72 hours). The war map and the leaders start again, reputation moves halfway back to zero, and you keep one legacy for each age lived. Your base, your colony and your goods are safe.
 
-Not yet played: the colony in the war with a real colony, a raid from start to end on a fort, a harvest front, war goods from a real factory, twelve of the fourteen commissions (all but the watchtower and the lift), a full Junction battle, and any of it with two real players.
+Not yet played: the colony in the war with a real colony, a raid from start to end on a fort, a harvest front, war goods from a real factory, twelve of the fourteen commissions (all but the watchtower and the lift), a full Junction battle, a crossing or a dig from start to pay, the quarters with real homes, the flying trials other than the balloon watch, and any of it with two real players.
 
 ## Skills
 Press `K`. Your House has its own tree. A point comes from each step of its story and from every three orders obeyed. The five schools (Bene Gesserit, Ginaz, Mentat, Planetologist, Trooper) are open to everybody. Their trees cost nothing to enter.

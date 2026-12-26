@@ -1083,7 +1083,8 @@ This is half of the hope of the recount (10 h for the builder). `/dune_mission t
 ## Trials of flying machines (built)
 
 `/dune_trials`, or the button at the CHOAM counter. Cards and rules in `dune_trials_engine.js`, game side in
-`dune_trials.js`, test in `tools/test_trials.js`. This is track 2 of the recount of the hours. **Not flown in the game yet.**
+`dune_trials.js`, test in `tools/test_trials.js`. This is track 2 of the recount of the hours. **Flown in the
+game so far: the watch, with a balloon.**
 
 A client asks for a machine that does something in the air. The player builds it with Create Aeronautics, stands on it and
 presents it, and presents its load the same way. He has it measured as often as he likes. During the trial the bar shows

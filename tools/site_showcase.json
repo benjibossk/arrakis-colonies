@@ -1,6 +1,46 @@
 [
  {
   "date": "2026-12-26",
+  "slug": "crossings-and-flying-machines",
+  "title": "Balloons and desert crossings",
+  "text": "Build a craft and fly it for a client: this balloon has no propeller and passed the watch. Or open a road through the desert in five legs, with a problem to solve on each. The Honored Matres of the fifth age wear their own outfit.",
+  "img": [
+   [
+    "2026-12-26-crossings-and-flying-machines-1",
+    1600,
+    900,
+    640,
+    360,
+    "A player-built balloon hanging over the sand"
+   ],
+   [
+    "2026-12-26-crossings-and-flying-machines-2",
+    1600,
+    900,
+    640,
+    360,
+    "A cliff of sandstone to climb on a desert crossing"
+   ],
+   [
+    "2026-12-26-crossings-and-flying-machines-3",
+    1600,
+    900,
+    640,
+    360,
+    "Coloured stakes in the dunes: only one shows the true way"
+   ],
+   [
+    "2026-12-26-crossings-and-flying-machines-4",
+    1600,
+    900,
+    640,
+    360,
+    "Honored Matres in their own outfit"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-26",
   "slug": "commissions",
   "title": "Commissions: build it your way, then prove it works",
   "text": "Fourteen buildings to design freely. There is no model to copy: the game tries what you built. The watchtower and the lift were tried in game, the twelve others only by script tests. There are also missions where you drive a fragile load slowly.",
