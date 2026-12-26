@@ -4,7 +4,7 @@
   "dune.camp.broken": "Le camp %s est tombé.",
   "dune.camp.reinforced": "Le camp %s appelle des renforts !",
   "dune.camp.rations": "Le capitaine partage eau et rations avec vous.",
-  "dune.camp.spotted": "Camp %s repéré à %s blocs au %s.",
+  "dune.camp.spotted": "Camp %s repéré à %s blocs, direction %s.",
   "dune.faction.bene_gesserit": "Bene Gesserit",
   "dune.faction.corrino": "Corrino",
   "dune.faction.smugglers": "Contrebandiers",

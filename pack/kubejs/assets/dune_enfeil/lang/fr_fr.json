@@ -9,9 +9,9 @@
   "dune.enfeil.locked": "Aucun vaisseau ne part pour Enfeil tant que les Fremen n'ont pas gagné leur guerre.",
   "dune.enfeil.call.button": "[Lever une troupe pour Enfeil]",
   "dune.enfeil.call.ask": "%s lève une troupe pour Enfeil.",
-  "dune.enfeil.call.join": "Rejoignez-la depuis un astroport ou auprès de Stilgar.",
+  "dune.enfeil.call.join": "Rejoignez-la depuis un spatioport ou auprès de Stilgar.",
   "dune.enfeil.call.only": "Seul un Fremen assermenté peut lever cette troupe.",
-  "dune.enfeil.call.where": "Parlez à Stilgar ou allez à un astroport.",
+  "dune.enfeil.call.where": "Parlez à Stilgar ou allez à un spatioport.",
   "dune.enfeil.call.wait": "Le transport est en réparation. Réessayez dans %s min.",
   "dune.enfeil.call.friend": "Les Fremen ne vous connaissent pas assez. Il vous faut une réputation de %s auprès d'eux.",
   "dune.enfeil.call.late": "Trop tard : l'assaut du bouclier a déjà commencé.",
@@ -54,9 +54,9 @@
   "dune.enfeil.won": "Enfeil est tombée",
   "dune.enfeil.won.sub": "L'Okimora ne tirera plus jamais.",
   "dune.enfeil.won.all": "Enfeil est tombée. Les vainqueurs : %s",
-  "dune.enfeil.reward": "Votre part : 64 solaris, 32 épices, une lame Synoche et la bannière de leur Maison.",
+  "dune.enfeil.reward": "Votre part : 64 solaris, 32 mesures d'épice, une lame Synoche et la bannière de leur Maison.",
   "dune.enfeil.reward.day": "Vous avez déjà eu votre part aujourd'hui.",
   "dune.enfeil.home.button": "[Rentrer sur Arrakis]",
-  "dune.enfeil.out": "Une bataille se livre ici. Vous avez été ramené à l'astroport.",
+  "dune.enfeil.out": "Une bataille se livre ici. Vous avez été ramené au spatioport.",
   "dune.enfeil.protected": "On ne peut ni creuser ni bâtir sur le champ de bataille."
 }
