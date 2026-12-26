@@ -17054,7 +17054,7 @@ hash = "b9faaafed8a516b8908842e93ad6774f552e007a6b5ce43a39699a56e8a0a637"
 
 [[files]]
 file = "kubejs/server_scripts/dune_crossing.js"
-hash = "0052e8ba14be2b952b4325185fbdaaa17eb810eb49a15e582463b063af810980"
+hash = "e3517db4d1eafaccee48d4eae6d8b2f43b0d71c65b0b273301e796354acbb158"
 
 [[files]]
 file = "kubejs/server_scripts/dune_crossing_engine.js"

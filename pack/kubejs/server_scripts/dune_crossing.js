@@ -158,9 +158,9 @@ function crsClean(s, st) {
 }
 // Bare ground for the rock, level enough, near the start of the leg: { x, z, y (over its highest ground), low } or null
 function crsRockSite(s, run, here) {
-  let towns = crsTowns(s, run.dim), sides = [14, -14, 20, -20, 26, -26]
-  for (let i = 0; i < sides.length; i++) {
-    let at = crsSpot(crsA(run), crsB(run), 0.18, sides[i]), min = 999, max = -999, ok = crsFree(s, run.dim, at[0], at[1], towns) && !here.some(q => crsNear(q, at, 7))
+  let towns = crsTowns(s, run.dim), sides = [14, -14, 20, -20, 26, -26, 32, -32], along = [0.18, 0.28]
+  for (let i = 0; i < sides.length * along.length; i++) {
+    let at = crsSpot(crsA(run), crsB(run), along[Math.floor(i / sides.length)], sides[i % sides.length]), min = 999, max = -999, ok = crsFree(s, run.dim, at[0], at[1], towns) && !here.some(q => crsNear(q, at, 7))
     for (let dx = -3; dx <= 3 && ok; dx++) for (let dz = -3; dz <= 3 && ok; dz++) {
       let x = at[0] + dx, z = at[1] + dz
       if (!opsLoaded(s, { dim: run.dim, x: x, z: z })) { ok = false; break }
