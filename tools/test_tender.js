@@ -77,7 +77,7 @@ function game() {
     BlockEvents: { rightClicked: fn => { G.events.click = fn }, placed: () => {}, broken: () => {} },
     ItemEvents: { entityInteracted: () => {} },
     joueurs: () => G.players,
-    planTeam: p => G.players.map(q => q.uuid),
+    planTeam: p => G.players.map(q => q.uuid), planParty: () => null,
     eraLoad: () => ({ era: 1 }),
     eraDeed: (s, id) => G.deeds.push(id),
     routesPay: (p, n) => { G.paid += n },
@@ -91,6 +91,7 @@ function game() {
   }
   vm.createContext(ctx)
   vm.runInContext(read('dune_tender_engine.js'), ctx)
+  vm.runInContext(read('dune_roster.js'), ctx)
   vm.runInContext(read('dune_tender.js') + `
 ;this.api = { TENDER_PRODUCTS: TENDER_PRODUCTS, TENDER_CARDS: TENDER_CARDS, TENDER_RUN: TENDER_RUN, pairs: tenderPairs, draw: tenderDraw,
   target: tenderTarget, plot: tenderPlot, pay: tenderPay, start: tenderStart, stage: tenderStage, clock: tenderClock }`, ctx)

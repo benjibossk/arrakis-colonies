@@ -3350,6 +3350,7 @@
   "dune.sf_end_evacuate_won": "居民已安全：%s。",
   "dune.sf_end_evacuate_lost": "太多居民被抛下：%s。",
   "dune.sf_late": "无人前来。行动结束：%1$s，%2$s。",
+  "dune.sf_off": "行动已取消：%1$s，%2$s。",
   "dune.sf_log_won": "%1$s行动获胜：%2$s，%3$s。",
   "dune.sf_log_lost": "%1$s行动失败：%2$s，%3$s。",
   "dune.sf_op_no": "现在无法给该家族此目标。",

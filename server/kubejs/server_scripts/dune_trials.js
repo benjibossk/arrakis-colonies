@@ -17,10 +17,11 @@ function flySave(s, st) {
   flyMem.open = st.teams.filter(x => !!x.t).length
 }
 function flyTeam(st, p) {
+  rosterPrune(st)   // dune_roster.js
   let ids = planTeam(p)   // dune_plans.js
   let team = st.teams.find(x => x.m.indexOf(ids[0]) >= 0) || st.teams.find(x => x.m.some(id => ids.indexOf(id) >= 0))
   if (!team) {
-    team = { m: [], done: {}, t: null, run: null }
+    team = { m: [], done: rosterDone(st, ids[0]), t: null, run: null }
     st.teams.push(team)
   }
   ids.forEach(id => { if (!st.teams.some(x => x.m.indexOf(id) >= 0)) team.m.push(id) })
@@ -283,6 +284,7 @@ function flySecond(s) {
   flyMem.last = now
   flyMem.open = open.length
   if (!open.length) return
+  rosterPrune(st)
   open.forEach(team => {
     let names = flyHere(s, team.m).map(q => String(q.username)), t = team.t
     if (names.length) t.sec += dt

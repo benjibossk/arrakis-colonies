@@ -26,14 +26,6 @@ function cmsSave(s, st) {
   s.persistentData.putString('dune_commission', JSON.stringify(st))
   cmsMem.sealed = st.teams.filter(x => !!x.run).map(x => x.run.box)
 }
-// Those of a record who are still in its FTB team. When nobody is, the record goes with the greater part of them
-function cmsStay(team) {
-  let now = team.m.map(id => planParty(id)), count = {}   // dune_plans.js
-  now.forEach(f => { if (f) count[f] = (count[f] || 0) + 1 })
-  if (!Object.keys(count).length) return team.m
-  if (!team.f || !count[team.f]) team.f = now.filter(f => !!f).reduce((best, f) => count[f] > count[best] ? f : best)
-  return team.m.filter((id, i) => !now[i] || now[i] == team.f)
-}
 // Who gets the other half: those who did the work and have not left since; all of them when the team is no more
 function cmsOwedTo(o) {
   let left = o.f ? o.m.filter(id => { let f = planParty(id); return !f || f == o.f }) : o.m

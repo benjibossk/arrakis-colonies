@@ -636,7 +636,7 @@ function sixScout(s, f, site) {
 const sixName = f => TR('sf_aim_' + f.aim)
 function sixTold(s, f, result) {
   const land = TR('war.land.' + f.land)
-  s.tell(TR(result == 'won' || result == 'lost' ? `sf_end_${f.aim}_${result}` : 'sf_late', result == 'won' || result == 'lost' ? land : sixName(f), land).color(result == 'won' ? 'gold' : result == 'lost' ? 'red' : 'gray'))
+  s.tell(TR(result == 'won' || result == 'lost' ? `sf_end_${f.aim}_${result}` : result == 'off' ? 'sf_off' : 'sf_late', result == 'won' || result == 'lost' ? land : sixName(f), land).color(result == 'won' ? 'gold' : result == 'lost' ? 'red' : 'gray'))
 }
 // The first line of an operation, for the announcement, the card and the war day
 const sixTitle = (st, f) => TR('sf_card', TR('house.' + f.house).color(WAR_TONES[f.house]), sixName(f), TR('war.land.' + f.land), Math.max(0, f.until - st.day))

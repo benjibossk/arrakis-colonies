@@ -83,7 +83,7 @@ function world() {
     FrontPos: function (x, y, z) { this.x = x; this.y = y; this.z = z },
     TR: TR,
     ServerEvents: { tick: fn => G.on.tick.push(fn), commandRegistry: fn => G.on.commands.push(fn) },
-    joueurs: () => G.players, planTeam: p => p.team || [String(p.uuid)], eraLoad: () => ({ era: G.era }),
+    joueurs: () => G.players, planTeam: p => p.team || [String(p.uuid)], planParty: () => null, eraLoad: () => ({ era: G.era }),
     routesPay: (p, n) => { G.paid += n; p.paid = (p.paid || 0) + n },
     dvButton: function (k, c, command) { known(k, Array.prototype.slice.call(arguments, 3)); return { command: command } },
     dvTellraw: (s, p, parts) => parts.forEach(b => { if (b.command) G.buttons.push(b.command) }),
@@ -93,7 +93,7 @@ function world() {
     G.on = { tick: [], commands: [] }
     G.queue = []
     G.tree = {}
-    G.api = vm.runInNewContext('(function () {' + ['dune_trials_engine.js', 'dune_trials.js'].map(read).join('\n') + '\n;return { FLY, FLY_CARDS, FLY_RULES, FLY_LOOKS, flyPay, flyMem, flyTimes, flyCounter, flyTilt, flyHead, flyRules, flyOpen, flyWorld } })()', ctx)
+    G.api = vm.runInNewContext('(function () {' + ['dune_trials_engine.js', 'dune_roster.js', 'dune_trials.js'].map(read).join('\n') + '\n;return { FLY, FLY_CARDS, FLY_RULES, FLY_LOOKS, flyPay, flyMem, flyTimes, flyCounter, flyTilt, flyHead, flyRules, flyOpen, flyWorld } })()', ctx)
     const node = name => ({ name: name, kids: [], op: false, requires(f) { this.op = !f({ hasPermission: () => false }); return this }, executes(f) { this.run = f; return this }, then(k) { this.kids.push(k); return this } })
     G.on.commands.forEach(fn => fn({ commands: { literal: node }, register: n => { G.tree[n.name] = n } }))
   }

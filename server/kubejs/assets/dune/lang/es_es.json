@@ -3350,6 +3350,7 @@
   "dune.sf_end_evacuate_won": "La gente está a salvo: %s.",
   "dune.sf_end_evacuate_lost": "Demasiada gente quedó atrás: %s.",
   "dune.sf_late": "No vino nadie. La operación terminó: %1$s, %2$s.",
+  "dune.sf_off": "Se cancela la operación: %1$s, %2$s.",
   "dune.sf_log_won": "%1$s ganó una operación: %2$s, %3$s.",
   "dune.sf_log_lost": "%1$s perdió una operación: %2$s, %3$s.",
   "dune.sf_op_no": "Esta Casa no puede recibir ahora este objetivo.",

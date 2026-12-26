@@ -3297,6 +3297,7 @@
   "dune.sf_end_evacuate_won": "Les habitants sont saufs : %s.",
   "dune.sf_end_evacuate_lost": "Trop d'habitants sont restés derrière : %s.",
   "dune.sf_late": "Personne n'est venu. L'opération est finie : %1$s, %2$s.",
+  "dune.sf_off": "L'opération est annulée : %1$s, %2$s.",
   "dune.sf_log_won": "%1$s : opération gagnée, %2$s, %3$s.",
   "dune.sf_log_lost": "%1$s : opération perdue, %2$s, %3$s.",
   "dune.sf_op_no": "Cette Maison ne peut pas recevoir ce but maintenant.",

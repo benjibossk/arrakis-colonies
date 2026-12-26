@@ -154,7 +154,7 @@ function game() {
     G.queue = []
     G.tree = {}
     vm.createContext(ctx)
-    const src = ['dune_tender_engine.js', 'dune_tender.js', 'dune_commission_engine.js', 'dune_commission.js'].map(read).join('\n')
+    const src = ['dune_tender_engine.js', 'dune_tender.js', 'dune_commission_engine.js', 'dune_roster.js', 'dune_commission.js'].map(read).join('\n')
     G.api = vm.runInNewContext('(function () {' + src + '\n;return { CMS_CARDS, CMS_RULES, CMS_LIVE, cmsGrid, cmsPut, cmsRule, cmsPay, cmsPlot, cmsPack, cmsUnpack, cmsMem, cmsTimes, cmsCounter, cmsLoadVerdict, cmsOpen } })()', ctx)
     const node = name => ({ name: name, kids: [], requires() { return this }, executes(f) { this.run = f; return this }, then(k) { this.kids.push(k); return this } })
     G.on.commands.forEach(fn => fn({ commands: { literal: node, argument: node }, arguments: { INTEGER: {}, STRING: {}, WORD: {} }, register: n => { G.tree[n.name] = n } }))

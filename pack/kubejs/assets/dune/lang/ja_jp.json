@@ -3350,6 +3350,7 @@
   "dune.sf_end_evacuate_won": "民は救われた：%s。",
   "dune.sf_end_evacuate_lost": "多くの民が取り残された：%s。",
   "dune.sf_late": "誰も来なかった。作戦は終わった：%1$s、%2$s。",
+  "dune.sf_off": "作戦は中止された：%1$s、%2$s。",
   "dune.sf_log_won": "%1$sが作戦に勝利：%2$s、%3$s。",
   "dune.sf_log_lost": "%1$sが作戦に敗北：%2$s、%3$s。",
   "dune.sf_op_no": "この家には今この目標を与えられない。",

@@ -3350,6 +3350,7 @@
   "dune.sf_end_evacuate_won": "The people are safe: %s.",
   "dune.sf_end_evacuate_lost": "Too many people were left behind: %s.",
   "dune.sf_late": "Nobody came. The operation is over: %1$s, %2$s.",
+  "dune.sf_off": "The operation is called off: %1$s, %2$s.",
   "dune.sf_log_won": "%1$s won an operation: %2$s, %3$s.",
   "dune.sf_log_lost": "%1$s lost an operation: %2$s, %3$s.",
   "dune.sf_op_no": "This House cannot be given this aim now.",

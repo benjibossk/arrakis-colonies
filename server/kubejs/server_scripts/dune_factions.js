@@ -234,7 +234,9 @@ function sendCaravan(p, f) {
   name.color = REP[f].couleur
   name.insertion = `dune:${CARAVAN_LOOK[f] || f}/courier`
   const a = Math.random() * Math.PI * 2
-  const x = Math.floor(p.x + Math.cos(a) * 12), z = Math.floor(p.z + Math.sin(a) * 12)
+  const at = frtClear(p.server, String(p.level.dimension), p.x, p.z, 12, a)   // dune_fort.js
+  if (!at) return
+  const x = at[0], z = at[1]
   p.server.runCommandSilent(`execute in ${p.level.dimension} positioned ${x} ${Math.floor(p.y)} ${z} positioned over motion_blocking_no_leaves run summon minecraft:wandering_trader ~ ~ ~ ` +
     `{CustomName:'${JSON.stringify(name)}',Tags:["${f}"],DespawnDelay:6000,Offers:{Recipes:[${offers(f, p)}]}}`)
   p.tell(TR('caravan.approach', TR('merchant.' + f)).color(REP[f].couleur))
