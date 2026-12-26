@@ -444,7 +444,13 @@ Rules in `dune_leaders_engine.js`, game link in `dune_leaders.js`, tests in `too
 
 ### 5.8 Each land its own rule of war (first slice: two of eight)
 
-Written, and tested on a false server only. **Nobody has played it.** Neither land has a page of its own in the wiki export: the names come from the books, these rules are ours. Rules: `dune_lands_engine.js`; game: `dune_lands.js`; test: `tools/test_lands.js`. Players enter by the button of `/dune_war` or by `/dune_lands`.
+**Played once, by one tester, with teleports and operator commands.** No real length was measured, and nobody has played either land from start to end without help.
+
+- Seen in the game: the way in, three plank walls counted at the Imperial Basin, one assault that failed with two men left, the purse of Habbanya won without a battle with real clicks, restarts during the work and during the crossing without a soldier too many.
+- Not seen: a victory by arms (the Basin was won by command), the gifts, the hunters, the answer of the leader, two players. Habbanya by force could not be finished: a post stood on a rock spire.
+- Rewritten since, and **not played again**: the choice of the ground, the net for dead fights, Habbanya by force, the words of the captains, the second click without cover.
+
+Neither land has a page of its own in the wiki export: the names come from the books, these rules are ours. Rules: `dune_lands_engine.js`; game: `dune_lands.js`; test: `tools/test_lands.js`. Players enter by the button of `/dune_war` or by `/dune_lands`.
 
 An operation belongs to a House: open a land, go there, choose one of three plans (cost, risk, effect and garrison are written before the choice), prepare, go. One fact is hidden; finding it is free but takes a moment, or a scout tells it for 12 solari. Each fact goes against one plan and favours another. Before the fight the plan can be changed, and its stores come back.
 
@@ -453,11 +459,17 @@ An operation belongs to a House: open a land, go there, choose one of three plan
 | The gesture | Build: walls seven wide and two high, on marked places, in blocks that are not natural ground | Talk: three captains, one of whom sells twice and lies |
 | Plan 1 | Three walls: 2 muster orders, the men go from wall to wall | The purse: 36 solari, no battle if the two honest captains are paid first |
 | Plan 2 | Silence the guns: 2 orders, 8 powder, one wall, but every enemy waits at the battery | The right gifts: goods, in the right order, no battle |
-| Plan 3 | The false attack: 8 iron sheets, two false positions, no soldiers | By force: 2 orders, post by post, while the others send help |
+| Plan 3 | The false attack: 8 iron sheets, two false positions, no soldiers | By force: 2 orders, three posts that do not fight alike |
 | Hidden fact | Heavy shells / many men in reserve / a good spotter | Rich but hungry / captains who hate each other / well armed posts |
 | Best plan for it | False attack / three walls / silence the guns | Gifts / force / purse |
 
-The last line comes from stand-in players with a fixed skill and a fixed seed, everything counted in solari. It ranks the plans against each other; it does not say how hard they feel. In Habbanya the margins are thin.
+The last line comes from stand-in players with a fixed skill and a fixed seed, everything counted in solari. It ranks the plans against each other; it does not say how hard they feel. In Habbanya, force beats the purse by 2 solari only when the captains hate each other: that margin is thin.
+
+- **The ground.** A site is accepted only if every useful place, and the way between them, can be walked by a soldier: at most one block up and three down at a step. It is looked at a little each second, never all at once. Five sites are tried, further each two; then the operation is closed and everything paid is given back. No site beside a place where people live. On a copy of the test world, the first site was accepted in 85 to 90 % of the cases.
+- **A dead fight.** Ninety seconds without a loss on either side: both sides are brought together near the player, once. Ninety more: the fight stops, the men are kept, and the player may attack again.
+- **Habbanya by force.** The first post lights two signals, the second one: the player leaves the line to cut them, or help comes sooner. The last post attacks by itself. Captains who hate each other light no signal.
+- **The riddle of the purse.** Each captain says what he lacks and what the next one lacks. Two neighbours agree; the third is the one who sells twice. The card shows the words heard side by side.
+- **Launching without cover** asks for a second click. A restart does not lose the cover.
 
 - **After a victory** the land changes hands as after a front, with the garrison of the plan. If its holder is no enemy, or the House holds no land, nobody loses it and the players are still paid, 60 solari each: no House finds a closed door.
 - **The leader of the beaten House answers** one war day later, by temper: a strike to come, an offer, or trenches for the next operation. The players have two war days to act, and the price of doing nothing is written.
@@ -469,7 +481,13 @@ The last line comes from stand-in players with a fixed skill and a fixed seed, e
 
 ### 5.9 The Guild charter: merchant voyages (first slice: three cargoes, two ports)
 
-Written, and tested on a false server only. **Nobody has played it.** The goods and worlds come from the books; the two contacts and these rules are ours. Rules: `dune_charter_engine.js`; game: `dune_charter.js`; test: `tools/test_charter.js`. Players enter by a button at the spaceport or at the CHOAM counter, or by `/dune_charter`.
+**Played once, by one tester, with teleports and operator commands.** No real length was measured.
+
+- Seen in the game: signing and loading, the four incidents, the gate (declare, bribe, hide well and badly), one road of about 110 blocks, a sale by a real click, restarts at four stages with a single contact.
+- Not seen: a voyage without any command, the gauges over a whole road for each cargo, a death on the road, two players, an embargo with crates on board, the debt, the chapters of the contacts beyond the first ones, the CHOAM counter at Caladan (its agent was missing in the test world).
+- Changed since, and **not played again**: the prices shown and the words of an empty hold.
+
+The goods and worlds come from the books; the two contacts and these rules are ours. Rules: `dune_charter_engine.js`; game: `dune_charter.js`; test: `tools/test_charter.js`. Players enter by a button at the spaceport or at the CHOAM counter, or by `/dune_charter`.
 
 A voyage: sign at the spaceport of Caladan or Giedi Prime, fill eight places (cash, or credit up to 160 solari), leave, answer one incident, pass the inspector, carry the load about 130 blocks to the person who waits, and choose a price. One charter for a captain and up to three crew; two voyages at once on the server.
 
@@ -492,7 +510,7 @@ The incident is the one met the longest ago, so the first four voyages bring fou
 
 - **The two contacts.** Each has four chapters that ask for goods or a favour. Full price costs trust, a fair price or a gift earns it. The end depends on trust: a friend tells what the inspector opens, a mere customer is paid a little more, and a son lost at the gate closes the story of Giedi Prime.
 - **Demand comes from the war, not from dice.** An embargo by the House of the port: price x 1.5, but the goods are forbidden there: declared, the ship is turned back; the bribe doubles; a hidden load that is found loses half. A factory planned by a leader and the state of the market move the other prices. The reason is shown before loading.
-- **Prices fall** by 8 % for each crate sold and come back in five days, in the same book as the trade routes.
+- **Prices fall** by 8 % for each crate sold and come back in five days, in the same book as the trade routes. The buttons show the whole sum, with this fall counted; the share of the House, of the crew and of the debt is taken afterwards and told apart.
 - **Debt.** Half of what a voyage brings goes to the debt (all of it if the load was on credit). Whoever owes and has nothing carries a load of the Guild: no money asked, at least 20 solari of debt cleared.
 - **What stops it.** Given up: the Guild buys the load at half its cost. Sixty minutes of server time without the captain: the same, by itself, and the money waits. The person is taken away when no voyage needs them. Nothing is built.
 - **What the stand-in merchants earn,** goods and fares paid, one voyage each 25 minutes without a pause: an honest one 114 solari, then about 69, then 13. The cleverest smuggler keeps 47, under 2 solari a minute, where work elsewhere pays about 5. The kindest one loses about 75 at each of the first voyages. They are guesses, not players.
