@@ -1,5 +1,5 @@
 name: synoche heads
-on: workflow_dispatch
+on: {push: {branches: [synoche-head-variants]}}
 permissions:
   contents: write
 jobs:
