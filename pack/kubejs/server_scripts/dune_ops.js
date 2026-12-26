@@ -29,7 +29,7 @@ const OPS_HANDS = {}
 function opsHandsOff(p, key) {
   if (!p) return
   let who = String(p.uuid), now = Date.now()
-  if (now - (OPS_HANDS[who] || 0) < 3000) return
+  if (OPS_HANDS[who] !== undefined && now - OPS_HANDS[who] < 3000) return
   OPS_HANDS[who] = now
   p.tell(TR(key).color('red'))
 }
