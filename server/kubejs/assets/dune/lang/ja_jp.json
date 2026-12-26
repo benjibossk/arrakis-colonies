@@ -5944,6 +5944,7 @@
   "dune.crs.hud.goal": "次の杭: %s",
   "dune.crs.hud.start": "区間の始まり: %s",
   "dune.crs.hud.choose": "解き方を選ぶ: %s",
+  "dune.crs.where": "%1$sブロック、%2$s",
   "dune.crs.hud.top": "岩の頂へ: %s",
   "dune.crs.hud.go": "そこへ向かう: %s",
   "dune.crs.hud.tent": "スティルテントから2ブロック以内に。突風まで%s秒",

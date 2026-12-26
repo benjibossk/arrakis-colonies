@@ -5944,6 +5944,7 @@
   "dune.crs.hud.goal": "Próxima estaca: %s",
   "dune.crs.hud.start": "Inicio de la etapa: %s",
   "dune.crs.hud.choose": "Elige una solución: %s",
+  "dune.crs.where": "%1$s bloques, %2$s",
   "dune.crs.hud.top": "Llega a lo alto de la roca: %s",
   "dune.crs.hud.go": "Ve allí: %s",
   "dune.crs.hud.tent": "Quédate a dos bloques de la destiltienda. Ráfaga en %s s",

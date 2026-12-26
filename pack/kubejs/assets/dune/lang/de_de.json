@@ -5944,6 +5944,7 @@
   "dune.crs.hud.goal": "Nächster Pfahl: %s",
   "dune.crs.hud.start": "Anfang der Etappe: %s",
   "dune.crs.hud.choose": "Wähle eine Lösung: %s",
+  "dune.crs.where": "%1$s Blöcke, %2$s",
   "dune.crs.hud.top": "Steig auf den Felsen: %s",
   "dune.crs.hud.go": "Geh dorthin: %s",
   "dune.crs.hud.tent": "Bleib höchstens zwei Blöcke vom Destillzelt. Böe in %s s",

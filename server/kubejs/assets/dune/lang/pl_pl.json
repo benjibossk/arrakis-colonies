@@ -5944,6 +5944,7 @@
   "dune.crs.hud.goal": "Następny palik: %s",
   "dune.crs.hud.start": "Początek etapu: %s",
   "dune.crs.hud.choose": "Wybierz sposób: %s",
+  "dune.crs.where": "bloki: %1$s, %2$s",
   "dune.crs.hud.top": "Wejdź na szczyt skały: %s",
   "dune.crs.hud.go": "Idź tam: %s",
   "dune.crs.hud.tent": "Zostań do dwóch bloków od filtrnamiotu. Nawałnica za %s s",

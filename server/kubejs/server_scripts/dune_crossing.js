@@ -355,7 +355,7 @@ function crsBlowOn(s, run, here) {
 function crsHud(s, run, here) {
   let leg = run.leg, act = crsNow(leg), tier = CRS_ROUTES[run.id].tier
   here.forEach(p => {
-    let at = to => opsWhere(p, { dim: run.dim, x: to[0], z: to[1] }), say = null
+    let at = to => opsWhere(p, { dim: run.dim, x: to[0], z: to[1] }, 'crs.where'), say = null
     if (leg.solved) say = TR('crs.hud.goal', at(crsB(run)))
     else if (!leg.ready) say = TR('crs.hud.start', at(crsA(run)))
     else if (!act) say = TR('crs.hud.choose', TR('crs.k.' + leg.kind))
@@ -662,10 +662,10 @@ function crsTake(s, p, name) {
   if (!run) { p.tell(TR('crs.none').color('red')); return }
   let leg = run.leg, way = CRS_PROBLEMS[leg.kind].ways[name]
   if (!way || leg.solved || leg.way == name) { crsCardFor(s, p, run); return }
-  if (crsHere(s, run).indexOf(p) < 0 || !leg.ready) { p.tell(TR('crs.no.far', opsWhere(p, { dim: run.dim, x: crsA(run)[0], z: crsA(run)[1] })).color('red')); return }
+  if (crsHere(s, run).indexOf(p) < 0 || !leg.ready) { p.tell(TR('crs.no.far', opsWhere(p, { dim: run.dim, x: crsA(run)[0], z: crsA(run)[1] }, 'crs.where')).color('red')); return }
   // these begin at the stake, or the way would already be behind
   if (way.acts.length && ['race', 'quiet', 'unseen'].indexOf(way.acts[0].do) >= 0 && crsAlong(crsA(run), crsB(run), p.x, p.z) > 0.2) {
-    p.tell(TR('crs.no.far', opsWhere(p, { dim: run.dim, x: crsA(run)[0], z: crsA(run)[1] })).color('red'))
+    p.tell(TR('crs.no.far', opsWhere(p, { dim: run.dim, x: crsA(run)[0], z: crsA(run)[1] }, 'crs.where')).color('red'))
     return
   }
   let id = way.need ? CRS_ITEMS[way.need[0]].id : '', why = crsRefuse(run, leg, name, way.need ? dvCount(p, id) : 0)

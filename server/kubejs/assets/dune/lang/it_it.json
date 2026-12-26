@@ -5944,6 +5944,7 @@
   "dune.crs.hud.goal": "Prossimo paletto: %s",
   "dune.crs.hud.start": "Inizio della tappa: %s",
   "dune.crs.hud.choose": "Scegli una soluzione: %s",
+  "dune.crs.where": "%1$s blocchi, %2$s",
   "dune.crs.hud.top": "Raggiungi la cima della roccia: %s",
   "dune.crs.hud.go": "Vai là: %s",
   "dune.crs.hud.tent": "Resta entro due blocchi dalla tenda distillante. Raffica tra %s s",

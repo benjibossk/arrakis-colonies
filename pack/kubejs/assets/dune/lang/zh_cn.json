@@ -5944,6 +5944,7 @@
   "dune.crs.hud.goal": "下一根木桩：%s",
   "dune.crs.hud.start": "本段起点：%s",
   "dune.crs.hud.choose": "选择解法：%s",
+  "dune.crs.where": "%1$s格，%2$s",
   "dune.crs.hud.top": "登上岩石顶端：%s",
   "dune.crs.hud.go": "前往那里：%s",
   "dune.crs.hud.tent": "待在蒸馏帐篷两格之内。狂风还有%s秒",

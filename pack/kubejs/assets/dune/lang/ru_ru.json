@@ -5944,6 +5944,7 @@
   "dune.crs.hud.goal": "Следующая веха: %s",
   "dune.crs.hud.start": "Начало этапа: %s",
   "dune.crs.hud.choose": "Выберите решение: %s",
+  "dune.crs.where": "блоков: %1$s, %2$s",
   "dune.crs.hud.top": "Поднимитесь на вершину скалы: %s",
   "dune.crs.hud.go": "Идите туда: %s",
   "dune.crs.hud.tent": "Держитесь в двух блоках от дистиллтента. Шквал через %s с",

@@ -450,14 +450,14 @@ function opsHint(run, step, players) {
 }
 
 // ---------- the card and the bar ----------
-function opsWhere(p, at) {
+function opsWhere(p, at, key) {
   if (String(p.level.dimension) != at.dim) {
     if (at.dim == OPS_GIEDI || at.dim == OPS_ARRAKIS) return TR(at.dim == OPS_GIEDI ? 'op.where.giedi' : 'op.where.arrakis').color('yellow')
     return TR('op.where.planet', TR('op.planet.' + opsPlanet(at.dim))).color('yellow')
   }
   let dirs = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
   let k = Math.round(Math.atan2(at.x - p.x, p.z - at.z) / (Math.PI / 4))
-  return TR('op.where', String(Math.round(opsFar(p, at))), TR('op.dir.' + dirs[(k + 8) % 8])).color('yellow')
+  return TR(key || 'op.where', String(Math.round(opsFar(p, at))), TR('op.dir.' + dirs[(k + 8) % 8])).color('yellow')
 }
 function opsDetail(p, run) {
   let step = opsNow(run)

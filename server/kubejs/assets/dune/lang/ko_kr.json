@@ -5944,6 +5944,7 @@
   "dune.crs.hud.goal": "다음 말뚝: %s",
   "dune.crs.hud.start": "구간의 시작: %s",
   "dune.crs.hud.choose": "해법을 고르세요: %s",
+  "dune.crs.where": "%1$s블록, %2$s",
   "dune.crs.hud.top": "바위 꼭대기로: %s",
   "dune.crs.hud.go": "그곳으로: %s",
   "dune.crs.hud.tent": "스틸텐트에서 두 블록 안에 머무르세요. 돌풍까지 %s초",
