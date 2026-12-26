@@ -134,7 +134,7 @@ function drdEars(s, data, raiders) {
   const run = data.run, talk = drdPlaceOf(run).talk
   if (run.id != 'steal' || run.copied || run.alert != 'calm') return
   drdSoldiers(s, drdTag(data)).forEach(en => {
-    const id = drdIdOf(en), k = talk.indexOf(id), g = drdMem.eyes[en.getStringUUID()]
+    const id = drdIdOf(en), k = talk.indexOf(id), g = drdMem.eyes[String(en.uuid)]
     if (k < 0 || g && (g.doubt || g.full)) return
     const ear = raiders.filter(p => p.isCrouching() && Math.hypot(p.x - en.x, p.y - en.y, p.z - en.z) <= DRD_HEAR.range)
     if (!ear.length) return
@@ -165,7 +165,7 @@ ItemEvents.entityInteracted(e => {
   if (!wantsKey && !wantsMan) return
   if (!p.isCrouching()) { p.tell(TR('tr_raid.crouch').color('yellow')); return }
   if (wantsMan && String(p.mainHandItem.id) != 'minecraft:lead') { p.tell(TR('tr_raid.need_lead').color('yellow')); return }
-  const g = drdMem.eyes[en.getStringUUID()] || (drdMem.eyes[en.getStringUUID()] = drdEye())
+  const g = drdMem.eyes[String(en.uuid)] || (drdMem.eyes[String(en.uuid)] = drdEye())
   drdPart(run, name)
   if (!drdSilent(run, g, { x: en.x, z: en.z, yaw: Number(en.getYHeadRot()) }, { x: p.x, z: p.z, crouch: true })) {
     p.tell(TR('tr_raid.felt').color('red'))
