@@ -16766,7 +16766,7 @@ hash = "b3f2af5ac741474372cb9e4c4e8ba4ac4b54fb26e6258f7c6bf7c4085c761b4b"
 
 [[files]]
 file = "kubejs/server_scripts/dune_eras.js"
-hash = "6fcae5ae15369213771e9093a56083c17c21d9bf79067dd67e3d1f675706f41d"
+hash = "62574a5e79963ee1dd7515bee2afe70e08b7fd8e564813a9f7da27a5a7505675"
 
 [[files]]
 file = "kubejs/server_scripts/dune_eras_engine.js"
@@ -16902,7 +16902,7 @@ hash = "e2f9a24a7bb7133cebf269e4dd3e1d71e6b7d31dd123b6162f255e6adf44b0c8"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops.js"
-hash = "54b86e0c6f080e2c6f0ada6a37d0885206447e2750ad70fc0371993537455dc7"
+hash = "a920263b2ad7d4773787f7d13e44d93ef8105d6a1f51918c37d39a18a938e262"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_engine.js"
