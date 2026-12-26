@@ -154,7 +154,7 @@ function boot(w, files, names, extra) {
   const ctx = vm.createContext(Object.assign({
     Math: M, console: { warn: t => w.bad.push(String(t)), info() {}, log() {} },
     Java: { loadClass: n => n.indexOf('BlockPos') >= 0 ? function (x, y, z) { this.x = x; this.y = y; this.z = z } : n.indexOf('IColonyManager') >= 0 ? { getInstance: () => ({ getColonies: colonies }) } : {} },
-    CampHeightmap: {}, ServerEvents: group('ServerEvents'), EntityEvents: group('EntityEvents'), BlockEvents: group('BlockEvents'), ItemEvents: group('ItemEvents'),
+    CampHeightmap: {}, ServerEvents: group('ServerEvents'), EntityEvents: group('EntityEvents'), BlockEvents: group('BlockEvents'), ItemEvents: group('ItemEvents'), NativeEvents: group('NativeEvents'),
     PlayerEvents: group('PlayerEvents'), LevelEvents: group('LevelEvents'), Item: { of: (id, n) => ({ id, n: n || 1 }) }, Text: { of: text, translate: text },
     TR, TO, TJ: function (k, c) { return JSON.stringify(TO.apply(null, [k].concat(Array.prototype.slice.call(arguments, 2)))) },
     joueurs: () => w.players.slice(), playerNamed: (sv, n) => w.players.find(p => p.username == n) || null, difficultyName: () => w.diff || 'standard',

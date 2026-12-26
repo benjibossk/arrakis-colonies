@@ -6330,7 +6330,7 @@
   "dune.psg.none": "You have no field to read.",
   "dune.psg.reveal": "Test: mass at %1$s, %2$s hours.",
   "dune.psg.reset": "Fields cleared.",
-  "dune.psg.no.sand": "Stand on open desert sand on Arrakis, away from base.",
+  "dune.psg.no.sand": "There is no field of open sand here. Walk further out into the desert of Arrakis, away from rock and from your base.",
   "dune.psg.no.town": "Someone's ground is too close.",
   "dune.psg.no.steep": "The sand is too broken here. Find flatter sand.",
   "dune.psg.no.taken": "Another field is being read too close.",

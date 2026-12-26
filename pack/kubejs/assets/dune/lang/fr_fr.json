@@ -6330,7 +6330,7 @@
   "dune.psg.none": "Vous n'avez aucun champ à sonder.",
   "dune.psg.reveal": "Essai : masse en %1$s, %2$s heures.",
   "dune.psg.reset": "Champs remis à zéro.",
-  "dune.psg.no.sand": "Tenez-vous sur le sable ouvert d'Arrakis, loin de votre base.",
+  "dune.psg.no.sand": "Il n'y a pas de champ de sable ouvert ici. Avancez dans le désert d'Arrakis, loin des rochers et de votre base.",
   "dune.psg.no.town": "Un terrain habité est trop proche.",
   "dune.psg.no.steep": "Le sable est trop accidenté. Cherchez plus plat.",
   "dune.psg.no.taken": "Un autre champ est sondé trop près.",

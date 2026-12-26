@@ -6330,7 +6330,7 @@
   "dune.psg.none": "Du hast kein Feld zu lesen.",
   "dune.psg.reveal": "Test: Masse auf %1$s, %2$s Stunden.",
   "dune.psg.reset": "Felder zurückgesetzt.",
-  "dune.psg.no.sand": "Stell dich auf offenen Wüstensand auf Arrakis, fern der Basis.",
+  "dune.psg.no.sand": "Hier ist kein Feld aus offenem Sand. Geh weiter hinaus in die Wüste, weg von Felsen und von deiner Basis.",
   "dune.psg.no.town": "Fremder Grund ist zu nah.",
   "dune.psg.no.steep": "Der Sand ist hier zu uneben. Such flacheren.",
   "dune.psg.no.taken": "Zu nah wird schon ein Feld gelesen.",

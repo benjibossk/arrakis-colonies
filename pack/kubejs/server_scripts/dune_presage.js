@@ -72,21 +72,46 @@ function psgStop(s, st, run) {
 }
 
 // ---------- the field ----------
-// Open sand on all 81 squares, level enough, nobody's ground, no other field. Returns { x0, z0, ys } or the reason
+// Open sand on all 81 squares, level enough, nobody's ground, no other field. Returns { x0, z0, ys } or the reason.
+// The nearest one around the player: flat ground first, then rolling ground
+const PSG_SITES = (() => {
+  let out = []
+  for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) out.push([9 * i, 9 * j])
+  return out.sort((a, c) => a[0] * a[0] + a[1] * a[1] - c[0] * c[0] - c[1] * c[1])
+})()
+const PSG_FLAT = [8, 14]             // blocks between the lowest square and the highest
 function psgSite(s, st, p) {
-  let dim = String(p.level.dimension), x0 = Math.floor(p.x) - 13, z0 = Math.floor(p.z) - 13
-  if (st.runs.some(r => r.dim == dim && Math.hypot(r.x0 - x0, r.z0 - z0) < PSG_APART)) return 'taken'
-  let towns = crsTowns(s, dim)
-  for (let i = 0; i <= 2; i++) for (let j = 0; j <= 2; j++) if (!crsFree(s, dim, x0 + 13 * i, z0 + 13 * j, towns)) return 'town'
-  let ys = [], low = 999, high = -999
-  for (let y = 0; y < PSG.n; y++) for (let x = 0; x < PSG.n; x++) {
-    let h = wormSand(p.level, x0 + 3 * x + 1, z0 + 3 * y + 1)   // dune_survival.js: a number on loaded open sand only
-    if (typeof h != 'number') return 'sand'
-    ys.push(Number(h))
-    low = Math.min(low, h)
-    high = Math.max(high, h)
+  let dim = String(p.level.dimension), px = Math.floor(p.x) - 13, pz = Math.floor(p.z) - 13, known = {}, sites = [], why = 'sand'
+  const height = (x, z) => {
+    let k = x + ' ' + z
+    if (known[k] === undefined) {
+      let h = wormSand(p.level, x, z)   // dune_survival.js: a number on loaded open sand only
+      known[k] = typeof h == 'number' ? Number(h) : null
+    }
+    return known[k]
   }
-  return high - low > 8 ? 'steep' : { x0: x0, z0: z0, ys: ys }
+  PSG_SITES.forEach(d => {
+    let x0 = px + d[0], z0 = pz + d[1], ys = [], low = 999, high = -999
+    for (let i = 0; i < PSG.n * PSG.n; i++) {
+      let h = height(x0 + 3 * (i % PSG.n) + 1, z0 + 3 * Math.floor(i / PSG.n) + 1)
+      if (h === null) return
+      ys.push(h)
+      low = Math.min(low, h)
+      high = Math.max(high, h)
+    }
+    if (high - low > PSG_FLAT[1]) { why = 'steep'; return }
+    sites.push({ x0: x0, z0: z0, ys: ys, rolling: high - low > PSG_FLAT[0] })
+  })
+  sites = sites.filter(a => !a.rolling).concat(sites.filter(a => a.rolling))
+  let towns = sites.length ? crsTowns(s, dim) : []
+  for (let n = 0; n < sites.length; n++) {
+    let a = sites[n], free = true
+    if (st.runs.some(r => r.dim == dim && Math.hypot(r.x0 - a.x0, r.z0 - a.z0) < PSG_APART)) { why = 'taken'; continue }
+    for (let i = 0; i < 9 && free; i++) free = crsFree(s, dim, a.x0 + 13 * (i % 3), a.z0 + 13 * Math.floor(i / 3), towns)
+    if (free) return { x0: a.x0, z0: a.z0, ys: a.ys }
+    why = 'town'
+  }
+  return why
 }
 // stakes at the corners, then what can be seen of the field
 function psgDress(s, run) {
@@ -185,7 +210,11 @@ function psgGo(s, p, kind) {
   psgKeys(s)
   psgDress(s, run)
   psgSave(s, st)
-  psgMembers(s, run).forEach(q => psgCard(s, q, run))
+  psgMembers(s, run).forEach(q => {
+    psgCard(s, q, run)
+    // the field is not always under one's feet
+    if (!psgSquare(run, q)) q.tell(TR('psg.no.off', opsWhere(q, { dim: run.dim, x: run.x0 + 13, z: run.z0 + 13 })).color('yellow'))
+  })
 }
 
 // ---------- rods ----------

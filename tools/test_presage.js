@@ -85,7 +85,7 @@ const extra = w => ({
   FrontPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, ImmChunkPos: function (l, at) { this.at = at },
   ImmClaims: { api: () => ({ isManagerLoaded: () => true, getManager: () => ({ getChunk: c => w.test.claim(c.at.x, c.at.z) ? {} : null }) }) },
   ImmColonies: { getInstance: () => ({ getColonies: () => [] }) },
-  wormSand: (l, x, z) => w.test.ground == 'minecraft:sand' ? GROUND : null, onSand: () => w.test.ground == 'minecraft:sand',
+  wormSand: (l, x, z) => w.test.ground != 'minecraft:sand' ? null : w.test.relief ? w.test.relief(x, z) : GROUND, onSand: () => w.test.ground == 'minecraft:sand',
   callWorm: (p, kind) => { w.worms.push(p.username) }, planTeam: p => p.team || [p.uuid], routesPay: (p, n) => { p.paid = (p.paid || 0) + n; p.pays = (p.pays || 0) + 1 }
 })
 function commands(game) {
@@ -382,6 +382,29 @@ test('one broken field does not stop the others', () => {
   assert(game.w.bad.length == 1, 'logged once: ' + game.w.bad)
   assert(game.w.commands > 0)
 })
+test('the field is the nearest good sand: flat before rolling, never broken, and the player is told where', () => {
+  const at = relief => {
+    const game = start(72, ['ann']), a = game.P[0]
+    game.w.test.relief = (x, z) => relief(x - Math.floor(a.x), z - Math.floor(a.z))
+    say(game, a, 'go')
+    const f = data(game).runs[0]
+    return { a, d: f ? [f.x0 + 13 - Math.floor(a.x), f.z0 + 13 - Math.floor(a.z)] : null }
+  }
+  const under = at(() => GROUND)
+  assert.deepEqual(under.d, [0, 0])
+  assert(under.a.told.indexOf('psg.no.off') < 0)
+  // a cliff to the west: the field moves off it
+  const beside = at(x => x < -4 ? null : GROUND)
+  assert.deepEqual(beside.d, [9, 0])
+  const far = at(x => x < 10 ? null : GROUND)
+  assert.deepEqual(far.d, [27, 0])
+  assert(far.a.told.indexOf('psg.no.off') >= 0, 'told where it is')
+  // rolling ground underfoot, flat ground to the east
+  assert.deepEqual(at(x => x < 10 ? GROUND + (x & 1) * 12 : GROUND).d, [27, 0])
+  assert.deepEqual(at(x => GROUND + (x & 1) * 12).d, [0, 0], 'rolling ground will do when there is no other')
+  const broken = at(x => GROUND + (x & 1) * 15)
+  assert(!broken.d && broken.a.told.indexOf('psg.no.steep') >= 0)
+})
 test('no field on rock, on claimed ground or over another; the test words are for operators', () => {
   const game = start(71, ['ann', 'bob']), [a, b] = game.P
   delete a.team; delete b.team
@@ -395,8 +418,11 @@ test('no field on rock, on claimed ground or over another; the test words are fo
   assert(a.told.indexOf('psg.no.town') >= 0)
   game.w.test.claim = () => false
   say(game, a, 'go')
+  const f = data(game).runs[0]
+  game.w.test.relief = (x, z) => Math.abs(x - f.x0 - 13) < 20 && Math.abs(z - f.z0 - 13) < 20 ? GROUND : null
   say(game, b, 'go')
   assert(b.told.indexOf('psg.no.taken') >= 0)
+  delete game.w.test.relief
   assert.equal(data(game).runs.length, 1)
   say(game, a, '')
   say(game, b, '')

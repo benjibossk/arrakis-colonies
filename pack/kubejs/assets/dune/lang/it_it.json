@@ -6330,7 +6330,7 @@
   "dune.psg.none": "Non hai campi da sondare.",
   "dune.psg.reveal": "Prova: massa in %1$s, %2$s ore.",
   "dune.psg.reset": "Campi azzerati.",
-  "dune.psg.no.sand": "Vai sulla sabbia aperta di Arrakis, lontano dalla base.",
+  "dune.psg.no.sand": "Qui non c'è un campo di sabbia aperta. Inoltrati nel deserto di Arrakis, lontano dalle rocce e dalla tua base.",
   "dune.psg.no.town": "Un terreno altrui è troppo vicino.",
   "dune.psg.no.steep": "La sabbia è troppo accidentata. Cerca un posto più piano.",
   "dune.psg.no.taken": "Un altro campo è troppo vicino.",

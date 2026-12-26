@@ -6330,7 +6330,7 @@
   "dune.psg.none": "Você não tem campo para sondar.",
   "dune.psg.reveal": "Teste: massa em %1$s, %2$s horas.",
   "dune.psg.reset": "Campos zerados.",
-  "dune.psg.no.sand": "Fique na areia aberta de Arrakis, longe da base.",
+  "dune.psg.no.sand": "Não há um campo de areia aberta aqui. Avance pelo deserto de Arrakis, longe das rochas e da sua base.",
   "dune.psg.no.town": "Há terreno ocupado perto demais.",
   "dune.psg.no.steep": "A areia é irregular demais. Procure um lugar plano.",
   "dune.psg.no.taken": "Há outro campo perto demais.",

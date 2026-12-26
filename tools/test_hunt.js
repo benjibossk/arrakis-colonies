@@ -129,6 +129,12 @@ function click(game, p, x, y, z) {
   game.api.fire('BlockEvents.rightClicked', { server: game.s, player: p, block: { x, y, z, level: { dimension: DIM } }, cancel: () => { stopped = true } })
   return stopped
 }
+function strike(game, p, x, y, z, action) {
+  let stopped = false
+  p.server = game.s
+  game.api.fire('NativeEvents.onEvent', { getAction: () => action, getEntity: () => p, getPos: () => ({ getX: () => x, getY: () => y, getZ: () => z }), setCanceled: v => { stopped = v } })
+  return stopped
+}
 const beasts = game => tagged(game.w, 'hnt')
 const heart = list => [list.reduce((n, e) => n + e.x, 0) / list.length, list.reduce((n, e) => n + e.z, 0) / list.length]
 const away = (p, x, z) => Math.hypot(p.x - x, p.z - z)
@@ -216,7 +222,12 @@ const PLANS = {
     if (!stage || stage == 'wait') {
       if (run.rest > 0) return
       const beat = know.beat + (wrong.beat ? 1 : 0), gap = know.pace == 'quick' ? 8 : 20
-      if (t.knock < beat && w.tick >= t.from + gap) { assert(click(game, lead, post[0], post[1], post[2])); t.knock++; t.from = w.tick }
+      if (t.knock < beat && w.tick >= t.from + gap) {
+        // one blow in two with the left button: the press is a blow, the release is not
+        if (t.knock % 2) { assert(strike(game, lead, post[0], post[1], post[2], 'START')); assert(!strike(game, lead, post[0], post[1], post[2], 'ABORT')) }
+        else assert(click(game, lead, post[0], post[1], post[2]))
+        t.knock++; t.from = w.tick
+      }
       return
     }
     if (wrong.felt && run.act.t > 4) step(P[P.length - 1], [at[0] + 40, at[1]], WALK)

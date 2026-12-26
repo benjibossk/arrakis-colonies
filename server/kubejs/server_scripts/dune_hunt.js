@@ -191,6 +191,10 @@ function hntSummon(s, run, at) {
     } finally { hntMem.summoning = false }
     done++
   }
+  // a beast must not shove a hunter who holds still: the shove would count as a step
+  opsCmd(s, run.dim, 'team add dune_hunt')
+  opsCmd(s, run.dim, 'team modify dune_hunt collisionRule never')
+  opsCmd(s, run.dim, `team join dune_hunt @e[tag=hntr${run.num}]`)
   // led by us alone: it neither strolls nor hunts of itself
   hntBeasts(s, run).forEach(en => {
     try {
@@ -483,6 +487,19 @@ BlockEvents.rightClicked(e => {
   if (num === null) return
   if (num > 0 && e.player) hntClick(e.server, e.player, num, e.block)
   e.cancel()
+})
+// a post is struck with either button. Only the press counts: the game tells of the release too
+NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$LeftClickBlock', e => {
+  if (String(e.getAction()) != 'START') return
+  let p = e.getEntity(), s = p.server, at = e.getPos()
+  if (!s) return
+  let x = at.getX(), y = at.getY(), z = at.getZ()
+  let num = hntKeys(hntMem.keys ? null : hntLoad(s))[hntKey(String(p.level.dimension), x, y, z)]
+  if (!(num > 0)) return
+  let run = hntLoad(s).runs.find(r => r.num == num)
+  if (!run || String(run.spots[x + ' ' + y + ' ' + z] || '').split(' ')[0] != 'post') return
+  hntClick(s, p, num, { x: x, y: y, z: z })
+  e.setCanceled(true)
 })
 function hntClick(s, p, num, b) {
   // both hands tell of the same click
