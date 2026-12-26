@@ -29,7 +29,9 @@ def saved():
 
 
 def read(title):
-    pages = {t.lower(): (t, x) for t, x in saved()}; key = title.lower()
+    pages = {}; key = title.lower()
+    for t, x in saved():  # "Piter De Vries" redirects to "Piter de Vries": the page with text wins
+        if t.lower() not in pages or re.match(r'\s*#redirect', pages[t.lower()][1], re.I): pages[t.lower()] = (t, x)
     for _ in range(3):  # follow redirects
         if key not in pages: sys.exit(f'"{key}" is not in the export: try find, then another source')
         t, x = pages[key]; go = re.match(r'\s*#redirect\s*\[\[([^\]|#]+)', x, re.I)
