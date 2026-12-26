@@ -59,7 +59,7 @@ function dffHeld(lvl, x0, y0, z0, w, h, d) {
       if (held || !be || x < x0 || x >= x0 + w || z < z0 || z >= z0 + d || y < y0 || y >= y0 + h) return
       if (typeof be.isEmpty == 'function') held = !be.isEmpty()
       else {
-        const id = String(lvl.getBlock(x, y, z).id)
+        let id = String(lvl.getBlock(x, y, z).id)
         held = ['minecraft', 'dune'].indexOf(id.split(':')[0]) < 0 && DFF_BARE.indexOf(id) < 0
       }
     })

@@ -16750,7 +16750,7 @@ hash = "cb043a2c06576503c6d9a475f504e44a87464d98aacb64a6d1bb968aec25c0d3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_dig_fields.js"
-hash = "253c8d959e5e5994c2ad6de364b82f4686ca0cf9ce72a0aeea72d04c73dad074"
+hash = "be1db1ec89b12c9db73dcd57dff6851e647d8d99ed2325c1400101402879818a"
 
 [[files]]
 file = "kubejs/server_scripts/dune_dig_more.js"
