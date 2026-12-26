@@ -47,6 +47,8 @@ function emptyChest(lvl, x, y, z) {
 // ---------- the ground of finished digs ----------
 // Somebody's goods in this box of ground: a chest that is not empty, or a block of another mod that keeps things.
 // The chests of our own templates are emptied when they are placed; chunks that are not loaded are not looked at.
+// scenery of a template that has a block entity and keeps nothing: the cargo yard was never given back because of its pipe
+const DFF_BARE = ['create:fluid_pipe']
 function dffHeld(lvl, x0, y0, z0, w, h, d) {
   const src = lvl.getChunkSource()
   let held = false
@@ -56,7 +58,10 @@ function dffHeld(lvl, x0, y0, z0, w, h, d) {
       const x = pos.getX(), y = pos.getY(), z = pos.getZ()
       if (held || !be || x < x0 || x >= x0 + w || z < z0 || z >= z0 + d || y < y0 || y >= y0 + h) return
       if (typeof be.isEmpty == 'function') held = !be.isEmpty()
-      else held = ['minecraft', 'dune'].indexOf(String(lvl.getBlock(x, y, z).id).split(':')[0]) < 0
+      else {
+        const id = String(lvl.getBlock(x, y, z).id)
+        held = ['minecraft', 'dune'].indexOf(id.split(':')[0]) < 0 && DFF_BARE.indexOf(id) < 0
+      }
     })
   }
   return held
