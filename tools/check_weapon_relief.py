@@ -4,9 +4,9 @@
 A weapon only renders in relief when three pieces agree: the KubeJS item
 uses the builtin/entity model so the custom renderer runs, the relief
 geometry arme_<item>.json exists, and its texture arme_<item>.png exists
-with the size the geometry declares. This walks the LAMES and FUSILS lists
-in dune_items.js weapon by weapon so a missing piece is named, not found
-by holding each weapon in game.
+with the size the geometry declares. This walks the blade table and the
+rifle items in dune_items.js weapon by weapon so a missing piece is
+named, not found by holding each weapon in game.
 
 Usage:  python tools/check_weapon_relief.py
 """
@@ -27,15 +27,12 @@ TEXTURES = (ROOT / 'mods-src/dune-pillards/src/main/resources/assets'
 
 def weapon_names():
     text = ITEMS_JS.read_text(encoding='utf-8')
-    names = []
-    for const, prefix in (('LAMES', 'lame_'), ('FUSILS', 'fusil_')):
-        found = re.search(r'const %s = \[([^\]]*)\]' % const, text)
-        if not found:
-            raise SystemExit('%s: no %s list, update this check'
-                             % (ITEMS_JS.name, const))
-        names += [prefix + name
-                  for name in re.findall(r"'([a-z_]+)'", found[1])]
-    return names
+    blades = re.findall(r'^\s+(lame_[a-z_]+):', text, re.MULTILINE)
+    rifles = re.findall(r"e\.create\('dune:(fusil_[a-z_]+)'\)", text)
+    if not blades or not rifles:
+        raise SystemExit('%s: weapon lists not found, update this check'
+                         % ITEMS_JS.name)
+    return blades + rifles
 
 
 def check_weapon(name):
