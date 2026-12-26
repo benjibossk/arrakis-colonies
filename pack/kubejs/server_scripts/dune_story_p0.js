@@ -205,7 +205,8 @@ function m8Thump(run) {
 }
 
 // ----- bout -----
-const m8Bout = run => m8New(run, { who: '', given: 0, got: 0, phase: 'wait', guard: '', next: '', sec: 0, fast: 0, hits: 0, gone: 0 })
+const m8Fresh = () => ({ who: '', given: 0, got: 0, phase: 'wait', guard: '', next: '', sec: 0, fast: 0, hits: 0, gone: 0 })
+const m8Bout = run => m8New(run, m8Fresh())
 // Touches to give: a group takes turns, and the champion rests less
 const m8Need = run => M8_TOUCHES + Math.min(3, Math.floor((Math.max(1, run.n) - 1) / 2))
 const m8Sight = (run, st) => Math.max(2, ({ story: 4, harsh: 2 }[run.diff] || 3) - st.fast)

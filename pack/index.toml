@@ -17442,7 +17442,7 @@ hash = "e2f9a24a7bb7133cebf269e4dd3e1d71e6b7d31dd123b6162f255e6adf44b0c8"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops.js"
-hash = "ae46fb8139fdbb95909bacf4b41bbf63d93a2507b72033ef37f0c2de65544032"
+hash = "eb4b56f0b3db8e7c6d44a4b8e12e2a7385d5f3ba04f0d30a774aa3834d82408e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_acts.js"
@@ -17454,7 +17454,7 @@ hash = "df67a894c5ed6ae43e74ebb0a09acd9a730886e186fc67e158b67e18cb4cfd84"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_acts5.js"
-hash = "c83aec5ca97279a3380f3509b5c78332cdea64daa9b0530d584fbb592ef5333d"
+hash = "917050e18d2053c67e7440e8844aeaff148f5a7c4f4aa238d11517d14262a3cc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_engine.js"
@@ -17654,7 +17654,7 @@ hash = "21e53baa609a5e4c68d2da9efdaaebea7dcd1b470df73627bd8d84469312d19d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_p0.js"
-hash = "504ff48ef81804fa75c9bbf51258248bf176641d279e432bad436cb12cb3f07f"
+hash = "fc03facdb971b1dc97e727cc87987e35b9b5c5bfa460af2f186367263dd5b9f1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_p1.js"
@@ -17670,7 +17670,7 @@ hash = "5bc470b5791ffbb5aa1acf097d5d0a3f013b269685b161c355daceb084ce1457"
 
 [[files]]
 file = "kubejs/server_scripts/dune_survival.js"
-hash = "019844c5d586f3637013b577aeac7e311c6c7c0c4d955531f42f5e214ddab78c"
+hash = "c05fdca7f8a26a3c5c1d1449602331580843dbab1b502751a203abaef12601f4"
 
 [[files]]
 file = "kubejs/server_scripts/dune_team.js"

@@ -53,7 +53,8 @@ function m8Second(s, run, step, at, players, dt) {
 
 // ---------- posts ----------
 const m8Way = (st, at, side) => { const c = m8Side(st, at, side, 40); return 'op.dir.' + m3Dir([at.x, at.z], [c.x, c.z]) }
-const m8Total = (run, step) => opsGuards(step, run.n, run.diff)
+// each wave is a third larger than the first: squads left where they stood hold one, not three
+const m8Total = (run, step) => Math.round(opsGuards(step, run.n, run.diff) * (1 + m8State(run).wave / 3))
 // What is known of each side, and one row of buttons for each squad
 function m8Report(s, run, st, at, players) {
   players.forEach(p => {
@@ -189,7 +190,11 @@ function m8Camp(s, run, st, step, at) {
     let mine = men.filter(en => en.getTags().contains('dop_m8_' + i) == true)
     mine.slice(1).forEach(en => en.discard())
     if (mine.length) continue
-    spot = spot || opsSpot(s, at, 7, st.spots, m8Stand)
+    // three blocks apart at least: two of them in the same place hide each other
+    if (!spot) for (let k = 0; k < 12; k++) {
+      spot = opsSpot(s, at, 7, st.spots, m8Stand)
+      if (!st.spots.some(c => c && Math.hypot(c[0] - spot[0], c[2] - spot[2]) < 3)) break
+    }
     st.spots[i] = spot
     let a = m8Faces(st, i), yaw = Math.round(Math.atan2(-Math.cos(a), Math.sin(a)) * 180 / Math.PI)
     m8Call(s, run, st, step.troops[i % step.troops.length], m8Name(st, i), 'theirs', ['dop_m8_' + i], spot[0], spot[1], spot[2], `,Invulnerable:1b,NoAI:1b,Rotation:[${yaw}.0f,0.0f]`)
@@ -222,7 +227,7 @@ function m8Spying(s, run, st, step, at, players, dt) {
     bars.push([p, 'look'])
   })
   if (st.known.length < M8_FACES) m8Stare(run, dt, who).forEach(i => {
-    s.tell(TR('m8.spy.known', TR('m8.spy.job.' + M8_JOBS[i]), String(st.known.length), String(M8_KNOWN)).color('green'))
+    s.tell(TR('m8.spy.known', TR('m8.spy.job.' + M8_JOBS[i]), String(Math.min(st.known.length, M8_KNOWN)), String(M8_KNOWN)).color('green'))
     men.forEach(en => { if (en.getTags().contains('dop_m8_' + i) == true) opsCmd(s, st.dim, `data merge entity ${en.uuid} {CustomName:'${opsDressed(m8Name(st, i), step.troops[i % step.troops.length].split('@')[1])}'}`) })
     if (st.known.length == M8_KNOWN) m8Choice(s, run, near)
   })
@@ -237,7 +242,7 @@ function m8Spying(s, run, st, step, at, players, dt) {
   m7Patrol(s, run, st, step, players, at)
   near.forEach(p => {
     const b = bars.filter(b => b[0] == p)[0], key = st.phase != 'calm' ? st.phase : b ? b[1] : 'bar'
-    p.setStatusMessage(TR('m8.spy.' + (key == 'bar' ? 'bar' : 'bar_' + key), String(st.known.length), String(M8_KNOWN)).color(st.phase == 'sweep' ? 'red' : st.phase == 'warn' ? 'gold' : b && b[1] == 'look' ? 'green' : 'yellow'))
+    p.setStatusMessage(TR('m8.spy.' + (key == 'bar' ? 'bar' : 'bar_' + key), String(Math.min(st.known.length, M8_KNOWN)), String(M8_KNOWN)).color(st.phase == 'sweep' ? 'red' : st.phase == 'warn' ? 'gold' : b && b[1] == 'look' ? 'green' : 'yellow'))
   })
   return true
 }
@@ -327,6 +332,9 @@ function m8ThumpCmd(s, p) {
 // ---------- bout ----------
 function m8Bouting(s, run, st, step, at, players, dt) {
   let men = m8Mine(s, run, st, 'dop_champ'), en = men[0]
+  // after a restart nobody is thrown back into a fight: he waits to be challenged again
+  if (!opsMem.ready.m8 && st.who) Object.assign(st, m8Fresh())
+  if (en) opsMem.ready.m8 = true
   men.slice(1).forEach(m => m.discard())
   if (!en) {
     opsMem.m8none = (opsMem.m8none || 0) + 1
