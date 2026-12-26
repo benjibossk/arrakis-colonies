@@ -3,12 +3,14 @@
 function pstWouldTouch(e) {
   let level = e.getLevel(), s = level.getServer()
   if (!s) return false
+  // nothing to keep: a factory full of pistons pays nothing for this
+  let keys = hntKeys(hntMem.keys ? null : hntLoad(s)), st = frtLoad(s)
+  if (!Object.keys(keys).length && !st.runs.length && !st.trash.length) return false
   let dim = String(level.dimension), at = e.getPos(), out = String(e.getPistonMoveType()) == 'EXTEND'
   // a plain piston draws nothing back
   if (!out && opsBlockId(s, dim, at.getX(), at.getY(), at.getZ()) != 'minecraft:sticky_piston') return false
   let moved = e.getStructureHelper()
   if (!moved || !moved.resolve()) return false
-  let keys = hntKeys(hntMem.keys ? null : hntLoad(s)), st = frtLoad(s)
   let ours = c => keys[hntKey(dim, c.getX(), c.getY(), c.getZ())] !== undefined || !!frtOwnIn(st, dim, c.getX(), c.getY(), c.getZ(), 0)
   // the head itself
   if (out && ours(at.relative(e.getDirection()))) return true
