@@ -74,6 +74,28 @@ function councilTeam(c) {
   }
   return String(owner)
 }
+// Who is asked before a matter pays: the colony, the FTB team of its owner, the owner. `all`: who is marked as paid, the
+// members of that team too. So neither a new team nor the new colony of somebody already paid pays a second time
+function councilPayees(c, all) {
+  const owner = c.getPermissions().getOwner(), list = [councilKey(c)]
+  if (!owner) return list
+  const add = id => { if (list.indexOf(String(id)) < 0) list.push(String(id)) }
+  add(councilTeam(c))
+  add(owner)
+  if (all && CouncilTeams.api().isManagerLoaded()) {
+    let team = CouncilTeams.api().getManager().getTeamForPlayerID(owner)
+    if (team.isPresent()) team.get().getMembers().forEach(add)
+  }
+  return list
+}
+// data.got: { payee: { house: [gifts], cycle: { m: { matter: 1 when closed, or [cards] }, r: { house: standing } } } }
+function councilMarks(data, id, cycle) {
+  if (!data.got) data.got = {}
+  const all = data.got[id] = data.got[id] || { house: [] }
+  Object.keys(all).forEach(k => { if (k != 'house' && Number(k) < cycle - 1) delete all[k] })
+  if (!all[cycle]) all[cycle] = { m: {}, r: {} }
+  return all[cycle]
+}
 const councilCycle = s => Number(eraLoad(s).cycle) || 0
 const councilAge = s => Number(eraLoad(s).era) || 1
 
@@ -204,9 +226,13 @@ function councilHear(s, p, forced) {
 
 // the consequences of a finished work
 function councilSettle(s, c, data, col) {
-  const cur = col.cur, team = councilTeam(c), key = team + '/' + cur.id + '/' + cur.cycle, pay = !data.paid[key]
+  const cur = col.cur, team = councilTeam(c), key = team + '/' + cur.id + '/' + cur.cycle
+  // data.paid and data.rep: what was saved by team only, before data.got; still read, no longer written
+  const payees = councilPayees(c, true), marks = payees.map(k => councilMarks(data, k, cur.cycle))
+  const askable = councilPayees(c), asked = marks.slice(0, askable.length)
+  const pay = !data.paid[key] && !asked.some(g => g.m[cur.id] === 1)
   // each card pays once: a matter set aside then heard again does not pay twice
-  const share = key + '/' + cur.card
+  const card = cur.card, had = !!data.paid[key + '/' + card] || asked.some(g => !!g.m[cur.id] && g.m[cur.id] !== 1 && g.m[cur.id].indexOf(card) >= 0)
   const work = councilAnswer(cur).work, min = work ? councilAnswer(cur).min : 0
   if (work) councilLog(cur, 'work', min)
   const id = cur.id, log = cur.log, n = cur.n, built = cur.work
@@ -216,24 +242,25 @@ function councilSettle(s, c, data, col) {
     (out.gauges[k] > 0 ? '+' : '') + out.gauges[k], String(col.g[k])).color(out.gauges[k] > 0 ? 'green' : 'red')))
   if (out.law) told.push(TR('council.law.adopted', TR(councilWordKey('law', out.law))).color('aqua'))
   councilTell(s, c, told)
-  if (pay && !data.paid[share]) {
+  if (pay && !had) {
     // never more than COUNCIL_REP_CAP with one house in an age, however many matters are settled
-    let age = team + '/rep/' + cur.cycle
-    if (!data.rep) data.rep = {}
-    let given = councilRepShare(data.rep[age] = data.rep[age] || {}, out.reps)
+    let used = Object.assign({}, (data.rep || {})[team + '/rep/' + cur.cycle] || {})
+    asked.forEach(g => Object.keys(g.r).forEach(h => { used[h] = Math.max(used[h] || 0, g.r[h]) }))
+    let given = councilRepShare(used, out.reps)
+    marks.forEach(g => Object.keys(used).forEach(h => { g.r[h] = Math.max(g.r[h] || 0, used[h]) }))
     councilManagers(s, c).forEach(p => addReps(p, given, 'council'))
   }
   if (work && work.type === 'blocks') councilHold(s, c, built)
-  data.paid[share] = true
+  marks.forEach(g => { if (g.m[id] !== 1 && (g.m[id] = g.m[id] || []).indexOf(card) < 0) g.m[id].push(card) })
   out.opened.forEach(k => {
     let house = COUNCIL_HOUSES[k], gift = 'house/' + team + '/' + house.id
     councilTell(s, c, [TR('council.house.' + house.id).color('green')])
-    if (!data.paid[gift]) councilManagers(s, c).forEach(p => p.give(Item.of(house.item, house.n)))
-    data.paid[gift] = true
+    if (!data.paid[gift] && !askable.some(q => data.got[q].house.indexOf(house.id) >= 0)) councilManagers(s, c).forEach(p => p.give(Item.of(house.item, house.n)))
+    payees.forEach(q => { if (data.got[q].house.indexOf(house.id) < 0) data.got[q].house.push(house.id) })
   })
   if (out.ended) {
     if (pay && typeof eraDeed == 'function') eraDeed(s, 'matter') // dune_eras.js
-    data.paid[key] = true
+    marks.forEach(g => { g.m[id] = 1 })
     data.history.unshift({ id: id, n: n, log: log, state: 'won' })
     data.history = data.history.slice(0, COUNCIL_HISTORY)
     councilTell(s, c, [TR('council.closed_matter', councilTitle(id)).color('gold'), councilGauges(col)])
@@ -768,6 +795,7 @@ function councilOperator(s, p, what) {
       let team = councilTeam(c)
       Object.keys(data.paid).filter(k => k.indexOf(team) >= 0).forEach(k => { delete data.paid[k] })
       Object.keys(data.rep || {}).filter(k => k.indexOf(team) >= 0).forEach(k => { delete data.rep[k] })
+      councilPayees(c, true).forEach(k => { if (data.got) delete data.got[k] })
       p.tell(TR('council.reset').color('gray'))
       return
     }

@@ -129,9 +129,8 @@ function exodusNext(x, work) {
 }
 
 // ---------- the stages ----------
-const exodusNeed = (count, n) => Math.ceil(count * opsRow(n)[1]) // more goods for a group, like a mission
-// what is still missing of the goods: [[item, number]]
-const exodusOwed = (stage, w, n) => stage.items.map(i => [i[0], Math.max(0, exodusNeed(i[1], n) - (w.got[i[0]] || 0))]).filter(i => i[1] > 0)
+// what is still missing of the goods: [[item, number]]. As in a mission (opsItems), the goods follow the group and the money never does
+const exodusOwed = (stage, w, n) => opsItems(stage, n).map(i => [i[0], Math.max(0, i[1] - (w.got[i[0]] || 0))]).filter(i => i[1] > 0)
 
 // One look at the barrel: `held` is what it holds now. Returns what to take away, null when a part has not come.
 // Only what came in since the last look counts: a chest emptied by hand is worth one beat, a line is worth all of them

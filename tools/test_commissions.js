@@ -134,7 +134,7 @@ function game() {
     ServerEvents: { tick: fn => G.on.tick.push(fn), commandRegistry: fn => G.on.commands.push(fn) },
     BlockEvents: { rightClicked: fn => G.on.click.push(fn), placed: fn => G.on.placed.push(fn), broken: fn => G.on.broken.push(fn) },
     ItemEvents: { entityInteracted: () => {} },
-    joueurs: () => G.players, planTeam: p => p.team || [String(p.uuid)],
+    joueurs: () => G.players, planTeam: p => p.team || [String(p.uuid)], planParty: id => (G.party || {})[id] || null,
     eraLoad: () => ({ era: G.era || 4 }), eraDeed: () => {},
     routesPay: (p, n) => { G.paid += n; p.paid = (p.paid || 0) + n },
     dvCount: () => 0, dvTake: () => {},
@@ -684,6 +684,54 @@ test('together: the pay is shared, one may mark and another try, the times are k
   assert.strictEqual(a.paid, Math.floor(Math.floor(G.api.cmsPay('stormcourt') / 2) / 2))
   assert.ok(G.api.cmsTimes(G.server, a))
   assert.deepStrictEqual(G.state().history[0].log.map(x => x.step), ['design', 'build', 'proof'])
+})
+test('teams: who leaves is no longer paid, a new team does not pay twice', () => {
+  const G = game(), team = ['u-Ana', 'u-Bo', 'u-Cy'], a = G.player('Ana', team), b = G.player('Bo', team), c = G.player('Cy', team)
+  G.party = { 'u-Ana': 'P', 'u-Bo': 'P', 'u-Cy': 'P' }
+  const o = open('stormcourt', G, a), half = Math.floor(G.api.cmsPay('stormcourt') / 2)
+  o.w.build(G)
+  go(a, -4, 64, -4)
+  G.tick(100)
+  // Cy leaves during the building: no first half
+  G.party['u-Cy'] = 'u-Cy'; c.team = ['u-Cy']; a.team = b.team = ['u-Ana', 'u-Bo']
+  assert.deepStrictEqual(trial({ G: G, p: b, w: o.w }), {})
+  assert.strictEqual(c.paid || 0, 0, 'paid after leaving')
+  assert.strictEqual(a.paid, Math.floor(half / 2))
+  // Bo leaves before the second look: no other half
+  G.party['u-Bo'] = 'u-Bo'; b.team = ['u-Bo']; a.team = ['u-Ana']
+  G.time += 24001; G.tick(420)
+  assert.strictEqual(b.paid, Math.floor(half / 2), 'the other half after leaving')
+  assert.strictEqual(a.paid, Math.floor(half / 2) + G.api.cmsPay('stormcourt') - half)
+  // alone, Bo has a new record: what Bo was paid for is not offered there. Cy was not paid, and may do it
+  G.run(b, 'take stormcourt')
+  assert.ok(!G.team(b).t, 'the same commission again in a new team')
+  G.run(c, 'take stormcourt')
+  assert.strictEqual(G.team(c).t.id, 'stormcourt')
+  // Ana joins Cy, who does it: only Cy is paid
+  G.run(c, 'drop')
+  G.party['u-Ana'] = G.party['u-Cy'] = 'Q'; c.team = ['u-Cy', 'u-Ana']; a.team = ['u-Ana', 'u-Cy']
+  const st = G.state(), mine = st.teams.find(x => x.m.indexOf('u-Cy') >= 0)
+  st.teams = st.teams.filter(x => x.m.indexOf('u-Ana') < 0); mine.m.push('u-Ana'); st.taken = []
+  G.data.dune_commission = JSON.stringify(st)
+  Object.keys(G.world).forEach(k => { delete G.world[k] })
+  const before = a.paid, r = open('stormcourt', G, c)
+  r.w.build(G)
+  go(c, -4, 64, -4)
+  G.tick(100)
+  assert.deepStrictEqual(trial({ G: G, p: c, w: r.w }), {})
+  assert.strictEqual(a.paid, before, 'paid twice through another team')
+  assert.strictEqual(c.paid, half)
+})
+test('teams: a team that takes another name keeps its commission and its pay', () => {
+  const G = game(), team = ['u-Ana', 'u-Bo'], a = G.player('Ana', team), b = G.player('Bo', team)
+  G.party = { 'u-Ana': 'P', 'u-Bo': 'P' }
+  const o = open('stormcourt', G, a)
+  o.w.build(G); go(a, -4, 64, -4); G.tick(100)
+  G.party = { 'u-Ana': 'N', 'u-Bo': 'N' }
+  assert.deepStrictEqual(trial({ G: G, p: b, w: o.w }), {})
+  G.party = { 'u-Ana': 'M', 'u-Bo': 'M' }
+  G.time += 24001; G.tick(420)
+  assert.ok(a.paid > 0 && a.paid === b.paid && a.paid >= Math.floor(G.api.cmsPay('stormcourt') / 2) - 1)
 })
 test('list: by era, one at a time, the card says every rule before anything is built', () => {
   const G = game(), p = G.player('Ana')

@@ -33,6 +33,15 @@ function planTeam(p) {
   } catch (err) { console.warn('[dune] team of ' + p.username + ' not read: ' + err) }
   return list
 }
+// The FTB team of a uuid, online or not: a party, or the player alone. null when nobody can say
+function planParty(id) {
+  try {
+    if (!FactionTeams.api().isManagerLoaded()) return null
+    let team = FactionTeams.api().getManager().getTeamForPlayerID(TeamUUID.fromString(String(id)))   // dune_team.js
+    return team.isPresent() ? String(team.get().getId()) : null
+  } catch (err) { console.warn('[dune] team of ' + id + ' not read: ' + err) }
+  return null
+}
 function planTell(s, team, make) { joueurs(s).forEach(q => { if (team.indexOf(String(q.uuid)) >= 0) make(q) }) }
 
 // Said to the team after a fragment: how many are held, and the plan itself when it is whole

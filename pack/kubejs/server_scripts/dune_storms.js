@@ -327,11 +327,20 @@ function deepSettle(server, site) {
   site.b = 0
 }
 
+// A chest a player set there and filled: the site is theirs, whatever the number of their blocks.
+// Only their own blocks are read: looking into the chests of the wreck would draw their loot
+function deepStocked(lvl, site) { return (site.p || []).some(b => opsFilled(lvl.getBlock(b[0], b[1], b[2]))) }
+
+function deepMine(site, x, y, z) {
+  site.b++
+  site.p = (site.p || []).concat([[Number(x), Number(y), Number(z)]])
+}
+
 function deepBury(server, lvl, site) {
   if ((deepWait[site.n] || 0) > server.tickCount) return false
   if (deepNear(server, site, 64)) { deepWait[site.n] = server.tickCount + 1200; return false }
   if (!deepLoaded(server, lvl, site)) return true
-  if (deepOwned(lvl, site)) { deepForce(server, site, false); site.s = 'gone'; return true }
+  if (deepOwned(lvl, site) || deepStocked(lvl, site)) { deepForce(server, site, false); site.s = 'gone'; return true }
   deepRun(server, 'place template dune:deep_' + site.n + ' ' + site.x + ' ' + site.y + ' ' + site.z)
   site.s = 'clean'
   return true
@@ -391,7 +400,7 @@ BlockEvents.placed(e => {
     return x >= s.x && x < s.x + b.w && z >= s.z && z < s.z + b.l && y >= s.y && y < s.y + b.h
   })
   if (site == null) return
-  site.b++
+  deepMine(site, x, y, z)
   if (site.b >= DEEP_KEEP) {
     deepForce(e.server, site, false)
     deepList = deepList.filter(s => s !== site)

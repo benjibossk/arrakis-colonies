@@ -218,6 +218,7 @@ function play(g, p, run, until) {
     if (step.kind == 'clear') { assert(foes().length > 0, run.id + ' ' + step.id + ': no enemy'); fight(); g.second() }
   }
 }
+let farMen = 0
 const suspect = (w, i) => w.mobs.find(m => m.tags.indexOf('dop_sus' + i) >= 0)
 const cartOf = w => w.mobs.find(m => m.tags.indexOf('dop_cart') >= 0)
 const begin = (id, way, find) => {
@@ -513,10 +514,40 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     g.second(5)
     assert(g.run().held <= held + 1, name + ': time counts while too little stands')
     g.w.mobs.slice().forEach(m => g.kill(m))
-    const at = g.run().places[step.place]
-    for (let i = 0; i < step.count; i++) g.place(p, BLOCK[step.block], at.x + i, 70, at.z - 3)
+    // a block of their own, set close by meanwhile: it does not count, and nobody goes for it
+    const at = g.run().places[step.place], work = g.run().work.slice()
+    g.place(p, BLOCK[step.block], at.x, 70, at.z - 3)
+    assert.deepStrictEqual(g.run().work, work, name + ': a block of the players becomes a target')
+    // the fallen ones, back in their places
+    work.filter(k => up().indexOf(k) < 0).forEach(k => { const b = k.split(',').map(Number); g.place(p, BLOCK[step.block], b[0], b[1], b[2]) })
     play(g, p, g.run())
     assert(!g.run() || g.run().step == n + 1, name + ': not finished after building again')
+  }
+  if (step.kind == 'judge') {
+    // a suspect whose ground is out is not made a second time, and an extra one goes
+    const [g, p] = upTo(), at = g.run().places[step.place]
+    goTo(p, at)
+    g.second(2)
+    const all = i => g.w.mobs.filter(m => m.tags.indexOf('dop_sus' + i) >= 0), away = [0, 1, 2, 3].filter(i => all(i)[0].x > at.x)
+    for (let i = 0; i < 4; i++) assert.strictEqual(all(i).length, 1, name + ': suspect ' + i)
+    // the ground east of the place is out, with those who stand there (they are drawn at random: often one at least)
+    const k = away.length ? away[0] : 0, man = all(k)[0]
+    const gone = away.map(i => all(i)[0])
+    gone.concat(gone.length ? [] : [man]).forEach(m => g.w.mobs.splice(g.w.mobs.indexOf(m), 1))
+    if (away.length) {
+      farMen++
+      g.w.edge = at.x
+      g.second(12)
+      away.forEach(i => assert.strictEqual(all(i).length, 0, name + ': a suspect on land that is out is made again'))
+      delete g.w.edge
+    }
+    g.second(12)
+    assert.strictEqual(all(k).length, 1, name + ': a lost suspect does not come back')
+    g.w.mobs.push(man)
+    g.second(12)
+    for (let i = 0; i < 4; i++) assert.strictEqual(all(i).length, 1, name + ': two of suspect ' + i)
+    play(g, p, g.run())
+    assert(!g.run() || g.run().step == n + 1, name + ': not finished after a suspect came back')
   }
   if (step.kind == 'guard') {
     // the far half of the work is on land that is out: it is not read, and counts as standing
@@ -625,4 +656,5 @@ X.CHAPTERS.forEach(c => c.parts.forEach(id => {
 }))
 const courses = ways.map(([id, way]) => X.OPS[id].ways[way].map(s => s.kind).join(' '))
 courses.forEach((c, i) => assert(courses.indexOf(c) == i || i < 6, ways[i].join('/') + ' has the same course as ' + ways[courses.indexOf(c)].join('/')))
+assert(farMen > 0, 'no suspect was ever on land that is out')
 console.log(`stories: ${ways.length} ways of ${Object.keys(X.OPS).length} operations played, cut and lost; kinds ${Object.keys(used).join(', ')}`)

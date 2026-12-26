@@ -292,7 +292,7 @@ BlockEvents.placed(e => {
   if (site == null || (site.s !== 'live' && site.s !== 'bury')) return
   let b = deepBox(site), x = e.block.x, y = e.block.y, z = e.block.z
   if (x < site.x || x >= site.x + b.w || z < site.z || z >= site.z + b.l || y < site.y || y >= site.y + b.h) return
-  site.b++
+  deepMine(site, x, y, z)   // dune_storms.js
   harvSave(e.server, site)
   if (harvKeep(e.server, site)) e.player.tell(TR('storm.kept').color('green'))
 })

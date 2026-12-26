@@ -167,7 +167,7 @@ Object.assign(OPS, {
         { when: 'e5_ghola.wake', at: 'guards', step: opsStep('speed', 'clear', 'e5_field', ['fighter'], 2, { troops: E5_MATRES, guards: 5 }) },
         { when: 'e5_ghola.teach', at: 'field', step: opsStep('way', 'go', 'e5_field', ['explorer'], 2, {}) },
         { when: 'e5_soldiers.willing', at: 'veterans', step: opsStep('old_guard', 'give', 'e5_field', ['colony', 'builder'], 2, { items: [[OPS_IRON, 12]] }) },
-        { when: 'e5_soldiers.all', before: 'ramp', step: opsStep('informer', 'clear', 'e5_field', ['fighter'], 2, { troops: ['harkonnen_trooper'], guards: 5 }) }
+        { when: 'e5_soldiers.all', before: 'ramp', step: opsStep('informer', 'clear', 'e5_field', ['fighter'], 2, { troops: E5_MATRES, guards: 5 }) }
       ],
       treaty: [
         { when: 'charter', at: 'gift', step: null },
@@ -343,7 +343,7 @@ Object.assign(OPS, {
       willing: [
         opsStep('old', 'calm', 'e5_keep', ['colony'], 3, { item: OPS_BREAD, troops: E5_MEN, guards: 6 }),
         opsStep('addresses', 'search', 'e5_keep', ['explorer'], 3, { caches: 6, need: 3, spread: 34 }),
-        opsStep('patrol', 'clear', 'e5_keep', ['fighter'], 3, { troops: ['harkonnen_trooper', 'harkonnen_rifleman'], guards: 8 }),
+        opsStep('patrol', 'clear', 'e5_keep', ['fighter'], 3, { troops: E5_MATRES, guards: 8 }),
         opsStep('beds', 'build', 'e5_field', ['builder'], 3, { block: '_bed', count: 4 }),
         opsStep('arms', 'give', 'e5_field', ['colony', 'builder'], 1, { items: [[OPS_IRON, 24]] })
       ],
@@ -351,7 +351,7 @@ Object.assign(OPS, {
         opsStep('banner', 'build', 'e5_keep', ['builder'], 2, { block: '_banner', count: 3 }),
         opsStep('names', 'search', 'e5_keep', ['explorer'], 3, { caches: 6, need: 3, spread: 34 }),
         opsStep('purse', 'give', 'e5_keep', ['colony'], 1, { items: [[OPS_SOLARI, 60]] }),
-        opsStep('informers', 'clear', 'e5_keep', ['fighter'], 3, { troops: ['harkonnen_trooper', 'harkonnen_rifleman'], guards: 8 }),
+        opsStep('informers', 'clear', 'e5_keep', ['fighter'], 3, { troops: E5_MATRES, guards: 8 }),
         opsStep('column', 'escort', 'e5_field', ['explorer', 'fighter'], 4, { from: 'e5_keep', people: 'atreides_trooper@tegveteran', radius: 18, wounded: 5, friends: 2, ambush: 4, troops: E5_MATRES })
       ]
     }

@@ -140,9 +140,13 @@ function m3Sign(s, data, p, i, block) {
 
 // ---------- judge ----------
 function m3Suspect(s, run, step, at, i) {
+  const man = m3State(run).men[i]
+  // where this one stands: while that ground is out, nobody can say that the suspect is gone
+  if (man.at && !opsLoaded(s, { dim: at.dim, x: man.at[0], z: man.at[1] })) return
   const spot = opsSpot(s, at, 7), tags = ['dop', OPS_SESSION, opsRunTag(run), 'dop_suspect', 'dop_sus' + i]
   opsCmd(s, at.dim, `summon dune_creatures:${step.troops[0].split('@')[0]} ${spot[0]} ${spot[1]} ${spot[2]} {Tags:[${tags.map(t => '"' + t + '"').join(',')}],DuneSide:"ours",DuneOrder:"hold",DunePost:[I;${spot[0]},${spot[1]},${spot[2]}],` +
-    `PersistenceRequired:1b,Invulnerable:1b,CustomNameVisible:1b,CustomName:'${TJ('m3.role.' + m3State(run).men[i].role, 'yellow')}'}`)
+    `PersistenceRequired:1b,Invulnerable:1b,CustomNameVisible:1b,CustomName:'${TJ('m3.role.' + man.role, 'yellow')}'}`)
+  man.at = [spot[0], spot[2]]
 }
 function m3Judging(s, run, step, at, players) {
   let st = m3State(run)
@@ -158,7 +162,12 @@ function m3Judging(s, run, step, at, players) {
   if (near && (!opsMem.ready.men || opsMem.clock % 5 == 0)) {
     opsMem.ready.men = true
     let here = opsSoldiers(s, st.dim, 'dop_suspect').filter(en => en.getTags().contains(OPS_SESSION) == true), gone = []
-    st.men.forEach((m, i) => { if (!m.out && !here.some(en => en.getTags().contains('dop_sus' + i) == true)) gone.push(i) })
+    st.men.forEach((m, i) => {
+      let same = here.filter(en => en.getTags().contains('dop_sus' + i) == true)
+      // one of each: another one came back with its ground, or stands for somebody already sent away
+      same.slice(m.out ? 0 : 1).forEach(en => en.discard())
+      if (!m.out && !same.length) gone.push(i)
+    })
     if (gone.length) gone.slice(0, opsRoom(s, st.dim, gone.length)).forEach(i => m3Suspect(s, run, step, at, i))
   }
   // the other patrols of the mission do not come from here: the accuser is the one they look for
@@ -373,9 +382,9 @@ BlockEvents.placed(e => {
   const run = data.run, step = opsNow(run), at = run.places[step.place], b = e.block, spot = b.x + ',' + b.y + ',' + b.z
   if (String(b.level.dimension) != at.dim || Math.hypot(b.x - at.x, b.z - at.z) > M3_NEAR || String(b.id).slice(-step.block.length) != step.block) return
   if (!run.work) run.work = []
-  if (run.work.indexOf(spot) >= 0) return
-  // the oldest fallen ones make room: what is watched never grows without end
-  if (run.work.length >= step.count * 3) run.work = run.work.slice(1)
+  // Only what the mission had built is attacked: a fallen block counts again once back in its place, and the other blocks
+  // of the players are theirs. New places are taken only when the building was cut short (step skipped by an operator)
+  if (run.work.length >= step.count || run.work.indexOf(spot) >= 0) return
   run.work.push(spot)
   opsSave(s, data)
 })

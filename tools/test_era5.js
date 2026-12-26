@@ -8,7 +8,7 @@ const stories = fs.readdirSync(root).filter(f => /^dune_story_.*\.js$/.test(f)).
 const RULES = ['dune_war_engine.js', 'dune_front_engine.js', 'dune_eras_engine.js', 'dune_ops_engine.js', 'dune_exodus_engine.js']
 const X = vm.createContext({ Math, Object, JSON })
 vm.runInContext(RULES.concat(stories).map(src).join('\n') +
-  '\n;Object.assign(this, { eraReady, opsNow, opsGuards, exodusSide, exodusOwed, exodusGrown, ERAS, ERA_DEEDS, CHAPTERS, OPS, OPS_PLACES, OPS_SCENES, EXODUS, EXODUS_WORKS, EXODUS_CARGO, exodusIn, exodusPlans, exodusDone, exodusNeed, exodusCount, exodusDeeds, exodusTurns })', X)
+  '\n;Object.assign(this, { eraReady, opsNow, opsGuards, exodusSide, exodusOwed, exodusGrown, ERAS, ERA_DEEDS, CHAPTERS, OPS, OPS_PLACES, OPS_SCENES, EXODUS, EXODUS_WORKS, EXODUS_CARGO, exodusIn, exodusPlans, exodusDone, exodusCount, exodusDeeds, exodusTurns })', X)
 
 let count = 0
 const test = (name, fn) => { try { fn() } catch (err) { err.message = name + ': ' + err.message; throw err } count++ }
@@ -207,6 +207,11 @@ test('soldiers: never more than 120, and more for more players', () => {
   })))
 })
 
+test('the soldiers of Gammu serve the Honored Matres: nobody wears the plain dress of the Harkonnen', () => {
+  mine.forEach(id => ways(id).forEach(w => X.OPS[id].ways[w].concat(((X.OPS[id].turns || {})[w] || []).map(t => t.step).filter(Boolean)).forEach(s => (s.troops || []).forEach(t =>
+    assert.ok(!/^harkonnen/.test(t) || /@/.test(t), id + ' ' + s.id + ': ' + t)))))
+})
+
 test('the scene of the ship: off the ground, one block a spot', () => {
   const ship = X.OPS_SCENES.e5_ship
   assert.strictEqual(new Set(ship.map(b => b.slice(0, 3).join())).size, ship.length)
@@ -286,6 +291,10 @@ test('goods and deeds: more for a group, counted from the opening of the stage',
   assert.ok(total(1) < total(4) && total(4) < total(8))
   stage.items.forEach(i => { w.got[i[0]] = i[1] * 99 })
   assert.strictEqual(X.exodusOwed(stage, w, 1).length, 0)
+  // the goods follow the group, the money asked never does: the contract of the Guild has one price
+  const deal = X.EXODUS_WORKS.trade.charter[2], owed = (n, id) => X.exodusOwed(deal, { got: {} }, n).filter(i => i[0] == id)[0][1]
+  ;[1, 2, 4, 8].forEach(n => assert.strictEqual(owed(n, 'dune:solari'), 120, 'the price of the contract for ' + n))
+  assert.ok(owed(8, 'dunemm:spice') > owed(1, 'dunemm:spice'))
   const d = { got: {} }
   assert.strictEqual(X.exodusSince(d, 7), 0, 'a deed done before does not count')
   assert.strictEqual(X.exodusSince(d, 8), 1)

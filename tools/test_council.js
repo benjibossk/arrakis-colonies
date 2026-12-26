@@ -255,8 +255,8 @@ const pos = (x, y, z) => ({ x: x, y: y, z: z, getX: () => x, getY: () => y, getZ
 const facts = copy(large)
 const citizens = ['Ada', 'Bo', 'Cy', 'Dee', 'Eli', 'Fay']
 const colony = {
-  getID: () => 3, getName: () => 'Sietch', getDimension: () => ({ location: () => facts.dim }), getCenter: () => pos(0, 64, 0),
-  getPermissions: () => ({ getRank: u => ({ isColonyManager: () => u !== 'guest' }), getOwner: () => 'owner' }),
+  getID: () => world.colony || 3, getName: () => 'Sietch', getDimension: () => ({ location: () => facts.dim }), getCenter: () => pos(0, 64, 0),
+  getPermissions: () => ({ getRank: u => ({ isColonyManager: () => u !== 'guest' }), getOwner: () => world.owner || 'owner' }),
   getServerBuildingManager: () => ({ getBuildings: () => ({ values: () => facts.buildings.map(b => ({
     getPosition: () => pos(b.x, b.y, b.z), getBuildingLevel: () => b.level,
     getBuildingType: () => ({ getRegistryName: () => ({ getPath: () => b.type }) }) })) }) }),
@@ -290,7 +290,7 @@ const boot = () => {
   world.on = {}
   const ctx = vm.createContext({
     console: { info: () => {} }, // the chronometer lines are not needed here
-    Java: { loadClass: n => n.indexOf('ftbteams') >= 0 ? { api: () => ({ isManagerLoaded: () => false }) }
+    Java: { loadClass: n => n.indexOf('ftbteams') >= 0 ? { api: () => ({ isManagerLoaded: () => !!world.team, getManager: () => ({ getTeamForPlayerID: () => ({ isPresent: () => true, get: () => ({ getId: () => world.team, getMembers: () => world.members }) }) }) }) }
       : { getInstance: () => ({ getColonyByPosFromWorld: (l, p) => inColony(p), getAllColonies: () => [colony] }) } },
     ServerEvents: events('server'), BlockEvents: events('block'), EntityEvents: events('entity'), PlayerEvents: events('player'),
     TR: k => text(k), TO: k => ({ translate: k }), TJ: k => JSON.stringify({ translate: k }),
@@ -483,5 +483,33 @@ ok(joins(['dune_front']), 'soldiers of others are left alone')
 hear('press'); call('councilChoose', server, owner, 'ambush')
 ok(joins(['dco', session, town]), 'the band of a fight under way comes'); ok(!joins(['dco', 'dcos1', town]), 'not the one of a former session')
 eq(world.on['entity.spawned'].length, new Set([].concat(...Object.keys(E.FOES).map(f => E.FOES[f].troops))).size, 'every kind of soldier is watched')
+
+// ---------- one pay, whatever the team ----------
+{
+  world.members = ['owner', 'mate']; world.team = 'team-a'
+  online = [owner]; call('councilOperator', server, owner, 'reset')
+  // from the start of the water to its first card settled
+  let x = 40
+  const play = () => { world.blocks = {}; hear('water'); call('councilChoose', server, owner, 'windtraps'); for (let i = 0; i < 3; i++) place(owner, 'dune:windtrap', x++); second() }
+  const reps = () => world.reps.length, gifts = () => owner.got.filter(i => i.id === 'dune:literjon').length
+  const r0 = reps(); owner.got.length = 0
+  play(); eq(reps(), r0 + 1, 'the first team is paid'); eq(gifts(), 1, 'and has the gift')
+  call('councilStop', server, owner); world.team = 'team-b'; world.members = ['owner']
+  play(); eq(reps(), r0 + 1, 'a new team is paid again'); eq(gifts(), 1, 'the gift of the house comes twice')
+  call('councilStop', server, owner)
+  // the mate, paid with the first team, founds a colony: nothing the second time
+  world.team = 'team-c'; world.members = ['mate']; world.owner = 'mate'
+  const other = () => JSON.parse(world.data.dune_council).colonies[facts.dim + '#4']
+  world.colony = 4
+  stand(owner, { x: 5, y: 64, z: 100 }); call('councilHear', server, owner, 'water'); stand(owner, of('residence')[0]); second()
+  call('councilChoose', server, owner, 'windtraps'); for (let i = 0; i < 3; i++) place(owner, 'dune:windtrap', x++); second()
+  eq(other().cur.card, 'well', 'the second colony plays its matter'); eq(reps(), r0 + 1, 'a member who left is paid again elsewhere')
+  // somebody who never was in it is paid
+  call('councilStop', server, owner); world.team = 'team-d'; world.members = ['new']; world.owner = 'new'; world.colony = 5
+  stand(owner, { x: 5, y: 64, z: 100 }); call('councilHear', server, owner, 'water'); stand(owner, of('residence')[0]); second()
+  call('councilChoose', server, owner, 'windtraps'); for (let i = 0; i < 3; i++) place(owner, 'dune:windtrap', x++); second()
+  eq(reps(), r0 + 2, 'another colony of other people is paid')
+  world.team = null; world.owner = null; world.colony = null
+}
 
 console.log('test_council: ' + checks + ' checks passed, ' + paths + ' paths')

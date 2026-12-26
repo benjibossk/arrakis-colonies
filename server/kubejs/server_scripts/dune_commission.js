@@ -1,5 +1,6 @@
 // Commissions in the game: the card, the plot, the measure, the trial, the second look.
-// Rules in dune_commission_engine.js. Saved in persistentData 'dune_commission' { teams, taken, owed, stray, back, history, num }.
+// Rules in dune_commission_engine.js. Saved in persistentData 'dune_commission' { teams, taken, owed, stray, back, history, num, got }.
+// got: { player: { commission: 1 } }, what each has been paid for, whatever the team was. team.f: the FTB team of a record.
 // The inspector only reads: no block of the player is ever changed. The figures of a trial are a view of it, never the truth.
 // Nothing runs while no commission is open: one look a second; a plot is read a slice a tick, then one rule a tick.
 
@@ -14,17 +15,36 @@ const cmsMem = { sealed: null, jobs: {}, shows: {}, last: 0 }
 function cmsLoad(s) {
   let st = null
   try { st = JSON.parse(String(s.persistentData.getString('dune_commission')) || 'null') } catch (err) { console.error('[dune] the commissions could not be read: ' + err) }
-  return Object.assign({ teams: [], taken: [], owed: [], stray: [], back: [], history: [], num: 0 }, st || {})
+  st = Object.assign({ teams: [], taken: [], owed: [], stray: [], back: [], history: [], num: 0 }, st || {})
+  if (!st.got) { // saved before it was kept by player
+    st.got = {}
+    st.teams.forEach(team => team.m.forEach(id => { st.got[id] = Object.assign(st.got[id] || {}, team.done) }))
+  }
+  return st
 }
 function cmsSave(s, st) {
   s.persistentData.putString('dune_commission', JSON.stringify(st))
   cmsMem.sealed = st.teams.filter(x => !!x.run).map(x => x.run.box)
 }
+// Those of a record who are still in its FTB team. When nobody is, the record goes with the greater part of them
+function cmsStay(team) {
+  let now = team.m.map(id => planParty(id)), count = {}   // dune_plans.js
+  now.forEach(f => { if (f) count[f] = (count[f] || 0) + 1 })
+  if (!Object.keys(count).length) return team.m
+  if (!team.f || !count[team.f]) team.f = now.filter(f => !!f).reduce((best, f) => count[f] > count[best] ? f : best)
+  return team.m.filter((id, i) => !now[i] || now[i] == team.f)
+}
+// Who gets the other half: those who did the work and have not left since; all of them when the team is no more
+function cmsOwedTo(o) {
+  let left = o.f ? o.m.filter(id => { let f = planParty(id); return !f || f == o.f }) : o.m
+  return left.length ? left : o.m
+}
 function cmsTeam(st, p) {
+  st.teams.forEach(x => { x.m = cmsStay(x) })
   let ids = planTeam(p)   // dune_plans.js
   let team = st.teams.find(x => x.m.indexOf(ids[0]) >= 0) || st.teams.find(x => x.m.some(id => ids.indexOf(id) >= 0))
   if (!team) {
-    team = { m: [], done: {}, t: null, run: null }
+    team = { m: [], done: Object.assign({}, st.got[ids[0]] || {}), t: null, run: null }
     st.teams.push(team)
   }
   ids.forEach(id => { if (!st.teams.some(x => x.m.indexOf(id) >= 0)) team.m.push(id) })
@@ -161,6 +181,7 @@ function cmsJudged(s, st, team, job) {
     return
   }
   if (!team.run) return
+  team.m = cmsStay(team)
   // the money goes to those who are there: with nobody, it would be lost
   if (!cmsHere(s, team.m).length) { cmsAbort(s, st, team, 'left'); return }
   if (bad.length) { cmsRefuse(s, st, team, bad); return }
@@ -244,24 +265,32 @@ function cmsAccepted(s, st, team, proof) {
   cmsHistory(st, t, true)
   team.done[t.id] = 1
   st.taken.push(cmsShort(box))
-  st.owed.push({ id: t.id, m: team.m.slice(), dim: box.dim, cells: proof, pay: cmsPay(t.id) - half, due: Number(s.overworld().time) + CMS.day, looks: 0 })
+  // each player is paid once for a commission, in whatever team
+  let fresh = team.m.filter(id => !(st.got[id] || {})[t.id]), others = team.m.filter(id => fresh.indexOf(id) < 0)
+  team.m.forEach(id => { st.got[id] = st.got[id] || {}; st.got[id][t.id] = 1 })
+  // with none of those to pay in the game, all of it waits for the second look
+  let now = cmsHere(s, fresh).length ? half : 0
+  if (fresh.length) st.owed.push({ id: t.id, m: fresh, f: team.f, dim: box.dim, cells: proof, pay: cmsPay(t.id) - now, due: Number(s.overworld().time) + CMS.day, looks: 0 })
   team.t = null
   cmsSave(s, st)
-  cmsPaid(s, team.m, half, 'cms.won', t.id)
+  cmsPaid(s, fresh, now, 'cms.won', t.id)
+  cmsPaid(s, others, 0, 'cms.won', t.id)
 }
 // The second look, a day later: the work still stands, the other half is paid
 function cmsSecondLook(s, st) {
   let now = Number(s.overworld().time), changed = false
   st.owed = st.owed.filter(o => {
     let level = s.getLevel(o.dim)
-    if (now < o.due || !cmsHere(s, o.m).length || !o.cells.every(c => level.isLoaded(new FrontPos(c[0], c[1], c[2])))) return true
+    if (now < o.due) return true
+    let to = cmsOwedTo(o)
+    if (!cmsHere(s, to).length || !o.cells.every(c => level.isLoaded(new FrontPos(c[0], c[1], c[2])))) return true
     changed = true
     let gone = o.cells.filter(c => cmsNothing(String(level.getBlock(c[0], c[1], c[2]).id)))
-    if (cmsHeld(o.cells.length - gone.length, o.cells.length)) { cmsPaid(s, o.m, o.pay, 'cms.second_paid', o.id); return false }
+    if (cmsHeld(o.cells.length - gone.length, o.cells.length)) { cmsPaid(s, to, o.pay, 'cms.second_paid', o.id); return false }
     o.looks++
     o.due = now + CMS.day
     let lost = o.looks >= CMS.looks, at = { x: gone[0][0], y: gone[0][1], z: gone[0][2] }
-    cmsHere(s, o.m).forEach(q => q.tell(cmsVoice(TR(lost ? 'cms.second_lost' : 'cms.second_gone', TR('cms.n.' + o.id), cmsWhere(at)))))
+    cmsHere(s, to).forEach(q => q.tell(cmsVoice(TR(lost ? 'cms.second_lost' : 'cms.second_gone', TR('cms.n.' + o.id), cmsWhere(at)))))
     return !lost
   })
   return changed
