@@ -21,7 +21,7 @@ Object.assign(Entity.prototype, {
 ;['goalSelector', 'targetSelector'].forEach(k => Object.defineProperty(Entity.prototype, k, { get() { return { removeAllGoals: () => { this.tame = true } } } }))
 const FILES = ['dune_fort.js', 'dune_fort_engine.js']   // in the order of the game
 const NAMES = ['FRT', 'FRT_PLANS', 'FRT_ANSWERS', 'FRT_BLOCKS', 'FRT_METHODS', 'frtMem', 'frtGo', 'frtTake', 'frtTool', 'frtCross', 'frtCall', 'frtMend', 'frtAttack', 'frtChange', 'frtLeave', 'frtOps', 'frtShow', 'frtList', 'frtTimes',
-  'frtCounter', 'frtSpot', 'frtSize', 'frtAll', 'frtBlockAt', 'frtRoute', 'frtFind', 'frtPay', 'frtAttackPay', 'frtBlank', 'frtDoors', 'frtMeasure', 'frtLoad']
+  'frtCounter', 'frtSpot', 'frtSize', 'frtAll', 'frtBlockAt', 'frtRoute', 'frtFind', 'frtPay', 'frtAttackPay', 'frtBlank', 'frtDoors', 'frtMeasure', 'frtLoad', 'frtSet', 'frtUnset']
 const OPS = (() => {
   const code = read('dune_ops.js').replace(/\r/g, '')
   const line = n => { const m = new RegExp('^const ' + n + ' = .*$', 'm').exec(code); assert(m, n); return m[0] }
@@ -456,6 +456,25 @@ const spent = []
   assert.strictEqual(measure(), null, 'shut in on every side: refused')
   gap = true
   assert(measure(), 'one gap is enough, wherever it is')
+}
+// ---------- a dead bush under the floor stays where it is; one at the height of the floor, or a cactus, refuses the ground ----------
+{
+  const game = start(73, ['Aya']), { g, s, w } = game, x0 = 20, z0 = 20, dim = String(game.P[0].level.dimension), at = (x, y, z) => [x, y, z].join()
+  const measure = () => g.frtMeasure(s, g.frtLoad(s), dim, 'well', x0, z0, [], true)
+  const bush = { id: 'minecraft:dead_bush', box: null, soft: true }, stone = { id: 'minecraft:sandstone', box: null }
+  assert(measure(), 'flat and bare')
+  w.blocks[at(x0 + 5, GROUND, z0 + 5)] = bush
+  assert.strictEqual(measure(), null, 'the bush would stand in the floor')
+  w.blocks[at(x0 + 9, GROUND, z0 + 9)] = stone
+  const run = measure()
+  assert(run && run.y == GROUND + 1, 'one block lower than the floor: hidden')
+  g.frtAll(run).forEach(a => g.frtSet(s, run, a[0], a[1], a[2]))
+  assert.strictEqual(w.blocks[at(x0 + 5, GROUND, z0 + 5)], bush, 'the plant is not replaced')
+  assert(w.blocks[at(x0 + 5, GROUND + 1, z0 + 5)], 'and there is a floor above it')
+  g.frtAll(run).forEach(a => g.frtUnset(s, run, a[0], a[1], a[2]))
+  assert.strictEqual(w.blocks[at(x0 + 5, GROUND, z0 + 5)], bush, 'still there afterwards')
+  w.blocks[at(x0 + 5, GROUND, z0 + 5)] = { id: 'minecraft:cactus', box: null }
+  assert.strictEqual(measure(), null, 'a cactus would break')
 }
 // ---------- no ground: towns, claims, a house; and nothing done when no fort is open ----------
 {
