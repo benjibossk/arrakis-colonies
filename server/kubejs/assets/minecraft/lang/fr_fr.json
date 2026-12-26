@@ -1,9 +1,9 @@
 {
- "item.minecraft.crossbow": "Fusil à fléchettes Harkonnen",
- "entity.minecraft.pillager": "Soldat Harkonnen",
+ "item.minecraft.crossbow": "Fusil à fléchettes harkonnen",
+ "entity.minecraft.pillager": "Soldat harkonnen",
  "entity.minecraft.vindicator": "Bourreau Harkonnen",
  "entity.minecraft.evoker": "Mentat Harkonnen",
- "entity.minecraft.ravager": "Bête de guerre Harkonnen",
+ "entity.minecraft.ravager": "Bête de guerre harkonnen",
  "event.minecraft.raid": "Raid",
  "item.minecraft.ominous_banner": "Bannière Harkonnen"
 }

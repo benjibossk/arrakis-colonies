@@ -1,5 +1,5 @@
 {
-  "block.dune_worms.thumper": "Batteur",
+  "block.dune_worms.thumper": "Marteleur",
   "death.attack.worm": "%1$s a été avalé tout rond",
   "entity.dune_worms.worm_chain": "Ver des sables",
   "entity.dune_worms.worm_head_segment": "Tête du ver des sables",
@@ -7,7 +7,7 @@
   "entity.dune_worms.ride_sail": "Fremkite",
   "entity.dune_worms.worm_segment": "Corps du ver des sables",
   "item.dune_worms.sandworm_tooth": "Dent de ver des sables",
-  "msg.dune_worms.stage_1": "§eLe ver des sables te sent...",
+  "msg.dune_worms.stage_1": "§eLe ver des sables vous sent...",
   "msg.dune_worms.stage_2": "§cLe ver des sables va bientôt s'éveiller !",
   "msg.dune_worms.spawn": "§4IL ARRIVE !!!",
   "commands.dune_worms.posed": "Ver immobile (%s) posé en %s, %s, %s",
