@@ -3,8 +3,8 @@
 // opens one of two ends: c7lost as in the book, c7saved is our own branch. In neither is a block of the world of the
 // players touched. What the group did before, the works it finished and what the ships carry change the steps: `turns`
 // (opsSteps), read with the flags of dune_exodus_engine.js. `leaves`: the ships go when this mission is won.
-// Stand-ins until they have a model: the overseers and soldiers of Giedi Prime for the Honored Matres and their men,
-// the Fremen for the priests of Rakis, the guards of the Atreides for the old soldiers of Teg, the smugglers for the Tleilaxu.
+// Stand-ins until they have a model, original groups of the pack (tools/errants_dune.py): the Cinder Court for the Honored
+// Matres and their men, the well cantors for the priests of Rakis, the Grey Pennon for the old soldiers of Teg, the mummers for the Tleilaxu.
 
 Object.assign(OPS_PLACES, {
   // Gammu, that was Giedi Prime: the streets around the Keep, and a landing field in the country
@@ -36,8 +36,8 @@ Object.assign(OPS_SCENES, {
   })()
 })
 
-const E5_MATRES = ['harkonnen_overseer', 'harkonnen_trooper'], E5_FACES = ['fremen_warrior', 'smuggler_trooper'], E5_BANDITS = ['brigand', 'brigand_rifleman']
-const E5_PRIESTS = ['fremen_rifleman'], E5_MEN = ['atreides_trooper']
+const E5_MATRES = ['harkonnen_overseer@consul', 'harkonnen_trooper@levy'], E5_FACES = ['fremen_warrior@mummer', 'smuggler_trooper@mummer'], E5_BANDITS = ['brigand', 'brigand_rifleman']
+const E5_PRIESTS = ['fremen_rifleman@cantor'], E5_MEN = ['atreides_trooper@pennon']
 
 Object.assign(OPS, {
   // The Honored Matres are taking Gammu, where the Sisterhood raises a twelfth Duncan Idaho: go and bring him out,

@@ -2,7 +2,7 @@
 // Only data. The fourth operation settles his fate and opens one of two ends: c6falls as in the book, c6stands is our
 // own branch. Either end settles the hidden spice. What the group did before changes the steps: `turns` (opsSteps),
 // read with the flags of dune_quota_engine.js. `watch` is what a way costs or gives back in the eyes of the Fish Speakers.
-// The Fish Speakers and the wolves have no model yet: the guards of the Atreides and the tigers of Salusa stand for them.
+// The Fish Speakers and the wolves have no model yet: original groups of the pack stand for them (tools/errants_dune.py).
 
 Object.assign(OPS_PLACES, {
   // the edge of the Forbidden Forest, the river behind it, and the last desert it guards
@@ -34,7 +34,7 @@ const OPS_SCENES = {
   })()
 }
 
-const E4_GUARDS = ['atreides_trooper'], E4_WOLVES = ['laza_tiger'], E4_FACES = ['fremen_warrior', 'fremen_rifleman'], E4_REBELS = ['smuggler_trooper', 'brigand_rifleman']
+const E4_GUARDS = ['atreides_trooper@lampwarden'], E4_WOLVES = ['scour_hound'], E4_FACES = ['fremen_warrior@mummer', 'fremen_rifleman@mummer'], E4_REBELS = ['smuggler_trooper', 'brigand_rifleman']
 const E4_PAPER = 'minecraft:paper'
 
 Object.assign(OPS, {

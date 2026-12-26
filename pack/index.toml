@@ -17130,11 +17130,11 @@ hash = "13f907de01133f383c535406f0628a011cf0b91f0d1bb76606c3df451fde0632"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_c6.js"
-hash = "eb72acbe3adea1489608cb6bf835fb4f1feb16775f8f07b2fe423a8ae37670ca"
+hash = "f3ec496c30a40cb4cc78763ea28cc90b428cc9ef24c2cfb11a966e2a7ae56a71"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_c7.js"
-hash = "a44b52c00d273eba512742e42ab22f7fd9bba990c3213570069eb6477238363d"
+hash = "5e59ad666085acdab79cea92c7e9ad0bbd97bb3ef02fffbd8857ee1bfdeea6fa"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_d1.js"
