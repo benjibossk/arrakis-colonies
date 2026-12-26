@@ -29,7 +29,7 @@ function m7People(s, run, st, step, at, keys) {
     if (m7Man(s, run, st, i)) return
     spot = opsSpot(s, at, 7, st.spots)
     st.spots[i] = spot
-    m7Call(s, run, st, i, step.people, key, 'ours', spot[0], spot[1], spot[2])
+    m7Call(s, run, st, i, [].concat(step.people)[i % [].concat(step.people).length], key, 'ours', spot[0], spot[1], spot[2])
   })
 }
 const m7Side = (run, side) => 'm7.side.' + run.id + '.' + (side ? 'b' : 'a')

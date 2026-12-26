@@ -174,9 +174,9 @@ function crsRockSite(s, run, here) {
   return null
 }
 const crsRockTodo = (site, list, id, more) => list.map(b => ({ x: site.x + b[0], y: site.y + b[1], z: site.z + b[2], id: typeof id == 'function' ? id(b) : id, more: more || '' }))
-// worn by the wind: beds of several stones that dip a little, and a pale cap
+// worn by the wind: beds of several stones, each at one height all around, and a pale cap
 const CRS_BEDS = ['sandstone', 'sandstone', 'smooth_sandstone', 'terracotta', 'sandstone', 'cut_sandstone', 'red_sandstone', 'sandstone', 'orange_terracotta']
-const crsBed = high => b => 'minecraft:' + (b[1] == high - 1 ? 'sandstone' : CRS_BEDS[(((b[1] + (b[0] > 0 ? 1 : 0) + (b[2] < 0 ? 1 : 0)) % 9) + 9) % 9])
+const crsBed = high => b => 'minecraft:' + (b[1] == high - 1 ? 'sandstone' : CRS_BEDS[((b[1] % 9) + 9) % 9])
 
 // ---------- people ----------
 // they come by our own summons only: one that comes back with its ground was left behind

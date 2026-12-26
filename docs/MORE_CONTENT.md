@@ -1273,13 +1273,14 @@ case and a half for the probable one. The explorer does the sixteen, the others 
 | Messages of the bats | 0.1 / 0.3 | 0.7 / 1.4 | 0.1 / 0.3 | 0.1 / 0.3 |
 
 Known limits: a player who writes a small program outside the game can try all the habits at once; nothing prevents it.
-**Not played in the game yet**: the flight of the bat, how well three pitches are told apart, and every minute above. The operator
+Tried in the game by one player. **Not measured yet**: how well a human ear tells three pitches apart, and every minute above. The operator
 commands `test`, `skip`, `answer` and `reset` are for that trial. The jar of `dune-creatures` must be the same on the server and the clients.
 
 ## Forts drawn by players (built)
 
 `/dune_fort`, or the button at the CHOAM counter. Rules in `dune_fort_engine.js`, game side in `dune_fort.js`, tests in
-`tools/test_fort_engine.js` and `tools/test_fort.js`. This is track 4 of the recount of the hours. **Not played in the game yet.**
+`tools/test_fort_engine.js` and `tools/test_fort.js`. This is track 4 of the recount of the hours.
+**Tried in the game by one player**: forts drawn, set down, crossed and repaid, a wall blown up by sappers, and every gate walked out and back on a slope. Not tried: two players, death during a trial, and the minutes above.
 
 **What is ours.** The plans, the pieces, the turning eyes and the squads are our invention. The soldiers are those the pack
 already has. The game does not say so, this page does.

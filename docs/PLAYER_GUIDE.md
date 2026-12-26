@@ -152,7 +152,7 @@ From age 4 on, the groups of the books have their own dress. After a mission of 
 
 After the second age a new cycle can be voted (72 hours). The war map and the leaders start again, reputation moves halfway back to zero, and you keep one legacy for each age lived. Your base, your colony and your goods are safe.
 
-Not yet played: the colony in the war with a real colony, a raid from start to end on a fort, a harvest front, war goods from a real factory, twelve of the fourteen commissions (all but the watchtower and the lift), a full Junction battle, a crossing or a dig from start to pay, the quarters with real homes, the flying trials other than the balloon watch, and any of it with two real players.
+Not yet played: the colony in the war with a real colony, a raid from start to end on a fort, a harvest front, war goods from a real factory, twelve of the fourteen commissions (all but the watchtower and the lift), a full Junction battle, a crossing or a dig from start to pay, the quarters with real homes, the flying trials other than the balloon watch, most steps of the newest missions, and any of it with two real players.
 
 ## Skills
 Press `K`. Your House has its own tree. A point comes from each step of its story and from every three orders obeyed. The five schools (Bene Gesserit, Ginaz, Mentat, Planetologist, Trooper) are open to everybody. Their trees cost nothing to enter.
