@@ -355,6 +355,14 @@ def main():
     rule(len(mins_h) == 4, 'hunts: 4 beasts expected')
     rule(rate_h * 60 <= 400, 'hunts: an hour of hunting pays more than an hour of trade')
     print('\nHUNTS  %d beasts once each, %d min planned in all (a guess), at most %d solari in all: %d an hour' % (len(mins_h), sum(mins_h), rate_h * sum(mins_h), rate_h * 60))
+    # forts drawn by players: each plan paid once to its builder, once against the garrison, once against another player (dune_fort_engine.js)
+    frt = JS('dune_fort_engine')
+    rate_f, act_f = num(frt, r'rate: (\d+)'), num(frt, r'FRT_ATTACK_MIN = (\d+)')
+    mins_f = [sum(int(n) for n in m.split(',')) for m in re.findall(r' min: \[([\d, ]+)\]', frt)]
+    rule(len(mins_f) == 4, 'forts: 4 plans expected')
+    rule(rate_f * 60 <= 400, 'forts: an hour of forts pays more than an hour of trade')
+    all_f = sum(mins_f) + 2 * act_f * len(mins_f)
+    print('\nFORTS  %d plans, %d min planned to draw and hold them, %d for the attacks (a guess), at most %d solari in all: %d an hour' % (len(mins_f), sum(mins_f), all_f - sum(mins_f), rate_f * all_f, rate_f * 60))
     # Reading the deep sand: each kind of field paid twice, a harvest at best (dune_presage_engine.js)
     psg = JS('dune_presage_engine')
     mins_p = [int(m) for m in re.findall(r'\{ min: (\d+) \}', psg)]
