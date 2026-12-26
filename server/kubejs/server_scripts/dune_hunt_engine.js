@@ -1,9 +1,11 @@
 // Beasts of Salusa: track and trap. The rules only, no game call (tools/test_hunt.js runs this file alone).
 // A beast has habits drawn for each hunt. The signs of its ground tell them raw, and last season's signs tell of another
 // beast: only their age gives them away. The hunter reads, chooses, sets the trap, then plays the part the beast asks for.
-// Each beast wants another act: the tiger an ambush, the pack a drive, the scorpion a call, the bull a charge.
+// Each beast wants another act: the tiger an ambush, the pack a drive, the scorpion a call, the bull a charge; and on other
+// worlds (world) the hound a trail to lay, the lion a stalk, the sandtrout a gathering.
 // To add a beast: a row in HNT_BEASTS, its signs in the texts (hnt.s.<beast>.<habit>.<value>.<1|2>) and one hnt<Act>Tick.
-// Film and books know the Laza tiger and the bulls of Salusa. The wolf packs and the giant scorpion of Salusa are ours.
+// Film and books know the Laza tiger, the bulls of Salusa, the lion of House Corrino and the children who catch sandtrout.
+// The wolf packs and the giant scorpion of Salusa, and the hounds gone wild of Giedi Prime, are ours.
 
 const HNT = {
   rate: 5,          // solari for a planned minute, like a crossing
@@ -30,8 +32,20 @@ const HNT_BEASTS = {
     set: { post: ['minecraft:iron_bars', 4] } },
   bull: { type: 'caladan_bull', act: 'charge', count: 1, hp: 200, hit: 12, size: 1.1, min: [2, 2, 3],
     habits: { run: [12, 16, 20], hook: ['left', 'right'] }, num: 'run',
-    set: { rope: ['minecraft:lead', 2] }, stays: true }
+    set: { rope: ['minecraft:lead', 2] }, stays: true },
+  hound: { type: 'war_hound', world: 'dune:giedi_prime', act: 'trail', count: 1, hp: 90, hit: 9, size: 1.2, min: [2, 2, 2],
+    habits: { rag: ['bone', 'hide', 'coal'], nose: ['ground', 'wind'] },
+    set: { bone: ['minecraft:bone', 2], hide: ['minecraft:leather', 2], coal: ['minecraft:coal', 2] }, each: true },
+  lion: { type: 'imperial_lion', world: 'dune:kaitain', act: 'stalk', count: 1, hp: 140, hit: 14, size: 1.1, min: [2, 1, 3],
+    habits: { calm: [3, 4, 5, 6], eye: ['left', 'right'] }, num: 'calm',
+    set: { bowl: ['minecraft:cauldron', 1] } },
+  trout: { type: 'sandtrout', world: 'dune:arrakis', act: 'gather', count: 3, hp: 20, hit: 1, size: 1.2, speed: 0.25, apart: 10, min: [2, 1, 4],
+    habits: { reach: [4, 5, 6], drop: ['sweet', 'green', 'salt'] }, num: 'reach',
+    set: { sweet: ['minecraft:sugar', 2], green: ['minecraft:cactus', 1], salt: ['minecraft:dried_kelp', 2] }, each: true }
 }
+const HNT_SALUSA = 'dune:salusa_secundus'
+const hntWorld = id => HNT_BEASTS[id].world || HNT_SALUSA
+const HNT_WORLDS = { 'dune:salusa_secundus': 'op.planet.salusa', 'dune:giedi_prime': 'op.planet.giedi', 'dune:kaitain': 'op.planet.kaitain', 'dune:arrakis': 'hnt.w.arrakis' }
 const HNT_AGES = { fresh: 3, old: 3 }     // wordings of each age
 const HNT_NUMBER = { rope: 2.5, pen: 5, still: 0.3, post: 2.5, side: 4 }
 const HNT_NERVE = { shy: { push: 26, bite: 8 }, bold: { push: 14, bite: 5 } }
@@ -282,11 +296,146 @@ function hntChargeTick(run, act, f) {
   if (act.t > 9) { act.stage = 'graze'; act.t = 0; return { stopped: true } }
   return { go: act.mid || act.end, fast: true }
 }
+
+// The hound follows whoever came to the heart of its ground. A nose to the ground walks in their very steps, a nose in the
+// wind goes straight to them, but only where the wind carries them to it. Either way the cage must be on its road.
+const HNT_HOUND = { door: 14, start: 10, cage: 2.6, turn: 8, bite: 2.2, cold: 30, pace: 1.35 }
+function hntTrailNew() { return { stage: 'wait', t: 0, cold: 0, path: [] } }
+function hntTrailTick(run, act, f) {
+  let near = f.players.filter(p => hntFar([run.x, run.z], p.x, p.z) < 85), cage = run.trap.at
+  act.t += f.dt
+  if (act.stage == 'wait') {
+    let first = near.find(p => hntFar([run.x, run.z], p.x, p.z) < HNT_HOUND.door)
+    if (!first) return null
+    act.stage = 'scent'
+    act.t = 0
+    act.who = first.id
+    return { say: 'scent' }
+  }
+  let him = near.find(p => p.id == act.who)
+  if (!him) return { lost: true }
+  let last = act.path[act.path.length - 1]
+  if (!last || hntFar(last, him.x, him.z) > 1.5) act.path.push([Math.round(him.x * 10) / 10, Math.round(him.z * 10) / 10])
+  if (act.stage == 'scent') {
+    if (act.t < HNT_HOUND.start) return null
+    act.stage = 'track'
+    act.t = 0
+    return { come: act.path[0] }
+  }
+  if (!f.beast) return act.t > 5 ? { lost: true } : null
+  let c = f.beast, far = hntFar(cage, c[0], c[1]), bit = near.find(p => p.close < HNT_HOUND.bite)
+  if (far <= HNT_HOUND.cage * Math.max(0.8, f.slack)) return run.trap.rag ? { caught: true } : { miss: 'rag' }
+  if (!run.trap.rag && far <= HNT_HOUND.turn) return { miss: 'rag' }
+  if (bit) return { miss: 'caught_you', who: bit.id }
+  if (act.t > 100) return { miss: 'cold' }
+  if (run.nature.nose == 'wind') {
+    act.cold = hntAlong(run.wind, [him.x, him.z], c) > HNT.scent ? 0 : act.cold + f.dt
+    if (act.cold > HNT_HOUND.cold) return { miss: 'cold' }
+    return act.cold ? { stay: true } : { go: [him.x, him.z], pace: HNT_HOUND.pace }
+  }
+  // where the steps cross, it takes the newest: a loop is a shorter road for it
+  for (let i = act.path.length - 1; i >= 0; i--) if (hntFar(act.path[i], c[0], c[1]) < 2.5) { act.path.splice(0, i + 1); break }
+  return { go: act.path[0] || [him.x, him.z], pace: HNT_HOUND.pace }
+}
+
+// The lion drinks with its head down for as long as its habit wants, then looks up. Its good eye guards one side.
+const HNT_LION = { far: 12, look: 3, reach: 2.6, eye: 8, step: 0.6, loud: 2.6, sips: 14 }
+function hntStalkNew(seed) { return { stage: 'wait', t: 0, hold: 0, sips: 0, a: hntRandom(seed)() * Math.PI * 2 } }
+// it comes by the way that keeps farthest from everybody
+function hntStalkWay(bowl, near, a) {
+  let best = a, room = -1
+  for (let i = 0; i < 12; i++) {
+    let way = a + i * Math.PI / 6, free = 999
+    for (let d = 2; d <= 30; d += 4) near.forEach(p => { free = Math.min(free, hntFar([bowl[0] + Math.cos(way) * d, bowl[1] + Math.sin(way) * d], p.x, p.z)) })
+    if (free > room + 0.5) { room = free; best = way }
+  }
+  return best
+}
+// is p on the side of its bad eye? face: where its head points
+function hntBlind(b, face, p, eye) {
+  let n = Math.max(0.01, hntFar(b, face[0], face[1])), right = [-(face[1] - b[1]) / n, (face[0] - b[0]) / n], off = (p.x - b[0]) * right[0] + (p.z - b[1]) * right[1]
+  return (eye == 'right' ? off : -off) > -0.8
+}
+function hntStalkTick(run, act, f) {
+  let bowl = run.trap.at, near = f.players.filter(p => hntFar(bowl, p.x, p.z) < HNT.near), nature = run.nature
+  act.t += f.dt
+  if (act.stage == 'wait') {
+    let ready = near.length > 0 && near.every(p => p.low && hntFar(bowl, p.x, p.z) >= HNT_LION.far)
+    act.hold = ready ? act.hold + f.dt : 0
+    if (act.hold < HNT.settle) return null
+    act.stage = 'come'
+    act.t = 0
+    act.a = hntStalkWay(bowl, near, act.a)
+    return { come: [bowl[0] + Math.cos(act.a) * 30, bowl[1] + Math.sin(act.a) * 30] }
+  }
+  if (!near.length) return { lost: true }
+  if (!f.beast) return act.t > 5 ? { lost: true } : null
+  let b = f.beast, up = near.find(p => !p.low)
+  if (up) return { miss: 'seen', who: up.id }
+  if (act.stage == 'come') {
+    let there = [bowl[0] + Math.cos(act.a) * 1.6, bowl[1] + Math.sin(act.a) * 1.6]
+    if (hntFar(there, b[0], b[1]) < 1) { act.stage = 'drink'; act.t = 0; return { head: 'down', face: bowl } }
+    if (near.some(p => p.close < 6)) return { miss: 'moved', who: near.find(p => p.close < 6).id }
+    return act.t > 45 ? { lost: true } : { go: there }
+  }
+  let loud = near.find(p => p.moved > HNT_LION.loud * f.slack && p.close < 24), side = near.find(p => p.close < HNT_LION.eye && !hntBlind(b, bowl, p, nature.eye))
+  if (loud) return { miss: 'loud', who: loud.id }
+  if (side) return { miss: 'eye', who: side.id }
+  if (act.stage == 'look') {
+    // the first second belongs to the step that was under way
+    let moved = act.t > 1.2 ? near.find(p => p.moved > HNT_LION.step * f.slack) : null
+    if (moved) return { miss: 'moved', who: moved.id }
+    if (act.t < HNT_LION.look) return { face: bowl, up: true }
+    act.stage = 'drink'
+    act.t = 0
+    return { head: 'down', face: bowl }
+  }
+  if (near.some(p => p.close <= HNT_LION.reach)) return { caught: true }
+  if (act.t < nature.calm) return { face: bowl }
+  if (++act.sips >= HNT_LION.sips) return { miss: 'drunk' }
+  act.stage = 'look'
+  act.t = 0
+  return { head: 'up', face: bowl, up: true }
+}
+
+// The sandtrout: each crawls to the nearest low hand within its reach. Two that touch become one skin, and are gone.
+// f.list: { id, x, z } of each. One tick may bring one into the pot (take).
+const HNT_TROUT = { pot: 2.4, turn: 5, touch: 1.7, pace: 1.1, time: 300 }
+function hntGatherNew() { return { stage: 'wait', t: 0, kept: 0, all: 0 } }
+function hntGatherTick(run, act, f) {
+  let near = f.players.filter(p => hntFar([run.x, run.z], p.x, p.z) < HNT.near + 20), pot = run.trap.at
+  act.t += f.dt
+  if (act.stage == 'wait') {
+    if (!near.some(p => hntFar([run.x, run.z], p.x, p.z) < HNT.near)) return null
+    act.stage = 'gather'
+    act.t = 0
+    return { come: [run.x + 0.5, run.z + 0.5] }
+  }
+  if (!near.length) return { lost: true }
+  let list = f.list || []
+  if (!act.all) { act.all = list.length; return act.all || act.t < 5 ? null : { lost: true } }
+  if (list.length < act.all - act.kept) return { lost: true }
+  for (let i = 0; i < list.length; i++) for (let j = 0; j < i; j++) if (hntFar([list[i].x, list[i].z], list[j].x, list[j].z) < HNT_TROUT.touch) return { miss: 'joined' }
+  let home = list.find(c => hntFar(pot, c.x, c.z) <= HNT_TROUT.pot * Math.max(0.8, f.slack)), balk = list.find(c => hntFar(pot, c.x, c.z) <= HNT_TROUT.turn)
+  if (!run.trap.drop && balk) return { miss: 'drop' }
+  if (home) {
+    act.kept++
+    return act.kept >= act.all ? { caught: true } : { take: home.id, left: act.all - act.kept }
+  }
+  if (act.t > HNT_TROUT.time) return { miss: 'dried' }
+  return { each: list.map(c => {
+    let hand = near.filter(p => p.low && hntFar([c.x, c.z], p.x, p.z) <= run.nature.reach).sort((p, q) => hntFar([c.x, c.z], p.x, p.z) - hntFar([c.x, c.z], q.x, q.z))[0]
+    return { id: c.id, to: hand ? [hand.x, hand.z] : null }
+  }), pace: HNT_TROUT.pace }
+}
 const HNT_ACTS = {
   ambush: { make: hntAmbushNew, tick: hntAmbushTick },
   drive: { make: hntDriveNew, tick: hntDriveTick },
   call: { make: hntCallNew, tick: hntCallTick },
-  charge: { make: hntChargeNew, tick: hntChargeTick }
+  charge: { make: hntChargeNew, tick: hntChargeTick },
+  trail: { make: hntTrailNew, tick: hntTrailTick },
+  stalk: { make: hntStalkNew, tick: hntStalkTick },
+  gather: { make: hntGatherNew, tick: hntGatherTick }
 }
 
 // ---------- the numbers ----------
