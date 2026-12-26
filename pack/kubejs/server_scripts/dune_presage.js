@@ -213,7 +213,7 @@ function psgGo(s, p, kind) {
   psgMembers(s, run).forEach(q => {
     psgCard(s, q, run)
     // the field is not always under one's feet
-    if (!psgSquare(run, q)) q.tell(TR('psg.no.off', opsWhere(q, { dim: run.dim, x: run.x0 + 13, z: run.z0 + 13 })).color('yellow'))
+    if (!psgSquare(run, q)) q.tell(TR('psg.no.off', opsWhere(q, { dim: run.dim, x: run.x0 + 13, z: run.z0 + 13 }, 'crs.where')).color('yellow'))
   })
 }
 
@@ -223,7 +223,7 @@ function psgOn(s, p) {
   let st = psgLoad(s), run = psgRunOf(st, p)
   if (!run) { p.tell(TR('psg.none').color('red')); return null }
   let at = p.isAlive() && !p.isSpectator() ? psgSquare(run, p) : null
-  if (!at) { p.tell(TR('psg.no.off', opsWhere(p, { dim: run.dim, x: run.x0 + 13, z: run.z0 + 13 })).color('red')); return null }
+  if (!at) { p.tell(TR('psg.no.off', opsWhere(p, { dim: run.dim, x: run.x0 + 13, z: run.z0 + 13 }, 'crs.where')).color('red')); return null }
   return { st: st, run: run, at: at }
 }
 const psgRodAt = (run, at) => run.rods.findIndex(r => r[0] == at[0] && r[1] == at[1])
@@ -290,7 +290,7 @@ function psgBlow(s, run) {
 function psgSend(s, p, way) {
   let st = psgLoad(s), run = psgRunOf(st, p)
   if (!run || !run.here || way != 'keep' && !run.hour) return psgShow(s, p)
-  if (!p.isAlive() || p.isSpectator() || !psgNear(run, p, PSG_FAR)) return p.tell(TR('psg.no.off', opsWhere(p, { dim: run.dim, x: run.x0 + 13, z: run.z0 + 13 })).color('red'))
+  if (!p.isAlive() || p.isSpectator() || !psgNear(run, p, PSG_FAR)) return p.tell(TR('psg.no.off', opsWhere(p, { dim: run.dim, x: run.x0 + 13, z: run.z0 + 13 }, 'crs.where')).color('red'))
   let f = run.f, good = psgRight(f, way, { x: run.here[0], y: run.here[1], hour: run.hour })
   let team = run.m.length, paid = []
   // the caller, and for a harvest or a warning all of the field who are there
@@ -363,7 +363,7 @@ function psgRunSecond(s, st, run, now) {
     if (!psgNear(run, q, 48)) return
     let at = psgSquare(run, q)
     q.setStatusMessage((at ? TR('psg.hud', psgLabel(at[0], at[1]), String(run.rods.length), String(PSG.rods)) :
-      TR('psg.hud.field', opsWhere(q, { dim: run.dim, x: run.x0 + 13, z: run.z0 + 13 }))).color('yellow'))
+      TR('psg.hud.field', opsWhere(q, { dim: run.dim, x: run.x0 + 13, z: run.z0 + 13 }, 'crs.where'))).color('yellow'))
   })
   // the wake of the worm, along its row
   if (run.f.kind == 'worm') {

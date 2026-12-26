@@ -231,7 +231,7 @@ function frtBegin(s, p, kind, plan, more) {
   Object.assign(run, { num: st.num, kind: kind, owner: frtId(p), name: String(p.username), phase: 'lay', tool: 'wall', held: {}, way: [], fails: 0, tries: 0, sec: 0, away: 0, spent: {}, miss: {}, players: {} }, more)
   st.runs.push(run)
   frtSave(s, st)
-  p.tell(TR('frt.laid', opsWhere(p, frtMid(run))).color('yellow'))
+  p.tell(TR('frt.laid', opsWhere(p, frtMid(run), 'crs.where')).color('yellow'))
   return run
 }
 function frtGo(s, p, plan, forced) {
@@ -369,8 +369,8 @@ function frtShowHit(s, run, i, what) {
 function frtShowGround(s, run) {
   if (!frtHere(s, run).length) return
   let n = FRT_PLANS[run.plan].n, look = frtEyes(run.grid, n)[Math.floor(frtClock(s, run)) % (FRT.turn * 4)]
-  const dust = (i, color, up, size) => { let at = frtSpot(run, i); opsCmd(s, run.dim, `particle minecraft:dust{color:[${color}],scale:${size}} ${at.x} ${at.y + up} ${at.z} 0.5 0.05 0.5 0 6`) }
-  Object.keys(look).forEach(k => dust(Number(k), '1.0,0.75,0.2', run.grid.charAt(Number(k)) == 'W' ? 3.2 : 0.3, 1.2))
+  const dust = (i, color, up, size) => { let at = frtSpot(run, i); opsCmd(s, run.dim, `particle minecraft:dust{color:[${color}],scale:${size}} ${at.x} ${at.y + up} ${at.z} 0.5 0.05 0.5 0 12`) }
+  Object.keys(look).forEach(k => dust(Number(k), '1.0,0.3,0.0', run.grid.charAt(Number(k)) == 'W' ? 3.2 : 0.3, 2))
   dust(frtFind(run.grid, 'H')[0], '0.3,0.6,1.0', 1, 1.4)
   let mark = frtMem.marks[run.num]
   if (mark && Date.now() < mark.till) mark.cells.forEach(i => [1, 2.5, 4, 5.5].forEach(up => dust(i, '1.0,0.1,0.1', up, 2)))
@@ -442,7 +442,7 @@ function frtLay(s, st, run) {
   frtSave(s, st)
   let own = frtOwner(s, run)
   if (!own) return
-  own.tell(TR('frt.standing', opsWhere(own, frtMid(run))).color('green'))
+  own.tell(TR('frt.standing', opsWhere(own, frtMid(run), 'crs.where')).color('green'))
   if (run.kind == 'build') { own.tell(TR('frt.how.draw').color('gray')); own.tell(TR('frt.how.pieces').color('gray')) }
   frtCard(s, own, run)
 }
@@ -492,7 +492,7 @@ function frtCross(s, p) {
   // called again on the way: they give up, and draw on
   if (run && run.phase == 'cross') { frtCrossed(s, st, run, null); return }
   if (!run || run.kind != 'build' || (run.phase != 'draw' && run.phase != 'ready')) { p.tell(TR(run ? 'frt.no.now' : 'frt.no.run').color('red')); return }
-  if (!frtAt(p, run, FRT_NEAR)) { p.tell(TR('frt.no.far', opsWhere(p, frtMid(run))).color('red')); return }
+  if (!frtAt(p, run, FRT_NEAR)) { p.tell(TR('frt.no.far', opsWhere(p, frtMid(run), 'crs.where')).color('red')); return }
   if (!frtWayIn(run.grid, FRT_PLANS[run.plan].n)) { p.tell(TR('frt.no.way').color('red')); return }
   frtOpenGates(s, run)
   run.phase = 'cross'
@@ -506,6 +506,7 @@ function frtCross(s, p) {
 function frtPutOut(s, run, p) {
   let d = frtDoors(run)[0], at = frtSpot(run, d.i)
   p.teleportTo(at.x, run.y + 1, at.z + d.dz * 1.6)
+  opsCmd(s, run.dim, `tp ${p.username} ${at.x} ${run.y + 1} ${at.z + d.dz * 1.6} ${d.dz < 0 ? 0 : 180} 0`)   // facing the fort
 }
 // four times a second for who walks: a plate or an eye does not wait for the next second
 function frtSteps(s) {
@@ -668,7 +669,7 @@ const frtText = why => TR.apply(null, ['frt.' + why.key].concat(why.args))
 function frtCall(s, p) {
   let st = frtLoad(s), run = frtRunOf(st, p)
   if (!run || run.kind != 'build' || run.phase != 'ready') { p.tell(TR(!run ? 'frt.no.run' : run.phase == 'draw' ? 'frt.no.cross' : 'frt.no.now').color('red')); return }
-  if (!frtAt(p, run, FRT_NEAR)) { p.tell(TR('frt.no.far', opsWhere(p, frtMid(run))).color('red')); return }
+  if (!frtAt(p, run, FRT_NEAR)) { p.tell(TR('frt.no.far', opsWhere(p, frtMid(run), 'crs.where')).color('red')); return }
   let left = frtLeft(run), job = frtMem.study[run.num]
   if (job) { p.tell(TR('frt.studying').color('gray')); return }
   if (!left.length) return
@@ -836,7 +837,7 @@ function frtList(s, p) {
   others.forEach(f => dvTellraw(s, p, [dvButton('frt.button.fort', done['p.' + f.plan] ? 'gray' : 'red', '/dune_fort take ' + f.num, String(f.name), TO('frt.p.' + f.plan)), ' ', TO('frt.record', String(f.tries - f.taken), String(f.tries))]))
 }
 function frtCard(s, p, run) {
-  let plan = FRT_PLANS[run.plan], at = opsWhere(p, frtMid(run)), parts = []
+  let plan = FRT_PLANS[run.plan], at = opsWhere(p, frtMid(run), 'crs.where'), parts = []
   const add = (key, color, what) => { if (parts.length) parts.push(' '); parts.push(dvButton('frt.button.' + key, color, '/dune_fort ' + what)) }
   if (run.kind == 'attack') {
     p.tell(TR('frt.card.attack', frtPlan(run.plan), run.by || TR('frt.garrison')).color('gold'))

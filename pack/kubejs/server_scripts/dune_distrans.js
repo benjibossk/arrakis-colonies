@@ -91,7 +91,7 @@ function dstFly(s, run, bat, here) {
   }
   bat.messengerFly(run.at[0], run.at[1], run.at[2])
   let sits = dstSits(run, bat)
-  here.forEach(q => q.setStatusMessage(TR(sits ? 'dst.hud.sits' : 'dst.hud.flies', opsWhere(q, { dim: run.dim, x: run.at[0], z: run.at[2] })).color(sits ? 'green' : 'yellow')))
+  here.forEach(q => q.setStatusMessage(TR(sits ? 'dst.hud.sits' : 'dst.hud.flies', opsWhere(q, { dim: run.dim, x: run.at[0], z: run.at[2] }, 'crs.where')).color(sits ? 'green' : 'yellow')))
 }
 ItemEvents.entityInteracted(e => {
   const p = e.player, s = e.server
@@ -139,7 +139,7 @@ function dstOwn(s, p, phases) {
 function dstHear(s, p, ladder) {
   let run = dstOwn(s, p, ['read', 'reply'])
   if (!run) return
-  if (!p.isAlive() || dstGap(run, p) > DST_LISTEN) { p.tell(TR('dst.no.near', opsWhere(p, { dim: run.dim, x: run.at[0], z: run.at[2] })).color('red')); return }
+  if (!p.isAlive() || dstGap(run, p) > DST_LISTEN) { p.tell(TR('dst.no.near', opsWhere(p, { dim: run.dim, x: run.at[0], z: run.at[2] }, 'crs.where')).color('red')); return }
   if (!dstRing(s, run, ladder ? [0, 1, 2, 3, 4, 5] : run.msg.heard)) { dstNo(p, 'ring'); return }
   p.tell(TR(ladder ? 'dst.ladder' : 'dst.listen', ladder ? dstRow([0, 1, 2, 3, 4, 5]) : String(run.msg.heard.length)).color('gray'))
   if (!ladder && run.phase == 'read' && run.sheet.length < run.msg.heard.length) dstSheet(s, p, run)
@@ -220,7 +220,7 @@ function dstCard(s, p, run) {
   p.tell(TR('dst.title', dstName(run.id)).color('gold'))
   p.tell(TR('dst.about.' + DST_MESSAGES[run.id].hand).color('gray'))
   if (run.phase == 'reply') { dstReply(s, p, run); return }
-  p.tell(TR('dst.where', opsWhere(p, { dim: run.dim, x: run.at[0], z: run.at[2] })).color('gray'))
+  p.tell(TR('dst.where', opsWhere(p, { dim: run.dim, x: run.at[0], z: run.at[2] }, 'crs.where')).color('gray'))
   if (run.phase == 'catch') {
     p.tell(TR('dst.rule.catch', String(DST.stay), String(DST.shy)).color('white'))
     dstButtons(s, p, [dstButton('drop', 'red', 'drop')])

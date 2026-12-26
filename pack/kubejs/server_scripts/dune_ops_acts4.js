@@ -289,7 +289,7 @@ function m7Detail(p, run) {
   if (step.kind == 'share') p.tell(TR('m7.share.help').color('gray'))
   if (!st) return
   // the end of a relay is not where the card points: its bearing too
-  if (step.kind == 'relay') p.tell(TR('m7.relay.goal', opsWhere(p, run.places[step.place]), String(st.lamps.length)).color('gray'))
+  if (step.kind == 'relay') p.tell(TR('m7.relay.goal', opsWhere(p, run.places[step.place], 'crs.where'), String(st.lamps.length)).color('gray'))
   if (step.kind == 'share') st.men.forEach(m => p.tell(TR('m7.share.line', TR('m7.role.' + m.role), String(m.got), String(m.need)).color(m.got < m.need ? 'gray' : 'green')))
   if (step.kind == 'share') p.tell(TR('m7.share.left', String(st.stock)).color('yellow'))
   if (step.kind == 'sound' && st.last >= 0) p.tell(TR('m7.sound.heard', String(st.last), String(st.left)).color('gray'))

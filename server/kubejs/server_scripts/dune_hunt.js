@@ -530,18 +530,18 @@ function hntTell(p, run, sign) {
 // the prints lead from the last sign read to the next
 function hntNext(s, run) {
   let next = run.signs.find(x => !x.by), at = next ? { dim: run.dim, x: next.x, z: next.z } : null
-  if (at) hntAll(s, run).forEach(q => q.tell(TR('hnt.next', opsWhere(q, at)).color('gray')))
+  if (at) hntAll(s, run).forEach(q => q.tell(TR('hnt.next', opsWhere(q, at, 'crs.where')).color('gray')))
   else hntSay(s, run, TR('hnt.all_read').color('yellow'))
 }
 function hntCard(s, p, run) {
   p.tell(TR('hnt.card', hntName(run.id), String(run.misses), String(HNT.tries)).color('gold'))
-  if (!run.ready) { p.tell(TR('hnt.go_there', opsWhere(p, { dim: run.dim, x: run.x, z: run.z })).color('white')); hntDropButton(s, p); return }
+  if (!run.ready) { p.tell(TR('hnt.go_there', opsWhere(p, { dim: run.dim, x: run.x, z: run.z }, 'crs.where')).color('white')); hntDropButton(s, p); return }
   p.tell(TR('hnt.how.' + run.id).color('white'))
   p.tell(TR('hnt.wind', hntWindText(run)).color('white'))
   let read = run.signs.filter(x => x.by), next = run.signs.find(x => !x.by)
   read.forEach(sign => hntTell(p, run, sign))
-  if (next) p.tell(TR('hnt.next', opsWhere(p, { dim: run.dim, x: next.x, z: next.z })).color('gray'))
-  p.tell(TR('hnt.heart', opsWhere(p, { dim: run.dim, x: run.x, z: run.z })).color('gray'))
+  if (next) p.tell(TR('hnt.next', opsWhere(p, { dim: run.dim, x: next.x, z: next.z }, 'crs.where')).color('gray'))
+  p.tell(TR('hnt.heart', opsWhere(p, { dim: run.dim, x: run.x, z: run.z }, 'crs.where')).color('gray'))
   let parts = [TO('hnt.set'), ' '], set = HNT_BEASTS[run.id].set
   Object.keys(set).forEach(what => { parts.push(dvButton('hnt.set.' + what, 'green', '/dune_hunt set ' + what), ' (', hntItem(set[what][0]), ' x' + (run.parts[what] ? 0 : set[what][1]) + ') ') })
   dvTellraw(s, p, parts)
@@ -592,7 +592,7 @@ function hntGo(s, p, id, forced) {
   hntSave(s, st)
   hntAll(s, run).forEach(q => {
     q.tell(TR('hnt.left', hntName(id)).color('gold'))
-    q.tell(TR('hnt.go_there', opsWhere(q, { dim: dim, x: at[0], z: at[1] })).color('white'))
+    q.tell(TR('hnt.go_there', opsWhere(q, { dim: dim, x: at[0], z: at[1] }, 'crs.where')).color('white'))
     q.tell(TR('hnt.ages').color('gray'))
   })
 }
