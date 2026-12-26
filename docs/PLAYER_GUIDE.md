@@ -130,6 +130,7 @@ With no ground fit for a harvest, that operation turns into a defence after 15 m
 - `/dune_town`: your colony in the war, if you manage it and a front is open. Give one order per operation while you are in town: feed the town or feed the front. It sends support squads, a kitchen, surgeons or shelters, by building level. Wounded soldiers walk back to town, where hospital beds heal them.
 - `/dune_contracts`: a cargo to load at a spaceport and deliver under a rule (fragile, contraband, urgent and others). One at a time, 148 solari a day at most.
 - `/dune_hunt`: on Salusa Secundus, four beasts that no open fight will bring down. Follow the prints and read what each sign tells, but look at its age: a beast changes its habits, and only fresh signs hold. Then choose the bait, the place and the side of the wind, and set the trap. Three spoiled traps end the hunt, and each one costs a fifth of the pay. Alone or with your team. Each beast pays once.
+- `/dune_fort`: on Arrakis, draw a small fort around a water store with a limited number of points. Cross it yourself first, then call the squads: each one tries another method and the game says why it passed. A fort that holds them all is paid once and joins the list, where other players can attack it.
 - `/dune_tender`: the CHOAM call for tenders. Run one of your factory lines under two constraints.
 - `/dune_plans`, `/dune_champion`, `/dune_trade`, `/dune_factory`: rare plans, House champions, trade crates and factory orders.
 

@@ -235,8 +235,9 @@ Risk: moving a finished building costs waiting for the builder. Judge roads, wal
 **4. Forts drawn by players.** A builder draws a small fort with a limit of pieces and must first cross it alone, so a way always exists. Others attack it, then the roles change. Alone, squads of soldiers try six methods against it. Builder 4 forts at 1.5 h and repairs, fighter 12 attacks at 30 min.
 New act: defence design, and content that players make for each other. Nearest: addition 8, garrisons that learn, where the game draws the fort.
 Lore pages: "Shield Wall", "Siege of Arrakeen", "Salusa Secundus".
-Files: new `dune_fort_engine.js`, `dune_fort.js`; `dune_raid.js`, `dune_raid_engine.js`.
+Files: new `dune_fort_engine.js`, `dune_fort.js`; `dune_ops.js` for the helpers. The raid files were not needed.
 Risk: path finding of soldiers in free shapes; much weaker for one player alone. Copy the fort to a closed place, never fight in the real base.
+**Built, and far shorter than hoped.** Four forts of 81 or 121 cells, not of 1.5 h each. A guess, not a measure: 12, 15, 19 and 23 min to draw, cross, meet the squads and repair, so **69 min planned** and not 6 h. A fort of the garrison and a fort of another player for each plan, 4 min each, add 32 min and not 6 h. In all 1.7 h with other players, 1.4 h alone. With the habit of section 5 (a quarter to a half of a plan is really played), the builder gains **0.4 to 0.8 h**, the fighter 0.1 to 0.3 h by attacks alone and as much as the builder if they draw too, the explorer and the colony about 0.1 h with one fort. Drawing again what another player has beaten is what the track is for; it pays nothing and is not counted. **Written, not played in the game yet.** The table above keeps the first hope, for comparison. See "Forts drawn by players (built)" in `MORE_CONTENT.md`.
 
 **5. Messages of the bats.** At night a bat carries a message in hums. The player catches it, writes down the sounds, finds the key from what is known of the sender, then may send a false answer. 16 messages at 15 min.
 New act: listening and breaking a code. Nearest: the inquiry of the council, four witnesses and one liar.

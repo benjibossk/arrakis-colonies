@@ -1234,3 +1234,49 @@ all nine, the fighter six, the colony three, the builder two.
 | Crossings | 0.2 / 0.4 | 0.9 / 1.7 | 0.6 / 1.2 | 0.3 / 0.6 |
 
 `/dune_mission times` gives the real time of each leg. The time to choose and gather the pack is not measured by it.
+
+## Forts drawn by players (built)
+
+`/dune_fort`, or the button at the CHOAM counter. Rules in `dune_fort_engine.js`, game side in `dune_fort.js`, tests in
+`tools/test_fort_engine.js` and `tools/test_fort.js`. This is track 4 of the recount of the hours. **Not played in the game yet.**
+
+**What is ours.** The plans, the pieces, the turning eyes and the squads are our invention. The soldiers are those the pack
+already has. The game does not say so, this page does.
+
+A fort is a square of cells, two blocks by two, laid above flat ground far from towns and claims. The builder picks a piece,
+clicks a cell, then crosses the fort on foot: 90 s, three lives. Then the squads come one at a time, 75 s each.
+
+| Plan | Cells | Points | Squads | Planned min |
+| --- | --- | --- | --- | --- |
+| well | 9 x 9 | 28 | rush, scouts, rifles | 12 |
+| store | 9 x 9 | 36 | rush, scouts, ladders, sappers | 15 |
+| doors | 11 x 11 | 48 | rush, shadow, ladders, sappers, rifles | 19 |
+| heart | 11 x 11 | 58 | all six | 23 |
+
+| Squad | What it does | What stops it |
+| --- | --- | --- |
+| rush | the shortest way, blind to traps | plates one after the other, a longer way |
+| scouts | go round plates, wait for the eyes to turn | a trap with no way round |
+| shadow | walks the way the builder walked | a hard way of one's own |
+| ladders | climb walls | ramparts, an eye on the wall, a plate behind it |
+| sappers | bring down two walls | ramparts, a third wall |
+| rifles | need a straight line to the water | a wall on each line |
+
+Choices made:
+
+- Squads obey the rules of the player and are played on the cells by the engine, a second at a time. The soldiers only show it. So no path finding of the game in free shapes, and the same fort gives the same result.
+- A squad tries the fort from each moment of the eyes before it comes, and takes one that works. Luck does not make a fort hold.
+- A lost fort gives the reason with the cell, red marks on it, and one idea for that squad. `mend` puts back the walls of the sappers; the crossing still counts.
+- After a change the builder crosses again. The squads already held look at the new drawing without a fight, and come back only if it now lets them in.
+- Attack: anyone near, or the forts kept in the list (the garrison's answer to a plan already held, and the proved forts of others). The builder keeps the gates; without a builder they shut on a beat. `change` gives the ground to the attacker.
+- Pay, once per person and per kind: 5 solari a planned minute for a plan, a tenth less for each squad that came in, down to the half; as much for the attack of a garrison and of a player's fort of each plan. 505 solari at most. A fort not yet proved pays its attackers nothing.
+- All blocks go in the air, above the ground, never into it. Only a block that is still ours is taken away. No hand can break or place there. The drawing, the squads held and the failures are kept when the builder leaves.
+- Four grounds at most on the server, 120 blocks put or removed a second, four soldiers at most for a fort, nothing at all while no fort is open. After ten minutes away the ground is given back.
+
+Known limits: a piston or another mod can still move a block of a fort. `answer` and `skip`, for operators, lead to the pay; `reset` undoes the marks. Two friends can open their proved forts to each other, once for each plan.
+
+| Hours added, low / probable | Builder | Explorer | Fighter | Colony |
+| --- | --- | --- | --- | --- |
+| Forts drawn by players | 0.4 / 0.8 | 0.1 / 0.1 | 0.1 / 0.3 | 0.1 / 0.1 |
+
+`/dune_mission times` gives the real time of each step.
