@@ -666,7 +666,7 @@ function landsErg(s, op, near) {
     })
     if (op.state != 'fight' || landsGet(s).ops[op.house] !== op) return
     // a column of smoke and the usual light over each signal still burning
-    const lit = Object.keys(op.signs || {}).map(Number).sort((a, b) => op.signs[a].due - op.signs[b].due), level = frontLevel(s)
+    let lit = Object.keys(op.signs || {}).map(Number).sort((a, b) => op.signs[a].due - op.signs[b].due), level = frontLevel(s)
     lit.forEach(i => {
       let at = posts[i], x = Math.floor(at.x), z = Math.floor(at.z)
       if (!fieldLoaded(s, x, z)) return
