@@ -17,7 +17,7 @@ import java.util.Set;
 /** Drapeaux des Maisons : la banniere du jeu (meme pied, meme forme, meme ondulation) avec la toile de la Maison.
  *  Repere : y vers le haut, bas du pied a l'origine, toile face a +z. */
 final class Drapeau {
-    static final Set<String> MAISONS = Set.of("harkonnen", "atreides", "fremen", "corrino", "contrebande", "bene_gesserit");
+    static final Set<String> MAISONS = Set.of("harkonnen", "atreides", "fremen", "corrino", "contrebande", "bene_gesserit", "synoche");
     private static final ResourceLocation PIED = ResourceLocation.withDefaultNamespace("textures/entity/banner_base.png");
     /** Hauteur d'une banniere du jeu, en blocs. */
     private static final float HAUT = 1.84f;
