@@ -286,7 +286,18 @@ def moor_goat():
     quad(c, 9, 2.5, -4.6, 5, 2.2, 2.4, 'patte', 'sabot')
     c.bone('tail', (0, 16.5, 7), None, (28, 0, 0)); c.b('tail', -1, 15.5, 6.8, 2, 1.6, 3, 'dos')
 
-for f in (muaddib, cielago, sandtrout, desert_hawk, kit_fox, scorpion, caladan_bull, panther_fish, sea_bird, war_hound, foundry_rat, smog_crow, peacock, park_deer, imperial_lion, laza_tiger, moor_goat): f()
+def scour_hound():
+    """Late eras, our own animal: lean slate hunter, bone plates along the back, blunt wedge head without ears, a split tail"""
+    c = C('scour_hound', 'walk', 1.1, dict(robe=('5a6068', '3b4047'), ventre=('8c8678', '6b665b'), plaque=('d2c7ab', '9f9478'), tete=('4d535b', '363b42'), oeil=('ffb347', 'c4761d'), croc=('ece4cf',), patte=('4a5058', '2c3036'), griffe=('cbbf9f',)))
+    c.b('body', -3.6, 11, -9, 7.2, 8.5, 8, 'robe').b('body', -2.6, 12.5, -1, 5.2, 6, 10, 'robe').b('body', -2.9, 10.2, -8, 5.8, 1.6, 6.5, 'ventre')
+    for i, (z, w, h) in enumerate(((-9.4, 6, 2.6), (-5.6, 5.4, 2.2), (-1.4, 4.6, 1.8), (2.4, 4, 1.6), (6, 3.2, 1.4))): c.b('body', -w/2, 18.8-(.0 if i < 2 else 1), z, w, h, 3.2, 'plaque')
+    c.bone('head', (0, 17, -9)); c.b('head', -2.4, 14.4, -13, 4.8, 5.4, 5, 'robe').b('head', -3.4, 14.6, -18.4, 6.8, 5.4, 6, 'tete').b('head', -2.4, 14.6, -22.4, 4.8, 3.4, 4.4, 'tete').b('head', -2.8, 19.6, -18.8, 5.6, 1.4, 6.4, 'plaque').b('head', -1.5, 17.8, -21.6, 3, 1.1, 3.4, 'plaque')
+    c.lr('head', -3.8, 17.2, -18.2, .8, 1.2, 2.2, 'oeil', 'uni').lr('head', -2.1, 13.2, -22, .8, 1.8, .8, 'croc', 'uni')
+    c.bone('jaw', (0, 14.8, -16), 'head', (9, 0, 0)); c.b('jaw', -2, 12.8, -21.4, 4, 1.4, 6, 'ventre')
+    quad(c, 13, 2.4, -6.5, 6.5, 2.6, 2.8, 'patte', 'griffe')
+    c.bone('tail', (0, 17.4, 9), None, (-24, 0, 0)); c.b('tail', -1.2, 16.4, 8.6, 2.4, 2, 7, 'robe'); c.bone('tail2', (0, 17.4, 15.4), 'tail', (20, 0, 0)); c.lr('tail2', -2.2, 16.8, 15.2, 1.2, 1.2, 8, 'plaque')
+
+for f in (muaddib, cielago, sandtrout, desert_hawk, kit_fox, scorpion, caladan_bull, panther_fish, sea_bird, war_hound, foundry_rat, smog_crow, peacock, park_deer, imperial_lion, laza_tiger, moor_goat, scour_hound): f()
 
 if __name__ == '__main__':
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -294,7 +305,7 @@ if __name__ == '__main__':
     print(len(C.tous), 'creatures')
     if len(sys.argv) > 2:
         W, H = 330, 250; s = Image.new('RGB', (W*6, (H+18)*6), (24, 22, 20)); d = ImageDraw.Draw(s)
-        FOND = dict(caladan_bull=0, panther_fish=0, sea_bird=0, war_hound=1, foundry_rat=1, smog_crow=1, peacock=2, park_deer=2, imperial_lion=2, laza_tiger=1, moor_goat=0)
+        FOND = dict(caladan_bull=0, panther_fish=0, sea_bird=0, war_hound=1, foundry_rat=1, smog_crow=1, peacock=2, park_deer=2, imperial_lion=2, laza_tiger=1, moor_goat=0, scour_hound=0)
         for i, c in enumerate(C.tous):
             fond = [(120, 145, 120), (125, 122, 126), (150, 165, 125)][FOND[c.nom]] if c.nom in FOND else (196, 160, 108)
             for j, yaw in enumerate((38, 205)):

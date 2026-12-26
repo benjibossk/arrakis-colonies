@@ -4706,5 +4706,11 @@
   "dune.era.line.e5_priest.steps": "Ahora lo saben, tienen miedo y tienen armas. Quedaos delante de mí.",
   "dune.era.line.e5_priest.robes": "Estas mangas me quedan largas. Siempre me han quedado así. ¿No es cierto?",
   "dune.era.line.e5_priest.sermon": "Esta mañana he rezado, y no fingía. ¿A quién debo decírselo?",
-  "dune.era.line.e5_priest.masters": "Los hacemos para que se conviertan en cualquiera. Nunca pensamos que uno se quedaría así."
+  "dune.era.line.e5_priest.masters": "Los hacemos para que se conviertan en cualquiera. Nunca pensamos que uno se quedaría así.",
+  "dune.errant.lampwarden": "Guardián de las lámparas",
+  "dune.errant.mummer": "Enmascarado",
+  "dune.errant.consul": "Cónsul de las Cenizas",
+  "dune.errant.levy": "Recluta de las Cenizas",
+  "dune.errant.cantor": "Chantre de los pozos",
+  "dune.errant.pennon": "Veterano del Pendón Gris"
 }

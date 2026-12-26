@@ -336,6 +336,15 @@
    "archer": "sy_archer",
    "officer": "sy_officer",
    "knight": "sy_knight"
+  },
+  "errants": {
+   "defaut": "er_levy",
+   "lampwarden": "er_lampwarden",
+   "mummer": "er_mummer",
+   "consul": "er_consul",
+   "levy": "er_levy",
+   "cantor": "er_cantor",
+   "pennon": "er_pennon"
   }
  }
 }

@@ -4706,5 +4706,11 @@
   "dune.era.line.e5_priest.steps": "Now they know, and they are afraid, and they have weapons. Stay in front of me.",
   "dune.era.line.e5_priest.robes": "These sleeves are too long for me. They have always been. Have they not?",
   "dune.era.line.e5_priest.sermon": "I prayed this morning, and I was not pretending. Whom should I tell?",
-  "dune.era.line.e5_priest.masters": "We make them so that they become anyone. We never thought that one would stay."
+  "dune.era.line.e5_priest.masters": "We make them so that they become anyone. We never thought that one would stay.",
+  "dune.errant.lampwarden": "Lampwarden",
+  "dune.errant.mummer": "Mummer",
+  "dune.errant.consul": "Cinder Consul",
+  "dune.errant.levy": "Cinder Levy",
+  "dune.errant.cantor": "Well Cantor",
+  "dune.errant.pennon": "Grey Pennon Veteran"
 }

@@ -22,7 +22,8 @@ public enum Species {
     PARK_DEER("park_deer", Nature.SHY, MobCategory.CREATURE, .9F, 1.5F, 16, .28, 0, null, SoundEvents.GOAT_HURT, 0xa06a3c, 0xf0e0c4),
     IMPERIAL_LION("imperial_lion", Nature.NEUTRAL, MobCategory.CREATURE, 1.2F, 1.3F, 36, .30, 7, SoundEvents.POLAR_BEAR_AMBIENT, SoundEvents.POLAR_BEAR_HURT, 0xc99a4f, 0x6a3c1c),
     LAZA_TIGER("laza_tiger", Nature.HOSTILE, MobCategory.MONSTER, 1.2F, 1.3F, 34, .34, 8, SoundEvents.POLAR_BEAR_WARNING, SoundEvents.POLAR_BEAR_HURT, 0xa8692f, 0x1d1512),
-    MOOR_GOAT("moor_goat", Nature.SHY, MobCategory.CREATURE, .9F, 1.2F, 14, .28, 0, SoundEvents.GOAT_AMBIENT, SoundEvents.GOAT_HURT, 0x8f8b84, 0x3a3632);
+    MOOR_GOAT("moor_goat", Nature.SHY, MobCategory.CREATURE, .9F, 1.2F, 14, .28, 0, SoundEvents.GOAT_AMBIENT, SoundEvents.GOAT_HURT, 0x8f8b84, 0x3a3632),
+    SCOUR_HOUND("scour_hound", Nature.HOSTILE, MobCategory.MONSTER, 1.1F, 1.3F, 34, .34, 8, SoundEvents.WOLF_GROWL, SoundEvents.WOLF_HURT, 0x4a5058, 0xd2c7ab);
 
     public enum Nature { SHY, NEUTRAL, HOSTILE, PLACID, FLYING, FISH }
 
