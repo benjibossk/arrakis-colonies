@@ -8,7 +8,7 @@ import habitants_dune as H, tetes_dune as T
 from relief_pillards import R, MAT
 
 MAT.update(er_marine='27385c', er_marine2='1a2540', er_ciel='5f7596', er_argent='a9adb3', er_encre='17171c', er_jais='24242b', er_or='b48a3e',
-  er_argile='a2917b', er_argile2='7b6b5a', er_argile3='54483d', er_pale='dccdbb', er_blanc='c3c0b6',
+  er_argile='a2917b', er_argile2='7b6b5a', er_argile3='54483d', er_pale='dccdbb', er_ras='b7ab9c',
   er_taupe='4f4146', er_taupe2='352b30', er_os='c6b897', er_cendre='989a98', er_cendre2='7b7e7e', er_cuivre='a8683a',
   er_petrole='242c33', er_petrole2='161b20', er_safran='c2702a', er_safran2='8c4a1c', er_iris='ee8a22',
   er_acier='737a80', er_acier2='4b5258', er_toile='5d5a52',
@@ -83,9 +83,10 @@ def facedancer(r):
     # empty hood and its drape on one shoulder
     r.b('body', -5, -1.6, 1.2, 10, 3.4, 3, p['b'], (-8, 0, 0)); r.b('body', -3.6, -2.2, 2, 7.2, 1.6, 2.6, p['c'], (-8, 0, 0)); r.lr('body', -5, -1.1, -2.9, 1.9, 2, 5, p['b'])
     r.b('body', -5, 1, 2.6, 7, 10, 1, p['b'], (0, 0, 6), anim='cape', force=.5, piv=(0, 1, 2.8)); r.b('right_arm', -4, -2.7, -3, 5.4, 5.4, 6, p['b'], (0, 0, -4))
-    # small pug nose, small ears, short white hair
+    # small pug nose, small ears, white hair cropped to the skull: a skin of .2, set back at the temples (painted hairline in visage_danseur)
     r.b('head', -.6, -3.8, -4.6, 1.2, 1, .8, p['p']); r.lr('head', -4.5, -4.6, -.7, .7, 1.6, 1.4, p['p'])
-    r.b('head', -4.3, -8.6, -4.2, 8.6, 1.4, 8.6, 'er_blanc'); r.b('head', -4.4, -7.4, .4, 8.8, 3, 4, 'er_blanc')
+    r.b('head', -2.1, -8.2, -4.1, 4.2, .4, 1.3, 'er_ras'); r.b('head', -4.1, -8.2, -2.9, 8.2, .4, 7.1, 'er_ras')
+    r.lr('head', -4.2, -7.9, -1.9, .4, 1.6, 6.1, 'er_ras'); r.lr('head', -4.2, -6.4, .9, .4, 1.9, 3.3, 'er_ras'); r.b('head', -4.1, -7.9, 3.8, 8.2, 4, .4, 'er_ras')
     etui(r, 4.9, p['c'], p['t'], long=4)
 def tleilaxu(r):
     p = H.P['et']
@@ -168,7 +169,7 @@ def peint(im, lignes, couleurs):
         for x, c in enumerate(l):
             if c != '.': im.putpixel((8+x, 8+y), H.rgb(couleurs[c])+(255,))
 def visage_danseur(im):   # round, no chin, two black buttons, tiny mouth: the same for all
-    peint(im, ('ssssssss', 'ssssssss', 'ssssssss', 'ssssssss', 'snssssns', 'sossssos', 'ossbbsso', 'oossssoo'), dict(s='dccdbb', o='c2b09c', n='121114', b='8f6a60'))
+    peint(im, ('sshhhhss', 'ssssssss', 'ssssssss', 'ssssssss', 'snssssns', 'sossssos', 'ossbbsso', 'oossssoo'), dict(s='dccdbb', o='c2b09c', n='121114', b='8f6a60', h='b7ab9c'))
 def visage_maitre(im):    # grey, eyes small and close together, small teeth
     peint(im, ('ssssssss', 'ssssssss', 'ssssssss', 'ssoccoss', 'csnccnsc', 'ccsssscc', 'ssbddbss', 'csccccsc'), dict(s='989a98', o='6d7071', c='848787', n='1a1718', b='4d4748', d='cfcaba'))
 
@@ -180,8 +181,27 @@ METIERS = dict(
   matre=(matre, 'em', 1, ('at', 'f', 'nue'), None), matretrooper=(matretrooper, 'eh', 0, ('at', 'm', 'chapeau'), None),
   rakispriest=(rakispriest, 'er', 0, ('fr', 'm', 'voile'), None), tegveteran=(tegveteran, 'ev', 0, ('at', 'm', 'gris'), None))
 
+def visage(h, v, femme, casque=False):
+    """a face of the Houses (tetes_dune.py) with other features, under our own name: the faces of the Houses stay as they are.
+    Men: clean-shaven. Women: thin brows, small mouth, light jaw, no scar; under a helmet, locks of hair at its edge."""
+    garde = T.VISAGES[v]; ton, sour, oeil, nez, oreille, mach, bouche, marque = garde
+    if femme: neuf = (ton, 0, 0 if oeil in (1, 2, 4) else oeil, (0, 1, 0, 1)[v % 4], 0, (0, 4, 0)[v % 3], 0, 'taches' if marque == 'taches' else None)
+    else: neuf = garde[:7]+(None if marque == 'mal_rase' else marque,)
+    T.VISAGES[v] = neuf
+    try: r = T.visage(h, v, femme)
+    finally: T.VISAGES[v] = garde
+    r.nom = f'er_v{h}{v:02d}{"f" if femme else "m"}{"c" if casque else ""}'
+    if femme:
+        c = T.m_(MAT[T.TEINTES[(v+v//10) % len(T.TEINTES)]])
+        r.lr('head', -3, -5.15-.2*(v % 2), -4.32, 1.9, .28, .3, c, (0, 0, (-5, 0, 5)[v % 3]))
+        if casque:
+            r.b('head', -4.2, -6.1, -4.5, 8.4, .7, .5, c); r.lr('head', -4.35, -5.7, -4.45, .8, (3.6, 2.6, 4.2)[v % 3], 2.4, c)
+            if v % 2: r.b('head', -3.6, -5.6, -4.5, 2.6, .5, .45, c)
+    return r
+
+from tetes_traits import RARE
 def jeux_tetes(reliefs):
-    """adds the heads of the wanderers to relief/_tetes.json, from layers of the Houses: no new face. Only grey hair is written here.
+    """adds the heads of the wanderers to relief/_tetes.json: hair of the Houses, faces of visage() above, grey hair written here.
     The skins are all named male1: the set of a woman is stored under both sexes."""
     man = json.load(open(reliefs[0]+'/relief/_tetes.json')); t = man['tetes']; nv = man['nv']
     gris = []
@@ -191,9 +211,11 @@ def jeux_tetes(reliefs):
         if not h: continue
         mai, sexe, mode = h
         def tete(v):
-            if mode == 'voile': return t[mai+'_ca'][sexe][v][:1]                       # face alone
-            if mode == 'gris': return t[mai+'_ra'][sexe][v][:1]+[gris[(v*3+v//4) % 4]]
-            return t[mai+('_ha' if mode == 'chapeau' else '_ra')][sexe][v]              # under a hat, bare head
+            r = visage(mai, v, sexe == 'f', sexe == 'f' and mode == 'voile'); r.ecrit(reliefs); face = [r.nom]
+            if mode == 'voile': return face                                            # face alone
+            if mode == 'gris': return face+[gris[(v*3+v//4) % 4]]
+            w = v-4 if sexe == 'f' and v in RARE else v                                  # the hair of these two also carries a scar
+            return face+t[mai+('_ha' if mode == 'chapeau' else '_ra')][sexe][w][1:]     # under a hat, bare head
         l = [tete(v) for v in range(nv)]; t['er_'+n] = dict(m=l, f=l); man['jeux']['er_'+n] = 'er_'+n
     for d in reliefs: json.dump(man, open(d+'/relief/_tetes.json', 'w'), separators=(',', ':'))
     return man
