@@ -828,7 +828,8 @@ function opsTimes(s, p) {
   const dug = typeof digTimes == 'function' && digTimes(s, p)   // dune_dig.js
   let told = typeof councilTimes == 'function' ? councilTimes(s, p) : 0
   const judged = typeof cmsTimes == 'function' && cmsTimes(s, p) // dune_commission.js
-  if (!opsLive(data) && !past.length && !tenders && !raided && !dug && !told && !judged) p.tell(TR('op.time.none').color('gray'))
+  const laid = typeof qtrTimes == 'function' && qtrTimes(s, p) // dune_quarters.js
+  if (!opsLive(data) && !past.length && !tenders && !raided && !dug && !told && !judged && !laid) p.tell(TR('op.time.none').color('gray'))
 }
 function opsOperator(s, p, what) {
   let data = opsLoad(s)

@@ -322,6 +322,14 @@ def main():
     rule(rate_c * 60 <= 400, 'commissions: an hour of building pays more than an hour of trade')
     print('\nCOMMISSIONS  %d cards once each, %.1f h planned (a guess), %d solari an hour, %d in all for the whole team' % (len(mins_c), sum(mins_c) / 60, rate_c * 60, rate_c * sum(mins_c)))
 
+    # Quarters: each plan of the town once for a colony, a team and a player (dune_quarters_engine.js)
+    qtr = JS('dune_quarters_engine')
+    rate_q = num(qtr, r'rate: (\d+)')
+    mins_q = [sum(int(x) for x in m.split(',')) for m in re.findall(r' min: \[([\d, ]+)\]', qtr)]
+    rule(len(mins_q) >= 5, 'quarters: fewer than 5 plans read')
+    rule(rate_q * 60 <= 400, 'quarters: an hour of planning pays more than an hour of trade')
+    print('\nQUARTERS  %d plans once each, %.1f h counted, %d solari an hour, %d in all for the whole team' % (len(mins_q), sum(mins_q) / 60, rate_q * 60, rate_q * sum(mins_q)))
+
     print('\n' + ('\n'.join('BROKEN  ' + x for x in bad) if bad else 'every rule holds'))
     return 1 if bad and '--check' in sys.argv else 0
 

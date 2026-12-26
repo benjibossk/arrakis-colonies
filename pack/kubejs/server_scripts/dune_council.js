@@ -171,6 +171,7 @@ function councilBoard(s, p) {
   const data = councilData(s), col = councilState(data, councilKey(c))
   p.tell(TR('council.head', String(c.getName())).color('gold'))
   p.tell(councilGauges(col))
+  if (typeof qtrDoor == 'function') qtrDoor(s, p) // dune_quarters.js
   councilCrisis(col).forEach(k => p.tell(TR('council.crisis', TR('council.gauge.' + k)).color('red')))
   col.laws.forEach(law => dvTellraw(s, p, [TO('council.law.line', TO(councilWordKey('law', law))),
     dvButton('council.button.repeal', 'dark_red', '/dune_council repeal ' + law)]))
