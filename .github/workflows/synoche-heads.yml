@@ -61,18 +61,18 @@ jobs:
               print(jeu, 'distinct', len(sigs))
               pass
           reliefs = ['../mods-src/dune-pillards/src/main/resources/assets/dune_pillards']
-          T.ecrire_tetes(H.P, H.MAISONS, H.CL, reliefs)
+          T.ecrire_tetes(H.P, H.MAISONS.values(), H.CL, reliefs)
           E.jeux_tetes(reliefs)
           man = json.loads((Path(reliefs[0]) / 'relief' / '_tetes.json').read_text())
           for outfit in ('sy_guard', 'sy_archer', 'sy_officer', 'sy_knight'):
-              heads = man[outfit]
+              heads = [l[0] for l in man['tetes'][man['jeux'][outfit]]['m']]
               print(outfit, len(heads), heads[:3])
               assert len(heads) == 20 and len(set(heads)) == 20
               for h in heads:
                   assert (Path(reliefs[0]) / 'relief' / (h + '.json')).exists(), h
-                  assert (Path(reliefs[0]) / 'textures' / 'entity' / 'relief' / (h + '.png')).exists(), h
-          for outfit in ('sy_guard', 'sy_officer'): bodies = {(Path(reliefs[0]) / 'relief' / (h + '.json')).read_text() for h in man[outfit]}; print(outfit, 'distinct relief bodies', len(bodies)); assert len(bodies) == 20; er = [k for k in man if k.startswith('er_')]
-          er = [k for k in man if k.startswith('er_')]; print('wanderer entries kept', len(er))
+                  assert (Path(reliefs[0]) / 'textures' / 'relief' / (h + '.png')).exists(), h
+          for outfit in ('sy_guard', 'sy_officer'): bodies = {(Path(reliefs[0]) / 'relief' / (h + '.json')).read_text() for l in man['tetes'][man['jeux'][outfit]]['m'] for h in l}; print(outfit, 'distinct relief bodies', len(bodies)); assert len(bodies) == 20; er = [k for k in man['jeux'] if k.startswith('er_')]
+          er = [k for k in man['jeux'] if k.startswith('er_')]; print('wanderer entries kept', len(er))
           assert er
           PY
       - name: Commit generated heads
@@ -80,7 +80,7 @@ jobs:
           git config user.name 'Shashank Singh'
           git config user.email 'ShashankS1011@users.noreply.github.com'
           git status --short
-          git add tools/tetes_dune.py tools/tetes_traits.py docs/GAPS.md mods-src/dune-pillards/src/main/resources/assets/dune_pillards/relief mods-src/dune-pillards/src/main/resources/assets/dune_pillards/textures/entity/relief
+          git add tools/tetes_dune.py tools/tetes_traits.py docs/GAPS.md mods-src/dune-pillards/src/main/resources/assets/dune_pillards/relief mods-src/dune-pillards/src/main/resources/assets/dune_pillards/textures/relief
           git diff --cached --stat
           git commit -m 'Give Synoche guard, archer and officer twenty heads each'
           git push origin synoche-head-variants
