@@ -69,7 +69,7 @@ function boot(w, files, names, extra) {
     blockState: { blocksMotion: () => y < GROUND || !!b, isAir: () => y >= GROUND && !b, canBeReplaced: () => y >= GROUND && (!b || b.wild === true) } } }
   const level = {
     dimension, isLoaded: p => w.loaded(p.x, p.z), getBlock: blockAt, getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:erg' }),
-    getHeight(m, x, z) { if (!w.loaded(x, z)) return -64; let y = GROUND; while (w.blocks[key(x, y, z)] && !w.blocks[key(x, y, z)].soft) y++; return y },
+    getHeight(m, x, z) { if (!w.loaded(x, z)) return -64; let y = GROUND; while (w.blocks[key(x, y, z)] && !w.blocks[key(x, y, z)].soft && w.blocks[key(x, y, z)].id != 'minecraft:short_grass') y++; return y },
     getEntities() { w.walks++; return w.entities.slice() }
   }
   const join = en => {
