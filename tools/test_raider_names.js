@@ -1,0 +1,85 @@
+// A MineColonies raider (RaiderMeleeAI) that hits looks up a damage type under the translation key of its own name. No
+// data/minecolonies/damage_type/<key>.json, and its AI fails at each blow. This lists every name the scripts give to one.
+// A new place that calls a raider, or a new way to write its name, must be added below: the test fails until it is.
+const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert')
+const root = path.join(__dirname, '..', 'server', 'kubejs'), dir = path.join(root, 'server_scripts')
+const types = path.join(root, 'data', 'minecolonies', 'damage_type')
+const real = {}
+fs.readdirSync(dir).filter(f => /\.js$/.test(f)).forEach(f => { real[f] = fs.readFileSync(path.join(dir, f), 'utf8').replace(/\r/g, '') })
+const files = fs.readdirSync(types).map(f => f.replace(/\.json$/, ''))
+
+// a top-level table of a script, worked out alone
+const table = (src, file, name) => {
+  const at = src[file].search(new RegExp('^const ' + name + ' = ', 'm'))
+  assert(at >= 0, `${name} is no longer in ${file}`)
+  const from = src[file].slice(at), end = /\n[}\]]/.exec(from)
+  return vm.runInNewContext('(' + from.slice(from.indexOf('=') + 1, end.index + 2) + ')')
+}
+// the names a script writes with a variable: [file, what is written, the keys it stands for]
+const WRITTEN = [
+  ['dune_camps.js', 'dune.npc.${f}_captain', src => { const c = table(src, 'dune_camps.js', 'DUNE_CAMPS'); return Object.keys(c).filter(f => c[f].chief).map(f => `dune.npc.${f}_captain`) }],
+  ['dune_champions.js', 'dune.champ.name.${k}', src => Object.keys(table(src, 'dune_champions_engine.js', 'CHAMPIONS')).map(k => 'dune.champ.name.' + k)],
+  ['dune_duel.js', '${k.name}', src => Object.values(table(src, 'dune_duel.js', 'DUELS')).map(d => d.name).concat(added(src))],
+  ['dune_imperium.js', 'entity.dune.sardaukar_${m.rank}', src => table(src, 'dune_imperium.js', 'SARDAUKAR_SQUAD').map(m => 'entity.dune.sardaukar_' + m.rank)]
+]
+// opponents added to DUELS by another script: DUELS[...] = { name: 'a' } or { name: x ? 'a' : 'b' }
+const added = src => {
+  const out = []
+  Object.keys(src).forEach(f => (src[f].match(/DUELS\[[^\]]*\] = .*/g) || []).forEach(line => {
+    const name = /name: (?:\w+ \? '([^']+)' : )?'([^']+)'/.exec(line)
+    assert(name, `${f}: the name of this opponent cannot be read: ${line.slice(0, 80)}`)
+    out.push(...name.slice(1).filter(x => x))
+  }))
+  return out
+}
+// where a raider is called, and how many times in each script
+const PLACES = { 'dune_boss.js': 1, 'dune_camps.js': 2, 'dune_champions.js': 1, 'dune_duel.js': 1, 'dune_enfeil.js': 1, 'dune_imperium.js': 1 }
+const RAIDER = /summon (?:minecolonies:|\$\{DUEL_TYPE\})/g
+
+function names(src) {
+  const out = [], bodies = {}
+  Object.keys(src).forEach(f => {
+    const n = (src[f].match(RAIDER) || []).length
+    assert.strictEqual(n, PLACES[f] || 0, `${f} calls ${n} raiders, ${PLACES[f] || 0} known: add it to PLACES`)
+    if (!n) return
+    // the text of each call, with the line above it (dune_enfeil.js writes the name first)
+    for (const m of src[f].matchAll(RAIDER)) {
+      const head = src[f].lastIndexOf('\n\n', m.index), tail = src[f].indexOf('Tags:', m.index)
+      bodies[f] = (bodies[f] || '') + src[f].slice(head, tail)
+    }
+    for (const m of bodies[f].matchAll(/"translate":"([^"]+)"/g)) {
+      if (m[1].indexOf('$') < 0) { out.push([f, m[1]]); continue }
+      const known = WRITTEN.find(w => w[0] == f && w[1] == m[1])
+      assert(known, `${f}: ${m[1]} is not known: add it to WRITTEN`)
+      known[2](src).forEach(k => out.push([f, k]))
+    }
+  })
+  // the fighters of a camp: a plain text, or a name to translate
+  Object.values(table(src, 'dune_camps.js', 'DUNE_CAMPS')).forEach(c => { const m = /"translate":"([^"]+)"/.exec(c.name || ''); if (m) out.push(['dune_camps.js', m[1]]) })
+  // the raiders of a siege, named after their House
+  Object.values(table(src, 'dune_pillards.js', 'PILLARDS_MAISONS')).forEach(m => out.push(['dune_pillards.js', m.nom]))
+  return out
+}
+function check(src, have) {
+  const all = names(src), lost = [...new Set(all.filter(n => have.indexOf(n[1]) < 0).map(n => n[0] + ' ' + n[1]))]
+  assert.deepStrictEqual(lost, [], 'no damage type for the name of a raider')
+  return all
+}
+const all = check(real, files)
+files.forEach(f => {
+  const d = JSON.parse(fs.readFileSync(path.join(types, f + '.json'), 'utf8'))
+  assert(d.message_id && d.scaling && typeof d.exhaustion == 'number', f + ': not a damage type')
+})
+const used = new Set(all.map(n => n[1]))
+console.log(`raider names: ${used.size} names, each has its damage type` + (files.some(f => !used.has(f)) ? '; files no script uses: ' + files.filter(f => !used.has(f)).join(', ') : ''))
+
+// each defect put back must be seen
+const put = (file, from, to) => { assert(real[file].indexOf(from) >= 0, `the line has changed in ${file}: ${from}`); return Object.assign({}, real, { [file]: real[file].split(from).join(to) }) }
+let defects = 0
+const seen = (name, src, have, why) => { assert.throws(() => check(src, have), why, 'not seen: ' + name); defects++ }
+;[...used].forEach(k => seen('the file of ' + k + ' is missing', real, files.filter(f => f != k), /no damage type/))
+seen('a new champion', put('dune_champions_engine.js', "  atreides: { world: 'caladan'", "  ix: { world: 'ix' },\n  atreides: { world: 'caladan'"), files, /dune\.champ\.name\.ix/)
+seen('a champion under another key', put('dune_champions.js', 'dune.champ.name.${k}', 'dune.champ.title.${k}'), files, /add it to WRITTEN/)
+seen('a new kind of opponent', put('dune_tleilax.js', "name: 'dune.tleilax.dancer'", "name: 'dune.tleilax.other'"), files, /dune\.tleilax\.other/)
+seen('a raider called elsewhere', Object.assign({}, real, { 'dune_new.js': 'const x = `summon minecolonies:barbarian ~ ~ ~`\n' }), files, /add it to PLACES/)
+console.log(`raider names ok, ${defects} defects put back and all seen`)
