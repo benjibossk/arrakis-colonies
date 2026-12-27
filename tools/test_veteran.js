@@ -224,6 +224,16 @@ function game(swap) {
   tagged(w, 'dop_foe').forEach(e => e.discard()); run(20)
   assert(!steady() && !man(1).walk); p.alive = true; p.x = 1000; run(7); assert.strictEqual(count('home'), 4)
 
+  // ---- his player wakes far away: the body is in ground no longer loaded
+  g.vetAct(s, p, 3, 'come'); p.x = 1130; run(6)
+  const behind = tagged(w, 'vet_walk')
+  assert.strictEqual(behind.length, 1)
+  w.entities = w.entities.filter(e => behind.indexOf(e) < 0); p.x = 2000; run(20)
+  assert(!man(3).walk && !tagged(w, 'vet_walk').length, 'he goes home, he does not appear beside his player')
+  w.entities.push(...behind); run(6)
+  assert.strictEqual(tagged(w, 'vet_walk').length, 0, 'the body left behind goes when its ground is loaded')
+  p.x = 1000; run(7); assert.strictEqual(count('home'), 4)
+
   // ---- a story: town, then the meeting
   g.vetAct(s, p, 1, 'pick', 'pay'); assert.strictEqual(p.told.pop(), 'vet.no.solari')
   g.vetAct(s, p, 2, 'pick', 'fetch'); assert.strictEqual(man(2).left, 2)
@@ -449,6 +459,8 @@ m('three men outside', E, '.length >= VET_WITH', '.length > VET_WITH', () => twe
 m('thirst is a wound', E, 'cut > was.cut && (near <= VET_TOUCH || (mark && vetGap(m, mark) <= 5))', 'cut > was.cut', () => rules(engine()))
 m('bodies read back stay', V, "if (tags.contains('dune_vet') || (tags", 'if ((tags', () => game())
 m('he obeys anybody', V, 'const other = hit.who != frontId(b.p)', 'const other = false', () => game())
+m('a man appears beside a player who woke far away', V, 'const was = en || vetMem.at[m.id]', 'const was = en', () => game())
+m('a body left behind stays', V, 'if (!hit || !hit.m.walk) ix.walk[id].discard()', 'if (false) ix.walk[id].discard()', () => game())
 m('the stubborn one follows', V, "if (!other && (hit.m.trait != 'stubborn' ||", "if (!other && (true ||", () => game())
 m('the steady one goes home', V, "if (m.trait == 'steady' && foes.length)", 'if (false)', () => game())
 m('the scout says nothing', V, 'if (st.foes && scout && !mm.told', 'if (false', () => game())

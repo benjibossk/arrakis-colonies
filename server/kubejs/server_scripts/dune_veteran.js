@@ -16,8 +16,8 @@ const VET_JOBS = { officer: 'noble', teacher: 'teacher', civilian: 'citizen' }
 const VET_SHARE = ['dune_front', 'dune_battle', 'dune_field', 'dop', 'drd', 'dco'] // soldiers of the other systems, for the common limit
 const VET_TROOPS = ['atreides_trooper', 'harkonnen_trooper', 'harkonnen_rifleman', 'corrino_trooper', 'fremen_warrior', 'fremen_rifleman',
   'smuggler_trooper', 'brigand', 'brigand_rifleman']
-// In memory only. log: the battle under way; fell: men dead in it; stay: orders a man put off; lost, meet: the walks
-const vetMem = { summoning: false, log: null, fell: [], dead: {}, seen: [], who: {}, wave: 0, quiet: 0, still: true, walks: false, stay: {}, lost: {}, meet: {}, tagged: [], live: 0, clock: 0 }
+// In memory only. log: the battle under way; fell: men dead in it; stay: orders a man put off; lost, at, meet: the walks
+const vetMem = { summoning: false, log: null, fell: [], dead: {}, seen: [], who: {}, wave: 0, quiet: 0, still: true, walks: false, stay: {}, lost: {}, at: {}, meet: {}, tagged: [], live: 0, clock: 0 }
 
 const vetGet = s => frontJson(s, 'dune_vets', null) || vetNew()
 const vetPut = (s, d) => frontKeep(s, 'dune_vets', d)
@@ -523,6 +523,7 @@ function vetPlaces(s, p, m) {
 // He goes home. His health is read a last time: it stays his
 function vetHome(s, d, who, m) {
   delete vetMem.lost[m.id]
+  delete vetMem.at[m.id]
   delete vetMem.meet[m.id]
   frontSoldiers(s, 'vetm_' + m.id).forEach(en => {
     if (en.getTags().contains('vet_walk')) m.hp = vetShare(en)
@@ -630,7 +631,10 @@ function vetWalkSecond(s, d, ix) {
       }
       let en = ix.walk[m.id], foes = ix.near.filter(x => en && followGap(x, en) <= 24)
       if (en && m.hp != vetShare(en)) { m.hp = vetShare(en); changed = true }
-      if (!p.isAlive() || (en && followGap(en, p) > VET_LOST)) {
+      // his body may be in ground that is no longer loaded (his player woke far away): where it was last seen still counts
+      if (en) vetMem.at[m.id] = { x: en.x, y: en.y, z: en.z }
+      const was = en || vetMem.at[m.id]
+      if (!p.isAlive() || (was && followGap(was, p) > VET_LOST)) {
         // the steady one ends the fight alone; the others go home without their player
         if (m.trait == 'steady' && foes.length) {
           if (String(en.frontOrderName()) != 'hold') { en.frontOrder('hold', en.x, en.y, en.z, ''); vetTell(s, who, TR('vet.say.alone', vetCalled(m)), 'aqua') }
@@ -735,6 +739,8 @@ function vetTidy(s, d, ix) {
     }
     ix.foes[id].forEach(x => x.discard())
   })
+  // a body read back after its man went home or fell
+  Object.keys(ix.walk).forEach(id => { let hit = vetFind(d, Number(id)); if (!hit || !hit.m.walk) ix.walk[id].discard() })
   Object.keys(ix.npc).forEach(id => { let hit = vetFind(d, Number(id)); if (!hit || (vetTask(hit.m) && !hit.m.walk)) ix.npc[id].discard() })
   Object.keys(ix.kin).forEach(id => { let hit = vetFind(d, Number(id)); if (!hit || hit.m.end || (vetTask(hit.m) && !hit.m.walk)) ix.kin[id].discard() })
   if (!left) vetPeace(s)
