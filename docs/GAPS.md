@@ -76,7 +76,7 @@ Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colo
 | 2 | More Giedi Prime content (foundries and outposts generate since #17; next: a city, quests there) | L07 Giedi Prime; L10 architecture | High | MAP |
 | 3 | Done: Carthag city (`dune:carthag`) and the Arrakis outposts (`harkonnen_outpost`) | L07 Carthag; ROADMAP Phase 3 and 4 | High | MAP |
 | 4 | Slip-tip knife as a usable item (the kindjal exists) | L04 weapons table | Medium | 3D, DEV |
-| 5 | Done: 20 heads per outfit and sex, raiders included (`tools/tetes_dune.py`); open: `sy_guard`, `sy_archer` and `sy_officer` still have one head | ROADMAP Phase 6; user request | High | 2D |
+| 5 | Done: 20 heads per outfit and sex, raiders included (`tools/tetes_dune.py`); Synoche guard, archer and officer included | ROADMAP Phase 6; user request | High | 2D |
 | 7 | Harkonnen harvester as a drivable craft | L10 vehicles | Medium | 3D |
 | 8 | Voice lines | not in lore notes | Low | WRI |
 | 9 | Harkonnen colours settled (see contradictions) | L12 | High | WRI |
@@ -302,7 +302,7 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 
 | Topic | State | Missing | Skill |
 |---|---|---|---|
-| Heads and variety | 20 head variants per House, outfit and sex, chosen by UUID, raiders and soldiers included, within the style of the House banners (`tools/tetes_dune.py`, `tools/tetes_traits.py`); checked on Python renders only | Check in game; most differences are face details and haircuts, subtle at a distance (Fremen, veiled acolytes, Harkonnen children, same-rank Sardaukar); `sy_guard`, `sy_archer`, `sy_officer` have one head | 2D |
+| Heads and variety | 20 head variants per House, outfit and sex, chosen by UUID, raiders and soldiers included, within the style of the House banners (`tools/tetes_dune.py`, `tools/tetes_traits.py`); checked on Python renders only | Check in game; most differences are face details and haircuts, subtle at a distance (Fremen, veiled acolytes, Harkonnen children, same-rank Sardaukar); the Synoche guard, archer and officer outfits are included and still want an in game look | 2D |
 | Dimensions | `arrakis`, `caladan`, `giedi_prime`, `kaitain`, `salusa_secundus`, `wallach_ix` with their own biomes and ports; Guild travel paid in Solari or spice. Create ships stay inside one planet (`docs/SHIPS.md`) | Quests and larger landmarks beyond the ports and the first generated structures; Wallach IX, Salusa (proposals) | MAP, DEV |
 | Ships | VISION: travel by ship, Guild sells portals and safe routes; `ornithopter`, `spice_harvester`, `carryall` NBT and voxel designs exist | Aeronautics craft for quests, heighliner, per-House vehicle skins, crusher (L10) | 3D, DEV |
 | Skills per player | 5 class trees (bene_gesserit, ginaz, mentat, planetologue, troupier); skills are per player in VISION | Not tied to Houses; four great schools by choice, with a teacher, a fee and an ability (2026-12-25); per-House trees not designed. Whether class trees map to the Houses is not in lore notes | DEV, WRI |
