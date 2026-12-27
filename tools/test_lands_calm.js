@@ -8,8 +8,8 @@ const NAMES = ['landsGet', 'landsStart', 'landsPlan', 'landsStorm', 'landsStop',
 const NATURAL = id => id == 'minecraft:sand' || id == 'minecraft:air' || id == 'minecraft:sandstone'
 const PURSE = { 'dune:solari': 500, 'dune:muster_atreides': 12, 'minecraft:bread': 100, 'legendarysurvivaloverhaul:purified_water_bottle': 100, 'create:iron_sheet': 100, 'minecraft:gunpowder': 100 }
 const heard = (p, k) => p.told.filter(x => x == 'lnd.' + k).length
-function open(s, wormRuns, lost) {
-  const extra = { deepNatural: NATURAL, deepRock: () => false, leadName: h => 'lead ' + h, sixBuilt: () => false, wormRuns: wormRuns || {}, wormLost: (srv, k) => { (lost || []).push(k) } }
+function open(s, wormRuns, lost, wormUp) {
+  const extra = { deepNatural: NATURAL, deepRock: () => false, leadName: h => 'lead ' + h, sixBuilt: () => false, wormRuns: wormRuns || {}, wormUp: wormUp || {}, wormLost: (srv, k) => { (lost || []).push(k) } }
   const w = makeWorld(s), t = { w }
   t.api = boot(w, FILES, NAMES, extra)
   t.p = player(w, 'p0', 1000, 1000); t.p.server = t.api.s; Object.assign(t.p.items, PURSE)
@@ -86,6 +86,42 @@ function testQuell() {
   assert.strictEqual(start({ kind: 'walk', reach: null, loud: false }), 1, 'the wake called by his steps still comes')
   assert.strictEqual(start({ kind: 'walk', reach: () => true, loud: false }), 0, 'a machine is forgiven')
   assert.strictEqual(start({ kind: 'walk', reach: null, loud: true }), 0, 'a harvester is forgiven')
+}
+
+// A worm already out of the sand: drawn away and gone, if his steps called it; the one after somebody else is not touched
+function testTurned() {
+  const worm = (t, prey) => {
+    const en = { type: 'dune_worms:worm_chain', uuid: 'w' + prey, x: t.p.x + 30, y: 60, z: t.p.z, gone: false, aggroTargetEntity: { uuid: prey }, thumperTarget: null,
+      getTags: () => ({ isEmpty: () => true, contains: () => false }), isAlive() { return !en.gone }, discard() { en.gone = true }, lure(at) { if (en.mad) return; en.thumperTarget = at; en.aggroTargetEntity = null } }
+    t.w.entities.push(en); return en
+  }
+  const start = (up, mad) => { const t = open(707, {}, [], up); t.mine = worm(t, 'id-p0'); t.mine.mad = mad; t.other = worm(t, 'id-p9'); t.storm(); return t }
+  const t = start({ 'id-p0': 1 })
+  assert(t.mine.thumperTarget && Math.hypot(t.mine.thumperTarget.x - t.p.x, t.mine.thumperTarget.z - t.p.z) > 300, 'the worm already out still hunts him')
+  assert(!t.other.thumperTarget, 'the worm of somebody else is drawn too')
+  assert(!t.mine.gone, 'it vanishes under his eyes')
+  t.mine.x += 200; t.run(2)
+  assert(t.mine.gone, 'it stays for ever once far away')
+  const slow = start({ 'id-p0': 1 }); slow.run(30)
+  assert(slow.mine.gone, 'a worm that does not leave stays')
+  const machine = start({}); machine.run(30)
+  assert(!machine.mine.thumperTarget && !machine.mine.gone, 'the worm of a machine is forgiven')
+  const mad = start({ 'id-p0': 1 }, true); mad.run(30)
+  assert(!mad.mine.gone, 'a maddened worm is removed')
+}
+function testStruck() {
+  const strike = run => {
+    const up = { u: 1 }, runs = { u: Object.assign({ dim: 'd', x: 0, z: 0, end: 0, safe: 0, told: 0, id: 1 }, run) }
+    const p = { uuid: 'u', x: 0, z: 0, level: { dimension: 'd' }, isAlive: () => true, isCreative: () => false, isSpectator: () => false }
+    new Function('wormRuns', 'wormUp', 'server', `const WORM_SAFE = 10, WORM_LATE = 60, WORMSIGN = { walk: { near: 40 }, harvester: { near: 64 } }, overSand = () => true, immInBase = () => false, pranaStill = () => false,
+      duneWakes = { running: () => true, arrived: () => true, surface: () => true }, wormLost = () => {}, wormRest = () => {};
+      ${cut('dune_wormsign.js', 'wormRun')}; wormRun(server, 'u', wormRuns.u, 0)`)(runs, up, { players: [p] })
+    assert(!runs.u, 'the worm did not come up')
+    return !!up.u
+  }
+  assert(strike({ kind: 'walk', reach: null, loud: false }), 'the worm of his steps is not known')
+  assert(!strike({ kind: 'walk', reach: null, loud: true }), 'the worm of a harvester passes for his steps')
+  assert(!strike({ kind: 'harvester', reach: () => true, loud: false }), 'the worm of a machine passes for his steps')
 }
 
 // ---------- the scripts that read it ----------
@@ -166,6 +202,12 @@ const DEFECTS = [
   ['outlives the operation', testDropped, GAME, 'landsUncalm(s, op.house)', ''],
   ['every wake forgiven', testQuell, CALM, ' && !run.reach && !run.loud', ''],
   ['the wake of before still comes', testQuell, CALM, 'if (!was) landsQuell(s, p)', ''],
+  ['the worm already out still hunts', testTurned, CALM, ' if (typeof wormUp == \'object\' && wormUp[k]) landsTurn(s, p, k)', ''],
+  ['every worm drawn away', testTurned, CALM, " || String(prey.uuid) != k", ''],
+  ['it never goes', testTurned, CALM, '  landsDrawnOff(s)\n', ''],
+  ['gone under his eyes', testTurned, CALM, 'if (near && ++d.n < LANDS_DRAWN_FOR) continue', ''],
+  ['a mad worm removed', testTurned, CALM, 'if (alive && d.en.thumperTarget)', 'if (alive)'],
+  ['the worm of a machine forgiven', testStruck, 'dune_wormsign.js', "if (run.kind == 'walk' && !run.reach && !run.loud) wormUp[k] = 1", 'if (true) wormUp[k] = 1'],
   ['steps still heard', testWorm, 'dune_wormsign.js', "  if (kind == 'walk' && !loud && typeof landsCalm == 'function' && landsCalm(player)) return\n", ''],
   ['the harvester taken for steps', testWorm, 'dune_harvest.js', "callWorm(p, 'walk', null, true)", "callWorm(p, 'walk')"],
   ['the shield still heard', testSand, SURV, 'wormSpares(p) || calmGround(p)) { hum[k] = 0', 'wormSpares(p)) { hum[k] = 0'],
@@ -175,7 +217,7 @@ const DEFECTS = [
   ['the columns are a surprise (plan)', testColumns, GAME, '  landsColumns(p, op)\n', ''],
   ['told again once they are there', testColumns, BACK, "op.land != 'habbanya' || op.phase", "op.land != 'habbanya'"]
 ]
-;[testTruce, testGrace, testDropped, testRestart, testQuell, testWorm, testSand, testStorm, testColumns].forEach(f => f())
+;[testTruce, testGrace, testDropped, testRestart, testQuell, testTurned, testStruck, testWorm, testSand, testStorm, testColumns].forEach(f => f())
 const real = fs.readFileSync
 let missed = 0
 DEFECTS.forEach(([name, test, file, from, to]) => {

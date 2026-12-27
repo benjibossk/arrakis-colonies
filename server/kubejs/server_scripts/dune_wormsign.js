@@ -30,6 +30,7 @@ try {
 
 let wormPending = {}        // player uuid -> true while a worm is on its way or has just struck
 let wormRuns = {}           // player uuid -> the wake that comes for them
+let wormUp = {}             // player uuid -> 1: the worm that came up for them was called by their steps, not by a machine
 
 // Starts a wake towards a place, for that many seconds (at most those of the kind). Returns its number, or null
 function wakeStart(level, kind, x, y, z, seconds, angle) {
@@ -87,7 +88,7 @@ function wormSummon(p, machine) {
   return true
 }
 
-function wormRest(server, k) { server.scheduleInTicks(WORM_REST, () => { delete wormPending[k] }) }
+function wormRest(server, k) { server.scheduleInTicks(WORM_REST, () => { delete wormPending[k]; delete wormUp[k] }) }
 
 function wormRun(server, k, run, t) {
   let p = server.players.find(q => String(q.uuid) == k)
@@ -104,6 +105,8 @@ function wormRun(server, k, run, t) {
     let dx = p.x - run.x, dz = p.z - run.z, near = WORMSIGN[run.kind].near
     if (dx * dx + dz * dz > near * near) { wormLost(server, k, p, 'wake.gone'); return }
     if (!(run.id == null ? wormSummon(p, run.reach != null) : duneWakes.surface(run.id, p))) { wormLost(server, k, p, 'wake.gone'); return }
+    if (run.kind == 'walk' && !run.reach && !run.loud) wormUp[k] = 1
+    else delete wormUp[k]
     delete wormRuns[k]
     wormRest(server, k)
     return
