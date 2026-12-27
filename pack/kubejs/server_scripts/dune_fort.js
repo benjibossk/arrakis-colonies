@@ -155,6 +155,7 @@ function frtTowns(s, dim) {
   return towns
 }
 function frtFree(s, st, dim, x, z, towns) {
+  if (dim == 'dune:arrakis' && typeof sgeHolds == 'function' && sgeHolds(s, x, z, 100)) return false
   if (towns.some(c => Math.hypot(c[0] - x, c[1] - z) < FRT_CLEAR)) return false
   if (st.runs.concat(st.trash).some(run => run.dim == dim && Math.hypot(frtMid(run).x - x, frtMid(run).z - z) < 70)) return false
   let claims = ImmClaims.api()   // dune_immersion.js

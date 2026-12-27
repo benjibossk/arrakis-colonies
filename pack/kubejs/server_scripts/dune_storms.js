@@ -187,6 +187,7 @@ function deepLoaded(server, lvl, site) {
 }
 
 function deepOwned(lvl, site) {
+  if (typeof sgeHolds == 'function' && sgeHolds(lvl.getServer(), site.x + deepBox(site).w / 2, site.z + deepBox(site).l / 2, 100)) return true // dune_siege.js
   let colonies = ImmColonies.getInstance(), claims = ImmClaims.api().isManagerLoaded() ? ImmClaims.api().getManager() : null
   return !deepChunks(site, (cx, cz) => {
     let pos = new $Pos(cx * 16 + 8, 64, cz * 16 + 8)
