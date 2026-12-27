@@ -17,8 +17,14 @@ final class CraftRules {
     static final double TELEPORT = 200;
     /** Engines higher than this are not heard, nor looked for. */
     static final double LOW = 16;
+    /** Ticks: at the top of a jump the game no longer ties the player to the deck. A jump lasts 12 ticks. */
+    static final int JUMP = 20;
 
     private CraftRules() {
+    }
+
+    static boolean stillAboard(boolean seated, int since) {
+        return !seated && since >= 0 && since <= JUMP;
     }
 
     static double height(double hull, double ground, boolean wheels) {

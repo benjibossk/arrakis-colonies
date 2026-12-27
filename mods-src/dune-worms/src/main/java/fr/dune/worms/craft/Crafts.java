@@ -31,6 +31,11 @@ public final class Crafts {
     private static final boolean SABLE = ModList.get().isLoaded("sable");
     private static final Map<UUID, Craft> CRAFTS = new LinkedHashMap<>();
     private static final Map<UUID, Integer> BOARDED = new HashMap<>();
+    /** Player to the craft last stood on. */
+    private static final Map<UUID, Deck> DECKS = new HashMap<>();
+
+    private record Deck(UUID craft, int tick) {
+    }
 
     /** What a player is doing on a craft, for the worm sign. */
     public enum Ride { NONE, STILL, ROLLING, FLYING }
@@ -46,7 +51,7 @@ public final class Crafts {
         Map<UUID, List<ServerPlayer>> aboard = new HashMap<>();
         for (ServerPlayer player : event.getServer().getPlayerList().getPlayers()) {
             if (!player.isAlive() || player.isSpectator()) continue;
-            UUID id = SableCrafts.craftOf(player);
+            UUID id = craftOf(player);
             if (id == null) continue;
             List<ServerPlayer> riders = aboard.computeIfAbsent(id, k -> new ArrayList<>());
             riders.add(player.isPassenger() ? 0 : riders.size(), player);
@@ -69,6 +74,7 @@ public final class Crafts {
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
         CRAFTS.clear();
+        DECKS.clear();
         BOARDED.clear();
     }
 
@@ -77,9 +83,25 @@ public final class Crafts {
         return CRAFTS.values().stream().filter(craft -> !craft.house()).toList();
     }
 
+    /** The craft this player is on, or has jumped from less than a second ago. */
+    private static UUID craftOf(Player player) {
+        if (!SABLE || player.getServer() == null) return null;
+        int now = player.getServer().getTickCount();
+        UUID id = SableCrafts.craftOf(player);
+        if (id != null) {
+            DECKS.put(player.getUUID(), new Deck(id, now));
+            return id;
+        }
+        Deck last = DECKS.get(player.getUUID());
+        if (last == null) return null;
+        if (CraftRules.stillAboard(player.isPassenger(), now - last.tick())) return last.craft();
+        DECKS.remove(player.getUUID());
+        return null;
+    }
+
     /** For the scripts: is this player on such a craft, seated or standing? */
     public static boolean aboard(Player player) {
-        return SABLE && SableCrafts.craftOf(player) != null;
+        return craftOf(player) != null;
     }
 
     public static boolean ownNoise(Ride ride, Player player) {
@@ -88,7 +110,7 @@ public final class Crafts {
 
     /** A craft not looked at yet counts as flying: silent for a second at most. */
     public static Ride ride(Player player) {
-        UUID id = SABLE ? SableCrafts.craftOf(player) : null;
+        UUID id = craftOf(player);
         if (id == null) return Ride.NONE;
         Craft craft = CRAFTS.get(id);
         if (craft == null || craft.flying()) return Ride.FLYING;

@@ -15,13 +15,13 @@ const src = {
 // The rules of the Java file as JavaScript: constants, and methods made of a single return
 function rulesOf(text) {
   let js = ''
-  for (const m of text.matchAll(/static final double (\w+) = ([\d.]+);/g)) js += `const ${m[1]} = ${m[2]}\n`
+  for (const m of text.matchAll(/static final (?:double|int) (\w+) = ([\d.]+);/g)) js += `const ${m[1]} = ${m[2]}\n`
   const names = []
   for (const m of text.matchAll(/static (?:double|boolean) (\w+)\(([^)]*)\) \{\n\s*return ([^;]+);\n\s*\}/g)) {
     names.push(m[1])
     js += `function ${m[1]}(${m[2].replace(/(double|int|boolean) /g, '')}) { return ${m[3]} }\n`
   }
-  assert.deepStrictEqual(names, ['height', 'onSand', 'flying', 'rolling', 'ownNoise'], 'a rule is no longer a single return')
+  assert.deepStrictEqual(names, ['stillAboard', 'height', 'onSand', 'flying', 'rolling', 'ownNoise'], 'a rule is no longer a single return')
   return vm.runInNewContext(`${js}\n;({ ${names} })`)
 }
 
@@ -84,6 +84,13 @@ function play(files) {
   assert.strictEqual(sign(-20, 6), 0, 'a craft in a cave is heard through the roof')
   assert.strictEqual(sign(1, 5000), 0, 'a teleport is taken for a move')
 
+  // a jump on the deck: at its top the game no longer ties the player to the craft
+  assert.ok(rules.stillAboard(false, 12), 'at the top of a jump the player is no longer aboard')
+  assert.ok(!rules.stillAboard(false, 40), 'a player who has left the craft stays aboard')
+  assert.ok(!rules.stillAboard(true, 5), 'a player who took another vehicle stays aboard')
+  assert.strictEqual((files.crafts.match(/SableCrafts\.craftOf\(/g) || []).length, 1, 'the craft is asked without the memory of the jump')
+  assert.ok(files.crafts.includes('CraftRules.stillAboard(player.isPassenger(), now - last.tick())'), 'the memory of the jump is not used')
+
   // --- noises, once per second (scripts)
   const air = s(5, { hull: 30, speed: 5, engine: true })
   assert.strictEqual(run(s(60, { hull: 1 }), [seat]), '', 'a parked craft, engine off, calls the worm')
@@ -141,6 +148,10 @@ const defects = [
   ['run on a deck in flight', 'rules', '!flying && ', ''],
   ['the jump of the seat is a move', 'handler', 'LAST_VEHICLE_POS.remove(player.getUUID());', ';'],
   ['jumps in flight count', 'handler', 'if (Crafts.ride(player) == Crafts.Ride.FLYING) return;', ''],
+  ['the top of a jump leaves the craft', 'rules', 'since <= JUMP', 'since <= 0'],
+  ['aboard for ever', 'rules', ' && since <= JUMP', ''],
+  ['aboard in another vehicle', 'rules', '!seated && since', 'since'],
+  ['the jump asks the game only', 'crafts', 'UUID id = craftOf(player);\n        if (id == null) return Ride.NONE;', 'UUID id = SableCrafts.craftOf(player);\n        if (id == null) return Ride.NONE;'],
   ['config list ignored', 'handler', 'isVehicleAllowed(Crafts.CONFIG_ID)', 'isVehicleAllowed("")'],
   ['a scan on every tick', 'crafts', 'now % 20 != 10', 'false'],
   ['Sable named in the open', 'crafts', 'import java.util.UUID;', 'import java.util.UUID;\nimport dev.ryanhcode.sable.Sable;'],
