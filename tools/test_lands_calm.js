@@ -202,7 +202,7 @@ const DEFECTS = [
   ['outlives the operation', testDropped, GAME, 'landsUncalm(s, op.house)', ''],
   ['every wake forgiven', testQuell, CALM, ' && !run.reach && !run.loud', ''],
   ['the wake of before still comes', testQuell, CALM, 'if (!was) landsQuell(s, p)', ''],
-  ['the worm already out still hunts', testTurned, CALM, ' if (typeof wormUp == \'object\' && wormUp[k]) landsTurn(s, p, k)', ''],
+  ['the worm already out still hunts', testTurned, CALM, ' if (typeof wormUp == \'object\' && wormUp[k]) landsLureOff(s, p, k)', ''],
   ['every worm drawn away', testTurned, CALM, " || String(prey.uuid) != k", ''],
   ['it never goes', testTurned, CALM, '  landsDrawnOff(s)\n', ''],
   ['gone under his eyes', testTurned, CALM, 'if (near && ++d.n < LANDS_DRAWN_FOR) continue', ''],

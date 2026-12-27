@@ -2,6 +2,7 @@
 tests see neither, the script only fails in the game. This finds them before.
 Scripts load in the order of their names (dune_x.js before dune_x_engine.js): a top-level constant worked out from one of
 a later file stops the whole script. This finds those too.
+All the scripts of one kind share their names: a function written twice silently replaces the first. Found as well.
 
 Usage:  python tools/check_kubejs_names.py          exit code 1 if one is found
 """
@@ -50,7 +51,22 @@ def load_order(files):
     return hits
 
 
+def twice(files):
+    """files: (name, text). Top-level names already taken by an earlier script, or earlier in the same one."""
+    where, hits = {}, []
+    for name, text in files:
+        for n, line in enumerate(text.split('\n'), 1):
+            m = re.match(r'(?:function|const|let|var) (\w+)', line)
+            if m and m.group(1) in where:
+                hits.append((name, n, '%s is already defined in %s' % (m.group(1), where[m.group(1)])))
+            elif m:
+                where[m.group(1)] = name
+    return hits
+
+
 def main():
+    assert twice([('a.js', 'function f(a) {'), ('b.js', 'const f = 1')]) and not twice(
+        [('a.js', 'function f(a) {\n  const g = 1'), ('b.js', 'const g = 1')])
     assert load_order([('a.js', 'const A = B * 2'), ('b.js', 'const B = 1')]) and not load_order(
         [('a.js', "const A = 'B'   // B\nconst F = () => B"), ('b.js', 'const B = 1\nconst C = A')])
     assert find('en.getStringUUID()') and find('Array.from({ length: 3 }, f)') and not find('// en.getYRot()\nen.yaw')
@@ -67,7 +83,7 @@ def main():
                 files.append((os.path.basename(path), f.read()))
         # "// priority: N" at the head of a script: the highest first, then by name
         files.sort(key=lambda f: -int((re.match(r'// *priority: *(-?\d+)', f[1]) or [0, 0])[1]))
-        for name, n, why in load_order(files):
+        for name, n, why in load_order(files) + twice(files):
             print('%s_scripts/%s:%d: %s' % (kind, name, n, why))
             bad += 1
     print('%d name(s) KubeJS does not know' % bad)
