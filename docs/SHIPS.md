@@ -81,7 +81,7 @@ and, like every other craft, stay on their planet. Sneak and hit one empty-hande
 ## What the worm hears of your own crafts
 
 Any craft built with Create Aeronautics is heard on open sand like the ready-made vehicles, whether its passengers sit
-or stand. Checked with automatic tests only: **not played yet**.
+or stand. Played on the dedicated server with a car and a balloon.
 
 | What it does | What happens |
 |---|---|
