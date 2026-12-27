@@ -81,6 +81,7 @@ const ImmChunkPos = Java.loadClass('dev.ftb.mods.ftblibrary.math.ChunkDimPos')
 const ImmWormSign = Java.loadClass('fr.dune.worms.capabilities.wormsign.ModAttachments')
 
 function immInBase(entity) {
+  if (String(entity.level.dimension) === 'dune:arrakis' && typeof sgeHolds == 'function' && sgeHolds(entity.level.server, entity.x, entity.z, 16)) return true // dune_siege.js
   const o = duneOrigin(entity.level.server)
   if (Math.abs(entity.x - o.x) < IMM_SAFE_RADIUS && Math.abs(entity.z - o.z) < IMM_SAFE_RADIUS) return true
   if (String(entity.level.dimension) === 'dune:arrakis' && landNear(entity.level.server, entity.x, entity.z, LAND_CALM)) return true
@@ -91,6 +92,7 @@ function immInBase(entity) {
 
 // The funnel a worm digs when it strikes never opens on a colony or a claimed chunk
 Java.loadClass('fr.dune.worms.helper.SandSink').setGuard((lvl, cx, cz) => {
+  if (typeof sgeHolds == 'function' && sgeHolds(lvl.getServer(), cx * 16 + 8, cz * 16 + 8, 24)) return false
   let pos = new $Pos(cx * 16 + 8, 64, cz * 16 + 8)
   if (ImmColonies.getInstance().getColonyByPosFromWorld(lvl, pos) != null) return false
   let claims = ImmClaims.api()

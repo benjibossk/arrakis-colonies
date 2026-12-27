@@ -297,13 +297,14 @@ function drdPlan(data) {
   data.boon = null
   return { place: drdPlaceId(com), habit: drdHabit(com), sealed: drdSealed(com), known: !!boon.known, short: !!boon.short }
 }
-// What this aim leaves behind it, besides the pay
-function drdPrize(s, data, names) {
-  const run = data.run, prize = DRD_RAIDS[run.id].prize
+// What this aim leaves behind it, besides the pay. The raid is closed already: data.run is empty
+function drdPrize(s, data, run, names) {
+  const prize = DRD_RAIDS[run.id].prize
   const here = names.map(name => playerNamed(s, name)).filter(p => !!p)
   if (prize == 'known' || prize == 'short') {
     data.boon = {}
     data.boon[prize] = true
+    drdSave(s)
     here.forEach(p => p.tell(TR('tr_raid.prize.' + prize).color('aqua')))
   }
   if (prize == 'friend') {

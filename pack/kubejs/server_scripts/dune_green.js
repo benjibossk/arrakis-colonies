@@ -119,6 +119,7 @@ function greenDay(server) {
 // ---------- the moss ----------
 // Only on bare sand under the sky, outside colonies and claims; only our own carpets are ever taken back
 function greenFree(lvl, x, z) {
+  if (typeof sgeHolds == 'function' && sgeHolds(lvl.getServer(), x, z, 8)) return false // dune_siege.js
   const claims = ImmClaims.api().isManagerLoaded() ? ImmClaims.api().getManager() : null
   const pos = new $Pos(x, 64, z)
   return ImmColonies.getInstance().getColonyByPosFromWorld(lvl, pos) == null && (claims == null || claims.getChunk(new ImmChunkPos(lvl, pos)) == null)

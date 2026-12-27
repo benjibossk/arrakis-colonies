@@ -28,12 +28,12 @@ function pstWouldTouch(e) {
   let level = e.getLevel(), s = level.getServer()
   if (!s) return false
   // nothing to keep: a factory full of pistons pays nothing for this
-  let keys = hntKeys(hntMem.keys ? null : hntLoad(s)), st = frtLoad(s)
-  if (!Object.keys(keys).length && !st.runs.length && !st.trash.length) return false
+  let keys = hntKeys(hntMem.keys ? null : hntLoad(s)), st = frtLoad(s), siege = typeof sgeLoad == 'function' && !!sgeLoad(s)
+  if (!Object.keys(keys).length && !st.runs.length && !st.trash.length && !siege) return false
   let dim = String(level.dimension), at = e.getPos(), out = String(e.getPistonMoveType()) == 'EXTEND'
   // a plain piston draws nothing back
   if (!out && opsBlockId(s, dim, at.getX(), at.getY(), at.getZ()) != 'minecraft:sticky_piston') return false
-  let ours = c => keys[hntKey(dim, c.getX(), c.getY(), c.getZ())] !== undefined || !!frtOwnIn(st, dim, c.getX(), c.getY(), c.getZ(), 0)
+  let ours = c => keys[hntKey(dim, c.getX(), c.getY(), c.getZ())] !== undefined || !!frtOwnIn(st, dim, c.getX(), c.getY(), c.getZ(), 0) || siege && dim == 'dune:arrakis' && sgeHolds(s, c.getX(), c.getZ(), 0)
   if (!out) return pstPulls(s, dim, at, e.getDirection(), ours)
   let moved = e.getStructureHelper()
   if (!moved || !moved.resolve()) return false

@@ -34,7 +34,7 @@ function actPeople(s) {
       if (!at) return
       const run = c => s.runCommandSilent(`execute in ${dim} positioned ${at.x} ${at.y} ${at.z} run ${c}`)
       run(`easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${w}.npc.snbt ~ ~ ~`)
-      run(`tp @e[type=easy_npc:humanoid,tag=dune_npc_${w},distance=..3,limit=1,sort=nearest] ~ ~ ~ ${Number(by.yaw).toFixed(1)} 0`)
+      run(`tp @e[type=easy_npc:humanoid,tag=dune_npc_${w},distance=..3,limit=1,sort=nearest] ~ ~ ~ ${yawOf(by).toFixed(1)} 0`)
       const made = p.level.getEntities().find(en => en.tags.contains('dune_npc_' + w) && en.distanceToSqr(by) < 100)
       if (made) crowd.push(made)
     })
@@ -42,7 +42,7 @@ function actPeople(s) {
 }
 // A free place two or three blocks from somebody, on the same floor, with nobody on it: his sides first, then behind him
 function actBeside(level, by, crowd) {
-  const yaw = Number(by.yaw) * Math.PI / 180
+  const yaw = yawOf(by) * Math.PI / 180
   const turns = [90, -90, 120, -120, 150, -150, 60, -60]
   for (let r = 2; r <= 4; r++) {
     for (let i = 0; i < turns.length; i++) {

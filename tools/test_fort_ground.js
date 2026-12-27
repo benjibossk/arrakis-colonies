@@ -63,4 +63,20 @@ assert.ok(ctx.frtPaths(null, fort()), 'sand on rock holds')
 ring('minecraft:cave_air')
 blocks['-5,59,-12'] = blocks['-5,59,-13'] = blocks['-5,59,-14'] = 'minecraft:stone'   // one causeway
 assert.ok(ctx.frtPaths(null, fort()), 'the way around the crust')
+
+// a whole ground on the ridges of dried salt, one over another; the same slabs over a laid floor are a building
+Object.assign(ctx, { frtBlank: () => grid, frtReady: () => true, frtFree: () => true, grid: grid })
+vm.runInContext(['const FRT_NATURAL =', 'const FRT_PANS =', 'const frtPanned =', 'const FRT_CRUST =', 'const FRT_PLANTS =', 'const FRT_DEEP ='].map(line).join('\n') + '\n' + grab('const frtSoil =') + '\n' + grab('function frtMeasure('), ctx)
+const SLAB = 'minecraft:smooth_quartz_slab'
+const salt = (...column) => {
+  blocks = {}
+  for (let x = -40; x <= 60; x++) for (let z = -40; z <= 60; z++) column.forEach((b, i) => { blocks[[x, 60 - i, z].join(',')] = b })
+  return ctx.frtMeasure(null, {}, 'd', 'a', 0, 0, [], false)
+}
+assert.ok(salt('minecraft:calcite'), 'calcite refused')
+assert.ok(salt(SLAB, 'minecraft:calcite'), 'a ridge of salt refused')
+assert.ok(salt(SLAB, SLAB, 'minecraft:smooth_quartz', 'minecraft:calcite'), 'one ridge over another refused')
+assert.ok(!salt(SLAB, 'minecraft:sandstone'), 'a laid floor accepted')
+assert.ok(!salt(SLAB, SLAB, 'minecraft:air', 'minecraft:calcite'), 'slabs over a hollow accepted')
+console.log('ok   ridges of salt are ground for a fort, laid slabs are not')
 console.log('ok   rails on the high stairs, no way out over hollow sand')

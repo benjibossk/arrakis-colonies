@@ -279,7 +279,7 @@ function placeLure(st, p, dist) {
   for (let i = 0; i < WORM_TURNS.length; i++) {
     for (let k = 0; k < (i ? 2 : 1); k++) {
       let s = k ? -side : side
-      let yaw = (p.yaw + s * WORM_TURNS[i]) * Math.PI / 180
+      let yaw = (yawOf(p) + s * WORM_TURNS[i]) * Math.PI / 180
       let dx = -Math.sin(yaw), dz = Math.cos(yaw)
       let y = wormSand(p.level, p.x + dx * dist, p.z + dz * dist)
       if (y === undefined || y === null) continue

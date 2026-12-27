@@ -13,7 +13,7 @@ function pranaStill(p) { return p.tags.contains('dune_still') && p.isCrouching()
 function sidestep(p, st) {
   let dx = st.mx, dz = st.mz, d = Math.sqrt(dx * dx + dz * dz)
   if (d < 0.02) {
-    let yaw = p.yaw * Math.PI / 180
+    let yaw = yawOf(p) * Math.PI / 180
     dx = -Math.cos(yaw); dz = -Math.sin(yaw); d = 1
   }
   p.setDeltaMovement(new PranaVec(dx / d * PRANA.speed, 0.2, dz / d * PRANA.speed))

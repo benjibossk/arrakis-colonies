@@ -48,9 +48,10 @@ function planAdd(st, team, plan, n) {
   planWrite(st, team, o => { o.f[plan] = now })
   return now
 }
-// The plan nearest to its end among those asked for; any other missing one when these are all known
+// The plan nearest to its end among those asked for; any other missing one when these are all known, or when nothing
+// was asked for (wanted: null)
 function planPick(st, team, wanted, roll) {
-  const missing = planMissing(st, team), near = missing.filter(k => wanted.indexOf(k) >= 0)
+  const missing = planMissing(st, team), near = wanted ? missing.filter(k => wanted.indexOf(k) >= 0) : []
   const list = near.length ? near : missing
   const most = list.reduce((n, k) => Math.max(n, planCount(st, team, k)), 0)
   const best = list.filter(k => planCount(st, team, k) == most)

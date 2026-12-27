@@ -984,6 +984,33 @@ Two free missions an era again, in `dune_story_r1.js` (eras 1 to 3) and `dune_st
 - **Stand-ins.** Molitor is played on Salusa Secundus, Niushe on Kaitain, Chapterhouse on Wallach IX and Gammu on Giedi Prime. The first two and Chapterhouse are said in the text of the mission. The peace of Sembou is signed on Arrakis, where its envoys come.
 - **Left for later:** no new model and no voice recording.
 
+### 6.14 The strongpoint, first slice: build a real defence, then face an army
+
+**No player has defended one yet.** On a real server the operator's trial has been run on a built platform and on the natural salt flats: the soldiers walk in, shoot and open walls with their charges, and the ground came back without a single column changed. Whether it is fun, and whether the balance is right with somebody fighting, is not known. It is closed until an operator types `/dune_siege on`.
+
+The player rents a plot on Arrakis for 60 solari, builds on it with his own blocks, hires guards for 8 solari each, and calls the assault himself with `/dune_siege`. The House, the side and the method of the enemy are known from the start. There is one strongpoint on the server at a time, and one wave per plot.
+
+| Doctrine | What it does | What stops it |
+| --- | --- | --- |
+| Mass on foot | Breaks nothing. Looks for the shortest way in, and turns back to another one when the ground changes | A long, watched way in |
+| Sappers | A few men carry three charges and open the wall in their way | Thickness, and the fall of the carriers |
+
+A charge opens one block deep: the three of them pass a wall 3 blocks thick, not 4. Against a thicker one they spend them all and then look for a way in on foot.
+
+- **The end.** The army wins when it stands in the middle for 15 seconds with no defender there. The strongpoint holds if every enemy falls or after five minutes. A walkable way in, two blocks high, must be left: without one the assault is refused, because a closed box beats men on foot every time.
+- **The orders.** Each man gets a direct order beyond the wall, never a waypoint inside the hole: on the test bench that was the only version in which everybody came through. In one second at most one man of each squad gets a new order. A marching man does not leave his road for a guard behind a wall, and one who gains no ground for 8 seconds is sent to a nearer place on it. A road looked for again is worked out over several ticks.
+- **What the army may break.** Only blocks set down on the plot during the lease, kept in a list, never a block that holds something, never outside the plot, at most four blocks a second. Sand, doors, chests, machines and anything that falls or explodes cannot be placed.
+- **Where.** At least 250 blocks from any colony, claimed chunk, player base known to the server, outpost or spawn. If any of these cannot be read, the answer is no. The ground must be natural and nearly flat, and it goes back to what it was, a few blocks a second.
+- **What it costs.** A strongpoint that falls gives back half of its blocks. In every other case all of them come back. The blocks go to the holder of the plot, whoever placed them. A strongpoint that holds gives the lease back, and pays 100 solari the first time against each doctrine, then 20, to those who were there for at least half of the fight.
+- **Interrupted.** After a restart, or when nobody is near for 60 seconds and the holder has left the server, the assault is called off with no winner, the walls come back, and it never starts again by itself. If the holder is in the game but nobody defends for 60 seconds, the strongpoint is lost. A plot whose holder stays away for two real days is given back with everything on it.
+- **Size.** The number of enemies follows the players present, up to 24, with at most 12 hired guards and 1200 blocks.
+- **The report.** It says by which opening they came in, which blocks no enemy went near, which guards never had a target, and what still stood.
+- **Trial by an operator.** `/dune_siege robot <open|gate|winding|thick|keep> <mass|sappers> [x z]` builds a reference defence, launches the assault without a player, writes the result in the server log and takes everything away. `/dune_siege check` and `/dune_siege stop` go with it.
+- **Balance (a rough model, not a measure).** With ten men and no player fighting, the open ground and the single gate fall to both armies, the winding way stops the mass but not the sappers, and three rings stop both. With fifteen men or more the hired guards alone never hold.
+- **Seen in the trials (ten men, hired guards alone, one or two runs each, so not a balance).** On the natural salt the single gate fell in 21 seconds to both armies. On the platform, with the same soldiers, the mass took the winding way in 42 seconds, and the three rings once in two runs. The model above is therefore too kind to the guards.
+- **Weak points to look at in the game.** The call of the assault holds the server for 0.1 to 0.3 second, once. Hired guards are weak. A sandstorm may leave sand on the plot. Building again for each wave may be tiring.
+- **Left for later:** several waves, other doctrines, machines of war, saved plans.
+
 ## 7. One long loop per profile
 
 | Profile | Loop | Needs from others |

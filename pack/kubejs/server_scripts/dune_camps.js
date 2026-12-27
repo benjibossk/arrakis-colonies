@@ -304,6 +304,7 @@ const essayerCamp = (p, force, camps, f) => {
   if (!force && !surSable(p.level, x, z)) return null
   if (dim == LAND_DIM && landNear(s, x, z, 48)) return null
   if (dim == LAND_DIM && typeof landsHolds == 'function' && landsHolds(s, x, z, 80)) return null
+  if (dim == LAND_DIM && typeof sgeHolds == 'function' && sgeHolds(s, x, z, 80)) return null
   const id = String(campNow(s)) + '_' + Math.floor(Math.random() * 1000)
   if (DUNE_CAMPS[f].chapter) construireChapitre(s, dim, x, z, id)
   else construireCamp(s, dim, x, z, id, f)

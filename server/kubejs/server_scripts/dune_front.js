@@ -57,6 +57,7 @@ function frontColonies(s) {
   } catch (err) { console.warn('front: colonies not read: ' + err) }
   // the outposts (dune_outpost.js) are kept clear like a colony
   if (typeof outpostPoints == 'function') outpostPoints(s).forEach(q => out.push(q))
+  if (typeof sgePoints == 'function') sgePoints(s).forEach(q => out.push(q))
   return out
 }
 const frontClear = (colonies, x, z) => !colonies.some(c => Math.hypot(c.x - x, c.z - z) < 250)

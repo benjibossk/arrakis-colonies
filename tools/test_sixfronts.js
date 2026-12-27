@@ -364,7 +364,7 @@ function world(aim, more) {
     wakeStart: () => { w.wakes.push('on'); return 7 }, wakeDrop: () => { w.wakes.push('off') }, addRep: noop, followFront: noop }
   for (const n of ['ServerEvents', 'EntityEvents', 'BlockEvents', 'ItemEvents', 'PlayerEvents']) box[n] = on(n)
   const game = vm.createContext(box)
-  vm.runInContext(['dune_war_engine.js', 'dune_front_engine.js', 'dune_sixfronts_engine.js', 'dune_front.js', 'dune_sixfronts.js'].concat(more || []).map(read).join(';\n') +
+  vm.runInContext(['dune_facing.js', 'dune_war_engine.js', 'dune_front_engine.js', 'dune_sixfronts_engine.js', 'dune_front.js', 'dune_sixfronts.js'].concat(more || []).map(read).join(';\n') +
     ';this.api = { frontMem, sixMem, frontBegin, frontAddSquad, frontStart, sixApply, sixScores, sixAsk, sixReady, sixCard, sixScout, sixRoadAt, sixGuide, frontPostAt, SIX_LOOKS }', game)
   const A = game.api, st = JSON.parse(JSON.stringify(open(aim)))
   Object.keys(st.front.need).forEach(k => { st.front.have[k] = st.front.need[k] })

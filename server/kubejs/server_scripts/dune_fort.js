@@ -10,6 +10,17 @@ const FRT_AIR = ['minecraft:air', 'minecraft:cave_air']
 const FRT_NATURAL = /(sand|sandstone|stone|terracotta|gravel|dirt|rock|salt|clay|calcite|packed_mud|dripstone_block)$/, FRT_BUILT = /(smooth|cut|chiseled|polished|cobble)/
 const FRT_FALL = 3              // a stair this high above the ground beside it gets a rail
 const FRT_PANS = 'minecraft:smooth_quartz'   // the salt pans; also the hull of a frigate, which is hollow under its skin
+// salt pans with four solid blocks under them: ground, though smooth
+const frtPanned = (s, dim, x, y, z) => [2, 3, 4, 5].every(d => FRT_AIR.indexOf(opsBlockId(s, dim, x, y - d, z)) < 0)
+// what the square is made of. The ridges of dried salt that cover the pans are slabs lying on calcite, sometimes one
+// ridge over another (salt_crust, tools/gen_scenery.py): they count as calcite, a slab over anything else stays a slab
+const FRT_CRUST = 'minecraft:smooth_quartz_slab', FRT_CRUSTS = 6 // blocks looked through
+const frtSoil = (s, dim, x, y, z) => {
+  let top = opsBlockId(s, dim, x, y - 1, z), bed = top, down = 1
+  if (top != FRT_CRUST) return top
+  while (down < FRT_CRUSTS && (bed == FRT_CRUST || bed == FRT_PANS)) bed = opsBlockId(s, dim, x, y - ++down, z)
+  return bed == 'minecraft:calcite' ? bed : top
+}
 const FRT_PLANTS = /(dead_bush|short_grass|tall_grass|fern|sapling)$/   // may stay under a floor: a fort only fills air
 const FRT_LOOSE = /(sand|gravel)$/   // what caves in when it lies on a void
 const FRT_SLICE = 120           // blocks put or taken back in a second
@@ -155,6 +166,7 @@ function frtTowns(s, dim) {
   return towns
 }
 function frtFree(s, st, dim, x, z, towns) {
+  if (dim == 'dune:arrakis' && typeof sgeHolds == 'function' && sgeHolds(s, x, z, 100)) return false
   if (towns.some(c => Math.hypot(c[0] - x, c[1] - z) < FRT_CLEAR)) return false
   if (st.runs.concat(st.trash).some(run => run.dim == dim && Math.hypot(frtMid(run).x - x, frtMid(run).z - z) < 70)) return false
   let claims = ImmClaims.api()   // dune_immersion.js
@@ -228,8 +240,8 @@ function frtMeasure(s, st, dim, plan, x0, z0, towns, sand) {
   }
   const clear = (x, y, z) => FRT_AIR.indexOf(opsBlockId(s, dim, x, y, z)) >= 0
   const ground = (x, z, y) => {
-    let id = opsBlockId(s, dim, x, y - 1, z)
-    if (id == FRT_PANS) return [2, 3, 4, 5].every(d => !clear(x, y - d, z))
+    let id = frtSoil(s, dim, x, y, z)
+    if (id == FRT_PANS) return frtPanned(s, dim, x, y, z)
     return FRT_NATURAL.test(id) && !FRT_BUILT.test(id) && (sand || !/sand$/.test(id))
   }
   const plain = (x, z, y) => ground(x, z, y) && [y, y + 1, y + 2].every(up => clear(x, up, z))
