@@ -78,6 +78,24 @@ The "First Flight" quest (ships chapter) sums up these steps in game.
 The sandbike, the buggy and the ornithopter are ready-made vehicles crafted as items; they burn fuel
 and, like every other craft, stay on their planet. Sneak and hit one empty-handed to pack it up.
 
+## What the worm hears of your own crafts
+
+Any craft built with Create Aeronautics is heard on open sand like the ready-made vehicles, whether its passengers sit
+or stand. Checked with automatic tests only: **not played yet**.
+
+| What it does | What happens |
+|---|---|
+| Rolls or slides on the sand, at 2 blocks per second or more | raises the worm sign of everybody aboard |
+| Takes off (more than 3 blocks up for 3 seconds) or lands | calls the worm, like an ornithopter |
+| Engine on, up to 12 blocks above the sand, not rolling | warning after 15 seconds, worm after 30 |
+| Flies higher, stands with the engine off, or is on rock | nothing; running on the deck in flight is silent too |
+
+- "Engine on" means that something of Create turns aboard (engine, shaft, propeller, wheel; an overloaded shaft does
+  not turn), or that a hot air burner or a steam vent is lit. A creative motor turns all the time, even parked.
+- The engine is only heard while somebody is aboard.
+- A craft in several parts joined by a bearing is judged by the part the player is on.
+- `sable:sub_level` in the vehicle blacklist of the `dune_worms` config silences the rolling, not the other noises.
+
 ## Crews and decks (planned)
 
 Decided on 2026-12-24 from the reference study (books, films, games). The ships of the pack today stay as they are.

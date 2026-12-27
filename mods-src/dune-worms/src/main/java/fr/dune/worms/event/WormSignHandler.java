@@ -5,6 +5,7 @@ import fr.dune.worms.DuneWorms;
 import fr.dune.worms.capabilities.wormsign.WormSign;
 import fr.dune.worms.capabilities.wormsign.ModAttachments;
 import fr.dune.worms.config.ServerConfigs;
+import fr.dune.worms.craft.Crafts;
 import fr.dune.worms.entity.IK.worm.WormChainEntity;
 import fr.dune.worms.entity.ModEntities;
 import fr.dune.worms.sound.ModSounds;
@@ -68,13 +69,24 @@ public class WormSignHandler {
             }
 
             if (ws.getSignTimer() < 200) {
-                if (player.isPassenger()) {
-                    Entity vehicle = player.getVehicle();
-                    if (vehicle != null && isVehicleAllowed(vehicle)) {
-                        handleVehicleTrigger(vehicle, player, ws);
+                Crafts.Ride ride = Crafts.ride(player);
+                // getting on or off is not a move of the vehicle
+                if (ride != Crafts.Ride.NONE || !player.isPassenger()) LAST_VEHICLE_POS.remove(player.getUUID());
+
+                if (ride == Crafts.Ride.ROLLING) {
+                    // a craft built by players: heard by everyone aboard, seated or standing
+                    if (ServerConfigs.isVehicleAllowed(Crafts.CONFIG_ID)) {
+                        incrementWormSign(ServerConfigs.VEHICLE_TRIGGER_MULTIPLIER.get(), player, ws);
                     }
-                } else if (player.isSprinting()) {
-                    handlePlayerSprintTrigger(player, ws);
+                } else if (Crafts.ownNoise(ride, player)) {
+                    if (player.isPassenger()) {
+                        Entity vehicle = player.getVehicle();
+                        if (vehicle != null && isVehicleAllowed(vehicle)) {
+                            handleVehicleTrigger(vehicle, player, ws);
+                        }
+                    } else if (player.isSprinting()) {
+                        handlePlayerSprintTrigger(player, ws);
+                    }
                 }
 
                 ws.addThisJumpTime(1);
@@ -101,6 +113,7 @@ public class WormSignHandler {
     public static void onPlayerJump(LivingEvent.LivingJumpEvent event) {
         if (event.getEntity().level().isClientSide()) return;
         if (!(event.getEntity() instanceof Player player)) return;
+        if (Crafts.ride(player) == Crafts.Ride.FLYING) return;
 
         int softBoots = featherFalling(player);
         if (!isDesertBiome(player.getServer().getLevel(player.level().dimension()), player.blockPosition())

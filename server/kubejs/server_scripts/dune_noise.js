@@ -1,6 +1,7 @@
 // Machines and the worm. On open sand, a ship or an ornithopter calls the worm when it lands, when it takes off, and
 // when somebody keeps its engines running close to the ground; so do drills at work in the spice.
-// Ships and drills are heard by the dune_ships mod (Noise.java); the vehicles of dune_vehicles are watched here.
+// Ships and drills are heard by the dune_ships mod (Noise.java); the vehicles of dune_vehicles are watched here,
+// and the crafts built by players in dune_noise_crafts.js.
 // Ground vehicles on the move already raise the worm sign of their driver (dune_vehicles); here, only standing ones count.
 
 const NOISE_WARN = 15, NOISE_CALL = 30          // seconds at the controls, close to the sand
@@ -103,6 +104,7 @@ ServerEvents.tick(e => {
     if (kind == 'engine') { if (pilot != null && !heard[String(pilot.uuid)]) { heard[String(pilot.uuid)] = true; noiseEngine(pilot) } return }
     noiseCall(noisePrey(pilot) ? pilot : noiseNearest(level, x, z, NOISE_NEAR), kind)
   })
+  noiseCrafts(heard)
   e.server.players.forEach(p => {
     let k = String(p.uuid)
     noiseVehicle(p, heard)

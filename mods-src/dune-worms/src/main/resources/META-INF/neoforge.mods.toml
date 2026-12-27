@@ -29,6 +29,14 @@ versionRange = "[4.7,5)"
 ordering = "AFTER"
 side = "BOTH"
 
+# Without Sable the worms do not look for crafts built by players.
+[[dependencies.dune_worms]]
+modId = "sable"
+type = "optional"
+versionRange = "[2.0.6,)"
+ordering = "AFTER"
+side = "BOTH"
+
 # Both mods would hunt the same players, and this one takes over the old registry names.
 [[dependencies.dune_worms]]
 modId = "sandworm_mod"

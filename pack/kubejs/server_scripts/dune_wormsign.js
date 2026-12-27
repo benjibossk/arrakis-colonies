@@ -140,7 +140,8 @@ ServerEvents.tick(e => {
 // The worm sign of the mod (sprint, regular jumps, driving) calls its worm the same way
 if (duneWakes != null) duneWakes.setCaller(p => {
   if (!wormWorld(p)) return false
-  callWorm(p, p.vehicle ? 'drive' : 'walk', p.vehicle ? noiseReach : null)
+  const rides = p.vehicle != null || noiseAboard(p)      // seated, or standing on a craft built by players
+  callWorm(p, rides ? 'drive' : 'walk', rides ? noiseReach : null)
   return true
 })
 

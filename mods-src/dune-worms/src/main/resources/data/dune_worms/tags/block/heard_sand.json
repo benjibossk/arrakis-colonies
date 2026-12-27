@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:sand",
+    "minecraft:red_sand",
+    { "id": "dunemm:spice_sand", "required": false },
+    { "id": "dunemm:rocksand", "required": false },
+    { "id": "dune:drum_sand", "required": false },
+    { "id": "dune:soft_sand", "required": false }
+  ]
+}
