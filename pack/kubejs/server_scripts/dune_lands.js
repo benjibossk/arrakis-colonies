@@ -167,7 +167,7 @@ function landsTable(s, p) {
     p.tell(TR('lnd.prize.' + landsPrize(st, house, land, foes)).color('gray'))
     p.tell(TR('lnd.foe', landsHouse(foe), TR('lnd.temper.' + landsTemper(landsTemperOf(st)(foe)))).color('gray'))
     if (shut == 'done') p.tell(TR('lnd.no.done', d.done[landsKey(house, land)].day + LANDS_REST - st.day).color('dark_gray'))
-    if (!shut) dvTellraw(s, p, [dvButton('lnd.button.open', 'green', '/dune_lands open ' + land)])
+    if (!shut) dvTellraw(s, p, [dvButton('lnd.button.open', 'green', '/dune_lands open ' + land, TO('war.land.' + land))])
   })
   landsTold(d, house).forEach(a => landsAsk(s, p, a))
 }

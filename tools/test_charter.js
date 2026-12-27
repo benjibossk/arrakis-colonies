@@ -772,6 +772,15 @@ console.log('walk of 130 blocks, [seconds, crates lost] with the right gesture t
 console.log('merchants, solari per voyage [first, 2 to 4, 11 to 40]:')
 Object.keys(seen.merchants).forEach(k => console.log('  ' + k + ': ' + JSON.stringify(seen.merchants[k])))
 console.log('voyages until both stories end:', JSON.stringify(seen.story), ' a whole voyage on the false server:', JSON.stringify(seen.voyage))
+// The buttons that load a crate are gathered in one window, away from their line: each one names its goods, in every language
+{
+  const src = read('dune_charter.js')
+  ;['more', 'less'].forEach(q => assert(src.indexOf(`'/dune_charter ${q} ' + k, chrGoods(k))`) >= 0, `the ${q} buttons of the hold are all alike`))
+  'en_us de_de es_es fr_fr it_it ja_jp ko_kr pl_pl pt_br ru_ru zh_cn'.split(' ').forEach(l => {
+    const text = JSON.parse(read('../assets/dune/lang/' + l + '.json'))
+    ;['more', 'less'].forEach(q => assert(text['dune.chr.b.' + q].indexOf('%s') > 0, `${l}: the ${q} button does not name its goods`))
+  })
+}
 const real = fs.readFileSync
 let missed = 0
 DEFECTS.forEach(([name, file, from, to]) => {

@@ -764,3 +764,22 @@ console.log(`lands ok, ${DEFECTS.length} defects put back and all seen`)
   mine = null; on = true; go(); if (ran != 2) throw new Error('the lands stay shut after /dune_lands on')
   if (!/scheduleInTicks\(1, \(\) => landsGate\(/.test(src)) throw new Error('a command of the lands goes round the gate')
 }
+
+// the card of the lands: one button for each land, each naming its land in every language
+{
+  const src = fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_lands.js'), 'utf8')
+  if (!/'\/dune_lands open ' \+ land, TO\('war\.land\.' \+ land\)/.test(src)) throw new Error('the buttons that prepare a land are all alike')
+  const dir = path.join(__dirname, '../server/kubejs/assets/dune/lang')
+  fs.readdirSync(dir).forEach(f => { if (JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))['dune.lnd.button.open'].indexOf('%s') < 0) throw new Error(f + ': the button that prepares a land has no room for its name') })
+}
+
+// the war table keeps the way to an operation already begun, even once the lands are closed
+{
+  const src = fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_war.js'), 'utf8')
+  const from = src.indexOf('  const row = [warBoardButton()'), cut = src.slice(from, src.indexOf('dvTellraw(s, p, row)', from))
+  const shown = (on, mine) => vm.runInContext('(() => {' + cut + 'return row.indexOf("lnd.button.card") >= 0})()',
+    vm.createContext({ warBoardButton: () => 'board', dvButton: k => k, landsLive: () => on, landsMine: () => mine, s: {}, p: {} }))
+  if (shown(false, null)) throw new Error('the war table shows the closed lands')
+  if (!shown(true, null)) throw new Error('the war table does not show the open lands')
+  if (!shown(false, {})) throw new Error('the war table loses an operation already begun')
+}

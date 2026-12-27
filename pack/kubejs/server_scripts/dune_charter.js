@@ -64,7 +64,7 @@ function chrLoadCard(s, p, t) {
   if (!t.errand) CHR_KEYS.filter(k => CHR_CARGO[k].from.indexOf(t.from) >= 0).forEach(k => {
     let sale = chrNext(o, t, k, book, now, chrDemand(news, k, t.to).x)
     let row = [Object.assign(TO('chr.row', chrGoods(k), String(t.load[k]), String(CHR_CARGO[k].cost), String(sale)), { color: 'yellow' })]
-    if (mine) row = row.concat(['  ', dvButton('chr.b.more', 'green', '/dune_charter more ' + k), ' ', dvButton('chr.b.less', 'gray', '/dune_charter less ' + k)])
+    if (mine) row = row.concat(['  ', dvButton('chr.b.more', 'green', '/dune_charter more ' + k, chrGoods(k)), ' ', dvButton('chr.b.less', 'gray', '/dune_charter less ' + k, chrGoods(k))])
     dvTellraw(s, p, row)
   })
   const need = chrNeed(o, t.to)
