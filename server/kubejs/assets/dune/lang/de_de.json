@@ -8140,7 +8140,7 @@
   "dune.vet.button.go": "[An die Front schicken]",
   "dune.vet.none": "Noch hat keiner deiner Soldaten einen Namen. Führe einen Trupp an der Front: Was ein Mann dort wirklich tut, kann ihm einen geben.",
   "dune.vet.line": "%s - %s - %s",
-  "dune.vet.risk": "Er kann an deiner Seite oder an der Front sterben. Der Tod ist endgültig.",
+  "dune.vet.risk": "Er kann sterben. An der Front sofort. Draußen wirft ihn der erste tödliche Treffer zu Boden und du kannst ihm aufhelfen; der zweite tötet ihn.",
   "dune.vet.joins": "%s nimmt seinen Platz in deinem Trupp %s ein.",
   "dune.vet.report": "%s: %s",
   "dune.vet.back": "%s ist von der Front zurück.",
@@ -8220,5 +8220,13 @@
   "dune.vet.end.civilian": "[Zivilist]",
   "dune.vet.tell.officer": "Er führt bei jedem Einsatz deinen ersten Trupp: ein Viertel mehr Leben. Er ersetzt deinen jetzigen Offizier. Er begleitet dich nicht mehr.",
   "dune.vet.tell.teacher": "Er bleibt in dieser Kaserne: jeden Kriegstag ein Trupp mehr.",
-  "dune.vet.tell.civilian": "Er legt die Waffen nieder. Er schickt 8 Brote und 4 Wasser zu jedem neuen Einsatz deines Hauses."
+  "dune.vet.tell.civilian": "Er legt die Waffen nieder. Er schickt 8 Brote und 4 Wasser zu jedem neuen Einsatz deines Hauses.",
+  "dune.vet.down": "%s liegt am Boden! Bleib %s Sekunden neben ihm, um ihm aufzuhelfen. In %s Sekunden stirbt er.",
+  "dune.vet.down.bar": "%s liegt am Boden. Er stirbt in %s s: bleib neben ihm",
+  "dune.vet.lift": "Du hilfst %s auf: %s von %s s, bleib hier",
+  "dune.vet.up": "%s steht wieder, mit halber Gesundheit. Nach diesem Ausflug ruht er, Kriegstage: %s. Noch ein tödlicher Treffer tötet ihn.",
+  "dune.vet.state.down": "am Boden, stirbt in %s s",
+  "dune.vet.no.down": "Er liegt am Boden. Bleib neben ihm, um ihm aufzuhelfen.",
+  "dune.vet.health": "Gesundheit: %s von 100. Ein Drittel kommt je Kriegstag in der Stadt zurück.",
+  "dune.vet.news.home": "%s ist heimgegangen, während du weg warst."
 }

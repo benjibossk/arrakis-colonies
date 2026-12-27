@@ -8140,7 +8140,7 @@
   "dune.vet.button.go": "[Enviar ao front]",
   "dune.vet.none": "Nenhum dos seus soldados tem nome ainda. Lidere um esquadrão no front: o que um homem faz lá de verdade pode lhe dar um.",
   "dune.vet.line": "%s - %s - %s",
-  "dune.vet.risk": "Ele pode morrer ao seu lado ou no front. A morte é definitiva.",
+  "dune.vet.risk": "Ele pode morrer. No front, na hora. Fora, o primeiro golpe mortal o derruba e você pode levantá-lo; o segundo o mata.",
   "dune.vet.joins": "%s assume seu lugar no seu esquadrão %s.",
   "dune.vet.report": "%s: %s",
   "dune.vet.back": "%s voltou do front.",
@@ -8220,5 +8220,13 @@
   "dune.vet.end.civilian": "[Civil]",
   "dune.vet.tell.officer": "Ele lidera seu primeiro esquadrão em cada operação: um quarto a mais de vida. Substitui seu oficial atual. Não acompanha mais você.",
   "dune.vet.tell.teacher": "Ele fica neste quartel: um esquadrão a mais por dia de guerra.",
-  "dune.vet.tell.civilian": "Ele larga as armas. Envia 8 pães e 4 águas a cada nova operação da sua Casa."
+  "dune.vet.tell.civilian": "Ele larga as armas. Envia 8 pães e 4 águas a cada nova operação da sua Casa.",
+  "dune.vet.down": "%s caiu! Fique ao lado dele por %s segundos para levantá-lo. Em %s segundos ele morre.",
+  "dune.vet.down.bar": "%s está caído. Ele morre em %s s: fique ao lado dele",
+  "dune.vet.lift": "Levantando %s: %s de %s s, fique aqui",
+  "dune.vet.up": "%s está de pé de novo, com metade da saúde. Depois desta saída ele descansa, dias de guerra: %s. Outro golpe mortal o mata.",
+  "dune.vet.state.down": "caído, morre em %s s",
+  "dune.vet.no.down": "Ele está caído. Fique ao lado dele para levantá-lo.",
+  "dune.vet.health": "Saúde: %s de 100. Um terço volta a cada dia de guerra na cidade.",
+  "dune.vet.news.home": "%s voltou para casa enquanto você estava fora."
 }

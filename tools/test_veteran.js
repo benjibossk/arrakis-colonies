@@ -4,7 +4,8 @@ const assert = require('assert'), vm = require('vm')
 const { makeWorld, boot, player, seconds, kill, tagged, restart, read } = require('./fake_game.js')
 const ENGINE = read('dune_veteran_engine.js')
 const RULES = ['VET_MEN', 'VET_MAX', 'VET_WITH', 'VET_STORIES', 'VET_ENDS', 'VET_HURT', 'vetLog', 'vetWatch', 'vetDid', 'vetScar', 'vetBad', 'vetNew', 'vetOf', 'vetEach', 'vetFind', 'vetFit',
-  'vetWhere', 'vetBest', 'vetName', 'vetFall', 'vetGo', 'vetTakes', 'vetWalk', 'vetAsks', 'vetPick', 'vetTask', 'vetDone', 'vetMay', 'vetEndNo', 'vetEnd', 'vetGifts', 'vetBody']
+  'vetWhere', 'vetBest', 'vetName', 'vetFall', 'vetGo', 'vetTakes', 'vetWalk', 'vetAsks', 'vetPick', 'vetTask', 'vetDone', 'vetMay', 'vetEndNo', 'vetEnd', 'vetGifts', 'vetBody',
+  'vetHp', 'vetRest', 'vetDrop', 'vetLie', 'vetNote', 'vetNews', 'vetGrade', 'vetStands', 'VET_FLAT']
 const rulesOf = text => { const c = vm.createContext({}); vm.runInContext(text + `;this.R = { ${RULES.join(', ')} }`, c); return c.R }
 const same = (a, b, m) => assert.deepStrictEqual(JSON.parse(JSON.stringify(a)), b, m)
 
@@ -36,6 +37,33 @@ function rules(R) {
   const ids = new Set()
   for (let id = 1; id <= 500; id++) for (const view of [true, false]) ids.add(R.vetBody({ id, key: 'teyo' }, view).join())
   assert.strictEqual(ids.size, 1000)
+
+  // on the ground: 30 seconds, four of them beside him raise him, once for each outing
+  const d = R.vetNew(), m = R.vetName(d, 'p', 'p', { trait: 'steady', n: 1, r: { troop: 't', min: 1, by: '' } }, { house: '', foe: '' }, 1), spot = { x: 1, y: 2, z: 3 }
+  assert(!R.vetDrop(m, spot), 'only outside'); R.vetWalk(d, 'p', m, 1)
+  assert(R.vetDrop(m, spot)); let t = 0, end = ''
+  while (!end) { t++; end = R.vetLie(m, false, 1) }
+  same([t, end], [30, 'dead'])
+  R.vetRest(m, 1); m.hp = 1; R.vetWalk(d, 'p', m, 1); assert(R.vetDrop(m, spot))
+  for (let i = 0; i < 29; i++) R.vetLie(m, false, 1)
+  for (let i = 0; i < 3; i++) assert.strictEqual(R.vetLie(m, true, 1), '')
+  same([m.down.t, R.vetLie(m, true, 1), m.down, m.hurt, m.hp], [1, 'up', null, 4, 0.5])
+  assert(!R.vetDrop(m, spot), 'a second time he dies')
+  // his health: his own from one outing to the next, a third for each war day at home
+  R.vetRest(m, 1)
+  same([1, 2, 3, 9].map(day => Math.round(R.vetHp(m, day) * 100)), [50, 83, 100, 100])
+  assert.strictEqual(R.vetWalk(d, 'p', m, 4), ''); assert(m.hp == 1 && !m.fell, 'a new outing')
+  m.hp = 0.2; assert.strictEqual(R.vetHp(m, 50), 0.2, 'no rest outside')
+  // news: once each
+  R.vetNote(d, 'p', 'home', m); R.vetNote(d, 'p', 'home', m); R.vetNote(d, 'p', 'fell', m)
+  same([R.vetNews(d, 'p').map(x => x.k), R.vetNews(d, 'p').length, R.vetNews(d, 'nobody').length], [['home', 'fell'], 0, 0])
+  // ground: flat before rough, water last, and never on top of each other
+  const g = x => R.vetGrade(Object.assign({ near: 3, wide: 6, level: 0, wet: false, rock: false, close: false }, x))
+  assert(g({}) <= R.VET_FLAT && g({}) < g({ rock: true }) && g({ rock: true }) < g({ near: 12 }) && g({ near: 15, wide: 40, rock: true, close: true }) < g({ wet: true }) && g({}) < g({ level: 9 }))
+  const free = []; for (let x = -10; x <= 10; x++) for (let z = -10; z <= 10; z++) free.push({ x, y: x < 0 ? 64 : 74, z })
+  const five = R.vetStands(free, { x: 0, y: 70, z: 0 }, 64, 5)
+  assert(five.length == 5 && five.every(q => q.y == 64), 'on the level of the player')
+  five.forEach((a, i) => five.slice(i + 1).forEach(b => assert(Math.hypot(a.x - b.x, a.z - b.z) >= 2)))
 }
 
 // ---------- 1,000 battles ----------
@@ -135,7 +163,7 @@ function twelve(R) {
 
 // ---------- the game ----------
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_company_engine.js', 'dune_war_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js', 'dune_outpost.js', 'dune_company.js', 'dune_veteran_engine.js', 'dune_veteran.js']
-const NAMES = ['frontForceOpen', 'frontHandIn', 'frontCommandGroup', 'frontCard', 'warGet', 'warPut', 'frontMem', 'frontEnd', 'frontReopen', 'companyGet', 'companyLeft', 'vetGet', 'vetPut', 'vetAct', 'vetTalk', 'vetCard', 'vetWall', 'vetName', 'vetMem', 'vetBody',
+const NAMES = ['frontForceOpen', 'frontHandIn', 'frontCommandGroup', 'frontCard', 'warGet', 'warPut', 'frontMem', 'frontEnd', 'frontReopen', 'companyGet', 'companyLeft', 'vetGet', 'vetPut', 'vetAct', 'vetTalk', 'vetCard', 'vetWall', 'vetName', 'vetMem', 'vetSoldier', 'VET_SESSION', 'vetBody',
   'vetStand', 'vetFight', 'vetSteady', 'vetOrdered', 'followHelp', 'followFront', 'vetSpot', 'frontLevel']
 const TROOP = 'dune_creatures:atreides_trooper'
 function game(swap) {
@@ -220,7 +248,8 @@ function game(swap) {
   g.vetAct(s, p, 3, 'home'); g.vetAct(s, p, 1, 'come'); goTo(man(1)); run(3); p.x = man(1).meet.x; p.z = man(1).meet.z; run(4)
   assert.strictEqual(tagged(w, 'vet_foe').length, 3)
   kill(w, api, tagged(w, 'vetm_1').filter(e => e.tags.contains('vet_walk'))[0])
-  assert.strictEqual(man(1).end, 'fallen'); run(8)
+  assert(man(1).down && !man(1).end, 'down, not dead'); run(31)
+  assert.strictEqual(man(1).end, 'fallen'); assert(p.told.includes('vet.fell')); run(8)
   assert(!tagged(w, 'vetm_1').some(e => e.tags.contains('vet_man') || e.tags.contains('vet_view')))
   g.vetAct(s, p, 1, 'come'); assert.strictEqual(p.told.pop(), 'vet.no.none'); g.vetTalk(s, p, 1); g.vetWall(s, p)
   g.vetAct(s, p, 2, 'home'); p.x = 1000; p.z = 1000; run(8); assert.strictEqual(tagged(w, 'vet_foe').length, 0, 'nobody stays at the meeting')
@@ -287,6 +316,115 @@ function game(swap) {
   clean('commands')
 }
 
+// ---------- outside: the ground, the health, the news, the meeting place ----------
+function outside(view) {
+  const w = makeWorld(9), extra = { directionKey: () => 'dir.0' }
+  let api = boot(w, FILES, NAMES, extra), g = api.g, s = api.s
+  w.colonies.push({ id: 1, x: 1000, z: 1000, owner: '', buildings: [['barracks', 3]] })
+  const p = player(w, 'p0', 1000, 1000)
+  w.colonies[0].owner = p.uuid
+  const link = () => { g = api.g; s = api.s; p.server = s; p.level = Object.assign(Object.create(g.frontLevel(s)), { dimension: p.level.dimension }) }
+  const again = () => { api = restart(w, FILES, NAMES, extra); link() }
+  link()
+  const run = n => seconds(w, api, n), man = () => g.vetGet(s).by[p.uuid].men[0], body = () => tagged(w, 'vet_walk')
+  const act = (...a) => { p.told.length = 0; g.vetAct(s, p, 1, ...a); return p.told[p.told.length - 1] }
+  const day = n => { const st = g.warGet(s); st.day += n; g.warPut(s, st) }
+  const login = () => { p.told.length = 0; api.fire('PlayerEvents.loggedIn', { player: p, server: s }); run(6); return p.told.filter(k => /news|fell/.test(k)) }
+  const away = () => { w.players = [] }, back = () => { w.players = [p] }
+  const d = g.vetGet(s); g.vetName(d, p.uuid, 'p0', { trait: 'steady', n: 9, r: { troop: 'atreides_trooper', by: 'blade', min: 1 } }, { house: 'atreides', foe: 'harkonnen' }, g.warGet(s).day); g.vetPut(s, d)
+  const out = () => { act('come'); p.x = 1130; p.z = 1000; run(6); assert.strictEqual(body().length, 1) }
+
+  // health: home and come again is no cure
+  out(); assert.strictEqual(body()[0].hp, 20); body()[0].hp = 8; act('home'); out()
+  assert.strictEqual(body()[0].hp, 8, 'the same health')
+  body()[0].hp = 5; run(1); p.x = 1075; run(6); assert.strictEqual(body().length, 0); p.x = 1130; run(6); assert.strictEqual(body()[0].hp, 5, 'the edge of the town heals nobody')
+  body()[0].hp = 4; run(1); again(); run(6); assert.strictEqual(body()[0].hp, 4, 'nor a restart')
+  p.x = 1000; act('home'); day(1); g.vetTalk(s, p, 1); assert(p.told.includes('vet.health')); out(); assert(Math.abs(body()[0].hp - 10.67) < 0.1, 'a third for a war day: ' + body()[0].hp)
+  act('home'); day(2); out(); assert.strictEqual(body()[0].hp, 20)
+
+  // the news: he went home while his player was away, told once, a restart does not lose it
+  away(); run(6); assert(!man().walk); again(); back(); link()
+  assert.deepStrictEqual(login(), ['vet.news.home']); assert.deepStrictEqual(login(), [], 'once')
+  out(); again(); away(); run(6); assert.strictEqual(body().length, 0, 'no body outside'); assert(!man().walk)
+  back(); link(); again(); assert.deepStrictEqual(login(), ['vet.news.home'], 'after a restart outside'); assert.deepStrictEqual(login(), [])
+
+  // down: told, struck no more, the enemies turn to the player
+  out(); p.told.length = 0
+  g.vetSoldier(s, { all: 0 }, 'brigand', 'theirs', { x: 1132, y: 64, z: 1000 }, 'hold', null, `Tags:["dune_vet","vet_foe","vetm_1","${g.VET_SESSION}"]`)
+  const foe = w.entities[w.entities.length - 1]
+  kill(w, api, body()[0])
+  const he = body()[0]
+  assert(he && he.isNoAi() && he.isInvulnerable() && man().down && !man().end, 'down'); assert.deepStrictEqual(p.told, ['vet.down'])
+  assert.deepStrictEqual([foe.order, foe.to.x], ['attack', p.x]); foe.discard()
+  kill(w, api, he); assert(man().down, 'nobody strikes him')
+  assert.strictEqual(act('home'), 'vet.no.down')
+  p.x = he.x + 20; run(10); assert(man().down.t >= 19 && man().down.t <= 21, 'the time runs: ' + man().down.t); assert(w.bars.some(b => /vet\.down\.bar/.test(b)))
+  // a restart while he is down: the same place, the same time left; it stands still while his player is away
+  const lay = man().down
+  again(); away(); run(40); assert.strictEqual(JSON.stringify(man().down), JSON.stringify(lay), 'time waits for the player'); back(); link(); p.told.length = 0; run(5)
+  assert.strictEqual(body().length, 1); assert(body()[0].isNoAi() && body()[0].isInvulnerable()); assert.deepStrictEqual([body()[0].x, body()[0].z], [lay.x, lay.z]); assert(p.told.includes('vet.down'))
+  assert(man().down.t < lay.t, 'then it runs again')
+  // raised: wounded, and he goes on
+  p.x = lay.x + 2; p.z = lay.z; run(2); assert(man().down, 'a few seconds'); p.x += 20; run(1); p.x -= 20; run(3); assert(man().down, 'without leaving'); run(2)
+  assert(!man().down && man().walk && man().hurt == g.warGet(s).day + 3); assert(p.told.includes('vet.up'))
+  assert(!body()[0].isNoAi() && !body()[0].isInvulnerable() && body()[0].hp == 10); run(2); assert.strictEqual(body()[0].order, 'follow')
+  // the second blow of the outing
+  if (view != 'raised') { kill(w, api, body()[0]); assert.strictEqual(man().end, 'fallen', 'once for each outing'); run(6); assert(!body().length) }
+  assert.deepStrictEqual(w.bad, [])
+}
+// The last seconds run out, or a restart and nobody comes: he dies for good, and his player learns it
+function lost() {
+  const w = makeWorld(9), extra = { directionKey: () => 'dir.0' }
+  let api = boot(w, FILES, NAMES, extra)
+  const p = player(w, 'p0', 1200, 1000), g = api.g, d = g.vetGet(api.s)
+  p.server = api.s; p.level = Object.assign(Object.create(g.frontLevel(api.s)), { dimension: p.level.dimension })
+  g.vetName(d, p.uuid, 'p0', { trait: 'scout', n: 9, r: { troop: 'atreides_trooper', by: 'blade', min: 1 } }, { house: 'atreides', foe: 'harkonnen' }, 1); g.vetPut(api.s, d)
+  g.vetAct(api.s, p, 1, 'come'); seconds(w, api, 6)
+  p.x += 10; kill(w, api, tagged(w, 'vet_walk')[0]); seconds(w, api, 10)
+  api = restart(w, FILES, NAMES, extra); p.server = api.s; p.level = Object.assign(Object.create(api.g.frontLevel(api.s)), { dimension: p.level.dimension })
+  p.alive = false; p.told.length = 0; seconds(w, api, 26)
+  assert.strictEqual(api.g.vetGet(api.s).by[p.uuid].men[0].end, 'fallen', 'a dead player raises nobody'); assert(p.told.includes('vet.fell')); assert.strictEqual(tagged(w, 'vet_walk').length, 0)
+  assert.deepStrictEqual(w.bad, [])
+}
+// 40 worlds with a relief: the enemies stand on dry ground, together, near the level of the player
+function places() {
+  const sum = { near: 0, was: 0, gap: 0, poor: 0 }
+  for (let k = 0; k < 40; k++) {
+    const w = makeWorld(100 + k), extra = { directionKey: () => 'dir.0' }, api = boot(w, FILES, NAMES, extra), g = api.g, s = api.s
+    // dunes of 5 to 15 blocks, ravines 12 deep, ponds in the hollows
+    const size = 5 + k % 11, wave = 9 + k % 5
+    w.hill = (x, z) => 20 + size / 2 * (Math.sin((x + k * 7) / wave) + Math.cos((z - k * 5) / (wave + 2))) * (0.3 + 0.7 * Math.abs(Math.sin((x + z + k * 31) / 90))) - (Math.abs(Math.sin((x - z) / 40)) < 0.12 ? 12 : 0)
+    w.soil = (x, z) => w.hill(x, z) < 12 ? 'minecraft:water' : 'minecraft:sand'
+    const p = player(w, 'p0', 1000, 1000)
+    w.colonies.push({ id: 1, x: 1000, z: 1000, owner: p.uuid, buildings: [] })
+    p.server = s; p.level = Object.assign(Object.create(g.frontLevel(s)), { dimension: p.level.dimension })
+    const d = g.vetGet(s); g.vetName(d, p.uuid, 'p0', { trait: 'steady', n: 9, r: { troop: 'atreides_trooper', by: 'blade', min: 1 } }, { house: 'atreides', foe: 'harkonnen' }, 1); g.vetPut(s, d)
+    const man = () => g.vetGet(s).by[p.uuid].men[0]
+    g.vetAct(s, p, 1, 'pick', 'fight'); g.vetAct(s, p, 1, 'come')
+    const first = man().meet
+    assert(Math.hypot(first.x - 1000, first.z - 1000) >= 160)
+    w.blind = 0
+    // he walks there, one step of 6 blocks a second
+    for (let i = 0; i < 90 && tagged(w, 'vet_foe').length < 3; i++) {
+      const m = man().meet, far = Math.hypot(m.x - p.x, m.z - p.z), step = Math.min(6, far)
+      if (far > 1) { p.x += (m.x - p.x) / far * step; p.z += (m.z - p.z) / far * step }
+      p.y = w.ground(Math.floor(p.x), Math.floor(p.z)); tagged(w, 'vet_walk').forEach(e => { e.x = p.x + 1; e.y = p.y; e.z = p.z }); seconds(w, api, 1)
+    }
+    const foes = tagged(w, 'vet_foe'), at = man().meet
+    assert.strictEqual(foes.length, 3, 'they came, world ' + k); assert.strictEqual(w.blind, 0, 'no height read where nothing is loaded')
+    assert(Math.hypot(at.x - 1000, at.z - 1000) >= 118, 'not beside the town')
+    const relief = q => { let l = 999, h = -999; for (let a = -8; a <= 8; a += 4) for (let b = -8; b <= 8; b += 4) { const y = w.ground(q.x + a, q.z + b); l = Math.min(l, y); h = Math.max(h, y) } return h - l }
+    const spots = g.vetMem.meet[1].places.slice(0, 3); assert.strictEqual(spots.length, 3)
+    spots.forEach(q => { assert.strictEqual(q.y, w.ground(q.x, q.z), 'on the ground, under the sky'); assert.strictEqual(w.soil(q.x, q.z), 'minecraft:sand', 'dry, world ' + k) })
+    const ys = foes.map(f => f.y); assert(Math.max(...ys) - Math.min(...ys) <= 3, 'together, world ' + k + ': ' + ys)
+    sum.near += relief(at); sum.was += relief(first); const gap = Math.max(...ys.map(y => Math.abs(y - p.y))); sum.gap = Math.max(sum.gap, gap); if (gap > 5) sum.poor++
+    assert.deepStrictEqual(w.bad, [])
+  }
+  assert(sum.near < sum.was * 0.7, `the ground is better than the first: ${sum.near / 40} for ${sum.was / 40}`)
+  assert(sum.poor <= 4, 'near the level of the player: ' + sum.poor)
+  return `40 meetings: relief ${(sum.near / 40).toFixed(1)} blocks for ${(sum.was / 40).toFixed(1)} at first, ${sum.poor} more than 5 blocks from the level of the player, ${sum.gap} at most`
+}
+
 // ---------- the defects put back ----------
 const fs = require('fs'), real = fs.readFileSync
 function mutate(name, file, from, to, test) {
@@ -299,7 +437,7 @@ function mutate(name, file, from, to, test) {
   if (process.argv.includes('-v')) console.log('  seen:', name, '|', failed.slice(0, 90))
 }
 const engine = () => rulesOf(read('dune_veteran_engine.js')), E = 'dune_veteran_engine.js', V = 'dune_veteran.js'
-rules(engine()); const told = battles(engine()); twelve(engine()); game()
+rules(engine()); const told = battles(engine()); twelve(engine()); game(); outside(); lost(); const ground = places()
 let seen = 0
 const m = (...a) => { mutate(...a); seen++ }
 m('the deed goes to the first of the list', E, 'if (near < sq.near || !sq.one)', 'if (!sq.one)', () => battles(engine()))
@@ -319,4 +457,30 @@ m('dead before the end of the battle', V, 'if (vetMem.log) vetMem.fell.push(id)\
 m('the dead enemy comes back', V, 'hit.m.left = Math.max(0, hit.m.left - 1)', '', () => game())
 m('an instructor changes nothing', 'dune_company_engine.js', 'd.teach[colony] ? 1 : 0', 'd.teach[colony] ? 0 : 0', () => game())
 m('the gift comes every time', E, 'm.end != \'civilian\' || m.gave == f.id ||', "m.end != 'civilian' ||", () => game())
+m('a mortal blow kills at once', V, 'if (vetFloor(s, en, id)) return e.cancel()', '', () => outside())
+m('the death is refused, his health stays at zero', V, "  en.setHealth(1)\n", '', () => outside())
+m('he can still be struck', V, 'en.setInvulnerable(down)', '', () => outside())
+m('the enemies stay on him', V, "f.frontOrder('attack', p.x, p.y, p.z, '') })\n  vetTold", "f.getTags() })\n  vetTold", () => outside())
+m('he falls at the front without dying', E, 'if (m.end || !m.walk || m.fell) return false', 'if (m.end || m.fell) return false', () => rules(engine()))
+m('he is raised again and again', E, 'if (m.end || !m.walk || m.fell) return false', 'if (m.end || !m.walk) return false', () => outside())
+m('raised at once', E, 'if (w.up < VET_LIFT)', 'if (w.up < 1)', () => rules(engine()))
+m('raised without a wound', E, 'm.hp = VET_UP\n    m.hurt = day + VET_HURT', 'm.hp = VET_UP', () => outside())
+m('a word carries him home', V, "if (m.down) return no('down')", '', () => outside())
+m('a restart takes him home', V, 'if (m.down && !p) return', 'if (!p) { vetHome(s, d, who, m); changed = true; return }', () => outside())
+m('time runs while his player is away', V, 'if (m.down && !p) return', 'if (m.down && !p) { m.down.t--; changed = true; return }', () => outside())
+m('a restart raises him', V, 'if (en && !en.isInvulnerable()) vetLay(en, true)', '', () => outside())
+m('a dead player raises him', V, 'here && p.isAlive() && followGap(p, m.down) <= VET_BESIDE', 'true', () => lost())
+m('the time never ends', E, 'w.t--', '', () => lost())
+m('home is a cure', V, 'm.hp = vetShare(en)\n    en.discard()', 'm.hp = 1\n    en.discard()', () => outside())
+m('a new body is a cure', V, 'if (en) en.setHealth(Math.max(1,', 'if (false) en.setHealth(Math.max(1,', () => outside())
+m('days outside heal', E, 'm.walk ? m.hp : ', '', () => rules(engine()))
+m('no day heals', E, 'Math.max(0, day - (m.rest || 0)) / VET_HEAL', '0', () => outside())
+m('he goes home without a word', V, 'else vetNote(d, who, k, m) }', '}', () => outside())
+m('the news comes back every time', E, 'if (news.length) d.by[who].news = []', '', () => outside())
+m('the news is not saved', V, '    vetPut(s, d)\n    news.forEach', '    news.forEach', () => outside())
+m('the first ground is taken', V, 'if (!best || (mark > VET_FLAT && far > VET_LAST)) return false', 'best = m.meet', () => places())
+m('a ground that is not loaded', V, 'if (!vetLoaded(s, x + i, z + j)) return -1', '', () => places())
+m('water is a ground', E, '(g.wet ? 200 : 0)', '0', () => rules(engine()))
+m('they stand anywhere', E, 'free.slice().sort((a, b) => mark(a) - mark(b))', 'free.slice()', () => places())
+console.log(ground)
 console.log(`${told}; ${seen} defects seen; the game: town, outside, front, endings, 9 restarts`)

@@ -8140,7 +8140,7 @@
   "dune.vet.button.go": "[Send him to the front]",
   "dune.vet.none": "No soldier of yours has a name yet. Lead a squad at the front: what a man really does there can earn him one.",
   "dune.vet.line": "%s - %s - %s",
-  "dune.vet.risk": "He can die at your side or at the front. Death is final.",
+  "dune.vet.risk": "He can die. At the front, at once. Outside, the first mortal blow puts him down and you can raise him; the second kills him.",
   "dune.vet.joins": "%s takes his place in your squad %s.",
   "dune.vet.report": "%s: %s",
   "dune.vet.back": "%s came back from the front.",
@@ -8220,5 +8220,13 @@
   "dune.vet.end.civilian": "[Civilian]",
   "dune.vet.tell.officer": "He leads your first squad in each operation: a quarter more health. He replaces your present officer. He no longer walks with you.",
   "dune.vet.tell.teacher": "He stays at this barracks: one more squad to raise each war day.",
-  "dune.vet.tell.civilian": "He lays down his weapons. He sends 8 bread and 4 water to each new operation of your House."
+  "dune.vet.tell.civilian": "He lays down his weapons. He sends 8 bread and 4 water to each new operation of your House.",
+  "dune.vet.down": "%s is down! Stand beside him for %s seconds to raise him. In %s seconds he dies.",
+  "dune.vet.down.bar": "%s is down. He dies in %s s: stand beside him",
+  "dune.vet.lift": "Raising %s: %s of %s s, stay here",
+  "dune.vet.up": "%s is on his feet again, with half his health. After this outing he rests, war days: %s. One more mortal blow kills him.",
+  "dune.vet.state.down": "down, dies in %s s",
+  "dune.vet.no.down": "He is down. Stand beside him to raise him.",
+  "dune.vet.health": "Health: %s of 100. A third comes back for each war day at home.",
+  "dune.vet.news.home": "%s went home while you were away."
 }

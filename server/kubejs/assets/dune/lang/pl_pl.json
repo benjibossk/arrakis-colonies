@@ -8140,7 +8140,7 @@
   "dune.vet.button.go": "[Wyślij na front]",
   "dune.vet.none": "Żaden z twoich żołnierzy nie ma jeszcze imienia. Poprowadź oddział na froncie: to, co ktoś tam naprawdę zrobi, może mu je dać.",
   "dune.vet.line": "%s - %s - %s",
-  "dune.vet.risk": "Może zginąć u twego boku lub na froncie. Śmierć jest ostateczna.",
+  "dune.vet.risk": "Może zginąć. Na froncie od razu. W terenie pierwszy śmiertelny cios go powala i możesz go podnieść; drugi go zabija.",
   "dune.vet.joins": "%s zajmuje miejsce w twoim oddziale %s.",
   "dune.vet.report": "%s: %s",
   "dune.vet.back": "%s wrócił z frontu.",
@@ -8220,5 +8220,13 @@
   "dune.vet.end.civilian": "[Cywil]",
   "dune.vet.tell.officer": "Prowadzi twój pierwszy oddział w każdej operacji: o ćwierć więcej zdrowia. Zastępuje obecnego oficera. Nie chodzi już z tobą.",
   "dune.vet.tell.teacher": "Zostaje w tych koszarach: jeden oddział więcej każdego dnia wojny.",
-  "dune.vet.tell.civilian": "Odkłada broń. Wysyła 8 chlebów i 4 wody na każdą nową operację twojego Rodu."
+  "dune.vet.tell.civilian": "Odkłada broń. Wysyła 8 chlebów i 4 wody na każdą nową operację twojego Rodu.",
+  "dune.vet.down": "%s leży! Stój przy nim przez %s s, aby go podnieść. Za %s s umrze.",
+  "dune.vet.down.bar": "%s leży. Umrze za %s s: stój przy nim",
+  "dune.vet.lift": "Podnosisz: %s, %s z %s s, zostań tutaj",
+  "dune.vet.up": "%s znów stoi, z połową zdrowia. Po tej wyprawie odpoczywa, dni wojny: %s. Kolejny śmiertelny cios go zabije.",
+  "dune.vet.state.down": "leży, umrze za %s s",
+  "dune.vet.no.down": "Leży na ziemi. Stój przy nim, aby go podnieść.",
+  "dune.vet.health": "Zdrowie: %s ze 100. Jedna trzecia wraca za każdy dzień wojny w mieście.",
+  "dune.vet.news.home": "%s: powrót do domu podczas twojej nieobecności."
 }

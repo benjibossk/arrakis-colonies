@@ -8,6 +8,8 @@ const VET_TOWN = 48             // blocks from the centre of the town where he t
 const VET_EDGE = 90             // guards of a colony strike at soldiers: with a player he only stands beyond this
 const VET_MEET = [165, 190]     // blocks from the centre of the town to a meeting
 const VET_SEEN = 28, VET_SIGN = 50 // blocks from the meeting: they come out; a scout sees them
+const VET_NEAR = 112, VET_LAST = 64 // blocks from the meeting: its ground is looked for; the best one found is taken
+const VET_BESIDE = 3            // blocks from a man on the ground to raise him
 const VET_LOST = 64, VET_WAIT = 15 // blocks and seconds after which a man without his player goes home
 const VET_LOOK = { atreides: 'atreides', harkonnen: 'harkonnen', corrino: 'corrino', fremen: 'fremen', smugglers: 'contrebande' }
 const VET_JOBS = { officer: 'noble', teacher: 'teacher', civilian: 'citizen' }
@@ -23,10 +25,14 @@ const vetTeach = (s, colony) => { const c = companyGet(s); c.teach = c.teach || 
 const vetDay = s => warGet(s).day
 const vetHouse = p => { const h = getFaction(p); return h && FRONT_SQUADS[h] ? String(h) : '' }
 const vetTell = (s, who, text, color) => { const p = frontOnline(s, who); if (p) p.tell(text.color(color)) }
+// Something he must know even if he is away: kept in the save, told at his next login
+const vetWord = (s, d, who, k, m) => { if (frontOnline(s, who)) vetTell(s, who, TR(VET_WORDS[k][0], vetCalled(m)), VET_WORDS[k][2]); else vetNote(d, who, k, m) }
+const VET_WORDS = { home: ['vet.home', 'vet.news.home', 'gray'], fell: ['vet.fell', 'vet.fell', 'red'] } // now, later, colour
 const vetCalled = m => TR('vet.name.' + m.key)
 const vetState = (m, day) => {
   if (m.end) return TR('vet.state.' + m.end)
   if (m.sq) return TR('vet.state.front')
+  if (m.down) return TR('vet.state.down', m.down.t)
   if (m.walk) return TR('vet.state.walk')
   if (m.hurt > day) return TR('vet.state.hurt', m.hurt - day)
   if (m.go) return TR('vet.state.go')
@@ -214,8 +220,8 @@ function vetFell(s, b) {
 function vetBury(s, id) {
   const d = vetGet(s), hit = vetFind(d, id)
   if (!hit || !vetFall(d, id)) return
+  vetWord(s, d, hit.who, 'fell', hit.m)
   vetPut(s, d)
-  vetTell(s, hit.who, TR('vet.fell', vetCalled(hit.m)), 'red')
 }
 function vetAfter(s, f, b) {
   const log = vetMem.log, day = vetDay(s), fell = vetMem.fell, dead = vetMem.dead
@@ -355,6 +361,7 @@ function vetTalk(s, p, i) {
   if (m.result) p.tell(TR('vet.done.' + m.story + '.' + m.result, vetCalled(m)).color('gray'))
   if (m.end) return
   p.tell(TR('vet.tell.' + m.trait).color('gray'))
+  if (vetHp(m, day) < 1 && !m.down) p.tell(TR('vet.health', Math.ceil(vetHp(m, day) * 100)).color('gray'))
   if (vetAsks(m) && !m.sq) {
     p.tell(TR('vet.ask.' + m.story, vetCalled(m)).color('yellow'))
     Object.keys(VET_STORIES[m.story].picks).forEach(k => {
@@ -409,6 +416,7 @@ function vetAct(s, p, i, what, arg) {
   }
   if (what == 'home') {
     if (!m.walk) return
+    if (m.down) return no('down') // nobody is carried home by a word
     vetHome(s, d, who, m)
     return vetPut(s, d)
   }
@@ -445,24 +453,144 @@ function vetLeave(s, m) {
 }
 
 // ---------- outside ----------
+// Far from the colonies, whose guards would join in, and from the front
+function vetMeetFree(s) {
+  const all = frontColonies(s), site = frontSite(s)
+  return at => !all.some(c => Math.hypot(c.x - at.x, c.z - at.z) < VET_EDGE + VET_SEEN) && !(site && Math.hypot(site.x - at.x, site.z - at.z) < 160)
+}
+// The mark of a ground (vetGrade), or -1 while a part of it is not loaded: a height read there would be false
+function vetGround(s, x, z, p) {
+  const level = frontLevel(s)
+  let low = 9999, high = -9999, wet = false
+  for (let i = -24; i <= 24; i += 8) for (let j = -24; j <= 24; j += 8) {
+    if (!vetLoaded(s, x + i, z + j)) return -1
+    let y = frontHigh(level, x + i, z + j)
+    low = Math.min(low, y)
+    high = Math.max(high, y)
+    if (Math.abs(i) <= 8 && Math.abs(j) <= 8 && /water|lava/.test(String(level.getBlock(x + i, y - 1, z + j).id))) wet = true
+  }
+  const y = frontHigh(level, x, z)
+  return vetGrade({ near: campRelief(level, x, z), wide: high - low, level: y - p.y, wet: wet, rock: String(level.getBlock(x, y - 1, z).id).indexOf('sand') < 0,
+    close: Math.hypot(x - p.x, z - p.z) < VET_SEEN + 4 })
+}
 function vetMeetAt(s, p) {
-  const town = vetTown(s, p), site = frontSite(s), all = frontColonies(s), from = Math.floor(Math.random() * 16)
-  let out = null
+  const town = vetTown(s, p), from = Math.floor(Math.random() * 16), free = vetMeetFree(s)
+  let any = null, out = null, best = null, mark = VET_FLAT
   for (let i = 0; i < 16; i++) {
     let a = (from + i) * Math.PI / 8, r = VET_MEET[0] + Math.random() * (VET_MEET[1] - VET_MEET[0])
     let at = { x: Math.round(town.x + Math.cos(a) * r), z: Math.round(town.z + Math.sin(a) * r) }
+    any = any || at
+    if (!free(at)) continue
     out = out || at
-    if (all.some(c => Math.hypot(c.x - at.x, c.z - at.z) < VET_EDGE + VET_SEEN) || (site && Math.hypot(site.x - at.x, site.z - at.z) < 160)) continue
-    return at
+    let g = vetGround(s, at.x, at.z, p)
+    if (g >= 0 && g <= mark) { mark = g; best = at }
   }
-  return out
+  // most often nothing is loaded so far away: a direction now, its ground when he comes near (vetSettle)
+  const at = best || out || any
+  return { x: at.x, z: at.z, set: !!best }
 }
+// The best ground around the meeting, looked for once it is loaded: 24 places in eight directions, and the first one.
+// True: the place is fixed. A poor best is looked at again while the player is still far, then taken: no ground is perfect on Arrakis
+function vetSettle(s, p, m, mm, far) {
+  if (m.meet.set || far > VET_NEAR || vetMem.clock < (mm.look || 0)) return false
+  mm.look = vetMem.clock + 5
+  const free = vetMeetFree(s)
+  let best = null, mark = 1e9
+  for (let i = 0; i <= 24; i++) {
+    let r = Math.ceil(i / 8) * 16, a = i * Math.PI / 4, at = { x: Math.round(m.meet.x + Math.cos(a) * r), z: Math.round(m.meet.z + Math.sin(a) * r) }
+    if (i && !free(at)) continue
+    let g = vetGround(s, at.x, at.z, p)
+    if (g >= 0 && g < mark) { mark = g; best = at }
+  }
+  if (!best && far <= VET_SEEN && vetLoaded(s, m.meet.x, m.meet.z)) best = m.meet
+  if (!best || (mark > VET_FLAT && far > VET_LAST)) return false
+  m.meet = { x: best.x, z: best.z, set: true }
+  return true
+}
+// Where they stand: free ground under the sky around the meeting, the nearest to the level of the player first
+function vetPlaces(s, p, m) {
+  const level = frontLevel(s), free = []
+  for (let i = -10; i <= 10; i += 2) for (let j = -10; j <= 10; j += 2) {
+    let x = m.meet.x + i, z = m.meet.z + j
+    if (!vetLoaded(s, x, z)) continue
+    let y = frontHigh(level, x, z)
+    if (dvSafe(level, x, y, z)) free.push({ x: x, y: y, z: z })
+  }
+  const c = { x: m.meet.x, y: frontHigh(level, m.meet.x, m.meet.z), z: m.meet.z }
+  const out = vetStands(free, c, p.y, 5)
+  return out.length ? out : [c]
+}
+// He goes home. His health is read a last time: it stays his
 function vetHome(s, d, who, m) {
-  m.walk = false
   delete vetMem.lost[m.id]
   delete vetMem.meet[m.id]
-  frontSoldiers(s, 'vetm_' + m.id).forEach(en => en.discard())
-  vetTell(s, who, TR('vet.home', vetCalled(m)), 'gray')
+  frontSoldiers(s, 'vetm_' + m.id).forEach(en => {
+    if (en.getTags().contains('vet_walk')) m.hp = vetShare(en)
+    en.discard()
+  })
+  vetRest(m, vetDay(s))
+  vetWord(s, d, who, 'home', m)
+}
+const vetShare = en => Math.round(en.getHealth() / Math.max(1, en.getMaxHealth()) * 1000) / 1000
+// His body outside, with the health he has left
+function vetOut(s, ix, m, at, order, p) {
+  if (!vetSoldier(s, ix, m.troop, 'ours', at, order, p, vetNbt(m, false, TO('vet.name.' + m.key), 'knight', ['dune_vet', 'vet_man', 'vet_walk', 'vetm_' + m.id, VET_SESSION]))) return null
+  const en = frontSoldiers(s, 'vetm_' + m.id).filter(x => x.getTags().contains('vet_walk') == true)[0]
+  if (en) en.setHealth(Math.max(1, vetHp(m, 0) * en.getMaxHealth()))
+  return en || null
+}
+
+// ---------- down ----------
+// On the ground he neither moves nor can be struck, and the game lets no soldier aim at him; raised, he is a soldier again
+function vetLay(en, down) {
+  en.setNoAi(down)
+  en.setInvulnerable(down)
+  en.setGlowing(down)
+  // only how he looks: the rules never wait for it
+  try { en.setPose(down ? 'sleeping' : 'standing') } catch (err) { console.warn('named soldier, pose: ' + err) }
+}
+// The mortal blow outside. False: it kills him
+function vetFloor(s, en, id) {
+  const d = vetGet(s), hit = vetFind(d, id), level = frontLevel(s)
+  let x = Math.floor(en.x), y = Math.floor(en.y), z = Math.floor(en.z)
+  if (!hit) return false
+  for (let i = 0; i < 6 && !dvSafe(level, x, y, z); i++) y--
+  if (!dvSafe(level, x, y, z)) y = Math.floor(en.y)
+  if (!vetDrop(hit.m, { x: x + 0.5, y: y, z: z + 0.5 })) return false
+  vetPut(s, d)
+  en.setHealth(1)
+  vetLay(en, true)
+  en.teleportTo(x + 0.5, y, z + 0.5)
+  const p = frontOnline(s, hit.who)
+  if (!p) return true
+  if (p.isAlive()) frontSoldiers(s, 'vet_foe').forEach(f => { if (vetIdOf(f) == id || followGap(f, en) <= 32) f.frontOrder('attack', p.x, p.y, p.z, '') })
+  vetTold(p, hit.m)
+  return true
+}
+const vetTold = (p, m) => p.tell(TR('vet.down', vetCalled(m), VET_LIFT, m.down.t).color('red'))
+// A second of a man on the ground. His player is connected: while he is not, the time stands still
+function vetDownSecond(s, d, ix, who, p, m) {
+  const here = String(p.level.dimension) == FRONT_DIM
+  let en = ix.walk[m.id]
+  if (!en) {
+    // after a restart he lies where he fell
+    en = vetOut(s, ix, m, m.down, 'hold', null)
+    if (en) { ix.walk[m.id] = en; vetTold(p, m) }
+  }
+  if (en && !en.isInvulnerable()) vetLay(en, true)
+  const beside = here && p.isAlive() && followGap(p, m.down) <= VET_BESIDE, end = vetLie(m, beside, vetDay(s))
+  if (end == 'dead') {
+    if (en) en.discard()
+    delete ix.walk[m.id]
+    vetFall(d, m.id)
+    vetWord(s, d, who, 'fell', m)
+  } else if (end == 'up') {
+    if (en) { vetLay(en, false); en.setHealth(m.hp * en.getMaxHealth()) }
+    p.tell(TR('vet.up', vetCalled(m), VET_HURT).color('green'))
+  } else {
+    let bar = beside ? TJ('vet.lift', 'green', TO('vet.name.' + m.key), String(m.down.up), String(VET_LIFT)) : TJ('vet.down.bar', 'red', TO('vet.name.' + m.key), String(m.down.t))
+    s.runCommandSilent(`title ${p.username} actionbar ${bar}`)
+  }
 }
 function vetFighter(p) {
   p.addTag('dune_front_fighter') // enemies only aim at players who carry it
@@ -481,10 +609,27 @@ function vetWalkSecond(s, d, ix) {
     let men = d.by[who].men.filter(m => m.walk)
     if (!men.length) return
     let p = frontOnline(s, who)
-    if (!p || String(p.level.dimension) != FRONT_DIM) { men.forEach(m => vetHome(s, d, who, m)); changed = true; return }
+    if (!p || String(p.level.dimension) != FRONT_DIM) {
+      // one who lies on the ground does not go home: he waits for his player, or his time runs out
+      men.forEach(m => {
+        if (m.down && !p) return
+        if (m.down) vetDownSecond(s, d, ix, who, p, m)
+        else vetHome(s, d, who, m)
+        changed = true
+      })
+      return
+    }
     let inside = towns.some(c => frontFar(p, c.x, c.z) < VET_EDGE), follow = []
     men.forEach(m => {
+      if (m.down) {
+        vetDownSecond(s, d, ix, who, p, m)
+        changed = true
+        // his own enemies stay in the fight
+        if (m.walk && p.isAlive() && vetTask(m)) vetMeeting(s, d, who, p, m, men, ix.walk[m.id], ix, follow)
+        return
+      }
       let en = ix.walk[m.id], foes = ix.near.filter(x => en && followGap(x, en) <= 24)
+      if (en && m.hp != vetShare(en)) { m.hp = vetShare(en); changed = true }
       if (!p.isAlive() || (en && followGap(en, p) > VET_LOST)) {
         // the steady one ends the fight alone; the others go home without their player
         if (m.trait == 'steady' && foes.length) {
@@ -499,12 +644,12 @@ function vetWalkSecond(s, d, ix) {
       vetMem.lost[m.id] = 0
       if (inside) {
         if (en) en.discard()
-        if (vetMem.clock % 4 == 0) s.runCommandSilent(`title ${p.username} actionbar ${TJ('vet.edge', 'aqua', TO('vet.name.' + m.key))}`)
+        if (vetMem.clock % 4 == 0 && !men.some(o => o.down)) s.runCommandSilent(`title ${p.username} actionbar ${TJ('vet.edge', 'aqua', TO('vet.name.' + m.key))}`)
         return
       }
       if (!en) {
         let at = followPlace(p, []) || { x: Math.floor(p.x) + 0.5, y: Math.floor(p.y), z: Math.floor(p.z) + 0.5 }
-        if (!p.isPassenger()) vetSoldier(s, ix, m.troop, 'ours', at, 'follow', p, vetNbt(m, false, TO('vet.name.' + m.key), 'knight', ['dune_vet', 'vet_man', 'vet_walk', 'vetm_' + m.id, VET_SESSION]))
+        if (!p.isPassenger()) vetOut(s, ix, m, at, 'follow', p)
       } else if (m.trait == 'stubborn' && vetPressed(en, ix.near)) {
         if (String(en.frontOrderName()) != 'hold') en.frontOrder('hold', en.x, en.y, en.z, '')
       } else follow.push(en)
@@ -518,18 +663,19 @@ function vetWalkSecond(s, d, ix) {
 // The second half of his story. mm: { on, stop: seconds a scout holds them back, told }
 function vetMeeting(s, d, who, p, m, men, en, ix, follow) {
   const mm = vetMem.meet[m.id] = vetMem.meet[m.id] || { on: false, stop: 0, told: false }
+  const settled = vetSettle(s, p, m, mm, frontFar(p, m.meet.x, m.meet.z))
   const far = frontFar(p, m.meet.x, m.meet.z), st = vetTask(m), foes = ix.foes[m.id] || []
   if (!mm.on) {
-    s.runCommandSilent(`title ${p.username} actionbar ${TJ('vet.way', 'gold', TO('vet.name.' + m.key), String(Math.round(far)), TO(directionKey(m.meet.x - p.x, m.meet.z - p.z)))}`)
-    let scout = men.filter(o => o.trait == 'scout' && ix.walk[o.id])[0]
+    if (!men.some(o => o.down)) s.runCommandSilent(`title ${p.username} actionbar ${TJ('vet.way', 'gold', TO('vet.name.' + m.key), String(Math.round(far)), TO(directionKey(m.meet.x - p.x, m.meet.z - p.z)))}`)
+    let scout = men.filter(o => o.trait == 'scout' && !o.down && ix.walk[o.id])[0]
     if (mm.stop > 0) mm.stop--
-    if (st.foes && scout && !mm.told && far <= VET_SIGN) {
+    if (st.foes && scout && !mm.told && m.meet.set && far <= VET_SIGN) {
       mm.told = true
       mm.stop = 8
-      men.forEach(o => { let b = ix.walk[o.id]; if (b) b.frontOrder('hold', b.x, b.y, b.z, '') })
+      men.forEach(o => { let b = ix.walk[o.id]; if (b && !o.down) b.frontOrder('hold', b.x, b.y, b.z, '') })
       p.tell(TR('vet.say.ambush', vetCalled(scout), m.left, direction(m.meet.x - p.x, m.meet.z - p.z)).color('aqua'))
     }
-    if (far > VET_SEEN || !en) return false
+    if (far > VET_SEEN || !en || !m.meet.set) return settled
     mm.on = true
     mm.stop = 0
     if (st.foes && !mm.told) p.tell(TR('vet.say.trap', vetCalled(m)).color('red'))
@@ -538,13 +684,11 @@ function vetMeeting(s, d, who, p, m, men, en, ix, follow) {
   if (far > 96) {
     foes.concat(ix.kin[m.id] ? [ix.kin[m.id]] : [], ix.npc[m.id] ? [ix.npc[m.id]] : []).forEach(x => x.discard())
     vetMem.meet[m.id] = { on: false, stop: 0, told: false }
-    return false
+    return settled
   }
-  if (!vetLoaded(s, m.meet.x, m.meet.z)) return false
-  const at = i => {
-    let x = m.meet.x + (i % 3 - 1) * 2, z = m.meet.z + Math.floor(i / 3) * 2
-    return { x: x + 0.5, y: frontHigh(frontLevel(s), x, z), z: z + 0.5 }
-  }
+  if (!vetLoaded(s, m.meet.x, m.meet.z)) return settled
+  mm.places = mm.places || vetPlaces(s, p, m)
+  const at = i => { const q = mm.places[i % mm.places.length]; return { x: q.x + 0.5, y: q.y, z: q.z + 0.5 } }
   const tags = kind => `Tags:["dune_vet","${kind}","vetm_${m.id}","${VET_SESSION}"]`, enemy = FRONT_SQUADS[m.foe] ? FRONT_SQUADS[m.foe][0] : 'brigand'
   if (!st.foes) {
     if (!ix.npc[m.id]) {
@@ -554,7 +698,7 @@ function vetMeeting(s, d, who, p, m, men, en, ix, follow) {
       vetRun(s, `summon minecraft:villager ${at(1).x} ${at(1).y} ${at(1).z} {NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,Offers:{Recipes:[]},` +
         `CustomName:'${JSON.stringify(name)}',CustomNameVisible:1b,${tags('vet_npc')}}`)
     }
-    if (far > 6 || !en || followGap(en, p) > 12) return false
+    if (far > 6 || !en || m.down || followGap(en, p) > 12) return settled
     vetFinish(s, who, m)
     return true
   }
@@ -566,7 +710,7 @@ function vetMeeting(s, d, who, p, m, men, en, ix, follow) {
     if (kin) follow.push(kin)
     else vetSoldier(s, ix, enemy, 'ours', at(4), 'hold', null, `CustomName:'${JSON.stringify(TO('vet.who.brother', TO('vet.name.' + m.key)))}',${tags('vet_kin')}`)
   }
-  return false
+  return settled
 }
 function vetFinish(s, who, m) {
   const r = vetDone(m)
@@ -599,7 +743,10 @@ EntityEvents.death(e => {
   const en = e.entity, tags = en.getTags()
   if (!tags.contains('dune_vet')) return
   const s = e.server, id = vetIdOf(en)
-  if (tags.contains('vet_walk')) { vetBury(s, id); return }
+  if (tags.contains('vet_walk')) {
+    if (vetFloor(s, en, id)) return e.cancel() // his health is above zero again: without that he would still vanish
+    return vetBury(s, id)
+  }
   const d = vetGet(s), hit = vetFind(d, id)
   if (!hit || !vetTask(hit.m)) return
   if (tags.contains('vet_kin')) hit.m.kin = 'dead'
@@ -620,6 +767,19 @@ ItemEvents.entityInteracted(e => {
     else vetTalk(s, q, vetOf(vetGet(s), hit.who).map(m => m.id).indexOf(id) + 1)
   })
   e.cancel()
+})
+
+// What happened while he was away, once. The lines stay in the save until he has them
+PlayerEvents.loggedIn(e => {
+  const s = e.server, name = String(e.player.username)
+  s.scheduleInTicks(100, () => {
+    const p = playerNamed(s, name)
+    if (!p) return
+    const d = vetGet(s), news = vetNews(d, frontId(p))
+    if (!news.length) return
+    vetPut(s, d)
+    news.forEach(n => p.tell(TR(VET_WORDS[n.k][1], TR('vet.name.' + n.m)).color(VET_WORDS[n.k][2])))
+  })
 })
 
 // ---------- the clock ----------
@@ -683,7 +843,7 @@ ServerEvents.commandRegistry(e => {
     vetPut(s, d)
     vetCard(s, p)
   }))))
-  test.then(C.literal('heal').executes(later((s, p) => { const d = vetGet(s); vetEach(d, m => { m.hurt = 0 }); vetPut(s, d); vetCard(s, p) })))
+  test.then(C.literal('heal').executes(later((s, p) => { const d = vetGet(s); vetEach(d, m => { m.hurt = 0; if (!m.walk) m.hp = 1 }); vetPut(s, d); vetCard(s, p) })))
   test.then(C.literal('clear').executes(later((s, p) => {
     const d = vetGet(s)
     delete d.by[frontId(p)]
