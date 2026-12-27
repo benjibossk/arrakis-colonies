@@ -108,6 +108,7 @@ Entity.prototype.frontOrder = (plain => function (o, x, y, z, who) {
   const now = Math.floor(this.w.tick / 20), all = this.w.sent = this.w.sent || {}
   ;(all[now] = all[now] || []).push([...this.tags.set].find(k => /^sgek_/.test(k)).slice(6))
   this.goal = { x: Math.floor(x) - CX, y: Math.round(y), z: Math.floor(z) - CZ }
+  this.order = o
 })(Entity.prototype.frontOrder)
 function march(w) {
   const men = w.entities.filter(e => e.goal)
@@ -481,6 +482,87 @@ const CASES = {
     assert.strictEqual(Object.keys(game.g.sgeMem.blocks).length, 1200)
     assert.deepStrictEqual(w.errors, [])
   },
+  // a man who walks to and fro under a wall moves all the time and gets nowhere: he is sent to a place close by
+  stalls() {
+    const e = engine(), m = e.sgeMap(flat, []), run = e.sgeBegin('mass', 0, { x: 28, y: GROUND, z: 4 }), plan = e.sgePlan(run, m)
+    const man = { id: 'a', squad: 0, x: 28.5, y: GROUND, z: 4.5 }, to = []
+    for (let t = 0; t < 24; t++) {
+      run.t = t
+      man.z = t % 2 ? 6 : 4.5
+      e.sgeOrders(run, plan, [man]).forEach(o => to.push([t, Math.hypot(o.to[0] + 0.5 - man.x, o.to[2] + 0.5 - man.z)]))
+    }
+    assert(to[0][1] > 12, 'first order far ahead: ' + JSON.stringify(to))
+    assert(to.some(a => a[0] <= 12 && a[1] <= e.SGE_WAYPOINT + 1), 'no nearer place: ' + JSON.stringify(to))
+    assert(to.length <= 4, 'a nearer place is not renewed at once: ' + JSON.stringify(to))
+    // one who goes ahead is left alone
+    const walker = { id: 'b', squad: 0, x: 28.5, y: GROUND, z: 4.5 }
+    for (let t = 0; t < 14; t++) { run.t = t; walker.z = 4.5 + t; e.sgeOrders(run, plan, [walker]); assert(!walker.short, 'walker at ' + t) }
+  },
+  // on the way the men march: a guard behind a wall does not turn them aside (Soldier.java). Riflemen who stop to shoot hold
+  marching() {
+    const soldier = fs.readFileSync(path.join(__dirname, '../mods-src/dune-creatures/src/main/java/fr/dune/creatures/Soldier.java'), 'utf8')
+    assert(/order\.equals\("march"\)[^}]*hasLineOfSight\(getTarget\(\)\)[^}]*return !atHand/.test(soldier), 'Soldier.java does not march')
+    const game = start(5), w = game.w, seen = {}
+    game.g.sgeRent(game.s, game.p)
+    raise(game, 'winding')
+    assert(game.g.sgeCall(game.s, game.p))
+    seconds(w, game.api, 12, () => foes(game).forEach(en => { if (en.goal) seen[en.order] = 1 }))
+    same(Object.keys(seen).sort(), ['hold', 'march'])
+  },
+  // a road looked for again is worked out over several ticks, and is the same as in one go
+  slices() {
+    const e = engine(), d = e.sgeDesign('keep', 0), blocks = []
+    d.cells.forEach(c => { for (let h = 0; h < c[2]; h++) blocks.push([c[0], GROUND + h, c[1], 1]) })
+    const m = e.sgeMap(flat, blocks), muster = { x: 28, y: GROUND, z: 4 }, whole = e.sgePlan(e.sgeBegin('sappers', 0, muster), m)
+    const run = e.sgeBegin('sappers', 0, muster), job = e.sgePlanner(run, m)
+    let plan = null, pieces = 0
+    while (!plan) { let left = 4; plan = e.sgePlanOn(job, run, () => --left > 0); assert(++pieces < 1000) }
+    assert(pieces > 10, 'pieces: ' + pieces)
+    same(plan.field.cost, JSON.parse(JSON.stringify(whole.field.cost)))
+    // in the game: a clock that runs 3 ms at each look, so a tick holds a handful of looks
+    const game = start(5), w = game.w
+    let clock = 0
+    Object.defineProperty(w, 'clock', { get: () => clock += 3 })
+    game.g.sgeRent(game.s, game.p)
+    game.g.sgeMem.st.doctrine = 'sappers'
+    raise(game, 'winding')
+    assert(game.g.sgeCall(game.s, game.p))
+    const live = game.g.sgeMem.live
+    assert(live.job && !live.plan, 'planned at once')
+    let ticks = 0
+    while (live.job) { game.api.fire('ServerEvents.tick', { server: game.s }); w.tick++; assert(++ticks < 2000) }
+    assert(live.plan && !live.plan.toHeart && ticks > 3, 'ticks: ' + ticks)
+    assert.deepStrictEqual(w.errors, [])
+  },
+  // the salt pans are smooth quartz and are ground; a smooth thing hollow underneath, or of another stone, is built
+  pans() {
+    const rent = change => { const game = start(); change(game.w); game.g.sgeRent(game.s, game.p); return game }
+    assert(rent(w => { w.soil = () => 'minecraft:smooth_quartz' }).g.sgeMem.st, 'salt pans refused')
+    const hull = rent(w => { w.soil = () => 'minecraft:smooth_quartz'; w.blocks[[X, GROUND - 3, Z].join(',')] = { id: 'minecraft:air', box: null } })
+    assert(!hull.g.sgeMem.st && told(hull.p, 'sge.no.built'), 'a hull accepted')
+    const house = rent(w => { w.soil = x => x == X ? 'minecraft:smooth_sandstone' : 'minecraft:sand' })
+    assert(!house.g.sgeMem.st && told(house.p, 'sge.no.built'))
+  },
+  // a charge opens one block deep: three pass a wall 3 thick, not 4 (docs/LIVING_STORY.md 6.14)
+  thickness() {
+    for (const [thick, through] of [[3, true], [4, false]]) {
+      const e = engine(), blocks = []
+      for (let x = 0; x < 56; x++) for (let z = 0; z < 56; z++) {
+        const r = Math.max(Math.abs(x - 28), Math.abs(z - 28))
+        if (r >= 6 && r < 6 + thick) for (let h = 0; h < 3; h++) blocks.push([x, GROUND + h, z, 1])
+      }
+      const m = e.sgeMap(flat, blocks), run = e.sgeBegin('sappers', 0, { x: 28, y: GROUND, z: 4 })
+      let plan = e.sgePlan(run, m)
+      for (let i = 0; i < 100 && run.charges > 0; i++) {
+        const f = run.front
+        assert(f, 'no wall to open')
+        const gone = e.sgeSap(run, m, [{ sap: true, x: f.x + 0.5, y: f.y, z: f.z + 0.5 }])
+        if (gone) { gone.forEach(b => { delete m.mine[e.sgeAt(b[0], b[2])][b[1]] }); plan = e.sgePlan(run, m) }
+      }
+      assert.strictEqual(run.charges, 0)
+      assert.strictEqual(plan.walk.cost[e.sgeNode(plan.walk, 28.5, GROUND, 4.5)] !== undefined, through, 'a wall ' + thick + ' thick')
+    }
+  },
   // the words an operator and a player can write
   commands() {
     const game = start(17), paths = {}
@@ -500,12 +582,25 @@ const CASES = {
     say('dune_siege'); say('dune_siege rent')
     assert(game.g.sgeMem.st)
     say('dune_siege'); say('dune_siege doctrine sappers'); say('dune_siege check'); say('dune_siege post')
+    // over RCON an answer must be there when the command ends, before any tick
+    const now = (what, args) => { const had = said.length; paths[what].run({ source: src, args }); assert(said.length > had, 'no answer at once: ' + what); return said[said.length - 1] }
+    now('dune_siege check'); now('dune_siege doctrine sappers')
     assert.strictEqual(game.g.sgeMem.st.doctrine, 'sappers')
     say('dune_siege off'); say('dune_siege assault')
     assert(told(game.p, 'front.closed') && !game.g.sgeMem.live)
     say('dune_siege on'); say('dune_siege assault')
     assert(game.g.sgeMem.live)
-    say('dune_siege'); say('dune_siege stop')
+    say('dune_siege')
+    assert.strictEqual(now('dune_siege stop').key, 'sge.leaving')
+    seconds(game.w, game.api, 1)
+    rest(game)
+    game.w.colonies.push({ x: X + 200, z: Z, owner: 'x' })
+    assert.strictEqual(now('dune_siege robot keep mass <x> <z>', { x: X, z: Z }).key, 'sge.no.home')
+    assert(game.w.log.some(t => /SIEGE trial refused: home, keep mass at/.test(t)), game.w.log.join('\n'))
+    game.w.colonies.length = 0
+    assert.strictEqual(now('dune_siege robot keep mass <x> <z>', { x: X, z: Z }).key, 'sge.robot')
+    now('dune_siege stop')
+    seconds(game.w, game.api, 1)
     rest(game)
     say('dune_siege robot keep mass <x> <z>', { x: X, z: Z })
     assert(game.g.sgeMem.st.robot && said.length > 3)
@@ -549,7 +644,14 @@ if (!only) {
     ['chunks held for ever', G, "sgeForce(s, st, false)\n  sgeMem.st = null\n  sgeMem.blocks = {}\n  sgeMem.ground = null\n  sgePut(s) // struck", 'sgeMem.st = null\n  sgeMem.blocks = {}\n  sgeMem.ground = null\n  sgePut(s) // struck', 'hands'],
     ['the fighter stays a target', G, "p.removeTag('dune_front_fighter')", '0', 'taken'],
     ['a trial taken up again', G, 'if (st.session != SGE_SESSION) {', 'if (false) {', 'robot'],
-    ['closed, yet it attacks', G, "function sgeCall(s, p) {\n  let st = sgeLoad(s)\n  if (!sgeOpen(s))", 'function sgeCall(s, p) {\n  let st = sgeLoad(s)\n  if (false)', 'commands']
+    ['closed, yet it attacks', G, "function sgeCall(s, p) {\n  let st = sgeLoad(s)\n  if (!sgeOpen(s))", 'function sgeCall(s, p) {\n  let st = sgeLoad(s)\n  if (false)', 'commands'],
+    ['to and fro under a wall for ever', R, 'stalled || (a.still', '(a.still', 'stalls'],
+    ['turned aside by a guard behind a wall', G, "o.hold ? 'hold' : 'march'", "'hold'", 'marching'],
+    ['the whole road in one tick', G, '() => Date.now() - from < SGE_THINK', 'null', 'slices'],
+    ['salt pans taken for a building', G, "under == FRT_PANS ? !frtPanned(s, FRONT_DIM, x + dx, y, z + dz) : ", '', 'pans'],
+    ['a charge too few for three blocks', R, 'SGE_CHARGES = 3', 'SGE_CHARGES = 2', 'thickness'],
+    ['the answer comes a tick late', G, 'fn(src.server, t => src.sendSystemMessage(t), src)', 'src.server.scheduleInTicks(1, () => fn(src.server, t => src.sendSystemMessage(t), src))', 'commands'],
+    ['a trial refused without a trace', G, 'console.info(`SIEGE trial refused:', 'String(`SIEGE trial refused:', 'commands']
   ]
   CASES.rules = () => { const e = engine(); assert(e.sgeCount(9, 1.25) <= 24 && !e.sgeAllowed('minecraft:bricks', true, true)) }
   // a block of the list replaced by a stranger's: it stays

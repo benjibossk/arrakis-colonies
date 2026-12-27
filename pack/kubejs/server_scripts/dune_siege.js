@@ -113,7 +113,8 @@ function sgeSurvey(s, x, z) {
     top = Math.max(top, y)
     if (top - base > SGE_SLOPE) return { no: 'steep' }
     let under = opsBlockId(s, FRONT_DIM, x + dx, y - 1, z + dz)
-    if (!FRT_NATURAL.test(under) || FRT_BUILT.test(under)) return { no: 'built' }
+    // the salt pans are smooth and natural all the same, by the rule of the forts (dune_fort.js)
+    if (under == FRT_PANS ? !frtPanned(s, FRONT_DIM, x + dx, y, z + dz) : !FRT_NATURAL.test(under) || FRT_BUILT.test(under)) return { no: 'built' }
     for (let up = 0; up < 2; up++) {
       let id = opsBlockId(s, FRONT_DIM, x + dx, y + up, z + dz)
       if (FRT_AIR.indexOf(id) >= 0) continue
@@ -277,14 +278,15 @@ function sgeStart(s, st) {
   let walls = sgeWalls(st), low = sgeMem.ground.low, m = sgeMap(low, walls), heart = sgeHeartOf(low), walk = sgeField(m, heart, false)
   if (!sgeStand(m, sgeAt(heart.x, heart.z), heart.y) || !sgeMuster(walk, st.side)) return 'shut'
   if (st.posts.some(q => !sgeStand(m, sgeAt(q[0], q[2]), q[1]))) return 'badpost'
-  let muster = sgeMuster(st.doctrine == 'sappers' ? sgeField(m, heart, true) : walk, st.side)
+  let dig = st.doctrine == 'sappers' ? sgeField(m, heart, true) : null, muster = sgeMuster(dig || walk, st.side)
   if (sgeNode(walk, muster.x + 0.5, muster.y, muster.z + 0.5) < 0) muster = sgeMuster(walk, st.side)
   let near = sgeClose(s, st, SGE_AT_HAND), n = sgeCount(frontScale(Math.max(1, near.length)).waves, FRONT_DIFFICULTY[difficultyName(s)])
   if (opsRoom(s, FRONT_DIM, n + st.posts.length) < n + st.posts.length) return 'room'
   sgeForce(s, st, true)
   let run = sgeBegin(st.doctrine, st.side, muster), army = sgeArmy(sgeFoeHouse(st.house), n, st.doctrine), ranks = sgeRanks(walk, muster, n)
   run.steps = muster.steps
-  let live = { run: run, m: m, plan: sgePlan(run, m), gaps: sgeGaps(m, walk, muster), men: [], guards: [], walls: walls, here: {}, ms: 0, tagged: [] }
+  // the plan is made over the next ticks, from what is already worked out here; the men wait at their ranks
+  let live = { run: run, m: m, plan: null, job: sgePlanner(run, m, { walk: walk, dig: dig }), gaps: sgeGaps(m, walk, muster), men: [], guards: [], walls: walls, here: {}, ms: 0, tagged: [] }
   sgeMem.summoning = true
   try {
     army.forEach((a, i) => {
@@ -371,16 +373,32 @@ function sgeFight(s, st) {
     if (en.getTarget() != null) run.used[g.i] = true
   })
   let hole = sgeSap(run, live.m, live.men)
-  if (hole) { sgeOpenWall(s, st, live, hole); live.plan = sgePlan(run, live.m) }
+  if (hole) { sgeOpenWall(s, st, live, hole); live.job = sgePlanner(run, live.m) }
   // the last sapper has fallen: the others look for the way on foot
-  if (run.charges > 0 && !live.men.some(a => a.sap)) { run.charges = 0; run.gen++; live.plan = sgePlan(run, live.m) }
-  sgeOrders(run, live.plan, live.men).forEach(o => { bodies[o.id].frontOrder('hold', st.x + o.to[0] + 0.5, o.to[1], st.z + o.to[2] + 0.5, '') })
+  if (run.charges > 0 && !live.men.some(a => a.sap)) {
+    run.charges = 0
+    run.gen++
+    // nothing has changed on the ground since the last plan: its way on foot still holds
+    live.job = sgePlanner(run, live.m, live.job || !live.plan ? null : { walk: live.plan.walk })
+  }
+  // 'march': to his place whatever he sees behind a wall (Soldier.java). 'hold': the riflemen who stop to shoot
+  if (live.plan) sgeOrders(run, live.plan, live.men).forEach(o => { bodies[o.id].frontOrder(o.hold ? 'hold' : 'march', st.x + o.to[0] + 0.5, o.to[1], st.z + o.to[2] + 0.5, '') })
   let guards = live.guards.filter(g => bodies[g.k]).map(g => ({ x: Number(bodies[g.k].x) - st.x, z: Number(bodies[g.k].z) - st.z }))
   near.forEach(p => guards.push({ x: p.x - st.x, z: p.z - st.z }))
   let end = sgeSecond(run, live.men, guards, live.gaps)
   live.ms = Math.max(live.ms, Date.now() - from)
   if (end) { sgeOver(s, st, end); return }
   if (run.t % 2 == 0) around.forEach(p => s.runCommandSilent(`title ${p.username} actionbar ${TJ('sge.bar', 'gold', live.men.length, run.hold, SGE_TAKE, SGE_TIME - run.t)}`))
+}
+// A piece of the plan of the moment, at most SGE_THINK milliseconds. Until it is done the men keep to the old one
+function sgeThink() {
+  const live = sgeMem.live, from = Date.now()
+  let plan = sgePlanOn(live.job, live.run, () => Date.now() - from < SGE_THINK)
+  live.ms = Math.max(live.ms, Date.now() - from)
+  if (!plan) return
+  live.plan = plan
+  live.job = null
+  live.run.gen++ // everybody is sent on again, a man of each squad in a second
 }
 // nobody of ours is left in the world, and nobody is a target any more
 function sgeHome(s) {
@@ -526,20 +544,24 @@ function sgeLeave(s, p) {
 
 // ---------- the trial of an operator: a defence built, attacked and taken away without a player ----------
 function sgeRobot(s, x, z, design, doctrine, tell) {
-  const no = key => { tell(TR('sge.no.' + key, key == 'steep' ? SGE_SLOPE : SGE_KEEP_OFF, '').color('red')); return false }
+  const no = key => {
+    console.info(`SIEGE trial refused: ${key}, ${design} ${doctrine} at ${x} ${z}`)
+    tell(TR('sge.no.' + key, key == 'steep' ? SGE_SLOPE : SGE_KEEP_OFF, '').color('red'))
+    return false
+  }
   if (sgeLoad(s)) return no('taken')
   if (sgeMem.bad) return no('broken')
   x -= SGE_HEART
   z -= SGE_HEART
   let off = sgeKeepOff(s, x, z)
   if (off) return no(off)
+  // no command is run here, so that the answer goes out at once: sgeRaise holds the chunks
   let st = sgeNew(x, z, null, 0, doctrine)
   Object.assign(st, { phase: 'raise', robot: true, design: design, owner: '', name: '', house: '', session: SGE_SESSION })
   sgeMem.st = st
   sgeMem.blocks = {}
   sgeMem.ground = null
   sgeMem.wait = 0
-  sgeForce(s, st, true)
   sgePut(s)
   tell(TR('sge.robot', design, doctrine).color('gold'))
   return true
@@ -553,6 +575,7 @@ function sgeRaise(s, st) {
     sgeMem.dirty = true
     return
   }
+  sgeForce(s, st, true)
   if (!sgeReady(s, st)) { if (++sgeMem.wait > 60) sgeNothing(s, st, 'not loaded'); return }
   if (!sgeMem.ground) {
     let g = sgeSurvey(s, st.x, st.z), sides = g.no ? [] : sgeSidesOf(g.low)
@@ -623,8 +646,12 @@ function sgeTick(s) {
   if (sgeMem.dirty) sgePut(s)
 }
 ServerEvents.tick(e => {
-  if (e.server.tickCount % 20 != 7) return
-  try { sgeTick(e.server) } catch (err) {
+  const second = e.server.tickCount % 20 == 7
+  if (!second && !(sgeMem.live && sgeMem.live.job)) return
+  try {
+    if (second) sgeTick(e.server)
+    else sgeThink()
+  } catch (err) {
     if (sgeMem.told != String(err)) { sgeMem.told = String(err); console.error('[dune] siege: ' + err) }
     // an assault that fails is called off; the ground is never left half done
     if (sgeMem.live && sgeMem.st) sgeOff(e.server, sgeMem.st, 'error')
@@ -687,10 +714,14 @@ function sgeCheck(s, tell) {
 function sgeStop(s, tell) {
   let st = sgeLoad(s)
   if (!st || st.phase == 'clear') { tell(TR('sge.no.none').color('red')); return }
-  if (sgeMem.live) sgeHome(s)
-  if (st.phase == 'raise' && !sgeMem.ground) sgeNothing(s, st, 'stopped')
-  else { st.phase = 'clear'; st.end = st.robot ? 'off' : 'left'; sgePut(s) }
+  // answered first, done at the next tick: it runs commands
   tell(TR('sge.leaving').color('yellow'))
+  s.scheduleInTicks(1, () => {
+    if (sgeMem.st !== st || st.phase == 'clear') return
+    if (sgeMem.live) sgeHome(s)
+    if (st.phase == 'raise' && !sgeMem.ground) sgeNothing(s, st, 'stopped')
+    else { st.phase = 'clear'; st.end = st.robot ? 'off' : 'left'; sgePut(s) }
+  })
 }
 
 ServerEvents.commandRegistry(e => {
@@ -701,10 +732,10 @@ ServerEvents.commandRegistry(e => {
     p.server.scheduleInTicks(1, () => fn(p.server, p))
     return 1
   }
-  // these also answer the console
+  // these also answer the console. At once: an answer sent a tick later is lost over RCON. So none of them runs a command itself
   const op = fn => c => {
-    const src = c.source, s = src.server
-    s.scheduleInTicks(1, () => fn(s, t => src.sendSystemMessage(t), src))
+    const src = c.source
+    fn(src.server, t => src.sendSystemMessage(t), src)
     return 1
   }
   let root = C.literal('dune_siege').executes(later(sgeCard))

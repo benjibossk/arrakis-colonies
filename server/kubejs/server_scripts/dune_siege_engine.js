@@ -24,6 +24,9 @@ const SGE_DIG = 1                    // what a cell to open is worth in steps: l
 // A soldier does not find a road of more than 28 steps by himself (follow range of Soldier.java): his place is set
 // SGE_LEAD steps ahead and moved on before he gets there. A man who arrives at a place in between stops there
 const SGE_LEAD = 22, SGE_RENEW = 9, SGE_STUCK = 5
+// A man who gains less than 2 steps of his road in SGE_STALL seconds is sent to a place SGE_WAYPOINT steps ahead
+const SGE_STALL = 8, SGE_WAYPOINT = 6
+const SGE_THINK = 20                 // milliseconds of one tick spent on a road looked for again
 const SGE_DOCTRINES = ['mass', 'sappers']
 const SGE_SIDES = [[0, -1], [1, 0], [0, 1], [-1, 0]] // north, east, south, west: where the army comes from
 const SGE_SIDE_NAMES = ['n', 'e', 's', 'w']
@@ -111,13 +114,25 @@ function sgeStep(m, a, ya, b, yb) {
 }
 // The way to a goal from everywhere: cost and next step of each place a man can stand. dig: cells may be opened, at SGE_DIG each. most: no farther than that
 function sgeField(m, goal, dig, most) {
-  let cost = {}, next = {}, open = {}, start = sgeKey(m, sgeAt(goal.x, goal.z), goal.y), rings = [[start]]
+  let job = sgeSearch(m, goal, dig, most)
+  sgeSearchOn(job)
+  return job.field
+}
+// The same, in pieces: a whole field takes too long for one tick of the server
+function sgeSearch(m, goal, dig, most) {
+  let cost = {}, start = sgeKey(m, sgeAt(goal.x, goal.z), goal.y)
   cost[start] = 0
-  for (let d = 0; d < rings.length && !(most && d > most); d++) {
-    let ring = rings[d]
+  return { field: { map: m, cost: cost, next: {}, open: {}, goal: start }, rings: [[start]], dig: dig, most: most, d: 0, q: 0, n: 0 }
+}
+// Goes on while goOn() says so (asked every 32 places; without it, to the end). True when the field is done
+function sgeSearchOn(job, goOn) {
+  let m = job.field.map, cost = job.field.cost, next = job.field.next, open = job.field.open, rings = job.rings, dig = job.dig
+  for (; job.d < rings.length && !(job.most && job.d > job.most); job.d++, job.q = 0) {
+    let d = job.d, ring = rings[d]
     if (!ring) continue
-    for (let q = 0; q < ring.length; q++) {
-      let k = ring[q]
+    for (; job.q < ring.length; job.q++) {
+      if (goOn && ++job.n % 32 == 0 && !goOn()) return false
+      let k = ring[job.q]
       if (cost[k] != d) continue
       let b = Math.floor(k / 64), yb = k % 64 + m.base, more = open[k] ? SGE_DIG : 0
       sgeBeside(b).forEach(a => {
@@ -145,7 +160,7 @@ function sgeField(m, goal, dig, most) {
       })
     }
   }
-  return { map: m, cost: cost, next: next, open: open, goal: start }
+  return true
 }
 // The place of the field where somebody at (x, y, z) is, or -1
 function sgeNode(f, x, y, z) {
@@ -215,19 +230,36 @@ function sgeBegin(doctrine, side, muster) {
 }
 // The road of the moment. Sappers alive with charges: straight on, up to the first wall; otherwise the way on foot.
 // Called at the start, after each breach, and when the last sapper falls
-function sgePlan(run, m) {
-  let heart = sgeHeartOf(m.low), walk = sgeField(m, heart, false)
+function sgePlan(run, m) { return sgePlanOn(sgePlanner(run, m), run) }
+// known: { walk, dig }, fields of this very map that are already worked out. No sapper works until the plan is made
+function sgePlanner(run, m, known) {
   run.front = null
-  if (run.charges > 0) {
-    let dig = sgeField(m, heart, true), road = sgeRoad(dig, sgeNode(dig, run.at.x + 0.5, run.at.y, run.at.z + 0.5))
-    let hit = road.findIndex(k => dig.open[k])
-    if (hit > 0) {
-      let face = sgeOf(m, road[hit - 1]), cell = sgeOf(m, road[hit])
-      run.front = { x: face.x, y: face.y, z: face.z, cell: [cell.x, cell.y, cell.z] }
-      return { walk: walk, field: sgeField(m, face, false), toHeart: false }
-    }
+  return { m: m, walk: known && known.walk || null, dig: known && known.dig || null, face: null, search: null }
+}
+// The plan, or null when goOn() has said stop before the end
+function sgePlanOn(job, run, goOn) {
+  let m = job.m, heart = sgeHeartOf(m.low)
+  const field = (goal, dig) => {
+    if (!job.search) job.search = sgeSearch(m, goal, dig)
+    if (!sgeSearchOn(job.search, goOn)) return null
+    let out = job.search.field
+    job.search = null
+    return out
   }
-  return { walk: walk, field: walk, toHeart: true }
+  if (!job.walk) job.walk = field(heart, false)
+  if (!job.walk) return null
+  if (run.charges > 0 && !job.face) {
+    if (!job.dig) job.dig = field(heart, true)
+    if (!job.dig) return null
+    let dig = job.dig, road = sgeRoad(dig, sgeNode(dig, run.at.x + 0.5, run.at.y, run.at.z + 0.5))
+    let hit = road.findIndex(k => dig.open[k])
+    if (hit > 0) job.face = { at: sgeOf(m, road[hit - 1]), cell: sgeOf(m, road[hit]) }
+  }
+  if (!job.face) return { walk: job.walk, field: job.walk, toHeart: true }
+  let out = field(job.face.at, false), f = job.face.at, c = job.face.cell
+  if (!out) return null
+  run.front = { x: f.x, y: f.y, z: f.z, cell: [c.x, c.y, c.z] }
+  return { walk: job.walk, field: out, toHeart: false }
 }
 // The blocks a charge takes away: those of the player in one hole, 1 wide and 2 high, and nothing else
 function sgeBlast(m, cell) {
@@ -249,7 +281,8 @@ function sgeSap(run, m, men) {
   return sgeBlast(m, f.cell)
 }
 // Who is sent on, and where: at most one man of each squad in one second, never a new order to everybody at once.
-// men: { id, squad, gun, x, y, z, to, gen, last, lx, lz, still }; the fields after z are kept by this function
+// men: { id, squad, gun, x, y, z, to, gen, last, lx, lz, still, best, gained, short }; the fields after z are kept by this function.
+// Who moves every second may still get nowhere (to and fro under a wall): what counts is the road gained over SGE_STALL seconds
 function sgeOrders(run, plan, men) {
   let squads = {}, out = []
   men.forEach(a => {
@@ -258,20 +291,26 @@ function sgeOrders(run, plan, men) {
     a.lz = a.z
     let left = a.to ? Math.hypot(a.x - a.to[0] - 0.5, a.z - a.to[2] - 0.5) : 0, rank = 0
     if (a.waits && run.t < SGE_COVER) return // a rifleman at his place
+    let k = sgeNode(plan.field, a.x, a.y, a.z), cost = k < 0 ? undefined : plan.field.cost[k]
+    if (a.gained === undefined || a.gen != run.gen || (cost !== undefined && !(cost > a.best - 2))) { a.best = cost; a.gained = run.t }
+    let stalled = !!a.to && left > 3 && run.t - a.gained >= SGE_STALL
     if (!a.to || a.waits) rank = 4
     else if (a.gen != run.gen) rank = 3
-    else if (!a.end && left < SGE_RENEW) rank = 2
-    else if (a.still >= SGE_STUCK && left > 3) rank = 1
+    else if (!a.end && left < (a.short ? 2.5 : SGE_RENEW)) rank = 2
+    else if (stalled || (a.still >= SGE_STUCK && left > 3)) rank = 1
     if (!rank) return
     let best = squads[a.squad], since = run.t - (a.last === undefined ? -100 : a.last)
-    if (!best || rank > best.rank || (rank == best.rank && since > best.since)) squads[a.squad] = { a: a, rank: rank, since: since }
+    if (!best || rank > best.rank || (rank == best.rank && since > best.since)) squads[a.squad] = { a: a, rank: rank, since: since, stalled: stalled }
   })
   Object.keys(squads).forEach(q => {
     let a = squads[q].a, f = plan.field, k = sgeNode(f, a.x, a.y, a.z)
     a.last = run.t
     a.still = 0
     if (k < 0) return
-    let road = sgeRoad(f, k), n = Math.min(SGE_LEAD, road.length - 1)
+    a.short = squads[q].stalled
+    a.best = f.cost[k]
+    a.gained = run.t
+    let road = sgeRoad(f, k), n = Math.min(a.short ? SGE_WAYPOINT : SGE_LEAD, road.length - 1)
     a.end = n == road.length - 1
     a.waits = false
     if (a.gun && run.t < SGE_COVER) {
@@ -282,7 +321,7 @@ function sgeOrders(run, plan, men) {
     let to = sgeOf(f.map, road[n])
     a.to = [to.x, to.y, to.z]
     a.gen = run.gen
-    out.push({ id: a.id, to: a.to })
+    out.push({ id: a.id, to: a.to, hold: a.waits })
   })
   return out
 }
