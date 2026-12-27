@@ -283,10 +283,11 @@ function opsClearMarks(s, run) {
   run.caches = null
 }
 const opsMarkCount = (run, step) => step.kind == 'carry' ? Math.ceil(step.loads * opsRow(run.n)[1]) : step.caches
-// The height map does not see a torch, a rail, a carpet nor a crop: only wild grass is taken away, the mark goes above the rest
+// The height map does not see a torch, a rail, a carpet nor a crop: only wild grass is taken away, the mark goes above the rest,
+// a lantern of the mission included (four blocks, opsLantern)
 function opsClear(s, dim, spot) {
   const level = s.getLevel(dim), free = () => level.getBlock(spot[0], spot[1], spot[2]).blockState.canBeReplaced() == true
-  for (let i = 0; i < 3 && !free(); i++) spot[1]++
+  for (let i = 0; i < 4 && !free(); i++) spot[1]++
   if (free()) opsCmd(s, dim, `setblock ${spot[0]} ${spot[1]} ${spot[2]} minecraft:air`)
 }
 function opsCaches(s, run, step, at) {
