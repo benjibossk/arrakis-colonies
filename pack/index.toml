@@ -17422,7 +17422,7 @@ hash = "6a843dd6efab878835d10ce26c4efdf95b3f936909b99e4783fa08317c7ed271"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_retake.js"
-hash = "ebec2dd6005db21102ffc4b0ae2b2a660d965b00c94abe77431dc37f636d6df2"
+hash = "795c37aa8d0b60ebbc8ba9d26d0ee05082e6bde41126cada608019596283c146"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_seek.js"

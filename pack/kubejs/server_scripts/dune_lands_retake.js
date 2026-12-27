@@ -75,7 +75,7 @@ function landsOwed(s, op) {
 // Read before the first attack, on the page of each plan and on the card: the three posts are only the first half
 function landsColumns(p, op) {
   if (op.land != 'habbanya' || op.phase) return
-  p.tell(TR('lnd.columns', landsHouse(op.foe), landsColumn(op, 0), landsColumn(op, 1), landsColumn(op, 2)).color('red'))
+  p.tell(TR('lnd.columns', landsHouse(op.foe), landsColumn(op, 0), landsColumn(op, 1), landsColumn(op, 2)).color('yellow'))
 }
 function landsComeBack(s, op) {
   const ev = landsReturn(op)
