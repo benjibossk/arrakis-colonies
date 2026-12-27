@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
@@ -39,6 +40,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -77,6 +79,9 @@ public class VehicleEntity extends Entity {
 
     /** Position at the previous server tick: a driven vehicle moves between ticks, so xo is useless there. */
     private Vec3 lastServerPos;
+    /** The driving client sends the position: a tick without news of it is not a halt. */
+    private static final int STILL_AFTER = 10;
+    private int rolling;
 
     private int lerpSteps;
     private double lerpX;
@@ -566,9 +571,12 @@ public class VehicleEntity extends Entity {
     }
 
     private boolean onSand() {
+        return standsOn(DuneVehicles.SAND);
+    }
+
+    private boolean standsOn(TagKey<Block> tag) {
         BlockPos below = BlockPos.containing(getX(), getY() - 0.2, getZ());
-        return level().getBlockState(below).is(DuneVehicles.SAND)
-                || level().getBlockState(blockPosition()).is(DuneVehicles.SAND);
+        return level().getBlockState(below).is(tag) || level().getBlockState(blockPosition()).is(tag);
     }
 
     private void serverTick() {
@@ -579,13 +587,21 @@ public class VehicleEntity extends Entity {
             passenger.resetFallDistance();
         }
         if (!(getControllingPassenger() instanceof ServerPlayer driver)) {
+            rolling = 0;
             return;
         }
         double dx = getX() - last.x;
         double dz = getZ() - last.z;
         boolean moving = dx * dx + dz * dz > 0.0025 || Math.abs(getY() - last.y) > 0.05;
         boolean flying = kind.flies() && isAirborneServer();
-        if (!(moving || flying) || driver.getAbilities().instabuild) {
+        rolling = moving ? STILL_AFTER : Math.max(0, rolling - 1);
+        if (driver.getAbilities().instabuild) {
+            return;
+        }
+        if (rolling > 0 && !kind.flies() && level() instanceof ServerLevel server && standsOn(DuneVehicles.HEARD_SAND)) {
+            WormHook.drive(server, driver, kind.wormSign);
+        }
+        if (!(moving || flying)) {
             return;
         }
         if (fuel() > 0) {
@@ -593,9 +609,6 @@ public class VehicleEntity extends Entity {
             if (fuel() == 0) {
                 driver.displayClientMessage(Component.translatable("hud.dune_vehicles.no_fuel"), true);
             }
-        }
-        if (moving && !kind.flies() && level() instanceof ServerLevel server && onSand()) {
-            WormHook.drive(server, driver, kind.wormSign);
         }
     }
 

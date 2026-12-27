@@ -25,6 +25,7 @@ This note records the verified sandworm spawn trigger mechanics when walking, ru
    - **Thumper (`dune_worms:thumper`)**: Tested in game: a running thumper calls a worm. It used to be unreliable because the worm could appear outside the simulated area; fixed in #94.
 6. **Worm Sign Gauge (`dune_worms`)**:
    - The `dune_worms` mod has its own worm sign gauge, separate from the `sandRhythm` tracking above, and it can also summon a worm.
+   - The vehicles of the pack (`VehicleEntity.java`: buggy, sandbike) are heard while they roll on any block of the tag `dune_vehicles:heard_sand` (all the sands, drum sand and soft sand included), and for half a second after the last move the server received. Stopped, without a driver, or on rock, they are silent.
    - With a current jar it goes through `callWorm` like the others (`WormWakes.setCaller`): 40 seconds on foot, 60 at the wheel.
 7. **Worm Sign (`dune_wormsign.js`, `WormWakes.java`)**:
    - All delays are in the table `WORMSIGN`: seconds between the alert and the strike, blocks covered in sight, and how far from the last noise the worm still finds its prey.

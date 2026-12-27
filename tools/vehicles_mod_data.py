@@ -96,3 +96,5 @@ def write_data(res, save, variants):
         'minecraft:iron_ingot', optional('dune:plasteel_sheet')]})
     save(os.path.join(data, 'tags', 'block', 'sand.json'), {'replace': False, 'values': [
         '#minecraft:sand', optional('dunemm:spice_sand'), optional('dunemm:rocksand')]})
+    save(os.path.join(data, 'tags', 'block', 'heard_sand.json'), {'replace': False, 'values': [
+        '#dune_vehicles:sand', optional('dune:drum_sand'), optional('dune:soft_sand')]})

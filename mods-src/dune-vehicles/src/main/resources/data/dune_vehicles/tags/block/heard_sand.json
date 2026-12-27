@@ -1,0 +1,14 @@
+{
+ "replace": false,
+ "values": [
+  "#dune_vehicles:sand",
+  {
+   "id": "dune:drum_sand",
+   "required": false
+  },
+  {
+   "id": "dune:soft_sand",
+   "required": false
+  }
+ ]
+}

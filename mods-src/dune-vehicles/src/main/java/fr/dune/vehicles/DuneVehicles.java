@@ -29,6 +29,8 @@ public final class DuneVehicles {
     public static final TagKey<Item> FUEL = TagKey.create(Registries.ITEM, id("fuel"));
     public static final TagKey<Item> REPAIR = TagKey.create(Registries.ITEM, id("repair"));
     public static final TagKey<Block> SAND = TagKey.create(Registries.BLOCK, id("sand"));
+    /** Sand on which the worm hears a vehicle: also the sands that do not let it reach its full speed. */
+    public static final TagKey<Block> HEARD_SAND = TagKey.create(Registries.BLOCK, id("heard_sand"));
 
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     private static final DeferredRegister<EntityType<?>> ENTITIES =
