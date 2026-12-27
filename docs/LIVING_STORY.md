@@ -984,7 +984,7 @@ Two free missions an era again, in `dune_story_r1.js` (eras 1 to 3) and `dune_st
 
 ### 6.14 The strongpoint, first slice: build a real defence, then face an army
 
-**Nothing of this has been played yet.** The rules and the bookkeeping are tested on a false server. Whether real soldiers walk, climb, shoot and open walls as planned, and whether it is fun, is not known. It is closed until an operator types `/dune_siege on`.
+**No player has defended one yet.** On a real server the operator's trial has been run on a built platform and on the natural salt flats: the soldiers walk in, shoot and open walls with their charges, and the ground came back without a single column changed. Whether it is fun, and whether the balance is right with somebody fighting, is not known. It is closed until an operator types `/dune_siege on`.
 
 The player rents a plot on Arrakis for 60 solari, builds on it with his own blocks, hires guards for 8 solari each, and calls the assault himself with `/dune_siege`. The House, the side and the method of the enemy are known from the start. There is one strongpoint on the server at a time, and one wave per plot.
 
@@ -1005,7 +1005,8 @@ A charge opens one block deep: the three of them pass a wall 3 blocks thick, not
 - **The report.** It says by which opening they came in, which blocks no enemy went near, which guards never had a target, and what still stood.
 - **Trial by an operator.** `/dune_siege robot <open|gate|winding|thick|keep> <mass|sappers> [x z]` builds a reference defence, launches the assault without a player, writes the result in the server log and takes everything away. `/dune_siege check` and `/dune_siege stop` go with it.
 - **Balance (a rough model, not a measure).** With ten men and no player fighting, the open ground and the single gate fall to both armies, the winding way stops the mass but not the sappers, and three rings stop both. With fifteen men or more the hired guards alone never hold.
-- **Weak points to look at in the game.** Soldiers under fire, walls several blocks thick, a hole more than ten blocks aside, ditches: none was measured. Hired guards are weak. A sandstorm may leave sand on the plot. Building again for each wave may be tiring.
+- **Seen in the trials (ten men, hired guards alone, one or two runs each, so not a balance).** On the natural salt the single gate fell in 21 seconds to both armies. On the platform, with the same soldiers, the mass took the winding way in 42 seconds, and the three rings once in two runs. The model above is therefore too kind to the guards.
+- **Weak points to look at in the game.** The call of the assault holds the server for 0.1 to 0.3 second, once. Hired guards are weak. A sandstorm may leave sand on the plot. Building again for each wave may be tiring.
 - **Left for later:** several waves, other doctrines, machines of war, saved plans.
 
 ## 7. One long loop per profile
