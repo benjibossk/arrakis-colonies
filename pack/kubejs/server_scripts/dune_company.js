@@ -26,7 +26,7 @@ function companyBarracks(s, p) {
 function companyCard(s, p) {
   const d = companyGet(s), day = companyDay(s), all = companyBarracks(s, p).filter(c => c.level > 0), o = d.officers[frontId(p)]
   if (!all.length) p.tell(TR('company.no_barracks').color('gray'))
-  all.forEach(c => p.tell(TR('company.barracks', c.level, companyLeft(d, c.id, c.level, day), companyRate(c.level)).color('gold')))
+  all.forEach(c => p.tell(TR('company.barracks', c.level, companyLeft(d, c.id, c.level, day), companyTotal(d, c.id, c.level)).color('gold')))
   if (all.length) p.tell(TR('company.price', COMPANY_FOOD.bread, COMPANY_FOOD.water).color('gray'))
   if (o && !companyFit(o, day)) p.tell(TR('company.officer.hurt', o.hurt - day).color('yellow'))
   else if (o) p.tell(TR('company.officer.ready', TR('house.' + o.house).color(WAR_TONES[o.house])).color('green'))

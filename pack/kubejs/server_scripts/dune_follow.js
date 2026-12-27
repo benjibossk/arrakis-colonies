@@ -9,7 +9,7 @@ const FOLLOW_CALM = 16          // no enemy within this distance of the soldier 
 const FOLLOW_EYES = 4           // lines of sight looked up for each call at most
 const FOLLOW_REACH = 30         // the order itself ends beyond 32 blocks (dune-creatures, Soldier.java)
 // Every enemy counts, whoever sent him: a patrol on a convoy can pass by the soldiers of the front
-const FOLLOW_FOES = ['dune_front_theirs', 'dune_battle_theirs', 'dune_field_theirs', 'dop_foe', 'dop_ambush']
+const FOLLOW_FOES = ['dune_front_theirs', 'dune_battle_theirs', 'dune_field_theirs', 'dop_foe', 'dop_ambush', 'vet_foe']
 const followIsFoe = tags => FOLLOW_FOES.some(t => tags.contains(t) == true)
 const followMem = {}            // entity id: { x, y, z, t (when he came there), at (last time he was looked at) }
 
@@ -80,7 +80,7 @@ function followFront(s, f) {
     let tags = en.getTags()
     if (tags.isEmpty() || !en.isAlive()) return
     if (followIsFoe(tags)) { foes.push(en); return }
-    if (!tags.contains('dune_front_ours')) return
+    if (!tags.contains('dune_front_ours') || tags.contains('vet_stay')) return // vet_stay: he put the order off (dune_veteran.js)
     squads.forEach(q => { if (tags.contains('dfq' + q.id)) (men[told[f.id + ':' + q.id]] = men[told[f.id + ':' + q.id]] || []).push(en) })
   })
   Object.keys(men).forEach(id => {
