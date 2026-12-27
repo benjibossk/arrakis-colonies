@@ -8342,7 +8342,7 @@
   "dune.sge.no.war": "Troppo vicino a un combattimento o a un forte.",
   "dune.sge.no.place": "Troppo vicino a un luogo abitato.",
   "dune.sge.no.built": "Il suolo deve essere libero: naturale, niente di costruito, nessuna pianta alta.",
-  "dune.sge.no.steep": "Il terreno è troppo ripido. Non più di %s blocchi tra il punto più basso e il più alto. Cercate una piana di sale.",
+  "dune.sge.no.steep": "Il terreno è troppo ripido. Non più di %s blocchi tra il punto più basso e il più alto. Cerca una piana di sale.",
   "dune.sge.no.none": "Non hai nessun terreno.",
   "dune.sge.no.phase": "Non ora: aspetta che si possa costruire sul terreno.",
   "dune.sge.no.outside": "Mettiti dentro il terreno segnato.",

@@ -258,7 +258,7 @@ hash = "d2d30af0495aa1ed92a7e1d35a3987642dd0a47005ca450a817eaf492af771af"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "b83783ccdbd05c9387081464118d1ec410d733c00ceb8394606b324da2606249"
+hash = "8bc4eb28eab76f0e1f52cad03db2059947f9fe7b7ec76984d0b10abccad66d99"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
@@ -266,7 +266,7 @@ hash = "7ad9f07ef72df89a072dc4f19b46d5336da6c77e3144c9ab6ea406f114efd5ed"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "e0f5832ab3b0efe4888d7dd27a5072d7c9a3955cb8827defde2a6c579c291a2b"
+hash = "90c3a8bae262ad7d86bcbbb22e5d14e69ba5455232245f052a608eca2e8731dc"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
@@ -274,7 +274,7 @@ hash = "d87f4df70738f69a7f9734431608e2bb82743314c95d50187bd6b3a8954a616b"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "aa26edf6d53f2ae610259e94300c388fe56c5e8ae814bdf0a83e7bc13b0f1301"
+hash = "ae336ac1773523284c8c3c2f5e5439cb1a7f35dc8e20cbc13ac4d8585256f3b7"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"

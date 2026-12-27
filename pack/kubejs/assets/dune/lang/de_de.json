@@ -8342,7 +8342,7 @@
   "dune.sge.no.war": "Zu nah an einem Kampf oder einem Fort.",
   "dune.sge.no.place": "Zu nah an einem bewohnten Ort.",
   "dune.sge.no.built": "Der Boden muss frei sein: Naturboden, nichts Gebautes, keine hohe Pflanze.",
-  "dune.sge.no.steep": "Der Boden ist zu steil. Höchstens %s Blöcke zwischen tiefstem und höchstem Punkt. Such eine Salzebene.",
+  "dune.sge.no.steep": "Der Boden ist zu steil. Höchstens %s Blöcke zwischen tiefstem und höchstem Punkt. Sucht eine Salzebene.",
   "dune.sge.no.none": "Ihr habt kein Feld.",
   "dune.sge.no.phase": "Nicht jetzt: Wartet, bis auf dem Feld wieder gebaut werden kann.",
   "dune.sge.no.outside": "Stellt euch in das markierte Feld.",

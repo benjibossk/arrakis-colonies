@@ -8342,7 +8342,7 @@
   "dune.sge.no.war": "Demasiado cerca de un combate o un fuerte.",
   "dune.sge.no.place": "Demasiado cerca de un lugar habitado.",
   "dune.sge.no.built": "El suelo debe estar libre: natural, sin nada construido ni plantas altas.",
-  "dune.sge.no.steep": "El terreno es muy empinado. No más de %s bloques entre su punto más bajo y el más alto. Buscad una llanura de sal.",
+  "dune.sge.no.steep": "El terreno es muy empinado. No más de %s bloques entre su punto más bajo y el más alto. Busca una llanura de sal.",
   "dune.sge.no.none": "No tienes ningún terreno.",
   "dune.sge.no.phase": "Ahora no: espera a que se pueda construir en el terreno.",
   "dune.sge.no.outside": "Ponte dentro del terreno marcado.",
