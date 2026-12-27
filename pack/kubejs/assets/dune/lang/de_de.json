@@ -8311,6 +8311,7 @@
   "dune.sge.bar": "Feinde: %1$s - Mitte gehalten: %2$s von %3$s - Restzeit: %4$s",
   "dune.sge.breach": "Sie haben die Mauer auf dieser Seite geöffnet: %s.",
   "dune.sge.off": "Der Angriff ist abgebrochen. Eure Mauern werden wie zuvor. Nichts ist verloren.",
+  "dune.sge.fled": "Niemand hat eure Festung verteidigt: Sie ist gefallen. Die Hälfte ihrer Blöcke ist verloren.",
   "dune.sge.end.held": "Die Festung hat dem Angriff standgehalten (%1$s). Sekunden: %2$s.",
   "dune.sge.end.time": "Die Zeit ist um, sie ziehen ab: Die Festung hat gehalten (%1$s). Sekunden: %2$s.",
   "dune.sge.end.taken": "Die Festung ist gefallen (%1$s). Sekunden: %2$s.",

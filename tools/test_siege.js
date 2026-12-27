@@ -396,14 +396,33 @@ const CASES = {
       clean(game)
     }
   },
-  // everybody walks away: no winner, the walls come back
+  // the holder is in the game but nobody defends: the strongpoint is lost, and only half comes back
+  fled() {
+    const game = start(9), w = game.w, p = game.p, before = world(w)
+    game.g.sgeRent(game.s, p)
+    raise(game, 'winding')
+    assert(game.g.sgeCall(game.s, p))
+    p.x = X + 2000
+    seconds(w, game.api, 59, () => { w.entities.forEach(e => { e.goal = null }) })
+    assert(game.g.sgeMem.live)
+    seconds(w, game.api, 2)
+    assert(!game.g.sgeMem.live && game.g.sgeMem.st.end == 'taken')
+    assert.strictEqual(tagged(w, 'sge').length, 0)
+    rest(game)
+    game.g.fieldPay(game.s)
+    assert.strictEqual(world(w), before)
+    assert(p.items[B] < 3000, 'walking away costs nothing')
+    assert.strictEqual(p.items['dune:solari'], 940)
+    clean(game)
+  },
+  // the holder leaves the server: no winner, the walls come back
   alone() {
     const game = start(9), w = game.w, p = game.p
     game.g.sgeRent(game.s, p)
     raise(game, 'winding')
     const built = world(w)
     assert(game.g.sgeCall(game.s, p))
-    p.x = X + 2000
+    w.players = []
     seconds(w, game.api, 59, () => { w.entities.forEach(e => { e.goal = null }) })
     assert(game.g.sgeMem.live)
     seconds(w, game.api, 5)
@@ -525,6 +544,7 @@ if (!only) {
     ['the hole is not mended', G, "if (sgeMem.live) sgeFight(s, st)\n    else sgeOff(s, st, 'restart')", "if (sgeMem.live) sgeFight(s, st)\n    else st.phase = 'build'", 'restarts'],
     ['a block comes back without its state', G, "${st.states[b[2] - 1] || ''} keep", ' keep', 'restarts'],
     ['old soldiers come back', G, "if (!sgeMem.summoning && e.entity", 'if (false && e.entity', 'restarts'],
+    ['walking away costs nothing', G, 'if (!owner) { sgeOff', 'if (true) { sgeOff', 'fled'],
     ['an empty plot fights on', G, 'if (run.alone >= SGE_ALONE)', 'if (false)', 'alone'],
     ['chunks held for ever', G, "sgeForce(s, st, false)\n  sgeMem.st = null\n  sgeMem.blocks = {}\n  sgeMem.ground = null\n  sgePut(s) // struck", 'sgeMem.st = null\n  sgeMem.blocks = {}\n  sgeMem.ground = null\n  sgePut(s) // struck', 'hands'],
     ['the fighter stays a target', G, "p.removeTag('dune_front_fighter')", '0', 'taken'],

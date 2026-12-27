@@ -8311,6 +8311,7 @@
   "dune.sge.bar": "Ennemis : %1$s - milieu tenu : %2$s sur %3$s - temps restant : %4$s",
   "dune.sge.breach": "Ils ont ouvert le mur de ce côté : %s.",
   "dune.sge.off": "L'assaut est annulé. Vos murs reviennent comme avant. Rien n'est perdu.",
+  "dune.sge.fled": "Plus personne ne défendait votre place forte : elle est tombée. La moitié de ses blocs est perdue.",
   "dune.sge.end.held": "La place forte a tenu contre l'attaque (%1$s). Secondes : %2$s.",
   "dune.sge.end.time": "Le temps est écoulé, ils repartent : la place forte a tenu (%1$s). Secondes : %2$s.",
   "dune.sge.end.taken": "La place forte est tombée (%1$s). Secondes : %2$s.",

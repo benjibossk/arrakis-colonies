@@ -8311,6 +8311,7 @@
   "dune.sge.bar": "Enemies: %1$s - middle held: %2$s of %3$s - time left: %4$s",
   "dune.sge.breach": "They opened the wall on this side: %s.",
   "dune.sge.off": "The assault is called off. Your walls come back as they were. Nothing is lost.",
+  "dune.sge.fled": "Nobody was left to defend your strongpoint: it has fallen. Half of its blocks are lost.",
   "dune.sge.end.held": "The strongpoint held against the attack (%1$s). Seconds: %2$s.",
   "dune.sge.end.time": "Time is up and they leave: the strongpoint held (%1$s). Seconds: %2$s.",
   "dune.sge.end.taken": "The strongpoint has fallen (%1$s). Seconds: %2$s.",

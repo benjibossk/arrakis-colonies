@@ -8311,6 +8311,7 @@
   "dune.sge.bar": "Inimigos: %1$s - centro ocupado: %2$s de %3$s - tempo: %4$s",
   "dune.sge.breach": "Eles abriram o muro deste lado: %s.",
   "dune.sge.off": "O ataque foi cancelado. Seus muros voltam a ser como antes. Nada se perde.",
+  "dune.sge.fled": "Ninguém ficou para defender sua praça-forte: ela caiu. Metade dos blocos foi perdida.",
   "dune.sge.end.held": "A praça-forte resistiu ao ataque (%1$s). Segundos: %2$s.",
   "dune.sge.end.time": "O tempo acabou e eles vão embora: a praça-forte resistiu (%1$s). Segundos: %2$s.",
   "dune.sge.end.taken": "A praça-forte caiu (%1$s). Segundos: %2$s.",

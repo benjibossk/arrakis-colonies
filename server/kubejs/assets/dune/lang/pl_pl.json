@@ -8311,6 +8311,7 @@
   "dune.sge.bar": "Wrogowie: %1$s - środek zajęty: %2$s z %3$s - czas: %4$s",
   "dune.sge.breach": "Otworzyli mur z tej strony: %s.",
   "dune.sge.off": "Szturm odwołany. Mury wrócą do dawnego stanu. Nic nie przepada.",
+  "dune.sge.fled": "Nikt nie bronił waszej warowni: upadła. Połowa jej bloków przepadła.",
   "dune.sge.end.held": "Warownia wytrzymała atak (%1$s). Sekundy: %2$s.",
   "dune.sge.end.time": "Czas minął, odchodzą: warownia wytrzymała (%1$s). Sekundy: %2$s.",
   "dune.sge.end.taken": "Warownia padła (%1$s). Sekundy: %2$s.",

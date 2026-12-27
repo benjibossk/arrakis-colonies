@@ -346,7 +346,14 @@ function sgeFight(s, st) {
   let around = sgeClose(s, st, SGE_AROUND), near = sgeClose(s, st, SGE_AT_HAND)
   if (!st.robot) {
     run.alone = around.length ? 0 : run.alone + 1
-    if (run.alone >= SGE_ALONE) { sgeOff(s, st, 'alone'); return }
+    if (run.alone >= SGE_ALONE) {
+      // the holder is in the game and nobody defends: given up, thus lost. Holder gone from the server: no winner
+      let owner = frontOnline(s, st.owner)
+      if (!owner) { sgeOff(s, st, 'alone'); return }
+      sgeOver(s, st, 'taken')
+      owner.tell(TR('sge.fled').color('red'))
+      return
+    }
   }
   near.forEach(p => {
     let id = frontId(p)
