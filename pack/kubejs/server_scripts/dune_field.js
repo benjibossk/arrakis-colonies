@@ -38,12 +38,13 @@ function fieldRoom(s, ix) {
 }
 const fieldLoaded = (s, x, z) => frontLevel(s).isLoaded(new FrontPos(Math.floor(x), 64, Math.floor(z)))
 // at, to: { x, z }. Counted in ix at once, so that one second never goes over the limit
-function fieldSummon(s, ix, key, troop, side, at, to, order, leader) {
+// more: NBT added by the system that calls (dune_lands_fight.js: the health of its soldiers)
+function fieldSummon(s, ix, key, troop, side, at, to, order, leader, more) {
   const x = Math.floor(at.x + Math.random() * 5 - 2), z = Math.floor(at.z + Math.random() * 5 - 2)
   if (!fieldLoaded(s, x, z) || !fieldLoaded(s, to.x, to.z) || fieldRoom(s, ix) <= 0) return false
   const level = frontLevel(s), y = frontHigh(level, x, z), ty = frontHigh(level, Math.floor(to.x), Math.floor(to.z))
   fieldRun(s, `summon dune_creatures:${troop} ${x + 0.5} ${y} ${z + 0.5} {Tags:["dune_field","dune_field_${side}","${FIELD_SESSION}","dfg_${key}"],` +
-    `DuneSide:"${side}",DuneGroup:"${key}",DuneOrder:"${order}",DunePost:[I;${Math.floor(to.x)},${ty},${Math.floor(to.z)}]${leader ? ',DuneLeader:' + leader : ''},PersistenceRequired:1b}`)
+    `DuneSide:"${side}",DuneGroup:"${key}",DuneOrder:"${order}",DunePost:[I;${Math.floor(to.x)},${ty},${Math.floor(to.z)}]${leader ? ',DuneLeader:' + leader : ''},PersistenceRequired:1b${more || ''}}`)
   ix.total++
   fieldMem.live = ix.total
   return true

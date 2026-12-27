@@ -12,7 +12,7 @@ function rules() {
   const E = vm.createContext({ console })
   ;['dune_front_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_lands_engine.js'].forEach(f => vm.runInContext(read(f), E, { filename: f }))
   return vm.runInContext('({ LANDS_RULES, LANDS_PRICE, LANDS_COVER, LANDS_HELD, LANDS_IDLE, LANDS_REPLY, LANDS_REST, LANDS_COIN, LANDS_SHARE, WAR_HOUSES, warNew, warFoes, landsNew, landsPrize, landsFoe, landsClosed, landsOpen, landsChoose,' +
-  'landsRefund, landsLaunch, landsCross, landsBrawl, landsAttack, landsHunt, landsBuy, landsTurn, landsWants, landsWord, landsLeft, landsMurder, landsSettle, landsTurnDay, landsTold, landsAccept, landsIdle, landsCoin, landsNext, landsReady, landsRush, landsPass, landsWalk, landsSpots, landsWays, landsStill, LANDS_STILL, LANDS_ROUGH, LANDS_RUSH, LANDS_CALL })', E)
+  'landsRefund, landsFeed, landsForce, landsLeftMen, landsLaunch, landsCross, landsBrawl, landsAttack, landsHunt, landsBuy, landsTurn, landsWants, landsWord, landsLeft, landsMurder, landsSettle, landsTurnDay, landsTold, landsAccept, landsIdle, landsCoin, landsNext, landsReady, landsRush, landsPass, landsWalk, landsSpots, landsWays, landsStill, LANDS_STILL, LANDS_ROUGH, LANDS_RUSH, LANDS_CALL })', E)
 }
 let R = rules()
 const HOUSES = Object.keys(R.WAR_HOUSES)
@@ -30,14 +30,15 @@ const MAN = 8, MINUTE = 5
 function clash(op, w) {
   const alive = Math.min(op.foes, 12), men = op.men.length
   op.foes = Math.max(0, op.foes - (rnd() < (w.off ? 0 : 1 / 5) + men / 16 ? 1 : 0))
-  if (men && rnd() < alive * (men / (men + 2)) / 60) op.men.pop()
+  if (men && rnd() < alive * (men / (men + 2)) / 60) { op.men.pop(); op.lost = (op.lost || 0) + 1 }
+  R.landsFeed(op) // the dead are replaced from the camp
   if (!w.off || !men) w.hurt += alive * (men ? 2 / (men + 2) : 1) // w.off: the player is away at a signal
   if (w.hurt > 60) { w.hurt = 0; op.falls++ }
 }
 // What a crossing of the Basin leaves: the prize and the garrison when it is won, less the men who fell
 function basin(plan, fact, wall) {
-  const { op } = fresh('imperial_basin', plan, fact), w = { hurt: 0 }, n = op.men.length
-  const end = won => ({ won, gain: (won ? R.LANDS_SHARE + MAN * R.LANDS_HELD[plan] : 0) - MAN * (n - op.men.length) })
+  const { op } = fresh('imperial_basin', plan, fact), w = { hurt: 0 }, n = op.men.length + (op.reserve || 0)
+  const end = won => ({ won, gain: (won ? R.LANDS_SHARE + MAN * R.LANDS_HELD[plan] : 0) - MAN * Math.min(6, n - R.landsLeftMen(op)) })
   op.cover = [wall, wall, wall]
   R.landsLaunch(op)
   for (let t = 0; t < 1000; t++) {
@@ -120,7 +121,7 @@ function testErgRules() {
         if (op.state == 'fight') clash(op, w)
       }
     }
-    return { won: true, cuts, helped, gain: left('fight') - MINUTE * t / 60 - MAN * (6 - op.men.length) }
+    return { won: true, cuts, helped, gain: left('fight') - MINUTE * t / 60 - MAN * Math.min(6, op.lost || 0) }
   }
   const table = {}, L = R.LANDS_RULES.habbanya
   if (process.argv[2] == 'x') L.facts.forEach(fact => [0, 1, 2].forEach(runs => [false, true].forEach(wait => console.log(fact, 'runs', runs, 'wait', wait, ...['gain', 'won', 'cuts', 'helped'].map(k => k + ' ' + mean(() => Number(storm(fact, runs, wait)[k])))))))
@@ -209,7 +210,7 @@ HOUSES.forEach(house => Object.keys(R.LANDS_RULES).forEach(land => HOUSES.concat
 
 // ---------- the game side ----------
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js',
-  'dune_lands.js', 'dune_lands_engine.js', 'dune_outpost.js']
+  'dune_lands.js', 'dune_lands_engine.js', 'dune_lands_fight.js', 'dune_outpost.js']
 const NAMES = ['landsGet', 'landsMem', 'landsStart', 'landsPlan', 'landsGo', 'landsDig', 'landsScout', 'landsFill', 'landsStop', 'landsTalk', 'landsDeal', 'landsStorm', 'landsAnswer', 'landsCard', 'landsTable',
   'landsPlans', 'landsTest', 'landsPoint', 'landsPosts', 'landsCovers', 'landsDawn', 'landsPick', 'landsHolds', 'landsMine', 'frontForceOpen', 'frontSite', 'frontMem', 'outpostGet', 'warGet', 'warPut']
 const NATURAL = id => id == 'minecraft:sand' || id == 'minecraft:air' || id == 'minecraft:sandstone'
@@ -235,7 +236,7 @@ function open(land, plan, n, s, before) {
   t.op = () => t.api.g.landsGet(t.api.s).ops.atreides
   assert(t.op(), t.p.told.join())
   if (plan) { t.api.g.landsPlan(t.api.s, t.p, plan); assert.strictEqual(t.op().plan, plan, t.p.told.join()) }
-  t.run = (sec, every) => seconds(w, t.api, sec, i => { most = Math.max(most, field(w)); assert(field(w) <= 32, 'too many soldiers: ' + field(w)); calm(t); return every ? every(i) : true })
+  t.run = (sec, every) => seconds(w, t.api, sec, i => { most = Math.max(most, field(w)); assert(field(w) <= 40, 'too many soldiers: ' + field(w)); calm(t); return every ? every(i) : true })
   t.to = at => w.players.forEach((p, i) => { p.x = at.x + i; p.z = at.z; p.y = w.ground(p.x, p.z) })
   // from the start of the Basin; without any cover a second click is asked for
   t.launch = () => {
@@ -392,7 +393,9 @@ function testGame() {
 {
   const t = open('imperial_basin', 'feint', 1, 43)
   t.go(); t.launch(); t.run(5)
-  for (let i = 0; i < 3; i++) t.api.fire('EntityEvents.death', { entity: t.p, server: t.api.s }, 'minecraft:player')
+  // struck down by the garrison: brought back twice, and with no soldier the second time ends it
+  const foe = { isPlayer: () => false, getTags: () => ['dfg_land-atreides-m'] }
+  for (let i = 0; i < 3 && t.op(); i++) { t.api.fire('EntityEvents.death', { entity: t.p, server: t.api.s, source: { actual: foe }, cancel() {} }, 'minecraft:player'); t.run(21) }
   t.run(2)
   assert(t.w.said.indexOf('lnd.lost') >= 0)
   empty(t, 0, 'lost')
@@ -622,7 +625,7 @@ function testStill() {
     assert.strictEqual(t.op().men.length, men)
     const orders = t.p.items['dune:muster_mercenary'] || 0
     g.landsStop(t.api.s, t.p); g.landsStop(t.api.s, t.p)
-    assert.strictEqual((t.p.items['dune:muster_mercenary'] || 0) - orders, Math.floor(men / 3))
+    assert.strictEqual((t.p.items['dune:muster_mercenary'] || 0) - orders, land == 'habbanya' ? 2 : Math.floor(men / 3)) // a fed plan gives back the orders brought, never more
     assert.strictEqual(t.op(), undefined)
   })
   // a fight where men fall is never stopped by the net
@@ -726,7 +729,7 @@ const DEFECTS = [
   ['a signal cannot be cut', testSignals, ENGINE, 'if (q.cut >= LANDS_CUT)', 'if (false)'],
   ['the post falls before the help', testSignals, ENGINE, 'if (op.foes <= 0 && !due)', 'if (op.foes <= 0)'],
   ['the last post waits', testSignals, ENGINE, 'if (op.rush > 0) return false', 'return false'],
-  ['the signals are worth nothing', testErgRules, ENGINE, 'op.foes += 3; op.side', 'op.foes += 0; op.side'],
+  ['the signals are worth nothing', testSignals, ENGINE, 'op.foes += 3; op.side', 'op.foes += 0; op.side'],
   ['the two who sell honestly do not agree', testRiddle, ENGINE, 'told(op.posts[landsNext(i)].want)', "told(o.want)"],
   ['the liar tells the truth about himself', testRiddle, ENGINE, 'self: told(o.want)', 'self: o.want'],
   ['the words read are turned round', testWords, GAME, "say('lnd.talk.wants', landsPostName(next), landsThing(word.next))", "say('lnd.talk.wants', landsPostName(next), landsThing(word.self))"],

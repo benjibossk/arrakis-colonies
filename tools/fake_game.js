@@ -32,6 +32,7 @@ class Entity {
     this.persistentData = { getString: k => this.data[k] || '', putString: (k, v) => { this.data[k] = v } }
   }
   getTags() { return this.tags }
+  isPlayer() { return false }
   addTag(t) { this.tags.set.add(t) }
   removeTag(t) { this.tags.set.delete(t) }
   isAlive() { return this.alive }
@@ -196,6 +197,7 @@ function player(w, name, x, z, house) {
     level: { dimension: { toString: () => DIM } }, isAlive() { return this.alive }, addTag(t) { this.tags.add(t) }, removeTag(t) { this.tags.delete(t) },
     getTags() { return new Tags(this.tags) }, tell(t) { this.told.push(t.key) }, rayTrace: () => null, look: [1, 0, 0],
     getLookAngle() { return { x: () => this.look[0], y: () => this.look[1], z: () => this.look[2] } }, isCrouching: () => false, isCreative: () => false, isSpectator: () => false, setStatusMessage() {},
+    isPlayer: () => true, hp: 20, getHealth() { return this.hp }, getMaxHealth: () => 20, setHealth(h) { this.hp = h },
     onGround: () => true, isPassenger: () => false, hasLineOfSight: () => true,
     give(it) { const id = typeof it == 'string' ? it : it.id; this.items[id] = (this.items[id] || 0) + (it.n || 1) } }
   w.players.push(p)

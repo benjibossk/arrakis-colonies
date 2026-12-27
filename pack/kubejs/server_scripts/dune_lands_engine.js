@@ -16,7 +16,7 @@ const LANDS_PRICE = { wall: { order: 2 }, guns: { order: 2, powder: 8 }, feint: 
 const LANDS_COVER = { wall: [[45, 0], [30, 0], [15, 0]], guns: [[35, 25]], feint: [[40, 25], [40, -25]] }
 const LANDS_START = 60, LANDS_RANGE = 52, LANDS_WIDE = 7   // built columns, two blocks high, that make a full wall
 const LANDS_SALVO = 14, LANDS_WARN = 4, LANDS_BOUND = 6    // seconds
-const LANDS_LIMIT = 900, LANDS_AWAY = 60, LANDS_ALIVE = 12 // seconds, seconds, enemies at the same time
+const LANDS_LIMIT = 1500, LANDS_AWAY = 60, LANDS_ALIVE = 12 // seconds, seconds, enemies at the same time
 const LANDS_STILL = 90                                     // seconds of a fight in which nobody falls: the two sides cannot reach each other
 const LANDS_ROUGH = 16, LANDS_LANE = 6                     // blocks: the relief of a place, the half width of a way
 const LANDS_CALL = [35, 55], LANDS_CUT = 3, LANDS_RUSH = 45 // seconds: when the help arrives, to cut a signal, before the last post attacks
@@ -121,11 +121,62 @@ function landsStill(op) {
 }
 
 // ---------- the plan and its stores ----------
-// What comes back when a plan is changed or given up: stores as they are, one order for three men still standing
+// ---------- the reserve ----------
+// What the House sends on its own, what each order brought adds, and how much each further player raises the whole
+// The Basin has none yet: with one, its plans no longer differ (the tables of tools/test_lands.js); it comes with its new course
+const LANDS_LINE = { habbanya: 16 }, LANDS_MORE = { habbanya: 0.03 }
+const LANDS_WORTH = 3, LANDS_ORDERS = 6                      // men for one order, orders at most
+const LANDS_FEED = 3, LANDS_FALL = 2, LANDS_EMPTY = 30       // seconds for one man of the reserve, men lost with a fallen player, seconds with nobody
+// Only the plans that are paid in men have soldiers of the House: the others keep their own course
+const landsFed = op => !!(LANDS_LINE[op.land] && LANDS_PRICE[op.plan] && LANDS_PRICE[op.plan].order)
+const landsBrought = op => ((op.paid && op.paid.order) || 0) + (op.extra || 0)
+const landsForce = op => landsFed(op) ? Math.round((LANDS_LINE[op.land] + LANDS_WORTH * landsBrought(op)) * (1 + LANDS_MORE[op.land] * (op.n - 1))) : 0
+const landsStanding = op => Math.min(20, 14 + 2 * op.n)
+const landsSquad = op => FRONT_SQUADS[op.house] || FRONT_SQUADS.mercenary
+const landsLeftMen = op => op.men.length + (op.reserve || 0)
+// The roster of a plan: what the orders bring first, the House's own after them, as many standing as the field takes.
+// The dead of this operation stay dead, whatever the plan
+function landsMuster(op, brought) {
+  const squad = landsSquad(op), all = Math.max(0, landsForce(op) - (op.lost || 0)), roster = []
+  for (let i = 0; i < all; i++) roster.push(i < brought.length ? brought[i] : squad[i % squad.length])
+  op.men = roster.slice(0, landsStanding(op))
+  op.reserve = all - op.men.length
+}
+// One more order during the preparation: its men join the reserve
+function landsReinforced(op) {
+  if (!landsFed(op) || op.state != 'work' || landsBrought(op) >= LANDS_ORDERS) return false
+  const was = landsForce(op)
+  op.extra = (op.extra || 0) + 1
+  op.reserve = (op.reserve || 0) + landsForce(op) - was
+  return true
+}
+// Called once a second: one man of the reserve takes a free place every LANDS_FEED seconds
+function landsFeed(op) {
+  if (!(op.reserve > 0) || op.men.length >= landsStanding(op)) { op.feed = 0; return false }
+  op.feed = (op.feed || 0) + 1
+  if (op.feed < LANDS_FEED) return false
+  const squad = landsSquad(op)
+  op.feed = 0
+  op.fed = (op.fed || 0) + 1
+  op.reserve--
+  op.men.push(squad[(op.fed - 1) % squad.length])
+  return true
+}
+// A player brought down: two men of the reserve are lost with them
+function landsFallen(op) {
+  const n = Math.min(LANDS_FALL, op.reserve || 0)
+  op.falls++
+  op.reserve = (op.reserve || 0) - n
+  op.lost = (op.lost || 0) + n
+  return n
+}
+const landsCount = op => { op.empty = landsFed(op) && !landsLeftMen(op) ? (op.empty || 0) + 1 : 0 }
+
+// What comes back when a plan is changed or given up: stores as they are, and the orders in the share of the men still there
 function landsRefund(op) {
   const out = {}
   Object.keys(op.paid).forEach(k => { if (k != 'order' && op.paid[k] > 0) out[k] = op.paid[k] })
-  const orders = Math.floor(op.men.length / 3)
+  const orders = landsFed(op) ? Math.min(landsBrought(op), Math.floor(landsBrought(op) * landsLeftMen(op) / Math.max(1, landsForce(op)))) : Math.floor(op.men.length / LANDS_WORTH)
   if (orders) out.order = orders
   return out
 }
@@ -135,7 +186,10 @@ function landsChoose(op, plan, men) {
   op.plan = plan
   op.state = 'work'
   op.paid = Object.assign({}, LANDS_PRICE[plan])
-  op.men = men.slice()
+  op.extra = 0
+  op.empty = 0
+  if (landsFed(op)) landsMuster(op, men)
+  else { op.men = men.slice(); op.reserve = 0 }
   op.cover = [0, 0, 0]
   op.hired = false
   op.leg = 0
@@ -176,6 +230,8 @@ function landsLaunch(op) {
   op.away = 0
   op.assault = false
   op.mark = ''
+  op.empty = 0
+  op.fought = true
   delete op.pit
 }
 // The operation is broken off: the dead stay dead on both sides
@@ -200,6 +256,7 @@ function landsCross(op, x, rnd) {
   }
   op.away = 0
   op.t++
+  landsCount(op)
   if (op.assault) {
     if (op.foes <= 0) out.push({ what: 'won' })
     else {
@@ -217,6 +274,7 @@ function landsCross(op, x, rnd) {
       if (aimed && op.leg > 0) {
         let safe = op.t - op.moved < LANDS_BOUND || op.plan != 'wall' ? 0 : landsShelter(op, op.leg - 1) * landsShells(op)
         op.men = op.men.filter(m => { let hit = rnd() < 0.6 * (1 - safe); if (hit) lost++; return !hit })
+        op.lost = (op.lost || 0) + lost
       }
       out.push({ what: 'salvo', aimed: aimed, lost: lost })
     }
@@ -225,8 +283,9 @@ function landsCross(op, x, rnd) {
   if (!out.some(e => e.what == 'won') && landsBroken(op)) out.push({ what: 'lost' })
   return out
 }
-// Nobody is left to go on: no man standing and the players fell too often, or the day is over
-const landsBroken = op => op.t >= LANDS_LIMIT || (!op.men.length && op.falls >= (op.plan == 'feint' ? 3 : 2))
+// Nobody is left to go on: nobody standing nor in reserve for half a minute, or the day is over. A plan without soldiers of
+// the House ends as before, when the players fell too often
+const landsBroken = op => op.t >= LANDS_LIMIT || (landsFed(op) ? (op.empty || 0) >= LANDS_EMPTY : !op.men.length && op.falls >= (op.plan == 'feint' ? 3 : 2))
 
 // ---------- Habbanya ----------
 // after: the captain who must come over first (-1: he can be the first). One of the three sells twice.
@@ -326,6 +385,7 @@ function landsBrawl(op, x) {
   }
   op.away = 0
   op.t++
+  landsCount(op)
   const out = [], hunt = op.at < 0
   if (!hunt && !op.sent && op.t - op.began >= 5) {
     op.sent = true
@@ -362,6 +422,7 @@ function landsMurder(op, i) {
   if (op.state == 'plan') {
     landsChoose(op, 'fight', [])
     op.paid = {}
+    landsMuster(op, [])
   }
   op.posts[i].state = 'beaten'
   op.alarm = 2
