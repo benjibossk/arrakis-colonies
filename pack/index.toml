@@ -17470,7 +17470,7 @@ hash = "af669acf68253dbfe1109cba6f4d24a2dde29fb8afcae25296ad4c9312dcd2b7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lift.js"
-hash = "499ac849a23edc3ba53a6a3a47d4aede4823518cfa7820fe3c93eb2e95e6185a"
+hash = "79842618a9f09fba00e247dbf1cad5a527f43c7f0267cf03e49a55533a205316"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lisan.js"
@@ -17490,7 +17490,7 @@ hash = "ddbb5c40d43d943668bc9eee96d2043cb5626194ce11043327fb827c59f635c6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_noise.js"
-hash = "c14fa8e85ae43224b15cef540a7d4d866fb78e1abfb531877d0e9d7af6144669"
+hash = "c43bb0b8076ca0d871ebf92e4a2fbca28e18228213e7b8d1e4c3c054d0428b33"
 
 [[files]]
 file = "kubejs/server_scripts/dune_noise_crafts.js"

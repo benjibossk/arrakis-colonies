@@ -8,7 +8,7 @@ const LIFT_REP = 6, LIFT_DROP = -3
 const LIFT_NEAR = 96, LIFT_LOW = 40, LIFT_SLOW = 2    // blocks from the port, height above it, blocks per second
 
 let duneLifts = null
-try { duneLifts = Java.loadClass('fr.dune.ships.Lifts') } catch (err) { console.warn('[dune] dune_ships jar older than the pack: no carryall lift') }
+try { duneLifts = Java.loadClass('fr.dune.ships.Lifts') } catch (err) { console.warn('[dune] dune_ships jar missing or older than the pack: no carryall lift') }
 
 function liftAll(server) {
   try { return JSON.parse(String(server.persistentData.getString('harvest_cargo')) || '{}') } catch (err) { return {} }

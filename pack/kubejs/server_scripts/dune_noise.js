@@ -12,7 +12,7 @@ const NOISE_NEAR = 64, NOISE_DIG_NEAR = 96      // who is hunted when nobody hol
 const NOISE_LOW = 12                            // an ornithopter lower than this is heard
 
 let duneNoise = null
-try { duneNoise = Java.loadClass('fr.dune.ships.Noise') } catch (err) { console.warn('[dune] dune_ships jar older than the pack: the worm does not hear the ships') }
+try { duneNoise = Java.loadClass('fr.dune.ships.Noise') } catch (err) { console.warn('[dune] dune_ships jar missing or older than the pack: the worm does not hear the ships') }
 
 let noiseRun = {}    // player uuid -> seconds with the engines on
 let noiseFly = {}    // player uuid -> { id: vehicle, up: in the air }
