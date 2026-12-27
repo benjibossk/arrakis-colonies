@@ -3,11 +3,17 @@
 // He then has one trait, which changes an ORDER and never a number, one story in two halves at most, and one ending.
 // The state: { next, by: { player: { name, men: [man] } } }. A man is only a figure here: a body in the world is a view of him.
 // man: { id, key, trait, house, troop, foe, deed, n, scar, hurt (war day), go, sq: { op, q, at } or null, walk: bool, home: { x, y, z } or null,
-//   story, step (0 not asked, 1 chosen, 2 over), pick, meet: { x, z } or null, left (enemies still standing), kin, result, end, side, at (colony), gave }
+//   story, step (0 not asked, 1 chosen, 2 over), pick, meet: { x, z, set } or null, left (enemies still standing), kin, result, end, side, at (colony), gave,
+//   hp (health outside, 0 to 1), rest (war day he came home), fell (was down in this outing), down: { t, up, x, y, z } or null }
+// by[player].news: what happened while the player was away, told once: [{ k: 'home' or 'fell', m: key of the man }]
 
 const VET_MAX = 12        // men with a name for one player, the dead included
 const VET_WITH = 2        // men who follow one player at the same time
 const VET_HURT = 3        // war days of rest
+const VET_HEAL = 3        // war days at home from the last breath to full health
+const VET_DOWN = 30       // seconds on the ground before he dies
+const VET_LIFT = 4        // seconds his player stays beside him to raise him
+const VET_UP = 0.5        // health of a man who was raised
 // One row for each man: twelve at most. More men are more rows here and a name in the language files
 const VET_MEN = [
   { key: 'odrec', trait: 'steady' },
@@ -119,7 +125,7 @@ function vetFall(d, id) {
   const m = f.m
   m.end = 'fallen'
   m.go = m.walk = false
-  m.sq = m.meet = null
+  m.sq = m.meet = m.down = null
   if (m.step == 0) m.story = ''
   vetDeal(d, f.who)
   return m
@@ -146,9 +152,63 @@ function vetWalk(d, who, m, day) {
   if (m.sq) return 'busy'
   if (m.hurt > day) return 'hurt'
   if (vetOf(d, who).filter(o => o.walk).length >= VET_WITH) return 'two'
+  m.hp = vetHp(m, day)
   m.walk = true
   m.go = false
+  m.fell = false
+  m.down = null
   return ''
+}
+// His health is his own from one outing to the next: only days at home give it back. Never above what a soldier like him has
+const vetHp = (m, day) => m.hp === undefined ? 1 : m.walk ? m.hp : Math.min(1, m.hp + Math.max(0, day - (m.rest || 0)) / VET_HEAL)
+function vetRest(m, day) {
+  m.walk = false
+  m.rest = day
+}
+// A mortal blow outside. True: he is down and can be raised, once for each outing. at: where he lies
+function vetDrop(m, at) {
+  if (m.end || !m.walk || m.fell) return false
+  m.fell = true
+  m.hp = 0
+  m.down = { t: VET_DOWN, up: 0, x: at.x, y: at.y, z: at.z }
+  return true
+}
+// One second on the ground; near: his player is beside him, and the time stands still. 'up', 'dead' or ''
+function vetLie(m, near, day) {
+  const w = m.down
+  if (near) {
+    w.up++
+    if (w.up < VET_LIFT) return ''
+    m.down = null
+    m.hp = VET_UP
+    m.hurt = day + VET_HURT
+    return 'up'
+  }
+  w.up = 0
+  w.t--
+  return w.t <= 0 ? 'dead' : ''
+}
+// What his player must learn at the next login, each thing once
+function vetNote(d, who, k, m) {
+  const q = d.by[who], news = q.news = q.news || []
+  if (!news.some(x => x.k == k && x.m == m.key)) news.push({ k: k, m: m.key })
+}
+function vetNews(d, who) {
+  const news = d.by[who] && d.by[who].news || []
+  if (news.length) d.by[who].news = []
+  return news
+}
+
+// ---------- the ground of a meeting ----------
+const VET_FLAT = 14       // a place at or under this mark is good: the search ends
+// The lower the better. near: blocks between the highest and the lowest ground within 8 blocks, wide: within 24;
+// level: from the ground to the feet of the player; wet, rock: what is under the feet; close: he would see them appear
+const vetGrade = g => g.near * 2 + g.wide * 0.5 + Math.abs(g.level) * 0.5 + (g.rock ? 4 : 0) + (g.close ? 12 : 0) + (g.wet ? 200 : 0)
+// Places for n enemies among the free ones [{ x, y, z }]: on the level of the player first, then near the centre c, two blocks apart
+function vetStands(free, c, level, n) {
+  const mark = q => Math.abs(q.y - level) * 2 + Math.abs(q.y - c.y) + vetGap(q, c) * 0.25, out = []
+  free.slice().sort((a, b) => mark(a) - mark(b)).forEach(q => { if (out.length < n && !out.some(o => vetGap(o, q) < 2)) out.push(q) })
+  return out
 }
 
 // ---------- his story ----------

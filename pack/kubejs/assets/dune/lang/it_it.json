@@ -8140,7 +8140,7 @@
   "dune.vet.button.go": "[Mandalo al fronte]",
   "dune.vet.none": "Nessuno dei tuoi soldati ha ancora un nome. Guida una squadra al fronte: ciò che un uomo fa davvero laggiù può dargliene uno.",
   "dune.vet.line": "%s - %s - %s",
-  "dune.vet.risk": "Può morire al tuo fianco o al fronte. La morte è definitiva.",
+  "dune.vet.risk": "Può morire. Al fronte, subito. Fuori, il primo colpo mortale lo mette a terra e puoi rialzarlo; il secondo lo uccide.",
   "dune.vet.joins": "%s prende posto nella tua squadra %s.",
   "dune.vet.report": "%s: %s",
   "dune.vet.back": "%s è tornato dal fronte.",
@@ -8220,5 +8220,13 @@
   "dune.vet.end.civilian": "[Civile]",
   "dune.vet.tell.officer": "Guida la tua prima squadra in ogni operazione: un quarto di vita in più. Sostituisce il tuo ufficiale attuale. Non ti accompagna più.",
   "dune.vet.tell.teacher": "Resta in questa caserma: una squadra in più ogni giorno di guerra.",
-  "dune.vet.tell.civilian": "Depone le armi. Manda 8 pani e 4 acque a ogni nuova operazione della tua Casata."
+  "dune.vet.tell.civilian": "Depone le armi. Manda 8 pani e 4 acque a ogni nuova operazione della tua Casata.",
+  "dune.vet.down": "%s è a terra! Resta accanto a lui %s secondi per rialzarlo. Tra %s secondi muore.",
+  "dune.vet.down.bar": "%s è a terra. Muore tra %s s: resta accanto a lui",
+  "dune.vet.lift": "Rialzi %s: %s di %s s, resta qui",
+  "dune.vet.up": "%s è di nuovo in piedi, con metà della salute. Dopo questa uscita riposa, giorni di guerra: %s. Un altro colpo mortale lo uccide.",
+  "dune.vet.state.down": "a terra, muore tra %s s",
+  "dune.vet.no.down": "È a terra. Resta accanto a lui per rialzarlo.",
+  "dune.vet.health": "Salute: %s su 100. Ne torna un terzo per ogni giorno di guerra in città.",
+  "dune.vet.news.home": "%s è tornato a casa mentre non c'eri."
 }

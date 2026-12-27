@@ -8140,7 +8140,7 @@
   "dune.vet.button.go": "[派他上前线]",
   "dune.vet.none": "你的士兵还没有人留下名字。去前线带领一支小队：士兵在那里真正做到的事，会让你记住他的名字。",
   "dune.vet.line": "%s - %s - %s",
-  "dune.vet.risk": "他可能死在你身边，也可能死在前线。死亡无法挽回。",
+  "dune.vet.risk": "他可能会死。在前线会立刻死亡。在外面，第一次致命打击会把他打倒，你可以扶起他；第二次就会死。",
   "dune.vet.joins": "%s加入了你的第%s小队。",
   "dune.vet.report": "%s：%s",
   "dune.vet.back": "%s从前线回来了。",
@@ -8220,5 +8220,13 @@
   "dune.vet.end.civilian": "[平民]",
   "dune.vet.tell.officer": "他在每次行动中带领你的第一支小队：生命多四分之一。他会取代你现在的军官。他不再与你同行。",
   "dune.vet.tell.teacher": "他留在这座兵营：每个战争日多征召一支小队。",
-  "dune.vet.tell.civilian": "他放下武器。你的家族每次有新行动时，他都会送来8个面包和4瓶水。"
+  "dune.vet.tell.civilian": "他放下武器。你的家族每次有新行动时，他都会送来8个面包和4瓶水。",
+  "dune.vet.down": "%s倒下了！在他身边停留%s秒可扶起他。%s秒后他会死。",
+  "dune.vet.down.bar": "%s倒下了。%s秒后死亡：留在他身边",
+  "dune.vet.lift": "正在扶起%s：%s / %s秒，别离开",
+  "dune.vet.up": "%s又站起来了，生命只剩一半。这次外出后他要休息，战争日：%s。再受一次致命打击就会死。",
+  "dune.vet.state.down": "倒下，%s秒后死亡",
+  "dune.vet.no.down": "他倒下了。留在他身边扶起他。",
+  "dune.vet.health": "生命：%s / 100。在城里每过一个战争日恢复三分之一。",
+  "dune.vet.news.home": "你不在时，%s回家了。"
 }

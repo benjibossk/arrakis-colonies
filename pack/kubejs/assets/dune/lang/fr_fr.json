@@ -8140,7 +8140,7 @@
   "dune.vet.button.go": "[L'envoyer au front]",
   "dune.vet.none": "Aucun de vos soldats n'a encore de nom. Menez une escouade au front : ce qu'un homme y fait vraiment peut lui en donner un.",
   "dune.vet.line": "%s - %s - %s",
-  "dune.vet.risk": "Il peut mourir à vos côtés ou au front. La mort est définitive.",
+  "dune.vet.risk": "Il peut mourir. Au front, tout de suite. Dehors, le premier coup mortel le met à terre et vous pouvez le relever ; le second le tue.",
   "dune.vet.joins": "%s prend sa place dans votre escouade %s.",
   "dune.vet.report": "%s : %s",
   "dune.vet.back": "%s est revenu du front.",
@@ -8220,5 +8220,13 @@
   "dune.vet.end.civilian": "[Civil]",
   "dune.vet.tell.officer": "Il mène votre première escouade à chaque opération : un quart de vie en plus. Il remplace votre officier actuel. Il ne vous accompagne plus.",
   "dune.vet.tell.teacher": "Il reste à cette caserne : une escouade de plus à lever chaque jour de guerre.",
-  "dune.vet.tell.civilian": "Il dépose les armes. Il envoie 8 pains et 4 eaux à chaque nouvelle opération de votre Maison."
+  "dune.vet.tell.civilian": "Il dépose les armes. Il envoie 8 pains et 4 eaux à chaque nouvelle opération de votre Maison.",
+  "dune.vet.down": "%s est à terre ! Restez près de lui %s secondes pour le relever. Dans %s secondes, il meurt.",
+  "dune.vet.down.bar": "%s est à terre. Il meurt dans %s s : restez près de lui",
+  "dune.vet.lift": "Vous relevez %s : %s sur %s s, restez ici",
+  "dune.vet.up": "%s est de nouveau debout, avec la moitié de sa santé. Après cette sortie il se repose, jours de guerre : %s. Un autre coup mortel le tue.",
+  "dune.vet.state.down": "à terre, meurt dans %s s",
+  "dune.vet.no.down": "Il est à terre. Restez près de lui pour le relever.",
+  "dune.vet.health": "Santé : %s sur 100. Un tiers revient par jour de guerre passé en ville.",
+  "dune.vet.news.home": "%s est rentré pendant votre absence."
 }
