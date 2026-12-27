@@ -8342,7 +8342,7 @@
   "dune.sge.no.war": "Perto demais de um combate ou de um forte.",
   "dune.sge.no.place": "Perto demais de um lugar habitado.",
   "dune.sge.no.built": "O chão deve estar livre: natural, sem construções nem plantas altas.",
-  "dune.sge.no.steep": "O terreno é íngreme demais. No máximo %s blocos entre o ponto mais baixo e o mais alto.",
+  "dune.sge.no.steep": "O terreno é íngreme demais. No máximo %s blocos entre o ponto mais baixo e o mais alto. Procure uma planície de sal.",
   "dune.sge.no.none": "Você não tem nenhum terreno.",
   "dune.sge.no.phase": "Agora não: espere até poder construir no terreno.",
   "dune.sge.no.outside": "Fique dentro do terreno marcado.",

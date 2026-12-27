@@ -564,6 +564,20 @@ const CASES = {
     assert(rent(w => { w.soil = () => 'minecraft:smooth_quartz' }).g.sgeMem.st, 'salt pans refused')
     const hull = rent(w => { w.soil = () => 'minecraft:smooth_quartz'; w.blocks[[X, GROUND - 3, Z].join(',')] = { id: 'minecraft:air', box: null } })
     assert(!hull.g.sgeMem.st && told(hull.p, 'sge.no.built'), 'a hull accepted')
+    // the ridges of dried salt: a slab on calcite is ground, on anything else it is a floor somebody laid
+    const crust = below => rent(w => {
+      w.soil = () => 'minecraft:calcite'
+      w.blocks[[X, GROUND - 1, Z].join(',')] = { id: 'minecraft:smooth_quartz_slab', box: null }
+      w.blocks[[X, GROUND - 2, Z].join(',')] = { id: below, box: null }
+    })
+    const ridge = crust('minecraft:calcite')
+    assert(ridge.g.sgeMem.st, 'a ridge of salt refused')
+    const paved = crust('minecraft:sandstone')
+    assert(!paved.g.sgeMem.st && told(paved.p, 'sge.no.built'), 'a laid floor accepted')
+    // a guard is posted by a player who stands on such a slab, his feet half a block lower
+    ridge.p.y = GROUND - 0.5
+    assert(ridge.g.sgePost(ridge.s, ridge.p), 'no guard on a ridge of salt: ' + ridge.p.told.slice(-1))
+    assert.strictEqual(ridge.g.sgeMem.st.posts[0][1], GROUND)
     const house = rent(w => { w.soil = x => x == X ? 'minecraft:smooth_sandstone' : 'minecraft:sand' })
     assert(!house.g.sgeMem.st && told(house.p, 'sge.no.built'))
   },
@@ -674,6 +688,9 @@ if (!only) {
     ['turned aside by a guard behind a wall', R, "'push' : 'march'", "'push' : 'hold'", 'marching'],
     ['a rifleman stands and shoots for ever', R, "a.short && a.gun ? 'push' : 'march'", "'march'", 'bounds'],
     ['the whole road in one tick', G, '() => Date.now() - from < SGE_THINK', 'null', 'slices'],
+    ['ridges of salt taken for a building', G, 'if (under == SGE_CRUST) under', 'if (false) under', 'pans'],
+    ['any slab taken for salt', G, "== 'minecraft:calcite' ? 'minecraft:calcite' : under", "!= '' ? 'minecraft:calcite' : under", 'pans'],
+    ['no guard on a slab', G, 'Math.floor(p.y + 0.51)', 'Math.floor(p.y + 0.01)', 'pans'],
     ['salt pans taken for a building', G, "under == FRT_PANS ? !frtPanned(s, FRONT_DIM, x + dx, y, z + dz) : ", '', 'pans'],
     ['a charge too few for three blocks', R, 'SGE_CHARGES = 3', 'SGE_CHARGES = 2', 'thickness'],
     ['the answer comes a tick late', G, 'fn(src.server, t => src.sendSystemMessage(t), src)', 'src.server.scheduleInTicks(1, () => fn(src.server, t => src.sendSystemMessage(t), src))', 'commands'],

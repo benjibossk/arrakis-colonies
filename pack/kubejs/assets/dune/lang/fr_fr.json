@@ -8342,7 +8342,7 @@
   "dune.sge.no.war": "Trop près d'un combat ou d'un fort.",
   "dune.sge.no.place": "Trop près d'un lieu habité.",
   "dune.sge.no.built": "Le sol doit être nu : sol naturel, rien de bâti, pas de haute plante.",
-  "dune.sge.no.steep": "Le terrain est trop pentu. Pas plus de %s blocs entre le point le plus bas et le plus haut.",
+  "dune.sge.no.steep": "Le terrain est trop pentu. Pas plus de %s blocs entre le point le plus bas et le plus haut. Cherchez une plaine de sel.",
   "dune.sge.no.none": "Vous ne tenez aucun terrain.",
   "dune.sge.no.phase": "Pas maintenant : attendez que le terrain soit de nouveau constructible.",
   "dune.sge.no.outside": "Tenez-vous dans le terrain marqué.",

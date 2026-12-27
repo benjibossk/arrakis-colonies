@@ -8342,7 +8342,7 @@
   "dune.sge.no.war": "离战斗或堡垒太近。",
   "dune.sge.no.place": "离有人居住的地方太近。",
   "dune.sge.no.built": "地面必须空旷：天然地面，没有建筑，也没有高大植物。",
-  "dune.sge.no.steep": "地面太陡。最低点与最高点之差不得超过%s格。",
+  "dune.sge.no.steep": "地面太陡。最低点与最高点之差不得超过%s格。去找一片盐原吧。",
   "dune.sge.no.none": "你没有租地。",
   "dune.sge.no.phase": "现在不行：请等到可以在这块地上建造时。",
   "dune.sge.no.outside": "请站在标出的土地内。",
