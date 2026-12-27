@@ -43,6 +43,7 @@ EntityEvents.beforeHurt(e => {
   if (v.isPlayer() && landsIsDown(landsMine(s, v), v)) return e.cancel()
   if (by && by.isPlayer() && landsIsDown(landsMine(s, by), by)) return e.cancel()
   const house = by ? landsSoldier(by) : ''
+  landsStruck(house, by, v)
   if (!house) return
   if (v.isPlayer()) {
     if (getFaction(v) == house) landsWounded(v)

@@ -2,6 +2,7 @@
 // speaks during a fight, the three columns, the officer who runs. Called by dune_lands.js and dune_lands_fight.js.
 // This file is read before the engine is used: no rule may be used outside a function.
 const LANDS_AHEAD = [28, 20, 12]    // blocks: how far in front of him the officer is sent, the furthest ground that is loaded
+const LANDS_ASIDE = 8               // blocks
 const LANDS_BEHIND = 28             // blocks: where a column comes from, behind the post it wants
 const landsBarred = {}              // player id -> tick of the last blow a soldier gave
 
@@ -14,7 +15,8 @@ const landsMid = op => op.pit || landsPosts(op)[op.at]
 // Who can hear the captain of the post attacked, on their feet
 const landsHearers = (op, near) => op.at < 0 ? [] : near.filter(p => !landsIsDown(op, p) && landsOff(p, landsMid(op)) <= LANDS_HEAR).map(p => frontId(p))
 // Where the men stand, as landsAnchor
-const landsFront = op => [op.pit || landsPosts(op)[landsPostNow(op)], op.state == 'fight' ? 'attack' : 'hold']
+// While the officer runs, the men stay on the near side of the post: from there they do not strike him down in place of the players
+const landsFront = op => op.phase == 3 ? [landsToward(op.pit || landsPosts(op)[op.at], op.site, LANDS_ASIDE), 'hold'] : [op.pit || landsPosts(op)[landsPostNow(op)], op.state == 'fight' ? 'attack' : 'hold']
 const landsBehind = op => op.phase == 3 ? op.run.at || landsStartOf(op) : landsToward(landsPosts(op)[op.at], op.site, -LANDS_BEHIND)
 const landsStartOf = op => landsToward(landsPosts(op)[op.at], op.site, -LANDS_BEHIND)
 
@@ -62,10 +64,19 @@ function landsOwed(s, op) {
   const due = op.owed
   op.owed = []
   landsPut(s) // struck before it is given: never twice
-  due.forEach(q => fieldGive(s, q.who, 'dune:solari', q.cost))
+  due.forEach(q => {
+    fieldGive(s, q.who, 'dune:solari', q.cost)
+    let p = frontOnline(s, q.who)
+    if (p) p.tell(TR('lnd.owed', q.cost).color('green'))
+  })
 }
 
 // ---------- the columns ----------
+// Read before the first attack, on the page of each plan and on the card: the three posts are only the first half
+function landsColumns(p, op) {
+  if (op.land != 'habbanya' || op.phase) return
+  p.tell(TR('lnd.columns', landsHouse(op.foe), landsColumn(op, 0), landsColumn(op, 1), landsColumn(op, 2)).color('red'))
+}
 function landsComeBack(s, op) {
   const ev = landsReturn(op)
   landsPut(s)
@@ -146,6 +157,8 @@ function landsOfficer(s, ix, op) {
   const ahead = LANDS_AHEAD.map(far => { let n = landsOff(op.run.at, post); return landsToward(post, op.run.at, n + far) }).filter(q => fieldLoaded(s, q.x, q.z))[0]
   if (!ahead) return
   if (him) him.frontOrder('hold', ahead.x, frontHigh(frontLevel(s), Math.floor(ahead.x), Math.floor(ahead.z)), ahead.z, '')
+  // the men who went looking for the last enemy come back first (dune_lands_seek.js): they would strike him down before the players
+  else if (op.run.t > LANDS_RUN - 8 && fieldGroup(ix, landsGroup(op, 'm')).ours.some(en => landsOff(en, op.run.at) <= LANDS_BEHIND)) return
   else if (landsRoom(ix) > 0 && fieldSummon(s, ix, key, FRONT_CHIEFS[op.foe], 'theirs', op.run.at, ahead, 'hold', '', ',Glowing:1b')) ix.born = (ix.born || 0) + 1
 }
 // A death in a group that is not the squad: guards of a post, the officer

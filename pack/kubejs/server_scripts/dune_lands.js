@@ -191,6 +191,7 @@ function landsLook(s, p, plan) {
   p.tell(TR('lnd.cost', Object.keys(price).length ? landsCost(price) : TR('lnd.cost.none')).color('gray'))
   p.tell(TR('lnd.risk', TR('lnd.risk.' + plan)).color('gray'))
   p.tell(TR('lnd.gain', TR('lnd.gain.' + plan), LANDS_HELD[plan]).color('gray'))
+  landsColumns(p, op)
   if (op.plan != plan) row.push(dvButton('lnd.button.plan', 'green', '/dune_lands plan ' + plan, TO('lnd.plan.' + plan)))
   row.push(dvButton('lnd.button.plans', 'gray', '/dune_lands plans'))
   dvTellraw(s, p, landsRow(row))
@@ -227,6 +228,7 @@ function landsCard(s, p) {
     if (op.land == 'habbanya') op.posts.forEach((o, i) => p.tell(TR('lnd.state', landsPostName(i), TR('lnd.state.' + o.state)).color(o.state == 'held' ? 'gray' : 'green')))
     else p.tell(TR('lnd.ready', Math.round(landsReady(op) * 100), landsLeftMen(op), op.foes).color('gray'))
     if (landsFed(op)) p.tell(TR('lnd.force', op.men.length, op.reserve || 0, landsBrought(op), LANDS_ORDERS).color('aqua'))
+    landsColumns(p, op)
     if (op.plan == 'pay' && !op.phase) p.tell(landsPurse(op).color('gray'))
   }
   // what the captains said, side by side: the riddle is read here
@@ -400,6 +402,7 @@ function landsStop(s, p) {
 }
 function landsDrop(s, op, key) {
   if (op.phase == 3) { landsWon(s, op); return } // the land is won already: only the officer gets away
+  landsUncalm(s, op.house)
   landsHush(op)
   landsOwed(s, op)
   landsRepay(s, op)
@@ -536,6 +539,7 @@ function landsDawn(s, st) {
 const landsSeen = (s, op) => !!op.site && fieldNear(s, op.site, landsView(op)).length > 0
 function landsShown(s) {
   landsMem.clock++
+  landsCalmly(s)
   return landsOps(s).some(op => op.state == 'fight' || landsSeen(s, op))
 }
 function landsMeasure(s, op) {
@@ -776,6 +780,7 @@ function landsSecond(s, ix) {
     if (op.state == 'fight') near.forEach(p => { if (!landsIsDown(op, p)) fieldFighters(p) })
     if (op.land == 'habbanya') { landsCaptainsStand(s, ix, op); landsOfficer(s, ix, op) }
     landsStand(s, ix, op)
+    landsStir(s, ix, op, near)
   })
   // soldiers of an operation that is over, or whose ground nobody sees any more
   Object.keys(ix.groups).filter(k => k.indexOf('land-') == 0).forEach(k => {

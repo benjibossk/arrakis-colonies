@@ -210,7 +210,7 @@ HOUSES.forEach(house => Object.keys(R.LANDS_RULES).forEach(land => HOUSES.concat
 
 // ---------- the game side ----------
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js',
-  'dune_lands.js', 'dune_lands_engine.js', 'dune_lands_fight.js', 'dune_lands_habbanya.js', 'dune_lands_retake.js', 'dune_outpost.js']
+  'dune_lands.js', 'dune_lands_engine.js', 'dune_lands_fight.js', 'dune_lands_habbanya.js', 'dune_lands_retake.js', 'dune_lands_calm.js', 'dune_lands_seek.js', 'dune_outpost.js']
 const NAMES = ['landsGet', 'landsMem', 'landsStart', 'landsPlan', 'landsGo', 'landsDig', 'landsScout', 'landsFill', 'landsStop', 'landsTalk', 'landsDeal', 'landsStorm', 'landsAnswer', 'landsCard', 'landsTable',
   'landsPlans', 'landsLook', 'landsTest', 'landsPoint', 'landsPosts', 'landsCovers', 'landsDawn', 'landsPick', 'landsHolds', 'landsMine', 'frontForceOpen', 'frontSite', 'frontMem', 'outpostGet', 'warGet', 'warPut']
 const NATURAL = id => id == 'minecraft:sand' || id == 'minecraft:air' || id == 'minecraft:sandstone'

@@ -110,6 +110,8 @@ ServerEvents.tick(e => {
     stormBlow(server, left, d.getBoolean('storm_great'))
     if (left <= 10) stormEnd(server)
     else d.putInt('storm_left', left - 10)
+  } else if (typeof landsStormless == 'function' && landsStormless()) {
+    // a battle of the lands is on (dune_lands_calm.js): the storm announced waits, and no other is announced
   } else if (warn > 0) {
     if (warn <= 10) stormStart(server)
     else d.putInt('storm_warn', warn - 10)

@@ -139,7 +139,7 @@ function harvWakeStop() { wakeDrop(harvWakeId); harvWakeId = null }
 function harvWorm(server, site) {
   let id = harvWakeId, prey = null
   harvWakeId = null
-  if (id == null) { harvHeard(server, site, HARV_WORM).forEach(p => callWorm(p, 'walk')); return }
+  if (id == null) { harvHeard(server, site, HARV_WORM).forEach(p => callWorm(p, 'walk', null, true)); return }
   harvHeard(server, site, HARV_WORM).filter(p => noisePrey(p) && !immInBase(p) && !pranaStill(p) && (overSand(p) || noiseReach(p)))
     .forEach(p => { if (!prey || harvDist(site, p).d < harvDist(site, prey).d) prey = p })
   if (prey == null) { wakeDrop(id); return }

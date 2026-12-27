@@ -128,12 +128,14 @@ function lasgunBlast(level, victim, shooter) {
 // Every second on sand: running, jumping or walking straight at the same pace makes noise.
 // Stopping, sneaking or changing direction lowers it. At 20, Shai-Hulud arrives.
 let rhythm = {} // uuid -> { x, z, ang, noise, warned }
+// The ground of a battle of the lands, where thumpers draw the worm away: dune_lands_calm.js
+const calmGround = p => typeof landsCalm == 'function' && landsCalm(p)
 function sandRhythm(p, t) {
   const k = String(p.uuid)
   const st = rhythm[k] || (rhythm[k] = { x: p.x, z: p.z, ang: null, noise: 0, warned: false })
   const dx = p.x - st.x, dz = p.z - st.z, dist = Math.sqrt(dx * dx + dz * dz)
   st.x = p.x; st.z = p.z
-  if (awaitingOath(p) || wormSpares(p)) { st.noise = 0; st.ang = null; st.warned = false; return }
+  if (awaitingOath(p) || wormSpares(p) || calmGround(p)) { st.noise = 0; st.ang = null; st.warned = false; return }
   if (!onSand(p)) { st.noise = Math.max(0, st.noise - 2); st.ang = null; return }
   let n = 0
   if (dist < 0.5) n = -2
@@ -168,10 +170,10 @@ let hum = {} // uuid -> seconds
 function shieldHum(p) {
   const k = String(p.uuid), was = hum[k] || 0
   // the tag is read by the worms (dune_worms): one already about goes mad and comes for the bearer
-  if (overSand(p) && wormWorld(p) && BOUCLIER.isOn(p) && !awaitingOath(p) && !wormSpares(p) && !immInBase(p)) p.addTag('dune_humming')
+  if (overSand(p) && wormWorld(p) && BOUCLIER.isOn(p) && !awaitingOath(p) && !wormSpares(p) && !immInBase(p) && !calmGround(p)) p.addTag('dune_humming')
   else p.removeTag('dune_humming')
-  if (wormPending[k] && BOUCLIER.isOn(p) && overSand(p)) wormHear(p)
-  if (wormPending[k] || awaitingOath(p) || wormSpares(p)) { hum[k] = 0; return }
+  if (wormPending[k] && BOUCLIER.isOn(p) && overSand(p) && !calmGround(p)) wormHear(p)
+  if (wormPending[k] || awaitingOath(p) || wormSpares(p) || calmGround(p)) { hum[k] = 0; return }
   if (!onSand(p) || !BOUCLIER.isOn(p)) { hum[k] = Math.max(0, was - 2); return }
   hum[k] = was + 1
   if (hum[k] === HUM_WARN) p.tell(TR('surv.shield_vibrates').color('red'))
@@ -194,7 +196,7 @@ ServerEvents.tick(e => {
     } else if (id == 'dune:drum_sand' && !p.isCrouching()) {
       soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.note_block.basedrum', 'block', 2, 0.5)
       let k = String(p.uuid)
-      if (!wormPending[k] && !awaitingOath(p) && (!drumCd[k] || t - drumCd[k] > 1200)) {
+      if (!wormPending[k] && !awaitingOath(p) && !calmGround(p) && (!drumCd[k] || t - drumCd[k] > 1200)) {
         drumCd[k] = t
         p.tell(TR('surv.drum').color('red'))
         callWorm(p, 'walk')
@@ -230,7 +232,7 @@ function tellArrakis(server, msg) {
 // In its own function: Rhino refuses to redeclare a block const on the 2nd pass
 function eruptionsEpice(e) {
   const here = e.server.players.filter(p => !p.isSpectator() && String(p.level.dimension) === 'dune:arrakis')
-  let list = here.filter(p => onSand(p))
+  let list = here.filter(p => onSand(p) && !calmGround(p))
   for (let left = Math.ceil(here.length / 2); left > 0 && list.length > 0; left--) list = eruptionEpice(e, list)
 }
 // One eruption. Returns the players who may still get one: nobody within 100 blocks of this one.
@@ -240,7 +242,7 @@ function eruptionEpice(e, list) {
   const x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
   const dim = p.level.dimension
   // green land (dune_green.js): the higher its stage, the fewer the blows
-  if (Math.random() * 3 < greenBlow(e.server, x, z)) return list.filter(q => String(q.uuid) != String(p.uuid))
+  if (Math.random() * 3 < greenBlow(e.server, x, z) || (typeof landsCalmAt == 'function' && landsCalmAt(x, z))) return list.filter(q => String(q.uuid) != String(p.uuid))
   const cmd = c => e.server.runCommandSilent(`execute in ${dim} positioned ${x} ${Math.floor(p.y)} ${z} run ${c}`)
   cmd('fill ~-2 ~-3 ~-2 ~2 ~ ~2 dunemm:spice_sand replace #minecraft:sand')
   cmd('particle minecraft:campfire_cosy_smoke ~ ~1 ~ 1.5 3 1.5 0.02 120 force')

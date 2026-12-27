@@ -126,7 +126,7 @@ function testColumns() {
 
 // ---------- the game side ----------
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js',
-  'dune_lands.js', 'dune_lands_engine.js', 'dune_lands_fight.js', 'dune_lands_habbanya.js', 'dune_lands_retake.js', 'dune_outpost.js']
+  'dune_lands.js', 'dune_lands_engine.js', 'dune_lands_fight.js', 'dune_lands_habbanya.js', 'dune_lands_retake.js', 'dune_lands_calm.js', 'dune_lands_seek.js', 'dune_outpost.js']
 const NAMES = ['landsGet', 'landsStart', 'landsPlan', 'landsGo', 'landsStorm', 'landsStop', 'landsRally', 'landsFallBack', 'landsReinforce', 'landsCard', 'landsPosts', 'landsPoint', 'landsCovers', 'landsPut']
 const NATURAL = id => id == 'minecraft:sand' || id == 'minecraft:air' || id == 'minecraft:sandstone'
 const SOLARI = 'dune:solari', PURSE = { [SOLARI]: 500, 'dune:muster_atreides': 12, 'minecraft:bread': 100, 'legendarysurvivaloverhaul:purified_water_bottle': 100, 'create:iron_sheet': 100, 'minecraft:gunpowder': 100 }
@@ -372,7 +372,7 @@ const DEFECTS = [
   ['the same columns for eight players', testColumns, RULES, 'LANDS_GROW = 0.25', 'LANDS_GROW = 0'],
   ['heard from anywhere', testRally, GAME, 'if (landsHearers(op, [p]).length == 0)', 'if (false)'],
   ['the price is given twice', testRally, GAME, '  op.owed = []\n', ''],
-  ['the price is never given back', testRally, GAME, "due.forEach(q => fieldGive(s, q.who, 'dune:solari', q.cost))", ''],
+  ['the price is never given back', testRally, GAME, "fieldGive(s, q.who, 'dune:solari', q.cost)", ''],
   ['won without a fight', testWay, MAIN, '{ landsComeBack(s, op); return }', '{ landsWon(s, op); return }'],
   ['the captain fights alone', testWay, GAME, '? LANDS_GUARD : 1) : 1', '? 1 : 1) : 1'],
   ['the officer brings nothing', testWay, RULES, 'caught: 40', 'caught: 0'],

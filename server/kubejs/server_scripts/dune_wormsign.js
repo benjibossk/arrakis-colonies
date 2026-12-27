@@ -47,12 +47,14 @@ function wakeSeen(id, p) {
 function wakeDrop(id) { if (id != null) duneWakes.giveUp(id) }
 
 // A worm has heard this player. reach(p): may it still take them? By default, whoever is over the sand.
-function callWorm(player, kind, reach) {
+// loud: a machine or a command calls it, not the steps of the player: the thumpers of a battle (dune_lands_calm.js) change nothing.
+function callWorm(player, kind, reach, loud) {
   const k = String(player.uuid), level = player.level
   if (!wormWorld(player) || wormPending[k] || awaitingOath(player) || wormSpares(player) || immInBase(player)) return
+  if (kind == 'walk' && !loud && typeof landsCalm == 'function' && landsCalm(player)) return
   const w = WORMSIGN[kind]
   wormPending[k] = true
-  let run = { kind: kind, dim: String(level.dimension), reach: reach || null, x: player.x, z: player.z, end: player.server.tickCount + w.s * 20, safe: 0, told: 0 }
+  let run = { kind: kind, dim: String(level.dimension), reach: reach || null, x: player.x, z: player.z, end: player.server.tickCount + w.s * 20, safe: 0, told: 0, loud: loud === true }
   run.id = wakeStart(level, kind, player.x, player.y, player.z, w.s, null)
   wormRuns[k] = run
   if (run.id == null) { if (!reach) player.tell(TR('surv.worm_near').color('red')); return }
@@ -149,7 +151,7 @@ ServerEvents.commandRegistry(event => {
       if (p == null) return 0
       delete wormPending[String(p.uuid)]
       if (wormRuns[String(p.uuid)]) wormLost(p.server, String(p.uuid), null, null)
-      callWorm(p, kind, kind == 'walk' ? null : noiseReach)
+      callWorm(p, kind, kind == 'walk' ? null : noiseReach, true)
       if (wormRuns[String(p.uuid)]) return 1
       c.source.sendFailure(Component.literal('No worm here: not on Arrakis, in a base, or spared'))
       return 0
