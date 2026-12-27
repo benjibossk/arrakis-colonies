@@ -435,6 +435,13 @@ function places() {
   return `40 meetings: relief ${(sum.near / 40).toFixed(1)} blocks for ${(sum.was / 40).toFixed(1)} at first, ${sum.poor} more than 5 blocks from the level of the player, ${sum.gap} at most`
 }
 
+// ---------- French elision ----------
+// The man of the debt has a name that starts with a vowel: "de %s" would read "de Odrec"
+{
+  const fr = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../server/kubejs/assets/dune/lang/fr_fr.json'), 'utf8'))
+  Array.from(['dune.vet.done.debt.pay', 'dune.vet.who.debt']).forEach(k => assert(!/\b([Dd]e|[Qq]ue) %s/.test(fr[k]), 'elision: ' + k))
+}
+
 // ---------- the defects put back ----------
 const fs = require('fs'), real = fs.readFileSync
 function mutate(name, file, from, to, test) {
