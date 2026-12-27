@@ -452,14 +452,32 @@ Rules in `dune_leaders_engine.js`, game link in `dune_leaders.js`, tests in `too
 - Not seen: a victory by arms (the Basin was won by command), the gifts, the hunters, the answer of the leader, two players. Habbanya by force could not be finished: a post stood on a rock spire.
 - Second test: ten grounds opened, all of them passable on foot by the reading of the terrain; a refusal gives the stores back; walking away for a minute stops the fight and keeps the men. **Habbanya by force is still the same fight three times**, and six soldiers against six fell in seconds: it was never won with normal gear (before the slice below). The net for dead fights and the second click without cover were not seen.
 
-**The fight, redone (first slice of the redesign). Not played yet: everything in this block is proven by `tools/test_lands_fight.js` on the false server only.**
+**The fight, redone.** Rules: `dune_lands_fight.js` and `dune_lands_habbanya.js` (pure: `tools/test_lands_fight.js`, `tools/test_lands_habbanya.js`), `dune_lands_retake.js` for the game. **The figures below were changed after the trial and have not been played since.**
 
-- **Soldiers of the lands** have 2.5 times the health of their troop; a blow between soldiers does 0.6, a blow of a soldier on a player 0.35. Fronts, missions, forts and raids keep their figures.
+- **Soldiers of the lands** have 2.5 times the health of their troop; a blow between soldiers does 0.6, a blow of a soldier on a player 0.25. Fronts, missions, forts and raids keep their figures.
 - **The camp.** After the plan is chosen, a flag, store and walls stand about 80 blocks from the goal, on open sand. They leave with the operation. It holds no chest.
-- **The reserve (Habbanya by force only).** 16 soldiers of the House and 3 for each muster order, 3 % more for each further player; at most 6 orders, the last ones added by `/dune_lands reinforce` or the card, by the one who paid, before the fight. 14 + 2 per player stand at once (20 at most). The dead are replaced from the camp, one every 3 s. The orders come back in the share of the men still there. The Imperial Basin keeps its six men: with a reserve its three plans no longer differ in the tables, so it waits for its new course.
-- **A player brought down** by the fight (or dying within 10 s of a blow of it, within 90 blocks) does not die: back to the camp with everything, 20 s out of the fight, 2 men of the reserve lost. Other deaths, `/kill` and the void are ordinary deaths. The wait stops while the player is away from the server.
-- **Defeat** in Habbanya by force: no soldier standing or in reserve for 30 s, or 25 minutes. The other plans and the Basin keep the old rule (two or three falls with no soldier left), with 25 minutes as a limit too.
-- **Open doubts.** Enemy numbers are unchanged, so Habbanya by force is likely very easy now (the stand-in players win every time, and cutting signals hardly changes what it costs). Whether soldiers walk the 80 blocks well, and how the slowed state of a downed player feels, can only be seen in game.
+- **Before leaving** the card warns about the worm and the heat, and says so when the player wears no full stillsuit. Heat and worm are part of the game and stay.
+- **The reserve (Habbanya).** 12 soldiers of the House and 3 for each muster order, 8 % more for each further player. The plan "By force" costs 2 of the 6 orders, so at most 4 can be added by `/dune_lands reinforce` or the card, by the one who paid, before the fight. 18 stand at once at most. The dead are replaced from the camp, one every 3 s. The orders come back in the share of the men still there.
+- **A player brought down** by the fight (or dying within 10 s of a blow of it, within 90 blocks) does not die: back to the camp with everything, 20 s out of the fight, 2 men lost. They are taken from the reserve, then from the men standing: a fall keeps its price when the reserve is empty. Nothing of the base or the colony is ever touched. Other deaths, `/kill` and the void are ordinary deaths.
+- **A captain gives in (Habbanya by force).** When half of his men are down he will talk: 24 solari, 8 seconds beside him, by the card, his barrel or the button of the message. He brings 4 men who hold his post. A talk cut short gives the coins back. If the captains hate each other, the one next to a captain already won over refuses.
+- **The three columns (every plan of Habbanya).** Winning the posts, by arms, coins or gifts, is not enough: the enemy House comes back in three columns of 7, 8 and 10 men (a quarter more for each further player), posts without a captain first. 60 s before the first, 35 s before each other one. A post falls after 45 s with no player within 20 blocks and fewer men than the enemy. Two posts lost: the land is lost.
+- **The officer.** After the third column the land is won. He runs 160 blocks in 120 s with the pay chest: 40 solari more for each player if he is stopped, 20 if not.
+- **Defeat** in Habbanya: two posts lost in the second part, no soldier standing or in reserve for 30 s, or 25 minutes. In the Basin: two or three falls with no soldier left, or 25 minutes.
+- **The Basin keeps its old battle for now.** When the whole squad is dead the player is told, and chooses: fight on, fall back (the walls stay, a plan is chosen and paid again) or give up. The last soldier's death starts the count: two falls after it lose the operation. The moving shelter is not coded.
+- **A restart** in a talk, a column or the flight neither adds nor loses anybody: everything is in the saved operation.
+
+**What the trial measured (Habbanya by force, before these changes).** One scripted player in unbreakable iron armour, without heat, healed before each attack: 4 wins out of 4, with 0, 0, 3 and 4 orders added, 283 to 318 s of which 137 to 170 s of fighting, 3 or 4 falls. Six against six: 33, 24, 97, 23, 53 s. Surrounded by three: 21, 13, 15 s without striking, 12, 8, 5 s while striking. Four aided trials are a small sample.
+
+**What the simulation says (100 runs each, not the game).** On the old rules it gives the same wins, falls and total length, but 25 to 40 % too much fighting time, too many of our losses against well armed posts, never the 97 s, and a surrounded player who strikes lives longer than in the trial. Share of wins, for a player as clumsy as the trial's; none, normal, good preparation = 0, 2, 4 orders added, with no, half, all of the captains won over and the signals cut:
+
+| Players | Before: none / normal / good | After: none / normal / good |
+| --- | --- | --- |
+| 1 | 69 / 80 / 97 % | 1 / 48 / 97 % |
+| 2 | 67 / 71 / 80 % | 1 / 35 / 88 % |
+| 4 | 76 / 72 / 76 % | 0 / 42 / 97 % |
+| 8 | 99 / 97 / 98 % | 0 / 30 / 89 % |
+
+**Known weakness.** A careful player, who falls less, wins without preparing 40, 59, 80 and 97 % of the time with 1, 2, 4 and 8 players in the same simulation. That way of playing was never compared with a real one: the first trials without aids must measure it before any figure is changed again.
 
 Neither land has a page of its own in the wiki export: the names come from the books, these rules are ours. Rules: `dune_lands_engine.js`; game: `dune_lands.js`; test: `tools/test_lands.js`. Players enter by the button of `/dune_war` or by `/dune_lands`.
 
@@ -468,13 +486,13 @@ An operation belongs to a House: open a land, go there, choose one of three plan
 | | Imperial Basin | Habbanya |
 | --- | --- | --- |
 | The gesture | Build: walls seven wide and two high, on marked places, in blocks that are not natural ground | Talk: three captains, one of whom sells twice and lies |
-| Plan 1 | Three walls: 2 muster orders, the men go from wall to wall | The purse: 36 solari, no battle if the two honest captains are paid first |
-| Plan 2 | Silence the guns: 2 orders, 8 powder, one wall, but every enemy waits at the battery | The right gifts: goods, in the right order, no battle |
+| Plan 1 | Three walls: 2 muster orders, the men go from wall to wall | The purse: 36 solari, the posts without a battle if the two honest captains are paid first, then the three columns |
+| Plan 2 | Silence the guns: 2 orders, 8 powder, one wall, but every enemy waits at the battery | The right gifts: goods, in the right order, the posts without a battle, then the three columns |
 | Plan 3 | The false attack: 8 iron sheets, two false positions, no soldiers | By force: 2 orders, three posts that do not fight alike |
 | Hidden fact | Heavy shells / many men in reserve / a good spotter | Rich but hungry / captains who hate each other / well armed posts |
 | Best plan for it | False attack / three walls / silence the guns | Gifts / force / purse |
 
-The last line comes from stand-in players with a fixed skill and a fixed seed, everything counted in solari. It ranks the plans against each other; it does not say how hard they feel. In Habbanya, force beats the purse by 2 solari only when the captains hate each other: that margin is thin.
+The last line was worked out before the three columns existed. It comes from stand-in players with a fixed skill and a fixed seed, everything counted in solari. It ranks the plans against each other; it does not say how hard they feel. In Habbanya, force beats the purse by 2 solari only when the captains hate each other: that margin is thin.
 
 - **The ground.** A site is accepted only if every useful place, and the way between them, can be walked by a soldier: at most one block up and three down at a step. It is looked at a little each second, never all at once. Five sites are tried, further each two; then the operation is closed and everything paid is given back. No site beside a place where people live. On a copy of the test world, the first site was accepted in 85 to 90 % of the cases.
 - **A dead fight.** Ninety seconds without a loss on either side: both sides are brought together near the player, once. Ninety more: the fight stops, the men are kept, and the player may attack again.
@@ -486,7 +504,7 @@ The last line comes from stand-in players with a fixed skill and a fixed seed, e
 - **The leader of the beaten House answers** one war day later, by temper: a strike to come, an offer, or trenches for the next operation. The players have two war days to act, and the price of doing nothing is written.
 - **What stops it.** Nobody near for a minute: the fight is broken off and the work stays. Six war days without a visit: closed, stores returned. A land is closed 8 war days after a victory, never after a defeat. One fight at a time on the server, fronts and battles included.
 - **Limits.** 40 soldiers of the lands at once, the two sides and every House together. Soldiers are a view of the saved figures, so a restart neither copies nor loses them. The flags are built and taken away by the code of the outposts.
-- **Length, computed and not measured.** About 20 minutes for each land at the rates of the recount (3.5 blocks a second, 2.5 minutes a trip, 16 goods a minute, half a minute an enemy): 40 minutes for the two, about an hour with the answers and one defeat. The usual deduction of 0.46 is not applied here.
+- **Length, computed and not measured.** The second part of Habbanya adds to this: the simulated battle takes 9 to 16 minutes, the way and the preparation not counted. Before it, about 20 minutes for each land at the rates of the recount (3.5 blocks a second, 2.5 minutes a trip, 16 goods a minute, half a minute an enemy): 40 minutes for the two, about an hour with the answers and one defeat. The usual deduction of 0.46 is not applied here.
 - **Not in this slice:** the other six lands, the final peace, and the choice of who governs a land that was won.
 - **Gate.** If two players who have done both lands say that the second felt like the first, stop there.
 
