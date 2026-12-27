@@ -79,7 +79,7 @@ function m9Coursing(s, run, st, step, players) {
   m7Patrol(s, run, st, step, players, here)
   players.forEach(p => {
     // 0 is south for the game, and it turns by the west
-    let face = M9_WINDS[((Math.round(Number(p.yaw) / 45) + 4) % 8 + 8) % 8]
+    let face = M9_WINDS[((Math.round(yawOf(p) / 45) + 4) % 8 + 8) % 8]
     p.setStatusMessage(TR('m9.course.bar', String(Math.round(opsFar(p, here))), TR('op.dir.' + face), String(st.left)).color('yellow'))
   })
   return true
