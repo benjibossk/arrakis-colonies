@@ -144,7 +144,7 @@ function drdPace(s, en, calm) {
   if (calm) drdCmd(s, `attribute ${who} add dune:drd_calm -0.4 add_multiplied_base`)
 }
 function drdFace(en, yaw) {
-  en.setYaw(yaw)
+  yawTo(en, yaw)   // dune_facing.js
   en.setYHeadRot(yaw)
   en.setBodyYaw(yaw)
 }
@@ -323,34 +323,43 @@ function drdBar(s, data) {
 }
 
 // ---------- the end ----------
+// The raid is closed and written down first, each share as owed: an error further down can neither pay it twice nor lose it
 function drdEnd(s, data) {
   const run = data.run, names = drdPaid(run)   // only those who acted, dune_raid_more.js
-  const past = drdHistory(s)
-  past.unshift({ id: run.id, n: run.n, won: run.state == 'won', log: run.log })
-  s.persistentData.putString('dune_raid_history', JSON.stringify(past.slice(0, 12)))
-  drdBarOff(s)
-  drdSoldiers(s, drdTag(data)).forEach(en => en.discard())
-  if (run.state == 'won') {
-    let pay = drdPay(run, data.com.won == 0)
-    names.forEach(name => {
-      const p = playerNamed(s, name)
-      if (p) frontGive(s, p, pay)   // dune_front.js
-      else data.owed[name] = (data.owed[name] || 0) + pay
-    })
-    s.tell(TR(drdClean(run) ? 'raid.won_clean' : drdAimText(run, 'won', 'won')).color('green'))
-    if (typeof eraDeed == 'function') eraDeed(s, 'raid')   // dune_eras.js
-    drdPrize(s, data, names)   // dune_raid_aims.js
-    let before = data.com
+  const past = drdHistory(s), won = run.state == 'won', tag = drdTag(data), before = data.com, site = data.site
+  past.unshift({ id: run.id, n: run.n, won: won, log: run.log })
+  if (won) {
+    const pay = drdPay(run, before.won == 0)
+    names.forEach(name => { data.owed[name] = (data.owed[name] || 0) + pay })
     data.com = drdLearn(before, run, Math.floor(Math.random() * 1e6))
     if (data.com.won == 0) {
       // a new commander has his own fort: the ground of this one is given back
-      s.tell(TR('raid.commander_gone', TR('raid.name.' + DRD_NAMES[before.name])).color('gold'))
-      if (data.site.saved) data.old.push(data.site)
+      if (site.saved) data.old.push(site)
       data.site = null
     }
-  } else s.tell(TR(drdText('lost', run.why)).color('red'))
+  }
   data.run = null
+  s.persistentData.putString('dune_raid_history', JSON.stringify(past.slice(0, 12)))
   drdSave(s)
+  drdBarOff(s)
+  drdSoldiers(s, tag).forEach(en => en.discard())
+  if (!won) { s.tell(TR(drdText('lost', run.why)).color('red')); return }
+  names.forEach(name => {
+    const p = playerNamed(s, name)
+    if (p) drdCollect(s, p)
+  })
+  s.tell(TR(drdClean(run) ? 'raid.won_clean' : drdAimText(run, 'won', 'won')).color('green'))
+  if (data.com.won == 0) s.tell(TR('raid.commander_gone', TR('raid.name.' + DRD_NAMES[before.name])).color('gold'))
+  if (typeof eraDeed == 'function') eraDeed(s, 'raid')   // dune_eras.js
+  drdPrize(s, data, run, names)   // dune_raid_aims.js
+}
+// What is owed to a player: struck off first, then handed over
+function drdCollect(s, p) {
+  const data = drdLoad(s), name = String(p.username), n = data.owed[name] || 0
+  if (!(n > 0)) return
+  delete data.owed[name]
+  drdSave(s)
+  frontGive(s, p, n)   // dune_front.js
 }
 // Closes the step in hand
 function drdAdvance(s, data, skipped) {
@@ -580,13 +589,8 @@ PlayerEvents.loggedIn(e => {
   s.scheduleInTicks(230, () => {
     const q = playerNamed(s, name)
     if (!q) return
-    const data = drdLoad(s), n = data.owed[name] || 0
-    if (n > 0) {
-      delete data.owed[name]
-      drdSave(s)
-      frontGive(s, q, n)
-    }
-    if (drdLive(data)) q.tell(TR('raid.resume').color('gold'))
+    drdCollect(s, q)
+    if (drdLive(drdLoad(s))) q.tell(TR('raid.resume').color('gold'))
   })
 })
 

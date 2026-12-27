@@ -336,7 +336,7 @@ function sixSort(list, places, r) {
 function sixNoticed(eyes, men, ours, turning) {
   let sum = 0
   eyes.forEach(en => {
-    let a = Number(en.yaw) * Math.PI / 180, lx = -Math.sin(a), lz = Math.cos(a)
+    let a = yawOf(en) * Math.PI / 180, lx = -Math.sin(a), lz = Math.cos(a)
     let faces = (q, d) => !turning || d < 4 || ((q.x - en.x) * lx + (q.z - en.z) * lz) / d > 0.3
     men.forEach(p => {
       let d = Math.max(0.1, sixOff(p, en))

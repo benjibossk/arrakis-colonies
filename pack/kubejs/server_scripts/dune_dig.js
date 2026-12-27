@@ -354,6 +354,7 @@ function digRoom(s, p, id) {
   digJoinTeam(run, p)
   run.room = id
   run.phase = 'restore'
+  digSave(s)
   if (id == 'stores') digGoods(DIGS[run.site], run).forEach(g => p.give(Item.of(g[0], g[1])))
   else digPay(s, run.who, { rep: { fremen: 3 }, solari: 0 }, 'dig_writings')
   digTell(s, run, TR('dig.room.done.' + id, String(p.username)).color('yellow'))
@@ -430,10 +431,20 @@ function digChoices(s, p) {
 }
 // rewards reach those who are away at their next login
 function digPay(s, names, pay, why) {
+  digOwe(s, names, pay, why)
+  digHand(s, names)
+}
+// Written down as owed first, handed over once the site is closed: an error between the two loses nothing
+function digOwe(s, names, pay, why) {
   let data = digLoad(s), solari = Math.ceil((pay.solari || 0) / Math.max(1, names.length))
   names.forEach(name => {
     let list = data.owed[name] || (data.owed[name] = [])
     list.push({ rep: pay.rep, solari: solari, why: why })
+  })
+  digSave(s)
+}
+function digHand(s, names) {
+  names.forEach(name => {
     let p = playerNamed(s, name)
     if (p) digCollect(s, p)
   })
@@ -442,11 +453,11 @@ function digCollect(s, p) {
   let data = digLoad(s), name = String(p.username), list = data.owed[name]
   if (!list) return
   delete data.owed[name]
+  digSave(s)
   list.forEach(o => {
     Object.keys(o.rep).forEach(f => addRep(p, o.rep[f], o.why, f))
     if (o.solari) routesPay(p, o.solari)
   })
-  digSave(s)
 }
 function digChoose(s, p, choice) {
   let data = digLoad(s), run = data.run
@@ -460,10 +471,12 @@ function digChoose(s, p, choice) {
     digTell(s, run, TR('tr_dig.again').color('gray'))
   }
   if (reward.fake) { data.fake = true; data.sellers = run.who.slice() }
-  digPay(s, run.who, reward, 'dig_' + choice)
+  digOwe(s, run.who, reward, 'dig_' + choice)
+  dffDone(s, data)
+  digHand(s, run.who)
   digTell(s, run, TR('dig.done.' + choice, String(p.username)).color('gold'))
   if (reward.lead) digTell(s, run, TR('dig.' + run.site + '.lead').color('light_purple'))
-  dffDone(s, data)
+  dffDeed(s)
   return reward
 }
 // showing: a visitor asks which layer the piece in the case came from

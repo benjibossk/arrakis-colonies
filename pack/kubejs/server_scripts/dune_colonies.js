@@ -213,7 +213,7 @@ BlockEvents.rightClicked(event => {
     let b = block.offset(event.facing), face = String(event.facing)
     if (!b.blockState.canBeReplaced() || face == 'down') return
     if (type == 'etendard' && face != 'up') duneMur(level, maison, b.x, b.y, b.z, face)
-    else duneMat(level, type, maison, b.x, b.y, b.z, Math.round(player.yaw / 22.5) * 22.5)
+    else duneMat(level, type, maison, b.x, b.y, b.z, Math.round(yawOf(player) / 22.5) * 22.5)
     if (!player.isCreative()) event.item.shrink(1)
   }
   player.swing()
