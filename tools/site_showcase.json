@@ -1,6 +1,38 @@
 [
  {
   "date": "2026-12-27",
+  "slug": "named-soldiers",
+  "title": "Soldiers with a name",
+  "text": "A soldier of your squad can earn a name in a front battle that you lead. He then has a place in your town, a trait that changes how he obeys, and a story to settle outside with you. If he falls outside, you have half a minute to raise him. A second fall kills him for good, and his name stays on the wall.",
+  "img": [
+   [
+    "2026-12-27-named-soldiers-1",
+    1600,
+    900,
+    640,
+    360,
+    "An Atreides soldier in green armour with a hawk banner, on pale rock"
+   ],
+   [
+    "2026-12-27-named-soldiers-2",
+    1600,
+    900,
+    640,
+    360,
+    "A player standing beside a fallen soldier outlined in white on the sand"
+   ],
+   [
+    "2026-12-27-named-soldiers-3",
+    1600,
+    900,
+    640,
+    360,
+    "A player and an Atreides soldier side by side against a brigand"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-27",
   "slug": "guild-charter",
   "title": "Merchant voyages for the Guild",
   "text": "Sign a charter at the spaceport of Caladan or Giedi Prime, fill the hold, get past the inspector and carry the load to the buyer and choose your price. Twelve more shared missions come with it, with four new kinds of step: a line that advances on your orders, a shield dome to open, a gale to cross and ground to survey with stakes.",

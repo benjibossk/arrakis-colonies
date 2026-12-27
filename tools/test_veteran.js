@@ -244,8 +244,13 @@ function game(swap) {
   assert(p.told.includes('vet.say.ambush'), 'the scout saw them'); assert.strictEqual(tagged(w, 'vet_foe').length, 0)
   assert(tagged(w, 'vet_walk').every(e => e.order == 'hold'), 'he holds them back')
   run(9); assert(tagged(w, 'vet_walk').some(e => e.order == 'follow'))
-  p.x = man(2).meet.x; p.z = man(2).meet.z; run(4)
+  p.x = man(2).meet.x + 27; p.z = man(2).meet.z; run(4)
   assert.strictEqual(tagged(w, 'vet_foe').length, 2); assert.strictEqual(tagged(w, 'vet_kin').length, 1); assert(p.tags.has('dune_front_fighter'))
+  // the brother keeps under cover until they reach him, then he fights and can fall
+  const kin = tagged(w, 'vet_kin')[0]
+  kill(w, api, kin); assert(man(2).kin == 'alive' && kin.order == 'hold', 'nobody strikes him under cover')
+  p.x = kin.x + 5; run(2); assert(!kin.isInvulnerable() && kin.order == 'follow', 'he comes out')
+  p.x = man(2).meet.x; p.z = man(2).meet.z; run(1)
   kill(w, api, tagged(w, 'vet_foe')[0]); assert.strictEqual(man(2).left, 1)
   api = start(); link(); run(6)
   assert.strictEqual(tagged(w, 'vet_foe').length, 1, 'the dead enemy stays dead after a restart'); count('restart in a meeting')
@@ -396,6 +401,36 @@ function lost() {
   assert.strictEqual(api.g.vetGet(api.s).by[p.uuid].men[0].end, 'fallen', 'a dead player raises nobody'); assert(p.told.includes('vet.fell')); assert.strictEqual(tagged(w, 'vet_walk').length, 0)
   assert.deepStrictEqual(w.bad, [])
 }
+// A camp stands where they would meet: another place, away from its guards. seen: the camp is only seen from near
+function camps(seen) {
+  for (let k = 0; k < 12; k++) {
+    const w = makeWorld(300 + k), extra = { directionKey: () => 'dir.0' }
+    if (!seen) extra.getCamps = () => [{ dim: 'dune:arrakis', x: 1180, z: 1000 }, { dim: 'dune:arrakis', x: 1000, z: 1180 }, { dim: 'minecraft:overworld', x: 820, z: 1000 }]
+    const api = boot(w, FILES, NAMES, extra), g = api.g, s = api.s, p = player(w, 'p0', 1000, 1000)
+    w.colonies.push({ id: 1, x: 1000, z: 1000, owner: p.uuid, buildings: [] })
+    p.server = s; p.level = Object.assign(Object.create(g.frontLevel(s)), { dimension: p.level.dimension })
+    const d = g.vetGet(s); g.vetName(d, p.uuid, 'p0', { trait: 'steady', n: 9, r: { troop: 'atreides_trooper', by: 'blade', min: 1 } }, { house: 'atreides', foe: 'harkonnen' }, 1); g.vetPut(s, d)
+    const meet = () => g.vetGet(s).by[p.uuid].men[0].meet, walk = n => {
+      for (let i = 0; i < n && !tagged(w, 'vet_foe').length; i++) {
+        const m = meet(), far = Math.hypot(m.x - p.x, m.z - p.z), step = Math.min(6, far)
+        if (far > 1) { p.x += (m.x - p.x) / far * step; p.z += (m.z - p.z) / far * step }
+        tagged(w, 'vet_walk').forEach(e => { e.x = p.x + 1; e.z = p.z }); seconds(w, api, 1)
+      }
+    }
+    g.vetAct(s, p, 1, 'pick', 'fight'); g.vetAct(s, p, 1, 'come')
+    let guards = seen ? [] : extra.getCamps().slice(0, 2)
+    if (seen) {
+      walk(18)
+      const m = meet(), at = { x: m.x + 15, z: m.z }
+      for (let i = 0; i < 5; i++) g.vetSoldier(s, { all: 0 }, 'brigand', 'theirs', { x: at.x + i, y: 64, z: at.z }, 'hold', null, 'Tags:["dune_camp"]')
+      guards = tagged(w, 'dune_camp'); assert.strictEqual(guards.length, 5)
+    }
+    walk(90)
+    assert.strictEqual(tagged(w, 'vet_foe').length, 3, 'they came, world ' + k)
+    guards.forEach(c => assert(Math.hypot(c.x - meet().x, c.z - meet().z) >= 64, 'beside a camp, world ' + k))
+    assert.deepStrictEqual(w.bad, [])
+  }
+}
 // 40 worlds with a relief: the enemies stand on dry ground, together, near the level of the player
 function places() {
   const sum = { near: 0, was: 0, gap: 0, poor: 0 }
@@ -454,7 +489,7 @@ function mutate(name, file, from, to, test) {
   if (process.argv.includes('-v')) console.log('  seen:', name, '|', failed.slice(0, 90))
 }
 const engine = () => rulesOf(read('dune_veteran_engine.js')), E = 'dune_veteran_engine.js', V = 'dune_veteran.js'
-rules(engine()); const told = battles(engine()); twelve(engine()); game(); outside(); lost(); const ground = places()
+rules(engine()); const told = battles(engine()); twelve(engine()); game(); outside(); lost(); camps(false); camps(true); const ground = places()
 let seen = 0
 const m = (...a) => { mutate(...a); seen++ }
 m('the deed goes to the first of the list', E, 'if (near < sq.near || !sq.one)', 'if (!sq.one)', () => battles(engine()))
@@ -497,6 +532,10 @@ m('no day heals', E, 'Math.max(0, day - (m.rest || 0)) / VET_HEAL', '0', () => o
 m('he goes home without a word', V, 'else vetNote(d, who, k, m) }', '}', () => outside())
 m('the news comes back every time', E, 'if (news.length) d.by[who].news = []', '', () => outside())
 m('the news is not saved', V, '    vetPut(s, d)\n    news.forEach', '    news.forEach', () => outside())
+m('known camps are not avoided', V, 'if (c.dim == FRONT_DIM) all.push', 'if (false) all.push', () => camps(false))
+m('guards seen on the way are not avoided', V, 'if (m.meet.set && !bad) return false', 'if (m.meet.set) return false', () => camps(true))
+m('the brother is struck before they reach him', V, 'kin.setInvulnerable(!mm.met)', 'kin.setInvulnerable(false)', () => game())
+m('the brother never comes out', V, 'if (kin && !mm.met && followGap(kin, p) <= VET_JOIN) mm.met = true', '', () => game())
 m('the first ground is taken', V, 'if (!best || (mark > VET_FLAT && far > VET_LAST)) return false', 'best = m.meet', () => places())
 m('a ground that is not loaded', V, 'if (!vetLoaded(s, x + i, z + j)) return -1', '', () => places())
 m('water is a ground', E, '(g.wet ? 200 : 0)', '0', () => rules(engine()))

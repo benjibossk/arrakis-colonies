@@ -126,14 +126,15 @@ Colony guards never leave and never die at the front: the barracks only decides 
 - Squads per war day and colony: 1 at barracks level 1 or 2, 2 at 3 or 4, 3 at 5.
 - The officer you turned leads your first squad of each front operation of his House. If that squad is lost he is wounded for 5 war days, never dead. One officer per player, and he does not go to great battles.
 
-**Named soldiers, first part (`dune_veteran_engine.js`, `dune_veteran.js`; tried once in game, before the rules marked "new", which are only tested without the game).** `/dune_vet` shows your men. A soldier of your squad earns a name, a trait and a scar by what he really did in a front battle that you led.
+**Named soldiers, first part (`dune_veteran_engine.js`, `dune_veteran.js`; tried twice in game by a bot helped with commands, never yet by a player who walks and fights unaided; the camps and the brother under cover came after the second trial and are only tested without the game).** `/dune_vet` shows your men. A soldier of your squad earns a name, a trait and a scar by what he really did in a front battle that you led.
 
 - Three men for now: Odrec (steady: with no leader he takes the squad back to its post), Halvar (stubborn: near an enemy he does not fall back), Teyo (scout: he announces enemies and stops you before an ambush). A trait changes an order, never a number.
 - Two stories, half in town and half outside, where the man walks with his player. Two men at most walk with one player.
-- Down (new): outside, the first mortal blow of an outing puts him on the ground instead of killing him. No enemy strikes him; they turn to his player. The player has 30 seconds to stand within 3 blocks of him for 4 seconds. Raised, he goes on with half his health and rests 3 war days afterwards. A second mortal blow, or the end of the 30 seconds, kills him. The time stops while his player is offline, and a restart changes nothing. At the front he dies at once, as before.
-- Health (new): he keeps his health from one outing to the next. A third comes back for each war day at home.
-- News (new): what happens to him while his player is offline is told once, at the next login.
-- Meeting ground (new): it is chosen when the player is near and the land is loaded: the flattest dry sand around, close to his level, under the open sky. If nothing is flat, the best one is taken.
+- Down: outside, the first mortal blow of an outing puts him on the ground instead of killing him. No enemy strikes him; they turn to his player. The player has 30 seconds to stand within 3 blocks of him for 4 seconds. Raised, he goes on with half his health and rests 3 war days afterwards. A second mortal blow, or the end of the 30 seconds, kills him. The time stops while his player is offline, and a restart changes nothing. At the front he dies at once, as before.
+- Health: he keeps his health from one outing to the next. A third comes back for each war day at home.
+- News: what happens to him while his player is offline is told once, at the next login.
+- Meeting ground: it is chosen when the player is near and the land is loaded: the flattest dry sand around, close to his level, under the open sky. If nothing is flat, the best one is taken. It stays 64 blocks away from a camp or the guards of a fortress; if they are only seen on the way, the place changes.
+- The brother keeps under cover, and cannot be struck, until his rescuers are within 12 blocks. Then he fights beside them and can die.
 - Badly wounded: 3 war days of rest. Dead: his name stays on the wall. Alive: you choose officer, instructor (one more squad a war day at that barracks) or civilian (8 bread and 4 water for each new operation of your House). The choice is final.
 - More men are rows in `VET_MEN` and names in the language files, twelve at most. Another battle system reports to the one entry `vetBattle(s, what, f, b)`.
 

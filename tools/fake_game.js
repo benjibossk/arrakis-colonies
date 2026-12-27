@@ -99,6 +99,7 @@ function boot(w, files, names, extra) {
     const hp = /Health:([\d.]+)f/.exec(nbt)
     en.order = (/DuneOrder:"(\w*)"/.exec(nbt) || [, ''])[1]
     if (post) en.to = { x: +post[1], z: +post[3] }
+    if (/Invulnerable:1b/.test(nbt)) en.safe = true
     if (who) en.leader = uuidOf(who[1].split(','))
     if (hp) en.hp = Number(hp[1])
     // the game refuses a second entity with the same UUID

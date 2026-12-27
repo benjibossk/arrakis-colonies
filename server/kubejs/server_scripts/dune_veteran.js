@@ -9,6 +9,8 @@ const VET_EDGE = 90             // guards of a colony strike at soldiers: with a
 const VET_MEET = [165, 190]     // blocks from the centre of the town to a meeting
 const VET_SEEN = 28, VET_SIGN = 50 // blocks from the meeting: they come out; a scout sees them
 const VET_NEAR = 112, VET_LAST = 64 // blocks from the meeting: its ground is looked for; the best one found is taken
+const VET_CAMP = 64             // blocks from a camp or a fortress to a meeting: its guards would join in
+const VET_JOIN = 12             // blocks from the brother: he keeps under cover until his rescuers are there
 const VET_BESIDE = 3            // blocks from a man on the ground to raise him
 const VET_LOST = 64, VET_WAIT = 15 // blocks and seconds after which a man without his player goes home
 const VET_LOOK = { atreides: 'atreides', harkonnen: 'harkonnen', corrino: 'corrino', fremen: 'fremen', smugglers: 'contrebande' }
@@ -458,6 +460,12 @@ function vetMeetFree(s) {
   const all = frontColonies(s), site = frontSite(s)
   return at => !all.some(c => Math.hypot(c.x - at.x, c.z - at.z) < VET_EDGE + VET_SEEN) && !(site && Math.hypot(site.x - at.x, site.z - at.z) < 160)
 }
+// Inside the reach of a camp: the camps that are known, and every guard that stands in loaded ground (worldgen fortresses)
+function vetCamped(s) {
+  const all = frontSoldiers(s, 'dune_camp').map(g => ({ x: g.x, z: g.z }))
+  if (typeof getCamps == 'function') getCamps(s).forEach(c => { if (c.dim == FRONT_DIM) all.push({ x: c.x, z: c.z }) })
+  return at => all.some(c => Math.hypot(c.x - at.x, c.z - at.z) < VET_CAMP)
+}
 // The mark of a ground (vetGrade), or -1 while a part of it is not loaded: a height read there would be false
 function vetGround(s, x, z, p) {
   const level = frontLevel(s)
@@ -474,13 +482,13 @@ function vetGround(s, x, z, p) {
     close: Math.hypot(x - p.x, z - p.z) < VET_SEEN + 4 })
 }
 function vetMeetAt(s, p) {
-  const town = vetTown(s, p), from = Math.floor(Math.random() * 16), free = vetMeetFree(s)
+  const town = vetTown(s, p), from = Math.floor(Math.random() * 16), free = vetMeetFree(s), camped = vetCamped(s)
   let any = null, out = null, best = null, mark = VET_FLAT
   for (let i = 0; i < 16; i++) {
     let a = (from + i) * Math.PI / 8, r = VET_MEET[0] + Math.random() * (VET_MEET[1] - VET_MEET[0])
     let at = { x: Math.round(town.x + Math.cos(a) * r), z: Math.round(town.z + Math.sin(a) * r) }
     any = any || at
-    if (!free(at)) continue
+    if (!free(at) || camped(at)) continue
     out = out || at
     let g = vetGround(s, at.x, at.z, p)
     if (g >= 0 && g <= mark) { mark = g; best = at }
@@ -489,21 +497,25 @@ function vetMeetAt(s, p) {
   const at = best || out || any
   return { x: at.x, z: at.z, set: !!best }
 }
-// The best ground around the meeting, looked for once it is loaded: 24 places in eight directions, and the first one.
+// The best ground around the meeting, looked for once it is loaded: 24 places in eight directions, and the first one; 56 beside a camp.
 // True: the place is fixed. A poor best is looked at again while the player is still far, then taken: no ground is perfect on Arrakis
 function vetSettle(s, p, m, mm, far) {
-  if (m.meet.set || far > VET_NEAR || vetMem.clock < (mm.look || 0)) return false
+  if (mm.on || far > VET_NEAR || vetMem.clock < (mm.look || 0)) return false
   mm.look = vetMem.clock + 5
-  const free = vetMeetFree(s)
+  // the guards of a fortress are only seen once their ground is loaded: a place already fixed is left again
+  const camped = vetCamped(s), bad = camped(m.meet)
+  if (m.meet.set && !bad) return false
+  const free = vetMeetFree(s), wide = bad ? 56 : 24
   let best = null, mark = 1e9
-  for (let i = 0; i <= 24; i++) {
+  for (let i = 0; i <= wide; i++) {
     let r = Math.ceil(i / 8) * 16, a = i * Math.PI / 4, at = { x: Math.round(m.meet.x + Math.cos(a) * r), z: Math.round(m.meet.z + Math.sin(a) * r) }
-    if (i && !free(at)) continue
+    if ((i && !free(at)) || camped(at)) continue
     let g = vetGround(s, at.x, at.z, p)
     if (g >= 0 && g < mark) { mark = g; best = at }
   }
   if (!best && far <= VET_SEEN && vetLoaded(s, m.meet.x, m.meet.z)) best = m.meet
   if (!best || (mark > VET_FLAT && far > VET_LAST)) return false
+  if (m.meet.set && best.x == m.meet.x && best.z == m.meet.z) return false
   m.meet = { x: best.x, z: best.z, set: true }
   return true
 }
@@ -711,8 +723,10 @@ function vetMeeting(s, d, who, p, m, men, en, ix, follow) {
   if (vetMem.clock % 5 == 0) foes.forEach(x => x.frontOrder('attack', p.x, p.y, p.z, ''))
   if (m.kin == 'alive') {
     let kin = ix.kin[m.id]
-    if (kin) follow.push(kin)
-    else vetSoldier(s, ix, enemy, 'ours', at(4), 'hold', null, `CustomName:'${JSON.stringify(TO('vet.who.brother', TO('vet.name.' + m.key)))}',${tags('vet_kin')}`)
+    if (kin && !mm.met && followGap(kin, p) <= VET_JOIN) mm.met = true
+    if (kin) kin.setInvulnerable(!mm.met)
+    if (kin && mm.met) follow.push(kin)
+    else if (!kin) vetSoldier(s, ix, enemy, 'ours', at(4), 'hold', null, `CustomName:'${JSON.stringify(TO('vet.who.brother', TO('vet.name.' + m.key)))}',Invulnerable:1b,${tags('vet_kin')}`)
   }
   return settled
 }

@@ -17774,7 +17774,7 @@ hash = "4e0284f7aeeb73e4f1e7d4c22a05efbac05e8b82a6e5745e20543f98b2da482d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_veteran.js"
-hash = "ece7750f6b1745ac52dec0b759b761d33110f0059610fe2f4b0fd394a59ba1f3"
+hash = "41d2deb3fd61c96a8fb2071850e46e93f4f574500f6bb21e2b9b2ee4d4b9a4c6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_veteran_engine.js"
