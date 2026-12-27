@@ -12,6 +12,7 @@ function makeWorld(seed) {
   let r = seed || 1
   const random = () => { r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296 }
   const w = { blocks: {}, entities: [], players: [], colonies: [], data: {}, later: [], tick: 0, commands: 0, walks: 0, bad: [], said: [], bars: [], random, view: 160, next: 0, moved: 0, hill: null, places: [], heights: 0 }
+  // soil: (x, z) => id of the ground, for the tests that look at it
   // hill: (x, z) => blocks above the flat ground, for the tests that need a relief; places: { id, x, z } of the world
   w.ground = (x, z) => GROUND + (w.hill ? Math.floor(w.hill(Number(x), Number(z))) : 0)
   w.loaded = (x, z) => w.players.some(p => Math.hypot(p.x - x, p.z - z) <= w.view)
@@ -40,6 +41,12 @@ class Entity {
   getHealth() { return this.hp }
   getMaxHealth() { return 20 }
   setHealth(h) { this.hp = h }
+  setNoAi(v) { this.still = v }
+  isNoAi() { return !!this.still }
+  setInvulnerable(v) { this.safe = v }
+  isInvulnerable() { return !!this.safe }
+  setGlowing(v) { this.glow = v }
+  setPose(v) { this.pose = v }
   frontNoShot() {}
   frontOrder(o, x, y, z, who) { if ([x, y, z].some(v => !isFinite(v))) this.w.bad.push('order without a place'); this.order = o; this.to = { x, z }; this.leader = who }
   frontOrderName() { return this.order }
@@ -68,7 +75,7 @@ function boot(w, files, names, extra) {
   const group = name => new Proxy({}, { get: (t, what) => function () { const a = Array.from(arguments); (on[name + '.' + what] = on[name + '.' + what] || []).push(a) } })
   const key = (x, y, z) => x + ',' + y + ',' + z
   const dimension = { toString: () => DIM }
-  const blockAt = (x, y, z) => { const b = w.blocks[key(x, y, z)]; return { id: b ? b.id : 'minecraft:air', x, y, z, level: { dimension }, entity: b ? b.box : null,
+  const blockAt = (x, y, z) => { const b = w.blocks[key(x, y, z)]; return { id: b ? b.id : w.soil && w.loaded(x, z) && y < w.ground(x, z) ? w.soil(x, z) : 'minecraft:air', x, y, z, level: { dimension }, entity: b ? b.box : null,
     blockState: { blocksMotion: () => y < w.ground(x, z) || !!b, isAir: () => y >= w.ground(x, z) && !b, canBeReplaced: () => y >= w.ground(x, z) && (!b || b.wild === true) } } }
   const source = {
     getGenerator: () => ({ getBaseHeight: (x, z) => { w.heights++; return w.ground(x, z) } }), randomState: () => ({}),
@@ -78,7 +85,7 @@ function boot(w, files, names, extra) {
   const level = {
     getChunkSource: () => source,
     dimension, isLoaded: p => w.loaded(p.x, p.z), getBlock: blockAt, getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:erg' }),
-    getHeight(m, x, z) { if (!w.loaded(x, z)) return -64; let y = w.ground(x, z); while (w.blocks[key(x, y, z)] && !w.blocks[key(x, y, z)].soft && w.blocks[key(x, y, z)].id != 'minecraft:short_grass') y++; return y },
+    getHeight(m, x, z) { if (!w.loaded(x, z)) { w.blind = (w.blind || 0) + 1; return -64 } let y = w.ground(x, z); while (w.blocks[key(x, y, z)] && !w.blocks[key(x, y, z)].soft && w.blocks[key(x, y, z)].id != 'minecraft:short_grass') y++; return y },
     getEntities() { w.walks++; return w.entities.slice() }
   }
   const join = en => {
@@ -93,8 +100,15 @@ function boot(w, files, names, extra) {
     const hp = /Health:([\d.]+)f/.exec(nbt)
     en.order = (/DuneOrder:"(\w*)"/.exec(nbt) || [, ''])[1]
     if (post) en.to = { x: +post[1], z: +post[3] }
+    if (/Invulnerable:1b/.test(nbt)) en.safe = true
     if (who) en.leader = uuidOf(who[1].split(','))
     if (hp) en.hp = Number(hp[1])
+    // the game refuses a second entity with the same UUID
+    const own = /UUID:\[I;([^\]]+)\]/.exec(nbt)
+    if (own) {
+      en.uuid = uuidOf(own[1].split(','))
+      if (w.entities.some(o => o.uuid == en.uuid)) { w.bad.push('two entities with one UUID'); return }
+    }
     if (/dune_creatures/.test(type) && !/DuneSide/.test(nbt)) w.bad.push('soldier without a side')
     join(en)
   }
@@ -226,7 +240,16 @@ function seconds(w, api, n, every) {
     if (every && every(i) === false) return
   }
 }
-const kill = (w, api, en) => { en.server = api.s; en.alive = false; w.entities = w.entities.filter(e => e !== en); api.fire('EntityEvents.death', { entity: en, server: api.s, source: { player: null } }, String(en.type)) }
+// a mortal blow. A script can refuse the death; the game still takes away one whose health stays at zero
+function kill(w, api, en) {
+  if (en.safe) return
+  let stop = false
+  Object.assign(en, { server: api.s, alive: false, hp: 0 })
+  api.fire('EntityEvents.death', { entity: en, server: api.s, source: { player: null }, cancel: () => { stop = true } }, String(en.type))
+  if (stop && en.hp > 0) { en.alive = true; return }
+  if (stop) w.bad.push('death refused without health')
+  w.entities = w.entities.filter(e => e !== en)
+}
 const tagged = (w, tag) => w.entities.filter(e => e.tags.contains(tag))
 // the server stops: soldiers are saved in their chunks, and come back when those are loaded
 function restart(w, files, names, extra) {

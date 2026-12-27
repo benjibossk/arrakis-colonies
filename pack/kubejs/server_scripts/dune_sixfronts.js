@@ -599,6 +599,7 @@ function sixSecond(s, st) {
     return
   }
   if (typeof wgSecond == 'function') wgSecond(s, st, all.ours, all.theirs) // dune_wargoods.js
+  if (typeof vetBattle == 'function') vetBattle(s, 'second', f, { mine: all.ours, foes: all.theirs, mark: frontMem.bat && frontMem.bat.mark, wave: 0 }) // dune_veteran.js
   sixPour(s, f, run, all)
   sixPlanting(s, run)
   run.moves = []

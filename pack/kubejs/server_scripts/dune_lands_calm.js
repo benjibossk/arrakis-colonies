@@ -5,6 +5,7 @@
 // This file is read before the engine is used: no rule may be used outside a function.
 const LANDS_THUMP = 75          // seconds the thumpers still beat once the fight is over: longer than the wait between two columns
 const LANDS_EDGE = 15           // seconds between two warnings to the same player who walks in and out
+const LandsVec = Java.loadClass('net.minecraft.world.phys.Vec3')
 const landsThumps = {}          // house -> { x, z, r, left (-1: the fight is on), in: { player id: 1 }, told: { player id: second } }
 
 // One second of the thumpers of a House. fight: { x, z, r } of the open fight, or null. Returns the record, or null: they are silent
@@ -30,6 +31,7 @@ function landsUncalm(s, house) {
 // Called every second by landsShown (dune_lands.js)
 function landsCalmly(s) {
   const d = landsGet(s), houses = Object.keys(landsThumps)
+  landsDrawnOff(s)
   Object.keys(d.ops).forEach(h => { if (houses.indexOf(h) < 0) houses.push(h) })
   houses.forEach(h => {
     const op = d.ops[h], was = landsThumps[h] || null, open = !!op && op.state == 'fight' && !!op.site
@@ -62,4 +64,31 @@ function landsQuell(s, p) {
   if (typeof wormRuns != 'object') return
   const k = String(p.uuid), run = wormRuns[k]
   if (run && run.kind == 'walk' && !run.reach && !run.loud) wormLost(s, k, null, null)
+  if (typeof wormUp == 'object' && wormUp[k]) landsTurn(s, p, k)
+}
+// It is already out of the sand, after him: the far thumpers draw it like any thumper (WormChainEntity.lure). A worm maddened
+// by a shield, or ridden, does not listen: the mod sees to it
+const LANDS_DRAWN = 400, LANDS_GONE = 100, LANDS_DRAWN_FOR = 25 // blocks to the thumper; blocks from every player, or seconds, after which it is gone
+const landsDrawn = []           // { en, n }: the worms on their way out
+function landsTurn(s, p, k) {
+  frontLevel(s).getEntities().forEach(en => {
+    if (String(en.type) != 'dune_worms:worm_chain' || !en.isAlive()) return
+    let prey = en.aggroTargetEntity
+    if (!prey || String(prey.uuid) != k) return
+    let dx = en.x - p.x, dz = en.z - p.z, far = Math.hypot(dx, dz) || 1
+    en.lure(new LandsVec(en.x + dx / far * LANDS_DRAWN, en.y, en.z + dz / far * LANDS_DRAWN))
+    landsDrawn.push({ en: en, n: 0 })
+  })
+}
+// One second of the worms on their way out: gone once far from everybody. One that a shield called back is left alone
+function landsDrawnOff(s) {
+  for (let i = landsDrawn.length - 1; i >= 0; i--) {
+    let d = landsDrawn[i], alive = d.en.isAlive()
+    if (alive && d.en.thumperTarget) {
+      let near = fieldNear(s, d.en, LANDS_GONE).length > 0
+      if (near && ++d.n < LANDS_DRAWN_FOR) continue
+      d.en.discard()
+    }
+    landsDrawn.splice(i, 1)
+  }
 }
