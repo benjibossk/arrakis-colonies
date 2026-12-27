@@ -136,7 +136,8 @@ function sandRhythm(p, t) {
   const dx = p.x - st.x, dz = p.z - st.z, dist = Math.sqrt(dx * dx + dz * dz)
   st.x = p.x; st.z = p.z
   if (awaitingOath(p) || wormSpares(p) || calmGround(p)) { st.noise = 0; st.ang = null; st.warned = false; return }
-  if (!onSand(p)) { st.noise = Math.max(0, st.noise - 2); st.ang = null; return }
+  // carried by a craft built by players, low over the sand: these are not steps
+  if (!onSand(p) || (typeof noiseAboard == 'function' && noiseAboard(p))) { st.noise = Math.max(0, st.noise - 2); st.ang = null; return }
   let n = 0
   if (dist < 0.5) n = -2
   else if (p.isCrouching()) n = -1

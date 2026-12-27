@@ -18,6 +18,19 @@ repositories {
         url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
         content { includeGroupByRegex('software\\.bernie.*') }
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+configurations {
+    sableJar
 }
 
 neoForge {
@@ -30,8 +43,25 @@ neoForge {
     }
 }
 
+// Sable keeps its maths classes in a nested jar: take it out to compile against it
+def nestedSable = tasks.register('nestedSable', Copy) {
+    from({ zipTree(configurations.sableJar.singleFile) }) {
+        include 'META-INF/jarjar/sable-companion-common-*.jar'
+        eachFile { path = name }
+    }
+    includeEmptyDirs = false
+    into layout.buildDirectory.dir('nested-sable')
+}
+
 dependencies {
     implementation 'software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6'
+    // Sable 2.0.6, the version of the pack: optional in game, a library here, never shipped in our jar
+    sableJar 'maven.modrinth:T9PomCSv:fg9dTRz9'
+    compileOnly 'maven.modrinth:T9PomCSv:fg9dTRz9'
+    compileOnly fileTree(layout.buildDirectory.dir('nested-sable')) {
+        include '*.jar'
+        builtBy nestedSable
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {

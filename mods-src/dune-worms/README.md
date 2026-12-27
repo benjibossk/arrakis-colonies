@@ -18,6 +18,7 @@ port was used here: this fork was made from the original source.
 ## Changes made in December 2026
 
 - Ported from Forge 1.20.1 to NeoForge 1.21.1. New mod id `dune_worms` and package `fr.dune.worms`.
+- Crafts built with Create Aeronautics raise worm sign when they roll on sand (Sable is optional).
 - Worm sign is a NeoForge data attachment; brewing, advancements and config follow the 1.21.1 APIs.
 - Lodestone and AAA Particles are no longer needed: the sand bursts, the closing spiral and the
   shock wave use vanilla particles, and the camera shake is our own (client option

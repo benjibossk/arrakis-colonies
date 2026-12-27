@@ -27,6 +27,7 @@ This note records the verified sandworm spawn trigger mechanics when walking, ru
    - The `dune_worms` mod has its own worm sign gauge, separate from the `sandRhythm` tracking above, and it can also summon a worm.
    - The vehicles of the pack (`VehicleEntity.java`: buggy, sandbike) are heard while they roll on any block of the tag `dune_vehicles:heard_sand` (all the sands, drum sand and soft sand included), and for half a second after the last move the server received. Stopped, without a driver, or on rock, they are silent.
    - With a current jar it goes through `callWorm` like the others (`WormWakes.setCaller`): 40 seconds on foot, 60 at the wheel.
+   - Crafts built with Create Aeronautics (`Crafts.java`, `SableCrafts.java`, rules in `CraftRules.java`): their seat never moves in the world, so the craft itself is asked, once per second for its height, the sand below and its engine, and on every tick for its speed. Rolling on sand adds the vehicle multiplier (4 per tick, minus 1 of decay, so about 900 in 15 seconds) to everybody aboard. In flight nothing counts, not even a run on the deck. Take-off, landing and engine go through `dune_noise_crafts.js`. Without Sable, nothing of this is loaded. Covered by `tools/test_worm_crafts.js`, and played on the dedicated server with a car and a balloon.
 7. **Worm Sign (`dune_wormsign.js`, `WormWakes.java`)**:
    - All delays are in the table `WORMSIGN`: seconds between the alert and the strike, blocks covered in sight, and how far from the last noise the worm still finds its prey.
 

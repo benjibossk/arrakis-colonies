@@ -17470,7 +17470,7 @@ hash = "af669acf68253dbfe1109cba6f4d24a2dde29fb8afcae25296ad4c9312dcd2b7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lift.js"
-hash = "499ac849a23edc3ba53a6a3a47d4aede4823518cfa7820fe3c93eb2e95e6185a"
+hash = "79842618a9f09fba00e247dbf1cad5a527f43c7f0267cf03e49a55533a205316"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lisan.js"
@@ -17490,7 +17490,11 @@ hash = "ddbb5c40d43d943668bc9eee96d2043cb5626194ce11043327fb827c59f635c6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_noise.js"
-hash = "4f4e95ae3f529e662f07100fbe91b885c32cd6342cd20d37ac1ccfbb19b594ab"
+hash = "c43bb0b8076ca0d871ebf92e4a2fbca28e18228213e7b8d1e4c3c054d0428b33"
+
+[[files]]
+file = "kubejs/server_scripts/dune_noise_crafts.js"
+hash = "836b624b1f499ff803686d33f6dc302912c614650d59ab932bd5582216e600e7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_npc_voice.js"
@@ -17782,7 +17786,7 @@ hash = "5bc470b5791ffbb5aa1acf097d5d0a3f013b269685b161c355daceb084ce1457"
 
 [[files]]
 file = "kubejs/server_scripts/dune_survival.js"
-hash = "97807b5c58e4555e8698972e131b4f7cc4ba0675402cc6bf2d9104974b2dfe91"
+hash = "9d31504c887e29b03f0fde97be2f5f7f5e306733f11173fe5918344ba2be6fcb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_team.js"
@@ -17874,7 +17878,7 @@ hash = "59bd1fa35ccfae953244c1d264beb9dc44dd0f7b3b03d1b87d8a25530a9d6726"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wormsign.js"
-hash = "fd206dd2fe0373462f6fab94ba00ccf0cb3c60fbf3b8592f6ece31cb24972e6a"
+hash = "68317a91fb5ac70cf28c0515daf58a825c6d6066869d27182092d4cb08377adb"
 
 [[files]]
 file = "kubejs/server_scripts/main.js"

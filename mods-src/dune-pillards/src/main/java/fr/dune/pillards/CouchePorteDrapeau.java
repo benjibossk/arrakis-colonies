@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ProjectileWeaponItem;
 import org.joml.Vector3f;
 
 import java.util.regex.Pattern;
@@ -40,6 +41,8 @@ class CouchePorteDrapeau<T extends LivingEntity, M extends HumanoidModel<T>> ext
     public void render(PoseStack pose, MultiBufferSource buf, int light, T e, float swing, float amount,
                        float partial, float age, float yaw, float pitch) {
         if (e.isInvisible() || Math.floorMod(e.getUUID().hashCode(), unSur) != 0 || !e.getOffhandItem().isEmpty()) return;
+        // un tireur vise a deux mains : la hampe lui passerait devant le visage et croiserait le fusil
+        if (PnjRenderer.tireur(e) || e.getMainHandItem().getItem() instanceof ProjectileWeaponItem) return;
         // la marque de Maison des pillards de camp et des patrouilles prime sur la Maison du type de raid
         String marque = PnjRenderer.marque(e);
         String m = marque != null ? normaliser(marque.substring(5, marque.indexOf('/'))) : maison;
