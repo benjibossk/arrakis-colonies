@@ -12,6 +12,15 @@ const FRT_FALL = 3              // a stair this high above the ground beside it 
 const FRT_PANS = 'minecraft:smooth_quartz'   // the salt pans; also the hull of a frigate, which is hollow under its skin
 // salt pans with four solid blocks under them: ground, though smooth
 const frtPanned = (s, dim, x, y, z) => [2, 3, 4, 5].every(d => FRT_AIR.indexOf(opsBlockId(s, dim, x, y - d, z)) < 0)
+// what the square is made of. The ridges of dried salt that cover the pans are slabs lying on calcite, sometimes one
+// ridge over another (salt_crust, tools/gen_scenery.py): they count as calcite, a slab over anything else stays a slab
+const FRT_CRUST = 'minecraft:smooth_quartz_slab', FRT_CRUSTS = 6 // blocks looked through
+const frtSoil = (s, dim, x, y, z) => {
+  let top = opsBlockId(s, dim, x, y - 1, z), bed = top, down = 1
+  if (top != FRT_CRUST) return top
+  while (down < FRT_CRUSTS && (bed == FRT_CRUST || bed == FRT_PANS)) bed = opsBlockId(s, dim, x, y - ++down, z)
+  return bed == 'minecraft:calcite' ? bed : top
+}
 const FRT_PLANTS = /(dead_bush|short_grass|tall_grass|fern|sapling)$/   // may stay under a floor: a fort only fills air
 const FRT_LOOSE = /(sand|gravel)$/   // what caves in when it lies on a void
 const FRT_SLICE = 120           // blocks put or taken back in a second
@@ -231,7 +240,7 @@ function frtMeasure(s, st, dim, plan, x0, z0, towns, sand) {
   }
   const clear = (x, y, z) => FRT_AIR.indexOf(opsBlockId(s, dim, x, y, z)) >= 0
   const ground = (x, z, y) => {
-    let id = opsBlockId(s, dim, x, y - 1, z)
+    let id = frtSoil(s, dim, x, y, z)
     if (id == FRT_PANS) return frtPanned(s, dim, x, y, z)
     return FRT_NATURAL.test(id) && !FRT_BUILT.test(id) && (sand || !/sand$/.test(id))
   }

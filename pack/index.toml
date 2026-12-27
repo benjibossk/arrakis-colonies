@@ -17318,7 +17318,7 @@ hash = "cec569725092cbf2890e8e686b5a44175bc37102707fa6868ce43a550ebde782"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fort.js"
-hash = "5dca41429a0dc30121cec74f46943010b15bab74523c285b1ecc0e6806b4554a"
+hash = "fb17c085ca2ec083a8f0a7a1d346e0b93dcf61d56c02904e343d6065fa1e448a"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fort_engine.js"
@@ -17614,7 +17614,7 @@ hash = "204e9dd2fe1d7c12786ad209c8fb57c83695ce0b19201e82175112d8e5a5bc12"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege.js"
-hash = "db70409fcbea099f2742aa2fbd0b7c2da65d4156a3c382d1fe7c9694fb12e13a"
+hash = "7e5cfcd9f0e9808c7f05a02a734c6216922df68482fa84b94177b55766508567"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege_engine.js"
