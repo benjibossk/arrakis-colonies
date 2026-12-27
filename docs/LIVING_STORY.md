@@ -464,7 +464,7 @@ Rules in `dune_leaders_engine.js`, game link in `dune_leaders.js`, tests in `too
 - Not seen: a victory by arms (the Basin was won by command), the gifts, the hunters, the answer of the leader, two players. Habbanya by force could not be finished: a post stood on a rock spire.
 - Second test: ten grounds opened, all of them passable on foot by the reading of the terrain; a refusal gives the stores back; walking away for a minute stops the fight and keeps the men. **Habbanya by force is still the same fight three times**, and six soldiers against six fell in seconds: it was never won with normal gear (before the slice below). The net for dead fights and the second click without cover were not seen.
 
-**The fight, redone.** Rules: `dune_lands_fight.js` and `dune_lands_habbanya.js` (pure: `tools/test_lands_fight.js`, `tools/test_lands_habbanya.js`), `dune_lands_retake.js` for the game. **The figures below were changed after the trial and have not been played since.**
+**The fight, redone.** Rules: `dune_lands_fight.js` and `dune_lands_habbanya.js` (pure: `tools/test_lands_fight.js`, `tools/test_lands_habbanya.js`), `dune_lands_retake.js` for the game. **Habbanya was played in two more trials with these rules; their results are below.**
 
 - **Soldiers of the lands** have 2.5 times the health of their troop; a blow between soldiers does 0.6, a blow of a soldier on a player 0.25. Fronts, missions, forts and raids keep their figures.
 - **The camp.** After the plan is chosen, a flag, store and walls stand about 80 blocks from the goal, on open sand. They leave with the operation. It holds no chest.

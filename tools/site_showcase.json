@@ -1,6 +1,30 @@
 [
  {
   "date": "2026-12-27",
+  "slug": "lands-battle",
+  "title": "The battle for Habbanya",
+  "text": "A land of the open sand, taken post by post with soldiers beside you. The enemy House comes back in three columns, and the reserve at your camp decides how long you hold. On trial: closed until the owner of the server opens it.",
+  "img": [
+   [
+    "2026-12-27-lands-battle-1",
+    1200,
+    675,
+    640,
+    360,
+    "Atreides soldiers in green facing Harkonnen soldiers in black and red on a slope of sand, between two banners"
+   ],
+   [
+    "2026-12-27-lands-battle-2",
+    1200,
+    675,
+    640,
+    360,
+    "A melee on the sand in front of a post, with a mountain behind"
+   ]
+  ]
+ },
+ {
+  "date": "2026-12-27",
   "slug": "named-soldiers",
   "title": "Soldiers with a name",
   "text": "A soldier of your squad can earn a name in a front battle that you lead. He then has a place in your town, a trait that changes how he obeys, and a story to settle outside with you. If he falls outside, you have half a minute to raise him. A second fall kills him for good, and his name stays on the wall.",
