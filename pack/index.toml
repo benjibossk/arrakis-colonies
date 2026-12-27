@@ -17402,11 +17402,11 @@ hash = "b57e05b1a4a427672bfac325b89415e178f334f870fcb8d140d87ae04754ab20"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands.js"
-hash = "036a1a13b5dccc5fbf291d402bad22fe80609cc66d99405e716068d368b79d42"
+hash = "27639202686a4eb90ebb576d074f43b5ca5c74851975b3ff4b581281451f3a8c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_engine.js"
-hash = "610b70bf3bfdaa72e94af6d45ae53c6b063cad44666fbb8133765cab9ae478af"
+hash = "45ce126471d58b507a2061aefea7622e34da9923a6c1771e8438af157ccca11c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_fight.js"

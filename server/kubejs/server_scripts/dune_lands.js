@@ -572,6 +572,11 @@ function landsStand(s, ix, op) {
     en.discard()
     return false
   })
+  // one who walked down into a cave under the sand never finds the way out, and the fight waits for him: back on top
+  if (!op.pit) g.ours.concat(g.theirs).forEach(en => {
+    let y = frontHigh(frontLevel(s), Math.floor(en.x), Math.floor(en.z))
+    if (y - en.y >= LANDS_BURIED) en.teleportTo(en.x, y, en.z)
+  })
   if (landsMem.post[op.house] != word) {
     let y = frontHigh(frontLevel(s), Math.floor(at[0].x), Math.floor(at[0].z))
     g.ours.forEach(en => en.frontOrder(at[1], at[0].x, y, at[0].z, ''))

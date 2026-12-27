@@ -255,6 +255,7 @@ const DEFECTS = [
   ['the camp is beside the goal', testCamp, FIGHT, 'const LANDS_FROM = [80, 76, 84]', 'const LANDS_FROM = [20]'],
   ['the camp stays', testCamp, FIGHT, 'blocks: op.blocks })', 'blocks: [] })'],
   ['the reserve comes at once', testReserve, ENGINE, 'if (op.feed < LANDS_FEED) return false', ''],
+  ['left in the cave', testBuried, 'dune_lands.js', 'if (y - en.y >= LANDS_BURIED)', 'if (false)'],
   ['born beside the player', testReserve, GAME, 'op.camp && !op.pit ? op.camp : from', 'from'],
   ['orders without a limit', testReserve, FIGHT, 'if (landsBrought(op) >= LANDS_ORDERS)', 'if (false)'],
   ['a fall costs nothing', testDown, ENGINE, 'const n = Math.min(LANDS_FALL, op.reserve || 0)', 'const n = 0'],
@@ -269,7 +270,15 @@ const DEFECTS = [
   ['no cap', testCap, FIGHT, 'landsRoom(ix) > 0 && ', ''],
   ['those born this second are not counted', testCap, FIGHT, '- (ix.born || 0) ', '']
 ]
-const TESTS = [testVigour, testCamp, testReserve, testDown, testEnd, testRestart, testCap]
+// one of each side fallen into a cave under the sand
+function testBuried() {
+  const t = storm(1, 1)
+  const lost = [ours(t.w)[0], theirs(t.w)[0]]
+  lost.forEach(en => { en.y = t.w.ground(en.x, en.z) - 12 })
+  t.run(2)
+  lost.forEach(en => assert(en.y >= t.w.ground(en.x, en.z) - 1, 'left under the sand'))
+}
+const TESTS = [testBuried, testVigour, testCamp, testReserve, testDown, testEnd, testRestart, testCap]
 TESTS.forEach(f => f())
 console.log('lands fight: health, blows, camp, reserve, player down, end, restart and cap hold')
 const real = fs.readFileSync

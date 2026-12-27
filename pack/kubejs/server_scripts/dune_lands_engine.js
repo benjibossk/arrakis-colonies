@@ -17,6 +17,7 @@ const LANDS_COVER = { wall: [[45, 0], [30, 0], [15, 0]], guns: [[35, 25]], feint
 const LANDS_START = 60, LANDS_RANGE = 52, LANDS_WIDE = 7   // built columns, two blocks high, that make a full wall
 const LANDS_SALVO = 14, LANDS_WARN = 4, LANDS_BOUND = 6    // seconds
 const LANDS_LIMIT = 1500, LANDS_AWAY = 60, LANDS_ALIVE = 12 // seconds, seconds, enemies at the same time
+const LANDS_BURIED = 6                                     // blocks under the surface: a soldier this deep is lost
 const LANDS_STILL = 90                                     // seconds of a fight in which nobody falls: the two sides cannot reach each other
 const LANDS_ROUGH = 16, LANDS_LANE = 6                     // blocks: the relief of a place, the half width of a way
 const LANDS_CALL = [35, 55], LANDS_CUT = 3, LANDS_RUSH = 45 // seconds: when the help arrives, to cut a signal, before the last post attacks
