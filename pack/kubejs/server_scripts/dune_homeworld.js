@@ -99,7 +99,7 @@ ServerEvents.tick(e => {
     if (homePlanet(p) === '' || !p.isAlive() || !p.persistentData.getBoolean('dune_prologue_there')) return
     if (p.persistentData.getBoolean('dune_site_wait')) return
     if (String(p.level.dimension) === LAND_DIM) landGo(server, p) // came by a paid passage or the rescue
-    else if (t % HOME_REMIND < 40) { p.tell(TR('home.remind').color('gray')); homeButton(server, p) }
+    else if (t >= HOME_REMIND && t % HOME_REMIND < 40) { p.tell(TR('home.remind').color('gray')); homeButton(server, p) }
   })
 })
 PlayerEvents.loggedIn(e => {
