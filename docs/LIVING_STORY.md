@@ -483,11 +483,12 @@ The last line comes from stand-in players with a fixed skill and a fixed seed, e
 
 ### 5.9 The Guild charter: merchant voyages (first slice: three cargoes, two ports)
 
-**Played once, by one tester, with teleports and operator commands.** No real length was measured.
+**Played twice, by one tester, with teleports and operator commands.** No real length was measured.
 
 - Seen in the game: signing and loading, the four incidents, the gate (declare, bribe, hide well and badly), one road of about 110 blocks, a sale by a real click, restarts at four stages with a single contact.
-- Not seen: a voyage without any command, the gauges over a whole road for each cargo, a death on the road, two players, an embargo with crates on board, the debt, the chapters of the contacts beyond the first ones, the CHOAM counter at Caladan (its agent was missing in the test world).
-- Changed since, and **not played again**: the prices shown and the words of an empty hold.
+- Seen the second time: the price paid is the price shown (130 solari), leaving the game during the flight, a death on the road (one crate lost; the test world kept the inventory), the return voyage, and a debt paid in part.
+- Not seen: a voyage without any command, the gauges over a whole road for each cargo, a death without the inventory kept, two players, an embargo with crates on board, the chapters of the contacts beyond the first ones.
+- The CHOAM agent of Caladan was missing in the test world. The staff of a port now comes back by itself: seen in the game, in 40 seconds, one copy only.
 
 The goods and worlds come from the books; the two contacts and these rules are ours. Rules: `dune_charter_engine.js`; game: `dune_charter.js`; test: `tools/test_charter.js`. Players enter by a button at the spaceport or at the CHOAM counter, or by `/dune_charter`.
 
@@ -888,7 +889,7 @@ Two free missions an era again, in `dune_story_q1.js` (eras 1 to 3) and `dune_st
 
 ### 6.13 Seventh lot of missions: 12 more, two an era, four new acts
 
-Two free missions an era again, in `dune_story_r1.js` (eras 1 to 3) and `dune_story_r2.js` (eras 4 to 6): one mainly for the explorer, one mainly for the fighter. They are a choice, never a lock. The rules of the new acts are in `dune_story_r0.js`, the game side in `dune_ops_acts7.js`. Built, not played in the game yet: `test_story.js` plays, cuts and loses the 24 ways on a false world.
+Two free missions an era again, in `dune_story_r1.js` (eras 1 to 3) and `dune_story_r2.js` (eras 4 to 6): one mainly for the explorer, one mainly for the fighter. They are a choice, never a lock. The rules of the new acts are in `dune_story_r0.js`, the game side in `dune_ops_acts7.js`. In the game, the 24 ways were started and skipped to the end, and the four new acts were each played by one player: the advancing line was won four times out of four on Arrakis with orders given, and lost with none. No whole mission was played without a skip. `test_story.js` also plays, cuts and loses the 24 ways on a false world.
 
 | Era | For | Mission | Two ways |
 | --- | --- | --- | --- |
