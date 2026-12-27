@@ -125,14 +125,15 @@ function landsStill(op) {
 // ---------- the reserve ----------
 // What the House sends on its own, what each order brought adds, and how much each further player raises the whole
 // The Basin has none yet: with one, its plans no longer differ (the tables of tools/test_lands.js); it comes with its new course
-const LANDS_LINE = { habbanya: 16 }, LANDS_MORE = { habbanya: 0.03 }
+const LANDS_LINE = { habbanya: 12 }, LANDS_MORE = { habbanya: 0.08 }
 const LANDS_WORTH = 3, LANDS_ORDERS = 6                      // men for one order, orders at most
 const LANDS_FEED = 3, LANDS_FALL = 2, LANDS_EMPTY = 30       // seconds for one man of the reserve, men lost with a fallen player, seconds with nobody
-// Only the plans that are paid in men have soldiers of the House: the others keep their own course
-const landsFed = op => !!(LANDS_LINE[op.land] && LANDS_PRICE[op.plan] && LANDS_PRICE[op.plan].order)
+// Only the plans that are paid in men have soldiers of the House, until its enemy comes back (dune_lands_habbanya.js)
+const landsFed = op => !!(LANDS_LINE[op.land] && LANDS_PRICE[op.plan] && (LANDS_PRICE[op.plan].order || op.phase))
 const landsBrought = op => ((op.paid && op.paid.order) || 0) + (op.extra || 0)
 const landsForce = op => landsFed(op) ? Math.round((LANDS_LINE[op.land] + LANDS_WORTH * landsBrought(op)) * (1 + LANDS_MORE[op.land] * (op.n - 1))) : 0
-const landsStanding = op => Math.min(20, 14 + 2 * op.n)
+const landsStanding = op => Math.min(18, 14 + 2 * op.n)
+const landsAlive = op => Math.min(16, LANDS_ALIVE - 1 + op.n) // with the guards of a post, never more than LANDS_CROWD
 const landsSquad = op => FRONT_SQUADS[op.house] || FRONT_SQUADS.mercenary
 const landsLeftMen = op => op.men.length + (op.reserve || 0)
 // The roster of a plan: what the orders bring first, the House's own after them, as many standing as the field takes.
@@ -163,15 +164,16 @@ function landsFeed(op) {
   op.men.push(squad[(op.fed - 1) % squad.length])
   return true
 }
-// A player brought down: two men of the reserve are lost with them
+// A player brought down: two men are lost with them, of the reserve first, then of those who stand
 function landsFallen(op) {
-  const n = Math.min(LANDS_FALL, op.reserve || 0)
+  const n = Math.min(LANDS_FALL, landsLeftMen(op)), kept = Math.min(n, op.reserve || 0)
   op.falls++
-  op.reserve = (op.reserve || 0) - n
+  op.reserve = (op.reserve || 0) - kept
+  op.men.length = op.men.length - (n - kept)
   op.lost = (op.lost || 0) + n
   return n
 }
-const landsCount = op => { op.empty = landsFed(op) && !landsLeftMen(op) ? (op.empty || 0) + 1 : 0 }
+const landsCount = op => { op.empty = landsFed(op) && !landsLeftMen(op) && !landsGuards(op) ? (op.empty || 0) + 1 : 0 }
 
 // What comes back when a plan is changed or given up: stores as they are, and the orders in the share of the men still there
 function landsRefund(op) {
@@ -195,6 +197,7 @@ function landsChoose(op, plan, men) {
   op.hired = false
   op.leg = 0
   op.woken = false
+  op.alone = false
   delete op.staged
   op.foes = op.land == 'imperial_basin' ? landsGarrison(op) : 0
   return true
@@ -237,6 +240,7 @@ function landsLaunch(op) {
 }
 // The operation is broken off: the dead stay dead on both sides
 function landsBack(op) {
+  landsHush(op)
   op.state = 'work'
   op.leg = 0
   op.away = 0
@@ -281,8 +285,23 @@ function landsCross(op, x, rnd) {
     }
     if (x.close && (op.leg >= 3 || !op.men.length || op.plan == 'feint')) { op.assault = true; out.push({ what: 'assault' }) }
   }
+  // the squad is dead: said once, and from then on two falls of the players, not those of before
+  if (!op.men.length && !op.alone && op.foes > 0 && LANDS_PRICE[op.plan].order) { op.alone = true; op.falls = 0; out.push({ what: 'alone' }) }
   if (!out.some(e => e.what == 'won') && landsBroken(op)) out.push({ what: 'lost' })
   return out
+}
+// The Basin, the squad dead: the players fall back. The walls stay in the world, the plan is chosen and paid again
+function landsRetreat(op) {
+  if (op.land != 'imperial_basin' || op.state != 'fight' || !op.alone) return false
+  landsBack(op)
+  op.state = 'plan'
+  op.plan = ''
+  op.paid = {}
+  op.foes = 0
+  op.falls = 0
+  op.t = 0
+  op.alone = false
+  return true
 }
 // Nobody is left to go on: nobody standing nor in reserve for half a minute, or the day is over. A plan without soldiers of
 // the House ends as before, when the players fell too often
@@ -350,6 +369,7 @@ function landsAttack(op, i) {
   op.side = -1
   op.began = op.t
   op.foes = landsSize(op, op.fact == 'armed' ? 11 : 6)
+  landsHush(op)
   return true
 }
 // One second of peace while the last post alone is held: true when its men come. The player may attack first
@@ -376,7 +396,8 @@ function landsHunt(op, kind) {
   return true
 }
 // One second of a fight in Habbanya. x: { near, at (the posts where a player stands) }
-// Gives: sign (posts), cut (post), help (n, post), taken (post), clear, stuck, drawn, back, won, lost
+// Gives: sign (posts), cut (post), help (n, post), taken (post), clear, stuck, drawn, back, lost, and those of landsParley.
+// With no post left to the enemy, the operation goes on: landsReturn
 function landsBrawl(op, x) {
   if (!x.near) {
     if (++op.away < LANDS_AWAY) return []
@@ -401,13 +422,13 @@ function landsBrawl(op, x) {
     if (q.cut >= LANDS_CUT) { delete op.signs[i]; out.push({ what: 'cut', post: Number(i) }) }
     else if (op.t >= q.due) { delete op.signs[i]; op.foes += 3; op.side = Number(i); out.push({ what: 'help', n: 3, post: Number(i) }) }
   })
+  if (!hunt && op.plan == 'fight') landsParley(op, x.hear || []).forEach(ev => out.push(ev))
   let due = Object.keys(op.signs || {}).length > 0
-  if (op.foes <= 0 && !due) {
+  if (op.foes <= 0 && !due && !op.open) {
     if (hunt) out.push({ what: 'clear' })
-    else { op.posts[op.at].state = 'beaten'; out.push({ what: 'taken', post: op.at }) }
+    else if (op.posts[op.at].state == 'held') { op.posts[op.at].state = 'beaten'; out.push({ what: 'taken', post: op.at }) }
     landsBack(op)
     if (op.plan != 'fight') op.men = []
-    if (!landsLeft(op)) out.push({ what: 'won' })
   } else if (landsBroken(op)) out.push({ what: 'lost' })
   else {
     let still = op.foes > 0 ? landsStill(op) : ''

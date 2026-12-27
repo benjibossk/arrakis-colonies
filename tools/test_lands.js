@@ -10,7 +10,7 @@ const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 42
 // ---------- the rules ----------
 function rules() {
   const E = vm.createContext({ console })
-  ;['dune_front_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_lands_engine.js'].forEach(f => vm.runInContext(read(f), E, { filename: f }))
+  ;['dune_front_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_lands_engine.js', 'dune_lands_habbanya.js'].forEach(f => vm.runInContext(read(f), E, { filename: f }))
   return vm.runInContext('({ LANDS_RULES, LANDS_PRICE, LANDS_COVER, LANDS_HELD, LANDS_IDLE, LANDS_REPLY, LANDS_REST, LANDS_COIN, LANDS_SHARE, WAR_HOUSES, warNew, warFoes, landsNew, landsPrize, landsFoe, landsClosed, landsOpen, landsChoose,' +
   'landsRefund, landsFeed, landsForce, landsLeftMen, landsLaunch, landsCross, landsBrawl, landsAttack, landsHunt, landsBuy, landsTurn, landsWants, landsWord, landsLeft, landsMurder, landsSettle, landsTurnDay, landsTold, landsAccept, landsIdle, landsCoin, landsNext, landsReady, landsRush, landsPass, landsWalk, landsSpots, landsWays, landsStill, LANDS_STILL, LANDS_ROUGH, LANDS_RUSH, LANDS_CALL })', E)
 }
@@ -210,9 +210,9 @@ HOUSES.forEach(house => Object.keys(R.LANDS_RULES).forEach(land => HOUSES.concat
 
 // ---------- the game side ----------
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js',
-  'dune_lands.js', 'dune_lands_engine.js', 'dune_lands_fight.js', 'dune_outpost.js']
+  'dune_lands.js', 'dune_lands_engine.js', 'dune_lands_fight.js', 'dune_lands_habbanya.js', 'dune_lands_retake.js', 'dune_outpost.js']
 const NAMES = ['landsGet', 'landsMem', 'landsStart', 'landsPlan', 'landsGo', 'landsDig', 'landsScout', 'landsFill', 'landsStop', 'landsTalk', 'landsDeal', 'landsStorm', 'landsAnswer', 'landsCard', 'landsTable',
-  'landsPlans', 'landsTest', 'landsPoint', 'landsPosts', 'landsCovers', 'landsDawn', 'landsPick', 'landsHolds', 'landsMine', 'frontForceOpen', 'frontSite', 'frontMem', 'outpostGet', 'warGet', 'warPut']
+  'landsPlans', 'landsLook', 'landsTest', 'landsPoint', 'landsPosts', 'landsCovers', 'landsDawn', 'landsPick', 'landsHolds', 'landsMine', 'frontForceOpen', 'frontSite', 'frontMem', 'outpostGet', 'warGet', 'warPut']
 const NATURAL = id => id == 'minecraft:sand' || id == 'minecraft:air' || id == 'minecraft:sandstone'
 const EXTRA = {
   deepNatural: NATURAL, deepRock: () => false, leadName: h => 'lead ' + h,
@@ -287,6 +287,21 @@ function cross(t) {
   }
 }
 const near = (t, i) => { const at = t.api.g.landsPosts(t.op())[i]; t.to({ x: at.x + 1, z: at.z + 1 }) }
+// Habbanya once the three posts are ours: the columns, struck down one after the other, then the officer
+function keep(t, why) {
+  t.run(3, () => t.op() && !t.op().phase)
+  assert.strictEqual(t.op() && t.op().phase, 2, why + ': the enemy House does not come back')
+  assert(t.w.said.indexOf('lnd.won') < 0, why + ': won before the columns')
+  t.run(600, () => {
+    const op = t.op()
+    if (!op) return false
+    if (op.phase == 3) { t.w.entities.filter(en => en.tags.contains('dfg_land-atreides-r')).forEach(en => kill(t.w, t.api, en)); return true }
+    if (op.queue.length) near(t, op.queue[0])
+    strike(t, 2)
+    return true
+  })
+  assert(t.w.said.indexOf('lnd.won') >= 0, why + ': not won')
+}
 const captain = (t, i) => t.w.entities.filter(e => e.tags.contains('dfg_land-atreides-' + i))
 // the Basin, with each plan, from the opening to the victory
 function testGame() {
@@ -351,7 +366,7 @@ function testGame() {
   const crook = t.op().posts.findIndex(o => o.crook), order = [0, 1, 2].filter(i => i != crook).concat([crook])
   g().landsFill(s(), t.p); g().landsFill(s(), t.p)
   order.forEach(i => { near(t, i); t.run(2); g().landsDeal(s(), t.p, 'pay') })
-  assert(t.w.said.indexOf('lnd.won') >= 0, 'not won by the purse')
+  keep(t, 'purse')
   empty(t, 0, 'habbanya pay')
 }
 // Habbanya turned, two players; a gift out of order twice brings hunters, who are fought, and the land is still winnable
@@ -372,7 +387,7 @@ function testGame() {
     const i = [0, 1, 2].filter(j => t.op().posts[j].state == 'held' && (t.op().posts[j].after < 0 || t.op().posts[t.op().posts[j].after].state != 'held'))[0]
     near(t, i); t.run(2); g().landsDeal(s(), t.p, 'give')
   }
-  assert(t.w.said.indexOf('lnd.won') >= 0, 'not won by gifts')
+  keep(t, 'gifts')
   empty(t, 0, 'habbanya turn')
 }
 // Habbanya by force, eight players: the crowd stays under 32, and the help comes once
@@ -386,7 +401,7 @@ function testGame() {
     let k = 0
     t.run(400, () => { if (++k > 30) strike(t, 2); return t.op() && t.op().state == 'fight' })
   })
-  assert(t.w.said.indexOf('lnd.won') >= 0, 'not won by force')
+  keep(t, 'force')
   empty(t, 0, 'habbanya fight')
 }
 // a lost operation: nothing left, and it can be opened again at once
@@ -480,7 +495,7 @@ const STAGES = {
   const t = open('habbanya', '', 1, 90)
   t.go()
   ;[0, 1, 2].forEach(i => { near(t, i); if (!t.op()) return; t.run(2); captain(t, i).forEach(en => kill(t.w, t.api, en)); t.run(80, () => { strike(t, 1); return t.op() && t.op().state == 'fight' }) })
-  t.run(3)
+  keep(t, 'captains struck down')
   empty(t, 0, 'captains struck down')
 }
 // the card asks for a wall at each light: built right on the light, it counts
@@ -497,7 +512,11 @@ const STAGES = {
   assert(heard(t.p, 'no.short')); assert.strictEqual(t.op().plan, '')
   t.p.told = []; t.api.g.landsCard(t.api.s, t.p)
   ;['wall', 'guns', 'feint'].forEach(k => assert(heard(t.p, 'plan.' + k)))
-  assert.strictEqual(t.p.told.filter(k => k == 'lnd.cost' || k == 'lnd.risk' || k == 'lnd.gain').length, 9)
+  assert.strictEqual(t.p.told.filter(k => k == 'lnd.gain').length, 3)
+  ;['wall', 'guns', 'feint'].forEach(k => {
+    t.p.told = []; t.api.g.landsLook(t.api.s, t.p, k)
+    assert.deepStrictEqual(t.p.told, ['lnd.plan.' + k, 'lnd.cost', 'lnd.risk', 'lnd.gain'])
+  })
   assert.deepStrictEqual(t.w.bad, [])
 }
 // the trial commands: full walls that the next look at the ground does not undo
@@ -684,8 +703,8 @@ function testSignals() {
   t.run(60, () => t.op().state != 'fight')
   assert(t.op().state == 'fight' && heard(t.p, 'go.rush'), 'the last post waits to be attacked')
   t.run(7); assert.strictEqual(Object.keys(t.op().signs).length, 0)
-  t.run(120, () => { strike(t, 3); return !!t.op() })
-  assert(t.w.said.indexOf('lnd.won') >= 0); empty(t, 0, 'signals')
+  t.run(120, () => { strike(t, 3); return !t.op().phase })
+  keep(t, 'signals'); empty(t, 0, 'signals')
   // the captains who hate each other call nobody
   const u = begin('feud', 241)
   assert(!heard(u.p, 'fight.sign') && !Object.keys(u.op().signs).length)
@@ -694,14 +713,21 @@ function testSignals() {
   v.again(); assert.strictEqual(JSON.stringify(v.op().signs), signs)
 }
 
-// the card shows three texts, then the reply window shows only the buttons: each one names its plan
+// the reply window shows every button under all the text: each one names its plan, and the text above stays short
 function testButtons() {
   ;['habbanya', 'imperial_basin'].forEach(land => {
     const t = open(land)
     t.w.rows = []
+    t.p.told = []
     t.api.g.landsCard(t.api.s, t.p)
+    const looks = t.w.rows.filter(q => q.translate == 'dune.lnd.button.look')
+    assert.strictEqual(looks.length, 3, land + ': ' + looks.length + ' plan buttons')
+    looks.forEach(q => assert.strictEqual(q.with && q.with[0].translate, 'dune.lnd.plan.' + q.clickEvent.value.split(' ').pop(), land + ': a button does not name the plan it shows'))
+    assert(t.p.told.length <= 10, land + ': ' + t.p.told.length + ' lines push the buttons out of sight')
+    t.w.rows = []
+    looks.forEach(q => t.api.g.landsLook(t.api.s, t.p, q.clickEvent.value.split(' ').pop()))
     const picks = t.w.rows.filter(q => q.translate == 'dune.lnd.button.plan')
-    assert.strictEqual(picks.length, 3, land + ': ' + picks.length + ' plan buttons')
+    assert.strictEqual(picks.length, 3, land + ': ' + picks.length + ' buttons to choose a plan')
     picks.forEach(q => assert.strictEqual(q.with && q.with[0].translate, 'dune.lnd.plan.' + q.clickEvent.value.split(' ').pop(), land + ': a plan button does not name its plan'))
   })
   fs.readdirSync(__dirname + '/../server/kubejs/assets/dune/lang').forEach(f => assert(JSON.parse(fs.readFileSync(__dirname + '/../server/kubejs/assets/dune/lang/' + f, 'utf8'))['dune.lnd.button.plan'].indexOf('%s') >= 0, f + ': the plan button has no room for the name'))
@@ -727,7 +753,7 @@ const DEFECTS = [
   ['nothing is written of the fight', testCover, GAME, "if (was != op.state || (op.state == 'fight' && op.t % 5 == 0)) landsPut(s)", ''],
   ['no signal', testSignals, ENGINE, 'if (from.length) out.push', "op.signs = {}\n    if (false) out.push"],
   ['a signal cannot be cut', testSignals, ENGINE, 'if (q.cut >= LANDS_CUT)', 'if (false)'],
-  ['the post falls before the help', testSignals, ENGINE, 'if (op.foes <= 0 && !due)', 'if (op.foes <= 0)'],
+  ['the post falls before the help', testSignals, ENGINE, 'if (op.foes <= 0 && !due && !op.open)', 'if (op.foes <= 0)'],
   ['the last post waits', testSignals, ENGINE, 'if (op.rush > 0) return false', 'return false'],
   ['the signals are worth nothing', testSignals, ENGINE, 'op.foes += 3; op.side', 'op.foes += 0; op.side'],
   ['the two who sell honestly do not agree', testRiddle, ENGINE, 'told(op.posts[landsNext(i)].want)', "told(o.want)"],
@@ -735,7 +761,8 @@ const DEFECTS = [
   ['the words read are turned round', testWords, GAME, "say('lnd.talk.wants', landsPostName(next), landsThing(word.next))", "say('lnd.talk.wants', landsPostName(next), landsThing(word.self))"],
   ['the card forgets the words', testWords, GAME, "p.tell(TR('lnd.heard',", "void (TR('lnd.heard',"],
   ['a site in a camp', testCamps, GAME, 'camps.some(c => Math.hypot(c.x - q.x, c.z - q.z) < LANDS_CAMP)', 'false'],
-  ['three buttons alike', testButtons, GAME, ", TO('lnd.plan.' + plan))", ')']
+  ['three buttons alike', testButtons, GAME, "'/dune_lands plan ' + plan, TO('lnd.plan.' + plan))", "'/dune_lands plan ' + plan)"],
+  ['three plans alike', testButtons, GAME, "'/dune_lands look ' + plan, TO('lnd.plan.' + plan))", "'/dune_lands look ' + plan)"]
 ]
 const TESTS = [testBasinRules, testErgRules, testRiddle, testWarRules, testGame, testWords, testGround, testStill, testCover, testSignals, testButtons, testCamps]
 TESTS.forEach(f => f())

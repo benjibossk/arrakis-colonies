@@ -26,7 +26,7 @@ const landsCovers = op => (LANDS_COVER[op.plan] || []).map(c => landsPoint(op, c
 const landsPosts = op => landsSpots('habbanya', op.site)
 const landsFlags = op => op.land == 'habbanya' ? landsPosts(op) : [{ x: op.site.x, z: op.site.z }]
 const landsOff = (en, at) => Math.hypot(en.x - at.x, en.z - at.z)
-const landsNear = (s, op) => op.site ? fieldNear(s, op.site, 90).filter(p => getFaction(p) == op.house) : []
+const landsNear = (s, op) => op.site ? fieldNear(s, op.site, landsReach(op)).filter(p => getFaction(p) == op.house) : []
 
 // Places where people live, or that are worth a visit: no war is brought there. The same reading as duneOriginClear (main.js),
 // with a list of our own; no chunk is loaded for it
@@ -174,14 +174,26 @@ function landsTable(s, p) {
 function landsPlans(s, p, op) {
   p.tell(TR('lnd.choose').color('gold'))
   LANDS_RULES[op.land].plans.forEach(plan => {
-    let price = LANDS_PRICE[plan]
     p.tell(TR('lnd.plan.' + plan).color(op.plan == plan ? 'green' : 'yellow'))
-    p.tell(TR('lnd.cost', Object.keys(price).length ? landsCost(price) : TR('lnd.cost.none')).color('gray'))
-    p.tell(TR('lnd.risk', TR('lnd.risk.' + plan)).color('gray'))
     p.tell(TR('lnd.gain', TR('lnd.gain.' + plan), LANDS_HELD[plan]).color('gray'))
-    if (op.plan != plan) dvTellraw(s, p, [dvButton('lnd.button.plan', 'green', '/dune_lands plan ' + plan, TO('lnd.plan.' + plan))])
   })
   landsFact(p, op)
+  // The talk screen puts every button under all the text: the card stays short, so that they are in view
+  dvTellraw(s, p, landsRow(LANDS_RULES[op.land].plans.map(plan => dvButton('lnd.button.look', 'green', '/dune_lands look ' + plan, TO('lnd.plan.' + plan)))))
+}
+const landsRow = buttons => { const row = []; buttons.forEach(b => { if (row.length) row.push(' '); row.push(b) }); return row }
+// One plan alone, with its price and its danger, and the button that takes it
+function landsLook(s, p, plan) {
+  const op = landsMine(s, p)
+  if (!op || op.state == 'fight' || op.phase || LANDS_RULES[op.land].plans.indexOf(plan) < 0) { landsCard(s, p); return }
+  const price = LANDS_PRICE[plan], row = []
+  p.tell(TR('lnd.plan.' + plan).color('gold'))
+  p.tell(TR('lnd.cost', Object.keys(price).length ? landsCost(price) : TR('lnd.cost.none')).color('gray'))
+  p.tell(TR('lnd.risk', TR('lnd.risk.' + plan)).color('gray'))
+  p.tell(TR('lnd.gain', TR('lnd.gain.' + plan), LANDS_HELD[plan]).color('gray'))
+  if (op.plan != plan) row.push(dvButton('lnd.button.plan', 'green', '/dune_lands plan ' + plan, TO('lnd.plan.' + plan)))
+  row.push(dvButton('lnd.button.plans', 'gray', '/dune_lands plans'))
+  dvTellraw(s, p, landsRow(row))
 }
 // "2 x orders of levy, 8 x gunpowder"
 const landsCost = price => {
@@ -196,6 +208,8 @@ function landsWhere(p, op) {
   if (String(p.level.dimension) != FRONT_DIM) { p.tell(TR('lnd.arrakis').color('yellow')); return }
   p.tell(TR('lnd.where', Math.round(frontFar(p, op.site.x, op.site.z)), direction(op.site.x - p.x, op.site.z - p.z), op.site.x, op.site.z).color('aqua'))
 }
+// The price of a captain is the hidden fact of one operation in three: a number only for who knows it
+const landsPurse = op => op.known ? TR('lnd.purse', op.paid.solari || 0, landsCoin(op)) : TR('lnd.purse.plain', op.paid.solari || 0)
 // The card of an operation: where, what is left to do, and the buttons of the moment
 function landsCard(s, p) {
   const op = landsMine(s, p)
@@ -207,16 +221,16 @@ function landsCard(s, p) {
   if (op.state == 'plan') landsPlans(s, p, op)
   else {
     p.tell(TR('lnd.now', TR('lnd.plan.' + op.plan)).color('green'))
-    p.tell(TR('lnd.todo.' + op.plan, LANDS_WIDE).color('gray'))
+    p.tell(op.phase ? landsGuide(op).color('gold') : TR('lnd.todo.' + op.plan, LANDS_WIDE).color('gray'))
     if (LANDS_COVER[op.plan]) p.tell(TR('lnd.blocks').color('gray')) // what sixBuilt sees
     landsFact(p, op)
     if (op.land == 'habbanya') op.posts.forEach((o, i) => p.tell(TR('lnd.state', landsPostName(i), TR('lnd.state.' + o.state)).color(o.state == 'held' ? 'gray' : 'green')))
     else p.tell(TR('lnd.ready', Math.round(landsReady(op) * 100), landsLeftMen(op), op.foes).color('gray'))
     if (landsFed(op)) p.tell(TR('lnd.force', op.men.length, op.reserve || 0, landsBrought(op), LANDS_ORDERS).color('aqua'))
-    if (op.plan == 'pay') p.tell(TR('lnd.purse', op.paid.solari || 0, landsCoin(op)).color('gray'))
+    if (op.plan == 'pay' && !op.phase) p.tell(landsPurse(op).color('gray'))
   }
   // what the captains said, side by side: the riddle is read here
-  if (op.land == 'habbanya' && op.plan != 'fight') op.posts.forEach((o, i) => {
+  if (op.land == 'habbanya' && op.plan != 'fight' && !op.phase) op.posts.forEach((o, i) => {
     if (!o.met) return
     let word = landsWord(op, i)
     p.tell(TR('lnd.heard', landsPostName(i), landsThing(word.self), landsPostName(landsNext(i)), landsThing(word.next)).color('white'))
@@ -226,11 +240,14 @@ function landsCard(s, p) {
       add('launch', 'gold', 'launch')
       if (!op.hired) add('hire', 'aqua', 'hire', LANDS_HIRE)
     }
-    if (op.plan == 'pay') add('stock', 'aqua', 'stock', LANDS_COIN)
+    if (op.plan == 'pay' && !op.phase) add('stock', 'aqua', 'stock', LANDS_COIN)
     if (landsFed(op) && landsBrought(op) < LANDS_ORDERS) add('reinforce', 'aqua', 'reinforce', LANDS_WORTH)
-    add('plans', 'gray', 'plans')
+    if (!op.phase) add('plans', 'gray', 'plans')
   }
-  if (!op.known && op.state != 'fight') add('scout', 'aqua', 'scout', LANDS_LOOK)
+  if (op.state == 'fight' && op.alone) add('retreat', 'gold', 'retreat')
+  if (op.land == 'habbanya' && !landsMute(op)) add('rally', 'gold', 'rally', LANDS_BRIBE)
+  if (op.state == 'work') landsDesert(p) // read before leaving: the plan is chosen, the road is next
+  if (!op.known && op.state != 'fight' && !op.phase) add('scout', 'aqua', 'scout', LANDS_LOOK)
   add('stop', 'red', 'stop')
   dvTellraw(s, p, row)
   landsTold(landsGet(s), op.house).forEach(a => landsAsk(s, p, a))
@@ -282,7 +299,7 @@ function landsRepay(s, op) {
 function landsPlan(s, p, plan) {
   const op = landsMine(s, p)
   if (!op) return landsNo(p, 'none')
-  if (op.state == 'fight') return landsNo(p, 'fight')
+  if (op.state == 'fight' || op.phase) return landsNo(p, 'fight')
   if (LANDS_RULES[op.land].plans.indexOf(plan) < 0 || op.plan == plan) { landsCard(s, p); return false }
   const orders = landsTakes(s, p, LANDS_PRICE[plan])
   if (!orders) return false
@@ -360,12 +377,12 @@ function landsScout(s, p) {
 }
 function landsFill(s, p) {
   const op = landsMine(s, p)
-  if (!op || op.plan != 'pay' || op.state != 'work') return landsNo(p, 'none')
+  if (!op || op.plan != 'pay' || op.state != 'work' || op.phase) return landsNo(p, 'none')
   if (op.payer != frontId(p)) return landsNo(p, 'payer') // one purse, one owner: it goes back to a single hand
   if (!landsTakes(s, p, { solari: LANDS_COIN })) return false
   op.paid.solari = (op.paid.solari || 0) + LANDS_COIN
   landsPut(s)
-  p.tell(TR('lnd.purse', op.paid.solari, landsCoin(op)).color('green'))
+  p.tell(landsPurse(op).color('green'))
   return true
 }
 // Asked twice within ten seconds
@@ -382,6 +399,9 @@ function landsStop(s, p) {
   return true
 }
 function landsDrop(s, op, key) {
+  if (op.phase == 3) { landsWon(s, op); return } // the land is won already: only the officer gets away
+  landsHush(op)
+  landsOwed(s, op)
   landsRepay(s, op)
   landsClear(s, op)
   delete landsGet(s).ops[op.house]
@@ -410,7 +430,7 @@ function landsTalk(s, p) {
   say('lnd.talk.wants', landsPostName(next), landsThing(word.next))
   if (landsMeet(op, i)) landsFact(p, op)
   landsPut(s)
-  if (op.plan == 'pay') row.push(dvButton('lnd.button.pay', 'gold', '/dune_lands pay', landsCoin(op)))
+  if (op.plan == 'pay') row.push(op.known ? dvButton('lnd.button.pay', 'gold', '/dune_lands pay', landsCoin(op)) : dvButton('lnd.button.pay.plain', 'gold', '/dune_lands pay'))
   if (op.plan == 'turn') row.push(dvButton('lnd.button.give', 'green', '/dune_lands give'))
   if (op.plan == 'fight') row.push(dvButton('lnd.button.attack', 'red', '/dune_lands attack'))
   if (!op.plan) row.push(dvButton('lnd.button.plans', 'yellow', '/dune_lands plans'))
@@ -429,14 +449,13 @@ function landsDeal(s, p, what) {
   op.day = warGet(s).day
   landsPut(s)
   if (got == 'short') {
-    if (what == 'pay') return landsNo(p, 'purse', landsCoin(op))
+    if (what == 'pay') return op.known ? landsNo(p, 'purse', landsCoin(op)) : landsNo(p, 'purse.plain')
     p.tell(TR('lnd.no.gift', need, landsThing(o.want)).color('red'))
     return false
   }
   p.tell(TR('lnd.deal.' + got, landsPostName(i)).color(got == 'cheated' || got == 'early' ? 'red' : 'green'))
   if (op.alarm == 1 && (got == 'cheated' || got == 'early')) p.tell(TR('lnd.alarm').color('yellow'))
-  if (!landsLeft(op)) landsWon(s, op)
-  return true
+  return true // the last captain won over: landsErg sees it within a second
 }
 function landsStorm(s, p) {
   const op = landsMine(s, p), i = landsHere(p, op)
@@ -453,6 +472,9 @@ function landsStorm(s, p) {
 function landsWon(s, op) {
   const d = landsGet(s), st = warGet(s), foes = warFoes(st, op.house), prize = landsPrize(st, op.house, op.land, foes)
   const busy = frontLive(st) && st.front.land == op.land
+  const more = op.phase == 3 ? LANDS_PURSE[op.run.caught ? 'caught' : 'away'] : 0 // the purse of the officer
+  landsHush(op)
+  landsOwed(s, op)
   landsSettle(d, st, op, true, prize, busy)
   leadNote(st, 'beaten', op.foe, op.house)
   landsRepay(s, op)
@@ -463,12 +485,14 @@ function landsWon(s, op) {
   landsTell(s, op.house, TR(busy ? 'lnd.end.busy' : 'lnd.end.' + prize, Math.round(st.men[op.land])).color('green'))
   Object.keys(op.hands).forEach(id => {
     let p = frontOnline(s, id)
-    fieldGive(s, id, 'dune:solari', LANDS_SHARE)
-    if (p) { p.tell(TR('front.paid', LANDS_SHARE).color('yellow')); addRep(p, 4, 'front', op.house) }
+    fieldGive(s, id, 'dune:solari', LANDS_SHARE + more)
+    if (p) { p.tell(TR('front.paid', LANDS_SHARE + more).color('yellow')); addRep(p, 4, 'front', op.house) }
   })
 }
 function landsLost(s, op) {
   const d = landsGet(s), st = warGet(s)
+  landsHush(op)
+  landsOwed(s, op)
   landsSettle(d, st, op, false, '', false)
   op.men = []
   op.reserve = 0
@@ -504,12 +528,12 @@ function landsDawn(s, st) {
   })
   if (events.length) warPut(s, st)
   landsOps(s).forEach(op => { if (landsNear(s, op).length) op.day = st.day })
-  landsIdle(d, st).forEach(op => landsDrop(s, op, 'lnd.idle'))
+  landsIdle(d, st).filter(op => op.phase != 3).forEach(op => landsDrop(s, op, 'lnd.idle'))
   landsPut(s)
 }
 
 // ---------- what stands in the world (dune_field.js asks every second) ----------
-const landsSeen = (s, op) => !!op.site && fieldNear(s, op.site, LANDS_FOUND).length > 0
+const landsSeen = (s, op) => !!op.site && fieldNear(s, op.site, landsView(op)).length > 0
 function landsShown(s) {
   landsMem.clock++
   return landsOps(s).some(op => op.state == 'fight' || landsSeen(s, op))
@@ -525,6 +549,7 @@ function landsMeasure(s, op) {
 }
 // Where the men stand: [place, order]
 function landsAnchor(op) {
+  if (op.phase) return landsFront(op)
   if (op.state == 'fight' && op.pit) return [op.pit, 'attack']
   if (op.state != 'fight' && op.camp && !op.fought) return [op.camp, 'hold'] // before the first fight they wait at the camp
   if (op.land == 'habbanya') return op.state != 'fight' ? [op.site, 'hold'] : (op.at < 0 || op.rushed) && op.hunt ? [op.hunt, 'attack'] : op.at >= 0 ? [landsPosts(op)[op.at], 'attack'] : [op.site, 'hold']
@@ -554,6 +579,7 @@ const landsToward = (a, b, far) => { const n = Math.max(1, landsOff(a, b)); retu
 function landsSource(s, op, at, from) {
   if (op.pit) return landsBeside(s, at, 10)
   if (op.land == 'imperial_basin') return landsPoint(op, -10, 0)
+  if (op.phase) return landsBehind(op)
   const posts = landsPosts(op)
   if (op.at < 0) return landsBeside(s, at, 24)
   if (op.rushed && op.hunt) return landsOff(at, posts[op.at]) > 30 ? landsToward(at, posts[op.at], 24) : posts[op.at]
@@ -588,8 +614,8 @@ function landsStand(s, ix, op) {
   const home = op.camp && !op.pit ? op.camp : from
   Object.keys(have).forEach(k => { for (let n = have[k]; n > 0; n--) landsSummon(s, ix, key, k, 'ours', home, at[0], at[1]) })
   if (!fight || (op.land == 'imperial_basin' && !op.assault)) return
-  const kinds = FRONT_FOES[op.foe], aim = op.land == 'imperial_basin' && !op.pit ? at[0] : from
-  const room = Math.min(3, op.foes - g.theirs.length, LANDS_ALIVE - g.theirs.length)
+  const kinds = FRONT_FOES[op.foe], aim = (op.land == 'imperial_basin' || op.phase) && !op.pit ? at[0] : from
+  const room = Math.min(3, op.foes - g.theirs.length, landsAlive(op) - g.theirs.length)
   const out = landsSource(s, op, at[0], from)
   for (let i = 0; i < room; i++) { let k = kinds[(op.foes + i) % kinds.length]; landsSummon(s, ix, key, k, 'theirs', out, aim, 'attack') }
 }
@@ -609,8 +635,9 @@ function landsCaptainsStand(s, ix, op) {
   landsPosts(op).forEach((at, i) => {
     let g = fieldGroup(ix, landsGroup(op, i)), o = op.posts[i], want = o.state == 'held' ? (op.state == 'fight' || men.some(m => landsOff(m, at) < 34) ? '' : 'theirs') : o.state == 'bought' || o.state == 'turned' ? 'ours' : ''
     let all = g.ours.concat(g.theirs), right = want ? g[want] : []
-    all.forEach(en => { if (right.indexOf(en) != 0) en.discard() })
-    if (!want || right.length || !fieldLoaded(s, at.x, at.z) || !fieldNear(s, at, LANDS_SHOWN).length) return
+    let n = want == 'ours' ? landsShowing(op, i) : 1
+    all.forEach(en => { let k = right.indexOf(en); if (k < 0 || k >= n) en.discard() })
+    if (!want || right.length >= n || !fieldLoaded(s, at.x, at.z) || !fieldNear(s, at, LANDS_SHOWN).length) return
     landsSummon(s, ix, landsGroup(op, i), 'smuggler_trooper', want, { x: at.x, z: at.z + 3 }, { x: at.x, z: at.z + 3 }, 'hold')
   })
 }
@@ -660,7 +687,8 @@ function landsBasin(s, op, near) {
     else if (ev.what == 'lost') landsLost(s, op)
     else {
       if (ev.what == 'stuck') landsPull(op, near)
-      near.forEach(p => p.tell(TR('lnd.fight.' + ev.what).color(ev.what == 'warn' ? 'red' : 'yellow')))
+      near.forEach(p => p.tell(TR('lnd.fight.' + ev.what).color(ev.what == 'warn' || ev.what == 'alone' ? 'red' : 'yellow')))
+      if (ev.what == 'alone') { landsWarnAlone(s, near); landsPut(s) }
     }
   })
   fieldBar(s, near, op.assault ? TJ('lnd.bar.assault', 'red', String(op.foes), String(landsLeftMen(op))) : TJ('lnd.bar.salvo', 'gold', String(op.salvo), String(landsLeftMen(op)), String(op.foes)))
@@ -670,17 +698,20 @@ function landsNews(op, ev) {
   if (ev.what == 'sign') return ev.posts.map(i => TR('lnd.fight.sign', landsPostName(i), op.signs[i].due - op.t).color('red'))
   if (ev.what == 'cut') return [TR('lnd.fight.cut', landsPostName(ev.post)).color('green')]
   if (ev.what == 'help') return [TR('lnd.fight.help', landsPostName(ev.post), ev.n).color('red')]
+  if (ev.what == 'offer') return [TR('lnd.fight.offer', landsPostName(ev.post), LANDS_BRIBE).color('gold')]
+  if (ev.what == 'proud' || ev.what == 'rallied') return [TR('lnd.fight.' + ev.what, landsPostName(ev.post)).color(ev.what == 'proud' ? 'yellow' : 'green')]
   return [TR('lnd.fight.' + ev.what).color(ev.what == 'taken' || ev.what == 'clear' ? 'green' : 'yellow')]
 }
 function landsErg(s, op, near) {
+  if (op.phase) { landsAfter(s, op, near); return }
   const posts = landsPosts(op)
   if (op.state == 'fight') {
-    landsBrawl(op, { near: near.length, at: [0, 1, 2].filter(i => near.some(p => landsOff(p, posts[i]) <= 6)) }).forEach(ev => {
-      if (ev.what == 'won') landsWon(s, op)
-      else if (ev.what == 'lost') landsLost(s, op)
+    landsBrawl(op, { near: near.length, hear: landsHearers(op, near), at: [0, 1, 2].filter(i => near.some(p => landsOff(p, posts[i]) <= 6)) }).forEach(ev => {
+      if (ev.what == 'lost') landsLost(s, op)
       else {
         if (ev.what == 'stuck') landsPull(op, near)
         landsNews(op, ev).forEach(text => near.forEach(p => p.tell(text)))
+        if (ev.what == 'offer') landsOffer(s, near)
       }
     })
     if (op.state != 'fight' || landsGet(s).ops[op.house] !== op) return
@@ -692,10 +723,10 @@ function landsErg(s, op, near) {
       if (op.t % 2 == 0) frontRun(s, `particle minecraft:campfire_signal_smoke ${x + 0.5} ${frontHigh(level, x, z) + 2} ${z + 0.5} 0.2 0.5 0.2 0.02 4 force`)
       near.forEach(p => landsMark(s, p, at))
     })
-    fieldBar(s, near, lit.length ? TJ('lnd.bar.signal', 'red', TO('lnd.post.' + lit[0]), String(op.signs[lit[0]].due - op.t), String(op.foes), String(landsLeftMen(op))) : TJ('lnd.bar.assault', 'red', String(op.foes), String(landsLeftMen(op))))
+    fieldBar(s, near, op.talk ? TJ('lnd.bar.parley', 'gold', String(op.talk.s), String(LANDS_HEAR)) : lit.length ? TJ('lnd.bar.signal', 'red', TO('lnd.post.' + lit[0]), String(op.signs[lit[0]].due - op.t), String(op.foes), String(landsLeftMen(op))) : TJ('lnd.bar.assault', 'red', String(op.foes), String(landsLeftMen(op))))
     return
   }
-  if (!landsLeft(op) && op.state == 'work') { landsWon(s, op); return }
+  if (!landsLeft(op) && op.state == 'work') { landsComeBack(s, op); return }
   if (near.length && op.alarm >= 2 && !landsHeld(s, op) && landsHunt(op, 'smuggler_trooper')) {
     op.hunt = { x: Math.floor(near[0].x), z: Math.floor(near[0].z) }
     landsBegun(s, op, 'lnd.go.hunt')
@@ -723,13 +754,15 @@ function landsSecond(s, ix) {
     let near = landsNear(s, op)
     if (!op.site.firm) { if (near.length) landsFirm(s, op, near); return }
     if (near.length) { landsRaise(s, op); landsCampRaise(s, op) }
-    let was = op.state
+    let was = op.state, phase = op.phase
     if (op.land == 'habbanya') landsErg(s, op, near)
     else landsBasin(s, op, near)
     if (d.ops[op.house] !== op) return
     landsUpkeep(s, op, near)
+    landsOwed(s, op)
+    landsWarnEmpty(op, near)
     if (was != op.state || (op.state == 'fight' && op.t % 5 == 0)) landsPut(s)
-    if (was == 'fight' && op.state != 'fight') { let g = fieldGroup(ix, landsGroup(op, 'm')); g.theirs.forEach(en => en.discard()); g.theirs = [] }
+    if (was == 'fight' && (op.state != 'fight' || op.phase != phase)) { let g = fieldGroup(ix, landsGroup(op, 'm')); g.theirs.forEach(en => en.discard()); g.theirs = [] }
     if (op.regroup) {
       let m = fieldGroup(ix, landsGroup(op, 'm'))
       m.ours.concat(m.theirs).forEach(en => en.discard())
@@ -741,7 +774,7 @@ function landsSecond(s, ix) {
     }
     if (!landsSeen(s, op)) return
     if (op.state == 'fight') near.forEach(p => { if (!landsIsDown(op, p)) fieldFighters(p) })
-    if (op.land == 'habbanya') landsCaptainsStand(s, ix, op)
+    if (op.land == 'habbanya') { landsCaptainsStand(s, ix, op); landsOfficer(s, ix, op) }
     landsStand(s, ix, op)
   })
   // soldiers of an operation that is over, or whose ground nobody sees any more
@@ -760,7 +793,7 @@ EntityEvents.death(e => {
   tags.forEach(t => { if (String(t).indexOf('dfg_land-') == 0) key = String(t).substring(4) })
   const part = key.split('-'), op = key ? landsGet(s).ops[part[1]] : null
   if (!op) return
-  if (part[2] != 'm') { if (tags.contains('dune_field_theirs')) landsMurder(op, Number(part[2])) }
+  if (part[2] != 'm') landsFellAt(op, part[2], tags.contains('dune_field_theirs'))
   else if (tags.contains('dune_field_theirs')) op.foes = Math.max(0, op.foes - 1)
   else {
     let i = op.men.indexOf(String(e.entity.type).replace('dune_creatures:', ''))
@@ -770,7 +803,6 @@ EntityEvents.death(e => {
     }
   }
   landsPut(s)
-  if (op.posts && op.state == 'work' && !landsLeft(op)) s.scheduleInTicks(1, () => { if (landsGet(s).ops[op.house] === op) landsWon(s, op) })
 })
 // The captains speak, and the barrel under the flag shows the card
 const landsLater = (e, fn) => {
@@ -785,7 +817,10 @@ ItemEvents.entityInteracted(e => {
   if (mine) landsLater(e, landsTalk)
 })
 BlockEvents.rightClicked('minecraft:barrel', e => {
-  if (e.server && e.player && landsBlock(e.server, e.block)) landsLater(e, landsCard)
+  if (!e.server || !e.player || !landsBlock(e.server, e.block)) return
+  // while a captain is ready to talk, his barrel is the way to answer without opening the chat
+  const op = landsMine(e.server, e.player)
+  landsLater(e, op && op.land == 'habbanya' && !landsMute(op) ? landsRally : landsCard)
 })
 BlockEvents.broken(e => { if (e.server && landsBlock(e.server, e.block)) e.cancel() })
 PlayerEvents.loggedIn(e => {
@@ -834,14 +869,14 @@ ServerEvents.commandRegistry(e => {
     p.server.scheduleInTicks(1, () => landsGate(p.server, p, fn))
     return 1
   }
-  let root = C.literal('dune_lands').executes(later(landsCard)), open = C.literal('open'), plan = C.literal('plan'), answer = C.literal('answer')
+  let root = C.literal('dune_lands').executes(later(landsCard)), open = C.literal('open'), plan = C.literal('plan'), look = C.literal('look'), answer = C.literal('answer')
   Array.from(['imperial_basin', 'habbanya']).forEach(land => {
     open = open.then(C.literal(land).executes(later((s, p) => landsStart(s, p, land))))
     answer = answer.then(C.literal(land).executes(later((s, p) => landsAnswer(s, p, land))))
   })
-  Array.from(['wall', 'guns', 'feint', 'pay', 'turn', 'fight']).forEach(k => { plan = plan.then(C.literal(k).executes(later((s, p) => landsPlan(s, p, k)))) })
-  root = root.then(open).then(plan).then(answer)
-  Array.from([['table', landsTable], ['launch', landsGo], ['reinforce', landsReinforce], ['hire', landsDig], ['scout', landsScout], ['stock', landsFill], ['stop', landsStop], ['talk', landsTalk],
+  Array.from(['wall', 'guns', 'feint', 'pay', 'turn', 'fight']).forEach(k => { plan = plan.then(C.literal(k).executes(later((s, p) => landsPlan(s, p, k)))); look = look.then(C.literal(k).executes(later((s, p) => landsLook(s, p, k)))) })
+  root = root.then(open).then(plan).then(look).then(answer)
+  Array.from([['table', landsTable], ['launch', landsGo], ['reinforce', landsReinforce], ['hire', landsDig], ['scout', landsScout], ['stock', landsFill], ['stop', landsStop], ['talk', landsTalk], ['rally', landsRally], ['retreat', landsFallBack],
     ['pay', (s, p) => landsDeal(s, p, 'pay')], ['give', (s, p) => landsDeal(s, p, 'give')], ['attack', landsStorm],
     ['plans', (s, p) => { let op = landsMine(s, p); if (op && op.state != 'fight') landsPlans(s, p, op); else landsCard(s, p) }]]).forEach(q => {
     root = root.then(C.literal(q[0]).executes(later(q[1])))

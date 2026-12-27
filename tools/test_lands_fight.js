@@ -5,7 +5,7 @@ const assert = require('assert'), fs = require('fs'), path = require('path')
 const { makeWorld, boot, player, seconds, kill, tagged, restart, read } = require('./fake_game.js')
 
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js',
-  'dune_lands.js', 'dune_lands_engine.js', 'dune_lands_fight.js', 'dune_outpost.js']
+  'dune_lands.js', 'dune_lands_engine.js', 'dune_lands_fight.js', 'dune_lands_habbanya.js', 'dune_lands_retake.js', 'dune_outpost.js']
 const NAMES = ['landsGet', 'landsStart', 'landsPlan', 'landsGo', 'landsStorm', 'landsStop', 'landsReinforce', 'landsPosts', 'landsPoint', 'fieldSummon', 'fieldScan']
 const NATURAL = id => id == 'minecraft:sand' || id == 'minecraft:air' || id == 'minecraft:sandstone'
 const EXTRA = {
@@ -55,6 +55,7 @@ const enemy = t => ({ isPlayer: () => false, getTags: () => ['dfg_land-atreides-
 const hurt = (t, victim, by, type) => {
   const e = { entity: victim, source: { actual: by, getType: () => type || 'mob' }, damage: 10, cancelled: false, cancel() { this.cancelled = true } }
   victim.server = t.api.s
+  t.w.tick += 40 // two seconds after the last blow
   if (by) by.server = t.api.s
   t.api.fire('EntityEvents.beforeHurt', e)
   return e
@@ -77,9 +78,13 @@ function testVigour() {
   assert(t.cmds.filter(c => c.indexOf('summon') >= 0 && c.indexOf('dfg_land-') >= 0).every(c => c.indexOf('generic.max_health') >= 0), 'the health has no maximum to fill')
   const a = ours(t.w)[0], b = theirs(t.w)[0]
   assert.strictEqual(hurt(t, a, b).damage, 6, 'between soldiers')
-  assert.strictEqual(hurt(t, t.p, b).damage, 3.5, 'on a player')
+  assert.strictEqual(hurt(t, t.p, b).damage, 2.5, 'on a player')
   assert.strictEqual(hurt(t, a, t.p).damage, 10, 'the blows of a player are their own')
   assert.strictEqual(hurt(t, t.p, null, 'fall').damage, 10)
+  // three around him: one blow of the three in each second
+  const three = [b, b, b].map(en => { const e = hurt(t, t.p, en); t.w.tick -= 40; return e })
+  assert.deepStrictEqual(three.map(e => e.cancelled), [false, true, true], 'struck by all at once')
+  t.w.tick += 40
   // the soldiers of the other systems: as before
   const other = tag => ({ isPlayer: () => false, getTags: () => ['dune_field', tag] })
   ;['dfg_front-3', 'dfg_ops-1', 'dune_fort', 'dune_raid'].forEach(tag => {
@@ -115,8 +120,9 @@ function testCamp() {
 // ---------- the reserve ----------
 function testReserve() {
   const t = storm(1, 20), op = t.op()
-  assert.strictEqual(left(op), 22, '16 of the House and 3 for each of 2 orders')
+  assert.strictEqual(left(op), 18, '12 of the House and 3 for each of 2 orders')
   assert.strictEqual(op.men.length, 16)
+  op.reserve = 6
   assert(t.w.bars.some(b => /lnd\.bar\.(assault|signal)/.test(b)), 'no figures on the screen')
   // five fall: one comes back every 3 s, from the camp
   ours(t.w).slice(0, 5).forEach(en => kill(t.w, t.api, en))
@@ -135,7 +141,7 @@ function testReserve() {
   for (let i = 0; i < 9; i++) u.api.g.landsReinforce(u.api.s, u.p)
   assert.strictEqual(u.op().paid.order + u.op().extra, 6)
   assert.strictEqual(u.p.items[ORDER], 6)
-  assert.strictEqual(left(u.op()), Math.round((16 + 18) * 1.03))
+  assert.strictEqual(left(u.op()), Math.round((12 + 18) * 1.08))
   u.api.g.landsStop(u.api.s, u.p); u.api.g.landsStop(u.api.s, u.p)
   assert.strictEqual(u.p.items[ORDER] + (u.p.items['dune:muster_mercenary'] || 0), 12, 'the orders come back whole')
   // the Basin keeps its own six
@@ -145,6 +151,7 @@ function testReserve() {
 // ---------- the player brought down ----------
 function testDown() {
   const t = storm(2, 30)
+  t.op().reserve = 6
   const items = JSON.stringify(t.p.items), reserve = t.op().reserve
   t.cmds.length = 0
   const e = die(t, t.p, enemy(t))
@@ -171,6 +178,14 @@ function testDown() {
   hurt(t, t.p, theirs(t.w)[0])
   t.run(2)
   assert(die(t, t.p, null, 'fall').cancelled, 'the fall after a blow')
+  // with no reserve left, two of those who stand; and never more than there are
+  t.run(20)
+  t.op().reserve = 0
+  const stand = t.op().men.length
+  assert(die(t, t.p, enemy(t)).cancelled)
+  assert.strictEqual(stand - t.op().men.length, 2, 'a fall without a reserve is free')
+  t.run(21)
+  assert(die(t, t.p, enemy(t)).cancelled && t.op().down['id-p0'] == 20)
   // leaving the server saves the wait
   t.run(3)
   const wait = t.op().down['id-p0'], who = t.w.players.splice(0, 1)
@@ -199,17 +214,7 @@ function testEnd() {
   u.op().t = 1497
   u.run(6)
   assert(u.w.said.indexOf('lnd.lost') >= 0, 'no end after 25 minutes')
-  // a lone player can win
-  const v = storm(1, 42)
-  ;[0, 1, 2].forEach(i => {
-    if (!v.op()) return
-    const at = v.api.g.landsPosts(v.op())[i]
-    v.to({ x: at.x + 1, z: at.z + 1 }); v.run(2)
-    if (v.op().state != 'fight') v.api.g.landsStorm(v.api.s, v.p)
-    let k = 0
-    v.run(400, () => { if (++k > 10) theirs(v.w).filter(en => en.tags.contains('dfg_land-atreides-m')).slice(0, 1).forEach(en => kill(v.w, v.api, en)); return !!v.op() && v.op().state == 'fight' })
-  })
-  assert(v.w.said.indexOf('lnd.won') >= 0, 'a lone player cannot win')
+  // a lone player who wins: tools/test_lands_habbanya.js
 }
 // ---------- a restart in the middle of the battle ----------
 function testRestart() {
@@ -218,7 +223,7 @@ function testRestart() {
   t.run(2)
   die(t, t.p, enemy(t)); t.run(3)
   const before = JSON.parse(JSON.stringify(t.op())), blocks = Object.keys(t.w.blocks).filter(q => t.w.blocks[q]).length
-  assert.strictEqual(left(before), 17, 'the dead are still counted')
+  assert.strictEqual(left(before), 13, 'the dead are still counted')
   t.again()
   const saved = t.op()
   const figures = o => JSON.stringify([o.state, o.reserve, o.men.length, o.lost, o.camp, o.down])
@@ -258,7 +263,7 @@ const DEFECTS = [
   ['left in the cave', testBuried, 'dune_lands.js', 'if (y - en.y >= LANDS_BURIED)', 'if (false)'],
   ['born beside the player', testReserve, GAME, 'op.camp && !op.pit ? op.camp : from', 'from'],
   ['orders without a limit', testReserve, FIGHT, 'if (landsBrought(op) >= LANDS_ORDERS)', 'if (false)'],
-  ['a fall costs nothing', testDown, ENGINE, 'const n = Math.min(LANDS_FALL, op.reserve || 0)', 'const n = 0'],
+  ['a fall costs nothing', testDown, ENGINE, 'const n = Math.min(LANDS_FALL, landsLeftMen(op)), kept', 'const n = 0, kept'],
   ['counted again while down', testDown, FIGHT, 'if (landsIsDown(op, p)) {', 'if (false) {'],
   ['any death is the battle', testDown, FIGHT, 'if (!landsDownable(s, op, p, e.source)) return', ''],
   ['/kill is stopped', testDown, FIGHT, "t == 'genericKill' || t == 'outOfWorld'", 'false'],
@@ -266,6 +271,8 @@ const DEFECTS = [
   ['the death is not stopped', testDown, FIGHT, '  landsDown(s, op, p, at)\n  e.cancel()', '  landsDown(s, op, p, at)'],
   ['never lost with nobody', testEnd, ENGINE, '(op.empty || 0) >= LANDS_EMPTY', 'false'],
   ['no limit of time', testEnd, ENGINE, 'op.t >= LANDS_LIMIT || ', ''],
+  ['a fall without a reserve is free', testDown, ENGINE, 'const n = Math.min(LANDS_FALL, landsLeftMen(op))', 'const n = Math.min(LANDS_FALL, op.reserve || 0)'],
+  ['all strike at once', testVigour, 'dune_lands_retake.js', 'now - was < LANDS_TEMPO', 'false'],
   ['the reserve is forgotten by a restart', testRestart, FIGHT, 'if (op.plan && op.reserve === undefined)', 'if (op.plan)'],
   ['no cap', testCap, FIGHT, 'landsRoom(ix) > 0 && ', ''],
   ['those born this second are not counted', testCap, FIGHT, '- (ix.born || 0) ', '']

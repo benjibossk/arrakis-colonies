@@ -2,7 +2,8 @@
 // hit less hard, the camp they come from, players who are brought down instead of dying. docs/LIVING_STORY.md, 5.8.
 // Only the soldiers of the lands are touched (tag dfg_land-): fronts, missions, forts and raids keep their own figures.
 // This file is read before the engine is used: no rule may be used outside a function.
-const LANDS_TOUGH = 2.5, LANDS_BLOW = 0.6, LANDS_ON_PLAYER = 0.35
+const LANDS_TOUGH = 2.5, LANDS_BLOW = 0.6, LANDS_ON_PLAYER = 0.25
+const LANDS_TEMPO = 20                          // ticks between two blows of soldiers that count on one player, however many surround him
 // The health of each troop as the mod gives it (Troop.java, dune_creatures)
 const LANDS_HEALTH = { atreides_trooper: 24, harkonnen_trooper: 24, harkonnen_rifleman: 20, harkonnen_overseer: 44, sardaukar: 50,
   corrino_trooper: 26, fremen_warrior: 28, fremen_rifleman: 24, smuggler_trooper: 22, brigand: 20, brigand_rifleman: 18 }
@@ -44,14 +45,15 @@ EntityEvents.beforeHurt(e => {
   const house = by ? landsSoldier(by) : ''
   if (!house) return
   if (v.isPlayer()) {
-    e.damage = e.damage * LANDS_ON_PLAYER
     if (getFaction(v) == house) landsWounded(v)
+    if (landsParried(s, v)) return e.cancel()
+    e.damage = e.damage * LANDS_ON_PLAYER
   } else if (landsSoldier(v)) e.damage = e.damage * LANDS_BLOW
 })
 
 // ---------- the player brought down ----------
 function landsDownable(s, op, p, source) {
-  if (!op || op.state != 'fight' || !op.site || p.isCreative() || p.isSpectator() || frontFar(p, op.site.x, op.site.z) > 90) return false
+  if (!op || op.state != 'fight' || !op.site || p.isCreative() || p.isSpectator() || frontFar(p, op.site.x, op.site.z) > landsReach(op)) return false
   if (landsForced(source)) return false
   const by = source && source.actual, hit = landsHurtAt[frontId(p)]
   return (!!by && landsSoldier(by) == op.house) || (hit !== undefined && landsMem.clock - hit <= LANDS_HURT)
@@ -148,6 +150,7 @@ function landsCampRaise(s, op) {
   outpostBuild(s, { x: at.x, z: at.z, house: op.house, blocks: op.blocks })
   landsPut(s)
   landsNear(s, op).forEach(p => p.tell(TR('lnd.camp', Math.floor(at.x), Math.floor(at.z)).color('gold')))
+  landsNear(s, op).forEach(landsDesert)
 }
 
 // ---------- each second ----------
