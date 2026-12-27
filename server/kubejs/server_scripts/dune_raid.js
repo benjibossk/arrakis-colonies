@@ -329,7 +329,7 @@ function drdEnd(s, data) {
   const past = drdHistory(s), won = run.state == 'won', tag = drdTag(data), before = data.com, site = data.site
   past.unshift({ id: run.id, n: run.n, won: won, log: run.log })
   if (won) {
-    const pay = drdPay(run, before.won == 0)
+    let pay = drdPay(run, before.won == 0)
     names.forEach(name => { data.owed[name] = (data.owed[name] || 0) + pay })
     data.com = drdLearn(before, run, Math.floor(Math.random() * 1e6))
     if (data.com.won == 0) {
