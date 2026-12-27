@@ -137,7 +137,7 @@ function landsCampSite(s, op) {
 function landsCampRaise(s, op) {
   if (!op.plan || !op.site.firm) return
   if (!op.camp) {
-    const at = landsCampSite(s, op)
+    let at = landsCampSite(s, op)
     if (!at) return
     op.camp = at
     landsPut(s)

@@ -17410,7 +17410,7 @@ hash = "610b70bf3bfdaa72e94af6d45ae53c6b063cad44666fbb8133765cab9ae478af"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_fight.js"
-hash = "e765f568b0b8c0d67ea60cc562af928352d652531ec20eb07ddde64a6f3db4b9"
+hash = "ff0f4d5b23fbaf27c15812e15a4a18664c3d136e903979c4c25a2433a8edeb41"
 
 [[files]]
 file = "kubejs/server_scripts/dune_late_faces.js"
