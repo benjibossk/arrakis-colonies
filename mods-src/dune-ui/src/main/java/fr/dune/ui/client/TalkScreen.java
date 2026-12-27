@@ -25,6 +25,8 @@ final class TalkScreen extends Screen {
     private int top;
     private int content;
     private int scroll;
+    private int split; // the text scrolls above this line; the answers below it are always whole and in view
+    private boolean pinned; // false: too many answers for that, only "Close" stays below and the others follow the text
 
     TalkScreen(Entry entry) {
         super(entry.heading());
@@ -49,17 +51,20 @@ final class TalkScreen extends Screen {
         for (Component line : entry.lines()) {
             text.addAll(font.split(line, x1 - left - 16));
         }
-        int rows = Mth.positiveCeilDiv(entry.answers().size() + 1, columns());
-        content = text.size() * LINE + 6 + rows * ROW;
-        int h = Mth.clamp(content + 40, entry.house() != null ? 118 : 60, height - 40);
+        int rows = Mth.positiveCeilDiv(entry.answers().size() + 1, columns()), room = height - 40 - 40;
+        pinned = rows * ROW <= Math.max(ROW, room / 2);
+        int below = (pinned ? rows : 1) * ROW;
+        content = text.size() * LINE + (pinned ? 0 : 6 + Mth.positiveCeilDiv(entry.answers().size(), columns()) * ROW);
+        int h = Mth.clamp(content + 6 + below + 44, entry.house() != null ? 118 : 60, height - 40);
         y1 = height - (height < 300 ? 6 : 30);
         y0 = Math.max(6, y1 - h);
         top = y0 + 28;
+        split = Math.min(top + content + 6, y1 - 10 - below);
         scroll = Mth.clamp(scroll, 0, limit());
     }
 
     private int limit() {
-        return Math.max(0, content - (y1 - 10 - top));
+        return Math.max(0, content - (split - 4 - top));
     }
 
     @Override
@@ -78,16 +83,20 @@ final class TalkScreen extends Screen {
         }
         Component name = Theme.title(entry.heading());
         Theme.text(g, name, left, y0 + 13, Theme.fit(name, 1, x1 - left - 14), entry.color(), false);
-        g.enableScissor(x0, top - 2, x1, y1 - 8);
+        g.enableScissor(x0, top - 2, x1, split - 3);
         int y = top - scroll;
         for (FormattedCharSequence line : text) {
             g.drawString(font, line, left, y, Theme.BONE);
             y += LINE;
         }
+        g.disableScissor();
         int hovered = answerAt(mouseX, mouseY);
         for (int i = 0; i <= entry.answers().size(); i++) {
             int[] box = box(i);
-            boolean hot = i == hovered, close = i == entry.answers().size();
+            boolean hot = i == hovered, close = i == entry.answers().size(), moves = !pinned && !close;
+            if (moves) {
+                g.enableScissor(x0, top - 2, x1, split - 3);
+            }
             Theme.panel(g, box[0], box[1], box[2], box[3], hot ? entry.color() : Theme.BRONZE,
                     hot ? Theme.mix(0x181414, entry.color(), 0.4F) : Theme.SLAB, 1, 2);
             Component label = close ? Component.translatable("dune.ui.close") : entry.answers().get(i).label();
@@ -96,10 +105,12 @@ final class TalkScreen extends Screen {
                 g.drawString(font, String.valueOf((i + 1) % 10), box[0] + 6, box[1] + 4, Theme.DIM);
             }
             Theme.text(g, label, box[0] + 18, box[1] + 4, 1, color, false, room);
+            if (moves) {
+                g.disableScissor();
+            }
         }
-        g.disableScissor();
         if (limit() > 0) {
-            int track = y1 - 12 - top, size = Math.max(10, track * track / content);
+            int track = split - 6 - top, size = Math.max(10, track * track / content);
             int at = top + (track - size) * scroll / limit();
             g.fill(x1 - 9, at, x1 - 7, at + size, Theme.BRONZE);
         }
@@ -110,7 +121,11 @@ final class TalkScreen extends Screen {
 
     private int[] box(int i) {
         int columns = columns(), w = (x1 - left - 14 - (columns - 1) * 4) / columns;
-        int x = left + i % columns * (w + 4), y = top - scroll + text.size() * LINE + 6 + i / columns * ROW;
+        if (!pinned && i == entry.answers().size()) {
+            return new int[] {left, split, x1 - 14, split + ROW - 2};
+        }
+        int x = left + i % columns * (w + 4);
+        int y = (pinned ? split : top - scroll + text.size() * LINE + 6) + i / columns * ROW;
         return new int[] {x, y, x + w, y + ROW - 2};
     }
 
@@ -120,7 +135,8 @@ final class TalkScreen extends Screen {
         }
         for (int i = 0; i <= entry.answers().size(); i++) {
             int[] box = box(i);
-            if (Theme.inside(x, y, box[0], box[1], box[2], box[3])) {
+            boolean moves = !pinned && i < entry.answers().size();
+            if ((!moves || y < split - 3) && Theme.inside(x, y, box[0], box[1], box[2], box[3])) {
                 return i;
             }
         }
