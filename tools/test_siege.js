@@ -565,13 +565,19 @@ const CASES = {
     const hull = rent(w => { w.soil = () => 'minecraft:smooth_quartz'; w.blocks[[X, GROUND - 3, Z].join(',')] = { id: 'minecraft:air', box: null } })
     assert(!hull.g.sgeMem.st && told(hull.p, 'sge.no.built'), 'a hull accepted')
     // the ridges of dried salt: a slab on calcite is ground, on anything else it is a floor somebody laid
-    const crust = below => rent(w => {
+    const crust = (...below) => rent(w => {
       w.soil = () => 'minecraft:calcite'
-      w.blocks[[X, GROUND - 1, Z].join(',')] = { id: 'minecraft:smooth_quartz_slab', box: null }
-      w.blocks[[X, GROUND - 2, Z].join(',')] = { id: below, box: null }
+      const column = ['minecraft:smooth_quartz_slab'].concat(below)
+      column.forEach((id, i) => { w.blocks[[X, GROUND - 1 - i, Z].join(',')] = { id: id, box: null } })
     })
     const ridge = crust('minecraft:calcite')
     assert(ridge.g.sgeMem.st, 'a ridge of salt refused')
+    // one ridge over another, as the world really makes them
+    const slab = 'minecraft:smooth_quartz_slab'
+    assert(crust(slab, 'minecraft:calcite').g.sgeMem.st, 'two ridges of salt refused')
+    assert(crust(slab, 'minecraft:smooth_quartz', slab, 'minecraft:calcite').g.sgeMem.st, 'a pile of salt refused')
+    assert(!crust(slab, 'minecraft:sandstone').g.sgeMem.st, 'two slabs on a laid floor accepted')
+    assert(!crust(slab, 'minecraft:air').g.sgeMem.st, 'slabs over a hollow accepted')
     const paved = crust('minecraft:sandstone')
     assert(!paved.g.sgeMem.st && told(paved.p, 'sge.no.built'), 'a laid floor accepted')
     // a guard is posted by a player who stands on such a slab, his feet half a block lower
@@ -688,8 +694,9 @@ if (!only) {
     ['turned aside by a guard behind a wall', R, "'push' : 'march'", "'push' : 'hold'", 'marching'],
     ['a rifleman stands and shoots for ever', R, "a.short && a.gun ? 'push' : 'march'", "'march'", 'bounds'],
     ['the whole road in one tick', G, '() => Date.now() - from < SGE_THINK', 'null', 'slices'],
-    ['ridges of salt taken for a building', G, 'if (under == SGE_CRUST) under', 'if (false) under', 'pans'],
-    ['any slab taken for salt', G, "== 'minecraft:calcite' ? 'minecraft:calcite' : under", "!= '' ? 'minecraft:calcite' : under", 'pans'],
+    ['ridges of salt taken for a building', G, 'if (under == SGE_CRUST) {', 'if (false) {', 'pans'],
+    ['a ridge over another taken for a building', G, 'while (down < SGE_CRUSTS && ', 'while (false && ', 'pans'],
+    ['any slab taken for salt', G, "if (bed == 'minecraft:calcite') under = bed", "if (bed != '') under = 'minecraft:calcite'", 'pans'],
     ['no guard on a slab', G, 'Math.floor(p.y + 0.51)', 'Math.floor(p.y + 0.01)', 'pans'],
     ['salt pans taken for a building', G, "under == FRT_PANS ? !frtPanned(s, FRONT_DIM, x + dx, y, z + dz) : ", '', 'pans'],
     ['a charge too few for three blocks', R, 'SGE_CHARGES = 3', 'SGE_CHARGES = 2', 'thickness'],

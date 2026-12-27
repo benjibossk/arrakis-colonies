@@ -103,7 +103,7 @@ function sgeKeepOff(s, x, z) {
   if (landsHomes(level)({ x: x + SGE_HEART, z: z + SGE_HEART })) return 'place'
   return ''
 }
-const SGE_CRUST = 'minecraft:smooth_quartz_slab'
+const SGE_CRUST = 'minecraft:smooth_quartz_slab', SGE_CRUSTS = 6 // blocks looked through, down to the calcite
 // The bare ground as it is, column by column. { no } when it does not suit
 function sgeSurvey(s, x, z) {
   let low = [], plants = {}, base = 1e9, top = -1e9
@@ -115,8 +115,13 @@ function sgeSurvey(s, x, z) {
     if (top - base > SGE_SLOPE) return { no: 'steep' }
     let under = opsBlockId(s, FRONT_DIM, x + dx, y - 1, z + dz)
     // the salt pans are smooth and natural all the same, by the rule of the forts (dune_fort.js)
-    // so are the ridges of dried salt that cover them: a slab lying on calcite (salt_crust, tools/gen_scenery.py)
-    if (under == SGE_CRUST) under = opsBlockId(s, FRONT_DIM, x + dx, y - 2, z + dz) == 'minecraft:calcite' ? 'minecraft:calcite' : under
+    // so are the ridges of dried salt that cover them: slabs lying on calcite, sometimes one ridge over another
+    // (salt_crust, tools/gen_scenery.py)
+    if (under == SGE_CRUST) {
+      let down = 2, bed = opsBlockId(s, FRONT_DIM, x + dx, y - 2, z + dz)
+      while (down < SGE_CRUSTS && (bed == SGE_CRUST || bed == FRT_PANS)) bed = opsBlockId(s, FRONT_DIM, x + dx, y - ++down, z + dz)
+      if (bed == 'minecraft:calcite') under = bed
+    }
     if (under == FRT_PANS ? !frtPanned(s, FRONT_DIM, x + dx, y, z + dz) : !FRT_NATURAL.test(under) || FRT_BUILT.test(under)) return { no: 'built' }
     for (let up = 0; up < 2; up++) {
       let id = opsBlockId(s, FRONT_DIM, x + dx, y + up, z + dz)
