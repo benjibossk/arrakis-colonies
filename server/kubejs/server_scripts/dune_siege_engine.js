@@ -26,6 +26,8 @@ const SGE_DIG = 1                    // what a cell to open is worth in steps: l
 const SGE_LEAD = 22, SGE_RENEW = 9, SGE_STUCK = 5
 // A man who gains less than 2 steps of his road in SGE_STALL seconds is sent to a place SGE_WAYPOINT steps ahead
 const SGE_STALL = 8, SGE_WAYPOINT = 6
+// A rifleman who marches stops as long as he sees a guard: after SGE_STALL seconds he runs SGE_BOUND steps without shooting
+const SGE_BOUND = 12
 const SGE_THINK = 20                 // milliseconds of one tick spent on a road looked for again
 const SGE_DOCTRINES = ['mass', 'sappers']
 const SGE_SIDES = [[0, -1], [1, 0], [0, 1], [-1, 0]] // north, east, south, west: where the army comes from
@@ -296,8 +298,10 @@ function sgeOrders(run, plan, men) {
     let stalled = !!a.to && left > 3 && run.t - a.gained >= SGE_STALL
     if (!a.to || a.waits) rank = 4
     else if (a.gen != run.gen) rank = 3
+    // before the next: his place may be close by, behind a wall, and he would be sent there every second
+    else if (stalled) rank = 2.5
     else if (!a.end && left < (a.short ? 2.5 : SGE_RENEW)) rank = 2
-    else if (stalled || (a.still >= SGE_STUCK && left > 3)) rank = 1
+    else if (a.still >= SGE_STUCK && left > 3) rank = 1
     if (!rank) return
     let best = squads[a.squad], since = run.t - (a.last === undefined ? -100 : a.last)
     if (!best || rank > best.rank || (rank == best.rank && since > best.since)) squads[a.squad] = { a: a, rank: rank, since: since, stalled: stalled }
@@ -307,10 +311,12 @@ function sgeOrders(run, plan, men) {
     a.last = run.t
     a.still = 0
     if (k < 0) return
+    // no nearer after a run either: the road itself is the trouble, a place close by as for the others
+    a.push = !!a.gun && squads[q].stalled && !a.push
     a.short = squads[q].stalled
-    a.best = f.cost[k]
-    a.gained = run.t
-    let road = sgeRoad(f, k), n = Math.min(a.short ? SGE_WAYPOINT : SGE_LEAD, road.length - 1)
+    // being sent on is no gain: only a stalled man starts to count again
+    if (squads[q].stalled) { a.best = f.cost[k]; a.gained = run.t }
+    let road = sgeRoad(f, k), n = Math.min(a.push ? SGE_BOUND : a.short ? SGE_WAYPOINT : SGE_LEAD, road.length - 1)
     a.end = n == road.length - 1
     a.waits = false
     if (a.gun && run.t < SGE_COVER) {
@@ -319,9 +325,11 @@ function sgeOrders(run, plan, men) {
       if (edge >= 0 && edge <= n) { n = edge; a.end = true; a.waits = true }
     }
     let to = sgeOf(f.map, road[n])
+    let same = squads[q].rank == 2 && a.to[0] == to.x && a.to[1] == to.y && a.to[2] == to.z
     a.to = [to.x, to.y, to.z]
     a.gen = run.gen
-    out.push({ id: a.id, to: a.to, hold: a.waits })
+    if (same) return // he goes there already: an order makes him stop and look again
+    out.push({ id: a.id, to: a.to, order: a.waits ? 'hold' : a.short && a.gun ? 'push' : 'march' })
   })
   return out
 }

@@ -292,7 +292,8 @@ public class Soldier extends Monster implements RangedAttackMob {
      * The order comes before the fight: a soldier who holds a post does not chase further than 12 blocks from
      * it, one who follows stays with the player, one who attacks walks to the place and then holds it, one who
      * escorts keeps his place around a moving cart (dune_convoy.js), and one who marches goes to his place and only
-     * turns to a foe he sees and can strike or shoot from where he is (dune_siege.js).
+     * turns to a foe he sees and can strike or shoot from where he is (dune_siege.js). One who pushes does not even stop
+     * to shoot: a rifleman who sees a guard over a wall would stand there for ever.
      */
     private final class FollowOrder extends Goal {
         private static final int CHASE = 12;
@@ -334,6 +335,9 @@ public class Soldier extends Monster implements RangedAttackMob {
             }
             Vec3 place = Vec3.atBottomCenterOf(post);
             double far = Math.hypot(getX() - place.x, getZ() - place.z);
+            if (order.equals("push")) {
+                return far > 2.5 ? place : null;
+            }
             if (order.equals("march")) {
                 // never turned aside by a foe behind a wall: the melee goal would walk him into it, to and fro
                 boolean atHand = busy && hasLineOfSight(getTarget())

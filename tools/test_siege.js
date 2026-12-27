@@ -509,6 +509,30 @@ const CASES = {
     seconds(w, game.api, 12, () => foes(game).forEach(en => { if (en.goal) seen[en.order] = 1 }))
     same(Object.keys(seen).sort(), ['hold', 'march'])
   },
+  // a rifleman who marches stands as long as he sees a guard (Soldier.java: his place 12 blocks away or less): here he always
+  // sees one. In the game two of them stood 180 seconds outside the first wall of the keep
+  bounds() {
+    const soldier = fs.readFileSync(path.join(__dirname, '../mods-src/dune-creatures/src/main/java/fr/dune/creatures/Soldier.java'), 'utf8')
+    assert(/order\.equals\("push"\)\) \{\s*return far > 2\.5 \? place : null;/.test(soldier), 'Soldier.java does not push')
+    assert(/frontOrder\(o\.order, /.test(fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_siege.js'), 'utf8')), 'the order is not passed on')
+    const e = engine(), d = e.sgeDesign('keep', 2), blocks = []
+    d.cells.forEach(c => { for (let h = 0; h < c[2]; h++) blocks.push([c[0], GROUND + h, c[1], 1]) })
+    const m = e.sgeMap(flat, blocks), field = e.sgeField(m, e.sgeHeartOf(flat), false), at = e.sgeMuster(field, 2), run = e.sgeBegin('mass', 2, at), plan = e.sgePlan(run, m)
+    const man = { id: 'a', squad: 0, gun: true, x: at.x + 0.5, y: GROUND, z: at.z + 0.5 }
+    let order = '', stood = 0, longest = 0, there = 0
+    for (run.t = 0; run.t < e.SGE_TIME && !there; run.t++) {
+      e.sgeOrders(run, plan, [man]).forEach(o => { order = o.order })
+      let far = Math.hypot(man.to[0] + 0.5 - man.x, man.to[2] + 0.5 - man.z)
+      if (order != 'hold' && far > 2.5 && (order == 'push' || far > 12)) {
+        let road = e.sgeRoad(plan.field, e.sgeNode(plan.field, man.x, man.y, man.z)), p = e.sgeOf(m, road[Math.min(3, road.length - 1)])
+        man.x = p.x + 0.5; man.z = p.z + 0.5
+        stood = 0
+      } else if (run.t > e.SGE_COVER) longest = Math.max(longest, ++stood)
+      if (e.sgeSteps(man.x, man.z) < e.SGE_NEAR) there = run.t
+    }
+    assert(there, 'the rifleman never gets to the heart')
+    assert(longest <= e.SGE_STALL + 3, 'he stood ' + longest + ' seconds')
+  },
   // a road looked for again is worked out over several ticks, and is the same as in one go
   slices() {
     const e = engine(), d = e.sgeDesign('keep', 0), blocks = []
@@ -645,8 +669,10 @@ if (!only) {
     ['the fighter stays a target', G, "p.removeTag('dune_front_fighter')", '0', 'taken'],
     ['a trial taken up again', G, 'if (st.session != SGE_SESSION) {', 'if (false) {', 'robot'],
     ['closed, yet it attacks', G, "function sgeCall(s, p) {\n  let st = sgeLoad(s)\n  if (!sgeOpen(s))", 'function sgeCall(s, p) {\n  let st = sgeLoad(s)\n  if (false)', 'commands'],
-    ['to and fro under a wall for ever', R, 'stalled || (a.still', '(a.still', 'stalls'],
-    ['turned aside by a guard behind a wall', G, "o.hold ? 'hold' : 'march'", "'hold'", 'marching'],
+    ['to and fro under a wall for ever', R, 'else if (stalled) rank = 2.5', '', 'stalls'],
+    ['sent every second to a place behind the wall', R, 'if (squads[q].stalled) { a.best', '{ a.best', 'bounds'],
+    ['turned aside by a guard behind a wall', R, "'push' : 'march'", "'push' : 'hold'", 'marching'],
+    ['a rifleman stands and shoots for ever', R, "a.short && a.gun ? 'push' : 'march'", "'march'", 'bounds'],
     ['the whole road in one tick', G, '() => Date.now() - from < SGE_THINK', 'null', 'slices'],
     ['salt pans taken for a building', G, "under == FRT_PANS ? !frtPanned(s, FRONT_DIM, x + dx, y, z + dz) : ", '', 'pans'],
     ['a charge too few for three blocks', R, 'SGE_CHARGES = 3', 'SGE_CHARGES = 2', 'thickness'],

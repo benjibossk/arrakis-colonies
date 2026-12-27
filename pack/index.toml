@@ -17614,11 +17614,11 @@ hash = "204e9dd2fe1d7c12786ad209c8fb57c83695ce0b19201e82175112d8e5a5bc12"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege.js"
-hash = "cb07727af6b19b86e5203b33b9b56e7d2224e6587fff43b7d6885a9e2ee37751"
+hash = "d921d35783fd805f958f1001ebe704e4d0b6ebb96837c3c8c45b3f066782d128"
 
 [[files]]
 file = "kubejs/server_scripts/dune_siege_engine.js"
-hash = "7a243203c7457747b1cfe2996d0f76cf0b81268218c6e1b3c68d2ec73a431b07"
+hash = "3f8afde20f76e4aa6e28cc60f5ac0501c25f70a9d726908473d2e2eabd496ee9"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sietch.js"

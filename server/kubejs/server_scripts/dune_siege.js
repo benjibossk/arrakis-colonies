@@ -381,8 +381,9 @@ function sgeFight(s, st) {
     // nothing has changed on the ground since the last plan: its way on foot still holds
     live.job = sgePlanner(run, live.m, live.job || !live.plan ? null : { walk: live.plan.walk })
   }
-  // 'march': to his place whatever he sees behind a wall (Soldier.java). 'hold': the riflemen who stop to shoot
-  if (live.plan) sgeOrders(run, live.plan, live.men).forEach(o => { bodies[o.id].frontOrder(o.hold ? 'hold' : 'march', st.x + o.to[0] + 0.5, o.to[1], st.z + o.to[2] + 0.5, '') })
+  // 'march': to his place whatever he sees behind a wall (Soldier.java). 'hold': the riflemen who stop to shoot.
+  // 'push': a rifleman who has shot long enough runs on, whatever he sees
+  if (live.plan) sgeOrders(run, live.plan, live.men).forEach(o => { bodies[o.id].frontOrder(o.order, st.x + o.to[0] + 0.5, o.to[1], st.z + o.to[2] + 0.5, '') })
   let guards = live.guards.filter(g => bodies[g.k]).map(g => ({ x: Number(bodies[g.k].x) - st.x, z: Number(bodies[g.k].z) - st.z }))
   near.forEach(p => guards.push({ x: p.x - st.x, z: p.z - st.z }))
   let end = sgeSecond(run, live.men, guards, live.gaps)
