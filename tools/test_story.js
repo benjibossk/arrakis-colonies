@@ -918,8 +918,9 @@ ways.forEach(([id, way]) => X.OPS[id].ways[way].forEach((step, n) => {
     const [g, p] = upTo(), all = g.run().work.length
     assert(all >= X.opsNow(g.run()).count, name + ': what was built is not known ' + all + ' of ' + X.opsNow(g.run()).count)
     goTo(p, g.run().places[step.place])
-    for (let i = 0; i < 300 && Object.keys(g.w.blocks).filter(k => /\|70\|/.test(k)).length >= X.m3Work(g.run()); i++) g.second()
+    // the work only: blocks of another step may stand at the same height
     const up = () => g.run().work.filter(k => g.w.blocks[p.dim + '|' + k.replace(/,/g, '|')])
+    for (let i = 0; i < 300 && up().length >= X.m3Work(g.run()); i++) g.second()
     assert(up().length < all, name + ': nobody touches the work')
     if (step.block == 'glass') assert.strictEqual(g.w.items, all - up().length, name + ': glass pulled down is lost')
     const held = g.run().held
