@@ -10,8 +10,10 @@ const COMPANY_AT = 128                       // blocks from the centre of the co
 const companyNew = () => ({ day: 0, raised: {}, officers: {} })
 // muster orders a war day for a level of barracks
 const companyRate = level => level <= 0 ? 0 : level < 3 ? 1 : level < 5 ? 2 : 3
+// teach: colonies where a named soldier trains the recruits (dune_veteran.js): one more squad a day
+const companyTotal = (d, colony, level) => companyRate(level) + (level > 0 && d.teach && d.teach[colony] ? 1 : 0)
 function companyLeft(d, colony, level, day) {
-  return Math.max(0, companyRate(level) - (d.day == day ? d.raised[colony] || 0 : 0))
+  return Math.max(0, companyTotal(d, colony, level) - (d.day == day ? d.raised[colony] || 0 : 0))
 }
 function companyRaise(d, colony, level, day) {
   if (!companyLeft(d, colony, level, day)) return false

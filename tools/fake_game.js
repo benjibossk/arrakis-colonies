@@ -94,6 +94,12 @@ function boot(w, files, names, extra) {
     if (post) en.to = { x: +post[1], z: +post[3] }
     if (who) en.leader = uuidOf(who[1].split(','))
     if (hp) en.hp = Number(hp[1])
+    // the game refuses a second entity with the same UUID
+    const own = /UUID:\[I;([^\]]+)\]/.exec(nbt)
+    if (own) {
+      en.uuid = uuidOf(own[1].split(','))
+      if (w.entities.some(o => o.uuid == en.uuid)) { w.bad.push('two entities with one UUID'); return }
+    }
     if (/dune_creatures/.test(type) && !/DuneSide/.test(nbt)) w.bad.push('soldier without a side')
     join(en)
   }

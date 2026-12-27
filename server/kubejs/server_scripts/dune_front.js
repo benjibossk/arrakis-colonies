@@ -172,6 +172,7 @@ function frontStand(s, f, site, q) {
   if (typeof eraVeterans == 'function') eraVeterans(s, f.id, q.id) // dune_eras.js
   if (typeof companyLead == 'function') companyLead(s, f, q) // dune_company.js
   if (typeof cwKindOf == 'function') cwKindOf(s, f, q) // dune_colonywar.js
+  if (typeof vetBattle == 'function') vetBattle(s, 'stand', f, { q: q }) // dune_veteran.js
 }
 
 // ---------- messages and card ----------
@@ -220,7 +221,7 @@ function frontCard(s, p) {
   dvTellraw(s, p, row)
   dvTellraw(s, p, [dvButton('front.button.charge', 'gray', '/dune_front charge', FRONT_CHARGE), ' ',
     dvButton('front.button.baton', 'gray', '/dune_front baton'), ' ', dvButton('convoy.button.card', 'gray', '/dune_convoy'), ' ',
-    dvButton('company.button.card', 'gray', '/dune_company'), ' ', dvButton('cw_button.card', 'gray', '/dune_town')])
+    dvButton('company.button.card', 'gray', '/dune_company'), ' ', dvButton('cw_button.card', 'gray', '/dune_town'), ' ', dvButton('vet.button.card', 'gray', '/dune_vet')])
 }
 
 // ---------- the depot ----------
@@ -364,6 +365,7 @@ function frontCommandGroup(s, p, gid, order) {
   frontMem.follow[f.id + ':' + q.id] = order == 'follow' ? frontId(p) : ''
   const y = frontHigh(frontLevel(s), Math.floor(place.x), Math.floor(place.z))
   men.forEach(en => en.frontOrder(order, place.x, y, place.z, order == 'follow' ? frontId(p) : cart ? String(cart.uuid) : ''))
+  if (typeof vetBattle == 'function') vetBattle(s, 'order', f, { q: q, p: p, order: order, men: men, to: { x: place.x, y: y, z: place.z } }) // dune_veteran.js
   s.runCommandSilent(`title ${p.username} actionbar ${TJ('front.order.done', 'aqua', String(q.id), TO('front.order.' + order))}`)
 }
 
@@ -405,7 +407,7 @@ function frontFoe(s, st, post, troop, extra) {
 const frontFoeLimit = (s, mine) => {
   // convoys, outposts (dune_field.js) missions (dune_ops.js), raids and the council share the limit of the planet, 120
   const free = (s.persistentData.getInt('dune_front_soldiers') || 120) - (typeof fieldLive == 'function' ? fieldLive() : 0) - frontSoldiers(s, 'dop').length -
-    frontSoldiers(s, 'drd').length - frontSoldiers(s, 'dco').length
+    frontSoldiers(s, 'drd').length - frontSoldiers(s, 'dco').length - (typeof vetLive == 'function' ? vetLive() : 0)
   return Math.min(FRONT_FOES_ALIVE, Math.max(4, Math.min(free, FRONT_ARMY + FRONT_FOES_ALIVE) - mine))
 }
 function frontNextWave(s, st, mine) {
@@ -471,6 +473,7 @@ function frontFightSecond(s, st) {
   const spent = bat.wave >= 3 && bat.pending <= 0, chiefOut = bat.captain
   bat.since++
   if (typeof wgSecond == 'function') wgSecond(s, st, mine, foes) // dune_wargoods.js
+  if (typeof vetBattle == 'function') vetBattle(s, 'second', f, { mine: mine, foes: foes, mark: bat.mark, wave: bat.wave }) // dune_veteran.js
   // the next wave, after a breath
   if (bat.pending <= 0 && bat.wave < 3 && (foes.length == 0 || bat.since > 90)) {
     if (bat.rest > 0) bat.rest--
@@ -539,6 +542,7 @@ function frontSettle(s, st, result) {
   else s.tell(TR('front.late', n[1]).color('gray'))
   f.paid = true
   if (typeof cwEnd == 'function') cwEnd(s, f, result, by, fighters) // dune_colonywar.js
+  if (typeof vetBattle == 'function') vetBattle(s, 'end', f, { result: result, by: fighters }) // dune_veteran.js
 }
 // Removes what an operation left in the world
 function frontSweep(s) {
@@ -577,6 +581,7 @@ function frontDawn(s, st, before) {
 function frontReopen(s, st) {
   frontRewind(st.front) // dune_front_engine.js
   if (typeof cwForget == 'function') cwForget(s, st.front) // dune_colonywar.js
+  if (typeof vetBattle == 'function') vetBattle(s, 'forget', st.front, {}) // dune_veteran.js
   if (frontSite(s)) frontForce(s, frontSite(s), st.front, false)
   frontFree(s)
   warPut(s, st)
@@ -648,6 +653,7 @@ EntityEvents.death(e => {
   frontFall(f, q.id, String(en.type).replace('dune_creatures:', ''))
   if (typeof companyLoss == 'function') companyLoss(s, f, q) // dune_company.js
   if (typeof cwFell == 'function') cwFell(s, f, q) // dune_colonywar.js
+  if (typeof vetBattle == 'function') vetBattle(s, 'fell', f, { q: q, en: en }) // dune_veteran.js
   warPut(s, st)
   const site = frontSite(s)
   if (frontMem.bat && site && f.posts && !f.squads.some(x => x.post == q.post && x.men.length)) {
