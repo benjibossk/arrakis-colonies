@@ -9,6 +9,8 @@
 const M10_KINDS = ['press', 'dome', 'gale', 'survey']
 const M10_SQUADS = 2, M10_MEN = 3, M10_LINES = 3, M10_GAP = 16, M10_START = 24, M10_AWAY = 18 // press: blocks
 const M10_BREATH = 25, M10_BACK = 1.5, M10_EXPOSED = 6 // press: seconds of fire, seconds given back a second, seconds a man lasts
+const M10_WAIT = 60, M10_RAID = 90, M10_AGAIN = 20, M10_RETURN = 45 // press: seconds without an order (warning, first raid, the next), of a fallen squad
+const M10_FLAT = 4, M10_FAR = 64 // press: height over the whole ground that is good enough, how far from the place it is looked for
 const M10_DOME = 9, M10_TOUCH = 3, M10_FAST = 2.5, M10_QUICK = 120 // dome: radius, blocks, blocks a second, seconds
 const M10_STOP = [12, 16, 20, 24] // dome: seconds at the projector, by size of the group
 const M10_LULL = 14, M10_WARN = 6, M10_GUST = 5, M10_WORK = 12, M10_HAND = 4 // gale: seconds, then blocks
@@ -30,20 +32,46 @@ function m10Flag(run, flag) {
 
 // ---------- press ----------
 const m10Press = (run, turn, foes) => m10New(run, {
-  turn: turn, line: 0, foes: foes, left: foes, lost: 0,
+  turn: turn, line: 0, foes: foes, left: foes, lost: 0, idle: 0, raids: 0,
   squads: [0, 1].map(() => ({ men: M10_MEN, breath: M10_BREATH, job: 'rest', hits: 0 }))
 })
 // A point of the road through the three lines, `along` blocks from the middle and `side` blocks beside it
 const m10Point = (st, at, along, side) => ({
   dim: at.dim,
-  x: Math.round(at.x + Math.cos(st.turn * Math.PI / 4) * along - Math.sin(st.turn * Math.PI / 4) * (side || 0)),
-  z: Math.round(at.z + Math.sin(st.turn * Math.PI / 4) * along + Math.cos(st.turn * Math.PI / 4) * (side || 0))
+  x: Math.round(at.x + (st.dx || 0) + Math.cos(st.turn * Math.PI / 4) * along - Math.sin(st.turn * Math.PI / 4) * (side || 0)),
+  z: Math.round(at.z + (st.dz || 0) + Math.sin(st.turn * Math.PI / 4) * along + Math.cos(st.turn * Math.PI / 4) * (side || 0))
 })
 const m10LineAt = st => (Math.min(st.line, M10_LINES - 1) - 1) * M10_GAP
 const m10Post = (st, at, i) => m10Point(st, at, m10LineAt(st) - (st.squads[i].job == 'rest' ? M10_START : st.squads[i].job == 'cover' ? M10_AWAY : 0), i ? 6 : -6)
 const m10Fires = q => q.job == 'cover' && q.men > 0 && q.breath > 0
 // there: for each squad, whether it stands where its order sends it
 const m10Pinned = (st, there) => st.squads.some((q, i) => m10Fires(q) && there[i])
+// How far along the road a point stands from the line in play
+const m10Off = (st, at, x, z) => (x - at.x - (st.dx || 0)) * Math.cos(st.turn * Math.PI / 4) + (z - at.z - (st.dz || 0)) * Math.sin(st.turn * Math.PI / 4) - m10LineAt(st)
+// Where the three lines are drawn: the flattest road near the place, never by water. probe(x, z): { y, wet }, null on
+// ground that is not loaded. The first road flat enough going outwards, else the least rough one; null when none is loaded
+function m10Ground(at, probe) {
+  const seen = {}, look = (x, z) => { const k = x + ' ' + z; if (!(k in seen)) seen[k] = probe(x, z); return seen[k] }
+  const spots = []
+  for (let dx = -M10_FAR; dx <= M10_FAR; dx += 16) for (let dz = -M10_FAR; dz <= M10_FAR; dz += 16) spots.push([dx, dz])
+  spots.sort((a, b) => Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1]))
+  let best = null
+  for (let n = 0; n < spots.length; n++) for (let turn = 0; turn < 8; turn++) {
+    let road = { turn: turn, dx: spots[n][0], dz: spots[n][1] }, low = 1e9, high = -1e9, wet = 0, whole = true
+    for (let along = -40; along <= 16 && whole; along += 4) for (let side = -6; side <= 6 && whole; side += 6) {
+      let c = m10Point(road, at, along, side), g = look(c.x, c.z)
+      if (!g) { whole = false; break }
+      low = Math.min(low, g.y); high = Math.max(high, g.y)
+      if (g.wet) wet++
+    }
+    if (!whole) continue
+    road.rough = high - low
+    road.cost = road.rough + wet * 20
+    if (road.cost <= M10_FLAT) return road
+    if (!best || road.cost < best.cost) best = road
+  }
+  return best
+}
 function m10Order(run, i, job) {
   const st = m10State(run), q = st ? st.squads[i] : null
   if (!q || st.line >= M10_LINES || ['cover', 'flank', 'rest'].indexOf(job) < 0) return 'no'
@@ -62,7 +90,31 @@ function m10Shot(run, i) {
 }
 // One second: { spent: [i], shot: [i], lost }
 function m10Pressing(run, dt, there) {
-  const st = m10State(run), does = { spent: [], shot: [], lost: false }, pinned = m10Pinned(st, there)
+  const st = m10State(run), does = { spent: [], shot: [], back: [], raided: [], warn: false, lost: false }, pinned = m10Pinned(st, there)
+  // guards do not wait for ever on squads that are given nothing to do
+  if (st.squads.some(q => q.job != 'rest')) { st.idle = 0; st.raids = 0 }
+  else {
+    let was = st.idle || 0
+    st.idle = was + dt
+    does.warn = was < M10_WAIT && st.idle >= M10_WAIT
+    if (st.idle >= M10_RAID + (st.raids || 0) * M10_AGAIN) {
+      st.raids = (st.raids || 0) + 1
+      let i = st.squads[1].men > st.squads[0].men ? 1 : 0
+      if (m10Shot(run, i) == 'lost') does.lost = true
+      does.raided.push(i)
+    }
+  }
+  // a squad that has fallen is made up again while the other holds: nobody is left without a way to go on
+  st.squads.forEach((q, i) => {
+    if (q.men || !st.squads[1 - i].men) { q.gone = 0; return }
+    q.gone = (q.gone || 0) + dt
+    if (q.gone < M10_RETURN) return
+    q.gone = 0
+    q.men = 1
+    q.job = 'rest'
+    q.breath = M10_BREATH
+    does.back.push(i)
+  })
   st.squads.forEach((q, i) => {
     if (q.job == 'rest') q.breath = Math.min(M10_BREATH, q.breath + dt * M10_BACK)
     if (q.job != 'flank') q.hits = Math.max(0, q.hits - dt)
@@ -90,6 +142,8 @@ function m10Fell(run) {
     return 'over'
   }
   st.left = st.foes
+  st.idle = 0
+  st.raids = 0
   st.squads.forEach(q => {
     q.men = Math.min(M10_MEN, q.men + 1)
     q.breath = M10_BREATH

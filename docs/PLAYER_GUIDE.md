@@ -96,6 +96,7 @@ The war of the Houses is also something you play. Swear to a House first: the le
 ### Leaders and missions
 - `/dune_leaders`: your leader speaks, plans and announces offensives. You answer with gifts, messages and small services. An announced offensive becomes the front operation the next day. `/dune_leaders chronicle` tells what happened.
 - `/dune_mission`: shared missions, listed by age, each with two ways. One mission at a time. They start on Arrakis, at a post planted where you stand. Ways that go to another world need travel to be open. A won mission can be replayed for free, and pays nothing.
+- `/dune_charter`: merchant voyages for the Guild. Sign at the spaceport of Caladan or Giedi Prime, fill eight places in the hold, answer one incident on the way, pass the inspector, then carry the load to the buyer and choose a price. You can go alone or with up to three crew, for cash or on credit. If you die on the road you lose a crate.
 - `/dune_council`: matters of your colony. You must manage it, stand in it, be on Arrakis, and have at least 4 citizens. Some matters need a building. Laws can be adopted and repealed.
 
 ### The front
@@ -152,7 +153,7 @@ From age 4 on, the groups of the books have their own dress. After a mission of 
 
 After the second age a new cycle can be voted (72 hours). The war map and the leaders start again, reputation moves halfway back to zero, and you keep one legacy for each age lived. Your base, your colony and your goods are safe.
 
-Not yet played: the colony in the war with a real colony, a raid from start to end on a fort, a harvest front, war goods from a real factory, twelve of the fourteen commissions (all but the watchtower and the lift), a full Junction battle, a crossing or a dig from start to pay, the quarters with real homes, the flying trials other than the balloon watch, most steps of the newest missions, and any of it with two real players.
+Not yet played: the colony in the war with a real colony, a raid from start to end on a fort, a harvest front, war goods from a real factory, twelve of the fourteen commissions (all but the watchtower and the lift), a full Junction battle, a crossing or a dig from start to pay, the quarters with real homes, the flying trials other than the balloon watch, most steps of the newest missions, a merchant voyage without operator commands, and any of it with two real players.
 
 ## Skills
 Press `K`. Your House has its own tree. A point comes from each step of its story and from every three orders obeyed. The five schools (Bene Gesserit, Ginaz, Mentat, Planetologist, Trooper) are open to everybody. Their trees cost nothing to enter.

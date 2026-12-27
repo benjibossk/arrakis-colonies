@@ -1,5 +1,29 @@
 [
  {
+  "date": "2026-12-27",
+  "slug": "guild-charter",
+  "title": "Merchant voyages for the Guild",
+  "text": "Sign a charter at the spaceport of Caladan or Giedi Prime, fill the hold, get past the inspector and carry the load to the buyer and choose your price. Twelve more shared missions come with it, with four new kinds of step: a line that advances on your orders, a shield dome to open, a gale to cross and ground to survey with stakes.",
+  "img": [
+   [
+    "2026-12-27-guild-charter-1",
+    1200,
+    675,
+    640,
+    360,
+    "A Guild agent at the passage counter of the Caladan spaceport"
+   ],
+   [
+    "2026-12-27-guild-charter-2",
+    1600,
+    900,
+    640,
+    360,
+    "The buyer waiting on Giedi Prime"
+   ]
+  ]
+ },
+ {
   "date": "2026-12-26",
   "slug": "sixth-batch",
   "title": "Twelve more missions and three new hunts",

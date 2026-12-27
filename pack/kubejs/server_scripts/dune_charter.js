@@ -64,7 +64,7 @@ function chrLoadCard(s, p, t) {
   if (!t.errand) CHR_KEYS.filter(k => CHR_CARGO[k].from.indexOf(t.from) >= 0).forEach(k => {
     let sale = chrNext(o, t, k, book, now, chrDemand(news, k, t.to).x)
     let row = [Object.assign(TO('chr.row', chrGoods(k), String(t.load[k]), String(CHR_CARGO[k].cost), String(sale)), { color: 'yellow' })]
-    if (mine) row = row.concat(['  ', dvButton('chr.b.more', 'green', '/dune_charter more ' + k), ' ', dvButton('chr.b.less', 'gray', '/dune_charter less ' + k)])
+    if (mine) row = row.concat(['  ', dvButton('chr.b.more', 'green', '/dune_charter more ' + k, chrGoods(k)), ' ', dvButton('chr.b.less', 'gray', '/dune_charter less ' + k, chrGoods(k))])
     dvTellraw(s, p, row)
   })
   const need = chrNeed(o, t.to)
@@ -265,6 +265,7 @@ function chrPass(s, p, how, under) {
   if (r.took.length) chrTell(s, t, TR('chr.seized').color('red'))
   if (r.end) { chrTell(s, t, (chrCrates(t) ? TR('chr.turned') : TR('chr.turned.empty')).color('yellow')); chrAbandon(s, t, 0.75); return }
   chrTell(s, t, (r.caught ? TR('chr.caught', String(r.lost)) : how == 'declare' ? TR('chr.passed', String(r.solari)) : TR('chr.slipped')).color(r.caught ? 'red' : 'green'))
+  if (r.owed > 0) chrTell(s, t, TR('chr.owed', String(r.owed)).color('gold'))
   chrTeam(s, t).forEach(q => chrRoad(s, q, t))
 }
 function chrCarry(s, p, k) {

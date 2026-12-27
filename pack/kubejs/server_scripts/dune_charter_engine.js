@@ -182,7 +182,8 @@ function chrCustoms(d, t, how, under, purse) {
     if (t.banned) { out.end = true; o.clean++; return out }
     // no purse: the duty is written down, nobody is held at a gate for five solari
     out.solari = Math.min(purse, chrDuty(o, t))
-    o.debt += chrDuty(o, t) - out.solari
+    out.owed = chrDuty(o, t) - out.solari
+    o.debt += out.owed
     o.clean++
   } else if (how == 'bribe') {
     if (purse < chrBribe(o, t)) return { why: 'money' }

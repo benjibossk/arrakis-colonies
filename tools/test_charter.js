@@ -141,8 +141,10 @@ function testChoices(R) {
   const x = signed(R, 'caladan', { rice: 4 })
   R.chrGo(x.d, x.t, false, CALM, 1, 0)
   x.t.state = 'customs'
-  assert.strictEqual(R.chrCustoms(x.d, x.t, 'declare', '', 0).why, '')
+  const unpaid = R.chrCustoms(x.d, x.t, 'declare', '', 0)
+  assert.strictEqual(unpaid.why, '')
   assert(x.o.debt > 0 && x.t.state == 'road')
+  assert.strictEqual(unpaid.owed, x.o.debt, 'the gate does not say what it wrote down')
 }
 
 // ---------- the merchants ----------
@@ -567,6 +569,7 @@ function testAround() {
   seconds(w, api, 3)
   api.click(a, 'declare')
   assert(person(a).debt > 120, 'a duty that nobody pays')
+  assert(a.told.includes('chr.owed'), 'the captain is not told that the duty went to the debt')
   assert.strictEqual(trip(a).state, 'road')
   api.click(b, 'carry rice')
   assert.strictEqual(trip(a).hands.rice, b.uuid)
@@ -772,6 +775,15 @@ console.log('walk of 130 blocks, [seconds, crates lost] with the right gesture t
 console.log('merchants, solari per voyage [first, 2 to 4, 11 to 40]:')
 Object.keys(seen.merchants).forEach(k => console.log('  ' + k + ': ' + JSON.stringify(seen.merchants[k])))
 console.log('voyages until both stories end:', JSON.stringify(seen.story), ' a whole voyage on the false server:', JSON.stringify(seen.voyage))
+// The buttons that load a crate are gathered in one window, away from their line: each one names its goods, in every language
+{
+  const src = read('dune_charter.js')
+  ;['more', 'less'].forEach(q => assert(src.indexOf(`'/dune_charter ${q} ' + k, chrGoods(k))`) >= 0, `the ${q} buttons of the hold are all alike`))
+  'en_us de_de es_es fr_fr it_it ja_jp ko_kr pl_pl pt_br ru_ru zh_cn'.split(' ').forEach(l => {
+    const text = JSON.parse(read('../assets/dune/lang/' + l + '.json'))
+    ;['more', 'less'].forEach(q => assert(text['dune.chr.b.' + q].indexOf('%s') > 0, `${l}: the ${q} button does not name its goods`))
+  })
+}
 const real = fs.readFileSync
 let missed = 0
 DEFECTS.forEach(([name, file, from, to]) => {

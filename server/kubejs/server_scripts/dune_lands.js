@@ -167,7 +167,7 @@ function landsTable(s, p) {
     p.tell(TR('lnd.prize.' + landsPrize(st, house, land, foes)).color('gray'))
     p.tell(TR('lnd.foe', landsHouse(foe), TR('lnd.temper.' + landsTemper(landsTemperOf(st)(foe)))).color('gray'))
     if (shut == 'done') p.tell(TR('lnd.no.done', d.done[landsKey(house, land)].day + LANDS_REST - st.day).color('dark_gray'))
-    if (!shut) dvTellraw(s, p, [dvButton('lnd.button.open', 'green', '/dune_lands open ' + land)])
+    if (!shut) dvTellraw(s, p, [dvButton('lnd.button.open', 'green', '/dune_lands open ' + land, TO('war.land.' + land))])
   })
   landsTold(d, house).forEach(a => landsAsk(s, p, a))
 }
@@ -847,6 +847,7 @@ ServerEvents.commandRegistry(e => {
   Array.from(['on', 'off']).forEach(what => {
     root = root.then(C.literal(what).requires(x => x.hasPermission(2)).executes(c => {
       c.source.server.persistentData.putBoolean('dune_lands_on', what == 'on')
+      c.source.sendSuccess(TR('lnd.switch.' + what), true)
       return 1
     }))
   })
