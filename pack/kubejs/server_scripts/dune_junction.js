@@ -69,7 +69,7 @@ function jnSite(s, p) {
   if (!dryIn(dryEra(s)) || x.run || !dryRead(s).ways.e6_gammu) { jnCard(s, p); return }
   if (String(lvl.dimension) != JN_DIM) { p.tell(TR('e6_jn.on_junction').color('red')); return }
   // the way the player looks is the way the army goes
-  const yaw = Number(p.yaw) * Math.PI / 180, fx = -Math.sin(yaw), fz = Math.cos(yaw), along = Math.abs(fx) > Math.abs(fz)
+  const yaw = yawOf(p) * Math.PI / 180, fx = -Math.sin(yaw), fz = Math.cos(yaw), along = Math.abs(fx) > Math.abs(fz)
   const site = { x: Math.floor(p.x), z: Math.floor(p.z), dx: along ? (fx > 0 ? 1 : -1) : 0, dz: along ? 0 : (fz > 0 ? 1 : -1) }
   const port = dvStored(s, 'kaitain') || { x: 0, z: 0 }, samples = []
   for (let u = -JN.span; u <= JN.span; u += 8) for (let v = -48; v <= 48; v += 8) {

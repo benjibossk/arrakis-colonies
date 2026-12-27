@@ -232,17 +232,19 @@ function dffChoose(s, p, choice) {
   if (again) reward = dfmAgain(reward, DIG_FIELDS[run.site].price, 1, run.n)
   run.outcome = choice
   run.phase = 'done'
-  digPay(s, run.who, reward, 'dig_' + choice)
+  digOwe(s, run.who, reward, 'dig_' + choice)
+  dffDone(s, data)
+  digHand(s, run.who)
   digTell(s, run, TR('tr_dig.done', String(p.username)).color('gold'))
   if (again) digTell(s, run, TR('tr_dig.again').color('gray'))
   if (reward.plan && typeof planGift == 'function') planGift(s, p, null)
-  dffDone(s, data)
+  dffDeed(s)
   return reward
 }
-// common to the camp and to the fields
+// common to the camp and to the fields: the site is closed and written down, before anything is handed over
+function dffDeed(s) { if (typeof eraDeed == 'function') eraDeed(s, 'dig') }
 function dffDone(s, data) {
   data.done[data.run.site] = (data.done[data.run.site] || 0) + 1
-  if (typeof eraDeed == 'function') eraDeed(s, 'dig')
   digEnd(s, data.run)
   digSave(s)
 }

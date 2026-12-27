@@ -7925,6 +7925,7 @@
   "dune.lnd.go.fight": "Ataque: %s",
   "dune.lnd.go.hunt": "¡Vienen hombres a por vosotros!",
   "dune.lnd.fight.warn": "Los cañones cargan. ¡A cubierto!",
+  "dune.lnd.fight.wait": "Vuestros soldados esperan a que pase la salva.",
   "dune.lnd.fight.bound": "Vuestro bando avanza.",
   "dune.lnd.fight.assault": "¡A la batería! Acabad con ellos.",
   "dune.lnd.fight.back": "No queda nadie. La operación se detiene. Podéis empezar de nuevo.",

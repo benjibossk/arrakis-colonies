@@ -7925,6 +7925,7 @@
   "dune.lnd.go.fight": "Атака: %s",
   "dune.lnd.go.hunt": "За вами идут люди!",
   "dune.lnd.fight.warn": "Пушки заряжают. В укрытие!",
+  "dune.lnd.fight.wait": "Ваши солдаты пережидают залп.",
   "dune.lnd.fight.bound": "Ваша сторона идёт вперёд.",
   "dune.lnd.fight.assault": "К батарее! Добейте их.",
   "dune.lnd.fight.back": "Никого не осталось. Операция остановлена. Можно начать снова.",

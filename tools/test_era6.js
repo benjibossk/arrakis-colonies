@@ -515,7 +515,7 @@ function boot6(w) {
   const front = src('dune_front.js'), needs = /const FRONT_NEEDS = [\s\S]*?\n\}/.exec(front)
   if (needs) vm.runInContext(needs[0].replace('const', 'var'), ctx)
   ;['BATTLE_SEE', 'BATTLE_SECTORS'].forEach(k => vm.runInContext(new RegExp('^const ' + k + ' = .*', 'm').exec(src('dune_battle.js'))[0].replace('const', 'var'), ctx))
-  vm.runInContext(RULES.map(src).join('\n') + '\n' + ['dune_exodus.js', 'dune_dry.js', 'dune_junction.js'].concat(stories).map(src).join('\n') +
+  vm.runInContext(RULES.map(src).join('\n') + '\n' + ['dune_facing.js', 'dune_exodus.js', 'dune_dry.js', 'dune_junction.js'].concat(stories).map(src).join('\n') +
     '\n;Object.assign(this, { dryRead, dryWrite, junctionRead, jnWrite, jnBusy, jnAt, jnFront, DRY_DO, EXODUS_DO, JN_GOODS, JN_THEIRS, JN_OURS, JN_SIDE, FRONT_NEEDS })', ctx)
   const api = { s, Y: ctx, on,
     join(en) {

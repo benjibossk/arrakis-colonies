@@ -7925,6 +7925,7 @@
   "dune.lnd.go.fight": "Angriff: %s",
   "dune.lnd.go.hunt": "Männer kommen euch holen!",
   "dune.lnd.fight.warn": "Die Geschütze laden. In Deckung!",
+  "dune.lnd.fight.wait": "Eure Soldaten warten die Salve ab.",
   "dune.lnd.fight.bound": "Eure Seite rückt vor.",
   "dune.lnd.fight.assault": "Zur Batterie! Bringt es zu Ende.",
   "dune.lnd.fight.back": "Niemand ist mehr da. Das Unternehmen stoppt. Ihr könnt neu beginnen.",

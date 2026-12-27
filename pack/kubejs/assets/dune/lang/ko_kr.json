@@ -7925,6 +7925,7 @@
   "dune.lnd.go.fight": "공격: %s",
   "dune.lnd.go.hunt": "추격대가 옵니다!",
   "dune.lnd.fight.warn": "대포가 장전 중입니다. 숨으십시오!",
+  "dune.lnd.fight.wait": "아군 병사들이 포격이 끝나기를 기다립니다.",
   "dune.lnd.fight.bound": "아군이 전진합니다.",
   "dune.lnd.fight.assault": "포대로! 끝내십시오.",
   "dune.lnd.fight.back": "아무도 없습니다. 작전이 멈춥니다. 다시 시작할 수 있습니다.",

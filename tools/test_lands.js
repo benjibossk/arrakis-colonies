@@ -12,7 +12,7 @@ function rules() {
   const E = vm.createContext({ console })
   ;['dune_front_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_lands_engine.js', 'dune_lands_habbanya.js'].forEach(f => vm.runInContext(read(f), E, { filename: f }))
   return vm.runInContext('({ LANDS_RULES, LANDS_PRICE, LANDS_COVER, LANDS_HELD, LANDS_IDLE, LANDS_REPLY, LANDS_REST, LANDS_COIN, LANDS_SHARE, WAR_HOUSES, warNew, warFoes, landsNew, landsPrize, landsFoe, landsClosed, landsOpen, landsChoose,' +
-  'landsRefund, landsFeed, landsForce, landsLeftMen, landsLaunch, landsCross, landsBrawl, landsAttack, landsHunt, landsBuy, landsTurn, landsWants, landsWord, landsLeft, landsMurder, landsSettle, landsTurnDay, landsTold, landsAccept, landsIdle, landsCoin, landsNext, landsReady, landsRush, landsPass, landsWalk, landsSpots, landsWays, landsStill, LANDS_STILL, LANDS_ROUGH, LANDS_RUSH, LANDS_CALL })', E)
+  'landsRefund, landsFeed, landsForce, landsLeftMen, landsLaunch, landsCross, landsBrawl, landsAttack, landsHunt, landsBuy, landsTurn, landsWants, landsWord, landsLeft, landsMurder, landsSettle, landsTurnDay, landsTold, landsAccept, landsIdle, landsCoin, landsNext, landsReady, landsRush, landsPass, landsWalk, landsSpots, landsWays, landsStill, LANDS_STILL, LANDS_ROUGH, LANDS_RUSH, LANDS_CALL, LANDS_SALVO, LANDS_BOUND })', E)
 }
 let R = rules()
 const HOUSES = Object.keys(R.WAR_HOUSES)
@@ -63,6 +63,20 @@ function ranks(table, land) {
     const facts = R.LANDS_RULES[land].facts
     assert(facts.every(f => f == facts[i] || table[f][plan] > table[facts[i]][plan]), `${land}: ${facts[i]} does not hurt ${plan} ` + JSON.stringify(table))
   })
+}
+// A player who runs ahead at the worst moment does not take the squad under the shells: behind full walls nobody falls in the open
+function testSalvo() {
+  for (let when = 0; when < R.LANDS_SALVO; when++) {
+    const { op } = fresh('imperial_basin', 'wall', R.LANDS_RULES.imperial_basin.facts[1]), seen = []
+    op.cover = [1, 1, 1]
+    R.landsLaunch(op)
+    for (let t = 0; t < 80; t++) R.landsCross(op, { near: true, leg: t < when ? 0 : 3, close: false }, rnd).forEach(e => {
+      seen.push(e.what)
+      if (e.what == 'salvo' && op.leg > 0) assert(op.t - op.moved >= R.LANDS_BOUND, 'the squad is in the open when the shells fall, start ' + when)
+    })
+    assert.strictEqual(seen.filter(k => k == 'bound').length, 3, 'the squad never arrives, start ' + when)
+    assert(seen.filter(k => k == 'wait').length <= 3, 'the same words every second')
+  }
 }
 function testBasinRules() {
   const table = {}, L = R.LANDS_RULES.imperial_basin
@@ -759,12 +773,15 @@ const DEFECTS = [
   ['the two who sell honestly do not agree', testRiddle, ENGINE, 'told(op.posts[landsNext(i)].want)', "told(o.want)"],
   ['the liar tells the truth about himself', testRiddle, ENGINE, 'self: told(o.want)', 'self: o.want'],
   ['the words read are turned round', testWords, GAME, "say('lnd.talk.wants', landsPostName(next), landsThing(word.next))", "say('lnd.talk.wants', landsPostName(next), landsThing(word.self))"],
+  ['the squad leaves under the shells', testSalvo, 'dune_lands_engine.js', "op.plan != 'wall' || op.salvo > LANDS_BOUND", 'true'],
+  ['the squad leaves one second late', testSalvo, 'dune_lands_engine.js', 'op.salvo > LANDS_BOUND', 'op.salvo > LANDS_BOUND - 1'],
+  ['the squad says it waits every second', testSalvo, 'dune_lands_engine.js', '(!op.waits)', '(true)'],
   ['the card forgets the words', testWords, GAME, "p.tell(TR('lnd.heard',", "void (TR('lnd.heard',"],
   ['a site in a camp', testCamps, GAME, 'camps.some(c => Math.hypot(c.x - q.x, c.z - q.z) < LANDS_CAMP)', 'false'],
   ['three buttons alike', testButtons, GAME, "'/dune_lands plan ' + plan, TO('lnd.plan.' + plan))", "'/dune_lands plan ' + plan)"],
   ['three plans alike', testButtons, GAME, "'/dune_lands look ' + plan, TO('lnd.plan.' + plan))", "'/dune_lands look ' + plan)"]
 ]
-const TESTS = [testBasinRules, testErgRules, testRiddle, testWarRules, testGame, testWords, testGround, testStill, testCover, testSignals, testButtons, testCamps]
+const TESTS = [testSalvo, testBasinRules, testErgRules, testRiddle, testWarRules, testGame, testWords, testGround, testStill, testCover, testSignals, testButtons, testCamps]
 TESTS.forEach(f => f())
 console.log(`lands: rules, both lands, ground, restarts and refusals hold; at most ${most} soldiers`)
 const real = fs.readFileSync, flat = f => read(f).replace(/\r/g, '')

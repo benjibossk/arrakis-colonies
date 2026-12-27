@@ -724,7 +724,8 @@ function vetMeeting(s, d, who, p, m, men, en, ix, follow) {
   if (m.kin == 'alive') {
     let kin = ix.kin[m.id]
     if (kin && !mm.met && followGap(kin, p) <= VET_JOIN) mm.met = true
-    if (kin) kin.setInvulnerable(!mm.met)
+    // on 'hold' alone he chases up to 12 blocks, and meets the enemies by himself
+    if (kin) { kin.setInvulnerable(!mm.met); kin.setNoAi(!mm.met) }
     if (kin && mm.met) follow.push(kin)
     else if (!kin) vetSoldier(s, ix, enemy, 'ours', at(4), 'hold', null, `CustomName:'${JSON.stringify(TO('vet.who.brother', TO('vet.name.' + m.key)))}',Invulnerable:1b,${tags('vet_kin')}`)
   }
