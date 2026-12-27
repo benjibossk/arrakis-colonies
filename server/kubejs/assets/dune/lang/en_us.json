@@ -7925,6 +7925,7 @@
   "dune.lnd.go.fight": "Attack: %s",
   "dune.lnd.go.hunt": "Men are coming for you!",
   "dune.lnd.fight.warn": "The guns are loading. Take cover!",
+  "dune.lnd.fight.wait": "Your soldiers wait for the shells to fall.",
   "dune.lnd.fight.bound": "Your side moves forward.",
   "dune.lnd.fight.assault": "To the battery! Finish them.",
   "dune.lnd.fight.back": "Nobody is there. The operation stops. You can start again.",

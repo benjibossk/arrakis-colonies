@@ -488,6 +488,8 @@ Rules in `dune_leaders_engine.js`, game link in `dune_leaders.js`, tests in `too
 
 **What the third trial measured (Habbanya, worm and storms on, a script that plays worse than a person).** Without preparation: lost (693 s). Normal: lost (671 s). Good: won in 629 s, 9 men lost out of the reserve. No standstill over 18 s, 3.4 to 5.6 ms a tick. The squad follows a step back when no enemy comes along, not always otherwise. An iron sword does not last a whole battle: bring two. Commands helped the script to aim, to walk and to heal before the fight, so these three games decide no figure either.
 
+**What the trial of the Basin measured (three walls, a script helped by commands, worm called off for the fight).** Won in 4 minutes 45, the player down once, all six soldiers lost: five of them in one volley, because the squad left its wall one second after the guns began to load. Since then the squad behind walls waits when the shells would catch it in the open, and says so. This correction has not been played yet. 3.0 to 3.6 ms a tick.
+
 **What the simulation says (100 runs each, not the game).** On the old rules it gives the same wins, falls and total length, but 25 to 40 % too much fighting time, too many of our losses against well armed posts, never the 97 s, and a surrounded player who strikes lives longer than in the trial. Share of wins, for a player as clumsy as the trial's; none, normal, good preparation = 0, 2, 4 orders added, with no, half, all of the captains won over and the signals cut:
 
 | Players | Before: none / normal / good | After: none / normal / good |

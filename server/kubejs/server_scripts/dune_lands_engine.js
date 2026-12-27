@@ -231,6 +231,7 @@ function landsLaunch(op) {
   op.leg = 0
   op.moved = op.t
   op.salvo = LANDS_SALVO
+  op.waits = false
   op.away = 0
   op.assault = false
   op.mark = ''
@@ -252,7 +253,7 @@ function landsBack(op) {
   delete op.pit
 }
 // One second. x: { near, leg (0 to 3, the furthest cover where a player stands), close (a player at the battery) }
-// Gives what happened: warn, salvo (aimed, lost), bound, assault, stuck, drawn, back, won, lost
+// Gives what happened: warn, salvo (aimed, lost), bound, wait (the squad lets the shells fall first), assault, stuck, drawn, back, won, lost
 function landsCross(op, x, rnd) {
   const out = []
   if (!x.near) {
@@ -270,7 +271,11 @@ function landsCross(op, x, rnd) {
       if (still == 'drawn') { landsBack(op); return out }
     }
   } else {
-    if (x.leg > op.leg && op.t - op.moved >= LANDS_BOUND) { op.leg++; op.moved = op.t; out.push({ what: 'bound', leg: op.leg }) }
+    if (x.leg > op.leg && op.t - op.moved >= LANDS_BOUND) {
+      // behind walls, nobody leaves when the shells would fall before the next wall: said once, then they go after the shells
+      if (op.plan != 'wall' || op.salvo > LANDS_BOUND) { op.leg++; op.moved = op.t; op.waits = false; out.push({ what: 'bound', leg: op.leg }) }
+      else if (!op.waits) { op.waits = true; out.push({ what: 'wait' }) }
+    }
     op.salvo--
     if (op.salvo == LANDS_WARN) out.push({ what: 'warn' })
     if (op.salvo <= 0) {

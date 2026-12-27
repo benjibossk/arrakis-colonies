@@ -7925,6 +7925,7 @@
   "dune.lnd.go.fight": "进攻:%s",
   "dune.lnd.go.hunt": "有人来追杀您!",
   "dune.lnd.fight.warn": "火炮正在装填。快隐蔽!",
+  "dune.lnd.fight.wait": "您的士兵正在等待炮击结束。",
   "dune.lnd.fight.bound": "您这一方向前推进。",
   "dune.lnd.fight.assault": "冲向炮台!结束战斗。",
   "dune.lnd.fight.back": "没有人在场。行动停止。您可以重新开始。",

@@ -249,7 +249,8 @@ function game(swap) {
   // the brother keeps under cover until they reach him, then he fights and can fall
   const kin = tagged(w, 'vet_kin')[0]
   kill(w, api, kin); assert(man(2).kin == 'alive' && kin.order == 'hold', 'nobody strikes him under cover')
-  p.x = kin.x + 5; run(2); assert(!kin.isInvulnerable() && kin.order == 'follow', 'he comes out')
+  assert(kin.isNoAi(), 'he goes to the enemies by himself')
+  p.x = kin.x + 5; run(2); assert(!kin.isInvulnerable() && !kin.isNoAi() && kin.order == 'follow', 'he comes out')
   p.x = man(2).meet.x; p.z = man(2).meet.z; run(1)
   kill(w, api, tagged(w, 'vet_foe')[0]); assert.strictEqual(man(2).left, 1)
   api = start(); link(); run(6)
@@ -535,6 +536,8 @@ m('the news is not saved', V, '    vetPut(s, d)\n    news.forEach', '    news.fo
 m('known camps are not avoided', V, 'if (c.dim == FRONT_DIM) all.push', 'if (false) all.push', () => camps(false))
 m('guards seen on the way are not avoided', V, 'if (m.meet.set && !bad) return false', 'if (m.meet.set) return false', () => camps(true))
 m('the brother is struck before they reach him', V, 'kin.setInvulnerable(!mm.met)', 'kin.setInvulnerable(false)', () => game())
+m('the brother leaves his cover alone', V, 'kin.setNoAi(!mm.met)', '', () => game())
+m('the brother comes out but stands still', V, 'kin.setNoAi(!mm.met)', 'kin.setNoAi(true)', () => game())
 m('the brother never comes out', V, 'if (kin && !mm.met && followGap(kin, p) <= VET_JOIN) mm.met = true', '', () => game())
 m('the first ground is taken', V, 'if (!best || (mark > VET_FLAT && far > VET_LAST)) return false', 'best = m.meet', () => places())
 m('a ground that is not loaded', V, 'if (!vetLoaded(s, x + i, z + j)) return -1', '', () => places())

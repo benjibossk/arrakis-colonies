@@ -7925,6 +7925,7 @@
   "dune.lnd.go.fight": "攻撃: %s",
   "dune.lnd.go.hunt": "追っ手が来ます。",
   "dune.lnd.fight.warn": "砲が装填中です。隠れてください。",
+  "dune.lnd.fight.wait": "味方の兵は砲撃がやむのを待っています。",
   "dune.lnd.fight.bound": "味方が前進します。",
   "dune.lnd.fight.assault": "砲台へ。とどめを刺してください。",
   "dune.lnd.fight.back": "誰もいません。作戦は止まりました。やり直せます。",
