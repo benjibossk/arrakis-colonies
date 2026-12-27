@@ -265,6 +265,7 @@ function chrPass(s, p, how, under) {
   if (r.took.length) chrTell(s, t, TR('chr.seized').color('red'))
   if (r.end) { chrTell(s, t, (chrCrates(t) ? TR('chr.turned') : TR('chr.turned.empty')).color('yellow')); chrAbandon(s, t, 0.75); return }
   chrTell(s, t, (r.caught ? TR('chr.caught', String(r.lost)) : how == 'declare' ? TR('chr.passed', String(r.solari)) : TR('chr.slipped')).color(r.caught ? 'red' : 'green'))
+  if (r.owed > 0) chrTell(s, t, TR('chr.owed', String(r.owed)).color('gold'))
   chrTeam(s, t).forEach(q => chrRoad(s, q, t))
 }
 function chrCarry(s, p, k) {

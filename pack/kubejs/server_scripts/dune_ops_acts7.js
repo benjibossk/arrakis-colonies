@@ -71,7 +71,9 @@ function m10Second(s, run, step, at, players, dt) {
     if (step.kind == 'survey') m10Ask(st, close)
   }
   opsMem.m10now = step.kind
-  const near = players.filter(p => opsFar(p, at) <= OPS_WAKE && !p.isSpectator())
+  opsMem.m10heart = m10Heart(st, at)
+  const near = players.filter(p => opsFar(p, opsMem.m10heart) <= OPS_WAKE && !p.isSpectator())
+  if (step.kind == 'press') m10Hush(s, near)
   if (!near.length) return true
   if (step.kind == 'press') return m10Commanding(s, run, st, step, at, near, dt)
   if (step.kind == 'dome') return m10Breaking(s, run, st, step, at, near, dt)
@@ -80,8 +82,12 @@ function m10Second(s, run, step, at, players, dt) {
 }
 function m10Begin(s, run, step, at) {
   if (step.kind == 'press') {
-    let turn = m10Road(s, at)
-    return turn < 0 ? null : m10Press(run, turn, opsGuards(step, run.n, run.diff))
+    let road = m10Road(s, at)
+    if (!road) return null
+    let st = m10Press(run, road.turn, opsGuards(step, run.n, run.diff))
+    st.dx = road.dx
+    st.dz = road.dz
+    return st
   }
   if (step.kind == 'dome') return m10Dome(run, opsSpot(s, at, 4), opsGuards(step, run.n, run.diff))
   if (step.kind == 'gale') return m10Gale(run, m10Spread(s, at, M10_SPOTS[m10Size(run.n)]))
@@ -90,17 +96,25 @@ function m10Begin(s, run, step, at) {
 }
 
 // ---------- press ----------
-// The most level of eight roads through the place, never by water; -1 while the ground is not loaded
+// The ground of the three lines (m10Ground): the deep desert has cliffs and pools, so it is looked for around the place
 function m10Road(s, at) {
-  let best = -1, least = 1e9
-  for (let turn = 0; turn < 8; turn++) {
-    let list = [-40, -32, -24, -16, -8, 0, 8, 16].map(n => m10Point({ turn: turn }, at, n))
-    if (list.some(c => !opsLoaded(s, c))) continue
-    let ys = list.map(c => opsHigh(s, at, c.x, c.z)), wet = list.filter((c, i) => String(s.getLevel(at.dim).getBlock(c.x, ys[i] - 1, c.z).id) == 'minecraft:water').length
-    let cost = Math.max.apply(null, ys) - Math.min.apply(null, ys) + wet * 20
-    if (cost < least) { least = cost; best = turn }
-  }
-  return best
+  return m10Ground(at, (x, z) => {
+    if (!opsLoaded(s, { dim: at.dim, x: x, z: z })) return null
+    let y = opsHigh(s, at, x, z)
+    return { y: y, wet: String(s.getLevel(at.dim).getBlock(x, y - 1, z).id) == 'minecraft:water' }
+  })
+}
+// The middle of the act: the lines of a press may stand some way off the place of the card
+const m10Heart = (st, at) => st && st.turn !== undefined && st.squads ? { dim: at.dim, x: at.x + (st.dx || 0), z: at.z + (st.dz || 0) } : at
+// While the two squads are commanded, the din of their fight is not worm sign: a worm would swallow them where they were
+// ordered to stand (dune_landing.js, wormSpares)
+function m10Spares(p) {
+  const at = opsMem.m10heart
+  return opsMem.m10now == 'press' && !!at && opsFar(p, at) <= OPS_WAKE
+}
+function m10Hush(s, players) {
+  if (typeof wormRuns == 'undefined') return
+  players.forEach(p => { if (wormRuns[String(p.uuid)]) wormLost(s, String(p.uuid), p, null) })
 }
 // Squads and guards as many as they should be
 function m10Muster(s, run, st, step, at) {
@@ -126,6 +140,7 @@ function m10March(s, run, st, at, i) {
   const post = m10Post(st, at, i), flank = st.squads[i].job == 'flank'
   m10Mine(s, run, st, 'dop_sq' + i).forEach((en, k) => {
     const x = post.x + k * 2 - 2, z = post.z
+    if (!flank && Math.hypot(en.x - x, en.z - z) <= 2.5) return
     en.setTarget(null)
     en.frontOrder(flank ? 'attack' : 'hold', x, opsHigh(s, post, x, z), z, '')
   })
@@ -146,24 +161,36 @@ function m10Commanding(s, run, st, step, at, players, dt) {
     opsMem.ready.m10 = true
     opsSweep(s, opsLoad(s)) // those of before the restart first, or there are two of each for five seconds
     st.squads.forEach(q => { q.job = 'rest'; q.hits = 0 })
+    st.idle = 0 // and the guards start counting again: the time before is not held against anyone
+    st.raids = 0
     m10Muster(s, run, st, step, at)
     m10Report(s, st, players)
     return true
   }
   const squads = [0, 1].map(i => m10Keep(m10Mine(s, run, st, 'dop_sq' + i), st.squads[i].men)), line = m10Keep(m10Mine(s, run, st, 'dop_line'), st.left)
   if (m10Missing(line.length < st.left || squads.some((men, i) => men.length < st.squads[i].men))) m10Muster(s, run, st, step, at)
+  // who holds a post may step out after a man near him (12 blocks, Soldier.java): he still covers from there
   const there = squads.map((men, i) => {
     const post = m10Post(st, at, i)
-    return men.length > 0 && men.filter(en => Math.hypot(en.x - post.x, en.z - post.z) <= 9).length * 2 > men.length
+    return men.length > 0 && men.filter(en => Math.hypot(en.x - post.x, en.z - post.z) <= (st.squads[i].job == 'flank' ? 9 : 13)).length * 2 > men.length
   })
   opsMem.m10there = there
+  m10Stand(s, st, at, squads, line)
   const does = m10Pressing(run, dt, there), pinned = m10Pinned(st, there)
   does.shot.forEach(i => {
     let men = m10Mine(s, run, st, 'dop_sq' + i)
     if (men.length > st.squads[i].men) men[0].discard()
     s.tell(TR('m10.press.shot', String(i + 1), String(st.squads[i].men)).color('red'))
   })
+  does.raided.forEach(i => {
+    let men = m10Mine(s, run, st, 'dop_sq' + i)
+    if (men.length > st.squads[i].men) men[0].discard()
+    s.tell(TR('m10.press.raid', String(i + 1), String(st.squads[i].men)).color('red'))
+  })
+  if (does.warn) s.tell(TR('m10.press.idle').color('red'))
   if (does.lost) { s.tell(TR('m10.press.lost').color('red')); return false }
+  does.back.forEach(i => s.tell(TR('m10.press.back', String(i + 1)).color('green')))
+  if (does.back.length) { m10Muster(s, run, st, step, at); m10Report(s, st, players) }
   does.spent.forEach(i => {
     s.tell(TR('m10.press.spent', String(i + 1)).color('red'))
     m10March(s, run, st, at, i)
@@ -172,18 +199,28 @@ function m10Commanding(s, run, st, step, at, players, dt) {
   // those who were pushed aside go back to their post
   if (opsMem.clock % 5 == 0) [0, 1].forEach(i => { if (st.squads[i].men && !there[i]) m10March(s, run, st, at, i) })
   if (pinned && opsMem.clock % 2 == 0) {
-    line.forEach(en => en.potionEffects.add('minecraft:slowness', 60, 2, false, false))
     let c = m10Point(st, at, m10LineAt(st) - 1)
     m8Dust(s, st.dim, c.x + 0.5, opsHigh(s, at, c.x, c.z) + 1, c.z + 0.5, 'crit', 20)
   }
   players.forEach(p => p.setStatusMessage(TR(pinned ? 'm10.press.pinned' : 'm10.press.free', String(st.left), String(Math.round(st.squads[0].breath)), String(Math.round(st.squads[1].breath))).color(pinned ? 'green' : 'red')))
   return true
 }
+// Who holds a post stands there: no soldier with a blade runs off to the enemy while he is to shoot, to rest or to keep a
+// line. Who has been pushed away from it forgets the fight and walks back
+function m10Stand(s, st, at, squads, line) {
+  const still = en => en.potionEffects.add('minecraft:slowness', 40, 6, false, false)
+  squads.forEach((men, i) => {
+    if (st.squads[i].job == 'flank') return
+    const post = m10Post(st, at, i)
+    men.forEach(en => { if (Math.hypot(en.x - post.x, en.z - post.z) <= 3.5) still(en); else en.setTarget(null) })
+  })
+  line.forEach(en => { if (Math.abs(m10Off(st, at, en.x, en.z)) <= 3) still(en); else en.setTarget(null) })
+}
 function m10SendCmd(s, p, i, job) {
   const data = opsLoad(s), run = data.run, st = opsLive(data) && opsNow(run).kind == 'press' ? m10State(run) : null
   if (!st) { p.tell(TR('op.nothing').color('gray')); return }
   const at = run.places[opsNow(run).place]
-  if (opsFar(p, at) > OPS_WAKE) { p.tell(TR('op.too_far').color('red')); return }
+  if (opsFar(p, m10Heart(st, at)) > OPS_WAKE) { p.tell(TR('op.too_far').color('red')); return }
   const out = m10Order(run, i, job)
   if (out == 'no') return
   if (out == 'gone' || out == 'breath') { p.tell(TR('m10.press.' + out).color('red')); return }
@@ -411,8 +448,12 @@ EntityEvents.beforeHurt(e => {
     let pinned = m10Pinned(st, opsMem.m10there || [false, false]), hit = ours(v) && v.getTags().contains('dop_line') == true, shot = ours(foe) && foe.getTags().contains('dop_line') == true
     // a squad that covers keeps the heads down, it does not aim
     if (hit && !player) stop = [0, 1].some(i => st.squads[i].job != 'flank' && foe.getTags().contains('dop_sq' + i) == true)
+    // a squad that is not going round stays behind its own cover: nothing of the line reaches it
+    if (!stop && shot) stop = [0, 1].some(i => st.squads[i].job != 'flank' && v.getTags().contains('dop_sq' + i) == true)
     // one blow in three against a line behind its cover, and one in three from a line that is pinned
     if (!stop && (hit && !pinned || shot && pinned)) stop = (opsMem.m10blow = (opsMem.m10blow || 0) + 1) % 3 != 0
+    // taken from the side while their heads are down: a guard falls in four blows of the squad at most
+    if (!stop && hit && !player && pinned) e.damage = Math.max(e.damage * 2, v.getMaxHealth() / 4)
     why = 'm10.press.covered'
   }
   if (!stop) return
@@ -444,7 +485,9 @@ EntityEvents.death(e => {
     if (out == 'over') m10Thanks(s, run, 'press.clean')
   } else if (tags.contains('dop_sq') == true) {
     let i = tags.contains('dop_sq0') == true ? 0 : 1
-    if (m10Shot(run, i) == 'lost') { s.tell(TR('m10.press.lost').color('red')); opsLose(s, data, true); return }
+    let out = m10Shot(run, i)
+    if (out == 'lost') { s.tell(TR('m10.press.lost').color('red')); opsLose(s, data, true); return }
+    if (out == 'shot') s.tell(TR('m10.press.fell', String(i + 1), String(st.squads[i].men)).color('red'))
   } else if (tags.contains('dop_dome') == true) { if (st.left > 0) st.left-- } else return
   if (m10Done(run)) { opsAdvance(s, data, false); return }
   opsSave(s, data)

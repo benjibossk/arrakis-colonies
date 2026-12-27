@@ -224,7 +224,7 @@ assert.deepStrictEqual(want.filter(k => !lang['dune.' + k]), [])
   const R = vm.createContext({ Math, Object, JSON, String, Number })
   vm.runInContext(fs.readFileSync(path.join(root, 'dune_ops_engine.js'), 'utf8') + '\n' + fs.readFileSync(path.join(root, 'dune_story_r0.js'), 'utf8') + `
 this.api = { M10_BREATH, M10_EXPOSED, M10_MEN, M10_LINES, M10_DOME, M10_QUICK, M10_LULL, M10_WARN, M10_GUST, M10_WORK, M10_WRONG, M10_CELL, m10Cells,
-  m10State, m10Press, m10Order, m10Pressing, m10Pinned, m10Fell, m10Dome, m10Need, m10Shields, m10Refused, m10Doming,
+  m10State, m10Ground, m10Point, M10_WAIT, M10_RAID, M10_AGAIN, M10_RETURN, M10_FLAT, m10Press, m10Order, m10Pressing, m10Pinned, m10Fell, m10Dome, m10Need, m10Shields, m10Refused, m10Doming,
   m10Gale, m10Blowing, m10Caught, m10Working, m10Shelter, m10Misses, m10Upwind, m10Map, m10Side, m10Fits, m10Survey, m10Stake }`, R)
   const X = R.api, of = n => ({ id: 'x', way: 'a', step: 0, n: n || 1, diff: 'standard', flags: [] }), both = [true, true]
   // press: covering costs breath and hurts nobody; a squad that goes round uncovered loses a man, covered it does not
@@ -234,7 +234,7 @@ this.api = { M10_BREATH, M10_EXPOSED, M10_MEN, M10_LINES, M10_DOME, M10_QUICK, M
   assert.strictEqual(X.m10Order(run, 1, 'flank'), 'flank')
   assert(!X.m10Pinned(st, [false, true]), 'who has not arrived covers nobody')
   for (let i = 1; i < X.M10_BREATH; i++) assert.strictEqual(X.m10Pressing(run, 1, both).shot.length, 0, 'covered')
-  assert.deepStrictEqual(plain(X.m10Pressing(run, 1, both)), { spent: [0], shot: [], lost: false })
+  assert.deepStrictEqual(plain(X.m10Pressing(run, 1, both)), { spent: [0], shot: [], back: [], raided: [], warn: false, lost: false })
   assert.strictEqual(X.m10Order(run, 0, 'cover'), 'breath')
   for (let i = 1; i < X.M10_EXPOSED; i++) assert.strictEqual(X.m10Pressing(run, 1, both).shot.length, 0)
   assert.deepStrictEqual(plain(X.m10Pressing(run, 1, both).shot), [1], 'in the open')
@@ -251,6 +251,41 @@ this.api = { M10_BREATH, M10_EXPOSED, M10_MEN, M10_LINES, M10_DOME, M10_QUICK, M
   for (let i = 1; i <= X.M10_LINES * 3; i++) assert.strictEqual(X.m10Fell(run), i == X.M10_LINES * 3 ? 'over' : i % 3 ? '' : 'line')
   assert(st.squads[1].men == X.M10_MEN && run.flags.join() == 'press.clean')
   assert.strictEqual(X.m10Fell(run), '', 'a line falls once')
+  // press: squads that are given nothing to do are found by the guards, and the mission is lost; an order starts the wait anew
+  run = of()
+  st = X.m10Press(run, 0, 3)
+  let seconds = 0, warned = 0, raided = 0, does = { lost: false }
+  for (; !does.lost && seconds < 1000; seconds++) {
+    does = X.m10Pressing(run, 1, both)
+    if (does.warn) warned = seconds + 1
+    raided += does.raided.length
+  }
+  assert(warned == X.M10_WAIT && raided == 2 * X.M10_MEN && seconds == X.M10_RAID + (2 * X.M10_MEN - 1) * X.M10_AGAIN, `no order: ${warned} ${raided} ${seconds}`)
+  run = of()
+  st = X.m10Press(run, 0, 3)
+  for (let i = 0; i < 1000; i++) {
+    if (i % 80 == 0) X.m10Order(run, 0, 'cover')
+    if (i % 80 == 20) X.m10Order(run, 0, 'rest')
+    assert.strictEqual(X.m10Pressing(run, 1, both).raided.length, 0, 'somebody who gives orders is not raided')
+  }
+  // a fallen squad is made up again while the other one holds, never when both are gone
+  st.squads[0].men = 0
+  X.m10Order(run, 1, 'cover')
+  for (let i = 1; i < X.M10_RETURN; i++) assert.strictEqual(X.m10Pressing(run, 1, both).back.length, 0)
+  assert.deepStrictEqual(plain(X.m10Pressing(run, 1, both).back), [0])
+  assert(st.squads[0].men == 1 && X.m10Order(run, 0, 'flank') == 'flank')
+  // the ground of the lines: a cliff and water are walked around, ground that is not loaded is never taken
+  const flats = { dim: 'd', x: 0, z: 0 }
+  const whole = road => { let out = []; for (let a = -40; a <= 16; a += 4) for (let b = -6; b <= 6; b += 6) out.push(X.m10Point(road, flats, a, b)); return out }
+  const cliff = (x, z) => ({ y: x > -20 ? 99 : 87, wet: false })
+  let road = X.m10Ground(flats, cliff)
+  assert(road && new Set(whole(road).map(c => cliff(c.x, c.z).y)).size == 1, 'a road across the cliff: ' + JSON.stringify(road))
+  const pool = (x, z) => ({ y: 65, wet: Math.abs(x) < 24 && Math.abs(z) < 24 })
+  road = X.m10Ground(flats, pool)
+  assert(road && whole(road).every(c => !pool(c.x, c.z).wet), 'a road through water: ' + JSON.stringify(road))
+  assert.strictEqual(X.m10Ground(flats, () => null), null)
+  road = X.m10Ground(flats, (x, z) => x > 30 ? null : { y: 65, wet: false })
+  assert(whole(road).every(c => c.x <= 30))
   // dome: slow gets in, fast does not, nobody is locked in; no blow goes through; the projector asks for more seconds of a larger group
   run = of()
   st = X.m10Dome(run, [0, 65, 0], 2)

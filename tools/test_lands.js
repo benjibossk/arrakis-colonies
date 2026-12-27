@@ -783,3 +783,8 @@ console.log(`lands ok, ${DEFECTS.length} defects put back and all seen`)
   if (!shown(true, null)) throw new Error('the war table does not show the open lands')
   if (!shown(false, {})) throw new Error('the war table loses an operation already begun')
 }
+// the operator is told what /dune_lands on and off did
+{
+  const source = fs.readFileSync(require('path').join(__dirname, '../server/kubejs/server_scripts/dune_lands.js'), 'utf8')
+  assert(/putBoolean\('dune_lands_on', what == 'on'\)\s*c\.source\.sendSuccess\(TR\('lnd\.switch\.' \+ what\), true\)/.test(source), '/dune_lands on|off says nothing')
+}

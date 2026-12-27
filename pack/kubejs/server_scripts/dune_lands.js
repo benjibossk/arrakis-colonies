@@ -842,6 +842,7 @@ ServerEvents.commandRegistry(e => {
   Array.from(['on', 'off']).forEach(what => {
     root = root.then(C.literal(what).requires(x => x.hasPermission(2)).executes(c => {
       c.source.server.persistentData.putBoolean('dune_lands_on', what == 'on')
+      c.source.sendSuccess(TR('lnd.switch.' + what), true)
       return 1
     }))
   })

@@ -326,7 +326,7 @@ const LandResource = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const LandKey = Java.loadClass('net.minecraft.resources.ResourceKey')
 const LandRegistries = Java.loadClass('net.minecraft.core.registries.Registries')
 
-function wormSpares(p) { return landSpared[String(p.uuid)] > p.server.getTickCount() }
+function wormSpares(p) { return landSpared[String(p.uuid)] > p.server.getTickCount() || typeof m10Spares == 'function' && m10Spares(p) }
 
 EntityEvents.death(e => {
   if (e.entity.isPlayer()) landDied[String(e.entity.uuid)] = String(e.entity.level.dimension)

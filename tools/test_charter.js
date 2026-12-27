@@ -141,8 +141,10 @@ function testChoices(R) {
   const x = signed(R, 'caladan', { rice: 4 })
   R.chrGo(x.d, x.t, false, CALM, 1, 0)
   x.t.state = 'customs'
-  assert.strictEqual(R.chrCustoms(x.d, x.t, 'declare', '', 0).why, '')
+  const unpaid = R.chrCustoms(x.d, x.t, 'declare', '', 0)
+  assert.strictEqual(unpaid.why, '')
   assert(x.o.debt > 0 && x.t.state == 'road')
+  assert.strictEqual(unpaid.owed, x.o.debt, 'the gate does not say what it wrote down')
 }
 
 // ---------- the merchants ----------
@@ -567,6 +569,7 @@ function testAround() {
   seconds(w, api, 3)
   api.click(a, 'declare')
   assert(person(a).debt > 120, 'a duty that nobody pays')
+  assert(a.told.includes('chr.owed'), 'the captain is not told that the duty went to the debt')
   assert.strictEqual(trip(a).state, 'road')
   api.click(b, 'carry rice')
   assert.strictEqual(trip(a).hands.rice, b.uuid)

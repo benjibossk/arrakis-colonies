@@ -19,7 +19,7 @@ function mob(w, dim, type, x, y, z, tags) {
   const m = { uuid: 'm' + w.now + (w.born = (w.born || 0) + 1), type, x, y, z, dim, alive: true, order: 'hold', target: null, driver: null, nbt: null, ejectPassengers: () => { m.driver = null }, getControllingPassenger: () => m.driver,
     getPassengers: () => ({ isEmpty: () => !m.driver }), teleportTo: (a, b, c) => { m.x = a; m.y = b; m.z = c },
     isPlayer: () => false, getTags: () => ({ contains: t => tags.indexOf(t) >= 0 }), isAlive: () => m.alive, discard: () => { m.alive = false; w.mobs.splice(w.mobs.indexOf(m), 1) },
-    frontOrderName: () => m.order, frontOrder: (o, a, b, c) => { m.order = o; m.goal = [a, c]; m.orders = (m.orders || 0) + 1; if (o == 'attack') { m.x = a; m.z = c } },
+    frontOrderName: () => m.order, getMaxHealth: () => 20, frontOrder: (o, a, b, c) => { m.order = o; m.goal = [a, c]; m.orders = (m.orders || 0) + 1; if (o == 'attack') { m.x = a; m.z = c } },
     hasLineOfSight: () => true, getTarget: () => m.target, setTarget: t => { m.target = t }, addTag: t => { if (tags.indexOf(t) < 0) tags.push(t) }, potionEffects: { add: e => { m.effects = (m.effects || []).concat([e]) } }, distanceToEntity: p => p.dim == m.dim ? Math.hypot(p.x - m.x, p.z - m.z) : 1e9, tags }
   w.mobs.push(m)
   return m
@@ -91,7 +91,7 @@ function boot(w) {
     ItemEvents: { entityInteracted: hook('talk') }, ServerEvents: { tick: hook('tick'), commandRegistry() {} } }
   vm.createContext(box)
   vm.runInContext(planets + '\n' + ['dune_eras_engine.js', 'dune_ops_engine.js'].concat(stories, ['dune_follow.js', 'dune_ops.js', 'dune_ops_acts.js', 'dune_ops_acts4.js', 'dune_ops_acts5.js', 'dune_ops_acts6.js', 'dune_ops_acts7.js']).map(src).join('\n') +
-    '\nthis.X = { opsGuards, M10_LINES, M10_MEN, M10_BREATH, M10_EXPOSED, M10_DOME, M10_QUICK, M10_WORK, M10_LULL, M10_WARN, M10_GUST, M10_WRONG, M10_STAKES, M10_SPOTS, M10_CELL, m10State, m10Point, m10LineAt, m10Post, m10Press, m10Order, m10Pressing, m10Pinned, m10Fell, m10Dome, m10Need, m10Inside, m10Shields, m10Refused, m10Doming, m10Gale, m10Blowing, m10Caught, m10Working, m10Shelter, m10Misses, m10Ready, m10Upwind, m10Cells, m10Map, m10Side, m10Survey, m10Stake, m10Fits, m10SendCmd, m10StakeCmd, M9_WINDS, M9_LEGS, M9_TRIES, M9_ROAD, M9_GONE, M9_QUICK, M9_COVER, M9_NEAR, M9_CALL, M9_HIDE, M9_MARK, m9Course, m9North, m9Reads, m9Mark, m9MarkCmd, m9Chase, m9Links, m9Post, m9Running, m9Rope, m9Ambush, m9Along, m9Road, m9Marching, m9Signal, m9Column, m9Group, m9Trio, m9Men, m9Outs, m9Rings, m9Standing, m9Covered, m9Fell, m9Alive, OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work, m7TermsCmd, m7Terms, m7Offer, m7Set, m7Slip, m7Wanted, m7Bury, m7Rod, M7_OFFERS, M7_CLAUSES, opsSteps, m7Refuses, m7Share, m7Hand, m7Relay, m7Light, m7Dark, m7Tail, m7Watch, m7Power, m7Turning, m7Done, m8SendCmd, m8SpoilCmd, m8ThumpCmd, m8Side, m8Faces, m8Knows, m8Coming, m8Loud, m8Need, m8Stare, m8Sentries, m8Walking, m8Reach, m8Drum, m8Cross, m8Posts, m8Spy, m8Bout, m8Accept, m8Fencing, m8Strike, m8Thump, m8OnWay, m8Stand, m8Fighting, m8Waiting, m8Waves, M8_SPOILS, M8_KNOWN }', box)
+    '\nthis.X = { opsGuards, m10Spares, m10Road, M10_WAIT, M10_RAID, M10_AGAIN, M10_LINES, M10_MEN, M10_BREATH, M10_EXPOSED, M10_DOME, M10_QUICK, M10_WORK, M10_LULL, M10_WARN, M10_GUST, M10_WRONG, M10_STAKES, M10_SPOTS, M10_CELL, m10State, m10Point, m10LineAt, m10Post, m10Press, m10Order, m10Pressing, m10Pinned, m10Fell, m10Dome, m10Need, m10Inside, m10Shields, m10Refused, m10Doming, m10Gale, m10Blowing, m10Caught, m10Working, m10Shelter, m10Misses, m10Ready, m10Upwind, m10Cells, m10Map, m10Side, m10Survey, m10Stake, m10Fits, m10SendCmd, m10StakeCmd, M9_WINDS, M9_LEGS, M9_TRIES, M9_ROAD, M9_GONE, M9_QUICK, M9_COVER, M9_NEAR, M9_CALL, M9_HIDE, M9_MARK, m9Course, m9North, m9Reads, m9Mark, m9MarkCmd, m9Chase, m9Links, m9Post, m9Running, m9Rope, m9Ambush, m9Along, m9Road, m9Marching, m9Signal, m9Column, m9Group, m9Trio, m9Men, m9Outs, m9Rings, m9Standing, m9Covered, m9Fell, m9Alive, OPS, OPS_PLACES, CHAPTERS, DV_PLANETS, opsLoad, opsNow, opsReach, opsOrigin, opsStartCmd, opsGiveCmd, opsStopCmd, opsOperator, opsLoads, opsMissing, opsCard, opsAround, m3Shows, m3Dir, m3Work, m7TermsCmd, m7Terms, m7Offer, m7Set, m7Slip, m7Wanted, m7Bury, m7Rod, M7_OFFERS, M7_CLAUSES, opsSteps, m7Refuses, m7Share, m7Hand, m7Relay, m7Light, m7Dark, m7Tail, m7Watch, m7Power, m7Turning, m7Done, m8SendCmd, m8SpoilCmd, m8ThumpCmd, m8Side, m8Faces, m8Knows, m8Coming, m8Loud, m8Need, m8Stare, m8Sentries, m8Walking, m8Reach, m8Drum, m8Cross, m8Posts, m8Spy, m8Bout, m8Accept, m8Fencing, m8Strike, m8Thump, m8OnWay, m8Stand, m8Fighting, m8Waiting, m8Waves, M8_SPOILS, M8_KNOWN }', box)
   // those saved in the world come in again: a soldier of a mission of before the restart is refused
   w.mobs.slice().forEach(m => on.spawned.filter(h => h.type == 'dune_creatures:' + m.type).forEach(h => h.fn({ entity: m, cancel: () => m.discard() })))
   assert(!w.mobs.some(m => m.tags.indexOf('dop') >= 0), 'a soldier of before the restart is still there')
@@ -1535,8 +1535,60 @@ courses.forEach((c, i) => assert(courses.indexOf(c) == i || i < 6, ways[i].join(
   const foe = tagged(g, 'dop_line')[0]
   assert(g.hit(tagged(g, 'dop_sq0')[0], foe) && !g.hit(tagged(g, 'dop_sq1')[0], foe), 'cover pins, the flank strikes')
   assert(!g.hit(p, foe), 'a pinned line takes every blow')
+  // the worm leaves the fight alone, and the act says so to whoever calls it
+  assert(g.X.m10Spares(p), 'the worm is not told to leave the fight alone')
+  // who covers, and the guards of the line in play, fight from where they stand: called back, then held
+  const slowed = m => (m.effects || []).some(e => e == 'minecraft:slowness' || JSON.stringify(e).indexOf('slowness') >= 0)
+  for (const man of [tagged(g, 'dop_sq0')[0], tagged(g, 'dop_line')[0]]) {
+    g.second()
+    const home = [man.x, man.z]
+    man.x += 20
+    man.target = tagged(g, 'dop_sq1')[0]
+    g.second()
+    assert.strictEqual(man.target, null, 'a man who must stand runs after the enemy: ' + man.tags)
+    man.x = home[0]
+    man.z = home[1]
+    man.effects = []
+    g.second()
+    assert(slowed(man), 'a man at his post is not held there: ' + man.tags)
+  }
+  // the flank strikes hard at a pinned guard, and the guards do not reach who covers
+  const blow = (from, to) => { let stopped = false; const e = { entity: to, source: { actual: from, immediate: from }, damage: 3, cancel: () => { stopped = true } }; to.server = g.s; g.on.hurt.forEach(h => h.fn(e)); g.flush(); return stopped ? 0 : e.damage }
+  const guard = tagged(g, 'dop_line')[0]
+  assert.strictEqual(blow(tagged(g, 'dop_sq1')[0], guard), 6, 'the flank does not strike hard')
+  const three = man => blow(guard, man) + blow(guard, man) + blow(guard, man)
+  assert.strictEqual(three(tagged(g, 'dop_sq0')[0]), 0, 'who covers from his post is hit')
+  // men of the cover who have stepped out after the enemy, 11 blocks from their post, still pin the line
+  {
+    const post = g.X.m10Post(g.run().m10, g.run().places[X.opsNow(g.run()).place], 0), men = tagged(g, 'dop_sq0'), home = men.map(m => [m.x, m.z])
+    men.forEach(m => { m.x = post.x + 11; m.z = post.z })
+    g.second()
+    assert.strictEqual(blow(tagged(g, 'dop_sq1')[0], guard), 6, 'a cover that stepped forward pins nothing')
+    men.forEach((m, k) => { m.x = home[k][0]; m.z = home[k][1] })
+  }
+  assert(three(tagged(g, 'dop_sq1')[0]) > 0, 'who goes round is out of reach')
+  // a man of a squad who dies is announced
+  p.told.length = 0
+  g.s.tell = c => p.told.push(c)
+  g.kill(tagged(g, 'dop_sq1')[0], null)
+  assert(p.told.some(t => t.key == 'm10.press.fell'), 'a man dies and nothing is said')
+  g.X.m10SendCmd(g.s, p, 0, 'rest')
+  g.X.m10SendCmd(g.s, p, 1, 'rest')
+  for (let i = 0; i < X.M10_WAIT + 10; i++) g.second()
+  assert(g.run().m10.idle > X.M10_WAIT, 'the wait is not counted')
   g = again(g, p)
   assert(g.run().m10.squads.every(q => q.job == 'rest'), 'the squads wait for a new order')
+  assert(g.run().m10.idle < 10, 'the guards find the squads as soon as the server is back')
+  // no order at all: warned, then found by the guards, and the mission is over
+  ;[g, p] = first('press')
+  p.told.length = 0
+  g.s.tell = c => p.told.push(c)
+  for (let i = 0; i < X.M10_RAID + 8 * X.M10_AGAIN && g.run(); i++) g.second()
+  assert(!g.run(), 'somebody who gives no order does not lose')
+  assert(p.told.some(t => t.key == 'm10.press.idle') && p.told.some(t => t.key == 'm10.press.raid'), 'nothing is said to who gives no order')
+  assert(!g.X.m10Spares(p), 'the worm stays away after the act')
+  // the act keeps the worm away through wormSpares
+  assert(/function wormSpares\(p\) \{[^\n]*m10Spares\(p\)/.test(src('dune_landing.js')), 'the worm does not ask the act')
   ;[g, p] = first('dome')
   g.second(2)
   const spot = g.run().m10.spot, fast = () => p.told.filter(t => t.key == 'm10.dome.fast').length
