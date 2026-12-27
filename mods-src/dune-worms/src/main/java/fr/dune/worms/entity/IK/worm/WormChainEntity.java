@@ -79,6 +79,8 @@ public class WormChainEntity extends AbstractWormController {
     private int discardTimer = 0;
     private int noTargetEscapeTimer = 0;
     private boolean escaping = false;
+    /** Sent away by turnAway: it dives, and wounds nobody on its way down. */
+    boolean turnedAway = false;
     /** Coming from afar, half out of the sand. */
     private boolean surfacing = false;
     private int noPlayerDiscardTimer = 0;
@@ -564,6 +566,14 @@ public class WormChainEntity extends AbstractWormController {
         aggroTargetEntity = null;
         noTargetEscapeTimer = 0;
         isChasing = false;
+    }
+
+    /** For the scripts: the worm gives up its hunt and dives for good. False if it is ridden or maddened by a shield. */
+    public boolean turnAway() {
+        if (mounted || rageTicks > 0) return false;
+        turnedAway = true;
+        escaping = true;
+        return true;
     }
 
     private double rage() {

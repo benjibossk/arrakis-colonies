@@ -68,6 +68,7 @@ public class WormSegment extends AbstractIKSegment implements GeoEntity {
                 LivingEntity target = (LivingEntity) (collidingEntities.get(i));
                 // a rider is never hurt by the worm it rides
                 if (target.getVehicle() instanceof WormSegment) continue;
+                if (owner != null && owner.turnedAway) continue;
                 if (target.hurtTime == 0) {
                     Vec3 vec3 = (target.position().subtract(this.position())).normalize();
                     // No push without a wound: hurtTime stays at 0 for a target that cannot be hurt (creative, just respawned,

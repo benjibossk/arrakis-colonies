@@ -91,21 +91,19 @@ function testQuell() {
 // A worm already out of the sand: drawn away and gone, if his steps called it; the one after somebody else is not touched
 function testTurned() {
   const worm = (t, prey) => {
-    const en = { type: 'dune_worms:worm_chain', uuid: 'w' + prey, x: t.p.x + 30, y: 60, z: t.p.z, gone: false, aggroTargetEntity: { uuid: prey }, thumperTarget: null,
-      getTags: () => ({ isEmpty: () => true, contains: () => false }), isAlive() { return !en.gone }, discard() { en.gone = true }, lure(at) { if (en.mad) return; en.thumperTarget = at; en.aggroTargetEntity = null } }
+    const en = { type: 'dune_worms:worm_chain', uuid: 'w' + prey, x: t.p.x + 30, y: 60, z: t.p.z, gone: false, aggroTargetEntity: { uuid: prey }, away: false,
+      getTags: () => ({ isEmpty: () => true, contains: () => false }), isAlive() { return !en.gone }, discard() { en.gone = true }, turnAway() { if (en.mad) return false; return en.away = true } }
     t.w.entities.push(en); return en
   }
   const start = (up, mad) => { const t = open(707, {}, [], up); t.mine = worm(t, 'id-p0'); t.mine.mad = mad; t.other = worm(t, 'id-p9'); t.storm(); return t }
   const t = start({ 'id-p0': 1 })
-  assert(t.mine.thumperTarget && Math.hypot(t.mine.thumperTarget.x - t.p.x, t.mine.thumperTarget.z - t.p.z) > 300, 'the worm already out still hunts him')
-  assert(!t.other.thumperTarget, 'the worm of somebody else is drawn too')
+  assert(t.mine.away, 'the worm already out still hunts him')
+  assert(!t.other.away, 'the worm of somebody else is drawn too')
   assert(!t.mine.gone, 'it vanishes under his eyes')
-  t.mine.x += 200; t.run(2)
-  assert(t.mine.gone, 'it stays for ever once far away')
-  const slow = start({ 'id-p0': 1 }); slow.run(30)
-  assert(slow.mine.gone, 'a worm that does not leave stays')
+  t.run(30)
+  assert(t.mine.gone && !t.other.gone, 'a worm that does not leave stays')
   const machine = start({}); machine.run(30)
-  assert(!machine.mine.thumperTarget && !machine.mine.gone, 'the worm of a machine is forgiven')
+  assert(!machine.mine.away && !machine.mine.gone, 'the worm of a machine is forgiven')
   const mad = start({ 'id-p0': 1 }, true); mad.run(30)
   assert(!mad.mine.gone, 'a maddened worm is removed')
 }
@@ -205,8 +203,8 @@ const DEFECTS = [
   ['the worm already out still hunts', testTurned, CALM, ' if (typeof wormUp == \'object\' && wormUp[k]) landsLureOff(s, p, k)', ''],
   ['every worm drawn away', testTurned, CALM, " || String(prey.uuid) != k", ''],
   ['it never goes', testTurned, CALM, '  landsDrawnOff(s)\n', ''],
-  ['gone under his eyes', testTurned, CALM, 'if (near && ++d.n < LANDS_DRAWN_FOR) continue', ''],
-  ['a mad worm removed', testTurned, CALM, 'if (alive && d.en.thumperTarget)', 'if (alive)'],
+  ['gone under his eyes', testTurned, CALM, 'if (alive && ++d.n < LANDS_DIVED) continue', ''],
+  ['a mad worm removed', testTurned, CALM, 'if (en.turnAway()) landsDrawn', 'en.turnAway(); landsDrawn'],
   ['the worm of a machine forgiven', testStruck, 'dune_wormsign.js', "if (run.kind == 'walk' && !run.reach && !run.loud) wormUp[k] = 1", 'if (true) wormUp[k] = 1'],
   ['steps still heard', testWorm, 'dune_wormsign.js', "  if (kind == 'walk' && !loud && typeof landsCalm == 'function' && landsCalm(player)) return\n", ''],
   ['the harvester taken for steps', testWorm, 'dune_harvest.js', "callWorm(p, 'walk', null, true)", "callWorm(p, 'walk')"],
