@@ -280,7 +280,8 @@ function slsRoadCard(s, p, run) {
   }
   let roads = slsRoads(run.seed, run.walked)
   p.tell(TR('salusa.road.choose', String(run.walked.length + 1), String(SLS.legs)).color('white'))
-  slsButtons(s, p, roads.map((leg, i) => dvButton('salusa.button.road', 'gold', '/dune_salusa road ' + (i + 1), TO('salusa.leg.' + leg))))
+  roads.forEach((leg, i) => p.tell(TR('salusa.sign', String(i + 1), TR('salusa.sign.' + leg)).color('gray')))
+  slsButtons(s, p, roads.map((leg, i) => dvButton('salusa.button.way', 'gold', '/dune_salusa road ' + (i + 1), String(i + 1))))
 }
 function slsRoad(s, p, k) {
   let st = slsLoad(s), run = slsRunOf(st, p)
@@ -296,6 +297,8 @@ function slsEnter(s, st, run, p, id) {
   if (id == 'last') { slsSay(s, run, TR('salusa.last').color('gold')); return }
   slsSay(s, run, TR('salusa.leg.' + id).color('gold'))
   slsSay(s, run, TR('salusa.how.' + id).color('gray'))
+  let work = slsWorkOf(id)
+  if (work) slsSay(s, run, TR('salusa.work.' + work, String(SLS_WORKS[work].need)).color('aqua'))
   // the prisoners remember who kept his word to them
   if (id == 'cells' && slsBook(st, run.lead).pact == 'kept') slsSay(s, run, TR('salusa.memory.cell', String(run.leg.rules.order[0])).color('green'))
   if (id == 'rival' && slsBook(st, run.lead).pact == 'betrayed') slsSay(s, run, TR('salusa.memory.betrayed').color('red'))
@@ -373,12 +376,29 @@ function slsCarry(s, p) {
   slsSay(s, run, TR('salusa.bearer', String(p.username)).color('aqua'))
 }
 
+// ---------- the emergency works ----------
+// what of the work still stands
+const slsLaid = (s, run) => (run.leg.work || []).filter(b => CRS_AIR.indexOf(opsBlockId(s, run.dim, b[0], b[1], b[2])) < 0)
+BlockEvents.placed(e => {
+  let p = e.player
+  if (!p) return
+  let s = e.server || p.server, st = slsLoad(s), run = slsRunOf(st, p)
+  if (!run || !run.leg || !run.leg.rules) return
+  let leg = run.leg, b = e.block, work = slsWorkOf(leg.piece)
+  if (!work || String(b.level.dimension) != run.dim || !slsInside(leg, b)) return
+  leg.work = leg.work || []
+  if (leg.work.length >= SLS.laid || leg.work.some(x => x[0] == b.x && x[1] == b.y && x[2] == b.z)) return
+  leg.work.push([b.x, b.y, b.z])
+  if (leg.work.length == SLS_WORKS[work].need) slsSay(s, run, TR('salusa.work.done').color('green'))
+  slsSave(s, st)
+})
+
 // ---------- the clock of a leg ----------
 // every quarter second: the places and the way out. true when the run has changed
 function slsSteps(s, st, run, here) {
   let leg = run.leg, rules = leg.rules, changed = false
   if (!rules) return false
-  let k = SLS_LEGS[rules.id]
+  let k = SLS_LEGS[rules.id], laid = slsLaid(s, run), made = slsWorkDone(rules.id, laid)
   here.forEach(q => {
     // only who came in by the way in and never stepped aside may walk out: no going round a leg
     let who = slsId(q), came = leg.came.indexOf(who) >= 0
@@ -387,7 +407,7 @@ function slsSteps(s, st, run, here) {
       return
     }
     if (!came && q.z <= leg.z0 + 3) { leg.came.push(who); changed = true }
-    if (k.hazard == 'run' && q.isSprinting() && q.z > leg.z0 + 3 && q.z < leg.z0 + 14) {
+    if (k.hazard == 'run' && !made && q.isSprinting() && q.z > leg.z0 + 3 && q.z < leg.z0 + 14) {
       q.teleportTo(leg.x0 + 6.5, slsY(leg, 6, 1), leg.z0 + 1.5)
       slsHurt(s, q, SLS.hurt.run)
       slsOnce(s, q, 'salusa.fallen')
@@ -403,7 +423,7 @@ function slsSteps(s, st, run, here) {
         }
         return
       }
-      if (k.hazard == 'thorn' && rules.got.indexOf(name) < 0 && !slsHolds(q, SLS_WEAPON)) {
+      if (k.hazard == 'thorn' && !made && rules.got.indexOf(name) < 0 && !slsHolds(q, SLS_WEAPON)) {
         if (leg.still['thorn' + slsId(q)] === undefined || s.tickCount - leg.still['thorn' + slsId(q)] >= 60) {
           leg.still['thorn' + slsId(q)] = s.tickCount
           slsHurt(s, q, SLS.hurt.thorn)
@@ -440,18 +460,19 @@ function slsSecond(s, st, run, here) {
   let leg = run.leg, rules = leg.rules, inside = here.filter(q => slsInside(leg, q))
   leg.t += 1
   if (rules) {
-    let k = SLS_LEGS[rules.id], beat = slsBeat(k.hazard, leg.t)
+    let k = SLS_LEGS[rules.id], beat = slsBeat(k.hazard, leg.t), laid = slsLaid(s, run)
+    let behind = q => slsWorkDone(rules.id, laid) && slsBeside(laid, q)
     if (beat == 'warn' && !rules.quiet) inside.forEach(q => q.tell(TR('salusa.warn.' + k.hazard).color('yellow')))
     if (beat == 'strike') {
       let shelters = k.spots.filter(n => n != 'gun').map(n => slsSpot(leg, n))
       inside.forEach(q => {
-        if (slsStruck(rules, shelters.some(at => slsNear(q, at, SLS.reach)), q.isCrouching())) slsHurt(s, q, k.hazard == 'ash' ? SLS.hurt.gust : SLS.hurt[k.hazard])
+        if (slsStruck(rules, shelters.some(at => slsNear(q, at, SLS.reach)) || behind(q), q.isCrouching())) slsHurt(s, q, k.hazard == 'ash' ? SLS.hurt.gust : SLS.hurt[k.hazard])
       })
     }
     if (k.hazard == 'gust' && beat == 'strike') soundAt(s.getLevel(run.dim), leg.x0 + 6, slsY(leg, 6, 8), leg.z0 + 8, 'minecraft:item.elytra.flying', 'hostile', 1, 0.5)
     if (k.hazard == 'cold') inside.forEach(q => {
       let id = slsId(q), was = leg.still['p' + id], here2 = [q.x, q.z]
-      let held = was && Math.hypot(was[0] - q.x, was[1] - q.z) < 1 && !k.spots.some(n => slsNear(q, slsSpot(leg, n), SLS.reach))
+      let held = was && Math.hypot(was[0] - q.x, was[1] - q.z) < 1 && !k.spots.some(n => slsNear(q, slsSpot(leg, n), SLS.reach)) && !behind(q)
       leg.still['c' + id] = held ? (leg.still['c' + id] || 0) + 1 : 0
       leg.still['p' + id] = here2
       if (leg.still['c' + id] >= SLS.cold) { leg.still['c' + id] = 0; slsHurt(s, q, SLS.hurt.cold); slsOnce(s, q, 'salusa.freeze') }

@@ -807,6 +807,7 @@ function battleBegin(s) {
   if (!battleClear(s, site)) { frontFree(s); battleMove(s, frontOnline(s, here[0])); return }
   battleDropBlocks(s)
   battleLend(s, d)
+  if (typeof slsBattleMen == 'function') slsBattleMen(s, d, here) // dune_salusa_marks.js
   const b = battlePlan(s, d, here.length)
   // the family of a marriage sends its companies once (dune_leaders_engine.js), and keeps them when the army is full
   const mine = (d.raised || 0) + (d.free || 0) * BATTLE_COMPANY

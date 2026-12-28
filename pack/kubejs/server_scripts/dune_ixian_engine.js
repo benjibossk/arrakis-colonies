@@ -156,3 +156,87 @@ const ixnCarry = m => m.declared ? 32 : 100000             // goods the loading 
 const ixnPressAges = m => m.declared ? 2 : 1               // ages one plan fragment lasts
 const ixnEyeReach = m => m.declared ? 24 : 48
 const ixnRest = m => m.declared ? 0.75 : 0.5               // share of the rest left between two harvest patrols
+
+// ---------- other sources of parts: wrecks of the storms and prisoners' debts ----------
+const IXN_DEBTORS = ['tech', 'runner', 'clerk']
+const IXN_DEBT_PART = { tech: 'press', runner: 'loading', clerk: 'watching' }
+const IXN_TRACE_WRECK = 7       // how close the searcher must come to the hidden part
+const IXN_TRACE_DEBT = 4
+// the part given: the one wanted if the owner has none of it, else the first they lack, else none
+function ixnGiftPart(o, want) {
+  const free = k => !o.machines[k] && !o.parts[k]
+  if (want && free(want)) return want
+  return IXN_MACHINES.filter(free)[0] || ''
+}
+// where in a box [x, z, w, l] a wreck hides its part, drawn for the world and the wreck
+function ixnCache(seed, x, z, w, l) {
+  const h = ixnMix(seed + '/wreck/' + x + '/' + z)
+  return [x + 6 + h % Math.max(1, w - 12), z + 6 + (h >>> 8) % Math.max(1, l - 12)]
+}
+// a spot far from here, the same for one seed
+function ixnFar(seed, key, x, z) {
+  const h = ixnMix(seed + '/' + key), a = (h % 360) * Math.PI / 180, r = 120 + (h >>> 12) % 140
+  return [Math.round(x + Math.cos(a) * r), Math.round(z + Math.sin(a) * r)]
+}
+// what a searcher reads at (x, z): 'found', or the side the scrapes lead to
+function ixnTrace(x, z, at, reach) {
+  const dx = at[0] - x, dz = at[1] - z
+  if (Math.hypot(dx, dz) <= reach) return 'found'
+  if (Math.abs(dx) > Math.abs(dz)) return dx > 0 ? 'east' : 'west'
+  return dz > 0 ? 'south' : 'north'
+}
+
+// ---------- workers who saw too much ----------
+// each has one temper: what quiets them is read from what they say
+const IXN_WORKERS = ['porter', 'elder', 'mechanic', 'informer']
+const IXN_ANSWERS = ['pay', 'move', 'show', 'quiet']
+const IXN_RIGHT = { porter: 'pay', elder: 'move', mechanic: 'show', informer: 'quiet' }
+const IXN_CASE_AGE = 3          // war days before a worker left alone talks
+const IXN_MOVE = 12             // how far a machine is moved from where it was seen
+const IXN_TALK = 3              // suspicion a worker who talks adds
+const IXN_HUSH = 2              // suspicion a quieted one takes away
+// the case which opens this war day, or ''
+function ixnCaseDue(o, day) {
+  if (o.worker || (o.caseDay != null && day < o.caseDay + 2)) return ''
+  if (!Object.keys(o.machines).some(k => o.machines[k].done)) return ''
+  return IXN_WORKERS.filter(w => !(o.workers || {})[w])[0] || ''
+}
+function ixnCaseOpen(o, id, day) {
+  const k = Object.keys(o.machines).filter(j => o.machines[j].done)[0]
+  o.worker = { id: id, day: day, k: k, from: o.machines[k].at.slice(), quiet: 0 }
+  o.caseDay = day
+}
+function ixnCaseEnd(o, good, day) {
+  o.workers = o.workers || {}
+  o.workers[o.worker.id] = good ? 'ok' : 'lost'
+  o.heat = Math.max(0, o.heat + (good ? -IXN_HUSH : IXN_TALK))
+  o.caseDay = day
+  o.worker = null
+}
+// is the machine the worker saw now far from where it was seen, and awake again?
+function ixnMoved(o, day) {
+  const w = o.worker, m = o.machines[w.k]
+  if (!m || !ixnWorks(m, day)) return false
+  return m.at[0] != w.from[0] || Math.hypot(m.at[1] - w.from[1], m.at[3] - w.from[3]) >= IXN_MOVE
+}
+const ixnAllCut = o => Object.keys(o.machines).every(k => !o.machines[k].done || o.machines[k].cut)
+
+// ---------- the path of a storm, read by the weather mind ----------
+const IXN_SIDES = ['north', 'east', 'south', 'west']
+const IXN_UPWIND = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] }
+const ixnStormSide = (seed, n) => IXN_SIDES[ixnMix(seed + '/storm/' + n) % 4]
+// a declared mind only tells two sides, one of them right
+const ixnVague = (side, seed) => {
+  const i = IXN_SIDES.indexOf(side), other = IXN_SIDES[(i + (ixnMix(seed + side) % 2 ? 1 : 3)) % 4]
+  return [side, other].sort((a, b) => IXN_SIDES.indexOf(a) - IXN_SIDES.indexOf(b))
+}
+// something solid within four blocks on the side the sand comes from, at the height of the body
+function ixnLee(get, x, y, z, side) {
+  const d = IXN_UPWIND[side]
+  if (!d) return false
+  for (let i = 1; i <= 4; i++) {
+    let a = Math.floor(x) + d[0] * i, c = Math.floor(z) + d[1] * i
+    if (!IXN_CLEAR.test(get(a, Math.floor(y) + 1, c))) return true
+  }
+  return false
+}

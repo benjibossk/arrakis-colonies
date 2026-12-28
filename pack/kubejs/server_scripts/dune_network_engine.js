@@ -242,3 +242,32 @@ function netClue(id, seed, places) {
 const netNext = done => NET_IDS.filter(id => !done[id])[0]
 const netCountDone = done => NET_IDS.filter(id => done[id]).length
 const netLayers = done => NET_LAYERS.slice(0, Math.min(NET_LAYERS.length, netCountDone(done)))
+
+// ---------- after the choice, the holders and the keepers' needs ----------
+// The side which did not get its way asks for something: pay, hand over goods, or refuse and take what comes
+const NET_ANGRY = { green: 'factor', spice: 'naib' }
+const NET_PLEASED = { green: 'naib', spice: 'factor' }
+const NET_ENVOY_LOOK = { naib: 'fremen/knight', factor: 'corrino/noble' }
+const NET_ENVOY_AT = { naib: [-5, -5], factor: [5, -5] }
+const NET_ASK = {
+  green: { pay: ['dune:solari', 96], give: ['dunemm:spice', 12] },
+  spice: { pay: ['dune:literjon', 8], give: ['dune:wkd_grass', 24] }
+}
+const NET_GIFT = { naib: [['dune:wkd_grass', 8], ['dune:wkd_creosote', 4]], factor: [['dune:solari', 48]] }
+const NET_SEEN = {   // what each side makes of the choice: standing of the one who chose, and of the answer
+  green: { choice: { fremen: 5, corrino: -3, harkonnen: -2 }, pay: { corrino: 3 }, give: { corrino: 3 }, refuse: { fremen: 3, corrino: -5 } },
+  spice: { choice: { fremen: -5, corrino: 4, harkonnen: 2 }, pay: { fremen: 3 }, give: { fremen: 4 }, refuse: { fremen: -5, corrino: 3 } }
+}
+const NET_HELD = [3, 5, 8]          // besides the seventh, which the smugglers hold
+const NET_BAND = { held: 3, raid: 5 }
+const NET_TOLL = 32
+const NET_SUPPLY = {
+  2: ['minecraft:white_concrete', 8], 3: ['minecraft:cut_sandstone', 24], 4: ['create:basin', 2], 5: ['dune:wkd_grass', 12],
+  6: ['create:metal_girder', 8], 7: ['dune:literjon', 4], 8: ['dune:windtrap', 1]
+}
+const netAllSupplied = sup => NET_IDS.every(id => !!(sup || {})[id])
+// the station at which the group chose, found again in a world saved before the envoys
+function netThird(st) {
+  if (!st.cell || !st.places) return null
+  return NET_IDS.filter(id => Math.floor(st.places[id][0] / 96) == st.cell[0] && Math.floor(st.places[id][1] / 96) == st.cell[1])[0] || null
+}

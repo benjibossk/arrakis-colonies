@@ -1,6 +1,5 @@
 // The drawn cases of the War of Assassins, in the game: the yard, the household, the traces, the judgement and the hunt.
-// Rules in dune_case_engine.js. Saved in persistentData 'dune_case' { open, runs, camps, done, cards, trash, num } and
-// what dune_assassins.js adds: the secrets, the plays of the moves, our turn, the works and cards of the town.
+// Rules in dune_case_engine.js. Saved in persistentData 'dune_case' { open, runs, camps, done, cards, trash, num }.
 // Closed until an operator writes /dune_case on. Blocks go in the air only, are noted, and are taken back;
 // a block which is no longer ours is left alone. The household are relief villagers, taken away with the case.
 
@@ -15,14 +14,14 @@ const CSE_TRACE_BLOCKS = ['minecraft:lectern', 'minecraft:barrel', 'minecraft:co
 const CSE_PEOPLE = [0, 1, 2, 3, 4, 5].map(i => [2 + 3 * i, 2])
 const CSE_TRACES = [0, 1, 2, 3, 4, 5].map(i => [2 + 3 * i, 9])
 const CSE_POSTS = [[1, 14], [9, 14], [17, 14]]
-const cseMem = { keys: null, defs: null }
+const cseMem = { keys: null }
 
 function cseLoad(s) {
   let st = null
   try { st = JSON.parse(String(s.persistentData.getString('dune_case')) || 'null') } catch (err) { console.error('[dune] the cases could not be read: ' + err) }
-  return Object.assign({ open: false, runs: [], camps: {}, done: {}, cards: {}, trash: [], num: 0, grudges: {}, defs: {}, works: {}, eyes: {}, last: {}, times: [] }, st || {})
+  return Object.assign({ open: false, runs: [], camps: {}, done: {}, cards: {}, trash: [], num: 0 }, st || {})
 }
-function cseSave(s, st) { cseMem.defs = st.defs; s.persistentData.putString('dune_case', JSON.stringify(st)) }
+function cseSave(s, st) { s.persistentData.putString('dune_case', JSON.stringify(st)) }
 const cseId = p => String(p.uuid)
 const cseKey = m => m[0] + ' ' + m[1] + ' ' + m[2] + ' ' + m[3]
 function cseKeys(s) {
@@ -106,21 +105,14 @@ function cseSite(s, st, p, spots) {
 function cseNewRun(s, st, p, site, test) {
   st.num += 1
   let team = joueurs(s).filter(q => cseId(q) != cseId(p) && !cseRunOf(st, q) && String(q.level.dimension) == String(p.level.dimension) && Math.hypot(q.x - p.x, q.z - p.z) <= 16)
-  return { num: st.num, owner: cseId(p), m: [cseId(p)].concat(team.map(cseId)), dim: String(p.level.dimension), x0: site.x0, z0: site.z0, ys: site.ys, marks: [], npcs: [], test: test, at: Date.now(), born: Date.now() }
+  return { num: st.num, owner: cseId(p), m: [cseId(p)].concat(team.map(cseId)), dim: String(p.level.dimension), x0: site.x0, z0: site.z0, ys: site.ys, marks: [], npcs: [], test: test, at: Date.now() }
 }
-// an operator's trial: that seed, that campaign (the Face Dancer from the second, no declared weapon from the third)
-function cseTest(c, seed, n) {
-  let p = c.source.player
-  if (!p) return 0
-  p.server.scheduleInTicks(1, () => { let st = cseLoad(p.server); delete st.camps[cseId(p)]; cseSave(p.server, st); cseGo(p.server, p, seed, n) })
-  return 1
-}
-function cseGo(s, p, seed, num) {
+function cseGo(s, p, seed) {
   let st = cseLoad(s), id = cseId(p), test = seed !== null
   if (cseRunOf(st, p)) { cseCard(s, p); return }
   // a campaign begun by an operator's test pays nothing, and goes as soon as the cases are open for good
   let camp = st.camps[id]
-  if (test) camp = Object.assign(caseCampaign(Math.max(1, Math.min(CASE.campaigns, num || 1)), seed), { test: true })
+  if (test) camp = Object.assign(caseCampaign(1, seed), { test: true })
   else if (!st.open && !(camp && camp.test)) { cseNo(p, 'closed'); return }
   else if (camp && camp.test && st.open) camp = null
   if (camp && camp.test) test = true
@@ -128,15 +120,13 @@ function cseGo(s, p, seed, num) {
     let n = 1
     while (n < CASE.campaigns && (st.done[id] || {})['win' + n]) n++
     if (n > eraLoad(s).era) { cseNo(p, 'era'); return }
-    camp = caseCampaign(n, asnSeed((st.last || {})[id], Math.random))
+    camp = caseCampaign(n, 1 + Math.floor(Math.random() * 1e6))
   }
   if (camp.k >= CASE.cases) { cseHuntCard(s, p, camp); return }
-  if (st.runs.length >= ASN.servers) { cseNo(p, 'busy'); return }
   let site = cseSite(s, st, p, CSE_PEOPLE.concat(CSE_TRACES))
   if (typeof site == 'string') { cseNo(p, site); return }
   let run = cseNewRun(s, st, p, site, test), d = caseDraw(camp.seed, camp.k)
-  run.case = caseOpen(camp, (test ? 0 : st.cards[id] || 0) + ((st.works[id] || []).indexOf('wire') >= 0 ? 1 : 0))
-  asnBegin(st, run, camp, d)
+  run.case = caseOpen(camp, test ? 0 : st.cards[id] || 0)
   let ok = true
   CSE_TRACES.forEach((at, i) => { if (!csePut(s, run, run.x0 + at[0], run.ys[6 + i], run.z0 + at[1], CSE_TRACE_BLOCKS[i])) ok = false })
   if (!ok) { cseStop(s, st, run); cseSave(s, st); cseNo(p, 'ground'); return }
@@ -145,7 +135,7 @@ function cseGo(s, p, seed, num) {
   st.camps[id] = camp
   st.runs.push(run)
   cseSave(s, st)
-  asnNotice(s, run, camp, d)
+  cseSay(s, run, TR('case.notice', TR('case.class.' + caseClassOf(d.move))).color('gold'))
   cseSay(s, run, TR('case.rules').color('gray'))
   cseCard(s, p)
 }
@@ -162,13 +152,11 @@ function cseCard(s, p) {
     let camp = st.camps[cseId(p)]
     if (camp && camp.k >= CASE.cases) { cseHuntCard(s, p, camp); return }
     p.tell(TR('case.offer').color('white'))
-    asnOurCard(s, p, camp)
     cseButtons(s, p, [dvButton('case.button.open', 'gold', '/dune_case go')])
     return
   }
   let camp = st.camps[run.owner]
   if (run.hunt) { cseHuntCard(s, p, camp); return }
-  if (run.act) { asnShow(s, p, st, run); return }
   let d = caseDraw(camp.seed, camp.k), c = run.case
   p.tell(TR('case.hours', String(c.hours), String(camp.k + 1), String(CASE.cases)).color('aqua'))
   c.read.slice().sort().forEach(i => {
@@ -176,11 +164,10 @@ function cseCard(s, p) {
     p.tell(i == c.named ? line.append(' ').append(TR('case.named').color('red')) : line)
   })
   c.asked.slice().sort().forEach(i => cseTold(p, camp, d, i))
-  if (c.v) Object.keys(c.pressed).filter(i => c.pressed[i]).forEach(i => p.tell(asnSecret(d, asnPlotOf(camp), Number(i)).color('yellow')))
   if (c.guards.length) c.guards.forEach(m => p.tell(TR('case.guarded', TR('case.move.' + m)).color('green')))
   cseProofs(p, camp)
-  // from the third campaign he declares no weapon: any guard may be tried
-  let free = CASE_MOVES.filter(m => c.guards.indexOf(m) < 0 && (camp.n >= 3 || caseClassOf(m) == caseClassOf(d.move)))
+  if (typeof slsCollarButton == 'function') slsCollarButton(s, p, run) // dune_salusa_marks.js
+  let free = CASE_MOVES.filter(m => c.guards.indexOf(m) < 0 && caseClassOf(m) == caseClassOf(d.move))
   if (c.guards.length < CASE.guards && c.hours >= CASE.guardCost) cseButtons(s, p, free.map(m => dvButton('case.button.guard', 'green', '/dune_case guard ' + m, TO('case.move.' + m))))
 }
 function cseProofs(p, camp) {
@@ -197,7 +184,7 @@ function cseTold(p, camp, d, i) {
 // read a trace, question a person, set a guard
 function cseWork(s, p, what, i) {
   let st = cseLoad(s), run = cseRunOf(st, p)
-  if (!run || run.hunt || run.act) { cseNo(p, 'none'); return }
+  if (!run || run.hunt) { cseNo(p, 'none'); return }
   if (what == 'read' && !cseBy(p, run.x0 + CSE_TRACES[i][0], run.z0 + CSE_TRACES[i][1])) { cseNo(p, 'far'); return }
   if (what == 'ask' && !cseBy(p, run.x0 + CSE_PEOPLE[i][0], run.z0 + CSE_PEOPLE[i][1])) { cseNo(p, 'far'); return }
   let why = caseSpend(run.case, what, i)
@@ -216,25 +203,15 @@ function cseWork(s, p, what, i) {
 }
 function cseJudge(s, p, how, i, sure) {
   let st = cseLoad(s), run = cseRunOf(st, p)
-  if (!run || run.hunt || run.act) { cseNo(p, 'none'); return }
+  if (!run || run.hunt) { cseNo(p, 'none'); return }
   if (run.owner != cseId(p)) { cseNo(p, 'yours'); return }
   if (!cseNear(run, p, 24)) { cseNo(p, 'far'); return }
-  let camp = st.camps[run.owner], d = caseDraw(camp.seed, camp.k), plot = run.case.v ? asnPlotOf(camp) : null
-  // nobody turns a Face Dancer: they serve their masters
-  if (how == 'turn' && plot && asnFace(d, plot, i) && run.case.tested.indexOf(i) >= 0) { cseNo(p, 'dancer'); return }
   if (!sure) {
     p.tell(TR('case.confirm.' + how, TR('case.role.' + CASE_ROLES[i])).color('yellow'))
     cseButtons(s, p, [dvButton('case.button.sure', 'red', `/dune_case ${how} ${i} sure`)])
     return
   }
-  let slipped = !!plot && asnSlips(run.case, d, plot, how, i)
-  if (slipped) cseSay(s, run, TR('case.dancer.slips').color('light_purple'))
-  if (!asnStart(s, st, run, how, i, slipped)) cseSettle(s, st, run, how, i, undefined, slipped)
-}
-// the verdict, and what follows
-function cseSettle(s, st, run, how, i, met, slipped) {
-  let camp = st.camps[run.owner], k = camp.n + '.' + camp.k, o = caseJudge(camp, run.case, how, i, met, slipped)
-  let p = cseMembers(s, run).find(q => cseId(q) == run.owner)
+  let camp = st.camps[run.owner], k = camp.n + '.' + camp.k, o = caseJudge(camp, run.case, how, i)
   let there = cseHere(s, run)
   cseSay(s, run, TR(o.right ? 'case.result.right' : 'case.result.wrong', TR('case.role.' + CASE_ROLES[o.culprit])).color(o.right ? 'green' : 'red'))
   if (o.stopped) cseSay(s, run, TR('case.result.stopped', TR('case.move.' + o.move)).color('green'))
@@ -244,30 +221,25 @@ function cseSettle(s, st, run, how, i, met, slipped) {
   }
   if (o.grudge) cseSay(s, run, TR('case.grudge', TR('case.role.' + o.grudge)).color('gray'))
   if (o.right && how == 'turn') cseSay(s, run, TR('case.turned').color('aqua'))
-  asnAfter(s, st, run, camp, there, o)
-  asnTime(st, run, camp.n + '.' + camp.k)
   cseStop(s, st, run)
-  if (!run.test) { if (cseReward(s, st, there, k, o.pay) && o.right && typeof eraDeed == 'function') eraDeed(s, 'case') }
+  if (!run.test) cseReward(s, st, there, k, o.pay)
   else cseSay(s, run, TR('case.pay', String(o.pay)).color('gray'))
   there.forEach(q => cseProofs(q, camp))
   if (camp.k >= CASE.cases) {
     there.forEach(q => q.tell(TR('case.hunt.intro').color('gold')))
   }
   cseSave(s, st)
-  if (camp.k >= CASE.cases && p) cseHuntCard(s, p, camp)
+  if (camp.k >= CASE.cases) cseHuntCard(s, p, camp)
 }
 // each case pays once for each player; a campaign begun again pays nothing
 function cseReward(s, st, players, key, solari) {
-  let paid = false
   players.forEach(q => {
     let done = st.done[cseId(q)] || (st.done[cseId(q)] = {})
     if (done[key]) { q.tell(TR('case.unpaid').color('gray')); return }
     done[key] = 1
-    paid = true
     if (solari > 0) s.runCommandSilent(`give ${q.username} dune:solari ${solari}`)
     q.tell(TR('case.pay', String(solari)).color('gold'))
   })
-  return paid
 }
 
 // ---------- the hunt ----------
@@ -280,7 +252,7 @@ function cseHuntCard(s, p, camp) {
     return
   }
   if (run.fight) return
-  let max = asnPosts(camp, st.defs[run.owner] || [])
+  let max = caseGuards(camp)
   p.tell(TR('case.hunt.posts', String(run.hunt.posts.length), String(max)).color('white'))
   if (run.hunt.posts.length < max) cseButtons(s, p, [1, 2, 3].filter(i => run.hunt.posts.indexOf(i) < 0).map(i => dvButton('case.button.post', 'green', '/dune_case post ' + i, String(i))))
   cseButtons(s, p, [dvButton('case.button.strike', 'red', '/dune_case strike')])
@@ -288,7 +260,6 @@ function cseHuntCard(s, p, camp) {
 function csePlace(s, p, place) {
   let st = cseLoad(s), camp = st.camps[cseId(p)]
   if (!camp || camp.k < CASE.cases || cseRunOf(st, p)) { cseNo(p, 'none'); return }
-  if (st.runs.length >= ASN.servers) { cseNo(p, 'busy'); return }
   if (place != casePlaceOf(caseHabit(camp.seed).move)) {
     delete st.camps[cseId(p)]
     cseSave(s, st)
@@ -311,7 +282,7 @@ function csePost(s, p, i) {
   let st = cseLoad(s), run = cseRunOf(st, p)
   if (!run || !run.hunt || run.fight) { cseNo(p, 'none'); return }
   let camp = st.camps[run.owner]
-  if (run.hunt.posts.indexOf(i) >= 0 || run.hunt.posts.length >= asnPosts(camp, st.defs[run.owner] || [])) { cseNo(p, 'guard'); return }
+  if (run.hunt.posts.indexOf(i) >= 0 || run.hunt.posts.length >= caseGuards(camp)) { cseNo(p, 'guard'); return }
   run.hunt.posts.push(i)
   let at = CSE_POSTS[i - 1], a = { i: 'g' + i, role: 'sentry', look: 'atreides/knight', x: run.x0 + at[0], y: run.ys[i - 1], z: run.z0 + at[1] - 1 }
   run.npcs.push(a)
@@ -325,8 +296,7 @@ function cseStrike(s, p) {
   if (!cseNear(run, p, 24)) { cseNo(p, 'far'); return }
   run.fight = true
   run.hunt.open = 0
-  // a delivery changed in our turn leaves him the weaker
-  let hp = Math.round(asnHealth(cseHere(s, run).length) * (st.camps[run.owner].soft ? 0.75 : 1))
+  let n = cseHere(s, run).length, hp = 60 + 40 * Math.max(0, n - 1)
   opsCmd(s, run.dim, `summon ${DUEL_TYPE} ${run.x0 + 9.5} ${run.ys[3]} ${run.z0 + 4.5} ` +
     `{CustomName:'{"translate":"dune.case.captain","color":"dark_red","insertion":"dune:harkonnen/knight"}',CustomNameVisible:1b,Tags:["cse_cap","cse${run.num}","${CSE_SESSION}"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",` +
     `HandItems:[{id:"dune:lame_harkonnen",count:1},{}],HandDropChances:[0f,0f],Health:${hp}f,attributes:[${attribut('minecraft:generic.max_health', hp)},${attribut('minecraft:generic.armor', 8)},${attribut('minecolonies:mc_mob_damage', 6)}]}`)
@@ -361,12 +331,10 @@ function cseWin(s, num) {
   if (!run) return
   let camp = st.camps[run.owner], there = cseHere(s, run)
   cseSay(s, run, TR('case.hunt.win').color('gold'))
-  asnTime(st, run, camp.n + '.hunt')
   cseStop(s, st, run)
   delete st.camps[run.owner]
   if (run.test) { cseSave(s, st); return }
   cseReward(s, st, there, 'win' + camp.n, CASE.hunt)
-  asnWin(st, run, camp, there)
   there.forEach(q => { st.cards[cseId(q)] = Math.min(CASE.campaigns, (st.cards[cseId(q)] || 0) + 1); q.tell(TR('case.card').color('green')) })
   cseSave(s, st)
 }
@@ -393,7 +361,6 @@ ServerEvents.tick(e => {
   st.runs.slice().forEach(run => {
     if (Date.now() - run.at > CSE_AWAY) { cseStop(s, st, run); changed = true; return }
     if (run.fight) { if (cseFight(s, st, run)) changed = true; else changed = changed || run.hunt.open > 0; return }
-    if (run.act && asnSecond(s, st, run)) changed = true
     if (!cseHere(s, run).length || s.tickCount % 200 != 7) return
     // what a blast or anything else has taken is put back
     run.marks.forEach(m => { if (opsLoaded(s, { dim: m[0], x: m[1], z: m[3] }) && CRS_AIR.indexOf(opsBlockId(s, m[0], m[1], m[2], m[3])) >= 0) cseSet(s, m) })
@@ -418,7 +385,7 @@ BlockEvents.rightClicked(e => {
   let b = cseTouch(e)
   if (b === null) return
   let p = e.player, s = e.server, st = cseLoad(s), run = cseRunOf(st, p)
-  if (String(e.hand) == 'MAIN_HAND' && run && !run.hunt && !run.act) {
+  if (String(e.hand) == 'MAIN_HAND' && run && !run.hunt) {
     let i = CSE_TRACES.findIndex(at => run.x0 + at[0] == b.x && run.z0 + at[1] == b.z)
     if (i >= 0 && run.case.read.indexOf(i) >= 0) p.tell(cseClue(caseDraw(st.camps[run.owner].seed, st.camps[run.owner].k), caseDraw(st.camps[run.owner].seed, st.camps[run.owner].k).clues[i]).color('white'))
     else if (i >= 0) cseButtons(s, p, [dvButton('case.button.read', 'gold', '/dune_case read ' + i, String(i + 1))])
@@ -432,7 +399,6 @@ ItemEvents.entityInteracted(e => {
     let st = cseLoad(s), tags = e.target.getTags(), run = st.runs.find(r => tags.contains('cse' + r.num) == true)
     if (!run) e.target.discard()   // left of a yard which is over
     else if (run.m.indexOf(cseId(p)) < 0) cseNo(p, 'yours')
-    else if (run.act) asnShow(s, p, st, run)
     else if (!run.hunt) {
       let camp = st.camps[run.owner], d = caseDraw(camp.seed, camp.k), a = run.npcs.find(n => tags.contains('cse_' + n.i) == true)
       yawTo(e.target, Math.atan2(a.x + 0.5 - p.x, p.z - a.z - 0.5) * 180 / Math.PI)   // dune_facing.js
@@ -444,8 +410,6 @@ ItemEvents.entityInteracted(e => {
       else p.tell(TR('case.no.silent').color('red'))
       row.push(dvButton('case.button.accuse', 'red', '/dune_case accuse ' + a.i), dvButton('case.button.turn', 'light_purple', '/dune_case turn ' + a.i), dvButton('case.button.follow', 'yellow', '/dune_case follow ' + a.i))
       cseButtons(s, p, row)
-      let more = asnLook(p, st, run, camp, d, a.i)
-      if (more.length) cseButtons(s, p, more)
     }
   }
   e.cancel()
@@ -461,8 +425,6 @@ function cseReveal(s, p) {
   if (camp.k >= CASE.cases) return
   let d = caseDraw(camp.seed, camp.k)
   p.tell(TR('case.reveal.case', TR('case.role.' + CASE_ROLES[d.culprit]), TR('case.move.' + d.move), String(d.planted[0] + 1), String(d.planted[1] + 1)).color('light_purple'))
-  if (asnPlotOf(camp).dancer) p.tell(TR('case.dancer.sign').color('light_purple'))
-  if (run && run.act) p.tell(TR('case.reveal.answer', String(asnPuzzleOf(st, run).answer + 1)).color('light_purple'))
 }
 function cseSwitch(s, p, open) {
   let st = cseLoad(s)
@@ -502,23 +464,27 @@ ServerEvents.commandRegistry(e => {
   CASE_MOVES.forEach(m => { guard = guard.then(C.literal(m).executes(later((s, p) => cseWork(s, p, 'guard', m)))) })
   CASE_PLACES.forEach(x => { place = place.then(C.literal(x).executes(later((s, p) => csePlace(s, p, x)))) })
   ;[1, 2, 3].forEach(i => { post = post.then(C.literal(String(i)).executes(later((s, p) => csePost(s, p, i)))) })
-  e.register(asnCommands(C.literal('dune_case').executes(later(cseCard))
+  e.register(C.literal('dune_case').executes(later(cseCard))
     .then(C.literal('go').executes(later((s, p) => cseGo(s, p, null))))
     .then(read).then(ask).then(guard).then(how.accuse).then(how.turn).then(how.follow).then(place).then(post)
     .then(C.literal('strike').executes(later(cseStrike)))
+    .then(C.literal('collar').executes(later((s, p) => { if (typeof slsCollar == 'function') slsCollar(s, p) })))
     .then(C.literal('drop').executes(later((s, p) => cseDrop(s, p, false))).then(C.literal('sure').executes(later((s, p) => cseDrop(s, p, true)))))
     .then(C.literal('on').requires(op).executes(later((s, p) => cseSwitch(s, p, true))))
     .then(C.literal('off').requires(op).executes(later((s, p) => cseSwitch(s, p, false))))
-    .then(C.literal('test').requires(op).then(C.argument('seed', A.INTEGER.create(e)).executes(c => cseTest(c, A.INTEGER.getResult(c, 'seed'), 1))
-      .then(C.argument('campaign', A.INTEGER.create(e)).executes(c => cseTest(c, A.INTEGER.getResult(c, 'seed'), A.INTEGER.getResult(c, 'campaign'))))))
+    .then(C.literal('test').requires(op).then(C.argument('seed', A.INTEGER.create(e)).executes(c => {
+      let p = c.source.player, seed = A.INTEGER.getResult(c, 'seed')
+      if (!p) return 0
+      p.server.scheduleInTicks(1, () => { let st = cseLoad(p.server); delete st.camps[cseId(p)]; cseSave(p.server, st); cseGo(p.server, p, seed) })
+      return 1
+    })))
     .then(C.literal('reveal').requires(op).executes(later(cseReveal)))
     // for the tests: every yard goes and all may be paid again
     .then(C.literal('reset').requires(op).executes(later((s, p) => {
       let st = cseLoad(s)
       st.runs.slice().forEach(run => cseStop(s, st, run))
       st.camps = {}; st.done = {}; st.cards = {}
-      st.grudges = {}; st.defs = {}; st.works = {}; st.eyes = {}; st.last = {}; st.times = []
       cseSave(s, st)
       p.tell(TR('case.reset').color('gray'))
-    }))), C, later, op))
+    }))))
 })

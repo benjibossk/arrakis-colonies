@@ -2,10 +2,10 @@
 // It sees nothing of Minecraft: whether a piece reads and can be climbed is only known in game.
 const assert = require('assert'), vm = require('vm'), cp = require('child_process'), path = require('path')
 const { makeWorld, boot, player, restart, tagged, GROUND } = require('./fake_game.js')
-const FILES = ['dune_salusa_engine.js', 'dune_salusa_pieces.js', 'dune_salusa.js']
+const FILES = ['dune_salusa_engine.js', 'dune_salusa_pieces.js', 'dune_salusa.js', 'dune_salusa_marks.js']
 const NAMES = ['SLS', 'SLS_LEGS', 'SLS_LEG_IDS', 'SLS_LAWS', 'SLS_GUARDIANS', 'SLS_PIECES', 'slsCount', 'slsCaptain', 'slsRoads', 'slsDraw', 'slsLeg', 'slsTouch', 'slsChoose',
   'slsOpen', 'slsBeat', 'slsWatched', 'slsStruck', 'slsCovered', 'slsSignal', 'slsFollowers', 'slsBag', 'slsWeapons', 'slsLoad', 'slsCard', 'slsGo', 'slsRoad', 'slsChooseAt',
-  'slsCarry', 'slsLeave', 'slsSwitch', 'slsTest', 'slsReset', 'slsSpot', 'slsStanding', 'slsFoesOf', 'slsMem']
+  'slsCarry', 'slsWorkOf', 'slsFormed', 'slsCleared', 'slsBeside', 'slsFormation', 'slsFreedReady', 'slsBattleMen', 'slsCollar', 'slsLeave', 'slsSwitch', 'slsTest', 'slsReset', 'slsSpot', 'slsStanding', 'slsFoesOf', 'slsMem']
 const DIM = 'dune:salusa_secundus'
 
 // ---------- the rules alone ----------
@@ -129,9 +129,14 @@ function game(defect) {
     opsLoaded: (s, at) => s.getLevel(at.dim).isLoaded({ x: at.x, z: at.z }), opsHigh: (s, at, x, z) => w.flat ? GROUND : Number(s.getLevel(at.dim).getHeight(0, x, z)),
     FrontPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, ArkPos: function () {}, ArkTagKey: { create: () => 0 }, ArkRegistries: {}, ArkRL: { parse: x => x },
     BOUCLIER: { isOn: p => !!p.shield }, attribut: (id, v) => `{id:"${id}",base:${v}d}`, foeAim: (en, p) => { en.target = p },
-    routesPay: (p, n) => { p.paid = (p.paid || 0) + n }, eraDeed: (s, id) => { if (id == 'trial') w.deeds = (w.deeds || 0) + 1 }, eraLoad: () => ({ era: 3 })
+    routesPay: (p, n) => { p.paid = (p.paid || 0) + n }, eraDeed: (s, id) => { if (id == 'trial') w.deeds = (w.deeds || 0) + 1 }, eraLoad: () => ({ era: MORE.era.n }),
+    era: { n: 3 }, squad: [], yard: { run: null, culprit: 2 }, frontSoldiers: () => MORE.squad.slice(),
+    // a case of dune_case.js, as little of it as the collar asks
+    cseLoad: () => ({ camps: { 'id-p0': { seed: 5, k: 1 } } }), cseRunOf: () => MORE.yard.run, cseSave: () => {}, cseNear: () => true,
+    cseSay: (s, run, text) => p0().tell(text), cseButtons: () => {}, caseDraw: () => ({ culprit: MORE.yard.culprit, people: ['cook', 'steward', 'healer', 'sentry', 'groom', 'clerk'].map(r => ({ role: r })) })
   }
   let api, s, g
+  const p0 = () => w.players[0]
   const load = again => {
     api = broken(defect, () => again ? restart(w, FILES, NAMES, MORE) : boot(w, FILES, NAMES, MORE))
     g = api.g; s = api.s
@@ -362,7 +367,77 @@ function game(defect) {
   const st = state(); st.runs[0].law = 'silence'; s.persistentData.putString('dune_salusa', JSON.stringify(st))
   api.fire('PlayerEvents.chat', { server: s, player: p }); assert(told(p, 'salusa.patrol.silence') && foes().length == 2)
   g.slsReset(s, p); clean('silence')
+  works()
+  marks()
   assert.deepStrictEqual(w.bad, [])
+
+  // a walker lays a block of his own in the piece
+  function lay(dx, dz) {
+    const l = run().leg, x = l.x0 + dx, z = l.z0 + dz, y = GROUND
+    w.blocks[x + ',' + y + ',' + z] = { id: 'minecraft:cobblestone' }
+    api.fire('BlockEvents.placed', { player: p, server: s, block: { x, y, z, level: { dimension: run().dim } } })
+    return x + ',' + y + ',' + z
+  }
+  function works() {
+    // the roads are read on the ground before they are taken
+    g.slsSwitch(s, p, true); g.slsReset(s, p); home(); p.told = []; p.hp = 20; p.inv = [['dune:lame_atreides']]; g.slsGo(s, p)
+    assert(told(p, 'salusa.sign'), 'no sign on the roads')
+    g.slsReset(s, p)
+    // a footway on the cables: running no longer throws the walker off
+    const thrown = n => {
+      home(); g.slsTest(s, p, 2); enter(); const mine = []
+      for (let i = 0; i < n; i++) mine.push(lay(6, 4 + i))
+      p.sprint = true; harm.p0 = 0; put(p, run().leg.x0 + 6.5, run().leg.z0 + 8.5); step(5); p.sprint = false
+      const hit = harm.p0 > 0
+      g.slsReset(s, p); mine.forEach(k => { assert(w.blocks[k], 'a block of the walker is taken'); delete w.blocks[k] })
+      return hit
+    }
+    assert(thrown(0) && thrown(5) && !thrown(6), 'the footway')
+    // a shelter on the ash: the gust spares whoever stands against it
+    const gust = n => {
+      home(); g.slsTest(s, p, 1); enter(); const mine = []
+      for (let i = 0; i < n; i++) mine.push(lay(10 + i, 6))
+      put(p, run().leg.x0 + 11.5, run().leg.z0 + 7.5); harm.p0 = 0; p.hp = 20; sec(g.SLS.gust.period + 1)
+      const hit = harm.p0 > 0
+      g.slsReset(s, p); mine.forEach(k => delete w.blocks[k])
+      return hit
+    }
+    assert(gust(0), 'no gust on open ground'); assert(!gust(3), 'the shelter does not shelter')
+    clean('works')
+  }
+  function marks() {
+    const give = (who, ...names) => {
+      const st = state(); st.p[who.uuid] = { marks: {}, runs: 0, seen: [], next: null, pact: '' }
+      names.forEach(n => { st.p[who.uuid].marks[n] = true }); s.persistentData.putString('dune_salusa', JSON.stringify(st))
+    }
+    g.slsReset(s, p); home()
+    // formation of three
+    const soldier = (i, x) => ({ uuid: 'f' + i, x, z: 0, alive: true, isAlive() { return this.alive }, isPlayer: () => false, getTags: () => ({ contains: t => t == 'dune_front_ours' || t == 'dfq1' }) })
+    const men = [soldier(1, 0), soldier(2, 1), soldier(3, 2)]
+    MORE.squad.length = 0; men.forEach(m => MORE.squad.push(m))
+    give(p); g.slsFormation(s, { id: 'op' }, { id: 1, owner: p.uuid }); assert.strictEqual(hurt(men[0], null, 8), 8, 'a formation without the mark')
+    give(p, 'sardaukar'); g.slsFormation(s, { id: 'op' }, { id: 1, owner: p.uuid })
+    assert.strictEqual(hurt(men[0], null, 8), 6, 'three together')
+    men[2].x = 30; assert.strictEqual(hurt(men[0], null, 8), 8, 'two are not three'); men[2].x = 2
+    men[2].alive = false; assert.strictEqual(hurt(men[0], null, 8), 8, 'the dead do not cover')
+    // the freed prisoners: once a war day, for who beat the head
+    assert(!g.slsFreedReady(s, p, 4)); give(p, 'head'); assert(g.slsFreedReady(s, p, 4))
+    // the great battle of eras 2 and 3: four soldiers for each different mark
+    give(p, 'head', 'tigers'); give(friend, 'head')
+    const d = { raised: 2 }; g.slsBattleMen(s, d, [p.uuid, friend.uuid]); assert.strictEqual(d.raised, 10, 'men ' + d.raised)
+    MORE.era.n = 4; g.slsBattleMen(s, d, [p.uuid]); assert.strictEqual(d.raised, 10, 'another era'); MORE.era.n = 3
+    // the collar of the tigers
+    MORE.yard.run = { m: [p.uuid], owner: p.uuid }
+    give(p); p.told = []; g.slsCollar(s, p); assert(told(p, 'salusa.no.collar') && MORE.yard.run.collar === undefined)
+    give(p, 'tigers')
+    for (let culprit = 0; culprit < 6; culprit++) {
+      for (let seed = 1; seed < 40; seed++) assert(g.slsCleared(culprit, seed) != culprit && g.slsCleared(culprit, seed) < 6, 'the collar clears the culprit')
+    }
+    g.slsCollar(s, p); const first = MORE.yard.run.collar; assert(first !== undefined && first != 2 && told(p, 'salusa.collar'))
+    MORE.yard.culprit = first; g.slsCollar(s, p); assert.strictEqual(MORE.yard.run.collar, first, 'a second name in one case'); MORE.yard.culprit = 2
+    MORE.yard.run.hunt = {}; p.told = []; g.slsCollar(s, p); assert(told(p, 'salusa.no.yard'))
+    MORE.yard.run = null
+  }
 }
 
 const sandbox = defect => broken(defect, () => boot(makeWorld(1), FILES.slice(0, 2), NAMES.slice(0, NAMES.indexOf('slsLoad')), {}).g)
@@ -372,7 +447,7 @@ pieces(g)
 game()
 
 // defects put back: each one must be seen
-const E = 'dune_salusa_engine.js', G = 'dune_salusa.js'
+const E = 'dune_salusa_engine.js', G = 'dune_salusa.js', M = 'dune_salusa_marks.js'
 const DEFECTS = [
   ['a wrong cell keeps the order', E, "leg.got = []; return 'wrong'", "return 'wrong'"],
   ['crouching does not hide from gusts', E, "!near && !low", "!near"],
@@ -391,6 +466,14 @@ const DEFECTS = [
   ['the dead stay dead', G, "p.setHealth(p.getMaxHealth())\n  p.teleportTo", "p.teleportTo"],
   ['claimed ground is built on', G, "free = crsFree(", "free = true || crsFree("],
   ['the wall follows the ground', G, "if (piece == 'wall') slsLevelWall(leg, put)", ""],
+  ['the footway is worth nothing', G, "k.hazard == 'run' && !made &&", "k.hazard == 'run' &&"],
+  ['the shelter is worth nothing', G, "SLS.reach)) || behind(q), q.isCrouching()", "SLS.reach)), q.isCrouching()"],
+  ['a work of one block', E, "laid.length >= SLS_WORKS[k].need", "laid.length >= 1"],
+  ['two make a formation', E, ".length >= 2\n", ".length >= 1\n"],
+  ['the collar clears the culprit', E, ".filter(i => i != culprit)", ""],
+  ['a formation without the mark', M, "if (!slsHas(s, q.owner, 'sardaukar')) return", ""],
+  ['men in every era', M, "if (era != 2 && era != 3) return", ""],
+  ['a new name each time', M, "if (run.collar === undefined) run.collar", "run.collar"],
 ]
 let seenAll = 0
 DEFECTS.forEach(d => {

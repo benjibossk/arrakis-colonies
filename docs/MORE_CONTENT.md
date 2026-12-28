@@ -1373,7 +1373,7 @@ Closing the gap needs more kinds of cases and plays, not longer ones.
 ## The ladder of blades (built)
 
 Addition 10. `/dune_blade`, closed until an operator writes `/dune_blade on`. Rules in `dune_blade_engine.js`, game side
-in `dune_blade.js`, tests in `tools/test_blade.js` (the rules, then a false server). **Nothing has been seen in the game.**
+in `dune_blade.js` (outside the bouts: `dune_blade_after.js`), tests in `tools/test_blade.js` (the rules, then a false server). **Nothing has been seen in the game.**
 
 **What is built.** Six masters, each in a house of their own world (Caladan, Giedi Prime, a sietch, Wallach IX, Kaitain,
 Salusa). The player finds them, buys an account (16 solari, one style wrong one time in three) or watches a lesson, then
@@ -1382,18 +1382,25 @@ right guard. A blow counts six, whatever the weapon, and only gets in through th
 move. Styles change at half health. The last two of each row open only to guards. Three tournaments: first blood, the
 drugged blade (three handlers, one tells the truth), and before the court (not under one minute, not over three). Six
 guards then work outside the ring against anything that strikes by hand. The rank of Swordmaster: one company of the
-player's barracks is taught once, and soldiers of the front within 16 blocks take a quarter less from blows. A beaten
+player's barracks is taught once, and the player's squads drill one guard (below). A beaten
 opponent can be fought again with other styles, without pay. Pay: 1170 solari in all, once. Each cup counts as a deed
 of the era.
 
+**Outside the bouts.** A master stands in his house while a player is within 48 blocks, and greets who has beaten him;
+a hand laid on him marks him found. `/dune_blade pupil`, inside 128 blocks of the barracks, stands the pupil on that spot
+(written again, it moves them). The pupil or the card offers the drill: `/dune_blade drill <guard>`. A soldier of a
+Swordmaster's squad then turns one blow struck by hand every 5 seconds: cut (half, the striker takes 4), heel (half,
+slowed), slow (half, weakened), measure (half, the soldier gains resistance), still (half, he regenerates), roof (the
+whole blow, rest of 10 seconds).
+
 **Differences from the text above.** The ring is the duel ring of `dune_duel.js`, drawn where the player stands inside the
-house; the masters have no body outside a bout or a lesson. No shield in any bout. The pupil is a line of text and one
-lesson to a company, not a person in the colony. Squads do not perform a guard: their resistance stands for it.
+house. No shield in any bout. The pupil teaches the company once and takes the drill order; they train nobody in sight.
 `dune_schools.js` and `dune_arena.js` are not used.
 
 **Hours, computed and short of the forecast.** The fifteen bouts take 4 minutes of fighting for a fighter who never
 errs (`tools/test_blade.js`, on a false server). With lessons (4 minutes) and lost bouts, perhaps 20 to 30 minutes; the
-road to six houses on six worlds was not measured. **About 1 hour, perhaps 1.5**, against 10.25 in the forecast.
+road to six houses on six worlds was not measured. **About 1 hour, perhaps 1.5**, against 10.25 in the forecast: the
+masters, the pupil and the drill add things to see and choose, not hours.
 
 **Open.** Whether the signs (particles, second blade, sound, one line above the hotbar) can be read in time; the
 half-second on a server that lags; whether the raider body lets the fixed six damage through; the riposte of the
@@ -1421,15 +1428,23 @@ of the prisoners fights alone until half his health, then calls his people, half
 all. After eight only the law changes and nothing is paid. Each paid run is a deed of the era; in era 3 the court in exile
 is named. The prisoners remember a kept or a broken pact.
 
+**The marks.** Sardaukar: the company's squads take a quarter less while at least two comrades stand within 3 blocks
+(formation of three). Tigers: once per case, the collar names one innocent (button on the case card, or
+`/dune_case collar`). Head: the freed prisoners give one more muster order per war day. Each different mark among the
+fighters of a great battle of era 2 or 3 brings 4 more soldiers.
+
+**Roads and works.** Each road shows a sign to read; the name of the piece is only known once inside. The builder's two
+emergency works are made with his own blocks: a shelter of 3 (ash, cold, tower: no gust hit, no freezing) and a footway
+of 6 (cables: a run no longer throws; vines: no thorns). The blocks stay his; the piece is taken back as before.
+
 **Differences from the text above.** The names are `dune_salusa*`, not `dune_trial*`: `/dune_trial` already exists. A run
-meets one guardian, not all three. The three marks are written down and do nothing yet: no formation for squads, no collar
-for later cases, no prisoners for a company, no weight in the battles of eras 2 and 3. Roads are chosen by two buttons with
-no signs to read. The two emergency works of a builder are not built. The pieces are new and plain; `salusa_parade` is not
-used. `dune_duel.js` only lends the aim of the foes.
+meets one guardian, not all three. The pieces are new and plain; `salusa_parade` is not used. The works count blocks
+placed, not their shape. `dune_duel.js` only lends the aim of the foes.
 
 **Hours, computed and short of the forecast.** A piece is 17 blocks long, about 4 seconds of walking; its hazard turns
-every 8 to 12 seconds. With reading and foes, allow a minute a leg: about 6 minutes of legs and 2 of guardian, so 8 counted
-runs make **about 1 hour, perhaps 1.5**, against 12.5 in the table. Not measured with a player.
+every 8 to 12 seconds. With reading signs, building and foes, allow one to one and a half minutes a leg: 6 to 9 minutes of
+legs and 2 of guardian, so 8 counted runs make **about 1 to 2 hours**, against 12.5 in the table. Not measured with a
+player.
 
 **Open.** Whether each piece reads at a glance; whether the ladders of the wall and the bridge behave; whether the laza
 tiger and the raider bodies stay inside their piece; a piston can move a block of a piece, and the moved one stays.
@@ -1515,8 +1530,8 @@ than the 4 / 6 / 1 / 6.5 of the plan.
 ## The network of Kynes (built)
 
 Addition 5. `/dune_network`, closed until an operator writes `/dune_network on` (`off` takes everything back, `reset`,
-`reveal` and `test <seed>` are for operators). Rules in `dune_network_engine.js`, game side in `dune_network.js`, tests
-in `tools/test_network.js` and `tools/test_network_game.js` (a false server). **Not yet tried in the game.**
+`reveal` and `test <seed>` are for operators). Rules in `dune_network_engine.js`, game side in `dune_network.js` and
+`dune_network_after.js`, tests in `tools/test_network.js` and `tools/test_network_game.js` (a false server). **Not yet tried in the game.**
 
 **What is built.** Stations 2 to 8, each a small yard set on open sand, on a chain some 250 blocks apart. Each has a log,
 three instruments, a work bench and its own fault, drawn for the world. The player reads, puts real pieces of the pack or
@@ -1527,22 +1542,35 @@ the cutter, trade water for it or take it by force, after which their prices dou
 of the keepers and the needle of the paracompass find it. `/dune_network map` shows one more layer for each station; after
 three, the group chooses once between more green and one more spice blow. In era 3 the war stops one station, once.
 
+**Holders, envoys, keepers.** Stations 3, 5 and 8 are held, besides the seventh: a first trial makes three men stand
+up (nothing is spent); beat them, or pay 32 solari to make them leave. The one who makes the choice gains or loses
+standing with the Fremen, the Corrino and the Harkonnen, and two envoys come to the station of the choice: a naib and a
+CHOAM factor. The pleased one gives once (plants, or 48 solari). The other asks: after green, the factor wants 96 solari or
+12 spice, or sends five men against the station; after spice, the naib wants 8 literjons or 24 poverty grass, or the
+Fremen stop the station, which must be repaired again with a new fault. Each keeper of a repaired station asks once for
+supplies of their trade, gives 16 solari and a little Fremen standing, and tells what happened since; with all seven
+supplied, the map gives tomorrow's wind too. In era 5 the log of a working station names who repaired it and what was
+chosen.
+
 **Differences from the text above.** The stations are yards of our own, not the structures of the mod: only the first
 point of the chain looks for an `ecological_station`. The paracompass is the one the pack already has
 (`dune:wkd_paracompass`). Station 2 stands a block of white concrete for the dew collector. The relay of station 6 is
-judged by the height of a mast, not by three points found with the paracompass. In era 5 only the heading of the logs
-changes. No Fremen or House reaction to the choice beyond the message to all.
+judged by the height of a mast, not by three points found with the paracompass. In era 5 the old records are two more
+lines in the log, not a new object to find.
 
-**Hours, a guess and not a measure.** Some 2.5 km of walking and 5 to 15 minutes a station: **1 to 2 hours** for a first
-game, against 16.75 over the four profiles (5 to 6.5 for the builder and the explorer) in the forecast. A station is
-repaired once per world.
+**Hours, a guess and not a measure.** Some 2.5 km of walking and 5 to 15 minutes a station (1 to 2 hours), three or four
+skirmishes (15 to 20 minutes), the envoys (10 to 20 minutes) and the keepers' supplies (20 minutes from a stocked colony,
+about an hour otherwise): **about 2 to 3 hours** for a first game, against 16.75 over the four profiles in the forecast.
+A station is repaired once per world.
 
-**Known limits.** In peaceful difficulty the smugglers' guards vanish and the cutter is given.
+**Known limits.** In peaceful difficulty the guards and holders vanish: the toll still frees a station, the cutter is
+bought or traded, and a refused factor's raid waits until the difficulty is raised. A raid lost or left is met again; the
+keepers and the station are never harmed by it.
 
 ## Ixian machines under inspection (built)
 
 Addition 3. `/dune_ixian`, closed until an operator writes `/dune_ixian on` (`off` and `reset` take the people back;
-`test <machine>` and `test inspect` are for operators). Rules in `dune_ixian_engine.js`, game side in `dune_ixian.js`,
+`test <machine>`, `test inspect` and `test worker` are for operators). Rules in `dune_ixian_engine.js`, game side in `dune_ixian.js`,
 test in `tools/test_ixian.js` (rules and a false server). **Not yet tried in the game.**
 
 **What is built.** The six machines of the table, with their suspicion. `/dune_ixian dealer` calls a dealer in relief;
@@ -1556,16 +1584,32 @@ inspector goes from point to point round the machines, starting where the last o
 and must see a cut one; glass does not hide, and Leto's guards see through one block. In the last age two thieves come
 instead. A found machine is sealed for three war days and the House loses standing. Nothing is destroyed.
 
-**Differences from the text above.** Parts come from the dealer only: no wreck and no prisoner's debt. No colony case
-of workers who saw too much. The weather mind gives the warning two minutes earlier, not the path. The loading hand
-loads from the owner's pockets on a click, it does not fill carts by itself. The counting eye writes a message, it gives
-no redstone signal, and reads the chest, barrel, shulker box or hopper beside it. Only machines in loaded ground, within
-64 blocks of the owner, make the searched site. The inspector moves by steps of one second rather than walking.
+**Other sources of parts** (`dune_ixian_sources.js`). `/dune_ixian search` on an uncovered wreck of the deep desert reads
+scrape marks which lead to a sealed plate: one part, once per wreck. `/dune_ixian debt` calls a prisoner in relief, three
+of them, once each: a technician owes water (`pay` for the exact place, `half` for a rough one), a runner owes solari
+(`half` brings two of their friends to the crate), a clerk can only be taken over (`take`, suspicion +3). The part is then
+searched for 120 to 260 blocks away with the same marks.
 
-**Hours, a guess and not a measure.** Six installs of a few minutes, hiding places and a few inspections: **1 to 2
-hours** of active play, plus the gathering of plasteel and shigawire, which is not counted here, against 12.75 over the
-four profiles (7.75 for the builder) in the forecast. The sources of parts and the colony cases, which carried 4 of
-those hours, are not built.
+**Workers who saw too much.** An owner who manages a colony and runs a machine meets four of them, one at a time, two war
+days apart at least (`/dune_ixian worker`). Each has one temper, read from their words: `pay` the porter, `move` the
+machine for the old believer (12 blocks, and fed again), `show` the running machine to the young mechanic, cut every
+machine for the night watchman until the next war day (`quiet`). Right: suspicion -2. Wrong, or no answer in three war
+days: suspicion +3.
+
+**The path of the storm.** When a storm is announced, a side is drawn. A weather mind reads it (two sides once declared),
+and whoever stands behind something solid within four blocks on that side is spared by that storm. Only while
+`/dune_ixian` is open.
+
+**Differences from the text above.** The loading hand loads from the owner's pockets on a click, it does not fill carts
+by itself. The counting eye writes a message, it gives no redstone signal, and reads the chest, barrel, shulker box or
+hopper beside it. Only machines in loaded ground, within 64 blocks of the owner, make the searched site. The inspector
+moves by steps of one second rather than walking. No theft of parts apart from the thieves of the last age.
+
+**Hours, computed and short of the forecast.** Installs, hiding places and inspections: 1 to 2 hours. Three debts (a
+walk of 120 to 260 blocks and a search each, about 5 minutes), up to three or four wreck searches (the way there is the
+way of the harvest, about 5 to 10 minutes each, and only after a great storm), four worker cases (2 to 10 minutes, the
+move and the night wait included): about 1 hour more. **About 2 to 3 hours** of active play, against 12.75 over the four
+profiles in the forecast. Not measured with a player.
 
 **Known limits.** Hiding has not been tried in any real base. The inspector's sight is computed by the script: doors,
 slabs and other partial blocks stop it like full blocks.

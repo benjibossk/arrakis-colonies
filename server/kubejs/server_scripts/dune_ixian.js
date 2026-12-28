@@ -70,6 +70,9 @@ function ixnCard(s, p) {
     let text = TR('ixn.card.line', ixnName(k), TR('ixn.does.' + k), IXN_VALUE[k], TR('ixn.state.' + line))
     p.tell(text.color(m ? 'white' : 'gray'))
   })
+  p.tell(TR('ixn.card.sources').color('gray'))
+  if (o.lead) p.tell(TR('ixn.debt.lead', String(o.lead.at[0]), String(o.lead.at[1])).color('yellow'))
+  if (o.worker) p.tell(TR('ixn.worker.come').color('gold'))
   if (o.due) ixnChoices(s, p, o)
 }
 function ixnState(o, k, day) {
@@ -230,11 +233,16 @@ function ixnWatch(s, p, m) {
 function ixnStormLead(server, great) {
   let st = ixnLoad(server), lead = 0
   if (!st.open) return 0
+  st.storms = (st.storms || 0) + 1
+  st.side = ixnStormSide(ixnSeed(st), st.storms)
+  ixnSave(server, st)
   joueurs(server).forEach(p => {
     let m = ixnOf(server, st, p, 'weather')
     if (!m) return
     lead = Math.max(lead, ixnLead(m))
     p.tell(TR(great ? 'ixn.storm_great' : 'ixn.storm', String(Math.round(ixnLead(m) / 1200))).color('light_purple'))
+    let two = ixnVague(st.side, st.seed)
+    p.tell((m.declared ? TR('ixn.path.two', TR('ixn.side.' + two[0]), TR('ixn.side.' + two[1])) : TR('ixn.path.one', TR('ixn.side.' + st.side))).color('light_purple'))
   })
   return lead
 }
@@ -297,7 +305,7 @@ function ixnAccuseCmd(s, p) {
 }
 
 // ---------- the search ----------
-const ixnTag = run => (run.kind == 'theft' ? 'ixn_t_' : 'ixn_i_') + run.n
+const ixnTag = run => (run.kind == 'walk' ? 'ixn_i_' : 'ixn_t_') + run.n
 const ixnEntities = (s, dim, tag) => { const l = []; s.getLevel(dim).getEntities().forEach(en => { if (en.getTags().contains(tag)) l.push(en) }); return l }
 function ixnEndRun(s, u) {
   let run = ixnMem.runs[u]
@@ -388,6 +396,7 @@ function ixnSecond(s) {
     online[u] = true
     let before = JSON.stringify(o), day = ixnDayNow(s)
     o = ixnMine(st, p)
+    ixnCaseTick(s, st, p, o, day)
     // a casing which is no longer there: the parts come back
     if (ixnMem.clock % 200 == 0) Object.keys(o.machines).forEach(k => {
       let at = o.machines[k].at
@@ -406,7 +415,11 @@ function ixnSecond(s) {
     if (JSON.stringify(o) != before) changed = true
   })
   // nobody is inspected while away: his run stops, and starts again when he is back
-  Object.keys(ixnMem.runs).forEach(u => { if (!online[u]) ixnEndRun(s, u) })
+  Object.keys(ixnMem.runs).forEach(u => {
+    let run = ixnMem.runs[u]
+    if (run.kind == 'trap') { if (ixnMem.clock >= run.until) ixnEndRun(s, u) }
+    else if (!online[u]) ixnEndRun(s, u)
+  })
   if (changed) ixnSave(s, st)
 }
 
@@ -449,6 +462,7 @@ function ixnSwitch(s, p, open) {
 function ixnTest(s, p, k) {
   let st = ixnLoad(s), o = ixnMine(st, p)
   if (!st.open) return ixnNo(p, 'closed')
+  if (k == 'worker') { let id = ixnCaseDue(o, ixnDayNow(s) + 2); if (!id) return ixnNo(p, 'worker'); ixnCaseOpen(o, id, ixnDayNow(s)); ixnSave(s, st); ixnCaseTell(p, o); return true }
   if (k == 'inspect') { o.heat = IXN_ANNOUNCE; o.due = ixnDayNow(s); ixnSave(s, st); p.tell(TR('ixn.tomorrow').color('red')); return true }
   if (!o.machines[k]) { o.parts[k] = 1; o.mount = k }
   ixnSave(s, st)
@@ -500,9 +514,12 @@ ServerEvents.commandRegistry(e => {
     .then(each('mount', ixnMount))
     .then(each('declare', ixnDeclareCmd))
     .then(C.literal('pay').executes(later(ixnPayCmd)))
+    .then(C.literal('search').executes(later(ixnSearchCmd)))
+    .then(C.literal('debt').executes(later(ixnDebtCmd)).then(C.literal('pay').executes(later((s, p) => ixnSettle(s, p, 'pay')))).then(C.literal('half').executes(later((s, p) => ixnSettle(s, p, 'half')))).then(C.literal('take').executes(later((s, p) => ixnSettle(s, p, 'take')))))
+    .then(each('worker', ixnAnswer, IXN_ANSWERS).executes(later(ixnWorkerCmd)))
     .then(C.literal('accuse').executes(later(ixnAccuseCmd)))
     .then(C.literal('on').requires(op).executes(later((s, p) => ixnSwitch(s, p, true))))
     .then(C.literal('off').requires(op).executes(later((s, p) => ixnSwitch(s, p, false))))
     .then(C.literal('reset').requires(op).executes(later(ixnReset)))
-    .then(each('test', ixnTest, IXN_MACHINES.concat(['inspect'])).requires(op)))
+    .then(each('test', ixnTest, IXN_MACHINES.concat(['inspect', 'worker'])).requires(op)))
 })

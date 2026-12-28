@@ -179,6 +179,7 @@ function cseCard(s, p) {
   if (c.v) Object.keys(c.pressed).filter(i => c.pressed[i]).forEach(i => p.tell(asnSecret(d, asnPlotOf(camp), Number(i)).color('yellow')))
   if (c.guards.length) c.guards.forEach(m => p.tell(TR('case.guarded', TR('case.move.' + m)).color('green')))
   cseProofs(p, camp)
+  if (typeof slsCollarButton == 'function') slsCollarButton(s, p, run) // dune_salusa_marks.js
   // from the third campaign he declares no weapon: any guard may be tried
   let free = CASE_MOVES.filter(m => c.guards.indexOf(m) < 0 && (camp.n >= 3 || caseClassOf(m) == caseClassOf(d.move)))
   if (c.guards.length < CASE.guards && c.hours >= CASE.guardCost) cseButtons(s, p, free.map(m => dvButton('case.button.guard', 'green', '/dune_case guard ' + m, TO('case.move.' + m))))
@@ -506,6 +507,7 @@ ServerEvents.commandRegistry(e => {
     .then(C.literal('go').executes(later((s, p) => cseGo(s, p, null))))
     .then(read).then(ask).then(guard).then(how.accuse).then(how.turn).then(how.follow).then(place).then(post)
     .then(C.literal('strike').executes(later(cseStrike)))
+    .then(C.literal('collar').executes(later((s, p) => { if (typeof slsCollar == 'function') slsCollar(s, p) })))
     .then(C.literal('drop').executes(later((s, p) => cseDrop(s, p, false))).then(C.literal('sure').executes(later((s, p) => cseDrop(s, p, true)))))
     .then(C.literal('on').requires(op).executes(later((s, p) => cseSwitch(s, p, true))))
     .then(C.literal('off').requires(op).executes(later((s, p) => cseSwitch(s, p, false))))

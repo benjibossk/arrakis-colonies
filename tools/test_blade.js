@@ -2,10 +2,10 @@
 // It sees nothing of Minecraft: whether the signs can be read on the bodies is only known in game.
 const assert = require('assert'), vm = require('vm')
 const { makeWorld, boot, player, restart, tagged, Entity, GROUND } = require('./fake_game.js')
-const FILES = ['dune_blade_engine.js', 'dune_blade.js', 'dune_duel.js']
+const FILES = ['dune_blade_engine.js', 'dune_blade.js', 'dune_blade_after.js', 'dune_duel.js']
 const NAMES = ['BLADE', 'BLADE_STYLES', 'BLADE_GUARDS', 'BLADE_MASTERS', 'BLADE_RUNGS', 'BLADE_CUPS', 'BLADE_PUZZLES', 'bladeBook', 'bladeWhy', 'bladeHp', 'bladeFight', 'bladeBlow', 'bladeTurn', 'bladePoint',
   'bladeWin', 'bladeCupWin', 'bladeCupWhy', 'bladeRanked', 'bladeOther', 'bladeAccount', 'bladeDrug', 'bladeAnswers', 'bladeSaidTrue', 'bladeStyleAt', 'bladeTooFast',
-  'bladeMem', 'bladeLoad', 'bladeOf', 'bladeFind', 'bladeAsk', 'bladeWatch', 'bladeStart', 'bladeCup', 'bladePick', 'bladePupil', 'bladeSwitch', 'bladeTest', 'bladeReset', 'bladeCard', 'duels', 'duelOf', 'duelSweep']
+  'bladeMem', 'bladeLoad', 'bladeOf', 'bladeFind', 'bladeAsk', 'bladeWatch', 'bladeStart', 'bladeCup', 'bladePick', 'bladePupil', 'bladeSwitch', 'bladeTest', 'bladeReset', 'bladeCard', 'bladeBodies', 'bladeDrill', 'bladeSquadStand', 'duels', 'duelOf', 'duelSweep']
 Entity.prototype.potionEffects = { add() {} }
 
 // what a fighter who knows the answers does about a move announced
@@ -140,7 +140,8 @@ function game(defect) {
     BOUCLIER: { isOn: p => !!p.shield }, boutOf: () => null, boutBlade: it => !!it && /lame_/.test(it.id), shieldIsShot: src => !!src.shot,
     musicTell() {}, musicMoment() {}, actStray: () => false, champStray: () => false, attribut: (id, v) => `{id:"${id}",base:${v}d}`,
     routesPay: (p, n) => { p.paid = (p.paid || 0) + n }, eraDeed: (s, id) => { if (id == 'blade') w.deeds = (w.deeds || 0) + 1 },
-    companyBarracks: () => w.barracks || [], vetTeach: (s, id) => { (w.taught = w.taught || []).push(id) }
+    companyBarracks: () => w.barracks || [], vetTeach: (s, id) => { (w.taught = w.taught || []).push(id) },
+    frontFar: (q, x, z) => Math.hypot(q.x - x, q.z - z), COMPANY_AT: 128, frontSoldiers: () => (w.squad || []).slice()
   }
   let api, s, g, p
   const load = () => {
@@ -310,13 +311,40 @@ function game(defect) {
   start('cup', 2, false); winBout(); assert(book().cups[2] && book().rank && w.deeds == 3, 'no rank')
   assert.strictEqual(p.paid, 12 / 4 * 0 + 4 * (40 + 60 + 80) + 3 * 150, 'pay: ' + p.paid)
 
-  // the rank: one company taught, once; soldiers beside him hold better
+  // the rank: one company taught, once; the pupil stands where he was sent
+  const bodies = role => tagged(w, role)
   g.bladePupil(s, p); assert(told('blade.no.barracks'))
-  w.barracks = [{ id: 'b1', level: 2 }]; g.bladePupil(s, p); g.bladePupil(s, p)
-  assert(w.taught.length == 1 && told('blade.no.pupil'))
-  const ours = new Entity(w, 'dune_creatures:soldier', 3.5, GROUND, 0.5, ['dune_front_ours']); ours.server = s; ours.getTags = () => ours.tags
-  assert.strictEqual(hurt(ours, raider, 8), 6)
-  ours.x = 80; assert.strictEqual(hurt(ours, raider, 8), 8)
+  w.barracks = [{ id: 'b1', level: 2, x: 500, z: 0 }]; g.bladePupil(s, p); assert(told('blade.no.colony') && !w.taught)
+  w.barracks[0].x = 0
+  g.bladePupil(s, p); assert.strictEqual(bodies('dune_blade_pupil').length, 1, 'no pupil'); g.bladePupil(s, p)
+  assert(w.taught.length == 1 && bodies('dune_blade_pupil').length == 1, 'taught ' + w.taught.length)
+
+  // the drill: the squads of a Swordmaster turn a blow, each soldier in his turn
+  const soldier = () => { const e = new Entity(w, 'dune_creatures:soldier', 3.5, GROUND, 0.5, ['dune_front_ours']); e.server = s; e.getTags = () => e.tags; e.level = s.getLevel(); e.potionEffects = { add: id => (e.effects = e.effects || []).push(id) }; return e }
+  const ours = soldier(), other = soldier()
+  raider.potionEffects = { add: id => (raider.effects = raider.effects || []).push(id) }
+  w.squad = [ours]
+  assert.strictEqual(hurt(ours, raider, 8), 8, 'a squad that never stood')
+  g.bladeSquadStand(s, { id: 'op' }, { id: 1, owner: p.uuid })
+  sent.length = 0
+  assert.strictEqual(hurt(ours, raider, 8), 4); assert(sent.some(c => / damage /.test(c)), 'no cut in return')
+  assert.strictEqual(hurt(ours, raider, 8), 8, 'no rest between two guards')
+  assert.strictEqual(hurt(other, raider, 8), 8, 'a soldier of no squad')
+  step(101); g.bladeDrill(s, p, 'roof'); assert.strictEqual(hurt(ours, raider, 8), 0, 'the roof guard')
+  step(201); g.bladeDrill(s, p, 'heel'); raider.effects = []; assert.strictEqual(hurt(ours, raider, 8), 4); assert(raider.effects.indexOf('minecraft:slowness') >= 0)
+
+  // the master in his house: one body, gone when nobody is near, a hand on him finds him
+  step(80); assert.strictEqual(bodies('dune_blade_master').length, 1, 'masters ' + bodies('dune_blade_master').length)
+  const master = bodies('dune_blade_master')[0]
+  delete book().found.vey
+  api.fire('ItemEvents.entityInteracted', { player: p, server: s, hand: 'MAIN_HAND', target: Object.assign(master, { getTags: () => master.tags }), cancel: () => {} }); step(2)
+  assert(book().found.vey, 'a hand on the master finds nothing')
+  api.ctx.HERE = false; p.x = 200; step(40); p.x = 0.5
+  assert(!bodies('dune_blade_master').length && !bodies('dune_blade_pupil').length, 'bodies left behind')
+  api.ctx.HERE = true; step(40); assert(bodies('dune_blade_pupil').length == 1 && bodies('dune_blade_master').length == 1)
+  g.duelSweep(s); assert(bodies('dune_blade_pupil').length == 1, 'the pupil was swept')
+  g.bladeSwitch(s, p, false); step(40); assert(!bodies('dune_blade_master').length && !bodies('dune_blade_pupil').length, 'bodies while closed')
+  g.bladeSwitch(s, p, true)
 
   // a test bout writes and pays nothing
   g.bladeReset(s, p); assert(!Object.keys(book().won).length)
@@ -356,7 +384,12 @@ const DEFECTS = [
   ['the court accepts a quick win', engine, 'bladeTooFast = () => false'],
   ['bouts survive a logout', 'bladeClear = () => {}'],
   ['the company is taught every time', 'bladePupil = (function (old) { return (s, p) => { delete bladeOf(s, p).pupil; return old(s, p) } })(bladePupil)'],
-  ['no announced move', engine, 'bladeTurn = () => []']
+  ['no announced move', engine, 'bladeTurn = () => []'],
+  ['no master in the house', 'bladeMasterStand = () => {}'],
+  ['bodies never taken back', 'bladeBodySeen = () => true'],
+  ['a squad guard that never rests', 'bladeSquadGuard = (function (old) { return (e, v, foe) => { Object.keys(bladeSquads).forEach(k => bladeSquads[k].rest = {}); return old(e, v, foe) } })(bladeSquadGuard)'],
+  ['the pupil teaches from anywhere', 'frontFar = () => 0'],
+  ['a pupil swept away', 'bladeStrayBody = en => en.getTags().contains("dune_blade_body") == true']
 ]
 DEFECTS.forEach(d => {
   let seen = false
