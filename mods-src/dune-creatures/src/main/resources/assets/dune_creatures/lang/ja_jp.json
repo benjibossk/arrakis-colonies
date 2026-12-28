@@ -59,5 +59,7 @@
   "entity.dune_creatures.moor_goat": "荒野のヤギ",
   "item.dune_creatures.moor_goat_spawn_egg": "荒野のヤギのスポーンエッグ",
   "entity.dune_creatures.d_wolf": "Dウルフ",
-  "item.dune_creatures.d_wolf_spawn_egg": "Dウルフのスポーンエッグ"
+  "item.dune_creatures.d_wolf_spawn_egg": "Dウルフのスポーンエッグ",
+  "entity.dune_creatures.kulon": "クロン",
+  "item.dune_creatures.kulon_spawn_egg": "クロンのスポーンエッグ"
 }

@@ -14,22 +14,22 @@ Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun 
 
 | Idea | Source | State | What the player gets | Effort |
 |---|---|---|---|---|
-| The worm is seen coming | Sandworm | In work | Half the body out of the sand when it charges, a wake seen from afar, a funnel of sand when it strikes | M |
-| Thumper as a decoy | Thumper | Partial | A running thumper pulls a worm away from the harvester it hunts; delayed start | M |
-| Spotter | Spotter | Text only | A player in an ornithopter sees the wake and warns the harvester crew earlier than anyone on the ground | M |
+| The worm is seen coming | Sandworm | Done (simulated, not yet seen in game) | A wake seen from afar (`dune_wormsign.js`), the worm half out of the sand as it comes and a funnel of sand where it strikes (dune-worms: `surface_approach`, `sand_funnels`) | M |
+| Thumper as a decoy | Thumper | Done (simulated, not yet seen in game) | A thumper starts 30 s after it is planted (`ThumperBlock.java`); one beating 80 to 400 blocks from a patrol harvester draws its worm off once (`dune_harvest.js`) | M |
+| Spotter | Spotter | Done (simulated, not yet seen in game) | Whoever flies over the harvester sees the wake first; everybody is warned and the spotter gains standing (`dune_harvest.js`) | M |
 | Sardaukar in Harkonnen livery | Sardaukar, Desert War | Done (not yet tested in game) | In a Harkonnen raid some soldiers hit much harder; what they drop proves the Emperor's hand and is worth something at the Landsraad | S |
 | Ritual duel | Amtal Rule, Kanly, Jamis | Done (not yet tested in game) | A circle, blades only, a stake; between players, or against a champion in a sietch or a House | S-M |
-| Glowglobes | Glowglobe | Absent | A floating lamp that follows its owner or stays where it is put | S |
-| Death still | Deathstill | Done (not yet tested in game) | A fallen fighter leaves a body; the death-still beside a sietch's water seller takes it for the tribe (standing, and water on every third) | M |
+| Glowglobes | Glowglobe | Done (simulated, not yet seen in game) | A floating lamp that follows its owner or stays where it is put (`dune_glowglobe.js`) | S |
+| Death still | Deathstill | Done (simulated, not yet seen in game) | The sietch takes the fallen body: standing, and a literjon on every third (`dune_deathstill.js`). The water of the tribe is counted and shown, but nothing spends it yet | M |
 
 ## Second batch: one system each
 
 | Idea | Source | State | What the player gets | Effort |
 |---|---|---|---|---|
 | Carryall that really lifts the harvester | Carryall | Done | The best two-player moment of the books: hook it and leave before the worm | L |
-| Living sietch | Sietch | Done | Rooms opened by reputation: workshop, water store, garden, quarters | L |
+| Living sietch | Sietch | Done, seen in game by one player | Common cistern, one for the server: the naib opens a ladder hatch to a hall dug in natural rock under the sietch; water by Create pipes into the intake tank, by bucket, or 4 buckets for each death-still body. 24, 48 and 96 buckets dig a workshop (cheaper mending at the naib), a garden and quarters (ripe crops and beds, not regrown by script); each brings one choice: keep, plant or lend the water. The naib menu by reputation (workshop, water store, garden, quarters) is unchanged and needs no cistern | L |
 | Kanly, the war of assassins | Kanly, War of Assassins | Done (not yet tested in game) | A formal declaration between Houses, legal targets, a penalty for the rest | M |
-| Night of the betrayal | Yueh, Desert War | Done | The House shield goes down from the inside, attack by night, flight into the desert | M |
+| Night of the betrayal | Yueh, Desert War | Partial (simulated, not yet seen in game) | Atreides only: at the wreck in the desert, at night, three waves of Harkonnen, then the flight. The falling shield is only sparks; no House base is attacked (`dune_acts.js`) | M |
 | Officers taken alive | Desert War | Done (not yet tested in game) | A captain struck to his last quarter yields; ransom him, turn him to your House, or execute him | M |
 | Great Convention and family atomics | Great Convention | Done | One charge per House, allowed on rock, forbidden on people | M |
 | Landsraad votes, CHOAM shares | Landsraad, CHOAM | Done (not yet tested in game) | Players vote an embargo or a sanction; dividends follow the spice fields held | M |
@@ -48,13 +48,20 @@ Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun 
 | Jihad after a Fremen or Atreides triumph | Jihad | Done (not yet tested in game): ten war days; Fremen and Atreides players break a garrison on Caladan, Giedi Prime, Kaitain, Salusa or Wallach (/dune_jihad march), the other Houses are hunted there and hold their ground; one fight a day and a player, the first win of the day on each side moves the war; colony raids of the victor come from the war as before. No NPC battles without a player | Ten days of commandos on the other worlds | L |
 | Tleilaxu: face dancers, gholas | Bene Tleilax | Done (tested in game with one player): at a spaceport a known person stands there twice (two questions, then name the face dancer, who fights); an executed captain, or Jamis, can be bought back as a ghola and woken by blades or given water, `dune_tleilax.js` | An infiltrator with a known face, a dead character who comes back | M-L |
 
-Smaller ones, when a neighbouring system is being worked on: fremkit complete with paracompass, stillsuit quality (Fremen make against copies), water as a poison for the worm, the maker's rider calls and the worm's fatigue, two moons, filmbooks as guide pages to find, baliset, Suk doctor in the colony, Judge of the Change, pre-spice mass, distrans.
+Smaller ones (ideas and what became of them; "done" here means in the code, simulated, not yet seen in game):
+
+- Done: stillsuit fit and filters, paracompass, baliset, desert plants with creosote (`dune_wikidesert*.js`); cutteray, solido projector, Ixian damper, spice kitchen (`dune_wikitools.js`); Suk doctor, baradye pistol, fleeing into a storm, hunter-seeker sent back (`dune_wikipeople_*.js`); Judge of the Change (`dune_arbiter.js`); pre-spice mass (`dune_presage.js`); distrans (`dune_distrans.js`).
+- Done: Orange Catholic Bible and two short filmbooks (written books, made or found in chests), notes of Sister Chenoeh (chests only); dictatel, Ecaz fogwood (sold by smugglers and Corrino caravans), spice silo, hiereg and imperial tents (ornaments); whale fur and pundi rice out of the trade crates (`dune_wikismall.js`).
+- Partial: the two moons are only told in a filmbook, the sky shows none; filmbooks are books in chests, not pages of the guide.
+- Closed for now: the kulon is not sold until it has its own model.
+- Being worked on, not done: rooms in the sietch and its water door.
+- Not done: a fremkit that holds its tools, water as a poison for the worm, the riders' calls and the tiring of a ridden worm, the several-worms call and the sand snorkel.
 
 ## The six final goals feel alike
 
 The goal of every House fills the same gauge to 100. The third batch gives each one a last act of its own: green Arrakis (Fremen), the duel before the Emperor (Atreides), the quota and the arena (Harkonnen), the vote of the Landsraad (Corrino), the smuggled Navigator cargo (Smugglers), the spice agony (Bene Gesserit).
 
-No character of the books stands in the world under their own name either: they are only mentioned in quests.
+Several characters of the books now stand in the world under their own name (Stilgar, Gurney Halleck, the Baron, Feyd-Rautha, Rabban, Fenring, Jamis, Gaius Helen Mohiam: presets in `data/dune_peuples`, placed by `dune_acts.js` among others), simulated, not yet seen in game.
 
 ## Mistakes against the lore
 

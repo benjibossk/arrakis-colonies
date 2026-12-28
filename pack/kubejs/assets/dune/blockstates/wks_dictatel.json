@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dune:block/wks_dictatel"
+    },
+    "facing=east": {
+      "model": "dune:block/wks_dictatel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dune:block/wks_dictatel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dune:block/wks_dictatel",
+      "y": 270
+    }
+  }
+}

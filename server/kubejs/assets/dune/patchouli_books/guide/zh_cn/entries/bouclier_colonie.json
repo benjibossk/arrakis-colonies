@@ -1,0 +1,16 @@
+{
+ "name": "家族护盾",
+ "icon": "dune:house_shield",
+ "category": "dune:survie",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "由 Create 驱动的专属投射器：将转动的传动轴接到任一面，然后点击。小型力场需 32 转/分，更大的需 64 和 128。$(br2)双向拦截射击。刀刃和身体可以穿过。"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "四个方向各有电量：把功率调到受攻击的一侧。投射器旁的敌人会破坏它；塑钢板可修理，电容器可充能。$(br2)在沙地上会引来沙虫。激光枪射中力场会在两端爆炸。"
+  }
+ ]
+}

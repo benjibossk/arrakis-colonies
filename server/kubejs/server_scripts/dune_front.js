@@ -438,7 +438,7 @@ function frontGunShot(s, f, site, mine) {
   if (bat.gunT < FRONT_GUN) return
   bat.gunT = 0
   const at = bat.mark
-  if (!at) return
+  if (!at || typeof hshBombard == 'function' && hshBombard(s, FRONT_DIM, at.x, at.y, at.z)) return
   frontRun(s, `particle minecraft:explosion_emitter ${at.x} ${at.y + 1} ${at.z} 1 0 1 0 3 force`)
   soundAt(frontLevel(s), at.x, at.y, at.z, 'minecraft:entity.generic.explode', 'hostile', 4, 0.8)
   // one tick later: the deaths must be written after the state of this second

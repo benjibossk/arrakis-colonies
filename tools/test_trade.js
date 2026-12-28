@@ -92,7 +92,11 @@ test('the crates come from the counter only and go nowhere else', () => {
     if (f.isDirectory()) walk(p); else if (/\.(js|json|snbt)$/.test(f.name) && !/assets/.test(p) && /dune:cargo_/.test(fs.readFileSync(p, 'utf8'))) seen.push(f.name)
   })
   walk(root)
-  assert.deepStrictEqual(seen.sort(), ['dune_routes.js', 'dune_trade.js'])
+  assert.deepStrictEqual(seen.sort(), ['dune_routes.js', 'dune_trade.js', 'dune_wikismall.js'])
+  // dune_wikismall.js may only open a crate: alone as the ingredient, never the result
+  const lines = fs.readFileSync(path.join(root, 'server_scripts/dune_wikismall.js'), 'utf8').split(/\r?\n/).filter(l => l.indexOf('dune:cargo_') >= 0)
+  assert(lines.length > 0)
+  lines.forEach(l => assert(/^\s*e\.shapeless\('\d+x dune:wks_\w+', \['dune:cargo_\w+'\]\)\.id\('dune:wks_open_\w+'\)$/.test(l), l))
 })
 console.log(failed ? failed + ' failure(s)' : 'trade: all good')
 process.exit(failed ? 1 : 0)

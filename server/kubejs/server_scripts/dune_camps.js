@@ -143,7 +143,8 @@ const campHostile = (p, f, rancune) => {
   return DUNE_SIDES[f].enemies.indexOf(mine) >= 0 || getRep(p, f) <= -20 || rancune.indexOf(String(p.username)) >= 0
 }
 // The guards of a city (dune_post) let in whoever the city deals with: anyone but an enemy House or a known enemy.
-const mobHostile = (ent, p, f, rancune) => ent.tags.contains('dune_post')
+// The Sardaukar of the banquet hall (dune_host) receive guests: they only answer whoever strikes them (aAttaque).
+const mobHostile = (ent, p, f, rancune) => ent.tags.contains('dune_host') ? false : ent.tags.contains('dune_post')
   ? DUNE_SIDES[f].enemies.indexOf(getFaction(p)) >= 0 || getRep(p, f) <= -20
   : campHostile(p, f, rancune)
 const rancuneDe = (s, id) => { const c = getCamps(s).find(k => k.id == id); return c && c.rancune ? c.rancune : [] }
@@ -506,7 +507,9 @@ ServerEvents.tick(e => {
     s.runCommandSilent(`${at}atreides_patrol] at @s run ${garde('atreides', '~ ~ ~', '', Math.random() < 0.5)}`)
     s.runCommandSilent(`${at}smuggler_g] at @s run ${garde('smugglers', '~ ~ ~', '', Math.random() < 0.6)}`)
     s.runCommandSilent(`${at}smuggler_chief] at @s run ${capitaine('smugglers', '~ ~ ~', '')}`)
-    s.runCommandSilent(`${at}corrino_g] at @s run ${garde('corrino', '~ ~ ~', '', false)}`)
+    let hall = 'entity @e[type=marker,tag=banquet_table,distance=..48]'
+    s.runCommandSilent(`${at}corrino_g] at @s if ${hall} run ${garde('corrino', '~ ~ ~', ',"dune_host"', false)}`)
+    s.runCommandSilent(`${at}corrino_g] at @s unless ${hall} run ${garde('corrino', '~ ~ ~', '', false)}`)
     s.runCommandSilent(`${at}alia_g] at @s run ${garde('fremen', '~ ~ ~', '', Math.random() < 0.4)}`)
     s.runCommandSilent(`${at}ruins_g] at @s run ${garde('fremen', '~ ~ ~', '', Math.random() < 0.3)}`)
     s.runCommandSilent(`${at}keep_g] at @s run ${garde('fremen', '~ ~ ~', '', Math.random() < 0.3)}`)

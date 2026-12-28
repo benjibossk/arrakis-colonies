@@ -11,7 +11,7 @@
 	chapter.2BAD79FE909EF4D6.title: "Smugglers: Water and Silence"
 	chapter.2E018DB27409472D.title: "Water Is Life"
 	chapter.354724E76B83927B.title: "The Oath"
-	chapter.3B5DD82A1C756A44.title: "The Crash"
+	chapter.3B5DD82A1C756A44.title: "First Steps"
 	chapter.3E2C211B44A2F821.title: "War Camps"
 	chapter.4052A12E6F8FCC7E.title: "The First Colony"
 	chapter.4310E3E7A5890265.title: "Beyond Arrakis"
@@ -119,7 +119,9 @@
 	quest.1DECA7254C70170D.title: "The Imperial Banner"
 	quest.1E6E21707B191CDB.quest_desc: ["The old Master of Assassins is a captive of the Baron, who has poisoned him and gives him the antidote drop by drop. Do what he taught: count the enemy's eyes, then close them. Silence the archers of a Harkonnen camp."]
 	quest.1E6E21707B191CDB.title: "Thufir Hawat, Mentat"
-	quest.1F6A1C24986688C2.quest_desc: ["Assemble the ornithopter with Create Aeronautics (blueprint in the team book). One pilot, one passenger."]
+	quest.1EB588F5431E9572.quest_desc: ["Craft the projector. Set a turning Create shaft against one face and click it: the field stops arrows and shells, both ways; slow blades pass. Never let a lasgun touch it. On sand, its hum calls the worm."]
+	quest.1EB588F5431E9572.title: "House Shield"
+	quest.1F6A1C24986688C2.quest_desc: ["Assemble the ornithopter with Create Aeronautics: it needs smart propellers and a physics assembler, which the schematics unlock. One pilot, one passenger."]
 	quest.1F6A1C24986688C2.title: "Ornithopter"
 	quest.20EDC41CD8F85DAF.quest_desc: ["The Baron's nephew wants a victory to show on Giedi Prime. Bring down the captain of an Atreides camp."]
 	quest.20EDC41CD8F85DAF.title: "Feyd-Rautha's Trophy"
@@ -225,7 +227,7 @@
 	quest.4AA5E6285201C4B0.title: "The Arena of Giedi Prime"
 	quest.4BA1C86E8D1278FA.quest_desc: ["The worm follows vibrations. A thumper draws it away from you."]
 	quest.4BA1C86E8D1278FA.title: "The Thumper"
-	quest.4BBDF8B95D80CDBA.quest_desc: ["Your frigate has crashed on Arrakis. Stay together: on Dune, you survive as a group. Pick up some sand to get your bearings."]
+	quest.4BBDF8B95D80CDBA.quest_desc: ["You are on Dune. Stay together: here you survive as a group. Once on Arrakis, pick up some sand to get your bearings."]
 	quest.4BBDF8B95D80CDBA.title: "Survivors"
 	quest.4BE9131DD01C3873.quest_desc: ["Body control before blade skill. Then carry the blade anyway."]
 	quest.4BE9131DD01C3873.title: "The Weirding Way"
@@ -237,6 +239,8 @@
 	quest.4C803F6E0D511780.title: "A Harkonnen on the Throne"
 	quest.4D86A801E9B36E3B.quest_desc: ["Old legends, carefully seeded, open sietch doors. Light the lamps the prophecy speaks of."]
 	quest.4D86A801E9B36E3B.title: "The Missionaria Protectiva"
+	quest.4E3938C254E0F246.quest_desc: ["Raise a squad (/dune_company) and lead it in a front battle to its end. What a man really does there can earn him a name. /dune_vet shows your named men: hear their stories and decide what becomes of them."]
+	quest.4E3938C254E0F246.title: "A Name Among the Men"
 	quest.4E3CAF1B17296CDA.quest_desc: ["When a House prepares an attack, a depot waits in the desert. Fill it, post soldiers with muster orders, then attack and win one battle. Type /dune_front to read the plan."]
 	quest.4E3CAF1B17296CDA.title: "The Front"
 	quest.4E713A32DE4618B1.quest_desc: ["Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."]
@@ -265,7 +269,7 @@
 	quest.523846F6787FE0E2.title: "Supply Camp"
 	quest.524461CDE1B45518.quest_desc: ["They say Gurney Halleck got out alive with a handful of men. His lessons remain: a shield turns the quick thrust, so your blade must arrive patiently. Bring shield and sword."]
 	quest.524461CDE1B45518.title: "Gurney Halleck's Lessons"
-	quest.52EC49A887FDB1B3.quest_desc: ["Six powers fight for Arrakis. Swear to ONE: your oath opens its story and closes the others. Fremen, Atreides, Harkonnen, Corrino, Smugglers or Bene Gesserit.", "To swear, open a House, tick its oath, then click the banner under Rewards. An oath is final.", "Take your time: near the wreck, nothing can hurt you until you have sworn."]
+	quest.52EC49A887FDB1B3.quest_desc: ["Six powers fight for Arrakis: Fremen, Atreides, Harkonnen, Corrino, Smugglers and Bene Gesserit. You chose yours on the banner screen when you first arrived. That was your oath, and it opened your story.", "Atreides, Harkonnen, Corrino and Bene Gesserit first see their home world; Fremen and Smugglers start on Arrakis. These pages recall what each House brings.", "There is nothing to tick here. An oath is final: ticking another House is refused."]
 	quest.52EC49A887FDB1B3.title: "Six Paths"
 	quest.534BE495F6FD660B.quest_desc: ["Take the free ship to Arrakis: click the button in the chat, or ask at the Guild counter. You may leave at once, or look around first. A teammate already settled on Arrakis can welcome you."]
 	quest.534BE495F6FD660B.title: "The Ship to Arrakis"
@@ -335,7 +339,7 @@
 	quest.6F46A2B2E7F60FA1.title: "Found the Colony"
 	quest.6F75A7446E12D4BD.quest_desc: ["The Emperor's prison planet, where the Sardaukar are made. The Guild terminal there points to the nearest place: a parade ground or a prison. Go in armed, nobody will welcome you."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
-	quest.6FD050087327BEE9.quest_desc: ["Make an iron pickaxe. The sand hides little iron: the wreck, the caravans and the war camps give more."]
+	quest.6FD050087327BEE9.quest_desc: ["Make an iron pickaxe. The sand hides little iron: the caravans and the war camps give more."]
 	quest.6FD050087327BEE9.title: "Makeshift Tools"
 	quest.700B4778008F7649.quest_desc: ["Every drop counts. A glass bottle and a plastic fiber make your first literjon."]
 	quest.700B4778008F7649.title: "The Literjon"
@@ -355,6 +359,8 @@
 	quest.736808AB58194CBD.title: "Green Hills of Caladan"
 	quest.7369394739AAADDE.quest_desc: ["Every day your House gives an order: supplies or a strike. Read it with /dune_war and carry out one."]
 	quest.7369394739AAADDE.title: "First Order"
+	quest.7408232F611588FB.quest_desc: ["Open the CHOAM counter (/dune_choam) and press [Arbitration]. Take a case between two Houses on open sand, read the register, study the ground, question the people, then rule. A sound ruling is paid, once for each case."]
+	quest.7408232F611588FB.title: "The Arbiter"
 	quest.7430BDEA390E016B.quest_desc: ["The metal of the Imperium. Refine the ore as a group, it takes a while."]
 	quest.7430BDEA390E016B.title: "Plasteel"
 	quest.744BD355C84F3DB2.quest_desc: ["Gather a great weight of spice and let the team breathe it in together."]

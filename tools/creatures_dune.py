@@ -1,7 +1,7 @@
 """Animals of the four planets (mod dune_creatures): model json + texture, and a contact sheet without the game.
 usage: creatures_dune.py <assets/dune_creatures> [sheet.png]
 Pixels, y up from the ground, front = -z. Bones are animated by name in CreatureModel.java:
-head, leg_<l|r><n>, tail, tail2, wing_<l|r>, wing2_<l|r>, claw_<l|r>. References: docs/PLANET_MOBS.md."""
+head, neck, saddle, cargo, leg_<l|r><n>, tail, tail2, wing_<l|r>, wing2_<l|r>, claw_<l|r>. References: docs/PLANET_MOBS.md."""
 import sys, os, json, math, random
 import numpy as np
 from PIL import Image, ImageDraw
@@ -192,6 +192,47 @@ def scorpion():
         c.b(n, -e/2, y-e/2, z, e, e, 4, 'cara', 'bandes'); prec, z = n, z+3.7
     c.bone('sting', (0, y, z), prec, (45, 0, 0)); c.b('sting', -1.5, y-1.5, z, 3, 3, 3, 'dos').b('sting', -.5, y-.5, z+3, 1, 1, 3, 'dard', 'uni')
 
+def kulon():
+    """Arrakis: the wild ass of the Asian steppes, used by the smugglers. Sand coat, pale belly, dark mane and back line, long ears.
+    Ours, from "modified stillsuits": wraps, nose filter and tube, water skins. Bones saddle and cargo show only when the game
+    says so (entity dune_creatures:kulon, a donkey underneath). The back is at 19 px: passengerAttachments in DuneCreatures."""
+    c = C('kulon', 'walk', 1., dict(robe=('bd9160', 'd2ae80'), pale=('e2d3b4', 'cdbb97'), crin=('4a3424', '362519'), patte=('c6a272', 'dccaa6'), sabot=('2a211b',), oreille=('b58a5c', 'a57c52'), rose=('b98a76',), oeil=NOIR,
+        suit=('57504a', '423c37'), joint=('2f2b28',), tube=('8a6a42', '715534'), outre=('8d5a32', '6a4024'), col=('3b2616',), laiton=('d8b25a', 'a8823a'), sac=('9a8660', '7d6b4a'), couv=('8e3f2a', '6f2f20'), cuir=('5a3a24', '452b1a'), corde=('cbb98e',)))
+    # barrel, deeper at the chest, round quarters, pale belly, dark line on the back
+    c.b('body', -4, 10.5, -8, 8, 8.5, 16, 'robe').b('body', -4.3, 11, -9.5, 8.6, 7.6, 4, 'robe').b('body', -4.4, 11.5, 4.5, 8.8, 7.8, 5, 'robe')
+    c.b('body', -3.4, 9.7, -7, 6.8, 1.2, 14, 'pale').b('body', -.7, 18.7, -8, 1.4, .5, 17, 'crin').b('body', -2.2, 12, 9.2, 4.4, 4.5, .45, 'pale')
+    # the stillsuit: a fitted wrap with its seams, a chest band, the catch pocket under the belly, the pipe along the flank
+    c.b('body', -4.35, 10.9, -4.5, 8.7, 8.35, 8.6, 'suit', 'ecailles')
+    for z in (-4.8, -.6, 3.7): c.b('body', -4.55, 10.7, z, 9.1, 8.75, .8, 'joint', 'uni')
+    c.b('body', -4.6, 12.2, -9.8, 9.2, 2, 1.4, 'joint', 'uni').lr('body', -4.65, 12.4, -8.6, .5, 1.2, 4, 'joint', 'uni')
+    c.b('body', -2.2, 8.4, -2, 4.4, 1.6, 5, 'suit', 'ecailles').lr('body', -4.95, 12.6, -4, .6, .8, 8, 'tube', 'bandes')
+    c.bone('neck', (0, 16, -7), None, (34, 0, 0)); c.b('neck', -2.5, 14.5, -9.8, 5, 9.5, 5, 'robe').b('neck', -2, 14.2, -10.1, 4, 8.5, 1, 'pale')
+    c.b('neck', -.6, 16.5, -4.9, 1.2, 9, 1.6, 'crin', 'plumes')
+    c.b('neck', -2.75, 16, -10.3, 5.5, 3, 5.7, 'suit', 'ecailles').b('neck', -2.9, 18.8, -10.45, 5.8, .7, 6, 'joint', 'uni').lr('neck', -3.15, 16.5, -8.2, .5, 7.5, .8, 'tube', 'bandes')
+    c.bone('head', (0, 23, -7.5), 'neck', (-19, 0, 0)); c.b('head', -2.6, 21, -12.5, 5.2, 5.4, 6, 'robe').b('head', -1.9, 20.8, -16.5, 3.8, 3.8, 4.2, 'pale')
+    c.b('head', -.6, 26, -8.6, 1.2, 1.6, 2.2, 'crin', 'plumes').lr('head', -2.85, 23.8, -11, .5, 1.3, 1.5, 'oeil', 'uni').lr('head', -2.9, 25, -11.3, .7, .6, 2.1, 'oreille', 'uni')
+    # the nose filter of the suit, its straps and the two nostril plugs
+    c.b('head', -2.15, 20.55, -17.1, 4.3, 2.3, 2.6, 'suit', 'ecailles').b('head', -2.05, 22.6, -15.4, 4.1, 2.25, .8, 'joint', 'uni').lr('head', -2.75, 21.8, -13.8, .4, .7, 5.5, 'joint', 'uni').lr('head', -1.45, 23.7, -16.7, .7, .45, .3, 'col', 'uni').lr('head', -1.5, 21, -17.5, 1, 1.2, .5, 'laiton', 'uni').lr('head', -2.5, 20.9, -15.2, .5, .9, 1.1, 'laiton', 'uni')
+    c.bones('ear_r', (-1.7, 26, -8.4), 'head', (-8, 0, -17)); c.lr('ear_r', -2.8, 25.8, -8.8, 2.2, 4.6, 1.2, 'oreille').lr('ear_r', -2.3, 26.4, -9, 1.2, 3, .4, 'rose', 'uni').lr('ear_r', -2.5, 30.2, -8.7, 1.6, 1.3, 1, 'crin', 'uni')
+    for n, z in (('1', -6), ('2', 6.5)):
+        k = 'leg_r'+n; c.bones(k, (-2.6, 11.5, z))
+        c.lr(k, -4, 6.8, z-1.6, 2.8, 5.4, 3.4 if n == '2' else 3, 'robe').lr(k, -3.6, 1.6, z-1, 2, 5.4, 2, 'patte')
+        c.lr(k, -3.8, 6, z-1.2, 2.4, 1.2, 2.4, 'joint', 'uni').lr(k, -3.8, 1.8, z-1.2, 2.4, 1.6, 2.4, 'suit', 'ecailles').lr(k, -3.9, 0, z-1.6, 2.6, 1.8, 3, 'sabot')
+    c.bone('tail', (0, 18, 9.6), None, (12, 0, 0)); c.b('tail', -.7, 10, 9, 1.4, 8.5, 1.4, 'robe').b('tail', -1.2, 5.8, 8.7, 2.4, 4.6, 2, 'crin', 'plumes')
+    # water: two skins on each side behind the legs of the rider, their necks and brass stoppers, on one strap
+    c.lr('body', -6.6, 10, 2.2, 2.4, 5, 3.4, 'outre').lr('body', -6.3, 15, 3, 1.8, 1.4, 1.8, 'outre').lr('body', -5.9, 16.4, 3.4, 1, 1.2, 1, 'col', 'uni').lr('body', -6, 17.4, 3.3, 1.2, .6, 1.2, 'laiton', 'uni')
+    c.lr('body', -6.2, 10.6, 5.9, 2, 4.2, 3, 'outre').lr('body', -5.9, 14.8, 6.5, 1.4, 1.2, 1.6, 'outre').lr('body', -5.7, 16, 6.8, .9, 1, .9, 'col', 'uni').lr('body', -5.8, 16.9, 6.7, 1.1, .6, 1.1, 'laiton', 'uni')
+    c.lr('body', -6.75, 12.4, 2, 2.6, .8, 3.8, 'cuir', 'uni').b('body', -4.7, 17.2, 5.4, 9.4, 2.4, .8, 'cuir', 'uni')
+    # saddle, only when saddled: blanket, seat, pommel, cantle, girth and stirrups
+    c.bone('saddle', (0, 19, 0))
+    c.b('saddle', -4.75, 15.5, -4.6, 9.5, 4, 8, 'couv', 'bandes').b('saddle', -3, 19.3, -3.6, 6, 1, 6, 'cuir').b('saddle', -1.5, 20.1, -4, 3, 1.6, 1.2, 'cuir').b('saddle', -2.8, 20.1, 1.6, 5.6, 1.2, 1.2, 'cuir')
+    c.b('saddle', -4.8, 9.5, -2.2, 9.6, 6.2, 1.2, 'cuir', 'uni').lr('saddle', -5.3, 12, -3, .5, 5, .8, 'cuir', 'uni').lr('saddle', -5.8, 10.8, -3.5, 1.2, 1.4, 1.8, 'laiton', 'uni')
+    # the load, only with its chest: bales roped on the quarters, a roll, two literjons
+    c.bone('cargo', (0, 19, 6))
+    c.b('cargo', -3.8, 19.2, 3.6, 7.6, 3.8, 5.6, 'sac', 'plumes').b('cargo', -4.6, 23, 4.4, 9.2, 2.4, 2.8, 'couv', 'bandes')
+    for x in (-2.6, 1.8): c.b('cargo', x, 19, 3.4, .8, 4.3, 6, 'corde', 'uni')
+    c.lr('cargo', -3.4, 19.2, 9.3, 2, 3, 2, 'laiton').lr('cargo', -2.9, 22.2, 9.8, 1, .8, 1, 'col', 'uni')
+
 # ================= Caladan
 def caladan_bull():
     c = C('caladan_bull', 'walk', 1.15, dict(robe=('2a211d', '17110f'), garrot=('352823', '1d1613'), corne=('d9cba8', 'e9dfc2'), pointe=('2b2420',), mufle=('4b3b35',), sabot=('15110f',), oeil=('0a0808',), queue=('17110f',)))
@@ -319,7 +360,7 @@ def d_wolf():
         c.lr(k, -4.1, 7, z-1.9, 2.9, 6.8, 4 if n == '2' else 3.4, 'robe', 'plumes').lr(k, -3.6, 1.2, z-(.2 if n == '2' else 1), 2, 6.2, 2, 'patte').lr(k, -4, 0, z-2.4, 2.8, 1.5, 4.2, 'pied')
     c.bone('tail', (0, 19, 10), None, (-52, 0, 0)); c.b('tail', -1.2, 17.8, 9, 2.4, 2.4, 6.4, 'robe', 'plumes'); c.bone('tail2', (0, 19, 14.4), 'tail', (14, 0, 0)); c.b('tail2', -1.6, 17.4, 14, 3.2, 3.2, 6.5, 'selle', 'plumes').b('tail2', -1.1, 17.9, 20.3, 2.2, 2.2, 2.2, 'criniere', 'plumes')
 
-for f in (muaddib, cielago, sandtrout, desert_hawk, kit_fox, scorpion, caladan_bull, panther_fish, sea_bird, war_hound, foundry_rat, smog_crow, peacock, park_deer, imperial_lion, laza_tiger, moor_goat, d_wolf, cielago_messenger): f()
+for f in (muaddib, cielago, sandtrout, desert_hawk, kit_fox, scorpion, kulon, caladan_bull, panther_fish, sea_bird, war_hound, foundry_rat, smog_crow, peacock, park_deer, imperial_lion, laza_tiger, moor_goat, d_wolf, cielago_messenger): f()
 
 if __name__ == '__main__':
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

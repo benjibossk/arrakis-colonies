@@ -126,17 +126,31 @@ Colony guards never leave and never die at the front: the barracks only decides 
 - Squads per war day and colony: 1 at barracks level 1 or 2, 2 at 3 or 4, 3 at 5.
 - The officer you turned leads your first squad of each front operation of his House. If that squad is lost he is wounded for 5 war days, never dead. One officer per player, and he does not go to great battles.
 
-**Named soldiers, first part (`dune_veteran_engine.js`, `dune_veteran.js`; tried twice in game by a bot helped with commands, never yet by a player who walks and fights unaided; the camps and the brother under cover came after the second trial and are only tested without the game).** `/dune_vet` shows your men. A soldier of your squad earns a name, a trait and a scar by what he really did in a front battle that you led.
+**Named soldiers (`dune_veteran_engine.js`, `dune_veteran.js`; the first part was tried twice in game by a bot helped with commands, never by a player who walks and fights unaided; the camps, the brother under cover and everything added after it are only tested without the game).** `/dune_vet` shows your men. A soldier of your squad earns a name, a trait and a scar by what he really did in a front battle that you led.
 
-- Three men for now: Odrec (steady: with no leader he takes the squad back to its post), Halvar (stubborn: near an enemy he does not fall back), Teyo (scout: he announces enemies and stops you before an ambush). A trait changes an order, never a number.
-- Two stories, half in town and half outside, where the man walks with his player. Two men at most walk with one player.
+- Twelve men at most **for each player**, two of a trait at most. Names come from the House of the soldier. They are our own: none is a person of the books. One named man at most in a squad, two at most walking with one player.
+- A trait changes an order, never a number:
+
+| Trait | Earned by | What he does |
+| --- | --- | --- |
+| steady | alone at the post, 20 s | with no leader he takes the squad back to its post |
+| rescuer | beside a wounded comrade, 8 s | goes to the wounded and stays by them (outside: to you) |
+| stubborn | held on badly wounded, 8 s | near an enemy he neither follows nor gives ground |
+| hunter | close to riflemen, 10 s | goes for a rifleman, whatever the order but hold |
+| cautious | out of a fight after a blow, 3 times | badly wounded, draws away from the enemy |
+| loyal | beside his player under attack, 15 s | comes back to you when you are attacked (front only: outside he follows already) |
+| bold | hand to hand, 20 s | goes for a close enemy |
+| scout | first to meet the enemy, twice | announces enemies and stops you before an ambush |
+
+- Ten stories, half in town and half outside; four of them end far from the town. Some are paid with solari, bread or water. With twelve men, two have no story and may take an ending at once.
 - Down: outside, the first mortal blow of an outing puts him on the ground instead of killing him. No enemy strikes him; they turn to his player. The player has 30 seconds to stand within 3 blocks of him for 4 seconds. Raised, he goes on with half his health and rests 3 war days afterwards. A second mortal blow, or the end of the 30 seconds, kills him. The time stops while his player is offline, and a restart changes nothing. At the front he dies at once, as before.
 - Health: he keeps his health from one outing to the next. A third comes back for each war day at home.
 - News: what happens to him while his player is offline is told once, at the next login.
 - Meeting ground: it is chosen when the player is near and the land is loaded: the flattest dry sand around, close to his level, under the open sky. If nothing is flat, the best one is taken. It stays 64 blocks away from a camp or the guards of a fortress; if they are only seen on the way, the place changes.
-- The brother keeps under cover, and cannot be struck, until his rescuers are within 12 blocks. Then he fights beside them and can die.
-- Badly wounded: 3 war days of rest. Dead: his name stays on the wall. Alive: you choose officer, instructor (one more squad a war day at that barracks) or civilian (8 bread and 4 water for each new operation of your House). The choice is final.
-- More men are rows in `VET_MEN` and names in the language files, twelve at most. Another battle system reports to the one entry `vetBattle(s, what, f, b)`.
+- A brother, or a friend, keeps under cover and cannot be struck until his rescuers are within 12 blocks. Then he fights beside them and can die.
+- Badly wounded: 3 war days of rest. Dead: his name stays on the wall. Alive: you choose officer, instructor (one more squad a war day at that barracks) or civilian (8 bread and 4 water for each new operation of your House). The choice is final. No man is without an ending, and no story asks for a death.
+- The wall: `/dune_vet wall` lists the names, and its button writes them as floating words where you stand, on Arrakis. No block is changed. One wall for the world: the last one asked for wins. When your twelve men all have their ending, it is said once.
+- Another battle system reports to the one entry `vetBattle(s, what, f, b)`.
 
 **Carrying soldiers.** In batch 1 a squad is an item, a **muster order**. A player on foot carries one, a pilot in a craft carries up to four. The soldiers appear when it is handed in at the depot. In a great battle one order is a company of 12. Passengers seated in the troop transport come later, after a test with Sable.
 
@@ -454,7 +468,7 @@ Rules in `dune_leaders_engine.js`, game link in `dune_leaders.js`, tests in `too
 - The leaders are saved in `dune_war` as `st.lead`; an older save without it loads and gets new leaders. `/dune_leaders off` gives back the war as before.
 - Operators: `/dune_leaders on`, `off`, `reset`, `plan <house> <kind>`. Players: `/dune_leaders`, `chronicle`, `give`, `gift`, `carry`, `watch`, `escort`, `sabotage`, `guard`, `snooper`.
 
-### 5.8 Each land its own rule of war (first slice: two of eight)
+### 5.8 Each land its own rule of war (two lands played; three more written, never played)
 
 **Closed by default.** The button on the war table and the commands stay shut until an operator types `/dune_lands on`; `/dune_lands off` shuts them again, and an operation already begun can still be finished. They open once both battles have been won in play.
 
@@ -537,8 +551,31 @@ The last line was worked out before the three columns existed. It comes from sta
 - **What stops it.** Nobody near for a minute: the fight is broken off and the work stays. Six war days without a visit: closed, stores returned. A land is closed 8 war days after a victory, never after a defeat. One fight at a time on the server, fronts and battles included.
 - **Limits.** 40 soldiers of the lands at once, the two sides and every House together. Soldiers are a view of the saved figures, so a restart neither copies nor loses them. The flags are built and taken away by the code of the outposts.
 - **Length, computed and not measured.** The second part of Habbanya adds to this: the simulated battle takes 9 to 16 minutes, the way and the preparation not counted. Before it, about 20 minutes for each land at the rates of the recount (3.5 blocks a second, 2.5 minutes a trip, 16 goods a minute, half a minute an enemy): 40 minutes for the two, about an hour with the answers and one defeat. The usual deduction of 0.46 is not applied here.
-- **Not in this slice:** the other six lands, the final peace, and the choice of who governs a land that was won.
+- **Not in this slice:** the lands not written yet, the final peace, and the choice of who governs a land that was won.
 - **Gate.** If two players who have done both lands say that the second felt like the first, stop there.
+
+#### The three wild lands (never played)
+
+Nobody has seen them in the game. Code: `dune_lands_wild.js` (what they share) and one `dune_lands_land_*.js` each; tests: `tools/test_lands_wild.js`. Closed by default like the others. These rules are ours, not facts of the books: the wiki export has no page for the ground of the Funeral Plain or of the polar regions.
+
+| | Funeral Plain | Southern Ergs | Polar Cap |
+| --- | --- | --- | --- |
+| The rule | Both sides harvest; what shakes the sand calls the worm (crawler, blows, shield, thumper) | No wheels hold; the storm keeps its hour | Esmar Tuek's ice pumps must not be broken |
+| Plans | The harvest / their crews / the ground | Before / inside / after the storm | Treat with Tuek / draw the guard out / shut the valves |
+| Hidden fact | Drum sand under ours / a fast carryall / theirs on rock | The storm runs early / a great storm / they dig in | Debt inside the ring / a wary guard / charges |
+| What prepares it | Iron sheets, water or muster orders; thumpers | Come by ornithopter or worm, or pay a rider | Solari, muster orders or iron sheets |
+
+- The storm is that of Arrakis; its hour comes back every day of the world (20 minutes). A missed window breaks off the fight; twice and it is lost.
+- The polar cap biome is too rare to be found near anybody: the pumps and the crawlers are built by the script, only into the air, and taken down after.
+- A House may hold one operation; the ranking of the plans comes from stand-in players in the tests, not from the game. Length was not measured.
+
+**The three town lands (not played in game).** `dune_lands_town.js` and one `dune_lands_land_*.js` each; pure rules and the game side with a stand-in world: `tools/test_lands_arrakeen.js`, `_carthag`, `_tabr`. Their balance comes from stand-in fighters, not from play, and no length was measured. Each builds its own quarter in the sand and never touches a town or sietch of the world.
+
+- **Arrakeen** (snipers, cellars, informer): door by door, a few men at a time and no gun; a battery that kills from afar and costs standing with each salvo; or bread and a warning first, then the guns. Six hits and the town turns.
+- **Carthag** (double guard, thick wall, a pad crew that sells twice): cut the pad and then the fort; break the wall while the garrison is small, with the pad still feeding it; or buy the crew.
+- **Sietch Tabr** (dry season, a horde, stalkers): pour your water, hold the sietch against three waves, or bring their dead home. The naib then asks what you want for your water; only "nothing" is not an insult, and striking a Fremen is one too.
+
+Not covered: the war between Houses can still take these three by force.
 
 ### 5.9 The Guild charter: merchant voyages (first slice: three cargoes, two ports)
 
@@ -984,32 +1021,36 @@ Two free missions an era again, in `dune_story_r1.js` (eras 1 to 3) and `dune_st
 - **Stand-ins.** Molitor is played on Salusa Secundus, Niushe on Kaitain, Chapterhouse on Wallach IX and Gammu on Giedi Prime. The first two and Chapterhouse are said in the text of the mission. The peace of Sembou is signed on Arrakis, where its envoys come.
 - **Left for later:** no new model and no voice recording.
 
-### 6.14 The strongpoint, first slice: build a real defence, then face an army
+### 6.14 The strongpoint: build a real defence, then face armies that learn
 
-**No player has defended one yet.** On a real server the operator's trial has been run on a built platform and on the natural salt flats: the soldiers walk in, shoot and open walls with their charges, and the ground came back without a single column changed. Whether it is fun, and whether the balance is right with somebody fighting, is not known. It is closed until an operator types `/dune_siege on`.
+**No player has defended one yet.** The first two doctrines were tried on a real server, on a built platform and on the natural salt flats: the soldiers walk in, shoot and open walls with their charges, and the ground came back without a single column changed. **The four others, the three waves, the stores and the last siege have only run in the Node test.** Whether it is fun, and whether the balance is right with somebody fighting, is not known. It is closed until an operator types `/dune_siege on`.
 
-The player rents a plot on Arrakis for 60 solari, builds on it with his own blocks, hires guards for 8 solari each, and calls the assault himself with `/dune_siege`. The House, the side and the method of the enemy are known from the start. There is one strongpoint on the server at a time, and one wave per plot.
+The player rents a plot on Arrakis for 60 solari, builds on it with his own blocks, hires guards for 8 solari each, and calls the assault himself with `/dune_siege`. There is one strongpoint on the server at a time. The army comes in three waves, 30 seconds apart at most, 1.8 times the single band of the first slice and never more than 24 men.
 
-| Doctrine | What it does | What stops it |
-| --- | --- | --- |
-| Mass on foot | Breaks nothing. Looks for the shortest way in, and turns back to another one when the ground changes | A long, watched way in |
-| Sappers | A few men carry three charges and open the wall in their way | Thickness, and the fall of the carriers |
+The card names the doctrine that comes and its side. One fact is missing, told to whoever walks to a place about 110 blocks outside the plot (the card gives it). A player meets the doctrines in this order, one for each he has held; after the sixth comes the last siege.
 
-A charge opens one block deep: the three of them pass a wall 3 blocks thick, not 4. Against a thicker one they spend them all and then look for a way in on foot.
+| Doctrine | What it does | The missing fact | What stops it |
+| --- | --- | --- | --- |
+| Mass on foot | Breaks nothing. Looks for the shortest way in, and turns back to another one when the ground changes | How many men | A long, watched way in |
+| Sappers | A few men carry charges and open the wall in their way | How many charges, two to four | Thickness, and the fall of the carriers |
+| Guns | Two crews at range shell the wall in front of them, 24 shells, one every 5 seconds | Which part of the face | Kill the crews (a sortie), or thickness |
+| Night knives | Four men climb where no guard watches within 7 blocks | Which side they climb | A guard over every face |
+| Blockade | Goes for the two stores (water and food), not the middle. Both burnt: the place is lost | Which store first | Put the stores deep (`/dune_siege store water` or `food`), guard them |
+| Aircraft | Up to six men set down inside, 35 seconds in | Which corner | Guards kept back, inside |
 
-- **The end.** The army wins when it stands in the middle for 15 seconds with no defender there. The strongpoint holds if every enemy falls or after five minutes. A walkable way in, two blocks high, must be left: without one the assault is refused, because a closed box beats men on foot every time.
+- **The last siege** mixes two of the five last doctrines, those that took the player's place most often. Held, the walls are mended and stay where they are, with the banner of the house in the middle. The plot is struck from the books: no more calls, no more message, and that player has no further siege.
+- **The end.** The army wins when it stands in the middle for 15 seconds with more men than the defenders there, or when both stores are burnt. The strongpoint holds if every enemy falls, those still to come included, or after five minutes. A walkable way in, two blocks high, must be left: without one the assault is refused, because a closed box beats men on foot every time.
 - **The orders.** Each man gets a direct order beyond the wall, never a waypoint inside the hole: on the test bench that was the only version in which everybody came through. In one second at most one man of each squad gets a new order. A marching man does not leave his road for a guard behind a wall, and one who gains no ground for 8 seconds is sent to a nearer place on it. A road looked for again is worked out over several ticks.
 - **What the army may break.** Only blocks set down on the plot during the lease, kept in a list, never a block that holds something, never outside the plot, at most four blocks a second. Sand, doors, chests, machines and anything that falls or explodes cannot be placed.
 - **Where.** At least 250 blocks from any colony, claimed chunk, player base known to the server, outpost or spawn. If any of these cannot be read, the answer is no. The ground must be natural and nearly flat, and it goes back to what it was, a few blocks a second.
 - **What it costs.** A strongpoint that falls gives back half of its blocks. In every other case all of them come back. The blocks go to the holder of the plot, whoever placed them. A strongpoint that holds gives the lease back, and pays 100 solari the first time against each doctrine, then 20, to those who were there for at least half of the fight.
 - **Interrupted.** After a restart, or when nobody is near for 60 seconds and the holder has left the server, the assault is called off with no winner, the walls come back, and it never starts again by itself. If the holder is in the game but nobody defends for 60 seconds, the strongpoint is lost. A plot whose holder stays away for two real days is given back with everything on it.
 - **Size.** The number of enemies follows the players present, up to 24, with at most 12 hired guards and 1200 blocks.
-- **The report.** It says by which opening they came in, which blocks no enemy went near, which guards never had a target, and what still stood.
-- **Trial by an operator.** `/dune_siege robot <open|gate|winding|thick|keep> <mass|sappers> [x z]` builds a reference defence, launches the assault without a player, writes the result in the server log and takes everything away. `/dune_siege check` and `/dune_siege stop` go with it.
-- **Balance (a rough model, not a measure).** With ten men and no player fighting, the open ground and the single gate fall to both armies, the winding way stops the mass but not the sappers, and three rings stop both. With fifteen men or more the hired guards alone never hold.
-- **Seen in the trials (ten men, hired guards alone, one or two runs each, so not a balance).** On the natural salt the single gate fell in 21 seconds to both armies. On the platform, with the same soldiers, the mass took the winding way in 42 seconds, and the three rings once in two runs. The model above is therefore too kind to the guards.
-- **Weak points to look at in the game.** The call of the assault holds the server for 0.1 to 0.3 second, once. Hired guards are weak. A sandstorm may leave sand on the plot. Building again for each wave may be tiring.
-- **Left for later:** several waves, other doctrines, machines of war, saved plans.
+- **The report.** It says by which opening they came in (door, hole, over the wall, from the sky), which blocks no enemy went near, which guards never had a target, what still stood, the shells fired and the stores left.
+- **The call.** The checks and the two searches for a way in are spread over several ticks, and the soldiers are called six a tick. The log line of the assault gives the time of the first checks, the number of ticks and the worst one. The long tick measured before (up to 354 ms) is thought to come from doing all of this in one tick: the server has not measured it again.
+- **Trial by an operator.** `/dune_siege robot <open|gate|winding|thick|keep> <mass|sappers|guns|knives|blockade|air|mix> [x z]` builds a reference defence, launches the assault without a player, writes the result in the server log and takes everything away. `/dune_siege check` and `/dune_siege stop` go with it, and `/dune_siege doctrine` chooses the doctrine of the plot.
+- **Balance (a rough model, not a measure).** The Node test asks only that each doctrine takes at least one of the five reference designs and fails against another. The numbers have not been set from games.
+- **Left for later:** repairs under fire, a supply column to raid, a traitor inside, jammed radios, saved plans.
 
 ## 7. One long loop per profile
 

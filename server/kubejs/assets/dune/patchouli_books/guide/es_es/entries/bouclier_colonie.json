@@ -1,0 +1,16 @@
+{
+ "name": "Escudo de la Casa",
+ "icon": "dune:house_shield",
+ "category": "dune:survie",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Un proyector propio, movido por Create: pon un eje girando contra una cara y haz clic. 32 rpm para la cúpula pequeña, 64 y 128 para las mayores.$(br2)Detiene los disparos en ambos sentidos. Las hojas y los cuerpos pasan."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Cuatro lados, cada uno con su carga: lleva la potencia al lado atacado. Los enemigos junto al proyector lo dañan; una lámina de plasacero lo repara y un condensador lo recarga.$(br2)Sobre la arena llama al gusano. Un rayo láser en el campo estalla en ambos extremos."
+  }
+ ]
+}

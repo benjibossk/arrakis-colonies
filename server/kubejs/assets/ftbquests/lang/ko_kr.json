@@ -1,0 +1,21 @@
+{
+ "ftbquests.file.completed": "모든 장을 완료했습니다!",
+ "ftbquests.chapter": "장",
+ "ftbquests.chapter.completed": "장 완료!",
+ "ftbquests.quest": "퀘스트",
+ "ftbquests.quests": "퀘스트",
+ "ftbquests.quest.completed": "퀘스트 완료!",
+ "ftbquests.quest.locked": "잠김: 이전 퀘스트를 완료하지 않았습니다",
+ "ftbquests.quest.locked.excluded": "잠김: 다른 길을 선택하여 제외되었습니다",
+ "ftbquests.gui.no_tasks": "과제 없음",
+ "ftbquests.gui.no_rewards": "보상 없음",
+ "ftbquests.gui.requires": "필요 조건",
+ "ftbquests.gui.collect_rewards": "클릭하여 모든 보상 받기!",
+ "ftbquests.gui.all_rewards_claimed": "모든 보상을 받았습니다",
+ "ftbquests.task": "과제",
+ "ftbquests.tasks": "과제",
+ "ftbquests.task.completed": "과제 완료!",
+ "ftbquests.reward": "보상",
+ "ftbquests.rewards": "보상",
+ "ftbquests.reward.claim_all": "모두 받기"
+}

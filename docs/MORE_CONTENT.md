@@ -73,7 +73,7 @@ Sources: five sets of reading notes, checked again in the wiki pages for everyth
 | Navigator who sells a place, crossing by Heighliner | `dune_guild.js`, `dune_heighliner.js` |
 | CHOAM shares and dividends, vote of the Landsraad | `dune_choam.js` |
 | Four schools, truth check on contracts | `dune_schools.js`, `dune_smugglers.js` |
-| Disguised Sardaukar, night of the betrayal | `dune_raids.js`, `dune_night.js` |
+| Disguised Sardaukar, night of the betrayal | `dune_raids.js`, `dune_acts.js` |
 | Storms that bury and uncover wrecks | `dune_storms.js` |
 
 ### 2.2 Already planned: do not write twice

@@ -495,6 +495,7 @@ function opsDetail(p, run) {
   if (step.limit) p.tell(TR('op.limit', opsTime(opsLeft(run))).color('red'))
   if (step.kind == 'escort') p.tell(TR(step.people ? 'op.people' : 'op.wounded', String(opsWoundedAlive(run)), String(opsWoundedNeed(step))).color('gray'))
   if (typeof m3Detail == 'function') m3Detail(p, run) // dune_ops_acts.js
+  if (run.lor) lorDetail(p, run) // dune_landorders.js
 }
 // brief: after the line that names the next step, what to do and where, not the whole card again
 // won: the finished missions, which can be played again
@@ -503,7 +504,7 @@ function opsCard(s, p, brief, won) {
   if (!brief) p.tell(TR('op.title').color('gold'))
   if (!opsLive(data)) {
     p.tell(TR('op.none').color('gray'))
-    let shown = Object.keys(OPS).filter(id => typeof eraShows != 'function' || eraShows(s, id) === true)
+    let shown = Object.keys(OPS).filter(id => !OPS[id].hidden).filter(id => typeof eraShows != 'function' || eraShows(s, id) === true)
     let todo = shown.filter(id => !data.done[id])
     if (won) todo = shown.filter(id => data.done[id])
     todo.forEach(id => {
@@ -545,6 +546,7 @@ function opsTeam(run) {
   return Object.keys(names)
 }
 function opsClose(s, data, won, counts) {
+  if (data.run.lor) { lorClose(s, data, won, counts); return } // a field order pays and writes by itself
   let run = data.run, first = won && !data.done[run.id]
   let past = [{ id: run.id, way: run.way, n: run.n, diff: run.diff, won: won, log: run.log }].concat(opsHistory(s)).slice(0, OPS_HISTORY)
   s.persistentData.putString('dune_ops_history', JSON.stringify(past))
@@ -655,7 +657,7 @@ ServerEvents.tick(e => {
 function opsStartCmd(s, p, id, way) {
   let data = opsLoad(s)
   if (opsLive(data)) { p.tell(TR('op.busy').color('red')); return }
-  if (!OPS[id] || !OPS[id].ways[way]) { p.tell(TR('op.unknown').color('red')); return }
+  if (!OPS[id] || OPS[id].hidden || !OPS[id].ways[way]) { p.tell(TR('op.unknown').color('red')); return }
   if (typeof eraShows == 'function' && !eraShows(s, id)) { p.tell(TR('era.locked').color('red')); return } // dune_eras.js
   if (String(p.level.dimension) != OPS_ARRAKIS) { p.tell(TR('op.from_arrakis').color('red')); return }
   // every other world of this way must be open, before anything begins
@@ -901,7 +903,7 @@ ServerEvents.commandRegistry(e => {
   }
   const op = x => x.hasPermission(2)
   let start = C.literal('start')
-  Object.keys(OPS).forEach(id => {
+  Object.keys(OPS).filter(id => !OPS[id].hidden).forEach(id => {
     let one = C.literal(id)
     Object.keys(OPS[id].ways).forEach(way => { one.then(C.literal(way).executes(later((s, p) => opsStartCmd(s, p, id, way)))) })
     start.then(one)

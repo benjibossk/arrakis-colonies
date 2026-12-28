@@ -1,12 +1,12 @@
 {
- "c00": "Katastrofa",
+ "c00": "Pierwsze kroki",
  "c00/wake": [
   "Rozbitkowie",
-  "Twoja fregata rozbiła się na Arrakis. Trzymajcie się razem: na Diunie przeżywa się w grupie. Podnieś garść piasku, by się rozejrzeć."
+  "Jesteście na Diunie. Trzymajcie się razem: tu przeżywa się w grupie. Na Arrakis podnieście garść piasku, by się rozeznać."
  ],
  "c00/tools": [
   "Prowizoryczne narzędzia",
-  "Zróbcie żelazny kilof. Piasek kryje mało żelaza: więcej dają wrak, karawany i obozy wojenne."
+  "Zróbcie żelazny kilof. Piasek kryje mało żelaza: więcej dają karawany i obozy wojenne."
  ],
  "c00/shade": [
   "Schronić się przed słońcem",
@@ -20,9 +20,9 @@
  "c00s/o_info": [
   "Sześć dróg",
   [
-   "Sześć potęg walczy o Arrakis. Przysięgnijcie wierność TYLKO JEDNEJ: przysięga otwiera jej historię i zamyka pozostałe. Fremeni, Atreidzi, Harkonnenowie, Corrino, Przemytnicy albo Bene Gesserit.",
-   "Aby złożyć przysięgę, otwórz Ród, zaznacz jego przysięgę, a potem kliknij sztandar w Nagrodach. Przysięga jest ostateczna.",
-   "Nie spiesz się: w pobliżu wraku nic cię nie zrani, dopóki nie złożysz przysięgi."
+   "Sześć potęg walczy o Arrakis: Fremeni, Atreidzi, Harkonnenowie, Corrino, Przemytnicy i Bene Gesserit. Swoją wybraliście na ekranie sztandarów przy pierwszym przybyciu. To była wasza przysięga i otworzyła waszą historię.",
+   "Atreidzi, Harkonnenowie, Corrino i Bene Gesserit najpierw widzą swój świat; Fremeni i Przemytnicy zaczynają na Arrakis. Te strony przypominają, co daje każdy Ród.",
+   "Nie ma tu nic do zaznaczania. Przysięga jest ostateczna: zaznaczenie innego Rodu zostaje odrzucone."
   ]
  ],
  "c00s/o_fremen": [
@@ -230,7 +230,7 @@
  "c05": "Maszyny Diuny",
  "c05/orni": [
   "Ornitopter",
-  "Złóż ornitopter z Create Aeronautics (plan w księdze drużyny). Jeden pilot, jeden pasażer."
+  "Złóżcie ornitopter z Create Aeronautics: potrzebne są inteligentne śmigła i asembler fizyczny, odblokowywane przez schematy. Jeden pilot, jeden pasażer."
  ],
  "c05/harv": [
   "Żniwiarka",
@@ -355,7 +355,7 @@
  "cf_harkonnen": "Harkonnenowie: Pięść Barona",
  "cf_harkonnen/carthag": [
   "Carthag",
-  "Atrydzi są rozbici, a Carthag znów jest stolicą Arrakis. Odbudujcie je: żelazo, żelazo i jeszcze więcej żelaza."
+  "Atreidzi są rozbici, a Carthag znów jest stolicą Arrakis. Odbudujcie je: żelazo, żelazo i jeszcze więcej żelaza."
  ],
  "cf_harkonnen/rabban": [
   "Rabban Bestia",
@@ -842,5 +842,17 @@
   "Woda Życia",
   "Ostatni akt. Gdy Zgromadzenie zdobędzie w wojnie 60 punktów wpływów, Matka Wielebna poda wam Wodę Życia, żółć utopionego czerwia. Najpierw odłóżcie swój dobytek: zła odpowiedź zabija. Trucizna zapyta pięć razy, a na każdą odpowiedź będziecie mieć osiemnaście sekund."
  ],
- "cf_bene_gesserit/last/task": "Przetrwaj agonię przyprawową"
+ "cf_bene_gesserit/last/task": "Przetrwaj agonię przyprawową",
+ "c03/projector": [
+  "Tarcza Domu",
+  "Stwórzcie projektor. Przystawcie obracający się wał z Create do jednej ściany i kliknijcie: pole zatrzymuje strzały i pociski w obie strony; powolne ostrza przechodzą. Laser nie może go dotknąć. Na piasku jego szum przyzywa czerwia."
+ ],
+ "c045/arbiter": [
+  "Rozjemca",
+  "Otwórzcie kantor CHOAM (/dune_choam) i naciśnijcie [Arbitraż]. Przyjmijcie na otwartym piasku sprawę między dwoma Rodami, przeczytajcie rejestr, zbadajcie teren, przepytajcie ludzi i wydajcie wyrok. Trafny wyrok jest płatny, raz za każdą sprawę."
+ ],
+ "c08/veteran": [
+  "Imię wśród ludzi",
+  "Wystawcie drużynę (/dune_company) i poprowadźcie ją w bitwie na froncie do końca. To, co żołnierz naprawdę tam robi, może dać mu imię. /dune_vet pokazuje waszych ludzi: wysłuchajcie ich historii i zdecydujcie o ich losie."
+ ]
 }

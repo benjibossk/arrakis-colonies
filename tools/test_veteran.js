@@ -3,7 +3,7 @@
 const assert = require('assert'), vm = require('vm')
 const { makeWorld, boot, player, seconds, kill, tagged, restart, read } = require('./fake_game.js')
 const ENGINE = read('dune_veteran_engine.js')
-const RULES = ['VET_MEN', 'VET_MAX', 'VET_WITH', 'VET_STORIES', 'VET_ENDS', 'VET_HURT', 'vetLog', 'vetWatch', 'vetDid', 'vetScar', 'vetBad', 'vetNew', 'vetOf', 'vetEach', 'vetFind', 'vetFit',
+const RULES = ['VET_NAMES', 'VET_DEEDS', 'VET_SAME', 'vetPool', 'vetOrigin', 'vetRow', 'vetWant', 'VET_MAX', 'VET_WITH', 'VET_STORIES', 'VET_ENDS', 'VET_HURT', 'vetLog', 'vetWatch', 'vetDid', 'vetScar', 'vetBad', 'vetNew', 'vetOf', 'vetEach', 'vetFind', 'vetFit',
   'vetWhere', 'vetBest', 'vetName', 'vetFall', 'vetGo', 'vetTakes', 'vetWalk', 'vetAsks', 'vetPick', 'vetTask', 'vetDone', 'vetMay', 'vetEndNo', 'vetEnd', 'vetGifts', 'vetBody',
   'vetHp', 'vetRest', 'vetDrop', 'vetLie', 'vetNote', 'vetNews', 'vetGrade', 'vetStands', 'VET_FLAT']
 const rulesOf = text => { const c = vm.createContext({}); vm.runInContext(text + `;this.R = { ${RULES.join(', ')} }`, c); return c.R }
@@ -17,7 +17,7 @@ function rules(R) {
   const log = R.vetLog()
   for (let i = 0; i < 5; i++) R.vetWatch(log, [at('a', 1, 20, 1), at('b', 1, 21, 1)], foe, null)
   for (let i = 0; i < 20; i++) R.vetWatch(log, [at('a', 1, 3, i ? 0.3 : 1)], foe, null)
-  same(R.vetDid(log.men.a), [{ trait: 'steady', n: 20 }, { trait: 'stubborn', n: 19 }])
+  same(R.vetDid(log.men.a), [{ trait: 'steady', n: 20 }, { trait: 'stubborn', n: 19 }, { trait: 'bold', n: 20 }])
   same([R.vetScar(log.men.a), R.vetBad(log.men.a), R.vetScar(log.men.b)], ['blade', true, ''])
   // thirst far from the enemy is no wound; a man who was always alone did not outlive a squad
   const dry = R.vetLog()
@@ -37,6 +37,37 @@ function rules(R) {
   const ids = new Set()
   for (let id = 1; id <= 500; id++) for (const view of [true, false]) ids.add(R.vetBody({ id, key: 'teyo' }, view).join())
   assert.strictEqual(ids.size, 1000)
+  // faces: the client takes them from Java's hash of the four numbers (xor). Twelve men of a House, twelve heads
+  const hash = v => v[0] ^ v[1] ^ v[2] ^ v[3], mod = (a, b) => ((a % b) + b) % b
+  Object.keys(R.VET_NAMES).forEach(house => {
+    const head = (key, id, view) => mod(hash(R.vetBody({ id, key }, view)) >>> 11, 20)
+    assert.strictEqual(new Set(R.VET_NAMES[house].map((k, i) => head(k, 7 * i + 1, true))).size, 12, 'twelve faces for ' + house)
+    R.VET_NAMES[house].forEach((k, i) => assert.strictEqual(head(k, i + 1, true), head(k, i + 90, false), 'the same face in town and outside'))
+  })
+  const names = [].concat(...Object.values(R.VET_NAMES))
+  assert(Object.values(R.VET_NAMES).every(l => l.length == R.VET_MAX) && new Set(names).size == names.length, 'twelve names for a House, none twice')
+  assert.deepStrictEqual(['atreides_trooper', 'fremen_fighter', 'brigand'].map(R.vetPool), ['atreides', 'fremen', 'smugglers'])
+  // the five deeds of the new traits, one second at a time
+  const deed = (n, mine, foes) => { const l = R.vetLog(); for (let i = 0; i < n; i++) R.vetWatch(l, mine(i), foes(i), null); return R.vetDid(l.men.a).map(x => x.trait + ':' + x.n) }
+  const me = (x, more) => Object.assign({ id: 'a', q: 1, troop: 't', x, z: 0, hp: 1 }, more)
+  const hurt = { id: 'b', q: 1, troop: 't', x: 12, z: 0, hp: 0.4 }, far = [{ x: 0, z: 0 }]
+  assert(deed(8, () => [me(10), hurt], () => far).includes('rescuer:8') && !deed(7, () => [me(10), hurt], () => far).some(x => /rescuer/.test(x)), 'beside a wounded comrade')
+  assert(deed(10, () => [me(8)], () => [{ x: 0, z: 0, gun: true }]).includes('hunter:10') && !deed(10, () => [me(8)], () => far).some(x => /hunter/.test(x)), 'riflemen only')
+  assert(deed(6, i => [me(i % 2 ? 40 : 6, { hp: 1 - Math.ceil(i / 2) * 0.1 })], () => far).length == 0, 'a blow and out: only after the blow')
+  assert(deed(9, i => [me([20, 6, 30][i % 3], { hp: 1 - Math.floor((i + 2) / 3) * 0.1 })], () => far).includes('cautious:3'), 'three times out of the press')
+  assert(deed(15, () => [me(10, { lead: { x: 12, z: 0 } })], () => far).includes('loyal:15') && !deed(20, () => [me(30, { lead: { x: 45, z: 0 } })], () => far).some(x => /loyal/.test(x)), 'beside his player under attack')
+  assert(deed(20, () => [me(3)], () => far).includes('bold:20'), 'hand to hand')
+  // what a trait makes of an order: where he goes, never a number
+  const origin = { x: 0, z: 0 }, see = f => Object.assign({ order: 'hold', at: origin, hp: 1, foe: null, gun: null, lead: null, mate: null, on: false }, f), foeAt = gap => ({ x: gap, z: 0, gap })
+  const want = (t, f) => { const w = R.vetWant(t, see(f)); if (w) assert(['follow', 'attack', 'hold'].includes(w.order) && isFinite(w.to.x) && Object.keys(w).join() == 'order,to'); return w && w.order }
+  const lead = (foe, gap) => ({ x: 20, z: 0, gap, foe })
+  same([want('loyal', { lead: lead(10, 30) }), want('loyal', { lead: lead(10, 30), order: 'follow' }), want('loyal', { lead: lead(20, 30) }), want('loyal', { lead: lead(5, 60) })], ['follow', null, null, null])
+  same([want('bold', { foe: foeAt(14) }), want('bold', { foe: foeAt(15) }), want('bold', { foe: foeAt(20), on: true }), want('bold', { foe: foeAt(5), order: 'attack' })], ['attack', null, 'attack', null])
+  same([want('cautious', { hp: 0.4, foe: foeAt(10) }), want('cautious', { hp: 0.6, foe: foeAt(10) }), want('cautious', { hp: 0.4, foe: foeAt(20) }), want('cautious', { hp: 0.4, foe: foeAt(20), on: true })], ['hold', null, null, 'hold'])
+  assert(R.vetWant('cautious', see({ hp: 0.4, foe: foeAt(10) })).to.x == -10, 'away from the enemy')
+  same([want('rescuer', { mate: foeAt(20) }), want('rescuer', { mate: foeAt(3) }), want('rescuer', { mate: foeAt(3), on: true }), want('rescuer', { mate: foeAt(40) })], ['hold', null, 'hold', null])
+  same([want('hunter', { gun: foeAt(20), order: 'follow' }), want('hunter', { gun: foeAt(20) }), want('hunter', { gun: foeAt(40), order: 'follow' })], ['attack', null, null])
+  same(['steady', 'stubborn', 'scout'].map(t => want(t, { foe: foeAt(2), gun: foeAt(2), lead: lead(2, 10), mate: foeAt(10), hp: 0.1 })), [null, null, null])
 
   // on the ground: 30 seconds, four of them beside him raise him, once for each outing
   const d = R.vetNew(), m = R.vetName(d, 'p', 'p', { trait: 'steady', n: 1, r: { troop: 't', min: 1, by: '' } }, { house: '', foe: '' }, 1), spot = { x: 1, y: 2, z: 3 }
@@ -68,102 +99,144 @@ function rules(R) {
 
 // ---------- 1,000 battles ----------
 // A second, naive count of what each soldier did is kept beside the rules; the named man must be the one it points at
+const LEAST = { steady: ['alone', 20], rescuer: ['aid', 8], stubborn: ['low', 8], hunter: ['hunt', 10], cautious: ['back', 3], loyal: ['guard', 15], bold: ['close', 20], scout: ['first', 2] }
+const FIGURES = Object.values(LEAST).map(v => v[0])
 function battles(R) {
   let r = 7
   const rnd = () => { r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296 }
-  let named = 0, fallen = 0, over = 0, ends = {}, d = R.vetNew(), day = 0, full = 0
+  let named = 0, fallen = 0, over = 0, ends = {}, d = R.vetNew(), day = 0, restarts = 0, whole = 0
+  const traits = {}, halves = new Set(), known = new Map()
   const finish = (who, m) => { // every living man must reach an ending
     if (m.walk) m.walk = false
     if (R.vetAsks(m)) { const k = Object.keys(R.VET_STORIES[m.story].picks); assert(R.vetPick(m, k[Math.floor(rnd() * k.length)], { x: 1, z: 1 })) }
     if (R.vetTask(m)) {
       if (m.left) { if (rnd() < 0.3 && m.kin) m.kin = 'dead'; assert(!R.vetDone(m), 'enemies still stand'); m.left = 0 }
-      assert(R.vetDone(m), 'the story closes'); assert(!R.vetDone(m), 'once')
+      const done = R.vetDone(m); assert(done, 'the story closes'); assert(!R.vetDone(m), 'once')
+      assert(done.gift >= 0 && done.gift <= 1); halves.add(m.story + '.' + m.pick)
     }
-    const facts = { house: rnd() < 0.5 ? 'atreides' : '', at: rnd() < 0.5 ? 'c1' : '' }
+    const facts = { house: rnd() < 0.5 ? 'atreides' : '', at: rnd() < 0.5 ? 'c' + who : '' }
     assert(R.vetMay(m), 'an ending is open'); assert.strictEqual(R.vetEndNo(d, who, m, 'civilian', facts), '', 'one ending is always possible')
     const open = R.VET_ENDS.filter(k => !R.vetEndNo(d, who, m, k, facts)), k = open[Math.floor(rnd() * open.length)]
     assert(R.vetEnd(d, who, m, k, facts)); ends[k] = (ends[k] || 0) + 1; over++
   }
+  // a restart: the state goes through the save and back. Nobody is lost, nobody is there twice
+  const restart = () => {
+    const text = JSON.stringify(d); d = JSON.parse(text); restarts++
+    assert.strictEqual(JSON.stringify(d), text)
+    const ids = []; R.vetEach(d, m => ids.push(m.id))
+    assert.strictEqual(new Set(ids).size, ids.length, 'nobody twice')
+    known.forEach((key, id) => { const f = R.vetFind(d, id); assert(f && f.m.key == key, 'nobody lost') })
+    assert.strictEqual(ids.length, known.size)
+  }
   for (let b = 1; b <= 1000; b++) {
     day++
-    // a full company makes room for a new player: nothing is ever deleted
-    const who = 'p' + Math.floor(b / 25) + (b % 2 ? 'a' : 'b'), log = R.vetLog(), book = {}, dead = []
+    // five players for each hundred battles: a company has the time to fill up, and nothing is ever deleted
+    const who = 'p' + Math.floor(b / 100) + 'abcde'[b % 5], house = ['atreides', 'harkonnen', 'corrino', 'fremen', 'smugglers'][b % 5]
+    const troop = house == 'smugglers' ? 'brigand' : house + '_trooper', log = R.vetLog(), book = {}, dead = []
     const mine = [], foes = []
     const go = R.vetOf(d, who).filter(m => !m.end && !m.sq && !m.walk && m.hurt <= day)[0]
     if (go && rnd() < 0.7) assert(R.vetGo(go, day, true))
-    const squads = [1, 2].map(id => ({ id, owner: who, men: ['t', 't', 't', 'u'] })), man = {}
+    const squads = [1, 2].map(id => ({ id, owner: who, men: [troop, troop, troop, troop] })), man = {}
+    const lead = { 1: { x: 60, z: 4 }, 2: rnd() < 0.5 ? null : { x: 100, z: 4 } }
     squads.forEach(q => {
       const m = R.vetTakes(d, q, 'front', b)
-      if (m) { m.sq = { op: b, q: q.id, at: 'front' }; m.go = false; assert.strictEqual(R.vetWhere(m), 'front'); assert(!m.walk) }
-      q.men.forEach((troop, i) => {
+      if (m) { assert.strictEqual(m.troop, troop); m.sq = { op: b, q: q.id, at: 'front' }; m.go = false; assert.strictEqual(R.vetWhere(m), 'front'); assert(!m.walk) }
+      q.men.forEach((t, i) => {
         const id = b + '-' + q.id + '-' + i
         if (m && i == 0) man[id] = m
-        mine.push({ id, q: q.id, troop, x: q.id * 60, z: i * 2, hp: 1 })
-        book[id] = { alone: 0, low: 0, first: 0, bite: false }
+        mine.push({ id, q: q.id, troop: t, x: 20 + q.id * 40, z: i * 2, hp: 1, lead: lead[q.id] })
+        const tally = { bite: false, press: false, was: 1 }; FIGURES.forEach(f => tally[f] = 0); book[id] = tally
       })
     })
-    const calm = { 1: 5, 2: 5 }
+    const calm = { 1: 5, 2: 5 }, hard = 0.04 + rnd() * 0.12
     for (let t = 0; t < 90; t++) {
-      if (rnd() < 0.08 && foes.length < 6) foes.push({ x: rnd() * 180, z: rnd() * 40 })
-      if (rnd() < 0.05) foes.shift()
-      foes.forEach(f => { f.x += rnd() * 8 - 4; f.z += rnd() * 8 - 4 })
-      const live = mine.filter(m => m.hp > 0), gap = m => Math.min(1e9, ...foes.map(f => Math.hypot(f.x - m.x, f.z - m.z)))
-      live.forEach(m => { m.x += rnd() * 4 - 2; m.z += rnd() * 4 - 2 })
-      live.forEach(m => { if (t && gap(m) <= 24 && rnd() < 0.12) { m.hp = Math.max(0, m.hp - rnd() * 0.5); if (m.hp > 0) book[m.id].bite = true; else dead.push(m.id) } })
+      if (rnd() < 0.09 && foes.length < 6) foes.push({ x: rnd() * 180, z: rnd() * 40, gun: rnd() < 0.4 })
+      if (rnd() < 0.04) foes.shift()
+      const live = mine.filter(m => m.hp > 0)
+      // the enemy comes on, then draws off
+      foes.forEach(f => {
+        const to = live.slice().sort((a, c) => Math.hypot(f.x - a.x, f.z - a.z) - Math.hypot(f.x - c.x, f.z - c.z))[0], far = to ? Math.hypot(to.x - f.x, to.z - f.z) : 0
+        const pace = (t % 30 < 22 ? 3 : -8) * (far > 2 ? 1 / far : 0)
+        if (to) { f.x += (to.x - f.x) * pace; f.z += (to.z - f.z) * pace }
+        f.x += rnd() * 2 - 1; f.z += rnd() * 2 - 1
+      })
+      const gap = (m, guns) => Math.min(1e9, ...foes.filter(f => !guns || f.gun).map(f => Math.hypot(f.x - m.x, f.z - m.z)))
+      live.forEach(m => { m.x += rnd() * 2 - 1; m.z += rnd() * 2 - 1 })
+      live.forEach(m => { if (t && gap(m) <= 24 && rnd() < hard) { m.hp = Math.max(0, m.hp - rnd() * 0.4); if (m.hp > 0) book[m.id].bite = true; else dead.push(m.id) } })
       const now = live.filter(m => m.hp > 0)
-      now.forEach(m => { if (book[m.id].bite && m.hp <= 0.35 && gap(m) <= 8) book[m.id].low++ })
+      now.forEach(m => {
+        const w = book[m.id], near = gap(m)
+        if (w.bite && m.hp <= 0.35 && near <= 8) w.low++
+        if (m.hp < w.was && near <= 8) w.press = true
+        w.was = m.hp
+        if (w.press && near > 16) { w.back++; w.press = false }
+        if (near <= 4) w.close++
+        if (gap(m, true) <= 8) w.hunt++
+        if (near <= 24 && now.some(o => o !== m && o.hp <= 0.5 && Math.hypot(o.x - m.x, o.z - m.z) <= 4)) w.aid++
+        if (m.lead && Math.hypot(m.x - m.lead.x, m.z - m.lead.z) <= 5 && gap(m.lead) <= 16) w.guard++
+      })
       ;[1, 2].forEach(q => {
         const men = now.filter(m => m.q == q)
         if (!men.length) return
-        const one = men.slice().sort((a, b) => gap(a) - gap(b))[0]
+        const one = men.slice().sort((a, c) => gap(a) - gap(c))[0]
         if (men.length == 1 && gap(one) <= 16) book[one.id].alone++
         if (gap(one) <= 24) { if (calm[q] >= 5) book[one.id].first++; calm[q] = 0 } else calm[q]++
       })
       R.vetWatch(log, now, foes, null)
     }
-    // the log says what the second count says, for every soldier
-    Object.keys(book).filter(id => log.men[id]).forEach(id => same([log.men[id].alone, log.men[id].low, log.men[id].first], [book[id].alone, book[id].low, book[id].first], 'the deeds of ' + id))
+    // the log says what the second count says, for every soldier and every deed
+    Object.keys(book).filter(id => log.men[id]).forEach(id => same(FIGURES.map(f => log.men[id][f]), FIGURES.map(f => book[id][f]), 'the deeds of ' + id))
     const alive = mine.filter(m => m.hp > 0).map(m => m.id)
     Object.keys(man).forEach(id => {
       const m = man[id]
       m.sq = null
       if (dead.indexOf(id) >= 0) { R.vetFall(d, m.id); fallen++; assert.strictEqual(m.end, 'fallen') } else if (R.vetBad(log.men[id])) m.hurt = day + R.VET_HURT
     })
+    const before = R.vetOf(d, who).length
     const best = R.vetBest(d, who, log, alive.filter(id => !man[id]))
     if (best) {
       assert(alive.indexOf(best.r.id) >= 0, 'a dead man gets no name')
-      const w = book[best.r.id], real = { steady: w.alone >= 20 && w.alone, stubborn: w.low >= 8 && w.low, scout: w.first >= 2 && w.first }
-      assert.strictEqual(real[best.trait], best.n, 'the deed is his')
-      assert(R.vetName(d, who, who, best, { house: 'atreides', foe: 'harkonnen' }, day)); named++
-    } else if (R.vetOf(d, who).length == 3) full++
+      const w = book[best.r.id], least = LEAST[best.trait]
+      assert(w[least[0]] >= least[1] && w[least[0]] == best.n, 'the deed is his: ' + best.trait)
+      const m = R.vetName(d, who, who, best, { house: 'atreides', foe: 'harkonnen' }, day)
+      assert(m); named++; traits[m.trait] = (traits[m.trait] || 0) + 1; known.set(m.id, m.key)
+      assert(R.VET_NAMES[house].includes(m.key), 'a name of his House: ' + m.key)
+    }
     const all = R.vetOf(d, who)
-    assert(all.length <= R.VET_MAX && new Set(all.map(m => m.key)).size == all.length, 'each name once')
+    assert(all.length <= R.VET_MAX && all.length <= before + 1 && new Set(all.map(m => m.key)).size == all.length, 'each name once, twelve at most')
+    all.forEach(m => assert(all.filter(o => o.trait == m.trait).length <= 2, 'two of a trait at most'))
     // a story belongs to one man, and never to a man who died before he told it
     const told = all.filter(m => m.story).map(m => m.story)
     assert.strictEqual(new Set(told).size, told.length)
     all.filter(m => m.end == 'fallen').forEach(m => assert(m.step > 0 || !m.story, 'the story of a dead man is free again'))
     if (all.some(m => !m.end && !m.story)) assert.strictEqual(told.length, Object.keys(R.VET_STORIES).length, 'no free story while a man has none')
     all.filter(m => m.end == 'fallen').forEach(m => { assert(!R.vetAsks(m) && !R.vetTask(m) && !R.vetMay(m) && !R.vetPick(m, 'pay', {}) && !R.vetGo(m, day, true) && R.vetWalk(d, who, m, day) == 'none') })
-    all.filter(m => !m.end && !m.sq && rnd() < 0.05).forEach(m => finish(who, m))
+    all.filter(m => !m.end && !m.sq && rnd() < 0.04).forEach(m => finish(who, m))
+    if (b % 7 == 0) restart()
   }
   R.vetEach(d, (m, who) => { if (!m.end) finish(who, m) })
   R.vetEach(d, m => assert(m.end, 'nobody without an ending'))
-  assert(named > 60 && fallen > 5 && ends.officer && ends.teacher && ends.civilian, `too little happened: ${named} ${fallen} ${JSON.stringify(ends)}`)
-  return `1,000 battles: ${named} named, ${fallen} fallen, ${over} endings ${JSON.stringify(ends)}`
+  restart()
+  Object.keys(d.by).forEach(who => { if (d.by[who].men.length == R.VET_MAX) whole++ })
+  assert.deepStrictEqual(Object.keys(traits).sort(), Object.keys(LEAST).sort(), 'all eight traits were earned: ' + JSON.stringify(traits))
+  assert.strictEqual(halves.size, 20, 'every half of every story was played: ' + halves.size)
+  assert(named > 200 && fallen > 10 && whole > 0 && ends.officer && ends.teacher && ends.civilian, `too little happened: ${named} ${fallen} ${whole} ${JSON.stringify(ends)}`)
+  return `1,000 battles: ${named} named ${JSON.stringify(traits)}, ${whole} companies of twelve, ${fallen} fallen, ${over} endings ${JSON.stringify(ends)}, ${restarts} restarts`
 }
-// twelve men need rows, not other rules
+// thirty deeds for one player: twelve men, two of a trait, two outside
 function twelve(R) {
-  while (R.VET_MEN.length < 14) R.VET_MEN.push({ key: 'x' + R.VET_MEN.length, trait: ['steady', 'stubborn', 'scout'][R.VET_MEN.length % 3] })
-  const d = R.vetNew()
-  for (let i = 0; i < 30; i++) R.vetName(d, 'p', 'p', { trait: ['steady', 'stubborn', 'scout'][i % 3], n: 1, r: { troop: 't', min: 1, by: '' } }, { house: 'atreides', foe: '' }, 1)
-  assert.strictEqual(R.vetOf(d, 'p').length, 12)
-  const w = R.vetOf(d, 'p').map(m => R.vetWalk(d, 'p', m, 1))
+  const d = R.vetNew(), list = Object.keys(LEAST)
+  for (let i = 0; i < 40; i++) R.vetName(d, 'p', 'p', { trait: list[i % 8], n: 1, r: { troop: 'fremen_fighter', min: 1, by: '' } }, { house: 'fremen', foe: '' }, 1)
+  const men = R.vetOf(d, 'p')
+  same([men.length, new Set(men.map(m => m.key)).size, men.every(m => R.VET_NAMES.fremen.includes(m.key))], [12, 12, true])
+  assert.strictEqual(R.vetRow(d, 'p', 'scout', 'fremen_fighter'), null, 'no thirteenth')
+  const w = men.map(m => R.vetWalk(d, 'p', m, 1))
   same([w.filter(x => !x).length, w.filter(x => x == 'two').length], [2, 10])
 }
 
 // ---------- the game ----------
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_company_engine.js', 'dune_war_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js', 'dune_outpost.js', 'dune_company.js', 'dune_veteran_engine.js', 'dune_veteran.js']
-const NAMES = ['frontForceOpen', 'frontHandIn', 'frontCommandGroup', 'frontCard', 'warGet', 'warPut', 'frontMem', 'frontEnd', 'frontReopen', 'companyGet', 'companyLeft', 'vetGet', 'vetPut', 'vetAct', 'vetTalk', 'vetCard', 'vetWall', 'vetName', 'vetMem', 'vetSoldier', 'VET_SESSION', 'vetBody',
+const NAMES = ['frontForceOpen', 'frontHandIn', 'frontCommandGroup', 'frontCard', 'warGet', 'warPut', 'frontMem', 'frontEnd', 'frontReopen', 'companyGet', 'companyLeft', 'vetGet', 'vetPut', 'vetAct', 'vetTalk', 'vetCard', 'vetWall', 'vetHere', 'vetQuoted', 'vetName', 'vetMem', 'vetSoldier', 'VET_SESSION', 'vetBody',
   'vetStand', 'vetFight', 'vetSteady', 'vetOrdered', 'followHelp', 'followFront', 'vetSpot', 'frontLevel']
 const TROOP = 'dune_creatures:atreides_trooper'
 function game(swap) {
@@ -310,7 +383,8 @@ function game(swap) {
   p.told.length = o.told.length = 0
   g.frontEnd(s, g.warGet(s), 'won')
   assert.strictEqual(man(2).end, 'fallen'); assert(p.told.includes('vet.fell'))
-  assert.deepStrictEqual(g.vetGet(s).by[o.uuid].men.map(m => m.trait).length, 1, 'the only steady name is taken: nobody is replaced')
+  same(g.vetGet(s).by[o.uuid].men.map(m => m.trait), ['steady', 'bold'], 'the deed of the battle names his soldier: he fought hand to hand')
+  assert.notStrictEqual(g.vetGet(s).by[o.uuid].men[0].key, g.vetGet(s).by[o.uuid].men[1].key)
   run(6); count('after the battle')
 
   // ---- endings: what is said is what happens
@@ -322,13 +396,15 @@ function game(swap) {
   assert.strictEqual(g.companyLeft(g.companyGet(s), 'c1', 3, 99), left + 1); g.vetAct(s, p, 3, 'end', 'civilian'); assert.strictEqual(man(3).end, 'teacher', 'final')
   g.vetAct(s, o, 1, 'end', 'teacher'); assert.strictEqual(o.told.pop(), 'vet.no.barracks')
   g.vetAct(s, o, 1, 'end', 'civilian')
-  api = start(); link(); run(8); assert.strictEqual(count('the end'), 2)
+  api = start(); link(); run(8); assert.strictEqual(count('the end'), 3, 'two with a job, and the one still in service')
   assert(tagged(w, 'vetj_teacher').length == 1 && tagged(w, 'vetj_citizen').length == 1)
   const own = g.warGet(s).own
   g.frontForceOpen(s, p, 'atreides', Object.keys(own).find(l => own[l] == 'harkonnen')); run(12)
   const have = JSON.stringify(f().have); assert(/8/.test(have) && /4/.test(have), 'the civilian sends his gift: ' + have)
   run(12); assert.strictEqual(JSON.stringify(f().have), have, 'once')
-  named(p, 'steady'); assert.strictEqual(g.vetGet(s).by[p.uuid].men.length, 3, 'no second man with the name of a dead one')
+  named(p, 'steady'); named(p, 'steady')
+  assert.strictEqual(g.vetGet(s).by[p.uuid].men.length, 4, 'two of a trait, never a third')
+  assert.strictEqual(new Set(g.vetGet(s).by[p.uuid].men.map(m => m.key)).size, 4, 'the name of a dead man is not given again')
   clean('commands')
 }
 
@@ -471,6 +547,147 @@ function places() {
   return `40 meetings: relief ${(sum.near / 40).toFixed(1)} blocks for ${(sum.was / 40).toFixed(1)} at first, ${sum.poor} more than 5 blocks from the level of the player, ${sum.gap} at most`
 }
 
+// ---------- the traits on the ground, goods, the far meetings, the wall ----------
+function company() {
+  const w = makeWorld(9), extra = { directionKey: () => 'dir.0' }
+  let api = boot(w, FILES, NAMES, extra), g = api.g, s = api.s
+  w.colonies.push({ id: 1, x: 1000, z: 1000, owner: '', buildings: [['barracks', 3]] })
+  const p = player(w, 'p0', 1000, 1000)
+  w.colonies[0].owner = p.uuid
+  const link = () => { g = api.g; s = api.s; p.server = s; p.level = Object.assign(Object.create(g.frontLevel(s)), { dimension: p.level.dimension }) }
+  link()
+  const run = n => seconds(w, api, n), men = () => g.vetGet(s).by[p.uuid].men
+  const edit = fn => { const d = g.vetGet(s); fn(d); g.vetPut(s, d) }
+  const named = trait => edit(d => g.vetName(d, p.uuid, 'p0', { trait, n: 9, r: { troop: 'atreides_trooper', by: 'blade', min: 1 } }, { house: 'atreides', foe: 'harkonnen' }, g.warGet(s).day))
+  const act = (i, ...a) => { p.told.length = 0; g.vetAct(s, p, i, ...a); return p.told[p.told.length - 1] }
+
+  // goods: asked for, refused when missing, taken once
+  const goods = [['farm', 'bread', 'bread', 'minecraft:bread', 32], ['well', 'cask', 'water', 'legendarysurvivaloverhaul:purified_water_bottle', 8]]
+  goods.forEach((c, i) => {
+    named(['steady', 'bold'][i]); edit(d => { d.by[p.uuid].men[i].story = c[0] })
+    assert.strictEqual(act(i + 1, 'pick', c[1]), 'vet.no.' + c[2])
+    p.items[c[3]] = c[4] + 1
+    act(i + 1, 'pick', c[1]); assert.strictEqual(p.items[c[3]], 1, c[2] + ' is taken')
+    act(i + 1, 'pick', c[1]); assert.strictEqual(p.items[c[3]], 1, 'once')
+  })
+  // a journey is far, an errand is near
+  named('scout'); edit(d => { d.by[p.uuid].men[2].story = 'worm' }); named('hunter'); edit(d => { d.by[p.uuid].men[3].story = 'debt' })
+  act(3, 'pick', 'search'); act(4, 'pick', 'fight')
+  const from = m => Math.hypot(m.meet.x - 1000, m.meet.z - 1000)
+  assert(from(men()[2]) >= 410 && from(men()[2]) <= 490 && from(men()[3]) <= 200, `the journey ${from(men()[2])}, the errand ${from(men()[3])}`)
+  assert.deepStrictEqual(w.bad, [])
+}
+// Outside: each trait that moves a man, seen on his body
+function swayed(trait, foe, more) {
+  const w = makeWorld(9), extra = { directionKey: () => 'dir.0' }
+  const api = boot(w, FILES, NAMES, extra), g = api.g, s = api.s
+  w.colonies.push({ id: 1, x: 1000, z: 1000, owner: '', buildings: [] })
+  const p = player(w, 'p0', 1000, 1000)
+  w.colonies[0].owner = p.uuid; p.server = s; p.level = Object.assign(Object.create(g.frontLevel(s)), { dimension: p.level.dimension })
+  const d = g.vetGet(s); g.vetName(d, p.uuid, 'p0', { trait, n: 9, r: { troop: 'atreides_trooper', by: 'blade', min: 1 } }, { house: 'atreides', foe: 'harkonnen' }, 1); g.vetPut(s, d)
+  g.vetAct(s, p, 1, 'come'); p.x = 1130; seconds(w, api, 6)
+  const body = tagged(w, 'vet_walk')[0]
+  assert(body && body.order == 'follow', trait)
+  if (more) more(body, p)
+  g.vetSoldier(s, { all: 0 }, foe, 'theirs', { x: body.x + 12, y: 64, z: body.z }, 'hold', null, 'Tags:["dune_front_theirs","dop_foe"]')
+  p.told.length = 0; seconds(w, api, 1)
+  const then = body.order
+  seconds(w, api, 2); const said = p.told.filter(k => k == 'vet.say.' + trait).length
+  p.hp = 20; tagged(w, 'dop_foe').forEach(e => e.discard()); seconds(w, api, 2)
+  assert.strictEqual(body.order, 'follow', trait + ': he takes the order up again')
+  assert.deepStrictEqual(w.bad, [])
+  return [then, said]
+}
+function ways() {
+  same(swayed('bold', 'brigand'), ['attack', 1])
+  same(swayed('hunter', 'harkonnen_rifleman'), ['attack', 1])
+  same(swayed('hunter', 'brigand'), ['follow', 0])
+  same(swayed('cautious', 'brigand', b => { b.hp = 6 }), ['hold', 1])
+  same(swayed('cautious', 'brigand'), ['follow', 0])
+  same(swayed('rescuer', 'brigand', (b, p) => { p.hp = 6; p.x += 20 }), ['hold', 1])
+}
+// At the front: the trait against the order of his squad, and back to it
+function atFront(trait, order) {
+  const w = makeWorld(5), extra = { directionKey: () => 'dir.0' }
+  const api = boot(w, FILES, NAMES, extra), g = api.g, s = api.s
+  const p = player(w, 'p0', 1000, 1000)
+  w.colonies.push({ id: 1, x: 1000, z: 1000, owner: p.uuid, buildings: [] })
+  p.server = s; p.level = Object.assign(Object.create(g.frontLevel(s)), { dimension: p.level.dimension })
+  const run = n => seconds(w, api, n)
+  const d = g.vetGet(s); g.vetName(d, p.uuid, 'p0', { trait, n: 9, r: { troop: 'atreides_trooper', by: 'blade', min: 1 } }, { house: 'atreides', foe: 'harkonnen' }, 1); g.vetPut(s, d); run(6)
+  g.vetAct(s, p, 1, 'go')
+  g.frontForceOpen(s, p, 'atreides', 'imperial_basin'); run(3)
+  const site = JSON.parse(w.data.dune_front_site), f = () => g.warGet(s).front
+  p.x = site.x; p.z = site.z; run(3)
+  const it = { id: 'dune:muster_atreides', n: 1, getCount() { return this.n }, setCount(n) { this.n = n }, get count() { return this.n }, set count(n) { this.n = n } }
+  g.frontHandIn(s, p, it); run(5)
+  const q = f().squads.find(x => x.owner == p.uuid), body = () => tagged(w, 'vetm_1').filter(e => e.tags.contains('dfq' + q.id))[0]
+  assert(body(), trait + ': in the squad')
+  p.x = body().x + 40; p.z = body().z
+  g.frontCommandGroup(s, p, q.id, 'hold')
+  const fight = foes => g.vetFight(s, f(), { tag: 'dfq', at: 'front', mine: tagged(w, 'dfq' + q.id), foes, mark: null, wave: 1 })
+  const before = body().order
+  p.told.length = 0
+  const by = x => ({ x: x.x + 10, y: 64, z: x.z, type: 'dune_creatures:brigand' })
+  const near = () => [by(trait == 'loyal' ? p : body())]
+  fight(near()); fight(near())
+  assert.strictEqual(body().order, order, trait)
+  assert(body().tags.contains('vet_stay') && p.told.filter(k => k == 'vet.say.' + trait).length == 1, 'said once')
+  if (trait == 'loyal') assert.strictEqual(body().leader, p.uuid)
+  fight([])
+  assert.strictEqual(body().order, before)
+  assert(!body().tags.contains('vet_stay'))
+  // an order given while he is carried away takes him back
+  fight(near()); g.frontCommandGroup(s, p, q.id, 'hold'); assert(!body().tags.contains('vet_stay') && body().order == 'hold')
+  assert.deepStrictEqual(w.bad, [])
+}
+// The wall and the last word of the company
+function wall() {
+  const w = makeWorld(9), extra = { directionKey: () => 'dir.0' }
+  let api = boot(w, FILES, NAMES, extra), g = api.g, s = api.s
+  const p = player(w, 'p0', 1000, 1000)
+  const link = () => { g = api.g; s = api.s; p.server = s; p.level = Object.assign(Object.create(g.frontLevel(s)), { dimension: p.level.dimension }) }
+  link()
+  const run = n => seconds(w, api, n), texts = () => tagged(w, 'vet_wall')
+  const edit = fn => { const d = g.vetGet(s); fn(d); g.vetPut(s, d) }
+  const list = Object.keys(LEAST)
+  edit(d => { for (let i = 0; i < 12; i++) g.vetName(d, p.uuid, "o'Brien \\", { trait: list[i % 8], n: 1, r: { troop: 'atreides_trooper', min: 1, by: '' } }, { house: 'atreides', foe: '' }, 1) })
+  // the text goes inside quotes in a command: read back as the game reads it, it is the same list
+  const lines = ["o'Brien \\", '"a"'], quoted = g.vetQuoted(lines)
+  assert(/^(\\[\\']|[^\\'])*$/.test(quoted), 'quotes and backslashes: ' + quoted)
+  same(JSON.parse(quoted.replace(/\\(.)/g, '$1')), [''].concat(lines))
+  g.vetHere(s, p); assert.strictEqual(p.told.pop(), 'vet.wall.none')
+  edit(d => { d.by[p.uuid].men.slice(0, 11).forEach(m => m.end = 'civilian') })
+  w.rows = []; p.told.length = 0; g.vetWall(s, p); assert(JSON.stringify(w.rows).includes('/dune_vet here'), 'the button'); run(6)
+  assert(!p.told.includes('vet.company') && !texts().length, 'eleven are not all, and nobody has asked for the wall')
+  g.vetHere(s, p); run(10); assert.strictEqual(texts().length, 1, 'one text')
+  const first = texts()[0]
+  run(10); assert(texts()[0] === first, 'not written again')
+  api = restart(w, FILES, NAMES, extra); link(); run(10); assert.strictEqual(texts().length, 1, 'after a restart, once')
+  p.told.length = 0
+  edit(d => { d.by[p.uuid].men[11].end = 'fallen' }); run(20)
+  assert.strictEqual(p.told.filter(k => k == 'vet.company').length, 1, 'said once')
+  assert(texts().length == 1 && texts()[0].tags.set.size && texts()[0] !== first, 'the last name is written')
+  assert.deepStrictEqual(w.bad, [])
+}
+// every name, trait, deed, story and ending has its words, in the eleven languages
+function words(R) {
+  const dir = require('path').join(__dirname, '../server/kubejs/assets/dune/lang/')
+  const need = ['button.here', 'wall.here', 'company', 'no.bread', 'no.water']
+  Object.keys(R.VET_NAMES).forEach(h => R.VET_NAMES[h].forEach(k => need.push('name.' + k)))
+  const traits = R.VET_DEEDS.map(x => x[0])
+  traits.forEach(t => need.push('trait.' + t, 'deed.' + t, 'tell.' + t))
+  traits.filter(t => t != 'steady').forEach(t => need.push('say.' + t))
+  Object.keys(R.VET_STORIES).forEach(k => { need.push('ask.' + k, 'who.' + k); Object.keys(R.VET_STORIES[k].picks).forEach(x => need.push('pick.' + x, 'done.' + k + '.' + x)) })
+  const files = require('fs').readdirSync(dir).filter(f => f.endsWith('.json'))
+  assert.strictEqual(files.length, 11)
+  files.forEach(f => {
+    const t = JSON.parse(require('fs').readFileSync(dir + f, 'utf8'))
+    assert.deepStrictEqual(need.filter(k => !t['dune.vet.' + k]), [], 'words missing in ' + f)
+  })
+  return need.length
+}
+
 // ---------- French elision ----------
 // The man of the debt has a name that starts with a vowel: "de %s" would read "de Odrec"
 {
@@ -481,9 +698,9 @@ function places() {
 // ---------- the defects put back ----------
 const fs = require('fs'), real = fs.readFileSync
 function mutate(name, file, from, to, test) {
-  const text = read(file)
+  const text = read(file).replace(/\r\n/g, '\n') // the mutations are written with plain line ends
   assert.strictEqual(text.split(from).length, 2, 'the mutation must hit one place: ' + name)
-  fs.readFileSync = function (f) { const t = real.apply(fs, arguments); return String(f).replace(/\\/g, '/').endsWith('/' + file) ? String(t).replace(from, () => to) : t }
+  fs.readFileSync = function (f) { const t = real.apply(fs, arguments); return String(f).replace(/\\/g, '/').endsWith('/' + file) ? String(t).replace(/\r\n/g, '\n').replace(from, () => to) : t }
   let failed = ''
   try { test() } catch (e) { failed = e.message.split('\n')[0] } finally { fs.readFileSync = real }
   assert(failed, 'not seen: ' + name)
@@ -491,8 +708,21 @@ function mutate(name, file, from, to, test) {
 }
 const engine = () => rulesOf(read('dune_veteran_engine.js')), E = 'dune_veteran_engine.js', V = 'dune_veteran.js'
 rules(engine()); const told = battles(engine()); twelve(engine()); game(); outside(); lost(); camps(false); camps(true); const ground = places()
+company(); ways(); atFront('bold', 'attack'); atFront('loyal', 'follow'); wall(); const keys = words(engine())
 let seen = 0
 const m = (...a) => { mutate(...a); seen++ }
+m('every man of a House has the same face', E, ' ^ (slot << 11 | (slot & 3) << 3)', '', () => rules(engine()))
+m('the bold one has no second thought', E, '(f.on ? 24 : 14)', '14', () => rules(engine()))
+m('a wounded man is not careful', E, '(f.on ? 28 : 16)', '-1', () => ways())
+m('three of a trait', E, 'const VET_SAME = 2', 'const VET_SAME = 3', () => battles(engine()))
+m('a trait moves nobody outside', V, 'if (want) return vetObey(s, en, m, who, want, p)', '', () => ways())
+m('a trait moves nobody at the front', V, "if (vetObey(s, en, m, who, want, p)) en.addTag('vet_stay')", '', () => atFront('bold', 'attack'))
+m('the squad takes him back', V, "if (vetObey(s, en, m, who, want, p)) en.addTag('vet_stay')", 'vetObey(s, en, m, who, want, p)', () => atFront('bold', 'attack'))
+m('goods are free', V, 'if (st.cost) dvTake(p, item, st.cost)', '', () => company())
+m('every meeting is near', V, 'VET_STORIES[m.story].far))', 'false))', () => company())
+m('the wall is written again and again', V, 'if (ix.wall.length == 1 && ix.wall[0].getTags().contains(mark)) return', '', () => wall())
+m('the company is praised every time', V, 'q.whole = changed = true', 'changed = true', () => wall())
+m('a quote breaks the wall', V, "replace(/\\\\/g, '\\\\\\\\')", "replace(/x^/g, '')", () => wall())
 m('the deed goes to the first of the list', E, 'if (near < sq.near || !sq.one)', 'if (!sq.one)', () => battles(engine()))
 m('a dead man gets a name', E, '.filter(id => alive.indexOf(id) >= 0)', '', () => battles(engine()))
 m('no ending without a House', E, "if (end == 'teacher' && !facts.at)", "if (end != 'officer' && !facts.at)", () => battles(engine()))
@@ -544,4 +774,4 @@ m('a ground that is not loaded', V, 'if (!vetLoaded(s, x + i, z + j)) return -1'
 m('water is a ground', E, '(g.wet ? 200 : 0)', '0', () => rules(engine()))
 m('they stand anywhere', E, 'free.slice().sort((a, b) => mark(a) - mark(b))', 'free.slice()', () => places())
 console.log(ground)
-console.log(`${told}; ${seen} defects seen; the game: town, outside, front, endings, 9 restarts`)
+console.log(`${told}; ${seen} defects seen; the game: town, outside, front, endings, goods, journeys, orders, wall, 10 restarts; ${keys} keys in 11 languages`)

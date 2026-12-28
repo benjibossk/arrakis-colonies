@@ -1,0 +1,16 @@
+{
+ "name": "Escudo da Casa",
+ "icon": "dune:house_shield",
+ "category": "dune:survie",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Um projetor seu, movido pelo Create: coloque um eixo girando contra uma face e clique. 32 rpm para a cúpula pequena, 64 e 128 para as maiores.$(br2)Ele barra tiros nos dois sentidos. Lâminas e corpos passam."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Quatro lados, cada um com sua carga: leve a força para o lado atacado. Inimigos junto ao projetor o danificam; uma chapa de plasteel conserta, um capacitor recarrega.$(br2)Na areia ele chama o verme. Um raio de lasgun no campo explode nas duas pontas."
+  }
+ ]
+}

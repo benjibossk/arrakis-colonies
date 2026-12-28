@@ -1,0 +1,16 @@
+{
+ "name": "Bouclier de Maison",
+ "icon": "dune:house_shield",
+ "category": "dune:survie",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Un projecteur à vous, nourri par Create : collez un arbre en rotation contre une face, puis cliquez. 32 tr/min pour le petit dôme, 64 et 128 pour les plus larges.$(br2)Il arrête les tirs dans les deux sens. Les lames et les corps passent."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Quatre côtés, chacun avec sa charge : poussez la puissance du côté attaqué. Un ennemi près du projecteur l'abîme ; une tôle de plastacier le répare, un condensateur le recharge.$(br2)Sur le sable, il appelle le ver. Un lasgun sur le champ explose aux deux bouts."
+  }
+ ]
+}

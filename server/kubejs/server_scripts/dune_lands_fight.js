@@ -61,7 +61,7 @@ function landsDownable(s, op, p, source) {
 }
 // Where a player brought down is set: the camp, or behind the place where the fight began
 function landsHomeOf(s, op) {
-  const at = op.camp || landsPoint(op, op.land == 'habbanya' ? 0 : LANDS_START, 0)
+  const at = op.camp || landsHook(op).start(op)
   if (!fieldLoaded(s, at.x, at.z)) return null
   const x = Math.floor(at.x), z = Math.floor(at.z) + 3
   return { x: x + 0.5, y: frontHigh(frontLevel(s), x, z), z: z + 0.5 }
@@ -121,10 +121,10 @@ function landsWait(s, op) {
 // Its flag, store, lantern and walls are those of an outpost, and leave with the operation (landsClear)
 function landsCampSite(s, op) {
   const level = frontLevel(s), high = (x, z) => frontHigh(level, x, z), colonies = frontColonies(s), home = landsHomes(level)
-  const goal = op.land == 'habbanya' ? op.site : landsPoint(op, LANDS_START, 0)
+  const goal = landsHook(op).start(op)
   // Habbanya: between two posts first. The Basin: behind the start
-  const first = op.land == 'habbanya' ? [90, 210, 330, 60, 120, 180, 240, 300, 360] : [0, 15, -15, 30, -30, 45, -45]
-  const base = op.land == 'habbanya' ? 0 : Math.atan2(op.site.dz, op.site.dx) * 180 / Math.PI
+  const first = landsHook(op).camp.angles
+  const base = landsHook(op).camp.base(op)
   let spare = null
   for (let i = 0; i < first.length; i++) {
     for (let k = 0; k < LANDS_FROM.length; k++) {

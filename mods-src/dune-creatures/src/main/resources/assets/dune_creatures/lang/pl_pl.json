@@ -59,5 +59,7 @@
   "entity.dune_creatures.moor_goat": "Koza z wrzosowisk",
   "item.dune_creatures.moor_goat_spawn_egg": "Jajo przyzywające: Koza z wrzosowisk",
   "entity.dune_creatures.d_wolf": "D-wilk",
-  "item.dune_creatures.d_wolf_spawn_egg": "Jajo przyzywające: D-wilk"
+  "item.dune_creatures.d_wolf_spawn_egg": "Jajo przyzywające: D-wilk",
+  "entity.dune_creatures.kulon": "Kulon",
+  "item.dune_creatures.kulon_spawn_egg": "Jajo przyzywające: Kulon"
 }

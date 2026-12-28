@@ -22,7 +22,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["52EC49A887FDB1B3"]
+			dependencies: []
 			icon: { count: 1, id: "dune:etendard_fremen" }
 			id: "26F659912D7A1040"
 			rewards: [
@@ -36,7 +36,7 @@
 			y: -5.0d
 		}
 		{
-			dependencies: ["52EC49A887FDB1B3"]
+			dependencies: []
 			icon: { count: 1, id: "dune:etendard_atreides" }
 			id: "35335908BEAF13D9"
 			rewards: [
@@ -50,7 +50,7 @@
 			y: -3.0d
 		}
 		{
-			dependencies: ["52EC49A887FDB1B3"]
+			dependencies: []
 			icon: { count: 1, id: "dune:etendard_harkonnen" }
 			id: "63857FF6B1E52720"
 			rewards: [
@@ -64,7 +64,7 @@
 			y: -1.0d
 		}
 		{
-			dependencies: ["52EC49A887FDB1B3"]
+			dependencies: []
 			icon: { count: 1, id: "dune:etendard_corrino" }
 			id: "46C23584AD4D3127"
 			rewards: [
@@ -78,7 +78,7 @@
 			y: 1.0d
 		}
 		{
-			dependencies: ["52EC49A887FDB1B3"]
+			dependencies: []
 			icon: { count: 1, id: "dune:etendard_contrebande" }
 			id: "771A6DE31AE81305"
 			rewards: [
@@ -92,7 +92,7 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["52EC49A887FDB1B3"]
+			dependencies: []
 			icon: { count: 1, id: "dune:etendard_bene_gesserit" }
 			id: "11BB28ACE300213D"
 			rewards: [

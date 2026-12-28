@@ -46,7 +46,7 @@ function landsCalmly(s) {
       if (!was || (now && now.left < 0 && !at.in[id])) p.tell(TR('lnd.calm.on').color('green'))
       else if (!now) p.tell(TR('lnd.calm.off').color('red'))
       // between two columns the battle goes on: nothing to say
-      else if ((was.left < 0 || !at.in[id]) && now.left > 0 && !(op && op.phase == 2)) p.tell(TR('lnd.calm.end', now.left).color('yellow'))
+      else if ((was.left < 0 || !at.in[id]) && now.left > 0 && !(op && landsHook(op).quiet(op))) p.tell(TR('lnd.calm.end', now.left).color('yellow'))
     })
     if (!now) return
     Object.keys(at.in).filter(id => !inside[id]).forEach(id => {

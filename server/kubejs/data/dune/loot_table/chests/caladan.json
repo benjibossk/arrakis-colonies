@@ -99,6 +99,40 @@
      ]
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Orange Catholic Bible",
+         "author": "C.E.T.",
+         "pages": [
+          "{\"translate\":\"dune.wks.bible.p1\"}",
+          "{\"translate\":\"dune.wks.bible.p2\"}",
+          "{\"translate\":\"dune.wks.bible.p3\"}",
+          "{\"translate\":\"dune.wks.bible.p4\"}",
+          "{\"translate\":\"dune.wks.bible.p5\"}",
+          "{\"translate\":\"dune.wks.bible.p6\"}"
+         ]
+        },
+        "minecraft:custom_name": "{\"translate\":\"dune.wks.book.bible\",\"italic\":false}"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 4
+    }
+   ]
   }
  ]
 }

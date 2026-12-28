@@ -59,5 +59,7 @@
   "entity.dune_creatures.moor_goat": "황야 염소",
   "item.dune_creatures.moor_goat_spawn_egg": "황야 염소 생성 알",
   "entity.dune_creatures.d_wolf": "D늑대",
-  "item.dune_creatures.d_wolf_spawn_egg": "D늑대 생성 알"
+  "item.dune_creatures.d_wolf_spawn_egg": "D늑대 생성 알",
+  "entity.dune_creatures.kulon": "쿨론",
+  "item.dune_creatures.kulon_spawn_egg": "쿨론 생성 알"
 }

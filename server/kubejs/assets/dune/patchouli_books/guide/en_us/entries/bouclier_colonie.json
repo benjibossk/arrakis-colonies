@@ -1,0 +1,16 @@
+{
+ "name": "House Shield",
+ "icon": "dune:house_shield",
+ "category": "dune:survie",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "A projector of your own, fed by Create: set a turning shaft against one face, then click it. 32 rpm for the small dome, 64 and 128 for the wider ones.$(br2)It stops shots both ways. Blades and bodies go through."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Four sides, each with its own charge: push the power to the side under attack. Enemies beside the projector wreck it; a plasteel sheet repairs it, a capacitor recharges it.$(br2)On sand it calls the worm. A lasgun beam on the field blows up at both ends."
+  }
+ ]
+}

@@ -94,6 +94,7 @@ function smugAccept(server, p, dest) {
   dvTake(p, DV_MONEY.solari, SMUG_DEPOSIT)
   dvTake(p, SMUG_CRATE, 99)   // a crate left over from a lost contract is worth nothing
   d.putString('smug_fate', smugFate(p, dest))
+  if (typeof wktQuiet == 'function') wktQuiet(p)   // dune_wikitools.js: the Ixian damper
   d.putInt('smug_fate_' + dest + '_day', 0)   // the next offer is another one
   d.putInt('smug_heard', 0)
   d.putString('smug_dest', dest)

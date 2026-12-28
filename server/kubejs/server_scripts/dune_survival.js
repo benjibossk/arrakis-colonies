@@ -85,7 +85,7 @@ BlockEvents.rightClicked('dune:stilltent', e => {
 ItemEvents.rightClicked('dune:fremkit', e => {
   const p = e.player
   e.item.count--
-  ;[['dune:stilltent', 1], ['dune:literjon', 2], ['dune_worms:thumper', 1], ['minecraft:compass', 1]].forEach(k => p.give(Item.of(k[0], k[1])))
+  ;[['dune:stilltent', 1], ['dune:literjon', 2], ['dune_worms:thumper', 1], ['dune:wkd_paracompass', 1]].forEach(k => p.give(Item.of(k[0], k[1])))
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:item.bundle.drop_contents', 'players', 1, 0.8)
   p.setStatusMessage(TR('surv.fremkit_open').color('aqua'))
   e.cancel()
@@ -210,7 +210,7 @@ ServerEvents.tick(e => {
 
     // Full stillsuit (dunemm or Fremen): recycles body water
     const suit = ['head', 'chest', 'legs', 'feet'].every(s => isStillsuit(p, s))
-    if (suit) hydrate(p, 1)
+    if (suit) hydrate(p, 1 + (typeof wkdSuitBonus == 'function' ? wkdSuitBonus(p) : 0)) // fit and filters: dune_wikidesert.js
 
     // The desert shifts: patches of drum sand or soft sand near players
     if (onSand(p) && Math.random() < 1 / 12) {

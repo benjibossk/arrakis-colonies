@@ -18,6 +18,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -59,6 +60,7 @@ public final class DuneCreatures {
     private static final Map<Troop, DeferredHolder<EntityType<?>, EntityType<Soldier>>> TROOPS = new EnumMap<>(Troop.class);
     private static final Map<Species, DeferredHolder<EntityType<?>, EntityType<Animal>>> ANIMALS = new EnumMap<>(Species.class);
     private static final DeferredHolder<EntityType<?>, EntityType<PantherFish>> PANTHER_FISH;
+    private static final DeferredHolder<EntityType<?>, EntityType<Kulon>> KULON;
     private static final List<DeferredItem<? extends Item>> EGGS = new ArrayList<>();
 
     static {
@@ -87,6 +89,10 @@ public final class DuneCreatures {
         PANTHER_FISH = ENTITIES.register(fish.id, () -> EntityType.Builder.of(PantherFish::new, fish.category)
                 .sized(fish.width, fish.height).clientTrackingRange(6).build(fish.id));
         egg(fish.id, PANTHER_FISH, fish.color1, fish.color2);
+        // the size of the donkey of the game, the rider on the back of the model (19 px)
+        KULON = ENTITIES.register("kulon", () -> EntityType.Builder.of(Kulon::new, MobCategory.CREATURE)
+                .sized(1.3964844F, 1.5F).eyeHeight(1.425F).passengerAttachments(1.2F).clientTrackingRange(10).build("kulon"));
+        egg("kulon", KULON, 0xbd9160, 0x57504a);
         TABS.register("creatures", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.dune_creatures"))
                 .icon(() -> new ItemStack(EGGS.get(0).get()))
@@ -138,10 +144,15 @@ public final class DuneCreatures {
         return PANTHER_FISH.get();
     }
 
+    public static EntityType<Kulon> kulon() {
+        return KULON.get();
+    }
+
     private static void attributes(EntityAttributeCreationEvent event) {
         TROOPS.forEach((troop, type) -> event.put(type.get(), Soldier.attributes(troop).build()));
         ANIMALS.forEach((species, type) -> event.put(type.get(), Animal.attributes(species).build()));
         event.put(PANTHER_FISH.get(), Animal.attributes(Species.PANTHER_FISH).build());
+        event.put(KULON.get(), AbstractChestedHorse.createBaseChestedHorseAttributes().build());
     }
 
     private static void placements(RegisterSpawnPlacementsEvent event) {

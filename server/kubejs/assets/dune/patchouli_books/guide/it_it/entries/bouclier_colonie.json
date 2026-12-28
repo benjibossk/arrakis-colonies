@@ -1,0 +1,16 @@
+{
+ "name": "Scudo di Casata",
+ "icon": "dune:house_shield",
+ "category": "dune:survie",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Un proiettore tutto tuo, mosso da Create: metti un albero in rotazione contro una faccia e clicca. 32 giri/min per la cupola piccola, 64 e 128 per le più ampie.$(br2)Ferma i colpi nei due sensi. Lame e corpi passano."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Quattro lati, ognuno con la sua carica: sposta la potenza sul lato attaccato. I nemici accanto al proiettore lo rovinano; una lastra di plasteel lo ripara, un condensatore lo ricarica.$(br2)Sulla sabbia chiama il verme. Un raggio lasgun sul campo esplode ai due capi."
+  }
+ ]
+}

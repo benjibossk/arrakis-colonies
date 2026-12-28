@@ -59,5 +59,7 @@
   "entity.dune_creatures.moor_goat": "Cabra da charneca",
   "item.dune_creatures.moor_goat_spawn_egg": "Ovo gerador: Cabra da charneca",
   "entity.dune_creatures.d_wolf": "Lobo D",
-  "item.dune_creatures.d_wolf_spawn_egg": "Ovo gerador: Lobo D"
+  "item.dune_creatures.d_wolf_spawn_egg": "Ovo gerador: Lobo D",
+  "entity.dune_creatures.kulon": "Kulon",
+  "item.dune_creatures.kulon_spawn_egg": "Ovo gerador: Kulon"
 }
