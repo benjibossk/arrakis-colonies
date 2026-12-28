@@ -10680,5 +10680,16 @@
   "dune.snk.stand": "Stand still on the ground first",
   "dune.snk.sand_only": "Only sand can cover you",
   "dune.snk.gift": "Stilgar hands you a breathing tube. Right-click the sand with it: buried, you are not seen, even from close by.",
-  "dune.snk.hint": "Buried. Sneak to come out. The worm still finds you."
+  "dune.snk.hint": "Buried. Sneak to come out. The worm still finds you.",
+  "item.dune.filmbook": "Filmbook",
+  "block.dune.dew_collector": "Dew Collector",
+  "block.dune.dew_collector_night": "Dew Collector (night)",
+  "dune.props2.lesson": "Filmbook, lesson %s of %s",
+  "dune.props2.dew.dry": "The collector is dry. Dew gathers only at dawn.",
+  "dune.props2.dew.noplant": "Nothing condenses without plants nearby.",
+  "dune.props2.dew.empty": "This collector is already empty this morning.",
+  "dune.props2.dew.enough": "You have gathered enough dew for today.",
+  "dune.props2.dew.drop": "A few mouthfuls of dew.",
+  "dune.props2.sapho.lips": "Sapho stains your lips red.",
+  "dune.props2.sapho.crash": "The sapho wears off: your body pays."
 }

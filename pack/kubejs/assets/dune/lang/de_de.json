@@ -10680,5 +10680,16 @@
   "dune.snk.stand": "Stell dich erst auf den Boden",
   "dune.snk.sand_only": "Nur Sand kann dich bedecken",
   "dune.snk.gift": "Stilgar reicht euch ein Atemrohr. Rechtsklick auf den Sand: Vergraben seid ihr selbst aus der Nähe nicht zu sehen.",
-  "dune.snk.hint": "Vergraben. Schleichen, um herauszukommen. Der Wurm findet dich trotzdem."
+  "dune.snk.hint": "Vergraben. Schleichen, um herauszukommen. Der Wurm findet dich trotzdem.",
+  "item.dune.filmbook": "Filmbuch",
+  "block.dune.dew_collector": "Tausammler",
+  "block.dune.dew_collector_night": "Tausammler (Nacht)",
+  "dune.props2.lesson": "Filmbuch, Lektion %s von %s",
+  "dune.props2.dew.dry": "Der Sammler ist trocken. Tau bildet sich nur im Morgengrauen.",
+  "dune.props2.dew.noplant": "Ohne Pflanzen in der Nähe kondensiert nichts.",
+  "dune.props2.dew.empty": "Dieser Sammler ist heute Morgen schon leer.",
+  "dune.props2.dew.enough": "Du hast für heute genug Tau gesammelt.",
+  "dune.props2.dew.drop": "Ein paar Schlucke Tau.",
+  "dune.props2.sapho.lips": "Sapho färbt deine Lippen rot.",
+  "dune.props2.sapho.crash": "Das Sapho lässt nach: der Körper zahlt."
 }

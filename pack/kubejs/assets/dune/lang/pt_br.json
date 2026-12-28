@@ -10680,5 +10680,16 @@
   "dune.snk.stand": "Fique primeiro no chão",
   "dune.snk.sand_only": "Só a areia pode te cobrir",
   "dune.snk.gift": "Stilgar entrega a você um tubo para respirar. Clique com o botão direito na areia: enterrado, ninguém vê você, nem de perto.",
-  "dune.snk.hint": "Enterrado. Agache-se para sair. O verme ainda te acha."
+  "dune.snk.hint": "Enterrado. Agache-se para sair. O verme ainda te acha.",
+  "item.dune.filmbook": "Filmolivro",
+  "block.dune.dew_collector": "Coletor de orvalho",
+  "block.dune.dew_collector_night": "Coletor de orvalho (noite)",
+  "dune.props2.lesson": "Filmolivro, lição %s de %s",
+  "dune.props2.dew.dry": "O coletor está seco. O orvalho só se forma ao amanhecer.",
+  "dune.props2.dew.noplant": "Nada se condensa sem plantas por perto.",
+  "dune.props2.dew.empty": "Este coletor já está vazio nesta manhã.",
+  "dune.props2.dew.enough": "Você já colheu orvalho bastante hoje.",
+  "dune.props2.dew.drop": "Alguns goles de orvalho.",
+  "dune.props2.sapho.lips": "O sapho deixa seus lábios vermelhos.",
+  "dune.props2.sapho.crash": "O sapho passa: o corpo paga."
 }

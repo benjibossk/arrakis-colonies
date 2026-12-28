@@ -10680,5 +10680,16 @@
   "dune.snk.stand": "Primero ponte de pie en el suelo",
   "dune.snk.sand_only": "Solo la arena puede cubrirte",
   "dune.snk.gift": "Stilgar te da un tubo para respirar. Haz clic derecho en la arena: enterrado, nadie te ve, ni siquiera de cerca.",
-  "dune.snk.hint": "Enterrado. Agáchate para salir. El gusano aún te encuentra."
+  "dune.snk.hint": "Enterrado. Agáchate para salir. El gusano aún te encuentra.",
+  "item.dune.filmbook": "Filmolibro",
+  "block.dune.dew_collector": "Recolector de rocío",
+  "block.dune.dew_collector_night": "Recolector de rocío (noche)",
+  "dune.props2.lesson": "Filmolibro, lección %s de %s",
+  "dune.props2.dew.dry": "El recolector está seco. El rocío solo se forma al alba.",
+  "dune.props2.dew.noplant": "Nada se condensa sin plantas cerca.",
+  "dune.props2.dew.empty": "Este recolector ya está vacío esta mañana.",
+  "dune.props2.dew.enough": "Ya has recogido bastante rocío hoy.",
+  "dune.props2.dew.drop": "Unos sorbos de rocío.",
+  "dune.props2.sapho.lips": "El sapho te tiñe los labios de rojo.",
+  "dune.props2.sapho.crash": "El sapho se disipa: el cuerpo paga."
 }

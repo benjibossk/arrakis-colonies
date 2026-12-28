@@ -172,7 +172,7 @@ def main():
         os.makedirs(os.path.join(ASSETS, 'textures', kind), exist_ok=True)
         img.save(os.path.join(ASSETS, 'textures', kind, name + '.png'))
         pictures.append(img)
-        if name != 'wkd_paracompass':   # its model in relief comes from gen_props_relief.py
+        if name not in ('wkd_paracompass', 'wkd_baliset'):   # models in relief: gen_props_relief.py, gen_props2_relief.py
             write(os.path.join(ASSETS, 'models', 'item', name + '.json'),
                   {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'dune:%s/%s' % (kind, name)}})
         if kind == 'block':

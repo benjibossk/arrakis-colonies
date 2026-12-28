@@ -10680,5 +10680,16 @@
   "dune.snk.stand": "请先站在地上",
   "dune.snk.sand_only": "只有沙子能掩盖你",
   "dune.snk.gift": "斯第尔格递给你一根呼吸管。右键点击沙地：埋在沙下，即使在近处也没人能看见你。",
-  "dune.snk.hint": "已埋入沙中。潜行即可钻出。沙虫仍能找到你。"
+  "dune.snk.hint": "已埋入沙中。潜行即可钻出。沙虫仍能找到你。",
+  "item.dune.filmbook": "影书",
+  "block.dune.dew_collector": "露水收集器",
+  "block.dune.dew_collector_night": "露水收集器（夜）",
+  "dune.props2.lesson": "影书：第%s课，共%s课",
+  "dune.props2.dew.dry": "收集器是干的。露水只在黎明凝结。",
+  "dune.props2.dew.noplant": "附近没有植物，什么也凝不出来。",
+  "dune.props2.dew.empty": "这个收集器今早已经空了。",
+  "dune.props2.dew.enough": "你今天收集的露水够多了。",
+  "dune.props2.dew.drop": "几口露水。",
+  "dune.props2.sapho.lips": "萨福汁把你的嘴唇染红了。",
+  "dune.props2.sapho.crash": "萨福汁的效力退去，身体要付出代价。"
 }

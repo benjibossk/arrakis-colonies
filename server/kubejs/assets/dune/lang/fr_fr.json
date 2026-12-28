@@ -10680,5 +10680,16 @@
   "dune.snk.stand": "Tenez-vous d’abord au sol",
   "dune.snk.sand_only": "Seul le sable peut vous couvrir",
   "dune.snk.gift": "Stilgar vous tend un tube pour respirer. Clic droit sur le sable : enterré, on ne vous voit pas, même de près.",
-  "dune.snk.hint": "Enterré. Accroupissez-vous pour sortir. Le ver vous trouve toujours."
+  "dune.snk.hint": "Enterré. Accroupissez-vous pour sortir. Le ver vous trouve toujours.",
+  "item.dune.filmbook": "Filmbook",
+  "block.dune.dew_collector": "Collecteur de rosée",
+  "block.dune.dew_collector_night": "Collecteur de rosée (nuit)",
+  "dune.props2.lesson": "Filmbook, leçon %s sur %s",
+  "dune.props2.dew.dry": "Le collecteur est sec. La rosée ne se dépose qu'à l'aube.",
+  "dune.props2.dew.noplant": "Rien ne se condense sans plantes à côté.",
+  "dune.props2.dew.empty": "Ce collecteur est déjà vide ce matin.",
+  "dune.props2.dew.enough": "Vous avez assez récolté de rosée aujourd'hui.",
+  "dune.props2.dew.drop": "Quelques gorgées de rosée.",
+  "dune.props2.sapho.lips": "Le sapho rougit vos lèvres.",
+  "dune.props2.sapho.crash": "Le sapho retombe : le corps paie."
 }

@@ -10680,5 +10680,16 @@
   "dune.snk.stand": "まず地面に立つこと",
   "dune.snk.sand_only": "身を隠せるのは砂だけだ",
   "dune.snk.gift": "スティルガーが呼吸用の管を渡した。砂を右クリック：埋まっていれば、近くからでも見つからない。",
-  "dune.snk.hint": "砂に潜った。スニークで出る。サンドワームには見つかる。"
+  "dune.snk.hint": "砂に潜った。スニークで出る。サンドワームには見つかる。",
+  "item.dune.filmbook": "フィルムブック",
+  "block.dune.dew_collector": "露集め器",
+  "block.dune.dew_collector_night": "露集め器（夜）",
+  "dune.props2.lesson": "フィルムブック 第%s課（全%s課）",
+  "dune.props2.dew.dry": "集め器は乾いている。露がたまるのは夜明けだけだ。",
+  "dune.props2.dew.noplant": "近くに植物がなければ露はつかない。",
+  "dune.props2.dew.empty": "今朝この集め器はもう空だ。",
+  "dune.props2.dew.enough": "今日はもう十分に露を集めた。",
+  "dune.props2.dew.drop": "露を数口分手に入れた。",
+  "dune.props2.sapho.lips": "サフォで唇が赤く染まる。",
+  "dune.props2.sapho.crash": "サフォが切れた。体がつけを払う。"
 }

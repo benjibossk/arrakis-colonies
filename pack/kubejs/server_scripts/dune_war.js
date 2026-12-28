@@ -201,6 +201,7 @@ ItemEvents.rightClicked('dune:sapho', e => {
   if (!p.isCreative()) { e.item.count--; p.give(Item.of('minecraft:glass_bottle')) }
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.generic.drink', 'players', 1, 0.9)
   const st = warGet(s), battles = warForecast(st)
+  saphoPrice(p) // dune_props2.js
   p.tell(TR('war.mentat.title').color('dark_red'))
   if (battles.length == 0) p.tell(TR('war.mentat.none').color('gray'))
   battles.forEach(n => p.tell(TR('war.mentat.attack', warHouse(n[1]), TR('war.land.' + n[2]), warHouse(n[3])).color('gray')))

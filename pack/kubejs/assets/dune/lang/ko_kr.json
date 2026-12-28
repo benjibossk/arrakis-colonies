@@ -10680,5 +10680,16 @@
   "dune.snk.stand": "먼저 땅에 서야 한다",
   "dune.snk.sand_only": "모래만이 몸을 덮을 수 있다",
   "dune.snk.gift": "스틸가가 숨 쉬는 관을 건넨다. 모래를 우클릭하면 몸을 묻어 가까이에서도 보이지 않는다.",
-  "dune.snk.hint": "모래에 묻혔다. 웅크리면 나온다. 벌레는 여전히 찾아낸다."
+  "dune.snk.hint": "모래에 묻혔다. 웅크리면 나온다. 벌레는 여전히 찾아낸다.",
+  "item.dune.filmbook": "필름북",
+  "block.dune.dew_collector": "이슬 수집기",
+  "block.dune.dew_collector_night": "이슬 수집기 (밤)",
+  "dune.props2.lesson": "필름북, %s번째 수업 (총 %s)",
+  "dune.props2.dew.dry": "수집기가 말라 있다. 이슬은 새벽에만 맺힌다.",
+  "dune.props2.dew.noplant": "주변에 식물이 없으면 아무것도 맺히지 않는다.",
+  "dune.props2.dew.empty": "이 수집기는 오늘 아침 이미 비었다.",
+  "dune.props2.dew.enough": "오늘은 이슬을 충분히 모았다.",
+  "dune.props2.dew.drop": "이슬 몇 모금을 얻었다.",
+  "dune.props2.sapho.lips": "사포가 입술을 붉게 물들인다.",
+  "dune.props2.sapho.crash": "사포 기운이 가신다. 몸이 대가를 치른다."
 }

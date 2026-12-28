@@ -10680,5 +10680,16 @@
   "dune.snk.stand": "Prima stai fermo a terra",
   "dune.snk.sand_only": "Solo la sabbia può coprirti",
   "dune.snk.gift": "Stilgar ti porge un tubo per respirare. Clic destro sulla sabbia: sepolto, nessuno ti vede, neanche da vicino.",
-  "dune.snk.hint": "Sepolto. Abbassati per uscire. Il verme ti trova comunque."
+  "dune.snk.hint": "Sepolto. Abbassati per uscire. Il verme ti trova comunque.",
+  "item.dune.filmbook": "Filmlibro",
+  "block.dune.dew_collector": "Raccoglitore di rugiada",
+  "block.dune.dew_collector_night": "Raccoglitore di rugiada (notte)",
+  "dune.props2.lesson": "Filmlibro, lezione %s di %s",
+  "dune.props2.dew.dry": "Il raccoglitore è asciutto. La rugiada si forma solo all'alba.",
+  "dune.props2.dew.noplant": "Senza piante vicine non si condensa nulla.",
+  "dune.props2.dew.empty": "Questo raccoglitore è già vuoto stamattina.",
+  "dune.props2.dew.enough": "Hai raccolto abbastanza rugiada per oggi.",
+  "dune.props2.dew.drop": "Qualche sorso di rugiada.",
+  "dune.props2.sapho.lips": "Il sapho ti tinge le labbra di rosso.",
+  "dune.props2.sapho.crash": "L'effetto del sapho svanisce: il corpo paga."
 }

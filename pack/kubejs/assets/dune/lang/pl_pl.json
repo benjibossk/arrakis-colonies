@@ -10680,5 +10680,16 @@
   "dune.snk.stand": "Najpierw stań na ziemi",
   "dune.snk.sand_only": "Przykryć może cię tylko piasek",
   "dune.snk.gift": "Stilgar podaje ci rurkę do oddychania. Kliknij piasek prawym przyciskiem: zakopanego nikt nie zobaczy, nawet z bliska.",
-  "dune.snk.hint": "Zakopany. Skradaj się, by wyjść. Czerw i tak cię znajdzie."
+  "dune.snk.hint": "Zakopany. Skradaj się, by wyjść. Czerw i tak cię znajdzie.",
+  "item.dune.filmbook": "Filmoksiążka",
+  "block.dune.dew_collector": "Kolektor rosy",
+  "block.dune.dew_collector_night": "Kolektor rosy (noc)",
+  "dune.props2.lesson": "Filmoksiążka, lekcja %s z %s",
+  "dune.props2.dew.dry": "Kolektor jest suchy. Rosa zbiera się tylko o świcie.",
+  "dune.props2.dew.noplant": "Bez roślin w pobliżu nic się nie skrapla.",
+  "dune.props2.dew.empty": "Ten kolektor jest dziś rano już pusty.",
+  "dune.props2.dew.enough": "Zebrano już dość rosy na dziś.",
+  "dune.props2.dew.drop": "Kilka łyków rosy.",
+  "dune.props2.sapho.lips": "Sapho barwi twoje usta na czerwono.",
+  "dune.props2.sapho.crash": "Sapho przestaje działać: ciało płaci."
 }
