@@ -8404,5 +8404,11 @@
   "dune.wcr.goad_done": "再催也没用了。",
   "dune.wcr.goad_rest": "过一会儿才能再催。",
   "dune.wcr.yours": "缰绳归你了。",
-  "block.dune.shield_decoy": "屏蔽场诱饵"
+  "block.dune.shield_decoy": "屏蔽场诱饵",
+  "item.dune.sand_snorkel": "沙中通气管",
+  "dune.snk.air": "空气：%s 秒",
+  "dune.snk.out": "空气耗尽：你钻了出来",
+  "dune.snk.stand": "请先站在地上",
+  "dune.snk.sand_only": "只有沙子能掩盖你",
+  "dune.snk.hint": "已埋入沙中。潜行即可钻出。沙虫仍能找到你。"
 }

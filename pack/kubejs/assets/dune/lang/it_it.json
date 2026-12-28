@@ -8404,5 +8404,11 @@
   "dune.wcr.goad_done": "Non si lascia più spronare.",
   "dune.wcr.goad_rest": "Aspetta prima di spronarlo ancora.",
   "dune.wcr.yours": "Le redini sono tue.",
-  "block.dune.shield_decoy": "Esca a scudo"
+  "block.dune.shield_decoy": "Esca a scudo",
+  "item.dune.sand_snorkel": "Boccaglio da sabbia",
+  "dune.snk.air": "Aria: %s s",
+  "dune.snk.out": "Aria finita: esci",
+  "dune.snk.stand": "Prima stai fermo a terra",
+  "dune.snk.sand_only": "Solo la sabbia può coprirti",
+  "dune.snk.hint": "Sepolto. Abbassati per uscire. Il verme ti trova comunque."
 }

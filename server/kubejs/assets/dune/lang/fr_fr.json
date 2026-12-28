@@ -8404,5 +8404,11 @@
   "dune.wcr.goad_done": "Elle ne se laisse plus relancer.",
   "dune.wcr.goad_rest": "Attendez avant de relancer.",
   "dune.wcr.yours": "Les rênes sont à vous.",
-  "block.dune.shield_decoy": "Bouclier-leurre"
+  "block.dune.shield_decoy": "Bouclier-leurre",
+  "item.dune.sand_snorkel": "Tube à sable",
+  "dune.snk.air": "Air : %s s",
+  "dune.snk.out": "Plus d'air : vous sortez",
+  "dune.snk.stand": "Tenez-vous d’abord au sol",
+  "dune.snk.sand_only": "Seul le sable peut vous couvrir",
+  "dune.snk.hint": "Enterré. Accroupissez-vous pour sortir. Le ver vous trouve toujours."
 }

@@ -8404,5 +8404,11 @@
   "dune.wcr.goad_done": "Er lässt sich nicht mehr antreiben.",
   "dune.wcr.goad_rest": "Warte, bevor du wieder antreibst.",
   "dune.wcr.yours": "Die Zügel gehören dir.",
-  "block.dune.shield_decoy": "Schildköder"
+  "block.dune.shield_decoy": "Schildköder",
+  "item.dune.sand_snorkel": "Sandschnorchel",
+  "dune.snk.air": "Luft: %s s",
+  "dune.snk.out": "Keine Luft mehr: du kommst heraus",
+  "dune.snk.stand": "Stell dich erst auf den Boden",
+  "dune.snk.sand_only": "Nur Sand kann dich bedecken",
+  "dune.snk.hint": "Vergraben. Schleichen, um herauszukommen. Der Wurm findet dich trotzdem."
 }

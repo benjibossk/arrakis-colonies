@@ -8404,5 +8404,11 @@
   "dune.wcr.goad_done": "Ele não se deixa mais instigar.",
   "dune.wcr.goad_rest": "Espere antes de instigar de novo.",
   "dune.wcr.yours": "As rédeas são suas.",
-  "block.dune.shield_decoy": "Isca de escudo"
+  "block.dune.shield_decoy": "Isca de escudo",
+  "item.dune.sand_snorkel": "Snorkel de areia",
+  "dune.snk.air": "Ar: %s s",
+  "dune.snk.out": "Sem ar: você sai",
+  "dune.snk.stand": "Fique primeiro no chão",
+  "dune.snk.sand_only": "Só a areia pode te cobrir",
+  "dune.snk.hint": "Enterrado. Agache-se para sair. O verme ainda te acha."
 }

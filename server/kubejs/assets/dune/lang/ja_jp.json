@@ -8404,5 +8404,11 @@
   "dune.wcr.goad_done": "もうこれ以上は急かせない。",
   "dune.wcr.goad_rest": "次に急かすまで少し待て。",
   "dune.wcr.yours": "手綱は君のものだ。",
-  "block.dune.shield_decoy": "シールドの囮"
+  "block.dune.shield_decoy": "シールドの囮",
+  "item.dune.sand_snorkel": "サンドスノーク",
+  "dune.snk.air": "空気：残り%s秒",
+  "dune.snk.out": "空気が切れた：外へ出る",
+  "dune.snk.stand": "まず地面に立つこと",
+  "dune.snk.sand_only": "身を隠せるのは砂だけだ",
+  "dune.snk.hint": "砂に潜った。スニークで出る。サンドワームには見つかる。"
 }

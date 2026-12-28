@@ -8404,5 +8404,11 @@
   "dune.wcr.goad_done": "Nie da się go już popędzić.",
   "dune.wcr.goad_rest": "Poczekaj, zanim znów go popędzisz.",
   "dune.wcr.yours": "Wodze należą do ciebie.",
-  "block.dune.shield_decoy": "Wabik tarczowy"
+  "block.dune.shield_decoy": "Wabik tarczowy",
+  "item.dune.sand_snorkel": "Rurka piaskowa",
+  "dune.snk.air": "Powietrze: %s s",
+  "dune.snk.out": "Brak powietrza: wychodzisz",
+  "dune.snk.stand": "Najpierw stań na ziemi",
+  "dune.snk.sand_only": "Przykryć może cię tylko piasek",
+  "dune.snk.hint": "Zakopany. Skradaj się, by wyjść. Czerw i tak cię znajdzie."
 }

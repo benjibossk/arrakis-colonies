@@ -8404,5 +8404,11 @@
   "dune.wcr.goad_done": "Его больше не подстегнуть.",
   "dune.wcr.goad_rest": "Подождите, прежде чем подстегнуть снова.",
   "dune.wcr.yours": "Поводья ваши.",
-  "block.dune.shield_decoy": "Щит-приманка"
+  "block.dune.shield_decoy": "Щит-приманка",
+  "item.dune.sand_snorkel": "Песчаная трубка",
+  "dune.snk.air": "Воздух: %s с",
+  "dune.snk.out": "Воздух кончился: вы выбираетесь",
+  "dune.snk.stand": "Сначала встаньте на землю",
+  "dune.snk.sand_only": "Укрыться можно только песком",
+  "dune.snk.hint": "Вы зарылись. Присядьте, чтобы выбраться. Червь всё равно найдёт."
 }

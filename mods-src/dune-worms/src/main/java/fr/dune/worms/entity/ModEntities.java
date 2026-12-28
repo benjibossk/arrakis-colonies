@@ -6,6 +6,7 @@ import fr.dune.worms.entity.IK.worm.WormHeadSegment;
 import fr.dune.worms.entity.IK.worm.WormSegment;
 import fr.dune.worms.entity.ride.MakerHookEntity;
 import fr.dune.worms.entity.ride.RideSailEntity;
+import fr.dune.worms.snork.SandsnorkEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -48,4 +49,12 @@ public class ModEntities {
                     .clientTrackingRange(10)
                     .updateInterval(2)
                     .build("ride_sail"));
+    public static final DeferredHolder<EntityType<?>, EntityType<SandsnorkEntity>> SANDSNORK = ENTITY_TYPES.register("sandsnork", () ->
+            EntityType.Builder.<SandsnorkEntity>of(SandsnorkEntity::new, MobCategory.MISC)
+                    .sized(0.1f, 0.1f)
+                    .noSave()
+                    .noSummon()
+                    .clientTrackingRange(8)
+                    .updateInterval(20)
+                    .build("sandsnork"));
 }

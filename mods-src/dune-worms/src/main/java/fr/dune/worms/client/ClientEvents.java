@@ -6,6 +6,7 @@ import fr.dune.worms.block.thumper.ThumperRenderer;
 import fr.dune.worms.client.ride.MakerHookRenderer;
 import fr.dune.worms.client.ride.RideModels;
 import fr.dune.worms.client.ride.RideSailRenderer;
+import fr.dune.worms.client.snork.SandsnorkRenderer;
 import fr.dune.worms.entity.IK.worm.WormHeadSegmentRenderer;
 import fr.dune.worms.entity.IK.worm.WormSegment;
 import fr.dune.worms.entity.ride.RideSailEntity;
@@ -41,12 +42,14 @@ public final class ClientEvents {
             event.registerBlockEntityRenderer(ModBlockEntities.THUMPER_ENTITY.get(), ThumperRenderer::new);
             event.registerEntityRenderer(ModEntities.MAKER_HOOK.get(), MakerHookRenderer::new);
             event.registerEntityRenderer(ModEntities.RIDE_SAIL.get(), RideSailRenderer::new);
+            event.registerEntityRenderer(ModEntities.SANDSNORK.get(), SandsnorkRenderer::new);
         }
 
         @SubscribeEvent
         public static void registerModels(ModelEvent.RegisterAdditional event) {
             event.register(RideModels.HOOK);
             event.register(RideModels.SAIL);
+            event.register(SandsnorkRenderer.MOUND);
         }
     }
 

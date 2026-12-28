@@ -8404,5 +8404,11 @@
   "dune.wcr.goad_done": "더는 재촉이 통하지 않는다.",
   "dune.wcr.goad_rest": "다시 재촉하려면 기다려야 한다.",
   "dune.wcr.yours": "이제 고삐는 당신 것이다.",
-  "block.dune.shield_decoy": "방패 미끼"
+  "block.dune.shield_decoy": "방패 미끼",
+  "item.dune.sand_snorkel": "모래 숨대롱",
+  "dune.snk.air": "공기: %s초",
+  "dune.snk.out": "공기가 다해 밖으로 나온다",
+  "dune.snk.stand": "먼저 땅에 서야 한다",
+  "dune.snk.sand_only": "모래만이 몸을 덮을 수 있다",
+  "dune.snk.hint": "모래에 묻혔다. 웅크리면 나온다. 벌레는 여전히 찾아낸다."
 }

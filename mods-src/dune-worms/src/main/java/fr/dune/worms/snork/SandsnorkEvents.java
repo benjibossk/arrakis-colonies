@@ -1,0 +1,58 @@
+package fr.dune.worms.snork;
+
+import fr.dune.worms.DuneWorms;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.UseAnim;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+
+/** What a buried player is to the others, and what brings them out. */
+@EventBusSubscriber(modid = DuneWorms.MODID)
+public final class SandsnorkEvents {
+    private SandsnorkEvents() {
+    }
+
+    @SubscribeEvent
+    public static void visibility(LivingEvent.LivingVisibilityEvent event) {
+        if (SandsnorkEntity.buried(event.getEntity())) event.modifyVisibility(0);
+    }
+
+    /** For the mobs that pick their target without looking: only a step on the mound finds the man. */
+    @SubscribeEvent
+    public static void target(LivingChangeTargetEvent event) {
+        var target = event.getNewAboutToBeSetTarget();
+        if (target != null && SandsnorkEntity.buried(target) && event.getEntity().distanceToSqr(target) > 6) {
+            event.setCanceled(true);
+        }
+    }
+
+    /** The worm, a blast, a blade: whatever hurts throws them out. */
+    @SubscribeEvent
+    public static void hurt(LivingDamageEvent.Post event) {
+        if (SandsnorkEntity.buried(event.getEntity())) event.getEntity().stopRiding();
+    }
+
+    /** The ambush: the blow is struck from outside, with its strength. */
+    @SubscribeEvent
+    public static void attack(AttackEntityEvent event) {
+        Player player = event.getEntity();
+        if (!player.level().isClientSide() && SandsnorkEntity.buried(player)) player.stopRiding();
+    }
+
+    /** No shooting from under the sand; one may still eat and drink there. */
+    @SubscribeEvent
+    public static void use(PlayerInteractEvent.RightClickItem event) {
+        Player player = event.getEntity();
+        // the very click that buried them, or the other hand's in the same moment, does not count
+        if (player.getVehicle() instanceof SandsnorkEntity snork && snork.tickCount < 10) return;
+        UseAnim anim = event.getItemStack().getUseAnimation();
+        if (!player.level().isClientSide() && SandsnorkEntity.buried(player) && anim != UseAnim.EAT && anim != UseAnim.DRINK) {
+            player.stopRiding();
+        }
+    }
+}

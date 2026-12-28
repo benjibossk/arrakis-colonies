@@ -8404,5 +8404,11 @@
   "dune.wcr.goad_done": "Ya no se deja azuzar.",
   "dune.wcr.goad_rest": "Espera antes de azuzar otra vez.",
   "dune.wcr.yours": "Las riendas son tuyas.",
-  "block.dune.shield_decoy": "Señuelo de escudo"
+  "block.dune.shield_decoy": "Señuelo de escudo",
+  "item.dune.sand_snorkel": "Tubo de arena",
+  "dune.snk.air": "Aire: %s s",
+  "dune.snk.out": "Sin aire: sales",
+  "dune.snk.stand": "Primero ponte de pie en el suelo",
+  "dune.snk.sand_only": "Solo la arena puede cubrirte",
+  "dune.snk.hint": "Enterrado. Agáchate para salir. El gusano aún te encuentra."
 }
