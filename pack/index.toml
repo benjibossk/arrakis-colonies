@@ -15977,6 +15977,10 @@ file = "kubejs/data/dune/loot_table/chests/station.json"
 hash = "5659df49d4cca81f80cfff565a317447164a72bc562f31f8906497469ad7f11a"
 
 [[files]]
+file = "kubejs/data/dune/loot_table/chests/tleilax.json"
+hash = "16e6b7003102a1b8a2399e12e84e320a7312084ea060471970a87ebefaa3d88b"
+
+[[files]]
 file = "kubejs/data/dune/loot_table/chests/wallach.json"
 hash = "ded193c4a969237e11d338b76b3b88536a72e1c91ad883bb51e1c1e33f64b7c1"
 
@@ -16815,6 +16819,10 @@ hash = "688ecd96ebdea310f01c9cee0968f971f216f88511eb0e00b57d619c38009bbd"
 [[files]]
 file = "kubejs/data/dune/structure/thopter_smugglers.nbt"
 hash = "1f6824537e2e52d9c8fec2258754772b3bdfc4752ecad72eba3a6df39ef13aa2"
+
+[[files]]
+file = "kubejs/data/dune/structure/tleilax_lab.nbt"
+hash = "640aa2f2cb82b4c1cf8650d69b30dbd07e8317337c6e120401b7151413883acd"
 
 [[files]]
 file = "kubejs/data/dune/structure/veterans_district.nbt"
