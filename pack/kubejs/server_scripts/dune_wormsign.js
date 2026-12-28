@@ -49,7 +49,8 @@ function wakeDrop(id) { if (id != null) duneWakes.giveUp(id) }
 
 // A worm has heard this player. reach(p): may it still take them? By default, whoever is over the sand.
 // loud: a machine or a command calls it, not the steps of the player: the thumpers of a battle (dune_lands_calm.js) change nothing.
-function callWorm(player, kind, reach, loud) {
+// story: a mission calls it, so the shield lure (dune_lure.js) cannot take it away
+function callWorm(player, kind, reach, loud, story) {
   const k = String(player.uuid), level = player.level
   if (!wormWorld(player) || wormPending[k] || awaitingOath(player) || wormSpares(player) || immInBase(player)) return
   if (kind == 'walk' && !loud && typeof landsCalm == 'function' && landsCalm(player)) return
@@ -57,6 +58,7 @@ function callWorm(player, kind, reach, loud) {
   wormPending[k] = true
   let run = { kind: kind, dim: String(level.dimension), reach: reach || null, x: player.x, z: player.z, end: player.server.tickCount + w.s * 20, safe: 0, told: 0, loud: loud === true }
   run.id = wakeStart(level, kind, player.x, player.y, player.z, w.s, null)
+  if (story && run.id != null) try { duneWakes.story(run.id) } catch (err) {}
   wormRuns[k] = run
   if (run.id == null) { if (!reach) player.tell(TR('surv.worm_near').color('red')); return }
   let seen = wakeSeen(run.id, player)

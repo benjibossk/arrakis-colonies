@@ -31,11 +31,13 @@ function hasItem(player, id) {
   return player.inventory.find(id) >= 0 || String(player.offHandItem.id) === id
 }
 
-// First solid block under the player, up to 4 blocks down: a jump does not count as leaving the sand
+// First solid block under the player, up to 4 blocks down: a jump does not count as leaving the sand.
+// Buried with a sandsnork, feet and sky are asked two blocks higher, above the sand: the worm still finds them
 function overSand(player) {
-  if (!player.level.canSeeSky(player.block.pos)) return false
+  const up = player.vehicle != null && String(player.vehicle.type) == 'dune_worms:sandsnork' ? 2 : 0
+  if (!player.level.canSeeSky(up ? player.block.offset(0, up, 0).pos : player.block.pos)) return false
   for (let i = 1; i <= 4; i++) {
-    let id = String(player.block.offset(0, -i, 0).id)
+    let id = String(player.block.offset(0, up - i, 0).id)
     if (SAND.includes(id)) return true
     if (!id.endsWith('air')) return false
   }
@@ -243,7 +245,7 @@ function eruptionEpice(e, list) {
   const x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
   const dim = p.level.dimension
   // green land (dune_green.js): the higher its stage, the fewer the blows
-  if (Math.random() * 3 < greenBlow(e.server, x, z) || (typeof landsCalmAt == 'function' && landsCalmAt(x, z))) return list.filter(q => String(q.uuid) != String(p.uuid))
+  if (Math.random() * 3 < greenBlow(e.server, x, z) || (typeof landsCalmAt == 'function' && landsCalmAt(x, z)) || (typeof wtlAt == 'function' && wtlAt(x, z))) return list.filter(q => String(q.uuid) != String(p.uuid))
   // the mass swells for 30 seconds before it blows: time to walk away, or to bring a harvester
   const y = wormSand(p.level, x, z)
   if (y === null || y === undefined) spiceBlow(e.server, p, dim, x, Math.floor(p.y), z)
@@ -329,6 +331,7 @@ function placeLure(st, p, dist) {
       let dx = -Math.sin(yaw), dz = Math.cos(yaw)
       let y = wormSand(p.level, p.x + dx * dist, p.z + dz * dist)
       if (y === undefined || y === null) continue
+      if (typeof wtlAt == 'function' && wtlAt(Math.floor(p.x + dx * dist), Math.floor(p.z + dz * dist))) continue   // a fed canal (dune_waterline.js)
       if (wormSand(p.level, p.x + dx * dist / 2, p.z + dz * dist / 2) === null) continue
       if (wormSand(p.level, p.x + dx * dist * 1.8, p.z + dz * dist * 1.8) === null) continue
       if (i) st.side = s
@@ -372,7 +375,7 @@ function glideWorm(st, p) {
     if (typeof y == 'number' && (top === undefined || y > top)) top = y
   }
   if (top === undefined) top = st.sand ? st.sand[1] : h.y
-  const cruise = st.cruise || WORM_CRUISE   // the young worm of dune_agony.js is slower
+  const cruise = st.pace || st.cruise || WORM_CRUISE   // tired or goaded (dune_wormcrew.js); the young worm is slower
   const climb = Math.max(-0.5, Math.min(0.8, (top + WORM_HEAD_ABOVE - h.y) * 0.12))
   st.chain.stage = 1
   st.chain.applyAcceleration(new WormVec(
@@ -390,12 +393,15 @@ function landRider(p, st) {
   p.potionEffects.add('minecraft:resistance', 200, 4, false, false)
 }
 
-function endRide(p, st, msg) {
+// done: nobody takes over, the passengers get down too (dune_wormcrew.js)
+function endRide(p, st, msg, done) {
   delete wormRiders[String(p.uuid)]
   if (p.isAlive()) { landRider(p, st); RideSail.open(p) }   // thrown clear under the sail
   p.addItemCooldown('dune:maker_hook', 200)   // no climbing back on by holding the button
   if (msg) p.tell(TR(msg).color('gold'))
   trialRideEnd(p, st)
+  // a passenger took the reins: the worm goes on, this lure is no longer needed
+  if (wcrOver(p, st, done)) { if (st.lure.isAlive()) st.lure.discard(); return }
   // the lure leads the worm straight ahead for 10 s, long enough to get away, then both disappear
   if (st.lure && st.lure.isAlive()) {
     try { placeLure(st, p, 70) } catch (err) {}
@@ -420,6 +426,7 @@ let wormCasts = {}       // player uuid -> { hook, pull }
 ItemEvents.rightClicked('dune:maker_hook', e => {
   const p = e.player
   const id = String(p.uuid)
+  if (wcrAboard(id)) { wcrGoad(p); return }
   if (wormRiders[id] || wormCasts[id]) return
   wormCasts[id] = { hook: MakerHook.launch(p), pull: 0 }
   p.swing()
@@ -450,6 +457,8 @@ function castHook(p, id, c) {
 }
 
 function startRide(p, chain) {
+  if (!wcrFresh(chain)) { p.tell(TR('wcr.spent').color('gray')); return }
+  if (wcrGuide(chain)) { wcrBoard(p, chain); return }
   const head = chain.segments.get(chain.segments.size() - 1)
   if (!p.startRiding(head, true)) return
   MakerHook.rein(p, head, 1)   // both let go by themselves when the ride ends
@@ -465,6 +474,7 @@ function startRide(p, chain) {
   p.tell(TR('surv.ride_start').color('gold').append(TR('surv.ride_hint').color('gray')))
   p.addItemCooldown('dune:maker_hook', 100)
   rideRep(p)   // dune_factions.js
+  wcrCall(p, chain)   // a follower climbs aboard
 }
 
 ServerEvents.tick(e => {
@@ -477,13 +487,14 @@ ServerEvents.tick(e => {
   Object.keys(wormRiders).forEach(id => {
     const st = wormRiders[id]
     const p = e.server.getPlayer(UUIDj.fromString(id))
-    if (!p) { if (st.lure.isAlive()) st.lure.discard(); delete wormRiders[id]; return }
-    if (!st.chain.isAlive() || !p.vehicle || !String(p.vehicle.type).startsWith('dune_worms:')) { endRide(p, st, 'surv.ride_end'); return }
+    if (!p) { if (st.lure.isAlive()) st.lure.discard(); delete wormRiders[id]; wcrDrop(id); wcrPromote(e.server, st.chain); return }
+    if (!st.chain.isAlive() || !p.vehicle || !String(p.vehicle.type).startsWith('dune_worms:')) { endRide(p, st, 'surv.ride_end', !st.chain.isAlive()); return }
+    if (wcrRide(p, st)) { p.stopRiding(); endRide(p, st, 'wcr.spent', true); return }
     let ground = wormSand(p.level, p.x, p.z)
     if (typeof ground == 'number') st.sand = [p.x, ground, p.z]
     placeLure(st, p, 25)
     if (wormStuck(st, p)) st.still = 99
-    if (st.still > 40) { p.stopRiding(); endRide(p, st, 'surv.ride_end'); return }
+    if (st.still > 40) { p.stopRiding(); endRide(p, st, 'surv.ride_end', true); return }
     glideWorm(st, p)
     trialRide(p, st)   // dune_sietch.js
     if (++st.t % 40 == 0) p.potionEffects.add('minecraft:resistance', 100, 4, false, false)

@@ -87,7 +87,7 @@ function immInBase(entity) {
   if (String(entity.level.dimension) === 'dune:arrakis' && landNear(entity.level.server, entity.x, entity.z, LAND_CALM)) return true
   if (ImmColonies.getInstance().getColonyByPosFromWorld(entity.level, entity.blockPosition()) != null) return true
   const claims = ImmClaims.api()
-  return claims.isManagerLoaded() && claims.getManager().getChunk(new ImmChunkPos(entity)) != null
+  return claims.isManagerLoaded() && claims.getManager().getChunk(new ImmChunkPos(entity.level, entity.blockPosition())) != null
 }
 
 // The funnel a worm digs when it strikes never opens on a colony or a claimed chunk

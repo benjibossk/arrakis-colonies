@@ -388,7 +388,7 @@ function crsTurn(s, run, here, what) {
   let leg = run.leg, way = crsWay(leg)
   if (what == 'fail' || what == 'half' || (what == 'through' && !leg.lost)) {
     here.forEach(q => crsThirst(q, 2))
-    if (leg.kind == 'drum') here.slice(0, 1).forEach(q => callWorm(q, 'walk'))   // dune_wormsign.js
+    if (leg.kind == 'drum') here.slice(0, 1).forEach(q => callWorm(q, 'walk', null, false, true))   // dune_wormsign.js
     leg.back = leg.kind == 'patrol'
   }
   crsSay(s, run, TR('crs.turn.' + (leg.lost ? 'lost' : what)).color(what == 'solved' ? 'green' : what == 'step' ? 'aqua' : 'red'))
