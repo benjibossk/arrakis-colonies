@@ -1,0 +1,57 @@
+// The goods of the three industries (server_scripts/dune_industry.js). Textures, models and texts: tools/industry_assets.py
+StartupEvents.registry('block', e => {
+  const made = (id, name, sound) => e.create('dune:' + id).displayName(name).soundType(sound).hardness(1.5).resistance(3).notSolid().noDrops()
+  made('ind_stravidium_rock', 'Stravidium Outcrop', 'stone').box(1, 0, 1, 15, 11, 15)
+  made('ind_creosote', 'Creosote Bush', 'grass').noCollision().box(1, 0, 1, 15, 14, 15)
+  made('ind_vine', 'Shigawire Vine', 'grass').noCollision().box(0, 0, 0, 16, 6, 16)
+})
+
+StartupEvents.registry('item', e => {
+  const tip = k => Text.translate('dune.ind.tip.' + k).gray()
+  const item = (id, name, tipKey) => {
+    let b = e.create('dune:ind_' + id).displayName(name)
+    if (tipKey) b.tooltip(tip(tipKey))
+    return b
+  }
+  // grown plasteel
+  item('stravidium_ore', 'Stravidium Ore', 'ore')
+  item('grit', 'Stravidium Grit', 'grit')
+  item('fibre_raw', 'Unsorted Stravidium Fibres', 'fibre_raw')
+  item('fibre_wip', 'Fibres Being Laid', null)
+  item('fibre', 'Stravidium Fibres', 'fibre')
+  item('billet', 'Grown Billet', 'billet')
+  item('billet_q1', 'Billet, First Bath', 'billet_q1')
+  item('billet_q2', 'Billet, Second Bath', 'billet_q2')
+  item('billet_q3', 'Billet, Third Bath', 'billet_q3')
+  item('brittle', 'Brittle Scrap', 'brittle')
+  item('plate_b', 'Plasteel Plate, Grade B', 'plate_b')
+  item('plate_a', 'Plasteel Plate, Grade A', 'plate_a')
+  // spice fibre
+  item('residue', 'Spice Residue', null)
+  item('plant_fibre', 'Creosote Fibre', 'plant_fibre')
+  item('wet_pulp', 'Wet Spice Pulp', 'wet_pulp')
+  item('pulp', 'Spice Pulp', 'pulp')
+  item('spice_paper', 'Spice Paper', null)
+  item('rope', 'Spice-Fibre Rope', null)
+  item('spice_cloth', 'Spice Cloth', null)
+  item('board', 'Spice-Fibre Hard Plate', null)
+  item('cloth_atreides', 'Atreides Cloth', 'colours')
+  item('cloth_harkonnen', 'Harkonnen Cloth', 'colours')
+  item('cloth_corrino', 'Corrino Cloth', 'colours')
+  item('cloth_fremen', 'Fremen Cloth', 'colours')
+  item('cloth_smugglers', 'Smugglers Cloth', 'colours')
+  item('cloth_bene_gesserit', 'Bene Gesserit Cloth', 'colours')
+  // shigawire
+  item('vine_cut', 'Cut Shigawire Vine', 'vine_cut')
+  item('vine_soaked', 'Soaked Vine', 'vine_soaked')
+  item('vine_stripped', 'Stripped Vine', 'vine_stripped')
+  item('thread_wip', 'Thread Being Drawn', null)
+  item('thread', 'Shigawire Thread', 'thread')
+  item('reel_wip', 'Reel Being Wound', null)
+  item('reel', 'Reel of Shigawire', null)
+  item('reel_broken', 'Broken Reel', 'reel_broken')
+  item('die_coarse', 'Coarse Drawing Die', 'die').maxStackSize(1)
+  item('die_fine', 'Fine Drawing Die', 'die').maxStackSize(1)
+  item('die_finest', 'Finest Drawing Die', 'die').maxStackSize(1)
+  item('spool', 'Empty Spool', null)
+})

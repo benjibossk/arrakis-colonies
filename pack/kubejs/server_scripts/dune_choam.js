@@ -143,8 +143,11 @@ function choamVote(s, p, type, house) {
   if (CHOAM.types.indexOf(type) < 0 || CHOAM.houses.indexOf(house) < 0) return
   if (f == '') { choamSays(p, TR('choam.no_house')); return }
   if (st.law || st.votes[id] || house == f || house == st.last) { choamSays(p, TR('choam.closed')); return }
-  if (dvCount(p, 'dune:solari') < CHOAM.fee) { choamSays(p, TR('choam.poor', String(CHOAM.fee))); return }
-  dvTake(p, 'dune:solari', CHOAM.fee)
+  // a crate of Caladan given at the banquet pays the fee once (dune_freight.js)
+  const free = p.persistentData.getInt('cld_vote') > 0
+  if (!free && dvCount(p, 'dune:solari') < CHOAM.fee) { choamSays(p, TR('choam.poor', String(CHOAM.fee))); return }
+  if (free) p.persistentData.putInt('cld_vote', 0)
+  else dvTake(p, 'dune:solari', CHOAM.fee)
   st.votes[id] = type + ':' + house
   choamWrite(s, st)
   choamSays(p, TR('choam.cast_' + type, warHouse(house)))
