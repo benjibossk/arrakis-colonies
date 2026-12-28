@@ -214,7 +214,7 @@ const landsPurse = op => op.known ? TR('lnd.purse', op.paid.solari || 0, landsCo
 // The card of an operation: where, what is left to do, and the buttons of the moment
 function landsCard(s, p) {
   const op = landsMine(s, p)
-  if (!op) { landsTable(s, p); return }
+  if (!op) { landsTable(s, p); if (typeof lorLandLine == 'function') lorLandLine(s, p); return } // dune_landorders.js
   p.tell(TR('lnd.card', landsName(op.land), landsHouse(op.foe)).color('gold'))
   landsWhere(p, op)
   const row = []

@@ -118,12 +118,13 @@ const opsGuards = (step, n, diff) => Math.max(1, Math.round(step.guards * opsRow
 // money stays the same; goods follow the group, never more than twice the solo list
 const opsItems = (step, n) => step.items.map(i => [i[0], i[0] == OPS_SOLARI ? i[1] : Math.ceil(i[1] * opsRow(n)[1])])
 const opsPay = (id, n) => Math.round(OPS[id].solari * opsRow(n)[3])
-const opsEstimate = (id, way, flags) => opsSteps({ id: id, way: way, flags: flags }).reduce((sum, s) => sum + s.min, 0)
+const opsEstimate = (id, way, flags) => id == 'lor' ? LOR_MINUTES : opsSteps({ id: id, way: way, flags: flags }).reduce((sum, s) => sum + s.min, 0)
 
 // ---------- the running operation ----------
 // turns: { way: [{ when: flag, at: step replaced (null drops it) | before: step it comes before, step }] }.
 // The flags are written in the run when it starts: a mission never changes under the players.
 function opsSteps(run) {
+  if (run.lor) return lorSteps(run) // a field order: dune_landorders_engine.js
   const steps = OPS[run.id].ways[run.way], turns = (OPS[run.id].turns || {})[run.way]
   if (!turns || !run.flags || !run.flags.length) return steps
   const mine = turns.filter(t => run.flags.indexOf(t.when) >= 0), list = []
