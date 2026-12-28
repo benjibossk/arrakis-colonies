@@ -21,7 +21,9 @@ let wcrMen = {}      // guide uuid -> { man, chain }
 
 function wcrWorm(chain) {
   const id = String(chain.uuid)
-  return wcrWorms[id] || (wcrWorms[id] = { breath: WCR.breath, marks: [], goads: 0, ready: 0 })
+  const w = wcrWorms[id] || (wcrWorms[id] = { breath: WCR.breath, marks: [], goads: 0, ready: 0 })
+  w.chain = chain
+  return w
 }
 const wcrAboard = id => !!wcrCrew[id]
 const wcrGuide = chain => Object.keys(wormRiders).find(id => wormRiders[id].chain == chain)
@@ -200,7 +202,7 @@ ServerEvents.tick(e => {
     if (!m.man.isAlive() || !m.chain.isAlive() || !wormRiders[id]) wcrDrop(id, e.server.getPlayer(UUIDj.fromString(id)))
   })
   if (now % 1200 == 0) Object.keys(wcrWorms).forEach(k => {
-    if (!e.server.getLevel('dune:arrakis').getEntity(UUIDj.fromString(k))) delete wcrWorms[k]
+    if (!wcrWorms[k].chain.isAlive()) delete wcrWorms[k]   // not getEntity(uuid): Rhino takes getEntity(int)
   })
 })
 

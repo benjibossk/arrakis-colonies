@@ -14,6 +14,7 @@ const lorEra = s => typeof eraLoad == 'function' ? eraLoad(s).era : 1 // dune_er
 const lorLand = land => TR('war.land.' + land)
 const lorNo = (p, why) => { p.tell(TR('lor.no.' + why).color('red')) }
 const lorStepName = id => TR('op.lor.step.' + id)
+const lorPlan = (land, plan) => TR(landsTx(land, 'plan', plan)) // a town has its own names
 const lorSaid = w => TR('lor.cons.' + w.key, String(w.n), lorLand(w.land))
 
 // the Lands where an operation can still be opened, or all of them
@@ -40,7 +41,7 @@ function lorCard(s, p) {
   const d = lorLoad(s), era = lorEra(s), wrote = d.wrote[house]
   p.tell(TR('lor.title').color('gold'))
   if (wrote) p.tell(lorSaid(wrote).color('dark_aqua'))
-  d.help.filter(h => h.house == house).forEach(h => p.tell(TR('lor.help.waits', lorLand(h.land), TR('lnd.plan.' + h.plan)).color('dark_aqua')))
+  d.help.filter(h => h.house == house).forEach(h => p.tell(TR('lor.help.waits', lorLand(h.land), lorPlan(h.land, h.plan)).color('dark_aqua')))
   if (landsGet(s).ops[house]) { lorNo(p, 'operation'); return }
   const shut = lorShut(d, house, era)
   if (shut) { lorNo(p, shut); return }
@@ -49,7 +50,7 @@ function lorCard(s, p) {
   p.tell(TR('lor.left', String(LOR_TAKES - (d.used[house] || 0)), lorLand(offer.land)).color('gray'))
   offer.list.forEach((o, i) => {
     p.tell(lorStepName('open_' + o.open).color('white'))
-    p.tell(TR('lor.helps', TR('lnd.plan.' + o.plan), lorLand(offer.land)).color('gray'))
+    p.tell(TR('lor.helps', lorPlan(offer.land, o.plan), lorLand(offer.land)).color('gray'))
     dvTellraw(s, p, [dvButton('lor.button.take', 'green', '/dune_fieldorders take ' + (i + 1), String(i + 1))])
   })
   if (opsLive(data)) lorNo(p, 'busy')
@@ -138,7 +139,7 @@ function lorClose(s, data, won, counts) {
     d.help = d.help.filter(h => h.house != o.house || h.land != o.land || h.plan != o.plan).concat([{ house: o.house, land: o.land, plan: o.plan }])
     s.tell(TR('lor.won', lorLand(o.land), String(fee), String(cost)).color('green'))
     s.tell(lorSaid(wrote).color('green'))
-    s.tell(TR('lor.help.waits', lorLand(o.land), TR('lnd.plan.' + o.plan)).color('dark_aqua'))
+    s.tell(TR('lor.help.waits', lorLand(o.land), lorPlan(o.land, o.plan)).color('dark_aqua'))
   } else if (counts) {
     // an order that fails: the enemy of the Land gains two men
     st.pool[o.foe] = (st.pool[o.foe] || 0) + 2
@@ -183,7 +184,7 @@ function lorSecond(s) {
     d.help.splice(d.help.indexOf(help), 1)
     changed = true
     lorHelpFor(LANDS_PRICE[op.plan]).forEach(g => fieldGive(s, op.payer, g[0] == 'order' ? 'dune:muster_mercenary' : landsItem(g[0]), g[1]))
-    landsTell(s, house, TR('lor.help.given', TR('lnd.plan.' + op.plan)).color('green'))
+    landsTell(s, house, TR('lor.help.given', lorPlan(op.land, op.plan)).color('green'))
   })
   if (changed) lorSave(s, d)
 }
