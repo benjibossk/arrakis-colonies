@@ -5,9 +5,11 @@
 // The cap of the world is too rare to be found near anybody (dune:polar_cap): the ice house is built on the sand by the
 // script, only into the air, and taken down after. The wiki export has no page for the ground itself: these rules are ours.
 const POL_HEALTH = 3, POL_RING = 14, POL_STAND = 5, POL_VALVE = 10, POL_WRECK = 45, POL_QUICK = 22, POL_PAUSE = 20
+// a man falls by a pump within this many blocks; the same pump does not crack again from a fall for this many seconds
+const POL_FALL = 4, POL_REST = 15
 const POL_COLUMNS = 3
 // ---------- the rules ----------
-const landsPolNew = () => ({ pumps: [POL_HEALTH, POL_HEALTH, POL_HEALTH], stand: [0, 0, 0], valve: [0, 0, 0], col: 0, wait: 0, wreck: POL_WRECK, horn: null, turn: 0, hit: [], calls: 0 })
+const landsPolNew = () => ({ pumps: [POL_HEALTH, POL_HEALTH, POL_HEALTH], stand: [0, 0, 0], valve: [0, 0, 0], col: 0, wait: 0, wreck: POL_WRECK, horn: null, turn: 0, hit: [], calls: 0, rest: [0, 0, 0] })
 // a wary house sends more men to talk with
 const landsPolFoes = op => op.plan == 'treat' ? landsSize(op, op.fact == 'wary' ? 7 : 5) : op.plan == 'draw' ? landsSize(op, 12) : landsSize(op, 9)
 // Which column comes from inside the ring, in the operation where one does
@@ -26,7 +28,25 @@ function landsPolStart(op) {
   q.horn = null
   q.hit = []
   q.calls = 0
+  q.rest = [0, 0, 0]
   q.wreck = op.fact == 'charges' ? POL_QUICK : POL_WRECK
+}
+// a man fell at the foot of pump i. true: it cracked. Several falling together count for one
+function landsPolFell(op, i) {
+  const q = op.pol
+  if (!q.rest) q.rest = [0, 0, 0]
+  if (q.pumps[i] <= 0 || q.valve[i] >= POL_VALVE || q.rest[i] > op.t) return false
+  q.rest[i] = op.t + POL_REST
+  landsPolCrack(op, i)
+  q.hit.push(i + 1)
+  return true
+}
+// Where the men of the players stand. Drawing the guard out, they wait off the ring, then hold the place of the horn:
+// sent among the pumps, they would break them by winning
+function landsPolAnchor(op, off) {
+  if (op.state != 'fight') return [op.site, 'hold']
+  if (op.plan != 'draw') return [op.site, op.plan == 'treat' ? 'hold' : 'attack']
+  return op.pol.horn ? [{ x: op.pol.horn.x, z: op.pol.horn.z }, 'attack'] : [off, 'hold']
 }
 // The horn draws the guard away from the pumps: all of it, or half of it when they are wary. at: { x, z }
 function landsPolHorn(op, at) { op.pol.horn = { x: at.x, z: at.z, half: op.fact == 'wary' } }
@@ -104,13 +124,15 @@ function landsPolSecond(s, op, near) {
     else if (q.pumps[i] < POL_HEALTH && fieldLoaded(s, at.x, at.z)) landsWildDust(s, at, q.pumps[i] < 2 ? 30 : 8)
   }
   if (op.state != 'fight') return
-  const foes = [0, 0, 0]
+  // a soldier of the players beside a pump watches it as well as they do; only a player turns a valve
+  const foes = [0, 0, 0], held = [0, 0, 0]
   frontLevel(s).getEntities().forEach(en => {
     const tags = en.getTags()
-    if (en.isPlayer() || !tags.contains('dune_field_theirs') || !tags.contains('dfg_land-' + op.house + '-m')) return
-    for (let i = 0; i < 3; i++) if (landsOff(en, landsPolAt(op, i)) <= 4) foes[i]++
+    if (en.isPlayer() || !tags.contains('dfg_land-' + op.house + '-m')) return
+    const count = tags.contains('dune_field_theirs') ? foes : held
+    for (let i = 0; i < 3; i++) if (landsOff(en, landsPolAt(op, i)) <= 4) count[i]++
   })
-  const men = [0, 1, 2].map(i => near.filter(p => !landsIsDown(op, p) && landsOff(p, landsPolAt(op, i)) <= 4).length)
+  const men = [0, 1, 2].map(i => near.filter(p => !landsIsDown(op, p) && landsOff(p, landsPolAt(op, i)) <= 4).length + (op.plan == 'treat' ? held[i] : 0))
   landsPolStep(op, { near: near.length, foes: foes, men: men }, Math.random).forEach(ev => landsWildTell(s, op, ev, near))
   if (landsGet(s).ops[op.house] === op && op.plan != 'seize') landsWildStuck(s, op, near)
 }
@@ -151,14 +173,14 @@ function landsPolStand(s, ix, op) {
 
 landsLand('polar_cap', {
   prefix: 'lnd.pol', plans: ['treat', 'draw', 'seize'], facts: ['debt', 'wary', 'charges'], neighbour: 'imperial_basin',
-  price: { treat: { solari: 36 }, draw: { order: 2 }, seize: { sheet: 8 } }, held: { treat: 12, draw: 9, seize: 10 }, line: 8, more: 0.08,
+  price: { treat: { solari: 36, order: 1 }, draw: { order: 2 }, seize: { sheet: 8, order: 1 } }, held: { treat: 12, draw: 9, seize: 10 }, line: 8, more: 0.08,
   opened: op => { op.pol = landsPolNew() }, foes: landsPolFoes, build: op => landsPolHouse(op), keepFlags: true,
   // three pumps in a ring, then the ground the columns come from
   spots: c => [landsAt(c, POL_RING, 0), landsAt(c, -7, 12), landsAt(c, -7, -12), landsAt(c, 40, 0)],
   ways: s => [[s[3], s[0], true]],
   standing: op => Math.min(12, 8 + op.n), alive: op => Math.min(14, 8 + op.n),
-  anchor: op => landsHeldAt(op) || [op.site, op.state == 'fight' && op.plan != 'treat' ? 'attack' : 'hold'],
-  from: (s, op) => landsPolAt(op, op.pol.turn % 3), aimAt: op => true,
+  anchor: op => landsHeldAt(op) || landsPolAnchor(op, landsPolAt(op, 3)),
+  from: (s, op) => landsPolAt(op, op.pol.turn % 3), aimAt: op => op.plan != 'draw',
   source: (s, op) => {
     const i = op.pol.turn++ % 3
     if (op.pit) return landsBeside(s, op.pit, 10)
@@ -170,7 +192,7 @@ landsLand('polar_cap', {
   died: (op, en, theirs) => {
     // only the guard drawn away has to be beaten away from the pumps
     if (op.state != 'fight' || op.plan != 'draw') return
-    for (let i = 0; i < 3; i++) if (landsOff(en, landsPolAt(op, i)) <= 6 && op.pol.pumps[i] > 0 && op.pol.valve[i] < POL_VALVE) { landsPolCrack(op, i); op.pol.hit.push(i + 1) }
+    for (let i = 0; i < 3; i++) if (landsOff(en, landsPolAt(op, i)) <= POL_FALL) landsPolFell(op, i)
   },
   state: (p, op) => p.tell(TR('lnd.pol.state', op.pol.pumps[0], op.pol.pumps[1], op.pol.pumps[2]).color('aqua')),
   after: (op, add) => {
