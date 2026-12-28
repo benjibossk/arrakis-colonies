@@ -54,7 +54,7 @@ function brkStep(c, aim) {
   if (++c.age > BRK.life) return 'spent'
   let d = brkDist(c, aim), said = c.breach ? 'breach' : 'fly'
   if (c.breach && d > BRK.escape) { c.breach = false; c.held = 0; said = 'escape' }
-  else if (!c.breach && d <= BRK.reach) { c.breach = true; said = 'enter' }
+  else if (!c.breach && d <= BRK.reach + 0.001) { c.breach = true; said = 'enter' }
   let step = c.breach ? Math.min(BRK.slow, d) : Math.min(BRK.speed, d - BRK.reach)
   if (d > 0.001 && step > 0) {
     c.x += (aim.x - c.x) / d * step

@@ -18662,7 +18662,7 @@ hash = "296cd527dd7ac2e11a8916de48fea0573afc1463a97dce1f28d201931faba2ec"
 
 [[files]]
 file = "kubejs/server_scripts/dune_breakers_engine.js"
-hash = "2b940a758705a25d873d18193ff5209e7e520cb482b153df1780c7f54ee678eb"
+hash = "e7c98984266ef6fd3388eab95df3d290462fe945cdacb03c4c7b82248b6b8a45"
 
 [[files]]
 file = "kubejs/server_scripts/dune_bug.js"

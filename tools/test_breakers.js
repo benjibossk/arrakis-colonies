@@ -156,6 +156,17 @@ test('a wall stops it', () => {
   assert.deepStrictEqual(G.cut, [])
 })
 
+test('a rocket always takes hold of a still target, from anywhere', () => {
+  const api = game().api
+  let stuck = 0
+  for (let i = 0; i < 2000; i++) {
+    const c = api.brkCharge(5 + (i * 7919 % 4000) / 100, 64 + (i * 104729 % 1500) / 100, (i * 1299709 % 6000) / 100 - 30), aim = { x: 0.3, y: 65.1, z: 0.7 }
+    let said = ''
+    for (let t = 0; t < 200 && said != 'hit' && said != 'spent'; t++) said = api.brkStep(c, aim)
+    if (said != 'hit') stuck++
+  }
+  assert.strictEqual(stuck, 0)
+})
 test('the wearer can step away: the field has to be crossed again', () => {
   const G = game(), api = G.api, c = api.brkCharge(0, 65, 0), aim = { x: 0, y: 65, z: 10 }
   let said = ''
