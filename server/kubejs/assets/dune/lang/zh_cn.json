@@ -8392,5 +8392,17 @@
   "dune.dcy.humming": "沙地在嗡鸣。一条狂怒的沙虫来了。",
   "dune.dcy.gone": "你的诱饵不见了。",
   "dune.dcy.burnt": "诱饵已烧毁。",
+  "dune.wcr.full": "这条沙虫上没有位置了。",
+  "dune.wcr.aboard": "%s爬了上来，撑开体环：沙虫疲劳得更慢。",
+  "dune.wcr.hint": "手持钩子右键可催促沙虫。",
+  "dune.wcr.man": "你的士兵爬了上来，撑开体环。",
+  "dune.wcr.breath": "沙虫余力：%s格",
+  "dune.wcr.warn": "沙虫累了。从正在运转的击鼓器旁经过。",
+  "dune.wcr.spent": "沙虫力竭，钻入沙中。",
+  "dune.wcr.relay": "附近有击鼓器在敲击：沙虫重新振作。",
+  "dune.wcr.goad": "%s催促沙虫。",
+  "dune.wcr.goad_done": "再催也没用了。",
+  "dune.wcr.goad_rest": "过一会儿才能再催。",
+  "dune.wcr.yours": "缰绳归你了。",
   "block.dune.shield_decoy": "屏蔽场诱饵"
 }

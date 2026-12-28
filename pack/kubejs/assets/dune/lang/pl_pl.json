@@ -8392,5 +8392,17 @@
   "dune.dcy.humming": "Piasek brzęczy. Nadciąga rozwścieczony czerw.",
   "dune.dcy.gone": "Twój wabik zniknął.",
   "dune.dcy.burnt": "Wabik się wypalił.",
+  "dune.wcr.full": "Na tym czerwiu nie ma już miejsca.",
+  "dune.wcr.aboard": "%s wsiada i trzyma pierścienie otwarte: czerw męczy się wolniej.",
+  "dune.wcr.hint": "Kliknij prawym przyciskiem z hakiem, aby popędzić czerwia.",
+  "dune.wcr.man": "Twój żołnierz wsiada i trzyma pierścienie otwarte.",
+  "dune.wcr.breath": "Siły czerwia: %s bloków",
+  "dune.wcr.warn": "Czerw się męczy. Przejedź obok pracującego stukacza.",
+  "dune.wcr.spent": "Czerw opadł z sił. Nurkuje.",
+  "dune.wcr.relay": "W pobliżu bije stukacz: czerw nabiera sił.",
+  "dune.wcr.goad": "%s popędza czerwia.",
+  "dune.wcr.goad_done": "Nie da się go już popędzić.",
+  "dune.wcr.goad_rest": "Poczekaj, zanim znów go popędzisz.",
+  "dune.wcr.yours": "Wodze należą do ciebie.",
   "block.dune.shield_decoy": "Wabik tarczowy"
 }

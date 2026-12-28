@@ -8392,5 +8392,17 @@
   "dune.dcy.humming": "La sabbia ronza. Un verme infuriato sta arrivando.",
   "dune.dcy.gone": "La tua esca è sparita.",
   "dune.dcy.burnt": "L'esca si è bruciata.",
+  "dune.wcr.full": "Non c’è più posto su questo verme.",
+  "dune.wcr.aboard": "%s sale e tiene aperti gli anelli: il verme si stanca più lentamente.",
+  "dune.wcr.hint": "Clic destro con l’uncino per spronare il verme.",
+  "dune.wcr.man": "Il tuo soldato sale e tiene aperti gli anelli.",
+  "dune.wcr.breath": "Fiato del verme: %s blocchi",
+  "dune.wcr.warn": "Il verme si stanca. Passa vicino a un thumper in funzione.",
+  "dune.wcr.spent": "Il verme è sfinito. Si immerge.",
+  "dune.wcr.relay": "Un thumper batte qui vicino: il verme riprende forza.",
+  "dune.wcr.goad": "%s sprona il verme.",
+  "dune.wcr.goad_done": "Non si lascia più spronare.",
+  "dune.wcr.goad_rest": "Aspetta prima di spronarlo ancora.",
+  "dune.wcr.yours": "Le redini sono tue.",
   "block.dune.shield_decoy": "Esca a scudo"
 }

@@ -8392,5 +8392,17 @@
   "dune.dcy.humming": "Le sable bourdonne. Un ver enragé arrive.",
   "dune.dcy.gone": "Votre leurre a disparu.",
   "dune.dcy.burnt": "Le leurre est grillé.",
+  "dune.wcr.full": "Plus de place sur ce ver.",
+  "dune.wcr.aboard": "%s monte et tient les anneaux ouverts : le ver se fatigue moins vite.",
+  "dune.wcr.hint": "Clic droit avec le crochet pour relancer la bête.",
+  "dune.wcr.man": "Votre soldat monte et tient les anneaux ouverts.",
+  "dune.wcr.breath": "Souffle du ver : %s blocs",
+  "dune.wcr.warn": "Le ver fatigue. Passez près d’un marteleur en marche.",
+  "dune.wcr.spent": "Le ver est épuisé. Il plonge.",
+  "dune.wcr.relay": "Un marteleur bat tout près : le ver repart.",
+  "dune.wcr.goad": "%s relance la bête.",
+  "dune.wcr.goad_done": "Elle ne se laisse plus relancer.",
+  "dune.wcr.goad_rest": "Attendez avant de relancer.",
+  "dune.wcr.yours": "Les rênes sont à vous.",
   "block.dune.shield_decoy": "Bouclier-leurre"
 }

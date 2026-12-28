@@ -8392,5 +8392,17 @@
   "dune.dcy.humming": "Der Sand summt. Ein rasender Wurm kommt.",
   "dune.dcy.gone": "Dein Köder ist verschwunden.",
   "dune.dcy.burnt": "Der Köder ist ausgebrannt.",
+  "dune.wcr.full": "Auf diesem Wurm ist kein Platz mehr.",
+  "dune.wcr.aboard": "%s steigt auf und hält die Ringe offen: Der Wurm ermüdet langsamer.",
+  "dune.wcr.hint": "Rechtsklick mit dem Haken treibt den Wurm an.",
+  "dune.wcr.man": "Dein Soldat steigt auf und hält die Ringe offen.",
+  "dune.wcr.breath": "Atem des Wurms: %s Blöcke",
+  "dune.wcr.warn": "Der Wurm ermüdet. Reite an einem laufenden Thumper vorbei.",
+  "dune.wcr.spent": "Der Wurm ist erschöpft. Er taucht ab.",
+  "dune.wcr.relay": "Ein Thumper schlägt in der Nähe: Der Wurm fasst Kraft.",
+  "dune.wcr.goad": "%s treibt den Wurm an.",
+  "dune.wcr.goad_done": "Er lässt sich nicht mehr antreiben.",
+  "dune.wcr.goad_rest": "Warte, bevor du wieder antreibst.",
+  "dune.wcr.yours": "Die Zügel gehören dir.",
   "block.dune.shield_decoy": "Schildköder"
 }

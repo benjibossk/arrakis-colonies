@@ -8392,5 +8392,17 @@
   "dune.dcy.humming": "La arena zumba. Viene un gusano enfurecido.",
   "dune.dcy.gone": "Tu señuelo ha desaparecido.",
   "dune.dcy.burnt": "El señuelo se ha quemado.",
+  "dune.wcr.full": "No queda sitio en este gusano.",
+  "dune.wcr.aboard": "%s sube y mantiene los anillos abiertos: el gusano se cansa más despacio.",
+  "dune.wcr.hint": "Clic derecho con el garfio para azuzar al gusano.",
+  "dune.wcr.man": "Tu soldado sube y mantiene los anillos abiertos.",
+  "dune.wcr.breath": "Aliento del gusano: %s bloques",
+  "dune.wcr.warn": "El gusano se cansa. Pasa junto a un thumper en marcha.",
+  "dune.wcr.spent": "El gusano está agotado. Se sumerge.",
+  "dune.wcr.relay": "Un thumper late cerca: el gusano cobra fuerzas.",
+  "dune.wcr.goad": "%s azuza al gusano.",
+  "dune.wcr.goad_done": "Ya no se deja azuzar.",
+  "dune.wcr.goad_rest": "Espera antes de azuzar otra vez.",
+  "dune.wcr.yours": "Las riendas son tuyas.",
   "block.dune.shield_decoy": "Señuelo de escudo"
 }

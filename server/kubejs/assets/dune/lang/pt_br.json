@@ -8392,5 +8392,17 @@
   "dune.dcy.humming": "A areia zumbe. Um verme enfurecido está vindo.",
   "dune.dcy.gone": "Sua isca sumiu.",
   "dune.dcy.burnt": "A isca queimou.",
+  "dune.wcr.full": "Não há mais lugar neste verme.",
+  "dune.wcr.aboard": "%s sobe e mantém os anéis abertos: o verme se cansa mais devagar.",
+  "dune.wcr.hint": "Clique direito com o gancho para instigar o verme.",
+  "dune.wcr.man": "Seu soldado sobe e mantém os anéis abertos.",
+  "dune.wcr.breath": "Fôlego do verme: %s blocos",
+  "dune.wcr.warn": "O verme está cansando. Passe perto de um thumper ligado.",
+  "dune.wcr.spent": "O verme está exausto. Ele mergulha.",
+  "dune.wcr.relay": "Um thumper bate por perto: o verme recobra o ânimo.",
+  "dune.wcr.goad": "%s instiga o verme.",
+  "dune.wcr.goad_done": "Ele não se deixa mais instigar.",
+  "dune.wcr.goad_rest": "Espere antes de instigar de novo.",
+  "dune.wcr.yours": "As rédeas são suas.",
   "block.dune.shield_decoy": "Isca de escudo"
 }

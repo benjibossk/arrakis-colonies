@@ -8392,5 +8392,17 @@
   "dune.dcy.humming": "The sand hums. A maddened worm is coming.",
   "dune.dcy.gone": "Your lure is gone.",
   "dune.dcy.burnt": "The lure has burnt out.",
+  "dune.wcr.full": "No room left on this worm.",
+  "dune.wcr.aboard": "%s climbs aboard and holds the rings open: the worm tires more slowly.",
+  "dune.wcr.hint": "Right-click with the hook to goad the worm.",
+  "dune.wcr.man": "Your soldier climbs aboard and holds the rings open.",
+  "dune.wcr.breath": "Worm breath: %s blocks",
+  "dune.wcr.warn": "The worm is tiring. Pass a running thumper.",
+  "dune.wcr.spent": "The worm is spent. It dives.",
+  "dune.wcr.relay": "A thumper beats nearby: the worm takes heart.",
+  "dune.wcr.goad": "%s goads the worm.",
+  "dune.wcr.goad_done": "It will not be goaded again.",
+  "dune.wcr.goad_rest": "Wait before goading again.",
+  "dune.wcr.yours": "The reins are yours.",
   "block.dune.shield_decoy": "Shield Lure"
 }

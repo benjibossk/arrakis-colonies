@@ -612,7 +612,7 @@ public class WormChainEntity extends AbstractWormController {
 
     /** A shield humming under the sand (fr.dune.worms.decoy): the worm comes for it, enraged, whoever is there. */
     public boolean provoke(Vec3 spot) {
-        if (mounted || escaping || scripted()) return false;
+        if (mounted || escaping || scripted() || ridden()) return false;
         if (!isDrawnTo(spot)) {
             // already on another lure: that one keeps it
             if (thumperTarget != null && ShieldDecoy.humming(level(), thumperTarget)) return false;
@@ -627,6 +627,11 @@ public class WormChainEntity extends AbstractWormController {
     }
 
     /** Called up by the pack for a mission or a scene (tag dune_...): no lure takes it away. */
+    /** Somebody stands on it: the hooks steer it, no lure takes it from them. */
+    private boolean ridden() {
+        return segments.stream().anyMatch(segment -> segment != null && !segment.getPassengers().isEmpty());
+    }
+
     public boolean scripted() {
         for (String tag : getTags()) if (tag.startsWith("dune_")) return true;
         return false;

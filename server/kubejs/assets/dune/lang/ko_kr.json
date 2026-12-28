@@ -8392,5 +8392,17 @@
   "dune.dcy.humming": "모래가 웅웅거립니다. 광분한 웜이 옵니다.",
   "dune.dcy.gone": "당신의 미끼가 사라졌습니다.",
   "dune.dcy.burnt": "미끼가 타 버렸습니다.",
+  "dune.wcr.full": "이 벌레에는 더 탈 자리가 없다.",
+  "dune.wcr.aboard": "%s 님이 올라타 고리를 벌려 둔다: 벌레가 더 천천히 지친다.",
+  "dune.wcr.hint": "갈고리를 들고 우클릭하면 벌레를 재촉한다.",
+  "dune.wcr.man": "병사가 올라타 고리를 벌려 둔다.",
+  "dune.wcr.breath": "벌레의 남은 힘: %s블록",
+  "dune.wcr.warn": "벌레가 지쳐 간다. 작동 중인 썸퍼 곁을 지나라.",
+  "dune.wcr.spent": "벌레가 기진맥진했다. 모래 속으로 들어간다.",
+  "dune.wcr.relay": "근처에서 썸퍼가 울린다: 벌레가 기운을 되찾는다.",
+  "dune.wcr.goad": "%s 님이 벌레를 재촉한다.",
+  "dune.wcr.goad_done": "더는 재촉이 통하지 않는다.",
+  "dune.wcr.goad_rest": "다시 재촉하려면 기다려야 한다.",
+  "dune.wcr.yours": "이제 고삐는 당신 것이다.",
   "block.dune.shield_decoy": "방패 미끼"
 }

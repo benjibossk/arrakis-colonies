@@ -327,7 +327,7 @@ function glideWorm(st, p) {
     if (typeof y == 'number' && (top === undefined || y > top)) top = y
   }
   if (top === undefined) top = st.sand ? st.sand[1] : h.y
-  const cruise = st.cruise || WORM_CRUISE   // the young worm of dune_agony.js is slower
+  const cruise = st.pace || st.cruise || WORM_CRUISE   // tired or goaded (dune_wormcrew.js); the young worm is slower
   const climb = Math.max(-0.5, Math.min(0.8, (top + WORM_HEAD_ABOVE - h.y) * 0.12))
   st.chain.stage = 1
   st.chain.applyAcceleration(new WormVec(
@@ -345,12 +345,15 @@ function landRider(p, st) {
   p.potionEffects.add('minecraft:resistance', 200, 4, false, false)
 }
 
-function endRide(p, st, msg) {
+// done: nobody takes over, the passengers get down too (dune_wormcrew.js)
+function endRide(p, st, msg, done) {
   delete wormRiders[String(p.uuid)]
   if (p.isAlive()) { landRider(p, st); RideSail.open(p) }   // thrown clear under the sail
   p.addItemCooldown('dune:maker_hook', 200)   // no climbing back on by holding the button
   if (msg) p.tell(TR(msg).color('gold'))
   trialRideEnd(p, st)
+  // a passenger took the reins: the worm goes on, this lure is no longer needed
+  if (wcrOver(p, st, done)) { if (st.lure.isAlive()) st.lure.discard(); return }
   // the lure leads the worm straight ahead for 10 s, long enough to get away, then both disappear
   if (st.lure && st.lure.isAlive()) {
     try { placeLure(st, p, 70) } catch (err) {}
@@ -375,6 +378,7 @@ let wormCasts = {}       // player uuid -> { hook, pull }
 ItemEvents.rightClicked('dune:maker_hook', e => {
   const p = e.player
   const id = String(p.uuid)
+  if (wcrAboard(id)) { wcrGoad(p); return }
   if (wormRiders[id] || wormCasts[id]) return
   wormCasts[id] = { hook: MakerHook.launch(p), pull: 0 }
   p.swing()
@@ -405,6 +409,8 @@ function castHook(p, id, c) {
 }
 
 function startRide(p, chain) {
+  if (!wcrFresh(chain)) { p.tell(TR('wcr.spent').color('gray')); return }
+  if (wcrGuide(chain)) { wcrBoard(p, chain); return }
   const head = chain.segments.get(chain.segments.size() - 1)
   if (!p.startRiding(head, true)) return
   MakerHook.rein(p, head, 1)   // both let go by themselves when the ride ends
@@ -420,6 +426,7 @@ function startRide(p, chain) {
   p.tell(TR('surv.ride_start').color('gold').append(TR('surv.ride_hint').color('gray')))
   p.addItemCooldown('dune:maker_hook', 100)
   rideRep(p)   // dune_factions.js
+  wcrCall(p, chain)   // a follower climbs aboard
 }
 
 ServerEvents.tick(e => {
@@ -432,13 +439,14 @@ ServerEvents.tick(e => {
   Object.keys(wormRiders).forEach(id => {
     const st = wormRiders[id]
     const p = e.server.getPlayer(UUIDj.fromString(id))
-    if (!p) { if (st.lure.isAlive()) st.lure.discard(); delete wormRiders[id]; return }
-    if (!st.chain.isAlive() || !p.vehicle || !String(p.vehicle.type).startsWith('dune_worms:')) { endRide(p, st, 'surv.ride_end'); return }
+    if (!p) { if (st.lure.isAlive()) st.lure.discard(); delete wormRiders[id]; wcrDrop(id); wcrPromote(e.server, st.chain); return }
+    if (!st.chain.isAlive() || !p.vehicle || !String(p.vehicle.type).startsWith('dune_worms:')) { endRide(p, st, 'surv.ride_end', !st.chain.isAlive()); return }
+    if (wcrRide(p, st)) { p.stopRiding(); endRide(p, st, 'wcr.spent', true); return }
     let ground = wormSand(p.level, p.x, p.z)
     if (typeof ground == 'number') st.sand = [p.x, ground, p.z]
     placeLure(st, p, 25)
     if (wormStuck(st, p)) st.still = 99
-    if (st.still > 40) { p.stopRiding(); endRide(p, st, 'surv.ride_end'); return }
+    if (st.still > 40) { p.stopRiding(); endRide(p, st, 'surv.ride_end', true); return }
     glideWorm(st, p)
     trialRide(p, st)   // dune_sietch.js
     if (++st.t % 40 == 0) p.potionEffects.add('minecraft:resistance', 100, 4, false, false)

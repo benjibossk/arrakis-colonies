@@ -8392,5 +8392,17 @@
   "dune.dcy.humming": "砂が唸っている。怒り狂ったワームが来る。",
   "dune.dcy.gone": "あなたの囮は消えました。",
   "dune.dcy.burnt": "囮は燃え尽きました。",
+  "dune.wcr.full": "このワームにはもう乗れない。",
+  "dune.wcr.aboard": "%sが乗り込み、体節を開いたままにする。ワームの疲れが遅くなる。",
+  "dune.wcr.hint": "フックを持って右クリックでワームを急かす。",
+  "dune.wcr.man": "兵士が乗り込み、体節を開いたままにする。",
+  "dune.wcr.breath": "ワームの余力: %sブロック",
+  "dune.wcr.warn": "ワームが疲れてきた。作動中のサンパーの近くを通れ。",
+  "dune.wcr.spent": "ワームは力尽きた。潜っていく。",
+  "dune.wcr.relay": "近くでサンパーが鳴っている。ワームが勢いを取り戻す。",
+  "dune.wcr.goad": "%sがワームを急かした。",
+  "dune.wcr.goad_done": "もうこれ以上は急かせない。",
+  "dune.wcr.goad_rest": "次に急かすまで少し待て。",
+  "dune.wcr.yours": "手綱は君のものだ。",
   "block.dune.shield_decoy": "シールドの囮"
 }

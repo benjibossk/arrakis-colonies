@@ -103,7 +103,7 @@ assert.ok(/dcyBetween\(/.test(file('server/kubejs/server_scripts/dune_harvest.js
 assert.ok(/create\('dune:shield_decoy'\)/.test(file('server/kubejs/startup_scripts/dune_lure_items.js')))
 
 // no lure takes away a worm called for a mission or a scene
-assert.ok(/public boolean provoke\(Vec3 spot\) \{\s*if \(mounted \|\| escaping \|\| scripted\(\)\) return false;/.test(worm), 'a scripted worm refuses the lure')
+assert.ok(/public boolean provoke\(Vec3 spot\) \{\s*if \(mounted \|\| escaping \|\| scripted\(\) \|\| ridden\(\)\) return false;/.test(worm), 'a scripted worm refuses the lure')
 assert.ok(/tag\.startsWith\("dune_"\)/.test(worm))
 assert.ok(/Tags:\["dune_young"/.test(file('server/kubejs/server_scripts/dune_agony.js')), 'the young maker is tagged')
 const wakes = file(J + 'wake/WormWakes.java')
