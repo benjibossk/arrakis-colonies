@@ -26,20 +26,20 @@ function asnBegin(st, run, camp, d) {
   run.case.cold = i
 }
 function asnNotice(s, run, camp, d) {
-  let who = camp.n == 1 ? TR('case.master.piter') : TR('case.master.twisted')
+  let who = camp.n == 1 ? TR(cseText(camp, 'case.master.piter')) : TR(cseText(camp, 'case.master.twisted'))
   cseSay(s, run, TR('case.master', who).color('dark_red'))
-  cseSay(s, run, caseHidden(camp) ? TR('case.notice.hidden').color('gold') : TR('case.notice', TR('case.class.' + caseClassOf(d.move))).color('gold'))
+  cseSay(s, run, caseHidden(camp) ? TR(cseText(camp, 'case.notice.hidden')).color('gold') : TR(cseText(camp, 'case.notice'), TR('case.class.' + caseClassOf(d.move))).color('gold'))
   if (caseSecond(camp.seed)) cseSay(s, run, TR('wsp.notice').color('gray'))
-  if (asnPlotOf(camp).dancer) cseSay(s, run, TR('case.dancer.sign').color('light_purple'))
+  if (asnPlotOf(camp).dancer) cseSay(s, run, TR(cseText(camp, 'case.dancer.sign')).color('light_purple'))
   if (run.case.cold !== undefined) cseSay(s, run, TR('case.return', TR('case.role.' + CASE_ROLES[run.case.cold])).color('gray'))
 }
 
 // ---------- secrets and faces ----------
-function asnSecret(d, plot, i) {
+function asnSecret(camp, d, plot, i) {
   let x = plot.secrets[i], key = 'case.secret.' + CASE_ROLES[i] + '.' + x.kind
   if (x.kind == 'alibi') return TR(key, TR('case.role.' + CASE_ROLES[x.clear]))
   if (x.kind == 'forger') return TR(key, String(x.trace + 1))
-  if (x.kind == 'rumour') return TR(key, TR('case.move.' + x.not))
+  if (x.kind == 'rumour') return TR(key, TR(cseText(camp, 'case.move.' + x.not)))
   return TR(key)
 }
 // what a person shows when looked at: their weak point, to who can read it; what was already drawn out of them
@@ -48,11 +48,11 @@ function asnLook(p, st, run, camp, d, i) {
   if (!c.v) return []
   let plot = asnPlotOf(camp), row = []
   p.tell(TR('case.hint.' + d.people[i].motive + '.' + plot.hints[i]).color('gray'))
-  if ((st.defs[run.owner] || []).indexOf('ledger') >= 0) p.tell(TR('case.ledger.weak', TR('case.motive.' + d.people[i].motive)).color('gray'))
-  if (c.tested.indexOf(i) >= 0) p.tell(TR(asnFace(d, plot, i) ? 'case.dancer.found' : 'case.dancer.true', TR('case.role.' + CASE_ROLES[i])).color('light_purple'))
+  if ((st.defs[run.owner] || []).indexOf('ledger') >= 0) p.tell(TR('case.ledger.weak', TR(cseText(camp, 'case.motive.' + d.people[i].motive))).color('gray'))
+  if (c.tested.indexOf(i) >= 0) p.tell(TR(asnFace(d, plot, i) ? cseText(camp, 'case.dancer.found') : 'case.dancer.true', TR('case.role.' + CASE_ROLES[i])).color('light_purple'))
   else if (camp.n >= 2) row.push(dvButton('case.button.unmask', 'light_purple', '/dune_case unmask ' + i))
   if (c.cold === i) row.push(dvButton('case.button.amends', 'green', '/dune_case amends ' + i, String(ASN.amends)))
-  else if (c.pressed[i] === true) p.tell(asnSecret(d, plot, i).color('yellow'))
+  else if (c.pressed[i] === true) p.tell(asnSecret(camp, d, plot, i).color('yellow'))
   else if (c.pressed[i] === false) p.tell(TR('case.press.closed').color('red'))
   else if (c.asked.indexOf(i) >= 0) ASN_LEVERS.forEach(l => row.push(dvButton('case.button.' + l, 'aqua', `/dune_case press ${i} ${l}`)))
   return row
@@ -62,9 +62,9 @@ function asnOnSpot(p, st, run, i) {
   if (!cseBy(p, run.x0 + CSE_PEOPLE[i][0], run.z0 + CSE_PEOPLE[i][1])) { cseNo(p, 'far'); return false }
   return true
 }
-function asnTell(s, run, d, plot, i) {
+function asnTell(s, run, camp, d, plot, i) {
   asnTold(run.case, plot, i)
-  cseSay(s, run, asnSecret(d, plot, i).color('yellow'))
+  cseSay(s, run, asnSecret(camp, d, plot, i).color('yellow'))
   cseSay(s, run, TR('case.left', String(run.case.hours)).color('aqua'))
 }
 function asnPressDo(s, p, i, lever) {
@@ -74,7 +74,7 @@ function asnPressDo(s, p, i, lever) {
   let why = asnPress(run.case, d, i, lever)
   if (why) { cseNo(p, why); return }
   run.at = Date.now()
-  if (run.case.pressed[i]) asnTell(s, run, d, asnPlotOf(camp), i)
+  if (run.case.pressed[i]) asnTell(s, run, camp, d, asnPlotOf(camp), i)
   else cseSay(s, run, TR('case.press.closed').color('red'))
   cseSave(s, st)
 }
@@ -87,7 +87,7 @@ function asnAmendDo(s, p, i) {
   asnAmend(run.case, i)
   let camp = st.camps[run.owner]
   cseSay(s, run, TR('case.amends', TR('case.role.' + CASE_ROLES[i])).color('green'))
-  asnTell(s, run, caseDraw(camp.seed, camp.k), asnPlotOf(camp), i)
+  asnTell(s, run, camp, caseDraw(camp.seed, camp.k), asnPlotOf(camp), i)
   cseSave(s, st)
 }
 function asnUnmaskDo(s, p, i) {
@@ -98,7 +98,7 @@ function asnUnmaskDo(s, p, i) {
   let why = asnUnmask(run.case, d, asnPlotOf(camp), i)
   if (why) { cseNo(p, why); return }
   run.at = Date.now()
-  cseSay(s, run, TR(asnFace(d, asnPlotOf(camp), i) ? 'case.dancer.found' : 'case.dancer.true', TR('case.role.' + CASE_ROLES[i])).color('light_purple'))
+  cseSay(s, run, TR(asnFace(d, asnPlotOf(camp), i) ? cseText(camp, 'case.dancer.found') : 'case.dancer.true', TR('case.role.' + CASE_ROLES[i])).color('light_purple'))
   cseSay(s, run, TR('case.left', String(run.case.hours)).color('aqua'))
   cseSave(s, st)
 }
@@ -113,7 +113,7 @@ const asnThing = (puz, i) => TR('case.thing.' + puz.move, String(i + 1))
 function asnShow(s, p, st, run) {
   if (run.act.w) { wspShow(s, p, st, run); return }   // dune_whisper.js
   let a = run.act, puz = asnPuzzleOf(st, run)
-  p.tell(TR('case.act.' + puz.move).color('red'))
+  p.tell(TR(cseText(st.camps[run.owner], 'case.act.' + puz.move)).color('red'))
   if (a.carry) { cseButtons(s, p, [dvButton('case.button.away', 'gold', '/dune_case away')]); return }
   // the eye of a hunter-seeker goes to what moves: nothing is learnt before one has stood still
   if (puz.move == 'seeker' && a.still < ASN.still) { cseButtons(s, p, [dvButton('case.button.still', 'gold', '/dune_case still', String(ASN.still))]); return }
@@ -195,7 +195,7 @@ function asnSecond(s, st, run) {
 function asnAfter(s, st, run, camp, there, o) {
   if (!run.case.v) return
   if (o.grudge) asnList(st.grudges, run.owner).push(o.grudge)
-  if (o.right && o.how == 'turn' && !run.test) there.forEach(q => { st.eyes[cseId(q)] = eraLoad(s).era; q.tell(TR('case.eyes').color('aqua')) })
+  if (o.right && o.how == 'turn' && !run.test) there.forEach(q => { st.eyes[cseId(q)] = eraLoad(s).era; if (camp.foe) (st.eyesFoe || (st.eyesFoe = {}))[cseId(q)] = camp.foe; q.tell(TR('case.eyes').color('aqua')) })
 }
 function asnTime(st, run, what) {
   st.times.push({ what: what, sec: Math.round((Date.now() - (run.born || run.at)) / 1000), n: run.m.length })
@@ -222,8 +222,8 @@ function asnOurCard(s, p, camp) {
     cseButtons(s, p, list.map(x => dvButton('case.button.said', 'gold', `/dune_case ours ${kind} ${x}`, TO(name(x)))))
   }
   if (done.length < ASN_OURS.length) p.tell(TR('case.ours.title').color('gold'))
-  say('report', caseMovesOf(camp.seed), x => 'case.move.' + x)
-  say('bribe', CASE_MOTIVES, x => 'case.motive.' + x)
+  say('report', caseMovesOf(camp.seed), x => cseText(camp, 'case.move.' + x))
+  say('bribe', CASE_MOTIVES, x => cseText(camp, 'case.motive.' + x))
   say('delivery', casePlacesOf(camp.seed), x => 'case.button.place.' + x)
 }
 function asnOursDo(s, p, kind, said) {
@@ -237,7 +237,7 @@ function asnOursDo(s, p, kind, said) {
   if (why) { p.tell(TR('case.ours.failed').color('red')); return }
   p.tell(TR('case.ours.done.' + kind).color('green'))
   if (camp.test) return
-  let war = warGet(s), foe = asnEnemy(p)
+  let war = warGet(s), foe = camp.foe || asnEnemy(p)
   warAim(war, foe, -ASN.setback)
   warPut(s, war)
   p.tell(TR('case.ours.setback', warHouse(foe), String(ASN.setback)).color('gray'))
@@ -246,7 +246,7 @@ function asnOursDo(s, p, kind, said) {
 function asnWarning(s, p) {
   let st = cseLoad(s)
   if (st.eyes[cseId(p)] !== eraLoad(s).era) { cseNo(p, 'eyes'); return }
-  let foe = asnEnemy(p), moves = warForecast(warGet(s)).filter(n => n[1] == foe)
+  let foe = (st.eyesFoe || {})[cseId(p)] || asnEnemy(p), moves = warForecast(warGet(s)).filter(n => n[1] == foe)
   if (!moves.length) p.tell(TR('case.ours.quiet', warHouse(foe)).color('gray'))
   moves.forEach(n => p.tell(TR('case.ours.warning', warHouse(foe), TR('war.land.' + n[2])).color('gold')))
 }

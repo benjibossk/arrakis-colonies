@@ -5,12 +5,11 @@ const FILES = ['dune_war_engine.js', 'dune_assassins_engine.js', 'dune_case_engi
 const NAMES = ['cseLoad', 'cseSave', 'cseGo', 'cseWork', 'cseJudge', 'csePlace', 'csePost', 'cseStrike', 'cseSwitch', 'cseDrop', 'cseCard', 'cseReveal', 'caseDraw', 'caseGuards', 'caseHabit', 'casePlaceOf',
   'CASE', 'CASE_MOVES', 'CSE_TRACES', 'CSE_PEOPLE', 'CSE_POSTS',
   'asnPlot', 'asnPuzzleOf', 'asnPressDo', 'asnUnmaskDo', 'asnAmendDo', 'asnAnswer', 'asnAway', 'asnStill', 'asnOursDo', 'asnWorkDo', 'asnWorks', 'asnWarning', 'asnTimes', 'cseHolds', 'warGet',
-  'ASN', 'ASN_LEVERS', 'CASE_MOTIVES', 'CASE_PLACES', 'CASE_ROLES', 'caseClassOf', 'asnHealth']
+  'ASN', 'ASN_LEVERS', 'CASE_MOTIVES', 'CASE_PLACES', 'CASE_ROLES', 'caseClassOf', 'asnHealth',
+  'cseHuntCard', 'cseId', 'frmDeclare', 'frmWitness', 'caseMovesOf', 'CSE_VARIANTS', 'asnWarning']
 
-// defect: script put over the loaded one, to see that the checks notice it
-function play(defect) {
-  const w = makeWorld(7)
-  const MORE = {
+function more(w) {
+  return {
     wormSand: (level, x, z) => !w.loaded(x, z) ? undefined : w.rock ? null : GROUND,
     crsFree: () => !w.claimed, crsTowns: () => [], CRS_AIR: ['minecraft:air', 'minecraft:cave_air'],
     opsCmd: (s, dim, cmd) => s.runCommandSilent(`execute in ${dim} run ${cmd}`),
@@ -20,6 +19,12 @@ function play(defect) {
     DUEL_TYPE: 'minecolonies:camppirate', attribut: (id, v) => `{id:"${id}",base:${v}d}`,
     warHouse: h => ({ component: true, color() { return this } }), eraDeed: (s, id) => (w.deeds = w.deeds || []).push(id)
   }
+}
+
+// defect: script put over the loaded one, to see that the checks notice it
+function play(defect) {
+  const w = makeWorld(7)
+  const MORE = more(w)
   let api = boot(w, FILES, NAMES, MORE), g = api.g, s = api.s
   const load = () => { if (defect) vm.runInContext(defect, api.ctx) }
   load()
@@ -364,6 +369,131 @@ function play2(defect) {
 
 const api = play(null)
 play2(null)
+
+// The House of the enemy: a whole campaign for each House, an old save, a House changed on the way
+const FOES = { atreides: 'harkonnen', harkonnen: 'atreides', fremen: 'harkonnen', corrino: 'atreides' }
+
+// every key said to the player, whether in a text component or on a button
+function keysOf(x, out) {
+  if (Array.isArray(x)) x.forEach(y => keysOf(y, out))
+  else if (x && typeof x == 'object') {
+    if (x.key) out.keys.push(x.key)
+    if (x.translate) out.keys.push(String(x.translate).replace(/^dune\./, ''))
+    ;['args', 'with', 'hoverEvent', 'contents', 'value', 'extra'].forEach(k => { if (x[k]) keysOf(x[k], out) })
+  }
+  return out
+}
+
+// an old save keeps no House for its agent: the one of the day, as before
+const asnFoe = house => FOES[house]
+let turned = 0
+function campaign(house, opt, defect) {
+  const w = makeWorld(opt.world || 7), MORE = more(w), api = boot(w, FILES, NAMES, MORE), g = api.g, s = api.s
+  if (defect) vm.runInContext(defect, api.ctx)
+  const p = player(w, 'p0', 1000, 1000, house), log = []
+  api.ctx.who = p
+  const tell = p.tell
+  p.tell = t => { log.push(t); tell.call(p, t) }
+  p.server = s
+  p.potionEffects = { add() {} }
+  const st = () => g.cseLoad(s), run = () => st().runs[0], camp = () => st().camps['id-p0']
+  const stand = at => { p.x = run().x0 + at[0] + 0.5; p.z = run().z0 + at[1] + 0.5 }
+  const middle = () => stand([9, 6])
+  const truth = () => g.caseDraw(camp().seed, camp().k)
+  const solve = () => {
+    if (!run() || !run().act) return
+    const puz = g.asnPuzzleOf(st(), run())
+    middle()
+    if (puz.move == 'seeker') { g.asnStill(s, p); seconds(w, api, g.ASN.still + 1) }
+    g.asnAnswer(s, p, puz.answer + 1)
+    if (puz.move == 'gift') { p.x += 40; g.asnAway(s, p) }
+  }
+  g.cseSwitch(s, p, true)
+  g.cseGo(s, p, null)
+  const foe = opt.old ? 'harkonnen' : FOES[house], home = opt.old ? 'atreides' : house
+  if (opt.old) {
+    assert.strictEqual(camp().foe, FOES[house])
+    const before = st(); delete before.camps['id-p0'].foe; delete before.camps['id-p0'].house; g.cseSave(s, before)
+    // the yard of an old save was already filled: begun again from the saved campaign
+    g.cseDrop(s, p, true); log.length = 0; w.rows = []; g.cseGo(s, p, null)
+    assert.strictEqual(camp().foe, undefined)
+  } else {
+    assert.strictEqual(camp().foe, foe, 'the enemy of ' + house)
+    assert.strictEqual(camp().house, house)
+  }
+  if (opt.change) p.house = opt.change
+  const looks = () => run().npcs.forEach(a => { if (a.role != 'judge') assert.strictEqual(a.look.split('/')[0], home, 'the household of ' + house + ': ' + a.look) })
+
+  for (let k = 0; k < g.CASE.cases; k++) {
+    if (k) g.cseGo(s, p, null)
+    looks()
+    middle()
+    // the first culprit is turned: the agent goes on watching the same House, whatever the player joins next
+    g.cseJudge(s, p, k ? 'accuse' : 'turn', truth().culprit, true)
+    solve()
+    assert(!run(), house + ': case ' + k + ' not closed')
+    if (!k && st().eyes['id-p0'] !== undefined) {
+      const watched = [], was = p.house
+      api.ctx.warHouse = h => { watched.push(h); return { component: true, color() { return this } } }
+      p.house = opt.change || was
+      g.asnWarning(s, p)
+      p.house = was
+      assert(watched.length && watched.every(h => h == (opt.old ? asnFoe(opt.change || house) : foe)), house + ': the agent watches ' + watched)
+      turned++
+    }
+  }
+  g.cseHuntCard(s, p, camp())
+  g.frmDeclare(s, p, g.caseMovesOf(camp().seed)[0])
+  g.frmWitness(s, p, 0); g.frmWitness(s, p, 1)
+  assert(log.some(t => t.key == 'frm.declared' && t.args[0].key == 'house.' + foe), house + ': declared to the wrong House')
+  p.x = 1000; p.z = 1000
+  g.csePlace(s, p, g.casePlaceOf(g.caseHabit(camp().seed).move))
+  g.csePost(s, p, 1); g.csePost(s, p, 2)
+  looks()
+  g.cseStrike(s, p)
+  const cap = tagged(w, 'cse_cap')[0]
+  assert(cap.nbt.indexOf(`"insertion":"dune:${foe}/knight"`) >= 0 && cap.nbt.indexOf(`id:"dune:lame_${foe}"`) >= 0, house + ': the captain of the wrong House')
+  p.x = 1000; p.z = 1000
+  kill(w, api, cap)
+  seconds(w, api, 2)
+  assert(!camp() || run().judge, house + ': hunt not won')
+
+  assert.deepStrictEqual(w.bad, [], house + ': ' + w.bad.join(' / '))
+  const keys = keysOf(log.concat(w.rows || []), { keys: [] }).keys
+  const variants = g.CSE_VARIANTS.atreides
+  keys.forEach(k => {
+    if (foe == 'atreides') assert(variants.indexOf(k) < 0, house + ': a Harkonnen text against the Atreides: ' + k)
+    else assert(!/\.atreides$/.test(k) || k == 'house.atreides', house + ': ' + k)
+  })
+  assert(keys.indexOf(foe == 'atreides' ? 'case.master.piter.atreides' : 'case.master.piter') >= 0, house + ': the master of the wrong House')
+  return keys
+}
+
+function play3(defect) {
+  Object.keys(FOES).forEach(house => campaign(house, {}, defect))
+  // other seeds, so that other moves come up
+  for (let n = 8; n < 24; n++) campaign(n % 2 ? 'harkonnen' : 'corrino', { world: n }, defect)
+  campaign('harkonnen', { old: true }, defect)
+  campaign('harkonnen', { change: 'atreides' }, defect)
+  campaign('atreides', { change: 'corrino' }, defect)
+}
+play3(null)
+assert(turned > 3, 'no agent turned: ' + turned)
+
+;[['always the Harkonnen', 'cseFoe = () => "harkonnen"'],
+  ['the enemy follows the House of the day', 'cseFoe = () => asnEnemy(who)'],
+  ['the household always Atreides', 'cseHouse = () => "atreides"'],
+  ['Harkonnen words for the Atreides', 'cseText = (camp, key) => key']
+].forEach(d => assert.throws(() => play3(d[1]), assert.AssertionError, 'not noticed: ' + d[0]))
+
+// every text of its own exists in every language
+const LANGS = require('path').join(__dirname, '../server/kubejs/assets/dune/lang')
+require('fs').readdirSync(LANGS).filter(f => f.endsWith('.json')).forEach(f => {
+  const l = JSON.parse(require('fs').readFileSync(require('path').join(LANGS, f), 'utf8'))
+  const vm2 = vm.createContext({})
+  vm.runInContext(/const CSE_VARIANTS = [\s\S]*?\] }/.exec(require('fs').readFileSync(require('path').join(__dirname, '../server/kubejs/server_scripts/dune_case.js'), 'utf8'))[0] + ';this.v = CSE_VARIANTS', vm2)
+  Object.keys(vm2.v).forEach(h => vm2.v[h].forEach(k => assert(l['dune.' + k + '.' + h] && l['dune.' + k], f + ': ' + k + '.' + h)))
+})
 
 // the commands, as a player would write them
 const paths = []

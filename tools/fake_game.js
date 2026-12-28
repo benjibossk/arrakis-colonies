@@ -103,6 +103,7 @@ function boot(w, files, names, extra) {
     const tags = (/Tags:\[([^\]]*)\]/.exec(nbt) || [, ''])[1].split(',').map(t => t.replace(/"/g, '').trim()).filter(Boolean)
     const en = new Entity(w, type, x, y, z, tags), post = /DunePost:\[I;(-?\d+),(-?\d+),(-?\d+)\]/.exec(nbt), who = /DuneLeader:\[I;([^\]]+)\]/.exec(nbt)
     const hp = /Health:([\d.]+)f/.exec(nbt)
+    en.nbt = nbt
     en.order = (/DuneOrder:"(\w*)"/.exec(nbt) || [, ''])[1]
     if (post) en.to = { x: +post[1], z: +post[3] }
     if (/Invulnerable:1b/.test(nbt)) en.safe = true

@@ -25,7 +25,7 @@ function wspStart(s, p) {
   if (st.camps[id]) { p.tell(TR('wsp.no.busy').color('red')); return }
   if (!(st.done[id] || {})[WSP.need]) { p.tell(TR('wsp.no.early').color('red')); return }
   if ((st.hearings || {})[id]) { cseCard(s, p); return }
-  st.camps[id] = frmCamp(caseCampaign(wspNumber(st.done[id]), wspSeed((st.met || {})[id] || [], Math.random)))
+  st.camps[id] = cseCamp(p, frmCamp(caseCampaign(wspNumber(st.done[id]), wspSeed((st.met || {})[id] || [], Math.random))))
   cseSave(s, st)
   p.tell(TR('wsp.intro').color('gold'))
   cseGo(s, p, null)
