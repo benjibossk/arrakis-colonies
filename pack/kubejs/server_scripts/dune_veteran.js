@@ -527,7 +527,7 @@ function vetAct(s, p, i, what, arg) {
     if (String(p.level.dimension) != FRONT_DIM) return no('far')
     let st = vetAsks(m) && !m.sq ? VET_STORIES[m.story].picks[arg] : null
     if (!st) return no('none')
-    const item = st.pay ? FRONT_NEEDS[st.pay].item : 'dune:solari'
+    let item = st.pay ? FRONT_NEEDS[st.pay].item : 'dune:solari'
     if (st.cost && dvCount(p, item) < st.cost) return no(st.pay || 'solari', st.cost)
     vetPick(m, arg, vetMeetAt(s, p, VET_STORIES[m.story].far))
     vetPut(s, d) // chosen before it is paid: never twice

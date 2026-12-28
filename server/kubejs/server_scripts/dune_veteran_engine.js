@@ -108,7 +108,7 @@ function vetWant(trait, f) {
   if (trait == 'bold') return f.order != 'attack' && near <= (f.on ? 24 : 14) ? { order: 'attack', to: f.foe } : null
   if (trait == 'cautious') {
     if (!(f.hp < 0.5 && near <= (f.on ? 28 : 16))) return null
-    const dx = f.at.x - f.foe.x, dz = f.at.z - f.foe.z, r = Math.sqrt(dx * dx + dz * dz) || 1
+    let dx = f.at.x - f.foe.x, dz = f.at.z - f.foe.z, r = Math.sqrt(dx * dx + dz * dz) || 1
     return { order: 'hold', to: { x: f.at.x + dx / r * 10, z: f.at.z + dz / r * 10 } }
   }
   if (trait == 'rescuer') return f.mate && (f.on || f.mate.gap > 4) && f.mate.gap <= 32 ? { order: 'hold', to: f.mate } : null
