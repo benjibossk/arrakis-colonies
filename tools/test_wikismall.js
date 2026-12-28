@@ -84,8 +84,10 @@ test('the books: every page exists, in the recipe as in the chests', () => {
   const see = (content, where) => {
     assert(content.title.length <= 32, where + ': title too long')
     content.pages.forEach(p => { const key = JSON.parse(p).translate; LANGS.forEach(l => assert(LANG[l][key], where + ': no page ' + key + ' in ' + l)) })
-    const name = JSON.parse(content.pages[0]).translate.split('.')[2]
-    const written = Object.keys(LANG.en_us).filter(k => k.indexOf('dune.wks.' + name + '.p') === 0).length
+    // dune.wks.<book>.p<page>, or a journal of the Citadel: dune.bks.journal.<book>.<page>
+    const first = JSON.parse(content.pages[0]).translate, journal = /^dune\.bks\.journal\.\d+\./.exec(first)
+    const name = journal ? 'journal' + journal[0].split('.')[3] : first.split('.')[2]
+    const written = Object.keys(LANG.en_us).filter(k => journal ? k.indexOf(journal[0]) === 0 && /\.\d+$/.test(k) : k.indexOf('dune.wks.' + name + '.p') === 0).length
     assert.strictEqual(content.pages.length, written, where + ': ' + name + ' has ' + content.pages.length + ' pages of ' + written)
     books[name] = (books[name] || '') + where + ' '
   }
@@ -101,7 +103,7 @@ test('the books: every page exists, in the recipe as in the chests', () => {
     }))
     assert.strictEqual(new Set(here).size, here.length, f + ': the same book twice')
   })
-  assert.deepStrictEqual(Object.keys(books).sort(), ['bible', 'chenoeh', 'plants', 'storms'])
+  assert.deepStrictEqual(Object.keys(books).sort(), ['bible', 'chenoeh', 'journal1', 'journal2', 'plants', 'storms'])
   assert(recipes['dune:wks_bible'] && recipes['dune:wks_plants'] && recipes['dune:wks_storms'])
   assert(!recipes['dune:wks_chenoeh'], 'the notes of Sister Chenoeh are found, never made')
 })

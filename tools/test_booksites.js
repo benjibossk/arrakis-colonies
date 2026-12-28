@@ -28,8 +28,8 @@ function go(source, name, world) {
 function story(source) {
   Array.from([['n3_shuloch', 'bks_shuloch'], ['e4_sareer', 'bks_citadel'], ['e4_goygoa', 'bks_goygoa'], ['e6_citadel', 'bks_junction']]).forEach(c => {
     const name = c[0], there = c[1]
-    let at = go(source, name, { [there]: [600, -300] })
-    assert.deepStrictEqual([at.x, at.z], [600, -300], name + ' does not lead to ' + there)
+    let at = go(source, name, { [there]: [500, -300] })
+    assert.deepStrictEqual([at.x, at.z], [500, -300], name + ' does not lead to ' + there)
     at = go(source, name, { [there]: [9000, 100] })
     assert(!(at.x == 9000), name + ' sends the player too far')
     at = go(source, name, {})
