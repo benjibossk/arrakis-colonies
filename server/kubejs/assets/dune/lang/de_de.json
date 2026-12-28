@@ -9240,5 +9240,9 @@
   "dune.str.done": "Der Stamm hat schon entschieden.",
   "dune.why.cistern": "ein Anteil am Wasser",
   "dune.kit.tip": "Rechtsklick: Fremkit öffnen",
-  "dune.kit.sealed": "Versiegelt: Destillzelt, Wasser, Stampfer, Parakompass"
+  "dune.kit.sealed": "Versiegelt: Destillzelt, Wasser, Stampfer, Parakompass",
+  "dune.wkr.tip": "Ohne den Ritus ist dieses Wasser tödlich",
+  "dune.wkr.warn": "Ohne den Ritus tötet dieses Wasser. Noch einmal benutzen, um es zu trinken.",
+  "dune.wkr.dead": "Dein Körper kann das Wasser nicht wandeln.",
+  "dune.wkr.feast_water": "Ein neues Fest braucht ein Wasser des Lebens."
 }

@@ -9240,5 +9240,9 @@
   "dune.str.done": "부족은 이미 결정했다.",
   "dune.why.cistern": "물 나눔",
   "dune.kit.tip": "우클릭하여 열기",
-  "dune.kit.sealed": "미개봉: 스틸텐트, 물, 썸퍼, 파라컴퍼스"
+  "dune.kit.sealed": "미개봉: 스틸텐트, 물, 썸퍼, 파라컴퍼스",
+  "dune.wkr.tip": "의식 없이 마시면 죽는다",
+  "dune.wkr.warn": "의식 없이는 이 물이 목숨을 앗아간다. 다시 사용하면 마신다.",
+  "dune.wkr.dead": "몸이 물을 바꾸지 못한다.",
+  "dune.wkr.feast_water": "새 축제에는 생명의 물이 필요하다."
 }

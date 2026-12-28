@@ -9240,5 +9240,9 @@
   "dune.str.done": "The tribe has already decided.",
   "dune.why.cistern": "a share of the water",
   "dune.kit.tip": "Right-click to open the pack",
-  "dune.kit.sealed": "Sealed: stilltent, water, thumper, paracompass"
+  "dune.kit.sealed": "Sealed: stilltent, water, thumper, paracompass",
+  "dune.wkr.tip": "Deadly to drink without the rite",
+  "dune.wkr.warn": "Without the rite this water kills. Use it again to drink.",
+  "dune.wkr.dead": "Your body cannot change the water.",
+  "dune.wkr.feast_water": "A new feast takes a Water of Life."
 }

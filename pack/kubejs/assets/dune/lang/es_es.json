@@ -9240,5 +9240,9 @@
   "dune.str.done": "La tribu ya ha decidido.",
   "dune.why.cistern": "un reparto del agua",
   "dune.kit.tip": "Clic derecho: abrir el fremkit",
-  "dune.kit.sealed": "Sellado: destiltienda, agua, thumper, parabrújula"
+  "dune.kit.sealed": "Sellado: destiltienda, agua, thumper, parabrújula",
+  "dune.wkr.tip": "Sin el rito, beberla mata",
+  "dune.wkr.warn": "Sin el rito, esta agua mata. Úsala de nuevo para beberla.",
+  "dune.wkr.dead": "Tu cuerpo no puede transformar el agua.",
+  "dune.wkr.feast_water": "Una nueva fiesta pide un Agua de Vida."
 }

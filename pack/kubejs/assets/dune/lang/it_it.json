@@ -9240,5 +9240,9 @@
   "dune.str.done": "La tribù ha già deciso.",
   "dune.why.cistern": "una spartizione dell'acqua",
   "dune.kit.tip": "Clic destro: apri il fremkit",
-  "dune.kit.sealed": "Sigillato: tenda distillante, acqua, thumper, parabussola"
+  "dune.kit.sealed": "Sigillato: tenda distillante, acqua, thumper, parabussola",
+  "dune.wkr.tip": "Senza il rito, berla uccide",
+  "dune.wkr.warn": "Senza il rito quest'acqua uccide. Usala di nuovo per berla.",
+  "dune.wkr.dead": "Il tuo corpo non sa trasformare l'acqua.",
+  "dune.wkr.feast_water": "Una nuova festa richiede un'Acqua della Vita."
 }

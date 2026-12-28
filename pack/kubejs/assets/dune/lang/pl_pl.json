@@ -9240,5 +9240,9 @@
   "dune.str.done": "Plemię już zdecydowało.",
   "dune.why.cistern": "podział wody",
   "dune.kit.tip": "Prawy przycisk: otwórz pakiet",
-  "dune.kit.sealed": "Zapieczętowany: filtrnamiot, woda, stukacz, parakompas"
+  "dune.kit.sealed": "Zapieczętowany: filtrnamiot, woda, stukacz, parakompas",
+  "dune.wkr.tip": "Bez rytuału jej wypicie zabija",
+  "dune.wkr.warn": "Bez rytuału ta woda zabija. Użyj ponownie, aby wypić.",
+  "dune.wkr.dead": "Twoje ciało nie potrafi przemienić wody.",
+  "dune.wkr.feast_water": "Nowe święto wymaga Wody Życia."
 }

@@ -9240,5 +9240,9 @@
   "dune.str.done": "部族はすでに決めた。",
   "dune.why.cistern": "水の分かち合い",
   "dune.kit.tip": "右クリックで開く",
-  "dune.kit.sealed": "未開封：スティルテント、水、サンパー、パラコンパス"
+  "dune.kit.sealed": "未開封：スティルテント、水、サンパー、パラコンパス",
+  "dune.wkr.tip": "儀式なしに飲めば死ぬ",
+  "dune.wkr.warn": "儀式なしではこの水は命を奪う。もう一度使うと飲む。",
+  "dune.wkr.dead": "体は水を変えられない。",
+  "dune.wkr.feast_water": "新たな祭りには命の水が要る。"
 }

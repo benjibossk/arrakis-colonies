@@ -9240,5 +9240,9 @@
   "dune.str.done": "A tribo já decidiu.",
   "dune.why.cistern": "uma partilha da água",
   "dune.kit.tip": "Clique direito: abrir o fremkit",
-  "dune.kit.sealed": "Lacrado: tenda destiladora, água, thumper, paracompasso"
+  "dune.kit.sealed": "Lacrado: tenda destiladora, água, thumper, paracompasso",
+  "dune.wkr.tip": "Sem o rito, bebê-la mata",
+  "dune.wkr.warn": "Sem o rito, esta água mata. Use de novo para beber.",
+  "dune.wkr.dead": "Seu corpo não consegue transformar a água.",
+  "dune.wkr.feast_water": "Uma nova festa exige uma Água da Vida."
 }

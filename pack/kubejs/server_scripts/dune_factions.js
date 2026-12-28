@@ -211,6 +211,7 @@ function offers(f, p) {
   }
   if (typeof wkdOffers == 'function') wkdOffers(f, r, o, list)   // dune_wikidesert.js
   if (typeof wksOffers == 'function') wksOffers(f, r, o, list)   // dune_wikismall.js
+  if (typeof wpOffers == 'function') wpOffers(f, list)   // dune_water_poison.js
   eraOutfits(f, opsLoad(p.server).done).forEach(x => list.push(deal(['dune:solari', x[1]], null, x[0], 1)))
   return list.join(',')
 }
