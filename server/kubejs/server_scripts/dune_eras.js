@@ -39,7 +39,7 @@ const eraLegacy = (s, id) => eraHas(eraLoad(s), id)
 const eraShows = (s, id) => eraGate(eraLoad(s), id, opsLoad(s).done)
 // veterans: the first company of a front operation has a quarter more health
 function eraVeterans(s, op, squad) {
-  if (squad != 1 || !eraLegacy(s, 'veterans')) return
+  if (squad != 1 || !(eraLegacy(s, 'veterans') || (typeof gdiVeterans == 'function' && gdiVeterans(s)))) return
   s.scheduleInTicks(2, () => {
     const who = `execute in ${FRONT_DIM} as @e[tag=dfo${op},tag=dfq${squad}] run`
     s.runCommandSilent(`${who} attribute @s minecraft:generic.max_health modifier add dune:veterans 0.25 add_multiplied_base`)
