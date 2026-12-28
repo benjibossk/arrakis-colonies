@@ -190,6 +190,8 @@ function offers(f, p) {
     list.push(o(5, 'minecraft:golden_carrot', 6, 16), o(8, 'dune:plasteel_sheet', 3, 8))
     if (r >= 10) list.push(o(12, 'dune:lame_sardaukar', 1, 2))
     if (r >= 50) list.push(o(40, 'dune:fusil_sardaukar', 1, 1))
+    // the dress of the palace guard on Kaitain: only for those the Emperor holds highest
+    if (r >= 50) Object.keys(ERA_OUTFIT_PRICE).forEach(s => list.push(deal(['dune:solari', ERA_OUTFIT_PRICE[s]], null, 'dune:kaitain_' + s, 1)))
     if (r >= 25) list.push(o(24, 'dune:holtzman_shield', 1, 1))
     if (r >= 50) list.push(o(40, 'dune:fusil_lasgun', 1, 1))
   } else if (f == 'smugglers') {
