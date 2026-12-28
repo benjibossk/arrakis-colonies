@@ -47,7 +47,8 @@ function flySeeker(k) {
   const moved = Math.abs(t.x - k.px) + Math.abs(t.z - k.pz) > 0.02
   k.px = t.x; k.pz = t.z
   k.still = moved ? 0 : k.still + 1
-  if (k.still > (k.owner ? SEEKER.still : SEEKER.enemyStill)) {
+  // with the detector of the War of Assassins (dune_assassins.js) a needle of the enemy is shaken off twice as fast
+  if (k.still > (k.owner ? SEEKER.still : SEEKER.enemyStill / (typeof cseHolds == 'function' && cseHolds(t, 'detector') ? 2 : 1))) {
     if (!k.owner) t.setStatusMessage(TR('seeker.lost').color('green'))
     dropSeeker(k)
     return false

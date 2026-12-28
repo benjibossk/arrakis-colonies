@@ -115,16 +115,19 @@ function caseSpend(run, what, i) {
 }
 // how: 'accuse' | 'turn' | 'follow', i: the person. Changes camp (the next case) and returns what happened.
 // Accused rightly, he is taken before his move. Turned or followed, he goes on with it: only a guard stops it.
-function caseJudge(camp, run, how, i) {
+// met: the move was played out (dune_assassins_engine.js), true met in time, false not; left out, no play.
+// slipped: the right one accused, a Face Dancer nobody unmasked.
+function caseJudge(camp, run, how, i, met, slipped) {
   let d = caseDraw(camp.seed, camp.k), habit = caseHabit(camp.seed), right = i == d.culprit
-  let guarded = run.guards.indexOf(d.move) >= 0
+  let guarded = run.guards.indexOf(d.move) >= 0 || met === true
   let out = { right: right, how: how, move: d.move, culprit: d.culprit, landed: false, stopped: false, pay: 0, motive: false, habitMove: false, grudge: null }
-  if (!(right && how == 'accuse')) { out.landed = !guarded; out.stopped = guarded }
+  if (met !== undefined) { out.landed = !guarded; out.stopped = guarded }
+  else if (!(right && how == 'accuse')) { out.landed = !guarded; out.stopped = guarded }
   camp.bonus = 0
   camp.named = false
   camp.grudge = null
   if (right) {
-    out.pay = how == 'accuse' ? CASE.pay : CASE.half
+    out.pay = how == 'accuse' && !slipped ? CASE.pay : CASE.half
     out.motive = !camp.motive
     camp.motive = true
     if (how == 'turn') { camp.bonus = 2; camp.named = true }
