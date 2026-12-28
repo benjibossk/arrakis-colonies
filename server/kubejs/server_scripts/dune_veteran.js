@@ -7,6 +7,7 @@ const VET_SESSION = 'vets' + Math.floor(Math.random() * 1e9)
 const VET_TOWN = 48             // blocks from the centre of the town where he takes his place
 const VET_EDGE = 90             // guards of a colony strike at soldiers: with a player he only stands beyond this
 const VET_MEET = [165, 190]     // blocks from the centre of the town to a meeting
+const VET_FAR = [420, 480]      // the same for a meeting that is a journey
 const VET_SEEN = 28, VET_SIGN = 50 // blocks from the meeting: they come out; a scout sees them
 const VET_NEAR = 112, VET_LAST = 64 // blocks from the meeting: its ground is looked for; the best one found is taken
 const VET_CAMP = 64             // blocks from a camp or a fortress to a meeting: its guards would join in
@@ -19,7 +20,8 @@ const VET_SHARE = ['dune_front', 'dune_battle', 'dune_field', 'dop', 'drd', 'dco
 const VET_TROOPS = ['atreides_trooper', 'harkonnen_trooper', 'harkonnen_rifleman', 'corrino_trooper', 'fremen_warrior', 'fremen_rifleman',
   'smuggler_trooper', 'brigand', 'brigand_rifleman']
 // In memory only. log: the battle under way; fell: men dead in it; stay: orders a man put off; lost, at, meet: the walks
-const vetMem = { summoning: false, log: null, fell: [], dead: {}, seen: [], who: {}, wave: 0, quiet: 0, still: true, walks: false, stay: {}, lost: {}, at: {}, meet: {}, tagged: [], live: 0, clock: 0 }
+// sway: what the trait of a man makes of his order just now; cmd: the last order of each squad; said: who has explained himself
+const vetMem = { summoning: false, log: null, fell: [], dead: {}, seen: [], who: {}, wave: 0, quiet: 0, still: true, walks: false, stay: {}, lost: {}, at: {}, meet: {}, sway: {}, cmd: {}, said: {}, tagged: [], live: 0, clock: 0 }
 
 const vetGet = s => frontJson(s, 'dune_vets', null) || vetNew()
 const vetPut = (s, d) => frontKeep(s, 'dune_vets', d)
@@ -52,11 +54,13 @@ function vetRun(s, cmd) {
 }
 // One walk over the entities: his own, and how many soldiers stand on the planet
 function vetScan(s) {
-  const ix = { view: {}, walk: {}, kin: {}, foes: {}, npc: {}, near: [], all: 0 }
+  const ix = { view: {}, walk: {}, kin: {}, foes: {}, npc: {}, near: [], wall: [], all: 0 }
   let mine = 0
   frontLevel(s).getEntities().forEach(en => {
     let tags = en.getTags()
-    if (tags.isEmpty() || !en.isAlive()) return
+    if (tags.isEmpty()) return
+    if (tags.contains('vet_wall')) { if (tags.contains(VET_SESSION)) ix.wall.push(en); else en.discard(); return }
+    if (!en.isAlive()) return
     if (followIsFoe(tags)) ix.near.push(en)
     if (!tags.contains('dune_vet')) { if (VET_SHARE.some(t => tags.contains(t) == true)) ix.all++; return }
     if (!tags.contains(VET_SESSION)) { en.discard(); return }
@@ -108,7 +112,7 @@ Array.from(['minecraft:villager'].concat(VET_TROOPS.map(t => 'dune_creatures:' +
 // Beside the front, b also has: tag (of a squad, before its number; the front: 'dfq'), at (name of the system; 'front'),
 //   follows(q): id of the player followed or '', back(q): { x, z } of its post, free(q): it follows no more, body(man, old): puts him in the place of old
 function vetBattle(s, what, f, b) {
-  if (what == 'forget') { vetMem.log = null; vetMem.fell = []; vetMem.stay = {}; return }
+  if (what == 'forget') { vetMem.log = null; vetMem.fell = []; vetMem.stay = {}; vetMem.sway = {}; vetMem.cmd = {}; vetMem.said = {}; return }
   b.tag = b.tag || 'dfq'
   b.at = b.at || 'front'
   if (what == 'second') vetFight(s, f, b)
@@ -149,6 +153,14 @@ function vetStand(s, f, b) {
 // An order he puts off. Near an enemy the stubborn one neither follows nor gives ground; nobody but his player commands him
 function vetOrdered(s, f, b) {
   const en = b.men.filter(x => vetIdOf(x) > 0)[0]
+  // the order given now is the one a man goes back to when his trait lets him go
+  if (b.q) vetMem.cmd[f.id + ':' + b.q.id] = { order: b.order, to: b.to, lead: b.order == 'follow' ? frontId(b.p) : '' }
+  b.men.forEach(x => {
+    let id = vetIdOf(x)
+    if (!vetMem.sway[id]) return
+    delete vetMem.sway[id]
+    x.removeTag('vet_stay')
+  })
   if (!en) return
   const hit = vetFind(vetGet(s), vetIdOf(en))
   if (!hit) return
@@ -168,17 +180,18 @@ function vetFight(s, f, b) {
   b.mine.forEach(en => {
     let tags = en.getTags(), q = f.squads.filter(x => tags.contains(b.tag + x.id) == true)[0]
     if (!q) return
-    let id = String(en.uuid)
-    mine.push({ id: id, q: q.id, troop: String(en.type).replace('dune_creatures:', ''), x: en.x, z: en.z, hp: en.getHealth() / Math.max(1, en.getMaxHealth()) })
+    let id = String(en.uuid), p = frontOnline(s, q.owner)
+    mine.push({ id: id, q: q.id, troop: String(en.type).replace('dune_creatures:', ''), x: en.x, z: en.z, hp: en.getHealth() / Math.max(1, en.getMaxHealth()),
+      lead: p && p.isAlive() && String(p.level.dimension) == FRONT_DIM ? { x: p.x, z: p.z } : null })
     if (tags.contains('vet_man')) { vetMem.who[id] = vetIdOf(en); named.push({ en: en, q: q, id: vetIdOf(en) }) }
   })
-  vetWatch(log, mine, b.foes.map(x => ({ x: x.x, z: x.z })), b.mark || null)
+  vetWatch(log, mine, b.foes.map(x => ({ x: x.x, z: x.z, gun: vetGun(x) })), b.mark || null)
   vetMem.seen = mine.map(x => x.id)
   // a new wave, or enemies again after a quiet moment
   vetMem.quiet = b.foes.length ? 0 : vetMem.quiet + 1
   const wave = b.foes.length > 0 && (b.wave != vetMem.wave || vetMem.still)
   if (b.foes.length) { vetMem.wave = b.wave; vetMem.still = false }
-  else if (vetMem.quiet >= VET_CALM) vetMem.still = true
+  else if (vetMem.quiet >= VET_CALM) { vetMem.still = true; vetMem.said = {} }
   if (!named.length) return
   const d = vetGet(s)
   named.forEach(x => {
@@ -195,7 +208,50 @@ function vetFight(s, f, b) {
       vetTell(s, hit.who, TR('vet.say.scout', vetCalled(m), b.foes.length, direction(first.x - en.x, first.z - en.z)), 'aqua')
     }
     if (m.trait == 'steady') vetSteady(s, f, b, x, m, hit.who)
+    else if (!vetMem.stay[m.id]) vetSway(s, f, b, x, m, hit.who)
   })
+}
+const vetGun = en => String(en.type).indexOf('rifleman') >= 0
+const vetNearest = (en, list) => list.reduce((best, x) => { const gap = followGap(x, en); return !best || gap < best.gap ? { x: x.x, z: x.z, gap: gap } : best }, null)
+// What vetWant reads for one man. order: the one he was given; p: his player, or null
+function vetSee(en, order, foes, p, mates) {
+  const hurt = mates.filter(o => String(o.uuid) != String(en.uuid) && o.getHealth() < o.getMaxHealth() * 0.5)
+  return { order: order, at: { x: en.x, z: en.z }, hp: en.getHealth() / Math.max(1, en.getMaxHealth()), foe: vetNearest(en, foes), gun: vetNearest(en, foes.filter(vetGun)),
+    lead: p ? { x: p.x, z: p.z, gap: followGap(p, en), foe: (vetNearest(p, foes) || { gap: 1e9 }).gap } : null, mate: vetNearest(en, hurt), on: false }
+}
+// He takes the order of his trait; true while he does. It is said once for an engagement
+function vetObey(s, en, m, who, w, leader) {
+  const sway = vetMem.sway[m.id]
+  if (sway && sway.order == w.order && Math.hypot(sway.x - w.to.x, sway.z - w.to.z) <= (w.order == 'hold' && m.trait == 'cautious' ? 1e9 : 4) && String(en.frontOrderName()) == w.order) return true
+  // a man who draws back keeps to the place he chose first
+  const to = sway && sway.order == 'hold' && w.order == 'hold' && m.trait == 'cautious' ? sway : w.to
+  const x = Math.floor(to.x), z = Math.floor(to.z), y = vetLoaded(s, x, z) ? frontHigh(frontLevel(s), x, z) : en.y
+  vetMem.sway[m.id] = { order: w.order, x: to.x, z: to.z, from: sway ? sway.from : String(en.frontOrderName()) }
+  en.frontOrder(w.order, to.x, y, to.z, w.order == 'follow' && leader ? String(leader.uuid) : '')
+  if (!vetMem.said[m.id]) { vetMem.said[m.id] = true; vetTell(s, who, TR('vet.say.' + m.trait, vetCalled(m)), 'aqua') }
+  return true
+}
+// At the front: the trait of a man against the order of his squad. When it lets go, he takes up the order again
+function vetSway(s, f, b, x, m, who) {
+  const en = x.en, key = f.id + ':' + x.q.id, lid = b.follows ? b.follows(x.q) : frontMem.follow[key]
+  const owner = frontOnline(s, x.q.owner), sway = vetMem.sway[m.id]
+  const p = owner && owner.isAlive() && String(owner.level.dimension) == FRONT_DIM ? owner : null
+  const seen = vetSee(en, sway ? sway.from : String(en.frontOrderName()), b.foes, p, b.mine.filter(o => o.getTags().contains(b.tag + x.q.id)))
+  seen.on = !!sway
+  const want = vetWant(m.trait, seen)
+  if (want) {
+    if (vetObey(s, en, m, who, want, p)) en.addTag('vet_stay') // the follow of his squad does not take him back
+    return
+  }
+  if (!sway) return
+  delete vetMem.sway[m.id]
+  en.removeTag('vet_stay')
+  const lead = lid ? frontOnline(s, lid) : null
+  if (lead) return en.frontOrder('follow', lead.x, lead.y, lead.z, String(lead.uuid))
+  let cmd = vetMem.cmd[key]
+  let at = cmd && cmd.order != 'follow' ? cmd.to : b.back ? b.back(x.q) : frontPostAt(frontSite(s), f, x.q.post)
+  if (!at || !isFinite(at.x) || !isFinite(at.z)) at = { x: en.x, z: en.z }
+  en.frontOrder(cmd && cmd.order != 'follow' ? cmd.order : 'hold', at.x, frontHigh(frontLevel(s), Math.floor(at.x), Math.floor(at.z)), at.z, '')
 }
 // The player he follows is dead or far: the squad does not stay where it was left, he takes it back to its post
 function vetSteady(s, f, b, x, m, who) {
@@ -236,6 +292,9 @@ function vetAfter(s, f, b) {
   vetMem.seen = []
   vetMem.who = {}
   vetMem.stay = {}
+  vetMem.sway = {}
+  vetMem.cmd = {}
+  vetMem.said = {}
   vetMem.wave = vetMem.quiet = 0
   vetMem.still = true
   fell.forEach(id => vetBury(s, id))
@@ -343,7 +402,48 @@ function vetWall(s, p) {
     any = true
     p.tell(TR('vet.line', vetCalled(m).color('gold'), Text.of(d.by[who].name), TR('vet.state.' + m.end)).color('gray'))
   })
-  if (!any) p.tell(TR('vet.wall.none').color('gray'))
+  if (!any) return p.tell(TR('vet.wall.none').color('gray'))
+  dvTellraw(s, p, [dvButton('vet.button.here', 'gold', '/dune_vet here')])
+}
+// The names written where a player wants them: floating words, no block is changed. One wall for the world
+function vetHere(s, p) {
+  const d = vetGet(s)
+  let any = false
+  vetEach(d, m => { if (m.end) any = true })
+  if (!any) return p.tell(TR('vet.wall.none').color('gray'))
+  if (String(p.level.dimension) != FRONT_DIM) return p.tell(TR('vet.no.far').color('red'))
+  d.wall = { x: Math.floor(p.x) + 0.5, y: Math.floor(p.y) + 1, z: Math.floor(p.z) + 0.5 }
+  vetPut(s, d)
+  p.tell(TR('vet.wall.here').color('green'))
+}
+// Inside quotes a command takes a backslash only before a quote or another backslash
+const vetQuoted = lines => JSON.stringify([''].concat(lines)).replace(/\\/g, '\\\\').replace(/'/g, "\\'")
+// Looked at every five seconds: written again when a name is added, never twice
+function vetWallSecond(s, d, ix) {
+  const w = d.wall
+  if (!w || !joueurs(s).some(p => frontFar(p, w.x, w.z) <= VET_LOST) || !vetLoaded(s, w.x, w.z)) return
+  const lines = [TO('vet.wall')], ids = []
+  vetEach(d, (m, who) => {
+    if (!m.end) return
+    ids.push(m.id)
+    lines.push('\n', TO('vet.line', TO('vet.name.' + m.key), d.by[who].name, TO('vet.state.' + m.end)))
+  })
+  const mark = 'vetw_' + Math.floor(w.x) + '_' + Math.floor(w.z) + '_' + ids.join('_')
+  if (ix.wall.length == 1 && ix.wall[0].getTags().contains(mark)) return
+  ix.wall.forEach(en => en.discard())
+  if (!ids.length) return
+  vetRun(s, `summon minecraft:text_display ${w.x} ${w.y} ${w.z} {billboard:"center",line_width:400,text:'${vetQuoted(lines)}',Tags:["vet_wall","${mark}","${VET_SESSION}"]}`)
+}
+// Twelve men and an ending for each: said once
+function vetWhole(s, d) {
+  let changed = false
+  Object.keys(d.by).forEach(who => {
+    let q = d.by[who]
+    if (q.whole || q.men.length < VET_MAX || q.men.some(m => !m.end) || !frontOnline(s, who)) return
+    q.whole = changed = true
+    vetTell(s, who, TR('vet.company'), 'gold')
+  })
+  return changed
 }
 const vetFacts = (s, p) => {
   const yard = companyBarracks(s, p).filter(c => c.level > 0)[0]
@@ -360,6 +460,7 @@ function vetTalk(s, p, i) {
   p.tell(TR('vet.line', vetCalled(m).color('gold'), TR('vet.trait.' + m.trait), vetState(m, day)).color('white'))
   p.tell(TR('vet.deed.' + m.deed, m.n).color('gray'))
   if (m.scar) p.tell(TR('vet.scar.' + m.scar).color('gray'))
+  p.tell(TR('vet.from.' + vetOrigin(m.key)).color('gray'))
   if (m.result) p.tell(TR('vet.done.' + m.story + '.' + m.result, vetCalled(m)).color('gray'))
   if (m.end) return
   p.tell(TR('vet.tell.' + m.trait).color('gray'))
@@ -426,10 +527,11 @@ function vetAct(s, p, i, what, arg) {
     if (String(p.level.dimension) != FRONT_DIM) return no('far')
     let st = vetAsks(m) && !m.sq ? VET_STORIES[m.story].picks[arg] : null
     if (!st) return no('none')
-    if (st.cost && dvCount(p, 'dune:solari') < st.cost) return no('solari', st.cost)
-    vetPick(m, arg, vetMeetAt(s, p))
+    const item = st.pay ? FRONT_NEEDS[st.pay].item : 'dune:solari'
+    if (st.cost && dvCount(p, item) < st.cost) return no(st.pay || 'solari', st.cost)
+    vetPick(m, arg, vetMeetAt(s, p, VET_STORIES[m.story].far))
     vetPut(s, d) // chosen before it is paid: never twice
-    if (st.cost) dvTake(p, 'dune:solari', st.cost)
+    if (st.cost) dvTake(p, item, st.cost)
     return vetWay(p, m)
   }
   if (what == 'end') {
@@ -481,11 +583,12 @@ function vetGround(s, x, z, p) {
   return vetGrade({ near: campRelief(level, x, z), wide: high - low, level: y - p.y, wet: wet, rock: String(level.getBlock(x, y - 1, z).id).indexOf('sand') < 0,
     close: Math.hypot(x - p.x, z - p.z) < VET_SEEN + 4 })
 }
-function vetMeetAt(s, p) {
+function vetMeetAt(s, p, far) {
+  const reach = far ? VET_FAR : VET_MEET
   const town = vetTown(s, p), from = Math.floor(Math.random() * 16), free = vetMeetFree(s), camped = vetCamped(s)
   let any = null, out = null, best = null, mark = VET_FLAT
   for (let i = 0; i < 16; i++) {
-    let a = (from + i) * Math.PI / 8, r = VET_MEET[0] + Math.random() * (VET_MEET[1] - VET_MEET[0])
+    let a = (from + i) * Math.PI / 8, r = reach[0] + Math.random() * (reach[1] - reach[0])
     let at = { x: Math.round(town.x + Math.cos(a) * r), z: Math.round(town.z + Math.sin(a) * r) }
     any = any || at
     if (!free(at) || camped(at)) continue
@@ -537,6 +640,8 @@ function vetHome(s, d, who, m) {
   delete vetMem.lost[m.id]
   delete vetMem.at[m.id]
   delete vetMem.meet[m.id]
+  delete vetMem.sway[m.id]
+  delete vetMem.said[m.id]
   frontSoldiers(s, 'vetm_' + m.id).forEach(en => {
     if (en.getTags().contains('vet_walk')) m.hp = vetShare(en)
     en.discard()
@@ -668,13 +773,28 @@ function vetWalkSecond(s, d, ix) {
         if (!p.isPassenger()) vetOut(s, ix, m, at, 'follow', p)
       } else if (m.trait == 'stubborn' && vetPressed(en, ix.near)) {
         if (String(en.frontOrderName()) != 'hold') en.frontOrder('hold', en.x, en.y, en.z, '')
-      } else follow.push(en)
+      } else if (!vetOutSway(s, p, who, m, en, ix)) follow.push(en)
       if (vetTask(m) && vetMeeting(s, d, who, p, m, men, en, ix, follow)) changed = true
     })
     // a scout holds them all back for a moment
     if (!men.some(m => vetMem.meet[m.id] && vetMem.meet[m.id].stop > 0)) followHelp(s, p, follow, ix.near)
   })
   return changed
+}
+// Outside he follows his player: true while his trait takes him elsewhere
+function vetOutSway(s, p, who, m, en, ix) {
+  const sway = vetMem.sway[m.id], seen = vetSee(en, 'follow', ix.near.filter(x => followGap(x, en) <= 40), p, [])
+  seen.on = !!sway
+  // the one who goes to the wounded: his player is the comrade here
+  if (p.getHealth() < p.getMaxHealth() * 0.5) seen.mate = { x: p.x, z: p.z, gap: followGap(p, en) }
+  const want = vetWant(m.trait, seen)
+  if (want) return vetObey(s, en, m, who, want, p)
+  if (sway) {
+    delete vetMem.sway[m.id]
+    delete vetMem.said[m.id]
+    en.frontOrder('follow', p.x, p.y, p.z, String(p.uuid))
+  }
+  return false
 }
 // The second half of his story. mm: { on, stop: seconds a scout holds them back, told }
 function vetMeeting(s, d, who, p, m, men, en, ix, follow) {
@@ -710,7 +830,8 @@ function vetMeeting(s, d, who, p, m, men, en, ix, follow) {
     if (!ix.npc[m.id]) {
       // whom he came to see: only a figure, gone when it is over
       let name = TO('vet.who.' + m.story, TO('vet.name.' + m.key))
-      name.insertion = `dune:${m.story == 'brother' && VET_LOOK[m.foe] || 'contrebande'}/citizen`
+      let look = st.look == 'foe' ? VET_LOOK[m.foe] : st.look == 'own' ? VET_LOOK[m.house] : ''
+      name.insertion = `dune:${look || 'contrebande'}/citizen`
       vetRun(s, `summon minecraft:villager ${at(1).x} ${at(1).y} ${at(1).z} {NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,Offers:{Recipes:[]},` +
         `CustomName:'${JSON.stringify(name)}',CustomNameVisible:1b,${tags('vet_npc')}}`)
     }
@@ -727,7 +848,7 @@ function vetMeeting(s, d, who, p, m, men, en, ix, follow) {
     // on 'hold' alone he chases up to 12 blocks, and meets the enemies by himself
     if (kin) { kin.setInvulnerable(!mm.met); kin.setNoAi(!mm.met) }
     if (kin && mm.met) follow.push(kin)
-    else if (!kin) vetSoldier(s, ix, enemy, 'ours', at(4), 'hold', null, `CustomName:'${JSON.stringify(TO('vet.who.brother', TO('vet.name.' + m.key)))}',Invulnerable:1b,${tags('vet_kin')}`)
+    else if (!kin) vetSoldier(s, ix, st.mate ? m.troop : enemy, 'ours', at(4), 'hold', null, `CustomName:'${JSON.stringify(TO('vet.who.' + m.story, TO('vet.name.' + m.key)))}',Invulnerable:1b,${tags('vet_kin')}`)
   }
   return settled
 }
@@ -810,7 +931,7 @@ function vetSecond(s) {
   const five = vetMem.clock % 5 == 0
   if (!five && !vetMem.walks && !vetMem.live) return
   const d = vetGet(s)
-  if (!d.by || !Object.keys(d.by).length) return
+  if (!d.by || (!d.wall && !Object.keys(d.by).length)) return
   vetMem.walks = false
   vetEach(d, m => { if (m.walk) vetMem.walks = true })
   let changed = false
@@ -824,6 +945,8 @@ function vetSecond(s) {
       if (m.sq && m.sq.at == 'front' && !(f && f.id == m.sq.op && f.squads.some(q => q.id == m.sq.q))) { m.sq = null; changed = true }
     })
     if (vetTownSecond(s, d, ix)) changed = true
+    vetWallSecond(s, d, ix)
+    if (vetWhole(s, d)) changed = true
     if (f && f.state == 'open' && f.need && f.have && vetSend(s, d, st, f)) changed = true
   }
   if (changed) vetPut(s, d)
@@ -852,7 +975,7 @@ ServerEvents.commandRegistry(e => {
     p.server.scheduleInTicks(1, () => fn(p.server, p, n))
     return 1
   })
-  const root = C.literal('dune_vet').executes(later(vetCard)).then(C.literal('wall').executes(later(vetWall))).then(C.literal('talk').then(numbered(vetTalk)))
+  const root = C.literal('dune_vet').executes(later(vetCard)).then(C.literal('wall').executes(later(vetWall))).then(C.literal('here').executes(later(vetHere))).then(C.literal('talk').then(numbered(vetTalk)))
   Array.from(['go', 'keep', 'come', 'home']).forEach(k => root.then(C.literal(k).then(numbered((s, p, n) => vetAct(s, p, n, k)))))
   const pick = C.literal('pick'), end = C.literal('end'), test = C.literal('test').requires(op)
   Object.keys(VET_STORIES).forEach(t => Object.keys(VET_STORIES[t].picks).forEach(k => pick.then(C.literal(k).then(numbered((s, p, n) => vetAct(s, p, n, 'pick', k))))))

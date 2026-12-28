@@ -14,36 +14,56 @@ const VET_HEAL = 3        // war days at home from the last breath to full healt
 const VET_DOWN = 30       // seconds on the ground before he dies
 const VET_LIFT = 4        // seconds his player stays beside him to raise him
 const VET_UP = 0.5        // health of a man who was raised
-// One row for each man: twelve at most. More men are more rows here and a name in the language files
-const VET_MEN = [
-  { key: 'odrec', trait: 'steady' },
-  { key: 'halvar', trait: 'stubborn' },
-  { key: 'teyo', trait: 'scout' }
-]
+const VET_SAME = 2        // men of one trait for one player
+// Invented names, twelve for each House: the trait is what he did, the name comes from where he serves
+const VET_NAMES = {
+  atreides: ['odrec', 'halvar', 'teyo', 'brannoc', 'corwen', 'madoc', 'perran', 'ilvar', 'gorlan', 'tavish', 'lannoc', 'dorric'],
+  harkonnen: ['drusk', 'vorrik', 'skaro', 'mordak', 'hask', 'ulrek', 'gadric', 'sorn', 'vaskel', 'dregan', 'krell', 'morrec'],
+  corrino: ['aurek', 'casimir', 'tiberon', 'valens', 'octan', 'lucan', 'adric', 'florian', 'quintus', 'evander', 'marius', 'cassio'],
+  fremen: ['yassef', 'haroun', 'khaled', 'nadir', 'rafiq', 'zahir', 'sabri', 'idris', 'marwan', 'hamdi', 'samir', 'fayed'],
+  smugglers: ['jory', 'kesh', 'barnaby', 'dakko', 'renzo', 'silas', 'pikk', 'ostrin', 'vellan', 'quill', 'kethan', 'zeddo']
+}
+// The House a troop belongs to; brigands and hired men come from the smugglers' ports
+const vetPool = troop => { const k = String(troop).split('_')[0]; return VET_NAMES[k] ? k : 'smugglers' }
+const vetOrigin = key => Object.keys(VET_NAMES).filter(k => VET_NAMES[k].indexOf(key) >= 0)[0] || 'atreides'
 // First half in town: two ways to help. Second half outside: what stands at the meeting. Each story is told once for a player.
-// cost: solari paid in town; foes: enemies at the meeting; who: brigands, or soldiers of the House he fought;
-// kin: a relative who fights beside him and can die; gift: muster orders if the relative lives
+// cost: what is handed over in town, of 'pay' (solari without it); foes: enemies at the meeting; who: brigands, or soldiers of the House he fought;
+// kin: somebody who fights beside him and can die (mate: a soldier of his own side, else of the other); look: clothes of the person he meets;
+// gift: muster orders if the one beside him lives; far: the meeting is a journey. No half ever asks for a death
 const VET_STORIES = {
-  debt: { picks: { pay: { cost: 200, foes: 0, kin: false, gift: 0 }, fight: { cost: 0, foes: 3, who: 'brigand', kin: false, gift: 0 } } },
-  brother: { picks: { fetch: { cost: 0, foes: 2, who: 'enemy', kin: true, gift: 1 }, leave: { cost: 0, foes: 0, kin: false, gift: 0 } } }
+  debt: { picks: { pay: { cost: 200, foes: 0 }, fight: { cost: 0, foes: 3, who: 'brigand' } } },
+  brother: { picks: { fetch: { cost: 0, foes: 2, who: 'enemy', kin: true, gift: 1 }, leave: { cost: 0, foes: 0, look: 'foe' } } },
+  farm: { picks: { bread: { cost: 32, pay: 'bread', foes: 0 }, guard: { cost: 0, foes: 3, who: 'brigand' } } },
+  worm: { far: true, picks: { gear: { cost: 150, foes: 0 }, search: { cost: 0, foes: 2, who: 'brigand' } } },
+  blade: { far: true, picks: { buy: { cost: 300, foes: 0 }, take: { cost: 0, foes: 3, who: 'enemy' } } },
+  well: { far: true, picks: { cask: { cost: 8, pay: 'water', foes: 0 }, free: { cost: 0, foes: 4, who: 'brigand' } } },
+  mother: { picks: { send: { cost: 100, foes: 0, look: 'own' }, visit: { cost: 0, foes: 0, look: 'own' } } },
+  deserter: { picks: { talk: { cost: 0, foes: 0, look: 'own' }, shelter: { cost: 0, foes: 2, who: 'enemy', kin: true, mate: true, gift: 1 } } },
+  accused: { picks: { repay: { cost: 150, foes: 0 }, prove: { cost: 0, foes: 2, who: 'brigand' } } },
+  master: { far: true, picks: { call: { cost: 0, foes: 0, look: 'own' }, escort: { cost: 0, foes: 2, who: 'brigand', kin: true, mate: true, gift: 1 } } }
 }
 const VET_ENDS = ['officer', 'teacher', 'civilian']
 // What he sends to the front once he is a civilian, for each new operation of his House
 const VET_GIFT = { bread: 8, water: 4 }
 
 // ---------- what a soldier did in a battle ----------
-const VET_DEEDS = [['steady', 'alone', 20], ['stubborn', 'low', 8], ['scout', 'first', 2]] // rarest first: [trait, figure, least]
+// Rarest first: [trait, figure, least]. alone: the last of his squad near the enemy; aid: beside a comrade who is badly hurt;
+// low: fought on near death; hunt: close to a rifleman; back: hurt in the press and got out of it; guard: beside the player who
+// commanded him while the enemy was on them; close: hand to hand; first: first of his squad to meet the enemy
+const VET_DEEDS = [['steady', 'alone', 20], ['rescuer', 'aid', 8], ['stubborn', 'low', 8], ['hunter', 'hunt', 10], ['cautious', 'back', 3],
+  ['loyal', 'guard', 15], ['bold', 'close', 20], ['scout', 'first', 2]]
 const VET_TOUCH = 24      // blocks: a squad has met the enemy
 const VET_CALM = 5        // seconds without an enemy before the next meeting counts
 const vetLog = () => ({ men: {}, calm: {} })
 const vetGap = (a, b) => Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.z - b.z) * (a.z - b.z))
-// Once a second. mine: [{ id, q, troop, x, z, hp (0 to 1) }]; foes: [{ x, z }]; mark: where the great gun strikes, or null
+// Once a second. mine: [{ id, q, troop, x, z, hp (0 to 1), lead: { x, z } of the player of his squad or null }];
+// foes: [{ x, z, gun: true for a rifleman }]; mark: where the great gun strikes, or null
 function vetWatch(log, mine, foes, mark) {
   const squads = {}
   mine.forEach(m => {
-    let was = log.men[m.id], near = 1e9
-    foes.forEach(f => { near = Math.min(near, vetGap(m, f)) })
-    if (!was) was = log.men[m.id] = { id: m.id, q: m.q, troop: m.troop, alone: 0, low: 0, first: 0, hp: m.hp, min: m.hp, cut: 0, by: '' }
+    let was = log.men[m.id], near = 1e9, gun = 1e9
+    foes.forEach(f => { let g = vetGap(m, f); near = Math.min(near, g); if (f.gun) gun = Math.min(gun, g) })
+    if (!was) was = log.men[m.id] = { id: m.id, q: m.q, troop: m.troop, alone: 0, low: 0, first: 0, aid: 0, hunt: 0, back: 0, guard: 0, close: 0, pressed: false, hp: m.hp, min: m.hp, cut: 0, by: '' }
     let cut = was.hp - m.hp
     // the worst blow leaves the mark; thirst also takes health, but far from any enemy
     if (cut > was.cut && (near <= VET_TOUCH || (mark && vetGap(m, mark) <= 5))) {
@@ -53,6 +73,12 @@ function vetWatch(log, mine, foes, mark) {
     was.hp = m.hp
     if (was.by) was.min = Math.min(was.min, m.hp)
     if (was.by && m.hp <= 0.35 && near <= 8) was.low++
+    if (cut > 0 && near <= 8) was.pressed = true
+    if (was.pressed && near > 16) { was.back++; was.pressed = false }
+    if (near <= 4) was.close++
+    if (gun <= 8) was.hunt++
+    if (near <= VET_TOUCH && mine.some(o => o.id != m.id && o.hp <= 0.5 && vetGap(o, m) <= 4)) was.aid++
+    if (m.lead && vetGap(m, m.lead) <= 5 && foes.some(f => vetGap(f, m.lead) <= 16)) was.guard++
     let sq = squads[m.q] = squads[m.q] || { n: 0, one: null, near: 1e9 }
     sq.n++
     if (near < sq.near || !sq.one) { sq.near = near; sq.one = was }
@@ -71,6 +97,25 @@ const vetBad = r => !!r.by && r.min <= 0.35
 // All that a soldier did, the rarest first: [{ trait, n }]
 const vetDid = r => VET_DEEDS.filter(d => r[d[1]] >= d[2]).map(d => ({ trait: d[0], n: r[d[1]] }))
 
+// ---------- what his trait makes of an order ----------
+// The order he takes instead of the one he has, or null. Never a number: only where he goes.
+// facts: { order, at: { x, z }, hp (0 to 1), foe: nearest enemy { x, z, gap } or null, gun: nearest rifleman { x, z, gap } or null,
+//   lead: his player { x, z, gap, foe: gap from the player to the nearest enemy } or null, mate: a badly hurt comrade { x, z, gap } or null,
+//   on: he already acts on his trait }. Once he does, he lets go a little later than he began, so he never dithers
+function vetWant(trait, f) {
+  const near = f.foe ? f.foe.gap : 1e9
+  if (trait == 'loyal') return f.lead && f.order != 'follow' && f.lead.foe <= 12 && f.lead.gap <= 48 ? { order: 'follow', to: f.lead } : null
+  if (trait == 'bold') return f.order != 'attack' && near <= (f.on ? 24 : 14) ? { order: 'attack', to: f.foe } : null
+  if (trait == 'cautious') {
+    if (!(f.hp < 0.5 && near <= (f.on ? 28 : 16))) return null
+    const dx = f.at.x - f.foe.x, dz = f.at.z - f.foe.z, r = Math.sqrt(dx * dx + dz * dz) || 1
+    return { order: 'hold', to: { x: f.at.x + dx / r * 10, z: f.at.z + dz / r * 10 } }
+  }
+  if (trait == 'rescuer') return f.mate && (f.on || f.mate.gap > 4) && f.mate.gap <= 32 ? { order: 'hold', to: f.mate } : null
+  if (trait == 'hunter') return f.order != 'hold' && f.gun && f.gun.gap <= 32 ? { order: 'attack', to: f.gun } : null
+  return null
+}
+
 // ---------- the men ----------
 const vetNew = () => ({ next: 1, by: {} })
 const vetOf = (d, who) => d.by[who] ? d.by[who].men : []
@@ -80,9 +125,13 @@ function vetFind(d, id) {
   vetEach(d, (m, who) => { if (m.id == id) out = { m: m, who: who } })
   return out
 }
-// A row serves once for a player: a dead man is not replaced by another with the same name
-const vetRow = (d, who, trait) => vetOf(d, who).length >= VET_MAX ? null
-  : VET_MEN.filter(r => r.trait == trait && !vetOf(d, who).some(m => m.key == r.key))[0] || null
+// The name a man of this troop takes: never one the player already had, and two men of one trait at most
+function vetRow(d, who, trait, troop) {
+  const men = vetOf(d, who)
+  if (men.length >= VET_MAX || men.filter(m => m.trait == trait).length >= VET_SAME) return null
+  const key = VET_NAMES[vetPool(troop)].filter(k => !men.some(m => m.key == k))[0]
+  return key ? { key: key, trait: trait } : null
+}
 const vetFit = (m, day) => !m.end && m.hurt <= day
 // Where he is: end, front, walk or town. Only one of them, so he never has two bodies
 const vetWhere = m => m.end == 'fallen' ? 'wall' : m.end ? 'town' : m.sq ? 'front' : m.walk ? 'walk' : 'town'
@@ -90,17 +139,21 @@ const vetWhere = m => m.end == 'fallen' ? 'wall' : m.end ? 'town' : m.sq ? 'fron
 // The next soldier with a name after a battle, or null. alive: ids of those still standing; one at most for a player and a battle.
 function vetBest(d, who, log, alive) {
   let best = null
+  const men = vetOf(d, who), same = t => men.filter(m => m.trait == t).length
   Object.keys(log.men).filter(id => alive.indexOf(id) >= 0).forEach(id => {
     vetDid(log.men[id]).forEach(x => {
       let rank = VET_DEEDS.map(v => v[0]).indexOf(x.trait)
-      if (!vetRow(d, who, x.trait)) return
-      if (!best || rank < best.rank || (rank == best.rank && x.n > best.n)) best = { rank: rank, trait: x.trait, n: x.n, r: log.men[id] }
+      if (!vetRow(d, who, x.trait, log.men[id].troop)) return
+      // a trait the company lacks comes first, then the rarest deed, then the longest
+      let c = same(x.trait)
+      if (!best || c < best.same || (c == best.same && (rank < best.rank || (rank == best.rank && x.n > best.n))))
+        best = { same: c, rank: rank, trait: x.trait, n: x.n, r: log.men[id] }
     })
   })
   return best
 }
 function vetName(d, who, name, best, from, day) {
-  const row = vetRow(d, who, best.trait)
+  const row = vetRow(d, who, best.trait, best.r.troop)
   if (!row) return null
   const m = { id: d.next++, key: row.key, trait: row.trait, house: from.house, troop: best.r.troop, foe: from.foe, deed: best.trait, n: best.n,
     scar: vetScar(best.r), hurt: vetBad(best.r) ? day + VET_HURT : 0, go: false, sq: null, walk: false, home: null,
@@ -231,7 +284,7 @@ function vetDone(m) {
   m.step = 2
   m.meet = null
   m.result = m.kin == 'dead' ? 'lost' : m.pick
-  return { result: m.result, gift: m.kin == 'dead' ? 0 : st.gift }
+  return { result: m.result, gift: m.kin == 'dead' ? 0 : st.gift || 0 }
 }
 
 // ---------- his ending ----------
@@ -271,9 +324,10 @@ function vetGifts(d, f) {
 }
 
 // ---------- a body ----------
-// The same four numbers each time for a man: the game refuses a second entity with them. The last one also sets
-// which of the four outfits of his House he wears (PnjRenderer.java reads it from the UUID).
+// The same four numbers each time for a man: the game refuses a second entity with them. Java adds them bit by bit into one
+// hash, and the client takes his face and outfit from it (CouchesTete.java, PnjRenderer.java): the hash is made of his place
+// in the names of his House, so twelve men of a House have twelve faces.
 function vetBody(m, view) {
-  const a = 0x5645542D, b = m.id | 0, c = (view ? 0x4000 : 0x4001) << 16 >> 0, row = VET_MEN.map(r => r.key).indexOf(m.key)
-  return [a, b, c, a ^ b ^ c ^ ((row & 3) << 3)]
+  const a = 0x5645542D, b = m.id | 0, c = (view ? 0x4000 : 0x4001) << 16 >> 0, slot = Math.max(0, VET_NAMES[vetOrigin(m.key)].indexOf(m.key))
+  return [a, b, c, a ^ b ^ c ^ (slot << 11 | (slot & 3) << 3)]
 }
