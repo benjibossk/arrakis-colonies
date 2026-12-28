@@ -1389,3 +1389,45 @@ additions 3 and 4 do not use the products yet. Guards led more than 48 blocks aw
 | Colony | 3 workshop steps and the sales | 0.2 / 0.5 |
 
 These are computed from guessed rates, not timed. They are lower than the 10 / 4 / 1 / 3 of the plan.
+
+## The goods of the homeland (built)
+
+Rules in `dune_freight_engine.js`, sites in `dune_freight_sites.js`, recipes in `dune_freight_recipes.js`, game side in
+`dune_freight.js`, tests in `tools/test_freight.js` and `tools/test_freight_game.js`. 22 items, 10 recipes.
+The recipes and items are always there. Sites, harvests, hold and uses are **closed** until an operator types
+`/dune_freight on`. **Nothing was seen in the game.**
+
+**The sites** (anywhere on Caladan, laid out with ordinary blocks, `/dune_freight site <good>`, one harvest a day):
+
+| Good | Site | Line to the goods | Fears on the road |
+| --- | --- | --- | --- |
+| Rice | 3 terraces, 8 watered plots on each | millstone | rain and water |
+| Wine | 24 sweet berry bushes on 4 heights; the slope gives one of 3 blends | press, then mixer with a bottle | sprinting, gliding, desert sun |
+| Fruit | 12 trees of 3 kinds, none crowding its own kind | smoker | time |
+| Fish | 6 barrels in water, 8 packed ice under a roof | saw, then mixer with ice | a hold without ice |
+
+**The road.** Eight goods and a barrel make a crate. At the Guild port (within 300 blocks of the landing on Caladan)
+`load <route> <good>` puts it in a hold of weight 16 for a fare; `deliver` at the other end sells it. A death loses the
+hold. Six routes: Arrakeen (three pirates), Carthag (a quarter of tax), Giedi Prime (a rival halves one good a day),
+Salusa (quarantine: antidote), Wallach IX (a clerk: book and quill), Kaitain (the buyer wants all four goods).
+A first sale signs a treaty (+15 %). Four read sites give a brand (+10 %) and a mark for the era. From era 2 the fare
+is half as much again. At most 180 solari a day and a player.
+
+**One crate, one use:** a meal in your colony (health and faith of the council), a gift to the Fremen with water (first
+refused), or the banquet table of Kaitain (the next CHOAM vote costs no fee).
+
+Differences from the plan: the sites are block rules, not tied to the hamlet or the keep; the hold belongs to one
+player, not to the group; `dune_voyages.js`, the convoys and the smugglers are not used (the player travels as usual);
+the sites supply no banquet; the banquet gives a free vote fee, not one vote more; the farmers' choice of the season
+is a command, once an era; Arrakeen and Carthag are sold at the same place. These six routes are also the
+"negotiated trade" of `LIVING_STORY.md`: it should not be built a second time.
+
+| Profile | Calculation | Hours, low / probable |
+| --- | --- | --- |
+| Builder | 2 two-machine lines x 0.5 / 1.75 h, 4 sites of a few hundred blocks (`HOURS.md` rates) | 1.1 / 3.7 |
+| Explorer, trader | 6 routes, there and back, 60 / 150 s each way | 0.2 / 0.5 |
+| Fighter | 1 attack of 3 pirates | under 0.1 |
+| Colony | 6 kinds of crate x 3 / 8 min | 0.3 / 0.8 |
+
+Computed from guessed rates, not timed; waiting for the next day and repeated runs count for nothing. They are lower
+than the 4 / 6 / 1 / 6.5 of the plan.
