@@ -1,4 +1,16 @@
-// The lands of the war map, each with its own rule of war (docs/LIVING_STORY.md, 5.8). First slice: two of eight.
+// The lands of the war map, each with its own rule of war (docs/LIVING_STORY.md, 5.8).
+//
+// HOW TO ADD A LAND. One new file dune_lands_land_<name>.js, first line "// priority: -1" (it loads after this one),
+// and one call: landsLand('<war land id>', { ... }). Nothing else in the shared files.
+//   Required: prefix ('lnd.xxx', lang keys <prefix>.rule, .unknown, .plan.<p>, .gain.<p>, .risk.<p>, .fact.<f>,
+//   .todo.<p>, .go.<p>), plans (3 names, unique among all lands), facts (3, same order: fact i goes against plan i),
+//   price { plan: {solari|order|powder|sheet|...} }, held { plan: men }, spots(c) and ways(spots) (the ground).
+//   Optional, defaults in LANDS_BASE below: cover, line, more, neighbour, opened, foes, retreat, standing, alive,
+//   homes, flags, start, camp, anchor, from, out, aimAt, kinds, source, second (one second of its rule, or nothing
+//   happens), stand, state, heard, guide, buttons, after, coin, bounty, dropped, keep, commands, talk, barrel, fell,
+//   reach, view, guards, leash, quiet, test. Hooks that read the game are only called by the game files.
+// A test of one land loads this file then the land's (tools/test_lands.js shows how); 32 entities at most.
+//
 // Pure rules: nothing here reads the game, so that tools/test_lands.js can play them. dune_lands.js is the game side.
 // Neither land has a page of its own in the wiki export: the names come from the books, these rules are ours.
 //
@@ -26,6 +38,38 @@ const LANDS_COIN = 12, LANDS_HIRE = 24, LANDS_LOOK = 12, LANDS_SHARE = 60 // sol
 const LANDS_WANTS = { bread: 24, water: 12, sheet: 12 }
 // Men left to hold the land: what each plan spares or breaks
 const LANDS_HELD = { wall: 10, guns: 8, feint: 12, pay: 10, turn: 10, fight: 9 }
+
+// What a land does when its entry says nothing
+const LANDS_BASE = {
+  prefix: '', neighbour: '', retreat: false, commands: {}, camp: { angles: [0, 15, -15, 30, -30, 45, -45], base: op => 0 },
+  opened: (op, rnd) => { }, foes: op => 0, ways: s => [],
+  standing: op => Math.min(18, 14 + 2 * op.n), alive: op => Math.min(16, LANDS_ALIVE - 1 + op.n), // with the guards of a post, never more than LANDS_CROWD
+  homes: (spots, site) => spots, flags: op => [{ x: op.site.x, z: op.site.z }], start: op => op.site,
+  anchor: op => landsHeldAt(op) || [op.site, op.state == 'fight' ? 'attack' : 'hold'],
+  from: (s, op, at) => op.state == 'fight' && op.pit ? landsRear(s, op, at) : at,
+  out: op => true, aimAt: op => false, kinds: op => FRONT_FOES[op.foe], source: (s, op, at, from) => landsBeside(s, at, op.pit ? 10 : 24),
+  second: (s, op, near) => { }, stand: (s, ix, op) => { }, state: (p, op) => { }, heard: (p, op) => { }, guide: op => null,
+  buttons: (op, add) => { }, after: (op, add) => { }, coin: (p, op) => { }, bounty: op => 0, dropped: (s, op) => false, keep: op => true,
+  talk: null, barrel: op => null, fell: (op, part, theirs) => { }, reach: op => 90, view: op => LANDS_FOUND,
+  guards: (ix, op) => [], leash: op => LANDS_SHOUT, quiet: op => false, test: (s, op, what) => { }
+}
+const LANDS_HOOKS = {}
+function landsLand(id, hooks) {
+  const h = Object.assign({}, LANDS_BASE, hooks)
+  LANDS_HOOKS[id] = h
+  if (h.plans) LANDS_RULES[id] = { plans: h.plans, facts: h.facts }
+  Object.keys(h.price || {}).forEach(k => { LANDS_PRICE[k] = h.price[k] })
+  Object.keys(h.held || {}).forEach(k => { LANDS_HELD[k] = h.held[k] })
+  Object.keys(h.cover || {}).forEach(k => { LANDS_COVER[k] = h.cover[k] })
+  if (h.line) { LANDS_LINE[id] = h.line; LANDS_MORE[id] = h.more || 0 }
+}
+const landsHook = op => LANDS_HOOKS[op.land] || LANDS_BASE
+// The lang key of a land's text: 'rule', 'unknown', or 'plan', 'gain', 'risk', 'fact', 'todo', 'go' with a name
+const landsTx = (land, kind, name) => {
+  const h = LANDS_HOOKS[land]
+  if (h && h.prefix) return h.prefix + '.' + kind + (name ? '.' + name : '')
+  return 'lnd.' + kind + '.' + (name || land)
+}
 
 const landsNew = () => ({ n: 0, ops: {}, done: {}, answers: {}, dug: {} })
 const landsKey = (house, land) => house + '|' + land
@@ -55,12 +99,12 @@ function landsClosed(d, st, house, land) {
 }
 // n: the players of the House; hard: the difficulty
 function landsOpen(d, st, house, land, foe, n, hard, rnd) {
-  const rule = LANDS_RULES[land], other = Object.keys(LANDS_RULES).filter(l => l != land)[0]
+  const rule = LANDS_RULES[land], other = landsHook({ land: land }).neighbour
   const op = { id: ++d.n, house: house, land: land, foe: foe, state: 'plan', plan: '', day: st.day, n: Math.max(1, Math.min(8, n)), hard: hard,
     fact: rule.facts[Math.floor(rnd() * 3)], known: st.own[other] == house, looked: 0, site: null, blocks: [], cover: [0, 0, 0], hired: false,
     paid: {}, men: [], hands: {}, foes: 0, leg: 0, moved: 0, salvo: LANDS_SALVO, t: 0, away: 0, falls: 0, assault: false, alarm: 0, at: -1, sent: false }
   if (d.dug[house] == foe) { op.dug = 3; delete d.dug[house] }
-  if (land == 'habbanya') landsCaptains(op, rnd)
+  landsHook(op).opened(op, rnd)
   d.ops[house] = op
   return op
 }
@@ -75,13 +119,9 @@ function landsGarrison(op) {
 // The places a soldier or a player has to reach, whatever the plan, and the ways between them. site: { x, z, dx, dz }
 const landsAt = (c, far, side) => ({ x: c.x + c.dx * far - c.dz * side, z: c.z + c.dz * far + c.dx * side })
 const LANDS_POSTS = [[0, -40], [35, 20], [-35, 20]]
-const landsSpots = (land, c) => land == 'habbanya' ? LANDS_POSTS.map(q => ({ x: c.x + q[0], z: c.z + q[1] }))
-  : [[0, 0], [15, 0], [30, 0], [45, 0], [LANDS_START, 0], [35, 25], [40, 25], [40, -25], [-10, 0]].map(q => landsAt(c, q[0], q[1]))
-// [from, to, both ways]: in Habbanya the help goes from any post to any other
-function landsWays(land, c) {
-  const s = landsSpots(land, c)
-  return land == 'habbanya' ? [[s[0], s[1], true], [s[1], s[2], true], [s[2], s[0], true]] : [[s[4], s[0], false], [s[4], s[6], false], [s[4], s[7], false], [s[8], s[0], false]]
-}
+const landsSpots = (land, c) => landsHook({ land: land }).spots(c)
+// [from, to, both ways]
+const landsWays = (land, c) => landsHook({ land: land }).ways(landsSpots(land, c))
 // rows: the heights across the way, one row for each block of it. A soldier climbs one block and drops three at most:
 // can one who starts in the middle of the first row stand in the middle of the last one?
 function landsPass(rows) {
@@ -132,8 +172,8 @@ const LANDS_FEED = 3, LANDS_FALL = 2, LANDS_EMPTY = 30       // seconds for one 
 const landsFed = op => !!(LANDS_LINE[op.land] && LANDS_PRICE[op.plan] && (LANDS_PRICE[op.plan].order || op.phase))
 const landsBrought = op => ((op.paid && op.paid.order) || 0) + (op.extra || 0)
 const landsForce = op => landsFed(op) ? Math.round((LANDS_LINE[op.land] + LANDS_WORTH * landsBrought(op)) * (1 + LANDS_MORE[op.land] * (op.n - 1))) : 0
-const landsStanding = op => Math.min(18, 14 + 2 * op.n)
-const landsAlive = op => Math.min(16, LANDS_ALIVE - 1 + op.n) // with the guards of a post, never more than LANDS_CROWD
+const landsStanding = op => landsHook(op).standing(op)
+const landsAlive = op => landsHook(op).alive(op)
 const landsSquad = op => FRONT_SQUADS[op.house] || FRONT_SQUADS.mercenary
 const landsLeftMen = op => op.men.length + (op.reserve || 0)
 // The roster of a plan: what the orders bring first, the House's own after them, as many standing as the field takes.
@@ -199,7 +239,7 @@ function landsChoose(op, plan, men) {
   op.woken = false
   op.alone = false
   delete op.staged
-  op.foes = op.land == 'imperial_basin' ? landsGarrison(op) : 0
+  op.foes = landsHook(op).foes(op)
   return true
 }
 // The best that is seen of a cover: what the player built, or the shallow holes of hired diggers
@@ -297,7 +337,7 @@ function landsCross(op, x, rnd) {
 }
 // The Basin, the squad dead: the players fall back. The walls stay in the world, the plan is chosen and paid again
 function landsRetreat(op) {
-  if (op.land != 'imperial_basin' || op.state != 'fight' || !op.alone) return false
+  if (!landsHook(op).retreat || op.state != 'fight' || !op.alone) return false
   landsBack(op)
   op.state = 'plan'
   op.plan = ''
@@ -505,3 +545,25 @@ function landsAccept(d, st, a) {
 }
 // Nobody came for days: struck off, with the stores given back by the game side
 const landsIdle = (d, st) => Object.keys(d.ops).map(h => d.ops[h]).filter(op => op.state != 'fight' && (st.day >= op.day + LANDS_IDLE || st.day < op.day))
+
+// ---------- the Imperial Basin, as an entry of the table ----------
+landsLand('imperial_basin', {
+  neighbour: 'habbanya', retreat: true, foes: op => landsGarrison(op),
+  spots: c => [[0, 0], [15, 0], [30, 0], [45, 0], [LANDS_START, 0], [35, 25], [40, 25], [40, -25], [-10, 0]].map(q => landsAt(c, q[0], q[1])),
+  ways: s => [[s[4], s[0], false], [s[4], s[6], false], [s[4], s[7], false], [s[8], s[0], false]],
+  homes: (spots, site) => [site, spots[4]], start: op => landsPoint(op, LANDS_START, 0),
+  camp: { angles: [0, 15, -15, 30, -30, 45, -45], base: op => Math.atan2(op.site.dz, op.site.dx) * 180 / Math.PI },
+  anchor: op => {
+    const held = landsHeldAt(op)
+    if (held) return held
+    if (op.assault) return [op.site, 'attack']
+    if (op.leg == 0) return [landsPoint(op, LANDS_START, 0), 'hold']
+    return [landsPoint(op, op.plan == 'wall' ? LANDS_COVER.wall[op.leg - 1][0] : LANDS_START - 15 * op.leg, 0), 'hold']
+  },
+  // they come from the start of the pan, or from where the players are: never out of thin air at the battery
+  from: (s, op, at) => op.state == 'fight' && op.pit ? landsRear(s, op, at) : op.assault ? landsPoint(op, 15, 0) : at,
+  out: op => !!op.assault, aimAt: op => true, source: (s, op, at, from) => op.pit ? landsBeside(s, at, 10) : landsPoint(op, -10, 0),
+  second: (s, op, near) => landsBasin(s, op, near),
+  state: (p, op) => p.tell(TR('lnd.ready', Math.round(landsReady(op) * 100), landsLeftMen(op), op.foes).color('gray')),
+  buttons: (op, add) => { add('launch', 'gold', 'launch'); if (!op.hired) add('hire', 'aqua', 'hire', LANDS_HIRE) }
+})
