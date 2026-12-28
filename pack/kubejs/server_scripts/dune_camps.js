@@ -77,6 +77,12 @@ const garde = (f, pos, tags, tireur) => {
     `HandItems:[{id:"${tireur ? 'minecraft:bow' : k.blade}",count:1},{}],HandDropChances:[0f,0f],Health:${k.hp}f,` +
     `attributes:[${attribut('minecraft:generic.max_health', k.hp)},${attribut('minecraft:generic.armor', 6)},${attribut('minecolonies:mc_mob_damage', 4)}]}`
 }
+// The imperial guards dress for the world they stand on: court dress on Kaitain, sealed suit on Salusa (tools/sardaukar_tenues.py)
+const SARDAUKAR_LOOK = { 'dune:kaitain': 'kaitainguard', 'dune:salusa_secundus': 'salusaguard' }
+const sardaukar = (commande, p) => {
+  const job = SARDAUKAR_LOOK[String(p.level.dimension)]
+  return job ? commande.replace(`}',Tags:`, `,"insertion":"dune:corrino/${job}"}',Tags:`) : commande
+}
 // The captain: a small boss, bigger, tougher, hard to knock back
 const capitaine = (f, pos, tags) => {
   const k = DUNE_CAMPS[f]
@@ -509,8 +515,8 @@ ServerEvents.tick(e => {
     s.runCommandSilent(`${at}smuggler_g] at @s run ${garde('smugglers', '~ ~ ~', '', Math.random() < 0.6)}`)
     s.runCommandSilent(`${at}smuggler_chief] at @s run ${capitaine('smugglers', '~ ~ ~', '')}`)
     let hall = 'entity @e[type=marker,tag=banquet_table,distance=..48]'
-    s.runCommandSilent(`${at}corrino_g] at @s if ${hall} run ${garde('corrino', '~ ~ ~', ',"dune_host"', false)}`)
-    s.runCommandSilent(`${at}corrino_g] at @s unless ${hall} run ${garde('corrino', '~ ~ ~', '', false)}`)
+    s.runCommandSilent(`${at}corrino_g] at @s if ${hall} run ${sardaukar(garde('corrino', '~ ~ ~', ',"dune_host"', false), p)}`)
+    s.runCommandSilent(`${at}corrino_g] at @s unless ${hall} run ${sardaukar(garde('corrino', '~ ~ ~', '', false), p)}`)
     s.runCommandSilent(`${at}alia_g] at @s run ${garde('fremen', '~ ~ ~', '', Math.random() < 0.4)}`)
     s.runCommandSilent(`${at}ruins_g] at @s run ${garde('fremen', '~ ~ ~', '', Math.random() < 0.3)}`)
     s.runCommandSilent(`${at}keep_g] at @s run ${garde('fremen', '~ ~ ~', '', Math.random() < 0.3)}`)

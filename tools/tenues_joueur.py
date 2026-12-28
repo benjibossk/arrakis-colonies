@@ -26,13 +26,14 @@ REFS.update({j: ('er_'+j, 'errants', j) for j in ERRANTS})
 REFS['swordmaster'] = ('pn_armsmaster', 'pnj', 'armsmaster')   # the hired armsmaster of pnj_dune.py, sold by nobody: given to a pupil
 REFS['swordmaster_hk'] = ('pn_armsmasterhk', 'pnj', 'armsmasterhk')
 REFS['suk_doctor'] = ('pn_sukdoctor', 'pnj', 'sukdoctor')      # the coat of the Suk School (recipe: dune_props4.js)
+REFS.update(kaitain=('co_kaitain', 'corrino', 'kaitainguard'), salusa=('co_salusa', 'corrino', 'salusaguard'))   # sardaukar_tenues.py
 COLS = ('er_facedancer', 'er_matre')                       # bare heads: the hood thrown back or the high collar is the head piece
 SLOTS = ('helmet', 'chestplate', 'leggings', 'boots')
 TROIS = ('helmet', 'chestplate', 'leggings')
-ICONES = dict(atreides=TROIS, harkonnen=TROIS, corrino=TROIS, smugglers=TROIS, bene_gesserit=('helmet',), stillsuit=SLOTS, swordmaster=SLOTS, swordmaster_hk=SLOTS, suk_doctor=SLOTS, **{j: SLOTS for j in ERRANTS})   # icons taken from the outfit; armures_dune.py draws the others
+ICONES = dict(atreides=TROIS, harkonnen=TROIS, corrino=TROIS, smugglers=TROIS, bene_gesserit=('helmet',), stillsuit=SLOTS, swordmaster=SLOTS, swordmaster_hk=SLOTS, suk_doctor=SLOTS, kaitain=SLOTS, salusa=SLOTS, **{j: SLOTS for j in ERRANTS})   # icons taken from the outfit; armures_dune.py draws the others
 PEAUX = ('peau', 'peau_h', 'peau_c', 'peau_f')            # NPC skin: nose, ears
 GROW = .33                                                # shell: just above the outer layer of a player skin (.25)
-FERMES = ('atreides', 'harkonnen', 'corrino', 'fishcommander')   # closed helmets: the outer head layer of the skin is hidden
+FERMES = ('atreides', 'harkonnen', 'corrino', 'fishcommander', 'kaitain', 'salusa')   # closed helmets: the outer head layer of the skin is hidden
 TAILLE, BOTTE = 8.9, 5.9                                  # a body part starting lower hangs from the belt; a leg part starting lower is the boot
 
 
@@ -125,6 +126,8 @@ def modeles():
         elif h == 'pn':
             import pnj_dune as N
             g = next(n for n in N.GENS if N.job(n) == cl); N.GENS[g][0](r); peau = N.peau(g)
+        elif cl in ('kaitain', 'salusa'):
+            import sardaukar_tenues as S; r, peau = S.modele(cl)
         else:
             H.bg_robe(r, H.P[h], cl in H.BG_CL) if h == 'bg' else H.CL[cl](r, H.P[h], h)
             peau = H.base(h, cl, 'a', False)
@@ -150,7 +153,8 @@ def repli(fac):
     """flat fallback of a late era set (shown only if its relief is missing): the clothes painted on the skin of the NPC"""
     import habitants_dune as H, errants_dune as E
     import pnj_dune                                            # registers the palette of the armsmaster
-    pal = dict(swordmaster='sm', swordmaster_hk='smh', suk_doctor='sk').get(fac) or E.METIERS[fac][1]; peau = H.base(pal, 'garde', 'a', False); l1, l2 = Image.new('RGBA', (64, 32)), Image.new('RGBA', (64, 32))
+    import sardaukar_tenues                                    # and of the court and Salusa Sardaukar
+    pal = dict(swordmaster='sm', swordmaster_hk='smh', suk_doctor='sk', kaitain='sdk', salusa='sds').get(fac) or E.METIERS[fac][1]; peau = H.base(pal, 'garde', 'a', False); l1, l2 = Image.new('RGBA', (64, 32)), Image.new('RGBA', (64, 32))
     for z in ((16, 16, 40, 32), (40, 16, 56, 27)): l1.paste(peau.crop(z), z[:2])
     l1.paste(peau.crop((0, 28, 16, 32)), (0, 28)); l2.paste(peau.crop((0, 16, 16, 28)), (0, 16)); l2.paste(peau.crop((16, 28, 40, 32)), (16, 28))
     tissu = H.rgb(E.MAT[H.P[pal]['a']])+(255,)

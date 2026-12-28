@@ -203,7 +203,9 @@
    "child": "co_enfant",
    "citizen": "co_civil",
    "settler": "co_civil",
-   "guardsardaukar": "shieldmaiden"
+   "guardsardaukar": "shieldmaiden",
+   "kaitainguard": "co_kaitain",
+   "salusaguard": "co_salusa"
   },
   "contrebande": {
    "defaut": "ct_civil",
