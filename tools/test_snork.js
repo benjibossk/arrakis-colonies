@@ -45,6 +45,21 @@ for (const f of fs.readdirSync(path.join(root, 'server/kubejs/assets/dune/lang')
   assert(lang['dune.snk.air'].includes('%s'), f + ' air without its number')
 }
 
+// The worm still finds the buried: over sand from under it, not under a roof nor in the rock
+const survival = read('server/kubejs/server_scripts/dune_survival.js')
+const overSand = new Function('SAND', survival.match(/function overSand\(player\) \{[\s\S]*?\r?\n\}/)[0] + '\nreturn overSand')(env.SAND)
+const stands = (y, vehicle, o = {}) => {
+  const id = h => h == o.roof ? 'minecraft:stone' : h > 90 ? 'minecraft:air' : o.ground || 'minecraft:sand'
+  const block = h => ({ pos: { y: h }, id: id(h), offset: (x, dy) => block(h + dy) })
+  return { vehicle, block: block(Math.floor(y)), level: { canSeeSky: pos => { for (let h = pos.y; h < 120; h++) if (!id(h).endsWith('air')) return false; return true } } }
+}
+const under = { type: 'dune_worms:sandsnork' }
+assert.strictEqual(overSand(stands(91, null)), true, 'standing on the sand')
+assert.strictEqual(overSand(stands(89.7, under)), true, 'the worm loses whoever is buried')
+assert.strictEqual(overSand(stands(89.7, under, { roof: 100 })), false, 'buried under a roof')
+assert.strictEqual(overSand(stands(89.7, under, { ground: 'minecraft:stone' })), false)
+assert.strictEqual(overSand(stands(89.7, null)), false, 'in the ground without a sandsnork')
+
 // Both models are in relief
 const src = 'mods-src/dune-worms/src/main/'
 for (const f of ['server/kubejs/assets/dune/models/item/sand_snorkel.json', src + 'resources/assets/dune_worms/models/item/sand_mound.json']) {
