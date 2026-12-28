@@ -502,6 +502,22 @@ This is the one large addition with a lasting change of land. The page says it p
 
 **Risks:** the largest work of this list. If time is short, build three districts and count 60 %. Must be agreed with C7 and D9 before the first block.
 
+#### Addition 7, built (not yet tried in the game)
+
+All five districts, the five steps each, `/dune_giedi`, closed until an operator opens it. `dune_giedi_engine.js`, `dune_giedi.js`, `tools/giedi_text.py`, `tools/test_giedi.js`.
+
+- **Survey:** eight posts, three to name. One rule per district: a map printed upside down, statements that compare two places, one source that lies in all it says, exactly two false statements, pairs with one true and one false. A wrong name draws the statements again.
+- **Break the hold:** guards at each post. The right post first halves the others; a wrong one first brings a captain (except in the quarters).
+- **Take apart:** boiler gauges, a lock grid, three tanks, a shunting yard, an order of levers read from inscriptions. Too wrong and the ground burns or floods and the machine starts again. Then the scrap, then *take it all apart* or *keep the heart*.
+- **Plant and settle:** oil cells to lay with soil, saplings by ground (a small deduction), four basins; then a shelter per group (beds under a roof, two doors, walls) and goods in its barrel.
+- **Lasting:** a forest in three stages over game days, a name from a list, a length of rail. In era 5 one tree in three falls (not in the reserve) and two forests or more send the veterans of D9.
+
+Differences from the plan above: no `tools/place_giedi_districts.py`, the group marks each district on natural ground (64 x 64, outside claims) instead of the present structures; the other-owner variant is read from the Harkonnens having won the war; the rail is a short length inside the district; no metal from addition 2; nothing existing is replaced, every block is put in free air and taken back by `reset`.
+
+Length, one player, a guess from the rates of the recount and not measured: about **3.5 h** knowing the way with the goods at hand, **6 to 7 h** the first time, forest growth not counted. Most of it is puzzles and building; fighting is about half an hour, far under the plan's share for a fighter.
+
+Ours: the districts, the machines, the valves, the choice to keep a machine, the names. From the books (W): Giedi Prime as the industrial world of House Harkonnen, its handing to people of Caladan, the name Gammu given by Gurney Halleck, veterans gathered there by Miles Teg.
+
 ---
 
 ### Addition 8. Garrisons that learn
