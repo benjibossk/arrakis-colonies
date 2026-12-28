@@ -6,7 +6,6 @@
 const BLADE_DEMO = 400          // ticks a lesson watched lasts
 const BLADE_GUARD_REST = 100    // ticks between two guards used outside a bout
 const BLADE_GUARD_SHARE = 0.5   // share of a blow that still gets through such a guard
-const BLADE_SQUAD_SHARE = 0.75  // the same for a soldier of ours beside a Swordmaster
 const BLADE_ORDER = ['cut', 'measure', 'heel', 'slow', 'roof', 'still']
 const bladeMem = { st: null, bouts: {}, demos: {}, track: {}, rest: {}, drug: {} }
 
@@ -85,7 +84,7 @@ function bladeCard(s, p) {
   }
   bladeButtons(s, p, BLADE_CUPS.map((c, i) => i).filter(i => !bladeCupWhy(book, i) && !book.cups[i]).map(i => dvButton('blade.button.cup', 'yellow', '/dune_blade cup ' + (i + 1), TO('blade.cup.' + (i + 1)))))
   bladeButtons(s, p, won.map(i => dvButton('blade.button.again', 'dark_gray', '/dune_blade again ' + i, String(i))))
-  if (book.rank && !book.pupil) bladeButtons(s, p, [dvButton('blade.button.pupil', 'light_purple', '/dune_blade pupil')])
+  if (book.rank) bladeAfterCard(s, p, book)
 }
 
 // ---------- finding, watching, asking ----------
@@ -147,7 +146,7 @@ function bladeDemoEnd(s, id) {
   if (d.en.isAlive()) d.en.discard()
 }
 // left by a restart: dune_duel.js sweeps it away
-function bladeStray(en) { return en.getTags().contains('dune_blade_show') == true && !Object.keys(bladeMem.demos).some(id => bladeMem.demos[id].uuid == String(en.uuid)) }
+function bladeStray(en) { return bladeStrayBody(en) || (en.getTags().contains('dune_blade_show') == true && !Object.keys(bladeMem.demos).some(id => bladeMem.demos[id].uuid == String(en.uuid))) }
 // every two seconds another style: sign and move, above half health first
 function bladeDemoTick(s, id, d) {
   const p = s.players.find(q => String(q.uuid) == id), age = s.tickCount - d.from
@@ -258,19 +257,6 @@ function bladePick(s, p, k) {
   delete bladeMem.drug[id]
   book.tries = (book.tries || 0) + 1
   bladeSave(s)
-}
-
-function bladePupil(s, p) {
-  const st = bladeLoad(s), book = bladeOf(s, p)
-  if (!st.open) return bladeNo(p, 'closed')
-  if (!book.rank) return bladeNo(p, 'rank')
-  if (book.pupil) return bladeNo(p, 'pupil')
-  const home = companyBarracks(s, p).find(c => c.level > 0)
-  if (!home) return bladeNo(p, 'barracks')
-  vetTeach(s, home.id)
-  book.pupil = home.id
-  bladeSave(s)
-  p.tell(TR('blade.pupil').color('light_purple'))
 }
 
 // ---------- the clock ----------
@@ -406,10 +392,7 @@ EntityEvents.beforeHurt(e => {
   if (!foe.isPlayer() && duelIsFoe(foe) && Object.keys(bladeMem.bouts).some(id => bladeMem.bouts[id].en.uuid == foe.uuid)) return e.cancel()
   if (foe.isPlayer() || !foe.getHealth || shieldIsShot(e.source)) return
   if (v.isPlayer()) return bladeGuarded(e, v, foe)
-  if (v.getTags().contains('dune_front_ours') == true) {
-    let st = bladeLoad(v.server)
-    if (joueurs(v.server).some(p => (st.p[String(p.uuid)] || {}).rank && p.distanceToEntity(v) <= 16)) e.damage = e.damage * BLADE_SQUAD_SHARE
-  }
+  if (v.getTags().contains('dune_front_ours') == true) return bladeSquadGuard(e, v, foe)
 })
 
 function bladeClear(s, id) {
@@ -471,6 +454,7 @@ ServerEvents.commandRegistry(e => {
     .then(numbered('cup', 3, (s, p, n) => bladeCup(s, p, n - 1, false)))
     .then(numbered('pick', 3, (s, p, n) => bladePick(s, p, n - 1)))
     .then(C.literal('pupil').executes(later(bladePupil)))
+    .then(BLADE_ORDER.reduce((node, g) => node.then(C.literal(g).executes(later((s, p) => bladeDrill(s, p, g)))), C.literal('drill')))
     .then(C.literal('on').requires(op).executes(later((s, p) => bladeSwitch(s, p, true))))
     .then(C.literal('off').requires(op).executes(later((s, p) => bladeSwitch(s, p, false))))
     .then(numbered('test', 15, bladeTest).requires(op))
