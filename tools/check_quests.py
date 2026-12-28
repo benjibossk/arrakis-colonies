@@ -78,6 +78,9 @@ def load_scripts():
             m = re.search(r'const %s = \{(.*?)\}' % table, src, re.S)
             if m:
                 items.update('dune:' + prefix + k for k in re.findall(r'(\w+)\s*:', m[1]))
+        # the outfits: DUNE_ARMURES.<family>, four pieces each
+        for family in re.findall(r'^DUNE_ARMURES\.(\w+) = \{', src, re.M):
+            items.update('dune:%s_%s' % (family, piece) for piece in ('helmet', 'chestplate', 'leggings', 'boots'))
     for path in glob.glob(os.path.join(KJS, 'data', '*', 'dimension', '*.json')):
         p = path.replace('\\', '/').split('/')
         dimensions.add(p[-3] + ':' + p[-1][:-5])
