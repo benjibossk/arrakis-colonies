@@ -205,11 +205,22 @@ public class WormChainEntity extends AbstractWormController {
         return 0;
     }
 
+    /**
+     * Where the chain itself stands: at the tail, or under the rider when there is one. The tail trails up to
+     * 150 blocks behind, out of the simulated area on many servers: the chain stopped there and threw its rider.
+     */
+    private net.minecraft.world.entity.Entity anchor() {
+        for (int i = segmentCount - 1; i > 0; i--) {
+            if (segments.get(i) != null && !segments.get(i).getPassengers().isEmpty()) return segments.get(i);
+        }
+        return segments.get(0);
+    }
+
     private void fikBehavior() {
         // keep position on root
         // update upVector for every tick
         if (!segments.isEmpty()) {
-            setPos(segments.get(0).position());
+            setPos(anchor().position());
             Vec3 rootToEnd = (segments.get(segmentCount-1).position().subtract(segments.get(0).position())).cross(new Vec3(0,0,1));
             for(int i=0; i<this.segmentCount; i++) {
                 if(segments.get(i) != null) {

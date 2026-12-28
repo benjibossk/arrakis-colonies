@@ -16,6 +16,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -100,7 +101,8 @@ public class SandsnorkEntity extends Entity {
             player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, SURPRISE, 1, false, false));
         }
         puff();
-        discard();
+        // not discarded here: the game asks a vehicle that is still there where to put the rider down
+        // (getDismountLocationForPassenger), and leaves them under the sand otherwise. tick() clears it.
     }
 
     @Override
@@ -110,7 +112,13 @@ public class SandsnorkEntity extends Entity {
 
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
-        return new Vec3(getX(), getY() + DEPTH, getZ());
+        Vec3 out = new Vec3(getX(), getY() + DEPTH, getZ());
+        // the sand may have piled up meanwhile (storm, a block set down on the mound)
+        for (int up = 0; up < 4; up++) {
+            Vec3 spot = out.add(0, up, 0);
+            if (level().noCollision(passenger, passenger.getDimensions(Pose.STANDING).makeBoundingBox(spot))) return spot;
+        }
+        return out;
     }
 
     @Override

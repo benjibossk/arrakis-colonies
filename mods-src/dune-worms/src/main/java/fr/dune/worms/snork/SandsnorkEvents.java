@@ -1,6 +1,7 @@
 package fr.dune.worms.snork;
 
 import fr.dune.worms.DuneWorms;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.UseAnim;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -8,6 +9,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -36,6 +38,12 @@ public final class SandsnorkEvents {
     @SubscribeEvent
     public static void leave(PlayerEvent.PlayerLoggedOutEvent event) {
         if (SandsnorkEntity.buried(event.getEntity())) event.getEntity().stopRiding();
+    }
+
+    /** They breathe through the tube: the sand around them does not choke them. */
+    @SubscribeEvent
+    public static void choke(LivingIncomingDamageEvent event) {
+        if (event.getSource().is(DamageTypes.IN_WALL) && SandsnorkEntity.buried(event.getEntity())) event.setCanceled(true);
     }
 
     /** The worm, a blast, a blade: whatever hurts throws them out. */

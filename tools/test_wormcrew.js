@@ -35,7 +35,7 @@ function game() {
   const server = {
     tickCount: 0, getPlayer: id => players[id] || null,
     scheduleInTicks: (n, f) => later.push({ at: server.tickCount + n, f }),
-    getLevel: () => ({ getEntity: id => chains[id] })
+    getLevel: () => ({ getEntity: id => { if (typeof id != 'number') throw new Error('Cannot convert ' + id + ' to int'); return null } })
   }
   const player = name => {
     const p = entity('minecraft:player', 0)
@@ -250,5 +250,17 @@ function game() {
   assert.strictEqual(mine.x, a.x, 'he gets down beside the rider')
   assert.deepStrictEqual(mine.orders, ['follow'])
   assert.ok(!Object.keys(t.g.men()).length)
+  // the minute's sweep keeps the living worms and forgets the dead ones
+  w.alive = true
+  t.g.worms().w = { breath: 5, marks: [], goads: 0, ready: 0, chain: w }
+  t.tick(1200)
+  assert.ok(t.g.worms().w, 'a living worm forgotten: it would be fresh again')
+  w.alive = false
+  t.tick(1200)
+  assert.ok(!t.g.worms().w, 'a dead worm is kept for ever')
+}
+{
+  const f = file('mods-src/dune-worms/src/main/java/fr/dune/worms/entity/IK/worm/WormChainEntity.java')
+  assert.ok(/setPos\(anchor\(\)\.position\(\)\)/.test(f) && /anchor\(\) \{[\s\S]{0,160}getPassengers/.test(f), 'the chain waits at the tail, out of the simulated area, and the ride breaks')
 }
 console.log('worm crew: ok')
