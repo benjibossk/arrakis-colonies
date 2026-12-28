@@ -31,10 +31,13 @@ import net.minecraft.world.phys.Vec3;
 public class SandsnorkEntity extends Entity {
     /** How far under the surface the feet are: the eyes (1.62) stay a third of a block above it. */
     public static final double DEPTH = 1.3;
-    private static final int LIE_IN_WAIT = 100, COOLDOWN = 600, SURPRISE = 100;
+    private static final int LIE_IN_WAIT = 100, COOLDOWN = 600, SURPRISE = 100, WATCH = 40;
 
     private int air;
     private Item item;
+    /** Who has just come out, watched for WATCH ticks: nobody is left under the sand. */
+    private ServerPlayer leaver;
+    private int watch;
 
     public SandsnorkEntity(EntityType<? extends SandsnorkEntity> type, Level level) {
         super(type, level);
@@ -80,6 +83,11 @@ public class SandsnorkEntity extends Entity {
     public void tick() {
         super.tick();
         if (level().isClientSide()) return;
+        if (leaver != null && getPassengers().isEmpty()) {
+            if (--watch < 0 || leaver.isRemoved() || !leaver.isAlive() || leaver.isPassenger()) discard();
+            else if (under(leaver)) lift(leaver);
+            return;
+        }
         if (!(getFirstPassenger() instanceof ServerPlayer player) || !player.isAlive()) {
             discard();
             return;
@@ -101,8 +109,25 @@ public class SandsnorkEntity extends Entity {
             player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, SURPRISE, 1, false, false));
         }
         puff();
+        // some ways out (a vehicle taken away, removeVehicle) leave the rider where they are
+        if (player.isAlive() && under(player)) lift(player);
+        leaver = player;
+        watch = WATCH;
         // not discarded here: the game asks a vehicle that is still there where to put the rider down
         // (getDismountLocationForPassenger), and leaves them under the sand otherwise. tick() clears it.
+    }
+
+    /** Still in the hole: over this mound, with the feet under its surface. */
+    private boolean under(ServerPlayer player) {
+        return player.level() == level() && Math.abs(player.getX() - getX()) < 1 && Math.abs(player.getZ() - getZ()) < 1
+                && player.getY() < getY() + DEPTH - 0.2 && player.getY() > getY() - 3
+                && !level().noCollision(player, player.getDimensions(Pose.STANDING).makeBoundingBox(player.position()));
+    }
+
+    private void lift(ServerPlayer player) {
+        Vec3 out = getDismountLocationForPassenger(player);
+        player.setPos(out.x, out.y, out.z);
+        if (player.connection != null) player.connection.teleport(out.x, out.y, out.z, player.getYRot(), player.getXRot());
     }
 
     @Override
