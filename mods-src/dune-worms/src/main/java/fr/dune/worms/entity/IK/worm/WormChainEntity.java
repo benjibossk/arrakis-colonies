@@ -14,6 +14,7 @@ import fr.dune.worms.item.ModItems;
 import fr.dune.worms.network.ShakePayload;
 import fr.dune.worms.network.WakePayload;
 import fr.dune.worms.wake.WormWakes;
+import fr.dune.worms.decoy.ShieldDecoy;
 import fr.dune.worms.water.WaterGrid;
 import fr.dune.worms.sound.ModSounds;
 import net.minecraft.ChatFormatting;
@@ -568,6 +569,8 @@ public class WormChainEntity extends AbstractWormController {
     private void shieldRage() {
         if (rageTicks > 0) rageTicks--;
         if (tickCount % 20 != 1 || mounted || escaping) return;
+        // a buried lure hums louder than any bearer
+        if (thumperTarget != null && ShieldDecoy.humming(level(), thumperTarget)) return;
         Player bearer = null;
         double closest = SHIELD_RANGE * SHIELD_RANGE;
         for (Player p : level().players()) {
@@ -600,6 +603,26 @@ public class WormChainEntity extends AbstractWormController {
         aggroTargetEntity = null;
         noTargetEscapeTimer = 0;
         isChasing = false;
+    }
+
+    /** A shield humming under the sand (fr.dune.worms.decoy): the worm comes for it, enraged, whoever is there. */
+    public boolean provoke(Vec3 spot) {
+        if (mounted || escaping) return false;
+        if (!isDrawnTo(spot)) {
+            // already on another lure: that one keeps it
+            if (thumperTarget != null && ShieldDecoy.humming(level(), thumperTarget)) return false;
+            playSound(ModSounds.WORM_SPAWN.get(), 100, 0.7f * pickWormSize().pitch);
+            thumperTarget = spot;
+            isChasing = false;
+        }
+        aggroTargetEntity = null;
+        rageTicks = CALM_TICKS;
+        noTargetEscapeTimer = 0;
+        return true;
+    }
+
+    public boolean isDrawnTo(Vec3 spot) {
+        return !mounted && !escaping && spot.equals(thumperTarget);
     }
 
     /** For the scripts: the worm gives up its hunt and dives for good. False if it is ridden or maddened by a shield. */
@@ -824,6 +847,7 @@ public class WormChainEntity extends AbstractWormController {
 
     private Vec3 getTargetedObjectPos() {
         if(thumperTarget != null) {
+            if (ShieldDecoy.humming(level(), thumperTarget)) return thumperTarget;
             BlockEntity thumper = this.level().getBlockEntity(BlockPos.containing(thumperTarget.x, thumperTarget.y, thumperTarget.z));
             if(thumper == null || thumper.getType() != ModBlockEntities.THUMPER_ENTITY.get()) thumperTarget = null;
             return thumperTarget;

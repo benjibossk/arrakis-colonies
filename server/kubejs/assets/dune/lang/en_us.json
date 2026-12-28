@@ -8383,5 +8383,14 @@
   "dune.wtl.no_spice": "Sand behind water gives no spice.",
   "dune.wtl.old_mod": "The worm mod is out of date: the canal will not turn the worm.",
   "dune.wtl.worm_turns": "The worm turns away from the water and dives.",
-  "item.dune.water_gauge": "Water Gauge"
+  "item.dune.water_gauge": "Water Gauge",
+  "dune.dcy.sand_only": "The shield lure only works laid on the sand of Arrakis.",
+  "dune.dcy.not_here": "Not so close to a base, a colony or a claimed land.",
+  "dune.dcy.too_many": "You cannot keep more than %s lures.",
+  "dune.dcy.placed": "Lure laid. Put sand over it to arm it, then leave.",
+  "dune.dcy.armed": "Lure buried. It hums in 10 seconds: get away.",
+  "dune.dcy.humming": "The sand hums. A maddened worm is coming.",
+  "dune.dcy.gone": "Your lure is gone.",
+  "dune.dcy.burnt": "The lure has burnt out.",
+  "block.dune.shield_decoy": "Shield Lure"
 }

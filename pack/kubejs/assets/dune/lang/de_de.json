@@ -8383,5 +8383,14 @@
   "dune.wtl.no_spice": "Sand hinter Wasser gibt kein Spice.",
   "dune.wtl.old_mod": "Der Wurm-Mod ist veraltet: der Kanal wird den Wurm nicht ablenken.",
   "dune.wtl.worm_turns": "Der Wurm weicht vor dem Wasser ab und taucht.",
-  "item.dune.water_gauge": "Wasserpegel"
+  "item.dune.water_gauge": "Wasserpegel",
+  "dune.dcy.sand_only": "Der Schildköder wirkt nur, wenn er auf dem Sand von Arrakis liegt.",
+  "dune.dcy.not_here": "Nicht so nah an einer Basis, Kolonie oder beanspruchtem Land.",
+  "dune.dcy.too_many": "Du kannst nicht mehr als %s Köder behalten.",
+  "dune.dcy.placed": "Köder gelegt. Bedecke ihn mit Sand, um ihn scharf zu machen, dann geh.",
+  "dune.dcy.armed": "Köder vergraben. In 10 Sekunden summt er: weg hier.",
+  "dune.dcy.humming": "Der Sand summt. Ein rasender Wurm kommt.",
+  "dune.dcy.gone": "Dein Köder ist verschwunden.",
+  "dune.dcy.burnt": "Der Köder ist ausgebrannt.",
+  "block.dune.shield_decoy": "Schildköder"
 }

@@ -90,7 +90,11 @@ function harvInstall(server, lvl, site) {
 
 function harvDecoy(lvl, site) {
   let b = deepBox(site)
-  try { return HarvThumper.runningBetween(lvl, site.x + b.w / 2, site.z + b.l / 2, HARV_DECOY[0], HARV_DECOY[1]) }
+  try {
+    let x = site.x + b.w / 2, z = site.z + b.l / 2
+    if (typeof dcyBetween == 'function' && dcyBetween(lvl, x, z, HARV_DECOY[0], HARV_DECOY[1])) return true // dune_lure.js
+    return HarvThumper.runningBetween(lvl, x, z, HARV_DECOY[0], HARV_DECOY[1])
+  }
   catch (err) { return false }                                              // dune_worms jar older than the pack
 }
 

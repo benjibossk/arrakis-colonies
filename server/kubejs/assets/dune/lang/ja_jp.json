@@ -8383,5 +8383,14 @@
   "dune.wtl.no_spice": "水の内側の砂からはスパイスが出ない。",
   "dune.wtl.old_mod": "ワームのMODが古い：水路ではワームをそらせない。",
   "dune.wtl.worm_turns": "サンドワームは水を避け、砂に潜った。",
-  "item.dune.water_gauge": "水位計"
+  "item.dune.water_gauge": "水位計",
+  "dune.dcy.sand_only": "シールドの囮はアラキスの砂の上に置いたときだけ働きます。",
+  "dune.dcy.not_here": "拠点、コロニー、領有地の近くには置けません。",
+  "dune.dcy.too_many": "囮は%s個までしか持てません。",
+  "dune.dcy.placed": "囮を置きました。砂をかぶせて起動し、離れてください。",
+  "dune.dcy.armed": "囮を埋めました。10秒後に唸り始めます。離れてください。",
+  "dune.dcy.humming": "砂が唸っている。怒り狂ったワームが来る。",
+  "dune.dcy.gone": "あなたの囮は消えました。",
+  "dune.dcy.burnt": "囮は燃え尽きました。",
+  "block.dune.shield_decoy": "シールドの囮"
 }

@@ -8383,5 +8383,14 @@
   "dune.wtl.no_spice": "물 안쪽의 모래에서는 스파이스가 나오지 않습니다.",
   "dune.wtl.old_mod": "모래벌레 모드가 오래되었습니다: 수로가 벌레를 돌리지 못합니다.",
   "dune.wtl.worm_turns": "모래벌레가 물을 피해 잠수합니다.",
-  "item.dune.water_gauge": "수위계"
+  "item.dune.water_gauge": "수위계",
+  "dune.dcy.sand_only": "방패 미끼는 아라키스의 모래 위에 놓아야만 작동합니다.",
+  "dune.dcy.not_here": "기지, 식민지, 점유한 땅 가까이에는 놓을 수 없습니다.",
+  "dune.dcy.too_many": "미끼는 %s개까지만 둘 수 있습니다.",
+  "dune.dcy.placed": "미끼를 놓았습니다. 모래로 덮어 작동시킨 뒤 떠나세요.",
+  "dune.dcy.armed": "미끼를 묻었습니다. 10초 뒤 울립니다. 멀리 피하세요.",
+  "dune.dcy.humming": "모래가 웅웅거립니다. 광분한 웜이 옵니다.",
+  "dune.dcy.gone": "당신의 미끼가 사라졌습니다.",
+  "dune.dcy.burnt": "미끼가 타 버렸습니다.",
+  "block.dune.shield_decoy": "방패 미끼"
 }

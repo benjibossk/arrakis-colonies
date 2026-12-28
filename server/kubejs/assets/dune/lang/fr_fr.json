@@ -8383,5 +8383,14 @@
   "dune.wtl.no_spice": "Le sable derrière l'eau ne donne pas d'épice.",
   "dune.wtl.old_mod": "Le mod du ver est trop ancien : le canal ne détournera pas le ver.",
   "dune.wtl.worm_turns": "Le ver se détourne de l'eau et replonge.",
-  "item.dune.water_gauge": "Jauge d'eau"
+  "item.dune.water_gauge": "Jauge d'eau",
+  "dune.dcy.sand_only": "Le bouclier-leurre ne sert que posé sur le sable d'Arrakis.",
+  "dune.dcy.not_here": "Pas si près d'une base, d'une colonie ou d'une terre réclamée.",
+  "dune.dcy.too_many": "Vous ne pouvez pas garder plus de %s leurres.",
+  "dune.dcy.placed": "Leurre posé. Recouvrez-le de sable pour l'armer, puis partez.",
+  "dune.dcy.armed": "Leurre enterré. Il vibre dans 10 secondes : éloignez-vous.",
+  "dune.dcy.humming": "Le sable bourdonne. Un ver enragé arrive.",
+  "dune.dcy.gone": "Votre leurre a disparu.",
+  "dune.dcy.burnt": "Le leurre est grillé.",
+  "block.dune.shield_decoy": "Bouclier-leurre"
 }

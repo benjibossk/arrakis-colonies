@@ -8383,5 +8383,14 @@
   "dune.wtl.no_spice": "Piasek za wodą nie daje przyprawy.",
   "dune.wtl.old_mod": "Mod czerwia jest przestarzały: kanał nie zawróci czerwia.",
   "dune.wtl.worm_turns": "Czerw odwraca się od wody i nurkuje.",
-  "item.dune.water_gauge": "Wodowskaz"
+  "item.dune.water_gauge": "Wodowskaz",
+  "dune.dcy.sand_only": "Wabik tarczowy działa tylko położony na piasku Arrakis.",
+  "dune.dcy.not_here": "Nie tak blisko bazy, kolonii ani zajętej ziemi.",
+  "dune.dcy.too_many": "Nie możesz mieć więcej niż %s wabików.",
+  "dune.dcy.placed": "Wabik położony. Przysyp go piaskiem, by go uzbroić, i odejdź.",
+  "dune.dcy.armed": "Wabik zakopany. Zabrzęczy za 10 sekund: uciekaj.",
+  "dune.dcy.humming": "Piasek brzęczy. Nadciąga rozwścieczony czerw.",
+  "dune.dcy.gone": "Twój wabik zniknął.",
+  "dune.dcy.burnt": "Wabik się wypalił.",
+  "block.dune.shield_decoy": "Wabik tarczowy"
 }

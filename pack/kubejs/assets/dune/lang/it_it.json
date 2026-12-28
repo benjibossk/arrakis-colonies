@@ -8383,5 +8383,14 @@
   "dune.wtl.no_spice": "La sabbia dietro l'acqua non dà spezia.",
   "dune.wtl.old_mod": "La mod del verme è vecchia: il canale non devierà il verme.",
   "dune.wtl.worm_turns": "Il verme si allontana dall'acqua e si immerge.",
-  "item.dune.water_gauge": "Indicatore d'acqua"
+  "item.dune.water_gauge": "Indicatore d'acqua",
+  "dune.dcy.sand_only": "L'esca a scudo funziona solo posata sulla sabbia di Arrakis.",
+  "dune.dcy.not_here": "Non così vicino a una base, una colonia o una terra reclamata.",
+  "dune.dcy.too_many": "Non puoi tenere più di %s esche.",
+  "dune.dcy.placed": "Esca posata. Coprila di sabbia per armarla, poi vattene.",
+  "dune.dcy.armed": "Esca sepolta. Ronzerà tra 10 secondi: allontanati.",
+  "dune.dcy.humming": "La sabbia ronza. Un verme infuriato sta arrivando.",
+  "dune.dcy.gone": "La tua esca è sparita.",
+  "dune.dcy.burnt": "L'esca si è bruciata.",
+  "block.dune.shield_decoy": "Esca a scudo"
 }

@@ -8383,5 +8383,14 @@
   "dune.wtl.no_spice": "A areia atrás da água não dá especiaria.",
   "dune.wtl.old_mod": "O mod do verme está desatualizado: o canal não vai desviar o verme.",
   "dune.wtl.worm_turns": "O verme se desvia da água e mergulha.",
-  "item.dune.water_gauge": "Medidor de água"
+  "item.dune.water_gauge": "Medidor de água",
+  "dune.dcy.sand_only": "A isca de escudo só funciona colocada na areia de Arrakis.",
+  "dune.dcy.not_here": "Não tão perto de uma base, colônia ou terra reivindicada.",
+  "dune.dcy.too_many": "Você não pode manter mais de %s iscas.",
+  "dune.dcy.placed": "Isca colocada. Cubra-a com areia para armá-la e saia.",
+  "dune.dcy.armed": "Isca enterrada. Vai zumbir em 10 segundos: afaste-se.",
+  "dune.dcy.humming": "A areia zumbe. Um verme enfurecido está vindo.",
+  "dune.dcy.gone": "Sua isca sumiu.",
+  "dune.dcy.burnt": "A isca queimou.",
+  "block.dune.shield_decoy": "Isca de escudo"
 }

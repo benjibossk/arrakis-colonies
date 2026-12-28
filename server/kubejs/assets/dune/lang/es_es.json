@@ -8383,5 +8383,14 @@
   "dune.wtl.no_spice": "La arena tras el agua no da especia.",
   "dune.wtl.old_mod": "El mod del gusano está anticuado: el canal no desviará al gusano.",
   "dune.wtl.worm_turns": "El gusano se aparta del agua y se sumerge.",
-  "item.dune.water_gauge": "Medidor de agua"
+  "item.dune.water_gauge": "Medidor de agua",
+  "dune.dcy.sand_only": "El señuelo de escudo solo sirve puesto sobre la arena de Arrakis.",
+  "dune.dcy.not_here": "No tan cerca de una base, una colonia o una tierra reclamada.",
+  "dune.dcy.too_many": "No puedes mantener más de %s señuelos.",
+  "dune.dcy.placed": "Señuelo colocado. Cúbrelo de arena para armarlo y vete.",
+  "dune.dcy.armed": "Señuelo enterrado. Zumbará en 10 segundos: aléjate.",
+  "dune.dcy.humming": "La arena zumba. Viene un gusano enfurecido.",
+  "dune.dcy.gone": "Tu señuelo ha desaparecido.",
+  "dune.dcy.burnt": "El señuelo se ha quemado.",
+  "block.dune.shield_decoy": "Señuelo de escudo"
 }
