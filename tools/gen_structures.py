@@ -86,7 +86,9 @@ SETS = {
 }
 # The places seated by their real ground (ClearOfPlacement.Footprint): (width, depth of the template, then x1, z1, x2, z2 of the
 # part that stands on it, as saved). Only sets that hold nothing published elsewhere: it moves the sites of chunks not generated yet.
-FOOTPRINT = {}
+FOOTPRINT = {
+    'wallach_school': (91, 96, 6, 6, 84, 79),
+}
 def spread(sp, sep, salt, clear, ground, foot=None):
     # our own placement (mods-src/dune-creatures): the vanilla one can stay clear of a single set only, and builds on any slope
     r, rise, low = ground
