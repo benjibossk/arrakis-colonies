@@ -18010,7 +18010,7 @@ hash = "e2f9a24a7bb7133cebf269e4dd3e1d71e6b7d31dd123b6162f255e6adf44b0c8"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops.js"
-hash = "f053116d629249b9a0817f34d0ec7c39587004e0af0d9df4af7341b1bc6d6f29"
+hash = "80ea1765cab72f426a1867d1351af65e9ca2895657ddd0b5c3d5413d21e0889c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_acts.js"
