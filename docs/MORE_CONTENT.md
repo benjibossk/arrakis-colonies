@@ -1654,3 +1654,25 @@ slabs and other partial blocks stop it like full blocks.
 **One hit on a boss** (Warden, champions, battle commander, captains) takes at most 25 before armour. By the vanilla formula, a mace with Density V after a fall of 30 blocks does more than 150 and could end the Warden (300) in two blows and a solo champion (150) in one. A netherite sword with Sharpness V does about 16 on a critical hit and is not touched.
 
 **Slow Blade** (`dune:slow_blade`, swords): +2 damage on a slow blow through a shield, and the Warden counts the blow twice. Not in the enchanting table: the Warden gives the book to each fighter while the switch is on.
+
+## A spice campaign of your own (built, never seen in game)
+
+Closed by default: an operator opens it with `/dune_spicerun on`. Not seen in the game yet. One harvest at a time on a server. Rules in `dune_spr_engine.js` (`node tools/test_spicerun.js`), game in `dune_spr.js`.
+
+**Lease.** `/dune_spicerun offer` on Arrakis draws three fields out of five, each with its bearing and distance (250 to 500 blocks): calm, rich, contested, open sand, storm edge. They differ in spice a minute, in how soon the worm hears, in the number of raids and in the flight of the carryall. 40 solari; a harvester of the smugglers is set on the sand with six soldiers of your House. One lease every 30 minutes.
+
+**Choices.** Where the six men stand (`post machine|watch|north|east|south|west|follow`), when to start, the calls of the crew (push the engines, pay off a scout, clean the filters, drive onto a richer vein, cut the engines), whether the carryall waits overhead (`carry circle`, burns spice, 110 s less to wait), and when to call it (`lift`, no sending it back).
+
+**The worm.** A working harvester draws it (owner's rule). Sign to arrival is the delay of the harvest patrols (270 s). With a man on watch the sign is called at once; without one the crew only hears it 90 s before, too late for a carryall at base (170 s). An air spotter sees the wake earlier; a thumper far away gives extra time once.
+
+**Raids** follow the number of players in the crew (+2 raiders a wave for each player after the first) and the difficulty. Raiders at the machine drain the hold unless as many men stand by it.
+
+**Pay.** Lifted: the whole hold, shared between the crew. Towed home without the carryall (`stop` before the sign, nobody near for 10 minutes, or the whole crew gone from the game for 2 minutes after the sign): half. Taken by the worm: nothing. A player with a carryall of their own can hook the machine instead: the hold is paid at the hook, and delivering it to the spaceport gives back the lease plus 20 solari. A depot (`depot`, on solid ground) helps: an anvil halves the losses to raiders, a barrel fuels the circling carryall, a hopper sorts 15% more.
+
+**Robustness.** The run is saved: a restart goes on where it was. The ground is saved before the machine is set and put back after. The machine is never set on a base or a colony. A player who is away is paid on return.
+
+**Limits.** The hired carryall is not shown, only heard. The harvester cannot be looted or built on while leased.
+
+**Testing.** `/dune_spicerun test` (operator): no fee, no rest, clock x4. `sign`, `wave`, `end` jump ahead.
+
+**Hours, computed and not measured:** about 1 h for one player (five kinds of field: a first run of each, about 15 minutes with travel, then less for a second one, weighted as in the recount). The depot is not counted.
