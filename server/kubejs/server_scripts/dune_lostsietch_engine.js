@@ -18,6 +18,7 @@ const LSI = {
   foes: 16,
   put: 120,                // blocks put or taken back in one tick
   slope: 2,                // height between the lowest and the highest column of a site
+  margin: 3,               // the rock around the walls: the site is that much larger on every side
   away: 7200000,           // ms without anybody: the place is given up
   after: 600000            // ms a finished place stands before it goes, if somebody stays in it
 }
@@ -114,22 +115,28 @@ const lsiBook = () => ({ seen: {}, paid: 0, at: null })
 const lsiFoeCount = n => Math.min(LSI.foes, 3 + 2 * (Math.max(1, Math.min(8, Math.floor(n) || 1)) - 1))
 
 // ---------- the ground ----------
-// ys: first air height of each column, row by row (w by d). Null when the site is too uneven; else the floor height.
+// ys: first air height of each column of the site (the walls and the rock around them), row by row. Null when the site is too uneven; else the floor height.
 function lsiFloor(ys) {
   let low = 1e9, high = -1e9
   ys.forEach(y => { if (y < low) low = y; if (y > high) high = y })
   return high - low > LSI.slope ? null : high
 }
-// Every block in the world, in the order of building: footing under the floor where the ground is lower, then the place.
+// the site is [x0 - margin, x0 + 17 + margin[ by [z0 - margin, z0 + 25 + margin[
+const lsiWide = () => 17 + 2 * LSI.margin
+const lsiDeep = () => 25 + 2 * LSI.margin
+// Every block in the world, in the order of building: footing under what stands on the floor where the ground is
+// lower, then the place. x0, z0: the north-west corner of the walls.
 function lsiWorld(place, site) {
-  let out = []
-  for (let z = 0; z < 25; z++) for (let x = 0; x < 17; x++)
-    for (let y = site.ys[z * 17 + x]; y < site.base; y++) out.push([site.x0 + x, y, site.z0 + z, 'create:ochrum'])
+  let out = [], m = LSI.margin
+  place.blocks.filter(b => b[1] == 0).forEach(b => {
+    for (let y = site.ys[(b[2] + m) * lsiWide() + b[0] + m]; y < site.base; y++) out.push([site.x0 + b[0], y, site.z0 + b[2], 'create:ochrum'])
+  })
   place.blocks.forEach(b => out.push([site.x0 + b[0], site.base + b[1], site.z0 + b[2], b[3]]))
-  // the steps down from the door, towards the north, as far as the ground is lower (front: first air at z -1, -2, -3)
+  // the steps down from the cleft, towards the north, as far as the ground is lower (front: first air at the three
+  // columns north of the rock)
   for (let k = 1; k <= LSI.slope + 1 && site.base - k + 1 >= site.front[k - 1]; k++) {
-    for (let y = site.front[k - 1]; y <= site.base - k; y++) out.push([site.x0 + 4, y, site.z0 - k, 'create:ochrum'])
-    out.push([site.x0 + 4, site.base - k + 1, site.z0 - k, 'create:polished_cut_tuff_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]'])
+    for (let y = site.front[k - 1]; y <= site.base - k; y++) out.push([site.x0 + 4, y, site.z0 - m - k, 'create:ochrum'])
+    out.push([site.x0 + 4, site.base - k + 1, site.z0 - m - k, 'create:polished_cut_tuff_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]'])
   }
   return out
 }
