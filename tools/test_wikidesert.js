@@ -258,7 +258,7 @@ const run = (m, n) => F.seconds(m.w, m.api, n)
     return b
   } }
   vm.runInNewContext(fs.readFileSync(require('path').join(__dirname, '../server/kubejs/startup_scripts/dune_wikidesert_items.js'), 'utf8'),
-    { StartupEvents: { registry: (kind, fn) => { if (kind == 'block') fn(registry) } } })
+    { global: {}, StartupEvents: { registry: (kind, fn) => { if (kind == 'block') fn(registry) } } })
   ok(!kept['dune:wkd_grass'].drops && !kept['dune:wkd_creosote'].drops, 'a plant that changed its soil is not taken back')
   ok(kept['dune:wkd_shoot'].drops, 'the date stone, which changes nothing, is')
 }
