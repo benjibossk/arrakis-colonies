@@ -55,6 +55,7 @@
   "dune.enfeil.won.sub": "The Okimora will never fire again.",
   "dune.enfeil.won.all": "Enfeil has fallen. The victors: %s",
   "dune.enfeil.reward": "Your share: 64 solari, 32 spice, a Synoche blade and the banner of their House.",
+  "dune.enfeil.reward.again": "Your share: 16 solari and spoils from the keep.",
   "dune.enfeil.reward.day": "You have already had your share today.",
   "dune.enfeil.home.button": "[Fly home to Arrakis]",
   "dune.enfeil.out": "A battle is being fought here. You were taken back to the spaceport.",
