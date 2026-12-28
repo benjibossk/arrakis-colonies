@@ -199,6 +199,7 @@ function arbGo(s, p, kind, n) {
     return
   }
   arbSave(s, st)
+  if (typeof arbBadge == 'function') arbBadge(p)   // dune_props3.js
   arbSay(s, run, TR('arb.named', String(p.username), arbParty(TR, d, 0), arbParty(TR, d, 1)).color('gold'))
   arbMembers(s, run).forEach(q => arbCard(s, q, run))
 }
@@ -259,6 +260,7 @@ function arbVerdict(s, p, i, sure) {
     tellArrakis(s, TR('arb.ruled', String(p.username), arbParty(TR, d, 0), arbParty(TR, d, 1), arbRuling(TR, d, ruled)).color('gold'))
   }
   arbSay(s, run, TR(res.right ? 'arb.verdict.right' : 'arb.verdict.wrong', arbRuling(TR, d, arbAnswer(d.kind, d.z))).color(res.right ? 'green' : 'red'))
+  if (res.right && typeof arbHonour == 'function') arbHonour(p)   // dune_props3.js
   if (res.bribed) p.tell(TR('arb.verdict.bribe', arbParty(TR, d, arbBriber(d))).color('light_purple'))
   arbStop(s, st, run)
   // saved as owed before anything is given: paid once, whatever happens next

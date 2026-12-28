@@ -102,5 +102,13 @@
   "item.dune.weigher_helmet": "Load Weigher Hat",
   "item.dune.weigher_chestplate": "Load Weigher Coat",
   "item.dune.weigher_leggings": "Load Weigher Leggings",
-  "item.dune.weigher_boots": "Load Weigher Boots"
+  "item.dune.weigher_boots": "Load Weigher Boots",
+  "item.dune.swordmaster_helmet": "Swordmaster Collar",
+  "item.dune.swordmaster_chestplate": "Swordmaster Vest and Harness",
+  "item.dune.swordmaster_leggings": "Swordmaster Leggings",
+  "item.dune.swordmaster_boots": "Swordmaster Boots",
+  "item.dune.swordmaster_hk_helmet": "Harkonnen Swordmaster Collar",
+  "item.dune.swordmaster_hk_chestplate": "Harkonnen Swordmaster Vest and Harness",
+  "item.dune.swordmaster_hk_leggings": "Harkonnen Swordmaster Leggings",
+  "item.dune.swordmaster_hk_boots": "Harkonnen Swordmaster Boots"
 }

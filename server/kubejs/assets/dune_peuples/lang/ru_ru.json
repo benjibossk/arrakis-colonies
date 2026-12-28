@@ -102,5 +102,13 @@
   "item.dune.weigher_helmet": "Шляпа весовщика грузов",
   "item.dune.weigher_chestplate": "Пальто весовщика грузов",
   "item.dune.weigher_leggings": "Поножи весовщика грузов",
-  "item.dune.weigher_boots": "Ботинки весовщика грузов"
+  "item.dune.weigher_boots": "Ботинки весовщика грузов",
+  "item.dune.swordmaster_helmet": "Воротник: мастер клинка",
+  "item.dune.swordmaster_chestplate": "Перевязь: мастер клинка",
+  "item.dune.swordmaster_leggings": "Поножи: мастер клинка",
+  "item.dune.swordmaster_boots": "Сапоги: мастер клинка",
+  "item.dune.swordmaster_hk_helmet": "Воротник: мастер клинка Харконненов",
+  "item.dune.swordmaster_hk_chestplate": "Перевязь: мастер клинка Харконненов",
+  "item.dune.swordmaster_hk_leggings": "Поножи: мастер клинка Харконненов",
+  "item.dune.swordmaster_hk_boots": "Сапоги: мастер клинка Харконненов"
 }

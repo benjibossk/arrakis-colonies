@@ -102,5 +102,13 @@
   "item.dune.weigher_helmet": "荷の計量人の帽子",
   "item.dune.weigher_chestplate": "荷の計量人のコート",
   "item.dune.weigher_leggings": "荷の計量人のレギンス",
-  "item.dune.weigher_boots": "荷の計量人のブーツ"
+  "item.dune.weigher_boots": "荷の計量人のブーツ",
+  "item.dune.swordmaster_helmet": "剣術師範の襟",
+  "item.dune.swordmaster_chestplate": "剣術師範の剣帯",
+  "item.dune.swordmaster_leggings": "剣術師範の脚当て",
+  "item.dune.swordmaster_boots": "剣術師範のブーツ",
+  "item.dune.swordmaster_hk_helmet": "ハルコンネン剣術師範の襟",
+  "item.dune.swordmaster_hk_chestplate": "ハルコンネン剣術師範の剣帯",
+  "item.dune.swordmaster_hk_leggings": "ハルコンネン剣術師範の脚当て",
+  "item.dune.swordmaster_hk_boots": "ハルコンネン剣術師範のブーツ"
 }

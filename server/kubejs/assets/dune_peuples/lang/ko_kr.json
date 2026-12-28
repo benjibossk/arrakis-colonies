@@ -102,5 +102,13 @@
   "item.dune.weigher_helmet": "짐 계량사 모자",
   "item.dune.weigher_chestplate": "짐 계량사 외투",
   "item.dune.weigher_leggings": "짐 계량사 각반",
-  "item.dune.weigher_boots": "짐 계량사 부츠"
+  "item.dune.weigher_boots": "짐 계량사 부츠",
+  "item.dune.swordmaster_helmet": "검술 사범 옷깃",
+  "item.dune.swordmaster_chestplate": "검술 사범 검대",
+  "item.dune.swordmaster_leggings": "검술 사범 각반",
+  "item.dune.swordmaster_boots": "검술 사범 장화",
+  "item.dune.swordmaster_hk_helmet": "하코넨 검술 사범 옷깃",
+  "item.dune.swordmaster_hk_chestplate": "하코넨 검술 사범 검대",
+  "item.dune.swordmaster_hk_leggings": "하코넨 검술 사범 각반",
+  "item.dune.swordmaster_hk_boots": "하코넨 검술 사범 장화"
 }

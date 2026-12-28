@@ -322,7 +322,9 @@
    "baron": "pn_baron",
    "feyd": "pn_feyd",
    "fenring": "pn_fenring",
-   "mentatmaster": "pn_mentatmaster"
+   "mentatmaster": "pn_mentatmaster",
+   "armsmaster": "pn_armsmaster",
+   "armsmasterhk": "pn_armsmasterhk"
   },
   "fremenwar": {
    "defaut": "fw_garde",

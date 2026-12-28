@@ -102,5 +102,13 @@
   "item.dune.weigher_helmet": "Hut des Lastenwiegers",
   "item.dune.weigher_chestplate": "Mantel des Lastenwiegers",
   "item.dune.weigher_leggings": "Beinschutz des Lastenwiegers",
-  "item.dune.weigher_boots": "Stiefel des Lastenwiegers"
+  "item.dune.weigher_boots": "Stiefel des Lastenwiegers",
+  "item.dune.swordmaster_helmet": "Kragen: Schwertmeister",
+  "item.dune.swordmaster_chestplate": "Wehrgehänge: Schwertmeister",
+  "item.dune.swordmaster_leggings": "Beinschutz: Schwertmeister",
+  "item.dune.swordmaster_boots": "Stiefel: Schwertmeister",
+  "item.dune.swordmaster_hk_helmet": "Kragen: Harkonnen-Schwertmeister",
+  "item.dune.swordmaster_hk_chestplate": "Wehrgehänge: Harkonnen-Schwertmeister",
+  "item.dune.swordmaster_hk_leggings": "Beinschutz: Harkonnen-Schwertmeister",
+  "item.dune.swordmaster_hk_boots": "Stiefel: Harkonnen-Schwertmeister"
 }

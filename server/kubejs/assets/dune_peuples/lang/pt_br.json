@@ -102,5 +102,13 @@
   "item.dune.weigher_helmet": "Chapéu de pesador de cargas",
   "item.dune.weigher_chestplate": "Casaco de pesador de cargas",
   "item.dune.weigher_leggings": "Calças de pesador de cargas",
-  "item.dune.weigher_boots": "Botas de pesador de cargas"
+  "item.dune.weigher_boots": "Botas de pesador de cargas",
+  "item.dune.swordmaster_helmet": "Gola de mestre de armas",
+  "item.dune.swordmaster_chestplate": "Talabarte de mestre de armas",
+  "item.dune.swordmaster_leggings": "Grevas de mestre de armas",
+  "item.dune.swordmaster_boots": "Botas de mestre de armas",
+  "item.dune.swordmaster_hk_helmet": "Gola de mestre de armas Harkonnen",
+  "item.dune.swordmaster_hk_chestplate": "Talabarte de mestre de armas Harkonnen",
+  "item.dune.swordmaster_hk_leggings": "Grevas de mestre de armas Harkonnen",
+  "item.dune.swordmaster_hk_boots": "Botas de mestre de armas Harkonnen"
 }
