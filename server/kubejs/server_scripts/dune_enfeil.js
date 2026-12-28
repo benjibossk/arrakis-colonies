@@ -211,7 +211,7 @@ function enfPadSet(s, at) {
 function enfOnPad(p, pad, far) {
   return String(p.level.dimension) == 'dune:arrakis' && Math.abs(p.y - pad.y) < 16 && Math.hypot(p.x - pad.x, p.z - pad.z) < far
 }
-const enfPadGreeted = {}       // uuid -> already shown the call button during this visit
+const enfPadGreeted = {}       // uuid -> the button already shown during this visit: 'call' or 'join'
 ServerEvents.tick(e => {
   const s = e.server
   if (s.tickCount % 40 != 0) return
@@ -226,8 +226,14 @@ ServerEvents.tick(e => {
     }
     const id = dvId(p)
     if (!enfOnPad(p, pad, 8)) { if (!enfOnPad(p, pad, 32)) delete enfPadGreeted[id]; return }
-    if (enfPadGreeted[id] || enfRun || getFaction(p) != 'fremen' || !(s.persistentData.getInt('dune_war_won_fremen') > 0)) return
-    enfPadGreeted[id] = true
+    if (enfRun) {   // a war party is forming or fighting: whoever steps onto the esplanade may still join it
+      if (enfPadGreeted[id] == 'join' || enfRun.members[id] || enfRun.step > 3 || !enfFriend(p)) return
+      enfPadGreeted[id] = 'join'
+      dvTellraw(s, p, [dvButton('enfeil.join.button', 'green', '/dune_enfeil join')])
+      return
+    }
+    if (enfPadGreeted[id] == 'call' || getFaction(p) != 'fremen' || !(s.persistentData.getInt('dune_war_won_fremen') > 0)) return
+    enfPadGreeted[id] = 'call'
     p.tell(TR('enfeil.pad.here').color('gold'))
     enfOffer(s, p)
   })
@@ -280,7 +286,8 @@ function enfCall(s, p) {
 function enfJoin(s, p) {
   const run = enfRun
   if (!run) { p.tell(TR('enfeil.none').color('gray')); return }
-  if (run.members[dvId(p)] && (run.step == 0 || String(p.level.dimension) == ENF_DIM)) return
+  // already there: nothing to do. In the dimension but at its port, a member still has to be taken to the battle
+  if (run.members[dvId(p)] && (run.step == 0 || (String(p.level.dimension) == ENF_DIM && enfZone(run.f, p.x, p.z, 40)))) return
   if (!enfFriend(p)) { p.tell(TR('enfeil.call.friend', ENF_TRUST).color('red')); return }
   if (!run.members[dvId(p)] && run.step > 3) { p.tell(TR('enfeil.call.late').color('red')); return }
   if (!enfNear(s, p, !!run.members[dvId(p)])) { enfAway(s, p); return }
@@ -836,6 +843,16 @@ ServerEvents.loaded(e => {
 PlayerEvents.loggedIn(e => {
   const p = e.player, s = e.server
   s.scheduleInTicks(40, () => {
+    const id = dvId(p), run = enfRun
+    if (run && run.step > 0 && run.members[id] && String(p.level.dimension) == ENF_DIM && !p.isCreative()) {
+      // back into a battle that still goes on, without a button that another message could hide.
+      // Whoever fell waits for the end of the count: enfTick puts them back on their feet
+      if (run.down[id] != null) { if (run.down[id] > run.fight) p.tell(TR('enfeil.down', Math.ceil((run.down[id] - run.fight) / 20)).color('red')); return }
+      enfUp(s, p)
+      if (run.step == 1) enfHold(s, p, run)
+      else { graceful(s, p); enfMove(s, p, enfReturn(run), enfYaw(run.f)) }
+      return
+    }
     const down = p.persistentData.getBoolean('enf_down')
     enfUp(s, p)
     if (!enfRun || !enfRun.members[dvId(p)]) s.runCommandSilent(`clear ${p.username} dune:stone_burner`)
