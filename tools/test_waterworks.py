@@ -116,9 +116,10 @@ def passable(st):
     return st is None or name(st) in ('minecraft:air', 'dune:glowglobe') or name(st).endswith(('_door', 'ladder', 'hand_crank')) or name(st) == 'minecraft:water'
 
 
-def walk(b, start, ground=None):
+def walk(b, start, ground=None, jump=True):
     """Cells reached on foot: one block up, three down, one block jumped over, swimming, ladders.
-    ground: everything under this height and outside the template is sand."""
+    ground: everything under this height and outside the template is sand.
+    jump=False: walking only, one goes up by a stair (from its low side) or a bottom slab."""
     mn = [min(k[i] for k in b) - 3 for i in range(3)]; mx = [max(k[i] for k in b) + 3 for i in range(3)]
     def at(x, y, z):
         st = b.get((x, y, z))
@@ -130,6 +131,10 @@ def walk(b, start, ground=None):
         if here and (water(here) or here.split('[')[0].endswith('ladder')): return True
         below = at(x, y - 1, z)
         return below is not None and (not passable(below) or water(below) or 'ladder' in below or (ground is not None and y == ground))
+    def step(q, dx, dz):
+        st = at(q[0], q[1] - 1, q[2]) or ''
+        high = {(1, 0): 'east', (-1, 0): 'west', (0, 1): 'south', (0, -1): 'north'}[(dx, dz)]
+        return ('_stairs' in st and f'facing={high}' in st and 'half=bottom' in st) or ('_slab' in st and 'type=bottom' in st)
     seen, todo = {start}, [start]
     while todo:
         x, y, z = todo.pop()
@@ -139,9 +144,10 @@ def walk(b, start, ground=None):
         for dx, _, dz in SIDES:
             for dy in (1, 0, -1, -2, -3):
                 if dy == 1 and not passable(at(x, y + 2, z)): continue
+                if dy == 1 and not jump and not step((x + dx, y + 1, z + dz), dx, dz): continue
                 if dy < 0 and not all(passable(at(x + dx, h, z + dz)) for h in range(y + dy + 2, y + 2)): continue   # no drop through a floor
                 moves.append((x + dx, y + dy, z + dz))
-            if passable(at(x + dx, y, z + dz)) and passable(at(x + dx, y + 1, z + dz)) and passable(at(x + dx, y + 2, z + dz)):
+            if jump and passable(at(x + dx, y, z + dz)) and passable(at(x + dx, y + 1, z + dz)) and passable(at(x + dx, y + 2, z + dz)):
                 moves.append((x + 2 * dx, y, z + 2 * dz))
         for q in moves:
             if q not in seen and all(mn[i] <= q[i] <= mx[i] for i in range(3)) and stand(*q): seen.add(q); todo.append(q)

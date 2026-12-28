@@ -3,8 +3,11 @@ No film shows it: the shape is ours, after real slot canyons, rock-cut villages 
 is only the cleft; its door hides behind a bend. The hangar opens to the west, under a brow of rock and behind a fin
 that stands free in front of it. Inside: the common room, the spice store, the workshop, the chief's office over the
 passage with a slit that watches the hangar, and a narrow back way out to the north.
-54 x 42, 21 high. Usage: python -X utf8 tools/place_smugglers_hollow.py [outdir]
-x east, z south. Template layer 0 is the floor, one under the feet."""
+The ridge stands on a foot of broken rock and fallen blocks, ragged in outline, that runs out under the sand and goes
+down DEEP layers where the ground lies lower: the worldgen shapes no terrain round it (a beard would raise a square).
+Usage: python -X utf8 tools/place_smugglers_hollow.py [outdir]
+x east, z south. Generator layer 0 is the floor, one under the feet (template layer DEEP)."""
+import math
 from voxkit import V
 from filmlib import *
 from place_tabr import rnd, smooth, settle
@@ -16,6 +19,8 @@ WALL, FOOTING, FLOOR, CEIL = C + 'cut_limestone_bricks', BRICK, C + 'polished_cu
 PLATE, RUST = C + 'industrial_iron_block', MC + 'waxed_exposed_cut_copper'
 SEAT = C + 'brown_seat'
 CASING = C + 'andesite_casing'
+DEEP, PAD = 8, 8                                                  # layers under the sand, and how far the foot runs out
+SCREE = [C + 'cut_dripstone'] * 3 + [ROCK] * 2 + [C + 'layered_ochrum', CUT_ROCK]   # the foot: no bare clay
 # the foot of the ridge, seen from above
 FOOT = [(1, 6), (9, 1), (20, 3), (30, -1), (40, 2), (47, 9), (46, 22), (48, 31), (42, 39), (33, 38), (25, 39), (18, 33), (6, 31), (0, 26), (2, 17)]
 MASSES = [(40, 30, 7, 9, 21), (21, 31, 6, 6, 18), (10, 6, 9, 5, 16), (38, 8, 8, 6, 17)]
@@ -177,7 +182,7 @@ def cleft(v):
     cells += [(x, z) for x in (31, 32, 33) for z in range(29, 32)]
     for x, z in cells:
         v.set(x, 0, z, MC + 'sandstone' if z > 38 else C + 'cut_dripstone')
-        for y in range(1, 25): v.rm(x, y, z)
+        for y in range(1, 25): v.set(x, y, z, AIR)          # air, not void: higher ground must not fill it
     for x in (24, 25, 26):                                        # its two lips stand high
         for z in range(33, 40):
             if inside(x, z) > -3:
@@ -318,7 +323,40 @@ def back_way(v):
     v.set(33, 2, 4, MC + 'stone_button[face=wall,facing=south,powered=false]')
     v.set(32, 3, 1, lamp('down', 'red'))
     for y in range(3, 7):
-        for z in (-2, -1): v.rm(32, y, z)
+        for z in (-2, -1): v.set(32, y, z, AIR)
+
+
+def scree(x, y, z): return SCREE[(y + int(3 * smooth(x + 40, z + 40, 5, 289))) % len(SCREE)]
+
+
+def way_in(x, z):
+    """Before the mouth, before the cleft and behind the back way: no fallen block stands there."""
+    return x < 3 and 5 <= z <= 24 or 23 <= x <= 36 and z >= 36 or 29 <= x <= 35 and z <= 3
+
+
+def foot(v):
+    """What the place stands on, and the broken rock round it."""
+    cols = {(x, z) for x, y, z in v.b}
+    edge = [(x, z) for x, z in cols if any(q not in cols for q in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)))]
+    for x, z in cols:
+        for y in range(-DEEP, 0): v.set(x, y, z, scree(x, y, z))
+    for x in range(min(c[0] for c in cols) - PAD, max(c[0] for c in cols) + PAD + 1):
+        for z in range(min(c[1] for c in cols) - PAD, max(c[1] for c in cols) + PAD + 1):
+            if (x, z) in cols: continue
+            dist = min(math.hypot(x - a, z - b) for a, b in edge)
+            reach = 2 + (PAD - 2) * smooth(x + 40, z + 40, 6, 281)    # tongues of rock and bays of sand
+            if dist > reach: continue
+            y = 1 - int(dist * (.45 + 1.3 * smooth(x + 40, z + 40, 4, 283)) + 1.6 * smooth(x + 40, z + 40, 3, 285))
+            heap = smooth(x + 40, z + 40, 3, 287)
+            if way_in(x, z): y = min(y, 0)
+            elif dist < reach - 1.5 and heap > .5: y = max(y, int((heap - .45) * 9))   # fallen blocks against the foot
+            if dist > reach - 1.5: y = min(y, -1)                     # the rim goes under the sand
+            y = max(y, 1 - DEEP)                      # sand lies on rock, never on nothing
+            for k in range(-DEEP, y): v.set(x, k, z, scree(x, k, z))
+            top = scree(x, y, z)
+            if y <= 0 and rnd(291, x, z) > .3: top = MC + 'sand'
+            elif y > 0 and rnd(292, x, z) < .3: top = slab(C + 'cut_dripstone')
+            v.set(x, y, z, top)
 
 
 def smugglers_hollow():
@@ -327,6 +365,7 @@ def smugglers_hollow():
     screen(v)
     hangar(v); hall(v); passage(v); store(v); workshop(v); office(v)
     cleft(v); back_way(v)
+    foot(v)
     settle(v)
     v.mark(29, 1, 24, 'dune_spawn', 'smugglers_hollow')           # the word said on arrival (dune_camps.js)
     for k in ((12, 1, 10), (26, 1, 18), (31, 1, 11)): v.mark(*k, 'dune_spawn', 'smuggler_g')

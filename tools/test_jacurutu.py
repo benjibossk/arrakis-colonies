@@ -27,5 +27,12 @@ def holes():
     return not bad
 
 
-ok = F.run(P.sietch_jacurutu(), 'sietch_jacurutu', SPEC, [('the door and the way out walled up', 'not reached', seal), ('no lamp', 'dark', F.no_light), ('plain stone', 'mod blocks', F.plain)])
+
+
+def turned(c, at):
+    c[at(13, 6, 8)] = c[at(13, 6, 8)].replace('facing=east', 'facing=south')
+
+
+ok = F.run(P.sietch_jacurutu(), 'sietch_jacurutu', SPEC, [('the door and the way out walled up', 'not reached', seal), ('no lamp', 'dark', F.no_light), ('plain stone', 'mod blocks', F.plain),
+                                                            ('a chest against a buttress', 'chest facing', turned)])
 sys.exit(not (holes() and ok))

@@ -225,7 +225,7 @@ def hall(v):
     v.set(18, 9, 6, lamp('south'))                             # one still burns between the niches
     for x in (15, 21):
         v.set(x, 14, 12, C + 'metal_girder[bottom=false,top=true,x=false,z=false]'); v.set(x, 13, 12, SOUL % 'true')
-    v.chest(13, H, 8, 'south', 'jacurutu')
+    v.chest(13, H, 8, 'east', 'jacurutu')            # a buttress stands to the south
 
 
 def trial(v):

@@ -79,7 +79,7 @@ def station(v, end):
     for i in range(DECK):                                     # seven steps up to the deck
         z = zc - (13 - i) * end; y = 1 + i
         for x in (11, 12, 13):
-            v.set(x, y, z, f'{D}industrial_iron_catwalk_stairs[facing={outer}]')
+            v.set(x, y, z, f'{D}industrial_iron_catwalk_stairs[facing={inner}]')                   # createdeco: the reverse of a vanilla stair
             if i: v.set(x, y - 1, z, stair(STONE, inner, 'top'))
             for up in range(1, 4): v.set(x, y + up, z, AIR)
         if i % 3 == 0:

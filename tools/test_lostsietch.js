@@ -3,7 +3,7 @@
 const assert = require('assert'), vm = require('vm'), cp = require('child_process'), path = require('path'), fs = require('fs')
 const DIR = path.join(__dirname, '../server/kubejs/server_scripts')
 const PURE = ['dune_lostsietch_engine.js', 'dune_lostsietch_pieces.js']
-const NAMES = ['LSI', 'LSI_ROOMS', 'LSI_PIECES', 'lsiDraw', 'lsiLeft', 'lsiRuled', 'lsiPlace', 'lsiAnswer', 'lsiPay', 'lsiBook', 'lsiFoeCount', 'lsiFloor', 'lsiWorld']
+const NAMES = ['LSI', 'LSI_ROOMS', 'LSI_PIECES', 'lsiDraw', 'lsiLeft', 'lsiRuled', 'lsiPlace', 'lsiAnswer', 'lsiPay', 'lsiBook', 'lsiFoeCount', 'lsiFloor', 'lsiFront', 'lsiWorld']
 // what a walker goes through
 const THIN = /(^air$|candle|carpet|potted_|flower_pot|cobweb|dead_bush|fern)/
 
@@ -129,29 +129,41 @@ function rules(g) {
   assert.strictEqual(paid, 9)
 
   same([1, 2, 4, 8, 20].map(n => g.lsiFoeCount(n)), [3, 5, 9, 16, 16])
-  assert.strictEqual(g.lsiFloor([64, 64, 65, 66]), 66); assert.strictEqual(g.lsiFloor([64, 67]), null, 'a slope built on')
+  assert.strictEqual(g.lsiFloor([64, 64, 65, 75]), 75); assert.strictEqual(g.lsiFloor([64, 76]), null, 'a cliff built on')
+
+  // the steps: nearest column first. Flat at the floor: one step; lower ground: as many as it takes; a wall or a pit: no
+  const even = (y, n) => Array(n || 20).fill(y)
+  assert.strictEqual(g.lsiFront(even(66), 66), 1, 'the ground at the floor')
+  assert.strictEqual(g.lsiFront(even(64), 66), 3)
+  assert.strictEqual(g.lsiFront(even(56), 66), 11, 'the whole height a site may have')
+  assert.strictEqual(g.lsiFront(even(40), 66), null, 'no ground within reach')
+  assert.strictEqual(g.lsiFront([70].concat(even(64, 19)), 66), null, 'a wall before the door')
+  assert.strictEqual(g.lsiFront([64, 64, 64, 65, 55].concat(even(55, 15)), 66), null, 'a pit at the foot of the steps')
 
   // on uneven ground: the footing closes the gap, the steps come down to the ground in front
-  const place = g.lsiPlace(d, g.LSI_PIECES), ys = [], front = [64, 64, 64]
-  for (let z = -3; z < 28; z++) for (let x = -3; x < 20; x++) ys.push(x < 8 ? 66 : 64)
+  const place = g.lsiPlace(d, g.LSI_PIECES), ys = [], front = [even(58), even(58), even(60)]
+  for (let z = -3; z < 28; z++) for (let x = -3; x < 20; x++) ys.push(x < 8 ? 66 : 58)
   const world = Array.from(g.lsiWorld(place, { x0: 100, z0: 200, base: 66, ys, front })), at = {}
   world.forEach(b => { const k = b[0] + ',' + b[1] + ',' + b[2]; assert(!at[k], 'two blocks at ' + k); at[k] = b[3] })
   Array.from(place.blocks).filter(b => b[1] == 0).forEach(b => {
     for (let y = ys[(b[2] + 3) * 23 + b[0] + 3]; y <= 66; y++) assert(at[(100 + b[0]) + ',' + y + ',' + (200 + b[2])], 'a hole under the floor at ' + [b[0], y, b[2]])
   })
-  // from the ground in front to the floor, one step a block
-  let stand = 66 + 1
-  for (let k = 1; k <= 3; k++) {
-    let y = 70
-    while (y > 64 && !at['104,' + (y - 1) + ',' + (197 - k)]) y--
-    assert(stand - y <= 1, 'a step too high at ' + k + ': ' + stand + ' to ' + y)
-    for (let h = 64; h < y; h++) assert(at['104,' + h + ',' + (197 - k)], 'a step in the air at ' + k)
-    stand = y
+  // from the ground in front to the floor, one step a block, three wide
+  for (let i = 0; i < 3; i++) {
+    let stand = 66 + 1
+    for (let k = 0; k < 9; k++) {
+      let y = 70
+      while (y > front[i][k] && !at[(103 + i) + ',' + (y - 1) + ',' + (196 - k)]) y--
+      assert(i == 1 || y <= stand, 'the side rises')
+      assert(stand - y <= 1, 'a step too high at ' + k + ': ' + stand + ' to ' + y)
+      for (let h = front[i][k]; h < y; h++) assert(at[(103 + i) + ',' + h + ',' + (196 - k)], 'a step in the air at ' + k)
+      stand = y
+    }
+    assert(stand - front[i][9] <= 1 || i == 2, 'the steps end above the ground')
   }
-  assert(stand - 64 <= 1, 'the steps end above the ground')
-  // on flat ground: no step, nothing under
-  const flat = Array.from(g.lsiWorld(place, { x0: 0, z0: 0, base: 64, ys: ys.map(() => 64), front }))
-  assert.strictEqual(flat.length, place.blocks.length + 1, 'flat ground takes more than one stair')
+  // flat ground: one step up to the floor, three wide, and nothing under
+  const flat = Array.from(g.lsiWorld(place, { x0: 0, z0: 0, base: 64, ys: ys.map(() => 64), front: [even(64), even(64), even(64)] }))
+  assert.strictEqual(flat.length, place.blocks.length + 3, 'flat ground takes more than one row of stairs')
 }
 
 cp.execFileSync('python', [path.join(__dirname, 'place_lostsietch.py'), '--check'], { stdio: 'pipe' })
@@ -166,7 +178,8 @@ const E = 'dune_lostsietch_engine.js', P = 'dune_lostsietch_pieces.js'
 ;[['a fate ruled out once only', [E, '[wrong[0], wrong[0], wrong[1], wrong[1]]', '[wrong[0], wrong[0], wrong[0], wrong[1]]'], x => deduction(x, 200)],
   ['a third try', [E, 'if (st.tries < 2)', 'if (st.tries < 3)'], rules],
   ['paid without rest', [E, 'time - book.at < LSI.rest', 'false'], rules],
-  ['steps off by one', [E, 'y <= site.base - k; y++', 'y < site.base - k; y++'], rules],
+  ['steps off by one', [E, 'let y = site.base - k,', 'let y = site.base - k - 1,'], rules],
+  ['a pit at the foot of the steps', [E, 'if (Math.abs(front[j] - w) > 1) return null;', ''], rules],
   ['a way out already open', [E, 'exit: pieces.exit,', 'exit: [[9, 9, 9]],'], x => walked(x, 20)]
 ].forEach(([name, defect, run]) => {
   assert.throws(() => run(pure(defect)), undefined, 'not caught: ' + name)
@@ -174,7 +187,7 @@ const E = 'dune_lostsietch_engine.js', P = 'dune_lostsietch_pieces.js'
 // ---------- the game, on a false server ----------
 const fake = require('./fake_game')
 const FILES = ['dune_lostsietch_pieces.js', 'dune_lostsietch_engine.js', 'dune_lostsietch.js']
-const GNAMES = ['LSI', 'LSI_PIECES', 'lsiLoad', 'lsiSave', 'lsiGeo', 'lsiPoint', 'lsiGo', 'lsiCard', 'lsiSwitch', 'lsiSayFate', 'lsiLeave', 'lsiReset', 'lsiTest', 'lsiFoeCount']
+const GNAMES = ['LSI', 'LSI_PIECES', 'lsiFront', 'lsiLoad', 'lsiSave', 'lsiGeo', 'lsiPoint', 'lsiGo', 'lsiCard', 'lsiSwitch', 'lsiSayFate', 'lsiLeave', 'lsiReset', 'lsiTest', 'lsiFoeCount']
 
 // the scripts as boot reads them, with the defect put back
 function broken(defect, f) {
@@ -261,7 +274,8 @@ function wayOf(fate, defect) {
   t.start(fate)
   assert(t.run() && t.run().m.length == 2 && t.told(t.friend, 'lsi.begin'), 'the friend is left out')
   t.sec(3); assert(!t.run().site && !t.blocks(), 'built before anybody comes')
-  t.arrive(); t.step(20)
+  t.arrive(); t.step(60); assert(!t.run().site, 'every candidate looked at in a few ticks')
+  for (let i = 0; i < 100 && !t.run().site; i++) t.step(1)
   assert(t.run().site, 'no site on flat ground')
   t.step(2); assert(t.blocks() > 0 && t.blocks() <= 3 * t.g.LSI.put, 'the building is not sliced: ' + t.blocks())
   t.build()
@@ -322,7 +336,8 @@ function lostWay(defect) {
 // a restart in the middle of the building, and in the middle of the fight
 function restarted(defect) {
   const t = game(defect)
-  t.start('smugglers'); t.arrive(); t.step(24)
+  t.start('smugglers'); t.arrive(); for (let i = 0; i < 300 && !t.run().built; i++) t.step(1)
+  t.step(3)
   assert(t.run().built > 0 && !t.run().done)
   t.restart()
   t.build()
@@ -357,8 +372,11 @@ function ground(defect) {
   t.arrive(); t.sec(20); assert(!t.blocks() && !t.run().site, 'built on a floor')
   t.w.soil = () => 'create:polished_cut_tuff'
   t.arrive(); t.sec(20); assert(!t.blocks() && !t.run().site, 'built on dressed stone')
+  t.w.soil = () => 'minecraft:smooth_quartz'
+  t.arrive(); t.sec(20); assert(!t.blocks() && !t.run().site, 'a quartz floor of the erg taken for the salt pan')
   t.w.soil = () => 'minecraft:sand'
-  t.arrive(); t.step(20); assert(t.run().site)
+  for (let i = 0; i < 1600 && !t.run().site; i++) { if (i % 160 == 0) t.arrive(); t.step(1) }
+  assert(t.run().site)
   // somebody else's block in the volume stays, and is not taken back
   const geo = t.g.lsiGeo(t.run()), b = geo.list[geo.list.length - 40], k = b[0] + ',' + b[1] + ',' + b[2]
   t.w.blocks[k] = { id: 'minecraft:diamond_block' }
@@ -398,11 +416,63 @@ function ends(defect) {
   t.sound()
 }
 
+// real dunes (heights read on the world, mirrored so that they go on without end)
+function dunes(defect) {
+  const rows = require('./lostsietch_dunes.json').rows, n = rows.length
+  const fold = v => { const a = ((v % (2 * n)) + 2 * n) % (2 * n); return a < n ? a : 2 * n - 1 - a }
+  const t = game(defect), w = t.w
+  w.hill = (x, z) => parseInt(rows[fold(Math.floor(z))][fold(Math.floor(x))], 36)
+  t.start('dry')
+  const target = t.run().target
+  for (let i = 0; i < 40 && !t.run().site; i++) { if (i % 8 == 0) t.arrive(); t.sec(1) }
+  const run = t.run(), site = run.site
+  assert(site, 'no site in the dunes')
+  assert(run.target.x == target.x && run.target.z == target.z, 'not at the first target')
+  const spread = ys => Math.max.apply(null, ys) - Math.min.apply(null, ys)
+  assert(spread(site.ys) > 2 && spread(site.ys) <= t.g.LSI.slope, 'spread ' + spread(site.ys))
+  // no candidate the rule allows is less rough
+  const ring = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5]
+  ring.forEach(dx => ring.forEach(dz => {
+    const x0 = target.x - 8 + 16 * dx, z0 = target.z - 12 + 16 * dz, ys = []
+    for (let z = z0 - 3; z < z0 + 28; z++) for (let x = x0 - 3; x < x0 + 20; x++) ys.push(w.ground(x, z))
+    if (spread(ys) >= spread(site.ys)) return
+    const f = []
+    for (let k = 0; k < 20; k++) f.push(w.ground(x0 + 4, z0 - 4 - k))
+    // the players stand 30 north of the target: a site around them is refused
+    const taken = [[target.x, target.z - 31], [target.x + 1, target.z - 31]].some(p => p[0] >= x0 - 7 && p[0] < x0 + 24 && p[1] >= z0 - 7 && p[1] < z0 + 32 || p[0] >= x0 && p[0] <= x0 + 8 && p[1] < z0 && p[1] >= z0 - 23)
+    assert(taken || t.g.lsiFront(f, Math.max.apply(null, ys)) === null, 'a flatter site at ' + [dx, dz] + ' is passed over: ' + spread(ys) + ' for ' + spread(site.ys))
+  }))
+  t.build()
+  const geo = t.g.lsiGeo(t.run())
+  assert(!t.run().skip.length && t.blocks() == geo.list.length, 'blocks in the sand: ' + t.run().skip.length)
+  // what one stands on in a column: the highest of the ground and of the blocks below the head
+  const solid = (x, y, z) => w.blocks[x + ',' + y + ',' + z] !== undefined || y < w.ground(x, z)
+  for (let i = 3; i <= 5; i++) {
+    let stand = site.base + 1
+    for (let z = site.z0 - 1; z >= site.z0 - 4 - 20; z--) {
+      let y = stand + 1
+      while (!solid(site.x0 + i, y - 1, z)) y--
+      if (i == 4) assert(Math.abs(stand - y) <= 1 && !solid(site.x0 + i, y, z) && !solid(site.x0 + i, y + 1, z), 'no way on foot at ' + [i, z - site.z0, stand, y])
+      stand = y
+      if (z < site.z0 - 3 && y == w.ground(site.x0 + i, z)) break
+    }
+  }
+  // the steps at the sides are part of the place
+  const side = geo.list.filter(b => b[2] < site.z0 - 3 && b[0] == site.x0 + 5)
+  if (side.length) assert(t.breaks({ x: side[0][0], y: side[0][1], z: side[0][2] }), 'a step can be broken')
+  t.away(); t.g.lsiLeave(t.s, t.p); t.g.lsiLeave(t.s, t.friend)
+  t.gone('dunes')
+  t.sound()
+}
+
 ;['dry', 'raid', 'smugglers'].forEach(f => wayOf(f))
-lostWay(); restarted(); ground(); ends()
+lostWay(); restarted(); ground(); ends(); dunes()
+assert.throws(() => dunes(['dune_lostsietch_engine.js', 'slope: 11,', 'slope: 2,']), undefined, 'the old rule passes the dunes')
 const G = 'dune_lostsietch.js'
 ;[['built over what is there', 'if (CRS_AIR.indexOf(opsBlockId(s, run.dim, b[0], b[1], b[2])) < 0) { run.skip.push(run.built); continue }', '', ground],
   ['built on a floor', 'if (!LSI_GROUND.test(under) || LSI_WORKED.test(under))', 'if (false)', ground],
+  ['quartz anywhere', "== 'dune:salt_flats'", "!= ''", ground],
+  ['the first that fits is taken', 'if (found.site) run.best = found', 'if (found.site) { run.best = found; run.n = LSI.looks }', dunes],
   ['built in one tick', 'n < LSI.put && run.built', 'run.built', d => wayOf('dry', d)],
   ['nothing protected', 'if (e.server && lsiOwn(', 'if (false && lsiOwn(', d => wayOf('dry', d)],
   ['old smugglers kept', "if (tags.contains('lsifoe') && !tags.contains(LSI_SESSION)) e.cancel()", '', restarted],

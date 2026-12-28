@@ -561,4 +561,39 @@ function flight(opt, end) {
   w.sky()
   assert(w.ships.size == 0 && w.z.sprFerry(w.s) === null)
 }
+// ---------- the offer of the fields fits its window ----------
+// The window of dune-ui at 854x480, GUI scale 2 (427x240): 379 px of text, 8 lines of 10 px above the three
+// answers and the way out. A ninth line scrolls under the buttons and the third field is read cut.
+{
+  const told = []
+  const c3 = vm.createContext({
+    console, TR: (key, ...a) => { const o = { key, a, color: () => o }; return o }, TO: (key, ...a) => ({ key, a }),
+    frontId: p => p.id, campNow: () => 0, dvTellraw: (s, p, parts) => told.push(parts.find(x => x.key && !/btn_/.test(x.key))),
+    dvButton: key => ({ key }), directionKey: () => 'dir.5', EntityEvents: { death: () => {} },
+    BlockEvents: { broken: () => {}, placed: () => {}, rightClicked: () => {} }, ServerEvents: { tick: () => {}, commandRegistry: () => {} }
+  })
+  vm.runInContext(read('dune_spr_engine.js') + '\n' + read('dune_spr.js') + ';this.g = { sprShowOffer, SPR_FIELDS, SPR }', c3)
+  const px = c => c === ' ' ? 4 : c.charCodeAt(0) > 0x2e80 ? 9 : 6
+  const wrapped = text => {
+    let lines = 1, at = 0
+    // a space is a break; Japanese and Chinese break between any two characters
+    for (const word of text.match(/[\u2e80-\u9fff\uff00-\uffef]| |[^ \u2e80-\u9fff\uff00-\uffef]+/g)) {
+      const w = [...word].reduce((n, c) => n + px(c), 0)
+      if (at + w > 379 && word !== ' ') { lines++; at = 0 }
+      at += w
+    }
+    return lines
+  }
+  const langs = path.join(__dirname, '../server/kubejs/assets/dune/lang')
+  for (let seed = 0; seed < 40; seed++) {
+    told.length = 0
+    c3.g.sprShowOffer({}, { id: 'a', uuid: 'player-' + seed, tell: t => told.push(t) })
+    for (const file of fs.readdirSync(langs)) {
+      const words = JSON.parse(fs.readFileSync(path.join(langs, file), 'utf8'))
+      const say = c => words['dune.' + c.key].replace(/%(\d)\$s|%s/g, (m, n) => { const a = c.a[(n || 1) - 1]; return typeof a === 'object' ? say(a) : a })
+      const lines = told.reduce((n, c) => n + wrapped(say(c)), 0)
+      assert(lines <= 8, file + ': the offer takes ' + lines + ' lines: ' + told.map(say).join(' / '))
+    }
+  }
+}
 console.log('spicerun: all tests passed')

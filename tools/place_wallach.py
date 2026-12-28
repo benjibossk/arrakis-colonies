@@ -3,7 +3,7 @@ Usage: python -X utf8 tools/place_wallach.py [outdir] [wallach_school]
 From Dune: Prophecy: a tapering tower ringed with ledges, a square tower cut by tall slits, long massive wings, and a sunken round cloister
 with niches, thin columns, tiers, moss and a round pool. Same palette as the colony style of the House.
 Axes: +z (south) is the entrance, y = 0 the ground, people stand at y = 1 in the cloister and at y = T + 1 on the terrace."""
-import math, os, sys
+import math, os, sys, zlib
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import structlib
@@ -16,6 +16,8 @@ POST, WATER, RED, PLANK, SHELF = M + 'stone_brick_wall', M + 'water[level=0]', M
 GLASS, GLOW = M + 'white_stained_glass', M + 'ochre_froglight[axis=y]'
 CALCITE, DIORITE = M + 'calcite', M + 'polished_diorite'
 T, CX, CZ = 7, 0, 6            # height of the terrace, centre of the cloister
+# the ground it paves (x1, x2, z1, z2), how deep its footing goes, how far its rock and its cutting run out
+PAVED, DEEP, SPREAD, CUT = (-39, 39, -36, 37), 16, 7, 18
 
 
 def st(b, facing, half='bottom'): return f'{b}[facing={facing},half={half}]'
@@ -301,9 +303,45 @@ def school():
         v.set(5 * s, F, -13, CHIS); v.set(5 * s, F + 1, -13, POST); v.set(5 * s, F + 2, -13, lamp(False))
     line_rooms(v)
     mossy_wall(v)
+    footing(v)
     v.mark(0, F, -10, 'wallach_school')
     for p in ((-7, 1, CZ + 2, 'bg_sister'), (7, 1, CZ + 3, 'bg_sister'), (-12, F, -12, 'bg_sister'), (12, F, -12, 'bg_sister'), (-28, F, 4, 'bg_sister'), (28, F, 3, 'bg_sister'), (0, F + 1, -28, 'bg_mother')): v.mark(*p)
     return v
+
+
+def noise(x, z, step, seed):
+    """0..1, smooth over `step` blocks."""
+    def at(i, j): return zlib.crc32(repr((seed, i, j)).encode()) / 0xffffffff
+    i, j = x // step, z // step; u, w = (x % step) / step, (z % step) / step
+    return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - w) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * w
+
+
+def bedrock(x, y, z):
+    k = y + int(3 * noise(x, z, 9, 71))
+    return M + ('andesite' if k % 7 in (2, 3) else 'tuff' if k % 11 == 6 else 'cobblestone' if rough(x, y, z) < 2 else 'stone')
+
+
+def footing(v):
+    """The site is not level (the worldgen only keeps it within 14 blocks): a ragged footing of rock under the rim, for
+    the low side, and the hill cut back above the paving, in steps, for the high side. No terrain shaping by the worldgen."""
+    x1, x2, z1, z2 = PAVED
+    for x in range(x1 - SPREAD, x2 + SPREAD + 1):
+        for z in range(z1 - SPREAD, z2 + SPREAD + 1):
+            out = math.hypot(max(x1 - x, 0, x - x2), max(z1 - z, 0, z - z2))
+            if not out:
+                if min(x - x1, x2 - x, z - z1, z2 - z) < 2:            # a shell: what it closes in is never seen
+                    for y in range(-DEEP, 0): v.set(x, y, z, bedrock(x, y, z))
+            else:
+                if out > 1.5 + (SPREAD - 1.5) * noise(x, z, 5, 73): continue
+                top = -int(out * (1 + 1.6 * noise(x, z, 4, 79)) + 2 * noise(x, z, 3, 83))
+                for y in range(-DEEP, max(-DEEP, min(-1, top)) + 1): v.set(x, y, z, bedrock(x, y, z))
+            for y in range(1 + int(out * 2), CUT + 1):
+                if v.get(x, y, z) is None: v.set(x, y, z, AIR)
+    for n in range(1, DEEP + 1):                              # before the door, a flight down to the low side
+        for x in range(-2, 3):
+            for y in range(-DEEP, 1 - n): v.set(x, y, z2 + n, bedrock(x, y, z2 + n))
+            v.set(x, 1 - n, z2 + n, st(M + 'stone_brick_stairs', 'north'))
+            for y in range(2 - n, 6 - n): v.set(x, y, z2 + n, AIR)
 
 
 SIDE4 = ((1, 0), (-1, 0), (0, 1), (0, -1))

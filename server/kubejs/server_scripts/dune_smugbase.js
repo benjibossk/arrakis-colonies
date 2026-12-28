@@ -36,6 +36,8 @@ function smbPapers(p) {
 
 function smbCard(server, p) {
   if (!smbOpen(server)) { p.tell(TR('smb.no.closed').color('gray')); return }
+  // nothing is shown to somebody the smugglers will not deal with: no account, no button
+  if (getRep(p, 'smugglers') < 0) { smbNo(p, 'rep'); return }
   const st = smbLoad(p), done = smbDone(p), due = smbDue(st, done), next = smbNextGift(st, done)
   smbSave(p, st)
   p.tell(TR('smb.card', done, due.pay).color('gold'))

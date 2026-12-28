@@ -146,6 +146,14 @@ test('share: paid once, gifts with it', () => {
   g.type(['share'], 0)
   same(gives(g), ['give Tester dune:solari ' + g.api.SMB.share], 'after a contract reset')
 })
+test('somebody the smugglers will not deal with is offered nothing', () => {
+  const g = open()
+  g.rep = -1
+  g.player.persistentData.putInt('smug_done', 3)
+  g.buttons = []; g.told = []
+  g.api.smbCard(g.server, g.player)
+  same([g.buttons, g.told], [[], ['dune.smb.no.rep']])
+})
 test('away from the chief nothing is paid', () => {
   const g = open()
   g.api.smbCard(g.server, g.player)

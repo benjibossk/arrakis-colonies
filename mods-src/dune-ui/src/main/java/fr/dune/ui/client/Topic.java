@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 enum Topic {
     WAR(0xFF5CB8EC, "war", "act", "kanly", "duel", "jihad", "camp", "raid", "arena", "ctg", "boss", "officer", "bout",
             "landsraad", "defect"),
-    TRADE(0xFFC9A56B, "choam", "merchant", "caravan", "guild", "heighliner", "voyage", "harvest", "smug", "lift",
+    TRADE(0xFFC9A56B, "choam", "merchant", "caravan", "guild", "heighliner", "voyage", "harvest", "smug", "smb", "spr", "lift",
             "imperium", "livery"),
     PEOPLE(0xFFB09CE8, "house", "sietch", "temple", "npc", "story", "oath", "home", "welcome", "tleilax", "banquet",
             "agony", "voice", "farok", "school", "team", "faction", "prana"),
@@ -45,6 +45,9 @@ enum Topic {
         }
         if (key.startsWith("dune.harvest.")) {
             return WORLD; // a patrol or a hook, not a sale
+        }
+        if (parts.length > 1 && parts[1].startsWith("ct_")) {
+            return TRADE; // a trade contract: ct_title, ct_taken, ct_loaded...
         }
         for (Topic topic : values()) {
             for (String start : topic.keys) {

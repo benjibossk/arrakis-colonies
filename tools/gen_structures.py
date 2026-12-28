@@ -13,7 +13,7 @@ S = [  # name, template, biomes, adaptation
     ('sietch_tabr', 'sietch_tabr', ['shield_wall', 'erg'], 'beard_box'),   # tools/place_tabr.py
     ('sietch_jacurutu', 'sietch_jacurutu', ['shield_wall', 'erg'], 'beard_box'),   # tools/place_jacurutu.py, quest e3_jacurutu
     ('tleilax_lab', 'tleilax_lab', ['salt_flats', 'erg'], 'beard_box'),   # tools/place_tleilax_lab.py
-    ('smugglers_hollow', 'smugglers_hollow', ['shield_wall', 'erg'], 'beard_box'),   # tools/place_smugglers_hollow.py
+    ('smugglers_hollow', 'smugglers_hollow', ['shield_wall', 'erg'], 'none'),   # tools/place_smugglers_hollow.py: its own foot of scree, no square pad
     ('ecological_station', 'ecological_station', ['shield_wall', 'erg'], 'beard_box'),
     ('harkonnen_fort', 'harkonnen_fort', ['deep_desert', 'salt_flats'], 'beard_thin'),
     ('harkonnen_outpost', ('harkonnen_bunker', 'harkonnen_watchtower'), ['deep_desert', 'erg', 'salt_flats'], 'beard_thin'),
@@ -41,7 +41,7 @@ S = [  # name, template, biomes, adaptation
     ('kaitain_banquet', 'kaitain_banquet', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 'beard_thin'),
     ('salusa_parade', 'salusa_parade', ['salusa_barrens', 'salusa_ridges'], 'beard_thin'),
     ('salusa_prison', 'salusa_prison', ['salusa_barrens', 'salusa_scars', 'salusa_ridges'], 'beard_thin'),
-    ('wallach_school', 'wallach_school', ['wallach_moors', 'wallach_cliffs', 'wallach_flats'], 'beard_thin'),
+    ('wallach_school', 'wallach_school', ['wallach_moors', 'wallach_cliffs', 'wallach_flats'], 'none'),   # tools/place_wallach.py: its own footing and cutting
     ('wallach_domes', 'wallach_domes', ['wallach_flats', 'wallach_moors'], 'beard_box'),
     # trenches in the middle, the tower and the landing join their two ends; no adaptation, it would dig a moat around their own ground
     ('enfeil_battlefield', 'enfeil_trenches', ['enfeil_plain', 'enfeil_shore', 'enfeil_flats'], 'none'),
@@ -49,7 +49,7 @@ S = [  # name, template, biomes, adaptation
 SOUGHT = ('guild_house', 'terraformer', 'fremen_ruins', 'sietch', 'ecological_station', 'harkonnen_fort', 'harvester_wreck', 'sietch_jacurutu', 'smugglers_hollow')   # looked up by the scripts (the Guild does not tell of Jacurutu)
 JOINED = {'enfeil_battlefield': {'tower': 'enfeil_okimora', 'landing': 'enfeil_landing'}}   # further pools, named by the jigsaw blocks of the pieces
 PREFERRED = {'enfeil_battlefield': ['dune:enfeil_plain']}   # looked for first; the other biomes of the place are allowed
-GROUND = {'sietch_tabr': -8, 'sietch_jacurutu': -6, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -2, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
+GROUND = {'sietch_tabr': -8, 'sietch_jacurutu': -6, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -2, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7, 'wallach_school': -17}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
 # All rings draw the same angle from the world seed: the temple, then the Keep of Muad'Dib, further out in one direction
 RING = {'alia_temple': (20, 51019), 'imperial_keep': (36, 51020), 'veterans_district': (6, 51021), 'enfeil_battlefield': (6, 51018)}   # one per world
 SITE = ('alia_temple', 'imperial_keep', 'veterans_district')   # of these, one site on level ground instead of a ring

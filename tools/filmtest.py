@@ -79,6 +79,13 @@ def problems(b, spec, at):
             if name not in spec.get('open', ()) and at(*cell) in out: bad.append(f'a hole in the walls: {name} {cell}')
     d, n = bad_doors(b)
     if d or n < spec['doors']: bad.append(f'doors: {n}, unusable {d}')
+    facing = {'north': (0, -1), 'south': (0, 1), 'west': (-1, 0), 'east': (1, 0)}
+    shut = []
+    for (x, y, z), st in b.items():
+        if st.startswith('minecraft:chest['):
+            dx, dz = facing[props(st)[1]['facing']]
+            if not T.passable(b.get((x + dx, y, z + dz))): shut.append((x, y, z))
+    if shut: bad.append(f'chest facing a wall: {shut}')
     lit = light(b)
     inside = [k for k in seen if k in b and any(b.get((k[0], y, k[2]), 'minecraft:air') != 'minecraft:air' for y in range(k[1] + 2, k[1] + 30))]
     dark = [k for k in inside if lit.get(k, 0) < 4 and not T.water(b.get(k))]
