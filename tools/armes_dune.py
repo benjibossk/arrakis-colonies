@@ -227,7 +227,29 @@ def gom_jabbar(r):
     p.bloc(160, 49, 236, 51, .75, 'vert')
 
 
-ARMES = {'lame_harkonnen': (harkonnen, 24, 5), 'lame_sardaukar': (sardaukar, 33, 4), 'lame_atreides': (atreides, 32, 4), 'lame_kindjal': (kindjal, 21, 4),
+def rapiere(r):
+    """Swordmaster's rapier: very long thin blade, swept steel hilt of three loops, black grip, round pommel."""
+    p = Plan(r, 120, 60, 17)
+    p.disque(18, 60, 18, 1.7, 'acier'); p.bloc(26, 53, 96, 67, 1.3, 'souple')
+    for i in range(6): p.bloc(32 + i * 11, 52, 35 + i * 11, 68, 1.45, 'acier2')
+    p.bloc(94, 49, 108, 71, 1.6, 'acier'); p.trait([(104, 22), (104, 100)], 6, .9, 'acier'); p.disque(104, 20, 9, 1.0, 'acier2'); p.disque(104, 102, 9, 1.0, 'acier2')
+    p.trait([(102, 68), (86, 96), (52, 94), (26, 68)], 5, .7, 'acier')
+    p.trait([(106, 52), (124, 28), (140, 40), (138, 56)], 5, .7, 'acier', x=.5); p.trait([(106, 68), (124, 92), (140, 80), (138, 64)], 5, .7, 'acier', x=-.5)
+    p.lame([(110, 53), (420, 56.5), (548, 59.5)], [(110, 67), (420, 63.5), (548, 61)], .55, 'acier2', 'fil2', 'fil2', 10, 3)
+    p.bloc(112, 58.5, 250, 61.5, .7, 'gris')
+
+
+def slip_tip(r):
+    """Slip-tip: thin short left-hand blade, needle point, dark venom channel, small curled guard."""
+    p = Plan(r, 70, 40, 13)
+    p.bloc(10, 33, 22, 47, 1.4, 'hk2'); p.bloc(20, 34, 74, 46, 1.15, 'souple')
+    for i in range(4): p.bloc(26 + i * 12, 33.5, 29 + i * 12, 46.5, 1.3, 'hk3')
+    p.bloc(72, 30, 82, 50, 1.6, 'acier'); p.trait([(78, 32), (86, 22), (98, 22)], 5, .8, 'acier'); p.trait([(78, 48), (84, 57)], 5, .8, 'acier')
+    p.lame([(82, 34), (170, 36), (226, 40)], [(82, 46), (170, 44), (226, 41.5)], .5, 'acier2', 'fil2', 'gris', 9, 2.6)
+    p.bloc(84, 38.8, 176, 41.2, .65, 'hk3')
+
+
+ARMES = {'lame_rapiere': (rapiere, 36, 4), 'lame_slip_tip': (slip_tip, 18, 3.5), 'lame_harkonnen': (harkonnen, 24, 5), 'lame_sardaukar': (sardaukar, 33, 4), 'lame_atreides': (atreides, 32, 4), 'lame_kindjal': (kindjal, 21, 4),
          'lame_crys': (crys, 24, 6), 'lame_contrebande': (contrebande, 28, 3.5), 'lame_gom_jabbar': (gom_jabbar, 17, 4), 'fusil_maula': (maula, 20, 7.8), 'fusil_lasgun': (lasgun, 36, 8.5),
          'fusil_harkonnen': (fusil_hk, 36, 10), 'fusil_pistolet_harkonnen': (pistolet_hk, 17, 2.5)}
 if __name__ == '__main__':
@@ -240,5 +262,5 @@ if __name__ == '__main__':
             (k / f'assets/dune/models/item/{n}.json').write_text(json.dumps({'parent': 'builtin/entity', 'gui_light': 'front'}))
             if n.startswith('lame'):
                 d = k / 'data/dune/weapon_attributes'; d.mkdir(parents=True, exist_ok=True)
-                (d / f'{n}.json').write_text(json.dumps({'parent': 'bettercombat:' + ('dagger' if n in ('lame_crys', 'lame_kindjal', 'lame_harkonnen', 'lame_gom_jabbar') else 'cutlass' if n == 'lame_contrebande' else 'sword')}))
+                (d / f'{n}.json').write_text(json.dumps({'parent': 'bettercombat:' + ('dagger' if n in ('lame_crys', 'lame_kindjal', 'lame_harkonnen', 'lame_gom_jabbar', 'lame_slip_tip') else 'cutlass' if n == 'lame_contrebande' else 'rapier' if n == 'lame_rapiere' else 'sword')}))
     print(len(ARMES), 'armes')
