@@ -1353,3 +1353,30 @@ attack of our own on the enemy, no places of the books: the yard is drawn wherev
 
 **Hours, a guess and not a measure.** 5 to 10 minutes a case and 5 a hunt: **1 to 2 hours** for the four campaigns, against
 20.5 in the forecast. Replaying pays nothing.
+
+## The network of Kynes (built)
+
+Addition 5. `/dune_network`, closed until an operator writes `/dune_network on` (`off` takes everything back, `reset`,
+`reveal` and `test <seed>` are for operators). Rules in `dune_network_engine.js`, game side in `dune_network.js`, tests
+in `tools/test_network.js` and `tools/test_network_game.js` (a false server). **Not yet tried in the game.**
+
+**What is built.** Stations 2 to 8, each a small yard set on open sand, on a chain some 250 blocks apart. Each has a log,
+three instruments, a work bench and its own fault, drawn for the world. The player reads, puts real pieces of the pack or
+of Create on the marked beds, and pays two copper ingots and one redstone for a trial. A wrong trial says what went wrong.
+A repaired station gets a keeper, who tells what happened and gives one reading of the compass log; the player near it
+gets 24 solari once. Station 5 follows the planting rules already in the pack. Station 7 is held by three smugglers: buy
+the cutter, trade water for it or take it by force, after which their prices double. Station 8 is on no chart: two clues
+of the keepers and the needle of the paracompass find it. `/dune_network map` shows one more layer for each station; after
+three, the group chooses once between more green and one more spice blow. In era 3 the war stops one station, once.
+
+**Differences from the text above.** The stations are yards of our own, not the structures of the mod: only the first
+point of the chain looks for an `ecological_station`. The paracompass is the one the pack already has
+(`dune:wkd_paracompass`). Station 2 stands a block of white concrete for the dew collector. The relay of station 6 is
+judged by the height of a mast, not by three points found with the paracompass. In era 5 only the heading of the logs
+changes. No Fremen or House reaction to the choice beyond the message to all.
+
+**Hours, a guess and not a measure.** Some 2.5 km of walking and 5 to 15 minutes a station: **1 to 2 hours** for a first
+game, against 16.75 over the four profiles (5 to 6.5 for the builder and the explorer) in the forecast. A station is
+repaired once per world.
+
+**Known limits.** In peaceful difficulty the smugglers' guards vanish and the cutter is given.
