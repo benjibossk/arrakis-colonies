@@ -1,5 +1,5 @@
 """dune:arrakeen, the city held by the Atreides: a packed town of low, broad masses with leaning walls and flat roofs, few openings,
-under the Residency (stepped mass behind a prow that carries a V-shaped court with the twenty sacred palms).
+under the Residency (a few interlocking smooth masses behind a prow that carries a V-shaped court with the twenty sacred palms).
 Coordinates: x = 0 is the axis of the Residency, south (+z) the main gate; y = 0 is the ground block, people stand at y = 1.
 Residency: court and rooms at y = 7 (floor block), stairs cut in the prow. Usage: python -X utf8 tools/place_arrakeen.py [outdir] [name...]"""
 import sys, math, structlib
@@ -276,25 +276,18 @@ def landing_hall(v):
     v.fill(40, 1, -15, 40, 1, -12, WOOD + '_slab[type=top]'); v.set(40, 2, -14, LANT); v.set(40, 1, -11, M + 'smithing_table'); v.set(24, 1, -14, M + 'crafting_table'); v.set(24, 1, -13, M + 'blast_furnace[facing=east]')
 
 
-SUN = ('#.##.#', '.####.', '######', '.####.', '#.##.#')                # the sun over the maker
-WORM = ('.####.', '##..##', '##....', '.####.', '....##')
+SUN = ('.#...#...#.', '....###....', '##.#####.##', '##.#####.##', '....###....', '.#...#...#.')
+WORM = ('...#####...', '.########..', '####...###.', '#.#.....##.', '........##.', '###########')
 def relief(v):
-    """Great carved walls of the hall: sun and sandworm standing one block out of an ochre field, after the films."""
-    for s in (-1, 1):
-        for z0, y0, art in ((-20, 9, SUN + WORM), (-11, 14, SUN)):
-            w, h = len(art[0]), len(art)
-            for i in range(-1, w + 1):
-                for y in range(y0 - 1, y0 + h + 1):
-                    z = z0 + i
-                    if i in (-1, w) and z0 < -12: continue
-                    frame = y in (y0 - 1, y0 + h) or i in (-1, w)
-                    v.set(s * 8, y, z, LB[0] if frame else POCH)
-                    if y == y0 - 1: continue
-                    j = y0 + h - 1 - y; q = i if s > 0 else w - 1 - i
-                    if y == y0 + h: v.set(s * 7, y, z, st(PL, 'east' if s > 0 else 'west', 'top'))
-                    elif 0 <= i < w and art[j][q] == '#': v.set(s * 7, y, z, M + 'chiseled_sandstone' if j < 5 else SS[0])
-                    elif 0 <= i < w: v.set(s * 7, y, z, AIR)
-        v.set(s * 6, 20, -17, GLOW)
+    """One carving per long wall of the great hall, 11 wide: pale stone standing one block proud of a dark bay.
+    The sun to the west, the maker rising from the sand to the east, over the two doors."""
+    for s, art, z0, dz in ((-1, SUN, -5, -1), (1, WORM, -15, 1)):        # z0, dz: the drawing reads left to right from the floor
+        v.fill(s * 8, 12, -16, s * 8, 19, -4, DARK)
+        for row, line in enumerate(art):
+            for i, c in enumerate(line):
+                if c == '#': v.set(s * 7, 18 - row, z0 + dz * i, SS[0])
+        for z in (-14, -10, -6): v.set(s * 7, 20, z, GLOW)              # light flush in the ceiling, over the carving
+
 
 def residency(v):
     pal = stone(11, .3); pal2 = stone(12, .35)
@@ -346,35 +339,27 @@ def residency(v):
         for x, f in ((13, 'west'), (17, 'east')):
             for z in (9, 10):
                 if v.get(s * x, 8, z) == AIR and v.get(s * x, 7, z) != GLASS: v.set(s * x, 8, z, st(PL, f if s > 0 else OPP[f]))
-    # ---- terraces: a broad foot, shoulders, the hall, one low crown: steep leaning walls, wide flat roofs
-    A = (-24, -28, 22, 5); v.mass(A, 1, 15, (.25, .25, .25, 0), pal, foot=3)
+    # ---- the mass of the Residency: three interlocking blocks of one tint on a plinth. Smooth upright faces from 6 to 23 rows,
+    # a single setback, one bevel of stairs at the top, a few long vertical slits; no two sides alike.
+    stoney = lambda *_: SS[0]
+    def slab(r, y0, y1, bevel=2): v.mass(r, y0, y1, (1, 1, 1, 1) if bevel else (0, 0, 0, 0), stoney, foot=y1 - y0 + 1 - bevel)
+    A = (-24, -28, 22, 5); slab(A, 1, 15, 0)                  # plinth, upright: the city leans against it
+    E = (-3, -24, 19, -2); slab(E, 16, 19)                    # low wing, east, set back once
+    W = (-24, -28, -2, 0); slab(W, 16, 23)                    # great wing, west: flush with the plinth, one cliff at the back
+    H = (-10, -22, 12, 2); slab(H, 16, 29)                    # the keep over the great hall, off the axis
+    for x in (-18, -15): v.cut((-24, -28, -2, 0), 'n', x, range(5, 22), back=SHADE)
+    v.cut((-24, -28, -2, 0), 'w', -12, range(5, 22), back=SHADE)
+    for x in (-6, 7, 8): v.cut(H, 's', x, range(18 if x < 0 else 20, 28), back=DARK)
+    v.cut(H, 'n', 6, range(21, 28), back=SHADE); v.cut(H, 'e', -8, range(21, 28), back=SHADE)
+    v.cut(A, 'e', -19, range(3, 14), 2, back=SHADE)
     for x in (-16, 14): v.cut(A, 's', x, range(9, 14), back=SHADE)
-    for z in (-19, -5):
-        for d in 'we': v.cut(A, d, z, range(3, 12), 2, back=SHADE)
-    for x1, x2, d, sd in ((-20, -10, 'w', 13), (10, 18, 'e', 14)):
-        r = (x1, -20, x2, 2)
-        v.mass(r, 16, 21, (.25, .25, .25, .25), stone(sd, .3))
-        v.cut(r, d, -9, range(17, 21), back=SHADE)
-        v.fill(x1 + 1, 16, 1, x2 - 1, 16, 1, DARK)
-    r = (-20, -27, 18, -21); v.mass(r, 16, 19, (.25, .25, .25, 0), stone(15, .3))
-    for q in (-9, 8): v.cut(r, 'n', q, range(16, 19), back=SHADE)
-    H = (-12, -26, 12, 2); v.mass(H, 16, 25, (.25, .25, .25, 0), pal2)
-    for x in (-8, 8): v.cut(H, 's', x, range(20, 26), 2)
-    for d in 'we':                    # flanks of the hall block: one line of shade under the roof
-        for q in range(-22, -2): v.cut(H, d, q, (23,), reach=4, back=SHADE)
-    for x in range(-11, 12):
-        for z in (0, 1, 2): v.set(x, 26, z, PL[0] if z < 2 else st(PL, 'north', 'top'))
-        v.set(x, 27, 0, st(PL, 'north'))
-    v.fill(-11, 25, 1, 11, 25, 1, DARK); v.fill(-7, 25, 1, -6, 25, 1, GLOW); v.fill(6, 25, 1, 7, 25, 1, GLOW)
-    v.mass((-10, -23, 10, -6), 26, 29, (.25, .25, .25, .25), stone(16, .25))    # one broad crown, flat on top
     v.fill(-3, 20, -6, 3, 31, -3, AIR)                       # the shaft of light goes on through them
-    for x in (-5, 5): v.cut((-10, -23, 10, -6), 's', x, range(26, 29), back=GLOW)
     # ---- the great door: a portal block, jambs in steps
-    v.mass((-9, 2, 9, 8), 7, 19, (0, 0, 0, 0), pal2); v.fill(-10, 20, 1, 10, 21, 7, PL[0])
-    for x in range(-10, 11): v.set(x, 20, 8, st(PL, 'north', 'top')); v.set(x, 21, 8, sl(PL)); v.set(x, 22, 6, st(PL, 'north'))
-    v.fill(-10, 22, 1, 10, 22, 5, PL[0])
+    v.mass((-9, 2, 9, 8), 7, 19, (0, 0, 0, 0), lambda *_: SS[0]); v.fill(-10, 20, 1, 10, 21, 7, SS[0])
+    for x in range(-10, 11): v.set(x, 20, 8, st(SS, 'north', 'top')); v.set(x, 21, 8, sl(SS)); v.set(x, 22, 6, st(SS, 'north'))
+    v.fill(-10, 22, 1, 10, 22, 5, SS[0])
     for i, (w, h, z) in enumerate(((5, 17, 8), (5, 17, 7), (4, 16, 6), (4, 16, 5), (3, 15, 4), (3, 15, 3), (2, 14, 2), (2, 14, 1), (2, 14, 0))):
-        v.fill(-w - 1, 7, z, w + 1, h + 1, z, (DR if i > 1 else PL)[0]) if z < 7 else None
+        v.fill(-w - 1, 7, z, w + 1, h + 1, z, (DR if i > 1 else SS)[0]) if z < 7 else None
         v.fill(-w, 8, z, w, h, z, AIR); v.fill(-w, 7, z, w, 7, z, LB[0])
     for w, h, z in ((5, 17, 7), (4, 16, 6), (4, 16, 5), (3, 15, 4), (3, 15, 3), (2, 14, 2)):      # heads of the steps are round: concentric arches
         v.rib(z, -w, w, 8, h, w + .5, DR if z in (6, 4, 2) else PL, foot=h - w)
@@ -396,11 +381,10 @@ def residency(v):
     for s in (-1, 1):
         for z in range(-20, -1):      # stone ledge at the foot of the walls
             if z not in (-10, -9, -8): v.set(s * 7, 8, z, sl(PL, 'top'))
-        v.set(s * 7, 12, -5, HANG); v.set(s * 7, 13, -5, PL[0])
         for z in (-12, -6): v.set(s * 7, 8, z, LB[0]); v.set(s * 7, 9, z, LANT)
-    for z in (-13, -7, -2):           # the middle ring comes down to the ledge, its two neighbours stop at the lamps
-        for d, R, f, foot in ((-1, 6.9, DR, 12), (1, 6.9, DR, 12), (0, 5.9, PL, 8 if z != -2 else 12)):
-            if -20 < z + d < -1: v.rib(z + d, -7, 7, 8, 19, R, f, foot)
+    for z in (-18, -2):               # ribs at both ends only: the middle of each long wall is one bare bay, for its carving
+        for d, R, f, foot in ((-1, 6.9, DR, 12), (1, 6.9, DR, 12), (0, 5.9, PL, 12)):
+            if -20 < z + d < 0: v.rib(z + d, -7, 7, 8, 19, R, f, foot)
     # the back wall: washed by a hidden light, one bright line
     v.fill(-7, 18, -18, 7, 19, -18, PL[0]); v.fill(-7, 19, -20, 7, 19, -19, GLOW); v.bay(.5, 13.5, -21, 4.6, -1)
     v.fill(-3, 7, -20, 3, 7, -18, PL[0]); v.fill(-2, 8, -20, 2, 8, -19, LB[0])
