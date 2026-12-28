@@ -50,7 +50,7 @@ def legs(v):
 
 
 def ramp(v):
-    for i, z in enumerate(range(13, 7, -1)):                 # six steps, five wide, up into the belly
+    for i, z in enumerate(range(14, 8, -1)):                 # six steps, five wide, the last one flush with the lock floor
         for x in range(-3, 4):
             for y in range(0, i): v.set(x, y, z, IRON if abs(x) == 3 else C + 'cut_scorchia_bricks')
             if abs(x) < 3:
@@ -58,7 +58,7 @@ def ramp(v):
                 for y in range(i + 1, i + 4): v.set(x, y, z, AIR)
             else:
                 v.set(x, i, z, IRON)                        # the rails of the ramp, with a lamp every third step
-                v.set(x, i + 1, z, lamp('up') if z in (12, 9) else railing('west' if x < 0 else 'east'))
+                v.set(x, i + 1, z, lamp('up') if z in (13, 10) else railing('west' if x < 0 else 'east'))
 
 
 def no_ship():
