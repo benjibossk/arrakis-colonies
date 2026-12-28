@@ -11312,5 +11312,21 @@
   "dune.trl.funeral.words": "Vous prononcez le nom de %s devant l'alambic des morts. Aucune eau n'est perdue : la tribu se souvient.",
   "dune.trl.funeral.rings": "L'eau vous est comptée : %s anneaux d'eau.",
   "dune.trl.no.mourned": "Aucun de vos morts n'attend de rites.",
-  "dune.trl.no.still": "Placez-vous près de l'alambic des morts d'un sietch."
+  "dune.trl.no.still": "Placez-vous près de l'alambic des morts d'un sietch.",
+  "dune.bks.seen.shuloch": "Shuloch : des bannis élèvent ici les jeunes vers, à l'écart de toute loi.",
+  "dune.bks.seen.goygoa": "Goygoa : un village de pierre noire, ses vergers en terrasses.",
+  "dune.bks.seen.citadel": "La Citadelle de l'Empereur-Dieu, derrière la muraille du Sareer.",
+  "dune.bks.held": "Les bannis vous ont vu. On ne quitte pas Shuloch sans payer : un literjon au mur à eau.",
+  "dune.bks.released": "Les bannis se lassent de vous nourrir. Vous pouvez partir.",
+  "dune.bks.back": "Deux hommes vous barrent la route et vous ramènent au camp.",
+  "dune.bks.price": "Le mur à eau réclame un literjon plein.",
+  "dune.bks.paid": "L'eau est comptée. Vous êtes libre, et vous le resterez.",
+  "dune.bks.journal.1.name": "Journal dérobé, premier cahier",
+  "dune.bks.journal.1.1": "Je garde un fleuve là où il n'y avait que du sable, et une forêt que mes sujets n'ont pas le droit d'aimer. Qu'ils la désirent : c'est le désert qui me manque.",
+  "dune.bks.journal.1.2": "Ceux qui me servent me croient éternel. J'ai seulement plus de temps qu'eux pour regretter.",
+  "dune.bks.journal.2.name": "Journal dérobé, second cahier",
+  "dune.bks.journal.2.1": "J'ai dessiné le labyrinthe pour qu'on puisse en sortir. Un piège sans issue n'enseigne rien, et j'attends quelqu'un qui apprenne.",
+  "dune.bks.journal.2.2": "La paix que j'impose est une jarre scellée. Le jour où elle se brisera, ils courront plus loin que je ne pourrais les suivre.",
+  "dune.bks.plan.name": "Plans de la Citadelle",
+  "dune.bks.plan.lore": "Un escalier sous la grande salle, un dédale, une seule sortie vers la forêt."
 }

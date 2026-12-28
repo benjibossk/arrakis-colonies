@@ -9,12 +9,12 @@ Object.assign(OPS_PLACES, {
   // the edge of the Forbidden Forest, the river behind it, and the last desert it guards
   e4_wood: { planet: 'arrakis', from: 'sietch', near: 260, far: 360, rock: true },
   e4_river: { planet: 'arrakis', from: 'e4_wood', near: 200, far: 280, rock: true },
-  e4_sareer: { planet: 'arrakis', from: 'e4_wood', near: 220, far: 320, rock: true },
+  e4_sareer: { planet: 'arrakis', find: 'bks_citadel', within: 1200, from: 'e4_wood', near: 220, far: 320, rock: true },
   // the road to Onn, the festival city, where Arrakeen stood
   e4_onn: { planet: 'arrakis', from: 'temple', near: 160, far: 240, rock: true },
   e4_ford: { planet: 'arrakis', from: 'e4_onn', near: 180, far: 260, rock: true },
   // Goygoa, a village of black stone where the outcasts of Shuloch lived, and its terraces
-  e4_goygoa: { planet: 'arrakis', find: 'fremen_ruins', near: 500, far: 700, rock: true },
+  e4_goygoa: { planet: 'arrakis', find: 'bks_goygoa', or: 'fremen_ruins', within: 2500, near: 500, far: 700, rock: true },
   e4_orchard: { planet: 'arrakis', from: 'e4_goygoa', near: 90, far: 140 },
   // Tuono, a village of Museum Fremen, and the bridge on the way to it
   e4_tuono: { planet: 'arrakis', from: 'village', near: 240, far: 340, rock: true },

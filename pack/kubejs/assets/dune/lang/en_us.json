@@ -11312,5 +11312,21 @@
   "dune.trl.funeral.words": "You speak the name of %s before the death-still. No water is lost: the tribe remembers.",
   "dune.trl.funeral.rings": "The water is counted to you: %s water rings.",
   "dune.trl.no.mourned": "None of your dead is waiting for rites.",
-  "dune.trl.no.still": "Stand beside a death-still of a sietch."
+  "dune.trl.no.still": "Stand beside a death-still of a sietch.",
+  "dune.bks.seen.shuloch": "Shuloch: outcasts raise young worms here, outside every law.",
+  "dune.bks.seen.goygoa": "Goygoa: a village of black stone and terraced orchards.",
+  "dune.bks.seen.citadel": "The God Emperor's Citadel, behind the wall of the Sareer.",
+  "dune.bks.held": "The outcasts have seen you. No one leaves Shuloch without paying: one literjon at the water wall.",
+  "dune.bks.released": "The outcasts tire of feeding you. You may go.",
+  "dune.bks.back": "Two men bar your way and walk you back to the camp.",
+  "dune.bks.price": "The water wall asks for a full literjon.",
+  "dune.bks.paid": "The water is counted. You are free, and will stay so.",
+  "dune.bks.journal.1.name": "Stolen journal, first notebook",
+  "dune.bks.journal.1.1": "I keep a river where there was only sand, and a forest my subjects are not allowed to love. Let them long for it: what I miss is the desert.",
+  "dune.bks.journal.1.2": "Those who serve me think I am eternal. I merely have more time than they do to regret.",
+  "dune.bks.journal.2.name": "Stolen journal, second notebook",
+  "dune.bks.journal.2.1": "I drew the maze so that it can be left. A trap with no way out teaches nothing, and I am waiting for someone who learns.",
+  "dune.bks.journal.2.2": "The peace I impose is a sealed jar. The day it breaks, they will run farther than I could ever follow.",
+  "dune.bks.plan.name": "Plans of the Citadel",
+  "dune.bks.plan.lore": "A stair under the great hall, a maze, a single way out to the forest."
 }

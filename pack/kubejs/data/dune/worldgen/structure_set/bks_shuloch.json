@@ -1,0 +1,48 @@
+{
+ "structures": [
+  {
+   "structure": "dune:bks_shuloch",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:one_site",
+  "distance": 9,
+  "salt": 51071,
+  "clear_of": [
+   {
+    "set": "dune:arrakeen",
+    "chunks": 8
+   },
+   {
+    "set": "dune:carthag",
+    "chunks": 8
+   },
+   {
+    "set": "dune:alia_temple",
+    "chunks": 8
+   },
+   {
+    "set": "dune:imperial_keep",
+    "chunks": 8
+   },
+   {
+    "set": "dune:veterans_district",
+    "chunks": 8
+   },
+   {
+    "set": "dune:sietch_jacurutu",
+    "chunks": 8
+   },
+   {
+    "set": "dune:smugglers_hollow",
+    "chunks": 8
+   }
+  ],
+  "ground": {
+   "radius": 22,
+   "max_rise": 10,
+   "min_y": -64
+  }
+ }
+}

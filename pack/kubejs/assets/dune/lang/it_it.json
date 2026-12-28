@@ -11312,5 +11312,21 @@
   "dune.trl.funeral.words": "Pronunciate il nome di %s davanti al distillatore funebre. Nessuna acqua va perduta: la tribù ricorda.",
   "dune.trl.funeral.rings": "L'acqua vi è contata: %s anelli d'acqua.",
   "dune.trl.no.mourned": "Nessuno dei vostri caduti attende riti.",
-  "dune.trl.no.still": "Mettetevi accanto al distillatore funebre di un sietch."
+  "dune.trl.no.still": "Mettetevi accanto al distillatore funebre di un sietch.",
+  "dune.bks.seen.shuloch": "Shuloch: qui dei reietti allevano giovani vermi, fuori da ogni legge.",
+  "dune.bks.seen.goygoa": "Goygoa: un villaggio di pietra nera con frutteti a terrazze.",
+  "dune.bks.seen.citadel": "La Cittadella dell'Imperatore-Dio, dietro la muraglia del Sareer.",
+  "dune.bks.held": "I reietti ti hanno visto. Nessuno lascia Shuloch senza pagare: un literjon al muro dell'acqua.",
+  "dune.bks.released": "I reietti si stancano di sfamarti. Puoi andare.",
+  "dune.bks.back": "Due uomini ti sbarrano la strada e ti riportano al campo.",
+  "dune.bks.price": "Il muro dell'acqua chiede un literjon pieno.",
+  "dune.bks.paid": "L'acqua è contata. Sei libero e lo resterai.",
+  "dune.bks.journal.1.name": "Diario trafugato, primo quaderno",
+  "dune.bks.journal.1.1": "Custodisco un fiume dove c'era solo sabbia, e una foresta che ai miei sudditi non è permesso amare. Che la desiderino: a me manca il deserto.",
+  "dune.bks.journal.1.2": "Chi mi serve mi crede eterno. Ho solo più tempo di loro per rimpiangere.",
+  "dune.bks.journal.2.name": "Diario trafugato, secondo quaderno",
+  "dune.bks.journal.2.1": "Ho disegnato il labirinto perché se ne possa uscire. Una trappola senza uscita non insegna nulla, e io aspetto qualcuno che impari.",
+  "dune.bks.journal.2.2": "La pace che impongo è un orcio sigillato. Il giorno in cui si romperà, correranno più lontano di quanto io possa seguirli.",
+  "dune.bks.plan.name": "Piante della Cittadella",
+  "dune.bks.plan.lore": "Una scala sotto la grande sala, un dedalo, una sola uscita verso la foresta."
 }
