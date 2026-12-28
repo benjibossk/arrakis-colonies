@@ -266,6 +266,7 @@
   "dune.surv.storm_end": "Der Coriolis-Sturm lässt nach.",
   "dune.surv.storm_start": "Coriolis-Sturm! Such Schutz oder trag eine Destillanzug-Maske.",
   "dune.surv.eruption": "Spice-Eruption bei %s (%s, %s)! Ernte schnell: Der Wurm kommt.",
+  "dune.surv.prespice": "Der Sand wölbt sich bei %s (%s, %s): Eine Vorgewürzmasse steigt auf. Haltet Abstand bis zur Eruption.",
   "dune.surv.ride_end": "Du lässt die Haken los und das Segel reißt dich vom Wurm. Am Boden faltet es sich von selbst: schnell weg hier!",
   "dune.surv.no_worm": "Der Haken fand keinen Wurm: Er reicht nur 26 Blöcke weit.",
   "dune.surv.ride_start": "Die Haken greifen in die Ringe: Du reitest Shai-Hulud! ",

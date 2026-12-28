@@ -266,6 +266,7 @@
   "dune.surv.storm_end": "The Coriolis storm subsides.",
   "dune.surv.storm_start": "Coriolis storm! Take shelter or wear a stillsuit mask.",
   "dune.surv.eruption": "Spice blow near %s (%s, %s)! Harvest quickly: the worm is coming.",
+  "dune.surv.prespice": "The sand swells near %s (%s, %s): a pre-spice mass is rising. Keep clear until it blows.",
   "dune.surv.ride_end": "You let go of the hooks and the sail throws you clear. It folds by itself on the ground: get away, quickly!",
   "dune.surv.no_worm": "The hook found no worm: it only reaches 26 blocks.",
   "dune.surv.ride_start": "The hooks bite into the rings: you are riding Shai-Hulud! ",

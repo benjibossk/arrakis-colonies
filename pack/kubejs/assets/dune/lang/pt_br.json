@@ -266,6 +266,7 @@
   "dune.surv.storm_end": "A tempestade de Coriolis se dissipa.",
   "dune.surv.storm_start": "Tempestade de Coriolis! Abrigue-se ou use uma máscara de traje destilador.",
   "dune.surv.eruption": "Erupção de especiaria perto de %s (%s, %s)! Colha rápido: o verme está vindo.",
+  "dune.surv.prespice": "A areia incha perto de %s (%s, %s): uma massa de pré-especiaria está subindo. Mantenha distância até a erupção.",
   "dune.surv.ride_end": "Você solta os ganchos e a vela o arranca do verme. No chão ela se dobra sozinha: afaste-se, rápido!",
   "dune.surv.no_worm": "O gancho não achou nenhum verme: ele só alcança 26 blocos.",
   "dune.surv.ride_start": "Os ganchos cravam nos anéis: você está montando Shai-Hulud! ",
