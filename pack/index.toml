@@ -414,7 +414,7 @@ hash = "3c0d6d2e2ed008150dcd16b492e3d201f402abfa92f051e0dc19f79e410f19b4"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/water_measure_wall.json"
-hash = "3e578a3a8aa8ba2ed6dea702a1667d29904235e8c287a307d129c5cb94af9a51"
+hash = "4eca6457bce3f23116298e8e27401a987ad26798047eec985ab19b7d971cbce7"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/windtrap.json"
@@ -854,7 +854,7 @@ hash = "2b99f59592c729d55c3832127856b75800e50fb9e1fbf6ed555e7c9718bff15b"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/wkd_paracompass.json"
-hash = "1399189282e5e00dfe416e56ed345523329a6f803f53e04c6fe7417734b33315"
+hash = "7adb0e4197888c50ebd82ee1b3fe95f79b84de59c355c88ce75702d63592192b"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/wkd_shoot.json"
