@@ -64,6 +64,6 @@ def seated(b, floor, door, foot, conf, T, top=-1, head=14):
     if len(set(apron.values())) < 5 or len(apron) + len(floor) > box * .93: bad.append('the footing is a box, not broken rock')
     if conf['terrain_adaptation'] != 'none': bad.append('the worldgen shapes the ground round it')
     low = min(y for x, y, z in b)
-    want = low - 1          # y = 0 lands on the surface block
+    want = low - 1          # y = 0 lands one under the surface block: people walk where the top block was
     if conf['start_height']['absolute'] != want: bad.append(f"ground level: start_height {conf['start_height']['absolute']}, lowest layer {low}")
     return bad
