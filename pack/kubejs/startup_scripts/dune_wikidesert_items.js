@@ -11,8 +11,10 @@ StartupEvents.registry('item', e => {
 StartupEvents.registry('block', e => {
   const plant = (id, name) => e.create(id).displayName(name).soundType('grass').hardness(0).resistance(0)
     .notSolid().noCollision().renderType('cutout').box(2, 0, 2, 14, 13, 14)
-  plant('dune:wkd_grass', 'Poverty Grass Tuft')
-  plant('dune:wkd_creosote', 'Creosote Cutting')
+  // these two change their soil when planted: once down they are rooted and give nothing back, or breaking and
+  // planting one again would fix sand without end
+  plant('dune:wkd_grass', 'Poverty Grass Tuft').noDrops()
+  plant('dune:wkd_creosote', 'Creosote Cutting').noDrops()
   plant('dune:wkd_shoot', 'Date Stone')
   // the cluster of a grown palm: picked, never carried away
   plant('dune:wkd_date_cluster', 'Date Cluster').noDrops()

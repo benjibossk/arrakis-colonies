@@ -217,6 +217,48 @@ const run = (m, n) => F.seconds(m.w, m.api, n)
   ok(idAt(15, 63, 14) == 'minecraft:sand', 'no soil changed for a refused plant')
 }
 
+// ---------- no plant in the air, none taken back ----------
+{
+  const m = make(), p = human(m, 'Ada', 0, 0)
+  const key = (x, y, z) => x + ',' + y + ',' + z
+  const set = (x, y, z, id) => {
+    if (id) m.w.blocks[key(x, y, z)] = { id }
+    else delete m.w.blocks[key(x, y, z)]
+  }
+  const changed = (x, y, z, id) => {
+    set(x, y, z, id)
+    m.api.fire('NativeEvents.onEvent', { getLevel: () => Object.assign({ isClientSide: () => false }, p.level), getPos: () => ({ getX: () => x, getY: () => y, getZ: () => z }) },
+      'net.neoforged.neoforge.event.level.BlockEvent$NeighborNotifyEvent')
+    run(m, 1)
+  }
+  const there = (x, y, z) => m.api.blockAt(x, y, z).id != 'minecraft:air'
+  const plants = [['dune:wkd_grass', 'minecraft:sand'], ['dune:wkd_creosote', 'minecraft:coarse_dirt'], ['dune:wkd_shoot', 'minecraft:coarse_dirt']]
+  plants.forEach(([id, soil], i) => {
+    for (const gone of [null, 'minecraft:stone']) {
+      set(i, 63, 0, soil); set(i, 64, 0, id)
+      changed(i, 63, 0, soil)
+      ok(there(i, 64, 0), id + ' stays on its ground')
+      changed(i, 63, 0, gone || 'minecraft:air')
+      ok(!there(i, 64, 0), id + ' falls when its ground is ' + (gone || 'dug out'))
+    }
+  })
+  set(5, 67, 0, 'minecraft:jungle_leaves'); set(5, 66, 0, 'dune:wkd_date_cluster')
+  changed(5, 65, 0, 'minecraft:stone'); ok(there(5, 66, 0), 'the cluster hangs from its leaves')
+  changed(5, 67, 0, null); ok(!there(5, 66, 0), 'and falls with them')
+  ok(!m.w.bad.length, 'falling plants: ' + m.w.bad.slice(0, 3))
+  // what the registry says of the blocks
+  const fs = require('fs'), vm = require('vm'), kept = {}
+  const registry = { create: id => {
+    const b = new Proxy({ drops: true }, { get: (t, what) => what == 'drops' ? t.drops : () => { if (what == 'noDrops') t.drops = false; return b } })
+    kept[id] = b
+    return b
+  } }
+  vm.runInNewContext(fs.readFileSync(require('path').join(__dirname, '../server/kubejs/startup_scripts/dune_wikidesert_items.js'), 'utf8'),
+    { StartupEvents: { registry: (kind, fn) => { if (kind == 'block') fn(registry) } } })
+  ok(!kept['dune:wkd_grass'].drops && !kept['dune:wkd_creosote'].drops, 'a plant that changed its soil is not taken back')
+  ok(kept['dune:wkd_shoot'].drops, 'the date stone, which changes nothing, is')
+}
+
 // ---------- where they are found ----------
 {
   const m = make(), o = (cost, id) => id

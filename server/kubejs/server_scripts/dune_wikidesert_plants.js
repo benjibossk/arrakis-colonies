@@ -122,3 +122,35 @@ ItemEvents.rightClicked('dune:wkd_creosote_leaf', e => {
   p.setStatusMessage(TR('wkd.plant.hands').color('green'))
   e.cancel()
 })
+
+// ---------- no plant in the air ----------
+// What each plant stands on; the cluster hangs from the leaves. Grass rides out the shifting sands.
+const WKD_SOIL = ['dunemm:rocksand', 'minecraft:coarse_dirt', 'minecraft:dirt', 'minecraft:grass_block', 'minecraft:moss_block']
+const WKD_STANDS = {
+  'dune:wkd_grass': WKD_SOIL.concat(WKD_GRASS_GROUND, ['dune:soft_sand', 'dune:drum_sand']),
+  'dune:wkd_creosote': WKD_SOIL,
+  'dune:wkd_shoot': WKD_SOIL
+}
+function wkdHeld(level, x, y, z) {
+  const id = String(level.getBlock(x, y, z).id)
+  if (id == 'dune:wkd_date_cluster') return String(level.getBlock(x, y + 1, z).id) == 'minecraft:jungle_leaves'
+  return !WKD_STANDS[id] || WKD_STANDS[id].indexOf(String(level.getBlock(x, y - 1, z).id)) >= 0
+}
+// The block at x, y, z has changed: the plant above it, or the cluster under it, falls a tick later if nothing holds it
+function wkdUpdated(level, x, y, z) {
+  for (let dy = -1; dy <= 1; dy += 2) {
+    let py = y + dy
+    if (wkdHeld(level, x, py, z)) continue
+    level.server.scheduleInTicks(1, () => {
+      if (!wkdHeld(level, x, py, z)) level.server.runCommandSilent(`execute in ${level.dimension} run setblock ${x} ${py} ${z} minecraft:air destroy`)
+    })
+  }
+}
+let wkdTold = false
+NativeEvents.onEvent('net.neoforged.neoforge.event.level.BlockEvent$NeighborNotifyEvent', e => {
+  // an error thrown here would stop the server
+  try {
+    let level = e.getLevel(), at = e.getPos()
+    if (!level.isClientSide()) wkdUpdated(level, at.getX(), at.getY(), at.getZ())
+  } catch (x) { if (!wkdTold) { wkdTold = true; console.error('dune_wikidesert: ' + x) } }
+})

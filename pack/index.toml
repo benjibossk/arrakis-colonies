@@ -17990,7 +17990,7 @@ hash = "07c56199966b0205bff9d6a7c51c96ac5ae3f1586826f35ed620df023b411caa"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wikidesert_plants.js"
-hash = "bc0492799e917dd5e68de7034e3c8a15abbf9f03deccdb4308c53baaa0f2eb3f"
+hash = "c3585ca518781789ee1047e402a797b0805f132b2667346f243b502fab9c3ce2"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wormsign.js"
@@ -18026,7 +18026,7 @@ hash = "5666933609b7cd9826e8b40b473f09c92da05b0f4e504e0201d68303841016f4"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_wikidesert_items.js"
-hash = "3e20771c76600237cdb8eeb2b14f209c80ba5f8a75f5c96c14b50246802b9b23"
+hash = "d4ac8330d731ddb2792109dcf6db9eb53bfbab2d6c7a1f13fafbef9cecfef37b"
 
 [[files]]
 file = "kubejs/startup_scripts/main.js"
