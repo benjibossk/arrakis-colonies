@@ -169,7 +169,7 @@ function brkArrive(k) {
     st.ch[side] = 0
     st.off[side] = Math.max(st.off[side], HSH.overload)
     hshSave(s)
-    hshNear(s, st, HSH.radius[st.r] + 48).forEach(p => p.tell(TR('brk.dome_down', TO('hsh.side.' + HSH_SIDES[side])).color('gold')))
+    hshNear(s, st, HSH.radius[st.r] + 48).forEach(p => p.tell(TR('brk.dome_down', TR('hsh.side.' + HSH_SIDES[side])).color('gold')))
     return
   }
   const t = k.target
