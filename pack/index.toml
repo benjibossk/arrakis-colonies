@@ -330,7 +330,7 @@ hash = "a868452c347a94f5fdc17b9844e98c73f3adb48ae398dcb44c88fa47fc1abbad"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "1ede0b74c62bf462b68c92faaaffec91f01ee51f2e54422d876fccb5740d6f1a"
+hash = "5d17f34e8a59df05f756d1ed1e030133427fb9f12750e01e225c3d9d356bf1ab"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
@@ -16766,7 +16766,7 @@ hash = "0ab3aa85fa3cb3670f9bcda000caa4a351b4ceee611a3d79d0184f4c8dbd21a3"
 
 [[files]]
 file = "kubejs/data/dune/structure/sietch_tabr.nbt"
-hash = "3ff903f8fb948238ddab4d9bb68ceaf073ce05390da77dc92736e34063569b58"
+hash = "011c30be9373b8d282fed71b2261e430f9ca86d33e1d521c47af139757f843f2"
 
 [[files]]
 file = "kubejs/data/dune/structure/spaceport.nbt"
@@ -18634,7 +18634,7 @@ hash = "a974c35ca9c5683b2be65bbc6aa0209262c8f0be72cf62e7f7e529d9693efbcc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_betrayal.js"
-hash = "1c76c2deae87f4c204a39d8b7a6fa26f766ddfd3dac99972bddc86bfb6619cb6"
+hash = "6044d5842b0ead24cd99907e607f23e20dcc7be5249c14c8024445a0319435bf"
 
 [[files]]
 file = "kubejs/server_scripts/dune_betrayal_engine.js"

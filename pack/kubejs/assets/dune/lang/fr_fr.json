@@ -9202,7 +9202,7 @@
   "dune.case.left": "Heures restantes : %1$s.",
   "dune.case.trace": "Indice %1$s. %2$s",
   "dune.case.named": "(posé exprès)",
-  "dune.case.told": "%1$s : service à %2$s, garde la clé de %3$s.",
+  "dune.case.told": "%1$s : service à %2$s, garde la clé : %3$s.",
   "dune.case.weak": "Point faible : %1$s.",
   "dune.case.look": "%1$s. Main : %2$s. Étoffe : %3$s.",
   "dune.case.guarded": "Garde placée contre : %1$s.",
