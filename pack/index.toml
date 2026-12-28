@@ -534,7 +534,7 @@ hash = "0fd2c04c21e23b77db108bc9fe3d0b0062e784afb1e0f58985b1e6c2f2aecee1"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/family_atomics.json"
-hash = "39228df1e29c0a85c83ff2b8477bc2a7090f8a87424aa6e17edd515b02f42863"
+hash = "f9db596b8ff6645a2f4d783f58ae6a0576860313d25201556d5db00b3bb560bd"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/fanion_atreides.json"
@@ -854,7 +854,7 @@ hash = "2b99f59592c729d55c3832127856b75800e50fb9e1fbf6ed555e7c9718bff15b"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/wkd_paracompass.json"
-hash = "a7ed59701622560c47daa46e7d286b4699882a6c203b989e36fa9394dfd29634"
+hash = "1399189282e5e00dfe416e56ed345523329a6f803f53e04c6fe7417734b33315"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/wkd_shoot.json"
