@@ -10,6 +10,7 @@ def w(p, o):
 
 S = [  # name, template, biomes, adaptation
     ('sietch', 'sietch', ['shield_wall', 'erg'], 'beard_box'),
+    ('sietch_tabr', 'sietch_tabr', ['shield_wall', 'erg'], 'beard_box'),   # tools/place_tabr.py
     ('ecological_station', 'ecological_station', ['shield_wall', 'erg'], 'beard_box'),
     ('harkonnen_fort', 'harkonnen_fort', ['deep_desert', 'salt_flats'], 'beard_thin'),
     ('harkonnen_outpost', ('harkonnen_bunker', 'harkonnen_watchtower'), ['deep_desert', 'erg', 'salt_flats'], 'beard_thin'),
@@ -44,9 +45,10 @@ S = [  # name, template, biomes, adaptation
 SOUGHT = ('guild_house', 'terraformer', 'fremen_ruins', 'sietch', 'ecological_station', 'harkonnen_fort', 'harvester_wreck')   # told by the Guild (dune_guild.js), like the rings
 JOINED = {'enfeil_battlefield': {'tower': 'enfeil_okimora', 'landing': 'enfeil_landing'}}   # further pools, named by the jigsaw blocks of the pieces
 PREFERRED = {'enfeil_battlefield': ['dune:enfeil_plain']}   # looked for first; the other biomes of the place are allowed
-GROUND = {'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -2, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
+GROUND = {'sietch_tabr': -8, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -2, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
 # All rings draw the same angle from the world seed: the temple, then the Keep of Muad'Dib, further out in one direction
 RING = {'alia_temple': (20, 51019), 'imperial_keep': (36, 51020), 'veterans_district': (6, 51021), 'enfeil_battlefield': (6, 51018)}   # one per world
+SITE = ('alia_temple', 'imperial_keep', 'veterans_district')   # of these, one site on level ground instead of a ring
 # Arrakeen and Carthag, one per world too, but behind the Shield Wall only: a ring looks around one point and would miss that
 # rare biome in most worlds, so our own placement (mods-src/dune-creatures) searches around the point where the ring stood.
 # name: (distance, salt, {set to stay clear of: chunks}, (radius, max_rise, min_y)). Carthag keeps its distance from Arrakeen.
@@ -59,6 +61,7 @@ SMALL = {**CITIES, 'terraformer': 5, 'guild_house': 5, 'arrakis_sites': 5, 'frem
 SETS = {
     'arrakis_sites': ({'sietch': 5, 'ecological_station': 5, 'harkonnen_fort': 3, 'harkonnen_outpost': 6, 'fremen_ruins': 4}, 17, 9, 51001, {**CITIES, 'fremen_village': 7}, (28, 14, -64)),
     'terraformer': ({'terraformer': 1}, 40, 18, 51023, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7}, (30, 12, -64)),
+    'sietch_tabr': ({'sietch_tabr': 1}, 48, 22, 51025, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7}, (40, 14, -64)),
     'guild_house': ({'guild_house': 1}, 44, 20, 51024, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7}, (40, 12, -64)),
     'harvester_wreck': ({'harvester_wreck': 1}, 22, 8, 51003, SMALL, (16, 10, -64)),
     'harvester_harkonnen': ({'harvester_harkonnen': 1}, 32, 15, 51013, SMALL, (24, 10, -64)),
@@ -94,7 +97,10 @@ for name, tpl, biomes, adapt in S:
         'spawn_overrides': {}, 'terrain_adaptation': adapt, 'start_pool': f'dune:{name}/start', 'size': 1,
         'start_height': {'absolute': GROUND.get(name, -1)}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG',
         'max_distance_from_center': 112 if name in JOINED else 80, 'use_expansion_hack': False, **low})
-    if name in RING:
+    if name in SITE:
+        w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}], 'placement': {'type': 'dune_creatures:one_site',
+            'distance': RING[name][0], 'salt': RING[name][1], 'ground': {'radius': 46, 'max_rise': 24, 'min_y': -64}}})
+    elif name in RING:
         w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}], 'placement': {'type': 'minecraft:concentric_rings',
             'distance': RING[name][0], 'spread': 1, 'count': 1, 'preferred_biomes': PREFERRED.get(name, f'#dune:has_structure/{name}'), 'salt': RING[name][1]}})
 for name, (distance, salt, clear, ground) in SEATS.items():

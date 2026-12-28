@@ -99,7 +99,7 @@ _THIN = ('air', '_slab', '_stair', 'trapdoor', 'door', 'carpet', 'banner', 'lant
          'candle', 'pot', 'sapling', 'leaves', '_pane', '_bars', 'fence', '_wall', 'water', 'lava', 'rod', 'chest', 'bed', 'seat', 'head', 'skull', 'catwalk',
          'support', 'drill', 'chute', 'pipe', 'anvil', 'cauldron', 'hopper', 'campfire', 'bush', 'grass', 'fern', 'flower', 'vine', 'lichen', 'girder', 'scaffolding',
          'lectern', 'grindstone', 'stonecutter', 'bell', 'repeater', 'comparator', 'wire', 'snow', 'path', 'farmland', 'cactus', 'azalea', 'coral', 'cluster', 'bud',
-         'dripstone', 'brewing', 'enchanting', 'conduit', 'pickle', 'bamboo', 'cane', 'cobweb', 'wheat', 'potatoes', 'carrots', 'beetroots', 'moss_c', 'wheel', 'web')
+         'pointed_dripstone', 'brewing', 'enchanting', 'conduit', 'pickle', 'bamboo', 'cane', 'cobweb', 'wheat', 'potatoes', 'carrots', 'beetroots', 'moss_c', 'wheel', 'web')
 def sturdy(st, towards):
     """Does the block present a full face on its side `towards`?"""
     if st is None: return False

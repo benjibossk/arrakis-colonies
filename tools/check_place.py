@@ -24,7 +24,7 @@ def check(n):
     b = {tuple(int(v) for v in k['pos']): pal[int(k['state'])] for k in f['blocks']}
     if max(size[0], size[2]) > 96 or size[1] > 60: bad.append(f'too large {size}')
     bad += [f'unknown block {p}' for p in set(pal) if p not in known() and not p.startswith(('dune:', 'kubejs:'))]
-    solid = {p for p, v in b.items() if not re.search('air$|:light$|structure_void', v)}
+    solid = {p for p, v in b.items() if not re.search('air$|:light$|structure_void|:glowglobe$', v)}   # a glowglobe holds itself up (suspensor)
     seen = {p for p in solid if p[1] <= 1}; q = deque(seen)          # everything must hang on the ground, corners count
     near = [(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1) if abs(i) + abs(j) + abs(k) in (1, 2)]
     while q:
@@ -64,5 +64,5 @@ def check(n):
     print(('BAD ' if bad else 'ok  ') + n, size, len(solid), 'blocks,', len(ms), 'markers,', len(chests), 'chests'); [print('    ' + v) for v in bad[:14]]
     return not bad
 if __name__ == '__main__':
-    r = [check(n) for n in sys.argv[1:] or ['arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district@2', 'fremen_ruins@17', 'sietch', 'ecological_station', 'harkonnen_fort', 'harkonnen_bunker', 'harkonnen_watchtower', 'giedi_factory', 'giedi_arena', 'caladan_keep', 'caladan_hamlet', 'kaitain_pavilion', 'kaitain_theatre', 'salusa_parade', 'salusa_prison', 'wallach_school', 'wallach_domes@2', 'terraformer@2', 'guild_house@2', 'kaitain_banquet@2']]
+    r = [check(n) for n in sys.argv[1:] or ['arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district@2', 'sietch_tabr@8', 'fremen_ruins@17', 'sietch', 'ecological_station', 'harkonnen_fort', 'harkonnen_bunker', 'harkonnen_watchtower', 'giedi_factory', 'giedi_arena', 'caladan_keep', 'caladan_hamlet', 'kaitain_pavilion', 'kaitain_theatre', 'salusa_parade', 'salusa_prison', 'wallach_school', 'wallach_domes@2', 'terraformer@2', 'guild_house@2', 'kaitain_banquet@2']]
     sys.exit(not all(r))
