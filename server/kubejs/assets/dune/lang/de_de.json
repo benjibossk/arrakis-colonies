@@ -8409,5 +8409,13 @@
   "dune.wkp.fly.riding": "In der Strömung: %s/%s",
   "dune.wkp.fly.fighting": "Du kämpfst gegen den Wind. Der Rumpf leidet!",
   "dune.wkp.fly.lost": "Die Verfolger haben dich im Sturm verloren.",
-  "dune.wkp.fly.choked": "Sand im Triebwerk! Notlandung: Der Treibstoff kommt am Boden zurück."
+  "dune.wkp.fly.choked": "Sand im Triebwerk! Notlandung: Der Treibstoff kommt am Boden zurück.",
+  "dune.wkp.kulon.name": "Kulon",
+  "dune.wkp.kulon.offer": "[Einen Kulon kaufen: %s Solari]",
+  "dune.wkp.kulon.far": "Kein Schmuggler hier, der dir ein Tier verkauft.",
+  "dune.wkp.kulon.full": "Du hast schon %s Kulons.",
+  "dune.wkp.kulon.poor": "Ein Kulon kostet %s Solari.",
+  "dune.wkp.kulon.bought": "Der Kulon gehört dir: Leine, Truhe, ein Literjon Wasser am Tag.",
+  "dune.wkp.kulon.thirsty": "Ein Kulon hat Durst und schleppt sich. Gib ihm einen Literjon.",
+  "dune.wkp.kulon.drank": "Der Kulon trinkt und schreitet wieder kräftig aus."
 }

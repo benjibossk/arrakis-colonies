@@ -8409,5 +8409,13 @@
   "dune.wkp.fly.riding": "随气流漂移：%s/%s",
   "dune.wkp.fly.fighting": "你在逆风硬闯，机身受损！",
   "dune.wkp.fly.lost": "追兵在风暴中跟丢了你。",
-  "dune.wkp.fly.choked": "引擎进沙！迫降：着陆后燃料恢复。"
+  "dune.wkp.fly.choked": "引擎进沙！迫降：着陆后燃料恢复。",
+  "dune.wkp.kulon.name": "库隆驴",
+  "dune.wkp.kulon.offer": "[购买库隆驴：%s索拉里]",
+  "dune.wkp.kulon.far": "这里没有走私者肯卖给你牲口。",
+  "dune.wkp.kulon.full": "你已经有%s头库隆驴了。",
+  "dune.wkp.kulon.poor": "一头库隆驴要%s索拉里。",
+  "dune.wkp.kulon.bought": "库隆驴归你了：缰绳、货箱，每天一桶水。",
+  "dune.wkp.kulon.thirsty": "一头库隆驴渴了，走不动了。给它一桶水。",
+  "dune.wkp.kulon.drank": "库隆驴喝了水，步子又轻快了。"
 }

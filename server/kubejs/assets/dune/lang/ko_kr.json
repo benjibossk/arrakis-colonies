@@ -8409,5 +8409,13 @@
   "dune.wkp.fly.riding": "기류 타기: %s/%s",
   "dune.wkp.fly.fighting": "바람에 맞서고 있다. 선체가 상한다!",
   "dune.wkp.fly.lost": "추격자들이 폭풍 속에서 당신을 놓쳤다.",
-  "dune.wkp.fly.choked": "엔진에 모래! 불시착: 착륙하면 연료가 돌아온다."
+  "dune.wkp.fly.choked": "엔진에 모래! 불시착: 착륙하면 연료가 돌아온다.",
+  "dune.wkp.kulon.name": "쿨론",
+  "dune.wkp.kulon.offer": "[쿨론 구매: %s 솔라리]",
+  "dune.wkp.kulon.far": "여기엔 짐승을 팔 밀수꾼이 없다.",
+  "dune.wkp.kulon.full": "이미 쿨론이 %s마리다.",
+  "dune.wkp.kulon.poor": "쿨론은 %s 솔라리다.",
+  "dune.wkp.kulon.bought": "쿨론은 이제 당신 것: 끈, 상자, 하루에 리터존 물 하나.",
+  "dune.wkp.kulon.thirsty": "쿨론이 목말라 느려졌다. 리터존을 주세요.",
+  "dune.wkp.kulon.drank": "쿨론이 물을 마시고 다시 힘차게 걷는다."
 }

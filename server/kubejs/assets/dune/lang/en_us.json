@@ -8409,5 +8409,13 @@
   "dune.wkp.fly.riding": "Riding the currents: %s/%s",
   "dune.wkp.fly.fighting": "You are fighting the wind. The hull suffers!",
   "dune.wkp.fly.lost": "Your pursuers have lost you in the storm.",
-  "dune.wkp.fly.choked": "Sand in the engine! Forced landing: the fuel returns once down."
+  "dune.wkp.fly.choked": "Sand in the engine! Forced landing: the fuel returns once down.",
+  "dune.wkp.kulon.name": "Kulon",
+  "dune.wkp.kulon.offer": "[Buy a kulon: %s solari]",
+  "dune.wkp.kulon.far": "No smuggler here will sell you a beast.",
+  "dune.wkp.kulon.full": "You already have %s kulons.",
+  "dune.wkp.kulon.poor": "A kulon costs %s solari.",
+  "dune.wkp.kulon.bought": "The kulon is yours: rope, chest, one literjon of water a day.",
+  "dune.wkp.kulon.thirsty": "A kulon is thirsty and drags its feet. Give it a literjon.",
+  "dune.wkp.kulon.drank": "The kulon drinks and steps out again."
 }

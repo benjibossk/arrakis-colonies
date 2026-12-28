@@ -8409,5 +8409,13 @@
   "dune.wkp.fly.riding": "Z prądem: %s/%s",
   "dune.wkp.fly.fighting": "Walczysz z wiatrem. Kadłub cierpi!",
   "dune.wkp.fly.lost": "Pościg zgubił cię w burzy.",
-  "dune.wkp.fly.choked": "Piach w silniku! Lądowanie awaryjne: paliwo wróci na ziemi."
+  "dune.wkp.fly.choked": "Piach w silniku! Lądowanie awaryjne: paliwo wróci na ziemi.",
+  "dune.wkp.kulon.name": "Kulon",
+  "dune.wkp.kulon.offer": "[Kup kulona: %s solari]",
+  "dune.wkp.kulon.far": "Żaden przemytnik tu nie sprzeda ci zwierzęcia.",
+  "dune.wkp.kulon.full": "Masz już %s kulony.",
+  "dune.wkp.kulon.poor": "Kulon kosztuje %s solari.",
+  "dune.wkp.kulon.bought": "Kulon jest twój: lina, skrzynia, jeden literjon wody dziennie.",
+  "dune.wkp.kulon.thirsty": "Kulon jest spragniony i wlecze się. Daj mu literjon.",
+  "dune.wkp.kulon.drank": "Kulon pije i znów rusza raźno."
 }

@@ -8409,5 +8409,13 @@
   "dune.wkp.fly.riding": "気流に乗る：%s/%s",
   "dune.wkp.fly.fighting": "風に逆らっている。機体が傷む！",
   "dune.wkp.fly.lost": "追手は嵐の中で君を見失った。",
-  "dune.wkp.fly.choked": "エンジンに砂が！不時着：着地すれば燃料は戻る。"
+  "dune.wkp.fly.choked": "エンジンに砂が！不時着：着地すれば燃料は戻る。",
+  "dune.wkp.kulon.name": "クロン",
+  "dune.wkp.kulon.offer": "[クロンを買う：%sソラリ]",
+  "dune.wkp.kulon.far": "ここに獣を売る密輸人はいない。",
+  "dune.wkp.kulon.full": "クロンはすでに%s頭いる。",
+  "dune.wkp.kulon.poor": "クロンは%sソラリだ。",
+  "dune.wkp.kulon.bought": "クロンは君のものだ。引き綱、荷箱、水は一日一リタージョン。",
+  "dune.wkp.kulon.thirsty": "クロンが渇いて足が重い。リタージョンを与えよう。",
+  "dune.wkp.kulon.drank": "クロンは水を飲み、足取りが戻った。"
 }

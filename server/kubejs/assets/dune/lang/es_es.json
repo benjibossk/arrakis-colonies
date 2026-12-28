@@ -8409,5 +8409,13 @@
   "dune.wkp.fly.riding": "En la corriente: %s/%s",
   "dune.wkp.fly.fighting": "Luchas contra el viento. ¡El casco sufre!",
   "dune.wkp.fly.lost": "Tus perseguidores te han perdido en la tormenta.",
-  "dune.wkp.fly.choked": "¡Arena en el motor! Aterrizaje forzoso: el combustible vuelve en tierra."
+  "dune.wkp.fly.choked": "¡Arena en el motor! Aterrizaje forzoso: el combustible vuelve en tierra.",
+  "dune.wkp.kulon.name": "Kulón",
+  "dune.wkp.kulon.offer": "[Comprar un kulón: %s solaris]",
+  "dune.wkp.kulon.far": "Aquí ningún contrabandista te vende una bestia.",
+  "dune.wkp.kulon.full": "Ya tienes %s kulones.",
+  "dune.wkp.kulon.poor": "Un kulón cuesta %s solaris.",
+  "dune.wkp.kulon.bought": "El kulón es tuyo: cuerda, cofre y un literjón de agua al día.",
+  "dune.wkp.kulon.thirsty": "Un kulón tiene sed y arrastra las patas. Dale un literjón.",
+  "dune.wkp.kulon.drank": "El kulón bebe y vuelve a andar con brío."
 }
