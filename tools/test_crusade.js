@@ -4,7 +4,7 @@
 const fs = require('fs'), vm = require('vm'), assert = require('assert')
 const { makeWorld, Entity, boot, player, seconds, kill, read } = require('./fake_game')
 
-const WORLDS = { giedi: 'dune:giedi_prime', kaitain: 'dune:kaitain', salusa: 'dune:salusa_secundus', wallach: 'dune:wallach_ix', caladan: 'dune:caladan' }
+const WORLDS = { giedi: 'dune:giedi_prime', kaitain: 'dune:kaitain', salusa: 'dune:salusa_secundus', wallach: 'dune:wallach_ix', caladan: 'dune:caladan', enfeil: 'dune:enfeil' }
 const same = (a, b, m) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b), m)
 
 // ---------- the rules alone ----------
@@ -130,14 +130,15 @@ function game(seed, opts) {
     return src.slice(a, b)
   }
   const api = boot(w, ['dune_war_engine.js', 'dune_campaign_engine.js', 'dune_crusade_engine.js', 'dune_jihad.js', 'dune_crusade.js'],
-    ['cruGet', 'cruPut', 'cruOpen', 'cruHolds', 'cruSpot', 'jihadStart'],
+    ['cruGet', 'cruPut', 'cruOpen', 'cruHolds', 'cruSpot', 'jihadStart', 'jihadFight', 'jihadGet'],
     { duelFree: () => true, duelSpot: () => null, foeAim: (en, to) => en.setTarget(to), musicMoment() {}, warHouse: h => h,
+      attribut: (id, v) => `{id:"${id}",base:${v}d}`,
       garde: f => `summon minecolonies:${f} ~ ~ ~ {Tags:[TAGS]}`, capitaine: f => `summon minecolonies:${f}_chief ~ ~ ~ {Tags:[TAGS]}` })
   // the tags of the real call are the third argument of garde and capitaine
   vm.runInContext("garde = (f, pos, tags) => `summon minecolonies:${f} ${pos} {Tags:[\"e\"${tags}]}`; capitaine = garde", api.ctx)
   vm.runInContext([
     /const DV_PLANETS = \{[\s\S]*?\n}\n/.exec(voy)[0],
-    /function dvKeyOfDim[\s\S]*?\n}\n/.exec(voy)[0], /function dvName.*\n/.exec(voy)[0], /function dvStored[\s\S]*?\n}\n/.exec(voy)[0],
+    /function dvId.*\n/.exec(voy)[0],     /function dvKeyOfDim[\s\S]*?\n}\n/.exec(voy)[0], /function dvName.*\n/.exec(voy)[0], /function dvStored[\s\S]*?\n}\n/.exec(voy)[0],
     cut(front, 'const frontJson', 'const frontSite'), /function cmpGet[\s\S]*?\n}\n/.exec(camp)[0],
     cut(acts, 'const ACT_SESSION', 'const ACT_PEOPLE'), /const actMates = [\s\S]*?\n}\n/.exec(acts)[0],
     cut(acts, 'const ACT_SIEGES', '// ---------- Atreides: the night'),
@@ -376,14 +377,51 @@ function play() {
 }
 
 // one theatre: nothing of this lot loads chunks
+// The Jihad spares Caladan and fights the warriors of Enfeil in its place
+function jihad() {
+  let t = game(9), p = t.join('Ann', 'fremen')
+  t.api.s.persistentData.putString('war', JSON.stringify(Object.assign(vm.runInContext('warNew()', t.api.ctx), { day: 3 })))
+  t.g.jihadStart(t.api.s, 3, 'fremen')
+  p.go('caladan', 1000, 1000)
+  p.told = []
+  t.g.jihadFight(t.api.s, p)
+  same([p.told.indexOf('jihad.where') >= 0, !!t.sieges[p.uuid]], [true, false], 'Caladan is still a theatre of the Jihad')
+  t.wait(100)
+  assert(p.told.indexOf('jihad.offer') < 0 && !p.persistentData.getInt('jihad_offer'), 'a march offered on Caladan')
+
+  // a fight begun on Caladan before the change goes on to its end and is paid
+  const siege = vm.runInContext('actSiege', t.api.ctx), won = vm.runInContext('jihadWon', t.api.ctx)
+  assert(siege(t.api.s, p, 'jihad_harkonnen', 1000, 64, 1000, (s, q) => won(s, q, true)))
+  t.wait(120, () => { t.foes().forEach(en => kill(t.w, t.api, en)); return !!t.sieges[p.uuid] })
+  same([!!t.sieges[p.uuid], p.items['dune:solari'], t.g.jihadGet(t.api.s).won], [false, 80, 1], 'a fight under way on Caladan is stuck')
+
+  // Enfeil: the warriors of the world, its officer in the last wave
+  t = game(9); p = t.join('Ann', 'atreides')
+  t.g.jihadStart(t.api.s, 3, 'atreides')
+  p.go('enfeil', 1000, 1000)
+  // not while in the war party of the story on the same world
+  vm.runInContext(`var enfRun = { members: { '${p.uuid}': 1 } }`, t.api.ctx)
+  t.g.jihadFight(t.api.s, p)
+  assert(!t.sieges[p.uuid], 'two wars on Enfeil at once')
+  vm.runInContext('enfRun = null', t.api.ctx)
+  t.g.jihadFight(t.api.s, p)
+  assert(t.sieges[p.uuid], 'no march on Enfeil')
+  const came = []
+  t.wait(120, () => { t.foes().forEach(en => { came.push(en); kill(t.w, t.api, en) }); return !!t.sieges[p.uuid] })
+  same([came.length, came.every(en => en.tags.contains('synoche')), t.cmds.filter(c => c.indexOf('entity.dune.synoche_officer') >= 0).length], [11, true, 1], 'not the warriors of Enfeil')
+  assert(t.cmds.some(c => c.indexOf('dune:synoche/archer') >= 0) && t.cmds.some(c => c.indexOf('dune:synoche/sword') >= 0), 'a soldier without relief')
+  same([p.items['dune:solari'], t.g.jihadGet(t.api.s).won], [80, 1])
+  t.clean()
+}
+
 function files() {
   const src = read('dune_crusade.js') + read('dune_crusade_engine.js')
   assert(!/forceload|forceLoad|addRegionTicket/.test(src), 'a theatre force loaded')
   const names = fs.readFileSync(require('path').join(__dirname, '../pack/kubejs/assets/dune_voyages/lang/en_us.json'), 'utf8')
-  Object.keys(WORLDS).forEach(k => assert(names.indexOf('dune.voyage.dest.' + k) >= 0, 'no name for ' + k))
+  Object.keys(WORLDS).forEach(k => assert(k == 'enfeil' || names.indexOf('dune.voyage.dest.' + k) >= 0, 'no name for ' + k))
 }
 
-const all = () => { rules(); play(); files() }
+const all = () => { rules(); play(); jihad(); files() }
 all()
 
 const DEFECTS = [
@@ -410,6 +448,10 @@ const DEFECTS = [
   ['reset leaves the siege', 'dune_crusade.js', "frontKeep(s, 'dune_crus', {}); actSiegeEnd(s, c.by, 'away')", "frontKeep(s, 'dune_crus', {})"],
   ['two wars in the theatre', 'dune_jihad.js', "cruHolds(s, p)) return", 'false) return'],
   ['held everywhere', 'dune_crusade.js', "cruMember(p) && dvKeyOfDim(p.level.dimension) == c.world\n}", 'cruMember(p)\n}'],
+  ['Caladan not spared', 'dune_jihad.js', "'dune:enfeil': 'synoche', ", "'dune:enfeil': 'synoche', 'dune:caladan': 'harkonnen', "],
+  ['two wars on Enfeil', 'dune_jihad.js', "enfRun && enfRun.members[dvId(p)]", 'false'],
+  ['no soldiers of Enfeil', 'dune_acts.js', "l[0] == 'synoche' ? jihadSynoche", "l[0] == 'none' ? jihadSynoche"],
+  ['no officer of Enfeil', 'dune_acts.js', "chief == 'synoche' ? jihadSynoche", "chief == 'none' ? jihadSynoche"],
 ]
 const realRead = fs.readFileSync
 let missed = 0

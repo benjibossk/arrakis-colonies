@@ -6,9 +6,21 @@
 
 const JIHAD_DAYS = 10
 const JIHAD_SIDE = ['fremen', 'atreides']
-// each world and the garrison the legions find there
-const JIHAD_WORLDS = { 'dune:caladan': 'harkonnen', 'dune:giedi_prime': 'harkonnen', 'dune:kaitain': 'corrino',
+// each world and the garrison the legions find there. Caladan, home of House Atreides, was the one world spared:
+// Enfeil is a world the Jihad conquered
+const JIHAD_WORLDS = { 'dune:enfeil': 'synoche', 'dune:giedi_prime': 'harkonnen', 'dune:kaitain': 'corrino',
   'dune:salusa_secundus': 'corrino', 'dune:wallach_ix': 'corrino' }
+// The warriors of Enfeil are no camp House: their summon is here (same relief look as in dune_enfeil.js)
+const JIHAD_ENFEIL = { sword: ['campbarbarian', 26, 6, 4], archer: ['camparcherbarbarian', 20, 6, 4], officer: ['campchiefbarbarian', 80, 14, 6] }
+const jihadSynoche = (kind, tags) => {
+  const k = JIHAD_ENFEIL[kind]
+  const name = kind == 'officer' ? '{"translate":"entity.dune.synoche_officer","insertion":"dune:synoche/officer"}'
+    : `{"translate":"entity.dune.pillard_synoche","insertion":"dune:synoche/${kind}"}`
+  return `summon minecolonies:${k[0]} ~ ~ ~ {CustomName:'${name}',Tags:["synoche"${tags}],PersistenceRequired:1b,` +
+    `HandItems:[{id:"${kind == 'archer' ? 'minecraft:bow' : 'dune:lame_synoche'}",count:1},{}],HandDropChances:[0f,0f],Health:${k[1]}f,` +
+    `attributes:[${attribut('minecraft:generic.max_health', k[1])},${attribut('minecraft:generic.armor', k[2])},${attribut('minecolonies:mc_mob_damage', k[3])}` +
+    `${kind == 'officer' ? ',' + attribut('minecraft:generic.scale', 1.15) : ''}]}`
+}
 const JIHAD_WAIT = 12          // steps of five seconds on a world before the war finds a player
 const JIHAD_PAY = 80
 const JIHAD_PORT = 96          // the Guild's truce: no fight this close to a spaceport
@@ -69,6 +81,8 @@ function jihadFight(s, p) {
   const j = jihadGet(s), h = getFaction(p), dim = String(p.level.dimension), garrison = JIHAD_WORLDS[dim]
   if (!j || !h) return
   if (!garrison) { p.tell(TR('jihad.where').color('gray')); return }
+  // the war party of the Enfeil story fights on the same world: one war at a time
+  if (typeof enfRun != 'undefined' && enfRun && enfRun.members[dvId(p)]) { p.tell(TR('act.busy').color('gray')); return }
   if (jihadTruce(s, p)) { p.tell(TR('jihad.truce', String(JIHAD_PORT)).color('gray')); return }
   const march = JIHAD_SIDE.indexOf(h) >= 0, x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z)
   if (actSiege(s, p, march ? 'jihad_' + garrison : 'jihad_hold', x, y, z, (sv, q) => jihadWon(sv, q, march))) {
