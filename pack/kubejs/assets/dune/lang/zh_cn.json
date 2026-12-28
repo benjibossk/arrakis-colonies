@@ -8363,5 +8363,66 @@
   "dune.sge.block.many": "这块地上的方块已达上限。",
   "dune.sge.block.plant": "这里长着植物。请保留它。",
   "dune.sge.block.kind": "这里只能放普通建筑方块：不能放会打开、掉落、燃烧或存放物品的方块。",
-  "dune.sge.block.ground": "只能拆除放在这块地上的方块。"
+  "dune.sge.block.ground": "只能拆除放在这块地上的方块。",
+  "block.dune.house_shield": "家族护盾投射器",
+
+  "dune.hsh.card.title": "家族护盾",
+
+  "dune.hsh.card.on": "力场已展开：传动轴 %s 转/分（需要 %s）。",
+
+  "dune.hsh.card.slow": "无力场：传动轴 %s 转/分，需要 %s。请检查传动链。",
+
+  "dune.hsh.card.off": "已关闭。",
+
+  "dune.hsh.card.broken": "投射器已损坏：用塑钢板修理。",
+
+  "dune.hsh.card.state": "半径 %s 格，投射器 %s%%。",
+
+  "dune.hsh.card.side": "%s：%s/%s 发",
+
+  "dune.hsh.card.down": "%s：失效 %s 秒",
+
+  "dune.hsh.button.on": "[开启]",
+
+  "dune.hsh.button.off": "[关闭]",
+
+  "dune.hsh.button.here": "[以此为中心]",
+
+  "dune.hsh.button.balanced": "[均衡]",
+
+  "dune.hsh.size.0": "[小型]",
+
+  "dune.hsh.size.1": "[中型]",
+
+  "dune.hsh.size.2": "[大型]",
+
+  "dune.hsh.side.north": "北",
+
+  "dune.hsh.side.east": "东",
+
+  "dune.hsh.side.south": "南",
+
+  "dune.hsh.side.west": "西",
+
+  "dune.hsh.placed": "将转动中的 Create 传动轴接到任一面，然后点击投射器。在沙地上，它的嗡鸣会引来沙虫。",
+
+  "dune.hsh.not_yours": "这台投射器属于另一个家族。",
+
+  "dune.hsh.repaired": "投射器已修复：%s%%。",
+
+  "dune.hsh.refilled": "护盾电池为所有方向充能。",
+
+  "dune.hsh.none": "范围内没有你的投射器。",
+
+  "dune.hsh.too_far": "中心必须在投射器 %s 格以内。",
+
+  "dune.hsh.lasgun": "激光枪射线击中力场：两端爆炸，投射器被切断。",
+
+  "dune.hsh.broken": "护盾投射器已损坏。用塑钢板修理。",
+
+  "dune.hsh.overload": "护盾过载：%s侧失效。",
+
+  "dune.hsh.hit": "护盾%s侧：%s/%s",
+
+  "dune.hsh.struck": "敌人正在攻击护盾投射器：剩余 %s%%。"
 }

@@ -8363,5 +8363,66 @@
   "dune.sge.block.many": "Na działce jest już największa możliwa liczba bloków.",
   "dune.sge.block.plant": "Rośnie tu roślina. Zostaw ją.",
   "dune.sge.block.kind": "Tylko zwykłe bloki budowlane: nic, co się otwiera, spada, płonie lub coś przechowuje.",
-  "dune.sge.block.ground": "Można zabierać tylko bloki postawione na tej działce."
+  "dune.sge.block.ground": "Można zabierać tylko bloki postawione na tej działce.",
+  "block.dune.house_shield": "Projektor tarczy Domu",
+
+  "dune.hsh.card.title": "Tarcza Domu",
+
+  "dune.hsh.card.on": "Pole aktywne: wał %s obr./min (wymagane %s).",
+
+  "dune.hsh.card.slow": "Brak pola: wał %s obr./min, wymagane %s. Sprawdź napęd.",
+
+  "dune.hsh.card.off": "Wyłączony.",
+
+  "dune.hsh.card.broken": "Projektor jest uszkodzony: napraw go płytą plastali.",
+
+  "dune.hsh.card.state": "Promień %s bloków, projektor %s%%.",
+
+  "dune.hsh.card.side": "%s: %s/%s strzałów",
+
+  "dune.hsh.card.down": "%s: wyłączona na %s s",
+
+  "dune.hsh.button.on": "[Włącz]",
+
+  "dune.hsh.button.off": "[Wyłącz]",
+
+  "dune.hsh.button.here": "[Środek tutaj]",
+
+  "dune.hsh.button.balanced": "[Równo]",
+
+  "dune.hsh.size.0": "[Mały]",
+
+  "dune.hsh.size.1": "[Średni]",
+
+  "dune.hsh.size.2": "[Duży]",
+
+  "dune.hsh.side.north": "Północ",
+
+  "dune.hsh.side.east": "Wschód",
+
+  "dune.hsh.side.south": "Południe",
+
+  "dune.hsh.side.west": "Zachód",
+
+  "dune.hsh.placed": "Przystaw obracający się wał z Create do jednej ściany i kliknij projektor. Na piasku jego szum przyzywa czerwia.",
+
+  "dune.hsh.not_yours": "Ten projektor należy do innego Domu.",
+
+  "dune.hsh.repaired": "Projektor naprawiony: %s%%.",
+
+  "dune.hsh.refilled": "Ogniwo tarczy ładuje wszystkie strony.",
+
+  "dune.hsh.none": "Brak twojego projektora w zasięgu.",
+
+  "dune.hsh.too_far": "Środek musi być w promieniu %s bloków od projektora.",
+
+  "dune.hsh.lasgun": "Promień lasera trafił w pole: wybuch po obu stronach, projektor odcięty.",
+
+  "dune.hsh.broken": "Projektor tarczy jest uszkodzony. Napraw go płytą plastali.",
+
+  "dune.hsh.overload": "Tarcza przeciążona: strona %s padła.",
+
+  "dune.hsh.hit": "Tarcza, strona %s: %s/%s",
+
+  "dune.hsh.struck": "Wróg atakuje projektor tarczy: zostało %s%%."
 }

@@ -8363,5 +8363,66 @@
   "dune.sge.block.many": "Das Feld trägt schon so viele Blöcke wie möglich.",
   "dune.sge.block.plant": "Hier wächst eine Pflanze. Lasst sie stehen.",
   "dune.sge.block.kind": "Hier nur einfache Baublöcke: nichts, was sich öffnet, fällt, brennt oder etwas enthält.",
-  "dune.sge.block.ground": "Nur Blöcke, die auf diesem Feld gesetzt wurden, können abgebaut werden."
+  "dune.sge.block.ground": "Nur Blöcke, die auf diesem Feld gesetzt wurden, können abgebaut werden.",
+  "block.dune.house_shield": "Hausschild-Projektor",
+
+  "dune.hsh.card.title": "Hausschild",
+
+  "dune.hsh.card.on": "Feld steht: Welle bei %s U/min (%s nötig).",
+
+  "dune.hsh.card.slow": "Kein Feld: Welle bei %s U/min, %s nötig. Antrieb prüfen.",
+
+  "dune.hsh.card.off": "Ausgeschaltet.",
+
+  "dune.hsh.card.broken": "Der Projektor ist defekt: mit einer Plasstahl-Platte reparieren.",
+
+  "dune.hsh.card.state": "Radius %s Blöcke, Projektor %s%%.",
+
+  "dune.hsh.card.side": "%s: %s/%s Schüsse",
+
+  "dune.hsh.card.down": "%s: ausgefallen für %s s",
+
+  "dune.hsh.button.on": "[Einschalten]",
+
+  "dune.hsh.button.off": "[Ausschalten]",
+
+  "dune.hsh.button.here": "[Hier zentrieren]",
+
+  "dune.hsh.button.balanced": "[Gleichmäßig]",
+
+  "dune.hsh.size.0": "[Klein]",
+
+  "dune.hsh.size.1": "[Mittel]",
+
+  "dune.hsh.size.2": "[Groß]",
+
+  "dune.hsh.side.north": "Norden",
+
+  "dune.hsh.side.east": "Osten",
+
+  "dune.hsh.side.south": "Süden",
+
+  "dune.hsh.side.west": "Westen",
+
+  "dune.hsh.placed": "Eine drehende Create-Welle an eine Seite setzen, dann den Projektor anklicken. Auf Sand ruft sein Summen den Wurm.",
+
+  "dune.hsh.not_yours": "Dieser Projektor gehört einem anderen Haus.",
+
+  "dune.hsh.repaired": "Projektor repariert: %s%%.",
+
+  "dune.hsh.refilled": "Die Schildzelle lädt alle Seiten auf.",
+
+  "dune.hsh.none": "Kein eigener Projektor in Reichweite.",
+
+  "dune.hsh.too_far": "Die Mitte muss höchstens %s Blöcke vom Projektor entfernt sein.",
+
+  "dune.hsh.lasgun": "Ein Lasgun-Strahl traf das Feld: Explosion an beiden Enden, Projektor getrennt.",
+
+  "dune.hsh.broken": "Der Schildprojektor ist defekt. Mit einer Plasstahl-Platte reparieren.",
+
+  "dune.hsh.overload": "Schild überlastet: Seite %s ausgefallen.",
+
+  "dune.hsh.hit": "Schild, Seite %s: %s/%s",
+
+  "dune.hsh.struck": "Feinde am Schildprojektor: noch %s%%."
 }

@@ -8363,5 +8363,66 @@
   "dune.sge.block.many": "この土地にはこれ以上ブロックを置けません。",
   "dune.sge.block.plant": "ここには植物が生えています。そのままにしてください。",
   "dune.sge.block.kind": "ここには普通の建築ブロックだけ置けます。開く物、落ちる物、燃える物、物を入れる物は使えません。",
-  "dune.sge.block.ground": "この土地に置いたブロックだけ取り除けます。"
+  "dune.sge.block.ground": "この土地に置いたブロックだけ取り除けます。",
+  "block.dune.house_shield": "大家の防御シールド投射器",
+
+  "dune.hsh.card.title": "大家のシールド",
+
+  "dune.hsh.card.on": "展開中：シャフト %s RPM（必要 %s）。",
+
+  "dune.hsh.card.slow": "展開できません：シャフト %s RPM、必要 %s。駆動系を確認してください。",
+
+  "dune.hsh.card.off": "停止中。",
+
+  "dune.hsh.card.broken": "投射器が故障しています。プラスチール板で修理してください。",
+
+  "dune.hsh.card.state": "半径 %s ブロック、投射器 %s%%。",
+
+  "dune.hsh.card.side": "%s：%s/%s 発",
+
+  "dune.hsh.card.down": "%s：%s 秒間停止",
+
+  "dune.hsh.button.on": "[起動]",
+
+  "dune.hsh.button.off": "[停止]",
+
+  "dune.hsh.button.here": "[ここを中心に]",
+
+  "dune.hsh.button.balanced": "[均等]",
+
+  "dune.hsh.size.0": "[小]",
+
+  "dune.hsh.size.1": "[中]",
+
+  "dune.hsh.size.2": "[大]",
+
+  "dune.hsh.side.north": "北",
+
+  "dune.hsh.side.east": "東",
+
+  "dune.hsh.side.south": "南",
+
+  "dune.hsh.side.west": "西",
+
+  "dune.hsh.placed": "回転する Create のシャフトを面に接続してから投射器をクリックしてください。砂の上では、その唸りがワームを呼びます。",
+
+  "dune.hsh.not_yours": "この投射器は別の大家のものです。",
+
+  "dune.hsh.repaired": "投射器を修理しました：%s%%。",
+
+  "dune.hsh.refilled": "シールドセルで全方向を充填しました。",
+
+  "dune.hsh.none": "範囲内にあなたの投射器はありません。",
+
+  "dune.hsh.too_far": "中心は投射器から %s ブロック以内にしてください。",
+
+  "dune.hsh.lasgun": "ラスガンの光線が力場に当たりました。両端で爆発し、投射器が遮断されました。",
+
+  "dune.hsh.broken": "シールド投射器が故障しました。プラスチール板で修理してください。",
+
+  "dune.hsh.overload": "シールド過負荷：%s側が停止しました。",
+
+  "dune.hsh.hit": "シールド %s側：%s/%s",
+
+  "dune.hsh.struck": "敵がシールド投射器を攻撃中：残り %s%%。"
 }

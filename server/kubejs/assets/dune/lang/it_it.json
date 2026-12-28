@@ -8363,5 +8363,66 @@
   "dune.sge.block.many": "Il terreno ha già tutti i blocchi che può avere.",
   "dune.sge.block.plant": "Qui cresce una pianta. Lasciala.",
   "dune.sge.block.kind": "Qui solo semplici blocchi da costruzione: niente che si apra, cada, bruci o contenga oggetti.",
-  "dune.sge.block.ground": "Si possono togliere solo i blocchi posati su questo terreno."
+  "dune.sge.block.ground": "Si possono togliere solo i blocchi posati su questo terreno.",
+  "block.dune.house_shield": "Proiettore dello scudo di Casata",
+
+  "dune.hsh.card.title": "Scudo di Casata",
+
+  "dune.hsh.card.on": "Campo attivo: albero a %s giri/min (ne servono %s).",
+
+  "dune.hsh.card.slow": "Nessun campo: albero a %s giri/min, ne servono %s. Controlla la trasmissione.",
+
+  "dune.hsh.card.off": "Spento.",
+
+  "dune.hsh.card.broken": "Il proiettore è guasto: riparalo con una lastra di plasteel.",
+
+  "dune.hsh.card.state": "Raggio %s blocchi, proiettore %s%%.",
+
+  "dune.hsh.card.side": "%s: %s/%s colpi",
+
+  "dune.hsh.card.down": "%s: giù per %s s",
+
+  "dune.hsh.button.on": "[Accendi]",
+
+  "dune.hsh.button.off": "[Spegni]",
+
+  "dune.hsh.button.here": "[Centra qui]",
+
+  "dune.hsh.button.balanced": "[Equilibrato]",
+
+  "dune.hsh.size.0": "[Piccolo]",
+
+  "dune.hsh.size.1": "[Medio]",
+
+  "dune.hsh.size.2": "[Grande]",
+
+  "dune.hsh.side.north": "Nord",
+
+  "dune.hsh.side.east": "Est",
+
+  "dune.hsh.side.south": "Sud",
+
+  "dune.hsh.side.west": "Ovest",
+
+  "dune.hsh.placed": "Metti un albero Create in rotazione contro una faccia, poi clicca sul proiettore. Sulla sabbia il suo ronzio chiama il verme.",
+
+  "dune.hsh.not_yours": "Questo proiettore appartiene a un'altra Casata.",
+
+  "dune.hsh.repaired": "Proiettore riparato: %s%%.",
+
+  "dune.hsh.refilled": "La cella dello scudo ricarica tutti i lati.",
+
+  "dune.hsh.none": "Nessun tuo proiettore a portata.",
+
+  "dune.hsh.too_far": "Il centro deve stare entro %s blocchi dal proiettore.",
+
+  "dune.hsh.lasgun": "Un raggio lasgun ha colpito il campo: esplosione ai due capi, proiettore interrotto.",
+
+  "dune.hsh.broken": "Il proiettore dello scudo è guasto. Riparalo con una lastra di plasteel.",
+
+  "dune.hsh.overload": "Scudo sovraccarico: lato %s giù.",
+
+  "dune.hsh.hit": "Scudo, lato %s: %s/%s",
+
+  "dune.hsh.struck": "Il nemico colpisce il proiettore dello scudo: resta %s%%."
 }

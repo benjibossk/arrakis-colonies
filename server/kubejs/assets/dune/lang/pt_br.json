@@ -8363,5 +8363,66 @@
   "dune.sge.block.many": "O terreno já tem o máximo de blocos.",
   "dune.sge.block.plant": "Aqui cresce uma planta. Deixe-a.",
   "dune.sge.block.kind": "Aqui só blocos simples de construção: nada que abra, caia, queime ou guarde coisas.",
-  "dune.sge.block.ground": "Só os blocos colocados neste terreno podem ser tirados."
+  "dune.sge.block.ground": "Só os blocos colocados neste terreno podem ser tirados.",
+  "block.dune.house_shield": "Projetor de escudo da Casa",
+
+  "dune.hsh.card.title": "Escudo da Casa",
+
+  "dune.hsh.card.on": "Campo ativo: eixo a %s rpm (mínimo %s).",
+
+  "dune.hsh.card.slow": "Sem campo: eixo a %s rpm, mínimo %s. Verifique a transmissão.",
+
+  "dune.hsh.card.off": "Desligado.",
+
+  "dune.hsh.card.broken": "O projetor está quebrado: conserte com uma chapa de plasteel.",
+
+  "dune.hsh.card.state": "Raio %s blocos, projetor %s%%.",
+
+  "dune.hsh.card.side": "%s: %s/%s tiros",
+
+  "dune.hsh.card.down": "%s: caído por %s s",
+
+  "dune.hsh.button.on": "[Ligar]",
+
+  "dune.hsh.button.off": "[Desligar]",
+
+  "dune.hsh.button.here": "[Centrar aqui]",
+
+  "dune.hsh.button.balanced": "[Equilibrado]",
+
+  "dune.hsh.size.0": "[Pequeno]",
+
+  "dune.hsh.size.1": "[Médio]",
+
+  "dune.hsh.size.2": "[Grande]",
+
+  "dune.hsh.side.north": "Norte",
+
+  "dune.hsh.side.east": "Leste",
+
+  "dune.hsh.side.south": "Sul",
+
+  "dune.hsh.side.west": "Oeste",
+
+  "dune.hsh.placed": "Coloque um eixo do Create girando contra uma face e clique no projetor. Na areia, o zumbido chama o verme.",
+
+  "dune.hsh.not_yours": "Este projetor pertence a outra Casa.",
+
+  "dune.hsh.repaired": "Projetor consertado: %s%%.",
+
+  "dune.hsh.refilled": "A célula de escudo recarrega todos os lados.",
+
+  "dune.hsh.none": "Nenhum projetor seu ao alcance.",
+
+  "dune.hsh.too_far": "O centro deve estar a até %s blocos do projetor.",
+
+  "dune.hsh.lasgun": "Um raio de lasgun atingiu o campo: explosão nas duas pontas, projetor desarmado.",
+
+  "dune.hsh.broken": "O projetor de escudo quebrou. Conserte com uma chapa de plasteel.",
+
+  "dune.hsh.overload": "Escudo sobrecarregado: lado %s caído.",
+
+  "dune.hsh.hit": "Escudo, lado %s: %s/%s",
+
+  "dune.hsh.struck": "Inimigos no projetor de escudo: restam %s%%."
 }

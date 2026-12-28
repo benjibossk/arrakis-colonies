@@ -1,0 +1,16 @@
+{
+ "name": "Hausschild",
+ "icon": "dune:house_shield",
+ "category": "dune:survie",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Ein eigener Projektor, von Create angetrieben: eine drehende Welle an eine Seite setzen, dann anklicken. 32 U/min für die kleine Kuppel, 64 und 128 für die größeren.$(br2)Er hält Schüsse in beide Richtungen auf. Klingen und Körper gehen durch."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Vier Seiten mit eigener Ladung: die Kraft auf die angegriffene Seite legen. Feinde neben dem Projektor beschädigen ihn; eine Plasstahl-Platte repariert, eine Schildzelle lädt ihn.$(br2)Auf Sand ruft er den Wurm. Ein Lasgun-Strahl auf das Feld explodiert an beiden Enden."
+  }
+ ]
+}
