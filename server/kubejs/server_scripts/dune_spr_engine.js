@@ -263,6 +263,9 @@ function sprShares(run) {
 }
 
 // What the blocks by the depot give. ids: those found around it
+// How hard the hired carryall flies forward (north, -z) to come to stand over a point: eased near it, both ways
+const sprDrive = (shipZ, z) => Math.max(-1, Math.min(1, (shipZ - z) / 40))
+
 function sprDepot(ids) {
   return {
     repair: ids.some(id => id.indexOf('anvil') >= 0),

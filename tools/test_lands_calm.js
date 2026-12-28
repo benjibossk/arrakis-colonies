@@ -139,7 +139,7 @@ function testWorm() {
   a.f(p, 'walk', null, true); assert(a.runs.u && a.runs.u.loud, 'a harvester calls nothing')
   const b = make(() => true); b.f(p, 'harvester'); assert(b.runs.u, 'a machine calls nothing')
   const c = make(() => false); c.f(p, 'walk'); assert(c.runs.u, 'the rest of the desert is safe')
-  assert(/callWorm\(p, 'walk', null, true\)/.test(cut('dune_harvest.js', 'harvWorm')), 'the harvester is taken for steps')
+  assert(/callWorm\(p, 'walk', null, true\)/.test(cut('dune_harvest.js', 'harvStrike')), 'the harvester is taken for steps')
 }
 function testSand() {
   const run = calm => {

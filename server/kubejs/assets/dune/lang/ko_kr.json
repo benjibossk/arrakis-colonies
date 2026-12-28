@@ -10814,7 +10814,6 @@
   "dune.spr.too_late": "너무 늦었습니다. 모래벌레가 이미 옵니다.",
   "dune.spr.join_far": "수확기 가까이 가야 승무원이 될 수 있습니다.",
   "dune.spr.not_crew": "이 승무원이 아닙니다.",
-  "dune.spr.not_owner": "빌린 사람만 할 수 있습니다.",
   "dune.spr.looking": "수확기가 아직 내려오지 않았습니다.",
   "dune.spr.none": "진행 중인 수확이 없습니다. /dune_spicerun offer",
   "dune.spr.status": "수확기 %1$s, %2$s. 화물: 스파이스 %3$s. 인원: %4$s.",
@@ -10834,5 +10833,15 @@
   "dune.spr.no_call": "지금은 묻는 것이 없습니다.",
   "dune.spr.carry_circle": "캐리올이 상공에서 대기: 연결까지 %1$s초. 스파이스를 조금 소모합니다.",
   "dune.spr.carry_ground": "캐리올이 기지로 돌아갑니다: 연결까지 %1$s초.",
-  "dune.spr.lift_called": "캐리올이 오고 있습니다: %1$s초. 취소할 수 없습니다."
+  "dune.spr.lift_called": "캐리올이 오고 있습니다: %1$s초. 취소할 수 없습니다.",
+  "dune.spr.chief_only": "명령은 이번 채취의 대장 %1$s 님만 내립니다.",
+  "dune.spr.join_asked": "참가를 요청했습니다. %1$s 님이 결정합니다. 그전에는 몫이 없습니다.",
+  "dune.spr.join_ask": "%1$s 님이 채취에 참가하려 합니다.",
+  "dune.spr.btn_accept": "[수락]",
+  "dune.spr.accept_gone": "그 요청은 더 이상 없습니다.",
+  "dune.spr.accept_full": "이번 채취에 대기 중인 요청이 너무 많습니다.",
+  "dune.spr.chief_new": "이제 %1$s 님이 채취를 이끌고 명령합니다.",
+  "dune.spr.chief_back": "%1$s 님이 돌아와 다시 채취를 이끕니다.",
+  "dune.spr.ferry_in": "빌린 캐리올이 남쪽에서 보입니다.",
+  "dune.spr.ferry_up": "캐리올이 수확기를 들어 올립니다. 엔진 소리가 벌레를 부릅니다. 바위로 가세요."
 }

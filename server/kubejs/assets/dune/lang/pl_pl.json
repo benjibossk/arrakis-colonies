@@ -10814,7 +10814,6 @@
   "dune.spr.too_late": "Za późno: czerw już nadciąga.",
   "dune.spr.join_far": "Podejdź do żniwiarki, aby dołączyć do załogi.",
   "dune.spr.not_crew": "Nie należysz do tej załogi.",
-  "dune.spr.not_owner": "Może to tylko najemca.",
   "dune.spr.looking": "Żniwiarka jeszcze nie stoi.",
   "dune.spr.none": "Nie masz żniw. /dune_spicerun offer",
   "dune.spr.status": "Żniwiarka w %1$s, %2$s. Ładownia: %3$s przyprawy. Ludzie: %4$s.",
@@ -10834,5 +10833,15 @@
   "dune.spr.no_call": "Nikt o nic nie pyta.",
   "dune.spr.carry_circle": "Carryall krąży: %1$s s do zaczepienia. Spala trochę przyprawy.",
   "dune.spr.carry_ground": "Carryall wraca do bazy: %1$s s do zaczepienia.",
-  "dune.spr.lift_called": "Carryall już leci: %1$s s. Nie da się go zawrócić."
+  "dune.spr.lift_called": "Carryall już leci: %1$s s. Nie da się go zawrócić.",
+  "dune.spr.chief_only": "Rozkazy wydaje tylko %1$s, kto prowadzi te zbiory.",
+  "dune.spr.join_asked": "Prośba wysłana: decyduje %1$s. Do tego czasu nie masz udziału.",
+  "dune.spr.join_ask": "%1$s prosi o dołączenie do zbiorów.",
+  "dune.spr.btn_accept": "[Przyjmij]",
+  "dune.spr.accept_gone": "Ta prośba jest już nieaktualna.",
+  "dune.spr.accept_full": "Zbyt wiele próśb czeka już na te zbiory.",
+  "dune.spr.chief_new": "Zbiory prowadzi teraz %1$s i wydaje rozkazy.",
+  "dune.spr.chief_back": "%1$s wraca i znów prowadzi zbiory.",
+  "dune.spr.ferry_in": "Widać wynajęty Carryall, nadlatuje z południa.",
+  "dune.spr.ferry_up": "Carryall unosi żniwiarkę. Silniki wabią czerwia: uciekaj na skałę."
 }

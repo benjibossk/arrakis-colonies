@@ -34,6 +34,41 @@ function sprGap(site, x, z) {
   return Math.sqrt(dx * dx + dz * dz)
 }
 
+// Who gives the orders: the one who leased, or a member who stands in while that one is out of the game
+const sprChief = run => run.chief || run.owner
+const sprName = (run, id) => (run.names || {})[id] || '?'
+
+function sprLead(s, run, site) {
+  let chief = sprChief(run), here = joueurs(s).map(frontId), next = null
+  if (chief != run.owner && here.indexOf(run.owner) >= 0) next = run.owner
+  else if (here.indexOf(chief) < 0) next = run.crew.filter(id => here.indexOf(id) >= 0)[0]
+  if (next == null) return
+  run.chief = next
+  sprKeep(s, run)
+  sprSay(s, run, site, TR(next == run.owner ? 'spr.chief_back' : 'spr.chief_new', sprName(run, next)).color('yellow'))
+}
+
+// A player of the chief's FTB team comes in at once; without teams to read, a player of the same House does
+function sprKin(run, p) {
+  let mine = planParty(frontId(p)), theirs = planParty(run.owner)   // dune_plans.js
+  if (mine != null && theirs != null) return mine == theirs
+  let house = getFaction(p)
+  return house != '' && house == run.house
+}
+
+function sprTakeIn(s, run, site, id, name) {
+  run.crew.push(id)
+  run.names[id] = name
+  sprKeep(s, run)
+  sprSay(s, run, site, TR('spr.joined', name, String(run.crew.length)).color('green'))
+}
+
+// the chief's button for someone who asked (the number is the place in the list of those who did)
+function sprAskShow(s, run, p, i) {
+  let id = run.asked[i]
+  dvTellraw(s, p, [TO('spr.join_ask', sprName(run, id)), ' ', dvButton('spr.btn_accept', 'green', '/dune_spicerun accept ' + (i + 1))])
+}
+
 const sprCrew = (s, run) => stormPlayers(s).filter(p => run.crew.indexOf(frontId(p)) >= 0)
 const sprHere = (s, run, site, far) => sprCrew(s, run).filter(p => p.isAlive() && !p.isSpectator() && sprGap(site, p.x, p.z) < far)
 function sprHearers(s, run, site) {
@@ -80,6 +115,10 @@ function sprHire(s, p, pick) {
   let run = sprNew({ id: n, owner: frontId(p), kind: o.kind, house: getFaction(p), wait: WORMSIGN.harvester.s, spot: sprSpotEarly(),
     lure: HARV_LURED / 20, seed: campNow(s) + n, depot: depot ? depot.gives : {}, test: sprMem.test })
   run.way = o.way
+  run.chief = run.owner
+  run.names = {}
+  run.names[run.owner] = String(p.username)
+  run.asked = []
   run.fee = sprMem.test ? 0 : SPR.fee
   sprMem.over = 0
   sprMem.waited = 0
@@ -111,7 +150,7 @@ function sprInstall(s, lvl, run, site) {
   let mid = sprMid(site)
   sprCrew(s, run).forEach(p => {
     p.tell(TR('spr.ready', String(Math.round(mid.x)), String(Math.round(mid.z)), String(SPR.men)).color('gold'))
-    dvTellraw(s, p, [TO('spr.ready_how'), ' ', dvButton('spr.btn_go', 'green', '/dune_spicerun go')])
+    if (frontId(p) == sprChief(run)) dvTellraw(s, p, [TO('spr.ready_how'), ' ', dvButton('spr.btn_go', 'green', '/dune_spicerun go')])
   })
 }
 
@@ -121,6 +160,7 @@ function sprFinish(s, run, site) {
   if (sprRun(s) !== run) return      // two orders in the same tick
   let what = run.result, shares = sprShares(run)
   sprSay(s, run, site, TR('spr.' + what).color(what == 'taken' ? 'red' : 'green'))
+  if (what == 'saved' && !run.own) sprFerryAway(s, run, site)   // before the sand comes back
   if (!run.test) s.persistentData.putDouble('spr_next', campNow(s) + SPR.rest)
   sprKeep(s, null)
   if (site.s === 'live') { site.s = 'spr_end'; sprKeepSite(s, site) }
@@ -187,8 +227,14 @@ function sprWakeStop() { wakeDrop(sprWakeId); sprWakeId = null }
 function sprTellEvent(s, lvl, run, site, ev) {
   let mid = sprMid(site)
   if (ev.what == 'call') {
-    sprHere(s, run, site, SPR_HEAR).forEach(p => dvTellraw(s, p, [Object.assign(TO('spr.call_' + ev.id), { color: 'aqua' }), ' ',
-      dvButton('spr.btn_yes', 'green', '/dune_spicerun yes'), ' ', dvButton('spr.btn_no', 'red', '/dune_spicerun no')]))
+    // everybody hears the question, the chief answers it
+    sprCrew(s, run).forEach(p => {
+      let line = [Object.assign(TO('spr.call_' + ev.id), { color: 'aqua' })]
+      if (frontId(p) == sprChief(run)) line = line.concat([' ', dvButton('spr.btn_yes', 'green', '/dune_spicerun yes'), ' ',
+        dvButton('spr.btn_no', 'red', '/dune_spicerun no')])
+      else if (sprGap(site, p.x, p.z) >= SPR_HEAR) return
+      dvTellraw(s, p, line)
+    })
     soundAt(lvl, mid.x, site.g + 10, mid.z, 'minecraft:block.note_block.bell', 'blocks', 3, 1.2)
     return
   }
@@ -202,7 +248,8 @@ function sprTellEvent(s, lvl, run, site, ev) {
   if (ev.what == 'warn') {
     sprSay(s, run, site, TR(ev.seen ? 'spr.warn' : 'spr.warn_late', String(ev.left)).color('red'))
     soundAt(lvl, mid.x, site.g, mid.z, 'minecraft:entity.warden.nearby_closest', 'hostile', 6, 0.5)
-    sprCrew(s, run).forEach(p => dvTellraw(s, p, [TO('spr.lift_now', String(sprFlight(run))), ' ', dvButton('spr.btn_lift', 'gold', '/dune_spicerun lift')]))
+    sprCrew(s, run).filter(p => frontId(p) == sprChief(run)).forEach(p =>
+      dvTellraw(s, p, [TO('spr.lift_now', String(sprFlight(run))), ' ', dvButton('spr.btn_lift', 'gold', '/dune_spicerun lift')]))
   }
 }
 
@@ -230,6 +277,7 @@ function sprWork(s, lvl, run, site) {
   sprKeep(s, run)
   sprWake(s, lvl, run, site)
   if (loaded) {
+    sprFerryCall(s, lvl, run, site)
     sprLiftOffer(lvl, run, site)
     if (run.t % 3 == 0) deepRun(s, `particle minecraft:campfire_cosy_smoke ${mid.x} ${site.g + 14} ${mid.z} 4 1 8 0.01 12 force`)
   }
@@ -247,6 +295,12 @@ function sprHook(p, key) {
   let s = p.server, run = sprRun(s), site = sprSite(s)
   if (run == null || site == null || run.phase != 'work' || 'spr' + run.id != key) return liftRefuse(p, 'lift_late')
   if (run.crew.indexOf(frontId(p)) < 0) return liftRefuse(p, 'lift_enemy')
+  // a member's own carryall serves only once the chief has decided to lift
+  if (frontId(p) != sprChief(run) && run.eta === null) {
+    p.tell(TR('spr.chief_only', sprName(run, sprChief(run))).color('red'))
+    return false
+  }
+  run.own = true
   // the hold is paid at the hook; bringing the machine to the spaceport gives the lease back (dune_lift.js)
   let all = liftAll(s)
   all[key] = { mode: 'spr', p: String(p.username), owner: run.owner, pay: run.fee + 20 }
@@ -266,9 +320,11 @@ function sprTick(s) {
     if (run != null) sprCancel(s, run, null, 'nowhere')
     return
   }
-  if (site.s === 'spr_end') { sprRestore(s, lvl, site); return }
+  // the sand waits while the hired carryall climbs clear with the harvester
+  if (site.s === 'spr_end') { if (!sprFerryClimbing(s)) sprRestore(s, lvl, site); return }
   if (run == null) { sprDrop(s, site); return }   // nobody runs it any more
   if (run.phase == 'done') { sprFinish(s, run, site); return }
+  sprLead(s, run, site)
   if (DEEP_STEPS[site.s] != null) {
     // a field that cannot be reached is given up: the lease comes back
     if (++sprMem.waited > 600) { sprCancel(s, run, site, 'nowhere'); return }
@@ -304,6 +360,12 @@ function sprFoe(run) {
   return list.length ? list[run.id % list.length] : 'smugglers'
 }
 
+// the men who follow go with the chief, or with whoever of the crew is at the machine
+function sprLeader(s, run, site) {
+  let here = sprHere(s, run, site, SPR_NEAR)
+  return here.filter(p => frontId(p) == sprChief(run))[0] || here[0]
+}
+
 function sprSecond(s, ix) {
   let run = sprRun(s), site = sprSite(s)
   let on = run != null && site != null && site.x != null && (run.phase == 'ready' || run.phase == 'work')
@@ -323,7 +385,7 @@ function sprSecond(s, ix) {
   SPR.posts.forEach(post => {
     let have = fieldGroup(ix, tag + post).ours.length
     while (have < run.posts[post]) {
-      let at = sprPost(site, post), y = frontHigh(frontLevel(s), Math.floor(at.x), Math.floor(at.z)), lead = sprHere(s, run, site, SPR_NEAR)[0]
+      let at = sprPost(site, post), y = frontHigh(frontLevel(s), Math.floor(at.x), Math.floor(at.z)), lead = sprLeader(s, run, site)
       let order = post == 'follow' ? 'follow' : 'hold', who = post == 'follow' && lead ? frontId(lead) : ''
       let man = spare.pop()
       if (man) {
@@ -338,7 +400,7 @@ function sprSecond(s, ix) {
   })
   spare.forEach(m => m.en.discard())
   // the men who follow take the order once they stand: a summoned man holds first
-  let lead = sprHere(s, run, site, SPR_NEAR)[0]
+  let lead = sprLeader(s, run, site)
   if (lead) fieldGroup(ix, tag + 'follow').ours.filter(en => String(en.frontOrderName()) != 'follow')
     .forEach(en => en.frontOrder('follow', lead.x, lead.y, lead.z, frontId(lead)))
   if (run.phase != 'work') return false
@@ -424,14 +486,33 @@ function sprCommand(s, p, verb, arg, n) {
   if (verb == 'hire') { s.scheduleInTicks(1, () => sprHire(s, p, n)); return 1 }
   if (verb == 'depot') { sprDepotSet(s, p); return 1 }
   if (run == null) return no('none')
+  sprLead(s, run, site)
+  let chief = sprChief(run), only = () => { p.tell(TR('spr.chief_only', sprName(run, chief)).color('red')); return 0 }
+  if (verb == 'accept') {
+    if (frontId(p) != chief) return only()
+    let id = run.asked[n - 1], who = id == null || run.crew.indexOf(id) >= 0 ? null : frontOnline(s, id)
+    if (who == null) return no('accept_gone')
+    if (run.signed || run.eta !== null) return no('too_late')
+    sprTakeIn(s, run, site, id, sprName(run, id))
+    return 1
+  }
   if (verb == 'join') {
     if (run.crew.indexOf(frontId(p)) >= 0) return no('joined_already')
     if (run.signed || run.eta !== null) return no('too_late')
     // one joins at the machine, not from across the planet
     if (site.x == null || String(p.level.dimension) !== 'dune:arrakis' || sprGap(site, p.x, p.z) > SPR_JOIN) return no('join_far')
-    run.crew.push(frontId(p))
-    sprKeep(s, run)
-    sprSay(s, run, site, TR('spr.joined', String(p.username), String(run.crew.length)).color('green'))
+    let id = frontId(p)
+    if (sprKin(run, p)) { sprTakeIn(s, run, site, id, String(p.username)); return 1 }
+    // a stranger asks, and the chief decides: asking again does not ring the chief again
+    if (run.asked.indexOf(id) < 0) {
+      if (run.asked.length >= 8) return no('accept_full')
+      run.asked.push(id)
+      run.names[id] = String(p.username)
+      sprKeep(s, run)
+      let boss = frontOnline(s, chief)
+      if (boss) sprAskShow(s, run, boss, run.asked.length - 1)
+    }
+    p.tell(TR('spr.join_asked', sprName(run, chief)).color('yellow'))
     return 1
   }
   if (run.crew.indexOf(frontId(p)) < 0) return no('not_crew')
@@ -440,8 +521,12 @@ function sprCommand(s, p, verb, arg, n) {
     if (mid == null) return no('looking')
     p.tell(TR('spr.status', String(Math.round(mid.x)), String(Math.round(mid.z)), String(Math.floor(run.spice)), String(sprMen(run))).color('gold'))
     SPR.posts.forEach(post => { if (run.posts[post] > 0) p.tell(TR('spr.stands', TR('spr.post_' + post), String(run.posts[post])).color('gray')) })
+    if (frontId(p) == chief && !run.signed && run.eta === null) run.asked.forEach((id, i) => {
+      if (run.crew.indexOf(id) < 0 && frontOnline(s, id)) sprAskShow(s, run, p, i)
+    })
     return 1
   }
+  if (frontId(p) != chief) return only()
   if (run.phase == 'new') return no('looking')
   if (verb == 'post') {
     let got = sprAssign(run, arg, n)
@@ -460,7 +545,6 @@ function sprCommand(s, p, verb, arg, n) {
     return 1
   }
   if (verb == 'stop') {
-    if (frontId(p) != run.owner) return no('not_owner')
     if (run.phase == 'ready') { s.scheduleInTicks(1, () => sprCancel(s, run, site, 'called_off')); return 1 }
     if (run.signed) return no('use_lift')
     sprClose(run, 'recalled', [])
@@ -522,6 +606,11 @@ ServerEvents.tick(e => {
     if (String(err) !== sprMem.error) console.error('[dune] spice campaign: ' + err)
     sprMem.error = String(err)
   }
+  // apart: a carryall that cannot be flown never stops the harvest, and leaves even once the harvest is over
+  try { sprFerryTick(e.server) } catch (err) {
+    if (String(err) !== sprMem.ferryError) console.error('[dune] spice campaign carryall: ' + err)
+    sprMem.ferryError = String(err)
+  }
 })
 
 ServerEvents.commandRegistry(event => {
@@ -537,6 +626,10 @@ ServerEvents.commandRegistry(event => {
   Array.from([1, 2, 3]).forEach(i => hire.then(Commands.literal(String(i)).executes(c =>
     c.source.player == null ? 0 : sprCommand(c.source.server, c.source.player, 'hire', '', i))))
   root.then(hire)
+  let accept = Commands.literal('accept')
+  Array.from([1, 2, 3, 4, 5, 6, 7, 8]).forEach(i => accept.then(Commands.literal(String(i)).executes(c =>
+    c.source.player == null ? 0 : sprCommand(c.source.server, c.source.player, 'accept', '', i))))
+  root.then(accept)
   let post = Commands.literal('post')
   Array.from(SPR.posts).forEach(name => {
     let one = Commands.literal(name)

@@ -10814,7 +10814,6 @@
   "dune.spr.too_late": "Demasiado tarde: ya se ha oído al gusano.",
   "dune.spr.join_far": "Acérquese a la cosechadora para unirse a la tripulación.",
   "dune.spr.not_crew": "No pertenece a esta tripulación.",
-  "dune.spr.not_owner": "Solo puede hacerlo quien la alquiló.",
   "dune.spr.looking": "La cosechadora aún no está en el suelo.",
   "dune.spr.none": "No tiene ninguna cosecha. /dune_spicerun offer",
   "dune.spr.status": "Cosechadora en %1$s, %2$s. Bodega: %3$s de especia. Hombres: %4$s.",
@@ -10834,5 +10833,15 @@
   "dune.spr.no_call": "Nadie le pregunta nada.",
   "dune.spr.carry_circle": "El carryall da vueltas: %1$s s hasta el enganche. Gasta algo de especia.",
   "dune.spr.carry_ground": "El carryall vuelve a la base: %1$s s hasta el enganche.",
-  "dune.spr.lift_called": "El carryall está en camino: %1$s s. No hay vuelta atrás."
+  "dune.spr.lift_called": "El carryall está en camino: %1$s s. No hay vuelta atrás.",
+  "dune.spr.chief_only": "Solo da órdenes %1$s, que dirige esta cosecha.",
+  "dune.spr.join_asked": "Solicitud enviada: %1$s decide. Hasta entonces no tiene parte.",
+  "dune.spr.join_ask": "%1$s pide unirse a su cosecha.",
+  "dune.spr.btn_accept": "[Aceptar]",
+  "dune.spr.accept_gone": "Esa solicitud ya no está abierta.",
+  "dune.spr.accept_full": "Ya hay demasiadas solicitudes para esta cosecha.",
+  "dune.spr.chief_new": "%1$s dirige ahora la cosecha y da las órdenes.",
+  "dune.spr.chief_back": "%1$s ha vuelto y dirige de nuevo la cosecha.",
+  "dune.spr.ferry_in": "El carryall alquilado está a la vista, llega por el sur.",
+  "dune.spr.ferry_up": "El carryall se lleva la cosechadora. Sus motores llaman al gusano: vaya a la roca."
 }

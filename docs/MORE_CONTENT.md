@@ -1661,9 +1661,13 @@ Closed by default: an operator opens it with `/dune_spicerun on`. Not seen in th
 
 **Lease.** `/dune_spicerun offer` on Arrakis draws three fields out of five, each with its bearing and distance (250 to 500 blocks): calm, rich, contested, open sand, storm edge. They differ in spice a minute, in how soon the worm hears, in the number of raids and in the flight of the carryall. 40 solari; a harvester of the smugglers is set on the sand with six soldiers of your House. One lease every 30 minutes.
 
+**Who leads.** Only the chief (the one who leased) gives orders: posts, start, answers, carry, lift, stop. A player within 48 blocks of the machine joins at once when in the same FTB team (the same House only if the teams cannot be read). Anyone else sends a request that the chief accepts with a button, and takes no share until then. If the chief leaves the game, the first crew member still there leads until they return.
+
 **Choices.** Where the six men stand (`post machine|watch|north|east|south|west|follow`), when to start, the calls of the crew (push the engines, pay off a scout, clean the filters, drive onto a richer vein, cut the engines), whether the carryall waits overhead (`carry circle`, burns spice, 110 s less to wait), and when to call it (`lift`, no sending it back).
 
 **The worm.** A working harvester draws it (owner's rule). Sign to arrival is the delay of the harvest patrols (270 s). With a man on watch the sign is called at once; without one the crew only hears it 90 s before, too late for a carryall at base (170 s). An air spotter sees the wake earlier; a thumper far away gives extra time once.
+
+**The hired carryall** is the real ship of dune_ships, flown by its own commands: it appears to the south about 22 s before it is due, comes over the machine, hooks it and climbs north with it, then both are removed. It can be heard on arrival and take-off, so it draws the worm to players on the sand. It decides nothing: if the ship cannot be placed or the hook is refused, the harvest ends and pays as before. When a player hooks the machine with their own carryall, or the worm takes it, the hired one leaves empty.
 
 **Raids** follow the number of players in the crew (+2 raiders a wave for each player after the first) and the difficulty. Raiders at the machine drain the hold unless as many men stand by it.
 
@@ -1671,7 +1675,7 @@ Closed by default: an operator opens it with `/dune_spicerun on`. Not seen in th
 
 **Robustness.** The run is saved: a restart goes on where it was. The ground is saved before the machine is set and put back after. The machine is never set on a base or a colony. A player who is away is paid on return.
 
-**Limits.** The hired carryall is not shown, only heard. The harvester cannot be looted or built on while leased.
+**Limits.** The harvester cannot be looted or built on while leased. The hired carryall is not protected from somebody who climbs to it: it is in sight for under a minute. Its flight has never been watched in game.
 
 **Testing.** `/dune_spicerun test` (operator): no fee, no rest, clock x4. `sign`, `wave`, `end` jump ahead.
 

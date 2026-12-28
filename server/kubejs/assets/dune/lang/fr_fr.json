@@ -10814,7 +10814,6 @@
   "dune.spr.too_late": "Trop tard pour rejoindre : le ver a été entendu.",
   "dune.spr.join_far": "Rejoignez la moissonneuse à pied pour entrer dans l'équipage.",
   "dune.spr.not_crew": "Vous n'êtes pas de cet équipage.",
-  "dune.spr.not_owner": "Seul le locataire peut le faire.",
   "dune.spr.looking": "La moissonneuse n'est pas encore posée.",
   "dune.spr.none": "Vous n'avez pas de récolte. /dune_spicerun offer",
   "dune.spr.status": "Moissonneuse en %1$s, %2$s. Soute : %3$s épices. Hommes : %4$s.",
@@ -10834,5 +10833,15 @@
   "dune.spr.no_call": "Personne ne vous demande rien.",
   "dune.spr.carry_circle": "Le porteur tourne au-dessus : %1$s s avant l'accrochage. Il brûle un peu d'épice.",
   "dune.spr.carry_ground": "Le porteur retourne à la base : %1$s s avant l'accrochage.",
-  "dune.spr.lift_called": "Le porteur arrive : %1$s s. Plus de retour en arrière."
+  "dune.spr.lift_called": "Le porteur arrive : %1$s s. Plus de retour en arrière.",
+  "dune.spr.chief_only": "Seul %1$s, qui mène cette récolte, donne les ordres.",
+  "dune.spr.join_asked": "Demande envoyée : %1$s décide de votre entrée. En attendant, vous n'avez aucune part.",
+  "dune.spr.join_ask": "%1$s demande à rejoindre votre récolte.",
+  "dune.spr.btn_accept": "[Accepter]",
+  "dune.spr.accept_gone": "Cette demande n'est plus ouverte.",
+  "dune.spr.accept_full": "Trop de demandes attendent déjà pour cette récolte.",
+  "dune.spr.chief_new": "%1$s mène désormais la récolte et donne les ordres.",
+  "dune.spr.chief_back": "%1$s est de retour et reprend la direction de la récolte.",
+  "dune.spr.ferry_in": "Le porteur loué est en vue, il arrive du sud.",
+  "dune.spr.ferry_up": "Le porteur enlève la moissonneuse. Ses moteurs appellent le ver : gagnez la roche."
 }

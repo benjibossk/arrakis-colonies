@@ -10814,7 +10814,6 @@
   "dune.spr.too_late": "Zu spät zum Beitreten: Der Wurm ist gemeldet.",
   "dune.spr.join_far": "Gehen Sie zum Ernter, um der Mannschaft beizutreten.",
   "dune.spr.not_crew": "Sie gehören nicht zu dieser Mannschaft.",
-  "dune.spr.not_owner": "Das kann nur der Mieter.",
   "dune.spr.looking": "Der Ernter ist noch nicht abgesetzt.",
   "dune.spr.none": "Sie haben keine Ernte. /dune_spicerun offer",
   "dune.spr.status": "Ernter bei %1$s, %2$s. Laderaum: %3$s Gewürz. Mann: %4$s.",
@@ -10834,5 +10833,15 @@
   "dune.spr.no_call": "Niemand fragt Sie etwas.",
   "dune.spr.carry_circle": "Der Carryall kreist: %1$s s bis zum Haken. Er verbraucht etwas Gewürz.",
   "dune.spr.carry_ground": "Der Carryall fliegt zum Stützpunkt: %1$s s bis zum Haken.",
-  "dune.spr.lift_called": "Der Carryall ist unterwegs: %1$s s. Zurückrufen geht nicht."
+  "dune.spr.lift_called": "Der Carryall ist unterwegs: %1$s s. Zurückrufen geht nicht.",
+  "dune.spr.chief_only": "Befehle gibt nur %1$s, die Leitung dieser Ernte.",
+  "dune.spr.join_asked": "Anfrage gesendet: %1$s entscheidet. Bis dahin erhalten Sie keinen Anteil.",
+  "dune.spr.join_ask": "%1$s möchte bei Ihrer Ernte mitmachen.",
+  "dune.spr.btn_accept": "[Annehmen]",
+  "dune.spr.accept_gone": "Diese Anfrage ist nicht mehr offen.",
+  "dune.spr.accept_full": "Für diese Ernte warten schon zu viele Anfragen.",
+  "dune.spr.chief_new": "%1$s leitet jetzt die Ernte und gibt die Befehle.",
+  "dune.spr.chief_back": "%1$s ist zurück und leitet die Ernte wieder.",
+  "dune.spr.ferry_in": "Der gemietete Carryall ist in Sicht, er kommt von Süden.",
+  "dune.spr.ferry_up": "Der Carryall hebt den Ernter an. Seine Triebwerke rufen den Wurm: auf den Fels!"
 }

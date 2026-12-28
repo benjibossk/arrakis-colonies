@@ -227,10 +227,10 @@ const play = (run, o, until, hands) => {
     console, TR: line, TO: () => ({}), frontId: p => p.id, frontOnline: () => undefined,
     fieldGive: (s, id, item, n) => given.push([id, item, n]), DV_MONEY: { solari: 'solari', spice: 'spice' },
     stormPlayers: () => [{ id: 'stranger', x: 0, z: 0, tell: t => told.push(t) }], DEEP_MARGIN: 12, DEEP_STEPS: { seek: () => false },
-    deepForce: none, stormLevel: () => ({}), campNow: () => 0, wakeDrop: none,
+    deepForce: none, stormLevel: () => ({}), campNow: () => 0, wakeDrop: none, Java: { loadClass: () => null },
     EntityEvents: { death: none }, BlockEvents: { broken: none, placed: none, rightClicked: none }, ServerEvents: { tick: none, commandRegistry: none }
   })
-  vm.runInContext(read('dune_spr_engine.js') + '\n' + read('dune_spr.js') +
+  vm.runInContext(read('dune_spr_engine.js') + '\n' + read('dune_spr.js') + '\n' + read('dune_spr_ferry.js') +
     ';this.g = { sprFinish, sprCancel, sprKeep, sprKeepSite, sprRun, sprSite, sprTick, sprNew, sprMem }', c2)
   const j = c2.g, box = {}
   const s = { persistentData: {
@@ -274,4 +274,291 @@ const play = (run, o, until, hands) => {
   assert.deepStrictEqual(plain(given), [['a', 'spice', 6]])
 }
 
+// ---------- who gives the orders, and the hired carryall in sight ----------
+// A server with players, teams, Houses and a sky: the ships are moved by their orders only, and a command may be refused
+function world(opt) {
+  const w = { opt: opt || {}, commands: [], run: [], noise: [], online: [], teams: {}, ships: new Map(), n: 0, effects: [], stored: {} }
+  const msg = (k, a) => ({ k: k, a: a, color() { return this } })
+  const player = (id, team, house, x, z) => {
+    const p = { id: id, uuid: id, username: 'P_' + id, x: x, y: 66, z: z, said: [], level: { dimension: 'dune:arrakis' }, vehicle: null,
+      tell: m => p.said.push(m), isAlive: () => true, isSpectator: () => false, isCreative: () => false, stopRiding: () => { p.got_off = true } }
+    w.teams[id] = team
+    Object.defineProperty(p, 'server', { get: () => w.s })
+    p.house = house
+    w[id] = p
+    w.online.push(p)
+    return p
+  }
+  player('a', 'T1', 'atreides', 1020, 1035)
+  player('b', 'T1', 'atreides', 1030, 1035)
+  player('c', 'T2', 'harkonnen', 1025, 1030)
+  player('d', 'T3', 'atreides', 1025, 1040)
+  const s = { players: w.online, tickCount: 0,
+    persistentData: { getString: k => w.stored[k] || '', putString: (k, v) => { w.stored[k] = v }, getBoolean: k => w.stored[k] === true,
+      putBoolean: (k, v) => { w.stored[k] = v }, putDouble: (k, v) => { w.stored[k] = v }, getDouble: k => w.stored[k] || 0,
+      getInt: k => w.stored[k] || 0, putInt: (k, v) => { w.stored[k] = v } },
+    scheduleInTicks: (n, f) => f(), runCommandSilent: c => { w.effects.push(c); return 1 } }
+  w.s = s
+  const craft = (id, x, y, z) => {
+    const c = { id: id, x: x, y: y, z: z, v: 0, up: 0, getUniqueId: () => id,
+      logicalPose: () => ({ position: () => ({ x: () => c.x, y: () => c.y, z: () => c.z }) }) }
+    w.ships.set(id, c)
+    return c
+  }
+  const newId = () => String(++w.n).padStart(8, '0') + '-aaaa'
+  const short = id => Array.from(w.ships.keys()).filter(k => k.substring(0, 8) == id)[0]
+  // the commands of dune_ships, as ShipCommands.java takes them: 0 when refused
+  const command = c => {
+    w.commands.push(c)
+    let m
+    if ((m = /dune_ship spawn (\S+) (-?\d+) (-?\d+) (-?\d+)$/.exec(c))) {
+      if (w.opt.noRoom > 0) { w.opt.noRoom--; return 0 }
+      craft(newId(), Number(m[2]), Number(m[3]), Number(m[4]) - 18)
+      return 1
+    }
+    if ((m = /dune_ship drive (\S+) (\S+) 0 (\S+) (\S+)$/.exec(c))) {
+      let ship = w.ships.get(short(m[1]))
+      if (!ship) return 0
+      ship.v = Number(m[2]); ship.up = Number(m[3])
+      return 1
+    }
+    if ((m = /dune_ship hook (\S+) (.+)$/.exec(c))) {
+      let ship = w.ships.get(short(m[1]))
+      if (!ship || w.opt.noHook) return 0
+      w.box = m[2].split(' ').map(Number)
+      craft(newId(), ship.x, ship.y - 14, ship.z).load = true
+      return 1
+    }
+    throw new Error('not a command of dune_ships: ' + c)
+  }
+  const container = { getAllSubLevels: () => w.opt.unloaded ? [] : Array.from(w.ships.values()), removeSubLevel: c => w.ships.delete(c.id) }
+  const none = () => {}
+  const g = {
+    console, TR: (k, ...a) => msg(k, a), TO: (k, ...a) => ({ k: k, a: a }), frontId: p => p.id,
+    frontOnline: (s, id) => w.online.filter(p => p.id == id)[0], joueurs: () => w.online, stormPlayers: () => w.online,
+    planParty: id => w.opt.noTeams ? null : w.teams[id], getFaction: p => p.house,
+    dvTellraw: (s, p, line) => p.said.push({ k: line[0].k, a: line[0].a, buttons: line.filter(x => x.clickEvent).map(x => x.clickEvent.value) }),
+    dvButton: (key, color, cmd) => ({ k: key, clickEvent: { value: cmd } }), dvCount: () => 1000, dvTake: none,
+    DV_MONEY: { solari: 'solari', spice: 'spice' }, fieldGive: (s, id, item, n) => w.stored.paid = (w.stored.paid || []).concat([[id, item, n]]),
+    DEEP_MARGIN: 12, DEEP_STEPS: { seek: () => false }, deepBox: () => ({ w: 50, l: 76, h: 30 }), deepForce: none,
+    deepLoaded: () => true, deepOwned: () => false, deepRun: (s, c) => w.run.push(c), frontHigh: () => 65, frontLevel: () => ({}),
+    stormLevel: () => ({ getChunkSource: () => ({ getChunkNow: () => ({}) }) }), campNow: () => 0, wakeDrop: none, soundAt: none,
+    wakeStart: () => null, duneWakes: null, fieldBar: none, TJ: none, difficultyName: () => 'standard', harvSpotter: () => null,
+    harvDecoy: () => false, harvStrike: none, harvAt: () => '', liftOffer: none, liftAll: () => ({}), liftSave: none,
+    liftBox: site => [site.x + 12, site.g, site.z + 12, site.x + 38, site.g + 20, site.z + 64], dvPort: () => null,
+    liftRefuse: (p, why) => { p.said.push({ k: 'harvest.' + why }); return false }, directionKey: () => '',
+    resultat: (s, c) => command(c), NOISE_NEAR: 64, noiseNearest: () => w.a, noiseCall: (p, why) => w.noise.push(why),
+    WORMSIGN: { harvester: { s: WAIT } }, HARV_SIGN: 2400, HARV_SPOT: 1200, HARV_LURED: 1800, HARV_NEAR: 100,
+    Java: { loadClass: name => name.indexOf('SubLevelContainer') >= 0 ? { getContainer: () => container } : { REMOVED: 'removed' } },
+    EntityEvents: { death: none }, BlockEvents: { broken: none, placed: none, rightClicked: none },
+    ServerEvents: { tick: f => { w.tick = f }, commandRegistry: none }
+  }
+  const c = vm.createContext(g)
+  vm.runInContext(read('dune_spr_engine.js') + '\n' + read('dune_spr.js') + '\n' + read('dune_spr_ferry.js') +
+    // the drive commands go through deepRun, as in the game
+    ';this.z = { SPR, sprOffer, sprMem, sprHire, sprCommand, sprRun, sprSite, sprKeep, sprKeepSite, sprTick, sprHook, sprFinish,' +
+    ' sprTellEvent, sprShares, sprClose, sprFerry, sprFerryCall, sprFerryTick, sprLead, sprFerryClimbing }', c)
+  g.deepRun = (s, cmd) => { if (cmd.indexOf('dune_ship ') == 0) command(cmd); else w.run.push(cmd) }
+  w.z = g.z
+  w.cmd = (id, verb, arg, n) => w.z.sprCommand(s, w[id], verb, arg || '', n || 0)
+  w.lease = () => {
+    s.persistentData.putBoolean('spr_on', true)
+    w.z.sprMem.test = true
+    w.z.sprMem.offers.a = w.z.sprOffer(1)
+    assert(w.z.sprHire(s, w.a, 1))
+    let site = w.z.sprSite(s)
+    Object.assign(site, { s: 'live', x: 1000, y: 40, z: 1000, g: 64 })
+    w.z.sprKeepSite(s, site)
+    w.z.sprRun(s).phase = 'ready'
+    return w.z.sprRun(s)
+  }
+  w.heard = (id, k) => w[id].said.filter(m => m.k == k)
+  w.leave = id => w.online.splice(w.online.indexOf(w[id]), 1)
+  // one second of the sky: the ships fly their last order, then the clock of the carryall
+  w.sky = () => {
+    w.ships.forEach(c => { if (!c.load) { c.z -= c.v * 9; c.y += c.up * 3.5 } })
+    w.z.sprFerryTick(s)
+  }
+  return w
+}
+
+// only the chief gives orders; a team mate walks in, a stranger asks and takes nothing until accepted
+{
+  const w = world()
+  const run = w.lease()
+  assert.strictEqual(w.cmd('b', 'join'), 1)
+  assert.strictEqual(w.cmd('c', 'join'), 1)
+  assert.strictEqual(w.cmd('d', 'join'), 1)
+  assert.deepStrictEqual(plain(run.crew), ['a', 'b'], 'same House is not enough while the teams are read')
+  assert.strictEqual(w.heard('c', 'spr.join_asked')[0].a[0], 'P_a')
+  assert.deepStrictEqual(plain(w.heard('a', 'spr.join_ask')[0].buttons), ['/dune_spicerun accept 1'])
+  w.cmd('c', 'join')
+  assert.strictEqual(w.heard('a', 'spr.join_ask').length, 2, 'one call to the chief for each who asks')
+  for (const [verb, arg, n] of [['go'], ['post', 'watch', 1], ['yes'], ['no'], ['circle'], ['lift'], ['stop'], ['accept', '', 1]]) {
+    assert.strictEqual(w.cmd('b', verb, arg, n), 0, verb + ' by a member who is not the chief')
+    assert.strictEqual(w.heard('b', 'spr.chief_only').pop().a[0], 'P_a')
+    assert.strictEqual(w.cmd('c', verb, arg, n), 0, verb + ' by a stranger')
+  }
+  assert(run.phase == 'ready' && run.posts.watch == 0 && w.z.sprRun(w.s) === run && run.crew.length == 2)
+  assert.strictEqual(w.cmd('b', 'status'), 1)
+  run.spice = 90; run.result = 'saved'
+  assert.deepStrictEqual(plain(Object.keys(w.z.sprShares(run))), ['a', 'b'], 'a stranger at the machine takes no share')
+  run.result = null
+  assert.strictEqual(w.cmd('a', 'accept', '', 1), 1)
+  assert.deepStrictEqual(plain(run.crew), ['a', 'b', 'c'])
+  assert.strictEqual(w.cmd('a', 'accept', '', 1), 0, 'once only')
+  assert.strictEqual(w.cmd('a', 'accept', '', 7), 0)
+  w.d.x = 1300
+  assert.strictEqual(w.cmd('d', 'join'), 0)
+  assert.strictEqual(w.heard('d', 'spr.join_far').length, 1)
+  // the question is for all, the buttons for the chief
+  w.z.sprTellEvent(w.s, {}, run, w.z.sprSite(w.s), { what: 'call', id: 'water' })
+  assert.strictEqual(w.heard('a', 'spr.call_water')[0].buttons.length, 2)
+  assert.strictEqual(w.heard('b', 'spr.call_water')[0].buttons.length, 0)
+}
+
+// teams that cannot be read: the House decides
+{
+  const w = world({ noTeams: true })
+  const run = w.lease()
+  w.cmd('d', 'join'); w.cmd('c', 'join')
+  assert.deepStrictEqual(plain(run.crew), ['a', 'd'])
+}
+
+// the chief disconnects: the first member still there takes over, and hands back on return
+{
+  const w = world()
+  const run = w.lease()
+  w.cmd('b', 'join')
+  w.leave('a')
+  w.z.sprTick(w.s)
+  assert.strictEqual(run.chief, 'b')
+  assert.strictEqual(w.heard('b', 'spr.chief_new')[0].a[0], 'P_b')
+  assert.strictEqual(w.cmd('b', 'go'), 1)
+  w.online.push(w.a)
+  assert.strictEqual(w.cmd('b', 'circle'), 0, 'the one who leased is back and leads again')
+  assert.strictEqual(run.chief, 'a')
+  assert.strictEqual(w.heard('b', 'spr.chief_back').length, 1)
+}
+
+// a member's own carryall serves only once the chief has decided to lift
+{
+  const w = world()
+  const run = w.lease()
+  w.cmd('b', 'join'); w.cmd('a', 'go')
+  assert.strictEqual(w.z.sprHook(w.b, 'spr' + run.id), false)
+  assert.strictEqual(w.z.sprHook(w.c, 'spr' + run.id), false)
+  assert(w.z.sprRun(w.s) === run && !run.result && !run.own)
+  w.cmd('a', 'lift')
+  assert.strictEqual(w.z.sprHook(w.b, 'spr' + run.id), true)
+  assert.strictEqual(w.z.sprRun(w.s), null)
+  assert.strictEqual(w.commands.length, 0, 'the hired carryall takes nothing when another one has')
+}
+
+// the hired carryall: in from the south, takes the harvester, climbs before the sand returns, and leaves the world
+function flight(opt, end) {
+  const w = world(opt)
+  const run = w.lease()
+  w.cmd('a', 'go')
+  run.test = false
+  run.t = 500; run.signed = true; run.worm = run.t + WAIT; run.eta = run.t + 60
+  const site = w.z.sprSite(w.s)
+  w.z.sprFerryCall(w.s, {}, run, site)
+  assert.strictEqual(w.commands.length, 0, 'not before it is near')
+  run.eta = run.t + 22
+  w.z.sprFerryCall(w.s, {}, run, site)
+  w.z.sprFerryCall(w.s, {}, run, site)
+  for (let i = 0; i < 22; i++) w.sky()
+  return { w: w, run: run, site: site, mid: { x: 1025, z: 1038 } }
+}
+{
+  const { w, run, site, mid } = flight()
+  assert.strictEqual(w.commands.filter(c => c.indexOf('spawn') > 0).length, 1)
+  const ship = Array.from(w.ships.values())[0]
+  assert(Math.abs(ship.z - mid.z) < 8, 'over the machine when due: ' + ship.z)
+  assert.strictEqual(ship.y, 64 + 34)
+  assert.deepStrictEqual(plain(w.noise), ['land'])
+  // a restart: the ship is found again by what was written down
+  w.z.sprMem.ferry = undefined
+  w.sky()
+  assert(w.z.sprFerry(w.s).step == 'come' && w.ships.size == 1)
+  w.z.sprClose(run, 'saved', [])
+  w.z.sprFinish(w.s, run, site)
+  assert.deepStrictEqual(plain(w.box), [1012, 64, 1012, 1038, 84, 1064])
+  assert.strictEqual(w.ships.size, 2)
+  assert.deepStrictEqual(plain(w.noise), ['land', 'takeoff'])
+  w.a.y = 100; w.a.x = mid.x; w.a.z = mid.z - 100
+  const restored = () => w.run.some(c => c.indexOf('place template') == 0)
+  for (let i = 0; i < 9; i++) { w.sky(); w.z.sprTick(w.s); assert(!restored(), 'the sand waits, second ' + i) }
+  w.sky(); w.z.sprTick(w.s)
+  assert(restored())
+  for (let i = 0; i < 6; i++) w.sky()
+  assert.strictEqual(ship.up, 1)
+  const at = Array.from(w.ships.values())[0]
+  w.a.z = at.z
+  for (let i = 0; i < 3; i++) w.sky()
+  assert.strictEqual(w.ships.size, 0, 'ship and load are gone')
+  assert.strictEqual(w.z.sprFerry(w.s), null)
+  assert(w.a.got_off && w.effects.some(c => c.indexOf('slow_falling 30') > 0), 'whoever was aboard comes down slowly')
+  assert.strictEqual(w.commands.filter(c => c.indexOf(' hook ') > 0).length, 1)
+}
+// little time left: it appears near enough to still be there
+{
+  const w = world()
+  const run = w.lease()
+  w.cmd('a', 'go')
+  run.test = false
+  run.signed = true; run.eta = run.t + 10
+  w.z.sprFerryCall(w.s, {}, run, w.z.sprSite(w.s))
+  assert(w.commands[0].endsWith(' ' + (1038 + 18 + 48)), w.commands[0])
+}
+// no room anywhere: three places tried, once, and the harvest goes on without the sight
+{
+  const { w, run, site } = flight({ noRoom: 3 })
+  assert.strictEqual(w.commands.length, 3)
+  w.z.sprClose(run, 'saved', [])
+  w.z.sprFinish(w.s, run, site)
+  assert.strictEqual(w.stored.paid !== undefined || run.spice == 0, true)
+  w.z.sprTick(w.s)
+  assert(w.run.some(c => c.indexOf('place template') == 0))
+}
+// the nearer place when the farther one is taken
+{
+  const { w } = flight({ noRoom: 1 })
+  assert.strictEqual(w.ships.size, 1)
+}
+// the worm has the machine: the ship goes away empty
+{
+  const { w, run, site } = flight()
+  w.z.sprClose(run, 'taken', [])
+  w.z.sprFinish(w.s, run, site)
+  for (let i = 0; i < 20; i++) w.sky()
+  assert(w.ships.size == 0 && !w.commands.some(c => c.indexOf(' hook ') > 0))
+}
+// a crew member's own carryall comes first: the hired one flies off empty
+{
+  const { w, run } = flight()
+  assert.strictEqual(w.z.sprHook(w.a, 'spr' + run.id), true)
+  for (let i = 0; i < 20; i++) w.sky()
+  assert(w.ships.size == 0 && !w.commands.some(c => c.indexOf(' hook ') > 0))
+}
+// a hook refused: nothing to wait for
+{
+  const { w, run, site } = flight({ noHook: true })
+  w.z.sprClose(run, 'saved', [])
+  w.z.sprFinish(w.s, run, site)
+  assert(!w.z.sprFerryClimbing(w.s))
+}
+// a ship out of the loaded world is remembered, and removed when it is seen again
+{
+  const { w, run, site } = flight()
+  w.z.sprClose(run, 'recalled', [])
+  w.z.sprFinish(w.s, run, site)
+  w.opt.unloaded = true
+  for (let i = 0; i < 30; i++) w.sky()
+  assert(w.ships.size == 1 && w.z.sprFerry(w.s) != null)
+  w.opt.unloaded = false
+  w.sky()
+  assert(w.ships.size == 0 && w.z.sprFerry(w.s) === null)
+}
 console.log('spicerun: all tests passed')

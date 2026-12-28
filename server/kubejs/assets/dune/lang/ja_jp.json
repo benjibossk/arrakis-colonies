@@ -10814,7 +10814,6 @@
   "dune.spr.too_late": "砂虫が来ているため、もう参加できません。",
   "dune.spr.join_far": "採掘機のそばに行くと乗員に加われます。",
   "dune.spr.not_crew": "あなたはこの乗員ではありません。",
-  "dune.spr.not_owner": "借りた本人だけができます。",
   "dune.spr.looking": "採掘機はまだ着いていません。",
   "dune.spr.none": "採掘はありません。/dune_spicerun offer",
   "dune.spr.status": "採掘機：%1$s, %2$s。積荷：%3$s。乗員：%4$s。",
@@ -10834,5 +10833,15 @@
   "dune.spr.no_call": "今は質問がありません。",
   "dune.spr.carry_circle": "キャリーオールが上空待機：吊り上げまで%1$s秒。少しスパイスを消費します。",
   "dune.spr.carry_ground": "キャリーオールは基地へ戻ります：吊り上げまで%1$s秒。",
-  "dune.spr.lift_called": "キャリーオールが向かっています：%1$s秒。取り消せません。"
+  "dune.spr.lift_called": "キャリーオールが向かっています：%1$s秒。取り消せません。",
+  "dune.spr.chief_only": "命令できるのは採取隊長の%1$sだけです。",
+  "dune.spr.join_asked": "参加を申請しました。決めるのは%1$sです。それまで分け前はありません。",
+  "dune.spr.join_ask": "%1$sが採取への参加を求めています。",
+  "dune.spr.btn_accept": "[承認]",
+  "dune.spr.accept_gone": "その申請はもうありません。",
+  "dune.spr.accept_full": "この採取への申請が多すぎます。",
+  "dune.spr.chief_new": "これからは%1$sが採取隊長として命令します。",
+  "dune.spr.chief_back": "%1$sが戻り、再び採取を指揮します。",
+  "dune.spr.ferry_in": "借りたキャリーオールが南から見えてきました。",
+  "dune.spr.ferry_up": "キャリーオールが採掘機を吊り上げます。エンジン音がワームを呼びます。岩場へ。"
 }

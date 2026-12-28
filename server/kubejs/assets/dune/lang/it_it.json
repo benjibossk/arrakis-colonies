@@ -10814,7 +10814,6 @@
   "dune.spr.too_late": "Troppo tardi: il verme è stato sentito.",
   "dune.spr.join_far": "Si avvicini alla mietitrice per unirsi all'equipaggio.",
   "dune.spr.not_crew": "Non fa parte di questo equipaggio.",
-  "dune.spr.not_owner": "Può farlo solo chi l'ha noleggiata.",
   "dune.spr.looking": "La mietitrice non è ancora posata.",
   "dune.spr.none": "Non ha alcun raccolto. /dune_spicerun offer",
   "dune.spr.status": "Mietitrice a %1$s, %2$s. Stiva: %3$s spezia. Uomini: %4$s.",
@@ -10834,5 +10833,15 @@
   "dune.spr.no_call": "Nessuno le sta chiedendo nulla.",
   "dune.spr.carry_circle": "Il carryall gira sopra: %1$s s all'aggancio. Consuma un po' di spezia.",
   "dune.spr.carry_ground": "Il carryall torna alla base: %1$s s all'aggancio.",
-  "dune.spr.lift_called": "Il carryall è in arrivo: %1$s s. Non si torna indietro."
+  "dune.spr.lift_called": "Il carryall è in arrivo: %1$s s. Non si torna indietro.",
+  "dune.spr.chief_only": "Dà ordini solo %1$s, a capo di questo raccolto.",
+  "dune.spr.join_asked": "Richiesta inviata: decide %1$s. Fino ad allora non ha alcuna quota.",
+  "dune.spr.join_ask": "%1$s chiede di unirsi al suo raccolto.",
+  "dune.spr.btn_accept": "[Accetta]",
+  "dune.spr.accept_gone": "Quella richiesta non è più aperta.",
+  "dune.spr.accept_full": "Ci sono già troppe richieste per questo raccolto.",
+  "dune.spr.chief_new": "Ora %1$s guida il raccolto e dà gli ordini.",
+  "dune.spr.chief_back": "%1$s è di ritorno e guida di nuovo il raccolto.",
+  "dune.spr.ferry_in": "Il carryall noleggiato è in vista, arriva da sud.",
+  "dune.spr.ferry_up": "Il carryall solleva la mietitrice. I motori chiamano il verme: raggiunga la roccia."
 }

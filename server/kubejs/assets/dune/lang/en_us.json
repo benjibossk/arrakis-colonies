@@ -10814,7 +10814,6 @@
   "dune.spr.too_late": "Too late to join: the worm has been heard.",
   "dune.spr.join_far": "Walk up to the harvester to join its crew.",
   "dune.spr.not_crew": "You are not in this crew.",
-  "dune.spr.not_owner": "Only the one who leased it can do that.",
   "dune.spr.looking": "The harvester is not down yet.",
   "dune.spr.none": "You have no harvest. /dune_spicerun offer",
   "dune.spr.status": "Harvester at %1$s, %2$s. Hold: %3$s spice. Men: %4$s.",
@@ -10834,5 +10833,15 @@
   "dune.spr.no_call": "Nobody is asking you anything.",
   "dune.spr.carry_circle": "The carryall circles overhead: %1$s s to the hook. It burns a little spice.",
   "dune.spr.carry_ground": "The carryall goes back to base: %1$s s to the hook.",
-  "dune.spr.lift_called": "The carryall is on its way: %1$s s. There is no calling it back."
+  "dune.spr.lift_called": "The carryall is on its way: %1$s s. There is no calling it back.",
+  "dune.spr.chief_only": "Only %1$s, who leads this harvest, gives orders.",
+  "dune.spr.join_asked": "Request sent: %1$s decides whether you join. Until then you take no share.",
+  "dune.spr.join_ask": "%1$s asks to join your harvest.",
+  "dune.spr.btn_accept": "[Accept]",
+  "dune.spr.accept_gone": "That request is no longer open.",
+  "dune.spr.accept_full": "Too many requests are waiting for this harvest.",
+  "dune.spr.chief_new": "%1$s now leads the harvest and gives the orders.",
+  "dune.spr.chief_back": "%1$s is back and leads the harvest again.",
+  "dune.spr.ferry_in": "The hired carryall is in sight, coming from the south.",
+  "dune.spr.ferry_up": "The carryall takes the harvester up. Its engines call the worm: get to rock."
 }

@@ -10814,7 +10814,6 @@
   "dune.spr.too_late": "Tarde demais: o verme já foi ouvido.",
   "dune.spr.join_far": "Chegue até a colheitadeira para entrar na tripulação.",
   "dune.spr.not_crew": "Você não é desta tripulação.",
-  "dune.spr.not_owner": "Só quem alugou pode fazer isso.",
   "dune.spr.looking": "A colheitadeira ainda não pousou.",
   "dune.spr.none": "Você não tem colheita. /dune_spicerun offer",
   "dune.spr.status": "Colheitadeira em %1$s, %2$s. Porão: %3$s de especiaria. Homens: %4$s.",
@@ -10834,5 +10833,15 @@
   "dune.spr.no_call": "Ninguém está perguntando nada.",
   "dune.spr.carry_circle": "O carryall sobrevoa: %1$s s até o engate. Gasta um pouco de especiaria.",
   "dune.spr.carry_ground": "O carryall volta à base: %1$s s até o engate.",
-  "dune.spr.lift_called": "O carryall está a caminho: %1$s s. Não há volta."
+  "dune.spr.lift_called": "O carryall está a caminho: %1$s s. Não há volta.",
+  "dune.spr.chief_only": "Só %1$s, que lidera esta colheita, dá ordens.",
+  "dune.spr.join_asked": "Pedido enviado: %1$s decide. Até lá, você não tem parte.",
+  "dune.spr.join_ask": "%1$s pede para entrar na sua colheita.",
+  "dune.spr.btn_accept": "[Aceitar]",
+  "dune.spr.accept_gone": "Esse pedido não está mais aberto.",
+  "dune.spr.accept_full": "Já há pedidos demais para esta colheita.",
+  "dune.spr.chief_new": "%1$s agora lidera a colheita e dá as ordens.",
+  "dune.spr.chief_back": "%1$s voltou e lidera a colheita de novo.",
+  "dune.spr.ferry_in": "O carryall alugado está à vista, vindo do sul.",
+  "dune.spr.ferry_up": "O carryall leva a colheitadeira. Os motores chamam o verme: vá para a rocha."
 }

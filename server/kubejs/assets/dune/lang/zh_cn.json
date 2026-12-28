@@ -10814,7 +10814,6 @@
   "dune.spr.too_late": "来不及加入了：沙虫已经察觉。",
   "dune.spr.join_far": "走到采集机旁才能加入机组。",
   "dune.spr.not_crew": "您不属于该机组。",
-  "dune.spr.not_owner": "只有租用人可以这样做。",
   "dune.spr.looking": "采集机尚未落地。",
   "dune.spr.none": "您没有进行中的采集。/dune_spicerun offer",
   "dune.spr.status": "采集机位于%1$s，%2$s。货舱香料%3$s。人员%4$s。",
@@ -10834,5 +10833,15 @@
   "dune.spr.no_call": "目前没有要决定的事。",
   "dune.spr.carry_circle": "运载机在上空盘旋：%1$s秒可挂钩，会消耗少量香料。",
   "dune.spr.carry_ground": "运载机返回基地：%1$s秒可挂钩。",
-  "dune.spr.lift_called": "运载机已出发：%1$s秒。无法召回。"
+  "dune.spr.lift_called": "运载机已出发：%1$s秒。无法召回。",
+  "dune.spr.chief_only": "只有本次采集的负责人%1$s可以下令。",
+  "dune.spr.join_asked": "已发出申请，由%1$s决定。在此之前您没有分成。",
+  "dune.spr.join_ask": "%1$s申请加入您的采集。",
+  "dune.spr.btn_accept": "[接受]",
+  "dune.spr.accept_gone": "该申请已失效。",
+  "dune.spr.accept_full": "本次采集的申请过多。",
+  "dune.spr.chief_new": "现在由%1$s带领采集并下令。",
+  "dune.spr.chief_back": "%1$s回来了，重新带领采集。",
+  "dune.spr.ferry_in": "租来的运载机已从南面飞来。",
+  "dune.spr.ferry_up": "运载机吊起了采集机。引擎声会引来沙虫：快上岩石。"
 }
