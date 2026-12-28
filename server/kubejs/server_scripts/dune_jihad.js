@@ -88,6 +88,8 @@ ServerEvents.tick(e => {
     let h = getFaction(p), dim = String(p.level.dimension), d = p.persistentData
     if (!h || !JIHAD_WORLDS[dim] || !p.isAlive() || p.isSpectator() || p.isCreative() || d.getInt('jihad_day') == day) { d.putInt('jihad_wait', 0); return }
     if (actSieges[String(p.uuid)] || actSiegeOf(p.level, p.x, p.z) || !p.onGround() || jihadTruce(s, p)) return
+    // the legion in the theatre of the campaign has its own war (dune_crusade.js)
+    if (typeof cruHolds == 'function' && cruHolds(s, p)) return
     let wait = d.getInt('jihad_wait') + 1
     d.putInt('jihad_wait', wait)
     if (wait < JIHAD_WAIT) return
