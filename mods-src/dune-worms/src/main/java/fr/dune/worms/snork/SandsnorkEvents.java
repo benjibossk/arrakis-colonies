@@ -9,6 +9,7 @@ import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /** What a buried player is to the others, and what brings them out. */
@@ -29,6 +30,12 @@ public final class SandsnorkEvents {
         if (target != null && SandsnorkEntity.buried(target) && event.getEntity().distanceToSqr(target) > 6) {
             event.setCanceled(true);
         }
+    }
+
+    /** Saved on the sand, not under it. */
+    @SubscribeEvent
+    public static void leave(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (SandsnorkEntity.buried(event.getEntity())) event.getEntity().stopRiding();
     }
 
     /** The worm, a blast, a blade: whatever hurts throws them out. */

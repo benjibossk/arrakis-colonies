@@ -62,6 +62,7 @@ const events = read(java + 'snork/SandsnorkEvents.java'), entity = read(java + '
 assert(/LivingVisibilityEvent[\s\S]*?modifyVisibility\(0\)/.test(events), 'patrols see the buried')
 assert(/LivingChangeTargetEvent[\s\S]*?setCanceled\(true\)/.test(events), 'mobs target the buried')
 assert(/LivingDamageEvent[\s\S]*?stopRiding/.test(events), 'hurt and still buried')
+assert(/PlayerLoggedOutEvent[\s\S]*?stopRiding/.test(events), 'saved under the sand')
 assert(/AttackEntityEvent[\s\S]*?stopRiding/.test(events), 'strikes from under the sand')
 assert(/snork\.tickCount < 10\) return/.test(events), 'the burying click brings them out')
 assert(/--air < 0\)[\s\S]*?stopRiding/.test(entity), 'the air is not counted')
