@@ -448,7 +448,7 @@ def harvester():
     v.sculpt(lambda X, Y, Z: np.maximum(shellf(X, Y, Z), 8 - Y), (-14, 8, -28, 14, 15, 27), skin, shell=.9, inside=AIR)
     v.sculpt(lambda X, Y, Z: np.maximum.reduce([dome(X, Y, Z), -(dome(X, Y, Z) + 1.1), 4 - Y, Y - 8, -21 - Z]), (-14, 4, -22, 14, 7, 27), skin)
     for (x, y, z) in [k for k in v.b if k[1] < 8 and (abs(k[0]) > 8 or k[2] > 23)]:      # saw-toothed lower edge, arch over the ramp
-        if y < (7, 6, 6, 5, 5, 4)[z % 6] or z > 23 and abs(x) <= 4 or abs(x) in range(9, 13) and z < 21: del v.b[x, y, z]
+        if y < (7, 6, 6, 5, 5, 4)[z % 6] or z > 23 and abs(x) <= 4 or abs(x) >= 9 and z < 22: del v.b[x, y, z]
     # recessed face: two bulging pods, a glazed grille between them, hoses under and over
     v.fill(-11, 8, -23, 11, 8, -23, SCORCH[0])
     for x in range(-11, 12):
@@ -469,6 +469,21 @@ def harvester():
         for d in (13, 12):
             if (x, d, z) in v.b and v.b[x, d, z] != AIR: break
             v.set(x, d, z, SCORCH[0])
+    # crowned back: a second shell over the roof, highest over the hold, falling to the deck before the carryall's tail
+    def crown(x, z): return 3.7 * max(0.0, 1 - (abs(x) / 8.6) ** 2.4 - (abs(z - 1) / 11.2) ** 2.4) ** .5
+    for x in range(-9, 10):
+        for z in range(-10, 13):
+            h = int(crown(x, z) * 2 + .5)                                 # in half blocks above y = 14
+            if not h: continue
+            low = min(int(crown(x + a, z + c) * 2 + .5) for a, c in ((1, 0), (-1, 0), (0, 1), (0, -1))) // 2
+            fm = SCORCH if abs(x) <= 1 or (z - 1) % 5 == 0 else (DRIP if (abs(x) // 3 + (z - 1) // 5) % 2 else CTUFF)
+            top = 15 + h // 2
+            for y in range(max(15, min(15 + low, top - 1)), top): v.set(x, y, z, fm[0])
+            if h % 2: v.set(x, top, z, slab(fm))
+    # ramp of orange lights across the brow
+    for x in range(-10, 11):
+        z = min((q[2] for q, t in v.b.items() if q[0] == x and q[1] == 13 and t != AIR and q[2] < -15), default=None)
+        if z is not None: v.set(x, 13, z - 1, M + 'shroomlight' if x % 4 else SCORCH[0])
     for x, z in HOOKS:
         v.set(x, 14, z, IRON); v.set(x, 15, z, slab(CCOP))
         for a, f in ((1, 'west'), (-1, 'east')): v.set(x + a, 14, z, stair(CCOP, f))
@@ -477,7 +492,14 @@ def harvester():
     prof = [7, 8, 8, 7, 6, 5, 4]
     for n, zc in (('front', -13), ('rear', 13)):
         for dz in (-3, 3): v.sym(8, 3, zc + dz, IRON)
-        v.pair(f'track_{n}', {k: st for k, st in track(zc, prof, 9, 11, ((-4, 3, 2), (0, 3, 0), (4, 3, 2))).items() if k[0] > 9 or st != CDEEP[0]} | {(9, 3, zc + d): IRON for d in (-3, -2, -1, 1, 2, 3)}, [(8, 3, zc - 3), (8, 3, zc + 3)])
+        unit = {k: st for k, st in track(zc, prof, 9, 11, ((-4, 3, 2), (0, 3, 0), (4, 3, 2))).items() if k[0] > 9 or st != CDEEP[0]} | {(9, 3, zc + d): IRON for d in (-3, -2, -1, 1, 2, 3)}
+        # links that read from afar: every other one of the belt is bare iron with a cleat standing out, pale road wheels
+        for (x, y, z), st in list(unit.items()):
+            if x != 11: continue
+            if st == CDEEP[0]: unit[x, y, z] = CTUFF[0]
+            elif st in (BLACK[0], SCORCH[0]) and (z + y) % 2 == 0:
+                unit[x, y, z] = IRON; unit[12, y, z] = IRON
+        v.pair(f'track_{n}', unit, [(8, 3, zc - 3), (8, 3, zc + 3)])
     # intake: scoop with cheeks, toothed drum, grid in the mouth
     for i in range(4):
         for x in range(-7, 8):
