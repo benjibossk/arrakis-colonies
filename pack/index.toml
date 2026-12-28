@@ -15957,6 +15957,10 @@ file = "kubejs/data/dune/loot_table/chests/kaitain.json"
 hash = "ba35dc6f17eadbd6f273230222ce0ca67db106cb2bf534544cea7133f3b7398a"
 
 [[files]]
+file = "kubejs/data/dune/loot_table/chests/no_ship.json"
+hash = "5a74c7f8f506cb1034492012c32eef7a13e1146d241e53cb056c16fc37b61677"
+
+[[files]]
 file = "kubejs/data/dune/loot_table/chests/salusa.json"
 hash = "021bf6ae73e32023327b051e3a204b7c4a04814fa57cd07f6c3e5116578db200"
 
@@ -16391,6 +16395,10 @@ hash = "0c3ad2d33a195c630fc1ff614ad5b6e7e81af3b0ff641abbed5ebe36f7cf516b"
 [[files]]
 file = "kubejs/data/dune/structure/landing_harkonnen.nbt"
 hash = "071deed178cd8d590b63c9b898c4470db8fde63bc2526a3729e0c332b83c0610"
+
+[[files]]
+file = "kubejs/data/dune/structure/no_ship.nbt"
+hash = "0fd94af2285111267146335a5e649dcdb9dbd3b869d011d52636d60836ac5098"
 
 [[files]]
 file = "kubejs/data/dune/structure/ornithopter.nbt"
