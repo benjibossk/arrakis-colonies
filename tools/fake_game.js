@@ -77,7 +77,7 @@ function boot(w, files, names, extra) {
   const group = name => new Proxy({}, { get: (t, what) => function () { const a = Array.from(arguments); (on[name + '.' + what] = on[name + '.' + what] || []).push(a) } })
   const key = (x, y, z) => x + ',' + y + ',' + z
   const dimension = { toString: () => DIM }
-  const blockAt = (x, y, z) => { const b = w.blocks[key(x, y, z)]; return { id: b ? b.id : w.soil && w.loaded(x, z) && y < w.ground(x, z) ? w.soil(x, z) : 'minecraft:air', x, y, z, level: { dimension }, entity: b ? b.box : null,
+  const blockAt = (x, y, z) => { const b = w.blocks[key(x, y, z)]; return { id: b ? b.id : w.soil && w.loaded(x, z) && y < w.ground(x, z) ? w.soil(x, z) : 'minecraft:air', x, y, z, level: { dimension }, entity: b ? b.box : null, properties: b && b.properties,
     blockState: { blocksMotion: () => y < w.ground(x, z) || !!b, isAir: () => y >= w.ground(x, z) && !b, canBeReplaced: () => y >= w.ground(x, z) && (!b || b.wild === true),
       // a door opens as a whole, by the door itself
       getBlock: () => ({ setOpen(who, l, state, pos, v) { [pos.y - 1, pos.y, pos.y + 1].forEach(h => { const o = w.blocks[key(pos.x, h, pos.z)]; if (o && /_door$/.test(o.id)) o.open = v }) } }) },
