@@ -86,9 +86,9 @@ function landsStir(s, ix, op, near) {
   landsRanksOf(s, op, m, men, foes, up)
   // the guards of a post are opponents too, but they never leave it
   const guards = []
-  if (op.land == 'habbanya') [0, 1, 2].forEach(i => fieldGroup(ix, landsGroup(op, i)).ours.forEach(en => guards.push(landsSpotOf(en))))
+  landsHook(op).guards(ix, op).forEach(q => guards.push(q))
   const mid = landsAnchor(op)[0]
-  const close = q => landsOff(q, mid) <= (op.phase == 2 ? LANDS_LEASH : LANDS_SHOUT)
+  const close = q => landsOff(q, mid) <= landsHook(op).leash(op)
   const prey = men.concat(guards, up).filter(close), seen = up.filter(close)
   // nobody within reach: a column takes the post, that is its move; the others wait for the players to come back from the camp
   if (!prey.length) { m.n = 0; return }

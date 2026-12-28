@@ -1,3 +1,4 @@
+// priority: -1
 // Habbanya after the first blow: a captain who gives in during a fight, the enemy House that comes back in three columns,
 // the officer who runs with the purse (docs/LIVING_STORY.md, 5.8). Pure rules, as in dune_lands_engine.js: nothing here reads
 // the game, and tools/test_lands_habbanya.js plays them. dune_lands_retake.js is the game side.
@@ -11,6 +12,53 @@ const LANDS_COMING = 60, LANDS_NEXT = 35                     // seconds before t
 const LANDS_HOLD = 20, LANDS_GRIP = 45                       // blocks around a post, seconds it stands without a player and with fewer men than the enemy
 const LANDS_RUN = 120, LANDS_FLEE = 160                      // seconds and blocks of the officer's flight
 const LANDS_PURSE = { caught: 40, away: 20 }                 // solari for each player, on top of the share
+
+// Habbanya, as an entry of the table (dune_lands_engine.js). The game side is dune_lands.js and dune_lands_retake.js
+landsLand('habbanya', {
+  neighbour: 'imperial_basin', opened: (op, rnd) => landsCaptains(op, rnd),
+  spots: c => LANDS_POSTS.map(q => ({ x: c.x + q[0], z: c.z + q[1] })),
+  // the help goes from any post to any other
+  ways: s => [[s[0], s[1], true], [s[1], s[2], true], [s[2], s[0], true]],
+  flags: op => landsPosts(op),
+  camp: { angles: [90, 210, 330, 60, 120, 180, 240, 300, 360], base: op => 0 },
+  anchor: op => {
+    if (op.phase) return landsFront(op)
+    return landsHeldAt(op) || (op.state != 'fight' ? [op.site, 'hold'] : (op.at < 0 || op.rushed) && op.hunt ? [op.hunt, 'attack'] : op.at >= 0 ? [landsPosts(op)[op.at], 'attack'] : [op.site, 'hold'])
+  },
+  from: (s, op, at) => op.state == 'fight' ? landsRear(s, op, at) : at,
+  aimAt: op => !!op.phase,
+  source: (s, op, at, from) => {
+    if (op.pit) return landsBeside(s, at, 10)
+    if (op.phase) return landsBehind(op)
+    const posts = landsPosts(op)
+    if (op.at < 0) return landsBeside(s, at, 24)
+    if (op.rushed && op.hunt) return landsOff(at, posts[op.at]) > 30 ? landsToward(at, posts[op.at], 24) : posts[op.at]
+    if (op.side >= 0) return landsToward(at, posts[op.side], 16)
+    return landsToward(at, from, -Math.min(8, landsOff(at, from)))
+  },
+  second: (s, op, near) => landsErg(s, op, near),
+  stand: (s, ix, op) => { landsCaptainsStand(s, ix, op); landsOfficer(s, ix, op) },
+  guide: op => op.phase ? landsGuide(op) : null,
+  state: (p, op) => op.posts.forEach((o, i) => p.tell(TR('lnd.state', landsPostName(i), TR('lnd.state.' + o.state)).color(o.state == 'held' ? 'gray' : 'green'))),
+  coin: (p, op) => { if (op.plan == 'pay' && !op.phase) p.tell(landsPurse(op).color('gray')) },
+  heard: (p, op) => landsHeard(p, op),
+  buttons: (op, add) => { if (op.plan == 'pay' && !op.phase) add('stock', 'aqua', 'stock', LANDS_COIN) },
+  after: (op, add) => { if (!landsMute(op)) add('rally', 'gold', 'rally', LANDS_BRIBE) },
+  bounty: op => op.phase == 3 ? LANDS_PURSE[op.run.caught ? 'caught' : 'away'] : 0, // the purse of the officer
+  // the land is won already: only the officer gets away
+  dropped: (s, op) => { if (op.phase != 3) return false; landsWon(s, op); return true },
+  keep: op => op.phase != 3,
+  barrel: op => landsMute(op) ? null : landsRally,
+  fell: (op, part, theirs) => landsFellAt(op, part, theirs),
+  reach: op => op.phase == 3 ? 240 : 90, view: op => op.phase == 3 ? 250 : LANDS_FOUND,
+  guards: (ix, op) => {
+    const out = []
+    ;[0, 1, 2].forEach(i => fieldGroup(ix, landsGroup(op, i)).ours.forEach(en => out.push(landsSpotOf(en))))
+    return out
+  },
+  leash: op => op.phase == 2 ? LANDS_LEASH : LANDS_SHOUT, quiet: op => op.phase == 2,
+  test: (s, op, what) => { if (what == 'alarm' && op.posts) op.alarm = 2 }
+})
 
 const landsRetaking = op => op.phase == 2
 const landsRunning = op => op.phase == 3

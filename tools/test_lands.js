@@ -756,7 +756,7 @@ const DEFECTS = [
   ['accepted after a few moves, whatever it is', testGround, GAME, "    landsDrop(s, op, 'lnd.no.ground')", '    op.site.firm = true'],
   ['the work paid is lost with the ground', testGround, GAME, "Object.keys(op.spent || {}).forEach(id => fieldGive(s, id, 'dune:solari', op.spent[id]))", ''],
   ['too strict for the dunes', testGround, ENGINE, 'LANDS_ROUGH = 16', 'LANDS_ROUGH = 4'],
-  ['beside a village', testGround, GAME, "|| (op.land == 'habbanya' ? spots : [site, spots[4]]).some(q => home(q))", ''],
+  ['beside a village', testGround, GAME, '|| landsHook(op).homes(spots, site).some(q => home(q))', ''],
   ['heights without a limit', testGround, GAME, 'if (read >= LANDS_HEIGHTS) break', ''],
   ['in a base', testGround, GAME, 'if (near.some(p => immInBase(p) === true)) { landsMove(s, op, near); return }', ''],
   ['a dead fight never ends', testStill, ENGINE, 'if (op.still < LANDS_STILL)', 'if (true)'],
@@ -778,8 +778,8 @@ const DEFECTS = [
   ['the squad says it waits every second', testSalvo, 'dune_lands_engine.js', '(!op.waits)', '(true)'],
   ['the card forgets the words', testWords, GAME, "p.tell(TR('lnd.heard',", "void (TR('lnd.heard',"],
   ['a site in a camp', testCamps, GAME, 'camps.some(c => Math.hypot(c.x - q.x, c.z - q.z) < LANDS_CAMP)', 'false'],
-  ['three buttons alike', testButtons, GAME, "'/dune_lands plan ' + plan, TO('lnd.plan.' + plan))", "'/dune_lands plan ' + plan)"],
-  ['three plans alike', testButtons, GAME, "'/dune_lands look ' + plan, TO('lnd.plan.' + plan))", "'/dune_lands look ' + plan)"]
+  ['three buttons alike', testButtons, GAME, "'/dune_lands plan ' + plan, TO(landsTx(op.land, 'plan', plan)))", "'/dune_lands plan ' + plan)"],
+  ['three plans alike', testButtons, GAME, "'/dune_lands look ' + plan, TO(landsTx(op.land, 'plan', plan)))", "'/dune_lands look ' + plan)"]
 ]
 const TESTS = [testSalvo, testBasinRules, testErgRules, testRiddle, testWarRules, testGame, testWords, testGround, testStill, testCover, testSignals, testButtons, testCamps]
 TESTS.forEach(f => f())
