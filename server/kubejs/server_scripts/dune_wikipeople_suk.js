@@ -26,9 +26,10 @@ function wkpSukHire(s, p) {
   all[id] = { state: 'ok', next: gen + WKP_SUK.first, until: 0, gen: gen }
   wkpKeep(s, 'wkp_suk', all)
   const house = WKP_HOUSE[getFaction(p)] || 'contrebande'
-  const name = JSON.stringify(Object.assign(TO('wkp.suk.name'), { insertion: `dune:${house}/healer` }))
+  const sukName = TO('wkp.suk.name')
+  sukName.insertion = `dune:${house}/healer`
   s.runCommandSilent(`execute in ${p.level.dimension} run summon minecraft:villager ${p.x} ${p.y} ${p.z} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Silent:1b,` +
-    `VillagerData:{profession:"minecraft:nitwit",level:5,type:"minecraft:desert"},CustomName:'${name}',CustomNameVisible:1b,Tags:["dune_wkp_suk","wkp_${id}","wkpg${gen}"]}`)
+    `VillagerData:{profession:"minecraft:nitwit",level:5,type:"minecraft:desert"},CustomName:'${JSON.stringify(sukName)}',CustomNameVisible:1b,Tags:["dune_wkp_suk","wkp_${id}","wkpg${gen}"]}`)
   p.tell(TR('wkp.suk.hired').color('green'))
 }
 
