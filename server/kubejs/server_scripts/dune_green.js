@@ -84,7 +84,7 @@ BlockEvents.placed('dunemm:mesquite_sapling', e => {
 
 BlockEvents.rightClicked(e => {
   const p = e.player
-  if (String(e.hand) != 'MAIN_HAND' || String(e.item.id) != 'dune:literjon' || String(e.block.id).indexOf('mesquite') < 0) return
+  if (String(e.hand) != 'MAIN_HAND' || String(e.item.id) != 'dune:literjon' || !greenTreeId(String(e.block.id))) return
   if (String(p.level.dimension) != 'dune:arrakis') return
   if (greenWater(p.server, p, e.block.x, e.block.z, 1) && !p.isCreative()) e.item.count--
   e.cancel()
@@ -97,12 +97,14 @@ const greenDesert = server => eraChoice(eraLoad(server), 'desert')
 const greenThirst = (stage, desert) => desert == 'green' ? 1 : (stage >= 2 ? 2 : 1) + (desert == 'kept' ? 1 : 0)
 // The stage that keeps the spice away: with the desert kept, the worms come back one stage closer
 const greenBlow = (server, x, z) => Math.max(0, greenStage(server, x, z) - (greenDesert(server) == 'kept' ? 1 : 0) + (typeof quotaEra == 'function' ? quotaGreen(quotaEra(server)) : 0))
+// What still stands as a tree of a region: mesquite, or the trunk of a date palm (dune_wikidesert_plants.js)
+const greenTreeId = id => id.indexOf('mesquite') >= 0 || id == 'minecraft:jungle_log'
 // The sun takes one literjon a day, two from a region that is already green enough to sweat; dead trees are struck off
 function greenDay(server) {
   const data = greenData(server), lvl = server.getLevel('dune:arrakis'), desert = greenDesert(server)
   Object.keys(data.cells).forEach(key => {
     let cell = data.cells[key], before = greenOf(cell)
-    cell.p = cell.p.filter(t => !lvl.hasChunk(t[0] >> 4, t[2] >> 4) || String(lvl.getBlock(t[0], t[1], t[2]).id).indexOf('mesquite') >= 0)
+    cell.p = cell.p.filter(t => !lvl.hasChunk(t[0] >> 4, t[2] >> 4) || greenTreeId(String(lvl.getBlock(t[0], t[1], t[2]).id)))
     cell.w = Math.max(0, cell.w - greenThirst(before, desert))
     if (greenOf(cell) < before) {
       let at = key.split(',')
