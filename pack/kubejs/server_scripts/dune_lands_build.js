@@ -1,6 +1,6 @@
 // priority: -1
-// What the three town lands stand in the sand: the quarter of Arrakeen, the fort and the pad of Carthag, the basin of
-// Sietch Tabr. A land says what it builds with its `build(op)` hook, a list of pieces; this file sets them down, a few
+// What some lands stand in the sand: the quarter of Arrakeen, the fort and the pad of Carthag, the basin of Sietch Tabr,
+// the ice house of the Polar Cap. A land says what it builds with its `build(op)` hook, a list of pieces; this file sets them down, a few
 // blocks each tick. A piece: { id, x, z, foot: [[dx, dz]], cells: [[dx, dy, dz, block]], on, when(op), until(op) }.
 // Its floor (dy 0) is the highest ground under its foot: nothing is dug, the gap below is filled. Only free places are
 // used, every block set goes into op.blocks (so it leaves with the operation), and a piece that would stand on a base,

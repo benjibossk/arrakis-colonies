@@ -115,8 +115,9 @@ function landsFirm(s, op, near) {
   if (site.looks >= LANDS_LOOKS) landsMove(s, op, near)
 }
 function landsRaise(s, op) {
-  // a land that builds brings its own flags (dune_lands_build.js)
-  if (landsHook(op).build) { lndbRaise(s, op); return }
+  // a land that builds brings its own flags (dune_lands_build.js), unless it says that it keeps the usual ones
+  if (landsHook(op).build) lndbRaise(s, op)
+  if (landsHook(op).build && !landsHook(op).keepFlags) return
   landsFlags(op).forEach((at, i) => {
     if (op.site.built[i] || !fieldLoaded(s, at.x - 8, at.z - 8) || !fieldLoaded(s, at.x + 8, at.z + 8)) return
     op.site.built[i] = true
