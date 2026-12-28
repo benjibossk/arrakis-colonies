@@ -1526,7 +1526,7 @@ repaired once per world.
 ## Ixian machines under inspection (built)
 
 Addition 3. `/dune_ixian`, closed until an operator writes `/dune_ixian on` (`off` and `reset` take the people back;
-`test <machine>` and `test inspect` are for operators). Rules in `dune_ixian_engine.js`, game side in `dune_ixian.js`,
+`test <machine>`, `test inspect` and `test worker` are for operators). Rules in `dune_ixian_engine.js`, game side in `dune_ixian.js`,
 test in `tools/test_ixian.js` (rules and a false server). **Not yet tried in the game.**
 
 **What is built.** The six machines of the table, with their suspicion. `/dune_ixian dealer` calls a dealer in relief;
@@ -1540,16 +1540,32 @@ inspector goes from point to point round the machines, starting where the last o
 and must see a cut one; glass does not hide, and Leto's guards see through one block. In the last age two thieves come
 instead. A found machine is sealed for three war days and the House loses standing. Nothing is destroyed.
 
-**Differences from the text above.** Parts come from the dealer only: no wreck and no prisoner's debt. No colony case
-of workers who saw too much. The weather mind gives the warning two minutes earlier, not the path. The loading hand
-loads from the owner's pockets on a click, it does not fill carts by itself. The counting eye writes a message, it gives
-no redstone signal, and reads the chest, barrel, shulker box or hopper beside it. Only machines in loaded ground, within
-64 blocks of the owner, make the searched site. The inspector moves by steps of one second rather than walking.
+**Other sources of parts** (`dune_ixian_sources.js`). `/dune_ixian search` on an uncovered wreck of the deep desert reads
+scrape marks which lead to a sealed plate: one part, once per wreck. `/dune_ixian debt` calls a prisoner in relief, three
+of them, once each: a technician owes water (`pay` for the exact place, `half` for a rough one), a runner owes solari
+(`half` brings two of their friends to the crate), a clerk can only be taken over (`take`, suspicion +3). The part is then
+searched for 120 to 260 blocks away with the same marks.
 
-**Hours, a guess and not a measure.** Six installs of a few minutes, hiding places and a few inspections: **1 to 2
-hours** of active play, plus the gathering of plasteel and shigawire, which is not counted here, against 12.75 over the
-four profiles (7.75 for the builder) in the forecast. The sources of parts and the colony cases, which carried 4 of
-those hours, are not built.
+**Workers who saw too much.** An owner who manages a colony and runs a machine meets four of them, one at a time, two war
+days apart at least (`/dune_ixian worker`). Each has one temper, read from their words: `pay` the porter, `move` the
+machine for the old believer (12 blocks, and fed again), `show` the running machine to the young mechanic, cut every
+machine for the night watchman until the next war day (`quiet`). Right: suspicion -2. Wrong, or no answer in three war
+days: suspicion +3.
+
+**The path of the storm.** When a storm is announced, a side is drawn. A weather mind reads it (two sides once declared),
+and whoever stands behind something solid within four blocks on that side is spared by that storm. Only while
+`/dune_ixian` is open.
+
+**Differences from the text above.** The loading hand loads from the owner's pockets on a click, it does not fill carts
+by itself. The counting eye writes a message, it gives no redstone signal, and reads the chest, barrel, shulker box or
+hopper beside it. Only machines in loaded ground, within 64 blocks of the owner, make the searched site. The inspector
+moves by steps of one second rather than walking. No theft of parts apart from the thieves of the last age.
+
+**Hours, computed and short of the forecast.** Installs, hiding places and inspections: 1 to 2 hours. Three debts (a
+walk of 120 to 260 blocks and a search each, about 5 minutes), up to three or four wreck searches (the way there is the
+way of the harvest, about 5 to 10 minutes each, and only after a great storm), four worker cases (2 to 10 minutes, the
+move and the night wait included): about 1 hour more. **About 2 to 3 hours** of active play, against 12.75 over the four
+profiles in the forecast. Not measured with a player.
 
 **Known limits.** Hiding has not been tried in any real base. The inspector's sight is computed by the script: doors,
 slabs and other partial blocks stop it like full blocks.

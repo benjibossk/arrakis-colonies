@@ -6,10 +6,11 @@ const nodeAssert = require('assert'), fs = require('fs'), path = require('path')
 const plain = v => v === undefined ? v : JSON.parse(JSON.stringify(v))
 const assert = Object.assign((v, m) => nodeAssert(v, m), { strictEqual: nodeAssert.strictEqual, deepStrictEqual: (a, b, m) => nodeAssert.deepStrictEqual(plain(a), plain(b), m) })
 const { makeWorld, boot, player, seconds, restart, GROUND } = require('./fake_game.js')
-const FILES = ['dune_ixian_engine.js', 'dune_ixian.js']
+const FILES = ['dune_ixian_engine.js', 'dune_ixian.js', 'dune_ixian_sources.js']
 const NAMES = ['IXN_MACHINES', 'IXN_VALUE', 'IXN_INPUTS', 'IXN_FEED', 'IXN_SEAL', 'ixnCost', 'ixnOrder', 'ixnPlate', 'ixnFeed', 'ixnOwner', 'ixnDay', 'ixnOver',
   'ixnDeclare', 'ixnPay', 'ixnFound', 'ixnWalk', 'ixnRounds', 'ixnSight', 'ixnSearch', 'ixnWorks', 'ixnLoad', 'ixnSave', 'ixnDealer', 'ixnBuy', 'ixnMount', 'ixnCard',
-  'ixnSeed', 'ixnStormLead', 'ixnHarvestRest', 'ixnWorm', 'ixnDeclareCmd', 'ixnPayCmd', 'ixnAccuseCmd', 'ixnSwitch', 'ixnTest', 'ixnReset', 'ixnMem']
+  'ixnSeed', 'ixnStormLead', 'ixnHarvestRest', 'ixnWorm', 'ixnDeclareCmd', 'ixnPayCmd', 'ixnAccuseCmd', 'ixnSwitch', 'ixnTest', 'ixnReset', 'ixnMem',
+  'ixnSearchCmd', 'ixnDebtCmd', 'ixnSettle', 'ixnWorkerCmd', 'ixnAnswer', 'ixnCache', 'ixnTrace', 'ixnCaseDue', 'ixnStormShelter', 'ixnLee', 'IXN_WORKERS', 'IXN_RIGHT']
 const Y = GROUND, DIM = 'minecraft:overworld'
 
 function play() {
@@ -30,7 +31,8 @@ function play() {
     frontId: q => String(q.uuid), convoyOwn: () => w.convoy, convoyPlace: () => ({ room: { bread: 64, sheet: 64 } }),
     convoyLoad: (c, room, id, key, n) => { const take = Math.min(n, room[key]); c.load[key] = (c.load[key] || 0) + take; return take },
     convoyPut: () => {}, planGift: () => { w.plans = (w.plans || 0) + 1; return true },
-    cseLoad: () => ({ camps: w.camps || {} })
+    cseLoad: () => ({ camps: w.camps || {} }),
+    deepSites: () => w.wrecks || [], deepBox: () => ({ w: 40, l: 45 }), companyBarracks: () => w.colony ? [{}] : []
   }
   let api, g, s, p, q
   const fit = () => {
@@ -342,10 +344,151 @@ function play() {
   g.ixnSwitch(s, p, false)
   assert(!w.entities.length, 'closing leaves people behind')
   clean()
+
+  // ---------- parts from a wreck of the storms ----------
+  g.ixnSwitch(s, p, true)
+  g.ixnReset(s, p)
+  w.era = 1; p.items = {}; w.rep = []
+  const level = p.level
+  const inArrakis = () => { p.level = Object.assign({}, level, { dimension: { toString: () => 'dune:arrakis' }, getBlock: (x, y, z) => ({ id: id(x, y, z) }) }); p.level.server = s }
+  w.wrecks = [{ s: 'live', x: 2000, z: 2000 }, { s: 'bury', x: 2500, z: 2000 }]
+  p.x = 2100; p.z = 2000; inArrakis()
+  forget(); g.ixnSearchCmd(s, p)
+  assert(told('ixn.no.wreck'), 'searched with no wreck underfoot')
+  const hid = g.ixnCache(st().seed || 0, 2000, 2000, 40, 45)
+  p.x = 2000.5; p.z = 2000.5
+  forget(); g.ixnSearchCmd(s, p)
+  assert(!told('ixn.search.found') && p.told.some(k => /^ixn\.search\.(north|south|east|west)$/.test(k)), 'no scrape marks')
+  const seed = st().seed
+  const at = g.ixnCache(seed, 2000, 2000, 40, 45)
+  // follow the marks, a step at a time
+  let steps = 0
+  while (!told('ixn.search.found') && steps++ < 80) {
+    forget(); g.ixnSearchCmd(s, p)
+    if (told('ixn.search.north')) p.z -= 3; else if (told('ixn.search.south')) p.z += 3
+    else if (told('ixn.search.east')) p.x += 3; else if (told('ixn.search.west')) p.x -= 3
+  }
+  assert(told('ixn.search.found') && Math.hypot(p.x - at[0], p.z - at[1]) <= 7, 'the marks lead nowhere')
+  assert.strictEqual(Object.keys(own().parts).length, 1)
+  forget(); g.ixnSearchCmd(s, p)
+  assert(told('ixn.no.searched'), 'one wreck gives twice')
+  p.x = 2501; p.z = 2001; forget(); g.ixnSearchCmd(s, p)
+  assert(told('ixn.no.wreck'), 'a wreck under the sand is searched')
+
+  // ---------- the prisoners' debts ----------
+  w.wrecks = []; p.level = level; p.x = 100; p.z = 100; p.items = {}
+  const debtor = () => w.entities.filter(e => e.getTags().contains('ixn_npc'))
+  forget(); g.ixnSettle(s, p, 'pay')
+  assert(told('ixn.no.debtor'), 'paid with nobody there')
+  g.ixnDebtCmd(s, p)
+  assert(told('ixn.debt.tech.story') && debtor().length == 1)
+  p.x = debtor()[0].x || 98
+  p.x = 100
+  forget(); g.ixnSettle(s, p, 'take'); assert(told('ixn.no.terms'))
+  give('dune:literjon', 3); forget(); g.ixnSettle(s, p, 'pay'); assert(told('ixn.no.price') && have('dune:literjon') == 3)
+  give('dune:literjon', 1); forget(); g.ixnSettle(s, p, 'pay')
+  assert(own().lead && have('dune:literjon') == 0 && told('ixn.debt.lead') && !debtor().length, 'the technician does not tell')
+  forget(); g.ixnSearchCmd(s, p); assert(told('ixn.no.far'))
+  const goThere = () => { const a = own().lead.at; p.x = a[0]; p.z = a[1]; forget(); g.ixnSearchCmd(s, p) }
+  goThere()
+  assert(told('ixn.search.found') && own().parts.press && !own().lead)
+  // the runner, half paid: his friends come
+  p.x = 100; p.z = 100; g.ixnDebtCmd(s, p)
+  give('dune:solari', 30); forget(); g.ixnSettle(s, p, 'half')
+  assert(own().lead.trap && have('dune:solari') == 0)
+  goThere()
+  assert(own().parts.loading && told('ixn.debt.trap') && thieves().length == 2, 'no friends at the crate')
+  thieves().forEach(e => e.discard())
+  // the clerk costs suspicion
+  p.x = 100; p.z = 100; g.ixnDebtCmd(s, p)
+  const heat = own().heat
+  forget(); g.ixnSettle(s, p, 'take')
+  assert(own().heat == heat + 3, 'the clerk is free')
+  goThere()
+  assert(own().parts.watching)
+  forget(); g.ixnDebtCmd(s, p); assert(told('ixn.no.debts'), 'a debtor twice')
+
+  // ---------- the workers who saw too much ----------
+  g.ixnReset(s, p)
+  g.ixnSwitch(s, p, true)
+  seconds(w, api, 700)
+  p.x = 100; p.z = 100; p.items = {}; w.day = 100
+  w.colony = false
+  lay(102, Y, 100, 'create:brass_casing')
+  build('press', 102, 100)
+  seconds(w, api, 11)
+  assert(!own().worker, 'a worker without a colony')
+  w.colony = true
+  seconds(w, api, 11)
+  assert(own().worker && own().worker.id == 'porter', 'nobody saw')
+  forget(); g.ixnAnswer(s, p, 'pay'); assert(told('ixn.no.price') && own().worker)
+  give('dune:solari', 20); give('dune:literjon', 2)
+  forget(); g.ixnAnswer(s, p, 'pay')
+  assert(told('ixn.worker.good') && !own().worker && have('dune:solari') == 0)
+  // the old believer: money is the wrong answer, the machine must really move
+  w.day = 102; seconds(w, api, 11)
+  assert(own().worker.id == 'elder')
+  forget(); g.ixnAnswer(s, p, 'move'); assert(told('ixn.no.move') && own().worker)
+  api.fire('BlockEvents.broken', { player: p, block: { x: 102, y: Y, z: 100, id: 'create:brass_casing' } })
+  gone(102, Y, 100)
+  p.x = 130
+  lay(130, Y, 100, 'create:brass_casing')
+  build('press', 130, 100)
+  forget(); g.ixnAnswer(s, p, 'move')
+  assert(told('ixn.worker.good'), 'a moved machine does not answer')
+  // the mechanic is shown, with the worker there
+  w.day = 104; seconds(w, api, 11)
+  assert(own().worker.id == 'mechanic')
+  give('create:shaft', 1)
+  forget(); g.ixnAnswer(s, p, 'show'); assert(told('ixn.no.show'), 'shown to nobody')
+  g.ixnWorkerCmd(s, p)
+  const shafts = have('create:shaft')
+  forget(); g.ixnAnswer(s, p, 'show')
+  assert(told('ixn.worker.good') && have('create:shaft') == shafts - 1)
+  // the watchman: cut, and kept cut
+  w.day = 106; seconds(w, api, 11)
+  assert(own().worker.id == 'informer')
+  forget(); g.ixnAnswer(s, p, 'quiet'); assert(told('ixn.no.quiet'))
+  sneak = true; click(130, Y, 100); sneak = false
+  forget(); g.ixnAnswer(s, p, 'quiet'); assert(told('ixn.worker.wait') && own().worker)
+  seconds(w, api, 2); assert(own().worker, 'quiet at once')
+  w.day = 107; seconds(w, api, 2)
+  assert(!own().worker && own().workers.informer == 'ok')
+  w.day = 120; seconds(w, api, 11); assert(!own().worker, 'a fifth worker')
+  // a wrong answer, and silence, both cost suspicion
+  g.ixnReset(s, p); g.ixnSwitch(s, p, true)
+  lay(130, Y, 100, 'create:brass_casing'); build('press', 130, 100)
+  w.day = 200; seconds(w, api, 11)
+  give('dune:solari', 20); give('dune:literjon', 2)
+  sneak = true; click(130, Y, 100); sneak = false
+  forget(); g.ixnAnswer(s, p, 'quiet')
+  assert(told('ixn.worker.wrong') && own().heat == 3 && own().workers.porter == 'lost')
+  sneak = true; click(130, Y, 100); sneak = false
+  w.day = 202; seconds(w, api, 11)
+  w.day = 205; forget(); seconds(w, api, 2)
+  assert(told('ixn.worker.talked'), 'silence costs nothing')
+
+  // ---------- the path of the storm ----------
+  build('weather', 110, 100)
+  forget(); g.ixnStormLead(s, false)
+  assert(told('ixn.path.one') && st().side, 'no path read')
+  const side = st().side, d = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] }[side]
+  p.x = 100.5; p.z = 100.5; inArrakis()
+  assert(!g.ixnStormShelter(s, p), 'open sand shelters')
+  lay(100 + 2 * d[0], Y + 1, 100 + 2 * d[1])
+  assert(g.ixnStormShelter(s, p), 'a wall upwind does not shelter')
+  gone(100 + 2 * d[0], Y + 1, 100 + 2 * d[1])
+  lay(100 - 2 * d[0], Y + 1, 100 - 2 * d[1])
+  assert(!g.ixnStormShelter(s, p), 'a wall downwind shelters')
+  g.ixnSwitch(s, p, false)
+  lay(100 + 2 * d[0], Y + 1, 100 + 2 * d[1])
+  assert(!g.ixnStormShelter(s, p), 'closed, yet it shelters')
+  p.level = level
+  clean()
 }
 
 // each defect is a piece of the source replaced before it is loaded
-const ENGINE = 'dune_ixian_engine.js', GAME = 'dune_ixian.js'
+const ENGINE = 'dune_ixian_engine.js', GAME = 'dune_ixian.js', SRC = 'dune_ixian_sources.js'
 const DEFECTS = {
   'the order is always the same': [ENGINE, 'IXN_ORDERS[ixnMix(seed + \'/\' + k) % 6]', 'IXN_ORDERS[0]'],
   'a wrong input keeps the step': [ENGINE, "{ m.step = 0; return 'wrong' }", "return 'wrong'"],
@@ -363,6 +506,13 @@ const DEFECTS = {
   'a lost inspector is never swept': [GAME, 'if (!keep || !tags.contains(IXN_SESSION)) gone.push(en)', "let ins = false; tags.forEach(t => { if (String(t).indexOf('ixn_i_') == 0) ins = true }); if (!ins && (!keep || !tags.contains(IXN_SESSION))) gone.push(en)"],
   'closed is open': [GAME, '{ open: false, seed: 0', '{ open: true, seed: 0'],
   'the proof serves twice': [ENGINE, 'function ixnOver(o) { o.due = 0; o.heat = 0 }', 'function ixnOver(o) { o.due = 0; o.heat = 0; delete o.accused }'],
+  'one wreck gives for ever': [SRC, "if (o.searched[key]) return", "if (false) return"],
+  'the clerk is free': [SRC, "o.heat += IXN_TALK;", ""],
+  'a worker without a colony': [SRC, "!id || !ixnColony(s, p)", "!id"],
+  'any answer quiets': [SRC, "if (IXN_RIGHT[w.id] != how)", "if (false)"],
+  'silence is free': [SRC, "else if (day >= w.day + IXN_CASE_AGE)", "else if (false)"],
+  'a half debt has no friends': [SRC, "if (lead.trap) ixnThieves", "if (false) ixnThieves"],
+  'walls downwind shelter': [ENGINE, "const d = IXN_UPWIND[side]\n", "const d = IXN_UPWIND[IXN_SIDES[(IXN_SIDES.indexOf(side) + 2) % 4]]\n"],
   'inspected from afar': [GAME, 'if (!near.some(k => ixnAway(p, o.machines[k].at) <= IXN_SITE)) return', '']
 }
 const readFile = fs.readFileSync
