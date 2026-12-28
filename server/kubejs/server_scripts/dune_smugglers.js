@@ -182,7 +182,7 @@ ServerEvents.tick(e => {
     d.putBoolean('smug_seen', true)
     const trap = String(d.getString('smug_fate')) == 'trap'
     if (trap) p.tell(TR('smug.trap_sprung').color('dark_red'))
-    if (trap || Math.random() < SMUG_RUNS[dest].search) smugSearch(server, p, key, port, trap)
+    if (trap || (Math.random() < SMUG_RUNS[dest].search && !(typeof smbPapers == 'function' && smbPapers(p)))) smugSearch(server, p, key, port, trap)
   })
 })
 
