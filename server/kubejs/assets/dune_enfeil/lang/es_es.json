@@ -55,6 +55,7 @@
   "dune.enfeil.won.sub": "La Okimora no volverá a disparar.",
   "dune.enfeil.won.all": "Enfeil ha caído. Los vencedores: %s",
   "dune.enfeil.reward": "Tu parte: 64 solaris, 32 de especia, una hoja Synoche y el estandarte de su Casa.",
+  "dune.enfeil.reward.again": "Tu parte: 16 solaris y botín de la fortaleza.",
   "dune.enfeil.reward.day": "Hoy ya has recibido tu parte.",
   "dune.enfeil.home.button": "[Volver a Arrakis]",
   "dune.enfeil.out": "Aquí se libra una batalla. Te han llevado de vuelta al puerto espacial.",

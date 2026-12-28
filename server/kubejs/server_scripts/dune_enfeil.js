@@ -657,6 +657,7 @@ function enfWin(s, run) {
     } else if (d.getInt('enf_day') != banquetDay(p)) {
       give('dune:solari 16')
       s.runCommandSilent(`loot give ${p.username} loot dune:chests/enfeil`)
+      p.tell(TR('enfeil.reward.again').color('gold'))
     } else p.tell(TR('enfeil.reward.day').color('gray'))
     d.putInt('enf_day', banquetDay(p))
     dvTellraw(s, p, [dvButton('enfeil.home.button', 'aqua', '/dune_enfeil home')])
