@@ -15953,6 +15953,10 @@ file = "kubejs/data/dune/loot_table/chests/harkonnen_epice.json"
 hash = "b3ad6d81b1aa51d80d11d8db71c6c05bb0449363c27e64ec10cdf5a652409915"
 
 [[files]]
+file = "kubejs/data/dune/loot_table/chests/jacurutu.json"
+hash = "84e00c76ba072209fad944ed874527f7269c2e3cac3876cc3cbc66fa2913c9e5"
+
+[[files]]
 file = "kubejs/data/dune/loot_table/chests/kaitain.json"
 hash = "ba35dc6f17eadbd6f273230222ce0ca67db106cb2bf534544cea7133f3b7398a"
 
@@ -16779,6 +16783,10 @@ hash = "5aa83ea6ddbf21a7d29b5c832e4d67793d2049d267dfde8a67e9e2453402781a"
 [[files]]
 file = "kubejs/data/dune/structure/sietch_cistern.nbt"
 hash = "0ab3aa85fa3cb3670f9bcda000caa4a351b4ceee611a3d79d0184f4c8dbd21a3"
+
+[[files]]
+file = "kubejs/data/dune/structure/sietch_jacurutu.nbt"
+hash = "1ed4820b1c9349deeb500ae6ee59000b3933475f42436bac9b865b6b070b6408"
 
 [[files]]
 file = "kubejs/data/dune/structure/sietch_tabr.nbt"
