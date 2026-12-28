@@ -88,6 +88,7 @@ SETS = {
 # part that stands on it, as saved). Only sets that hold nothing published elsewhere: it moves the sites of chunks not generated yet.
 FOOTPRINT = {
     'wallach_school': (91, 96, 6, 6, 84, 79),
+    'wallach_domes': (90, 115, 3, 6, 84, 98),
     'smugglers_hollow': (67, 54, 13, 5, 61, 45),
 }
 def spread(sp, sep, salt, clear, ground, foot=None):

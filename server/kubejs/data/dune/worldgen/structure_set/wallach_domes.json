@@ -19,7 +19,15 @@
   "ground": {
    "radius": 44,
    "max_rise": 12,
-   "min_y": 64
+   "min_y": 64,
+   "footprint": {
+    "width": 90,
+    "depth": 115,
+    "x1": 3,
+    "z1": 6,
+    "x2": 84,
+    "z2": 98
+   }
   }
  }
 }
