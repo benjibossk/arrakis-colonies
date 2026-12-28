@@ -277,8 +277,10 @@ function lctAccept(s, st, job, p) {
   // written down before anything is given: a stop in between cannot pay twice
   lctSave(s, st)
   p.tell(TR('lct.accepted', brief.n, String(entry.merit), String(entry.laid)).color('green'))
-  p.tell(TR('lct.paid', String(sum)).color('gold'))
-  if (sum) routesPay(p, sum)
+  if (sum) {   // nothing is said of a pay of nothing
+    p.tell(TR('lct.paid', String(sum)).color('gold'))
+    routesPay(p, sum)
+  }
   if (!settled) { p.tell(TR('lct.waiting', brief.n).color('gray')); return }
   brief.entries.forEach(x => {
     let q = lctOnline(s, x.id), other = brief.entries.find(y => y !== x)

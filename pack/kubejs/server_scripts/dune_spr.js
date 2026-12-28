@@ -79,7 +79,7 @@ function sprSay(s, run, site, text) { sprHearers(s, run, site).forEach(p => p.te
 // ---------- the field ----------
 function sprSeedOf(s, p) {
   let n = Math.floor(campNow(s) / 12000) * 31
-  String(p.uuid).split('').forEach(c => { n = (n * 33 + c.charCodeAt(0)) % 1000003 })
+  String(p.uuid).split('').forEach(c => { n = (n * 33 + c.codePointAt(0)) % 1000003 })
   return n
 }
 
@@ -89,9 +89,10 @@ function sprShowOffer(s, p) {
   dvTellraw(s, p, [Object.assign(TO('spr.offer', String(SPR.fee)), { color: 'gold' })])
   list.forEach((o, i) => {
     let f = SPR_FIELDS[o.kind]
-    dvTellraw(s, p, [TO('spr.field_' + o.kind, String(o.far), TO(directionKey(Math.cos(o.way), Math.sin(o.way)))), ' ',
+    // one line per field: two lines each and the third one slid under the buttons
+    dvTellraw(s, p, [TO('spr.field_' + o.kind, String(i + 1), String(o.far), TO(directionKey(Math.cos(o.way), Math.sin(o.way))),
+      String(f.spice), String(Math.round(f.sign / 60 * 10) / 10), String(f.waves.length)), ' ',
       dvButton('spr.btn_hire', 'green', '/dune_spicerun hire ' + (i + 1))])
-    p.tell(TR('spr.field_figures', String(f.spice), String(Math.round(f.sign / 60 * 10) / 10), String(f.waves.length)).color('gray'))
   })
 }
 

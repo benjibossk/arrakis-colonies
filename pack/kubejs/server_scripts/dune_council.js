@@ -61,7 +61,7 @@ function councilNames(c, id) {
   c.getCitizenManager().getCitizens().forEach(d => names.push(String(d.getName())))
   names.sort()
   let start = c.getID()
-  for (let i = 0; i < id.length; i++) start += id.charCodeAt(i)
+  for (let i = 0; i < id.length; i++) start += id.codePointAt(i)
   const step = Math.max(1, Math.floor(names.length / 3))
   return [0, 1, 2].map(i => names.length ? names[(start + i * step) % names.length] : '?')
 }
