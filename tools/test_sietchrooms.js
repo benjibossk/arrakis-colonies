@@ -45,11 +45,18 @@ function boot(w) {
     },
     overworld: () => ({ time: w.time }),
     runCommandSilent: c => {
-      const m = c.match(/^execute in (\S+) run fill (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (\S+)$/)
+      const m = c.match(/^execute in (\S+) run fill (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (\S+)( keep)?$/)
       if (!m) throw new Error('unknown command: ' + c)
       const [x1, y1, z1, x2, y2, z2] = m.slice(2, 8).map(Number)
-      for (let x = x1; x <= x2; x++) for (let y = y1; y <= y2; y++) for (let z = z1; z <= z2; z++) w.set(x, y, z, m[8])
-    }
+      for (let x = x1; x <= x2; x++) for (let y = y1; y <= y2; y++) for (let z = z1; z <= z2; z++) {
+        if (m[9] && w.get(x, y, z) != 'minecraft:air') continue
+        // as in the game: the light of a new lamp comes later, and a crop planted in the dark falls off
+        if (/glowstone/.test(m[8])) w.lamp = server.tickCount
+        if (/wheat|potatoes|carrots/.test(m[8]) && !(server.tickCount - w.lamp >= 10)) { w.fallen = (w.fallen || 0) + 1; continue }
+        w.set(x, y, z, m[8])
+      }
+    },
+    scheduleInTicks: (n, f) => { w.later = (w.later || []).concat([[server.tickCount + n, f]]) }
   }
   player.server = server
   const classes = {
@@ -74,9 +81,10 @@ function boot(w) {
   vm.runInContext(source + ';this.api = { SROOM, SROOM_TIERS, SROOM_DOORS, SROOM_INTAKE, sroomNew, sroomTiers, sroomPour, sroomBodies, sroomDecide, sroomReturn,' +
     ' sroomBoxes, sroomPlan, sroomGauge, sroomAt, sroomWorldBox, sroomState, sroomLoad, sroomDig, sroomTick, sroomChoose, sroomTankUse, sroomPerks }', ctx)
   const api = ctx.api
-  const seconds = n => { for (let i = 0; i < n; i++) { server.tickCount += 20; api.sroomTick(server) } }
+  const due = () => { const now = (w.later || []).filter(q => q[0] <= server.tickCount); w.later = (w.later || []).filter(q => q[0] > server.tickCount); now.forEach(q => q[1]()) }
+  const seconds = n => { for (let i = 0; i < n; i++) { server.tickCount += 20; due(); api.sroomTick(server) } }
   // ticks one by one while a search runs
-  const ticks = n => { for (let i = 0; i < n; i++) { server.tickCount++; api.sroomTick(server) } }
+  const ticks = n => { for (let i = 0; i < n; i++) { server.tickCount++; due(); api.sroomTick(server) } }
   return { w, api, server, player, level, seconds, ticks, state: () => api.sroomLoad(server) }
 }
 
@@ -189,6 +197,9 @@ function onlyGround(t, site, what) {
   st = t.state()
   check(st.level == 96000 && t.w.tank == 14500, 'a full cistern leaves the rest in the pipes: ' + st.level + ' ' + t.w.tank)
   check(st.sites[0].built.length == 4, 'every room dug')
+  t.seconds(7)
+  const crops = Array.from(t.w.blocks.values()).filter(b => /wheat|potatoes|carrots/.test(b)).length
+  check(crops == 20 && !t.w.fallen, 'the garden keeps its crops: ' + crops + ' planted, ' + (t.w.fallen || 0) + ' fallen')
   onlyGround(t, site, 'all rooms')
   t.player.mainHandItem.id = 'minecraft:water_bucket'
   t.api.sroomTankUse(t.server, t.player, intake)

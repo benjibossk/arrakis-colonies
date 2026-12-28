@@ -91,6 +91,9 @@ const SROOM_LAMP = 'minecraft:lantern[hanging=true]'
 const SROOM_INTAKE = [1, 0, 1]   // the tank at the foot of the ladder, under the pipe well
 const SROOM_DOORS = { workshop: [3, -5, 1, 5, -5, 3], garden: [3, 5, 1, 5, 5, 3], quarters: [9, -1, 1, 9, 1, 3] }
 
+// Crops need light, and the light of new lamps comes some ticks later: they are planted after the room
+const sroomCrops = () => [['minecraft:wheat[age=3]', 2, 3], ['minecraft:potatoes[age=3]', 5, 5], ['minecraft:carrots[age=3]', 6, 6]].map(c => [c[1], 8, 1, c[2], 12, 1, c[0]])
+
 // The works of a place, in order: [u1, v1, h1, u2, v2, h2, block]
 function sroomPlan(name, drop) {
   const out = []
@@ -127,7 +130,6 @@ function sroomPlan(name, drop) {
     box([2, 8, 0, 6, 12, 0], 'minecraft:farmland[moisture=7]')
     one(4, 10, 0, 'minecraft:sandstone_slab[type=bottom,waterlogged=true]')   // it wets the plot and cannot run away
     one(4, 10, 1, 'minecraft:barrier')
-    ;[['minecraft:wheat[age=3]', 2, 3], ['minecraft:potatoes[age=3]', 5, 5], ['minecraft:carrots[age=3]', 6, 6]].forEach(c => box([c[1], 8, 1, c[2], 12, 1, c[0]]))
     one(1, 6, 1, 'minecraft:composter')
     ;[[2, 8], [2, 11], [6, 8], [6, 11]].forEach(q => one(q[0], q[1], 5, 'minecraft:glowstone'))
   } else {

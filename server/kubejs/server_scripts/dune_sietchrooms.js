@@ -49,10 +49,10 @@ function sroomHatchFits(level, x, y, z) {
   return SROOM_SIETCH_FLOOR.indexOf(String(level.getBlock(x, y, z).id)) >= 0
     && String(level.getBlock(x, y + 1, z).id) == 'minecraft:air' && String(level.getBlock(x, y + 2, z).id) == 'minecraft:air'
 }
-function sroomRun(server, site, plan) {
+function sroomRun(server, site, plan, mode) {
   plan.forEach(o => {
     const b = sroomWorldBox(site, o)
-    server.runCommandSilent(`execute in ${site.dim} run fill ${b[0]} ${b[1]} ${b[2]} ${b[3]} ${b[4]} ${b[5]} ${sroomState(site, o[6])}`)
+    server.runCommandSilent(`execute in ${site.dim} run fill ${b[0]} ${b[1]} ${b[2]} ${b[3]} ${b[4]} ${b[5]} ${sroomState(site, o[6])}${mode || ''}`)
   })
 }
 
@@ -143,6 +143,7 @@ function sroomKeep(server, level, site, st) {
     const bad = sroomBad(level, box)
     if (bad === null) {
       sroomRun(server, site, sroomPlan(t.room, site.drop))
+      if (t.room == 'garden') [40, 120].forEach(n => server.scheduleInTicks(n, () => sroomRun(server, site, sroomCrops(), ' keep')))
       site.built.push(t.room)
       changed = true
       soundAt(level, site.x, site.y - site.drop, site.z, 'minecraft:block.iron_door.open', 'block', 2, 0.6)

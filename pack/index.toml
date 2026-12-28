@@ -270,7 +270,7 @@ hash = "6ee6a942e3e94775a27768ed3ce1f890c2702b67a183a8c34603ab1752361333"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "13251a5458e10bf949ac6134b824c8fc0c1caf3156780951a4b65910eb4941c9"
+hash = "1adb345db294b3f83bc7c8318160ac3aeccd6d29628eef2feeeb2658a2beb3ff"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
@@ -17658,11 +17658,11 @@ hash = "e644afb3cce713aa60fdba30d225b96713bfac9cc8335124808d2c0ab7834735"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sietchrooms.js"
-hash = "d5c0f784b99dd25316d320de70e05efce68cd319c4db7eb9fe3686224dfb2d74"
+hash = "ddb46a0f9e038e7b28e12666c86815574605d38a041460aecb3bc3f7bb70041e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sietchrooms_engine.js"
-hash = "e0403571478d9faa5617b8a5e57601a9d9a0613373dc47961abd7503702e2572"
+hash = "769f62e5bfbdc690175f215041b2a66c2f08191c2ccef6a3842a7219cfcd6845"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sixfronts.js"
