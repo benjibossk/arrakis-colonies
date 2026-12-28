@@ -15701,6 +15701,10 @@ file = "kubejs/data/dune/tags/worldgen/structure/sietch.json"
 hash = "012238ac88d355236886a102957d5bf6357c15e35e81d5be3affd9dd811d69ae"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/solid_footing.json"
+hash = "cf8313591b229ce2c33d509d1f866811c38851ff37b9598bfb0336f8c2033945"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/terraformer.json"
 hash = "b9211b36c80a9a8e1cfaaa3cc9076545d872a8cb77738933b781fd524b086888"
 
