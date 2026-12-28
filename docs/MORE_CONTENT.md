@@ -1332,3 +1332,24 @@ Known limits: a piston or another mod can still move a block of a fort. `answer`
 | Forts drawn by players | 0.4 / 0.8 | 0.1 / 0.1 | 0.1 / 0.3 | 0.1 / 0.1 |
 
 `/dune_mission times` gives the real time of each step.
+
+---
+
+## The drawn cases (built)
+
+Addition 4, first slice. `/dune_case`, closed until an operator writes `/dune_case on`. Rules in `dune_case_engine.js`,
+game side in `dune_case.js`, tests in `tools/test_case.js` and `tools/test_case_game.js` (a false server). **Not yet tried in the game.**
+
+**What is built.** A yard on open sand with six people of the household and six traces. Each look, question or guard costs
+hours out of nine. The player accuses, turns or follows; a wrong choice lets the act land (a short weakness, less pay).
+The enemy keeps one motive and one favourite means through the three cases, which can be proved and then guarded against.
+Then the hunt: the hiding place follows from the means, three ways out, a captain who escapes if two stay open. Four
+campaigns, one per era, each paid once per player.
+
+**Differences from the text above.** The enemy is an unnamed Master of Assassins, without the book character. Six moves in
+three classes, not five with an answer each: an act is stopped by a guard or by the right judgement, not by its own
+play. No secrets per person, no Face Dancer, no lasting card for the town (the card adds an hour to later cases), no
+attack of our own on the enemy, no places of the books: the yard is drawn wherever the player stands.
+
+**Hours, a guess and not a measure.** 5 to 10 minutes a case and 5 a hunt: **1 to 2 hours** for the four campaigns, against
+20.5 in the forecast. Replaying pays nothing.
