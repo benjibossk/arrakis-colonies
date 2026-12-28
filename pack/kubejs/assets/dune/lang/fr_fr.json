@@ -11328,5 +11328,13 @@
   "dune.bks.journal.2.1": "J'ai dessiné le labyrinthe pour qu'on puisse en sortir. Un piège sans issue n'enseigne rien, et j'attends quelqu'un qui apprenne.",
   "dune.bks.journal.2.2": "La paix que j'impose est une jarre scellée. Le jour où elle se brisera, ils courront plus loin que je ne pourrais les suivre.",
   "dune.bks.plan.name": "Plans de la Citadelle",
-  "dune.bks.plan.lore": "Un escalier sous la grande salle, un dédale, une seule sortie vers la forêt."
+  "dune.bks.plan.lore": "Un escalier sous la grande salle, un dédale, une seule sortie vers la forêt.",
+  "dune.bks.seen.junction": "Jonction : le terrain de la Guilde, et la tour que ses maîtres suivants ont prise.",
+  "dune.bks.seen.ix": "Ix : un atelier enterré loin des regards, ses machines à l'arrêt.",
+  "dune.bks.memory.junction": "Une mémoire : avant les Matriarches, la Guilde posait ici ses grands vaisseaux et couchait ses Navigateurs morts sous ces pierres.",
+  "dune.bks.memory.ix": "Une mémoire : Ix fut prise de l'intérieur. Les ouvriers des cuves se soulevèrent, et les ateliers qui armaient l'Imperium se turent.",
+  "dune.bks.manifest.name": "Registre d'accostage",
+  "dune.bks.manifest.lore": "Places des long-courriers, plaques de coque, épice pour les cuves. Les dernières lignes sont vides.",
+  "dune.bks.blueprint.name": "Dessin ixien",
+  "dune.bks.blueprint.lore": "Une presse, une chambre nulle à deux portes, et une note : ne jamais ouvrir les deux."
 }

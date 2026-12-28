@@ -11328,5 +11328,13 @@
   "dune.bks.journal.2.1": "这座迷宫我画得让人走得出去。没有出口的陷阱什么也教不会，而我在等一个会学的人。",
   "dune.bks.journal.2.2": "我强加的和平是一只封口的陶罐。它破碎之日，他们会跑到我追不到的远方。",
   "dune.bks.plan.name": "城堡图纸",
-  "dune.bks.plan.lore": "大殿下方的阶梯，一座迷宫，通往森林的出口只有一个。"
+  "dune.bks.plan.lore": "大殿下方的阶梯，一座迷宫，通往森林的出口只有一个。",
+  "dune.bks.seen.junction": "枢纽星：公会的着陆场，以及后来的主人占据的高塔。",
+  "dune.bks.seen.ix": "伊克斯：深埋地下的工坊，机器早已停转。",
+  "dune.bks.memory.junction": "一段记忆：在尊母之前，公会在此停泊巨舰，把死去的领航员安放在这些石头之下。",
+  "dune.bks.memory.ix": "一段记忆：伊克斯是从内部陷落的。培养槽的工人起义了，为帝国打造军备的工坊从此沉寂。",
+  "dune.bks.manifest.name": "停泊清单",
+  "dune.bks.manifest.lore": "巨型运输舰的泊位、舰壳板、水箱用的香料。最后几行是空白的。",
+  "dune.bks.blueprint.name": "伊克斯图纸",
+  "dune.bks.blueprint.lore": "一台压机，一间双门的无形密室，还有一句话：切勿同时打开两扇门。"
 }

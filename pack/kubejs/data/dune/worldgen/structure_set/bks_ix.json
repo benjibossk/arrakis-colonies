@@ -1,0 +1,28 @@
+{
+ "structures": [
+  {
+   "structure": "dune:bks_ix",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:one_site",
+  "distance": 8,
+  "salt": 51075,
+  "clear_of": [
+   {
+    "set": "dune:kaitain_sites",
+    "chunks": 8
+   },
+   {
+    "set": "dune:bks_junction",
+    "chunks": 7
+   }
+  ],
+  "ground": {
+   "radius": 20,
+   "max_rise": 8,
+   "min_y": 40
+  }
+ }
+}

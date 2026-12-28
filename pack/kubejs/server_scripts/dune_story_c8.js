@@ -14,8 +14,8 @@ Object.assign(OPS_PLACES, {
   e6_keep: { planet: 'caladan', find: 'caladan_places' },
   e6_shore: { planet: 'caladan', from: 'e6_keep', near: 120, far: 200 },
   // Junction, the old world of the Guild: the citadel and its landing fields
-  e6_citadel: { planet: 'kaitain', find: 'kaitain_places' },
-  e6_flat: { planet: 'kaitain', from: 'e6_citadel', near: 140, far: 220 }
+  e6_citadel: { planet: 'kaitain', find: 'bks_junction', or: 'kaitain_places', within: 2500 },
+  e6_flat: { planet: 'kaitain', from: 'e6_citadel', near: 90, far: 150 }
 })
 
 const E6_SISTERS = ['atreides_trooper'], E6_HUNTERS = ['harkonnen_overseer@matre', 'harkonnen_rifleman@matretrooper']
