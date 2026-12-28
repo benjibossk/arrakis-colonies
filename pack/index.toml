@@ -15918,7 +15918,7 @@ hash = "dbb0f8b5d7ae306ed54dc3a626057a7d0d8338df57a01b7afca62c9d1f1e2e27"
 
 [[files]]
 file = "kubejs/data/dune/structure/arrakeen.nbt"
-hash = "72a5ef20767ec148b393f36dd0090c64aad30ea31aa095ac5f392b869c4d1f51"
+hash = "02bd4d9d04bcdc812f535b89d6bd0dcfdb6560953081d929e26d41a6b3ed155a"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_bene_gesserit_ship.nbt"
@@ -16006,7 +16006,7 @@ hash = "e53bf2d4ac035239f840637963ce1e230ab7043151a9d7118a5b12e8c81cd116"
 
 [[files]]
 file = "kubejs/data/dune/structure/caladan_hamlet.nbt"
-hash = "8bd891b20b789487a66f72f26811ccaefdf3adde214806c0c8b1d865a0c7b5fb"
+hash = "0b14f825deae91039277f2aaf9aae3e244a7622a8db619b8842bc6ea7f494275"
 
 [[files]]
 file = "kubejs/data/dune/structure/caladan_keep.nbt"

@@ -12,14 +12,14 @@ Checked on 2026-12-22, for issue #28. Question: does anything we publish come fr
 |---|---|---|
 | `sietch` | `tools/place_sietch.py` | redrawn 2026-12-24 from the films; inside retouched the same day (nested round openings, light wells, pierced walls, carved benches, rugs) |
 | `fremen_home_enfilade`, `fremen_home_dome` | `tools/place_fremen_homes.py` | new 2026-12-24: house pieces of the Fremen village pool (`tools/gen_fremen_village.py`) |
-| `arrakeen` | `tools/place_arrakeen.py` | redrawn 2026-12-24 from the films; same day: round arches, throne bay, glazed garden basins, jettied upper storeys |
+| `arrakeen` | `tools/place_arrakeen.py` | redrawn 2026-12-24 from the films; same day: round arches, throne bay, glazed garden basins, jettied upper storeys; 2026-12-28 film gaps: far fewer openings, broad flat leaning masses (no upright blades), great carved reliefs in the hall |
 | `alia_temple` | `tools/place_alia_temple.py` | new 2026-12-24, drawn from the production design of the third film: temple, tower, praying plaza, meditation room, shrine |
 | `imperial_keep` | `tools/place_keep.py` | new 2026-12-24, drawn from the production design of the third film: landing pad, ringed door, greenroom, sanctum, apartment of Irulan, equipment room, cell |
 | `veterans_district` | `tools/place_veterans.py` | new 2026-12-24, drawn from the production design of the third film: street of leaning blocks, eight homes, house of Farok |
 | `fremen_ruins` | `tools/place_fremen_ruins.py` | new 2026-12-24, drawn from the production design of the third film: fan of buried slabs, towers, crevice, dark hall, tilted frame, lit chamber |
 | `carthag`, `harkonnen_fort`, `harkonnen_bunker`, `harkonnen_watchtower` | `tools/place_harkonnen.py` | redrawn 2026-12-24 from the films |
 | `giedi_factory`, `giedi_arena` | `tools/place_giedi.py` | redrawn / new 2026-12-24 |
-| `caladan_keep`, `caladan_hamlet` | `tools/place_caladan.py` | redrawn 2026-12-24 from the films; same day: vaulted hearth, square piers and stone walls in the great hall of the keep |
+| `caladan_keep`, `caladan_hamlet` | `tools/place_caladan.py` | redrawn 2026-12-24 from the films; same day: vaulted hearth, square piers and stone walls in the great hall of the keep; 2026-12-28 hamlet: grey stone gables with round claustra windows, stone smokehouse, slate roofs on smokehouse and well (triangular huts and their colours kept, see COLONY_REFERENCES) |
 | `kaitain_pavilion`, `kaitain_theatre` | `tools/place_kaitain.py` | redrawn / new 2026-12-24 |
 | `salusa_parade`, `salusa_prison` | `tools/place_salusa.py` | new 2026-12-24 |
 | `wallach_school` | `tools/place_wallach.py` | new 2026-12-24; same day: ribbed domes on the roofs, round hall of the Reverend Mother, tube-shaped wings |
