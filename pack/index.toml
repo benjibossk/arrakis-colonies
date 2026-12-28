@@ -253,6 +253,18 @@ file = "kubejs/assets/controlify/controllers/default_config/default.json"
 hash = "d82b13a0bdd6d0dc583a286b630f5e0795dc3375e936caaba6f1576473b180f0"
 
 [[files]]
+file = "kubejs/assets/dune/blockstates/ind_creosote.json"
+hash = "204c944e465ae9e7777f70deed9ec56cfe742ae6186783417b3389431ba4e25a"
+
+[[files]]
+file = "kubejs/assets/dune/blockstates/ind_stravidium_rock.json"
+hash = "a824470769d7771897dd56360bf32d472d80e5fb06bdfb5116508dfeaf2db233"
+
+[[files]]
+file = "kubejs/assets/dune/blockstates/ind_vine.json"
+hash = "062b56df4204c893dedf2ce19f88489bdb14381c08c0a6775cee02372b676245"
+
+[[files]]
 file = "kubejs/assets/dune/blockstates/stilltent.json"
 hash = "d2d30af0495aa1ed92a7e1d35a3987642dd0a47005ca450a817eaf492af771af"
 
@@ -302,47 +314,47 @@ hash = "6f7df3ff8912aa04e43b996b944fadc82e818fbd9a19e63458b5e39117fe6de3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "efa990376660a31ffd56bc9d8960bad8a07d286e1c5039e5255e3072fbdd3d2a"
+hash = "2d6e27a4b27904d98abf1daad54c05ad6ef00e73743221eec92653ad5c47c38a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "0ac1d9287528db9df01a7515e17ea0a32c5dc2079cc0ad9986ca7b33ad59167c"
+hash = "4f7aa4d1edc36158cd1f4dc03c2863008f946efa22837c9e906f74339ddf0ae0"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "c7febcd885ada28afd0efc167629df91521f4bdba816c1fdc360b9353b5d11e8"
+hash = "4b2ae350178de6b8ed726c01b5ac04a24551be426d5c959fde86e9999ed08525"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "402569dfebf6079327696ac6631acdc02dee791393c967239cbee3c9482ffeda"
+hash = "b6a35dfb7e6c4a4643851ad6a923ae02fd69785d0ee91e0afcfd5878d228ea10"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "65b0ea911441ee693fab6b7e74485eeafe4d8fb9ade0a23b1f890fe0d7fd1691"
+hash = "7625cf8ef4217d2cd5f271af79fd3eda9434701a3f24aacb108b277bb453ab6c"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "5dfe280012185b67653bada9c891a82293ac3eec9be7c9c21a5eeb1e34e0d22f"
+hash = "5a14170bc2b8d4dcc6ad49dafca97192cdfda60c3249f535335b406b47be8a22"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "b544d79cdea8e8973cf0f6cc5a4f7585d5481ea450767017e276f91eb9259d6f"
+hash = "0f5232d5ae9067b3f770c6877441f4f1fa55ed45085227044193fb4ba2e9fb8a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "fcddfb5e7a3f8f63a61471c01357635542164a266e8e1f186d48b97b9692c758"
+hash = "12677de3c8e8ee29947534097d55e4dbd400baa57609fdc232143919293ff6f7"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "07a779a26da653fbc09af84d99a9251910fcac45093f179e018ddfff04482886"
+hash = "e7223a8f202f758101d138e37cdc06b40cce400e21a6ba828fe447232b51a078"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "efa0934b1ecf166d8c54d27c5e6f0655aec5bd1529209e58afe0c3cd3c4fe26a"
+hash = "3541b9042a5707e0ad9f9431bf96309156879c01214035c2d6f9076182d4afbd"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "f7a194d74e628308d88f9c9747b8d1b13cfcab71f5c5a1c7380360cff43a2606"
+hash = "058201605d63a28eb0b1ce092dafb0fbd28137e2fe808916948dfef53ce9e58f"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/death_still.json"
@@ -359,6 +371,18 @@ hash = "0d45b84654ba21062b6e11d7a74f5d3f119c44c2af8e36b8a84f1c31b2f1f69c"
 [[files]]
 file = "kubejs/assets/dune/models/block/house_shield.json"
 hash = "ac9a52bba53fda306eedb3fd0a65c2c75a670c780f1ba3d778fe87ac4c5ee9b3"
+
+[[files]]
+file = "kubejs/assets/dune/models/block/ind_creosote.json"
+hash = "9ee97d7ed05da27195023d83d8e546b3076c12c5c2e2e975b7298a03000302e5"
+
+[[files]]
+file = "kubejs/assets/dune/models/block/ind_stravidium_rock.json"
+hash = "87e2ed7c75736de8a477e8c0d6b62ae6f648e806fb6923094a94698af29070cd"
+
+[[files]]
+file = "kubejs/assets/dune/models/block/ind_vine.json"
+hash = "5ed235ed3e106690e756b3640d07ae8f368256bb41216b7cd437a55b4ded7926"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/stilltent.json"
@@ -515,6 +539,18 @@ hash = "1cb7b8fdf1c1712d7f8aacbeb840f75cbe069a16d39d700fd14e4a23a4e26732"
 [[files]]
 file = "kubejs/assets/dune/models/item/hunter_seeker.json"
 hash = "c0455224807f97f7bdb802fbc0f47dadd3dc35115b8f4f292ceb0d13a817f939"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/ind_creosote.json"
+hash = "c2b195860ab6e01ba426c5373f4b95c6d7e96b5f06c11433ac40c52e3dfc12cc"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/ind_stravidium_rock.json"
+hash = "839b64d1770c14fd032f8b1e9b3b9d727be6bb5a6fbff0f85522c46c56d979d2"
+
+[[files]]
+file = "kubejs/assets/dune/models/item/ind_vine.json"
+hash = "d0cfbfc8b82c049726b0baad86591653f7b85d5b80c47aadf7716863b8bb4646"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/lame_atreides.json"
@@ -1445,6 +1481,26 @@ file = "kubejs/assets/dune/textures/block/obj/house_shield.png"
 hash = "91450321c3b9ae958fdb8673536d2a56b60d5fd93d473adb298193563c07e4b5"
 
 [[files]]
+file = "kubejs/assets/dune/textures/block/obj/ind_fibre.png"
+hash = "1a12ee35c542ad230e7a5a1df4769bdd3917c388fc1a063827e2da1096307f15"
+
+[[files]]
+file = "kubejs/assets/dune/textures/block/obj/ind_leaf.png"
+hash = "4762c65c2cf6f9521c17adb6faa6905743fe16cf3475053b33c625cf239a3cae"
+
+[[files]]
+file = "kubejs/assets/dune/textures/block/obj/ind_rock.png"
+hash = "694ca004ece4ea42e6aab5fb16db7d3824a1096ddb2d82946ffed88438541018"
+
+[[files]]
+file = "kubejs/assets/dune/textures/block/obj/ind_twig.png"
+hash = "1e6bdf4998eeb34184d72285f36273d00fd97f74e5f3ea49bb41059785f7522a"
+
+[[files]]
+file = "kubejs/assets/dune/textures/block/obj/ind_vine.png"
+hash = "7091e39445ac89147afee3f6948fba7ba3fc75b563de6b426da4e3dee98a6a1e"
+
+[[files]]
 file = "kubejs/assets/dune/textures/block/obj/stilltent.png"
 hash = "e30905da3400faac7942b2bf5943ba931acde1dac3bd189de42f6d86499c08f6"
 
@@ -1935,6 +1991,158 @@ hash = "e446be03bd2b41716a9cc640d04e56000a903bda4f3d94c5232a5566338a6b16"
 [[files]]
 file = "kubejs/assets/dune/textures/item/imperial_disc.png"
 hash = "45e26e17accdc2da6247085ff9f584c77fe64ba70d005ca36f528915c7e81c40"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_billet.png"
+hash = "db11822287d11f69c1f06b31fd9f26accc08c74a9c66017de439f62004827edd"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_billet_q1.png"
+hash = "f093398984341cfdde6f16e3df49c2d9fd337b2b26a0db7adacf60029315cd76"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_billet_q2.png"
+hash = "ab62155266ca528ebac18d9a30a18d6f67326e34219ec367f4d3dd8f6562ff93"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_billet_q3.png"
+hash = "c1eec863ca1ff775491144205d49023744d982a6106b3491214b625a13de10d0"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_board.png"
+hash = "45c09d112d0c904653ca4c4a05206d25135c6ae7205550e3da9f7b82b6531bc8"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_brittle.png"
+hash = "bbac1e655aa1a71e7c86762c2551c1a1202b7bb236389ce3f667029278c1c070"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_cloth_atreides.png"
+hash = "8f531396e9cb24df34c2a1bcbceb5442f9e9974a33394f8d58e85bf343ab5544"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_cloth_bene_gesserit.png"
+hash = "3ab267451afe19d2453fbc25abaa9a6ac939a193167d219da8a6fd40a1574d07"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_cloth_corrino.png"
+hash = "07e97cb74d4e8561a67e7bf26f64ade9d68819129efc2403aef1d1237a1b9687"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_cloth_fremen.png"
+hash = "69cd7d6b7191807d1218b120906fc50bdf749ef19d5ffbdc3b285228a87d66fe"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_cloth_harkonnen.png"
+hash = "4642b442dcff5718eb3f42497b9c8842f6c3d9d6429479fde4b2e921f3237850"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_cloth_smugglers.png"
+hash = "520c398dc28dcc2824623ccc6b419ac0a7b7d8e761800a9ec2ba641d31f75b2e"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_die_coarse.png"
+hash = "ce7eea71e96df94f02b5a6628ef930a5b63813ef9e581e49adccc6365c4f0725"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_die_fine.png"
+hash = "8f1e82e337a25cbaf8fb14c6893a03a9235b500da6f9a7d5a713090278bb132f"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_die_finest.png"
+hash = "1ff4c1f8cd927e3276d4536d10acbc757a1e9c784ab8b490b9fa9eddd1a82ba0"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_fibre.png"
+hash = "34661f9d43f12e1357b982ef520c3db2a18e4f4c0bdc7d9998d637d6d4eec35f"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_fibre_raw.png"
+hash = "c557465882be321e22e85e032b2fefc7f3e19bd2886dc9c9c0310b31113c5794"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_fibre_wip.png"
+hash = "423086397afc197830955970fd610471caad722d9dd8e1973240dfb46eb9c8e5"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_grit.png"
+hash = "541b9079e5c58496ea5595cf6b89c188d22abc930d1a0a01c6856209c4cf1d2c"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_plant_fibre.png"
+hash = "c84a58b9217586b5fe15e85032eca47f2056df4357bcbcb2598262ae2bcfd96a"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_plate_a.png"
+hash = "33fe18c403db67539fbe93f5feb1c9d47a602e526429d0eb503e2e63f24647b4"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_plate_b.png"
+hash = "7d8a8044a4cd26eb8989aacd5d9f2044ab686b4fcca94c57ad67a43900c5f8b7"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_pulp.png"
+hash = "4d9ce228cabd8dc6ed55b17bcb39e93ef2c87a25940b06fc37c4d8ddff63c8b8"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_reel.png"
+hash = "fde13d8d4a3a84120f6f3034479ba3b5ec3a5bd1ba5163e997a4be99bfc734ff"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_reel_broken.png"
+hash = "39da3d19b83795160b602d34425c4b9e0aef2211c89e0367693ad2cbd4a362f6"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_reel_wip.png"
+hash = "f4f2f0d77f217770dbf4d2b739a7c70dfbca3fc30d078e6bbda024cfae56d136"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_residue.png"
+hash = "4f9e5699e495a28f8c136e9a21e5dc0b98dab0a5b458cc6e62e9072144b091aa"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_rope.png"
+hash = "b223b647a661025fb31eacdabfc4b3b44bb93718d224ea6f590ede4ff84bcf94"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_spice_cloth.png"
+hash = "523446c9dbd266b732c6e5b0014729ec94e0da92712639fa5d87fbe93e92c0a6"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_spice_paper.png"
+hash = "14a9f60fcf0ab1cd722e84a2543afc60dd77313304d81c85c6dfbfce8ea7390e"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_spool.png"
+hash = "5c250f1260e1b98bbd22391d4e6b89e8b1fee02dedb32fdc60c24d9be1499a0c"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_stravidium_ore.png"
+hash = "713288316525ac60eefa4286987278cf6c478b8b43dbde7c35ddcc2ca479c232"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_thread.png"
+hash = "78f57833aa95a012a9421a9d1dd38aafd3938cf34a34f063389baad1fe4d0cbd"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_thread_wip.png"
+hash = "e1b06ad3c6e81e51989adba010a986e8c78d820e11e0042d7bb1ec22c166406b"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_vine_cut.png"
+hash = "b5749a0a15a56330b7afa5ce78fc1981c0b045bdeee53be13f000063ec0b0a96"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_vine_soaked.png"
+hash = "467969bb7219fcd06ef532bff954df194881eb92b33d2317375c792727a048b2"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_vine_stripped.png"
+hash = "1c8ac39f77d379cba0b2d5c2c5d9e51af891a8a4e4905d53ffb2a079226a7d9f"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/ind_wet_pulp.png"
+hash = "d74cac672b3a9feb6f07318cc4aa2cbd9ade4d7f40b8920c84100cfe1edb30ef"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/ix_damper.png"
@@ -17873,6 +18081,18 @@ file = "kubejs/server_scripts/dune_imperium.js"
 hash = "926b41dfbcf991d3b97692b6740d7d3619f208f0afab7b058c1837a663abca4f"
 
 [[files]]
+file = "kubejs/server_scripts/dune_industry.js"
+hash = "9e266a57e3eee7e2d4a14c4b707f217773e7c15a25ff720c8f9983e17c1eda8b"
+
+[[files]]
+file = "kubejs/server_scripts/dune_industry_engine.js"
+hash = "561b73c5a907725e1d7edc6d4d3c6f24e4f35407e01fac7b1b35fce65744b2d6"
+
+[[files]]
+file = "kubejs/server_scripts/dune_industry_recipes.js"
+hash = "c7aa00b1f3069925193a5e4c81089b48212883697c0bf2e35c4141f40ebae563"
+
+[[files]]
 file = "kubejs/server_scripts/dune_jihad.js"
 hash = "6e7b127298d019f1bc4647555690201ba0a18a90bbc0c38f2066995690cceb6e"
 
@@ -18475,6 +18695,10 @@ hash = "13f635b4b6a5e231f980a73e2efd01edfda272f11c28503cb001ff4b36d49f01"
 [[files]]
 file = "kubejs/startup_scripts/dune_houseshield_block.js"
 hash = "51cc1900f7de66fcf70e27d2acce16c4b508733dec80ba25266c7169239de84b"
+
+[[files]]
+file = "kubejs/startup_scripts/dune_industry_items.js"
+hash = "cd34c0842e7905747f307b7d32c356df21d286e3bd26bf696d2da8bced03d8a1"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_items.js"
