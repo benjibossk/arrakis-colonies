@@ -666,7 +666,7 @@ hash = "f32544cef8c4fe2a51f5b385fc48253f722d94854b351a42a7969ea2cacbf421"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/poison_vial.json"
-hash = "ccc824bd20ee90b1eea87b273107da38886cd601c6b11eb02bbd97d35d8c4ccf"
+hash = "72ee7ab66a6073dd6c345ae53ad9e335d9de1cdbe963cf22f8b83cd27939bc61"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/relic.json"
@@ -1741,6 +1741,14 @@ file = "kubejs/assets/dune/textures/block/props/fibre.png"
 hash = "95880f4e2fcd97d689de4c91ebbc9e47c8115c97bc648d93fdecad07de20041f"
 
 [[files]]
+file = "kubejs/assets/dune/textures/block/props/glassrim.png"
+hash = "09c7f3d408dde826373ca45913bf07a5af97e7ddde3ce5f857ebb034b1d92010"
+
+[[files]]
+file = "kubejs/assets/dune/textures/block/props/glint.png"
+hash = "f20a6d2aae4103f90d1181f332693422e45821b151a19e2d894e68f550fd3528"
+
+[[files]]
 file = "kubejs/assets/dune/textures/block/props/gold.png"
 hash = "d4868a347b6e13ff982c799ef699c878a5a29e768b3c2fbd644e5719f4b98bd5"
 
@@ -1810,7 +1818,7 @@ hash = "bd028e9e8d6c4fbaf3ed901e52a43e4e4e0ccebbf6302817ff84b448603d96d7"
 
 [[files]]
 file = "kubejs/assets/dune/textures/block/props/ruby.png"
-hash = "033a97c0ae5246dab30766aa6d3e110068411c7e48a5d60b706c79d3fee6527e"
+hash = "225e05e47ba7c43f0750067b861ca6a91c275a79a227b97d47fb5aac6bb85589"
 
 [[files]]
 file = "kubejs/assets/dune/textures/block/props/scorch.png"
@@ -1818,7 +1826,7 @@ hash = "53a0ddd7f52db2c458633e3401cd22471d35b81a742a155027097350695c87ce"
 
 [[files]]
 file = "kubejs/assets/dune/textures/block/props/sglass.png"
-hash = "07bf197bf51f8062d609983c776a65562fc902ed0fee74dacd6efae893198180"
+hash = "907bbfa71765ce794bc00c483c3e1ed8e8ac0b7afc2226d946b56d7f6e1a7238"
 
 [[files]]
 file = "kubejs/assets/dune/textures/block/props/smoke.png"
@@ -1834,7 +1842,11 @@ hash = "c50bcd67bfc9d091cc65cbc769622ce69028e4ccc9af9f60299808e5769f6d92"
 
 [[files]]
 file = "kubejs/assets/dune/textures/block/props/toxin.png"
-hash = "71bc73606ade79a89590963d00262885e9093b5d41153c095430760627754856"
+hash = "0e8a4ebe52c60e7c422e1e59452bcb8543c4491c39ac457aab37a01eda9213cf"
+
+[[files]]
+file = "kubejs/assets/dune/textures/block/props/toxintop.png"
+hash = "ec348d6b6f7b7cf733b667f888d6445d675468eb5fa9093e8e2c28b6ea6fd47f"
 
 [[files]]
 file = "kubejs/assets/dune/textures/block/props/vialbase.png"
@@ -1842,7 +1854,7 @@ hash = "5e58a4d1c2221fa93fca5178b2d4092866bece683b2b736f1da74c77e6c0b278"
 
 [[files]]
 file = "kubejs/assets/dune/textures/block/props/vialglass.png"
-hash = "d2c907983fa93ca94189acad918d48b0c0dd705268e136792325570f1ba2d658"
+hash = "a7ae1b23a8d035d16dad8c57cc80b2d2204fa95f4d121636a77d13d8d4010f25"
 
 [[files]]
 file = "kubejs/assets/dune/textures/block/props/water.png"

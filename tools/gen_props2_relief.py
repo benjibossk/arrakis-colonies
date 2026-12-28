@@ -10,17 +10,22 @@ Usage:  python tools/gen_props2_relief.py [--preview FILE] [--refs DIR] [--check
 """
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
-from gen_props_relief import ASSETS, MAT, Prop, check, fit, sheet, shown, tile
+from gen_props_relief import ASSETS, MAT, TILES, Prop, check, fit, sheet, shown, tile
 
 MAT.update({
     # chaumurky
-    'vialglass': ((92, 96, 92), (172, 172, 158), (226, 228, 212), 'glass'),
-    'toxin':     ((18, 24, 8), (44, 58, 20), (98, 116, 46), 'glass'),
+    'vialglass': ((120, 122, 118), (150, 154, 148), (180, 184, 176), 'glass'),
+    'glassrim':  ((176, 182, 172), (206, 212, 200), (232, 236, 224), 'glass'),
+    'toxin':     ((24, 20, 24), (40, 34, 40), (56, 48, 56), 'glass'),
+    'toxintop':  ((70, 66, 62), (92, 88, 80), (114, 108, 98), 'glass'),
+    'glint':     ((110, 150, 90), (142, 188, 112), (180, 220, 150), 'glass'),
     'blackwax':  ((8, 8, 9), (30, 28, 30), (70, 66, 68), 'cast'),
     'vialbase':  ((60, 40, 26), (123, 86, 55), (176, 125, 88), 'metal'),
     # baliset
@@ -61,6 +66,25 @@ MAT.update({
     'sprout':    ((51, 84, 5), (120, 156, 60), (169, 201, 114), 'leather'),
 })
 ALPHA = {'dewclear': 150}
+# glass and liquids: one even tone, the grain of the other materials reads as blotches on them
+FLAT = ('vialglass', 'glassrim', 'toxin', 'toxintop', 'glint', 'ruby', 'sglass')
+
+
+def even(name):
+    base = MAT[name][1]
+    im = Image.new('RGBA', (16, 16), base + (255,))
+    for x in range(16):
+        for y in range(16):
+            k = (x * 7 + y * 3) % 5 - 2                                   # barely there
+            im.putpixel((x, y), tuple(c + k for c in base) + (255,))
+    return im
+
+
+def texture(name):
+    return even(name) if name in FLAT else tile(name)
+
+
+TILES.update({m: np.asarray(even(m)).astype(float) for m in FLAT})       # the preview uses them too
 
 
 def rounded(p, cx, cz, r, y0, y1, mat, depth=None):
@@ -71,28 +95,22 @@ def rounded(p, cx, cz, r, y0, y1, mat, depth=None):
 
 
 def poison_vial():
-    """Chaumurky: a flat three-cornered pocket ampoule, black wax seal, pointed stopper, one drop."""
+    """Chaumurky: a flat three-cornered ampoule of smoked glass, the dark dose level inside, one pointed stopper."""
     p = Prop('poison_vial')
-    p.box(3.4, 0, 6.2, 12.6, .9, 9.8, 'vialbase')
-    for y0, y1, h in ((.9, 2.6, 4.3), (2.6, 4.2, 3.7), (4.2, 5.6, 3)):   # the dose, seen through the walls
-        p.box(8 - h, y0, 6.5, 8 + h, y1, 9.5, 'toxin')
-    for y0, y1, h in ((5.6, 7, 2.3), (7, 8.4, 1.6)):
-        p.box(8 - h, y0, 6.7, 8 + h, y1, 9.3, 'vialglass')
-    for s in (-1, 1):                                                   # ribs on the two sloping edges
-        p.box(8 + s * 4.3, .9, 7.2, 8 + s * 4.9, 2.6, 8.8, 'vialbase')
-        p.box(8 + s * 3.7, 2.6, 7.2, 8 + s * 4.3, 4.2, 8.8, 'vialbase')
-        p.box(8 + s * 3, 4.2, 7.2, 8 + s * 3.7, 5.6, 8.8, 'vialbase')
-    p.box(7.1, 8.4, 7.1, 8.9, 10.4, 8.9, 'vialglass')                   # neck
-    p.box(6.6, 10.4, 6.6, 9.4, 11.4, 9.4, 'blackwax')                   # wax collar
-    p.box(8.9, 9.2, 7.6, 9.6, 10.4, 8.4, 'blackwax')                    # a run of wax
-    p.box(7.2, 11.4, 7.2, 8.8, 13, 8.8, 'vialbase')                     # stopper, to a point
-    p.box(7.5, 13, 7.5, 8.5, 14.3, 8.5, 'vialbase')
-    p.box(7.75, 14.3, 7.75, 8.25, 15.4, 8.25, 'blackwax')
-    p.box(6.7, 2.2, 9.5, 9.3, 4.8, 10, 'blackwax')                      # seal on the face
-    p.box(7.4, 2.9, 10, 8.6, 4.1, 10.3, 'vialbase')
-    p.box(6.4, 8.8, 7.6, 7.1, 9.4, 8.4, 'toxin')                        # the drop at the lip
-    p.box(6.1, 7.9, 7.6, 6.75, 8.8, 8.4, 'toxin')
-    shown(p, (15, -30, 0), ground=.3, fixed=(0, .6), third=((0, 0, 0), (0, 3, 1), .4),
+    slope = math.tan(math.radians(22.5))                                  # the lean of the flanks
+    p.box(3.4, 0, 6.4, 12.6, 1, 9.6, 'glassrim')                          # thick glass foot
+    for y0, y1, mat in ((1, 2, 'toxin'), (2, 3, 'toxin'), (3, 4, 'toxin'), (4, 5, 'toxin'), (5, 5.35, 'toxintop'),
+                        (5.35, 6, 'vialglass'), (6, 7, 'vialglass'), (7, 8, 'vialglass'), (8, 9, 'vialglass')):
+        h = round(4.6 - ((y0 + y1) / 2 - 1) * slope - .45, 3)              # edges buried in the walls
+        p.box(8 - h, y0, 6.9, 8 + h, y1, 9.1, mat)
+    p.box(3.4, 1, 6.4, 4.2, 9.66, 9.6, 'glassrim', ('z', -22.5, (3.4, 1, 8)))    # the two walls, seen in section
+    p.box(11.8, 1, 6.4, 12.6, 9.66, 9.6, 'glassrim', ('z', 22.5, (12.6, 1, 8)))
+    p.box(6.6, 8.9, 6.6, 9.4, 9.6, 9.4, 'glassrim')                       # shoulder
+    p.box(7.1, 9.6, 7.1, 8.9, 10.8, 8.9, 'vialglass')                     # short neck
+    p.box(6.8, 10.8, 6.8, 9.2, 11.6, 9.2, 'blackwax')                     # seal
+    p.box(7.35, 11.55, 7.35, 8.65, 12.85, 8.65, 'blackwax', ('z', 45, (8, 12.2, 8)))   # the one point
+    p.box(5, 2, 9.1, 5.5, 6.6, 9.3, 'glint', ('z', -22.5, (5, 2, 9.2)))    # a greenish light on the face
+    shown(p, (8, -22, 0), ground=.3, fixed=(0, .6), third=((0, 0, 0), (0, 3, 1), .4),
           first=((0, -30, 0), (1, 2.5, 0), .4))
     return p
 
@@ -346,7 +364,7 @@ def main():
         tex = ASSETS / 'textures/block/props'
         tex.mkdir(parents=True, exist_ok=True)
         for m in sorted({e[2] for p in props for e in p.els}):
-            im = tile(m)
+            im = texture(m)
             if m in ALPHA:
                 im.putalpha(ALPHA[m])
             im.save(tex / f'{m}.png', optimize=True)
