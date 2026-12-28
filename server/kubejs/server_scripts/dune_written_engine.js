@@ -1,4 +1,4 @@
-// The written missions: two puzzles that are the heart of one operation each. Rules only, without a single game call
+// The written missions: four puzzles that are the heart of one operation each. Rules only, without a single game call
 // (tested by tools/test_written.js); the game side is in dune_written_acts.js, the operations in dune_written_data.js.
 // A puzzle is a plain state kept in the run (saved with it). Every station is a barrel in the world:
 //   init(rnd) -> state          count -> number of stations
@@ -155,5 +155,145 @@ const wrScales = {
   }
 }
 
-const WR = { wr_valves: wrValves, wr_scales: wrScales }
+// ---------- 4. a dinner where nobody may be offended ----------
+// Five guests at a long table, places 1 to 5. Each says only their own demand, to whoever asks them.
+// Stations: 0 the head of the table (who sits where, and serves), 1 to 5 the guests. The third bad dinner ends it.
+const WR_DEMANDS = {
+  next: (seat, a, b) => Math.abs(seat[a] - seat[b]) == 1,
+  apart: (seat, a, b) => Math.abs(seat[a] - seat[b]) > 1,
+  before: (seat, a, b) => seat[a] < seat[b],
+  end: (seat, a) => seat[a] == 0 || seat[a] == 4,
+  middle: (seat, a) => seat[a] > 0 && seat[a] < 4
+}
+const wrHolds = (seat, d) => WR_DEMANDS[d[0]](seat, d[1], d[2])
+// seat[guest] = place; all the true demands of a seating, then as few as leave only one, one at least for each guest
+function wrDemands(rnd) {
+  const all = wrPerms(wrRange(5))
+  for (let tries = 0; tries < 60; tries++) {
+    let seat = wrShuffle(rnd, wrRange(5)), pool = []
+    for (let a = 0; a < 5; a++) {
+      ['end', 'middle'].forEach(k => { if (WR_DEMANDS[k](seat, a)) pool.push([k, a]) })
+      for (let b = 0; b < 5; b++) if (a != b) ['next', 'apart', 'before'].forEach(k => { if (WR_DEMANDS[k](seat, a, b)) pool.push([k, a, b]) })
+    }
+    pool = wrShuffle(rnd, pool)
+    let left = all, mine = []
+    pool.forEach(d => {
+      if (left.length < 2 && mine.filter(x => x[1] == d[1]).length) return
+      if (mine.filter(x => x[1] == d[1]).length >= 2) return
+      let rest = left.filter(s => wrHolds(s, d))
+      if (rest.length == left.length && mine.filter(x => x[1] == d[1]).length) return
+      mine.push(d)
+      left = rest
+    })
+    if (left.length == 1 && wrRange(5).every(a => mine.some(d => d[1] == a))) return { seat: seat, demands: mine }
+  }
+  return { seat: [0, 1, 2, 3, 4], demands: [['end', 0], ['next', 1, 0], ['next', 2, 1], ['before', 2, 3], ['end', 4], ['before', 3, 4]] }
+}
+const wrGuest = k => ['wr.table.guest' + k]
+const wrTable = {
+  count: 6,
+  init: rnd => {
+    const d = wrDemands(rnd)
+    let at = d.seat.slice()
+    while (d.demands.every(x => wrHolds(at, x))) at = wrShuffle(rnd, wrRange(5))
+    return { demands: d.demands, seat: at, dinners: 0 }
+  },
+  view: (st, i) => {
+    const row = wrRange(5).map(p => ['wr.table.place', p + 1, wrGuest(st.seat.indexOf(p))])
+    if (i == 0) return st.solved ? { lines: [['wr.table.note']], buttons: wrChoice(st, ['heir', 'guard']) }
+      : { lines: row.concat([['wr.table.dinners', 3 - st.dinners]]), buttons: [['wr.button.serve', 'green', 'serve', '']] }
+    const who = i - 1
+    return {
+      lines: st.demands.filter(d => d[1] == who).map(d => ['wr.table.wants.' + d[0], wrGuest(who), d.length > 2 ? wrGuest(d[2]) : '']).concat([['wr.table.sits', st.seat[who] + 1]]),
+      buttons: st.solved ? [] : wrRange(5).filter(p => p != st.seat[who]).map(p => ['wr.button.seat', 'aqua', 'seat', String(p), p + 1])
+    }
+  },
+  act: (st, i, verb, arg) => {
+    if (verb == 'choose') return i == 0 ? wrChoose(st, arg, ['heir', 'guard']) : []
+    if (st.solved || st.lost) return []
+    if (verb == 'seat' && i > 0 && i < 6) {
+      let p = wrIndex(arg, 5), who = i - 1
+      if (p < 0 || p == st.seat[who]) return []
+      let other = st.seat.indexOf(p)
+      st.seat[other] = st.seat[who]
+      st.seat[who] = p
+      return [['wr.table.moved', wrGuest(who), p + 1]]
+    }
+    if (verb == 'serve' && i == 0) {
+      let bad = st.demands.filter(d => !wrHolds(st.seat, d))
+      if (!bad.length) {
+        st.solved = true
+        return [['wr.table.served']]
+      }
+      st.dinners++
+      if (st.dinners >= 3) { st.lost = true; return [['wr.table.lost']] }
+      return [['wr.table.offended', wrGuest(bad[0][1]), 3 - st.dinners]]
+    }
+    return []
+  }
+}
+
+// ---------- 6. two lines that draw back ----------
+// Five posts each. You call one of yours back; at once they call back the post of theirs closest to it in men (the
+// stronger of two as close). After each exchange the men still out may not differ by more than the margin, or
+// somebody fires: once is forgiven and everybody takes their place again, twice is the end.
+// The last post of yours may stay out in secret. Stations: 0 to 4 your posts, 5 the field telephone.
+const wrAnswer = (theirs, men) => theirs.slice().sort((a, b) => Math.abs(a - men) - Math.abs(b - men) || b - a)[0]
+// how far an order of calls goes before somebody fires (5 = to the end)
+function wrLine(ours, theirs, margin, order) {
+  let foe = theirs.slice(), mine = wrSum(ours)
+  for (let i = 0; i < order.length; i++) {
+    let men = ours[order[i]], back = wrAnswer(foe, men)
+    foe.splice(foe.indexOf(back), 1)
+    mine -= men
+    if (Math.abs(mine - wrSum(foe)) > margin) return i
+  }
+  return order.length
+}
+const WR_MARGIN = 4
+const wrTruce = {
+  count: 6,
+  init: rnd => {
+    const orders = wrPerms(wrRange(5))
+    for (let i = 0; i < 200; i++) {
+      let ours = wrRange(5).map(() => wrInt(rnd, 3, 14)), theirs = wrRange(5).map(() => wrInt(rnd, 3, 14))
+      if (Math.abs(wrSum(ours) - wrSum(theirs)) > WR_MARGIN) continue
+      let good = orders.filter(o => wrLine(ours, theirs, WR_MARGIN, o) == 5).length
+      if (good >= 4 && good <= 30) return { ours: ours, theirs: theirs, margin: WR_MARGIN, called: [], strikes: 0 }
+    }
+    return { ours: [12, 9, 7, 5, 3], theirs: [11, 10, 6, 5, 4], margin: WR_MARGIN, called: [], strikes: 0 }
+  },
+  view: (st, i) => {
+    let foe = st.theirs.slice()
+    st.called.forEach(k => { foe.splice(foe.indexOf(wrAnswer(foe, st.ours[k])), 1) })
+    const mine = wrSum(st.ours.filter((m, k) => st.called.indexOf(k) < 0))
+    const state = ['wr.truce.field', mine, wrSum(foe), st.margin]
+    if (i < 5) return {
+      lines: [['wr.truce.post', i + 1, st.ours[i]], state],
+      buttons: st.done || st.called.indexOf(i) >= 0 || st.called.length >= 4 ? [] : [['wr.button.call', 'aqua', 'call', String(i)]]
+    }
+    const lines = [state, ['wr.truce.theirs', foe.slice().sort((a, b) => b - a).join(' ')], ['wr.truce.rule', st.margin]]
+    if (st.done || st.called.length < 4) return { lines: lines, buttons: [] }
+    return { lines: lines.concat([['wr.truce.last']]), buttons: wrChoice(st, ['faith', 'hidden']) }
+  },
+  act: (st, i, verb, arg) => {
+    if (st.done || st.lost) return []
+    if (verb == 'choose') {
+      st.solved = st.called.length >= 4
+      return i == 5 ? wrChoose(st, arg, ['faith', 'hidden']) : []
+    }
+    if (verb != 'call' || i > 4 || Number(arg) !== i || st.called.indexOf(i) >= 0 || st.called.length >= 4) return []
+    const order = st.called.concat([i])
+    if (wrLine(st.ours, st.theirs, st.margin, order) < order.length) {
+      st.strikes++
+      st.called = []
+      if (st.strikes >= 2) { st.lost = true; return [['wr.truce.lost']] }
+      return [['wr.truce.shot']]
+    }
+    st.called = order
+    return [['wr.truce.back', i + 1, st.ours[i]]].concat(order.length < 4 ? [] : [['wr.truce.one_left']])
+  }
+}
+
+const WR = { wr_valves: wrValves, wr_scales: wrScales, wr_table: wrTable, wr_truce: wrTruce }
 const wrIs = step => !!step && !!WR[step.kind]
