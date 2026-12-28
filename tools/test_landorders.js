@@ -6,7 +6,7 @@ story = story.slice(0, story.indexOf('const X = boot(newWorld(false)).X'))
 // the files of the field orders and what they use, added to the false world
 const inject = (from, to) => { assert(story.indexOf(from) >= 0, 'test_story.js changed: ' + from); story = story.replace(from, to) }
 inject("'dune_ops_acts7.js'])", "'dune_ops_acts7.js', 'dune_war_engine.js', 'dune_lands_engine.js', 'dune_landorders_engine.js', 'dune_landorders.js'])")
-inject('this.X = {', 'this.X = { lorAll, LOR_CARDS, LOR_ACTS, LOR_TAKES, lorStep, lorSteps, lorFee, lorCost, lorNew, lorOffer, lorPick, lorShut, lorSee, lorSeen, lorOperation, lorHelpFor, lorWrite, opsLose, opsClose, opsTimes, lorLoad, lorSave, lorCard, lorStart, lorChoose, lorSecond, lorLandLine, LANDS_RULES, LANDS_PRICE, warNew,')
+inject('this.X = {', 'this.X = { lorPlan, LANDS_HOOKS, lorAll, LOR_CARDS, LOR_ACTS, LOR_TAKES, lorStep, lorSteps, lorFee, lorCost, lorNew, lorOffer, lorPick, lorShut, lorSee, lorSeen, lorOperation, lorHelpFor, lorWrite, opsLose, opsClose, opsTimes, lorLoad, lorSave, lorCard, lorStart, lorChoose, lorSecond, lorLandLine, LANDS_RULES, LANDS_PRICE, warNew,')
 // the whole war state, kept in the saved data, and the Lands as their own file gives them
 inject('warGet: () => ({ aim: { atreides: 25, harkonnen: 25, corrino: 25, fremen: 25 }, pool: { atreides: 9, harkonnen: 9, corrino: 9, fremen: 9 } }), warPut() {},',
   `warGet: () => w.saved.war ? JSON.parse(w.saved.war) : box.warNew(), warPut: (_, st) => { w.saved.war = JSON.stringify(st) },
@@ -44,6 +44,27 @@ ORDERS.forEach(o => {
   assert(!lists[list], 'the same list of steps twice: ' + lists[list] + ' and ' + name)
   lists[list] = name
 })
+
+// ---------- the name of a plan ----------
+// a town keeps the names of its plans under its own prefix: the players saw "dune.lnd.plan.pour"
+{
+  const dir = path.join(__dirname, '../server/kubejs/server_scripts'), seen = [], w = H.newWorld(false), Y = H.boot(w).X
+  fs.readdirSync(dir).filter(f => /^dune_lands_land_/.test(f)).forEach(f => {
+    const src = fs.readFileSync(path.join(dir, f), 'utf8'), re = /landsLand\('(\w+)'[^]*?prefix: '([\w.]+)', plans: \[([^\]]+)\]/g
+    for (let m; (m = re.exec(src));) {
+      const kept = Y.LANDS_HOOKS[m[1]]
+      Y.LANDS_HOOKS[m[1]] = { prefix: m[2] }
+      m[3].replace(/[' ]/g, '').split(',').forEach(plan => {
+        Y.lorPlan(m[1], plan)
+        assert.deepStrictEqual(w.missing, {}, m[1] + '/' + plan + ': no name for this plan')
+        seen.push(plan)
+      })
+      if (kept) Y.LANDS_HOOKS[m[1]] = kept; else delete Y.LANDS_HOOKS[m[1]]
+    }
+  })
+  assert.strictEqual(seen.length, 18, 'plans of the lands with a prefix: ' + seen)
+  assert(!/'lnd\.plan\.'/.test(fs.readFileSync(path.join(dir, 'dune_landorders.js'), 'utf8')), 'a plan is named without its land')
+}
 
 // ---------- the offer and its limits ----------
 {
