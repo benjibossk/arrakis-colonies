@@ -19,7 +19,7 @@ Effort: **S** one script or one table, **M** a new system on top of existing fil
 3. **Supply comes before the leaders.** A leader with nothing to command only writes chat lines. A front gives work to the factory, the pilot and the fighter on the same evening, and later gives the leaders something to decide.
 4. The leaders of the Houses should be **scripted**, free and offline. A language model must not decide anything.
 5. Players command groups of soldiers with four orders, and conquer the lands of the war map. We recommend our own soldiers, which exist as patrols, and no new mod (section 3.9).
-6. The books become six eras. The base, the machines and the colony are kept from one era to the next. [BOOKS_COVERAGE.md](BOOKS_COVERAGE.md) compares the plan with all the books and adds nine chapters and 64 operations. **200 hours is a minimum**, and it is not reached: 89 to 114 hours for one player alone with the six eras built, probable reading ([HOURS.md](HOURS.md)); then an endless game (E).
+6. The books become six eras. The base, the machines and the colony are kept from one era to the next. [BOOKS_COVERAGE.md](BOOKS_COVERAGE.md) compares the plan with all the books and adds nine chapters and 64 operations. **200 hours is a minimum**, and it is not reached: 114 to 143 hours by default for one player alone with the six eras built, probable reading ([HOURS.md](HOURS.md)); then an endless game (E).
 7. Difficulty follows an average number of players, is frozen for each battle, and can be fixed by the host.
 
 ## 2. Hours today
@@ -1093,7 +1093,7 @@ Plan fragments always have two paths, work or people. A plan is unlocked for the
 
 ### Target hours (E)
 
-**Counted again from the code on 26 December 2026** ([HOURS.md](HOURS.md)): 114 hours for the builder, 89 for the explorer, 92 for the fighter and 107 for the colony, one player alone, probable reading; 40, 32, 31 and 35 in the low one. The table below is the old forecast, kept to show the plan.
+**Counted again from the code on 26 December 2026** ([HOURS.md](HOURS.md)) and again on 28 December: 143 hours for the builder, 115 for the explorer, 114 for the fighter and 134 for the colony by default, one player alone, probable reading; 53, 43, 40 and 46 in the low one. The table below is the old forecast, kept to show the plan.
 
 First full pass, alone / four players.
 
@@ -1360,7 +1360,7 @@ These hours are not measured. The test: time one game of each aim, then ask afte
 | Too many chat lines, 11 languages | Three lines a day for the front; few keys, sentences with parameters |
 | Eras need many models and voices | Eras 1 to 3 first, with what exists. One shared world for all distant places |
 | 200 hours become filler | Never the same place, enemy and plan twice in an era; a real ending after each era; no waiting, no larger quantities |
-| The 200 hour minimum is not reached | Today it is not: 89 to 114 hours for one player alone, probable reading, 31 to 40 in the low one ([HOURS.md](HOURS.md)). The 34 unused events do not close the gap. Measure the quickest profile after each era, write new operations if it is short, never promise it before |
+| The 200 hour minimum is not reached | Today it is not: 114 to 143 hours by default for one player alone, probable reading, 40 to 53 in the low one ([HOURS.md](HOURS.md)). The 34 unused events do not close the gap. Measure the quickest profile after each era, write new operations if it is short, never promise it before |
 | Scripted leaders become predictable | Tempers drawn at each era, method changed after two failures |
 | Platform rules on AI | No model in the pack. Separately, check the disclosure rules for content already made with AI before release (#172 to #174) |
 

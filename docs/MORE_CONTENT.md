@@ -6,7 +6,7 @@ This document adds to `LIVING_STORY.md` and `BOOKS_COVERAGE.md`. The owner's rul
 
 **Short answer**
 
-- Counted again from the code ([HOURS.md](HOURS.md)), the pack holds **89 to 114 hours** per profile today for one player alone, probable reading, and 31 to 40 in the low one. The old forecast of the plan is dropped.
+- Counted again from the code ([HOURS.md](HOURS.md)), the pack holds **114 to 143 hours** per profile by default for one player alone, probable reading, and 40 to 53 in the low one; 125 to 167 and 45 to 65 once an operator opens the closed lots. Calculated, never measured. The old forecast of the plan is dropped.
 - The thirteen additions bring **51.5 to 59.5 hours** per profile in the first forecast (E). The first three built came out at 13 to 28 % of theirs. **No profile passes 200.**
 - Section 6 says what would close the gap, and at what cost.
 - One step of the whole pack has been timed, once. It took 27 % of its estimate. No total here is a promise.
@@ -837,7 +837,7 @@ Ours: the districts, the machines, the valves, the choice to keep a machine, the
 | 12 Named companies | 0 | 0 | 5 | 5 |
 | 13 Goods of the homeland | 4 | 6 | 1 | 6.5 |
 | **Sum (E)** | **59.5** | **55** | **51.5** | **53.5** |
-| **Recount, built today, probable** ([HOURS.md](HOURS.md); it already holds the additions that are built) | **114** | **89** | **92** | **107** |
+| **Recount of 28 December, everything built and opened, probable** ([HOURS.md](HOURS.md); it already holds the additions that are built) | **167** | **130** | **125** | **148** |
 
 A player who does only the tasks of one profile gets these hours. A player alone who does everything gets more, but the four columns must not be added for a group.
 
@@ -904,7 +904,7 @@ Lot D waits for batch 4 to be merged before starting 12.
 
 ### 6.1 Low reading
 
-All additions at 60 % of their estimate, on top of the old low forecast. **These totals are dropped**: the recount gives 31 to 40 hours in the low reading ([HOURS.md](HOURS.md)).
+All additions at 60 % of their estimate, on top of the old low forecast. **These totals are dropped**: the recount gives 40 to 53 hours by default in the low reading, 45 to 65 with everything opened ([HOURS.md](HOURS.md)).
 
 | Hours (E) | Builder | Explorer | Fighter | Colony |
 | --- | --- | --- | --- | --- |
