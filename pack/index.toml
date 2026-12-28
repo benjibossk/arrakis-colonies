@@ -686,11 +686,11 @@ hash = "00bffcf4b41bfb80b993f2c139b4881bb39b74d26f157cc2f638f65da09d1377"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/slow_charge.json"
-hash = "0c030eb2e8a56138d9ec636fd9c2b78e178fe11c13fe2889ad05d7192b930c2b"
+hash = "5bb2c3cd4b84cc9861a702b72711da843a583ff4b3853dfefaca04dd2bf66c00"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/slow_launcher.json"
-hash = "cd10341aca76a378eb75d4dd9799533881c229a6b8df1c8534bcb275693ea8b6"
+hash = "d4455f1dc2fcca4171320c0636503c74fbbe832c2ae9341c79afb263ccc0982f"
 
 [[files]]
 file = "kubejs/assets/dune/models/item/solari.json"
@@ -2430,11 +2430,11 @@ hash = "88291a01a23f5f31e57c2d82749956dbfc6de78fb966abb21386c9b97e4ce1ea"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/obj/slow_charge.png"
-hash = "865dca261123a40a7c0debcf5b6f4260098d64181e0196ea1dfb35395f9b9b6c"
+hash = "d5e04217be5dc2cfda5da7e2e1f382c01d7a7e68a56d950de0d7459f067e8197"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/obj/slow_launcher.png"
-hash = "8464fb3813f98b185077299e3285400d50ac6c45a17d60a180377f7db092b1ce"
+hash = "d2509a4baa64bdd25189c098e051f79fdacfe2bbee91c9e406491c71d78077db"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/obj/solari.png"

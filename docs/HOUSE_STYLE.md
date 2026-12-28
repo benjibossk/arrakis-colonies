@@ -75,6 +75,14 @@ An outfit modelled in volume for an NPC is also the armour of the player, with n
 - The JourneyMap theme is in `pack/journeymap/icon/theme/flat` to reuse the toolbar icons that JourneyMap installs there. `default.theme.config` only sets the default: a theme already saved by a player wins.
 - When Legendary Survival Overhaul or AppleSkin is updated, check that the cells of their sheets have not moved.
 
+## Slow launcher: the Fremen rocket launcher
+`dune:slow_launcher` and `dune:slow_charge` are drawn after the shoulder launcher of Dune: Part Two (`tools/gen_breakers_assets.py`). References are film frames, kept outside the repository. The launcher behaviour (a slow charge) is our rule from the shield lore, not the film's.
+
+- Seen on the frames, rear to front: two-pronged open tail, long flat-sided tube, raised collar, short neck, boxed head with a chamfered end. A dark ribbed window in the side, an optic on the head, a sighting screen, a box under the tube, two grips.
+- The rocket is long, square in section, grooved, with a bevelled point, dark blue-grey.
+- Matte grey-olive metal. No bronze bands, no glowing parts, no round bazooka tube, not the launcher of the Emperor video game.
+- Recognisable by the forked tail, the long flat tube and the boxed head. It rests on the right shoulder; a model cannot raise the arm.
+
 ## Check before a merge
 
 1. Contact sheet with `apercu_relief.py`, men and women, next to the House banner.
