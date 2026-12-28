@@ -94,7 +94,7 @@ function landsPolHouse(op) {
   cells.push([x, 2, z, `minecraft:dark_oak_door[half=upper,facing=${way}]`])
   cells.push([-out[0] * 2, 1, -out[1] * 2, 'minecraft:lantern'])
   lndbSteps(cells, [x, z], out, 'minecraft:polished_deepslate')
-  return [lndbPiece('icehouse', at.x, at.z, lndbSquare(3), cells)]
+  return [lndbPiece('icehouse', at.x, at.z, lndbSquare(3), cells, { main: true })]
 }
 function landsPolSecond(s, op, near) {
   const q = op.pol

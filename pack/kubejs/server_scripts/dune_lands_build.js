@@ -5,7 +5,7 @@
 // Its floor (dy 0) is the highest ground under its foot: nothing is dug, the gap below is filled. Only free places are
 // used, every block set goes into op.blocks (so it leaves with the operation), and a piece that would stand on a base,
 // a claim or something made by hand is not built. Saved in op.site.lay, so that a restart goes on where it stopped.
-const LNDB_PER_TICK = 120, LNDB_DEEP = 10
+const LNDB_PER_TICK = 120, LNDB_DEEP = 14
 const LNDB_BLOCKS = ['minecraft:sandstone', 'minecraft:cut_sandstone', 'minecraft:smooth_sandstone', 'minecraft:smooth_sandstone_slab',
   'minecraft:dark_oak_door', 'minecraft:polished_blackstone_bricks', 'minecraft:cracked_polished_blackstone_bricks', 'minecraft:polished_deepslate',
   'minecraft:lightning_rod', 'minecraft:terracotta', 'minecraft:brown_terracotta', 'minecraft:yellow_terracotta', 'minecraft:water_cauldron', 'minecraft:cauldron']
@@ -68,6 +68,17 @@ function lndbGround(s, piece) {
   return { f: high, no: made || held || high - low > LNDB_DEEP }
 }
 
+// The pieces a land cannot do without (main: true) can all stand on this ground. null: not all of it is loaded yet
+function lndbFits(s, op, site) {
+  let fits = true
+  landsHook(op).build(Object.assign({}, op, { site: site })).forEach(piece => {
+    if (!piece.main || !fits) return
+    let ground = lndbGround(s, piece)
+    fits = ground ? !ground.no : null
+  })
+  return fits
+}
+
 // ---------- setting down ----------
 const lndbWanted = (piece, op) => (!piece.when || piece.when(op)) && !(piece.until && piece.until(op))
 // A piece that has had its day (the gate of the fort): taken down at once, and not set up again
@@ -82,8 +93,17 @@ function lndbRaze(s, op, id) {
   landsPut(s)
 }
 // Nobody is walled in alive: a block above a floor, where a player's feet or head are, waits until they have moved
-const lndbInside = (s, x, y, z) => joueurs(s).some(p => String(p.level.dimension) == FRONT_DIM &&
+const lndbAt = (s, x, y, z) => joueurs(s).filter(p => String(p.level.dimension) == FRONT_DIM &&
   Math.abs(p.x - x - 0.5) < 0.8 && Math.abs(p.z - z - 0.5) < 0.8 && (y == Math.floor(p.y) || y == Math.floor(p.y) + 1))
+// Nor buried: whoever stands where a floor, its fill or a step goes is lifted to the first free place above it
+function lndbLift(s, x, y, z) {
+  let level = frontLevel(s), free = h => level.getBlock(x, h, z).blockState.canBeReplaced()
+  lndbAt(s, x, y, z).forEach(p => {
+    let h = y + 1
+    while (h < y + LNDB_DEEP + 12 && !(free(h) && free(h + 1))) h++
+    p.teleportTo(x + 0.5, h, z + 0.5)
+  })
+}
 // Sets up to `room` cells of a piece; returns how many it went through
 function lndbSet(s, op, piece, at, room) {
   let level = frontLevel(s)
@@ -93,7 +113,8 @@ function lndbSet(s, op, piece, at, room) {
     if (!level.isLoaded(new FrontPos(x, y, z))) break
     let was = level.getBlock(x, y, z), id = String(was.id)
     if (was.blockState.canBeReplaced() && id != 'minecraft:water' && id != 'minecraft:lava') {
-      if (c[1] > 0 && lndbInside(s, x, y, z)) break
+      if (c[1] > 0 && lndbAt(s, x, y, z).length) break
+      if (c[1] <= 0) lndbLift(s, x, y, z)
       frontRun(s, `setblock ${x} ${y} ${z} ${c[3]}`)
       if (String(level.getBlock(x, y, z).id) == c[3].split(/[\[{]/)[0]) op.blocks.push(c[3].indexOf('half=lower') < 0 ? [x, y, z, piece.id] : [x, y, z, piece.id, 1])
     }
