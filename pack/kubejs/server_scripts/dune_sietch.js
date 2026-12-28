@@ -117,6 +117,7 @@ function sietchRooms(s, p) {
     if (rep >= SIETCH_ROOMS[room]) dvTellraw(s, p, ['  ', dvButton('sietch.room.' + room, 'yellow', '/dune_sietch ' + room, String(sroomPerks(s).mend))])
     else p.tell(Text.of('  ').append(TR('sietch.room_locked', TR('sietch.room.' + room, String(sroomPerks(s).mend)), String(SIETCH_ROOMS[room]), String(rep)).color('dark_gray')))
   })
+  if (typeof wkdFitButton == 'function') wkdFitButton(s, p)   // the stillsuit fitting (dune_wikidesert.js)
 }
 function sietchRoom(s, p, room) {
   if (!sietchGuest(p)) return
@@ -140,7 +141,7 @@ function sietchRoom(s, p, room) {
   p.persistentData.putInt(key, day)
   const perks = sroomPerks(s)   // what the tribe keeps and plants in its cistern (dune_sietchrooms.js)
   if (room == 'water') p.give(Item.of('dune:literjon', perks.water))
-  if (room == 'garden') { p.give(Item.of('dunemm:mesquite_sapling', perks.saplings)); p.give(Item.of('minecraft:apple', perks.apples)) }
+  if (room == 'garden') { p.give(Item.of('dunemm:mesquite_sapling', perks.saplings)); p.give(Item.of('minecraft:apple', perks.apples)); p.give(Item.of('dune:wkd_grass', 4)); p.give(Item.of('dune:wkd_shoot')) }
   if (room == 'quarters') { p.heal(p.getMaxHealth()); p.potionEffects.add('minecraft:regeneration', 600, 0, false, false) }
   p.tell(TR('sietch.got.' + room, String(perks.water)).color('green'))
 }
