@@ -1353,3 +1353,32 @@ attack of our own on the enemy, no places of the books: the yard is drawn wherev
 
 **Hours, a guess and not a measure.** 5 to 10 minutes a case and 5 a hunt: **1 to 2 hours** for the four campaigns, against
 20.5 in the forecast. Replaying pays nothing.
+
+## The ladder of blades (built)
+
+Addition 10. `/dune_blade`, closed until an operator writes `/dune_blade on`. Rules in `dune_blade_engine.js`, game side
+in `dune_blade.js`, tests in `tools/test_blade.js` (the rules, then a false server). **Nothing has been seen in the game.**
+
+**What is built.** Six masters, each in a house of their own world (Caladan, Giedi Prime, a sietch, Wallach IX, Kaitain,
+Salusa). The player finds them, buys an account (16 solari, one style wrong one time in three) or watches a lesson, then
+fights: twelve bouts in order. The opponent's own blows are refused; everything they do is announced and is turned by the
+right guard. A blow counts six, whatever the weapon, and only gets in through the style's weakness or after a turned
+move. Styles change at half health. The last two of each row open only to guards. Three tournaments: first blood, the
+drugged blade (three handlers, one tells the truth), and before the court (not under one minute, not over three). Six
+guards then work outside the ring against anything that strikes by hand. The rank of Swordmaster: one company of the
+player's barracks is taught once, and soldiers of the front within 16 blocks take a quarter less from blows. A beaten
+opponent can be fought again with other styles, without pay. Pay: 1170 solari in all, once. Each cup counts as a deed
+of the era.
+
+**Differences from the text above.** The ring is the duel ring of `dune_duel.js`, drawn where the player stands inside the
+house; the masters have no body outside a bout or a lesson. No shield in any bout. The pupil is a line of text and one
+lesson to a company, not a person in the colony. Squads do not perform a guard: their resistance stands for it.
+`dune_schools.js` and `dune_arena.js` are not used.
+
+**Hours, computed and short of the forecast.** The fifteen bouts take 4 minutes of fighting for a fighter who never
+errs (`tools/test_blade.js`, on a false server). With lessons (4 minutes) and lost bouts, perhaps 20 to 30 minutes; the
+road to six houses on six worlds was not measured. **About 1 hour, perhaps 1.5**, against 10.25 in the forecast.
+
+**Open.** Whether the signs (particles, second blade, sound, one line above the hotbar) can be read in time; the
+half-second on a server that lags; whether the raider body lets the fixed six damage through; the riposte of the
+rapier may multiply it.
