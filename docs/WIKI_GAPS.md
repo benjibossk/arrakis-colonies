@@ -27,7 +27,7 @@ Worm sizes, hooks, riding and its trial; thumper; shield and slow blade; lasgun 
 | Idea | Source | State | What the player gets | Effort |
 |---|---|---|---|---|
 | Carryall that really lifts the harvester | Carryall | Done | The best two-player moment of the books: hook it and leave before the worm | L |
-| Living sietch | Sietch | Partial (simulated, not yet seen in game) | A menu at the naib, opened by Fremen standing: repair for 8 spice, water or shoots once a day, rest and return point (`dune_sietch.js`). No room or door stands in the sietch yet (being worked on) | L |
+| Living sietch | Sietch | Done, only the garden seen in game | Common cistern, one for the server: the naib opens a ladder hatch to a hall dug in natural rock under the sietch; water by Create pipes into the intake tank, by bucket, or 4 buckets for each death-still body. 24, 48 and 96 buckets dig a workshop (cheaper mending at the naib), a garden and quarters (ripe crops and beds, not regrown by script); each brings one choice: keep, plant or lend the water. The naib menu by reputation (workshop, water store, garden, quarters) is unchanged and needs no cistern | L |
 | Kanly, the war of assassins | Kanly, War of Assassins | Done (not yet tested in game) | A formal declaration between Houses, legal targets, a penalty for the rest | M |
 | Night of the betrayal | Yueh, Desert War | Partial (simulated, not yet seen in game) | Atreides only: at the wreck in the desert, at night, three waves of Harkonnen, then the flight. The falling shield is only sparks; no House base is attacked (`dune_acts.js`) | M |
 | Officers taken alive | Desert War | Done (not yet tested in game) | A captain struck to his last quarter yields; ransom him, turn him to your House, or execute him | M |
