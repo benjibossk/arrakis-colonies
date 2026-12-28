@@ -213,7 +213,6 @@
   "dune.surv.windtrap_day": "Um fio de água condensada.",
   "dune.surv.stilltent_busy": "A tenda destiladora ainda está recuperando sua água...",
   "dune.surv.stilltent_rest": "Você descansa um momento. A tenda devolve a sua própria água.",
-  "dune.surv.fremkit_open": "Você desempacota o fremkit.",
   "dune.surv.steps_regular": "Seus passos são regulares demais... ande sem ritmo, agache-se ou zigue-zague.",
   "dune.surv.lasgun_shield": "O raio laser atingiu um escudo Holtzman: as duas pontas explodem!",
   "dune.surv.worm_near": "O chão ronca: um verme está subindo. Chegue à rocha, rápido!",
@@ -9239,5 +9238,7 @@
   "dune.str.returned": "A água emprestada voltou: +%s baldes.",
   "dune.str.poor": "Não há água suficiente na cisterna para isso.",
   "dune.str.done": "A tribo já decidiu.",
-  "dune.why.cistern": "uma partilha da água"
+  "dune.why.cistern": "uma partilha da água",
+  "dune.kit.tip": "Clique direito: abrir o fremkit",
+  "dune.kit.sealed": "Lacrado: tenda destiladora, água, thumper, paracompasso"
 }

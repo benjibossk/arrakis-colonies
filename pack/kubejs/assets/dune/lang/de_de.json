@@ -213,7 +213,6 @@
   "dune.surv.windtrap_day": "Ein Rinnsal kondensierten Wassers.",
   "dune.surv.stilltent_busy": "Das Destillzelt gewinnt dein Wasser noch zurück …",
   "dune.surv.stilltent_rest": "Du ruhst einen Moment. Das Zelt gibt dir dein eigenes Wasser zurück.",
-  "dune.surv.fremkit_open": "Du packst das Fremkit aus.",
   "dune.surv.steps_regular": "Deine Schritte sind zu gleichmäßig... geh ohne Rhythmus, schleiche oder laufe im Zickzack.",
   "dune.surv.lasgun_shield": "Lasgun-Strahl trifft Holtzman-Schild: Beide Enden explodieren!",
   "dune.surv.worm_near": "Der Boden grollt: Ein Wurm steigt auf. Zum Felsen, schnell!",
@@ -9239,5 +9238,7 @@
   "dune.str.returned": "Das verliehene Wasser ist zurück: +%s Eimer.",
   "dune.str.poor": "Dafür ist nicht genug Wasser in der Zisterne.",
   "dune.str.done": "Der Stamm hat schon entschieden.",
-  "dune.why.cistern": "ein Anteil am Wasser"
+  "dune.why.cistern": "ein Anteil am Wasser",
+  "dune.kit.tip": "Rechtsklick: Fremkit öffnen",
+  "dune.kit.sealed": "Versiegelt: Destillzelt, Wasser, Stampfer, Parakompass"
 }

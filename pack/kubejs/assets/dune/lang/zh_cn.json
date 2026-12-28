@@ -213,7 +213,6 @@
   "dune.surv.windtrap_day": "一缕凝结的细水。",
   "dune.surv.stilltent_busy": "蒸馏帐篷仍在回收你的水分……",
   "dune.surv.stilltent_rest": "你歇息片刻，帐篷把你自身的水还给了你。",
-  "dune.surv.fremkit_open": "你打开了弗雷曼工具包。",
   "dune.surv.steps_regular": "你的脚步太有规律了……请无节奏地行走，潜行或之字形前进。",
   "dune.surv.lasgun_shield": "激光束击中霍尔茨曼护盾：两端同时爆炸！",
   "dune.surv.worm_near": "地面轰鸣：沙虫正在上升。快到岩石上去！",
@@ -9239,5 +9238,7 @@
   "dune.str.returned": "借出的水已归还：+%s桶。",
   "dune.str.poor": "蓄水池的水不够。",
   "dune.str.done": "部落已经决定了。",
-  "dune.why.cistern": "分水之议"
+  "dune.why.cistern": "分水之议",
+  "dune.kit.tip": "右键打开背包",
+  "dune.kit.sealed": "未启封：蒸馏帐篷、水、击鼓器、异常罗盘"
 }

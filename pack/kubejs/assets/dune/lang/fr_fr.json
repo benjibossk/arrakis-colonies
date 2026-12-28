@@ -213,7 +213,6 @@
   "dune.surv.windtrap_day": "Un filet d'eau condensée.",
   "dune.surv.stilltent_busy": "La tente-distille récupère encore votre eau…",
   "dune.surv.stilltent_rest": "Vous vous reposez un moment. La tente vous rend votre propre eau.",
-  "dune.surv.fremkit_open": "Vous déballez le fremkit.",
   "dune.surv.steps_regular": "Vos pas sont trop réguliers… marchez sans rythme, accroupi ou en zigzag.",
   "dune.surv.lasgun_shield": "Le rayon laser a touché un bouclier Holtzman : explosion aux deux bouts !",
   "dune.surv.worm_near": "Le sol gronde : un ver remonte. Rejoignez la roche, vite !",
@@ -9239,5 +9238,7 @@
   "dune.str.returned": "L'eau prêtée est revenue : +%s seaux.",
   "dune.str.poor": "Pas assez d'eau dans la citerne pour cela.",
   "dune.str.done": "La tribu a déjà décidé.",
-  "dune.why.cistern": "un partage de l'eau"
+  "dune.why.cistern": "un partage de l'eau",
+  "dune.kit.tip": "Clic droit : ouvrir le fremkit",
+  "dune.kit.sealed": "Scellé : tente-distille, eau, marteleur, paracompas"
 }

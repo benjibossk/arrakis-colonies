@@ -213,7 +213,6 @@
   "dune.surv.windtrap_day": "응결된 물이 한 방울씩 맺힙니다.",
   "dune.surv.stilltent_busy": "스틸텐트가 아직 수분을 회수하고 있습니다...",
   "dune.surv.stilltent_rest": "잠시 쉽니다. 텐트가 당신의 물을 돌려줍니다.",
-  "dune.surv.fremkit_open": "프렘킷을 풀었습니다.",
   "dune.surv.steps_regular": "발걸음이 너무 규칙적입니다... 리듬 없이 걷고, 웅크리거나 지그재그로 걸으십시오.",
   "dune.surv.lasgun_shield": "레이저 광선이 홀츠만 방어막에 닿아 양쪽 끝이 폭발합니다!",
   "dune.surv.worm_near": "땅이 울립니다: 웜이 올라옵니다. 어서 바위로 가십시오!",
@@ -9239,5 +9238,7 @@
   "dune.str.returned": "빌려준 물이 돌아왔다: 양동이 +%s.",
   "dune.str.poor": "저수조의 물이 부족하다.",
   "dune.str.done": "부족은 이미 결정했다.",
-  "dune.why.cistern": "물 나눔"
+  "dune.why.cistern": "물 나눔",
+  "dune.kit.tip": "우클릭하여 열기",
+  "dune.kit.sealed": "미개봉: 스틸텐트, 물, 썸퍼, 파라컴퍼스"
 }

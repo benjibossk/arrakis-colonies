@@ -213,7 +213,6 @@
   "dune.surv.windtrap_day": "Cienka strużka skroplonej wody.",
   "dune.surv.stilltent_busy": "Filtrnamiot wciąż odzyskuje twoją wodę...",
   "dune.surv.stilltent_rest": "Odpoczywasz chwilę. Namiot oddaje ci twoją własną wodę.",
-  "dune.surv.fremkit_open": "Rozpakowujesz fremkit.",
   "dune.surv.steps_regular": "Twoje kroki są zbyt równe... idź bez rytmu, skradaj się lub zygzakuj.",
   "dune.surv.lasgun_shield": "Promień lasera trafił w tarczę Holtzmana: wybuch na obu końcach!",
   "dune.surv.worm_near": "Ziemia dudni: czerw się wynurza. Na skałę, szybko!",
@@ -9239,5 +9238,7 @@
   "dune.str.returned": "Pożyczona woda wróciła: +%s wiader.",
   "dune.str.poor": "W cysternie jest na to za mało wody.",
   "dune.str.done": "Plemię już zdecydowało.",
-  "dune.why.cistern": "podział wody"
+  "dune.why.cistern": "podział wody",
+  "dune.kit.tip": "Prawy przycisk: otwórz pakiet",
+  "dune.kit.sealed": "Zapieczętowany: filtrnamiot, woda, stukacz, parakompas"
 }

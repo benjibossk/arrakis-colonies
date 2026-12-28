@@ -1,0 +1,84 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dune:stilltent",
+      "required": false
+    },
+    {
+      "id": "dune:literjon",
+      "required": false
+    },
+    {
+      "id": "dune:maker_hook",
+      "required": false
+    },
+    {
+      "id": "dune:sand_snorkel",
+      "required": false
+    },
+    {
+      "id": "dune:wkd_paracompass",
+      "required": false
+    },
+    {
+      "id": "dune:wkd_filter",
+      "required": false
+    },
+    {
+      "id": "dune:snooper",
+      "required": false
+    },
+    {
+      "id": "dune:antidote",
+      "required": false
+    },
+    {
+      "id": "dune:water_ring",
+      "required": false
+    },
+    {
+      "id": "dune:water_gauge",
+      "required": false
+    },
+    {
+      "id": "dune:wkd_date",
+      "required": false
+    },
+    {
+      "id": "dune:wg_dressing",
+      "required": false
+    },
+    {
+      "id": "dune:wg_filter",
+      "required": false
+    },
+    {
+      "id": "dune:wg_flare",
+      "required": false
+    },
+    {
+      "id": "dune_worms:thumper",
+      "required": false
+    },
+    {
+      "id": "dune:thumper",
+      "required": false
+    },
+    {
+      "id": "dunemm:crysknife",
+      "required": false
+    },
+    {
+      "id": "dunemm:spice",
+      "required": false
+    },
+    "minecraft:compass",
+    "minecraft:spyglass",
+    "minecraft:clock",
+    "minecraft:bread",
+    "minecraft:dried_kelp",
+    "minecraft:map",
+    "minecraft:filled_map"
+  ]
+}

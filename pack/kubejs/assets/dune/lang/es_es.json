@@ -213,7 +213,6 @@
   "dune.surv.windtrap_day": "Un hilo de agua condensada.",
   "dune.surv.stilltent_busy": "La destiltienda aún está recuperando tu agua...",
   "dune.surv.stilltent_rest": "Descansas un momento. La tienda te devuelve tu propia agua.",
-  "dune.surv.fremkit_open": "Desempaquetas el fremkit.",
   "dune.surv.steps_regular": "Tus pasos son demasiado regulares... camina sin ritmo, agáchate o zigzaguea.",
   "dune.surv.lasgun_shield": "¡El rayo láser toca un escudo Holtzman: explotan ambos extremos!",
   "dune.surv.worm_near": "El suelo retumba: un gusano asciende. ¡Llega a la roca, rápido!",
@@ -9239,5 +9238,7 @@
   "dune.str.returned": "El agua prestada ha vuelto: +%s cubos.",
   "dune.str.poor": "No hay agua suficiente en la cisterna para eso.",
   "dune.str.done": "La tribu ya ha decidido.",
-  "dune.why.cistern": "un reparto del agua"
+  "dune.why.cistern": "un reparto del agua",
+  "dune.kit.tip": "Clic derecho: abrir el fremkit",
+  "dune.kit.sealed": "Sellado: destiltienda, agua, thumper, parabrújula"
 }
