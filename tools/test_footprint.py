@@ -6,7 +6,7 @@ The mod is built first. Then, from mods-src/dune-creatures:
 OLD_JAR=<jar of the mod before the footprint> also compares the check without one with that jar's.
 
 tools/footprint_cases.json holds what the game itself saved: the corner chunk, turn and box of jigsaw pieces of many worlds, and
-the real ground of two places where the check of four times nine points let a building hang in the air."""
+the real ground of places where the check of four times nine points let a building hang in the air."""
 import json, os, subprocess, sys, tempfile
 from pathlib import Path
 
@@ -90,12 +90,12 @@ def turns(probe, shift=0):
 
 
 def sites(probe, tmp, footprint=True):
-    """The two real places: the old check accepted them, the footprint must refuse them."""
+    """The real places: the old check accepted them, the footprint must refuse them."""
     bad = []
     for site in CASES['sites']:
         heights = Path(tmp) / f"{site['name']}.heights"
         heights.write_text(''.join(f'{x} {z} {h}\n' for x, z, h in site['heights']))
-        g = placement(site['name'])['ground']
+        g = placement(site['set'])['ground']
         seed, (cx, cz) = site['seed'], site['chunk']
         old = f"old {seed} {cx} {cz} {g['radius']} {g['max_rise']} {g['min_y']} {heights.as_posix()}"
         new = f"suits {seed} {cx} {cz} {foot_args(g['footprint'])} {g['max_rise']} {g['min_y']} {heights.as_posix()}" if footprint else old
@@ -119,7 +119,7 @@ def main():
         print(f'turn: {n - wrong}/{n} as the game saved, {n - outside}/{n} boxes and middles')
         if wrong or outside: bad.append('the turn or the box differ from the game')
         found = sites(probe, tmp)
-        print('two real sites:', 'accepted before, refused now' if not found else 'WRONG')
+        print(f"{len(CASES['sites'])} real sites:", 'accepted before, refused now' if not found else 'WRONG')
         bad += found
         if os.environ.get('OLD_JAR'):
             differ, accepted = map(int, probe.ask([f"same {os.environ['OLD_JAR']} 20000"])[0].split())
