@@ -452,7 +452,7 @@ function campaign(house, opt, defect) {
   looks()
   g.cseStrike(s, p)
   const cap = tagged(w, 'cse_cap')[0]
-  assert(cap.nbt.indexOf(`"insertion":"dune:${foe}/knight"`) >= 0 && cap.nbt.indexOf(`id:"dune:lame_${foe}"`) >= 0, house + ': the captain of the wrong House')
+  assert(cap.summoned.indexOf(`"insertion":"dune:${foe}/knight"`) >= 0 && cap.summoned.indexOf(`id:"dune:lame_${foe}"`) >= 0, house + ': the captain of the wrong House')
   p.x = 1000; p.z = 1000
   kill(w, api, cap)
   seconds(w, api, 2)
