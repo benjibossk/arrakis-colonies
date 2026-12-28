@@ -13,7 +13,7 @@ S = [  # name, template, biomes, adaptation
     ('sietch_tabr', 'sietch_tabr', ['shield_wall', 'erg'], 'beard_box'),   # tools/place_tabr.py
     ('sietch_jacurutu', 'sietch_jacurutu', ['shield_wall', 'erg'], 'beard_box'),   # tools/place_jacurutu.py, quest e3_jacurutu
     ('tleilax_lab', 'tleilax_lab', ['salt_flats', 'erg'], 'beard_box'),   # tools/place_tleilax_lab.py
-    ('smugglers_hollow', 'smugglers_hollow', ['shield_wall', 'erg'], 'beard_box'),   # tools/place_smugglers_hollow.py
+    ('smugglers_hollow', 'smugglers_hollow', ['shield_wall', 'erg'], 'none'),   # tools/place_smugglers_hollow.py: its own foot of scree, no square pad
     ('ecological_station', 'ecological_station', ['shield_wall', 'erg'], 'beard_box'),
     ('harkonnen_fort', 'harkonnen_fort', ['deep_desert', 'salt_flats'], 'beard_thin'),
     ('harkonnen_outpost', ('harkonnen_bunker', 'harkonnen_watchtower'), ['deep_desert', 'erg', 'salt_flats'], 'beard_thin'),
