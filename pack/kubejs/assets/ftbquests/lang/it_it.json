@@ -1,0 +1,21 @@
+{
+ "ftbquests.file.completed": "Tutti i capitoli completati!",
+ "ftbquests.chapter": "Capitolo",
+ "ftbquests.chapter.completed": "Capitolo completato!",
+ "ftbquests.quest": "Missione",
+ "ftbquests.quests": "Missioni",
+ "ftbquests.quest.completed": "Missione completata!",
+ "ftbquests.quest.locked": "Bloccata: una missione precedente non è completata",
+ "ftbquests.quest.locked.excluded": "Bloccata: esclusa da un'altra via",
+ "ftbquests.gui.no_tasks": "Nessun compito",
+ "ftbquests.gui.no_rewards": "Nessuna ricompensa",
+ "ftbquests.gui.requires": "Richiede",
+ "ftbquests.gui.collect_rewards": "Clicca per ritirare tutte le ricompense!",
+ "ftbquests.gui.all_rewards_claimed": "Tutte le ricompense ritirate",
+ "ftbquests.task": "Compito",
+ "ftbquests.tasks": "Compiti",
+ "ftbquests.task.completed": "Compito completato!",
+ "ftbquests.reward": "Ricompensa",
+ "ftbquests.rewards": "Ricompense",
+ "ftbquests.reward.claim_all": "Ritira tutto"
+}

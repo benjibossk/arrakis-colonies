@@ -84,6 +84,37 @@
      ]
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Notes of Sister Chenoeh",
+         "author": "Chenoeh",
+         "pages": [
+          "{\"translate\":\"dune.wks.chenoeh.p1\"}",
+          "{\"translate\":\"dune.wks.chenoeh.p2\"}",
+          "{\"translate\":\"dune.wks.chenoeh.p3\"}"
+         ]
+        },
+        "minecraft:custom_name": "{\"translate\":\"dune.wks.book.chenoeh\",\"italic\":false}"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 4
+    }
+   ]
   }
  ]
 }

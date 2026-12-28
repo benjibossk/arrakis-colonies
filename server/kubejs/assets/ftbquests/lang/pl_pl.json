@@ -1,0 +1,21 @@
+{
+ "ftbquests.file.completed": "Wszystkie rozdziały ukończone!",
+ "ftbquests.chapter": "Rozdział",
+ "ftbquests.chapter.completed": "Rozdział ukończony!",
+ "ftbquests.quest": "Zadanie",
+ "ftbquests.quests": "Zadania",
+ "ftbquests.quest.completed": "Zadanie ukończone!",
+ "ftbquests.quest.locked": "Zablokowane: poprzednie zadanie nie zostało ukończone",
+ "ftbquests.quest.locked.excluded": "Zablokowane: wykluczone przez inną ścieżkę",
+ "ftbquests.gui.no_tasks": "Brak celów",
+ "ftbquests.gui.no_rewards": "Brak nagród",
+ "ftbquests.gui.requires": "Wymaga",
+ "ftbquests.gui.collect_rewards": "Kliknij, aby odebrać wszystkie nagrody!",
+ "ftbquests.gui.all_rewards_claimed": "Wszystkie nagrody odebrane",
+ "ftbquests.task": "Cel",
+ "ftbquests.tasks": "Cele",
+ "ftbquests.task.completed": "Cel ukończony!",
+ "ftbquests.reward": "Nagroda",
+ "ftbquests.rewards": "Nagrody",
+ "ftbquests.reward.claim_all": "Odbierz wszystko"
+}

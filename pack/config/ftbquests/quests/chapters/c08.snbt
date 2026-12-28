@@ -50,6 +50,20 @@
 			y: 0.0d
 		}
 		{
+			dependencies: ["4E3CAF1B17296CDA"]
+			icon: { count: 1, id: "dune:command_baton" }
+			id: "4E3938C254E0F246"
+			rewards: [
+				{ id: "5C5C255A946E26F8", item: { count: 1, id: "dune:literjon" }, type: "item" }
+				{ count: 8, id: "060E0A846D85177B", item: { count: 1, id: "dunemm:spiced_ration" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "dune:command_baton" }, id: "311242F027D3FAA2", type: "custom" }
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
 			dependencies: ["0EA1515E4F7708DF"]
 			icon: { count: 1, id: "dune:solari" }
 			id: "42FCBD586FCA80AC"

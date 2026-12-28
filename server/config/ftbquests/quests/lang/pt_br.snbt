@@ -11,7 +11,7 @@
 	chapter.2BAD79FE909EF4D6.title: "Contrabandistas: água e silêncio"
 	chapter.2E018DB27409472D.title: "A Água É Vida"
 	chapter.354724E76B83927B.title: "O Juramento"
-	chapter.3B5DD82A1C756A44.title: "A Queda"
+	chapter.3B5DD82A1C756A44.title: "Primeiros passos"
 	chapter.3E2C211B44A2F821.title: "Acampamentos de guerra"
 	chapter.4052A12E6F8FCC7E.title: "A primeira colônia"
 	chapter.4310E3E7A5890265.title: "Além de Arrakis"
@@ -119,7 +119,9 @@
 	quest.1DECA7254C70170D.title: "O estandarte imperial"
 	quest.1E6E21707B191CDB.quest_desc: ["O velho Mestre Assassino é prisioneiro do Barão, que o envenenou e lhe dá o antídoto gota a gota. Façam o que ele ensinava: contem os olhos do inimigo e depois fechem-nos. Silenciem os arqueiros de um acampamento Harkonnen."]
 	quest.1E6E21707B191CDB.title: "Thufir Hawat, mentat"
-	quest.1F6A1C24986688C2.quest_desc: ["Monte o ornitóptero com o Create Aeronautics (planta no livro da equipe). Um piloto, um passageiro."]
+	quest.1EB588F5431E9572.quest_desc: ["Fabriquem o projetor. Coloquem um eixo do Create girando contra uma face e cliquem nele: o campo detém flechas e projéteis, nos dois sentidos; lâminas lentas passam. Nenhuma arma laser pode tocá-lo. Na areia, o zumbido chama o verme."]
+	quest.1EB588F5431E9572.title: "O escudo da Casa"
+	quest.1F6A1C24986688C2.quest_desc: ["Montem o ornitóptero com o Create Aeronautics: ele precisa de hélices inteligentes e de um montador físico, liberados pelos esquemas. Um piloto, um passageiro."]
 	quest.1F6A1C24986688C2.title: "Ornitóptero"
 	quest.20EDC41CD8F85DAF.quest_desc: ["O sobrinho do Barão quer uma vitória para exibir em Giedi Prime. Derrubem o capitão de um acampamento Atreides."]
 	quest.20EDC41CD8F85DAF.title: "O troféu de Feyd-Rautha"
@@ -225,7 +227,7 @@
 	quest.4AA5E6285201C4B0.title: "A arena de Giedi Prime"
 	quest.4BA1C86E8D1278FA.quest_desc: ["O verme segue as vibrações. Um thumper o afasta de você."]
 	quest.4BA1C86E8D1278FA.title: "O Thumper"
-	quest.4BBDF8B95D80CDBA.quest_desc: ["Sua fragata caiu em Arrakis. Fiquem juntos: em Duna, só se sobrevive em grupo. Pegue um pouco de areia para se orientar."]
+	quest.4BBDF8B95D80CDBA.quest_desc: ["Vocês estão em Duna. Fiquem juntos: aqui se sobrevive em grupo. Já em Arrakis, peguem um pouco de areia para se orientar."]
 	quest.4BBDF8B95D80CDBA.title: "Sobreviventes"
 	quest.4BE9131DD01C3873.quest_desc: ["Domínio do corpo antes da arte da lâmina. E levem a lâmina mesmo assim."]
 	quest.4BE9131DD01C3873.title: "O modo estranho de lutar"
@@ -237,6 +239,8 @@
 	quest.4C803F6E0D511780.title: "Um Harkonnen no trono"
 	quest.4D86A801E9B36E3B.quest_desc: ["Velhas lendas, bem semeadas, abrem as portas dos sietches. Acendam as lâmpadas da profecia."]
 	quest.4D86A801E9B36E3B.title: "A Missionaria Protectiva"
+	quest.4E3938C254E0F246.quest_desc: ["Recrutem um esquadrão (/dune_company) e conduzam-no numa batalha do front até o fim. O que um homem faz ali de verdade pode lhe valer um nome. /dune_vet mostra os seus homens: ouçam a história deles e decidam o seu futuro."]
+	quest.4E3938C254E0F246.title: "Um nome entre os homens"
 	quest.4E3CAF1B17296CDA.quest_desc: ["Quando uma Casa prepara um ataque, um depósito espera no deserto. Encha-o, posicione soldados com ordens de convocação, ataque e vença uma batalha. Digite /dune_front para ler o plano."]
 	quest.4E3CAF1B17296CDA.title: "A frente"
 	quest.4E713A32DE4618B1.quest_desc: ["Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."]
@@ -265,7 +269,7 @@
 	quest.523846F6787FE0E2.title: "Acampamento de suprimentos"
 	quest.524461CDE1B45518.quest_desc: ["Dizem que Gurney Halleck escapou com vida junto de um punhado de homens. Suas lições permanecem: o escudo desvia o golpe rápido, por isso a lâmina precisa chegar com paciência. Tragam escudo e espada."]
 	quest.524461CDE1B45518.title: "As lições de Gurney Halleck"
-	quest.52EC49A887FDB1B3.quest_desc: ["Seis poderes disputam Arrakis. Jurem lealdade a UM só: o juramento abre a história dele e fecha as outras. Fremen, Atreides, Harkonnen, Corrino, Contrabandistas ou Bene Gesserit.", "Para jurar, abra uma Casa, marque o juramento dela e clique no estandarte em Recompensas. Um juramento é definitivo.", "Não tenha pressa: perto dos destroços, nada pode ferir você até que tenha jurado."]
+	quest.52EC49A887FDB1B3.quest_desc: ["Seis poderes disputam Arrakis: Fremen, Atreides, Harkonnen, Corrino, Contrabandistas e Bene Gesserit. Vocês escolheram o seu na tela dos estandartes na primeira chegada. Aquele foi o juramento, e ele abriu a sua história.", "Atreides, Harkonnen, Corrino e Bene Gesserit veem primeiro o mundo natal; Fremen e Contrabandistas começam em Arrakis. Estas páginas lembram o que cada Casa traz.", "Não há nada para marcar aqui. Um juramento é definitivo: marcar outra Casa é recusado."]
 	quest.52EC49A887FDB1B3.title: "Seis caminhos"
 	quest.534BE495F6FD660B.quest_desc: ["Pegue a nave gratuita para Arrakis: clique no botão do chat ou pergunte no balcão da Guilda. Você pode partir na hora ou olhar em volta primeiro. Um companheiro já instalado em Arrakis pode receber você."]
 	quest.534BE495F6FD660B.title: "A nave para Arrakis"
@@ -335,7 +339,7 @@
 	quest.6F46A2B2E7F60FA1.title: "Fundar a colônia"
 	quest.6F75A7446E12D4BD.quest_desc: ["O planeta-prisão do Imperador, onde os Sardaukar são forjados. O terminal da Guilda aponta para o lugar mais próximo: um campo de parada ou uma prisão. Vá armado, ninguém dará boas-vindas."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
-	quest.6FD050087327BEE9.quest_desc: ["Façam uma picareta de ferro. A areia esconde pouco ferro: os destroços, as caravanas e os acampamentos de guerra dão mais."]
+	quest.6FD050087327BEE9.quest_desc: ["Façam uma picareta de ferro. A areia esconde pouco ferro: as caravanas e os acampamentos de guerra dão mais."]
 	quest.6FD050087327BEE9.title: "Ferramentas improvisadas"
 	quest.700B4778008F7649.quest_desc: ["Cada gota conta. Um frasco de vidro e uma fibra plástica fazem seu primeiro literjon."]
 	quest.700B4778008F7649.title: "O Literjon"
@@ -355,6 +359,8 @@
 	quest.736808AB58194CBD.title: "As verdes colinas de Caladan"
 	quest.7369394739AAADDE.quest_desc: ["Todos os dias a sua Casa dá uma ordem: suprimentos ou um ataque. Leia-a com /dune_war e cumpra uma."]
 	quest.7369394739AAADDE.title: "Primeira ordem"
+	quest.7408232F611588FB.quest_desc: ["Abram o balcão da CHOAM (/dune_choam) e apertem [Arbitragem]. Aceitem em areia aberta um caso entre duas Casas, leiam o registro, examinem o terreno, interroguem as pessoas e então julguem. Uma sentença correta é paga, uma vez por caso."]
+	quest.7408232F611588FB.title: "O árbitro"
 	quest.7430BDEA390E016B.quest_desc: ["O metal do Imperium. Refinem o minério em grupo: leva tempo."]
 	quest.7430BDEA390E016B.title: "Plasteel"
 	quest.744BD355C84F3DB2.quest_desc: ["Reúnam uma grande massa de especiaria e respirem-na juntos."]

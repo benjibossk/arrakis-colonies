@@ -91,12 +91,12 @@ CH = [
     ('c00s', 'dunemm:crysknife', [
         Q('o_info', ['check'], [], [], 0, 0, icon='dunemm:crysknife', size=1.5),
         # The starting item is given by dune_factions.js with the oath, not here
-        Q('o_fremen', ['check'], ['/dune_serment {p} fremen'], ['o_info'], 2, -5, icon='dune:etendard_fremen', size=1.5),
-        Q('o_atreides', ['check'], ['/dune_serment {p} atreides'], ['o_info'], 2, -3, icon='dune:etendard_atreides', size=1.5),
-        Q('o_harkonnen', ['check'], ['/dune_serment {p} harkonnen'], ['o_info'], 2, -1, icon='dune:etendard_harkonnen', size=1.5),
-        Q('o_corrino', ['check'], ['/dune_serment {p} corrino'], ['o_info'], 2, 1, icon='dune:etendard_corrino', size=1.5),
-        Q('o_smugglers', ['check'], ['/dune_serment {p} smugglers'], ['o_info'], 2, 3, icon='dune:etendard_contrebande', size=1.5),
-        Q('o_bene_gesserit', ['check'], ['/dune_serment {p} bene_gesserit'], ['o_info'], 2, 5, icon='dune:etendard_bene_gesserit', size=1.5),
+        Q('o_fremen', ['check'], ['/dune_serment {p} fremen'], [], 2, -5, icon='dune:etendard_fremen', size=1.5),
+        Q('o_atreides', ['check'], ['/dune_serment {p} atreides'], [], 2, -3, icon='dune:etendard_atreides', size=1.5),
+        Q('o_harkonnen', ['check'], ['/dune_serment {p} harkonnen'], [], 2, -1, icon='dune:etendard_harkonnen', size=1.5),
+        Q('o_corrino', ['check'], ['/dune_serment {p} corrino'], [], 2, 1, icon='dune:etendard_corrino', size=1.5),
+        Q('o_smugglers', ['check'], ['/dune_serment {p} smugglers'], [], 2, 3, icon='dune:etendard_contrebande', size=1.5),
+        Q('o_bene_gesserit', ['check'], ['/dune_serment {p} bene_gesserit'], [], 2, 5, icon='dune:etendard_bene_gesserit', size=1.5),
     ]),
     # Prologue on the home world, completed by dune_homeworld.js. Taking the ship does not wait for the officer.
     ('c00h', 'dune:etendard_atreides', [
@@ -141,6 +141,7 @@ CH = [
         Q('iron', [('minecraft:iron_ingot', 32)], [('create:iron_sheet', 8)], ['c02/brass'], 0, 0),
         Q('plasteel', [('dunemm:plasteel_ingot', 8)], [('dune:plasteel_sheet', 4)], ['iron'], 2, 0),
         Q('armor', [('dunemm:plasteel_chestplate', 1)], [('dunemm:plasteel_sword', 1)], ['plasteel'], 4, -1),
+        Q('projector', [('dune:house_shield', 1)], [('dune:plasteel_sheet', 4)], ['shield'], 6, 1),
         Q('shield', [('dune:holtzman_shield', 1)], [('dune_worms:thumper', 1)], ['plasteel'], 4, 1),
     ]),
     ('c04', 'dunemm:spice', [
@@ -155,6 +156,7 @@ CH = [
         Q('s_orni', [('dunemm:spice', 64)], [('dune:schematic_ornithopter', 1)], ['c04/hook'], 2, -1, consume=1, repeat=1),
         Q('s_harv', [('dunemm:spice', 128)], [('dune:schematic_harvester', 1)], ['c04/hook'], 2, 1, consume=1, repeat=1),
         Q('s_carry', [('dunemm:spice_block', 16)], [('dune:schematic_carryall', 1)], ['c04/hook'], 4, 1, consume=1, repeat=1),
+        Q('arbiter', ['custom:minecraft:lectern'], [('dune:solari', 16)], ['c04/spice'], 0, 2, icon='minecraft:lectern'),
         # Asks for what the deliveries give, not for the deliveries: they are repeatable (see unstable)
         Q('quota1', [('dune:schematic_ornithopter', 1), ('dune:schematic_harvester', 1), ('dune:schematic_carryall', 1),
                      ('dunemm:emperor_assignment', 1)],
@@ -288,6 +290,8 @@ CH = [
           ['c00s/o_' + f for f in FACTIONS], 0, 0, any_dep=1),
         Q('clear', ['custom:dune:lame_harkonnen'], [('dunemm:plasteel_ingot', 8)], ['scout'], 2, 0, icon='dune:lame_harkonnen'),
         Q('front', ['custom:dune:command_baton'], [('dune:solari', 32)], OATHS, 6, 0, any_dep=1, icon='dune:command_baton'),
+        Q('veteran', ['custom:dune:command_baton'], [('dune:literjon', 1), ('dunemm:spiced_ration', 8)], ['front'], 8, 0,
+          icon='dune:command_baton'),
         Q('envoys', ['custom:dune:solari'], [('dune:literjon', 2), ('dune:solari', 16)], ['clear'], 4, 0, icon='dune:solari'),
     ]),
     ('c09', 'minecraft:compass', [

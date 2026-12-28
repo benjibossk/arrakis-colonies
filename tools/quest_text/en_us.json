@@ -1,12 +1,12 @@
 {
- "c00": "The Crash",
+ "c00": "First Steps",
  "c00/wake": [
   "Survivors",
-  "Your frigate has crashed on Arrakis. Stay together: on Dune, you survive as a group. Pick up some sand to get your bearings."
+  "You are on Dune. Stay together: here you survive as a group. Once on Arrakis, pick up some sand to get your bearings."
  ],
  "c00/tools": [
   "Makeshift Tools",
-  "Make an iron pickaxe. The sand hides little iron: the wreck, the caravans and the war camps give more."
+  "Make an iron pickaxe. The sand hides little iron: the caravans and the war camps give more."
  ],
  "c00/shade": [
   "Out of the Sun",
@@ -20,9 +20,9 @@
  "c00s/o_info": [
   "Six Paths",
   [
-   "Six powers fight for Arrakis. Swear to ONE: your oath opens its story and closes the others. Fremen, Atreides, Harkonnen, Corrino, Smugglers or Bene Gesserit.",
-   "To swear, open a House, tick its oath, then click the banner under Rewards. An oath is final.",
-   "Take your time: near the wreck, nothing can hurt you until you have sworn."
+   "Six powers fight for Arrakis: Fremen, Atreides, Harkonnen, Corrino, Smugglers and Bene Gesserit. You chose yours on the banner screen when you first arrived. That was your oath, and it opened your story.",
+   "Atreides, Harkonnen, Corrino and Bene Gesserit first see their home world; Fremen and Smugglers start on Arrakis. These pages recall what each House brings.",
+   "There is nothing to tick here. An oath is final: ticking another House is refused."
   ]
  ],
  "c00s/o_fremen": [
@@ -230,7 +230,7 @@
  "c05": "Machines of Dune",
  "c05/orni": [
   "Ornithopter",
-  "Assemble the ornithopter with Create Aeronautics (blueprint in the team book). One pilot, one passenger."
+  "Assemble the ornithopter with Create Aeronautics: it needs smart propellers and a physics assembler, which the schematics unlock. One pilot, one passenger."
  ],
  "c05/harv": [
   "Harvester",
@@ -842,5 +842,17 @@
   "The Water of Life",
   "Last act. When the Sisterhood reaches 60 points of influence in the war, the Reverend Mother offers you the Water of Life, the bile of a drowned worm. Put your belongings away first: a wrong answer kills. Five times the poison will ask, and you will have eighteen seconds each time."
  ],
- "cf_bene_gesserit/last/task": "Survive the spice agony"
+ "cf_bene_gesserit/last/task": "Survive the spice agony",
+ "c03/projector": [
+  "House Shield",
+  "Craft the projector. Set a turning Create shaft against one face and click it: the field stops arrows and shells, both ways; slow blades pass. Never let a lasgun touch it. On sand, its hum calls the worm."
+ ],
+ "c045/arbiter": [
+  "The Arbiter",
+  "Open the CHOAM counter (/dune_choam) and press [Arbitration]. Take a case between two Houses on open sand, read the register, study the ground, question the people, then rule. A sound ruling is paid, once for each case."
+ ],
+ "c08/veteran": [
+  "A Name Among the Men",
+  "Raise a squad (/dune_company) and lead it in a front battle to its end. What a man really does there can earn him a name. /dune_vet shows your named men: hear their stories and decide what becomes of them."
+ ]
 }

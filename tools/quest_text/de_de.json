@@ -1,12 +1,12 @@
 {
- "c00": "Der Absturz",
+ "c00": "Erste Schritte",
  "c00/wake": [
   "Überlebende",
-  "Deine Fregatte ist auf Arrakis abgestürzt. Bleibt zusammen: Auf Dune überlebt man als Gruppe. Heb etwas Sand auf, um dich zu orientieren."
+  "Ihr seid auf Dune. Bleibt zusammen: Hier überlebt man als Gruppe. Hebt auf Arrakis etwas Sand auf, um Euch zu orientieren."
  ],
  "c00/tools": [
   "Notwerkzeug",
-  "Stellt eine Eisenspitzhacke her. Der Sand birgt wenig Eisen: Wrack, Karawanen und Kriegslager geben mehr her."
+  "Stellt eine Eisenspitzhacke her. Der Sand birgt wenig Eisen: Karawanen und Kriegslager geben mehr her."
  ],
  "c00/shade": [
   "Raus aus der Sonne",
@@ -20,9 +20,9 @@
  "c00s/o_info": [
   "Sechs Wege",
   [
-   "Sechs Mächte kämpfen um Arrakis. Schwört EINER die Treue: Euer Eid öffnet ihre Geschichte und schließt die anderen. Fremen, Atreides, Harkonnen, Corrino, Schmuggler oder Bene Gesserit.",
-   "Um zu schwören, öffne ein Haus, hake seinen Eid ab und klicke dann auf das Banner unter Belohnungen. Ein Eid ist endgültig.",
-   "Lass dir Zeit: In der Nähe des Wracks kann dir nichts geschehen, bis du geschworen hast."
+   "Sechs Mächte kämpfen um Arrakis: Fremen, Atreides, Harkonnen, Corrino, Schmuggler und Bene Gesserit. Eure habt Ihr bei der ersten Ankunft auf dem Bannerbildschirm gewählt. Das war Euer Eid, und er hat Eure Geschichte geöffnet.",
+   "Atreides, Harkonnen, Corrino und Bene Gesserit sehen zuerst ihre Heimatwelt; Fremen und Schmuggler beginnen auf Arrakis. Diese Seiten zeigen, was jedes Haus mitbringt.",
+   "Hier gibt es nichts abzuhaken. Ein Eid ist endgültig: Ein anderes Haus anzuhaken wird abgelehnt."
   ]
  ],
  "c00s/o_fremen": [
@@ -230,7 +230,7 @@
  "c05": "Maschinen von Dune",
  "c05/orni": [
   "Ornithopter",
-  "Baue das Ornithopter mit Create Aeronautics zusammen (Bauplan im Teambuch). Ein Pilot, ein Passagier."
+  "Baut den Ornithopter mit Create Aeronautics: Er braucht intelligente Propeller und einen Physik-Monteur, die die Baupläne freischalten. Ein Pilot, ein Passagier."
  ],
  "c05/harv": [
   "Erntemaschine",
@@ -842,5 +842,17 @@
   "Das Wasser des Lebens",
   "Letzter Akt. Wenn die Schwesternschaft im Krieg 60 Punkte Einfluss erreicht, bietet dir die Ehrwürdige Mutter das Wasser des Lebens an, die Galle eines ertränkten Wurms. Lege zuvor deine Habe ab: Eine falsche Antwort tötet. Fünfmal wird das Gift fragen, und jedes Mal bleiben dir achtzehn Sekunden."
  ],
- "cf_bene_gesserit/last/task": "Überlebe die Gewürzagonie"
+ "cf_bene_gesserit/last/task": "Überlebe die Gewürzagonie",
+ "c03/projector": [
+  "Der Hausschild",
+  "Stellt den Projektor her. Setzt eine drehende Create-Welle an eine Seite und klickt ihn an: Das Feld stoppt Pfeile und Granaten, in beide Richtungen; langsame Klingen kommen durch. Kein Lasgun darf ihn treffen. Auf Sand ruft sein Summen den Wurm."
+ ],
+ "c045/arbiter": [
+  "Der Schiedsrichter",
+  "Öffnet den CHOAM-Schalter (/dune_choam) und drückt [Schiedsspruch]. Nehmt auf offenem Sand einen Fall zwischen zwei Häusern an, lest das Register, prüft das Gelände, befragt die Leute und urteilt dann. Ein richtiges Urteil wird bezahlt, einmal je Fall."
+ ],
+ "c08/veteran": [
+  "Ein Name unter den Männern",
+  "Hebt einen Trupp aus (/dune_company) und führt ihn in einer Frontschlacht bis zum Ende. Was ein Mann dort wirklich tut, kann ihm einen Namen geben. /dune_vet zeigt Eure Männer mit Namen: Hört ihre Geschichte und entscheidet, was aus ihnen wird."
+ ]
 }

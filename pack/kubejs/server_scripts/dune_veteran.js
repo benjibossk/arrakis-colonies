@@ -322,6 +322,7 @@ function vetAfter(s, f, b) {
     if (!m) return
     p.tell(TR('vet.report', vetCalled(m), TR('vet.deed.' + m.deed, m.n)).color('gold'))
     p.tell(TR('vet.named', vetCalled(m)).color('green'))
+    if (typeof duneQuestMark == 'function') duneQuestMark(s, p, 'veteran') // dune_quest_marks.js
     if (m.scar) p.tell(TR('vet.scar.' + m.scar).color('gray'))
     if (m.hurt > day) p.tell(TR('vet.hurt', vetCalled(m), VET_HURT).color('red'))
     dvTellraw(s, p, [dvButton('vet.button.card', 'green', '/dune_vet')])
@@ -388,6 +389,7 @@ function vetTownSecond(s, d, ix) {
 function vetCard(s, p) {
   const men = vetOf(vetGet(s), frontId(p)), day = vetDay(s)
   if (!men.length) { p.tell(TR('vet.none').color('gray')); return }
+  if (typeof duneQuestMark == 'function') duneQuestMark(s, p, 'veteran') // men named before the quest existed
   men.forEach(m => p.tell(TR('vet.line', vetCalled(m).color('gold'), TR('vet.trait.' + m.trait), vetState(m, day)).color('gray')))
   const row = []
   men.forEach((m, i) => { if (m.end != 'fallen') row.push(dvButton('vet.button.talk', 'green', '/dune_vet talk ' + (i + 1), TO('vet.name.' + m.key)), ' ') })

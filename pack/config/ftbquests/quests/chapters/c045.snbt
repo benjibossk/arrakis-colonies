@@ -64,6 +64,19 @@
 			y: 1.0d
 		}
 		{
+			dependencies: ["794853A4E5854B35"]
+			icon: { count: 1, id: "minecraft:lectern" }
+			id: "7408232F611588FB"
+			rewards: [
+				{ count: 16, id: "37889FEB89EC8B55", item: { count: 1, id: "dune:solari" }, type: "item" }
+			]
+			tasks: [
+				{ icon: { count: 1, id: "minecraft:lectern" }, id: "5273B29611D9F421", type: "custom" }
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
 			dependencies: ["7D1570970CDE3302"]
 			id: "3F7644FB24B56E86"
 			rewards: [
