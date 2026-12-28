@@ -56,6 +56,7 @@ public class Bouclier {
     public static final String TAG = "dune_shield";
     private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
     private static final String MIGRATED = "dune_shield_worn_once";
+    private static final String CUT = "dune_shield_cut_until";
 
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
         DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, "dune_pillards");
@@ -110,6 +111,7 @@ public class Bouclier {
         game.addListener(EventPriority.LOWEST, Bouclier::shotHits);
         game.addListener(Bouclier::cleanShots);
         game.addListener(Bouclier::incoming);
+        game.addListener(Durete::incoming);
         game.addListener(Bouclier::repair);
     }
 
@@ -144,9 +146,16 @@ public class Bouclier {
     public static boolean isOn(LivingEntity e) {
         var item = item();
         if (!e.isAlive() || item == Items.AIR) return false;
+        if (e.getPersistentData().getLong(CUT) > e.level().getGameTime()) return false;
         if (e instanceof Player p)
             return !p.isSpectator() && !p.getData(OFF.get()) && up(worn(p));
         return e.getTags().contains(TAG) || e.getMainHandItem().is(item) || e.getOffhandItem().is(item);
+    }
+
+    /** A shield breaker (dune_breakers.js): no shield on this wearer for that many ticks. */
+    public static void cut(LivingEntity e, int ticks) {
+        e.getPersistentData().putLong(CUT, e.level().getGameTime() + ticks);
+        e.setData(ON.get(), false);
     }
 
     private static boolean up(ItemStack stack) {

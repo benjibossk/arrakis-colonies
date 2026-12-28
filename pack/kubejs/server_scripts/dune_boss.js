@@ -106,7 +106,7 @@ EntityEvents.beforeHurt(e => {
   let d = ent.persistentData, t = ent.level.time
   if (t - d.getLong('boss_last') < WARDEN.hitEvery) return
   d.putLong('boss_last', t)
-  d.putInt('boss_hits', d.getInt('boss_hits') + 1)
+  d.putInt('boss_hits', d.getInt('boss_hits') + (typeof brkWardenWeight == 'function' ? brkWardenWeight(foe) : 1))
   if (d.getInt('boss_hits') >= WARDEN.hits) wardenBreak(ent)
 })
 
@@ -187,6 +187,7 @@ EntityEvents.death(e => {
   s.players.filter(p => who.indexOf(String(p.uuid)) >= 0 && wardenFoe(p)).forEach(p => {
     WARDEN_REWARD.forEach(o => s.runCommandSilent(`give ${p.username} ${o[0]} ${o[1]}`))
     s.runCommandSilent(`xp add ${p.username} 15 levels`)
+    if (typeof brkReward == 'function') brkReward(s, p)
     const mine = getFaction(p)
     if (mine != '' && DUNE_SIDES.harkonnen.enemies.indexOf(mine) >= 0) { let m = {}; m[mine] = 10; addReps(p, m, 'warden') }
     s.runCommandSilent(`ftbquests change_progress ${p.username} complete ${WARDEN_TASK}`)

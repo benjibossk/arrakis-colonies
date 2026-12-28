@@ -1629,3 +1629,28 @@ profiles in the forecast. Not measured with a player.
 
 **Known limits.** Hiding has not been tried in any real base. The inspector's sight is computed by the script: doors,
 slabs and other partial blocks stop it like full blocks.
+
+## Shield breakers and enchantments against Dune foes (built, never seen in game)
+
+**Switch.** `/dune_breakers on|off` (operator), closed by default. Closed: the launcher says it is not enabled, nothing is capped or given. Settings are at the top of `server_scripts/dune_breakers_engine.js`; test: `node tools/test_breakers.js`.
+
+**The launcher** (`dune:slow_launcher`, 64 shots) and the **slow charge** (`dune:slow_charge`, two per craft) are made on Create mechanical crafters. *Ours*: a shield stops what is fast and lets what is slow through (W), so the charge slows to 0.07 block a tick at 2.5 blocks from the wearer, hisses and sparks for about two seconds, then breaks the shield.
+
+- Against it: step more than 4 blocks from the charge (it has to cross again), punch it, or let the enemies close by swat it (5 % a try for each, 3 at most, one try every 5 ticks).
+- It works on a soldier or champion with a shield (8 s; a champion only for its challengers), on the Warden (his own 10 s), on a player of another side when PvP is on, and on one side of a house shield that is not yours (12 s, the usual overload). 2 damage, no block broken. Nothing is spent without a target.
+- It is one more way in: the slow blade, the lasgun and the hunter-seeker work as before.
+
+**Enchantments of the game**, only against Dune foes and only for players: half of the protection counts, never more than 35 % of the blow (vanilla: up to 80 %). Falls, fire and monsters of the game are unchanged. Computed, damage of one blow: no enchantment / Protection IV on four pieces before → after.
+
+| Blow | No armour | Dune armour (Atreides) | Netherite |
+| --- | --- | --- | --- |
+| Camp guard, 4 | 4.00 / 1.44 → 2.72 | 1.30 / 0.47 → 0.89 | 0.93 / 0.33 → 0.63 |
+| Warden, 5 | 5.00 / 1.80 → 3.40 | 1.69 / 0.61 → 1.15 | 1.20 / 0.43 → 0.82 |
+| Soldier, 6.5 | 6.50 / 2.34 → 4.42 | 2.30 / 0.83 → 1.57 | 1.64 / 0.59 → 1.11 |
+| Champion, solo, 6 | 6.00 / 2.16 → 4.08 | 2.09 / 0.75 → 1.42 | 1.49 / 0.54 → 1.01 |
+| Champion, eight players, 9 | 9.00 / 3.24 → 6.12 | 3.45 / 1.24 → 2.34 | 2.45 / 0.88 → 1.66 |
+| Sardaukar, 10 | 10.00 / 3.60 → 6.80 | 3.94 / 1.42 → 2.68 | 2.80 / 1.01 → 1.90 |
+
+**One hit on a boss** (Warden, champions, battle commander, captains) takes at most 25 before armour. By the vanilla formula, a mace with Density V after a fall of 30 blocks does more than 150 and could end the Warden (300) in two blows and a solo champion (150) in one. A netherite sword with Sharpness V does about 16 on a critical hit and is not touched.
+
+**Slow Blade** (`dune:slow_blade`, swords): +2 damage on a slow blow through a shield, and the Warden counts the blow twice. Not in the enchanting table: the Warden gives the book to each fighter while the switch is on.

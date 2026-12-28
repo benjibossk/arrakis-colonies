@@ -152,7 +152,11 @@ function champPay(s, p) {
   })
 }
 // Harm of a rule, not of the blade: it goes through armour, never through another player
-const champHarm = (s, id, n) => champPlayers(s, [id]).forEach(q => s.runCommandSilent(`damage ${q.username} ${n} minecraft:magic`))
+const champHarm = (s, id, n) => champPlayers(s, [id]).forEach(q => {
+  q.addTag('dune_foe_harm')   // a Dune blow without an attacker (Durete.java)
+  s.runCommandSilent(`damage ${q.username} ${n} minecraft:magic`)
+  q.removeTag('dune_foe_harm')
+})
 
 const champActs = {
   down: (s, r, o) => { if (r.f.foes.length > 1) champSay(s, r, q => q.tell(TR('champ.down', String(CHAMP.pair.rise / 20)).color('yellow'))) },
