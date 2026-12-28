@@ -85,7 +85,7 @@ An off-white faceted wedge with a stepped belt, an undercut belly, a raked grey 
 
 25 x 19 x 52 blocks (x, y, z), 6352 blocks, 28 block entities.
 
-A long grey-green hull with a pale edge, olive bands, a red hawk on both flanks, twin swept fins and two glowing drives.
+A long grey-green hull with a pale edge, olive bands, the white eagle of the house banner on both flanks, twin swept fins and two glowing drives.
 
 - **Deck 4**: hold with crates and six green seats, engine room aft with two copper machines. The entrance is the ramp under the chin.
 - **Deck 8**: mess at the bow, a gun sponson on each side, crew quarters with 6 beds, a free cabin aft to furnish.
@@ -109,8 +109,8 @@ A long grey-green hull with a pale edge, olive bands, a red hawk on both flanks,
 
 | Source | What it says | How it is used here |
 |---|---|---|
-| Wiki | `Hawk`: the red (sometimes green) hawk is worn on uniforms and ships. | Red hawk on both flanks. |
-| Wiki | House colours green, black and red. | Olive bands, red hawk, dark waterline. |
+| Wiki | `Hawk`: the red (sometimes green) hawk is worn on uniforms and ships. | The banner of the pack, and the films, show a pale eagle on green: that one is used, on both flanks. |
+| Wiki | House colours green, black and red. | Olive bands, white eagle on a green field, dark waterline. |
 | Wiki | `Shield`: ships can carry Holtzman shields. | Not built: there is no matching block. |
 | Film | Heavy, sober, stone-like Atreides ships. | Tuff hull, few openings. |
 | Ours | - | Fins, sponsons, all rooms and the crew of 5. Roof seams, inlaid panels, radiators, sensor boxes and hatch. |
@@ -120,7 +120,7 @@ A long grey-green hull with a pale edge, olive bands, a red hawk on both flanks,
 43 x 23 x 46 blocks (x, y, z), 6815 blocks, 28 block entities.
 
 A plated egg lying on its side: dark seams, red bridge windows like two eyes over a dark field, rows of pale spheres under the
-belly, a ribbed roller on each side that holds a gunner, our red ram on both flanks.
+belly, a ribbed roller on each side that holds a gunner, the ram's head of the house banner, black on red, on both flanks.
 
 The egg of the reference stands **upright**. Inside this footprint (23 blocks high, stations kept in place) it cannot, so the
 ship keeps its lying orientation.

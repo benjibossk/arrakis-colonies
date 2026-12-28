@@ -14,7 +14,7 @@ The ships are unfolded, flown, landed and folded with the `dune-ships` mod. The 
 | `block_thopter_assault` | 27 x 9 x 28 | 787 | 635 | 3 | 4 |
 | `block_thopter_transport` | 41 x 10 x 32 | 1280 | 958 | 4 | 8 |
 | `block_carryall` | 41 x 13 x 35 | 4134 | 3470 | 14 | 6 |
-| `block_harvester` | 27 x 20 x 54 | 6951 | 6302 | 22 | 5 |
+| `block_harvester` | 27 x 20 x 54 | 7328 | 6593 | 22 | 5 |
 | `block_crawler` | 17 x 11 x 22 | 878 | 775 | 4 | 4 |
 
 ## Conventions
@@ -87,7 +87,7 @@ Mounts: engines at x = 1 and 39, y = 7 and 8, z = 13 and 25; well winch (20, 10,
 Crew: driver (13, 9, 6), chief (9, 9, 10), spotter (13, 14, 12), intake worker (9, 4, 8), refinery worker (17, 4, 39). Controls: steering wheel (13, 9, 5), drive and intake levers (9, 9, 9), signal lever (13, 14, 11), drum lever (9, 4, 7), refinery valves (17, 4, 38). Mounts: hoist over the hold (13, 13, 27), engines (18, 11, 43 and 45).
 
 - **Lower deck** (4 blocks of headroom), from the front: intake hall behind the drum, spice hold with bins and barrels, refinery with copper tanks. Rear ramp to the ground.
-- **Main deck** (4 blocks): bridge behind the grille window under the brow, crew quarters and workshop on both sides of the opening over the hold, engine room at the rear. The side doors and the walks above the tracks are gone: the carapace now comes down over them.
+- **Main deck** (4 blocks): bridge behind the grille window under the brow, crew quarters and workshop on both sides of the opening over the hold, engine room at the rear. The side doors and the walks above the tracks are gone. The carapace skirt stops above the tracks at the front so that they show; the back is crowned with a second shell and a row of orange lights runs along the brow.
 - **Cupola** on the roof (3 blocks): the spotter control.
 - Links: stairs from the refinery to the engine room, ladder from the intake hall to the bridge, ladder from the bridge to the cupola.
 - Parts: four track units, intake drum. The tracks are 3 wide instead of 5; there are still four contacts with the ground.
