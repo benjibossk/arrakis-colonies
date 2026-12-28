@@ -58,8 +58,8 @@ def height(x, z):
         h = 8 + 7 * smooth(x, z, 11, 202) + 2 * smooth(x, z, 4, 201)
         if d < 1 + 3 * smooth(x, z, 6, 204): h -= 2 + 6 * smooth(x, z, 3, 206)          # ledges and clefts of the faces
         for i, (cx, cz, rx, rz, top) in enumerate(MASSES):
-            r = (((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2) ** .5 + (smooth(x, z, 4, 230 + i) - .5) * .6
-            if r <= 1: h = max(h, top - 3 * r * r + 2 * smooth(x, z, 3, 240))
+            r = (((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2) ** .5 + (smooth(x, z, 4, 230 + i) - .5) * 1.1 + (rnd(231 + i, x // 2, z // 2) - .5) * .18
+            if r <= 1: h = max(h, top - 4 * r * r + 3 * smooth(x, z, 3, 240) - 2 * (rnd(241, x // 2, z // 2) < .25))
     for a, b, _, y2, c, e in (HANGAR, PASSAGE, HALL, STORE, SHOP, OFFICE):             # two blocks of roof over every room
         if a - 2 <= x <= b + 2 and c - 2 <= z <= e + 2: h = max(h, y2 + 2 + int(2.5 * smooth(x, z, 4, 208)))
     return max(-1, min(20, int(h)))
@@ -100,30 +100,31 @@ def beams(v, b, every=4):
 
 
 def flyer(v):
-    """The band's cargo flyer, our own shape: a squat hull on skids, a blunt glazed nose to the west (the mouth),
-    two short blades a side folded back, two exhausts. It never leaves the floor of the hangar in this build."""
-    for x in (7, 13):                                             # skids
-        for z in (12, 18):
+    """The band's cargo flyer, our own shape: a narrow hull high on four legs, a glazed nose tapering to the west
+    (the mouth), an engine pod on each shoulder, two swept blades a side, a tail with a fin. It never leaves the floor."""
+    for x in (8, 12):                                             # legs
+        for z in (14, 16):
             v.set(x, 1, z, C + 'metal_girder[bottom=true,top=true,x=false,z=false]')
-    for x in range(6, 15):
-        for z in (12, 18): v.set(x, 2, z, slab(C + 'cut_dripstone', 'top') if x in (6, 14) else PLATE)
-    for x in range(6, 15):                                        # the hull
-        for z in range(13, 18):
+    for x in range(7, 14):                                        # belly and flanks
+        for z in range(14, 17):
             v.set(x, 2, z, PLATE)
-            v.set(x, 3, z, RUST if x % 4 else C + 'copper_casing')
-    for x in range(7, 13):
+            v.set(x, 3, z, C + 'copper_casing' if x in (9, 12) else RUST)
+    v.set(6, 2, 15, PLATE); v.set(5, 3, 15, slab(C + 'cut_andesite', 'top'))   # the point of the nose
+    for z in (14, 15, 16): v.set(6, 3, z, PLATE); v.set(7, 4, z, MC + 'gray_stained_glass')
+    v.set(6, 4, 15, MC + 'gray_stained_glass')
+    for x in range(8, 13):
         for z in range(14, 17): v.set(x, 4, z, RUST)
-        v.set(x, 5, 15, slab(C + 'cut_dripstone'))
-    for z in range(14, 17):                                       # the nose
-        v.set(5, 2, z, PLATE); v.set(5, 3, z, MC + 'gray_stained_glass'); v.set(6, 4, z, MC + 'gray_stained_glass')
-    for z in (12, 18):
-        for x in range(8, 13): v.set(x, 4, z, slab(C + 'cut_andesite', 'bottom'))
-        for x in range(10, 16): v.set(x, 3, z + (-1 if z == 12 else 1), slab(C + 'cut_andesite', 'top'))
-        v.set(8, 3, z, PLATE); v.set(12, 3, z, PLATE)
-    for z in (14, 16):
-        v.set(15, 3, z, C + 'fluid_pipe[down=false,east=true,north=false,south=false,up=false,waterlogged=false,west=true]')
-        v.set(15, 2, z, PLATE)
-    v.set(9, 5, 14, C + 'encased_fan[facing=up]'); v.set(9, 5, 16, C + 'encased_fan[facing=up]')
+    for x in range(9, 12): v.set(x, 5, 15, slab(C + 'cut_dripstone'))   # the spine
+    for z, out in ((13, -1), (17, 1)):                            # engine pods, then the blades swept back
+        v.set(10, 3, z, C + 'encased_fan[facing=west]')
+        v.set(11, 3, z, C + 'copper_casing'); v.set(12, 3, z, PLATE)
+        v.set(13, 3, z, C + 'fluid_pipe[down=false,east=true,north=false,south=false,up=false,waterlogged=false,west=true]')
+        for step, (a, b) in enumerate(((10, 13), (12, 15), (14, 16))):
+            for x in range(a, b + 1): v.set(x, 4, z + out * step, slab(C + 'cut_andesite', 'bottom'))
+    for x in (14, 15, 16): v.set(x, 3, 15, PLATE)                 # tail boom, fin and tail planes
+    for x, y in ((15, 4), (16, 4), (16, 5)): v.set(x, y, 15, RUST)
+    v.set(17, 6, 15, slab(C + 'cut_andesite', 'bottom')); v.set(16, 6, 15, slab(C + 'cut_andesite', 'bottom'))
+    for z in (14, 16): v.set(16, 3, z, slab(C + 'cut_andesite', 'top'))
 
 
 def hangar(v):
@@ -165,7 +166,7 @@ def screen(v):
     """The fin of rock that stands before the mouth: from the west the hangar is not seen head on."""
     for x in range(-8, -4):
         for z in range(4, 18):
-            h = int(9 - abs(x + 6) * 1.5 - max(0, z - 12) * 1.3 - max(0, 7 - z) + 2 * smooth(x, z, 3, 260))
+            h = int(9 - abs(x + 6) * 1.5 - max(0, z - 12) * 1.3 - max(0, 7 - z) + 3 * smooth(x, z, 2, 260) - 2 * (rnd(261, x, z // 2) < .3))
             for y in range(0, h + 1): v.set(x, y, z, BEDS[y % len(BEDS)])
 
 
