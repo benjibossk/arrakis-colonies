@@ -3,13 +3,15 @@ Usage: python -X utf8 tools/place_wallach_domes.py [outdir]
 From the production design of Dune: Part Three: a cluster of ribbed grey domes with pointed arches at their feet, a round ringed corridor,
 the office of the Reverend Mother under high oval openings, and a flared concrete disc on a finned stem, an egg-shaped ship standing on it.
 Axes: +z (south) is the entrance, y = 0 the floor, people stand at y = 1; the disc is at the north end, people stand on it at y = 17.
-One layer of stone lies under everything (y = -1), so the ground of the site is `GROUND` -2 in gen_structures.py."""
+One layer of stone lies under everything (y = -1); under its rim a footing of rock goes down (tools/footing.py) and the hill is cut
+back above it: the worldgen shapes nothing (adaptation none), `GROUND` -17 in gen_structures.py."""
 import math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import structlib
 from voxkit import V, AIR, fam
 from place_wallach import spiral
+import footing
 
 M = 'minecraft:'
 STONE, AND, TILE, TUFF = fam(M + 'stone_bricks'), fam(M + 'polished_andesite'), fam(M + 'deepslate_tiles'), fam(M + 'polished_tuff')
@@ -28,6 +30,7 @@ TUBE, AXIS, TZ1, TZ2 = 5.3, 4, -18, 6       # the ringed corridor: inner radius,
 PAD, PZ, TOP = 17, -30, 16                  # the disc: radius, centre z, level of its floor
 SZ = -23                                    # centre of the stair in the stem
 EZ = -33                                    # centre of the ship
+FRONT, CUT = 48, 24                         # last floor row before the great door; how high the hill is cut away
 
 
 def rough(x, y, z): return (x * 7 + y * 11 + z * 3 + (x * z) % 5) % 13
@@ -72,6 +75,9 @@ def passage(a, b, x, y, z):
     t = max(0, min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2)))
     return math.sqrt((x - ax - t * (bx - ax)) ** 2 + (z - az - t * (bz - az)) ** 2 + (y - 2) ** 2)
 def rooms(x, y, z): return min(math.sqrt((x - cx) ** 2 + (y - .5) ** 2 + (z - cz) ** 2) - R + WALL for cx, cz, R in (MAIN, *DOMES.values()))
+
+
+def floor_of(b): return {(x, z) for (x, y, z), s in b.items() if y == -1 and s != AIR}
 
 
 def build():
@@ -279,6 +285,11 @@ def build():
     x, z, _ = DOMES['garden']
     for i, j, b in ((-3, 1, 'azalea'), (-2, 2, 'fern'), (-3, 2, 'flowering_azalea'), (2, 3, 'fern'), (3, 2, 'azalea'), (1, 3, 'fern')):
         v.set(x + i, 0, z + j, M + 'moss_block'); v.set(x + i, 1, z + j, M + b)
+
+    # the moors are not level and the worldgen shapes nothing: rock under the rim, the hill cut back, a flight down from the porch
+    v.floor = floor = floor_of(v.b)
+    footing.footing(v, floor, cut=CUT, seed=5)
+    footing.flight(v, range(-2, 3), FRONT, 1)
 
     v.mark(0, 1, 11, 'bg_mother', 'wallach_domes')
     for p in ((-6, 1, 24), (6, 1, 25), (18, 1, 35), (-22, 1, 24), (-14, 1, 36), (0, 1, 1)): v.mark(*p, 'bg_sister')

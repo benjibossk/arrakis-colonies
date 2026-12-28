@@ -42,14 +42,14 @@ S = [  # name, template, biomes, adaptation
     ('salusa_parade', 'salusa_parade', ['salusa_barrens', 'salusa_ridges'], 'beard_thin'),
     ('salusa_prison', 'salusa_prison', ['salusa_barrens', 'salusa_scars', 'salusa_ridges'], 'beard_thin'),
     ('wallach_school', 'wallach_school', ['wallach_moors', 'wallach_cliffs', 'wallach_flats'], 'none'),   # tools/place_wallach.py: its own footing and cutting
-    ('wallach_domes', 'wallach_domes', ['wallach_flats', 'wallach_moors'], 'beard_box'),
+    ('wallach_domes', 'wallach_domes', ['wallach_flats', 'wallach_moors'], 'none'),       # its own footing and cutting
     # trenches in the middle, the tower and the landing join their two ends; no adaptation, it would dig a moat around their own ground
     ('enfeil_battlefield', 'enfeil_trenches', ['enfeil_plain', 'enfeil_shore', 'enfeil_flats'], 'none'),
 ]
 SOUGHT = ('guild_house', 'terraformer', 'fremen_ruins', 'sietch', 'ecological_station', 'harkonnen_fort', 'harvester_wreck', 'sietch_jacurutu', 'smugglers_hollow')   # looked up by the scripts (the Guild does not tell of Jacurutu)
 JOINED = {'enfeil_battlefield': {'tower': 'enfeil_okimora', 'landing': 'enfeil_landing'}}   # further pools, named by the jigsaw blocks of the pieces
 PREFERRED = {'enfeil_battlefield': ['dune:enfeil_plain']}   # looked for first; the other biomes of the place are allowed
-GROUND = {'sietch_tabr': -8, 'sietch_jacurutu': -6, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -2, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7, 'wallach_school': -17}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
+GROUND = {'sietch_tabr': -8, 'sietch_jacurutu': -6, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -17, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7, 'wallach_school': -17, 'smugglers_hollow': -11}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
 # All rings draw the same angle from the world seed: the temple, then the Keep of Muad'Dib, further out in one direction
 RING = {'alia_temple': (20, 51019), 'imperial_keep': (36, 51020), 'veterans_district': (6, 51021), 'enfeil_battlefield': (6, 51018)}   # one per world
 SITE = ('alia_temple', 'imperial_keep', 'veterans_district')   # of these, one site on level ground instead of a ring
@@ -82,13 +82,21 @@ SETS = {
     'kaitain_sites': ({'kaitain_pavilion': 3, 'kaitain_theatre': 2, 'kaitain_banquet': 2}, 24, 11, 51010, {}, (36, 14, 32)),
     'salusa_sites': ({'salusa_parade': 2, 'salusa_prison': 3}, 24, 11, 51016, {}, (32, 14, 58)),
     'wallach_school': ({'wallach_school': 1}, 26, 12, 51017, {}, (38, 14, 64)),
-    'wallach_domes': ({'wallach_domes': 1}, 30, 13, 51022, {'wallach_school': 8}, (44, 12, 64)),
+    'wallach_domes': ({'wallach_domes': 1}, 30, 13, 51022, {'wallach_school': 14}, (44, 12, 64)),
 }
-def spread(sp, sep, salt, clear, ground):
+# The places seated by their real ground (ClearOfPlacement.Footprint): (width, depth of the template, then x1, z1, x2, z2 of the
+# part that stands on it, as saved). Only sets that hold nothing published elsewhere: it moves the sites of chunks not generated yet.
+FOOTPRINT = {
+    'wallach_school': (91, 96, 6, 6, 84, 79),
+    'wallach_domes': (90, 115, 3, 6, 84, 98),
+    'smugglers_hollow': (67, 54, 13, 5, 61, 45),
+}
+def spread(sp, sep, salt, clear, ground, foot=None):
     # our own placement (mods-src/dune-creatures): the vanilla one can stay clear of a single set only, and builds on any slope
     r, rise, low = ground
     return {'type': 'dune_creatures:clear_of', 'spacing': sp, 'separation': sep, 'salt': salt, **({'clear_of': [{'set': f'dune:{k}', 'chunks': n} for k, n in clear.items()]} if clear else {}),
-            'ground': {'radius': r, 'max_rise': rise, 'min_y': low}}
+            'ground': {'radius': r, 'max_rise': rise, 'min_y': low,
+                       **({'footprint': dict(zip(('width', 'depth', 'x1', 'z1', 'x2', 'z2'), foot))} if foot else {})}}
 for name, tpl, biomes, adapt in S:
     if name in RING or name in SOUGHT: w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})  # looked up by the scripts
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
@@ -116,6 +124,6 @@ for name, (distance, salt, clear, ground) in SEATS.items():
     w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}], 'placement': {'type': 'dune_creatures:one_site',
         'distance': distance, 'salt': salt, 'clear_of': [{'set': f'dune:{k}', 'chunks': n} for k, n in clear.items()], 'ground': {'radius': r, 'max_rise': rise, 'min_y': low}}})
 for name, (who, sp, sep, salt, clear, ground) in SETS.items():
-    w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{k}', 'weight': n} for k, n in who.items()], 'placement': spread(sp, sep, salt, clear, ground)})
+    w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{k}', 'weight': n} for k, n in who.items()], 'placement': spread(sp, sep, salt, clear, ground, FOOTPRINT.get(name))})
 assert sorted([k for v in SETS.values() for k in v[0]] + list(RING) + list(SEATS)) == sorted(x[0] for x in S), 'every structure needs one set'
 print('ok')
