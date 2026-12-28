@@ -31,11 +31,13 @@ function hasItem(player, id) {
   return player.inventory.find(id) >= 0 || String(player.offHandItem.id) === id
 }
 
-// First solid block under the player, up to 4 blocks down: a jump does not count as leaving the sand
+// First solid block under the player, up to 4 blocks down: a jump does not count as leaving the sand.
+// Buried with a sandsnork, feet and sky are asked two blocks higher, above the sand: the worm still finds them
 function overSand(player) {
-  if (!player.level.canSeeSky(player.block.pos)) return false
+  const up = player.vehicle != null && String(player.vehicle.type) == 'dune_worms:sandsnork' ? 2 : 0
+  if (!player.level.canSeeSky(up ? player.block.offset(0, up, 0).pos : player.block.pos)) return false
   for (let i = 1; i <= 4; i++) {
-    let id = String(player.block.offset(0, -i, 0).id)
+    let id = String(player.block.offset(0, up - i, 0).id)
     if (SAND.includes(id)) return true
     if (!id.endsWith('air')) return false
   }
