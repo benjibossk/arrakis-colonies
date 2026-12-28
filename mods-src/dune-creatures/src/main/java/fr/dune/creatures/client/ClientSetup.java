@@ -32,30 +32,34 @@ final class ClientSetup {
         for (Species species : Species.values()) {
             EntityType<? extends Mob> type = species == Species.PANTHER_FISH
                     ? DuneCreatures.pantherFish() : DuneCreatures.type(species);
-            event.registerEntityRenderer((EntityType<Mob>) type, context -> new CreatureRenderer(context, species));
+            event.registerEntityRenderer((EntityType<Mob>) type,
+                    context -> new CreatureRenderer(context, species.id, shadow(species)));
         }
+        event.registerEntityRenderer((EntityType<Mob>) (EntityType<?>) DuneCreatures.kulon(),
+                context -> new CreatureRenderer(context, "kulon", .7F));
+    }
+
+    private static float shadow(Species species) {
+        return species.nature == Species.Nature.FLYING ? .2F : switch (species) {
+            case MUADDIB, FOUNDRY_RAT -> .15F;
+            case CALADAN_BULL -> .8F;
+            case IMPERIAL_LION, LAZA_TIGER, D_WOLF, SCORPION -> .6F;
+            default -> .4F;
+        };
     }
 
     private static final class CreatureRenderer extends MobRenderer<Mob, CreatureModel> {
         private final ResourceLocation texture;
 
-        CreatureRenderer(EntityRendererProvider.Context context, Species species) {
-            super(context, CreatureModel.load(context.getResourceManager(), species.id), shadow(species));
-            texture = DuneCreatures.id("textures/entity/" + species.id + ".png");
-        }
-
-        private static float shadow(Species species) {
-            return species.nature == Species.Nature.FLYING ? .2F : switch (species) {
-                case MUADDIB, FOUNDRY_RAT -> .15F;
-                case CALADAN_BULL -> .8F;
-                case IMPERIAL_LION, LAZA_TIGER, D_WOLF, SCORPION -> .6F;
-                default -> .4F;
-            };
+        CreatureRenderer(EntityRendererProvider.Context context, String id, float shadow) {
+            super(context, CreatureModel.load(context.getResourceManager(), id), shadow);
+            texture = DuneCreatures.id("textures/entity/" + id + ".png");
         }
 
         @Override
         protected void scale(Mob mob, PoseStack pose, float partial) {
-            pose.scale(model.scale, model.scale, model.scale);
+            float size = mob.isBaby() ? model.scale * .5F : model.scale;
+            pose.scale(size, size, size);
         }
 
         @Override

@@ -59,5 +59,7 @@
   "entity.dune_creatures.moor_goat": "Chèvre des landes",
   "item.dune_creatures.moor_goat_spawn_egg": "Œuf d'apparition : Chèvre des landes",
   "entity.dune_creatures.d_wolf": "Loup D",
-  "item.dune_creatures.d_wolf_spawn_egg": "Œuf d'apparition : Loup D"
+  "item.dune_creatures.d_wolf_spawn_egg": "Œuf d'apparition : Loup D",
+  "entity.dune_creatures.kulon": "Kulon",
+  "item.dune_creatures.kulon_spawn_egg": "Œuf d'apparition : Kulon"
 }

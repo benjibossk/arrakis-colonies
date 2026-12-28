@@ -59,5 +59,7 @@
   "entity.dune_creatures.moor_goat": "Горная коза",
   "item.dune_creatures.moor_goat_spawn_egg": "Яйцо призыва: Горная коза",
   "entity.dune_creatures.d_wolf": "D-волк",
-  "item.dune_creatures.d_wolf_spawn_egg": "Яйцо призыва: D-волк"
+  "item.dune_creatures.d_wolf_spawn_egg": "Яйцо призыва: D-волк",
+  "entity.dune_creatures.kulon": "Кулон",
+  "item.dune_creatures.kulon_spawn_egg": "Яйцо призыва: Кулон"
 }

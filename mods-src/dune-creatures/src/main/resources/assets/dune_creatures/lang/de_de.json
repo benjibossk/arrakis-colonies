@@ -59,5 +59,7 @@
   "entity.dune_creatures.moor_goat": "Moorziege",
   "item.dune_creatures.moor_goat_spawn_egg": "Spawn-Ei: Moorziege",
   "entity.dune_creatures.d_wolf": "D-Wolf",
-  "item.dune_creatures.d_wolf_spawn_egg": "Spawn-Ei: D-Wolf"
+  "item.dune_creatures.d_wolf_spawn_egg": "Spawn-Ei: D-Wolf",
+  "entity.dune_creatures.kulon": "Kulon",
+  "item.dune_creatures.kulon_spawn_egg": "Spawn-Ei: Kulon"
 }
