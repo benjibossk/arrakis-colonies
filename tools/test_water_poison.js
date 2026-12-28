@@ -38,7 +38,8 @@ let t = world()
 t.drink()
 assert.deepStrictEqual([t.item.count, t.w.run.length, t.w.rites], [1, 0, 0], 'the first use only warns')
 assert.deepStrictEqual(t.w.told, ['wkr.warn'])
-assert.ok(t.p.cooldown >= 20, 'a held button is not the second use')
+for (let i = 0; i < 100; i++) { t.w.time += 4; t.drink() }
+assert.deepStrictEqual([t.item.count, t.w.run.length, t.w.told.length, t.p.cooldown], [1, 0, 1, 0], 'a button held for twenty seconds is one use')
 t.w.time += t.g.WP.sure + 1
 t.drink()
 assert.deepStrictEqual([t.item.count, t.w.run.length], [1, 0], 'a warning long past warns again')
