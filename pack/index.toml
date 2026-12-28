@@ -16406,7 +16406,7 @@ hash = "1b78c608f48ddb1ca24e9aa2e6f8d5282e96a3b5325e578879997575d68b6602"
 
 [[files]]
 file = "kubejs/data/dune/structure/qanat_barrier_bridge.nbt"
-hash = "e778bf3d8f1db65389f76186a23a83d30d8d427cb86ef3fa1d557acefac3ba80"
+hash = "0adfe100f84c58a470049230f871aebd68b9a59bb9321a6ef0025dce78b6d538"
 
 [[files]]
 file = "kubejs/data/dune/structure/qanat_barrier_corner.nbt"
@@ -16422,7 +16422,7 @@ hash = "40694729b9114c566aa7c56b22e718071949d07e67369a1cebeb7f085e28dbf7"
 
 [[files]]
 file = "kubejs/data/dune/structure/qanat_barrier_ring.nbt"
-hash = "da7d7d5a9a52c8d30e228a894a160bbfd1946d7768b8c8184de6def84b5e24d0"
+hash = "199ff84502d60dddd765175a1db05788a6365dcf2c780f2a96101f717716fc77"
 
 [[files]]
 file = "kubejs/data/dune/structure/qanat_barrier_straight.nbt"
@@ -18662,7 +18662,7 @@ hash = "296cd527dd7ac2e11a8916de48fea0573afc1463a97dce1f28d201931faba2ec"
 
 [[files]]
 file = "kubejs/server_scripts/dune_breakers_engine.js"
-hash = "2b940a758705a25d873d18193ff5209e7e520cb482b153df1780c7f54ee678eb"
+hash = "e7c98984266ef6fd3388eab95df3d290462fe945cdacb03c4c7b82248b6b8a45"
 
 [[files]]
 file = "kubejs/server_scripts/dune_bug.js"

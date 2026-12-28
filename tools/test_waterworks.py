@@ -228,6 +228,15 @@ def main():
     for n, q in goals.items(): check(q in got, f'cistern: {n} cannot be reached')
     check(p(10, 8, 27) in walk(c, p(10, 4, 6)), 'cistern: who falls in the water cannot get back')
 
+    # a ladder needs a full face behind it: a pipe or a wall there and the game drops the ladder as it places the template
+    for k, b in T.items():
+        for (x, y, z), st in b.items():
+            if not name(st).endswith('ladder'): continue
+            dx, dz = {'south': (0, -1), 'north': (0, 1), 'east': (-1, 0), 'west': (1, 0)}[props(st)[1]['facing']]
+            back = name(b.get((x + dx, y, z + dz), 'minecraft:air'))
+            check(back != 'minecraft:air' and not any(w in back for w in ('pipe', 'pump', '_wall', 'slab', 'water', 'glass_pane', 'cogwheel', 'lantern', 'ladder', 'bars')),
+                  f'{k}: the ladder at {(x, y, z)} hangs on {back}')
+
     # the ring: closed, one can get in by jumping the gap of the bridge, and a dry length opens it
     ring = T['qanat_barrier_ring']
     check(held(ring, (12, 12)), 'ring: the barrier does not hold')

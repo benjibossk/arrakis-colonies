@@ -215,10 +215,10 @@ def bridge():
         v.set(x, 3, 3, C + 'cut_ochrum_brick_slab[type=top]')
         v.set(x, 3, 0, POL); v.set(x, 3, 4, POL)
     for x in (2, 5): post(v, x, 0); post(v, x, 4)
-    for y in (1, 2, 3):   # ladders out of the water, on both lips
+    for y in (1, 2, 3):   # ladders out of the water, on both lips, clear of the pipes of the pump behind
         wet = 'true' if y < 3 else 'false'
-        v.set(1, y, 1, f'{C}copper_ladder[facing=south,waterlogged={wet}]')
-        v.set(1, y, 3, f'{C}copper_ladder[facing=north,waterlogged={wet}]')
+        v.set(7, y, 1, f'{C}copper_ladder[facing=south,waterlogged={wet}]')
+        v.set(7, y, 3, f'{C}copper_ladder[facing=north,waterlogged={wet}]')
     return v
 
 
