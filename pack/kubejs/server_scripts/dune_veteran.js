@@ -393,6 +393,7 @@ function vetCard(s, p) {
   men.forEach(m => p.tell(TR('vet.line', vetCalled(m).color('gold'), TR('vet.trait.' + m.trait), vetState(m, day)).color('gray')))
   const row = []
   men.forEach((m, i) => { if (m.end != 'fallen') row.push(dvButton('vet.button.talk', 'green', '/dune_vet talk ' + (i + 1), TO('vet.name.' + m.key)), ' ') })
+  if (typeof trlFuneralRow == 'function') trlFuneralRow(s, p, row)   // dune_trail.js: the rites of the fallen
   dvTellraw(s, p, row.concat([dvButton('vet.button.wall', 'gray', '/dune_vet wall')]))
 }
 function vetWall(s, p) {
