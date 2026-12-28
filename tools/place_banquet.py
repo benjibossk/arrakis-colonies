@@ -1,8 +1,8 @@
-"""Kaitain: the banquet hall of the Landsraad. Two leaning walls of pale stone meet at a slot of light; a round window closes the north end,
+"""Kaitain: the banquet hall of the Landsraad. Two leaning walls of pale stone meet at a slot of light; a great round opening ringed in three steps stands at each end,
 and one long table stands on a round carpet. After the concept art "Dining Room Flashback" of the third film.
 Usage: python -X utf8 tools/place_banquet.py [outdir]
 Axes: x = 0 is the axis of symmetry, +z (south) is the entrance, y = 0 the ground layer, people stand at y = 1."""
-import math, os, random, sys
+import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, structlib
 from voxkit import V, AIR, fam
@@ -13,7 +13,7 @@ PALE, GRAY = fam(C + 'polished_cut_calcite'), fam(C + 'polished_cut_andesite')
 GLASS, PANE, GLOW = M + 'white_stained_glass', M + 'white_stained_glass_pane', M + 'ochre_froglight[axis=y]'
 FOOT, LEAN, TOP = 15.5, .72, 25          # half width at the floor, how much the walls lean, height
 END, OUT = 17.5, 21.                     # inner and outer face of the two end walls
-CY, R = 6., 6.                           # the round window
+CY, R = 8.5, 8.                          # the great round openings, one at each end
 NORM = math.hypot(1, LEAN)
 
 
@@ -55,17 +55,14 @@ def ends(v):
         def pal(x, y, z):
             r = math.hypot(x, y + .5 - CY)
             if r > R + 3.4: return GRAY if float(relief(np.float64(x + .5), np.float64(y + .5))) < -1.5 else STONE
-            return RIB if r < R + 1.2 else STEP if r < R + 2.3 else RIB
+            return PALE if r < R + 1.2 else GRAY if r < R + 2.3 else RIB
         v.sculpt(f, (-20, 0, min(15 * s, 24 * s), 20, TOP, max(15 * s, 24 * s)), pal)
-        rnd, z = random.Random(1965), 19 * s                                   # the lattice: an uneven screen of stone and light
-        for x in range(-7, 8):
-            for y in range(1, 13):
-                if v.get(x, y, z) not in (None, AIR) or math.hypot(x, y + .5 - CY) > R + .8: continue
-                door = s > 0 and (abs(x) < 4 and y < 5, abs(x) == 4 and y < 6 or abs(x) < 5 and y == 5)
-                if door and door[0]: continue                                  # the way in
-                solid = door and door[1] or rnd.random() < (.62 if x % 3 == 0 or y % 4 == 1 else .1)
-                v.set(x, y, z, STEP[0] if solid else PANE)
-        for y in range(12, TOP - 1):
+        for k in range(12):                                                    # the ring is left open: daylight comes in all round it
+            t = math.radians(30 * k)
+            x, y = round((R - 1.5) * math.sin(t)), int(CY + (R - 1.5) * math.cos(t))
+            if y > 1 and v.get(x, y, 19 * s) in (None, AIR): v.set(x, y, 19 * s, light(15))
+        z = 19 * s
+        for y in range(int(CY + R), TOP - 1):
             if v.get(0, y, z) in (None, AIR): v.set(0, y, z, GLASS)
 
 
