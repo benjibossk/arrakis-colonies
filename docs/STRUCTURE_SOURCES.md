@@ -20,6 +20,7 @@ Checked on 2026-12-22, for issue #28. Question: does anything we publish come fr
 | `fremen_ruins` | `tools/place_fremen_ruins.py` | new 2026-12-24, drawn from the production design of the third film: fan of buried slabs, towers, crevice, dark hall, tilted frame, lit chamber |
 | `carthag`, `harkonnen_fort`, `harkonnen_bunker`, `harkonnen_watchtower` | `tools/place_harkonnen.py` | redrawn 2026-12-24 from the films |
 | `giedi_factory`, `giedi_arena` | `tools/place_giedi.py` | redrawn / new 2026-12-24 |
+| `giedi_tram` | `tools/place_giedi_tram.py` | new 2026-12-28; aerial tram after the 1984 film (general traits only), two stations, no loot |
 | `caladan_keep`, `caladan_hamlet` | `tools/place_caladan.py` | redrawn 2026-12-24 from the films; same day: vaulted hearth, square piers and stone walls in the great hall of the keep; 2026-12-28 hamlet: grey stone gables with round claustra windows, stone smokehouse, slate roofs on smokehouse and well (triangular huts and their colours kept, see COLONY_REFERENCES) |
 | `kaitain_pavilion`, `kaitain_theatre` | `tools/place_kaitain.py` | redrawn / new 2026-12-24 |
 | `salusa_parade`, `salusa_prison` | `tools/place_salusa.py` | new 2026-12-24 |
