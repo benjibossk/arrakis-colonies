@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dune:block/wks_hiereg"
+    },
+    "facing=east": {
+      "model": "dune:block/wks_hiereg",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dune:block/wks_hiereg",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dune:block/wks_hiereg",
+      "y": 270
+    }
+  }
+}

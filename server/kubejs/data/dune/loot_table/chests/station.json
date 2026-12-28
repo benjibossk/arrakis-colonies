@@ -163,6 +163,68 @@
      ]
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Filmbook: Plants",
+         "author": "Arrakis",
+         "pages": [
+          "{\"translate\":\"dune.wks.plants.p1\"}",
+          "{\"translate\":\"dune.wks.plants.p2\"}",
+          "{\"translate\":\"dune.wks.plants.p3\"}"
+         ]
+        },
+        "minecraft:custom_name": "{\"translate\":\"dune.wks.book.plants\",\"italic\":false}"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 4
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Filmbook: Storms",
+         "author": "Arrakis",
+         "pages": [
+          "{\"translate\":\"dune.wks.storms.p1\"}",
+          "{\"translate\":\"dune.wks.storms.p2\"}",
+          "{\"translate\":\"dune.wks.storms.p3\"}"
+         ]
+        },
+        "minecraft:custom_name": "{\"translate\":\"dune.wks.book.storms\",\"italic\":false}"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 4
+    }
+   ]
   }
  ]
 }
