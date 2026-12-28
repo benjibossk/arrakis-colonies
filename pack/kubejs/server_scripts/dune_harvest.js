@@ -38,7 +38,11 @@ function harvSave(server, site) {
   server.persistentData.putString('harvest_site', JSON.stringify(harvMem))
 }
 
-function harvNext(server, delay) { server.persistentData.putDouble('harvest_next', campNow(server) + delay) }
+function harvNext(server, delay) {
+  // after a patrol, a harvest mind (dune_ixian.js) calls the next one sooner
+  if (delay >= HARV_REST[0] && typeof ixnHarvestRest == 'function') delay = ixnHarvestRest(server, delay)
+  server.persistentData.putDouble('harvest_next', campNow(server) + delay)
+}
 
 function harvAt(site, r) { return `${site.x + 12 + r[0]} ${site.g + r[1]} ${site.z + 12 + r[2]}` }
 
@@ -124,7 +128,9 @@ function harvWake(server, lvl, site, left) {
       site.way = Math.atan2(duneWakes.z(harvWakeId) - z, duneWakes.x(harvWakeId) - x)
       harvSave(server, site)
       let far = String(Math.round(Math.hypot(duneWakes.x(harvWakeId) - x, duneWakes.z(harvWakeId) - z) / 50) * 50)
-      harvHeard(server, site, HARV_HEAR).forEach(p => p.tell(TR('harvest.sign', direction(Math.cos(site.way), Math.sin(site.way)), far, String(Math.round(left / 120) / 10)).color('red')))
+      let sign = TR('harvest.sign', direction(Math.cos(site.way), Math.sin(site.way)), far, String(Math.round(left / 120) / 10)).color('red')
+      harvHeard(server, site, HARV_HEAR).forEach(p => p.tell(sign))
+      if (typeof ixnWorm == 'function') ixnWorm(server, sign)
     }
   }
   if (HARV_TRACK.some(m => left <= m && left > m - 20)) harvHeard(server, site, HARV_NEAR).forEach(p => {

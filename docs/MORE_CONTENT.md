@@ -1495,3 +1495,61 @@ is a command, once an era; Arrakeen and Carthag are sold at the same place. Thes
 
 Computed from guessed rates, not timed; waiting for the next day and repeated runs count for nothing. They are lower
 than the 4 / 6 / 1 / 6.5 of the plan.
+
+## The network of Kynes (built)
+
+Addition 5. `/dune_network`, closed until an operator writes `/dune_network on` (`off` takes everything back, `reset`,
+`reveal` and `test <seed>` are for operators). Rules in `dune_network_engine.js`, game side in `dune_network.js`, tests
+in `tools/test_network.js` and `tools/test_network_game.js` (a false server). **Not yet tried in the game.**
+
+**What is built.** Stations 2 to 8, each a small yard set on open sand, on a chain some 250 blocks apart. Each has a log,
+three instruments, a work bench and its own fault, drawn for the world. The player reads, puts real pieces of the pack or
+of Create on the marked beds, and pays two copper ingots and one redstone for a trial. A wrong trial says what went wrong.
+A repaired station gets a keeper, who tells what happened and gives one reading of the compass log; the player near it
+gets 24 solari once. Station 5 follows the planting rules already in the pack. Station 7 is held by three smugglers: buy
+the cutter, trade water for it or take it by force, after which their prices double. Station 8 is on no chart: two clues
+of the keepers and the needle of the paracompass find it. `/dune_network map` shows one more layer for each station; after
+three, the group chooses once between more green and one more spice blow. In era 3 the war stops one station, once.
+
+**Differences from the text above.** The stations are yards of our own, not the structures of the mod: only the first
+point of the chain looks for an `ecological_station`. The paracompass is the one the pack already has
+(`dune:wkd_paracompass`). Station 2 stands a block of white concrete for the dew collector. The relay of station 6 is
+judged by the height of a mast, not by three points found with the paracompass. In era 5 only the heading of the logs
+changes. No Fremen or House reaction to the choice beyond the message to all.
+
+**Hours, a guess and not a measure.** Some 2.5 km of walking and 5 to 15 minutes a station: **1 to 2 hours** for a first
+game, against 16.75 over the four profiles (5 to 6.5 for the builder and the explorer) in the forecast. A station is
+repaired once per world.
+
+**Known limits.** In peaceful difficulty the smugglers' guards vanish and the cutter is given.
+
+## Ixian machines under inspection (built)
+
+Addition 3. `/dune_ixian`, closed until an operator writes `/dune_ixian on` (`off` and `reset` take the people back;
+`test <machine>` and `test inspect` are for operators). Rules in `dune_ixian_engine.js`, game side in `dune_ixian.js`,
+test in `tools/test_ixian.js` (rules and a false server). **Not yet tried in the game.**
+
+**What is built.** The six machines of the table, with their suspicion. `/dune_ixian dealer` calls a dealer in relief;
+`buy` takes solari, plasteel and shigawire. The player puts a Create brass casing where they want, chooses the machine
+with `mount` and feeds it a shaft, a literjon and redstone in the order that machine wants, drawn for the world and the
+owner. The plate names one input which is not the first; a wrong input gives a symptom, empties the casing and burns one
+redstone. A sneaking click cuts the machine or wakes it. A broken casing gives the parts back to the owner. Suspicion is
+counted once per war day with the owner online, and the inspection is announced one day ahead: declare (a fine, half of
+the effect), hide, pay (twice with the same kind of inspector), or accuse a camp on which the owner holds a proof. The
+inspector goes from point to point round the machines, starting where the last one was found, hears a running machine
+and must see a cut one; glass does not hide, and Leto's guards see through one block. In the last age two thieves come
+instead. A found machine is sealed for three war days and the House loses standing. Nothing is destroyed.
+
+**Differences from the text above.** Parts come from the dealer only: no wreck and no prisoner's debt. No colony case
+of workers who saw too much. The weather mind gives the warning two minutes earlier, not the path. The loading hand
+loads from the owner's pockets on a click, it does not fill carts by itself. The counting eye writes a message, it gives
+no redstone signal, and reads the chest, barrel, shulker box or hopper beside it. Only machines in loaded ground, within
+64 blocks of the owner, make the searched site. The inspector moves by steps of one second rather than walking.
+
+**Hours, a guess and not a measure.** Six installs of a few minutes, hiding places and a few inspections: **1 to 2
+hours** of active play, plus the gathering of plasteel and shigawire, which is not counted here, against 12.75 over the
+four profiles (7.75 for the builder) in the forecast. The sources of parts and the colony cases, which carried 4 of
+those hours, are not built.
+
+**Known limits.** Hiding has not been tried in any real base. The inspector's sight is computed by the script: doors,
+slabs and other partial blocks stop it like full blocks.

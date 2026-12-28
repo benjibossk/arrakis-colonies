@@ -57,9 +57,12 @@ function deepBiome(lvl, x, z) {
 // ---------- Storms ----------
 function stormWarn(server, great, delay) {
   let d = server.persistentData
-  d.putInt('storm_warn', delay)
+  // a weather mind (dune_ixian.js) hears it first: the others are told at the usual time before the storm
+  let early = typeof ixnStormLead == 'function' ? ixnStormLead(server, great) : 0
+  d.putInt('storm_warn', delay + early)
+  d.putInt('storm_hush', early > 0 ? delay : 0)
   d.putBoolean('storm_great', great)
-  tellArrakis(server, TR(great ? 'storm.great_warn' : 'storm.warn').color(great ? 'red' : 'gold'))
+  if (early <= 0) tellArrakis(server, TR(great ? 'storm.great_warn' : 'storm.warn').color(great ? 'red' : 'gold'))
 }
 
 function stormStart(server) {
@@ -113,6 +116,12 @@ ServerEvents.tick(e => {
   } else if (typeof landsStormless == 'function' && landsStormless()) {
     // a battle of the lands is on (dune_lands_calm.js): the storm announced waits, and no other is announced
   } else if (warn > 0) {
+    let hush = d.getInt('storm_hush')
+    if (hush > 0 && warn - 10 <= hush) {
+      d.putInt('storm_hush', 0)
+      let great = d.getBoolean('storm_great')
+      tellArrakis(server, TR(great ? 'storm.great_warn' : 'storm.warn').color(great ? 'red' : 'gold'))
+    }
     if (warn <= 10) stormStart(server)
     else d.putInt('storm_warn', warn - 10)
   } else if (tick % 400 == 0 && stormPlayers(server).length > 0) {

@@ -32,7 +32,10 @@ function greenOf(cell) {
   return stage
 }
 // Stage of the region at x, z of Arrakis, 0 = desert
-function greenStage(server, x, z) { return greenOf(greenData(server).cells[greenKey(x, z)]) }
+function greenStage(server, x, z) {
+  // the region the group chose with the network of Kynes is one stage greener (dune_network.js)
+  return Math.min(3, greenOf(greenData(server).cells[greenKey(x, z)]) + (typeof netGreen == 'function' ? netGreen(server, x, z) : 0))
+}
 
 function greenCell(server, x, z) {
   const data = greenData(server), key = greenKey(x, z)
