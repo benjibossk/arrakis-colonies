@@ -160,7 +160,8 @@ test('a rocket always takes hold of a still target, from anywhere', () => {
   const api = game().api
   let stuck = 0
   for (let i = 0; i < 2000; i++) {
-    const c = api.brkCharge(5 + (i * 7919 % 4000) / 100, 64 + (i * 104729 % 1500) / 100, (i * 1299709 % 6000) / 100 - 30), aim = { x: 0.3, y: 65.1, z: 0.7 }
+    // real coordinates, far from 0: this is where the rounding shows
+    const aim = { x: 201.3 + i * 3.7, y: 107.1, z: -640.7 - i * 1.3 }, c = api.brkCharge(aim.x + 5 + (i * 7919 % 2500) / 100, aim.y + (i * 104729 % 900) / 100, aim.z + (i * 1299709 % 3000) / 100 - 15)
     let said = ''
     for (let t = 0; t < 200 && said != 'hit' && said != 'spent'; t++) said = api.brkStep(c, aim)
     if (said != 'hit') stuck++
