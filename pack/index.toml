@@ -17914,7 +17914,7 @@ hash = "763348eb59f068eef0bbc919ae09c180166975322fb579c775178f6152db32d4"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_land_polar.js"
-hash = "96c955eef431ef1358454b4f516bc20c792d717dd1a66be9a0d6ff5227f484bb"
+hash = "bed044e7f10cf90e797ef1e39e6d7145696a4618d137057d1cf494f20422c167"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_land_tabr.js"
