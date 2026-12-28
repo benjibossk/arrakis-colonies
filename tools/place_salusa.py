@@ -1,6 +1,6 @@
 """Salusa Secundus, the prison planet where the Sardaukar are made: the parade ground of a legion and a round prison held by its convicts.
 Usage: python -X utf8 tools/place_salusa.py [outdir] [salusa_parade] [salusa_prison]
-From the 2021 film: colossal leaning masses of wet dark stone, ranks drawn on the ground, a tribune over the troops, a cold white light in slots.
+From the 2021 film: a dark plateau under the rain, bare black rock, a parade floor with rank on rank, a faceted stand over the troops, a cold light in slits.
 Axes: x = 0 is the axis of symmetry, +z (south) is the entrance, y = 0 the ground layer, people stand at y = 1."""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -10,6 +10,7 @@ from voxkit import V, AIR, box, inter, plane, union, fam
 M = 'minecraft:'
 TILE, BRICK, POL = fam(M + 'deepslate_tiles'), fam(M + 'deepslate_bricks'), fam(M + 'polished_deepslate')
 RAW, TUFF, DARK, LINE = fam(M + 'cobbled_deepslate'), fam(M + 'polished_tuff'), M + 'polished_blackstone', M + 'polished_andesite'
+BASALT, BLACK = fam(M + 'smooth_basalt'), fam(M + 'blackstone')
 WALL, BARS, GLOW, PLANK = M + 'deepslate_tile_wall', M + 'iron_bars', M + 'sea_lantern', M + 'dark_oak_planks'
 STAIR = M + 'deepslate_tile_stairs'
 
@@ -33,29 +34,60 @@ def flight(v, xs, z, y, n, dz, solid=True):
             for j in (1, 2, 3): v.set(x, y + i + j, z + i * dz, AIR)
 
 
+def wave(x, z, k=1.0):
+    """Smooth value in -1..1, the same on every run."""
+    return (math.sin(x * .37 * k + z * .21 * k) + math.sin(x * .13 * k - z * .43 * k + 1.7) + math.sin((x + z) * .71 * k + 4.0)) / 3
+def crag(x, y, z):
+    """Bare wet rock: tilted beds of dark stone, no courses of a mason."""
+    bed = (y + int(2.5 * wave(x, z)) + x // 11) % 8
+    patch = wave(x + y, z - 2 * y, 1.4)
+    if bed == 5: return TUFF if patch < .2 else RAW
+    if bed in (1, 2): return RAW
+    return BASALT if bed > 5 and patch > .25 else BLACK if patch < -.35 else TILE if patch < .1 else RAW
+def outcrop(v, cx, cz, rx, rz, h):
+    """A bare knuckle of rock coming out of the plateau."""
+    for x in range(cx - rx - 1, cx + rx + 2):
+        for z in range(cz - rz - 1, cz + rz + 2):
+            if abs(x) > 32 or abs(z) > 28: continue
+            q = ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2 - .35 * wave(x, z, 2.3)
+            if q >= 1: continue
+            for y in range(1, int(h * (1 - q) ** .6 + 1.5 * wave(z, x, 3.1)) + 1): v.set(x, y, z, crag(x, y, z)[0])
+def pedestal(v, cz, h):
+    """The faceted stand in the middle of the ranks: eight faces that close as they rise, one man sees the whole legion from it."""
+    for y in range(1, h + 1):
+        r = 3.4 - 1.7 * min(1, y / (h - 2)) if y < h else 2.2
+        for x in range(-4, 5):
+            for z in range(-4, 5):
+                if max(abs(x), abs(z), (abs(x) + abs(z)) / 1.45) > r: continue
+                rib = x == 0 or z == 0
+                v.set(x, y, cz + z, M + 'polished_blackstone_bricks' if y == h else M + 'polished_basalt[axis=y]' if rib else POL[0])
+
 def parade():
     v = V()
     for x in range(-32, 33):
         for z in range(-28, 29):
-            b = POL[0] if x % 6 and z % 6 else BRICK[0]
-            if abs(x) <= 1: b = LINE if x else DARK                                  # the way to the tribune
-            elif z > -4 and abs(x) < 27 and (x % 5 == 0 and z % 4 == 0): b = LINE     # one mark for each soldier
-            elif z in (-4, 22) and abs(x) < 27 or abs(x) == 27 and z > -4 and z < 23: b = TUFF[0]
+            wet = wave(x, z, .8)
+            b = BLACK[0] if wet > .34 else M + 'smooth_basalt' if wet < -.42 else TILE[0] if x % 6 and z % 6 else BRICK[0]
+            squad = z > -2 and z < 22 and 3 <= abs(x) <= 25 and abs(x) not in (13, 14, 15) and z not in (9, 10, 11)
+            if abs(x) <= 1: b = DARK if x == 0 else POL[0]                            # the way to the tribune
+            elif squad and x % 2 == 0 and z % 3 == 0: b = LINE                        # one mark for each soldier, rank on rank
+            elif wet > .55 and abs(x) < 31 and abs(z) < 27 and (z > 22 or abs(x) > 26): b = M + 'water'   # the rain stays on the edges
             v.set(x, 0, z, b)
-    # the great mass, its higher heart, and the deep slots with their cold light
-    v.sculpt(union(leaning(-27, -28, 28, -13, 30), leaning(-9, -28, 10, -12, 46, .1, .05)), (-28, 1, -29, 28, 46, -12), rock)
-    for a in (13, 14, 17, 18, 21, 22):
-        for s in (1, -1):
-            for y in range(12, 27):
-                front = next((z for z in range(-11, -28, -1) if v.get(a * s, y, z) not in (None, AIR)), None)
-                if front is None: continue
-                for z in range(front, front - 3, -1): v.set(a * s, y, z, AIR)
-                v.set(a * s, y, front - 3, GLOW if y % 4 == 1 else DARK)
-    for y in range(26, 43):
-        front = next(z for z in range(-10, -28, -1) if v.get(0, y, z) not in (None, AIR))
-        for x in (-4, -3, 0, 3, 4):
-            for z in (front, front - 1): v.set(x, y, z, AIR)
-            v.set(x, y, front - 2, GLOW if y % 4 == 1 else DARK)
+    # the rock the barracks are cut into: a broken black ridge over the plateau, no windows but two long slits
+    for x in range(-29, 30):
+        edge = 1 if abs(x) < 24 else 1 - (abs(x) - 23) / 8
+        top = (21 + 5 * wave(x, 3, .55) + 2.5 * wave(x, 9, 1.9) + 4 * min(1, abs(x) / 20)) * edge
+        for z in range(-28, -10):
+            for y in range(1, int(top + 3 * wave(x, z, 1.6)) + 1):
+                front = -12.6 - .17 * y + 1.3 * wave(x, y, 1.3)
+                if z > front or z < -28 + .08 * y: continue
+                v.set(x, y, z, crag(x, y, z)[0])
+    for y in (18, 19):                                                               # the cold light of the command, deep in the rock
+        for x in range(-9, 10):
+            front = next((z for z in range(-10, -28, -1) if v.get(x, y, z) not in (None, AIR)), None)
+            if front is None: continue
+            for z in range(front, front - 3, -1): v.set(x, y, z, AIR if y == 19 else TILE[0])
+            if y == 19: v.set(x, y, front - 3, GLOW if x % 3 else DARK)
     # tribune: two piers, the slab at y=8, stairs up both sides, the pulpit of the chanter ahead
     for x in range(-8, 9):
         for z in range(-14, -5):
@@ -109,19 +141,18 @@ def parade():
     v.chest(14, 9, -22, 'west', 'salusa'); v.set(14, 9, -21, M + 'barrel[facing=up]')
     for x in (-9, 0, 9): v.set(x, 14, -21, lamp())
     v.banner(6, 11, -26, 'corrino', 0); v.set(6, 9, -26, PLANK); v.set(6, 10, -26, PLANK)
-    # the masses along the ground, lower and lower towards the way in
-    for i, (z1, z2, h) in enumerate(((-11, -2, 24), (0, 8, 18), (10, 17, 13))):
-        for s in (1, -1):
-            x1, x2 = (29, 33) if s > 0 else (-32, -28)
-            v.sculpt(inter(box(x1, 1, z1, x2, h, z2), plane(-s, .12, 0, (-s) * (x1 if s > 0 else x2) + .12), plane(0, .06, 1, z2 + .06), plane(0, .06, -1, -z1 + .06)), (-33, 1, z1 - 1, 33, h, z2), rock)
-            x = 28 * s + s; mid = (z1 + z2) // 2
-            v.fill(x, 4, mid, x + s, h - 4, mid, AIR); v.set(x + s, 4, mid, GLOW)
-    # two leaning blades at the way in
+    # the stand is one faceted block: sloped faces under the tribune, and the tall one among the ranks
+    for x1, x2 in ((4, 9), (-9, -4)):
+        v.sculpt(leaning(x1, -7, x2, -3, 6, .4, .3, 0), (x1 - 1, 1, -8, x2 + 1, 6, -2), lambda x, y, z: POL)
+    pedestal(v, 13, 11)
+    # bare rock around the plateau, lower towards the way in
     for s in (1, -1):
-        x1, x2 = (17, 25) if s > 0 else (-24, -16)
-        v.sculpt(inter(box(x1, 1, 23, x2, 26, 28), plane(s, .22, 0, s * (x2 if s > 0 else x1) + .22), plane(0, .08, 1, 28.08)), (-26, 1, 22, 26, 26, 28), rock)
+        outcrop(v, 31 * s, -10, 4, 9, 17 if s > 0 else 14)
+        outcrop(v, 30 * s, 4, 3, 6, 8)
+        outcrop(v, 31 * s, 16, 4, 5, 11 if s < 0 else 7)
+        outcrop(v, 21 * s, 26, 6, 3, 6)
     for s in (1, -1):
-        for z in (4, 14):
+        for z in (4, 19):
             v.set(5 * s, 1, z, BRICK[0]); v.set(5 * s, 2, z, WALL); v.set(5 * s, 3, z, lamp(False))
     v.mark(0, 1, 0, 'salusa_parade')
     for p in ((-10, 1, 0), (-5, 1, 0), (5, 1, 0), (10, 1, 0), (-10, 1, 8), (10, 1, 8), (-6, 9, -9), (6, 9, -9), (0, 1, -20), (12, 1, -20)): v.mark(*p, 'corrino_g')

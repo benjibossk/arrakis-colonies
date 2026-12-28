@@ -1,0 +1,29 @@
+{
+ "structures": [
+  {
+   "structure": "dune:giedi_tram",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 30,
+  "separation": 13,
+  "salt": 51031,
+  "clear_of": [
+   {
+    "set": "dune:giedi_sites",
+    "chunks": 5
+   },
+   {
+    "set": "dune:giedi_outpost",
+    "chunks": 3
+   }
+  ],
+  "ground": {
+   "radius": 32,
+   "max_rise": 8,
+   "min_y": -64
+  }
+ }
+}
