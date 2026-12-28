@@ -3,7 +3,6 @@
 // be bought back. Ignored for three days, the doctor turns at the next visit (a snooper still catches the dose).
 // persistentData 'wkp_suk' { player uuid: { state: 'ok'|'threat', next, until, gen } }. Our own rules.
 const WKP_SUK = { fee: 200, ransom: 150, rest: 6000, first: 72000, chance: 0.34, grace: 72000, immune: 6000, bed: 6 }
-const WKP_HOUSE = { atreides: 'atreides', harkonnen: 'harkonnen', corrino: 'corrino', fremen: 'fremen', bene_gesserit: 'benegesserit' }
 
 const wkpSukTrained = (s, p) => { const got = cmsLoad(s).got[String(p.uuid)]; return !!(got && got.infirmary) || p.persistentData.getBoolean('wkp_suk_grant') }
 
@@ -25,12 +24,12 @@ function wkpSukHire(s, p) {
   const gen = wkpNow(s)
   all[id] = { state: 'ok', next: gen + WKP_SUK.first, until: 0, gen: gen }
   wkpKeep(s, 'wkp_suk', all)
-  const house = WKP_HOUSE[getFaction(p)] || 'contrebande'
   const sukName = TO('wkp.suk.name')
-  sukName.insertion = `dune:${house}/healer`
+  sukName.insertion = 'dune:pnj/sukdoctor'   // the dress of the School, whatever the House that pays
   s.runCommandSilent(`execute in ${p.level.dimension} run summon minecraft:villager ${p.x} ${p.y} ${p.z} {NoAI:1b,Invulnerable:1b,PersistenceRequired:1b,Silent:1b,` +
     `VillagerData:{profession:"minecraft:nitwit",level:5,type:"minecraft:desert"},CustomName:'${JSON.stringify(sukName)}',CustomNameVisible:1b,Tags:["dune_wkp_suk","wkp_${id}","wkpg${gen}"]}`)
   p.tell(TR('wkp.suk.hired').color('green'))
+  p4KitGive(p)   // dune_props4.js
 }
 
 function wkpSukLeave(s, id, en) {
@@ -92,6 +91,7 @@ function wkpSukVisit(p, en) {
     wkpSukLeave(s, owner, en)
     return
   }
+  if (mine && p4SukKit(p)) return   // dune_props4.js: the medical kit
   if (Number(p.persistentData.getDouble('wkp_suk_rest')) > now) { p.tell(TR('wkp.suk.rest').color('gray')); return }
   p.persistentData.putDouble('wkp_suk_rest', now + WKP_SUK.rest)
   ;['wither', 'poison', 'nausea', 'weakness', 'blindness', 'hunger', 'slowness'].forEach(n => s.runCommandSilent(`effect clear ${p.username} minecraft:${n}`))

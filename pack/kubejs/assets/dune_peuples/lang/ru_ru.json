@@ -110,5 +110,9 @@
   "item.dune.swordmaster_hk_helmet": "Воротник: мастер клинка Харконненов",
   "item.dune.swordmaster_hk_chestplate": "Перевязь: мастер клинка Харконненов",
   "item.dune.swordmaster_hk_leggings": "Поножи: мастер клинка Харконненов",
-  "item.dune.swordmaster_hk_boots": "Сапоги: мастер клинка Харконненов"
+  "item.dune.swordmaster_hk_boots": "Сапоги: мастер клинка Харконненов",
+  "item.dune.suk_doctor_helmet": "Воротник врача Сук",
+  "item.dune.suk_doctor_chestplate": "Пальто врача Сук",
+  "item.dune.suk_doctor_leggings": "Пояс врача Сук",
+  "item.dune.suk_doctor_boots": "Сапоги врача Сук"
 }

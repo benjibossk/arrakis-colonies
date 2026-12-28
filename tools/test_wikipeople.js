@@ -15,7 +15,9 @@ function setup(house) {
   const api = F.boot(w, FILES, ['wkpOpenSeeker', 'wkpNestTick', 'wkpJson', 'wkpShoot', 'wkpMarks', 'wkpMarkTick', 'wkpSukTick', 'wkpSukHire', 'wkpSukHelp', 'wkpSukVisit', 'wkpLost', 'wkpKulonBuy', 'wkpKulonTick'], {
     Math: dice, HM: { MOTION_BLOCKING_NO_LEAVES: 0 }, directionKey: () => 'dir.0', cmsLoad: () => ({ got }),
     poisonSnoops: p => !!p.items['dune:snooper'], poisonStrike: p => poison.push(p.username),
-    smugNear: () => !!w.smuggler, getRep: () => w.rep || 0
+    smugNear: () => !!w.smuggler, getRep: () => w.rep || 0,
+    // the medical kit lives in dune_props4.js (tools/test_props4.js)
+    p4KitGive: p => { p.items['dune:suk_medical_kit'] = 1 }, p4SukKit: () => false
   })
   w.time = 1000
   api.s.overworld = () => ({ time: w.time })
@@ -128,9 +130,10 @@ test('suk: the commission, a bed and the fee are needed', () => {
   assert(said(p, 'wkp.suk.no_bed') && p.items['dune:solari'] === 500, 'bedrock is not a bed')
   const doc = hire(t, p)
   assert(doc && p.items['dune:solari'] === 300)
-  assert(t.sent.some(c => c.indexOf('"insertion":"dune:atreides/healer"') > 0), 'the doctor must be in relief')
+  assert(t.sent.some(c => c.indexOf('"insertion":"dune:pnj/sukdoctor"') > 0), 'the doctor must be in relief')
   t.g.wkpSukHire(t.api.s, p)
   assert(said(p, 'wkp.suk.already') && p.items['dune:solari'] === 300)
+  assert.strictEqual(p.items['dune:suk_medical_kit'], 1, 'the kit comes with the doctor')
 })
 test('suk: treats, rests, and the offer is made once', () => {
   const t = setup(), p = t.add('Paul', 0, 0)

@@ -57,6 +57,7 @@ StartupEvents.registry('item', e => {
   e.create('dune:stone_burner').displayName('Stone Burner').maxStackSize(1)
   e.create('dune:fusil_harkonnen').displayName('Harkonnen Dart Rifle').maxStackSize(1)
   e.create('dune:fusil_pistolet_harkonnen').displayName('Harkonnen Dart Pistol').maxStackSize(1)
+  e.create('dune:fusil_sardaukar').displayName('Sardaukar Gun').maxStackSize(1)
   e.create('dune:hunter_seeker').displayName('Hunter-Seeker').maxStackSize(16)
 })
 

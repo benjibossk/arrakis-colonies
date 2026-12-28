@@ -10,6 +10,8 @@ const FUSILS = {
   'dune:fusil_pistolet_harkonnen': { degats: 1.4, recharge: 8, munition: 'dunemm:dart' },
   'dune:fusil_maula': { degats: 1.3, recharge: 8, munition: 'dunemm:dart' },
   'dune:fusil_synoche': { degats: 1.8, recharge: 12, munition: 'dunemm:dart' },
+  // the Sardaukar gun: same damage a second as the Harkonnen rifle, in quicker and lighter darts
+  'dune:fusil_sardaukar': { degats: 1.2, recharge: 8, munition: 'dunemm:dart' },
   'dune:fusil_lasgun': { degats: 3, recharge: 40, munition: 'minecraft:redstone' }
 }
 

@@ -9,8 +9,8 @@ ServerEvents.recipes(e => {
 // the stillsuit hood stays on). Without that slot it is simply carried. ----------
 function p3Necklace(p) {
   try {
-    const inv = Java.loadClass('top.theillusivec4.curios.api.CuriosApi').getCuriosInventory(p).orElse(null)
-    const h = inv == null ? null : inv.getStacksHandler('necklace').orElse(null)
+    let inv = Java.loadClass('top.theillusivec4.curios.api.CuriosApi').getCuriosInventory(p).orElse(null)
+    let h = inv == null ? null : inv.getStacksHandler('necklace').orElse(null)
     return h == null || h.getSlots() < 1 ? null : h.getStacks()
   } catch (err) {
     console.warn('[dune] necklace slot: ' + err)

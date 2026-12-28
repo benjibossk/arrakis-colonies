@@ -254,9 +254,27 @@ def slip_tip(r):
     p.bloc(84, 38.8, 176, 41.2, .65, 'hk3')
 
 
+def fusil_sardaukar(r):
+    """Sardaukar gun: heavy ribbed stock, short black receiver, side drum, six short barrels in a bundle under two rings."""
+    p = Plan(r, 74, 100, 10)
+    p.bloc(0, 38, 12, 90, 2.3, 'hk3'); p.bloc(10, 41, 36, 85, 2.1, 'hk'); p.bloc(34, 44, 62, 79, 1.9, 'hk')
+    for i in range(5): p.bloc(16 + i * 9, 40 + i, 20 + i * 9, 87 - i * 2, 2.5 - i * .06, 'hk2')
+    p.bloc(56, 38, 152, 74, 2.4, 'hk'); p.bloc(60, 73, 148, 77, 2.6, 'or_'); p.bloc(70, 34, 150, 39, 1.8, 'hk3')
+    p.bloc(98, 22, 138, 35, 2.0, 'hk2')
+    for i in range(3): p.bloc(102 + i * 12, 19, 108 + i * 12, 23, 2.2 - i * .05, 'acier')
+    p.trait([(58, 40), (64, 24), (96, 24)], 4, .5, 'acier')
+    p.disque(118, 64, 34, 1.6, 'hk3', dx=1.6); p.disque(118, 64, 14, 1.0, 'acier', dx=2.2)
+    p.trait([(84, 74), (70, 118)], 15, 1.5, 'hk2'); p.trait([(82, 92), (102, 90), (108, 76)], 4, .5, 'acier')
+    p.bloc(150, 40, 158, 72, 2.8, 'hk3'); p.bloc(146, 70, 162, 80, 1.7, 'hk'); p.bloc(149, 78, 160, 108, 1.4, 'hk2')
+    for y, dx in ((43, -.45), (43, .45), (52, -.95), (52, .95), (61, -.45), (61, .45)): p.bloc(156, y, 236, y + 8, .75, 'acier', x=dx)
+    for x in (178, 214): p.bloc(x, 40, x + 8, 72, 2.9, 'hk')
+    p.bloc(232, 50, 240, 62, 1.0, 'acier2')
+
+
 ARMES = {'lame_rapiere': (rapiere, 36, 4), 'lame_slip_tip': (slip_tip, 18, 3.5), 'lame_harkonnen': (harkonnen, 24, 5), 'lame_sardaukar': (sardaukar, 33, 4), 'lame_atreides': (atreides, 32, 4), 'lame_kindjal': (kindjal, 21, 4),
          'lame_crys': (crys, 24, 6), 'lame_contrebande': (contrebande, 28, 3.5), 'lame_gom_jabbar': (gom_jabbar, 17, 4), 'fusil_maula': (maula, 20, 7.8), 'fusil_lasgun': (lasgun, 36, 8.5),
-         'fusil_harkonnen': (fusil_hk, 36, 10), 'fusil_pistolet_harkonnen': (pistolet_hk, 17, 2.5)}
+         'fusil_harkonnen': (fusil_hk, 36, 10), 'fusil_pistolet_harkonnen': (pistolet_hk, 17, 2.5),
+         'fusil_sardaukar': (fusil_sardaukar, 24, 7.4)}
 if __name__ == '__main__':
     assets, cli, srv = map(Path, sys.argv[1:4])
     for n, (f, lon, bas) in ARMES.items():

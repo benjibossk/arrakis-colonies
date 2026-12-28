@@ -110,5 +110,9 @@
   "item.dune.swordmaster_hk_helmet": "Kragen: Harkonnen-Schwertmeister",
   "item.dune.swordmaster_hk_chestplate": "Wehrgehänge: Harkonnen-Schwertmeister",
   "item.dune.swordmaster_hk_leggings": "Beinschutz: Harkonnen-Schwertmeister",
-  "item.dune.swordmaster_hk_boots": "Stiefel: Harkonnen-Schwertmeister"
+  "item.dune.swordmaster_hk_boots": "Stiefel: Harkonnen-Schwertmeister",
+  "item.dune.suk_doctor_helmet": "Kragen des Suk-Arztes",
+  "item.dune.suk_doctor_chestplate": "Mantel des Suk-Arztes",
+  "item.dune.suk_doctor_leggings": "Gürtel des Suk-Arztes",
+  "item.dune.suk_doctor_boots": "Stiefel des Suk-Arztes"
 }

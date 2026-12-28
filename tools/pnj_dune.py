@@ -258,6 +258,38 @@ def maitre(r, key, hair):
 def armsmaster(r): maitre(r, 'sm', 'cheveu')
 def armsmaster_hk(r): maitre(r, 'smh', 'hr_gris')
 
+# ---------- the Suk doctor of the player (dune_wikipeople_suk.js): long buttoned anthracite coat, straight collar, leather
+# chest piece, pale medical belt with small cases, long black hair and the diamond of the School worn as a brooch on the
+# collar (never a tattoo, never a ring). Films: the case belt of the 1984 doctor.
+MAT.update(sk_drap='2b2a2e', sk_drap2='1f1c1c', sk_cuir='442d28', sk_cuir2='241b17', sk_sangle='a6afb1', sk_boitier='7d868a',
+  sk_argent='d3d8da', sk_noir='16110f', sk_noir2='241b17', sk_losange='12161c')
+P.update(sk=dict(a='sk_drap', b='sk_drap2', c='sk_cuir', m='sk_argent', s='sk_cuir2', l='lueur_o', t='sk_drap', p='peau_c', n='sk_sangle'))
+def suk_doctor(r):
+    p = P['sk']; a, edge = p['a'], p['b']
+    H.nez(r, p); H.oreilles(r, p); T.coupe(r, 0, 'sk_noir')
+    # long black hair: nape and temples down to the shoulders, one heavier lock in front of the left shoulder
+    r.b('head', -4.6, -6.8, 3.3, 9.2, 9.2, 1.6, 'sk_noir'); r.lr('head', -4.9, -6.8, -2.2, 1.1, 7.4, 5.8, 'sk_noir')
+    r.b('head', 3.2, -1, -3.6, 1.7, 5.2, 1.4, 'sk_noir', (0, 0, -6)); r.b('head', 3.5, 4, -3.7, 1.3, 2.6, 1.2, 'sk_noir2', (0, 0, -3))
+    # straight high collar, closed
+    r.b('body', -4.3, -1.3, -2.8, 8.6, 2.1, 5.6, a, bord=edge); r.b('body', -.2, -1.2, -3.1, .4, 2, .4, edge)
+    # the diamond brooch on the collar: a silver rim around a dark stone
+    r.b('body', -3.1, .35, -3.6, 1.9, 1.9, .7, 'sk_argent', (0, 0, 45), (-2.15, 1.3, -3.25)); r.b('body', -2.65, .8, -3.95, 1, 1, .45, 'sk_losange', (0, 0, 45), (-2.15, 1.3, -3.7))
+    # coat body, buttoned off centre
+    r.b('body', -4.3, .6, -2.7, 8.6, 8.8, .6, a); r.b('body', -4.3, .6, 2.1, 8.6, 8.8, .6, a); r.b('body', -4.45, .7, -2.6, .7, 8.6, 5.2, a); r.b('body', 3.75, .7, -2.6, .7, 8.6, 5.2, a)
+    for y in (1.6, 3.4, 5.2, 7): r.b('body', 2.3, y, -3, .8, .8, .5, 'sk_argent')
+    # leather chest piece with two straps
+    r.b('body', -3.4, 2.9, -3.3, 5.4, 4.2, .8, 'sk_cuir', bord='sk_cuir2'); r.lr('body', -3.2, -.6, -3.15, 1, 3.7, .6, 'sk_cuir2')
+    # the pale medical belt and its cases
+    r.b('body', -4.7, 8.4, -3, 9.4, 1.6, 6, 'sk_sangle'); r.b('body', -.8, 8.2, -3.5, 1.6, 2, .7, 'sk_argent')
+    for x in (-4.2, -2.4, 1.4, 3): r.b('body', x, 9.2, -3.9, 1.4, 2.6, 1.2, 'sk_boitier', bord='sk_argent')
+    r.b('body', 4.5, 8.8, -1.6, 1.3, 3.4, 3.2, 'sk_cuir', (0, 0, -4), bord='sk_sangle')
+    # long coat tails, open in front, and the back panel
+    r.lr('body', -4.6, 10, -2.9, 4.3, 10.4, .9, a, anim='pan', force=.35, piv=(-2.4, 10, -2.6), bord=edge)
+    r.b('body', -4.6, 10, 2.2, 9.2, 10.6, .9, a, (3, 0, 0), (0, 10, 2.6), 'cape', bord=edge); H.cotes(r, a, 9.4, edge)
+    # sleeves with leather cuffs, high dark boots
+    r.lr('right_arm', -3.45, -2.5, -2.45, 4.9, 9.4, 4.9, a); r.lr('right_arm', -3.6, 6.4, -2.6, 5.2, 2, 5.2, 'sk_cuir', bord='sk_cuir2')
+    r.lr('right_leg', -2.35, 4.6, -2.35, 4.7, 7.5, 4.7, 'sk_drap2'); r.lr('right_leg', -2.55, 9.4, -2.8, 5.1, 2.7, 5.4, 'sk_cuir2')
+
 GENS = dict(choam_factor=(choam_factor, 'cf', 'civil', 0, 0), guild_agent=(guild_agent, 'gu', 'civil', 1, 0), planetologist=(planetologist, 'pl', 'civil', 1, 0),
   water_seller=(water_seller, 'ws', 'civil', 1, 0), worm_master=(worm_master, 'wm', 'garde', 1, 0), fremen_naib=(fremen_naib, 'na', 'noble', 1, 0),
   smuggler_boss=(smuggler_boss, 'ct', 'garde', 0, 0), smuggler_contact=(smuggler_contact, 'cb', 'civil', 0, 0), atreides_officer=(atreides_officer, 'at', 'garde', 0, 0),
@@ -265,7 +297,8 @@ GENS = dict(choam_factor=(choam_factor, 'cf', 'civil', 0, 0), guild_agent=(guild
   reverend_mother=(reverend_mother, 'bg', 'noble', 1, 1), sister_a=(sister_a, 'bg', 'civil', 0, 1), sister_b=(sister_b, 'bg', 'civil', 0, 1),
   gurney=(gurney, 'gy', 'garde', 0, 0), jamis=(jamis, 'ja', 'garde', 1, 0), farok=(farok, 'fa', 'civil', 1, 0), rabban=(rabban, 'hk', 'garde', 0, 0), baron=(baron, 'hk', 'noble', 0, 0),
   feyd=(feyd, 'hk', 'garde', 0, 0), fenring=(fenring, 'fe', 'noble', 0, 0), mentat_master=(mentat_master, 'me', 'civil', 0, 0),
-  armsmaster=(armsmaster, 'sm', 'garde', 0, 0), armsmaster_hk=(armsmaster_hk, 'smh', 'garde', 0, 0))
+  armsmaster=(armsmaster, 'sm', 'garde', 0, 0), armsmaster_hk=(armsmaster_hk, 'smh', 'garde', 0, 0),
+  suk_doctor=(suk_doctor, 'sk', 'civil', 0, 0))
 def job(nom): return nom.replace('_', '')  # the marker only accepts [a-z]+
 
 def peau(nom):
