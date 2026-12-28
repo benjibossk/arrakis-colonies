@@ -421,15 +421,28 @@ def shuttle():
 
 
 # ================================================================ atreides ================================================================
-HAWK = ('R.....R', 'RR.R.RR', '.RRRRR.', '..RRR..', '...R...')
+# Emblems drawn after the banners of the pack: white hawk on green (Atreides), black ram head on red (Harkonnen)
+HAWK = ('GGGGGGGGGGGGG',
+        'GWGGGGGGGGGWG',
+        'GWWGGGWWGGWWG',
+        'GWWWGWWGGWWWG',
+        'GGWWWGWGWWWGG',
+        'GWWWWWWWWWWWG',
+        'GGGWWWWWWWGGG',
+        'GGGGGWWWGGGGG',
+        'GGGGWWWWWGGGG',
+        'GGGGWGWGWGGGG',
+        'GGGGGGGGGGGGG')
+HAWK_PAINT = {'G': M + 'green_concrete', 'W': M + 'white_concrete'}
 def emblem(v, z, y, rows, blk):
     """Flat drawing on both flanks, top row at height y, centred on z."""
     for r, row in enumerate(rows):
         for i, c in enumerate(row):
             if c == '.': continue
+            paint = blk[c] if isinstance(blk, dict) else blk
             for X, d in ((40, 'west'), (-40, 'east')):
                 k = v.skin(X, y - r, z - len(row) // 2 + i, d)
-                if k: v.set(*k, blk)
+                if k: v.set(*k, paint)
 def atreides():
     """Atreides frigate: a long grey-green slab, blunt bow leaning over its chin, stepped spine, two swept fins."""
     F = 4; v = Ship('block_frigate_atreides', [4, 8, 12], 9000)
@@ -502,13 +515,26 @@ def atreides():
     for x in (-1, 1): v.leg(x * 5, -8, DARK, DARK[0], 1); v.leg(x * 6, 16, DARK, DARK[0], 1)
     for x in (-6, 6):
         k = v.skin(x, 10, -40, 'south'); v.set(*k, M + 'pearlescent_froglight')
-    emblem(v, 2, 12, HAWK, M + 'red_concrete')
+    emblem(v, 2, 13, HAWK, HAWK_PAINT)
     v.rooms = [('hold', 3, 5, 0), ('engine room', 0, 5, 18), ('mess', 1, 9, -18), ('quarters', 4, 9, 6), ('free cabin', 0, 9, 18)]
     return v
 
 
 # ================================================================ harkonnen ================================================================
-RAM = ('.RR...RR.', 'R..R.R..R', 'R.RRRRR.R', '.R.RRR.R.', '...RRR...', '....R....')
+RAM = ('.RRRRRRRRRRRRR.',
+       'RRRKKKRRRKKKRRR',
+       'RRKKKKKRKKKKKRR',
+       'RKKKRRKKKRRKKKR',
+       'RKKRRKKKKKRRKKR',
+       'RKKRKKKKKKKRKKR',
+       'RKKRKRKKKRKRKKR',
+       'RKKKKRKKKRKKKKR',
+       'RRKKRKKKKKRKKRR',
+       'RRRRRRKKKRRRRRR',
+       'RRRRRRKKKRRRRRR',
+       'RRRRRRRKRRRRRRR',
+       '.RRRRRRRRRRRRR.')
+RAM_PAINT = {'R': M + 'red_concrete', 'K': M + 'black_concrete'}
 def harkonnen():
     """Harkonnen frigate: a plated egg lying on its belly, a dark field of spheres on the breast, two ribbed rollers on the flanks."""
     F = 4; v = Ship('block_frigate_harkonnen', [4, 8, 16], 7000)
@@ -571,7 +597,7 @@ def harkonnen():
     v.seats('red', [(x, 9, z) for x in (6, 8) for z in (-7, -3)])
     for x in (-10, -9, 9, 10): v.set(x, 9, 7, IRON); v.set(x, 10, 7, M + 'polished_blackstone_wall')
     for x in (-3, 3): v.set(x, 9, 22, M + 'dark_oak_slab[type=top]'); v.seats('black', [(x, 9, 20)])
-    emblem(v, 5, 13, RAM, M + 'red_concrete')
+    emblem(v, 6, 17, RAM, RAM_PAINT)
     v.rooms = [('hold', 0, 5, -2), ('great cabin', 0, 9, -9), ('quarters', 0, 9, 12), ('tail room', 0, 9, 20)]
     return v
 
