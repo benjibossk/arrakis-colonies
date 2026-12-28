@@ -10,12 +10,12 @@ const BRK = {
   slow: 0.07,        // blocks per tick while it works through a field
   reach: 2.5,        // blocks from the target where the field slows it
   breach: 35,        // ticks spent in the field before it gives way
-  escape: 4,         // blocks: farther than this from the charge, the field is free again
-  life: 200,         // ticks, then the charge is spent
+  escape: 4,         // blocks: farther than this from the rocket, the field is free again
+  life: 200,         // ticks, then the rocket is spent
   cooldown: 60,      // ticks between two shots
   cut: 160,          // ticks without a shield (a soldier, a champion, a player); the Warden keeps his own delay
-  damage: 2,         // the charge itself
-  knockEvery: 5,     // ticks between two tries of the enemies to knock the charge down
+  damage: 2,         // the rocket itself
+  knockEvery: 5,     // ticks between two tries of the enemies to knock the rocket down
   knock: 0.05,       // chance of one try, per enemy close by (3 at most)
   knockRange: 3
 }
@@ -49,7 +49,7 @@ function brkAim(eye, look, points) {
 
 const brkCharge = (x, y, z) => ({ x: x, y: y, z: z, breach: false, age: 0, held: 0 })
 
-// One tick of a charge toward aim. 'fly', 'enter' (the field takes hold), 'breach', 'escape', 'hit' or 'spent'.
+// One tick of a rocket toward aim. 'fly', 'enter' (the field takes hold), 'breach', 'escape', 'hit' or 'spent'.
 function brkStep(c, aim) {
   if (++c.age > BRK.life) return 'spent'
   let d = brkDist(c, aim), said = c.breach ? 'breach' : 'fly'

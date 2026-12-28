@@ -1,15 +1,15 @@
 // Shield breakers and the enchantments against Dune foes, in the game. Settings and rules: dune_breakers_engine.js.
 // /dune_breakers on|off (operator), closed by default. Closed: the launcher does nothing, enchantments are the game's own,
-// nothing is capped or given. The launcher and the charge can still be crafted.
+// nothing is capped or given. The launcher and the rocket can still be crafted.
 //
-// The charge is slow: a field stops what is fast. It flies to the locked target, slows at the field, and takes its time to
+// The rocket is slow: a field stops what is fast. It flies to the locked target, slows at the field, and takes its time to
 // cross it. During that time the wearer can step away, a player can strike it down, enemies close by can knock it down.
 // Then the shield is off for a while, for everyone who fights: the Warden, a champion, a soldier, one side of a house shield.
 
 const BRK_HARD = Java.loadClass('fr.dune.pillards.Durete')
 const BrkBox = Java.loadClass('net.minecraft.world.phys.AABB')
 
-let brkShots = []        // the charges in flight
+let brkShots = []        // the rockets in flight
 let brkReady = false     // the Java side knows the switch
 let brkSerial = 0
 
@@ -100,7 +100,7 @@ function brkTarget(p) {
   return { why: 'brk.no_target' }
 }
 
-// ---------- the charge ----------
+// ---------- the rocket ----------
 function brkSpawn(level, c) {
   const body = level.createEntity('minecraft:item_display')
   body.mergeNbt('{item:{id:"dune:slow_charge",count:1},item_display:"none",teleport_duration:2,brightness:{sky:12,block:12}}')
@@ -147,7 +147,7 @@ const brkFx = (k, id, at, spread, speed, count) => k.level.server.runCommandSile
 const brkHear = (k, sound, volume, pitch) => soundAt(k.level, k.c.x.toFixed(1), k.c.y.toFixed(1), k.c.z.toFixed(1), sound, 'hostile', volume, pitch)
 const brkTellOwner = (k, key, color) => k.owner.setStatusMessage(TR(key).color(color))
 
-// The enemies close enough to swat the charge
+// The enemies close enough to swat the rocket
 function brkEnemies(k) {
   if (k.dome || k.target.isPlayer()) return 0
   let n = 0
@@ -184,7 +184,7 @@ function brkArrive(k) {
   brkTellOwner(k, 'brk.down', 'gold')
 }
 
-// One tick; false once the charge is gone
+// One tick; false once the rocket is gone
 function brkFly(k) {
   const t = k.target, c = k.c
   if (t && (!t.alive || t.isRemoved() || String(t.level.dimension) != String(k.level.dimension))) return false
@@ -206,7 +206,7 @@ function brkFly(k) {
     brkTellOwner(k, 'brk.entering', 'aqua')
   }
   if (c.breach) {
-    // the sign that can be seen and heard: a hiss, and the field sparking around the charge
+    // the sign that can be seen and heard: a hiss, and the field sparking around the rocket
     if (c.age % 4 == 0) { brkFx(k, 'minecraft:electric_spark', c, 0.3, 0.1, 8); brkFx(k, 'minecraft:dust{color:[0.3,0.6,1.0],scale:1.2}', c, 0.5, 0, 10) }
     if (c.age % 6 == 0) brkHear(k, 'minecraft:block.fire.extinguish', 1.2, 1.4 + c.held / BRK.breach / 2)
     if (c.held % BRK.knockEvery == 0 && said != 'hit' && brkKnock(brkEnemies(k), Math.random())) {

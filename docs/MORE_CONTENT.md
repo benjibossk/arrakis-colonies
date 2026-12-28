@@ -1634,9 +1634,9 @@ slabs and other partial blocks stop it like full blocks.
 
 **Switch.** `/dune_breakers on|off` (operator), closed by default. Closed: the launcher says it is not enabled, nothing is capped or given. Settings are at the top of `server_scripts/dune_breakers_engine.js`; test: `node tools/test_breakers.js`.
 
-**The launcher** (`dune:slow_launcher`, 64 shots) and the **slow charge** (`dune:slow_charge`, two per craft) are made on Create mechanical crafters. *Ours*: a shield stops what is fast and lets what is slow through (W), so the charge slows to 0.07 block a tick at 2.5 blocks from the wearer, hisses and sparks for about two seconds, then breaks the shield.
+**The Fremen Rocket Launcher** (`dune:slow_launcher`, 64 shots) and the **Slow Rocket** (`dune:slow_charge`, two per craft) are made on Create mechanical crafters. *Ours*: a shield stops what is fast and lets what is slow through (W), so the rocket slows to 0.07 block a tick at 2.5 blocks from the wearer, hisses and sparks for about two seconds, then breaks the shield. *Ours* too, not from the wiki: it is a Fremen design that others copy, so every House can make it.
 
-- Against it: step more than 4 blocks from the charge (it has to cross again), punch it, or let the enemies close by swat it (5 % a try for each, 3 at most, one try every 5 ticks).
+- Against it: step more than 4 blocks from the rocket (it has to cross again), punch it, or let the enemies close by swat it (5 % a try for each, 3 at most, one try every 5 ticks).
 - It works on a soldier or champion with a shield (8 s; a champion only for its challengers), on the Warden (his own 10 s), on a player of another side when PvP is on, and on one side of a house shield that is not yours (12 s, the usual overload). 2 damage, no block broken. Nothing is spent without a target.
 - It is one more way in: the slow blade, the lasgun and the hunter-seeker work as before.
 
