@@ -13,7 +13,8 @@ M = 'minecraft:'
 STONE, BRICK, AND, TILE = fam(M + 'stone_bricks'), fam(M + 'deepslate_bricks'), fam(M + 'polished_andesite'), fam(M + 'deepslate_tiles')
 TUFF, SMOOTH, MOSS, CHIS = fam(M + 'polished_tuff'), M + 'smooth_stone', M + 'moss_block', M + 'chiseled_stone_bricks'
 POST, WATER, RED, PLANK, SHELF = M + 'stone_brick_wall', M + 'water[level=0]', M + 'red_carpet', M + 'dark_oak_planks', M + 'bookshelf'
-GLASS, GLOW = M + 'gray_stained_glass', M + 'ochre_froglight[axis=y]'
+GLASS, GLOW = M + 'white_stained_glass', M + 'ochre_froglight[axis=y]'
+CALCITE, DIORITE = M + 'calcite', M + 'polished_diorite'
 T, CX, CZ = 7, 0, 6            # height of the terrace, centre of the cloister
 
 
@@ -28,8 +29,8 @@ def dark(x, y, z): return AND if y % 9 == 0 else TILE if y % 9 in (1, 8) else BR
 
 
 def ribbed(x, y, z):
-    """Blue-black wall in thin level courses, as in the office of the Reverend Mother."""
-    return (M + 'polished_blackstone', TILE[0], M + 'polished_deepslate', TILE[0])[y % 4]
+    """Pale stone in thin level courses: the school is dim outside and light within."""
+    return (CALCITE, DIORITE, CALCITE, SMOOTH)[y % 4]
 
 
 def dome(v, cx, cy, cz, R, k=1.0, cut=None, arches=()):
@@ -141,15 +142,17 @@ def school():
             for z in range(-12, 25): v.set(x * s, F + 10, z, AND[0])
         for z, R in ((-5.5, 6.6), (6.5, 7.8), (18.5, 6.6)): dome(v, 28.5 * s + (1 if s < 0 else 0), F + 10, z, R, 1.1)
         for x in range(23, 34):
-            for z in range(-11, 24): v.set(x * s, T, z, PLANK if s < 0 else (TILE[0] if (x + z) % 2 else AND[0]))
+            for z in range(-11, 24): v.set(x * s, T, z, SMOOTH if s < 0 else (DIORITE if (x + z) % 2 else AND[0]))
     # tall slits: hall to the south, wings to the cloister and outside
     def slit(x, z, y1, y2, dx, dz):
         """Cuts the wall from inside to outside, one pane deep in it."""
         for i in range(0, 4):
             for y in range(y1, y2 + 1): v.set(x + dx * i, y, z + dz * i, GLASS if i == 1 else AIR)
-    for x in (-11, -8, -5, 5, 8, 11): slit(x, -18, F + 3, F + 11, 0, 1); slit(x, -31, F + 5, F + 11, 0, -1)
+    for x in (-11, -8, -5, 5, 8, 11):
+        for w in (0, 1 if x > 0 else -1): slit(x + w, -18, F + 3, F + 11, 0, 1); slit(x + w, -31, F + 4, F + 11, 0, -1)
     for z in range(-8, 24, 4):
-        for s in (1, -1): slit(22 * s, z, F + 2, F + 6, -s, 0); slit(34 * s, z, F + 2, F + 6, s, 0)
+        for s in (1, -1):
+            for w in (0, 1): slit(22 * s, z + w, F + 2, F + 7, -s, 0); slit(34 * s, z + w, F + 2, F + 7, s, 0)
     for z in range(-10, 23, 4):                                  # buttresses between the slits
         for s in (1, -1): v.fill(19 * s, F, z, 19 * s, F + 6, z, STONE[0]); v.set(19 * s, F + 7, z, st(STONE[1], 'east' if s > 0 else 'west'))
     # doors: a recessed portal for the hall, one for each wing
@@ -175,7 +178,7 @@ def school():
                 elif solid(x, y, z) and not (abs(x) < 4 and z == -18): v.set(x, y, z, ribbed(x, y, z))
     for x in range(-12, 13):                                     # ceiling with three oval wells of light, each in a hanging shell
         for z in range(-30, -18):
-            v.set(x, F + 13, z, TILE[0])
+            v.set(x, F + 13, z, SMOOTH)
             for c in (-8, 0, 8):
                 q = math.hypot((x - c) / 2.6, (z + 24.5) / 4.1)
                 if q <= 1: v.set(x, F + 13, z, M + 'white_stained_glass'); v.set(x, F + 14, z, M + 'sea_lantern' if (x + z) % 2 else M + 'quartz_block')
@@ -184,14 +187,15 @@ def school():
     for x in range(-12, 13):                                     # rings in the floor round the table
         for z in range(-30, -18):
             q = math.hypot(x, z + 23)
-            v.set(x, T, z, AND[0] if 4.5 < q <= 5.5 or 8.5 < q <= 9.5 else M + 'polished_deepslate' if int(q) % 2 else TILE[0])
+            v.set(x, T, z, AND[0] if 4.5 < q <= 5.5 or 8.5 < q <= 9.5 else DIORITE if int(q) % 2 else SMOOTH)
     for z in (-27, -26, -20, -19, -18, -17): v.set(0, F, z, RED)
     for x in range(-3, 4):
         for z in (-30, -29): v.set(x, F, z, AND[0])
         v.set(x, F, -28, st(AND[1], 'north'))
     v.set(0, F + 1, -30, st(M + 'dark_oak_stairs', 'north')); v.set(0, F + 1, -29, RED)
     for x in (-2, 2): v.set(x, F + 1, -30, POST); v.set(x, F + 2, -30, lamp(False))
-    for x in (-1, 0, 1): v.fill(x, F + 2, -30, x, F + 5, -30, M + 'black_wool') if x else None
+    for x in range(-2, 3):                                       # the tall white window behind the Reverend Mother
+        for y in range(F + 3, F + 11 - abs(x) // 2): v.set(x, y, -31, GLASS); v.set(x, y, -32, M + 'sea_lantern')
     v.banner(-5, F, -30, 'bene_gesserit', 0); v.banner(5, F, -30, 'bene_gesserit', 0)
     for x in range(-2, 3):                                       # the round table: dark petals under a carved ring
         for z in range(-25, -20):
@@ -210,7 +214,7 @@ def school():
             R = 4.8 if z in (2, 10) else 5.5
             for a in range(-5, 6):
                 for y in range(F, F + 8):
-                    if math.hypot(a, max(0, y - F - 2)) > R and v.get(28 * s + a, y, z) == AIR: v.set(28 * s + a, y, z, AND[0] if R > 5 else TILE[0])
+                    if math.hypot(a, max(0, y - F - 2)) > R and v.get(28 * s + a, y, z) == AIR: v.set(28 * s + a, y, z, CALCITE if R > 5 else DIORITE)
     # west wing: the dormitory of the acolytes; east wing: the library
     for i, z in enumerate(range(-10, 23, 3)):
         if z in (5, 8): continue
@@ -225,6 +229,7 @@ def school():
         if 3 < z < 9: continue
         for x in (*range(25, 28), *range(30, 33)): v.fill(x, F, z, x, F + 3, z, SHELF)
         v.set(24, F, z, PLANK); v.set(33, F, z, PLANK)
+        v.set(24, F + 1, z, lamp(False)); v.set(33, F + 1, z, lamp(False))
     v.fill(26, F, 5, 30, F, 7, M + 'dark_oak_slab[type=top]'); v.set(28, F + 1, 6, lamp(False)); v.set(27, F, 9, M + 'lectern[facing=south]')
     v.chest(33, F, 6, 'west', 'wallach'); v.chest(-33, F, 6, 'east', 'wallach')
     # the tapering tower, west of the hall: ledges closer and closer, a room on top
@@ -294,12 +299,46 @@ def school():
         for x in range(14, 17):
             v.set(x * s, F, 27, MOSS); v.set(x * s, F, 28, MOSS)
         v.set(5 * s, F, -13, CHIS); v.set(5 * s, F + 1, -13, POST); v.set(5 * s, F + 2, -13, lamp(False))
+    line_rooms(v)
+    mossy_wall(v)
     v.mark(0, F, -10, 'wallach_school')
     for p in ((-7, 1, CZ + 2, 'bg_sister'), (7, 1, CZ + 3, 'bg_sister'), (-12, F, -12, 'bg_sister'), (12, F, -12, 'bg_sister'), (-28, F, 4, 'bg_sister'), (28, F, 3, 'bg_sister'), (0, F + 1, -28, 'bg_mother')): v.mark(*p)
     return v
 
 
 SIDE4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+ROOMS = ((-12, T + 1, -30, 12, T + 13, -19), (-33, T + 1, -11, -23, T + 8, 23), (23, T + 1, -11, 33, T + 8, 23), (23, T + 1, -28, 29, 36, -22))
+
+
+def line_rooms(v):
+    """Every stone face that looks into a room is turned to pale stone."""
+    dull = {t[0] for t in (STONE, BRICK, AND, TILE)}
+    for x1, y1, z1, x2, y2, z2 in ROOMS:
+        for x in range(x1 - 1, x2 + 2):
+            for y in range(y1, y2 + 2):
+                for z in range(z1 - 1, z2 + 2):
+                    if v.get(x, y, z) not in dull: continue
+                    if any(x1 <= x + a <= x2 and y1 <= y + b <= y2 and z1 <= z + c <= z2 and v.get(x + a, y + b, z + c) in (None, AIR)
+                           for a, b, c in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))):
+                        v.set(x, y, z, (CALCITE, DIORITE, CALCITE, SMOOTH)[y % 4])
+
+
+def mossy_wall(v):
+    """The south face of the terrace: a pale band cut with tapered niches, and moss climbing from the plain."""
+    for x in range(-35, 36):
+        if abs(x) < 10: continue
+        for y in range(1, T):
+            z = next((z for z in range(37, 20, -1) if v.get(x, y, z) not in (None, AIR)), None)
+            if z is None: continue
+            moss = y <= 1 + rough(x, 3, x) % 4
+            if x % 3 == 0 and y in (3, 4, 5): v.set(x, y, z, AIR); v.set(x, y, z - 1, DIORITE)
+            elif moss: v.set(x, y, z, MOSS if rough(x, y, z) < 4 else M + 'mossy_stone_bricks')
+            elif y > 1: v.set(x, y, z, CALCITE if y == 5 else DIORITE if rough(x, y, z) < 9 else STONE[0])
+    for k in range(360):                                          # and the foot of the cloister, where the damp stays
+        t = math.radians(k)
+        for y in (2, 3):
+            x, z = round(math.sin(t) * 14), CZ + round(math.cos(t) * 14)
+            if rough(x, y, z) < 5 and v.get(x, y, z) not in (None, AIR): v.set(x, y, z, M + 'mossy_stone_bricks')
 MAKERS = {'wallach_school': school}
 if __name__ == '__main__':
     structlib.OUT = sys.argv[1] if len(sys.argv) > 1 else 'server/kubejs/data/dune/structure'

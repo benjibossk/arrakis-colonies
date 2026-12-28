@@ -32,7 +32,7 @@ EZ = -33                                    # centre of the ship
 
 def rough(x, y, z): return (x * 7 + y * 11 + z * 3 + (x * z) % 5) % 13
 def courses(x, y, z): return STONE if y % 2 else AND
-def ribbed(x, y, z): return (BLACK[0], TILE[0], DEEP[0], TILE[0])[y % 4]
+def ribbed(x, y, z): return (M + 'calcite', M + 'polished_diorite', M + 'calcite', SMOOTH)[y % 4]        # pale stone inside, grey outside
 
 
 def domes(X, Y, Z):
@@ -107,19 +107,19 @@ def build():
                 if TZ1 <= z <= TZ2 - 1:
                     d = min(d, math.hypot(x, y + .5 - AXIS) - (TUBE - .8 if z % 4 == 0 else TUBE))
                 if y == 0:
-                    if d < .6: v.set(x, 0, z, BLACK[0] if (x + z) % 7 else DEEP[0])
+                    if d < .6: v.set(x, 0, z, M + 'polished_diorite' if (x + z) % 7 else AND[0])
                 elif d < 0: v.set(x, y, z, AIR); hollow.add((x, y, z))
     def outside(x, y, z): return any((q not in hollow) and v.get(*q) in (None, AIR) for q in ((x + 1, y, z), (x - 1, y, z), (x, y + 1, z), (x, y, z + 1), (x, y, z - 1)))
     for x, y, z in hollow:                       # the skin of the rooms only, so that the domes stay grey outside
         for i, j, k in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
             p = (x + i, y + j, z + k)
-            if p[1] > 0 and v.get(*p) not in (None, AIR) and not outside(*p): v.set(*p, TUFF[0] if TZ1 <= p[2] <= TZ2 - 1 and p[2] % 4 == 0 and abs(p[0]) < 7 else ribbed(*p))
+            if p[1] > 0 and v.get(*p) not in (None, AIR) and not outside(*p): v.set(*p, AND[0] if TZ1 <= p[2] <= TZ2 - 1 and p[2] % 4 == 0 and abs(p[0]) < 7 else ribbed(*p))
     # a pale ring around each passage of the great room, a flattened one above the great door
     for a, b in LINKS[:7]:
         for x in range(-15, 16):
             for z in range(7, 38):
                 for y in range(1, 7):
-                    if -1.1 < math.sqrt(x * x + (y - .5) ** 2 + (z - 22) ** 2) - 14.5 < 1.2 and LINK <= passage(a, b, x, y, z) < LINK + 1.1: v.set(x, y, z, TUFF[0])
+                    if -1.1 < math.sqrt(x * x + (y - .5) ** 2 + (z - 22) ** 2) - 14.5 < 1.2 and LINK <= passage(a, b, x, y, z) < LINK + 1.1: v.set(x, y, z, M + 'smooth_quartz')
 
     # ---- pointed arches at the feet of the domes; open ones are ways in
     def arches(name, facing, offs, h, way=False):
@@ -156,7 +156,7 @@ def build():
             r = math.hypot(x, z - cz)
             if r > 13.6: continue
             k = int(r + .5)
-            v.set(x, 0, z, TUFF[0] if k in (5, 8, 11) else M + 'chiseled_deepslate' if k == 4 else DEEP[0] if k in (12, 13) else BLACK[0])
+            v.set(x, 0, z, TUFF[0] if k in (5, 8, 11) else M + 'chiseled_tuff' if k == 4 else AND[0] if k in (12, 13) else M + 'polished_diorite')
             if k in (9, 10) and abs(x) > 2 and abs(z - cz) > 2: v.set(x, 0, z, WATER)
             if r < 3.7:
                 a = math.degrees(math.atan2(z - cz, x)) % 45
