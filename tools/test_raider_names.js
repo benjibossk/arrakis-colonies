@@ -18,6 +18,8 @@ const table = (src, file, name) => {
 // the names a script writes with a variable: [file, what is written, the keys it stands for]
 const WRITTEN = [
   ['dune_camps.js', 'dune.npc.${f}_captain', src => { const c = table(src, 'dune_camps.js', 'DUNE_CAMPS'); return Object.keys(c).filter(f => c[f].chief).map(f => `dune.npc.${f}_captain`) }],
+  // the opponents of the ladder of blades: the lines of dune_blade.js which added() reads
+  ['dune_blade.js', '${k.name}', src => added({ 'dune_blade.js': src['dune_blade.js'] })],
   ['dune_champions.js', 'dune.champ.name.${k}', src => Object.keys(table(src, 'dune_champions_engine.js', 'CHAMPIONS')).map(k => 'dune.champ.name.' + k)],
   ['dune_duel.js', '${k.name}', src => Object.values(table(src, 'dune_duel.js', 'DUELS')).map(d => d.name).concat(added(src))],
   ['dune_imperium.js', 'entity.dune.sardaukar_${m.rank}', src => table(src, 'dune_imperium.js', 'SARDAUKAR_SQUAD').map(m => 'entity.dune.sardaukar_' + m.rank)]
@@ -33,7 +35,7 @@ const added = src => {
   return out
 }
 // where a raider is called, and how many times in each script
-const PLACES = { 'dune_boss.js': 1, 'dune_camps.js': 2, 'dune_case.js': 1, 'dune_champions.js': 1, 'dune_duel.js': 1, 'dune_enfeil.js': 1, 'dune_imperium.js': 1 }
+const PLACES = { 'dune_blade.js': 1, 'dune_boss.js': 1, 'dune_camps.js': 2, 'dune_case.js': 1, 'dune_champions.js': 1, 'dune_duel.js': 1, 'dune_enfeil.js': 1, 'dune_imperium.js': 1 }
 const RAIDER = /summon (?:minecolonies:|\$\{DUEL_TYPE\})/g
 
 function names(src) {
