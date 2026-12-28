@@ -103,6 +103,10 @@ function landsFirm(s, op, near) {
     site.looks = (site.looks || 0) + 1
     if (spots.every(q => campRelief(level, q.x, q.z) <= LANDS_ROUGH)) {
       if (!landsWays(op.land, c).every(way => landsWalk(high, way))) break // one site walked each second
+      // what the land builds must have its place too
+      let fits = landsHook(op).build ? lndbFits(s, op, c) : true
+      if (fits === null) { site.looks--; if (first) return; continue }
+      if (!fits) continue
       delete c.looks
       c.firm = true
       op.site = c
@@ -115,6 +119,9 @@ function landsFirm(s, op, near) {
   if (site.looks >= LANDS_LOOKS) landsMove(s, op, near)
 }
 function landsRaise(s, op) {
+  // a land that builds brings its own flags (dune_lands_build.js), unless it says that it keeps the usual ones
+  if (landsHook(op).build) lndbRaise(s, op)
+  if (landsHook(op).build && !landsHook(op).keepFlags) return
   landsFlags(op).forEach((at, i) => {
     if (op.site.built[i] || !fieldLoaded(s, at.x - 8, at.z - 8) || !fieldLoaded(s, at.x + 8, at.z + 8)) return
     op.site.built[i] = true
@@ -125,6 +132,9 @@ function landsRaise(s, op) {
 // Flags and walls go the way of the outposts: when their ground is loaded, from the top, and only what is still ours
 function landsClear(s, op) {
   if (!op.blocks.length) return
+  // the floors go from under whoever stands on them
+  if (landsHook(op).build && op.site) joueurs(s).filter(p => String(p.level.dimension) == FRONT_DIM && Math.hypot(p.x - op.site.x, p.z - op.site.z) < 70)
+    .forEach(p => s.runCommandSilent(`effect give ${p.username} minecraft:slow_falling 60 0 true`))
   const posts = outpostGet(s)
   posts.rubble = posts.rubble.concat(op.blocks)
   op.blocks = []
@@ -171,11 +181,17 @@ function landsTable(s, p) {
   })
   landsTold(d, house).forEach(a => landsAsk(s, p, a))
 }
+function landsGain(s, p, op, plan) {
+  const st = warGet(s), prize = landsPrize(st, op.house, op.land, warFoes(st, op.house)), what = TR(landsTx(op.land, 'gain', plan))
+  if (prize == 'hold') p.tell(TR('lnd.prizegain.hold', what, Math.round(LANDS_HELD[plan] / 2)).color('gray'))
+  else if (prize == 'pass') p.tell(TR('lnd.prizegain.pass', what).color('gray'))
+  else p.tell(TR('lnd.gain', what, LANDS_HELD[plan]).color('gray'))
+}
 function landsPlans(s, p, op) {
   p.tell(TR('lnd.choose').color('gold'))
   LANDS_RULES[op.land].plans.forEach(plan => {
     p.tell(TR(landsTx(op.land, 'plan', plan)).color(op.plan == plan ? 'green' : 'yellow'))
-    p.tell(TR('lnd.gain', TR(landsTx(op.land, 'gain', plan)), LANDS_HELD[plan]).color('gray'))
+    landsGain(s, p, op, plan)
   })
   landsFact(p, op)
   // The talk screen puts every button under all the text: the card stays short, so that they are in view
@@ -190,7 +206,7 @@ function landsLook(s, p, plan) {
   p.tell(TR(landsTx(op.land, 'plan', plan)).color('gold'))
   p.tell(TR('lnd.cost', Object.keys(price).length ? landsCost(price) : TR('lnd.cost.none')).color('gray'))
   p.tell(TR('lnd.risk', TR(landsTx(op.land, 'risk', plan))).color('gray'))
-  p.tell(TR('lnd.gain', TR(landsTx(op.land, 'gain', plan)), LANDS_HELD[plan]).color('gray'))
+  landsGain(s, p, op, plan)
   landsColumns(p, op)
   if (op.plan != plan) row.push(dvButton('lnd.button.plan', 'green', '/dune_lands plan ' + plan, TO(landsTx(op.land, 'plan', plan))))
   row.push(dvButton('lnd.button.plans', 'gray', '/dune_lands plans'))
@@ -297,7 +313,11 @@ const landsMen = orders => orders.reduce((a, k) => a.concat(FRONT_SQUADS[k]), []
 function landsRepay(s, op) {
   const back = landsRefund(op), id = op.payer
   if (!id) return
-  Object.keys(back).forEach(k => fieldGive(s, id, k == 'order' ? 'dune:muster_mercenary' : landsItem(k), back[k]))
+  Object.keys(back).forEach(k => {
+    if (k != 'order') { fieldGive(s, id, landsItem(k), back[k]); return }
+    const kinds = op.orderKinds || []
+    for (let i = 0; i < back[k]; i++) fieldGive(s, id, 'dune:muster_' + (kinds[i] || 'mercenary'), 1)
+  })
 }
 function landsPlan(s, p, plan) {
   const op = landsMine(s, p)
@@ -308,6 +328,7 @@ function landsPlan(s, p, plan) {
   if (!orders) return false
   if (op.plan) landsRepay(s, op)
   landsChoose(op, plan, landsMen(orders))
+  op.orderKinds = orders
   op.payer = frontId(p)
   op.day = warGet(s).day
   op.hands[frontId(p)] = 1

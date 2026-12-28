@@ -7823,6 +7823,8 @@
   "dune.lnd.risk.turn": "eine Gabe in falscher Reihenfolge schlägt Alarm. Der letzte Hauptmann verlangt vielleicht viel.",
   "dune.lnd.risk.fight": "die anderen Posten rufen mit einem Signal Hilfe. Vielleicht sind sie gut bewaffnet.",
   "dune.lnd.gain": "Wirkung: %s Garnison nach dem Sieg: %s",
+  "dune.lnd.prizegain.hold": "Wirkung: %s Ihre Garnison wächst um bis zu %s.",
+  "dune.lnd.prizegain.pass": "Wirkung: %s Keine Garnison: Dieses Land wechselt nicht den Besitzer.",
   "dune.lnd.gain.wall": "sechs Soldaten rücken von Mauer zu Mauer vor.",
   "dune.lnd.gain.guns": "eine Mauer an der Seite, und die Batterie schweigt.",
   "dune.lnd.gain.feint": "zwei falsche Stellungen ziehen das Feuer an, während ihr hineingeht.",

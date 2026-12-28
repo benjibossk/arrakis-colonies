@@ -215,7 +215,7 @@ console.log('lands wild: the rules hold')
 
 // ---------- the game side, on the false server ----------
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_convoy.js',
-  'dune_lands.js', 'dune_lands_engine.js', 'dune_lands_fight.js', 'dune_lands_habbanya.js', 'dune_lands_retake.js', 'dune_lands_calm.js', 'dune_lands_seek.js', 'dune_outpost.js'].concat(LAND_FILES.slice(1))
+  'dune_lands.js', 'dune_lands_engine.js', 'dune_lands_fight.js', 'dune_lands_habbanya.js', 'dune_lands_retake.js', 'dune_lands_calm.js', 'dune_lands_seek.js', 'dune_outpost.js', 'dune_lands_build.js'].concat(LAND_FILES.slice(1))
 const NAMES = ['landsGet', 'landsStart', 'landsPlan', 'landsStop', 'landsDawn', 'landsWildBegin', 'landsFunHoist', 'landsFunSound', 'landsErgDrop', 'landsPolSound', 'landsSpots', 'warGet', 'warPut']
 const NATURAL = id => id == 'minecraft:sand' || id == 'minecraft:air' || id == 'minecraft:sandstone'
 const worms = [], storms = []
@@ -357,6 +357,27 @@ LANDS.forEach(land => vm.runInContext('LANDS_RULES', E)[land].plans.forEach(plan
   assert(run(true) > 0, 'the great storm hurts nobody')
   assert.strictEqual(run(false), 0, 'the great storm hurts under cover')
 }
+// Tuek is named and nobody can hurt him, and his ice house stands, with the usual flag, whichever way the ground turns
+;[[1, 0], [0, 1], [-1, 0], [0, -1]].forEach((d, k) => {
+  const t = open('polar_cap', 'treat', 1, 510 + k), why = 'polar cap ' + d
+  t.op().site.dx = d[0]; t.op().site.dz = d[1]
+  t.go()
+  t.op().fact = 'x'
+  t.to({ x: t.op().site.x + 24, z: t.op().site.z + 24 })
+  t.run(12)
+  const tuek = tagged(t.w, 'dfg_land-atreides-p')
+  assert.strictEqual(tuek.length, 1, why + ': not one Tuek but ' + tuek.length)
+  assert(tuek[0].named && tuek[0].shown, why + ': Tuek has no name')
+  assert(tuek[0].safe, why + ': Tuek can be killed')
+  const house = t.op().blocks.filter(b => b[3] == 'icehouse'), is = (b, id) => t.w.blocks[b.slice(0, 3).join(',')].id == 'minecraft:' + id
+  assert(house.filter(b => is(b, 'packed_ice')).length > 100, why + ': no ice house')
+  const door = house.filter(b => is(b, 'dark_oak_door')), c = t.op().site
+  assert.strictEqual(door.length, 2, why + ': no door')
+  assert(Math.abs(Math.hypot(door[0][0] - c.x, door[0][2] - c.z) - 10) < 1.5, why + ': the door is not towards the flag')
+  assert(t.op().blocks.some(b => !b[3] && is(b, 'white_banner') && Math.hypot(b[0] - c.x, b[2] - c.z) < 4), why + ': the flag is gone')
+  // no pump inside the house
+  ;[0, 1, 2].forEach(i => assert(!house.some(b => Math.hypot(b[0] - t.spot(i).x, b[2] - t.spot(i).z) < 4), why + ': the house stands on a pump'))
+})
 // the horn calls the whole guard, or every other man of a wary house
 {
   const called = fact => {

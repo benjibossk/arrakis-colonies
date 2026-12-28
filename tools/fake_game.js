@@ -45,6 +45,8 @@ class Entity {
   isNoAi() { return !!this.still }
   setInvulnerable(v) { this.safe = v }
   isInvulnerable() { return !!this.safe }
+  setCustomName(n) { this.named = n }
+  setCustomNameVisible(v) { this.shown = v }
   setGlowing(v) { this.glow = v }
   setPose(v) { this.pose = v }
   frontNoShot() {}
@@ -76,7 +78,10 @@ function boot(w, files, names, extra) {
   const key = (x, y, z) => x + ',' + y + ',' + z
   const dimension = { toString: () => DIM }
   const blockAt = (x, y, z) => { const b = w.blocks[key(x, y, z)]; return { id: b ? b.id : w.soil && w.loaded(x, z) && y < w.ground(x, z) ? w.soil(x, z) : 'minecraft:air', x, y, z, level: { dimension }, entity: b ? b.box : null,
-    blockState: { blocksMotion: () => y < w.ground(x, z) || !!b, isAir: () => y >= w.ground(x, z) && !b, canBeReplaced: () => y >= w.ground(x, z) && (!b || b.wild === true) } } }
+    blockState: { blocksMotion: () => y < w.ground(x, z) || !!b, isAir: () => y >= w.ground(x, z) && !b, canBeReplaced: () => y >= w.ground(x, z) && (!b || b.wild === true),
+      // a door opens as a whole, by the door itself
+      getBlock: () => ({ setOpen(who, l, state, pos, v) { [pos.y - 1, pos.y, pos.y + 1].forEach(h => { const o = w.blocks[key(pos.x, h, pos.z)]; if (o && /_door$/.test(o.id)) o.open = v }) } }) },
+    pos: { x, y, z } } }
   const source = {
     getGenerator: () => ({ getBaseHeight: (x, z) => { w.heights++; return w.ground(x, z) } }), randomState: () => ({}),
     getGeneratorState: () => ({ possibleStructureSets: () => ({ forEach: fn => Array.from(new Set(w.places.map(q => q.id))).forEach(id => fn({ id, getRegisteredName: () => 'dune:' + id })) }),
@@ -207,7 +212,7 @@ function boot(w, files, names, extra) {
   return { s, g: ctx.g, on, fire, join, command, blockAt, ctx }
 }
 function player(w, name, x, z, house) {
-  const p = { username: name, uuid: 'id-' + name, house: house || 'atreides', x, y: GROUND, z, items: {}, tags: new Set(), alive: true, told: [], server: w.server,
+  const p = { teleportTo(a, b, c) { this.x = a; this.y = b; this.z = c }, username: name, uuid: 'id-' + name, house: house || 'atreides', x, y: GROUND, z, items: {}, tags: new Set(), alive: true, told: [], server: w.server,
     level: { dimension: { toString: () => DIM } }, isAlive() { return this.alive }, addTag(t) { this.tags.add(t) }, removeTag(t) { this.tags.delete(t) },
     getTags() { return new Tags(this.tags) }, tell(t) { this.told.push(t.key) }, rayTrace: () => null, look: [1, 0, 0],
     getLookAngle() { return { x: () => this.look[0], y: () => this.look[1], z: () => this.look[2] } }, isCrouching: () => false, isCreative: () => false, isSpectator: () => false, setStatusMessage() {},

@@ -78,6 +78,24 @@ function landsPolStep(op, x, rnd) {
 const landsPolAt = (op, i) => landsSpots('polar_cap', op.site)[i]
 const POL_PUMP = [[0, 0, 0, 'minecraft:packed_ice'], [0, 1, 0, 'minecraft:iron_block'], [0, 2, 0, 'minecraft:lightning_rod'],
   [1, 0, 0, 'minecraft:packed_ice'], [-1, 0, 0, 'minecraft:packed_ice'], [0, 0, 1, 'minecraft:packed_ice'], [0, 0, -1, 'minecraft:packed_ice']]
+// The ice house, behind the flag as seen from the side of the columns: walls and a low dome of ice, the door towards the flag
+function landsPolHouse(op) {
+  const c = op.site, at = landsAt(c, -13, 0), cells = []
+  const out = Math.abs(c.dx) >= Math.abs(c.dz) ? [c.dx < 0 ? -1 : 1, 0] : [0, c.dz < 0 ? -1 : 1]
+  lndbSquare(3).forEach(f => {
+    let a = f[0], b = f[1], far = Math.max(Math.abs(a), Math.abs(b)), door = a == out[0] * 3 && b == out[1] * 3
+    cells.push([a, 0, b, 'minecraft:polished_deepslate'])
+    cells.push([a, far == 3 ? 4 : 5, b, 'minecraft:packed_ice'])
+    if (far < 3) return
+    for (let y = 1; y <= 3; y++) if (!(door && y < 3)) cells.push([a, y, b, Math.abs(a) == Math.abs(b) ? 'minecraft:polished_deepslate' : 'minecraft:packed_ice'])
+  })
+  const way = { '1,0': 'west', '-1,0': 'east', '0,1': 'north', '0,-1': 'south' }[out[0] + ',' + out[1]], x = out[0] * 3, z = out[1] * 3
+  cells.push([x, 1, z, `minecraft:dark_oak_door[half=lower,facing=${way}]`])
+  cells.push([x, 2, z, `minecraft:dark_oak_door[half=upper,facing=${way}]`])
+  cells.push([-out[0] * 2, 1, -out[1] * 2, 'minecraft:lantern'])
+  lndbSteps(cells, [x, z], out, 'minecraft:polished_deepslate')
+  return [lndbPiece('icehouse', at.x, at.z, lndbSquare(3), cells, { main: true })]
+}
 function landsPolSecond(s, op, near) {
   const q = op.pol
   for (let i = 0; i < 3; i++) {
@@ -108,14 +126,18 @@ function landsPolSound(s, p) {
 }
 // The guard and Tuek, who stands by his ice house whatever happens to the others
 function landsPolStand(s, ix, op) {
-  const group = fieldGroup(ix, landsGroup(op, 'p')), at = { x: op.site.x, z: op.site.z }
+  const group = fieldGroup(ix, landsGroup(op, 'p')), at = landsAt(op.site, -7, 0)
   if (!group.ours.length && fieldLoaded(s, at.x, at.z) && fieldNear(s, at, LANDS_SHOWN).length) {
     landsSummon(s, ix, landsGroup(op, 'p'), 'smuggler_trooper', 'ours', at, at, 'hold')
-    group.ours.forEach(en => {
-      en.setInvulnerable(true)
-      if (typeof en.setCustomName == 'function') { en.setCustomName(TR('lnd.pol.tuek')); en.setCustomNameVisible(true) }
-    })
   }
+  // the second after: the man just summoned is not in this list yet
+  group.ours.forEach(en => {
+    if (en.getTags().contains('dune_pol_tuek')) return
+    en.addTag('dune_pol_tuek')
+    en.setInvulnerable(true)
+    en.setCustomName(TR('lnd.pol.tuek'))
+    en.setCustomNameVisible(true)
+  })
   const h = op.pol.horn
   if (op.state != 'fight' || !h) return
   const y = frontHigh(frontLevel(s), Math.floor(h.x), Math.floor(h.z))
@@ -130,7 +152,7 @@ function landsPolStand(s, ix, op) {
 landsLand('polar_cap', {
   prefix: 'lnd.pol', plans: ['treat', 'draw', 'seize'], facts: ['debt', 'wary', 'charges'], neighbour: 'imperial_basin',
   price: { treat: { solari: 36 }, draw: { order: 2 }, seize: { sheet: 8 } }, held: { treat: 12, draw: 9, seize: 10 }, line: 8, more: 0.08,
-  opened: op => { op.pol = landsPolNew() }, foes: landsPolFoes,
+  opened: op => { op.pol = landsPolNew() }, foes: landsPolFoes, build: op => landsPolHouse(op), keepFlags: true,
   // three pumps in a ring, then the ground the columns come from
   spots: c => [landsAt(c, POL_RING, 0), landsAt(c, -7, 12), landsAt(c, -7, -12), landsAt(c, 40, 0)],
   ways: s => [[s[3], s[0], true]],

@@ -7823,6 +7823,8 @@
   "dune.lnd.risk.turn": "顺序错误的礼物会引起警报。最后一名队长可能要很多。",
   "dune.lnd.risk.fight": "其他哨所会用信号求援。他们可能装备精良。",
   "dune.lnd.gain": "效果:%s 胜利后的守军:%s",
+  "dune.lnd.prizegain.hold": "效果：%s 你的驻军最多增加 %s。",
+  "dune.lnd.prizegain.pass": "效果：%s 没有驻军：这片土地不会易主。",
   "dune.lnd.gain.wall": "六名士兵从一道墙推进到下一道墙。",
   "dune.lnd.gain.guns": "侧面修一道墙,炮台就会沉默。",
   "dune.lnd.gain.feint": "两个假阵地吸引炮火,您趁机进入。",

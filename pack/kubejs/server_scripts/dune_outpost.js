@@ -40,6 +40,7 @@ function outpostStock(s, to, goods) {
 
 // ---------- the ground ----------
 const OUTPOST_BLOCKS = ['minecraft:barrel', 'minecraft:white_banner', 'minecraft:dark_oak_fence', 'minecraft:lantern', 'minecraft:sandstone_wall']
+const OUTPOST_SWEEP = 250
 const outpostFlag = house => {
   const cloth = house == 'smugglers' ? 'contrebande' : house
   return `minecraft:white_banner[rotation=8]{patterns:[{pattern:"dune:maison_${cloth}_toile",color:"white"}]}`
@@ -63,13 +64,15 @@ function outpostBuild(s, o) {
 }
 function outpostClean(s) {
   const d = outpostGet(s), level = frontLevel(s)
-  const left = d.rubble.filter(b => !level.isLoaded(new FrontPos(b[0], b[1], b[2])))
-  if (left.length == d.rubble.length) return
-  // from the top: a lantern does not stand without its post
-  d.rubble.filter(b => left.indexOf(b) < 0).sort((a, b) => b[1] - a[1]).forEach(b => {
+  // from the top: a lantern does not stand without its post. A town is many blocks: a slice each second
+  const now = d.rubble.filter(b => level.isLoaded(new FrontPos(b[0], b[1], b[2])))
+    // and the foot of a door before its head: the other way round the door drops as an item
+    .sort((a, b) => b[1] + (b[4] ? 1.5 : 0) - a[1] - (a[4] ? 1.5 : 0)).slice(0, OUTPOST_SWEEP)
+  if (!now.length) return
+  now.forEach(b => {
     if (OUTPOST_BLOCKS.indexOf(String(level.getBlock(b[0], b[1], b[2]).id)) >= 0) frontRun(s, `setblock ${b[0]} ${b[1]} ${b[2]} minecraft:air`)
   })
-  d.rubble = left
+  d.rubble = d.rubble.filter(b => now.indexOf(b) < 0)
   outpostPut(s)
 }
 const outpostBlock = (s, block) => {
@@ -203,7 +206,7 @@ function outpostNews(s, ev) {
 function outpostShown(s) {
   const d = outpostGet(s)
   outpostMem.clock++
-  if (d.rubble.length && outpostMem.clock % 10 == 0) outpostClean(s)
+  if (d.rubble.length && (outpostMem.clock % 10 == 0 || d.rubble.length > OUTPOST_SWEEP)) outpostClean(s)
   if (!d.posts.length) return false
   return Object.keys(outpostMem.shown).length > 0 || d.posts.some(o => outpostSeen(s, o))
 }

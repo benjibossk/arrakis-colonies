@@ -7823,6 +7823,8 @@
   "dune.lnd.risk.turn": "un dono nell'ordine sbagliato dà l'allarme. L'ultimo capitano può chiedere molto.",
   "dune.lnd.risk.fight": "gli altri posti chiamano aiuto con un segnale. Forse sono ben armati.",
   "dune.lnd.gain": "Effetto: %s Guarnigione dopo la vittoria: %s",
+  "dune.lnd.prizegain.hold": "Effetto: %s La vostra guarnigione cresce fino a %s.",
+  "dune.lnd.prizegain.pass": "Effetto: %s Nessuna guarnigione: questa terra non cambia padrone.",
   "dune.lnd.gain.wall": "sei soldati avanzano di muro in muro.",
   "dune.lnd.gain.guns": "un solo muro sul lato, e la batteria tace.",
   "dune.lnd.gain.feint": "due false posizioni attirano il fuoco mentre entrate.",

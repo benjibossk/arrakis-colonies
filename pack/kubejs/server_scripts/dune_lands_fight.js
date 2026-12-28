@@ -168,7 +168,9 @@ function landsReinforce(s, p) {
   if (op.state != 'work') return landsNo(p, 'fight')
   if (op.payer != frontId(p)) return landsNo(p, 'first') // one purse, one owner: it goes back to a single hand
   if (landsBrought(op) >= LANDS_ORDERS) return landsNo(p, 'full', LANDS_ORDERS)
-  if (!landsTakes(s, p, { order: 1 })) return false
+  const more = landsTakes(s, p, { order: 1 })
+  if (!more) return false
+  op.orderKinds = (op.orderKinds || []).concat(more)
   landsReinforced(op)
   op.hands[frontId(p)] = 1
   landsPut(s)
