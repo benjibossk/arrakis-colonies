@@ -50,18 +50,18 @@ function test(name, fn) {
 
 test('cutteray cuts 3x3x3 into the rock, gives the blocks, spends one cell for 12 cuts', () => {
   const t = setup(), rock = wall(t), p = t.p
-  p.items['dune:wg_cell'] = 2
+  p.items['createaddition:capacitor'] = 2
   assert.strictEqual(t.g.wktCut(p, rock.level, rock.get(5, 65, 0), 'west', false), true)
   assert.strictEqual(rock.left(), 100 - 27)
   assert.strictEqual(p.items['minecraft:stone'], 27)
-  assert.strictEqual(p.items['dune:wg_cell'], 1)
+  assert.strictEqual(p.items['createaddition:capacitor'], 1)
   assert.strictEqual(p.data.wkt_ray, 11)
   assert.ok(!rock.blocks['7,65,0'] && rock.blocks['8,65,0'], 'depth is three, away from the player')
   assert.deepStrictEqual(bad(t.w), [])
 })
 test('cutteray in the open sand is heard like a drill', () => {
   const t = setup(), rock = wall(t), p = t.p
-  p.items['dune:wg_cell'] = 1
+  p.items['createaddition:capacitor'] = 1
   t.g.wktCut(p, rock.level, rock.get(5, 65, 0), 'west', false)
   assert.strictEqual(vm.runInContext('drills', t.api.ctx), 0)
   t.w.tick += 20
@@ -71,7 +71,7 @@ test('cutteray in the open sand is heard like a drill', () => {
 })
 test('cutteray leaves what the protections refuse', () => {
   const t = setup(), rock = wall(t), p = t.p
-  p.items['dune:wg_cell'] = 1
+  p.items['createaddition:capacitor'] = 1
   canceled.push('5,65,0', '6,65,1')
   t.g.wktCut(p, rock.level, rock.get(5, 65, 0), 'west', false)
   assert.ok(rock.blocks['5,65,0'] && rock.blocks['6,65,1'])
@@ -79,17 +79,17 @@ test('cutteray leaves what the protections refuse', () => {
 })
 test('cutteray wholly refused costs nothing', () => {
   const t = setup(), rock = wall(t), p = t.p
-  p.items['dune:wg_cell'] = 1
+  p.items['createaddition:capacitor'] = 1
   rock.level.mayInteract = () => false
   t.g.wktCut(p, rock.level, rock.get(5, 65, 0), 'west', false)
   assert.strictEqual(rock.left(), 100)
-  assert.strictEqual(p.items['dune:wg_cell'], 1)
+  assert.strictEqual(p.items['createaddition:capacitor'], 1)
 })
 test('cutteray without a cell, on a chest, or in adventure does nothing', () => {
   const t = setup(), rock = wall(t), p = t.p
   t.g.wktCut(p, rock.level, rock.get(5, 65, 0), 'west', false)
   assert.strictEqual(rock.left(), 100)
-  p.items['dune:wg_cell'] = 1
+  p.items['createaddition:capacitor'] = 1
   rock.blocks['4,65,0'] = 'minecraft:chest'
   assert.strictEqual(t.g.wktCut(p, rock.level, rock.get(4, 65, 0), 'west', false), false, 'the click goes to the chest')
   p.mayBuild = () => false
@@ -98,7 +98,7 @@ test('cutteray without a cell, on a chest, or in adventure does nothing', () => 
 })
 test('cutteray polishes one layer and waits between two shots', () => {
   const t = setup(), rock = wall(t), p = t.p
-  p.items['dune:wg_cell'] = 1
+  p.items['createaddition:capacitor'] = 1
   t.g.wktCut(p, rock.level, rock.get(5, 65, 0), 'west', true)
   assert.strictEqual(Object.keys(rock.blocks).filter(k => rock.blocks[k] == 'minecraft:smooth_stone').length, 9)
   assert.strictEqual(p.items['minecraft:stone'], undefined)
@@ -117,10 +117,10 @@ test('solido draws an enemy away, is seen through close by, and fades', () => {
   const t = setup(), p = t.p
   t.g.wktProject(p, { x: 0, y: 63, z: 0 }, false)
   assert.strictEqual(Object.keys(t.g.wktImages).length, 0, 'no cell, no picture')
-  p.items['dune:wg_cell'] = 2
+  p.items['createaddition:capacitor'] = 2
   t.w.tick = 100
   t.g.wktProject(p, { x: 0, y: 63, z: 0 }, false)
-  assert.strictEqual(p.items['dune:wg_cell'], 1)
+  assert.strictEqual(p.items['createaddition:capacitor'], 1)
   const foe = soldier(t, 30, ['dune_patrol']), ours = soldier(t, 25, ['dune_front_ours', 'dune_patrol']), cow = soldier(t, 20, []), far = soldier(t, 80, ['dune_patrol'])
   foe.target = p
   G.seconds(t.w, t.api, 2)
@@ -144,13 +144,13 @@ test('damper: one cell for a day, switching off and on again is free', () => {
   const t = setup(), p = t.p
   t.g.wktSwitch(p)
   assert.ok(!t.g.wktDamped(p))
-  p.items['dune:wg_cell'] = 3
+  p.items['createaddition:capacitor'] = 3
   t.g.wktSwitch(p); assert.ok(t.g.wktDamped(p))
   t.g.wktSwitch(p); assert.ok(!t.g.wktDamped(p))
-  t.g.wktSwitch(p); assert.strictEqual(p.items['dune:wg_cell'], 2)
+  t.g.wktSwitch(p); assert.strictEqual(p.items['createaddition:capacitor'], 2)
   t.w.tick += 24001
   assert.ok(!t.g.wktDamped(p))
-  t.g.wktSwitch(p); assert.strictEqual(p.items['dune:wg_cell'], 1)
+  t.g.wktSwitch(p); assert.strictEqual(p.items['createaddition:capacitor'], 1)
   assert.deepStrictEqual(bad(t.w), [])
 })
 test('damper keeps a smuggling deal from the troops, not an empty crate', () => {
@@ -158,7 +158,7 @@ test('damper keeps a smuggling deal from the troops, not an empty crate', () => 
   p.data.smug_fate = 'trap'
   t.g.wktQuiet(p)
   assert.strictEqual(p.data.smug_fate, 'trap')
-  p.items['dune:wg_cell'] = 1
+  p.items['createaddition:capacitor'] = 1
   t.g.wktSwitch(p)
   t.g.wktQuiet(p); assert.strictEqual(p.data.smug_fate, 'true')
   p.data.smug_fate = 'false'
@@ -170,14 +170,14 @@ test('smugglers call the damper when an offer is taken', () => {
 })
 test('eavesdropping: once a day, never on your own side, may be caught', () => {
   const t = setup('atreides'), p = t.p
-  p.items['dune:wg_cell'] = 9
+  p.items['createaddition:capacitor'] = 9
   t.g.wktSpy(t.s, p, 'atreides')
-  assert.strictEqual(p.items['dune:wg_cell'], 9)
+  assert.strictEqual(p.items['createaddition:capacitor'], 9)
   Object.keys(t.g.WKT_HOSTS).forEach(k => { if (t.g.WKT_HOSTS[k] != 'atreides') t.g.wktSpy(t.s, p, t.g.WKT_HOSTS[k]) })
-  assert.strictEqual(p.items['dune:wg_cell'], 4)
+  assert.strictEqual(p.items['createaddition:capacitor'], 4)
   assert.ok(!p.rep)
   t.g.wktSpy(t.s, p, 'harkonnen')
-  assert.strictEqual(p.items['dune:wg_cell'], 4)
+  assert.strictEqual(p.items['createaddition:capacitor'], 4)
   assert.deepStrictEqual(bad(t.w), [])
   chance = 0.1
   t.w.tick += 24000
@@ -186,7 +186,7 @@ test('eavesdropping: once a day, never on your own side, may be caught', () => {
 })
 test('spice coffee: one cup per host per day, more when nobody listens', () => {
   const t = setup(), p = t.p
-  p.items['dune:spice_coffee'] = 5; p.items['dune:wg_cell'] = 1
+  p.items['dune:spice_coffee'] = 5; p.items['createaddition:capacitor'] = 1
   t.g.wktServe(t.s, p, 'fremen')
   assert.strictEqual(p.rep, 2)
   t.g.wktServe(t.s, p, 'fremen')
