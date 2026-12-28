@@ -31,7 +31,7 @@ function companyCard(s, p) {
   if (o && !companyFit(o, day)) p.tell(TR('company.officer.hurt', o.hurt - day).color('yellow'))
   else if (o) p.tell(TR('company.officer.ready', TR('house.' + o.house).color(WAR_TONES[o.house])).color('green'))
   else p.tell(TR('company.officer.none').color('gray'))
-  if (all.some(c => companyLeft(d, c.id, c.level, day) > 0)) dvTellraw(s, p, [dvButton('company.button.levy', 'green', '/dune_company levy')])
+  if (all.length && (all.some(c => companyLeft(d, c.id, c.level, day) > 0) || (typeof slsFreedReady == 'function' && slsFreedReady(s, p, day)))) dvTellraw(s, p, [dvButton('company.button.levy', 'green', '/dune_company levy')])
 }
 function companyLevy(s, p) {
   const no = (key, a, b) => { p.tell(TR('company.' + key, a || 0, b || 0).color('red')) }
@@ -43,14 +43,17 @@ function companyLevy(s, p) {
   const here = all.filter(c => frontFar(p, c.x, c.z) <= COMPANY_AT)
   if (!here.length) return no('far')
   const d = companyGet(s), day = companyDay(s), c = here.filter(q => companyLeft(d, q.id, q.level, day) > 0)[0]
-  if (!c) return no('tomorrow')
+  // the freed prisoners of Salusa (dune_salusa_marks.js): one squad more a war day, fed like the others
+  const freed = !c && typeof slsFreedReady == 'function' && slsFreedReady(s, p, day)
+  if (!c && !freed) return no('tomorrow')
   if (Object.keys(COMPANY_FOOD).some(k => dvCount(p, FRONT_NEEDS[k].item) < COMPANY_FOOD[k])) return no('price', COMPANY_FOOD.bread, COMPANY_FOOD.water)
-  companyRaise(d, c.id, c.level, day)
+  if (freed) slsFreedTake(s, p, day)
+  else companyRaise(d, c.id, c.level, day)
   companyPut(s, d) // counted before it is given
   Object.keys(COMPANY_FOOD).forEach(k => dvTake(p, FRONT_NEEDS[k].item, COMPANY_FOOD[k]))
   if (!FRONT_SQUADS[house]) house = 'mercenary' // the Sisterhood has no soldiers
   p.give(Item.of('dune:muster_' + house, 1))
-  p.tell(TR('company.raised', companyLeft(d, c.id, c.level, day)).color('green'))
+  if (!freed) p.tell(TR('company.raised', companyLeft(d, c.id, c.level, day)).color('green'))
 }
 
 // ---------- the officer ----------

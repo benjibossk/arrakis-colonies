@@ -92,6 +92,8 @@ function stormExposed(p) {
 function stormBlow(server, left, great) {
   stormPlayers(server).forEach(p => {
     if (!stormExposed(p)) return
+    // behind something on the side the sand comes from (dune_ixian_sources.js)
+    if (typeof ixnStormShelter == 'function' && ixnStormShelter(server, p)) return
     let at = p.x.toFixed(1) + ' ' + (p.y + 2).toFixed(1) + ' ' + p.z.toFixed(1)
     let who = ' force ' + p.username
     server.runCommandSilent('execute in dune:arrakis run particle dust{color:[0.85,0.65,0.4],scale:4} ' + at + ' 9 3 9 0 ' + (great ? 90 : 50) + who)

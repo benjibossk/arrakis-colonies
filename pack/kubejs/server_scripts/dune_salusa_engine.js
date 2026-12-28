@@ -13,7 +13,10 @@ const SLS = {
   team: 16,                // blocks from the leader within which a friend joins at the gate
   hurt: { gust: 4, tower: 6, cold: 2, run: 4, thorn: 4, burden: 2 },
   gust: { period: 12, warn: 3 }, tower: { period: 8, warn: 2 }, watch: { period: 10, look: 6 }, cold: 4,
-  baitRest: 20, baitFar: 7, cover: 3, signal: 6
+  baitRest: 20, baitFar: 7, cover: 3, signal: 6,
+  laid: 24,                // blocks of a work noted in one leg
+  formed: 0.75,            // share of a blow which gets through three in formation
+  men: 4                   // soldiers of the great battle for each different mark among the fighters
 }
 // goal: exit (walk out), spots (places to stand on first), choice (answer first)
 const SLS_LEGS = {
@@ -31,6 +34,12 @@ const SLS_LEGS = {
   wall: { goal: 'spots', hazard: 'watch', spots: ['top'], need: 1 }
 }
 const SLS_LEG_IDS = Object.keys(SLS_LEGS)
+// the two emergency works a walker may raise in a leg, with blocks of his own (they stay his)
+const SLS_WORKS = { shelter: { legs: ['ash', 'cold', 'tower'], need: 3 }, footway: { legs: ['cables', 'vines'], need: 6 } }
+const slsWorkOf = id => Object.keys(SLS_WORKS).find(k => SLS_WORKS[k].legs.indexOf(id) >= 0) || ''
+const slsWorkDone = (id, laid) => { let k = slsWorkOf(id); return !!k && laid.length >= SLS_WORKS[k].need }
+// behind a shelter: close to one of its blocks
+const slsBeside = (laid, q) => laid.some(b => Math.hypot(b[0] + 0.5 - q.x, b[2] + 0.5 - q.z) <= 1.6 && Math.abs(b[1] - q.y) <= 1.5)
 const SLS_LAWS = ['nofire', 'oneweapon', 'carry', 'silence', 'hunted']
 const SLS_GUARDIANS = ['sardaukar', 'tigers', 'head']
 
@@ -133,6 +142,12 @@ function slsSignal(tigers, post, operatorDead) {
   return !(tigers.length && tigers.every(t => Math.hypot(t.x - post.x, t.z - post.z) <= SLS.signal))
 }
 const slsFollowers = (n, shared) => { let all = slsCount(4, n); return shared ? all - Math.floor(all / 2) : all }
+
+// ---------- the marks ----------
+// formation of three: two comrades of the squad close by
+const slsFormed = (me, others) => others.filter(o => Math.hypot(o.x - me.x, o.z - me.z) <= SLS.cover).length >= 2
+// the collar of the tigers: one of the six of a case who takes no orders
+function slsCleared(culprit, seed) { return slsPick([0, 1, 2, 3, 4, 5].filter(i => i != culprit), slsRand(seed)) }
 
 // ---------- the bag at the gate ----------
 // items: [{ id, food }]; law: of the run. Returns the reason the gate stays shut, or ''

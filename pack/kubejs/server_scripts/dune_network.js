@@ -170,6 +170,7 @@ function netWork(s, p, id, what) {
   if (what == 'log') {
     netSay(p, netLog(id, scn, typeof eraLoad == 'function' ? eraLoad(s).era : 0), 'gold')   // dune_eras.js
     if (st.done[id]) netSay(p, [netClue(id, st.seed, st.places)], 'aqua')
+    if (typeof netRecord == 'function') netRecord(p, st, id, typeof eraLoad == 'function' ? eraLoad(s).era : 0)
   } else if (what.indexOf('tool_') == 0) netSay(p, netRead(id, scn, what.substring(5), netBlocks(s, id, rec)), 'yellow')
 }
 function netTrial(s, p, st, id) {
@@ -177,6 +178,7 @@ function netTrial(s, p, st, id) {
   if (st.done[id]) return netNo(p, 'works')
   if (netMem.last[who] !== undefined && now - netMem.last[who] < 2000) return
   netMem.last[who] = now
+  if (typeof netHeld == 'function' && netHeld(s, p, st, id)) return   // dune_network_after.js
   let miss = NET_KIT.filter(k => dvCount(p, k[0]) < k[1])   // dune_voyages.js
   if (miss.length) return netNo(p, 'kit')
   NET_KIT.forEach(k => s.runCommandSilent(`clear ${p.username} ${k[0]} ${k[1]}`))
@@ -297,7 +299,11 @@ function netMap(s, p) {
       wet.sort((a, b) => Math.hypot(a[0] - p.x, a[1] - p.z) - Math.hypot(b[0] - p.x, b[1] - p.z))
       if (!wet.length) p.tell(TR('net.map.water_none').color('blue'))
       wet.slice(0, 3).forEach(c => p.tell(TR('net.map.water_at', String(c[0]), String(c[1])).color('blue')))
-    } else if (layer == 'wind') p.tell(TR('net.map.wind', TR(netDirKey(netWind(st, netDay(s))))).color('white'))
+    } else if (layer == 'wind') {
+      p.tell(TR('net.map.wind', TR(netDirKey(netWind(st, netDay(s))))).color('white'))
+      // all seven keepers supplied: tomorrow's wind too
+      if (typeof netAllSupplied == 'function' && netAllSupplied(st.supplied)) p.tell(TR('net.map.wind_next', TR(netDirKey(netWind(st, netDay(s) + 1)))).color('white'))
+    }
     else if (layer == 'spice') {
       if (!st.blows.length) p.tell(TR('net.map.spice_none').color('gold'))
       st.blows.forEach(b => p.tell(TR('net.map.spice_at', String(b[0]), String(b[1])).color('gold')))
@@ -328,6 +334,7 @@ function netCard(s, p) {
     let at = st.places[next]
     p.tell(TR('net.card.next', String(next), String(netBearing([p.x, p.z], at)), String(Math.round(Math.hypot(p.x - at[0], p.z - at[1]) / 10) * 10)).color('yellow'))
   }
+  if (typeof netAfterCard == 'function') netAfterCard(p, st)
   let buttons = [dvButton('net.card.map', 'aqua', '/dune_network map')]
   if (netCountDone(st.done) >= NET_CHOICE_AT && !st.choice) buttons.push('  ', dvButton('net.choice.green', 'green', '/dune_network green'), '  ', dvButton('net.choice.spice', 'gold', '/dune_network spice'))
   dvTellraw(s, p, buttons)
@@ -341,6 +348,7 @@ function netChoose(s, p, what) {
   let third = NET_IDS.filter(id => st.done[id])[NET_CHOICE_AT - 1], at = st.places[third]
   st.choice = what
   st.cell = [Math.floor(at[0] / 96), Math.floor(at[1] / 96)]
+  if (typeof netAfterStart == 'function') netAfterStart(s, p, st, third)
   netSave(s, st)
   s.tell(TR('net.choice.done.' + what, String(p.username), String(at[0]), String(at[1])).color('light_purple'))
 }
@@ -381,6 +389,7 @@ function netSwitch(s, p, open) {
   let st = netLoad(s)
   st.open = open
   if (!open) Object.keys(st.stations).forEach(id => netStrike(s, st, id))
+  if (!open && typeof netAfterClear == 'function') netAfterClear(s)
   netSave(s, st)
   p.tell(TR(open ? 'net.on' : 'net.off').color('green'))
 }
@@ -388,6 +397,7 @@ function netReset(s, p, seed) {
   let st = netLoad(s)
   Object.keys(st.stations).forEach(id => netStrike(s, st, id))
   let fresh = { open: seed === undefined ? st.open : true, seed: seed === undefined ? Math.floor(Math.random() * 1e6) + 1 : seed, anchor: null, places: null, stations: {}, done: {}, trash: st.trash, choice: null, cell: null, blows: [], warred: false, paid: {} }
+  if (typeof netAfterClear == 'function') netAfterClear(s)
   netSave(s, fresh)
   netSweep(s, fresh)
   p.tell(TR('net.reset', String(fresh.seed)).color('green'))
@@ -471,7 +481,10 @@ ItemEvents.entityInteracted(e => {
   Object.keys(st.stations).forEach(id => { (st.stations[id].npcs || []).forEach(a => {
     if (tags.contains('net_s' + id) != true || tags.contains('net_a' + a.n) != true) return
     if (a.role == 'smuggler') netOffer(s, p, a.n)
-    else { netSay(p, [['net.keeper.' + id]], 'gold'); netSay(p, [netClue(Number(id), st.seed, st.places)], 'aqua') }
+    else {
+      netSay(p, [['net.keeper.' + id]], 'gold'); netSay(p, [netClue(Number(id), st.seed, st.places)], 'aqua')
+      if (typeof netKeeperMore == 'function') netKeeperMore(s, p, st, Number(id))
+    }
   }) })
   e.cancel()
 })
@@ -487,7 +500,14 @@ ServerEvents.commandRegistry(e => {
   const op = x => x.hasPermission(2)
   let how = { buy: C.literal('buy'), trade: C.literal('trade'), take: C.literal('take') }
   ;[0, 1, 2].forEach(i => Object.keys(how).forEach(h => { how[h] = how[h].then(C.literal(String(i)).executes(later((s, p) => netDeal(s, p, h, i)))) }))
+  let answer = C.literal('answer'), toll = C.literal('toll'), supply = C.literal('supply')
+  if (typeof netAnswer == 'function') {
+    ;['pay', 'give', 'refuse'].forEach(h => { answer = answer.then(C.literal(h).executes(later((s, p) => netAnswer(s, p, h)))) })
+    NET_HELD.forEach(i => { toll = toll.then(C.literal(String(i)).executes(later((s, p) => netToll(s, p, i)))) })
+    NET_IDS.forEach(i => { supply = supply.then(C.literal(String(i)).executes(later((s, p) => netSupply(s, p, i)))) })
+  }
   e.register(C.literal('dune_network').executes(later(netCard))
+    .then(answer).then(toll).then(supply)
     .then(C.literal('map').executes(later(netMap)))
     .then(C.literal('green').executes(later((s, p) => netChoose(s, p, 'green'))))
     .then(C.literal('spice').executes(later((s, p) => netChoose(s, p, 'spice'))))
