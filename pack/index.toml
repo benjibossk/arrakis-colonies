@@ -18154,7 +18154,7 @@ hash = "4d5811400da6f09c20a143c6b2e354c6e42438034a3852f64bde18722ae54333"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wikipeople_kulon.js"
-hash = "fc793bba038687142ef21f9b86db7eba8eed5216c7fb4dfff8642e77cfcc1f12"
+hash = "7db0c56b5a0a4ef87e0f42ca3a504c7d1325ef91416aa74726f47eeaba9b9235"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wikipeople_seeker.js"

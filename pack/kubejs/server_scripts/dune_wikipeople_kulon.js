@@ -1,7 +1,8 @@
 // The kulon: the desert ass of the smugglers, a pack beast that drinks. It is the donkey of the game under its name,
 // with a chest: lead it on a rope like any caravan, it does not call the worm as a machine does. Once a day it needs a
 // literjon, or it drags its feet. A green baradye mark calls your beasts. persistentData 'wkp_kulons' { uuid: [ids] }
-const WKP_KULON = { price: 150, max: 4, thirst: 24000, rally: 64 }
+// open: the smugglers sell it only once it has a model of its own (the donkey of the game stands in for it)
+const WKP_KULON = { open: false, price: 150, max: 4, thirst: 24000, rally: 64 }
 
 function wkpKulonBuy(s, p) {
   if (!['smuggler_boss', 'smuggler_contact'].some(w => smugNear(p, w)) || getRep(p, 'smugglers') < 0) { p.tell(TR('wkp.kulon.far').color('red')); return }
@@ -61,7 +62,7 @@ ItemEvents.entityInteracted(e => {
     return
   }
   // the smugglers have beasts to sell: said once a day, their other talk goes on
-  if (hand !== 'MAIN_HAND' || String(t.type) !== 'easy_npc:humanoid') return
+  if (!WKP_KULON.open || hand !== 'MAIN_HAND' || String(t.type) !== 'easy_npc:humanoid') return
   if (!['smuggler_boss', 'smuggler_contact'].some(w => t.tags.contains('dune_npc_' + w)) || getRep(p, 'smugglers') < 0) return
   const day = Math.floor(wkpNow(e.server) / 24000) + 1
   if (p.persistentData.getInt('wkp_kulon_told') === day) return
@@ -80,6 +81,7 @@ ServerEvents.tick(e => { if (e.server.tickCount % 200 == 90) wkpKulonTick(e.serv
 ServerEvents.commandRegistry(e => {
   const C = e.commands
   e.register(C.literal('dune_kulon').then(C.literal('buy').executes(c => {
+    if (!WKP_KULON.open) return 0
     const p = c.source.player, s = c.source.server
     s.scheduleInTicks(1, () => wkpKulonBuy(s, p))
     return 1
