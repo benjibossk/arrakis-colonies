@@ -5,7 +5,7 @@ const { makeWorld, boot, player, restart, tagged, GROUND } = require('./fake_gam
 const FILES = ['dune_salusa_engine.js', 'dune_salusa_pieces.js', 'dune_salusa.js', 'dune_salusa_marks.js']
 const NAMES = ['SLS', 'SLS_LEGS', 'SLS_LEG_IDS', 'SLS_LAWS', 'SLS_GUARDIANS', 'SLS_PIECES', 'slsCount', 'slsCaptain', 'slsRoads', 'slsDraw', 'slsLeg', 'slsTouch', 'slsChoose',
   'slsOpen', 'slsBeat', 'slsWatched', 'slsStruck', 'slsCovered', 'slsSignal', 'slsFollowers', 'slsBag', 'slsWeapons', 'slsLoad', 'slsCard', 'slsGo', 'slsRoad', 'slsChooseAt',
-  'slsCarry', 'slsWorkOf', 'slsFormed', 'slsCleared', 'slsBeside', 'slsFormation', 'slsFreedReady', 'slsBattleMen', 'slsCollar', 'slsLeave', 'slsSwitch', 'slsTest', 'slsReset', 'slsSpot', 'slsStanding', 'slsFoesOf', 'slsMem']
+  'slsCarry', 'slsWorkOf', 'slsFormed', 'slsCleared', 'slsBeside', 'slsFormation', 'slsFreedReady', 'slsBattleMen', 'slsCollar', 'slsLeave', 'slsSwitch', 'slsTest', 'slsReset', 'slsWin', 'slsSpot', 'slsStanding', 'slsFoesOf', 'slsMem']
 const DIM = 'dune:salusa_secundus'
 
 // ---------- the rules alone ----------
@@ -333,7 +333,7 @@ function game(defect) {
   clean('whole runs')
   // the same guardian beaten again brings no other piece
   { g.slsReset(s, p); home(); p.inv = [['dune:lame_atreides']]; p.suit = []; g.slsGo(s, p)
-    const st = state(), r = st.runs[0], first = g.slsBook(st, r.m[0]); first.marks[r.guardian] = true
+    const st = state(), r = st.runs[0], book = st.p[r.m[0]] || (st.p[r.m[0]] = { marks: {}, runs: 0, seen: [], next: null, pact: '' }); book.marks[r.guardian] = true
     g.slsWin(s, st, r); assert.strictEqual(p.suit.join(), '', 'a second victory gives a piece'); assert(!run()) }
   clean('same guardian')
 
