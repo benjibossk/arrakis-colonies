@@ -74,6 +74,7 @@ function naibTalk(p) {
   if (key != 'naib_stranger') templeTold(p)   // dune_temple.js
   agonyOffer(p)   // dune_agony.js
   if (sietchGuest(p) && getRep(p, 'fremen') >= SIETCH_ROOMS.workshop) dvTellraw(p.server, p, [dvButton('sietch.rooms_button', 'gold', '/dune_sietch rooms')])
+  sroomTalk(p)   // dune_sietchrooms.js: the common cistern
 }
 function masterTalk(server, p) {
   const state = p.persistentData.getInt('dune_trial'), rep = getRep(p, 'fremen')
@@ -113,8 +114,8 @@ function sietchRooms(s, p) {
   const rep = getRep(p, 'fremen')
   p.tell(TR('sietch.rooms').color('gold'))
   Object.keys(SIETCH_ROOMS).forEach(room => {
-    if (rep >= SIETCH_ROOMS[room]) dvTellraw(s, p, ['  ', dvButton('sietch.room.' + room, 'yellow', '/dune_sietch ' + room)])
-    else p.tell(Text.of('  ').append(TR('sietch.room_locked', TR('sietch.room.' + room), String(SIETCH_ROOMS[room]), String(rep)).color('dark_gray')))
+    if (rep >= SIETCH_ROOMS[room]) dvTellraw(s, p, ['  ', dvButton('sietch.room.' + room, 'yellow', '/dune_sietch ' + room, String(sroomPerks(s).mend))])
+    else p.tell(Text.of('  ').append(TR('sietch.room_locked', TR('sietch.room.' + room, String(sroomPerks(s).mend)), String(SIETCH_ROOMS[room]), String(rep)).color('dark_gray')))
   })
 }
 function sietchRoom(s, p, room) {
@@ -123,9 +124,10 @@ function sietchRoom(s, p, room) {
   if (getRep(p, 'fremen') < SIETCH_ROOMS[room]) return sietchRooms(s, p)
   if (room == 'workshop') {
     let held = p.mainHandItem
-    if (held.isEmpty() || !held.isDamaged()) { p.tell(TR('sietch.mend_nothing', String(SIETCH_MEND)).color('gray')); return }
-    if (dvCount(p, 'dunemm:spice') < SIETCH_MEND) { p.tell(TR('sietch.mend_poor', String(SIETCH_MEND)).color('gray')); return }
-    dvTake(p, 'dunemm:spice', SIETCH_MEND)
+    let cost = sroomPerks(s).mend   // cheaper once the cistern has opened the workshop
+    if (held.isEmpty() || !held.isDamaged()) { p.tell(TR('sietch.mend_nothing', String(cost)).color('gray')); return }
+    if (dvCount(p, 'dunemm:spice') < cost) { p.tell(TR('sietch.mend_poor', String(cost)).color('gray')); return }
+    dvTake(p, 'dunemm:spice', cost)
     held.setDamageValue(0)
     p.tell(TR('sietch.mended').color('green'))
     soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.anvil.use', 'player', 0.6, 1.3)
@@ -136,10 +138,11 @@ function sietchRoom(s, p, room) {
   if (room == 'quarters') s.runCommandSilent(`execute in ${p.level.dimension} run spawnpoint ${p.username} ${Math.floor(p.x)} ${Math.floor(p.y)} ${Math.floor(p.z)}`)
   if (p.persistentData.getInt(key) === day) { p.tell(TR('sietch.tomorrow').color('gray')); return }
   p.persistentData.putInt(key, day)
-  if (room == 'water') p.give(Item.of('dune:literjon', 2))
-  if (room == 'garden') { p.give(Item.of('dunemm:mesquite_sapling')); p.give(Item.of('minecraft:apple', 4)) }
+  const perks = sroomPerks(s)   // what the tribe keeps and plants in its cistern (dune_sietchrooms.js)
+  if (room == 'water') p.give(Item.of('dune:literjon', perks.water))
+  if (room == 'garden') { p.give(Item.of('dunemm:mesquite_sapling', perks.saplings)); p.give(Item.of('minecraft:apple', perks.apples)) }
   if (room == 'quarters') { p.heal(p.getMaxHealth()); p.potionEffects.add('minecraft:regeneration', 600, 0, false, false) }
-  p.tell(TR('sietch.got.' + room).color('green'))
+  p.tell(TR('sietch.got.' + room, String(perks.water)).color('green'))
 }
 
 // ---------- the war dress ----------
