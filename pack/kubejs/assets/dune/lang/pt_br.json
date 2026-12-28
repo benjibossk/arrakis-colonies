@@ -8881,7 +8881,7 @@
   "dune.hsh.placed": "Coloque um eixo do Create girando contra uma face e clique no projetor. Na areia, o zumbido chama o verme.",
   "dune.hsh.not_yours": "Este projetor pertence a outra Casa.",
   "dune.hsh.repaired": "Projetor consertado: %s%%.",
-  "dune.hsh.refilled": "A célula de escudo recarrega todos os lados.",
+  "dune.hsh.refilled": "O capacitor recarrega todos os lados.",
   "dune.hsh.none": "Nenhum projetor seu ao alcance.",
   "dune.hsh.too_far": "O centro deve estar a até %s blocos do projetor.",
   "dune.hsh.lasgun": "Um raio de lasgun atingiu o campo: explosão nas duas pontas, projetor desarmado.",

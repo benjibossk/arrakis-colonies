@@ -8881,7 +8881,7 @@
   "dune.hsh.placed": "회전하는 Create 축을 한 면에 붙인 뒤 투사기를 클릭하세요. 모래 위에서는 웅웅거림이 벌레를 부릅니다.",
   "dune.hsh.not_yours": "이 투사기는 다른 가문의 것입니다.",
   "dune.hsh.repaired": "투사기 수리 완료: %s%%.",
-  "dune.hsh.refilled": "방어막 전지가 모든 면을 충전합니다.",
+  "dune.hsh.refilled": "축전기가 모든 면을 충전합니다.",
   "dune.hsh.none": "범위 안에 당신의 투사기가 없습니다.",
   "dune.hsh.too_far": "중심은 투사기에서 %s블록 안이어야 합니다.",
   "dune.hsh.lasgun": "라스건 광선이 방어막에 닿았습니다. 양쪽 끝에서 폭발하고 투사기가 차단됩니다.",

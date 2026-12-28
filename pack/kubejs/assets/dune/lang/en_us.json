@@ -8881,7 +8881,7 @@
   "dune.hsh.placed": "Set a turning Create shaft against one face, then click the projector. On sand, its hum calls the worm.",
   "dune.hsh.not_yours": "This projector belongs to another House.",
   "dune.hsh.repaired": "Projector repaired: %s%%.",
-  "dune.hsh.refilled": "The shield cell charges every side.",
+  "dune.hsh.refilled": "The capacitor charges every side.",
   "dune.hsh.none": "No projector of yours within reach.",
   "dune.hsh.too_far": "The centre must be within %s blocks of the projector.",
   "dune.hsh.lasgun": "A lasgun beam struck the field: blast at both ends, projector cut.",

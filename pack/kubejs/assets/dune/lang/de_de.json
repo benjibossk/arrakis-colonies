@@ -8881,7 +8881,7 @@
   "dune.hsh.placed": "Eine drehende Create-Welle an eine Seite setzen, dann den Projektor anklicken. Auf Sand ruft sein Summen den Wurm.",
   "dune.hsh.not_yours": "Dieser Projektor gehört einem anderen Haus.",
   "dune.hsh.repaired": "Projektor repariert: %s%%.",
-  "dune.hsh.refilled": "Die Schildzelle lädt alle Seiten auf.",
+  "dune.hsh.refilled": "Der Kondensator lädt alle Seiten auf.",
   "dune.hsh.none": "Kein eigener Projektor in Reichweite.",
   "dune.hsh.too_far": "Die Mitte muss höchstens %s Blöcke vom Projektor entfernt sein.",
   "dune.hsh.lasgun": "Ein Lasgun-Strahl traf das Feld: Explosion an beiden Enden, Projektor getrennt.",

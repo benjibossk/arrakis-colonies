@@ -289,7 +289,7 @@ BlockEvents.rightClicked(HSH.block, e => {
     if (!p.isCreative()) e.item.count--
     hshRepair(st)
     p.tell(TR('hsh.repaired', String(st.hp)).color('green'))
-  } else if (e.item.id == 'dune:wg_cell' && hshLive(st)) {
+  } else if (e.item.id == 'createaddition:capacitor' && hshLive(st)) {
     if (!p.isCreative()) e.item.count--
     st.off = [0, 0, 0, 0]
     for (let i = 0; i < 4; i++) st.ch[i] = hshCap(st, i)
@@ -337,6 +337,6 @@ ServerEvents.commandRegistry(event => {
 })
 
 ServerEvents.recipes(e => {
-  e.shaped('dune:house_shield', ['PCP', 'MBM', 'PSP'], { P: 'dune:plasteel_sheet', C: 'dune:wg_cell',
+  e.shaped('dune:house_shield', ['PCP', 'MBM', 'PSP'], { P: 'dune:plasteel_sheet', C: 'createaddition:capacitor',
     M: 'create:precision_mechanism', B: 'create:brass_casing', S: 'create:shaft' }).id('dune:house_shield')
 })

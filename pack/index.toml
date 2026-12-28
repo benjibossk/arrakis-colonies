@@ -258,47 +258,47 @@ hash = "d2d30af0495aa1ed92a7e1d35a3987642dd0a47005ca450a817eaf492af771af"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "56f77b1cd34156983e70916ebd85744bb2a16ebea351aa52a211262ec8aeac4d"
+hash = "da0378bd7617426128bd42dc88649e59f10104efec8b35c09c1ab11384c60236"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "b6b728a878b5afd360746bc62be12c6b6a513595dc2db60195822914715fd18f"
+hash = "7c403d960dada4725d3d8140040d8fc3dd9143beb88201531215a24af77ef323"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "918522a4bc25128a805a21d18162cc6a06639fa6215aaa657f12b06bf2592c77"
+hash = "84c4461628411ad2fd148f76ca42eae1c15f700552b0fa38b485320d340b7209"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "4515269e7321c7b6cce1ae2377a444dbe07771051daa4e5c38a7b6645bb56fa7"
+hash = "8de03c7234f883dd0a7c1e756afbc1474034fa60c1beb889ad6f84c2d9d828b8"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "92305443f693579cd97d6663b5e05af8e95ed6a408101c70ff26fbf992b9c119"
+hash = "4677b73b4d88652d3086d6d6a7640d5f85c5b8fdf40f7e27ca0c4343739a1cb7"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
-hash = "5a72e2c50a8362cf316ea487b0d4930ef9bbfeaf8a098a96acf322404cc5aed1"
+hash = "2739b57bc425048565f9297a43a78d8b6e8964202abd43419101faae8b79c733"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "3cbe204b0b843b33dd4694b62dc453fb9cba97075de79542f5420acc46278013"
+hash = "bf164adb8d3bb639033c684971fd61ecea65382fc7d4fd00adbf1f91c0d4d54b"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "84da67bc139601c36d9b35766b6d1e8c9b1b573cee88c231caee52ffbe4b773b"
+hash = "ca27d378e77a030888c50123f577ea489ee8c117ef41ab7961ca8be3d77afa4a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "13b63d3ac9c5839c0677885140a1555b626f843c3f6f53b8e688b4fbf8a3aedb"
+hash = "1b24edead246447a83592f0d3a3af7adb41f23670985fa38f8afc5b7ae8f2e92"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "f1abe6f86521d86c7db5f5d4239acec1809086124b17ff1a8d337c67183b00cc"
+hash = "775cadd3e1a7d43c9c605b163d6e3dc676fd2bfab8a78e35c2a3d4075ebe3e72"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
-hash = "c5e5652dc504d07e4d83fcf948b737c51ad10ed81b64da9f48f0de21f4a5044e"
+hash = "a7796428fe898c55a1214469e48f7961760a4a5f02249a179690fedbed36b534"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/death_still.json"
@@ -606,7 +606,7 @@ hash = "436321d23c1963b17653803a9a16e3195ae119fd3beca355b99b8514d59857dd"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/de_de/entries/bouclier_colonie.json"
-hash = "7355c978b3a09f7c13303082d9cd84ef3660086e3b02cca945d45796e86bcffd"
+hash = "8244865e05725b2133e6c5190def715dc7361770c4f712b51862c0ff55291e12"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/de_de/entries/eau.json"
@@ -666,7 +666,7 @@ hash = "fa6c4b23ff7d54b79e86a6c14d2ffd604feabd5fa72d2843f7c8dcb8fad6af60"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/bouclier_colonie.json"
-hash = "b5ed92bcb7532cf9f86d80a70815af9667c0d8861e4e9ac490210f87f7c5f45d"
+hash = "f138283c4b885b73ed30f6555baddcc4a62d4c71839048dcace7891cf6b23dfa"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/en_us/entries/eau.json"
@@ -726,7 +726,7 @@ hash = "bb016a43bd10fd136cf3f0280b3103dab57911655b09d22a37068010c1cff7eb"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/es_es/entries/bouclier_colonie.json"
-hash = "c2d405879af6e6279538d677e7eaba86ce3710c498c720572a5b5827ecc6125c"
+hash = "93853562e3945156513a18d16cfd5c7fefe06a67861fc2e2118021a61b6b9bd1"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/es_es/entries/eau.json"
@@ -786,7 +786,7 @@ hash = "1d8e6c69eb3277a7d47275f4fb295bb02fc29fe6c327ad530e79928d44ee38d3"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/bouclier_colonie.json"
-hash = "36605536a691aeddc179b8276c49211e2528117c99c993a8b92c422b4b5065c8"
+hash = "20f1c5c24e9eb727fb42b81e5cc51d5770445a117471f16a0d941b450c024fa9"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/fr_fr/entries/eau.json"
@@ -846,7 +846,7 @@ hash = "fc8e592af46a5ffafba48b5082d9ce11e58ce429967c6ea6c1d0d48f2e85b230"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/it_it/entries/bouclier_colonie.json"
-hash = "16fa3e4840a7c3c46cb42d889063891d4b182f4dd7d66e2520c5874063a651a5"
+hash = "402c46cfb82dd0b5ccde8ade8cd18f2ec4888bcf316b18b25b84662911d41c8c"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/it_it/entries/eau.json"
@@ -906,7 +906,7 @@ hash = "c7e807715dd2cf279162318c0e0c9f601adeed89d83f2d7eac28c235c71d586b"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ja_jp/entries/bouclier_colonie.json"
-hash = "e393987358fcc670dca9f3e9024a1bdd577d856101c68a2359e645d3fe5e1f6a"
+hash = "f1fbdf0b8003e6c6f89c7314919f4020114a28e97f6588fb95ebb4bfce42f748"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ja_jp/entries/eau.json"
@@ -966,7 +966,7 @@ hash = "2e048ca50a608e4b8972517b11220b749c6bde8d68e5a5ac666789b83eac778f"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ko_kr/entries/bouclier_colonie.json"
-hash = "16f0ddc77c232e3a830757adb7225552ce680296115b71d514495930726b9062"
+hash = "d18dda71fa46fc72fa5bcabddee0bf7f14d824fa3b978fe4e8d149907964ce4e"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ko_kr/entries/eau.json"
@@ -1026,7 +1026,7 @@ hash = "545ef2f50f85755de7419efc6cfd6d94dbb25774ac3a9ed2b630bc5d86c9be02"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pl_pl/entries/bouclier_colonie.json"
-hash = "09f93abf089aace4397a127db4605e4954d7f90b0684f2ce254114871fdbed13"
+hash = "7dc6f41717dfb129b17a938e578eb07d060fb924df68cf3a44206b6db9e91f75"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pl_pl/entries/eau.json"
@@ -1086,7 +1086,7 @@ hash = "57bf8e29156e2acc8b1c75787620fbe229bbaaeb54811176ab183f6e3bd0f7b8"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pt_br/entries/bouclier_colonie.json"
-hash = "a7a9b3a94a15fe4bab61bdf1b02331fcf732ec9198ec95a1ab1f262a953f09d2"
+hash = "25a7041940f707ec60abb2a78fdacbcaf05599a1519b0bcbf331315c3a188ff7"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/pt_br/entries/eau.json"
@@ -1146,7 +1146,7 @@ hash = "37828b48ca6c435683f8379372c776ecc193a51f85d30a91d4457f0569201054"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ru_ru/entries/bouclier_colonie.json"
-hash = "26dbfdef0764d2493b855a4844831d8e003d5d00de07ce6337eed203eee9a193"
+hash = "9d295544a7c6523bbc9b380f6389e8c8754e37fe087e046f4d40fddcefba4d61"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/ru_ru/entries/eau.json"
@@ -1206,7 +1206,7 @@ hash = "27ab7cf6e2f8f88d918a62e1c459aa838d09ac1cd813207853cd4b7df57df29f"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/bouclier_colonie.json"
-hash = "a0c69c06225d455d2315c36a1baf7ecd7456a8b43c614c2e3e41cb912b382445"
+hash = "c8b95a9929e8617736ef925a3b412591623149eb59bc4cef50eba585f181d8cd"
 
 [[files]]
 file = "kubejs/assets/dune/patchouli_books/guide/zh_cn/entries/eau.json"
@@ -17454,7 +17454,7 @@ hash = "d4e2ed46f0ca6938b1867d9f68aa15561d606be46e0706fe222e12ae4fd775ea"
 
 [[files]]
 file = "kubejs/server_scripts/dune_houseshield.js"
-hash = "6b94cb382365ab84e55a5a4e974de715d0df2b9f0dbb19513f0e95a1d4ad3a48"
+hash = "32d7288936aff349d4f3dd8eb69d91400edba3977385a25400a98c2dcaa9458e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_houseshield_engine.js"

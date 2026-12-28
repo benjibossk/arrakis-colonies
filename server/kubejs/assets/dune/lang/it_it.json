@@ -8881,7 +8881,7 @@
   "dune.hsh.placed": "Metti un albero Create in rotazione contro una faccia, poi clicca sul proiettore. Sulla sabbia il suo ronzio chiama il verme.",
   "dune.hsh.not_yours": "Questo proiettore appartiene a un'altra Casata.",
   "dune.hsh.repaired": "Proiettore riparato: %s%%.",
-  "dune.hsh.refilled": "La cella dello scudo ricarica tutti i lati.",
+  "dune.hsh.refilled": "Il condensatore ricarica tutti i lati.",
   "dune.hsh.none": "Nessun tuo proiettore a portata.",
   "dune.hsh.too_far": "Il centro deve stare entro %s blocchi dal proiettore.",
   "dune.hsh.lasgun": "Un raggio lasgun ha colpito il campo: esplosione ai due capi, proiettore interrotto.",

@@ -8881,7 +8881,7 @@
   "dune.hsh.placed": "将转动中的 Create 传动轴接到任一面，然后点击投射器。在沙地上，它的嗡鸣会引来沙虫。",
   "dune.hsh.not_yours": "这台投射器属于另一个家族。",
   "dune.hsh.repaired": "投射器已修复：%s%%。",
-  "dune.hsh.refilled": "护盾电池为所有方向充能。",
+  "dune.hsh.refilled": "电容器为所有方向充能。",
   "dune.hsh.none": "范围内没有你的投射器。",
   "dune.hsh.too_far": "中心必须在投射器 %s 格以内。",
   "dune.hsh.lasgun": "激光枪射线击中力场：两端爆炸，投射器被切断。",

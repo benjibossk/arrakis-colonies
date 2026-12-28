@@ -8881,7 +8881,7 @@
   "dune.hsh.placed": "Collez un arbre Create en rotation contre une face, puis cliquez sur le projecteur. Sur le sable, son bourdonnement appelle le ver.",
   "dune.hsh.not_yours": "Ce projecteur appartient à une autre Maison.",
   "dune.hsh.repaired": "Projecteur réparé : %s%%.",
-  "dune.hsh.refilled": "La cellule de bouclier recharge tous les côtés.",
+  "dune.hsh.refilled": "Le condensateur recharge tous les côtés.",
   "dune.hsh.none": "Aucun de vos projecteurs à portée.",
   "dune.hsh.too_far": "Le centre doit être à moins de %s blocs du projecteur.",
   "dune.hsh.lasgun": "Un rayon de lasgun a touché le champ : explosion aux deux bouts, projecteur coupé.",

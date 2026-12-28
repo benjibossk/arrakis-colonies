@@ -8881,7 +8881,7 @@
   "dune.hsh.placed": "Pon un eje de Create girando contra una cara y haz clic en el proyector. Sobre la arena, su zumbido llama al gusano.",
   "dune.hsh.not_yours": "Este proyector pertenece a otra Casa.",
   "dune.hsh.repaired": "Proyector reparado: %s%%.",
-  "dune.hsh.refilled": "La célula de escudo recarga todos los lados.",
+  "dune.hsh.refilled": "El condensador recarga todos los lados.",
   "dune.hsh.none": "No hay ningún proyector tuyo al alcance.",
   "dune.hsh.too_far": "El centro debe estar a menos de %s bloques del proyector.",
   "dune.hsh.lasgun": "Un rayo láser tocó el campo: explosión en ambos extremos, proyector cortado.",

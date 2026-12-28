@@ -188,6 +188,9 @@ test('a lasgun on the field blows at both ends and cuts the projector, no block 
 test('power goes to the side under attack; the zone and its centre are chosen', () => {
   const G = game()
   G.build(128)
+  const cell = { id: 'createaddition:capacitor', count: 1 }
+  G.on.click({ hand: 'MAIN_HAND', player: G.player, block: { x: 0, y: 64, z: 0 }, level: G.level, item: cell, cancel: () => {} })
+  assert.strictEqual(cell.count, 0, 'a capacitor charges every side')
   G.api.hshOrder(G.player, 'north')
   G.seconds(30)
   assert.deepStrictEqual(Array.from(G.st().ch), [30, 6, 6, 6])

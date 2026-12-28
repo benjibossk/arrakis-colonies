@@ -8881,7 +8881,7 @@
   "dune.hsh.placed": "Przystaw obracający się wał z Create do jednej ściany i kliknij projektor. Na piasku jego szum przyzywa czerwia.",
   "dune.hsh.not_yours": "Ten projektor należy do innego Domu.",
   "dune.hsh.repaired": "Projektor naprawiony: %s%%.",
-  "dune.hsh.refilled": "Ogniwo tarczy ładuje wszystkie strony.",
+  "dune.hsh.refilled": "Kondensator ładuje wszystkie strony.",
   "dune.hsh.none": "Brak twojego projektora w zasięgu.",
   "dune.hsh.too_far": "Środek musi być w promieniu %s bloków od projektora.",
   "dune.hsh.lasgun": "Promień lasera trafił w pole: wybuch po obu stronach, projektor odcięty.",
