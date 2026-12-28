@@ -233,7 +233,7 @@ def family_atomics():
     p.box(6, 3.6, 13.5, 10, 6.2, 14.1, 'brass')                # the crest plate, bare of any sign
     p.box(6.8, 2.6, 13.5, 9.2, 3.6, 14.1, 'brass')
     p.box(7.2, 3.8, 14.1, 8.8, 5.4, 14.4, 'wax')
-    shown(p, (28, -35, 0), ground=.4, fixed=(0, .65), third=((0, 90, 0), (0, 1, 0), .45),
+    shown(p, (28, -35, 0), ground=.4, fixed=(180, .65), third=((0, 90, 0), (0, 1, 0), .45),
           first=((0, 35, 0), (1, 2, 0), .4))
     return p
 
@@ -330,7 +330,7 @@ def paracompass():
     p.box(5.8, 1.2, 16.2, 10.2, 1.6, 18.8, 'ink', lift)
     shown(p, (62, 0, 0), ground=.45, fixed=(0, .9), third=((0, 180, 0), (0, 2.5, 1.5), .45),
           first=((35, 0, 0), (0, 3, 0), .45), head=((0, 0, 0), (0, 14, 0), .6))
-    p.display['fixed'] = {'rotation': [90, 0, 0], 'scale': [.8] * 3}
+    p.display['fixed'] = {'rotation': [-90, 180, 0], 'scale': [.8] * 3}
     return p
 
 
