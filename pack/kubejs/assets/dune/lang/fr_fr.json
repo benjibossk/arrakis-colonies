@@ -10745,7 +10745,7 @@
   "dune.props4.wall.down": "Canal %s : il perd de l'eau.",
   "dune.props4.wall.jons": "Litrejons sur toi : %s.",
   "dune.blt.title": "Ceinture plantée : %1$s terrains tenus sur %2$s.",
-  "dune.blt.how": "/dune_belt start <terrain>, debout au bout d'où vient le vent ; la bande 1 est à gauche. Sous le vent : herbe, puis créosote, puis mesquite, un mur ou une butte contre le vent, un canal couvert alimenté par un piège à vent ; arbustes et arbres sur sable de roche. Puis /dune_belt measure.",
+  "dune.blt.how": "/dune_belt start <terrain>, debout au bout d'où vient le vent ; la bande 1 est à gauche. Sous le vent : herbe, puis créosote, puis mesquite, un mur ou une butte contre le vent, un canal couvert alimenté par un piège à vent , arbustes et arbres sur terre stérile. Puis /dune_belt measure.",
   "dune.blt.staked": "%1$s jalonné. Le vent porte vers %2$s : la parcelle s'étend sur 16 blocs par là, en 8 bandes.",
   "dune.blt.dir.east": "l'est",
   "dune.blt.dir.south": "le sud",

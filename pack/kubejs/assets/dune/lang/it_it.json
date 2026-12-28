@@ -10745,7 +10745,7 @@
   "dune.props4.wall.down": "Canale %s: perde acqua.",
   "dune.props4.wall.jons": "Literjon che porti: %s.",
   "dune.blt.title": "Cintura verde: %1$s terreni riusciti su %2$s.",
-  "dune.blt.how": "/dune_belt start <terreno>, stando dove arriva il vento; la fascia 1 è a sinistra. Sottovento: erba, poi creosoto, poi mesquite, un muro o un rialzo contro il vento, un canale coperto con trappola a vento; arbusti e alberi su sabbia rocciosa. Poi /dune_belt measure.",
+  "dune.blt.how": "/dune_belt start <terreno>, stando dove arriva il vento; la fascia 1 è a sinistra. Sottovento: erba, poi creosoto, poi mesquite, un muro o un rialzo contro il vento, un canale coperto con trappola a vento; arbusti e alberi su terra brulla. Poi /dune_belt measure.",
   "dune.blt.staked": "%1$s picchettato. Il vento va verso %2$s: l'appezzamento corre per 16 blocchi, in 8 fasce.",
   "dune.blt.dir.east": "est",
   "dune.blt.dir.south": "sud",

@@ -10745,7 +10745,7 @@
   "dune.props4.wall.down": "水渠 %s：正在漏水。",
   "dune.props4.wall.jons": "携带的水罐：%s。",
   "dune.blt.title": "防护林带：%2$s种地形中已成功%1$s种。",
-  "dune.blt.how": "站在上风端输入 /dune_belt start <地形>，第1行在左手边。顺风依次种草、石炭酸灌木、牧豆树，用墙或高地挡风，从捕风器引一条带盖水渠；灌木和树须种在岩沙上。然后输入 /dune_belt measure。",
+  "dune.blt.how": "站在上风端输入 /dune_belt start <地形>，第1行在左手边。顺风依次种草、石炭酸灌木、牧豆树，用墙或高地挡风，从捕风器引一条带盖水渠；灌木和树须种在砂土上。然后输入 /dune_belt measure。",
   "dune.blt.staked": "%1$s已立桩。下风向为%2$s：地块向该方向延伸16格，共8行。",
   "dune.blt.dir.east": "东",
   "dune.blt.dir.south": "南",
