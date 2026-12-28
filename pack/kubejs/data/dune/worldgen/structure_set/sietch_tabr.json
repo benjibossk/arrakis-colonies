@@ -49,7 +49,7 @@
    }
   ],
   "ground": {
-   "radius": 34,
+   "radius": 40,
    "max_rise": 14,
    "min_y": -64
   }

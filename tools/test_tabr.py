@@ -30,9 +30,10 @@ def opaque(st):
 
 def light(b):
     """Block light of the glowglobes and lamps: 15 at the source, one less per block, stopped by full blocks."""
-    lit = {k: 15 for k, st in b.items() if st == 'dune:glowglobe' or 'copper_lamp' in st and 'lit=true' in st}
-    todo = list(lit)
-    for k in todo:                                   # breadth first: all sources start at the same strength
+    lit = {k: 15 for k, st in b.items() if st == 'dune:glowglobe' or 'froglight' in st or 'copper_lamp' in st and 'lit=true' in st}
+    lit.update({k: 3 * int(props(st)[1]['candles']) for k, st in b.items() if st.startswith('minecraft:candle[')})
+    todo = sorted(lit, key=lambda k: -lit[k])
+    for k in todo:                                   # breadth first, the strongest sources first
         v = lit[k] - 1
         if v <= 0: continue
         for d in SIX:
@@ -62,8 +63,8 @@ def main():
     fresh = T.built(v)
     b = T.read(P.NAME)
     T.check(b == fresh, 'sietch_tabr.nbt is not what tools/place_tabr.py writes')
-    # the models of chests and beds do not list their properties: they are left out of the check of the states
-    T.states({s for s in b.values() if not s.startswith(('minecraft:chest[', 'minecraft:brown_bed['))})
+    # the models of chests, beds, pots and banners do not list their properties: they are left out of the check of the states
+    T.states({s for s in b.values() if not s.startswith(('minecraft:chest[', 'minecraft:brown_bed[', 'minecraft:decorated_pot[')) and '_wall_banner[' not in s})
     l = T.leaks(b)
     T.check(not l, f'water leaks, {len(l)} places, first {l[:3]}')
     f = T.floating(b)
@@ -85,8 +86,10 @@ def main():
 
     lit = light(b)
     inside = [k for k in seen if k in b and any((k[0], y, k[2]) in b and b[(k[0], y, k[2])] != 'minecraft:air' for y in range(k[1] + 2, k[1] + 30))]
-    dark = [k for k in inside if lit.get(k, 0) < 8 and not T.water(b.get(k)) and "hand_crank" not in b.get(k)]
-    T.check(not dark, f'dark (under 8): {len(dark)} cells of {len(inside)}, first {[(k[0] + mn[0], k[1] + mn[1], k[2] + mn[2], lit.get(k, 0)) for k in sorted(dark)[:8]]}')
+    # dim as in the film, and no monster: in dune:arrakis one only appears at block light 0 (monster_spawn_block_light_limit),
+    # and dune_immersion.js cancels the vanilla ones; the margin of 4 holds even if a lamp is broken next door
+    dark = [k for k in inside if lit.get(k, 0) < 4 and not T.water(b.get(k)) and "hand_crank" not in b.get(k)]
+    T.check(not dark, f'dark (under 4): {len(dark)} cells of {len(inside)}, first {[(k[0] + mn[0], k[1] + mn[1], k[2] + mn[2], lit.get(k, 0)) for k in sorted(dark)[:8]]}')
     share, n = T.share(b)
     T.check(share > .9, f'only {share:.0%} of what is seen is made of mod blocks')
     T.check(sum('fremen_chef' in t for *_, t in v.ent) == 1, 'there must be one naib marker')

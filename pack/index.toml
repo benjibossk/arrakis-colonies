@@ -16306,7 +16306,7 @@ hash = "0ab3aa85fa3cb3670f9bcda000caa4a351b4ceee611a3d79d0184f4c8dbd21a3"
 
 [[files]]
 file = "kubejs/data/dune/structure/sietch_tabr.nbt"
-hash = "706fdf7ffa7b1f918e9cfd467829674749b9363bd0488ff5d67b22cc6e6eeebe"
+hash = "4a0b7fb2d2e3d2a553a282b3d6b4e3a23d3f6ede18c29fbd0dda2b457ec769a0"
 
 [[files]]
 file = "kubejs/data/dune/structure/spaceport.nbt"
@@ -17274,7 +17274,7 @@ hash = "76f047a892b633a85e3329106867324bd4cac60134860ec9555cf1013d7e9ace"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/sietch_tabr.json"
-hash = "4d5b7eb403634d619361bf4d4586085eea33d1be04eccd2cb02e8d52c8a6adb6"
+hash = "8385aedac8d85e1891b0dfff98fb01d57c382190ef389febc4776496709b2faa"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/terraformer.json"
