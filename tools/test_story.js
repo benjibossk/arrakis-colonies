@@ -25,7 +25,8 @@ function mob(w, dim, type, x, y, z, tags) {
   return m
 }
 function player(w, name) {
-  const p = { username: name, uuid: 'u-' + name, dim: 'dune:arrakis', x: 0, y: 65, z: 0, alive: true, sneak: false, yaw: 0, hand: 'minecraft:air', bag: {}, told: [],
+  const p = { username: name, uuid: 'u-' + name, dim: 'dune:arrakis', x: 0, y: 65, z: 0, alive: true, sneak: false, yaw: 0, hand: 'minecraft:air', bag: {}, told: [], got: [], own: {},
+    persistentData: { getString: k => p.own[k] || '', putString: (k, v) => { p.own[k] = v }, getInt: k => Number(p.own[k] || 0) }, give: id => { p.got.push(id) },
     isAlive: () => p.alive, isCreative: () => false, isSpectator: () => p.ghost === true, isCrouching: () => p.sneak, isPassenger: () => false, hasLineOfSight: () => true, stopRiding() {}, getHealth: () => 20, teleportTo: (a, b, c) => { p.x = a; p.y = b; p.z = c }, getLookAngle: () => ({ x: () => (p.look || [1, 0])[0], y: () => (p.look || [])[2] || 0, z: () => (p.look || [1, 0])[1] }), isPlayer: () => true, potionEffects: { add() {} }, onGround: () => false /* no recall of a lost friend here: test_follow.js plays it */, tell: m => p.told.push(m), setStatusMessage: m => { p.status = m },
     get level() { return w.level ? w.level(p.dim) : { dimension: p.dim } }, get mainHandItem() { return { id: p.hand } } }
   w.players.push(p)
@@ -1527,6 +1528,17 @@ courses.forEach((c, i) => assert(courses.indexOf(c) == i || i < 6, ways[i].join(
   g.second(2)
   assert.strictEqual(g.run().m9.phase, 'fight')
   assert(!g.run().m9.clean, 'a shot is not the signal')
+  // under the sand with the tube: standing in the middle of the road, nobody sees you
+  const buried = under => {
+    let [h, q] = first('ambush'), spot = h.run().places[X.opsNow(h.run()).place]
+    q.x = spot.x; q.z = spot.z; q.sneak = false
+    if (under) q.vehicle = { type: 'dune_worms:sandsnork' }
+    for (let i = 0; i < 90 && (!h.run().m9 || h.run().m9.phase == 'hide'); i++) h.second()
+    h.second(12)
+    return [h.run().m9.phase, q]
+  }
+  assert.strictEqual(buried(false)[0], 'fight', 'who stands on the road is seen')
+  assert.strictEqual(buried(true)[0], 'walk', 'who is buried is not')
 }
 // lot 7, in the world: the orders are obeyed, a shield lets the slow in and no blow through, and nothing goes on alone after a restart
 {
