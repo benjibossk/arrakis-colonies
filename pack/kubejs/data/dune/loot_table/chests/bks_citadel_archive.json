@@ -13,17 +13,11 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": {
-          "raw": "Journal"
-         },
+         "title": "Journal",
          "author": "Leto II",
          "pages": [
-          {
-           "raw": "{\"translate\": \"dune.bks.journal.1.1\"}"
-          },
-          {
-           "raw": "{\"translate\": \"dune.bks.journal.1.2\"}"
-          }
+          "{\"translate\": \"dune.bks.journal.1.1\"}",
+          "{\"translate\": \"dune.bks.journal.1.2\"}"
          ]
         },
         "minecraft:custom_name": "{\"translate\": \"dune.bks.journal.1.name\", \"italic\": false, \"color\": \"gold\"}"
@@ -45,17 +39,11 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": {
-          "raw": "Journal"
-         },
+         "title": "Journal",
          "author": "Leto II",
          "pages": [
-          {
-           "raw": "{\"translate\": \"dune.bks.journal.2.1\"}"
-          },
-          {
-           "raw": "{\"translate\": \"dune.bks.journal.2.2\"}"
-          }
+          "{\"translate\": \"dune.bks.journal.2.1\"}",
+          "{\"translate\": \"dune.bks.journal.2.2\"}"
          ]
         },
         "minecraft:custom_name": "{\"translate\": \"dune.bks.journal.2.name\", \"italic\": false, \"color\": \"gold\"}"

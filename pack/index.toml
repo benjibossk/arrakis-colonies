@@ -326,7 +326,7 @@ hash = "8d017a63dc4d6a870ae2f4f6bd3e9437cb87bf74c705132ef2e815271e4c9363"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "65613d783ea2a798f59096cfbe3e96ffbfbe9e7c53319b0100008672d2b6ceff"
+hash = "dd38a69a7596a9939ee6f6b0e6aa6ba61054e8a8a261b59344f0dfe883b2abc8"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
@@ -16010,7 +16010,7 @@ hash = "9acca6effb79986db1064b4b71f4d74ff46fa8507f9cb7d778cac946c1610956"
 
 [[files]]
 file = "kubejs/data/dune/loot_table/chests/bks_citadel_archive.json"
-hash = "c0a500f88de8d9abb82eb29e8af7cc404075e23af96670df1a1266b156db780f"
+hash = "a03dc4fba4ae5a462198c1dd46ed15f51a91df743a360c71f5425f4914cc2fee"
 
 [[files]]
 file = "kubejs/data/dune/loot_table/chests/bks_goygoa.json"
@@ -19698,7 +19698,7 @@ hash = "e0b7f44772a81d93d60750f1bd6c78edd184bc841c19a6fb0fd78685641b0e25"
 
 [[files]]
 file = "kubejs/server_scripts/dune_raid.js"
-hash = "5b409a2b04ea108d62faec58864f7112fbde4bfc0d009623f3b19db2e3ca637a"
+hash = "c4a63c41e91bb0b065061da27f2a1d8c07494a494f80b6b15c3d20ac4c71efa3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_raid_aims.js"
@@ -19854,7 +19854,7 @@ hash = "a4e8e8fe0f0b3181939c837aa3cdd1692ea9b91708405abd447d38a086e0eca3"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_c6.js"
-hash = "a49d343afc2ee22095ebfa04f8d8cc7d5fb5947e3830471261e092af4bace475"
+hash = "13bf4af86f8a4f6aa5d7f59a9db57b6f2fc98f1bef29a8778d86af6dc1aba589"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_c7.js"
