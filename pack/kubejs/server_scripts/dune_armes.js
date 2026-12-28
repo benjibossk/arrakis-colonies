@@ -34,7 +34,7 @@ function launchSeeker(level, x, y, z, target, owner) {
 
 function dropSeeker(k) {
   const d = k.drone
-  d.level.server.runCommandSilent(`execute in ${d.level.dimension} run summon item ${d.x} ${d.y} ${d.z} {Item:{id:"dune:hunter_seeker",count:1},PickupDelay:20}`)
+  d.level.server.runCommandSilent(`execute in ${d.level.dimension} run summon item ${d.x} ${d.y} ${d.z} {Item:{id:"${k.owner ? 'dune:hunter_seeker' : 'dune:seeker_captured'}",count:1},PickupDelay:20}`)
   soundAt(d.level, d.x, d.y, d.z, 'minecraft:block.chain.fall', 'hostile', 0.6, 1.8)
 }
 
@@ -126,7 +126,7 @@ ServerEvents.tick(e => {
   // Harkonnen assassins: at night, against the sworn of House Atreides and the enemies of the Baron
   if (s.tickCount % SEEKER.period != 3000 || s.overworld().dayTime() % 24000 < 13000) return
   s.players.forEach(p => {
-    if (p.isCreative() || p.isSpectator() || !p.alive || Math.random() > SEEKER.chance) return
+    if (p.isCreative() || p.isSpectator() || !p.alive || (typeof wkpLost == 'function' && wkpLost(p)) || Math.random() > SEEKER.chance) return
     if (String(p.persistentData.getString('faction')) == 'atreides' || p.persistentData.getInt('rep_harkonnen') < 0) sendSeeker(p)
   })
 })
