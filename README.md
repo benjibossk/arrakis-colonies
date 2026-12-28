@@ -1,6 +1,8 @@
 # Arrakis Colonies (working title)
 
-![Arrakis Colonies, unofficial fan project: an ornithopter flying over the desert](docs/img/banner.png)
+[![Trailer of Arrakis Colonies: the six Houses, the spice harvester, a battle, the ships and the sandworm](docs/img/trailer.webp)](https://benjibossk.github.io/arrakis-colonies/trailer.mp4)
+
+**[Watch the full trailer with sound](https://benjibossk.github.io/arrakis-colonies/trailer.mp4)** (1 min 05). Filmed in the game on staged scenes; the music and the voice are made with AI tools.
 
 **[Join us on Discord](https://discord.gg/n4HpGjGFJe)** to follow the project, ask questions, show your work or pick a task.
 
@@ -13,6 +15,8 @@ A cooperative, desert-planet modpack for Minecraft 1.21.1 (NeoForge 21.1.268), i
 **NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
 
 Free and non-commercial. Work in progress, not a finished release.
+
+![Arrakis Colonies, unofficial fan project: an ornithopter flying over the desert](docs/img/banner.png)
 
 ## The vision
 
