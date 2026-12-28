@@ -16,7 +16,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_block_flyers as flyers
 from gen_block_flyers import *
 
-RAM = ('.RR...RR.', 'R..R.R..R', 'R.RRRRR.R', '.R.RRR.R.', '...RRR...', '....R....')      # our emblem of House Harkonnen
+# emblem of House Harkonnen as on the banner of the pack: black ram head (K) on a red field (R)
+RAM = ('RRKKKRRRKKKRR',
+       'RKKKKKRKKKKKR',
+       'KKKRRKKKRRKKK',
+       'KKRRKKKKKRRKK',
+       'KKRKRKKKRKRKK',
+       'KKKKKKKKKKKKK',
+       'RKKRRKKKRRKKR',
+       'RRRRRKKKRRRRR',
+       'RRRRRRKRRRRRR')
 
 
 def wall(v, z, y1, y2, mat, trim, door=1, high=3):
@@ -111,7 +120,7 @@ def harkonnen_transport():
     v.walkway('cockpit', 0, 3, -12, 0, -10); v.walkway('hold', -3, 3, -8, 3, 6); v.walkway('armoury', -1, 3, 8, 1, 14)
     for i, row in enumerate(RAM):                                                 # emblem, painted on the curve of both flanks
         for j, c in enumerate(row):
-            if c == 'R': v.sym(max(x for x in range(9) if v.b.get((x, 8 - i, j - 1), AIR) != AIR), 8 - i, j - 1, M + 'red_concrete')
+            v.sym(max(x for x in range(9) if v.b.get((x, 9 - i, j - 3), AIR) != AIR), 9 - i, j - 3, M + ('black_concrete' if c == 'K' else 'red_concrete'))
     lighten(v)
     v.men = [(-9, 0, -14), (0, 3, 0), (1, 3, 10)]
     v.cuts = [('cut along the middle', 'side', 'x>-1'), ('inside from above, roof off', '20,62', 'y<6'), ('cross-section at the hold', 'front', 'z>-1'), ('stern', '155,12', '')]

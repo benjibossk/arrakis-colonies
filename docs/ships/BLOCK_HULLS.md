@@ -10,7 +10,7 @@ The five ships fly in the game (`FLYING_SHIPS.md`). The checks read the block gr
 
 | Ship | Size x, y, z | Blocks | Mass (kpg) | Block entities | Places | Use |
 |---|---|---|---|---|---|---|
-| `block_harkonnen_transport` | 15 x 11 x 38 | 1938 | 1593 | 7 | 2 crew, 12 troopers | can be tried in flight |
+| `block_harkonnen_transport` | 15 x 11 x 38 | 1930 | 1650 | 7 | 2 crew, 12 troopers | can be tried in flight |
 | `block_escape_pod` | 9 x 5 x 21 | 316 | 243 | 2 | pilot, 4 survivors | can be tried in flight |
 | `block_worm_tractor` | 35 x 20 x 17 | 2405 | 2013 | 15 | 4 crew, 4 bunks | can be tried in flight |
 | `block_irulan_ship` | 15 x 14 x 47 | 2892 | 2334 | 20 | 2 crew, 4 guests, 2 attendants | can be tried in flight |
