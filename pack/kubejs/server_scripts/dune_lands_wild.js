@@ -1,4 +1,3 @@
-// priority: -1
 // What the three wild lands share (dune_lands_land_funeral.js, _ergs.js, _polar.js): the start of a fight, the men who are
 // not there, and the small built things. Everything built goes into op.blocks and leaves the way the flags do.
 const LANDS_WILD_NEAR = 60 // blocks from the ground: the word to begin is given there

@@ -19,7 +19,7 @@ function make() {
   }
   const C = custom()
   const extra = {
-    global: {},
+    global: { wkdHooks: {} },
     Java: { loadClass: n => n.endsWith('DataComponents') ? C.data : n.endsWith('CustomData') ? C.custom : n.endsWith('CompoundTag') ? function () { return C.tag({}) } : function () {} },
     soundAt: (level, x, y, z, sound, source, volume, pitch) => sounds.push({ sound, source, x, y, z, pitch, t: w.tick }),
     sietchGuest: p => p.house != 'harkonnen', smugNear: () => naib, sietchSays: (p, who, t) => p.told.push(t.key),
@@ -231,7 +231,7 @@ const run = (m, n) => F.seconds(m.w, m.api, n)
     set(x, y, z, id)
     if (!id || id == 'minecraft:air') m.api.fire('BlockEvents.broken', { level: p.level, block: { x, y, z }, player: p })
     else [[x, y + 1, z], [x, y - 1, z]].forEach(([a, b, c]) => {
-      if (there(a, b, c)) m.x.global.wkdPlantTick({ block: { level: p.level, x: a, y: b, z: c } })
+      if (there(a, b, c)) m.x.global.wkdHooks.plantTick({ block: { level: p.level, x: a, y: b, z: c } })
     })
     run(m, 1)
   }
@@ -258,7 +258,7 @@ const run = (m, n) => F.seconds(m.w, m.api, n)
     return b
   } }
   vm.runInNewContext(fs.readFileSync(require('path').join(__dirname, '../server/kubejs/startup_scripts/dune_wikidesert_items.js'), 'utf8'),
-    { StartupEvents: { registry: (kind, fn) => { if (kind == 'block') fn(registry) } } })
+    { global: {}, StartupEvents: { registry: (kind, fn) => { if (kind == 'block') fn(registry) } } })
   ok(!kept['dune:wkd_grass'].drops && !kept['dune:wkd_creosote'].drops, 'a plant that changed its soil is not taken back')
   ok(kept['dune:wkd_shoot'].drops, 'the date stone, which changes nothing, is')
 }
