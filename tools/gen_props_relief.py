@@ -276,14 +276,11 @@ def water_of_life():
     blue liquid stands at half height (2024 film)."""
     p = Prop('water_of_life')
     p.box(6.4, 0, 6.4, 9.6, .7, 9.6, 'silver')                             # small silver foot
-    def layer(y0, y1, h, mat):                                              # a rounded slice, without overlaps
-        a = round(h * .55, 2)
-        p.box(8 - a, y0, 8 - h, 8 + a, y1, 8 + h, mat)
-        for s in (-1, 1):
-            p.box(8 + s * a, y0, 8 - a, 8 + s * h, y1, 8 + a, mat)
-    for y0, y1, h in ((.7, 1.7, 3.4), (1.7, 3, 4.7), (3, 5.6, 5.4)):
+    def layer(y0, y1, h, mat):                                              # a round slice, without overlaps
+        disc_flat(p, 8, 8, h, y0, y1, mat, steps=(.5, .83, 1))              # corners filled: a ball, not a cross
+    for y0, y1, h in ((.7, 1.7, 3.3), (1.7, 3, 4.6), (3, 5.6, 5.4)):
         layer(y0, y1, h, 'essence')                                         # liquid: the lower half
-    for y0, y1, h in ((5.6, 7.8, 5.4), (7.8, 9.2, 4.7), (9.2, 10.2, 3.4)):
+    for y0, y1, h in ((5.6, 7.8, 5.4), (7.8, 9.2, 4.6), (9.2, 10.2, 3.3)):
         layer(y0, y1, h, 'bubble')                                          # clear glass above it
     p.box(6.8, 10.2, 6.8, 9.2, 15.6, 9.2, 'bubble')                         # long neck
     for x in (6.95, 8.75):                                                  # its cut edges catch the light

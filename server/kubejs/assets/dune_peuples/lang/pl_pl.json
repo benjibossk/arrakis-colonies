@@ -110,5 +110,9 @@
   "item.dune.swordmaster_hk_helmet": "Kołnierz: fechmistrz Harkonnenów",
   "item.dune.swordmaster_hk_chestplate": "Uprząż: fechmistrz Harkonnenów",
   "item.dune.swordmaster_hk_leggings": "Nogawice: fechmistrz Harkonnenów",
-  "item.dune.swordmaster_hk_boots": "Buty: fechmistrz Harkonnenów"
+  "item.dune.swordmaster_hk_boots": "Buty: fechmistrz Harkonnenów",
+  "item.dune.suk_doctor_helmet": "Kołnierz lekarza Suk",
+  "item.dune.suk_doctor_chestplate": "Płaszcz lekarza Suk",
+  "item.dune.suk_doctor_leggings": "Pas lekarza Suk",
+  "item.dune.suk_doctor_boots": "Buty lekarza Suk"
 }

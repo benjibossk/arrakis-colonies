@@ -29,6 +29,8 @@ const DUNE_ARMURES = {
   swordmaster: { nom: 'Swordmaster', defense: [1, 3, 2, 1], dur: 15, ench: 12, tough: 0, kb: 0, repair: 'minecraft:leather' },
   swordmaster_hk: { nom: 'Harkonnen Swordmaster', defense: [1, 3, 2, 1], dur: 15, ench: 12, tough: 0, kb: 0, repair: 'minecraft:leather' }
 }
+// the coat of the Suk School: cloth and leather, no better than leather armour (recipe in server_scripts/dune_props4.js)
+DUNE_ARMURES.suk_doctor = { nom: 'Suk Doctor', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' }
 // piece: [English label, durability unit (vanilla values)]
 const DUNE_PIECES = { helmet: ['Helmet', 11], chestplate: ['Chestplate', 16], leggings: ['Leggings', 15], boots: ['Boots', 13] }
 

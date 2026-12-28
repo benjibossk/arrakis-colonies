@@ -110,5 +110,9 @@
   "item.dune.swordmaster_hk_helmet": "Col de maître d'armes Harkonnen",
   "item.dune.swordmaster_hk_chestplate": "Baudrier de maître d'armes Harkonnen",
   "item.dune.swordmaster_hk_leggings": "Jambières de maître d'armes Harkonnen",
-  "item.dune.swordmaster_hk_boots": "Bottes de maître d'armes Harkonnen"
+  "item.dune.swordmaster_hk_boots": "Bottes de maître d'armes Harkonnen",
+  "item.dune.suk_doctor_helmet": "Col de docteur Suk",
+  "item.dune.suk_doctor_chestplate": "Manteau de docteur Suk",
+  "item.dune.suk_doctor_leggings": "Ceinture de docteur Suk",
+  "item.dune.suk_doctor_boots": "Bottes de docteur Suk"
 }

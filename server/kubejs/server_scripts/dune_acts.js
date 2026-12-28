@@ -559,6 +559,7 @@ const ACT_TALK = {
   },
   reverend_mother: (s, p, h) => {
     if (h != 'bene_gesserit' || homePlanet(p) != '' || actAgonies[String(p.uuid)]) return
+    p4Mohiam(p)   // dune_props4.js: the pain box
     if (!storyWon(p, 'mohiam')) { storyStep(s, p, 'mohiam'); return sietchSays(p, 'reverend_mother', TR('act.mohiam.met')) }
     agonyOffer(p)   // dune_agony.js
     if (!actOpen(p)) return
