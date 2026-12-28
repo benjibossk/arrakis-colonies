@@ -1,7 +1,7 @@
 // The drawn cases in the game, on a false server: node tools/test_case_game.js
 const assert = require('assert'), vm = require('vm')
 const { makeWorld, boot, player, seconds, restart, kill, tagged, GROUND } = require('./fake_game.js')
-const FILES = ['dune_war_engine.js', 'dune_assassins_engine.js', 'dune_case_engine.js', 'dune_case.js', 'dune_assassins.js', 'dune_whisper_engine.js', 'dune_whisper.js']
+const FILES = ['dune_war_engine.js', 'dune_assassins_engine.js', 'dune_case_engine.js', 'dune_case.js', 'dune_assassins.js', 'dune_whisper_engine.js', 'dune_whisper.js', 'dune_forms_engine.js', 'dune_forms.js']
 const NAMES = ['cseLoad', 'cseSave', 'cseGo', 'cseWork', 'cseJudge', 'csePlace', 'csePost', 'cseStrike', 'cseSwitch', 'cseDrop', 'cseCard', 'cseReveal', 'caseDraw', 'caseGuards', 'caseHabit', 'casePlaceOf',
   'CASE', 'CASE_MOVES', 'CSE_TRACES', 'CSE_PEOPLE', 'CSE_POSTS',
   'asnPlot', 'asnPuzzleOf', 'asnPressDo', 'asnUnmaskDo', 'asnAmendDo', 'asnAnswer', 'asnAway', 'asnStill', 'asnOursDo', 'asnWorkDo', 'asnWorks', 'asnWarning', 'asnTimes', 'cseHolds', 'warGet',
@@ -105,6 +105,8 @@ function play(defect) {
   }
   assert(camp().motive && g.caseGuards(camp()) >= 1)
   const right = g.casePlaceOf(g.caseHabit(camp().seed).move)
+  // this hunt is that of a war begun before the forms (tools/test_forms.js plays the new ones): paid as it was
+  const early = st(); delete early.camps['id-p0'].forms; g.cseSave(s, early)
 
   // the wrong place: the captain is gone, and the campaign with him
   const kept = st()
@@ -340,7 +342,7 @@ function play2(defect) {
   g.cseDrop(s, p, true)
 
   // a campaign won: cards of the town, the captain as strong as the company, never more than two cases on a server
-  set(c => { c.camps['id-p0'] = Object.assign(camp() || {}, { n: 1, seed: 5, k: 3, motive: true, move: true, seen: [], test: false }) })
+  set(c => { c.camps['id-p0'] = Object.assign(camp() || {}, { n: 1, seed: 5, k: 3, motive: true, move: true, seen: [], test: false, forms: undefined }) })
   p.x = 1000; p.z = 1000
   const place = g.casePlaceOf(g.caseHabit(5).move)
   g.csePlace(s, p, place)

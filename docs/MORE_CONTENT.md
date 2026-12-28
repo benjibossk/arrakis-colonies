@@ -1414,6 +1414,26 @@ and the clocks wait while nobody is in the yard.
 (assumed) × 0.46 = **about 50 minutes**, low case about 20; hunts counted as nothing. Recent campaigns delivered 10 to 24
 per cent of their forecast, so it may be half of that.
 
+### The forms of the War of Assassins (built)
+
+New wars of /dune_case only; wars already begun and every draw are unchanged. Game rules of our own, built
+on the idea that a War of Assassins is fought under declared forms, before the Judge of the Change.
+
+- Declaration, once the three cases are closed and before the blow: `/dune_case declare <move>` (the wrong
+  charged: six choices) then `/dune_case witness <n>` twice (a household member who was the traitor in a
+  case of this war does not stand). A filed declaration brings the Judge (a person in relief) to one way out.
+- Means: `strike` (the blade) or `strike smoke` (forbidden: captain at half health, no escape). Striking
+  undeclared surprises the captain (three quarters of their health).
+- Their breach: in a case, the false traces frame an innocent. With both read, and the trace that clears that
+  person, `/dune_case charge <n>` names them (once per case). Each right charge is one proof.
+- A clean war: paid at once, standing with the Imperium (+5, +1 per proof), one hour more in the next war.
+- Any breach (no declaration, wrong charge, bad witness, forbidden means): the Judge stays in the yard, the
+  price is held until each player answers `answer confess` (40 Solari and 5 standing per breach) or
+  `answer reprisal` (each proof excuses one breach, never the means; with no proof it is slander: no pay,
+  10 standing per breach). The censure is told to the whole server. Forbidden means lose the whole price.
+
+Rules: dune_forms_engine.js. Game: dune_forms.js. Test: tools/test_forms.js.
+
 ## The ladder of blades (built)
 
 Addition 10. `/dune_blade`, closed until an operator writes `/dune_blade on`. Rules in `dune_blade_engine.js`, game side

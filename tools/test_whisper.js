@@ -107,7 +107,7 @@ let defects = 0
 ].forEach(x => { seen(x[0], x[1], x[2], x[3], x[4]); defects++ })
 
 // ---------- in the game ----------
-const FILES = ['dune_war_engine.js', 'dune_assassins_engine.js', 'dune_case_engine.js', 'dune_case.js', 'dune_assassins.js', 'dune_whisper_engine.js', 'dune_whisper.js']
+const FILES = ['dune_war_engine.js', 'dune_assassins_engine.js', 'dune_case_engine.js', 'dune_case.js', 'dune_assassins.js', 'dune_whisper_engine.js', 'dune_whisper.js', 'dune_forms_engine.js', 'dune_forms.js']
 const CALLS = ['cseLoad', 'cseSave', 'cseGo', 'cseWork', 'cseJudge', 'csePlace', 'csePost', 'cseStrike', 'cseSwitch', 'cseCard', 'cseReveal', 'cseDrop', 'caseDraw', 'caseHabit', 'casePlaceOf',
   'wspStart', 'wspLook', 'wspTake', 'wspBurn', 'wspRing', 'wspTurn', 'wspPurse', 'wspSeal', 'wspPoint', 'wspBookRead', 'wspRehearse', 'wspPuzzleOf', 'wspCommands', 'asnAnswer', 'asnStill',
   'CASE', 'CASE_MOVES2', 'CSE_TRACES', 'CSE_PEOPLE', 'CSE_POSTS', 'WSP', 'WSP_SPOTS', 'CASE_SECOND']
