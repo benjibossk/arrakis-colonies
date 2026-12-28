@@ -14,6 +14,8 @@ import fr.dune.worms.item.ModItems;
 import fr.dune.worms.network.ShakePayload;
 import fr.dune.worms.network.WakePayload;
 import fr.dune.worms.wake.WormWakes;
+import fr.dune.worms.decoy.ShieldDecoy;
+import fr.dune.worms.water.WaterGrid;
 import fr.dune.worms.sound.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -56,6 +58,10 @@ public class WormChainEntity extends AbstractWormController {
     private static final int CALM_TICKS = 300;
     private static final double RAGE_SPEED = 1.3;
     private int rageTicks = 0;
+    private static final double GAPE = 2;
+    private static final int PATIENCE = 1200;
+    private Vec3 circled;
+    private int circling;
     /** Ordinal of the {@link WormSize}, or -1 until it is chosen. */
     private static final EntityDataAccessor<Integer> SIZE = SynchedEntityData.defineId(WormChainEntity.class, EntityDataSerializers.INT);
     // speed the distances of the hunt were tuned for
@@ -199,11 +205,22 @@ public class WormChainEntity extends AbstractWormController {
         return 0;
     }
 
+    /**
+     * Where the chain itself stands: at the tail, or under the rider when there is one. The tail trails up to
+     * 150 blocks behind, out of the simulated area on many servers: the chain stopped there and threw its rider.
+     */
+    private net.minecraft.world.entity.Entity anchor() {
+        for (int i = segmentCount - 1; i > 0; i--) {
+            if (segments.get(i) != null && !segments.get(i).getPassengers().isEmpty()) return segments.get(i);
+        }
+        return segments.get(0);
+    }
+
     private void fikBehavior() {
         // keep position on root
         // update upVector for every tick
         if (!segments.isEmpty()) {
-            setPos(segments.get(0).position());
+            setPos(anchor().position());
             Vec3 rootToEnd = (segments.get(segmentCount-1).position().subtract(segments.get(0).position())).cross(new Vec3(0,0,1));
             for(int i=0; i<this.segmentCount; i++) {
                 if(segments.get(i) != null) {
@@ -517,12 +534,14 @@ public class WormChainEntity extends AbstractWormController {
                 if(head == null) return;
                 if(thumperTarget != null) {
                     BlockPos thumperBPos = BlockPos.containing(thumperTarget.x, thumperTarget.y, thumperTarget.z);
-                    if (this.head.isColliding(thumperBPos, this.level().getBlockState(thumperBPos))) {
+                    if (ShieldDecoy.humming(this.level(), thumperTarget)) swallowDecoy(thumperBPos);
+                    else if (this.head.isColliding(thumperBPos, this.level().getBlockState(thumperBPos))) {
                         this.level().destroyBlock(thumperBPos, false);
                     }
                 }
                 if(!mounted) wormAIBehavior();
                 else mountedWormAIBehavior();
+                waterBarrier();
                 VFXSFXBehavior();
                 tickParticles();
                 fabrik();
@@ -530,10 +549,44 @@ public class WormChainEntity extends AbstractWormController {
         }
     }
 
+    /** Ticks held off a worksite by its water before the worm gives the hunt up. */
+    private static final int WATER_PATIENCE = 400;
+    private int waterHeld = 0;
+    private final int[] waterSide = {1};
+
+    /** A fed canal turns the worm at its edge (fr.dune.worms.water); a ridden one is only turned aside. */
+    private void waterBarrier() {
+        if (head == null || escaping) return;
+        String dimension = level().dimension().location().toString();
+        Vec3 at = head.position();
+        double[] way = WaterGrid.steer(dimension, at.x, at.z, targetV.x, targetV.z, 3.75 * getWormSize().scale, waterSide);
+        if (way != null) {
+            targetV = new Vec3(way[0], targetV.y, way[1]);
+            target = at.add(targetV);
+        }
+        if (mounted) return;
+        Vec3 prey = getTargetedObjectPos();
+        boolean sheltered = prey != null && WaterGrid.closed(dimension, prey.x, prey.z)
+                && !WaterGrid.closed(dimension, at.x, at.z) && at.subtract(prey).horizontalDistance() < 100;
+        if (way == null && !sheltered) {
+            if (waterHeld > 0) waterHeld--;
+            return;
+        }
+        if (++waterHeld < WATER_PATIENCE) return;
+        // it cannot pass: it gives the hunt up and dives, enraged or not
+        turnedAway = true;
+        escaping = true;
+        for (Player p : level().players()) {
+            if (p.distanceTo(head) <= 150) p.displayClientMessage(Component.translatable("dune.wtl.worm_turns").withStyle(ChatFormatting.AQUA), false);
+        }
+    }
+
     /** A shield drives the worm mad: it leaves whatever it hunted, thumper included, for the bearer. */
     private void shieldRage() {
         if (rageTicks > 0) rageTicks--;
         if (tickCount % 20 != 1 || mounted || escaping) return;
+        // a buried lure hums louder than any bearer
+        if (thumperTarget != null && ShieldDecoy.humming(level(), thumperTarget)) return;
         Player bearer = null;
         double closest = SHIELD_RANGE * SHIELD_RANGE;
         for (Player p : level().players()) {
@@ -566,6 +619,53 @@ public class WormChainEntity extends AbstractWormController {
         aggroTargetEntity = null;
         noTargetEscapeTimer = 0;
         isChasing = false;
+    }
+
+    /** A shield humming under the sand (fr.dune.worms.decoy): the worm comes for it, enraged, whoever is there. */
+    public boolean provoke(Vec3 spot) {
+        if (mounted || escaping || scripted() || ridden()) return false;
+        if (!isDrawnTo(spot)) {
+            // already on another lure: that one keeps it
+            if (thumperTarget != null && ShieldDecoy.humming(level(), thumperTarget)) return false;
+            playSound(ModSounds.WORM_SPAWN.get(), 100, 0.7f * pickWormSize().pitch);
+            thumperTarget = spot;
+            isChasing = false;
+        }
+        aggroTargetEntity = null;
+        rageTicks = CALM_TICKS;
+        noTargetEscapeTimer = 0;
+        return true;
+    }
+
+    /** Called up by the pack for a mission or a scene (tag dune_...): no lure takes it away. */
+    /** Somebody stands on it: the hooks steer it, no lure takes it from them. */
+    private boolean ridden() {
+        return segments.stream().anyMatch(segment -> segment != null && !segment.getPassengers().isEmpty());
+    }
+
+    public boolean scripted() {
+        for (String tag : getTags()) if (tag.startsWith("dune_")) return true;
+        return false;
+    }
+
+    /**
+     * The mouth takes a buried lure from a few blocks off: it is one block wide and the worm does not steer that finely.
+     * A worm that circles it without ever touching takes it all the same after a minute, once close.
+     */
+    private void swallowDecoy(BlockPos decoy) {
+        Vec3 spot = decoy.getCenter();
+        if (!spot.equals(circled)) {
+            circled = spot;
+            circling = 0;
+        }
+        boolean near = head.position().subtract(spot).horizontalDistance() <= 2.5 * stride();
+        if (head.getBoundingBox().inflate(GAPE).contains(spot) || ++circling > PATIENCE && near) {
+            ShieldDecoy.swallow(level(), decoy);
+        }
+    }
+
+    public boolean isDrawnTo(Vec3 spot) {
+        return !mounted && !escaping && spot.equals(thumperTarget);
     }
 
     /** For the scripts: the worm gives up its hunt and dives for good. False if it is ridden or maddened by a shield. */
@@ -762,6 +862,9 @@ public class WormChainEntity extends AbstractWormController {
 
     private void sinkHole(Vec3 pos) {
         if (rippleCooldown > 0) return;
+        // no sink hole opens under a canal that holds
+        double open = 8 * getWormSize().scale;
+        if (WaterGrid.clearance(this.level().dimension().location().toString(), pos.x, pos.z, open) < open) return;
         rippleCooldown = 10;
         ripples.add(new Ripple(pos));
         SandSink.get((ServerLevel) this.level()).open((ServerLevel) this.level(), pos, getWormSize().scale);
@@ -787,6 +890,7 @@ public class WormChainEntity extends AbstractWormController {
 
     private Vec3 getTargetedObjectPos() {
         if(thumperTarget != null) {
+            if (ShieldDecoy.humming(level(), thumperTarget)) return thumperTarget;
             BlockEntity thumper = this.level().getBlockEntity(BlockPos.containing(thumperTarget.x, thumperTarget.y, thumperTarget.z));
             if(thumper == null || thumper.getType() != ModBlockEntities.THUMPER_ENTITY.get()) thumperTarget = null;
             return thumperTarget;

@@ -169,14 +169,25 @@ function m9Chasing(s, run, st, step, at, players, dt) {
 }
 
 // ---------- ambush ----------
+// Buried under the sand with a sandsnork (dune_snork.js): better than crouched, not even seen from close
+const m9Buried = p => p.vehicle != null && String(p.vehicle.type) == 'dune_worms:sandsnork'
+const m9Low = p => p.isCrouching() == true || m9Buried(p)
+// Stilgar's old trick: each player gets the tube once
+function m9Tube(run, p) {
+  if (run.id != 'q1_tube' || p.persistentData.getString('dune_tube') == '1') return
+  p.persistentData.putString('dune_tube', '1')
+  p.give('dune:sand_snorkel')
+  p.tell(TR('snk.gift').color('gold'))
+}
 function m9Ambushing(s, run, st, step, at, players, dt) {
   const total = m9Column(run, step), dist = q => Math.hypot(q.x - at.x, q.z - at.z)
   if (st.phase != 'fight') {
     if (opsMem.clock % 2 == 0) m8Dust(s, st.dim, at.x + 0.5, opsHigh(s, at, at.x, at.z) + 0.3, at.z + 0.5, 'flame', 6)
-    let out = m9Marching(run, dt, at, players.map(p => ({ x: Number(p.x), z: Number(p.z), low: p.isCrouching() == true })))
+    let out = m9Marching(run, dt, at, players.filter(p => !m9Buried(p)).map(p => ({ x: Number(p.x), z: Number(p.z), low: p.isCrouching() == true })))
     if (out == 'lost') { s.tell(TR('m9.ambush.lost').color('red')); return false }
     if (out == 'seen') { m9Alarm(s, run, st, step, at, 'seen'); return true }
     if (st.phase == 'hide') {
+      players.forEach(p => m9Tube(run, p))
       let end = m9Road(st, at, -M9_ROAD), way = TR('op.dir.' + m3Dir([at.x, at.z], [end.x, end.z]))
       players.forEach(p => p.setStatusMessage(TR('m9.ambush.wait', opsTime(Math.max(0, M9_HIDE - st.sec)), way).color('yellow')))
       return true
@@ -200,7 +211,7 @@ function m9Ambushing(s, run, st, step, at, players, dt) {
       m9Mine(s, run, st, 'dop_col' + g).forEach((en, i) => m7Send(en, to.x + (i % 3) - 1, opsHigh(s, at, to.x, to.z), to.z + (Math.floor(i / 3) % 3) - 1))
     }
     players.forEach(p => {
-      if (dist(p) <= M9_ROAD) p.setStatusMessage(TR(p.isCrouching() == true ? 'm9.ambush.low' : 'm9.ambush.high').color(p.isCrouching() == true ? 'yellow' : 'red'))
+      if (dist(p) <= M9_ROAD) p.setStatusMessage(TR(m9Low(p) ? 'm9.ambush.low' : 'm9.ambush.high').color(m9Low(p) ? 'yellow' : 'red'))
     })
     return true
   }
@@ -269,7 +280,7 @@ function m9Signaled(s, p) {
   m9Alarm(s, run, m9State(run), step, at, out)
   opsSave(s, data)
 }
-const m9Lies = (run, p) => m9State(run) && m9State(run).phase == 'walk' && p.isCrouching() == true && opsFar(p, run.places[opsNow(run).place]) <= 32
+const m9Lies = (run, p) => m9State(run) && m9State(run).phase == 'walk' && m9Low(p) && opsFar(p, run.places[opsNow(run).place]) <= 32
 // Crouched, the flat of the hand on the ground: the signal
 BlockEvents.rightClicked(e => {
   const p = e.player, s = p ? p.server : null

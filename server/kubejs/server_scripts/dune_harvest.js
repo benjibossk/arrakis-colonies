@@ -90,7 +90,11 @@ function harvInstall(server, lvl, site) {
 
 function harvDecoy(lvl, site) {
   let b = deepBox(site)
-  try { return HarvThumper.runningBetween(lvl, site.x + b.w / 2, site.z + b.l / 2, HARV_DECOY[0], HARV_DECOY[1]) }
+  try {
+    let x = site.x + b.w / 2, z = site.z + b.l / 2
+    if (typeof dcyBetween == 'function' && dcyBetween(lvl, x, z, HARV_DECOY[0], HARV_DECOY[1])) return true // dune_lure.js
+    return HarvThumper.runningBetween(lvl, x, z, HARV_DECOY[0], HARV_DECOY[1])
+  }
   catch (err) { return false }                                              // dune_worms jar older than the pack
 }
 
@@ -188,7 +192,9 @@ function harvWork(server, lvl, site) {
     let from = site.got
     site.got = due
     harvSave(server, site)
-    for (let i = from; i < due; i++) deepRun(server, `item replace block ${hold} container.${i} with dunemm:spice ${HARV_LOAD}`)
+    // sand inside a fed canal gives no spice (dune_waterline.js): the work goes on, the load is lost
+    let dry = typeof wtlAt == 'function' && wtlAt(site.x + deepBox(site).w / 2, site.z + deepBox(site).l / 2)
+    for (let i = from; !dry && i < due; i++) deepRun(server, `item replace block ${hold} container.${i} with dunemm:spice ${HARV_LOAD}`)
   }
   if (!site.spotted && !site.sign && age >= HARV_SPOT) {
     let spotter = harvSpotter(server, site)

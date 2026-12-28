@@ -246,7 +246,7 @@ function psgPlant(s, p) {
   soundAt(p.level, b[0], b[1], b[2], 'minecraft:block.note_block.basedrum', 'player', 1, 0.5)
   psgSay(s, run, TR('psg.line', psgLabel(at[0], at[1]), String(v)).color('aqua'))
   if (run.plants > psgFree(run.m.length)) psgSay(s, run, TR('psg.extra', String(Math.round(PSG.cut * 100))).color('yellow'))
-  if (run.plants >= PSG.wormAt) { callWorm(p, 'walk'); p.tell(TR('psg.heard').color('red')) }   // dune_wormsign.js
+  if (run.plants >= PSG.wormAt) { callWorm(p, 'walk', null, false, true); p.tell(TR('psg.heard').color('red')) }   // dune_wormsign.js
 }
 function psgLift(s, p) {
   let on = psgOn(s, p)
@@ -310,8 +310,8 @@ function psgSend(s, p, way) {
   psgStop(s, st, run)
   // saved as owed and over before anything is given: a stop in between pays once
   psgSave(s, st)
-  if (!good) { callWorm(p, 'walk'); return }
-  if (way == 'keep') callWorm(p, 'walk')
+  if (!good) { callWorm(p, 'walk', null, false, true); return }
+  if (way == 'keep') callWorm(p, 'walk', null, false, true)
   else if (way == 'warn') {
     tellArrakis(s, TR('psg.warned', String(p.username), String(run.x0 + 3 * f.x + 1), String(run.z0 + 3 * f.y + 1)).color('gold'))
     paid.forEach(q => addRep(q, PSG.rep, 'presage'))
