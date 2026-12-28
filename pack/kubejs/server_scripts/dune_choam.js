@@ -94,6 +94,7 @@ function choamMenu(s, p) {
   if (typeof hntCounter == 'function') hntCounter(s, p) // dune_hunt.js
   if (typeof frtCounter == 'function') frtCounter(s, p) // dune_fort.js
   if (typeof psgCounter == 'function') psgCounter(s, p) // dune_presage.js
+  if (typeof arbCounter == 'function') arbCounter(s, p) // dune_arbiter.js
   if (typeof dstCounter == 'function') dstCounter(s, p) // dune_distrans.js
   if (typeof chrCounter == 'function') chrCounter(s, p) // dune_charter.js
   if (st.law) { line('choam.law_' + st.law.type, 'red', warHouseO(st.law.house), String(st.law.until)); return }
