@@ -314,11 +314,14 @@ function slsLegDone(s, st, run) {
   let lead = slsHere(s, run).find(q => slsId(q) == run.lead) || slsHere(s, run)[0]
   if (lead) slsRoadCard(s, lead, run)
 }
+// the sealed uniform of the garrison (dune:salusa_*): a part for each guardian beaten for the first time, whichever the order
+const SLS_SUIT = [['boots', 'leggings'], ['chestplate'], ['helmet']]
 // the guardian is down: the marks, the pay, what is remembered
 function slsWin(s, st, run) {
   let paid = false
   slsHere(s, run).forEach(q => {
     let book = slsBook(st, slsId(q)), first = !book.marks[run.guardian], pay = 0
+    let suit = first && !run.test ? SLS_SUIT[Object.keys(book.marks).length] || [] : []
     if (!run.test) {
       book.runs += 1
       if (book.runs <= SLS.counted) pay = SLS.pay + (first ? SLS.mark : 0)
@@ -330,6 +333,8 @@ function slsWin(s, st, run) {
     }
     q.tell(TR('salusa.won', TR('salusa.mark.' + run.guardian), String(pay)).color('gold'))
     if (pay) { routesPay(q, pay); paid = true }
+    suit.forEach(piece => q.give(Item.of('dune:salusa_' + piece)))
+    if (suit.length) q.tell(TR('salusa.suit.' + suit[suit.length - 1]).color('gold'))
   })
   slsStop(s, st, run)
   slsSave(s, st)

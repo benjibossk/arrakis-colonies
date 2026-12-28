@@ -45,4 +45,15 @@ jobs.forEach(job => {
   })
 })
 ;['atreides', 'harkonnen', 'corrino', 'fremen', 'smugglers', 'bene_gesserit'].forEach(f => assert.strictEqual(eraOutfits(f, {}).length, 0))
+// the two uniforms of the Emperor's own worlds: the palace dress is sold by the Corrino caravan alone, and only from 50 of standing
+const shop = (f, rep) => {
+  const g = { TO: k => ({ color() { return this } }), getRep: () => rep, housePrice: () => 1, WAR_PRICES: { calm: { sell: 1, buy: 1 } }, warGet: () => ({}), warMarket: () => ({ state: 'calm' }), opsLoad: () => ({ done: {} }) }
+  const text = code.slice(from, code.indexOf('// Worlds a faction'))
+  return vm.runInNewContext(text + ';offers', g)(f, { server: {} })
+}
+const court = t => PIECES.filter(p => t.includes(`"dune:kaitain_${p}"`)).length
+assert.strictEqual(court(shop('corrino', 50)), 4, 'the palace dress is not sold')
+assert.strictEqual(court(shop('corrino', 49)), 0, 'the palace dress is sold too early')
+;['atreides', 'harkonnen', 'fremen', 'smugglers', 'bene_gesserit'].forEach(f => assert.strictEqual(court(shop(f, 100)), 0, f + ' sells the palace dress'))
+;['kaitain', 'salusa'].forEach(job => PIECES.forEach(p => assert(armour[job] && fs.existsSync(path.join(kube, 'assets/dune/textures/item', `${job}_${p}.png`)), `${job}_${p}`)))
 console.log('late era costumes ok:', jobs.length, 'sets,', jobs.length * 4, 'pieces')

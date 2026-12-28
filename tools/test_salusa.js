@@ -149,6 +149,7 @@ function game(defect) {
     w.players.forEach(fit)
   }
   const fit = q => {
+    q.suit = []; q.give = it => q.suit.push(it.id || it)
     q.server = s; q.inv = q.inv || []; q.mainHandItem = q.mainHandItem || { id: 'dune:lame_atreides' }; q.offHandItem = { id: 'minecraft:air' }
     q.level = Object.assign({}, s.getLevel(), { dimension: { toString: () => q.world || DIM }, structureManager: () => ({ getStructureWithPieceAt: () => q.outside ? null : { isValid: () => true } }) })
     q.inventory = { getSlots: () => q.inv.length, getStackInSlot: i => ({ isEmpty: () => false, id: q.inv[i][0], count: 1, hasTag: () => !!q.inv[i][1] }) }
@@ -256,7 +257,7 @@ function game(defect) {
     assert(run() && !run().leg && run().walked.length == 1, id + ': not finished ' + p.told.slice(-4))
     clean(id)
   })
-  assert(!p.paid && !w.deeds, 'a test pays')
+  assert(!p.paid && !w.deeds && !p.suit.length, 'a test pays')
 
   // the three guardians, each by its answer
   // Sardaukar: covered while together, one drawn out by the rack
@@ -327,7 +328,14 @@ function game(defect) {
   // eight runs pay: 40 each, 60 more for the three first marks
   assert.strictEqual(p.paid, 8 * 40 + 3 * 60, 'pay ' + p.paid)
   assert.strictEqual(w.deeds, 8, 'deeds ' + w.deeds)
+  // the sealed uniform: each piece once, over the three first marks, the helmet last
+  assert.strictEqual(p.suit.join(), 'dune:salusa_boots,dune:salusa_leggings,dune:salusa_chestplate,dune:salusa_helmet', 'the uniform: ' + p.suit)
   clean('whole runs')
+  // the same guardian beaten again brings no other piece
+  { g.slsReset(s, p); home(); p.inv = [['dune:lame_atreides']]; p.suit = []; g.slsGo(s, p)
+    const st = state(), r = st.runs[0], first = g.slsBook(st, r.m[0]); first.marks[r.guardian] = true
+    g.slsWin(s, st, r); assert.strictEqual(p.suit.join(), '', 'a second victory gives a piece'); assert(!run()) }
+  clean('same guardian')
 
   // a blow that would kill: back at the gate, everything kept, nothing paid
   g.slsReset(s, p); home(); p.inv = [['dune:lame_atreides']]; g.slsGo(s, p); home(); g.slsRoad(s, p, 1); enter()
