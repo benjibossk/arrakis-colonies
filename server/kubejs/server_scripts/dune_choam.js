@@ -92,7 +92,7 @@ function choamMenu(s, p) {
   if (typeof flyCounter == 'function') flyCounter(s, p) // dune_trials.js
   if (typeof crsCounter == 'function') crsCounter(s, p) // dune_crossing.js
   if (typeof hntCounter == 'function') hntCounter(s, p) // dune_hunt.js
-  if (typeof cldCounter == 'function') cldCounter(s, p) // dune_fort.js
+  if (typeof frtCounter == 'function') frtCounter(s, p) // dune_fort.js
   if (typeof psgCounter == 'function') psgCounter(s, p) // dune_presage.js
   if (typeof arbCounter == 'function') arbCounter(s, p) // dune_arbiter.js
   if (typeof dstCounter == 'function') dstCounter(s, p) // dune_distrans.js

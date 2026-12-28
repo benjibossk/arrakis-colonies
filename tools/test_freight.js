@@ -173,6 +173,13 @@ DEFECTS.forEach(d => {
   assert(seen, 'not noticed: ' + d)
 })
 
+// the CHOAM counter calls hooks behind a typeof: a misspelt name would be silent
+const lostHooks = text => Array.from(text.matchAll(/typeof (\w+Counter) == 'function'\) \w+\(s, p\) \/\/ (dune_\w+\.js)/g))
+  .filter(h => !read('server/kubejs/server_scripts/' + h[2]).includes(`function ${h[1]}(`)).map(h => h[1])
+const choam = read('server/kubejs/server_scripts/dune_choam.js')
+assert.deepStrictEqual(lostHooks(choam), [], 'a counter hook calls nothing')
+assert.deepStrictEqual(lostHooks(choam.replace(/frtCounter/g, 'cldCounter')), ['cldCounter'], 'a renamed hook is not noticed')
+
 if (process.env.DUNE_MODS) {
   const script = `
 import sys, zipfile, glob, os, json
