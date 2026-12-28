@@ -66,12 +66,25 @@ def seated(b, adaptation):
     return bad
 
 
+def at_height(b, start, rise):
+    """Height in the world. The game puts the template's lowest layer at start + h - 1, h the first free block over the middle:
+    the sand's own layer (0) must be the top block, h - 1, and the foot must still reach under ground max_rise lower."""
+    low = min(y for x, y, z in b)
+    bad = []
+    if start != low: bad.append(f'the floor stands {start - low} blocks above the ground (start_height {start}, lowest layer {low})')
+    if -low < rise + 2: bad.append(f'air under the foot: it reaches {-low} layers down, the ground may drop by {rise}')
+    return bad
+
+
 def seating():
     v = P.smugglers_hollow()
-    with open(os.path.join(F.T.KJS, 'data', 'dune', 'worldgen', 'structure', P.NAME + '.json')) as f: adaptation = json.load(f)['terrain_adaptation']
-    bad = seated(v.b, adaptation)
+    def data(kind):
+        with open(os.path.join(F.T.KJS, 'data', 'dune', 'worldgen', kind, P.NAME + '.json')) as f: return json.load(f)
+    d = data('structure'); adaptation, start = d['terrain_adaptation'], d['start_height']['absolute']
+    bad = seated(v.b, adaptation) + at_height(v.b, start, data('structure_set')['placement']['ground']['max_rise'])
     cut = {k: st for k, st in v.b.items() if (k[0], k[2]) in {(x, z) for x, y, z in v.b if y > 3}}   # the ridge without its foot
     defects = (('a beard', seated(v.b, 'beard_box'), 'square pad'), ('no scree', seated(cut, adaptation), 'bare face'))
+    defects += (('no start height', at_height(v.b, -1, 8), 'above the ground'), ('a shallow foot', at_height(v.b, start, 11), 'under the foot'))
     for label, got, word in defects:
         hit = [m for m in got if word in m]
         print(f'  defect "{label}": ' + (f'caught ({hit[0][:70]})' if hit else 'NOT CAUGHT'))
