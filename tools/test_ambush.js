@@ -144,34 +144,47 @@ function rules() {
 // ---------- the game side ----------
 const FILES = ['dune_convoy_engine.js', 'dune_outpost_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_field.js', 'dune_front_engine.js', 'dune_front.js', 'dune_sixfronts_engine.js', 'dune_sixfronts.js', 'dune_convoy.js',
   'dune_lands.js', 'dune_lands_engine.js', 'dune_lands_fight.js', 'dune_lands_habbanya.js', 'dune_lands_retake.js', 'dune_lands_calm.js', 'dune_lands_seek.js', 'dune_outpost.js',
-  'dune_campaign_general.js', 'dune_campaign_engine.js', 'dune_campaign.js', 'dune_ambush_engine.js', 'dune_ambush.js']
-const NAMES = ['warGet', 'warPut', 'frontMem', 'cmpGet', 'cmpPut', 'ambGet', 'ambPut', 'ambMem', 'ambCartAt', 'ambPoint']
+  'dune_campaign_general.js', 'dune_campaign_engine.js', 'dune_campaign.js', 'dune_wormsign.js', 'dune_noise.js', 'dune_ambush_engine.js', 'dune_ambush.js']
+const NAMES = ['warGet', 'warPut', 'frontMem', 'cmpGet', 'cmpPut', 'ambGet', 'ambPut', 'ambMem', 'ambCartAt', 'ambPoint', 'frontLevel']
 const NATURAL = id => id == 'minecraft:sand' || id == 'minecraft:air' || id == 'minecraft:sandstone'
 const SPICE = 'dune:solari'
 
 function game(seed, names) {
   const w = makeWorld(seed || 1), t = { w }
   w.soil = () => 'minecraft:sand'
-  const extra = { deepNatural: NATURAL, deepRock: () => false, leadName: h => 'lead ' + h, sixBuilt: () => false, drdLoad: () => ({ run: null }), drdLive: d => d.run, drdStartCmd: () => {} }
+  const extra = { deepNatural: NATURAL, deepRock: () => false, leadName: h => 'lead ' + h, sixBuilt: () => false, drdLoad: () => ({ run: null }), drdLive: d => d.run, drdStartCmd: () => {},
+    // of dune_survival.js, dune_welcome.js, dune_landing.js and dune_immersion.js: what the worm asks about a player
+    wormWorld: p => String(p.level.dimension) == DIM, awaitingOath: () => false, wormSpares: () => false, immInBase: () => false, noiseCrafts: () => {}, pranaStill: () => false, WORM: 'dune_worms:worm_chain', overSand: p => w.soil(p.x, p.z) == 'minecraft:sand', console: { log: () => {}, info: () => {}, warn: () => {}, error: e => { throw new Error(e) } },
+    wormSand: (level, x, z) => w.soil(x, z) == 'minecraft:sand' ? GROUND : null,
+    // the jars of the worm and of the ships are not there
+    Java: { loadClass: n => { assert(!/WormWakes|ships\.Noise/.test(n), 'no jar'); return n.indexOf('BlockPos') >= 0 || n.indexOf('phys.Vec3') >= 0 ? function (x, y, z) { this.x = x; this.y = y; this.z = z } : n.indexOf('IColonyManager') >= 0 ? { getInstance: () => ({ getColonies: () => [] }) } : {} } } }
   t.api = boot(w, FILES, NAMES, extra)
   const join = (name, x, z) => { const p = player(w, name, x, z, 'atreides'); p.server = t.api.s; p.hasPermissions = () => false; return p }
   t.p = join(names ? names[0] : 'ann', 1000, 1000)
   t.q = names && names[1] ? join(names[1], 1003, 1000) : null
+  // the server's list of players answers find, a level has its players too
+  t.api.s.players.find = fn => w.players.find(fn)
+  t.api.g.frontLevel(t.api.s).players = t.api.s.players
   t.g = () => t.api.g
   t.a = () => t.api.g.ambGet(t.api.s)
   t.mem = () => t.api.g.ambMem(t.api.s)
   t.handler = name => { const own = t.api.on[name]; return own[own.length - 1][own[own.length - 1].length - 1] }
-  t.tree = () => {
+  t.tree = root_ => {
     const node = name => ({ name, kids: [], then(n) { this.kids.push(n); return this }, executes(fn) { this.run = fn; return this }, requires(fn) { this.need = fn; return this } })
     let root = null
     const own = t.api.on['ServerEvents.commandRegistry']
-    own[own.length - 1][0]({ commands: { literal: node }, register: n => { root = n } })
+    for (const h of own) {
+      let got = null
+      // other files' trees need argument types: not ours
+      try { h[0]({ commands: { literal: node }, register: n => { got = n } }) } catch (e) { continue }
+      if (got && got.name == root_) root = got
+    }
+    assert(root, 'no command ' + root_)
     return root
   }
   t.cmd = (p, line, op) => {
-    let n = t.tree()
     const words = line.split(' ')
-    assert.strictEqual(words.shift(), '/dune_guerrilla', line)
+    let n = t.tree(words.shift().substring(1))
     const source = { player: p, server: t.api.s, hasPermission: () => op !== false }
     words.forEach(word => {
       n = n.kids.filter(k => k.name == word)[0]
@@ -399,6 +412,11 @@ function play() {
 }
 
 const DEFECTS = [
+  ['no supply lost', 'dune_ambush.js', 'c.gen.supply = Math.max(0, c.gen.supply - r.supply)', ''],
+  ['empty depot', 'dune_ambush.js', 'cmpStore(c, k, r.depot[k])', '0'],
+  ['no one joins', 'dune_ambush.js', 'if (r.force) c.force.ready', 'if (0) c.force.ready'],
+  ['jumping carts', 'dune_field.js', "if (typeof ambRoll == 'function') ambRoll(e.server)", ''],
+  ['silent carts', 'dune_ambush.js', '  ambWorm(s, a)\n', ''],
   ['loads never end', 'dune_ambush_engine.js', 'mem.stock[a.foe].loads--', ''],
   ['same road again', 'dune_ambush_engine.js', 'filter(i => i != last)', 'filter(i => true)'],
   ['no reinforcement', 'dune_ambush_engine.js', 'men[habit] += 4', 'men[habit] += 0'],
@@ -423,7 +441,81 @@ const DEFECTS = [
   ['test eats the stock', 'dune_ambush.js', 'if (!test) ambTakeLoad(mem, a, day)', 'ambTakeLoad(mem, a, day)']
 ]
 
-const all = () => { rules(); play() }
+// ---------- with a campaign of the desert open: the full loop, then what the campaign loses ----------
+function campaign() {
+  const R = engine()
+  for (const cargo of ['rations', 'arms', 'spice']) {
+    const t = game(3)
+    t.cmd(t.p, '/dune_guerrilla on')
+    t.cmd(t.p, '/dune_campaign on')
+    t.cmd(t.p, '/dune_campaign start')
+    let c = t.g().cmpGet(t.api.s)
+    assert(c && c.house == 'atreides', 'no campaign: ' + t.p.told.join())
+    // room to see what arrives
+    for (const k of Object.keys(c.stock)) c.stock[k] = 0
+    c.force.ready = 10
+    t.g().cmpPut(t.api.s, c)
+    const was = t.g().cmpGet(t.api.s), pool = JSON.stringify(t.g().warGet(t.api.s).pool)
+    tracked(t)
+    assert.strictEqual(t.a().foe, was.foe, 'the column is not the campaign\'s enemy')
+    const a = t.a()
+    a.cargo = cargo
+    t.g().ambPut(t.api.s, a)
+    set(t)
+    blown(t)
+    reach(t)
+    t.cmd(t.p, '/dune_guerrilla take')
+    const exit = t.a().exit
+    t.put(t.p, exit.x, exit.z)
+    for (let i = 0; i < 5 && t.a(); i++) t.wait(1)
+    assert(t.heard(t.p, 'won.take'), cargo + ': ' + t.p.told.join())
+    assert(t.heard(t.p, 'result.cmp.' + cargo), 'the campaign is not told')
+    const now = t.g().cmpGet(t.api.s), want = R.AMB_CARGO[cargo]
+    assert.strictEqual(now.gen.supply, was.gen.supply - want.supply, cargo + ': supply of the enemy general')
+    for (const k of Object.keys(now.stock)) assert.strictEqual(now.stock[k], want.depot[k] || 0, cargo + ': depot ' + k)
+    assert.strictEqual(now.force.ready, 10 + want.force, cargo + ': reinforcements')
+    assert.strictEqual(JSON.stringify(t.g().warGet(t.api.s).pool), pool, 'the war is paid twice')
+  }
+  // the enemy general has nothing left: no more column to rob
+  const t = game(3)
+  t.cmd(t.p, '/dune_guerrilla on')
+  t.cmd(t.p, '/dune_campaign on')
+  t.cmd(t.p, '/dune_campaign start')
+  const c = t.g().cmpGet(t.api.s)
+  c.gen.supply = 0
+  t.g().cmpPut(t.api.s, c)
+  t.cmd(t.p, '/dune_guerrilla hunt')
+  assert(!t.a() && t.heard(t.p, 'nostock'), t.p.told.join())
+}
+
+// ---------- the carts move between two seconds, and the worm hears them on sand ----------
+function road() {
+  for (const sand of [true, false]) {
+    const t = game(3)
+    if (!sand) t.w.soil = () => 'minecraft:stone'
+    t.cmd(t.p, '/dune_guerrilla on')
+    tracked(t)
+    set(t)
+    t.wait(3)
+    // several places within one second
+    const cart = () => t.carts().filter(e => e.getTags().contains('damb0'))[0], at = new Set()
+    for (let i = 0; i < 20; i++) {
+      t.w.tick++
+      t.api.fire('ServerEvents.tick', { server: t.api.s })
+      at.add(cart().x.toFixed(3) + ' ' + cart().z.toFixed(3))
+    }
+    assert(at.size >= 5, 'the cart jumps: ' + at.size + ' places in a second')
+    // a fuse on the tail and no charge met for half a minute: the column rolls on
+    const a = t.a()
+    a.charges = []
+    t.g().ambPut(t.api.s, a)
+    let heard = false
+    for (let i = 0; i < 45 && t.a() && t.a().phase == 'march'; i++) { t.wait(1); heard = heard || t.heard(t.p, 'worm') }
+    assert.strictEqual(heard, sand, sand ? 'the carts on sand draw no worm' : 'a worm heard on rock')
+  }
+}
+
+const all = () => { rules(); play(); campaign(); road() }
 all()
 const realRead = fs.readFileSync
 let missed = 0

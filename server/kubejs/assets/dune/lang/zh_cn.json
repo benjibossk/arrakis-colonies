@@ -11554,5 +11554,6 @@
   "dune.gue.test.on": "测试模式已开启。",
   "dune.gue.test.off": "测试模式已关闭。",
   "dune.gue.reset": "游击战已重置。",
-  "dune.gue.fedaykin": "敢死队员"
+  "dune.gue.fedaykin": "敢死队员",
+  "dune.gue.worm": "车队的车辆敲击着沙地：沙虫听见了！快离开，或赶到岩石上。"
 }

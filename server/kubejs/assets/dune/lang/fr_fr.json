@@ -11554,5 +11554,6 @@
   "dune.gue.test.on": "Mode essai de la guérilla activé.",
   "dune.gue.test.off": "Mode essai de la guérilla désactivé.",
   "dune.gue.reset": "La guérilla a été réinitialisée.",
-  "dune.gue.fedaykin": "Fedaykin"
+  "dune.gue.fedaykin": "Fedaykin",
+  "dune.gue.worm": "Les chariots de la colonne martèlent le sable : un ver les a entendus ! Éloignez-vous, ou gagnez la roche."
 }

@@ -11554,5 +11554,6 @@
   "dune.gue.test.on": "시험 모드 켜짐.",
   "dune.gue.test.off": "시험 모드 꺼짐.",
   "dune.gue.reset": "게릴라를 초기화했습니다.",
-  "dune.gue.fedaykin": "페다이킨"
+  "dune.gue.fedaykin": "페다이킨",
+  "dune.gue.worm": "행렬의 수레가 모래를 울린다. 모래벌레가 들었다! 벗어나거나 바위로 가라."
 }

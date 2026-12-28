@@ -64,11 +64,34 @@ function ambCartShow(s, a, ix, i) {
     frontLevel(s).getEntities().forEach(en => { if (en.getTags().contains('damb' + i) && en.getTags().contains(FIELD_SESSION)) cart = en })
     if (cart) ix.cart.push(cart)
   }
-  if (cart && fieldLoaded(s, at.x, at.z)) {
-    let r = a.routes[a.real]
-    cart.setPositionAndRotation(at.x + 0.5, frontHigh(frontLevel(s), x, z), at.z + 0.5, Math.atan2(r.ax - r.bx, r.bz - r.az) * 180 / Math.PI, 0)
+  if (cart) {
+    // from where it was a second ago to where it is now: ambRoll moves it in between, like the convoy's cart
+    let r = a.routes[a.real], was = ambRun[i]
+    ambRun[i] = { cart: cart, from: was ? was.to : at, to: at, tick: s.tickCount, face: Math.atan2(r.ax - r.bx, r.bz - r.az) * 180 / Math.PI }
+    if (!was) convoyDraw(s, ambRun[i])
   }
   return cart
+}
+let ambRun = {}    // cart number -> what ambRoll draws
+// Every other tick (dune_field.js)
+function ambRoll(s) {
+  Object.keys(ambRun).forEach(i => { let r = ambRun[i]; if (r.cart.isAlive()) convoyDraw(s, r); else delete ambRun[i] })
+}
+// A vehicle on sand draws the worm: the carts of the column too, though nobody drives them. Seconds of rolling on sand
+// add up, then a worm hears them and comes for the nearest player (the worm of the vehicles: dune_wormsign.js 'drive')
+const AMB_WORM = 30
+function ambWorm(s, a) {
+  if (a.phase != 'march' && a.phase != 'fight') return
+  const level = frontLevel(s)
+  let id = Object.keys(ambRun).filter(i => { let r = ambRun[i]; return r.cart.isAlive() && Math.hypot(r.to.x - r.from.x, r.to.z - r.from.z) > 0.1 && noiseSand(level, r.to.x, r.to.z, 4) })[0]
+  if (id == null) return
+  a.noise = (a.noise || 0) + 1
+  if (a.noise < AMB_WORM) return
+  let at = ambRun[id].to, p = noiseNearest(level, at.x, at.z, NOISE_DIG_NEAR)
+  if (!p || wormPending[String(p.uuid)] || immInBase(p)) return
+  a.noise = 0
+  p.tell(TR('gue.worm').color('red'))
+  callWorm(p, 'drive', noiseReach)
 }
 
 // Each section of guards walks with its cart, up to the men it still has
@@ -176,6 +199,7 @@ function ambColumn(s, a, ix) {
     ambSection(s, a, ix, i, cart)
   }
   ambDrive(s, a, ix)
+  ambWorm(s, a)
   return true
 }
 

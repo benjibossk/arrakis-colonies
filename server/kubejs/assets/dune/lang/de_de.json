@@ -11554,5 +11554,6 @@
   "dune.gue.test.on": "Testmodus an.",
   "dune.gue.test.off": "Testmodus aus.",
   "dune.gue.reset": "Der Guerillakampf wurde zurückgesetzt.",
-  "dune.gue.fedaykin": "Fedaykin"
+  "dune.gue.fedaykin": "Fedaykin",
+  "dune.gue.worm": "Die Karren der Kolonne dröhnen auf dem Sand: Ein Wurm hat sie gehört! Weg von hier oder auf den Fels."
 }

@@ -137,7 +137,10 @@ ServerEvents.tick(e => {
     if (e.server.players.size() > 0) fieldSecond(e.server)
     else if (fieldMem.live || convoyCarts().length) fieldEmptied(e.server)
   }
-  if (e.server.tickCount % 2 == 0) convoyRoll(e.server)
+  if (e.server.tickCount % 2 == 0) {
+    convoyRoll(e.server)
+    if (typeof ambRoll == 'function') ambRoll(e.server)
+  }
 })
 // The last player left: nothing stays in the world, the figures wait
 function fieldEmptied(s) {

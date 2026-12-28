@@ -11554,5 +11554,6 @@
   "dune.gue.test.on": "Guerrilla test mode on.",
   "dune.gue.test.off": "Guerrilla test mode off.",
   "dune.gue.reset": "The guerrilla has been reset.",
-  "dune.gue.fedaykin": "Fedaykin"
+  "dune.gue.fedaykin": "Fedaykin",
+  "dune.gue.worm": "The column's carts drum on the sand: a worm has heard them! Get away, or reach rock."
 }

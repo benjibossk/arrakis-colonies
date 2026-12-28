@@ -318,7 +318,7 @@ function convoyDraw(s, r) {
   const a = r.from, b = r.to, c = r.c, cart = r.cart
   const t = Math.min(1, Math.max(0, (s.tickCount - r.tick) / 20)), x = a.x + (b.x - a.x) * t, z = a.z + (b.z - a.z) * t
   if (!fieldLoaded(s, x, z)) return
-  cart.setPositionAndRotation(x + 0.5, frontHigh(frontLevel(s), Math.floor(x), Math.floor(z)), z + 0.5, Math.atan2(c.from.x - c.dest.x, c.dest.z - c.from.z) * 180 / Math.PI, 0)
+  cart.setPositionAndRotation(x + 0.5, frontHigh(frontLevel(s), Math.floor(x), Math.floor(z)), z + 0.5, r.face != null ? r.face : Math.atan2(c.from.x - c.dest.x, c.dest.z - c.from.z) * 180 / Math.PI, 0)
 }
 
 EntityEvents.death(e => {

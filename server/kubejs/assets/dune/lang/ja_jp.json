@@ -11554,5 +11554,6 @@
   "dune.gue.test.on": "テストモードを有効にしました。",
   "dune.gue.test.off": "テストモードを無効にしました。",
   "dune.gue.reset": "ゲリラをリセットしました。",
-  "dune.gue.fedaykin": "フェダイキン"
+  "dune.gue.fedaykin": "フェダイキン",
+  "dune.gue.worm": "隊列の車両が砂を打ち鳴らしている。ワームに聞きつけられた！離れるか、岩場へ。"
 }

@@ -11554,5 +11554,6 @@
   "dune.gue.test.on": "Tryb testowy włączony.",
   "dune.gue.test.off": "Tryb testowy wyłączony.",
   "dune.gue.reset": "Partyzantka zresetowana.",
-  "dune.gue.fedaykin": "Fedajkin"
+  "dune.gue.fedaykin": "Fedajkin",
+  "dune.gue.worm": "Wozy kolumny dudnią o piasek: czerw je usłyszał! Uciekaj albo dotrzyj na skałę."
 }

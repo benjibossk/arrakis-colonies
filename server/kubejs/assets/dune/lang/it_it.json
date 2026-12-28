@@ -11554,5 +11554,6 @@
   "dune.gue.test.on": "Modalità di prova attiva.",
   "dune.gue.test.off": "Modalità di prova disattivata.",
   "dune.gue.reset": "La guerriglia è stata azzerata.",
-  "dune.gue.fedaykin": "Fedaykin"
+  "dune.gue.fedaykin": "Fedaykin",
+  "dune.gue.worm": "I carri della colonna martellano la sabbia: un verme li ha sentiti! Allontanati o raggiungi la roccia."
 }

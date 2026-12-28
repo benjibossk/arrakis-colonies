@@ -11554,5 +11554,6 @@
   "dune.gue.test.on": "Modo de prueba activado.",
   "dune.gue.test.off": "Modo de prueba desactivado.",
   "dune.gue.reset": "La guerrilla se ha reiniciado.",
-  "dune.gue.fedaykin": "Fedaykin"
+  "dune.gue.fedaykin": "Fedaykin",
+  "dune.gue.worm": "Los carros de la columna golpean la arena: ¡un gusano los ha oído! Aléjate o alcanza la roca."
 }
