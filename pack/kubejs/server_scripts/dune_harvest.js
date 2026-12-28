@@ -145,10 +145,16 @@ function harvWake(server, lvl, site, left) {
 
 function harvWakeStop() { wakeDrop(harvWakeId); harvWakeId = null }
 
-// It is there: the one closest to the machine is hunted, whoever is off the sand or in the air is safe
 function harvWorm(server, site) {
-  let id = harvWakeId, prey = null
+  let id = harvWakeId
   harvWakeId = null
+  harvStrike(server, site, id)
+}
+
+// It is there: the one closest to the machine is hunted, whoever is off the sand or in the air is safe.
+// id: the wake that came (dune_spr.js has its own)
+function harvStrike(server, site, id) {
+  let prey = null
   if (id == null) { harvHeard(server, site, HARV_WORM).forEach(p => callWorm(p, 'walk', null, true)); return }
   harvHeard(server, site, HARV_WORM).filter(p => noisePrey(p) && !immInBase(p) && !pranaStill(p) && (overSand(p) || noiseReach(p)))
     .forEach(p => { if (!prey || harvDist(site, p).d < harvDist(site, prey).d) prey = p })

@@ -21,14 +21,18 @@ function liftWelcome(p, f) {
 }
 
 // Called every second while the machine stands: 27 x 21 x 53 blocks, 12 inside its site
+// the box a carryall takes up: two corners, the harvester without the sand around it
+const liftBox = site => [site.x + 12, site.g, site.z + 12, site.x + 38, site.g + 20, site.z + 64]
 function liftOffer(lvl, site) {
   if (duneLifts == null) return
-  duneLifts.offer(lvl, site.id, site.x + 12, site.g, site.z + 12, site.x + 38, site.g + 20, site.z + 64, site.g + 20)
+  let b = liftBox(site)
+  duneLifts.offer(lvl, site.id, b[0], b[1], b[2], b[3], b[4], b[5], site.g + 20)
 }
 
 function liftRefuse(p, why) { p.tell(TR('harvest.' + why).color('red')); return false }
 
 function liftHook(p, key) {
+  if (key.indexOf('spr') == 0) return sprHook(p, key)     // the leased harvester (dune_spr.js)
   const server = p.server, site = harvSite(server)
   if (site == null || site.id !== key || site.s !== 'live') return liftRefuse(p, 'lift_late')
   if (site.phase === 'left') return liftRefuse(p, 'lift_late')
@@ -72,6 +76,10 @@ function liftDeliver(server, cargo, run) {
   // what the crew stowed in the machine comes back to the first of them, the pilot when there is one
   cargo.unload('dunemm:spice').forEach(stack => crew[0].give(stack))
   cargo.deliver()
+  if (run.mode === 'spr') {         // a leased machine brought home: its owner has the lease back, and 20 more
+    fieldGive(server, run.owner, DV_MONEY.solari, run.pay)
+    return
+  }
   const solari = Math.ceil(LIFT_PAY[run.mode] / crew.length)
   const share = Math.floor((run.mode === 'taken' ? spice : spice / 2) / crew.length)
   crew.forEach(p => {
