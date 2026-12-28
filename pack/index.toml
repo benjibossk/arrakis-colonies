@@ -17065,6 +17065,10 @@ file = "kubejs/data/minecolonies/citizennames/harkonnen.json"
 hash = "eaf8df429018adc344ee396f16d508a531003af8f291f0a0fde87c2f9419a33b"
 
 [[files]]
+file = "kubejs/data/minecolonies/damage_type/dune.case.captain.json"
+hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
+
+[[files]]
 file = "kubejs/data/minecolonies/damage_type/dune.champ.name.atreides.json"
 hash = "03d3cc9e25d65764ceae0441ba73d463cfb59cfdd413141a2182c78de4e42aa1"
 
@@ -17574,7 +17578,7 @@ hash = "332ee660a0ce348bab9e8541266da888624f2c3500b8a4723f20ddbc0c049670"
 
 [[files]]
 file = "kubejs/server_scripts/dune_case.js"
-hash = "12b97a2e8f8b40056f1c289e0d3a5ba2674b091df99c841bcc8df9e955dc1f1b"
+hash = "a464c4a15e8ce5fa44eaf4e18dd94059ff77bd62e11b5d7ac61416941ef2a102"
 
 [[files]]
 file = "kubejs/server_scripts/dune_case_engine.js"
