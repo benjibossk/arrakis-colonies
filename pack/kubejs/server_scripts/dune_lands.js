@@ -786,6 +786,7 @@ EntityEvents.death(e => {
   tags.forEach(t => { if (String(t).indexOf('dfg_land-') == 0) key = String(t).substring(4) })
   const part = key.split('-'), op = key ? landsGet(s).ops[part[1]] : null
   if (!op) return
+  if (part[2] == 'm') landsHook(op).died(op, e.entity, tags.contains('dune_field_theirs'))
   if (part[2] != 'm') landsHook(op).fell(op, part[2], tags.contains('dune_field_theirs'))
   else if (tags.contains('dune_field_theirs')) op.foes = Math.max(0, op.foes - 1)
   else {
