@@ -48,4 +48,7 @@ const thumper = fs.readFileSync(path.join(root, src, 'block/ThumperBlockEntity.j
 assert.ok(/if \(around > 0 && !chorus\(\(ServerLevel\)level, blockPos, around\)\) \{\n\s*e\.wormSign = 0;/.test(thumper), 'a worm around silences a thumper that may not call')
 assert.ok(/ThumperChorus\.mayCall\(around, ThumperChorus\.sites\(x, z, beating\), worms\.size\(\),\s*ThumperChorus\.served\(x, z, targets\), ServerConfigs\.THUMPER_WORMS\.get\(\), ServerConfigs\.THUMPER_WORMS_LEVEL\.get\(\)\)/.test(thumper))
 assert.ok(/if \(worm != null && around > 0\) answer\(/.test(thumper), 'the further worm is bigger and announced')
+assert.ok(/worm\.setWormSize\(floor\)/.test(thumper), 'the further worm is made bigger')
+const config = fs.readFileSync(path.join(root, src, 'config/ServerConfigs.java'), 'utf8')
+assert.ok(config.includes('defineInRange("thumper_worms", 3, 1, 5)') && config.includes('defineInRange("thumper_worms_dimension", 5, 1, 12)'), 'the two caps')
 console.log('thumper chorus: ok')

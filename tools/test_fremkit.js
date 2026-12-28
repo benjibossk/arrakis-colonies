@@ -83,4 +83,7 @@ assert.strictEqual(G.g(stack('dune:fremkit', null)).holds, undefined, 'never ope
 assert.strictEqual(G.g(stack('dune:fremkit', { dune_packed: true, dune_holds: 'minecraft:lead=1' })).holds, 'minecraft:lead=1')
 assert.strictEqual(G.g(stack('dune:fremkit', { dune_packed: true })).holds, '', 'emptied is not sealed')
 assert.ok(/out\.push\(crsSlot\(it\)\)/.test(code))
+// Java writes the two marks, dune_crossing.js reads them by the same names
+const kitJava = read(kitDir + 'Fremkit.java'), crossing = script('dune_crossing.js')
+for (const key of ['dune_packed', 'dune_holds']) assert.ok(kitJava.includes(`"${key}"`) && crossing.includes(`'${key}'`), key + ' is not written and read')
 console.log('fremkit: ok')
