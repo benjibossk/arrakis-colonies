@@ -1,0 +1,61 @@
+{
+ "structures": [
+  {
+   "structure": "dune:sietch_jacurutu",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 40,
+  "separation": 18,
+  "salt": 51026,
+  "clear_of": [
+   {
+    "set": "dune:arrakeen",
+    "chunks": 8
+   },
+   {
+    "set": "dune:carthag",
+    "chunks": 8
+   },
+   {
+    "set": "dune:alia_temple",
+    "chunks": 8
+   },
+   {
+    "set": "dune:imperial_keep",
+    "chunks": 8
+   },
+   {
+    "set": "dune:veterans_district",
+    "chunks": 8
+   },
+   {
+    "set": "dune:arrakis_sites",
+    "chunks": 7
+   },
+   {
+    "set": "dune:fremen_village",
+    "chunks": 7
+   },
+   {
+    "set": "dune:terraformer",
+    "chunks": 7
+   },
+   {
+    "set": "dune:guild_house",
+    "chunks": 7
+   },
+   {
+    "set": "dune:sietch_tabr",
+    "chunks": 7
+   }
+  ],
+  "ground": {
+   "radius": 24,
+   "max_rise": 14,
+   "min_y": -64
+  }
+ }
+}

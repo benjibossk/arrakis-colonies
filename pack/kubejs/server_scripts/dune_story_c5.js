@@ -6,8 +6,8 @@ Object.assign(OPS_PLACES, {
   // the cleft where the twins hide from the tigers, and the one where their guards wait
   e3_cleft: { planet: 'arrakis', near: 260, far: 360, rock: true },
   e3_den: { planet: 'arrakis', from: 'e3_cleft', near: 180, far: 260, rock: true },
-  // Jacurutu, the sietch nobody names: ruins in the sand, and the basin its outcasts guard
-  e3_fondak: { planet: 'arrakis', find: 'fremen_ruins', near: 500, far: 700, rock: true },
+  // Jacurutu, the sietch nobody names, and the basin its outcasts guard (ruins where the world has no Jacurutu in reach)
+  e3_fondak: { planet: 'arrakis', find: 'sietch_jacurutu', or: 'fremen_ruins', within: 2500, near: 500, far: 700, rock: true },
   e3_basin: { planet: 'arrakis', from: 'e3_fondak', near: 90, far: 140 },
   // the qanat of a village, and the open sand behind it
   e3_qanat: { planet: 'arrakis', from: 'village', near: 160, far: 240 },
