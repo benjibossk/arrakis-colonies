@@ -43,7 +43,9 @@ StartupEvents.registry('item', e => {
     lame_kindjal: ['Kindjal', 'iron', 2, -1.8, 500],
     lame_crys: ['Crysknife', 'diamond', 3, -1.7, 1500],
     lame_contrebande: ['Smuggler Cutlass', 'iron', 3, -2.4, 450],
-    lame_gom_jabbar: ['Gom Jabbar', 'iron', 0, -1.4, 250]   // weak needle, its poison does the work (server_scripts/dune_armes.js)
+    lame_gom_jabbar: ['Gom Jabbar', 'iron', 0, -1.4, 250],  // weak needle, its poison does the work (server_scripts/dune_armes.js)
+    lame_rapiere: ['Swordmaster Rapier', 'iron', 3, -1.9, 900],   // riposte: server_scripts/dune_fence.js
+    lame_slip_tip: ['Slip-tip', 'iron', 1, -1.5, 350]             // the left-hand blade, same file
   }
   Object.keys(lames).forEach(n => {
     const l = lames[n]

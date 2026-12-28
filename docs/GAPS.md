@@ -45,7 +45,7 @@ Reading notes:
 - "Vehicles, ships" counts the drivable craft (`docs/SHIPS.md`) and the House ships placed in the worlds.
 - Levels were raised on 2026-12-22 after checks in a running game with one player: colonist outfits, armour on stands, camps, oaths, travel, vehicles, night spawns. Checked later the same day: crafting and wearing all 24 armour pieces, two players at once, paid and shared passages. Not checked: repeating a contract, guards of the Smugglers and Bene Gesserit receiving their weapons, camps outside Arrakis.
 - "Shields" level 2 means the shared Holtzman shield works for any player (arrows stopped, slow blades and hunter-seekers pass, a lasgun beam explodes at both ends). There is no per-House look, and NPCs do not use it.
-- The matrix above is current. In the per-House sections below, the "State" tables were updated the same day; the "Missing" tables come from the first audit and may list items that now exist.
+- The matrix above is current. In the per-House sections below, the "State" tables were updated the same day; the "Missing" tables come from the first audit and may list items that now exist. High and Medium lines were checked against the code on 2026-12-28 (not in a running game); Low lines were not.
 
 ---
 
@@ -72,12 +72,12 @@ Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colo
 
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
-| 1 | Rank ladder: only trooper-to-officer is deduced; no Captain of the Guard, Master of Assassins, Warmaster, Mentat/Twisted Mentat roles | L02 "Attested" ranks | High | WRI, DEV |
-| 2 | More Giedi Prime content (foundries and outposts generate since #17; next: a city, quests there) | L07 Giedi Prime; L10 architecture | High | MAP |
+| 1 | Done on feat/house-gaps: rank ladders and offices (`dune_ranks.js`, off by default, `/dune_ranks on`) | L02 "Attested" ranks | High | WRI, DEV |
+| 2 | Partly: arena and foundry (`tools/place_giedi.py`); no city | L07 Giedi Prime; L10 architecture | High | MAP |
 | 3 | Done: Carthag city (`dune:carthag`) and the Arrakis outposts (`harkonnen_outpost`) | L07 Carthag; ROADMAP Phase 3 and 4 | High | MAP |
-| 4 | Slip-tip knife as a usable item (the kindjal exists) | L04 weapons table | Medium | 3D, DEV |
+| 4 | Done: Slip-tip item (`dune_fence.js`) | L04 weapons table | Medium | 3D, DEV |
 | 5 | Done: 20 heads per outfit and sex, raiders included (`tools/tetes_dune.py`); Synoche guard, archer and officer included | ROADMAP Phase 6; user request | High | 2D |
-| 7 | Harkonnen harvester as a drivable craft | L10 vehicles | Medium | 3D |
+| 7 | Partly: the harvester structure can be assembled, still to be tested (`docs/SHIPS.md`) | L10 vehicles | Medium | 3D |
 | 8 | Voice lines | not in lore notes | Low | WRI |
 | 9 | Harkonnen colours settled (see contradictions) | L12 | High | WRI |
 
@@ -106,10 +106,10 @@ Reference: L01 (Caladan, hawk, green/black, bull's head), L02, L03 plates 08-10 
 
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
-| 1 | Atreides colony buildings (the Arrakeen city is done) | L07 Arrakeen; L10 architecture | High | MAP |
-| 2 | Caladan as a start world (first step done in #37: free passage to the House's world after the oath) | VISION start worlds; L07 Caladan | High | MAP |
-| 4 | Guard mapping (swordmaster, house guard, officer) | L02 deduced scale | Medium | DEV, 3D |
-| 5 | Swordmaster and rapier | L02, L04 | Medium | 3D |
+| 1 | Done: `tools/colony_house_caladan.py` | L07 Arrakeen; L10 architecture | High | MAP |
+| 2 | Partly: welcome on Caladan after the oath (`dune_homeworld.js`); players do not spawn there | VISION start worlds; L07 Caladan | High | MAP |
+| 4 | Done: guard mapping in `_regles.json` | L02 deduced scale | Medium | DEV, 3D |
+| 5 | Done: swordmaster school (`dune_schools.js`) and Swordmaster Rapier (`dune_fence.js`) | L02, L04 | Medium | 3D |
 | 7 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
 | 8 | Standard bearers for the other Houses | ROADMAP Phase 6 | Medium | DEV |
 | 9 | Hawk / bull's head emblem consistency | L12 | Low | 2D |
@@ -139,11 +139,11 @@ Reference: L05 (stillsuit, Fremkit), L06 (sietch, Naib, water rings, deathstill)
 
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
-| 1 | Sietch: hall and basin done; water rings and deathstill missing | L06 | High | MAP |
-| 2 | Naib and Fedaykin roles; Fedaykin only under Muad'Dib | L02 | High | DEV, WRI |
+| 1 | Done: deathstill and water rings (`dune_deathstill.js`) | L06 | High | MAP |
+| 2 | Done: warrior, Fedaykin and naib ranks (`dune_ranks.js`) | L02 | High | DEV, WRI |
 | 3 | Done: name "Bashar" replaced by "Bachir" | L11 name check | - | - |
 | 4 | Stillsuit parts consistent with game mechanic | L05, L12 | Medium | 3D, DEV |
-| 5 | Jubba cloak, paracompass, sandwalk items (stilltent and fremkit done) | L05 | Medium | 3D, DEV |
+| 5 | Partly: paracompass done; no jubba or sandwalk item found | L05 | Medium | 3D, DEV |
 | 6 | Done: worm master (trial) and water seller in every sietch | ROADMAP Phase 3 | - | - |
 | 7 | Fremen vocabulary and religion in dialogue and Patchouli | L06 | Medium | WRI |
 | 8 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
@@ -174,9 +174,9 @@ Reference: L01 (golden lion, Sardaukar from Salusa Secundus), L02 (soldier, Leve
 
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
-| 1 | Corrino quest chapter and start story | VISION (Kaitain start); ROADMAP Phase 6 | High | WRI |
-| 2 | Kaitain palace (small pavilions generate since #17; the palace itself is missing) | L07 Kaitain; L10 architecture | High | MAP |
-| 3 | Ranks Levenbrech / Bator / Bashar / Burseg as roles (rank = mask) | L02 | Medium | DEV, 3D |
+| 1 | Done: `cf_corrino` and `dune_homeworld.js` | VISION (Kaitain start); ROADMAP Phase 6 | High | WRI |
+| 2 | Done: palace in `tools/place_kaitain.py` | L07 Kaitain; L10 architecture | High | MAP |
+| 3 | Done: Levenbrech, Bator, Bashar, Burseg ranks (`dune_ranks.js`) | L02 | Medium | DEV, 3D |
 | 4 | Three armour versions (book / film / game) selectable | L03 plates 14-16; L12 | Medium | 3D |
 | 5 | Imperial emblem (golden lion) check | L01 | Low | 2D |
 | 6 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
@@ -206,10 +206,10 @@ Reference: L01 (Esmar and Staban Tuek, Kirab), L02 (labourer, raider, henchman, 
 
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
-| 1 | Decide start world and Smuggler chapter | VISION open questions | High | WRI |
+| 1 | Partly: `cf_smugglers` chapter; the start stays on Arrakis | VISION open questions | High | WRI |
 | 2 | Free port / hidden base structure | L01 Esmar Tuek; architecture not in lore notes | Medium | MAP |
-| 3 | Smuggler camp spawns in `dune_camps.js` (Harkonnen only today) | code | Medium | DEV |
-| 4 | Guild passage mechanic, marked from memory | L12 | Medium | WRI, DEV |
+| 3 | Done: smuggler camps (`dune_camps.js`) | code | Medium | DEV |
+| 4 | Done: Guild passage (`dune_guild.js`, `dune_voyages.js`) | L12 | Medium | WRI, DEV |
 | 5 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
 | 6 | Smuggler vehicles / freighters | not in lore notes | Low | 3D |
 
@@ -238,12 +238,12 @@ Reference: L08 (acolyte, sister, Reverend Mother, Voice, Missionaria Protectiva)
 
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
-| 1 | Redo the BG NPC (acolyte / sister / Reverend Mother variants) | L08 | High | 3D |
-| 2 | Robes and veils armour | L03 | Medium | 3D |
-| 3 | Gom jabbar item and test scene | L04 | Medium | DEV, 3D |
-| 4 | Wallach IX start world and BG chapter | VISION proposal | Medium | MAP, WRI |
+| 1 | Done: sister and Reverend Mother variants (`dune_camps.js`) | L08 | High | 3D |
+| 2 | Done: Bene Gesserit armour layers | L03 | Medium | 3D |
+| 3 | Done: gom jabbar (`dune_armes.js`, `dune_agony.js`) | L04 | Medium | DEV, 3D |
+| 4 | Done: Wallach IX and `cf_bene_gesserit` | VISION proposal | Medium | MAP, WRI |
 | 5 | Missionaria Protectiva (legend seeding) as quest hook | L08 | Low | WRI |
-| 6 | BG emblem and flag | not in lore notes | Medium | 2D |
+| 6 | Done: banner | not in lore notes | Medium | 2D |
 
 ---
 
@@ -264,8 +264,8 @@ Reference: L08 (Navigators, Heighliners; Mentats with sapho lips; CHOAM), L10 (h
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
 | 1 | Done 2026-12-22: Guild agent NPC selling travel | L08; VISION open question | High | DEV, WRI |
-| 2 | Heighliner and Navigator visuals | L08, L10 | Medium | 3D |
-| 3 | Mentat NPC (sapho lips, computation role) | L08 | Medium | 3D, DEV |
+| 2 | Done: heighliner and Navigator station (`tools/gen_block_frigates.py`); look not judged in game | L08, L10 | Medium | 3D |
+| 3 | Done: Mentat Master (`dune_schools.js`) | L08 | Medium | 3D, DEV |
 | 4 | First version done 2026-12-22: CHOAM trader NPC and solari economy (balance to follow) | L08; ROADMAP Phase 3 | Medium | DEV |
 | 5 | Guild / CHOAM flags | not in lore notes | Low | 2D |
 | 6 | Suk doctor (medic type exists generically) | L08 | Low | 3D |
