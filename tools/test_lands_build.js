@@ -62,13 +62,15 @@ function checks(show) {
     t.run(30)
     WHAT[land](t)
     const doors = t.op().blocks.filter(b => String(t.w.blocks[b.slice(0, 3).join(',')] && t.w.blocks[b.slice(0, 3).join(',')].id) == 'minecraft:dark_oak_door')
+    let soft = false
     const cleared = [], run = t.api.s.runCommandSilent
-    t.api.s.runCommandSilent = cmd => { const m = /setblock (\S+) (\S+) (\S+) minecraft:air/.exec(cmd); if (m) cleared.push(m.slice(1).join(',')); return run(cmd) }
+    t.api.s.runCommandSilent = cmd => { const m = /setblock (\S+) (\S+) (\S+) minecraft:air/.exec(cmd); if (m) cleared.push(m.slice(1).join(',')); if (/slow_falling/.test(cmd)) soft = true; return run(cmd) }
     const n = written(t, land)
     if (show) console.log(land, n, 'blocks')
     assert(n > 100 && total(t) >= n, land + ': nothing built')
     assert.deepStrictEqual(t.w.bad, [], land)
     over(t, land)
+    assert(soft, land + ': whoever stands on a floor falls when it goes')
     doors.forEach(b => {
       if (!b[4]) return
       assert(cleared.indexOf(b.slice(0, 3).join(',')) >= 0, land + ': the door is never taken down')
@@ -210,6 +212,7 @@ const DEFECTS = [
   ['built over a floor', BUILD, 'no: made || held ||', 'no: held ||'],
   ['doors dropped', 'dune_outpost.js', '.sort((a, b) => b[1] + (b[4] ? 1.5 : 0) - a[1] - (a[4] ? 1.5 : 0))', '.sort((a, b) => b[1] - a[1])'],
   ['walled in', BUILD, 'if (c[1] > 0 && lndbAt(s, x, y, z).length) break', ''],
+  ['a fall at the end', 'dune_lands.js', 'if (landsHook(op).build && op.site) joueurs(s)', 'if (false) joueurs(s)'],
   ['buried', BUILD, 'if (c[1] <= 0) lndbLift(s, x, y, z)', ''],
   ['any ground will do', 'dune_lands.js', 'if (!fits) continue', ''],
   ['the door stays shut', 'dune_lands_land_arrakeen.js', 'state.getBlock().setOpen(null, level, state, foot.pos, true)', ''],

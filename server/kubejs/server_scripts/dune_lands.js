@@ -132,6 +132,9 @@ function landsRaise(s, op) {
 // Flags and walls go the way of the outposts: when their ground is loaded, from the top, and only what is still ours
 function landsClear(s, op) {
   if (!op.blocks.length) return
+  // the floors go from under whoever stands on them
+  if (landsHook(op).build && op.site) joueurs(s).filter(p => String(p.level.dimension) == FRONT_DIM && Math.hypot(p.x - op.site.x, p.z - op.site.z) < 70)
+    .forEach(p => s.runCommandSilent(`effect give ${p.username} minecraft:slow_falling 60 0 true`))
   const posts = outpostGet(s)
   posts.rubble = posts.rubble.concat(op.blocks)
   op.blocks = []
