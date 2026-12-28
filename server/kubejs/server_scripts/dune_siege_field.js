@@ -130,6 +130,11 @@ function sgeArts(s, st, live, bodies, guards, near) {
   // the crews are heard and seen
   if (run.shells > 0) live.men.filter(a => a.crew).forEach(a => frontRun(s, `particle minecraft:campfire_cosy_smoke ${st.x + a.x} ${a.y + 2} ${st.z + a.z} 0.2 0.5 0.2 0.01 4 force`))
   let had = run.shells > 0, shell = sgeShell(run, m, live.men)
+  if (shell && typeof hshBombard == 'function' && hshBombard(s, FRONT_DIM, st.x + shell.at[0] + 0.5, shell.at[1], st.z + shell.at[2] + 0.5)) {
+    run.broke -= shell.cells.length // the dome takes it: the wall stands
+    run.breaches.pop()
+    return true
+  }
   if (shell) {
     sgeOpenWall(s, st, live, shell.cells)
     let at = shell.at

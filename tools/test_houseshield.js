@@ -264,4 +264,57 @@ test('texts in every language, with the same holes', () => {
   })
 })
 
+// ---------- the siege, the field orders and the war gun bring their shells to the dome ----------
+const whole = (file, name) => read(file).match(new RegExp('^function ' + name + '\\([\\s\\S]*?^}', 'm'))[0]
+const HELPER = read('dune_houseshield.js').match(/^function hshBombard.*$/m)[0]
+// dome: true = a live dome over everything, false = one that is down, null = no shield script at all
+function hooked(file, name, dome, extra) {
+  const out = { commands: [], asked: [] }
+  const ctx = Object.assign({ FRONT_DIM: DIM, frontRun: (s, c) => out.commands.push(c), soundAt: () => {}, TR: key => ({ color: () => key }) }, extra)
+  if (dome !== null) ctx.hshShot = (server, level, from, to, lasgun) => { out.asked.push({ from: from, to: to, lasgun: lasgun }); return dome }
+  vm.createContext(ctx)
+  vm.runInContext((dome === null ? '' : HELPER + '\n') + whole(file, name) + '\nthis.run = ' + name, ctx)
+  out.run = ctx.run
+  out.s = { getLevel: () => ({}), scheduleInTicks: (n, fn) => fn() }
+  return out
+}
+
+test('a shell of the siege bursts on the dome: the wall stands', () => {
+  ;[true, false, null].forEach(dome => {
+    const opened = [], run = { shells: 3, broke: 2, breaches: [[1, 70, 2]], wave: 0, t: 1, crews: 0 }
+    const H = hooked('dune_siege_field.js', 'sgeArts', dome, {
+      sgeComing: () => [], sgeClimb: () => [], sgeOpenWall: (s, st, live, cells) => opened.push(cells), SGE_SPLASH: 3, SGE_SHELL_HURT: 6,
+      SGE_SESSION: 's', SGE_AROUND: 64, sgeClose: () => [], sgeShell: () => ({ cells: [1, 2], at: [1, 70, 2] })
+    })
+    H.run(H.s, { x: 100, z: 200 }, { run: run, m: {}, reserve: [], men: [], guards: [], plan: null }, {}, [], [])
+    assert.strictEqual(opened.length, dome ? 0 : 1, 'dome ' + dome)
+    assert.strictEqual(run.broke, dome ? 0 : 2)
+    assert.strictEqual(run.breaches.length, dome ? 0 : 1)
+    if (dome) assert.deepStrictEqual(JSON.parse(JSON.stringify(H.asked[0])), { from: { x: 101.5, y: 270, z: 202.5 }, to: { x: 101.5, y: 70.5, z: 202.5 }, lasgun: false })
+  })
+})
+
+test('the guns of a field order do not reach a player under the dome', () => {
+  ;[true, false, null].forEach(dome => {
+    const told = [], p = { x: 5, y: 64, z: 6, username: 'me', tell: t => told.push(t) }
+    const H = hooked('dune_lands.js', 'landsFire', dome, {
+      frontLevel: () => ({}), frontHigh: () => 63, fieldLoaded: () => true, landsAnchor: () => [null], landsOff: () => 0, LANDS_RANGE: 40,
+      landsSafe: () => false, landsWounded: () => {}, landsCovers: () => []
+    })
+    H.run(H.s, { site: {}, leg: false }, { aimed: true }, [p])
+    assert.strictEqual(H.commands.length, dome ? 0 : 2, 'dome ' + dome)
+    assert.strictEqual(told.length, dome ? 0 : 1)
+  })
+})
+
+test('the gun of the war bursts on the dome', () => {
+  ;[true, false, null].forEach(dome => {
+    const bat = { gunT: 9, mark: { x: 5, y: 64, z: 6 } }
+    const H = hooked('dune_front.js', 'frontGunShot', dome, { frontMem: { bat: bat }, FRONT_GUN: 10, FRONT_MARK: 3, frontLevel: () => ({}) })
+    H.run(H.s, {}, {}, false)
+    assert.strictEqual(H.commands.length, dome ? 1 : 3, 'dome ' + dome)
+    assert.strictEqual(bat.gunT, 0)
+  })
+})
+
 process.exit(failed ? 1 : 0)

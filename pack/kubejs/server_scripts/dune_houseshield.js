@@ -86,6 +86,9 @@ function hshShot(server, level, from, to, lasgun) {
   return false
 }
 
+// A shell of the siege or of a gun comes down from the sky on that spot: true when a dome takes it
+function hshBombard(server, dim, x, y, z) { return hshShot(server, server.getLevel(dim), { x: x, y: y + 200, z: z }, { x: x, y: y + 0.5, z: z }, false) }
+
 function hshStrike(server, st, amount) {
   if (st.hp <= 0) return
   let before = st.hp

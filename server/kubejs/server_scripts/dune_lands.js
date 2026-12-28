@@ -643,10 +643,11 @@ function landsFire(s, op, ev, near) {
   spots.forEach(q => {
     if (!fieldLoaded(s, q.x, q.z)) return
     let y = frontHigh(level, Math.floor(q.x), Math.floor(q.z))
+    if (typeof hshBombard == 'function' && hshBombard(s, FRONT_DIM, q.x, y, q.z)) { q.stop = true; return }
     frontRun(s, `particle minecraft:explosion ${q.x} ${y + 1} ${q.z} 2 0.5 2 0 6 force`)
     soundAt(level, q.x, y, q.z, 'minecraft:entity.generic.explode', 'hostile', 2, 0.8)
   })
-  if (ev.aimed) near.filter(p => landsOff(p, op.site) < LANDS_RANGE && !landsSafe(op, p)).forEach(p => {
+  if (ev.aimed) near.filter(p => landsOff(p, op.site) < LANDS_RANGE && !landsSafe(op, p) && !spots.some(q => q.stop && q.x == p.x && q.z == p.z)).forEach(p => {
     p.tell(TR('lnd.hit').color('red'))
     landsWounded(p)
     frontRun(s, `damage ${p.username} 8 minecraft:explosion`)
