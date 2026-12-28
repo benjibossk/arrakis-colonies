@@ -9244,5 +9244,6 @@
   "dune.wkr.tip": "Sin el rito, beberla mata",
   "dune.wkr.warn": "Sin el rito, esta agua mata. Úsala de nuevo para beberla.",
   "dune.wkr.dead": "Tu cuerpo no puede transformar el agua.",
-  "dune.wkr.feast_water": "Una nueva fiesta pide un Agua de Vida."
+  "dune.wkr.feast_water": "Una nueva fiesta pide un Agua de Vida.",
+  "dune.wkr.chorus": "Otro hacedor responde a los tambores (%s en la arena)."
 }

@@ -9244,5 +9244,6 @@
   "dune.wkr.tip": "Deadly to drink without the rite",
   "dune.wkr.warn": "Without the rite this water kills. Use it again to drink.",
   "dune.wkr.dead": "Your body cannot change the water.",
-  "dune.wkr.feast_water": "A new feast takes a Water of Life."
+  "dune.wkr.feast_water": "A new feast takes a Water of Life.",
+  "dune.wkr.chorus": "Another maker answers the drums (%s in the sand)."
 }

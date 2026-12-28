@@ -9244,5 +9244,6 @@
   "dune.wkr.tip": "Ohne den Ritus ist dieses Wasser tödlich",
   "dune.wkr.warn": "Ohne den Ritus tötet dieses Wasser. Noch einmal benutzen, um es zu trinken.",
   "dune.wkr.dead": "Dein Körper kann das Wasser nicht wandeln.",
-  "dune.wkr.feast_water": "Ein neues Fest braucht ein Wasser des Lebens."
+  "dune.wkr.feast_water": "Ein neues Fest braucht ein Wasser des Lebens.",
+  "dune.wkr.chorus": "Noch ein Schöpfer folgt den Trommeln (%s im Sand)."
 }

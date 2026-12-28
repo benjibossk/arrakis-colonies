@@ -9244,5 +9244,6 @@
   "dune.wkr.tip": "未经仪式饮下必死",
   "dune.wkr.warn": "未经仪式，此水致命。再次使用即饮下。",
   "dune.wkr.dead": "身体无法转化此水。",
-  "dune.wkr.feast_water": "再办庆典需要一份生命之水。"
+  "dune.wkr.feast_water": "再办庆典需要一份生命之水。",
+  "dune.wkr.chorus": "又一条造物者回应鼓声（沙下共%s条）。"
 }

@@ -9244,5 +9244,6 @@
   "dune.wkr.tip": "Bez rytuału jej wypicie zabija",
   "dune.wkr.warn": "Bez rytuału ta woda zabija. Użyj ponownie, aby wypić.",
   "dune.wkr.dead": "Twoje ciało nie potrafi przemienić wody.",
-  "dune.wkr.feast_water": "Nowe święto wymaga Wody Życia."
+  "dune.wkr.feast_water": "Nowe święto wymaga Wody Życia.",
+  "dune.wkr.chorus": "Kolejny stworzyciel odpowiada na bębny (w piasku: %s)."
 }

@@ -9244,5 +9244,6 @@
   "dune.wkr.tip": "Sans le rite, la boire est mortel",
   "dune.wkr.warn": "Sans le rite, cette eau tue. Utilisez-la encore pour la boire.",
   "dune.wkr.dead": "Votre corps ne sait pas transformer l'eau.",
-  "dune.wkr.feast_water": "Une nouvelle fête demande une Eau de Vie."
+  "dune.wkr.feast_water": "Une nouvelle fête demande une Eau de Vie.",
+  "dune.wkr.chorus": "Un autre faiseur répond aux tambours (%s sous le sable)."
 }
