@@ -2961,6 +2961,22 @@ file = "kubejs/assets/dunemm/textures/item/stillsuit_leggings.png"
 hash = "b75b62fde68c92db55df4adeeaa092b7b0263e518df0940d3945b8a748bcd108"
 
 [[files]]
+file = "kubejs/assets/ftbquests/lang/fr_fr.json"
+hash = "4567ef6739a4bb666fc48662ea9abe89e14db56260aa13f7ae4d4db24a5a4869"
+
+[[files]]
+file = "kubejs/assets/ftbquests/lang/it_it.json"
+hash = "29fd91ef94813c1f761137ebf5661938ef1419a9b574cc3fe7f427dcc25d760c"
+
+[[files]]
+file = "kubejs/assets/ftbquests/lang/ko_kr.json"
+hash = "9f14d294f19de58455ce6117b1aedc99ee73f3d35a928002bc411265a1c8ce43"
+
+[[files]]
+file = "kubejs/assets/ftbquests/lang/pl_pl.json"
+hash = "1bb0425956ddb9c616e73904efcd66dae04ed78edf45c5114eeff08d6b72aa66"
+
+[[files]]
 file = "kubejs/assets/journeymap/ui/img/marker-player-160.png"
 hash = "e92fad4065c52a0ce5d5b29e08bae270e1eff75d8332f2fdbcb6e69a95cb1d27"
 
