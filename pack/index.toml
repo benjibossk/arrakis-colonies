@@ -15942,7 +15942,7 @@ hash = "7c58e8f19b1f10034219a040b3d38a50e143e543f076cc7b0a2bf33909a0f754"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_frigate_atreides.nbt"
-hash = "083e89186dfc6cf42ed174bab5209018ced70e51be9d4fbd927d4c5378f22eb3"
+hash = "88b27ffed1e84ff94df3a0bdde211e37677fbce9aa65749c23720c055b6141b4"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_frigate_corrino.nbt"
@@ -15950,7 +15950,7 @@ hash = "08c4d52c56314d5d601bbc91dad4f25dd4e2e0e3a98a52b51e632c92e9dbc008"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_frigate_harkonnen.nbt"
-hash = "f352e230ce7b37ab0f89687f7e58de3c5f90715ff71c1131c0996e6e57505600"
+hash = "263c6bf4bb50da907d8366982ae9c45befa9d0de4bcd9f4aebcfe88a1a45b192"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_frigate_smugglers.nbt"
@@ -15958,11 +15958,11 @@ hash = "5b934b7de43907d6d94d7f4fc417c88543c395d0c038a421cf61c25c54323a3b"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_harkonnen_transport.nbt"
-hash = "429390616d3890bfbdea30ebb4c6ec983bc303964bde478895b3808b313258d3"
+hash = "a7ba7c9b8ec93500caea88b28784636beb426b82b31212ee6a44c7cd56d0f39a"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_harvester.nbt"
-hash = "a8fca0c99c8d329876f7d7bf1790a144276250ab56e2c9fe7e112378c35c0dad"
+hash = "f741456ef4cd64da1b0db33abb28bc6e8493c6ae17a6ac221f1fa81d737e0d33"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_heighliner.nbt"
@@ -16091,6 +16091,10 @@ hash = "8cc279fe811c8c791a129131afa0e63a3f244fa355e59e8ff48fbc3cff20643c"
 [[files]]
 file = "kubejs/data/dune/structure/harvester_smugglers.nbt"
 hash = "46d921cd63d1e164d21f2389e685cb7cca1ac685beb31a8cae269b6b8defd54e"
+
+[[files]]
+file = "kubejs/data/dune/structure/imperial_flagship.nbt"
+hash = "b8e2c772640327910c7b423e89274d1e8c799638fca35a67b6008e0a27f36069"
 
 [[files]]
 file = "kubejs/data/dune/structure/imperial_keep.nbt"
