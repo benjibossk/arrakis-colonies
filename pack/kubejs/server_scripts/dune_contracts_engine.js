@@ -105,7 +105,7 @@ function ctEligible(o, j, day, ctx) {
 }
 function ctHash(text) {
   let h = 2166136261
-  for (let i = 0; i < text.length; i++) h = ((h ^ text.charCodeAt(i)) * 16777619) >>> 0
+  for (let i = 0; i < text.length; i++) h = ((h ^ text.codePointAt(i)) * 16777619) >>> 0
   h = ((h ^ (h >>> 15)) * 2246822507) >>> 0
   return (h ^ (h >>> 13)) >>> 0
 }

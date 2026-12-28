@@ -10,14 +10,16 @@ const LSI = {
   team: 16,                // blocks from the leader within which a friend joins
   runs: 2,                 // places standing at once on the whole server
   near: 150, far: 300,     // where the place lies from the leader
-  wake: 80,                // blocks within which the place is looked for and built
+  wake: 48,                // blocks within which the place is looked for: every candidate is then loaded
   pay: 60, again: 20,      // solari to each walker: first time a fate is named; later
   paid: 9,                 // expeditions which pay, per walker
   rest: 24000,             // ticks between two paid expeditions
   water: 6,                // literjons of the sealed store, for a raid named
   foes: 16,
   put: 120,                // blocks put or taken back in one tick
-  slope: 2,                // height between the lowest and the highest column of a site
+  slope: 11,               // height between the lowest and the highest column of a site: dunes (measured on the world)
+  looks: 121,              // candidates around the target, one a tick: rings of 16 blocks, the least rough is taken
+  walk: 20,                // columns north of the rock in which the steps must reach the ground
   margin: 3,               // the rock around the walls: the site is that much larger on every side
   away: 7200000,           // ms without anybody: the place is given up
   after: 600000            // ms a finished place stands before it goes, if somebody stays in it
@@ -124,19 +126,33 @@ function lsiFloor(ys) {
 // the site is [x0 - margin, x0 + 17 + margin[ by [z0 - margin, z0 + 25 + margin[
 const lsiWide = () => 17 + 2 * LSI.margin
 const lsiDeep = () => 25 + 2 * LSI.margin
+// The steps before the cleft. front: the first air of the ground in the columns north of the rock, nearest first.
+// Stair k+1 stands at base - k. Returns how many stairs lead down to ground one walks out on (each step one block at
+// most, three columns of it), or null
+function lsiFront(front, base) {
+  let w = base + 1, k = 0
+  while (k < front.length - 3 && base - k >= front[k]) { w = base - k + 1; k++ }
+  if (k >= front.length - 3) return null
+  for (let j = k; j < k + 3; j++) { if (Math.abs(front[j] - w) > 1) return null; w = front[j] }
+  return k
+}
+// what stands under the floor and the steps: rock in beds
+const lsiRock = y => y % 4 == 0 ? 'create:layered_ochrum' : 'create:ochrum'
 // Every block in the world, in the order of building: footing under what stands on the floor where the ground is
-// lower, then the place. x0, z0: the north-west corner of the walls.
+// lower, then the place, then the steps. x0, z0: the north-west corner of the walls. front: three columns (x0 + 3..5)
 function lsiWorld(place, site) {
   let out = [], m = LSI.margin
   place.blocks.filter(b => b[1] == 0).forEach(b => {
-    for (let y = site.ys[(b[2] + m) * lsiWide() + b[0] + m]; y < site.base; y++) out.push([site.x0 + b[0], y, site.z0 + b[2], 'create:ochrum'])
+    for (let y = site.ys[(b[2] + m) * lsiWide() + b[0] + m]; y < site.base; y++) out.push([site.x0 + b[0], y, site.z0 + b[2], lsiRock(y)])
   })
   place.blocks.forEach(b => out.push([site.x0 + b[0], site.base + b[1], site.z0 + b[2], b[3]]))
-  // the steps down from the cleft, towards the north, as far as the ground is lower (front: first air at the three
-  // columns north of the rock)
-  for (let k = 1; k <= LSI.slope + 1 && site.base - k + 1 >= site.front[k - 1]; k++) {
-    for (let y = site.front[k - 1]; y <= site.base - k; y++) out.push([site.x0 + 4, y, site.z0 - m - k, 'create:ochrum'])
-    out.push([site.x0 + 4, site.base - k + 1, site.z0 - m - k, 'create:polished_cut_tuff_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]'])
+  // three wide, down from the cleft towards the north, as far as the ground in the middle asks
+  let steps = lsiFront(site.front[1], site.base) || 0
+  for (let k = 0; k < steps; k++) for (let i = 0; i < 3; i++) {
+    let y = site.base - k, x = site.x0 + 3 + i, z = site.z0 - m - 1 - k
+    if (site.front[i][k] > y) continue   // the ground is already higher on this side
+    for (let h = site.front[i][k]; h < y; h++) out.push([x, h, z, lsiRock(h)])
+    out.push([x, y, z, 'create:polished_cut_tuff_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]'])
   }
   return out
 }

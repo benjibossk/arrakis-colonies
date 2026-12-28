@@ -7,9 +7,12 @@
 const LSI_SESSION = 'lsi' + Math.floor(Math.random() * 1e9)
 const LSI_DIM = 'dune:arrakis'
 const LSI_FOE_BODY = 'minecolonies:camppirate'
-// ground a place may stand on: what the world made, nothing cut or dressed by a hand
+// ground a place may stand on: what the world made, nothing cut or dressed by a hand. The salt pans are crusted with
+// two blocks which only there are taken for the world's own
 const LSI_GROUND = /^(minecraft|create):(.*_)?(sand|sandstone|stone|terracotta|gravel|dirt|calcite|packed_mud|dripstone_block|deepslate|tuff|ochrum|andesite|granite|diorite)$/
 const LSI_WORKED = /(smooth|cut|chiseled|polished|cobble|brick)/
+const LSI_SALT = /^minecraft:(smooth_quartz|white_concrete_powder)$/
+const LSI_RING = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5]
 const lsiMem = { geo: {}, foes: {}, asked: {}, busy: true }
 
 function lsiLoad(s) {
@@ -51,7 +54,7 @@ function lsiOwn(s, dim, x, y, z) {
   let st = lsiLoad(s)
   for (let i = 0; i < st.runs.length; i++) {
     let run = st.runs[i]
-    if (!run.site || run.dim != dim || !lsiInSite(run.site, x, z, 0) && !(x == run.site.x0 + 4 && z < run.site.z0 && z >= run.site.z0 - 8)) continue
+    if (!run.site || run.dim != dim || !lsiInSite(run.site, x, z, 0) && !(x >= run.site.x0 + 3 && x <= run.site.x0 + 5 && z < run.site.z0 && z >= run.site.z0 - LSI.margin - LSI.walk)) continue
     let geo = lsiGeo(run), k = geo.at[x + ' ' + y + ' ' + z]
     if (k !== undefined && k < run.built && opsBlockId(s, dim, x, y, z) == geo.list[k][3].split('[')[0]) return run
   }
@@ -59,50 +62,71 @@ function lsiOwn(s, dim, x, y, z) {
 }
 
 // ---------- the site ----------
-// candidate n of 49 around the target: { site } or { no: 'far' (chunks away) | 'ground' }
-function lsiTry(s, st, run, n) {
-  let ring = [0, 1, -1, 2, -2, 3, -3], m = LSI.margin, dim = run.dim, level = s.getLevel(dim)
-  let x0 = run.target.x - 8 + 10 * ring[Math.floor(n / 7)], z0 = run.target.z - 12 + 10 * ring[n % 7]
-  let left = x0 - m, top = z0 - m, wide = lsiWide(), deep = lsiDeep(), north = top - LSI.slope - 1
+// is somebody in the rock of the site or where its steps come down?
+const lsiTaken = (s, dim, site) => joueurs(s).some(q => {
+  if (String(q.level.dimension) != dim) return false
+  let x = Math.floor(q.x), z = Math.floor(q.z)
+  return lsiInSite(site, x, z, 4) || x >= site.x0 && x <= site.x0 + 8 && z < site.z0 && z >= site.z0 - LSI.margin - LSI.walk
+})
+// the block under the first air y is the world's own
+function lsiNatural(s, dim, x, y, z) {
+  let under = opsBlockId(s, dim, x, y - 1, z)
+  if (LSI_SALT.test(under)) return String(s.getLevel(dim).getUncachedNoiseBiome(x >> 2, (y - 1) >> 2, z >> 2).getRegisteredName()) == 'dune:salt_flats'
+  if (!LSI_GROUND.test(under) || LSI_WORKED.test(under)) return false
+  return true
+}
+// candidate n around the target, kept only if its heights differ by cap at most:
+// { site, range } or { no: 'far' (chunks away) | 'ground' }
+function lsiTry(s, st, run, n, cap) {
+  let m = LSI.margin, dim = run.dim, level = s.getLevel(dim)
+  let x0 = run.target.x - 8 + 16 * LSI_RING[Math.floor(n / 11)], z0 = run.target.z - 12 + 16 * LSI_RING[n % 11]
+  let left = x0 - m, top = z0 - m, wide = lsiWide(), deep = lsiDeep(), north = top - LSI.walk
   let corners = [[left, north], [left + wide - 1, north], [left, top + deep - 1], [left + wide - 1, top + deep - 1]]
   if (!corners.every(c => level.isLoaded(new FrontPos(c[0], 64, c[1])) == true)) return { no: 'far' }
-  if (st.runs.some(r => r.num != run.num && r.site && r.dim == dim && Math.hypot(r.site.x0 - x0, r.site.z0 - z0) < 48)) return { no: 'ground' }
-  if (joueurs(s).some(q => String(q.level.dimension) == dim && lsiInSite({ x0: x0, z0: z0 }, Math.floor(q.x), Math.floor(q.z), 4))) return { no: 'ground' }
-  let high = (x, z) => opsHigh(s, { dim: dim }, x, z)
+  if (st.runs.some(r => r.num != run.num && r.site && r.dim == dim && Math.hypot(r.site.x0 - x0, r.site.z0 - z0) < 64)) return { no: 'ground' }
+  if (lsiTaken(s, dim, { x0: x0, z0: z0 })) return { no: 'ground' }
+  let high = (x, z) => opsHigh(s, { dim: dim }, x, z), low = 1e9, top1 = -1e9
+  let rough = y => { if (y < low) low = y; if (y > top1) top1 = y; return top1 - low > cap }
   // a few columns first: most refusals cost little
-  let some = []
-  for (let z = 0; z < deep; z += 10) for (let x = 0; x < wide; x += 11) some.push(high(left + x, top + z))
-  if (lsiFloor(some) === null) return { no: 'ground' }
+  for (let z = 0; z < deep; z += 10) for (let x = 0; x < wide; x += 11) if (rough(high(left + x, top + z))) return { no: 'ground' }
   let ys = []
   for (let z = 0; z < deep; z++) for (let x = 0; x < wide; x++) {
-    let y = high(left + x, top + z), under = opsBlockId(s, dim, left + x, y - 1, top + z)
-    if (!LSI_GROUND.test(under) || LSI_WORKED.test(under)) return { no: 'ground' }
+    let y = high(left + x, top + z)
+    if (rough(y)) return { no: 'ground' }
     ys.push(y)
   }
-  let base = lsiFloor(ys)
-  if (base === null) return { no: 'ground' }
+  let base = top1
+  // the steps first: they cost less than the ground under the whole site
+  let front = [3, 4, 5].map(i => { let f = []; for (let k = 0; k < LSI.walk; k++) f.push(high(x0 + i, top - 1 - k)); return f })
+  let steps = lsiFront(front[1], base)
+  if (steps === null) return { no: 'ground' }
+  for (let k = 0; k < steps + 3; k++) for (let i = 0; i < 3; i++) if (!lsiNatural(s, dim, x0 + 3 + i, front[i][k], top - 1 - k)) return { no: 'ground' }
+  for (let z = 0; z < deep; z++) for (let x = 0; x < wide; x++) if (!lsiNatural(s, dim, left + x, ys[z * wide + x], top + z)) return { no: 'ground' }
   let towns = crsTowns(s, dim)
   for (let i = 0; i < 12; i++) if (!crsFree(s, dim, left + 11 * (i % 3), top + 10 * Math.floor(i / 3), towns)) return { no: 'ground' }
-  return { site: { x0: x0, z0: z0, base: base, ys: ys, front: [1, 2, 3].map(k => high(x0 + 4, top - k)) } }
+  if (!crsFree(s, dim, x0 + 4, top - 10, towns) || !crsFree(s, dim, x0 + 4, north, towns)) return { no: 'ground' }
+  return { site: { x0: x0, z0: z0, base: base, ys: ys, front: front }, range: top1 - low }
 }
-// up to four candidates a second, so that no tick reads the whole neighbourhood
+// one candidate a tick; the least rough so far is kept in the run and taken when all have been looked at
 function lsiSearch(s, st, run) {
-  let looked = 0
-  for (; looked < 4 && run.n < 49; run.n++) {
-    let found = lsiTry(s, st, run, run.n)
-    if (found.no == 'far') continue
-    looked++
-    if (!found.site) continue
-    run.site = found.site
+  if (run.n < LSI.looks) {
+    let found = lsiTry(s, st, run, run.n++, run.best ? run.best.range - 1 : LSI.slope)
+    if (found.site) run.best = found
+    return
+  }
+  let best = run.best
+  run.best = null
+  run.n = 0
+  if (best) {
+    if (lsiTaken(s, run.dim, best.site)) return   // somebody walked in: look again
+    run.site = best.site
     run.built = 0
     run.skip = []
     lsiSay(s, run, TR('lsi.found').color('gray'))
     return
   }
-  if (run.n < 49) return
   // nothing fits here: elsewhere, not far
   run.target = opsAround(s, run.dim, run.target.x, run.target.z, 60, 140, false)
-  run.n = 0
   lsiSay(s, run, TR('lsi.moved', String(run.target.x), String(run.target.z)).color('yellow'))
 }
 
@@ -331,7 +355,8 @@ function lsiReset(s, p) {
 function lsiSecond(s, st, run) {
   let here = lsiHere(s, run), now = Date.now()
   if (!run.site) {
-    if (here.some(q => Math.hypot(q.x - run.target.x, q.z - run.target.z) <= LSI.wake)) { run.at = now; lsiSearch(s, st, run) }
+    run.seek = here.some(q => Math.hypot(q.x - run.target.x, q.z - run.target.z) <= LSI.wake)
+    if (run.seek) run.at = now
   } else if (here.some(q => lsiInSite(run.site, q.x, q.z, LSI.wake))) run.at = now
   if (run.done && !run.ended && run.fight) lsiFight(s, st, run)
   if (run.done && !run.ended && !run.fight) here.filter(q => lsiAtCouncil(run, q) && !lsiMem.asked[run.num + lsiId(q)]).forEach(q => {
@@ -362,6 +387,11 @@ ServerEvents.tick(e => {
       if (JSON.stringify(run) != before || st.runs.indexOf(run) < 0) changed = true
     }
     if (run.gone || st.runs.indexOf(run) < 0) { busy = true; return }
+    if (!run.site && run.seek) {
+      lsiSearch(s, st, run)
+      changed = true
+      busy = true
+    }
     if (run.site && !run.done) {
       let built = run.built
       if (lsiBuild(s, run)) {
