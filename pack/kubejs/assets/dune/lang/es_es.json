@@ -7825,6 +7825,8 @@
   "dune.lnd.risk.turn": "un regalo en mal orden da la alarma. El último capitán puede pedir mucho.",
   "dune.lnd.risk.fight": "los otros puestos piden ayuda con una señal. Quizá estén bien armados.",
   "dune.lnd.gain": "Efecto: %s Guarnición tras la victoria: %s",
+  "dune.lnd.prizegain.hold": "Efecto: %s Su guarnición crece hasta %s.",
+  "dune.lnd.prizegain.pass": "Efecto: %s Sin guarnición: esta tierra no cambiará de manos.",
   "dune.lnd.gain.wall": "seis soldados avanzan de muro en muro.",
   "dune.lnd.gain.guns": "un solo muro al lado, y la batería calla.",
   "dune.lnd.gain.feint": "dos posiciones falsas atraen el fuego mientras entráis.",

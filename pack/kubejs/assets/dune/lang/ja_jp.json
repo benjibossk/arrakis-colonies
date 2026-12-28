@@ -7825,6 +7825,8 @@
   "dune.lnd.risk.turn": "順番を間違えた贈り物は警報を招きます。最後の隊長は多くを求めるかもしれません。",
   "dune.lnd.risk.fight": "他の拠点はのろしで援軍を呼びます。武装が良いかもしれません。",
   "dune.lnd.gain": "効果: %s 勝利後の守備隊: %s",
+  "dune.lnd.prizegain.hold": "効果：%s 守備隊が最大 %s 増えます。",
+  "dune.lnd.prizegain.pass": "効果：%s 守備隊なし：この土地の持ち主は変わりません。",
   "dune.lnd.gain.wall": "六人の兵士が壁から壁へ進みます。",
   "dune.lnd.gain.guns": "横に壁を一つ作れば、砲台は沈黙します。",
   "dune.lnd.gain.feint": "二つの偽陣地が砲火を引きつける間に進みます。",

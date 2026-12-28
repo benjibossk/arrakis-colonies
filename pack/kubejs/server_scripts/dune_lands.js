@@ -115,6 +115,8 @@ function landsFirm(s, op, near) {
   if (site.looks >= LANDS_LOOKS) landsMove(s, op, near)
 }
 function landsRaise(s, op) {
+  // a land that builds brings its own flags (dune_lands_build.js)
+  if (landsHook(op).build) { lndbRaise(s, op); return }
   landsFlags(op).forEach((at, i) => {
     if (op.site.built[i] || !fieldLoaded(s, at.x - 8, at.z - 8) || !fieldLoaded(s, at.x + 8, at.z + 8)) return
     op.site.built[i] = true
@@ -171,11 +173,17 @@ function landsTable(s, p) {
   })
   landsTold(d, house).forEach(a => landsAsk(s, p, a))
 }
+function landsGain(s, p, op, plan) {
+  const st = warGet(s), prize = landsPrize(st, op.house, op.land, warFoes(st, op.house)), what = TR(landsTx(op.land, 'gain', plan))
+  if (prize == 'hold') p.tell(TR('lnd.prizegain.hold', what, Math.round(LANDS_HELD[plan] / 2)).color('gray'))
+  else if (prize == 'pass') p.tell(TR('lnd.prizegain.pass', what).color('gray'))
+  else p.tell(TR('lnd.gain', what, LANDS_HELD[plan]).color('gray'))
+}
 function landsPlans(s, p, op) {
   p.tell(TR('lnd.choose').color('gold'))
   LANDS_RULES[op.land].plans.forEach(plan => {
     p.tell(TR(landsTx(op.land, 'plan', plan)).color(op.plan == plan ? 'green' : 'yellow'))
-    p.tell(TR('lnd.gain', TR(landsTx(op.land, 'gain', plan)), LANDS_HELD[plan]).color('gray'))
+    landsGain(s, p, op, plan)
   })
   landsFact(p, op)
   // The talk screen puts every button under all the text: the card stays short, so that they are in view
@@ -190,7 +198,7 @@ function landsLook(s, p, plan) {
   p.tell(TR(landsTx(op.land, 'plan', plan)).color('gold'))
   p.tell(TR('lnd.cost', Object.keys(price).length ? landsCost(price) : TR('lnd.cost.none')).color('gray'))
   p.tell(TR('lnd.risk', TR(landsTx(op.land, 'risk', plan))).color('gray'))
-  p.tell(TR('lnd.gain', TR(landsTx(op.land, 'gain', plan)), LANDS_HELD[plan]).color('gray'))
+  landsGain(s, p, op, plan)
   landsColumns(p, op)
   if (op.plan != plan) row.push(dvButton('lnd.button.plan', 'green', '/dune_lands plan ' + plan, TO(landsTx(op.land, 'plan', plan))))
   row.push(dvButton('lnd.button.plans', 'gray', '/dune_lands plans'))
@@ -297,7 +305,11 @@ const landsMen = orders => orders.reduce((a, k) => a.concat(FRONT_SQUADS[k]), []
 function landsRepay(s, op) {
   const back = landsRefund(op), id = op.payer
   if (!id) return
-  Object.keys(back).forEach(k => fieldGive(s, id, k == 'order' ? 'dune:muster_mercenary' : landsItem(k), back[k]))
+  Object.keys(back).forEach(k => {
+    if (k != 'order') { fieldGive(s, id, landsItem(k), back[k]); return }
+    const kinds = op.orderKinds || []
+    for (let i = 0; i < back[k]; i++) fieldGive(s, id, 'dune:muster_' + (kinds[i] || 'mercenary'), 1)
+  })
 }
 function landsPlan(s, p, plan) {
   const op = landsMine(s, p)
@@ -308,6 +320,7 @@ function landsPlan(s, p, plan) {
   if (!orders) return false
   if (op.plan) landsRepay(s, op)
   landsChoose(op, plan, landsMen(orders))
+  op.orderKinds = orders
   op.payer = frontId(p)
   op.day = warGet(s).day
   op.hands[frontId(p)] = 1

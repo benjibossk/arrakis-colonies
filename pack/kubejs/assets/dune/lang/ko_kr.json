@@ -7825,6 +7825,8 @@
   "dune.lnd.risk.turn": "순서가 틀린 선물은 경보를 부릅니다. 마지막 대장은 많이 요구할 수 있습니다.",
   "dune.lnd.risk.fight": "다른 초소가 신호로 지원을 부릅니다. 무장이 좋을 수도 있습니다.",
   "dune.lnd.gain": "효과: %s 승리 후 수비대: %s",
+  "dune.lnd.prizegain.hold": "효과: %s 주둔군이 최대 %s 늘어납니다.",
+  "dune.lnd.prizegain.pass": "효과: %s 주둔군 없음: 이 땅의 주인은 바뀌지 않습니다.",
   "dune.lnd.gain.wall": "병사 여섯이 벽에서 벽으로 전진합니다.",
   "dune.lnd.gain.guns": "옆에 벽 하나면 포대가 침묵합니다.",
   "dune.lnd.gain.feint": "가짜 진지 둘이 포격을 끄는 동안 들어갑니다.",

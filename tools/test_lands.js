@@ -357,9 +357,9 @@ function testGame() {
   t.api.g.landsDig(t.api.s, t.p)
   assert(t.op().hired && n > 0)
   // given up by a second click only, with the stores back
-  const orders = t.p.items['dune:muster_mercenary'] || 0
+  const orders = t.p.items['dune:muster_atreides'] || 0
   t.api.g.landsStop(t.api.s, t.p); assert(t.op()); t.api.g.landsStop(t.api.s, t.p)
-  assert.strictEqual((t.p.items['dune:muster_mercenary'] || 0) - orders, 2)
+  assert.strictEqual((t.p.items['dune:muster_atreides'] || 0) - orders, 2)
   empty(t, Object.keys(t.w.blocks).filter(k => t.w.blocks[k].mine).length, 'given up')
 }
 // Habbanya bought: the player talks to the captains by hand, pays the honest two, then the last one
@@ -656,9 +656,9 @@ function testStill() {
     t.run(100, () => !!t.op() && t.op().state == 'fight')
     assert(heard(t.p, 'fight.drawn') && t.op().state == 'work', land + ': never closed')
     assert.strictEqual(t.op().men.length, men)
-    const orders = t.p.items['dune:muster_mercenary'] || 0
+    const orders = t.p.items['dune:muster_atreides'] || 0
     g.landsStop(t.api.s, t.p); g.landsStop(t.api.s, t.p)
-    assert.strictEqual((t.p.items['dune:muster_mercenary'] || 0) - orders, land == 'habbanya' ? 2 : Math.floor(men / 3)) // a fed plan gives back the orders brought, never more
+    assert.strictEqual((t.p.items['dune:muster_atreides'] || 0) - orders, land == 'habbanya' ? 2 : Math.floor(men / 3)) // a fed plan gives back the orders brought, never more
     assert.strictEqual(t.op(), undefined)
   })
   // a fight where men fall is never stopped by the net

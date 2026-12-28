@@ -7825,6 +7825,8 @@
   "dune.lnd.risk.turn": "dar w złej kolejności podnosi alarm. Ostatni kapitan może chcieć dużo.",
   "dune.lnd.risk.fight": "inne posterunki wzywają pomoc sygnałem. Mogą być dobrze uzbrojone.",
   "dune.lnd.gain": "Skutek: %s Garnizon po zwycięstwie: %s",
+  "dune.lnd.prizegain.hold": "Efekt: %s Twój garnizon rośnie najwyżej o %s.",
+  "dune.lnd.prizegain.pass": "Efekt: %s Bez garnizonu: ta ziemia nie zmieni właściciela.",
   "dune.lnd.gain.wall": "sześciu żołnierzy idzie od muru do muru.",
   "dune.lnd.gain.guns": "jeden mur z boku i bateria milczy.",
   "dune.lnd.gain.feint": "dwie fałszywe pozycje ściągają ogień, gdy wy wchodzicie.",

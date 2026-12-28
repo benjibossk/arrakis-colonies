@@ -12,6 +12,25 @@ const TAB_DRY_WAVE = 1.3, TAB_ROAD = 8, TAB_AT_CUP = 10
 const tabSpots = c => [c, townSpot(c, TAB_DEAD)]
 // The enemies of the sietch: never the one who asks
 const tabRaiders = op => op.house == 'harkonnen' || op.house == 'corrino' ? 'smugglers' : 'harkonnen'
+// ---------- the basin ----------
+// Nine stone tubs full of water in a small court (water that cannot run), and four stubs of rock around it
+function tabBasin(op) {
+  const c = op.site, cells = []
+  lndbSquare(4).forEach(f => cells.push([f[0], 0, f[1], Math.max(Math.abs(f[0]), Math.abs(f[1])) == 3 ? 'minecraft:brown_terracotta' : 'minecraft:smooth_sandstone']))
+  lndbSquare(1).forEach(f => cells.push([f[0], 1, f[1], 'minecraft:water_cauldron[level=3]']))
+  Array.from([[-4, -4], [4, -4], [-4, 4], [4, 4]]).forEach(q => cells.push([q[0], 1, q[1], 'minecraft:lantern']))
+  cells.push([0, 1, -4, outpostFlag(op.foe)])
+  Array.from([[1, 0], [-1, 0], [0, 1], [0, -1]]).forEach(d => Array.from([-1, 0, 1]).forEach(i =>
+    lndbSteps(cells, [d[0] * 4 + d[1] * i, d[1] * 4 + d[0] * i], d, 'minecraft:smooth_sandstone')))
+  return lndbPiece('basin', c.x, c.z, lndbSquare(4), cells)
+}
+function tabRock(c, i) {
+  const sx = i % 2 ? 1 : -1, sz = i < 2 ? -1 : 1, cells = [], foot = [[0, 0], [-sx, 0], [-sx * 2, 0], [0, -sz], [0, -sz * 2]], high = [4, 3, 2, 3, 2]
+  foot.forEach((q, k) => { for (let y = 0; y <= high[k]; y++) cells.push([q[0], y, q[1], y % 2 ? 'minecraft:brown_terracotta' : 'minecraft:terracotta']) })
+  return lndbPiece('rock' + i, c.x + sx * 9, c.z + sz * 9, foot, cells)
+}
+const tabBuild = op => [tabBasin(op)].concat([0, 1, 2, 3].map(i => tabRock(op.site, i)))
+
 function tabBegin(op) {
   op.debt = 0
   op.stage = op.plan == 'pour' ? 'basin' : op.plan == 'hold' ? 'wave' : 'out'
@@ -89,7 +108,7 @@ landsLand('sietch_tabr', {
   prefix: 'lnd.tab', plans: ['pour', 'hold', 'carry'], facts: ['dry', 'horde', 'stalkers'],
   price: { pour: { water: 32 }, hold: { order: 2 }, carry: { water: 8, order: 1 } },
   held: { pour: 11, hold: 16, carry: 12 },
-  spots: c => tabSpots(c),
+  spots: c => tabSpots(c), build: op => tabBuild(op),
   kinds: op => FRONT_FOES[tabRaiders(op)],
   alive: op => 10,
   anchor: op => [op.stage == 'out' || op.stage == 'home' && op.again ? townSpot(op.site, TAB_DEAD) : op.site, op.state == 'fight' ? 'attack' : 'hold'],

@@ -17,6 +17,62 @@ function arkBegin(op) {
   op.harm = 0
   op.cool = 0
 }
+// ---------- the quarter ----------
+// Seven houses, one for each group of ARK_HOUSE men of the doors, around a small square that stays clear
+const ARK_PLOTS = [[-11, -6], [-11, 6], [0, -12], [0, 12], [11, -6], [11, 6], [12, 0]]
+const ARK_WAYS = { '1,0': 'west', '-1,0': 'east', '0,1': 'north', '0,-1': 'south' }
+// towards the square
+const arkOut = q => Math.abs(q[0]) >= Math.abs(q[1]) ? [q[0] > 0 ? -1 : 1, 0] : [0, q[1] > 0 ? -1 : 1]
+function arkHouse(c, i) {
+  const q = ARK_PLOTS[i], out = arkOut(q), cells = []
+  lndbSquare(2).forEach(f => {
+    let a = f[0], b = f[1], edge = Math.abs(a) == 2 || Math.abs(b) == 2
+    cells.push([a, 0, b, 'minecraft:smooth_sandstone'])
+    cells.push([a, 4, b, 'minecraft:smooth_sandstone'])
+    if (!edge) return
+    let door = a == out[0] * 2 && b == out[1] * 2
+    // one narrow window in the middle of each other side
+    for (let y = 1; y <= 3; y++) if (!(door && y < 3) && !(y == 2 && (a == 0 || b == 0))) cells.push([a, y, b, 'minecraft:cut_sandstone'])
+    if (Math.abs(a) == 2 && Math.abs(b) == 2) cells.push([a, 5, b, 'minecraft:sandstone_wall'])
+  })
+  const way = ARK_WAYS[out[0] + ',' + out[1]], x = out[0] * 2, z = out[1] * 2
+  cells.push([x, 1, z, `minecraft:dark_oak_door[half=lower,facing=${way}]`])
+  cells.push([x, 2, z, `minecraft:dark_oak_door[half=upper,facing=${way}]`])
+  cells.push([out[1] ? 1 : -out[0], 1, out[0] ? 1 : -out[1], 'minecraft:lantern'])
+  lndbSteps(cells, [x, z], out, 'minecraft:smooth_sandstone')
+  return lndbPiece('house' + i, c.x + q[0], c.z + q[1], lndbSquare(2), cells)
+}
+// The battery the players paid in powder: two guns north of the quarter, only with the plan that uses them
+function arkGun(c, i) {
+  const cells = []
+  lndbSquare(1).forEach(f => cells.push([f[0], 0, f[1], 'minecraft:polished_deepslate']))
+  cells.push([0, 1, 0, 'minecraft:polished_deepslate'])
+  cells.push([0, 2, 0, 'minecraft:polished_deepslate'])
+  cells.push([0, 2, 1, 'minecraft:lightning_rod[facing=south]'])
+  return lndbPiece('gun' + i, c.x + (i ? 4 : -4), c.z - 18, lndbSquare(1), cells, { when: op => op.plan == 'shell' && !!op.phase })
+}
+function arkBuild(op) {
+  const c = op.site, pieces = ARK_PLOTS.map((q, i) => arkHouse(c, i))
+  pieces.push(lndbPiece('flag', c.x + 4, c.z + 4, [[0, 0]], [[0, 0, 0, 'minecraft:smooth_sandstone'], [0, 1, 0, outpostFlag(op.foe)]]))
+  Array.from([[-4, -4], [4, -4], [-4, 4]]).forEach((q, i) => pieces.push(lndbPiece('lamp' + i, c.x + q[0], c.z + q[1], [[0, 0]],
+    [[0, 0, 0, 'minecraft:smooth_sandstone'], [0, 1, 0, 'minecraft:sandstone_wall'], [0, 2, 0, 'minecraft:lantern']])))
+  pieces.push(arkGun(c, 0), arkGun(c, 1))
+  return pieces
+}
+// The house whose men come out: in front of its door, and the door stands open. null: no house there
+function arkDoor(s, op) {
+  if (op.plan != 'doors' || !(op.door > 0)) return null
+  const i = (op.door - 1) % ARK_PLOTS.length, at = op.site.lay && op.site.lay['house' + i]
+  if (!at || at.no) return null
+  const q = ARK_PLOTS[i], out = arkOut(q), way = ARK_WAYS[out[0] + ',' + out[1]]
+  const x = Math.floor(op.site.x) + q[0] + out[0] * 2, z = Math.floor(op.site.z) + q[1] + out[1] * 2
+  if (op.ajar != op.door && fieldLoaded(s, x, z) && String(frontLevel(s).getBlock(x, at.f + 1, z).id) == 'minecraft:dark_oak_door') {
+    op.ajar = op.door
+    Array.from(['lower', 'upper']).forEach((half, k) => frontRun(s, `setblock ${x} ${at.f + 1 + k} ${z} minecraft:dark_oak_door[half=${half},facing=${way},open=true]`))
+  }
+  return { x: x + out[0] * 4, z: z + out[1] * 4 }
+}
+
 // Men of theirs at the same time: the alleys are narrow for who goes in by the doors
 const arkAlive = op => op.plan == 'doors' ? ARK_HOUSE : 7
 // One salvo of the battery. '' or why not: none, cool
@@ -46,6 +102,7 @@ function arkStep(op) {
     if (!(op.left > 0)) return ['won']
     if (--op.wait <= 0) {
       op.foes = Math.min(ARK_HOUSE, op.left)
+      op.door = (op.door || 0) + 1
       op.left -= op.foes
       op.wait = op.fact == 'snipers' ? ARK_WATCHED : ARK_DOOR
     }
@@ -59,6 +116,8 @@ landsLand('arrakeen', {
   price: { doors: { order: 2 }, shell: { powder: 16, order: 1 }, warn: { bread: 24, order: 1 } },
   held: { doors: 9, shell: 11, warn: 8 },
   spots: c => [c],
+  build: op => arkBuild(op),
+  source: (s, op, at, from) => arkDoor(s, op) || landsBeside(s, at, 24),
   foes: op => 0, alive: op => arkAlive(op),
   second: (s, op, near) => {
     if (!townDay(s, op, near)) return

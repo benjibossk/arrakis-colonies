@@ -7825,6 +7825,8 @@
   "dune.lnd.risk.turn": "a gift out of order gives the alarm. The last captain may ask for a lot.",
   "dune.lnd.risk.fight": "the other posts call for help with a signal. They may be well armed.",
   "dune.lnd.gain": "Effect: %s Garrison after victory: %s",
+  "dune.lnd.prizegain.hold": "Effect: %s Your garrison grows by up to %s.",
+  "dune.lnd.prizegain.pass": "Effect: %s No garrison: this land will not change hands.",
   "dune.lnd.gain.wall": "six soldiers advance from wall to wall.",
   "dune.lnd.gain.guns": "one wall on the side, and the battery stays silent.",
   "dune.lnd.gain.feint": "two false positions draw the fire while you go in.",
