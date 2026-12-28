@@ -5,7 +5,7 @@ const BATON_WAIT = 15                       // ticks: a held button repeats its 
 const BATON_LIST = 8
 const batonMem = { last: {} }
 
-const batonOpen = (s, p, title, buttons) => dvTellraw(s, p, [title].concat(buttons.reduce((out, b) => out.concat([' ', b]), [])))
+const batonOpen = (s, p, title, buttons) => dvTellraw(s, p, [title].concat(buttons.reduce((out, b) => out.concat([' ', b]), []), typeof pordBaton == 'function' ? pordBaton(p) : [])) // dune_plan_orders.js
 // who listens to p: his own groups first, then those without a leader online
 const batonHeard = (s, p, list) => {
   const me = frontId(p), heard = list.filter(q => q.owner == me || !q.owner || !frontOnline(s, q.owner))
