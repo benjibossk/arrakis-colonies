@@ -28,7 +28,8 @@ function asnBegin(st, run, camp, d) {
 function asnNotice(s, run, camp, d) {
   let who = camp.n == 1 ? TR('case.master.piter') : TR('case.master.twisted')
   cseSay(s, run, TR('case.master', who).color('dark_red'))
-  cseSay(s, run, camp.n >= 3 ? TR('case.notice.hidden').color('gold') : TR('case.notice', TR('case.class.' + caseClassOf(d.move))).color('gold'))
+  cseSay(s, run, caseHidden(camp) ? TR('case.notice.hidden').color('gold') : TR('case.notice', TR('case.class.' + caseClassOf(d.move))).color('gold'))
+  if (caseSecond(camp.seed)) cseSay(s, run, TR('wsp.notice').color('gray'))
   if (asnPlotOf(camp).dancer) cseSay(s, run, TR('case.dancer.sign').color('light_purple'))
   if (run.case.cold !== undefined) cseSay(s, run, TR('case.return', TR('case.role.' + CASE_ROLES[run.case.cold])).color('gray'))
 }
@@ -110,6 +111,7 @@ function asnPuzzleOf(st, run) {
 }
 const asnThing = (puz, i) => TR('case.thing.' + puz.move, String(i + 1))
 function asnShow(s, p, st, run) {
+  if (run.act.w) { wspShow(s, p, st, run); return }   // dune_whisper.js
   let a = run.act, puz = asnPuzzleOf(st, run)
   p.tell(TR('case.act.' + puz.move).color('red'))
   if (a.carry) { cseButtons(s, p, [dvButton('case.button.away', 'gold', '/dune_case away')]); return }
@@ -132,7 +134,9 @@ function asnShow(s, p, st, run) {
 // a judgement whose move no guard stops: it is played before the verdict
 function asnStart(s, st, run, how, i, slipped) {
   let camp = st.camps[run.owner], d = caseDraw(camp.seed, camp.k)
-  if (!run.case.v || run.case.guards.indexOf(d.move) >= 0) return false
+  if (!run.case.v) return false
+  if (caseSecond(camp.seed)) { wspBegin(s, st, run, how, i, slipped); return true }
+  if (run.case.guards.indexOf(d.move) >= 0) return false
   run.act = { how: how, i: i, slipped: slipped, still: 0, carry: false, who: null, at: null }
   run.at = Date.now()
   cseSave(s, st)
@@ -146,7 +150,7 @@ function asnEnd(s, st, run, met) {
 }
 function asnAnswer(s, p, n) {
   let st = cseLoad(s), run = cseRunOf(st, p)
-  if (!run || !run.act || run.act.carry) { cseNo(p, 'none'); return }
+  if (!run || !run.act || run.act.w || run.act.carry) { cseNo(p, 'none'); return }
   if (!cseNear(run, p, 24)) { cseNo(p, 'far'); return }
   let puz = asnPuzzleOf(st, run)
   if (puz.move == 'seeker' && run.act.still < ASN.still) { cseNo(p, 'still'); return }
@@ -166,7 +170,7 @@ function asnAway(s, p) {
 }
 function asnStill(s, p) {
   let st = cseLoad(s), run = cseRunOf(st, p)
-  if (!run || !run.act || run.act.still >= ASN.still) { cseNo(p, 'none'); return }
+  if (!run || !run.act || run.act.w || run.act.still >= ASN.still) { cseNo(p, 'none'); return }
   if (!cseNear(run, p, 24)) { cseNo(p, 'far'); return }
   run.act.who = cseId(p)
   run.act.at = [p.x, p.z]
@@ -199,7 +203,8 @@ function asnTime(st, run, what) {
 }
 // the campaign is won: one card of the town for each habit foiled, and he will not use the same means again
 function asnWin(st, run, camp, there) {
-  st.last[run.owner] = caseHabit(camp.seed).move
+  if (!caseSecond(camp.seed)) st.last[run.owner] = caseHabit(camp.seed).move
+  wspWon(st, camp, there)
   there.forEach(q => asnCards(camp).forEach(card => {
     let mine = asnList(st.defs, cseId(q))
     if (mine.indexOf(card) >= 0) return
@@ -217,9 +222,9 @@ function asnOurCard(s, p, camp) {
     cseButtons(s, p, list.map(x => dvButton('case.button.said', 'gold', `/dune_case ours ${kind} ${x}`, TO(name(x)))))
   }
   if (done.length < ASN_OURS.length) p.tell(TR('case.ours.title').color('gold'))
-  say('report', CASE_MOVES, x => 'case.move.' + x)
+  say('report', caseMovesOf(camp.seed), x => 'case.move.' + x)
   say('bribe', CASE_MOTIVES, x => 'case.motive.' + x)
-  say('delivery', CASE_PLACES, x => 'case.button.place.' + x)
+  say('delivery', casePlacesOf(camp.seed), x => 'case.button.place.' + x)
 }
 function asnOursDo(s, p, kind, said) {
   let st = cseLoad(s), run = cseRunOf(st, p), camp = st.camps[cseId(p)]
@@ -320,7 +325,7 @@ function asnCommands(root, C, later, op) {
     amends = amends.then(C.literal(String(i)).executes(later((s, p) => asnAmendDo(s, p, i))))
     answer = answer.then(C.literal(String(i + 1)).executes(later((s, p) => asnAnswer(s, p, i + 1))))
   })
-  let said = { report: CASE_MOVES, bribe: CASE_MOTIVES, delivery: CASE_PLACES }
+  let said = { report: CASE_MOVES.concat(CASE_MOVES2), bribe: CASE_MOTIVES, delivery: CASE_PLACES.concat(CASE_PLACES2) }
   ASN_OURS.forEach(kind => {
     let one = C.literal(kind)
     said[kind].forEach(x => { one = one.then(C.literal(x).executes(later((s, p) => asnOursDo(s, p, kind, x)))) })

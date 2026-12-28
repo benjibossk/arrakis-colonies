@@ -1,7 +1,7 @@
 // The drawn cases in the game, on a false server: node tools/test_case_game.js
 const assert = require('assert'), vm = require('vm')
 const { makeWorld, boot, player, seconds, restart, kill, tagged, GROUND } = require('./fake_game.js')
-const FILES = ['dune_war_engine.js', 'dune_assassins_engine.js', 'dune_case_engine.js', 'dune_case.js', 'dune_assassins.js']
+const FILES = ['dune_war_engine.js', 'dune_assassins_engine.js', 'dune_case_engine.js', 'dune_case.js', 'dune_assassins.js', 'dune_whisper_engine.js', 'dune_whisper.js']
 const NAMES = ['cseLoad', 'cseSave', 'cseGo', 'cseWork', 'cseJudge', 'csePlace', 'csePost', 'cseStrike', 'cseSwitch', 'cseDrop', 'cseCard', 'cseReveal', 'caseDraw', 'caseGuards', 'caseHabit', 'casePlaceOf',
   'CASE', 'CASE_MOVES', 'CSE_TRACES', 'CSE_PEOPLE', 'CSE_POSTS',
   'asnPlot', 'asnPuzzleOf', 'asnPressDo', 'asnUnmaskDo', 'asnAmendDo', 'asnAnswer', 'asnAway', 'asnStill', 'asnOursDo', 'asnWorkDo', 'asnWorks', 'asnWarning', 'asnTimes', 'cseHolds', 'warGet',

@@ -1386,6 +1386,34 @@ Dancer is not in the first campaign. No Ghanima gift as an item.
 about 5 for our turn: **2.3 to 4.4 hours** for the four campaigns, against 20.5 in the forecast. Replaying pays nothing.
 Closing the gap needs more kinds of cases and plays, not longer ones.
 
+### The second war (built)
+
+After the first campaign is won, `/dune_case whisper` (or the button on the card) opens a war of six other means. They
+are ours: the books name a War of Assassins and its Masters, not these plays. Rules in `dune_whisper_engine.js`, game
+side in `dune_whisper.js`, test in `tools/test_whisper.js`. **Not yet tried in the game.**
+
+- Three campaigns of three cases; each brings two moves the player does not know yet (one of them twice), then the hunt,
+  with three new hiding places. A campaign begun before this keeps its draws.
+- A sign on the yard's map table (one hour) tells which of the two moves is coming.
+- A guard does not stop these moves: it takes away a wrong answer or gives time. Accusing the right person does too.
+- Each move is met by hand, one try, on five stones in the yard or with the household:
+
+| Move | What the hands do | Fails when |
+|---|---|---|
+| Forged letter | read four letters against the couriers' days and the wax, burn the false one | the wrong one burns |
+| Bought relief | read three sentries' reports, one lying once; ring, then stand on the right post in 15 s | the post is empty |
+| Diverted water | turn four sluices until three channels match their marks, with one turn to spare | no turn is left |
+| Double contract | put the purses which make the exact price, and seal | the sum is wrong |
+| Body double | question six people, read the household book, seize the one who does not fit | one of your own is seized |
+| Rumour | ask each who they had it from, and when; name its source before the bell (150 s) | wrong name or bell |
+
+Several players of a case may work the stones; each is paid once; the relief post must be held by the owner of the case,
+and the clocks wait while nobody is in the yard.
+
+**Hours, computed, not measured.** Nine cases, six new kinds: 6 first plays + 3 repeats at a half = 7.5 parts × 15 min
+(assumed) × 0.46 = **about 50 minutes**, low case about 20; hunts counted as nothing. Recent campaigns delivered 10 to 24
+per cent of their forecast, so it may be half of that.
+
 ## The ladder of blades (built)
 
 Addition 10. `/dune_blade`, closed until an operator writes `/dune_blade on`. Rules in `dune_blade_engine.js`, game side

@@ -36,7 +36,7 @@ function asnPlot(seed, n, k) {
     }
     if (kind == 'forger') s.trace = casePick(rnd, d.planted)
     // the other move of the declared class: the one which is not planned
-    if (kind == 'rumour') s.not = CASE_MOVES.filter(m => m != d.move && caseClassOf(m) == caseClassOf(d.move))[0]
+    if (kind == 'rumour') s.not = caseMovesOf(seed).filter(m => m != d.move && caseClassOf(m) == caseClassOf(d.move))[0]
     return s
   })
   let dance = asnStream(seed, 0, 2)
@@ -167,7 +167,7 @@ function asnOur(camp, kind, said) {
 // one card of the town for each habit foiled: by the class of his means, and the ledger for his way of buying
 function asnCards(camp) {
   let habit = caseHabit(camp.seed), out = []
-  if (camp.move) out.push(ASN_CARD_OF[caseClassOf(habit.move)])
+  if (camp.move && !caseSecond(camp.seed)) out.push(ASN_CARD_OF[caseClassOf(habit.move)])
   if (camp.motive) out.push('ledger')
   return out
 }

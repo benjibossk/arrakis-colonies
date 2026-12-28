@@ -138,7 +138,7 @@ const plotsOf = h => checkPlots(h, 100), puzzlesOf = h => checkPuzzles(h, 100)
 const DEFECTS = [
   ['s.clear = casePick(', 's.clear = d.culprit || casePick(', plotsOf, 'an alibi for the traitor'],
   ['s.trace = casePick(rnd, d.planted)', 's.trace = casePick(rnd, [0, 1, 2, 3, 4])', plotsOf, 'a true trace called planted'],
-  ["CASE_MOVES.filter(m => m != d.move && caseClassOf", 'CASE_MOVES.filter(m => caseClassOf', plotsOf, 'a rumour against the true move'],
+  ["caseMovesOf(seed).filter(m => m != d.move && caseClassOf", 'caseMovesOf(seed).filter(m => caseClassOf', plotsOf, 'a rumour against the true move'],
   ['dancer: n >= 2 && k == Math.floor(dance() * 3)', 'dancer: n >= 2', plotsOf, 'three Face Dancers'],
   ['said + (i == p.answer ? bad : p.off)', 'said + p.off', puzzlesOf, 'scales which tell nothing'],
   ["left.filter(x => x != p.answer).forEach(x => p.clues.push(['not', x]))", '', puzzlesOf, 'an order with several answers'],
