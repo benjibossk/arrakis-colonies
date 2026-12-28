@@ -1,3 +1,4 @@
+// priority: 1
 // House shield of a colony: the rules, without the game. In the game: dune_houseshield.js. Test: tools/test_houseshield.js.
 // A dome over a chosen centre, in four sides (north, east, south, west). Each side holds a charge: a shot that crosses
 // it costs one. A side that is emptied is overloaded and stays down for a moment. Blades and bodies go through.

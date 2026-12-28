@@ -150,7 +150,8 @@ function wkdUpdated(level, x, y, z) {
 // thousands. A block broken by a player is seen at once; for the rest (explosion, piston, storm) the plant looks at its
 // own ground on its random tick (startup script), about once a minute.
 BlockEvents.broken(e => { wkdUpdated(e.level, e.block.x, e.block.y, e.block.z) })
-if (typeof global != 'undefined') global.wkdPlantTick = t => {
+// a server script cannot write in global, only inside an object the startup script left there
+if (typeof global != 'undefined' && global.wkdHooks) global.wkdHooks.plantTick = t => {
   let b = t.block
   if (!wkdHeld(b.level, b.x, b.y, b.z)) b.level.server.runCommandSilent(`execute in ${b.level.dimension} run setblock ${b.x} ${b.y} ${b.z} minecraft:air destroy`)
 }

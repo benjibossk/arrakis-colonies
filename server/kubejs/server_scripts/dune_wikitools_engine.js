@@ -1,3 +1,4 @@
+// priority: 1
 // Rules of dune_wikitools.js, without the game.
 const WKT_RAY = { item: 'dune:cutteray', cell: 'createaddition:capacitor', charge: 12, wait: 10 }
 const WKT_IMG = { item: 'dune:solido', seconds: 60, hear: 40, seen: 6 }
