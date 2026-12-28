@@ -69,7 +69,8 @@ function btrSigns(s, h) {
 // the player stands at the base of the story of the House, or at one of its own
 function btrHere(s, p) {
   const h = getFaction(p), all = btrAll(s), st = all[h]
-  if (!btrOn(s) || !st || !btrMay(s, p)) return null
+  if (!btrOn(s) || !st) return null
+  if (!btrMay(s, p)) { p.tell(TR('betr.status.quiet').color('gray')); return null }
   if (!btrBaseOf(s, p)) { p.tell(TR('betr.far').color('red')); return null }
   return { h: h, all: all, st: st }
 }
