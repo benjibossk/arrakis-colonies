@@ -12,6 +12,7 @@ S = [  # name, template, biomes, adaptation
     ('sietch', 'sietch', ['shield_wall', 'erg'], 'beard_box'),
     ('sietch_tabr', 'sietch_tabr', ['shield_wall', 'erg'], 'beard_box'),   # tools/place_tabr.py
     ('sietch_jacurutu', 'sietch_jacurutu', ['shield_wall', 'erg'], 'beard_box'),   # tools/place_jacurutu.py, quest e3_jacurutu
+    ('tleilax_lab', 'tleilax_lab', ['salt_flats', 'erg'], 'beard_box'),   # tools/place_tleilax_lab.py
     ('ecological_station', 'ecological_station', ['shield_wall', 'erg'], 'beard_box'),
     ('harkonnen_fort', 'harkonnen_fort', ['deep_desert', 'salt_flats'], 'beard_thin'),
     ('harkonnen_outpost', ('harkonnen_bunker', 'harkonnen_watchtower'), ['deep_desert', 'erg', 'salt_flats'], 'beard_thin'),
@@ -64,6 +65,7 @@ SETS = {
     'terraformer': ({'terraformer': 1}, 40, 18, 51023, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7}, (30, 12, -64)),
     'sietch_tabr': ({'sietch_tabr': 1}, 48, 22, 51025, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7}, (40, 14, -64)),
     'sietch_jacurutu': ({'sietch_jacurutu': 1}, 40, 18, 51026, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7, 'sietch_tabr': 7}, (24, 14, -64)),
+    'tleilax_lab': ({'tleilax_lab': 1}, 48, 22, 51027, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7, 'sietch_tabr': 7, 'sietch_jacurutu': 7}, (20, 8, -64)),
     'guild_house': ({'guild_house': 1}, 44, 20, 51024, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7}, (40, 12, -64)),
     'harvester_wreck': ({'harvester_wreck': 1}, 22, 8, 51003, SMALL, (16, 10, -64)),
     'harvester_harkonnen': ({'harvester_harkonnen': 1}, 32, 15, 51013, SMALL, (24, 10, -64)),
