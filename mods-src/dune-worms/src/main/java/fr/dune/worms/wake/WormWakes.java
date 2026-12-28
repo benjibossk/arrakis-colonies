@@ -1,5 +1,6 @@
 package fr.dune.worms.wake;
 
+import fr.dune.worms.water.WaterGrid;
 import com.mojang.logging.LogUtils;
 import fr.dune.worms.DuneWorms;
 import fr.dune.worms.advancements.AdvancementTriggerRegistry;
@@ -204,6 +205,7 @@ public final class WormWakes {
                     BlockPos at = BlockPos.containing(prey.getX() + Math.cos(angle) * dist, prey.getY(), prey.getZ() + Math.sin(angle) * dist);
                     if (!level.isPositionEntityTicking(at) || sandOnly && !sand(level, at.getX(), at.getZ())) continue;
                     if (!BiomeHelper.isDesertBiome(level, at)) continue;
+                    if (WaterGrid.closed(level.dimension().location().toString(), at.getX(), at.getZ())) continue; // never born inside a held canal
                     if (spawn(level, wake.size, at, prey)) return true;
                     if (++tries >= 3) break; // refused by the pack, over a colony for instance
                 }

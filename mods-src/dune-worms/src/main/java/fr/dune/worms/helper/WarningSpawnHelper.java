@@ -1,5 +1,6 @@
 package fr.dune.worms.helper;
 
+import fr.dune.worms.water.WaterGrid;
 import com.mojang.logging.LogUtils;
 import fr.dune.worms.advancements.AdvancementTriggerRegistry;
 import fr.dune.worms.capabilities.wormsign.ModAttachments;
@@ -76,7 +77,8 @@ public class WarningSpawnHelper {
         WormChainEntity sandWorm = new WormChainEntity(ModEntities.WORM_CHAIN.get(), player.level());
         Vec3 sandWormSpawnPos = player.position().add(spawnPosOffset());
         int spawnChecks = 0;
-        while(!isDesertBiome(player.getServer().getLevel(player.level().dimension()).getLevel(), new BlockPos((int)sandWormSpawnPos.x, (int)sandWormSpawnPos.y, (int)sandWormSpawnPos.z))) {
+        while(!isDesertBiome(player.getServer().getLevel(player.level().dimension()).getLevel(), new BlockPos((int)sandWormSpawnPos.x, (int)sandWormSpawnPos.y, (int)sandWormSpawnPos.z))
+                || WaterGrid.closed(player.level().dimension().location().toString(), sandWormSpawnPos.x, sandWormSpawnPos.z)) {
             sandWormSpawnPos = player.position().add(spawnPosOffset());
             spawnChecks++;
             if(spawnChecks > 100) break;
@@ -103,7 +105,8 @@ public class WarningSpawnHelper {
         WormChainEntity sandWorm = new WormChainEntity(ModEntities.WORM_CHAIN.get(), level);
         Vec3 sandWormSpawnPos = pos.add(spawnPosOffset());
         int spawnChecks = 0;
-        while(!isDesertBiome(level.getServer().getLevel(level.dimension()), new BlockPos((int)sandWormSpawnPos.x, (int)sandWormSpawnPos.y, (int)sandWormSpawnPos.z))) {
+        while(!isDesertBiome(level.getServer().getLevel(level.dimension()), new BlockPos((int)sandWormSpawnPos.x, (int)sandWormSpawnPos.y, (int)sandWormSpawnPos.z))
+                || WaterGrid.closed(level.dimension().location().toString(), sandWormSpawnPos.x, sandWormSpawnPos.z)) {
             sandWormSpawnPos = pos.add(spawnPosOffset());
             spawnChecks++;
             if(spawnChecks > 100) break;

@@ -188,7 +188,9 @@ function harvWork(server, lvl, site) {
     let from = site.got
     site.got = due
     harvSave(server, site)
-    for (let i = from; i < due; i++) deepRun(server, `item replace block ${hold} container.${i} with dunemm:spice ${HARV_LOAD}`)
+    // sand inside a fed canal gives no spice (dune_waterline.js): the work goes on, the load is lost
+    let dry = typeof wtlAt == 'function' && wtlAt(site.x + deepBox(site).w / 2, site.z + deepBox(site).l / 2)
+    for (let i = from; !dry && i < due; i++) deepRun(server, `item replace block ${hold} container.${i} with dunemm:spice ${HARV_LOAD}`)
   }
   if (!site.spotted && !site.sign && age >= HARV_SPOT) {
     let spotter = harvSpotter(server, site)

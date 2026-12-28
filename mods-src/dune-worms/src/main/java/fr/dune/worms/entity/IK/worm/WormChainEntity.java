@@ -14,6 +14,7 @@ import fr.dune.worms.item.ModItems;
 import fr.dune.worms.network.ShakePayload;
 import fr.dune.worms.network.WakePayload;
 import fr.dune.worms.wake.WormWakes;
+import fr.dune.worms.water.WaterGrid;
 import fr.dune.worms.sound.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -523,10 +524,43 @@ public class WormChainEntity extends AbstractWormController {
                 }
                 if(!mounted) wormAIBehavior();
                 else mountedWormAIBehavior();
+                waterBarrier();
                 VFXSFXBehavior();
                 tickParticles();
                 fabrik();
             }
+        }
+    }
+
+    /** Ticks held off a worksite by its water before the worm gives the hunt up. */
+    private static final int WATER_PATIENCE = 400;
+    private int waterHeld = 0;
+    private final int[] waterSide = {1};
+
+    /** A fed canal turns the worm at its edge (fr.dune.worms.water); a ridden one is only turned aside. */
+    private void waterBarrier() {
+        if (head == null || escaping) return;
+        String dimension = level().dimension().location().toString();
+        Vec3 at = head.position();
+        double[] way = WaterGrid.steer(dimension, at.x, at.z, targetV.x, targetV.z, 3.75 * getWormSize().scale, waterSide);
+        if (way != null) {
+            targetV = new Vec3(way[0], targetV.y, way[1]);
+            target = at.add(targetV);
+        }
+        if (mounted) return;
+        Vec3 prey = getTargetedObjectPos();
+        boolean sheltered = prey != null && WaterGrid.closed(dimension, prey.x, prey.z)
+                && !WaterGrid.closed(dimension, at.x, at.z) && at.subtract(prey).horizontalDistance() < 100;
+        if (way == null && !sheltered) {
+            if (waterHeld > 0) waterHeld--;
+            return;
+        }
+        if (++waterHeld < WATER_PATIENCE) return;
+        // it cannot pass: it gives the hunt up and dives, enraged or not
+        turnedAway = true;
+        escaping = true;
+        for (Player p : level().players()) {
+            if (p.distanceTo(head) <= 150) p.displayClientMessage(Component.translatable("dune.wtl.worm_turns").withStyle(ChatFormatting.AQUA), false);
         }
     }
 
@@ -762,6 +796,9 @@ public class WormChainEntity extends AbstractWormController {
 
     private void sinkHole(Vec3 pos) {
         if (rippleCooldown > 0) return;
+        // no sink hole opens under a canal that holds
+        double open = 8 * getWormSize().scale;
+        if (WaterGrid.clearance(this.level().dimension().location().toString(), pos.x, pos.z, open) < open) return;
         rippleCooldown = 10;
         ripples.add(new Ripple(pos));
         SandSink.get((ServerLevel) this.level()).open((ServerLevel) this.level(), pos, getWormSize().scale);

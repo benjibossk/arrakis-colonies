@@ -243,7 +243,7 @@ function eruptionEpice(e, list) {
   const x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
   const dim = p.level.dimension
   // green land (dune_green.js): the higher its stage, the fewer the blows
-  if (Math.random() * 3 < greenBlow(e.server, x, z) || (typeof landsCalmAt == 'function' && landsCalmAt(x, z))) return list.filter(q => String(q.uuid) != String(p.uuid))
+  if (Math.random() * 3 < greenBlow(e.server, x, z) || (typeof landsCalmAt == 'function' && landsCalmAt(x, z)) || (typeof wtlAt == 'function' && wtlAt(x, z))) return list.filter(q => String(q.uuid) != String(p.uuid))
   const cmd = c => e.server.runCommandSilent(`execute in ${dim} positioned ${x} ${Math.floor(p.y)} ${z} run ${c}`)
   cmd('fill ~-2 ~-3 ~-2 ~2 ~ ~2 dunemm:spice_sand replace #minecraft:sand')
   cmd('particle minecraft:campfire_cosy_smoke ~ ~1 ~ 1.5 3 1.5 0.02 120 force')
@@ -283,6 +283,7 @@ function placeLure(st, p, dist) {
       let dx = -Math.sin(yaw), dz = Math.cos(yaw)
       let y = wormSand(p.level, p.x + dx * dist, p.z + dz * dist)
       if (y === undefined || y === null) continue
+      if (typeof wtlAt == 'function' && wtlAt(Math.floor(p.x + dx * dist), Math.floor(p.z + dz * dist))) continue   // a fed canal (dune_waterline.js)
       if (wormSand(p.level, p.x + dx * dist / 2, p.z + dz * dist / 2) === null) continue
       if (wormSand(p.level, p.x + dx * dist * 1.8, p.z + dz * dist * 1.8) === null) continue
       if (i) st.side = s
