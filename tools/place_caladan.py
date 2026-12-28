@@ -618,6 +618,7 @@ def hut(v, x, z, d, hw, n, rise, kind, seed, nest=None, raised=0, loft=False):
     if loft:
         for w in range(2, mid + 1):
             for u in range(-half(6) + 1, half(6)): L.set(u, 6, w, SPR[0] if w < mid else log('dark_oak', 'x'))
+        for y in (3, 4, 5): L.set(1, y, B1, PDS[0]); L.set(-1, y, B1, PDS[0])      # a ladder does not hold on a pane: the window keeps its middle
         for y in range(1, 7): L.set(1, y, 2, M + 'ladder[facing=south]')
         L.set(0, 1, 2, AIR); L.set(-1, 1, 2, M + 'smoker[facing=south,lit=true]'); L.set(1, 7, 2, AIR)
         L.set(-half(7) + 1, 7, 2, M + 'hay_block[axis=z]'); L.set(-half(7) + 1, 7, 4, M + 'barrel[facing=up]'); L.set(half(7) - 1, 7, 4, M + 'white_wool'); L.set(-half(7) + 1, 8, 4, lamp())
