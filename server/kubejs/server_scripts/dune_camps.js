@@ -431,6 +431,7 @@ function campBroken(ent, p) {
     s.runCommandSilent(`xp add ${q.username} 5 levels`)
     s.runCommandSilent(`ftbquests change_progress ${q.username} complete ${CAMP_TASKS.broken}`)
     if (mine != '' && DUNE_SIDES[f].enemies.indexOf(mine) >= 0) { let m = {}; m[mine] = 5; addReps(q, m, 'camp_destroyed') }
+    if (mine != '' && DUNE_SIDES[f].enemies.indexOf(mine) >= 0 && typeof rnkDeed == 'function') rnkDeed(q) // dune_ranks.js
     q.tell(TR('camp.broken', TR('faction.' + f)).color('gold'))
     musicMoment(q, 'victory')
   })
