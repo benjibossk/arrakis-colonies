@@ -1382,3 +1382,38 @@ road to six houses on six worlds was not measured. **About 1 hour, perhaps 1.5**
 **Open.** Whether the signs (particles, second blade, sound, one line above the hotbar) can be read in time; the
 half-second on a server that lags; whether the raider body lets the fixed six damage through; the riposte of the
 rapier may multiply it.
+
+## The trial of Salusa Secundus (built)
+
+Addition 9. `/dune_salusa`, closed until an operator writes `/dune_salusa on`. Rules in `dune_salusa_engine.js`, the game
+side in `dune_salusa.js`, pieces in `tools/place_salusa_trial.py` (written out as `dune_salusa_pieces.js`), tests in
+`tools/test_salusa.js` (the rules, the pieces, then a false server). **Nothing has been seen in the game.**
+
+**What is built.** The gate is the Corrino prison (`salusa_prison`) on Salusa. It stays shut to a shield, a gun or food,
+and to a light when the law is "no fire"; nothing is taken. Friends within 16 blocks of the leader walk the same run. A run
+is six legs, drawn from twelve small pieces by a choice of two roads each time, then one of three guardians. One law per
+run: no fire, one weapon for the group, a wounded companion (the bearer cannot run), silence, or hunted. A leg counts only
+if entered by its way in and left by its way out. A blow that would kill sends back to the gate with everything kept. Pieces
+go up in the air only, away from claims, one run at a time, sixteen foes at most, and are taken back. A run waits through a
+restart and is given up after a day away.
+
+**Guardians.** Three Sardaukar cannot be hit while one stands close to another: the rack draws one out. Two tigers cannot
+be hit while the signal holds: find the operator behind one of three screens, or bring every tiger past the post. The head
+of the prisoners fights alone until half his health, then calls his people, half as many if water was shared at the well.
+
+**Pay.** 40 solari to each walker for each of the first eight runs, 60 more for the first time each guardian falls: 500 in
+all. After eight only the law changes and nothing is paid. Each paid run is a deed of the era; in era 3 the court in exile
+is named. The prisoners remember a kept or a broken pact.
+
+**Differences from the text above.** The names are `dune_salusa*`, not `dune_trial*`: `/dune_trial` already exists. A run
+meets one guardian, not all three. The three marks are written down and do nothing yet: no formation for squads, no collar
+for later cases, no prisoners for a company, no weight in the battles of eras 2 and 3. Roads are chosen by two buttons with
+no signs to read. The two emergency works of a builder are not built. The pieces are new and plain; `salusa_parade` is not
+used. `dune_duel.js` only lends the aim of the foes.
+
+**Hours, computed and short of the forecast.** A piece is 17 blocks long, about 4 seconds of walking; its hazard turns
+every 8 to 12 seconds. With reading and foes, allow a minute a leg: about 6 minutes of legs and 2 of guardian, so 8 counted
+runs make **about 1 hour, perhaps 1.5**, against 12.5 in the table. Not measured with a player.
+
+**Open.** Whether each piece reads at a glance; whether the ladders of the wall and the bridge behave; whether the laza
+tiger and the raider bodies stay inside their piece; a piston can move a block of a piece, and the moved one stays.
