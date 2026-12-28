@@ -7,8 +7,8 @@ const LANDS_BEHIND = 28             // blocks: where a column comes from, behind
 const landsBarred = {}              // player id -> tick of the last blow a soldier gave
 
 // The officer runs far from the posts: whoever follows is still in the operation
-const landsReach = op => op.phase == 3 ? 240 : 90
-const landsView = op => op.phase == 3 ? 250 : LANDS_FOUND
+const landsReach = op => landsHook(op).reach(op)
+const landsView = op => landsHook(op).view(op)
 // The post of the moment once the enemy House is back, or -1
 const landsPostNow = op => op.phase == 3 || (op.phase == 2 && op.state == 'fight') ? op.at : op.phase == 2 ? op.queue[0] : -1
 const landsMid = op => op.pit || landsPosts(op)[op.at]
