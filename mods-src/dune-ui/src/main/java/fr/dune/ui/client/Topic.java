@@ -37,6 +37,9 @@ enum Topic {
         if (key.startsWith("entity.")) {
             return PEOPLE;
         }
+        if (key.equals("dune.poison.hint")) {
+            return TRADE; // the smuggler speaks of his other goods
+        }
         if (HARMLESS.matcher(key).matches()) {
             return WORLD;
         }

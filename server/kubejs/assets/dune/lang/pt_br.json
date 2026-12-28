@@ -11057,7 +11057,7 @@
   "dune.spr.ferry_up": "O carryall leva a colheitadeira. Os motores chamam o verme: vá para a rocha.",
   "dune.smb.seen": "A Grota Fria. Os contrabandistas não a marcam em mapa nenhum: não leve nada que não seja seu.",
   "dune.smb.card": "Caixas entregues: %s. Sua parte do bolo: %s solaris.",
-  "dune.smb.next": "Próximo presente do chefe em %s entregas.",
+  "dune.smb.next": "Entregas até o próximo presente do chefe: %s",
   "dune.smb.share_button": "[Pegar sua parte: %s solaris]",
   "dune.smb.papers_button": "[Documentos falsos: %s solaris]",
   "dune.smb.chart_button": "[Comprar o caminho da Grota Fria: %s solaris]",

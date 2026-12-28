@@ -11057,7 +11057,7 @@
   "dune.spr.ferry_up": "The carryall takes the harvester up. Its engines call the worm: get to rock.",
   "dune.smb.seen": "The Cold Hollow. The smugglers keep it off every map: put nothing in your pockets that is not yours.",
   "dune.smb.card": "Crates delivered: %s. Your share of the pot: %s solari.",
-  "dune.smb.next": "Next gift from the chief in %s deliveries.",
+  "dune.smb.next": "Deliveries before the chief's next gift: %s",
   "dune.smb.share_button": "[Take your share: %s solari]",
   "dune.smb.papers_button": "[Forged papers: %s solari]",
   "dune.smb.chart_button": "[Buy the way to the Cold Hollow: %s solari]",
