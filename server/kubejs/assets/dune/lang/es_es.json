@@ -10745,7 +10745,7 @@
   "dune.props4.wall.down": "Canal %s: pierde agua.",
   "dune.props4.wall.jons": "Literjons que llevas: %s.",
   "dune.blt.title": "Cinturón plantado: %1$s de %2$s terrenos logrados.",
-  "dune.blt.how": "/dune_belt start <terreno>, de pie donde llega el viento; la franja 1 queda a la izquierda. A sotavento: hierba, luego creosota, luego mezquite, un muro o una loma contra el viento y un canal cubierto con trampa de viento; arbustos y árboles sobre arena rocosa. Después /dune_belt measure.",
+  "dune.blt.how": "/dune_belt start <terreno>, de pie donde llega el viento; la franja 1 queda a la izquierda. A sotavento: hierba, luego creosota, luego mezquite, un muro o una loma contra el viento y un canal cubierto con trampa de viento; arbustos y árboles sobre tierra estéril. Después /dune_belt measure.",
   "dune.blt.staked": "%1$s delimitado. El viento va hacia el %2$s: la parcela se extiende 16 bloques, en 8 franjas.",
   "dune.blt.dir.east": "este",
   "dune.blt.dir.south": "sur",

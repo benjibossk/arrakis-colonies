@@ -10745,7 +10745,7 @@
   "dune.props4.wall.down": "水路 %s：水が漏れている。",
   "dune.props4.wall.jons": "所持しているリタージョン：%s。",
   "dune.blt.title": "植樹帯：%2$s種のうち%1$s種の地形で成功。",
-  "dune.blt.how": "風上の端に立って /dune_belt start <地形>。列1は左側。風下へ草、クレオソート、メスキートの順。風よけの壁か高台と、風の罠から引く蓋付き水路を用意する（低木と木は岩砂の上）。/dune_belt measure。",
+  "dune.blt.how": "風上の端に立って /dune_belt start <地形>。列1は左側。風下へ草、クレオソート、メスキートの順。風よけの壁か高台と、風の罠から引く蓋付き水路を用意する（低木と木は粗い土の上）。/dune_belt measure。",
   "dune.blt.staked": "%1$sを杭打ちした。風下は%2$s。区画はそちらへ16ブロック、8列。",
   "dune.blt.dir.east": "東",
   "dune.blt.dir.south": "南",

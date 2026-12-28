@@ -10745,7 +10745,7 @@
   "dune.props4.wall.down": "Kanal %s: verliert Wasser.",
   "dune.props4.wall.jons": "Mitgeführte Literjons: %s.",
   "dune.blt.title": "Pflanzgürtel: %1$s von %2$s Geländen gehalten.",
-  "dune.blt.how": "/dune_belt start <Gelände>, am Windende stehend; Streifen 1 liegt links. Windabwärts: Gras, dann Kreosot, dann Mesquite, eine Mauer oder Erhebung gegen den Wind, ein gedeckter Kanal mit Windfalle; Strauch und Baum auf Felssand. Dann /dune_belt measure.",
+  "dune.blt.how": "/dune_belt start <Gelände>, am Windende stehend; Streifen 1 liegt links. Windabwärts: Gras, dann Kreosot, dann Mesquite, eine Mauer oder Erhebung gegen den Wind, ein gedeckter Kanal mit Windfalle; Strauch und Baum auf grober Erde. Dann /dune_belt measure.",
   "dune.blt.staked": "%1$s abgesteckt. Der Wind weht nach %2$s: das Feld reicht 16 Blöcke dorthin, 8 Streifen breit.",
   "dune.blt.dir.east": "Osten",
   "dune.blt.dir.south": "Süden",

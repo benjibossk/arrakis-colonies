@@ -10745,7 +10745,7 @@
   "dune.props4.wall.down": "Canal %s: losing water.",
   "dune.props4.wall.jons": "Literjons carried: %s.",
   "dune.blt.title": "Planted belt: %1$s of %2$s grounds held.",
-  "dune.blt.how": "/dune_belt start <ground>, standing at the upwind end; lane 1 is on your left. Downwind: grass, then creosote, then mesquite, a wall or rise against the wind, a covered channel fed by a windtrap; shrubs and trees stand on rocksand. Then /dune_belt measure.",
+  "dune.blt.how": "/dune_belt start <ground>, standing at the upwind end; lane 1 is on your left. Downwind: grass, then creosote, then mesquite, a wall or rise against the wind, a covered channel fed by a windtrap; shrubs and trees go on coarse dirt. Then /dune_belt measure.",
   "dune.blt.staked": "%1$s staked. Downwind is %2$s: the plot runs 16 blocks that way, 8 lanes wide.",
   "dune.blt.dir.east": "east",
   "dune.blt.dir.south": "south",
