@@ -1,10 +1,12 @@
-// The four written operations. Each has two approaches, one puzzle of its own (dune_written_engine.js) and an end
+// The six written operations. Each has two approaches, one puzzle of its own (dune_written_engine.js) and an end
 // that depends on the choice made at the puzzle: the flag replaces the last step (turns) and moves the war (choices).
 Object.assign(OPS_PLACES, {
   wr_nursery: { planet: 'arrakis', near: 200, far: 300, rock: true },
   wr_weigh: { planet: 'arrakis', near: 180, far: 280, rock: true },
   wr_line: { planet: 'arrakis', near: 220, far: 320 },
-  wr_dinner: { planet: 'arrakis', near: 180, far: 280, rock: true }
+  wr_dinner: { planet: 'arrakis', near: 180, far: 280, rock: true },
+  wr_market: { planet: 'arrakis', near: 220, far: 320, rock: true },
+  wr_pad: { planet: 'arrakis', near: 240, far: 340 }
 })
 
 // the same turn for both ways: at the last step, by the flag
@@ -90,10 +92,53 @@ Object.assign(OPS, {
         wrAfter('post', 'report', 'go', { radius: 16 })
       ]
     }
+  },
+  wr_bazaar: {
+    era: 4, house: 'fremen', solari: 240, rep: 8, hunt: true,
+    win: { aim: { fremen: 2 }, pool: {} },
+    lose: { aim: {}, pool: {} },
+    choices: { healers: { aim: { fremen: 2 } }, sell: { aim: { harkonnen: 1 } } },
+    turns: wrTurns(['toll', 'force'], [{ when: 'healers', at: 'report', step: wrAfter('wr_market', 'sick', 'give', { items: [[OPS_WATER, 12]] }) }]),
+    ways: {
+      toll: [
+        opsStep('toll', 'give', 'wr_market', ['colony'], 3, { items: [[OPS_SOLARI, 12]] }),
+        opsStep('lots', 'wr_auction', 'wr_market', ['explorer', 'colony'], 7),
+        wrAfter('post', 'report', 'go', { radius: 16 })
+      ],
+      force: [
+        opsStep('doors', 'clear', 'wr_market', ['fighter'], 4, { troops: ['smuggler_trooper'], guards: 4 }),
+        opsStep('lots', 'wr_auction', 'wr_market', ['explorer', 'fighter'], 7),
+        wrAfter('post', 'report', 'go', { radius: 16 })
+      ]
+    }
+  },
+  wr_liftoff: {
+    era: 5, house: 'atreides', solari: 240, rep: 8, hunt: true,
+    win: { aim: { atreides: 3 }, pool: {} },
+    lose: { aim: { atreides: -2 }, pool: {} },
+    choices: { cask: { aim: { fremen: 2 } }, crystals: { aim: { atreides: 2 } } },
+    turns: wrTurns(['pad', 'fuel'], [
+      { when: 'cask', at: 'report', step: opsStep('cache', 'build', 'wr_pad', ['builder'], 3, { block: '_wall', count: 8 }) },
+      { when: 'crystals', at: 'report', step: wrAfter('wr_pad', 'trout', 'give', { items: [[OPS_WATER, 12]] }) }
+    ]),
+    ways: {
+      pad: [
+        opsStep('raiders', 'clear', 'wr_pad', ['fighter'], 4, { troops: ['brigand', 'brigand_rifleman'], guards: 5 }),
+        opsStep('load', 'wr_lighter', 'wr_pad', ['builder', 'colony'], 6),
+        wrAfter('post', 'report', 'go', { radius: 16 })
+      ],
+      fuel: [
+        opsStep('fuel', 'give', 'wr_pad', ['colony', 'builder'], 4, { items: [[OPS_IRON, 8], [OPS_COPPER, 8]] }),
+        opsStep('load', 'wr_lighter', 'wr_pad', ['explorer', 'colony'], 6),
+        wrAfter('post', 'report', 'go', { radius: 16 })
+      ]
+    }
   }
 })
 
 CHAPTERS.push(
   { id: 'wr1', era: 1, free: true, parts: ['wr_nursery', 'wr_weights'], voices: {} },
   { id: 'wr2', era: 2, free: true, parts: ['wr_truce'], voices: {} },
-  { id: 'wr3', era: 3, free: true, parts: ['wr_supper'], voices: {} })
+  { id: 'wr3', era: 3, free: true, parts: ['wr_supper'], voices: {} },
+  { id: 'wr4', era: 4, free: true, parts: ['wr_bazaar'], voices: {} },
+  { id: 'wr5', era: 5, free: true, parts: ['wr_liftoff'], voices: {} })

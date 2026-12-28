@@ -1,4 +1,4 @@
-// The written missions: four puzzles that are the heart of one operation each. Rules only, without a single game call
+// The written missions: six puzzles that are the heart of one operation each. Rules only, without a single game call
 // (tested by tools/test_written.js); the game side is in dune_written_acts.js, the operations in dune_written_data.js.
 // A puzzle is a plain state kept in the run (saved with it). Every station is a barrel in the world:
 //   init(rnd) -> state          count -> number of stations
@@ -155,6 +155,69 @@ const wrScales = {
   }
 }
 
+// ---------- 3. the sealed lots of a night market ----------
+// Seven lots, one after the other, four of them sound. Three sound ones are needed. A buyer who knows the goods bids
+// against you: the higher he goes the better the lot, but for one lot, his bait. Two lots may be opened before bidding.
+// Stations: 0 the auctioneer (bid or pass), 1 the other buyer (what he does), 2 the assayer (opens the lot).
+const WR_BIDS = [3, 5, 7]
+const wrAuctionLot = st => st.lots[st.at]
+function wrAuctionNext(st, say) {
+  st.at++
+  if (st.won >= 3) { st.solved = true; say.push(['wr.auction.enough']) }
+  else if (st.won + st.lots.slice(st.at).filter(l => l.good).length < 3 || st.purse < WR_BIDS[0]) {
+    st.lost = true
+    say.push(['wr.auction.lost'])
+  }
+  return say
+}
+const wrAuction = {
+  count: 3,
+  init: rnd => {
+    const goods = wrShuffle(rnd, [true, true, true, true, false, false, false])
+    const bait = wrShuffle(rnd, wrRange(7).filter(k => !goods[k]))[0]
+    // limit: the most the other buyer pays. His first call shows it, one counter below
+    const lots = goods.map((good, k) => ({ good: good, limit: good || k == bait ? wrInt(rnd, 4, 6) : wrInt(rnd, 1, 2) }))
+    return { lots: lots, at: 0, purse: 21, won: 0, opens: 2, open: false }
+  },
+  view: (st, i) => {
+    if (st.solved) return { lines: [['wr.auction.bought', st.won, st.purse]], buttons: i == 0 ? wrChoice(st, ['healers', 'sell']) : [] }
+    const head = ['wr.auction.lot', st.at + 1, st.lots.length]
+    if (i == 1) return { lines: [head, ['wr.auction.calls', wrAuctionLot(st).limit - 1], ['wr.auction.habit']], buttons: [] }
+    if (i == 2) return {
+      lines: [head, ['wr.auction.opens', st.opens], st.open ? ['wr.auction.' + (wrAuctionLot(st).good ? 'sound' : 'sand')] : ['wr.auction.sealed']],
+      buttons: st.open || !st.opens ? [] : [['wr.button.open_lot', 'aqua', 'open', '']]
+    }
+    return {
+      lines: [head, ['wr.auction.purse', st.purse, st.won]],
+      buttons: WR_BIDS.filter(b => b <= st.purse).map(b => ['wr.button.bid', 'green', 'bid', String(b), b]).concat([['wr.button.pass', 'gray', 'pass', '']])
+    }
+  },
+  act: (st, i, verb, arg) => {
+    if (verb == 'choose') return i == 0 ? wrChoose(st, arg, ['healers', 'sell']) : []
+    if (st.solved || st.lost) return []
+    if (verb == 'open' && i == 2 && !st.open && st.opens > 0) {
+      st.opens--
+      st.open = true
+      return [['wr.auction.' + (wrAuctionLot(st).good ? 'sound' : 'sand')]]
+    }
+    if (verb == 'pass' && i == 0) {
+      st.open = false
+      return wrAuctionNext(st, [['wr.auction.passed']])
+    }
+    if (verb == 'bid' && i == 0) {
+      let bid = Number(arg), lot = wrAuctionLot(st)
+      if (WR_BIDS.indexOf(bid) < 0 || bid > st.purse) return []
+      st.open = false
+      // a tie goes to him: he is a regular
+      if (bid <= lot.limit) return wrAuctionNext(st, [['wr.auction.outbid', lot.limit]])
+      st.purse -= bid
+      if (lot.good) st.won++
+      return wrAuctionNext(st, [['wr.auction.took.' + (lot.good ? 'sound' : 'sand'), bid]])
+    }
+    return []
+  }
+}
+
 // ---------- 4. a dinner where nobody may be offended ----------
 // Five guests at a long table, places 1 to 5. Each says only their own demand, to whoever asks them.
 // Stations: 0 the head of the table (who sits where, and serves), 1 to 5 the guests. The third bad dinner ends it.
@@ -233,6 +296,82 @@ const wrTable = {
   }
 }
 
+// ---------- 5. the last lighter off the world ----------
+// Eight things, two holds. Weight and balance limit what flies; the wounded pilot must; enough of worth must go with him.
+// The cask of sandtrout and the chest of memory crystals are both worth most, and never fit together.
+// Stations: 0 to 2 the cargo (not aboard, left hold, right hold), 3 the cockpit, three tries at taking off.
+const WR_CARGO = [['pilot', 0], ['cask', 7], ['crystals', 7], ['healer', 4], ['seeds', 3], ['records', 3], ['weapons', 2], ['water', 2]]
+const WR_LIMIT = 19, WR_WORTH = 17
+const wrCargoStation = k => k < 3 ? 0 : k < 6 ? 1 : 2
+function wrLoad(weight, hold) {
+  const side = h => wrSum(weight.filter((w, k) => hold[k] == h))
+  return { left: side(1), right: side(2), worth: wrSum(WR_CARGO.filter((c, k) => hold[k]).map(c => c[1])) }
+}
+function wrFlight(st) {
+  const l = wrLoad(st.weight, st.hold)
+  if (!st.hold[0]) return 'pilot'
+  if (l.left + l.right > WR_LIMIT) return 'heavy'
+  if (Math.abs(l.left - l.right) > 1) return 'list'
+  return l.worth < WR_WORTH ? 'worth' : ''
+}
+// every way of loading that flies (3^8), by what it carries of the two treasures
+function wrFlights(weight) {
+  const found = { cask: false, crystals: false, both: false }
+  for (let n = 0; n < 6561; n++) {
+    let hold = [], m = n
+    for (let k = 0; k < 8; k++) { hold.push(m % 3); m = Math.floor(m / 3) }
+    if (wrFlight({ weight: weight, hold: hold })) continue
+    if (hold[1] && hold[2]) found.both = true
+    else if (hold[1]) found.cask = true
+    else if (hold[2]) found.crystals = true
+  }
+  return found
+}
+const wrLighter = {
+  count: 4,
+  init: rnd => {
+    let weight = null
+    for (let i = 0; i < 40 && !weight; i++) {
+      let w = [3, wrInt(rnd, 7, 9), wrInt(rnd, 7, 9), wrInt(rnd, 3, 4), wrInt(rnd, 2, 4), wrInt(rnd, 2, 4), wrInt(rnd, 1, 3), wrInt(rnd, 2, 3)]
+      let f = wrFlights(w)
+      if (f.cask && f.crystals && !f.both) weight = w
+    }
+    return { weight: weight || [3, 8, 8, 3, 3, 3, 2, 2], hold: [0, 0, 0, 0, 0, 0, 0, 0], tries: 3 }
+  },
+  view: (st, i) => {
+    const l = wrLoad(st.weight, st.hold), load = ['wr.lighter.load', l.left, l.right, WR_LIMIT]
+    if (i == 3) return {
+      lines: [load, ['wr.lighter.worth', l.worth, WR_WORTH], ['wr.lighter.rule'], ['wr.lighter.tries', st.tries]],
+      buttons: st.done ? [] : [['wr.button.takeoff', 'green', 'takeoff', '']]
+    }
+    const here = wrRange(8).filter(k => wrCargoStation(k) == i)
+    return {
+      lines: here.map(k => ['wr.lighter.item', ['wr.lighter.' + WR_CARGO[k][0]], st.weight[k], WR_CARGO[k][1], ['wr.lighter.hold' + st.hold[k]]]).concat([load]),
+      buttons: here.map(k => ['wr.button.stow', 'aqua', 'stow', String(k), ['wr.lighter.' + WR_CARGO[k][0]]])
+    }
+  },
+  act: (st, i, verb, arg) => {
+    if (st.done || st.lost) return []
+    if (verb == 'stow') {
+      let k = wrIndex(arg, 8)
+      if (k < 0 || wrCargoStation(k) != i) return []
+      st.hold[k] = (st.hold[k] + 1) % 3
+      return [['wr.lighter.moved', ['wr.lighter.' + WR_CARGO[k][0]], ['wr.lighter.hold' + st.hold[k]]]]
+    }
+    if (verb != 'takeoff' || i != 3) return []
+    let why = wrFlight(st)
+    if (!why) {
+      st.done = true
+      // what left is the choice: the life that will make spice again, or the memory of those before
+      st.flag = st.hold[1] ? 'cask' : 'crystals' // without a treasure the worth is never reached
+      return [['wr.chosen.' + st.flag]]
+    }
+    st.tries--
+    if (st.tries < 1) { st.lost = true; return [['wr.lighter.lost']] }
+    return [['wr.lighter.no.' + why, st.tries]]
+  }
+}
+
 // ---------- 6. two lines that draw back ----------
 // Five posts each. You call one of yours back; at once they call back the post of theirs closest to it in men (the
 // stronger of two as close). After each exchange the men still out may not differ by more than the margin, or
@@ -295,5 +434,5 @@ const wrTruce = {
   }
 }
 
-const WR = { wr_valves: wrValves, wr_scales: wrScales, wr_table: wrTable, wr_truce: wrTruce }
+const WR = { wr_valves: wrValves, wr_scales: wrScales, wr_auction: wrAuction, wr_table: wrTable, wr_lighter: wrLighter, wr_truce: wrTruce }
 const wrIs = step => !!step && !!WR[step.kind]
