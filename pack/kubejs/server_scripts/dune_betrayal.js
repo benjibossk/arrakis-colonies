@@ -33,10 +33,13 @@ const btrAt = (s, h, at, far) => btrOfHouse(s, h).filter(p => p.isAlive() && fro
 // ---------- the signs ----------
 function btrSuspects(s, p, h) {
   p.tell(TR('betr.accuse.ask').color('gold'))
+  // one message for the three: the window keeps the buttons of the last message only
+  let row = []
   for (let i = 0; i < 3; i++) {
     p.tell(TR('betr.' + h + '.w' + i).color('gray'))
-    dvTellraw(s, p, [dvButton('betr.button.accuse', 'red', '/dune_betrayal accuse ' + (i + 1), btrName(h, i))])
+    row.push(dvButton('betr.button.accuse', 'red', '/dune_betrayal accuse ' + (i + 1), btrName(h, i)), ' ')
   }
+  dvTellraw(s, p, row)
 }
 function btrGiveClue(s, h, st, seen) {
   btrClue(st, btrDay(s))

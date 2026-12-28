@@ -437,7 +437,7 @@ def laboratory(v):
     room(v, LAB)
     x1, x2, _, _, z1, z2 = LAB
     for x in range(x1 + 1, x2, 2):   # the beds of the plants along the north wall
-        v.set(x, H, z1, 'dunemm:farmsand'); v.set(x, H + 1, z1, 'minecraft:dead_bush')
+        v.set(x, H, z1, 'minecraft:coarse_dirt'); v.set(x, H + 1, z1, 'minecraft:dead_bush')
         v.set(x + 1, H, z1, C + 'copper_casing')
     for x, st in ((x1 + 2, C + 'basin[facing=down]'), (x1 + 3, C + 'depot'), (x1 + 4, C + 'item_drain')): v.set(x, H, z1 + 3, st)
     for y in (H, H + 1): v.set(x2, y, z1 + 3, C + f'fluid_tank[bottom={str(y == H).lower()},shape=window,top={str(y == H + 1).lower()}]')
