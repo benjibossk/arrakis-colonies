@@ -266,6 +266,7 @@
   "dune.surv.storm_end": "La tormenta Coriolis remite.",
   "dune.surv.storm_start": "¡Tormenta Coriolis! Busca refugio o ponte una máscara de destiltraje.",
   "dune.surv.eruption": "¡Estallido de especia cerca de %s (%s, %s)! Recolecta rápido: el gusano se acerca.",
+  "dune.surv.prespice": "La arena se hincha cerca de %s (%s, %s): sube una masa de preespecia. Mantén la distancia hasta el estallido.",
   "dune.surv.ride_end": "Sueltas los ganchos y la vela te arranca del gusano. Se pliega sola en el suelo. ¡Aléjate, rápido!",
   "dune.surv.no_worm": "El gancho no encontró ningún gusano: solo alcanza 26 bloques.",
   "dune.surv.ride_start": "Los ganchos se clavan en los anillos: ¡montas a Shai-Hulud! ",

@@ -157,7 +157,7 @@ function testSand() {
   const blow = (calm, at) => {
     let cmds = 0
     const f = new Function('landsCalm', 'landsCalmAt', 'hit', `const onSand = () => true, fairPick = l => l[0], greenBlow = () => 0;
-      ${line('dune_survival.js', 'const calmGround')}\n${cut('dune_survival.js', 'eruptionEpice').replace(/const cmd = [\s\S]*$/, 'hit(); return [] }')}\n${cut('dune_survival.js', 'eruptionsEpice')}; return eruptionsEpice`)(calm, at, () => cmds++)
+      ${line('dune_survival.js', 'const calmGround')}\n${cut('dune_survival.js', 'eruptionEpice').replace(/const y = wormSand[\s\S]*$/, 'hit(); return [] }')}\n${cut('dune_survival.js', 'eruptionsEpice')}; return eruptionsEpice`)(calm, at, () => cmds++)
     f({ server: { players: [{ uuid: 'u', x: 0, y: 0, z: 0, level: { dimension: 'dune:arrakis' }, isSpectator: () => false }] } })
     return cmds
   }

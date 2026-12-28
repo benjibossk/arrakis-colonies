@@ -244,17 +244,60 @@ function eruptionEpice(e, list) {
   const dim = p.level.dimension
   // green land (dune_green.js): the higher its stage, the fewer the blows
   if (Math.random() * 3 < greenBlow(e.server, x, z) || (typeof landsCalmAt == 'function' && landsCalmAt(x, z))) return list.filter(q => String(q.uuid) != String(p.uuid))
-  const cmd = c => e.server.runCommandSilent(`execute in ${dim} positioned ${x} ${Math.floor(p.y)} ${z} run ${c}`)
-  cmd('fill ~-2 ~-3 ~-2 ~2 ~ ~2 dunemm:spice_sand replace #minecraft:sand')
-  // the common map, and a second blow in the region the group chose with the network of Kynes (dune_network.js)
-  if (typeof netBlown == 'function') netBlown(e.server, x, z)
-  if (typeof netSpice == 'function' && netSpice(e.server, x, z)) cmd('fill ~10 ~-3 ~-2 ~14 ~ ~2 dunemm:spice_sand replace #minecraft:sand')
-  cmd('particle minecraft:campfire_cosy_smoke ~ ~1 ~ 1.5 3 1.5 0.02 120 force')
-  cmd('playsound minecraft:entity.generic.explode block @a[distance=..80] ~ ~ ~ 2 0.6')
-  tellArrakis(e.server, TR('surv.eruption', p.username, x, z).color('gold'))
-  e.server.scheduleInTicks(1200, () => callWorm(p, 'walk'))
+  // the mass swells for 30 seconds before it blows: time to walk away, or to bring a harvester
+  const y = wormSand(p.level, x, z)
+  if (y === null || y === undefined) spiceBlow(e.server, p, dim, x, Math.floor(p.y), z)
+  else preSpice(e.server, p, dim, x, y, z)
   return list.filter(q => Math.hypot(q.x - p.x, q.z - p.z) >= 100)
 }
+// The pre-spice mass comes up in three stages (blocks: startup_scripts/dune_props_blocks.js), then blows.
+// Each stage is written down, so that a server stopped in between clears it when it starts again.
+const PRE_SPICE = 200   // ticks per stage
+function preSpice(server, p, dim, x, y, z) {
+  const spot = `${dim} ${x} ${y} ${z}`
+  server.persistentData.putString('dune_prespice', preSpiceList(server).concat([spot]).join(';'))
+  tellArrakis(server, TR('surv.prespice', p.username, x, z).color('gold'))
+  preSpiceStage(server, dim, x, y, z, 1)
+  server.scheduleInTicks(PRE_SPICE, () => preSpiceStage(server, dim, x, y, z, 2))
+  server.scheduleInTicks(PRE_SPICE * 2, () => preSpiceStage(server, dim, x, y, z, 3))
+  server.scheduleInTicks(PRE_SPICE * 3, () => {
+    preSpiceClear(server, spot)
+    server.persistentData.putString('dune_prespice', preSpiceList(server).filter(s => s != spot).join(';'))
+    spiceBlow(server, p, dim, x, y, z)
+  })
+}
+function preSpiceList(server) { return String(server.persistentData.getString('dune_prespice') || '').split(';').filter(s => s) }
+// Only on air or on the stage before: what a player built there stays
+function preSpiceStage(server, dim, x, y, z, n) {
+  const at = `execute in ${dim} positioned ${x} ${y} ${z} run `
+  const under = n == 1 ? 'minecraft:air' : 'dune:pre_spice_' + (n - 1)
+  server.runCommandSilent(`execute in ${dim} if block ${x} ${y} ${z} ${under} run setblock ${x} ${y} ${z} dune:pre_spice_${n}`)
+  server.runCommandSilent(at + `particle minecraft:campfire_cosy_smoke ~0.5 ~0.6 ~0.5 0.6 0.2 0.6 0.01 ${n * 8} force`)
+  server.runCommandSilent(at + `playsound minecraft:block.sand.break block @a[distance=..48] ~ ~ ~ ${n * 0.6} ${0.8 - n * 0.1}`)
+}
+// getBlock loads the chunk if everyone has left: no stage is forgotten in the desert
+function preSpiceClear(server, spot) {
+  const s = spot.split(' '), level = server.getLevel(s[0])
+  if (!level) return
+  const b = level.getBlock(Number(s[1]), Number(s[2]), Number(s[3]))
+  if (String(b.id).indexOf('dune:pre_spice_') == 0) b.set('minecraft:air')
+}
+function spiceBlow(server, p, dim, x, y, z) {
+  const cmd = c => server.runCommandSilent(`execute in ${dim} positioned ${x} ${y} ${z} run ${c}`)
+  cmd('fill ~-2 ~-3 ~-2 ~2 ~ ~2 dunemm:spice_sand replace #minecraft:sand')
+  // the common map, and a second blow in the region the group chose with the network of Kynes (dune_network.js)
+  if (typeof netBlown == 'function') netBlown(server, x, z)
+  if (typeof netSpice == 'function' && netSpice(server, x, z)) cmd('fill ~10 ~-3 ~-2 ~14 ~ ~2 dunemm:spice_sand replace #minecraft:sand')
+  cmd('particle minecraft:campfire_cosy_smoke ~ ~1 ~ 1.5 3 1.5 0.02 120 force')
+  cmd('playsound minecraft:entity.generic.explode block @a[distance=..80] ~ ~ ~ 2 0.6')
+  cmd('execute as @a[distance=..4] run damage @s 8 minecraft:explosion')
+  tellArrakis(server, TR('surv.eruption', p.username, x, z).color('gold'))
+  server.scheduleInTicks(1200, () => callWorm(p, 'walk'))
+}
+ServerEvents.loaded(e => {
+  preSpiceList(e.server).forEach(s => preSpiceClear(e.server, s))
+  e.server.persistentData.putString('dune_prespice', '')
+})
 
 // ---------- Maker hooks: mount and steer the worm ----------
 // The worm mod has no mount: we seat the player on the head (worm_head_segment)

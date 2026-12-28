@@ -266,6 +266,7 @@
   "dune.surv.storm_end": "科里奥利风暴渐渐平息。",
   "dune.surv.storm_start": "科里奥利风暴！快找掩蔽处，或戴上蒸馏服面罩。",
   "dune.surv.eruption": "%s 附近出现香料喷发（%s，%s）！快去采集：沙虫就要来了。",
+  "dune.surv.prespice": "%s 附近的沙地正在隆起（%s，%s）：预香料团正在上升。喷发之前请保持距离。",
   "dune.surv.ride_end": "你松开钩子，风帆把你带离沙虫。落地后它会自行收起。快走开，快！",
   "dune.surv.no_worm": "钩子没有碰到沙虫：射程只有26格。",
   "dune.surv.ride_start": "钩子扎进了环节：你正在骑乘沙胡鲁德！",

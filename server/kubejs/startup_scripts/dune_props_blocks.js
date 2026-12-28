@@ -1,5 +1,5 @@
-// Decorative pre-spice mass, stages 1 to 3 (models: tools/gen_props_relief.py).
-// No game rule uses these blocks: nothing places them yet.
+// Pre-spice mass, stages 1 to 3 (models: tools/gen_props_relief.py).
+// Placed and removed by preSpice() of server_scripts/dune_survival.js before a spice blow.
 StartupEvents.registry('block', e => {
   e.create('dune:pre_spice_1').displayName('Pre-Spice Mass (budding)')
     .soundType('sand').hardness(0.4).resistance(1).tagBlock('minecraft:mineable/shovel')
