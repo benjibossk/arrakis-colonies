@@ -341,6 +341,14 @@ test('closed until an operator opens it; a test brief works meanwhile', () => {
   G.cmd(b, 'measure')
   assert.ok(said(b, 'lct.no.closed', n))
 })
+test('no brief says the same rule twice, and the greater number stays', () => {
+  const G = game(), A = G.api
+  Object.keys(A.LCT_FNS).forEach(fn => A.LCT_FNS[fn].pairs.forEach(pair => {
+    const keys = A.lctRules({ fn: fn, pair: pair }).map(r => r[0])
+    assert.strictEqual(new Set(keys).size, keys.length, fn + ' ' + pair)
+  }))
+  assert.ok(A.lctRules({ fn: 'court', pair: 'low' }).some(r => r[0] == 'min_laid' && r[1] == 140))
+})
 test('a drawn brief shows its ground, each constraint and the next step', () => {
   const G = game(), a = op(G)
   G.cmd(a, 'on'); G.cmd(a, 'draw')

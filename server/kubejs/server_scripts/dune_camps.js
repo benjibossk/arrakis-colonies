@@ -522,6 +522,7 @@ ServerEvents.tick(e => {
     s.runCommandSilent(`${at}alia_shrine] run tag @s remove dune_spawn`)   // stays: the offerings look for it (dune_temple.js)
     s.runCommandSilent(`${at}navigator] run tag @s remove dune_spawn`)   // stays: the Navigator (dune_guild.js)
     s.runCommandSilent(`${at}banquet_table] run tag @s remove dune_spawn`)   // stays: the great bowl (dune_banquet.js)
+    s.runCommandSilent(`${at}smb_tuek] run tag @s remove dune_spawn`)   // stays: the seat of the smugglers' chief (dune_smugbase.js)
     ;[['guild_agent', 'guild_agent'], ['guild_factor', 'choam_factor']].forEach(l => {
       s.runCommandSilent(`${at}${l[0]}] at @s run easy_npc preset import data dune_peuples:easy_npc/preset/humanoid/${l[1]}.npc.snbt ~ ~ ~`)
       s.runCommandSilent(`${at}${l[0]}] at @s run tp @e[tag=dune_npc_${l[1]},distance=..2] ~ ~ ~ ~ 0`)   // behind the desk, towards the hall
