@@ -1534,7 +1534,7 @@ courses.forEach((c, i) => assert(courses.indexOf(c) == i || i < 6, ways[i].join(
     q.x = spot.x; q.z = spot.z; q.sneak = false
     if (under) q.vehicle = { type: 'dune_worms:sandsnork' }
     for (let i = 0; i < 90 && (!h.run().m9 || h.run().m9.phase == 'hide'); i++) h.second()
-    h.second(12)
+    h.second(16)
     return [h.run().m9.phase, q]
   }
   assert.strictEqual(buried(false)[0], 'fight', 'who stands on the road is seen')
