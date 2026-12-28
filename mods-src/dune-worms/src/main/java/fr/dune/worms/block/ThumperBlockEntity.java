@@ -2,6 +2,14 @@ package fr.dune.worms.block;
 
 import com.mojang.logging.LogUtils;
 import fr.dune.worms.advancements.AdvancementTriggerRegistry;
+import fr.dune.worms.block.thumper.ThumperChorus;
+import fr.dune.worms.entity.IK.worm.WormSize;
+import fr.dune.worms.entity.ModEntities;
+import fr.dune.worms.network.ShakePayload;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import java.util.ArrayList;
+import java.util.List;
 import fr.dune.worms.config.ServerConfigs;
 import fr.dune.worms.entity.IK.worm.WormChainEntity;
 import fr.dune.worms.sound.ModSounds;
@@ -55,6 +63,37 @@ public class ThumperBlockEntity extends BlockEntity implements GeoBlockEntity {
             if (distance >= min * min && distance <= max * max) return true;
         }
         return false;
+    }
+
+    private static boolean chorus(ServerLevel level, BlockPos pos, int around) {
+        if (ServerConfigs.THUMPER_WORMS.get() < 2) return false;
+        List<double[]> beating = new ArrayList<>(), targets = new ArrayList<>();
+        long now = level.getGameTime();
+        RUNNING.forEach((thumper, last) -> {
+            if (thumper.dimension() == level.dimension() && last <= now && now - last <= 40) {
+                beating.add(new double[]{thumper.pos().getX() + 0.5, thumper.pos().getZ() + 0.5});
+            }
+        });
+        var worms = level.getEntities(ModEntities.WORM_CHAIN.get(), worm -> true);
+        for (WormChainEntity worm : worms) {
+            if (worm.thumperTarget != null) targets.add(new double[]{worm.thumperTarget.x, worm.thumperTarget.z});
+        }
+        double x = pos.getX() + 0.5, z = pos.getZ() + 0.5;
+        return ThumperChorus.mayCall(around, ThumperChorus.sites(x, z, beating), worms.size(),
+                ThumperChorus.served(x, z, targets), ServerConfigs.THUMPER_WORMS.get(), ServerConfigs.THUMPER_WORMS_LEVEL.get());
+    }
+
+    /** A further worm is a bigger one, and everybody near is told. */
+    private static void answer(ServerLevel level, BlockPos pos, WormChainEntity worm, int around) {
+        WormSize floor = WormSize.values()[ThumperChorus.sizeFloor(around)];
+        if (worm.getWormSize().ordinal() < floor.ordinal() && ServerConfigs.SIZE_WEIGHTS.get(floor).get() > 0) {
+            worm.setWormSize(floor);
+        }
+        for (ServerPlayer player : level.players()) {
+            if (player.position().distanceToSqr(pos.getCenter()) > 200 * 200) continue;
+            player.sendSystemMessage(Component.translatable("dune.wkr.chorus", around + 1).withStyle(ChatFormatting.GOLD));
+            ShakePayload.send(player, 200, 0.6f + 0.2f * around, true);
+        }
     }
 
     public ThumperBlockEntity(BlockPos pPos, BlockState pBlockState) {
@@ -117,9 +156,10 @@ public class ThumperBlockEntity extends BlockEntity implements GeoBlockEntity {
             return;
         }
 
-        // if worm present
-        if (!level.getEntitiesOfClass(WormChainEntity.class,
-                new AABB(blockPos.getCenter().add(600, 200, 600), blockPos.getCenter().subtract(600, 200, 600))).isEmpty()) {
+        // worms present: another one only for another place beating far enough (ThumperChorus)
+        int around = level.getEntitiesOfClass(WormChainEntity.class,
+                new AABB(blockPos.getCenter().add(600, 200, 600), blockPos.getCenter().subtract(600, 200, 600))).size();
+        if (around > 0 && !chorus((ServerLevel)level, blockPos, around)) {
             e.wormSign = 0;
             return;
         }
@@ -142,7 +182,8 @@ public class ThumperBlockEntity extends BlockEntity implements GeoBlockEntity {
             LOGGER.info("Sandworm triggered by thumper");
             e.wormSign = 0;
             e.pauseTicks = 500;
-            spawnWormThumper(level, blockPos);
+            WormChainEntity worm = spawnWormThumper(level, blockPos);
+            if (worm != null && around > 0) answer((ServerLevel)level, blockPos, worm, around);
             level.getNearbyPlayers(TargetingConditions.forNonCombat(), null,
                     new AABB(blockPos).inflate(50, 200, 50)).forEach(player -> {
                 AdvancementTriggerRegistry.THUMPER.get().trigger((ServerPlayer)player);

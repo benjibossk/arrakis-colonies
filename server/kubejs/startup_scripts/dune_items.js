@@ -18,7 +18,7 @@ StartupEvents.registry('item', e => {
   e.create('dune:thumper').displayName('Thumper').maxStackSize(16)
   e.create('dune:family_atomics').displayName('Family Atomics').maxStackSize(1).rarity('epic')
   e.create('dune:little_maker').displayName('Young Maker').maxStackSize(1).rarity('rare')
-  e.create('dune:water_of_life').displayName('Water of Life').maxStackSize(1).rarity('epic')
+  e.create('dune:water_of_life').displayName('Water of Life').maxStackSize(1).rarity('epic').tooltip(Text.translate('dune.wkr.tip').gray())
 
   // The front (server_scripts/dune_front.js): muster orders, one per House and one for mercenaries
   const levees = { atreides: 'Atreides', harkonnen: 'Harkonnen', corrino: 'Corrino', fremen: 'Fremen', smugglers: 'Smugglers', mercenary: 'Mercenaries' }

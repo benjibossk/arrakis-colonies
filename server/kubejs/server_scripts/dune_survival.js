@@ -83,16 +83,6 @@ BlockEvents.rightClicked('dune:stilltent', e => {
   e.cancel()
 })
 
-// ---------- Fremkit: right-click to unpack ----------
-ItemEvents.rightClicked('dune:fremkit', e => {
-  const p = e.player
-  e.item.count--
-  ;[['dune:stilltent', 1], ['dune:literjon', 2], ['dune_worms:thumper', 1], ['dune:wkd_paracompass', 1]].forEach(k => p.give(Item.of(k[0], k[1])))
-  soundAt(p.level, p.x, p.y, p.z, 'minecraft:item.bundle.drop_contents', 'players', 1, 0.8)
-  p.setStatusMessage(TR('surv.fremkit_open').color('aqua'))
-  e.cancel()
-})
-
 // ---------- Literjon: gives water back ----------
 ItemEvents.foodEaten('dune:literjon', e => {
   hydrate(e.player, 6)

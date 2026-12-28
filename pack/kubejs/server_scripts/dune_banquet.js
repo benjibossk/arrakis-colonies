@@ -32,6 +32,14 @@ function banquetServe(p) {
   poisonBowlServed(p.server, guests)
   if (typeof leadBanquet == 'function') leadBanquet(p.server, p) // dune_leaders.js: a marriage to celebrate
 }
+// The marker of the hall may load after those of its guards, and halls of older worlds have guards without the tag:
+// every Sardaukar posted in the hall is made a host again, before the camps look for enemies (dune_camps.js).
+ServerEvents.tick(e => {
+  const s = e.server
+  if (s.tickCount % 20 != 10) return
+  if (!s.players.filter(p => String(p.level.dimension) == 'dune:kaitain').length) return
+  s.runCommandSilent('execute in dune:kaitain at @e[type=marker,tag=banquet_table] run tag @e[tag=camp_corrino,tag=!dune_host,tag=!dune_capitaine,distance=..24] add dune_host')
+})
 BlockEvents.rightClicked('create:basin', e => {
   const p = e.player, b = e.block
   if (!p || String(p.level.dimension) != 'dune:kaitain') return

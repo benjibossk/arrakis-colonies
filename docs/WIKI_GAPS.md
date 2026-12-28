@@ -52,10 +52,12 @@ Smaller ones (ideas and what became of them; "done" here means in the code, simu
 
 - Done: stillsuit fit and filters, paracompass, baliset, desert plants with creosote (`dune_wikidesert*.js`); cutteray, solido projector, Ixian damper, spice kitchen (`dune_wikitools.js`); Suk doctor, baradye pistol, fleeing into a storm, hunter-seeker sent back (`dune_wikipeople_*.js`); Judge of the Change (`dune_arbiter.js`); pre-spice mass (`dune_presage.js`); distrans (`dune_distrans.js`).
 - Done: Orange Catholic Bible and two short filmbooks (written books, made or found in chests), notes of Sister Chenoeh (chests only); dictatel, Ecaz fogwood (sold by smugglers and Corrino caravans), spice silo, hiereg and imperial tents (ornaments); whale fur and pundi rice out of the trade crates (`dune_wikismall.js`).
-- Partial: the two moons are only told in a filmbook, the sky shows none; filmbooks are books in chests, not pages of the guide.
+- Done: the two moons in the sky, the large one with a fist and the small one with a kangaroo mouse (`planet_renderers/arrakis.json`, no shader, no phases).
+- Done: a fremkit that holds its tools (`dune-worms/kit`); the raw Water of Life kills without the rite, is drawn again once a day and sold (`dune_water_poison.js`); thumpers set far apart bring several worms, capped (`ThumperChorus.java`); the sand snorkel (`dune_snork.js`).
+- Partial: filmbooks are books in chests, not pages of the guide.
 - Closed for now: the kulon is not sold until it has its own model.
 - Being worked on, not done: rooms in the sietch and its water door.
-- Not done: a fremkit that holds its tools, water as a poison for the worm, the riders' calls and the tiring of a ridden worm, the several-worms call and the sand snorkel.
+- Not done: water used against a worm, the riders' calls and the tiring of a ridden worm.
 
 ## The six final goals feel alike
 

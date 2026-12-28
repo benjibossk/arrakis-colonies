@@ -215,7 +215,6 @@
   "dune.surv.windtrap_day": "Un filet d'eau condensée.",
   "dune.surv.stilltent_busy": "La tente-distille récupère encore votre eau…",
   "dune.surv.stilltent_rest": "Vous vous reposez un moment. La tente vous rend votre propre eau.",
-  "dune.surv.fremkit_open": "Vous déballez le fremkit.",
   "dune.surv.steps_regular": "Vos pas sont trop réguliers… marchez sans rythme, accroupi ou en zigzag.",
   "dune.surv.lasgun_shield": "Le rayon laser a touché un bouclier Holtzman : explosion aux deux bouts !",
   "dune.surv.worm_near": "Le sol gronde : un ver remonte. Rejoignez la roche, vite !",
@@ -10691,5 +10690,12 @@
   "dune.props2.dew.enough": "Vous avez assez récolté de rosée aujourd'hui.",
   "dune.props2.dew.drop": "Quelques gorgées de rosée.",
   "dune.props2.sapho.lips": "Le sapho rougit vos lèvres.",
-  "dune.props2.sapho.crash": "Le sapho retombe : le corps paie."
+  "dune.props2.sapho.crash": "Le sapho retombe : le corps paie.",
+  "dune.kit.tip": "Clic droit : ouvrir le fremkit",
+  "dune.kit.sealed": "Scellé : tente-distille, eau, marteleur, paracompas",
+  "dune.wkr.tip": "Sans le rite, la boire est mortel",
+  "dune.wkr.warn": "Sans le rite, cette eau tue. Utilisez-la encore pour la boire.",
+  "dune.wkr.dead": "Votre corps ne sait pas transformer l'eau.",
+  "dune.wkr.feast_water": "Une nouvelle fête demande une Eau de Vie.",
+  "dune.wkr.chorus": "Un autre faiseur répond aux tambours (%s sous le sable)."
 }

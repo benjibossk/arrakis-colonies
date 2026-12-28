@@ -215,7 +215,6 @@
   "dune.surv.windtrap_day": "응결된 물이 한 방울씩 맺힙니다.",
   "dune.surv.stilltent_busy": "스틸텐트가 아직 수분을 회수하고 있습니다...",
   "dune.surv.stilltent_rest": "잠시 쉽니다. 텐트가 당신의 물을 돌려줍니다.",
-  "dune.surv.fremkit_open": "프렘킷을 풀었습니다.",
   "dune.surv.steps_regular": "발걸음이 너무 규칙적입니다... 리듬 없이 걷고, 웅크리거나 지그재그로 걸으십시오.",
   "dune.surv.lasgun_shield": "레이저 광선이 홀츠만 방어막에 닿아 양쪽 끝이 폭발합니다!",
   "dune.surv.worm_near": "땅이 울립니다: 웜이 올라옵니다. 어서 바위로 가십시오!",
@@ -10691,5 +10690,12 @@
   "dune.props2.dew.enough": "오늘은 이슬을 충분히 모았다.",
   "dune.props2.dew.drop": "이슬 몇 모금을 얻었다.",
   "dune.props2.sapho.lips": "사포가 입술을 붉게 물들인다.",
-  "dune.props2.sapho.crash": "사포 기운이 가신다. 몸이 대가를 치른다."
+  "dune.props2.sapho.crash": "사포 기운이 가신다. 몸이 대가를 치른다.",
+  "dune.kit.tip": "우클릭하여 열기",
+  "dune.kit.sealed": "미개봉: 스틸텐트, 물, 썸퍼, 파라컴퍼스",
+  "dune.wkr.tip": "의식 없이 마시면 죽는다",
+  "dune.wkr.warn": "의식 없이는 이 물이 목숨을 앗아간다. 다시 사용하면 마신다.",
+  "dune.wkr.dead": "몸이 물을 바꾸지 못한다.",
+  "dune.wkr.feast_water": "새 축제에는 생명의 물이 필요하다.",
+  "dune.wkr.chorus": "또 다른 메이커가 북소리에 응한다 (모래 속 %s마리)."
 }

@@ -215,7 +215,6 @@
   "dune.surv.windtrap_day": "A trickle of condensed water.",
   "dune.surv.stilltent_busy": "The stilltent is still reclaiming your water...",
   "dune.surv.stilltent_rest": "You rest a moment. The tent gives your own water back.",
-  "dune.surv.fremkit_open": "You unpack the fremkit.",
   "dune.surv.steps_regular": "Your steps are too regular... walk without rhythm, sneak or zigzag.",
   "dune.surv.lasgun_shield": "Lasgun beam meets Holtzman shield: both ends explode!",
   "dune.surv.worm_near": "The ground rumbles: a worm is rising. Reach rock, now!",
@@ -10691,5 +10690,12 @@
   "dune.props2.dew.enough": "You have gathered enough dew for today.",
   "dune.props2.dew.drop": "A few mouthfuls of dew.",
   "dune.props2.sapho.lips": "Sapho stains your lips red.",
-  "dune.props2.sapho.crash": "The sapho wears off: your body pays."
+  "dune.props2.sapho.crash": "The sapho wears off: your body pays.",
+  "dune.kit.tip": "Right-click to open the pack",
+  "dune.kit.sealed": "Sealed: stilltent, water, thumper, paracompass",
+  "dune.wkr.tip": "Deadly to drink without the rite",
+  "dune.wkr.warn": "Without the rite this water kills. Use it again to drink.",
+  "dune.wkr.dead": "Your body cannot change the water.",
+  "dune.wkr.feast_water": "A new feast takes a Water of Life.",
+  "dune.wkr.chorus": "Another maker answers the drums (%s in the sand)."
 }

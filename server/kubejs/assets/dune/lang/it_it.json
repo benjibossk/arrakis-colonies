@@ -215,7 +215,6 @@
   "dune.surv.windtrap_day": "Un filo d'acqua condensata.",
   "dune.surv.stilltent_busy": "La tenda distillante sta ancora recuperando la tua acqua...",
   "dune.surv.stilltent_rest": "Riposi un momento. La tenda ti restituisce la tua stessa acqua.",
-  "dune.surv.fremkit_open": "Apri il fremkit.",
   "dune.surv.steps_regular": "I tuoi passi sono troppo regolari... cammina senza ritmo, furtivo o a zigzag.",
   "dune.surv.lasgun_shield": "Il raggio laser colpisce uno scudo Holtzman: esplodono entrambe le estremità!",
   "dune.surv.worm_near": "Il suolo rimbomba: un verme sta salendo. Raggiungi la roccia, presto!",
@@ -10691,5 +10690,12 @@
   "dune.props2.dew.enough": "Hai raccolto abbastanza rugiada per oggi.",
   "dune.props2.dew.drop": "Qualche sorso di rugiada.",
   "dune.props2.sapho.lips": "Il sapho ti tinge le labbra di rosso.",
-  "dune.props2.sapho.crash": "L'effetto del sapho svanisce: il corpo paga."
+  "dune.props2.sapho.crash": "L'effetto del sapho svanisce: il corpo paga.",
+  "dune.kit.tip": "Clic destro: apri il fremkit",
+  "dune.kit.sealed": "Sigillato: tenda distillante, acqua, thumper, parabussola",
+  "dune.wkr.tip": "Senza il rito, berla uccide",
+  "dune.wkr.warn": "Senza il rito quest'acqua uccide. Usala di nuovo per berla.",
+  "dune.wkr.dead": "Il tuo corpo non sa trasformare l'acqua.",
+  "dune.wkr.feast_water": "Una nuova festa richiede un'Acqua della Vita.",
+  "dune.wkr.chorus": "Un altro Creatore risponde ai tamburi (%s nella sabbia)."
 }

@@ -215,7 +215,6 @@
   "dune.surv.windtrap_day": "Un hilo de agua condensada.",
   "dune.surv.stilltent_busy": "La destiltienda aún está recuperando tu agua...",
   "dune.surv.stilltent_rest": "Descansas un momento. La tienda te devuelve tu propia agua.",
-  "dune.surv.fremkit_open": "Desempaquetas el fremkit.",
   "dune.surv.steps_regular": "Tus pasos son demasiado regulares... camina sin ritmo, agáchate o zigzaguea.",
   "dune.surv.lasgun_shield": "¡El rayo láser toca un escudo Holtzman: explotan ambos extremos!",
   "dune.surv.worm_near": "El suelo retumba: un gusano asciende. ¡Llega a la roca, rápido!",
@@ -10691,5 +10690,12 @@
   "dune.props2.dew.enough": "Ya has recogido bastante rocío hoy.",
   "dune.props2.dew.drop": "Unos sorbos de rocío.",
   "dune.props2.sapho.lips": "El sapho te tiñe los labios de rojo.",
-  "dune.props2.sapho.crash": "El sapho se disipa: el cuerpo paga."
+  "dune.props2.sapho.crash": "El sapho se disipa: el cuerpo paga.",
+  "dune.kit.tip": "Clic derecho: abrir el fremkit",
+  "dune.kit.sealed": "Sellado: destiltienda, agua, thumper, parabrújula",
+  "dune.wkr.tip": "Sin el rito, beberla mata",
+  "dune.wkr.warn": "Sin el rito, esta agua mata. Úsala de nuevo para beberla.",
+  "dune.wkr.dead": "Tu cuerpo no puede transformar el agua.",
+  "dune.wkr.feast_water": "Una nueva fiesta pide un Agua de Vida.",
+  "dune.wkr.chorus": "Otro hacedor responde a los tambores (%s en la arena)."
 }

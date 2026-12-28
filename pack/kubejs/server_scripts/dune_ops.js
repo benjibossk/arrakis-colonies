@@ -96,6 +96,7 @@ function opsPlaces(s, p, run) {
   }
   // the places that are data (OPS_PLACES), each measured from another one
   const road = 120 // the shortest road of an escort or a load, in blocks
+  const reach = 500 // and the longest one, where the place can be drawn again
   const set = name => {
     if (places[name] || !OPS_PLACES[name]) return
     let def = OPS_PLACES[name], port = DV_PLANETS[def.planet]
@@ -109,10 +110,18 @@ function opsPlaces(s, p, run) {
       let other = !step.from ? '' : step.place == name ? step.from : step.from == name ? step.place : ''
       if (other && other != def.from && places[other] && places[other].dim == port.dim) ends.push(places[other])
     })
-    let best = -1
+    // the same for a step against the clock, which runs from the place of the step before
+    let near = ends.slice()
+    opsSteps(run).forEach((step, n, all) => {
+      if (!step.limit || !n) return
+      let other = step.place == name ? all[n - 1].place : all[n - 1].place == name ? step.place : ''
+      if (other && other != name && places[other] && places[other].dim == port.dim) near.push(places[other])
+    })
+    let best = -1e9
     for (let i = 0; i < 12 && best < road; i++) {
       let at = opsAround(s, port.dim, from.x, from.z, def.near || 200, def.far || 300, def.rock)
       let gap = ends.reduce((least, end) => Math.min(least, Math.hypot(at.x - end.x, at.z - end.z)), road)
+      gap -= near.reduce((most, end) => Math.max(most, Math.hypot(at.x - end.x, at.z - end.z) - reach), 0)
       if (gap > best) { best = gap; places[name] = at }
     }
   }

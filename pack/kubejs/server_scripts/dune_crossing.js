@@ -45,12 +45,23 @@ const crsItem = key => Text.translate(CRS_ITEMS[key].name)
 const crsItemO = key => ({ translate: CRS_ITEMS[key].name })
 
 // ---------- the pack ----------
+const $CrsData = Java.loadClass('net.minecraft.core.component.DataComponents')
+function crsSlot(it) {
+  let slot = { id: String(it.id), n: Number(it.getCount()) }
+  if (slot.id != CRS_KIT.id) return slot
+  let data = it.get($CrsData.CUSTOM_DATA)
+  if (data != null) {
+    let tag = data.copyTag()
+    if (tag.getBoolean('dune_packed')) slot.holds = String(tag.getString('dune_holds'))
+  }
+  return slot
+}
 function crsSlots(p) {
   let inv = p.getInventory(), out = []
   // the four pieces worn (36 to 39) are not in the pack; what the other hand holds is
   for (let i = 0; i < inv.getContainerSize(); i++) {
     let it = inv.getItem(i)
-    if ((i < 36 || i > 39) && !it.isEmpty()) out.push({ id: String(it.id), n: Number(it.getCount()) })
+    if ((i < 36 || i > 39) && !it.isEmpty()) out.push(crsSlot(it))
   }
   return out
 }

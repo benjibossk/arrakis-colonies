@@ -365,8 +365,12 @@ function dvButton(key, color, command) {
   o.clickEvent = { action: 'run_command', value: command }
   return o
 }
+// The window (dune_ui) knows a message of ours by its first text: a dash or spaces before it would leave the
+// buttons in the chat only.
 function dvTellraw(server, p, parts) {
-  server.runCommandSilent(`tellraw ${p.username} ${JSON.stringify([''].concat(parts))}`)
+  let from = 0
+  while (from < parts.length - 1 && typeof parts[from] == 'string' && /^[\s-]*$/.test(parts[from])) from++
+  server.runCommandSilent(`tellraw ${p.username} ${JSON.stringify([''].concat(parts.slice(from)))}`)
 }
 function dvMenu(server, p) {
   const here = dvKeyOfDim(p.level.dimension)

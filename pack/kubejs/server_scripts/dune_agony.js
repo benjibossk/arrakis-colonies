@@ -11,7 +11,7 @@ const agonyMayAsk = p => getFaction(p) == 'bene_gesserit' ? storyWon(p, 'mohiam'
 // Buttons shown by the naib and the Reverend Mother
 function agonyOffer(p) {
   if (agonyDone(p)) {
-    if (!p.persistentData.getBoolean('dune_feast') && smugNear(p, 'fremen_naib')) dvTellraw(p.server, p, [dvButton('agony.feast_button', 'gold', '/dune_agony feast')])
+    if ((!p.persistentData.getBoolean('dune_feast') || dvCount(p, 'dune:water_of_life') > 0) && smugNear(p, 'fremen_naib')) dvTellraw(p.server, p, [dvButton('agony.feast_button', 'gold', '/dune_agony feast')])
     return
   }
   if (!agonyMayAsk(p)) return
@@ -55,7 +55,7 @@ function agonyCall(p) {
 // Runs before the hook throw of dune_survival.js: crouching calls the young worm instead
 ItemEvents.rightClicked('dune:maker_hook', e => {
   const p = e.player
-  if (!p.isCrouching() || p.persistentData.getInt('dune_water') !== 1 || !onSand(p) || wormRiders[String(p.uuid)]) return
+  if (!p.isCrouching() || (p.persistentData.getInt('dune_water') !== 1 && !wpMayDraw(p)) || !onSand(p) || wormRiders[String(p.uuid)]) return
   agonyCall(p)
   e.cancel()
 })
@@ -86,6 +86,7 @@ function agonyTaken(p, st) {
   p.potionEffects.add('minecraft:slow_falling', 200, 0, false, false)
   p.potionEffects.add('minecraft:resistance', 200, 4, false, false)
   p.give(Item.of('dune:little_maker'))
+  if (agonyDone(p)) wpDrawn(p)   // dune_water_poison.js: once a day after the agony
   p.tell(TR('agony.taken').color('gold'))
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:entity.warden.death', 'hostile', 1, 1.6)
 }
@@ -95,7 +96,7 @@ ServerEvents.tick(e => {
   if (s.tickCount % 10 == 0) {
     Object.keys(wormRiders).forEach(id => {
       let st = wormRiders[id], p = s.getPlayer(UUIDj.fromString(id))
-      if (p && st.chain.isAlive() && st.chain.tags.contains('dune_young') && st.dist >= AGONY.blocks && p.persistentData.getInt('dune_water') === 1) agonyTaken(p, st)
+      if (p && st.chain.isAlive() && st.chain.tags.contains('dune_young') && st.dist >= AGONY.blocks && (p.persistentData.getInt('dune_water') === 1 || wpMayDraw(p))) agonyTaken(p, st)
     })
   }
   if (s.tickCount % 200) return
@@ -126,6 +127,7 @@ ItemEvents.rightClicked('dune:water_of_life', e => {
   const p = e.player
   if (actAgonies[String(p.uuid)]) return
   if (agonyDone(p)) { p.tell(TR('agony.once').color('gray')); return }
+  if (p.persistentData.getInt('dune_water') !== 1) { wpDrinkRaw(p, e.item); e.cancel(); return }
   e.item.shrink(1)
   actAgonyBegin(p.server, p, true)   // dune_acts.js
   p.tell(TR('agony.drink').color('light_purple'))
@@ -142,17 +144,21 @@ function agonyWon(s, p) {
 
 // ---------- feast of the sietch ----------
 function agonyFeast(s, p) {
-  if (!agonyDone(p) || p.persistentData.getBoolean('dune_feast')) return
+  if (!agonyDone(p)) return
+  // the first feast is owed to the survivor; a later one takes a new Water of Life, and earns no more standing
+  const again = p.persistentData.getBoolean('dune_feast')
+  if (again && dvCount(p, 'dune:water_of_life') < 1) { p.tell(TR('wkr.feast_water').color('gray')); return }
   if (!smugNear(p, 'fremen_naib')) { p.tell(TR('sietch.too_far').color('gray')); return }
   if (dvCount(p, 'dunemm:spice') < AGONY.feast) { p.tell(TR('agony.feast_poor', String(AGONY.feast)).color('gray')); return }
   dvTake(p, 'dunemm:spice', AGONY.feast)
+  if (again) dvTake(p, 'dune:water_of_life', 1)
   p.persistentData.putBoolean('dune_feast', true)
   s.players.filter(q => String(q.level.dimension) == String(p.level.dimension) && q.distanceToSqr(p) < AGONY.range * AGONY.range ? true : false).forEach(q => {
     q.potionEffects.add('minecraft:saturation', 200, 0, false, false)
     q.potionEffects.add('minecraft:regeneration', 600, 0, false, false)
     q.potionEffects.add('minecraft:luck', 12000, 0, false, false)
     q.tell(TR('agony.feast', p.username).color('gold'))
-    if (getFaction(q) != 'harkonnen' && getFaction(q) != 'corrino') addRep(q, 5, 'feast', 'fremen')
+    if (!again && getFaction(q) != 'harkonnen' && getFaction(q) != 'corrino') addRep(q, 5, 'feast', 'fremen')
   })
   for (let i = 0; i < 6; i++) p.level.spawnParticles('minecraft:note', true, p.x + Math.random() * 4 - 2, p.y + 2, p.z + Math.random() * 4 - 2, 0.3, 0.3, 0.3, 3, 1)
   soundAt(p.level, p.x, p.y, p.z, 'minecraft:block.note_block.didgeridoo', 'player', 2, 1)

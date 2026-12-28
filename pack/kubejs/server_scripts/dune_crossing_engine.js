@@ -117,10 +117,28 @@ function crsShuffle(list, random) {
 
 // ---------- the pack ----------
 // slots: [{ id, n }] of everything carried but not worn. Gives the weight and what serves on the way
+// A kit that was opened holds what its owner put in it (it.holds, "id=count,..."): the same third lighter.
+// The paracompass is a compass to the road. A kit never opened still holds the standard set above
+function crsPacked(text) {
+  let have = {}
+  String(text).split(',').forEach(part => {
+    let at = part.lastIndexOf('='), id = part.slice(0, at)
+    if (id == 'dune:wkd_paracompass') id = 'minecraft:compass'
+    let key = Object.keys(CRS_ITEMS).find(k => CRS_ITEMS[k].id == id)
+    if (at > 0 && key) have[key] = (have[key] || 0) + Number(part.slice(at + 1))
+  })
+  let plain = 0
+  Object.keys(have).forEach(k => { plain += Math.ceil(have[k] / CRS_ITEMS[k].per) * CRS_ITEMS[k].w })
+  return { have: have, weight: Math.max(1, Math.ceil(plain * 2 / 3)) }
+}
 function crsWeigh(slots) {
-  let have = {}, kits = 0, others = 0
+  let have = {}, kits = 0, others = 0, packed = []
   slots.forEach(it => {
-    if (it.id == CRS_KIT.id) { kits += it.n; return }
+    if (it.id == CRS_KIT.id) {
+      if (it.holds == null) kits += it.n
+      else packed.push(crsPacked(it.holds))
+      return
+    }
     let key = Object.keys(CRS_ITEMS).find(k => CRS_ITEMS[k].id == it.id)
     if (key) have[key] = (have[key] || 0) + it.n
     else others++
@@ -128,7 +146,11 @@ function crsWeigh(slots) {
   let weight = kits * CRS_KIT.w + Math.max(0, others - CRS.free)
   Object.keys(have).forEach(k => { weight += Math.ceil(have[k] / CRS_ITEMS[k].per) * CRS_ITEMS[k].w })
   if (kits) Object.keys(CRS_KIT.holds).forEach(k => { have[k] = (have[k] || 0) + kits * CRS_KIT.holds[k] })
-  return { weight: weight, have: have, others: others, kits: kits }
+  packed.forEach(kit => {
+    weight += kit.weight
+    Object.keys(kit.have).forEach(k => { have[k] = (have[k] || 0) + kit.have[k] })
+  })
+  return { weight: weight, have: have, others: others, kits: kits + packed.length }
 }
 const crsCap = (id, players) => Math.max(5, CRS_ROUTES[id].cap - Math.min(3, players - 1))   // several packs carry more than one
 function crsAdd(a, b) {

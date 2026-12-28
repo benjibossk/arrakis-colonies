@@ -14,6 +14,8 @@ public class ServerConfigs {
     public static final ModConfigSpec SPEC;
 
     public static final ModConfigSpec.ConfigValue<Integer> SPAWNWORM_WORMSIGN;
+    public static final ModConfigSpec.IntValue THUMPER_WORMS;
+    public static final ModConfigSpec.IntValue THUMPER_WORMS_LEVEL;
     public static final ModConfigSpec.ConfigValue<Integer> HEALTH;
     public static final Map<WormSize, ModConfigSpec.IntValue> SIZE_WEIGHTS = new EnumMap<>(WormSize.class);
     public static final ModConfigSpec.ConfigValue<Integer> RESPAWN_DURATION;
@@ -54,6 +56,11 @@ public class ServerConfigs {
 
         SPAWNWORM_WORMSIGN = BUILDER.comment("Value at which sandworm will spawn. Higher values mean the worm will take longer to spawn. Default 4000.")
                 .defineInRange("max_wormsign", 4000, 1000, 100000);
+
+        THUMPER_WORMS = BUILDER.comment("Most worms that thumpers set far apart can bring to one place. 1: a single worm, as before. Default 3.")
+                .defineInRange("thumper_worms", 3, 1, 5);
+        THUMPER_WORMS_LEVEL = BUILDER.comment("Thumpers call no further worm while this many are already loaded in the dimension. Default 5.")
+                .defineInRange("thumper_worms_dimension", 5, 1, 12);
 
         RESPAWN_DURATION = BUILDER.comment("Seconds after leaving a worm's range until another one can spawn. Default 120.")
                 .defineInRange("respawn_duration", 120, 10, 216000);

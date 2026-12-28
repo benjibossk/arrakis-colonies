@@ -215,7 +215,6 @@
   "dune.surv.windtrap_day": "Um fio de água condensada.",
   "dune.surv.stilltent_busy": "A tenda destiladora ainda está recuperando sua água...",
   "dune.surv.stilltent_rest": "Você descansa um momento. A tenda devolve a sua própria água.",
-  "dune.surv.fremkit_open": "Você desempacota o fremkit.",
   "dune.surv.steps_regular": "Seus passos são regulares demais... ande sem ritmo, agache-se ou zigue-zague.",
   "dune.surv.lasgun_shield": "O raio laser atingiu um escudo Holtzman: as duas pontas explodem!",
   "dune.surv.worm_near": "O chão ronca: um verme está subindo. Chegue à rocha, rápido!",
@@ -10691,5 +10690,12 @@
   "dune.props2.dew.enough": "Você já colheu orvalho bastante hoje.",
   "dune.props2.dew.drop": "Alguns goles de orvalho.",
   "dune.props2.sapho.lips": "O sapho deixa seus lábios vermelhos.",
-  "dune.props2.sapho.crash": "O sapho passa: o corpo paga."
+  "dune.props2.sapho.crash": "O sapho passa: o corpo paga.",
+  "dune.kit.tip": "Clique direito: abrir o fremkit",
+  "dune.kit.sealed": "Lacrado: tenda destiladora, água, thumper, paracompasso",
+  "dune.wkr.tip": "Sem o rito, bebê-la mata",
+  "dune.wkr.warn": "Sem o rito, esta água mata. Use de novo para beber.",
+  "dune.wkr.dead": "Seu corpo não consegue transformar a água.",
+  "dune.wkr.feast_water": "Uma nova festa exige uma Água da Vida.",
+  "dune.wkr.chorus": "Outro criador responde aos tambores (%s na areia)."
 }

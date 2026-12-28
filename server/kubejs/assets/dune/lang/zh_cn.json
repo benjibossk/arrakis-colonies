@@ -215,7 +215,6 @@
   "dune.surv.windtrap_day": "一缕凝结的细水。",
   "dune.surv.stilltent_busy": "蒸馏帐篷仍在回收你的水分……",
   "dune.surv.stilltent_rest": "你歇息片刻，帐篷把你自身的水还给了你。",
-  "dune.surv.fremkit_open": "你打开了弗雷曼工具包。",
   "dune.surv.steps_regular": "你的脚步太有规律了……请无节奏地行走，潜行或之字形前进。",
   "dune.surv.lasgun_shield": "激光束击中霍尔茨曼护盾：两端同时爆炸！",
   "dune.surv.worm_near": "地面轰鸣：沙虫正在上升。快到岩石上去！",
@@ -10691,5 +10690,12 @@
   "dune.props2.dew.enough": "你今天收集的露水够多了。",
   "dune.props2.dew.drop": "几口露水。",
   "dune.props2.sapho.lips": "萨福汁把你的嘴唇染红了。",
-  "dune.props2.sapho.crash": "萨福汁的效力退去，身体要付出代价。"
+  "dune.props2.sapho.crash": "萨福汁的效力退去，身体要付出代价。",
+  "dune.kit.tip": "右键打开背包",
+  "dune.kit.sealed": "未启封：蒸馏帐篷、水、击鼓器、异常罗盘",
+  "dune.wkr.tip": "未经仪式饮下必死",
+  "dune.wkr.warn": "未经仪式，此水致命。再次使用即饮下。",
+  "dune.wkr.dead": "身体无法转化此水。",
+  "dune.wkr.feast_water": "再办庆典需要一份生命之水。",
+  "dune.wkr.chorus": "又一条造物者回应鼓声（沙下共%s条）。"
 }
