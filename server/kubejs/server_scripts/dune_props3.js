@@ -5,14 +5,27 @@ ServerEvents.recipes(e => {
   e.shapeless('dune:bodkin', ['minecraft:iron_ingot', 'minecraft:leather'])
 })
 
-// ---------- the medallion: given to one who judges, worn on the breast (it takes the head slot) ----------
+// ---------- the medallion: given to one who judges, worn in the Curios necklace slot (never on the head:
+// the stillsuit hood stays on). Without that slot it is simply carried. ----------
+function p3Necklace(p) {
+  try {
+    const inv = Java.loadClass('top.theillusivec4.curios.api.CuriosApi').getCuriosInventory(p).orElse(null)
+    const h = inv == null ? null : inv.getStacksHandler('necklace').orElse(null)
+    return h == null || h.getSlots() < 1 ? null : h.getStacks()
+  } catch (err) {
+    console.warn('[dune] necklace slot: ' + err)
+    return null
+  }
+}
 ItemEvents.rightClicked('dune:arbiter_medallion', e => {
   const p = e.player
-  if (p.getItemBySlot('head').isEmpty()) {
-    p.setItemSlot('head', Item.of('dune:arbiter_medallion'))
+  const slot = p3Necklace(p)
+  if (slot == null) p.tell(TR('props3.medal.held').color('gray'))
+  else if (slot.getStackInSlot(0).isEmpty()) {
+    slot.setStackInSlot(0, Item.of('dune:arbiter_medallion'))
     e.item.count--
     p.tell(TR('props3.medal.worn').color('gold'))
-  } else p.tell(TR('props3.medal.head').color('gray'))
+  } else p.tell(TR('props3.medal.taken').color('gray'))
   e.cancel()
 })
 

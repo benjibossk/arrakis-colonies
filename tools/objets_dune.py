@@ -586,7 +586,7 @@ def spice():
 
 
 def hunter_seeker():
-    """A very slim dark drone with no fins: spindle body, a needle of a nose and a few thin stems under it."""
+    """A very slim dark drone with no fins: spindle body, a needle of a nose and three fine stems laid back."""
     m = Model('hunter_seeker', size=64)                  # nose towards +Z, as the flight script expects
     m.box((7.3, 7.4, 4.2), (8.7, 8.6, 8.4), 'black')                        # the thickest part
     m.box((7.5, 7.6, 8.4), (8.5, 8.45, 10.2), 'black')
@@ -598,9 +598,8 @@ def hunter_seeker():
     for z in (4.6, 7.7):
         m.box((7.22, 7.32, z), (8.78, 8.68, z + .3), 'gun')                 # two rings
     m.box((7.8, 8.55, 8.9), (8.2, 8.85, 9.4), 'ruby')                       # one small eye
-    for x, z, ang, ln in ((7.5, 8.8, -22.5, 4.2), (8.3, 7.4, -45, 3.6), (7.5, 6.2, 22.5, 3.4),
-                          (8.3, 4.8, 22.5, 4.4), (7.6, 3.4, 45, 3)):        # thin hanging stems
-        m.box((x, 7.5 - ln, z), (x + .2, 7.6, z + .2), 'gun', ('x', ang, (x + .1, 7.55, z + .1)))
+    for z, ln in ((8.6, 2.2), (6.4, 2.0), (4.2, 1.7)):                       # three short hairs, laid back
+        m.box((7.94, 7.6 - ln, z), (8.06, 7.6, z + .12), 'gun', ('x', 45, (8, 7.55, z + .06)))
     show(m, (28, 130, 0), 1.12, (-1.4, -1, 0), 'object', .5)
     m.display['thirdperson_righthand'] = {'translation': [0, 2, 1], 'rotation': [0, 180, 0], 'scale': [.45] * 3}
     m.display['firstperson_righthand'] = {'translation': [0, 3.5, 0], 'rotation': [0, 180, 0], 'scale': [.42] * 3}

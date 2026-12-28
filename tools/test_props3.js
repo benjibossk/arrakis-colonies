@@ -18,7 +18,7 @@ for (const [ns, m] of [['dune', 'emperors_blade'], ['dune', 'bodkin'], ['dune', 
 const code = read('server_scripts/dune_props3.js')
 const keys = ['item.dune.emperors_blade', 'item.dune.bodkin', 'item.dune.arbiter_medallion',
   'entity.dune.npc_armsmaster', 'entity.dune.npc_armsmaster_hk']
-  .concat(['medal.worn', 'medal.head', 'medal.given', 'honour', 'arms.refuse', 'arms.tomorrow', 'arms.tip1', 'arms.tip2',
+  .concat(['medal.worn', 'medal.taken', 'medal.held', 'medal.given', 'honour', 'arms.refuse', 'arms.tomorrow', 'arms.tip1', 'arms.tip2',
     'arms.tip3', 'arms.tip4', 'arms.ladder', 'arms.count', 'arms.gift'].map(k => 'dune.props3.' + k))
 const dress = ['swordmaster', 'swordmaster_hk'].flatMap(o => ['helmet', 'chestplate', 'leggings', 'boots'].map(q => `item.dune.${o}_${q}`))
 for (const l of ['en_us', 'fr_fr', 'de_de', 'es_es', 'it_it', 'pt_br', 'pl_pl', 'ru_ru', 'ja_jp', 'ko_kr', 'zh_cn']) {
@@ -41,15 +41,21 @@ const player = () => {
     getItemBySlot: s => ({ isEmpty: () => !slots[s] }), setItemSlot: (s, i) => { slots[s] = i } }
   return p
 }
+// the Curios necklace slot: null when the slot does not exist (old jar)
+let neck = []
+const stack = () => ({ isEmpty: () => !neck[0] })
+const curios = { getCuriosInventory: () => ({ orElse: () => neck == null ? null : {
+  getStacksHandler: id => ({ orElse: () => id != 'necklace' ? null : {
+    getSlots: () => 1, getStacks: () => ({ getStackInSlot: stack, setStackInSlot: (i, v) => { neck[i] = v } }) } }) } }) }
 const text = key => ({ key, color: () => ({ key }) })
-const ctx = { TR: text, Item: { of: id => id }, getFaction: () => faction, getRep: () => rep, sietchSays: (p, who, m) => said.push(m.key),
+const ctx = { TR: text, Java: { loadClass: () => curios }, console, Item: { of: id => id }, getFaction: () => faction, getRep: () => rep, sietchSays: (p, who, m) => said.push(m.key),
   bladeLoad: () => ladder, bladeOf: () => ({ guards }), BLADE_ORDER: ['g1', 'g2', 'g3'],
   ItemEvents: { rightClicked: (id, fn) => { on[id] = fn }, entityInteracted: fn => { on.talk = fn } },
   ServerEvents: { recipes: () => {}, tick: () => {} } }
 vm.createContext(ctx)
 vm.runInContext(code, ctx, { filename: 'dune_props3.js' })
 
-// medallion: given once, worn only on a bare head; the dagger for the third right ruling, once
+// medallion: given once, worn in the necklace slot, never on the head; the dagger for the third right ruling, once
 const a = player()
 ctx.arbBadge(a); ctx.arbBadge(a)
 assert.deepStrictEqual(a.given, ['dune:arbiter_medallion'])
@@ -57,7 +63,14 @@ const item = { count: 1 }
 const wear = () => { told.length = 0; on['dune:arbiter_medallion']({ player: a, item, cancel: () => {} }); return told[0] }
 assert.strictEqual(wear(), 'props3.medal.worn')
 assert.strictEqual(item.count, 0)
-assert.strictEqual(wear(), 'props3.medal.head')
+assert.deepStrictEqual(neck, ['dune:arbiter_medallion'])
+assert.strictEqual(a.getItemBySlot('head').isEmpty(), true)
+item.count = 1
+assert.strictEqual(wear(), 'props3.medal.taken')
+assert.strictEqual(item.count, 1)
+neck = null
+assert.strictEqual(wear(), 'props3.medal.held')
+assert.strictEqual(item.count, 1)
 for (let i = 0; i < 5; i++) ctx.arbHonour(a)
 assert.deepStrictEqual(a.given.slice(1), ['dune:emperors_blade'])
 
