@@ -233,7 +233,7 @@ function game() {
     const s = t.entity('dune_creatures:fremen', 3)
     s.frontOrderName = () => order
     s.frontOrder = o => s.orders.push(o)
-    s.nbt = { hasUUID: () => !!leader, getUUID: () => leader }
+    s.nbt = { getIntArray: () => leader ? [0, 1, 2, 3].map(i => parseInt(leader.replace(/-/g, '').substring(i * 8, i * 8 + 8), 16) | 0) : [] }
     return s
   }
   const held = soldier('hold', 'a'), other = soldier('follow', 'z'), mine = soldier('follow', 'a')

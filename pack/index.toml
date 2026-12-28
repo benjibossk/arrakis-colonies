@@ -17910,7 +17910,7 @@ hash = "59bd1fa35ccfae953244c1d264beb9dc44dd0f7b3b03d1b87d8a25530a9d6726"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wormcrew.js"
-hash = "5092fe81da5e65f9816df5cb9af0fbfbe821000e2d797aefac5fd7e9d08e869e"
+hash = "6961ab2fb4c76f0c9294ba135cffe54283431097260f95c5044ca90bbf9bc299"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wormsign.js"

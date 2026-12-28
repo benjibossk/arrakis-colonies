@@ -62,8 +62,9 @@ function wcrBoard(p, chain) {
 function wcrFollows(en, id) {
   if (!String(en.type).startsWith('dune_creatures:') || typeof en.frontOrderName != 'function') return false
   if (String(en.frontOrderName()) != 'follow') return false
-  const tag = en.nbt
-  return tag.hasUUID('DuneLeader') && String(tag.getUUID('DuneLeader')) == id
+  // the leader as the four ints of their uuid (Soldier.java writes it so)
+  const leader = en.nbt.getIntArray('DuneLeader'), hex = id.replace(/-/g, '')
+  return leader.length == 4 && [0, 1, 2, 3].every(i => leader[i] == (parseInt(hex.substring(i * 8, i * 8 + 8), 16) | 0))
 }
 function wcrCall(p, chain) {
   const id = String(p.uuid)
