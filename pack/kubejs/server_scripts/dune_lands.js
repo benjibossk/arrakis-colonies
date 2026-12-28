@@ -312,7 +312,7 @@ function landsPlan(s, p, plan) {
   op.day = warGet(s).day
   op.hands[frontId(p)] = 1
   landsPut(s)
-  landsTell(s, op.house, TR('lnd.chosen', String(p.username), TR('lnd.plan.' + plan)).color('gold'))
+  landsTell(s, op.house, TR('lnd.chosen', String(p.username), TR(landsTx(op.land, 'plan', plan))).color('gold'))
   landsCard(s, p)
   return true
 }
