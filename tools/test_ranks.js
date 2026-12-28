@@ -5,7 +5,7 @@ const LANGS = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 const read = f => fs.readFileSync(path.join(DIR, f), 'utf8')
 
 function boot() {
-  const handlers = { tick: [], hurt: [], commands: [] }, w = { time: 1000, entities: [], players: [], war: { aim: { atreides: 10 } }, camps: [], ran: [] }
+  const handlers = { tick: [], hurt: [], spawned: [], commands: [] }, w = { searches: 0, time: 1000, entities: [], players: [], war: { aim: { atreides: 10 } }, camps: [], ran: [] }
   const store = () => { const d = {}; return { getString: k => d[k] || '', putString: (k, v) => { d[k] = String(v) }, getInt: k => Number(d[k] || 0) } }
   const tags = list => { const s = new Set(list); return { contains: t => s.has(t), forEach: f => s.forEach(t => f(t)), add: t => s.add(t) } }
   const entity = (over) => {
@@ -17,7 +17,7 @@ function boot() {
     en.level = level
     return en
   }
-  const level = { dimension: 'dune:arrakis', getEntities: () => w.entities.slice() }
+  const level = { dimension: 'dune:arrakis', getEntities: () => { w.searches++; return w.entities.slice() }, server: null }
   const s = {
     persistentData: store(), players: w.players, overworld: () => ({ time: w.time }), getAllLevels: () => [level],
     tell() {}, scheduleInTicks: (n, f) => f(),
@@ -27,11 +27,12 @@ function boot() {
       if (m) w.entities.push(entity({ type: m[1], server: s, tags: tags(m[2].split(',').map(t => t.replace(/"/g, ''))) }))
     }
   }
+  level.server = s
   const TR = (key, ...a) => ({ key: key, args: a, color() { return this } })
   const ctx = vm.createContext({
     JSON, Math, Number, String, Object, TR, musicMoment() {}, followHelp() {},
     ServerEvents: { tick: f => handlers.tick.push(f), commandRegistry: f => handlers.commands.push(f) },
-    EntityEvents: { beforeHurt: f => handlers.hurt.push(f) },
+    EntityEvents: { beforeHurt: f => handlers.hurt.push(f), spawned: f => handlers.spawned.push(f) },
     DUNE_SIDES: { atreides: { enemies: ['harkonnen', 'corrino'] } },
     getFaction: p => p.house, getRep: p => p.rep, joueurs: () => w.players.slice(),
     getCamps: () => w.camps, campsFinis: () => [], duneCampOf: en => en.camp,
@@ -50,7 +51,9 @@ function boot() {
   }
   const tick = () => { for (let i = 0; i < 20; i++) handlers.tick.forEach(f => f({ server: s })) }
   const hurt = (a, v) => handlers.hurt.forEach(f => f({ source: { actual: a }, entity: v }))
-  return Object.assign(names, { w, s, player, tick, hurt, entity, tags, open: () => s.persistentData.putString('rnk_on', '1'), last: p => p.said[p.said.length - 1] })
+  // does the world let this entity in?
+  const joins = en => { let ok = true; handlers.spawned.forEach(f => f({ entity: en, level: level, cancel() { ok = false } })); return ok }
+  return Object.assign(names, { joins, w, s, player, tick, hurt, entity, tags, open: () => s.persistentData.putString('rnk_on', '1'), last: p => p.said[p.said.length - 1] })
 }
 
 // ---------- rules ----------
@@ -101,7 +104,9 @@ t.rnkOffice(t.s, p, 'guard')
 assert.strictEqual(t.w.entities.length, 2)
 assert(t.w.entities.every(e => e.type == 'atreides_trooper' && e.order == 'follow'))
 const foe = t.entity({ server: t.s }), friend = t.player('Bob', 'atreides', 0)
+t.w.searches = 0
 t.hurt(p, foe)
+assert.strictEqual(t.w.searches, 0, 'a blow never searches the worlds')
 assert(t.w.entities.every(e => e.target === foe))
 t.w.entities.forEach(e => { e.target = null })
 t.hurt(p, friend)
@@ -113,6 +118,14 @@ assert.strictEqual(t.w.entities.length, 2)
 t.w.time += 6000
 t.tick()
 assert.strictEqual(t.w.entities.length, 0, 'five minutes and they are gone')
+// with no guard left, neither the clock nor a blow searches the worlds
+t.w.searches = 0
+t.tick(); t.hurt(p, foe)
+assert.strictEqual(t.w.searches, 0, 'no search without a guard')
+const late = t.entity({ server: t.s, tags: t.tags(['dune_guard', 'dg_u-Ann']) })
+assert(t.joins(late), 'a guard being summoned comes in')
+late.persistentData.putString('rnk_until', '1')
+assert(!t.joins(late), 'a guard waking with its chunk after its time is turned away')
 t.w.time += 24000
 t.rnkOffice(t.s, p, 'guard')
 assert.strictEqual(t.w.entities.length, 2)
