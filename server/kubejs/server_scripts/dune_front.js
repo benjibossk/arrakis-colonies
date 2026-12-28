@@ -42,6 +42,7 @@ function frontInputs(s, st) {
   st.frontN = frontPlayerCount(s)
   st.frontD = difficultyName(s)
   st.frontOff = s.persistentData.getBoolean('dune_front_off')
+  st.cmpHouse = typeof cmpHouseNow == 'function' ? cmpHouseNow(s) : '' // dune_campaign.js
 }
 
 // ---------- the site ----------
@@ -546,6 +547,7 @@ function frontSettle(s, st, result) {
   f.paid = true
   if (typeof cwEnd == 'function') cwEnd(s, f, result, by, fighters) // dune_colonywar.js
   if (typeof vetBattle == 'function') vetBattle(s, 'end', f, { result: result, by: fighters }) // dune_veteran.js
+  if (typeof cmpFront == 'function') cmpFront(s, st, f, result) // dune_campaign.js
 }
 // Removes what an operation left in the world
 function frontSweep(s) {

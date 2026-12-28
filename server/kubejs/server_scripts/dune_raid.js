@@ -339,6 +339,7 @@ function drdEnd(s, data) {
     }
   }
   data.run = null
+  if (typeof cmpRaid == 'function') cmpRaid(s, run, won, names) // dune_campaign.js
   s.persistentData.putString('dune_raid_history', JSON.stringify(past.slice(0, 12)))
   drdSave(s)
   drdBarOff(s)

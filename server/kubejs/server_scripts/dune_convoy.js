@@ -180,6 +180,7 @@ function convoyEnd(s, c, how) {
   const joined = convoyDisband(s, c, place, st)
   if (place && place.to == 'front') warPut(s, st)
   convoyRefund(s, share.back)
+  if (typeof cmpConvoy == 'function') cmpConvoy(s, c, how, !!place) // dune_campaign.js
   if (how == 'arrived' && place) {
     s.tell(TR('convoy.arrived', convoyPlaceName(c.to)).color('green'))
     if (joined) mates.forEach(p => p.tell(TR('convoy.joined', joined).color('green')))
