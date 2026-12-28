@@ -227,7 +227,7 @@ function opsSoldiers(s, dim, tag) {
 }
 // How many of the soldiers wanted may come: the limit of the planet (120) is shared with the front, the battles, the convoys
 // and the outposts. Four at least, like the front (frontFoeLimit): a full battle elsewhere may not block a mission.
-const OPS_SHARE = ['dop', 'dune_front', 'dune_battle', 'dune_field', 'drd', 'dco', 'djn', 'crs', 'hnt', 'frt', 'sge']
+const OPS_SHARE = ['dop', 'dune_front', 'dune_battle', 'dune_field', 'drd', 'dco', 'djn', 'crs', 'hnt', 'frt', 'sge', 'slsfoe']
 function opsRoom(s, dim, want) {
   let live = 0, set = s.persistentData.getInt('dune_front_soldiers')
   s.getLevel(dim).getEntities().forEach(en => {
