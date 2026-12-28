@@ -2725,6 +2725,22 @@ file = "kubejs/assets/dune/textures/item/ix_damper.png"
 hash = "116471105345d9b7e364c71dd83d949aaac0e37ac78a37e31978228432973b75"
 
 [[files]]
+file = "kubejs/assets/dune/textures/item/kaitain_boots.png"
+hash = "cbc606beba67120fd4c4685e131bd2ec3c6e1b51158d7291c1dd7406b088592c"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/kaitain_chestplate.png"
+hash = "02eb6787525762b068bc281553052149972f2aa51098f8bfc85db04487e53e53"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/kaitain_helmet.png"
+hash = "3121d49c742fd1dd8475b007919af1808213393f2231dcaf4798b32e79c45760"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/kaitain_leggings.png"
+hash = "aa998d515a74918d0a2e14049428d7aaadce977557291e489c3f9a9aa2acebf3"
+
+[[files]]
 file = "kubejs/assets/dune/textures/item/literjon.png"
 hash = "405a9daf99aec09a8c3da5ee33903532c4b5ed74f28198e9a34914c8a7f026cb"
 
@@ -3011,6 +3027,22 @@ hash = "7482a805aa5f1c5af50afa7956baf0b6408df00f4e3f77e884f774e0174767e8"
 [[files]]
 file = "kubejs/assets/dune/textures/item/rakispriest_leggings.png"
 hash = "464b3d18be8299f72f4f4b961d00a805934d0d9b1b9054dad1ce7e7d080afe1a"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/salusa_boots.png"
+hash = "74b924a764f5e5f59c251796cb11e759d5de425875c6a775b882ee8d220aad11"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/salusa_chestplate.png"
+hash = "1d2e600073ccf8b17dee3f493317bdf23a84fb67493dc013b81b8ee01a8ad60d"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/salusa_helmet.png"
+hash = "b301413bed44cd8fe0204010adc717f5f52058161d2d9034aceda6ac395bc251"
+
+[[files]]
+file = "kubejs/assets/dune/textures/item/salusa_leggings.png"
+hash = "139a76757ae7e3b875e8424ef53ccaba714daa1568073d1e9c26bc3aa075c2e9"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/sapho.png"
@@ -3361,6 +3393,14 @@ file = "kubejs/assets/dune/textures/models/armor/harkonnen_layer_2.png"
 hash = "ae2c814ad8eb93fd7aeb1fc9836b30ece6217a4b49494d3914b6a6bd2e91f1ac"
 
 [[files]]
+file = "kubejs/assets/dune/textures/models/armor/kaitain_layer_1.png"
+hash = "eb91ad16acf2dc4d3b6cb1cd8459b62da69e37501eb9b102c4a3ab8ab8f81622"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/kaitain_layer_2.png"
+hash = "d881a083d6ca4f5b7f7546de3eb3b9b16ad9e54af843db2d37e18a8e173f92c7"
+
+[[files]]
 file = "kubejs/assets/dune/textures/models/armor/matre_layer_1.png"
 hash = "6f4d20c774140b6d1ceb7f2d5abdeaca4475f30865e6c856f77ab2eab4cc7dfd"
 
@@ -3391,6 +3431,14 @@ hash = "095889a57e68ab15a92a9496a7c53548ae4d5f958b0515de27ab4e72d21336a7"
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/rakispriest_layer_2.png"
 hash = "001a897eb465cb1bc3678ac39d4d767065f52864509bbe3ca489428c18707c14"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/salusa_layer_1.png"
+hash = "4db8747bb36fd803168b9f9c0a335ff92c5336c11e623f59eb20bc8a2576eebe"
+
+[[files]]
+file = "kubejs/assets/dune/textures/models/armor/salusa_layer_2.png"
+hash = "7e743b43bb952a6d84153846a5f1435384d44fcc11e036b7b1af5283cc9a167a"
 
 [[files]]
 file = "kubejs/assets/dune/textures/models/armor/signaller_layer_1.png"
@@ -3622,47 +3670,47 @@ hash = "7f88c363a677de34be006d81b52681105c531b0c7bce52643e6150ac653b2d20"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/de_de.json"
-hash = "044bb9111f6eef35d3cce3d35ce4ddee405a3235b92a61eb39aaa4109628a36c"
+hash = "1994c43517d0eec967a322b13fbc065ac1d81b3eb1aa5855919cc7ffb56dd8e5"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/en_us.json"
-hash = "349bc5a3f9e51d1efed1fc3180d82f811a5821dc1985ac4db6438302b9a27c99"
+hash = "22b5a6be7ca5a4ed74bd1c0f55635f0b48fada06e2f2b5ad3a4c6a6cc74dc1ef"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/es_es.json"
-hash = "eeb29edf2f99b03f218ffae45f390246ef0e8c5582a1d685ff31ff26e26216f9"
+hash = "20d6787a75e7ef66f220d6c0ea4c106b6f7f58eb01790a9e5ba4a3dd16085b5e"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/fr_fr.json"
-hash = "f20297430783a458d3115da1245912940d969d971477c86b0e9935501f9d6f53"
+hash = "c399788fb9beb8b7a1f00937836c8af33fc0143870c7874d85163c2f09c671b7"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/it_it.json"
-hash = "b45d61542cb9ddfcf6af46bf0f0bb82bc1f7efa8f65554365e86ad9cf0edf35b"
+hash = "133dc9c2bf473cd4cefb407ba394e2e825b3913de832ef787ee5d99e7c576d2b"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/ja_jp.json"
-hash = "4a658f0273adaace2c547593d34f3bdc62271940edf0f80d5f89d63f0f24a7ae"
+hash = "45781f9a42af7e0673f0e3fa6f6682dfebe51c1e7bb9889139c495a131a2fd29"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/ko_kr.json"
-hash = "197faf08d58f4ef749ae0d69833233f3173f34bcf31ef04310c3367d8965af57"
+hash = "93350fda88882ef5f7b46d5b12a299954a2de6836d89d2ae48f0d31908b9b288"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/pl_pl.json"
-hash = "ee3d59a867688c2ce93bf0adb34843d4bd55a242e8ea9e020585b78dffdaedda"
+hash = "0a109844a1f3078b280053f2ad657eff2e149806285b5792031c12d7e2bd20ba"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/pt_br.json"
-hash = "9f0761f067152ba8ff62e10539a531dc6d9ea4d0d6f3e45f35767d12a1df406d"
+hash = "3f14eaeb037d258286517a396163d54bb3b516a8dc63e5fe93cacdcabd3e199c"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/ru_ru.json"
-hash = "4e67484245c05f7f0972db89b828bb581ad0ad560fd79e53aaa36f794a32d148"
+hash = "8f9cc8f4891629a54eea7595a54400ebc972ac9dbbba7cdfe948bb4db084ff6a"
 
 [[files]]
 file = "kubejs/assets/dune_peuples/lang/zh_cn.json"
-hash = "bce2b5dbd59ace6cb2360aa6af6918068c324be7caa7a8773ef81d31678d68a3"
+hash = "c823af8abbf6d873a886c4836c02d50564abeabb43210f955ce70d0f1ac2e591"
 
 [[files]]
 file = "kubejs/assets/dune_quests/lang/de_de.json"
@@ -10589,6 +10637,22 @@ file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/healermale1_w
 hash = "67867d1ccaec20a271159ea2cd88b2e81ae37c0819e98ae057b7b0d0897763f4"
 
 [[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/kaitainguardmale1_a.png"
+hash = "137e9fcb60b329f936e0c9a4ac76608c4d55e7bf5a4177275502bd756c24e11e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/kaitainguardmale1_b.png"
+hash = "059d4fce26e0c4633f042128f0c98deaa73c5452b9c511662b3e705014394a6e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/kaitainguardmale1_d.png"
+hash = "5372e951472baf7e4184688ba3beba4e7da003edd3c035b13fef291f5db1d82c"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/kaitainguardmale1_w.png"
+hash = "f0b5974d296f7475c504a09e92c3a2016c2bd99b010eb5ece1b67b5c69f52f2d"
+
+[[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/knightfemale1_a.png"
 hash = "7ef02bc46b88c5f727c06f8e71e8e20c384c480497ee06e81ce0a23c62fb2bbc"
 
@@ -10939,6 +11003,22 @@ hash = "815d3b18feccf88c677fc6f214fd0daacab68c77855fea255c0e80d4d37d9585"
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/rabbitherdermale1_w.png"
 hash = "81b163e371c7e8fb122496a0de693b7112ef0b07e6eab1d50b7e385fa93a44ba"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/salusaguardmale1_a.png"
+hash = "697ff74fa90cf1a6e4fa782ab478d702acc1ce123555176b709801ff341f7b4b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/salusaguardmale1_b.png"
+hash = "4c2126ea41622989f0a3e0db3a6620312dbaaa7bafc5b6f3546cd0ab74e73ea3"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/salusaguardmale1_d.png"
+hash = "af5ca07b62bd1bb191841b539309fd164172bed05b8cce13bea1460ef8b6916f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/salusaguardmale1_w.png"
+hash = "dcad6a8001cf4da1a5eeb8f22575784803b31027911218d559b6be5d0121c47f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/corrino/settlerfemale1_a.png"
@@ -18670,7 +18750,7 @@ hash = "3614a5f08289702c8c3628736c1af9ec7918cb457343488ec07ed43ed81f0c07"
 
 [[files]]
 file = "kubejs/server_scripts/dune_camps.js"
-hash = "660c50b57f84f807657772aa5b229378120ebb2706d091923602cfa0055b43c1"
+hash = "6f002674af6671951015541727b44f1363ced97f83235630464630720c830718"
 
 [[files]]
 file = "kubejs/server_scripts/dune_case.js"
@@ -19302,7 +19382,7 @@ hash = "d265840ff8d9aa7dfa8a37d48c7cb3be452f36f26fc7f0304aad8b98bb1a4894"
 
 [[files]]
 file = "kubejs/server_scripts/dune_salusa.js"
-hash = "3f3a8f071373287164e8e26c30a26edda9d831fbd29bbd9a478fcf885665802a"
+hash = "0555f2cb7218f81abfdc18b2752c65b000e19de84e6977e380555cbc4e447bb1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_salusa_engine.js"
@@ -19650,7 +19730,7 @@ hash = "1e7b4cb56e399c71e2cf980845a8930ced7b5d1453cacc98a4e968aac3097e68"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_armures.js"
-hash = "f87eba1b9c0072932c1e9e4a8ed5770d45178ec2051f7e8e67a9e20efa403ca4"
+hash = "4650de3ed262715ef27952f7118dee445daf6ef67a81babfa2471bb947d38d57"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_breakers_items.js"

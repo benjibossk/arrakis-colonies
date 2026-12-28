@@ -10,8 +10,8 @@ const SLS_AWAY = 86400000          // a run nobody has come back to for a day is
 const SLS_FOES = {
   hunter: { look: 'corrino/forester', hp: 24, hit: 4 },
   prisoner: { look: 'corrino/miner', hp: 20, hit: 3 },
-  sardaukar: { look: 'corrino/guardsardaukar', hp: 0, hit: 5 },
-  operator: { look: 'corrino/guardsardaukar', hp: 40, hit: 3 },
+  sardaukar: { look: 'corrino/salusaguard', hp: 0, hit: 5 },
+  operator: { look: 'corrino/salusaguard', hp: 40, hit: 3 },
   head: { look: 'corrino/blacksmith', hp: 0, hit: 6 }
 }
 const slsMem = { foes: {}, keys: null, said: {} }
