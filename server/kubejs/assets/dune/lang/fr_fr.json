@@ -8367,7 +8367,7 @@
   "dune.sge.block.kind": "Seulement de simples blocs de construction ici : rien qui s'ouvre, tombe, brûle ou contient des objets.",
   "dune.sge.block.ground": "Seuls les blocs posés sur ce terrain peuvent être repris.",
   "dune.wtl.held": "Le canal tient : %s blocs à l'abri. Le ver tourne à son bord. Le sable à l'intérieur ne donne pas d'épice.",
-  "dune.wtl.open_at": "Ouvert : l'eau a une brèche à %s blocs au %s (x %s, z %s).",
+  "dune.wtl.open_at": "Ouvert : l'eau a une brèche à %s blocs, direction %s (x %s, z %s).",
   "dune.wtl.state.open": "Ouvert : on peut sortir à pied sec, ou la boucle est trop large.",
   "dune.wtl.state.nowater": "Pas d'eau autour. Creusez un canal tout autour du chantier, remplissez-le et gardez une pompe mécanique en marche. Boucle de 63 blocs de large au plus.",
   "dune.wtl.state.small": "Trop petit : le canal doit abriter au moins 25 blocs secs.",
