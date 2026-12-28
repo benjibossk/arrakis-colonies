@@ -1654,3 +1654,35 @@ slabs and other partial blocks stop it like full blocks.
 **One hit on a boss** (Warden, champions, battle commander, captains) takes at most 25 before armour. By the vanilla formula, a mace with Density V after a fall of 30 blocks does more than 150 and could end the Warden (300) in two blows and a solo champion (150) in one. A netherite sword with Sharpness V does about 16 on a critical hit and is not touched.
 
 **Slow Blade** (`dune:slow_blade`, swords): +2 damage on a slow blow through a shield, and the Warden counts the blow twice. Not in the enchanting table: the Warden gives the book to each fighter while the switch is on.
+
+## The contest of the Landsraad (built, not seen in the game yet)
+
+Closed until `/dune_landsraad on`. A player draws a brief: one function, one ground (sand, rock, uneven) and one pair of constraints. They mark a plot of at most 16 x 16, build, and ask for an inspection; the game names what is missing and shows where. Works are judged with the measures of the commissions (`dune_commission_engine.js`), plus one for height. Scripts: `dune_lct_engine.js` (rules), `dune_lct.js` (game), texts written by `tools/landsraad_text.py`, test `tools/test_landsraad.js`.
+
+| Function | Required |
+| --- | --- |
+| Lodging | 4 beds, each reachable and under a roof |
+| Cistern | a closed store room, reachable, water held |
+| Garden | 12 plants in the morning sun, each near water |
+| Hall | 8 seats that see the speaker, 1 to 3 doors |
+| Watch post | lookout 8 up, roofed, with a stair |
+| Shelter | two ways out, room for 8, roofed heart |
+| Storehouse | 3 crates, one door |
+| Sheltered court | 24 calm blocks under open sky, at least 40 blocks laid |
+
+| Pair | The two that get in each other's way |
+| --- | --- |
+| Low | under 5 high, but at least 140 blocks |
+| Tall | at least 6 high, but at most 180 blocks |
+| Court | a calm court of 16, but at most 240 blocks |
+| Stone | no wood and no metal |
+| Dim | no glass, at most one lamp |
+
+35 briefs can be drawn. Low and tall exclude each other, so no single building passes everything; the next brief drawn always changes function and pair and refuses the last accepted work as it stands.
+
+- **Alone or two.** A second player may answer the same brief (`join <number>`). The better measure wins 60 solari (30 each when equal), fewer blocks breaking a tie. No vote. A winner who is away is paid at the next login.
+- **Pay.** Per player and function: 120, 60, 30 solari, then nothing, and no bonus either.
+- **Ground.** Never in another's colony or claim, over another's plot or a commission plot, or over a building that already stands. No block is changed by the game.
+- **Cost on the server.** A plot is read in slices, one at a time on the whole server.
+- **Time, computed not measured.** 8 functions x (1 + 0.5 + 0.25) = 14 paid games x 43 min (planned average of the 14 commission cards) x 0.46 = 4.6 h probable for a builder, 1.7 h low. Recent campaigns reached only 10 to 24 % of their plan, so the probable figure may still be twice too high.
+- **Not seen in the game.** The test builds every brief in a simulated world. The reading of colony and claim ownership has not been tried against the real mods; if it cannot be read, the plot is refused. A commission marked later over a contest plot is not stopped at marking; the hand-in of the contest is then refused.
