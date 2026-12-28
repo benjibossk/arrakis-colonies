@@ -19062,7 +19062,7 @@ hash = "763348eb59f068eef0bbc919ae09c180166975322fb579c775178f6152db32d4"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_land_polar.js"
-hash = "96c955eef431ef1358454b4f516bc20c792d717dd1a66be9a0d6ff5227f484bb"
+hash = "62df9c47f743eb0e0a86448bfa4ce36c7e9951b1df8965ce4c7a04304d26c4a4"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_land_tabr.js"
@@ -19082,7 +19082,7 @@ hash = "a61c2170e13cfcab913004c3a58a844f01d15cedc711b6ee4c1d08734eaf4ecf"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_wild.js"
-hash = "9d39c820c0036cafa2bb3919434104fb98bc2dadfee22158804ba12529fe3539"
+hash = "20f2a5b2433cb934580d16f9e318f0ff7229c836364c976d0fca94fd677b3c11"
 
 [[files]]
 file = "kubejs/server_scripts/dune_late_faces.js"
