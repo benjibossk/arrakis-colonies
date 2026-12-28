@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ProjectileWeaponItem;
@@ -17,6 +18,7 @@ import java.util.regex.Pattern;
 /** Un soldat sur quelques-uns porte l'etendard de sa Maison dans la main gauche ; toujours le meme (UUID). */
 class CouchePorteDrapeau<T extends LivingEntity, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
     private static final Pattern GARDE = Pattern.compile("citizen/([^/]+)/(?:knight|guard|archer)\\w*\\d");
+    private static final Pattern SOLDAT = Pattern.compile("(?:knight|guard|\\w*officer)\\w*");
     private final String maison;
     private final int unSur;
 
@@ -37,6 +39,17 @@ class CouchePorteDrapeau<T extends LivingEntity, M extends HumanoidModel<T>> ext
         };
     }
 
+    /**
+     * Troops and raiders are soldiers by their type (the pirates of a camp wear the "citizen" dress);
+     * anybody else with a House marker, villager or citizen, only by the job of the marker.
+     */
+    private static boolean soldat(LivingEntity e, String marque) {
+        var id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
+        if (id.getNamespace().equals("dune_creatures")) return true;
+        if (id.getNamespace().equals("minecolonies") && !id.getPath().equals("citizen") && !id.getPath().equals("visitor")) return true;
+        return SOLDAT.matcher(marque.substring(marque.indexOf('/') + 1)).matches();
+    }
+
     @Override
     public void render(PoseStack pose, MultiBufferSource buf, int light, T e, float swing, float amount,
                        float partial, float age, float yaw, float pitch) {
@@ -45,6 +58,7 @@ class CouchePorteDrapeau<T extends LivingEntity, M extends HumanoidModel<T>> ext
         if (PnjRenderer.tireur(e) || e.getMainHandItem().getItem() instanceof ProjectileWeaponItem) return;
         // la marque de Maison des pillards de camp et des patrouilles prime sur la Maison du type de raid
         String marque = PnjRenderer.marque(e);
+        if (marque != null && !soldat(e, marque)) return;
         String m = marque != null ? normaliser(marque.substring(5, marque.indexOf('/'))) : maison;
         if (m == null) {
             ResourceLocation tex = getTextureLocation(e);
