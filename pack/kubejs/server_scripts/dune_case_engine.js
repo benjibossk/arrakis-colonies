@@ -13,8 +13,18 @@ const CASE_MOTIVES = ['greed', 'fear', 'blackmail']
 const CASE_MOVES = ['seeker', 'gift', 'poison', 'cargo', 'hostage', 'blade']
 const CASE_CLASSES = ['metal', 'table', 'hand']
 const CASE_PLACES = ['terrace', 'cistern', 'stable']   // one for each class: where his last move will be made
-const caseClassOf = move => CASE_CLASSES[Math.floor(CASE_MOVES.indexOf(move) / 2)]
-const casePlaceOf = move => CASE_PLACES[CASE_CLASSES.indexOf(caseClassOf(move))]
+// the second war (dune_whisper_engine.js): six moves more, told apart by the seed, so that every older draw stays the same
+const CASE_SECOND = 1000000000
+const CASE_MOVES2 = ['forgery', 'gossip', 'relief', 'water', 'contract', 'double']
+const CASE_CLASSES2 = ['word', 'service', 'face']
+const CASE_PLACES2 = ['archive', 'gatehouse', 'market']
+const caseSecond = seed => seed >= CASE_SECOND
+const caseMovesOf = seed => caseSecond(seed) ? CASE_MOVES2 : CASE_MOVES
+const casePlacesOf = seed => caseSecond(seed) ? CASE_PLACES2 : CASE_PLACES
+const caseClassOf = move => CASE_MOVES2.indexOf(move) >= 0 ? CASE_CLASSES2[Math.floor(CASE_MOVES2.indexOf(move) / 2)] : CASE_CLASSES[Math.floor(CASE_MOVES.indexOf(move) / 2)]
+const casePlaceOf = move => CASE_MOVES2.indexOf(move) >= 0 ? CASE_PLACES2[CASE_CLASSES2.indexOf(caseClassOf(move))] : CASE_PLACES[CASE_CLASSES.indexOf(caseClassOf(move))]
+// the third and fourth campaigns, and the last of the second war, declare no means
+const caseHidden = camp => camp.n == 3 || camp.n == 4 || camp.n >= 7
 
 // Park and Miller: exact in doubles, the same in Rhino and in Node
 function caseRandom(seed) {
@@ -33,7 +43,7 @@ function caseShuffle(rnd, list) {
 // the habit of one campaign: what he buys his traitor with, and the move he likes
 function caseHabit(seed) {
   let rnd = caseRandom(seed * 31 + 7)
-  return { motive: casePick(rnd, CASE_MOTIVES), move: casePick(rnd, CASE_MOVES) }
+  return { motive: casePick(rnd, CASE_MOTIVES), move: casePick(rnd, caseMovesOf(seed)) }
 }
 
 const caseFits = (person, clue) => person[clue.trait] == clue.val
@@ -50,7 +60,7 @@ function caseDraw(seed, k) {
   // one case in three breaks the habit of the move
   let odd = Math.floor(caseRandom(seed * 17 + 3)() * CASE.cases)
   let rnd = caseRandom(seed * 1009 + k * 131 + 11)
-  let move = k == odd ? casePick(rnd, CASE_MOVES.filter(m => m != habit.move)) : habit.move
+  let move = k == odd ? casePick(rnd, caseMovesOf(seed).filter(m => m != habit.move)) : habit.move
   for (let t = 0; t < 4000; t++) {
     let people = CASE_ROLES.map(role => {
       let p = { role: role, motive: casePick(rnd, CASE_MOTIVES) }
@@ -104,7 +114,7 @@ function caseSpend(run, what, i) {
     if (run.hours < 1) return 'hours'
     run.asked.push(i)
   } else {
-    if (run.guards.indexOf(i) >= 0 || run.guards.length >= CASE.guards || CASE_MOVES.indexOf(i) < 0) return 'guard'
+    if (run.guards.indexOf(i) >= 0 || run.guards.length >= CASE.guards || (CASE_MOVES.indexOf(i) < 0 && CASE_MOVES2.indexOf(i) < 0)) return 'guard'
     if (run.hours < CASE.guardCost) return 'hours'
     run.guards.push(i)
     run.hours -= CASE.guardCost
@@ -119,7 +129,8 @@ function caseSpend(run, what, i) {
 // slipped: the right one accused, a Face Dancer nobody unmasked.
 function caseJudge(camp, run, how, i, met, slipped) {
   let d = caseDraw(camp.seed, camp.k), habit = caseHabit(camp.seed), right = i == d.culprit
-  let guarded = run.guards.indexOf(d.move) >= 0 || met === true
+  // in the second war a guard only helps the play: the move is stopped by hand or not at all
+  let guarded = (!caseSecond(camp.seed) && run.guards.indexOf(d.move) >= 0) || met === true
   let out = { right: right, how: how, move: d.move, culprit: d.culprit, landed: false, stopped: false, pay: 0, motive: false, habitMove: false, grudge: null }
   if (met !== undefined) { out.landed = !guarded; out.stopped = guarded }
   else if (!(right && how == 'accuse')) { out.landed = !guarded; out.stopped = guarded }
