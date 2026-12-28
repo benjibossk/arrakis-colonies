@@ -2,17 +2,18 @@
 import sys
 import filmtest as F, place_tleilax_lab as P, test_waterworks as T
 
-SPEC = {'start': (13, 1, 22), 'ground': 1, 'doors': 6, 'share': .9, 'sealed': True, 'rooms': {
+SPEC = {'start': (13, 1, 26), 'ground': 1, 'doors': 6, 'share': .9, 'sealed': True, 'rooms': {
     'the airlock': (13, 1, 19), 'the corridor': (13, 1, 14), 'the vat room': (11, 1, 6), 'the catwalk': (13, 5, 6),
     'the control post': (23, 1, 6), 'the pump room': (3, 1, 6), 'the cold store': (5, 1, 16), 'the care room': (20, 1, 16)}}
 
 
 def seal(c, at):
-    for y in (1, 2): c[at(13, y, 20)] = 'create:industrial_iron_block'
+    for y in (1, 2): c[at(13, y, 22)] = 'create:industrial_iron_block'
 
 
 def hole(c, at):
-    for y in (1, 2): c[at(0, y, 16)] = 'minecraft:air'
+    for x in (-2, -1, 0):
+        for y in (1, 2): c[at(x, y, 16)] = 'minecraft:air'
 
 
 def open_vats():
