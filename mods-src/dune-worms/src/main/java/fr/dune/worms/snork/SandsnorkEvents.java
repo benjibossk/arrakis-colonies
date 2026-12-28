@@ -1,6 +1,8 @@
 package fr.dune.worms.snork;
 
 import fr.dune.worms.DuneWorms;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.UseAnim;
@@ -46,10 +48,20 @@ public final class SandsnorkEvents {
         if (event.getSource().is(DamageTypes.IN_WALL) && SandsnorkEntity.buried(event.getEntity())) event.setCanceled(true);
     }
 
-    /** The worm, a blast, a blade: whatever hurts throws them out. */
+    /**
+     * The worm, a blast, a blade: a blow from outside throws them out. Thirst, heat, hunger or poison hurt without
+     * betraying anybody: the sand is a shelter, not a cure.
+     */
     @SubscribeEvent
     public static void hurt(LivingDamageEvent.Post event) {
-        if (SandsnorkEntity.buried(event.getEntity())) event.getEntity().stopRiding();
+        if (SandsnorkEntity.buried(event.getEntity()) && blow(event.getSource())) event.getEntity().stopRiding();
+    }
+
+    private static boolean blow(DamageSource source) {
+        return source.getEntity() != null || source.getDirectEntity() != null || source.getSourcePosition() != null
+                || source.is(DamageTypeTags.IS_EXPLOSION)
+                // the worm's own damage names no entity
+                || source.typeHolder().unwrapKey().map(k -> k.location().getNamespace().equals(DuneWorms.MODID)).orElse(false);
     }
 
     /** The ambush: the blow is struck from outside, with its strength. */
