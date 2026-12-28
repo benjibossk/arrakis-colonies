@@ -46,6 +46,18 @@
 			y: -1.0d
 		}
 		{
+			dependencies: ["1C571F1A6C925D18"]
+			id: "1EB588F5431E9572"
+			rewards: [
+				{ count: 4, id: "7A01BC47B8FE7CF3", item: { count: 1, id: "dune:plasteel_sheet" }, type: "item" }
+			]
+			tasks: [
+				{ id: "1BC224C3727BD38D", item: { count: 1, id: "dune:house_shield" }, type: "item" }
+			]
+			x: 6.0d
+			y: 1.0d
+		}
+		{
 			dependencies: ["7430BDEA390E016B"]
 			id: "1C571F1A6C925D18"
 			rewards: [

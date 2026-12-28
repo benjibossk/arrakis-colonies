@@ -11,7 +11,7 @@
 	chapter.2BAD79FE909EF4D6.title: "Przemytnicy: woda i milczenie"
 	chapter.2E018DB27409472D.title: "Woda to życie"
 	chapter.354724E76B83927B.title: "Przysięga"
-	chapter.3B5DD82A1C756A44.title: "Katastrofa"
+	chapter.3B5DD82A1C756A44.title: "Pierwsze kroki"
 	chapter.3E2C211B44A2F821.title: "Obozy wojenne"
 	chapter.4052A12E6F8FCC7E.title: "Pierwsza kolonia"
 	chapter.4310E3E7A5890265.title: "Poza Arrakis"
@@ -27,7 +27,7 @@
 	chapter.6ADD8CC0DB0289A8.chapter_subtitle: ["Historia: Ród Atreidów. Przyjaciele mogą pomóc."]
 	chapter.6ADD8CC0DB0289A8.title: "Atreidzi: Zatrute lenno"
 	chapter.7FFDF3A2223D8096.title: "Pierwszy obóz"
-	quest.00FBE79AA2B45007.quest_desc: ["Atrydzi są rozbici, a Carthag znów jest stolicą Arrakis. Odbudujcie je: żelazo, żelazo i jeszcze więcej żelaza."]
+	quest.00FBE79AA2B45007.quest_desc: ["Atreidzi są rozbici, a Carthag znów jest stolicą Arrakis. Odbudujcie je: żelazo, żelazo i jeszcze więcej żelaza."]
 	quest.00FBE79AA2B45007.title: "Carthag"
 	quest.01B9F9FE7723AE67.quest_desc: ["Każda kropla, która opuszcza ciało, może wrócić do plemienia. Trzymajcie butelki na odzyskaną wodę."]
 	quest.01B9F9FE7723AE67.title: "Odzyskana woda"
@@ -119,7 +119,9 @@
 	quest.1DECA7254C70170D.title: "Sztandar Imperium"
 	quest.1E6E21707B191CDB.quest_desc: ["Stary Mistrz Asasynów jest jeńcem Barona, który go otruł i po kropli wydziela mu odtrutkę. Zróbcie to, czego uczył: policzcie oczy wroga, a potem je zamknijcie. Uciszcie łuczników z obozu Harkonnenów."]
 	quest.1E6E21707B191CDB.title: "Thufir Hawat, mentat"
-	quest.1F6A1C24986688C2.quest_desc: ["Złóż ornitopter z Create Aeronautics (plan w księdze drużyny). Jeden pilot, jeden pasażer."]
+	quest.1EB588F5431E9572.quest_desc: ["Stwórzcie projektor. Przystawcie obracający się wał z Create do jednej ściany i kliknijcie: pole zatrzymuje strzały i pociski w obie strony; powolne ostrza przechodzą. Laser nie może go dotknąć. Na piasku jego szum przyzywa czerwia."]
+	quest.1EB588F5431E9572.title: "Tarcza Domu"
+	quest.1F6A1C24986688C2.quest_desc: ["Złóżcie ornitopter z Create Aeronautics: potrzebne są inteligentne śmigła i asembler fizyczny, odblokowywane przez schematy. Jeden pilot, jeden pasażer."]
 	quest.1F6A1C24986688C2.title: "Ornitopter"
 	quest.20EDC41CD8F85DAF.quest_desc: ["Bratanek Barona chce zwycięstwa do pokazania na Giedi Prime. Powalcie kapitana obozu Atreidów."]
 	quest.20EDC41CD8F85DAF.title: "Trofeum Feyda-Rauthy"
@@ -225,7 +227,7 @@
 	quest.4AA5E6285201C4B0.title: "Arena na Giedi Prime"
 	quest.4BA1C86E8D1278FA.quest_desc: ["Czerw podąża za wibracjami. Stukacz odciąga go od ciebie."]
 	quest.4BA1C86E8D1278FA.title: "Stukacz"
-	quest.4BBDF8B95D80CDBA.quest_desc: ["Twoja fregata rozbiła się na Arrakis. Trzymajcie się razem: na Diunie przeżywa się w grupie. Podnieś garść piasku, by się rozejrzeć."]
+	quest.4BBDF8B95D80CDBA.quest_desc: ["Jesteście na Diunie. Trzymajcie się razem: tu przeżywa się w grupie. Na Arrakis podnieście garść piasku, by się rozeznać."]
 	quest.4BBDF8B95D80CDBA.title: "Rozbitkowie"
 	quest.4BE9131DD01C3873.quest_desc: ["Najpierw władza nad ciałem, potem nad ostrzem. Ostrze i tak miejcie przy sobie."]
 	quest.4BE9131DD01C3873.title: "Niezwykła sztuka walki"
@@ -237,6 +239,8 @@
 	quest.4C803F6E0D511780.title: "Harkonnen na tronie"
 	quest.4D86A801E9B36E3B.quest_desc: ["Stare, starannie zasiane legendy otwierają drzwi siczy. Zapalcie lampy z przepowiedni."]
 	quest.4D86A801E9B36E3B.title: "Missionaria Protectiva"
+	quest.4E3938C254E0F246.quest_desc: ["Wystawcie drużynę (/dune_company) i poprowadźcie ją w bitwie na froncie do końca. To, co żołnierz naprawdę tam robi, może dać mu imię. /dune_vet pokazuje waszych ludzi: wysłuchajcie ich historii i zdecydujcie o ich losie."]
+	quest.4E3938C254E0F246.title: "Imię wśród ludzi"
 	quest.4E3CAF1B17296CDA.quest_desc: ["Gdy Ród szykuje atak, na pustyni czeka skład. Napełnij go, rozstaw żołnierzy rozkazami mobilizacji, zaatakuj i wygraj bitwę. Wpisz /dune_front, aby przeczytać plan."]
 	quest.4E3CAF1B17296CDA.title: "Front"
 	quest.4E713A32DE4618B1.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
@@ -265,7 +269,7 @@
 	quest.523846F6787FE0E2.title: "Obóz zaopatrzeniowy"
 	quest.524461CDE1B45518.quest_desc: ["Powiadają, że Gurney Halleck uszedł z życiem wraz z garstką ludzi. Jego lekcje zostały: tarcza odbija szybki cios, więc ostrze musi nadejść cierpliwie. Przynieście tarczę i miecz."]
 	quest.524461CDE1B45518.title: "Lekcje Gurneya Hallecka"
-	quest.52EC49A887FDB1B3.quest_desc: ["Sześć potęg walczy o Arrakis. Przysięgnijcie wierność TYLKO JEDNEJ: przysięga otwiera jej historię i zamyka pozostałe. Fremeni, Atreidzi, Harkonnenowie, Corrino, Przemytnicy albo Bene Gesserit.", "Aby złożyć przysięgę, otwórz Ród, zaznacz jego przysięgę, a potem kliknij sztandar w Nagrodach. Przysięga jest ostateczna.", "Nie spiesz się: w pobliżu wraku nic cię nie zrani, dopóki nie złożysz przysięgi."]
+	quest.52EC49A887FDB1B3.quest_desc: ["Sześć potęg walczy o Arrakis: Fremeni, Atreidzi, Harkonnenowie, Corrino, Przemytnicy i Bene Gesserit. Swoją wybraliście na ekranie sztandarów przy pierwszym przybyciu. To była wasza przysięga i otworzyła waszą historię.", "Atreidzi, Harkonnenowie, Corrino i Bene Gesserit najpierw widzą swój świat; Fremeni i Przemytnicy zaczynają na Arrakis. Te strony przypominają, co daje każdy Ród.", "Nie ma tu nic do zaznaczania. Przysięga jest ostateczna: zaznaczenie innego Rodu zostaje odrzucone."]
 	quest.52EC49A887FDB1B3.title: "Sześć dróg"
 	quest.534BE495F6FD660B.quest_desc: ["Wsiądź na darmowy statek na Arrakis: kliknij przycisk na czacie albo zapytaj przy ladzie Gildii. Możesz odlecieć od razu albo najpierw się rozejrzeć. Członek drużyny, który już mieszka na Arrakis, może cię przyjąć."]
 	quest.534BE495F6FD660B.title: "Statek na Arrakis"
@@ -335,7 +339,7 @@
 	quest.6F46A2B2E7F60FA1.title: "Założenie kolonii"
 	quest.6F75A7446E12D4BD.quest_desc: ["Więzienna planeta Imperatora, gdzie kuje się Sardaukarów. Terminal Gildii wskazuje tam najbliższe miejsce: plac apelowy albo więzienie. Idźcie uzbrojeni, nikt was nie powita."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
-	quest.6FD050087327BEE9.quest_desc: ["Zróbcie żelazny kilof. Piasek kryje mało żelaza: więcej dają wrak, karawany i obozy wojenne."]
+	quest.6FD050087327BEE9.quest_desc: ["Zróbcie żelazny kilof. Piasek kryje mało żelaza: więcej dają karawany i obozy wojenne."]
 	quest.6FD050087327BEE9.title: "Prowizoryczne narzędzia"
 	quest.700B4778008F7649.quest_desc: ["Każda kropla się liczy. Szklana butelka i włókno plastikowe dają pierwszy literjon."]
 	quest.700B4778008F7649.title: "Literjon"
@@ -355,6 +359,8 @@
 	quest.736808AB58194CBD.title: "Zielone wzgórza Kaladanu"
 	quest.7369394739AAADDE.quest_desc: ["Każdego dnia twój Ród wydaje rozkaz: zapasy albo atak. Przeczytaj go przez /dune_war i wykonaj jeden."]
 	quest.7369394739AAADDE.title: "Pierwszy rozkaz"
+	quest.7408232F611588FB.quest_desc: ["Otwórzcie kantor CHOAM (/dune_choam) i naciśnijcie [Arbitraż]. Przyjmijcie na otwartym piasku sprawę między dwoma Rodami, przeczytajcie rejestr, zbadajcie teren, przepytajcie ludzi i wydajcie wyrok. Trafny wyrok jest płatny, raz za każdą sprawę."]
+	quest.7408232F611588FB.title: "Rozjemca"
 	quest.7430BDEA390E016B.quest_desc: ["Metal Imperium. Rafinujcie rudę wspólnie — to trochę trwa."]
 	quest.7430BDEA390E016B.title: "Plastal"
 	quest.744BD355C84F3DB2.quest_desc: ["Zgromadźcie dużo przyprawy i wdychajcie ją razem."]

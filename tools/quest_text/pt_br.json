@@ -1,12 +1,12 @@
 {
- "c00": "A Queda",
+ "c00": "Primeiros passos",
  "c00/wake": [
   "Sobreviventes",
-  "Sua fragata caiu em Arrakis. Fiquem juntos: em Duna, só se sobrevive em grupo. Pegue um pouco de areia para se orientar."
+  "Vocês estão em Duna. Fiquem juntos: aqui se sobrevive em grupo. Já em Arrakis, peguem um pouco de areia para se orientar."
  ],
  "c00/tools": [
   "Ferramentas improvisadas",
-  "Façam uma picareta de ferro. A areia esconde pouco ferro: os destroços, as caravanas e os acampamentos de guerra dão mais."
+  "Façam uma picareta de ferro. A areia esconde pouco ferro: as caravanas e os acampamentos de guerra dão mais."
  ],
  "c00/shade": [
   "Fora do sol",
@@ -20,9 +20,9 @@
  "c00s/o_info": [
   "Seis caminhos",
   [
-   "Seis poderes disputam Arrakis. Jurem lealdade a UM só: o juramento abre a história dele e fecha as outras. Fremen, Atreides, Harkonnen, Corrino, Contrabandistas ou Bene Gesserit.",
-   "Para jurar, abra uma Casa, marque o juramento dela e clique no estandarte em Recompensas. Um juramento é definitivo.",
-   "Não tenha pressa: perto dos destroços, nada pode ferir você até que tenha jurado."
+   "Seis poderes disputam Arrakis: Fremen, Atreides, Harkonnen, Corrino, Contrabandistas e Bene Gesserit. Vocês escolheram o seu na tela dos estandartes na primeira chegada. Aquele foi o juramento, e ele abriu a sua história.",
+   "Atreides, Harkonnen, Corrino e Bene Gesserit veem primeiro o mundo natal; Fremen e Contrabandistas começam em Arrakis. Estas páginas lembram o que cada Casa traz.",
+   "Não há nada para marcar aqui. Um juramento é definitivo: marcar outra Casa é recusado."
   ]
  ],
  "c00s/o_fremen": [
@@ -230,7 +230,7 @@
  "c05": "Máquinas de Duna",
  "c05/orni": [
   "Ornitóptero",
-  "Monte o ornitóptero com o Create Aeronautics (planta no livro da equipe). Um piloto, um passageiro."
+  "Montem o ornitóptero com o Create Aeronautics: ele precisa de hélices inteligentes e de um montador físico, liberados pelos esquemas. Um piloto, um passageiro."
  ],
  "c05/harv": [
   "Colheitadeira",
@@ -842,5 +842,17 @@
   "A Água da Vida",
   "Último ato. Quando a Irmandade alcançar 60 pontos de influência na guerra, a Reverenda Madre oferecerá a vocês a Água da Vida, a bile de um verme afogado. Antes, guardem seus pertences: uma resposta errada mata. O veneno perguntará cinco vezes, e vocês terão dezoito segundos a cada vez."
  ],
- "cf_bene_gesserit/last/task": "Sobreviver à agonia da especiaria"
+ "cf_bene_gesserit/last/task": "Sobreviver à agonia da especiaria",
+ "c03/projector": [
+  "O escudo da Casa",
+  "Fabriquem o projetor. Coloquem um eixo do Create girando contra uma face e cliquem nele: o campo detém flechas e projéteis, nos dois sentidos; lâminas lentas passam. Nenhuma arma laser pode tocá-lo. Na areia, o zumbido chama o verme."
+ ],
+ "c045/arbiter": [
+  "O árbitro",
+  "Abram o balcão da CHOAM (/dune_choam) e apertem [Arbitragem]. Aceitem em areia aberta um caso entre duas Casas, leiam o registro, examinem o terreno, interroguem as pessoas e então julguem. Uma sentença correta é paga, uma vez por caso."
+ ],
+ "c08/veteran": [
+  "Um nome entre os homens",
+  "Recrutem um esquadrão (/dune_company) e conduzam-no numa batalha do front até o fim. O que um homem faz ali de verdade pode lhe valer um nome. /dune_vet mostra os seus homens: ouçam a história deles e decidam o seu futuro."
+ ]
 }

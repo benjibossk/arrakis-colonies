@@ -1,12 +1,12 @@
 {
- "c00": "Lo schianto",
+ "c00": "I primi passi",
  "c00/wake": [
   "Sopravvissuti",
-  "La tua fregata si è schiantata su Arrakis. Restate uniti: su Dune si sopravvive in gruppo. Raccogli un po' di sabbia per orientarti."
+  "Siete su Dune. Restate uniti: qui si sopravvive in gruppo. Una volta su Arrakis, raccogliete un po' di sabbia per orientarvi."
  ],
  "c00/tools": [
   "Attrezzi di fortuna",
-  "Fabbricate un piccone di ferro. La sabbia nasconde poco ferro: il relitto, le carovane e gli accampamenti di guerra ne danno di più."
+  "Fabbricate un piccone di ferro. La sabbia nasconde poco ferro: le carovane e gli accampamenti di guerra ne danno di più."
  ],
  "c00/shade": [
   "Al riparo dal sole",
@@ -20,9 +20,9 @@
  "c00s/o_info": [
   "Sei vie",
   [
-   "Sei potenze si contendono Arrakis. Giurate fedeltà a UNA sola: il giuramento apre la sua storia e chiude le altre. Fremen, Atreides, Harkonnen, Corrino, Contrabbandieri o Bene Gesserit.",
-   "Per giurare, apri una Casa, spunta il suo giuramento, poi clicca sullo stendardo sotto Ricompense. Un giuramento è definitivo.",
-   "Prenditi il tuo tempo: vicino al relitto nulla può ferirti finché non hai giurato."
+   "Sei potenze si contendono Arrakis: Fremen, Atreides, Harkonnen, Corrino, Contrabbandieri e Bene Gesserit. Avete scelto la vostra nella schermata degli stendardi al primo arrivo. Quello è stato il vostro giuramento, e ha aperto la vostra storia.",
+   "Atreides, Harkonnen, Corrino e Bene Gesserit vedono prima il loro mondo; Fremen e Contrabbandieri iniziano su Arrakis. Queste pagine ricordano ciò che porta ogni Casata.",
+   "Qui non c'è nulla da spuntare. Un giuramento è definitivo: spuntare un'altra Casata viene rifiutato."
   ]
  ],
  "c00s/o_fremen": [
@@ -230,7 +230,7 @@
  "c05": "Macchine di Dune",
  "c05/orni": [
   "Ornitottero",
-  "Assembla l'ornitottero con Create Aeronautics (progetto nel libro della squadra). Un pilota, un passeggero."
+  "Assemblate l'ornitottero con Create Aeronautics: servono eliche intelligenti e un assemblatore fisico, sbloccati dagli schemi. Un pilota, un passeggero."
  ],
  "c05/harv": [
   "Mietitrebbia",
@@ -842,5 +842,17 @@
   "L'Acqua della Vita",
   "Ultimo atto. Quando la Sorellanza raggiungerà 60 punti di influenza nella guerra, la Reverenda Madre ti offrirà l'Acqua della Vita, la bile di un verme annegato. Prima metti al sicuro i tuoi averi: una risposta sbagliata uccide. Cinque volte il veleno ti interrogherà, e ogni volta avrai diciotto secondi."
  ],
- "cf_bene_gesserit/last/task": "Sopravvivi all'agonia della spezia"
+ "cf_bene_gesserit/last/task": "Sopravvivi all'agonia della spezia",
+ "c03/projector": [
+  "Lo scudo di Casata",
+  "Fabbricate il proiettore. Mettete un albero Create in rotazione contro una faccia e cliccatelo: il campo ferma frecce e proiettili, nei due sensi; le lame lente passano. Nessun laser deve toccarlo. Sulla sabbia il suo ronzio chiama il verme."
+ ],
+ "c045/arbiter": [
+  "L'arbitro",
+  "Aprite il banco della CHOAM (/dune_choam) e premete [Arbitrato]. Prendete sulla sabbia aperta un caso tra due Casate, leggete il registro, studiate il terreno, interrogate la gente e poi giudicate. Un giudizio giusto è pagato, una volta per caso."
+ ],
+ "c08/veteran": [
+  "Un nome tra gli uomini",
+  "Arruolate una squadra (/dune_company) e guidatela in una battaglia al fronte fino in fondo. Ciò che un uomo fa davvero laggiù può valergli un nome. /dune_vet mostra i vostri uomini: ascoltate le loro storie e decidete il loro futuro."
+ ]
 }

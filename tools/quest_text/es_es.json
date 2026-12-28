@@ -1,12 +1,12 @@
 {
- "c00": "El accidente",
+ "c00": "Primeros pasos",
  "c00/wake": [
   "Supervivientes",
-  "Tu fragata se ha estrellado en Arrakis. Manteneos juntos: en Dune se sobrevive en grupo. Recoge un poco de arena para orientarte."
+  "Estáis en Dune. Manteneos juntos: aquí se sobrevive en grupo. Una vez en Arrakis, recoged un poco de arena para orientaros."
  ],
  "c00/tools": [
   "Herramientas improvisadas",
-  "Fabricad un pico de hierro. La arena esconde poco hierro: el pecio, las caravanas y los campamentos de guerra dan más."
+  "Fabricad un pico de hierro. La arena esconde poco hierro: las caravanas y los campamentos de guerra dan más."
  ],
  "c00/shade": [
   "A cubierto del sol",
@@ -20,9 +20,9 @@
  "c00s/o_info": [
   "Seis caminos",
   [
-   "Seis poderes luchan por Arrakis. Jurad lealtad a UNO solo: vuestro juramento abre su historia y cierra las demás. Fremen, Atreides, Harkonnen, Corrino, Contrabandistas o Bene Gesserit.",
-   "Para jurar, abre una Casa, marca su juramento y haz clic en el estandarte de Recompensas. Un juramento es definitivo.",
-   "Tómate tu tiempo: cerca de los restos de la nave nada puede herirte hasta que hayas jurado."
+   "Seis poderes luchan por Arrakis: Fremen, Atreides, Harkonnen, Corrino, Contrabandistas y Bene Gesserit. Elegisteis el vuestro en la pantalla de estandartes al llegar por primera vez. Ese fue vuestro juramento, y abrió vuestra historia.",
+   "Atreides, Harkonnen, Corrino y Bene Gesserit ven primero su mundo natal; Fremen y Contrabandistas empiezan en Arrakis. Estas páginas recuerdan lo que aporta cada Casa.",
+   "Aquí no hay nada que marcar. Un juramento es definitivo: marcar otra Casa se rechaza."
   ]
  ],
  "c00s/o_fremen": [
@@ -230,7 +230,7 @@
  "c05": "Máquinas de Dune",
  "c05/orni": [
   "Ornitóptero",
-  "Ensambla el ornitóptero con Create Aeronautics (plano en el libro del equipo). Un piloto, un pasajero."
+  "Ensamblad el ornitóptero con Create Aeronautics: necesita hélices inteligentes y un ensamblador físico, que desbloquean los esquemas. Un piloto, un pasajero."
  ],
  "c05/harv": [
   "Cosechadora",
@@ -842,5 +842,17 @@
   "El Agua de la Vida",
   "Último acto. Cuando la Hermandad alcance 60 puntos de influencia en la guerra, la Reverenda Madre te ofrecerá el Agua de la Vida, bilis de un gusano ahogado. Deja antes tus pertenencias: una respuesta errónea mata. Cinco veces preguntará el veneno, y cada vez tendrás dieciocho segundos."
  ],
- "cf_bene_gesserit/last/task": "Sobrevive a la agonía de la especia"
+ "cf_bene_gesserit/last/task": "Sobrevive a la agonía de la especia",
+ "c03/projector": [
+  "El escudo de la Casa",
+  "Fabricad el proyector. Poned un eje de Create girando contra una cara y haced clic en él: el campo detiene flechas y proyectiles, en ambos sentidos; las hojas lentas pasan. Que ningún fusil láser lo toque. Sobre la arena, su zumbido llama al gusano."
+ ],
+ "c045/arbiter": [
+  "El árbitro",
+  "Abrid el mostrador de la CHOAM (/dune_choam) y pulsad [Arbitraje]. Aceptad en arena abierta un caso entre dos Casas, leed el registro, examinad el terreno, preguntad a la gente y dictad sentencia. Un fallo acertado se paga, una vez por caso."
+ ],
+ "c08/veteran": [
+  "Un nombre entre los hombres",
+  "Reclutad una escuadra (/dune_company) y dirigidla en una batalla del frente hasta el final. Lo que un hombre hace allí de verdad puede darle un nombre. /dune_vet muestra vuestros hombres: escuchad su historia y decidid qué será de ellos."
+ ]
 }

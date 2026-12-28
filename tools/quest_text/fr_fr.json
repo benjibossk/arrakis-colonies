@@ -1,12 +1,12 @@
 {
- "c00": "Le crash",
+ "c00": "Les premiers pas",
  "c00/wake": [
   "Les survivants",
-  "Votre frégate s'est écrasée sur Arrakis. Restez ensemble : sur Dune, on survit en groupe. Ramassez du sable pour vous repérer."
+  "Vous voici sur Dune. Restez ensemble : ici, on survit en groupe. Une fois sur Arrakis, ramassez du sable pour vous repérer."
  ],
  "c00/tools": [
   "Outils de fortune",
-  "Fabriquez une pioche en fer. Le sable cache peu de fer : l'épave, les caravanes et les camps de guerre en donnent plus."
+  "Fabriquez une pioche en fer. Le sable cache peu de fer : les caravanes et les camps de guerre en donnent plus."
  ],
  "c00/shade": [
   "À l'abri du soleil",
@@ -20,9 +20,9 @@
  "c00s/o_info": [
   "Six voies",
   [
-   "Six puissances se disputent Arrakis. Jurez fidélité à UNE seule : votre serment ouvre son histoire et ferme les autres. Fremen, Atréides, Harkonnen, Corrino, Contrebandiers ou Bene Gesserit.",
-   "Pour prêter serment, ouvre une Maison, coche son serment, puis clique sur la bannière sous Récompenses. Un serment est définitif.",
-   "Prends ton temps : près de l'épave, rien ne peut te blesser tant que tu n'as pas prêté serment."
+   "Six puissances se disputent Arrakis : Fremen, Atréides, Harkonnen, Corrino, Contrebandiers et Bene Gesserit. Vous avez choisi la vôtre sur l'écran des bannières à votre première arrivée. C'était votre serment, et il a ouvert votre histoire.",
+   "Atréides, Harkonnen, Corrino et Bene Gesserit découvrent d'abord leur monde ; Fremen et Contrebandiers commencent sur Arrakis. Ces pages rappellent ce qu'apporte chaque Maison.",
+   "Il n'y a rien à cocher ici. Un serment est définitif : cocher une autre Maison est refusé."
   ]
  ],
  "c00s/o_fremen": [
@@ -30,8 +30,8 @@
   [
    "Difficulté : 4 sur 5, très difficile",
    "Avantages : un literjon ; des caravanes des Atréides et des contrebandiers",
-   "Handicaps : aucune arme au départ, les Harkonnen et l'Empereur te traquent",
-   "Ta Maison : un distille complet et un marteleur au départ ; chaleur, soif et vers t'épargnent le plus ; tribut plus élevé, métal plus cher",
+   "Handicaps : aucune arme au départ, les Harkonnen et l'Empereur vous traquent",
+   "Votre Maison : un distille complet et un marteleur au départ ; chaleur, soif et vers vous épargnent le plus ; tribut plus élevé, métal plus cher",
    "Pour qui : ceux qui connaissent le modpack",
    "",
    "Le peuple libre du désert. Stilgar, naib du sietch Tabr, garde le secret de l'eau et de Shai-Hulud. Les Fremen attendent le Lisan al-Gaib, celui qui changera Arrakis."
@@ -42,8 +42,8 @@
   [
    "Difficulté : 1 sur 5, facile",
    "Avantages : une épée ; des caravanes des Fremen, des contrebandiers et du Bene Gesserit",
-   "Handicaps : les Harkonnen et l'Empereur t'attaquent",
-   "Ta Maison : un piège à vent et du pain au départ ; tu supportes un peu mieux la chaleur",
+   "Handicaps : les Harkonnen et l'Empereur vous attaquent",
+   "Votre Maison : un piège à vent et du pain au départ ; vous supportez un peu mieux la chaleur",
    "Pour qui : une première partie, seul ou en groupe",
    "",
    "Le duc Leto a reçu Arrakis de l'Empereur : un cadeau empoisonné. Avec Thufir Hawat, Gurney Halleck et Duncan Idaho, tenez Arrakeen et gagnez la confiance des Fremen."
@@ -54,8 +54,8 @@
   [
    "Difficulté : 2 sur 5, normale",
    "Avantages : un pistolet dès le départ ; des caravanes de l'Empereur",
-   "Handicaps : les Fremen, les Atréides et les contrebandiers sont tes ennemis",
-   "Ta Maison : fer, charbon et plastacier au départ ; 2 cœurs de plus ; tu souffres plus de la chaleur et de la soif, et le ver t'entend plus tôt",
+   "Handicaps : les Fremen, les Atréides et les contrebandiers sont vos ennemis",
+   "Votre Maison : fer, charbon et plastacier au départ ; 2 cœurs de plus ; vous souffrez plus de la chaleur et de la soif, et le ver vous entend plus tôt",
    "Pour qui : les combattants",
    "",
    "Le baron Vladimir Harkonnen veut reprendre Arrakis et son épice à tout prix. Les Fremen vous haïront (-50) : leurs caravanes ne viendront plus."
@@ -66,8 +66,8 @@
   [
    "Difficulté : 2 sur 5, normale",
    "Avantages : une lame de Sardaukar ; des caravanes des Harkonnen et du Bene Gesserit",
-   "Handicaps : les Atréides, les Fremen et les contrebandiers te sont fermés",
-   "Ta Maison : 60 solaris au départ ; moitié moins de tribut, une amende au lieu des Sardaukar",
+   "Handicaps : les Atréides, les Fremen et les contrebandiers vous sont fermés",
+   "Votre Maison : 60 solaris au départ ; moitié moins de tribut, une amende au lieu des Sardaukar",
    "Pour qui : ceux qui aiment le pouvoir et la cour",
    "",
    "L'empereur Padishah règne par la peur de ses Sardaukar. Servez le trône du Lion d'or et que l'épice coule. Les Harkonnen sont alliés ; Atréides, Fremen et Contrebandiers sont ennemis."
@@ -78,8 +78,8 @@
   [
    "Difficulté : 3 sur 5, difficile",
    "Avantages : une lame ; des caravanes des Fremen",
-   "Handicaps : les Harkonnen et l'Empereur te traquent, peu d'amis",
-   "Ta Maison : solaris, épice et longue-vue au départ ; caravanes un quart moins chères ; un pas plus léger sur le sable",
+   "Handicaps : les Harkonnen et l'Empereur vous traquent, peu d'amis",
+   "Votre Maison : solaris, épice et longue-vue au départ ; caravanes un quart moins chères ; un pas plus léger sur le sable",
    "Pour qui : une deuxième partie, les explorateurs",
    "",
    "Marchands d'eau et passeurs d'épice des pôles et des creux, dans la lignée d'Esmar Tuek. Aucune bannière, seulement le profit et un code. Les Harkonnen et l'Empereur veulent vos têtes."
@@ -91,7 +91,7 @@
    "Difficulté : 3 sur 5, difficile",
    "Avantages : aucun ennemi ; des caravanes des Fremen, des Atréides et de l'Empereur",
    "Handicaps : aucun allié",
-   "Ta Maison : 2 literjons et de l'épice au départ ; tu supportes la chaleur ; les camps te cherchent moins ; 2 cœurs de moins",
+   "Votre Maison : 2 literjons et de l'épice au départ ; vous supportez la chaleur ; les camps te cherchent moins ; 2 cœurs de moins",
    "Pour qui : ceux qui évitent les combats",
    "",
    "La Communauté des sœurs travaille depuis des générations à une lignée et a semé des légendes chez le peuple du désert. Pas d'ennemis, pas de guerre ouverte : patience, voix et poison."
@@ -230,7 +230,7 @@
  "c05": "Les machines de Dune",
  "c05/orni": [
   "Ornithoptère",
-  "Assemblez l'ornithoptère avec Create Aeronautics (plan dans le livre d'équipe). Un pilote, un passager."
+  "Assemblez l'ornithoptère avec Create Aeronautics : il lui faut des hélices intelligentes et un assembleur physique, que les schémas débloquent. Un pilote, un passager."
  ],
  "c05/harv": [
   "Moissonneuse",
@@ -350,7 +350,7 @@
  ],
  "cf_atreides/orders": [
   "Les ordres d'Arrakeen",
-  "Trouve Arrakeen : l'agent de la Guilde sur Arrakis donne ses coordonnées. Accomplis quatre ordres pour l'officier de la grande salle, un par jour au plus. Le quatrième rapporte un bouclier Holtzman."
+  "Trouvez Arrakeen : l'agent de la Guilde sur Arrakis donne ses coordonnées. Accomplissez quatre ordres pour l'officier de la grande salle, un par jour au plus. Le quatrième rapporte un bouclier Holtzman."
  ],
  "cf_harkonnen": "Harkonnen : le poing du Baron",
  "cf_harkonnen/carthag": [
@@ -465,7 +465,7 @@
  ],
  "cf_smugglers/crate": [
   "Sans poser de questions",
-  "Prends un contrat auprès du chef des contrebandiers au spatioport d'Arrakis, puis remets la caisse scellée au contact sur une autre planète. Hors de Caladan, les troupes peuvent te fouiller."
+  "Prenez un contrat auprès du chef des contrebandiers au spatioport d'Arrakis, puis remettez la caisse scellée au contact sur une autre planète. Hors de Caladan, les troupes peuvent vous fouiller."
  ],
  "cf_smugglers/crate/task": "Livrer une caisse scellée",
  "cf_bene_gesserit": "Bene Gesserit : le long dessein",
@@ -599,44 +599,44 @@
   "L'ornithoptère",
   "Cuir et ficelle donnent une membrane d'aile. Saut pour monter, sprint pour descendre. Il survole Arrakis, jamais d'un monde à l'autre : pour cela, voyez la Guilde. Le schéma d'ornithoptère se place dans la grille de fabrication et vous reste."
  ],
- "cf_fremen/subtitle": "Histoire : Fremen. Tes amis peuvent aider.",
- "cf_atreides/subtitle": "Histoire : Maison Atréides. Tes amis peuvent aider.",
- "cf_harkonnen/subtitle": "Histoire : Maison Harkonnen. Tes amis peuvent aider.",
- "cf_corrino/subtitle": "Histoire : Maison Corrino. Tes amis peuvent aider.",
- "cf_smugglers/subtitle": "Histoire : Contrebandiers. Tes amis peuvent aider.",
- "cf_bene_gesserit/subtitle": "Histoire : Sororité du Bene Gesserit. Tes amis peuvent aider.",
+ "cf_fremen/subtitle": "Histoire : Fremen. Vos amis peuvent aider.",
+ "cf_atreides/subtitle": "Histoire : Maison Atréides. Vos amis peuvent aider.",
+ "cf_harkonnen/subtitle": "Histoire : Maison Harkonnen. Vos amis peuvent aider.",
+ "cf_corrino/subtitle": "Histoire : Maison Corrino. Vos amis peuvent aider.",
+ "cf_smugglers/subtitle": "Histoire : Contrebandiers. Vos amis peuvent aider.",
+ "cf_bene_gesserit/subtitle": "Histoire : Sororité du Bene Gesserit. Vos amis peuvent aider.",
  "c00h": "La planète natale",
  "c00h/atreides_meet": [
   "Les ordres de Caladan",
-  "Parle à l'officier Atréides, derrière le comptoir de la Guilde au port spatial de Caladan."
+  "Parlez à l'officier Atréides, derrière le comptoir de la Guilde au port spatial de Caladan."
  ],
  "c00h/atreides_ship": [
   "Le vaisseau pour Arrakis",
-  "Prends le vaisseau gratuit pour Arrakis : clique sur le bouton dans le chat, ou demande au comptoir de la Guilde. Tu peux partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut t'accueillir."
+  "Prenez le vaisseau gratuit pour Arrakis : cliquez sur le bouton dans le chat, ou demandez au comptoir de la Guilde. Vous pouvez partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut vous accueillir."
  ],
  "c00h/harkonnen_meet": [
   "Les ordres de Giedi Prime",
-  "Parle à l'officier Harkonnen, derrière le comptoir de la Guilde au port spatial de Giedi Prime."
+  "Parlez à l'officier Harkonnen, derrière le comptoir de la Guilde au port spatial de Giedi Prime."
  ],
  "c00h/harkonnen_ship": [
   "Le vaisseau pour Arrakis",
-  "Prends le vaisseau gratuit pour Arrakis : clique sur le bouton dans le chat, ou demande au comptoir de la Guilde. Tu peux partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut t'accueillir."
+  "Prenez le vaisseau gratuit pour Arrakis : cliquez sur le bouton dans le chat, ou demandez au comptoir de la Guilde. Vous pouvez partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut vous accueillir."
  ],
  "c00h/corrino_meet": [
   "La volonté de l'Empereur",
-  "Parle au Bashar Sardaukar, derrière le comptoir de la Guilde au port spatial de Kaitain."
+  "Parlez au Bashar Sardaukar, derrière le comptoir de la Guilde au port spatial de Kaitain."
  ],
  "c00h/corrino_ship": [
   "Le vaisseau pour Arrakis",
-  "Prends le vaisseau gratuit pour Arrakis : clique sur le bouton dans le chat, ou demande au comptoir de la Guilde. Tu peux partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut t'accueillir."
+  "Prenez le vaisseau gratuit pour Arrakis : cliquez sur le bouton dans le chat, ou demandez au comptoir de la Guilde. Vous pouvez partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut vous accueillir."
  ],
  "c00h/bene_gesserit_meet": [
   "La parole de l'Ordre",
-  "Parle à la Révérende Mère, derrière le comptoir de la Guilde au port spatial de Wallach IX."
+  "Parlez à la Révérende Mère, derrière le comptoir de la Guilde au port spatial de Wallach IX."
  ],
  "c00h/bene_gesserit_ship": [
   "Le vaisseau pour Arrakis",
-  "Prends le vaisseau gratuit pour Arrakis : clique sur le bouton dans le chat, ou demande au comptoir de la Guilde. Tu peux partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut t'accueillir."
+  "Prenez le vaisseau gratuit pour Arrakis : cliquez sur le bouton dans le chat, ou demandez au comptoir de la Guilde. Vous pouvez partir tout de suite ou visiter d'abord. Un coéquipier déjà installé sur Arrakis peut vous accueillir."
  ],
  "cf_atreides/home": [
   "Les vertes collines de Caladan",
@@ -842,5 +842,17 @@
   "L'Eau de Vie",
   "Dernier acte. Quand le Bene Gesserit atteint 60 points d'influence dans la guerre, la Révérende Mère vous offre l'Eau de Vie, la bile d'un ver noyé. Rangez d'abord vos affaires : une mauvaise réponse tue. Cinq fois le poison interrogera, et vous aurez dix-huit secondes à chaque fois."
  ],
- "cf_bene_gesserit/last/task": "Survivre à l'agonie de l'épice"
+ "cf_bene_gesserit/last/task": "Survivre à l'agonie de l'épice",
+ "c03/projector": [
+  "Le bouclier de Maison",
+  "Fabriquez le projecteur. Collez un arbre Create en rotation contre une face et cliquez dessus : le champ arrête flèches et obus, dans les deux sens ; les lames lentes passent. Aucun lasgun ne doit le toucher. Sur le sable, son bourdonnement appelle le ver."
+ ],
+ "c045/arbiter": [
+  "L'arbitre",
+  "Ouvrez le comptoir de la CHOAM (/dune_choam) et appuyez sur [Arbitrage]. Prenez une affaire entre deux Maisons sur le sable libre, lisez le registre, observez le terrain, interrogez les gens, puis tranchez. Un jugement juste est payé, une fois par affaire."
+ ],
+ "c08/veteran": [
+  "Un nom parmi les hommes",
+  "Levez une escouade (/dune_company) et menez-la dans une bataille du front jusqu'au bout. Ce qu'un homme y fait vraiment peut lui valoir un nom. /dune_vet montre vos hommes nommés : écoutez leur histoire et décidez de leur avenir."
+ ]
 }
