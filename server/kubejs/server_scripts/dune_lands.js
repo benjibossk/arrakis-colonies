@@ -230,7 +230,7 @@ function landsCard(s, p) {
   const add = (key, color, cmd, n) => { if (row.length) row.push(' '); row.push(dvButton('lnd.button.' + key, color, '/dune_lands ' + cmd, n === undefined ? '' : n)) }
   if (op.state == 'plan') landsPlans(s, p, op)
   else {
-    const hook = landsHook(op)
+    let hook = landsHook(op)
     p.tell(TR('lnd.now', TR(landsTx(op.land, 'plan', op.plan))).color('green'))
     let guide = hook.guide(op)
     p.tell(guide ? guide.color('gold') : TR(landsTx(op.land, 'todo', op.plan), LANDS_WIDE).color('gray'))
@@ -312,7 +312,7 @@ function landsPlan(s, p, plan) {
   op.day = warGet(s).day
   op.hands[frontId(p)] = 1
   landsPut(s)
-  landsTell(s, op.house, TR('lnd.chosen', String(p.username), TR('lnd.plan.' + plan)).color('gold'))
+  landsTell(s, op.house, TR('lnd.chosen', String(p.username), TR(landsTx(op.land, 'plan', plan))).color('gold'))
   landsCard(s, p)
   return true
 }
@@ -786,6 +786,7 @@ EntityEvents.death(e => {
   tags.forEach(t => { if (String(t).indexOf('dfg_land-') == 0) key = String(t).substring(4) })
   const part = key.split('-'), op = key ? landsGet(s).ops[part[1]] : null
   if (!op) return
+  if (part[2] == 'm') landsHook(op).died(op, e.entity, tags.contains('dune_field_theirs'))
   if (part[2] != 'm') landsHook(op).fell(op, part[2], tags.contains('dune_field_theirs'))
   else if (tags.contains('dune_field_theirs')) op.foes = Math.max(0, op.foes - 1)
   else {
@@ -807,7 +808,7 @@ ItemEvents.entityInteracted(e => {
   if (!e.target || !e.server || !e.target.getTags().contains('dune_field')) return
   let mine = false
   e.target.getTags().forEach(t => { if (/^dfg_land-.*-\d$/.test(String(t))) mine = true })
-  if (mine) { const op = landsMine(e.server, e.player); landsLater(e, (op && landsHook(op).talk) || landsTalk) }
+  if (mine) { let op = landsMine(e.server, e.player); landsLater(e, (op && landsHook(op).talk) || landsTalk) }
 })
 BlockEvents.rightClicked('minecraft:barrel', e => {
   if (!e.server || !e.player || !landsBlock(e.server, e.block)) return
