@@ -11075,7 +11075,7 @@
   "dune.spr.ferry_up": "Carryall unosi żniwiarkę. Silniki wabią czerwia: uciekaj na skałę.",
   "dune.smb.seen": "Zimna Kotlina. Przemytnicy nie zaznaczają jej na żadnej mapie: nie zabieraj niczego, co nie jest twoje.",
   "dune.smb.card": "Dostarczone skrzynie: %s. Twój udział w puli: %s solari.",
-  "dune.smb.next": "Następny dar od szefa za %s dostaw.",
+  "dune.smb.next": "Dostawy do następnego daru od szefa: %s",
   "dune.smb.share_button": "[Weź swój udział: %s solari]",
   "dune.smb.papers_button": "[Fałszywe papiery: %s solari]",
   "dune.smb.chart_button": "[Kup drogę do Zimnej Kotliny: %s solari]",

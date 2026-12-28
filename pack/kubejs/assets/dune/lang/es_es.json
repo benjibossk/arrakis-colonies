@@ -11075,7 +11075,7 @@
   "dune.spr.ferry_up": "El carryall se lleva la cosechadora. Sus motores llaman al gusano: vaya a la roca.",
   "dune.smb.seen": "La Hondonada Fría. Los contrabandistas no la ponen en ningún mapa: no te lleves nada que no sea tuyo.",
   "dune.smb.card": "Cajas entregadas: %s. Tu parte del bote: %s solaris.",
-  "dune.smb.next": "Próximo regalo del jefe dentro de %s entregas.",
+  "dune.smb.next": "Entregas hasta el próximo regalo del jefe: %s",
   "dune.smb.share_button": "[Cobrar tu parte: %s solaris]",
   "dune.smb.papers_button": "[Papeles falsos: %s solaris]",
   "dune.smb.chart_button": "[Comprar la ruta a la Hondonada Fría: %s solaris]",

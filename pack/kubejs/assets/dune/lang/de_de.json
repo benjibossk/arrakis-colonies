@@ -11075,7 +11075,7 @@
   "dune.spr.ferry_up": "Der Carryall hebt den Ernter an. Seine Triebwerke rufen den Wurm: auf den Fels!",
   "dune.smb.seen": "Die Kalte Senke. Die Schmuggler führen sie auf keiner Karte: steck nichts ein, was dir nicht gehört.",
   "dune.smb.card": "Gelieferte Kisten: %s. Dein Anteil an der Kasse: %s Solari.",
-  "dune.smb.next": "Nächstes Geschenk des Anführers in %s Lieferungen.",
+  "dune.smb.next": "Lieferungen bis zum nächsten Geschenk des Anführers: %s",
   "dune.smb.share_button": "[Anteil nehmen: %s Solari]",
   "dune.smb.papers_button": "[Gefälschte Papiere: %s Solari]",
   "dune.smb.chart_button": "[Den Weg zur Kalten Senke kaufen: %s Solari]",

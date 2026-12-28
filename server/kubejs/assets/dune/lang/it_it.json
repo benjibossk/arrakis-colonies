@@ -11075,7 +11075,7 @@
   "dune.spr.ferry_up": "Il carryall solleva la mietitrice. I motori chiamano il verme: raggiunga la roccia.",
   "dune.smb.seen": "La Conca Fredda. I contrabbandieri non la segnano su nessuna mappa: non prendere nulla che non sia tuo.",
   "dune.smb.card": "Casse consegnate: %s. La tua parte del bottino: %s solari.",
-  "dune.smb.next": "Prossimo regalo del capo tra %s consegne.",
+  "dune.smb.next": "Consegne prima del prossimo regalo del capo: %s",
   "dune.smb.share_button": "[Prendi la tua parte: %s solari]",
   "dune.smb.papers_button": "[Documenti falsi: %s solari]",
   "dune.smb.chart_button": "[Compra la via per la Conca Fredda: %s solari]",

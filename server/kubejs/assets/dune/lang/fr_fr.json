@@ -11075,7 +11075,7 @@
   "dune.spr.ferry_up": "Le porteur enlève la moissonneuse. Ses moteurs appellent le ver : gagnez la roche.",
   "dune.smb.seen": "Le Creux Froid. Les contrebandiers ne le mettent sur aucune carte : n'emportez rien qui ne soit à vous.",
   "dune.smb.card": "Caisses livrées : %s. Votre part de la caisse : %s solaris.",
-  "dune.smb.next": "Prochain cadeau du chef dans %s livraisons.",
+  "dune.smb.next": "Livraisons avant le prochain cadeau du chef : %s",
   "dune.smb.share_button": "[Prendre votre part : %s solaris]",
   "dune.smb.papers_button": "[Faux papiers : %s solaris]",
   "dune.smb.chart_button": "[Acheter la route du Creux Froid : %s solaris]",
