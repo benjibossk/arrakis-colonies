@@ -31,6 +31,8 @@ function rnkDeed(p) {
 
 // ---------- the guard ----------
 const rnkGuardTag = p => 'dg_' + String(p.uuid)
+// the guards standing, by officer's tag: refreshed by the sweep, so that a blow never searches the worlds
+const rnkStanding = {}
 function rnkGuards(s, match) {
   const out = []
   s.getAllLevels().forEach(level => level.getEntities().forEach(en => {
@@ -51,7 +53,10 @@ function rnkSummon(s, p, st) {
     en.persistentData.putString('rnk_until', String(until))
     en.frontOrder('follow', p.x, p.y, p.z, String(p.uuid))
   })
-  if (men.length) s.persistentData.putString('rnk_guarded', '1')
+  if (men.length) {
+    s.persistentData.putString('rnk_guarded', '1')
+    rnkStanding[tag] = men
+  }
   return men.length
 }
 // guards leave when their time is up, when their officer is gone, or when the ranks are closed
@@ -68,6 +73,10 @@ function rnkSweep(s) {
     if (!mine[tag]) mine[tag] = []
     mine[tag].push(en)
   })
+  Object.keys(rnkStanding).forEach(tag => { delete rnkStanding[tag] })
+  Object.keys(mine).forEach(tag => { rnkStanding[tag] = mine[tag] })
+  // nobody left: the search stops until the next guard (one asleep in an unloaded chunk is turned away below)
+  if (!Object.keys(mine).length) s.persistentData.putString('rnk_guarded', '')
   Object.keys(mine).forEach(tag => followHelp(s, owners[tag], mine[tag], [])) // dune_follow.js
 }
 let rnkClock = 0
@@ -75,15 +84,21 @@ ServerEvents.tick(e => {
   if (++rnkClock % 20 != 0 || String(e.server.persistentData.getString('rnk_guarded')) != '1') return
   rnkSweep(e.server)
 })
+// a guard that comes back with its chunk after the search has stopped has no officer any more
+EntityEvents.spawned(e => {
+  const en = e.entity
+  if (!en.getTags().contains('dune_guard')) return
+  if (String(en.persistentData.getString('rnk_until')) != '' && String(e.level.server.persistentData.getString('rnk_guarded')) != '1') e.cancel()
+})
 // the guard takes up its officer's quarrel
 EntityEvents.beforeHurt(e => {
   const a = e.source.actual, v = e.entity
   if (!a || !a.isLiving() || !v.isLiving() || !v.server) return
-  if (String(v.server.persistentData.getString('rnk_guarded')) != '1') return
   const officer = a.isPlayer() ? a : v.isPlayer() ? v : null
   const foe = officer === a ? v : a
   if (!officer || foe.isPlayer() || foe.getTags().contains('dune_guard')) return
-  rnkGuards(officer.server, rnkGuardTag(officer)).forEach(en => { if (en.canAttack(foe)) en.setTarget(foe) })
+  const men = rnkStanding[rnkGuardTag(officer)]
+  if (men) men.forEach(en => { if (en.isAlive() && en.canAttack(foe)) en.setTarget(foe) })
 })
 
 // ---------- report and war order ----------

@@ -18114,7 +18114,7 @@ hash = "9b4a5738e5825cf92cdc6ac4faadb7f8d8f2860984268f73a1fe3ed43925bd40"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ranks.js"
-hash = "f0855108b98f6283bb4f37943cc4ab1c228d180b67de4dc1eb24b491af24a599"
+hash = "63ae8c64b9369c10b855122d08a87561ece91bc557be2e1cbd5f2670734a57e7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ranks_engine.js"
