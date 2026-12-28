@@ -82,7 +82,7 @@ SETS = {
     'kaitain_sites': ({'kaitain_pavilion': 3, 'kaitain_theatre': 2, 'kaitain_banquet': 2}, 24, 11, 51010, {}, (36, 14, 32)),
     'salusa_sites': ({'salusa_parade': 2, 'salusa_prison': 3}, 24, 11, 51016, {}, (32, 14, 58)),
     'wallach_school': ({'wallach_school': 1}, 26, 12, 51017, {}, (38, 14, 64)),
-    'wallach_domes': ({'wallach_domes': 1}, 30, 13, 51022, {'wallach_school': 8}, (44, 12, 64)),
+    'wallach_domes': ({'wallach_domes': 1}, 30, 13, 51022, {'wallach_school': 14}, (44, 12, 64)),
 }
 # The places seated by their real ground (ClearOfPlacement.Footprint): (width, depth of the template, then x1, z1, x2, z2 of the
 # part that stands on it, as saved). Only sets that hold nothing published elsewhere: it moves the sites of chunks not generated yet.
