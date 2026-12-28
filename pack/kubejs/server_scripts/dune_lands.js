@@ -531,7 +531,7 @@ function landsLost(s, op) {
 function landsAsk(s, p, a) {
   p.tell(landsSay(s, a.foe, a.kind).color('white'))
   p.tell(TR('lnd.ask.' + a.kind, landsName(a.land), a.day - warGet(s).day).color('yellow'))
-  dvTellraw(s, p, [dvButton('lnd.button.' + a.kind, 'green', '/dune_lands answer ' + a.land)])
+  dvTellraw(s, p, [dvButton('lnd.button.' + a.kind, 'green', '/dune_lands answer ' + a.land, TO('war.land.' + a.land))])
 }
 function landsAnswer(s, p, land) {
   const d = landsGet(s), st = warGet(s), a = landsTold(d, getFaction(p)).filter(q => q.land == land)[0]
