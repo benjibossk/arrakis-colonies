@@ -192,6 +192,11 @@ test('the seat: asked for when open, emptied when closed', () => {
 })
 
 // ---------- the wiring ----------
+test('dune_camps.js leaves the seat of the chief in the world', () => {
+  const s = require('fs').readFileSync(require('path').join(__dirname, '../server/kubejs/server_scripts/dune_camps.js'), 'utf8')
+  const kept = s.indexOf('smb_tuek] run tag @s remove dune_spawn'), kill = s.indexOf('}dune_spawn,tag=!fremen')
+  assert.ok(kept > 0 && kill > kept, 'the camps kill the marker of the chief before he sits')
+})
 test('the chief is a face the pack already has', () => {
   assert.ok(fs.existsSync(path.join(root, 'data/dune_peuples/easy_npc/preset/humanoid/smuggler_boss.npc.snbt')))
 })

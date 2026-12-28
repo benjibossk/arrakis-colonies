@@ -91,7 +91,11 @@ function lctTerrain(terrain, ground) {
 }
 
 // ---------- the judging ----------
-const lctRules = brief => LCT_FNS[brief.fn].rules.concat(LCT_PAIRS[brief.pair])
+// a rule asked by both the function and the constraint is said once, with the greater number
+const lctRules = brief => {
+  const pair = LCT_PAIRS[brief.pair]
+  return LCT_FNS[brief.fn].rules.filter(r => !pair.some(q => q[0] == r[0] && q[1] >= r[1])).concat(pair)
+}
 // levels above the ground that carry a block laid
 function lctHigh(g) {
   const l = cmsAll(g, CMS_B.laid)

@@ -20,7 +20,7 @@ const ixnCost = (k, known) => {
 
 function ixnMix(text) {
   let h = 2166136261
-  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619) >>> 0
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.codePointAt(i), 16777619) >>> 0
   h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0
   return (h ^ (h >>> 13)) >>> 0
 }
