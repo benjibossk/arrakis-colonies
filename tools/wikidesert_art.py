@@ -172,8 +172,9 @@ def main():
         os.makedirs(os.path.join(ASSETS, 'textures', kind), exist_ok=True)
         img.save(os.path.join(ASSETS, 'textures', kind, name + '.png'))
         pictures.append(img)
-        write(os.path.join(ASSETS, 'models', 'item', name + '.json'),
-              {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'dune:%s/%s' % (kind, name)}})
+        if name != 'wkd_paracompass':   # its model in relief comes from gen_props_relief.py
+            write(os.path.join(ASSETS, 'models', 'item', name + '.json'),
+                  {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'dune:%s/%s' % (kind, name)}})
         if kind == 'block':
             write(os.path.join(ASSETS, 'models', 'block', name + '.json'),
                   {'parent': 'minecraft:block/cross', 'render_type': 'minecraft:cutout',

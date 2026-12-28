@@ -10628,5 +10628,8 @@
   "dune.brk.warning": "Un razzo lento attraversa il tuo scudo! Spostati o abbattilo.",
   "dune.brk.down": "Scudo abbassato!",
   "dune.brk.yours_down": "Il tuo scudo è stato spento!",
-  "dune.brk.dome_down": "Il lato %s di uno scudo di casa è stato spento."
+  "dune.brk.dome_down": "Il lato %s di uno scudo di casa è stato spento.",
+  "block.dune.pre_spice_1": "Massa di pre-spezia (nascente)",
+  "block.dune.pre_spice_2": "Massa di pre-spezia (gonfia)",
+  "block.dune.pre_spice_3": "Massa di pre-spezia (in eruzione)"
 }

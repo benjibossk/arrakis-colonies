@@ -10628,5 +10628,8 @@
   "dune.brk.warning": "Um foguete lento está atravessando seu escudo! Afaste-se ou derrube-o.",
   "dune.brk.down": "Escudo caído!",
   "dune.brk.yours_down": "Seu escudo foi desligado!",
-  "dune.brk.dome_down": "O lado %s de um escudo de casa foi desligado."
+  "dune.brk.dome_down": "O lado %s de um escudo de casa foi desligado.",
+  "block.dune.pre_spice_1": "Massa de pré-especiaria (brotando)",
+  "block.dune.pre_spice_2": "Massa de pré-especiaria (inchando)",
+  "block.dune.pre_spice_3": "Massa de pré-especiaria (estourando)"
 }

@@ -10628,5 +10628,8 @@
   "dune.brk.warning": "A slow rocket is working through your shield! Step away or strike it down.",
   "dune.brk.down": "Shield down!",
   "dune.brk.yours_down": "Your shield has been cut!",
-  "dune.brk.dome_down": "The %s side of a house shield has been cut."
+  "dune.brk.dome_down": "The %s side of a house shield has been cut.",
+  "block.dune.pre_spice_1": "Pre-Spice Mass (budding)",
+  "block.dune.pre_spice_2": "Pre-Spice Mass (swelling)",
+  "block.dune.pre_spice_3": "Pre-Spice Mass (bursting)"
 }

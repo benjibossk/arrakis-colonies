@@ -617,23 +617,6 @@ def fallen_body():
     return m
 
 
-def death_still():
-    """The death-still of a sietch: a sealed vat for the body, a condensing coil and the basin of water."""
-    m = Model('death_still', kind='block', size=128)
-    m.box((0, 0, 0), (16, 3, 16), 'bone')
-    m.box((2, 3, 2), (14, 4, 14), 'water')                           # catch basin
-    for x in (0, 13.6):
-        for z in (0, 13.6):
-            m.box((x, 3, z), (x + 2.4, 6, z + 2.4), 'bone')
-    m.drum((8, 0, 8), 6.4, 6, 13, 'bronze')                          # the vat
-    for y in (6.6, 11.8):
-        m.drum((8, 0, 8), 6.7, y, y + .7, 'gun')
-    m.drum((8, 0, 8), 5.2, 13, 14.2, 'black')                        # lid
-    m.drum((8, 0, 8), 1.6, 14.2, 16, 'gold')                         # seal
-    m.drum((8, 0, 8), 1.1, 3.6, 6, 'steel')                          # spout over the basin
-    return m
-
-
 def windtrap():
     """Condenser block: intake louvres on four sides, catch basin glass, vent on top."""
     m = Model('windtrap', kind='block', size=128)
@@ -838,7 +821,7 @@ def trophy(kind):
 
 OBJECTS = {f.__name__: f for f in (thumper, literjon, maker_hook, hook_head_item, ride_sail, plasteel_sheet, holtzman_shield, water_ring,
                                    contraband_crate, solari, spice_fuel, spice, hunter_seeker, windtrap,
-                                   stilltent, fremkit, fallen_body, death_still)}
+                                   stilltent, fremkit, fallen_body)}
 OBJECTS.update({'schematic_' + k: (lambda k=k: schematic(k)) for k in BLUEPRINTS})
 OBJECTS.update({'cargo_' + k: (lambda k=k: cargo(k)) for k in ('rice', 'fur', 'spice', 'shigawire')})
 OBJECTS.update({'trophy_' + k: (lambda k=k: trophy(k)) for k in ('atreides', 'harkonnen', 'fremen', 'bene_gesserit', 'smugglers', 'corrino')})

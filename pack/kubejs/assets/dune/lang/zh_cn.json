@@ -10628,5 +10628,8 @@
   "dune.brk.warning": "一枚慢速火箭正在穿过你的护盾！快躲开或把它打落。",
   "dune.brk.down": "护盾已瘫痪！",
   "dune.brk.yours_down": "你的护盾被切断了！",
-  "dune.brk.dome_down": "一座家族护盾的%s面已被切断。"
+  "dune.brk.dome_down": "一座家族护盾的%s面已被切断。",
+  "block.dune.pre_spice_1": "前香料团 (萌发)",
+  "block.dune.pre_spice_2": "前香料团 (膨胀)",
+  "block.dune.pre_spice_3": "前香料团 (爆发)"
 }

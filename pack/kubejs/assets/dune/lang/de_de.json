@@ -10628,5 +10628,8 @@
   "dune.brk.warning": "Eine langsame Rakete dringt durch deinen Schild! Weiche aus oder schlag sie nieder.",
   "dune.brk.down": "Schild unten!",
   "dune.brk.yours_down": "Dein Schild wurde abgeschaltet!",
-  "dune.brk.dome_down": "Die Seite %s eines Hausschilds wurde abgeschaltet."
+  "dune.brk.dome_down": "Die Seite %s eines Hausschilds wurde abgeschaltet.",
+  "block.dune.pre_spice_1": "Vorgewürzmasse (keimend)",
+  "block.dune.pre_spice_2": "Vorgewürzmasse (schwellend)",
+  "block.dune.pre_spice_3": "Vorgewürzmasse (berstend)"
 }

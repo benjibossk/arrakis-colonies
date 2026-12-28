@@ -10628,5 +10628,8 @@
   "dune.brk.warning": "저속 로켓이 방어막을 뚫고 있다! 비키거나 쳐서 떨어뜨려라.",
   "dune.brk.down": "방어막 해제!",
   "dune.brk.yours_down": "당신의 방어막이 끊겼다!",
-  "dune.brk.dome_down": "가문 방어막의 %s쪽이 끊겼다."
+  "dune.brk.dome_down": "가문 방어막의 %s쪽이 끊겼다.",
+  "block.dune.pre_spice_1": "전구 스파이스 덩어리 (초기)",
+  "block.dune.pre_spice_2": "전구 스파이스 덩어리 (팽창)",
+  "block.dune.pre_spice_3": "전구 스파이스 덩어리 (분출)"
 }

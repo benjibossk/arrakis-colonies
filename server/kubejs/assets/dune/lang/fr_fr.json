@@ -10628,5 +10628,8 @@
   "dune.brk.warning": "Une roquette lente traverse votre bouclier ! Écartez-vous ou frappez-la.",
   "dune.brk.down": "Bouclier tombé !",
   "dune.brk.yours_down": "Votre bouclier a été coupé !",
-  "dune.brk.dome_down": "Le côté %s d'un bouclier de maison a été coupé."
+  "dune.brk.dome_down": "Le côté %s d'un bouclier de maison a été coupé.",
+  "block.dune.pre_spice_1": "Masse de pré-épice (naissante)",
+  "block.dune.pre_spice_2": "Masse de pré-épice (gonflée)",
+  "block.dune.pre_spice_3": "Masse de pré-épice (éclatée)"
 }

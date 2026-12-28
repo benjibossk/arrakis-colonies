@@ -10628,5 +10628,8 @@
   "dune.brk.warning": "Powolna rakieta przenika przez twoją tarczę! Odsuń się albo ją strąć.",
   "dune.brk.down": "Tarcza padła!",
   "dune.brk.yours_down": "Twoja tarcza została wyłączona!",
-  "dune.brk.dome_down": "Strona %s tarczy domu została wyłączona."
+  "dune.brk.dome_down": "Strona %s tarczy domu została wyłączona.",
+  "block.dune.pre_spice_1": "Masa preprzyprawowa (zalążek)",
+  "block.dune.pre_spice_2": "Masa preprzyprawowa (pęcznieje)",
+  "block.dune.pre_spice_3": "Masa preprzyprawowa (pęka)"
 }

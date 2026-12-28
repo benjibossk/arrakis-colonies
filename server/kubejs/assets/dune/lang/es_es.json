@@ -10628,5 +10628,8 @@
   "dune.brk.warning": "¡Un cohete lento atraviesa tu escudo! Apártate o derríbalo.",
   "dune.brk.down": "¡Escudo caído!",
   "dune.brk.yours_down": "¡Han cortado tu escudo!",
-  "dune.brk.dome_down": "Se ha cortado el lado %s de un escudo de casa."
+  "dune.brk.dome_down": "Se ha cortado el lado %s de un escudo de casa.",
+  "block.dune.pre_spice_1": "Masa de preespecia (incipiente)",
+  "block.dune.pre_spice_2": "Masa de preespecia (hinchada)",
+  "block.dune.pre_spice_3": "Masa de preespecia (reventando)"
 }

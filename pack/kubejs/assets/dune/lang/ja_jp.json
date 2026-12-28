@@ -10628,5 +10628,8 @@
   "dune.brk.warning": "低速ロケットがシールドを抜けてくる！離れるか叩き落とせ。",
   "dune.brk.down": "シールドが落ちた！",
   "dune.brk.yours_down": "シールドが切られた！",
-  "dune.brk.dome_down": "家のシールドの%s側が切られた。"
+  "dune.brk.dome_down": "家のシールドの%s側が切られた。",
+  "block.dune.pre_spice_1": "前スパイス塊 (初期)",
+  "block.dune.pre_spice_2": "前スパイス塊 (膨張)",
+  "block.dune.pre_spice_3": "前スパイス塊 (噴出)"
 }
