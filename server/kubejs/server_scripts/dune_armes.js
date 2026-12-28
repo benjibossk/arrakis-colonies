@@ -126,7 +126,7 @@ ServerEvents.tick(e => {
   // Harkonnen assassins: at night, against the sworn of House Atreides and the enemies of the Baron
   if (s.tickCount % SEEKER.period != 3000 || s.overworld().dayTime() % 24000 < 13000) return
   s.players.forEach(p => {
-    if (p.isCreative() || p.isSpectator() || !p.alive || Math.random() > SEEKER.chance) return
+    if (p.isCreative() || p.isSpectator() || !p.alive || (typeof wkpLost == 'function' && wkpLost(p)) || Math.random() > SEEKER.chance) return
     if (String(p.persistentData.getString('faction')) == 'atreides' || p.persistentData.getInt('rep_harkonnen') < 0) sendSeeker(p)
   })
 })

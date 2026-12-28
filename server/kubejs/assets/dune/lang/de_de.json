@@ -8404,5 +8404,10 @@
   "dune.wkp.suk.betrayed": "Die Spritze war vergiftet. Der Arzt ist fort.",
   "dune.wkp.suk.rest": "Der Arzt hat dich eben erst behandelt.",
   "dune.wkp.suk.treated": "Wunden versorgt, Gifte entfernt.",
-  "dune.wkp.suk.shaky": "Die Nadel zitterte in der Hand des Arztes."
+  "dune.wkp.suk.shaky": "Die Nadel zitterte in der Hand des Arztes.",
+  "dune.wkp.fly.enter": "Sturm! Gas wegnehmen und von der Strömung tragen lassen, um Verfolger abzuschütteln.",
+  "dune.wkp.fly.riding": "In der Strömung: %s/%s",
+  "dune.wkp.fly.fighting": "Du kämpfst gegen den Wind. Der Rumpf leidet!",
+  "dune.wkp.fly.lost": "Die Verfolger haben dich im Sturm verloren.",
+  "dune.wkp.fly.choked": "Sand im Triebwerk! Notlandung: Der Treibstoff kommt am Boden zurück."
 }

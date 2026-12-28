@@ -8404,5 +8404,10 @@
   "dune.wkp.suk.betrayed": "La piqûre était empoisonnée. Le médecin a disparu.",
   "dune.wkp.suk.rest": "Le médecin vient de te soigner.",
   "dune.wkp.suk.treated": "Plaies soignées, poisons chassés.",
-  "dune.wkp.suk.shaky": "L'aiguille tremblait dans sa main."
+  "dune.wkp.suk.shaky": "L'aiguille tremblait dans sa main.",
+  "dune.wkp.fly.enter": "Tempête ! Lâche les gaz et laisse-toi porter pour semer tes poursuivants.",
+  "dune.wkp.fly.riding": "Porté par les courants : %s/%s",
+  "dune.wkp.fly.fighting": "Tu luttes contre le vent. La coque souffre !",
+  "dune.wkp.fly.lost": "Tes poursuivants t'ont perdu dans la tempête.",
+  "dune.wkp.fly.choked": "Du sable dans le moteur ! Atterrissage forcé : le carburant revient au sol."
 }

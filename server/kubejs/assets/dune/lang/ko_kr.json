@@ -8404,5 +8404,10 @@
   "dune.wkp.suk.betrayed": "주사에 독이 있었다. 의사는 사라졌다.",
   "dune.wkp.suk.rest": "방금 치료를 받았다.",
   "dune.wkp.suk.treated": "상처를 치료하고 독을 제거했다.",
-  "dune.wkp.suk.shaky": "바늘을 든 손이 떨렸다."
+  "dune.wkp.suk.shaky": "바늘을 든 손이 떨렸다.",
+  "dune.wkp.fly.enter": "폭풍이다! 추력을 놓고 기류를 타서 추격자를 따돌려라.",
+  "dune.wkp.fly.riding": "기류 타기: %s/%s",
+  "dune.wkp.fly.fighting": "바람에 맞서고 있다. 선체가 상한다!",
+  "dune.wkp.fly.lost": "추격자들이 폭풍 속에서 당신을 놓쳤다.",
+  "dune.wkp.fly.choked": "엔진에 모래! 불시착: 착륙하면 연료가 돌아온다."
 }

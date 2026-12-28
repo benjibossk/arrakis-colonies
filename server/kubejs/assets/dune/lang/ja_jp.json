@@ -8404,5 +8404,10 @@
   "dune.wkp.suk.betrayed": "注射には毒があった。医師は消えた。",
   "dune.wkp.suk.rest": "治療したばかりだ。",
   "dune.wkp.suk.treated": "傷は癒え、毒は消えた。",
-  "dune.wkp.suk.shaky": "針を持つ手が震えていた。"
+  "dune.wkp.suk.shaky": "針を持つ手が震えていた。",
+  "dune.wkp.fly.enter": "嵐だ！推力を切り、気流に乗って追手をまけ。",
+  "dune.wkp.fly.riding": "気流に乗る：%s/%s",
+  "dune.wkp.fly.fighting": "風に逆らっている。機体が傷む！",
+  "dune.wkp.fly.lost": "追手は嵐の中で君を見失った。",
+  "dune.wkp.fly.choked": "エンジンに砂が！不時着：着地すれば燃料は戻る。"
 }

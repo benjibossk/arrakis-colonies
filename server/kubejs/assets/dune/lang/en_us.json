@@ -8404,5 +8404,10 @@
   "dune.wkp.suk.betrayed": "The shot was poisoned. The doctor is gone.",
   "dune.wkp.suk.rest": "The doctor has only just treated you.",
   "dune.wkp.suk.treated": "Wounds treated, poisons cleared.",
-  "dune.wkp.suk.shaky": "The needle shook in the doctor's hand."
+  "dune.wkp.suk.shaky": "The needle shook in the doctor's hand.",
+  "dune.wkp.fly.enter": "Storm! Release the throttle and ride the currents to lose your pursuers.",
+  "dune.wkp.fly.riding": "Riding the currents: %s/%s",
+  "dune.wkp.fly.fighting": "You are fighting the wind. The hull suffers!",
+  "dune.wkp.fly.lost": "Your pursuers have lost you in the storm.",
+  "dune.wkp.fly.choked": "Sand in the engine! Forced landing: the fuel returns once down."
 }

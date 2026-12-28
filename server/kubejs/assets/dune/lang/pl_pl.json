@@ -8404,5 +8404,10 @@
   "dune.wkp.suk.betrayed": "Zastrzyk był zatruty. Lekarz zniknął.",
   "dune.wkp.suk.rest": "Lekarz dopiero co cię leczył.",
   "dune.wkp.suk.treated": "Rany opatrzone, trucizny usunięte.",
-  "dune.wkp.suk.shaky": "Igła drżała w dłoni lekarza."
+  "dune.wkp.suk.shaky": "Igła drżała w dłoni lekarza.",
+  "dune.wkp.fly.enter": "Burza! Puść gaz i daj się nieść, by zgubić pościg.",
+  "dune.wkp.fly.riding": "Z prądem: %s/%s",
+  "dune.wkp.fly.fighting": "Walczysz z wiatrem. Kadłub cierpi!",
+  "dune.wkp.fly.lost": "Pościg zgubił cię w burzy.",
+  "dune.wkp.fly.choked": "Piach w silniku! Lądowanie awaryjne: paliwo wróci na ziemi."
 }

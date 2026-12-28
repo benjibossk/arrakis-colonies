@@ -8404,5 +8404,10 @@
   "dune.wkp.suk.betrayed": "La inyección tenía veneno. El médico se ha ido.",
   "dune.wkp.suk.rest": "El médico acaba de atenderte.",
   "dune.wkp.suk.treated": "Heridas curadas, venenos eliminados.",
-  "dune.wkp.suk.shaky": "La aguja temblaba en su mano."
+  "dune.wkp.suk.shaky": "La aguja temblaba en su mano.",
+  "dune.wkp.fly.enter": "¡Tormenta! Suelta el acelerador y déjate llevar para perder a tus perseguidores.",
+  "dune.wkp.fly.riding": "En la corriente: %s/%s",
+  "dune.wkp.fly.fighting": "Luchas contra el viento. ¡El casco sufre!",
+  "dune.wkp.fly.lost": "Tus perseguidores te han perdido en la tormenta.",
+  "dune.wkp.fly.choked": "¡Arena en el motor! Aterrizaje forzoso: el combustible vuelve en tierra."
 }

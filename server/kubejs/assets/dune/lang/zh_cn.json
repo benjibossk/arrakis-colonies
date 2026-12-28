@@ -8404,5 +8404,10 @@
   "dune.wkp.suk.betrayed": "针剂有毒。医生不见了。",
   "dune.wkp.suk.rest": "医生刚刚给你治疗过。",
   "dune.wkp.suk.treated": "伤口已处理，毒素已清除。",
-  "dune.wkp.suk.shaky": "医生拿针的手在颤抖。"
+  "dune.wkp.suk.shaky": "医生拿针的手在颤抖。",
+  "dune.wkp.fly.enter": "风暴！松开油门随气流漂移，甩掉追兵。",
+  "dune.wkp.fly.riding": "随气流漂移：%s/%s",
+  "dune.wkp.fly.fighting": "你在逆风硬闯，机身受损！",
+  "dune.wkp.fly.lost": "追兵在风暴中跟丢了你。",
+  "dune.wkp.fly.choked": "引擎进沙！迫降：着陆后燃料恢复。"
 }

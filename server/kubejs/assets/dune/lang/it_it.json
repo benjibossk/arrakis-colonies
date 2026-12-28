@@ -8404,5 +8404,10 @@
   "dune.wkp.suk.betrayed": "L'iniezione era avvelenata. Il medico è sparito.",
   "dune.wkp.suk.rest": "Il medico ti ha appena curato.",
   "dune.wkp.suk.treated": "Ferite curate, veleni eliminati.",
-  "dune.wkp.suk.shaky": "L'ago tremava nella sua mano."
+  "dune.wkp.suk.shaky": "L'ago tremava nella sua mano.",
+  "dune.wkp.fly.enter": "Tempesta! Lascia il gas e fatti portare per seminare gli inseguitori.",
+  "dune.wkp.fly.riding": "Sulle correnti: %s/%s",
+  "dune.wkp.fly.fighting": "Lotti contro il vento. Lo scafo soffre!",
+  "dune.wkp.fly.lost": "Gli inseguitori ti hanno perso nella tempesta.",
+  "dune.wkp.fly.choked": "Sabbia nel motore! Atterraggio forzato: il carburante torna a terra."
 }
