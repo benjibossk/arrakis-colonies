@@ -1,0 +1,56 @@
+{
+ "structures": [
+  {
+   "structure": "dune:bks_citadel",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:one_site",
+  "distance": 12,
+  "salt": 51073,
+  "clear_of": [
+   {
+    "set": "dune:arrakeen",
+    "chunks": 8
+   },
+   {
+    "set": "dune:carthag",
+    "chunks": 8
+   },
+   {
+    "set": "dune:alia_temple",
+    "chunks": 8
+   },
+   {
+    "set": "dune:imperial_keep",
+    "chunks": 8
+   },
+   {
+    "set": "dune:veterans_district",
+    "chunks": 8
+   },
+   {
+    "set": "dune:sietch_jacurutu",
+    "chunks": 8
+   },
+   {
+    "set": "dune:smugglers_hollow",
+    "chunks": 8
+   },
+   {
+    "set": "dune:bks_shuloch",
+    "chunks": 7
+   },
+   {
+    "set": "dune:bks_goygoa",
+    "chunks": 7
+   }
+  ],
+  "ground": {
+   "radius": 32,
+   "max_rise": 12,
+   "min_y": -64
+  }
+ }
+}

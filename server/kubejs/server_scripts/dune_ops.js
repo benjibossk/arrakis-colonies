@@ -103,6 +103,8 @@ function opsPlaces(s, p, run) {
     if (def.from) set(def.from)
     let from = places[def.from] || (def.planet == 'arrakis' ? post : port)
     if (def.find) places[name] = opsFind(s, def.find, from.x, from.z, port.dim)
+    // without a stand-in, a building too far for the roads of its missions gives way to a point drawn near
+    if (def.within && !def.or && places[name] && Math.hypot(places[name].x - from.x, places[name].z - from.z) > def.within) places[name] = null
     // a rare place that is missing (an older world) or too far to walk gives way to a common one
     if (def.or && !(places[name] && Math.hypot(places[name].x - from.x, places[name].z - from.z) <= def.within)) places[name] = opsFind(s, def.or, from.x, from.z, port.dim)
     if (places[name]) return
