@@ -168,7 +168,7 @@ function checks(show) {
 
 const BUILD = 'dune_lands_build.js'
 const DEFECTS = [
-  ['nothing is built', 'dune_lands.js', 'if (landsHook(op).build) { lndbRaise(s, op); return }', 'if (landsHook(op).build) return'],
+  ['nothing is built', 'dune_lands.js', 'if (landsHook(op).build) lndbRaise(s, op)', ''],
   ['the blocks are not written down', BUILD, "op.blocks.push(c[3].indexOf('half=lower') < 0 ? [x, y, z, piece.id] : [x, y, z, piece.id, 1])", '0'],
   ['a restart writes nothing', BUILD, 'if (!op.site.lay) op.site.lay = {}', 'op.site.lay = {}'],
   ['the floor follows the sand', BUILD, 'return { f: high,', 'return { f: low,'],

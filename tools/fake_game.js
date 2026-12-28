@@ -45,6 +45,8 @@ class Entity {
   isNoAi() { return !!this.still }
   setInvulnerable(v) { this.safe = v }
   isInvulnerable() { return !!this.safe }
+  setCustomName(n) { this.named = n }
+  setCustomNameVisible(v) { this.shown = v }
   setGlowing(v) { this.glow = v }
   setPose(v) { this.pose = v }
   frontNoShot() {}
