@@ -137,7 +137,7 @@ def walk(b, start, ground=None):
         for dx, _, dz in SIDES:
             for dy in (1, 0, -1, -2, -3):
                 if dy == 1 and not passable(at(x, y + 2, z)): continue
-                if dy < 0 and not passable(at(x + dx, y + 1, z + dz)): continue
+                if dy < 0 and not all(passable(at(x + dx, h, z + dz)) for h in range(y + dy + 2, y + 2)): continue   # no drop through a floor
                 moves.append((x + dx, y + dy, z + dz))
             if passable(at(x + dx, y, z + dz)) and passable(at(x + dx, y + 1, z + dz)) and passable(at(x + dx, y + 2, z + dz)):
                 moves.append((x + 2 * dx, y, z + 2 * dz))

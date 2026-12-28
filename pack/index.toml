@@ -16297,6 +16297,14 @@ file = "kubejs/data/dune/structure/carthag.nbt"
 hash = "d3c33eb4bc443f5ef5ba1e49bc02b0dc69070f4efe479485bbcf4ef7d4397631"
 
 [[files]]
+file = "kubejs/data/dune/structure/crusher.nbt"
+hash = "e9ac2790c973c4fa2f50d78ad144b3f681c23db55272796c0d0f92d5f2728e82"
+
+[[files]]
+file = "kubejs/data/dune/structure/crusher_module.nbt"
+hash = "072c026ed89c3f1030f77f12105b227cfbc0af051b81583798fd987acd0a52e1"
+
+[[files]]
 file = "kubejs/data/dune/structure/ecological_station.nbt"
 hash = "c23516f52348856656b7777295d3bc2034a4c2b011f59330be3fe102a1750728"
 

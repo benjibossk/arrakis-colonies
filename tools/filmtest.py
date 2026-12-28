@@ -49,6 +49,20 @@ def bad_doors(b):
     return out, n
 
 
+def open_to_sky(b):
+    """The cells a draught from outside reaches, doors shut."""
+    mx = [max(k[i] for k in b) + 1 for i in range(3)]
+    start = (-1, mx[1], -1)
+    seen, todo = {start}, [start]
+    while todo:
+        k = todo.pop()
+        for d in SIX:
+            q = (k[0] + d[0], k[1] + d[1], k[2] + d[2])
+            if q not in seen and all(-1 <= q[i] <= mx[i] for i in range(3)) and b.get(q, 'minecraft:air') == 'minecraft:air':
+                seen.add(q); todo.append(q)
+    return seen
+
+
 def problems(b, spec, at):
     """What is wrong with the blocks b (template coordinates), as short sentences."""
     bad = []
@@ -59,6 +73,10 @@ def problems(b, spec, at):
     seen = T.walk(b, at(*spec['start']), ground=spec['ground'])
     for name, cell in spec['rooms'].items():
         if at(*cell) not in seen: bad.append(f'not reached on foot: {name} {cell}')
+    if spec.get('sealed'):
+        out = open_to_sky(b)
+        for name, cell in spec['rooms'].items():
+            if name not in spec.get('open', ()) and at(*cell) in out: bad.append(f'a hole in the walls: {name} {cell}')
     d, n = bad_doors(b)
     if d or n < spec['doors']: bad.append(f'doors: {n}, unusable {d}')
     lit = light(b)
@@ -71,7 +89,8 @@ def problems(b, spec, at):
 
 
 def run(v, name, spec, defects):
-    """spec: start (ground cell outside), ground (template height of the outside floor), rooms {name: cell}, doors, share;
+    """spec: start (ground cell outside), ground (template height of the outside floor), rooms {name: cell}, doors, share,
+    sealed (no room may breathe the outside air with the doors shut);
     cells are in the coordinates of the generator. defects: [(label, expected word, function that spoils a copy)]."""
     mn = [min(k[i] for k in v.b) for i in range(3)]
     at = lambda x, y, z: (x - mn[0], y - mn[1], z - mn[2])
