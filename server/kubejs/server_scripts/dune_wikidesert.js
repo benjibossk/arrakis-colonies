@@ -109,6 +109,7 @@ function wkdOpenCache(server, p, cache, found) {
 }
 // Plain use: open the cache underfoot, or read the way. Crouched: mark this place, to find it again in any storm.
 function wkdCompass(p) {
+  if (typeof netCompass == 'function' && netCompass(p)) return   // dune_network.js
   const server = p.server
   if (String(p.level.dimension) != 'dune:arrakis') { p.tell(TR('wkd.compass.no_chart').color('gray')); return }
   if (p.isCrouching()) {

@@ -61,7 +61,7 @@ function play(defect) {
   const kit = () => { p.items['minecraft:copper_ingot'] = (p.items['minecraft:copper_ingot'] || 0) + 2; p.items['minecraft:redstone'] = (p.items['minecraft:redstone'] || 0) + 1 }
   const trial = station => { now += 3000; forget(); kit(); assert(work(station, 'bench')) }
   // the pieces the player brings, on slot i
-  const set = (station, i, list) => { const at = rec(station).slots[i], top = station == 5 ? 0 : 1; list.forEach((b, y) => lay(at[0], at[1] + top + y, at[2], b)) }
+  const set = (station, i, list) => { const at = rec(station).slots[i]; list.forEach((b, y) => lay(at[0], at[1] + 1 + y, at[2], b)) }
   const scn = station => g.netDraw(station, rec(station).seed)
   // walks to where station is due and lets the game set it out
   const reach = station => {
@@ -160,12 +160,18 @@ function play(defect) {
 
   // station 5: the plants of a wrong face die, the others stay
   reach(5)
+  // the beds are a ground the planting rules of the pack take, for the grass and for the shrub
+  const rules = require('fs').readFileSync(__dirname + '/../server/kubejs/server_scripts/dune_wikidesert_plants.js', 'utf8')
+  rec(5).slots.forEach(q => assert.strictEqual(id(q[0], q[1], q[2]), 'dunemm:rocksand'))
+  assert(/WKD_GRASS_GROUND = \[[^\]]*'dunemm:rocksand'/.test(rules) && /under != 'dunemm:rocksand' && under != 'minecraft:coarse_dirt'/.test(rules))
   const wrong = (scn(5).slip + 1) % 4
   set(5, wrong * 6, ['dune:wkd_grass']); set(5, scn(5).slip * 6 + 5, ['dune:wkd_grass'])
   const dead = rec(5).slots[wrong * 6], kept = rec(5).slots[scn(5).slip * 6 + 5]
   trial(5); assert(told('net.why.5.face'))
-  assert(id(dead[0], dead[1], dead[2]) == 'minecraft:air' && id(kept[0], kept[1], kept[2]) == 'dune:wkd_grass')
+  assert(id(dead[0], dead[1] + 1, dead[2]) == 'minecraft:air' && id(kept[0], kept[1] + 1, kept[2]) == 'dune:wkd_grass')
   lift(); solve(5); trial(5); assert(st().done[5], 'station 5'); lift()
+  // the shrub has made coarse dirt of its bed: the switch-off must still take it
+  const bed = rec(5).slots[scn(5).slip * 6 + 4]; w.blocks[bed.join()] = { id: 'minecraft:coarse_dirt' }
   clean()
 
   // station 6: the needle, then the relay. A mast far too tall is not read as right

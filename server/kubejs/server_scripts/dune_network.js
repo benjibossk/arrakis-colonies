@@ -47,7 +47,9 @@ function netSet(s, m) { opsCmd(s, 'dune:arrakis', `setblock ${m[0]} ${m[1]} ${m[
 function netTake(s, m) {
   if (!opsLoaded(s, { dim: 'dune:arrakis', x: m[0], z: m[2] })) return false
   delete netKeys(s)[netKey(m[0], m[1], m[2])]
-  if (opsBlockId(s, 'dune:arrakis', m[0], m[1], m[2]) == m[3]) opsCmd(s, 'dune:arrakis', `setblock ${m[0]} ${m[1]} ${m[2]} minecraft:air`)
+  // a shrub put on a bed of ours turns it into coarse dirt: still ours
+  let now = opsBlockId(s, 'dune:arrakis', m[0], m[1], m[2])
+  if (now == m[3] || (m[3] == 'dunemm:rocksand' && now == 'minecraft:coarse_dirt')) opsCmd(s, 'dune:arrakis', `setblock ${m[0]} ${m[1]} ${m[2]} minecraft:air`)
   return true
 }
 function netSummon(s, st, id, a) {
@@ -77,7 +79,7 @@ function netSweep(s, st) {
 function netPlan(id, scn, cx, cz, working) {
   let out = []
   netFixed(id, scn).forEach(f => out.push([cx + f[0], cz + f[2], f[1], f[3], 'fixed']))
-  if (netRaised(id)) netSlots(id, scn).forEach((q, i) => out.push([cx + q[0], cz + q[1], 0, NET_PEDESTAL, 'slot' + i]))
+  if (netRaised(id)) netSlots(id, scn).forEach((q, i) => out.push([cx + q[0], cz + q[1], 0, netBed(id), 'slot' + i]))
   NET_TOOLS[id].forEach((t, i) => out.push([cx + NET_TOOL_AT[i][0], cz + NET_TOOL_AT[i][1], 0, t[1], 'tool_' + t[0]]))
   out.push([cx + NET_LOG_AT[0], cz + NET_LOG_AT[1], 0, 'minecraft:lectern', 'log'])
   if (!working) out.push([cx + NET_BENCH_AT[0], cz + NET_BENCH_AT[1], 0, 'minecraft:smithing_table', 'bench'])
@@ -106,8 +108,8 @@ function netBuild(s, st, id) {
   for (let n = 0; n < NET_SHIFT.length; n++) {
     let cx = place[0] + NET_SHIFT[n][0], cz = place[1] + NET_SHIFT[n][1]
     let plan = netPlan(id, scn, cx, cz, working)
-    // the spots left bare: plants of station 5, the people
-    let extra = netRaised(id) ? [] : (id == 5 ? netSlots(5, scn) : NET_SMUGGLERS).map(q => [cx + q[0], cz + q[1]])
+    // the spots left bare: the people
+    let extra = netRaised(id) ? [] : NET_SMUGGLERS.map(q => [cx + q[0], cz + q[1]])
     extra.push([cx + NET_KEEPER_AT[0], cz + NET_KEEPER_AT[1]])
     let ground = netGround(s, plan, extra, cx, cz)
     if (!ground) continue
@@ -152,11 +154,10 @@ const netWanted = st => NET_IDS.filter(id => st.done[id] || id == netNext(st.don
 
 // ---------- reading ----------
 function netBlocks(s, id, rec) {
-  let top = id == 5 ? 0 : 1
   return rec.slots.map(q => {
     let list = []
     // one more than the highest relay ever needed (station 6), so that a mast too tall is seen as such
-    for (let y = 0; y < 6; y++) list.push(opsBlockId(s, 'dune:arrakis', q[0], q[1] + top + y, q[2]))
+    for (let y = 0; y < 6; y++) list.push(opsBlockId(s, 'dune:arrakis', q[0], q[1] + 1 + y, q[2]))
     return netStack(list)
   })
 }
@@ -182,7 +183,7 @@ function netTrial(s, p, st, id) {
   let said = netJudge(id, netDraw(id, rec.seed), netBlocks(s, id, rec), rec.cutter)
   ;(said.wither || []).forEach(i => {
     let q = rec.slots[i]
-    opsCmd(s, 'dune:arrakis', `setblock ${q[0]} ${q[1]} ${q[2]} minecraft:air destroy`)
+    opsCmd(s, 'dune:arrakis', `setblock ${q[0]} ${q[1] + 1} ${q[2]} minecraft:air destroy`)
   })
   soundAt(p.level, p.x, p.y, p.z, said.ok ? 'minecraft:block.beacon.activate' : 'minecraft:block.anvil.land', 'block', 0.6, 1.2)
   p.tell(TR('net.why.' + said.why).color(said.ok ? 'green' : 'gray'))
