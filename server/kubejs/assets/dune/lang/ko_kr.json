@@ -10846,7 +10846,7 @@
   "dune.lct.shut": "랜드스라드 경합을 닫았소.",
   "dune.lct.reset": "경합을 초기화했소. 과제, 부지, 횟수가 지워졌소.",
   "dune.blt.title": "식재 띠: 지형 %2$s곳 중 %1$s곳 성공.",
-  "dune.blt.how": "바람이 오는 끝에 서서 /dune_belt start <지형>. 1번 줄은 왼쪽. 바람 아래로 풀, 크레오소트, 메스키트 순. 바람막이 벽이나 둔덕과 바람덫에서 끌어온 덮은 수로를 만든 뒤(관목과 나무는 거친 흙 위) /dune_belt measure.",
+  "dune.blt.how": "바람이 오는 끝에 서서 /dune_belt start <지형>. 1번 줄은 왼쪽. 바람 아래로 풀, 크레오소트, 메스키트 순. 바람막이 벽이나 둔덕과 바람덫에서 끌어온 덮은 수로를 만든 뒤(관목과 대추야자 씨는 거친 흙, 메스키트는 암석 모래 위) /dune_belt measure.",
   "dune.blt.staked": "%1$s 말뚝을 박았다. 바람 아래는 %2$s. 구역은 그쪽으로 16블록, 8줄.",
   "dune.blt.dir.east": "동쪽",
   "dune.blt.dir.south": "남쪽",
