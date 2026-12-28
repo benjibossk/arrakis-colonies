@@ -1,5 +1,5 @@
 // Rules of dune_wikitools.js, without the game.
-const WKT_RAY = { item: 'dune:cutteray', cell: 'dune:wg_cell', charge: 12, wait: 10 }
+const WKT_RAY = { item: 'dune:cutteray', cell: 'createaddition:capacitor', charge: 12, wait: 10 }
 const WKT_IMG = { item: 'dune:solido', seconds: 60, hear: 40, seen: 6 }
 const WKT_DAMP = { item: 'dune:ix_damper', ticks: 24000, caught: 0.3, cost: 4 }
 const WKT_BAR = { rep: 2, quiet: 1, cups: 8, price: { 'dune:spice_coffee': 8, 'dune:spice_beer': 5 } }
