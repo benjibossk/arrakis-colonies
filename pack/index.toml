@@ -15918,7 +15918,7 @@ hash = "dbb0f8b5d7ae306ed54dc3a626057a7d0d8338df57a01b7afca62c9d1f1e2e27"
 
 [[files]]
 file = "kubejs/data/dune/structure/arrakeen.nbt"
-hash = "02bd4d9d04bcdc812f535b89d6bd0dcfdb6560953081d929e26d41a6b3ed155a"
+hash = "51a12ecd7c475b29652da9b0500f666e9e4953b6e429b34ecae60d8a8e08c56d"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_bene_gesserit_ship.nbt"
