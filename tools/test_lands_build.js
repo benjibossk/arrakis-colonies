@@ -99,13 +99,15 @@ function checks(show) {
     h.op().blocks.forEach(b => assert(b[1] >= h.w.ground(b[0], b[2]), land + ': dug into the ground'))
     over(h, land + ' on a slope')
     // somebody's ground (a siege field, a claim...) and something made by hand: nothing is set there
-    const held = open(land, t => { t.api.ctx.sgeHolds = () => true })
-    begin(held)
+    // (taken after the ground was chosen: a ground already held is not chosen)
+    const later = (t, change) => { const tick = t.api.ctx.lndbTick; t.api.ctx.lndbTick = () => {}; begin(t); change(); t.api.ctx.lndbTick = tick }
+    const held = open(land)
+    later(held, () => { held.api.ctx.sgeHolds = () => true })
     held.run(30)
     assert.strictEqual(held.op().blocks.filter(b => b[3]).length, 0, land + ': built on held ground')
     over(held, land + ' held')
-    const made = open(land, t => { t.w.soil = () => 'minecraft:oak_planks' })
-    begin(made)
+    const made = open(land)
+    later(made, () => { made.w.soil = () => 'minecraft:oak_planks' })
     made.run(30)
     assert.strictEqual(made.op().blocks.filter(b => b[3]).length, 0, land + ': built over a floor made by hand')
     over(made, land + ' made')
@@ -127,6 +129,36 @@ function checks(show) {
   w.run(20)
   assert.strictEqual(count(w, 'water_cauldron'), 9, 'never finished after they left')
   over(w, 'walled in')
+  // a cliff right under the basin or the fort: the ground is refused, and one where it stands is found
+  Array.from([['sietch_tabr', 'water_cauldron', 9], ['carthag', 'cracked_polished_blackstone_bricks', 9]]).forEach(q => {
+    const c = open(q[0]), at = c.op().site, x0 = at.x, z0 = at.z
+    c.w.hill = (x, z) => x >= x0 && x < x0 + 40 && Math.abs(z - z0) < 12 ? 15 : 0
+    c.to(at)
+    for (let k = 0; k < 40 && !c.op().site.firm; k++) { c.to(c.op().site); c.run(1) }
+    c.ready(LANDS[q[0]].go)
+    aside(c)
+    c.run(40)
+    assert.strictEqual(count(c, q[1]), q[2], q[0] + ': not built on a cliff, and nobody is told')
+    c.w.hill = null
+  })
+  // whoever stands in the hollow that a floor fills is lifted on top of it
+  Array.from([-5, 0, 5]).forEach(dz => {
+    const u = open('carthag'), tick = u.api.ctx.lndbTick, at = u.op().site
+    u.w.hill = (x, z) => x < at.x ? 0 : 9
+    u.api.ctx.lndbTick = () => {}
+    u.to(at)
+    for (let k = 0; k < 40 && !u.op().site.firm; k++) { u.to(u.op().site); u.run(1) }
+    u.do('car_go')
+    u.p.x = at.x - 3; u.p.z = at.z + dz; u.p.y = u.w.ground(u.p.x, u.p.z)
+    const from = u.p.y
+    u.api.ctx.lndbTick = sv => {
+      tick(sv)
+      const x = Math.floor(u.p.x), y = Math.floor(u.p.y), z = Math.floor(u.p.z)
+      ;[y, y + 1].forEach(h => assert(!u.w.blocks[[x, h, z].join(',')], 'buried under the fort'))
+    }
+    u.run(20)
+    assert(u.p.y > from + 8, 'the hollow was not filled: ' + u.p.y + ' from ' + from)
+  })
   // the gate goes when the wall is open, and stays gone
   s.op().stage = 'keep'
   s.to(s.op().site)
@@ -143,6 +175,8 @@ function checks(show) {
     a.op().door = door
     const at = a.api.g.LANDS_HOOKS.arrakeen.source(a.api.s, a.op(), [a.op().site.x, a.op().site.z], null)
     assert(!a.op().blocks.some(b => String(b[3]).indexOf('house') == 0 && b[0] == at.x && b[2] == at.z && b[1] > a.w.ground(at.x, at.z)), 'out of the door and into a wall')
+    const leaves = a.op().blocks.filter(b => b[3] == 'house' + (door - 1)).map(b => a.w.blocks[b.slice(0, 3).join(',')]).filter(b => b && b.id == 'minecraft:dark_oak_door')
+    assert(leaves.length == 2 && leaves.every(b => b.open === true), 'the men come out through a shut door')
     assert(Math.hypot(at.x - a.op().site.x, at.z - a.op().site.z) < 14, 'not at the door: ' + JSON.stringify(at))
   }
   assert(Object.keys(a.w.blocks).length > 0)
@@ -175,7 +209,10 @@ const DEFECTS = [
   ['built on anybody', BUILD, 'no: made || held ||', 'no: made ||'],
   ['built over a floor', BUILD, 'no: made || held ||', 'no: held ||'],
   ['doors dropped', 'dune_outpost.js', '.sort((a, b) => b[1] + (b[4] ? 1.5 : 0) - a[1] - (a[4] ? 1.5 : 0))', '.sort((a, b) => b[1] - a[1])'],
-  ['walled in', BUILD, 'if (c[1] > 0 && lndbInside(s, x, y, z)) break', ''],
+  ['walled in', BUILD, 'if (c[1] > 0 && lndbAt(s, x, y, z).length) break', ''],
+  ['buried', BUILD, 'if (c[1] <= 0) lndbLift(s, x, y, z)', ''],
+  ['any ground will do', 'dune_lands.js', 'if (!fits) continue', ''],
+  ['the door stays shut', 'dune_lands_land_arrakeen.js', 'state.getBlock().setOpen(null, level, state, foot.pos, true)', ''],
   ['all at once', BUILD, 'const LNDB_PER_TICK = 120', 'const LNDB_PER_TICK = 100000'],
   ['the gate stays', 'dune_lands_land_carthag.js', "until: op => op.stage == 'keep' && !!op.phase", 'until: op => false'],
   ['the gate is only forgotten', BUILD, 'frontRun(s, `setblock ${b[0]} ${b[1]} ${b[2]} minecraft:air`)', '0'],

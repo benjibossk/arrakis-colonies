@@ -40,7 +40,7 @@ function carFort(op) {
     // the weak part of the wall: it is what the powder is for
     for (let y = 1; y <= 3; y++) gate.push([q[0], y, q[1], 'minecraft:cracked_polished_blackstone_bricks'])
   })
-  return [lndbPiece('fort', c.x, c.z, foot, cells),
+  return [lndbPiece('fort', c.x, c.z, foot, cells, { main: true }),
     lndbPiece('gate', c.x, c.z, [], gate, { on: 'fort', until: op => op.stage == 'keep' && !!op.phase })]
 }
 function carPadPiece(op) {
@@ -50,7 +50,7 @@ function carPadPiece(op) {
   cells.push([-3, 1, -4, outpostFlag(op.foe)])
   Array.from([[1, 0], [-1, 0], [0, 1], [0, -1]]).forEach(d => Array.from([-1, 0, 1]).forEach(i =>
     lndbSteps(cells, [d[0] * 4 + d[1] * i, d[1] * 4 + d[0] * i], d, 'minecraft:polished_deepslate')))
-  return lndbPiece('pad', at.x, at.z, lndbSquare(4), cells)
+  return lndbPiece('pad', at.x, at.z, lndbSquare(4), cells, { main: true })
 }
 const carBuild = op => carFort(op).concat([carPadPiece(op)])
 // Once the wall is open or bought, the garrison comes from the yard of the fort and out of its gate

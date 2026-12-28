@@ -103,6 +103,10 @@ function landsFirm(s, op, near) {
     site.looks = (site.looks || 0) + 1
     if (spots.every(q => campRelief(level, q.x, q.z) <= LANDS_ROUGH)) {
       if (!landsWays(op.land, c).every(way => landsWalk(high, way))) break // one site walked each second
+      // what the land builds must have its place too
+      let fits = landsHook(op).build ? lndbFits(s, op, c) : true
+      if (fits === null) { site.looks--; if (first) return; continue }
+      if (!fits) continue
       delete c.looks
       c.firm = true
       op.site = c

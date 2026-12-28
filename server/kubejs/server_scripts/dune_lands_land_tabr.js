@@ -22,7 +22,7 @@ function tabBasin(op) {
   cells.push([0, 1, -4, outpostFlag(op.foe)])
   Array.from([[1, 0], [-1, 0], [0, 1], [0, -1]]).forEach(d => Array.from([-1, 0, 1]).forEach(i =>
     lndbSteps(cells, [d[0] * 4 + d[1] * i, d[1] * 4 + d[0] * i], d, 'minecraft:smooth_sandstone')))
-  return lndbPiece('basin', c.x, c.z, lndbSquare(4), cells)
+  return lndbPiece('basin', c.x, c.z, lndbSquare(4), cells, { main: true })
 }
 function tabRock(c, i) {
   const sx = i % 2 ? 1 : -1, sz = i < 2 ? -1 : 1, cells = [], foot = [[0, 0], [-sx, 0], [-sx * 2, 0], [0, -sz], [0, -sz * 2]], high = [4, 3, 2, 3, 2]

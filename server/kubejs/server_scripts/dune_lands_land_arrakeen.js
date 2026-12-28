@@ -64,11 +64,13 @@ function arkDoor(s, op) {
   if (op.plan != 'doors' || !(op.door > 0)) return null
   const i = (op.door - 1) % ARK_PLOTS.length, at = op.site.lay && op.site.lay['house' + i]
   if (!at || at.no) return null
-  const q = ARK_PLOTS[i], out = arkOut(q), way = ARK_WAYS[out[0] + ',' + out[1]]
+  const q = ARK_PLOTS[i], out = arkOut(q)
   const x = Math.floor(op.site.x) + q[0] + out[0] * 2, z = Math.floor(op.site.z) + q[1] + out[1] * 2
   if (op.ajar != op.door && fieldLoaded(s, x, z) && String(frontLevel(s).getBlock(x, at.f + 1, z).id) == 'minecraft:dark_oak_door') {
     op.ajar = op.door
-    Array.from(['lower', 'upper']).forEach((half, k) => frontRun(s, `setblock ${x} ${at.f + 1 + k} ${z} minecraft:dark_oak_door[half=${half},facing=${way},open=true]`))
+    // /setblock on one half takes its state back from the other half: the door itself opens both
+    let level = frontLevel(s), foot = level.getBlock(x, at.f + 1, z), state = foot.blockState
+    state.getBlock().setOpen(null, level, state, foot.pos, true)
   }
   return { x: x + out[0] * 4, z: z + out[1] * 4 }
 }
