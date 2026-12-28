@@ -104,7 +104,7 @@ def run(v, name, spec, defects):
     for st in v.nbt.values():
         if st[0] != '#' and not os.path.exists(f'{T.KJS}/data/dune/loot_table/chests/{st}.json'): fails.append(f'no loot table {st}')
     if not v.nbt: fails.append('no chest')
-    if v.ent: fails.append('markers: this place is built empty')
+    if len(v.ent) != spec.get('markers', 0): fails.append(f'markers: {len(v.ent)}, the place takes {spec.get("markers", 0)}')
     got, (reached, inside, share) = problems(b, spec, at)
     fails += got
     for label, word, spoil in defects:

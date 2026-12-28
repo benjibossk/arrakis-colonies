@@ -11,6 +11,7 @@ def w(p, o):
 S = [  # name, template, biomes, adaptation
     ('sietch', 'sietch', ['shield_wall', 'erg'], 'beard_box'),
     ('sietch_tabr', 'sietch_tabr', ['shield_wall', 'erg'], 'beard_box'),   # tools/place_tabr.py
+    ('sietch_jacurutu', 'sietch_jacurutu', ['shield_wall', 'erg'], 'beard_box'),   # tools/place_jacurutu.py, quest e3_jacurutu
     ('ecological_station', 'ecological_station', ['shield_wall', 'erg'], 'beard_box'),
     ('harkonnen_fort', 'harkonnen_fort', ['deep_desert', 'salt_flats'], 'beard_thin'),
     ('harkonnen_outpost', ('harkonnen_bunker', 'harkonnen_watchtower'), ['deep_desert', 'erg', 'salt_flats'], 'beard_thin'),
@@ -42,10 +43,10 @@ S = [  # name, template, biomes, adaptation
     # trenches in the middle, the tower and the landing join their two ends; no adaptation, it would dig a moat around their own ground
     ('enfeil_battlefield', 'enfeil_trenches', ['enfeil_plain', 'enfeil_shore', 'enfeil_flats'], 'none'),
 ]
-SOUGHT = ('guild_house', 'terraformer', 'fremen_ruins', 'sietch', 'ecological_station', 'harkonnen_fort', 'harvester_wreck')   # told by the Guild (dune_guild.js), like the rings
+SOUGHT = ('guild_house', 'terraformer', 'fremen_ruins', 'sietch', 'ecological_station', 'harkonnen_fort', 'harvester_wreck', 'sietch_jacurutu')   # looked up by the scripts (the Guild does not tell of Jacurutu)
 JOINED = {'enfeil_battlefield': {'tower': 'enfeil_okimora', 'landing': 'enfeil_landing'}}   # further pools, named by the jigsaw blocks of the pieces
 PREFERRED = {'enfeil_battlefield': ['dune:enfeil_plain']}   # looked for first; the other biomes of the place are allowed
-GROUND = {'sietch_tabr': -8, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -2, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
+GROUND = {'sietch_tabr': -8, 'sietch_jacurutu': -6, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -2, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
 # All rings draw the same angle from the world seed: the temple, then the Keep of Muad'Dib, further out in one direction
 RING = {'alia_temple': (20, 51019), 'imperial_keep': (36, 51020), 'veterans_district': (6, 51021), 'enfeil_battlefield': (6, 51018)}   # one per world
 SITE = ('alia_temple', 'imperial_keep', 'veterans_district')   # of these, one site on level ground instead of a ring
@@ -62,6 +63,7 @@ SETS = {
     'arrakis_sites': ({'sietch': 5, 'ecological_station': 5, 'harkonnen_fort': 3, 'harkonnen_outpost': 6, 'fremen_ruins': 4}, 17, 9, 51001, {**CITIES, 'fremen_village': 7}, (28, 14, -64)),
     'terraformer': ({'terraformer': 1}, 40, 18, 51023, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7}, (30, 12, -64)),
     'sietch_tabr': ({'sietch_tabr': 1}, 48, 22, 51025, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7}, (40, 14, -64)),
+    'sietch_jacurutu': ({'sietch_jacurutu': 1}, 40, 18, 51026, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7, 'sietch_tabr': 7}, (24, 14, -64)),
     'guild_house': ({'guild_house': 1}, 44, 20, 51024, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7}, (40, 12, -64)),
     'harvester_wreck': ({'harvester_wreck': 1}, 22, 8, 51003, SMALL, (16, 10, -64)),
     'harvester_harkonnen': ({'harvester_harkonnen': 1}, 32, 15, 51013, SMALL, (24, 10, -64)),

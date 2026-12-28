@@ -2,7 +2,7 @@
 import sys
 import filmtest as F, place_jacurutu as P, test_waterworks as T
 
-SPEC = {'start': (19, 6, 29), 'ground': 6, 'doors': 3, 'share': .85, 'rooms': {
+SPEC = {'start': (19, 6, 29), 'ground': 6, 'markers': 1, 'doors': 3, 'share': .85, 'rooms': {
     'the entry': (20, 6, 20), 'the great hall': (18, 6, 12), 'the trial room': (6, 6, 12), 'the depot': (33, 6, 12),
     'the way out': (33, 6, 1)}}
 

@@ -490,7 +490,7 @@ const CAMP_PECHEUR = 'summon minecraft:villager ~ ~ ~ {CustomName:\'{"translate"
     .map(o => `{buy:{id:"dune:solari",count:${o[2]}},sell:{id:"${o[0]}",count:${o[1]}},maxUses:16,rewardExp:0b}`).join(',') + ']}}'
 // marker tag -> message and colour, for the sites of the other planets
 const CAMP_SITES = [['caladan_hameau', 'hamlet', 'aqua'], ['caladan_fort', 'keep', 'aqua'], ['giedi_usine', 'factory', 'red'], ['kaitain_pavillon', 'pavilion', 'gold'],
-  ['alia_temple', 'temple', 'gold'], ['fremen_ruins', 'ruins', 'gold'], ['imperial_keep', 'imperial_keep', 'gold'], ['veterans_district', 'veterans', 'gold'], ['terraformer', 'terraformer', 'green'], ['guild_house', 'guild_house', 'gold'], ['giedi_arene', 'arena', 'red'], ['kaitain_theatre', 'theatre', 'gold'], ['kaitain_banquet', 'banquet', 'gold'],
+  ['alia_temple', 'temple', 'gold'], ['fremen_ruins', 'ruins', 'gold'], ['jacurutu', 'fb.jacurutu.seen', 'gold'], ['imperial_keep', 'imperial_keep', 'gold'], ['veterans_district', 'veterans', 'gold'], ['terraformer', 'terraformer', 'green'], ['guild_house', 'guild_house', 'gold'], ['giedi_arene', 'arena', 'red'], ['kaitain_theatre', 'theatre', 'gold'], ['kaitain_banquet', 'banquet', 'gold'],
   ['salusa_parade', 'parade', 'gold'], ['salusa_prison', 'prison', 'red'], ['wallach_school', 'school', 'light_purple'], ['wallach_domes', 'domes', 'light_purple'],
   ['harkonnen_moissonneuse', 'harvester', 'red'], ['smuggler_harvester', 'smuggler_harvester', 'dark_aqua'],
   ['atreides_thopter', 'thopter_atreides', 'green'], ['harkonnen_thopter', 'thopter_harkonnen', 'red'], ['smuggler_thopter', 'thopter_smugglers', 'dark_aqua']]
@@ -537,7 +537,7 @@ ServerEvents.tick(e => {
     s.runCommandSilent(`${at}bg_mother] at @s run tp @e[tag=dune_npc_reverend_mother,distance=..2] ~ ~ ~ ~180 0`)
     s.runCommandSilent(`${at}caladan_pecheur] at @s run ${CAMP_PECHEUR}`)
     CAMP_SITES.forEach(l => {
-      if (resultat(s, `${at}${l[0]},limit=1] if entity @s`)) p.tell(TR(`camp.${l[1]}`).color(l[2]))
+      if (resultat(s, `${at}${l[0]},limit=1] if entity @s`)) p.tell(TR(l[1].indexOf('.') < 0 ? `camp.${l[1]}` : l[1]).color(l[2]))
     })
     if (sietch)
       p.tell(TR('camp.sietch').color('gold'))

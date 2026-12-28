@@ -296,6 +296,7 @@ def sietch_jacurutu():
     mountain(v)
     south_face(v)
     hall(v); trial(v); depot(v); entry(v); cistern(v)
+    v.mark(20, H, 20, 'dune_spawn', 'jacurutu')               # the word said on arrival (dune_camps.js)
     return v
 
 

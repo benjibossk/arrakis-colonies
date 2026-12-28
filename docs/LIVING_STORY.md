@@ -707,7 +707,7 @@ One data file, `dune_story_c5.js`, and small hooks in `dune_eras_engine.js`, `du
 
 The 10 to 12 h of the table in 6.2 are **not** reached. That figure was a guess at one hour a mission; counted, a mission lasts 6 to 28 minutes. The fields to water, the great battle and the factory add time, but they were already counted elsewhere and are not added here.
 
-**Left for later:** D5, the last two of D7, the memories of Salusa and Selim, the timed evening. **Would deserve something new:** models and voices for Ghanima, the Preacher, Farad'n, Tyekanik, Namri and Javid (they speak by text only); a site for Jacurutu (today `fremen_ruins`); a qanat to see in a village; a fight of its own for the trainer of the tigers.
+**Left for later:** D5, the last two of D7, the memories of Salusa and Selim, the timed evening. **Would deserve something new:** models and voices for Ghanima, the Preacher, Farad'n, Tyekanik, Namri and Javid (they speak by text only); a qanat to see in a village; a fight of its own for the trainer of the tigers.
 
 ### 6.6 Era 4 as built (batch 7, second part)
 
