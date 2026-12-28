@@ -130,6 +130,13 @@ function sgeSidesOf(low) {
   let f = sgeField(sgeMap(low, []), sgeHeartOf(low), false)
   return [0, 1, 2, 3].filter(k => sgeMuster(f, k) != null)
 }
+// what goes with a plot once its side is known: the secrets, the stores, the place of the fact
+function sgeSeal(st, low) {
+  const at = sgeScoutAt(st.side, st.num)
+  st.secret = sgeSecret(st.num, st.side)
+  st.stores = sgeStoresOn(low)
+  st.scout = [st.x + SGE_HEART + at.x, st.z + SGE_HEART + at.z]
+}
 const sgeNew = (x, z, g, side, doctrine) => ({ x: x, z: z, side: side, doctrine: doctrine, posts: [], ids: [], states: [], count: {}, forced: false, num: Math.floor(Math.random() * 1e6) })
 
 function sgeRent(s, p) {
@@ -138,6 +145,9 @@ function sgeRent(s, p) {
   if (sgeMem.bad) return sgeNo(p, 'broken')
   if (st) return sgeMine(st, p) ? sgeNo(p, 'have') : sgeNo(p, 'taken')
   if (String(p.level.dimension) != FRONT_DIM) return sgeNo(p, 'planet')
+  const id = frontId(p), past = sgePast(s)[id]
+  const next = sgeNextDoctrine(past)
+  if (!next) return sgeNo(p, 'done')
   if (dvCount(p, 'dune:solari') < SGE_LEASE) return sgeNo(p, 'solari', SGE_LEASE)
   const x = Math.floor(p.x) - SGE_HEART, z = Math.floor(p.z) - SGE_HEART
   if (!sgeReady(s, { x: x, z: z })) return sgeNo(p, 'far')
@@ -147,9 +157,9 @@ function sgeRent(s, p) {
   if (g.no) return sgeNo(p, g.no, SGE_SLOPE)
   const sides = sgeSidesOf(g.low)
   if (!sides.length) return sgeNo(p, 'steep', SGE_SLOPE)
-  const id = frontId(p), past = sgePast(s)[id]
   dvTake(p, 'dune:solari', SGE_LEASE)
-  st = sgeNew(x, z, g, sides[Math.floor(Math.random() * sides.length)], sgeNextDoctrine(past ? past.last : ''))
+  st = sgeNew(x, z, g, sides[Math.floor(Math.random() * sides.length)], next)
+  sgeSeal(st, g.low)
   st.phase = 'build'
   st.owner = id
   st.name = String(p.username)
@@ -181,7 +191,7 @@ const sgeInHand = (p, id) => [p.mainHandItem, p.offHandItem].some(it => !!it && 
 // Why this block may not be set down, or ''
 function sgeWrong(at, block, p) {
   let id = String(block.id), key = at.x + ',' + at.y + ',' + at.z
-  if (!p || !sgeMem.ground) return 'phase'
+  if (!p || !sgeMem.ground || sgeMem.arm) return 'phase'
   let no = sgeRefuse(at.st.phase, at, sgeMem.ground.low[at.i], Object.keys(sgeMem.blocks).length)
   if (no) return no
   if (sgeMem.ground.plants[at.i] && at.y == sgeMem.ground.low[at.i]) return 'plant'
@@ -204,7 +214,7 @@ BlockEvents.broken(e => {
   let at = e.server ? sgeTouch(e.server, e.block) : null
   if (!at) return
   let key = at.x + ',' + at.y + ',' + at.z
-  if (at.st.phase != 'build' || !e.player || !sgeMem.blocks[key]) { opsHandsOff(e.player, at.st.phase == 'build' ? 'sge.block.ground' : 'sge.block.phase'); e.cancel(); return }
+  if (at.st.phase != 'build' || sgeMem.arm || !e.player || !sgeMem.blocks[key]) { opsHandsOff(e.player, at.st.phase == 'build' ? 'sge.block.ground' : 'sge.block.phase'); e.cancel(); return }
   delete sgeMem.blocks[key]
   sgeMem.dirty = true
 })
@@ -225,7 +235,7 @@ LevelEvents.beforeExplosion(e => {
 function sgePost(s, p) {
   let st = sgeLoad(s)
   if (!sgeMine(st, p)) return sgeNo(p, 'none')
-  if (st.phase != 'build') return sgeNo(p, 'phase')
+  if (st.phase != 'build' || sgeMem.arm) return sgeNo(p, 'phase')
   let at = [Math.floor(p.x) - st.x, Math.floor(p.y + 0.51), Math.floor(p.z) - st.z] // on a slab the feet are half a block lower
   if (String(p.level.dimension) != FRONT_DIM || !sgeInPlot(at[0], at[2])) return sgeNo(p, 'outside')
   if (st.posts.length >= SGE_POSTS) return sgeNo(p, 'posts', SGE_POSTS)
@@ -241,7 +251,7 @@ function sgePost(s, p) {
 function sgeUnpost(s, p) {
   let st = sgeLoad(s)
   if (!sgeMine(st, p)) return sgeNo(p, 'none')
-  if (st.phase != 'build') return sgeNo(p, 'phase')
+  if (st.phase != 'build' || sgeMem.arm) return sgeNo(p, 'phase')
   let best = -1, far = 3
   st.posts.forEach((q, i) => { let d = Math.hypot(q[0] + 0.5 - p.x + st.x, q[2] + 0.5 - p.z + st.z); if (d < far && Math.abs(q[1] - p.y) < 3) { far = d; best = i } })
   if (best < 0) return sgeNo(p, 'nopost')
@@ -266,45 +276,24 @@ function sgeStands(s, st, key) {
 }
 const sgeAir = (s, st, c) => frontRun(s, `setblock ${st.x + c[0]} ${c[1]} ${st.z + c[2]} minecraft:air`)
 const sgeTroop = s => opsSoldiers(s, FRONT_DIM, 'sge')
-// Returns '' when the assault has begun, or why not
+// Returns '' when the army has been called (dune_siege_field.js brings it over the next ticks), or why not
 function sgeStart(s, st) {
-  if (st.phase != 'build' && st.phase != 'raise') return 'phase'
+  if ((st.phase != 'build' && st.phase != 'raise') || sgeMem.arm) return 'phase'
   if (!sgeReady(s, st)) return 'far'
   if (landsBusy(s) || landsOps(s).some(q => q.state == 'fight')) return 'busy'
+  const from = Date.now()
   let off = sgeKeepOff(s, st.x, st.z)
   if (off) return off
   // what a machine or a blast has taken since is no longer the player's
   Object.keys(sgeMem.blocks).forEach(k => { if (!sgeStands(s, st, k)) delete sgeMem.blocks[k] })
-  let walls = sgeWalls(st), low = sgeMem.ground.low, m = sgeMap(low, walls), heart = sgeHeartOf(low), walk = sgeField(m, heart, false)
-  if (!sgeStand(m, sgeAt(heart.x, heart.z), heart.y) || !sgeMuster(walk, st.side)) return 'shut'
+  let walls = sgeWalls(st), low = sgeMem.ground.low, m = sgeMap(low, walls)
+  if (!sgeStand(m, sgeAt(SGE_HEART, SGE_HEART), sgeHeartOf(low).y)) return 'shut'
   if (st.posts.some(q => !sgeStand(m, sgeAt(q[0], q[2]), q[1]))) return 'badpost'
-  let dig = st.doctrine == 'sappers' ? sgeField(m, heart, true) : null, muster = sgeMuster(dig || walk, st.side)
-  if (sgeNode(walk, muster.x + 0.5, muster.y, muster.z + 0.5) < 0) muster = sgeMuster(walk, st.side)
-  let near = sgeClose(s, st, SGE_AT_HAND), n = sgeCount(frontScale(Math.max(1, near.length)).waves, FRONT_DIFFICULTY[difficultyName(s)])
+  if (sgeHas(st.doctrine, 'blockade') && st.stores.some(q => !sgeStand(m, sgeAt(q[0], q[2]), q[1]))) return 'store'
+  let near = sgeClose(s, st, SGE_AT_HAND), n = sgeHost(sgeCount(frontScale(Math.max(1, near.length)).waves, FRONT_DIFFICULTY[difficultyName(s)]))
   if (opsRoom(s, FRONT_DIM, n + st.posts.length) < n + st.posts.length) return 'room'
   sgeForce(s, st, true)
-  let run = sgeBegin(st.doctrine, st.side, muster), army = sgeArmy(sgeFoeHouse(st.house), n, st.doctrine), ranks = sgeRanks(walk, muster, n)
-  run.steps = muster.steps
-  // the plan is made over the next ticks, from what is already worked out here; the men wait at their ranks
-  let live = { run: run, m: m, plan: null, job: sgePlanner(run, m, { walk: walk, dig: dig }), gaps: sgeGaps(m, walk, muster), men: [], guards: [], walls: walls, here: {}, ms: 0, tagged: [] }
-  sgeMem.summoning = true
-  try {
-    army.forEach((a, i) => {
-      let c = ranks[i % ranks.length]
-      sgeSummon(s, st, a.type, c, 'theirs', 'i' + i, '')
-      live.men.push(Object.assign({ id: 'i' + i, x: c.x + 0.5, y: c.y, z: c.z + 0.5 }, a))
-    })
-    st.posts.forEach((q, i) => {
-      sgeSummon(s, st, 'brigand_rifleman', { x: q[0], y: q[1], z: q[2] }, 'ours', 'g' + i, ',attributes:[{id:"minecraft:generic.movement_speed",base:0.0d}]')
-      live.guards.push({ k: 'g' + i, i: i })
-    })
-  } finally { sgeMem.summoning = false }
-  st.phase = 'assault'
-  st.fought = true
-  sgeMem.live = live
-  sgePut(s)
-  near.forEach(p => p.tell(TR('sge.begins', n, TR('sge.army.' + st.doctrine), sgeDir(st.side)).color('red')))
-  console.info(`SIEGE assault ${st.num} ${st.doctrine} from ${SGE_SIDE_NAMES[st.side]}: ${n} men, ${st.posts.length} posts, ${walls.length} blocks, ${muster.steps} steps`)
+  sgeMem.arm = { st: st, stage: 'walk', job: sgeSearch(m, sgeHeartOf(low), false), m: m, walls: walls, n: n, walk: null, dig: null, live: null, queue: [], total: 0, ticks: 0, worst: 0, checks: Date.now() - from }
   return ''
 }
 function sgeSummon(s, st, type, c, side, k, more) {
@@ -372,6 +361,10 @@ function sgeFight(s, st) {
     if (!en) { if (run.lost.indexOf(g.i) < 0) run.lost.push(g.i); return }
     if (en.getTarget() != null) run.used[g.i] = true
   })
+  let there = live.guards.filter(g => bodies[g.k]).map(g => ({ x: Number(bodies[g.k].x) - st.x, z: Number(bodies[g.k].z) - st.z }))
+  near.forEach(p => there.push({ x: p.x - st.x, z: p.z - st.z }))
+  if (sgeArts(s, st, live, bodies, there, near)) live.job = sgePlanner(run, live.m)
+  bodies = sgeAlive(s)
   let hole = sgeSap(run, live.m, live.men)
   if (hole) { sgeOpenWall(s, st, live, hole); live.job = sgePlanner(run, live.m) }
   // the last sapper has fallen: the others look for the way on foot
@@ -386,10 +379,14 @@ function sgeFight(s, st) {
   if (live.plan) sgeOrders(run, live.plan, live.men).forEach(o => { bodies[o.id].frontOrder(o.order, st.x + o.to[0] + 0.5, o.to[1], st.z + o.to[2] + 0.5, '') })
   let guards = live.guards.filter(g => bodies[g.k]).map(g => ({ x: Number(bodies[g.k].x) - st.x, z: Number(bodies[g.k].z) - st.z }))
   near.forEach(p => guards.push({ x: p.x - st.x, z: p.z - st.z }))
-  let end = sgeSecond(run, live.men, guards, live.gaps)
+  let burnt = run.burnt.filter(x => x).length, end = sgeSecond(run, live.men, guards, live.gaps)
+  if (!end && run.burnt.filter(x => x).length != burnt) {
+    around.forEach(p => p.tell(TR('sge.store.lost').color('red')))
+    live.job = sgePlanner(run, live.m)
+  }
   live.ms = Math.max(live.ms, Date.now() - from)
   if (end) { sgeOver(s, st, end); return }
-  if (run.t % 2 == 0) around.forEach(p => s.runCommandSilent(`title ${p.username} actionbar ${TJ('sge.bar', 'gold', live.men.length, run.hold, SGE_TAKE, SGE_TIME - run.t)}`))
+  if (run.t % 2 == 0) around.forEach(p => s.runCommandSilent(`title ${p.username} actionbar ${TJ('sge.bar', 'gold', live.men.length + live.reserve.length, run.hold, SGE_TAKE, SGE_TIME - run.t)}`))
 }
 // A piece of the plan of the moment, at most SGE_THINK milliseconds. Until it is done the men keep to the old one
 function sgeThink() {
@@ -423,12 +420,15 @@ function sgeOver(s, st, end) {
   let report = sgeReport(run, end, live.walls, live.guards.length, live.men.length), pay = []
   report.broken = Object.keys(sgeMem.blocks).filter(k => sgeMem.blocks[k][2]).length
   report.robot = !!st.robot
-  frontKeep(s, 'dune_siege_report', report)
   st.end = end
   st.phase = 'clear'
   if (!st.robot) {
     let past = sgePast(s), mine = past[st.owner] || (past[st.owner] = {})
     mine.last = st.doctrine
+    if (taken) mine['lost_' + st.doctrine] = (mine['lost_' + st.doctrine] || 0) + 1
+    else mine['held_' + st.doctrine] = 1
+    // the last one held: the walls are mended, then stay where they are
+    if (!taken && st.doctrine.indexOf('+') >= 0) { mine.done = 1; st.end = 'kept'; st.phase = 'mend' }
     // whoever stood there for half of it, not who came for the pay
     if (!taken) Object.keys(live.here).filter(id => live.here[id] * 2 >= run.t).forEach(id => {
       let q = past[id] || (past[id] = {})
@@ -438,6 +438,8 @@ function sgeOver(s, st, end) {
     if (!taken) pay.push([st.owner, SGE_LEASE])
     frontKeep(s, 'dune_siege_past', past)
   }
+  report.kept = st.end == 'kept'
+  frontKeep(s, 'dune_siege_report', report)
   sgeHome(s)
   sgePut(s) // written before it is paid: never twice
   pay.forEach(q => fieldGive(s, q[0], 'dune:solari', q[1]))
@@ -445,18 +447,21 @@ function sgeOver(s, st, end) {
   sgeClose(s, st, SGE_AROUND).forEach(p => {
     sgeTell(p, report)
     pay.filter(q => q[0] == frontId(p)).forEach(q => p.tell(TR('sge.paid', q[1]).color('green')))
-    if (!st.robot) p.tell(TR(taken ? 'sge.back.half' : 'sge.back.all').color('gray'))
+    if (!st.robot && !report.kept) p.tell(TR(taken ? 'sge.back.half' : 'sge.back.all').color('gray'))
   })
 }
 // What a player reads after an assault: where they came in, what never served, what held
 function sgeTell(p, r) {
-  p.tell(TR('sge.end.' + r.end, TR('sge.army.' + r.doctrine), r.t).color(r.end == 'taken' ? 'red' : 'gold'))
+  p.tell(TR('sge.end.' + r.end, TR('sge.army.' + sgeName(r.doctrine)), r.t).color(r.end == 'taken' ? 'red' : 'gold'))
   let ways = Object.keys(r.came)
   if (!ways.length) p.tell(TR('sge.came.none').color('gray'))
   ways.forEach(w => { let q = w.split(':'); p.tell(TR('sge.came.' + q[0], r.came[w], sgeDir(Number(q[1]))).color('gray')) })
   p.tell(TR('sge.fallen', r.dead, r.left).color('gray'))
   let all = r.walls.reduce((n, k) => n + k, 0)
   if (all) p.tell(TR('sge.stood', all - r.broken, all).color('gray'))
+  if (r.fired) p.tell(TR('sge.shells', r.fired, r.broke).color('gray'))
+  if (r.crews) p.tell(TR('sge.silenced').color('gray'))
+  if (r.burnt >= 0) p.tell(TR('sge.stores', 2 - r.burnt).color('gray'))
   r.idle.forEach(q => p.tell(TR('sge.idle', q[1], sgeDir(q[0])).color('gray')))
   if (r.posts) p.tell(TR('sge.guards', r.posts - r.lost, r.posts, r.unused.length).color('gray'))
 }
@@ -477,6 +482,7 @@ function sgeMend(s, st) {
     sgeMem.dirty = true
   })
   if (gone.length > SGE_PACE) return
+  if (st.end == 'kept') { sgeSettle(s, st); return }
   st.phase = 'build'
   sgeForce(s, st, false)
   sgePut(s)
@@ -536,6 +542,7 @@ function sgeLeave(s, p) {
     return false
   }
   delete sgeMem.confirm[id]
+  sgeDisarm(s)
   st.end = 'left'
   st.phase = 'clear'
   sgePut(s)
@@ -568,6 +575,7 @@ function sgeRobot(s, x, z, design, doctrine, tell) {
   return true
 }
 function sgeRaise(s, st) {
+  if (sgeMem.arm) return
   // after a restart a trial is not taken up again
   if (st.session != SGE_SESSION) {
     if (!sgeMem.ground) { sgeNothing(s, st, 'restart'); return }
@@ -583,6 +591,7 @@ function sgeRaise(s, st) {
     if (!sides.length) { sgeNothing(s, st, g.no || 'steep'); return }
     st.side = sides[Math.floor(Math.random() * sides.length)]
     sgePutGround(s, g)
+    sgeSeal(st, g.low)
     let d = sgeDesign(st.design, st.side)
     st.posts = d.posts.map(q => [q[0], g.low[sgeAt(q[0], q[1])] + q[2], q[1]])
     sgeMem.dirty = true
@@ -627,6 +636,8 @@ function sgeMarks(s, st) {
   }
   for (let t = a; t <= b; t += 4) Array.from([[t, a, 0], [b, t, 1], [t, b, 2], [a, t, 3]]).forEach(q => dust(q[0], q[1], q[2] == st.side ? '1.0,0.15,0.1' : '1.0,0.8,0.2'))
   dust(SGE_HEART + 0.5, SGE_HEART + 0.5, '0.2,0.9,0.3')
+  // the stores: water blue, food violet
+  if (st.stores && sgeHas(st.doctrine, 'blockade')) st.stores.forEach((q, i) => dust(q[0] + 0.5, q[2] + 0.5, ['0.2,0.4,1.0', '0.7,0.3,0.9'][i]))
 }
 function sgeTick(s) {
   sgeMem.clock++
@@ -642,19 +653,22 @@ function sgeTick(s) {
     let owner = frontOnline(s, st.owner)
     if (owner && frontFar(owner, sgeMid(st).x, sgeMid(st).z) <= SGE_AROUND) { if (Date.now() - st.seen > 600000) { st.seen = Date.now(); sgeMem.dirty = true } }
     else if (Date.now() - st.seen > SGE_KEPT) { st.end = 'left'; st.phase = 'clear'; sgeMem.dirty = true }
+    if (st.phase == 'build') sgeScouting(s, st)
   }
   if (sgeMem.st && sgeMem.clock % 2 == 0 && st.phase != 'clear') sgeMarks(s, st)
   if (sgeMem.dirty) sgePut(s)
 }
 ServerEvents.tick(e => {
   const second = e.server.tickCount % 20 == 7
-  if (!second && !(sgeMem.live && sgeMem.live.job)) return
+  if (!second && !sgeMem.arm && !(sgeMem.live && sgeMem.live.job)) return
   try {
     if (second) sgeTick(e.server)
+    else if (sgeMem.arm) sgeArm(e.server)
     else sgeThink()
   } catch (err) {
     if (sgeMem.told != String(err)) { sgeMem.told = String(err); console.error('[dune] siege: ' + err) }
     // an assault that fails is called off; the ground is never left half done
+    if (sgeMem.arm) sgeDisarm(e.server)
     if (sgeMem.live && sgeMem.st) sgeOff(e.server, sgeMem.st, 'error')
   }
 })
@@ -667,20 +681,27 @@ function sgeCard(s, p) {
   p.tell(TR('sge.title').color('gold'))
   if (!st) {
     if (!sgeOpen(s)) { p.tell(TR('front.closed').color('red')); return }
+    if (!sgeNextDoctrine(sgePast(s)[frontId(p)])) p.tell(TR('sge.done').color('gray'))
+    else {
     p.tell(TR('sge.intro', SGE_PLOT, SGE_KEEP_OFF).color('gray'))
     p.tell(TR('sge.stake').color('gray'))
     add('rent', 'green', 'rent')
+    }
   } else {
     p.tell(opsWhere(p, sgeMid(st), 'op.where'))
     p.tell(TR('sge.phase.' + st.phase).color('yellow'))
     if (st.phase == 'build') {
       p.tell(TR('sge.foe', TR('house.' + sgeFoeHouse(st.house)), sgeDir(st.side)).color('red'))
-      p.tell(TR('sge.doctrine.' + st.doctrine).color('red'))
+      sgeKinds(st.doctrine).forEach(d => p.tell(TR('sge.doctrine.' + d).color('red')))
+      if (sgeKinds(st.doctrine).length > 1) p.tell(TR('sge.last').color('gold'))
+      if (st.known) sgeFacts(st, p)
+      else if (st.scout) p.tell(TR('sge.scout.where', Math.round(frontFar(p, st.scout[0], st.scout[1])), sgeDir(st.side)).color('aqua'))
       p.tell(TR('sge.heart', SGE_TAKE).color('gray'))
       p.tell(TR('sge.state', Object.keys(sgeMem.blocks).length, SGE_BLOCKS, st.posts.length, SGE_POSTS).color('gray'))
       if (sgeMine(st, p)) {
         add('post', 'aqua', 'post')
         add('unpost', 'gray', 'unpost')
+        if (sgeHas(st.doctrine, 'blockade')) SGE_STORES.forEach((k, i) => add('store_' + k, 'aqua', 'store ' + k))
         add('assault', 'red', 'assault')
         add('leave', 'gray', 'leave')
       } else p.tell(TR('sge.whose', st.name).color('gray'))
@@ -720,6 +741,7 @@ function sgeStop(s, tell) {
   s.scheduleInTicks(1, () => {
     if (sgeMem.st !== st || st.phase == 'clear') return
     if (sgeMem.live) sgeHome(s)
+    sgeDisarm(s)
     if (st.phase == 'raise' && !sgeMem.ground) sgeNothing(s, st, 'stopped')
     else { st.phase = 'clear'; st.end = st.robot ? 'off' : 'left'; sgePut(s) }
   })
@@ -748,26 +770,31 @@ ServerEvents.commandRegistry(e => {
       return 1
     }))
   })
+  root = root.then(C.literal('store')
+    .then(C.literal('water').executes(later((s, p) => sgeStore(s, p, 0))))
+    .then(C.literal('food').executes(later((s, p) => sgeStore(s, p, 1)))))
   root = root.then(C.literal('check').requires(x => x.hasPermission(SGE_OPS)).executes(op(sgeCheck)))
   root = root.then(C.literal('stop').requires(x => x.hasPermission(SGE_OPS)).executes(op(sgeStop)))
   // the names of SGE_DOCTRINES and SGE_DESIGNS, written here too: this file is read before the engine
   let turn = C.literal('doctrine').requires(x => x.hasPermission(SGE_OPS)), robot = C.literal('robot').requires(x => x.hasPermission(SGE_OPS))
-  Array.from(['mass', 'sappers']).forEach(d => {
+  // 'mix': a last siege, for the trial
+  const all = { mass: 'mass', sappers: 'sappers', guns: 'guns', knives: 'knives', blockade: 'blockade', air: 'air', mix: 'sappers+guns' }
+  Object.keys(all).forEach(d => {
     turn = turn.then(C.literal(d).executes(op((s, tell) => {
       let st = sgeLoad(s)
       if (!st || st.phase != 'build') { tell(TR('sge.no.phase').color('red')); return }
-      st.doctrine = d
+      st.doctrine = all[d]
       sgePut(s)
-      tell(TR('sge.doctrine.' + d).color('red'))
+      sgeKinds(st.doctrine).forEach(k => tell(TR('sge.doctrine.' + k).color('red')))
     })))
   })
   Array.from(['open', 'gate', 'winding', 'thick', 'keep']).forEach(k => {
     let one = C.literal(k)
-    Array.from(['mass', 'sappers']).forEach(d => {
-      one = one.then(C.literal(d).executes(op((s, tell, src) => { let at = src.getPosition(); sgeRobot(s, Math.floor(at.x()), Math.floor(at.z()), k, d, tell) }))
+    Object.keys(all).forEach(d => {
+      one = one.then(C.literal(d).executes(op((s, tell, src) => { let at = src.getPosition(); sgeRobot(s, Math.floor(at.x()), Math.floor(at.z()), k, all[d], tell) }))
         .then(C.argument('x', I.create(e)).then(C.argument('z', I.create(e)).executes(c => {
           const x = Number(I.getResult(c, 'x')), z = Number(I.getResult(c, 'z'))
-          return op((s, tell) => sgeRobot(s, x, z, k, d, tell))(c)
+          return op((s, tell) => sgeRobot(s, x, z, k, all[d], tell))(c)
         }))))
     })
     robot = robot.then(one)

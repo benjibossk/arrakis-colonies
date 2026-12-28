@@ -9,7 +9,7 @@ const LANGS = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 const same = (a, b, t) => assert.deepStrictEqual(JSON.parse(JSON.stringify(a)), b, t)
 
 const engine = () => {
-  const src = read('dune_siege_engine.js'), names = [...src.matchAll(/^function (\w+)/gm)].map(m => m[1])
+  const src = read('dune_siege_engine.js') + '\n' + read('dune_siege_more.js'), names = [...src.matchAll(/^function (\w+)/gm)].map(m => m[1])
   for (const m of src.matchAll(/^const (.*)$/gm)) for (const n of m[1].matchAll(/(?:^|, )((?:SGE|sge)\w+) = /g)) names.push(n[1])
   return vm.runInNewContext(src + `\n;({ ${names.join(', ')} })`)
 }
@@ -17,7 +17,7 @@ const E = engine(), flat = new Array(56 * 56).fill(GROUND)
 
 // ---------- the texts ----------
 const KEYS = (() => {
-  const code = read('dune_siege.js'), list = new Set((code.match(/'sge\.[a-z_.]+'/g) || []).map(k => k.slice(1, -1)).filter(k => !/\.$/.test(k)))
+  const code = read('dune_siege.js') + read('dune_siege_field.js'), list = new Set((code.match(/'sge\.[a-z_.]+'/g) || []).map(k => k.slice(1, -1)).filter(k => !/\.$/.test(k)))
   for (const m of code.matchAll(/sgeNo\(p, '(\w+)'/g)) list.add('sge.no.' + m[1])
   for (const m of code.matchAll(/return '(\w+)'/g)) if (['home', 'war', 'place', 'shut', 'badpost', 'room', 'far', 'phase'].includes(m[1])) list.add('sge.no.' + m[1])
   for (const m of code.matchAll(/\{ no: '(\w+)'/g)) list.add('sge.no.' + m[1])
@@ -26,7 +26,12 @@ const KEYS = (() => {
   ;['held', 'time', 'taken'].forEach(k => list.add('sge.end.' + k))
   ;['hole', 'gap', 'open'].forEach(k => list.add('sge.came.' + k))
   ;['build', 'assault', 'mend', 'clear', 'raise'].forEach(k => list.add('sge.phase.' + k))
-  ;['rent', 'post', 'unpost', 'assault', 'leave', 'report'].forEach(k => list.add('sge.button.' + k))
+  ;['rent', 'post', 'unpost', 'assault', 'leave', 'report', 'store_water', 'store_food'].forEach(k => list.add('sge.button.' + k))
+  ;['ne', 'se', 'sw', 'nw'].forEach(k => list.add('sge.corner.' + k))
+  ;['water', 'food'].forEach(k => list.add('sge.store.' + k))
+  ;['over', 'air'].forEach(k => list.add('sge.came.' + k))
+  list.add('sge.army.mixed')
+  E.SGE_DOCTRINES.forEach(k => list.add('sge.fact.' + k))
   E.SGE_DOCTRINES.forEach(k => { list.add('sge.army.' + k); list.add('sge.doctrine.' + k) })
   ;['on', 'off'].forEach(k => list.add('sge.switch.' + k))
   return list
@@ -63,7 +68,7 @@ if (!only) {
   E.SGE_DESIGNS.forEach(design => E.SGE_DOCTRINES.forEach(doctrine => {
     let n = 0
     for (let seed = 1; seed <= SEEDS; seed++) {
-      const r = play(E, flat, { doctrine, side: seed % 4, design, n: 10, seed })
+      const r = play(E, flat, { doctrine, side: seed % 4, design, n: E.sgeHost(10), seed })
       if (r.end == 'taken') n++
       assert(r.end != 'shut', design)
       const mine = new Set(r.blocks.map(b => b.slice(0, 3).join(',')))
@@ -82,8 +87,8 @@ if (!only) {
 }
 
 // ---------- the game ----------
-const FILES = ['dune_field.js', 'dune_front.js', 'dune_front_engine.js', 'dune_siege.js', 'dune_siege_engine.js', 'dune_fort.js', 'dune_fort_engine.js']
-const NAMES = ['sgeMem', 'sgeLoad', 'sgeRent', 'sgePost', 'sgeUnpost', 'sgeCall', 'sgeLeave', 'sgeRead', 'sgeCard', 'sgeRobot', 'sgeStop', 'sgeCheck', 'sgeHolds', 'frontColonies', 'fieldPay']
+const FILES = ['dune_field.js', 'dune_front.js', 'dune_front_engine.js', 'dune_siege.js', 'dune_siege_engine.js', 'dune_siege_field.js', 'dune_siege_more.js', 'dune_fort.js', 'dune_fort_engine.js']
+const NAMES = ['sgeMem', 'sgeLoad', 'sgeRent', 'sgePost', 'sgeUnpost', 'sgeCall', 'sgeLeave', 'sgeRead', 'sgeCard', 'sgeRobot', 'sgeStop', 'sgeCheck', 'sgeStore', 'sgeHolds', 'frontColonies', 'fieldPay']
 const OPS = (() => {
   const code = read('dune_ops.js').replace(/\r/g, '')
   const line = n => { const m = new RegExp('^const ' + n + ' = .*$', 'm').exec(code); assert(m, n); return m[0] }
@@ -164,6 +169,13 @@ function start(seed) {
   return game
 }
 const told = (p, key) => p.told.includes(key)
+// the call, then the ticks it takes for the army to stand there. True when the assault has begun
+function call(game) {
+  if (!game.g.sgeCall(game.s, game.p)) return false
+  for (let i = 0; i < 2000 && game.g.sgeMem.arm; i++) { game.w.tick++; game.api.fire('ServerEvents.tick', { server: game.s }) }
+  assert(!game.g.sgeMem.arm, 'the army never came')
+  return !!game.g.sgeMem.live
+}
 function place(game, x, y, z, id, p, more) {
   p = p || game.p
   id = id || B
@@ -251,7 +263,7 @@ const CASES = {
     // a colony founded beside it later: no army comes
     raise(game, 'gate')
     w.colonies.push({ x: X + 100, z: Z, owner: 'y' })
-    assert(!game.g.sgeCall(game.s, game.p) && told(game.p, 'sge.no.home'))
+    assert(!call(game) && told(game.p, 'sge.no.home'))
     clean(game)
   },
   hands() {
@@ -293,15 +305,16 @@ const CASES = {
     w.diff = 'harsh'
     game.g.sgeRent(game.s, game.p)
     for (let i = 24; i <= 32; i++) for (let h = 0; h < 3; h++) { Array.from([[i, 24], [i, 32], [24, i], [32, i]]).forEach(c => { if (!game.g.sgeMem.blocks[c[0] + ',' + (GROUND + h) + ',' + c[1]]) place(game, c[0], GROUND + h, c[1]) }) }
-    assert(!game.g.sgeCall(game.s, game.p) && told(game.p, 'sge.no.shut'), 'a closed box')
+    assert(!call(game) && told(game.p, 'sge.no.shut'), 'a closed box')
     const side = game.g.sgeMem.st.side
     dig(game, 28, GROUND, 24); dig(game, 28, GROUND + 1, 24)
     w.busy = true
-    assert(!game.g.sgeCall(game.s, game.p) && told(game.p, 'lnd.no.busy'))
+    assert(!call(game) && told(game.p, 'lnd.no.busy'))
     w.busy = false
-    assert(game.g.sgeCall(game.s, game.p), String(game.p.told.slice(-2)) + side)
-    assert(foes(game).length > 10 && foes(game).length <= 24, 'men: ' + foes(game).length)
-    assert(!game.g.sgeCall(game.s, game.p), 'one assault at a time')
+    assert(call(game), String(game.p.told.slice(-2)) + side)
+    const all = foes(game).length + game.g.sgeMem.live.reserve.length
+    assert(all > 10 && all <= 24, 'men: ' + all)
+    assert(!call(game), 'one assault at a time')
     seconds(w, game.api, 5)
     clean(game)
   },
@@ -316,7 +329,7 @@ const CASES = {
     const odd = [CX + 13, GROUND, CZ + 13].join(',')
     w.blocks[odd] = { id: 'create:deployer', box: { slots: [] } }
     p.x = X + 60
-    assert(game.g.sgeCall(game.s, p))
+    assert(call(game))
     for (let i = 0; i < 300 && game.g.sgeMem.live; i++) {
       seconds(w, game.api, 1)
       assert(w.players[0].tags.has('dune_front_fighter') || !game.g.sgeMem.live)
@@ -340,6 +353,8 @@ const CASES = {
   held() {
     const game = start(5), w = game.w, p = game.p, before = world(w)
     for (const [turn, due] of [[0, 100], [1, 100], [2, 20]]) {
+      // the third time, the holder has forgotten mass but is remembered as having held it: paid as again
+      if (turn == 2) { const past = JSON.parse(w.data.dune_siege_past); Object.values(past).forEach(q => { delete q.held_mass }); w.data.dune_siege_past = JSON.stringify(past) }
       const had = p.items['dune:solari']
       p.x = X; p.z = Z
       assert(game.g.sgeRent(game.s, p))
@@ -347,8 +362,8 @@ const CASES = {
       raise(game, 'winding')
       const late = person(w, 'Late' + turn, X + 5000, Z)
       late.server = game.s
-      assert(game.g.sgeCall(game.s, p))
-      seconds(w, game.api, 8)
+      assert(call(game))
+      for (let i = 0; i < 100 && game.g.sgeMem.live.reserve.length; i++) { foes(game).forEach(en => kill(w, game.api, en)); seconds(w, game.api, 1) }
       late.x = X
       foes(game).forEach(en => kill(w, game.api, en))
       seconds(w, game.api, 2)
@@ -374,7 +389,7 @@ const CASES = {
       const built = world(w)
       p.x = X + 60
       if (stop) {
-        assert(game.g.sgeCall(game.s, p))
+        assert(call(game))
         for (let i = 0; i < stop && !w.set.length; i++) seconds(w, game.api, 1)
         if (stop == 99) assert(w.set.length && game.g.sgeMem.live, 'this one must stop after a breach')
         up(game, true)
@@ -402,7 +417,7 @@ const CASES = {
     const game = start(9), w = game.w, p = game.p, before = world(w)
     game.g.sgeRent(game.s, p)
     raise(game, 'winding')
-    assert(game.g.sgeCall(game.s, p))
+    assert(call(game))
     p.x = X + 2000
     seconds(w, game.api, 59, () => { w.entities.forEach(e => { e.goal = null }) })
     assert(game.g.sgeMem.live)
@@ -422,7 +437,7 @@ const CASES = {
     game.g.sgeRent(game.s, p)
     raise(game, 'winding')
     const built = world(w)
-    assert(game.g.sgeCall(game.s, p))
+    assert(call(game))
     w.players = []
     seconds(w, game.api, 59, () => { w.entities.forEach(e => { e.goal = null }) })
     assert(game.g.sgeMem.live)
@@ -441,7 +456,7 @@ const CASES = {
   },
   // the trial of an operator, nobody online but far away
   robot() {
-    for (const doctrine of E.SGE_DOCTRINES) for (const design of ['gate', 'winding']) {
+    for (const doctrine of E.SGE_DOCTRINES.concat(['sappers+guns', 'blockade+air'])) for (const design of ['gate', 'winding']) {
       const game = start(11), w = game.w, before = world(w)
       game.p.x = X + 4000
       assert(game.g.sgeRobot(game.s, X, Z, design, doctrine, () => {}))
@@ -465,6 +480,160 @@ const CASES = {
     const near = start(13)
     near.w.colonies.push({ x: X + 200, z: Z, owner: 'x' })
     assert(!near.g.sgeRobot(near.s, X, Z, 'gate', 'mass', () => {}) && !near.g.sgeMem.st)
+  },
+  // one after another, never the one held before; then two at once, then nothing
+  doctrines() {
+    const held = list => Object.fromEntries(list.map(d => ['held_' + d, 1]))
+    const order = []
+    for (let i = 0; i < E.SGE_DOCTRINES.length; i++) order.push(E.sgeNextDoctrine(held(order)))
+    same(order, ['mass', 'sappers', 'guns', 'knives', 'blockade', 'air'])
+    assert.strictEqual(E.sgeNextDoctrine(Object.assign(held(['mass']), { lost_sappers: 3 })), 'sappers')
+    const mix = E.sgeNextDoctrine(Object.assign(held(order), { lost_guns: 2, lost_knives: 1 }))
+    same(mix.split('+'), ['guns', 'knives'])
+    assert(E.sgeNextDoctrine(held(order)).split('+').length == 2 && !E.sgeNextDoctrine(held(order)).includes('mass'))
+    assert(!E.sgeNextDoctrine({ done: 1 }))
+    // the army: three waves, never more than 24, whatever comes
+    for (const d of order.concat(['sappers+guns', 'blockade+air'])) {
+      const army = E.sgeArmy('harkonnen', E.sgeHost(40), d)
+      assert(army.length == 24 && new Set(army.map(a => a.wave)).size == 3, d)
+    }
+  },
+  // the call is spread over ticks; nothing may be changed meanwhile, and a stop in the middle leaves nothing behind
+  arming() {
+    const game = start(31), w = game.w, p = game.p, before = world(w)
+    game.g.sgeRent(game.s, p)
+    raise(game, 'gate')
+    const built = world(w)
+    // two guards, so that there are more to call than one tick takes
+    for (const x of [13.5, 42.5]) { p.x = CX + x; p.z = CZ + 13.5; assert(game.g.sgePost(game.s, p), String(p.told)) }
+    p.z = Z
+    p.x = X + 60
+    const tick = () => { w.tick++; game.api.fire('ServerEvents.tick', { server: game.s }) }
+    const part = () => {
+      assert(game.g.sgeCall(game.s, p) && game.g.sgeMem.arm && game.g.sgeMem.st.phase == 'build')
+      assert.strictEqual(tagged(w, 'sge').length, 0, 'called in the tick of the command')
+      assert(!game.g.sgeCall(game.s, p), 'twice')
+      assert(!place(game, 14, GROUND, 14), 'a block set down while the army is called')
+      let had = 0, ticks = 0
+      while (game.g.sgeMem.arm && had < 6) {
+        tick()
+        const now = tagged(w, 'sge').length
+        assert(now - had <= E.SGE_BURST, 'called at once: ' + (now - had))
+        had = now
+        assert(++ticks < 2000)
+      }
+      assert(game.g.sgeMem.arm && had > 0, 'the whole army in one go')
+    }
+    part()
+    up(game, true)
+    seconds(w, game.api, 5)
+    assert(!game.g.sgeMem.live && !game.g.sgeMem.arm && game.g.sgeMem.st.phase == 'build')
+    assert.strictEqual(tagged(w, 'sge').length, 0, 'soldiers of before')
+    assert.strictEqual(world(w), built)
+    part()
+    p.x = X
+    assert(!game.g.sgeLeave(game.s, p) && game.g.sgeLeave(game.s, p) && !game.g.sgeMem.arm)
+    rest(game)
+    assert.strictEqual(world(w), before)
+    assert.strictEqual(p.items[B], 3000)
+    clean(game)
+  },
+  // shells break our blocks, knives pass an unwatched wall, aircraft set men down inside
+  // each art, on a design where it shows: the guns break a closed thick wall, the knives climb over one,
+  // the thopters set men down inside (those on the ground are killed so that the drop has its say)
+  arts() {
+    for (const [doctrine, design, seen] of [['guns', 'keep', r => r.fired > 0 && r.broke > 0 && r.broken > 0], ['knives', 'winding', r => Object.keys(r.came).some(k => /^over:/.test(k))], ['air', 'keep', r => Object.keys(r.came).some(k => /^air:/.test(k))]]) {
+      const game = start(33), w = game.w, p = game.p, before = world(w)
+      game.g.sgeRent(game.s, p)
+      game.g.sgeMem.st.doctrine = doctrine
+      raise(game, design)
+      p.x = X + 60
+      assert(call(game))
+      for (let i = 0; i < 400 && game.g.sgeMem.live; i++) {
+        if (doctrine == 'air') {
+          const sky = game.g.sgeMem.live.men.filter(a => /^air:/.test(a.via)).map(a => 'sgek_' + a.id)
+          foes(game).filter(en => !sky.some(tag => en.tags.contains(tag))).forEach(en => kill(w, game.api, en))
+        }
+        seconds(w, game.api, 1)
+      }
+      const report = JSON.parse(w.data.dune_siege_report)
+      assert(seen(report), doctrine + ': ' + JSON.stringify(report))
+      if (doctrine == 'air') assert(told(p, 'sge.landed'))
+      p.x = X
+      if (game.g.sgeMem.st.phase == 'build') { game.g.sgeLeave(game.s, p); game.g.sgeLeave(game.s, p) }
+      rest(game)
+      assert.strictEqual(world(w), before, doctrine)
+      clean(game)
+    }
+  },
+  // the blockade: the two stores are set where wanted, and burning both is enough
+  stores() {
+    const game = start(35), w = game.w, p = game.p, before = world(w)
+    game.g.sgeRent(game.s, p)
+    game.g.sgeMem.st.doctrine = 'blockade'
+    for (const [x, z] of [[X + 40, Z], [X, Z]]) { p.x = x; p.z = z; p.told.length = 0; assert(!game.g.sgeStore(game.s, p, 0), 'a store at ' + x) }
+    assert(told(p, 'sge.no.store'))
+    p.x = CX + 18.5; p.z = CZ + 36.5
+    assert(game.g.sgeStore(game.s, p, 1) && told(p, 'sge.store.set'))
+    same(game.g.sgeMem.st.stores[1], [18, GROUND, 36])
+    p.x = X + 60; p.z = Z
+    assert(call(game))
+    for (let i = 0; i < 400 && game.g.sgeMem.live; i++) seconds(w, game.api, 1)
+    assert.strictEqual(game.g.sgeMem.st.end, 'taken')
+    assert(told(p, 'sge.store.lost') && JSON.parse(w.data.dune_siege_report).burnt == 2 && told(p, 'sge.stores'))
+    rest(game)
+    assert.strictEqual(world(w), before)
+    clean(game)
+  },
+  // one fact is missing: it is learnt by going there, not before
+  facts() {
+    for (const doctrine of E.SGE_DOCTRINES) {
+      const game = start(37), p = game.p, w = game.w
+      game.g.sgeRent(game.s, p)
+      const st = game.g.sgeMem.st
+      st.doctrine = doctrine
+      seconds(w, game.api, 3)
+      p.told.length = 0
+      game.g.sgeCard(game.s, p)
+      assert(told(p, 'sge.scout.where') && !told(p, 'sge.fact.' + doctrine) && !st.known, doctrine)
+      // within sight of the smoke, not yet at the place: nothing
+      p.x = st.scout[0] + 30; p.z = st.scout[1]
+      seconds(w, game.api, 3)
+      assert(!told(p, 'sge.fact.' + doctrine) && !st.known, doctrine + ' from afar')
+      p.x = st.scout[0]; p.z = st.scout[1]
+      seconds(w, game.api, 3)
+      assert.strictEqual(p.told.filter(k => k == 'sge.fact.' + doctrine).length, 1, doctrine)
+      p.told.length = 0
+      p.x = X; p.z = Z
+      game.g.sgeCard(game.s, p)
+      assert(told(p, 'sge.fact.' + doctrine))
+    }
+  },
+  // after the last one: the walls stay, a banner, and nothing calls any more
+  final() {
+    const game = start(39), w = game.w, p = game.p
+    w.data.dune_siege_past = JSON.stringify({ [String(p.uuid)]: Object.fromEntries(['mass', 'sappers', 'guns', 'knives', 'blockade', 'air'].map(d => ['held_' + d, 1])) })
+    game.g.sgeRent(game.s, p)
+    assert(game.g.sgeMem.st.doctrine.includes('+'))
+    raise(game, 'winding')
+    const built = JSON.parse(world(w)), bricks = p.items[B]
+    assert(call(game))
+    for (let i = 0; i < 200 && game.g.sgeMem.live; i++) { foes(game).forEach(en => kill(w, game.api, en)); seconds(w, game.api, 1) }
+    for (let i = 0; i < 200 && game.g.sgeMem.st; i++) seconds(w, game.api, 1)
+    assert(!game.g.sgeMem.st && !w.forced && told(p, 'sge.kept'), 'not settled')
+    const banner = [X, GROUND, Z].join(',')
+    assert(/banner$/.test(w.blocks[banner].id), 'no banner')
+    delete w.blocks[banner]
+    same(JSON.parse(world(w)), built)
+    assert.strictEqual(p.items[B], bricks)
+    assert.strictEqual(p.items['dune:solari'], 1100)
+    p.told.length = 0
+    seconds(w, game.api, 120)
+    assert.strictEqual(p.told.length, 0, 'it calls again: ' + p.told)
+    game.g.sgeCard(game.s, p)
+    assert(told(p, 'sge.done') && !told(p, 'sge.intro'))
+    assert(!game.g.sgeRent(game.s, p) && told(p, 'sge.no.done'))
+    clean(game)
   },
   // a text of 65535 bytes or more is lost by the game
   saved() {
@@ -505,7 +674,7 @@ const CASES = {
     const game = start(5), w = game.w, seen = {}
     game.g.sgeRent(game.s, game.p)
     raise(game, 'winding')
-    assert(game.g.sgeCall(game.s, game.p))
+    assert(call(game))
     seconds(w, game.api, 12, () => foes(game).forEach(en => { if (en.goal) seen[en.order] = 1 }))
     same(Object.keys(seen).sort(), ['hold', 'march'])
   },
@@ -550,7 +719,7 @@ const CASES = {
     game.g.sgeRent(game.s, game.p)
     game.g.sgeMem.st.doctrine = 'sappers'
     raise(game, 'winding')
-    assert(game.g.sgeCall(game.s, game.p))
+    assert(call(game))
     const live = game.g.sgeMem.live
     assert(live.job && !live.plan, 'planned at once')
     let ticks = 0
@@ -662,14 +831,22 @@ Object.keys(CASES).filter(k => !only || k == only).forEach(k => { const t = Date
 
 // ---------- faults put back in: each one must be caught ----------
 if (!only) {
-  const plain = fs.readFileSync, G = 'dune_siege.js', R = 'dune_siege_engine.js'
+  const plain = fs.readFileSync, G = 'dune_siege.js', R = 'dune_siege_engine.js', F = 'dune_siege_field.js'
   const FAULTS = [
     ['no distance to colonies', G, "if (points.some(q => !(off(q) >= SGE_KEEP_OFF))) return 'home'", '', 'refusals'],
     ['claims not looked at', G, 'if (all.getChunk(', 'if (false && all.getChunk(', 'refusals'],
     ['unread data written over', G, 'sgeMem.bad = true', 'sgeMem.bad = false', 'refusals'],
     ['blocks not in the hand', G, '|| !sgeInHand(p, id)', '', 'hands'],
     ['blocks that hold things', R, 'solid && !holds &&', 'solid &&', 'rules'],
-    ['closed box accepted', G, "|| !sgeMuster(walk, st.side)) return 'shut'", ") return 'shut'", 'numbers'],
+    ['closed box accepted', F, 'if (!sgeMuster(arm.walk, st.side)) {', 'if (false) {', 'numbers'],
+    ['the army called in one tick', F, 'splice(0, SGE_BURST)', 'splice(0, 99)', 'arming'],
+    ['walls changed while the army is called', G, "!sgeMem.ground || sgeMem.arm) return 'phase'", "!sgeMem.ground) return 'phase'", 'arming'],
+    ['the last siege forgotten', G, 'mine.done = 1; ', '', 'final'],
+    ['the last walls taken down', G, "if (st.end == 'kept') { sgeSettle(s, st); return }", '', 'final'],
+    ['one wave only', F, 'let come = sgeComing(run, live.reserve, live.men.length)', 'let come = []', 'held'],
+    ['shells break nothing', F, 'sgeOpenWall(s, st, live, shell.cells)', '0', 'arts'],
+    ['nobody climbs', F, 'sgeClimb(run, m, live.plan.dig, live.men, guards)', '[]', 'arts'],
+    ['the fact told from anywhere', F, 'frontFar(p, at.x, at.z) <= SGE_FOUND', 'true', 'facts'],
     ['more than 24 men', R, /Math\.min\(SGE_FOES, /, 'Math.min(99, ', 'rules'],
     ['six blocks a second', G, 'left = SGE_PACE, gone', 'left = 99, gone', ''],
     ['the ground cleared at once', G, "sort((a, b) => b[1] - a[1]), left = SGE_PACE", "sort((a, b) => b[1] - a[1]), left = 40", 'held'],

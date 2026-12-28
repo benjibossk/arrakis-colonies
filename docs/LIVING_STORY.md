@@ -1007,32 +1007,36 @@ Two free missions an era again, in `dune_story_r1.js` (eras 1 to 3) and `dune_st
 - **Stand-ins.** Molitor is played on Salusa Secundus, Niushe on Kaitain, Chapterhouse on Wallach IX and Gammu on Giedi Prime. The first two and Chapterhouse are said in the text of the mission. The peace of Sembou is signed on Arrakis, where its envoys come.
 - **Left for later:** no new model and no voice recording.
 
-### 6.14 The strongpoint, first slice: build a real defence, then face an army
+### 6.14 The strongpoint: build a real defence, then face armies that learn
 
-**No player has defended one yet.** On a real server the operator's trial has been run on a built platform and on the natural salt flats: the soldiers walk in, shoot and open walls with their charges, and the ground came back without a single column changed. Whether it is fun, and whether the balance is right with somebody fighting, is not known. It is closed until an operator types `/dune_siege on`.
+**No player has defended one yet.** The first two doctrines were tried on a real server, on a built platform and on the natural salt flats: the soldiers walk in, shoot and open walls with their charges, and the ground came back without a single column changed. **The four others, the three waves, the stores and the last siege have only run in the Node test.** Whether it is fun, and whether the balance is right with somebody fighting, is not known. It is closed until an operator types `/dune_siege on`.
 
-The player rents a plot on Arrakis for 60 solari, builds on it with his own blocks, hires guards for 8 solari each, and calls the assault himself with `/dune_siege`. The House, the side and the method of the enemy are known from the start. There is one strongpoint on the server at a time, and one wave per plot.
+The player rents a plot on Arrakis for 60 solari, builds on it with his own blocks, hires guards for 8 solari each, and calls the assault himself with `/dune_siege`. There is one strongpoint on the server at a time. The army comes in three waves, 30 seconds apart at most, 1.8 times the single band of the first slice and never more than 24 men.
 
-| Doctrine | What it does | What stops it |
-| --- | --- | --- |
-| Mass on foot | Breaks nothing. Looks for the shortest way in, and turns back to another one when the ground changes | A long, watched way in |
-| Sappers | A few men carry three charges and open the wall in their way | Thickness, and the fall of the carriers |
+The card names the doctrine that comes and its side. One fact is missing, told to whoever walks to a place about 110 blocks outside the plot (the card gives it). A player meets the doctrines in this order, one for each he has held; after the sixth comes the last siege.
 
-A charge opens one block deep: the three of them pass a wall 3 blocks thick, not 4. Against a thicker one they spend them all and then look for a way in on foot.
+| Doctrine | What it does | The missing fact | What stops it |
+| --- | --- | --- | --- |
+| Mass on foot | Breaks nothing. Looks for the shortest way in, and turns back to another one when the ground changes | How many men | A long, watched way in |
+| Sappers | A few men carry charges and open the wall in their way | How many charges, two to four | Thickness, and the fall of the carriers |
+| Guns | Two crews at range shell the wall in front of them, 24 shells, one every 5 seconds | Which part of the face | Kill the crews (a sortie), or thickness |
+| Night knives | Four men climb where no guard watches within 7 blocks | Which side they climb | A guard over every face |
+| Blockade | Goes for the two stores (water and food), not the middle. Both burnt: the place is lost | Which store first | Put the stores deep (`/dune_siege store water` or `food`), guard them |
+| Aircraft | Up to six men set down inside, 35 seconds in | Which corner | Guards kept back, inside |
 
-- **The end.** The army wins when it stands in the middle for 15 seconds with no defender there. The strongpoint holds if every enemy falls or after five minutes. A walkable way in, two blocks high, must be left: without one the assault is refused, because a closed box beats men on foot every time.
+- **The last siege** mixes two of the five last doctrines, those that took the player's place most often. Held, the walls are mended and stay where they are, with the banner of the house in the middle. The plot is struck from the books: no more calls, no more message, and that player has no further siege.
+- **The end.** The army wins when it stands in the middle for 15 seconds with more men than the defenders there, or when both stores are burnt. The strongpoint holds if every enemy falls, those still to come included, or after five minutes. A walkable way in, two blocks high, must be left: without one the assault is refused, because a closed box beats men on foot every time.
 - **The orders.** Each man gets a direct order beyond the wall, never a waypoint inside the hole: on the test bench that was the only version in which everybody came through. In one second at most one man of each squad gets a new order. A marching man does not leave his road for a guard behind a wall, and one who gains no ground for 8 seconds is sent to a nearer place on it. A road looked for again is worked out over several ticks.
 - **What the army may break.** Only blocks set down on the plot during the lease, kept in a list, never a block that holds something, never outside the plot, at most four blocks a second. Sand, doors, chests, machines and anything that falls or explodes cannot be placed.
 - **Where.** At least 250 blocks from any colony, claimed chunk, player base known to the server, outpost or spawn. If any of these cannot be read, the answer is no. The ground must be natural and nearly flat, and it goes back to what it was, a few blocks a second.
 - **What it costs.** A strongpoint that falls gives back half of its blocks. In every other case all of them come back. The blocks go to the holder of the plot, whoever placed them. A strongpoint that holds gives the lease back, and pays 100 solari the first time against each doctrine, then 20, to those who were there for at least half of the fight.
 - **Interrupted.** After a restart, or when nobody is near for 60 seconds and the holder has left the server, the assault is called off with no winner, the walls come back, and it never starts again by itself. If the holder is in the game but nobody defends for 60 seconds, the strongpoint is lost. A plot whose holder stays away for two real days is given back with everything on it.
 - **Size.** The number of enemies follows the players present, up to 24, with at most 12 hired guards and 1200 blocks.
-- **The report.** It says by which opening they came in, which blocks no enemy went near, which guards never had a target, and what still stood.
-- **Trial by an operator.** `/dune_siege robot <open|gate|winding|thick|keep> <mass|sappers> [x z]` builds a reference defence, launches the assault without a player, writes the result in the server log and takes everything away. `/dune_siege check` and `/dune_siege stop` go with it.
-- **Balance (a rough model, not a measure).** With ten men and no player fighting, the open ground and the single gate fall to both armies, the winding way stops the mass but not the sappers, and three rings stop both. With fifteen men or more the hired guards alone never hold.
-- **Seen in the trials (ten men, hired guards alone, one or two runs each, so not a balance).** On the natural salt the single gate fell in 21 seconds to both armies. On the platform, with the same soldiers, the mass took the winding way in 42 seconds, and the three rings once in two runs. The model above is therefore too kind to the guards.
-- **Weak points to look at in the game.** The call of the assault holds the server for 0.1 to 0.3 second, once. Hired guards are weak. A sandstorm may leave sand on the plot. Building again for each wave may be tiring.
-- **Left for later:** several waves, other doctrines, machines of war, saved plans.
+- **The report.** It says by which opening they came in (door, hole, over the wall, from the sky), which blocks no enemy went near, which guards never had a target, what still stood, the shells fired and the stores left.
+- **The call.** The checks and the two searches for a way in are spread over several ticks, and the soldiers are called six a tick. The log line of the assault gives the time of the first checks, the number of ticks and the worst one. The long tick measured before (up to 354 ms) is thought to come from doing all of this in one tick: the server has not measured it again.
+- **Trial by an operator.** `/dune_siege robot <open|gate|winding|thick|keep> <mass|sappers|guns|knives|blockade|air|mix> [x z]` builds a reference defence, launches the assault without a player, writes the result in the server log and takes everything away. `/dune_siege check` and `/dune_siege stop` go with it, and `/dune_siege doctrine` chooses the doctrine of the plot.
+- **Balance (a rough model, not a measure).** The Node test asks only that each doctrine takes at least one of the five reference designs and fails against another. The numbers have not been set from games.
+- **Left for later:** repairs under fire, a supply column to raid, a traitor inside, jammed radios, saved plans.
 
 ## 7. One long loop per profile
 
