@@ -1380,3 +1380,34 @@ game, against 16.75 over the four profiles (5 to 6.5 for the builder and the exp
 repaired once per world.
 
 **Known limits.** In peaceful difficulty the smugglers' guards vanish and the cutter is given.
+
+## Ixian machines under inspection (built)
+
+Addition 3. `/dune_ixian`, closed until an operator writes `/dune_ixian on` (`off` and `reset` take the people back;
+`test <machine>` and `test inspect` are for operators). Rules in `dune_ixian_engine.js`, game side in `dune_ixian.js`,
+test in `tools/test_ixian.js` (rules and a false server). **Not yet tried in the game.**
+
+**What is built.** The six machines of the table, with their suspicion. `/dune_ixian dealer` calls a dealer in relief;
+`buy` takes solari, plasteel and shigawire. The player puts a Create brass casing where they want, chooses the machine
+with `mount` and feeds it a shaft, a literjon and redstone in the order that machine wants, drawn for the world and the
+owner. The plate names one input which is not the first; a wrong input gives a symptom, empties the casing and burns one
+redstone. A sneaking click cuts the machine or wakes it. A broken casing gives the parts back to the owner. Suspicion is
+counted once per war day with the owner online, and the inspection is announced one day ahead: declare (a fine, half of
+the effect), hide, pay (twice with the same kind of inspector), or accuse a camp on which the owner holds a proof. The
+inspector goes from point to point round the machines, starting where the last one was found, hears a running machine
+and must see a cut one; glass does not hide, and Leto's guards see through one block. In the last age two thieves come
+instead. A found machine is sealed for three war days and the House loses standing. Nothing is destroyed.
+
+**Differences from the text above.** Parts come from the dealer only: no wreck and no prisoner's debt. No colony case
+of workers who saw too much. The weather mind gives the warning two minutes earlier, not the path. The loading hand
+loads from the owner's pockets on a click, it does not fill carts by itself. The counting eye writes a message, it gives
+no redstone signal, and reads the chest, barrel, shulker box or hopper beside it. Only machines in loaded ground, within
+64 blocks of the owner, make the searched site. The inspector moves by steps of one second rather than walking.
+
+**Hours, a guess and not a measure.** Six installs of a few minutes, hiding places and a few inspections: **1 to 2
+hours** of active play, plus the gathering of plasteel and shigawire, which is not counted here, against 12.75 over the
+four profiles (7.75 for the builder) in the forecast. The sources of parts and the colony cases, which carried 4 of
+those hours, are not built.
+
+**Known limits.** Hiding has not been tried in any real base. The inspector's sight is computed by the script: doors,
+slabs and other partial blocks stop it like full blocks.
