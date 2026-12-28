@@ -14,7 +14,8 @@ const poisonIn = stack => {
 const poisonNow = s => Number(s.overworld().time)
 const poisonLater = fn => c => { const p = c.source.player, s = c.source.server; s.scheduleInTicks(1, () => fn(s, p, c)); return 1 }
 function poisonDay(s) { return Math.floor(Number(s.overworld().time) / 24000) + 1 }
-function poisonSnoops(p) { return dvCount(p, 'dune:snooper') > 0 }
+// cseHolds: the card of the taster, won in the War of Assassins (dune_assassins.js)
+function poisonSnoops(p) { return dvCount(p, 'dune:snooper') > 0 || (typeof cseHolds == 'function' && cseHolds(p, 'taster')) }
 
 function poisonStrike(p) {
   if (p.persistentData.getBoolean('dune_agony') || p.persistentData.getDouble('poison_immune') > poisonNow(p.server)) { p.tell(TR('poison.immune').color('green')); return }
