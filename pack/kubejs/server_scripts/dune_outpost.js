@@ -65,7 +65,9 @@ function outpostBuild(s, o) {
 function outpostClean(s) {
   const d = outpostGet(s), level = frontLevel(s)
   // from the top: a lantern does not stand without its post. A town is many blocks: a slice each second
-  const now = d.rubble.filter(b => level.isLoaded(new FrontPos(b[0], b[1], b[2]))).sort((a, b) => b[1] - a[1]).slice(0, OUTPOST_SWEEP)
+  const now = d.rubble.filter(b => level.isLoaded(new FrontPos(b[0], b[1], b[2])))
+    // and the foot of a door before its head: the other way round the door drops as an item
+    .sort((a, b) => b[1] + (b[4] ? 1.5 : 0) - a[1] - (a[4] ? 1.5 : 0)).slice(0, OUTPOST_SWEEP)
   if (!now.length) return
   now.forEach(b => {
     if (OUTPOST_BLOCKS.indexOf(String(level.getBlock(b[0], b[1], b[2]).id)) >= 0) frontRun(s, `setblock ${b[0]} ${b[1]} ${b[2]} minecraft:air`)

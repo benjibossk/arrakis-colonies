@@ -61,11 +61,20 @@ function checks(show) {
     begin(t)
     t.run(30)
     WHAT[land](t)
+    const doors = t.op().blocks.filter(b => String(t.w.blocks[b.slice(0, 3).join(',')] && t.w.blocks[b.slice(0, 3).join(',')].id) == 'minecraft:dark_oak_door')
+    const cleared = [], run = t.api.s.runCommandSilent
+    t.api.s.runCommandSilent = cmd => { const m = /setblock (\S+) (\S+) (\S+) minecraft:air/.exec(cmd); if (m) cleared.push(m.slice(1).join(',')); return run(cmd) }
     const n = written(t, land)
     if (show) console.log(land, n, 'blocks')
     assert(n > 100 && total(t) >= n, land + ': nothing built')
     assert.deepStrictEqual(t.w.bad, [], land)
     over(t, land)
+    doors.forEach(b => {
+      if (!b[4]) return
+      assert(cleared.indexOf(b.slice(0, 3).join(',')) >= 0, land + ': the door is never taken down')
+      assert(cleared.indexOf(b.slice(0, 3).join(',')) < cleared.indexOf([b[0], b[1] + 1, b[2]].join(',')), land + ': the head of a door goes first, it drops as an item')
+    })
+    if (land == 'arrakeen') assert.strictEqual(doors.filter(b => b[4]).length, 7, 'the foot of each door is not known')
     // a restart while it is being built: it goes on, the same in the end
     const r = open(land)
     half(r)
@@ -160,11 +169,12 @@ function checks(show) {
 const BUILD = 'dune_lands_build.js'
 const DEFECTS = [
   ['nothing is built', 'dune_lands.js', 'if (landsHook(op).build) { lndbRaise(s, op); return }', 'if (landsHook(op).build) return'],
-  ['the blocks are not written down', BUILD, 'op.blocks.push([x, y, z, piece.id])', '0'],
+  ['the blocks are not written down', BUILD, "op.blocks.push(c[3].indexOf('half=lower') < 0 ? [x, y, z, piece.id] : [x, y, z, piece.id, 1])", '0'],
   ['a restart writes nothing', BUILD, 'if (!op.site.lay) op.site.lay = {}', 'op.site.lay = {}'],
   ['the floor follows the sand', BUILD, 'return { f: high,', 'return { f: low,'],
   ['built on anybody', BUILD, 'no: made || held ||', 'no: made ||'],
   ['built over a floor', BUILD, 'no: made || held ||', 'no: held ||'],
+  ['doors dropped', 'dune_outpost.js', '.sort((a, b) => b[1] + (b[4] ? 1.5 : 0) - a[1] - (a[4] ? 1.5 : 0))', '.sort((a, b) => b[1] - a[1])'],
   ['walled in', BUILD, 'if (c[1] > 0 && lndbInside(s, x, y, z)) break', ''],
   ['all at once', BUILD, 'const LNDB_PER_TICK = 120', 'const LNDB_PER_TICK = 100000'],
   ['the gate stays', 'dune_lands_land_carthag.js', "until: op => op.stage == 'keep' && !!op.phase", 'until: op => false'],

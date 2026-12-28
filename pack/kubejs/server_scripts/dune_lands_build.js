@@ -95,7 +95,7 @@ function lndbSet(s, op, piece, at, room) {
     if (was.blockState.canBeReplaced() && id != 'minecraft:water' && id != 'minecraft:lava') {
       if (c[1] > 0 && lndbInside(s, x, y, z)) break
       frontRun(s, `setblock ${x} ${y} ${z} ${c[3]}`)
-      if (String(level.getBlock(x, y, z).id) == c[3].split(/[\[{]/)[0]) op.blocks.push([x, y, z, piece.id])
+      if (String(level.getBlock(x, y, z).id) == c[3].split(/[\[{]/)[0]) op.blocks.push(c[3].indexOf('half=lower') < 0 ? [x, y, z, piece.id] : [x, y, z, piece.id, 1])
     }
     at.n++
     done++

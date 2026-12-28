@@ -17858,7 +17858,7 @@ hash = "4d6a1aca27807ad74930569704a796b4de9ad4e68e5600078f2403bed9489185"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_build.js"
-hash = "59eaeb7c049264526992d4ba9ea41679207d85602956afb1213755182bb577b2"
+hash = "a195e72ff341d4af852aaa28c84207e20f97582e14d0b432630d418fe672cd67"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lands_calm.js"
@@ -18006,7 +18006,7 @@ hash = "e00cb1f6b591893e250e9c7f76d6194e02ec02dda3e264adb7b7213d9b36dd42"
 
 [[files]]
 file = "kubejs/server_scripts/dune_outpost.js"
-hash = "85d33fbba706725d7105effe6bd973218801cc1325cd1d24b23114f05c9d5b81"
+hash = "a4153127aa26aad58fbbac9e884c6c53fde6d03a9f9c9691c35fa620776b4af2"
 
 [[files]]
 file = "kubejs/server_scripts/dune_outpost_engine.js"
