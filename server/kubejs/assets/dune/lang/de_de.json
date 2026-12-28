@@ -11312,5 +11312,21 @@
   "dune.trl.funeral.words": "Ihr sprecht den Namen %s vor der Totenbrennblase. Kein Wasser geht verloren: Der Stamm erinnert sich.",
   "dune.trl.funeral.rings": "Das Wasser wird Euch angerechnet: %s Wasserringe.",
   "dune.trl.no.mourned": "Keiner Eurer Toten wartet auf Riten.",
-  "dune.trl.no.still": "Stellt Euch neben die Totenbrennblase eines Sietch."
+  "dune.trl.no.still": "Stellt Euch neben die Totenbrennblase eines Sietch.",
+  "dune.bks.seen.shuloch": "Shuloch: Hier ziehen Ausgestoßene junge Würmer auf, fern von jedem Gesetz.",
+  "dune.bks.seen.goygoa": "Goygoa: ein Dorf aus schwarzem Stein mit Obstgärten auf Terrassen.",
+  "dune.bks.seen.citadel": "Die Zitadelle des Gottkaisers, hinter der Mauer des Sareer.",
+  "dune.bks.held": "Die Ausgestoßenen haben dich gesehen. Niemand verlässt Shuloch, ohne zu zahlen: ein Literjon an der Wasserwand.",
+  "dune.bks.released": "Die Ausgestoßenen sind es leid, dich durchzufüttern. Du darfst gehen.",
+  "dune.bks.back": "Zwei Männer versperren dir den Weg und bringen dich ins Lager zurück.",
+  "dune.bks.price": "Die Wasserwand verlangt ein volles Literjon.",
+  "dune.bks.paid": "Das Wasser ist gezählt. Du bist frei und bleibst es.",
+  "dune.bks.journal.1.name": "Gestohlenes Tagebuch, erstes Heft",
+  "dune.bks.journal.1.1": "Ich halte einen Fluss, wo nur Sand war, und einen Wald, den meine Untertanen nicht lieben dürfen. Sollen sie sich nach ihm sehnen: Mir fehlt die Wüste.",
+  "dune.bks.journal.1.2": "Die mir dienen, halten mich für ewig. Ich habe nur mehr Zeit als sie, um zu bereuen.",
+  "dune.bks.journal.2.name": "Gestohlenes Tagebuch, zweites Heft",
+  "dune.bks.journal.2.1": "Ich habe das Labyrinth so gezeichnet, dass man es verlassen kann. Eine Falle ohne Ausweg lehrt nichts, und ich warte auf jemanden, der lernt.",
+  "dune.bks.journal.2.2": "Der Friede, den ich erzwinge, ist ein versiegelter Krug. Wenn er zerbricht, werden sie weiter laufen, als ich ihnen folgen kann.",
+  "dune.bks.plan.name": "Pläne der Zitadelle",
+  "dune.bks.plan.lore": "Eine Treppe unter der großen Halle, ein Irrgarten, ein einziger Ausgang zum Wald."
 }

@@ -11312,5 +11312,21 @@
   "dune.trl.funeral.words": "Pronuncia el nombre de %s ante el destilador mortuorio. No se pierde agua: la tribu recuerda.",
   "dune.trl.funeral.rings": "El agua se le cuenta a usted: %s anillos de agua.",
   "dune.trl.no.mourned": "Ninguno de sus muertos espera ritos.",
-  "dune.trl.no.still": "Sitúese junto al destilador mortuorio de un sietch."
+  "dune.trl.no.still": "Sitúese junto al destilador mortuorio de un sietch.",
+  "dune.bks.seen.shuloch": "Shuloch: aquí unos proscritos crían gusanos jóvenes, al margen de toda ley.",
+  "dune.bks.seen.goygoa": "Goygoa: una aldea de piedra negra con huertos en terrazas.",
+  "dune.bks.seen.citadel": "La Ciudadela del Dios Emperador, tras la muralla del Sareer.",
+  "dune.bks.held": "Los proscritos te han visto. Nadie sale de Shuloch sin pagar: un literjón en el muro del agua.",
+  "dune.bks.released": "Los proscritos se cansan de alimentarte. Puedes irte.",
+  "dune.bks.back": "Dos hombres te cierran el paso y te devuelven al campamento.",
+  "dune.bks.price": "El muro del agua pide un literjón lleno.",
+  "dune.bks.paid": "El agua está contada. Eres libre y seguirás siéndolo.",
+  "dune.bks.journal.1.name": "Diario robado, primer cuaderno",
+  "dune.bks.journal.1.1": "Mantengo un río donde solo había arena, y un bosque que mis súbditos no tienen permiso de amar. Que lo deseen: a mí me falta el desierto.",
+  "dune.bks.journal.1.2": "Quienes me sirven me creen eterno. Solo tengo más tiempo que ellos para lamentarme.",
+  "dune.bks.journal.2.name": "Diario robado, segundo cuaderno",
+  "dune.bks.journal.2.1": "Tracé el laberinto para que se pueda salir de él. Una trampa sin salida no enseña nada, y espero a alguien que aprenda.",
+  "dune.bks.journal.2.2": "La paz que impongo es una vasija sellada. El día que se rompa, correrán más lejos de lo que yo podría seguirlos.",
+  "dune.bks.plan.name": "Planos de la Ciudadela",
+  "dune.bks.plan.lore": "Una escalera bajo el gran salón, un laberinto, una sola salida al bosque."
 }

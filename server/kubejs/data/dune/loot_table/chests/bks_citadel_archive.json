@@ -1,0 +1,134 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": {
+          "raw": "Journal"
+         },
+         "author": "Leto II",
+         "pages": [
+          {
+           "raw": "{\"translate\": \"dune.bks.journal.1.1\"}"
+          },
+          {
+           "raw": "{\"translate\": \"dune.bks.journal.1.2\"}"
+          }
+         ]
+        },
+        "minecraft:custom_name": "{\"translate\": \"dune.bks.journal.1.name\", \"italic\": false, \"color\": \"gold\"}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": {
+          "raw": "Journal"
+         },
+         "author": "Leto II",
+         "pages": [
+          {
+           "raw": "{\"translate\": \"dune.bks.journal.2.1\"}"
+          },
+          {
+           "raw": "{\"translate\": \"dune.bks.journal.2.2\"}"
+          }
+         ]
+        },
+        "minecraft:custom_name": "{\"translate\": \"dune.bks.journal.2.name\", \"italic\": false, \"color\": \"gold\"}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:paper",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_name": "{\"translate\": \"dune.bks.plan.name\", \"italic\": false, \"color\": \"gold\"}",
+        "minecraft:lore": [
+         "{\"translate\": \"dune.bks.plan.lore\", \"italic\": false, \"color\": \"gray\"}"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 2,
+    "max": 3
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "dune:filmbook",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "dune:solari",
+     "weight": 4,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 10,
+        "max": 30
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "dunemm:spice",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 8,
+        "max": 16
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

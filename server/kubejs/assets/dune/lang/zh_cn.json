@@ -11312,5 +11312,21 @@
   "dune.trl.funeral.words": "你在亡者蒸馏器前念出%s的名字。水不会白流，部落会记得。",
   "dune.trl.funeral.rings": "这份水记在你名下：水环 %s 枚。",
   "dune.trl.no.mourned": "没有等待葬仪的阵亡者。",
-  "dune.trl.no.still": "请站到穴地的亡者蒸馏器旁。"
+  "dune.trl.no.still": "请站到穴地的亡者蒸馏器旁。",
+  "dune.bks.seen.shuloch": "舒洛赫：被逐者在此饲养幼沙虫，不受任何法律约束。",
+  "dune.bks.seen.goygoa": "戈伊戈阿：黑石砌成的村庄，梯田上是果园。",
+  "dune.bks.seen.citadel": "神帝的城堡，就在萨瑞尔的高墙之后。",
+  "dune.bks.held": "被逐者看见你了。不付代价休想离开舒洛赫：在水墙前献上一个升水袋。",
+  "dune.bks.released": "被逐者懒得再养你了。你可以走了。",
+  "dune.bks.back": "两个人拦住去路，把你押回营地。",
+  "dune.bks.price": "水墙索要一个装满的升水袋。",
+  "dune.bks.paid": "水已清点。你自由了，今后也是。",
+  "dune.bks.journal.1.name": "流出的日记·第一册",
+  "dune.bks.journal.1.1": "我在只有黄沙的地方留住一条河，又留住一片不许臣民去爱的森林。让他们渴望吧：我想念的是沙漠。",
+  "dune.bks.journal.1.2": "侍奉我的人以为我永生。我不过是比他们有更多时间去悔恨。",
+  "dune.bks.journal.2.name": "流出的日记·第二册",
+  "dune.bks.journal.2.1": "这座迷宫我画得让人走得出去。没有出口的陷阱什么也教不会，而我在等一个会学的人。",
+  "dune.bks.journal.2.2": "我强加的和平是一只封口的陶罐。它破碎之日，他们会跑到我追不到的远方。",
+  "dune.bks.plan.name": "城堡图纸",
+  "dune.bks.plan.lore": "大殿下方的阶梯，一座迷宫，通往森林的出口只有一个。"
 }

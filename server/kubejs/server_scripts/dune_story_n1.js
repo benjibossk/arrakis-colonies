@@ -1,7 +1,7 @@
 // Six free missions of eras 3 and 4 (chapters n3 and n4, docs/LIVING_STORY.md 6.10). Only data; same rules as dune_story_m1.js.
 // Seven kinds of step of their own: dune_story_n0.js. `turns`: what a `share` step changes in the steps after it.
 Object.assign(OPS_PLACES, {
-  n3_shuloch: { planet: 'arrakis', from: 'e3_south', near: 180, far: 260, rock: true },
+  n3_shuloch: { planet: 'arrakis', find: 'bks_shuloch', within: 900, from: 'e3_south', near: 180, far: 260, rock: true },
   n3_drum: { planet: 'arrakis', from: 'e3_rest', near: 160, far: 240 },
   n4_halt: { planet: 'arrakis', from: 'e4_onn', near: 180, far: 260, rock: true },
   n4_leak: { planet: 'arrakis', from: 'e4_sareer', near: 140, far: 220 }
