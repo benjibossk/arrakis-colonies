@@ -171,4 +171,247 @@ const E = 'dune_lostsietch_engine.js', P = 'dune_lostsietch_pieces.js'
 ].forEach(([name, defect, run]) => {
   assert.throws(() => run(pure(defect)), undefined, 'not caught: ' + name)
 })
+// ---------- the game, on a false server ----------
+const fake = require('./fake_game')
+const FILES = ['dune_lostsietch_pieces.js', 'dune_lostsietch_engine.js', 'dune_lostsietch.js']
+const GNAMES = ['LSI', 'LSI_PIECES', 'lsiLoad', 'lsiSave', 'lsiGeo', 'lsiPoint', 'lsiGo', 'lsiCard', 'lsiSwitch', 'lsiSayFate', 'lsiLeave', 'lsiReset', 'lsiTest', 'lsiFoeCount']
+
+// the scripts as boot reads them, with the defect put back
+function broken(defect, f) {
+  if (!defect) return f()
+  const real = fs.readFileSync
+  fs.readFileSync = function (file) {
+    let out = real.apply(fs, arguments)
+    if (path.basename(String(file)) != defect[0]) return out
+    out = String(out)
+    assert(out.indexOf(defect[1]) >= 0, 'defect not found: ' + defect[1])
+    return out.replace(defect[1], () => defect[2])
+  }
+  try { return f() } finally { fs.readFileSync = real }
+}
+function game(defect) {
+  const w = fake.makeWorld(7)
+  w.soil = () => 'minecraft:sand'
+  w.view = 200
+  const MORE = {
+    CRS_AIR: ['minecraft:air', 'minecraft:cave_air'], crsFree: () => !w.claimed, crsTowns: () => [],
+    opsCmd: (s, dim, c) => s.runCommandSilent(`execute in ${dim} run ${c}`), opsBlockId: (s, dim, x, y, z) => String(s.getLevel(dim).getBlock(x, y, z).id),
+    opsLoaded: (s, at) => s.getLevel(at.dim).isLoaded({ x: at.x, z: at.z }), opsHigh: (s, at, x, z) => Number(s.getLevel(at.dim).getHeight(0, x, z)),
+    opsFull: () => false, opsHandsOff: (p, key) => p.tell({ key: key }), opsAround: (s, dim, x, z) => ({ dim: dim, x: x + 200, z: z }),
+    FrontPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, attribut: (id, v) => `{id:"${id}",base:${v}d}`,
+    routesPay: (p, n) => { p.paid = (p.paid || 0) + n }
+  }
+  const t = { w }
+  const load = again => {
+    t.api = broken(defect, () => (again ? fake.restart : fake.boot)(w, FILES, GNAMES, MORE))
+    t.g = t.api.g; t.s = t.api.s
+    w.players.forEach(q => { q.server = t.s })
+  }
+  load(false)
+  t.restart = () => load(true)
+  t.p = fake.player(w, 'p0', 0.5, 0.5); t.friend = fake.player(w, 'p1', 3.5, 0.5)
+  t.step = n => {
+    for (let i = 0; i < n; i++) {
+      w.tick++
+      const now = w.later.filter(x => x[0] <= w.tick)
+      w.later = w.later.filter(x => x[0] > w.tick)
+      now.forEach(x => x[1]())
+      t.api.fire('ServerEvents.tick', { server: t.s })
+    }
+  }
+  t.sec = n => t.step(n * 20)
+  t.run = () => t.g.lsiLoad(t.s).runs[0]
+  t.draw = () => t.g.lsiGeo(t.run()).draw
+  t.told = (q, k) => q.told.indexOf(k) >= 0
+  t.put = (q, x, y, z) => { q.x = x; q.y = y; q.z = z }
+  t.both = (x, y, z) => { t.put(t.p, x, y, z); t.put(t.friend, x + 1, y, z) }
+  t.blocks = () => Object.keys(w.blocks).length
+  t.id = at => (w.blocks[at.x + ',' + at.y + ',' + at.z] || { id: 'minecraft:air' }).id
+  t.foes = () => fake.tagged(w, 'lsifoe')
+  // to the sietch: asked, walked to, built
+  t.start = fate => {
+    t.g.lsiSwitch(t.s, t.p, true)
+    t.g.lsiGo(t.s, t.p)
+    if (fate) { const st = t.g.lsiLoad(t.s); st.runs[0].fate = fate; t.g.lsiSave(t.s, st) }
+  }
+  t.arrive = () => { const at = t.run().target; t.both(at.x + 0.5, fake.GROUND, at.z - 30.5) }
+  t.build = () => { t.arrive(); for (let i = 0; i < 400 && !(t.run() && t.run().done); i++) t.step(5); assert(t.run().done, 'never built') }
+  const event = (name, at, extra) => {
+    let cancelled = false
+    const block = Object.assign({}, t.api.blockAt(at.x, at.y, at.z))
+    t.api.fire(name, Object.assign({ server: t.s, block: block, player: t.p, hand: 'MAIN_HAND', level: block.level, cancel: () => { cancelled = true } }, extra || {}))
+    return cancelled
+  }
+  t.click = (at, q) => event('BlockEvents.rightClicked', at, { player: q || t.p })
+  t.breaks = at => event('BlockEvents.broken', at)
+  t.clue = i => t.g.lsiPoint(t.run(), t.g.lsiGeo(t.run()).place.clues[i])
+  t.council = () => { const at = t.g.lsiPoint(t.run(), t.g.lsiGeo(t.run()).place.council); t.both(at.x, at.y, at.z) }
+  t.say = (fate, q) => t.g.lsiSayFate(t.s, q || t.p, fate)
+  t.away = () => t.both(t.run().site.x0 - 80, fake.GROUND, t.run().site.z0)
+  t.gone = why => { t.sec(40); assert(!t.run(), why + ': the run stays'); assert.strictEqual(t.blocks(), 0, why + ': blocks left ' + JSON.stringify(w.blocks).slice(0, 200)); assert.strictEqual(t.foes().length, 0, why + ': foes left') }
+  t.sound = () => assert.deepStrictEqual(w.bad, [])
+  return t
+}
+const wrongOf = t => ['dry', 'raid', 'smugglers'].filter(f => f != t.draw().fate)
+
+// the whole way, for each fate, two walkers
+function wayOf(fate, defect) {
+  const t = game(defect), g = t.g
+  g.lsiGo(t.s, t.p); assert(t.told(t.p, 'lsi.no.closed') && !t.run())
+  t.start(fate)
+  assert(t.run() && t.run().m.length == 2 && t.told(t.friend, 'lsi.begin'), 'the friend is left out')
+  t.sec(3); assert(!t.run().site && !t.blocks(), 'built before anybody comes')
+  t.arrive(); t.step(20)
+  assert(t.run().site, 'no site on flat ground')
+  t.step(2); assert(t.blocks() > 0 && t.blocks() <= 3 * t.g.LSI.put, 'the building is not sliced: ' + t.blocks())
+  t.build()
+  const run = t.run(), geo = t.g.lsiGeo(run)
+  assert.strictEqual(t.blocks(), geo.list.length, 'blocks missing')
+  assert(t.told(t.p, 'lsi.entrance') && t.told(t.friend, 'lsi.how'))
+  // nothing is broken; a block beside the place is nobody's business
+  const clue = t.clue(0)
+  assert(t.breaks(clue) && t.told(t.p, 'lsi.no.touch'), 'a candle can be broken')
+  assert(!t.breaks({ x: clue.x + 300, y: clue.y, z: clue.z }))
+  // the traces, read by either; the answer only in the council hall
+  for (let i = 0; i < 4; i++) {
+    const q = i % 2 ? t.friend : t.p, d = t.draw()
+    assert(t.click(t.clue(i), q), 'the candle can be put out')
+    assert(t.told(q, 'lsi.clue.' + d.rooms[i] + '.' + d.out[i]), 'no clue in room ' + i)
+  }
+  assert.strictEqual(t.run().read.length, 4)
+  const exit = g.lsiPoint(t.run(), g.LSI_PIECES.exit[0]), seal = g.lsiPoint(t.run(), geo.place.seal[0])
+  assert(t.id(exit) != 'minecraft:air' && t.id(seal) != 'minecraft:air', 'open before anything is said')
+  t.say(fate); assert(t.told(t.p, 'lsi.no.council') && !t.run().won)
+  t.council(); t.sec(2); assert(t.told(t.p, 'lsi.council') && t.told(t.friend, 'lsi.council'))
+  t.say(wrongOf(t)[0]); assert(t.told(t.friend, 'lsi.wrong') && !t.run().won)
+  t.say(fate, t.friend); assert(t.run().won && t.told(t.p, 'lsi.right.' + fate))
+  t.say(fate); assert(t.told(t.p, 'lsi.no.said'))
+  if (fate == 'smugglers') {
+    assert(!t.p.paid, 'paid before the fight')
+    t.sec(2)
+    assert.strictEqual(t.foes().length, t.g.lsiFoeCount(2), 'the wrong number of smugglers')
+    assert(t.id(exit) != 'minecraft:air', 'the way out opens before the fight')
+    fake.kill(t.w, t.api, t.foes()[0]); t.sec(2)
+    assert.strictEqual(t.run().fight, t.g.lsiFoeCount(2) - 1, 'a dead one comes back')
+    t.foes().slice().forEach(en => fake.kill(t.w, t.api, en)); t.sec(2)
+    assert(t.told(t.p, 'lsi.cleared') && !t.foes().length)
+  }
+  assert.strictEqual(t.id(exit), 'minecraft:air', 'the way out stays shut')
+  assert.strictEqual(t.id(seal) == 'minecraft:air', fate == 'raid', 'the sealed store: ' + fate)
+  // half pay after a wrong word, to each
+  assert.strictEqual(t.p.paid, 30); assert.strictEqual(t.friend.paid, 30)
+  assert.strictEqual(t.p.items['dune:literjon'] || 0, fate == 'raid' ? 3 : 0)
+  t.sec(2); assert(t.run() && !t.run().gone, 'taken back under their feet')
+  t.away()
+  t.gone('after ' + fate)
+  t.sound()
+}
+
+// two wrong words: no pay, no way out
+function lostWay(defect) {
+  const t = game(defect)
+  t.start(); t.build(); t.council()
+  const bad = wrongOf(t), exit = t.g.lsiPoint(t.run(), t.g.LSI_PIECES.exit[0]), good = t.draw().fate
+  t.say(bad[0]); t.say(bad[1]); assert(t.told(t.p, 'lsi.lost') && t.run().over)
+  t.say(good); assert(!t.p.paid && t.id(exit) != 'minecraft:air')
+  t.away()
+  t.gone('lost')
+  t.sound()
+}
+
+// a restart in the middle of the building, and in the middle of the fight
+function restarted(defect) {
+  const t = game(defect)
+  t.start('smugglers'); t.arrive(); t.step(24)
+  assert(t.run().built > 0 && !t.run().done)
+  t.restart()
+  t.build()
+  assert.strictEqual(t.blocks(), t.g.lsiGeo(t.run()).list.length, 'blocks missing after a restart')
+  assert(!t.run().skip.length, 'its own blocks taken for another\'s')
+  t.council(); t.say('smugglers'); t.sec(2)
+  fake.kill(t.w, t.api, t.foes()[0]); t.sec(2)
+  const left = t.run().fight
+  t.restart()
+  t.sec(3)
+  assert.strictEqual(t.foes().length, left, 'after a restart: ' + t.foes().length + ' smugglers for ' + left)
+  t.foes().slice().forEach(en => fake.kill(t.w, t.api, en)); t.sec(2)
+  assert(t.run().ended)
+  // a restart while the place is being taken back
+  t.away(); t.step(30); assert(t.run().gone && t.blocks() > 0)
+  t.restart()
+  t.gone('restart')
+  t.sound()
+}
+
+// the ground: a colony, a hand's work, a chunk away, a block already there
+function ground(defect) {
+  const t = game(defect)
+  t.w.claimed = true
+  t.start(); t.arrive()
+  const first = t.run().target
+  for (let i = 0; i < 40 && t.run().target.x == first.x && t.run().target.z == first.z; i++) t.sec(1)
+  assert(!t.blocks() && !t.run().site, 'built in a colony')
+  assert(t.told(t.p, 'lsi.moved'), 'no other place is tried')
+  t.w.claimed = false
+  t.w.soil = () => 'minecraft:oak_planks'
+  t.arrive(); t.sec(20); assert(!t.blocks() && !t.run().site, 'built on a floor')
+  t.w.soil = () => 'create:polished_cut_tuff'
+  t.arrive(); t.sec(20); assert(!t.blocks() && !t.run().site, 'built on dressed stone')
+  t.w.soil = () => 'minecraft:sand'
+  t.arrive(); t.step(20); assert(t.run().site)
+  // somebody else's block in the volume stays, and is not taken back
+  const geo = t.g.lsiGeo(t.run()), b = geo.list[geo.list.length - 40], k = b[0] + ',' + b[1] + ',' + b[2]
+  t.w.blocks[k] = { id: 'minecraft:diamond_block' }
+  // and one that looks like ours: it was there before, it is still there after
+  const c = geo.list[geo.list.length - 41], like = c[0] + ',' + c[1] + ',' + c[2], same = c[3].split(/[\[{]/)[0]
+  t.w.blocks[like] = { id: same }
+  t.build()
+  assert.strictEqual(t.w.blocks[k].id, 'minecraft:diamond_block', 'covered')
+  t.away(); t.g.lsiLeave(t.s, t.p); t.g.lsiLeave(t.s, t.friend)
+  t.sec(40)
+  assert(!t.run() && t.blocks() == 2 && t.w.blocks[k] && t.w.blocks[like], 'a block of another is taken: ' + t.blocks())
+  t.sound()
+}
+
+// leaving, reset, the test command, the time, two places
+function ends(defect) {
+  const t = game(defect)
+  t.start(); t.g.lsiLeave(t.s, t.friend); assert.strictEqual(t.run().m.length, 1)
+  t.g.lsiLeave(t.s, t.p); assert(!t.run(), 'a run of nobody stays')
+  t.p.items = {}; t.g.lsiTest(t.s, t.p, 'raid'); assert(t.run().test && t.run().m.length == 1)
+  t.both(0.5, fake.GROUND, 0.5); t.sec(10); assert(t.run().done, 'the test place is not built')
+  t.council(); t.say('raid'); assert(t.told(t.p, 'lsi.test.won') && !t.p.paid)
+  t.g.lsiReset(t.s, t.p); t.away0 = null
+  t.gone('reset')
+  // given up: two hours without anybody
+  t.start(); t.build()
+  t.both(9000, fake.GROUND, 9000); t.sec(2); assert(t.run() && !t.run().gone)
+  const st = t.g.lsiLoad(t.s); st.runs[0].at -= t.g.LSI.away + 1000; t.g.lsiSave(t.s, st)
+  t.sec(2); assert(t.told(t.p, 'lsi.faded'))
+  t.both(st.runs[0].site.x0, fake.GROUND, st.runs[0].site.z0 - 90)
+  t.gone('given up')
+  // no more than two places
+  t.both(0.5, fake.GROUND, 0.5); t.g.lsiGo(t.s, t.p)
+  const far = fake.player(t.w, 'p2', 900.5, 0.5), more = fake.player(t.w, 'p3', 1900.5, 0.5); far.server = more.server = t.s
+  t.g.lsiGo(t.s, far); t.g.lsiGo(t.s, more); assert(t.told(more, 'lsi.no.busy'))
+  assert.strictEqual(t.g.lsiLoad(t.s).runs.length, 2)
+  t.sound()
+}
+
+;['dry', 'raid', 'smugglers'].forEach(f => wayOf(f))
+lostWay(); restarted(); ground(); ends()
+const G = 'dune_lostsietch.js'
+;[['built over what is there', 'if (CRS_AIR.indexOf(opsBlockId(s, run.dim, b[0], b[1], b[2])) < 0) { run.skip.push(run.built); continue }', '', ground],
+  ['built on a floor', 'if (!LSI_GROUND.test(under) || LSI_WORKED.test(under))', 'if (false)', ground],
+  ['built in one tick', 'n < LSI.put && run.built', 'run.built', d => wayOf('dry', d)],
+  ['nothing protected', 'if (e.server && lsiOwn(', 'if (false && lsiOwn(', d => wayOf('dry', d)],
+  ['old smugglers kept', "if (tags.contains('lsifoe') && !tags.contains(LSI_SESSION)) e.cancel()", '', restarted],
+  ['said from anywhere', "if (!lsiAtCouncil(run, p)) { lsiNo(p, 'council'); return }", '', d => wayOf('dry', d)],
+  ['the store always open', "if (draw.fate == 'raid') lsiOpen", 'lsiOpen', d => wayOf('dry', d)],
+  ['nothing taken back', 'if (run.cur < 0 && !run.late.length) {', 'if (true) {', lostWay]
+].forEach(([name, from, to, run]) => {
+  assert(fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_lostsietch.js'), 'utf8').indexOf(from) >= 0, 'defect not found: ' + from)
+  try { run(['dune_lostsietch.js', from, to]) } catch (e) { if (process.env.LSI_SHOW) console.log(name, '->', String(e.message).slice(0, 150)); return }
+  assert.fail('not caught: ' + name)
+})
 console.log('lost sietches: ok')
