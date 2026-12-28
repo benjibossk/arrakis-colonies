@@ -454,7 +454,7 @@ Rules in `dune_leaders_engine.js`, game link in `dune_leaders.js`, tests in `too
 - The leaders are saved in `dune_war` as `st.lead`; an older save without it loads and gets new leaders. `/dune_leaders off` gives back the war as before.
 - Operators: `/dune_leaders on`, `off`, `reset`, `plan <house> <kind>`. Players: `/dune_leaders`, `chronicle`, `give`, `gift`, `carry`, `watch`, `escort`, `sabotage`, `guard`, `snooper`.
 
-### 5.8 Each land its own rule of war (first slice: two of eight)
+### 5.8 Each land its own rule of war (two lands played; three more written, never played)
 
 **Closed by default.** The button on the war table and the commands stay shut until an operator types `/dune_lands on`; `/dune_lands off` shuts them again, and an operation already begun can still be finished. They open once both battles have been won in play.
 
@@ -537,8 +537,23 @@ The last line was worked out before the three columns existed. It comes from sta
 - **What stops it.** Nobody near for a minute: the fight is broken off and the work stays. Six war days without a visit: closed, stores returned. A land is closed 8 war days after a victory, never after a defeat. One fight at a time on the server, fronts and battles included.
 - **Limits.** 40 soldiers of the lands at once, the two sides and every House together. Soldiers are a view of the saved figures, so a restart neither copies nor loses them. The flags are built and taken away by the code of the outposts.
 - **Length, computed and not measured.** The second part of Habbanya adds to this: the simulated battle takes 9 to 16 minutes, the way and the preparation not counted. Before it, about 20 minutes for each land at the rates of the recount (3.5 blocks a second, 2.5 minutes a trip, 16 goods a minute, half a minute an enemy): 40 minutes for the two, about an hour with the answers and one defeat. The usual deduction of 0.46 is not applied here.
-- **Not in this slice:** the other six lands, the final peace, and the choice of who governs a land that was won.
+- **Not in this slice:** the lands not written yet, the final peace, and the choice of who governs a land that was won.
 - **Gate.** If two players who have done both lands say that the second felt like the first, stop there.
+
+#### The three wild lands (never played)
+
+Nobody has seen them in the game. Code: `dune_lands_wild.js` (what they share) and one `dune_lands_land_*.js` each; tests: `tools/test_lands_wild.js`. Closed by default like the others. These rules are ours, not facts of the books: the wiki export has no page for the ground of the Funeral Plain or of the polar regions.
+
+| | Funeral Plain | Southern Ergs | Polar Cap |
+| --- | --- | --- | --- |
+| The rule | Both sides harvest; what shakes the sand calls the worm (crawler, blows, shield, thumper) | No wheels hold; the storm keeps its hour | Esmar Tuek's ice pumps must not be broken |
+| Plans | The harvest / their crews / the ground | Before / inside / after the storm | Treat with Tuek / draw the guard out / shut the valves |
+| Hidden fact | Drum sand under ours / a fast carryall / theirs on rock | The storm runs early / a great storm / they dig in | Debt inside the ring / a wary guard / charges |
+| What prepares it | Iron sheets, water or muster orders; thumpers | Come by ornithopter or worm, or pay a rider | Solari, muster orders or iron sheets |
+
+- The storm is that of Arrakis; its hour comes back every day of the world (20 minutes). A missed window breaks off the fight; twice and it is lost.
+- The polar cap biome is too rare to be found near anybody: the pumps and the crawlers are built by the script, only into the air, and taken down after.
+- A House may hold one operation; the ranking of the plans comes from stand-in players in the tests, not from the game. Length was not measured.
 
 ### 5.9 The Guild charter: merchant voyages (first slice: three cargoes, two ports)
 
