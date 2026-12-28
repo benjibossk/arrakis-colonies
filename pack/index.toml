@@ -15234,7 +15234,7 @@ hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
 file = "kubejs/data/cataclysm/tags/worldgen/structure_set/cursed_pyramid_avoid.json"
-hash = "633f3f8d2b4a6a1042e8fa362c6e30b00f5bbdc6981d77ca459eb0f9a87a44e1"
+hash = "62ff39db18428cf11700c0f393eaa265d27267ec7e6227d97e45bacbf24b9f95"
 
 [[files]]
 file = "kubejs/data/cataclysm/worldgen/structure_set/amethyst_nest.json"
@@ -16305,6 +16305,10 @@ file = "kubejs/data/dune/structure/sietch_cistern.nbt"
 hash = "0ab3aa85fa3cb3670f9bcda000caa4a351b4ceee611a3d79d0184f4c8dbd21a3"
 
 [[files]]
+file = "kubejs/data/dune/structure/sietch_tabr.nbt"
+hash = "706fdf7ffa7b1f918e9cfd467829674749b9363bd0488ff5d67b22cc6e6eeebe"
+
+[[files]]
 file = "kubejs/data/dune/structure/spaceport.nbt"
 hash = "255995c63418343ea3f614fdb2193bea4d7ccdc81a4ae8e3b369a9aa6fa00da3"
 
@@ -16445,6 +16449,10 @@ file = "kubejs/data/dune/tags/worldgen/biome/has_structure/sietch.json"
 hash = "08cb90f56a73cc6c9843d59ebd1d121bb18d3718d2c926b9875d8d093cc3bb6c"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/sietch_tabr.json"
+hash = "08cb90f56a73cc6c9843d59ebd1d121bb18d3718d2c926b9875d8d093cc3bb6c"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/terraformer.json"
 hash = "2fdcb3072d2d3cfaae64368b0734f58034e30f8c7120ab5e169dffa36e8aebc6"
 
@@ -16574,7 +16582,7 @@ hash = "012238ac88d355236886a102957d5bf6357c15e35e81d5be3affd9dd811d69ae"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/solid_footing.json"
-hash = "cf8313591b229ce2c33d509d1f866811c38851ff37b9598bfb0336f8c2033945"
+hash = "2cf9af58bbd726966ebdf426b558aa41d2a91aeb67f948439daf997d54c728e8"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/terraformer.json"
@@ -17165,6 +17173,10 @@ file = "kubejs/data/dune/worldgen/structure/sietch.json"
 hash = "eed1b5ded1e286da4e411760b9c6d0a1c5c3b054c08ce7238b02c635e34a48d8"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/structure/sietch_tabr.json"
+hash = "39904af20e14772a52e5114159094070907d380d689582f5bfe456ed1e15ecff"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/structure/terraformer.json"
 hash = "664dd92c552d3e4421f6d2aeafff2bc96bb6c7a23811dd5b027c13ad55f742d7"
 
@@ -17259,6 +17271,10 @@ hash = "e4b25970990620f0ee19466ea3b3d232f0f3e840998ceb76567456e6fc1a016f"
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/salusa_sites.json"
 hash = "76f047a892b633a85e3329106867324bd4cac60134860ec9555cf1013d7e9ace"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/sietch_tabr.json"
+hash = "4d5b7eb403634d619361bf4d4586085eea33d1be04eccd2cb02e8d52c8a6adb6"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/terraformer.json"
@@ -17391,6 +17407,10 @@ hash = "1b621e8c477fd6c61bffc8c5fef4bf28df3f3eccc470ad8dc0a54c673d8f53ea"
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/sietch/start.json"
 hash = "4a25a9d4f2b214db453c4f203a00dcebfc576557330a4c1c23e1cb8d87e7e6af"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/sietch_tabr/start.json"
+hash = "6958cf2c9ac7b6d9ec4f75e117d520a146563ba5f1d32da3d074e19fc346ee45"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/terraformer/start.json"
@@ -19138,7 +19158,7 @@ hash = "bdd26f164d7b1b946f8eb1804f0ae4e21b33977ee282ea41472dd769f57dd7c6"
 
 [[files]]
 file = "kubejs/server_scripts/main.js"
-hash = "7cf8361eadeb9c97e5ca27e320d722a81eab18c81dc23c91599a5dd4ee5a0d0a"
+hash = "1e7b4cb56e399c71e2cf980845a8930ced7b5d1453cacc98a4e968aac3097e68"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_armures.js"
