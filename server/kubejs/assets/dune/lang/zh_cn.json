@@ -8364,6 +8364,7 @@
   "dune.sge.block.plant": "这里长着植物。请保留它。",
   "dune.sge.block.kind": "这里只能放普通建筑方块：不能放会打开、掉落、燃烧或存放物品的方块。",
   "dune.sge.block.ground": "只能拆除放在这块地上的方块。",
+  "item.dune.baradye_pistol": "巴拉代枪",
   "item.dune.seeker_captured": "缴获的猎杀针",
   "dune.why.wkp_seek": "追杀刺客",
   "dune.wkp.seek.far": "在这颗星球上它找不到主人。",
@@ -8374,5 +8375,10 @@
   "dune.wkp.seek.here": "操控者就在附近。有卫兵！",
   "dune.wkp.seek.bar": "踪迹：%s，%s格",
   "dune.wkp.seek.gone": "操控者已经转移。线索断了。",
-  "dune.wkp.seek.done": "操控者已倒下。赏金：%s索拉里。"
+  "dune.wkp.seek.done": "操控者已倒下。赏金：%s索拉里。",
+  "dune.wkp.dye.need": "另一只手拿染料：绿色集合，红色危险，蓝色投放。",
+  "dune.wkp.dye.nothing": "瞄准射程内的沙地。",
+  "dune.wkp.dye.seen.pickup": "%s标记了集合点：%s，%s格。",
+  "dune.wkp.dye.seen.danger": "%s标记了危险：%s，%s格。",
+  "dune.wkp.dye.seen.drop": "%s标记了投放点：%s，%s格。"
 }

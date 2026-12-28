@@ -8364,6 +8364,7 @@
   "dune.sge.block.plant": "Hier wächst eine Pflanze. Lasst sie stehen.",
   "dune.sge.block.kind": "Hier nur einfache Baublöcke: nichts, was sich öffnet, fällt, brennt oder etwas enthält.",
   "dune.sge.block.ground": "Nur Blöcke, die auf diesem Feld gesetzt wurden, können abgebaut werden.",
+  "item.dune.baradye_pistol": "Baradye-Pistole",
   "item.dune.seeker_captured": "Erbeuteter Jäger-Sucher",
   "dune.why.wkp_seek": "Attentäter gestellt",
   "dune.wkp.seek.far": "Auf diesem Planeten findet er seinen Herrn nicht.",
@@ -8374,5 +8375,10 @@
   "dune.wkp.seek.here": "Der Lenker ist ganz nah. Wachen!",
   "dune.wkp.seek.bar": "Spur: %s, %s Blöcke",
   "dune.wkp.seek.gone": "Der Lenker ist weitergezogen. Die Spur ist kalt.",
-  "dune.wkp.seek.done": "Lenker tot. Kopfgeld: %s Solari."
+  "dune.wkp.seek.done": "Lenker tot. Kopfgeld: %s Solari.",
+  "dune.wkp.dye.need": "Nimm Farbe in die andere Hand: Grün Treffpunkt, Rot Gefahr, Blau Abwurf.",
+  "dune.wkp.dye.nothing": "Ziele auf Sand in Reichweite.",
+  "dune.wkp.dye.seen.pickup": "%s markiert einen Treffpunkt: %s, %s Blöcke.",
+  "dune.wkp.dye.seen.danger": "%s markiert Gefahr: %s, %s Blöcke.",
+  "dune.wkp.dye.seen.drop": "%s markiert eine Abwurfstelle: %s, %s Blöcke."
 }

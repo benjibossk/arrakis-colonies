@@ -8364,6 +8364,7 @@
   "dune.sge.block.plant": "A plant grows here. Leave it.",
   "dune.sge.block.kind": "Only plain building blocks here: nothing that opens, falls, burns or holds things.",
   "dune.sge.block.ground": "Only the blocks set down on this plot can be taken.",
+  "item.dune.baradye_pistol": "Baradye Pistol",
   "item.dune.seeker_captured": "Captured Hunter-Seeker",
   "dune.why.wkp_seek": "Assassin hunted down",
   "dune.wkp.seek.far": "It cannot find its master on this planet.",
@@ -8374,5 +8375,10 @@
   "dune.wkp.seek.here": "The operator is close. Guards!",
   "dune.wkp.seek.bar": "Trail: %s, %s blocks",
   "dune.wkp.seek.gone": "The operator has moved on. The trail is cold.",
-  "dune.wkp.seek.done": "Operator down. Bounty: %s solari."
+  "dune.wkp.seek.done": "Operator down. Bounty: %s solari.",
+  "dune.wkp.dye.need": "Hold a dye in the other hand: green rally, red danger, blue drop.",
+  "dune.wkp.dye.nothing": "Aim at sand within range.",
+  "dune.wkp.dye.seen.pickup": "%s marks a meeting point: %s, %s blocks.",
+  "dune.wkp.dye.seen.danger": "%s marks danger: %s, %s blocks.",
+  "dune.wkp.dye.seen.drop": "%s marks a drop point: %s, %s blocks."
 }

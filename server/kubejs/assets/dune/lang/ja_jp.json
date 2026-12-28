@@ -8364,6 +8364,7 @@
   "dune.sge.block.plant": "ここには植物が生えています。そのままにしてください。",
   "dune.sge.block.kind": "ここには普通の建築ブロックだけ置けます。開く物、落ちる物、燃える物、物を入れる物は使えません。",
   "dune.sge.block.ground": "この土地に置いたブロックだけ取り除けます。",
+  "item.dune.baradye_pistol": "バラダイ銃",
   "item.dune.seeker_captured": "捕獲したハンターシーカー",
   "dune.why.wkp_seek": "暗殺者を討伐",
   "dune.wkp.seek.far": "この惑星では主を探せない。",
@@ -8374,5 +8375,10 @@
   "dune.wkp.seek.here": "操者は近い。護衛がいる！",
   "dune.wkp.seek.bar": "追跡：%s、%sブロック",
   "dune.wkp.seek.gone": "操者は去った。跡は途絶えた。",
-  "dune.wkp.seek.done": "操者を倒した。賞金：%sソラリ。"
+  "dune.wkp.seek.done": "操者を倒した。賞金：%sソラリ。",
+  "dune.wkp.dye.need": "もう一方の手に染料を：緑は集合、赤は危険、青は投下。",
+  "dune.wkp.dye.nothing": "射程内の砂を狙え。",
+  "dune.wkp.dye.seen.pickup": "%sが集合地点を示した：%s、%sブロック。",
+  "dune.wkp.dye.seen.danger": "%sが危険を示した：%s、%sブロック。",
+  "dune.wkp.dye.seen.drop": "%sが投下地点を示した：%s、%sブロック。"
 }

@@ -8364,6 +8364,7 @@
   "dune.sge.block.plant": "Aquí crece una planta. Déjala.",
   "dune.sge.block.kind": "Aquí solo bloques simples de construcción: nada que se abra, caiga, arda o guarde cosas.",
   "dune.sge.block.ground": "Solo se pueden quitar los bloques puestos en este terreno.",
+  "item.dune.baradye_pistol": "Pistola baradye",
   "item.dune.seeker_captured": "Cazador-buscador capturado",
   "dune.why.wkp_seek": "Asesino abatido",
   "dune.wkp.seek.far": "En este planeta no puede hallar a su amo.",
@@ -8374,5 +8375,10 @@
   "dune.wkp.seek.here": "El operador está cerca. ¡Guardias!",
   "dune.wkp.seek.bar": "Rastro: %s, %s bloques",
   "dune.wkp.seek.gone": "El operador se ha marchado. El rastro está frío.",
-  "dune.wkp.seek.done": "Operador abatido. Recompensa: %s solaris."
+  "dune.wkp.seek.done": "Operador abatido. Recompensa: %s solaris.",
+  "dune.wkp.dye.need": "Lleva un tinte en la otra mano: verde reunión, rojo peligro, azul entrega.",
+  "dune.wkp.dye.nothing": "Apunta a la arena a tu alcance.",
+  "dune.wkp.dye.seen.pickup": "%s marca un punto de reunión: %s, %s bloques.",
+  "dune.wkp.dye.seen.danger": "%s marca peligro: %s, %s bloques.",
+  "dune.wkp.dye.seen.drop": "%s marca un punto de entrega: %s, %s bloques."
 }

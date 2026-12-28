@@ -8364,6 +8364,7 @@
   "dune.sge.block.plant": "Une plante pousse ici. Laissez-la.",
   "dune.sge.block.kind": "Seulement de simples blocs de construction ici : rien qui s'ouvre, tombe, brûle ou contient des objets.",
   "dune.sge.block.ground": "Seuls les blocs posés sur ce terrain peuvent être repris.",
+  "item.dune.baradye_pistol": "Pistolet baradye",
   "item.dune.seeker_captured": "Chercheur-tueur capturé",
   "dune.why.wkp_seek": "Assassin traqué",
   "dune.wkp.seek.far": "Il ne peut pas retrouver son maître sur cette planète.",
@@ -8374,5 +8375,10 @@
   "dune.wkp.seek.here": "L'opérateur est tout près. Des gardes !",
   "dune.wkp.seek.bar": "Piste : %s, %s blocs",
   "dune.wkp.seek.gone": "L'opérateur a filé. La piste est froide.",
-  "dune.wkp.seek.done": "Opérateur abattu. Prime : %s solaris."
+  "dune.wkp.seek.done": "Opérateur abattu. Prime : %s solaris.",
+  "dune.wkp.dye.need": "Tiens un colorant dans l'autre main : vert rendez-vous, rouge danger, bleu dépôt.",
+  "dune.wkp.dye.nothing": "Vise du sable à portée.",
+  "dune.wkp.dye.seen.pickup": "%s marque un rendez-vous : %s, %s blocs.",
+  "dune.wkp.dye.seen.danger": "%s signale un danger : %s, %s blocs.",
+  "dune.wkp.dye.seen.drop": "%s marque un point de dépôt : %s, %s blocs."
 }

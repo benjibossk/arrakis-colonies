@@ -8364,6 +8364,7 @@
   "dune.sge.block.plant": "Rośnie tu roślina. Zostaw ją.",
   "dune.sge.block.kind": "Tylko zwykłe bloki budowlane: nic, co się otwiera, spada, płonie lub coś przechowuje.",
   "dune.sge.block.ground": "Można zabierać tylko bloki postawione na tej działce.",
+  "item.dune.baradye_pistol": "Pistolet baradye",
   "item.dune.seeker_captured": "Przechwycony łowca-poszukiwacz",
   "dune.why.wkp_seek": "Dopadnięty zabójca",
   "dune.wkp.seek.far": "Na tej planecie nie znajdzie swojego pana.",
@@ -8374,5 +8375,10 @@
   "dune.wkp.seek.here": "Operator jest blisko. Straże!",
   "dune.wkp.seek.bar": "Trop: %s, %s bloków",
   "dune.wkp.seek.gone": "Operator odszedł. Trop ostygł.",
-  "dune.wkp.seek.done": "Operator pokonany. Nagroda: %s solari."
+  "dune.wkp.seek.done": "Operator pokonany. Nagroda: %s solari.",
+  "dune.wkp.dye.need": "Trzymaj barwnik w drugiej ręce: zielony zbiórka, czerwony zagrożenie, niebieski zrzut.",
+  "dune.wkp.dye.nothing": "Celuj w piasek w zasięgu.",
+  "dune.wkp.dye.seen.pickup": "%s oznacza punkt zbiórki: %s, %s bloków.",
+  "dune.wkp.dye.seen.danger": "%s oznacza zagrożenie: %s, %s bloków.",
+  "dune.wkp.dye.seen.drop": "%s oznacza punkt zrzutu: %s, %s bloków."
 }

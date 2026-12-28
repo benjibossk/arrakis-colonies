@@ -8364,6 +8364,7 @@
   "dune.sge.block.plant": "Qui cresce una pianta. Lasciala.",
   "dune.sge.block.kind": "Qui solo semplici blocchi da costruzione: niente che si apra, cada, bruci o contenga oggetti.",
   "dune.sge.block.ground": "Si possono togliere solo i blocchi posati su questo terreno.",
+  "item.dune.baradye_pistol": "Pistola baradye",
   "item.dune.seeker_captured": "Cacciatore-cercatore catturato",
   "dune.why.wkp_seek": "Assassino stanato",
   "dune.wkp.seek.far": "Su questo pianeta non trova il suo padrone.",
@@ -8374,5 +8375,10 @@
   "dune.wkp.seek.here": "L'operatore è vicino. Guardie!",
   "dune.wkp.seek.bar": "Traccia: %s, %s blocchi",
   "dune.wkp.seek.gone": "L'operatore se n'è andato. La traccia è fredda.",
-  "dune.wkp.seek.done": "Operatore abbattuto. Taglia: %s solari."
+  "dune.wkp.seek.done": "Operatore abbattuto. Taglia: %s solari.",
+  "dune.wkp.dye.need": "Tieni una tinta nell'altra mano: verde raduno, rosso pericolo, blu scarico.",
+  "dune.wkp.dye.nothing": "Mira la sabbia a portata.",
+  "dune.wkp.dye.seen.pickup": "%s segna un punto di raduno: %s, %s blocchi.",
+  "dune.wkp.dye.seen.danger": "%s segnala un pericolo: %s, %s blocchi.",
+  "dune.wkp.dye.seen.drop": "%s segna un punto di scarico: %s, %s blocchi."
 }
