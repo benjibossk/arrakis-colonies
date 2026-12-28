@@ -163,6 +163,8 @@ function arbList(s, p, st) {
 }
 function arbShow(s, p) {
   let st = arbLoad(s), run = arbRunOf(st, p)
+  // cases judged before the quest existed
+  if (st.done[arbId(p)] && typeof duneQuestMark == 'function') duneQuestMark(s, p, 'arbiter')
   if (run) arbCard(s, p, run)
   else arbList(s, p, st)
 }
@@ -250,6 +252,7 @@ function arbVerdict(s, p, i, sure) {
     Object.keys(res.reps).forEach(h => { owed.reps[h] = (owed.reps[h] || 0) + res.reps[h] })
     paid.push(q)
   })
+  if (typeof duneQuestMark == 'function') paid.forEach(q => duneQuestMark(s, q, 'arbiter')) // dune_quest_marks.js
   if (paid.length) {
     st.roll.push({ day: Math.floor(Number(s.overworld().time) / 24000) + 1, by: String(p.username), kind: run.kind, n: run.n, ruled: ruled })
     st.roll = st.roll.slice(-8)

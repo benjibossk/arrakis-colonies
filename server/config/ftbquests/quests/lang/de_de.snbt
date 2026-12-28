@@ -11,7 +11,7 @@
 	chapter.2BAD79FE909EF4D6.title: "Schmuggler: Wasser und Schweigen"
 	chapter.2E018DB27409472D.title: "Wasser ist Leben"
 	chapter.354724E76B83927B.title: "Der Eid"
-	chapter.3B5DD82A1C756A44.title: "Der Absturz"
+	chapter.3B5DD82A1C756A44.title: "Erste Schritte"
 	chapter.3E2C211B44A2F821.title: "Kriegslager"
 	chapter.4052A12E6F8FCC7E.title: "Die erste Kolonie"
 	chapter.4310E3E7A5890265.title: "Jenseits von Arrakis"
@@ -119,7 +119,9 @@
 	quest.1DECA7254C70170D.title: "Das Banner des Imperiums"
 	quest.1E6E21707B191CDB.quest_desc: ["Der alte Meister der Assassinen ist ein Gefangener des Barons, der ihn vergiftet hat und ihm das Gegengift Tropfen für Tropfen zuteilt. Tu, was er gelehrt hat: Zähle die Augen des Feindes und schließe sie dann. Bringe die Bogenschützen eines Harkonnen-Lagers zum Schweigen."]
 	quest.1E6E21707B191CDB.title: "Thufir Hawat, Mentat"
-	quest.1F6A1C24986688C2.quest_desc: ["Baue das Ornithopter mit Create Aeronautics zusammen (Bauplan im Teambuch). Ein Pilot, ein Passagier."]
+	quest.1EB588F5431E9572.quest_desc: ["Stellt den Projektor her. Setzt eine drehende Create-Welle an eine Seite und klickt ihn an: Das Feld stoppt Pfeile und Granaten, in beide Richtungen; langsame Klingen kommen durch. Kein Lasgun darf ihn treffen. Auf Sand ruft sein Summen den Wurm."]
+	quest.1EB588F5431E9572.title: "Der Hausschild"
+	quest.1F6A1C24986688C2.quest_desc: ["Baut den Ornithopter mit Create Aeronautics: Er braucht intelligente Propeller und einen Physik-Monteur, die die Baupläne freischalten. Ein Pilot, ein Passagier."]
 	quest.1F6A1C24986688C2.title: "Ornithopter"
 	quest.20EDC41CD8F85DAF.quest_desc: ["Der Neffe des Barons will auf Giedi Primus einen Sieg vorzeigen. Fällt den Hauptmann eines Atreides-Lagers."]
 	quest.20EDC41CD8F85DAF.title: "Feyd-Rauthas Trophäe"
@@ -225,7 +227,7 @@
 	quest.4AA5E6285201C4B0.title: "Die Arena von Giedi Prime"
 	quest.4BA1C86E8D1278FA.quest_desc: ["Der Wurm folgt Vibrationen. Ein Thumper lockt ihn von dir weg."]
 	quest.4BA1C86E8D1278FA.title: "Der Thumper"
-	quest.4BBDF8B95D80CDBA.quest_desc: ["Deine Fregatte ist auf Arrakis abgestürzt. Bleibt zusammen: Auf Dune überlebt man als Gruppe. Heb etwas Sand auf, um dich zu orientieren."]
+	quest.4BBDF8B95D80CDBA.quest_desc: ["Ihr seid auf Dune. Bleibt zusammen: Hier überlebt man als Gruppe. Hebt auf Arrakis etwas Sand auf, um Euch zu orientieren."]
 	quest.4BBDF8B95D80CDBA.title: "Überlebende"
 	quest.4BE9131DD01C3873.quest_desc: ["Erst Körperbeherrschung, dann Klingenkunst. Tragt die Klinge trotzdem."]
 	quest.4BE9131DD01C3873.title: "Die sonderbare Kampfweise"
@@ -237,6 +239,8 @@
 	quest.4C803F6E0D511780.title: "Ein Harkonnen auf dem Thron"
 	quest.4D86A801E9B36E3B.quest_desc: ["Alte, sorgsam gesäte Legenden öffnen die Türen der Sietche. Entzündet die Lampen der Prophezeiung."]
 	quest.4D86A801E9B36E3B.title: "Die Missionaria Protectiva"
+	quest.4E3938C254E0F246.quest_desc: ["Hebt einen Trupp aus (/dune_company) und führt ihn in einer Frontschlacht bis zum Ende. Was ein Mann dort wirklich tut, kann ihm einen Namen geben. /dune_vet zeigt Eure Männer mit Namen: Hört ihre Geschichte und entscheidet, was aus ihnen wird."]
+	quest.4E3938C254E0F246.title: "Ein Name unter den Männern"
 	quest.4E3CAF1B17296CDA.quest_desc: ["Bereitet ein Haus einen Angriff vor, wartet ein Depot in der Wüste. Füllt es, stellt mit Marschbefehlen Soldaten auf, greift an und gewinnt eine Schlacht. Mit /dune_front lest ihr den Plan."]
 	quest.4E3CAF1B17296CDA.title: "Die Front"
 	quest.4E713A32DE4618B1.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
@@ -265,7 +269,7 @@
 	quest.523846F6787FE0E2.title: "Versorgungscamp"
 	quest.524461CDE1B45518.quest_desc: ["Man sagt, Gurney Halleck sei mit einer Handvoll Männer lebend entkommen. Seine Lektionen bleiben: Der Schild wehrt den raschen Stoß ab, also muss deine Klinge geduldig ankommen. Bring Schild und Schwert."]
 	quest.524461CDE1B45518.title: "Gurney Hallecks Lektionen"
-	quest.52EC49A887FDB1B3.quest_desc: ["Sechs Mächte kämpfen um Arrakis. Schwört EINER die Treue: Euer Eid öffnet ihre Geschichte und schließt die anderen. Fremen, Atreides, Harkonnen, Corrino, Schmuggler oder Bene Gesserit.", "Um zu schwören, öffne ein Haus, hake seinen Eid ab und klicke dann auf das Banner unter Belohnungen. Ein Eid ist endgültig.", "Lass dir Zeit: In der Nähe des Wracks kann dir nichts geschehen, bis du geschworen hast."]
+	quest.52EC49A887FDB1B3.quest_desc: ["Sechs Mächte kämpfen um Arrakis: Fremen, Atreides, Harkonnen, Corrino, Schmuggler und Bene Gesserit. Eure habt Ihr bei der ersten Ankunft auf dem Bannerbildschirm gewählt. Das war Euer Eid, und er hat Eure Geschichte geöffnet.", "Atreides, Harkonnen, Corrino und Bene Gesserit sehen zuerst ihre Heimatwelt; Fremen und Schmuggler beginnen auf Arrakis. Diese Seiten zeigen, was jedes Haus mitbringt.", "Hier gibt es nichts abzuhaken. Ein Eid ist endgültig: Ein anderes Haus anzuhaken wird abgelehnt."]
 	quest.52EC49A887FDB1B3.title: "Sechs Wege"
 	quest.534BE495F6FD660B.quest_desc: ["Nimm das kostenlose Schiff nach Arrakis: Klicke auf den Knopf im Chat oder frage am Schalter der Gilde. Du kannst sofort aufbrechen oder dich erst umsehen. Ein Teammitglied, das schon auf Arrakis lebt, kann dich aufnehmen."]
 	quest.534BE495F6FD660B.title: "Das Schiff nach Arrakis"
@@ -335,7 +339,7 @@
 	quest.6F46A2B2E7F60FA1.title: "Die Kolonie gründen"
 	quest.6F75A7446E12D4BD.quest_desc: ["Der Gefängnisplanet des Imperators, auf dem die Sardaukar geformt werden. Das Gildenterminal dort weist zum nächsten Ort: einem Paradeplatz oder einem Gefängnis. Geht bewaffnet hin, niemand wird euch willkommen heißen."]
 	quest.6F75A7446E12D4BD.title: "Salusa Secundus"
-	quest.6FD050087327BEE9.quest_desc: ["Stellt eine Eisenspitzhacke her. Der Sand birgt wenig Eisen: Wrack, Karawanen und Kriegslager geben mehr her."]
+	quest.6FD050087327BEE9.quest_desc: ["Stellt eine Eisenspitzhacke her. Der Sand birgt wenig Eisen: Karawanen und Kriegslager geben mehr her."]
 	quest.6FD050087327BEE9.title: "Notwerkzeug"
 	quest.700B4778008F7649.quest_desc: ["Jeder Tropfen zählt. Eine Glasflasche und eine Plastikfaser ergeben deinen ersten Literjon."]
 	quest.700B4778008F7649.title: "Der Literjon"
@@ -355,6 +359,8 @@
 	quest.736808AB58194CBD.title: "Die grünen Hügel von Caladan"
 	quest.7369394739AAADDE.quest_desc: ["Jeden Tag gibt dein Haus einen Befehl: Vorräte oder ein Angriff. Lies ihn mit /dune_war und führe einen aus."]
 	quest.7369394739AAADDE.title: "Der erste Befehl"
+	quest.7408232F611588FB.quest_desc: ["Öffnet den CHOAM-Schalter (/dune_choam) und drückt [Schiedsspruch]. Nehmt auf offenem Sand einen Fall zwischen zwei Häusern an, lest das Register, prüft das Gelände, befragt die Leute und urteilt dann. Ein richtiges Urteil wird bezahlt, einmal je Fall."]
+	quest.7408232F611588FB.title: "Der Schiedsrichter"
 	quest.7430BDEA390E016B.quest_desc: ["Das Metall des Imperiums. Raffiniert das Erz gemeinsam, es dauert eine Weile."]
 	quest.7430BDEA390E016B.title: "Plasstahl"
 	quest.744BD355C84F3DB2.quest_desc: ["Tragt eine große Menge Gewürz zusammen und atmet es als Team gemeinsam ein."]
