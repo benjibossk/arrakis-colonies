@@ -74,10 +74,10 @@ function sroomWorldBox(site, b) {
   const p = sroomAt(site, b[0], b[1], b[2]), q = sroomAt(site, b[3], b[4], b[5])
   return [Math.min(p.x, q.x), p.y, Math.min(p.z, q.z), Math.max(p.x, q.x), q.y, Math.max(p.z, q.z)]
 }
-// {f} {b} {l} {r} in a block state: forward, back, left, right of the site
+// {f} {b} {l} {r} in a block state: forward, back, left, right of the site; {a} the axis it looks along
 function sroomState(site, block) {
   const turn = { f: 0, r: 1, b: 2, l: 3 }
-  return block.replace(/\{([fblr])\}/g, (m, k) => SROOM_NAMES[(site.d + turn[k]) % 4])
+  return block.replace(/\{([fblra])\}/g, (m, k) => k == 'a' ? (site.d % 2 ? 'z' : 'x') : SROOM_NAMES[(site.d + turn[k]) % 4])
 }
 // what must be natural rock or sand before anything is placed; the walls shared with the hall are already ours
 function sroomBoxes(name, drop) {
@@ -87,7 +87,7 @@ function sroomBoxes(name, drop) {
   return [[10, -4, 0, 17, 4, 5]]
 }
 const SROOM_WALL = 'create:cut_ochrum', SROOM_FLOOR = 'minecraft:terracotta', SROOM_SEAL = 'minecraft:chiseled_sandstone'
-const SROOM_LAMP = 'minecraft:lantern[hanging=true]'
+const SROOM_LAMP = 'dune:glowglobe'
 const SROOM_INTAKE = [1, 0, 1]   // the tank at the foot of the ladder, under the pipe well
 const SROOM_DOORS = { workshop: [3, -5, 1, 5, -5, 3], garden: [3, 5, 1, 5, 5, 3], quarters: [9, -1, 1, 9, 1, 3] }
 
@@ -103,6 +103,11 @@ function sroomPlan(name, drop) {
     sroomBoxes('hall', drop).forEach(b => box(b, SROOM_WALL))
     box([0, -4, 0, 8, 4, 0], SROOM_FLOOR)
     box([0, -4, 1, 8, 4, 5], 'minecraft:air')
+    // the dress of the common cistern: two squat pillars at the far end, the feed pipes running along both walls
+    ;[-4, 4].forEach(v => {
+      box([8, v, 1, 8, v, 5], 'create:ochrum_pillar[axis=y]')
+      box([1, v, 5, 7, v, 5], 'create:glass_fluid_pipe[alt=false,axis={a}]')
+    })
     // the two panels of the cistern, behind a wall nobody sees nor breaks: the water cannot be taken back
     ;[[-4, -2], [2, 4]].forEach(q => {
       box([-1, q[0], 1, -1, q[1], 4], 'minecraft:barrier')
