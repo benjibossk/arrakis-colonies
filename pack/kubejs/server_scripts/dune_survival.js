@@ -245,21 +245,11 @@ function eruptionEpice(e, list) {
   const x = Math.floor(p.x + Math.cos(a) * d), z = Math.floor(p.z + Math.sin(a) * d)
   const dim = p.level.dimension
   // green land (dune_green.js): the higher its stage, the fewer the blows
-<<<<<<< HEAD
-  if (Math.random() * 3 < greenBlow(e.server, x, z) || (typeof landsCalmAt == 'function' && landsCalmAt(x, z))) return list.filter(q => String(q.uuid) != String(p.uuid))
+  if (Math.random() * 3 < greenBlow(e.server, x, z) || (typeof landsCalmAt == 'function' && landsCalmAt(x, z)) || (typeof wtlAt == 'function' && wtlAt(x, z))) return list.filter(q => String(q.uuid) != String(p.uuid))
   // the mass swells for 30 seconds before it blows: time to walk away, or to bring a harvester
   const y = wormSand(p.level, x, z)
   if (y === null || y === undefined) spiceBlow(e.server, p, dim, x, Math.floor(p.y), z)
   else preSpice(e.server, p, dim, x, y, z)
-=======
-  if (Math.random() * 3 < greenBlow(e.server, x, z) || (typeof landsCalmAt == 'function' && landsCalmAt(x, z)) || (typeof wtlAt == 'function' && wtlAt(x, z))) return list.filter(q => String(q.uuid) != String(p.uuid))
-  const cmd = c => e.server.runCommandSilent(`execute in ${dim} positioned ${x} ${Math.floor(p.y)} ${z} run ${c}`)
-  cmd('fill ~-2 ~-3 ~-2 ~2 ~ ~2 dunemm:spice_sand replace #minecraft:sand')
-  cmd('particle minecraft:campfire_cosy_smoke ~ ~1 ~ 1.5 3 1.5 0.02 120 force')
-  cmd('playsound minecraft:entity.generic.explode block @a[distance=..80] ~ ~ ~ 2 0.6')
-  tellArrakis(e.server, TR('surv.eruption', p.username, x, z).color('gold'))
-  e.server.scheduleInTicks(1200, () => callWorm(p, 'walk'))
->>>>>>> origin/main
   return list.filter(q => Math.hypot(q.x - p.x, q.z - p.z) >= 100)
 }
 // The pre-spice mass comes up in three stages (blocks: startup_scripts/dune_props_blocks.js), then blows.
