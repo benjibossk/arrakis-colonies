@@ -1,5 +1,5 @@
 // The forms of the War of Assassins in the game (rules: dune_forms_engine.js), played through /dune_case.
-// The declaration goes to House Harkonnen before the Judge of the Change; the Judge is one of the people of the yard.
+// The declaration goes to the enemy House of the campaign before the Judge of the Change; the Judge is one of the people of the yard.
 
 const FRM_LOOK = 'corrino/noble'
 function frmJudge(run, x, y, z) { return { i: 'judge', role: 'judge', name: 'dune.frm.judge', look: FRM_LOOK, x: x, y: y, z: z } }
@@ -18,15 +18,15 @@ function frmExit(s, run, camp) {
 function frmCard(s, p, camp) {
   let f = camp.forms
   if (f.proof) p.tell(TR('frm.proof', String(f.proof)).color('light_purple'))
-  if (frmFiled(camp)) { p.tell(TR('frm.declared', TR('case.move.' + f.move), TR('case.role.' + f.wit[0]), TR('case.role.' + f.wit[1])).color('aqua')); return }
+  if (frmFiled(camp)) { p.tell(TR('frm.declared', TR('house.' + cseFoe(camp)), TR(cseText(camp, 'case.move.' + f.move)), TR('case.role.' + f.wit[0]), TR('case.role.' + f.wit[1])).color('aqua')); return }
   if (f.struck) return
   p.tell(TR('frm.offer').color('white'))
   if (f.move === null) {
-    p.tell(TR('frm.grief').color('gray'))
-    cseButtons(s, p, caseMovesOf(camp.seed).map(m => dvButton('frm.button.declare', 'aqua', '/dune_case declare ' + m, TO('case.move.' + m))))
+    p.tell(TR('frm.grief', TR('house.' + cseFoe(camp))).color('gray'))
+    cseButtons(s, p, caseMovesOf(camp.seed).map(m => dvButton('frm.button.declare', 'aqua', '/dune_case declare ' + m, TO(cseText(camp, 'case.move.' + m)))))
     return
   }
-  p.tell(TR('frm.witnesses', TR('case.move.' + f.move), String(f.wit.length)).color('gray'))
+  p.tell(TR('frm.witnesses', TR(cseText(camp, 'case.move.' + f.move)), String(f.wit.length)).color('gray'))
   cseButtons(s, p, CASE_ROLES.map((r, i) => [r, i]).filter(x => f.wit.indexOf(x[0]) < 0).map(x => dvButton('frm.button.witness', 'aqua', '/dune_case witness ' + x[1], TO('case.role.' + x[0]))))
 }
 // the war of the caller, when its three cases are closed and nothing is struck yet

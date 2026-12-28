@@ -110,7 +110,7 @@ function bladeOther(n, turn) {
 // The account bought about an opponent: two styles, one of them wrong one time in three (always the same for one player)
 function bladeHash(s) {
   let h = 2166136261
-  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0 }
+  for (let i = 0; i < s.length; i++) { h ^= s.codePointAt(i); h = Math.imul(h, 16777619) >>> 0 }
   return h
 }
 function bladeAccount(id, n) {

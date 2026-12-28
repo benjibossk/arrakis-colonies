@@ -235,7 +235,7 @@ function m3Breaks(s, en) {
   const data = opsLoad(s)
   if (!opsLive(data) || opsNow(data.run).kind != 'guard') return false
   const id = String(en.uuid)
-  return id.charCodeAt(id.length - 1) % 2 == 0
+  return id.codePointAt(id.length - 1) % 2 == 0
 }
 // A soldier nobody keeps busy goes for the nearest block, and pulls it down
 function m3Tearing(s, run, st, at, up) {

@@ -79,7 +79,7 @@ function sprSay(s, run, site, text) { sprHearers(s, run, site).forEach(p => p.te
 // ---------- the field ----------
 function sprSeedOf(s, p) {
   let n = Math.floor(campNow(s) / 12000) * 31
-  String(p.uuid).split('').forEach(c => { n = (n * 33 + c.charCodeAt(0)) % 1000003 })
+  String(p.uuid).split('').forEach(c => { n = (n * 33 + c.codePointAt(0)) % 1000003 })
   return n
 }
 
