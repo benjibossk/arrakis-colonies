@@ -16350,7 +16350,11 @@ hash = "dc083ffa8907f69ffdb91f7f4b570881837c947c402944b9143576177e290933"
 
 [[files]]
 file = "kubejs/data/dune/structure/giedi_factory.nbt"
-hash = "3a354697279ffd2c97ba69637956f4cfb650e848ba744f78d3c2fe87f7e6241c"
+hash = "61870bf510b88c2fa3fb30f49cd980be22e6ca1e23b0bb7351a63fdbc3d3358c"
+
+[[files]]
+file = "kubejs/data/dune/structure/giedi_tram.nbt"
+hash = "6575dc062a91aa1130bf92e33f5fd69768fe9676a3b3c38c5495c3db85f3db10"
 
 [[files]]
 file = "kubejs/data/dune/structure/guild_house.nbt"
@@ -16390,7 +16394,7 @@ hash = "4e65c8d7ca05622312551987d82a9e7ef439878669e5394d58a19b86d5c752a6"
 
 [[files]]
 file = "kubejs/data/dune/structure/kaitain_banquet.nbt"
-hash = "33e88820eddff46666e8fd0cd1c0d251caa9ab171c5c93c60060dd65bb82d57b"
+hash = "e15e9f28871d2e9283601f9f07d94373d25cbcb1cf155c1e43232b174d38d4d4"
 
 [[files]]
 file = "kubejs/data/dune/structure/kaitain_pavilion.nbt"
@@ -16454,7 +16458,7 @@ hash = "ddb2c31f2cfb0083f286f9e529c0b1b252e9f98256f9c3c79734d3f0fd8858f0"
 
 [[files]]
 file = "kubejs/data/dune/structure/salusa_parade.nbt"
-hash = "0740e85e41257a46588af398657a6b3df6d5e8e51cb18e9207b7bbd95792ab2b"
+hash = "b363d53ee894d05618487514fdb45c5fb815a4d41493bb15b78194f8d99c453a"
 
 [[files]]
 file = "kubejs/data/dune/structure/salusa_prison.nbt"
@@ -16830,11 +16834,11 @@ hash = "bec505c243fbfaaee04472e13d5dae36d968fdd34f05ab953e84cd482c2c599e"
 
 [[files]]
 file = "kubejs/data/dune/structure/wallach_domes.nbt"
-hash = "4dede17335937afe746c7b57fa2c15575dfc887f3985e0ac4823f2956422f70e"
+hash = "c67393dc5d0f35449d11985c8bae5ea4103606df535a1ffac7d148e59799a15e"
 
 [[files]]
 file = "kubejs/data/dune/structure/wallach_school.nbt"
-hash = "1ebbbddf365a4969686d74d3faeb5e9f8c4d2074646afafedd362f872c86e3e9"
+hash = "497d99e070eca9116ce39eb338ad47d70b1eaf5f9c9f3a58b13f448cd9858ef7"
 
 [[files]]
 file = "kubejs/data/dune/tags/entity_type/patrols.json"
@@ -16891,6 +16895,10 @@ hash = "27441233285100f0b8c0782704cb50c858e2da74aae01113014771f851c212e4"
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/giedi_outpost.json"
 hash = "1b3331c6a618fde5a70ce7988667dbaba68af9a74852786928cf02e29d66562c"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/giedi_tram.json"
+hash = "27441233285100f0b8c0782704cb50c858e2da74aae01113014771f851c212e4"
 
 [[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/guild_house.json"
@@ -17629,6 +17637,10 @@ file = "kubejs/data/dune/worldgen/structure/giedi_outpost.json"
 hash = "0bfeb1601de09bf255b0b3e1010ddebe898d991fd06cfd52f32a8aa6aa2fb3b3"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/structure/giedi_tram.json"
+hash = "275b5e8ee086c7b965f45b69adf39653e9a7d980d699974a7802302fd6d0081b"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/structure/guild_house.json"
 hash = "a3d0cb89d235cad6294a53054a3822677abddd69567eb81a6b9433aca7078b76"
 
@@ -17761,6 +17773,10 @@ file = "kubejs/data/dune/worldgen/structure_set/giedi_sites.json"
 hash = "ae97f1e65cd5533bc0ae61d36759cb0f50f5c1a853bd987e2229a290abd2024f"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/structure_set/giedi_tram.json"
+hash = "21b4f8b1b8d4a8249616ce70802365157888ee8c015b9f9a420f5cc099f30654"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/structure_set/guild_house.json"
 hash = "e0bf25efdd450aa48f3f53d21926c3c590045bdfdd6888c9b823039188882740"
 
@@ -17879,6 +17895,10 @@ hash = "1cb85913ac8496fcdcd12b8a4e711f80dff5dafeb11e1b195aba0cc3ee22a4f4"
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/giedi_outpost/start.json"
 hash = "bee39ae792a5a8d3af51437e79e4694ce7e014d31b1fd432686ecd57ea743fb8"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/giedi_tram/start.json"
+hash = "994dd2ca652e897623535cbe27359d2d72dbb1dc363d1cfe1b69dc7036ff234a"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/guild_house/start.json"
