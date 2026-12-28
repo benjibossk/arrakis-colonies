@@ -41,9 +41,10 @@ const fieldLoaded = (s, x, z) => frontLevel(s).isLoaded(new FrontPos(Math.floor(
 // at, to: { x, z }. Counted in ix at once, so that one second never goes over the limit
 // more: NBT added by the system that calls (dune_lands_fight.js: the health of its soldiers)
 function fieldSummon(s, ix, key, troop, side, at, to, order, leader, more) {
-  const x = Math.floor(at.x + Math.random() * 5 - 2), z = Math.floor(at.z + Math.random() * 5 - 2)
+  // at.exact: a floor already found (dune_betrayal.js), taken as it is
+  const x = Math.floor(at.x + (at.exact ? 0 : Math.random() * 5 - 2)), z = Math.floor(at.z + (at.exact ? 0 : Math.random() * 5 - 2))
   if (!fieldLoaded(s, x, z) || !fieldLoaded(s, to.x, to.z) || fieldRoom(s, ix) <= 0) return false
-  const level = frontLevel(s), y = frontHigh(level, x, z), ty = frontHigh(level, Math.floor(to.x), Math.floor(to.z))
+  const level = frontLevel(s), y = at.exact ? at.y : frontHigh(level, x, z), ty = to.exact ? to.y : frontHigh(level, Math.floor(to.x), Math.floor(to.z))
   fieldRun(s, `summon dune_creatures:${troop} ${x + 0.5} ${y} ${z + 0.5} {Tags:["dune_field","dune_field_${side}","${FIELD_SESSION}","dfg_${key}"],` +
     `DuneSide:"${side}",DuneGroup:"${key}",DuneOrder:"${order}",DunePost:[I;${Math.floor(to.x)},${ty},${Math.floor(to.z)}]${leader ? ',DuneLeader:' + leader : ''},PersistenceRequired:1b${more || ''}}`)
   ix.total++
@@ -78,7 +79,7 @@ function fieldFighters(p) {
 }
 function fieldPeace(s) {
   if (!fieldMem.tagged.length) return
-  if (!frontMem.bat && !frontMem.muster && !(typeof battleBusy == 'function' && battleBusy()))
+  if (!frontMem.bat && !frontMem.muster && !(typeof battleBusy == 'function' && battleBusy()) && !(typeof btrBusy == 'function' && btrBusy()))
     joueurs(s).filter(p => fieldMem.tagged.indexOf(frontId(p)) >= 0).forEach(p => p.removeTag('dune_front_fighter'))
   fieldMem.tagged = []
 }
