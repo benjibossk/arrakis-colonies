@@ -11328,5 +11328,13 @@
   "dune.bks.journal.2.1": "Ho disegnato il labirinto perché se ne possa uscire. Una trappola senza uscita non insegna nulla, e io aspetto qualcuno che impari.",
   "dune.bks.journal.2.2": "La pace che impongo è un orcio sigillato. Il giorno in cui si romperà, correranno più lontano di quanto io possa seguirli.",
   "dune.bks.plan.name": "Piante della Cittadella",
-  "dune.bks.plan.lore": "Una scala sotto la grande sala, un dedalo, una sola uscita verso la foresta."
+  "dune.bks.plan.lore": "Una scala sotto la grande sala, un dedalo, una sola uscita verso la foresta.",
+  "dune.bks.seen.junction": "Junction: il campo di atterraggio della Gilda e la torre presa dai suoi padroni successivi.",
+  "dune.bks.seen.ix": "Ix: un'officina sepolta, con le macchine ferme.",
+  "dune.bks.memory.junction": "Un ricordo: prima delle Matres, la Gilda posava qui le sue grandi navi e adagiava i Navigatori morti sotto queste pietre.",
+  "dune.bks.memory.ix": "Un ricordo: Ix fu presa dall'interno. Gli operai delle vasche si sollevarono, e le officine che armavano l'Impero tacquero.",
+  "dune.bks.manifest.name": "Registro di attracco",
+  "dune.bks.manifest.lore": "Ormeggi dei trasporti, piastre di scafo, spezia per le vasche. Le ultime righe sono vuote.",
+  "dune.bks.blueprint.name": "Disegno ixiano",
+  "dune.bks.blueprint.lore": "Una pressa, una non-camera a due porte e una nota: mai aprirle entrambe."
 }

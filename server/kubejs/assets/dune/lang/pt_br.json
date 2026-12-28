@@ -11328,5 +11328,13 @@
   "dune.bks.journal.2.1": "Desenhei o labirinto para que se possa sair dele. Uma armadilha sem saída não ensina nada, e espero alguém que aprenda.",
   "dune.bks.journal.2.2": "A paz que imponho é um jarro selado. No dia em que se quebrar, correrão mais longe do que eu poderia segui-los.",
   "dune.bks.plan.name": "Plantas da Cidadela",
-  "dune.bks.plan.lore": "Uma escada sob o grande salão, um labirinto, uma única saída para a floresta."
+  "dune.bks.plan.lore": "Uma escada sob o grande salão, um labirinto, uma única saída para a floresta.",
+  "dune.bks.seen.junction": "Junction: o campo de pouso da Guilda e a torre que seus senhores posteriores tomaram.",
+  "dune.bks.seen.ix": "Ix: uma oficina enterrada, com as máquinas paradas.",
+  "dune.bks.memory.junction": "Uma memória: antes das Matres, a Guilda pousava aqui suas grandes naves e deitava seus Navegadores mortos sob estas pedras.",
+  "dune.bks.memory.ix": "Uma memória: Ix foi tomada por dentro. Os operários dos tanques se levantaram, e as oficinas que armavam o Império se calaram.",
+  "dune.bks.manifest.name": "Registro de atracação",
+  "dune.bks.manifest.lore": "Vagas dos cargueiros, placas de casco, especiaria para os tanques. As últimas linhas estão em branco.",
+  "dune.bks.blueprint.name": "Desenho ixiano",
+  "dune.bks.blueprint.lore": "Uma prensa, uma não-câmara de duas portas e uma nota: nunca abrir as duas."
 }

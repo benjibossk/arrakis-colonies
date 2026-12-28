@@ -11328,5 +11328,13 @@
   "dune.bks.journal.2.1": "Ich habe das Labyrinth so gezeichnet, dass man es verlassen kann. Eine Falle ohne Ausweg lehrt nichts, und ich warte auf jemanden, der lernt.",
   "dune.bks.journal.2.2": "Der Friede, den ich erzwinge, ist ein versiegelter Krug. Wenn er zerbricht, werden sie weiter laufen, als ich ihnen folgen kann.",
   "dune.bks.plan.name": "Pläne der Zitadelle",
-  "dune.bks.plan.lore": "Eine Treppe unter der großen Halle, ein Irrgarten, ein einziger Ausgang zum Wald."
+  "dune.bks.plan.lore": "Eine Treppe unter der großen Halle, ein Irrgarten, ein einziger Ausgang zum Wald.",
+  "dune.bks.seen.junction": "Junction: der Landeplatz der Gilde und der Turm, den ihre späteren Herren nahmen.",
+  "dune.bks.seen.ix": "Ix: eine tief vergrabene Werkstatt, ihre Maschinen stehen still.",
+  "dune.bks.memory.junction": "Eine Erinnerung: Vor den Matres setzte die Gilde hier ihre großen Schiffe ab und bettete ihre toten Navigatoren unter diese Steine.",
+  "dune.bks.memory.ix": "Eine Erinnerung: Ix fiel von innen. Die Arbeiter der Tanks erhoben sich, und die Werkstätten, die das Imperium rüsteten, verstummten.",
+  "dune.bks.manifest.name": "Anlegeregister",
+  "dune.bks.manifest.lore": "Liegeplätze der Heighliner, Rumpfplatten, Spice für die Tanks. Die letzten Zeilen sind leer.",
+  "dune.bks.blueprint.name": "Ixianische Zeichnung",
+  "dune.bks.blueprint.lore": "Eine Presse, eine Nicht-Kammer mit zwei Türen und eine Notiz: niemals beide öffnen."
 }

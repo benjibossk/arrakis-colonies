@@ -97,6 +97,39 @@ def table(v, x, y, z):
 def pot(v, x, y, z): v.set(x, y, z, MC + 'decorated_pot[cracked=false,facing=south,waterlogged=false]')
 
 
+PAD = 8                                                          # the margin the foot of a site runs out into
+
+
+def apron(v, pad, floor, level, seed, mounds=lambda x, z: False, stone=rock, soil=SAND, patch=SS):
+    """The foot of a site built on the flat: its ground runs out into the sand in broken rock, with an outline that
+    never follows the rectangle, and goes on down under the sand where the dunes lie lower. level(x, z): the height
+    of the ground of the column it starts from (old coordinates). Moves the whole site pad blocks in x and z."""
+    cols = {(x, z) for x, y, z in v.b}
+    edge = [(x, z) for x, z in cols if any(q not in cols for q in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)))]
+    new = {}
+    for x in range(min(c[0] for c in cols) - pad, max(c[0] for c in cols) + pad + 1):
+        for z in range(min(c[1] for c in cols) - pad, max(c[1] for c in cols) + pad + 1):
+            if (x, z) in cols: continue
+            dist, sx, sz = min((math.hypot(x - a, z - b), a, b) for a, b in edge)
+            reach = 2.5 + (pad - 2.5) * smooth(x + 40, z + 40, 6, seed)     # tongues of rock and bays of sand
+            if dist > reach: continue
+            steep = .45 + 1.3 * smooth(x + 40, z + 40, 4, seed + 2)
+            y = level(sx, sz) - int(dist * steep + 1.6 * smooth(x + 40, z + 40, 3, seed + 4))
+            if dist < reach - 1.5 and mounds(x, z):                          # fallen blocks heaped against the foot
+                heap = smooth(x + 40, z + 40, 3, seed + 6)
+                if heap > .5: y = max(y, floor + int((heap - .5) * 11))
+            if y >= 0: new[(x, z)] = y
+    for (x, z), y in new.items():
+        for yy in range(y): v.set(x, yy, z, stone(x, yy, z))
+        v.set(x, y, z, soil if y <= floor else patch if rnd(seed, x, z) > .3 else stone(x, y, z))
+        if y == floor and rnd(seed, 'scree', x, z) > .93:                    # a loose stone on the sand
+            v.set(x, y + 1, z, SSL % 'bottom' if patch == SS and rnd(seed, 'half', x, z) > .4 else patch)
+    chamfer(v, range(-pad, 80), range(-pad, 80), range(floor + 1, floor + 24))
+    v.b = {(x + pad, y, z + pad): st for (x, y, z), st in v.b.items()}
+    v.nbt = {(x + pad, y, z + pad): n for (x, y, z), n in v.nbt.items()}
+    v.ent = [(x + pad, y, z + pad, t) for x, y, z, t in v.ent]
+
+
 # ---------------------------------------------------------------- Shuloch
 F = 5
 SH_ROOMS = [(4, 8, 10, 14, 'east'), (4, 8, 20, 24, 'east'), (12, 16, 3, 7, 'south'), (23, 27, 3, 7, 'south'),
@@ -288,10 +321,9 @@ def goygoa():
             d = min(x, 31 - x, z, 31 - z) + 2.6 * smooth(x, z, 4, 363) - 1.3
             if d < -0.2: continue
             y = terrace(z, x)
-            if d < 2.4: y = max(F - 1, y - int((2.4 - d) * 2.6))   # the edge falls away in broken rock
             path = 14 <= x <= 16
             garden = d >= 2.4 and not path and smooth(x, z, 5, 365) > .36
-            ground(v, x, z, y, SAND if d < 2.4 else FARM if garden else SS)
+            ground(v, x, z, y, SS if d < 2.4 else FARM if garden else SS)
             if d >= 2.4: clear(v, x, x, y + 1, y + 7, z, z)
     for x in range(32):                                           # the retaining walls of black stone and their coping
         for z in range(1, 32):
@@ -332,6 +364,7 @@ def goygoa():
     for x, z in ((13, 29), (17, 29), (13, 17), (17, 8)):
         y = terrace(z, x)
         v.set(x, y + 1, z, BLACK); v.set(x, y + 2, z, SOUL % 'false')
+    apron(v, PAD, F, lambda x, z: terrace(z, x), 401, mounds=lambda x, z: not (11 <= x <= 19 and z > 24))
     settle(v)
     return v
 
@@ -587,6 +620,7 @@ def citadel():
     for x, y, z in ((23, G + 1, 39), (32, G + 1, 39), (24, G + 2, 26), (31, G + 2, 26), (23, G + 2, 18), (32, G + 2, 22)): mark(v, x, y, z, 'bks_speaker')
     for x, y, z in ((24, G + 14, 19), (32, G + 14, 24)): mark(v, x, y, z, 'bks_speaker')
     mark(v, 15, G + 1, 41, 'bks_wolf'); mark(v, 47, G + 1, 42, 'bks_wolf')
+    apron(v, PAD, G, lambda x, z: G, 421, mounds=lambda x, z: not (23 <= x <= 33 and z > 36))    # the road stays open
     settle(v)
     return v
 

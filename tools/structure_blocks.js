@@ -30,7 +30,7 @@ module.exports = function structure(name) {
   if (buf[0] == 0x1f && buf[1] == 0x8b) buf = zlib.gunzipSync(buf)
   const d = nbt(buf), map = new Map()
   d.blocks.forEach(b => map.set(b.pos.join(), d.palette[b.state].Name))
-  return { size: d.size, at: (x, y, z) => map.get([x, y, z].join()) || null }
+  return { size: d.size, at: (x, y, z) => map.get([x, y, z].join()) || null, entities: d.entities || [] }
 }
 // what a man can stand in
 module.exports.open = name => !name || /^minecraft:(air|cave_air|structure_void|ladder|light|torch|wall_torch|.*carpet|.*banner|.*button|.*_door|.*pressure_plate|chain)$/.test(name)

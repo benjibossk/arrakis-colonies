@@ -11328,5 +11328,13 @@
   "dune.bks.journal.2.1": "Narysowałem labirynt tak, by można było z niego wyjść. Pułapka bez wyjścia niczego nie uczy, a ja czekam na kogoś, kto się uczy.",
   "dune.bks.journal.2.2": "Pokój, który narzucam, to zapieczętowany dzban. Gdy pęknie, pobiegną dalej, niż zdołałbym za nimi pójść.",
   "dune.bks.plan.name": "Plany Cytadeli",
-  "dune.bks.plan.lore": "Schody pod wielką salą, labirynt, jedno jedyne wyjście do lasu."
+  "dune.bks.plan.lore": "Schody pod wielką salą, labirynt, jedno jedyne wyjście do lasu.",
+  "dune.bks.seen.junction": "Junction: lądowisko Gildii i wieża, którą zajęli jej późniejsi panowie.",
+  "dune.bks.seen.ix": "Ix: warsztat ukryty pod ziemią, z nieruchomymi maszynami.",
+  "dune.bks.memory.junction": "Wspomnienie: przed Matres Gildia osadzała tu swoje wielkie statki i kładła zmarłych Nawigatorów pod tymi kamieniami.",
+  "dune.bks.memory.ix": "Wspomnienie: Ix zdobyto od środka. Robotnicy od kadzi powstali, a warsztaty zbrojące Imperium ucichły.",
+  "dune.bks.manifest.name": "Rejestr cumowania",
+  "dune.bks.manifest.lore": "Stanowiska galeonów, płyty kadłuba, przyprawa do zbiorników. Ostatnie wiersze są puste.",
+  "dune.bks.blueprint.name": "Ixański rysunek",
+  "dune.bks.blueprint.lore": "Prasa, nie-komora o dwojgu drzwiach i dopisek: nigdy nie otwierać obu."
 }
