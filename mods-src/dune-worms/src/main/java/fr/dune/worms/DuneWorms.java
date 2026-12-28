@@ -11,7 +11,11 @@ import fr.dune.worms.item.ModItems;
 import fr.dune.worms.network.ShakePayload;
 import fr.dune.worms.network.WakePayload;
 import fr.dune.worms.sound.ModSounds;
+import com.mojang.serialization.MapCodec;
+import fr.dune.worms.water.HeldSpiceModifier;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -24,6 +28,13 @@ public class DuneWorms {
     /** Id of the mod this one replaces: blocks, items and entities saved under it are read as ours. */
     private static final String OLD_MODID = "sandworm_mod";
 
+    private static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
+            DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, MODID);
+
+    static {
+        LOOT_MODIFIERS.register("held_spice", () -> HeldSpiceModifier.CODEC);
+    }
+
     public DuneWorms(IEventBus bus, ModContainer container) {
         ModBlocks.BLOCKS.register(bus);
         ModBlockEntities.BLOCK_ENTITIES.register(bus);
@@ -32,6 +43,7 @@ public class DuneWorms {
         ModSounds.SOUND_EVENTS.register(bus);
         ModAttachments.ATTACHMENTS.register(bus);
         AdvancementTriggerRegistry.TRIGGERS.register(bus);
+        LOOT_MODIFIERS.register(bus);
         bus.addListener(ShakePayload::register);
         bus.addListener(WakePayload::register);
 

@@ -51,6 +51,12 @@ public final class ShieldDecoy {
         return HUMMING.containsKey(GlobalPos.of(level.dimension(), BlockPos.containing(spot.x, spot.y, spot.z)));
     }
 
+    /** The worm has it: the block goes, and the hum with it at once. */
+    public static void swallow(Level level, BlockPos pos) {
+        HUMMING.remove(GlobalPos.of(level.dimension(), pos));
+        level.destroyBlock(pos, false);
+    }
+
     /** Does a decoy hum between min and max blocks (horizontally) of x, z? Asked by the harvest. */
     public static boolean runningBetween(Level level, double x, double z, double min, double max) {
         forget(level.getGameTime());

@@ -201,4 +201,17 @@ if (jdk) {
     console.log(String(execFileSync(bin('java'), ['-cp', out, 'WaterGridCheck'])).trim())
   } finally { fs.rmSync(out, { recursive: true, force: true }) }
 } else console.log('steering not run: no JDK (set JAVA_HOME)')
+// machines: a drill fires no break event, so the loot itself turns to sand inside a held enclosure
+{
+  const res = 'mods-src/dune-worms/src/main/resources/data/'
+  const json = f => JSON.parse(fs.readFileSync(path.join(root, res + f), 'utf8'))
+  assert.deepStrictEqual(json('neoforge/loot_modifiers/global_loot_modifiers.json').entries, ['dune_worms:held_spice'])
+  assert.strictEqual(json('dune_worms/loot_modifiers/held_spice.json').type, 'dune_worms:held_spice')
+  const src = f => fs.readFileSync(path.join(root, 'mods-src/dune-worms/src/main/java/fr/dune/worms/' + f), 'utf8')
+  const mod = src('water/HeldSpiceModifier.java')
+  assert.ok(/SPICE_SAND\.equals/.test(mod) && /!WaterGrid\.closed\(/.test(mod) && /Items\.SAND/.test(mod))
+  assert.ok(/register\("held_spice"/.test(src('DuneWorms.java')) && /LOOT_MODIFIERS\.register\(bus\)/.test(src('DuneWorms.java')))
+  const scripts = path.join(root, 'server/kubejs/server_scripts')
+  assert.ok(fs.readdirSync(scripts).filter(f => f.startsWith('dune_waterline')).every(f => !/NeighborNotify/.test(fs.readFileSync(path.join(scripts, f), 'utf8'))))
+}
 console.log('water barrier: ok')

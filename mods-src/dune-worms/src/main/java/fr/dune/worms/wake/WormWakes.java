@@ -69,6 +69,7 @@ public final class WormWakes {
         double vx, vz;
         int age;
         int fading;
+        boolean story;
 
         Wake(int id, ServerLevel level, WormSize size, int ticks, double distance) {
             this.id = id;
@@ -159,6 +160,12 @@ public final class WormWakes {
         wake.toZ = z;
     }
 
+    /** This wake belongs to a mission: the worm it becomes is tagged, and no lure takes it away. */
+    public static void story(int id) {
+        Wake wake = WAKES.get(id);
+        if (wake != null) wake.story = true;
+    }
+
     public static boolean running(int id) {
         Wake wake = WAKES.get(id);
         return wake != null && wake.fading == 0;
@@ -206,7 +213,7 @@ public final class WormWakes {
                     if (!level.isPositionEntityTicking(at) || sandOnly && !sand(level, at.getX(), at.getZ())) continue;
                     if (!BiomeHelper.isDesertBiome(level, at)) continue;
                     if (WaterGrid.closed(level.dimension().location().toString(), at.getX(), at.getZ())) continue; // never born inside a held canal
-                    if (spawn(level, wake.size, at, prey)) return true;
+                    if (spawn(level, wake.size, at, prey, wake.story)) return true;
                     if (++tries >= 3) break; // refused by the pack, over a colony for instance
                 }
             }
@@ -214,12 +221,13 @@ public final class WormWakes {
         return false;
     }
 
-    private static boolean spawn(ServerLevel level, WormSize size, BlockPos at, ServerPlayer prey) {
+    private static boolean spawn(ServerLevel level, WormSize size, BlockPos at, ServerPlayer prey, boolean story) {
         WormChainEntity worm = new WormChainEntity(ModEntities.WORM_CHAIN.get(), level);
         int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ());
         worm.setWormSize(size);
         worm.moveTo(new Vec3(at.getX() + 0.5, ground - 5 * Math.max(1, size.scale), at.getZ() + 0.5));
         worm.setAggroTargetEntity(prey);
+        if (story) worm.addTag("dune_story");
         worm.arriveSwimming();
         if (!level.addFreshEntity(worm)) return false;
         worm.playSpawnSound();

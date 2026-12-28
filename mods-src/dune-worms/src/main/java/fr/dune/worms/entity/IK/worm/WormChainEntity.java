@@ -58,6 +58,10 @@ public class WormChainEntity extends AbstractWormController {
     private static final int CALM_TICKS = 300;
     private static final double RAGE_SPEED = 1.3;
     private int rageTicks = 0;
+    private static final double GAPE = 2;
+    private static final int PATIENCE = 1200;
+    private Vec3 circled;
+    private int circling;
     /** Ordinal of the {@link WormSize}, or -1 until it is chosen. */
     private static final EntityDataAccessor<Integer> SIZE = SynchedEntityData.defineId(WormChainEntity.class, EntityDataSerializers.INT);
     // speed the distances of the hunt were tuned for
@@ -519,7 +523,8 @@ public class WormChainEntity extends AbstractWormController {
                 if(head == null) return;
                 if(thumperTarget != null) {
                     BlockPos thumperBPos = BlockPos.containing(thumperTarget.x, thumperTarget.y, thumperTarget.z);
-                    if (this.head.isColliding(thumperBPos, this.level().getBlockState(thumperBPos))) {
+                    if (ShieldDecoy.humming(this.level(), thumperTarget)) swallowDecoy(thumperBPos);
+                    else if (this.head.isColliding(thumperBPos, this.level().getBlockState(thumperBPos))) {
                         this.level().destroyBlock(thumperBPos, false);
                     }
                 }
@@ -607,7 +612,7 @@ public class WormChainEntity extends AbstractWormController {
 
     /** A shield humming under the sand (fr.dune.worms.decoy): the worm comes for it, enraged, whoever is there. */
     public boolean provoke(Vec3 spot) {
-        if (mounted || escaping) return false;
+        if (mounted || escaping || scripted()) return false;
         if (!isDrawnTo(spot)) {
             // already on another lure: that one keeps it
             if (thumperTarget != null && ShieldDecoy.humming(level(), thumperTarget)) return false;
@@ -619,6 +624,28 @@ public class WormChainEntity extends AbstractWormController {
         rageTicks = CALM_TICKS;
         noTargetEscapeTimer = 0;
         return true;
+    }
+
+    /** Called up by the pack for a mission or a scene (tag dune_...): no lure takes it away. */
+    public boolean scripted() {
+        for (String tag : getTags()) if (tag.startsWith("dune_")) return true;
+        return false;
+    }
+
+    /**
+     * The mouth takes a buried lure from a few blocks off: it is one block wide and the worm does not steer that finely.
+     * A worm that circles it without ever touching takes it all the same after a minute, once close.
+     */
+    private void swallowDecoy(BlockPos decoy) {
+        Vec3 spot = decoy.getCenter();
+        if (!spot.equals(circled)) {
+            circled = spot;
+            circling = 0;
+        }
+        boolean near = head.position().subtract(spot).horizontalDistance() <= 2.5 * stride();
+        if (head.getBoundingBox().inflate(GAPE).contains(spot) || ++circling > PATIENCE && near) {
+            ShieldDecoy.swallow(level(), decoy);
+        }
     }
 
     public boolean isDrawnTo(Vec3 spot) {

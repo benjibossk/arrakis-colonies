@@ -102,6 +102,23 @@ assert.ok(/WaterGrid\.closed\(/.test(decoy) && /arriveSwimming\(\)/.test(decoy),
 assert.ok(/dcyBetween\(/.test(file('server/kubejs/server_scripts/dune_harvest.js')), 'the harvest counts a lure')
 assert.ok(/create\('dune:shield_decoy'\)/.test(file('server/kubejs/startup_scripts/dune_lure_items.js')))
 
+// no lure takes away a worm called for a mission or a scene
+assert.ok(/public boolean provoke\(Vec3 spot\) \{\s*if \(mounted \|\| escaping \|\| scripted\(\)\) return false;/.test(worm), 'a scripted worm refuses the lure')
+assert.ok(/tag\.startsWith\("dune_"\)/.test(worm))
+assert.ok(/Tags:\["dune_young"/.test(file('server/kubejs/server_scripts/dune_agony.js')), 'the young maker is tagged')
+const wakes = file(J + 'wake/WormWakes.java')
+assert.ok(/if \(story\) worm\.addTag\("dune_story"\)/.test(wakes), 'a story wake tags its worm')
+assert.ok(/duneWakes\.story\(run\.id\)/.test(file('server/kubejs/server_scripts/dune_wormsign.js')))
+for (const [f, n] of [['dune_crossing', 1], ['dune_presage', 3]]) {
+  const calls = file(`server/kubejs/server_scripts/${f}.js`).match(/callWorm\([^)]*\)/g)
+  assert.strictEqual(calls.length, n, f)
+  assert.ok(calls.every(c => /false, true\)$/.test(c)), f + ': every mission call is a story call')
+}
+// the mouth reaches a buried lure, and only then does the block go
+assert.ok(/if \(ShieldDecoy\.humming\(this\.level\(\), thumperTarget\)\) swallowDecoy\(thumperBPos\);/.test(worm))
+assert.ok(/getBoundingBox\(\)\.inflate\(GAPE\)\.contains\(spot\) \|\| \+\+circling > PATIENCE && near/.test(worm), 'taken from a few blocks off, or after a minute of circling')
+assert.ok(/HUMMING\.remove\([^;]*\);\s*level\.destroyBlock\(pos, false\)/.test(decoy), 'the hum stops with the block')
+
 const used = [...new Set((file('server/kubejs/server_scripts/dune_lure.js').match(/'dcy\.[a-z_]+'/g) || []).map(s => 'dune.' + s.slice(1, -1)))]
 assert.strictEqual(used.length, 8)
 const langs = fs.readdirSync(path.join(root, 'server/kubejs/assets/dune/lang'))
