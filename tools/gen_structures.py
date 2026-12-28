@@ -84,11 +84,15 @@ SETS = {
     'wallach_school': ({'wallach_school': 1}, 26, 12, 51017, {}, (38, 14, 64)),
     'wallach_domes': ({'wallach_domes': 1}, 30, 13, 51022, {'wallach_school': 8}, (44, 12, 64)),
 }
-def spread(sp, sep, salt, clear, ground):
+# The places seated by their real ground (ClearOfPlacement.Footprint): (width, depth of the template, then x1, z1, x2, z2 of the
+# part that stands on it, as saved). Only sets that hold nothing published elsewhere: it moves the sites of chunks not generated yet.
+FOOTPRINT = {}
+def spread(sp, sep, salt, clear, ground, foot=None):
     # our own placement (mods-src/dune-creatures): the vanilla one can stay clear of a single set only, and builds on any slope
     r, rise, low = ground
     return {'type': 'dune_creatures:clear_of', 'spacing': sp, 'separation': sep, 'salt': salt, **({'clear_of': [{'set': f'dune:{k}', 'chunks': n} for k, n in clear.items()]} if clear else {}),
-            'ground': {'radius': r, 'max_rise': rise, 'min_y': low}}
+            'ground': {'radius': r, 'max_rise': rise, 'min_y': low,
+                       **({'footprint': dict(zip(('width', 'depth', 'x1', 'z1', 'x2', 'z2'), foot))} if foot else {})}}
 for name, tpl, biomes, adapt in S:
     if name in RING or name in SOUGHT: w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})  # looked up by the scripts
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
@@ -116,6 +120,6 @@ for name, (distance, salt, clear, ground) in SEATS.items():
     w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}], 'placement': {'type': 'dune_creatures:one_site',
         'distance': distance, 'salt': salt, 'clear_of': [{'set': f'dune:{k}', 'chunks': n} for k, n in clear.items()], 'ground': {'radius': r, 'max_rise': rise, 'min_y': low}}})
 for name, (who, sp, sep, salt, clear, ground) in SETS.items():
-    w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{k}', 'weight': n} for k, n in who.items()], 'placement': spread(sp, sep, salt, clear, ground)})
+    w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{k}', 'weight': n} for k, n in who.items()], 'placement': spread(sp, sep, salt, clear, ground, FOOTPRINT.get(name))})
 assert sorted([k for v in SETS.values() for k in v[0]] + list(RING) + list(SEATS)) == sorted(x[0] for x in S), 'every structure needs one set'
 print('ok')
