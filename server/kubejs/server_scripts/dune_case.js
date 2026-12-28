@@ -337,7 +337,8 @@ function cseWin(s, num) {
   there.forEach(q => { st.cards[cseId(q)] = Math.min(CASE.campaigns, (st.cards[cseId(q)] || 0) + 1); q.tell(TR('case.card').color('green')) })
   cseSave(s, st)
 }
-EntityEvents.death(DUEL_TYPE, e => {
+// (the type is written out: dune_duel.js, which names it DUEL_TYPE, loads after this script)
+EntityEvents.death('minecolonies:camppirate', e => {
   let tags = e.entity.getTags()
   if (tags.contains('cse_cap') != true) return
   let s = e.server, st = cseLoad(s), run = st.runs.find(r => tags.contains('cse' + r.num) == true)

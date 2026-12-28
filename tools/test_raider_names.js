@@ -33,7 +33,7 @@ const added = src => {
   return out
 }
 // where a raider is called, and how many times in each script
-const PLACES = { 'dune_boss.js': 1, 'dune_camps.js': 2, 'dune_champions.js': 1, 'dune_duel.js': 1, 'dune_enfeil.js': 1, 'dune_imperium.js': 1 }
+const PLACES = { 'dune_boss.js': 1, 'dune_camps.js': 2, 'dune_case.js': 1, 'dune_champions.js': 1, 'dune_duel.js': 1, 'dune_enfeil.js': 1, 'dune_imperium.js': 1 }
 const RAIDER = /summon (?:minecolonies:|\$\{DUEL_TYPE\})/g
 
 function names(src) {
