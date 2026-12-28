@@ -108,12 +108,19 @@ function cseNewRun(s, st, p, site, test) {
   let team = joueurs(s).filter(q => cseId(q) != cseId(p) && !cseRunOf(st, q) && String(q.level.dimension) == String(p.level.dimension) && Math.hypot(q.x - p.x, q.z - p.z) <= 16)
   return { num: st.num, owner: cseId(p), m: [cseId(p)].concat(team.map(cseId)), dim: String(p.level.dimension), x0: site.x0, z0: site.z0, ys: site.ys, marks: [], npcs: [], test: test, at: Date.now(), born: Date.now() }
 }
-function cseGo(s, p, seed) {
+// an operator's trial: that seed, that campaign (the Face Dancer from the second, no declared weapon from the third)
+function cseTest(c, seed, n) {
+  let p = c.source.player
+  if (!p) return 0
+  p.server.scheduleInTicks(1, () => { let st = cseLoad(p.server); delete st.camps[cseId(p)]; cseSave(p.server, st); cseGo(p.server, p, seed, n) })
+  return 1
+}
+function cseGo(s, p, seed, num) {
   let st = cseLoad(s), id = cseId(p), test = seed !== null
   if (cseRunOf(st, p)) { cseCard(s, p); return }
   // a campaign begun by an operator's test pays nothing, and goes as soon as the cases are open for good
   let camp = st.camps[id]
-  if (test) camp = Object.assign(caseCampaign(1, seed), { test: true })
+  if (test) camp = Object.assign(caseCampaign(Math.max(1, Math.min(CASE.campaigns, num || 1)), seed), { test: true })
   else if (!st.open && !(camp && camp.test)) { cseNo(p, 'closed'); return }
   else if (camp && camp.test && st.open) camp = null
   if (camp && camp.test) test = true
@@ -502,12 +509,8 @@ ServerEvents.commandRegistry(e => {
     .then(C.literal('drop').executes(later((s, p) => cseDrop(s, p, false))).then(C.literal('sure').executes(later((s, p) => cseDrop(s, p, true)))))
     .then(C.literal('on').requires(op).executes(later((s, p) => cseSwitch(s, p, true))))
     .then(C.literal('off').requires(op).executes(later((s, p) => cseSwitch(s, p, false))))
-    .then(C.literal('test').requires(op).then(C.argument('seed', A.INTEGER.create(e)).executes(c => {
-      let p = c.source.player, seed = A.INTEGER.getResult(c, 'seed')
-      if (!p) return 0
-      p.server.scheduleInTicks(1, () => { let st = cseLoad(p.server); delete st.camps[cseId(p)]; cseSave(p.server, st); cseGo(p.server, p, seed) })
-      return 1
-    })))
+    .then(C.literal('test').requires(op).then(C.argument('seed', A.INTEGER.create(e)).executes(c => cseTest(c, A.INTEGER.getResult(c, 'seed'), 1))
+      .then(C.argument('campaign', A.INTEGER.create(e)).executes(c => cseTest(c, A.INTEGER.getResult(c, 'seed'), A.INTEGER.getResult(c, 'campaign'))))))
     .then(C.literal('reveal').requires(op).executes(later(cseReveal)))
     // for the tests: every yard goes and all may be paid again
     .then(C.literal('reset').requires(op).executes(later((s, p) => {

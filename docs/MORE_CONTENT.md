@@ -1337,22 +1337,38 @@ Known limits: a piston or another mod can still move a block of a fort. `answer`
 
 ## The drawn cases (built)
 
-Addition 4, first slice. `/dune_case`, closed until an operator writes `/dune_case on`. Rules in `dune_case_engine.js`,
-game side in `dune_case.js`, tests in `tools/test_case.js` and `tools/test_case_game.js` (a false server). **Not yet tried in the game.**
+Addition 4. `/dune_case`, closed until an operator writes `/dune_case on`. Rules in `dune_case_engine.js` and
+`dune_assassins_engine.js`, game side in `dune_case.js` and `dune_assassins.js`, tests in `tools/test_case.js`,
+`tools/test_assassins.js` and `tools/test_case_game.js` (a false server). **Not yet tried in the game.**
 
-**What is built.** A yard on open sand with six people of the household and six traces. Each look, question or guard costs
-hours out of nine. The player accuses, turns or follows; a wrong choice lets the act land (a short weakness, less pay).
-The enemy keeps one motive and one favourite means through the three cases, which can be proved and then guarded against.
-Then the hunt: the hiding place follows from the means, three ways out, a captain who escapes if two stay open. Four
-campaigns, one per era, each paid once per player.
+**What is built.**
+- *A case:* a yard on open sand with six people of the household and six traces, nine hours to spend. Each person has a
+  secret, drawn out with the right lever (coin, shelter or silence, one try): an alibi, a planted trace named, two more
+  hours, a move ruled out, or only a shame. From the second campaign, one case of the three has a Face Dancer as traitor:
+  accused without having been unmasked (two hours), he slips away and the case pays half.
+- *The act:* a move which no guard stops is met by hand. Weigh the loads (cargo, gift, which is then carried 24 blocks
+  away), find the dish or the door from the clues (poison, blade), or find the hiding place by light and sound (hostage,
+  seeker, after 8 seconds of standing still). One try. The traitor taken and a work or card of the town remove wrong answers.
+- *Judgement:* accuse, turn or follow. A wrong accusation leaves a grudge: that servant may return and keep silent until
+  amends are made. A turned agent tells the enemy's next war moves for the rest of the era (`/dune_case warning`).
+- *Campaigns:* one per era 1 to 4, three cases, then the hunt (hiding place, three exits, a captain who escapes if two stay
+  open). Piter de Vries in the first, then an unnamed twisted Mentat. From the third the class of weapon is not declared.
+- *Our turn:* between cases, a false report, a bribe or a changed delivery, once each per campaign, 30 solari. Only right
+  knowledge of the enemy wins: an advantage in the cases and 4 points off his war gauge.
+- *What lasts:* a card of the town per habit foiled (taster, detector, double guard, ledger; the first two also work
+  outside the cases), three works looked at once on request (alarm wire, safe room, detector), and the next opponent
+  never uses the same favourite means twice running.
 
-**Differences from the text above.** The enemy is an unnamed Master of Assassins, without the book character. Six moves in
-three classes, not five with an answer each: an act is stopped by a guard or by the right judgement, not by its own
-play. No secrets per person, no Face Dancer, no lasting card for the town (the card adds an hour to later cases), no
-attack of our own on the enemy, no places of the books: the yard is drawn wherever the player stands.
+A case opened before this change keeps its old rules to its end.
 
-**Hours, a guess and not a measure.** 5 to 10 minutes a case and 5 a hunt: **1 to 2 hours** for the four campaigns, against
-20.5 in the forecast. Replaying pays nothing.
+**Differences from the text above.** Six moves in three classes, not five: the answers are played as the three puzzles
+above, without a live seeker drone or a hostage to escort. Six people, no timetables. The character Piter de Vries only
+has his name in the notice. None of the places of the books: the yard is drawn wherever the player stands. The Face
+Dancer is not in the first campaign. No Ghanima gift as an item.
+
+**Hours, a guess and not a measure.** 8 to 15 minutes a case (12 cases), 5 to 8 a hunt (4), 15 to 45 for the three works,
+about 5 for our turn: **2.3 to 4.4 hours** for the four campaigns, against 20.5 in the forecast. Replaying pays nothing.
+Closing the gap needs more kinds of cases and plays, not longer ones.
 
 ## The ladder of blades (built)
 

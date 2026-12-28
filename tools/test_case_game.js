@@ -355,7 +355,8 @@ function play2(defect) {
   assert(!g.cseHolds(p, 'nothing'))
   set(c => { c.runs = [{ owner: 'x', m: ['x'], marks: [], npcs: [], x0: 0, z0: 0, dim: 'dune:arrakis', at: Date.now(), ys: [], case: {} }, { owner: 'y', m: ['y'], marks: [], npcs: [], x0: 0, z0: 0, dim: 'dune:arrakis', at: Date.now(), ys: [], case: {} }] })
   p.x = 1000; p.z = 1000; p.told = []; g.cseGo(s, p, null); assert(told('case.no.busy'))
-  set(c => { c.runs = [] })
+  set(c => { c.runs = []; c.camps = {} })
+  g.cseGo(s, p, 5, 3); assert(Object.values(g.cseLoad(s).camps).some(c => c.n == 3 && c.test), 'a trial of the third campaign')
   assert.deepStrictEqual(w.bad, [])
 }
 
@@ -375,7 +376,7 @@ const way = x => paths.filter(q => q[0] == x)[0]
   'dune_case place stable', 'dune_case post 3', 'dune_case strike', 'dune_case drop sure',
   'dune_case press 2 shelter', 'dune_case unmask 5', 'dune_case amends 0', 'dune_case answer 6', 'dune_case still', 'dune_case away', 'dune_case warning',
   'dune_case ours report gift', 'dune_case ours bribe fear', 'dune_case ours delivery cistern', 'dune_case work', 'dune_case work room'].forEach(x => assert(way(x) && !way(x)[1], x))
-;['dune_case on', 'dune_case off', 'dune_case test seed', 'dune_case reveal', 'dune_case reset', 'dune_case times'].forEach(x => assert(way(x) && way(x)[1], 'operators only: ' + x))
+;['dune_case on', 'dune_case off', 'dune_case test seed', 'dune_case test seed campaign', 'dune_case reveal', 'dune_case reset', 'dune_case times'].forEach(x => assert(way(x) && way(x)[1], 'operators only: ' + x))
 
 // defects put back: the checks must see them
 ;[['paid twice', 'cseReward = (s, st, players, key, solari) => players.forEach(q => s.runCommandSilent(`give ${q.username} dune:solari ${solari || 0}`))'],
