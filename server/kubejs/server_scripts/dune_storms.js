@@ -217,6 +217,8 @@ function deepSeek(server, lvl, site) {
   if (players.length == 0) return false
   let others = deepSites(server).slice(), harv = harvSite(server)
   if (harv != null) others.push(harv)
+  let lease = typeof sprSite == 'function' ? sprSite(server) : null   // dune_spr.js
+  if (lease != null) others.push(lease)
   site.t++
   let b = deepBox(site), src = lvl.getChunkSource(), looks = 0
   // Reading a biome costs next to nothing, a height does not: many draws, few looks at the relief
@@ -226,6 +228,11 @@ function deepSeek(server, lvl, site) {
     let a = Math.random() * Math.PI * 2
     let d = site.near ? 250 + Math.random() * (reach - 250) : 600 + Math.random() * (site.t > 20 ? 4400 : 1900)
     let x = Math.floor(p.x + Math.cos(a) * d - b.w / 2), z = Math.floor(p.z + Math.sin(a) * d - b.l / 2)
+    if (site.at) {                      // a chosen field (dune_spr.js): around that point, wider when it will not do
+      let r = Math.sqrt(Math.random()) * site.at.r * (site.t > 20 ? 3 : 1)
+      x = Math.floor(site.at.x + Math.cos(a) * r - b.w / 2)
+      z = Math.floor(site.at.z + Math.sin(a) * r - b.l / 2)
+    }
     if (Math.abs(p.x) > 1e7) break      // still in the hold space of a ship
     if (!deepBiome(lvl, x, z) || !deepBiome(lvl, x + b.w, z + b.l)) continue
     // no harvest on green land (dune_green.js)
