@@ -93,6 +93,73 @@ def mountain(v):
     settle(v)
 
 
+# the south face, by slices of columns: (first x, last x, [(low y, high y, blocks forward (+) or back (-))])
+PROFILE = [(0, 3, [(10, 14, -2), (15, TOP, -4)]), (4, 8, [(11, 12, 1), (13, 17, -3)]), (9, 13, [(6, 9, -1), (14, 15, 2), (16, TOP, -2)]),
+           (14, 22, [(10, 10, 1), (11, 14, -2), (15, 16, 2), (17, TOP, -3)]), (23, 27, [(12, 13, -2), (14, TOP, -5)]),
+           (28, 33, [(8, 9, -2), (11, 13, 1), (14, TOP, -2)]), (34, 39, [(6, 10, 1), (11, TOP, -3)])]
+# blind openings, lived in once: (x1, x2, y1, y2, depth); none reaches a room
+ALCOVES = [(16, 19, 11, 13, 3), (10, 11, 10, 12, 2), (25, 26, 9, 10, 2), (30, 31, 16, 17, 2), (36, 36, 8, 9, 2), (6, 6, 14, 15, 2)]
+HEAPS = [(27, 25, 3.4, 3), (32, 23, 3, 2), (1, 21, 3, 3), (14, 25, 2.2, 2), (38, 23, 2.6, 2)]
+# two spurs run out from the face, the door and the cistern lie in the bays between them: (middle x, half width, top y, last z)
+SPURS = [(26.5, 2.6, 18, 29), (13.5, 1.8, 14, 27), (1.5, 2.5, 12, 26)]
+BACK = 19                                                   # behind this row lie the rooms: the face never goes further in
+
+
+def front(v, x, y):
+    """The southmost rock of the column at this height."""
+    return max((z for z in range(32) if v.b.get((x, y, z), AIR) != AIR), default=-1)
+
+
+def south_face(v):
+    """Breaks the face: setbacks, overhanging beds, blind openings at several heights, heaps of fallen stone."""
+    base = {x: front(v, x, H) for x in range(40)}
+    for x0, x1, slices in PROFILE:
+        for x in range(x0, x1 + 1):
+            if base[x] < BACK: continue
+            wave = int(2.6 * smooth(x, 0, 4, 201)) - 1          # the beds rise and fall along the face
+            for low, high, off in slices:
+                off += int(3 * smooth(x, low, 3, 203)) - 1 if abs(off) > 1 else 0
+                for y in range(low + wave, min(high + wave, TOP) + 1):
+                    z0 = front(v, x, y)
+                    if z0 < 0: continue
+                    if off < 0:
+                        for z in range(max(BACK, base[x] + off) + 1, z0 + 1): v.rm(x, y, z)
+                    else:
+                        for z in range(z0 + 1, min(31, z0 + off) + 1):
+                            if not pool_ground(x, z): v.set(x, y, z, PALE if y % 5 else BAND)
+    for cx, half, top, last in SPURS:
+        for x in range(max(0, int(cx - half)), int(cx + half) + 1):
+            z0 = base.get(x, -1)
+            if z0 < BACK: continue
+            tall = top - int(3 * abs(x - cx) + 3 * rnd('spur', x))
+            for y in range(H, tall + 1):
+                reach = z0 + (last - z0) * (1 - (max(0, y - H) / max(1, tall - H)) ** 1.6) - 1.5 * (y % 6 == 0) + rnd('knob', x, y)
+                for z in range(front(v, x, y) + 1 if front(v, x, y) >= 0 else z0, int(reach) + 1):
+                    if z < 32 and not pool_ground(x, z): v.set(x, y, z, BAND if y % 6 == 5 else PALE)
+            for z in range(z0, last + 1):
+                if not pool_ground(x, z) and v.b.get((x, H, z), AIR) != AIR:
+                    for y in range(F + 1): v.put(x, y, z, PALE)
+    for x1, x2, y1, y2, depth in ALCOVES:
+        z0 = min(front(v, x, y) for x in range(x1, x2 + 1) for y in range(y1 - 1, y2 + 2))
+        deep = max(BACK, z0 - depth + 1)
+        for x in range(x1, x2 + 1):
+            for z in range(deep, 32):
+                for y in range(y1, y2 + 1): v.rm(x, y, z)
+            for y in range(y1, y2 + 1): v.set(x, y, deep - 1, DARK)
+            for z in range(deep, z0 + 1): v.set(x, y1 - 1, z, FOOTING)
+            v.set(x, y2 + 1, z0, BAND)                              # its lintel
+        v.set(x1, y1, deep, SOUL % 'false')
+    for x in (17, 18, 19): v.set(x, 11, front(v, x, 10), railing('south'))
+    for cx, cz, r, top in HEAPS:
+        for x in range(max(0, int(cx - r)), min(39, int(cx + r)) + 1):
+            for z in range(int(cz - r), min(31, int(cz + r)) + 1):
+                n = int(top * (1 - ((x - cx) ** 2 + (z - cz) ** 2) ** .5 / r) + 2 * rnd('fall', x, z))
+                if n < 1 or pool_ground(x, z) or 15 <= x <= 24 and z >= 20: continue
+                for y in range(F + 1): v.put(x, y, z, PALE)
+                for y in range(F + 1, F + 1 + n): v.put(x, y, z, BAND if rnd('lump', x, y, z) > .85 else PALE)
+    settle(v)
+
+
 def cut(v, x1, x2, y1, y2, z1, z2): box(v, x1, x2, y1, y2, z1, z2, AIR)
 
 
@@ -227,6 +294,7 @@ def pipe(a='north', b='south'):
 def sietch_jacurutu():
     v = V()
     mountain(v)
+    south_face(v)
     hall(v); trial(v); depot(v); entry(v); cistern(v)
     return v
 
