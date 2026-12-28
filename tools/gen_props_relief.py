@@ -330,7 +330,7 @@ def paracompass():
     p.box(5.8, 1.2, 16.2, 10.2, 1.6, 18.8, 'ink', lift)
     shown(p, (62, 0, 0), ground=.45, fixed=(0, .9), third=((0, 180, 0), (0, 2.5, 1.5), .45),
           first=((35, 0, 0), (0, 3, 0), .45), head=((0, 0, 0), (0, 14, 0), .6))
-    p.display['fixed'] = {'rotation': [-90, 180, 0], 'scale': [.8] * 3}
+    p.display['fixed'] = {'rotation': [-90, 180, 0], 'translation': [0, 0, -5.6], 'scale': [.8] * 3}   # in front of the back of the frame
     return p
 
 

@@ -143,7 +143,7 @@ def water_measure_wall():
         p.box(x, 1.1, 11.4, x + .6, 2.6, 14, 'kitbrass')
     p.display = {'gui': {'rotation': [20, 200, 0], 'translation': [0, -2, 0], 'scale': [.55] * 3},
                  'ground': {'translation': [0, 3, 0], 'scale': [.3] * 3},
-                 'fixed': {'rotation': [0, 0, 0], 'translation': [0, -2, 0], 'scale': [.6] * 3},
+                 'fixed': {'rotation': [0, 0, 0], 'translation': [0, -2, -4], 'scale': [.6] * 3},
                  'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [.3] * 3},
                  'firstperson_righthand': {'rotation': [0, 225, 0], 'scale': [.35] * 3}}
     return p
