@@ -11162,5 +11162,10 @@
   "dune.trl.wind.s": "南",
   "dune.trl.wind.sw": "南西",
   "dune.trl.wind.w": "西",
-  "dune.trl.wind.nw": "北西"
+  "dune.trl.wind.nw": "北西",
+  "dune.trl.button.funeral": "[戦死者を弔う]",
+  "dune.trl.funeral.words": "あなたは死体蒸留器の前で%sの名を唱えた。水は失われず、部族は忘れない。",
+  "dune.trl.funeral.rings": "水はあなたのものとして数えられた：水の指輪%s個。",
+  "dune.trl.no.mourned": "弔いを待つ戦死者はいません。",
+  "dune.trl.no.still": "シエチの死体蒸留器のそばに立ってください。"
 }

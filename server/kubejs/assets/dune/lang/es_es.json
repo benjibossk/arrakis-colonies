@@ -11162,5 +11162,10 @@
   "dune.trl.wind.s": "sur",
   "dune.trl.wind.sw": "suroeste",
   "dune.trl.wind.w": "oeste",
-  "dune.trl.wind.nw": "noroeste"
+  "dune.trl.wind.nw": "noroeste",
+  "dune.trl.button.funeral": "[Rendir los ritos a sus muertos]",
+  "dune.trl.funeral.words": "Pronuncia el nombre de %s ante el destilador mortuorio. No se pierde agua: la tribu recuerda.",
+  "dune.trl.funeral.rings": "El agua se le cuenta a usted: %s anillos de agua.",
+  "dune.trl.no.mourned": "Ninguno de sus muertos espera ritos.",
+  "dune.trl.no.still": "Sitúese junto al destilador mortuorio de un sietch."
 }

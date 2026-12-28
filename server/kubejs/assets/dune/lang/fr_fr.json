@@ -11162,5 +11162,10 @@
   "dune.trl.wind.s": "sud",
   "dune.trl.wind.sw": "sud-ouest",
   "dune.trl.wind.w": "ouest",
-  "dune.trl.wind.nw": "nord-ouest"
+  "dune.trl.wind.nw": "nord-ouest",
+  "dune.trl.button.funeral": "[Rendre les rites à vos morts]",
+  "dune.trl.funeral.words": "Vous prononcez le nom de %s devant l'alambic des morts. Aucune eau n'est perdue : la tribu se souvient.",
+  "dune.trl.funeral.rings": "L'eau vous est comptée : %s anneaux d'eau.",
+  "dune.trl.no.mourned": "Aucun de vos morts n'attend de rites.",
+  "dune.trl.no.still": "Placez-vous près de l'alambic des morts d'un sietch."
 }

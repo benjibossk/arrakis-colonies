@@ -11162,5 +11162,10 @@
   "dune.trl.wind.s": "na południe",
   "dune.trl.wind.sw": "na południowy zachód",
   "dune.trl.wind.w": "na zachód",
-  "dune.trl.wind.nw": "na północny zachód"
+  "dune.trl.wind.nw": "na północny zachód",
+  "dune.trl.button.funeral": "[Pożegnaj poległych]",
+  "dune.trl.funeral.words": "Wypowiadacie imię %s przed trupim destylatorem. Woda nie ginie: plemię pamięta.",
+  "dune.trl.funeral.rings": "Woda zostaje wam policzona: pierścienie wody: %s.",
+  "dune.trl.no.mourned": "Nikt z waszych poległych nie czeka na pożegnanie.",
+  "dune.trl.no.still": "Stańcie przy trupim destylatorze w siczy."
 }

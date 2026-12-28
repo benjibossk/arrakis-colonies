@@ -115,6 +115,7 @@ function trlShow(s, p) {
     row.push(dvButton('trl.button.drop', 'red', '/dune_trail drop'))
     dvTellraw(s, p, row)
   }
+  if (trlPending(s, st, who)) dvTellraw(s, p, [dvButton('trl.button.funeral', 'aqua', '/dune_trail funeral')])
   if (st.walk[who]) dvTellraw(s, p, [dvButton('trl.button.stop', 'gray', '/dune_trail stop')])
   let others = st.trails.filter(t => t.phase === 'open' && (t.by !== who || st.test)).slice(-8)
   if (!others.length) trlTell(p, 'gray', 'none')
@@ -215,6 +216,38 @@ function trlStop(s, p) {
   delete st.walk[trlId(p)]
   trlSave(s)
   trlTell(p, 'gray', 'stopped')
+}
+
+// ---------- the rites of a fallen companion ----------
+// the named men are those of dune_veteran.js, only read: who has been mourned is kept in this save
+const trlPending = (s, st, who) => typeof vetGet == 'function' ? trlMourn(st, who, vetOf(vetGet(s), who)) : null
+// called by the card of the company (dune_veteran.js)
+function trlFuneralRow(s, p, row) {
+  let st = trlLoad(s)
+  if (st.on && trlPending(s, st, trlId(p))) row.push(' ', dvButton('trl.button.funeral', 'aqua', '/dune_trail funeral'))
+}
+function trlByStill(p) {
+  let at = trlFeet(p)
+  for (let dx = -6; dx <= 6; dx++)
+    for (let dz = -6; dz <= 6; dz++)
+      for (let dy = -3; dy <= 3; dy++)
+        if (String(p.level.getBlock(at[0] + dx, at[1] + dy, at[2] + dz).id) === 'dune:death_still') return true
+  return false
+}
+function trlFuneral(s, p) {
+  if (trlShut(s, p)) return
+  let st = trlLoad(s), who = trlId(p), man = trlPending(s, st, who)
+  // the still takes nothing from a Harkonnen or an imperial (dune_deathstill.js)
+  if (STILL.refuse.indexOf(String(getFaction(p))) >= 0) { p.tell(TR('still.refused').color('red')); return }
+  if (!man) { trlTell(p, 'gray', 'no.mourned'); return }
+  if (!p.isAlive() || !trlByStill(p)) { trlTell(p, 'red', 'no.still'); return }
+  // written down before the rings are given: once a man, whatever happens
+  trlMourned(st, who, man.id)
+  trlSave(s)
+  p.give(Item.of('dune:water_ring', TRL.rings))
+  trlTell(p, 'aqua', 'funeral.words', vetCalled(man))
+  trlTell(p, 'gold', 'funeral.rings', String(TRL.rings))
+  s.runCommandSilent(`execute in ${p.level.dimension} run particle minecraft:falling_water ${p.x} ${p.y + 1.5} ${p.z} 0.4 0.3 0.4 0 25`)
 }
 
 // ---------- the second ----------
@@ -318,7 +351,7 @@ ServerEvents.commandRegistry(e => {
     return 1
   }
   const root = C.literal('dune_trail').executes(later(trlShow))
-  const acts = { new: trlNewTrail, cache: trlAskCache, walk: trlWalkOwn, drop: trlDrop, fremen: trlAskFremen, stop: trlStop }
+  const acts = { new: trlNewTrail, cache: trlAskCache, walk: trlWalkOwn, drop: trlDrop, fremen: trlAskFremen, stop: trlStop, funeral: trlFuneral }
   Object.keys(acts).forEach(k => root.then(C.literal(k).executes(later(acts[k]))))
   const sign = C.literal('sign')
   TRL_WORDS.forEach(w => sign.then(C.literal(w).executes(later((s, p) => trlPutSign(s, p, w)))))

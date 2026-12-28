@@ -11162,5 +11162,10 @@
   "dune.trl.wind.s": "south",
   "dune.trl.wind.sw": "south-west",
   "dune.trl.wind.w": "west",
-  "dune.trl.wind.nw": "north-west"
+  "dune.trl.wind.nw": "north-west",
+  "dune.trl.button.funeral": "[Give your dead their rites]",
+  "dune.trl.funeral.words": "You speak the name of %s before the death-still. No water is lost: the tribe remembers.",
+  "dune.trl.funeral.rings": "The water is counted to you: %s water rings.",
+  "dune.trl.no.mourned": "None of your dead is waiting for rites.",
+  "dune.trl.no.still": "Stand beside a death-still of a sietch."
 }

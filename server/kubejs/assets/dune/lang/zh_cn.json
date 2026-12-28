@@ -11162,5 +11162,10 @@
   "dune.trl.wind.s": "南",
   "dune.trl.wind.sw": "西南",
   "dune.trl.wind.w": "西",
-  "dune.trl.wind.nw": "西北"
+  "dune.trl.wind.nw": "西北",
+  "dune.trl.button.funeral": "[为阵亡者举行葬仪]",
+  "dune.trl.funeral.words": "你在亡者蒸馏器前念出%s的名字。水不会白流，部落会记得。",
+  "dune.trl.funeral.rings": "这份水记在你名下：水环 %s 枚。",
+  "dune.trl.no.mourned": "没有等待葬仪的阵亡者。",
+  "dune.trl.no.still": "请站到穴地的亡者蒸馏器旁。"
 }

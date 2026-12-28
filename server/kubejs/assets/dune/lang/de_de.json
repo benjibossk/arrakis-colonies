@@ -11162,5 +11162,10 @@
   "dune.trl.wind.s": "Süden",
   "dune.trl.wind.sw": "Südwesten",
   "dune.trl.wind.w": "Westen",
-  "dune.trl.wind.nw": "Nordwesten"
+  "dune.trl.wind.nw": "Nordwesten",
+  "dune.trl.button.funeral": "[Den Toten die Riten erweisen]",
+  "dune.trl.funeral.words": "Ihr sprecht den Namen %s vor der Totenbrennblase. Kein Wasser geht verloren: Der Stamm erinnert sich.",
+  "dune.trl.funeral.rings": "Das Wasser wird Euch angerechnet: %s Wasserringe.",
+  "dune.trl.no.mourned": "Keiner Eurer Toten wartet auf Riten.",
+  "dune.trl.no.still": "Stellt Euch neben die Totenbrennblase eines Sietch."
 }

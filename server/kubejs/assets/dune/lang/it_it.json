@@ -11162,5 +11162,10 @@
   "dune.trl.wind.s": "sud",
   "dune.trl.wind.sw": "sud-ovest",
   "dune.trl.wind.w": "ovest",
-  "dune.trl.wind.nw": "nord-ovest"
+  "dune.trl.wind.nw": "nord-ovest",
+  "dune.trl.button.funeral": "[Rendere i riti ai vostri caduti]",
+  "dune.trl.funeral.words": "Pronunciate il nome di %s davanti al distillatore funebre. Nessuna acqua va perduta: la tribù ricorda.",
+  "dune.trl.funeral.rings": "L'acqua vi è contata: %s anelli d'acqua.",
+  "dune.trl.no.mourned": "Nessuno dei vostri caduti attende riti.",
+  "dune.trl.no.still": "Mettetevi accanto al distillatore funebre di un sietch."
 }

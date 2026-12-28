@@ -5,7 +5,7 @@ const LANGS = path.join(__dirname, '../server/kubejs/assets/dune/lang')
 const FILES = ['dune_trail_engine.js', 'dune_trail.js']
 const NAMES = ['TRL', 'TRL_WORDS', 'TRL_WINDS', 'TRL_DAY', 'trlNew', 'trlStart', 'trlSign', 'trlCache', 'trlProve', 'trlAuthorAt', 'trlFollow', 'trlFollowerAt',
   'trlPay', 'trlClose', 'trlSweep', 'trlFremen', 'trlFremenPay', 'trlWind', 'trlOwn', 'trlTrail', 'trlMem', 'trlShow', 'trlNewTrail', 'trlPutSign', 'trlAskCache',
-  'trlWalkOwn', 'trlDrop', 'trlTake', 'trlAskFremen', 'trlStop', 'trlOps']
+  'trlWalkOwn', 'trlDrop', 'trlTake', 'trlAskFremen', 'trlStop', 'trlOps', 'trlFuneral', 'trlFuneralRow']
 const same = (a, b, what) => assert.deepStrictEqual(JSON.parse(JSON.stringify(a)), b, what)
 
 // ---------- the texts: each one in the code exists, in 11 languages ----------
@@ -19,10 +19,10 @@ const same = (a, b, what) => assert.deepStrictEqual(JSON.parse(JSON.stringify(a)
   g.w.forEach(w => keys.add('trl.word.' + w))
   g.v.forEach(w => keys.add('trl.wind.' + w))
   ;['on', 'off', 'test', 'reset'].forEach(w => keys.add('trl.op.' + w))
-  ;['busy', 'full', 'nodraft', 'closed', 'word', 'most', 'near', 'far', 'signs', 'short', 'nocache', 'empty', 'own', 'shut', 'already', 'dim', 'colony', 'claim', 'work', 'place', 'double', 'fremen']
+  ;['busy', 'full', 'nodraft', 'closed', 'word', 'most', 'near', 'far', 'signs', 'short', 'nocache', 'empty', 'own', 'shut', 'already', 'dim', 'colony', 'claim', 'work', 'place', 'double', 'fremen', 'mourned', 'still']
     .forEach(w => keys.add('trl.no.' + w))
   ;['again', 'pair', 'day'].forEach(w => keys.add('trl.nopay.' + w))
-  ;['mine.walk', 'mine.draft', 'own', 'start', 'fremen.start', 'fremen.end', 'fremen.again'].forEach(k => keys.add('trl.' + k))   // named with a choice or given to trlDirect
+  ;['mine.walk', 'mine.draft', 'own', 'start', 'fremen.start', 'fremen.end', 'fremen.again', 'funeral.words', 'funeral.rings'].forEach(k => keys.add('trl.' + k))   // named with a choice or given to trlDirect
   all.forEach(f => {
     const words = JSON.parse(fs.readFileSync(path.join(LANGS, f), 'utf8'))
     keys.forEach(k => assert(words['dune.' + k], f + ': ' + k))
@@ -33,7 +33,7 @@ const same = (a, b, what) => assert.deepStrictEqual(JSON.parse(JSON.stringify(a)
 // ---------- the rules ----------
 {
   const c = {}
-  vm.runInNewContext(read(FILES[0]) + ';this.g = {' + NAMES.filter(n => !/trlMem|trlShow|trlNewTrail|trlPutSign|trlAskCache|trlWalkOwn|trlDrop|trlTake|trlAskFremen|trlStop|trlOps/.test(n)) + '}', c)
+  vm.runInNewContext(read(FILES[0]) + ';this.g = {' + NAMES.filter(n => !/trlMem|trlShow|trlNewTrail|trlPutSign|trlAskCache|trlWalkOwn|trlDrop|trlTake|trlAskFremen|trlStop|trlOps|trlFuneral/.test(n)) + '}', c)
   const g = c.g, day = g.TRL_DAY, st = g.trlNew()
   assert.strictEqual(st.on, false, 'shut by default')
   assert.strictEqual(g.trlWind(0, -5), 'n'); assert.strictEqual(g.trlWind(5, 0), 'e'); assert.strictEqual(g.trlWind(-5, 5), 'sw')
@@ -394,6 +394,33 @@ const holds = (game, key) => JSON.stringify(game.w.blocks[key].box.slots)
     if (['on', 'off', 'test', 'reset'].indexOf(k.name) < 0) { assert(!k.needs, k.name); return }
     assert(k.needs && !k.needs({ hasPermission: () => false }) && k.needs({ hasPermission: n => n === 2 }), k.name)
   })
-  same(root.kids.map(k => k.name), ['new', 'cache', 'walk', 'drop', 'fremen', 'stop', 'sign', 'follow', 'on', 'off', 'test', 'reset'])
+  same(root.kids.map(k => k.name), ['new', 'cache', 'walk', 'drop', 'fremen', 'stop', 'funeral', 'sign', 'follow', 'on', 'off', 'test', 'reset'])
+}
+// the rites of a fallen companion: by a death-still, once a man, the rings once
+{
+  const game = start(['Alia']), [a] = game.P
+  const men = [{ id: 1, key: 'odrec', end: 'fallen' }, { id: 2, key: 'teyo' }, { id: 3, key: 'halvar', end: 'fallen' }]
+  let faction = 'atreides'
+  const vet = () => Object.assign(game.api.ctx, { vetGet: () => ({ by: { [a.uuid]: { men } } }), vetOf: (d, who) => d.by[who] ? d.by[who].men : [],
+    vetCalled: m => game.api.ctx.TR('vet.name.' + m.key), STILL: { refuse: ['harkonnen', 'corrino'] }, getFaction: () => faction, Item: { of: (id, n) => ({ id, n }) } })
+  vet()
+  at(a, 0, 0)
+  const rites = () => { forget(game); game.g.trlFuneral(game.s, a) }
+  const rings = () => a.items['dune:water_ring'] || 0
+  const row = []; game.g.trlFuneralRow(game.s, a, row); assert.strictEqual(row.length, 0, 'shut')
+  rites(); assert(told(a, 'off') && !rings())
+  game.g.trlOps(game.s, a, 'on')
+  game.g.trlFuneralRow(game.s, a, row); assert.strictEqual(row.length, 2)
+  rites(); assert(told(a, 'no.still') && !rings())
+  game.w.blocks['4,' + GROUND + ',0'] = { id: 'dune:death_still', box: null }
+  faction = 'harkonnen'; rites(); assert(a.told.indexOf('still.refused') >= 0 && !rings()); faction = 'atreides'
+  a.alive = false; rites(); assert(!rings()); a.alive = true
+  rites(); assert(told(a, 'funeral.words'), a.told.join(' ')); assert.strictEqual(rings(), 3)
+  rites(); assert.strictEqual(rings(), 6, 'the second man')
+  up(game, true); vet()
+  rites(); assert(told(a, 'no.mourned')); assert.strictEqual(rings(), 6)
+  same(data(game).mourned[a.uuid], [1, 3])
+  const after = []; game.g.trlFuneralRow(game.s, a, after); assert.strictEqual(after.length, 0)
+  clean(game)
 }
 console.log('trails: ok')

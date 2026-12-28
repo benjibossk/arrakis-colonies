@@ -19,6 +19,7 @@ const TRL = {
   followPay: 30, authorPay: 15, fremenPay: 12,
   followDay: 3, authorDay: 3,  // paid trails in one real day, as follower and as author
   pairWeek: 2,                 // paid between the same two players in seven days, either way round
+  rings: 3,                    // water rings for the rites of one companion
   draftDays: 7, openDays: 30
 }
 const TRL_WORDS = ['rock', 'sand', 'high', 'low', 'shade', 'open']
@@ -162,6 +163,9 @@ function trlFremen(st, rnd, x, y, z) {
   let end = signs.pop()
   return { num: 0, step: 0, signs: signs, cache: [end[0], y, end[2]] }
 }
+// The rites of a fallen companion (our own game, after the water and the rings given at a funeral in the books): once a man
+const trlMourn = (st, who, men) => men.find(m => m.end === 'fallen' && (st.mourned[who] || []).indexOf(m.id) < 0) || null
+function trlMourned(st, who, id) { st.mourned[who] = (st.mourned[who] || []).concat([id]) }
 // once a real day; written down here like the pay of a trail
 function trlFremenPay(st, who, now) {
   let day = Math.floor(now / TRL_DAY)

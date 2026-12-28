@@ -11162,5 +11162,10 @@
   "dune.trl.wind.s": "남",
   "dune.trl.wind.sw": "남서",
   "dune.trl.wind.w": "서",
-  "dune.trl.wind.nw": "북서"
+  "dune.trl.wind.nw": "북서",
+  "dune.trl.button.funeral": "[전사자의 장례 치르기]",
+  "dune.trl.funeral.words": "사자의 증류기 앞에서 %s의 이름을 부릅니다. 물은 버려지지 않고, 부족은 기억합니다.",
+  "dune.trl.funeral.rings": "물이 당신 몫으로 헤아려졌습니다: 물의 고리 %s개.",
+  "dune.trl.no.mourned": "장례를 기다리는 전사자가 없습니다.",
+  "dune.trl.no.still": "시에치의 사자의 증류기 옆에 서세요."
 }
