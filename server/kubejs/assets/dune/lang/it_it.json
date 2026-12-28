@@ -8363,5 +8363,16 @@
   "dune.sge.block.many": "Il terreno ha già tutti i blocchi che può avere.",
   "dune.sge.block.plant": "Qui cresce una pianta. Lasciala.",
   "dune.sge.block.kind": "Qui solo semplici blocchi da costruzione: niente che si apra, cada, bruci o contenga oggetti.",
-  "dune.sge.block.ground": "Si possono togliere solo i blocchi posati su questo terreno."
+  "dune.sge.block.ground": "Si possono togliere solo i blocchi posati su questo terreno.",
+  "item.dune.seeker_captured": "Cacciatore-cercatore catturato",
+  "dune.why.wkp_seek": "Assassino stanato",
+  "dune.wkp.seek.far": "Su questo pianeta non trova il suo padrone.",
+  "dune.wkp.seek.snooper": "Serve un rivelatore di veleni per aprirlo senza rischi.",
+  "dune.wkp.seek.already": "Un ago ti guida già: %s, %s blocchi.",
+  "dune.wkp.seek.sent": "Invertito, l'ago torna a casa: %s, %s blocchi. Trova chi lo guida.",
+  "dune.wkp.seek.operator": "Operatore del cercatore",
+  "dune.wkp.seek.here": "L'operatore è vicino. Guardie!",
+  "dune.wkp.seek.bar": "Traccia: %s, %s blocchi",
+  "dune.wkp.seek.gone": "L'operatore se n'è andato. La traccia è fredda.",
+  "dune.wkp.seek.done": "Operatore abbattuto. Taglia: %s solari."
 }

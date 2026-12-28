@@ -8363,5 +8363,16 @@
   "dune.sge.block.many": "Le terrain porte déjà autant de blocs qu'il le peut.",
   "dune.sge.block.plant": "Une plante pousse ici. Laissez-la.",
   "dune.sge.block.kind": "Seulement de simples blocs de construction ici : rien qui s'ouvre, tombe, brûle ou contient des objets.",
-  "dune.sge.block.ground": "Seuls les blocs posés sur ce terrain peuvent être repris."
+  "dune.sge.block.ground": "Seuls les blocs posés sur ce terrain peuvent être repris.",
+  "item.dune.seeker_captured": "Chercheur-tueur capturé",
+  "dune.why.wkp_seek": "Assassin traqué",
+  "dune.wkp.seek.far": "Il ne peut pas retrouver son maître sur cette planète.",
+  "dune.wkp.seek.snooper": "Il faut un goûte-poison pour l'ouvrir sans risque.",
+  "dune.wkp.seek.already": "Une aiguille te guide déjà : %s, %s blocs.",
+  "dune.wkp.seek.sent": "Retournée, l'aiguille rentre : %s, %s blocs. Trouve son opérateur.",
+  "dune.wkp.seek.operator": "Opérateur du chercheur",
+  "dune.wkp.seek.here": "L'opérateur est tout près. Des gardes !",
+  "dune.wkp.seek.bar": "Piste : %s, %s blocs",
+  "dune.wkp.seek.gone": "L'opérateur a filé. La piste est froide.",
+  "dune.wkp.seek.done": "Opérateur abattu. Prime : %s solaris."
 }

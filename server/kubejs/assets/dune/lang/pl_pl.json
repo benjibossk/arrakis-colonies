@@ -8363,5 +8363,16 @@
   "dune.sge.block.many": "Na działce jest już największa możliwa liczba bloków.",
   "dune.sge.block.plant": "Rośnie tu roślina. Zostaw ją.",
   "dune.sge.block.kind": "Tylko zwykłe bloki budowlane: nic, co się otwiera, spada, płonie lub coś przechowuje.",
-  "dune.sge.block.ground": "Można zabierać tylko bloki postawione na tej działce."
+  "dune.sge.block.ground": "Można zabierać tylko bloki postawione na tej działce.",
+  "item.dune.seeker_captured": "Przechwycony łowca-poszukiwacz",
+  "dune.why.wkp_seek": "Dopadnięty zabójca",
+  "dune.wkp.seek.far": "Na tej planecie nie znajdzie swojego pana.",
+  "dune.wkp.seek.snooper": "Potrzebujesz wykrywacza trucizn, by bezpiecznie go otworzyć.",
+  "dune.wkp.seek.already": "Igła już cię prowadzi: %s, %s bloków.",
+  "dune.wkp.seek.sent": "Odwrócona igła wraca: %s, %s bloków. Znajdź operatora.",
+  "dune.wkp.seek.operator": "Operator poszukiwacza",
+  "dune.wkp.seek.here": "Operator jest blisko. Straże!",
+  "dune.wkp.seek.bar": "Trop: %s, %s bloków",
+  "dune.wkp.seek.gone": "Operator odszedł. Trop ostygł.",
+  "dune.wkp.seek.done": "Operator pokonany. Nagroda: %s solari."
 }

@@ -8363,5 +8363,16 @@
   "dune.sge.block.many": "この土地にはこれ以上ブロックを置けません。",
   "dune.sge.block.plant": "ここには植物が生えています。そのままにしてください。",
   "dune.sge.block.kind": "ここには普通の建築ブロックだけ置けます。開く物、落ちる物、燃える物、物を入れる物は使えません。",
-  "dune.sge.block.ground": "この土地に置いたブロックだけ取り除けます。"
+  "dune.sge.block.ground": "この土地に置いたブロックだけ取り除けます。",
+  "item.dune.seeker_captured": "捕獲したハンターシーカー",
+  "dune.why.wkp_seek": "暗殺者を討伐",
+  "dune.wkp.seek.far": "この惑星では主を探せない。",
+  "dune.wkp.seek.snooper": "安全に開くには毒物検知器が必要だ。",
+  "dune.wkp.seek.already": "すでに針が導いている：%s、%sブロック。",
+  "dune.wkp.seek.sent": "反転した針は戻っていく：%s、%sブロック。操者を見つけろ。",
+  "dune.wkp.seek.operator": "シーカーの操者",
+  "dune.wkp.seek.here": "操者は近い。護衛がいる！",
+  "dune.wkp.seek.bar": "追跡：%s、%sブロック",
+  "dune.wkp.seek.gone": "操者は去った。跡は途絶えた。",
+  "dune.wkp.seek.done": "操者を倒した。賞金：%sソラリ。"
 }

@@ -8363,5 +8363,16 @@
   "dune.sge.block.many": "이 땅에는 더 이상 블록을 놓을 수 없습니다.",
   "dune.sge.block.plant": "이곳에는 식물이 자랍니다. 그대로 두세요.",
   "dune.sge.block.kind": "이곳에는 평범한 건축 블록만 놓을 수 있습니다. 열리거나 떨어지거나 타거나 물건을 담는 것은 안 됩니다.",
-  "dune.sge.block.ground": "이 땅에 놓은 블록만 부술 수 있습니다."
+  "dune.sge.block.ground": "이 땅에 놓은 블록만 부술 수 있습니다.",
+  "item.dune.seeker_captured": "포획한 추적 암살기",
+  "dune.why.wkp_seek": "암살자 처단",
+  "dune.wkp.seek.far": "이 행성에서는 주인을 찾지 못한다.",
+  "dune.wkp.seek.snooper": "안전하게 열려면 독 탐지기가 필요하다.",
+  "dune.wkp.seek.already": "이미 바늘이 안내 중이다: %s, %s블록.",
+  "dune.wkp.seek.sent": "뒤집힌 바늘이 돌아간다: %s, %s블록. 조종자를 찾아라.",
+  "dune.wkp.seek.operator": "추적기 조종자",
+  "dune.wkp.seek.here": "조종자가 가까이 있다. 호위병!",
+  "dune.wkp.seek.bar": "흔적: %s, %s블록",
+  "dune.wkp.seek.gone": "조종자가 떠났다. 흔적이 끊겼다.",
+  "dune.wkp.seek.done": "조종자 처치. 현상금: %s 솔라리."
 }

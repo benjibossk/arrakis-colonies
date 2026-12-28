@@ -34,7 +34,7 @@ function launchSeeker(level, x, y, z, target, owner) {
 
 function dropSeeker(k) {
   const d = k.drone
-  d.level.server.runCommandSilent(`execute in ${d.level.dimension} run summon item ${d.x} ${d.y} ${d.z} {Item:{id:"dune:hunter_seeker",count:1},PickupDelay:20}`)
+  d.level.server.runCommandSilent(`execute in ${d.level.dimension} run summon item ${d.x} ${d.y} ${d.z} {Item:{id:"${k.owner ? 'dune:hunter_seeker' : 'dune:seeker_captured'}",count:1},PickupDelay:20}`)
   soundAt(d.level, d.x, d.y, d.z, 'minecraft:block.chain.fall', 'hostile', 0.6, 1.8)
 }
 

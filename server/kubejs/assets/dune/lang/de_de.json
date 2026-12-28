@@ -8363,5 +8363,16 @@
   "dune.sge.block.many": "Das Feld trägt schon so viele Blöcke wie möglich.",
   "dune.sge.block.plant": "Hier wächst eine Pflanze. Lasst sie stehen.",
   "dune.sge.block.kind": "Hier nur einfache Baublöcke: nichts, was sich öffnet, fällt, brennt oder etwas enthält.",
-  "dune.sge.block.ground": "Nur Blöcke, die auf diesem Feld gesetzt wurden, können abgebaut werden."
+  "dune.sge.block.ground": "Nur Blöcke, die auf diesem Feld gesetzt wurden, können abgebaut werden.",
+  "item.dune.seeker_captured": "Erbeuteter Jäger-Sucher",
+  "dune.why.wkp_seek": "Attentäter gestellt",
+  "dune.wkp.seek.far": "Auf diesem Planeten findet er seinen Herrn nicht.",
+  "dune.wkp.seek.snooper": "Du brauchst einen Giftschnüffler, um ihn sicher zu öffnen.",
+  "dune.wkp.seek.already": "Eine Nadel führt dich schon: %s, %s Blöcke.",
+  "dune.wkp.seek.sent": "Umgedreht fliegt die Nadel zurück: %s, %s Blöcke. Stelle den Lenker.",
+  "dune.wkp.seek.operator": "Sucher-Lenker",
+  "dune.wkp.seek.here": "Der Lenker ist ganz nah. Wachen!",
+  "dune.wkp.seek.bar": "Spur: %s, %s Blöcke",
+  "dune.wkp.seek.gone": "Der Lenker ist weitergezogen. Die Spur ist kalt.",
+  "dune.wkp.seek.done": "Lenker tot. Kopfgeld: %s Solari."
 }

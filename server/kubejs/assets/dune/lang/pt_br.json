@@ -8363,5 +8363,16 @@
   "dune.sge.block.many": "O terreno já tem o máximo de blocos.",
   "dune.sge.block.plant": "Aqui cresce uma planta. Deixe-a.",
   "dune.sge.block.kind": "Aqui só blocos simples de construção: nada que abra, caia, queime ou guarde coisas.",
-  "dune.sge.block.ground": "Só os blocos colocados neste terreno podem ser tirados."
+  "dune.sge.block.ground": "Só os blocos colocados neste terreno podem ser tirados.",
+  "item.dune.seeker_captured": "Caçador-rastreador capturado",
+  "dune.why.wkp_seek": "Assassino abatido",
+  "dune.wkp.seek.far": "Neste planeta ele não acha o dono.",
+  "dune.wkp.seek.snooper": "Você precisa de um detector de veneno para abri-lo com segurança.",
+  "dune.wkp.seek.already": "Uma agulha já o guia: %s, %s blocos.",
+  "dune.wkp.seek.sent": "Invertida, a agulha volta: %s, %s blocos. Ache o operador.",
+  "dune.wkp.seek.operator": "Operador do rastreador",
+  "dune.wkp.seek.here": "O operador está perto. Guardas!",
+  "dune.wkp.seek.bar": "Rastro: %s, %s blocos",
+  "dune.wkp.seek.gone": "O operador foi embora. O rastro esfriou.",
+  "dune.wkp.seek.done": "Operador abatido. Recompensa: %s solari."
 }

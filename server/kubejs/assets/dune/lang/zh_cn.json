@@ -8363,5 +8363,16 @@
   "dune.sge.block.many": "这块地上的方块已达上限。",
   "dune.sge.block.plant": "这里长着植物。请保留它。",
   "dune.sge.block.kind": "这里只能放普通建筑方块：不能放会打开、掉落、燃烧或存放物品的方块。",
-  "dune.sge.block.ground": "只能拆除放在这块地上的方块。"
+  "dune.sge.block.ground": "只能拆除放在这块地上的方块。",
+  "item.dune.seeker_captured": "缴获的猎杀针",
+  "dune.why.wkp_seek": "追杀刺客",
+  "dune.wkp.seek.far": "在这颗星球上它找不到主人。",
+  "dune.wkp.seek.snooper": "需要毒物探测器才能安全地拆开它。",
+  "dune.wkp.seek.already": "已有一根针在指路：%s，%s格。",
+  "dune.wkp.seek.sent": "反向的毒针飞回去了：%s，%s格。找到操控者。",
+  "dune.wkp.seek.operator": "追踪针操控者",
+  "dune.wkp.seek.here": "操控者就在附近。有卫兵！",
+  "dune.wkp.seek.bar": "踪迹：%s，%s格",
+  "dune.wkp.seek.gone": "操控者已经转移。线索断了。",
+  "dune.wkp.seek.done": "操控者已倒下。赏金：%s索拉里。"
 }

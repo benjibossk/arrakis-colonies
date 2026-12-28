@@ -8363,5 +8363,16 @@
   "dune.sge.block.many": "The plot already holds as many blocks as it can.",
   "dune.sge.block.plant": "A plant grows here. Leave it.",
   "dune.sge.block.kind": "Only plain building blocks here: nothing that opens, falls, burns or holds things.",
-  "dune.sge.block.ground": "Only the blocks set down on this plot can be taken."
+  "dune.sge.block.ground": "Only the blocks set down on this plot can be taken.",
+  "item.dune.seeker_captured": "Captured Hunter-Seeker",
+  "dune.why.wkp_seek": "Assassin hunted down",
+  "dune.wkp.seek.far": "It cannot find its master on this planet.",
+  "dune.wkp.seek.snooper": "You need a poison snooper to open it safely.",
+  "dune.wkp.seek.already": "A needle already guides you: %s, %s blocks.",
+  "dune.wkp.seek.sent": "Reversed, the needle flies home: %s, %s blocks. Find its operator.",
+  "dune.wkp.seek.operator": "Seeker operator",
+  "dune.wkp.seek.here": "The operator is close. Guards!",
+  "dune.wkp.seek.bar": "Trail: %s, %s blocks",
+  "dune.wkp.seek.gone": "The operator has moved on. The trail is cold.",
+  "dune.wkp.seek.done": "Operator down. Bounty: %s solari."
 }
