@@ -121,11 +121,13 @@ function fieldSecond(s) {
   if (fieldMem.owed && fieldMem.clock % 5 == 0) fieldPay(s)
   // the systems say whether they have something in the world; without it no entity is looked at
   const cart = convoyShown(s), post = outpostShown(s), land = typeof landsShown == 'function' && landsShown(s) // dune_lands.js
-  const busy = cart || post || land
+  const spice = typeof sprShown == 'function' && sprShown(s) // dune_spr.js
+  const busy = cart || post || land || spice
   if (!busy && !fieldMem.live) { fieldPeace(s); return }
   const ix = fieldScan(s)
   const war = convoySecond(s, ix), siege = outpostSecond(s, ix), day = typeof landsSecond == 'function' && landsSecond(s, ix)
-  if (!war && !siege && !day) fieldPeace(s)
+  const harvest = typeof sprSecond == 'function' && sprSecond(s, ix)
+  if (!war && !siege && !day && !harvest) fieldPeace(s)
   fieldMem.live = ix.total
 }
 ServerEvents.tick(e => {

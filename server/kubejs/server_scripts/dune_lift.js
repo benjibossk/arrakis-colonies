@@ -29,6 +29,7 @@ function liftOffer(lvl, site) {
 function liftRefuse(p, why) { p.tell(TR('harvest.' + why).color('red')); return false }
 
 function liftHook(p, key) {
+  if (key.indexOf('spr') == 0) return sprHook(p, key)     // the leased harvester (dune_spr.js)
   const server = p.server, site = harvSite(server)
   if (site == null || site.id !== key || site.s !== 'live') return liftRefuse(p, 'lift_late')
   if (site.phase === 'left') return liftRefuse(p, 'lift_late')
@@ -72,6 +73,10 @@ function liftDeliver(server, cargo, run) {
   // what the crew stowed in the machine comes back to the first of them, the pilot when there is one
   cargo.unload('dunemm:spice').forEach(stack => crew[0].give(stack))
   cargo.deliver()
+  if (run.mode === 'spr') {         // a leased machine brought home: its owner has the lease back, and 20 more
+    fieldGive(server, run.owner, DV_MONEY.solari, run.pay)
+    return
+  }
   const solari = Math.ceil(LIFT_PAY[run.mode] / crew.length)
   const share = Math.floor((run.mode === 'taken' ? spice : spice / 2) / crew.length)
   crew.forEach(p => {
