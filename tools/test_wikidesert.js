@@ -19,6 +19,7 @@ function make() {
   }
   const C = custom()
   const extra = {
+    global: {},
     Java: { loadClass: n => n.endsWith('DataComponents') ? C.data : n.endsWith('CustomData') ? C.custom : n.endsWith('CompoundTag') ? function () { return C.tag({}) } : function () {} },
     soundAt: (level, x, y, z, sound, source, volume, pitch) => sounds.push({ sound, source, x, y, z, pitch, t: w.tick }),
     sietchGuest: p => p.house != 'harkonnen', smugNear: () => naib, sietchSays: (p, who, t) => p.told.push(t.key),
@@ -27,7 +28,7 @@ function make() {
     BOUCLIER: { isOn: () => false }, wormPending: {}, wormWorld: () => false, wormSpares: () => false, calmGround: () => false, awaitingOath: () => false, eruptionsEpice() {}, stormPlayers: () => []
   }
   const api = F.boot(w, FILES, NAMES, extra)
-  return { w, api, g: api.g, sounds, water, reps, C, naib: v => { naib = v }, sites: v => { sites = v } }
+  return { w, api, x: extra, g: api.g, sounds, water, reps, C, naib: v => { naib = v }, sites: v => { sites = v } }
 }
 
 const stack = (C, id, n) => {
@@ -225,10 +226,13 @@ const run = (m, n) => F.seconds(m.w, m.api, n)
     if (id) m.w.blocks[key(x, y, z)] = { id }
     else delete m.w.blocks[key(x, y, z)]
   }
+  // what is dug out goes through the player's hand, what is replaced through the plant's own random tick
   const changed = (x, y, z, id) => {
     set(x, y, z, id)
-    m.api.fire('NativeEvents.onEvent', { getLevel: () => Object.assign({ isClientSide: () => false }, p.level), getPos: () => ({ getX: () => x, getY: () => y, getZ: () => z }) },
-      'net.neoforged.neoforge.event.level.BlockEvent$NeighborNotifyEvent')
+    if (!id || id == 'minecraft:air') m.api.fire('BlockEvents.broken', { level: p.level, block: { x, y, z }, player: p })
+    else [[x, y + 1, z], [x, y - 1, z]].forEach(([a, b, c]) => {
+      if (there(a, b, c)) m.x.global.wkdPlantTick({ block: { level: p.level, x: a, y: b, z: c } })
+    })
     run(m, 1)
   }
   const there = (x, y, z) => m.api.blockAt(x, y, z).id != 'minecraft:air'

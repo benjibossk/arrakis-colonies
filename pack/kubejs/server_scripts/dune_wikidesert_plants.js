@@ -146,11 +146,11 @@ function wkdUpdated(level, x, y, z) {
     })
   }
 }
-let wkdTold = false
-NativeEvents.onEvent('net.neoforged.neoforge.event.level.BlockEvent$NeighborNotifyEvent', e => {
-  // an error thrown here would stop the server
-  try {
-    let level = e.getLevel(), at = e.getPos()
-    if (!level.isClientSide()) wkdUpdated(level, at.getX(), at.getY(), at.getZ())
-  } catch (x) { if (!wkdTold) { wkdTold = true; console.error('dune_wikidesert: ' + x) } }
-})
+// Listening to every block update of the world would cost a script call for each one, and a Create factory makes
+// thousands. A block broken by a player is seen at once; for the rest (explosion, piston, storm) the plant looks at its
+// own ground on its random tick (startup script), about once a minute.
+BlockEvents.broken(e => { wkdUpdated(e.level, e.block.x, e.block.y, e.block.z) })
+if (typeof global != 'undefined') global.wkdPlantTick = t => {
+  let b = t.block
+  if (!wkdHeld(b.level, b.x, b.y, b.z)) b.level.server.runCommandSilent(`execute in ${b.level.dimension} run setblock ${b.x} ${b.y} ${b.z} minecraft:air destroy`)
+}

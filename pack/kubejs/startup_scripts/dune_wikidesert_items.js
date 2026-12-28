@@ -11,6 +11,7 @@ StartupEvents.registry('item', e => {
 StartupEvents.registry('block', e => {
   const plant = (id, name) => e.create(id).displayName(name).soundType('grass').hardness(0).resistance(0)
     .notSolid().noCollision().renderType('cutout').box(2, 0, 2, 14, 13, 14)
+    .randomTick(t => { if (global.wkdPlantTick) global.wkdPlantTick(t) })   // falls when its ground is gone
   // these two change their soil when planted: once down they are rooted and give nothing back, or breaking and
   // planting one again would fix sand without end
   plant('dune:wkd_grass', 'Poverty Grass Tuft').noDrops()
