@@ -55,6 +55,7 @@
   "dune.enfeil.won.sub": "오키모라는 다시는 불을 뿜지 못합니다.",
   "dune.enfeil.won.all": "엔페일이 함락되었습니다. 승자: %s",
   "dune.enfeil.reward": "당신의 몫: 솔라리 64, 스파이스 32, 시노슈 검, 그리고 시노슈 가문의 깃발.",
+  "dune.enfeil.reward.again": "당신의 몫: 솔라리 16과 요새의 전리품.",
   "dune.enfeil.reward.day": "오늘은 이미 몫을 받았습니다.",
   "dune.enfeil.home.button": "[아라키스로 돌아가기]",
   "dune.enfeil.out": "이곳에서 전투가 벌어지고 있습니다. 우주항으로 돌려보냈습니다.",

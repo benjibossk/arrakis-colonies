@@ -141,7 +141,7 @@ test('the pair rises, then falls together', w => {
 test('Voice, worm and mines hurt who ignores them', w => {
   ;[['bene_gesserit', 'dune:wallach_ix', 5], ['fremen', 'dune:arrakis', 8], ['smugglers', 'dune:arrakis', 7]].forEach(([k, dim, n]) => {
     const w2 = makeWorld(), { api, a } = ready(w2, k, dim); api.ticks(400)
-    assert.ok(a.hp <= 20 - n, k); assert.deepStrictEqual(w2.bad, []); (w2.keys || []).forEach(x => spoken.add(x))
+    assert.ok(a.hp <= 20 - n, k); assert.ok((w2.harm || []).length && w2.harm.every(x => x), k + ': a Dune blow is marked'); assert.ok(!a.getTags().contains('dune_foe_harm'), k + ': the mark is taken off'); assert.deepStrictEqual(w2.bad, []); (w2.keys || []).forEach(x => spoken.add(x))
   })
 })
 test('restart, unloaded chunk, flight: nothing kept, nothing spent', w => {

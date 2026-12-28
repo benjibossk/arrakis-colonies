@@ -553,6 +553,15 @@ def shingle(kind, seed):
     return f
 
 
+def oculus(L, w, cy, half, big):
+    """Round window of the films in a stone gable: a lattice of panes in a ring of dark stone, clipped by the roof."""
+    r_in, r_out = (2, 6) if big else (1, 5)
+    for y in range(max(1, cy - 2), cy + 3):
+        for u in range(-half(y) + 1, half(y)):
+            d = u * u + (y - cy) ** 2
+            if d <= r_out: L.set(u, y, w, PANE if d <= r_in else PDS[0])
+
+
 def hut(v, x, z, d, hw, n, rise, kind, seed, nest=None, raised=0, loft=False):
     """Triangular hut: x, z = back end of the ridge, n = length, hw = half width on the ground, rise = levels for one block inwards."""
     L = Local(v, x, z, d, raised); skin = shingle(kind, seed)
@@ -575,24 +584,21 @@ def hut(v, x, z, d, hw, n, rise, kind, seed, nest=None, raised=0, loft=False):
                     if y + 1 < top: L.set(s * (h + 1), y, w, stair(OAK, inn) if half(y + 1) < h or not end else OAK[0])
             for g in (1, n - 2):                                       # gable walls, set back under the frame
                 if w == g:
-                    for u in range(-h + 1, h): L.set(u, y, w, log('spruce') if abs(u) == 2 else log('dark_oak', 'x') if y == 5 else (MUDB if (y + seed) % 2 and y < 5 else SPR if y < 5 else OAK)[0])
+                    for u in range(-h + 1, h): L.set(u, y, w, (TB if y == 1 else AND if rnd(seed, y // 2, (u + 9) // 3, g) < .25 else SB)[0])   # grey coursed stone
     for w in range(n): L.set(0, top, w, log('dark_oak', 'z')); L.set(0, top + 1, w, slab(OAK)) if w % 4 else L.set(0, top + 1, w, OAK[0])
     L.set(0, top + 1, n - 1, stair(OAK, 'north')); L.set(0, top + 1, 0, stair(OAK, 'south'))
-    # painted door panel: two posts, orange slot, pattern running up the gable
-    F1, B1 = n - 2, 1; post = (OXI[0], M + 'yellow_terracotta', M + 'red_terracotta')
-    for y in range(1, 5):
-        for u in (-1, 1): L.set(u, y, F1, post[(y + seed) % 3])
+    # stone door frame under a deep lintel, round claustra windows in both gables
+    F1, B1 = n - 2, 1
+    for y in (1, 2):
+        for u in (-1, 1): L.set(u, y, F1, PDS[0])
     door(v, *(lambda q: (q[0], raised + 1, q[1]))(L.at(0, F1)), TURN['north'][L.k])
-    L.set(0, 3, F1, M + 'orange_stained_glass'); L.set(0, 4, F1, post[(seed + 2) % 3])
-    for y in range(6, top - 1):
-        k = (y - 6) % 3
-        if k < 2 and half(y) > 1: L.set(0, y, F1, post[(y + seed) % 3])
-        if k == 0 and half(y) > 2: L.set(-1, y, F1, post[(y + seed + 1) % 3]); L.set(1, y, F1, post[(y + seed + 1) % 3])
-    if top > 9: L.set(0, 8, F1, M + 'orange_stained_glass')
-    for u in (-1, 0, 1): L.set(u, 3, B1, PANE)
+    oculus(L, F1, 5, half, False)
+    oculus(L, B1, 4, half, half(4) >= 3)
     if hw > 4: L.set(3, 2, F1, PANE); L.set(-3, 2, F1, PANE)
-    L.set(0, 5, n - 1, log('dark_oak', 'x')); [L.set(s * u, 5, n - 1, log('dark_oak', 'x')) for s in (-1, 1) for u in range(1, half(5))]
-    L.set(2, 4, n - 1, lamp(True)); L.set(0, 0, n - 1, AND[0])
+    if half(5) > 2:                                                    # the eave beam leaves the round window clear
+        [L.set(s * u, 5, n - 1, log('dark_oak', 'x')) for s in (-1, 1) for u in range(2, half(5))]
+        L.set(2, 4, n - 1, lamp(True))
+    L.set(0, 0, n - 1, AND[0])
     if raised:
         for u in (-1, 0, 1):
             L.set(u, 0, n, stair(COB, 'north')); L.set(u, -1, n, COB[0]); [L.set(u, y, n, AIR) for y in range(1, 5)]
@@ -694,7 +700,7 @@ def caladan_hamlet():
     for x, z in ((-1, -1), (1, -1), (-1, 1), (1, 1), (0, -1), (0, 1)): v.set(x, 2, z, slab(COB))
     v.set(0, 5, 0, log('dark_oak', 'x')); v.set(0, 4, 0, chain()); v.set(0, 3, 0, M + 'cauldron')
     for x in range(-2, 3):
-        v.set(x, 5, -1, stair(VERD if x % 3 else RUST, 'south')); v.set(x, 5, 1, stair(RUST if x % 3 else VERD, 'north')); v.set(x, 6, 0, slab(OAK))
+        v.set(x, 5, -1, stair(DT, 'south')); v.set(x, 5, 1, stair(DT, 'north')); v.set(x, 6, 0, slab(DT))
         if abs(x) == 2: v.set(x, 5, 0, log('dark_oak', 'x'))
     v.set(2, 4, 0, lamp(True)); v.set(-2, 4, 0, lamp(True))
     # ---------------- smokehouse
@@ -702,20 +708,23 @@ def caladan_hamlet():
     for x in range(-2, 3):
         for z in range(-2, 3):
             v.set(sx + x, 0, sz + z, COB[0]); e = abs(x) == 2 or abs(z) == 2
-            for y in range(1, 5): v.set(sx + x, y, sz + z, (MCO[0] if y == 1 else log('spruce') if abs(x) == abs(z) == 2 else MUDB[0]) if e else AIR)
+            for y in range(1, 5): v.set(sx + x, y, sz + z, (MCO[0] if y == 1 else PDS[0] if abs(x) == abs(z) == 2 else SB[0]) if e else AIR)
     for i in range(4):
         for z in range(-3, 4):
             for s in (-1, 1):
-                if i < 3: v.set(sx + s * (3 - i), 4 + i, sz + z, stair(VERD if rnd(i, z, s, 53) < .6 else RUST, 'west' if s > 0 else 'east'))
+                if i < 3: v.set(sx + s * (3 - i), 4 + i, sz + z, stair(DT if rnd(i, z, s, 53) < .75 else CDS, 'west' if s > 0 else 'east'))
                 if 0 < i < 3 and abs(z) == 2:
-                    for u in range(-(2 - i), 3 - i): v.set(sx + u, 4 + i, sz + z, SPR[0])
-        if i == 3: [v.set(sx, 6, sz + z, OAK[0]) or v.set(sx, 7, sz + z, slab(OAK)) for z in range(-3, 4)]
+                    for u in range(-(2 - i), 3 - i): v.set(sx + u, 4 + i, sz + z, SB[0])
+        if i == 3: [v.set(sx, 6, sz + z, DT[0]) or v.set(sx, 7, sz + z, slab(DT)) for z in range(-3, 4)]
     for z in (-1, 0, 1):
         for x in (-1, 0, 1): v.set(sx + x, 5, sz + z, AIR)
         v.set(sx - 1, 4, sz + z, log('spruce', 'z')); v.set(sx + 1, 4, sz + z, log('spruce', 'z')); v.set(sx - 1, 3, sz + z, M + 'pointed_dripstone[thickness=tip,vertical_direction=down]'); v.set(sx + 1, 3, sz + z, M + 'pointed_dripstone[thickness=tip,vertical_direction=down]')
-    v.set(sx, 1, sz - 1, M + 'campfire[facing=south,lit=true,signal_fire=false]'); v.set(sx, 5, sz, lamp(True)); door(v, sx, 1, sz + 2, 'north'); v.set(sx, 3, sz + 2, M + 'orange_stained_glass')
-    v.fill(sx - 1, 5, sz - 3, sx, 9, sz - 3, MUDB[0]); v.fill(sx - 1, 0, sz - 3, sx, 4, sz - 3, COB[0]); v.set(sx, 10, sz - 3, M + 'campfire[facing=south,lit=true,signal_fire=false]'); v.set(sx - 1, 10, sz - 3, slab(COB))
+    v.set(sx, 1, sz - 1, M + 'campfire[facing=south,lit=true,signal_fire=false]'); v.set(sx, 5, sz, lamp(True)); door(v, sx, 1, sz + 2, 'north'); v.set(sx, 3, sz + 2, PANE)
+    v.fill(sx - 1, 5, sz - 3, sx, 9, sz - 3, SB[0]); v.fill(sx - 1, 0, sz - 3, sx, 4, sz - 3, COB[0]); v.set(sx, 10, sz - 3, M + 'campfire[facing=south,lit=true,signal_fire=false]'); v.set(sx - 1, 10, sz - 3, slab(COB))
     v.set(sx + 3, 1, sz, log('spruce', 'z', False)); v.set(sx + 3, 1, sz + 1, log('spruce', 'z', False)); v.set(sx + 3, 2, sz, log('spruce', 'z', False)); v.set(sx + 3, 1, sz - 1, log('spruce', 'z', False))
+    for dz in (-1, 0, 1):                                              # round claustra window on the lane side
+        for y in (2, 3, 4):
+            v.set(sx + 2, y, sz + dz, PDS[0] if dz and y != 3 else PANE)
     # ---------------- racks, boats, plots, trees
     rack(v, -8, 0, 'x', 5); rack(v, 3, 4, 'x', 6, 5, 'net'); rack(v, 5, -13, 'z', 6); rack(v, -1, 13, 'z', 6, 5, 'net')
     boat(v, 18, 12, 'south', 9, big=True); boat(v, -18, 14, 'south', 6, colour=VERD); boat(v, -14, 21, 'north', 6); boat(v, 2, -4, 'east', 5, colour=VERD)

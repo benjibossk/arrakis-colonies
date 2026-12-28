@@ -49,7 +49,7 @@ function boot(w, files, names) {
     m = /^tp (\S+) (\S+) (\S+) (\S+)$/.exec(cmd)
     if (m) { const p = w.players.find(q => q.username == m[1]); if (p) { p.x = +m[2]; p.y = +m[3]; p.z = +m[4] } return }
     m = /^damage (\S+) (\S+) /.exec(cmd)
-    if (m) { const p = w.players.find(q => q.username == m[1]); if (p) p.setHealth(p.hp - m[2]); return }
+    if (m) { const p = w.players.find(q => q.username == m[1]); if (p) { (w.harm = w.harm || []).push(p.warTags.indexOf('dune_foe_harm') >= 0); p.setHealth(p.hp - m[2]) } return }
     m = /^bossbar (\w+) (\S+) ?(\w*) ?(.*)$/.exec(cmd)
     if (m && m[1] == 'add') w.bars[m[2]] = {}
     else if (m && m[1] == 'remove') delete w.bars[m[2]]
@@ -124,7 +124,7 @@ function boot(w, files, names) {
     const kept = w.away && w.away[name]
     const p = kept || { username: name, uuid: 'id-' + name, items: {}, data: {}, told: [], effects: {}, hp: 20, alive: true, crouch: false, y: 64, isPlayer: () => true,
       isAlive() { return this.alive }, getHealth() { return this.hp }, getMaxHealth: () => 20, setHealth(h) { this.hp = h; if (h <= 0) this.alive = false }, tell(t) { this.told.push(t.key) }, setStatusMessage(t) { this.told.push(t.key) },
-      give(it) { const id = typeof it == 'string' ? it : it.id; this.items[id] = (this.items[id] || 0) + (it.n || 1) }, isCrouching() { return this.crouch }, isPassenger: () => false, warTags: [], getTags() { return new Tags(this.warTags) }, blockPosition: () => ({}), isCreative: () => false, isSpectator: () => false,
+      give(it) { const id = typeof it == 'string' ? it : it.id; this.items[id] = (this.items[id] || 0) + (it.n || 1) }, isCrouching() { return this.crouch }, isPassenger: () => false, warTags: [], getTags() { return new Tags(this.warTags) }, addTag(t) { this.warTags = this.warTags.filter(x => x != t).concat([t]) }, removeTag(t) { this.warTags = this.warTags.filter(x => x != t) }, blockPosition: () => ({}), isCreative: () => false, isSpectator: () => false,
       attack(src, n) { this.hp -= typeof n == 'number' ? n : src; if (this.hp <= 0) this.alive = false } }
     if (!kept) { p.persistentData = nbt(p.data); p.potionEffects = effects(p); Object.defineProperty(p, 'level', { get: () => level(p.dim) }) }
     Object.assign(p, { dim: dim || p.dim, x: x === undefined ? p.x || 0 : x, z: z === undefined ? p.z || 0 : z })
