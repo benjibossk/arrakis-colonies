@@ -55,6 +55,7 @@ function landsPolHorn(op, at) { op.pol.horn = { x: at.x, z: at.z, half: op.fact 
 function landsPolStep(op, x, rnd) {
   const out = [], q = op.pol
   if (landsWildAway(op, x, out)) return out
+  landsCount(op)
   // the pumps cracked by a fall since the last second
   q.hit.splice(0).forEach(n => out.push({ what: 'crack', a: n }))
   for (let i = 0; i < 3; i++) {
@@ -80,7 +81,8 @@ function landsPolStep(op, x, rnd) {
       }
     }
   }
-  if (q.pumps.some(h => h <= 0) || op.t >= LANDS_LIMIT) return out.concat([{ what: 'lost' }])
+  // no soldier left and nobody else to come: LANDS_EMPTY seconds to win with what is there
+  if (q.pumps.some(h => h <= 0) || op.foes > 0 && landsBroken(op) || op.t >= LANDS_LIMIT) return out.concat([{ what: 'lost' }])
   if (op.plan == 'seize') { if (q.valve.every(v => v >= POL_VALVE)) out.push({ what: 'won' }) }
   else if (op.foes <= 0) {
     if (op.plan != 'treat' || q.col >= POL_COLUMNS - 1) out.push({ what: 'won' })
