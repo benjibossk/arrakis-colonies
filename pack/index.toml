@@ -18398,7 +18398,7 @@ hash = "f426b1eed6b221de1f72ac28c6d003e19168646b186a6fad29cf2202b4d38d92"
 
 [[files]]
 file = "kubejs/server_scripts/dune_water_poison.js"
-hash = "58593ec58bdb015f3024cd2e4e587c826e3614caab9cb62f81f0fd7ad16957a6"
+hash = "b5b882710ee02a8efa02c06ece95012d2624e630243f4a6c75457c73d72176ae"
 
 [[files]]
 file = "kubejs/server_scripts/dune_waterline.js"
