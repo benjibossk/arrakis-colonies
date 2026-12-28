@@ -128,6 +128,7 @@ function m3Road(st, x, y, z) {
 // Is the step over? Called by opsDone for the kinds it does not know
 function m3Done(run, facts) {
   const step = opsNow(run), st = m3State(run)
+  if (typeof wrIs == 'function' && wrIs(step)) return wrDone(run) // dune_written_engine.js
   if (typeof m7Is == 'function' && m7Is(step)) return m7Done(run) // dune_story_n0.js
   if (typeof m8Is == 'function' && m8Is(step)) return m8Done(run) // dune_story_p0.js
   if (typeof m9Is == 'function' && m9Is(step)) return m9Done(run) // dune_story_q0.js

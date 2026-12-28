@@ -122,12 +122,14 @@ function fieldSecond(s) {
   // the systems say whether they have something in the world; without it no entity is looked at
   const cart = convoyShown(s), post = outpostShown(s), land = typeof landsShown == 'function' && landsShown(s) // dune_lands.js
   const spice = typeof sprShown == 'function' && sprShown(s) // dune_spr.js
-  const busy = cart || post || land || spice
+  const amb = typeof ambShown == 'function' && ambShown(s) // dune_ambush.js
+  const busy = cart || post || land || spice || amb
   if (!busy && !fieldMem.live) { fieldPeace(s); return }
   const ix = fieldScan(s)
   const war = convoySecond(s, ix), siege = outpostSecond(s, ix), day = typeof landsSecond == 'function' && landsSecond(s, ix)
   const harvest = typeof sprSecond == 'function' && sprSecond(s, ix)
-  if (!war && !siege && !day && !harvest) fieldPeace(s)
+  const raid = typeof ambSecond == 'function' && ambSecond(s, ix)
+  if (!war && !siege && !day && !harvest && !raid) fieldPeace(s)
   fieldMem.live = ix.total
 }
 ServerEvents.tick(e => {
@@ -135,7 +137,10 @@ ServerEvents.tick(e => {
     if (e.server.players.size() > 0) fieldSecond(e.server)
     else if (fieldMem.live || convoyCarts().length) fieldEmptied(e.server)
   }
-  if (e.server.tickCount % 2 == 0) convoyRoll(e.server)
+  if (e.server.tickCount % 2 == 0) {
+    convoyRoll(e.server)
+    if (typeof ambRoll == 'function') ambRoll(e.server)
+  }
 })
 // The last player left: nothing stays in the world, the figures wait
 function fieldEmptied(s) {

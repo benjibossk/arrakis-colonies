@@ -432,6 +432,7 @@ function landsDrop(s, op, key) {
   delete landsGet(s).ops[op.house]
   landsPut(s)
   landsTell(s, op.house, TR(key, landsName(op.land)).color('gray'))
+  if (typeof cmpLands == 'function') cmpLands(s, op, null) // dune_campaign.js
 }
 
 // ---------- the captains ----------
@@ -507,6 +508,7 @@ function landsWon(s, op) {
   landsPut(s)
   warPut(s, st)
   s.tell(TR('lnd.won', landsHouse(op.house), landsName(op.land), TR(landsTx(op.land, 'plan', op.plan))).color('gold'))
+  if (typeof cmpLands == 'function') cmpLands(s, op, true) // dune_campaign.js
   landsTell(s, op.house, TR(busy ? 'lnd.end.busy' : 'lnd.end.' + prize, Math.round(st.men[op.land])).color('green'))
   Object.keys(op.hands).forEach(id => {
     let p = frontOnline(s, id)
@@ -526,6 +528,7 @@ function landsLost(s, op) {
   landsPut(s)
   s.tell(TR('lnd.lost', landsHouse(op.house), landsName(op.land)).color('red'))
   landsTell(s, op.house, TR('lnd.again').color('gray'))
+  if (typeof cmpLands == 'function') cmpLands(s, op, false) // dune_campaign.js
 }
 // What a leader answers, with the choice it leaves
 function landsAsk(s, p, a) {

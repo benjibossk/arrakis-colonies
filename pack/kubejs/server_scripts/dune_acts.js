@@ -95,6 +95,7 @@ const ACT_SIEGES = {
   // the Jihad (dune_jihad.js): a garrison to break, or a commando to hold off
   jihad_harkonnen: { waves: [[['harkonnen', 3]], [['harkonnen', 4]], [['harkonnen', 3]]], far: 24, chief: 'harkonnen' },
   jihad_corrino: { waves: [[['corrino', 2]], [['corrino', 3]], [['corrino', 3]]], far: 24, chief: 'corrino' },
+  jihad_synoche: { waves: [[['synoche', 3]], [['synoche', 4]], [['synoche', 3]]], far: 24, chief: 'synoche' },
   jihad_hold: { waves: [[['fremen', 2]], [['fremen', 3]], [['fremen', 3]]], far: 24, chief: 'fremen' }
 }
 const actSieges = {}           // uuid of the player -> the siege
@@ -116,8 +117,9 @@ function actSoldiers(s, level, x, y, z, far, list, chief) {
     const at = actSpot(level, x, y, z, far)
     if (at) s.runCommandSilent(`execute in ${dim} positioned ${at.x} ${at.y} ${at.z} run ${make}`)
   }
-  list.forEach(l => { for (let i = 0; i < l[1]; i++) put(garde(l[0], '~ ~ ~', tags, i % 3 == 2)) })
-  if (chief) put(capitaine(chief, '~ ~ ~', tags))
+  // 'synoche' is no camp House: the warriors of Enfeil are built by dune_jihad.js
+  list.forEach(l => { for (let i = 0; i < l[1]; i++) put(l[0] == 'synoche' ? jihadSynoche(i % 3 == 2 ? 'archer' : 'sword', tags) : garde(l[0], '~ ~ ~', tags, i % 3 == 2)) })
+  if (chief) put(chief == 'synoche' ? jihadSynoche('officer', tags) : capitaine(chief, '~ ~ ~', tags))
   // a list of the script: concat() refuses the Java list the level gives
   const came = []
   level.getEntities().forEach(en => { if (en.getTags().contains(mark)) came.push(en) })

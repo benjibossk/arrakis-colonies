@@ -135,6 +135,8 @@ function frontOpen(st, rnd) {
   if (led && !go) return
   let house = go ? go.h : frontHouse(st)
   if (!house) return
+  // a campaign has taken this House's war days over (dune_campaign.js): the turn passes to the next House
+  if (st.cmpHouse && st.cmpHouse == house) { st.frontTurn = (st.frontTurn || 0) + 1; return }
   let land = go && frontFair(st, house, go.land) ? go.land : frontLand(st, house, rnd)
   // the aim comes from the state of the war (dune_sixfronts_engine.js)
   if (typeof sixStart == 'function') sixStart(st, house, land, st.frontN || 1, st.frontD || 'standard')

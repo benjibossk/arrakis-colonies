@@ -42,6 +42,7 @@ function frontInputs(s, st) {
   st.frontN = frontPlayerCount(s)
   st.frontD = difficultyName(s)
   st.frontOff = s.persistentData.getBoolean('dune_front_off')
+  st.cmpHouse = typeof cmpHouseNow == 'function' ? cmpHouseNow(s) : '' // dune_campaign.js
 }
 
 // ---------- the site ----------
@@ -340,7 +341,8 @@ function frontAim(s, p) {
   const hit = p.rayTrace(48)
   return hit && hit.block ? { x: hit.block.x, z: hit.block.z } : null
 }
-function frontCommandGroup(s, p, gid, order) {
+// to: a place given by a written plan (dune_plan_orders.js) instead of the look of the player
+function frontCommandGroup(s, p, gid, order, to) {
   const st = warGet(s), f = st.front, site = frontSite(s)
   if (!frontLive(st)) return
   const q = f.squads.filter(x => x.id == gid && x.men.length)[0]
@@ -353,10 +355,10 @@ function frontCommandGroup(s, p, gid, order) {
     place = { x: cart.x, z: cart.z }
   } else if (order == 'follow') place = { x: p.x, z: p.z }
   else {
-    let aim = frontAim(s, p)
+    let aim = to || frontAim(s, p)
     if (aim) place = aim
     else if (order == 'attack') { p.tell(TR('front.order.aim').color('red')); return }
-    if (Math.hypot(place.x - men[0].x, place.z - men[0].z) > 48) { p.tell(TR('front.order.far').color('red')); return }
+    if (!to && Math.hypot(place.x - men[0].x, place.z - men[0].z) > 48) { p.tell(TR('front.order.far').color('red')); return }
   }
   q.owner = frontId(p)
   // holding near a post makes it the post of the group
@@ -546,6 +548,7 @@ function frontSettle(s, st, result) {
   f.paid = true
   if (typeof cwEnd == 'function') cwEnd(s, f, result, by, fighters) // dune_colonywar.js
   if (typeof vetBattle == 'function') vetBattle(s, 'end', f, { result: result, by: fighters }) // dune_veteran.js
+  if (typeof cmpFront == 'function') cmpFront(s, st, f, result) // dune_campaign.js
 }
 // Removes what an operation left in the world
 function frontSweep(s) {
