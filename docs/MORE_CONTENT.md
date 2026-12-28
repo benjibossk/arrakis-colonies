@@ -1499,8 +1499,8 @@ than the 4 / 6 / 1 / 6.5 of the plan.
 ## The network of Kynes (built)
 
 Addition 5. `/dune_network`, closed until an operator writes `/dune_network on` (`off` takes everything back, `reset`,
-`reveal` and `test <seed>` are for operators). Rules in `dune_network_engine.js`, game side in `dune_network.js`, tests
-in `tools/test_network.js` and `tools/test_network_game.js` (a false server). **Not yet tried in the game.**
+`reveal` and `test <seed>` are for operators). Rules in `dune_network_engine.js`, game side in `dune_network.js` and
+`dune_network_after.js`, tests in `tools/test_network.js` and `tools/test_network_game.js` (a false server). **Not yet tried in the game.**
 
 **What is built.** Stations 2 to 8, each a small yard set on open sand, on a chain some 250 blocks apart. Each has a log,
 three instruments, a work bench and its own fault, drawn for the world. The player reads, puts real pieces of the pack or
@@ -1511,17 +1511,30 @@ the cutter, trade water for it or take it by force, after which their prices dou
 of the keepers and the needle of the paracompass find it. `/dune_network map` shows one more layer for each station; after
 three, the group chooses once between more green and one more spice blow. In era 3 the war stops one station, once.
 
+**Holders, envoys, keepers.** Stations 3, 5 and 8 are held, besides the seventh: a first trial makes three men stand
+up (nothing is spent); beat them, or pay 32 solari to make them leave. The one who makes the choice gains or loses
+standing with the Fremen, the Corrino and the Harkonnen, and two envoys come to the station of the choice: a naib and a
+CHOAM factor. The pleased one gives once (plants, or 48 solari). The other asks: after green, the factor wants 96 solari or
+12 spice, or sends five men against the station; after spice, the naib wants 8 literjons or 24 poverty grass, or the
+Fremen stop the station, which must be repaired again with a new fault. Each keeper of a repaired station asks once for
+supplies of their trade, gives 16 solari and a little Fremen standing, and tells what happened since; with all seven
+supplied, the map gives tomorrow's wind too. In era 5 the log of a working station names who repaired it and what was
+chosen.
+
 **Differences from the text above.** The stations are yards of our own, not the structures of the mod: only the first
 point of the chain looks for an `ecological_station`. The paracompass is the one the pack already has
 (`dune:wkd_paracompass`). Station 2 stands a block of white concrete for the dew collector. The relay of station 6 is
-judged by the height of a mast, not by three points found with the paracompass. In era 5 only the heading of the logs
-changes. No Fremen or House reaction to the choice beyond the message to all.
+judged by the height of a mast, not by three points found with the paracompass. In era 5 the old records are two more
+lines in the log, not a new object to find.
 
-**Hours, a guess and not a measure.** Some 2.5 km of walking and 5 to 15 minutes a station: **1 to 2 hours** for a first
-game, against 16.75 over the four profiles (5 to 6.5 for the builder and the explorer) in the forecast. A station is
-repaired once per world.
+**Hours, a guess and not a measure.** Some 2.5 km of walking and 5 to 15 minutes a station (1 to 2 hours), three or four
+skirmishes (15 to 20 minutes), the envoys (10 to 20 minutes) and the keepers' supplies (20 minutes from a stocked colony,
+about an hour otherwise): **about 2 to 3 hours** for a first game, against 16.75 over the four profiles in the forecast.
+A station is repaired once per world.
 
-**Known limits.** In peaceful difficulty the smugglers' guards vanish and the cutter is given.
+**Known limits.** In peaceful difficulty the guards and holders vanish: the toll still frees a station, the cutter is
+bought or traded, and a refused factor's raid waits until the difficulty is raised. A raid lost or left is met again; the
+keepers and the station are never harmed by it.
 
 ## Ixian machines under inspection (built)
 

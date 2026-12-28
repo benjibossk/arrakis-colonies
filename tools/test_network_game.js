@@ -1,16 +1,13 @@
 // The network of Kynes in the game, on a false server: node tools/test_network_game.js
 const assert = require('assert'), vm = require('vm')
 const { makeWorld, boot, player, seconds, restart, kill, tagged, GROUND } = require('./fake_game.js')
-const FILES = ['dune_network_engine.js', 'dune_network.js']
+const FILES = ['dune_network_engine.js', 'dune_network.js', 'dune_network_after.js']
 const NAMES = ['netLoad', 'netSave', 'netWork', 'netDeal', 'netOffer', 'netCard', 'netMap', 'netChoose', 'netGreen', 'netSpice', 'netBlown', 'netCompass', 'netBlocks', 'netSwitch', 'netReset', 'netReveal',
-  'netDraw', 'netSlots', 'netPlaces', 'netBearing', 'NET_IDS', 'NET_TOOL_AT', 'NET_LOG_AT', 'NET_BENCH_AT']
+  'netDraw', 'netAnswer', 'netEnvoyTalk', 'netToll', 'netSupply', 'netAfter', 'NET_ASK', 'NET_SUPPLY', 'NET_HELD', 'NET_ENVOY_AT', 'NET_KEEPER_AT', 'netSlots', 'netPlaces', 'netBearing', 'NET_IDS', 'NET_TOOL_AT', 'NET_LOG_AT', 'NET_BENCH_AT']
 
-// defect: script put over the loaded one, to see that the checks notice it
-function play(defect) {
-  const w = makeWorld(5)
-  let now = 1e6
-  const MORE = {
-    Date: { now: () => now }, console: { error: m => w.bad.push(m), info() {}, log() {}, warn() {} },
+// what the false server lacks, for the two runs
+const COMMON = w => { const MORE = {
+    Date: Date, console: { error: m => w.bad.push(m), info() {}, log() {}, warn() {} },
     wormSand: (level, x, z) => !w.loaded(x, z) ? undefined : w.rock ? null : GROUND,
     crsFree: () => !w.claimed, crsTowns: () => [], CRS_AIR: ['minecraft:air', 'minecraft:cave_air'],
     opsCmd: (s, dim, cmd) => s.runCommandSilent(`execute in ${dim} run ${cmd}`),
@@ -18,8 +15,16 @@ function play(defect) {
     opsLoaded: (s, at) => w.loaded(at.x, at.z),
     opsFind: () => null, opsHandsOff: (p, key) => p.told.push(key), eraLoad: () => ({ era: w.era === undefined ? 4 : w.era }),
     eraDeed: (s, what) => { (w.deeds = w.deeds || []).push(what) },
-    DUEL_TYPE: 'minecolonies:camppirate'
-  }
+    DUEL_TYPE: 'minecolonies:camppirate',
+    dvCount: (p, id) => p.items[id] || 0, addReps: (p, m, why) => { for (const f in m) MORE.addRep(p, m[f], why, f) },
+    addRep: (p, n, why, f) => { w.rep = w.rep || {}; const k = p.username + ':' + f; w.rep[k] = (w.rep[k] || 0) + n }
+  }; return MORE }
+
+// defect: script put over the loaded one, to see that the checks notice it
+function play(defect) {
+  const w = makeWorld(5)
+  let now = 1e6
+  const MORE = Object.assign(COMMON(w), { Date: { now: () => now } })
   let api, g, s, p, q
   // what the false server lacks: clear, and the doubles of persistentData
   const fit = () => {
@@ -87,6 +92,12 @@ function play(defect) {
     if (station == 8) set(8, d.w, ['dune:windtrap'])
   }
 
+  const band = station => tagged(w, 'net_band').filter(x => x.tags.contains('net_s' + station) && x.isAlive())
+  const beat = station => { seconds(w, api, 1); band(station).forEach(x => kill(w, api, x)); seconds(w, api, 2) }
+  const touch = tag => { const en = tagged(w, tag)[0]; assert(en, 'nobody tagged ' + tag); near(en.x, en.z); api.fire('ItemEvents.entityInteracted', { player: p, server: s, target: en, hand: 'MAIN_HAND', cancel() {} }) }
+  const keeper = station => { forget(); w.rows = []; touch('net_s' + station) }
+  const toll = station => { near(rec(station).yard[0], rec(station).yard[2]); g.netToll(s, p, station) }
+
   // closed until an operator opens it
   g.netCard(s, p); assert(told('net.no.closed'))
   near(1000, 1000); seconds(w, api, 3)
@@ -141,7 +152,15 @@ function play(defect) {
   p.items = {}
 
   // stations 3 and 4
-  reach(3); trial(3); assert(told('net.why.3.none'))
+  reach(3)
+  // the third is held: a trial makes them stand up, costs nothing and repairs nothing
+  set(3, 0, ['minecraft:sandstone']); p.items = {}; trial(3)
+  assert(told('net.held.3') && !st().done[3] && p.items['minecraft:redstone'] === 1, 'held station')
+  assert.strictEqual(band(3).length, 3); trial(3); assert.strictEqual(band(3).length, 3, 'a second band')
+  seconds(w, api, 2); assert(!rec(3).freed)
+  beat(3); assert(rec(3).freed && !rec(3).band && w.said.indexOf('net.held.beaten') >= 0, 'band beaten')
+  lift(); p.items = {}
+  trial(3); assert(told('net.why.3.none'))
   solve(3); trial(3); assert(st().done[3], 'station 3'); lift()
   forget(); g.netChoose(s, p, 'green'); assert(told('net.no.early'))
   reach(4)
@@ -154,12 +173,46 @@ function play(defect) {
   const third = st().places[4]
   forget(); g.netChoose(s, p, 'green'); assert(w.said.indexOf('net.choice.done.green') >= 0)
   forget(); g.netChoose(s, p, 'spice'); assert(told('net.no.chosen'))
+  assert.deepStrictEqual([w.rep['p0:fremen'], w.rep['p0:corrino'], w.rep['p0:harkonnen']], [5, -3, -2], 'what the sides make of it')
+  forget(); g.netCard(s, p); assert(told('net.envoy.wait.factor'))
+  // green: the factor asks, the naib gives, once
+  near(rec(4).yard[0], rec(4).yard[2]); seconds(w, api, 11)
+  assert(tagged(w, 'net_envoy').length == 2, 'two envoys')
+  seconds(w, api, 11); assert(tagged(w, 'net_envoy').length == 2, 'envoys twice')
+  forget(); g.netAnswer(s, p, 'pay'); assert(told('net.no.far'))
+  p.items = {}; forget(); w.rows = []; touch('net_factor'); assert(told('net.envoy.ask.factor') && w.rows.filter(x => x.clickEvent).length == 3)
+  forget(); g.netAnswer(s, p, 'pay'); assert(told('net.no.short') && st().after.state == 'open')
+  touch('net_naib'); assert(told('net.envoy.glad.naib') && p.items['dune:wkd_grass'] === 8 && st().after.gift)
+  seconds(w, api, 11); assert(!tagged(w, 'net_naib').length, 'the naib stays')
+  // refused: their men come, and are beaten
+  touch('net_factor'); forget(); g.netAnswer(s, p, 'refuse'); assert(w.said.indexOf('net.envoy.answer.green.no') >= 0 && st().after.state == 'raid')
+  assert(w.rep['p0:corrino'] == -8 && st().done[4])
+  near(rec(4).yard[0], rec(4).yard[2]); seconds(w, api, 2); assert.strictEqual(band(4).length, 5); assert(w.said.indexOf('net.raid.come') >= 0)
+  beat(4); assert(st().after.state == 'done' && w.said.indexOf('net.raid.beaten') >= 0, 'raid beaten')
+  seconds(w, api, 11); assert(!tagged(w, 'net_envoy').length && !band(4).length)
+  forget(); g.netAnswer(s, p, 'pay'); assert(told('net.no.settled'))
+  // the keeper of station 2 asks, is given, and tells the rest
+  keeper(2); assert(told('net.need.2') && w.rows.filter(x => x.clickEvent).length == 1)
+  p.items = {}; forget(); g.netSupply(s, p, 2); assert(told('net.no.short'))
+  p.items = { 'minecraft:white_concrete': 10 }; g.netSupply(s, p, 2)
+  assert(told('net.since.2') && p.items['minecraft:white_concrete'] === 2 && p.items['dune:solari'] === 16 && st().supplied[2])
+  p.items = { 'minecraft:white_concrete': 10 }; forget(); g.netSupply(s, p, 2); assert(told('net.no.settled') && p.items['minecraft:white_concrete'] === 10)
+  keeper(2); assert(told('net.since.2') && !told('net.need.2'))
+  forget(); near(rec(2).yard[0] + 300, rec(2).yard[2]); g.netSupply(s, p, 3); assert(told('net.no.far'))
+  p.items = {}
   assert(g.netGreen(s, third[0], third[1]) === 1 && g.netGreen(s, third[0] + 400, third[1]) === 0 && g.netSpice(s, third[0], third[1]) === 0)
   g.netBlown(s, 1, 2); g.netBlown(s, 3, 4); g.netBlown(s, 5, 6); g.netBlown(s, 7, 8)
   assert.strictEqual(JSON.stringify(st().blows), '[[7,8],[5,6],[3,4]]')
 
   // station 5: the plants of a wrong face die, the others stay
   reach(5)
+  // held too: paid to leave
+  p.items = {}; trial(5); assert(told('net.held.5') && band(5).length == 3)
+  forget(); toll(5); assert(told('net.no.money') && !rec(5).freed)
+  p.items = { 'dune:solari': 40 }; toll(5); assert(rec(5).freed && !rec(5).band && p.items['dune:solari'] === 8 && !band(5).length, 'toll')
+  seconds(w, api, 2); assert(!rec(5).band)
+  forget(); toll(5); assert(told('net.no.settled') && p.items['dune:solari'] === 8)
+  p.items = {}
   // the beds are a ground the planting rules of the pack take, for the grass and for the shrub
   const rules = require('fs').readFileSync(__dirname + '/../server/kubejs/server_scripts/dune_wikidesert_plants.js', 'utf8')
   rec(5).slots.forEach(q => assert.strictEqual(id(q[0], q[1], q[2]), 'dunemm:rocksand'))
@@ -242,7 +295,17 @@ function play(defect) {
   const eight = st().places[8]
   near(eight[0] + 150, eight[1]); forget(); assert(g.netCompass(p) && told('net.compass.hidden'))
   near(eight[0] + 500, eight[1]); assert(!g.netCompass(p))
-  reach(8); solve(8); trial(8); assert(st().done[8]); lift()
+  reach(8)
+  // a band which is gone before it was ever seen (peaceful) frees nothing; the toll still can
+  trial(8); assert(told('net.held.8')); band(8).forEach(x => x.discard()); seconds(w, api, 2); assert(!rec(8).freed && !rec(8).band, 'won without a fight')
+  p.items = { 'dune:solari': 32 }; toll(8); assert(rec(8).freed)
+  solve(8); trial(8); assert(st().done[8]); lift()
+  // all seven supplied: the map gives the wind of tomorrow
+  { const x = st(); g.NET_IDS.forEach(i => { x.supplied[i] = true }); g.netSave(s, x) }
+  forget(); g.netMap(s, p); assert(told('net.map.wind_next'))
+  // years after, the log keeps the names
+  w.era = 5; forget(); work(2, 'log'); assert(told('net.record.done') && told('net.record.green')); w.era = 4
+  forget(); work(2, 'log'); assert(!told('net.record.done'))
   forget(); g.netCard(s, p); assert(told('net.card.complete'))
   forget(); g.netMap(s, p)
   ;['net.map.title', 'net.map.storm_none', 'net.map.water_none', 'net.map.wind', 'net.map.spice_at', 'net.map.worm_none'].forEach(k => assert(told(k), 'the map lacks ' + k))
@@ -277,7 +340,47 @@ function play(defect) {
   clean()
 }
 
+// the other choice: the naib is the angry one, and a refusal stops the station
+function spice(defect) {
+  const w = makeWorld(6)
+  let api = boot(w, FILES, NAMES, Object.assign({}, COMMON(w)))
+  const g = api.g, s = api.s, p = player(w, 'p0', 1000, 1000)
+  p.server = s; p.level.server = s
+  if (defect) vm.runInContext(defect, api.ctx)
+  const run = s.runCommandSilent
+  s.runCommandSilent = text => { const m = /^clear (\S+) (\S+) (\d+)/.exec(text); if (!m) return run(text); p.items[m[2]] -= Number(m[3]) }
+  const st = () => g.netLoad(s)
+  g.netSwitch(s, p, true); g.netReset(s, p, 41)
+  const x = st(); x.anchor = [1000, 1000]; x.places = g.netPlaces(41, 1000, 1000)
+  x.done = { 2: 'p0', 3: 'p0', 4: 'p0' }; x.stations = {}
+  ;[2, 3, 4].forEach(i => { x.stations[i] = { seed: 41, marks: [], npcs: [], slots: [], yard: null } })
+  g.netSave(s, x)
+  g.netChoose(s, p, 'spice')
+  assert.deepStrictEqual([w.rep['p0:fremen'], w.rep['p0:corrino']], [-5, 4])
+  const near = (a, b) => { p.x = a; p.z = b }
+  near(x.places[4][0], x.places[4][1]); seconds(w, api, 22)
+  const yard = st().stations[4].yard
+  assert(yard && tagged(w, 'net_envoy').length == 2)
+  const at = who => near(yard[0] + g.NET_ENVOY_AT[who][0], yard[2] + g.NET_ENVOY_AT[who][1])
+  at('factor'); g.netEnvoyTalk(s, p, 'factor'); assert(p.items['dune:solari'] === 48)
+  g.netEnvoyTalk(s, p, 'factor'); assert(p.items['dune:solari'] === 48, 'gift twice')
+  return { w, g, s, p, api, st, at, yard }
+}
+function spiceAnswers(defect) {
+  let t = spice(defect)
+  t.at('naib'); t.p.items = { 'dune:literjon': 9 }; t.g.netAnswer(t.s, t.p, 'pay')
+  assert(t.p.items['dune:literjon'] === 1 && t.st().after.state == 'done' && t.st().done[4] && t.w.rep['p0:fremen'] === -2)
+  t = spice(defect)
+  t.at('naib'); t.g.netAnswer(t.s, t.p, 'refuse')
+  assert(t.st().after.state == 'done' && !t.st().done[4] && !t.st().stations[4].yard && t.st().stations[4].seed == 1041 && t.w.rep['p0:fremen'] === -10, 'the station is not stopped')
+  assert(!tagged(t.w, 'net_s4').length)
+  // switched off: nobody of ours is left
+  t = spice(defect)
+  t.g.netSwitch(t.s, t.p, false); assert(!tagged(t.w, 'net_envoy').length, 'envoys left after off')
+}
+
 play()
+spiceAnswers()
 if (process.argv[2] == 'defects') {
   const DEFECTS = {
     'closed network acts': 'netSwitch = (function(f){return f})(netSwitch); netLoad = (function(f){return function(s){var t=f(s); t.open=true; return t}})(netLoad)',
@@ -293,11 +396,21 @@ if (process.argv[2] == 'defects') {
     'choice twice': 'netLoad = (function(f){return function(s){var t=f(s); t.choice=null; return t}})(netLoad)',
     'war each time': 'netWar = (function(f){return function(s,st){st.warred=false; return f(s,st)}})(netWar)',
     'off leaves blocks': 'netStrike = function(){}',
+    'nobody holds': 'netHeld = function(){ return false }',
+    'won unseen': 'netBands = (function(f){return function(s,st,here){ Object.keys(st.stations).forEach(function(i){ var b=st.stations[i].band; if(b) b.seen=true }); return f(s,st,here) }})(netBands)',
+    'toll free': 'netToll = function(s,p,id){ var t=netLoad(s); t.stations[id].freed=true; delete t.stations[id].band; netSave(s,t) }; netHeld = (function(f){return function(s,p,st,id){ var r=f(s,p,st,id); if(r) st.stations[id].freed=true; netSave(s,st); return r }})(netHeld)',
+    'no choice standing': 'netAfterStart = function(){}',
+    'envoys twice': 'netEnvoys = function(s,st){ var r=st.stations[netAfter(st).station]; netEnvoySummon(s,r,"naib"); netEnvoySummon(s,r,"factor") }',
+    'gift twice': 'netAfter = (function(f){return function(st){ var a=f(st); if(a) a.gift=false; return a }})(netAfter)',
+    'refusal free': 'netStop = function(){}',
+    'supply free': 'NET_SUPPLY[2][1] = 0',
+    'supply twice': 'netLoad = (function(f){return function(s){ var t=f(s); t.supplied={}; return t }})(netLoad)',
+    'envoys left behind': 'netAfterClear = function(){}',
     'takes a replaced block': 'netTake = function(s,m){ if(!opsLoaded(s,{dim:"dune:arrakis",x:m[0],z:m[2]})) return false; opsCmd(s,"dune:arrakis","setblock "+m[0]+" "+m[1]+" "+m[2]+" minecraft:air"); return true }'
   }
   Object.keys(DEFECTS).forEach(name => {
     let caught = ''
-    try { play(DEFECTS[name]) } catch (e) { caught = String(e.message).split('\n')[0].slice(0, 90) }
+    try { play(DEFECTS[name]); spiceAnswers(DEFECTS[name]) } catch (e) { caught = String(e.message).split('\n')[0].slice(0, 90) }
     console.log((caught ? 'caught  ' : 'MISSED  ') + name + '  ' + caught)
   })
 } else console.log('network: stations 2 to 8, smugglers, restart, war and switch-off on the false server')
