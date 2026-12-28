@@ -230,7 +230,7 @@ function landsCard(s, p) {
   const add = (key, color, cmd, n) => { if (row.length) row.push(' '); row.push(dvButton('lnd.button.' + key, color, '/dune_lands ' + cmd, n === undefined ? '' : n)) }
   if (op.state == 'plan') landsPlans(s, p, op)
   else {
-    const hook = landsHook(op)
+    let hook = landsHook(op)
     p.tell(TR('lnd.now', TR(landsTx(op.land, 'plan', op.plan))).color('green'))
     let guide = hook.guide(op)
     p.tell(guide ? guide.color('gold') : TR(landsTx(op.land, 'todo', op.plan), LANDS_WIDE).color('gray'))
@@ -807,7 +807,7 @@ ItemEvents.entityInteracted(e => {
   if (!e.target || !e.server || !e.target.getTags().contains('dune_field')) return
   let mine = false
   e.target.getTags().forEach(t => { if (/^dfg_land-.*-\d$/.test(String(t))) mine = true })
-  if (mine) { const op = landsMine(e.server, e.player); landsLater(e, (op && landsHook(op).talk) || landsTalk) }
+  if (mine) { let op = landsMine(e.server, e.player); landsLater(e, (op && landsHook(op).talk) || landsTalk) }
 })
 BlockEvents.rightClicked('minecraft:barrel', e => {
   if (!e.server || !e.player || !landsBlock(e.server, e.block)) return
