@@ -59,5 +59,7 @@
   "entity.dune_creatures.moor_goat": "Cabra del páramo",
   "item.dune_creatures.moor_goat_spawn_egg": "Huevo generador: Cabra del páramo",
   "entity.dune_creatures.d_wolf": "Lobo D",
-  "item.dune_creatures.d_wolf_spawn_egg": "Huevo generador: Lobo D"
+  "item.dune_creatures.d_wolf_spawn_egg": "Huevo generador: Lobo D",
+  "entity.dune_creatures.kulon": "Kulón",
+  "item.dune_creatures.kulon_spawn_egg": "Huevo generador: Kulón"
 }

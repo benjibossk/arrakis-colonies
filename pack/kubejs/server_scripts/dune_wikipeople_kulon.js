@@ -1,8 +1,7 @@
-// The kulon: the desert ass of the smugglers, a pack beast that drinks. It is the donkey of the game under its name,
-// with a chest: lead it on a rope like any caravan, it does not call the worm as a machine does. Once a day it needs a
+// The kulon: the desert ass of the smugglers, a pack beast that drinks. Its own animal (dune_creatures:kulon, a donkey
+// underneath: the ones bought as donkeys are swapped by the mod, which keeps their tags), with a chest: lead it on a rope like any caravan, it does not call the worm as a machine does. Once a day it needs a
 // literjon, or it drags its feet. A green baradye mark calls your beasts. persistentData 'wkp_kulons' { uuid: [ids] }
-// open: the smugglers sell it only once it has a model of its own (the donkey of the game stands in for it)
-const WKP_KULON = { open: false, price: 150, max: 4, thirst: 24000, rally: 64 }
+const WKP_KULON = { open: true, price: 150, max: 4, thirst: 24000, rally: 64 }
 
 function wkpKulonBuy(s, p) {
   if (!['smuggler_boss', 'smuggler_contact'].some(w => smugNear(p, w)) || getRep(p, 'smugglers') < 0) { p.tell(TR('wkp.kulon.far').color('red')); return }
@@ -14,7 +13,7 @@ function wkpKulonBuy(s, p) {
   mine.push(n)
   all[id] = mine
   wkpKeep(s, 'wkp_kulons', all)
-  s.runCommandSilent(`execute in ${p.level.dimension} run summon minecraft:donkey ${p.x} ${p.y} ${p.z} {Tame:1b,ChestedHorse:1b,PersistenceRequired:1b,` +
+  s.runCommandSilent(`execute in ${p.level.dimension} run summon dune_creatures:kulon ${p.x} ${p.y} ${p.z} {Tame:1b,ChestedHorse:1b,PersistenceRequired:1b,` +
     `CustomName:'${JSON.stringify(TO('wkp.kulon.name'))}',Tags:["dune_wkp_kulon","wkp_${id}","wkpk${n}"]}`)
   p.give('minecraft:lead')
   p.tell(TR('wkp.kulon.bought').color('green'))

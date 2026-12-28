@@ -59,5 +59,7 @@
   "entity.dune_creatures.moor_goat": "Moor Goat",
   "item.dune_creatures.moor_goat_spawn_egg": "Moor Goat Spawn Egg",
   "entity.dune_creatures.d_wolf": "D-wolf",
-  "item.dune_creatures.d_wolf_spawn_egg": "D-wolf Spawn Egg"
+  "item.dune_creatures.d_wolf_spawn_egg": "D-wolf Spawn Egg",
+  "entity.dune_creatures.kulon": "Kulon",
+  "item.dune_creatures.kulon_spawn_egg": "Kulon Spawn Egg"
 }

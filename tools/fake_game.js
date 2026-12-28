@@ -111,7 +111,7 @@ function boot(w, files, names, extra) {
       en.uuid = uuidOf(own[1].split(','))
       if (w.entities.some(o => o.uuid == en.uuid)) { w.bad.push('two entities with one UUID'); return }
     }
-    if (/dune_creatures/.test(type) && !/DuneSide/.test(nbt)) w.bad.push('soldier without a side')
+    if (/dune_creatures/.test(type) && type != 'dune_creatures:kulon' && !/DuneSide/.test(nbt)) w.bad.push('soldier without a side')
     join(en)
   }
   const command = text => {

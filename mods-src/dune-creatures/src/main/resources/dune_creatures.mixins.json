@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "fr.dune.creatures.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["FootingMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

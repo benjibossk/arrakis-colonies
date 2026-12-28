@@ -260,6 +260,7 @@ test('kulon: only from a smuggler, paid, four at most', () => {
   t.w.smuggler = true
   for (let i = 0; i < 5; i++) t.g.wkpKulonBuy(t.api.s, p)
   assert(F.tagged(t.w, 'dune_wkp_kulon').length === 4 && p.items['dune:solari'] === 400 && p.items['minecraft:lead'] === 4)
+  assert(F.tagged(t.w, 'dune_wkp_kulon').every(e => e.type === 'dune_creatures:kulon'), 'its own animal, never the donkey of the game')
   F.kill(t.w, t.api, beast(t, 0))
   t.g.wkpKulonBuy(t.api.s, p)
   assert.strictEqual(p.items['dune:solari'], 250, 'a dead beast frees its place')

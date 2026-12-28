@@ -38,8 +38,10 @@ Human patrols (decided by the owner; no new model needed): Harkonnen patrol (hos
 | Sandtrout | CANON, checked (about 9 m in the books; shrink it for play) | neutral | open sand, any time | slides away, splits from sand when disturbed | 0.8 | water, pre-spice | silverfish or slime | M |
 | Desert hawk | CANON (Kynes appendix), checked | ambient | day, sky over rock | circles over carcasses, shows where loot is | 0.8 | feather (arrows) | parrot or phantom | N |
 | Kit fox | CANON, checked | neutral | rock and sand edge, night | hunts mice, shy | 0.6 | hide | fox | N |
-| Kulon (wild ass) | CANON (Terminology), checked | neutral, tameable | Shield Wall, day | slow pack or mount, drinks water | 1.4 | leather | donkey | N |
+| Kulon (wild ass) | CANON (Terminology), checked | neutral, tameable | Shield Wall, day | slow pack or mount, drinks water | 1.4 | leather | own model, dune_creatures:kulon | N |
 | Scorpion | CANON animal; a large hostile one is INVENTED | hostile | rock, night | small ambush, poison | 0.8 | venom (poison blade) | spider | N |
+
+The kulon is done: sold by the smugglers (dune_wikipeople_kulon.js), no natural spawn, no breeding; skins, stillsuit and nose filter on the model, bales shown only with its chest.
 
 Also named in the lore if more are wanted (CANON, checked unless said): desert hare, sand terrapin, desert owl, trapdoor spider, centipede, vulture, wormfly. D-wolves are God Emperor era: wrong period.
 

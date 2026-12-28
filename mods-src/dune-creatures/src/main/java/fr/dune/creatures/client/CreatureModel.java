@@ -22,6 +22,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 
 /** Model written by tools/creatures_dune.py; bones are animated by their name. */
 final class CreatureModel extends EntityModel<Mob> {
@@ -95,6 +96,13 @@ final class CreatureModel extends EntityModel<Mob> {
         }
     }
 
+    private void show(String name, boolean visible) {
+        ModelPart part = bones.get(name);
+        if (part != null) {
+            part.visible = visible;
+        }
+    }
+
     /** Same movement on both sides, mirrored. */
     private void pair(String name, float x, float y, float z) {
         turn(name.replace('#', 'r'), x, y, z);
@@ -117,6 +125,14 @@ final class CreatureModel extends EntityModel<Mob> {
             if (!bones.containsKey("jaw")) {
                 turn("head", bite * .5F, 0, 0);
             }
+        }
+        if (mob instanceof AbstractChestedHorse mount) {
+            // the kulon: its load only with the chest, its saddle only when saddled, its neck down to graze
+            show("cargo", mount.hasChest());
+            show("saddle", mount.isSaddled());
+            float graze = mount.getEatAnim(age - mount.tickCount);
+            turn("neck", graze * 1.66F, 0, 0);
+            turn("head", -graze * .2F, 0, 0);
         }
         switch (anim) {
             case "walk" -> {

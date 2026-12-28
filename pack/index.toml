@@ -16101,6 +16101,10 @@ file = "kubejs/data/dune/tags/worldgen/structure/sietch.json"
 hash = "012238ac88d355236886a102957d5bf6357c15e35e81d5be3affd9dd811d69ae"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/structure/solid_footing.json"
+hash = "cf8313591b229ce2c33d509d1f866811c38851ff37b9598bfb0336f8c2033945"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/structure/terraformer.json"
 hash = "b9211b36c80a9a8e1cfaaa3cc9076545d872a8cb77738933b781fd524b086888"
 
@@ -18374,7 +18378,7 @@ hash = "4d5811400da6f09c20a143c6b2e354c6e42438034a3852f64bde18722ae54333"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wikipeople_kulon.js"
-hash = "7db0c56b5a0a4ef87e0f42ca3a504c7d1325ef91416aa74726f47eeaba9b9235"
+hash = "0ba2dbd666afbc5c717a059ba212e468d1b3830508b07064fe4623d5ae32fd3c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wikipeople_seeker.js"
