@@ -17,12 +17,21 @@ function play(E, low, opts) {
   const guards = d.posts.slice(0, opts.posts === undefined ? 12 : opts.posts).map((p, i) => ({ i: i, x: p[0] + 0.5, z: p[1] + 0.5, y: low[E.sgeAt(p[0], p[1])] + p[2], hp: 18, armor: 0, wait: rnd() * SHOT }))
   let m = E.sgeMap(low, blocks), heart = E.sgeHeartOf(low)
   const walk0 = E.sgeField(m, heart, false), shut = !E.sgeMuster(walk0, side)
-  const muster = shut ? null : E.sgeMuster(opts.doctrine == 'sappers' ? E.sgeField(m, heart, true) : walk0, side)
+  const muster = shut ? null : E.sgeMuster(E.sgeHas(opts.doctrine, 'sappers') ? E.sgeField(m, heart, true) : walk0, side)
   if (!muster) return { end: 'shut', blocks: blocks }
-  const run = E.sgeBegin(opts.doctrine, side, muster), army = E.sgeArmy(opts.house || 'harkonnen', opts.n || 12, opts.doctrine)
+  const secret = E.sgeSecret(opts.num || (opts.seed || 1) * 7919, side)
+  const stores = E.SGE_STORE_AT.map(q => [q[0], low[E.sgeAt(q[0], q[1])], q[1]])
+  const run = E.sgeBegin(opts.doctrine, side, muster, { stores: stores, first: secret.first })
+  const army = E.sgeArmy(opts.house || 'harkonnen', opts.n || 12, opts.doctrine)
   run.steps = muster.steps
   const ranks = E.sgeRanks(walk0, muster, army.length)
-  let men = army.map((a, i) => Object.assign({ id: i, x: ranks[i].x + 0.5, y: ranks[i].y, z: ranks[i].z + 0.5, hp: KIND[a.type][0], armor: KIND[a.type][1], wait: rnd() * SHOT }, a))
+  const put = (a, i) => {
+    let c = a.crew ? E.sgeGunPost(walk0, muster, side, secret.lane, i % E.SGE_CREW) : ranks[i]
+    if (a.knife) { let other = E.sgeMuster(walk0, secret.knife); if (other) c = E.sgeRanks(walk0, other, E.SGE_KNIVES)[i % E.SGE_KNIVES] || other }
+    return Object.assign({ id: i, x: c.x + 0.5, y: c.y, z: c.z + 0.5, hp: KIND[a.type][0], armor: KIND[a.type][1], wait: rnd() * SHOT }, a)
+  }
+  let all = army.map(put), men = all.filter(a => !a.air && a.wave == 0), reserve = all.filter(a => a.air || a.wave > 0)
+  run.left = reserve.length
   let plan = E.sgePlan(run, m), gaps = E.sgeGaps(m, walk0, muster), cache = {}, removed = [], orders = [], sapped = men.some(a => a.sap)
   const clear = (a, b) => {
     let ax = a.x, ay = a.y + 1.6, az = a.z, dx = b.x - ax, dy = b.y + 1.2 - ay, dz = b.z - az, n = Math.ceil(Math.hypot(dx, dy, dz) * 3)
@@ -76,6 +85,23 @@ function play(E, low, opts) {
     run.dead += men.filter(a => a.hp <= 0).length
     men = men.filter(a => a.hp > 0)
     guards.forEach(g => { if (g.hp <= 0 && run.lost.indexOf(g.i) < 0) run.lost.push(g.i) })
+    const living = () => guards.filter(g => g.hp > 0)
+    let come = E.sgeComing(run, reserve, men.length)
+    if (come.length) {
+      let drop = come.filter(a => a.air), spots = drop.length ? E.sgeLanding(m, living(), secret.quad, drop.length) : []
+      drop.forEach((a, i) => { if (spots[i]) Object.assign(a, { x: spots[i].x + 0.5, y: spots[i].y, z: spots[i].z + 0.5, via: 'air:' + E.sgeSide(spots[i].x, spots[i].z) }) })
+      men = men.concat(come)
+      run.gen++
+    }
+    E.sgeClimb(run, m, plan.dig, men, living()).forEach(q => { let a = men.find(b => b.id == q.id); Object.assign(a, { x: q.to.x + 0.5, y: q.to.y, z: q.to.z + 0.5, path: null }) })
+    let shell = E.sgeShell(run, m, men)
+    if (shell) {
+      removed.push(shell.cells)
+      shell.cells.forEach(b => { delete m.mine[E.sgeAt(b[0], b[2])][b[1]] })
+      living().forEach(g => { if (Math.hypot(g.x - shell.at[0] - 0.5, g.z - shell.at[2] - 0.5) <= E.SGE_SPLASH) g.hp -= E.SGE_SHELL_HURT })
+      plan = E.sgePlan(run, m); cache = {}
+    }
+    let gens = run.gen
     let gone = E.sgeSap(run, m, men)
     if (gone) {
       removed.push(gone)
@@ -83,9 +109,10 @@ function play(E, low, opts) {
       plan = E.sgePlan(run, m); cache = {}
     }
     if (sapped && run.charges > 0 && !men.some(a => a.sap)) { run.charges = 0; run.gen++; plan = E.sgePlan(run, m) }
-    let end = E.sgeSecond(run, men, guards.filter(g => g.hp > 0), gaps)
-    if (end) return { end: end, run: run, blocks: blocks, removed: removed, orders: orders, left: men.length, guards: guards, muster: muster,
-      report: E.sgeReport(run, end, blocks, guards.length, men.length) }
+    let burnt = run.burnt.filter(x => x).length, end = E.sgeSecond(run, men, living(), gaps)
+    if (!end && run.burnt.filter(x => x).length != burnt) { plan = E.sgePlan(run, m); cache = {} }
+    if (end) return { end: end, run: run, blocks: blocks, removed: removed, orders: orders, left: men.length + reserve.length, guards: guards, muster: muster,
+      report: E.sgeReport(run, end, blocks, guards.length, men.length + reserve.length) }
   }
 }
 module.exports = { play: play }

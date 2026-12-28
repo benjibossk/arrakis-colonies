@@ -29,7 +29,8 @@ const SGE_STALL = 8, SGE_WAYPOINT = 6
 // A rifleman who marches stops as long as he sees a guard: after SGE_STALL seconds he runs SGE_BOUND steps without shooting
 const SGE_BOUND = 12
 const SGE_THINK = 20                 // milliseconds of one tick spent on a road looked for again
-const SGE_DOCTRINES = ['mass', 'sappers']
+// in the order they are met; dune_siege_more.js says what the last four do
+const SGE_DOCTRINES = ['mass', 'sappers', 'guns', 'knives', 'blockade', 'air']
 const SGE_SIDES = [[0, -1], [1, 0], [0, 1], [-1, 0]] // north, east, south, west: where the army comes from
 const SGE_SIDE_NAMES = ['n', 'e', 's', 'w']
 const SGE_DESIGNS = ['open', 'gate', 'winding', 'thick', 'keep']
@@ -41,17 +42,30 @@ const sgeSteps = (x, z) => Math.hypot(x - SGE_HEART - 0.5, z - SGE_HEART - 0.5)
 
 // ---------- the bargain ----------
 const sgeFoeHouse = house => house == 'harkonnen' ? 'atreides' : 'harkonnen'
-const sgeNextDoctrine = last => last == 'mass' ? 'sappers' : 'mass'
+// the last siege is two doctrines at once, written 'a+b'
+const sgeKinds = doctrine => String(doctrine).split('+')
+const sgeHas = (doctrine, kind) => sgeKinds(doctrine).indexOf(kind) >= 0
 // waves: the multiplier of frontScale, diff: that of FRONT_DIFFICULTY
 const sgeCount = (waves, diff) => Math.max(4, Math.min(SGE_FOES, Math.round(SGE_BASE * waves * diff)))
-// The army: types of soldiers, the sappers first
+// The army: types of soldiers. Who has a task of his own: sap (a charge), crew (the guns), knife (over the walls),
+// air (set down inside), store (the blockade: goes for the stores, not the heart). wave: 0, 1, 2
 function sgeArmy(house, n, doctrine) {
   let out = [], shoot = house == 'harkonnen' ? 4 : 0 // the Atreides of the pack have no rifleman
+  let sap = sgeHas(doctrine, 'sappers') ? Math.min(SGE_SAPPERS, n) : 0
+  let crew = sgeHas(doctrine, 'guns') ? Math.min(SGE_CREW, n - sap) : 0
+  let knife = sgeHas(doctrine, 'knives') ? Math.min(SGE_KNIVES, n - sap - crew) : 0
+  let air = sgeHas(doctrine, 'air') ? Math.min(SGE_AIRBORNE, Math.floor(n / 2), n - sap - crew - knife) : 0
   for (let i = 0; i < n; i++) {
-    let sap = doctrine == 'sappers' && i < SGE_SAPPERS
-    let gun = !sap && shoot > 0 && i % shoot == shoot - 1
-    out.push({ type: house + (gun ? '_rifleman' : '_trooper'), gun: gun, sap: sap, squad: Math.floor(i / SGE_SQUAD) })
+    let a = { sap: i < sap, crew: i >= sap && i < sap + crew, knife: i >= sap + crew && i < sap + crew + knife, air: i >= n - air, store: false, wave: 0, squad: Math.floor(i / SGE_SQUAD) }
+    a.gun = !a.sap && !a.crew && !a.knife && shoot > 0 && i % shoot == shoot - 1
+    a.type = house + (a.gun ? '_rifleman' : '_trooper')
+    out.push(a)
   }
+  // the others come in three waves, the sappers, the crews and the knives with the first
+  let rest = out.filter(a => !a.sap && !a.crew && !a.knife && !a.air), k = sap + crew + knife
+  rest.forEach((a, i) => { a.wave = Math.min(2, Math.floor((i + k) * 3 / (rest.length + k))) })
+  // in a mix, only every other one of them leaves the heart to the rest
+  if (sgeHas(doctrine, 'blockade')) out.forEach((a, i) => { a.store = !a.sap && !a.crew && !a.air && (sgeKinds(doctrine).length == 1 || i % 2 == 0) })
   return out
 }
 // What a player may set down. at: { x, y, z } on the square, low: the ground there, n: blocks already standing.
@@ -226,9 +240,20 @@ function sgeRanks(f, at, n) {
 
 // ---------- the assault ----------
 // run: what is known of the assault, in one plain object that can be written down. No clock of its own: `t` counts the seconds
-function sgeBegin(doctrine, side, muster) {
-  return { doctrine: doctrine, side: side, at: { x: muster.x, y: muster.y, z: muster.z }, t: 0, charges: doctrine == 'sappers' ? SGE_CHARGES : 0, work: 0, front: null,
-    hold: 0, alone: 0, gen: 0, breaches: [], came: {}, seen: [0, 0, 0, 0], dead: 0, used: {}, lost: [], steps: 0 }
+// more: what is kept for the doctrine, { charges, stores: [[x, y, z], [x, y, z]], first }
+function sgeBegin(doctrine, side, muster, more) {
+  let o = more || {}
+  return { doctrine: doctrine, side: side, at: { x: muster.x, y: muster.y, z: muster.z }, t: 0, charges: sgeHas(doctrine, 'sappers') ? o.charges || SGE_CHARGES : 0, work: 0, front: null,
+    hold: 0, alone: 0, gen: 0, breaches: [], came: {}, seen: [0, 0, 0, 0], dead: 0, used: {}, lost: [], steps: 0,
+    shells: sgeHas(doctrine, 'guns') ? SGE_SHELLS : 0, fired: 0, broke: 0, aim: null, knives: sgeHas(doctrine, 'knives'),
+    stores: sgeHas(doctrine, 'blockade') ? o.stores || null : null, burn: [0, 0], burnt: [false, false], first: o.first || 0,
+    wave: 0, left: 0, flown: false, crews: 0 }
+}
+// The store the blockade goes for: -1 when none is left
+function sgeAim(run) {
+  if (!run.stores) return -1
+  for (let k = 0; k < 2; k++) { let i = (run.first + k) % 2; if (!run.burnt[i]) return i }
+  return -1
 }
 // The road of the moment. Sappers alive with charges: straight on, up to the first wall; otherwise the way on foot.
 // Called at the start, after each breach, and when the last sapper falls
@@ -236,9 +261,10 @@ function sgePlan(run, m) { return sgePlanOn(sgePlanner(run, m), run) }
 // known: { walk, dig }, fields of this very map that are already worked out. No sapper works until the plan is made
 function sgePlanner(run, m, known) {
   run.front = null
-  return { m: m, walk: known && known.walk || null, dig: known && known.dig || null, face: null, search: null }
+  return { m: m, walk: known && known.walk || null, dig: known && known.dig || null, store: null, face: null, cut: false, search: null }
 }
-// The plan, or null when goOn() has said stop before the end
+// The plan, or null when goOn() has said stop before the end. walk: on foot to the heart; dig: straight through walls, for
+// the sappers' face, the mark of the guns and the road of the knives; store: on foot to the store of the moment
 function sgePlanOn(job, run, goOn) {
   let m = job.m, heart = sgeHeartOf(m.low)
   const field = (goal, dig) => {
@@ -250,18 +276,30 @@ function sgePlanOn(job, run, goOn) {
   }
   if (!job.walk) job.walk = field(heart, false)
   if (!job.walk) return null
-  if (run.charges > 0 && !job.face) {
-    if (!job.dig) job.dig = field(heart, true)
-    if (!job.dig) return null
+  let digs = run.charges > 0 || run.shells > 0 || run.knives
+  if (digs && !job.dig) { job.dig = field(heart, true); if (!job.dig) return null }
+  if (digs && !job.cut) {
+    job.cut = true
     let dig = job.dig, road = sgeRoad(dig, sgeNode(dig, run.at.x + 0.5, run.at.y, run.at.z + 0.5))
     let hit = road.findIndex(k => dig.open[k])
-    if (hit > 0) job.face = { at: sgeOf(m, road[hit - 1]), cell: sgeOf(m, road[hit]) }
+    run.aim = null
+    if (hit > 0) {
+      let c = sgeOf(m, road[hit])
+      run.aim = [c.x, c.y, c.z]
+      if (run.charges > 0) job.face = { at: sgeOf(m, road[hit - 1]), cell: c }
+    }
   }
-  if (!job.face) return { walk: job.walk, field: job.walk, toHeart: true }
+  let at = sgeAim(run)
+  if (at >= 0 && !job.store) {
+    let q = run.stores[at]
+    job.store = field({ x: q[0], y: q[1], z: q[2] }, false)
+    if (!job.store) return null
+  }
+  if (!job.face) return { walk: job.walk, field: job.walk, dig: job.dig, store: job.store, toHeart: true }
   let out = field(job.face.at, false), f = job.face.at, c = job.face.cell
   if (!out) return null
   run.front = { x: f.x, y: f.y, z: f.z, cell: [c.x, c.y, c.z] }
-  return { walk: job.walk, field: out, toHeart: false }
+  return { walk: job.walk, field: out, dig: job.dig, store: job.store, toHeart: false }
 }
 // The blocks a charge takes away: those of the player in one hole, 1 wide and 2 high, and nothing else
 function sgeBlast(m, cell) {
@@ -287,13 +325,16 @@ function sgeSap(run, m, men) {
 // Who moves every second may still get nowhere (to and fro under a wall): what counts is the road gained over SGE_STALL seconds
 function sgeOrders(run, plan, men) {
   let squads = {}, out = []
+  // each man follows the road of his task; the gun crews stay where they are
+  const road4 = a => a.knife && plan.dig ? plan.dig : a.store && plan.store ? plan.store : plan.field
   men.forEach(a => {
+    if (a.crew) return
     a.still = a.lx !== undefined && Math.hypot(a.x - a.lx, a.z - a.lz) < 0.7 ? (a.still || 0) + 1 : 0
     a.lx = a.x
     a.lz = a.z
     let left = a.to ? Math.hypot(a.x - a.to[0] - 0.5, a.z - a.to[2] - 0.5) : 0, rank = 0
     if (a.waits && run.t < SGE_COVER) return // a rifleman at his place
-    let k = sgeNode(plan.field, a.x, a.y, a.z), cost = k < 0 ? undefined : plan.field.cost[k]
+    let f = road4(a), k = sgeNode(f, a.x, a.y, a.z), cost = k < 0 ? undefined : f.cost[k]
     if (a.gained === undefined || a.gen != run.gen || (cost !== undefined && !(cost > a.best - 2))) { a.best = cost; a.gained = run.t }
     let stalled = !!a.to && left > 3 && run.t - a.gained >= SGE_STALL
     if (!a.to || a.waits) rank = 4
@@ -307,7 +348,7 @@ function sgeOrders(run, plan, men) {
     if (!best || rank > best.rank || (rank == best.rank && since > best.since)) squads[a.squad] = { a: a, rank: rank, since: since, stalled: stalled }
   })
   Object.keys(squads).forEach(q => {
-    let a = squads[q].a, f = plan.field, k = sgeNode(f, a.x, a.y, a.z)
+    let a = squads[q].a, f = road4(a), k = sgeNode(f, a.x, a.y, a.z)
     a.last = run.t
     a.still = 0
     if (k < 0) return
@@ -317,7 +358,9 @@ function sgeOrders(run, plan, men) {
     // being sent on is no gain: only a stalled man starts to count again
     if (squads[q].stalled) { a.best = f.cost[k]; a.gained = run.t }
     let road = sgeRoad(f, k), n = Math.min(a.push ? SGE_BOUND : a.short ? SGE_WAYPOINT : SGE_LEAD, road.length - 1)
-    a.end = n == road.length - 1
+    // a knife stops at the foot of the wall and waits for his chance to go over
+    if (a.knife && f.open) { let wall = road.findIndex(c => f.open[c]); if (wall > 0 && wall - 1 < n) n = wall - 1 }
+    a.end = n == road.length - 1 || (!!a.knife && n < SGE_LEAD)
     a.waits = false
     if (a.gun && run.t < SGE_COVER) {
       // the riflemen stop where the road enters the plot and shoot from there
@@ -356,7 +399,8 @@ function sgeSecond(run, men, guards, gaps) {
     // by where he last passed: a hole, a passage, or open ground
     let hole = run.breaches.some(b => Math.hypot(b[0] + 0.5 - a.x, b[2] + 0.5 - a.z) < 1.2)
     let gap = !hole && gaps.some(b => Math.hypot(b.x + 0.5 - a.x, b.z + 0.5 - a.z) < 1.2)
-    if (hole || gap) a.via = (hole ? 'hole' : 'gap') + ':' + sgeSide(a.x, a.z)
+    // a man set down from the air is already in: a door he passes afterwards is not where he came in
+    if ((hole || gap) && String(a.via).indexOf('air:') != 0) a.via = (hole ? 'hole' : 'gap') + ':' + sgeSide(a.x, a.z)
     if (!a.in && sgeSteps(a.x, a.z) < SGE_NEAR + 1) {
       a.in = true
       let how = a.via || 'open:' + sgeSide(a.x, a.z)
@@ -367,7 +411,18 @@ function sgeSecond(run, men, guards, gaps) {
   let foes = near(men)
   if (foes > 0 && foes > near(guards)) run.hold++
   if (run.hold >= SGE_TAKE) return 'taken'
-  if (!men.length) return 'held'
+  // a store is burnt once the enemy has had the upper hand beside it for long enough
+  if (run.stores) {
+    run.stores.forEach((q, i) => {
+      if (run.burnt[i]) return
+      const by = list => list.filter(a => Math.hypot(a.x - q[0] - 0.5, a.z - q[2] - 0.5) <= SGE_REACH_STORE).length
+      let there = by(men)
+      if (there > 0 && there > by(guards)) run.burn[i]++
+      if (run.burn[i] >= SGE_BURN) { run.burnt[i] = true; run.gen++ }
+    })
+    if (run.burnt[0] && run.burnt[1]) return 'taken'
+  }
+  if (!men.length && !run.left) return 'held'
   return run.t >= SGE_TIME ? 'time' : ''
 }
 // What the player reads afterwards. blocks: the list before the assault [x, y, z], posts: how many
@@ -378,7 +433,8 @@ function sgeReport(run, end, blocks, posts, left) {
   let unused = []
   for (let i = 0; i < posts; i++) if (!run.used[i]) unused.push(i)
   return { end: end, doctrine: run.doctrine, side: run.side, t: run.t, dead: run.dead, left: left, came: run.came, breaches: run.breaches.map(b => sgeSide(b[0] + 0.5, b[2] + 0.5)),
-    walls: walls, idle: idle, unused: unused, posts: posts, lost: run.lost.length, charges: run.charges, steps: run.steps }
+    walls: walls, idle: idle, unused: unused, posts: posts, lost: run.lost.length, charges: run.charges, steps: run.steps,
+    fired: run.fired, broke: run.broke, crews: run.crews, burnt: run.stores ? run.burnt.filter(x => x).length : -1 }
 }
 
 // ---------- the bill ----------
