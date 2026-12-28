@@ -1405,15 +1405,23 @@ of the prisoners fights alone until half his health, then calls his people, half
 all. After eight only the law changes and nothing is paid. Each paid run is a deed of the era; in era 3 the court in exile
 is named. The prisoners remember a kept or a broken pact.
 
+**The marks.** Sardaukar: the company's squads take a quarter less while at least two comrades stand within 3 blocks
+(formation of three). Tigers: once per case, the collar names one innocent (button on the case card, or
+`/dune_case collar`). Head: the freed prisoners give one more muster order per war day. Each different mark among the
+fighters of a great battle of era 2 or 3 brings 4 more soldiers.
+
+**Roads and works.** Each road shows a sign to read; the name of the piece is only known once inside. The builder's two
+emergency works are made with his own blocks: a shelter of 3 (ash, cold, tower: no gust hit, no freezing) and a footway
+of 6 (cables: a run no longer throws; vines: no thorns). The blocks stay his; the piece is taken back as before.
+
 **Differences from the text above.** The names are `dune_salusa*`, not `dune_trial*`: `/dune_trial` already exists. A run
-meets one guardian, not all three. The three marks are written down and do nothing yet: no formation for squads, no collar
-for later cases, no prisoners for a company, no weight in the battles of eras 2 and 3. Roads are chosen by two buttons with
-no signs to read. The two emergency works of a builder are not built. The pieces are new and plain; `salusa_parade` is not
-used. `dune_duel.js` only lends the aim of the foes.
+meets one guardian, not all three. The pieces are new and plain; `salusa_parade` is not used. The works count blocks
+placed, not their shape. `dune_duel.js` only lends the aim of the foes.
 
 **Hours, computed and short of the forecast.** A piece is 17 blocks long, about 4 seconds of walking; its hazard turns
-every 8 to 12 seconds. With reading and foes, allow a minute a leg: about 6 minutes of legs and 2 of guardian, so 8 counted
-runs make **about 1 hour, perhaps 1.5**, against 12.5 in the table. Not measured with a player.
+every 8 to 12 seconds. With reading signs, building and foes, allow one to one and a half minutes a leg: 6 to 9 minutes of
+legs and 2 of guardian, so 8 counted runs make **about 1 to 2 hours**, against 12.5 in the table. Not measured with a
+player.
 
 **Open.** Whether each piece reads at a glance; whether the ladders of the wall and the bridge behave; whether the laza
 tiger and the raider bodies stay inside their piece; a piston can move a block of a piece, and the moved one stays.

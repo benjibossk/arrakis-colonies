@@ -172,6 +172,7 @@ function frontStand(s, f, site, q) {
   frontMem.spawned[f.id + ':' + q.id] = true
   if (typeof eraVeterans == 'function') eraVeterans(s, f.id, q.id) // dune_eras.js
   if (typeof companyLead == 'function') companyLead(s, f, q) // dune_company.js
+  if (typeof slsFormation == 'function') slsFormation(s, f, q) // dune_salusa_marks.js
   if (typeof cwKindOf == 'function') cwKindOf(s, f, q) // dune_colonywar.js
   if (typeof vetBattle == 'function') vetBattle(s, 'stand', f, { q: q }) // dune_veteran.js
 }
