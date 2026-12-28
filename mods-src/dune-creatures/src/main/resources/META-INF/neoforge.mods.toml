@@ -12,6 +12,9 @@ displayURL = "https://github.com/benjibossk/arrakis-colonies"
 displayName = "Dune - Creatures"
 description = "Patrols and animals of Arrakis, Caladan, Giedi Prime and Kaitain, for Arrakis Colonies."
 
+[[mixins]]
+config = "dune_creatures.mixins.json"
+
 [[dependencies.dune_creatures]]
 modId = "neoforge"
 type = "required"
