@@ -1353,3 +1353,39 @@ attack of our own on the enemy, no places of the books: the yard is drawn wherev
 
 **Hours, a guess and not a measure.** 5 to 10 minutes a case and 5 a hunt: **1 to 2 hours** for the four campaigns, against
 20.5 in the forecast. Replaying pays nothing.
+
+---
+
+## Three new industries (built)
+
+Rules and recipes in `dune_industry_engine.js` and `dune_industry_recipes.js`, game side in `dune_industry.js`,
+tests in `tools/test_industry.js` and `tools/test_industry_game.js`. 32 Create recipes, 38 items, 3 blocks.
+The recipes and items are always there. The places, buyers, workshops and proofs are **closed** until an operator
+types `/dune_industry on`. **Nothing was seen in the game.**
+
+| Chain | Line | End |
+| --- | --- | --- |
+| Grown plasteel | crush, wash, sequenced spinning, superheated mixing with a plasteel ingot, three baths (honey, water, lava), press | 1, 2 or 3 plasteel sheets by the number of right baths; a wrong bath gives brittle metal, crushed back |
+| Spice fibre | milling, mixing, compacting that gives water back | paper, rope, cloth or board; sails for Create |
+| Shigawire | soak, strip, three dies, wind on a spool | reels; 15 % break, the spool is kept |
+
+**The places.** `/dune_industry seek stravidium|creosote|vine` marks a place 400 to 700 blocks away (vine: on Salusa,
+with shears). Six blocks, four raw goods each, three guards (more for a party). Built only on free ground when a
+member is near, removed when stripped, given up or closed. 20 solari once for each kind. After that
+`/dune_industry order` brings 16 of the same for solari.
+
+**The end.** `workshop plasteel|weave|wire` (blacksmith, dyer, fletcher of your colony), `sell fremen|town` once a day,
+`prove plasteel|weave|wire` once for 30 solari and a mark for the era. Three cloths and a stick make the House standard.
+
+Differences from the plan: the belt speed is not judged (Create does not show it to a script); the buyers and the
+town workshops are commands, no new NPC; the rule "between two storms" is not built; citizens do not wear the cloth;
+additions 3 and 4 do not use the products yet. Guards led more than 48 blocks away are removed.
+
+| Profile | Calculation | Hours, low / probable |
+| --- | --- | --- |
+| Builder | about 5 production lines x 0.5 / 1.75 h (`HOURS.md` rates) | 2.5 / 9 |
+| Explorer, trader | 3 places to reach and strip | 0.2 / 0.5 |
+| Fighter | 3 small guard fights | 0.1 |
+| Colony | 3 workshop steps and the sales | 0.2 / 0.5 |
+
+These are computed from guessed rates, not timed. They are lower than the 10 / 4 / 1 / 3 of the plan.
