@@ -237,6 +237,8 @@ function trlByStill(p) {
 function trlFuneral(s, p) {
   if (trlShut(s, p)) return
   let st = trlLoad(s), who = trlId(p), man = trlPending(s, st, who)
+  // for the testers: a companion cannot be made to fall by command, so test mode mourns a stand-in
+  if (!man && st.test) man = { id: 0, key: 'odrec' }
   // the still takes nothing from a Harkonnen or an imperial (dune_deathstill.js)
   if (STILL.refuse.indexOf(String(getFaction(p))) >= 0) { p.tell(TR('still.refused').color('red')); return }
   if (!man) { trlTell(p, 'gray', 'no.mourned'); return }

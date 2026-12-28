@@ -421,6 +421,7 @@ const holds = (game, key) => JSON.stringify(game.w.blocks[key].box.slots)
   rites(); assert(told(a, 'no.mourned')); assert.strictEqual(rings(), 6)
   same(data(game).mourned[a.uuid], [1, 3])
   const after = []; game.g.trlFuneralRow(game.s, a, after); assert.strictEqual(after.length, 0)
+  game.g.trlOps(game.s, a, 'test'); rites(); assert.strictEqual(rings(), 9, 'a stand-in for the testers')
   clean(game)
 }
 console.log('trails: ok')
