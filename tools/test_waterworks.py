@@ -24,6 +24,8 @@ def read(name):
 
 
 def built(v, joined=False):
+    from chest_lids import lids
+    lids(v.b)  # as save() does
     if not joined: connect(v.b)
     mn = [min(k[i] for k in v.b) for i in range(3)]
     return {(x - mn[0], y - mn[1], z - mn[2]): norm(st) for (x, y, z), st in v.b.items()}

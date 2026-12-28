@@ -1,5 +1,6 @@
 import json, os, sys, random
 from nbtlib import File, Compound, List, Int, String, Double
+from chest_lids import lids
 OUT = '.'
 class T:
     def __init__(s): s.b = {}; s.ent = []; s.nbt = {}
@@ -14,6 +15,7 @@ class T:
                     s.b[(x, y, z)] = st if (edge or not hollow) else 'minecraft:air'
     def mark(s, x, y, z, *tags): s.ent.append((x, y, z, tags))
     def save(s, name):
+        for p in lids(s.b): print(name, 'chest under a block, made a barrel', p)
         mn = [min(k[i] for k in s.b) for i in range(3)]; mx = [max(k[i] for k in s.b) for i in range(3)]
         pal, idx, blocks = [], {}, []
         for (x, y, z), st in sorted(s.b.items()):
