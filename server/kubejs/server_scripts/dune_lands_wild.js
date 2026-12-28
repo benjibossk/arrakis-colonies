@@ -32,7 +32,9 @@ function landsWildBegin(s, p) {
 function landsWildTell(s, op, ev, near) {
   if (ev.what == 'won') return landsWon(s, op)
   if (ev.what == 'lost') return landsLost(s, op)
-  near.forEach(p => p.tell(TR(ev.what == 'back' ? 'lnd.wild.back' : landsHook(op).prefix + '.ev.' + ev.what, ev.a === undefined ? '' : ev.a).color('gold')))
+  // broken off because nobody is near: said to the whole house, or nobody would read it
+  if (ev.what == 'back') landsTell(s, op.house, TR('lnd.wild.back').color('gold'))
+  else near.forEach(p => p.tell(TR(landsHook(op).prefix + '.ev.' + ev.what, ev.a === undefined ? '' : ev.a).color('gold')))
   landsPut(s)
 }
 // The two sides cannot reach each other: brought together

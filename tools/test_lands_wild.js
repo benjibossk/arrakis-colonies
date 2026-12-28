@@ -11,7 +11,7 @@ const LANDS = ['funeral_plain', 'southern_ergs', 'polar_cap']
 // ---------- the rules ----------
 const E = vm.createContext({ console, OUTPOST_BLOCKS: [] })
 ;['dune_front_engine.js', 'dune_war_engine.js', 'dune_leaders_engine.js', 'dune_lands_engine.js', 'dune_lands_habbanya.js'].concat(LAND_FILES.slice(1)).forEach(f => vm.runInContext(read(f), E, { filename: f }))
-const R = vm.runInContext('({ LANDS_RULES, LANDS_PRICE, LANDS_HELD, LANDS_AWAY, LANDS_LIMIT, warNew, landsNew, landsOpen, landsChoose, landsLaunch, landsSettle, landsSpots, landsWays,' +
+const R = vm.runInContext('({ LANDS_RULES, LANDS_PRICE, LANDS_HELD, LANDS_AWAY, LANDS_EMPTY, LANDS_LIMIT, warNew, landsNew, landsOpen, landsChoose, landsLaunch, landsSettle, landsSpots, landsWays,' +
   'landsFunStep, landsFunThump, landsFunLift, landsErgStep, landsErgStart, landsErgWhen, landsErgTo, landsErgFoes, landsPolStep, landsPolStart, landsPolHorn, landsPolCrack, landsPolFell, landsPolAnchor, landsFed })', E)
 const fresh = (land, plan, fact, n) => {
   const d = R.landsNew(), st = R.warNew(), op = R.landsOpen(d, st, 'atreides', land, 'harkonnen', n || 1, 1, rnd)
@@ -213,6 +213,17 @@ LANDS.forEach(land => {
   assert.strictEqual(JSON.stringify(R.landsPolAnchor(d, off)), JSON.stringify([{ x: 60, z: 5 }, 'attack']), 'the men do not go to the horn')
   // every plan brings soldiers
   ;['treat', 'draw', 'seize'].forEach(q => assert(R.landsFed({ land: 'polar_cap', plan: q }), q + ' brings no soldier'))
+  // the last soldier dead: LANDS_EMPTY seconds, then it is lost; a reserve, or a guard already beaten, holds it open
+  const spent = (reserve, foes) => {
+    const o = fresh('polar_cap', 'draw', 'x').op
+    R.landsPolStart(o); R.landsLaunch(o)
+    o.men = []; o.reserve = reserve; o.foes = foes
+    for (let s = 1; s <= R.LANDS_EMPTY + 5; s++) { const e = ended(R.landsPolStep(o, { near: 1, foes: [0, 0, 0], men: [0, 0, 0] }, rnd)); if (e) return e + s }
+    return ''
+  }
+  assert.strictEqual(spent(0, 5), 'lost' + R.LANDS_EMPTY, 'no soldier left and the fight goes on')
+  assert.strictEqual(spent(3, 5), '', 'lost with a reserve to come')
+  assert.strictEqual(spent(0, 0), 'won1', 'the guard beaten by the last soldier is a loss')
   // an open valve nobody stands by is wrecked, and twice as often when they brought charges
   const wrecks = fact => {
     const o = fresh('polar_cap', 'seize', fact).op
