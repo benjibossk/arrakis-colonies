@@ -1,4 +1,5 @@
-"""Giedi Prime, two landmarks after the film Dune: Part Two: the triangular arena and the foundry. Original proportions.
+"""Giedi Prime, two landmarks after the film Dune: Part Two: the triangular arena and the foundry city. Original proportions.
+The city is black masses under great curved ribs, repeated inside as ribbed walls with slots of white light between them.
 Usage: python -X utf8 tools/place_giedi.py [outdir] [giedi_arena] [giedi_factory]
 Every mass is a signed distance (below 0 = inside). build() cuts the hollows out of the masses in one go, so that walls, stairs and vaults
 come out bevelled, then writes real air where people walk."""
@@ -244,20 +245,20 @@ def furnish_arena(v):
 
 
 # ============================================================ the foundry
-def capsule(p, q, r):
-    """Pipe between two points, round ends."""
-    p, q = np.array(p, float), np.array(q, float); u = q - p; n = float(u @ u)
-    def f(X, Y, Z):
-        t = np.clip(((X - p[0]) * u[0] + (Y - p[1]) * u[1] + (Z - p[2]) * u[2]) / n, 0, 1)
-        return np.sqrt((X - p[0] - t * u[0]) ** 2 + (Y - p[1] - t * u[1]) ** 2 + (Z - p[2] - t * u[2]) ** 2) - r
-    return f
-def pipe(r, *pts):
-    fs = [capsule(a, b, r) for a, b in zip(pts, pts[1:])]; return lambda X, Y, Z: anyof(*[f(X, Y, Z) for f in fs])
-
-
-# x, z of the foot, radius, top, lean per block of height (x, z)
-STACKS = [(-9, -18, 4.6, 44, -.09, -.02), (9, -18, 4.0, 37, .08, -.03), (-23, -16, 3.7, 29, -.09, 0), (22, -18, 3.9, 33, .1, 0), (-23, 16, 3.2, 21, -.1, .05)]
+RIBS = (-16, -8, 0, 8)                                               # the great ribs over the city, one pair at each z
+# one rib seen from the front, east side: (x, y, half thickness). It leaves the ground, swells, and bends over the nave
+CLAW = [(19.0, 0, 2.6), (19.6, 8, 2.3), (19.0, 17, 2.0), (16.8, 26, 1.7), (13.2, 33, 1.45), (8.8, 37.4, 1.15), (4.6, 38.6, .7)]
 TANKS = [(20, -10, 7.4, 18), (20, 1, 7.6, 22), (20, 12, 7, 16)]
+
+
+def claw(z, scale=1.):
+    def f(X, Y, Z):
+        x, y = ab(X - .5), Y; best_ = np.full(np.broadcast_shapes(x.shape, y.shape), 99.)
+        for (ax, ay, ar), (bx, by, br) in zip(CLAW, CLAW[1:]):
+            ux, uy = bx - ax, (by - ay) * scale; t = np.clip(((x - ax) * ux + (y - ay * scale) * uy) / (ux * ux + uy * uy), 0, 1)
+            best_ = np.minimum(best_, np.hypot(x - ax - t * ux, y - ay * scale - t * uy) - (ar + (br - ar) * t))
+        return allof(best_, ab(Z - .5 - z) - 1.15)
+    return f
 
 
 def giedi_factory():
@@ -271,15 +272,7 @@ def giedi_factory():
     def tank(cx, cz, R, H):
         def f(X, Y, Z):
             x, y, z = C(X, Y, Z); q = np.hypot(x - cx, z - cz); top = np.clip((y - H + 6) / 6, 0, None)
-            return np.where(top < 1, q - (R * np.sqrt((1 - top ** 2.2).clip(0)) + .5 * np.sin(np.clip(y, 0, 12) / 12 * np.pi) - .6 * (np.floor(Y) % 3 == 2)), 9)
-        return f
-    def stack(cx, cz, R, H, lx, lz):
-        def f(X, Y, Z):
-            x, y, z = C(X, Y, Z); a, b = x - cx - lx * y, z - cz - lz * y; q = np.hypot(a, b); an = np.arctan2(b, a) / (2 * np.pi) * 8
-            k = np.clip(y / (H - 11), 0, 1); r = R * (1 - .42 * k ** .6) + 1.4 * np.clip(1 - y / 6, 0, 1) ** 2; cut = ((an - np.floor(an)) < .34) * (y > 3)
-            t = (y - (H - 11)) / 11; head = (R * .58 + 1.25 * np.sin(np.clip(t, 0, .5) * np.pi)) * np.sqrt((1 - np.clip((t - .45) / .6, 0, 1) ** 2.6).clip(0)) - .5 * cut * (t < .7)
-            r = r - .75 * cut
-            return allof(q - np.where(t > 0, head, r), y - H)
+            rib = np.clip(np.cos(np.arctan2(z - cz, x - cx) * 12), 0, 1) ** .5; return np.where(top < 1, q - (R - .5 + 1.1 * rib) * np.sqrt((1 - top ** 2.2).clip(0)), 9)
         return f
     def mouth(X, Y, Z): x, y, z = C(X, Y, Z); k = se(x / 4.1, y / 7.6, 2.8) * 4.1; return allof(k - 4.6, 14 - z, z - 23.6 + .5 * k.clip(0, 9) + .45 * (np.floor(k) % 2))
     def fins(X, Y, Z):                                               # two curved ribs on each side of the gate, they climb the front and meet the spine
@@ -288,12 +281,9 @@ def giedi_factory():
     def pod(X, Y, Z): x, y, z = C(X, Y, Z); return allof(ab(x) - 10, y - 14.8, 10.6 - z + .5 * (np.floor(Y) % 2) - .9 * np.sin(np.clip(y - 6, 0, 9) / 9 * np.pi), z - 18)
     def steps(X, Y, Z): return allof(ab(X - 8) - 1.6, 3 - Z, Z - 11, Y - np.clip(Z - 2, 1, 8))
     slit = lambda x, y, z: allof(ab(x) - 1.6, 9.6 - y, y - 21.5, 17 - z)
-    PIPES = [pipe(1.5, (-20.5, 12, 0), (-20.5, 18.5, 0), (-6, 18.5, 0)), pipe(1.3, (-14, 1, 16.5), (-14, 14, 15), (-14, 15.5, -14), (-19, 15.5, -17)),
-             pipe(1.6, (20.5, 20, 1.5), (20.5, 26, 1.5), (4, 23, 1.5)), pipe(1.4, (21, 14, -10), (21, 21, -11), (23, 21, -18)), pipe(1.3, (20, 5, 14), (20, 5, 20.5), (9, 5, 20), (9, 5, 14)),
-             pipe(1.2, (27, 1, 8), (27.4, 9, 6), (27.4, 9, -13), (24, 9, -17)), pipe(1.2, (-29, 1, -6), (-29, 8, -7), (-27, 8, -14), (-24, 8, -16))]
     def ground(X, Y, Z): x, y, z = C(X, Y, Z); return allof(se(x / 30.4, z / 24.4, 3.4) + .035 * (np.sin(x / 2.1 + z / 5) + np.sin(z / 2.6)) , Y - 1)
     def hollow(X, Y, Z):
-        x, y, z = C(X, Y, Z); up = 1 - Y; g = 1.0 * (np.floor(Z) % 4 == 0); zc = np.floor(Z)
+        x, y, z = C(X, Y, Z); up = 1 - Y; g = (np.floor(Z) % 4 == 1) * (1.0 + 1.3 * np.exp(-Y.clip(0) / 3.5))
         hall = allof((((ab(x) + g) / 9.6) ** 2.6 + ((y + g) / 22.) ** 2.3 + (ab(z + .5) / 18.9) ** 7 - 1) * 5, up, ab(z + 2.5) - 15.4 + .8 * (np.floor(ab(x)) % 2) * (z < -10) * (ab(x) > 1.8), -pod(X, Y, Z), -steps(X, Y, Z))
         way = allof(se(x / (4.2 - .6 * g), y / (7.2 - .6 * g), 2.8), up, 9 - z, z - 25)
         room = allof(ab(x) - 8, 8 - Y, Y - 13.4 + .05 * ab(x) ** 1.6, 12 - z, z - 17.2)
@@ -311,28 +301,22 @@ def giedi_factory():
         if abs(x) < 11 and -20 < z < 24: return TILE[0] if abs(x) > 2 or z % 4 else M + 'smooth_basalt'
         if math.hypot(x - 20, z - 1) < 7 or math.hypot(x - 20, z + 10) < 6 or ((x + 20) / 9) ** 4 + ((z + 1) / 13) ** 4 < 1: return STONE[0] if (x + z) % 5 else M + 'smooth_basalt'
         return M + ('blackstone' if noise(x, z, 2.2) > .2 else 'smooth_basalt' if noise(z, x, 3) > -.4 else 'basalt[axis=y]')
-    m_nave = lambda x, y, z: (VOID, STONE, DEEP)[abs(x) % 3] if z < -17 and abs(x) < 9 else VOID if z % 4 == 0 else (DEEP, STONE, DEEP)[z % 4 - 1]
+    m_nave = lambda x, y, z: (VOID, STONE, DEEP)[abs(x) % 3] if z < -17 and abs(x) < 9 else STONE if z % 4 == 1 else M + 'black_concrete'
     m_west = lambda x, y, z: VOID if z % 3 == 0 else STONE if z % 3 == 1 else TILE
-    m_tank = lambda x, y, z: RAW if y % 3 == 2 else (STONE, DEEP)[y % 3]
-    def m_stack(x, y, z):
-        c = min(STACKS, key=lambda s: math.hypot(x - s[0] - s[4] * y, z - s[1] - s[5] * y)); t = c[3] - y
-        return CUT if t in (11, 12) else DEEP if t < 11 else BASALT if y % 9 == 8 else STONE
-    m_pipe = lambda x, y, z: CUT if (x + y + z) % 5 == 0 else TILE
+    m_tank = lambda x, y, z: DEEP if math.cos(math.atan2(z - min(TANKS, key=lambda t: abs(z - t[1]))[1], x - 20) * 12) > .3 else M + 'black_concrete'
     def m_mouth(x, y, z): return (DEEP, STONE)[int(math.floor(se(x / 4.1, y / 7.6, 2.8) * 4.1)) % 2]
-    parts = [(west, m_west)] + [(tank(*t), m_tank) for t in TANKS] + [(stack(*t), m_stack) for t in STACKS] + [(p, m_pipe) for p in PIPES]
+    parts = [(west, m_west)] + [(tank(*t), m_tank) for t in TANKS] + [(claw(z), lambda x, y, z: STONE if y % 7 else DEEP) for z in RIBS]
     parts += [(nave, m_nave), (spine, lambda x, y, z: (TILE, STONE)[z % 2]), (steps, lambda *_: TILE), (pod, lambda x, y, z: (DEEP, STONE)[y % 2]), (fins, lambda *_: CUT), (mouth, m_mouth), (ground, m_ground)]
-    build(v, parts, hollow, (-31, 0, -25, 31, 45, 25))
+    build(v, parts, hollow, (-31, 0, -25, 31, 41, 25))
     furnish_factory(v)
     return v
 
 
 def furnish_factory(v):
-    # smoke of the stacks
-    for cx, cz, R, H, lx, lz in STACKS:
-        x, z = round(cx + lx * H), round(cz + lz * H); y = next(k for k in range(H + 1, 0, -1) if not air(v, x, k, z))
-        for a in (-1, 0, 1):
-            for b in (-1, 0, 1): v.set(x + a, y, z + b, DEEP[0]); v.set(x + a, y + 1, z + b, slab(DEEP))
-        v.set(x, y, z, M + 'hay_block[axis=y]'); v.set(x, y + 1, z, M + 'campfire[facing=north,lit=true,signal_fire=true]')
+    # smoke out of the spine, between two ribs
+    for z in (-12, -4, 4):
+        y = next(k for k in range(34, 0, -1) if not air(v, 0, k, z))
+        v.set(0, y, z, M + 'hay_block[axis=y]'); v.set(0, y + 1, z, M + 'campfire[facing=north,lit=true,signal_fire=true]')
     # the slot of light at the end of the nave, and its twin over the gate
     for y in range(3, 20):
         for x in (-1, 0, 1):
@@ -388,6 +372,13 @@ def furnish_factory(v):
     v.set(18, 1, 5, M + 'barrel[facing=up]'); v.set(19, 1, 5, M + 'barrel[facing=up]'); v.set(18, 2, 5, M + 'soul_lantern[hanging=false]')
     for x, z in ((17, -12), (17, -11), (23, -12), (23, -8), (22, -13)): v.set(x, 1, z, M + 'barrel[facing=up]')
     v.set(23, 2, -12, M + 'barrel[facing=up]'); v.chest(20, 1, -14, 'south', 'giedi_usine'); wall_light(v, 20, 3, -11, 1, 0); wall_light(v, 20, 3, -11, -1, 0)
+    # a tall slot of white light in one bay out of two, high on the walls, between the curved ribs
+    for z in (-13, -5, 3):
+        for s in (-1, 1): wall_light(v, 4 * s, 9, z, s, 0, 7, 9)
+    # and a line of light at the foot of every bay, across the floor to the rib
+    for z in (-13, -9, -5, -1, 3, 7):
+        for x in (-7, -6, -5, 5, 6, 7):
+            if not air(v, x, 0, z): v.set(x, 0, z, LIGHT)
     # the foreman above the gate
     v.fill(-3, 8, 14, 2, 8, 14, st(TILE, 'south', 'top')); seat(v, 0, 8, 15, 'south'); seat(v, -1, 8, 15, 'south')
     v.set(-3, 9, 14, M + 'white_candle[candles=3,lit=true]'); v.set(1, 9, 14, M + 'lever[face=floor,facing=north,powered=true]'); v.set(2, 9, 14, M + 'lever[face=floor,facing=north,powered=false]')
