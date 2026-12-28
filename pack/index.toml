@@ -16350,15 +16350,15 @@ hash = "a1997d4d2ebd44722950460a63a515e5e06e11873fecbdfb0198357a5b19cd81"
 
 [[files]]
 file = "kubejs/data/dune/structure/harvester_carryall.nbt"
-hash = "5fe4a654a18827cd0d23bcd87e146d66ea13b391e6884c63a81cfce1475483c9"
+hash = "62a6c2ba738489a70c3a53ea28b5fe92aa34e046afb4342f7f2eed558cf3558b"
 
 [[files]]
 file = "kubejs/data/dune/structure/harvester_harkonnen.nbt"
-hash = "8cc279fe811c8c791a129131afa0e63a3f244fa355e59e8ff48fbc3cff20643c"
+hash = "550cf37a3b202211f9c1bbc56c5867be74dfd4458aeb3181523af894654e7b1f"
 
 [[files]]
 file = "kubejs/data/dune/structure/harvester_smugglers.nbt"
-hash = "46d921cd63d1e164d21f2389e685cb7cca1ac685beb31a8cae269b6b8defd54e"
+hash = "8f55ec292537d1f797ee5f20e1c0edc03b70a38a7ce361be854456c5801875bf"
 
 [[files]]
 file = "kubejs/data/dune/structure/imperial_flagship.nbt"
@@ -16766,7 +16766,7 @@ hash = "0ab3aa85fa3cb3670f9bcda000caa4a351b4ceee611a3d79d0184f4c8dbd21a3"
 
 [[files]]
 file = "kubejs/data/dune/structure/sietch_tabr.nbt"
-hash = "4a0b7fb2d2e3d2a553a282b3d6b4e3a23d3f6ede18c29fbd0dda2b457ec769a0"
+hash = "3ff903f8fb948238ddab4d9bb68ceaf073ce05390da77dc92736e34063569b58"
 
 [[files]]
 file = "kubejs/data/dune/structure/spaceport.nbt"
