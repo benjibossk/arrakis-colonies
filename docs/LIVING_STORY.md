@@ -555,6 +555,14 @@ Nobody has seen them in the game. Code: `dune_lands_wild.js` (what they share) a
 - The polar cap biome is too rare to be found near anybody: the pumps and the crawlers are built by the script, only into the air, and taken down after.
 - A House may hold one operation; the ranking of the plans comes from stand-in players in the tests, not from the game. Length was not measured.
 
+**The three town lands (not played in game).** `dune_lands_town.js` and one `dune_lands_land_*.js` each; pure rules and the game side with a stand-in world: `tools/test_lands_arrakeen.js`, `_carthag`, `_tabr`. Their balance comes from stand-in fighters, not from play, and no length was measured. Each builds its own quarter in the sand and never touches a town or sietch of the world.
+
+- **Arrakeen** (snipers, cellars, informer): door by door, a few men at a time and no gun; a battery that kills from afar and costs standing with each salvo; or bread and a warning first, then the guns. Six hits and the town turns.
+- **Carthag** (double guard, thick wall, a pad crew that sells twice): cut the pad and then the fort; break the wall while the garrison is small, with the pad still feeding it; or buy the crew.
+- **Sietch Tabr** (dry season, a horde, stalkers): pour your water, hold the sietch against three waves, or bring their dead home. The naib then asks what you want for your water; only "nothing" is not an insult, and striking a Fremen is one too.
+
+Not covered: the war between Houses can still take these three by force.
+
 ### 5.9 The Guild charter: merchant voyages (first slice: three cargoes, two ports)
 
 **Played twice, by one tester, with teleports and operator commands.** No real length was measured.

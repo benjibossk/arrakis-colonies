@@ -51,8 +51,7 @@ const LANDS_BASE = {
   second: (s, op, near) => { }, stand: (s, ix, op) => { }, state: (p, op) => { }, heard: (p, op) => { }, guide: op => null,
   buttons: (op, add) => { }, after: (op, add) => { }, coin: (p, op) => { }, bounty: op => 0, dropped: (s, op) => false, keep: op => true,
   talk: null, barrel: op => null, fell: (op, part, theirs) => { }, reach: op => 90, view: op => LANDS_FOUND,
-  guards: (ix, op) => [], leash: op => LANDS_SHOUT, quiet: op => false, test: (s, op, what) => { },
-  died: (op, en, theirs) => { }, begin: null
+  guards: (ix, op) => [], leash: op => LANDS_SHOUT, quiet: op => false, test: (s, op, what) => { }
 }
 const LANDS_HOOKS = {}
 function landsLand(id, hooks) {
