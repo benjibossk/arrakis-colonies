@@ -24,7 +24,10 @@ const DUNE_ARMURES = {
   nursery: { nom: 'Seedling Keeper', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' },
   signaller: { nom: 'Flag Signaller', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' },
   skywatcher: { nom: 'Sky Watcher', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' },
-  weigher: { nom: 'Load Weigher', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' }
+  weigher: { nom: 'Load Weigher', defense: [1, 3, 2, 1], dur: 10, ench: 9, tough: 0, kb: 0, repair: 'minecraft:leather' },
+  // the dress of the armsmaster: given to a pupil after five lessons (dune_props3.js), no recipe
+  swordmaster: { nom: 'Swordmaster', defense: [1, 3, 2, 1], dur: 15, ench: 12, tough: 0, kb: 0, repair: 'minecraft:leather' },
+  swordmaster_hk: { nom: 'Harkonnen Swordmaster', defense: [1, 3, 2, 1], dur: 15, ench: 12, tough: 0, kb: 0, repair: 'minecraft:leather' }
 }
 // piece: [English label, durability unit (vanilla values)]
 const DUNE_PIECES = { helmet: ['Helmet', 11], chestplate: ['Chestplate', 16], leggings: ['Leggings', 15], boots: ['Boots', 13] }

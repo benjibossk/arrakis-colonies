@@ -102,5 +102,13 @@
   "item.dune.weigher_helmet": "Coiffe de peseur de charges",
   "item.dune.weigher_chestplate": "Manteau de peseur de charges",
   "item.dune.weigher_leggings": "Jambières de peseur de charges",
-  "item.dune.weigher_boots": "Bottes de peseur de charges"
+  "item.dune.weigher_boots": "Bottes de peseur de charges",
+  "item.dune.swordmaster_helmet": "Col de maître d'armes",
+  "item.dune.swordmaster_chestplate": "Baudrier de maître d'armes",
+  "item.dune.swordmaster_leggings": "Jambières de maître d'armes",
+  "item.dune.swordmaster_boots": "Bottes de maître d'armes",
+  "item.dune.swordmaster_hk_helmet": "Col de maître d'armes Harkonnen",
+  "item.dune.swordmaster_hk_chestplate": "Baudrier de maître d'armes Harkonnen",
+  "item.dune.swordmaster_hk_leggings": "Jambières de maître d'armes Harkonnen",
+  "item.dune.swordmaster_hk_boots": "Bottes de maître d'armes Harkonnen"
 }

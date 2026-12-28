@@ -102,5 +102,13 @@
   "item.dune.weigher_helmet": "Kapelusz ważącego ładunki",
   "item.dune.weigher_chestplate": "Płaszcz ważącego ładunki",
   "item.dune.weigher_leggings": "Nogawice ważącego ładunki",
-  "item.dune.weigher_boots": "Buty ważącego ładunki"
+  "item.dune.weigher_boots": "Buty ważącego ładunki",
+  "item.dune.swordmaster_helmet": "Kołnierz: fechmistrz",
+  "item.dune.swordmaster_chestplate": "Uprząż: fechmistrz",
+  "item.dune.swordmaster_leggings": "Nogawice: fechmistrz",
+  "item.dune.swordmaster_boots": "Buty: fechmistrz",
+  "item.dune.swordmaster_hk_helmet": "Kołnierz: fechmistrz Harkonnenów",
+  "item.dune.swordmaster_hk_chestplate": "Uprząż: fechmistrz Harkonnenów",
+  "item.dune.swordmaster_hk_leggings": "Nogawice: fechmistrz Harkonnenów",
+  "item.dune.swordmaster_hk_boots": "Buty: fechmistrz Harkonnenów"
 }

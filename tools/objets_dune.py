@@ -586,18 +586,21 @@ def spice():
 
 
 def hunter_seeker():
+    """A very slim dark drone with no fins: spindle body, a needle of a nose and a few thin stems under it."""
     m = Model('hunter_seeker', size=64)                  # nose towards +Z, as the flight script expects
-    m.box((7.2, 7.3, 3), (8.8, 8.7, 9), 'black')
-    m.box((7.5, 7.55, 9), (8.5, 8.45, 11.5), 'gun')
-    m.box((7.75, 7.8, 11.5), (8.25, 8.25, 14), 'steel')
-    m.box((7.9, 7.92, 14), (8.1, 8.12, 16.5), 'pale')
-    m.box((7.45, 8.7, 4), (8.55, 9.1, 7.6), 'gun')
-    m.box((7.7, 8.4, 8.6), (8.3, 9.0, 9.4), 'ruby')
-    m.box((7.5, 7.5, 2.4), (8.5, 8.5, 3), 'blue')
-    for s in (-1, 1):
-        m.box((8 + s * .8, 7.85, 3.2), (8 + s * 3.4, 8.1, 5.2), 'gun', ('y', s * 22.5, (8 + s * .8, 8, 4.2)))
-        m.box((8 + s * .8, 7.88, 7), (8 + s * 2.2, 8.08, 8.2), 'steel', ('y', s * 22.5, (8 + s * .8, 8, 7.6)))
-        m.box((7.88, 8 + s * .7, 3), (8.12, 8 + s * 2.5, 4.8), 'gun')
+    m.box((7.3, 7.4, 4.2), (8.7, 8.6, 8.4), 'black')                        # the thickest part
+    m.box((7.5, 7.6, 8.4), (8.5, 8.45, 10.2), 'black')
+    m.box((7.55, 7.6, 2.4), (8.45, 8.4, 4.2), 'black')
+    m.box((7.75, 7.8, .6), (8.25, 8.2, 2.4), 'gun')                         # thin tail
+    m.box((7.7, 7.75, 10.2), (8.3, 8.3, 11.4), 'gun')
+    m.box((7.86, 7.88, 11.4), (8.14, 8.16, 14), 'steel')                    # needle
+    m.box((7.93, 7.95, 14), (8.07, 8.09, 16.6), 'pale')
+    for z in (4.6, 7.7):
+        m.box((7.22, 7.32, z), (8.78, 8.68, z + .3), 'gun')                 # two rings
+    m.box((7.8, 8.55, 8.9), (8.2, 8.85, 9.4), 'ruby')                       # one small eye
+    for x, z, ang, ln in ((7.5, 8.8, -22.5, 4.2), (8.3, 7.4, -45, 3.6), (7.5, 6.2, 22.5, 3.4),
+                          (8.3, 4.8, 22.5, 4.4), (7.6, 3.4, 45, 3)):        # thin hanging stems
+        m.box((x, 7.5 - ln, z), (x + .2, 7.6, z + .2), 'gun', ('x', ang, (x + .1, 7.55, z + .1)))
     show(m, (28, 130, 0), 1.12, (-1.4, -1, 0), 'object', .5)
     m.display['thirdperson_righthand'] = {'translation': [0, 2, 1], 'rotation': [0, 180, 0], 'scale': [.45] * 3}
     m.display['firstperson_righthand'] = {'translation': [0, 3.5, 0], 'rotation': [0, 180, 0], 'scale': [.42] * 3}

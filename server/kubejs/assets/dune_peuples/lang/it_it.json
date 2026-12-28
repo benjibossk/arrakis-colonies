@@ -102,5 +102,13 @@
   "item.dune.weigher_helmet": "Cappello da pesatore di carichi",
   "item.dune.weigher_chestplate": "Cappotto da pesatore di carichi",
   "item.dune.weigher_leggings": "Gambali da pesatore di carichi",
-  "item.dune.weigher_boots": "Stivali da pesatore di carichi"
+  "item.dune.weigher_boots": "Stivali da pesatore di carichi",
+  "item.dune.swordmaster_helmet": "Colletto da maestro d'armi",
+  "item.dune.swordmaster_chestplate": "Bardatura da maestro d'armi",
+  "item.dune.swordmaster_leggings": "Gambali da maestro d'armi",
+  "item.dune.swordmaster_boots": "Stivali da maestro d'armi",
+  "item.dune.swordmaster_hk_helmet": "Colletto da maestro d'armi Harkonnen",
+  "item.dune.swordmaster_hk_chestplate": "Bardatura da maestro d'armi Harkonnen",
+  "item.dune.swordmaster_hk_leggings": "Gambali da maestro d'armi Harkonnen",
+  "item.dune.swordmaster_hk_boots": "Stivali da maestro d'armi Harkonnen"
 }

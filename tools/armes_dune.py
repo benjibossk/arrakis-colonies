@@ -115,19 +115,24 @@ def kindjal(r):
 
 
 def crys(r):
-    """Crysknife: one long milky tooth in a shallow S curve, dark root, slim collar, dark grip set in bone, hooked pommel."""
+    """Crysknife: one continuous ivory curve, no guard, a grip of the same tooth pierced with small holes."""
     p = Plan(r, 735, 430, 20)
-    haut = [(790, 418), (850, 419), (910, 420), (970, 422), (1030, 426), (1080, 432), (1120, 438), (1144, 443)]
-    bas = [(790, 441), (850, 442), (910, 446), (970, 450), (1030, 453), (1080, 453), (1120, 449), (1144, 445)]
-    p.lame(haut, bas, .8, 'os_', 'os3', 'os2', 16, 5)
-    p.trait([(868, 431), (930, 433), (990, 437), (1050, 441), (1100, 443)], 6, 1.0, 'os3', joint=.2)     # central ridge
-    p.lame([(784, 417), (862, 418)], [(784, 442), (846, 443), (862, 432)], .92, 'gris', 'hk3', 'gris', 5, 4)   # dark root
-    p.bloc(780, 413, 789, 447, 1.7, 'os3'); p.bloc(774, 415, 781, 444, 1.45, 'os2')                      # collar
-    p.trait([(778, 417), (735, 423), (690, 426)], 7, 1.35, 'os3'); p.trait([(778, 442), (735, 444), (690, 446)], 6, 1.35, 'os2')
-    p.trait([(777, 430), (735, 434), (688, 436)], 17, 1.55, 'toile')                                    # grip
-    for i in range(6): p.trait([(698 + i * 13, 427), (702 + i * 13, 443)], 3, 1.7, 'cuir', joint=0)
-    p.bloc(675, 424, 692, 450, 1.55, 'os3'); p.trait([(684, 428), (668, 424), (660, 432)], 10, 1.5, 'os3'); p.trait([(684, 446), (670, 450)], 9, 1.45, 'os2')
-    p.bloc(664, 430, 680, 447, 1.35, 'os_')
+    n, x0, x1 = 16, 782, 1146
+    def at(t): return x0 + (x1 - x0) * t, 431 - 40 * t * t            # the point sweeps back
+    for i in range(n):                                                 # overlapping turned segments: no steps
+        a, b, t = i / n, (i + 1) / n, (i + .5) / n
+        w = 27 * (1 - t ** 2.2) + 3
+        p.trait([at(a), at(b)], w, .85 - .3 * t - .004 * (i % 2), 'os_', joint=.5)
+    for i in range(n - 3):
+        p.trait([at(i / n), at((i + 1) / n)], 5, 1.0 - .3 * i / n - .004 * (i % 2), 'os3', joint=.5)   # ridge
+    p.bloc(762, 417, 786, 446, 1.05, 'os_')                            # root, flush with the blade
+    p.bloc(752, 420, 764, 446, 1.02, 'os_')                            # the notch
+    p.bloc(672, 419, 753, 443, 1.3, 'os2')                             # grip
+    p.bloc(654, 420, 674, 447, 1.22, 'os_')                            # butt
+    for i in range(6):
+        for dy in ((-6, 6) if i % 2 == 0 else (0,)):
+            x, y = 686 + i * 11.5, 431 + dy
+            p.bloc(x - 2.5, y - 2.5, x + 2.5, y + 2.5, 1.45, 'cuir')
 
 
 def contrebande(r):

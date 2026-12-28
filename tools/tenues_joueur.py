@@ -23,10 +23,12 @@ REFS = dict(
 ERRANTS = ('fishspeaker', 'fishcommander', 'facedancer', 'tleilaxu', 'matre', 'matretrooper', 'rakispriest', 'tegveteran',
            'nursery', 'signaller', 'skywatcher', 'weigher')   # our own people (late_faces_dune.py)
 REFS.update({j: ('er_'+j, 'errants', j) for j in ERRANTS})
+REFS['swordmaster'] = ('pn_armsmaster', 'pnj', 'armsmaster')   # the hired armsmaster of pnj_dune.py, sold by nobody: given to a pupil
+REFS['swordmaster_hk'] = ('pn_armsmasterhk', 'pnj', 'armsmasterhk')
 COLS = ('er_facedancer', 'er_matre')                       # bare heads: the hood thrown back or the high collar is the head piece
 SLOTS = ('helmet', 'chestplate', 'leggings', 'boots')
 TROIS = ('helmet', 'chestplate', 'leggings')
-ICONES = dict(atreides=TROIS, harkonnen=TROIS, corrino=TROIS, smugglers=TROIS, bene_gesserit=('helmet',), stillsuit=SLOTS, **{j: SLOTS for j in ERRANTS})   # icons taken from the outfit; armures_dune.py draws the others
+ICONES = dict(atreides=TROIS, harkonnen=TROIS, corrino=TROIS, smugglers=TROIS, bene_gesserit=('helmet',), stillsuit=SLOTS, swordmaster=SLOTS, swordmaster_hk=SLOTS, **{j: SLOTS for j in ERRANTS})   # icons taken from the outfit; armures_dune.py draws the others
 PEAUX = ('peau', 'peau_h', 'peau_c', 'peau_f')            # NPC skin: nose, ears
 GROW = .33                                                # shell: just above the outer layer of a player skin (.25)
 FERMES = ('atreides', 'harkonnen', 'corrino', 'fishcommander')   # closed helmets: the outer head layer of the skin is hidden
@@ -40,6 +42,12 @@ def piece(nom, q):
         import habitants_dune as H, errants_dune as E
         if q['o'] != 'body' and q['m'] in (H.P[E.METIERS[nom[3:]][1]]['p'], 'er_ras', 'er_iris'): return None      # painted skin, cropped hair, orange eyes
         if nom in COLS and q['o'] == 'body' and q['y'] < -1: return 'helmet'
+    if nom.startswith('pn_'):                                  # hair and face stay the wearer's: the straight collar is the head piece
+        if q['o'] == 'head': return None
+        if q['o'] == 'body' and q['piv']:
+            if q['piv'][2] == -3.2: return 'leggings'          # the short blade hangs from the belt, whole
+            if q['piv'][2] == 3.6: return 'chestplate'         # the long blade of the back, whole
+        if q['o'] == 'body' and q['y'] < -1: return 'helmet'
     if q['o'] == 'head': return 'helmet'
     if q['o'].endswith('arm'): return 'chestplate'
     if q['o'] == 'body':
@@ -113,6 +121,9 @@ def modeles():
         if h == 'fw': getattr(G, cl)(r, G.PAL); peau = G.peau(cl)
         elif h == 'er': dessin, p, *_ = E.METIERS[cl]; dessin(r); peau = H.base(p, 'garde', 'a', False)   # the wide arms of the skin, also for a woman
         elif h == 'ds': D.corps(r); peau = D.peau()
+        elif h == 'pn':
+            import pnj_dune as N
+            g = next(n for n in N.GENS if N.job(n) == cl); N.GENS[g][0](r); peau = N.peau(g)
         else:
             H.bg_robe(r, H.P[h], cl in H.BG_CL) if h == 'bg' else H.CL[cl](r, H.P[h], h)
             peau = H.base(h, cl, 'a', False)
@@ -137,7 +148,8 @@ def ecrire(reliefs):
 def repli(fac):
     """flat fallback of a late era set (shown only if its relief is missing): the clothes painted on the skin of the NPC"""
     import habitants_dune as H, errants_dune as E
-    pal = E.METIERS[fac][1]; peau = H.base(pal, 'garde', 'a', False); l1, l2 = Image.new('RGBA', (64, 32)), Image.new('RGBA', (64, 32))
+    import pnj_dune                                            # registers the palette of the armsmaster
+    pal = dict(swordmaster='sm', swordmaster_hk='smh').get(fac) or E.METIERS[fac][1]; peau = H.base(pal, 'garde', 'a', False); l1, l2 = Image.new('RGBA', (64, 32)), Image.new('RGBA', (64, 32))
     for z in ((16, 16, 40, 32), (40, 16, 56, 27)): l1.paste(peau.crop(z), z[:2])
     l1.paste(peau.crop((0, 28, 16, 32)), (0, 28)); l2.paste(peau.crop((0, 16, 16, 28)), (0, 16)); l2.paste(peau.crop((16, 28, 40, 32)), (16, 28))
     tissu = H.rgb(E.MAT[H.P[pal]['a']])+(255,)

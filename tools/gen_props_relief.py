@@ -38,6 +38,9 @@ MAT = {
     'clay':    ((50, 34, 26), (84, 56, 40), (120, 84, 58), 'cast'),        # dark terracotta
     'clayl':   ((140, 108, 76), (184, 150, 108), (220, 190, 146), 'cast'),
     'water':   ((10, 34, 110), (26, 76, 190), (100, 170, 255), 'glass'),
+    'essence': ((8, 60, 176), (20, 118, 240), (130, 214, 255), 'glass'),   # the Water of Life
+    'bubble':  ((110, 140, 156), (186, 212, 224), (252, 254, 255), 'clear'),
+    'silver':  ((104, 108, 116), (170, 176, 184), (236, 240, 244), 'metal'),
     'dial':    ((168, 150, 112), (206, 188, 146), (232, 218, 180), 'sand'),
     'ink':     ((8, 9, 18), (26, 28, 44), (56, 60, 84), 'cast'),
     'red':     ((104, 24, 18), (172, 46, 32), (222, 92, 62), 'metal'),
@@ -70,9 +73,14 @@ def tile(name):
                 t = .7 if (x + y) % 8 in (0, 1) else .1 * rows[x]
             else:  # paste: slow swirls with bright blisters
                 t = .55 * math.sin(x * .8 + 2 * math.sin(y * .7)) + r.uniform(-.1, .1)
+            alpha = 255
+            if grain == 'clear':  # see-through glass: a faint body and two bright reflections
+                streak = (x + y) % 16 in (3, 4)
+                t = .9 if streak else r.uniform(-.1, .1)
+                alpha = 190 if streak else 74
             a, b = (base, light) if t >= 0 else (base, dark)
             k = min(1, abs(t))
-            px[x, y] = tuple(int(round(p + (q - p) * k)) for p, q in zip(a, b)) + (255,)
+            px[x, y] = tuple(int(round(p + (q - p) * k)) for p, q in zip(a, b)) + (alpha,)
     return im
 
 
@@ -264,35 +272,33 @@ def snooper():
 
 
 def water_of_life():
-    """Flat round flask, two handles, engraved rings standing out, a cord, the blue at the mouth."""
+    """A round glass flask with a long cut neck, a silver mouthpiece and an openwork silver collar; the electric
+    blue liquid stands at half height (2024 film)."""
     p = Prop('water_of_life')
-    p.box(5.4, 0, 6.4, 10.6, 1, 9.6, 'clay')                   # foot
-    rows = ((1, 2, 3.2), (2, 3, 4.6), (3, 4.2, 5.4), (4.2, 9.2, 6), (9.2, 10.4, 5.4), (10.4, 11.4, 4.6), (11.4, 12.4, 3.2))
-    for y0, y1, half in rows:
-        p.box(8 - half, y0, 6, 8 + half, y1, 10, 'clay')
-    for z0, z1 in ((10, 10.6), (5.4, 6)):                      # two rings and a boss on each face
-        for r, mat in ((4.6, 'clayl'), (2.5, 'clayl')):
-            a, w = r * .46, .8
-            p.box(8 - a, 6.7 + r - w, z0, 8 + a, 6.7 + r, z1, mat)
-            p.box(8 - a, 6.7 - r, z0, 8 + a, 6.7 - r + w, z1, mat)
-            p.box(8 - r, 6.7 - a, z0, 8 - r + w, 6.7 + a, z1, mat)
-            p.box(8 + r - w, 6.7 - a, z0, 8 + r, 6.7 + a, z1, mat)
-            b = r * .72
-            for sx in (-1, 1):
-                for sy in (-1, 1):
-                    p.box(8 + sx * b - .55, 6.7 + sy * b - .55, z0, 8 + sx * b + .55, 6.7 + sy * b + .55, z1, mat)
-        p.box(7.2, 5.9, z0, 8.8, 7.5, z1, 'copper')
-    p.box(6.8, 12.4, 6.8, 9.2, 14.2, 9.2, 'clay')              # neck
-    p.box(6.4, 12.8, 6.4, 9.6, 13.8, 9.6, 'leather')           # the cord that seals it
-    p.box(9.6, 10.8, 8.4, 10.2, 13.4, 9, 'leather')
-    p.box(9.4, 10, 8.3, 10.4, 10.8, 9.1, 'wax')
-    for x0, z0, x1, z1 in ((5.8, 5.8, 10.2, 6.8), (5.8, 9.2, 10.2, 10.2), (5.8, 6.8, 6.8, 9.2), (9.2, 6.8, 10.2, 9.2)):
-        p.box(x0, 14.2, z0, x1, 15.4, z1, 'copper')            # open lip
-    p.box(6.8, 14.2, 6.8, 9.2, 15, 9.2, 'water')
-    for s in (-1, 1):                                          # handles
-        p.box(8 + s * 1.3, 12.5, 7.3, 8 + s * 7.6, 13.7, 8.7, 'copper')
-        p.box(8 + s * 6.4, 8, 7.3, 8 + s * 7.6, 12.5, 8.7, 'copper')
-        p.box(8 + s * 6, 8, 7.4, 8 + s * 6.4, 9.2, 8.6, 'copper')   # lower root, on the body
+    p.box(6.4, 0, 6.4, 9.6, .7, 9.6, 'silver')                             # small silver foot
+    def layer(y0, y1, h, mat):                                              # a rounded slice, without overlaps
+        a = round(h * .55, 2)
+        p.box(8 - a, y0, 8 - h, 8 + a, y1, 8 + h, mat)
+        for s in (-1, 1):
+            p.box(8 + s * a, y0, 8 - a, 8 + s * h, y1, 8 + a, mat)
+    for y0, y1, h in ((.7, 1.7, 3.4), (1.7, 3, 4.7), (3, 5.6, 5.4)):
+        layer(y0, y1, h, 'essence')                                         # liquid: the lower half
+    for y0, y1, h in ((5.6, 7.8, 5.4), (7.8, 9.2, 4.7), (9.2, 10.2, 3.4)):
+        layer(y0, y1, h, 'bubble')                                          # clear glass above it
+    p.box(6.8, 10.2, 6.8, 9.2, 15.6, 9.2, 'bubble')                         # long neck
+    for x in (6.95, 8.75):                                                  # its cut edges catch the light
+        for z in (6.95, 8.75):
+            p.box(x, 10.2, z, x + .3, 15.6, z + .3, 'silver' if z > 8 else 'bubble')
+    p.box(6.5, 10.2, 6.5, 9.5, 10.8, 9.5, 'silver')                         # collar: two rims and open tracery
+    for x, z in ((4.9, 7.6), (10.3, 7.6), (7.6, 4.9), (7.6, 10.3), (5.7, 5.7), (9.5, 5.7), (5.7, 9.5), (9.5, 9.5)):
+        p.box(x, 9.4, z, x + .8, 10.7, z + .8, 'silver')
+    for s in (-1, 1):                                                       # the curls on the shoulder
+        p.box(8 + s * 1.5, 10.5, 7.7, 8 + s * 3.6, 10.95, 8.3, 'silver')
+        p.box(8 + s * 3.1, 10.95, 7.7, 8 + s * 3.6, 12.4, 8.3, 'silver')
+        p.box(8 + s * 2.2, 11.9, 7.7, 8 + s * 3.1, 12.4, 8.3, 'silver')
+    p.box(6.4, 15.6, 6.4, 9.6, 16.4, 9.6, 'silver')                         # metal mouthpiece
+    p.box(6.8, 16.4, 6.8, 9.2, 17.6, 9.2, 'silver')
+    p.box(7.4, 17.6, 7.4, 8.6, 18.4, 8.6, 'silver')
     shown(p, (18, -22, 0), ground=.45, third=((0, 0, 0), (0, 2.5, .5), .5),
           first=((0, -15, 0), (-1, 3, 0), .45))
     return p
@@ -464,7 +470,7 @@ def render(p, rotation, S, scale=None, shift=None, bg=(122, 112, 98)):
     k = S / 16
     L = np.array([-.35, .8, .5])
     L /= np.linalg.norm(L)
-    for c, uv, mat in quads(p):
+    for c, uv, mat in sorted(quads(p), key=lambda f: (MAT[f[2]][3] == 'clear', sum((V @ (q - 8))[2] for q in f[0]))):
         tex = TILES.setdefault(mat, np.asarray(tile(mat)).astype(float))
         P = [(V @ (q - 8)) * scale + np.array(shift) for q in c]
         n = np.cross(P[2] - P[0], P[1] - P[0])
@@ -490,8 +496,11 @@ def render(p, rotation, S, scale=None, shift=None, bg=(122, 112, 98)):
         ok = (u >= 0) & (u < 1) & (v >= 0) & (v < 1) & (z > zb[sl])
         tx = np.clip((uv[0] + u * (uv[2] - uv[0])).astype(int), 0, TILE - 1)
         ty = np.clip((uv[1] + v * (uv[3] - uv[1])).astype(int), 0, TILE - 1)
-        img[sl][ok] = np.clip(tex[ty, tx][..., :3][ok] * lum, 0, 255)
-        zb[sl][ok] = z[ok]
+        col = tex[ty, tx]
+        al = col[..., 3:][ok] / 255
+        img[sl][ok] = np.clip(col[..., :3][ok] * lum, 0, 255) * al + img[sl][ok] * (1 - al)
+        if MAT[mat][3] != 'clear':
+            zb[sl][ok] = z[ok]
     return Image.fromarray(img.astype('uint8'))
 
 

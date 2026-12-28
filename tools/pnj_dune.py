@@ -217,13 +217,55 @@ def mentat_master(r):
     H.bottes(r, p, 5)
 
 # name of the preset -> (drawing, palette, class of the base paint, blue spice eyes, woman)
+# ---------- the armsmaster: a hired blade teacher, nobody of the books or the films (docs: tools/pnj_dune.py) ----------
+# One sign readable from afar: a long baldric with two blades and a single quilted sleeve on the left arm.
+# The sash is the colour of the House that pays.
+MAT.update(sm_ivoire='d2c8b0', sm_ecru='a89c86', sm_cuir='5b3a26', sm_cuir2='3a2418', sm_couture='9c917c', sm_matelas='c4b99f',
+  sm_vert='3f6a47', sm_rouge='7a222b', sm_fourreau='2b211c', sm_acier='9a9ca0')
+P.update(
+  sm=dict(a='sm_ivoire', b='sm_cuir2', c='sm_vert', m='sm_acier', s='sm_fourreau', l='lueur_o', t='sm_ivoire', p='peau_c', n='sm_cuir'),
+  smh=dict(a='sm_ecru', b='sm_fourreau', c='sm_rouge', m='sm_acier', s='sm_fourreau', l='lueur_o', t='sm_ecru', p='peau_c', n='sm_cuir'))
+def maitre(r, key, hair):
+    p = P[key]; a, sash = p['a'], p['c']
+    H.nez(r, p); H.oreilles(r, p); T.coupe(r, 0, hair)
+    # short hair tied at the back
+    r.b('head', -1.3, -6.4, 4.2, 2.6, 2.4, 1.6, hair); r.b('head', -1.4, -5.4, 4.3, 2.8, .7, 1.7, 'sm_cuir'); r.b('head', -.8, -4.4, 4.5, 1.6, 2.8, 1, hair, (14, 0, 0))
+    # close jacket with a straight collar and a row of studs
+    r.b('body', -4.4, -1.1, -2.7, 8.8, 1.9, 5.4, a, bord='sm_cuir'); r.b('body', -4.3, .6, -2.7, 8.6, 8.4, .6, a); r.b('body', -4.3, .6, 2.1, 8.6, 8.4, .6, a)
+    for y in (2.2, 4.4, 6.6): r.b('body', 2.2, y, -3, .9, .9, .5, 'sm_acier')
+    # the sash of the House, knotted on the right, two tails
+    r.b('body', -4.5, 8.9, -2.9, 9, 2.5, 5.8, sash); r.b('body', -4.2, 9, -3.6, 2, 2, .9, sash)
+    r.b('body', -4.1, 10.8, -3.4, 1.6, 5.2, .6, sash, (0, 0, 5)); r.b('body', -2.5, 10.8, -3.3, 1.3, 3.8, .5, sash, (0, 0, -6))
+    # the long baldric, left shoulder to right hip, and the strap of the back
+    r.b('body', -1, -.9, -3.3, 2, 12.6, .7, 'sm_cuir', (0, 0, 41), (0, 5, -3)); r.b('body', -.8, 2.6, -3.7, 1.6, 1.8, .5, 'sm_acier', (0, 0, 41), (0, 5, -3))
+    r.b('body', -1, -.9, 2.6, 2, 12.6, .7, 'sm_cuir', (0, 0, -41), (0, 5, 3))
+    # long blade across the back, hilt over the right shoulder
+    r.b('body', -.9, -1, 3.2, 1.8, 14, 1, 'sm_fourreau', (0, 0, -41), (0, 5, 3.6)); r.b('body', -2.2, -2, 3.2, 4.4, 1.1, 1.1, 'sm_acier', (0, 0, -41), (0, 5, 3.6))
+    r.b('body', -.6, -5.6, 3.3, 1.2, 3.7, .9, 'sm_cuir2', (0, 0, -41), (0, 5, 3.6)); r.b('body', -.9, -6.8, 3.2, 1.8, 1.3, 1.1, 'sm_acier', (0, 0, -41), (0, 5, 3.6))
+    r.b('body', -1, 11.8, 3.15, 2, 1.4, 1.1, 'sm_acier', (0, 0, -41), (0, 5, 3.6))
+    # short blade hung at the left hip, in front of the arm so it reads from the front
+    r.b('body', 2.6, 10.6, -3.65, 1.6, 7.4, .9, 'sm_fourreau', (0, 0, -22.5), (3.4, 10.6, -3.2)); r.b('body', 2, 9.7, -3.85, 2.8, .9, 1.3, 'sm_acier', (0, 0, -22.5), (3.4, 10.6, -3.2))
+    r.b('body', 2.85, 7.2, -3.7, 1.1, 2.5, 1, 'sm_cuir2', (0, 0, -22.5), (3.4, 10.6, -3.2)); r.b('body', 2.7, 6.4, -3.85, 1.4, .9, 1.3, 'sm_acier', (0, 0, -22.5), (3.4, 10.6, -3.2))
+    r.b('body', 2.45, 16.6, -3.8, 1.9, 1.5, 1.2, 'sm_acier', (0, 0, -22.5), (3.4, 10.6, -3.2))
+    # the one quilted sleeve: left arm, one pixel thicker, stitched in rings, leather cap on the shoulder
+    r.b('left_arm', -1.5, -2.4, -2.5, 5, 10.8, 5, 'sm_matelas')
+    for y in (0, 2.3, 4.6, 6.9): r.b('left_arm', -1.65, y, -2.65, 5.3, .5, 5.3, 'sm_couture')
+    r.b('left_arm', -1.7, -3.2, -2.8, 5.6, 1.8, 5.6, 'sm_cuir', (0, 0, 6))
+    # right arm free, a leather wrist guard
+    r.b('right_arm', -3.3, 5.6, -2.3, 4.6, 3, 4.6, 'sm_cuir')
+    # high boots
+    r.lr('right_leg', -2.35, 6, -2.35, 4.7, 6.1, 4.7, 'sm_cuir2'); r.lr('right_leg', -2.5, 6, -2.5, 5, 1.1, 5, 'sm_cuir')
+def armsmaster(r): maitre(r, 'sm', 'cheveu')
+def armsmaster_hk(r): maitre(r, 'smh', 'hr_gris')
+
 GENS = dict(choam_factor=(choam_factor, 'cf', 'civil', 0, 0), guild_agent=(guild_agent, 'gu', 'civil', 1, 0), planetologist=(planetologist, 'pl', 'civil', 1, 0),
   water_seller=(water_seller, 'ws', 'civil', 1, 0), worm_master=(worm_master, 'wm', 'garde', 1, 0), fremen_naib=(fremen_naib, 'na', 'noble', 1, 0),
   smuggler_boss=(smuggler_boss, 'ct', 'garde', 0, 0), smuggler_contact=(smuggler_contact, 'cb', 'civil', 0, 0), atreides_officer=(atreides_officer, 'at', 'garde', 0, 0),
   harkonnen_officer=(harkonnen_officer, 'hk', 'garde', 0, 0), sardaukar_bashar=(sardaukar_bashar, 'co', 'garde', 0, 0),
   reverend_mother=(reverend_mother, 'bg', 'noble', 1, 1), sister_a=(sister_a, 'bg', 'civil', 0, 1), sister_b=(sister_b, 'bg', 'civil', 0, 1),
   gurney=(gurney, 'gy', 'garde', 0, 0), jamis=(jamis, 'ja', 'garde', 1, 0), farok=(farok, 'fa', 'civil', 1, 0), rabban=(rabban, 'hk', 'garde', 0, 0), baron=(baron, 'hk', 'noble', 0, 0),
-  feyd=(feyd, 'hk', 'garde', 0, 0), fenring=(fenring, 'fe', 'noble', 0, 0), mentat_master=(mentat_master, 'me', 'civil', 0, 0))
+  feyd=(feyd, 'hk', 'garde', 0, 0), fenring=(fenring, 'fe', 'noble', 0, 0), mentat_master=(mentat_master, 'me', 'civil', 0, 0),
+  armsmaster=(armsmaster, 'sm', 'garde', 0, 0), armsmaster_hk=(armsmaster_hk, 'smh', 'garde', 0, 0))
 def job(nom): return nom.replace('_', '')  # the marker only accepts [a-z]+
 
 def peau(nom):

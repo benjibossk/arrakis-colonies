@@ -102,5 +102,13 @@
   "item.dune.weigher_helmet": "称货人帽",
   "item.dune.weigher_chestplate": "称货人外套",
   "item.dune.weigher_leggings": "称货人护腿",
-  "item.dune.weigher_boots": "称货人靴子"
+  "item.dune.weigher_boots": "称货人靴子",
+  "item.dune.swordmaster_helmet": "剑术大师衣领",
+  "item.dune.swordmaster_chestplate": "剑术大师剑带",
+  "item.dune.swordmaster_leggings": "剑术大师护腿",
+  "item.dune.swordmaster_boots": "剑术大师靴子",
+  "item.dune.swordmaster_hk_helmet": "哈克南剑术大师衣领",
+  "item.dune.swordmaster_hk_chestplate": "哈克南剑术大师剑带",
+  "item.dune.swordmaster_hk_leggings": "哈克南剑术大师护腿",
+  "item.dune.swordmaster_hk_boots": "哈克南剑术大师靴子"
 }
