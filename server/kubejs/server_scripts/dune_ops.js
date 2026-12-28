@@ -561,6 +561,7 @@ function opsClose(s, data, won, counts) {
   let run = data.run, first = won && !data.done[run.id]
   let past = [{ id: run.id, way: run.way, n: run.n, diff: run.diff, won: won, log: run.log }].concat(opsHistory(s)).slice(0, OPS_HISTORY)
   s.persistentData.putString('dune_ops_history', JSON.stringify(past))
+  if (typeof wrClose == 'function') wrClose(s, run, won, counts && !data.done[run.id]) // dune_written_acts.js
   // war and pay only once per operation won: a replay is free and pays nothing
   if (counts && !data.done[run.id]) {
     let st = warGet(s)

@@ -55,6 +55,7 @@ function m3Second(s, run, step, at, players, dt) {
     run.m3 = null
     m3Sweep(s, opsLoad(s))
   }
+  if (typeof wrSecond == 'function' && !wrSecond(s, run, step, at, players)) return false // dune_written_acts.js
   if (step.kind == 'trail') m3Trailing(s, run, step, at, players)
   if (step.kind == 'judge') m3Judging(s, run, step, at, players)
   if (step.kind == 'drive') m3Driving(s, run, step, at, players)
@@ -349,6 +350,7 @@ function m3Aim(run, step) {
 }
 function m3Detail(p, run) {
   const step = opsNow(run), st = m3State(run)
+  if (typeof wrDetail == 'function') wrDetail(p, run) // dune_written_acts.js
   if (typeof m7Detail == 'function') m7Detail(p, run)
   if (typeof m8Detail == 'function') m8Detail(p, run)
   if (typeof m9Detail == 'function') m9Detail(p, run)
