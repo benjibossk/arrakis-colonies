@@ -17994,7 +17994,7 @@ hash = "660c50b57f84f807657772aa5b229378120ebb2706d091923602cfa0055b43c1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_case.js"
-hash = "d9296320952a9afbc7a7b0f2ae52b65229a47e8c1047c1afda7756ffa96c2477"
+hash = "1523ab16a654a38e5893411be53654e75b06ffa834d862e5a50cb23a1257f1db"
 
 [[files]]
 file = "kubejs/server_scripts/dune_case_engine.js"
