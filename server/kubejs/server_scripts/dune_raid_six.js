@@ -402,7 +402,9 @@ function drdFortified(s, p, x, z) {
 }
 function drdHeld(s, o, p) {
   const data = drdLoad(s)
-  if (!drdFortified(s, p, o.x, o.z)) return
+  // the outpost stands 2 blocks beside its founder: one founded on the very edge is still in the fort
+  const deed = data.deed, mid = deed && drdCenter(deed.site)
+  if (!deed || deed.names.indexOf(String(p.username)) < 0 || Math.hypot(o.x - mid.x, o.z - mid.z) > DRD_FORT_NEAR + 4) return
   ;(data.held || (data.held = [])).push({ site: data.deed.site, post: o.id })
   data.deed = null
   drdSave(s)
