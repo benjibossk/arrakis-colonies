@@ -100,7 +100,8 @@ public final class SceneryFeature extends Feature<SceneryFeature.Config> {
                 if (level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - floor > 2) {
                     return false;
                 }
-                if (!config.apart().isEmpty() && level.getBiome(new BlockPos(x, floor, z)).unwrapKey()
+                // the biome of the column itself: getBiome() blurs the borders and may read a chunk out of reach
+                if (!config.apart().isEmpty() && level.getNoiseBiome(x >> 2, floor >> 2, z >> 2).unwrapKey()
                         .filter(k -> config.apart().contains(k.location())).isPresent()) {
                     return false;
                 }
