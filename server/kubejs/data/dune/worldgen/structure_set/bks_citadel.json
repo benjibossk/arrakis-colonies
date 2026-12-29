@@ -45,6 +45,10 @@
    {
     "set": "dune:bks_goygoa",
     "chunks": 7
+   },
+   {
+    "set": "cataclysm:cursed_pyramid",
+    "chunks": 10
    }
   ],
   "ground": {

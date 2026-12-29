@@ -38,6 +38,10 @@
    {
     "set": "dune:fremen_village",
     "chunks": 7
+   },
+   {
+    "set": "cataclysm:cursed_pyramid",
+    "chunks": 10
    }
   ],
   "ground": {

@@ -41,6 +41,10 @@
    {
     "set": "dune:bks_shuloch",
     "chunks": 7
+   },
+   {
+    "set": "cataclysm:cursed_pyramid",
+    "chunks": 10
    }
   ],
   "ground": {

@@ -56,7 +56,8 @@ SITE = ('alia_temple', 'imperial_keep', 'veterans_district')   # of these, one s
 # Arrakeen and Carthag, one per world too, but behind the Shield Wall only: a ring looks around one point and would miss that
 # rare biome in most worlds, so our own placement (mods-src/dune-creatures) searches around the point where the ring stood.
 # name: (distance, salt, {set to stay clear of: chunks}, (radius, max_rise, min_y)). Carthag keeps its distance from Arrakeen.
-SEATS = {k: (d, salt, {'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8, **more}, (46, 24, -64))
+SEAT_RISE = 14
+SEATS = {k: (d, salt, {'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8, **more}, (46, SEAT_RISE, -64))
          for k, d, salt, more in (('arrakeen', 12, 51004, {}), ('carthag', 28, 51011, {'arrakeen': 16}))}
 CITIES = {'arrakeen': 8, 'carthag': 8, 'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8}
 SMALL = {**CITIES, 'terraformer': 5, 'guild_house': 5, 'arrakis_sites': 5, 'fremen_village': 6}
@@ -85,18 +86,29 @@ SETS = {
     'wallach_domes': ({'wallach_domes': 1}, 30, 13, 51022, {'wallach_school': 14}, (44, 12, 64)),
 }
 # The places seated by their real ground (ClearOfPlacement.Footprint): (width, depth of the template, then x1, z1, x2, z2 of the
-# part that stands on it, as saved). Only sets that hold nothing published elsewhere: it moves the sites of chunks not generated yet.
+# part that stands on it, as saved). It moves the sites of chunks not generated yet: only for new sets,
+# and for the five seats, which moved anyway with the new relief of Arrakis.
 FOOTPRINT = {
     'wallach_school': (91, 96, 6, 6, 84, 79),
     'wallach_domes': (90, 115, 3, 6, 84, 98),
     'smugglers_hollow': (67, 54, 13, 5, 61, 45),
+    # the five seats: measured round the corner of their chunk before, so half of a city could hang over a cliff on its pad
+    'arrakeen': (91, 91, 0, 0, 90, 90),
+    'carthag': (90, 87, 0, 0, 89, 86),
+    'alia_temple': (89, 93, 0, 0, 88, 92),
+    'imperial_keep': (86, 96, 0, 0, 85, 95),
+    'veterans_district': (67, 84, 0, 0, 66, 83),
 }
+# The Cursed Pyramid of Cataclysm stands on the same sands. The five seats are in its own avoid tag; every other place of Arrakis
+# avoids it instead: the tag may not name a set that avoids the pyramid, or the two would ask each other forever.
+PYRAMID = {'cataclysm:cursed_pyramid': 10}
+def level(ground, foot):
+    r, rise, low = ground
+    return {'radius': r, 'max_rise': rise, 'min_y': low, **({'footprint': dict(zip(('width', 'depth', 'x1', 'z1', 'x2', 'z2'), foot))} if foot else {})}
 def spread(sp, sep, salt, clear, ground, foot=None):
     # our own placement (mods-src/dune-creatures): the vanilla one can stay clear of a single set only, and builds on any slope
-    r, rise, low = ground
-    return {'type': 'dune_creatures:clear_of', 'spacing': sp, 'separation': sep, 'salt': salt, **({'clear_of': [{'set': f'dune:{k}', 'chunks': n} for k, n in clear.items()]} if clear else {}),
-            'ground': {'radius': r, 'max_rise': rise, 'min_y': low,
-                       **({'footprint': dict(zip(('width', 'depth', 'x1', 'z1', 'x2', 'z2'), foot))} if foot else {})}}
+    return {'type': 'dune_creatures:clear_of', 'spacing': sp, 'separation': sep, 'salt': salt, **({'clear_of': [{'set': k if ':' in k else f'dune:{k}', 'chunks': n} for k, n in clear.items()]} if clear else {}),
+            'ground': level(ground, foot)}
 for name, tpl, biomes, adapt in S:
     if name in RING or name in SOUGHT: w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})  # looked up by the scripts
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
@@ -115,15 +127,14 @@ for name, tpl, biomes, adapt in S:
         'max_distance_from_center': 112 if name in JOINED else 80, 'use_expansion_hack': False, **low})
     if name in SITE:
         w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}], 'placement': {'type': 'dune_creatures:one_site',
-            'distance': RING[name][0], 'salt': RING[name][1], 'ground': {'radius': 46, 'max_rise': 24, 'min_y': -64}}})
+            'distance': RING[name][0], 'salt': RING[name][1], 'ground': level((46, SEAT_RISE, -64), FOOTPRINT[name])}})
     elif name in RING:
         w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}], 'placement': {'type': 'minecraft:concentric_rings',
             'distance': RING[name][0], 'spread': 1, 'count': 1, 'preferred_biomes': PREFERRED.get(name, f'#dune:has_structure/{name}'), 'salt': RING[name][1]}})
 for name, (distance, salt, clear, ground) in SEATS.items():
-    r, rise, low = ground
     w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}], 'placement': {'type': 'dune_creatures:one_site',
-        'distance': distance, 'salt': salt, 'clear_of': [{'set': f'dune:{k}', 'chunks': n} for k, n in clear.items()], 'ground': {'radius': r, 'max_rise': rise, 'min_y': low}}})
+        'distance': distance, 'salt': salt, 'clear_of': [{'set': f'dune:{k}', 'chunks': n} for k, n in clear.items()], 'ground': level(ground, FOOTPRINT[name])}})
 for name, (who, sp, sep, salt, clear, ground) in SETS.items():
-    w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{k}', 'weight': n} for k, n in who.items()], 'placement': spread(sp, sep, salt, clear, ground, FOOTPRINT.get(name))})
+    w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{k}', 'weight': n} for k, n in who.items()], 'placement': spread(sp, sep, salt, {**clear, **PYRAMID} if 'arrakeen' in clear else clear, ground, FOOTPRINT.get(name))})
 assert sorted([k for v in SETS.values() for k in v[0]] + list(RING) + list(SEATS)) == sorted(x[0] for x in S), 'every structure needs one set'
 print('ok')

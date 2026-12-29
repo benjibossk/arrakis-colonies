@@ -5,9 +5,6 @@
   "dune:carthag",
   "dune:alia_temple",
   "dune:imperial_keep",
-  "dune:veterans_district",
-  "dune:terraformer",
-  "dune:guild_house",
-  "dune:sietch_tabr"
+  "dune:veterans_district"
  ]
 }

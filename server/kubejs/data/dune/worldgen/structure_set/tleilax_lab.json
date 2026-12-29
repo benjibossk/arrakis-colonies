@@ -54,6 +54,10 @@
    {
     "set": "dune:sietch_jacurutu",
     "chunks": 7
+   },
+   {
+    "set": "cataclysm:cursed_pyramid",
+    "chunks": 10
    }
   ],
   "ground": {
