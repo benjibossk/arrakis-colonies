@@ -122,5 +122,6 @@
   "item.dune.suk_doctor_helmet": "Col de docteur Suk",
   "item.dune.suk_doctor_chestplate": "Manteau de docteur Suk",
   "item.dune.suk_doctor_leggings": "Ceinture de docteur Suk",
-  "item.dune.suk_doctor_boots": "Bottes de docteur Suk"
+  "item.dune.suk_doctor_boots": "Bottes de docteur Suk",
+  "entity.dune.npc_sand_watcher": "Veilleur des sables"
 }

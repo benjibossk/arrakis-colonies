@@ -12073,5 +12073,16 @@
   "dune.gdm.cook": "Rationskoch",
   "dune.gdm.builder": "Rationsaufseher",
   "dune.gdm.smelter": "Schmelzer",
-  "dune.gdm.concretemixer": "Betonmischer"
+  "dune.gdm.concretemixer": "Betonmischer",
+  "item.dune.mat_guild": "Fahnenmast der Raumgilde",
+  "item.dune.etendard_guild": "Kriegsstandarte der Raumgilde",
+  "item.dune.fanion_guild": "Wimpel der Raumgilde",
+  "block.dune.banner.guild.white": "Raumgilde",
+  "item.dune.jubba": "Jubba",
+  "item.dune.jubba_linen": "Leinen-Jubba",
+  "curios.identifier.manteau": "Umhang",
+  "curios.modifiers.manteau": "Als Umhang getragen:",
+  "key.dune_pillards.hood": "Kapuze der Jubba auf / ab",
+  "dune.jub.tip_wear": "Wird über der Rüstung getragen. Die aufgesetzte Kapuze mildert den Sandsturm.",
+  "dune.jub.tip_hood": "Kapuze: %s"
 }

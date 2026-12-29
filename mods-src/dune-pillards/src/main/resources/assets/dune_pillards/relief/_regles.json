@@ -327,7 +327,8 @@
    "mentatmaster": "pn_mentatmaster",
    "armsmaster": "pn_armsmaster",
    "armsmasterhk": "pn_armsmasterhk",
-   "sukdoctor": "pn_sukdoctor"
+   "sukdoctor": "pn_sukdoctor",
+   "sandwatcher": "pn_sandwatcher"
   },
   "fremenwar": {
    "defaut": "fw_garde",

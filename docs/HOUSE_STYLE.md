@@ -32,6 +32,7 @@ The House banners are the first reference: `docs/curseforge/img/house_{at,co,ct,
 | `tools/habitants_dune.py` | House palettes, clothes and bodies per job |
 | `tools/tenues_joueur.py` | Player armour cut out of the NPC outfits, called by `habitants_dune.py`; `--check`, `--preview` |
 | `tools/tenue_distille.py` | Bare stillsuit of the player (`dunemm:stillsuit_*`), with its own preview boards |
+| `tools/tenue_jubba.py` | Jubba, the cloak over the stillsuit (`dune:jubba`, `dune:jubba_linen`): one drawing for the player and for the `sand_watcher` NPC, plus the icons |
 | `tools/tetes_dune.py` | Heads: cuts, headgear, variants (`NV` must equal `DunePillards.NB_TETES`). Writes the layers and `relief/_tetes.json` (outfit -> set of heads -> sex -> layers), read by `CouchesTete.java` |
 | `tools/pnj_dune.py` | Named NPCs (CHOAM factor, Guild agent, officers...): one unique outfit each, own palettes |
 | `tools/synoche_dune.py` | Army of Enfeil (House Synoche): foot soldier, marksman, officer, tower guard. Not summoned yet, see `docs/ENFEIL.md` |
@@ -60,6 +61,7 @@ An outfit modelled in volume for an NPC is also the armour of the player, with n
 | `fishspeaker`, `fishcommander`, `facedancer`, `tleilaxu`, `matre`, `matretrooper`, `rakispriest`, `tegveteran` | Troop of the late eras with the same name | `er_<name>`, `tools/errants_dune.py` |
 | `nursery`, `signaller`, `skywatcher`, `weigher` | Person of our own with the same name (seedling keeper, flag signaller, sky watcher, load weigher) | `er_<name>`, `tools/late_faces_dune.py` |
 | `dunemm:stillsuit` | none yet | `tools/tenue_distille.py` |
+| `dune:jubba`, `dune:jubba_linen` | `sand_watcher` (wears it over the stillsuit, hood up) | `tools/tenue_jubba.py`, called by `tools/pnj_dune.py` |
 
 - To change the look of a player set, change the NPC in `tools/habitants_dune.py` and regenerate: it calls `tools/tenues_joueur.py`, which writes `relief/tenue_<faction>.json` and its textures. Never edit these files by hand.
 - The outfit is cut into helmet (head), chestplate (body and arms), leggings (belt, skirts, legs) and boots. Each piece must stand alone: `python tools/tenues_joueur.py --check <assets/dune_pillards>` fails if a part floats.

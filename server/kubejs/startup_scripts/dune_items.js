@@ -33,6 +33,14 @@ StartupEvents.registry('item', e => {
     e.create('dune:etendard_' + m).displayName(maisons[m] + ' War Standard').maxStackSize(1)
     e.create('dune:fanion_' + m).displayName(maisons[m] + ' Pennant').maxStackSize(16)
   })
+  // The Spacing Guild is not a House: same flags, its own lines
+  e.create('dune:mat_guild').displayName('Spacing Guild Flagpole').maxStackSize(16)
+  e.create('dune:etendard_guild').displayName('Spacing Guild War Standard').maxStackSize(1)
+  e.create('dune:fanion_guild').displayName('Spacing Guild Pennant').maxStackSize(16)
+
+  // Fremen cloak over the stillsuit (dune_pillards mod, server_scripts/dune_jubba.js)
+  e.create('dune:jubba').displayName('Jubba').maxStackSize(1)
+  e.create('dune:jubba_linen').displayName('Linen Jubba').maxStackSize(1)
 
   // Blades: [name, tier, damage, speed, durability]
   const lames = {

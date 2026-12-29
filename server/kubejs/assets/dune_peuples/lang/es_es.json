@@ -122,5 +122,6 @@
   "item.dune.suk_doctor_helmet": "Cuello de doctor Suk",
   "item.dune.suk_doctor_chestplate": "Abrigo de doctor Suk",
   "item.dune.suk_doctor_leggings": "Cinturón de doctor Suk",
-  "item.dune.suk_doctor_boots": "Botas de doctor Suk"
+  "item.dune.suk_doctor_boots": "Botas de doctor Suk",
+  "entity.dune.npc_sand_watcher": "Vigía de las arenas"
 }

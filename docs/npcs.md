@@ -76,3 +76,4 @@ As an operator, standing where the NPC should appear:
 | `mentat_master` | Mentat master: olive tunic, sapho mark, pale parasol |
 | `jamis` | Jamis, in the sietch of Stilgar |
 | `farok` | Farok, veteran of the Jihad, in his house of the veterans' quarter |
+| `sand_watcher` | Fremen in a jubba over the stillsuit, hood up: third guard of a sietch |

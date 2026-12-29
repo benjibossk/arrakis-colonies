@@ -36,8 +36,8 @@ ServerEvents.commandRegistry(event => {
                 let p = Arguments.BLOCK_POS.getResult(ctx, 'pos')
                 let maison = duneMaison(Arguments.STRING.getResult(ctx, 'maison'))
                 let type = Arguments.STRING.getResult(ctx, 'type')
-                if (!DUNE_DRAPEAUX[maison] || ['mat', 'fanion', 'etendard'].indexOf(String(type)) < 0) {
-                  ctx.source.sendFailure(TR('colony.flag_usage', Object.keys(DUNE_DRAPEAUX).join(', '))); return 0
+                if ((!DUNE_DRAPEAUX[maison] && DUNE_FLAGS_ONLY.indexOf(maison) < 0) || ['mat', 'fanion', 'etendard'].indexOf(String(type)) < 0) {
+                  ctx.source.sendFailure(TR('colony.flag_usage', Object.keys(DUNE_DRAPEAUX).concat(DUNE_FLAGS_ONLY).join(', '))); return 0
                 }
                 duneMat(ctx.source.level, type, maison, p.x, p.y, p.z, Arguments.INTEGER.getResult(ctx, 'angle'))
                 return 1
@@ -132,6 +132,8 @@ function duneMaison(nom) {
   let m = String(nom)
   return duneStyleMaison(m) || DUNE_ALIAS[m] || m
 }
+// Flags of powers that are not a House of a colony: /dune_mat plants them, /dune_drapeau and /dune_tenue refuse them
+const DUNE_FLAGS_ONLY = ['guild']
 const DUNE_DRAPEAUX = {}
 DUNE_MAISONS.forEach(m => { DUNE_DRAPEAUX[m] = [['dune:maison_' + m + '_toile', 'white']] })
 

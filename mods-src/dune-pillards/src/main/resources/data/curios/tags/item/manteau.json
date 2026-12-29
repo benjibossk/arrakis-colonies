@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "dune:jubba", "required": false },
+    { "id": "dune:jubba_linen", "required": false }
+  ]
+}

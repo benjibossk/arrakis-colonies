@@ -101,8 +101,9 @@ function stormBlow(server, left, great) {
     if (left % 200 == 0) server.runCommandSilent('execute in dune:arrakis run playsound minecraft:item.elytra.flying weather ' + p.username + ' ' + at + ' 0.5 0.6')
     if (left % 400 != 0 || p.isCreative() || !onSand(p)) return
     p.potionEffects.add('minecraft:slowness', 440, 1)
-    p.potionEffects.add('minecraft:blindness', 100, 0)
-    if (!isStillsuit(p, 'head')) p.attack(great || deepBiome(p.level, Math.floor(p.x), Math.floor(p.z)) ? 3 : 2)
+    let hood = typeof jubHood == 'function' && jubHood(p)   // jubba with the hood up (dune_jubba.js)
+    p.potionEffects.add('minecraft:blindness', hood ? 50 : 100, 0)
+    if (!isStillsuit(p, 'head')) p.attack((great || deepBiome(p.level, Math.floor(p.x), Math.floor(p.z)) ? 3 : 2) - (hood ? 1 : 0))
   })
 }
 

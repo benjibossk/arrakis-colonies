@@ -12073,5 +12073,16 @@
   "dune.gdm.cook": "口粮厨子",
   "dune.gdm.builder": "口粮监工",
   "dune.gdm.smelter": "冶炼工",
-  "dune.gdm.concretemixer": "混凝土工"
+  "dune.gdm.concretemixer": "混凝土工",
+  "item.dune.mat_guild": "宇航公会旗杆",
+  "item.dune.etendard_guild": "宇航公会战旗",
+  "item.dune.fanion_guild": "宇航公会三角旗",
+  "block.dune.banner.guild.white": "宇航公会",
+  "item.dune.jubba": "朱巴袍",
+  "item.dune.jubba_linen": "亚麻朱巴袍",
+  "curios.identifier.manteau": "斗篷",
+  "curios.modifiers.manteau": "作为斗篷穿戴时：",
+  "key.dune_pillards.hood": "拉起 / 放下朱巴袍的兜帽",
+  "dune.jub.tip_wear": "穿在护甲之外。拉起兜帽可减轻沙暴的影响。",
+  "dune.jub.tip_hood": "兜帽：%s"
 }

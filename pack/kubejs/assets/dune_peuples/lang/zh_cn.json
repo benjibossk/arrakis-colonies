@@ -122,5 +122,6 @@
   "item.dune.suk_doctor_helmet": "苏克医生衣领",
   "item.dune.suk_doctor_chestplate": "苏克医生外套",
   "item.dune.suk_doctor_leggings": "苏克医生腰带",
-  "item.dune.suk_doctor_boots": "苏克医生靴子"
+  "item.dune.suk_doctor_boots": "苏克医生靴子",
+  "entity.dune.npc_sand_watcher": "守沙人"
 }

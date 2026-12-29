@@ -12073,5 +12073,16 @@
   "dune.gdm.cook": "Cuoco delle razioni",
   "dune.gdm.builder": "Sorvegliante delle razioni",
   "dune.gdm.smelter": "Fonditore",
-  "dune.gdm.concretemixer": "Addetto al calcestruzzo"
+  "dune.gdm.concretemixer": "Addetto al calcestruzzo",
+  "item.dune.mat_guild": "Asta della bandiera della Gilda Spaziale",
+  "item.dune.etendard_guild": "Stendardo di guerra della Gilda Spaziale",
+  "item.dune.fanion_guild": "Gagliardetto della Gilda Spaziale",
+  "block.dune.banner.guild.white": "Gilda Spaziale",
+  "item.dune.jubba": "Jubba",
+  "item.dune.jubba_linen": "Jubba di lino",
+  "curios.identifier.manteau": "Mantello",
+  "curios.modifiers.manteau": "Indossato come mantello:",
+  "key.dune_pillards.hood": "Alza / abbassa il cappuccio della jubba",
+  "dune.jub.tip_wear": "Si indossa sopra l'armatura. Il cappuccio alzato attenua la tempesta di sabbia.",
+  "dune.jub.tip_hood": "Cappuccio: %s"
 }

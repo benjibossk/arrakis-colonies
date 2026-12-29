@@ -12073,5 +12073,16 @@
   "dune.gdm.cook": "배급 요리사",
   "dune.gdm.builder": "배급 감독관",
   "dune.gdm.smelter": "제련공",
-  "dune.gdm.concretemixer": "콘크리트공"
+  "dune.gdm.concretemixer": "콘크리트공",
+  "item.dune.mat_guild": "우주 조합 깃대",
+  "item.dune.etendard_guild": "우주 조합 전쟁 깃발",
+  "item.dune.fanion_guild": "우주 조합 소기",
+  "block.dune.banner.guild.white": "우주 조합",
+  "item.dune.jubba": "주바",
+  "item.dune.jubba_linen": "리넨 주바",
+  "curios.identifier.manteau": "망토",
+  "curios.modifiers.manteau": "망토로 착용 시:",
+  "key.dune_pillards.hood": "주바 두건 올리기 / 내리기",
+  "dune.jub.tip_wear": "갑옷 위에 입는다. 두건을 올리면 모래폭풍이 약해진다.",
+  "dune.jub.tip_hood": "두건: %s"
 }

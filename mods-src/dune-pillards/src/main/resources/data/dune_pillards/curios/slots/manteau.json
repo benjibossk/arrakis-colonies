@@ -1,0 +1,8 @@
+{
+  "order": 195,
+  "size": 1,
+  "icon": "dune_pillards:slot/manteau",
+  "validators": [
+    "curios:tag"
+  ]
+}

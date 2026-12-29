@@ -122,5 +122,6 @@
   "item.dune.suk_doctor_helmet": "수크 의사 옷깃",
   "item.dune.suk_doctor_chestplate": "수크 의사 외투",
   "item.dune.suk_doctor_leggings": "수크 의사 허리띠",
-  "item.dune.suk_doctor_boots": "수크 의사 장화"
+  "item.dune.suk_doctor_boots": "수크 의사 장화",
+  "entity.dune.npc_sand_watcher": "모래 파수꾼"
 }

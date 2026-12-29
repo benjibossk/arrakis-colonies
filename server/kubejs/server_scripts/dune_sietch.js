@@ -27,7 +27,7 @@ function sietchStaff(server, p) {
   }
   put('fremen_naib', chief)
   guards.forEach((m, i) => {
-    if (i < 2) put(i ? 'water_seller' : 'worm_master', m)
+    if (i < 3) put(['worm_master', 'water_seller', 'sand_watcher'][i], m)
     else server.runCommandSilent(`execute in ${dim} positioned ${m.x} ${m.y} ${m.z} run ${FREM('leatherworker')}`)
     m.discard()
   })

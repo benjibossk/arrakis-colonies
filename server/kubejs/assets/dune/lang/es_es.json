@@ -12073,5 +12073,16 @@
   "dune.gdm.cook": "Cocinero de raciones",
   "dune.gdm.builder": "Capataz de raciones",
   "dune.gdm.smelter": "Fundidor",
-  "dune.gdm.concretemixer": "Hormigonero"
+  "dune.gdm.concretemixer": "Hormigonero",
+  "item.dune.mat_guild": "Asta de la Cofradía Espacial",
+  "item.dune.etendard_guild": "Estandarte de guerra de la Cofradía Espacial",
+  "item.dune.fanion_guild": "Banderín de la Cofradía Espacial",
+  "block.dune.banner.guild.white": "Cofradía Espacial",
+  "item.dune.jubba": "Jubba",
+  "item.dune.jubba_linen": "Jubba de lino",
+  "curios.identifier.manteau": "Manto",
+  "curios.modifiers.manteau": "Puesto como manto:",
+  "key.dune_pillards.hood": "Subir / bajar la capucha de la jubba",
+  "dune.jub.tip_wear": "Se lleva sobre la armadura. Con la capucha subida suaviza la tormenta de arena.",
+  "dune.jub.tip_hood": "Capucha: %s"
 }

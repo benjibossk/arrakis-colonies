@@ -12073,5 +12073,16 @@
   "dune.gdm.cook": "Cuisinier des rations",
   "dune.gdm.builder": "Contremaître des rations",
   "dune.gdm.smelter": "Fondeur",
-  "dune.gdm.concretemixer": "Ouvrier bétonnier"
+  "dune.gdm.concretemixer": "Ouvrier bétonnier",
+  "item.dune.mat_guild": "Grand mât de la Guilde spatiale",
+  "item.dune.etendard_guild": "Étendard de la Guilde spatiale",
+  "item.dune.fanion_guild": "Fanion de la Guilde spatiale",
+  "block.dune.banner.guild.white": "Guilde spatiale",
+  "item.dune.jubba": "Jubba",
+  "item.dune.jubba_linen": "Jubba de lin",
+  "curios.identifier.manteau": "Manteau",
+  "curios.modifiers.manteau": "Porté comme manteau :",
+  "key.dune_pillards.hood": "Lever / baisser la capuche de la jubba",
+  "dune.jub.tip_wear": "Se porte par-dessus l'armure. Capuche levée, elle adoucit la tempête de sable.",
+  "dune.jub.tip_hood": "Capuche : %s"
 }
