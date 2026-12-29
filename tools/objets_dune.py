@@ -513,6 +513,10 @@ BLUEPRINTS = {
     'troop_transport': ((150, 214, 130), lambda d, c: (
         d.polygon([(3, 9), (31, 9), (37, 14), (31, 19), (3, 19)], outline=c), d.rectangle((3, 5, 8, 9), fill=c), d.rectangle((3, 19, 8, 23), fill=c),
         [(d.ellipse((x, 11, x + 2, 13), fill=c), d.line((x + 1, 13, x + 1, 17), fill=c)) for x in (8, 13, 18, 23)])),
+    'suspsled': ((150, 214, 130), lambda d, c: (
+        d.polygon([(2, 13), (10, 9), (28, 9), (38, 14), (28, 18), (10, 18), (2, 13)], outline=c),
+        [(d.ellipse((x, 6, x + 2, 8), fill=c), d.line((x + 1, 8, x + 1, 13), fill=c)) for x in (12, 18, 24)],
+        [d.ellipse((x, 21, x + 6, 24), outline=c) for x in (7, 17, 27)])),
     'groundcar': ((214, 196, 150), lambda d, c: (
         d.polygon([(3, 19), (5, 13), (11, 12), (13, 6), (26, 6), (29, 12), (37, 16), (37, 19)], outline=c),
         d.rectangle((15, 8, 19, 11), fill=c), d.rectangle((21, 8, 25, 11), fill=c),
