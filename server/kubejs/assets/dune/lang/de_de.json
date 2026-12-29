@@ -2128,10 +2128,10 @@
   "dune.op.d1_ginaz.won": "Eine Schule ist nicht ihre Mauern. Die Schüler entkamen, und sie lehren noch heute.",
   "dune.op.d1_ginaz.way.blades": "An der Seite der letzten Schüler kämpfen",
   "dune.op.d1_ginaz.way.law": "Moritani vor den Großen Häusern bloßstellen",
-  "dune.op.d1_ginaz.step.shore": "Die Burg auf Caladan erreichen, wohin die Schüler flohen",
+  "dune.op.d1_ginaz.step.shore": "Die letzten Schüler auf Caladan erreichen",
   "dune.op.d1_ginaz.step.swords": "Den Schülern Schwerter und Wasser bringen",
   "dune.op.d1_ginaz.step.duel": "Die Herausforderung der drei Fechter annehmen",
-  "dune.op.d1_ginaz.step.lesson": "Die Burg halten, bis die Boote bereit sind",
+  "dune.op.d1_ginaz.step.lesson": "Ihre Mauern halten, bis die Boote bereit sind",
   "dune.op.d1_ginaz.step.pupils": "Die Schüler zu den Booten führen",
   "dune.op.d1_ginaz.step.court": "Den Pavillon auf Kaitain erreichen, wo die Häuser tagen",
   "dune.op.d1_ginaz.step.proofs": "Beweise finden, dass Moritani die Regeln brach",
@@ -13278,5 +13278,12 @@
   "dune.era.line.d4_tleilax.records": "Was sie niederschrieben, rettet uns vielleicht eines Tages. Hinterlasst keine Spur.",
   "dune.era.line.d4_tleilax.gate": "Öffnet dieses Tor. Wer dahinter ist, hat sich diesen Krieg nicht ausgesucht.",
   "dune.era.line.d4_tleilax.column": "Die Langsamsten nach vorn, und niemand hält wegen Gepäck an.",
-  "dune.era.line.d4_tleilax.lifter": "Die letzte Fähre braucht ein paar Minuten. Verschafft sie ihr."
+  "dune.era.line.d4_tleilax.lifter": "Die letzte Fähre braucht ein paar Minuten. Verschafft sie ihr.",
+  "dune.osc.seen.wood": "Der Verbotene Wald, hinter der Mauer der Zitadelle. Die Wölfe kennen jeden Pfad.",
+  "dune.osc.seen.ginaz": "Eine Schule der Schwertmeister. Caladan steht hier für Ginaz.",
+  "dune.osc.who.master": "Schwertmeister",
+  "dune.osc.who.pupil": "Schüler",
+  "dune.osc.who.friend": "Flüchtling aus dem Wald",
+  "dune.osc.open": "Der Verbotene Wald und die Schule von Ginaz sind offen.",
+  "dune.osc.closed": "Der Verbotene Wald und die Schule von Ginaz sind geschlossen: niemand ist dort, und Missionen spielen anderswo."
 }

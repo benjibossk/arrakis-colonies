@@ -2128,10 +2128,10 @@
   "dune.op.d1_ginaz.won": "学校不是围墙。学生们逃了出去,至今仍在授艺。",
   "dune.op.d1_ginaz.way.blades": "与最后的学生并肩作战",
   "dune.op.d1_ginaz.way.law": "在各大家族面前揭露莫里塔尼",
-  "dune.op.d1_ginaz.step.shore": "前往学生们避难的卡拉丹城堡",
+  "dune.op.d1_ginaz.step.shore": "前往卡拉丹，找到最后的学生们",
   "dune.op.d1_ginaz.step.swords": "给学生们送去剑和水",
   "dune.op.d1_ginaz.step.duel": "接受三名剑客的挑战",
-  "dune.op.d1_ginaz.step.lesson": "守住城堡,等船备好",
+  "dune.op.d1_ginaz.step.lesson": "守住他们的围墙，等船备好",
   "dune.op.d1_ginaz.step.pupils": "护送学生到船边",
   "dune.op.d1_ginaz.step.court": "前往凯坦星各家族集会的楼阁",
   "dune.op.d1_ginaz.step.proofs": "找到莫里塔尼违反规则的证据",
@@ -13278,5 +13278,12 @@
   "dune.era.line.d4_tleilax.records": "他们写下的东西，也许有一天能救我们。不要留下痕迹。",
   "dune.era.line.d4_tleilax.gate": "打开那扇门。门后的人并没有选择这场战争。",
   "dune.era.line.d4_tleilax.column": "走得慢的排在前面，谁也不许为行李停下。",
-  "dune.era.line.d4_tleilax.lifter": "最后一艘驳船还需要几分钟。为它争取时间。"
+  "dune.era.line.d4_tleilax.lifter": "最后一艘驳船还需要几分钟。为它争取时间。",
+  "dune.osc.seen.wood": "禁林，就在城堡的高墙之后。狼群熟悉每一条小径。",
+  "dune.osc.seen.ginaz": "一所剑术大师的学校。这里由卡拉丹代替吉奈兹。",
+  "dune.osc.who.master": "剑术大师",
+  "dune.osc.who.pupil": "学生",
+  "dune.osc.who.friend": "林中逃亡者",
+  "dune.osc.open": "禁林和吉奈兹学校已开放。",
+  "dune.osc.closed": "禁林和吉奈兹学校已关闭：那里没有人，任务会在别处进行。"
 }

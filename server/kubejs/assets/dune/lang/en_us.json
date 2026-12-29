@@ -2128,10 +2128,10 @@
   "dune.op.d1_ginaz.won": "A school is not its walls. The pupils got away, and they still teach.",
   "dune.op.d1_ginaz.way.blades": "Fight beside the last pupils",
   "dune.op.d1_ginaz.way.law": "Shame Moritani before the Great Houses",
-  "dune.op.d1_ginaz.step.shore": "Reach the castle on Caladan, where the pupils fled",
+  "dune.op.d1_ginaz.step.shore": "Reach the last pupils on Caladan",
   "dune.op.d1_ginaz.step.swords": "Bring swords and water to the pupils",
   "dune.op.d1_ginaz.step.duel": "Answer the challenge of the three swordsmen",
-  "dune.op.d1_ginaz.step.lesson": "Hold the castle while the boats are made ready",
+  "dune.op.d1_ginaz.step.lesson": "Hold their walls while the boats are made ready",
   "dune.op.d1_ginaz.step.pupils": "Lead the pupils to the boats",
   "dune.op.d1_ginaz.step.court": "Reach the pavilion on Kaitain where the Houses meet",
   "dune.op.d1_ginaz.step.proofs": "Find the proofs that Moritani broke the rules",
@@ -13278,5 +13278,12 @@
   "dune.era.line.d4_tleilax.records": "What they wrote may one day save us. Leave no trace of your visit.",
   "dune.era.line.d4_tleilax.gate": "Open that gate. Whoever is behind it did not choose this war.",
   "dune.era.line.d4_tleilax.column": "Slow feet first, and nobody stops for baggage.",
-  "dune.era.line.d4_tleilax.lifter": "The last lighter needs a few minutes. Give them to it."
+  "dune.era.line.d4_tleilax.lifter": "The last lighter needs a few minutes. Give them to it.",
+  "dune.osc.seen.wood": "The Forbidden Forest, behind the wall of the Citadel. The wolves know every trail.",
+  "dune.osc.seen.ginaz": "A school of swordmasters. Caladan stands in for Ginaz.",
+  "dune.osc.who.master": "Swordmaster",
+  "dune.osc.who.pupil": "Pupil",
+  "dune.osc.who.friend": "Runaway of the wood",
+  "dune.osc.open": "The Forbidden Forest and the school of Ginaz are open.",
+  "dune.osc.closed": "The Forbidden Forest and the school of Ginaz are closed: no people, and missions play elsewhere."
 }

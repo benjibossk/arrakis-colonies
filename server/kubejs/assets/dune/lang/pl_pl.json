@@ -2128,10 +2128,10 @@
   "dune.op.d1_ginaz.won": "Szkoła to nie mury. Uczniowie uszli i wciąż uczą.",
   "dune.op.d1_ginaz.way.blades": "Walczyć u boku ostatnich uczniów",
   "dune.op.d1_ginaz.way.law": "Zawstydzić Moritanich przed Wielkimi Rodami",
-  "dune.op.d1_ginaz.step.shore": "Dotrzeć do zamku na Kaladanie, gdzie uciekli uczniowie",
+  "dune.op.d1_ginaz.step.shore": "Dotrzeć do ostatnich uczniów na Kaladanie",
   "dune.op.d1_ginaz.step.swords": "Przynieść uczniom miecze i wodę",
   "dune.op.d1_ginaz.step.duel": "Odpowiedzieć na wyzwanie trzech szermierzy",
-  "dune.op.d1_ginaz.step.lesson": "Utrzymać zamek, aż łodzie będą gotowe",
+  "dune.op.d1_ginaz.step.lesson": "Utrzymać ich mury, aż łodzie będą gotowe",
   "dune.op.d1_ginaz.step.pupils": "Odprowadzić uczniów do łodzi",
   "dune.op.d1_ginaz.step.court": "Dotrzeć do pawilonu na Kaitain, gdzie zbierają się Rody",
   "dune.op.d1_ginaz.step.proofs": "Znaleźć dowody, że Moritani złamali zasady",
@@ -13278,5 +13278,12 @@
   "dune.era.line.d4_tleilax.records": "To, co zapisali, może nas kiedyś ocalić. Nie zostawiajcie śladów.",
   "dune.era.line.d4_tleilax.gate": "Otwórzcie tę bramę. Ci za nią nie wybrali tej wojny.",
   "dune.era.line.d4_tleilax.column": "Najwolniejsi na czele i nikt nie zatrzymuje się po bagaż.",
-  "dune.era.line.d4_tleilax.lifter": "Ostatni prom potrzebuje kilku minut. Dajcie mu je."
+  "dune.era.line.d4_tleilax.lifter": "Ostatni prom potrzebuje kilku minut. Dajcie mu je.",
+  "dune.osc.seen.wood": "Zakazany Las, za murem Cytadeli. Wilki znają tu każdą ścieżkę.",
+  "dune.osc.seen.ginaz": "Szkoła mistrzów miecza. Kaladan zastępuje tu Ginaz.",
+  "dune.osc.who.master": "Mistrz miecza",
+  "dune.osc.who.pupil": "Uczeń",
+  "dune.osc.who.friend": "Zbieg z lasu",
+  "dune.osc.open": "Zakazany Las i szkoła Ginaz są otwarte.",
+  "dune.osc.closed": "Zakazany Las i szkoła Ginaz są zamknięte: nikogo tam nie ma, a misje toczą się gdzie indziej."
 }
