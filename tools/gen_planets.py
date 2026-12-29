@@ -208,12 +208,13 @@ MAPS = {
 # name: (templates, sink, max_rise, water depth, one chunk in N, biomes)
 def v(name, n): return [f'{name}_{i}' for i in range(1, n + 1)]
 SCENERY = {
-    'arrakis_spires': (v('rock_spires', 3), 3, 12, 0, 26, ['erg', 'deep_desert']),
-    'arrakis_arch': (v('rock_arch', 2), 3, 12, 0, 60, ['erg', 'deep_desert', 'shield_wall']),
-    'arrakis_fin': (v('rock_fin', 3), 3, 12, 0, 34, ['erg', 'deep_desert']),
-    'arrakis_boulders': (v('rock_boulder', 3), 2, 7, 0, 9, ['shield_wall', 'erg']),
+    'arrakis_spires': (v('rock_spires', 3), 3, 12, 0, 110, ['erg', 'deep_desert']),
+    'arrakis_arch': (v('rock_arch', 2), 3, 12, 0, 180, ['erg', 'deep_desert', 'shield_wall']),
+    'arrakis_fin': (v('rock_fin', 3), 3, 12, 0, 140, ['erg', 'deep_desert']),
+    'arrakis_boulders': (v('rock_boulder', 3), 2, 7, 0, 9, ['shield_wall']),
+    'arrakis_erg_boulders': (v('rock_boulder', 3), 2, 7, 0, 100, ['erg']),   # the open sand of the films is empty: a rock every 90 blocks or more
     'arrakis_salt': (v('salt_crust', 3), 1, 3, 0, 4, ['salt_flats']),
-    'arrakis_salt_teeth': (v('salt_teeth', 2), 2, 5, 0, 14, ['salt_flats']),
+    'arrakis_salt_teeth': (v('salt_teeth', 2), 2, 5, 0, 60, ['salt_flats']),
     'arrakis_ice': (v('ice_fin', 3), 3, 12, 0, 8, ['polar_cap']),
     'caladan_stacks': (v('sea_stack', 3), 3, 14, 18, 14, ['caladan_coast', 'caladan_ocean']),
     'caladan_stones': (v('standing_stones', 3), 2, 6, 0, 40, ['caladan_highlands', 'caladan_coast']),
