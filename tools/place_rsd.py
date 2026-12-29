@@ -7,6 +7,7 @@ from place_arrakeen import AIR, M, C, PL, LB, LIME, CS, SS, GLOW, GLASS, GRATE, 
 
 SOIL = M + 'moss_block'
 FARM = 'dunemm:farmsand'
+GREEN = M + 'azalea_leaves[persistent=true]'   # the colour of ferns and jungle leaves follows the biome: brown here
 STAIR_X, STAIR_Z0, RISE = 18, -11, 12      # first step, going north one block per step
 
 
@@ -42,11 +43,11 @@ def conservatory(v):
         for z in (-25, -24, -20, -19):
             if v.get(x, 7, z) != SOIL: continue
             r = rnd(61, x, z)
-            if r < .22: v.set(x, 8, z, M + 'fern')
+            if r < .22: v.set(x, 8, z, M + 'big_dripleaf[facing=%s]' % 'north,east,south,west'.split(',')[(x + z) % 4])
             elif r < .34: v.set(x, 8, z, M + 'flowering_azalea')
             elif r < .46: v.set(x, 8, z, M + 'azalea')
             elif r < .56:
-                v.set(x, 8, z, M + 'large_fern[half=lower]'); v.set(x, 9, z, M + 'large_fern[half=upper]')
+                v.set(x, 8, z, M + 'big_dripleaf_stem[facing=south]'); v.set(x, 9, z, M + 'big_dripleaf[facing=south]')
             elif r < .8: v.set(x, 8, z, M + 'moss_carpet')
     for x, z, h in ((11, -25, 3), (14, -24, 2), (18, -25, 3), (15, -19, 2), (19, -20, 3)): palm(v, x, z, h)
     for x in (12, 15):                                         # stone benches facing the green
@@ -67,11 +68,11 @@ def palm(v, x, z, h):
     v.set(x, 7, z, FARM)
     for y in range(8, 8 + h): v.set(x, y, z, M + 'jungle_log[axis=y]')
     top = 8 + h
-    v.set(x, top, z, LEAF)
+    v.set(x, top, z, GREEN)
     for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
         if 10 <= x + dx <= 19 and -25 <= z + dz <= -19:
-            v.set(x + dx, top, z + dz, LEAF)
-            if v.get(x + dx, top - 1, z + dz) == AIR and h > 2: v.set(x + dx, top - 1, z + dz, LEAF)
+            v.set(x + dx, top, z + dz, GREEN)
+            if v.get(x + dx, top - 1, z + dz) == AIR and h > 2: v.set(x + dx, top - 1, z + dz, GREEN)
 
 
 def tower(v, x1, z1):
