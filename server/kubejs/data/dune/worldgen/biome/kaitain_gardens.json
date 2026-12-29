@@ -13,8 +13,8 @@
    "sound": "minecraft:ambient.cave",
    "tick_delay": 6000
   },
-  "grass_color": 6591295,
-  "foliage_color": 5012019,
+  "grass_color": 8161864,
+  "foliage_color": 7504446,
   "particle": {
    "options": {
     "type": "minecraft:cherry_leaves"
