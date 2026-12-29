@@ -189,11 +189,13 @@ function lsiDismiss(num) {
 function lsiSummon(s, run, at) {
   let mark = 'lsim' + Math.floor(Math.random() * 1e9), tags = `["lsifoe","lsi${run.num}","${LSI_SESSION}","${mark}"]`
   lsiMem.coming = mark
+  lsiMem.came = null
   opsCmd(s, run.dim, `summon ${LSI_FOE_BODY} ${at.x + 0.5} ${at.y} ${at.z + 0.5} {CustomName:'{"translate":"dune.lsi.foe","insertion":"dune:contrebande/knight"}',CustomNameVisible:1b,` +
     `Tags:${tags},PersistenceRequired:1b,DeathLootTable:"minecraft:empty",HandItems:[{id:"minecraft:iron_sword",count:1},{}],HandDropChances:[0f,0f],Health:24f,` +
     `attributes:[${attribut('minecraft:generic.max_health', 24)},${attribut('minecolonies:mc_mob_damage', 4)}]}`)
   lsiMem.coming = ''
-  let en = s.getLevel(run.dim).getEntities().find(o => o.getTags().contains(mark))
+  // taken at the door: just after a restart the level does not list him yet
+  let en = lsiMem.came
   if (!en) { console.error('[dune] a smuggler of the lost sietch did not appear'); return false }
   ;(lsiMem.foes[run.num] || (lsiMem.foes[run.num] = [])).push(en)
   return true
@@ -221,7 +223,8 @@ function lsiFight(s, st, run) {
 function lsiEnd(s, st, run) {
   run.ended = Date.now()
   if (!run.won) return
-  lsiHere(s, run).filter(q => lsiInSite(run.site, q.x, q.z, 8)).forEach(q => {
+  // 40: the smugglers run after those who flee, and may fall outside
+  lsiHere(s, run).filter(q => lsiInSite(run.site, q.x, q.z, 40)).forEach(q => {
     if (run.test) { q.tell(TR('lsi.test.won').color('gray')); return }
     let id = lsiId(q), book = st.p[id] || (st.p[id] = lsiBook())
     let pay = lsiPay(book, lsiGeo(run).draw, run.tries, Number(s.overworld().time))
@@ -433,7 +436,9 @@ LevelEvents.beforeExplosion(e => {
 // replaced by lsiFight (an entity unloaded is lost to the scripts), and would be there twice
 EntityEvents.spawned(LSI_FOE_BODY, e => {
   let tags = e.entity.getTags()
-  if (tags.contains('lsifoe') && !(lsiMem.coming && tags.contains(lsiMem.coming))) e.cancel()
+  if (!tags.contains('lsifoe')) return
+  if (lsiMem.coming && tags.contains(lsiMem.coming)) lsiMem.came = e.entity
+  else e.cancel()
 })
 
 ServerEvents.commandRegistry(e => {
