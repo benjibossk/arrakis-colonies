@@ -17,10 +17,20 @@ const lsiMem = { geo: {}, foes: {}, asked: {}, busy: true }
 
 function lsiLoad(s) {
   let st = null
-  try { st = JSON.parse(String(s.persistentData.getString('dune_lsi')) || 'null') } catch (err) { console.error('[dune] the lost sietches could not be read: ' + err) }
+  try {
+    let raw = String(s.persistentData.getString('dune_lsi')), more = /^\+(\d+)$/.exec(raw)
+    if (more) { raw = ''; for (let i = 0; i < Number(more[1]); i++) raw += String(s.persistentData.getString('dune_lsi_' + i)) }
+    st = JSON.parse(raw || 'null')
+  } catch (err) { console.error('[dune] the lost sietches could not be read: ' + err) }
   return Object.assign({ open: false, runs: [], p: {}, num: 0 }, st || {})
 }
-function lsiSave(s, st) { s.persistentData.putString('dune_lsi', JSON.stringify(st)); lsiMem.busy = true }
+// the game writes a text over 65535 bytes as an empty one: a long state goes in pieces, and "dune_lsi" says how many
+function lsiSave(s, st) {
+  let raw = JSON.stringify(st), n = Math.ceil(raw.length / 20000)
+  if (n > 1) for (let i = 0; i < n; i++) s.persistentData.putString('dune_lsi_' + i, raw.substring(i * 20000, (i + 1) * 20000))
+  s.persistentData.putString('dune_lsi', n > 1 ? '+' + n : raw)
+  lsiMem.busy = true
+}
 const lsiId = p => String(p.uuid)
 const lsiRunOf = (st, p) => st.runs.find(run => !run.gone && run.m.indexOf(lsiId(p)) >= 0) || null
 const lsiMembers = (s, run) => joueurs(s).filter(q => run.m.indexOf(lsiId(q)) >= 0)
@@ -163,22 +173,29 @@ function lsiRemove(s, st, run) {
   if (!run.site) { st.runs = st.runs.filter(x => x !== run); return }
   run.gone = true
   run.cur = run.built - 1
-  run.late = []
+  run.left = -1
   run.m = []
 }
+// run.left: the last block found in a chunk that is away. Once it is loaded, all is gone through again. false: waiting
 function lsiClear(s, st, run) {
   let geo = lsiGeo(run), skip = {}
+  if (run.cur < 0 && run.left >= 0) {
+    let b = geo.list[run.left]
+    if (s.tickCount % 20 != 0 || !opsLoaded(s, { dim: run.dim, x: b[0], z: b[2] })) return false
+    run.cur = run.built - 1
+    run.left = -1
+  }
   run.skip.forEach(k => { skip[k] = true })
   for (let n = 0; n < LSI.put && run.cur >= 0; run.cur--) {
     if (skip[run.cur]) continue
     n++
-    if (!lsiTake(s, run, geo.list[run.cur])) run.late.push(run.cur)
+    if (!lsiTake(s, run, geo.list[run.cur])) run.left = run.cur
   }
-  if (run.cur < 0 && s.tickCount % 20 == 0) run.late = run.late.filter(k => !lsiTake(s, run, geo.list[k]))
-  if (run.cur < 0 && !run.late.length) {
+  if (run.cur < 0 && run.left < 0) {
     st.runs = st.runs.filter(x => x !== run)
     delete lsiMem.geo[run.num]
   }
+  return true
 }
 
 // ---------- the smugglers ----------
@@ -380,9 +397,7 @@ ServerEvents.tick(e => {
   let st = lsiLoad(s), changed = false, second = s.tickCount % 20 == 0, busy = false
   st.runs.slice().forEach(run => {
     if (run.gone) {
-      lsiClear(s, st, run)
-      changed = true
-      busy = true
+      if (lsiClear(s, st, run)) { changed = true; busy = true }
       return
     }
     if (run.sess != LSI_SESSION) { run.sess = LSI_SESSION; changed = true }
