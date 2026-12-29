@@ -249,6 +249,13 @@ def on_earth():
         {'type': MC + 'matching_block_tag', 'tag': MC + 'dirt', 'offset': [x, y, z]} for y in (-3, -2, -1, 0)]}
         for x, z in ((0, 0), (-6, -6), (-6, 6), (6, -6), (6, 6))]
     return {'type': MC + 'block_predicate_filter', 'predicate': {'type': MC + 'all_of', 'predicates': at}}
+# the heights a feature may ask for do not see what another one has just built: read the blocks of the farms themselves
+FARM = ['stone_bricks', 'mossy_stone_bricks', 'mud', 'cobblestone', 'oak_fence', 'oak_log', 'oak_leaves', 'melon', 'azalea_leaves', 'flowering_azalea_leaves']
+def off_farms(reach, step, more=()):
+    seen = [{'type': MC + 'matching_blocks', 'blocks': [MC + b for b in (*FARM, *more)], 'offset': [x, y, z]}
+            for x in range(-reach, reach + 1, step) for z in range(-reach, reach + 1, step) for y in range(-1, 4)]
+    return {'type': MC + 'block_predicate_filter', 'predicate': {'type': MC + 'not', 'predicate': {'type': MC + 'any_of', 'predicates': seen}}}
+OFF_FARMS = {**{n: (10, 5, ('coarse_dirt',)) for n in ON_EARTH}, 'caladan_boulders': (6, 3), 'caladan_stones': (9, 3)}
 SCENERY = {
     'arrakis_spires': (v('rock_spires', 3), 3, 12, 0, 110, ['erg', 'deep_desert']),
     'arrakis_arch': (v('rock_arch', 2), 3, 12, 0, 180, ['erg', 'deep_desert', 'shield_wall']),
@@ -259,9 +266,9 @@ SCENERY = {
     'arrakis_salt_teeth': (v('salt_teeth', 2), 2, 5, 0, 60, ['salt_flats']),
     'arrakis_ice': (v('ice_fin', 3), 3, 12, 0, 8, ['polar_cap']),
     # farms of Caladan first: they cut the ground, so nothing must stand there yet
-    'caladan_rice': (v('rice_terrace', 2), 2, 2, 0, 6, ['caladan_coast', 'caladan_highlands']),
-    'caladan_orchard': (v('orchard', 2), 1, 2, 0, 6, ['caladan_coast', 'caladan_highlands']),
-    'caladan_vines': (v('vineyard', 2), 1, 2, 0, 10, ['caladan_coast', 'caladan_highlands']),
+    'caladan_rice': (v('rice_terrace', 2), 2, 2, 0, 2, ['caladan_coast', 'caladan_highlands']),
+    'caladan_orchard': (v('orchard', 2), 1, 2, 0, 3, ['caladan_coast', 'caladan_highlands']),
+    'caladan_vines': (v('vineyard', 2), 1, 2, 0, 3, ['caladan_coast', 'caladan_highlands']),
     'caladan_stacks': (v('sea_stack', 3), 3, 14, 18, 14, ['caladan_coast', 'caladan_ocean']),
     'caladan_stones': (v('standing_stones', 3), 2, 6, 0, 40, ['caladan_highlands', 'caladan_coast']),
     'caladan_boulders': (v('mossy_boulder', 3), 2, 6, 0, 7, ['caladan_highlands', 'caladan_forest', 'caladan_coast']),
@@ -351,7 +358,8 @@ def main():
         save(f'worldgen/placed_feature/scenery/{name}', {'feature': f'dune:scenery/{name}', 'placement': [
             {'type': MC + 'rarity_filter', 'chance': chance}, {'type': MC + 'in_square'},
             {'type': MC + 'heightmap', 'heightmap': 'OCEAN_FLOOR_WG'}, {'type': MC + 'biome'}]
-            + ([on_earth()] if name in ON_EARTH else [])})
+            + ([on_earth()] if name in ON_EARTH else [])
+            + ([off_farms(*OFF_FARMS[name])] if name in OFF_FARMS else [])})
     for f in sorted(glob.glob(f'{D}/worldgen/biome/*.json')):
         b = os.path.basename(f)[:-5]; o = load(f'worldgen/biome/{b}'); fx = o['effects']
         for k, val in AIR.get(b, {}).items():

@@ -3,7 +3,7 @@
  "placement": [
   {
    "type": "minecraft:rarity_filter",
-   "chance": 6
+   "chance": 2
   },
   {
    "type": "minecraft:in_square"
@@ -226,6 +226,2642 @@
       ]
      }
     ]
+   }
+  },
+  {
+   "type": "minecraft:block_predicate_filter",
+   "predicate": {
+    "type": "minecraft:not",
+    "predicate": {
+     "type": "minecraft:any_of",
+     "predicates": [
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        -1,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        0,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        1,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        2,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        3,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        -1,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        0,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        1,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        2,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        3,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        -1,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        0,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        1,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        2,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        3,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        -1,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        0,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        1,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        2,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        3,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        -1,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        0,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        1,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        2,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -10,
+        3,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        -1,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        0,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        1,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        2,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        3,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        -1,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        0,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        1,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        2,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        3,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        -1,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        0,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        1,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        2,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        3,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        -1,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        0,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        1,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        2,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        3,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        -1,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        0,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        1,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        2,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        -5,
+        3,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        -1,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        0,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        1,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        2,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        3,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        -1,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        0,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        1,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        2,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        3,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        2,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        3,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        -1,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        0,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        1,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        2,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        3,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        -1,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        0,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        1,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        2,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        0,
+        3,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        -1,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        0,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        1,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        2,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        3,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        -1,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        0,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        1,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        2,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        3,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        -1,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        0,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        1,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        2,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        3,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        -1,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        0,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        1,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        2,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        3,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        -1,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        0,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        1,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        2,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        5,
+        3,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        -1,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        0,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        1,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        2,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        3,
+        -10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        -1,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        0,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        1,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        2,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        3,
+        -5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        -1,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        0,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        1,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        2,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        3,
+        0
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        -1,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        0,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        1,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        2,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        3,
+        5
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        -1,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        0,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        1,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        2,
+        10
+       ]
+      },
+      {
+       "type": "minecraft:matching_blocks",
+       "blocks": [
+        "minecraft:stone_bricks",
+        "minecraft:mossy_stone_bricks",
+        "minecraft:mud",
+        "minecraft:cobblestone",
+        "minecraft:oak_fence",
+        "minecraft:oak_log",
+        "minecraft:oak_leaves",
+        "minecraft:melon",
+        "minecraft:azalea_leaves",
+        "minecraft:flowering_azalea_leaves",
+        "minecraft:coarse_dirt"
+       ],
+       "offset": [
+        10,
+        3,
+        10
+       ]
+      }
+     ]
+    }
    }
   }
  ]
