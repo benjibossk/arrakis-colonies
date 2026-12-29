@@ -26,7 +26,7 @@ const oscOpen = s => s.persistentData.getInt('osc_open') == 1
 function oscPlace(s, places, name, from, run, dim) {
   let w = OSC_AT[name]
   if (!w || (w.run && run.id != w.run) || !oscOpen(s)) return false
-  let at = opsFind(s, w.find, from.x, from.z, dim)
+  let at = opsFind(s, w.find, from.x, from.z, dim, w.max)
   if (!at) return false
   let start = stpStart(s, w.find, at)
   if (!start) return false

@@ -30,7 +30,7 @@ const chkOpen = s => s.persistentData.getInt('chk_open') == 1
 function chkPlace(s, places, name, from, run, dim) {
   let w = CHK_AT[name] ? CHK_AT[name][run.id] : null
   if (!w || !chkOpen(s)) return false
-  let at = opsFind(s, 'chk_keep', from.x, from.z, dim)
+  let at = opsFind(s, 'chk_keep', from.x, from.z, dim, w.max)
   if (!at) return false
   let start = stpStart(s, 'chk_keep', at)
   if (!start) return false
