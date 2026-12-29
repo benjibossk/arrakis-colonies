@@ -8313,7 +8313,7 @@
   "dune.sge.army.sappers": "Sappeure",
   "dune.sge.doctrine.mass": "Masse zu Fuß: Sie brechen keine Mauern, sie suchen den Eingang. Macht diesen Weg lang und bewacht.",
   "dune.sge.doctrine.sappers": "Sappeure: Einige tragen Ladungen und öffnen die Mauer, die im Weg steht. Baut dick und haltet die Träger auf.",
-  "dune.sge.heart": "Schützt die grün markierte Mitte. Sie fällt, wenn sie sie %s Sekunden allein halten. Lasst einen Eingang, zwei Blöcke hoch.",
+  "dune.sge.heart": "Schützt die grün markierte Mitte. Sie fällt, sobald sie dort insgesamt %s Sekunden lang in der Überzahl waren. Lasst einen Eingang, zwei Blöcke hoch.",
   "dune.sge.state": "Blöcke: %1$s von %2$s. Wachen: %3$s von %4$s.",
   "dune.sge.whose": "Dieses Feld hält %s. Ihr dürft dort bauen und kämpfen.",
   "dune.sge.post": "Hier steht beim Angriff eine Wache: %1$s von %2$s.",

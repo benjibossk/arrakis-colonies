@@ -8313,7 +8313,7 @@
   "dune.sge.army.sappers": "sappers",
   "dune.sge.doctrine.mass": "Mass on foot: they do not break walls, they look for the way in. Make that way long and watched.",
   "dune.sge.doctrine.sappers": "Sappers: some of them carry charges and open the wall in their way. Build thick, and stop the carriers.",
-  "dune.sge.heart": "Protect the middle, marked in green. It falls if they hold it alone for %s seconds. Leave a way in, two blocks high.",
+  "dune.sge.heart": "Protect the middle, marked in green. It falls once they have outnumbered you there for %s seconds in all. Leave a way in, two blocks high.",
   "dune.sge.state": "Blocks: %1$s of %2$s. Guards: %3$s of %4$s.",
   "dune.sge.whose": "This plot is held by %s. You may build and fight there.",
   "dune.sge.post": "A guard will stand here during the assault: %1$s of %2$s.",
