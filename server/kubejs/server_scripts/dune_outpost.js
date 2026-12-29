@@ -177,7 +177,10 @@ function outpostLeave(s, p) {
   outpostPut(s)
   Object.keys(o.food).forEach(k => fieldGive(s, o.owner, FRONT_NEEDS[k].item, outpostBack(o, k)))
   fieldGive(s, o.owner, 'dunemm:spice', o.spice)
-  fieldGive(s, o.owner, 'dune:muster_mercenary', Math.floor(o.men.length / 3))
+  // whole squads come back as the orders that raised them: the House's men on a House order
+  const squads = Math.floor(o.men.length / 3), own = Math.min(squads, Math.round(o.men.filter(m => FRONT_SQUADS[o.house].indexOf(m) >= 0).length / 3))
+  if (own) fieldGive(s, o.owner, 'dune:muster_' + o.house, own)
+  if (squads > own) fieldGive(s, o.owner, 'dune:muster_mercenary', squads - own)
   p.tell(TR('outpost.left').color('gray'))
   if (Object.keys(o.food).some(k => outpostBack(o, k) < o.food[k])) p.tell(TR('outpost.left_paid').color('gray'))
 }
