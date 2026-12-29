@@ -377,6 +377,22 @@ file = "kubejs/assets/dune/models/block/display_case.json"
 hash = "46088006df13ef72264d42e8302560974d12900959b498eaa25f91fd73758b70"
 
 [[files]]
+file = "kubejs/assets/dune/models/block/dry_bush_1.json"
+hash = "9aabee97bcd46da14b874a6ff29becd9a98fd89d21d53f3635e1d5dd9c5726ed"
+
+[[files]]
+file = "kubejs/assets/dune/models/block/dry_bush_2.json"
+hash = "947ec0c08a54658b8afcb2e00f04cd10fbf8dd1a9417249d552967272113c229"
+
+[[files]]
+file = "kubejs/assets/dune/models/block/dry_bush_3.json"
+hash = "0f25558ce62f36d1f7be18c922cfdf9578c93658368c33eea03464a074a14b99"
+
+[[files]]
+file = "kubejs/assets/dune/models/block/dry_bush_4.json"
+hash = "13489f25af0c4d7b9cdd21360f4aae274ae734065973cd053815da0d17d82cd3"
+
+[[files]]
 file = "kubejs/assets/dune/models/block/glowglobe.json"
 hash = "0d45b84654ba21062b6e11d7a74f5d3f119c44c2af8e36b8a84f1c31b2f1f69c"
 
@@ -1587,6 +1603,10 @@ hash = "93f2069e1fe923b856abf9f97a940903b7409eab9871e0d17e9d838aa5383f8a"
 [[files]]
 file = "kubejs/assets/dune/textures/block/drum_sand.png"
 hash = "10f2d4bacd246b97fe74e8ae9ef3b29112c9693d98e236d1d1882e12594d7721"
+
+[[files]]
+file = "kubejs/assets/dune/textures/block/dry_bush.png"
+hash = "0b467e61616e1fac2db60036375aa03284d0aba730eebffcb424289e5ba3ff5e"
 
 [[files]]
 file = "kubejs/assets/dune/textures/block/glowglobe.png"
@@ -4289,8 +4309,32 @@ file = "kubejs/assets/journeymap/ui/img/marker-player-bg-160.png"
 hash = "32146a24fcec47a5a62079d106415b0794d4bec3b9d58b8df996830a10624fe0"
 
 [[files]]
+file = "kubejs/assets/legendarysurvivaloverhaul/lang/de_de.json"
+hash = "b4798b7b2e2a0550177807c2ca4e67089655ba155b417cfb232eea13cee770f7"
+
+[[files]]
+file = "kubejs/assets/legendarysurvivaloverhaul/lang/es_es.json"
+hash = "9467fc3f461ce89e9fe3f133a93104180a4f2d00e8721c8e4cdc1bfacb5d711e"
+
+[[files]]
 file = "kubejs/assets/legendarysurvivaloverhaul/lang/fr_fr.json"
-hash = "a6495d9e6fe26096794f43d589b0cea2d77afcb7d5a72c7c3ce5546c20eb524e"
+hash = "60909297f4f680d66f2df65855a7d9d48b2da4f4e7dded9ae48a8146281c4127"
+
+[[files]]
+file = "kubejs/assets/legendarysurvivaloverhaul/lang/it_it.json"
+hash = "2cd185ee7c2b6a037e82158bce5581e4a0c43e3ac5a63659622371012bbd4098"
+
+[[files]]
+file = "kubejs/assets/legendarysurvivaloverhaul/lang/ko_kr.json"
+hash = "2d6ccb111eedfeb9e3b81f8be157223c130d3c84c32d42d172d8449fac741956"
+
+[[files]]
+file = "kubejs/assets/legendarysurvivaloverhaul/lang/pl_pl.json"
+hash = "257c9b4e2c2d1eb339ab339250333791f5a2203ee69364b603dfeb8ecde2497e"
+
+[[files]]
+file = "kubejs/assets/legendarysurvivaloverhaul/lang/pt_br.json"
+hash = "3552793abfdb184743eb5f00aff756c1b0fb2998e650fbd489ed83ec6a37cef2"
 
 [[files]]
 file = "kubejs/assets/legendarysurvivaloverhaul/textures/gui/overlay.png"
@@ -15385,6 +15429,10 @@ file = "kubejs/assets/minecolonies/textures/entity/raiders/norsemen_shieldmaiden
 hash = "124a2180dec76d6aa11f5803e6f9eabb897e11fd35e997fe1a78e02a26b58840"
 
 [[files]]
+file = "kubejs/assets/minecraft/blockstates/dead_bush.json"
+hash = "7e0a7c4783c5840800f511c933b18dbd49c459039a20139656d3dc677663a065"
+
+[[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"
 hash = "d0a7b012646bca7f777d3441da22c26a58f8dd1b1253b575a48ba42a8b4831d5"
 
@@ -20014,7 +20062,7 @@ hash = "f7c63c9fcd888a32993a77229e82bae9da19d6ba0eeaa0163de82a84c3907d69"
 
 [[files]]
 file = "kubejs/server_scripts/dune_plan_orders.js"
-hash = "f4e2a1a1aae2ad9878474ca43b6d3588d27ddd8a7b118fda1b4634f65969f98f"
+hash = "47dcf83b8532fb3b23ca8e414e1bffc8f007aab57722504f9e2bac274153f8f4"
 
 [[files]]
 file = "kubejs/server_scripts/dune_plan_orders_engine.js"
