@@ -1,0 +1,11 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/rice_terrace_1",
+   "dune:scenery/rice_terrace_2"
+  ],
+  "sink": 2,
+  "max_rise": 2
+ }
+}

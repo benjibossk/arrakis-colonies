@@ -234,6 +234,10 @@ SCENERY = {
     'arrakis_salt': (v('salt_crust', 3), 1, 3, 0, 4, ['salt_flats']),
     'arrakis_salt_teeth': (v('salt_teeth', 2), 2, 5, 0, 14, ['salt_flats']),
     'arrakis_ice': (v('ice_fin', 3), 3, 12, 0, 8, ['polar_cap']),
+    # farms of Caladan first: they cut the ground, so nothing must stand there yet
+    'caladan_rice': (v('rice_terrace', 2), 2, 2, 0, 55, ['caladan_coast', 'caladan_forest']),
+    'caladan_orchard': (v('orchard', 2), 1, 2, 0, 45, ['caladan_coast', 'caladan_forest']),
+    'caladan_vines': (v('vineyard', 2), 1, 2, 0, 70, ['caladan_coast', 'caladan_forest']),
     'caladan_stacks': (v('sea_stack', 3), 3, 14, 18, 14, ['caladan_coast', 'caladan_ocean']),
     'caladan_stones': (v('standing_stones', 3), 2, 6, 0, 40, ['caladan_highlands', 'caladan_coast']),
     'caladan_boulders': (v('mossy_boulder', 3), 2, 6, 0, 7, ['caladan_highlands', 'caladan_forest', 'caladan_coast']),

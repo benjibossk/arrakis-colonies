@@ -468,6 +468,57 @@ def lily_pool(i):
             if inside and n(x, 0, z, 3) + .5 * n(x, 7, z, 1) > .25: b[(x, 2, z)] = 'lily_pad'
     return b
 
+@scenery(2)
+def orchard(i):
+    """Small fruit trees in rows (their oak leaves drop apples), a low drystone wall along one side."""
+    n = Noise(1700 + i); b = {}; xs = (-8, -3, 3, 8) if i == 1 else (-6, 0, 6); zs = (-6, 0, 6)
+    for x in xs:
+        for z in zs:
+            if n(x, 0, z, 2) < -.45: continue  # a tree lost
+            h = 3 + (n(x, 9, z, 2) > 0)
+            b[(x, 0, z)] = 'dirt'
+            for y in range(1, h + 1): b[(x, y, z)] = 'oak_log'
+            for dx in range(-2, 3):
+                for dz in range(-2, 3):
+                    for dy in range(0, 3):
+                        if abs(dx) + abs(dz) + dy <= (3 if dy else 2) + (n(x + dx, dy, z + dz, 1.5) > .2): b.setdefault((x + dx, h + dy, z + dz), leaf('oak'))
+    edge = max(xs) + 3
+    for z in range(-9, 10):
+        if n(0, 3, z, 3) > -.4: b[(-edge, 0, z)] = b[(-edge, 1, z)] = 'mossy_cobblestone' if n(1, 3, z, 2) > 0 else 'cobblestone'
+    return b
+
+@scenery(2)
+def rice_terrace(i):
+    """Three low paddies stepping up, held by stone walls: flooded mud and the green of pundi rice (seagrass)."""
+    n = Noise(1800 + i); b = {}; w, d = ((5, 7), (4, 9))[i - 1]; W = 3 * w + 4
+    for x in range(W):
+        step = min(2, max(0, x - 1) // (w + 1)); top = step + 1
+        for z in range(-d, d + 1):
+            wall = x in (0, W - 1) or abs(z) == d or (x % (w + 1) == 0)
+            for y in range(0, top + 1): b[(x, y, z)] = 'dirt'
+            for y in range(top + 1, 6): b[(x, y, z)] = 'cave_air'  # cuts a rise of the ground
+            if wall:  # a wall between two steps holds the higher one
+                high = min(2, x // (w + 1)) + 1
+                for y in range(0, high + 1): b[(x, y, z)] = 'mossy_stone_bricks' if n(x, y, z, 2) > .15 else 'stone_bricks'
+            else:
+                b[(x, top - 1, z)] = 'mud'
+                b[(x, top, z)] = 'seagrass' if z % 2 == 0 and n(x, 4, z, 1.5) > -.3 else 'water'
+    return b
+
+@scenery(2)
+def vineyard(i):
+    """Rows of vines on posts over turned earth, a strip of paradan melons at one end."""
+    n = Noise(1900 + i); b = {}; R = (7, 9)[i - 1]
+    for x in range(-R, R + 1):
+        for z in range(-R, R + 1):
+            if z % 3 == 0 and x < R - 3:
+                b[(x, 0, z)] = 'coarse_dirt'; b[(x, 1, z)] = 'oak_fence'
+                if n(x, 2, z, 1.5) > -.35: b[(x, 2, z)] = leaf('azalea') if n(x, 5, z, 2) < .3 else leaf('flowering_azalea')
+            elif x >= R - 2:
+                b[(x, 0, z)] = 'coarse_dirt'
+                if n(x, 1, z, 1.2) > .15: b[(x, 1, z)] = 'melon'
+    return b
+
 if __name__ == '__main__':
     for name, (f, i) in ALL.items():
         if name.startswith(ONLY): save(name, f(i))
