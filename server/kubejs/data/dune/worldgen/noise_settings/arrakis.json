@@ -2540,7 +2540,7 @@
     "if_true": {
      "type": "minecraft:y_above",
      "anchor": {
-      "absolute": 150
+      "absolute": 120
      },
      "surface_depth_multiplier": 2,
      "add_stone_depth": false

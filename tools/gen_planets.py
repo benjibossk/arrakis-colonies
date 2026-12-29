@@ -53,7 +53,7 @@ arrakis = seq(FLOOR,
     when(biome('salt_flats'), when(deep(1), seq(when(noise(.6), 'sand'), when(noise(-.1, .06, 'gravel'), 'smooth_quartz'), when(noise(-9, -.75), 'white_concrete_powder'), 'calcite'))),
     when(STEEP, crust),
     when(biome('shield_wall'), seq(when(noise(-9, -.25), sand), crust)),
-    when(above(150, 2), crust),
+    when(above(120, 2), crust),  # no dune reaches this height: only the rock islands do
     when(noise(.62), when(noise(-.1, n='gravel'), crust)),  # the rock pierces the sand
     sand, DEEPSLATE)
 
