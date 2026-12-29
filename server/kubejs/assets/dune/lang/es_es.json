@@ -10157,6 +10157,8 @@
   "dune.ixn.who.guards": "Guardia del Dios Emperador",
   "dune.ixn.here": "%s está aquí y recorre tu sitio.",
   "dune.ixn.passed": "Nada hallado. La inspección terminó.",
+  "dune.ixn.safe": "Los ladrones se han ido. Tus máquinas están a salvo.",
+  "dune.ixn.raided": "Máquina dañada por los ladrones: %s. Días de guerra fuera de servicio: %s.",
   "dune.ixn.found": "Hallada: %s queda sellada %s días de guerra.",
   "dune.ixn.thieves": "Vienen ladrones por %s. Detenlos.",
   "dune.ixn.dealer": "Comerciante ixiano",

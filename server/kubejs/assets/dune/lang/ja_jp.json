@@ -10157,6 +10157,8 @@
   "dune.ixn.who.guards": "神皇帝の衛兵",
   "dune.ixn.here": "%sが到着し敷地を調べる。",
   "dune.ixn.passed": "何も見つからず。査察終了。",
+  "dune.ixn.safe": "盗賊は去った。機械は無事だ。",
+  "dune.ixn.raided": "盗賊に壊された機械：%s。使用不能の戦争日数：%s。",
   "dune.ixn.found": "発見: %sは%s戦日封印。",
   "dune.ixn.thieves": "盗賊が%sを狙う。阻止せよ。",
   "dune.ixn.dealer": "イックスの商人",

@@ -10157,6 +10157,8 @@
   "dune.ixn.who.guards": "신황제 근위병",
   "dune.ixn.here": "%s이(가) 와서 부지를 돕니다.",
   "dune.ixn.passed": "아무것도 없었습니다. 사찰 종료.",
+  "dune.ixn.safe": "도둑이 사라졌습니다. 기계는 무사합니다.",
+  "dune.ixn.raided": "도둑이 망가뜨린 기계: %s. 사용할 수 없는 전쟁 일수: %s.",
   "dune.ixn.found": "발각: %s이(가) %s 전쟁일 봉인됩니다.",
   "dune.ixn.thieves": "도둑이 %s을(를) 노립니다. 막으세요.",
   "dune.ixn.dealer": "익스 상인",

@@ -338,14 +338,14 @@ function play() {
   const asleep = thieves(), seen = w.loaded
   w.entities = w.entities.filter(e => asleep.indexOf(e) < 0); w.loaded = () => false
   seconds(w, api, 2)
-  assert(!told('ixn.passed'), 'won while the thieves sleep')
+  assert(!told('ixn.safe'), 'won while the thieves sleep')
   w.loaded = seen; asleep.forEach(e => w.entities.push(e))
   thieves().forEach(e => e.discard())
   seconds(w, api, 2)
-  assert(told('ixn.passed') && !told('ixn.found'))
+  assert(told('ixn.safe') && !told('ixn.passed') && !told('ixn.raided'), 'thieves beaten, not an inspection')
   g.ixnTest(s, p, 'inspect')
   forget(); seconds(w, api, 95)
-  assert(told('ixn.found') && !thieves().length, 'thieves left alone take nothing')
+  assert(told('ixn.raided') && !told('ixn.found') && !thieves().length, 'thieves left alone take nothing')
 
   g.ixnSwitch(s, p, false)
   assert(!w.entities.length, 'closing leaves people behind')

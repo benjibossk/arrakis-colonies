@@ -10157,6 +10157,8 @@
   "dune.ixn.who.guards": "Gwardzista Boga Imperatora",
   "dune.ixn.here": "%s jest tu i obchodzi teren.",
   "dune.ixn.passed": "Nic nie znaleziono. Koniec kontroli.",
+  "dune.ixn.safe": "Złodzieje odeszli. Twoje maszyny są bezpieczne.",
+  "dune.ixn.raided": "Maszyna uszkodzona przez złodziei: %s. Dni wojny bez działania: %s.",
   "dune.ixn.found": "Znaleziona: %s zaplombowana na %s dni wojny.",
   "dune.ixn.thieves": "Złodzieje idą po %s. Zatrzymaj ich.",
   "dune.ixn.dealer": "Ixiański handlarz",

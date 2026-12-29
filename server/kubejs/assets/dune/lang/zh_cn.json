@@ -10157,6 +10157,8 @@
   "dune.ixn.who.guards": "神帝卫兵",
   "dune.ixn.here": "%s已到，正在巡查。",
   "dune.ixn.passed": "一无所获，检查结束。",
+  "dune.ixn.safe": "盗贼已经离开，你的机器安然无恙。",
+  "dune.ixn.raided": "被盗贼损坏的机器：%s。停用战争日数：%s。",
   "dune.ixn.found": "被发现：%s封存%s个战争日。",
   "dune.ixn.thieves": "盗贼冲着%s来了，阻止他们。",
   "dune.ixn.dealer": "伊克斯商人",
