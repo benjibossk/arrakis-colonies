@@ -12068,5 +12068,9 @@
   "dune.bks.manifest.name": "Registro de atracação",
   "dune.bks.manifest.lore": "Vagas dos cargueiros, placas de casco, especiaria para os tanques. As últimas linhas estão em branco.",
   "dune.bks.blueprint.name": "Desenho ixiano",
-  "dune.bks.blueprint.lore": "Uma prensa, uma não-câmara de duas portas e uma nota: nunca abrir as duas."
+  "dune.bks.blueprint.lore": "Uma prensa, uma não-câmara de duas portas e uma nota: nunca abrir as duas.",
+  "dune.gdm.cook": "Cozinheiro das rações",
+  "dune.gdm.builder": "Capataz das rações",
+  "dune.gdm.smelter": "Fundidor",
+  "dune.gdm.concretemixer": "Operário de concreto"
 }

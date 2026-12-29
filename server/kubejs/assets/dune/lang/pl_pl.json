@@ -12068,5 +12068,9 @@
   "dune.bks.manifest.name": "Rejestr cumowania",
   "dune.bks.manifest.lore": "Stanowiska galeonów, płyty kadłuba, przyprawa do zbiorników. Ostatnie wiersze są puste.",
   "dune.bks.blueprint.name": "Ixański rysunek",
-  "dune.bks.blueprint.lore": "Prasa, nie-komora o dwojgu drzwiach i dopisek: nigdy nie otwierać obu."
+  "dune.bks.blueprint.lore": "Prasa, nie-komora o dwojgu drzwiach i dopisek: nigdy nie otwierać obu.",
+  "dune.gdm.cook": "Kucharz racji",
+  "dune.gdm.builder": "Nadzorca racji",
+  "dune.gdm.smelter": "Hutnik",
+  "dune.gdm.concretemixer": "Betoniarz"
 }

@@ -12068,5 +12068,9 @@
   "dune.bks.manifest.name": "Docking manifest",
   "dune.bks.manifest.lore": "Heighliner berths, hull plates, spice for the tanks. The last lines are blank.",
   "dune.bks.blueprint.name": "Ixian drawing",
-  "dune.bks.blueprint.lore": "A press, a no-chamber with two doors, and a note: never open both."
+  "dune.bks.blueprint.lore": "A press, a no-chamber with two doors, and a note: never open both.",
+  "dune.gdm.cook": "Ration cook",
+  "dune.gdm.builder": "Ration overseer",
+  "dune.gdm.smelter": "Smelter",
+  "dune.gdm.concretemixer": "Mixer hand"
 }

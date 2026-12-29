@@ -12068,5 +12068,9 @@
   "dune.bks.manifest.name": "Registro di attracco",
   "dune.bks.manifest.lore": "Ormeggi dei trasporti, piastre di scafo, spezia per le vasche. Le ultime righe sono vuote.",
   "dune.bks.blueprint.name": "Disegno ixiano",
-  "dune.bks.blueprint.lore": "Una pressa, una non-camera a due porte e una nota: mai aprirle entrambe."
+  "dune.bks.blueprint.lore": "Una pressa, una non-camera a due porte e una nota: mai aprirle entrambe.",
+  "dune.gdm.cook": "Cuoco delle razioni",
+  "dune.gdm.builder": "Sorvegliante delle razioni",
+  "dune.gdm.smelter": "Fonditore",
+  "dune.gdm.concretemixer": "Addetto al calcestruzzo"
 }

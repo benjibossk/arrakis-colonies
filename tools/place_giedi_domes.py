@@ -2,8 +2,7 @@
 
 A low bell of black terraces, level as contour lines, its foot spreading into the plain; a closed gate lit as a fan at the
 bottom; two smaller fires beside it; for the large one a straight causeway of three slab bands, two dark slots between
-them, rounded ribs outside. Hollow and closed: unseen light blocks keep every corner of the inside too bright to spawn in.
-No loot, no people.
+them, rounded ribs outside. The rooms inside, their chests and their people are in place_giedi_domes_inside.py.
 
 The pieces stay within 48 blocks and are joined by jigsaw blocks in the floor (gen_structures.py writes the pools).
 Design coordinates: x = 0 is the axis, the gate looks south (+z), the way runs south, y = 0 is the top block of the plain.
@@ -12,6 +11,7 @@ import gzip, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nbtlib, numpy as np
 import structlib
+import place_giedi_domes_inside as inside
 from voxkit import connect, fam, AIR
 
 M, C, D = 'minecraft:', 'create:', 'createdeco:'
@@ -21,7 +21,6 @@ SLAB_A, SLAB_B = M + 'polished_deepslate', M + 'deepslate_tiles'
 IRON, BARS = C + 'industrial_iron_block', D + 'industrial_iron_bars'
 LAMP, FIRE = M + 'sea_lantern', M + 'campfire[facing=south,lit=true,signal_fire=false,waterlogged=false]'
 RIB = M + 'polished_basalt[axis=x]'
-GLOW = M + 'light[level=15,waterlogged=false]'          # unseen: nothing spawns inside the shell
 DEPTH = 4                                               # foundations under the plain, for the ground it tolerates
 # the bell seen from the side: (share of the radius, share of the height)
 BELL = ((0, 1), (.14, 1), (.2, .97), (.34, .88), (.5, .72), (.62, .55), (.72, .39), (.8, .27), (.87, .17), (.93, .09), (1, .04))
@@ -75,18 +74,6 @@ def shell(b, size):
             for y in range(max(1, min(full, low // 2)), full + 1):
                 b[x, y, z] = FOOT if y == 1 else skin(y)[0]
             if half: b[x, full + 1, z] = M + 'polished_blackstone_slab[type=bottom,waterlogged=false]'
-
-
-def lights(b, size):
-    """A grid of unseen lights in the hollow: no cell of it is more than a dozen steps from one."""
-    d = DOMES[size]; r, cz = d['r'], centre(size)
-    for x in range(-r, r + 1, 6):
-        for z in range(cz - r + 3, cz + r + 1, 6):
-            for y in range(1, d['h'], 6):
-                if y < height(size, x, z) // 2 and (x, y, z) not in b: b[x, y, z] = GLOW
-    for x in range(-r, r + 1):                               # the thin ring under the foot, out of the grid's reach
-        for z in range(cz - r, cz + r + 1):
-            if height(size, x, z) >= 4 and (x, 1, z) not in b and (x + z) % 5 == 0 and x % 3 == 0: b[x, 1, z] = GLOW
 
 
 def gate(b, size):
@@ -188,8 +175,10 @@ def way(b, size):
 def build(size):
     """The whole place in design coordinates."""
     b = {}
-    shell(b, size); way(b, size); gate(b, size); summit(b, size); fires(b, size); lights(b, size)
+    shell(b, size); way(b, size); gate(b, size); summit(b, size); fires(b, size)
+    inside.furnish(b, size, DOMES[size])     # before connect(): the bars and walls of the rooms join too
     connect(b)
+    inside.lights(b, DOMES[size])
     return b
 
 
@@ -222,9 +211,19 @@ def save(size, out):
     structlib.OUT = out
     for piece, blocks in parts.items():
         t = structlib.T(); t.b = dict(blocks); n = name(size, piece)
+        for at, (_, loot) in inside.CHESTS[size].items():
+            if at in blocks: t.nbt[at] = loot
+        for at in inside.BANNERS[size]:
+            if at in blocks: t.nbt[at] = '#harkonnen'
+        for x, y, z, tag in inside.MARKS[size]:
+            if (x, y, z) in blocks: t.mark(x, y, z, tag)
         t.save(n)
         path = f'{out}/{n}.nbt'; f = nbtlib.load(path)
         lo = [min(k[i] for k in blocks) for i in range(3)]
+        for e in f['entities']:                     # the workers are dune_domes.js's: the loop of the camps must not eat them
+            tags = [str(v) for v in e['nbt']['Tags']]
+            if any(v.startswith('gdm_') for v in tags):
+                e['nbt']['Tags'] = nbtlib.List[nbtlib.String]([nbtlib.String(v) for v in tags if v != 'dune_spawn'])
         joints = [(face, x, z, other, f'dune:giedi_dome_{size}/{other}') for a, other, face, x, z in JOINTS[size] if a == piece]
         joints += [(BACK[face], x + STEP[face][0], z + STEP[face][1], piece, M + 'empty') for a, other, face, x, z in JOINTS[size] if other == piece]
         for face, x, z, other, pool in joints:
