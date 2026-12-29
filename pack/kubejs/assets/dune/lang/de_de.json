@@ -12268,7 +12268,7 @@
   "dune.mpr.no.sign": "Hier ist kein Zeichen einer Legende. Stell dich höchstens 4 Blöcke davon entfernt hin.",
   "dune.mpr.no.green": "Zu früh. Niemand hat diese Legende bisher gehört.",
   "dune.mpr.no.stranger": "Dieser Ort glaubt nicht an dich.",
-  "dune.mpr.no.cup": "Dein Team hat hier heute schon getrunken. Komm morgen wieder.",
+  "dune.mpr.no.cup": "Dieser Ort teilt seinen Becher nur einmal am Tag, ab dem Tag nach deinem Ruf. Komm morgen wieder.",
   "dune.why.legend": "Legende angerufen",
   "dune.why.legend_lost": "Legende verraten",
   "dune.slh.npc.convict": "Entlassener Sträfling",

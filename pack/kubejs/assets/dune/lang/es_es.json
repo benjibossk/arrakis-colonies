@@ -12268,7 +12268,7 @@
   "dune.mpr.no.sign": "Aquí no hay ningún signo de leyenda. Ponte a 4 bloques o menos de uno.",
   "dune.mpr.no.green": "Demasiado pronto. Nadie ha oído aún esta leyenda.",
   "dune.mpr.no.stranger": "Este lugar no cree en ti.",
-  "dune.mpr.no.cup": "Tu equipo ya bebió aquí hoy. Vuelve mañana.",
+  "dune.mpr.no.cup": "Este lugar solo comparte su taza una vez al día, desde el día siguiente a tu llamada. Vuelve mañana.",
   "dune.why.legend": "Leyenda invocada",
   "dune.why.legend_lost": "Leyenda traicionada",
   "dune.slh.npc.convict": "Convicto liberado",

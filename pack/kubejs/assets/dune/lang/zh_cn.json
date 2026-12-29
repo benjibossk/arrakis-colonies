@@ -12268,7 +12268,7 @@
   "dune.mpr.no.sign": "这里没有传说的记号。请站在记号4格以内。",
   "dune.mpr.no.green": "太早了。还没有人听过这个传说。",
   "dune.mpr.no.stranger": "此地并不信任你。",
-  "dune.mpr.no.cup": "你的队伍今天已在此喝过水。明天再来。",
+  "dune.mpr.no.cup": "此地每天只分享一次水杯，从你号召的次日开始。明天再来。",
   "dune.why.legend": "唤起传说",
   "dune.why.legend_lost": "背叛传说",
   "dune.slh.npc.convict": "获释的囚犯",
