@@ -69,6 +69,7 @@ class R:
                      boxes=[dict(uv=[u, v], **{'from': r3(fr)}, size=[w, h, d], grow=r3(g))])
             if q['a']: e.update(anim=q['a'], force=q['f'])
             if 'pli' in q: e['pli'] = r3(q['pli'])     # CoucheRelief.java: this part hangs from a hinge when the body bends
+            if q.get('drape'): e['drape'] = True           # drape_fremen.py: hidden under a jubba
             parts.append(e)
         for D in dossiers:
             os.makedirs(D+'/relief', exist_ok=True); os.makedirs(D+'/textures/relief', exist_ok=True)

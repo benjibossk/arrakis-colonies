@@ -116,13 +116,14 @@ def decoupe(r, src, peau):
 def modeles():
     """faction -> (generator object, NPC skin)"""
     import habitants_dune as H, tenue_guerre_fremen as G, tenue_distille as D, errants_dune as E
+    import drape_fremen
     from relief_pillards import R
     out = {}
     for fac, (nom, _, _) in REFS.items():
         h, cl = nom.split('_'); r = R(nom)
         if h == 'fw': getattr(G, cl)(r, G.PAL); peau = G.peau(cl)
         elif h == 'er': dessin, p, *_ = E.METIERS[cl]; dessin(r); peau = H.base(p, 'garde', 'a', False)   # the wide arms of the skin, also for a woman
-        elif h == 'ds': D.corps(r); peau = D.peau()
+        elif h == 'ds': D.corps(r); drape_fremen.poser(r, 'stillsuit'); peau = D.peau()
         elif h == 'pn':
             import pnj_dune as N
             g = next(n for n in N.GENS if N.job(n) == cl); N.GENS[g][0](r); peau = N.peau(g)

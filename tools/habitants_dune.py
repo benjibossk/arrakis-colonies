@@ -9,7 +9,7 @@ def mul(c, k): return tuple(max(0, min(255, int(v*k))) for v in c[:3])
 MAT.update(cheveu1='6b4a2c', cheveu2='b89a5e', cheveu3='8c8a86', peau_h='d9cfc6', peau_c='c99f7d', peau_f='9a6f4d', cheveu='2e211a',
   rouille='5a4038', blouse='8f8d8a', tablier='9c9484', bordeaux='4e1518',
   a_vert='2f4034', a_nuit='22292a', a_clair='4d6152', a_laiton='8f7a4e', a_blanc='bdb8a6', a_beige='8d8674', a_gris='6d736c', a_grisf='454b48',
-  f_sable='b0925f', f_brun='6b5138', f_gris='5a554b', f_toile='c9b083', f_noir='332c25', f_tuyau='4a443b', f_pierre='6f6455', f_pierre2='857762',
+  f_sable='b0925f', f_brun='6b5138', f_gris='5a554b', f_distille='69654d', f_toile='c9b083', f_noir='332c25', f_tuyau='4a443b', f_pierre='6f6455', f_pierre2='857762',
   k_ivoire='d9d3bf', k_or='c49a3a', k_pourpre='4c2a5e', k_nuit='241a30', k_blanc='ece7da',
   bg_noir='1c1820', bg_violet='3a2a48', bg_gris='4a4650', bg_argent='9a9aa4', bg_or='a98b4a',
   c_cuir='6a4527', c_toile='7f7350', c_bleu='34495a', c_noir='29241f', c_cuivre='b06a3a')
@@ -18,7 +18,7 @@ MAT.update(cheveu1='6b4a2c', cheveu2='b89a5e', cheveu3='8c8a86', peau_h='d9cfc6'
 P = dict(
   hk=dict(a='h_noir', b='h_coque', c='h_arete', m='h_laque', s='h_sous', l='verre', t='tablier', p='peau_h', n='bordeaux'),
   at=dict(a='a_vert', b='a_beige', c='a_gris', m='acier', s='sombre', l='lueur_b', t='a_blanc', p='peau_c', n='a_laiton'),
-  fr=dict(a='f_sable', b='f_gris', c='f_brun', m='f_tuyau', s='f_noir', l='lueur_b', t='f_toile', p='peau_f', n='c_cuivre'),
+  fr=dict(a='f_sable', b='f_distille', c='f_brun', m='f_tuyau', s='f_noir', l='lueur_b', t='f_toile', p='peau_f', n='c_cuivre'),
   co=dict(a='k_ivoire', b='k_pourpre', c='k_or', m='ivoire2', s='k_nuit', l='lueur_b', t='k_blanc', p='peau_c', n='k_or'),
   bg=dict(a='bg_noir', b='bg_violet', c='bg_argent', m='acier', s='sombre', l='lueur_b', t='bg_gris', p='peau_c', n='bg_or'),
   ct=dict(a='c_cuir', b='c_toile', c='c_cuivre', m='acier', s='c_noir', l='lueur_o', t='ivoire2', p='peau_c', n='c_cuivre'))
@@ -299,6 +299,8 @@ def enfant(r, p, h):
 
 CL = dict(civil=civil, ouvrier=ouvrier, technicien=technicien, fermier=fermier, garde=garde, tireur=tireur, medic=medic,
           noble=noble, savant=savant, cuisine=cuisine, courrier=courrier, enfant=enfant)
+import drape_fremen
+CL = drape_fremen.habiller(CL)                              # scarf and drape of the Fremen
 METIERS = dict(ouvrier='builder miner stonemason concretemixer smelter blacksmith carpenter crafter fletcher undertaker netherexplorer netherworker',
   technicien='mechanist enchanter alchemist dyer glassblower composter archeologist', fermier='farmer planter forester beekeeper chickenfarmer cowfarmer pigfarmer rabbitherder sheepfarmer florist fisherman',
   garde='knight druid', tireur='archer', medic='healer', noble='noble aristocrat', savant='teacher student', cuisine='cook baker', courrier='courier', enfant='child', civil='citizen settler')
