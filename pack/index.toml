@@ -2778,11 +2778,11 @@ hash = "116471105345d9b7e364c71dd83d949aaac0e37ac78a37e31978228432973b75"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/jubba.png"
-hash = "4e1f1cd0268abc78dbb297b40d48e8bd4e3198423be584359548b90ca5fb3c1f"
+hash = "64e1fd94a5f3ff04a99e440e0381761e538828c03b7d7475c9128a0003b7d57e"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/jubba_linen.png"
-hash = "5ab41a842c9df0b424de5608085e8c47f1fca6f7530c6e055e960b9adca8e070"
+hash = "f5841bbcde2fce8418a7fe2b56c8138da67d3aa275cd621390018d3c3e339b9f"
 
 [[files]]
 file = "kubejs/assets/dune/textures/item/kaitain_boots.png"

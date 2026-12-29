@@ -18,6 +18,18 @@ MAT.update(j_ocre='9a7a45', j_clair='ab8b56', j_ombre='735933', j_ourlet='574228
 TOILES = {'': ('j_ocre', 'j_clair', 'j_ourlet', 'j_ombre'), '_linen': ('j_lin', 'j_lin', 'j_linb', 'j_lin2')}   # cloth, edges, frayed hem, folds
 
 
+PLI = (11, 4.2)    # hinge of the back cape when the wearer crouches: height, and depth of its outer face (no slit shows)
+
+
+def pan(r, x, y, z, w, h, d, mat, rot, piv, bord=None, miroir=False):
+    """a piece of the long back, cut at the hinge: the top follows the chest, the bottom keeps hanging (CoucheRelief.java)"""
+    pose = r.lr if miroir else r.b
+    haut, bas = min(y+h, PLI[0])-y, y+h-max(y, PLI[0])
+    if haut > 0: pose('body', x, y, z, w, haut, d, mat, rot, piv, anim='cape', bord=None if bas > 0 else bord, sans_bas=bas > 0)
+    if bas > 0: pose('body', x, max(y, PLI[0]), z, w, bas, d, mat, rot, piv, anim='cape', bord=bord, sans_haut=haut > 0,
+                     pli=(PLI[0]-piv[1], PLI[1]-piv[2]))
+
+
 def manteau(r, toile=''):
     c, c2, b, o = TOILES[toile]
     # shoulders: yoke lying on the suit pads
@@ -27,13 +39,13 @@ def manteau(r, toile=''):
     r.lr('body', -5.5, -.1, -4.4, 2.5, 10.6, 1, c, (2, 0, 3)); r.lr('body', -3.2, 0, -4.5, .7, 10.4, 1.2, o, (2, 0, 3))
     r.lr('right_leg', -3.6, -1.4, -4.3, 2.6, 8.6, .9, c, (0, 0, 4), bord=b, anim='pan')
     # sides, behind the arms
-    r.lr('body', -5.3, 1.2, 2.2, 1.1, 16, 1.6, o, (5, 0, 3), (0, 0, 2.6), anim='cape')
+    pan(r, -5.3, 1.2, 2.2, 1.1, 16, 1.6, o, (5, 0, 3), (0, 0, 2.6), miroir=True)
     # back: long cape, folds, frayed hem
-    r.b('body', -5.3, .4, 3.3, 10.6, 18.6, .9, c, (5, 0, 0), (0, 0, 2.9), 'cape', bord=b)
-    r.lr('body', -3.7, 1.6, 4.05, 1, 16.6, .6, o, (5, 0, 0), (0, 0, 2.9), anim='cape')
-    r.b('body', -.6, 1.6, 4.05, 1.2, 17, .6, o, (5, 0, 0), (0, 0, 2.9), 'cape')
+    pan(r, -5.3, .4, 3.3, 10.6, 18.6, .9, c, (5, 0, 0), (0, 0, 2.9), bord=b)
+    pan(r, -3.7, 1.6, 4.05, 1, 16.6, .6, o, (5, 0, 0), (0, 0, 2.9), miroir=True)
+    pan(r, -.6, 1.6, 4.05, 1.2, 17, .6, o, (5, 0, 0), (0, 0, 2.9))
     for x, l in ((-5.1, 1.6), (-3.2, .9), (-1.2, 2), (.9, 1.2), (2.6, 1.8), (4.2, .8)):
-        r.b('body', x, 18.8, 3.35, 1, l, .7, b, (5, 0, 0), (0, 0, 2.9), 'cape')
+        pan(r, x, 18.8, 3.35, 1, l, .7, b, (5, 0, 0), (0, 0, 2.9))
     # wide half sleeves, the forearm of the suit in view
     r.lr('right_arm', -4.6, -3.4, -3.1, 6, 5.6, 6.2, c, (0, 0, -4), bord=b); r.lr('right_arm', -4.9, 2, -3.3, 4.2, 2.9, 6.6, c2, (0, 0, -2), bord=b)
     # scarf crossing the throat
