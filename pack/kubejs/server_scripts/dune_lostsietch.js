@@ -188,9 +188,11 @@ function lsiDismiss(num) {
 }
 function lsiSummon(s, run, at) {
   let mark = 'lsim' + Math.floor(Math.random() * 1e9), tags = `["lsifoe","lsi${run.num}","${LSI_SESSION}","${mark}"]`
+  lsiMem.coming = mark
   opsCmd(s, run.dim, `summon ${LSI_FOE_BODY} ${at.x + 0.5} ${at.y} ${at.z + 0.5} {CustomName:'{"translate":"dune.lsi.foe","insertion":"dune:contrebande/knight"}',CustomNameVisible:1b,` +
     `Tags:${tags},PersistenceRequired:1b,DeathLootTable:"minecraft:empty",HandItems:[{id:"minecraft:iron_sword",count:1},{}],HandDropChances:[0f,0f],Health:24f,` +
     `attributes:[${attribut('minecraft:generic.max_health', 24)},${attribut('minecolonies:mc_mob_damage', 4)}]}`)
+  lsiMem.coming = ''
   let en = s.getLevel(run.dim).getEntities().find(o => o.getTags().contains(mark))
   if (!en) { console.error('[dune] a smuggler of the lost sietch did not appear'); return false }
   ;(lsiMem.foes[run.num] || (lsiMem.foes[run.num] = [])).push(en)
@@ -427,10 +429,11 @@ const lsiNear = (s, dim, x, z, more) => lsiLoad(s).runs.some(run => run.site && 
 LevelEvents.beforeExplosion(e => {
   if (e.level.getServer() && lsiNear(e.level.getServer(), String(e.level.dimension), Math.floor(e.x), Math.floor(e.z), 6)) e.cancel()
 })
-// smugglers saved with the world by an earlier start: the run calls its own again
+// Only the smuggler being called may enter: one that comes back with its chunk, or from an earlier start, was already
+// replaced by lsiFight (an entity unloaded is lost to the scripts), and would be there twice
 EntityEvents.spawned(LSI_FOE_BODY, e => {
   let tags = e.entity.getTags()
-  if (tags.contains('lsifoe') && !tags.contains(LSI_SESSION)) e.cancel()
+  if (tags.contains('lsifoe') && !(lsiMem.coming && tags.contains(lsiMem.coming))) e.cancel()
 })
 
 ServerEvents.commandRegistry(e => {
