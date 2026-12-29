@@ -13282,5 +13282,11 @@
   "dune.rsd.gardener": "Gardener of the Residency",
   "dune.rsd.gardener.say": "This water could keep a thousand people. It keeps these leaves instead. Take care where you step.",
   "dune.rsd.under": "It lies right beneath you, deep down. Find the way down and plant the rod there.",
-  "dune.rsd.below": "The ground answers from below. Look for a shaft in the sand."
+  "dune.rsd.below": "The ground answers from below. Look for a shaft in the sand.",
+  "dune.chk.who.archivist": "Keeper of the Archives",
+  "dune.chk.who.gardener": "Orchard Gardener",
+  "dune.chk.who.guard": "Chapterhouse Guard",
+  "dune.chk.seen": "The Chapterhouse Keep. The desert has already taken part of the orchards.",
+  "dune.chk.open": "The Chapterhouse Keep is open.",
+  "dune.chk.closed": "The Chapterhouse Keep is closed."
 }

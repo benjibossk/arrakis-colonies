@@ -13282,5 +13282,11 @@
   "dune.rsd.gardener": "Giardiniere della Residenza",
   "dune.rsd.gardener.say": "Quest'acqua potrebbe tenere in vita mille persone. Tiene in vita queste foglie. Attento a dove mette i piedi.",
   "dune.rsd.under": "È proprio sotto di Lei, in profondità. Trovi la discesa e pianti l'asta là sotto.",
-  "dune.rsd.below": "Il suolo risponde dal basso. Cerchi un pozzo nella sabbia."
+  "dune.rsd.below": "Il suolo risponde dal basso. Cerchi un pozzo nella sabbia.",
+  "dune.chk.who.archivist": "Custode degli archivi",
+  "dune.chk.who.gardener": "Giardiniera dei frutteti",
+  "dune.chk.who.guard": "Guardia della Casa Capitolare",
+  "dune.chk.seen": "La Casa Capitolare. Il deserto ha già preso una parte dei frutteti.",
+  "dune.chk.open": "La Casa Capitolare è aperta.",
+  "dune.chk.closed": "La Casa Capitolare è chiusa."
 }

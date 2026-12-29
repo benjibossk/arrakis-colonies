@@ -13282,5 +13282,11 @@
   "dune.rsd.gardener": "官邸园丁",
   "dune.rsd.gardener.say": "这些水本可养活一千人，如今只养着这些叶子。请小心脚下。",
   "dune.rsd.under": "它就在你脚下深处。找到下去的路，把避雷针立在那里。",
-  "dune.rsd.below": "回声从地下传来。在沙中寻找一口竖井。"
+  "dune.rsd.below": "回声从地下传来。在沙中寻找一口竖井。",
+  "dune.chk.who.archivist": "档案守护者",
+  "dune.chk.who.gardener": "果园园丁",
+  "dune.chk.who.guard": "圣殿守卫",
+  "dune.chk.seen": "圣殿堡垒。沙漠已经吞没了部分果园。",
+  "dune.chk.open": "圣殿堡垒已开放。",
+  "dune.chk.closed": "圣殿堡垒已关闭。"
 }

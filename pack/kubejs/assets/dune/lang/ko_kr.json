@@ -13282,5 +13282,11 @@
   "dune.rsd.gardener": "관저의 정원사",
   "dune.rsd.gardener.say": "이 물이면 천 명이 살 수 있습니다. 대신 이 잎들을 살리고 있지요. 발밑을 조심하십시오.",
   "dune.rsd.under": "바로 아래 깊은 곳에 있다. 내려가는 길을 찾아 그곳에 피뢰침을 세워라.",
-  "dune.rsd.below": "땅 밑에서 소리가 돌아온다. 모래 속의 수직 통로를 찾아라."
+  "dune.rsd.below": "땅 밑에서 소리가 돌아온다. 모래 속의 수직 통로를 찾아라.",
+  "dune.chk.who.archivist": "기록 보관자",
+  "dune.chk.who.gardener": "과수원 정원사",
+  "dune.chk.who.guard": "참사회 경비병",
+  "dune.chk.seen": "참사회 요새. 과수원 일부는 이미 사막이 삼켰다.",
+  "dune.chk.open": "참사회 요새가 열렸다.",
+  "dune.chk.closed": "참사회 요새가 닫혔다."
 }

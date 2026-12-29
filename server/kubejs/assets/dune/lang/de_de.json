@@ -13282,5 +13282,11 @@
   "dune.rsd.gardener": "Gärtner der Residenz",
   "dune.rsd.gardener.say": "Dieses Wasser könnte tausend Menschen am Leben halten. Stattdessen erhält es diese Blätter. Achten Sie auf Ihre Schritte.",
   "dune.rsd.under": "Es liegt genau unter Ihnen, tief unten. Suchen Sie den Weg hinab und setzen Sie den Stab dort.",
-  "dune.rsd.below": "Der Boden antwortet von unten. Suchen Sie einen Schacht im Sand."
+  "dune.rsd.below": "Der Boden antwortet von unten. Suchen Sie einen Schacht im Sand.",
+  "dune.chk.who.archivist": "Hüterin der Archive",
+  "dune.chk.who.gardener": "Gärtnerin der Obsthaine",
+  "dune.chk.who.guard": "Wache des Ordenshauses",
+  "dune.chk.seen": "Das Ordenshaus. Die Wüste hat schon einen Teil der Obsthaine verschlungen.",
+  "dune.chk.open": "Das Ordenshaus ist geöffnet.",
+  "dune.chk.closed": "Das Ordenshaus ist geschlossen."
 }

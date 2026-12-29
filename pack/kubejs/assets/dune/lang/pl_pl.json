@@ -13282,5 +13282,11 @@
   "dune.rsd.gardener": "Ogrodnik rezydencji",
   "dune.rsd.gardener.say": "Ta woda mogłaby utrzymać przy życiu tysiąc ludzi. Utrzymuje te liście. Proszę patrzeć pod nogi.",
   "dune.rsd.under": "Leży dokładnie pod tobą, głęboko w dole. Znajdź zejście i ustaw pręt tam na dole.",
-  "dune.rsd.below": "Ziemia odpowiada z dołu. Poszukaj szybu w piasku."
+  "dune.rsd.below": "Ziemia odpowiada z dołu. Poszukaj szybu w piasku.",
+  "dune.chk.who.archivist": "Strażniczka archiwów",
+  "dune.chk.who.gardener": "Ogrodniczka sadów",
+  "dune.chk.who.guard": "Straż Kapituły",
+  "dune.chk.seen": "Twierdza Kapituły. Pustynia zabrała już część sadów.",
+  "dune.chk.open": "Twierdza Kapituły jest otwarta.",
+  "dune.chk.closed": "Twierdza Kapituły jest zamknięta."
 }

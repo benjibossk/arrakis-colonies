@@ -1,0 +1,49 @@
+{
+ "structures": [
+  {
+   "structure": "dune:chk_keep",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 32,
+  "separation": 14,
+  "salt": 51143,
+  "clear_of": [
+   {
+    "set": "dune:wallach_school",
+    "chunks": 14
+   },
+   {
+    "set": "dune:wallach_domes",
+    "chunks": 14
+   },
+   {
+    "set": "dune:no_ship",
+    "chunks": 12
+   },
+   {
+    "set": "dune:desert_watch",
+    "chunks": 9
+   },
+   {
+    "set": "cataclysm:cursed_pyramid",
+    "chunks": 10
+   }
+  ],
+  "ground": {
+   "radius": 52,
+   "max_rise": 14,
+   "min_y": 64,
+   "footprint": {
+    "width": 96,
+    "depth": 112,
+    "x1": 0,
+    "z1": 1,
+    "x2": 95,
+    "z2": 95
+   }
+  }
+ }
+}
