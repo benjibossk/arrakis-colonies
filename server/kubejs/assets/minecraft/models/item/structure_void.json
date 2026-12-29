@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/structure_void"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 7101
+      },
+      "model": "dune:item/navigator_body"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7102
+      },
+      "model": "dune:item/navigator_head"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7103
+      },
+      "model": "dune:item/navigator_wing_left"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7104
+      },
+      "model": "dune:item/navigator_wing_right"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7105
+      },
+      "model": "dune:item/navigator_tail"
+    }
+  ]
+}
