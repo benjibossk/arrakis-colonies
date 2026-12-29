@@ -96,13 +96,13 @@ function ctLines(s, p, j, lots) {
     let l = all[i], deal = j.rule == 'rivals' ? j.buyers[i] : j, row = ['  ']
     l.goods.forEach(g => { row.push({ text: g[1] + ' × ', color: 'gray' }, ctItem(g[0]), ' ') })
     row.push({ text: '> ', color: 'gray' }, Object.assign(TO('ct_client.' + deal.client), { color: 'aqua' }), ', ', Object.assign(TO('ct_to.' + l.to), { color: 'dark_aqua' }))
-    if (j.rule != 'split') row = row.concat(['  '], ctRewardParts(deal))
+    if (j.rule != 'split') row = row.concat([' - '], ctRewardParts(deal))
     dvTellraw(s, p, row)
   })
 }
 function ctHead(s, p, j, extra) {
   const row = [Object.assign(TO('ct_rule.' + j.rule), { color: 'gold' })]
-  if (j.rule == 'split') row.push.apply(row, ['  '].concat(ctRewardParts(j)))
+  if (j.rule == 'split') row.push.apply(row, [' - '].concat(ctRewardParts(j)))
   dvTellraw(s, p, row.concat(extra || []))
   p.tell(TR('ct_how.' + j.rule).color('gray'))
 }

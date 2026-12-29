@@ -315,6 +315,23 @@ test('in the game: every job from the offer to the payment', () => {
     assert.ok(p.bag['dune:solari'] > 0 || p.frags || Object.keys(p.rep).length, j.id + ': no reward')
   })
 })
+// the window of dune_ui drops a run of blanks between two texts: a title and its reward must not rely on one
+test('in the game: a title, a place and a reward stay apart in the window', () => {
+  let split = 0, lines = 0
+  E.CT_JOBS.forEach(j => {
+    const w = world(), sheets = []
+    w.c.dvTellraw = (s, p, parts) => sheets.push(parts)
+    w.c.ctHead(w.server, w.player, j)
+    w.c.ctLines(w.server, w.player, j, E.ctLots(j).map((l, i) => i))
+    sheets.forEach(all => all.filter(x => !(x && x.text === '')).forEach((x, i, parts) => {
+      const reward = y => y && /ct_reward\.(solari|frag|rep)$/.test(y.translate)
+      if (i == 0 || !reward(x) || reward(parts[i - 2])) return
+      assert.strictEqual(parts[i - 1], ' - ', j.id + ': the reward is glued to what comes before it')
+      if (j.rule == 'split') split++; else lines++
+    }))
+  })
+  assert.ok(split > 0 && lines > 0)
+})
 test('in the game: a fall, a kill and a death break the contract and half comes back', () => {
   const hurt = w => w.events['entity.beforeHurt']({ entity: w.player, damage: 2, source: { actual: null, getType: () => 'fall' } })
   const w = world(); start(w, 'globes')

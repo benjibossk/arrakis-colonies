@@ -19602,7 +19602,7 @@ hash = "8a8ce8fc7a498599e6c80a560c65b150dbdebd81564415801e385465e73a6087"
 
 [[files]]
 file = "kubejs/server_scripts/dune_contracts.js"
-hash = "2f0be06ca35e6f51feb42a84166bcc0e10dd047ab4e0e3b61662784b269b186e"
+hash = "1fd648cee693146eb23e8d7ab38be27ca2aeb5cc810f4492934c15723eb5fcd1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_contracts_engine.js"
@@ -20522,7 +20522,7 @@ hash = "8439a99ee10ee2b2adda77b159cf63bd42dceb31b7a469aa10c6b1d58a207b91"
 
 [[files]]
 file = "kubejs/server_scripts/dune_trade.js"
-hash = "be902b611539711168ede62425d7d04de82456f226b915f464571d7de69a91dd"
+hash = "9728e0da16128453b0a13815de007382f772e593e8a85c18052b6106018d1725"
 
 [[files]]
 file = "kubejs/server_scripts/dune_trade_engine.js"

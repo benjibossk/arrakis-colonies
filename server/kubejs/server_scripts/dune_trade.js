@@ -58,7 +58,7 @@ function tradeShow(s, p) {
   p.tell(TR('trade.how').color('gray'))
   Object.keys(TRADE).forEach(k => {
     let c = TRADE[k], price = tradePrice(book, id, k, now), whole = price >= c.pay
-    let row = [{ translate: 'item.dune.cargo_' + k, color: 'yellow' }, '  ', Object.assign(TO('voyage.dest.' + c.from), { color: 'gray' }), { text: ' ' + c.cost + ' > ', color: 'gray' },
+    let row = [{ translate: 'item.dune.cargo_' + k, color: 'yellow' }, ' - ', Object.assign(TO('voyage.dest.' + c.from), { color: 'gray' }), { text: ' ' + c.cost + ' > ', color: 'gray' },
       Object.assign(TO('voyage.dest.' + c.to), { color: 'gray' }), { text: ' ' + price + '  ', color: whole ? 'green' : 'red' }]
     if (here == c.from) row.push(dvButton('trade.button.buy', 'aqua', `/dune_trade buy ${k} 1`, '1'), ' ', dvButton('trade.button.buy', 'aqua', `/dune_trade buy ${k} ${TRADE_LOT}`, String(TRADE_LOT)))
     if (here == c.to && dvCount(p, tradeItem(k)) > 0) {
