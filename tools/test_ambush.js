@@ -283,6 +283,7 @@ function play() {
   const size = 16
   assert.strictEqual(t.theirs().length, size, 'soldiers: ' + t.theirs().length)
   assert.strictEqual(t.ours().length, 2, 'alone, two Fedaykin')
+  t.ours().forEach(en => assert(en.order == 'hold' && Math.hypot(en.to.x - en.x, en.to.z - en.z) < 2, 'the Fedaykin walk away: ' + JSON.stringify(en.to)))
   assert.strictEqual(t.carts().length, 3)
   assert(t.theirs().concat(t.ours()).every(e => /^dune_creatures:/.test(e.type)))
 
@@ -310,6 +311,21 @@ function play() {
   assert.strictEqual(t.theirs().length, size - 3, 'the dead came back: ' + t.theirs().length)
   const men = t.a().men
   assert.strictEqual(men.head + men.carts + men.tail, size - 3)
+
+  // once awake they all attack; a man at grips with a foe is left alone, one who lost him is sent again
+  for (let i = 0; i < 60 && t.a().stun > 0; i++) t.wait(1)
+  t.wait(2)
+  assert(t.theirs().every(en => en.order == 'attack'), 'guards without an order: ' + t.theirs().map(en => en.order).join())
+  t.theirs().forEach(en => { en.target = t.p; en.order = 'hold'; en.told = 0 })
+  t.put(t.p, t.p.x - 12, t.p.z)
+  t.wait(4)
+  assert(t.theirs().every(en => en.target && !en.told), 'an order each second makes the guards forget their foe')
+  t.theirs().forEach(en => { en.target = null })
+  t.wait(3)
+  assert(t.theirs().every(en => !en.told), 'the same order again and again stops the guards')
+  t.put(t.p, t.p.x + 12, t.p.z)
+  t.wait(1)
+  assert(t.theirs().filter(en => en.told == 1).length > 0, 'nobody follows the player')
 
   // the loaded cart, taken and carried to the meeting place
   const cargo = t.a().cargo, items = engine().AMB_CARGO[cargo].items
@@ -412,6 +428,10 @@ function play() {
 }
 
 const DEFECTS = [
+  ['no leader given', 'dune_ambush.js', "en.frontOrder(order, x, y, z, '')\n  })", "en.frontOrder(order, x, y, z, null)\n  })"],
+  ['foe forgotten each second', 'dune_ambush.js', 'if (en.getTarget()) return', ''],
+  ['stopped each second', 'dune_ambush.js', 'if (last && Math.abs(last.x - x) + Math.abs(last.z - z) < 4) return', ''],
+  ['Fedaykin sent to 0 0', 'dune_ambush.js', "'hold', Math.floor(en.x), Math.floor(en.y), Math.floor(en.z)", "'hold', 0, 0, 0"],
   ['no supply lost', 'dune_ambush.js', 'c.gen.supply = Math.max(0, c.gen.supply - r.supply)', ''],
   ['empty depot', 'dune_ambush.js', 'cmpStore(c, k, r.depot[k])', '0'],
   ['no one joins', 'dune_ambush.js', 'if (r.force) c.force.ready', 'if (0) c.force.ready'],

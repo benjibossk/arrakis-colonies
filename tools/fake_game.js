@@ -55,7 +55,7 @@ class Entity {
   setGlowing(v) { this.glow = v }
   setPose(v) { this.pose = v }
   frontNoShot() {}
-  frontOrder(o, x, y, z, who) { if ([x, y, z].some(v => !isFinite(v))) this.w.bad.push('order without a place'); this.order = o; this.to = { x, z }; this.leader = who }
+  frontOrder(o, x, y, z, who) { if ([x, y, z].some(v => !isFinite(v))) this.w.bad.push('order without a place'); if (typeof who != 'string') throw new TypeError('frontOrder: the leader is a text, never null'); this.order = o; this.to = { x, z }; this.leader = who; this.told = (this.told || 0) + 1; this.target = null }
   frontOrderName() { return this.order }
   getTarget() { return this.target || null }
   setTarget(t) { this.target = t }
