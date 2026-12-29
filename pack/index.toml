@@ -20281,6 +20281,10 @@ file = "kubejs/server_scripts/dune_first_colony.js"
 hash = "03856565dacdc8b3b8785697f0de7e594a91dc267f64c37b8e8e21fa3263b4ef"
 
 [[files]]
+file = "kubejs/server_scripts/dune_firstload.js"
+hash = "3737d64ada157fe061b6ab8f67d6030ad1f47ca6235d02a8c0f1d6454c534069"
+
+[[files]]
 file = "kubejs/server_scripts/dune_follow.js"
 hash = "cec569725092cbf2890e8e686b5a44175bc37102707fa6868ce43a550ebde782"
 
