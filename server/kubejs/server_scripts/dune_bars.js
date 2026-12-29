@@ -2,7 +2,7 @@
 // The game saves its boss bars, our fights only live in memory. After a restart or a /reload in the middle of a
 // siege, a raid or a night of treason, the bar would stay on the screen of the players for ever.
 // On the first tick, before any fight can begin, the bars left by a former session go.
-const BARS_LEFT = ['dune:act_', 'dune:betrayal', 'dune:raid', 'dune:duel_']
+const BARS_LEFT = ['dune:act_', 'dune:betrayal', 'dune:raid', 'dune:duel_', 'dune:fall']
 let barsSwept = false
 
 function barsSweep(s) {

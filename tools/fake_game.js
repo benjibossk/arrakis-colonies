@@ -100,7 +100,7 @@ function boot(w, files, names, extra) {
   }
   const join = en => {
     let stop = false
-    ;(on['EntityEvents.spawned'] || []).filter(a => a[0] == en.type).forEach(a => a[1]({ entity: en, server: s, cancel: () => { stop = true } }))
+    ;(on['EntityEvents.spawned'] || []).filter(a => a.length == 1 || a[0] == en.type).forEach(a => a[a.length - 1]({ entity: en, server: s, cancel: () => { stop = true } }))
     if (stop) en.alive = false
     else { en.alive = true; w.entities.push(en) }
   }
