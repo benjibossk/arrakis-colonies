@@ -72,150 +72,160 @@ def ring(v, cx, cz, r, y, st, inside=None):
 
 
 # ---------- the keep of Gammu ----------
+BASALT = M + 'polished_basalt[axis=y]'
+LIT = M + 'pearlescent_froglight[axis=y]'          # the white of a slit of light
+YARD, H = 7, 34                                    # the floor of the yard (the pipe gallery lies under it), height of the keep
+FIRST, SECOND, TOP = YARD + 13, YARD + 19, YARD + 25   # floors over the tall hall
+
+
+def mass(x, z, y, grow=0.0):
+    """Is (x, z) inside the keep at height y: a rounded plan that draws in along a curve, wider than deep."""
+    t = (y - YARD) / H
+    a = 11.3 * (1 - .9 * t ** 2.2) + (1 if y - YARD <= 2 else 0) + grow
+    d = 11.3 * (1 - .72 * t ** 2.0) + (1 if y - YARD <= 2 else 0) + grow
+    return a > 0 and d > 0 and abs((x - 22) / a) ** 2.6 + abs((z - 20) / d) ** 2.6 <= 1
+
+
+def rim(x, z, y):
+    return mass(x, z, y) and not all(mass(x + a, z + b, y) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)))
+
+
 def gammu():
     v = V()
-    G = 7                                    # the floor of the yard; the pipe gallery lies under it
+    G = YARD
     for x in range(45):
         for z in range(45):
-            v.set(x, G, z, DTILE if (x // 3 + z // 3) % 4 == 0 else DEEP)
+            v.set(x, G, z, PBS if x % 4 == 2 else DTILE)
             for y in range(G + 1, G + 7): v.set(x, y, z, AIR)
-    # curtain wall, its buttresses outside, its walk inside
-    for i in range(2, 43):
-        for x, z, ox, oz, inx, inz in ((i, 2, 0, -1, 0, 1), (i, 42, 0, 1, 0, -1), (2, i, -1, 0, 1, 0), (42, i, 1, 0, -1, 0)):
-            for y in range(G - 2, G + 7): v.set(x, y, z, PBS if y in (G + 1, G + 5) else DTILE)
-            if i % 2 == 0: v.set(x, G + 7, z, DEEP)
-            v.set(x + inx, G + 5, z + inz, slab(DEEP, 'top'))
-            if i % 3 == 2 and 8 < i < 38 and not (z == 42 and 18 <= i <= 26):
-                for y in range(G - 2, G + 4): v.set(x + ox, y, z + oz, PBS)
-                v.set(x + ox, G + 4, z + oz, stair(PBS, {(0, -1): 'south', (0, 1): 'north', (-1, 0): 'east', (1, 0): 'west'}[(ox, oz)]))
-                v.set(x + ox, G + 5, z + oz, slab(PBS))
-                v.set(x + 2 * ox, G, z + 2 * oz, BBRICK); v.set(x + 2 * ox, G + 1, z + 2 * oz, stair(PBS, {(0, -1): 'south', (0, 1): 'north', (-1, 0): 'east', (1, 0): 'west'}[(ox, oz)]))
-    # the gate, south, under a heavy head
+    # the wall: one smooth black mass with round corners and a rounded back, never a tooth
+    def inside(x, z, lo, hi):
+        if not (lo <= x <= hi and lo <= z <= hi): return False
+        r = 7
+        ex, ez = max(lo + r - x, x - (hi - r), 0), max(lo + r - z, z - (hi - r), 0)
+        return ex * ex + ez * ez <= r * r + 1
+    wall = {(x, z) for x in range(45) for z in range(45) if inside(x, z, 2, 42) and not inside(x, z, 4, 40)}
+    gate = lambda x, z: 20 <= x <= 24 and z >= 39
+    for x, z in sorted(wall):
+        outer = not all(inside(x + a, z + b, 2, 42) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        for y in range(G - 2, G + (6 if outer else 7)): v.set(x, y, z, BLK if outer else PBS)
+        v.set(x, G + (6 if outer else 7), z, slab(PBS))
+    # tight ribs outside, each one a curve: wide at the foot, then drawing in over the back of the wall
+    for i in range(10, 36, 2):
+        for x, z, ox, oz, f in ((i, 2, 0, -1, 'south'), (i, 42, 0, 1, 'north'), (2, i, -1, 0, 'east'), (42, i, 1, 0, 'west')):
+            if oz == 1 and 16 <= i <= 28: continue
+            for y in range(G - 2, G + 4): v.set(x + ox, y, z + oz, BASALT)
+            v.set(x + ox, G + 4, z + oz, stair(PBS, f))
+            for y in range(G - 2, G + 1): v.set(x + 2 * ox, y, z + 2 * oz, PBS)
+            v.set(x + 2 * ox, G + 1, z + 2 * oz, stair(PBS, f))
+            v.set(x, G + 6, z, BASALT)
+            v.set(x - ox, G + 7, z - oz, stair(PBS, {'south': 'north', 'north': 'south', 'east': 'west', 'west': 'east'}[f]))
+    # the gate: a narrow dark cut between two horns that bend over it
     for x in range(20, 25):
-        for y in range(G + 1, G + 5):
-            v.set(x, y, 42, AIR); v.set(x, y, 41, AIR)
-        v.set(x, G + 5, 43, slab(DEEP, 'top'))
-    for x in (19, 25):
-        for y in range(G, G + 10): v.set(x, y, 43, PBS)
-        v.set(x, G + 10, 43, GLOBE)
+        for z in range(39, 45):
+            for y in range(G + 1, G + 5): v.set(x, y, z, AIR)
+    for x, s, f in ((19, 1, 'west'), (25, -1, 'east')):
+        for z in (42, 43):
+            for y in range(G, G + 10): v.set(x, y, z, BASALT)
+            v.set(x, G + 10, z, PBS); v.set(x + s, G + 10, z, stair(PBS, f, 'top'))
+            v.set(x + s, G + 11, z, PBS); v.set(x + 2 * s, G + 11, z, stair(PBS, f, 'top')); v.set(x + 2 * s, G + 12, z, slab(PBS))
     for x in range(20, 25): v.set(x, G + 5, 42, BARS)
-    # four towers: two floors and a top, one ladder each
-    for cx, cz in ((5, 5), (39, 5), (5, 39), (39, 39)):
-        for y in range(G - 2, G + 12):
-            ring(v, cx, cz, 4, y, PBS if y in (G + 1, G + 6, G + 11) else DEEP, inside=DEEP if y < G else AIR)
-        for y in (G, G + 6, G + 11):
-            ring(v, cx, cz, 3, y, PDEEP, inside=PDEEP)
-        ring(v, cx, cz, 4, G + 12, slab(DEEP))
-        for y in range(G + 1, G + 12):
-            v.set(cx, y, cz, DEEP); v.set(cx, y, cz + 1, ladder('south'))
-        v.set(cx, G + 12, cz, GLOBE)
-        for a, b in ((4, 0), (-4, 0), (0, 4), (0, -4)):
-            v.set(cx + a, G + 9, cz + b, BARS)
-        sx, sz = (1 if cx < 22 else -1), (1 if cz < 22 else -1)
-        for y in (G + 1, G + 2):
-            for k in (3, 4): v.set(cx + sx * k, y, cz + sz * 1, AIR); v.set(cx + sx * 1, y, cz + sz * k, AIR)
-        v.set(cx - sx * 2, G + 1, cz - sz * 2, GLOBE)
-    # the keep: three floors that set back as they rise, then a lantern stage
-    cx, cz = 22, 20
-    stages = ((G, G + 6, 11), (G + 6, G + 12, 10), (G + 12, G + 17, 8))
-    for y0, y1, r in stages:
-        for y in range(y0 + 1, y1):
-            ring(v, cx, cz, r, y, DEEP, inside=AIR)
-        ring(v, cx, cz, r, y0, PDEEP, inside=PDEEP)
-        ring(v, cx, cz, r, y1, PBS, inside=PDEEP)
-        if r > 8: ring(v, cx, cz, r, y1 + 1, slab(PBS))
-        # fins at the eight corners, narrow windows between, pipes running up the faces
-        e = int(r * 1.45) - r
-        for a, b in ((r, e), (e, r), (-r, e), (-e, r), (r, -e), (e, -r), (-r, -e), (-e, -r)):
-            ox, oz = ((1 if a > 0 else -1), 0) if abs(a) == r else (0, (1 if b > 0 else -1))
-            for y in range(y0 + 1, y1):
-                v.set(cx + a + ox, y, cz + b + oz, PBS)
-            v.set(cx + a + ox, y1, cz + b + oz, stair(PBS, {(1, 0): 'west', (-1, 0): 'east', (0, 1): 'north', (0, -1): 'south'}[(ox, oz)]))
-        for s in (-1, 1):
-            for off in range(-r + e + 1, r - e, 2) if r - e > 3 else ():
-                if abs(off) in (0, 2) and y0 == G: continue
-                for dx, dz, f in ((s * (r + 1), off, 'west' if s > 0 else 'east'), (off, s * (r + 1), 'north' if s > 0 else 'south')):
-                    if off in (-2, 0, 2): continue
-                    for y in range(y0 + 1, y1): v.set(cx + dx, y, cz + dz, BLK)
-                    v.set(cx + dx, y1, cz + dz, stair(PBS, f))
-        for s in (-1, 1):
-            for off in (-2, 2):
-                for y in (y0 + 3, y0 + 4):
-                    v.set(cx + s * r, y, cz + off, GLASS); v.set(cx + off, y, cz + s * r, GLASS)
-        for y in range(y0 + 1, y1):
-            v.set(cx + r + 1, y, cz, PIPE); v.set(cx - r - 1, y, cz, PIPE)
-        for a, b in ((3, 3), (-3, 3), (3, -3), (-3, -3)):
-            v.set(cx + a, y1 - 1, cz + b, GLOBE)
-    for i, r in enumerate((8, 7, 6, 4, 3, 1)):
-        y = G + 18 + i
-        ring(v, cx, cz, r, y, BLK if i % 2 else PBS, inside=None if r > 1 else PBS)
-        if i < 3: ring(v, cx, cz, r - 1, y, BLK)
-    v.set(cx, G + 24, cz, M + 'lightning_rod[facing=up,powered=false,waterlogged=false]')
-    # a spine with a ladder from the gallery to the top floor
-    for y in range(1, G + 18):
-        v.set(cx, y, cz - 4, IRON); v.set(cx, y, cz - 3, ladder('south'))
-    # the door of the keep, south
-    for x in (21, 22, 23):
-        for y in (G + 1, G + 2, G + 3): v.set(x, y, cz + 11, AIR)
-        v.set(x, G + 4, cz + 12, slab(PBS, 'top'))
-    # the ground hall: two rows of ribs that bend in overhead, as in the pillared hall of Giedi Prime
-    for x, s, f in ((cx - 5, 1, 'west'), (cx + 5, -1, 'east')):
+    for y in range(G + 6, G + 9): v.set(22, y, 42, LIT)
+    # the keep: one tapered mass, its floors inside
+    for y in range(G, G + H + 1):
+        for x in range(45):
+            for z in range(45):
+                if not mass(x, z, y): continue
+                if y == G: v.set(x, y, z, BLK if x % 4 == 2 else PBS)
+                elif y in (FIRST, SECOND, TOP) or y > TOP: v.set(x, y, z, BLK if rim(x, z, y) else PDEEP)
+                else: v.set(x, y, z, BLK if rim(x, z, y) else AIR)
+    # close ribs that follow the curve from the ground to the blade
+    for y in range(G + 1, G + H - 1):
+        for x in range(8, 37):
+            for z in range(6, 35):
+                if mass(x, z, y) or not mass(x, z, y, 1.0): continue
+                north_south = mass(x, z - 1, y) or mass(x, z + 1, y)
+                if (north_south and x % 2 == 0) or (not north_south and z % 2 == 0): v.set(x, y, z, BASALT)
+    for y in range(G + H + 1, G + H + 6): v.set(22, y, 20, BASALT if y < G + H + 4 else M + 'end_rod[facing=up]')
+    # the one slit of light, on the south face, from over the door to the blade
+    for y in range(G + 1, G + H - 2):
+        z = max(k for k in range(20, 36) if mass(22, k, y))
+        for x in (21, 23): v.set(x, y, z + 1, BASALT)
+        v.set(22, y, z + 1, AIR)
+        if y >= G + 5: v.set(22, y, z, LIT)
+        else:                                                    # the door, three wide, under it
+            for x in (21, 22, 23):
+                for k in range(z - 1, z + 2): v.set(x, y, k, AIR)
+    # the hall: tall dark ribbed pillars that bend together into pointed vaults, and a slit of light at its end
+    for x, s, f in ((17, 1, 'west'), (27, -1, 'east')):
         for z in (14, 18, 22, 26):
-            for y in range(G + 1, G + 6): v.set(x, y, z, PBS)
-            v.set(x + s, G + 4, z, stair(PBS, f, 'top')); v.set(x + s, G + 5, z, PBS); v.set(x + 2 * s, G + 5, z, stair(PBS, f, 'top'))
-    # ground floor: the long table of the officers; first: the maps; second: the archive
-    for z in range(19, 25):
-        v.set(19, G + 1, z, slab(DEEP, 'top')); v.set(18, G + 1, z, C + 'red_seat')
-    v.set(27, G + 1, 17, M + 'cartography_table'); v.set(27, G + 1, 23, M + 'barrel[facing=up,open=false]')
-    for x in range(20, 25):
-        v.set(x, G + 7, 24, slab(DEEP, 'top'))
-    v.set(28, G + 7, 20, M + 'lectern[facing=west,has_book=false,powered=false]')
+            for y in range(G + 1, FIRST):
+                v.set(x, y, z, BASALT)
+                if y <= G + 2: v.set(x - s, y, z, PBS)
+            for dx, y in ((1, G + 9), (2, G + 10), (2, G + 11), (3, G + 11), (4, G + 12), (5, G + 12)):
+                v.set(x + s * dx, y, z, BASALT if dx < 4 else PBS)
+            v.set(x + s, G + 8, z, stair(PBS, f, 'top'))
+            v.set(x + s, G + 1, z, GLOBE)
+    for x in range(15, 30):
+        z = min(k for k in range(5, 20) if mass(x, k, G + 5)) + 1
+        for y in range(G + 1, FIRST):
+            v.set(x, y, z, LIT if x == 22 else BASALT if x % 2 == 0 else BLK)
+    # the long table of the officers
+    for z in range(20, 25):
+        v.set(20, G + 1, z, slab(PBS, 'top')); v.set(19, G + 1, z, C + 'black_seat')
+    # first floor: the maps; second: the archive
+    for x in range(20, 25): v.set(x, FIRST + 1, 24, slab(PBS, 'top'))
+    v.set(27, FIRST + 1, 17, M + 'cartography_table'); v.set(17, FIRST + 1, 20, M + 'barrel[facing=up,open=false]')
+    v.set(28, SECOND + 1, 20, M + 'lectern[facing=west,has_book=false,powered=false]')
     for z in range(17, 24):
-        for y in (G + 13, G + 14, G + 15):
-            v.set(15, y, z, M + 'bookshelf')
-    v.set(20, G + 13, 25, M + 'lectern[facing=north,has_book=false,powered=false]')
-    v.chest(28, G + 13, 20, 'west', 'wpl_gammu')
-    v.chest(27, G + 7, 24, 'north', 'wpl_gammu')
-    v.banner(22, G + 13, 14, 'atreides', 0)
-    # barracks west, workshop east: lean-to houses against the wall
-    for x0, x1, facing in ((3, 8, 'east'), (36, 41, 'west')):
-        front = x1 if facing == 'east' else x0
+        for y in range(SECOND + 1, SECOND + 4): v.set(15, y, z, M + 'bookshelf')
+    v.set(20, SECOND + 1, 25, M + 'lectern[facing=north,has_book=false,powered=false]')
+    v.chest(27, SECOND + 1, 22, 'west', 'wpl_gammu')
+    v.chest(27, FIRST + 1, 24, 'north', 'wpl_gammu')
+    v.banner(22, SECOND + 1, 14, 'atreides', 0)
+    for y0 in (FIRST, SECOND):
+        for x, z in ((19, 17), (25, 17), (19, 23), (25, 23)): v.set(x, y0 + 5, z, GLOBE)
+    # a ladder on its own pier, from the hall to the archive
+    for y in range(G + 1, SECOND + 1):
+        v.set(28, y, 17, IRON); v.set(28, y, 18, ladder('south'))
+    # barracks west, workshop east: low black vaults against the wall
+    for x0, x1, facing in ((4, 8, 'east'), (36, 40, 'west')):
+        front, back = (x1, x0) if facing == 'east' else (x0, x1)
         for z in range(13, 32):
             for y in range(G + 1, G + 4):
-                if z in (13, 31) or (z % 6 == 1): v.set(front, y, z, PBS)
+                if z in (13, 31) or (z % 6 == 1): v.set(front, y, z, BASALT)
                 if z in (13, 31):
-                    for x in range(x0, x1 + 1): v.set(x, y, z, DEEP)
-            for x in range(x0, x1 + 1): v.set(x, G + 4, z, slab(DTILE) if x == front else DTILE)
+                    for x in range(x0, x1 + 1): v.set(x, y, z, BLK)
+            for x in range(x0, x1 + 1):
+                v.set(x, G + 4, z, stair(PBS, 'west' if facing == 'east' else 'east') if x == front else PBS)
+                if x not in (front, back): v.set(x, G + 5, z, slab(PBS))
         for z in (17, 27): v.set((x0 + x1) // 2, G + 3, z, GLOBE)
     for z in (15, 18, 21, 24, 27):
-        bed(v, 4, G + 1, z, 'west', 'red')
-    v.chest(3, G + 1, 30, 'north', 'wpl_gammu')
+        bed(v, 5, G + 1, z, 'west', 'black')
+    v.chest(4, G + 1, 30, 'north', 'wpl_gammu')
     for z, st in ((16, M + 'anvil[facing=north]'), (18, M + 'smithing_table'), (20, M + 'blast_furnace[facing=west,lit=false]'),
                   (23, C + 'andesite_casing'), (24, C + 'shaft[axis=z,waterlogged=false]'), (25, C + 'cogwheel[axis=z,waterlogged=false]')):
-        v.set(40, G + 1, z, st)
-    v.chest(40, G + 1, 29, 'west', 'wpl_gammu')
-    # the pipe gallery under the yard, from the spine towards the gate
+        v.set(39, G + 1, z, st)
+    v.chest(39, G + 1, 29, 'west', 'wpl_gammu')
+    # the pipe gallery under the yard, from under the hall towards the gate
     for x in range(20, 25):
         for z in range(14, 41):
             for y in range(0, G):
                 edge = x in (20, 24) or z in (14, 40) or y < 2
                 if y <= 5: v.set(x, y, z, DEEP if edge or y == 5 else AIR)
-    for y in range(2, G): v.set(22, y, 17, ladder('south'))
-    v.set(22, G, 17, ladder('south'))
+    for y in range(2, G + 1): v.set(22, y, 17, ladder('south'))
     for y in range(1, G): v.set(22, y, 16, IRON)
-    for y in range(G + 1, G + 18): v.set(22, y, cz - 3, ladder('south'))
     for z in range(15, 40):
         v.set(21, 4, z, C + 'fluid_pipe[down=false,east=false,north=true,south=true,up=false,west=false,waterlogged=false]')
         if z % 7 == 3: v.set(23, 4, z, GLOBE)
     v.chest(23, 2, 39, 'north', 'wpl_gammu')
     # lamps of the yard
-    for x, z in ((12, 12), (32, 12), (12, 34), (32, 34), (18, 38), (26, 38)):
-        v.set(x, G + 1, z, BBRICK); v.set(x, G + 2, z, BARS); v.set(x, G + 3, z, GLOBE)
+    for x, z in ((9, 9), (35, 9), (9, 35), (35, 35), (17, 38), (27, 38)):
+        v.set(x, G + 1, z, PBS); v.set(x, G + 2, z, BARS); v.set(x, G + 3, z, GLOBE)
     v.mark(22, G + 1, 36, 'wpl_gammu_seen')
-    v.mark(22, G + 13, 22, 'wpl_copyist')
-    v.mark(22, G + 13, 22, 'wpl_clue')
-    v.mark(38, G + 1, 22, 'wpl_weigher')
-    v.mark(16, G + 1, 33, 'wpl_signaller')
+    v.mark(22, SECOND + 1, 22, 'wpl_copyist')
+    v.mark(22, SECOND + 1, 22, 'wpl_clue')
+    v.mark(37, G + 1, 22, 'wpl_weigher')
+    v.mark(16, G + 1, 35, 'wpl_signaller')
     for x, z in ((18, 40), (26, 40)): v.mark(x, G + 1, z, 'wpl_guard')
     return v
 

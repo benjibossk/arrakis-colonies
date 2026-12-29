@@ -12,9 +12,19 @@ const WPL_AT = {
   e5_keep: { find: 'gammu_keep', spot: 'keep', min: 0, max: 3000 },
   e6_edge: { find: 'desert_watch', spot: 'watch', min: 0, max: 1500, run: 'r6_watch' }
 }
+// where the barrels of a mission may stand in these places, [x, y, z] of the template (y: the block the barrel takes):
+// floors of stone only, never over the river nor on the roof of the keep
+const WPL_CACHES = {
+  square: [[14, 5, 20], [32, 5, 20], [14, 5, 26], [32, 5, 26], [18, 5, 24], [28, 5, 24], [20, 5, 30], [26, 5, 30],
+    [10, 5, 24], [36, 5, 24], [14, 5, 34], [32, 5, 34], [23, 5, 28], [18, 5, 19], [28, 5, 19], [23, 5, 34]],
+  bridge: [[21, 9, 49], [25, 9, 49], [21, 9, 52], [25, 9, 52], [21, 9, 55], [25, 9, 55], [21, 9, 58], [25, 9, 61],
+    [21, 9, 61], [25, 9, 64], [21, 9, 64], [25, 9, 52], [23, 9, 47], [23, 9, 67], [21, 9, 66], [25, 9, 48]],
+  keep: [[14, 8, 36], [30, 8, 36], [12, 8, 38], [32, 8, 38], [21, 2, 20], [23, 2, 24], [21, 2, 28], [23, 2, 32],
+    [21, 2, 36], [23, 2, 16], [21, 8, 22], [24, 8, 26], [24, 8, 16], [20, 8, 16], [22, 8, 26], [10, 8, 34]]
+}
 const WPL_JOBS = ['copyist', 'weigher', 'signaller', 'usher', 'drummer', 'ringer', 'cistern', 'skywatcher']
 const WPL_SEEN = [['gammu', 'red'], ['onn', 'gold'], ['watch', 'aqua'], ['tomb', 'gray']]
-const WPL_SPEAKER = job => 'summon dune_creatures:atreides_trooper ~ ~ ~ {Tags:["wpl_npc"],PersistenceRequired:1b,' +
+const WPL_SPEAKER = job => `summon dune_creatures:atreides_trooper ~ ~ ~ {Tags:["wpl_npc","wpl_who_${job}"],PersistenceRequired:1b,` +
   `CustomName:'{"translate":"dune.errant.${job}","insertion":"dune:errants/${job}"}'}`
 
 // called by opsPlaces (dune_ops.js); false: the place is drawn as if this file did not exist
@@ -25,6 +35,10 @@ function wplPlace(s, places, name, from, run, dim) {
   if (!at) return false
   let start = stpStart(s, w.find, at)
   if (!start) return false
+  if (WPL_CACHES[w.spot]) at.spots = WPL_CACHES[w.spot].map(l => {
+    let c = stpAt(start, l[0], l[2])
+    return [c[0], start.box[1] + l[1], c[1]]
+  })
   stpMove(at, start, WPL_SPOTS[w.spot])
   let away = Math.hypot(at.x - from.x, at.z - from.z)
   if (away < w.min || away > w.max) return false
@@ -36,15 +50,39 @@ function wplPlace(s, places, name, from, run, dim) {
   return true
 }
 
+// called by opsCaches (dune_ops.js): one of the floors of the place still free, or null and the barrel is put as before
+function wplSpot(at, taken) {
+  // nor where the lantern goes (opsLantern), two blocks off the point whichever way the building is turned
+  let free = (at.spots || []).filter(c => !taken.some(t => t[0] == c[0] && t[2] == c[2]) && !(Math.abs(c[0] - at.x) == 2 && Math.abs(c[2] - at.z) == 2))
+  return free.length ? free[Math.floor(Math.random() * free.length)].slice() : null
+}
+
+// the keep of Gammu while e5_keep is played there: its people are neither targets nor a help for nothing. They are not
+// woken, and those woken before the mission go back to being markers until it is over
+function wplHeld(s, p) {
+  let run = opsLoad(s).run
+  let at = run && run.state == 'run' && run.id == 'e5_keep' && run.places ? run.places.e5_keep : null
+  if (!at || !at.spots || String(p.level.dimension) != at.dim || Math.hypot(p.x - at.x, p.z - at.z) > 112) return false
+  WPL_JOBS.concat(['guard']).forEach(job => {
+    let there = `execute in ${at.dim} positioned ${at.x} ${at.spots[0][1]} ${at.z} as @e[tag=wpl_who_${job},distance=..96] at @s run `
+    s.runCommandSilent(`${there}summon minecraft:marker ~ ~ ~ {Tags:["wpl","wpl_${job}"]}`)
+    s.runCommandSilent(`${there}kill @s`)
+  })
+  return true
+}
+
 function wplWake(s, p) {
+  const held = wplHeld(s, p)
   const at = `execute at ${p.username} as @e[type=marker,distance=..48,tag=`
   if (!resultat(s, `${at}wpl,limit=1] if entity @s`)) return
   const once = (tag, cmd) => {
     s.runCommandSilent(`${at}${tag}] at @s run ${cmd}`)
     s.runCommandSilent(`${at}${tag}] at @s run kill @s`)
   }
-  WPL_JOBS.forEach(job => once('wpl_' + job, WPL_SPEAKER(job)))
-  once('wpl_guard', garde('atreides', '~ ~ ~', '', Math.random() < 0.5))
+  if (!held) {
+    WPL_JOBS.forEach(job => once('wpl_' + job, WPL_SPEAKER(job)))
+    once('wpl_guard', garde('atreides', '~ ~ ~', ',"wpl_who_guard"', Math.random() < 0.5))
+  }
 
   const near = (tag, d) => resultat(s, `execute at ${p.username} if entity @e[type=marker,tag=${tag},distance=..${d}]`)
   WPL_SEEN.forEach(l => {

@@ -173,11 +173,12 @@ function boot(world, defect) {
         opsSteps: (run) => run.steps,
         opsFind: (s, name, x, z, dim) => { const f = world.found[name]; return f ? { dim: dim || 'a', x: f[0], z: f[1] } : null; },
         stpStart: () => (world.old ? null : { box: [0, 0, 0, 99, 40, 99], rot: 0 }),
-        resultat: (s, cmd) => (world.near.some((t) => cmd.includes(`tag=${t},`)) ? 1 : 0)
+        resultat: (s, cmd) => (world.near.some((t) => cmd.includes(`tag=${t},`)) ? 1 : 0),
+        opsLoad: () => ({ run: world.run || null })
     };
     vm.createContext(box);
     vm.runInContext([...places, cut(ops, 'opsAround'), cut(ops, 'opsPlaces'), cut(stp, 'stpAt'), cut(stp, 'stpMove'), wpl].join('\n') +
-        '\n;globalThis.out = { opsPlaces, wplWake, OPS_PLACES };', box);
+        '\n;globalThis.out = { opsPlaces, wplWake, wplSpot, OPS_PLACES };', box);
     return box.out;
 }
 const level = { getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:erg' }) };
@@ -233,6 +234,72 @@ check(v.commands.filter((c) => c.startsWith('give P')).length === 2, 'the reward
 v = visit(['wpl', 'wpl_chamber'], {}, ['p.persistentData.wplChamber = 1', '']);
 check(v.commands.filter((c) => c.startsWith('give P')).length === 4, 'planted defect (reward given again) not caught');
 for (const j of jobs) check(v.commands.some((c) => c.includes(`dune.errant.${j}`)), `${j}: never woken`);
+
+// ---------- the barrels of a mission ----------
+// every step of the stories that puts barrels on the square, the bridge or in the keep
+const STEPS = fs.readdirSync(path.join(KUBE, 'server_scripts')).filter((f) => /^dune_story.*\.js$/.test(f)).flatMap((f) =>
+    [...SCRIPT(f).matchAll(/opsStep\('(\w+)', '(carry|use|search)', '(e4_onn|e4_bridge|e5_keep)', [^{\n]*(\{[^}\n]*\})/g)].map((m) => {
+        const n = (key) => Number((m[4].match(new RegExp(`${key}: (\\d+)`)) || [])[1] || 0);
+        return { id: m[1], kind: m[2], place: m[3], caches: n('caches'), loads: n('loads'), spread: n('spread') };
+    }));
+check(['e4_onn', 'e4_bridge', 'e5_keep'].every((pl) => STEPS.some((st) => st.place === pl)), 'no step with barrels was read for one of the places');
+// the barrels as opsCaches puts them, on the template of the place laid at 0 0 0: its height map is the top block of each column
+function barrels(step, n, seed, defect) {
+    const tpl = T[step.place === 'e5_keep' ? 'wpl_gammu_keep' : 'wpl_onn_square'];
+    let ops = SCRIPT('dune_ops.js');
+    if (defect) { check(ops.includes(defect[0]), `defect not found: ${defect[0]}`); ops = ops.replace(defect[0], () => defect[1]); }
+    const cut = (name) => { const a = ops.indexOf(`function ${name}(`); return ops.slice(a, ops.indexOf('\n}\n', a) + 3); };
+    let r = seed;
+    const random = () => (r = (r * 16807) % 2147483647) / 2147483647;
+    const high = (s, at, x, z) => { for (let y = 60; y >= 0; y--) if (solid(tpl, `${x},${y},${z}`)) return y + 1; return 0; };
+    const put = [];
+    const box = {
+        Math: Object.assign(Object.create(Math), { random }), opsMem: { clock: 0 }, TJ: () => '', opsHigh: high, opsLoaded: () => true,
+        opsNow: () => null, opsClearMarks: () => {}, opsClear: () => {}, opsLantern: () => {}, opsUnmark: () => {},
+        opsPut: (s, run, dim, x, y, z) => put.push([x, y, z]), opsMarkCount: (run, st) => (st.kind === 'carry' ? Math.ceil(st.loads * n) : st.caches),
+        opsBlockId: (s, dim, x, y, z) => tpl.blocks.get(`${x},${y},${z}`)
+    };
+    vm.createContext(box);
+    vm.runInContext(`${cut('opsSpot')}\n${cut('opsCaches')}\n` +
+        `${WPL.slice(WPL.indexOf('function wplSpot('), WPL.indexOf('\n}\n', WPL.indexOf('function wplSpot(')) + 3)}\nglobalThis.opsCaches = opsCaches;`, box);
+    const q = before({ found, old: false, near: [] }, step.place === 'e5_keep' ? 'e5_keep' : 'e4_order', step.place);
+    // the building laid at 0 0 0: the point and its floors are those of the template
+    box.opsCaches({ getLevel: () => ({ getBlock: (x, y, z) => ({ id: tpl.blocks.get(`${x},${y},${z}`) || 'minecraft:air' }) }) }, {}, step, q);
+    return { put, tpl, q };
+}
+// a barrel stands on a block that is not water, and takes the place of nothing
+const badly = (step, b) => b.put.filter(([x, y, z]) => !solid(b.tpl, `${x},${y - 1},${z}`) ||
+    b.tpl.blocks.get(`${x},${y - 1},${z}`) === 'minecraft:water' || solid(b.tpl, `${x},${y},${z}`) || (Math.abs(x - b.q.x) === 2 && Math.abs(z - b.q.z) === 2));
+for (const step of STEPS) for (let seed = 1; seed <= 40; seed++) {
+    const b = barrels(step, 2, seed);
+    const wrong = badly(step, b);
+    check(!wrong.length && new Set(b.put.map((c) => c.join())).size === b.put.length, `${step.place} ${step.id} (seed ${seed}): barrel over nothing, over the river or two in one at ${wrong[0]}`);
+}
+const loose = STEPS.filter((st) => st.place === 'e4_bridge').some((st) => [1, 2, 3, 4, 5, 6, 7, 8].some((seed) =>
+    badly(st, barrels(st, 2, seed, ["typeof wplSpot == 'function' ? wplSpot(at, run.caches.at) : null", 'null'])).length));
+check(loose, 'planted defect (barrels of the bridge left free) not caught');
+
+// ---------- the people of the keep while e5_keep is played there ----------
+const held = { dim: 'giedi', x: 0, z: 0, spots: [[0, 8, 0]] };
+const inKeep = (runNow, defect) => {
+    const who = { ...player(), level: { dimension: 'giedi' } }, game = { ...server, commands: [] };
+    boot({ found: {}, near: ['wpl'], run: runNow }, defect).wplWake(game, who);
+    return game.commands;
+};
+const mission = { id: 'e5_keep', state: 'run', places: { e5_keep: held } };
+let cmds = inKeep(mission);
+check(!cmds.some((c) => /run guard$|run summon dune_creatures/.test(c)), 'e5_keep: people of the fort are woken during the mission');
+for (const j of ['guard', ...jobs]) {
+    check(cmds.some((c) => c.includes(`tag=wpl_who_${j},`) && c.endsWith('run kill @s')), `e5_keep: ${j} already awake is not taken away`);
+    check(cmds.some((c) => c.includes(`tag=wpl_who_${j},`) && c.includes(`"wpl_${j}"`)), `e5_keep: ${j} leaves no marker to come back`);
+}
+for (const [what, runNow] of [['no mission', null], ['another mission', { ...mission, id: 'r6_watch' }], ['mission over', { ...mission, state: 'won' }],
+    ['a world without the fort', { ...mission, places: { e5_keep: { dim: 'giedi', x: 0, z: 0 } } }]]) {
+    cmds = inKeep(runNow);
+    check(cmds.some((c) => c.includes('run guard')) && !cmds.some((c) => c.includes('wpl_who_guard,')), `${what}: the guards of the fort are not woken`);
+}
+cmds = inKeep(mission, ['if (!held) {', 'if (true) {']);
+check(cmds.some((c) => c.includes('run guard')), 'planted defect (guards woken during the mission) not caught');
 
 console.log(`${done} checks, ${bad} problem(s)`);
 process.exit(bad ? 1 : 0);

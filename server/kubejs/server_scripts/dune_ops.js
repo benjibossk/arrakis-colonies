@@ -336,10 +336,10 @@ function opsCaches(s, run, step, at) {
   opsClearMarks(s, run)
   run.caches = { step: step.id, dim: at.dim, at: [] }
   for (let i = 0; i < opsMarkCount(run, step); i++) {
-    let spot = null
-    if (step.spread) {
+    let spot = typeof wplSpot == 'function' ? wplSpot(at, run.caches.at) : null // dune_wikiplaces.js
+    if (!spot && step.spread) {
       spot = opsSpot(s, at, step.spread, run.caches.at)
-    } else {
+    } else if (!spot) {
       let o = step.kind == 'carry' ? [(i % 4) * 2, Math.floor(i / 4) * -2] : [[0, 0], [5, 2], [-3, 5]][i % 3]
       spot = [at.x + o[0], opsHigh(s, at, at.x + o[0], at.z + o[1]), at.z + o[1]]
     }
