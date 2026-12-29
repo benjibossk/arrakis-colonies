@@ -355,10 +355,15 @@ function restarted(defect) {
   fake.kill(t.w, t.api, t.foes()[0]); t.sec(2)
   const left = t.run().fight
   t.restart()
+  t.w.unlisted = true; t.sec(2); t.w.unlisted = false
   t.sec(3)
   assert.strictEqual(t.foes().length, left, 'after a restart: ' + t.foes().length + ' smugglers for ' + left)
+  // the last ones fall outside, after a chase
+  const before = t.p.paid || 0
+  t.p.x = t.run().site.x0 - 30
   t.foes().slice().forEach(en => fake.kill(t.w, t.api, en)); t.sec(2)
   assert(t.run().ended)
+  assert(t.p.paid > before, 'no pay for a fight won outside')
   // a restart while the place is being taken back
   t.away(); t.step(30); assert(t.run().gone && t.blocks() > 0)
   t.restart()
@@ -483,7 +488,9 @@ const G = 'dune_lostsietch.js'
   ['the first that fits is taken', 'if (found.site) run.best = found', 'if (found.site) { run.best = found; run.n = LSI.looks }', dunes],
   ['built in one tick', 'n < LSI.put && run.built', 'run.built', d => wayOf('dry', d)],
   ['nothing protected', 'if (e.server && lsiOwn(', 'if (false && lsiOwn(', d => wayOf('dry', d)],
-  ['old smugglers kept', "if (tags.contains('lsifoe') && !(lsiMem.coming && tags.contains(lsiMem.coming))) e.cancel()", '', restarted],
+  ['old smugglers kept', '  else e.cancel()', '', restarted],
+  ['looked for in the level', 'let en = lsiMem.came', 'let en = s.getLevel(run.dim).getEntities().find(o => o.getTags().contains(mark))', restarted],
+  ['no pay outside', 'lsiInSite(run.site, q.x, q.z, 40)', 'lsiInSite(run.site, q.x, q.z, 8)', restarted],
   ['said from anywhere', "if (!lsiAtCouncil(run, p)) { lsiNo(p, 'council'); return }", '', d => wayOf('dry', d)],
   ['the store always open', "if (draw.fate == 'raid') lsiOpen", 'lsiOpen', d => wayOf('dry', d)],
   ['nothing taken back', 'if (run.cur < 0 && !run.late.length) {', 'if (true) {', lostWay]

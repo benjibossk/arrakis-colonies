@@ -91,7 +91,7 @@ function boot(w, files, names, extra) {
     getChunkSource: () => source,
     dimension, isLoaded: p => w.loaded(p.x, p.z), getBlock: blockAt, getUncachedNoiseBiome: () => ({ getRegisteredName: () => 'dune:erg' }),
     getHeight(m, x, z) { if (!w.loaded(x, z)) { w.blind = (w.blind || 0) + 1; return -64 } let y = w.ground(x, z); while (w.blocks[key(x, y, z)] && !w.blocks[key(x, y, z)].soft && w.blocks[key(x, y, z)].id != 'minecraft:short_grass') y++; return y },
-    getEntities() { w.walks++; return w.entities.slice() }
+    getEntities() { w.walks++; return w.unlisted ? [] : w.entities.slice() }  // unlisted: just after a restart
   }
   const join = en => {
     let stop = false
