@@ -214,9 +214,9 @@ ItemEvents.rightClicked('dune:sapho', e => {
 // ---------- the state of the war ----------
 // The price of spice and its reason
 function warMarketLines(st) {
-  const m = warMarket(st), pr = WAR_PRICES[m.state]
+  const m = warMarket(st), pr = typeof ltwPrice == 'function' ? ltwPrice(m.state) : WAR_PRICES[m.state] // dune_latewar.js
   return [TR('war.market.' + m.state, warHouse(m.house), m.share, m.total).color(m.state == 'dear' ? 'gold' : m.state == 'cheap' ? 'aqua' : 'yellow'),
-    TR('war.market.rate', pr.sell, pr.buy).color('gray')]
+    TR('war.market.rate', pr.sell, pr.buy).color('gray')].concat(pr.sell != WAR_PRICES[m.state].sell ? [TR('ltw.tanks.market').color('gray')] : [])
 }
 const warBoardButton = () => dvButton('war.button.worlds', 'aqua', '/dune_war worlds')
 
