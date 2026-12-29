@@ -30,7 +30,7 @@ const CSE_TRACE_BLOCKS = ['minecraft:lectern', 'minecraft:barrel', 'minecraft:co
 const CSE_PEOPLE = [0, 1, 2, 3, 4, 5].map(i => [2 + 3 * i, 2])
 const CSE_TRACES = [0, 1, 2, 3, 4, 5].map(i => [2 + 3 * i, 9])
 const CSE_POSTS = [[1, 14], [9, 14], [17, 14]]
-const cseMem = { keys: null, defs: null }
+const cseMem = { keys: null, defs: null, coming: false }
 
 function cseLoad(s) {
   let st = null
@@ -365,9 +365,11 @@ function cseStrike(s, p, smoke) {
   let camp = st.camps[run.owner]
   run.hunt.smoke = !!smoke
   let hp = Math.round(asnHealth(cseHere(s, run).length) * (camp.soft ? 0.75 : 1) * (camp.forms ? frmStrike(camp, !!smoke) : 1))
+  cseMem.coming = true
   opsCmd(s, run.dim, `summon ${DUEL_TYPE} ${run.x0 + 9.5} ${run.ys[3]} ${run.z0 + 4.5} ` +
     `{CustomName:'{"translate":"dune.case.captain","color":"dark_red","insertion":"dune:${cseFoe(camp)}/knight"}',CustomNameVisible:1b,Tags:["cse_cap","cse${run.num}","${CSE_SESSION}"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",` +
     `HandItems:[{id:"dune:lame_${cseFoe(camp)}",count:1},{}],HandDropChances:[0f,0f],Health:${hp}f,attributes:[${attribut('minecraft:generic.max_health', hp)},${attribut('minecraft:generic.armor', 8)},${attribut('minecolonies:mc_mob_damage', 6)}]}`)
+  cseMem.coming = false
   cseSave(s, st)
   if (smoke) {
     opsCmd(s, run.dim, `particle minecraft:campfire_signal_smoke ${run.x0 + 9.5} ${run.ys[3] + 1} ${run.z0 + 4.5} 6 1.5 4 0.01 160 force`)
@@ -375,6 +377,11 @@ function cseStrike(s, p, smoke) {
   } else cseSay(s, run, TR('case.hunt.begin', String(CSE_FLEE)).color('red'))
 }
 const cseCaptain = (s, run) => s.getLevel(run.dim).getEntities().find(en => en.getTags().contains('cse_cap') == true && en.getTags().contains('cse' + run.num) == true && en.getTags().contains(CSE_SESSION) == true && en.isAlive())
+// a captain who left with his chunk has lost his fight: he does not come back beside the one struck again
+// (the type is written out: dune_duel.js, which names it, loads after this script)
+EntityEvents.spawned('minecolonies:camppirate', e => {
+  if (e.entity.getTags().contains('cse_cap') == true && !cseMem.coming) e.cancel()
+})
 // one second of a fight: the ways out, the poison he does not feel, his death
 function cseFight(s, st, run) {
   let here = cseHere(s, run), captain = cseCaptain(s, run)

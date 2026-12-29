@@ -20,6 +20,7 @@ const TL_HOUSES = ['fremen', 'atreides', 'harkonnen', 'corrino', 'smugglers', 'b
 
 const tlDancers = {}  // player uuid -> encounter
 const tlGholas = {}   // player uuid -> id of the waiting figure
+let tlComing = false  // true while a figure is being summoned
 const tlRetry = {}    // player uuid -> tick before which the ghola does not come back
 
 const tlDay = server => Math.floor(Number(server.overworld().time) / 24000) + 1
@@ -32,10 +33,12 @@ const tlAtPort = p => dvAtTerminal(p.server, p, TL.reach)
 // A person of the pack who only stands there. A villager's body: a raider of MineColonies strikes even with NoAI
 function tlSummon(server, p, name, look, spot, mark) {
   const yaw = Math.atan2(spot.x - p.x, p.z - spot.z) * 180 / Math.PI   // facing the player
+  tlComing = true
   server.runCommandSilent(`execute in ${p.level.dimension} run summon minecraft:villager ${spot.x} ${spot.y} ${spot.z} ` +
     `{CustomName:'{"translate":"${name}","color":"yellow","insertion":"dune:${look}"}',CustomNameVisible:1b,` +
     `Tags:["dune_tl","${TL_SESSION}","${mark}"],Rotation:[${yaw.toFixed(1)}f,0f],PersistenceRequired:1b,NoAI:1b,Invulnerable:1b,Silent:1b,` +
     `DeathLootTable:"minecraft:empty"}`)
+  tlComing = false
   return p.level.getEntities().find(en => en.tags.contains(mark)) || null
 }
 function tlRemove(server, tag) {
@@ -269,18 +272,22 @@ ServerEvents.tick(e => {
 })
 
 // figures left by a restart, a reload of the scripts, or an unloaded port
+function tlLive(en) {
+  let live = false
+  if (en.tags.contains(TL_SESSION)) {
+    Object.keys(tlDancers).forEach(id => { if (en.tags.contains('tl_dancer_' + id)) live = true })
+    Object.keys(tlGholas).forEach(id => { if (en.tags.contains('tl_ghola_' + id) && tlGholas[id].uuid === String(en.uuid)) live = true })
+  }
+  return live
+}
+// a figure whose scene ended while its chunk was asleep does not come back beside the next one
+EntityEvents.spawned('minecraft:villager', e => {
+  if (e.entity.tags.contains('dune_tl') && !tlComing && !tlLive(e.entity)) e.cancel()
+})
 function tlSweep(server) {
   server.getAllLevels().forEach(level => {
     const old = []
-    level.getAllEntities().forEach(en => {
-      if (!en.tags.contains('dune_tl')) return
-      let live = false
-      if (en.tags.contains(TL_SESSION)) {
-        Object.keys(tlDancers).forEach(id => { if (en.tags.contains('tl_dancer_' + id)) live = true })
-        Object.keys(tlGholas).forEach(id => { if (en.tags.contains('tl_ghola_' + id)) live = true })
-      }
-      if (!live) old.push(en)
-    })
+    level.getAllEntities().forEach(en => { if (en.tags.contains('dune_tl') && !tlLive(en)) old.push(en) })
     old.forEach(en => en.discard())
   })
 }

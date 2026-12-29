@@ -128,6 +128,14 @@ function play(defect) {
   assert.strictEqual(run().hunt.posts.length, g.caseGuards(camp()))
   g.cseStrike(s, p)
   assert.strictEqual(tagged(w, 'cse_cap').length, 1)
+  // his chunk is unloaded: to be struck again, and the one who slept does not come back beside the new one
+  const asleep = tagged(w, 'cse_cap')[0]
+  w.entities = w.entities.filter(e => e !== asleep); asleep.alive = false
+  seconds(w, api, 1)
+  assert(!run().fight && told('case.hunt.again'), 'a fight without a captain')
+  g.cseStrike(s, p)
+  api.join(asleep)
+  assert.strictEqual(tagged(w, 'cse_cap').length, 1, 'two captains after an unloaded chunk')
   p.x += 30
   seconds(w, api, 25)
   assert(told('case.hunt.flee') && camp(), 'two ways open: gone, the campaign kept')
@@ -514,6 +522,7 @@ const way = x => paths.filter(q => q[0] == x)[0]
 ;[['paid twice', 'cseReward = (s, st, players, key, solari) => players.forEach(q => s.runCommandSilent(`give ${q.username} dune:solari ${solari || 0}`))'],
   ['any block taken back', "cseTake = (s, m) => { if (!opsLoaded(s, { dim: m[0], x: m[1], z: m[3] })) return false; opsCmd(s, m[0], `setblock ${m[1]} ${m[2]} ${m[3]} minecraft:air`); return true }"],
   ['people left behind', 'cseSweep = () => {}'],
+  ['a captain who slept comes back', "Object.defineProperty(cseMem, 'coming', { get: () => true, set: () => {} })"],
   ['a trace read from afar', 'cseBy = () => true']
 ].forEach(d => assert.throws(() => play(d[1]), assert.AssertionError, 'not noticed: ' + d[0]))
 ;[['a move never played', 'asnStart = () => false'],

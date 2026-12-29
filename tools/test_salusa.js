@@ -263,6 +263,11 @@ function game(defect) {
   // Sardaukar: covered while together, one drawn out by the rack
   home(); p.told = []; g.slsTest(s, p, 13); sec(1)
   assert.strictEqual(foes().length, 3)
+  // their ground is unloaded: others are called, and the first ones do not come back beside them
+  const asleep = foes()
+  w.entities = w.entities.filter(e => asleep.indexOf(e) < 0); asleep.forEach(en => { en.alive = false })
+  sec(2); assert(run() && foes().length == 3, 'the guardian is not called again: ' + foes().length)
+  asleep.forEach(en => api.join(en)); assert.strictEqual(foes().length, 3, 'two guardians after an unloaded chunk')
   let men = foes()
   men.forEach(en => assert.strictEqual(hurt(en, p, 8), 0, 'a blow through three'))
   assert(told(p, 'salusa.covered'))
@@ -470,7 +475,8 @@ const DEFECTS = [
   ['paid for ever', G, "if (book.runs <= SLS.counted) pay", "if (true) pay"],
   ['a test pays', G, "if (!run.test) {", "if (true) {"],
   // (two guards hold this one: the sweep and the refusal at the door)
-  ['foes twice after a restart', G, "slsSweep(s, st, run.dim)\n", "\n", "tags.contains(SLS_SESSION) != true) e.cancel()", "false) e.cancel()"],
+  ['foes twice after a restart', G, "slsSweep(s, st, run.dim)\n", "\n", "!slsMem.coming) e.cancel()", "false) e.cancel()"],
+  ['foes twice after an unloaded chunk', G, "!slsMem.coming) e.cancel()", "e.entity.getTags().contains(SLS_SESSION) != true) e.cancel()"],
   ['the dead stay dead', G, "p.setHealth(p.getMaxHealth())\n  p.teleportTo", "p.teleportTo"],
   ['claimed ground is built on', G, "free = crsFree(", "free = true || crsFree("],
   ['the wall follows the ground', G, "if (piece == 'wall') slsLevelWall(leg, put)", ""],

@@ -508,8 +508,16 @@ A.DRD_ROUND.forEach(place => A.DRD_PLACES[place].aims.forEach(aim => {
   T = begin('bunker', 'steal'); win(T); assert(T.W.cmds.some(c => /minecraft:slowness/.test(c)), 'the load weighs')
   T.W.fire('death', { entity: T.ana, server: T.W.s }, 1)
   assert(!T.data.run.copied && A.drdNow(T.data.run).id == 'chest')
+  // a man asleep in an unloaded chunk is replaced: back with his chunk, he does not stand beside the other one
+  T = begin('tower', 'free')
+  const twin = id => {
+    const W = T.W, asleep = W.find(id), count = () => W.ents.filter(x => x.getTags().contains('drg_' + id)).length
+    W.ents = W.ents.filter(x => x != asleep); W.second(2); assert.strictEqual(count(), 1, id + ' is not replaced')
+    W.ents.push(asleep); W.second(2); assert.strictEqual(count(), 1, id + ' is there twice')
+  }
+  twin('officer')
   // the companion waits, and the raid is not over without him
-  T = begin('tower', 'free'); win(T)
+  win(T); twin('escort')
   const en = T.W.find('escort')
   T.W.fire('entityInteracted', { player: T.ana, server: T.W.s, hand: 'MAIN_HAND', target: en }); assert(T.data.run.wait)
   leave(T, T.ana); assert(T.data.run && T.data.run.wait)
