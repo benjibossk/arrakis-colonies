@@ -8313,7 +8313,7 @@
   "dune.sge.army.sappers": "zapadores",
   "dune.sge.doctrine.mass": "Masa a pie: no rompen muros, buscan la entrada. Haz ese camino largo y vigilado.",
   "dune.sge.doctrine.sappers": "Zapadores: algunos llevan cargas y abren el muro que les estorba. Construye grueso y detén a los portadores.",
-  "dune.sge.heart": "Protege el centro, marcado en verde. Cae si lo ocupan solos %s segundos. Deja una entrada de dos bloques de alto.",
+  "dune.sge.heart": "Protege el centro, marcado en verde. Cae cuando os hayan superado en número allí durante %s segundos en total. Deja una entrada de dos bloques de alto.",
   "dune.sge.state": "Bloques: %1$s de %2$s. Guardias: %3$s de %4$s.",
   "dune.sge.whose": "Este terreno es de %s. Puedes construir y luchar en él.",
   "dune.sge.post": "Un guardia estará aquí durante el asalto: %1$s de %2$s.",

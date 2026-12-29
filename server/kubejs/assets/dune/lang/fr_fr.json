@@ -8313,7 +8313,7 @@
   "dune.sge.army.sappers": "sapeurs",
   "dune.sge.doctrine.mass": "Masse à pied : ils ne cassent pas les murs, ils cherchent l'entrée. Rendez ce chemin long et surveillé.",
   "dune.sge.doctrine.sappers": "Sapeurs : certains portent des charges et ouvrent le mur qui les gêne. Bâtissez épais et arrêtez les porteurs.",
-  "dune.sge.heart": "Protégez le milieu, marqué en vert. Il tombe s'ils le tiennent seuls %s secondes. Laissez une entrée haute de deux blocs.",
+  "dune.sge.heart": "Protégez le milieu, marqué en vert. Il tombe s'ils y sont plus nombreux que vous pendant %s secondes au total. Laissez une entrée haute de deux blocs.",
   "dune.sge.state": "Blocs : %1$s sur %2$s. Gardes : %3$s sur %4$s.",
   "dune.sge.whose": "Ce terrain est tenu par %s. Vous pouvez y bâtir et y combattre.",
   "dune.sge.post": "Un garde se tiendra ici pendant l'assaut : %1$s sur %2$s.",

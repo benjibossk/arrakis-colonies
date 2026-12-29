@@ -268,7 +268,7 @@ function game(defect) {
 const wrongOf = t => ['dry', 'raid', 'smugglers'].filter(f => f != t.draw().fate)
 
 // the whole way, for each fate, two walkers
-// worm: the worm takes the whole band; else it takes the first one only
+// worm: the worm takes the whole band ('thrown': it hits, and the fall kills; 'late': the fall comes long after); else the first one only
 function wayOf(fate, defect, worm) {
   const t = game(defect), g = t.g
   g.lsiGo(t.s, t.p); assert(t.told(t.p, 'lsi.no.closed') && !t.run())
@@ -308,7 +308,12 @@ function wayOf(fate, defect, worm) {
     assert(t.id(exit) != 'minecraft:air', 'the way out opens before the fight')
     fake.kill(t.w, t.api, t.foes()[0], 'worm'); t.sec(2)
     assert.strictEqual(t.run().fight, t.g.lsiFoeCount(2) - 1, 'a dead one comes back')
-    t.foes().slice().forEach(en => fake.kill(t.w, t.api, en, worm ? 'worm' : 'player')); t.sec(2)
+    if (worm == 'thrown' || worm == 'late') t.foes().forEach(en => {
+      en.server = t.s
+      ;(t.api.on['EntityEvents.beforeHurt'] || []).filter(a => a[0] == en.type).forEach(a => a[1]({ entity: en, source: { getType: () => 'worm' } }))
+    })
+    const late = worm == 'late'; if (late) { t.sec(12); worm = false }
+    t.foes().slice().forEach(en => fake.kill(t.w, t.api, en, worm == 'thrown' || late ? 'fall' : worm ? 'worm' : 'player')); t.sec(2)
     assert(!t.foes().length)
     assert(t.told(t.p, worm ? 'f30.lsi.eaten' : 'lsi.cleared'), 'who took the smugglers')
     assert(!t.told(t.p, worm ? 'lsi.cleared' : 'f30.lsi.eaten'), 'who took the smugglers')
@@ -512,10 +517,11 @@ function dunes(defect) {
 }
 
 ;['dry', 'raid', 'smugglers'].forEach(f => wayOf(f))
-wayOf('smugglers', null, true); lostWay(); restarted(); faraway(); ground(); ends(); dunes()
+wayOf('smugglers', null, true); wayOf('smugglers', null, 'thrown'); wayOf('smugglers', null, 'late'); lostWay(); restarted(); faraway(); ground(); ends(); dunes()
 assert.throws(() => dunes(['dune_lostsietch_engine.js', 'slope: 11,', 'slope: 2,']), undefined, 'the old rule passes the dunes')
 const G = 'dune_lostsietch.js'
 ;[['the worm taken for a win', "run.eaten >= lsiFoeCount(run.n_team)", 'false', d => wayOf('smugglers', d, true)],
+  ['thrown by the worm forgotten', "how == 'fall'", 'false', d => wayOf('smugglers', d, 'thrown')],
   ['built over what is there', 'if (CRS_AIR.indexOf(opsBlockId(s, run.dim, b[0], b[1], b[2])) < 0) { run.skip.push(run.built); continue }', '', ground],
   ['built on a floor', 'if (!LSI_GROUND.test(under) || LSI_WORKED.test(under))', 'if (false)', ground],
   ['quartz anywhere', "== 'dune:salt_flats'", "!= ''", ground],
