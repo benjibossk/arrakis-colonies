@@ -304,6 +304,58 @@ def sand_watcher(r):   # stillsuit under a jubba: the very boxes of the player (
     H.nez(r, P['fr']); tenue_jubba.porteur(r)
 GENS['sand_watcher'] = (sand_watcher, 'fr', 'garde', 1, 0)
 
+# The Keep of the Chapterhouse (tools/place_chk.py): three people of our own, named in no book. Cold slate cloth of the Keep,
+# the archivist with a scroll case, the orchard keeper with a basket and shears, the gate guard helmeted with a long staff.
+MAT.update(ck_ardoise='3f4a57', ck_ardoise2='2c3440', ck_lin='b7ad97', ck_cuir='6b4a2f', ck_cuir2='4a3220', ck_osier='a8834a', ck_osier2='7d5f33',
+  ck_feuille='6d7d44', ck_fer='8b9299', ck_noir='14161a')
+P.update(ck=dict(a='ck_ardoise', b='ck_ardoise2', c='ck_cuir', m='ck_fer', s='ck_noir', l='lueur_b', t='ck_lin', p='peau_c', n='ck_cuir2'))
+def chk_manteau(r, m, bord, bas=10.4):
+    r.b('body', -4.3, .2, -2.7, 8.6, 9.6, .6, m); r.b('body', -4.3, .2, 2.1, 8.6, 9.6, .6, m)
+    r.lr('body', -4.6, 9.6, -2.9, 4.3, bas, .9, m, anim='pan', force=.35, piv=(-2.4, 9.6, -2.6), bord=bord)
+    r.b('body', -4.6, 9.6, 2.2, 9.2, bas + .2, .9, m, (3, 0, 0), (0, 9.6, 2.6), 'cape', bord=bord)
+def chk_archivist(r):
+    p = P['ck']; H.nez(r, p); H.oreilles(r, p); T.coupe(r, 1, 'hr_gris'); capuche(r, p['a'], p['b'])
+    chk_manteau(r, p['a'], p['b'], 11.6); H.cotes(r, p['a'], 9.6, p['b']); robe(r, p['a'], p['b'])
+    r.lr('right_arm', -3.45, -2.5, -2.45, 4.9, 9.4, 4.9, p['a']); r.lr('right_arm', -3.9, 4.4, -3, 5.8, 4.2, 6, p['a'], bord=p['t'])
+    r.b('body', -3.8, -.8, -3.2, 7.6, 2.2, .7, p['t']); r.b('body', -1.1, 1.2, -3.4, 2.2, 8.6, .6, p['t'], bord=p['c'])
+    r.b('body', -4.7, 8.4, -3, 9.4, 1.4, 6, p['c']); r.b('body', 4.4, 9, -1.4, 1.2, 4.6, 2.8, p['n'], (0, 0, -5))
+    # scroll case across the back, its strap over the chest, and the ends of the rolls
+    r.b('body', -1.6, -1.6, 3.4, 3.2, 13.4, 3, p['c'], (0, 0, 32), (0, 5, 4.6), bord=p['n'])
+    for x in (-1.3, .3): r.b('body', x, -3, 3.9, 1, 1.6, 1.4, p['t'], (0, 0, 32), (0, 5, 4.6))
+    r.b('body', -.6, -1, -3.7, 1.1, 11.6, .5, p['n'], (0, 0, 40), (0, 5, 0))
+def chk_gardener(r):
+    p = P['ck']; H.nez(r, p); H.oreilles(r, p); T.coupe(r, 0, 'cheveu')
+    # straw hat with a wide brim
+    r.b('head', -6.8, -8.9, -6.8, 13.6, .9, 13.6, 'ck_osier', bord='ck_osier2'); r.b('head', -4.6, -11.2, -4.6, 9.2, 2.4, 9.2, 'ck_osier'); r.b('head', -4.8, -9.6, -4.8, 9.6, .8, 9.6, p['a'])
+    r.b('body', -4.3, -.2, -2.7, 8.6, 9.4, .6, p['t']); r.b('body', -4.3, -.2, 2.1, 8.6, 9.4, .6, p['t'])
+    # leather apron with a pocket of seeds
+    r.b('body', -3.2, 1.6, -3.5, 6.4, 7.6, .7, p['c'], bord=p['n']); r.lr('body', -3.1, -.8, -3.1, .8, 2.6, .6, p['n'])
+    r.b('body', -4.7, 8.6, -3.1, 9.4, 1.4, 6.2, p['n']); r.b('body', -3.8, 10, -3.6, 7.6, 7.4, .8, p['c'], anim='pan', force=.3, piv=(0, 10, -3), bord=p['n'])
+    r.b('body', -2.4, 11.6, -4.3, 4.8, 3, .7, p['n']); r.b('body', -1.4, 11, -4.5, 1.2, 1, .8, 'ck_feuille')
+    # rolled sleeves, shears at the belt, high boots
+    r.lr('right_arm', -3.45, -2.5, -2.45, 4.9, 6, 4.9, p['t']); r.lr('right_arm', -3.7, 2.6, -2.7, 5.4, 1.6, 5.4, p['t'], bord=p['b'])
+    r.b('body', 4.5, 9.2, -.8, .6, 5.4, .7, p['m'], (0, 0, -8)); r.b('body', 4.5, 9.2, .3, .6, 5.4, .7, p['m'], (0, 0, 8)); r.b('body', 4.4, 8.4, -1, 1, 1.6, 2.2, p['n'])
+    r.lr('right_leg', -2.35, 5.4, -2.35, 4.7, 6.7, 4.7, p['b']); r.lr('right_leg', -2.55, 9.2, -2.8, 5.1, 2.9, 5.4, p['n'])
+    # wicker basket on the back, with cuttings above its rim
+    r.b('body', -3.6, .6, 3, 7.2, 8.4, 4.2, 'ck_osier', bord='ck_osier2'); r.b('body', -4, .2, 2.8, 8, 1.2, 4.8, 'ck_osier2')
+    for y in (3.2, 5.8): r.b('body', -3.75, y, 2.9, 7.5, .6, 4.45, 'ck_osier2')
+    for x, a, y in ((-2.8, -14, -3.2), (-.4, 4, -4.2), (1.8, 16, -2.6)): r.b('body', x, y, 4.6, .7, 4.2, .7, p['n'], (0, 0, a)); r.b('body', x - .7, y - .8, 4.2, 2.1, 1.6, 1.5, 'ck_feuille', (0, 0, a))
+    r.lr('body', -3.2, -.7, -3.2, .9, 2.4, .5, p['n'], (0, 0, -10))
+def chk_guard(r):
+    p = P['ck']
+    # closed helmet: flat crown, one long visor slit, chin guard and a low crest
+    r.b('head', -4.9, -9.2, -4.9, 9.8, 10, 9.8, p['a'], bord=p['b']); r.b('head', -4.2, -10, -4.2, 8.4, 1, 8.4, p['b']); r.b('head', -.7, -11.2, -4.4, 1.4, 1.4, 8.8, p['m'])
+    r.b('head', -3.8, -5.2, -5.4, 7.6, 1.1, .7, p['s']); r.b('head', -4.3, -6.2, -5.5, 8.6, 1, .8, p['m']); r.b('head', -2.2, -2.6, -5.5, 4.4, 3, .8, p['b'], bord=p['m'])
+    r.lr('head', -5.4, -5.6, -2, .7, 5.4, 4.4, p['b']); r.b('body', -3.8, -1.4, -3, 7.6, 1.8, 6, p['b'])
+    # short dark coat, pale sash, plated shoulders and forearms, tall boots
+    chk_manteau(r, p['b'], p['a'], 7.4); H.cotes(r, p['b'], 7, p['a'])
+    r.b('body', -3.6, 1.2, -3.4, 7.2, 5.4, .8, p['a'], bord=p['m']); r.b('body', -1.2, .4, -3.9, 2.2, 11.4, .6, p['c'], (0, 0, 40), (0, 5.6, 0)); r.b('body', -4.8, 8.2, -3.1, 9.6, 1.8, 6.2, p['c'], bord=p['n'])
+    r.lr('right_arm', -4.4, -3.2, -3, 5.6, 3, 6, p['a'], (0, 0, -8), bord=p['m']); r.lr('right_arm', -3.45, -.4, -2.45, 4.9, 6.4, 4.9, p['b']); r.lr('right_arm', -3.7, 5.6, -2.7, 5.4, 3.6, 5.4, p['a'], bord=p['m'])
+    r.lr('right_leg', -2.35, .2, -2.35, 4.7, 6, 4.7, p['b']); r.lr('right_leg', -2.55, 5.8, -2.8, 5.1, 6.3, 5.4, p['n'], bord=p['c'])
+    # the long staff held across the back
+    r.b('body', -.6, -9, 3.6, 1.2, 27, 1.2, p['c'], (0, 0, -24), (0, 5, 4.2)); r.b('body', -1, -10.6, 3.2, 2, 2.4, 2, p['m'], (0, 0, -24), (0, 5, 4.2)); r.b('body', -.9, 16.8, 3.3, 1.8, 1.8, 1.8, p['m'], (0, 0, -24), (0, 5, 4.2))
+GENS.update(chk_archivist=(chk_archivist, 'ck', 'civil', 0, 1), chk_gardener=(chk_gardener, 'ck', 'civil', 0, 0), chk_guard=(chk_guard, 'ck', 'garde', 0, 0))
+
 def job(nom): return nom.replace('_', '')  # the marker only accepts [a-z]+
 
 def peau(nom):

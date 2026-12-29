@@ -183,9 +183,9 @@ Heat is a separate setting, read when the server starts: `Temperature Difficulty
 
 ## Reporting a bug
 
-In game, type `/bug` followed by what happened, then click the link in chat. Your browser opens a new GitHub issue already filled in with your description, the pack, Minecraft and NeoForge versions, the dimension and the type of server. Read it, then submit it with your own GitHub account. `/bug coords <what happened>` also adds your position.
+Type `/bug` in game: it gives you the link to the [bug report form](https://github.com/benjibossk/arrakis-colonies/issues/new?template=bug.yml) on GitHub. Say what happened, how to make it happen again and which version of the pack you play.
 
-Issues are public: do not write names or personal data. The pack contains no GitHub token and sends nothing by itself.
+Issues are public: do not write names or personal data. The game writes no report and sends nothing by itself.
 
 No GitHub account? Tell us on [Discord](https://discord.gg/n4HpGjGFJe).
 
