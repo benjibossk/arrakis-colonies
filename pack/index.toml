@@ -19514,7 +19514,7 @@ hash = "2892ee453d68d6a33beb4f64b1382882a6fc2d65d4def4633f1ff2583545c6e9"
 
 [[files]]
 file = "kubejs/server_scripts/dune_giedi.js"
-hash = "66c6b06ab89600fa9ba72b56fb6f8b8dfe3654ad2d1b9f5266754bfd6ef99065"
+hash = "01bc07c37f007293e0e6b1e614ee8a20b911386843b876e5aa95a56a1037fa6d"
 
 [[files]]
 file = "kubejs/server_scripts/dune_giedi_engine.js"

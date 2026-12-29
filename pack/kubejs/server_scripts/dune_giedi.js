@@ -8,6 +8,8 @@ const GDI_DIM = 'dune:giedi_prime'
 const GDI_FREE = ['minecraft:air', 'minecraft:cave_air', 'minecraft:short_grass', 'minecraft:dead_bush', 'minecraft:fern']
 // the plains of Giedi Prime are grey and black concrete powder (tools/gen_planets.py)
 const GDI_NATURAL = /(sand|stone|dirt|grass_block|gravel|netherrack|basalt|blackstone|deepslate|terracotta|tuff|andesite|diorite|granite|calcite|mud|clay|ash|regolith|rock|soil|snow|ice|concrete_powder)$/
+// what the plains are strewn with (dead trees, slag, pipes, pylons: SCENERY of tools/gen_planets.py): a few are no building
+const GDI_STREWN = /:(acacia_log|coal_block|black_concrete|deepslate_bricks|polished_blackstone(_bricks|_slab|_wall)?|polished_deepslate|magma_block|redstone_block|hay_block|chain|campfire)$/
 // ground that was there before: not counted as the walls of a shelter
 const GDI_EARTH = /(:|_)(sand|stone|dirt|grass_block|gravel|deepslate)$/
 const GDI_SOIL = ['minecraft:dirt', 'minecraft:grass_block', 'minecraft:coarse_dirt', 'minecraft:rooted_dirt']
@@ -142,16 +144,19 @@ function gdiPlanGrowth(D) {
 // natural ground, fairly level, outside claims and colonies, far from the other districts; null: fine
 function gdiRefuse(s, st, key, dim, x, z) {
   if (Object.keys(st.d).some(k => k != key && st.d[k].dim == dim && Math.hypot(st.d[k].x - x, st.d[k].z - z) < GDI.apart)) return 'close'
-  let towns = crsTowns(s, dim), low = 999, high = -999, level = s.getLevel(dim)
+  let towns = crsTowns(s, dim), ground = [], strewn = 0, level = s.getLevel(dim)
   for (let i = -28; i <= 28; i += 14) for (let j = -28; j <= 28; j += 14) {
     let ax = x + i, az = z + j
     if (!opsLoaded(s, { dim: dim, x: ax, z: az })) return 'unloaded'
     if (!crsFree(s, dim, ax, az, towns)) return 'claimed'
     let y = Number(level.getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, ax, az))
-    if (!GDI_NATURAL.test(opsBlockId(s, dim, ax, y - 1, az))) return 'built'
-    low = Math.min(low, y); high = Math.max(high, y)
+    let id = opsBlockId(s, dim, ax, y - 1, az)
+    if (GDI_NATURAL.test(id)) ground.push(y)
+    else if (!GDI_STREWN.test(id) || ++strewn > 3) return 'built'
   }
-  return high - low > 7 ? 'uneven' : null
+  // every block follows the ground of its own column: two hollows and two rocks out of the 25 points do not matter
+  ground.sort((a, b) => a - b)
+  return ground[ground.length - 3] - ground[2] > 7 ? 'uneven' : null
 }
 function gdiSurveyNew(s, D) {
   D.seed = D.seed + 7
