@@ -12884,5 +12884,6 @@
   "dune.ltw.item.plasteel_ingot": "Plaststahlbarren",
   "dune.ltw.name.sisters": "Wache der Schwesternschaft",
   "dune.ltw.name.border": "Grenzstreife",
-  "dune.ltw.name.settler": "Geretteter Siedler"
+  "dune.ltw.name.settler": "Geretteter Siedler",
+  "dune.stc.storm": "Ein Sturm steht über Salusa: Darunter wird die Ranke nicht geschnitten. Kommt in etwa %s Min. wieder."
 }

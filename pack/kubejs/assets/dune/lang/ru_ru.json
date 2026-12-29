@@ -12884,5 +12884,6 @@
   "dune.ltw.item.plasteel_ingot": "слиток пластали",
   "dune.ltw.name.sisters": "Стража Ордена",
   "dune.ltw.name.border": "Пограничный патруль",
-  "dune.ltw.name.settler": "Спасённый поселенец"
+  "dune.ltw.name.settler": "Спасённый поселенец",
+  "dune.stc.storm": "Над Салусой буря: в грозу лозу не режут. Возвращайтесь примерно через %s мин."
 }

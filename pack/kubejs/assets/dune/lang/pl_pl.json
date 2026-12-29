@@ -12884,5 +12884,6 @@
   "dune.ltw.item.plasteel_ingot": "sztabka plastali",
   "dune.ltw.name.sisters": "Straż Zakonu",
   "dune.ltw.name.border": "Patrol pogranicza",
-  "dune.ltw.name.settler": "Ocalony osadnik"
+  "dune.ltw.name.settler": "Ocalony osadnik",
+  "dune.stc.storm": "Nad Salusą szaleje burza: pod nią pnącza się nie ścina. Wróćcie za około %s min."
 }

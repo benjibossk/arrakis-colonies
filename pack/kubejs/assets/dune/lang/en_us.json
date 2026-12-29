@@ -12884,5 +12884,6 @@
   "dune.ltw.item.plasteel_ingot": "plasteel ingot",
   "dune.ltw.name.sisters": "Sisterhood guard",
   "dune.ltw.name.border": "Border patrol",
-  "dune.ltw.name.settler": "Saved settler"
+  "dune.ltw.name.settler": "Saved settler",
+  "dune.stc.storm": "A storm is over Salusa: the vine is not cut under it. Come back in about %s min."
 }
