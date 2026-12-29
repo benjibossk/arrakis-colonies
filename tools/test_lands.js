@@ -198,6 +198,15 @@ HOUSES.forEach(house => Object.keys(R.LANDS_RULES).forEach(land => HOUSES.concat
   op.men = ['a', 'a']
   assert.deepStrictEqual({ ...R.landsRefund(op) }, {})
 }
+// a plan paid without muster orders never gives any back, whoever fights in the end
+{
+  const { op } = fresh('habbanya', 'pay', 'purse')
+  op.posts.forEach(o => { o.state = 'bought' })
+  op.alarm = 2
+  R.landsHunt(op, 'smuggler_trooper')
+  assert.strictEqual(op.men.length, 3)
+  assert.strictEqual(R.landsRefund(op).order, undefined, 'no muster order was paid')
+}
 // the three answers of a leader, acted on or left alone, and nothing hangs for ever
 ;['strike', 'offer', 'dig'].forEach(kind => [true, false].forEach(act => {
   const { d, st, op } = fresh('habbanya', 'turn', 'purse')
@@ -779,7 +788,8 @@ const DEFECTS = [
   ['the card forgets the words', testWords, GAME, "p.tell(TR('lnd.heard',", "void (TR('lnd.heard',"],
   ['a site in a camp', testCamps, GAME, 'camps.some(c => Math.hypot(c.x - q.x, c.z - q.z) < LANDS_CAMP)', 'false'],
   ['three buttons alike', testButtons, GAME, "'/dune_lands plan ' + plan, TO(landsTx(op.land, 'plan', plan)))", "'/dune_lands plan ' + plan)"],
-  ['three plans alike', testButtons, GAME, "'/dune_lands look ' + plan, TO(landsTx(op.land, 'plan', plan)))", "'/dune_lands look ' + plan)"]
+  ['three plans alike', testButtons, GAME, "'/dune_lands look ' + plan, TO(landsTx(op.land, 'plan', plan)))", "'/dune_lands look ' + plan)"],
+  ['an order never paid comes back', testWarRules, ENGINE, 'Math.min(landsBrought(op), Math.floor(op.men.length / LANDS_WORTH))', 'Math.floor(op.men.length / LANDS_WORTH)']
 ]
 const TESTS = [testSalvo, testBasinRules, testErgRules, testRiddle, testWarRules, testGame, testWords, testGround, testStill, testCover, testSignals, testButtons, testCamps]
 TESTS.forEach(f => f())

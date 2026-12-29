@@ -220,7 +220,7 @@ const landsCount = op => { op.empty = landsFed(op) && !landsLeftMen(op) && !land
 function landsRefund(op) {
   const out = {}
   Object.keys(op.paid).forEach(k => { if (k != 'order' && op.paid[k] > 0) out[k] = op.paid[k] })
-  const orders = landsFed(op) ? Math.min(landsBrought(op), Math.floor(landsBrought(op) * landsLeftMen(op) / Math.max(1, landsForce(op)))) : Math.floor(op.men.length / LANDS_WORTH)
+  const orders = landsFed(op) ? Math.min(landsBrought(op), Math.floor(landsBrought(op) * landsLeftMen(op) / Math.max(1, landsForce(op)))) : Math.min(landsBrought(op), Math.floor(op.men.length / LANDS_WORTH))
   if (orders) out.order = orders
   return out
 }
