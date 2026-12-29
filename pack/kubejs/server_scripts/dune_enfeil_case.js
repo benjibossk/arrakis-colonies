@@ -17,7 +17,12 @@ function enfShown(level, at, lit, tag) {
   d.spawn()
   return d
 }
-function enfTagged(s, tag) { return Array.from(s.getLevel(ENF_DIM).getEntities()).filter(en => en.getTags().contains(tag) == true) }
+// Rhino has no Array.from for the game's own lists: it throws. So the list is walked, into an array of ours.
+function enfTagged(s, tag) {
+  const found = []
+  s.getLevel(ENF_DIM).getEntities().forEach(en => { if (en.getTags().contains(tag) == true) found.push(en) })
+  return found
+}
 // The closed case on the ground, what a hand can reach, and its name above it
 function enfPlaceCase(s, run, cell) {
   enfCaseGone(s, run)
@@ -136,7 +141,7 @@ function enfCarrier(s, at) {
   const mark = 'enf_' + Math.random().toString(36).slice(2, 10)
   enfDo(s, `summon dune_creatures:fremen_warrior ${at.x} ${at.y} ${at.z} {Tags:["dune_enfeil_prop","dune_enfeil_carrier","${mark}"],DuneSide:"ours",DuneGroup:"enfeil",` +
     'PersistenceRequired:1b,NoAI:1b,HandDropChances:[0.0f,0.0f],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],DeathLootTable:"minecraft:empty"}')
-  return Array.from(s.getLevel(ENF_DIM).getEntities()).find(en => en.getTags().contains(mark) == true) || null
+  return enfTagged(s, mark)[0] || null
 }
 function enfHaulUp(en) { return !!en && en.isAlive() === true && en.isRemoved() !== true }
 function enfCarriers(run) { return run.haul ? [run.haul.a, run.haul.b].filter(en => enfHaulUp(en)) : [] }

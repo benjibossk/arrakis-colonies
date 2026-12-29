@@ -20286,7 +20286,7 @@ hash = "dae422ed85bdd2b6b3603105f5e4965f9c79ff504c7ea1579055aaa4d0034f2f"
 
 [[files]]
 file = "kubejs/server_scripts/dune_enfeil_case.js"
-hash = "a02b101925f51bee046a3e13c1340bb2bf8088c71b7f37a4d00eb92257ae2dcf"
+hash = "3e3668f76013d4ce310ffa0728e8b8b7c6e86d664e029f68982b2534254bbd7c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_eras.js"
