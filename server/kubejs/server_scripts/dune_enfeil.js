@@ -322,6 +322,8 @@ function enfUp(s, p) {
 function enfStep(s, run, step) {
   run.step = step
   run.t = 0
+  enfCaseGone(s, run)
+  if (step != 6) enfHaulGone(s, run)
   run.data = {}
   run.n = Math.max(1, enfHere(s, run).length)
   enfHere(s, run).forEach(q => q.persistentData.putBoolean('enf_in', true))
@@ -354,6 +356,7 @@ function enfStep(s, run, step) {
   }
   if (step == 5) {
     enfCase(s, run, 36, 90)
+    enfSay(s, run, TR('enfeil.haul.hint').color('yellow'))
     ;[[28, 30], [44, 30], [28, 42], [44, 42]].forEach(p => enfTroop(s, run, 'knight', enfAt(run.f, p[0], 4, p[1])))
   }
   if (step == 6) { run.guns = []; run.data.arm = 0 }
@@ -484,8 +487,9 @@ function enfAlive(run) {
 function enfDrive(s, run, prey) {
   Object.keys(run.troops).forEach(id => {
     const st = run.troops[id], en = st.ent
+    if (run.blind && run.blind[id]) return
     let best = null, far = 48
-    prey.forEach(q => { const d = Math.sqrt(en.distanceToSqr(q)); if (d < far && !q.isCreative()) { far = d; best = q } })
+    prey.forEach(q => { const d = Math.sqrt(en.distanceToSqr(q)); if (d < far && !(q.isPlayer() && q.isCreative())) { far = d; best = q } })
     foeAim(en, best)
     if (!best || run.step != 7) return
     if (far > 8) en.getNavigation().moveTo(best.x, best.y, best.z, 1)
@@ -543,16 +547,7 @@ function enfPierce(s, run, p, i) {
 }
 function enfCase(s, run, x, z) {
   const a = enfSpot(s, run.f, x, run.step == 5 && z < 100 ? 5 : 8, z, 3)
-  run.data.box = [Math.floor(a[0]), Math.floor(a[1]), Math.floor(a[2])]
-  enfDo(s, `setblock ${run.data.box[0]} ${run.data.box[1]} ${run.data.box[2]} create:railway_casing`)
-  enfDo(s, `summon text_display ${a[0]} ${a[1] + 1.6} ${a[2]} {Tags:["dune_enfeil_prop"],billboard:"center",alignment:"center",text:'{"translate":"item.dune.stone_burner","color":"gold"}'}`)
-}
-function enfCaseGone(s, run) {
-  const b = run.data.box
-  if (!b) return
-  enfDo(s, `setblock ${b[0]} ${b[1]} ${b[2]} air`)
-  s.runCommandSilent('kill @e[type=text_display,tag=dune_enfeil_prop]')
-  run.data.box = null
+  enfPlaceCase(s, run, [Math.floor(a[0]), Math.floor(a[1]), Math.floor(a[2])])
 }
 function enfHas(p) { return dvCount(p, 'dune:stone_burner') > 0 }
 function enfDrop(s, run, p) {
@@ -561,6 +556,7 @@ function enfDrop(s, run, p) {
 }
 function enfCarry(s, run, level) {
   const d = run.data
+  if (run.haul) { enfBar(s, run, 0.8 * run.haul.d / Math.max(1, run.haul.long) + run.haul.arm / 800); return }
   if (d.box) { enfBar(s, run, 0); return }
   const q = enfFighters(s, run).find(o => enfHas(o))
   if (!q) {
@@ -579,10 +575,12 @@ function enfCarry(s, run, level) {
   const l = enfIn(run.f, q.x, q.y, q.z), far = Math.hypot(l[0] - 36, l[2] - 36)
   if (far > 3 || Math.abs(l[1] - 4) > 2) {
     d.arm = Math.max(0, (d.arm || 0) - 2)   // pushed out: the work is lost little by little
+    if (!d.arm) enfLight(s, run, q, false)
     enfBar(s, run, Math.max(0, 1 - far / 60) * 0.8)
     return
   }
   d.arm = (d.arm || 0) + 1
+  enfLight(s, run, q, true)
   enfBar(s, run, 0.8 + d.arm / 800)
   if (d.arm % 20 == 0) {
     q.setStatusMessage(TR('enfeil.arm', 8 - Math.floor(d.arm / 20)).color('gold'))
@@ -592,6 +590,7 @@ function enfCarry(s, run, level) {
   enfDrop(s, run, q)
   enfSet(s, run.f, 36, 4, 36, 'minecraft:sea_lantern')
   enfStep(s, run, 6)
+  enfArmed(s, run)
 }
 
 // ---------- the fall ----------
@@ -613,6 +612,7 @@ function enfFall(s, run, level) {
       if (l[0] > 4 && l[0] < 68 && l[2] < 68 && l[2] > 4) enfMove(s, q, enfAt(run.f, 30 + run.seat++ % 12, 8, 74), enfYaw(run.f))
       s.runCommandSilent(`playsound minecraft:entity.lightning_bolt.thunder hostile ${q.username} ${q.x} ${q.y} ${q.z} 1 0.5`)
     })
+    enfBlindTroops(run, level)
     for (let i = 0; i < 40; i++) level.spawnParticles('minecraft:flash', true, c[0] + (Math.random() - 0.5) * 30, c[1] + (Math.random() - 0.4) * 50, c[2] + (Math.random() - 0.5) * 30, 0, 0, 0, 1, 0)
     return
   }
@@ -623,6 +623,32 @@ function enfFall(s, run, level) {
     return
   }
   if (left <= -40) enfStep(s, run, 7)
+}
+
+// The same light for the soldiers who face it without cover: ten seconds without aiming. Worked out once.
+function enfBlindTroops(run, level) {
+  const c = enfAt(run.f, 36, 24, 36), sky = enfAt(run.f, 36, 60, 36)
+  run.blind = run.blind || {}
+  Object.keys(run.troops).forEach(id => {
+    const en = run.troops[id].ent
+    if (!en.isAlive()) return
+    const look = en.getLookAngle(), dx = c[0] - en.x, dz = c[2] - en.z, d = Math.max(1, Math.hypot(dx, dz))
+    if ((look.x() * dx + look.z() * dz) / d <= 0.2 || !enfClear(level, [en.x, en.y + 1.6, en.z], sky, en)) return
+    foeAim(en, null)
+    en.setNoAi(true)
+    en.getAI().setTickRate(0)        // the colony mobs think outside the game's AI (dune_arrakeen.js)
+    run.blind[id] = run.fight + 200
+  })
+}
+function enfBlindTick(run) {
+  Object.keys(run.blind).forEach(id => {
+    if (run.fight < run.blind[id]) return
+    const st = run.troops[id]
+    delete run.blind[id]
+    if (!st || !st.ent.isAlive()) return
+    st.ent.setNoAi(false)
+    st.ent.getAI().setTickRate(1)
+  })
 }
 
 // ---------- hand to hand ----------
@@ -700,6 +726,7 @@ function enfEnd(s, run) {
   // those here have been told and offered the way back: whoever is away keeps the note, for their return
   enfMembers(s, run).forEach(q => q.persistentData.putBoolean('enf_in', false))
   enfRun = null
+  enfHaulGone(s, run)
   s.players.forEach(p => s.runCommandSilent(`clear ${p.username} dune:stone_burner`))
   s.runCommandSilent('bossbar remove dune:enfeil')
   if (run.f) enfClean(s, run.f)
@@ -786,7 +813,10 @@ function enfTick(s, run) {
     run.fought = run.fought || {}
     fighters.forEach(q => { run.fought[dvId(q)] = (run.fought[dvId(q)] || 0) + 1 })
   }
-  if (run.fight % 20 == 0) enfDrive(s, run, fighters)
+  if (run.fight % 20 == 0) enfDrive(s, run, fighters.concat(enfCarriers(run)))
+  if (run.blind) enfBlindTick(run)
+  enfHaulTick(s, run)
+  if (enfRun !== run) return
   if (run.step <= 5) enfFire(s, run, level)
   if (run.step == 2) {
     let best = 150
@@ -823,6 +853,8 @@ EntityEvents.beforeHurt(e => {
   const run = enfRun
   if (!run || !run.f || String(e.entity.level.dimension) != ENF_DIM) return
   const by = e.source.actual
+  // no blow of a player reaches the two who carry the case
+  if (by && by.isPlayer() && !e.entity.isPlayer() && e.entity.getTags().contains('dune_enfeil_carrier') == true) { e.cancel(); return }
   if (e.entity.isPlayer()) {
     if (by && by.isPlayer() && String(by.uuid) != String(e.entity.uuid)) { e.cancel(); return }
     // a blow makes the hand slip off the piercer
@@ -837,16 +869,8 @@ BlockEvents.rightClicked(e => {
   const run = enfRun, p = e.player
   if (!p || !e.server || String(e.level.dimension) != ENF_DIM) return
   if (!run || !run.f || !run.members[dvId(p)] || p.isSpectator()) return
-  const b = run.data.box
-  if (b && b[0] == e.block.x && b[1] == e.block.y && b[2] == e.block.z) {
-    if (String(e.hand) == 'MAIN_HAND') {
-      enfCaseGone(e.server, run)
-      p.give('dune:stone_burner')
-      enfSay(e.server, run, TR('enfeil.case.take', p.username).color('gold'))
-    }
-    e.cancel()
-    return
-  }
+  // whoever holds the stone burner opens nothing: it cannot be put away in a chest
+  if (run.step == 5 && enfHas(p)) { e.cancel(); return }
   if (run.step != 4) return
   const l = enfIn(run.f, e.block.x, e.block.y, e.block.z)
   const i = ENF_PIERCERS.findIndex(q => q[0] == l[0] && q[1] == l[2])
@@ -897,7 +921,7 @@ PlayerEvents.loggedIn(e => {
       // back into a battle that still goes on, without a button that another message could hide.
       // Whoever fell waits for the end of the count: enfTick puts them back on their feet
       // the case was put back, taken up or spent while they were away: the one they left with is no more
-      if (run.step != 5 || run.data.box || enfFighters(s, run).some(o => dvId(o) != id && enfHas(o))) s.runCommandSilent(`clear ${p.username} dune:stone_burner`)
+      if (run.step != 5 || run.data.box || run.haul || enfFighters(s, run).some(o => dvId(o) != id && enfHas(o))) s.runCommandSilent(`clear ${p.username} dune:stone_burner`)
       if (run.down[id] != null) { if (run.down[id] > run.fight) p.tell(TR('enfeil.down', Math.ceil((run.down[id] - run.fight) / 20)).color('red')); return }
       enfUp(s, p)
       if (run.step == 1) enfHold(s, p, run)
@@ -925,6 +949,7 @@ ServerEvents.commandRegistry(e => {
     .then(C.literal('call').executes(later(enfCall)))
     .then(C.literal('join').executes(later(enfJoin)))
     .then(C.literal('leave').executes(later(enfLeave)))
+    .then(C.literal('carry').executes(later(enfHaulOrder)))
     .then(C.literal('home').executes(later((s, p) => {
       if (enfRun || String(p.level.dimension) != ENF_DIM || p.persistentData.getInt('enf_day') != banquetDay(p)) return
       dvSend(s, p, 'arrakis')

@@ -46,6 +46,7 @@ const FIELD = '{ x: 5000, y: 60, z: 5000, r: 0 }'
 function battle(step) {
   const w = world()
   w.load('dune_enfeil.js')
+  w.load('dune_enfeil_case.js')
   w.run(`enfRun = { step: ${step}, first: 2, t: 0, fight: 500, members: { A: 'A', B: 'B' }, down: {}, data: {}, forced: [], jobs: [], guns: [], troops: {}, slow: {}, seat: 0, f: ${FIELD} }`)
   w.store.enfeil = `{"f":{"x":5000,"y":60,"z":5000,"r":0}}`
   return w

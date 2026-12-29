@@ -59,5 +59,13 @@
   "dune.enfeil.reward.day": "Hai già avuto la tua parte oggi.",
   "dune.enfeil.home.button": "[Torna su Arrakis]",
   "dune.enfeil.out": "Qui si combatte una battaglia. Sei stato riportato allo spazioporto.",
-  "dune.enfeil.protected": "Sul campo di battaglia non si può scavare né costruire."
+  "dune.enfeil.protected": "Sul campo di battaglia non si può scavare né costruire.",
+  "dune.enfeil.case.give": "[Affidala ai Fremen]",
+  "dune.enfeil.haul.hint": "Accovacciati e clicca la cassa per affidarla a due Fremen.",
+  "dune.enfeil.haul.go": "%s affida il bruciapietra a due Fremen. Scortateli!",
+  "dune.enfeil.haul.alone": "I portatori aspettano: restate vicini.",
+  "dune.enfeil.haul.contact": "I portatori aspettano: allontanate il nemico.",
+  "dune.enfeil.haul.one": "Un portatore è caduto. L'altro continua, più lento.",
+  "dune.enfeil.haul.dropped": "Entrambi i portatori sono caduti. Riprendete il bruciapietra.",
+  "dune.enfeil.haul.nopath": "I portatori non trovano una via da qui. Portatelo voi."
 }

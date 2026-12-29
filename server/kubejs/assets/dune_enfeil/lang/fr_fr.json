@@ -59,5 +59,13 @@
   "dune.enfeil.reward.day": "Vous avez déjà eu votre part aujourd'hui.",
   "dune.enfeil.home.button": "[Rentrer sur Arrakis]",
   "dune.enfeil.out": "Une bataille se livre ici. Vous avez été ramené au spatioport.",
-  "dune.enfeil.protected": "On ne peut ni creuser ni bâtir sur le champ de bataille."
+  "dune.enfeil.protected": "On ne peut ni creuser ni bâtir sur le champ de bataille.",
+  "dune.enfeil.case.give": "[Confier aux Fremen]",
+  "dune.enfeil.haul.hint": "Accroupi, cliquez la caisse pour la confier à deux Fremen.",
+  "dune.enfeil.haul.go": "%s confie le brûle-pierre à deux Fremen. Escortez-les !",
+  "dune.enfeil.haul.alone": "Les porteurs attendent : restez près d'eux.",
+  "dune.enfeil.haul.contact": "Les porteurs attendent : écartez l'ennemi.",
+  "dune.enfeil.haul.one": "Un porteur est tombé. L'autre continue, plus lentement.",
+  "dune.enfeil.haul.dropped": "Les deux porteurs sont tombés. Reprenez le brûle-pierre.",
+  "dune.enfeil.haul.nopath": "Les porteurs ne trouvent aucun chemin d'ici. Portez-le vous-mêmes."
 }
