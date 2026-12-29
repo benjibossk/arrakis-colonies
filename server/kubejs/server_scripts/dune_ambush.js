@@ -130,6 +130,29 @@ function ambOrder(list, order, x, y, z) {
   })
 }
 
+// Before the fight the Fedaykin stand where they are while their leader is near, walk to him when he moves on, and
+// catch up at once when he has run or driven out of their reach (a 'follow' order is dropped beyond 32 blocks)
+const AMB_NEAR = 12, AMB_LOST = 32
+function ambBeside(s, a, allies) {
+  let p = ambOwner(s, a)
+  let here = p && p.isAlive() && String(p.level.dimension) == AMB_DIM
+  allies.forEach((en, n) => {
+    let far = here ? Math.hypot(p.x - en.x, p.z - en.z) : 0
+    if (far <= AMB_NEAR) {
+      if (String(en.frontOrderName()) == 'hold') return
+      delete ambAimed[String(en.uuid)]
+      en.frontOrder('hold', Math.floor(en.x), Math.floor(en.y), Math.floor(en.z), '')
+      return
+    }
+    let x = Math.floor(p.x) + (n % 2 ? 2 : -2), z = Math.floor(p.z) + 2, id = String(en.uuid), last = ambAimed[id]
+    let y = frontHigh(frontLevel(s), x, z)
+    if (far > AMB_LOST) en.teleportTo(x + 0.5, y, z + 0.5)
+    else if (last && Math.abs(last.x - x) + Math.abs(last.z - z) < 4) return
+    ambAimed[id] = { x: x, z: z }
+    en.frontOrder('hold', x, y, z, '')
+  })
+}
+
 // The guards: stunned after a blast, then on whoever is nearest. Some go to silence a thumper
 function ambDrive(s, a, ix) {
   let players = ambTeam(s, a).filter(p => p.isAlive() && String(p.level.dimension) == AMB_DIM)
@@ -139,8 +162,7 @@ function ambDrive(s, a, ix) {
     if (a.alert) ambTell(s, a, TR('gue.seen'), 'red')
   }
   let fighting = a.struck || a.alert
-  // they wait where they stand
-  if (!fighting) { allies.forEach(en => ambOrder([en], 'hold', Math.floor(en.x), Math.floor(en.y), Math.floor(en.z))); return }
+  if (!fighting) { ambBeside(s, a, allies); return }
   players.forEach(p => fieldFighters(p))
   if (players.length) {
     let t = players[0]

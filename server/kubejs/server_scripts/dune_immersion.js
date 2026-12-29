@@ -189,6 +189,7 @@ ServerEvents.recipes(e => {
   // The building styles pour water and Giedi Prime has none to give (its ice only comes off with Silk Touch): bought
   // water fills a bucket too
   make('water_bucket_bought', 'minecraft:water_bucket', ['minecraft:bucket', '4x legendarysurvivaloverhaul:purified_water_bottle'])
+    .replaceIngredient('legendarysurvivaloverhaul:purified_water_bottle', 'minecraft:glass_bottle') // the empty bottles come back
   // No pumpkin grows on any of the planets: the head of a training dummy (archery, academy) is stuffed leather
   make('dummy_head', 'minecraft:carved_pumpkin', ['2x minecraft:leather', '2x minecraft:string'])
   // Plascrete: the House building styles are cut from the rock of Arrakis, which has no stone, limestone or clay.

@@ -283,9 +283,30 @@ function play() {
   const size = 16
   assert.strictEqual(t.theirs().length, size, 'soldiers: ' + t.theirs().length)
   assert.strictEqual(t.ours().length, 2, 'alone, two Fedaykin')
-  t.ours().forEach(en => assert(en.order == 'hold' && Math.hypot(en.to.x - en.x, en.to.z - en.z) < 2, 'the Fedaykin walk away: ' + JSON.stringify(en.to)))
+  t.ours().forEach(en => assert(en.order == 'hold' && (Math.hypot(en.to.x - en.x, en.to.z - en.z) < 2 || Math.hypot(en.to.x - t.p.x, en.to.z - t.p.z) < 5), 'the Fedaykin walk away: ' + JSON.stringify(en.to)))
   assert.strictEqual(t.carts().length, 3)
   assert(t.theirs().concat(t.ours()).every(e => /^dune_creatures:/.test(e.type)))
+
+  // the leader moves on: they walk to him, told once; he drives off: they are beside him, not left behind
+  {
+    const from = { x: t.p.x, z: t.p.z }, off = en => Math.hypot(en.x - t.p.x, en.z - t.p.z)
+    const aim = en => Math.hypot(en.to.x - t.p.x, en.to.z - t.p.z)
+    t.put(t.p, from.x - 20, from.z)
+    t.ours().forEach(en => { en.told = 0 })
+    t.wait(1)
+    assert(t.ours().every(en => en.order == 'hold' && aim(en) < 5), 'the Fedaykin do not walk to their leader')
+    t.wait(3)
+    assert(t.ours().every(en => en.told == 1), 'the Fedaykin are stopped each second: ' + t.ours().map(en => en.told))
+    t.put(t.p, from.x - 80, from.z)
+    t.wait(2)
+    assert.strictEqual(t.ours().length, 2)
+    assert(t.ours().every(en => off(en) < 6), 'the Fedaykin are left behind: ' + t.ours().map(off))
+    t.put(t.p, from.x, from.z)
+    t.wait(2)
+    t.ours().forEach(en => { en.x = t.p.x + 3; en.z = t.p.z; en.order = 'follow' })
+    t.wait(1)
+    t.ours().forEach(en => assert(en.order == 'hold' && Math.hypot(en.to.x - en.x, en.to.z - en.z) < 2, 'beside their leader the Fedaykin walk away: ' + JSON.stringify(en.to)))
+  }
 
   // far away, nothing is left in the world; back, the same men are there
   const where = { x: t.p.x, z: t.p.z }
@@ -434,6 +455,9 @@ const DEFECTS = [
   ['foe forgotten each second', 'dune_ambush.js', 'if (en.getTarget()) return', ''],
   ['stopped each second', 'dune_ambush.js', 'if (last && Math.abs(last.x - x) + Math.abs(last.z - z) < 4) return', ''],
   ['Fedaykin sent to 0 0', 'dune_ambush.js', "'hold', Math.floor(en.x), Math.floor(en.y), Math.floor(en.z)", "'hold', 0, 0, 0"],
+  ['Fedaykin left behind', 'dune_ambush.js', 'if (far > AMB_LOST) en.teleportTo(x + 0.5, y, z + 0.5)', 'if (0) return'],
+  ['Fedaykin stay planted', 'dune_ambush.js', 'if (far <= AMB_NEAR) {', 'if (true) {'],
+  ['Fedaykin stopped each second', 'dune_ambush.js', 'else if (last && Math.abs(last.x - x) + Math.abs(last.z - z) < 4) return', ''],
   ['no supply lost', 'dune_ambush.js', 'c.gen.supply = Math.max(0, c.gen.supply - r.supply)', ''],
   ['empty depot', 'dune_ambush.js', 'cmpStore(c, k, r.depot[k])', '0'],
   ['no one joins', 'dune_ambush.js', 'if (r.force) c.force.ready', 'if (0) c.force.ready'],
