@@ -33,16 +33,16 @@ function template(name) {
     return { size: root.size, blocks, props, loot, tags: root.entities.map((e) => e.nbt.Tags || []) };
 }
 
-// name of the set: the templates of its pool, and the layer that meets the sand (lowest layer over the block above it)
+// name of the set: the templates of its pool, and its first layer over the ground (tools/test_buried.js says how it is reached)
 const PLACES = {
-    sietch_cistern: { templates: ['wpl_cistern'], start: -8 },
-    qanat_ring: { templates: ['qanat_barrier_ring', 'qanat_barrier_ring_dry'], start: -3 },
-    troop_carrier: { templates: ['wpl_troop_carrier'], start: 0 },
-    onn_square: { templates: ['wpl_onn_square'], start: -5, beard: true },
-    skull_tomb: { templates: ['wpl_skull_tomb'], start: -3, beard: true },
-    gammu_keep: { templates: ['wpl_gammu_keep'], start: -8, beard: true },
-    desert_watch: { templates: ['wpl_desert_watch'], start: -3, beard: true },
-    no_chamber: { templates: ['wpl_no_chamber'], start: -13 }
+    sietch_cistern: { templates: ['wpl_cistern'], open: 8 },
+    qanat_ring: { templates: ['qanat_barrier_ring', 'qanat_barrier_ring_dry'], open: 3 },
+    troop_carrier: { templates: ['wpl_troop_carrier'], open: 0 },
+    onn_square: { templates: ['wpl_onn_square'], open: 5, beard: true },
+    skull_tomb: { templates: ['wpl_skull_tomb'], open: 3, beard: true },
+    gammu_keep: { templates: ['wpl_gammu_keep'], open: 8, beard: true },
+    desert_watch: { templates: ['wpl_desert_watch'], open: 3, beard: true },
+    no_chamber: { templates: ['wpl_no_chamber'], open: 13 }
 };
 const sets = {};
 for (const f of fs.readdirSync(path.join(DATA, 'worldgen', 'structure_set'))) sets[`dune:${f.slice(0, -5)}`] = read(`worldgen/structure_set/${f}`);
@@ -54,7 +54,10 @@ for (const [name, p] of Object.entries(PLACES)) {
     if (!set) continue;
     const pool = read(`worldgen/template_pool/${name}/start.json`).elements.map((e) => e.element.location.split(':')[1]);
     check(pool.join() === p.templates.join(), `${name}: the pool holds ${pool}`);
-    check(structure.start_height.absolute === p.start, `${name}: start height ${structure.start_height.absolute}, expected ${p.start}`);
+    for (const { element } of read(`worldgen/template_pool/${name}/start.json`).elements) {
+        const open = (element.ground_level_delta === undefined ? 1 : element.ground_level_delta) - structure.start_height.absolute;
+        check(open === p.open, `${name}: layer ${open} of ${element.location} is the first over the ground, expected ${p.open}`);
+    }
     check(structure.terrain_adaptation === (p.beard ? 'beard_thin' : 'none'), `${name}: terrain adaptation ${structure.terrain_adaptation}`);
     const foot = set.placement.ground.footprint;
     for (const t of pool) {
@@ -70,7 +73,7 @@ for (const [name, p] of Object.entries(PLACES)) {
 }
 
 // the cistern: its floor is the top of the sand, the door of its lock one block over it
-const c = template('wpl_cistern'), floor = -PLACES.sietch_cistern.start - 1;
+const c = template('wpl_cistern'), floor = PLACES.sietch_cistern.open - 1;
 const doors = [...c.blocks].filter(([, n]) => n === 'create:copper_door').map(([k]) => k.split(',').map(Number));
 check(doors.length > 0 && Math.min(...doors.map((d) => d[1])) === floor + 1, 'cistern: the lock door is not at the level of the sand');
 

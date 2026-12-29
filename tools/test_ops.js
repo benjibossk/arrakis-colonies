@@ -5,7 +5,7 @@ const ctx = vm.createContext({ Math, Object, JSON })
 vm.runInContext(fs.readFileSync(path.join(root, 'dune_ops_engine.js'), 'utf8') + `
 this.api = { OPS, OPS_ROLES, opsStart, opsNow, opsNext, opsFail, opsClock, opsMissing, opsGive, opsUse, opsBuild, opsUnbuild,
   opsFresh, opsFound, opsLoads, opsPick, opsDrop, opsBring, opsHold, opsGrip, opsWaveDue, opsCalm, opsCalmLost, opsLeft, opsStep,
-  opsDone, opsDeath, opsEscortLost, opsWoundedNeed, opsGuards, opsItems, opsPay, opsEstimate, opsConsequence, opsRoute, opsAmbushDue }`, ctx)
+  opsDone, opsDeath, opsEscortLost, opsLeads, opsWoundedNeed, opsGuards, opsItems, opsPay, opsEstimate, opsConsequence, opsRoute, opsAmbushDue }`, ctx)
 const A = ctx.api
 const plain = x => JSON.parse(JSON.stringify(x))
 const KINDS = ['give', 'go', 'clear', 'use', 'build', 'escort']
@@ -81,6 +81,11 @@ assert(A.opsDone(run, { there: true, arrived: 2 }))
 assert(!A.opsDone(run, { there: true, arrived: 1 }))
 run.lost = 3
 assert(A.opsEscortLost(run))
+// the people led are the group's as long as a stretch is under way or to come, and no longer once they are home
+Object.keys(A.OPS).forEach(id => Object.keys(A.OPS[id].ways).forEach(way => {
+  const steps = A.OPS[id].ways[way], last = steps.map(x => x.kind).lastIndexOf('escort'), led = { id: id, way: way }
+  steps.forEach((x, i) => { led.step = i; assert.strictEqual(A.opsLeads(led), i <= last, id + '/' + way + ' step ' + i) })
+}))
 // the way home: two halts well aside, longer than the straight line, never absurdly
 ;[[300, 0], [0, 420], [-250, 260], [210, -230]].forEach(c => [1, -1].forEach(side => {
   const post = { dim: 'd', x: 100, z: -50 }, cave = { dim: 'd', x: 100 + c[0], z: -50 + c[1] }, r = A.opsRoute(post, cave, side)

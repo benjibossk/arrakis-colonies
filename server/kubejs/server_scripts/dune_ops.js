@@ -609,7 +609,10 @@ function opsClose(s, data, won, counts) {
 function opsAdvance(s, data, skipped) {
   let run = data.run, before = opsNow(run).id, out = opsNext(run, skipped)
   if (run.caches && run.caches.step == before) opsClearMarks(s, run)
-  opsMem.ready = { bar: opsMem.ready.bar, hurt: opsMem.ready.hurt }
+  // brought where they were going, with no stretch left: they go in, and nothing that happens there is held against the group
+  let led = out == 'won' || opsLeads(run)
+  if (!led) opsDims(data).forEach(dim => opsSoldiers(s, dim, 'dop_hurt').forEach(en => en.discard()))
+  opsMem.ready = { bar: opsMem.ready.bar, hurt: led && opsMem.ready.hurt }
   // between two stretches the column stays where it is
   if (out != 'won' && opsNow(run).kind != 'escort') opsDims(data).forEach(dim => {
     opsSoldiers(s, dim, 'dop_hurt').concat(opsSoldiers(s, dim, 'dop_friend')).forEach(en => en.frontOrder('hold', en.x, en.y, en.z, ''))
@@ -838,7 +841,7 @@ EntityEvents.death(e => {
     else run.calm++
     if (opsCalmLost(run)) { opsLose(s, data, true); return }
   }
-  else if (tags.contains('dop_hurt')) {
+  else if (tags.contains('dop_hurt') && opsLeads(run)) {
     run.lost++
     s.tell(TR(opsNow(run).people ? 'op.people_down' : 'op.wounded_down').color('red'))
     if (opsEscortLost(run)) { opsLose(s, data, true); return }
