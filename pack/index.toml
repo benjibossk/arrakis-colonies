@@ -15882,7 +15882,7 @@ hash = "9c954ea1ee7019fdb0cf9c92d431e32ddbbbd3d9b8c95b67b39cda90992ca45c"
 
 [[files]]
 file = "kubejs/data/dune/dimension_type/enfeil.json"
-hash = "63b2ccd70fdd55bdc7f40a5272f1e8eceb0d0af001769261a4040e0873bdc990"
+hash = "95a499b1389d7d5ef3f860278b7bea59ebe931dc5aeb47dfcb77e3d0a1265e50"
 
 [[files]]
 file = "kubejs/data/dune/dimension_type/giedi_prime.json"
