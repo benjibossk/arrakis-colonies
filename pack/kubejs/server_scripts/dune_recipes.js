@@ -42,6 +42,9 @@ ServerEvents.recipes(e => {
   if (Platform.isLoaded('dune_vehicles')) {
     planned('dune:groundcar_vehicle', 'dune_vehicles:groundcar', 'groundcar', ['PGP', 'CZE', 'WPW'],
       { P: 'dune:plasteel_sheet', G: 'minecraft:glass', C: 'minecraft:chest', E: 'create:precision_mechanism', W: 'create:cogwheel' })
+    // the suspensor sled, held up by a Holtzman field: its plan (dune_sled.js) stays in the grid
+    planned('dune:suspensor_sled_vehicle', 'dune_vehicles:suspensor_sled', 'suspsled', ['PGP', 'HZH', 'CEC'],
+      { P: 'dune:plasteel_sheet', G: 'dune:glowglobe', H: 'dune:holtzman_shield', E: 'create:precision_mechanism', C: 'create:cogwheel' })
   }
   // block-built ships (mods-src/dune-ships): a kit unfolds into the ship; the shield is its Holtzman lift
   if (Platform.isLoaded('dune_ships')) {

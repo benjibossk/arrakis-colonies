@@ -13306,5 +13306,8 @@
   "dune.lwk.nav.intro": "Die ixianische Maschine faltet den Raum ohne die Gilde. Sie verlangt mehr Gewürz als diese.",
   "dune.lwk.nav.go": "[%1$s: %2$s Gewürz]",
   "dune.lwk.nav.far": "Berührt zuerst die Navigationsmaschine an Bord des Nichtschiffs.",
-  "dune.lwk.nav.locked": "Die Maschine antwortet noch nicht. Schließt zuerst die Mission ab: %s."
+  "dune.lwk.nav.locked": "Die Maschine antwortet noch nicht. Schließt zuerst die Mission ab: %s.",
+  "item.dune.schematic_suspsled": "Bauplan: Suspensorschlitten",
+  "dune.sled.on": "Suspensorschlitten: Die Schmuggler verkaufen nun seinen Bauplan.",
+  "dune.sled.off": "Suspensorschlitten: Sein Bauplan wird nicht mehr verkauft."
 }

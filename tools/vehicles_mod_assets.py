@@ -26,6 +26,8 @@ BASE = {
     'buggy': {'hull': (170, 150, 108), 'accent': (130, 82, 48)},
     'groundcar': {'hull': (150, 128, 98), 'accent': (92, 70, 50)},
     'royal_cart': {'hull': (120, 96, 68), 'accent': (190, 152, 78)},
+    'suspensor_sled': {'bronze': (72, 55, 44), 'accent': (108, 86, 62), 'seat': (90, 58, 36), 'deck': (68, 60, 54),
+                       'blue': (34, 50, 92), 'gold': (188, 154, 78), 'screen': (18, 22, 30), 'glow': (250, 214, 140)},
 }
 FIXED = {'dark': (58, 52, 46), 'metal': (112, 112, 116), 'engine': (82, 76, 72), 'tire': (44, 40, 38),
          'seat': (92, 58, 38), 'cloth': (146, 120, 84), 'lamp': (255, 224, 150), 'eye': (232, 150, 46),
@@ -321,6 +323,15 @@ def main():
             tex = paint(model, size, pal, 7)
             suffix = '_' + variant if i else ''
             tex.save(os.path.join(ASSETS, 'textures', 'entity', name + suffix + '.png'))
+            if name == 'suspensor_sled':   # lit texels, drawn again at full brightness by the renderer
+                lit = Image.new('RGBA', tex.size)
+                for bone in model.bones:
+                    for c in bone['cubes']:
+                        if c['mat'] in ('glow', 'lamp'):
+                            for u, v, w, h in faces_uv(c).values():
+                                if w > 0 and h > 0:
+                                    lit.paste(tex.crop((u, v, u + w, v + h)), (u, v))
+                lit.save(os.path.join(ASSETS, 'textures', 'entity', name + '_glow.png'))
             if name not in STORY:
                 ic = icon(model, name, tex)
                 ic.save(os.path.join(ASSETS, 'textures', 'item', name + suffix + '.png'))

@@ -13306,5 +13306,8 @@
   "dune.lwk.nav.intro": "A máquina ixiana dobra o espaço sem a Guilda. Pede mais especiaria do que ela.",
   "dune.lwk.nav.go": "[%1$s: %2$s de especiaria]",
   "dune.lwk.nav.far": "Toque primeiro na máquina de navegação a bordo da não-nave.",
-  "dune.lwk.nav.locked": "A máquina ainda não responde. Conclua primeiro a missão: %s."
+  "dune.lwk.nav.locked": "A máquina ainda não responde. Conclua primeiro a missão: %s.",
+  "item.dune.schematic_suspsled": "Esquema: trenó de suspensores",
+  "dune.sled.on": "Trenó de suspensores: os contrabandistas já vendem o esquema.",
+  "dune.sled.off": "Trenó de suspensores: o esquema não é mais vendido."
 }

@@ -13306,5 +13306,8 @@
   "dune.lwk.nav.intro": "익스의 기계는 길드 없이 공간을 접는다. 대신 스파이스를 더 요구한다.",
   "dune.lwk.nav.go": "[%1$s: 스파이스 %2$s]",
   "dune.lwk.nav.far": "먼저 무공간선의 항법 기계를 만지십시오.",
-  "dune.lwk.nav.locked": "기계가 아직 응답하지 않습니다. 먼저 임무를 완수하십시오: %s"
+  "dune.lwk.nav.locked": "기계가 아직 응답하지 않습니다. 먼저 임무를 완수하십시오: %s",
+  "item.dune.schematic_suspsled": "설계도: 서스펜서 썰매",
+  "dune.sled.on": "서스펜서 썰매: 밀수업자들이 이제 설계도를 판다.",
+  "dune.sled.off": "서스펜서 썰매: 설계도는 더 이상 팔지 않는다."
 }

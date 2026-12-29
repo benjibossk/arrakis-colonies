@@ -18,6 +18,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -63,6 +64,7 @@ public final class DuneVehicles {
                     out.accept(item(VehicleKind.SANDBIKE));
                     out.accept(item(VehicleKind.BUGGY));
                     out.accept(item(VehicleKind.GROUNDCAR));
+                    out.accept(item(VehicleKind.SUSPENSOR_SLED));
                     for (int variant = 0; variant < VehicleEntity.VARIANTS.length; variant++) {
                         ItemStack stack = new ItemStack(item(VehicleKind.ORNITHOPTER));
                         if (variant > 0) {
@@ -78,6 +80,12 @@ public final class DuneVehicles {
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
         TABS.register(modBus);
+        // Fired before the player is saved: soldiers of a sled stay in the world instead of leaving with them.
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
+            if (event.getEntity().getVehicle() instanceof VehicleEntity vehicle && vehicle.kind().floats()) {
+                vehicle.unloadCrew();
+            }
+        });
         NeoForge.EVENT_BUS.addListener((LivingFallEvent event) -> {
             if (event.getEntity().getVehicle() instanceof VehicleEntity) {
                 event.setCanceled(true);

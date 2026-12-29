@@ -13306,5 +13306,8 @@
   "dune.lwk.nav.intro": "イックスの機械はギルドなしで空間を折りたためる。ただしスパイスは割高だ。",
   "dune.lwk.nav.go": "[%1$s：スパイス%2$s]",
   "dune.lwk.nav.far": "先に無現船の航法機械に触れてください。",
-  "dune.lwk.nav.locked": "機械はまだ応答しません。先に任務を達成してください：%s"
+  "dune.lwk.nav.locked": "機械はまだ応答しません。先に任務を達成してください：%s",
+  "item.dune.schematic_suspsled": "設計図：サスペンサー橇",
+  "dune.sled.on": "サスペンサー橇：密輸業者が設計図を売り始めた。",
+  "dune.sled.off": "サスペンサー橇：設計図の販売は終了した。"
 }

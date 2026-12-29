@@ -13306,5 +13306,8 @@
   "dune.lwk.nav.intro": "伊克斯机器无需公会即可折叠空间，但索要的香料更多。",
   "dune.lwk.nav.go": "[%1$s：香料%2$s]",
   "dune.lwk.nav.far": "请先触碰无舰上的导航机器。",
-  "dune.lwk.nav.locked": "机器尚无回应。请先完成任务：%s"
+  "dune.lwk.nav.locked": "机器尚无回应。请先完成任务：%s",
+  "item.dune.schematic_suspsled": "设计图：悬浮器滑橇",
+  "dune.sled.on": "悬浮器滑橇：走私者现在出售它的设计图。",
+  "dune.sled.off": "悬浮器滑橇：设计图不再出售。"
 }

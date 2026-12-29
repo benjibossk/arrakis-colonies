@@ -20,5 +20,7 @@
  "variant.dune_vehicles.smugglers": "密輸業者",
  "item.dune_vehicles.groundcar": "地上車",
  "entity.dune_vehicles.groundcar": "地上車",
- "entity.dune_vehicles.royal_cart": "王の車"
+ "entity.dune_vehicles.royal_cart": "王の車",
+ "item.dune_vehicles.suspensor_sled": "サスペンサー橇",
+ "entity.dune_vehicles.suspensor_sled": "サスペンサー橇"
 }

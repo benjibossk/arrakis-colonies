@@ -13306,5 +13306,8 @@
   "dune.lwk.nav.intro": "Iksjańska maszyna zagina przestrzeń bez Gildii. Żąda więcej przyprawy niż ona.",
   "dune.lwk.nav.go": "[%1$s: %2$s przyprawy]",
   "dune.lwk.nav.far": "Najpierw dotknij maszyny nawigacyjnej na pokładzie pozastatku.",
-  "dune.lwk.nav.locked": "Maszyna jeszcze nie odpowiada. Najpierw ukończ misję: %s."
+  "dune.lwk.nav.locked": "Maszyna jeszcze nie odpowiada. Najpierw ukończ misję: %s.",
+  "item.dune.schematic_suspsled": "Schemat: sanie na dryfach",
+  "dune.sled.on": "Sanie na dryfach: przemytnicy sprzedają już ich schemat.",
+  "dune.sled.off": "Sanie na dryfach: ich schemat nie jest już sprzedawany."
 }

@@ -13306,5 +13306,8 @@
   "dune.lwk.nav.intro": "La machine ixienne sait plier l'espace sans la Guilde. Elle demande plus d'épice qu'eux.",
   "dune.lwk.nav.go": "[%1$s : %2$s épices]",
   "dune.lwk.nav.far": "Touchez d'abord la machine de navigation à bord du non-vaisseau.",
-  "dune.lwk.nav.locked": "La machine ne répond pas encore. Réussissez d'abord la mission : %s."
+  "dune.lwk.nav.locked": "La machine ne répond pas encore. Réussissez d'abord la mission : %s.",
+  "item.dune.schematic_suspsled": "Schéma : traîneau à suspenseurs",
+  "dune.sled.on": "Traîneau à suspenseurs : les contrebandiers vendent son schéma.",
+  "dune.sled.off": "Traîneau à suspenseurs : son schéma n’est plus vendu."
 }

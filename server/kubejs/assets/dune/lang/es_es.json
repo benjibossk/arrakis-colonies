@@ -13306,5 +13306,8 @@
   "dune.lwk.nav.intro": "La máquina ixiana pliega el espacio sin la Cofradía. Pide más especia que ella.",
   "dune.lwk.nav.go": "[%1$s: %2$s de especia]",
   "dune.lwk.nav.far": "Tocad primero la máquina de navegación a bordo de la no-nave.",
-  "dune.lwk.nav.locked": "La máquina aún no responde. Completad primero la misión: %s."
+  "dune.lwk.nav.locked": "La máquina aún no responde. Completad primero la misión: %s.",
+  "item.dune.schematic_suspsled": "Esquema: trineo de suspensores",
+  "dune.sled.on": "Trineo de suspensores: los contrabandistas ya venden su esquema.",
+  "dune.sled.off": "Trineo de suspensores: su esquema ya no se vende."
 }

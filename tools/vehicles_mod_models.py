@@ -271,5 +271,135 @@ def royal_cart():
     return m
 
 
+# Suspensor sled, our own shape: an open almond hull for a squad. (f, half width) from stern to prow.
+SLED_OUTLINE = [(-39, 5), (-37, 10), (-32, 14), (-24, 17), (-14, 19), (-6, 19.5), (6, 19.5), (15, 17),
+                (23, 14), (30, 10.5), (36, 7), (41, 4), (45, 1.5)]
+# Sheer line: (f, top of the bulwark). The deck is at 20: high at the stern, low at the prow.
+SLED_SHEER = [(-39, 33), (-32, 32), (-24, 30), (-14, 29), (-6, 28), (6, 28), (15, 27), (23, 25),
+              (30, 24), (36, 23), (41, 22), (45, 22)]
+SLED_DOOR = 6          # the way in: no bulwark between f -6 and 6
+
+
+def lerp_at(table, f):
+    for (f0, a), (f1, b) in zip(table, table[1:]):
+        if f0 <= f <= f1:
+            return a + (b - a) * (f - f0) / (f1 - f0)
+    return table[0][1] if f < table[0][0] else table[-1][1]
+
+
+def suspensor_sled():
+    """Seven standing places, nothing touches the ground. The deck ends at u 20: see VehicleKind.SUSPSLED."""
+    m = Model()
+    body = m.bone('body')
+    count = [0]
+
+    def box(r, u, f, mat, bone=None):
+        cube(bone or body, r[0], r[1], u[0], u[1], f[0], f[1], mat)
+
+    def strip(p0, p1, u0, u1, thick, mat, inset=0.0, side=1, top0=None, top1=None):
+        """A thin board along the outline from p0 to p1 (r, f), turned to follow it, pushed inward by inset."""
+        (r0, f0), (r1, f1) = p0, p1
+        length = math.hypot(r1 - r0, f1 - f0)
+        yaw = math.atan2(side * (r1 - r0), f1 - f0)
+        pitch = 0.0 if top0 is None else -math.atan2(top1 - top0, length)
+        mid_r, mid_f = side * ((r0 + r1) / 2), (f0 + f1) / 2
+        nr, nf = math.cos(yaw) * -side, math.sin(yaw) * side          # inward normal
+        cr, cf = mid_r + nr * (inset + thick / 2), mid_f + nf * (inset + thick / 2)
+        count[0] += 1
+        b = m.bone('strip_%d' % count[0], (round(cr, 2), (u0 + u1) / 2, round(cf, 2)),
+                   (round(pitch, 4), round(yaw, 4), 0.0))
+        n = int(math.ceil(length)) + 1
+        cube(b, round(cr - thick / 2, 2), round(cr - thick / 2, 2) + thick, u0, u1,
+             round(cf - n / 2, 2), round(cf - n / 2, 2) + n, mat)
+
+    pts = [(w, f) for f, w in SLED_OUTLINE]
+    for side in (1, -1):
+        for p0, p1 in zip(pts, pts[1:]):
+            strip(p0, p1, 17, 20, 2, 'bronze', 0, side)                  # hull, upper strake
+            strip(p0, p1, 16, 17, 1, 'glow', 0.6, side)                # line of light under the rim
+            strip(p0, p1, 14, 16, 2, 'bronze', 2, side)                  # recessed joint
+            strip(p0, p1, 12, 14, 2, 'dark', 4, side)                  # turn of the belly
+            strip(p0, p1, 19, 21, 1, 'accent', -0.5, side)             # rim joint
+        # bulwarks: full panels and a thin gold handrail, open amidships
+        cuts = sorted(set([f for f, _ in SLED_OUTLINE] + [-SLED_DOOR, SLED_DOOR]))
+        for f0, f1 in zip(cuts, cuts[1:]):
+            if f0 >= -SLED_DOOR and f1 <= SLED_DOOR or f1 > 41:
+                continue
+            a, b_ = (lerp_at(SLED_OUTLINE, f0), f0), (lerp_at(SLED_OUTLINE, f1), f1)
+            h0, h1 = lerp_at(SLED_SHEER, f0), lerp_at(SLED_SHEER, f1)
+            low = int(math.floor(min(h0, h1)))
+            strip(a, b_, 21, low, 2, 'bronze', 0.5, side)
+            strip(a, b_, low - 1, low + 1, 2, 'bronze', 0.5, side, h0, h1)
+            if -32 <= f0 and f1 <= 30:
+                strip(a, b_, 23, 24, 1, 'blue', 0, side)               # one discreet band
+            strip(a, b_, low + 1, low + 2, 1, 'gold', 0.8, side, h0, h1)
+        for f in (-SLED_DOOR, SLED_DOOR):                              # rounded ends of the way in
+            w = lerp_at(SLED_OUTLINE, f)
+            top = int(lerp_at(SLED_SHEER, f))
+            box(*(((side * w - 3, side * w) if side > 0 else (side * w, side * w + 3)),
+                  (20, top), (f - 1, f + 1), 'accent'))
+        for f in (-28, -15, 14, 24):                                   # joints of the panels
+            w = lerp_at(SLED_OUTLINE, f) - 0.2
+            box((side * w - 0.6, side * w + 0.6), (21, int(lerp_at(SLED_SHEER, f)) - 1), (f, f + 1), 'dark')
+        # hawk mark: spread wings, tips raised
+        w = lerp_at(SLED_OUTLINE, -20)
+        for u0, u1, f0, f1 in ((22, 26, -21, -19), (26, 27, -20, -18), (24, 25, -23, -17), (25, 26, -25, -22),
+                               (25, 26, -18, -15), (26, 27, -26, -24), (26, 27, -16, -14)):
+            box((side * w - 0.7, side * w + 0.7), (u0, u1), (f0, f1), 'gold')
+
+    # stern: one curved backrest, the outline carried across
+    stern = [(-5, -39), (-2, -40), (2, -40), (5, -39)]
+    for p0, p1 in zip(stern, stern[1:]):
+        for u0, u1, mat, inset in ((12, 14, 'dark', 3), (14, 16, 'bronze', 1), (16, 17, 'glow', 0.4),
+                                   (17, 21, 'bronze', 0), (21, 33, 'bronze', 0.3), (33, 35, 'accent', 0),
+                                   (35, 36, 'gold', 0.3)):
+            (r0, f0), (r1, f1) = p0, p1
+            length, turn = math.hypot(r1 - r0, f1 - f0), math.atan2(f1 - f0, r1 - r0)
+            cr, cf = (r0 + r1) / 2, (f0 + f1) / 2 + inset + 1
+            count[0] += 1
+            b = m.bone('strip_%d' % count[0], (cr, (u0 + u1) / 2, cf), (0.0, round(-turn, 4), 0.0))
+            n = int(math.ceil(length)) + 1
+            cube(b, cr - n / 2, cr + n / 2, u0, u1, cf - 1, cf + 1, mat)
+    box((-4, 4), (25, 30), (-38, -37), 'blue')                         # mark at the back of the rest
+
+    # floors: stepped slices that stay inside the boards
+    cuts = [-39, -37, -32, -24, -14, -6, 6, 15, 23, 30, 36, 41]
+    for f0, f1 in zip(cuts, cuts[1:]):
+        w = int(min(lerp_at(SLED_OUTLINE, f0), lerp_at(SLED_OUTLINE, f1)))
+        box((-w, w), (18, 20), (f0, f1), 'deck')                       # deck plates
+        if w > 3:
+            box((-w + 2, w - 2), (14, 18), (f0, f1), 'bronze')
+        if w > 5:
+            box((-w + 4, w - 4), (12, 14), (f0, f1), 'dark')
+    for f in (-32, -23, -14, -5, 4, 13, 22):
+        w = int(lerp_at(SLED_OUTLINE, f)) - 3
+        box((-w, w), (20, 20.2), (f, f + 2), 'seat')                   # walnut tread strips
+    box((-3, 3), (10, 12), (-30, 28), 'engine')                        # keel duct
+    for f in (-16, 0, 16):
+        box((-9, 9), (11, 12), (f - 1, f + 1), 'metal')                # ribs under the belly
+
+    # four round suspensor discs, proud of the belly so their light shows from the sides
+    for side in (1, -1):
+        for f, r in ((-22, 13), (18, 11)):
+            x = side * r
+            for hw, hf, u0, u1, mat in ((5, 3, 10, 14, 'dark'), (4, 5, 10.2, 13.8, 'dark'), (3, 6, 10.4, 13.6, 'dark'),
+                                        (6, 3, 9, 10, 'glow'), (5, 5, 9.1, 9.9, 'glow'), (3, 6, 9.2, 9.8, 'glow'),
+                                        (3, 3, 8, 9, 'glow')):
+                box((x - hw, x + hw), (u0, u1), (f - hf, f + hf), mat)
+
+    # prow: a low sloped desk grown out of the hull
+    box((-8, 8), (20, 25), (29, 33), 'bronze')
+    box((-5, 5), (20, 23), (33, 36), 'bronze')
+    desk = m.bone('desk', (0, 26, 29), (0.45, 0.0, 0.0))
+    box((-8, 8), (25, 27), (26, 33), 'accent', desk)
+    box((-6, 6), (27, 27.4), (27, 32), 'screen', desk)
+    for r in (-4, 3):
+        box((r, r + 1), (27, 30), (26, 27), 'metal', desk)
+    box((-2, 2), (20, 22), (41, 45), 'accent')                         # tip of the prow
+    box((-1, 1), (18, 19), (44.6, 45.4), 'lamp')
+    return m
+
+
 MODELS = {'sandbike': sandbike, 'buggy': buggy, 'ornithopter': ornithopter,
-          'groundcar': groundcar, 'royal_cart': royal_cart}
+          'groundcar': groundcar, 'royal_cart': royal_cart,
+          'suspensor_sled': suspensor_sled}

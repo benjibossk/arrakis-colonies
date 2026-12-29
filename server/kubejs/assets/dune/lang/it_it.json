@@ -13306,5 +13306,8 @@
   "dune.lwk.nav.intro": "La macchina ixiana piega lo spazio senza la Gilda. Chiede più spezia di loro.",
   "dune.lwk.nav.go": "[%1$s: %2$s spezia]",
   "dune.lwk.nav.far": "Toccate prima la macchina di navigazione a bordo della non-nave.",
-  "dune.lwk.nav.locked": "La macchina non risponde ancora. Completate prima la missione: %s."
+  "dune.lwk.nav.locked": "La macchina non risponde ancora. Completate prima la missione: %s.",
+  "item.dune.schematic_suspsled": "Schema: slitta a sospensori",
+  "dune.sled.on": "Slitta a sospensori: i contrabbandieri ora ne vendono lo schema.",
+  "dune.sled.off": "Slitta a sospensori: lo schema non è più in vendita."
 }

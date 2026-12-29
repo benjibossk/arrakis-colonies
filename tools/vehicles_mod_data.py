@@ -1,7 +1,7 @@
 """Item models, recipes, tags and language files of the dune_vehicles mod."""
 import os
 
-NAMES = ('sandbike', 'buggy', 'ornithopter', 'groundcar')
+NAMES = ('sandbike', 'buggy', 'ornithopter', 'groundcar', 'suspensor_sled')
 KEYS = ['item.dune_vehicles.sandbike', 'item.dune_vehicles.buggy', 'item.dune_vehicles.ornithopter',
         'entity.dune_vehicles.sandbike', 'entity.dune_vehicles.buggy', 'entity.dune_vehicles.ornithopter',
         'itemGroup.dune_vehicles', 'hud.dune_vehicles.fuel', 'hud.dune_vehicles.speed',
@@ -49,12 +49,12 @@ LANG = {
 
 # names added later, apart from the table above: (Groundcar, Royal Cart). The cart belongs to the story: no item.
 NEW_NAMES = {
-    'en_us': ('Groundcar', 'Royal Cart'), 'fr_fr': ('Voiture de sol', 'Chariot royal'),
-    'de_de': ('Bodenwagen', 'Königlicher Wagen'), 'es_es': ('Coche terrestre', 'Carro real'),
-    'it_it': ('Auto di superficie', 'Carro reale'), 'pt_br': ('Carro terrestre', 'Carro real'),
-    'pl_pl': ('Wóz naziemny', 'Królewski wóz'), 'ru_ru': ('Наземный автомобиль', 'Королевская повозка'),
-    'ja_jp': ('地上車', '王の車'), 'ko_kr': ('지상차', '왕의 수레'),
-    'zh_cn': ('地面车', '皇家御车'),
+    'en_us': ('Groundcar', 'Royal Cart', 'Suspensor Sled'), 'fr_fr': ('Voiture de sol', 'Chariot royal', 'Traîneau à suspenseurs'),
+    'de_de': ('Bodenwagen', 'Königlicher Wagen', 'Suspensorschlitten'), 'es_es': ('Coche terrestre', 'Carro real', 'Trineo de suspensores'),
+    'it_it': ('Auto di superficie', 'Carro reale', 'Slitta a sospensori'), 'pt_br': ('Carro terrestre', 'Carro real', 'Trenó de suspensores'),
+    'pl_pl': ('Wóz naziemny', 'Królewski wóz', 'Sanie na dryfach'), 'ru_ru': ('Наземный автомобиль', 'Королевская повозка', 'Суспензорные сани'),
+    'ja_jp': ('地上車', '王の車', 'サスペンサー橇'), 'ko_kr': ('지상차', '왕의 수레', '서스펜서 썰매'),
+    'zh_cn': ('地面车', '皇家御车', '悬浮器滑橇'),
 }
 
 FORMAT = {'id': 'minecraft:crafting_table'}
@@ -71,9 +71,10 @@ def write_data(res, save, variants):
         assert len(row) == len(KEYS) - 3, lang
         values = row[:3] + row[:3] + row[3:]
         names = dict(zip(KEYS, values))
-        car, cart = NEW_NAMES[lang]
+        car, cart, sled = NEW_NAMES[lang]
         names.update({'item.dune_vehicles.groundcar': car, 'entity.dune_vehicles.groundcar': car,
-                      'entity.dune_vehicles.royal_cart': cart})
+                      'entity.dune_vehicles.royal_cart': cart,
+                      'item.dune_vehicles.suspensor_sled': sled, 'entity.dune_vehicles.suspensor_sled': sled})
         save(os.path.join(assets, 'lang', lang + '.json'), names)
     for name in NAMES:
         model = {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'dune_vehicles:item/' + name}}

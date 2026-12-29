@@ -20,5 +20,7 @@
  "variant.dune_vehicles.smugglers": "밀수꾼",
  "item.dune_vehicles.groundcar": "지상차",
  "entity.dune_vehicles.groundcar": "지상차",
- "entity.dune_vehicles.royal_cart": "왕의 수레"
+ "entity.dune_vehicles.royal_cart": "왕의 수레",
+ "item.dune_vehicles.suspensor_sled": "서스펜서 썰매",
+ "entity.dune_vehicles.suspensor_sled": "서스펜서 썰매"
 }

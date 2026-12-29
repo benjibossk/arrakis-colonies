@@ -13306,5 +13306,8 @@
   "dune.lwk.nav.intro": "The Ixian machine can fold space without the Guild. It asks more spice than they do.",
   "dune.lwk.nav.go": "[%1$s: %2$s spice]",
   "dune.lwk.nav.far": "Touch the navigation machine aboard the no-ship first.",
-  "dune.lwk.nav.locked": "The machine does not answer yet. Win the mission first: %s."
+  "dune.lwk.nav.locked": "The machine does not answer yet. Win the mission first: %s.",
+  "item.dune.schematic_suspsled": "Schematic: suspensor sled",
+  "dune.sled.on": "Suspensor sled: the smugglers now sell its plan.",
+  "dune.sled.off": "Suspensor sled: its plan is no longer sold."
 }
