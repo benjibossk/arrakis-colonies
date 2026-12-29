@@ -5,7 +5,7 @@
  "effects": {
   "sky_color": 7977215,
   "fog_color": 14214911,
-  "water_color": 4175576,
+  "water_color": 6198176,
   "water_fog_color": 674406,
   "mood_sound": {
    "block_search_extent": 8,
@@ -13,8 +13,8 @@
    "sound": "minecraft:ambient.cave",
    "tick_delay": 6000
   },
-  "grass_color": 7981402,
-  "foliage_color": 6274890,
+  "grass_color": 6591295,
+  "foliage_color": 5012019,
   "ambient_sound": {
    "sound_id": "dune_ambience:kaitain"
   }
@@ -47,10 +47,12 @@
   [],
   [],
   [
+   "dune:scenery/kaitain_pool",
    "dune:scenery/kaitain_cypress",
    "dune:scenery/kaitain_topiary",
    "dune:scenery/kaitain_garden",
-   "dune:scenery/kaitain_obelisk"
+   "dune:scenery/kaitain_obelisk",
+   "dune:scenery/kaitain_elder"
   ],
   [],
   [],

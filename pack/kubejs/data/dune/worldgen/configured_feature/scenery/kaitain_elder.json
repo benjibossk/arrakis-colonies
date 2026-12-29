@@ -1,0 +1,12 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/elder_tree_1",
+   "dune:scenery/elder_tree_2",
+   "dune:scenery/elder_tree_3"
+  ],
+  "sink": 2,
+  "max_rise": 2
+ }
+}

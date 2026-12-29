@@ -3,9 +3,9 @@
  "temperature": 0.7,
  "downfall": 0.9,
  "effects": {
-  "sky_color": 9742779,
-  "fog_color": 11846345,
-  "water_color": 2060171,
+  "sky_color": 9411750,
+  "fog_color": 10726319,
+  "water_color": 4150624,
   "water_fog_color": 404026,
   "mood_sound": {
    "block_search_extent": 8,
@@ -13,8 +13,8 @@
    "sound": "minecraft:ambient.cave",
    "tick_delay": 6000
   },
-  "grass_color": 6063177,
-  "foliage_color": 4353598,
+  "grass_color": 6056773,
+  "foliage_color": 4609850,
   "ambient_sound": {
    "sound_id": "dune_ambience:caladan_sea"
   }
@@ -47,6 +47,9 @@
   [],
   [],
   [
+   "dune:scenery/caladan_rice",
+   "dune:scenery/caladan_orchard",
+   "dune:scenery/caladan_vines",
    "dune:scenery/caladan_stacks",
    "dune:scenery/caladan_stones",
    "dune:scenery/caladan_boulders"

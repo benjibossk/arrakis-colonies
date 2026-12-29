@@ -318,23 +318,23 @@ hash = "6f7df3ff8912aa04e43b996b944fadc82e818fbd9a19e63458b5e39117fe6de3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/de_de.json"
-hash = "90f14fbefcbd82712f1e2762888ee2da108f33eb9226aa14c8ed9be6ee7d8870"
+hash = "950d14584e86088c3b85a235734ee728f8f7a9344fe09006186d9a2274c8c9a3"
 
 [[files]]
 file = "kubejs/assets/dune/lang/en_us.json"
-hash = "d01e8369b9f19de806187d7c42a9345ecf7cc4c932030be298221f4852c6f060"
+hash = "0ce2b866147b802aaed756e28ab2c5f096415a13f176ab7086a415ff38bf816b"
 
 [[files]]
 file = "kubejs/assets/dune/lang/es_es.json"
-hash = "f1f9a61d6ade47b0fef7929dd089dbfb879417a6f43704dd7a06e434da289ebe"
+hash = "ba6638fc6591ec10f29ec4770e9f5ded8a562e03fc3d676be448d80a4328b02e"
 
 [[files]]
 file = "kubejs/assets/dune/lang/fr_fr.json"
-hash = "d480151e7b12c506128a667274d2f877259ba4878e63fc2af526509175b0a814"
+hash = "e2b84a3d010ff2b6b35d4b9a4150956b275b0c478ee3846674ddcafed8b15725"
 
 [[files]]
 file = "kubejs/assets/dune/lang/it_it.json"
-hash = "613edad72e6b3f647f2d1d01648f1604d64bb8e924fa62a820a631620e82bec6"
+hash = "bd205fe3c40a08ede8b22e3313483f4f2b526bfdfc58446dc5be6d1030bc8857"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ja_jp.json"
@@ -342,19 +342,19 @@ hash = "cad31f9b5ca55f03615eb4072a104c70d3c192cd40270c8860727364adc8c32a"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ko_kr.json"
-hash = "9f353fc7f5811c2d6d0dfeb4ceece799aae8c1fdf87706bbd6db362876aa9565"
+hash = "097ab8641479175bfed519e3782fa0856f7c1efa3aab040dec9a8f94162b6756"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pl_pl.json"
-hash = "bedc97473830a6c0d0771905e8ff01b9cd0f5b2d5b49c869c91ff1ca35a13339"
+hash = "2a946692fb9599ae5343473f109778550f984f52aecd36c600b14c5e8113e519"
 
 [[files]]
 file = "kubejs/assets/dune/lang/pt_br.json"
-hash = "2010f556c2b71d9e299884024bafac817b05d56d24f25901105a903f203b3ade"
+hash = "44ec9dfadcac5a536b81ec21119576aef2becc2c442cd15f8b407915ce4f913d"
 
 [[files]]
 file = "kubejs/assets/dune/lang/ru_ru.json"
-hash = "3bb980cf0008f099efd7d1309f9068ed36be454a375bf54ff59e296f6dc92266"
+hash = "a56639b4104a6535883707a0343185e5a2cd1fc3a14b2da0428d1e8579bc95f9"
 
 [[files]]
 file = "kubejs/assets/dune/lang/zh_cn.json"
@@ -16649,6 +16649,18 @@ file = "kubejs/data/dune/structure/scenery/dead_tree_3.nbt"
 hash = "67a4a65eea6af139ef9868a831bc6b3cf6d78327591e6920fe810de55a6a6035"
 
 [[files]]
+file = "kubejs/data/dune/structure/scenery/elder_tree_1.nbt"
+hash = "a0b791b4865e233eb618d1d535f5c1ebcc4431a072616e1d480b46ca84a23c74"
+
+[[files]]
+file = "kubejs/data/dune/structure/scenery/elder_tree_2.nbt"
+hash = "14b6f594d2c53e79025310d3b596d3a91a45878ca220e9bf944361e6daa623a9"
+
+[[files]]
+file = "kubejs/data/dune/structure/scenery/elder_tree_3.nbt"
+hash = "a4f3388fb31cf3b0d4db3526a0dcbf96c6b29972b412132a16e6e30464824a88"
+
+[[files]]
 file = "kubejs/data/dune/structure/scenery/fallen_log_1.nbt"
 hash = "7eff3bbce2dcb7c1e776799c7363788345222406694049a1382b70ba9bf19e4c"
 
@@ -16685,6 +16697,14 @@ file = "kubejs/data/dune/structure/scenery/ice_fin_3.nbt"
 hash = "622b2603deb437caab44a3dea452c3dc68ef17f163dfe06d527eb16219de1c1a"
 
 [[files]]
+file = "kubejs/data/dune/structure/scenery/lily_pool_1.nbt"
+hash = "beac396e4698f5af280e1e5e9aa9dc0e4a2c2d9a92957255cf8c2da69871ba39"
+
+[[files]]
+file = "kubejs/data/dune/structure/scenery/lily_pool_2.nbt"
+hash = "42c9cdf557449d8e626dff560915185df0edbd00e084464042a720a6ab47964a"
+
+[[files]]
 file = "kubejs/data/dune/structure/scenery/mossy_boulder_1.nbt"
 hash = "5605d635e348361e4233f154c372b5560f3d1320fc0ff4a223a7cd566bdf9311"
 
@@ -16703,6 +16723,14 @@ hash = "7c123be305aec0f0cf48b8d29f952a52ce5cc058b85d9020aebe6729b0ec5d38"
 [[files]]
 file = "kubejs/data/dune/structure/scenery/obelisk_2.nbt"
 hash = "2765c8bafe75ec43445db48cc659863aed19053d7f142987dd3e6b316d72e7f9"
+
+[[files]]
+file = "kubejs/data/dune/structure/scenery/orchard_1.nbt"
+hash = "5440a2a82070b6bbe06d1f82e3ad4619941509535a24dcc9b91cec475559b549"
+
+[[files]]
+file = "kubejs/data/dune/structure/scenery/orchard_2.nbt"
+hash = "f7132f40bc201517b0054055f634f6553cc8465f8859a56d629fec3334bebade"
 
 [[files]]
 file = "kubejs/data/dune/structure/scenery/pipeline_1.nbt"
@@ -16731,6 +16759,14 @@ hash = "1ae7d7daeaec588bacdc20dce332c148a10a63ef163a2ce97f95d76fc18bac70"
 [[files]]
 file = "kubejs/data/dune/structure/scenery/pylon_2.nbt"
 hash = "2007d2a519a7598abd3647d80e092b25b79dc83206bd13a47c23dbf2c081a88f"
+
+[[files]]
+file = "kubejs/data/dune/structure/scenery/rice_terrace_1.nbt"
+hash = "b5760fc1072ff153eca26d57c07fac8878c313d55263092797940446772f24e3"
+
+[[files]]
+file = "kubejs/data/dune/structure/scenery/rice_terrace_2.nbt"
+hash = "a108ff69813f61ce90cb9021e2331bc2754a16d96104aa3ab9c5ddda06462fc4"
 
 [[files]]
 file = "kubejs/data/dune/structure/scenery/rock_arch_1.nbt"
@@ -16883,6 +16919,14 @@ hash = "2cde55e51df28f6068e10b453c52c88f250839be60abfb5ab905e40dba71961e"
 [[files]]
 file = "kubejs/data/dune/structure/scenery/vent_2.nbt"
 hash = "bc0d93209ee144cb3b30ad256c8186c427af251e8dee50d56ba3f574bf4bd9d5"
+
+[[files]]
+file = "kubejs/data/dune/structure/scenery/vineyard_1.nbt"
+hash = "ae4b36a4a88332122de2d01807ac604b2ba947425284590ccfebca5d0d3d86fc"
+
+[[files]]
+file = "kubejs/data/dune/structure/scenery/vineyard_2.nbt"
+hash = "02fba5b6746a3b1f338e5a9aaf737a68d1f1b73640c02dc4ea5b8dc84112339b"
 
 [[files]]
 file = "kubejs/data/dune/structure/scenery/wind_tree_1.nbt"
@@ -17346,51 +17390,51 @@ hash = "79ce322e8ec15b79bdccc6e3813faf97ee9e07dd67d5da135520e335fe9fa6a3"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/caladan_coast.json"
-hash = "cbd70785f0671ae0365b50fc489a6f2585f2b8f9a52de6ac881ec0b22b07065b"
+hash = "1e1cd78466ba640e09cd309586ff663a175d6969d37269c449659a346f664189"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/caladan_deep_ocean.json"
-hash = "59a22da8a0403a1a557a97d971454d430e21d9a3d04d4191806b4da22d107ff1"
+hash = "3f21298325d17229ec08a572eb40dd6a1db475ad0b4bec69d8c970fb4da2d366"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/caladan_forest.json"
-hash = "7d4558f0ed50bde683a449d5103c5c89052de637d6252a1b2bdf4752f41d92eb"
+hash = "cac755e8bdbc504718b824aa0de184c6680038024c7c46486c0b2a52bad3acf7"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/caladan_highlands.json"
-hash = "382efd73ce61b7efc460c91096a7b5123d983a1772310102395116b68f9a8150"
+hash = "0ec880852740069d729add22b992172da5e9889388a9530ee2300937bb51a5bc"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/caladan_ocean.json"
-hash = "c76dc3d358b5840dfc70bcd0218fb2cccb8abd30209775f64b6f1c5582d85f39"
+hash = "408f16206ad5d8f539946eb11c308bcfd4107ab7ec160e646ca9a33cdce04a91"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/deep_desert.json"
-hash = "ce50e7991b29b7e77df42bb55e685cbda4f99ddf0a7e3d146c1b843fc689ef0d"
+hash = "5632dc75cba61c064441896a6c7d0164cb03211c8268ea5abbb02808476d5951"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/enfeil_cape.json"
-hash = "b63aa9cd71bfe1aeaf4546a943aa752eddca22ead221b8a23af44ff766222f25"
+hash = "14250a6d666a1d1dd0f2600a98ebabf461449ca242fa98fec8beb700f52b8d52"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/enfeil_flats.json"
-hash = "6626520e34b6f6554ff9e923e83e5791da7176ac023676bd870bf6d645da53c3"
+hash = "0515d84de1ecd0469fbb986292ab927060e36032fa528e384fde3c2d77e0b845"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/enfeil_plain.json"
-hash = "6626520e34b6f6554ff9e923e83e5791da7176ac023676bd870bf6d645da53c3"
+hash = "0515d84de1ecd0469fbb986292ab927060e36032fa528e384fde3c2d77e0b845"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/enfeil_sea.json"
-hash = "09eda7a0834d168cc273a71bfba01450d3d34579f06b284a70d20d49d2303594"
+hash = "7c39346b6b82ff1dc69c973c0503b6a1bf97b5f2d10b64f144251ffce5ddd9de"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/enfeil_shore.json"
-hash = "725c0f531b0a8b5dd9a68cc37e1c69c78da777a4f1f2919add2a9d2cd3acb867"
+hash = "0b6103a9a64f9142cb30bc36b79d1e7a70736b34cbe5e4102938f483185c33c6"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/erg.json"
-hash = "ed7b5c7977c996756cf24dcb0298a11b0bc8c1ca9a57463436114fd1a782fdf7"
+hash = "b65e68586c6a3f129659e8b70b0a4f558245b2bb320d0b0664a51443aa337dfc"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/giedi_crags.json"
@@ -17406,19 +17450,19 @@ hash = "e95d3c17346457d946be12b135633d5ff82c47576250a0ddd9f6202e6736d2d5"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/kaitain_gardens.json"
-hash = "6db6c86050bf34ceaca17ba09fa2a1a8d943c5321a0d68f4694c0404294378e5"
+hash = "01857f96dff8542e010a41e59a21d7367315a0153af071a649619a746acf262d"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/kaitain_meadows.json"
-hash = "cd25d267d47e01de1c4ed8db766cdd322271742bbbd9ba389901d9c51cb2057c"
+hash = "8acc6e718c9b90dd893009a70c2ce22a834f016f39c541ae80a6b2a89aeb3926"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/kaitain_parks.json"
-hash = "14ac0db1f78d04afbd6ab36a380fac66737f9d1b27d0f7b446e912341ad6f427"
+hash = "0ad8d4f0ac86431aa4c85c1a0b5237739d109babb75c1d6304804327c8959d9b"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/kaitain_waters.json"
-hash = "76676e955d6f90127b7c20d2aa8987626e8226134b345906744c26e3c92a2bb6"
+hash = "c021d5fbd2d398a25856a2cdd9caaf12d93dc0a9b3f5cd97c1887b51c03e74d4"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/biome/polar_cap.json"
@@ -17473,6 +17517,10 @@ file = "kubejs/data/dune/worldgen/configured_feature/scenery/arrakis_boulders.js
 hash = "3bb8ded2da84e59dc2eb608fb9c68eb21a536a55faa71f2df366ee92cddf538e"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/configured_feature/scenery/arrakis_erg_boulders.json"
+hash = "3bb8ded2da84e59dc2eb608fb9c68eb21a536a55faa71f2df366ee92cddf538e"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/configured_feature/scenery/arrakis_fin.json"
 hash = "c35154358eeaef4d73f23b324670285a1e32c0a0a937e91aa0cda2b28a82254e"
 
@@ -17501,12 +17549,24 @@ file = "kubejs/data/dune/worldgen/configured_feature/scenery/caladan_logs.json"
 hash = "832cd4f74cacf7cff80d467c94a56544942e35d261bd7c96ec087e8c9f59f276"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/configured_feature/scenery/caladan_orchard.json"
+hash = "acc8fd063e66739b4de604968ec56b8576cdc22ebfa53735001a098ea65df60b"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/configured_feature/scenery/caladan_rice.json"
+hash = "34a294846819a9cd6ec6334e5381d2d85aa7da8481109d2e9e663ca097cbbf4d"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/configured_feature/scenery/caladan_stacks.json"
 hash = "236ed1337aea2c2464c5f5f742013d512aefe82474d5faa9e7720085f9abca15"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/configured_feature/scenery/caladan_stones.json"
 hash = "eae713e09dd0148a51dabb46b5e68a99cb03b8f18fffe7c1974961a481096ce1"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/configured_feature/scenery/caladan_vines.json"
+hash = "5bd53683a02925c2e5181ec3a5a144f93ad90bb11575d9c4c71cdbccf02ad3c7"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/configured_feature/scenery/enfeil_boulders.json"
@@ -17549,12 +17609,20 @@ file = "kubejs/data/dune/worldgen/configured_feature/scenery/kaitain_cypress.jso
 hash = "7e37f201989b9e3d33dc2e55fd72406bb85c9b03e8547f7a0251998c7931a4a4"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/configured_feature/scenery/kaitain_elder.json"
+hash = "36dabcad2d477475c534cf95bd9974d1a991bed34bbbfd7d943b921bec7c64ee"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/configured_feature/scenery/kaitain_garden.json"
 hash = "1ac0a869144b2af4bdd30802321f2ddf982b4c04af29b38d5902b502503f8771"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/configured_feature/scenery/kaitain_obelisk.json"
 hash = "74d6def4adfcc6f40bc3862286e0f5560080fe36f878760c4d5da86ac69cac64"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/configured_feature/scenery/kaitain_pool.json"
+hash = "352e17b125a1e918616d718e66b0f735ca9f3ebad667af8645c4b85215949c8e"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/configured_feature/scenery/kaitain_topiary.json"
@@ -17594,7 +17662,7 @@ hash = "778086479b9327763926149c724d13ca45c4dcbe4764e0c5990ea09327c0286f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/arrakis.json"
-hash = "2e9d959a2769841d9005f378836fb98aa0ed0dce9d2fbd8ede02aeee10771411"
+hash = "e71bff5e22cb9af0b750053dc34df895b123cca9d85f17b85d8246cc5fc96210"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/caladan.json"
@@ -17606,7 +17674,7 @@ hash = "8c5794931fe52a0824d0815d780f88e07db3a35a684fb94cc372b9646583600c"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/giedi_prime.json"
-hash = "82a84460f0075e19fe1ba643d3851ad2b8d71d191e1b1b06feb2a2ca9544127d"
+hash = "7db1a193e988add9c8eb0fbf0cd701ceaf00090c6a25d4aa6a9e5e0ef73d0d8e"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/kaitain.json"
@@ -17614,7 +17682,7 @@ hash = "58ddb328ce1e8fe5c3753346e6c03776bdb9d82957e93724028c4bfe29f1991f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/salusa_secundus.json"
-hash = "4509475270be136af6a01beb3f542473cb163b181cc5cdde678b30e8c3e58f8b"
+hash = "b2af47dbe8b0aa57bceed5e3c57050ebece757dd067816e56cbc721d2306150f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/wallach_ix.json"
@@ -17630,15 +17698,19 @@ hash = "9065172e83491716592d45394b3a3d1fbdf65141726d48ce37771903208b0ad7"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/arrakis_arch.json"
-hash = "38c43a98896d4eba0eaebe47a0ea80fd111a4ed16274b921334fa4b587b74ac2"
+hash = "71438ef67ada46bb0f81177646a578d7ac10fd108bee30d701cc9f162790a618"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/arrakis_boulders.json"
 hash = "e17946bd1813e744ece2f4e6c4f69fd83402600080bb6c8b6c0f190ac4a1a873"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/placed_feature/scenery/arrakis_erg_boulders.json"
+hash = "e4b1164b5099f838ee2d639c62926f32df69bcfb07ec3e76dd61b1d5deedbce6"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/arrakis_fin.json"
-hash = "a854522d2aa71ec15cef6f0b8259fc2587c8e722453f08f8655dee839e4b76f7"
+hash = "7057ccaff5014f7e65f5d39d05af8244ee52e63e14753c7bb825aa6604e9af98"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/arrakis_ice.json"
@@ -17650,11 +17722,11 @@ hash = "d469b3ed272d3975f24c5609b931d688b553f0124363bf1ffb811a2cc4aac41f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/arrakis_salt_teeth.json"
-hash = "7334fbfc5cd920d6bf4e79bc776c392a7fba8aa171c3e3ee673bf1b1159fb431"
+hash = "054f6eb421334e3f30453df4690196d348f7883198c01a21fe177a3b39d18415"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/arrakis_spires.json"
-hash = "1f927d5841838fcc965c7092bc5caba21313e76a060c7c916e27725405ee1710"
+hash = "ceb0675078fce512ae124b4f850e8ff03437d09e6f30ee4cd812fe1e05534ccc"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_boulders.json"
@@ -17665,12 +17737,24 @@ file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_logs.json"
 hash = "95904857c1bdf17a10cc2f675cf439599a80bc984c99e4c887b466ecd62a3484"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_orchard.json"
+hash = "4ecbbe144e07ab87fb6fe0e53252a2f77567e9abf416aebfe8980b93aebcb767"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_rice.json"
+hash = "a2a9bbc48fdada0f1167425d2f5b09ed06cc95e22f3eecb8c4f46e0998bb75ad"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_stacks.json"
 hash = "f1e3b79af0914d972de133a0604cf8f6141899c951a5d6e8c7209cd74b1894c6"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_stones.json"
 hash = "5c91a538fb2e87bfea7ce490171c613ce451e64a120dcd5381fe014de141628f"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_vines.json"
+hash = "dfc13fb8191e0ea8e464c9160e992085f5a6735c7c93ce9050eb9ccd467e902f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/enfeil_boulders.json"
@@ -17713,12 +17797,20 @@ file = "kubejs/data/dune/worldgen/placed_feature/scenery/kaitain_cypress.json"
 hash = "8dfc7d1edfe9c05e22d7af819f865937e28e5543bd8c4f3d95df4b5a8c1a375d"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/placed_feature/scenery/kaitain_elder.json"
+hash = "9964dbbf50b5b442f7a04af879686f9a417b93833cc52f100728c512ab770ead"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/kaitain_garden.json"
 hash = "9cb574a4d9d648cfaaf725076b676d364f37de05c2bda1dbe41941f59b2f7a86"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/kaitain_obelisk.json"
 hash = "1f9a478864091e2974114ad1a73e35d3f6ce692dbbf93e94927ffd0e89cc753f"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/placed_feature/scenery/kaitain_pool.json"
+hash = "b99c99b38581131999b1db6b5ec9fc4799a631bd0dcf68707247a6c5f435966a"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/kaitain_topiary.json"
@@ -17978,7 +18070,7 @@ hash = "fecce9872e64a3851b92900cb36c691941da7b5a53cf66ce0a8315a786b681e5"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/carryall_drop.json"
-hash = "8508cf4ed21cdc771ce0140921291a7b3ea36069befc2287afa31c39b53cc4bc"
+hash = "0fb9e8c163093db13b08ab2f09ff7500be3d601c60b8887cd5d835218a9a48ed"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/carthag.json"
@@ -17986,7 +18078,7 @@ hash = "7b895396114b6dd1dbfa88feb9bd93115bbf88c5240cf1c0493ae9623136f3d9"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/crashed_ornithopter.json"
-hash = "e9c8ce2fae03d35f75e4f22e052cc124970c76d9423a3e3bdebaa1d436c07c3c"
+hash = "2b90cfdda3c5651535b89dbc67f321250a89e6bed65d448838fc067559655272"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/enfeil_battlefield.json"
@@ -18022,7 +18114,7 @@ hash = "d147821247f249cd2b8a0c2beeabf3d8d5c4f5015fb6acd6d7265c73dca0fa5b"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/harvester_wreck.json"
-hash = "20c30b3c9b7d13a0181a891f29f5169d36e1ebfd95db7955b8dd0c44af9ee1fe"
+hash = "0bd0d29789265b4b413604cc635299939431dde3d1614fa058bfa5495cb7e36f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/imperial_keep.json"
