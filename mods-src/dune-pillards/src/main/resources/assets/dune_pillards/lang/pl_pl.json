@@ -1,0 +1,7 @@
+{
+  "dune_pillards.configuration.title": "Dune - Ustawienia",
+  "dune_pillards.configuration.section.dune.pillards.client.toml": "Ustawienia",
+  "dune_pillards.configuration.section.dune.pillards.client.toml.title": "Ustawienia",
+  "dune_pillards.configuration.tumbleweeds": "Biegacze pustynne",
+  "dune_pillards.configuration.tumbleweeds.tooltip": "Suche krzaki toczone przez wiatr na Arrakis. Widoczne tylko u ciebie; brak przy minimalnych cząsteczkach."
+}

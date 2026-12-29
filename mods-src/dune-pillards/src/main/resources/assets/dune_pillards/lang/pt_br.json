@@ -1,0 +1,7 @@
+{
+  "dune_pillards.configuration.title": "Dune - Configurações",
+  "dune_pillards.configuration.section.dune.pillards.client.toml": "Configurações",
+  "dune_pillards.configuration.section.dune.pillards.client.toml.title": "Configurações",
+  "dune_pillards.configuration.tumbleweeds": "Arbustos rolantes",
+  "dune_pillards.configuration.tumbleweeds.tooltip": "Arbustos secos rolando ao vento em Arrakis. Só na sua tela; nenhum com partículas no mínimo."
+}

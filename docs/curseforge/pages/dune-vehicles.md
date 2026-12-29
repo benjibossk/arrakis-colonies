@@ -1,6 +1,6 @@
 ![Dune - Vehicles](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/head_dune-vehicles.jpg)
 
-**A sandbike, a dune buggy and an ornithopter for crossing the desert.**
+**Three desert vehicles for Minecraft: a one-seat sandbike, a four-seat dune buggy and a two-seat ornithopter that flies with flapping wings.**
 
 - **Sandbike** (1 seat), **dune buggy** (4 seats) and flapping-wing **ornithopter** (2 seats).
 - Use the item on the ground to deploy a machine; break it to pick it up.

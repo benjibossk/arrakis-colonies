@@ -59,7 +59,7 @@ function slsAtGate(p) {
   if (String(p.level.dimension) != SLS_DIM) return false
   try {
     let at = new ArkPos(Math.floor(p.x), Math.floor(p.y), Math.floor(p.z))
-    let found = p.level.structureManager().getStructureWithPieceAt(at, ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:salusa_prison')))
+    let found = p.level.structureManager()['getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)'](at, ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:salusa_prison')))
     return !!found && found.isValid() == true
   } catch (err) { console.error('[dune] the gate of the trial was not read: ' + err); return false }
 }

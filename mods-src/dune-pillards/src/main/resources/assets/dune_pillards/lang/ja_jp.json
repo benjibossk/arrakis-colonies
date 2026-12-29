@@ -1,0 +1,7 @@
+{
+  "dune_pillards.configuration.title": "Dune - 設定",
+  "dune_pillards.configuration.section.dune.pillards.client.toml": "設定",
+  "dune_pillards.configuration.section.dune.pillards.client.toml.title": "設定",
+  "dune_pillards.configuration.tumbleweeds": "回転草",
+  "dune_pillards.configuration.tumbleweeds.tooltip": "アラキスで風に転がる枯れ草。自分の画面にのみ表示。パーティクル最小では出ません。"
+}

@@ -221,12 +221,17 @@ function drillEnds() {
   assert(!t.said('pord.drill.won'), 'the wave stands')
   // one who has arrived and sees nobody walks on to the nearest man, and is told once; one who fights is left alone
   const wave = t.group('drill-w40').theirs, prey = t.group('drill-A').ours[0], asked = wave.map(en => en.told || 0)
-  wave.forEach(en => { Object.assign(en, { x: prey.x + 20, z: prey.z, order: 'hold' }) })
+  // in the game the order is still 'march' once there (seen on 29 December)
+  assert(wave.every(en => en.order == 'march'))
+  const back = Object.assign({}, wave[0].to)
+  Array.from(['A', 'B', 'C']).map(g => t.group('drill-' + g)).filter(g => g).forEach(g => g.ours.forEach(en => { en.x = back.x + 20; en.z = back.z }))
+  wave.forEach(en => { en.x = back.x + 2; en.z = back.z })
   wave[1].target = prey
   wave[2].x = prey.x + 5
+  wave[3].x = back.x - 12
   t.go(1)
-  assert(wave[0].order == 'march' && Math.hypot(wave[0].to.x - prey.x, wave[0].to.z - prey.z) < 20, 'the wave stands idle')
-  assert(wave[1].order == 'hold' && wave[2].order == 'hold', 'a man who fights is turned away')
+  assert(Math.hypot(wave[0].to.x - prey.x, wave[0].to.z - prey.z) < 1, 'the wave stands idle')
+  assert([1, 2, 3].every(i => (wave[i].told || 0) == asked[i]), 'a man who fights or still walks is turned away')
   t.go(3)
   assert.strictEqual((wave[0].told || 0) - asked[0], 1, 'the order comes every second')
   t.slay('drill-w40')
@@ -410,8 +415,9 @@ const DEFECTS = [
   ['waves are not waited for', 'dune_plan_orders_engine.js', 'if (!pending && spots', 'if (spots'],
   ['the men of a wave are forgotten', 'dune_plan_orders.js', 'coming += wave.length', 'coming += 0'],
   ['a wave is forgotten the second it comes', 'dune_plan_orders.js', "'march', '')) coming++", "'march', '')) coming += 0"],
-  ['a wave stands idle at its place', 'dune_plan_orders.js', 'wave.forEach(en => pordHunt(s, en, men))', ''],
-  ['a wave is ordered every second', 'dune_plan_orders.js', "String(en.frontOrderName()) != 'hold' || ", ''],
+  ['a wave stands idle at its place', 'dune_plan_orders.js', 'wave.forEach(en => pordHunt(s, en, men, now, rear))', ''],
+  ['a wave is ordered every second', 'dune_plan_orders.js', "== 'march' && Math.hypot(goal.x", "== '' && Math.hypot(goal.x"],
+  ['a wave waits for an order that never comes', 'dune_plan_orders.js', "== 'march' && Math.hypot(goal.x - en.x, goal.z - en.z) > PORD_THERE", "!= 'hold'"],
   ['anyone opens it', 'dune_plan_orders.js', "C.literal('on').requires(op)", "C.literal('on')"],
   ['closing leaves the field full', 'dune_plan_orders.js', 'if (!open) Object.keys(pordMem).forEach(id => pordEnd(s, id))', ''],
   ['an exercise leaves its soldiers', 'dune_plan_orders.js', "if (now.kind == 'drill') pordDismiss(s)", ''],

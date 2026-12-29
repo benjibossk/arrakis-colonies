@@ -58,7 +58,7 @@ function bladeAt(p, world, tag) {
   if (String(p.level.dimension) != String(DV_PLANETS[world].dim)) return false
   try {
     let at = new ArkPos(Math.floor(p.x), Math.floor(p.y), Math.floor(p.z))
-    let found = p.level.structureManager().getStructureWithPieceAt(at, ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:' + tag)))
+    let found = p.level.structureManager()['getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)'](at, ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:' + tag)))
     return !!found && found.isValid() == true
   } catch (err) { console.error('[dune] the house of a master was not read: ' + err); return false }
 }

@@ -1796,3 +1796,14 @@ Three landmarks of bare rock on the open sand, in the beds of the massifs and in
 **Side effects.** A spice blow only replaces sand, so it does not harm the rock. The sand right under a span reads as rock to the worm and to the spice (they look at the highest block): a blow there starts without its warning time, and a worm turns aside from it. Scenery of the biome may sit on top of an arch.
 
 **Changing them.** `python -X utf8 tools/gen_arches.py`, then `node tools/test_rock_arches.js` (nothing floats, way through, roots, every place avoided). Run the generator again after adding a place on the sands.
+
+## Tumbleweeds and dry bushes (built, never seen in game)
+
+**Tumbleweeds** (`mods-src/dune-pillards`, `Virevoltants` and `VirevoltantPhysique`). Balls of dry twigs, 0.6 to 1.1 block across, rolling with the wind over the erg and the salt flats, rarely in the deep desert. They turn exactly as far as they travel, bounce, hop a one-block step, follow the ground down, and fade out against anything taller, in water, under a roof or far from the player. Drawn on each client only: no entity, no packet, no sound, nothing on the server, and the worm does not hear them.
+
+- The wind direction comes from the world day time, so all players see the same wind; it turns slowly from day to day. Where each bush is differs from one player to the next.
+- At most 3 in calm weather, 12 in a storm (thunder level above 0.5 on Arrakis). Half with decreased particles, none with minimal particles.
+- Off switch: Mods > Dune Pillards > Config > Tumbleweeds (`dune_pillards-client.toml`).
+- Art: `tools/gen_tumbleweed.py`. Test: `tools/test_tumbleweed.js` (physics run by Java).
+
+**Dry bushes.** Half of the `minecraft:dead_bush` keep the vanilla look, the others have four shapes in relief, picked and turned by position (resource files only: the block, its drops and its uses are unchanged, and existing worlds show them too). The potted bush and the item are vanilla. About 60 faces for a bush in relief, against 4 for vanilla.

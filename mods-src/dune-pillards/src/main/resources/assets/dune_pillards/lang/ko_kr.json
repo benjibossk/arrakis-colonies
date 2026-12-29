@@ -1,0 +1,7 @@
+{
+  "dune_pillards.configuration.title": "Dune - 설정",
+  "dune_pillards.configuration.section.dune.pillards.client.toml": "설정",
+  "dune_pillards.configuration.section.dune.pillards.client.toml.title": "설정",
+  "dune_pillards.configuration.tumbleweeds": "회전초",
+  "dune_pillards.configuration.tumbleweeds.tooltip": "아라키스에서 바람에 구르는 마른 덤불. 내 화면에만 표시되며 입자 최소 설정에서는 없습니다."
+}

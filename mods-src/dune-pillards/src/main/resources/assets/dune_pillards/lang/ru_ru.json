@@ -1,0 +1,7 @@
+{
+  "dune_pillards.configuration.title": "Dune - Настройки",
+  "dune_pillards.configuration.section.dune.pillards.client.toml": "Настройки",
+  "dune_pillards.configuration.section.dune.pillards.client.toml.title": "Настройки",
+  "dune_pillards.configuration.tumbleweeds": "Перекати-поле",
+  "dune_pillards.configuration.tumbleweeds.tooltip": "Сухие кусты, катящиеся по ветру на Арракисе. Только на вашем экране; нет при минимуме частиц."
+}

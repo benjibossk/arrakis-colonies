@@ -1,0 +1,7 @@
+{
+  "dune_pillards.configuration.title": "Dune - Einstellungen",
+  "dune_pillards.configuration.section.dune.pillards.client.toml": "Einstellungen",
+  "dune_pillards.configuration.section.dune.pillards.client.toml.title": "Einstellungen",
+  "dune_pillards.configuration.tumbleweeds": "Steppenläufer",
+  "dune_pillards.configuration.tumbleweeds.tooltip": "Trockene Büsche, die auf Arrakis im Wind rollen. Nur auf deinem Bildschirm; keine bei minimalen Partikeln."
+}

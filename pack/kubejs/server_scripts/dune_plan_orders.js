@@ -6,6 +6,7 @@ const PORD_LETTERS = ['A', 'B', 'C']
 const PORD_TROOPS = { atreides: 'atreides_trooper', harkonnen: 'harkonnen_trooper', corrino: 'corrino_trooper', fremen: 'fremen_warrior', smugglers: 'smuggler_trooper' }
 const PORD_MEN = 4                          // soldiers of each group of an exercise
 const PORD_HUNT = 12           // a soldier who holds chases no further than this (Soldier.java, CHASE)
+const PORD_THERE = 5           // a man this near his goal has arrived: four men do not stand on one block
 const PORD_AWAY = 96                        // a leader further than this gives up the exercise
 const pordOpen = s => s.persistentData.getBoolean('dune_tactics_on')
 const pordTesting = s => s.persistentData.getBoolean('dune_tactics_test')
@@ -211,7 +212,7 @@ function pordDrillStart(s, p, n) {
   if (frontMem.bat || frontMem.muster || (typeof battleBusy == 'function' && battleBusy())) { p.tell(TR('pord.drill.war').color('red')); return }
   if (Object.keys(pordMem).some(k => k != id && pordMem[k].kind == 'drill')) { p.tell(TR('pord.drill.taken').color('red')); return }
   pordEnd(s, id)
-  const ix = fieldScan(s), now = { kind: 'drill', n: n, from: { x: Math.floor(p.x), z: Math.floor(p.z) }, face: yawOf(p), t: 0, run: null, waves: d.waves.slice(0), sent: [], spots: [] }
+  const ix = fieldScan(s), now = { kind: 'drill', n: n, from: { x: Math.floor(p.x), z: Math.floor(p.z) }, face: yawOf(p), t: 0, run: null, waves: d.waves.slice(0), sent: [], goals: {}, spots: [] }
   const troop = PORD_TROOPS[getFaction(p)] || 'atreides_trooper'
   const want = d.spots.reduce((a, x) => a + x[2], 0) + d.waves.reduce((a, x) => a + x[2], 0) + PORD_MEN * PORD_GROUPS
   let short = fieldRoom(s, ix) < want
@@ -244,16 +245,20 @@ function pordEnd(s, id) {
   delete pordMem[id]
   if (now.kind == 'drill') pordDismiss(s)
 }
-// A man of a wave who has reached his place and sees nobody walks on to the nearest of the player's men. A march becomes
-// a hold at its end (Soldier.java), so the order is given once a walk, never every second.
-function pordHunt(s, en, men) {
-  if (String(en.frontOrderName()) != 'hold' || en.getTarget()) return
+// A man of a wave who has reached his place and sees nobody walks on to the nearest of the player's men. The order stays
+// 'march' at its end (Soldier.java), so his goal is kept here: he is told once a walk, never every second.
+function pordHunt(s, en, men, now, rear) {
+  if (en.getTarget()) return
+  const id = String(en.uuid), goal = now.goals[id] || rear
+  if (String(en.frontOrderName()) == 'march' && Math.hypot(goal.x - en.x, goal.z - en.z) > PORD_THERE) return
   let near = null, far = 0
   men.forEach(m => {
     let d = Math.hypot(m.x - en.x, m.z - en.z)
     if (!near || d < far) { near = m; far = d }
   })
-  if (near && far > PORD_HUNT) en.frontOrder('march', near.x, frontHigh(frontLevel(s), near.x, near.z), near.z, '')
+  if (!near || far <= PORD_HUNT) return
+  now.goals[id] = { x: near.x, z: near.z }
+  en.frontOrder('march', near.x, frontHigh(frontLevel(s), near.x, near.z), near.z, '')
 }
 // One second of an exercise: waves, what is left, marks on the ground
 function pordDrillSecond(s, p, now) {
@@ -268,7 +273,7 @@ function pordDrillSecond(s, p, now) {
   now.sent.forEach(key => {
     let wave = fieldGroup(ix, key).theirs
     coming += wave.length
-    wave.forEach(en => pordHunt(s, en, men))
+    wave.forEach(en => pordHunt(s, en, men, now, rear))
   })
   now.waves = now.waves.filter((w, k) => {
     if (!now.run || now.t < w[0]) return true

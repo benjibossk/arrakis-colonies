@@ -250,7 +250,7 @@ function exodusSite(p, stage) {
   const at = new ArkPos(Math.floor(p.x), Math.floor(p.y), Math.floor(p.z)), kinds = Object.keys(stage.places)
   for (let i = 0; i < kinds.length; i++) {
     try {
-      let found = p.level.structureManager().getStructureWithPieceAt(at, ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:' + stage.places[kinds[i]])))
+      let found = p.level.structureManager()['getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)'](at, ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:' + stage.places[kinds[i]])))
       if (found && found.isValid()) return kinds[i]
     } catch (err) { console.error('[dune] place of the exodus not read: ' + err); return '' }
   }

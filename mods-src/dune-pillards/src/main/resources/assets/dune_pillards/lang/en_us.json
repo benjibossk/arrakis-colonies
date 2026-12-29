@@ -1,0 +1,7 @@
+{
+  "dune_pillards.configuration.title": "Dune - Settings",
+  "dune_pillards.configuration.section.dune.pillards.client.toml": "Settings",
+  "dune_pillards.configuration.section.dune.pillards.client.toml.title": "Settings",
+  "dune_pillards.configuration.tumbleweeds": "Tumbleweeds",
+  "dune_pillards.configuration.tumbleweeds.tooltip": "Dry bushes rolling with the wind on Arrakis. Only drawn on your screen; none with minimal particles."
+}
