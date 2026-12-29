@@ -21,19 +21,8 @@ Object.assign(OPS_PLACES, {
   e4_bridge: { planet: 'arrakis', from: 'e4_tuono', near: 160, far: 240, rock: true }
 })
 
-// The Royal Cart, suggested with plain blocks: a closed litter that floats above the ground. [dx, dy, dz, block]
-const OPS_SCENES = {
-  e4_cart: (() => {
-    const list = []
-    for (let x = 0; x < 3; x++) for (let z = 0; z < 5; z++) {
-      list.push([x, 1, z, 'minecraft:smooth_stone_slab[type=top]'])
-      list.push([x, 4, z, 'minecraft:gray_stained_glass'])
-      if (x == 1 && z > 0 && z < 4) list.push([x, 2, z, 'minecraft:light_gray_wool'])
-      else if (x != 1 || z == 0 || z == 4) [2, 3].forEach(y => list.push([x, y, z, (x != 1 && (z == 0 || z == 4)) ? 'minecraft:polished_blackstone_wall' : 'minecraft:gray_stained_glass']))
-    }
-    return list
-  })()
-}
+// The Royal Cart is an entity now (dune_ops_cart.js keeps one where the step shows it): the scene places no block
+const OPS_SCENES = { e4_cart: [] }
 
 const E4_GUARDS = ['atreides_trooper@fishspeaker', 'atreides_trooper@fishspeaker', 'atreides_trooper@fishcommander'], E4_WOLVES = ['d_wolf']
 const E4_FACES = ['fremen_warrior', 'fremen_rifleman@facedancer'], E4_COPIES = ['smuggler_trooper', 'brigand_rifleman@facedancer'], E4_REBELS = ['smuggler_trooper', 'brigand_rifleman']

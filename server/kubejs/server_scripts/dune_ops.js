@@ -635,6 +635,7 @@ function opsSecond(s) {
   // at rest: one look a minute, only where somebody is
   if (opsMem.clock % (opsLive(data) ? 5 : 60) == 0) opsSweep(s, data)
   if (opsMem.clock % 5 == 0) opsTrash(s, data)
+  if (typeof opsCartSecond == 'function') opsCartSecond(s, data) // dune_ops_cart.js
   if (!opsLive(data)) return
   let run = data.run, players = opsAlive(s)
   if (!players.length) return

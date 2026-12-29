@@ -188,13 +188,8 @@ test('soldiers: never more than 120, and more for more players', () => {
   })))
 })
 
-test('the scene: a small cart, off the ground, one block a spot', () => {
-  const cart = X.OPS_SCENES.e4_cart, spots = new Set(cart.map(b => b.slice(0, 3).join()))
-  assert.strictEqual(spots.size, cart.length)
-  assert.ok(cart.length <= 60 && cart.every(b => b[1] >= 1 && b[1] <= 4 && b[0] < 3 && b[2] < 5))
-  let used = 0
-  mine.forEach(id => ways(id).forEach(w => X.OPS[id].ways[w].forEach(s => { if (s.scene) { assert.ok(X.OPS_SCENES[s.scene]); used++ } })))
-  assert.ok(used >= 5)
+test('the scene places no block: the cart is an entity (test_groundcars.js)', () => {
+  assert.strictEqual(X.OPS_SCENES.e4_cart.length, 0)
 })
 
 test('quota: the three answers', () => {
