@@ -50,5 +50,5 @@ function opsCartSecond(s, data) {
   const y = opsCartGround(s, at)
   // a mission begun before the cart was an entity still has its litter of blocks: leave that one alone
   if (opsBlockId(s, at.dim, Math.floor(spot.x), y - 1, Math.floor(spot.z)) == 'minecraft:gray_stained_glass') return
-  opsCmd(s, at.dim, `summon ${OPS_CART_ID} ${spot.x} ${y} ${spot.z} {Rotation:[${at.yaw || 0}f,0f],Tags:["${OPS_CART_TAG}","${tag}"]}`)
+  opsCmd(s, at.dim, `summon ${OPS_CART_ID} ${spot.x} ${y} ${spot.z} {Rotation:[${at.turned || 0}f,0f],Tags:["${OPS_CART_TAG}","${tag}"]}`)
 }

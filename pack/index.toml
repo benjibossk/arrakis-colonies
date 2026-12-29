@@ -20622,7 +20622,7 @@ hash = "3fda59343ac09c08f87234b4780b814591f4b68c06ca9cebb9da818f3f1f88cc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_cart.js"
-hash = "a000efa6f358a100dc22a9ded24b18163b4e1f0da6990d11b75c1852621e5725"
+hash = "194b8bb11829218b75ecc3f2254c87853745490ee0cc67792e7cb31d6c4cfc4c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_engine.js"
@@ -21182,7 +21182,7 @@ hash = "52d69fa214527da49d2cf4d07cd73994740925c192a4a9cd2e61e7f41ad32f35"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wikiplaces.js"
-hash = "ab9992e8fc521f2a65eea34031ff9719b636d7b422b017a88fdcbe36aa2064bf"
+hash = "8eab8a76c3879f2a647562259016a0d332cf1ec0fada0ecf10c2d5028a388e44"
 
 [[files]]
 file = "kubejs/server_scripts/dune_wikismall.js"
