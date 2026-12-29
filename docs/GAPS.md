@@ -242,7 +242,7 @@ Reference: L08 (acolyte, sister, Reverend Mother, Voice, Missionaria Protectiva)
 | 2 | Done: Bene Gesserit armour layers | L03 | Medium | 3D |
 | 3 | Done: gom jabbar (`dune_armes.js`, `dune_agony.js`) | L04 | Medium | DEV, 3D |
 | 4 | Done: Wallach IX and `cf_bene_gesserit` | VISION proposal | Medium | MAP, WRI |
-| 5 | Missionaria Protectiva (legend seeding) as quest hook; only a skill of that name exists | L08 | Low | WRI |
+| 5 | Done: Missionaria Protectiva, legends sown among the Fremen and called on days later (`dune_missionaria.js`), not yet seen in game | L08 | Low | WRI |
 | 6 | Done: banner | not in lore notes | Medium | 2D |
 
 ---

@@ -94,6 +94,8 @@ function stormBlow(server, left, great) {
     if (!stormExposed(p)) return
     // behind something on the side the sand comes from (dune_ixian_sources.js)
     if (typeof ixnStormShelter == 'function' && ixnStormShelter(server, p)) return
+    // a legend of the sign in the storm was called on (dune_missionaria.js)
+    if (typeof mprStormSafe == 'function' && mprStormSafe(server, p)) return
     let at = p.x.toFixed(1) + ' ' + (p.y + 2).toFixed(1) + ' ' + p.z.toFixed(1)
     let who = ' force ' + p.username
     server.runCommandSilent('execute in dune:arrakis run particle dust{color:[0.85,0.65,0.4],scale:4} ' + at + ' 9 3 9 0 ' + (great ? 90 : 50) + who)
