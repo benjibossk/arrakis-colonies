@@ -97,6 +97,7 @@ test('version 1.2.0 in both places', () => {
 
 test('the rules of the mod, compiled alone', () => {
   const bin = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin') + path.sep : ''
+  try { execFileSync(bin + 'javac', ['-version'], { stdio: 'ignore' }) } catch (e) { count--; console.log('SKIPPED: the rules of the mod need a JDK, set JAVA_HOME'); return }
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'sled-'))
   try {
     execFileSync(bin + 'javac', ['-d', out, path.join(main, 'java/fr/dune/vehicles/SledRules.java'), path.join(root, 'tools/java/SledRulesTest.java')])
