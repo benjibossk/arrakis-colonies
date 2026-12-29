@@ -831,6 +831,13 @@ BlockEvents.broken(e => {
   opsUnbuild(data.run, b.x + ',' + b.y + ',' + b.z)
   opsSave(s, data)
 })
+// Soldiers and beasts that the world spawned by itself carry no tag: they do not decide the fate of those led by a mission.
+// Its own foes, the fronts, the players and the worm still do.
+const opsStray = by => !!by && !by.isPlayer() && String(by.type).indexOf('dune_creatures:') == 0 && by.getTags().isEmpty()
+EntityEvents.beforeHurt(e => {
+  if (e.entity.isPlayer() || !e.entity.getTags().contains('dop_hurt')) return
+  if (opsStray(e.source.actual)) e.cancel()
+})
 EntityEvents.death(e => {
   const en = e.entity, tags = en.getTags()
   if (!tags.contains('dop') || !tags.contains(OPS_SESSION)) return

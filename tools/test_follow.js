@@ -44,12 +44,15 @@ function boot(w) {
       const en = man(w, +m[2], +m[4], m[5].split(',').map(t => t.replace(/"/g, '')))
       Object.assign(en, { order: m[6], post: { x: +m[7], z: +m[9] } })
     } }
-  const ctx = vm.createContext({ Math, console, joueurs: () => w.players.slice(), TR: text, TO: text, TJ: k => k, ServerEvents: none, BlockEvents: none, EntityEvents: none, PlayerEvents: none, ItemEvents: none,
+  const hurts = []
+  const ctx = vm.createContext({ Math, console, joueurs: () => w.players.slice(), TR: text, TO: text, TJ: k => k, ServerEvents: none, BlockEvents: none, EntityEvents: { beforeHurt: fn => hurts.push(fn), death() {}, spawned() {} }, PlayerEvents: none, ItemEvents: none,
     CampHeightmap: {}, FrontPos: function () {}, frontMem: { follow: {} }, frontLevel: () => w.level, FRONT_DIM: DIM, frontOnline: (sv, id) => w.players.filter(p => p.uuid == id)[0] })
   const safe = /function dvSafe\([\s\S]*?\n}\n/.exec(read('dune_voyages.js'))[0]
   vm.runInContext(safe + read('dune_follow.js') + '\n;this.a = { followHelp, followFront, followMem, followAhead }', ctx, { filename: 'dune_follow.js' })
   vm.runInContext(read('dune_ops_engine.js') + '\n' + read('dune_ops.js') + '\n;this.o = { opsStart, opsRoute, opsEscort, opsNow, opsMem }', ctx, { filename: 'dune_ops.js' })
-  return { s, a: ctx.a, o: ctx.o, mem: ctx.frontMem }
+  // true: the blow lands
+  const hit = (entity, actual) => { let lands = true; hurts.forEach(fn => fn({ entity, source: { actual }, cancel() { lands = false } })); return lands }
+  return { s, a: ctx.a, o: ctx.o, mem: ctx.frontMem, hit }
 }
 const pass = (w, n, fn) => { for (let i = 0; i < n; i++) { w.tick += 20; fn(i) } }
 
@@ -148,5 +151,18 @@ quiet('no room behind the leader', c => { c.w.wall = () => true })
   assert.strictEqual(arrived, 4)
   assert.strictEqual(ambush().length, 3, 'one ambush')
   assert(ambush().every(e => e.order == 'attack' && Math.hypot(e.post.x - (300 + goal.x) / 2, e.post.z - goal.z / 2) < 20), 'it comes at the column')
+}
+// those led by a mission: a patrol of the world cannot hurt them, everything else can
+{
+  const w = world(), g = boot(w), of = (type, tags, player) => ({ type, isPlayer: () => !!player, getTags: () => new Tags(tags) })
+  const led = of('dune_creatures:fremen_warrior', ['dop', 'dops1', 'dopr1', 'dop_hurt']), stray = of('dune_creatures:sardaukar', [])
+  assert(!g.hit(led, stray), 'a passing patrol killed the escorted')
+  assert(g.hit(led, of('dune_creatures:sardaukar', ['dop', 'dop_ambush', 'dop_foe'])), 'the ambush no longer bites')
+  assert(g.hit(led, of('dune_creatures:sardaukar', ['dune_front_theirs'])), 'the front')
+  assert(g.hit(led, of('minecraft:player', [], true)), 'a player')
+  assert(g.hit(led, of('dune_worms:sandworm', [])), 'the worm')
+  assert(g.hit(led, null), 'a fall')
+  assert(g.hit(of('dune_creatures:fremen_warrior', ['dop', 'dop_friend']), stray), 'only those who are led')
+  assert(g.hit(of('minecraft:player', [], true), stray), 'the players')
 }
 console.log('follow rules: ok')
