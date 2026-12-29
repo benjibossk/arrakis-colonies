@@ -54,7 +54,7 @@ class Probe:
         jdk = Path(os.environ['JAVA_HOME']) / 'bin'
         jars = [l.strip() for l in Path(os.environ['DUNE_CP']).read_text().splitlines() if l.strip()]
         jars += [str(MOD / 'build/moddev/artifacts' / f) for f in os.listdir(MOD / 'build/moddev/artifacts') if f.endswith('-merged.jar')]
-        jars += [str(MOD / 'build/libs/dune-creatures-1.0.2.jar'), tmp]
+        jars += [str(MOD / 'build/libs/dune-creatures-1.0.3.jar'), tmp]
         args = Path(tmp) / 'cp.args'
         args.write_text('-cp\n"%s"\n' % os.pathsep.join(jars).replace('\\', '/'))
         self.java, self.args = str(jdk / 'java'), f'@{args}'

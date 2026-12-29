@@ -2128,10 +2128,10 @@
   "dune.op.d1_ginaz.won": "学校とは壁のことではない。生徒たちは逃げ延び、今も教えている。",
   "dune.op.d1_ginaz.way.blades": "最後の生徒たちと共に戦う",
   "dune.op.d1_ginaz.way.law": "大公家の前でモリタニの罪を暴く",
-  "dune.op.d1_ginaz.step.shore": "生徒たちが逃れたカラダンの城へ行く",
+  "dune.op.d1_ginaz.step.shore": "カラダンにいる最後の生徒たちのもとへ行く",
   "dune.op.d1_ginaz.step.swords": "生徒たちに剣と水を届ける",
   "dune.op.d1_ginaz.step.duel": "三人の剣士の挑戦を受ける",
-  "dune.op.d1_ginaz.step.lesson": "舟の用意ができるまで城を守る",
+  "dune.op.d1_ginaz.step.lesson": "舟の用意ができるまで彼らの壁を守る",
   "dune.op.d1_ginaz.step.pupils": "生徒たちを舟まで導く",
   "dune.op.d1_ginaz.step.court": "諸家が集うカイテインの楼閣へ行く",
   "dune.op.d1_ginaz.step.proofs": "モリタニが掟を破った証拠を探す",
@@ -13285,5 +13285,12 @@
   "dune.rsd.gardener": "公邸の庭師",
   "dune.rsd.gardener.say": "この水があれば千人が生きられる。けれど、ここの葉を生かしています。足元にお気をつけください。",
   "dune.rsd.under": "真下の深いところにある。下りる道を見つけて、そこに避雷針を立てよう。",
-  "dune.rsd.below": "地の下から音が返ってくる。砂の中の竪穴を探そう。"
+  "dune.rsd.below": "地の下から音が返ってくる。砂の中の竪穴を探そう。",
+  "dune.osc.seen.wood": "城塞の壁の奥に広がる禁断の森。狼たちはどの小道も知っている。",
+  "dune.osc.seen.ginaz": "剣匠の学校。ここではカラダンがギナーズの代わりを務める。",
+  "dune.osc.who.master": "剣匠",
+  "dune.osc.who.pupil": "生徒",
+  "dune.osc.who.friend": "森の逃亡者",
+  "dune.osc.open": "禁断の森とギナーズの学校を開きました。",
+  "dune.osc.closed": "禁断の森とギナーズの学校を閉じました。人はおらず、任務は別の場所で行われます。"
 }

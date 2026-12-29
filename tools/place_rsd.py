@@ -59,7 +59,7 @@ def conservatory(v):
         for z in (-18, -17):
             v.set(x, 7, z, PL[0]); v.fill(x, 8, z, x, 10, z, AIR)
     for x, f in ((10, 'west'), (11, 'east')): v.set(x, 10, -17, st(PL, f, 'top'))
-    v.chest(19, 8, -23, 'west', 'dune:chests/wpl_cistern')
+    v.chest(19, 8, -23, 'west', 'wpl_cistern')
     v.mark(14, 8, -22, 'rsd_gardener')
 
 
