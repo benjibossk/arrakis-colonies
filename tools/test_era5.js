@@ -355,7 +355,7 @@ function world() {
   w.level = {
     dimension: 'minecraft:overworld', isLoaded: () => true, canSeeSky: () => w.sky,
     getBlock: (x, y, z) => w.blocks[at(x, y, z)] || { id: 'minecraft:air' },
-    structureManager: () => ({ getStructureWithPieceAt: (p, tag) => tag == 'dune:' + w.place ? { isValid: () => true } : null })
+    structureManager: () => ({ 'getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)': (p, tag) => tag == 'dune:' + w.place ? { isValid: () => true } : null })
   }
   Object.assign(Y, {
     Java: { loadClass: () => ({ OPEN_CONTAINER: 'open', INTERACT_BLOCK: 'use' }) }, ImmColonies: { getInstance: () => ({ getColonyByPosFromWorld: () => w.colony }) },

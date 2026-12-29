@@ -265,7 +265,7 @@ function world() {
   const clock = { time: 24000 * DAY }, war = { day: 3 }, queue = []
   const server = { tickCount: 0, overworld: () => clock, scheduleInTicks: (n, f) => queue.push(f), runCommandSilent: () => {} }
   player.server = server
-  player.level = { dimension: 'dune:arrakis', structureManager: () => ({ getStructureWithPieceAt: (at, key) => ({ isValid: () => tags.indexOf(key) >= 0 }) }) }
+  player.level = { dimension: 'dune:arrakis', structureManager: () => ({ 'getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)': (at, key) => ({ isValid: () => tags.indexOf(key) >= 0 }) }) }
   const builder = () => { const b = { then: () => b, executes: () => b, requires: () => b }; return b }
   Object.assign(c, {
     ServerEvents: on('server'), EntityEvents: on('entity'), PlayerEvents: on('player'),

@@ -27,7 +27,7 @@ function boot(w, files, names) {
     dimension: dimension(dim), server: null,
     getEntities() { w.walks++; return w.entities.filter(e => e.dim == dim) }, getAllEntities() { w.walks++; return w.entities.filter(e => e.dim == dim) },
     getBlock: (x, y, z) => ({ blockState: { blocksMotion: () => y < 64 } }), isLoaded: p => w.loaded(dim, p.x, p.z),
-    structureManager: () => ({ getStructureWithPieceAt: (pos, tag) => w.place && w.place.tag == tag ? { isValid: () => true, getChunkPos: () => ({ x: w.place.cx, z: w.place.cz }) } : { isValid: () => false } })
+    structureManager: () => ({ 'getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)': (pos, tag) => w.place && w.place.tag == tag ? { isValid: () => true, getChunkPos: () => ({ x: w.place.cx, z: w.place.cz }) } : { isValid: () => false } })
   }
   const command = text => {
     w.sent.push(text)

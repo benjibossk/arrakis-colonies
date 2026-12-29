@@ -151,7 +151,7 @@ function game(defect) {
   const fit = q => {
     q.suit = []; q.give = it => q.suit.push(it.id || it)
     q.server = s; q.inv = q.inv || []; q.mainHandItem = q.mainHandItem || { id: 'dune:lame_atreides' }; q.offHandItem = { id: 'minecraft:air' }
-    q.level = Object.assign({}, s.getLevel(), { dimension: { toString: () => q.world || DIM }, structureManager: () => ({ getStructureWithPieceAt: () => q.outside ? null : { isValid: () => true } }) })
+    q.level = Object.assign({}, s.getLevel(), { dimension: { toString: () => q.world || DIM }, structureManager: () => ({ 'getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)': () => q.outside ? null : { isValid: () => true } }) })
     q.inventory = { getSlots: () => q.inv.length, getStackInSlot: i => ({ isEmpty: () => false, id: q.inv[i][0], count: 1, hasTag: () => !!q.inv[i][1] }) }
     q.isCrouching = () => !!q.down; q.isSprinting = () => !!q.sprint; q.potionEffects = { add: id => (q.effects = q.effects || []).push(id) }
   }

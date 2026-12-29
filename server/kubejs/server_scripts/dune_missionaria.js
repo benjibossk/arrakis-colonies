@@ -41,7 +41,7 @@ function mprPlaceAt(level, x, y, z) {
   if (String(level.dimension) != OPS_ARRAKIS) return null
   let at = new ArkPos(Math.floor(x), Math.floor(y), Math.floor(z))   // dune_arrakeen.js
   for (let i = 0; i < MPR_SPOTS.length; i++) {
-    let found = level.structureManager().getStructureWithPieceAt(at, ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:' + MPR_SPOTS[i])))
+    let found = level.structureManager()['getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)'](at, ArkTagKey.create(ArkRegistries.STRUCTURE, ArkRL.parse('dune:' + MPR_SPOTS[i])))
     if (!found || found.isValid() != true) continue
     let c = found.getChunkPos(), b = found.getBoundingBox()
     let wide = Math.max(Number(b.maxX()) - Number(b.minX()), Number(b.maxZ()) - Number(b.minZ()))

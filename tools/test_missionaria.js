@@ -62,7 +62,7 @@ function sister(t, name, x, z, house) {
   p.data = p.data || {}
   p.persistentData = { getInt: k => p.data[k] || 0, putInt: (k, v) => { p.data[k] = v }, getString: k => p.data[k] || '', putString: (k, v) => { p.data[k] = v } }
   p.level = { dimension: { toString: () => p.dim || DIM },
-    structureManager: () => ({ getStructureWithPieceAt: (pos, tag) => {
+    structureManager: () => ({ 'getStructureWithPieceAt(net.minecraft.core.BlockPos,net.minecraft.tags.TagKey)': (pos, tag) => {
       const q = SITES.find(o => 'dune:' + o.id == tag.id && Math.abs(o.x - pos.x) <= o.half && Math.abs(o.z - pos.z) <= o.half)
       // the game gives back a start which is not valid, never null
       return { isValid: () => !!q, getChunkPos: () => ({ x: q.x >> 4, z: q.z >> 4 }), getBoundingBox: () => ({ minX: () => q.x - q.half, maxX: () => q.x + q.half, minZ: () => q.z - q.half, maxZ: () => q.z + q.half }) }
