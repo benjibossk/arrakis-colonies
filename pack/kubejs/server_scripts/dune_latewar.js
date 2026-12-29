@@ -2,9 +2,12 @@
 // Nothing here gives or takes a block, and nothing is saved but the purses: the soldiers and the settlers are a view,
 // called while a player is near and never loaded back from disk, so none can be doubled.
 
-const ltwMem = { summoning: false, tanked: false, step: {}, told: {} }
+const ltwMem = { summoning: false, tanked: false, step: {}, told: {}, live: {} }
 
-const ltwTankedNow = s => ltwTanked(eraLoad(s).era, exodusRead(s).saved, opsLoad(s).done)
+function ltwTankedNow(s) {
+  const era = eraLoad(s).era
+  return ltwTankEra(era) && ltwTanked(era, exodusRead(s).saved, opsLoad(s).done)
+}
 // The price of spice at the caravans. Without a server: the last one seen (the market lines have only the war)
 const ltwPrice = (state, server) => ltwSpice(WAR_PRICES[state], server ? ltwTankedNow(server) : ltwMem.tanked)
 function ltwSplitNow(s) {
@@ -90,10 +93,14 @@ function ltwGroup(s, dim, key, middle, troops, ring, on, second) {
   const near = on && middle ? joueurs(s).filter(p => p.isAlive() && String(p.level.dimension) == dim &&
     Math.hypot(p.x - middle.x, p.z - middle.z) <= LTW_NEAR).length : 0
   const want = ltwCount(near), have = []
+  // Nobody to call and nobody of ours standing: do not read every entity of the planet each second.
+  // After a restart nobody stands: the ones on disk are refused below
+  if (!want && !ltwMem.live[key]) return
   level.getEntities().forEach(en => {
     if (!en.getTags().contains(tag) || !en.isAlive()) return
     if (have.length < want) have.push(en); else en.discard()
   })
+  ltwMem.live[key] = want > 0
   const walk = Math.floor(second / LTW_WALK), moved = ltwMem.step[key] != walk
   ltwMem.step[key] = walk
   for (let i = 0; i < want; i++) {
@@ -123,7 +130,7 @@ Array.from(['atreides_trooper', 'harkonnen_trooper', 'harkonnen_overseer', 'smug
 function ltwSecond(s) {
   const second = Math.floor(s.tickCount / 20), era = eraLoad(s).era
   ltwMem.tanked = ltwTankedNow(s)
-  if (!joueurs(s).length) return
+  if (!joueurs(s).length || (era != 6 && !Object.keys(ltwMem.live).some(k => ltwMem.live[k]))) return
   const split = ltwSplitNow(s), saved = era == 6 ? exodusRead(s).saved : null
   Object.keys(LTW_STATES).forEach(key => {
     const planet = LTW_STATES[key].planet, port = dvStored(s, planet), dim = DV_PLANETS[planet].dim
