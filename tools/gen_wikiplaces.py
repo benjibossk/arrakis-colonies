@@ -39,24 +39,26 @@ def sets_in(biomes, mine):
     return out
 
 
-# name: (templates with their weights, biomes, lowest layer over the block above the ground, placement, (radius, max rise),
+# name: (templates with their weights, biomes, how far under the ground it goes, placement, (radius, max rise),
 #        (width, depth) of the templates, terrain adaptation). Placement: ('one', distance, salt) is one place per world,
 #        ('many', spacing, separation, salt) a rare place. In the order written: each keeps clear of those before it.
+#        How far under: with 'none', the start height, the first layer over the ground being 1 - start. With a beard, the
+#        first layer over the ground itself (SunkPoolElement of the mod: without it the game digs a pit round the rest).
 PLACES = {
     # the two audiences and the bridge: the same aim as the temple of Alia, but the nearest clear ground beside it
-    'onn_square': ({'wpl_onn_square': 1}, ['shield_wall', 'erg'], -5, ('one', 20, 51094), (40, 8), (47, 80), 'beard_thin'),
-    'skull_tomb': ({'wpl_skull_tomb': 1}, ['shield_wall'], -3, ('one', 24, 51095), (10, 4), (19, 19), 'beard_thin'),
-    'gammu_keep': ({'wpl_gammu_keep': 1}, ['giedi_industrial', 'giedi_wastes'], -8, ('one', 16, 51096), (24, 8), (45, 45), 'beard_thin'),
-    'desert_watch': ({'wpl_desert_watch': 1}, ['wallach_moors', 'wallach_cliffs', 'wallach_flats'], -3, ('many', 48, 24, 51097), (13, 4), (26, 26), 'beard_thin'),
+    'onn_square': ({'wpl_onn_square': 1}, ['shield_wall', 'erg'], 5, ('one', 20, 51094), (40, 8), (47, 80), 'beard_thin'),
+    'skull_tomb': ({'wpl_skull_tomb': 1}, ['shield_wall'], 3, ('one', 24, 51095), (10, 4), (19, 19), 'beard_thin'),
+    'gammu_keep': ({'wpl_gammu_keep': 1}, ['giedi_industrial', 'giedi_wastes'], 8, ('one', 16, 51096), (24, 8), (45, 45), 'beard_thin'),
+    'desert_watch': ({'wpl_desert_watch': 1}, ['wallach_moors', 'wallach_cliffs', 'wallach_flats'], 3, ('many', 48, 24, 51097), (13, 4), (26, 26), 'beard_thin'),
     # the floor round the basin is the ground: seven layers of basin under it. No adaptation: a beard would dig the sand
     # away down to the bed of the basin
-    'sietch_cistern': ({'wpl_cistern': 1}, ['shield_wall', 'erg'], -8, ('many', 44, 20, 51091), (20, 3), (31, 34), 'none'),
+    'sietch_cistern': ({'wpl_cistern': 1}, ['shield_wall', 'erg'], -7, ('many', 44, 20, 51091), (20, 3), (31, 34), 'none'),
     # the canal and its bed are under the feet, the lips stand one block out of the sand
-    'qanat_ring': ({'qanat_barrier_ring': 2, 'qanat_barrier_ring_dry': 1}, ['erg', 'deep_desert', 'salt_flats'], -3, ('many', 40, 18, 51092), (18, 2), (26, 26), 'none'),
+    'qanat_ring': ({'qanat_barrier_ring': 2, 'qanat_barrier_ring_dry': 1}, ['erg', 'deep_desert', 'salt_flats'], -2, ('many', 40, 18, 51092), (18, 2), (26, 26), 'none'),
     # the foot of the ramp is the first step over the sand
-    'troop_carrier': ({'wpl_troop_carrier': 1}, ['deep_desert', 'salt_flats'], 0, ('many', 64, 28, 51093), (20, 4), (27, 29), 'none'),
+    'troop_carrier': ({'wpl_troop_carrier': 1}, ['deep_desert', 'salt_flats'], 1, ('many', 64, 28, 51093), (20, 4), (27, 29), 'none'),
     # hidden: only the curb of its dry cistern shows
-    'no_chamber': ({'wpl_no_chamber': 1}, ['erg', 'shield_wall'], -13, ('many', 48, 22, 51098), (10, 2), (20, 20), 'none'),
+    'no_chamber': ({'wpl_no_chamber': 1}, ['erg', 'shield_wall'], -12, ('many', 48, 22, 51098), (10, 2), (20, 20), 'none'),
 }
 
 SPICE, SOLARI = 'dunemm:spice', 'dune:solari'
@@ -112,14 +114,16 @@ def carrier_chest():
 
 def place(name, avoided):
     templates, biomes, start, kind, (radius, rise), (width, depth), adapt = PLACES[name]
+    sunk = adapt != 'none'
+    kind_of = {'element_type': 'dune_creatures:sunk_pool_element', 'ground_level_delta': start} if sunk else {'element_type': 'minecraft:single_pool_element'}
     w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
     w(f'worldgen/template_pool/{name}/start.json', {'fallback': 'minecraft:empty', 'elements': [{'weight': n, 'element': {
-        'element_type': 'minecraft:single_pool_element', 'location': f'dune:{t}', 'processors': 'minecraft:empty', 'projection': 'rigid'}}
+        **kind_of, 'location': f'dune:{t}', 'processors': 'minecraft:empty', 'projection': 'rigid'}}
         for t, n in templates.items()]})
     w(f'worldgen/structure/{name}.json', {'type': 'minecraft:jigsaw', 'biomes': f'#dune:has_structure/{name}', 'step': 'surface_structures',
         'spawn_overrides': {}, 'terrain_adaptation': adapt, 'start_pool': f'dune:{name}/start', 'size': 1,
-        'start_height': {'absolute': start}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG', 'max_distance_from_center': 80,
+        'start_height': {'absolute': 0 if sunk else start}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG', 'max_distance_from_center': 80,
         'use_expansion_hack': False, 'dimension_padding': {'bottom': 0, 'top': 120}})
     head = ({'type': 'dune_creatures:one_site', 'distance': kind[1], 'salt': kind[2]} if kind[0] == 'one' else
             {'type': 'dune_creatures:clear_of', 'spacing': kind[1], 'separation': kind[2], 'salt': kind[3]})

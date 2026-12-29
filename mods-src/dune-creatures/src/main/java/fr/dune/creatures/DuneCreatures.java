@@ -28,6 +28,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
+import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElementType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
@@ -56,6 +57,10 @@ public final class DuneCreatures {
     /** dune_creatures:one_site, Arrakeen and Carthag. */
     static final DeferredHolder<StructurePlacementType<?>, StructurePlacementType<OneSitePlacement>> ONE_SITE =
             PLACEMENTS.register("one_site", () -> () -> OneSitePlacement.CODEC);
+    private static final DeferredRegister<StructurePoolElementType<?>> POOL_ELEMENTS = DeferredRegister.create(Registries.STRUCTURE_POOL_ELEMENT, MODID);
+    /** A template with layers under the ground (see SunkPoolElement). */
+    public static final DeferredHolder<StructurePoolElementType<?>, StructurePoolElementType<SunkPoolElement>> SUNK_POOL_ELEMENT =
+            POOL_ELEMENTS.register("sunk_pool_element", () -> () -> SunkPoolElement.CODEC);
 
     private static final Map<Troop, DeferredHolder<EntityType<?>, EntityType<Soldier>>> TROOPS = new EnumMap<>(Troop.class);
     private static final Map<Species, DeferredHolder<EntityType<?>, EntityType<Animal>>> ANIMALS = new EnumMap<>(Species.class);
@@ -109,6 +114,7 @@ public final class DuneCreatures {
         ENTITIES.register(modBus);
         TABS.register(modBus);
         PLACEMENTS.register(modBus);
+        POOL_ELEMENTS.register(modBus);
         FEATURES.register("scenery", SceneryFeature::new);
         FEATURES.register(modBus);
         CONDITIONS.register("slope", () -> SlopeCondition.CODEC);

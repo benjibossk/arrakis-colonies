@@ -18506,7 +18506,7 @@ hash = "6f633cc185729c992554f7ba24aa828724ffe2051ba69763cd4fbc40af96cfbd"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/desert_watch.json"
-hash = "f181ae3c7be9e1abf09045a3f747db36b606d2a2e61cfd5622266f4bc95bf6e4"
+hash = "6ea7ad8d4e3d83fde5288a7987c3de9bda6dc4e0234c900caedb271ba97d5d76"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/ecological_station.json"
@@ -18526,7 +18526,7 @@ hash = "934e53db336df0ef643ad8b1c547ae3452de600701bf184e4846f24f4d2046ca"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/gammu_keep.json"
-hash = "47405a311edaf27285cd05da8e5c6d224cd21b448433ee33f6b0997cb7757cad"
+hash = "6a844e676f71f3f02bf15c31fec2549b20b5d308d3db80b2c5906c71ff338588"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/giedi_arena.json"
@@ -18594,19 +18594,19 @@ hash = "3c6214a5d3b8130186d3fb3d0b26b5d130f172dc999b7d3eb9aa0c04e06df63d"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/no_chamber.json"
-hash = "70ba11c068fd842d43df9621860440ea2df5b0da27b1cdcb9cfdde56d58c7d0a"
+hash = "ea1e424d07b107b24eba7c85a96dbd56ce9c2924fc25f528d9049ad7120f5f9b"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/no_ship.json"
-hash = "1e72ae07bbcf542a09f3aa25f7d01e5fea811603a90ef774a64779d33ee8936c"
+hash = "f9a3754b0ea67b2c50ee5183155fa7a1dc3b1df21a03396f0ac684a2541a1e8f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/onn_square.json"
-hash = "645a29bd83f4410b211aca21c1726fba20124e6bf1c2aaee682b4b66ddd450f9"
+hash = "dfe0341f4305d8ccda9d2156c2b89a554e684f63ce6bef0ad101e82efb838778"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/qanat_ring.json"
-hash = "67edee99797e1283a29a6e967ccca8f64184b54ce3741dbfc827266e96bd2aad"
+hash = "d53ea8527214f50f844eda8a8f6e709aefb7288230f12242954f03139d2191e6"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/rock_arch_gate.json"
@@ -18638,7 +18638,7 @@ hash = "eed1b5ded1e286da4e411760b9c6d0a1c5c3b054c08ce7238b02c635e34a48d8"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/sietch_cistern.json"
-hash = "0dee610240fae64fb7f4d1b88cacbaeda620a9ada9bb77eecb8f096ab1f4f100"
+hash = "20e4eac3ddffa94b2ab083e5c65f2e948d9dd8e91230d06644e17321a3d6ccb3"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/sietch_jacurutu.json"
@@ -18650,7 +18650,7 @@ hash = "39904af20e14772a52e5114159094070907d380d689582f5bfe456ed1e15ecff"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/skull_tomb.json"
-hash = "727d2b4ade04ffd5f7c1dda9921053731ad78620b597f5ebfe1017562f1f124b"
+hash = "e09a6809c89cbf6267ff9a60b8d2f89f98900c7da9cc16e55520dba89f13a565"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/smugglers_hollow.json"
@@ -18670,7 +18670,7 @@ hash = "7d5bc55fddffffbd366dd8def9140b6c376aa2ef66b0780ab038025bc17c90d0"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/troop_carrier.json"
-hash = "42176d543fd049e47176c749de65569e13227baab31b1c26cdb7310c5ddb3665"
+hash = "27c46bcf476d2e6973c03513b5efcba7f18ead3d5dc877011d0141a809de5420"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure/veterans_district.json"
@@ -18934,7 +18934,7 @@ hash = "94946899b560a65e1b84eb4af134ae9d952efe6e829dcea7e13112b814c149af"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/desert_watch/start.json"
-hash = "6bc80d1a83daa4b08a9cd12f3b1fca8c68b1cb430c1b48b6c6734e54e5bb02a9"
+hash = "d57c7c573454162c793a49ebe2bf3a3fcd2ffdd2843db326f231bbc657f319fe"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/ecological_station/start.json"
@@ -18958,7 +18958,7 @@ hash = "611b59e13c043e44b99ff5dcf52f1e3e0c27fb7a52e16b1cca53f190ec435f83"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/gammu_keep/start.json"
-hash = "1135dd98727b77a746da0eb76a9f8b7af9bfc9b011a4aa0fe3d84540fcaf9739"
+hash = "5d90c533663abbd773ffae015eb6c7fe16b1c8c1871880725a2eba9d68889dab"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/giedi_arena/start.json"
@@ -19066,11 +19066,11 @@ hash = "458b244828a3b1c6732593300f3091774590d65dd41df2381d23bb68e02d2d07"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/no_ship/start.json"
-hash = "1d6748c8e43a9ca05c70f70a30918eacbbbbc49b5892bb73a2d6f6d7166056ce"
+hash = "aadc8f3f15087905eb3768ad8b948bd3430d66a6a076d4a803f2c9536b46af85"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/onn_square/start.json"
-hash = "9fd6c6e7b90069d1f3eadde51f606a363d247c3c45c5fea7f5187e2573bddcb9"
+hash = "a49dd9de2fdd162bae9473a9cc4f6243e2ff90d60ed012b8262f5261af1b3e0b"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/qanat_ring/start.json"
@@ -19134,7 +19134,7 @@ hash = "6958cf2c9ac7b6d9ec4f75e117d520a146563ba5f1d32da3d074e19fc346ee45"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/skull_tomb/start.json"
-hash = "e2fb4055130b57cf2666443cc683cfd2bc7ae365084cc4a7fcf91d4eff6c5712"
+hash = "71856dddeea60c7d93025713122822f3f6911ff11fcde9a670fa1ebc643b9d51"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/smugglers_hollow/start.json"
@@ -20598,7 +20598,7 @@ hash = "b766cc3cdf3f71f5c16a13788205a47a2857c0ec5cfdaa53a3494d46912b64b9"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops.js"
-hash = "7d1ec537acd3ea73f5e390b058a92351e57d46f54c0fb94593dfd58aaca7862b"
+hash = "5e8a86e7c440d4b98c1b275cbf300d16d6e10a0ba46c656c58c9ba3e6d9565eb"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_acts.js"
@@ -20626,7 +20626,7 @@ hash = "194b8bb11829218b75ecc3f2254c87853745490ee0cc67792e7cb31d6c4cfc4c"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops_engine.js"
-hash = "88142f382d8ac3e2eb3a32c9d1175e49d1dd3ab5e65fd70cea3f75043bd6cbf5"
+hash = "cbb13f57451da6c8dc588316532664883a13328454d2bc3a4a817174011c38f6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_orders.js"

@@ -295,6 +295,8 @@ function opsAmbushDue(run, left) {
   if (!run.leg) run.leg = left
   return !run.ambushed && left < run.leg / 2
 }
+// A stretch of escort is under way or still to come
+const opsLeads = run => opsSteps(run).slice(run.step).some(step => step.kind == 'escort')
 const opsWoundedNeed = step => Math.ceil(step.wounded / 2)
 const opsWoundedAlive = run => Math.max(0, opsNow(run).wounded - run.lost)
 // After deaths on the way: the escort fails when fewer than half of the wounded are left
