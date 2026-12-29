@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "Quelqu'un vous voit. Personne ne doit être à moins de 8 blocs.",
   "dune.mpr.no.spice": "Vous n'avez pas assez d'épice.",
   "dune.mpr.no.naib": "Dans un sietch, seul le naib parle pour tous. Placez-vous près du naib.",
-  "dune.mpr.no.sign": "Placez-vous sur le signe d'une légende que vous pouvez utiliser.",
+  "dune.mpr.no.sign": "Il n'y a ici aucun signe de légende. Tiens-toi à moins de 4 blocs d'un signe.",
   "dune.mpr.no.green": "Trop tôt. Personne n'a encore entendu cette légende.",
   "dune.mpr.no.stranger": "Ce lieu ne croit pas en vous.",
   "dune.mpr.no.cup": "Votre équipe a déjà bu ici aujourd'hui. Revenez demain.",
@@ -12608,5 +12608,11 @@
   "dune.sgf.report.traitor.caught": "Le traître a été démasqué avant l'assaut.",
   "dune.sgf.report.traitor.acted": "Un traître a frappé de l'intérieur.",
   "dune.sgf.report.mended": "Blocs reposés sous le feu : %1$s.",
-  "dune.sgf.wiles": "Les ruses de l'ennemi sont actives pour ce siège : colonne, brouilleur, traître."
+  "dune.sgf.wiles": "Les ruses de l'ennemi sont actives pour ce siège : colonne, brouilleur, traître.",
+  "dune.f30.sign_untold": "Un signe est tracé ici, mais son récit n'a pas encore été raconté.",
+  "dune.f30.sign_unripe": "Ce signe est celui d'une autre sœur. Son récit n'est pas mûr : seule son équipe peut l'invoquer pour l'instant.",
+  "dune.f30.sign_whisper": "Ce signe est celui d'une autre sœur. Son récit a été chuchoté : seule son équipe peut l'invoquer.",
+  "dune.f30.hauled_empty": "À bout de souffle : l'équipage vous a remonté au filin. La cloche n'avait plus d'air.",
+  "dune.f30.hauled": "À bout de souffle : l'équipage vous a remonté au filin.",
+  "dune.f30.lsi.eaten": "Le ver a pris tous les contrebandiers avant que vous en battiez un. La salle est vide ; la sortie s'ouvre."
 }

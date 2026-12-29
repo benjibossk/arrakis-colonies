@@ -87,6 +87,8 @@ StartupEvents.registry('block', e => {
   e.create('dune:death_still').displayName('Death-Still')
     .soundType('metal').hardness(-1).resistance(3600000)
     .notSolid()
+    // Its shape follows the model (tools/gen_props_relief.py): the low vat, the rounded back, the water skin at one end
+    .box(-7.5, 0, 2, 19.5, 8.4, 14).box(-5.5, 8.4, 3, 17.5, 13, 13).box(19.5, 0, 5, 24, 9, 11)
   // Drum sand: resonates underfoot and calls the worm. Soft sand: you sink into it.
   e.create('dune:drum_sand').displayName('Drum Sand')
     .soundType('sand').hardness(0.6).tagBlock('minecraft:mineable/shovel')

@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "有人看见你。8格内不能有人。",
   "dune.mpr.no.spice": "你的香料不够。",
   "dune.mpr.no.naib": "在穴地，只有耐布能代表众人说话。站到耐布身边。",
-  "dune.mpr.no.sign": "站到你能使用的传说的记号上。",
+  "dune.mpr.no.sign": "这里没有传说的记号。请站在记号4格以内。",
   "dune.mpr.no.green": "太早了。还没有人听过这个传说。",
   "dune.mpr.no.stranger": "此地并不信任你。",
   "dune.mpr.no.cup": "你的队伍今天已在此喝过水。明天再来。",
@@ -12608,5 +12608,11 @@
   "dune.sgf.report.traitor.caught": "叛徒在进攻前就被揪出。",
   "dune.sgf.report.traitor.acted": "叛徒从内部下了手。",
   "dune.sgf.report.mended": "战火中补回的方块：%1$s。",
-  "dune.sgf.wiles": "本次围攻启用敌方诡计：补给队、干扰器、叛徒。"
+  "dune.sgf.wiles": "本次围攻启用敌方诡计：补给队、干扰器、叛徒。",
+  "dune.f30.sign_untold": "这里画着记号，但它的故事还没有讲出来。",
+  "dune.f30.sign_unripe": "这是另一位姐妹的记号。故事尚未成熟，目前只有她的队伍能唤起它。",
+  "dune.f30.sign_whisper": "这是另一位姐妹的记号。故事是低声传出的，只有她的队伍能唤起它。",
+  "dune.f30.hauled_empty": "气息耗尽：船员用绳索把你拉了上来。潜水钟里已经没有空气了。",
+  "dune.f30.hauled": "气息耗尽：船员用绳索把你拉了上来。",
+  "dune.f30.lsi.eaten": "你们还没打倒一人，沙虫就吞掉了所有走私者。大厅空了，出口打开了。"
 }

@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "Ktoś cię widzi. Nikogo nie może być w promieniu 8 bloków.",
   "dune.mpr.no.spice": "Masz za mało przyprawy.",
   "dune.mpr.no.naib": "W siczy tylko naib mówi za wszystkich. Stań blisko naiba.",
-  "dune.mpr.no.sign": "Stań na znaku legendy, której możesz użyć.",
+  "dune.mpr.no.sign": "Nie ma tu żadnego znaku legendy. Stań nie dalej niż 4 bloki od niego.",
   "dune.mpr.no.green": "Za wcześnie. Nikt jeszcze nie słyszał tej legendy.",
   "dune.mpr.no.stranger": "To miejsce w ciebie nie wierzy.",
   "dune.mpr.no.cup": "Twoja drużyna już dziś tu piła. Wróć jutro.",
@@ -12608,5 +12608,11 @@
   "dune.sgf.report.traitor.caught": "Zdrajcę wykryto przed szturmem.",
   "dune.sgf.report.traitor.acted": "Zdrajca uderzył od środka.",
   "dune.sgf.report.mended": "Bloki wstawione pod ogniem: %1$s.",
-  "dune.sgf.wiles": "Podstępy wroga działają w tym oblężeniu: kolumna, zagłuszarka, zdrajca."
+  "dune.sgf.wiles": "Podstępy wroga działają w tym oblężeniu: kolumna, zagłuszarka, zdrajca.",
+  "dune.f30.sign_untold": "Jest tu znak, ale jego opowieści jeszcze nie opowiedziano.",
+  "dune.f30.sign_unripe": "To znak innej siostry. Jej opowieść nie dojrzała: na razie może ją przywołać tylko jej drużyna.",
+  "dune.f30.sign_whisper": "To znak innej siostry. Jej opowieść wyszeptano: może ją przywołać tylko jej drużyna.",
+  "dune.f30.hauled_empty": "Brak tchu: załoga wyciągnęła cię na linie. W dzwonie nie było już powietrza.",
+  "dune.f30.hauled": "Brak tchu: załoga wyciągnęła cię na linie.",
+  "dune.f30.lsi.eaten": "Czerw zabrał wszystkich przemytników, zanim pokonaliście choć jednego. Sala jest pusta; wyjście się otwiera."
 }

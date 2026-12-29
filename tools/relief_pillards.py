@@ -52,8 +52,8 @@ class R:
                         if lum: kk = 1
                         elif i >= 2:
                             if fh >= 3:
-                                if yy == 0: kk *= 1.22
-                                elif yy == fh-1: kk *= .72
+                                if yy == 0 and not q.get('sans_haut'): kk *= 1.22      # sans_*: a box cut in two shows no seam
+                                elif yy == fh-1 and not q.get('sans_bas'): kk *= .72
                                 else: kk *= 1.05-.14*yy/fh
                             if fw >= 4 and xx in (0, fw-1): kk *= .88
                             if q['bord'] and yy == fh-1: cc, kk = rgb(MAT[q['bord']]), k
@@ -68,6 +68,7 @@ class R:
             e = dict(bone=q['o'], pos=r3(pv), rot=r3(q['r']),
                      boxes=[dict(uv=[u, v], **{'from': r3(fr)}, size=[w, h, d], grow=r3(g))])
             if q['a']: e.update(anim=q['a'], force=q['f'])
+            if 'pli' in q: e['pli'] = r3(q['pli'])     # CoucheRelief.java: this part hangs from a hinge when the body bends
             parts.append(e)
         for D in dossiers:
             os.makedirs(D+'/relief', exist_ok=True); os.makedirs(D+'/textures/relief', exist_ok=True)

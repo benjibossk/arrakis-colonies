@@ -200,13 +200,21 @@ function mprDrop(s, p, sure) {
 }
 
 // ---------- the call ----------
+// why nothing can be called on from here: no sign at all, or the sign that is here and what closes it to this sister
+function mprBarred(p, near) {
+  if (!near.length) return mprNo(p, 'sign')
+  let grown = near.filter(q => q.s == 'g')[0]
+  p.tell(TR(!grown ? 'f30.sign_untold' : grown.pub == 1 ? 'f30.sign_unripe' : 'f30.sign_whisper').color('red'))
+}
 function mprSpeakUp(s, p) {
   let st = mprLoad(s)
   if (!mprMay(s, p, st)) return
   let team = planTeam(p), now = mprNow(s)
   if (String(p.level.dimension) != OPS_ARRAKIS) return mprNo(p, 'sign')
-  let r = st.places.filter(q => mprMayCall(q, team, now) && Math.hypot(q.at[0] + 0.5 - p.x, q.at[1] - p.y, q.at[2] + 0.5 - p.z) <= MPR_HAND)[0]
-  if (!r) return mprNo(p, 'sign')
+  // only a sowing with its sign drawn and a tale still growing have one: a place called on or betrayed has none left
+  let near = st.places.filter(q => !!q.at && Math.hypot(q.at[0] + 0.5 - p.x, q.at[1] - p.y, q.at[2] + 0.5 - p.z) <= MPR_HAND)
+  let r = near.filter(q => mprMayCall(q, team, now))[0]
+  if (!r) return mprBarred(p, near)
   let tale = r.tale, level = mprCall(r, mprId(p), team, now)
   if (level < 0) return mprNo(p, 'green')
   // written before anything is given: a stop in between, or a second sister in the same moment, gives nothing twice

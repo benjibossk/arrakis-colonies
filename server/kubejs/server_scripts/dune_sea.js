@@ -368,8 +368,10 @@ function seaHaul(s, run) {
     let at = SEA_PIECES.aboard
     q.setAirSupply(q.getMaxAirSupply())
     q.teleportTo(run.site.x + at[0] + 0.5, SEA.level + at[1], run.site.z + at[2] + 0.5)
+    // say what the bell really lost: nothing outside the dive, and never more than it still had
+    let had = run.stage == 'dive' ? Math.floor(run.air) : 0, lost = Math.min(SEA.line, had)
     if (run.stage == 'dive') run.air = Math.max(0, run.air - SEA.line)
-    q.tell(TR('sea.hauled', String(SEA.line)).color('yellow'))
+    q.tell((lost > 0 ? TR('sea.hauled', String(lost)) : TR(run.stage == 'dive' ? 'f30.hauled_empty' : 'f30.hauled')).color('yellow'))
     hauled = true
   })
   return hauled

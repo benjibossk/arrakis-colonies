@@ -12,6 +12,7 @@ const src = {
   entities: text(DP + 'resources/data/dune_pillards/curios/entities/manteau.json'),
   java: text(DP + 'java/fr/dune/pillards/Manteau.java'), client: text(DP + 'java/fr/dune/pillards/ManteauClient.java'),
   layer: text(DP + 'java/fr/dune/pillards/CoucheManteau.java'),
+  relief: text(DP + 'java/fr/dune/pillards/CoucheRelief.java'),
   storms: text(S + 'dune_storms.js'), survival: text(S + 'dune_survival.js'), jubba: text(S + 'dune_jubba.js'),
   sietch: text(S + 'dune_sietch.js'), items: text(K + 'startup_scripts/dune_items.js'), recipes: text(S + 'dune_recipes.js')
 }
@@ -59,7 +60,7 @@ function storm(s, o) {   // one blow of the storm on one player
 
 function check(s) {
   // --- same boxes on the player and on the Fremen
-  const plain = p => JSON.stringify([p.bone, p.pos, p.rot, p.anim || null, p.boxes.map(b => [b.from, b.size, b.grow])])
+  const plain = p => JSON.stringify([p.bone, p.pos, p.rot, p.anim || null, p.pli || null, p.boxes.map(b => [b.from, b.size, b.grow])])
   const shape = p => JSON.stringify([p.bone, p.pos, p.rot, p.boxes.map(b => [b.from, b.size, b.grow])])
   const cloak = JSON.parse(s.cloak).parts, npc = JSON.parse(s.npc).parts, suit = JSON.parse(s.suit).parts
   const has = new Set(npc.map(plain)), bare = new Set(npc.map(shape))
@@ -68,6 +69,13 @@ function check(s) {
   worn.forEach(p => assert(has.has(plain(p)), 'the Fremen does not wear this part: ' + plain(p)))
   assert(cloak.some(p => p.slot === 'hood_up') && cloak.some(p => p.slot === 'hood_down'), 'a hood position is missing')
   assert(cloak.filter(p => /_arm$/.test(p.bone)).every(p => p.slim), 'sleeve without slim arms')
+  // --- crouching: below the hinge (11 on the body) the long back hangs, it does not follow the chest
+  cloak.filter(p => p.anim === 'cape').forEach(p => {
+    const b = p.boxes[0], bottom = p.pos[1] + b.from[1] + b.size[1] + b.grow[1]
+    assert(p.pli ? Math.abs(p.pos[1] + p.pli[0] - 11) < .01 : bottom <= 11.01, 'a long piece of the back stays stiff: down to ' + bottom)
+  })
+  assert(cloak.some(p => p.pli), 'no hinge')
+  assert(/p\.xRot = -m\.body\.xRot/.test(s.relief) && /addOrReplaceChild\("bas", cubes/.test(s.relief), 'the hinge is not turned')
   // --- the stillsuit is still there under it: at most the plain skin layer of each limb is drawn another way
   const lost = suit.filter(p => !bare.has(shape(p)))
   assert(lost.length <= 7 && new Set(lost.map(p => p.bone + p.slot)).size === lost.length, lost.length + ' parts of the stillsuit are gone')
@@ -142,7 +150,9 @@ const defects = [
   ['storms', "if (!isStillsuit(p, 'head'))", "if (!isStillsuit(p, 'head') && !hood)"],
   ['storms', "if (!isStillsuit(p, 'head'))", ''],
   ['jubba', 'jubCloak !== null && ', ''],
-  ['sietch', "'sand_watcher'", "'farok'"]
+  ['sietch', "'sand_watcher'", "'farok'"],
+  ['relief', 'p.xRot = -m.body.xRot', 'p.xRot = 0f'],
+  ['cloak', '"pli": [11.0, 1.3]', '"old": [11.0, 1.3]']
 ]
 defects.forEach(([f, a, b]) => {
   assert(src[f].includes(a), 'defect no longer applies: ' + a)

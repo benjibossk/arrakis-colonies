@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "Someone sees you. Nobody may be within 8 blocks.",
   "dune.mpr.no.spice": "You do not have enough spice.",
   "dune.mpr.no.naib": "In a sietch, only the naib speaks for all. Stand near the naib.",
-  "dune.mpr.no.sign": "Stand on the sign of a legend you may use.",
+  "dune.mpr.no.sign": "There is no sign of a legend here. Stand within 4 blocks of one.",
   "dune.mpr.no.green": "Too soon. Nobody has heard this legend yet.",
   "dune.mpr.no.stranger": "This place does not believe in you.",
   "dune.mpr.no.cup": "Your team already drank here today. Come back tomorrow.",
@@ -12608,5 +12608,11 @@
   "dune.sgf.report.traitor.caught": "The traitor was found before the assault.",
   "dune.sgf.report.traitor.acted": "A traitor struck from inside.",
   "dune.sgf.report.mended": "Blocks put back under fire: %1$s.",
-  "dune.sgf.wiles": "The enemy's wiles are on for this siege: column, jammer, traitor."
+  "dune.sgf.wiles": "The enemy's wiles are on for this siege: column, jammer, traitor.",
+  "dune.f30.sign_untold": "A sign is drawn here, but its tale has not been told yet.",
+  "dune.f30.sign_unripe": "This is another sister's sign. Her tale is not ripe: only her team may call on it yet.",
+  "dune.f30.sign_whisper": "This is another sister's sign. Her tale was whispered: only her team may call on it.",
+  "dune.f30.hauled_empty": "Out of breath: the crew pulled you up on the line. The bell had no air left.",
+  "dune.f30.hauled": "Out of breath: the crew pulled you up on the line.",
+  "dune.f30.lsi.eaten": "The worm took every smuggler before you beat one. The hall is empty; the way out opens."
 }

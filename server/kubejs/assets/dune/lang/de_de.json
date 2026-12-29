@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "Jemand sieht dich. Niemand darf näher als 8 Blöcke sein.",
   "dune.mpr.no.spice": "Du hast nicht genug Gewürz.",
   "dune.mpr.no.naib": "In einem Sietch spricht nur der Naib für alle. Stell dich zum Naib.",
-  "dune.mpr.no.sign": "Stell dich auf das Zeichen einer Legende, die du nutzen darfst.",
+  "dune.mpr.no.sign": "Hier ist kein Zeichen einer Legende. Stell dich höchstens 4 Blöcke davon entfernt hin.",
   "dune.mpr.no.green": "Zu früh. Niemand hat diese Legende bisher gehört.",
   "dune.mpr.no.stranger": "Dieser Ort glaubt nicht an dich.",
   "dune.mpr.no.cup": "Dein Team hat hier heute schon getrunken. Komm morgen wieder.",
@@ -12608,5 +12608,11 @@
   "dune.sgf.report.traitor.caught": "Der Verräter wurde vor dem Angriff entlarvt.",
   "dune.sgf.report.traitor.acted": "Ein Verräter schlug von innen zu.",
   "dune.sgf.report.mended": "Unter Beschuss ersetzte Blöcke: %1$s.",
-  "dune.sgf.wiles": "Die Listen des Feindes gelten für diese Belagerung: Kolonne, Störsender, Verräter."
+  "dune.sgf.wiles": "Die Listen des Feindes gelten für diese Belagerung: Kolonne, Störsender, Verräter.",
+  "dune.f30.sign_untold": "Hier ist ein Zeichen, doch seine Geschichte wurde noch nicht erzählt.",
+  "dune.f30.sign_unripe": "Das Zeichen gehört einer anderen Schwester. Ihre Geschichte ist nicht reif: Bisher darf nur ihr Team sie anrufen.",
+  "dune.f30.sign_whisper": "Das Zeichen gehört einer anderen Schwester. Ihre Geschichte wurde geflüstert: Nur ihr Team darf sie anrufen.",
+  "dune.f30.hauled_empty": "Außer Atem: Die Mannschaft hat dich an der Leine hochgezogen. Die Glocke hatte keine Luft mehr.",
+  "dune.f30.hauled": "Außer Atem: Die Mannschaft hat dich an der Leine hochgezogen.",
+  "dune.f30.lsi.eaten": "Der Wurm hat alle Schmuggler geholt, bevor ihr einen besiegt habt. Die Halle ist leer; der Ausgang geht auf."
 }

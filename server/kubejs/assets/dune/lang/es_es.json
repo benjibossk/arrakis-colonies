@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "Alguien te ve. Nadie debe estar a menos de 8 bloques.",
   "dune.mpr.no.spice": "No tienes bastante especia.",
   "dune.mpr.no.naib": "En un sietch, solo el naib habla por todos. Ponte cerca del naib.",
-  "dune.mpr.no.sign": "Ponte sobre la señal de una leyenda que puedas usar.",
+  "dune.mpr.no.sign": "Aquí no hay ningún signo de leyenda. Ponte a 4 bloques o menos de uno.",
   "dune.mpr.no.green": "Demasiado pronto. Nadie ha oído aún esta leyenda.",
   "dune.mpr.no.stranger": "Este lugar no cree en ti.",
   "dune.mpr.no.cup": "Tu equipo ya bebió aquí hoy. Vuelve mañana.",
@@ -12608,5 +12608,11 @@
   "dune.sgf.report.traitor.caught": "El traidor fue descubierto antes del asalto.",
   "dune.sgf.report.traitor.acted": "Un traidor atacó desde dentro.",
   "dune.sgf.report.mended": "Bloques repuestos bajo el fuego: %1$s.",
-  "dune.sgf.wiles": "Las tretas del enemigo están activas en este asedio: columna, inhibidor, traidor."
+  "dune.sgf.wiles": "Las tretas del enemigo están activas en este asedio: columna, inhibidor, traidor.",
+  "dune.f30.sign_untold": "Aquí hay un signo, pero su relato aún no se ha contado.",
+  "dune.f30.sign_unripe": "Este signo es de otra hermana. Su relato no ha madurado: por ahora solo su equipo puede invocarlo.",
+  "dune.f30.sign_whisper": "Este signo es de otra hermana. Su relato se susurró: solo su equipo puede invocarlo.",
+  "dune.f30.hauled_empty": "Sin aliento: la tripulación te subió con el cabo. A la campana ya no le quedaba aire.",
+  "dune.f30.hauled": "Sin aliento: la tripulación te subió con el cabo.",
+  "dune.f30.lsi.eaten": "El gusano se ha llevado a todos los contrabandistas antes de que vencierais a ninguno. La sala está vacía; la salida se abre."
 }

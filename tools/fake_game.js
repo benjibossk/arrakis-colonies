@@ -253,11 +253,11 @@ function seconds(w, api, n, every) {
   }
 }
 // a mortal blow. A script can refuse the death; the game still takes away one whose health stays at zero
-function kill(w, api, en) {
+function kill(w, api, en, by) {
   if (en.safe) return
   let stop = false
   Object.assign(en, { server: api.s, alive: false, hp: 0 })
-  api.fire('EntityEvents.death', { entity: en, server: api.s, source: { player: null }, cancel: () => { stop = true } }, String(en.type))
+  api.fire('EntityEvents.death', { entity: en, server: api.s, source: { player: null, getType: () => by || 'player' }, cancel: () => { stop = true } }, String(en.type))
   if (stop && en.hp > 0) { en.alive = true; return }
   if (stop) w.bad.push('death refused without health')
   w.entities = w.entities.filter(e => e !== en)

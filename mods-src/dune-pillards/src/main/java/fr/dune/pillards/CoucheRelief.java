@@ -32,6 +32,7 @@ class CoucheRelief<T extends LivingEntity, M extends HumanoidModel<T>> extends R
 
     private final ModelPart racine;
     private final List<Tissu> tissus = new ArrayList<>();
+    private final List<ModelPart> plis = new ArrayList<>();      // bottom of a long cape, hanging from its hinge
     private final List<ModelPart> epaules = new ArrayList<>();   // pauldrons, hidden in first person
     private final ResourceLocation texture, lueur;
 
@@ -48,6 +49,7 @@ class CoucheRelief<T extends LivingEntity, M extends HumanoidModel<T>> extends R
                 && p.getAsJsonArray("pos").get(1).getAsFloat()
                  + p.getAsJsonArray("boxes").get(0).getAsJsonObject().getAsJsonArray("from").get(1).getAsFloat() < 1.5f)
                 epaules.add(part);
+            if (p.has("pli")) plis.add(part.getChild("bas"));
             if (!p.has("anim")) continue;
             tissus.add(new Tissu(part, p.get("anim").getAsString(), p.get("force").getAsFloat(), part.xRot));
         }
@@ -60,16 +62,21 @@ class CoucheRelief<T extends LivingEntity, M extends HumanoidModel<T>> extends R
         for (int i = 0; i < parts.size(); i++) {
             var p = parts.get(i).getAsJsonObject();
             var cubes = CubeListBuilder.create();
+            // "pli" [y, z]: the boxes hang from a hinge inside the part, turned by dessiner() against the bend of the body
+            float[] pli = p.has("pli") ? f(p, "pli") : null;
+            float py = pli == null ? 0f : pli[0], pz = pli == null ? 0f : pli[1];
             for (var b : p.getAsJsonArray("boxes")) {
                 var o = b.getAsJsonObject();
                 float[] uv = f(o, "uv"), f = f(o, "from"), s = f(o, "size"), g = f(o, "grow");
                 cubes.texOffs((int) uv[0], (int) uv[1])
-                    .addBox(f[0], f[1], f[2], s[0], s[1], s[2], new CubeDeformation(g[0], g[1], g[2]));
+                    .addBox(f[0], f[1] - py, f[2] - pz, s[0], s[1], s[2], new CubeDeformation(g[0], g[1], g[2]));
             }
             float[] pos = f(p, "pos"), rot = f(p, "rot");
-            mesh.getRoot().getChild(p.get("bone").getAsString()).addOrReplaceChild("p" + i, cubes,
+            var part = mesh.getRoot().getChild(p.get("bone").getAsString()).addOrReplaceChild("p" + i,
+                pli == null ? cubes : CubeListBuilder.create(),
                 PartPose.offsetAndRotation(pos[0], pos[1], pos[2],
                     rot[0] * Mth.DEG_TO_RAD, rot[1] * Mth.DEG_TO_RAD, rot[2] * Mth.DEG_TO_RAD));
+            if (pli != null) part.addOrReplaceChild("bas", cubes, PartPose.offset(0f, py, pz));
         }
         float[] t = f(json, "texture");
         return LayerDefinition.create(mesh, (int) t[0], (int) t[1]).bakeRoot();
@@ -98,6 +105,7 @@ class CoucheRelief<T extends LivingEntity, M extends HumanoidModel<T>> extends R
         racine.getChild("right_leg").copyFrom(m.rightLeg);
         racine.getChild("left_leg").copyFrom(m.leftLeg);
         float a = Math.min(amount, 1f);
+        for (var p : plis) p.xRot = -m.body.xRot;     // crouching: the chest bends, the cloth below the hinge keeps falling
         for (var t : tissus) {
             float brise = Mth.sin(age * .07f + e.getId()) * .025f;
             t.part.xRot = t.repos + t.force * (t.anim.equals("cape")

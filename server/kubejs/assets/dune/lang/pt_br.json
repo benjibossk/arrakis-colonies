@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "Alguém vê você. Ninguém pode estar a menos de 8 blocos.",
   "dune.mpr.no.spice": "Você não tem especiaria suficiente.",
   "dune.mpr.no.naib": "Num sietch, só o naib fala por todos. Fique perto do naib.",
-  "dune.mpr.no.sign": "Fique sobre o sinal de uma lenda que você possa usar.",
+  "dune.mpr.no.sign": "Aqui não há nenhum sinal de lenda. Fique a até 4 blocos de um.",
   "dune.mpr.no.green": "Cedo demais. Ninguém ouviu esta lenda ainda.",
   "dune.mpr.no.stranger": "Este lugar não acredita em você.",
   "dune.mpr.no.cup": "Sua equipe já bebeu aqui hoje. Volte amanhã.",
@@ -12608,5 +12608,11 @@
   "dune.sgf.report.traitor.caught": "O traidor foi descoberto antes do ataque.",
   "dune.sgf.report.traitor.acted": "Um traidor agiu por dentro.",
   "dune.sgf.report.mended": "Blocos repostos sob fogo: %1$s.",
-  "dune.sgf.wiles": "As artimanhas inimigas valem neste cerco: coluna, bloqueador, traidor."
+  "dune.sgf.wiles": "As artimanhas inimigas valem neste cerco: coluna, bloqueador, traidor.",
+  "dune.f30.sign_untold": "Há um sinal aqui, mas a história dele ainda não foi contada.",
+  "dune.f30.sign_unripe": "Este sinal é de outra irmã. A história não amadureceu: por enquanto só a equipe dela pode invocá-la.",
+  "dune.f30.sign_whisper": "Este sinal é de outra irmã. A história foi sussurrada: só a equipe dela pode invocá-la.",
+  "dune.f30.hauled_empty": "Sem fôlego: a tripulação puxou você pelo cabo. O sino já não tinha ar.",
+  "dune.f30.hauled": "Sem fôlego: a tripulação puxou você pelo cabo.",
+  "dune.f30.lsi.eaten": "O verme levou todos os contrabandistas antes que vocês vencessem um. O salão está vazio; a saída se abre."
 }
