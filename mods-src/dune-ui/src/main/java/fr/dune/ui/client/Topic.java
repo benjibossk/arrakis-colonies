@@ -43,8 +43,12 @@ enum Topic {
         if (HARMLESS.matcher(key).matches()) {
             return WORLD;
         }
-        if (key.equals("dune.harvest.sign") || key.equals("dune.harvest.left")) {
+        if (key.equals("dune.harvest.sign") || key.equals("dune.harvest.left") || key.equals("dune.wake.seen")
+                || key.equals("dune.gue.worm")) {
             return DANGER; // the worm is coming
+        }
+        if (key.equals("dune.brk.warning")) {
+            return DANGER; // a slow rocket is going through the shield
         }
         if (key.startsWith("dune.harvest.")) {
             return WORLD; // a patrol or a hook, not a sale

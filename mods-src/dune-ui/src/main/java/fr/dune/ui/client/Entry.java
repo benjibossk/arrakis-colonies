@@ -133,7 +133,22 @@ record Entry(Topic topic, String key, @Nullable Component speaker, List<Componen
             return key.startsWith("dune.") || key.startsWith(CHARACTER) ? key : null;
         }
         boolean empty = message.getContents() instanceof PlainTextContents text && text.text().isBlank();
-        return empty && !message.getSiblings().isEmpty() ? key(message.getSiblings().getFirst()) : null;
+        if (!empty || message.getSiblings().isEmpty()) {
+            return null;
+        }
+        String first = key(message.getSiblings().getFirst());
+        return first != null ? first : inside(message);
+    }
+
+    /** A row that starts with a number or the name of an item ("4 x ..."): the first text of the pack in it. */
+    @Nullable
+    private static String inside(Component row) {
+        for (Component part : row.getSiblings()) {
+            if (part.getContents() instanceof TranslatableContents text && text.getKey().startsWith("dune.")) {
+                return text.getKey();
+            }
+        }
+        return null;
     }
 
     private static boolean red(Component message) {
