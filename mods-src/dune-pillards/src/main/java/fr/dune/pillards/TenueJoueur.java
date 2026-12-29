@@ -48,8 +48,9 @@ final class TenueJoueur<T extends LivingEntity, M extends HumanoidModel<T>> exte
             + "|fishspeaker|fishcommander|facedancer|tleilaxu|matre|matretrooper|rakispriest|tegveteran|nursery|signaller|skywatcher|weigher|suk_doctor|swordmaster_hk|swordmaster)_(helmet|chestplate|leggings|boots)");
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.HEAD};
 
-    /** One armour piece, baked once per resource load for each arm width. */
-    private record Piece(EquipmentSlot slot, boolean fermee, CoucheRelief<?, ?> large, CoucheRelief<?, ?> mince) {}
+    /** One armour piece, baked once per resource load for each arm width, and again without its drape if it has one. */
+    private record Piece(EquipmentSlot slot, boolean fermee, CoucheRelief<?, ?> large, CoucheRelief<?, ?> mince,
+                         CoucheRelief<?, ?> largeNu, CoucheRelief<?, ?> minceNu) {}
 
     private static final Map<Item, Piece> PIECES = new IdentityHashMap<>();
     private static HumanoidModel<LivingEntity> vide;
@@ -95,11 +96,11 @@ final class TenueJoueur<T extends LivingEntity, M extends HumanoidModel<T>> exte
     }
 
     /** The parts of one slot; on slim arms the generator gives another place and width to what surrounds the arm. */
-    private static JsonObject extraire(JsonObject tenue, String slot, boolean mince) {
+    private static JsonObject extraire(JsonObject tenue, String slot, boolean mince, boolean drape) {
         var parts = new JsonArray();
         for (var el : tenue.getAsJsonArray("parts")) {
             var p = el.getAsJsonObject();
-            if (!p.get("slot").getAsString().equals(slot)) continue;
+            if (!p.get("slot").getAsString().equals(slot) || !drape && p.has("drape")) continue;
             if (mince && p.has("slim")) {
                 p = p.deepCopy();
                 var s = p.getAsJsonObject("slim");
@@ -136,9 +137,14 @@ final class TenueJoueur<T extends LivingEntity, M extends HumanoidModel<T>> exte
                     case "leggings" -> EquipmentSlot.LEGS;
                     default -> EquipmentSlot.FEET;
                 };
-                CoucheRelief<?, ?> large = new CoucheRelief<>(null, extraire(tenue, slot, false), texture, lueur);
-                PIECES.put(o.getValue(), new Piece(ou, tenue.get("closed").getAsBoolean(), large,
-                    ou == EquipmentSlot.CHEST ? new CoucheRelief<>(null, extraire(tenue, slot, true), texture, lueur) : large));
+                CoucheRelief<?, ?> large = new CoucheRelief<>(null, extraire(tenue, slot, false, true), texture, lueur);
+                CoucheRelief<?, ?> mince = ou == EquipmentSlot.CHEST ? new CoucheRelief<>(null, extraire(tenue, slot, true, true), texture, lueur) : large;
+                CoucheRelief<?, ?> largeNu = large, minceNu = mince;
+                if (ou == EquipmentSlot.CHEST && tenue.getAsJsonArray("parts").asList().stream().anyMatch(q -> q.getAsJsonObject().has("drape"))) {
+                    largeNu = new CoucheRelief<>(null, extraire(tenue, slot, false, false), texture, lueur);
+                    minceNu = new CoucheRelief<>(null, extraire(tenue, slot, true, false), texture, lueur);
+                }
+                PIECES.put(o.getValue(), new Piece(ou, tenue.get("closed").getAsBoolean(), large, mince, largeNu, minceNu));
             } catch (Exception ex) {
                 DunePillards.LOG.warn("Outfit {} unreadable, flat armour kept: {}", cle, ex.toString());
             }
@@ -179,9 +185,11 @@ final class TenueJoueur<T extends LivingEntity, M extends HumanoidModel<T>> exte
     @Override
     public void render(PoseStack pose, MultiBufferSource buf, int light, T e, float swing, float amount,
                        float partial, float age, float yaw, float pitch) {
+        // a jubba covers the scarf and the drape of the stillsuit (tools/drape_fremen.py)
+        boolean nu = e instanceof net.minecraft.world.entity.player.Player j && Manteau.look(j) != 0;
         for (var slot : SLOTS) {
             var p = portee(e, slot);
-            if (p != null) (mince ? p.mince : p.large).dessiner(getParentModel(), pose, buf, light, e, swing, amount, age,
+            if (p != null) (nu ? mince ? p.minceNu : p.largeNu : mince ? p.mince : p.large).dessiner(getParentModel(), pose, buf, light, e, swing, amount, age,
                 e.getItemBySlot(slot).hasFoil());
         }
     }
