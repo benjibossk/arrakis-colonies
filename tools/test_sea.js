@@ -7,7 +7,7 @@ const DIR = path.join(__dirname, '../server/kubejs/server_scripts')
 const E = 'dune_sea_engine.js', G = 'dune_sea.js', FILES = [E, 'dune_sea_pieces.js', G]
 const PURE = ['SEA', 'SEA_GROUNDS', 'SEA_STATES', 'SEA_CLUES', 'SEA_MARKS', 'SEA_PAIRS', 'SEA_LIFTS', 'SEA_RELICS', 'SEA_PIECES', 'seaDraw', 'seaClue', 'seaReadable', 'seaKnows',
   'seaAir', 'seaDry', 'seaDig', 'seaLift', 'seaRival', 'seaFoes', 'seaRobbed', 'seaShare', 'seaBook', 'seaPay', 'seaSite', 'seaWorld', 'seaAt', 'seaFree']
-const GAME = PURE.concat(['seaLoad', 'seaSave', 'seaGeo', 'seaSwitch', 'seaGo', 'seaCard', 'seaCallUp', 'seaLeave', 'seaLiftNow', 'seaRivalTurn', 'seaTest', 'seaSkip', 'seaReset', 'seaDrawOf', 'seaMem'])
+const GAME = PURE.concat(['seaLoad', 'seaSave', 'seaGeo', 'seaSwitch', 'seaGo', 'seaCard', 'seaCallUp', 'seaLeave', 'seaLiftNow', 'seaRivalTurn', 'seaTest', 'seaSkip', 'seaReset', 'seaDrawOf', 'seaMem', 'seaHaul'])
 const same = (a, b, m) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b), m)
 
 // defect: [file, what is written, what replaces it]
@@ -337,6 +337,10 @@ function trouble(defect) {
   // the breath: hauled up, whole, for some air of the bell
   t.put(t.p, a.x + 0.5, a.base + 1, a.z + 9.5); t.p.breath = 0; let air = t.run().air; t.step(10)
   assert(t.p.y >= 63 && t.p.breath == 300, 'a diver drowns'); assert.strictEqual(t.run().air, Math.max(0, air - t.g.SEA.line)); assert(t.told(t.p, 'sea.hauled'))
+  // and the message never says more air than the bell gave
+  const haul = (air, stage) => { const r = t.run(); r.air = air; if (stage) r.stage = stage; t.p.told.length = 0; t.put(t.p, a.x + 0.5, a.base + 1, a.z + 9.5); t.p.breath = 0; assert(t.g.seaHaul(t.s, r)) }
+  haul(0); assert(t.told(t.p, 'f30.hauled_empty') && !t.told(t.p, 'sea.hauled'), 'an empty bell loses nothing')
+  haul(200, 'lifted'); assert(t.told(t.p, 'f30.hauled') && !t.told(t.p, 'sea.hauled'), 'no dive, nothing lost')
   // a tank is filled under the bell
   t.w.speed = 64; t.sec(40); t.under(t.friend); t.friend.getChestArmorItem = () => ({ id: 'create:netherite_backtank' }); const held = t.tank.air; t.sec(3)
   assert(t.tank.air > held && t.tank.air <= held + 3 * t.g.SEA.tank, 'the tank is not filled'); t.deck()

@@ -12532,5 +12532,7 @@
   "dune.era.line.wx_bandalong.freed": "Feed them first and question them after. I was taught the other way round.",
   "dune.f30.sign_untold": "A sign is drawn here, but its tale has not been told yet.",
   "dune.f30.sign_unripe": "This is another sister's sign. Her tale is not ripe: only her team may call on it yet.",
-  "dune.f30.sign_whisper": "This is another sister's sign. Her tale was whispered: only her team may call on it."
+  "dune.f30.sign_whisper": "This is another sister's sign. Her tale was whispered: only her team may call on it.",
+  "dune.f30.hauled_empty": "Out of breath: the crew pulled you up on the line. The bell had no air left.",
+  "dune.f30.hauled": "Out of breath: the crew pulled you up on the line."
 }

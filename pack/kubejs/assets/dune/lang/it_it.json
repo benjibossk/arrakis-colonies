@@ -12532,5 +12532,7 @@
   "dune.era.line.wx_bandalong.freed": "Prima sfamateli, poi interrogateli. A me insegnarono il contrario.",
   "dune.f30.sign_untold": "Qui c'è un segno, ma il suo racconto non è ancora stato narrato.",
   "dune.f30.sign_unripe": "Questo segno è di un'altra sorella. Il racconto non è maturo: per ora solo la sua squadra può invocarlo.",
-  "dune.f30.sign_whisper": "Questo segno è di un'altra sorella. Il racconto fu sussurrato: solo la sua squadra può invocarlo."
+  "dune.f30.sign_whisper": "Questo segno è di un'altra sorella. Il racconto fu sussurrato: solo la sua squadra può invocarlo.",
+  "dune.f30.hauled_empty": "Senza fiato: l'equipaggio ti ha tirato su con la cima. La campana non aveva più aria.",
+  "dune.f30.hauled": "Senza fiato: l'equipaggio ti ha tirato su con la cima."
 }

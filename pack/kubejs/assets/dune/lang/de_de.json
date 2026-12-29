@@ -12532,5 +12532,7 @@
   "dune.era.line.wx_bandalong.freed": "Speist sie zuerst, befragt sie danach. Man hat es mir andersherum beigebracht.",
   "dune.f30.sign_untold": "Hier ist ein Zeichen, doch seine Geschichte wurde noch nicht erzählt.",
   "dune.f30.sign_unripe": "Das Zeichen gehört einer anderen Schwester. Ihre Geschichte ist nicht reif: Bisher darf nur ihr Team sie anrufen.",
-  "dune.f30.sign_whisper": "Das Zeichen gehört einer anderen Schwester. Ihre Geschichte wurde geflüstert: Nur ihr Team darf sie anrufen."
+  "dune.f30.sign_whisper": "Das Zeichen gehört einer anderen Schwester. Ihre Geschichte wurde geflüstert: Nur ihr Team darf sie anrufen.",
+  "dune.f30.hauled_empty": "Außer Atem: Die Mannschaft hat dich an der Leine hochgezogen. Die Glocke hatte keine Luft mehr.",
+  "dune.f30.hauled": "Außer Atem: Die Mannschaft hat dich an der Leine hochgezogen."
 }

@@ -12532,5 +12532,7 @@
   "dune.era.line.wx_bandalong.freed": "Najpierw ich nakarmcie, potem pytajcie. Mnie uczono na odwrót.",
   "dune.f30.sign_untold": "Jest tu znak, ale jego opowieści jeszcze nie opowiedziano.",
   "dune.f30.sign_unripe": "To znak innej siostry. Jej opowieść nie dojrzała: na razie może ją przywołać tylko jej drużyna.",
-  "dune.f30.sign_whisper": "To znak innej siostry. Jej opowieść wyszeptano: może ją przywołać tylko jej drużyna."
+  "dune.f30.sign_whisper": "To znak innej siostry. Jej opowieść wyszeptano: może ją przywołać tylko jej drużyna.",
+  "dune.f30.hauled_empty": "Brak tchu: załoga wyciągnęła cię na linie. W dzwonie nie było już powietrza.",
+  "dune.f30.hauled": "Brak tchu: załoga wyciągnęła cię na linie."
 }

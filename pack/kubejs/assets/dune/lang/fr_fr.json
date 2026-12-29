@@ -12532,5 +12532,7 @@
   "dune.era.line.wx_bandalong.freed": "Nourrissez-les d'abord, interrogez-les ensuite. On m'avait appris l'inverse.",
   "dune.f30.sign_untold": "Un signe est tracé ici, mais son récit n'a pas encore été raconté.",
   "dune.f30.sign_unripe": "Ce signe est celui d'une autre sœur. Son récit n'est pas mûr : seule son équipe peut l'invoquer pour l'instant.",
-  "dune.f30.sign_whisper": "Ce signe est celui d'une autre sœur. Son récit a été chuchoté : seule son équipe peut l'invoquer."
+  "dune.f30.sign_whisper": "Ce signe est celui d'une autre sœur. Son récit a été chuchoté : seule son équipe peut l'invoquer.",
+  "dune.f30.hauled_empty": "À bout de souffle : l'équipage vous a remonté au filin. La cloche n'avait plus d'air.",
+  "dune.f30.hauled": "À bout de souffle : l'équipage vous a remonté au filin."
 }
