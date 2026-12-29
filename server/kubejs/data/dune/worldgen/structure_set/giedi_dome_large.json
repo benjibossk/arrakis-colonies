@@ -1,0 +1,59 @@
+{
+ "structures": [
+  {
+   "structure": "dune:giedi_dome_large",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 24,
+  "separation": 16,
+  "salt": 51071,
+  "clear_of": [
+   {
+    "set": "dune:giedi_sites",
+    "chunks": 1,
+    "box": [
+     0,
+     0,
+     92,
+     92
+    ]
+   },
+   {
+    "set": "dune:giedi_outpost",
+    "chunks": 1,
+    "box": [
+     0,
+     0,
+     20,
+     20
+    ]
+   },
+   {
+    "set": "dune:giedi_tram",
+    "chunks": 1,
+    "box": [
+     0,
+     0,
+     62,
+     62
+    ]
+   }
+  ],
+  "ground": {
+   "radius": 48,
+   "max_rise": 4,
+   "min_y": -64,
+   "footprint": {
+    "width": 48,
+    "depth": 48,
+    "x1": -23,
+    "z1": -71,
+    "x2": 71,
+    "z2": 129
+   }
+  }
+ }
+}

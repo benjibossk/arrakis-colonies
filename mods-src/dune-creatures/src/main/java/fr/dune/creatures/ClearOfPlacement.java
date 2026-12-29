@@ -29,10 +29,16 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * With "ground", the place also has to be level and dry: the terrain is read from the density function before it exists.
  */
 public final class ClearOfPlacement extends RandomSpreadStructurePlacement {
-    public record Zone(Holder<StructureSet> set, int chunks) {
+    /**
+     * "box" (x1, z1, x2, z2 from the corner chunk, as saved) is for places far longer than wide: the set is then only refused
+     * where that box, turned as its own start is, comes within "chunks" of the part this place stands on (its footprint),
+     * not wherever one of its starts lies in a square round ours.
+     */
+    public record Zone(Holder<StructureSet> set, int chunks, List<Integer> box) {
         static final Codec<Zone> CODEC = RecordCodecBuilder.create(i -> i.group(
                 RegistryFileCodec.create(Registries.STRUCTURE_SET, StructureSet.DIRECT_CODEC, false).fieldOf("set").forGetter(Zone::set),
-                Codec.intRange(1, 16).fieldOf("chunks").forGetter(Zone::chunks)).apply(i, Zone::new));
+                Codec.intRange(1, 16).fieldOf("chunks").forGetter(Zone::chunks),
+                Codec.intRange(-511, 511).listOf(4, 4).optionalFieldOf("box", List.of()).forGetter(Zone::box)).apply(i, Zone::new));
     }
 
     /** Ground heights at the centre, the corners and the sides of a square: none under "min_y", "max_rise" blocks apart at most. */
@@ -85,10 +91,10 @@ public final class ClearOfPlacement extends RandomSpreadStructurePlacement {
         static final Codec<Footprint> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.intRange(1, 512).fieldOf("width").forGetter(Footprint::width),
                 Codec.intRange(1, 512).fieldOf("depth").forGetter(Footprint::depth),
-                Codec.intRange(0, 511).fieldOf("x1").forGetter(Footprint::x1),
-                Codec.intRange(0, 511).fieldOf("z1").forGetter(Footprint::z1),
-                Codec.intRange(0, 511).fieldOf("x2").forGetter(Footprint::x2),
-                Codec.intRange(0, 511).fieldOf("z2").forGetter(Footprint::z2)).apply(i, Footprint::new));
+                Codec.intRange(-511, 511).fieldOf("x1").forGetter(Footprint::x1),
+                Codec.intRange(-511, 511).fieldOf("z1").forGetter(Footprint::z1),
+                Codec.intRange(-511, 511).fieldOf("x2").forGetter(Footprint::x2),
+                Codec.intRange(-511, 511).fieldOf("z2").forGetter(Footprint::z2)).apply(i, Footprint::new));
 
         private static final int STEP = 8;
 
@@ -117,6 +123,35 @@ public final class ClearOfPlacement extends RandomSpreadStructurePlacement {
                 }
             }
             return points;
+        }
+
+        /** The blocks a box of a start in this chunk covers once turned: min x, min z, max x, max z. */
+        private static int[] area(long seed, int chunkX, int chunkZ, int x1, int z1, int x2, int z2) {
+            Rotation turn = rotation(seed, chunkX, chunkZ);
+            BlockPos a = turned(turn, x1, z1);
+            BlockPos b = turned(turn, x2, z2);
+            return new int[] {chunkX * 16 + Math.min(a.getX(), b.getX()), chunkZ * 16 + Math.min(a.getZ(), b.getZ()),
+                    chunkX * 16 + Math.max(a.getX(), b.getX()), chunkZ * 16 + Math.max(a.getZ(), b.getZ())};
+        }
+
+        /** Whether a place of the zone's set comes within its "chunks" of the part a start in this chunk stands on. */
+        boolean meets(Zone zone, ChunkGeneratorStructureState state, int chunkX, int chunkZ) {
+            long seed = state.getLevelSeed();
+            int[] mine = area(seed, chunkX, chunkZ, x1, z1, x2, z2);
+            int margin = zone.chunks() * 16;
+            List<Integer> box = zone.box();
+            int reach = margin + box.stream().mapToInt(Math::abs).max().orElse(0);
+            for (int x = Math.floorDiv(mine[0] - reach, 16); x <= Math.floorDiv(mine[2] + reach, 16); x++) {
+                for (int z = Math.floorDiv(mine[1] - reach, 16); z <= Math.floorDiv(mine[3] + reach, 16); z++) {
+                    int[] other = area(seed, x, z, box.get(0), box.get(1), box.get(2), box.get(3));
+                    // the cheap overlap first: asking a set about its own chunk reads its ground
+                    if (other[0] <= mine[2] + margin && other[2] >= mine[0] - margin && other[1] <= mine[3] + margin
+                            && other[3] >= mine[1] - margin && state.hasStructureChunkInRange(zone.set(), x, z, 0)) {
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
 
         /** Block offset of the middle of the turned box, rounded as JigsawPlacement rounds (min + max) / 2 of world coordinates. */
@@ -190,7 +225,8 @@ public final class ClearOfPlacement extends RandomSpreadStructurePlacement {
     @Override
     public boolean applyInteractionsWithOtherStructures(ChunkGeneratorStructureState state, int x, int z) {
         for (Zone zone : clearOf) {
-            if (state.hasStructureChunkInRange(zone.set(), x, z, zone.chunks())) {
+            Optional<Footprint> foot = zone.box().isEmpty() ? Optional.empty() : ground.flatMap(Ground::footprint);
+            if (foot.map(f -> f.meets(zone, state, x, z)).orElseGet(() -> state.hasStructureChunkInRange(zone.set(), x, z, zone.chunks()))) {
                 return false;
             }
         }
