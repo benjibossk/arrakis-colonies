@@ -5,6 +5,7 @@ const pordMem = {}                          // player id -> the plan being playe
 const PORD_LETTERS = ['A', 'B', 'C']
 const PORD_TROOPS = { atreides: 'atreides_trooper', harkonnen: 'harkonnen_trooper', corrino: 'corrino_trooper', fremen: 'fremen_warrior', smugglers: 'smuggler_trooper' }
 const PORD_MEN = 4                          // soldiers of each group of an exercise
+const PORD_HUNT = 12           // a soldier who holds chases no further than this (Soldier.java, CHASE)
 const PORD_AWAY = 96                        // a leader further than this gives up the exercise
 const pordOpen = s => s.persistentData.getBoolean('dune_tactics_on')
 const pordTesting = s => s.persistentData.getBoolean('dune_tactics_test')
@@ -243,16 +244,32 @@ function pordEnd(s, id) {
   delete pordMem[id]
   if (now.kind == 'drill') pordDismiss(s)
 }
+// A man of a wave who has reached his place and sees nobody walks on to the nearest of the player's men. A march becomes
+// a hold at its end (Soldier.java), so the order is given once a walk, never every second.
+function pordHunt(s, en, men) {
+  if (String(en.frontOrderName()) != 'hold' || en.getTarget()) return
+  let near = null, far = 0
+  men.forEach(m => {
+    let d = Math.hypot(m.x - en.x, m.z - en.z)
+    if (!near || d < far) { near = m; far = d }
+  })
+  if (near && far > PORD_HUNT) en.frontOrder('march', near.x, frontHigh(frontLevel(s), near.x, near.z), near.z, '')
+}
 // One second of an exercise: waves, what is left, marks on the ground
 function pordDrillSecond(s, p, now) {
   const ix = fieldScan(s), id = frontId(p)
-  let ours = 0
-  for (let g = 0; g < PORD_GROUPS; g++) ours += fieldGroup(ix, 'drill-' + PORD_LETTERS[g]).ours.length
+  let ours = 0, men = []
+  for (let g = 0; g < PORD_GROUPS; g++) men = men.concat(fieldGroup(ix, 'drill-' + PORD_LETTERS[g]).ours)
+  ours = men.length
   if (now.run) now.t++
   const rear = pordPlace(now.from, now.face, 'rear', true)
   // The men of the waves already sent; those of this very second are not in ix yet
   let coming = 0
-  now.sent.forEach(key => { coming += fieldGroup(ix, key).theirs.length })
+  now.sent.forEach(key => {
+    let wave = fieldGroup(ix, key).theirs
+    coming += wave.length
+    wave.forEach(en => pordHunt(s, en, men))
+  })
   now.waves = now.waves.filter((w, k) => {
     if (!now.run || now.t < w[0]) return true
     let from = pordPlace(now.from, now.face, w[1], true)
