@@ -242,7 +242,8 @@ ServerEvents.commandRegistry(e => {
   const { commands: Commands } = e
   const turn = on => c => {
     brkSet(c.source.server, on)
-    c.source.sendSystemMessage(TR(on ? 'brk.switch_on' : 'brk.switch_off').color('gold'))
+    // the console and RCON cannot read a language key
+    c.source.sendSystemMessage(c.source.player ? TR(on ? 'brk.switch_on' : 'brk.switch_off').color('gold') : Text.of('Shield breakers and Dune enchantment limits: ' + (on ? 'on.' : 'off.')))
     return 1
   }
   e.register(Commands.literal('dune_breakers').requires(src => src.hasPermission(2))

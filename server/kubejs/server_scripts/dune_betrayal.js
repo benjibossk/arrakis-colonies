@@ -352,7 +352,8 @@ ServerEvents.commandRegistry(e => {
   Array.from(['on', 'off']).forEach(what => {
     root = root.then(C.literal(what).requires(x => x.hasPermission(2)).executes(c => {
       c.source.server.persistentData.putBoolean('dune_betrayal_on', what == 'on')
-      c.source.sendSuccess(TR('betr.switch.' + what), true)
+      // the console and RCON cannot read a language key
+      c.source.sendSuccess(c.source.player ? TR('betr.switch.' + what) : Text.of('The night of betrayal is ' + what + '.'), true)
       return 1
     }))
   })
