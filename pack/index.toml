@@ -16974,11 +16974,11 @@ hash = "bec505c243fbfaaee04472e13d5dae36d968fdd34f05ab953e84cd482c2c599e"
 
 [[files]]
 file = "kubejs/data/dune/structure/wallach_domes.nbt"
-hash = "4cc30dabad208506e9e858418d81b7a203895befdfa16e9c60d20edf9e0966c8"
+hash = "29e29c95f50b51ab477b203b5f8e4d543c6ace0cd7021ecf4c025f218fb71cd4"
 
 [[files]]
 file = "kubejs/data/dune/structure/wallach_school.nbt"
-hash = "c8c957a47043e11c963f03902cdce5c513a89ab228e89428b5da35dda930619a"
+hash = "a519b690da4882bec2a1c7f68ac430146a5e47cda0ae34932cf56a5b90c01cba"
 
 [[files]]
 file = "kubejs/data/dune/tags/entity_type/patrols.json"
