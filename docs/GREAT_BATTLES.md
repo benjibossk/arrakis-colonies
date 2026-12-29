@@ -22,3 +22,25 @@ A chapter can be played again after one hour. Players of any House may volunteer
 
 Rules: `server/kubejs/server_scripts/dune_fall_engine.js`; game side: `dune_fall.js`;
 checks: `node tools/test_fall_engine.js`, `node tools/test_fall.js`.
+
+## The last fight for Rakis (chapter r)
+
+A fourth great battle, apart from the three of Arrakeen: its own switch and command, closed by default. Offered only
+in a world where Rakis was lost (the choice of era 5); `/dune_rakis test` works anywhere. 22 minutes. The planet is
+lost whatever happens, and no mission waits for this battle.
+
+| Time | What happens |
+|---|---|
+| 5, 7, 9 min | the families of each quarter reach their post: more where the post was supplied or helped |
+| 10 to 16 min | a sandworm is hauled in its cradle: holding the centre, a player at the front, a hand at the cradle and escort companies all count |
+| 16 to 19 min | a ship lifts from each field still held |
+| 20 min | the worm's ship, if the worm is aboard |
+
+If the worm is not aboard, the story says it leaves by another way, and nothing is paid for it. Pay: 20, 60 or 150
+solari by what was saved. Orders are those of the other battles (`/dune_fall order`).
+
+- `/dune_rakis` (card), `start`, `join`, `leave`
+- operator: `on`, `off`, `test`, `skip`, `clean` (skip and clean never touch a battle of Arrakeen)
+
+No scenery of its own yet. Rules: `dune_rakis_engine.js`; game side: `dune_rakis.js`;
+checks: `node tools/test_rakis_engine.js`, `node tools/test_rakis.js`.
