@@ -448,6 +448,7 @@ function jihad() {
 
   // Enfeil: the warriors of the world, its officer in the last wave
   t = game(9); p = t.join('Ann', 'atreides')
+  t.api.s.persistentData.putString('war', JSON.stringify(Object.assign(vm.runInContext('warNew()', t.api.ctx), { day: 3 })))
   t.g.jihadStart(t.api.s, 3, 'atreides')
   p.go('enfeil', 1000, 1000)
   // not while in the war party of the story on the same world
@@ -462,7 +463,22 @@ function jihad() {
   same([came.length, came.every(en => en.tags.contains('synoche')), t.cmds.filter(c => c.indexOf('entity.dune.synoche_officer') >= 0).length], [11, true, 1], 'not the warriors of Enfeil')
   assert(t.cmds.some(c => c.indexOf('dune:synoche/archer') >= 0) && t.cmds.some(c => c.indexOf('dune:synoche/sword') >= 0), 'a soldier without relief')
   same([p.items['dune:solari'], t.g.jihadGet(t.api.s).won], [80, 1])
+  t.wait(8)
+  assert(p.persistentData.getInt('jihad_day') && p.told.indexOf('jihad.cut') < 0, 'a fight to its end is given back')
   t.clean()
+
+  // a restart in the middle of the fight: the day is given back, once, and said
+  t = game(9); p = t.join('Ann', 'atreides')
+  t.api.s.persistentData.putString('war', JSON.stringify(Object.assign(vm.runInContext('warNew()', t.api.ctx), { day: 3 })))
+  t.g.jihadStart(t.api.s, 3, 'atreides')
+  p.go('enfeil', 1000, 1000)
+  t.g.jihadFight(t.api.s, p)
+  t.wait(8)
+  assert(t.sieges[p.uuid] && p.persistentData.getInt('jihad_day') && p.told.indexOf('jihad.cut') < 0, 'a living fight is given back')
+  delete t.sieges[p.uuid]
+  p.persistentData.putString('jihad_fight', 'act_s0') // the mark of the session before
+  t.wait(12)
+  same([p.persistentData.getInt('jihad_day') == 3, p.told.filter(k => k == 'jihad.cut').length], [false, 1], 'the fight cut by a restart is lost')
 }
 
 function files() {
@@ -506,6 +522,8 @@ const DEFECTS = [
   ['held everywhere', 'dune_crusade.js', "cruMember(p) && dvKeyOfDim(p.level.dimension) == c.world\n}", 'cruMember(p)\n}'],
   ['Caladan not spared', 'dune_jihad.js', "'dune:enfeil': 'synoche', ", "'dune:enfeil': 'synoche', 'dune:caladan': 'harkonnen', "],
   ['two wars on Enfeil', 'dune_jihad.js', "enfRun && enfRun.members[dvId(p)]", 'false'],
+  ['fight lost by a restart', 'dune_jihad.js', "  s.players.forEach(p => jihadCut(s, p))\n", ''],
+  ['every fight given back', 'dune_jihad.js', "session == ACT_SESSION || ", ''],
   ['no soldiers of Enfeil', 'dune_acts.js', "l[0] == 'synoche' ? jihadSynoche", "l[0] == 'none' ? jihadSynoche"],
   ['no officer of Enfeil', 'dune_acts.js', "chief == 'synoche' ? jihadSynoche", "chief == 'none' ? jihadSynoche"],
 ]

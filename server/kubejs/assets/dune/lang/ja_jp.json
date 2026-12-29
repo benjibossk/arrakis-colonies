@@ -1212,6 +1212,7 @@
   "dune.jihad.none": "ジハードは起きていない。",
   "dune.jihad.status": "%sのジハード: 残り %s 日、焼かれた守備隊 %s、撃退されたコマンド %s。",
   "dune.jihad.not_yours": "これはあなたの旗ではない。",
+  "dune.jihad.cut": "戦いは中断された。この戦いは数えない。今日もう一度戦える。",
   "dune.jihad.tomorrow": "軍団は今日はもう十分戦った。明日また来い。",
   "dune.jihad.reset": "ジハードは中止された。",
   "dune.act.bar.jihad_harkonnen": "守備隊を破れ: 第 %s 波 / %s",

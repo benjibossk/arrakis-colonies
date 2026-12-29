@@ -70,6 +70,8 @@ function cmpCard(s, p) {
     dvTellraw(s, p, [button('cmp.button.start', 'green', '/dune_campaign start')])
     return
   }
+  // the plans of a House are not shown to another
+  if (getFaction(p) != c.house) { cmpNo(p, 'other', cmpHouseName(c.house)); return }
   let who = CMP_GENERALS[c.gen.name]
   p.tell(TR('cmp.card.title', String(c.turn), String(CMP_LAST)).color('gold'))
   p.tell(TR('cmp.card.foe', cmpHouseName(c.foe), TR('cmp.general.' + c.gen.name), TR('cmp.temper.' + who.temper), TR('cmp.doc.' + who.doc)))

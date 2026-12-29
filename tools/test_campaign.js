@@ -301,6 +301,11 @@ function play() {
     // another House neither starts over it nor orders in it
     t.cmd(rival, '/dune_campaign start')
     assert(t.heard(rival, 'no.running'), rival.told.join())
+    // nor reads its plans
+    rival.told.length = 0
+    t.cmd(rival, '/dune_campaign')
+    assert(t.heard(rival, 'no.other') && !t.heard(rival, 'card.title'), rival.told.join())
+    rival.told.length = 0
     t.cmd(rival, '/dune_campaign order rest')
     assert(t.heard(rival, 'no.other'), rival.told.join())
     assert.strictEqual(t.c().turn, 1)
@@ -558,6 +563,7 @@ function play() {
 
 // ---------- the same checks on broken scripts: each defect must be seen ----------
 const DEFECTS = [
+  ['plans shown to a rival', 'dune_campaign.js', "if (getFaction(p) != c.house) { cmpNo(p, 'other', cmpHouseName(c.house)); return }\n", ''],
   ['he reads the stocks', 'dune_campaign_general.js', 'let mine = warLandsOf(st, c.house), w = {}', 'let mine = warLandsOf(st, c.house), w = {}\n  if (c.stock && c.stock.bread == 0) rnd()'],
   ['he sees every raid', 'dune_campaign_general.js', 'if (!seen) return false', ''],
   ['guard costs nothing', 'dune_campaign_engine.js', 'if (guarded && result.how != \'gaveup\') fallen', 'if (false) fallen'],

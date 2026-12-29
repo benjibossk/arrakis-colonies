@@ -1212,6 +1212,7 @@
   "dune.jihad.none": "当前没有圣战。",
   "dune.jihad.status": "%s的圣战：还剩 %s 天，焚毁驻军 %s 处，击退突击队 %s 支。",
   "dune.jihad.not_yours": "这不是你的旗帜。",
+  "dune.jihad.cut": "战斗中断了。这一场不算：你今天还可以再战。",
   "dune.jihad.tomorrow": "军团今天打得够多了。明天再来。",
   "dune.jihad.reset": "圣战已取消。",
   "dune.act.bar.jihad_harkonnen": "击溃驻军：第 %s/%s 波",

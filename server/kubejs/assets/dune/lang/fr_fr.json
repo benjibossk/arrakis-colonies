@@ -1159,6 +1159,7 @@
   "dune.jihad.none": "Aucun Jihad n'est en cours.",
   "dune.jihad.status": "Jihad (%s) : jours restants : %s, garnisons brûlées : %s, commandos repoussés : %s.",
   "dune.jihad.not_yours": "Ce n'est pas votre bannière.",
+  "dune.jihad.cut": "Le combat a été interrompu. Il ne compte pas : vous pouvez encore combattre aujourd'hui.",
   "dune.jihad.tomorrow": "Les légions ont assez combattu aujourd'hui. Revenez demain.",
   "dune.jihad.reset": "Le Jihad est annulé.",
   "dune.act.bar.jihad_harkonnen": "Briser la garnison : vague %s sur %s",

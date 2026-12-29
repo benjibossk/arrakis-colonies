@@ -1212,6 +1212,7 @@
   "dune.jihad.none": "Żaden dżihad nie trwa.",
   "dune.jihad.status": "Dżihad rodu %s: pozostałe dni: %s, spalone garnizony: %s, odparte komanda: %s.",
   "dune.jihad.not_yours": "To nie twój sztandar.",
+  "dune.jihad.cut": "Walka została przerwana. Nie liczy się: możesz dziś walczyć jeszcze raz.",
   "dune.jihad.tomorrow": "Legiony dość dziś walczyły. Wróć jutro.",
   "dune.jihad.reset": "Dżihad odwołany.",
   "dune.act.bar.jihad_harkonnen": "Rozbij garnizon: fala %s z %s",
