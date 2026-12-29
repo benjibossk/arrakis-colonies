@@ -74,6 +74,13 @@ Object.assign(OPS, {
         opsStep('seal', 'build', 'wx_vault', ['builder'], 3, { block: '_wall', count: 16 }),
         opsStep('water', 'give', 'wx_vault', ['colony'], 3, { items: [[OPS_WATER, 12], [OPS_BREAD, 8]] })
       ]
+    },
+    turns: {
+      records: [
+        { when: 'spy.guards', at: 'dome', step: opsStep('dome', 'dome', 'wx_room', ['fighter'], 4, { troops: M3_THIEVES, guards: 3 }) },
+        { when: 'spy.road', at: 'files', step: opsStep('files', 'search', 'wx_vault', ['explorer'], 3, { caches: 4, need: 2, spread: 20 }) },
+        { when: 'spy.stores', at: 'frame', step: opsStep('frame', 'build', 'wx_vault', ['builder'], 2, { block: '_stairs', count: 5 }) }
+      ]
     }
   }
 })

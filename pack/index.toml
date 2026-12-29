@@ -20342,15 +20342,15 @@ hash = "ff41c27c43a6fd8ff9b2a8951ab3f637637b0cf7bbf2744f55d4f6022a02aba0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_s1.js"
-hash = "c1a5a7b92731d3b41102e21a8122b38cafec567c106f1c53206f13c796552b9b"
+hash = "b78889fbb73cca9be69ad8e40755b766e3923c4bcd93a607479df74f6fa38af1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_s2.js"
-hash = "dee0a3e14fb6471f9c65c9d981d6647f7b6dcc1608194676698383bff90004eb"
+hash = "9b3de2dc66279f9942b4a74bbb74e3a65fa45a732200e8e0b61ab5ec6cb0c579"
 
 [[files]]
 file = "kubejs/server_scripts/dune_story_s3.js"
-hash = "e57c5979e4efc552c4976b5ac7c2d67b4f9df4c7070ed8833047000e0c5c7776"
+hash = "5962f5fabdc223c3ffdf68694fefe1adc231847af4c11922c9db0fcf42f4f2a1"
 
 [[files]]
 file = "kubejs/server_scripts/dune_styles.js"
