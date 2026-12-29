@@ -13278,5 +13278,9 @@
   "dune.era.line.d4_tleilax.records": "그들이 적어 둔 것이 언젠가 우리를 구할지도 모른다. 흔적을 남기지 마라.",
   "dune.era.line.d4_tleilax.gate": "그 문을 열어라. 안에 있는 이들은 이 전쟁을 선택하지 않았다.",
   "dune.era.line.d4_tleilax.column": "느린 사람을 앞에 세우고, 짐 때문에 멈추지 마라.",
-  "dune.era.line.d4_tleilax.lifter": "마지막 수송선에는 몇 분이 필요하다. 벌어 주어라."
+  "dune.era.line.d4_tleilax.lifter": "마지막 수송선에는 몇 분이 필요하다. 벌어 주어라.",
+  "dune.rsd.gardener": "관저의 정원사",
+  "dune.rsd.gardener.say": "이 물이면 천 명이 살 수 있습니다. 대신 이 잎들을 살리고 있지요. 발밑을 조심하십시오.",
+  "dune.rsd.under": "바로 아래 깊은 곳에 있다. 내려가는 길을 찾아 그곳에 피뢰침을 세워라.",
+  "dune.rsd.below": "땅 밑에서 소리가 돌아온다. 모래 속의 수직 통로를 찾아라."
 }
