@@ -317,11 +317,12 @@ function ixnPassed(s, p, o) {
   if (Object.keys(o.machines).some(k => o.machines[k].cut)) o.clever++
   ixnOver(o)
   eraDeed(s, 'inspection')
-  p.tell(TR('ixn.passed').color('green'))
+  // in the time of the thieves nobody inspects
+  p.tell(TR(ixnWho(ixnEra(s)) == 'thieves' ? 'ixn.safe' : 'ixn.passed').color('green'))
 }
 function ixnCaught(s, p, o, kinds, at) {
   let day = ixnDayNow(s), loss = 0
-  kinds.forEach(k => { ixnFound(o, k, day, at || o.machines[k].at.slice(1)); loss += IXN_VALUE[k]; p.tell(TR('ixn.found', ixnName(k), String(IXN_SEAL)).color('red')) })
+  kinds.forEach(k => { ixnFound(o, k, day, at || o.machines[k].at.slice(1)); loss += IXN_VALUE[k]; p.tell(TR(ixnWho(ixnEra(s)) == 'thieves' ? 'ixn.raided' : 'ixn.found', ixnName(k), String(IXN_SEAL)).color('red')) })
   ixnOver(o)
   addRep(p, -3 * loss, 'inspection', getFaction(p) || 'fremen')
 }
