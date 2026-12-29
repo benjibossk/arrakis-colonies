@@ -29,7 +29,7 @@ function opsCartGround(s, at) {
 function opsCartSecond(s, data) {
   if (!Platform.isLoaded('dune_vehicles')) return
   const at = opsCartWanted(data)
-  if (++opsCartMem.clock % (opsLive(data) ? 2 : 10) != 0) return
+  if (++opsCartMem.clock % (at ? 2 : 10) != 0) return
   const spot = at ? opsCartSpot(at) : null, tag = at ? opsRunTag(data.run) : ''
   let kept = false
   opsDims(data).forEach(dim => {
