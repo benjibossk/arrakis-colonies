@@ -289,7 +289,7 @@ def build():
     # the moors are not level and the worldgen shapes nothing: rock under the rim, the hill cut back, a flight down from the porch
     v.floor = floor = floor_of(v.b)
     footing.footing(v, floor, cut=CUT, seed=5)
-    footing.flight(v, range(-2, 3), FRONT, 1)
+    footing.flight(v, range(-2, 3), FRONT, 1, cut=CUT)
 
     v.mark(0, 1, 11, 'bg_mother', 'wallach_domes')
     for p in ((-6, 1, 24), (6, 1, 25), (18, 1, 35), (-22, 1, 24), (-14, 1, 36), (0, 1, 1)): v.mark(*p, 'bg_sister')
