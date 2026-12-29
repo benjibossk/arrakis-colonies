@@ -344,6 +344,14 @@ function restarted(defect) {
   assert.strictEqual(t.blocks(), t.g.lsiGeo(t.run()).list.length, 'blocks missing after a restart')
   assert(!t.run().skip.length, 'its own blocks taken for another\'s')
   t.council(); t.say('smugglers'); t.sec(2)
+  // everybody away: the smugglers are unloaded, called again, and the first ones come back with their chunk
+  const were = t.foes().slice(), many = were.length
+  t.w.entities = t.w.entities.filter(e => were.indexOf(e) < 0)
+  were.forEach(en => { en.alive = false })
+  t.sec(3)
+  were.forEach(en => t.api.join(Object.assign(Object.create(Object.getPrototypeOf(en)), en)))
+  t.sec(3)
+  assert.strictEqual(t.foes().length, many, 'back in the sietch: ' + t.foes().length + ' smugglers for ' + many)
   fake.kill(t.w, t.api, t.foes()[0]); t.sec(2)
   const left = t.run().fight
   t.restart()
@@ -475,7 +483,7 @@ const G = 'dune_lostsietch.js'
   ['the first that fits is taken', 'if (found.site) run.best = found', 'if (found.site) { run.best = found; run.n = LSI.looks }', dunes],
   ['built in one tick', 'n < LSI.put && run.built', 'run.built', d => wayOf('dry', d)],
   ['nothing protected', 'if (e.server && lsiOwn(', 'if (false && lsiOwn(', d => wayOf('dry', d)],
-  ['old smugglers kept', "if (tags.contains('lsifoe') && !tags.contains(LSI_SESSION)) e.cancel()", '', restarted],
+  ['old smugglers kept', "if (tags.contains('lsifoe') && !(lsiMem.coming && tags.contains(lsiMem.coming))) e.cancel()", '', restarted],
   ['said from anywhere', "if (!lsiAtCouncil(run, p)) { lsiNo(p, 'council'); return }", '', d => wayOf('dry', d)],
   ['the store always open', "if (draw.fate == 'raid') lsiOpen", 'lsiOpen', d => wayOf('dry', d)],
   ['nothing taken back', 'if (run.cur < 0 && !run.late.length) {', 'if (true) {', lostWay]
