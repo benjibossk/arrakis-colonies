@@ -11,6 +11,7 @@ inject('this.X = {', 'this.X = { lorPlan, LANDS_HOOKS, lorAll, LOR_CARDS, LOR_AC
 inject('warGet: () => ({ aim: { atreides: 25, harkonnen: 25, corrino: 25, fremen: 25 }, pool: { atreides: 9, harkonnen: 9, corrino: 9, fremen: 9 } }), warPut() {},',
   `warGet: () => w.saved.war ? JSON.parse(w.saved.war) : box.warNew(), warPut: (_, st) => { w.saved.war = JSON.stringify(st) },
     getFaction: p => p.house === undefined ? 'atreides' : p.house, landsGet: () => ({ ops: w.ops || {}, done: {} }), landsLive: () => !w.closed, eraLoad: () => ({ era: w.era || 1 }),
+    FRONT_SQUADS: { atreides: [], harkonnen: [], corrino: [], fremen: [] },
     landsItem: k => k, landsTell: () => {}, fieldGive: (_, id, item, n) => { (w.given = w.given || []).push([id, item, n]) },`)
 const H = new Function('require', '__dirname', story + '\nreturn { newWorld, boot, player, play, clean, goTo, lang }')(require, __dirname)
 
@@ -261,6 +262,14 @@ ORDERS.forEach((o, i) => Array.from(['a', 'b']).forEach((way, j) => {
   sec(g, 5)
   assert.deepStrictEqual(g.w.given, [['u-P0', 'solari', 30]], 'the help arrives once')
   Object.keys(g.X.LANDS_PRICE).forEach(plan => g.X.lorHelpFor(g.X.LANDS_PRICE[plan]).forEach(h => assert(h[1] > 0)))
+  // the order of a plan that takes men is the House's own
+  const d = g.X.lorLoad(g.s)
+  d.help.push({ house: 'atreides', land: 'habbanya', plan: 'fight' })
+  g.X.lorSave(g.s, d)
+  g.w.ops.atreides.plan = 'fight'
+  g.w.given = []
+  sec(g, 5)
+  assert.deepStrictEqual(g.w.given, [['u-P0', 'dune:muster_atreides', 1]])
 }
 
 // ---------- the card, as a player reads it ----------

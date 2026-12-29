@@ -123,6 +123,13 @@ const play = (run, o, until, hands) => {
   assert(run.lured && worm >= run.t + WAIT + 80)
 }
 
+// the event says what drew the worm aside
+{
+  const run = make()
+  play(run, { air: true }, 'sign')
+  assert.strictEqual(g.sprStep(run, see({ lured: 'decoy' })).find(e => e.what == 'lured').by, 'decoy')
+}
+
 // disconnection: before the sign the harvest waits, then goes home; after it, a machine with nobody in the game is recalled
 {
   const run = make()
@@ -419,6 +426,11 @@ function world(opt) {
   w.z.sprTellEvent(w.s, {}, run, w.z.sprSite(w.s), { what: 'call', id: 'water' })
   assert.strictEqual(w.heard('a', 'spr.call_water')[0].buttons.length, 2)
   assert.strictEqual(w.heard('b', 'spr.call_water')[0].buttons.length, 0)
+  // a shield lure is not called a thumper
+  w.z.sprTellEvent(w.s, {}, run, w.z.sprSite(w.s), { what: 'lured', by: 'decoy' })
+  w.z.sprTellEvent(w.s, {}, run, w.z.sprSite(w.s), { what: 'lured', by: 'thumper' })
+  assert.strictEqual(w.heard('a', 'harvest.lured_decoy').length, 1)
+  assert.strictEqual(w.heard('a', 'harvest.lured').length, 1)
 }
 
 // teams that cannot be read: the House decides

@@ -183,7 +183,7 @@ function lorSecond(s) {
     if (!help || !op.payer) return
     d.help.splice(d.help.indexOf(help), 1)
     changed = true
-    lorHelpFor(LANDS_PRICE[op.plan]).forEach(g => fieldGive(s, op.payer, g[0] == 'order' ? 'dune:muster_mercenary' : landsItem(g[0]), g[1]))
+    lorHelpFor(LANDS_PRICE[op.plan]).forEach(g => fieldGive(s, op.payer, g[0] == 'order' ? 'dune:muster_' + (FRONT_SQUADS[house] ? house : 'mercenary') : landsItem(g[0]), g[1]))
     landsTell(s, house, TR('lor.help.given', lorPlan(op.land, op.plan)).color('green'))
   })
   if (changed) lorSave(s, d)

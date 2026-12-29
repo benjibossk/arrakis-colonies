@@ -82,11 +82,22 @@ const dawn = (w, api) => { const st = api.g.warGet(api.s); st.day++; api.g.warPu
   assert.strictEqual(men(w), 9)
   g.outpostLeave(api.s, p); g.outpostLeave(api.s, p)
   assert.strictEqual(p.items[BREAD], 200 - 18)
-  assert.strictEqual(p.items['dune:muster_mercenary'], 3)
+  assert.strictEqual(p.items[ORDER], 3, 'House squads come back on House orders')
+  assert(!p.items['dune:muster_mercenary'])
   seconds(w, api, 12)
   assert.strictEqual(men(w), 0)
   assert.deepStrictEqual(Object.keys(w.blocks), [])
   assert.deepStrictEqual(w.bad, [])
+}
+// mercenaries hired come back as mercenary orders, next to the House's own
+{
+  const { w, api, p, o } = built(1, 7), g = api.g
+  p.items[ORDER] = 0; p.items['dune:muster_mercenary'] = 1
+  g.outpostHire(api.s, p)
+  assert.strictEqual(o.men.length, 6)
+  g.outpostLeave(api.s, p)
+  assert.strictEqual(p.items[ORDER], 1)
+  assert.strictEqual(p.items['dune:muster_mercenary'], 1)
 }
 // a raid won, 1 to 8 players; each kill counts once, each defender is paid once
 for (const n of [1, 2, 4, 8]) {

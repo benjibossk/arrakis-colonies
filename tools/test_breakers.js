@@ -62,8 +62,9 @@ function game(opts) {
     hshAll: () => G.domes || [], hshLive: st => st.on, hshLoaded: () => true, hshSave: () => {}, hshNear: () => [p],
     hasItem: () => G.charges > 0, planTeam: q => [String(q.uuid)], getFaction: q => q.faction || '', soundAt: () => {},
     EntityEvents: { beforeHurt: fn => { G.on.hurt = fn } },
+    Text: { of: s => ({ plain: s }) },
     ItemEvents: { rightClicked: (id, fn) => { G.on.use = fn } },
-    ServerEvents: { tick: fn => { G.on.tick = fn }, commandRegistry: () => {}, recipes: () => {} }
+    ServerEvents: { tick: fn => { G.on.tick = fn }, commandRegistry: fn => { G.on.cmd = fn }, recipes: () => {} }
   }
   vm.createContext(ctx)
   const engine = read('dune_houseshield_engine.js') + '\n' + read('dune_breakers_engine.js')
@@ -247,6 +248,17 @@ test('Slow Blade: more through a shield, double strain on the Warden, only when 
   assert.ok(G.commands.some(c => c.indexOf('dune:slow_blade') > 0))
   const ench = JSON.parse(fs.readFileSync(path.join(kube, 'data', 'dune', 'enchantment', 'slow_blade.json'), 'utf8'))
   assert.ok(EN[ench.description.translate])
+})
+
+test('the console reads English, a player his language', () => {
+  const G = game(), node = name => ({ name, kids: [], then(c) { this.kids.push(c); return this }, requires() { return this }, executes(f) { this.run = f; return this } })
+  let root = null
+  G.on.cmd({ commands: { literal: node }, register: r => { root = r } })
+  const said = [], type = (name, player) => root.kids.find(k => k.name == name).run({ source: { server: G.server, player: player, sendSystemMessage: m => said.push(m) } })
+  type('on', null); type('off', null); type('on', G.p)
+  assert.strictEqual(said[0].plain, 'Shield breakers and Dune enchantment limits: on.')
+  assert.strictEqual(said[1].plain, 'Shield breakers and Dune enchantment limits: off.')
+  assert.strictEqual(said[2].key, 'brk.switch_on')
 })
 
 test('hooks and Java are in place', () => {
