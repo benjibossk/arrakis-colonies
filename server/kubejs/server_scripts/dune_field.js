@@ -35,7 +35,7 @@ const fieldGroup = (ix, key) => ix.groups[key] || { ours: [], theirs: [] }
 const fieldLive = () => fieldMem.live
 function fieldRoom(s, ix) {
   const set = s.persistentData.getInt('dune_front_soldiers')
-  return Math.max(0, (set > 0 ? set : FIELD_CAP) - ix.total - ix.others)
+  return Math.max(0, (set > 0 ? set : FIELD_CAP) - ix.total - ix.others - (typeof fallLive == 'function' ? fallLive() : 0))
 }
 const fieldLoaded = (s, x, z) => frontLevel(s).isLoaded(new FrontPos(Math.floor(x), 64, Math.floor(z)))
 // at, to: { x, z }. Counted in ix at once, so that one second never goes over the limit

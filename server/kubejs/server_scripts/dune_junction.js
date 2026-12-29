@@ -118,7 +118,7 @@ function jnStart(s, p) {
   if (!dryIn(dryEra(s)) || x.run || !dryRead(s).ways.e6_gammu) { jnCard(s, p); return }
   if (!x.site || jnFar(p, x.site) > JN.join) { p.tell(TR('e6_jn.come').color('red')); return }
   // one battle at a time for the server
-  if (battleBusy() || frontMem.muster || (warGet(s).front && warGet(s).front.state == 'battle') || opsLive(opsLoad(s))) { p.tell(TR('battle.busy').color('red')); return }
+  if (battleBusy() || frontMem.muster || (warGet(s).front && warGet(s).front.state == 'battle') || opsLive(opsLoad(s)) || (typeof fallBusy == 'function' && fallBusy())) { p.tell(TR('battle.busy').color('red')); return }
   const here = jnHere(s, x), d = battleDiffN(s)
   jnBegin(x, d.n, here.length, d.diff, dryRead(s).ways, 1 + Math.floor(Math.random() * 1e9)).ids = here.map(q => frontId(q))
   jnWake(s)

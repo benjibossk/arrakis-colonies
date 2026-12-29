@@ -31,7 +31,7 @@ function landsGuide(op) {
 function landsDesert(p) {
   p.tell(TR('lnd.sand').color('yellow'))
   const suit = typeof isStillsuit != 'function' || Array.from(['head', 'chest', 'legs', 'feet']).every(k => isStillsuit(p, k) == true)
-  p.tell(TR(suit ? 'lnd.heat' : 'lnd.heat.bare').color(suit ? 'yellow' : 'red'))
+  p.tell(TR(suit ? 'lnd.heat' : 'lnd.heat.bare').color(suit ? 'yellow' : 'gold')) // never red: a red line is shown apart, and hides the orders sent with it
 }
 // Said once, when the last soldier is gone
 function landsWarnEmpty(op, near) {
