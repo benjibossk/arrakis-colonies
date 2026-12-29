@@ -105,6 +105,8 @@ function opsPlaces(s, p, run) {
     let from = places[def.from] || (def.planet == 'arrakis' ? post : port)
     if (typeof wplPlace == 'function' && wplPlace(s, places, name, from, run, port.dim)) return // dune_wikiplaces.js
     if (typeof chkPlace == 'function' && chkPlace(s, places, name, from, run, port.dim)) return // dune_chk.js
+
+    if (typeof oscPlace == 'function' && oscPlace(s, places, name, from, run, port.dim)) return // dune_oldschools.js
     if (def.find) places[name] = opsFind(s, def.find, from.x, from.z, port.dim)
     // without a stand-in, a building too far for the roads of its missions gives way to a point drawn near
     if (def.within && !def.or && places[name] && Math.hypot(places[name].x - from.x, places[name].z - from.z) > def.within) places[name] = null

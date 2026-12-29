@@ -246,9 +246,10 @@ public class Soldier extends Monster implements RangedAttackMob {
 
             @Override
             protected boolean canHitEntity(Entity hit) {
-                // a volley of an army passes through its own side
+                // a volley of an army passes through its own side, the players it fights for included
                 return super.canHitEntity(hit)
-                        && !(!side.isEmpty() && hit instanceof Soldier other && !opposes(other));
+                        && !(!side.isEmpty() && hit instanceof Soldier other && !opposes(other))
+                        && !(side.equals("ours") && hit instanceof Player);
             }
         };
         shot.pickup = AbstractArrow.Pickup.DISALLOWED;

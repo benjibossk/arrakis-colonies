@@ -2128,10 +2128,10 @@
   "dune.op.d1_ginaz.won": "Una escuela no son sus muros. Los alumnos escaparon, y aún enseñan.",
   "dune.op.d1_ginaz.way.blades": "Luchar junto a los últimos alumnos",
   "dune.op.d1_ginaz.way.law": "Avergonzar a Moritani ante las Grandes Casas",
-  "dune.op.d1_ginaz.step.shore": "Llegar al castillo de Caladan, refugio de los alumnos",
+  "dune.op.d1_ginaz.step.shore": "Llegar hasta los últimos alumnos en Caladan",
   "dune.op.d1_ginaz.step.swords": "Llevar espadas y agua a los alumnos",
   "dune.op.d1_ginaz.step.duel": "Responder al desafío de los tres espadachines",
-  "dune.op.d1_ginaz.step.lesson": "Defender el castillo mientras preparan las barcas",
+  "dune.op.d1_ginaz.step.lesson": "Defender sus muros mientras preparan las barcas",
   "dune.op.d1_ginaz.step.pupils": "Llevar a los alumnos hasta las barcas",
   "dune.op.d1_ginaz.step.court": "Llegar al pabellón de Kaitain donde se reúnen las Casas",
   "dune.op.d1_ginaz.step.proofs": "Encontrar las pruebas de que Moritani violó las reglas",
@@ -13288,5 +13288,12 @@
   "dune.chk.who.guard": "Guardia de la Casa Capitular",
   "dune.chk.seen": "La Casa Capitular. El desierto ya se ha tragado parte de los huertos.",
   "dune.chk.open": "La Casa Capitular está abierta.",
-  "dune.chk.closed": "La Casa Capitular está cerrada."
+  "dune.chk.closed": "La Casa Capitular está cerrada.",
+  "dune.osc.seen.wood": "El Bosque Prohibido, tras el muro de la Ciudadela. Los lobos conocen cada sendero.",
+  "dune.osc.seen.ginaz": "Una escuela de maestros de armas. Caladan hace las veces de Ginaz.",
+  "dune.osc.who.master": "Maestro de armas",
+  "dune.osc.who.pupil": "Alumno",
+  "dune.osc.who.friend": "Fugitivo del bosque",
+  "dune.osc.open": "El Bosque Prohibido y la escuela de Ginaz están abiertos.",
+  "dune.osc.closed": "El Bosque Prohibido y la escuela de Ginaz están cerrados: no hay nadie, y las misiones se juegan en otro lugar."
 }

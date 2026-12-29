@@ -2128,10 +2128,10 @@
   "dune.op.d1_ginaz.won": "学校とは壁のことではない。生徒たちは逃げ延び、今も教えている。",
   "dune.op.d1_ginaz.way.blades": "最後の生徒たちと共に戦う",
   "dune.op.d1_ginaz.way.law": "大公家の前でモリタニの罪を暴く",
-  "dune.op.d1_ginaz.step.shore": "生徒たちが逃れたカラダンの城へ行く",
+  "dune.op.d1_ginaz.step.shore": "カラダンにいる最後の生徒たちのもとへ行く",
   "dune.op.d1_ginaz.step.swords": "生徒たちに剣と水を届ける",
   "dune.op.d1_ginaz.step.duel": "三人の剣士の挑戦を受ける",
-  "dune.op.d1_ginaz.step.lesson": "舟の用意ができるまで城を守る",
+  "dune.op.d1_ginaz.step.lesson": "舟の用意ができるまで彼らの壁を守る",
   "dune.op.d1_ginaz.step.pupils": "生徒たちを舟まで導く",
   "dune.op.d1_ginaz.step.court": "諸家が集うカイテインの楼閣へ行く",
   "dune.op.d1_ginaz.step.proofs": "モリタニが掟を破った証拠を探す",
@@ -13288,5 +13288,12 @@
   "dune.chk.who.guard": "参事会本部の衛兵",
   "dune.chk.seen": "参事会本部の城。果樹園の一部はもう砂漠にのまれている。",
   "dune.chk.open": "参事会本部の城が開放された。",
-  "dune.chk.closed": "参事会本部の城は閉鎖された。"
+  "dune.chk.closed": "参事会本部の城は閉鎖された。",
+  "dune.osc.seen.wood": "城塞の壁の奥に広がる禁断の森。狼たちはどの小道も知っている。",
+  "dune.osc.seen.ginaz": "剣匠の学校。ここではカラダンがギナーズの代わりを務める。",
+  "dune.osc.who.master": "剣匠",
+  "dune.osc.who.pupil": "生徒",
+  "dune.osc.who.friend": "森の逃亡者",
+  "dune.osc.open": "禁断の森とギナーズの学校を開きました。",
+  "dune.osc.closed": "禁断の森とギナーズの学校を閉じました。人はおらず、任務は別の場所で行われます。"
 }

@@ -4,7 +4,9 @@ from chest_lids import lids
 OUT = '.'
 class T:
     def __init__(s): s.b = {}; s.ent = []; s.nbt = {}
-    def chest(s, x, y, z, facing, loot): s.b[(x, y, z)] = f'minecraft:chest[facing={facing}]'; s.nbt[(x, y, z)] = loot
+    def chest(s, x, y, z, facing, loot):
+        assert ':' not in loot and '/' not in loot, f'{loot}: the bare name of the table, the save adds dune:chests/'
+        s.b[(x, y, z)] = f'minecraft:chest[facing={facing}]'; s.nbt[(x, y, z)] = loot
     def banner(s, x, y, z, maison, rot=0): s.b[(x, y, z)] = f'minecraft:white_banner[rotation={rot}]'; s.nbt[(x, y, z)] = '#' + maison
     def set(s, x, y, z, st): s.b[(x, y, z)] = st
     def fill(s, x1, y1, z1, x2, y2, z2, st, hollow=False):
