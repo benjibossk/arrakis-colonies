@@ -15770,7 +15770,7 @@ hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
 file = "kubejs/data/cataclysm/tags/worldgen/structure_set/cursed_pyramid_avoid.json"
-hash = "62ff39db18428cf11700c0f393eaa265d27267ec7e6227d97e45bacbf24b9f95"
+hash = "c8c33cb79af1058198fe9e71602951aa921a6749990eae5770e5a1ef9d58a262"
 
 [[files]]
 file = "kubejs/data/cataclysm/worldgen/structure_set/amethyst_nest.json"
@@ -18030,23 +18030,23 @@ hash = "fa2c649bd2ea3c2cf88b84bd9865423344d4e2464034ea14da91b7fe0f0872b7"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/alia_temple.json"
-hash = "c013fd7f3ce6241a8de3ae0cae6b9bd445e6792d5715bb121ec2924b4bc96873"
+hash = "76447b1658e14572e10b17c852af5efe0d76e80cc0340e3e6561352356cfc6d8"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/arrakeen.json"
-hash = "b0cde241f0a75c49ce15b340d8f5a1b10f41f5e90a72df1377a02e6531b074e3"
+hash = "88cb69e0096e1e7f01f6c7e6faceb4d50d9d858a431bd70f137e8aa96bbc7ef3"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/arrakis_sites.json"
-hash = "362fd12bf30ddfbb8375ad0d2f891dfcabe948dd6992e0ac5796f498c2ea3b90"
+hash = "1bed4aa2c2889a973923db7e0851c956715e28aecf2589e978cc81795e899139"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/bks_citadel.json"
-hash = "1b6dcc57a600ec5105c7f21cf14f459011a2eb5892caf057d6ca84700a594124"
+hash = "4d4ce3fae52b297724efc01b6bb8e803f6ec97dfd4797f75b5502dd132cf58d2"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/bks_goygoa.json"
-hash = "e3e85f194a924fd3f1ee3fa1ba9ffc1fd1ecc95f22386d1e3b440b16fb382f90"
+hash = "693e3878fc7321b5ce48149f1e4723f4f0ae400edc03ce85f5c42cca7c716ef5"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/bks_ix.json"
@@ -18058,7 +18058,7 @@ hash = "9952e4949b65bab6d7d7e6b37bf5b6d62c35f4fec7329c471677bc3e7d8c0705"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/bks_shuloch.json"
-hash = "0450fe8e2b9a240e9dd80f62141dc74340a6424ea81572e7ed21acb606d66103"
+hash = "a049ac4fe1615723ac4356fdfe32d12f110e17c70fe77d53b102a677fbea3d54"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/caladan_hamlet.json"
@@ -18070,15 +18070,15 @@ hash = "fecce9872e64a3851b92900cb36c691941da7b5a53cf66ce0a8315a786b681e5"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/carryall_drop.json"
-hash = "0fb9e8c163093db13b08ab2f09ff7500be3d601c60b8887cd5d835218a9a48ed"
+hash = "4a04090f26b66df8d7215aef3481cc366775163221947dec70dd527a1aa43349"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/carthag.json"
-hash = "7b895396114b6dd1dbfa88feb9bd93115bbf88c5240cf1c0493ae9623136f3d9"
+hash = "b3bbe538d8e2500ea4836384108f7fd69754d62849c726bcea6f58e562a7aaf5"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/crashed_ornithopter.json"
-hash = "2b90cfdda3c5651535b89dbc67f321250a89e6bed65d448838fc067559655272"
+hash = "0dc156380f121e50c0128011172ffe3bac5c89c4d6ca3466920136b5faeb270a"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/enfeil_battlefield.json"
@@ -18086,7 +18086,7 @@ hash = "662c68260af95041aed6c77dc0c8f9ef7934c2fb86a7ebe310b00d2cce3468d1"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/fremen_village.json"
-hash = "e46a250c77ab7a12adf0da8a30d7c3da8a6ba9885086d7b312e8757f8d42c36b"
+hash = "e6a1c8b3ab798292a49d9f751f1c796267c1e4be19fd42c9eb62884af53e4229"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/giedi_outpost.json"
@@ -18102,23 +18102,23 @@ hash = "21b4f8b1b8d4a8249616ce70802365157888ee8c015b9f9a420f5cc099f30654"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/guild_house.json"
-hash = "e0bf25efdd450aa48f3f53d21926c3c590045bdfdd6888c9b823039188882740"
+hash = "65780db29ccb8d8c2e6d7ecb58f346e8e2204894d2ece0dbe5de1826f76b29b8"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/harvester_harkonnen.json"
-hash = "45aa76ef8fa23aba644c897e67d0601ce62f420953d710e72487772fa2b1f956"
+hash = "cc48c7d8c92fc34165a190d2095b194cd209b57874398e6f0f3cb5482afb753d"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/harvester_smugglers.json"
-hash = "d147821247f249cd2b8a0c2beeabf3d8d5c4f5015fb6acd6d7265c73dca0fa5b"
+hash = "0e56ef360932ee8cf8d4536275af9d59f068291a646df6cc330e8887653b144b"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/harvester_wreck.json"
-hash = "0bd0d29789265b4b413604cc635299939431dde3d1614fa058bfa5495cb7e36f"
+hash = "69b1b6d71608ce14ee2bf4ba4e062c18921a76a81b3aeb192c22af7d23601420"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/imperial_keep.json"
-hash = "e3b2d80257436776523d3986ff2e23a6ec27dd971f56578883f04640357f5437"
+hash = "4db5e7646a44694ee8bbb9eba3da6b760610f7b155b7ad3d463b36ffc543f6f4"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/kaitain_sites.json"
@@ -18130,31 +18130,31 @@ hash = "76f047a892b633a85e3329106867324bd4cac60134860ec9555cf1013d7e9ace"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/sietch_jacurutu.json"
-hash = "a0494c7f321135a9b4c401401db5d852c8e5871cb92c98a8fd6bb02836f77f8c"
+hash = "1436564f6fd25bdf5d7100596b4e3eab297b01a6ecfbd47b6dcf923d8bcb9187"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/sietch_tabr.json"
-hash = "8385aedac8d85e1891b0dfff98fb01d57c382190ef389febc4776496709b2faa"
+hash = "bc831aa6963604283bc3f0c75175c56399bb77809f09360662d9a3d166ef0f9f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/smugglers_hollow.json"
-hash = "9fbf3bb760c6c4dfd464b43a4d00ae57a1c7139ba70734ed8f2f9fd4d5677da9"
+hash = "a4209cf661303b64a987a0a1d13d09fc7d7003f89bd34aa2460a9e4a2a73ec87"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/terraformer.json"
-hash = "dfdc200a9f67b4523a380ff32323073e4cd7dee47722ea4941e26e5edadcf3c6"
+hash = "a56d7dfd45f168ef3e2793c5a748e43926d86d67690749393953696ad315d100"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/thopter_landing.json"
-hash = "9c89dd94eb6c54a2ae77218fbe00e2a26d8e3c1abc4ec87dc7f85228f25bea65"
+hash = "e64a562ec15a0188ee7694d939259eaa9e8497e5abdde69661d42a83bf94260f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/tleilax_lab.json"
-hash = "59f3e41665ee1c0fe7c1905d86ceb18c3be94bbe6f5d41a863d7b647c7e9dcd1"
+hash = "e60c351846d88958f2d8acb2b721c8a98d4184d633aac67f77863cd95dd8d0ce"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/veterans_district.json"
-hash = "69a0e84108811d8c24172f04678ea6d0b891e44a3855b4738dc478c17324cdbc"
+hash = "bd8733d43e4f175ee954222296641d7a4627c979e0fb7e7d55bb9f28b5bb8691"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/structure_set/wallach_domes.json"

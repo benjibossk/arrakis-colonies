@@ -58,6 +58,10 @@
    {
     "set": "dune:tleilax_lab",
     "chunks": 7
+   },
+   {
+    "set": "cataclysm:cursed_pyramid",
+    "chunks": 10
    }
   ],
   "ground": {

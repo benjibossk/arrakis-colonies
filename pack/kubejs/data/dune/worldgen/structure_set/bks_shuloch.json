@@ -37,6 +37,10 @@
    {
     "set": "dune:smugglers_hollow",
     "chunks": 8
+   },
+   {
+    "set": "cataclysm:cursed_pyramid",
+    "chunks": 10
    }
   ],
   "ground": {

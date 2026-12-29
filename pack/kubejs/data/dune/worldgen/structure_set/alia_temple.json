@@ -11,8 +11,16 @@
   "salt": 51019,
   "ground": {
    "radius": 46,
-   "max_rise": 24,
-   "min_y": -64
+   "max_rise": 14,
+   "min_y": -64,
+   "footprint": {
+    "width": 89,
+    "depth": 93,
+    "x1": 0,
+    "z1": 0,
+    "x2": 88,
+    "z2": 92
+   }
   }
  }
 }

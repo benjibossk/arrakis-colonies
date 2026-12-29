@@ -42,6 +42,10 @@
    {
     "set": "dune:terraformer",
     "chunks": 7
+   },
+   {
+    "set": "cataclysm:cursed_pyramid",
+    "chunks": 10
    }
   ],
   "ground": {
