@@ -121,7 +121,8 @@ function m7Watch(run, sec, eyes, there) {
     return 'walk'
   }
   if (near < M7_CLOSE || (st.phase == 'look' && eyes.some(e => e.d <= M7_SIGHT && !e.low))) {
-    st.seen++
+    // a hooded face is half recognised at a distance (cibus hood, dune_handarms.js)
+    st.seen += near < M7_CLOSE || eyes.some(e => e.d <= M7_SIGHT && !e.low && !e.hood) ? 1 : 0.5
     st.owed = true
     st.phase = 'wait'
     st.sec = 0

@@ -71,3 +71,23 @@ function hnaResidualStep(r, ticks, on) {
 }
 const hnaActive = r => !!r && r.paid <= 0
 const hnaCounterDose = r => r ? { left: r.left, paid: HNA.day } : null
+
+// ---------- goods ----------
+HNA.price = {
+  stunner: 90, stunner_needle: 3, stun_baton: 60, stun_grenade: 30, inkvine_whip: 70, shigawire_snare: 40,
+  chaumas: 30, counter_dose: 20, full_antidote: 60, cibus_hood: 50
+}
+HNA.needle = { speed: 0.6, range: 16 }
+HNA.grenade = { speed: 0.7, fuse: 20, radius: 3, most: 4 }
+HNA.whipReach = 4.5   // blocks: one and a half beyond an empty hand
+
+// the nearest first, four at most
+const hnaBurst = list => list.filter(t => t.d <= HNA.grenade.radius).sort((a, b) => a.d - b.d).slice(0, HNA.grenade.most)
+// a new snare; the oldest of the same player gives way beyond the limit
+function hnaSnareAdd(list, snare) {
+  const mine = list.filter(s => s.owner == snare.owner)
+  const gone = mine.length >= HNA.snares ? mine[0] : null
+  return list.filter(s => s !== gone).concat([snare])
+}
+// whether a creature woken from a daze gets its AI back: a captain who has yielded keeps still (dune_officers.js)
+const hnaGiveBack = has => has('dune_prisoner') != true

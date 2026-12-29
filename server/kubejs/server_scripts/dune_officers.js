@@ -10,7 +10,9 @@ function officerMayYield(v, p, damage) {
     t.contains('dune_post') || t.contains('dune_act')) return false
   const f = duneCampOf(v)
   if (!DUNE_CAMPS[f] || !DUNE_SIDES[f] || duneIsFriend(getFaction(p), f)) return false
-  return v.health - damage <= v.maxHealth * OFFICER.yieldAt
+  const left = v.health - damage
+  // a dazed captain gives up sooner (dune_handarms.js)
+  return typeof hnaOfficerYields == 'function' ? hnaOfficerYields(v, left) : left <= v.maxHealth * OFFICER.yieldAt
 }
 const officerOf = (p, reach) => p.level.getEntities().find(en => en.tags.contains('dune_prisoner') && en.isAlive() &&
   String(en.persistentData.getString('officer_by')) == String(p.username) && en.distanceToEntity(p) < reach)

@@ -116,7 +116,8 @@ function m8Sentries(run, dt, eyes) {
   st.sec += dt
   const caught = eyes.some(q => q.clear && (q.d < M8_BLIND || (st.phase == 'sweep' && q.d <= M8_EYES && !q.low)))
   if (caught && !(st.grace > 0)) {
-    st.seen++
+    // a hooded face is half recognised at a distance (cibus hood, dune_handarms.js)
+    st.seen += eyes.some(q => q.clear && (q.d < M8_BLIND || (st.phase == 'sweep' && q.d <= M8_EYES && !q.low && !q.hood))) ? 1 : 0.5
     st.owed = true
     st.phase = 'calm'
     st.sec = 0
