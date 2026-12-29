@@ -49,6 +49,7 @@ sand = seq(when(deep(4, 4), 'sand'), when(deep(10, 6), 'sandstone'))
 crust = when(deep(5, 4), rock)
 arrakis = seq(FLOOR,
     when(biome('polar_cap'), when(deep(3), seq(when(STEEP, 'packed_ice'), when(noise(.45), 'packed_ice'), when(noise(-.12, .02), 'blue_ice'), 'snow_block'))),
+    when(biome('salt_flats'), when(above(101, 1), crust)),  # the rock islands stand out of the salt, which lies at 95
     when(biome('salt_flats'), when(deep(1), seq(when(noise(.6), 'sand'), when(noise(-.1, .06, 'gravel'), 'smooth_quartz'), when(noise(-9, -.75), 'white_concrete_powder'), 'calcite'))),
     when(STEEP, crust),
     when(biome('shield_wall'), seq(when(noise(-9, -.25), sand), crust)),
@@ -137,7 +138,13 @@ def arrakis_density():
     low = flat(mul(mul(.13, field), crest('ridge', 1.3, 2)))
     swell = mul(.1, RIDGES)
     rough = flat(clamp(add(mul(3, massif), mul(.5, wall)), 0, 1))  # overhangs only in the rock: the sand is a height map
-    height = add(add(mul(3, massif), add(great, low)), add(wall, swell))
+    # the salt flats are an old sea bed, no dune on it. The game gives a place to the nearest biome, so this measures the same distances (ranges: dimension/arrakis.json)
+    past = lambda x, lo, hi: dens('square', argument=dens('max', argument1=0, argument2=dens('max', argument1=add(lo, mul(-1, x)), argument2=add(-hi, x))))
+    far = lambda c, e: add(past(CONT, *c), past(EROSION, *e))
+    others = dens('min', argument1=far((-.15, .35), (-.15, .55)), argument2=far((.35, 1.25), (0, 1.15)))  # erg, deep desert
+    salt = flat(gate(add(others, mul(-1, far((-.65, .05), (.45, 1.15)))), -.04, 25))
+    dunes = mul(add(1, mul(-1, salt)), add(add(great, low), swell))
+    height = add(add(mul(3, massif), dunes), wall)
     ramp = dens('y_clamped_gradient', from_y=40, to_y=240, from_value=1.32, to_value=-3.48)
     return dens('interpolated', argument=add(ramp, add(height, mul(rough, MC + 'overworld/base_3d_noise'))))
 
