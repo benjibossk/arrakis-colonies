@@ -18,17 +18,12 @@ const lsiMem = { geo: {}, foes: {}, asked: {}, busy: true }
 function lsiLoad(s) {
   let st = null
   try {
-    let raw = String(s.persistentData.getString('dune_lsi')), more = /^\+(\d+)$/.exec(raw)
-    if (more) { raw = ''; for (let i = 0; i < Number(more[1]); i++) raw += String(s.persistentData.getString('dune_lsi_' + i)) }
-    st = JSON.parse(raw || 'null')
+    st = JSON.parse(longLoad(s.persistentData, 'dune_lsi') || 'null')
   } catch (err) { console.error('[dune] the lost sietches could not be read: ' + err) }
   return Object.assign({ open: false, runs: [], p: {}, num: 0 }, st || {})
 }
-// the game writes a text over 65535 bytes as an empty one: a long state goes in pieces, and "dune_lsi" says how many
 function lsiSave(s, st) {
-  let raw = JSON.stringify(st), n = Math.ceil(raw.length / 20000)
-  if (n > 1) for (let i = 0; i < n; i++) s.persistentData.putString('dune_lsi_' + i, raw.substring(i * 20000, (i + 1) * 20000))
-  s.persistentData.putString('dune_lsi', n > 1 ? '+' + n : raw)
+  longSave(s.persistentData, 'dune_lsi', JSON.stringify(st))
   lsiMem.busy = true
 }
 const lsiId = p => String(p.uuid)
