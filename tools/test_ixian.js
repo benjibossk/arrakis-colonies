@@ -490,6 +490,42 @@ function play() {
   lay(100 + 2 * d[0], Y + 1, 100 + 2 * d[1])
   assert(!g.ixnStormShelter(s, p), 'closed, yet it shelters')
   p.level = level
+
+  // ---------- goods of one's own line at the dealer ----------
+  g.ixnSwitch(s, p, true)
+  const holds = () => ({ solari: have('dune:solari'), ingot: have('dunemm:plasteel_ingot'), crate: have('dune:cargo_shigawire'), b: have('dune:ind_plate_b'), a: have('dune:ind_plate_a'), reel: have('dune:ind_reel') })
+  Object.keys(p.items).forEach(id => { delete p.items[id] })
+  forget(); g.ixnDealer(s, p)
+  assert(!told('lse.ixn.own'), 'the own line is offered to someone who holds nothing of it')
+  forget(); g.ixnBuy(s, p, 'loading', true)
+  assert(told('lse.ixn.none') && !own().parts.loading, 'bought with no goods of the own line ')
+  const full = g.ixnCost('loading', false)
+  give('dune:solari', 200); give('dune:ind_plate_b', 1); give('dune:ind_plate_a', 3); give('dune:cargo_shigawire', 5); give('dunemm:plasteel_ingot', 9)
+  w.entities.length = 0; w.day = 300; seconds(w, api, 320); forget(); g.ixnDealer(s, p)
+  assert(told('lse.ixn.own'), 'the own line is not offered')
+  let before = holds()
+  forget(); g.ixnBuy(s, p, 'loading', true)
+  assert(own().parts.loading, 'the plates are refused')
+  let after = holds()
+  assert.deepStrictEqual([before.b - after.b, before.a - after.a, before.ingot - after.ingot, before.crate - after.crate], [1, 1, 0, 2], 'plates: one of each grade replaces the ingots')
+  assert.strictEqual(before.solari - after.solari, Math.round(g.ixnCost('loading', false)['dune:solari'] * 0.75), 'one kind is not a quarter off')
+  // both kinds at once: the two are off the price
+  give('dune:ind_plate_a', 3); give('dune:ind_reel', 3)
+  before = holds()
+  g.ixnBuy(s, p, 'watching', true)
+  after = holds()
+  assert(own().parts.watching)
+  assert.deepStrictEqual([before.ingot - after.ingot, before.crate - after.crate, before.reel - after.reel, before.b + before.a - after.b - after.a], [0, 0, 3, 3])
+  assert.strictEqual(before.solari - after.solari, Math.round(g.ixnCost('watching', false)['dune:solari'] * 0.5), 'two kinds are not a half off')
+  // the ordinary purchase never touches them
+  give('dune:ind_plate_b', 9); give('dune:ind_reel', 9)
+  const price2 = g.ixnCost('counting', false)
+  Object.keys(price2).forEach(id => give(id, price2[id]))
+  before = holds()
+  g.ixnBuy(s, p, 'counting')
+  after = holds()
+  assert(own().parts.counting && before.b == after.b && before.reel == after.reel, 'the ordinary price takes the own goods')
+  g.ixnSwitch(s, p, false)
   clean()
 }
 
@@ -520,6 +556,12 @@ const DEFECTS = {
   'a half debt has no friends': [SRC, "if (lead.trap) ixnThieves", "if (false) ixnThieves"],
   'walls downwind shelter': [ENGINE, "const d = IXN_UPWIND[side]\n", "const d = IXN_UPWIND[IXN_SIDES[(IXN_SIDES.indexOf(side) + 2) % 4]]\n"],
   'thieves asleep are beaten': [GAME, ' && ixnLoadedAt(s, at)) {', ') {'],
+  'own goods not needed': [ENGINE, 'if (!used) return null', ''],
+  'ingots taken with the plates': [ENGINE, "delete cost['dunemm:plasteel_ingot']", ''],
+  'crates taken with the reels': [ENGINE, "delete cost['dune:cargo_shigawire']", ''],
+  'own goods give no rebate': [ENGINE, '(1 - 0.25 * used)', '1'],
+  'the dealer never says it': [GAME, "p.tell(TR('lse.ixn.own').color('aqua'))", '0'],
+  'the own price is always asked': [GAME, 'let c = own ? ', 'let c = true ? '],
   'inspected from afar': [GAME, 'if (!near.some(k => ixnAway(p, o.machines[k].at) <= IXN_SITE)) return', '']
 }
 const readFile = fs.readFileSync

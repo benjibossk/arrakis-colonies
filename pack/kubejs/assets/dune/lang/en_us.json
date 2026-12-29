@@ -13046,5 +13046,11 @@
   "dune.ltw.name.sisters": "Sisterhood guard",
   "dune.ltw.name.border": "Border patrol",
   "dune.ltw.name.settler": "Saved settler",
-  "dune.stc.storm": "A storm is over Salusa: the vine is not cut under it. Come back in about %s min."
+  "dune.stc.storm": "A storm is over Salusa: the vine is not cut under it. Come back in about %s min.",
+  "dune.lse.ixn.own": "Your own line can pay part of it: add own to the order. Good plates or reels, one for each crate, replace ingots or crates; each takes a quarter off the solari.",
+  "dune.lse.ixn.none": "You hold too few grown plates and too few reels for that machine.",
+  "dune.lse.case.reel": "[String 4 reels]",
+  "dune.lse.case.noreel": "You need %s reels of shigawire.",
+  "dune.lse.enfeil.owed": "You fought for the field before you left: here is your share.",
+  "dune.lse.enfeil.back": "The battle of Enfeil is still being fought."
 }

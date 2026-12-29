@@ -13050,5 +13050,11 @@
   "dune.ltw.name.sisters": "Guardia della Sorellanza",
   "dune.ltw.name.border": "Pattuglia di frontiera",
   "dune.ltw.name.settler": "Colono salvato",
-  "dune.stc.storm": "Una tempesta è su Salusa: la liana non si taglia sotto di essa. Tornate tra circa %s min."
+  "dune.stc.storm": "Una tempesta è su Salusa: la liana non si taglia sotto di essa. Tornate tra circa %s min.",
+  "dune.lse.ixn.own": "La tua produzione può pagare una parte: aggiungi own al comando. Buone piastre o bobine, una per cassa, sostituiscono lingotti o casse; ognuna toglie un quarto dei solari.",
+  "dune.lse.ixn.none": "Hai troppo poche piastre coltivate e bobine per quella macchina.",
+  "dune.lse.case.reel": "[Tendi 4 bobine]",
+  "dune.lse.case.noreel": "Servono %s bobine di filo shiga.",
+  "dune.lse.enfeil.owed": "Hai combattuto prima di andartene: ecco la tua parte.",
+  "dune.lse.enfeil.back": "La battaglia di Enfeil è ancora in corso."
 }

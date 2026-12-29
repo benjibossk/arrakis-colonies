@@ -13046,5 +13046,11 @@
   "dune.ltw.name.sisters": "修女会の衛兵",
   "dune.ltw.name.border": "辺境の巡回兵",
   "dune.ltw.name.settler": "救われた入植者",
-  "dune.stc.storm": "サルーサは嵐です。嵐の中では蔓を刈れません。約%s分後に戻ってください。"
+  "dune.stc.storm": "サルーサは嵐です。嵐の中では蔓を刈れません。約%s分後に戻ってください。",
+  "dune.lse.ixn.own": "自分の生産品で一部を払えます。コマンドに own を付けてください。良質な板やリールを木箱1つにつき1つ出すと、インゴットや木箱の代わりになり、それぞれソラリが4分の1安くなります。",
+  "dune.lse.ixn.none": "この機械に足りるだけの培養板もリールも持っていません。",
+  "dune.lse.case.reel": "[リール4個を張る]",
+  "dune.lse.case.noreel": "シガワイヤーのリールが%s個必要です。",
+  "dune.lse.enfeil.owed": "離れる前にあなたは戦いました。これがあなたの分け前です。",
+  "dune.lse.enfeil.back": "エンフェイルの戦いはまだ続いています。"
 }

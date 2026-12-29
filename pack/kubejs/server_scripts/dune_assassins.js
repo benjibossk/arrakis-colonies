@@ -290,11 +290,16 @@ function asnBuilt(s, p, id) {
   let n = asnCount(s, p, 4, 3, [b => b == 'minecraft:lightning_rod', b => b == 'minecraft:observer', b => /^minecraft:(waxed_)?copper_block$/.test(b)])
   return n[0] >= 1 && n[1] >= 4 && n[2] >= 4
 }
-function asnWorkDo(s, p, id) {
+// The alarm wire can also be strung from reels of one's own shigawire (addition 3): never needed, the tripwire still counts.
+const ASN_REEL = 'dune:ind_reel', ASN_REELS = 4
+function asnWorkDo(s, p, id, reel) {
   let st = cseLoad(s), mine = asnList(st.works, cseId(p))
   if (!st.open) { cseNo(p, 'closed'); return }
   if (mine.indexOf(id) >= 0) { p.tell(TR('case.work.have').color('gray')); return }
-  if (!asnBuilt(s, p, id)) { p.tell(TR('case.work.need.' + id).color('red')); return }
+  if (reel) {
+    if (dvCount(p, ASN_REEL) < ASN_REELS) { p.tell(TR('lse.case.noreel', ASN_REELS).color('red')); return }
+    dvTake(p, ASN_REEL, ASN_REELS)
+  } else if (!asnBuilt(s, p, id)) { p.tell(TR('case.work.need.' + id).color('red')); return }
   mine.push(id)
   cseSave(s, st)
   p.tell(TR('case.work.done.' + id).color('green'))
@@ -304,7 +309,10 @@ function asnWorks(s, p) {
   p.tell(TR('case.work.title').color('gold'))
   ASN_WORKS.forEach(id => {
     p.tell(TR(mine.indexOf(id) >= 0 ? 'case.work.done.' + id : 'case.work.need.' + id).color(mine.indexOf(id) >= 0 ? 'green' : 'white'))
-    if (mine.indexOf(id) < 0) cseButtons(s, p, [dvButton('case.button.work', 'gold', '/dune_case work ' + id)])
+    if (mine.indexOf(id) >= 0) return
+    let buttons = [dvButton('case.button.work', 'gold', '/dune_case work ' + id)]
+    if (id == 'wire' && dvCount(p, ASN_REEL) >= ASN_REELS) buttons.push(dvButton('lse.case.reel', 'aqua', '/dune_case work wire reel'))
+    cseButtons(s, p, buttons)
   })
 }
 function asnTimes(s, p) {
@@ -331,7 +339,11 @@ function asnCommands(root, C, later, op) {
     said[kind].forEach(x => { one = one.then(C.literal(x).executes(later((s, p) => asnOursDo(s, p, kind, x)))) })
     ours = ours.then(one)
   })
-  ASN_WORKS.forEach(id => { work = work.then(C.literal(id).executes(later((s, p) => asnWorkDo(s, p, id)))) })
+  ASN_WORKS.forEach(id => {
+    let one = C.literal(id).executes(later((s, p) => asnWorkDo(s, p, id)))
+    if (id == 'wire') one = one.then(C.literal('reel').executes(later((s, p) => asnWorkDo(s, p, id, true))))
+    work = work.then(one)
+  })
   return root.then(press).then(unmask).then(amends).then(answer).then(ours).then(work.executes(later(asnWorks)))
     .then(C.literal('still').executes(later(asnStill)))
     .then(C.literal('away').executes(later(asnAway)))

@@ -13046,5 +13046,11 @@
   "dune.ltw.name.sisters": "Guarda da Irmandade",
   "dune.ltw.name.border": "Patrulha da fronteira",
   "dune.ltw.name.settler": "Colono salvo",
-  "dune.stc.storm": "Há uma tempestade sobre Salusa: a liana não é cortada sob ela. Volte em cerca de %s min."
+  "dune.stc.storm": "Há uma tempestade sobre Salusa: a liana não é cortada sob ela. Volte em cerca de %s min.",
+  "dune.lse.ixn.own": "Sua própria produção pode pagar uma parte: acrescente own ao comando. Boas placas ou carretéis, um por caixa, substituem lingotes ou caixas; cada um tira um quarto dos solaris.",
+  "dune.lse.ixn.none": "Você tem poucas placas cultivadas e carretéis para essa máquina.",
+  "dune.lse.case.reel": "[Esticar 4 carretéis]",
+  "dune.lse.case.noreel": "São precisos %s carretéis de shigafio.",
+  "dune.lse.enfeil.owed": "Você lutou antes de sair: aqui está a sua parte.",
+  "dune.lse.enfeil.back": "A batalha de Enfeil ainda está em curso."
 }

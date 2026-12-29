@@ -13046,5 +13046,11 @@
   "dune.ltw.name.sisters": "Guardia de la Hermandad",
   "dune.ltw.name.border": "Patrulla fronteriza",
   "dune.ltw.name.settler": "Colono salvado",
-  "dune.stc.storm": "Hay una tormenta sobre Salusa: la liana no se corta bajo ella. Volved dentro de unos %s min."
+  "dune.stc.storm": "Hay una tormenta sobre Salusa: la liana no se corta bajo ella. Volved dentro de unos %s min.",
+  "dune.lse.ixn.own": "Tu propia industria puede pagar una parte: añade own a la orden. Buenas placas o carretes, uno por caja, sustituyen lingotes o cajas; cada uno quita un cuarto de los solaris.",
+  "dune.lse.ixn.none": "Tienes muy pocas placas cultivadas y carretes para esa máquina.",
+  "dune.lse.case.reel": "[Tender 4 carretes]",
+  "dune.lse.case.noreel": "Necesitas %s carretes de shigahilo.",
+  "dune.lse.enfeil.owed": "Luchaste antes de irte: aquí tienes tu parte.",
+  "dune.lse.enfeil.back": "La batalla de Enfeil aún continúa."
 }

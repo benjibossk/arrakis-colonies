@@ -13050,5 +13050,11 @@
   "dune.ltw.name.sisters": "Straż Zakonu",
   "dune.ltw.name.border": "Patrol pogranicza",
   "dune.ltw.name.settler": "Ocalony osadnik",
-  "dune.stc.storm": "Nad Salusą szaleje burza: pod nią pnącza się nie ścina. Wróćcie za około %s min."
+  "dune.stc.storm": "Nad Salusą szaleje burza: pod nią pnącza się nie ścina. Wróćcie za około %s min.",
+  "dune.lse.ixn.own": "Twoja własna produkcja może zapłacić część: dodaj own do polecenia. Dobre płyty lub szpule, jedna za skrzynię, zastępują sztabki lub skrzynie; każde obniża cenę w solari o ćwierć.",
+  "dune.lse.ixn.none": "Masz za mało wyhodowanych płyt i szpul na tę maszynę.",
+  "dune.lse.case.reel": "[Rozciągnij 4 szpule]",
+  "dune.lse.case.noreel": "Potrzeba %s szpul szigastruny.",
+  "dune.lse.enfeil.owed": "Walczyłeś przed odejściem: oto twoja część.",
+  "dune.lse.enfeil.back": "Bitwa o Enfeil wciąż trwa."
 }

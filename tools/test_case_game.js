@@ -329,6 +329,19 @@ function play2(defect) {
   // the works of the town: looked at around the player, once
   p.x = 2000.5; p.z = 2000.5
   const put = (x, y, z, id) => { w.blocks[x + ',' + y + ',' + z] = { id: id } }
+  // the alarm wire from one's own reels: never asked for, four of them when chosen
+  const offered = () => { w.rows = []; g.asnWorks(s, p); return w.rows.some(x => x && x.clickEvent && x.clickEvent.value == '/dune_case work wire reel') }
+  const wired = () => (st().works['id-p0'] || []).indexOf('wire') >= 0
+  p.items['dune:ind_reel'] = 3
+  assert(!offered(), 'the reels are offered to someone with three')
+  p.told = []; g.asnWorkDo(s, p, 'wire', true); assert(told('lse.case.noreel') && !wired() && p.items['dune:ind_reel'] == 3, 'wired with three reels')
+  p.items['dune:ind_reel'] = 6
+  assert(offered(), 'the reels are not offered')
+  p.told = []; g.asnWorkDo(s, p, 'wire'); assert(told('case.work.need.wire') && !wired() && p.items['dune:ind_reel'] == 6, 'the ordinary way takes reels')
+  g.asnWorkDo(s, p, 'wire', true); assert(wired() && p.items['dune:ind_reel'] == 2, 'the reels are not paid')
+  g.asnWorkDo(s, p, 'wire', true); assert(p.items['dune:ind_reel'] == 2, 'paid twice')
+  set(c => { c.works['id-p0'] = [] })
+  p.items['dune:ind_reel'] = 0
   p.told = []; g.asnWorkDo(s, p, 'wire'); assert(told('case.work.need.wire'))
   for (let i = 0; i < 16; i++) put(1995 + i % 8, GROUND, 2002 + Math.floor(i / 8), 'minecraft:tripwire')
   for (let i = 0; i < 4; i++) put(1996 + i, GROUND, 2005, 'minecraft:tripwire_hook')
@@ -515,7 +528,7 @@ const way = x => paths.filter(q => q[0] == x)[0]
 ;['dune_case', 'dune_case go', 'dune_case read 5', 'dune_case ask 0', 'dune_case guard blade', 'dune_case accuse 3', 'dune_case turn 3 sure', 'dune_case follow 0 sure',
   'dune_case place stable', 'dune_case post 3', 'dune_case strike', 'dune_case drop sure',
   'dune_case press 2 shelter', 'dune_case unmask 5', 'dune_case amends 0', 'dune_case answer 6', 'dune_case still', 'dune_case away', 'dune_case warning',
-  'dune_case ours report gift', 'dune_case ours bribe fear', 'dune_case ours delivery cistern', 'dune_case work', 'dune_case work room'].forEach(x => assert(way(x) && !way(x)[1], x))
+  'dune_case ours report gift', 'dune_case ours bribe fear', 'dune_case ours delivery cistern', 'dune_case work', 'dune_case work room', 'dune_case work wire reel'].forEach(x => assert(way(x) && !way(x)[1], x))
 ;['dune_case on', 'dune_case off', 'dune_case test seed', 'dune_case test seed campaign', 'dune_case reveal', 'dune_case reset', 'dune_case times'].forEach(x => assert(way(x) && way(x)[1], 'operators only: ' + x))
 
 // defects put back: the checks must see them
@@ -529,6 +542,8 @@ const way = x => paths.filter(q => q[0] == x)[0]
   ['a lever which always works', 'asnPress = (run, d, i) => { run.pressed[i] = true; return "" }'],
   ['a face which never slips', 'asnSlips = () => false'],
   ['a work nobody built', 'asnBuilt = () => true'],
+  ['a wire from no reels', 'dvCount = () => 99'],
+  ['reels not taken', 'dvTake = () => {}'],
   ['our turn for free knowledge', 'asnOur = (camp) => { camp.bonus = 1; camp.named = true; return "" }'],
   ['no card', 'asnWin = () => {}']
 ].forEach(d => assert.throws(() => play2(d[1]), assert.AssertionError, 'not noticed: ' + d[0]))

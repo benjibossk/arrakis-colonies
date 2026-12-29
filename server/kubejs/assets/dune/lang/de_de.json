@@ -13050,5 +13050,11 @@
   "dune.ltw.name.sisters": "Wache der Schwesternschaft",
   "dune.ltw.name.border": "Grenzstreife",
   "dune.ltw.name.settler": "Geretteter Siedler",
-  "dune.stc.storm": "Ein Sturm steht über Salusa: Darunter wird die Ranke nicht geschnitten. Kommt in etwa %s Min. wieder."
+  "dune.stc.storm": "Ein Sturm steht über Salusa: Darunter wird die Ranke nicht geschnitten. Kommt in etwa %s Min. wieder.",
+  "dune.lse.ixn.own": "Deine eigene Fertigung kann einen Teil zahlen: hänge own an den Befehl. Gute Platten oder Spulen, eine je Kiste, ersetzen Barren oder Kisten; jedes nimmt ein Viertel der Solari weg.",
+  "dune.lse.ixn.none": "Du hast zu wenige gezüchtete Platten und Spulen für diese Maschine.",
+  "dune.lse.case.reel": "[4 Spulen spannen]",
+  "dune.lse.case.noreel": "Du brauchst %s Spulen Shigadraht.",
+  "dune.lse.enfeil.owed": "Du hast vor deinem Fortgehen gekämpft: hier ist dein Anteil.",
+  "dune.lse.enfeil.back": "Die Schlacht um Enfeil tobt noch."
 }

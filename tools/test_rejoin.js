@@ -12,7 +12,8 @@ function world() {
     getString: k => d[k] || '', putString: (k, v) => { d[k] = v }
   })
   const text = key => ({ key, color() { return this } })
-  w.server = { tickCount: 0, persistentData: store(w.store), players: [], getLevel: () => ({ getEntities: () => [] }),
+  w.day = 0
+  w.server = { tickCount: 0, persistentData: store(w.store), players: [], overworld: () => ({ time: w.day * 24000 }), tell() {}, getLevel: () => ({ getEntities: () => [] }),
     runCommandSilent: c => { w.cmds.push(c); return 1 }, scheduleInTicks: (n, fn) => w.later.push(fn) }
   class Any { constructor() {} }
   const c = {
@@ -21,10 +22,12 @@ function world() {
     ServerEvents: { tick: fn => w.ticks.push(fn), commandRegistry() {}, loaded() {}, unloaded() {} }, PlayerEvents: { loggedIn: fn => w.logins.push(fn), loggedOut() {}, tick() {}, respawned() {} },
     dvId: p => p.id, getFaction: p => p.faction, getRep: p => p.rep, dvButton: (k, col, cmd) => cmd,
     dvTellraw: (s, p, l) => w.buttons.push([p.id, l[0]]), dvSend: (s, p, to) => w.sent.push([p.id, to]), graceful() {}, dvCount: p => p.burner || 0, TJ: k => k,
-    smugNear: () => false, dvKeyOfDim: () => null, soundAt() {}
+    smugNear: () => false, dvKeyOfDim: () => null, soundAt() {}, musicMoment() {}, direction: () => 'n',
+    dvPlayer: (s, id) => s.players.filter(q => q.id == id)[0] || null
   }
   ;['EntityEvents', 'BlockEvents', 'ItemEvents', 'LevelEvents', 'NativeEvents'].forEach(k => { c[k] = new Proxy({}, { get: () => () => {} }) })
   vm.createContext(c)
+  c.TR = c.Text.of
   w.load = f => vm.runInContext(fs.readFileSync(path.join(DIR, f), 'utf8'), c, { filename: f })
   w.run = code => vm.runInContext(code, c)
   w.player = (id, dim, x, y, z, o) => {
@@ -168,6 +171,73 @@ w.player('A', 'dune:kaitain', 0, 66, 0)
 for (let t = 41; t <= 80; t++) w.tickAt(t)
 check('the Sardaukar of the hall are made hosts again, captains and strangers left alone', w.cmds.length == 2 &&
   ['banquet_table', 'tag=camp_corrino', 'tag=!dune_capitaine', 'distance=..24', 'add dune_host'].every(k => w.cmds[0].indexOf(k) >= 0))
+
+// ---------- the share of somebody gone before the victory ----------
+w = world(); w.load('dune_banquet.js')
+const banquetDayOf = w.run('banquetDay')
+const won = (fought, o) => {
+  const g = battle(7)
+  g.load('dune_banquet.js')
+  g.run('enfRun.data = {}')
+  g.run(`enfRun.fought = { B: ${fought} }`)
+  g.day = 4
+  g.run('enfWin')(g.server, g.run('enfRun'))
+  g.b = g.player('B', 'dune:arrakis', 0, 66, 0, o)
+  return g
+}
+const given = (g, what) => g.cmds.filter(k => k.indexOf(`give B ${what}`) == 0).length
+w = won(60); w.login(w.b)
+check('gone at the victory after a minute of battle: paid at their return', given(w, 'dune:solari 64') == 1 && given(w, 'dune:lame_synoche') == 1 && w.b.data.enf_won === true && w.b.data.enf_day == 5)
+w.login(w.b); w.login(w.b)
+check('paid once only, however often they reconnect', given(w, 'dune:solari') == 1 && given(w, 'dune:lame_synoche') == 1)
+w = won(60); w.day = 9; w.login(w.b)
+check('paid days later: the war day of the victory is what is noted', w.b.data.enf_day == 5)
+w = battle(7); w.load('dune_banquet.js'); b = w.player('B', 'dune:arrakis', 0, 66, 0)
+w.run('enfRun.data = {}; enfRun.fought = { B: 300 }'); w.run('enfWin')(w.server, w.run('enfRun')); w.login(b)
+check('on the server but away from the field at the victory: no note is made', given(w, '') == 0)
+w = won(60); const note = w.store.enfeil, after2 = world()
+after2.load('dune_enfeil.js'); after2.load('dune_banquet.js'); after2.store.enfeil = note
+w = after2; b = w.player('B', 'dune:arrakis', 0, 66, 0)
+w.login(b)
+check('the note outlives a restart', given(w, 'dune:solari 64') == 1)
+const saved = w.store.enfeil, third = world()
+third.load('dune_enfeil.js'); third.load('dune_banquet.js'); third.store.enfeil = saved
+third.login(third.player('B', 'dune:arrakis', 0, 66, 0, {}))
+check('and is struck out for good after the payment', third.cmds.filter(k => k.indexOf('give B') == 0).length == 0)
+w = won(59); w.login(w.b)
+check('too short a part in the battle: nothing', given(w, '') == 0)
+w = won(0); w.login(w.b)
+check('never fought: nothing', given(w, '') == 0)
+w = won(60); w.b.data.enf_won = true; w.b.data.enf_day = 2; w.login(w.b)
+check('a later victory gives the small share', given(w, 'dune:solari 16') == 1 && given(w, 'dune:solari 64') == 0)
+w = won(60); w.b.data.enf_won = true; w.b.data.enf_day = 5; w.login(w.b)
+check('already paid that war day: nothing more', given(w, '') == 0)
+w = battle(7); w.load('dune_banquet.js'); b = w.player('B', 'dune:enfeil', centre[0], centre[1], centre[2])
+w.run('enfRun.data = {}; enfRun.fought = { B: 300 }')
+w.run('enfWin')(w.server, w.run('enfRun')); w.login(b)
+check('here at the victory: paid on the spot and not a second time', given(w, 'dune:solari 64') == 1 && given(w, 'dune:solari') == 1)
+w = battle(2); w.run('enfRun.step = 2; enfRun.t = 0')
+w.player('A', 'dune:enfeil', centre[0], centre[1], centre[2])
+w.player('B', 'dune:arrakis', 0, 66, 0)
+for (let i = 0; i < 200; i++) w.tickAt(1)
+check('seconds of battle are counted for those on the field only', w.run('enfRun.fought.A') == 10 && !w.run('enfRun.fought.B'))
+
+// ---------- the way back in while the battle goes on ----------
+const joins = (g, id) => g.buttons.filter(x => x[0] == id && x[1] == '/dune_enfeil join').length
+const ticks = (g, n) => { for (let i = 0; i < n; i++) g.tickAt(1) }
+w = battle(2)
+w.player('A', 'dune:enfeil', centre[0], centre[1], centre[2])
+b = w.player('B', 'dune:arrakis', 0, 66, 0)
+ticks(w, 500)
+check('a member back on Arrakis during the battle gets the join button, once', joins(w, 'B') == 1 && joins(w, 'A') == 0)
+w.login(b); ticks(w, 100)
+check('and again after a new connection', joins(w, 'B') == 2)
+b.level.dimension = 'dune:enfeil'; Object.assign(b, { x: centre[0], y: centre[1], z: centre[2] }); ticks(w, 100)
+b.level.dimension = 'dune:arrakis'; ticks(w, 100)
+check('and again after going back and leaving once more', joins(w, 'B') == 3)
+w = battle(2); w.player('A', 'dune:enfeil', centre[0], centre[1], centre[2]); w.player('B', 'dune:caladan', 0, 66, 0)
+w.player('C', 'dune:arrakis', 0, 66, 0); ticks(w, 300)
+check('no button on another world, none for a stranger', joins(w, 'B') == 0 && joins(w, 'C') == 0)
 
 console.log(bad ? bad + ' failure(s)' : 'all good')
 process.exit(bad ? 1 : 0)

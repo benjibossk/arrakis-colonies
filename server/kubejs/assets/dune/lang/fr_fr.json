@@ -13050,5 +13050,11 @@
   "dune.ltw.name.sisters": "Garde de la Sororité",
   "dune.ltw.name.border": "Patrouille de la frontière",
   "dune.ltw.name.settler": "Colon sauvé",
-  "dune.stc.storm": "Une tempête passe sur Salusa : on ne coupe pas la liane sous l'orage. Revenez dans environ %s min."
+  "dune.stc.storm": "Une tempête passe sur Salusa : on ne coupe pas la liane sous l'orage. Revenez dans environ %s min.",
+  "dune.lse.ixn.own": "Votre propre filière peut payer une partie : ajoutez own à la commande. Bonnes plaques ou bobines, une par caisse, remplacent lingots ou caisses ; chacune ôte un quart des solaris.",
+  "dune.lse.ixn.none": "Vous avez trop peu de plaques cultivées et de bobines pour cette machine.",
+  "dune.lse.case.reel": "[Tendre 4 bobines]",
+  "dune.lse.case.noreel": "Il faut %s bobines de shigavrille.",
+  "dune.lse.enfeil.owed": "Vous avez combattu avant de partir : voici votre part.",
+  "dune.lse.enfeil.back": "La bataille d'Enfeil fait toujours rage."
 }
