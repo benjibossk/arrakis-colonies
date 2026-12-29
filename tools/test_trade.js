@@ -100,7 +100,7 @@ test('the crates come from the counter only and go nowhere else', () => {
   // the Ixian dealer takes crates as part of the price (ixnCost) and never hands one out
   const ixn = f => fs.readFileSync(path.join(root, 'server_scripts', f), 'utf8').split(/\r?\n/).filter(l => l.indexOf('dune:cargo_') >= 0)
   const price = ixn('dune_ixian_engine.js'), shown = ixn('dune_ixian.js')
-  assert.strictEqual(price.length, 1); assert(/^\s*return \{ 'dune:solari': .*, 'dune:cargo_shigawire': v \}$/.test(price[0]), price[0])
+  assert.strictEqual(price.length, 2); assert(/^\s*delete cost\['dune:cargo_shigawire'\]$/.test(price[1]), price[1]); assert(/^\s*return \{ 'dune:solari': .*, 'dune:cargo_shigawire': v \}$/.test(price[0]), price[0])
   assert.strictEqual(shown.length, 1); assert(/^\s*p\.tell\(TR\('ixn\.dealer\.line'/.test(shown[0]), shown[0])
 })
 console.log(failed ? failed + ' failure(s)' : 'trade: all good')
