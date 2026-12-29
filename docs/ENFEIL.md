@@ -40,6 +40,9 @@ No film picture is stored in this repository. Three levels of trust are used bel
 - The outside detail and the whole inside of the tower: no picture of it is public.
 - The marksman's gun and kit, the tower guard, the officer's blue back panel.
 - The trenches and the outpost: no source shows any on Enfeil.
+- The lit seam of the stone burner case, shown only while it is armed and counting down. Closed, the case
+  has no light and no marking, as in the film.
+- Handing the case to two Fremen soldiers, and their walk: the players may also carry it themselves.
 - The emblem (a mantis under a conical hat, over a wave). No source describes one.
 - Of the planet: the cape as a place of the story, its thin grass and basalt columns, the flats with
   channels of water, the needles in the sea. No wide view of Enfeil and no concept art of it is public.
@@ -254,6 +257,21 @@ The barrels are decoration; the script fires.
   deleted at the end of the attempt and on leaving the dimension. It does nothing elsewhere.
 - Carrier: Slowness I alone, normal walk with a partner within six blocks, no sprint, and no
   weapon since the case must stay in the hand.
+- The model is a closed case, long and low, dark brown-black and worn, with chamfered edges, thick end
+  collars with a grip slot, a top rim and framed sides (`assets/dune/models/item/stone_burner.json`). Its
+  armed state (`custom_model_data` 1) adds the lit seam, which is our invention. On the ground it is an
+  item display with an interaction box, never a placed block.
+- **Two bearers** (`server_scripts/dune_enfeil_case.js`): whoever takes the case may hand it to two
+  `dune_creatures:fremen_warrior`, with a chat button or by sneak-clicking the case on the ground, once
+  per take. They walk a way computed once from there to the pit, one at each end, the case between them at
+  hip height, at the pace of a player under Slowness I. They wait when no fighter is within 16 blocks or an
+  enemy within 3, and the enemy aims at them. One down, the other goes on slower; both down, the case lies
+  where they fell and anyone may take it up and hand it over again. In the pit they arm it in the same
+  eight seconds, then go back. There is never more than one case.
+- The carriers have no AI and are stepped along their way by the script, so the pace is exact and nothing
+  draws them off.
+- When the light goes up, each enemy soldier who faces the tower with a clear view stops aiming and
+  moving for ten seconds. It is worked out once, at that moment.
 - **No explosion at all**, neither `/summon tnt` nor `level.explode`. The light is a title,
   particles, a sound and `effect give ... blindness 10`.
 

@@ -59,5 +59,13 @@
   "dune.enfeil.reward.day": "Você já recebeu sua parte hoje.",
   "dune.enfeil.home.button": "[Voltar para Arrakis]",
   "dune.enfeil.out": "Uma batalha acontece aqui. Você foi levado de volta ao espaçoporto.",
-  "dune.enfeil.protected": "Não se pode cavar nem construir no campo de batalha."
+  "dune.enfeil.protected": "Não se pode cavar nem construir no campo de batalha.",
+  "dune.enfeil.case.give": "[Entregar aos Fremen]",
+  "dune.enfeil.haul.hint": "Agache-se e clique na caixa para entregá-la a dois Fremen.",
+  "dune.enfeil.haul.go": "%s entrega o queimador de pedra a dois Fremen. Escoltem-nos!",
+  "dune.enfeil.haul.alone": "Os carregadores esperam: fiquem perto.",
+  "dune.enfeil.haul.contact": "Os carregadores esperam: afastem o inimigo.",
+  "dune.enfeil.haul.one": "Um carregador caiu. O outro segue, mais devagar.",
+  "dune.enfeil.haul.dropped": "Os dois carregadores caíram. Recuperem o queimador de pedra.",
+  "dune.enfeil.haul.nopath": "Os carregadores não acham caminho daqui. Levem vocês."
 }
