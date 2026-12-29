@@ -160,7 +160,7 @@ def salusa_density():
     high = under(SMALL['erosion'], -.28, 9)
     peaks = mul(high, add(.45, mul(2.6, clamp(add(.05, noise2('ridge', .9)), 0, 1))))
     scar = mul(mul(add(1, mul(-1, high)), under(SMALL['continents'], -.08, 8)), clamp(add(1.25, mul(-9, dens('abs', argument=noise2('ridge', .55)))), 0, 1))
-    return ground(82, add(add(peaks, mul(-.72, scar)), mul(.09, noise2('gravel', 3))), add(.05, add(mul(.3, high), mul(.12, scar))))
+    return ground(82, add(add(peaks, mul(-.72, scar)), mul(.012, noise2('gravel', 3))), add(mul(.3, high), mul(.12, scar)))
 
 def wallach_density():
     high = under(SMALL['erosion'], -.25, 11)
@@ -177,6 +177,25 @@ def enfeil_density():
     inland = mul(-.05, gate(ENFEIL['continents'], FLATS - .03, 12))                     # the flats lie two blocks lower: half water
     pools = mul(-.06, gate(noise2('patch', .6), .4, 7))                                 # sheets of rain water, one or two blocks deep
     return ground(64.35, add(add(top, sea), add(add(inland, pools), add(mul(.021, noise2('ridge', 1.6)), mul(.012, noise2('gravel', 2))))), 0)
+
+def giedi_density():
+    """The industrial plain at 66, a level black floor; only the crags (vanilla erosion < -.38, as in the biome map) rise,
+    with steep sides. The seas stay where the vanilla continents put them. Takes the place of the vanilla ground inside
+    the vanilla cave switch, so the caves stay: hence the factor 6, about the slope of the vanilla density."""
+    crag = flat(under(EROSION, -.38, 24))
+    peaks = mul(crag, add(.5, mul(1.4, clamp(add(.1, noise2('ridge', 1.3)), 0, 1))))
+    basin = mul(-.42, mul(under(CONT, -.16, 10), add(1, mul(-1, crag))))  # sea floor near 49
+    ripple = mul(.03, noise2('gravel', 1.5))
+    ramp = dens('y_clamped_gradient', from_y=66 - 80, to_y=66 + 200, from_value=2.0, to_value=-5.0)
+    return mul(6, add(ramp, add(flat(add(add(peaks, basin), ripple)), mul(flat(mul(.3, crag)), MC + 'overworld/base_3d_noise'))))
+
+def cave_switch(o, ground_density):
+    """The vanilla final density chooses caves or ground on the value of the ground: give it ours."""
+    if isinstance(o, dict):
+        if o.get('type') == MC + 'range_choice' and o.get('max_exclusive') == 1.5625: o['input'] = o['when_in_range'] = ground_density
+        else:
+            for v in o.values(): cave_switch(v, ground_density)
+    return o
 
 def close_caves(o):
     """Kaitain and Giedi: no cave mouth in the open. The part of the density near the surface forgets the cave entrances."""
@@ -223,14 +242,20 @@ SCENERY = {
     'arrakis_salt': (v('salt_crust', 3), 1, 3, 0, 4, ['salt_flats']),
     'arrakis_salt_teeth': (v('salt_teeth', 2), 2, 5, 0, 60, ['salt_flats']),
     'arrakis_ice': (v('ice_fin', 3), 3, 12, 0, 8, ['polar_cap']),
+    # farms of Caladan first: they cut the ground, so nothing must stand there yet
+    'caladan_rice': (v('rice_terrace', 2), 2, 2, 0, 55, ['caladan_coast', 'caladan_forest']),
+    'caladan_orchard': (v('orchard', 2), 1, 2, 0, 45, ['caladan_coast', 'caladan_forest']),
+    'caladan_vines': (v('vineyard', 2), 1, 2, 0, 70, ['caladan_coast', 'caladan_forest']),
     'caladan_stacks': (v('sea_stack', 3), 3, 14, 18, 14, ['caladan_coast', 'caladan_ocean']),
     'caladan_stones': (v('standing_stones', 3), 2, 6, 0, 40, ['caladan_highlands', 'caladan_coast']),
     'caladan_boulders': (v('mossy_boulder', 3), 2, 6, 0, 7, ['caladan_highlands', 'caladan_forest', 'caladan_coast']),
     'caladan_logs': (v('fallen_log', 2), 0, 2, 0, 9, ['caladan_forest']),
+    'kaitain_pool': (v('lily_pool', 2), 2, 1, 0, 30, ['kaitain_gardens', 'kaitain_parks']),
     'kaitain_cypress': (v('cypress', 3), 1, 6, 0, 3, ['kaitain_gardens', 'kaitain_parks']),
     'kaitain_topiary': (v('topiary', 3), 1, 3, 0, 9, ['kaitain_gardens', 'kaitain_parks']),
     'kaitain_garden': (v('formal_garden', 2), 1, 3, 0, 26, ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows']),
     'kaitain_obelisk': (v('obelisk', 2), 2, 5, 0, 60, ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows']),
+    'kaitain_elder': (v('elder_tree', 3), 2, 2, 0, 45, ['kaitain_gardens', 'kaitain_parks']),  # last: nothing digs into it
     'giedi_columns': (v('basalt_columns', 3), 4, 12, 0, 8, ['giedi_crags', 'giedi_wastes']),
     'giedi_slag': (v('slag_heap', 3), 2, 7, 0, 14, ['giedi_industrial', 'giedi_wastes']),
     'giedi_pylon': (v('pylon', 2), 2, 6, 0, 22, ['giedi_industrial']),
@@ -296,6 +321,7 @@ def main():
         if planet in ('salusa_secundus', 'wallach_ix'):
             o['noise_router'].update(SMALL, final_density=salusa_density() if planet == 'salusa_secundus' else wallach_density())
         if planet in ('giedi_prime', 'kaitain'): close_caves(o['noise_router']['final_density'])
+        if planet == 'giedi_prime': cave_switch(o['noise_router']['final_density'], giedi_density())
         save(f'worldgen/noise_settings/{planet}', o)
         if planet in MAPS:
             o = load(f'dimension/{planet}'); o['generator']['biome_source'] = {'type': MC + 'multi_noise', 'biomes': MAPS[planet]}

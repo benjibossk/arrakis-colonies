@@ -1,6 +1,6 @@
 # Planets and biomes
 
-Terrain, biomes and air are written by `tools/gen_planets.py`. Small scenery (74 templates) is drawn by `tools/gen_scenery.py` and placed by the `dune:scenery` feature of our mod `mods-src/dune-creatures`, away from structures. Never edit the generated JSON by hand.
+Terrain, biomes and air are written by `tools/gen_planets.py`. Small scenery (85 templates) is drawn by `tools/gen_scenery.py` and placed by the `dune:scenery` feature of our mod `mods-src/dune-creatures`, away from structures. Never edit the generated JSON by hand.
 
 | Planet | Look wanted (films) | Biomes |
 |---|---|---|
@@ -19,3 +19,13 @@ Terrain, biomes and air are written by `tools/gen_planets.py`. Small scenery (74
 - Cacti stay on Arrakis, rare, because quests use them.
 - Structures by biome: `tools/gen_structures.py`. The hamlet stands on the coast only, the keep on the coast or in the highlands.
 - A world created before 2026-12-24 keeps its old chunks: expect visible seams. Use a new world.
+
+## Ground shape (measured in a height simulator, not yet seen in game)
+- Giedi Prime: industrial ground and wastes are nearly level around height 66; steep rounded crags rise from it; seas where the continent noise is low.
+- Salusa Secundus: barrens are wide flat mud at height 82-83, without overhang noise; ridges stay far and high, scars still cut trenches.
+
+## Imperial gardens (not yet seen in game)
+- Kaitain gardens and parks: a few very large old trees with low limbs (about one chunk in 45), and still rectangular lily pools rimmed with pale stone (about one in 30), where the lawn is level enough.
+
+## Caladan farms (not yet seen in game)
+- Coast and forest, rare and only on nearly level ground: small orchards of oaks (apples), three stepped flooded paddies for pundi rice (mud, water, seagrass), rows of vines with paradan melons. Nothing needs farmland or light to stay.

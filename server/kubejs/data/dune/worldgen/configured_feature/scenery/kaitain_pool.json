@@ -1,0 +1,11 @@
+{
+ "type": "dune_creatures:scenery",
+ "config": {
+  "templates": [
+   "dune:scenery/lily_pool_1",
+   "dune:scenery/lily_pool_2"
+  ],
+  "sink": 2,
+  "max_rise": 1
+ }
+}
