@@ -13,7 +13,7 @@ const LSI_GROUND = /^(minecraft|create):(.*_)?(sand|sandstone|stone|terracotta|g
 const LSI_WORKED = /(smooth|cut|chiseled|polished|cobble|brick)/
 const LSI_SALT = /^minecraft:(smooth_quartz|white_concrete_powder)$/
 const LSI_RING = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5]
-const lsiMem = { geo: {}, foes: {}, eaten: {}, asked: {}, busy: true }
+const lsiMem = { geo: {}, foes: {}, eaten: {}, thrown: {}, asked: {}, busy: true }
 
 function lsiLoad(s) {
   let st = null
@@ -455,10 +455,17 @@ EntityEvents.spawned(LSI_FOE_BODY, e => {
   else e.cancel()
 })
 
+// The worm hits, then throws: a smuggler who dies of the fall within ten seconds was still taken by the worm
+EntityEvents.beforeHurt(LSI_FOE_BODY, e => {
+  if (String(e.source.getType()) == 'worm' && e.entity.getTags().contains('lsifoe')) lsiMem.thrown[String(e.entity.uuid)] = e.entity.server.tickCount
+})
 // which smugglers the worm took (its damage is 'worm'): counted apart from those the walkers beat
 EntityEvents.death(LSI_FOE_BODY, e => {
   let tags = e.entity.getTags()
-  if (!tags.contains('lsifoe') || !tags.contains(LSI_SESSION) || String(e.source.getType()) != 'worm') return
+  if (!tags.contains('lsifoe') || !tags.contains(LSI_SESSION)) return
+  let how = String(e.source.getType()), id = String(e.entity.uuid), hit = lsiMem.thrown[id]
+  delete lsiMem.thrown[id]
+  if (how != 'worm' && !(how == 'fall' && hit != null && e.entity.server.tickCount - hit <= 200)) return
   tags.forEach(t => {
     let num = String(t).match(/^lsi([0-9]+)$/)
     if (num) lsiMem.eaten[num[1]] = (lsiMem.eaten[num[1]] || 0) + 1
