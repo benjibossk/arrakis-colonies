@@ -24,13 +24,17 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * over a structure. Drawn by tools/gen_scenery.py; a template is at most 31 blocks wide, the reach of a feature.
  */
 public final class SceneryFeature extends Feature<SceneryFeature.Config> {
-    /** sink: blocks under the lowest ground of the footprint; max_rise: steepest ground; depth: deepest water, 0 for dry land. */
-    public record Config(List<ResourceLocation> templates, int sink, int maxRise, int depth) implements FeatureConfiguration {
+    /** sink: blocks under the lowest ground of the footprint; max_rise: steepest ground; depth: deepest water, 0 for dry land;
+     *  open: blocks around the footprint where nothing may stand (a tree of a chunk drawn before); apart: biomes that may not begin there. */
+    public record Config(List<ResourceLocation> templates, int sink, int maxRise, int depth, int open,
+                         List<ResourceLocation> apart) implements FeatureConfiguration {
         static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.listOf(1, 64).fieldOf("templates").forGetter(Config::templates),
                 Codec.intRange(0, 16).optionalFieldOf("sink", 1).forGetter(Config::sink),
                 Codec.intRange(0, 64).optionalFieldOf("max_rise", 6).forGetter(Config::maxRise),
-                Codec.intRange(0, 64).optionalFieldOf("depth", 0).forGetter(Config::depth)).apply(i, Config::new));
+                Codec.intRange(0, 64).optionalFieldOf("depth", 0).forGetter(Config::depth),
+                Codec.intRange(0, 16).optionalFieldOf("open", 0).forGetter(Config::open),
+                ResourceLocation.CODEC.listOf().optionalFieldOf("apart", List.of()).forGetter(Config::apart)).apply(i, Config::new));
     }
 
     private static final int REACH = 31;
@@ -75,9 +79,33 @@ public final class SceneryFeature extends Feature<SceneryFeature.Config> {
         if (high - low > config.maxRise()) {
             return false;
         }
+        if (config.open() > 0 && !isOpen(level, context.origin(), size, config)) {
+            return false;
+        }
         BlockPos at = template.getZeroPositionWithTransform(corner.atY(low - config.sink()), Mirror.NONE, rotation);
         StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(rotation).setRandom(random)
                 .addProcessor(BlockIgnoreProcessor.STRUCTURE_AND_AIR);
         return template.placeInWorld(level, at, at, settings, random, Block.UPDATE_CLIENTS);
+    }
+
+    /** Nothing taller than grass stands on the footprint nor around it. Never reads past 16 blocks: the reach of a feature. */
+    private static boolean isOpen(WorldGenLevel level, BlockPos origin, Vec3i size, Config config) {
+        int rx = Math.min(16, size.getX() / 2 + config.open());
+        int rz = Math.min(16, size.getZ() / 2 + config.open());
+        for (int dx = -rx; dx <= rx; dx += 2) {
+            for (int dz = -rz; dz <= rz; dz += 2) {
+                int x = origin.getX() + dx;
+                int z = origin.getZ() + dz;
+                int floor = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
+                if (level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - floor > 2) {
+                    return false;
+                }
+                if (!config.apart().isEmpty() && level.getBiome(new BlockPos(x, floor, z)).unwrapKey()
+                        .filter(k -> config.apart().contains(k.location())).isPresent()) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }

@@ -336,6 +336,7 @@ def main():
         for t in tpl: assert os.path.exists(f'{D}/structure/scenery/{t}.nbt'), t
         c = {'templates': [f'dune:scenery/{t}' for t in tpl], 'sink': sink, 'max_rise': rise}
         if depth: c['depth'] = depth
+        if name in ON_EARTH: c.update(open=8, apart=['dune:caladan_forest'])  # a farm never stands in the wood nor over a tree already grown
         save(f'worldgen/configured_feature/scenery/{name}', {'type': 'dune_creatures:scenery', 'config': c})
         save(f'worldgen/placed_feature/scenery/{name}', {'feature': f'dune:scenery/{name}', 'placement': [
             {'type': MC + 'rarity_filter', 'chance': chance}, {'type': MC + 'in_square'},
