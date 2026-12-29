@@ -28,5 +28,8 @@
   "block.legendarysurvivaloverhaul.sewing_table": "Table de couture",
   "block.legendarysurvivaloverhaul.sun_fern_crop": "Plantation de fougère du désert",
   "block.legendarysurvivaloverhaul.ice_fern_crop": "Plantation de fougère de glace",
-  "block.legendarysurvivaloverhaul.water_plant_crop": "Plantation de plante d'eau"
+  "block.legendarysurvivaloverhaul.water_plant_crop": "Plantation de plante d'eau",
+  "attribute.legendarysurvivaloverhaul.heat_resistance": "Résistance à la chaleur",
+  "attribute.legendarysurvivaloverhaul.cold_resistance": "Résistance au froid",
+  "attribute.legendarysurvivaloverhaul.thermal_resistance": "Résistance thermique"
 }

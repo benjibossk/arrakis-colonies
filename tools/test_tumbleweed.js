@@ -25,7 +25,9 @@ check(fs.existsSync(path.join(res, 'textures/misc/virevoltant.png')), 'rolling b
 
 // dry bushes: every state of minecraft:dead_bush points to a legal model
 const state = json(path.join(kube, 'minecraft/blockstates/dead_bush.json'))
-const used = new Set(state.variants[''].map(v => v.model))
+const share = own => state.variants[''].filter(v => v.model.startsWith('dune:') === own).reduce((n, v) => n + (v.weight || 1), 0)
+check(share(false) === share(true), 'half of the dry bushes keep the vanilla look')
+const used = new Set(state.variants[''].map(v => v.model).filter(id => id !== 'minecraft:block/dead_bush'))
 check(used.size >= 3 && used.size <= 4, 'three or four dry bush shapes')
 for (const id of used) {
   const [ns, p] = id.split(':')

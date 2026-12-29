@@ -257,15 +257,15 @@ def dry_bush(kind):
     else:                                           # leaning with the wind
         a = put((10, 0, 8), 9, .9, 'z', 45.0, 0)
         b = put((10, 0, 8), 9, .85, 'z', 22.5, 0)
-        c = put((10, 0, 7), 7.5, .75, 'x', -45.0, 1)
-        d = put((10, 0, 9), 7.5, .75, 'x', 45.0, 1)
+        c = put((10, 0, 7.7), 7.5, .75, 'x', -45.0, 1)
+        d = put((10, 0, 8.3), 7.5, .75, 'x', 45.0, 1)
         e = put((9, 0, 8), 6, .7, 'z', -22.5, 1)
         put(part((10, 0, 8), a, .45), 6, .55, 'x', 45.0, 2)
         put(part((10, 0, 8), a, .7), 5, .5, 'x', -22.5, 2)
         put(part((10, 0, 8), b, .5), 6, .55, 'x', -45.0, 1)
         put(part((10, 0, 8), b, .75), 4.5, .5, 'z', 45.0, 3)
-        put(part((10, 0, 7), c, .55), 5, .5, 'z', -22.5, 2)
-        put(part((10, 0, 9), d, .75), 4, .5, 'x', -22.5, 2)
+        put(part((10, 0, 7.7), c, .55), 5, .5, 'z', -22.5, 2)
+        put(part((10, 0, 8.3), d, .75), 4, .5, 'x', -22.5, 2)
         put(a, 3.5, .45, 'z', 22.5, 3)
         put(b, 3.5, .45, 'z', 45.0, 2)
         put(e, 4, .45, 'x', 22.5, 3)
@@ -295,7 +295,8 @@ def main():
     # block bushes: greyer and duller, they also stand on other planets and in built scenery
     grey = [(68, 56, 45), (104, 88, 68), (134, 117, 90), (160, 146, 118)]
     png(os.path.join(KUBE, 'dune', 'textures', 'block', 'dry_bush.png'), bark(16, 16, grey, 9))
-    variants = []
+    # half of them keep the look of the vanilla dead bush
+    variants = [{'model': 'minecraft:block/dead_bush', 'weight': 16}]
     for n in range(1, 5):
         model = dry_bush(n)
         dump(os.path.join(KUBE, 'dune', 'models', 'block', 'dry_bush_%d.json' % n), model)

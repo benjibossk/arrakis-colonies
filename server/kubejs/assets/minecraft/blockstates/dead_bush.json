@@ -2,6 +2,10 @@
  "variants": {
   "": [
    {
+    "model": "minecraft:block/dead_bush",
+    "weight": 16
+   },
+   {
     "model": "dune:block/dry_bush_1"
    },
    {

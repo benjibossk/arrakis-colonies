@@ -1796,4 +1796,4 @@ Closed by default: an operator opens it with `/dune_sea on`. Not seen in the gam
 - Off switch: Mods > Dune Pillards > Config > Tumbleweeds (`dune_pillards-client.toml`).
 - Art: `tools/gen_tumbleweed.py`. Test: `tools/test_tumbleweed.js` (physics run by Java).
 
-**Dry bushes.** `minecraft:dead_bush` has four shapes in relief, picked and turned by position (resource files only: the block, its drops and its uses are unchanged, and existing worlds show them too). The potted bush and the item are vanilla. About 60 faces each, against 4 for vanilla.
+**Dry bushes.** Half of the `minecraft:dead_bush` keep the vanilla look, the others have four shapes in relief, picked and turned by position (resource files only: the block, its drops and its uses are unchanged, and existing worlds show them too). The potted bush and the item are vanilla. About 60 faces for a bush in relief, against 4 for vanilla.
