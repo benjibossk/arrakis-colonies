@@ -133,9 +133,14 @@ def arrakis_density():
     where = add(noise2('continentalness', .9), mul(.25, CONT))
     sea = flat(gate(where, .1, 3))           # the great dunes, few and far apart
     field = flat(gate(where, -.12, 4))       # the low dunes, all around them; elsewhere the plain
-    crest = lambda n, scale, k: clamp(add(1, mul(-k, dens('abs', argument=noise2(n, scale)))), 0, 1)  # sharp crest, level ground between
-    great = flat(mul(mul(.46, sea), crest('ridge', .5, 1.7)))
-    low = flat(mul(mul(.13, field), crest('ridge', 1.3, 2)))
+    # long crests, the wind blowing to the east (+x): a gentle face towards it, a steep one behind (4 to 1)
+    def crest(scale):
+        at = lambda dx: flat(dens('shifted_noise', noise=MC + 'clay_bands_offset', xz_scale=scale, y_scale=0.0, shift_x=dx, shift_y=0, shift_z=0))
+        n = at(0)   # one smooth octave: its zero lines are long and far apart
+        downwind = clamp(mul(50, add(at(8), mul(-1, n))), -1, 1)    # does n grow to the east?
+        return clamp(add(1, add(mul(-3.75, dens('abs', argument=n)), mul(-2.25, mul(n, downwind)))), 0, 1)
+    great = flat(mul(mul(.46, sea), crest(1.0)))
+    low = flat(mul(mul(.13, field), crest(2.0)))
     swell = mul(.1, RIDGES)
     rough = flat(clamp(add(mul(3, massif), mul(.5, wall)), 0, 1))  # overhangs only in the rock: the sand is a height map
     # the salt flats are an old sea bed, no dune on it. The game gives a place to the nearest biome, so this measures the same distances (ranges: dimension/arrakis.json)
