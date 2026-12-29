@@ -4410,19 +4410,19 @@ hash = "29d905ddddd19fd0647a8b60da91d4beacb8f9eeb610189249f3f5b25663d0d0"
 
 [[files]]
 file = "kubejs/assets/dunemm/textures/item/stillsuit_boots.png"
-hash = "2cfd71a47649ed24eae03837afa976b6bd983be043abc1054f44ffdb93684612"
+hash = "b880259b3712140d7b4165a89adafc35d2b9cb723f2a69542321f74aea0e84be"
 
 [[files]]
 file = "kubejs/assets/dunemm/textures/item/stillsuit_chestplate.png"
-hash = "4a278ebe30a447f4a304470c6bc421268924b02e40a75ec060b46f705ea258a4"
+hash = "b1aaf792871d7518da6baeb163f9cecaf9ab13ad51f085f82a19d958094cd70b"
 
 [[files]]
 file = "kubejs/assets/dunemm/textures/item/stillsuit_helmet.png"
-hash = "e9e37ba1623475a49f766501ca8480746c1a5c9b9cdac5342a188c4a2db2c66e"
+hash = "00543c9c8b41496b00b65abc40ec7700988e1ac66136cf6bf5753d35a5d996ba"
 
 [[files]]
 file = "kubejs/assets/dunemm/textures/item/stillsuit_leggings.png"
-hash = "b75b62fde68c92db55df4adeeaa092b7b0263e518df0940d3945b8a748bcd108"
+hash = "0f30425606b9292abc58147e34d20ded0489f6a2666fdfa4890e98743c47e208"
 
 [[files]]
 file = "kubejs/assets/ftbquests/lang/fr_fr.json"
@@ -11566,19 +11566,19 @@ hash = "1726976aaef39e7115021864f723a99bdceb0657377ba4c5c08da5f3a3c88b2a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/cisternmale1_a.png"
-hash = "aa6016ee9520b17810b65b3d40f63d1b0e6f1e24936fea6157f1c196138fc60f"
+hash = "94a07daa7d620923cffbfc939f1302db950eaa3023ea02c4cc6a02e2c805c129"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/cisternmale1_b.png"
-hash = "aa6016ee9520b17810b65b3d40f63d1b0e6f1e24936fea6157f1c196138fc60f"
+hash = "94a07daa7d620923cffbfc939f1302db950eaa3023ea02c4cc6a02e2c805c129"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/cisternmale1_d.png"
-hash = "aa6016ee9520b17810b65b3d40f63d1b0e6f1e24936fea6157f1c196138fc60f"
+hash = "94a07daa7d620923cffbfc939f1302db950eaa3023ea02c4cc6a02e2c805c129"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/cisternmale1_w.png"
-hash = "aa6016ee9520b17810b65b3d40f63d1b0e6f1e24936fea6157f1c196138fc60f"
+hash = "94a07daa7d620923cffbfc939f1302db950eaa3023ea02c4cc6a02e2c805c129"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/copyistmale1_a.png"
@@ -11726,19 +11726,19 @@ hash = "592d816e150823f548b959fde15c7f83db1c0da2e916ddb24e64aae3c129ed03"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/ringermale1_a.png"
-hash = "262c7ea19699d25e6fed4a22b916bc2869d4ee8b52240427b9e384a34762c263"
+hash = "5febcf4e21389fceff0717b13425b1d767b03e511ddded735db46f65944d8448"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/ringermale1_b.png"
-hash = "262c7ea19699d25e6fed4a22b916bc2869d4ee8b52240427b9e384a34762c263"
+hash = "5febcf4e21389fceff0717b13425b1d767b03e511ddded735db46f65944d8448"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/ringermale1_d.png"
-hash = "262c7ea19699d25e6fed4a22b916bc2869d4ee8b52240427b9e384a34762c263"
+hash = "5febcf4e21389fceff0717b13425b1d767b03e511ddded735db46f65944d8448"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/ringermale1_w.png"
-hash = "262c7ea19699d25e6fed4a22b916bc2869d4ee8b52240427b9e384a34762c263"
+hash = "5febcf4e21389fceff0717b13425b1d767b03e511ddded735db46f65944d8448"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/errants/signallermale1_a.png"
@@ -11838,1763 +11838,1763 @@ hash = "2cc8a5e3338d9072a8f549e55b48c37a5895df0bad7216bed14a7a53245144ad"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/alchemistfemale1_a.png"
-hash = "9e64bdcba48f789be86459e10b092172c30fecf40fa804ce93d9119037b7b822"
+hash = "d4b110925265c46a4c471ddd4c335175c149729dcc60e0057ed3db8985b65539"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/alchemistfemale1_b.png"
-hash = "2915f01ebfe17a536bb2daaf5d02d787d6af3026d56b3a3fd607127855367ca6"
+hash = "02e65273328963f68fa8474abfa693076d9d6a8e19498d47cf2a01a4dee15648"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/alchemistfemale1_d.png"
-hash = "0b4f7666b00ae30f8a847470c3a084d80bbb87f963d7e1daff6161c4f0314e51"
+hash = "5d0f6d3e36d5894dec5b846b444edc67303bd31e017befcb09e4c02575ede480"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/alchemistfemale1_w.png"
-hash = "ae4cd0b642bc9f5ea06f84806fc76e70e8c772fc83a82bb6f3bad4b0270895c5"
+hash = "a4b6e507ebc5485cb7e83d105c0af9cd569223fe6479f5c8e2e62a7e7449ec69"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/alchemistmale1_a.png"
-hash = "cf6860162dd864238a328e2de9cc0fbea43502eb2a5f1c98635523d7de445da8"
+hash = "591f95b20e38d655b8466813ca921aefe30ddcfda94818d23e3b0dc886af4975"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/alchemistmale1_b.png"
-hash = "df21bdca5b3d66925b8f1392d09098a9f29f3784fe994dbe6dfc0e9f74f2b4f1"
+hash = "47cdfd4b3e778e6f980fb6d78a1505ccdc0a8c354e32a9849c0d55847b736829"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/alchemistmale1_d.png"
-hash = "c4296d09882b0a08c4ae8b1c214fd0bc12bbe3a46587879430325dd015ec5a7e"
+hash = "fe1c6bf8f607dc23b5352918856b7c4ab452573feab0e38202f018b44fb3646e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/alchemistmale1_w.png"
-hash = "e594c2f744c73f894c590aea7f714ff409ad561eccafe2c27617ea6e06fd919a"
+hash = "be4079d3dd448db1cfceecc4808cb9197728cbaee1b33b7665e4a93a6e1e4a83"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archeologistfemale1_a.png"
-hash = "9e64bdcba48f789be86459e10b092172c30fecf40fa804ce93d9119037b7b822"
+hash = "d4b110925265c46a4c471ddd4c335175c149729dcc60e0057ed3db8985b65539"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archeologistfemale1_b.png"
-hash = "2915f01ebfe17a536bb2daaf5d02d787d6af3026d56b3a3fd607127855367ca6"
+hash = "02e65273328963f68fa8474abfa693076d9d6a8e19498d47cf2a01a4dee15648"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archeologistfemale1_d.png"
-hash = "0b4f7666b00ae30f8a847470c3a084d80bbb87f963d7e1daff6161c4f0314e51"
+hash = "5d0f6d3e36d5894dec5b846b444edc67303bd31e017befcb09e4c02575ede480"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archeologistfemale1_w.png"
-hash = "ae4cd0b642bc9f5ea06f84806fc76e70e8c772fc83a82bb6f3bad4b0270895c5"
+hash = "a4b6e507ebc5485cb7e83d105c0af9cd569223fe6479f5c8e2e62a7e7449ec69"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archeologistmale1_a.png"
-hash = "cf6860162dd864238a328e2de9cc0fbea43502eb2a5f1c98635523d7de445da8"
+hash = "591f95b20e38d655b8466813ca921aefe30ddcfda94818d23e3b0dc886af4975"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archeologistmale1_b.png"
-hash = "df21bdca5b3d66925b8f1392d09098a9f29f3784fe994dbe6dfc0e9f74f2b4f1"
+hash = "47cdfd4b3e778e6f980fb6d78a1505ccdc0a8c354e32a9849c0d55847b736829"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archeologistmale1_d.png"
-hash = "c4296d09882b0a08c4ae8b1c214fd0bc12bbe3a46587879430325dd015ec5a7e"
+hash = "fe1c6bf8f607dc23b5352918856b7c4ab452573feab0e38202f018b44fb3646e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archeologistmale1_w.png"
-hash = "e594c2f744c73f894c590aea7f714ff409ad561eccafe2c27617ea6e06fd919a"
+hash = "be4079d3dd448db1cfceecc4808cb9197728cbaee1b33b7665e4a93a6e1e4a83"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archerfemale1_a.png"
-hash = "df94e41b2db40e56529920d9c2045a4a3a8681c38cb82f825e64220d52f0c482"
+hash = "1ae9a4475fe901eff4634f8e11136be4a6828ac70446e022f90ffde71b39edbb"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archerfemale1_b.png"
-hash = "fdd92bb7365ec602099ca5ef67725961ea3ec15f7331fcba081dd2712bfdd5d6"
+hash = "5c9dae1db76fe2ecf5274845d984ff57ec4717696746ff9eabd35924a74535b6"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archerfemale1_d.png"
-hash = "c210b7fc4c17e7dd84cea05e370edf75095ab8eb3e83aa84a37038a8cd9d179c"
+hash = "9249fb2f58d9b5d9bf13f105f221b4495fc92edb7475e1d9ba479bb8bd075f44"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archerfemale1_w.png"
-hash = "8efb929fd4a95f596452d5f8b9d892faef861f428b670da1feec76b058139c36"
+hash = "97ca4aec947f639b0ffab26f9d53e9bcfb550f3349824d3dd659ee96aba0802a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archermale1_a.png"
-hash = "f757c41a640e60a5deef89eda633394b1bcc59cece617c106df2dcaedd56d255"
+hash = "818d1b90a51c94fa06148dd402cc1de3b685fbb78aca961418831374f1c09b4d"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archermale1_b.png"
-hash = "e545e2bf5513961a27f1047cbf7b801179d47f563308fb8ce7920c561903e2e4"
+hash = "374eaa747c31367cfe225ec2ab4eb84b6f21b0f09e3463948c62beb7ecb9fad9"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archermale1_d.png"
-hash = "95eb69f84d679d01b13b6e127622aae75462f23da77c9a421f3774528b73ca4c"
+hash = "2c5d34872d9eb3d45c8ffebb702dbfe15884cb61c7a80abc9366028aac488f45"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/archermale1_w.png"
-hash = "e6b5778d14ac815fa178109014532c81baaf41a14ea902012046d8258c697de3"
+hash = "dc5a6b80d162f022ef42c70aeca99947c533621f89f1645b7044500681aa373b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratfemale1_a.png"
-hash = "066105efe1a27da77809a26663deefc31dc0b0d16e140ddc44c033b0485f3c1a"
+hash = "3dc800aaf7e5482d808ed0e4c1aa55bf78d1b47c4ef88823b1cc109ae269da62"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratfemale1_b.png"
-hash = "548acc74ac600f2e276d3d7ee9836860b7152c5c3f8acdb15e12b6b416cdbdef"
+hash = "7b7606799fe00ddd1dd8533edee7fdc6d950986a9323f264400caa36db4fddb0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratfemale1_d.png"
-hash = "cf19259cca2c7901d17af066f340956d699deed0008ff87495e71b2aeeb19bbc"
+hash = "202c006c0b7963017f38f0aa952b4e5c0ae035f8f03e4e259945cdd16c16b36e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratfemale1_w.png"
-hash = "d85ac6fadd238a90049a3ca1627895e10538e4fe1c4d190015ccba718f04c857"
+hash = "05800fcfd60cd37f2bc5907b63130945a06aae8e1eaa3fc8f36edb2138d971ac"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratfemale2_a.png"
-hash = "066105efe1a27da77809a26663deefc31dc0b0d16e140ddc44c033b0485f3c1a"
+hash = "3dc800aaf7e5482d808ed0e4c1aa55bf78d1b47c4ef88823b1cc109ae269da62"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratfemale2_b.png"
-hash = "548acc74ac600f2e276d3d7ee9836860b7152c5c3f8acdb15e12b6b416cdbdef"
+hash = "7b7606799fe00ddd1dd8533edee7fdc6d950986a9323f264400caa36db4fddb0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratfemale2_d.png"
-hash = "cf19259cca2c7901d17af066f340956d699deed0008ff87495e71b2aeeb19bbc"
+hash = "202c006c0b7963017f38f0aa952b4e5c0ae035f8f03e4e259945cdd16c16b36e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratfemale2_w.png"
-hash = "d85ac6fadd238a90049a3ca1627895e10538e4fe1c4d190015ccba718f04c857"
+hash = "05800fcfd60cd37f2bc5907b63130945a06aae8e1eaa3fc8f36edb2138d971ac"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratfemale3_a.png"
-hash = "066105efe1a27da77809a26663deefc31dc0b0d16e140ddc44c033b0485f3c1a"
+hash = "3dc800aaf7e5482d808ed0e4c1aa55bf78d1b47c4ef88823b1cc109ae269da62"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratfemale3_b.png"
-hash = "548acc74ac600f2e276d3d7ee9836860b7152c5c3f8acdb15e12b6b416cdbdef"
+hash = "7b7606799fe00ddd1dd8533edee7fdc6d950986a9323f264400caa36db4fddb0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratfemale3_d.png"
-hash = "cf19259cca2c7901d17af066f340956d699deed0008ff87495e71b2aeeb19bbc"
+hash = "202c006c0b7963017f38f0aa952b4e5c0ae035f8f03e4e259945cdd16c16b36e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratfemale3_w.png"
-hash = "d85ac6fadd238a90049a3ca1627895e10538e4fe1c4d190015ccba718f04c857"
+hash = "05800fcfd60cd37f2bc5907b63130945a06aae8e1eaa3fc8f36edb2138d971ac"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratmale1_a.png"
-hash = "40963307dfbe31adc96e38c9dd73efd5132e86c627d7e1bda5aba9f7d2d741ca"
+hash = "80010a2e6804fd9e0f0b0ea17f298e2fac6441f5c203205ed4f97cf962cb7221"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratmale1_b.png"
-hash = "11e55229177efb492212a2dd40f8b985a7b2fd83e7d733677fd909d565587026"
+hash = "62676ed11c5506f0644ee7ac8ffe99b83871e3252e52cf941b3071ec57ff0b09"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratmale1_d.png"
-hash = "9b860b43f3f72dc6b9a07aae38524e0f6b80f4f4cbf105be72074b27d0603870"
+hash = "a32e617938a14a8b2809dc0569e3889ae5dabed2d93e383b274f1f82f1972b7a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratmale1_w.png"
-hash = "409db08d980069550abeaa6bcbce0d25170d4e36d66055f0ced233f913a74769"
+hash = "f8a172b83c5fd5711ab6f003e01b61760dba2231a3429b074ce590ceb9370971"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratmale2_a.png"
-hash = "40963307dfbe31adc96e38c9dd73efd5132e86c627d7e1bda5aba9f7d2d741ca"
+hash = "80010a2e6804fd9e0f0b0ea17f298e2fac6441f5c203205ed4f97cf962cb7221"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratmale2_b.png"
-hash = "11e55229177efb492212a2dd40f8b985a7b2fd83e7d733677fd909d565587026"
+hash = "62676ed11c5506f0644ee7ac8ffe99b83871e3252e52cf941b3071ec57ff0b09"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratmale2_d.png"
-hash = "9b860b43f3f72dc6b9a07aae38524e0f6b80f4f4cbf105be72074b27d0603870"
+hash = "a32e617938a14a8b2809dc0569e3889ae5dabed2d93e383b274f1f82f1972b7a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratmale2_w.png"
-hash = "409db08d980069550abeaa6bcbce0d25170d4e36d66055f0ced233f913a74769"
+hash = "f8a172b83c5fd5711ab6f003e01b61760dba2231a3429b074ce590ceb9370971"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratmale3_a.png"
-hash = "40963307dfbe31adc96e38c9dd73efd5132e86c627d7e1bda5aba9f7d2d741ca"
+hash = "80010a2e6804fd9e0f0b0ea17f298e2fac6441f5c203205ed4f97cf962cb7221"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratmale3_b.png"
-hash = "11e55229177efb492212a2dd40f8b985a7b2fd83e7d733677fd909d565587026"
+hash = "62676ed11c5506f0644ee7ac8ffe99b83871e3252e52cf941b3071ec57ff0b09"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratmale3_d.png"
-hash = "9b860b43f3f72dc6b9a07aae38524e0f6b80f4f4cbf105be72074b27d0603870"
+hash = "a32e617938a14a8b2809dc0569e3889ae5dabed2d93e383b274f1f82f1972b7a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/aristocratmale3_w.png"
-hash = "409db08d980069550abeaa6bcbce0d25170d4e36d66055f0ced233f913a74769"
+hash = "f8a172b83c5fd5711ab6f003e01b61760dba2231a3429b074ce590ceb9370971"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/bakerfemale1_a.png"
-hash = "198c69909ed02d9638918e13fef8d3c9c75068af0392b2f74deb7a71b0985af3"
+hash = "2975de8f715759805c493e26c98c3c2107e31b83b745bccb6b9682690a33922c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/bakerfemale1_b.png"
-hash = "63bdd8df194acacca1f78482f83a80facac2e2fa828db9f5211deee9d4f3c781"
+hash = "831660de1beb8e4b80698e7bcabce0dac989cc789f1548271689f0d8eacf2e98"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/bakerfemale1_d.png"
-hash = "8b85e17fe340e2488e8779da1210c5b72c93d9e85201c3a27343b11f901eebff"
+hash = "d79c8b210ac35c06333a055e99b78159250105848430bfdfa4582a7baf7f4a9e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/bakerfemale1_w.png"
-hash = "dd5043552da3798a326bc44a70c8fc10487f66322d4069bd803e48246801a6e4"
+hash = "031e8ed58156b17e7c9fa33e6ac81196ea7817118ab15f616a8b59edf93f736b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/bakermale1_a.png"
-hash = "d11dc49fbfa13fb07e9293a6a0b2b09ca3c5dcca97445d64376f830bfa485b98"
+hash = "e7fdb51bf210c2942f7cf9d1859018b2c6876edfcf3b7a473e12dac22efd994b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/bakermale1_b.png"
-hash = "4115f113688396c62a61d49197c18e3858f7696fffd2034351251b07147838e6"
+hash = "51e1f7af7f9b1d8b34f210ea9fe201af5136709e4ca224f1c9e82146a5b75828"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/bakermale1_d.png"
-hash = "05fbb2eaafaa84e29409774a6eff06c5fb22b512f170add1ad8115b23c5196e7"
+hash = "f308b1ee9455fd3adb97991ff6de72602c92f1b96af4cbddc1cd92af66cc7370"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/bakermale1_w.png"
-hash = "fcda3c05bb392fb699aa0861670567d69282bc5f01cccf26dd02c99525d4586e"
+hash = "c2511f528fe4e24726b12d1bc80de348af3d9beedfae98990969f2b44ee481a6"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/beekeeperfemale1_a.png"
-hash = "f72b0971c74e6fa6fea9a45499805da4e7514c0488c5957570b868e21a9c315f"
+hash = "8e5de11f90d35047e2b17498e64c8cf8c91b84e83686afaad284d6552905f792"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/beekeeperfemale1_b.png"
-hash = "6033803df9aef101cadd0a02903c4a16a3486dba2d4deb4c10604c925d9f8f28"
+hash = "9f2bda861166064c174b5269422db3a3b290db4f966ab0fe1f2627581070ecec"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/beekeeperfemale1_d.png"
-hash = "06c196ecbc14cfe1f1a76f2f76e373c9479ee49ec0472d995dd42c0e8283c743"
+hash = "766eb3e13e437a1173fbd65a433009f3d50f8f3c6229c3b001064765e22c511b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/beekeeperfemale1_w.png"
-hash = "17b3db9cf79c4dee8b18727227176f08b6d5594ded94242fd286c873417a49c1"
+hash = "76f1efd26b5cff29dc4973f7d046954cfd0f5f19b7bd9121522bf1a30d7f8775"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/beekeepermale1_a.png"
-hash = "8397cbc2014027a1e0046e644af880b9a2b5719ce4c74b74e868eb1fb8dd58db"
+hash = "2beac9a42ad905797736cd689d513ccbfe67b232005e166d496db4165494d538"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/beekeepermale1_b.png"
-hash = "a5902c5711b029c85194fc7172f7ab3fad1f087db17bf81b4d3309f0c41b8c9a"
+hash = "cf12fdca7e9806f2d8ed362bb3e083803d566a27460095d2ba8b7009c82fa021"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/beekeepermale1_d.png"
-hash = "c107bec23fedb2b2289bc12271ff1c139947e4cc58fc4f1d4e56845573f0b3f0"
+hash = "194dced59bc1fc6559be3fba937cf3debde5f1af729384b6ed1049a0ed13b832"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/beekeepermale1_w.png"
-hash = "d502d273361423bd01659952e639f7e26a78be8d2ab0c81a8cc23c2ba67dcc46"
+hash = "46712524ff511647d6f5915e89f5139d1f5d722e74a94ce35ea71fe131d7ff63"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/blacksmithfemale1_a.png"
-hash = "4a098a1811f333b8028b9c1911ffc6430bd5cf969f8701b0c1fb54912fdea4ad"
+hash = "c02740bbdbacf7400e5b71fae9bd4680f51826543e76a7ddb48475d3f3b7fa9e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/blacksmithfemale1_b.png"
-hash = "3c8392ffd617e4e3929f98d707782e9d54d30a98d3ab4df8abe9c5e414f13e2a"
+hash = "5d25287e115befcccf79f992d5cb82c9ad915d70f991ee1475e73d2393a1ef00"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/blacksmithfemale1_d.png"
-hash = "345f7da6b76f78b3e6a5036d6ebdd303a67a6c73430a4aab2abd4da401b8dade"
+hash = "37bf82bef79f816e07324c710193c1e5cc12d5da04a85f27845e64c830734a1b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/blacksmithfemale1_w.png"
-hash = "5e1fc51e290253100af594a2b7d91f960228a608d4a2aa9021a013ae9af4416c"
+hash = "3b6232caadec576fef7df6b309f4c965f831ac29dc4fb9bb935cad8e2eb1ed4e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/blacksmithmale1_a.png"
-hash = "558d6643729ffb8f69ee03d6fbc65f5d6b03457dca78f04fee417aecc4048933"
+hash = "4ecbf6a250c2a0b2ae3dac6491ed5b1394ddc99d9dc154920a819a8bac96fba0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/blacksmithmale1_b.png"
-hash = "51a2c592b9d383c78411e92b21e4d2014ec053fcff2142ccdc53e4bd3fdad64d"
+hash = "9300d027b75f1db84486f7ba5f2deb3e075ad8bdb1e6362a4216ce670347dc6f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/blacksmithmale1_d.png"
-hash = "d5a6e23e129ff9f81c71eeb75b4bfe88a05c700a3d573e3e0538a034d993362a"
+hash = "9c9b74236d1a681434670a39453255897e21f675754dcd9bb939758d67e583e1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/blacksmithmale1_w.png"
-hash = "9eca3a3b443f6e94d85a870cbc6e394e9c3b01577fa2d35e88ec160da317f9ac"
+hash = "7c6d5077dd11bd95c78fde0c822aea184f08016060605f774508eb344ac9425c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/builderfemale1_a.png"
-hash = "4a098a1811f333b8028b9c1911ffc6430bd5cf969f8701b0c1fb54912fdea4ad"
+hash = "c02740bbdbacf7400e5b71fae9bd4680f51826543e76a7ddb48475d3f3b7fa9e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/builderfemale1_b.png"
-hash = "3c8392ffd617e4e3929f98d707782e9d54d30a98d3ab4df8abe9c5e414f13e2a"
+hash = "5d25287e115befcccf79f992d5cb82c9ad915d70f991ee1475e73d2393a1ef00"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/builderfemale1_d.png"
-hash = "345f7da6b76f78b3e6a5036d6ebdd303a67a6c73430a4aab2abd4da401b8dade"
+hash = "37bf82bef79f816e07324c710193c1e5cc12d5da04a85f27845e64c830734a1b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/builderfemale1_w.png"
-hash = "5e1fc51e290253100af594a2b7d91f960228a608d4a2aa9021a013ae9af4416c"
+hash = "3b6232caadec576fef7df6b309f4c965f831ac29dc4fb9bb935cad8e2eb1ed4e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/buildermale1_a.png"
-hash = "558d6643729ffb8f69ee03d6fbc65f5d6b03457dca78f04fee417aecc4048933"
+hash = "4ecbf6a250c2a0b2ae3dac6491ed5b1394ddc99d9dc154920a819a8bac96fba0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/buildermale1_b.png"
-hash = "51a2c592b9d383c78411e92b21e4d2014ec053fcff2142ccdc53e4bd3fdad64d"
+hash = "9300d027b75f1db84486f7ba5f2deb3e075ad8bdb1e6362a4216ce670347dc6f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/buildermale1_d.png"
-hash = "d5a6e23e129ff9f81c71eeb75b4bfe88a05c700a3d573e3e0538a034d993362a"
+hash = "9c9b74236d1a681434670a39453255897e21f675754dcd9bb939758d67e583e1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/buildermale1_w.png"
-hash = "9eca3a3b443f6e94d85a870cbc6e394e9c3b01577fa2d35e88ec160da317f9ac"
+hash = "7c6d5077dd11bd95c78fde0c822aea184f08016060605f774508eb344ac9425c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/carpenterfemale1_a.png"
-hash = "4a098a1811f333b8028b9c1911ffc6430bd5cf969f8701b0c1fb54912fdea4ad"
+hash = "c02740bbdbacf7400e5b71fae9bd4680f51826543e76a7ddb48475d3f3b7fa9e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/carpenterfemale1_b.png"
-hash = "3c8392ffd617e4e3929f98d707782e9d54d30a98d3ab4df8abe9c5e414f13e2a"
+hash = "5d25287e115befcccf79f992d5cb82c9ad915d70f991ee1475e73d2393a1ef00"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/carpenterfemale1_d.png"
-hash = "345f7da6b76f78b3e6a5036d6ebdd303a67a6c73430a4aab2abd4da401b8dade"
+hash = "37bf82bef79f816e07324c710193c1e5cc12d5da04a85f27845e64c830734a1b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/carpenterfemale1_w.png"
-hash = "5e1fc51e290253100af594a2b7d91f960228a608d4a2aa9021a013ae9af4416c"
+hash = "3b6232caadec576fef7df6b309f4c965f831ac29dc4fb9bb935cad8e2eb1ed4e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/carpentermale1_a.png"
-hash = "558d6643729ffb8f69ee03d6fbc65f5d6b03457dca78f04fee417aecc4048933"
+hash = "4ecbf6a250c2a0b2ae3dac6491ed5b1394ddc99d9dc154920a819a8bac96fba0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/carpentermale1_b.png"
-hash = "51a2c592b9d383c78411e92b21e4d2014ec053fcff2142ccdc53e4bd3fdad64d"
+hash = "9300d027b75f1db84486f7ba5f2deb3e075ad8bdb1e6362a4216ce670347dc6f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/carpentermale1_d.png"
-hash = "d5a6e23e129ff9f81c71eeb75b4bfe88a05c700a3d573e3e0538a034d993362a"
+hash = "9c9b74236d1a681434670a39453255897e21f675754dcd9bb939758d67e583e1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/carpentermale1_w.png"
-hash = "9eca3a3b443f6e94d85a870cbc6e394e9c3b01577fa2d35e88ec160da317f9ac"
+hash = "7c6d5077dd11bd95c78fde0c822aea184f08016060605f774508eb344ac9425c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/chickenfarmerfemale1_a.png"
-hash = "f72b0971c74e6fa6fea9a45499805da4e7514c0488c5957570b868e21a9c315f"
+hash = "8e5de11f90d35047e2b17498e64c8cf8c91b84e83686afaad284d6552905f792"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/chickenfarmerfemale1_b.png"
-hash = "6033803df9aef101cadd0a02903c4a16a3486dba2d4deb4c10604c925d9f8f28"
+hash = "9f2bda861166064c174b5269422db3a3b290db4f966ab0fe1f2627581070ecec"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/chickenfarmerfemale1_d.png"
-hash = "06c196ecbc14cfe1f1a76f2f76e373c9479ee49ec0472d995dd42c0e8283c743"
+hash = "766eb3e13e437a1173fbd65a433009f3d50f8f3c6229c3b001064765e22c511b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/chickenfarmerfemale1_w.png"
-hash = "17b3db9cf79c4dee8b18727227176f08b6d5594ded94242fd286c873417a49c1"
+hash = "76f1efd26b5cff29dc4973f7d046954cfd0f5f19b7bd9121522bf1a30d7f8775"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/chickenfarmermale1_a.png"
-hash = "8397cbc2014027a1e0046e644af880b9a2b5719ce4c74b74e868eb1fb8dd58db"
+hash = "2beac9a42ad905797736cd689d513ccbfe67b232005e166d496db4165494d538"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/chickenfarmermale1_b.png"
-hash = "a5902c5711b029c85194fc7172f7ab3fad1f087db17bf81b4d3309f0c41b8c9a"
+hash = "cf12fdca7e9806f2d8ed362bb3e083803d566a27460095d2ba8b7009c82fa021"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/chickenfarmermale1_d.png"
-hash = "c107bec23fedb2b2289bc12271ff1c139947e4cc58fc4f1d4e56845573f0b3f0"
+hash = "194dced59bc1fc6559be3fba937cf3debde5f1af729384b6ed1049a0ed13b832"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/chickenfarmermale1_w.png"
-hash = "d502d273361423bd01659952e639f7e26a78be8d2ab0c81a8cc23c2ba67dcc46"
+hash = "46712524ff511647d6f5915e89f5139d1f5d722e74a94ce35ea71fe131d7ff63"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childfemale1_a.png"
-hash = "3d2ddb68c7977a9a532d5a6c7561b24e250702acc716b96370409dbefd2a8fae"
+hash = "f0433116d450c95b528f9d0e128f033df9e72c0b4dc9b2b3caf37b08bebb44a0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childfemale1_b.png"
-hash = "4f788bb606772c4901d838e0594d8fedbf5c9b6707fa8a79f9ef13cefb9dafd1"
+hash = "88a8bf82400792239248167369998a2bfd4e8228a118f1507cf00a96c654eac3"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childfemale1_d.png"
-hash = "a4a41f95365369f7df6fa630983f12a3f49eeff9ad65a5266690f1c6166fe827"
+hash = "9f82559f6c7010a6b4d491fe23777ccd25fa689dfb41f2ec2866858423a0446f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childfemale1_w.png"
-hash = "54f18207e6e2d19d3c81a603a92368fb609c8c609db8b46679ab27523ed714ef"
+hash = "d70bc33ae27114fd3f4bb1ec7f6d98643285b37b8a1769dd4966bf6fc97a1e92"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childfemale2_a.png"
-hash = "3d2ddb68c7977a9a532d5a6c7561b24e250702acc716b96370409dbefd2a8fae"
+hash = "f0433116d450c95b528f9d0e128f033df9e72c0b4dc9b2b3caf37b08bebb44a0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childfemale2_b.png"
-hash = "4f788bb606772c4901d838e0594d8fedbf5c9b6707fa8a79f9ef13cefb9dafd1"
+hash = "88a8bf82400792239248167369998a2bfd4e8228a118f1507cf00a96c654eac3"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childfemale2_d.png"
-hash = "a4a41f95365369f7df6fa630983f12a3f49eeff9ad65a5266690f1c6166fe827"
+hash = "9f82559f6c7010a6b4d491fe23777ccd25fa689dfb41f2ec2866858423a0446f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childfemale2_w.png"
-hash = "54f18207e6e2d19d3c81a603a92368fb609c8c609db8b46679ab27523ed714ef"
+hash = "d70bc33ae27114fd3f4bb1ec7f6d98643285b37b8a1769dd4966bf6fc97a1e92"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childfemale3_a.png"
-hash = "3d2ddb68c7977a9a532d5a6c7561b24e250702acc716b96370409dbefd2a8fae"
+hash = "f0433116d450c95b528f9d0e128f033df9e72c0b4dc9b2b3caf37b08bebb44a0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childfemale3_b.png"
-hash = "4f788bb606772c4901d838e0594d8fedbf5c9b6707fa8a79f9ef13cefb9dafd1"
+hash = "88a8bf82400792239248167369998a2bfd4e8228a118f1507cf00a96c654eac3"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childfemale3_d.png"
-hash = "a4a41f95365369f7df6fa630983f12a3f49eeff9ad65a5266690f1c6166fe827"
+hash = "9f82559f6c7010a6b4d491fe23777ccd25fa689dfb41f2ec2866858423a0446f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childfemale3_w.png"
-hash = "54f18207e6e2d19d3c81a603a92368fb609c8c609db8b46679ab27523ed714ef"
+hash = "d70bc33ae27114fd3f4bb1ec7f6d98643285b37b8a1769dd4966bf6fc97a1e92"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childmale1_a.png"
-hash = "4f9ec9f1fe31e6a272d3d8a522c51e76ad1f69785505466161241e5d3e25eb1b"
+hash = "9b12cc4746d7b504d50f5acbb02db7a9d80f675ddddd0468369fdd6606371b8e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childmale1_b.png"
-hash = "58e1083fb6b6cb4c1221b4d5260b9b265fba2ae293b9b44a528626528cce7e61"
+hash = "38dc009d8cdb6a4e126cbd70fc28988abed90108f4a57ab37a4ac80c8f9d9358"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childmale1_d.png"
-hash = "4d69493a2461de9aad20152fa47017309d481883188b8d99b8fb12de1b95e625"
+hash = "a6e1d52b6bd8e055896a236b1c39baca6a0058901a87454424a0667aecc0d876"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childmale1_w.png"
-hash = "fe989cc5ec2e9654d65af6187cf7bacd1685ac15b68fb8606dce80e4cd5930b1"
+hash = "930c74985e669732c1191e4edc236d46fd2714384610dede35c3459d5312d43a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childmale2_a.png"
-hash = "4f9ec9f1fe31e6a272d3d8a522c51e76ad1f69785505466161241e5d3e25eb1b"
+hash = "9b12cc4746d7b504d50f5acbb02db7a9d80f675ddddd0468369fdd6606371b8e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childmale2_b.png"
-hash = "58e1083fb6b6cb4c1221b4d5260b9b265fba2ae293b9b44a528626528cce7e61"
+hash = "38dc009d8cdb6a4e126cbd70fc28988abed90108f4a57ab37a4ac80c8f9d9358"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childmale2_d.png"
-hash = "4d69493a2461de9aad20152fa47017309d481883188b8d99b8fb12de1b95e625"
+hash = "a6e1d52b6bd8e055896a236b1c39baca6a0058901a87454424a0667aecc0d876"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childmale2_w.png"
-hash = "fe989cc5ec2e9654d65af6187cf7bacd1685ac15b68fb8606dce80e4cd5930b1"
+hash = "930c74985e669732c1191e4edc236d46fd2714384610dede35c3459d5312d43a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childmale3_a.png"
-hash = "4f9ec9f1fe31e6a272d3d8a522c51e76ad1f69785505466161241e5d3e25eb1b"
+hash = "9b12cc4746d7b504d50f5acbb02db7a9d80f675ddddd0468369fdd6606371b8e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childmale3_b.png"
-hash = "58e1083fb6b6cb4c1221b4d5260b9b265fba2ae293b9b44a528626528cce7e61"
+hash = "38dc009d8cdb6a4e126cbd70fc28988abed90108f4a57ab37a4ac80c8f9d9358"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childmale3_d.png"
-hash = "4d69493a2461de9aad20152fa47017309d481883188b8d99b8fb12de1b95e625"
+hash = "a6e1d52b6bd8e055896a236b1c39baca6a0058901a87454424a0667aecc0d876"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/childmale3_w.png"
-hash = "fe989cc5ec2e9654d65af6187cf7bacd1685ac15b68fb8606dce80e4cd5930b1"
+hash = "930c74985e669732c1191e4edc236d46fd2714384610dede35c3459d5312d43a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenfemale1_a.png"
-hash = "e9a4477e1ff15f1312ef6a4a716ce8ba4e66a7fc59fd20744aa01d51e85df2ab"
+hash = "384b1ddf1647fcee69b88c2f20d5806e4a7e3023957447d5d326bb594e291297"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenfemale1_b.png"
-hash = "fcf2b267ea73c5c7fe5e661fdedae36b7420855842a0b05d8c35c1fc5e69593d"
+hash = "2492d88121e7bc3866fdfcf3a0daad023ee384b3a748085c98cd08f34d2a1337"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenfemale1_d.png"
-hash = "ebbd630fc12e0f628063243980100b0dfae83bda6283a296c8272a4359852b43"
+hash = "f7133cf4536ab70c71896ba66afc804190cd721a0c768d5093e0c7c7f1bdc589"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenfemale1_w.png"
-hash = "9f8626be4a734597fe6eb27d06d1531c02b921da02cc6eade5b9c4a043ffff67"
+hash = "56b2e676db43842bee4677410b82908fb0ad2e0a407caa7f43a5f18b7a75a23f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenfemale2_a.png"
-hash = "e9a4477e1ff15f1312ef6a4a716ce8ba4e66a7fc59fd20744aa01d51e85df2ab"
+hash = "384b1ddf1647fcee69b88c2f20d5806e4a7e3023957447d5d326bb594e291297"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenfemale2_b.png"
-hash = "fcf2b267ea73c5c7fe5e661fdedae36b7420855842a0b05d8c35c1fc5e69593d"
+hash = "2492d88121e7bc3866fdfcf3a0daad023ee384b3a748085c98cd08f34d2a1337"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenfemale2_d.png"
-hash = "ebbd630fc12e0f628063243980100b0dfae83bda6283a296c8272a4359852b43"
+hash = "f7133cf4536ab70c71896ba66afc804190cd721a0c768d5093e0c7c7f1bdc589"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenfemale2_w.png"
-hash = "9f8626be4a734597fe6eb27d06d1531c02b921da02cc6eade5b9c4a043ffff67"
+hash = "56b2e676db43842bee4677410b82908fb0ad2e0a407caa7f43a5f18b7a75a23f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenfemale3_a.png"
-hash = "e9a4477e1ff15f1312ef6a4a716ce8ba4e66a7fc59fd20744aa01d51e85df2ab"
+hash = "384b1ddf1647fcee69b88c2f20d5806e4a7e3023957447d5d326bb594e291297"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenfemale3_b.png"
-hash = "fcf2b267ea73c5c7fe5e661fdedae36b7420855842a0b05d8c35c1fc5e69593d"
+hash = "2492d88121e7bc3866fdfcf3a0daad023ee384b3a748085c98cd08f34d2a1337"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenfemale3_d.png"
-hash = "ebbd630fc12e0f628063243980100b0dfae83bda6283a296c8272a4359852b43"
+hash = "f7133cf4536ab70c71896ba66afc804190cd721a0c768d5093e0c7c7f1bdc589"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenfemale3_w.png"
-hash = "9f8626be4a734597fe6eb27d06d1531c02b921da02cc6eade5b9c4a043ffff67"
+hash = "56b2e676db43842bee4677410b82908fb0ad2e0a407caa7f43a5f18b7a75a23f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenmale1_a.png"
-hash = "0724d6bd166a24130dcd5a3206a1e1118e8b69511ae467a5e0a0599bdc6ec977"
+hash = "ee8ae103d42c088f25ee45da07702302ed6a4eafac9b54966a5e760269f33165"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenmale1_b.png"
-hash = "386addb8ad3019502b7afcb98a709b5bb8b74549056f97fec3014e934645e657"
+hash = "08c31153375917a6af2bc8544bbc6a85c7ab11468fd4c5f16db032300edbc849"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenmale1_d.png"
-hash = "36f7deafeaf6adacfb1be33296737bcec4d74d768e6def8dce1ea3d29587424e"
+hash = "30e685fe34bee34e732f4deedc9f269aba03a173e2ee5ea7554e6d3ca3539ef1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenmale1_w.png"
-hash = "84079882694a3d1169da400baf31e9c07bd393c3788606d74d9f03422491051c"
+hash = "5a174bd1b0170fc7e9fe47fbc08eb81bb9f95021948d92f269147e97d6ff303f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenmale2_a.png"
-hash = "0724d6bd166a24130dcd5a3206a1e1118e8b69511ae467a5e0a0599bdc6ec977"
+hash = "ee8ae103d42c088f25ee45da07702302ed6a4eafac9b54966a5e760269f33165"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenmale2_b.png"
-hash = "386addb8ad3019502b7afcb98a709b5bb8b74549056f97fec3014e934645e657"
+hash = "08c31153375917a6af2bc8544bbc6a85c7ab11468fd4c5f16db032300edbc849"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenmale2_d.png"
-hash = "36f7deafeaf6adacfb1be33296737bcec4d74d768e6def8dce1ea3d29587424e"
+hash = "30e685fe34bee34e732f4deedc9f269aba03a173e2ee5ea7554e6d3ca3539ef1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenmale2_w.png"
-hash = "84079882694a3d1169da400baf31e9c07bd393c3788606d74d9f03422491051c"
+hash = "5a174bd1b0170fc7e9fe47fbc08eb81bb9f95021948d92f269147e97d6ff303f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenmale3_a.png"
-hash = "0724d6bd166a24130dcd5a3206a1e1118e8b69511ae467a5e0a0599bdc6ec977"
+hash = "ee8ae103d42c088f25ee45da07702302ed6a4eafac9b54966a5e760269f33165"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenmale3_b.png"
-hash = "386addb8ad3019502b7afcb98a709b5bb8b74549056f97fec3014e934645e657"
+hash = "08c31153375917a6af2bc8544bbc6a85c7ab11468fd4c5f16db032300edbc849"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenmale3_d.png"
-hash = "36f7deafeaf6adacfb1be33296737bcec4d74d768e6def8dce1ea3d29587424e"
+hash = "30e685fe34bee34e732f4deedc9f269aba03a173e2ee5ea7554e6d3ca3539ef1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/citizenmale3_w.png"
-hash = "84079882694a3d1169da400baf31e9c07bd393c3788606d74d9f03422491051c"
+hash = "5a174bd1b0170fc7e9fe47fbc08eb81bb9f95021948d92f269147e97d6ff303f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/composterfemale1_a.png"
-hash = "9e64bdcba48f789be86459e10b092172c30fecf40fa804ce93d9119037b7b822"
+hash = "d4b110925265c46a4c471ddd4c335175c149729dcc60e0057ed3db8985b65539"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/composterfemale1_b.png"
-hash = "2915f01ebfe17a536bb2daaf5d02d787d6af3026d56b3a3fd607127855367ca6"
+hash = "02e65273328963f68fa8474abfa693076d9d6a8e19498d47cf2a01a4dee15648"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/composterfemale1_d.png"
-hash = "0b4f7666b00ae30f8a847470c3a084d80bbb87f963d7e1daff6161c4f0314e51"
+hash = "5d0f6d3e36d5894dec5b846b444edc67303bd31e017befcb09e4c02575ede480"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/composterfemale1_w.png"
-hash = "ae4cd0b642bc9f5ea06f84806fc76e70e8c772fc83a82bb6f3bad4b0270895c5"
+hash = "a4b6e507ebc5485cb7e83d105c0af9cd569223fe6479f5c8e2e62a7e7449ec69"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/compostermale1_a.png"
-hash = "cf6860162dd864238a328e2de9cc0fbea43502eb2a5f1c98635523d7de445da8"
+hash = "591f95b20e38d655b8466813ca921aefe30ddcfda94818d23e3b0dc886af4975"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/compostermale1_b.png"
-hash = "df21bdca5b3d66925b8f1392d09098a9f29f3784fe994dbe6dfc0e9f74f2b4f1"
+hash = "47cdfd4b3e778e6f980fb6d78a1505ccdc0a8c354e32a9849c0d55847b736829"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/compostermale1_d.png"
-hash = "c4296d09882b0a08c4ae8b1c214fd0bc12bbe3a46587879430325dd015ec5a7e"
+hash = "fe1c6bf8f607dc23b5352918856b7c4ab452573feab0e38202f018b44fb3646e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/compostermale1_w.png"
-hash = "e594c2f744c73f894c590aea7f714ff409ad561eccafe2c27617ea6e06fd919a"
+hash = "be4079d3dd448db1cfceecc4808cb9197728cbaee1b33b7665e4a93a6e1e4a83"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/concretemixerfemale1_a.png"
-hash = "4a098a1811f333b8028b9c1911ffc6430bd5cf969f8701b0c1fb54912fdea4ad"
+hash = "c02740bbdbacf7400e5b71fae9bd4680f51826543e76a7ddb48475d3f3b7fa9e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/concretemixerfemale1_b.png"
-hash = "3c8392ffd617e4e3929f98d707782e9d54d30a98d3ab4df8abe9c5e414f13e2a"
+hash = "5d25287e115befcccf79f992d5cb82c9ad915d70f991ee1475e73d2393a1ef00"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/concretemixerfemale1_d.png"
-hash = "345f7da6b76f78b3e6a5036d6ebdd303a67a6c73430a4aab2abd4da401b8dade"
+hash = "37bf82bef79f816e07324c710193c1e5cc12d5da04a85f27845e64c830734a1b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/concretemixerfemale1_w.png"
-hash = "5e1fc51e290253100af594a2b7d91f960228a608d4a2aa9021a013ae9af4416c"
+hash = "3b6232caadec576fef7df6b309f4c965f831ac29dc4fb9bb935cad8e2eb1ed4e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/concretemixermale1_a.png"
-hash = "558d6643729ffb8f69ee03d6fbc65f5d6b03457dca78f04fee417aecc4048933"
+hash = "4ecbf6a250c2a0b2ae3dac6491ed5b1394ddc99d9dc154920a819a8bac96fba0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/concretemixermale1_b.png"
-hash = "51a2c592b9d383c78411e92b21e4d2014ec053fcff2142ccdc53e4bd3fdad64d"
+hash = "9300d027b75f1db84486f7ba5f2deb3e075ad8bdb1e6362a4216ce670347dc6f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/concretemixermale1_d.png"
-hash = "d5a6e23e129ff9f81c71eeb75b4bfe88a05c700a3d573e3e0538a034d993362a"
+hash = "9c9b74236d1a681434670a39453255897e21f675754dcd9bb939758d67e583e1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/concretemixermale1_w.png"
-hash = "9eca3a3b443f6e94d85a870cbc6e394e9c3b01577fa2d35e88ec160da317f9ac"
+hash = "7c6d5077dd11bd95c78fde0c822aea184f08016060605f774508eb344ac9425c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cookfemale1_a.png"
-hash = "198c69909ed02d9638918e13fef8d3c9c75068af0392b2f74deb7a71b0985af3"
+hash = "2975de8f715759805c493e26c98c3c2107e31b83b745bccb6b9682690a33922c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cookfemale1_b.png"
-hash = "63bdd8df194acacca1f78482f83a80facac2e2fa828db9f5211deee9d4f3c781"
+hash = "831660de1beb8e4b80698e7bcabce0dac989cc789f1548271689f0d8eacf2e98"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cookfemale1_d.png"
-hash = "8b85e17fe340e2488e8779da1210c5b72c93d9e85201c3a27343b11f901eebff"
+hash = "d79c8b210ac35c06333a055e99b78159250105848430bfdfa4582a7baf7f4a9e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cookfemale1_w.png"
-hash = "dd5043552da3798a326bc44a70c8fc10487f66322d4069bd803e48246801a6e4"
+hash = "031e8ed58156b17e7c9fa33e6ac81196ea7817118ab15f616a8b59edf93f736b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cookmale1_a.png"
-hash = "d11dc49fbfa13fb07e9293a6a0b2b09ca3c5dcca97445d64376f830bfa485b98"
+hash = "e7fdb51bf210c2942f7cf9d1859018b2c6876edfcf3b7a473e12dac22efd994b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cookmale1_b.png"
-hash = "4115f113688396c62a61d49197c18e3858f7696fffd2034351251b07147838e6"
+hash = "51e1f7af7f9b1d8b34f210ea9fe201af5136709e4ca224f1c9e82146a5b75828"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cookmale1_d.png"
-hash = "05fbb2eaafaa84e29409774a6eff06c5fb22b512f170add1ad8115b23c5196e7"
+hash = "f308b1ee9455fd3adb97991ff6de72602c92f1b96af4cbddc1cd92af66cc7370"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cookmale1_w.png"
-hash = "fcda3c05bb392fb699aa0861670567d69282bc5f01cccf26dd02c99525d4586e"
+hash = "c2511f528fe4e24726b12d1bc80de348af3d9beedfae98990969f2b44ee481a6"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/courierfemale1_a.png"
-hash = "5b4b35a6d0084893634aebae2e04ccf79c17fd6e12fe2c83133d32b2a9923d05"
+hash = "6618c813c96eb67b4eaf468e96445ab8638523c7d904bfac849c2a0bef681d33"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/courierfemale1_b.png"
-hash = "60fda76e0a701a9926163e8c202283945d473a4ccf29eeae5102e4648ff7c059"
+hash = "fe0f14cd55dbbc4472e204204c965f8f4b5262cb6c10b67a8d12645bfc815dd0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/courierfemale1_d.png"
-hash = "c9c4a590061c6ef5b78f9c29fdc71c74261f20947003046d35c330be342082b3"
+hash = "6ab613582c2bd5abf22c7c1b8b8709eb2ef62650d0d7393b81d25c02f6f8ca29"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/courierfemale1_w.png"
-hash = "fef8c840f60f39e4bbcb951d6b55f17d52ea3469b3712378febfe78f424bc489"
+hash = "fa073febb653a92a6e52871d5265e234e32c88cc8220d27ee3be6fb9cc34d56a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/couriermale1_a.png"
-hash = "fbb2679788afa2e8ec9f02946620f3417b8923499411fa5979311d1e9357b6e7"
+hash = "ca4c925fa7645a8947e5fdd354a6a46cf1c466df4da16fbd516ec958b23f4010"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/couriermale1_b.png"
-hash = "e3b9a8f6a703093fd13e8436e6b896fde820704d8c8345602f0eeba6eae4b845"
+hash = "20ded27bb49b2f8bc792ea40aae41a5a51ae5dad31a7db526e6ca96e06e24744"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/couriermale1_d.png"
-hash = "657e1ed835bd7f53a10a0fa43095a4b369ce13a7ec7cf34a3d4f3e3fff64863a"
+hash = "0f693240a0048f2969ee2b6950e72826c5408c0f9f6a72dce93d344d8e4a28be"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/couriermale1_w.png"
-hash = "969cff7cb6dfffc527e57f447506b71e3ef55a97e7baf05d94bef1846495aba9"
+hash = "9a38d6b9faacf310454bd933274681daa2b754d4c49d81952a9432c81a1f582f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cowfarmerfemale1_a.png"
-hash = "f72b0971c74e6fa6fea9a45499805da4e7514c0488c5957570b868e21a9c315f"
+hash = "8e5de11f90d35047e2b17498e64c8cf8c91b84e83686afaad284d6552905f792"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cowfarmerfemale1_b.png"
-hash = "6033803df9aef101cadd0a02903c4a16a3486dba2d4deb4c10604c925d9f8f28"
+hash = "9f2bda861166064c174b5269422db3a3b290db4f966ab0fe1f2627581070ecec"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cowfarmerfemale1_d.png"
-hash = "06c196ecbc14cfe1f1a76f2f76e373c9479ee49ec0472d995dd42c0e8283c743"
+hash = "766eb3e13e437a1173fbd65a433009f3d50f8f3c6229c3b001064765e22c511b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cowfarmerfemale1_w.png"
-hash = "17b3db9cf79c4dee8b18727227176f08b6d5594ded94242fd286c873417a49c1"
+hash = "76f1efd26b5cff29dc4973f7d046954cfd0f5f19b7bd9121522bf1a30d7f8775"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cowfarmermale1_a.png"
-hash = "8397cbc2014027a1e0046e644af880b9a2b5719ce4c74b74e868eb1fb8dd58db"
+hash = "2beac9a42ad905797736cd689d513ccbfe67b232005e166d496db4165494d538"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cowfarmermale1_b.png"
-hash = "a5902c5711b029c85194fc7172f7ab3fad1f087db17bf81b4d3309f0c41b8c9a"
+hash = "cf12fdca7e9806f2d8ed362bb3e083803d566a27460095d2ba8b7009c82fa021"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cowfarmermale1_d.png"
-hash = "c107bec23fedb2b2289bc12271ff1c139947e4cc58fc4f1d4e56845573f0b3f0"
+hash = "194dced59bc1fc6559be3fba937cf3debde5f1af729384b6ed1049a0ed13b832"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/cowfarmermale1_w.png"
-hash = "d502d273361423bd01659952e639f7e26a78be8d2ab0c81a8cc23c2ba67dcc46"
+hash = "46712524ff511647d6f5915e89f5139d1f5d722e74a94ce35ea71fe131d7ff63"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/crafterfemale1_a.png"
-hash = "4a098a1811f333b8028b9c1911ffc6430bd5cf969f8701b0c1fb54912fdea4ad"
+hash = "c02740bbdbacf7400e5b71fae9bd4680f51826543e76a7ddb48475d3f3b7fa9e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/crafterfemale1_b.png"
-hash = "3c8392ffd617e4e3929f98d707782e9d54d30a98d3ab4df8abe9c5e414f13e2a"
+hash = "5d25287e115befcccf79f992d5cb82c9ad915d70f991ee1475e73d2393a1ef00"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/crafterfemale1_d.png"
-hash = "345f7da6b76f78b3e6a5036d6ebdd303a67a6c73430a4aab2abd4da401b8dade"
+hash = "37bf82bef79f816e07324c710193c1e5cc12d5da04a85f27845e64c830734a1b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/crafterfemale1_w.png"
-hash = "5e1fc51e290253100af594a2b7d91f960228a608d4a2aa9021a013ae9af4416c"
+hash = "3b6232caadec576fef7df6b309f4c965f831ac29dc4fb9bb935cad8e2eb1ed4e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/craftermale1_a.png"
-hash = "558d6643729ffb8f69ee03d6fbc65f5d6b03457dca78f04fee417aecc4048933"
+hash = "4ecbf6a250c2a0b2ae3dac6491ed5b1394ddc99d9dc154920a819a8bac96fba0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/craftermale1_b.png"
-hash = "51a2c592b9d383c78411e92b21e4d2014ec053fcff2142ccdc53e4bd3fdad64d"
+hash = "9300d027b75f1db84486f7ba5f2deb3e075ad8bdb1e6362a4216ce670347dc6f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/craftermale1_d.png"
-hash = "d5a6e23e129ff9f81c71eeb75b4bfe88a05c700a3d573e3e0538a034d993362a"
+hash = "9c9b74236d1a681434670a39453255897e21f675754dcd9bb939758d67e583e1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/craftermale1_w.png"
-hash = "9eca3a3b443f6e94d85a870cbc6e394e9c3b01577fa2d35e88ec160da317f9ac"
+hash = "7c6d5077dd11bd95c78fde0c822aea184f08016060605f774508eb344ac9425c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/druidfemale1_a.png"
-hash = "41240eeccfaafbdc46b1f73e6e653ceff610cef713196603d0c495958a495be2"
+hash = "dc03bbaf17670990f4fc8c38aa152878a1aae2398605b75bdf2649f4d939fb49"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/druidfemale1_b.png"
-hash = "9c9ee27ce0a9a068d21dd5c43439380c8f13cbfbe256cdf62781f0f3b04e8337"
+hash = "4154b38829a77579096a7f6c0d8a4419b908e5e6cae02fa269fa7a53279bd4b0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/druidfemale1_d.png"
-hash = "21e53b7ddb369b04c52f9a43b6e210ef18e9cf900a207fb3249ace93ec84e7d7"
+hash = "5434d8da321c24297da508e1098577c681681fa8c000f06756d27f1aa6804cc7"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/druidfemale1_w.png"
-hash = "aa6016ee9520b17810b65b3d40f63d1b0e6f1e24936fea6157f1c196138fc60f"
+hash = "94a07daa7d620923cffbfc939f1302db950eaa3023ea02c4cc6a02e2c805c129"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/druidmale1_a.png"
-hash = "87aca59ab68a2b8c70abecc38d7d6a6df73ae53446ce0b2e099d691e05cd4355"
+hash = "c41205d693633348027a1a9c9335f0c822e2478a6e33671716b8439352429eb7"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/druidmale1_b.png"
-hash = "caf66793f0b73bbd37599e6fd798abdb0937ca050d3d8eff0a8b226ba67d2230"
+hash = "3f022b4433b5eb2c7d3e0577a4809ba03403c8fd8d7a2749eac24e439e04fd41"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/druidmale1_d.png"
-hash = "262c7ea19699d25e6fed4a22b916bc2869d4ee8b52240427b9e384a34762c263"
+hash = "5febcf4e21389fceff0717b13425b1d767b03e511ddded735db46f65944d8448"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/druidmale1_w.png"
-hash = "630d15738acd6be4b86c4f75cdb511b10b3b8fc2034d63b05a142ca94be5e312"
+hash = "3d2d7dfae83d2db6f125a03d3e8fe16f5ae09a7b9035fdc59df7b3ef3c51746f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/dyerfemale1_a.png"
-hash = "9e64bdcba48f789be86459e10b092172c30fecf40fa804ce93d9119037b7b822"
+hash = "d4b110925265c46a4c471ddd4c335175c149729dcc60e0057ed3db8985b65539"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/dyerfemale1_b.png"
-hash = "2915f01ebfe17a536bb2daaf5d02d787d6af3026d56b3a3fd607127855367ca6"
+hash = "02e65273328963f68fa8474abfa693076d9d6a8e19498d47cf2a01a4dee15648"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/dyerfemale1_d.png"
-hash = "0b4f7666b00ae30f8a847470c3a084d80bbb87f963d7e1daff6161c4f0314e51"
+hash = "5d0f6d3e36d5894dec5b846b444edc67303bd31e017befcb09e4c02575ede480"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/dyerfemale1_w.png"
-hash = "ae4cd0b642bc9f5ea06f84806fc76e70e8c772fc83a82bb6f3bad4b0270895c5"
+hash = "a4b6e507ebc5485cb7e83d105c0af9cd569223fe6479f5c8e2e62a7e7449ec69"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/dyermale1_a.png"
-hash = "cf6860162dd864238a328e2de9cc0fbea43502eb2a5f1c98635523d7de445da8"
+hash = "591f95b20e38d655b8466813ca921aefe30ddcfda94818d23e3b0dc886af4975"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/dyermale1_b.png"
-hash = "df21bdca5b3d66925b8f1392d09098a9f29f3784fe994dbe6dfc0e9f74f2b4f1"
+hash = "47cdfd4b3e778e6f980fb6d78a1505ccdc0a8c354e32a9849c0d55847b736829"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/dyermale1_d.png"
-hash = "c4296d09882b0a08c4ae8b1c214fd0bc12bbe3a46587879430325dd015ec5a7e"
+hash = "fe1c6bf8f607dc23b5352918856b7c4ab452573feab0e38202f018b44fb3646e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/dyermale1_w.png"
-hash = "e594c2f744c73f894c590aea7f714ff409ad561eccafe2c27617ea6e06fd919a"
+hash = "be4079d3dd448db1cfceecc4808cb9197728cbaee1b33b7665e4a93a6e1e4a83"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/enchanterfemale1_a.png"
-hash = "9e64bdcba48f789be86459e10b092172c30fecf40fa804ce93d9119037b7b822"
+hash = "d4b110925265c46a4c471ddd4c335175c149729dcc60e0057ed3db8985b65539"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/enchanterfemale1_b.png"
-hash = "2915f01ebfe17a536bb2daaf5d02d787d6af3026d56b3a3fd607127855367ca6"
+hash = "02e65273328963f68fa8474abfa693076d9d6a8e19498d47cf2a01a4dee15648"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/enchanterfemale1_d.png"
-hash = "0b4f7666b00ae30f8a847470c3a084d80bbb87f963d7e1daff6161c4f0314e51"
+hash = "5d0f6d3e36d5894dec5b846b444edc67303bd31e017befcb09e4c02575ede480"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/enchanterfemale1_w.png"
-hash = "ae4cd0b642bc9f5ea06f84806fc76e70e8c772fc83a82bb6f3bad4b0270895c5"
+hash = "a4b6e507ebc5485cb7e83d105c0af9cd569223fe6479f5c8e2e62a7e7449ec69"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/enchantermale1_a.png"
-hash = "cf6860162dd864238a328e2de9cc0fbea43502eb2a5f1c98635523d7de445da8"
+hash = "591f95b20e38d655b8466813ca921aefe30ddcfda94818d23e3b0dc886af4975"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/enchantermale1_b.png"
-hash = "df21bdca5b3d66925b8f1392d09098a9f29f3784fe994dbe6dfc0e9f74f2b4f1"
+hash = "47cdfd4b3e778e6f980fb6d78a1505ccdc0a8c354e32a9849c0d55847b736829"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/enchantermale1_d.png"
-hash = "c4296d09882b0a08c4ae8b1c214fd0bc12bbe3a46587879430325dd015ec5a7e"
+hash = "fe1c6bf8f607dc23b5352918856b7c4ab452573feab0e38202f018b44fb3646e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/enchantermale1_w.png"
-hash = "e594c2f744c73f894c590aea7f714ff409ad561eccafe2c27617ea6e06fd919a"
+hash = "be4079d3dd448db1cfceecc4808cb9197728cbaee1b33b7665e4a93a6e1e4a83"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/farmerfemale1_a.png"
-hash = "f72b0971c74e6fa6fea9a45499805da4e7514c0488c5957570b868e21a9c315f"
+hash = "8e5de11f90d35047e2b17498e64c8cf8c91b84e83686afaad284d6552905f792"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/farmerfemale1_b.png"
-hash = "6033803df9aef101cadd0a02903c4a16a3486dba2d4deb4c10604c925d9f8f28"
+hash = "9f2bda861166064c174b5269422db3a3b290db4f966ab0fe1f2627581070ecec"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/farmerfemale1_d.png"
-hash = "06c196ecbc14cfe1f1a76f2f76e373c9479ee49ec0472d995dd42c0e8283c743"
+hash = "766eb3e13e437a1173fbd65a433009f3d50f8f3c6229c3b001064765e22c511b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/farmerfemale1_w.png"
-hash = "17b3db9cf79c4dee8b18727227176f08b6d5594ded94242fd286c873417a49c1"
+hash = "76f1efd26b5cff29dc4973f7d046954cfd0f5f19b7bd9121522bf1a30d7f8775"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/farmermale1_a.png"
-hash = "8397cbc2014027a1e0046e644af880b9a2b5719ce4c74b74e868eb1fb8dd58db"
+hash = "2beac9a42ad905797736cd689d513ccbfe67b232005e166d496db4165494d538"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/farmermale1_b.png"
-hash = "a5902c5711b029c85194fc7172f7ab3fad1f087db17bf81b4d3309f0c41b8c9a"
+hash = "cf12fdca7e9806f2d8ed362bb3e083803d566a27460095d2ba8b7009c82fa021"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/farmermale1_d.png"
-hash = "c107bec23fedb2b2289bc12271ff1c139947e4cc58fc4f1d4e56845573f0b3f0"
+hash = "194dced59bc1fc6559be3fba937cf3debde5f1af729384b6ed1049a0ed13b832"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/farmermale1_w.png"
-hash = "d502d273361423bd01659952e639f7e26a78be8d2ab0c81a8cc23c2ba67dcc46"
+hash = "46712524ff511647d6f5915e89f5139d1f5d722e74a94ce35ea71fe131d7ff63"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fishermanfemale1_a.png"
-hash = "f72b0971c74e6fa6fea9a45499805da4e7514c0488c5957570b868e21a9c315f"
+hash = "8e5de11f90d35047e2b17498e64c8cf8c91b84e83686afaad284d6552905f792"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fishermanfemale1_b.png"
-hash = "6033803df9aef101cadd0a02903c4a16a3486dba2d4deb4c10604c925d9f8f28"
+hash = "9f2bda861166064c174b5269422db3a3b290db4f966ab0fe1f2627581070ecec"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fishermanfemale1_d.png"
-hash = "06c196ecbc14cfe1f1a76f2f76e373c9479ee49ec0472d995dd42c0e8283c743"
+hash = "766eb3e13e437a1173fbd65a433009f3d50f8f3c6229c3b001064765e22c511b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fishermanfemale1_w.png"
-hash = "17b3db9cf79c4dee8b18727227176f08b6d5594ded94242fd286c873417a49c1"
+hash = "76f1efd26b5cff29dc4973f7d046954cfd0f5f19b7bd9121522bf1a30d7f8775"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fishermanmale1_a.png"
-hash = "8397cbc2014027a1e0046e644af880b9a2b5719ce4c74b74e868eb1fb8dd58db"
+hash = "2beac9a42ad905797736cd689d513ccbfe67b232005e166d496db4165494d538"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fishermanmale1_b.png"
-hash = "a5902c5711b029c85194fc7172f7ab3fad1f087db17bf81b4d3309f0c41b8c9a"
+hash = "cf12fdca7e9806f2d8ed362bb3e083803d566a27460095d2ba8b7009c82fa021"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fishermanmale1_d.png"
-hash = "c107bec23fedb2b2289bc12271ff1c139947e4cc58fc4f1d4e56845573f0b3f0"
+hash = "194dced59bc1fc6559be3fba937cf3debde5f1af729384b6ed1049a0ed13b832"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fishermanmale1_w.png"
-hash = "d502d273361423bd01659952e639f7e26a78be8d2ab0c81a8cc23c2ba67dcc46"
+hash = "46712524ff511647d6f5915e89f5139d1f5d722e74a94ce35ea71fe131d7ff63"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fletcherfemale1_a.png"
-hash = "4a098a1811f333b8028b9c1911ffc6430bd5cf969f8701b0c1fb54912fdea4ad"
+hash = "c02740bbdbacf7400e5b71fae9bd4680f51826543e76a7ddb48475d3f3b7fa9e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fletcherfemale1_b.png"
-hash = "3c8392ffd617e4e3929f98d707782e9d54d30a98d3ab4df8abe9c5e414f13e2a"
+hash = "5d25287e115befcccf79f992d5cb82c9ad915d70f991ee1475e73d2393a1ef00"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fletcherfemale1_d.png"
-hash = "345f7da6b76f78b3e6a5036d6ebdd303a67a6c73430a4aab2abd4da401b8dade"
+hash = "37bf82bef79f816e07324c710193c1e5cc12d5da04a85f27845e64c830734a1b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fletcherfemale1_w.png"
-hash = "5e1fc51e290253100af594a2b7d91f960228a608d4a2aa9021a013ae9af4416c"
+hash = "3b6232caadec576fef7df6b309f4c965f831ac29dc4fb9bb935cad8e2eb1ed4e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fletchermale1_a.png"
-hash = "558d6643729ffb8f69ee03d6fbc65f5d6b03457dca78f04fee417aecc4048933"
+hash = "4ecbf6a250c2a0b2ae3dac6491ed5b1394ddc99d9dc154920a819a8bac96fba0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fletchermale1_b.png"
-hash = "51a2c592b9d383c78411e92b21e4d2014ec053fcff2142ccdc53e4bd3fdad64d"
+hash = "9300d027b75f1db84486f7ba5f2deb3e075ad8bdb1e6362a4216ce670347dc6f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fletchermale1_d.png"
-hash = "d5a6e23e129ff9f81c71eeb75b4bfe88a05c700a3d573e3e0538a034d993362a"
+hash = "9c9b74236d1a681434670a39453255897e21f675754dcd9bb939758d67e583e1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/fletchermale1_w.png"
-hash = "9eca3a3b443f6e94d85a870cbc6e394e9c3b01577fa2d35e88ec160da317f9ac"
+hash = "7c6d5077dd11bd95c78fde0c822aea184f08016060605f774508eb344ac9425c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/floristfemale1_a.png"
-hash = "f72b0971c74e6fa6fea9a45499805da4e7514c0488c5957570b868e21a9c315f"
+hash = "8e5de11f90d35047e2b17498e64c8cf8c91b84e83686afaad284d6552905f792"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/floristfemale1_b.png"
-hash = "6033803df9aef101cadd0a02903c4a16a3486dba2d4deb4c10604c925d9f8f28"
+hash = "9f2bda861166064c174b5269422db3a3b290db4f966ab0fe1f2627581070ecec"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/floristfemale1_d.png"
-hash = "06c196ecbc14cfe1f1a76f2f76e373c9479ee49ec0472d995dd42c0e8283c743"
+hash = "766eb3e13e437a1173fbd65a433009f3d50f8f3c6229c3b001064765e22c511b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/floristfemale1_w.png"
-hash = "17b3db9cf79c4dee8b18727227176f08b6d5594ded94242fd286c873417a49c1"
+hash = "76f1efd26b5cff29dc4973f7d046954cfd0f5f19b7bd9121522bf1a30d7f8775"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/floristmale1_a.png"
-hash = "8397cbc2014027a1e0046e644af880b9a2b5719ce4c74b74e868eb1fb8dd58db"
+hash = "2beac9a42ad905797736cd689d513ccbfe67b232005e166d496db4165494d538"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/floristmale1_b.png"
-hash = "a5902c5711b029c85194fc7172f7ab3fad1f087db17bf81b4d3309f0c41b8c9a"
+hash = "cf12fdca7e9806f2d8ed362bb3e083803d566a27460095d2ba8b7009c82fa021"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/floristmale1_d.png"
-hash = "c107bec23fedb2b2289bc12271ff1c139947e4cc58fc4f1d4e56845573f0b3f0"
+hash = "194dced59bc1fc6559be3fba937cf3debde5f1af729384b6ed1049a0ed13b832"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/floristmale1_w.png"
-hash = "d502d273361423bd01659952e639f7e26a78be8d2ab0c81a8cc23c2ba67dcc46"
+hash = "46712524ff511647d6f5915e89f5139d1f5d722e74a94ce35ea71fe131d7ff63"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/foresterfemale1_a.png"
-hash = "f72b0971c74e6fa6fea9a45499805da4e7514c0488c5957570b868e21a9c315f"
+hash = "8e5de11f90d35047e2b17498e64c8cf8c91b84e83686afaad284d6552905f792"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/foresterfemale1_b.png"
-hash = "6033803df9aef101cadd0a02903c4a16a3486dba2d4deb4c10604c925d9f8f28"
+hash = "9f2bda861166064c174b5269422db3a3b290db4f966ab0fe1f2627581070ecec"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/foresterfemale1_d.png"
-hash = "06c196ecbc14cfe1f1a76f2f76e373c9479ee49ec0472d995dd42c0e8283c743"
+hash = "766eb3e13e437a1173fbd65a433009f3d50f8f3c6229c3b001064765e22c511b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/foresterfemale1_w.png"
-hash = "17b3db9cf79c4dee8b18727227176f08b6d5594ded94242fd286c873417a49c1"
+hash = "76f1efd26b5cff29dc4973f7d046954cfd0f5f19b7bd9121522bf1a30d7f8775"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/forestermale1_a.png"
-hash = "8397cbc2014027a1e0046e644af880b9a2b5719ce4c74b74e868eb1fb8dd58db"
+hash = "2beac9a42ad905797736cd689d513ccbfe67b232005e166d496db4165494d538"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/forestermale1_b.png"
-hash = "a5902c5711b029c85194fc7172f7ab3fad1f087db17bf81b4d3309f0c41b8c9a"
+hash = "cf12fdca7e9806f2d8ed362bb3e083803d566a27460095d2ba8b7009c82fa021"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/forestermale1_d.png"
-hash = "c107bec23fedb2b2289bc12271ff1c139947e4cc58fc4f1d4e56845573f0b3f0"
+hash = "194dced59bc1fc6559be3fba937cf3debde5f1af729384b6ed1049a0ed13b832"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/forestermale1_w.png"
-hash = "d502d273361423bd01659952e639f7e26a78be8d2ab0c81a8cc23c2ba67dcc46"
+hash = "46712524ff511647d6f5915e89f5139d1f5d722e74a94ce35ea71fe131d7ff63"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/glassblowerfemale1_a.png"
-hash = "9e64bdcba48f789be86459e10b092172c30fecf40fa804ce93d9119037b7b822"
+hash = "d4b110925265c46a4c471ddd4c335175c149729dcc60e0057ed3db8985b65539"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/glassblowerfemale1_b.png"
-hash = "2915f01ebfe17a536bb2daaf5d02d787d6af3026d56b3a3fd607127855367ca6"
+hash = "02e65273328963f68fa8474abfa693076d9d6a8e19498d47cf2a01a4dee15648"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/glassblowerfemale1_d.png"
-hash = "0b4f7666b00ae30f8a847470c3a084d80bbb87f963d7e1daff6161c4f0314e51"
+hash = "5d0f6d3e36d5894dec5b846b444edc67303bd31e017befcb09e4c02575ede480"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/glassblowerfemale1_w.png"
-hash = "ae4cd0b642bc9f5ea06f84806fc76e70e8c772fc83a82bb6f3bad4b0270895c5"
+hash = "a4b6e507ebc5485cb7e83d105c0af9cd569223fe6479f5c8e2e62a7e7449ec69"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/glassblowermale1_a.png"
-hash = "cf6860162dd864238a328e2de9cc0fbea43502eb2a5f1c98635523d7de445da8"
+hash = "591f95b20e38d655b8466813ca921aefe30ddcfda94818d23e3b0dc886af4975"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/glassblowermale1_b.png"
-hash = "df21bdca5b3d66925b8f1392d09098a9f29f3784fe994dbe6dfc0e9f74f2b4f1"
+hash = "47cdfd4b3e778e6f980fb6d78a1505ccdc0a8c354e32a9849c0d55847b736829"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/glassblowermale1_d.png"
-hash = "c4296d09882b0a08c4ae8b1c214fd0bc12bbe3a46587879430325dd015ec5a7e"
+hash = "fe1c6bf8f607dc23b5352918856b7c4ab452573feab0e38202f018b44fb3646e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/glassblowermale1_w.png"
-hash = "e594c2f744c73f894c590aea7f714ff409ad561eccafe2c27617ea6e06fd919a"
+hash = "be4079d3dd448db1cfceecc4808cb9197728cbaee1b33b7665e4a93a6e1e4a83"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/healerfemale1_a.png"
-hash = "e5bfece9d2aa84c132268e9842ff2fdd9708a0b5396e1bd54ad12f2c8a7601c7"
+hash = "5adea37d9627f4f0fa8f9167cd71a75cb2acb66728f112e4b1bad80b077f5262"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/healerfemale1_b.png"
-hash = "61d3a14a2c6a3db0c73db26bcac855c0a6ca3076d312d629f871103214aea8c9"
+hash = "867dffaf5a072c06acd5645854b2e5f8c5093c5d0cbedf9af30a975108c3ab0d"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/healerfemale1_d.png"
-hash = "69db436d042ed29bf161b57b3852f3d772d7964944e1cc058180a7da616bfdef"
+hash = "737eb721164632f8919b2e2ebf41899499394bc06abafd3fccdd2398f62b842c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/healerfemale1_w.png"
-hash = "b01c2aa65d952fb70ecb2e7991fc8c521e19047e113dade8e83e046dbed0bc70"
+hash = "010dfecabc6cc6d91dc26515a7023c4324dd7c3bb0db1c34dbabcbc2aba126a4"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/healermale1_a.png"
-hash = "2cfd50115f177ed54d2e00bb6112a57cdf9ba4f4a932ceadf10eb3b2987ac3dc"
+hash = "a73c0522fad210880ef51dbd4f5d3ca325c852382d9818e36d51b6721c9a814c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/healermale1_b.png"
-hash = "e9b42ebb01f9d31f1cd3911796a51cd63f973579f6933be77efe7dd61ef51db6"
+hash = "9f2992cf285a18a40ab0ec151844596b55d27651b2236337b638617e7c52a67f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/healermale1_d.png"
-hash = "a7e91f70868d03351553eff727e40b77cca816cf7a9d38772c5c6189a68866f8"
+hash = "42b23ae4136716833c86befe533d39e42cc91826f8b732e3e855af08c5d3ea23"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/healermale1_w.png"
-hash = "700386fceadf54f69abd66addc36e591cf20a7e3ae6920f7581e2f67f4c2f302"
+hash = "2f3dd9bf730688239e20490db52dfba9947e6bc2eccaadd15da6f060fd885ec2"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/knightfemale1_a.png"
-hash = "41240eeccfaafbdc46b1f73e6e653ceff610cef713196603d0c495958a495be2"
+hash = "dc03bbaf17670990f4fc8c38aa152878a1aae2398605b75bdf2649f4d939fb49"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/knightfemale1_b.png"
-hash = "9c9ee27ce0a9a068d21dd5c43439380c8f13cbfbe256cdf62781f0f3b04e8337"
+hash = "4154b38829a77579096a7f6c0d8a4419b908e5e6cae02fa269fa7a53279bd4b0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/knightfemale1_d.png"
-hash = "21e53b7ddb369b04c52f9a43b6e210ef18e9cf900a207fb3249ace93ec84e7d7"
+hash = "5434d8da321c24297da508e1098577c681681fa8c000f06756d27f1aa6804cc7"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/knightfemale1_w.png"
-hash = "aa6016ee9520b17810b65b3d40f63d1b0e6f1e24936fea6157f1c196138fc60f"
+hash = "94a07daa7d620923cffbfc939f1302db950eaa3023ea02c4cc6a02e2c805c129"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/knightmale1_a.png"
-hash = "87aca59ab68a2b8c70abecc38d7d6a6df73ae53446ce0b2e099d691e05cd4355"
+hash = "c41205d693633348027a1a9c9335f0c822e2478a6e33671716b8439352429eb7"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/knightmale1_b.png"
-hash = "caf66793f0b73bbd37599e6fd798abdb0937ca050d3d8eff0a8b226ba67d2230"
+hash = "3f022b4433b5eb2c7d3e0577a4809ba03403c8fd8d7a2749eac24e439e04fd41"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/knightmale1_d.png"
-hash = "262c7ea19699d25e6fed4a22b916bc2869d4ee8b52240427b9e384a34762c263"
+hash = "5febcf4e21389fceff0717b13425b1d767b03e511ddded735db46f65944d8448"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/knightmale1_w.png"
-hash = "630d15738acd6be4b86c4f75cdb511b10b3b8fc2034d63b05a142ca94be5e312"
+hash = "3d2d7dfae83d2db6f125a03d3e8fe16f5ae09a7b9035fdc59df7b3ef3c51746f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/mechanistfemale1_a.png"
-hash = "9e64bdcba48f789be86459e10b092172c30fecf40fa804ce93d9119037b7b822"
+hash = "d4b110925265c46a4c471ddd4c335175c149729dcc60e0057ed3db8985b65539"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/mechanistfemale1_b.png"
-hash = "2915f01ebfe17a536bb2daaf5d02d787d6af3026d56b3a3fd607127855367ca6"
+hash = "02e65273328963f68fa8474abfa693076d9d6a8e19498d47cf2a01a4dee15648"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/mechanistfemale1_d.png"
-hash = "0b4f7666b00ae30f8a847470c3a084d80bbb87f963d7e1daff6161c4f0314e51"
+hash = "5d0f6d3e36d5894dec5b846b444edc67303bd31e017befcb09e4c02575ede480"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/mechanistfemale1_w.png"
-hash = "ae4cd0b642bc9f5ea06f84806fc76e70e8c772fc83a82bb6f3bad4b0270895c5"
+hash = "a4b6e507ebc5485cb7e83d105c0af9cd569223fe6479f5c8e2e62a7e7449ec69"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/mechanistmale1_a.png"
-hash = "cf6860162dd864238a328e2de9cc0fbea43502eb2a5f1c98635523d7de445da8"
+hash = "591f95b20e38d655b8466813ca921aefe30ddcfda94818d23e3b0dc886af4975"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/mechanistmale1_b.png"
-hash = "df21bdca5b3d66925b8f1392d09098a9f29f3784fe994dbe6dfc0e9f74f2b4f1"
+hash = "47cdfd4b3e778e6f980fb6d78a1505ccdc0a8c354e32a9849c0d55847b736829"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/mechanistmale1_d.png"
-hash = "c4296d09882b0a08c4ae8b1c214fd0bc12bbe3a46587879430325dd015ec5a7e"
+hash = "fe1c6bf8f607dc23b5352918856b7c4ab452573feab0e38202f018b44fb3646e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/mechanistmale1_w.png"
-hash = "e594c2f744c73f894c590aea7f714ff409ad561eccafe2c27617ea6e06fd919a"
+hash = "be4079d3dd448db1cfceecc4808cb9197728cbaee1b33b7665e4a93a6e1e4a83"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/minerfemale1_a.png"
-hash = "4a098a1811f333b8028b9c1911ffc6430bd5cf969f8701b0c1fb54912fdea4ad"
+hash = "c02740bbdbacf7400e5b71fae9bd4680f51826543e76a7ddb48475d3f3b7fa9e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/minerfemale1_b.png"
-hash = "3c8392ffd617e4e3929f98d707782e9d54d30a98d3ab4df8abe9c5e414f13e2a"
+hash = "5d25287e115befcccf79f992d5cb82c9ad915d70f991ee1475e73d2393a1ef00"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/minerfemale1_d.png"
-hash = "345f7da6b76f78b3e6a5036d6ebdd303a67a6c73430a4aab2abd4da401b8dade"
+hash = "37bf82bef79f816e07324c710193c1e5cc12d5da04a85f27845e64c830734a1b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/minerfemale1_w.png"
-hash = "5e1fc51e290253100af594a2b7d91f960228a608d4a2aa9021a013ae9af4416c"
+hash = "3b6232caadec576fef7df6b309f4c965f831ac29dc4fb9bb935cad8e2eb1ed4e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/minermale1_a.png"
-hash = "558d6643729ffb8f69ee03d6fbc65f5d6b03457dca78f04fee417aecc4048933"
+hash = "4ecbf6a250c2a0b2ae3dac6491ed5b1394ddc99d9dc154920a819a8bac96fba0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/minermale1_b.png"
-hash = "51a2c592b9d383c78411e92b21e4d2014ec053fcff2142ccdc53e4bd3fdad64d"
+hash = "9300d027b75f1db84486f7ba5f2deb3e075ad8bdb1e6362a4216ce670347dc6f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/minermale1_d.png"
-hash = "d5a6e23e129ff9f81c71eeb75b4bfe88a05c700a3d573e3e0538a034d993362a"
+hash = "9c9b74236d1a681434670a39453255897e21f675754dcd9bb939758d67e583e1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/minermale1_w.png"
-hash = "9eca3a3b443f6e94d85a870cbc6e394e9c3b01577fa2d35e88ec160da317f9ac"
+hash = "7c6d5077dd11bd95c78fde0c822aea184f08016060605f774508eb344ac9425c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherexplorerfemale1_a.png"
-hash = "4a098a1811f333b8028b9c1911ffc6430bd5cf969f8701b0c1fb54912fdea4ad"
+hash = "c02740bbdbacf7400e5b71fae9bd4680f51826543e76a7ddb48475d3f3b7fa9e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherexplorerfemale1_b.png"
-hash = "3c8392ffd617e4e3929f98d707782e9d54d30a98d3ab4df8abe9c5e414f13e2a"
+hash = "5d25287e115befcccf79f992d5cb82c9ad915d70f991ee1475e73d2393a1ef00"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherexplorerfemale1_d.png"
-hash = "345f7da6b76f78b3e6a5036d6ebdd303a67a6c73430a4aab2abd4da401b8dade"
+hash = "37bf82bef79f816e07324c710193c1e5cc12d5da04a85f27845e64c830734a1b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherexplorerfemale1_w.png"
-hash = "5e1fc51e290253100af594a2b7d91f960228a608d4a2aa9021a013ae9af4416c"
+hash = "3b6232caadec576fef7df6b309f4c965f831ac29dc4fb9bb935cad8e2eb1ed4e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherexplorermale1_a.png"
-hash = "558d6643729ffb8f69ee03d6fbc65f5d6b03457dca78f04fee417aecc4048933"
+hash = "4ecbf6a250c2a0b2ae3dac6491ed5b1394ddc99d9dc154920a819a8bac96fba0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherexplorermale1_b.png"
-hash = "51a2c592b9d383c78411e92b21e4d2014ec053fcff2142ccdc53e4bd3fdad64d"
+hash = "9300d027b75f1db84486f7ba5f2deb3e075ad8bdb1e6362a4216ce670347dc6f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherexplorermale1_d.png"
-hash = "d5a6e23e129ff9f81c71eeb75b4bfe88a05c700a3d573e3e0538a034d993362a"
+hash = "9c9b74236d1a681434670a39453255897e21f675754dcd9bb939758d67e583e1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherexplorermale1_w.png"
-hash = "9eca3a3b443f6e94d85a870cbc6e394e9c3b01577fa2d35e88ec160da317f9ac"
+hash = "7c6d5077dd11bd95c78fde0c822aea184f08016060605f774508eb344ac9425c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherworkerfemale1_a.png"
-hash = "4a098a1811f333b8028b9c1911ffc6430bd5cf969f8701b0c1fb54912fdea4ad"
+hash = "c02740bbdbacf7400e5b71fae9bd4680f51826543e76a7ddb48475d3f3b7fa9e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherworkerfemale1_b.png"
-hash = "3c8392ffd617e4e3929f98d707782e9d54d30a98d3ab4df8abe9c5e414f13e2a"
+hash = "5d25287e115befcccf79f992d5cb82c9ad915d70f991ee1475e73d2393a1ef00"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherworkerfemale1_d.png"
-hash = "345f7da6b76f78b3e6a5036d6ebdd303a67a6c73430a4aab2abd4da401b8dade"
+hash = "37bf82bef79f816e07324c710193c1e5cc12d5da04a85f27845e64c830734a1b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherworkerfemale1_w.png"
-hash = "5e1fc51e290253100af594a2b7d91f960228a608d4a2aa9021a013ae9af4416c"
+hash = "3b6232caadec576fef7df6b309f4c965f831ac29dc4fb9bb935cad8e2eb1ed4e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherworkermale1_a.png"
-hash = "558d6643729ffb8f69ee03d6fbc65f5d6b03457dca78f04fee417aecc4048933"
+hash = "4ecbf6a250c2a0b2ae3dac6491ed5b1394ddc99d9dc154920a819a8bac96fba0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherworkermale1_b.png"
-hash = "51a2c592b9d383c78411e92b21e4d2014ec053fcff2142ccdc53e4bd3fdad64d"
+hash = "9300d027b75f1db84486f7ba5f2deb3e075ad8bdb1e6362a4216ce670347dc6f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherworkermale1_d.png"
-hash = "d5a6e23e129ff9f81c71eeb75b4bfe88a05c700a3d573e3e0538a034d993362a"
+hash = "9c9b74236d1a681434670a39453255897e21f675754dcd9bb939758d67e583e1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/netherworkermale1_w.png"
-hash = "9eca3a3b443f6e94d85a870cbc6e394e9c3b01577fa2d35e88ec160da317f9ac"
+hash = "7c6d5077dd11bd95c78fde0c822aea184f08016060605f774508eb344ac9425c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblefemale1_a.png"
-hash = "066105efe1a27da77809a26663deefc31dc0b0d16e140ddc44c033b0485f3c1a"
+hash = "3dc800aaf7e5482d808ed0e4c1aa55bf78d1b47c4ef88823b1cc109ae269da62"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblefemale1_b.png"
-hash = "548acc74ac600f2e276d3d7ee9836860b7152c5c3f8acdb15e12b6b416cdbdef"
+hash = "7b7606799fe00ddd1dd8533edee7fdc6d950986a9323f264400caa36db4fddb0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblefemale1_d.png"
-hash = "cf19259cca2c7901d17af066f340956d699deed0008ff87495e71b2aeeb19bbc"
+hash = "202c006c0b7963017f38f0aa952b4e5c0ae035f8f03e4e259945cdd16c16b36e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblefemale1_w.png"
-hash = "d85ac6fadd238a90049a3ca1627895e10538e4fe1c4d190015ccba718f04c857"
+hash = "05800fcfd60cd37f2bc5907b63130945a06aae8e1eaa3fc8f36edb2138d971ac"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblefemale2_a.png"
-hash = "066105efe1a27da77809a26663deefc31dc0b0d16e140ddc44c033b0485f3c1a"
+hash = "3dc800aaf7e5482d808ed0e4c1aa55bf78d1b47c4ef88823b1cc109ae269da62"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblefemale2_b.png"
-hash = "548acc74ac600f2e276d3d7ee9836860b7152c5c3f8acdb15e12b6b416cdbdef"
+hash = "7b7606799fe00ddd1dd8533edee7fdc6d950986a9323f264400caa36db4fddb0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblefemale2_d.png"
-hash = "cf19259cca2c7901d17af066f340956d699deed0008ff87495e71b2aeeb19bbc"
+hash = "202c006c0b7963017f38f0aa952b4e5c0ae035f8f03e4e259945cdd16c16b36e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblefemale2_w.png"
-hash = "d85ac6fadd238a90049a3ca1627895e10538e4fe1c4d190015ccba718f04c857"
+hash = "05800fcfd60cd37f2bc5907b63130945a06aae8e1eaa3fc8f36edb2138d971ac"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblefemale3_a.png"
-hash = "066105efe1a27da77809a26663deefc31dc0b0d16e140ddc44c033b0485f3c1a"
+hash = "3dc800aaf7e5482d808ed0e4c1aa55bf78d1b47c4ef88823b1cc109ae269da62"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblefemale3_b.png"
-hash = "548acc74ac600f2e276d3d7ee9836860b7152c5c3f8acdb15e12b6b416cdbdef"
+hash = "7b7606799fe00ddd1dd8533edee7fdc6d950986a9323f264400caa36db4fddb0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblefemale3_d.png"
-hash = "cf19259cca2c7901d17af066f340956d699deed0008ff87495e71b2aeeb19bbc"
+hash = "202c006c0b7963017f38f0aa952b4e5c0ae035f8f03e4e259945cdd16c16b36e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblefemale3_w.png"
-hash = "d85ac6fadd238a90049a3ca1627895e10538e4fe1c4d190015ccba718f04c857"
+hash = "05800fcfd60cd37f2bc5907b63130945a06aae8e1eaa3fc8f36edb2138d971ac"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblemale1_a.png"
-hash = "40963307dfbe31adc96e38c9dd73efd5132e86c627d7e1bda5aba9f7d2d741ca"
+hash = "80010a2e6804fd9e0f0b0ea17f298e2fac6441f5c203205ed4f97cf962cb7221"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblemale1_b.png"
-hash = "11e55229177efb492212a2dd40f8b985a7b2fd83e7d733677fd909d565587026"
+hash = "62676ed11c5506f0644ee7ac8ffe99b83871e3252e52cf941b3071ec57ff0b09"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblemale1_d.png"
-hash = "9b860b43f3f72dc6b9a07aae38524e0f6b80f4f4cbf105be72074b27d0603870"
+hash = "a32e617938a14a8b2809dc0569e3889ae5dabed2d93e383b274f1f82f1972b7a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblemale1_w.png"
-hash = "409db08d980069550abeaa6bcbce0d25170d4e36d66055f0ced233f913a74769"
+hash = "f8a172b83c5fd5711ab6f003e01b61760dba2231a3429b074ce590ceb9370971"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblemale2_a.png"
-hash = "40963307dfbe31adc96e38c9dd73efd5132e86c627d7e1bda5aba9f7d2d741ca"
+hash = "80010a2e6804fd9e0f0b0ea17f298e2fac6441f5c203205ed4f97cf962cb7221"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblemale2_b.png"
-hash = "11e55229177efb492212a2dd40f8b985a7b2fd83e7d733677fd909d565587026"
+hash = "62676ed11c5506f0644ee7ac8ffe99b83871e3252e52cf941b3071ec57ff0b09"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblemale2_d.png"
-hash = "9b860b43f3f72dc6b9a07aae38524e0f6b80f4f4cbf105be72074b27d0603870"
+hash = "a32e617938a14a8b2809dc0569e3889ae5dabed2d93e383b274f1f82f1972b7a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblemale2_w.png"
-hash = "409db08d980069550abeaa6bcbce0d25170d4e36d66055f0ced233f913a74769"
+hash = "f8a172b83c5fd5711ab6f003e01b61760dba2231a3429b074ce590ceb9370971"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblemale3_a.png"
-hash = "40963307dfbe31adc96e38c9dd73efd5132e86c627d7e1bda5aba9f7d2d741ca"
+hash = "80010a2e6804fd9e0f0b0ea17f298e2fac6441f5c203205ed4f97cf962cb7221"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblemale3_b.png"
-hash = "11e55229177efb492212a2dd40f8b985a7b2fd83e7d733677fd909d565587026"
+hash = "62676ed11c5506f0644ee7ac8ffe99b83871e3252e52cf941b3071ec57ff0b09"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblemale3_d.png"
-hash = "9b860b43f3f72dc6b9a07aae38524e0f6b80f4f4cbf105be72074b27d0603870"
+hash = "a32e617938a14a8b2809dc0569e3889ae5dabed2d93e383b274f1f82f1972b7a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/noblemale3_w.png"
-hash = "409db08d980069550abeaa6bcbce0d25170d4e36d66055f0ced233f913a74769"
+hash = "f8a172b83c5fd5711ab6f003e01b61760dba2231a3429b074ce590ceb9370971"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/pigfarmerfemale1_a.png"
-hash = "f72b0971c74e6fa6fea9a45499805da4e7514c0488c5957570b868e21a9c315f"
+hash = "8e5de11f90d35047e2b17498e64c8cf8c91b84e83686afaad284d6552905f792"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/pigfarmerfemale1_b.png"
-hash = "6033803df9aef101cadd0a02903c4a16a3486dba2d4deb4c10604c925d9f8f28"
+hash = "9f2bda861166064c174b5269422db3a3b290db4f966ab0fe1f2627581070ecec"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/pigfarmerfemale1_d.png"
-hash = "06c196ecbc14cfe1f1a76f2f76e373c9479ee49ec0472d995dd42c0e8283c743"
+hash = "766eb3e13e437a1173fbd65a433009f3d50f8f3c6229c3b001064765e22c511b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/pigfarmerfemale1_w.png"
-hash = "17b3db9cf79c4dee8b18727227176f08b6d5594ded94242fd286c873417a49c1"
+hash = "76f1efd26b5cff29dc4973f7d046954cfd0f5f19b7bd9121522bf1a30d7f8775"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/pigfarmermale1_a.png"
-hash = "8397cbc2014027a1e0046e644af880b9a2b5719ce4c74b74e868eb1fb8dd58db"
+hash = "2beac9a42ad905797736cd689d513ccbfe67b232005e166d496db4165494d538"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/pigfarmermale1_b.png"
-hash = "a5902c5711b029c85194fc7172f7ab3fad1f087db17bf81b4d3309f0c41b8c9a"
+hash = "cf12fdca7e9806f2d8ed362bb3e083803d566a27460095d2ba8b7009c82fa021"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/pigfarmermale1_d.png"
-hash = "c107bec23fedb2b2289bc12271ff1c139947e4cc58fc4f1d4e56845573f0b3f0"
+hash = "194dced59bc1fc6559be3fba937cf3debde5f1af729384b6ed1049a0ed13b832"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/pigfarmermale1_w.png"
-hash = "d502d273361423bd01659952e639f7e26a78be8d2ab0c81a8cc23c2ba67dcc46"
+hash = "46712524ff511647d6f5915e89f5139d1f5d722e74a94ce35ea71fe131d7ff63"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/planterfemale1_a.png"
-hash = "f72b0971c74e6fa6fea9a45499805da4e7514c0488c5957570b868e21a9c315f"
+hash = "8e5de11f90d35047e2b17498e64c8cf8c91b84e83686afaad284d6552905f792"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/planterfemale1_b.png"
-hash = "6033803df9aef101cadd0a02903c4a16a3486dba2d4deb4c10604c925d9f8f28"
+hash = "9f2bda861166064c174b5269422db3a3b290db4f966ab0fe1f2627581070ecec"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/planterfemale1_d.png"
-hash = "06c196ecbc14cfe1f1a76f2f76e373c9479ee49ec0472d995dd42c0e8283c743"
+hash = "766eb3e13e437a1173fbd65a433009f3d50f8f3c6229c3b001064765e22c511b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/planterfemale1_w.png"
-hash = "17b3db9cf79c4dee8b18727227176f08b6d5594ded94242fd286c873417a49c1"
+hash = "76f1efd26b5cff29dc4973f7d046954cfd0f5f19b7bd9121522bf1a30d7f8775"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/plantermale1_a.png"
-hash = "8397cbc2014027a1e0046e644af880b9a2b5719ce4c74b74e868eb1fb8dd58db"
+hash = "2beac9a42ad905797736cd689d513ccbfe67b232005e166d496db4165494d538"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/plantermale1_b.png"
-hash = "a5902c5711b029c85194fc7172f7ab3fad1f087db17bf81b4d3309f0c41b8c9a"
+hash = "cf12fdca7e9806f2d8ed362bb3e083803d566a27460095d2ba8b7009c82fa021"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/plantermale1_d.png"
-hash = "c107bec23fedb2b2289bc12271ff1c139947e4cc58fc4f1d4e56845573f0b3f0"
+hash = "194dced59bc1fc6559be3fba937cf3debde5f1af729384b6ed1049a0ed13b832"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/plantermale1_w.png"
-hash = "d502d273361423bd01659952e639f7e26a78be8d2ab0c81a8cc23c2ba67dcc46"
+hash = "46712524ff511647d6f5915e89f5139d1f5d722e74a94ce35ea71fe131d7ff63"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/rabbitherderfemale1_a.png"
-hash = "f72b0971c74e6fa6fea9a45499805da4e7514c0488c5957570b868e21a9c315f"
+hash = "8e5de11f90d35047e2b17498e64c8cf8c91b84e83686afaad284d6552905f792"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/rabbitherderfemale1_b.png"
-hash = "6033803df9aef101cadd0a02903c4a16a3486dba2d4deb4c10604c925d9f8f28"
+hash = "9f2bda861166064c174b5269422db3a3b290db4f966ab0fe1f2627581070ecec"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/rabbitherderfemale1_d.png"
-hash = "06c196ecbc14cfe1f1a76f2f76e373c9479ee49ec0472d995dd42c0e8283c743"
+hash = "766eb3e13e437a1173fbd65a433009f3d50f8f3c6229c3b001064765e22c511b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/rabbitherderfemale1_w.png"
-hash = "17b3db9cf79c4dee8b18727227176f08b6d5594ded94242fd286c873417a49c1"
+hash = "76f1efd26b5cff29dc4973f7d046954cfd0f5f19b7bd9121522bf1a30d7f8775"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/rabbitherdermale1_a.png"
-hash = "8397cbc2014027a1e0046e644af880b9a2b5719ce4c74b74e868eb1fb8dd58db"
+hash = "2beac9a42ad905797736cd689d513ccbfe67b232005e166d496db4165494d538"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/rabbitherdermale1_b.png"
-hash = "a5902c5711b029c85194fc7172f7ab3fad1f087db17bf81b4d3309f0c41b8c9a"
+hash = "cf12fdca7e9806f2d8ed362bb3e083803d566a27460095d2ba8b7009c82fa021"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/rabbitherdermale1_d.png"
-hash = "c107bec23fedb2b2289bc12271ff1c139947e4cc58fc4f1d4e56845573f0b3f0"
+hash = "194dced59bc1fc6559be3fba937cf3debde5f1af729384b6ed1049a0ed13b832"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/rabbitherdermale1_w.png"
-hash = "d502d273361423bd01659952e639f7e26a78be8d2ab0c81a8cc23c2ba67dcc46"
+hash = "46712524ff511647d6f5915e89f5139d1f5d722e74a94ce35ea71fe131d7ff63"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlerfemale1_a.png"
-hash = "e9a4477e1ff15f1312ef6a4a716ce8ba4e66a7fc59fd20744aa01d51e85df2ab"
+hash = "384b1ddf1647fcee69b88c2f20d5806e4a7e3023957447d5d326bb594e291297"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlerfemale1_b.png"
-hash = "fcf2b267ea73c5c7fe5e661fdedae36b7420855842a0b05d8c35c1fc5e69593d"
+hash = "2492d88121e7bc3866fdfcf3a0daad023ee384b3a748085c98cd08f34d2a1337"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlerfemale1_d.png"
-hash = "ebbd630fc12e0f628063243980100b0dfae83bda6283a296c8272a4359852b43"
+hash = "f7133cf4536ab70c71896ba66afc804190cd721a0c768d5093e0c7c7f1bdc589"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlerfemale1_w.png"
-hash = "9f8626be4a734597fe6eb27d06d1531c02b921da02cc6eade5b9c4a043ffff67"
+hash = "56b2e676db43842bee4677410b82908fb0ad2e0a407caa7f43a5f18b7a75a23f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlerfemale2_a.png"
-hash = "e9a4477e1ff15f1312ef6a4a716ce8ba4e66a7fc59fd20744aa01d51e85df2ab"
+hash = "384b1ddf1647fcee69b88c2f20d5806e4a7e3023957447d5d326bb594e291297"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlerfemale2_b.png"
-hash = "fcf2b267ea73c5c7fe5e661fdedae36b7420855842a0b05d8c35c1fc5e69593d"
+hash = "2492d88121e7bc3866fdfcf3a0daad023ee384b3a748085c98cd08f34d2a1337"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlerfemale2_d.png"
-hash = "ebbd630fc12e0f628063243980100b0dfae83bda6283a296c8272a4359852b43"
+hash = "f7133cf4536ab70c71896ba66afc804190cd721a0c768d5093e0c7c7f1bdc589"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlerfemale2_w.png"
-hash = "9f8626be4a734597fe6eb27d06d1531c02b921da02cc6eade5b9c4a043ffff67"
+hash = "56b2e676db43842bee4677410b82908fb0ad2e0a407caa7f43a5f18b7a75a23f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlerfemale3_a.png"
-hash = "e9a4477e1ff15f1312ef6a4a716ce8ba4e66a7fc59fd20744aa01d51e85df2ab"
+hash = "384b1ddf1647fcee69b88c2f20d5806e4a7e3023957447d5d326bb594e291297"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlerfemale3_b.png"
-hash = "fcf2b267ea73c5c7fe5e661fdedae36b7420855842a0b05d8c35c1fc5e69593d"
+hash = "2492d88121e7bc3866fdfcf3a0daad023ee384b3a748085c98cd08f34d2a1337"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlerfemale3_d.png"
-hash = "ebbd630fc12e0f628063243980100b0dfae83bda6283a296c8272a4359852b43"
+hash = "f7133cf4536ab70c71896ba66afc804190cd721a0c768d5093e0c7c7f1bdc589"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlerfemale3_w.png"
-hash = "9f8626be4a734597fe6eb27d06d1531c02b921da02cc6eade5b9c4a043ffff67"
+hash = "56b2e676db43842bee4677410b82908fb0ad2e0a407caa7f43a5f18b7a75a23f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlermale1_a.png"
-hash = "0724d6bd166a24130dcd5a3206a1e1118e8b69511ae467a5e0a0599bdc6ec977"
+hash = "ee8ae103d42c088f25ee45da07702302ed6a4eafac9b54966a5e760269f33165"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlermale1_b.png"
-hash = "386addb8ad3019502b7afcb98a709b5bb8b74549056f97fec3014e934645e657"
+hash = "08c31153375917a6af2bc8544bbc6a85c7ab11468fd4c5f16db032300edbc849"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlermale1_d.png"
-hash = "36f7deafeaf6adacfb1be33296737bcec4d74d768e6def8dce1ea3d29587424e"
+hash = "30e685fe34bee34e732f4deedc9f269aba03a173e2ee5ea7554e6d3ca3539ef1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlermale1_w.png"
-hash = "84079882694a3d1169da400baf31e9c07bd393c3788606d74d9f03422491051c"
+hash = "5a174bd1b0170fc7e9fe47fbc08eb81bb9f95021948d92f269147e97d6ff303f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlermale2_a.png"
-hash = "0724d6bd166a24130dcd5a3206a1e1118e8b69511ae467a5e0a0599bdc6ec977"
+hash = "ee8ae103d42c088f25ee45da07702302ed6a4eafac9b54966a5e760269f33165"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlermale2_b.png"
-hash = "386addb8ad3019502b7afcb98a709b5bb8b74549056f97fec3014e934645e657"
+hash = "08c31153375917a6af2bc8544bbc6a85c7ab11468fd4c5f16db032300edbc849"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlermale2_d.png"
-hash = "36f7deafeaf6adacfb1be33296737bcec4d74d768e6def8dce1ea3d29587424e"
+hash = "30e685fe34bee34e732f4deedc9f269aba03a173e2ee5ea7554e6d3ca3539ef1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlermale2_w.png"
-hash = "84079882694a3d1169da400baf31e9c07bd393c3788606d74d9f03422491051c"
+hash = "5a174bd1b0170fc7e9fe47fbc08eb81bb9f95021948d92f269147e97d6ff303f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlermale3_a.png"
-hash = "0724d6bd166a24130dcd5a3206a1e1118e8b69511ae467a5e0a0599bdc6ec977"
+hash = "ee8ae103d42c088f25ee45da07702302ed6a4eafac9b54966a5e760269f33165"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlermale3_b.png"
-hash = "386addb8ad3019502b7afcb98a709b5bb8b74549056f97fec3014e934645e657"
+hash = "08c31153375917a6af2bc8544bbc6a85c7ab11468fd4c5f16db032300edbc849"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlermale3_d.png"
-hash = "36f7deafeaf6adacfb1be33296737bcec4d74d768e6def8dce1ea3d29587424e"
+hash = "30e685fe34bee34e732f4deedc9f269aba03a173e2ee5ea7554e6d3ca3539ef1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/settlermale3_w.png"
-hash = "84079882694a3d1169da400baf31e9c07bd393c3788606d74d9f03422491051c"
+hash = "5a174bd1b0170fc7e9fe47fbc08eb81bb9f95021948d92f269147e97d6ff303f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/sheepfarmerfemale1_a.png"
-hash = "f72b0971c74e6fa6fea9a45499805da4e7514c0488c5957570b868e21a9c315f"
+hash = "8e5de11f90d35047e2b17498e64c8cf8c91b84e83686afaad284d6552905f792"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/sheepfarmerfemale1_b.png"
-hash = "6033803df9aef101cadd0a02903c4a16a3486dba2d4deb4c10604c925d9f8f28"
+hash = "9f2bda861166064c174b5269422db3a3b290db4f966ab0fe1f2627581070ecec"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/sheepfarmerfemale1_d.png"
-hash = "06c196ecbc14cfe1f1a76f2f76e373c9479ee49ec0472d995dd42c0e8283c743"
+hash = "766eb3e13e437a1173fbd65a433009f3d50f8f3c6229c3b001064765e22c511b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/sheepfarmerfemale1_w.png"
-hash = "17b3db9cf79c4dee8b18727227176f08b6d5594ded94242fd286c873417a49c1"
+hash = "76f1efd26b5cff29dc4973f7d046954cfd0f5f19b7bd9121522bf1a30d7f8775"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/sheepfarmermale1_a.png"
-hash = "8397cbc2014027a1e0046e644af880b9a2b5719ce4c74b74e868eb1fb8dd58db"
+hash = "2beac9a42ad905797736cd689d513ccbfe67b232005e166d496db4165494d538"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/sheepfarmermale1_b.png"
-hash = "a5902c5711b029c85194fc7172f7ab3fad1f087db17bf81b4d3309f0c41b8c9a"
+hash = "cf12fdca7e9806f2d8ed362bb3e083803d566a27460095d2ba8b7009c82fa021"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/sheepfarmermale1_d.png"
-hash = "c107bec23fedb2b2289bc12271ff1c139947e4cc58fc4f1d4e56845573f0b3f0"
+hash = "194dced59bc1fc6559be3fba937cf3debde5f1af729384b6ed1049a0ed13b832"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/sheepfarmermale1_w.png"
-hash = "d502d273361423bd01659952e639f7e26a78be8d2ab0c81a8cc23c2ba67dcc46"
+hash = "46712524ff511647d6f5915e89f5139d1f5d722e74a94ce35ea71fe131d7ff63"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/smelterfemale1_a.png"
-hash = "4a098a1811f333b8028b9c1911ffc6430bd5cf969f8701b0c1fb54912fdea4ad"
+hash = "c02740bbdbacf7400e5b71fae9bd4680f51826543e76a7ddb48475d3f3b7fa9e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/smelterfemale1_b.png"
-hash = "3c8392ffd617e4e3929f98d707782e9d54d30a98d3ab4df8abe9c5e414f13e2a"
+hash = "5d25287e115befcccf79f992d5cb82c9ad915d70f991ee1475e73d2393a1ef00"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/smelterfemale1_d.png"
-hash = "345f7da6b76f78b3e6a5036d6ebdd303a67a6c73430a4aab2abd4da401b8dade"
+hash = "37bf82bef79f816e07324c710193c1e5cc12d5da04a85f27845e64c830734a1b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/smelterfemale1_w.png"
-hash = "5e1fc51e290253100af594a2b7d91f960228a608d4a2aa9021a013ae9af4416c"
+hash = "3b6232caadec576fef7df6b309f4c965f831ac29dc4fb9bb935cad8e2eb1ed4e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/smeltermale1_a.png"
-hash = "558d6643729ffb8f69ee03d6fbc65f5d6b03457dca78f04fee417aecc4048933"
+hash = "4ecbf6a250c2a0b2ae3dac6491ed5b1394ddc99d9dc154920a819a8bac96fba0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/smeltermale1_b.png"
-hash = "51a2c592b9d383c78411e92b21e4d2014ec053fcff2142ccdc53e4bd3fdad64d"
+hash = "9300d027b75f1db84486f7ba5f2deb3e075ad8bdb1e6362a4216ce670347dc6f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/smeltermale1_d.png"
-hash = "d5a6e23e129ff9f81c71eeb75b4bfe88a05c700a3d573e3e0538a034d993362a"
+hash = "9c9b74236d1a681434670a39453255897e21f675754dcd9bb939758d67e583e1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/smeltermale1_w.png"
-hash = "9eca3a3b443f6e94d85a870cbc6e394e9c3b01577fa2d35e88ec160da317f9ac"
+hash = "7c6d5077dd11bd95c78fde0c822aea184f08016060605f774508eb344ac9425c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentfemale1_a.png"
-hash = "1ec30d71fddaee4bbb84b97a211389ac60ef467a6e62eaf0771fd04da49831ae"
+hash = "00ae059755652e81b93c0129be89772b503bd165fbb19a04a63db5263a4e85af"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentfemale1_b.png"
-hash = "3cc7c6d2a5925804ccd344af1711889f70a9df1effbde1b175f2131638f5a6c9"
+hash = "fa683e2d6e611b6af160a54b32531075fc356bace46edfe695ee8134d4f3fedc"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentfemale1_d.png"
-hash = "892dbdd0adf9116e35664a191a770e5c0fa6161d6712d99a20253c9ee0d4f5a1"
+hash = "294d217c4e6136cebdf7e6d58290c69516a0f56ade71b8b295cd17de7f83fe0b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentfemale1_w.png"
-hash = "bd8f05dd1f7383c371c8050bc9303451a93bb03f9a89e06ccf53dc8798f78108"
+hash = "bbaf6694d5e217495cd4b5d7baa292eee1ed9d8fc2fc2796dcad0a440c5d8a23"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentfemale2_a.png"
-hash = "1ec30d71fddaee4bbb84b97a211389ac60ef467a6e62eaf0771fd04da49831ae"
+hash = "00ae059755652e81b93c0129be89772b503bd165fbb19a04a63db5263a4e85af"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentfemale2_b.png"
-hash = "3cc7c6d2a5925804ccd344af1711889f70a9df1effbde1b175f2131638f5a6c9"
+hash = "fa683e2d6e611b6af160a54b32531075fc356bace46edfe695ee8134d4f3fedc"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentfemale2_d.png"
-hash = "892dbdd0adf9116e35664a191a770e5c0fa6161d6712d99a20253c9ee0d4f5a1"
+hash = "294d217c4e6136cebdf7e6d58290c69516a0f56ade71b8b295cd17de7f83fe0b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentfemale2_w.png"
-hash = "bd8f05dd1f7383c371c8050bc9303451a93bb03f9a89e06ccf53dc8798f78108"
+hash = "bbaf6694d5e217495cd4b5d7baa292eee1ed9d8fc2fc2796dcad0a440c5d8a23"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentfemale3_a.png"
-hash = "1ec30d71fddaee4bbb84b97a211389ac60ef467a6e62eaf0771fd04da49831ae"
+hash = "00ae059755652e81b93c0129be89772b503bd165fbb19a04a63db5263a4e85af"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentfemale3_b.png"
-hash = "3cc7c6d2a5925804ccd344af1711889f70a9df1effbde1b175f2131638f5a6c9"
+hash = "fa683e2d6e611b6af160a54b32531075fc356bace46edfe695ee8134d4f3fedc"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentfemale3_d.png"
-hash = "892dbdd0adf9116e35664a191a770e5c0fa6161d6712d99a20253c9ee0d4f5a1"
+hash = "294d217c4e6136cebdf7e6d58290c69516a0f56ade71b8b295cd17de7f83fe0b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentfemale3_w.png"
-hash = "bd8f05dd1f7383c371c8050bc9303451a93bb03f9a89e06ccf53dc8798f78108"
+hash = "bbaf6694d5e217495cd4b5d7baa292eee1ed9d8fc2fc2796dcad0a440c5d8a23"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentmale1_a.png"
-hash = "4eee31b1a463eea6e0484ce5268c2a002afac720d60cb37e038f7d922b227eca"
+hash = "d0b2448d8885dac9db210ae5089b51fdd26ed11288157c3c9b0bb5b24b895489"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentmale1_b.png"
-hash = "b5c259893bf9b025266431e442d57df3351d5b8167b10519eb082159e891eb1e"
+hash = "bf8e5ad1e78b05663a855b08cf58cbbde9181202583d08abcf666d21c77fe21b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentmale1_d.png"
-hash = "f144016b8eff3869e6180fdec19d5e71199ca7bfc6b3ad4b30d0040758a8dc37"
+hash = "85aeedfed03c6a7f57e69a0169dd84a9e727f3e2f278ec4c8c232bdbde6460e2"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentmale1_w.png"
-hash = "0bcfbde944843abcc72fa52e8bc809ee89e5b9942697d7c0f9b3b2fecd77441d"
+hash = "cd9be99d94bf2c392a7b50b414a8c2d7c75f7de3596b18d3583ddf6d64408fc5"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentmale2_a.png"
-hash = "4eee31b1a463eea6e0484ce5268c2a002afac720d60cb37e038f7d922b227eca"
+hash = "d0b2448d8885dac9db210ae5089b51fdd26ed11288157c3c9b0bb5b24b895489"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentmale2_b.png"
-hash = "b5c259893bf9b025266431e442d57df3351d5b8167b10519eb082159e891eb1e"
+hash = "bf8e5ad1e78b05663a855b08cf58cbbde9181202583d08abcf666d21c77fe21b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentmale2_d.png"
-hash = "f144016b8eff3869e6180fdec19d5e71199ca7bfc6b3ad4b30d0040758a8dc37"
+hash = "85aeedfed03c6a7f57e69a0169dd84a9e727f3e2f278ec4c8c232bdbde6460e2"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentmale2_w.png"
-hash = "0bcfbde944843abcc72fa52e8bc809ee89e5b9942697d7c0f9b3b2fecd77441d"
+hash = "cd9be99d94bf2c392a7b50b414a8c2d7c75f7de3596b18d3583ddf6d64408fc5"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentmale3_a.png"
-hash = "4eee31b1a463eea6e0484ce5268c2a002afac720d60cb37e038f7d922b227eca"
+hash = "d0b2448d8885dac9db210ae5089b51fdd26ed11288157c3c9b0bb5b24b895489"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentmale3_b.png"
-hash = "b5c259893bf9b025266431e442d57df3351d5b8167b10519eb082159e891eb1e"
+hash = "bf8e5ad1e78b05663a855b08cf58cbbde9181202583d08abcf666d21c77fe21b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentmale3_d.png"
-hash = "f144016b8eff3869e6180fdec19d5e71199ca7bfc6b3ad4b30d0040758a8dc37"
+hash = "85aeedfed03c6a7f57e69a0169dd84a9e727f3e2f278ec4c8c232bdbde6460e2"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/studentmale3_w.png"
-hash = "0bcfbde944843abcc72fa52e8bc809ee89e5b9942697d7c0f9b3b2fecd77441d"
+hash = "cd9be99d94bf2c392a7b50b414a8c2d7c75f7de3596b18d3583ddf6d64408fc5"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/teacherfemale1_a.png"
-hash = "1ec30d71fddaee4bbb84b97a211389ac60ef467a6e62eaf0771fd04da49831ae"
+hash = "00ae059755652e81b93c0129be89772b503bd165fbb19a04a63db5263a4e85af"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/teacherfemale1_b.png"
-hash = "3cc7c6d2a5925804ccd344af1711889f70a9df1effbde1b175f2131638f5a6c9"
+hash = "fa683e2d6e611b6af160a54b32531075fc356bace46edfe695ee8134d4f3fedc"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/teacherfemale1_d.png"
-hash = "892dbdd0adf9116e35664a191a770e5c0fa6161d6712d99a20253c9ee0d4f5a1"
+hash = "294d217c4e6136cebdf7e6d58290c69516a0f56ade71b8b295cd17de7f83fe0b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/teacherfemale1_w.png"
-hash = "bd8f05dd1f7383c371c8050bc9303451a93bb03f9a89e06ccf53dc8798f78108"
+hash = "bbaf6694d5e217495cd4b5d7baa292eee1ed9d8fc2fc2796dcad0a440c5d8a23"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/teachermale1_a.png"
-hash = "4eee31b1a463eea6e0484ce5268c2a002afac720d60cb37e038f7d922b227eca"
+hash = "d0b2448d8885dac9db210ae5089b51fdd26ed11288157c3c9b0bb5b24b895489"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/teachermale1_b.png"
-hash = "b5c259893bf9b025266431e442d57df3351d5b8167b10519eb082159e891eb1e"
+hash = "bf8e5ad1e78b05663a855b08cf58cbbde9181202583d08abcf666d21c77fe21b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/teachermale1_d.png"
-hash = "f144016b8eff3869e6180fdec19d5e71199ca7bfc6b3ad4b30d0040758a8dc37"
+hash = "85aeedfed03c6a7f57e69a0169dd84a9e727f3e2f278ec4c8c232bdbde6460e2"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/teachermale1_w.png"
-hash = "0bcfbde944843abcc72fa52e8bc809ee89e5b9942697d7c0f9b3b2fecd77441d"
+hash = "cd9be99d94bf2c392a7b50b414a8c2d7c75f7de3596b18d3583ddf6d64408fc5"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/undertakerfemale1_a.png"
-hash = "4a098a1811f333b8028b9c1911ffc6430bd5cf969f8701b0c1fb54912fdea4ad"
+hash = "c02740bbdbacf7400e5b71fae9bd4680f51826543e76a7ddb48475d3f3b7fa9e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/undertakerfemale1_b.png"
-hash = "3c8392ffd617e4e3929f98d707782e9d54d30a98d3ab4df8abe9c5e414f13e2a"
+hash = "5d25287e115befcccf79f992d5cb82c9ad915d70f991ee1475e73d2393a1ef00"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/undertakerfemale1_d.png"
-hash = "345f7da6b76f78b3e6a5036d6ebdd303a67a6c73430a4aab2abd4da401b8dade"
+hash = "37bf82bef79f816e07324c710193c1e5cc12d5da04a85f27845e64c830734a1b"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/undertakerfemale1_w.png"
-hash = "5e1fc51e290253100af594a2b7d91f960228a608d4a2aa9021a013ae9af4416c"
+hash = "3b6232caadec576fef7df6b309f4c965f831ac29dc4fb9bb935cad8e2eb1ed4e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/undertakermale1_a.png"
-hash = "558d6643729ffb8f69ee03d6fbc65f5d6b03457dca78f04fee417aecc4048933"
+hash = "4ecbf6a250c2a0b2ae3dac6491ed5b1394ddc99d9dc154920a819a8bac96fba0"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/undertakermale1_b.png"
-hash = "51a2c592b9d383c78411e92b21e4d2014ec053fcff2142ccdc53e4bd3fdad64d"
+hash = "9300d027b75f1db84486f7ba5f2deb3e075ad8bdb1e6362a4216ce670347dc6f"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/undertakermale1_d.png"
-hash = "d5a6e23e129ff9f81c71eeb75b4bfe88a05c700a3d573e3e0538a034d993362a"
+hash = "9c9b74236d1a681434670a39453255897e21f675754dcd9bb939758d67e583e1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremen/undertakermale1_w.png"
-hash = "9eca3a3b443f6e94d85a870cbc6e394e9c3b01577fa2d35e88ec160da317f9ac"
+hash = "7c6d5077dd11bd95c78fde0c822aea184f08016060605f774508eb344ac9425c"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/fremenwar/archermale1_a.png"
@@ -15438,7 +15438,7 @@ hash = "f27785a090d9f78c54733860db145f31d6420d065fb6adc4758e717a9bb1ab51"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/farokmale1.png"
-hash = "3cbc519730f5976fbe100c390d6dffd5f8cb52ff672d9716d0822ace971e4410"
+hash = "c6965b773a807a0b4ecb352d54a8c47ff002a64a620d38079a6f55765ad52bf4"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/fenringmale1.png"
@@ -15450,7 +15450,7 @@ hash = "e0b41e2947a2f567bbb4183052654646e54477708d7643658a296d201707d7ad"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/fremennaibmale1.png"
-hash = "c84122ca59dcd1436ed9a5baf975d80b0419b8dc6a4de2743a5cea9c7a192224"
+hash = "c38d2b05c51b35b84acadf70e16d9a5f0c82054fe3d90495af577a0cfc95fbd1"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/guildagentmale1.png"
@@ -15466,7 +15466,7 @@ hash = "e0b41e2947a2f567bbb4183052654646e54477708d7643658a296d201707d7ad"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/jamismale1.png"
-hash = "9f197a998c60be47dc1390a1711ee77372c473b1f3605512e9860302a79ac316"
+hash = "cf44a3da4fc8f894b929ae31fc25a1bb8ee11cd379095e1c1db2fef41cc98709"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/mentatmastermale1.png"
@@ -15486,7 +15486,7 @@ hash = "b671df99bd118d1b0d2db21620592bb38517cd8ace636cf332c42904d52c21aa"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/sandwatchermale1.png"
-hash = "dd35c4e5eed32f4fe3934cdaba664b16e8a4a80b022b23e58719e6f89a96b6eb"
+hash = "aea144e66b958e250aa2d41ddb6f1df2b16c77a470058facdfc9fdd2783254f8"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/sardaukarbasharmale1.png"
@@ -15518,7 +15518,7 @@ hash = "cd15eed9bea95fa40c863f86a12e978967bfac69b4ad5925cb465ddcde54f006"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/pnj/wormmastermale1.png"
-hash = "4b058c4166aabf32527b2b74d81aa97be21dbf93593a2663930365b7736198a7"
+hash = "0a041c0d6b71e784f657cbe32eb9ebff6ef2aa6f9164f3773d9adebd6baf9186"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/entity/citizen/salusa/convictmale1_a.png"
