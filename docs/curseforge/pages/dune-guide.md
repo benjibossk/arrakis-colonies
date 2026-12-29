@@ -1,6 +1,6 @@
 ![Dune - Guide Book](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/head_dune-guide.jpg)
 
-**The guide book of the Arrakis Colonies modpack, registered for Patchouli.**
+**This small mod registers the guide book of the Arrakis Colonies modpack; installed alone, the book is empty.**
 
 This is a very small data mod. It only registers the book: **the pages ship with the modpack**, so the book is empty if you install this file alone.
 

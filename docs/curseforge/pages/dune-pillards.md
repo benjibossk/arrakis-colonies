@@ -1,6 +1,6 @@
 ![Dune - House Outfits and Shields](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/head_dune-pillards.jpg)
 
-**House outfits, weapons, banners, colony building styles and Holtzman shields.**
+**Dress for your House: outfits with real relief, weapons, banners, a personal shield you switch on with a key, and eight building styles for MineColonies.**
 
 - Outfits with real relief for the Houses and the named characters, their weapons and banners, and sounds.
 - Eight MineColonies building styles: Atreides of Arrakis, Atreides of Caladan, Harkonnen, Corrino, Fremen, Smugglers, Bene Gesserit and Arrakeen of the Emperor.

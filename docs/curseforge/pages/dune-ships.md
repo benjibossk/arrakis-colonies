@@ -1,6 +1,6 @@
 ![Dune - Ships](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/head_dune-ships.jpg)
 
-**Walkable craft for Sable: ornithopters, a carryall, a harvester, a crawler and House frigates.**
+**Dune - Ships adds 19 ship designs with interiors you can walk through, from ornithopters to frigates, deployed from a kit and folded back.**
 
 - 19 ship designs, deployed from a kit and folded back. Each has an interior you can walk through.
 - A carryall can hook a harvester, lift it and carry it. A full delivery flight to a far port has not been tested.

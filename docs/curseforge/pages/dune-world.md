@@ -1,6 +1,6 @@
 ![Arrakis Colonies - World Data](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/head_dune-world.jpg)
 
-**Planet entries for Ad Astra and the team names used by Arrakis Colonies.**
+**This small data mod gives Ad Astra six planet entries and adds five teams for the Arrakis Colonies modpack; it does not contain the terrain.**
 
 This small data mod adds:
 

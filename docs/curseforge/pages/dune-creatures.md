@@ -1,6 +1,6 @@
 ![Dune - Creatures](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/head_dune-creatures.jpg)
 
-**Wildlife and fighters for the desert, ocean and city worlds of a Dune-inspired pack.**
+**Dune - Creatures adds 20 animals and 11 fighters inspired by the worlds of Dune, each with its own spawn egg.**
 
 - **20 animals:** Muad'Dib, desert fox, desert scorpion, sandtrout, cielago and messenger cielago, desert hawk, Caladan bull and sea bird, panther fish, Harkonnen war hound, foundry rat, smog crow, Kaitain peacock, park deer, Imperial lion, Laza tiger, moor goat, D-wolf and kulon.
 - **11 fighters:** Atreides, Harkonnen, Corrino and smuggler troopers, Harkonnen rifleman and overseer, Sardaukar, brigand and brigand rifleman, Fremen warrior and rifleman.

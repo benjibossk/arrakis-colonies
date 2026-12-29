@@ -1,6 +1,6 @@
 ![Dune - Sandworms](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/head_dune-worms.jpg)
 
-**A modified fork of Desert Behemoths: Sandworms! Giant worms that hunt by vibration.**
+**Giant sandworms hunt whatever shakes the sand: running, jumping and vehicles raise your worm sign, and a thumper calls one on purpose.**
 
 This is a **modified fork** of [Desert Behemoths: Sandworms!](https://www.curseforge.com/minecraft/mc-mods/desert-behemoths-sandworms) ([source](https://github.com/frozenhamburgers/desert-behemoths-sandworms)) by **JellyCarbonara / frozenhamburgers**, ported to NeoForge 1.21.1 under the same GPL-3.0 licence. All credit for the worm, its movement, models, textures and sounds goes to them. The original authors did not make and do not support this version: report its bugs to us.
 

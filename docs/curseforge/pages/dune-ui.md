@@ -1,6 +1,6 @@
 ![Dune - Interface](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/head_dune-ui.jpg)
 
-**The choice of a House, messages, conversations and a journal in the style of the desert.**
+**Dune - Interface is the interface of the Arrakis Colonies modpack: the choice of a House, message cards, conversation windows and a journal.**
 
 - A full-screen choice of a House on the first arrival.
 - Messages of the pack shown as cards, warnings and conversation windows, kept in a journal (key Z).
