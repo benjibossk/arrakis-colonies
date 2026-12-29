@@ -12534,5 +12534,6 @@
   "dune.f30.sign_unripe": "Este signo es de otra hermana. Su relato no ha madurado: por ahora solo su equipo puede invocarlo.",
   "dune.f30.sign_whisper": "Este signo es de otra hermana. Su relato se susurró: solo su equipo puede invocarlo.",
   "dune.f30.hauled_empty": "Sin aliento: la tripulación te subió con el cabo. A la campana ya no le quedaba aire.",
-  "dune.f30.hauled": "Sin aliento: la tripulación te subió con el cabo."
+  "dune.f30.hauled": "Sin aliento: la tripulación te subió con el cabo.",
+  "dune.f30.lsi.eaten": "El gusano se ha llevado a todos los contrabandistas antes de que vencierais a ninguno. La sala está vacía; la salida se abre."
 }

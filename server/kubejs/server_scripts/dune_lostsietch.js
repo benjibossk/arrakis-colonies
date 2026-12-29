@@ -13,7 +13,7 @@ const LSI_GROUND = /^(minecraft|create):(.*_)?(sand|sandstone|stone|terracotta|g
 const LSI_WORKED = /(smooth|cut|chiseled|polished|cobble|brick)/
 const LSI_SALT = /^minecraft:(smooth_quartz|white_concrete_powder)$/
 const LSI_RING = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5]
-const lsiMem = { geo: {}, foes: {}, asked: {}, busy: true }
+const lsiMem = { geo: {}, foes: {}, eaten: {}, asked: {}, busy: true }
 
 function lsiLoad(s) {
   let st = null
@@ -197,6 +197,7 @@ function lsiClear(s, st, run) {
 function lsiDismiss(num) {
   (lsiMem.foes[num] || []).forEach(en => { if (en.isAlive()) en.discard() })
   delete lsiMem.foes[num]
+  delete lsiMem.eaten[num]
 }
 function lsiSummon(s, run, at) {
   let mark = 'lsim' + Math.floor(Math.random() * 1e9), tags = `["lsifoe","lsi${run.num}","${LSI_SESSION}","${mark}"]`
@@ -217,11 +218,14 @@ function lsiFight(s, st, run) {
   let list = lsiMem.foes[run.num] || [], near = lsiHere(s, run).some(q => lsiInSite(run.site, q.x, q.z, 8))
   let dead = list.filter(en => !en.isAlive() && en.getHealth() <= 0).length
   run.fight -= dead
+  run.eaten = (run.eaten || 0) + (lsiMem.eaten[run.num] || 0)
+  delete lsiMem.eaten[run.num]
   list = list.filter(en => en.isAlive())
   lsiMem.foes[run.num] = list
   if (run.fight <= 0) {
     run.fight = 0
-    lsiSay(s, run, TR('lsi.cleared').color('green'))
+    // the whole band taken by the worm: the hall is theirs all the same, but nobody beat anybody
+    lsiSay(s, run, TR(run.eaten >= lsiFoeCount(run.n_team) ? 'f30.lsi.eaten' : 'lsi.cleared').color('green'))
     lsiOpen(s, run, LSI_PIECES.exit)
     lsiEnd(s, st, run)
     return
@@ -449,6 +453,16 @@ EntityEvents.spawned(LSI_FOE_BODY, e => {
   if (!tags.contains('lsifoe')) return
   if (lsiMem.coming && tags.contains(lsiMem.coming)) lsiMem.came = e.entity
   else e.cancel()
+})
+
+// which smugglers the worm took (its damage is 'worm'): counted apart from those the walkers beat
+EntityEvents.death(LSI_FOE_BODY, e => {
+  let tags = e.entity.getTags()
+  if (!tags.contains('lsifoe') || !tags.contains(LSI_SESSION) || String(e.source.getType()) != 'worm') return
+  tags.forEach(t => {
+    let num = String(t).match(/^lsi([0-9]+)$/)
+    if (num) lsiMem.eaten[num[1]] = (lsiMem.eaten[num[1]] || 0) + 1
+  })
 })
 
 ServerEvents.commandRegistry(e => {

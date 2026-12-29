@@ -27,6 +27,18 @@ t('dune.f30.hauled_empty', "Out of breath: the crew pulled you up on the line. T
 t('dune.f30.hauled', "Out of breath: the crew pulled you up on the line.|À bout de souffle : l'équipage vous a remonté au filin.|Außer Atem: Die Mannschaft hat dich an der Leine hochgezogen.|Sin aliento: la tripulación te subió con el cabo.|Senza fiato: l'equipaggio ti ha tirato su con la cima.|Sem fôlego: a tripulação puxou você pelo cabo.|Brak tchu: załoga wyciągnęła cię na linie.|Дыхание кончилось: команда вытянула вас на тросе.|息が切れた。船員が綱で引き上げた。|숨이 다해 선원들이 밧줄로 끌어올렸습니다.|气息耗尽：船员用绳索把你拉了上来。")
 
 
+t('dune.f30.lsi.eaten', "The worm took every smuggler before you beat one. The hall is empty; the way out opens.|"
+  "Le ver a pris tous les contrebandiers avant que vous en battiez un. La salle est vide ; la sortie s'ouvre.|"
+  "Der Wurm hat alle Schmuggler geholt, bevor ihr einen besiegt habt. Die Halle ist leer; der Ausgang geht auf.|"
+  "El gusano se ha llevado a todos los contrabandistas antes de que vencierais a ninguno. La sala está vacía; la salida se abre.|"
+  "Il verme ha preso tutti i contrabbandieri prima che ne batteste uno. La sala è vuota; l'uscita si apre.|"
+  "O verme levou todos os contrabandistas antes que vocês vencessem um. O salão está vazio; a saída se abre.|"
+  "Czerw zabrał wszystkich przemytników, zanim pokonaliście choć jednego. Sala jest pusta; wyjście się otwiera.|"
+  "Червь забрал всех контрабандистов раньше, чем вы победили хоть одного. Зал пуст; выход открывается.|"
+  "一人も倒さないうちに、虫が密輸人をすべてのみ込んだ。広間は空だ。出口が開く。|"
+  "한 명도 쓰러뜨리기 전에 모래벌레가 밀수꾼을 모두 삼켰다. 방은 비었고 출구가 열린다.|"
+  "你们还没打倒一人，沙虫就吞掉了所有走私者。大厅空了，出口打开了。")
+
 def write_langs():
     for i, code in enumerate(LANGS):
         path = LANGDIR / (code + '.json')
