@@ -333,7 +333,7 @@ function world(opt) {
   }
   // fr.dune.ships.Lifts. Sable's own container class cannot be read by Rhino on a dedicated server: no script may load it
   const lifts = {
-    crafts: () => ({ forEach: f => { if (!w.opt.unloaded) w.ships.forEach(c => f(c.id, [c.x, c.y, c.z])) } }),
+    crafts: () => ({ forEach: f => { if (!w.opt.unloaded) w.ships.forEach(c => f(c.id, `${c.x} ${c.y} ${c.z}`)) } }),
     takeAway: (lvl, id) => { w.away.push(id); return !w.opt.unloaded && w.ships.delete(id) }
   }
   const none = () => {}
@@ -600,5 +600,18 @@ function flight(opt, end) {
       assert(lines <= 8, file + ': the offer takes ' + lines + ' lines: ' + told.map(say).join(' / '))
     }
   }
+}
+// Rhino cannot read a Java array of numbers (a double[] stopped the hired carryall in the game): ids and positions go as text
+{
+  const java = fs.readFileSync(path.join(__dirname, '../mods-src/dune-ships/src/main/java/fr/dune/ships/Lifts.java'), 'utf8')
+  assert(/public static Map<String, String> crafts\(/.test(java), 'Lifts.crafts gives the scripts something else than text')
+}
+// the leased machine: the foot of the stairs is at the level of the ground and is kept, the sand around it is free
+{
+  const src = fs.readFileSync(path.join(__dirname, '../server/kubejs/server_scripts/dune_spr.js'), 'utf8')
+  const ground = new Function('sprMem', /const sprGround = .*/.exec(src)[0] + '; return sprGround')({ site: { g: 70 } })
+  assert(!ground({ y: 70, id: 'createdeco:industrial_iron_catwalk_stairs' }), 'the foot of the stairs can be taken away')
+  assert(ground({ y: 70, id: 'minecraft:sand' }), 'the sand under the machine is kept')
+  assert(!ground({ y: 71, id: 'minecraft:sand' }))
 }
 console.log('spicerun: all tests passed')
