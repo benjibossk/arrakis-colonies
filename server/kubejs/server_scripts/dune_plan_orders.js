@@ -210,7 +210,7 @@ function pordDrillStart(s, p, n) {
   if (frontMem.bat || frontMem.muster || (typeof battleBusy == 'function' && battleBusy())) { p.tell(TR('pord.drill.war').color('red')); return }
   if (Object.keys(pordMem).some(k => k != id && pordMem[k].kind == 'drill')) { p.tell(TR('pord.drill.taken').color('red')); return }
   pordEnd(s, id)
-  const ix = fieldScan(s), now = { kind: 'drill', n: n, from: { x: Math.floor(p.x), z: Math.floor(p.z) }, face: yawOf(p), t: 0, run: null, waves: d.waves.slice(0), spots: [] }
+  const ix = fieldScan(s), now = { kind: 'drill', n: n, from: { x: Math.floor(p.x), z: Math.floor(p.z) }, face: yawOf(p), t: 0, run: null, waves: d.waves.slice(0), sent: [], spots: [] }
   const troop = PORD_TROOPS[getFaction(p)] || 'atreides_trooper'
   const want = d.spots.reduce((a, x) => a + x[2], 0) + d.waves.reduce((a, x) => a + x[2], 0) + PORD_MEN * PORD_GROUPS
   let short = fieldRoom(s, ix) < want
@@ -250,10 +250,14 @@ function pordDrillSecond(s, p, now) {
   for (let g = 0; g < PORD_GROUPS; g++) ours += fieldGroup(ix, 'drill-' + PORD_LETTERS[g]).ours.length
   if (now.run) now.t++
   const rear = pordPlace(now.from, now.face, 'rear', true)
+  // The men of the waves already sent; those of this very second are not in ix yet
+  let coming = 0
+  now.sent.forEach(key => { coming += fieldGroup(ix, key).theirs.length })
   now.waves = now.waves.filter((w, k) => {
     if (!now.run || now.t < w[0]) return true
     let from = pordPlace(now.from, now.face, w[1], true)
-    for (let i = 0; i < w[2]; i++) fieldSummon(s, ix, 'drill-w' + w[0], 'brigand', 'theirs', from, rear, 'march', '')
+    for (let i = 0; i < w[2]; i++) if (fieldSummon(s, ix, 'drill-w' + w[0], 'brigand', 'theirs', from, rear, 'march', '')) coming++
+    if (now.sent.indexOf('drill-w' + w[0]) < 0) now.sent.push('drill-w' + w[0])
     p.tell(TR('pord.drill.wave', TR('pord.where.' + w[1])).color('red'))
     return false
   })
@@ -269,13 +273,14 @@ function pordDrillSecond(s, p, now) {
   })
   if (!now.run) return
   pordPlay(s, p, now, pordFacts(s, now))
-  const end = pordDrillEnd(now.spots, ours, now.t, now.waves.length)
+  const end = pordDrillEnd(now.spots, ours, now.t, now.waves.length + coming)
   s.runCommandSilent(`title ${p.username} actionbar ${TJ('pord.drill.bar', 'gold', String(now.t), String(ours))}`)
   if (!end) return
   if (end == 'won') p.persistentData.putInt('pord_won_' + (now.n - 1), 1)
   p.tell(TR('pord.drill.' + end, String(now.n), String(now.t)).color(end == 'won' ? 'green' : 'red'))
   if (end == 'lost') now.spots.filter(x => x.kind == 'gun' ? x.left > 0 : !x.taken)
     .forEach(x => p.tell(TR('pord.drill.held.' + x.kind, TR('pord.where.' + x.where)).color('gray')))
+  if (end == 'lost' && coming) p.tell(TR('pord.drill.held.wave', String(coming)).color('gray'))
   pordEnd(s, id)
 }
 

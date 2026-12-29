@@ -11717,6 +11717,7 @@
   "dune.pord.drill.lost": "훈련 %s 패배, %s초. 계획을 고쳐 다시 해 보세요.",
   "dune.pord.drill.held.gun": "포가 아직 쏩니다: %s.",
   "dune.pord.drill.held.post": "초소가 아직 버팁니다: %s.",
+  "dune.pord.drill.held.wave": "아직 서 있는 증원 병사: %s",
   "dune.pord.done": "계획의 모든 명령이 내려졌습니다.",
   "dune.pord.opened": "전투 계획이 열렸습니다: /dune_tactics",
   "dune.pord.shut": "전투 계획이 닫혔습니다.",

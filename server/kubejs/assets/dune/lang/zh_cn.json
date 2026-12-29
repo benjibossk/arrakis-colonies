@@ -11717,6 +11717,7 @@
   "dune.pord.drill.lost": "演习%s在%s秒后失败。修改计划再试一次。",
   "dune.pord.drill.held.gun": "火炮仍在开火：%s。",
   "dune.pord.drill.held.post": "哨点仍在坚守：%s。",
+  "dune.pord.drill.held.wave": "仍未倒下的增援士兵：%s",
   "dune.pord.done": "计划中的命令已全部下达。",
   "dune.pord.opened": "作战计划已开放：/dune_tactics",
   "dune.pord.shut": "作战计划已关闭。",

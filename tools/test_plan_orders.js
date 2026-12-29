@@ -213,6 +213,30 @@ function drillEnds() {
   Object.assign(t.group('drill-A').ours[0], t.api.g.pordMem['id-ann'].spots[1].at, { to: null })
   t.go(3)
   assert(!t.said('pord.drill.won'))
+  // nor is it won while the men of the wave stand, from the very second they come
+  t.go(40)
+  assert(t.said('pord.drill.wave') && t.group('drill-w40').theirs.length == 4)
+  assert(t.api.g.pordMem['id-ann'].spots[1].taken && !t.said('pord.drill.won'), 'the wave has just come')
+  t.go(5)
+  assert(!t.said('pord.drill.won'), 'the wave stands')
+  t.slay('drill-w40')
+  t.go(2)
+  assert(t.said('pord.drill.won'))
+  assert(!t.said('pord.drill.held.wave'))
+  // time runs out with only the wave standing: the player is told so
+  t = open(8)
+  t.plan('0 signal attack left')
+  t.cmd('dune_tactics drill 6')
+  t.cmd('dune_tactics go')
+  t.go(2)
+  t.slay('drill-e0'); t.slay('drill-e1')
+  Object.assign(t.group('drill-A').ours[0], t.api.g.pordMem['id-ann'].spots[1].at, { to: null })
+  t.go(310)
+  assert(t.said('pord.drill.lost') && t.said('pord.drill.held.wave') && !t.said('pord.drill.held.gun'))
+  assert.strictEqual(t.w.entities.length, 0)
+  t = open(9)
+  t.plan('0 signal attack left')
+  t.cmd('dune_tactics drill 6')
   // one at a time; walking away, stopping and closing all clean the field
   const bob = t.join('bob', 1005, 1000)
   t.cmd('dune_tactics drill 1', bob)
@@ -374,6 +398,8 @@ const DEFECTS = [
   ['a group does two steps at once', 'dune_plan_orders_engine.js', 'fired.push([g, step])', "fired.push([g, step])\n    if (step.when == 'start' && pordNext(plan, run, g)) fired.push([g, plan.groups[g][run.at[g]++]])"],
   ['left and right are swapped', 'dune_plan_orders_engine.js', 'x: Math.round(from.x + fx * u - fz * v)', 'x: Math.round(from.x + fx * u + fz * v)'],
   ['waves are not waited for', 'dune_plan_orders_engine.js', 'if (!pending && spots', 'if (spots'],
+  ['the men of a wave are forgotten', 'dune_plan_orders.js', 'coming += fieldGroup(ix, key).theirs.length', 'coming += 0'],
+  ['a wave is forgotten the second it comes', 'dune_plan_orders.js', "'march', '')) coming++", "'march', '')) coming += 0"],
   ['anyone opens it', 'dune_plan_orders.js', "C.literal('on').requires(op)", "C.literal('on')"],
   ['closing leaves the field full', 'dune_plan_orders.js', 'if (!open) Object.keys(pordMem).forEach(id => pordEnd(s, id))', ''],
   ['an exercise leaves its soldiers', 'dune_plan_orders.js', "if (now.kind == 'drill') pordDismiss(s)", ''],

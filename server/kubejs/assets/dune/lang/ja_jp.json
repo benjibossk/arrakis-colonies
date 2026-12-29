@@ -11717,6 +11717,7 @@
   "dune.pord.drill.lost": "演習%sは%s秒で敗北。計画を直してもう一度。",
   "dune.pord.drill.held.gun": "砲はまだ撃っています：%s。",
   "dune.pord.drill.held.post": "拠点はまだ持ちこたえています：%s。",
+  "dune.pord.drill.held.wave": "まだ立っている増援の兵：%s",
   "dune.pord.done": "計画の命令はすべて出ました。",
   "dune.pord.opened": "作戦計画を開放しました：/dune_tactics",
   "dune.pord.shut": "作戦計画は閉鎖されました。",

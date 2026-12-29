@@ -11717,6 +11717,7 @@
   "dune.pord.drill.lost": "Exercício %s perdido após %s s. Mude o plano e tente de novo.",
   "dune.pord.drill.held.gun": "O canhão ainda atira: %s.",
   "dune.pord.drill.held.post": "O posto ainda resiste: %s.",
+  "dune.pord.drill.held.wave": "Homens da onda ainda de pé: %s",
   "dune.pord.done": "Todas as ordens do plano foram dadas.",
   "dune.pord.opened": "Planos de batalha abertos: /dune_tactics",
   "dune.pord.shut": "Planos de batalha fechados.",
