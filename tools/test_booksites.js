@@ -85,6 +85,18 @@ Array.from(['shuloch', 'goygoa', 'citadel', 'junction', 'ix']).forEach(n => {
   assert.deepStrictEqual(json('tags/worldgen/structure/bks_' + n).values, ['dune:bks_' + n])
 })
 
+// ---------- the ground read is the ground stood on ----------
+Array.from(['shuloch', 'goygoa', 'citadel', 'junction', 'ix']).forEach(n => {
+  const b = structure('bks_' + n), f = json('worldgen/structure_set/bks_' + n).placement.ground.footprint
+  assert(f, n + ': the worldgen would read the ground round a corner of the place, not under it')
+  assert.deepStrictEqual([f.width, f.depth], [b.size[0], b.size[2]], n + ': footprint of another size')
+  const y = -json('worldgen/structure/bks_' + n).start_height.absolute - 1   // the layer level with the ground
+  for (let x = 0; x < b.size[0]; x++) for (let z = 0; z < b.size[2]; z++) {
+    if (!b.at(x, y, z) || /air$/.test(b.at(x, y, z))) continue
+    assert(x >= f.x1 && x <= f.x2 && z >= f.z1 && z <= f.z2, n + ': stands outside its footprint at ' + x + ' ' + z)
+  }
+})
+
 // ---------- on foot ----------
 // from the heart, step by step: level, down three at most, up one only onto a stair or a slab (no jump)
 function walk(name, ground, broken) {

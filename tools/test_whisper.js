@@ -129,6 +129,8 @@ function game(defect) {
   const told = (k, who) => (who || p).told.includes(k), solari = x => (x || p).items['dune:solari'] || 0
   const hush = () => { p.told = []; q.told = [] }
   const at = (spot, who) => { const x = who || p; x.x = run().x0 + spot[0] + 0.5; x.z = run().z0 + spot[1] + 0.5 }
+  // the yard is laid with the player at [9, 5] (cseSite)
+  assert(!g.WSP_SPOTS.concat(g.CSE_TRACES, g.CSE_PEOPLE, g.CSE_POSTS).some(q => q[0] == 9 && q[1] == 5), 'a block is laid on the player')
   const stone = (i, who) => at(g.WSP_SPOTS[i], who)
   const puz = () => g.wspPuzzleOf(st(), run())
   const yardGone = why => { assert.strictEqual(Object.keys(w.blocks).length, 0, why + ': blocks left'); assert.strictEqual(w.entities.length, 0, why + ': people left') }

@@ -358,6 +358,7 @@ function cseStrike(s, p, smoke) {
   if (!run || !run.hunt || run.fight || run.judge) { cseNo(p, 'none'); return }
   if (smoke && !st.camps[run.owner].forms) { cseNo(p, 'none'); return }
   if (!cseNear(run, p, 24)) { cseNo(p, 'far'); return }
+  if (s.getWorldData().getDifficulty().getId() == 0) { cseNo(p, 'peaceful'); return }   // the game removes him at once
   run.fight = true
   run.hunt.open = 0
   // a delivery changed in our turn leaves him the weaker, and so does a blow nobody declared

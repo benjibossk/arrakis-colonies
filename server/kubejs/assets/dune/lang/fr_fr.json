@@ -9219,6 +9219,7 @@
   "dune.case.reset": "Toutes les affaires sont oubliées.",
   "dune.case.no.closed": "Les affaires sont fermées pour l'instant.",
   "dune.case.no.era": "Votre Maison n'est pas assez avancée dans l'histoire pour cette campagne.",
+  "dune.case.no.peaceful": "Le monde est en mode Paisible : le capitaine ne peut pas y paraître. Montez la difficulté, puis frappez.",
   "dune.case.no.far": "Trop loin.",
   "dune.case.no.ground": "Pas de sable dégagé, plat et sans propriétaire ici pour la cour.",
   "dune.case.no.guard": "Cette garde ne peut pas être placée.",

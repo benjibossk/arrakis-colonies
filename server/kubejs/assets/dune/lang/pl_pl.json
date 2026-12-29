@@ -9219,6 +9219,7 @@
   "dune.case.reset": "Wszystkie sprawy zapomniane.",
   "dune.case.no.closed": "Sprawy są na razie zamknięte.",
   "dune.case.no.era": "Twój Ród nie zaszedł jeszcze dość daleko w opowieści na tę kampanię.",
+  "dune.case.no.peaceful": "Świat jest w trybie Pokojowym: kapitan nie może się tam pojawić. Podnieście poziom trudności, a potem uderzcie.",
   "dune.case.no.far": "Za daleko.",
   "dune.case.no.ground": "Nie ma tu otwartego, równego, niczyjego piasku na dziedziniec.",
   "dune.case.no.guard": "Tej straży nie można postawić.",

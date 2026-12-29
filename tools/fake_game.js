@@ -143,6 +143,7 @@ function boot(w, files, names, extra) {
     get tickCount() { return w.tick },
     getTickCount: () => w.tick,
     players: { size: () => w.players.length, forEach: fn => w.players.forEach(p => fn(p)) },
+    getWorldData: () => ({ getDifficulty: () => ({ getId: () => w.peaceful ? 0 : 2 }) }),
     persistentData: { getString: k => w.data[k] === undefined ? '' : String(w.data[k]), putString: (k, v) => { w.data[k] = v }, getInt: k => Number(w.data[k] || 0),
       putInt: (k, v) => { w.data[k] = v }, getBoolean: k => !!w.data[k], putBoolean: (k, v) => { w.data[k] = v } },
     getLevel: () => level, overworld: () => ({ time: w.tick }), runCommandSilent: command,

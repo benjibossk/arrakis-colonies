@@ -9219,6 +9219,7 @@
   "dune.case.reset": "すべての事件は忘れられました。",
   "dune.case.no.closed": "事件は今は閉じられています。",
   "dune.case.no.era": "あなたの家はこの作戦に必要なところまで物語が進んでいません。",
+  "dune.case.no.peaceful": "ワールドの難易度がピースフルのため、隊長は現れません。難易度を上げてから突入してください。",
   "dune.case.no.far": "遠すぎます。",
   "dune.case.no.ground": "中庭を置ける、開けて平らな誰のものでもない砂がありません。",
   "dune.case.no.guard": "その警備は配置できません。",

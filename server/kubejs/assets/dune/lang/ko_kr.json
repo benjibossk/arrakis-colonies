@@ -9219,6 +9219,7 @@
   "dune.case.reset": "모든 사건이 잊혔습니다.",
   "dune.case.no.closed": "사건은 지금 닫혀 있습니다.",
   "dune.case.no.era": "당신의 가문은 아직 이 작전에 필요한 만큼 이야기를 진행하지 않았습니다.",
+  "dune.case.no.peaceful": "월드가 평화로움 난이도라 대장이 나타날 수 없습니다. 난이도를 올린 뒤 급습하세요.",
   "dune.case.no.far": "너무 멉니다.",
   "dune.case.no.ground": "뜰을 둘 만한 탁 트이고 평평한 주인 없는 모래가 없습니다.",
   "dune.case.no.guard": "그 경계는 배치할 수 없습니다.",
