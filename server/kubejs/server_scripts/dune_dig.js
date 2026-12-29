@@ -502,7 +502,7 @@ function digAnswer(s, p, layer) {
 // ---------- status, recovery, operator ----------
 function digStatus(s, p) {
   let data = digLoad(s), run = data.run
-  if (!digLive(data)) { p.tell(TR('dig.idle').color('gray')); return }
+  if (!digLive(data)) { p.tell(TR('dig.idle').color('gray')); if (typeof dgwLoad == 'function' && !dgwLive(dgwLoad(s))) p.tell(TR('dgw.none').color('gray')); return }
   p.tell(TR(dffKey(run.site, 'name')).color('gold'))
   if (run.phase == 'seek') p.tell(TR('dig.seeking').color('gray'))
   if (run.phase == 'clue') p.tell(digClueText(data))

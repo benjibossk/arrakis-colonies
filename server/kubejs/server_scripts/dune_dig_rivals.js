@@ -11,11 +11,12 @@ const DGR_PARLEY = 1800        // ticks to answer
 const DGR_FAR = 2400           // ticks with nobody near before they leave with their share
 const DGR_DIST = 20            // where they stand from the site: a soldier sees 28 blocks
 const DGR_SIGHT = 28
+const DGR_KEEP = 40            // files remembered
 const dgrScale = n => Math.round(2 * digScale(n))
 let dgrData = null, dgrServer = null
 function dgrLoad(s) {
   if (dgrData == null || dgrServer !== s) {
-    try { dgrData = JSON.parse(String(s.persistentData.getString(DGR_KEY)) || '{}') } catch (err) { dgrData = {} }
+    try { dgrData = JSON.parse(String(longLoad(s.persistentData, DGR_KEY)) || '{}') } catch (err) { dgrData = {} }
     dgrServer = s
     if (!dgrData.work) dgrData.work = {}
     if (!dgrData.seen) dgrData.seen = {}
@@ -23,7 +24,14 @@ function dgrLoad(s) {
   }
   return dgrData
 }
-function dgrSave(s) { s.persistentData.putString(DGR_KEY, JSON.stringify(dgrData)) }
+// only the latest files are remembered: the keys of old ones are never asked again
+function dgrSave(s) {
+  ;['work', 'seen', 'cut'].forEach(part => {
+    const keys = Object.keys(dgrData[part])
+    keys.slice(0, Math.max(0, keys.length - DGR_KEEP)).forEach(k => { delete dgrData[part][k] })
+  })
+  longSave(s.persistentData, DGR_KEY, JSON.stringify(dgrData))
+}
 
 // the open files that have a site: key, where, who. work: the team is digging, the time counts
 function dgrFiles(s) {
@@ -106,9 +114,13 @@ function dgrCut(s, key, choice, reward) {
 }
 
 // ---------- their men ----------
+// the place of the man number i, on the ground as it is there
+function dgrPlace(s, f, i) {
+  const a = i * Math.PI * 2 / 10, x = Math.floor(f.x + Math.cos(a) * DGR_DIST), z = Math.floor(f.z + Math.sin(a) * DGR_DIST)
+  return { x: x + 0.5, y: Number(s.getLevel(f.dim).getHeight($Hauteur.MOTION_BLOCKING_NO_LEAVES, x, z)), z: z + 0.5 }
+}
 function dgrBody(s, f, i, mode) {
-  const a = i * Math.PI * 2 / 10, x = Math.floor(f.x + Math.cos(a) * DGR_DIST) + 0.5, z = Math.floor(f.z + Math.sin(a) * DGR_DIST) + 0.5
-  const lvl = s.getLevel(f.dim), y = Number(lvl.getHeight($Hauteur.MOTION_BLOCKING_NO_LEAVES, Math.floor(x), Math.floor(z)))
+  const at = dgrPlace(s, f, i), x = at.x, y = at.y, z = at.z
   s.runCommandSilent(`execute in ${f.dim} run summon minecolonies:camppirate ${x} ${y} ${z} {CustomName:'{"translate":"dune.dgw.rival.name","insertion":"dune:contrebande/knight"}',CustomNameVisible:1b,Tags:["dgr_rival","${DGR_SESSION}"],NoAI:${mode == 'fight' ? 0 : 1}b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty",HandItems:[{id:"minecraft:iron_sword",count:1},{}],HandDropChances:[0f,0f],Health:20f,attributes:[{id:"minecraft:generic.max_health",base:20d},{id:"minecolonies:mc_mob_damage",base:3d}]}`)
 }
 function dgrMen(s, dim) {
@@ -148,8 +160,8 @@ function dgrWatch(s, f) {
       dgrTell(s, f, TR('dgw.rival.fighting').color('red'))
     }
     if (Math.hypot(en.x - f.x, en.z - f.z) > DGR_SIGHT) {
-      let a = i * Math.PI * 2 / 10
-      en.teleportTo(Math.floor(f.x + Math.cos(a) * DGR_DIST) + 0.5, en.y, Math.floor(f.z + Math.sin(a) * DGR_DIST) + 0.5)
+      let at = dgrPlace(s, f, i)
+      en.teleportTo(at.x, at.y, at.z)
     }
   })
   if (cur.mode == 'parley') {
