@@ -2376,7 +2376,7 @@
   "dune.convoy.leaves": "%1$s : un convoi part vers %2$s.",
   "dune.convoy.stay": "Marchez avec le chariot. Il s'arrête sans personne près de lui, et l'ennemi attend quelque part sur la route.",
   "dune.convoy.arrived": "Le convoi est arrivé. But : %s.",
-  "dune.convoy.joined": "%s hommes de l'escorte restent combattre ici.",
+  "dune.convoy.joined": "Hommes de l'escorte qui restent combattre ici : %s.",
   "dune.convoy.too_late": "Ce lieu n'attend plus ce convoi. Les vivres reviennent.",
   "dune.convoy.lost": "Le convoi est pillé. La moitié des vivres est sauvée. Rien d'autre n'est perdu.",
   "dune.convoy.home": "Le convoi rentre. Les vivres reviennent.",

@@ -11050,7 +11050,7 @@
   "dune.spr.looking": "Żniwiarka jeszcze nie stoi.",
   "dune.spr.none": "Nie masz żniw. /dune_spicerun offer",
   "dune.spr.status": "Żniwiarka w %1$s, %2$s. Ładownia: %3$s przyprawy. Ludzie: %4$s.",
-  "dune.spr.stands": "%1$s: %2$s ludzi.",
+  "dune.spr.stands": "%1$s, ludzie: %2$s.",
   "dune.spr.post_machine": "Przy maszynie",
   "dune.spr.post_watch": "Czujka",
   "dune.spr.post_north": "Północ",
