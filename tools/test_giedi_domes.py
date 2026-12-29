@@ -207,6 +207,22 @@ def walk(size, world):
     return seen
 
 
+def wide(size, world):
+    """Every room of the floor is joined to the gate room by a way two blocks wide, doors open."""
+    free = lambda x, z: not halves(world, x, 1, z) and not halves(world, x, 2, z) and bool(halves(world, x, 0, z))
+    two = lambda x, z: all(free(x + i, z + j) for i in (0, 1) for j in (0, 1))
+    near = lambda at: {(at[0] + i, at[2] + j) for i in range(-3, 3) for j in range(-3, 3) if two(at[0] + i, at[2] + j)}
+    seen = near(ROOMS[size]['gate room']); todo = list(seen)
+    while todo:
+        x, z = todo.pop()
+        for dx, dz in STEP.values():
+            k = (x + dx, z + dz)
+            if k not in seen and abs(k[0]) <= 60 and -110 <= k[1] <= 0 and two(*k):
+                seen.add(k); todo.append(k)
+    for room, at in ROOMS[size].items():
+        assert at[1] != 1 or near(at) & seen, f'{size}: no way two wide to the {room}'
+
+
 def doors(size, world):
     """Each leaf of each door can be opened from both sides: a button or a lever on a block against it."""
     leaves = [(k, s) for k, s in world.items() if '_door[' in s and 'half=lower' in s]
@@ -306,6 +322,7 @@ if __name__ == '__main__':
         placement(size)
         chests(size, world, loots)
         doors(size, world)
+        wide(size, world)
         markers(size, world, people, reach(size, world, loots))
         added = untouched(size, world)
         print(f'{size}: {len(G.PIECES[size])} pieces, {len(world)} entries, {added} blocks added inside, lit everywhere under its roof')
@@ -334,6 +351,7 @@ if __name__ == '__main__':
         'ladder without its column': lambda: supported('large', {**large, (-22, 3, -31): air}),
         'passage bricked up': lambda: reach('large', {**large, **{(x, y, -73): 'minecraft:deepslate_tiles' for x in range(-2, 2) for y in range(1, 5)}}, loots),
         'no steps down from the causeway': lambda: assert_((0, 6, 3) in walk('large', {**large, **{(x, y, z): air for x in range(-2, 3) for y in (1, 2) for z in (-1, 0)}})),
+        'passage one wide': lambda: wide('large', {**large, **{(x, y, -73): 'minecraft:deepslate_tiles' for x in (-2, -1, 0) for y in (1, 2)}}),
         'ladders gone': lambda: reach('large', without('minecraft:ladder'), loots),
         'guard in a pillar': lambda: markers('large', {**large, (-15, 1, -21): 'minecraft:deepslate_tiles'}, people, seen),
         'worker the camps would eat': lambda: markers('large', large, [(k, v + ('dune_spawn',) if 'gdm_cook' in v else v) for k, v in people], seen),
