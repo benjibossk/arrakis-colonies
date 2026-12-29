@@ -26,7 +26,7 @@ const oscOpen = s => s.persistentData.getInt('osc_open') == 1
 function oscPlace(s, places, name, from, run, dim) {
   let w = OSC_AT[name]
   if (!w || (w.run && run.id != w.run) || !oscOpen(s)) return false
-  let at = opsFind(s, w.find, from.x, from.z, dim)
+  let at = opsFind(s, w.find, from.x, from.z, dim, w.max)
   if (!at) return false
   let start = stpStart(s, w.find, at)
   if (!start) return false
@@ -68,7 +68,7 @@ function oscWake(s, p) {
   const who = name => once('osc_' + name, `summon dune_creatures:${OSC_WHO[name][0]} ~ ~ ~ {Tags:["osc_npc","osc_who_${name}"],PersistenceRequired:1b,` +
     `CustomName:'{"translate":"dune.osc.who.${name}"${OSC_WHO[name][1] ? `,"insertion":"dune:errants/${OSC_WHO[name][1]}"` : ''}}'}`)
   if (!held) {
-    who('master')
+    if (!(typeof lwkSparring == 'function' && lwkSparring())) who('master') // in a bout (dune_lwk.js)
     who('pupil')
     // their markers wait until the story has got that far
     if (eraLoad(s).era >= OSC_ERA) {

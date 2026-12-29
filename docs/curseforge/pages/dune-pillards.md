@@ -5,6 +5,7 @@
 - Outfits with real relief for the Houses and the named characters, their weapons and banners, and sounds.
 - Eight MineColonies building styles: Atreides of Arrakis, Atreides of Caladan, Harkonnen, Corrino, Fremen, Smugglers, Bene Gesserit and Arrakeen of the Emperor.
 - A Holtzman shield worn in a Curios slot, switched on and off with a key (X). It wears down with the blows it stops and is repaired on an anvil with plasteel sheets.
+- Tumbleweeds rolling with the wind on Arrakis, drawn on your screen only; you can turn them off.
 
 **Outside the modpack:** some items and all the shield rules come from scripts of the pack. Without them the shield does not stop anything.
 

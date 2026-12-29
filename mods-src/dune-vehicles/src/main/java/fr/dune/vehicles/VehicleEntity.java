@@ -227,9 +227,13 @@ public class VehicleEntity extends Entity {
         return true;
     }
 
+    private boolean inDeepWater() {
+        return getFluidHeight(FluidTags.WATER) > 0.4;
+    }
+
     @Override
     public float maxUpStep() {
-        return kind.flies() ? 0.6F : 1.1F;
+        return kind.flies() ? 0.6F : SledRules.stepHeight(kind.floats(), inDeepWater());
     }
 
     @Override
@@ -582,7 +586,7 @@ public class VehicleEntity extends Entity {
         boolean piloted = driver instanceof Player;
         boolean powered = piloted && (fuel() > 0 || ((Player) driver).getAbilities().instabuild);
         boolean airborne = isAirborne();
-        boolean inWater = getFluidHeight(FluidTags.WATER) > 0.4;
+        boolean inWater = inDeepWater();
 
         if (piloted && (!airborne || kind.flies())) {
             float turn = (inputRight ? 1 : 0) - (inputLeft ? 1 : 0);
@@ -637,6 +641,10 @@ public class VehicleEntity extends Entity {
         double beforeX = getX();
         double beforeZ = getZ();
         double beforeY = getY();
+        if (SledRules.stepsFromWater(kind.floats(), inWater)) {
+            // The game only climbs a step from the ground: water has to count as ground to reach a bank.
+            setOnGround(true);
+        }
         move(MoverType.SELF, getDeltaMovement());
         if (kind.floats() && SledRules.climbs(getY() - beforeY, inWater)) {
             climbing = SledRules.CLIMB_TICKS;

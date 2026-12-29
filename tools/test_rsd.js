@@ -126,7 +126,7 @@ function residency() {
   let plants = 0
   for (let x = 10; x <= 19; x++) for (let z = -25; z <= -19; z++) {
     const p = at(x, 8, z) || '', under = at(x, 7, z) || ''
-    if (/fern|azalea$|moss_carpet/.test(p)) { plants++; assert(/moss_block$/.test(under), 'a plant on ' + under + ' at ' + [x, z]) }
+    if (/dripleaf$|azalea$|moss_carpet/.test(p)) { plants++; assert(/moss_block$/.test(under), 'a plant on ' + under + ' at ' + [x, z]) }
     if (/_log$/.test(p)) { plants++; assert.strictEqual(under, 'dunemm:farmsand', 'a palm on ' + under) }
     for (let y = 8; y <= 12; y++) if (/leaves/.test(at(x, y, z) || '')) assert.strictEqual(s.props(x + 45, y, z + 45).persistent, 'true', 'leaves that decay')
   }

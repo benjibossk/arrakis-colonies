@@ -79,7 +79,7 @@ test('soldiers get off when the pilot goes, dies, leaves or changes world', () =
   assert.ok(/pilotLeaves && !level\(\)\.isClientSide\) \{\s*unloadCrew\(\)/.test(entity))
   assert.ok(entity.includes('!driver.isAlive() || driver.level() != level()'))
   assert.ok(/kind\.floats\(\) && isVehicle\(\)\) \{\s*unloadCrew\(\)/.test(entity))
-  assert.ok(/PlayerLoggedOutEvent[\s\S]{0,200}unloadCrew\(\)/.test(mainClass))
+  assert.ok(/PlayerLoggedOutEvent[\s\S]{0,300}getFirstPassenger\(\) == event\.getEntity\(\)\) \{\s*vehicle\.unloadCrew\(\)/.test(mainClass), 'only the pilot takes the crew off')
   assert.ok(entity.includes('ejectPassengers();'))
 })
 test('the search for followers is short, around the sled, and only after a pilot takes the controls', () => {
@@ -87,12 +87,16 @@ test('the search for followers is short, around the sled, and only after a pilot
   assert.ok(entity.includes('getBoundingBox().inflate(SledRules.REACH)'))
   assert.strictEqual(entity.match(/getEntitiesOfClass\(Mob\.class/g).length, 1)
 })
+test('climbs a bank straight from the water', () => {
+  const step = entity.search(/if \(SledRules\.stepsFromWater\(kind\.floats\(\), inWater\)\) \{[^}]*setOnGround\(true\);\s*\}\s*move\(MoverType\.SELF/)
+  assert.ok(step > entity.indexOf('private void simulate()'))
+})
 test('side, order and leader are only read', () => {
   assert.ok(!/frontOrder\(|putString\("Dune|putUUID\("Dune|load\(tag\)/.test(entity))
 })
-test('version 1.2.0 in both places', () => {
-  assert.ok(read(path.join(mod, 'build.gradle')).includes("version = '1.2.0'"))
-  assert.ok(read(path.join(main, 'resources/META-INF/neoforge.mods.toml')).includes('version = "1.2.0"'))
+test('version 1.2.1 in both places', () => {
+  assert.ok(read(path.join(mod, 'build.gradle')).includes("version = '1.2.1'"))
+  assert.ok(read(path.join(main, 'resources/META-INF/neoforge.mods.toml')).includes('version = "1.2.1"'))
 })
 
 test('the rules of the mod, compiled alone', () => {

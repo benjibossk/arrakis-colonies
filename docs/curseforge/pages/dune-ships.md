@@ -1,8 +1,8 @@
 ![Dune - Ships](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/head_dune-ships.jpg)
 
-**Dune - Ships adds 19 ship designs with interiors you can walk through, from ornithopters to frigates, deployed from a kit and folded back.**
+**Dune - Ships adds 20 ship designs with interiors you can walk through, from ornithopters to frigates, deployed from a kit and folded back.**
 
-- 19 ship designs, deployed from a kit and folded back. Each has an interior you can walk through.
+- 20 ship designs, a Harkonnen gunship among them, deployed from a kit and folded back. Each has an interior you can walk through.
 - A carryall can hook a harvester, lift it and carry it. A full delivery flight to a far port has not been tested.
 - House frigates need the oath of their House.
 - Walking on the deck of a moving ship has only been checked with one player.

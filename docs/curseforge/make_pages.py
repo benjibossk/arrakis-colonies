@@ -308,11 +308,11 @@ def creatures():
 
 
 def vehicles():
-    header('dune-vehicles', show('first-week-4'), 'DUNE', 'VEHICLES', 'Sandbike, buggy and ornithopter', 0.55)
+    header('dune-vehicles', show('first-week-4'), 'DUNE', 'VEHICLES', 'Cars, sled and ornithopter', 0.55)
     old = Image.open(OUT / 'vehicles.jpg').convert('RGB')
     row = [(old.crop((40, 140, 400, 440)), 'Sandbike: 1 seat'), (old.crop((420, 140, 780, 440)), 'Buggy: 4 seats'),
            (old.crop((830, 140, 1180, 440)), 'Ornithopter: 2 seats')]
-    card('dune-vehicles_1', 'THREE MACHINES', 'Model renders made by the project, not screenshots.', [row])
+    card('dune-vehicles_1', 'THE FIRST THREE', 'Model renders made by the project, not screenshots.', [row])
     one('dune-vehicles_2', show('first-week-3'), 'The buggy parked on a spice field')
 
 
