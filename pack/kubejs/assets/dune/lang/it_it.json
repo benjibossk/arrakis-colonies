@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "Qualcuno ti vede. Nessuno deve essere a meno di 8 blocchi.",
   "dune.mpr.no.spice": "Non hai abbastanza spezia.",
   "dune.mpr.no.naib": "In un sietch solo il naib parla per tutti. Mettiti vicino al naib.",
-  "dune.mpr.no.sign": "Mettiti sul segno di una leggenda che puoi usare.",
+  "dune.mpr.no.sign": "Qui non c'è alcun segno di leggenda. Mettiti entro 4 blocchi da uno.",
   "dune.mpr.no.green": "Troppo presto. Nessuno ha ancora sentito questa leggenda.",
   "dune.mpr.no.stranger": "Questo luogo non crede in te.",
   "dune.mpr.no.cup": "La tua squadra ha già bevuto qui oggi. Torna domani.",
@@ -12529,5 +12529,8 @@
   "dune.op.wx_bandalong.step.vaults": "Perlustrare i sotterranei",
   "dune.era.line.wx_bandalong.street": "Combattono come se l'ira fosse un'armatura. Tenete la linea e fatele infrangere.",
   "dune.era.line.wx_bandalong.convoy": "So quanto resistono senza viveri. Poco. Prendete la colonna.",
-  "dune.era.line.wx_bandalong.freed": "Prima sfamateli, poi interrogateli. A me insegnarono il contrario."
+  "dune.era.line.wx_bandalong.freed": "Prima sfamateli, poi interrogateli. A me insegnarono il contrario.",
+  "dune.f30.sign_untold": "Qui c'è un segno, ma il suo racconto non è ancora stato narrato.",
+  "dune.f30.sign_unripe": "Questo segno è di un'altra sorella. Il racconto non è maturo: per ora solo la sua squadra può invocarlo.",
+  "dune.f30.sign_whisper": "Questo segno è di un'altra sorella. Il racconto fu sussurrato: solo la sua squadra può invocarlo."
 }

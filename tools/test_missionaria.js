@@ -174,6 +174,7 @@ test('a sowing step by step, with what is refused at each', () => {
   has(t.say(p, 'sign'), 'mpr.signed')
   assert.strictEqual(p.items['dunemm:spice'], 3)
   has(t.say(p, 'sign'), 'mpr.step.tell')
+  assert.deepStrictEqual(t.say(p, 'call'), ['f30.sign_untold'])   // the sign is there, the tale is not told
   assert.strictEqual(p.items['dunemm:spice'], 3)
   t.at(p, 1000, 1000)
   has(t.say(p, 'tell aloud'), 'mpr.no.naib')
@@ -223,7 +224,7 @@ test('a call pays once, whoever is first; aloud, any sister may be', () => {
   t.at(p, 3020, 1000); t.at(q, 3020, 1000)
   has(t.say(p, 'call'), 'mpr.no.green')
   t.wait(E.MPR.green)
-  has(t.say(q, 'call'), 'mpr.no.sign')              // not ripe: it is still the sower's
+  has(t.say(q, 'call'), 'f30.sign_unripe')           // not ripe: it is still the sower's, and it says so
   t.wait(DAY * 5); t.sparks = []
   seconds(t.w, t.api, 4)
   assert(t.sparks.some(c => / bea$/.test(c)) && t.sparks.some(c => / ann$/.test(c)))
@@ -249,7 +250,9 @@ test('a whispered legend shows itself to nobody else', () => {
   seconds(t.w, t.api, 4)
   assert(t.sparks.some(c => / ann$/.test(c)) && !t.sparks.some(c => / bea$/.test(c)))
   assert(!t.say(q, '').includes('mpr.rumour'))
-  has(t.say(q, 'call'), 'mpr.no.sign')
+  has(t.say(q, 'call'), 'f30.sign_whisper')
+  t.at(q, 1027, 1000)                               // no sign within reach: that is all that is said
+  assert.deepStrictEqual(t.say(q, 'call'), ['mpr.no.sign'])
   clean(t)
 })
 test('death, disconnection and restart lose nothing', () => {

@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "Jemand sieht dich. Niemand darf näher als 8 Blöcke sein.",
   "dune.mpr.no.spice": "Du hast nicht genug Gewürz.",
   "dune.mpr.no.naib": "In einem Sietch spricht nur der Naib für alle. Stell dich zum Naib.",
-  "dune.mpr.no.sign": "Stell dich auf das Zeichen einer Legende, die du nutzen darfst.",
+  "dune.mpr.no.sign": "Hier ist kein Zeichen einer Legende. Stell dich höchstens 4 Blöcke davon entfernt hin.",
   "dune.mpr.no.green": "Zu früh. Niemand hat diese Legende bisher gehört.",
   "dune.mpr.no.stranger": "Dieser Ort glaubt nicht an dich.",
   "dune.mpr.no.cup": "Dein Team hat hier heute schon getrunken. Komm morgen wieder.",
@@ -12529,5 +12529,8 @@
   "dune.op.wx_bandalong.step.vaults": "Die Gewölbe durchsuchen",
   "dune.era.line.wx_bandalong.street": "Sie kämpfen, als wäre Zorn ein Panzer. Haltet die Linie und lasst sie daran zerschellen.",
   "dune.era.line.wx_bandalong.convoy": "Ich weiß, wie lange sie ohne auskommen. Nicht lange. Nehmt die Kolonne.",
-  "dune.era.line.wx_bandalong.freed": "Speist sie zuerst, befragt sie danach. Man hat es mir andersherum beigebracht."
+  "dune.era.line.wx_bandalong.freed": "Speist sie zuerst, befragt sie danach. Man hat es mir andersherum beigebracht.",
+  "dune.f30.sign_untold": "Hier ist ein Zeichen, doch seine Geschichte wurde noch nicht erzählt.",
+  "dune.f30.sign_unripe": "Das Zeichen gehört einer anderen Schwester. Ihre Geschichte ist nicht reif: Bisher darf nur ihr Team sie anrufen.",
+  "dune.f30.sign_whisper": "Das Zeichen gehört einer anderen Schwester. Ihre Geschichte wurde geflüstert: Nur ihr Team darf sie anrufen."
 }

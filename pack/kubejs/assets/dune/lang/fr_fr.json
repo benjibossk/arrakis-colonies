@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "Quelqu'un vous voit. Personne ne doit être à moins de 8 blocs.",
   "dune.mpr.no.spice": "Vous n'avez pas assez d'épice.",
   "dune.mpr.no.naib": "Dans un sietch, seul le naib parle pour tous. Placez-vous près du naib.",
-  "dune.mpr.no.sign": "Placez-vous sur le signe d'une légende que vous pouvez utiliser.",
+  "dune.mpr.no.sign": "Il n'y a ici aucun signe de légende. Tiens-toi à moins de 4 blocs d'un signe.",
   "dune.mpr.no.green": "Trop tôt. Personne n'a encore entendu cette légende.",
   "dune.mpr.no.stranger": "Ce lieu ne croit pas en vous.",
   "dune.mpr.no.cup": "Votre équipe a déjà bu ici aujourd'hui. Revenez demain.",
@@ -12529,5 +12529,8 @@
   "dune.op.wx_bandalong.step.vaults": "Fouiller les caveaux",
   "dune.era.line.wx_bandalong.street": "Elles se battent comme si la colère était une armure. Tenez la ligne, qu'elles s'y brisent.",
   "dune.era.line.wx_bandalong.convoy": "Je sais combien de temps elles tiennent sans vivres. Pas longtemps. Prenez la colonne.",
-  "dune.era.line.wx_bandalong.freed": "Nourrissez-les d'abord, interrogez-les ensuite. On m'avait appris l'inverse."
+  "dune.era.line.wx_bandalong.freed": "Nourrissez-les d'abord, interrogez-les ensuite. On m'avait appris l'inverse.",
+  "dune.f30.sign_untold": "Un signe est tracé ici, mais son récit n'a pas encore été raconté.",
+  "dune.f30.sign_unripe": "Ce signe est celui d'une autre sœur. Son récit n'est pas mûr : seule son équipe peut l'invoquer pour l'instant.",
+  "dune.f30.sign_whisper": "Ce signe est celui d'une autre sœur. Son récit a été chuchoté : seule son équipe peut l'invoquer."
 }

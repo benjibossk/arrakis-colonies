@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "Someone sees you. Nobody may be within 8 blocks.",
   "dune.mpr.no.spice": "You do not have enough spice.",
   "dune.mpr.no.naib": "In a sietch, only the naib speaks for all. Stand near the naib.",
-  "dune.mpr.no.sign": "Stand on the sign of a legend you may use.",
+  "dune.mpr.no.sign": "There is no sign of a legend here. Stand within 4 blocks of one.",
   "dune.mpr.no.green": "Too soon. Nobody has heard this legend yet.",
   "dune.mpr.no.stranger": "This place does not believe in you.",
   "dune.mpr.no.cup": "Your team already drank here today. Come back tomorrow.",
@@ -12529,5 +12529,8 @@
   "dune.op.wx_bandalong.step.vaults": "Search the vaults",
   "dune.era.line.wx_bandalong.street": "They fight as if anger were armour. Hold your line and let them break on it.",
   "dune.era.line.wx_bandalong.convoy": "I know how long they can go without. Not long. Take the column.",
-  "dune.era.line.wx_bandalong.freed": "Feed them first and question them after. I was taught the other way round."
+  "dune.era.line.wx_bandalong.freed": "Feed them first and question them after. I was taught the other way round.",
+  "dune.f30.sign_untold": "A sign is drawn here, but its tale has not been told yet.",
+  "dune.f30.sign_unripe": "This is another sister's sign. Her tale is not ripe: only her team may call on it yet.",
+  "dune.f30.sign_whisper": "This is another sister's sign. Her tale was whispered: only her team may call on it."
 }

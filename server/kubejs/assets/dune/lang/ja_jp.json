@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "誰かに見られている。8ブロック以内に人がいてはならない。",
   "dune.mpr.no.spice": "スパイスが足りない。",
   "dune.mpr.no.naib": "シエチでは、皆を代表して語るのはナイブだけだ。ナイブのそばに立つこと。",
-  "dune.mpr.no.sign": "使える伝説のしるしの上に立つこと。",
+  "dune.mpr.no.sign": "ここに伝説の印はない。印から4ブロック以内に立て。",
   "dune.mpr.no.green": "早すぎる。まだ誰もこの伝説を聞いていない。",
   "dune.mpr.no.stranger": "この地はあなたを信じていない。",
   "dune.mpr.no.cup": "今日はもうチームが飲んだ。明日また来ること。",
@@ -12529,5 +12529,8 @@
   "dune.op.wx_bandalong.step.vaults": "地下蔵を調べろ",
   "dune.era.line.wx_bandalong.street": "怒りを鎧のように思って戦う。戦列を保ち、そこで砕けさせなさい。",
   "dune.era.line.wx_bandalong.convoy": "彼女らが物資なしでどれほど持つか、私は知っている。長くはない。隊列を奪いなさい。",
-  "dune.era.line.wx_bandalong.freed": "まず食べさせ、問うのはその後に。私は逆を教え込まれた。"
+  "dune.era.line.wx_bandalong.freed": "まず食べさせ、問うのはその後に。私は逆を教え込まれた。",
+  "dune.f30.sign_untold": "ここに印はあるが、その物語はまだ語られていない。",
+  "dune.f30.sign_unripe": "これは別の姉妹の印だ。物語はまだ熟していない。今は彼女のチームだけが呼びかけられる。",
+  "dune.f30.sign_whisper": "これは別の姉妹の印だ。物語はささやかれた。呼びかけられるのは彼女のチームだけだ。"
 }

@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "Ktoś cię widzi. Nikogo nie może być w promieniu 8 bloków.",
   "dune.mpr.no.spice": "Masz za mało przyprawy.",
   "dune.mpr.no.naib": "W siczy tylko naib mówi za wszystkich. Stań blisko naiba.",
-  "dune.mpr.no.sign": "Stań na znaku legendy, której możesz użyć.",
+  "dune.mpr.no.sign": "Nie ma tu żadnego znaku legendy. Stań nie dalej niż 4 bloki od niego.",
   "dune.mpr.no.green": "Za wcześnie. Nikt jeszcze nie słyszał tej legendy.",
   "dune.mpr.no.stranger": "To miejsce w ciebie nie wierzy.",
   "dune.mpr.no.cup": "Twoja drużyna już dziś tu piła. Wróć jutro.",
@@ -12529,5 +12529,8 @@
   "dune.op.wx_bandalong.step.vaults": "Przeszukać podziemia",
   "dune.era.line.wx_bandalong.street": "Walczą, jakby gniew był zbroją. Trzymajcie linię, niech się o nią rozbiją.",
   "dune.era.line.wx_bandalong.convoy": "Wiem, ile wytrzymają bez zapasów. Niedługo. Przejmijcie kolumnę.",
-  "dune.era.line.wx_bandalong.freed": "Najpierw ich nakarmcie, potem pytajcie. Mnie uczono na odwrót."
+  "dune.era.line.wx_bandalong.freed": "Najpierw ich nakarmcie, potem pytajcie. Mnie uczono na odwrót.",
+  "dune.f30.sign_untold": "Jest tu znak, ale jego opowieści jeszcze nie opowiedziano.",
+  "dune.f30.sign_unripe": "To znak innej siostry. Jej opowieść nie dojrzała: na razie może ją przywołać tylko jej drużyna.",
+  "dune.f30.sign_whisper": "To znak innej siostry. Jej opowieść wyszeptano: może ją przywołać tylko jej drużyna."
 }

@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "Alguém vê você. Ninguém pode estar a menos de 8 blocos.",
   "dune.mpr.no.spice": "Você não tem especiaria suficiente.",
   "dune.mpr.no.naib": "Num sietch, só o naib fala por todos. Fique perto do naib.",
-  "dune.mpr.no.sign": "Fique sobre o sinal de uma lenda que você possa usar.",
+  "dune.mpr.no.sign": "Aqui não há nenhum sinal de lenda. Fique a até 4 blocos de um.",
   "dune.mpr.no.green": "Cedo demais. Ninguém ouviu esta lenda ainda.",
   "dune.mpr.no.stranger": "Este lugar não acredita em você.",
   "dune.mpr.no.cup": "Sua equipe já bebeu aqui hoje. Volte amanhã.",
@@ -12529,5 +12529,8 @@
   "dune.op.wx_bandalong.step.vaults": "Vasculhar os cofres",
   "dune.era.line.wx_bandalong.street": "Lutam como se a raiva fosse armadura. Segurem a linha e deixem-nas partir-se nela.",
   "dune.era.line.wx_bandalong.convoy": "Sei quanto aguentam sem provisões. Pouco. Tomem a coluna.",
-  "dune.era.line.wx_bandalong.freed": "Primeiro alimentem, depois interroguem. A mim ensinaram o contrário."
+  "dune.era.line.wx_bandalong.freed": "Primeiro alimentem, depois interroguem. A mim ensinaram o contrário.",
+  "dune.f30.sign_untold": "Há um sinal aqui, mas a história dele ainda não foi contada.",
+  "dune.f30.sign_unripe": "Este sinal é de outra irmã. A história não amadureceu: por enquanto só a equipe dela pode invocá-la.",
+  "dune.f30.sign_whisper": "Este sinal é de outra irmã. A história foi sussurrada: só a equipe dela pode invocá-la."
 }

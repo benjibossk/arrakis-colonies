@@ -12265,7 +12265,7 @@
   "dune.mpr.no.seen": "누군가 보고 있습니다. 8블록 안에 아무도 없어야 합니다.",
   "dune.mpr.no.spice": "스파이스가 부족합니다.",
   "dune.mpr.no.naib": "시에치에서는 나이브만이 모두를 대신해 말합니다. 나이브 가까이 서세요.",
-  "dune.mpr.no.sign": "쓸 수 있는 전설의 표식 위에 서세요.",
+  "dune.mpr.no.sign": "여기에는 전설의 표식이 없습니다. 표식에서 4블록 안에 서세요.",
   "dune.mpr.no.green": "너무 이릅니다. 아직 아무도 이 전설을 듣지 못했습니다.",
   "dune.mpr.no.stranger": "이곳은 당신을 믿지 않습니다.",
   "dune.mpr.no.cup": "당신의 팀은 오늘 이미 마셨습니다. 내일 다시 오세요.",
@@ -12529,5 +12529,8 @@
   "dune.op.wx_bandalong.step.vaults": "지하 저장고를 뒤져라",
   "dune.era.line.wx_bandalong.street": "저들은 분노가 갑옷인 양 싸워요. 전열을 지키고 거기 부딪혀 깨지게 둬요.",
   "dune.era.line.wx_bandalong.convoy": "저들이 보급 없이 얼마나 버티는지 난 알아요. 오래 못 가요. 행렬을 빼앗아요.",
-  "dune.era.line.wx_bandalong.freed": "먼저 먹이고 나중에 물어요. 나는 거꾸로 배웠지요."
+  "dune.era.line.wx_bandalong.freed": "먼저 먹이고 나중에 물어요. 나는 거꾸로 배웠지요.",
+  "dune.f30.sign_untold": "여기에 표식이 있지만 그 이야기는 아직 전해지지 않았습니다.",
+  "dune.f30.sign_unripe": "다른 자매의 표식입니다. 이야기가 아직 무르익지 않아 지금은 그 팀만 부를 수 있습니다.",
+  "dune.f30.sign_whisper": "다른 자매의 표식입니다. 이야기는 속삭임으로 전해져 그 팀만 부를 수 있습니다."
 }
