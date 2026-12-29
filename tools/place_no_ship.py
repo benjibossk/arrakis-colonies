@@ -1,15 +1,18 @@
 """The no-ship (file `no_ship.nbt`): a flat, lopsided black pebble on three legs, without a window. No film shows one;
 the hulls of the films give its dark, smooth skin. One sunk ring around the waist, a ramp under the belly, a lock of two
 doors, the room of the navigation machines (they stand for a Navigator), sleeping quarters to the west, a hold to the east.
-41 x 29, 13 high. Usage: python -X utf8 tools/place_no_ship.py [outdir]
-x east, z south (the ramp goes down to the south). Template layer 0 is the first block above the ground."""
+41 x 29, 13 high. Placed on Wallach IX by tools/gen_storyplaces.py. Usage: python -X utf8 tools/place_no_ship.py [outdir]
+x east, z south (the ramp goes down to the south). y 0 is the first block above the ground; the 5 layers under it are
+the footing of the legs and of the ramp, buried where the ground is level."""
 import numpy as np
 from voxkit import V
 from filmlib import *
+from place_buzzell import unsweep
 
 SKIN, SEAM, GLINT = C + 'polished_cut_scorchia', C + 'cut_scorchia_bricks', C + 'polished_cut_scoria'
 DECK, TRIM = IRON, C + 'polished_cut_scoria'
 SEAT = C + 'black_seat'
+FOOT = 5
 
 
 def body(X, Y, Z, shrink=0.0):
@@ -61,6 +64,12 @@ def ramp(v):
                 v.set(x, i + 1, z, lamp('up') if z in (13, 10) else railing('west' if x < 0 else 'east'))
 
 
+def footing(v):
+    """Where the ground is a few blocks lower than at the middle, the legs and the ramp still reach it."""
+    for x, z, _ in [(x, z, st) for (x, y, z), st in v.b.items() if y == 0 and st != AIR]:
+        for y in range(-FOOT, 0): v.set(x, y, z, C + 'cut_scorchia_bricks')
+
+
 def no_ship():
     v = V()
     v.sculpt(lambda X, Y, Z: np.maximum(body(X, Y, Z), -np.maximum(np.abs(Y - 7.5) - .5, -body(X, Y, Z, 1.1))), (-21, 4, -16, 22, 12, 16), skin)
@@ -105,8 +114,11 @@ def no_ship():
     v.chest(14, 6, -1, 'west', 'no_ship'); v.chest(14, 6, 1, 'west', 'no_ship'); v.chest(11, 6, 5, 'north', 'no_ship')
     v.set(9, 9, 0, GLOBE); v.set(13, 9, 0, GLOBE)
     for z in (-5, 5): v.set(7, 8, z, lamp('south' if z < 0 else 'north'))
+    footing(v)
+    v.mark(3, 6, 2, 'stp', 'stp_folk')                          # the one Sister who keeps the ship
     return v
 
 
 if __name__ == '__main__':
     write({'no_ship': no_ship})
+    unsweep(structlib.OUT + '/no_ship.nbt')

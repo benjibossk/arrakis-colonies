@@ -1,0 +1,18 @@
+{
+ "structures": [
+  {
+   "structure": "dune:buzzell_rock",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:one_site",
+  "distance": 6,
+  "salt": 51081,
+  "ground": {
+   "radius": 40,
+   "max_rise": 14,
+   "min_y": 34
+  }
+ }
+}
