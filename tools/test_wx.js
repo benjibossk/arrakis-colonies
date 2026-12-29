@@ -43,6 +43,8 @@ ways.forEach(([id, way]) => {
   const keys = ['op.' + id + '.name', 'op.' + id + '.about', 'op.' + id + '.won', 'op.' + id + '.way.' + way].concat(steps.map(s => 'op.' + id + '.step.' + s.id))
   Object.keys(chapter.voices[id]).forEach(step => keys.push('era.who.' + chapter.voices[id][step], 'era.line.' + id + '.' + step))
   Object.keys(chapter.voices[id]).forEach(step => assert(Object.keys(X.OPS[id].ways).some(w => X.OPS[id].ways[w].some(s => s.id == step)), id + ': voice of an unknown step ' + step))
+  if (steps.some(s => s.kind == 'terms')) keys.push('m7.side.' + id + '.a', 'm7.side.' + id + '.b')
+  if (steps.some(s => s.kind == 'bout')) keys.push('m8.champion.' + id)
   Object.keys(X.OPS[id].choices || {}).forEach(f => keys.push('wr.choice.' + f, 'wr.chosen.' + f, 'wr.after.' + f))
   if (X.OPS[id].choices) keys.push('wr.rule.wr_pages', 'wr.station.wr_pages.0', 'wr.pages.lines')
   if (X.OPS[id].choices) assert.strictEqual(X.WR.wr_pages.view(X.WR.wr_pages.init(), 0).buttons.map(b => b[3]).join(), Object.keys(X.OPS[id].choices).join(), id + ': buttons and choices of the war differ')
