@@ -16,6 +16,7 @@ Boards first: skill `dune-reference-boards`. Same architecture as the colony sty
 1. List what the game expects from the old one: size, entrance side, `dune_spawn` markers, chests and loot tables, banners, quest and script references (`grep -rn <name> server/kubejs server/config tools`). Keep the same names, or change every reference.
 2. Draw the new masses, render with `tools/iso_nbt.py` or `tools/render_nbt.py`, compare with the board, three rounds.
 3. Ground: buried foundations of at least 4 blocks, no floating edge on dunes, no cube of air cut in a hill.
+   Buried layers: use `dune_creatures:sunk_pool_element` with `ground_level_delta` = first layer over the ground and `start_height` 0 (`sunk` in `tools/gen_storyplaces.py`, `tools/gen_wikiplaces.py`). With a plain `single_pool_element` and a negative start, the game digs a pit up to 12 blocks wide round the place. `tools/test_buried.js` checks it.
 4. Life: a way in, light, people of the House (skill `dune-characters`), loot worth the trip, one reason to come back.
 5. In game: `/place structure dune:<name>` on flat ground and on a slope, then `/locate structure dune:<name>` in fresh chunks. Walk through it.
 

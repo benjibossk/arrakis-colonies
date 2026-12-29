@@ -10,11 +10,14 @@ def w(p, o):
     json.dump(o, open(f'{D}/{p}', 'w', newline='\n'), indent=1)
 
 
-def place(name, biomes, start, placement, heightmap=True, extra=None):
+def place(name, biomes, start, placement, heightmap=True, extra=None, sunk=0):
+    # sunk: the first layer of the template over the ground, when layers of it are buried (the mod's SunkPoolElement):
+    # without it the game digs a pit round the buried layers
+    kind = {'element_type': 'dune_creatures:sunk_pool_element', 'ground_level_delta': sunk} if sunk else {'element_type': 'minecraft:single_pool_element'}
     w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})
     w(f'tags/worldgen/biome/has_structure/{name}.json', {'values': [f'dune:{b}' for b in biomes]})
     w(f'worldgen/template_pool/{name}/start.json', {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
-        'element_type': 'minecraft:single_pool_element', 'location': f'dune:{name}', 'processors': 'minecraft:empty', 'projection': 'rigid'}}]})
+        **kind, 'location': f'dune:{name}', 'processors': 'minecraft:empty', 'projection': 'rigid'}}]})
     w(f'worldgen/structure/{name}.json', {
         'type': 'minecraft:jigsaw', 'biomes': f'#dune:has_structure/{name}', 'step': 'surface_structures', 'spawn_overrides': {},
         'terrain_adaptation': 'none' if not heightmap else 'beard_thin', 'start_pool': f'dune:{name}/start', 'size': 1,
@@ -31,8 +34,8 @@ place('buzzell_rock', ['caladan_ocean'], 31,
       {'distance': 6, 'salt': 51081, 'ground': {'radius': 40, 'max_rise': 14, 'min_y': 34}},
       heightmap=False, extra={'liquid_settings': 'ignore_waterlogging'})
 # The landed no-ship of Wallach IX: one in the world, away from the school and the domes (they are never told of it: the two
-# would ask each other forever). Its template starts 5 blocks under the ground (the footing of its legs and ramp).
-place('no_ship', ['wallach_moors', 'wallach_cliffs', 'wallach_flats'], -4,
+# would ask each other forever). The first 5 layers of its template are under the ground (the footing of its legs and ramp).
+place('no_ship', ['wallach_moors', 'wallach_cliffs', 'wallach_flats'], 0,
       {'distance': 12, 'salt': 51082, 'clear_of': [{'set': 'dune:wallach_school', 'chunks': 16}, {'set': 'dune:wallach_domes', 'chunks': 12}],
-       'ground': {'radius': 24, 'max_rise': 4, 'min_y': 64, 'footprint': {'width': 41, 'depth': 29, 'x1': 0, 'z1': 0, 'x2': 40, 'z2': 28}}})
+       'ground': {'radius': 24, 'max_rise': 4, 'min_y': 64, 'footprint': {'width': 41, 'depth': 29, 'x1': 0, 'z1': 0, 'x2': 40, 'z2': 28}}}, sunk=5)
 print('ok')
