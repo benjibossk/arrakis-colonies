@@ -501,7 +501,7 @@ Closed by default: an operator opens the lot with `/dune_handarms on`, and playe
 | Shigawire snare | on the ground (3 s daze, three per player, gone at a restart) or as a garrote from behind |
 | Chaumas | poison in food that shows its signs at once and strikes after 30 s (PvP only) |
 | Residual poison | two hearts less for three days of play; a counter-dose holds it off one day, a full antidote cures it (PvP only) |
-| Cibus hood | a face seen from a distance counts half in the two watching missions |
+| Cibus hood | put on by a right click (it swaps with what is on the head); a face seen from a distance counts half in the two watching missions |
 
 Rules: a daze never lasts more than 3 s and is followed by 20 s of immunity; champions and bosses only slow down; villagers, merchants, allies, mission people and figures that already had no AI are never touched; a dazed captain yields below 35% of health (25% otherwise).
 

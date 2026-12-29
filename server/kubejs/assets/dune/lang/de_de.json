@@ -13092,6 +13092,8 @@
   "item.dune.cibus_hood": "Cibus-Haube",
   "dune.hna.closed": "Handwaffen sind auf diesem Server gesperrt.",
   "dune.hna.no_needle": "Keine Betäubernadel.",
+  "dune.hna.no_binding": "Was du auf dem Kopf trägst, ist verflucht und lässt sich nicht abnehmen.",
+  "dune.hna.hood_tip": "Rechtsklick zum Aufsetzen.",
   "dune.hna.no_pvp": "Hier nicht gegen Spieler.",
   "dune.hna.no_duel": "Nicht während eines Duells.",
   "dune.hna.no_kept": "Hier nicht anwendbar.",

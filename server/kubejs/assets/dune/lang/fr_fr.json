@@ -13092,6 +13092,8 @@
   "item.dune.cibus_hood": "Capuche cibus",
   "dune.hna.closed": "Les armes de poing sont fermées sur ce serveur.",
   "dune.hna.no_needle": "Pas d’aiguille d’étourdisseur.",
+  "dune.hna.no_binding": "Ce que vous portez sur la tête est maudit et ne s’enlève pas.",
+  "dune.hna.hood_tip": "Clic droit pour la mettre.",
   "dune.hna.no_pvp": "Pas contre les joueurs ici.",
   "dune.hna.no_duel": "Pas pendant un duel.",
   "dune.hna.no_kept": "Inutilisable sur celui-ci.",

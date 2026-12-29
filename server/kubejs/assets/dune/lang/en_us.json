@@ -13092,6 +13092,8 @@
   "item.dune.cibus_hood": "Cibus Hood",
   "dune.hna.closed": "Hand weapons are closed on this server.",
   "dune.hna.no_needle": "No stunner needle.",
+  "dune.hna.no_binding": "What you wear on your head is cursed and will not come off.",
+  "dune.hna.hood_tip": "Right-click to put it on.",
   "dune.hna.no_pvp": "Not against players here.",
   "dune.hna.no_duel": "Not during a duel.",
   "dune.hna.no_kept": "It cannot be used on this one.",

@@ -13092,6 +13092,8 @@
   "item.dune.cibus_hood": "Kaptur cibus",
   "dune.hna.closed": "Broń ręczna jest na tym serwerze zamknięta.",
   "dune.hna.no_needle": "Brak igły do ogłuszacza.",
+  "dune.hna.no_binding": "To, co masz na głowie, jest przeklęte i nie da się go zdjąć.",
+  "dune.hna.hood_tip": "Kliknij prawym przyciskiem, aby założyć.",
   "dune.hna.no_pvp": "Tutaj nie przeciw graczom.",
   "dune.hna.no_duel": "Nie w trakcie pojedynku.",
   "dune.hna.no_kept": "Na tym nie można tego użyć.",

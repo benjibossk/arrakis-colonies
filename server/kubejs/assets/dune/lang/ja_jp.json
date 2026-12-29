@@ -13092,6 +13092,8 @@
   "item.dune.cibus_hood": "サイバスのフード",
   "dune.hna.closed": "このサーバーでは携行武器は無効です。",
   "dune.hna.no_needle": "スタナー針がありません。",
+  "dune.hna.no_binding": "頭の装備は呪われていて外せない。",
+  "dune.hna.hood_tip": "右クリックでかぶる。",
   "dune.hna.no_pvp": "ここではプレイヤーに使えません。",
   "dune.hna.no_duel": "決闘中は使えません。",
   "dune.hna.no_kept": "この相手には使えません。",

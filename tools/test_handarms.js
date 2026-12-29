@@ -100,7 +100,7 @@ function world(files) {
   const ctx = vm.createContext({
     TR: k => text('dune.' + k), ItemEvents: events('item'), EntityEvents: events('entity'), BlockEvents: events('block'), ServerEvents: events('server'), PlayerEvents: events('player'),
     soundAt: () => {}, duneCampOf: t => t.camp || '', duneIsFriend: (a, b) => a == b, getFaction: p => p.house || '', planTeam: () => [],
-    boutOf: () => null, duelOf: () => null, BOUCLIER: { isOn: () => false }, POISON: { immune: 24000 }, poisonStrike: p => w.ran.push('strike ' + p.username),
+    boutOf: () => null, duelOf: () => null, BOUCLIER: { isOn: () => false }, Java: { loadClass: () => ({ PREVENT_ARMOR_CHANGE: 'binding', has: s => !!s.cursed }) }, POISON: { immune: 24000 }, poisonStrike: p => w.ran.push('strike ' + p.username),
     poisonSeller: () => w.seller, getRep: () => 0, dvCount: () => w.coins, dvTake: (p, id, n) => w.coins -= n, Item: { of: id => id },
     dvButton: (k, c, command) => command, dvTellraw: (s, p, parts) => w.buttons.push(parts[0])
   })
@@ -266,6 +266,32 @@ const WIRED = {
     assert.strictEqual(seen(false), 1)
     assert.strictEqual(seen(true), 0.5)
   },
+  'the hood is swapped with what is on the head, never copied or lost': F => {
+    const stack = (id, cursed) => ({ id: id, cursed: cursed, copy: () => stack(id, cursed) })
+    const click = (head, hand, creative) => {
+      const w = world(F), p = w.player('a'), slot = { head: stack(head.id, head.cursed), hand: stack(hand) }
+      p.isCreative = () => creative
+      p.getItemBySlot = () => slot.head
+      p.setItemSlot = (_, s) => slot.head = s
+      p.setItemInHand = (_, s) => slot.hand = s
+      p.swing = () => {}
+      let cancelled = false
+      w.on['item.rightClicked:dune:cibus_hood']({ player: p, item: slot.hand, hand: 'MAIN_HAND', cancel: () => cancelled = true })
+      return [slot.head.id, slot.hand.id, cancelled, w.said]
+    }
+    for (const creative of [false, true]) {
+      assert.deepStrictEqual(click({ id: 'minecraft:air' }, 'dune:cibus_hood', creative).slice(0, 3), ['dune:cibus_hood', 'minecraft:air', true])
+      assert.deepStrictEqual(click({ id: 'minecraft:iron_helmet' }, 'dune:cibus_hood', creative).slice(0, 3), ['dune:cibus_hood', 'minecraft:iron_helmet', true])
+      assert.deepStrictEqual(click({ id: 'minecraft:iron_helmet', cursed: true }, 'dune:cibus_hood', creative),
+        ['minecraft:iron_helmet', 'dune:cibus_hood', false, ['dune.hna.no_binding']])
+    }
+  },
+  'the hood is a plain item, so that its model is drawn on the head': F => {
+    const line = F.items.split('\n').find(l => l.includes("create('dune:cibus_hood'"))
+    assert(!line.includes("'helmet'") && line.includes('maxStackSize(1)'))
+    const m = JSON.parse(read('assets/dune/models/item/cibus_hood.json'))
+    assert(m.display.head && m.elements.length > 20, 'no model in relief on the head')
+  },
   'the two watching missions are told about the hood': F => ['acts4', 'acts5'].forEach(k => assert(F[k].includes('hnaHooded(p)'), k)),
   'every item is registered, made, priced, modelled and named': F => {
     const ids = [...F.items.matchAll(/'dune:([a-z_]+)'/g)].map(m => m[1])
@@ -274,14 +300,14 @@ const WIRED = {
     ids.forEach(id => {
       assert(new RegExp("'([0-9]x )?dune:" + id + "',").test(F.recipes), 'no recipe ' + id)
       const m = JSON.parse(read('assets/dune/models/item/' + id + '.json'))
-      assert(fs.existsSync(path.join(__dirname, '..', 'server', 'kubejs', 'assets', 'dune', 'models', m.parent.split(':')[1] + '.json')), 'no model ' + id)
+      assert(m.elements && m.elements.length && m.display, 'no model in relief ' + id)
       LANGS.forEach(l => assert(JSON.parse(F[l])['item.dune.' + id], l + ' ' + id))
     })
     Object.keys(w.api.HNA.price).forEach(id => assert(ids.includes(id), 'sold but not registered ' + id))
   },
   'every message exists in the eleven languages': F => {
     const keys = [...F.game.matchAll(/(?:TR\(|hnaSay\([a-z]+, )'(hna\.)?([a-z_]+)'/g)].filter(m => m[1] ? !m[2].endsWith('_') : !m[0].startsWith('TR') && m[2] != 'no_').map(m => m[2])
-    const all = keys.concat(['no_duel', 'no_pvp', 'no_kept', 'switched_on', 'switched_off', 'pvp_on', 'pvp_off'])
+    const all = keys.concat(['no_duel', 'no_pvp', 'no_kept', 'hood_tip', 'switched_on', 'switched_off', 'pvp_on', 'pvp_off'])
     assert(all.length > 20)
     LANGS.forEach(l => { const t = JSON.parse(F[l]); all.forEach(k => assert(t['dune.hna.' + k], l + ' ' + k)) })
   }
@@ -312,6 +338,8 @@ const WFAULTS = {
   'the smugglers sell nothing while closed': ['game', 'if (!hnaOn(s)) return\n  Object', 'Object'],
   'the smugglers sell only face to face': ['game', '!poisonSeller(p) || ', ''],
   'the poison shop shows the goods': ['poison', 'hnaShop(s, p)', 'hnaShop()'],
+  'the hood is swapped with what is on the head, never copied or lost': ['game', 'p.setItemInHand(e.hand, taken)', ''],
+  'the hood is a plain item, so that its model is drawn on the head': ['items', "create('dune:cibus_hood')", "create('dune:cibus_hood', 'helmet')"],
   'the hood counts only while the lot is open': ['game', 'p => hnaOn(p.level.server) && String', 'p => String'],
   'tail: a hooded face at a distance counts half': ['m7', ' && !e.low && !e.hood)', ' && !e.low)'],
   'spy: a hooded face at a distance counts half': ['m8', ' && !q.low && !q.hood))', ' && !q.low))'],

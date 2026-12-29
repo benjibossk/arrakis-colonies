@@ -13092,6 +13092,8 @@
   "item.dune.cibus_hood": "西布斯兜帽",
   "dune.hna.closed": "本服务器未开启手持武器。",
   "dune.hna.no_needle": "没有击昏针。",
+  "dune.hna.no_binding": "你头上戴的东西受到诅咒，无法取下。",
+  "dune.hna.hood_tip": "右键戴上。",
   "dune.hna.no_pvp": "这里不能对玩家使用。",
   "dune.hna.no_duel": "决斗中不能使用。",
   "dune.hna.no_kept": "不能对这个目标使用。",

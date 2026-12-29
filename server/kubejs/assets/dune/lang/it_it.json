@@ -13092,6 +13092,8 @@
   "item.dune.cibus_hood": "Cappuccio cibus",
   "dune.hna.closed": "Le armi da mano sono chiuse su questo server.",
   "dune.hna.no_needle": "Nessun ago da storditore.",
+  "dune.hna.no_binding": "Ciò che porti in testa è maledetto e non si toglie.",
+  "dune.hna.hood_tip": "Clic destro per indossarlo.",
   "dune.hna.no_pvp": "Qui non contro i giocatori.",
   "dune.hna.no_duel": "Non durante un duello.",
   "dune.hna.no_kept": "Non si può usare su questo.",
