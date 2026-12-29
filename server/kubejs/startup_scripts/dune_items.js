@@ -80,7 +80,7 @@ StartupEvents.registry('block', e => {
     .soundType('wool').hardness(0.5).resistance(1)
     .notSolid().noCollision().box(0, 0, 0, 16, 14, 16)
   // Glowglobe: a lamp on suspensors, placed anywhere or following its owner (server_scripts/dune_glowglobe.js)
-  e.create('dune:glowglobe').displayName('Glowglobe')
+  e.create('dune:glowglobe', 'cardinal').displayName('Glowglobe')
     .soundType('glass').hardness(0.2).resistance(1).lightLevel(1.0)
     .notSolid().noCollision().box(5, 5, 5, 11, 11, 11)
   // Death-still of the sietch: placed by server_scripts/dune_deathstill.js, cannot be broken or taken

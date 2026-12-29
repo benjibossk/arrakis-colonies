@@ -55,7 +55,7 @@ function glowMove(p) {
     if (globe && globe.isAlive()) globe.discard()
     p.server.runCommandSilent(`execute in ${dim} run kill @e[type=minecraft:item_display,tag=${GLOW_TAG}_${name}]`)
     globe = p.level.createEntity('minecraft:item_display')
-    globe.mergeNbt('{item:{id:"dune:glowglobe",count:1},brightness:{sky:15,block:15},teleport_duration:4}')
+    globe.mergeNbt('{item:{id:"dune:glowglobe",count:1},brightness:{sky:15,block:15},billboard:"vertical",teleport_duration:4}')
     globe.setPosition(x, y, z)
     globe.addTag(GLOW_TAG)
     globe.addTag(GLOW_TAG + '_' + name)
