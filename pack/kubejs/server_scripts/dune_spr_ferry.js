@@ -10,11 +10,13 @@ const SPR_FERRY_CLIMB = 10        // seconds of climb before the sand comes back
 const SPR_FERRY_GONE = 18         // seconds after the hook, or after leaving empty, before it is out of sight
 const SPR_FERRY_FORGET = 600      // a ship that is never found again is forgotten
 
-let sprSubs = null, sprSubGone = null
+// the crafts are asked of dune_ships: on a dedicated server Rhino cannot read the container class of Sable
+let sprLifts = null
 try {
-  sprSubs = Java.loadClass('dev.ryanhcode.sable.api.sublevel.SubLevelContainer')
-  sprSubGone = Java.loadClass('dev.ryanhcode.sable.sublevel.storage.SubLevelRemovalReason')
-} catch (err) { console.warn('[dune] Sable not there: the hired carryall of the spice campaign is not shown') }
+  sprLifts = Java.loadClass('fr.dune.ships.Lifts')
+  if (!sprLifts.crafts || !sprLifts.takeAway) sprLifts = null
+} catch (err) { sprLifts = null }
+if (sprLifts == null) console.warn('[dune] dune_ships jar missing or older than the pack: the hired carryall of the spice campaign is not shown')
 
 function sprFerry(s) {
   if (sprMem.ferry === undefined) sprMem.ferry = sprRead(s, 'spr_ferry')
@@ -22,10 +24,10 @@ function sprFerry(s) {
 }
 function sprFerryKeep(s, f) { sprMem.ferry = f; s.persistentData.putString('spr_ferry', JSON.stringify(f)) }
 
-// every ship and hooked load of the planet, by id
+// every ship and hooked load of the planet: id -> [x, y, z]
 function sprFerrySubs(lvl) {
   let all = {}
-  if (sprSubs != null) sprSubs.getContainer(lvl).getAllSubLevels().forEach(c => { all[String(c.getUniqueId())] = c })
+  if (sprLifts != null) sprLifts.crafts(lvl).forEach((id, at) => { all[String(id)] = at })
   return all
 }
 
@@ -46,7 +48,7 @@ function sprFerryNoise(lvl, f, why) {
 
 // Each second of work: once the carryall is close enough, it appears to the south and flies in
 function sprFerryCall(s, lvl, run, site) {
-  if (sprSubs == null || run.eta === null || run.ferried || sprFerry(s) != null) return
+  if (sprLifts == null || run.eta === null || run.ferried || sprFerry(s) != null) return
   let left = (run.eta - run.t) / (run.test ? 4 : 1)      // real seconds
   if (left > SPR_FERRY_SOON) return
   run.ferried = true
@@ -73,7 +75,7 @@ function sprFerryAway(s, run, site) {
   f.step = 'leave'
   f.t = 0
   // too far to reach it: it flies off empty
-  if (ship != null && Math.hypot(ship.logicalPose().position().x() - mid.x, ship.logicalPose().position().z() - mid.z) < 24) {
+  if (ship != null && Math.hypot(ship[0] - mid.x, ship[2] - mid.z) < 24) {
     let b = liftBox(site)    // dune_lift.js
     f.load = sprFerryMake(s, lvl, `dune_ship hook ${f.ship.substring(0, 8)} ${b[0]} ${b[1]} ${b[2]} ${b[3]} ${b[4]} ${b[5]}`) || ''
     if (f.load != '') sprSay(s, run, site, TR('spr.ferry_up').color('gold'))
@@ -94,7 +96,7 @@ function sprFerryTick(s) {
     // the harvest ended otherwise (worm, order, another carryall): away, empty
     if (run == null || run.id != f.run) { f.step = 'leave'; f.t = 0 }
     else if (ship != null) {
-      let z = ship.logicalPose().position().z()
+      let z = ship[2]
       sprFerryDrive(s, f, sprDrive(z, f.z), 0)
       if (!f.heard && Math.abs(z - f.z) < 8) { f.heard = true; sprFerryNoise(lvl, f, 'land') }
     }
@@ -103,7 +105,7 @@ function sprFerryTick(s) {
     if (ship != null) sprFerryDrive(s, f, 1, 1)
     if (f.t >= SPR_FERRY_GONE) {
       let load = f.load == '' ? null : subs[f.load]
-      sprFerryRemove(s, lvl, f, [ship, load])
+      sprFerryRemove(lvl, [f.ship, f.load].filter(id => id != ''))
       if (ship != null) f.ship = ''
       if (load != null) f.load = ''
       if (f.ship == '' && f.load == '' || f.t >= SPR_FERRY_FORGET) { sprFerryKeep(s, null); return }
@@ -112,14 +114,5 @@ function sprFerryTick(s) {
   sprFerryKeep(s, f)
 }
 
-// whoever climbed aboard is put off first, and comes down slowly
-function sprFerryRemove(s, lvl, f, crafts) {
-  crafts.filter(c => c != null).forEach(c => {
-    let at = c.logicalPose().position()
-    stormPlayers(s).filter(p => Math.abs(p.x - at.x()) < 30 && Math.abs(p.z - at.z()) < 30 && p.y > f.g + 8).forEach(p => {
-      p.stopRiding()
-      s.runCommandSilent(`effect give ${p.username} minecraft:slow_falling 30 0 true`)
-    })
-    sprSubs.getContainer(lvl).removeSubLevel(c, sprSubGone.REMOVED)
-  })
-}
+// whoever climbed aboard is put off first, and comes down slowly (Lifts.java)
+function sprFerryRemove(lvl, ids) { ids.forEach(id => sprLifts.takeAway(lvl, id)) }

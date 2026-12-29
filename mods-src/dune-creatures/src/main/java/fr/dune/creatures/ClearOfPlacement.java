@@ -3,18 +3,25 @@ package fr.dune.creatures;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.LegacyRandomSource;
+import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 /**
  * minecraft:random_spread that stays clear of several other structure sets. The vanilla exclusion zone takes only
@@ -29,13 +36,20 @@ public final class ClearOfPlacement extends RandomSpreadStructurePlacement {
     }
 
     /** Ground heights at the centre, the corners and the sides of a square: none under "min_y", "max_rise" blocks apart at most. */
-    public record Ground(int radius, int maxRise, int minY) {
+    public record Ground(int radius, int maxRise, int minY, Optional<Footprint> footprint) {
         static final Codec<Ground> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.intRange(1, 64).fieldOf("radius").forGetter(Ground::radius),
                 Codec.intRange(0, 256).fieldOf("max_rise").forGetter(Ground::maxRise),
-                Codec.INT.optionalFieldOf("min_y", -64).forGetter(Ground::minY)).apply(i, Ground::new));
+                Codec.INT.optionalFieldOf("min_y", -64).forGetter(Ground::minY),
+                Footprint.CODEC.optionalFieldOf("footprint").forGetter(Ground::footprint)).apply(i, Ground::new));
 
-        boolean suits(DensityFunction density, int x, int z) {
+        /** Whether the piece started in this chunk has the ground it wants. Without a footprint: the square round the anchor. */
+        boolean suits(DensityFunction density, long seed, int chunkX, int chunkZ, int anchorX, int anchorZ) {
+            return footprint.isEmpty() ? suits(density, anchorX, anchorZ)
+                    : footprint.get().suits(density, seed, chunkX, chunkZ, maxRise, minY);
+        }
+
+        private boolean suits(DensityFunction density, int x, int z) {
             int low = Integer.MAX_VALUE;
             int high = Integer.MIN_VALUE;
             for (int dx = -1; dx <= 1; dx++) {
@@ -58,6 +72,97 @@ public final class ClearOfPlacement extends RandomSpreadStructurePlacement {
                 }
             }
             return -64;
+        }
+    }
+
+    /**
+     * The real ground under a jigsaw piece: "size" = width and depth of its template, x1..z2 = the part that has to be seated,
+     * both as the template is saved. The game starts such a piece at the corner of the chunk and turns it one of four ways
+     * around that corner, drawn from the seed and the chunk: the same draw is made here, and the whole turned part is read,
+     * edges included, with the middle of the piece, where the game takes its height.
+     */
+    public record Footprint(int width, int depth, int x1, int z1, int x2, int z2) {
+        static final Codec<Footprint> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.intRange(1, 512).fieldOf("width").forGetter(Footprint::width),
+                Codec.intRange(1, 512).fieldOf("depth").forGetter(Footprint::depth),
+                Codec.intRange(0, 511).fieldOf("x1").forGetter(Footprint::x1),
+                Codec.intRange(0, 511).fieldOf("z1").forGetter(Footprint::z1),
+                Codec.intRange(0, 511).fieldOf("x2").forGetter(Footprint::x2),
+                Codec.intRange(0, 511).fieldOf("z2").forGetter(Footprint::z2)).apply(i, Footprint::new));
+
+        private static final int STEP = 8;
+
+        /** Structure.GenerationContext.makeRandom and the first draw of JigsawPlacement.addPieces (a constant start_height draws nothing). */
+        static Rotation rotation(long seed, int chunkX, int chunkZ) {
+            WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0L));
+            random.setLargeFeatureSeed(seed, chunkX, chunkZ);
+            return Rotation.getRandom(random);
+        }
+
+        /** The points read, in blocks: the middle of the piece first, then the corners, sides and centre of the part, then a grid. */
+        List<BlockPos> points(long seed, int chunkX, int chunkZ) {
+            Rotation turn = rotation(seed, chunkX, chunkZ);
+            BlockPos corner = new BlockPos(chunkX * 16, 0, chunkZ * 16);
+            BlockPos far = turned(turn, width - 1, depth - 1);
+            List<BlockPos> points = new ArrayList<>();
+            points.add(corner.offset(mid(corner.getX(), far.getX()), 0, mid(corner.getZ(), far.getZ())));
+            for (int i = 0; i <= 2; i++) {
+                for (int k = 0; k <= 2; k++) {
+                    points.add(corner.offset(turned(turn, x1 + (x2 - x1) * i / 2, z1 + (z2 - z1) * k / 2)));
+                }
+            }
+            for (int x = x1; x < x2 + STEP; x += STEP) {
+                for (int z = z1; z < z2 + STEP; z += STEP) {
+                    points.add(corner.offset(turned(turn, Math.min(x, x2), Math.min(z, z2))));
+                }
+            }
+            return points;
+        }
+
+        /** Block offset of the middle of the turned box, rounded as JigsawPlacement rounds (min + max) / 2 of world coordinates. */
+        private static int mid(int corner, int far) {
+            return (2 * corner + far) / 2 - corner;
+        }
+
+        private static BlockPos turned(Rotation turn, int x, int z) {
+            return StructureTemplate.transform(new BlockPos(x, 0, z), Mirror.NONE, turn, BlockPos.ZERO);
+        }
+
+        boolean suits(DensityFunction density, long seed, int chunkX, int chunkZ, int maxRise, int minY) {
+            int low = Integer.MAX_VALUE;
+            int high = Integer.MIN_VALUE;
+            int y = 256;
+            for (BlockPos point : points(seed, chunkX, chunkZ)) {
+                y = surface(density, point.getX(), point.getZ(), y);
+                low = Math.min(low, y);
+                high = Math.max(high, y);
+                if (low < minY || high - low > maxRise) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        /** Highest solid block to one block, looked for from a little above the last point's: the ground rarely jumps. */
+        private static int surface(DensityFunction density, int x, int z, int last) {
+            int y = Math.min(256, last + 24);
+            if (solid(density, x, y, z)) {
+                while (y < 256 && solid(density, x, y + 4, z)) {
+                    y += 4;
+                }
+            } else {
+                do {
+                    y -= 4;
+                } while (y > -64 && !solid(density, x, y, z));
+            }
+            if (solid(density, x, y + 2, z)) {
+                y += 2;
+            }
+            return solid(density, x, y + 1, z) ? y + 1 : y;
+        }
+
+        private static boolean solid(DensityFunction density, int x, int y, int z) {
+            return density.compute(new DensityFunction.SinglePointContext(x, y, z)) > 0;
         }
     }
 
@@ -89,7 +194,7 @@ public final class ClearOfPlacement extends RandomSpreadStructurePlacement {
                 return false;
             }
         }
-        return ground.isEmpty() || ground.get().suits(state.randomState().router().finalDensity(), x * 16 + 8, z * 16 + 8);
+        return ground.isEmpty() || ground.get().suits(state.randomState().router().finalDensity(), state.getLevelSeed(), x, z, x * 16 + 8, z * 16 + 8);
     }
 
     @Override

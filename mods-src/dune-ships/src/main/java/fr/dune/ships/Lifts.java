@@ -317,6 +317,38 @@ public final class Lifts {
         }
     }
 
+    /**
+     * Every craft of a level, for the scripts: id to {x, y, z}. The scripts cannot ask Sable themselves: on a dedicated
+     * server its container class names a client class, and Rhino then sees none of its methods.
+     */
+    public static Map<String, double[]> crafts(ServerLevel level) {
+        Map<String, double[]> all = new HashMap<>();
+        ServerSubLevelContainer container = SubLevelContainer.getContainer(level);
+        if (container != null) {
+            for (ServerSubLevel craft : List.copyOf(container.getAllSubLevels())) {
+                if (!craft.isRemoved()) {
+                    Vector3dc at = craft.logicalPose().position();
+                    all.put(craft.getUniqueId().toString(), new double[] {at.x(), at.y(), at.z()});
+                }
+            }
+        }
+        return all;
+    }
+
+    /** Takes a craft out of the world, for the scripts. False when it is not loaded. */
+    public static boolean takeAway(ServerLevel level, String id) {
+        ServerSubLevelContainer container = SubLevelContainer.getContainer(level);
+        if (container != null) {
+            for (ServerSubLevel craft : List.copyOf(container.getAllSubLevels())) {
+                if (!craft.isRemoved() && craft.getUniqueId().toString().equals(id)) {
+                    remove(craft);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** Whoever stands on it falls slowly. */
     private static void remove(ServerSubLevel craft) {
         for (Entity entity : ShipBuilder.passengers(craft)) {

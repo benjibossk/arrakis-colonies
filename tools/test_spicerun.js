@@ -277,7 +277,7 @@ const play = (run, o, until, hands) => {
 // ---------- who gives the orders, and the hired carryall in sight ----------
 // A server with players, teams, Houses and a sky: the ships are moved by their orders only, and a command may be refused
 function world(opt) {
-  const w = { opt: opt || {}, commands: [], run: [], noise: [], online: [], teams: {}, ships: new Map(), n: 0, effects: [], stored: {} }
+  const w = { opt: opt || {}, commands: [], run: [], noise: [], online: [], teams: {}, ships: new Map(), n: 0, effects: [], away: [], stored: {} }
   const msg = (k, a) => ({ k: k, a: a, color() { return this } })
   const player = (id, team, house, x, z) => {
     const p = { id: id, uuid: id, username: 'P_' + id, x: x, y: 66, z: z, said: [], level: { dimension: 'dune:arrakis' }, vehicle: null,
@@ -331,7 +331,11 @@ function world(opt) {
     }
     throw new Error('not a command of dune_ships: ' + c)
   }
-  const container = { getAllSubLevels: () => w.opt.unloaded ? [] : Array.from(w.ships.values()), removeSubLevel: c => w.ships.delete(c.id) }
+  // fr.dune.ships.Lifts. Sable's own container class cannot be read by Rhino on a dedicated server: no script may load it
+  const lifts = {
+    crafts: () => ({ forEach: f => { if (!w.opt.unloaded) w.ships.forEach(c => f(c.id, [c.x, c.y, c.z])) } }),
+    takeAway: (lvl, id) => { w.away.push(id); return !w.opt.unloaded && w.ships.delete(id) }
+  }
   const none = () => {}
   const g = {
     console, TR: (k, ...a) => msg(k, a), TO: (k, ...a) => ({ k: k, a: a }), frontId: p => p.id,
@@ -349,7 +353,7 @@ function world(opt) {
     liftRefuse: (p, why) => { p.said.push({ k: 'harvest.' + why }); return false }, directionKey: () => '',
     resultat: (s, c) => command(c), NOISE_NEAR: 64, noiseNearest: () => w.a, noiseCall: (p, why) => w.noise.push(why),
     WORMSIGN: { harvester: { s: WAIT } }, HARV_SIGN: 2400, HARV_SPOT: 1200, HARV_LURED: 1800, HARV_NEAR: 100,
-    Java: { loadClass: name => name.indexOf('SubLevelContainer') >= 0 ? { getContainer: () => container } : { REMOVED: 'removed' } },
+    Java: { loadClass: name => { assert.strictEqual(name, 'fr.dune.ships.Lifts'); return lifts } },
     EntityEvents: { death: none }, BlockEvents: { broken: none, placed: none, rightClicked: none },
     ServerEvents: { tick: f => { w.tick = f }, commandRegistry: none }
   }
@@ -499,7 +503,8 @@ function flight(opt, end) {
   for (let i = 0; i < 3; i++) w.sky()
   assert.strictEqual(w.ships.size, 0, 'ship and load are gone')
   assert.strictEqual(w.z.sprFerry(w.s), null)
-  assert(w.a.got_off && w.effects.some(c => c.indexOf('slow_falling 30') > 0), 'whoever was aboard comes down slowly')
+  // Lifts.takeAway sets whoever is aboard down slowly: every craft has to leave through it
+  assert.strictEqual(new Set(w.away).size, 2, 'ship and load both leave through takeAway')
   assert.strictEqual(w.commands.filter(c => c.indexOf(' hook ') > 0).length, 1)
 }
 // little time left: it appears near enough to still be there

@@ -102,7 +102,7 @@ public final class OneSitePlacement extends RandomSpreadStructurePlacement {
                     if (rough == null) {
                         rough = new ChunkPos(x, z);
                     }
-                    if (ground.isEmpty() || ground.get().suits(state.randomState().router().finalDensity(), x * 16, z * 16)) {
+                    if (ground.isEmpty() || ground.get().suits(state.randomState().router().finalDensity(), state.getLevelSeed(), x, z, x * 16, z * 16)) {
                         best = new ChunkPos(x, z);
                         nearest = away;
                     }

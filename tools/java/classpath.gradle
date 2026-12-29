@@ -1,0 +1,3 @@
+// For tools/test_footprint.py: the jars the mod compiles against, one per line. Compiles nothing.
+//   ./gradlew -q -I ../../tools/java/classpath.gradle printCp > cp.txt
+allprojects { afterEvaluate { p -> p.tasks.register('printCp') { doLast { p.configurations.runtimeClasspath.files.each { println it } } } } }

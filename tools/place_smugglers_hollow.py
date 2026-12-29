@@ -19,7 +19,7 @@ WALL, FOOTING, FLOOR, CEIL = C + 'cut_limestone_bricks', BRICK, C + 'polished_cu
 PLATE, RUST = C + 'industrial_iron_block', MC + 'waxed_exposed_cut_copper'
 SEAT = C + 'brown_seat'
 CASING = C + 'andesite_casing'
-DEEP, PAD = 8, 8                                                  # layers under the sand, and how far the foot runs out
+DEEP, PAD = 11, 8                                                 # layers under the sand (the ground check lets it drop by 8), and how far the foot runs out
 SCREE = [C + 'cut_dripstone'] * 3 + [ROCK] * 2 + [C + 'layered_ochrum', CUT_ROCK]   # the foot: no bare clay
 # the foot of the ridge, seen from above
 FOOT = [(1, 6), (9, 1), (20, 3), (30, -1), (40, 2), (47, 9), (46, 22), (48, 31), (42, 39), (33, 38), (25, 39), (18, 33), (6, 31), (0, 26), (2, 17)]
