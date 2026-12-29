@@ -53,10 +53,12 @@
   [],
   [],
   [
+   "dune:scenery/kaitain_pool",
    "dune:scenery/kaitain_cypress",
    "dune:scenery/kaitain_topiary",
    "dune:scenery/kaitain_garden",
-   "dune:scenery/kaitain_obelisk"
+   "dune:scenery/kaitain_obelisk",
+   "dune:scenery/kaitain_elder"
   ],
   [],
   [],

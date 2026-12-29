@@ -238,10 +238,12 @@ SCENERY = {
     'caladan_stones': (v('standing_stones', 3), 2, 6, 0, 40, ['caladan_highlands', 'caladan_coast']),
     'caladan_boulders': (v('mossy_boulder', 3), 2, 6, 0, 7, ['caladan_highlands', 'caladan_forest', 'caladan_coast']),
     'caladan_logs': (v('fallen_log', 2), 0, 2, 0, 9, ['caladan_forest']),
+    'kaitain_pool': (v('lily_pool', 2), 2, 1, 0, 30, ['kaitain_gardens', 'kaitain_parks']),
     'kaitain_cypress': (v('cypress', 3), 1, 6, 0, 3, ['kaitain_gardens', 'kaitain_parks']),
     'kaitain_topiary': (v('topiary', 3), 1, 3, 0, 9, ['kaitain_gardens', 'kaitain_parks']),
     'kaitain_garden': (v('formal_garden', 2), 1, 3, 0, 26, ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows']),
     'kaitain_obelisk': (v('obelisk', 2), 2, 5, 0, 60, ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows']),
+    'kaitain_elder': (v('elder_tree', 3), 2, 2, 0, 45, ['kaitain_gardens', 'kaitain_parks']),  # last: nothing digs into it
     'giedi_columns': (v('basalt_columns', 3), 4, 12, 0, 8, ['giedi_crags', 'giedi_wastes']),
     'giedi_slag': (v('slag_heap', 3), 2, 7, 0, 14, ['giedi_industrial', 'giedi_wastes']),
     'giedi_pylon': (v('pylon', 2), 2, 6, 0, 22, ['giedi_industrial']),

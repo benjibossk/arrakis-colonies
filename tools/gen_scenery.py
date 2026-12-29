@@ -412,6 +412,62 @@ def save(name, b):
     File({'DataVersion': Int(3955), 'size': List[Int]([Int(v) for v in size]), 'palette': List[Compound](pal), 'blocks': List[Compound](blocks), 'entities': List[Compound]([])}, gzipped=True).save(f'{OUT}/{name}.nbt')
     print(name, size, len(b))
 
+@scenery(3)
+def elder_tree(i):
+    """A very old tree of the imperial gardens: fat short trunk, long low limbs, a wide dense crown."""
+    n = Noise(1400 + i); r = random.Random(1500 + i); wood, limbs = {}, []
+    def ball(p, rad, into, state):
+        for x in range(int(p[0] - rad) - 1, int(p[0] + rad) + 2):
+            for y in range(int(p[1] - rad) - 1, int(p[1] + rad) + 2):
+                for z in range(int(p[2] - rad) - 1, int(p[2] + rad) + 2):
+                    if max(abs(x), abs(z)) <= 15 and math.dist((x, y, z), p) <= rad: into.setdefault((x, y, z), state)
+    def line(a, c, r1, r2):
+        steps = int(math.dist(a, c) * 2) + 1; last = None
+        for k in range(steps + 1):
+            t = k / steps; p = tuple(a[j] + (c[j] - a[j]) * t for j in range(3)); ball(p, r1 + (r2 - r1) * t, wood, 'dark_oak_wood')
+            q = tuple(round(v) for v in p)  # step face to face, so a thin limb never breaks
+            if last:
+                m = list(last)
+                for j in range(3):
+                    while m[j] != q[j]: m[j] += 1 if q[j] > m[j] else -1; wood.setdefault(tuple(m), 'dark_oak_wood')
+            wood.setdefault(q, 'dark_oak_wood'); last = q
+    lean = (r.uniform(-1.5, 1.5), 8, r.uniform(-1.5, 1.5))
+    line((0, 0, 0), lean, 2.5, 1.5)
+    for k in range(5):  # roots
+        a = math.tau * k / 5 + r.uniform(-.4, .4); line((0, 3, 0), (4 * math.cos(a), 1, 4 * math.sin(a)), 1.0, .5)
+    for k in range(6):  # low limbs: out, down a little, up at the tip
+        a = math.tau * (k + i / 3) / 6 + r.uniform(-.25, .25); reach = r.uniform(9.5, 11.5)
+        start = (lean[0] * .5, r.uniform(4.5, 6), lean[2] * .5)
+        mid = (.55 * reach * math.cos(a + .25), r.uniform(6, 8), .55 * reach * math.sin(a + .25))
+        tip = (reach * math.cos(a), r.uniform(4.5, 8), reach * math.sin(a))
+        line(start, mid, 1.1, .8); line(mid, tip, .8, .4); limbs += [(tip, r.uniform(2.6, 3.2)), (mid, r.uniform(1.8, 2.3))]
+    for k in range(4):  # the high limbs carry the crown
+        a = math.tau * k / 4 + r.uniform(-.5, .5); tip = (5.5 * math.cos(a), r.uniform(12, 14), 5.5 * math.sin(a))
+        line(lean, tip, 1.0, .4); limbs.append((tip, r.uniform(4, 5)))
+    limbs.append(((lean[0], 14, lean[2]), 5.0))
+    leaves = {}
+    for (x, y, z), rad in limbs:
+        for dx in range(-7, 8):
+            for dy in range(0, 5):
+                for dz in range(-7, 8):
+                    q = (round(x) + dx, round(y) + dy, round(z) + dz)
+                    d = math.hypot(dx, dz, dy * 1.7) + 1.3 * n(*q, 2.5)
+                    if d < rad and max(abs(q[0]), abs(q[2])) <= 15 and q[1] >= 6: leaves[q] = leaf('dark_oak' if n(*q, 5) > .1 else 'oak')
+    return {**leaves, **wood}
+
+@scenery(2)
+def lily_pool(i):
+    """A still rectangular basin flush with the ground, rim of pale stone, water lilies."""
+    n = Noise(1600 + i); w, d = ((6, 4), (9, 5))[i - 1]; b = {}
+    for x in range(-w - 2, w + 3):
+        for z in range(-d - 2, d + 3):
+            inside = abs(x) <= w and abs(z) <= d; rim = abs(x) <= w + 1 and abs(z) <= d + 1
+            b[(x, 0, z)] = 'calcite'
+            b[(x, 1, z)] = 'water' if inside else 'smooth_quartz' if rim else 'calcite'
+            b[(x, 2, z)] = b[(x, 3, z)] = 'cave_air'  # cuts a rise of the lawn
+            if inside and n(x, 0, z, 3) + .5 * n(x, 7, z, 1) > .25: b[(x, 2, z)] = 'lily_pad'
+    return b
+
 if __name__ == '__main__':
     for name, (f, i) in ALL.items():
         if name.startswith(ONLY): save(name, f(i))
