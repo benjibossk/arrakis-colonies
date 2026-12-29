@@ -7,8 +7,8 @@
  ],
  "placement": {
   "type": "dune_creatures:clear_of",
-  "spacing": 30,
-  "separation": 12,
+  "spacing": 46,
+  "separation": 21,
   "salt": 51012,
   "clear_of": [
    {

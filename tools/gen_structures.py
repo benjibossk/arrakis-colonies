@@ -70,7 +70,7 @@ SETS = {
     'tleilax_lab': ({'tleilax_lab': 1}, 48, 22, 51027, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7, 'sietch_tabr': 7, 'sietch_jacurutu': 7}, (20, 8, -64)),
     'smugglers_hollow': ({'smugglers_hollow': 1}, 56, 24, 51063, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7, 'sietch_tabr': 7, 'sietch_jacurutu': 7, 'tleilax_lab': 7}, (28, 8, -64)),
     'guild_house': ({'guild_house': 1}, 44, 20, 51024, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7}, (40, 12, -64)),
-    'harvester_wreck': ({'harvester_wreck': 1}, 22, 8, 51003, SMALL, (16, 10, -64)),
+    'harvester_wreck': ({'harvester_wreck': 1}, 30, 13, 51003, SMALL, (16, 10, -64)),
     'harvester_harkonnen': ({'harvester_harkonnen': 1}, 32, 15, 51013, SMALL, (24, 10, -64)),
     'harvester_smugglers': ({'harvester_smugglers': 1}, 38, 17, 51014, SMALL, (20, 10, -64)),
     'thopter_landing': ({'thopter_landing': 1}, 28, 13, 51015, SMALL, (12, 8, -64)),
