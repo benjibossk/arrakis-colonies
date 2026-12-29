@@ -186,6 +186,11 @@ ServerEvents.recipes(e => {
   // Spice fibres, as in the books: stillsuits and literjons had no renewable source at all
   make('plastic_fibers', '4x dunemm:plastic_fibers', [spice, '2x minecraft:string'])
   make('water_bucket', 'minecraft:water_bucket', ['minecraft:bucket', '4x minecraft:packed_ice'])
+  // The building styles pour water and Giedi Prime has none to give (its ice only comes off with Silk Touch): bought
+  // water fills a bucket too
+  make('water_bucket_bought', 'minecraft:water_bucket', ['minecraft:bucket', '4x legendarysurvivaloverhaul:purified_water_bottle'])
+  // No pumpkin grows on any of the planets: the head of a training dummy (archery, academy) is stuffed leather
+  make('dummy_head', 'minecraft:carved_pumpkin', ['2x minecraft:leather', '2x minecraft:string'])
   // Plascrete: the House building styles are cut from the rock of Arrakis, which has no stone, limestone or clay.
   // Only finished cuts where the raw stone is worth something: raw andesite would give free andesite alloy, raw diorite
   // free quartz, raw calcite free bone meal
