@@ -1,53 +1,39 @@
 """The Navigator's floating tank in the lower hall of the Guild house (called by place_guild_house.py).
-A ribbed, ogive-topped sarcophagus, 5x5 and 7 tall, one block clear above a ring of dark plates with orange lights.
-Its window, on the side of the open hall, is set back one block and glows; the occupant is never shown."""
-from voxkit import AIR, fam
+An upright, slender sarcophagus, 3x3, template y 4.5 to 12.5: domed head above the corner shoulders, fluted sides,
+rounded foot, a tall orange window in the upper third, two blocks of void above a low ring with small flames.
+The occupant is never shown."""
+from voxkit import AIR
 
 M, C = 'minecraft:', 'create:'
-HULL, HULL2 = fam(M + 'polished_blackstone'), fam(M + 'polished_blackstone_bricks')
-RIB = M + 'polished_blackstone_wall'
+PILLAR = C + 'dripstone_pillar[axis=y]'
+STAIR, SLAB = (C + 'polished_cut_dripstone_' + k for k in ('stairs', 'slab'))
+CHANNEL = M + 'stripped_dark_oak_log[axis=y]'
+FLUTE = M + 'mud_brick_wall[east=none,north=none,south=none,west=none,up=true,waterlogged=false]'
+RING = C + 'polished_cut_scorchia_slab[type=bottom]'
+FLAME = M + 'orange_candle[candles=3,lit=true]'
 GLASS, GLOW = M + 'orange_stained_glass', M + 'ochre_froglight[axis=y]'
-CX, CZ, FOOT = 7, -11, 3                     # middle of the tank, its lowest layer
-
-
-def toward(dx, dz):
-    """Facing of a stair whose full side looks back at the middle."""
-    if abs(dx) > abs(dz): return 'west' if dx > 0 else 'east'
-    return 'north' if dz > 0 else 'south'
-
-
-def stair(dx, dz, half): return f'{HULL[1]}[facing={toward(dx, dz)},half={half}]'
+CX, CZ = 7, -11                              # middle of the tank; city y 0 is the hall floor (y 1 in the template), the ceiling is y 12
+ARMS = {(0, 1): 'north', (0, -1): 'south', (1, 0): 'west', (-1, 0): 'east'}     # offset -> way back to the middle
 
 
 def tank(v):
     def put(dx, y, dz, b): v.set(CX + dx, y, CZ + dz, b)
-    for dx in range(-3, 4):                  # the cradle: a ring on the floor, open in the middle
-        for dz in range(-3, 4):
-            r = max(abs(dx), abs(dz))
-            if r < 2 or abs(dx) == 3 and abs(dz) == 3: continue
-            if (dx, dz) in ((3, 0), (-3, 0), (0, 3), (0, -3), (2, 2), (-2, 2), (2, -2), (-2, -2)): put(dx, 0, dz, GLOW); continue
-            put(dx, 1, dz, HULL2[2] + '[type=bottom]' if r == 3 else HULL[2] + '[type=bottom]')
-    for y in range(1, FOOT + 8):             # nothing else in the volume: the tank stands free
+    for y in range(2, 12):                   # nothing else in the volume: the tank stands free
         for dx in range(-2, 3):
             for dz in range(-2, 3):
-                if y >= FOOT or max(abs(dx), abs(dz)) < 2: put(dx, y, dz, AIR)
-    for dx in range(-2, 3):
+                if y < 11 or max(abs(dx), abs(dz)) < 2: put(dx, y, dz, AIR)
+    for dx in range(-2, 3):                  # the cradle: a low eight-sided ring, wider than the body, flames at the corners
         for dz in range(-2, 3):
-            r, corner = max(abs(dx), abs(dz)), abs(dx) == 2 and abs(dz) == 2
-            rib = dx % 2 == 0 and dz % 2 == 0
-            if r <= 1:                       # rounded foot, waist and shoulders
-                put(dx, FOOT, dz, stair(dx, dz, 'top') if r else HULL[0])
-                for y in range(FOOT + 1, FOOT + 5): put(dx, y, dz, HULL2[0])
-                put(dx, FOOT + 5, dz, stair(dx, dz, 'bottom') if r else HULL2[0])
-            if corner: continue
-            if r == 2:
-                put(dx, FOOT + 1, dz, stair(dx, dz, 'top'))
-                for y in (FOOT + 2, FOOT + 3): put(dx, y, dz, HULL[0] if rib else HULL2[0])
-                put(dx, FOOT + 4, dz, stair(dx, dz, 'bottom'))
-    for dx in (-2, 2):                       # vertical flutes standing proud at the four corners
-        for dz in (-2, 2):
-            for y in range(FOOT + 2, FOOT + 4): put(dx, y, dz, RIB)
-    put(0, FOOT + 6, 0, RIB)                 # the point of the ogive
-    for y in (FOOT + 2, FOOT + 3):           # the window: three wide, set back, orange behind the glass
-        for dx in (-1, 0, 1):
-            put(dx, y, 2, AIR); put(dx, y, 1, GLASS); put(dx, y, 0, GLOW)
+            if max(abs(dx), abs(dz)) < 2: continue
+            put(dx, 1, dz, FLAME if abs(dx) == 2 and abs(dz) == 2 else RING)
+    for y in range(3, 11): put(0, y, 0, PILLAR)
+    for (dx, dz), back in ARMS.items():
+        put(dx, 3, dz, f'{STAIR}[facing={back},half=top]')    # the rounded foot
+        for y in range(4, 10): put(dx, y, dz, PILLAR if dx else CHANNEL)   # bronze rims, a dark channel front and back
+        put(dx, 10, dz, f'{STAIR}[facing={back},half=bottom]')   # the domed head, above the corner shoulders
+    for dx in (-1, 1):                       # corners hollowed: thin flutes running up the body
+        for dz in (-1, 1):
+            for y in range(4, 9): put(dx, y, dz, FLUTE)
+    put(0, 11, 0, SLAB + '[type=bottom]')    # the point
+    for y in (8, 9):                        # the window, one wide and two tall, lit from behind
+        put(0, y, 1, GLASS); put(0, y, 0, GLOW)

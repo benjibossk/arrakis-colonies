@@ -10,8 +10,8 @@ D = 'server/kubejs/data/dune/structure/'
 SOFT = re.compile('air$|:light$|carpet|torch|_door|button|pressure_plate|sign|banner|rail$|grass$|fern|flower|poppy|dandelion|bush|sapling|vine|ladder|structure_void|lever|tripwire|water|coral_fan|wheat|roots|candle$|chain$')
 LOW = re.compile('slab|stairs|snow$|bed$|chest|campfire|daylight|farmland|lectern|trapdoor|cauldron|composter')
 KNOWN = set()
-def floats(n, p, b):   # meant to float: the Navigator's tank (tools/place_rsd_tank.py), recognised by its own blocks
-    return n == 'guild_house' and re.search('blackstone|orange_stained_glass|froglight', b[p]) and p[1] >= 3
+def floats(n, p, b):   # meant to float: the Navigator's tank (tools/place_rsd_tank.py), inside its own box only
+    return n == 'guild_house' and 44 <= p[0] <= 46 and 4 <= p[1] <= 12 and 11 <= p[2] <= 13
 def known():
     if not KNOWN:
         c = os.environ['DUNE_CLIENT_DIR']

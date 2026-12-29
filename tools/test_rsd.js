@@ -138,12 +138,24 @@ function residency() {
 function tank() {
   const s = structure('guild_house'), w = walker(s, 2)
   const glass = where(s, /orange_stained_glass/).filter(p => p[1] < 15)   // the audience hall has its own, higher up
-  assert(glass.length >= 2, 'no lit window')
-  const cx = glass.reduce((n, p) => n + p[0], 0) / glass.length, z = glass[0][2] - 1     // the middle of the tank
-  const floor = Math.min(...glass.map(p => p[1])) - 5
-  assert(where(s, /polished_blackstone_wall/).filter(p => Math.abs(p[0] - cx) <= 3 && Math.abs(p[2] - z) <= 3).length >= 8, 'no ribs')
-  assert(w.open(cx, floor + 2, z + 5) && w.open(cx, floor + 3, z + 5), 'the window is hidden')
-  for (const [i, k] of [[5, 0], [-5, 0], [0, 4], [0, -4]]) assert(w.reached(cx + i, floor + 1, z + k), 'no way round the tank at ' + [i, k])
+  assert(glass.length === 2 && glass[0][0] === glass[1][0] && Math.abs(glass[0][1] - glass[1][1]) === 1, 'the window is one wide, two tall')
+  const cx = glass[0][0], z = glass[0][2] - 1                            // the middle of the tank
+  const low = Math.min(glass[0][1], glass[1][1])
+  const solid = p => { const n = s.at(...p); return !!n && !/air$|light$/.test(n) }
+  const ys = []
+  for (let y = 3; y <= 12; y++) if (solid([cx, y, z])) ys.push(y)
+  const bottom = ys[0], top = ys[ys.length - 1]
+  assert(top - bottom + 1 >= 8, 'too squat: ' + ys)
+  assert(low >= bottom + (top - bottom + 1) * 2 / 3 - 1, 'the window is not in the upper third')
+  for (let y = 2; y < bottom; y++)                                       // clear void between the cradle and the body
+    for (let i = -1; i <= 1; i++) for (let k = -1; k <= 1; k++) assert(!solid([cx + i, y, z + k]), 'the tank sits on something at ' + [i, y, k])
+  assert(bottom - 2 >= 2, 'less than two blocks of void')
+  for (let y = 3; y <= 11; y++) for (let i = -2; i <= 2; i++) for (let k = -2; k <= 2; k++)
+    if (Math.max(Math.abs(i), Math.abs(k)) === 2) assert(!solid([cx + i, y, z + k]), 'wider than three at ' + [i, y, k])
+  assert(where(s, /mud_brick_wall/).filter(p => Math.abs(p[0] - cx) === 1 && Math.abs(p[2] - z) === 1).length >= 16, 'no flutes')
+  assert(where(s, /orange_candle/).filter(p => Math.abs(p[0] - cx) === 2 && Math.abs(p[2] - z) === 2).length === 4, 'no flames round the cradle')
+  for (let k = 3; k <= 5; k++) for (const y of [low, low + 1]) assert(!solid([cx, y, z + k - 1]), 'the window is hidden at ' + [y, k])
+  for (const [i, k] of [[5, 0], [-5, 0], [0, 4], [0, -4]]) assert(w.reached(cx + i, 2, z + k), 'no way round the tank at ' + [i, k])
 }
 
 // ----- the chamber step -----
