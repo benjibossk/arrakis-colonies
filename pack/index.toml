@@ -19146,7 +19146,7 @@ hash = "bf6e69376440b1dc2f8ebb9ba60c7e765710a2110261a42cb54893e04c159f28"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ambush.js"
-hash = "ee82a28e7a4466cea73a03569ea5957ea6efc6704f9d721dee66e88b9309995d"
+hash = "94e584df720311a49367183021babe08709bdadb78501c8718b7012091370b13"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ambush_engine.js"
@@ -19214,7 +19214,7 @@ hash = "50b54ba06d06b39affb40457fe10fea604a37a349a886432f5594469c853ad7a"
 
 [[files]]
 file = "kubejs/server_scripts/dune_betrayal.js"
-hash = "946bf8c21080c679fee9f1e747a70e9c14a1cf5a679f5325311e3e6f5a92e71b"
+hash = "587d28a573a04899c7204cb50a05e3e58bb3aaf4ed04501f48a1041d37f956d7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_betrayal_engine.js"
@@ -19854,11 +19854,11 @@ hash = "f7c63c9fcd888a32993a77229e82bae9da19d6ba0eeaa0163de82a84c3907d69"
 
 [[files]]
 file = "kubejs/server_scripts/dune_plan_orders.js"
-hash = "687606494154feb28ccaeca4180c150dd606104fec69f96456457394c51f961f"
+hash = "2a01909d1ee25f969a2b1421e6c36d57284d86bb5f519ba891f719b513fee8e5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_plan_orders_engine.js"
-hash = "4f304a11417766e08b0f12fa7d987d9a1b23699699dc6e20fb4555f02c6045ef"
+hash = "41dcaf6698c641b71925a3d4903cff0fbc8c88afc8767ad427449c0a6f5610bd"
 
 [[files]]
 file = "kubejs/server_scripts/dune_plans.js"

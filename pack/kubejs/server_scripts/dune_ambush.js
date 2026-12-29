@@ -208,6 +208,7 @@ function ambSecond(s, ix) {
   if (a.phase == 'setup') {
     if (ambNear(s, a)) ambAllyShow(s, a, ix)
     let t = fieldGroup(ix, 'amb-ally').ours
+    if (t.length) ambBeside(s, a, t)
     shown = t.length > 0
   } else if (a.phase == 'march' || a.phase == 'fight' || a.phase == 'flee') shown = ambColumn(s, a, ix)
   if (a.phase == 'flee' && ambFleeing(s, a)) return false
