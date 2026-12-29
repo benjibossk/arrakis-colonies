@@ -31,16 +31,23 @@ def footing(v, floor, top=-1, deep=16, spread=7, cut=18, rock=bedrock, seed=0):
                 if v.get(x, y, z) is None: v.set(x, y, z, AIR)
 
 
-def flight(v, xs, z, step, floor_y=0, deep=16, rock=bedrock, stair=M + 'stone_brick_stairs', head=4):
+def flight(v, xs, z, step, floor_y=0, deep=16, rock=bedrock, stair=M + 'stone_brick_stairs', cut=18):
     """A flight from the floor edge (last floor row z, outer side towards step = +1 south / -1 north) down to the low side,
-    over the columns xs. Its first tread is level with the floor blocks at floor_y."""
+    over the columns xs. Its first tread is level with the floor blocks at floor_y.
+    Nothing is cut below the floor: where the ground is higher than a step, the step stays buried and one walks out on the
+    ground. A higher hill is cut one block a step."""
     facing = 'north' if step > 0 else 'south'
     for n in range(1, deep + 1):
         for x in xs:
             zz = z + n * step
             for y in range(floor_y - deep, floor_y + 1 - n): v.set(x, y, zz, rock(x, y, zz))
             v.set(x, floor_y + 1 - n, zz, st(stair, facing))
-            for y in range(floor_y + 2 - n, floor_y + 2 - n + head): v.set(x, y, zz, AIR)
+            for y in range(floor_y + n, floor_y + cut + 1): v.set(x, y, zz, AIR)
+
+
+def trench(b, front):
+    """Cells cut below the paving before the door (floor at 0, door to the south): on level ground, a pit and a blind tunnel."""
+    return [k for k, s in b.items() if k[2] > front and abs(k[0]) <= 2 and k[1] < 1 and s == AIR]
 
 
 def seated(b, floor, door, foot, conf, T, top=-1, head=14):

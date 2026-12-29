@@ -1,7 +1,7 @@
 """The Mother School on uneven ground: rock goes down all round it for the low side, the hill is cut back above it for
 the high side, and the worldgen shapes nothing. Usage: python -X utf8 tools/test_wallach_school.py"""
 import json, os, sys
-import test_waterworks as T, place_wallach as P
+import test_waterworks as T, footing, place_wallach as P
 
 AIR = 'minecraft:air'
 
@@ -32,6 +32,8 @@ def seated(b, conf):
 v = P.school()
 with open(os.path.join(T.KJS, 'data', 'dune', 'worldgen', 'structure', 'wallach_school.json')) as f: conf = json.load(f)
 fails = seated(v.b, conf)
+if footing.trench(v.b, P.PAVED[3]): fails.append('a pit is cut before the gate')
+if not footing.trench({**v.b, (0, -3, P.PAVED[3] + 5): AIR}, P.PAVED[3]): fails.append('the test does not notice: a pit')
 if T.read('wallach_school') != T.built(P.school()): fails.append('wallach_school.nbt is not what tools/place_wallach.py writes')
 flat = {k: s for k, s in v.b.items() if k[1] >= 0 and s != AIR}             # as it was: a floor laid on the site
 steps = {k: s for k, s in v.b.items() if not (k[1] < 0 and 'stairs' in s)}
