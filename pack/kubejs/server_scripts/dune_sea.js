@@ -225,8 +225,8 @@ function seaSummon(s, run, at, type, tag, more) {
   let mark = 'seam' + Math.floor(Math.random() * 1e9), x = run.site.x + at[0] + 0.5, y = SEA.level + at[1], z = run.site.z + at[2] + 0.5
   seaMem.coming = mark
   seaMem.came = null
-  if (type == 'villager') opsCmd(s, SEA_DIM, `summon minecraft:villager ${x} ${y} ${z} {CustomName:'{"translate":"dune.npc.caladan_fisher","insertion":"dune:atreides/fisherman"}',CustomNameVisible:1b,Tags:["${tag}","sea${run.num}","${mark}"],${more}}`)
-  else opsCmd(s, SEA_DIM, `summon ${SEA_FOE_BODY} ${x} ${y} ${z} {CustomName:'{"translate":"dune.sea.foe","insertion":"dune:contrebande/knight"}',CustomNameVisible:1b,Tags:["${tag}","sea${run.num}","${mark}"],${more}}`)
+  if (type != 'villager') opsCmd(s, SEA_DIM, `summon ${SEA_FOE_BODY} ${x} ${y} ${z} {CustomName:'{"translate":"dune.sea.foe","insertion":"dune:contrebande/knight"}',CustomNameVisible:1b,Tags:["${tag}","sea${run.num}","${mark}"],${more}}`)
+  else opsCmd(s, SEA_DIM, `summon minecraft:villager ${x} ${y} ${z} {CustomName:'{"translate":"dune.npc.caladan_fisher","insertion":"dune:atreides/fisherman"}',CustomNameVisible:1b,Tags:["${tag}","sea${run.num}","${mark}"],${more}}`)
   seaMem.coming = ''
   if (!seaMem.came) console.error('[dune] nobody came to the pontoon: ' + tag)
   return seaMem.came

@@ -20150,7 +20150,7 @@ hash = "5d63962687634cee164dd86fab94471489191f02fc1d1649e5790be08958c92e"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sea.js"
-hash = "e8f7ddb413f4dc0a1d624e4ccf211bc0250d2c84a96672295a0540771f0ee902"
+hash = "5fb0d0f43d9208469b87e8f85e1b00153a2e452df176a919374916d6d5dae869"
 
 [[files]]
 file = "kubejs/server_scripts/dune_sea_engine.js"
