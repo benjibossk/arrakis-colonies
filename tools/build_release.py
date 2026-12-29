@@ -3,7 +3,7 @@
 
     python tools/build_release.py --out ../release \\
         --jar path/to/dune-pillards-1.0.0.jar --jar path/to/dune-vehicles-1.0.0.jar \\
-        --jar path/to/dune-creatures-1.0.0.jar --jar path/to/dune-worms-1.0.0.jar \\
+        --jar path/to/dune-creatures-1.0.1.jar --jar path/to/dune-worms-1.0.0.jar \\
         --jar path/to/dune-ships-1.0.0.jar --jar path/to/dune-ui-1.0.0.jar
 
 Writes two archives into --out (which must be outside the repository):
@@ -62,8 +62,9 @@ FORBIDDEN_PATHS = [
     # our own building styles (tools/colony_styles.py) ship inside dune-pillards, any other plan is derived
     r"(^|/)blueprints/(?!dune_pillards/)",
 ]
+# a value followed by "(" is a function call in a script, not a credential written out
 SECRET_PATTERNS = {
-    "credential": r"(?i)(password|passwd|api[_-]?key|secret|token)[\"']?[ \t]*[:=][ \t]*[\"']?[A-Za-z0-9_\-]{8,}",
+    "credential": r"(?i)(password|passwd|api[_-]?key|secret|token)[\"']?[ \t]*[:=][ \t]*[\"']?[A-Za-z0-9_\-]{8,}(?![A-Za-z0-9_\-]*\()",
     "webhook": r"discord(app)?\.com/api/webhooks/",
     "user path": r"(?i)([A-Z]:[\\/]+Users[\\/]|/home/[a-z]|/Users/[A-Za-z])",
     "email": r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.(com|net|org|fr|io)\b",

@@ -7,6 +7,7 @@ them, rounded ribs outside. The rooms inside, their chests and their people are 
 The pieces stay within 48 blocks and are joined by jigsaw blocks in the floor (gen_structures.py writes the pools).
 Design coordinates: x = 0 is the axis, the gate looks south (+z), the way runs south, y = 0 is the top block of the plain.
 Usage: python -X utf8 tools/place_giedi_domes.py [outdir]        then python -X utf8 tools/test_giedi_domes.py"""
+import math
 import gzip, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nbtlib, numpy as np
@@ -206,6 +207,25 @@ def footprint(size):
             max(k[0] for k in every) - lo[0], max(k[2] for k in every) - lo[2])
 
 
+def racks(f, size, piece, lo):
+    """The arms on the racks: fixed item displays, turned flat (the item's own fixed pose is a diagonal)."""
+    x1, x2, z1, z2 = PIECES[size][piece]
+    def floats(*v): return nbtlib.List[nbtlib.Float]([nbtlib.Float(q) for q in v])
+    for x, y, z, item, yaw in inside.DISPLAYS.get(size, ()):
+        if not (x1 <= math.floor(x) <= x2 and z1 <= math.floor(z) <= z2): continue
+        at = (x - lo[0], y - lo[1], z - lo[2])
+        f['entities'].append(nbtlib.Compound({
+            'pos': nbtlib.List[nbtlib.Double]([nbtlib.Double(q) for q in at]),
+            'blockPos': nbtlib.List[nbtlib.Int]([nbtlib.Int(math.floor(q)) for q in at]),
+            'nbt': nbtlib.Compound({
+                'id': nbtlib.String(M + 'item_display'), 'item_display': nbtlib.String('fixed'),
+                'item': nbtlib.Compound({'id': nbtlib.String(item), 'count': nbtlib.Int(1)}),
+                'Rotation': floats(yaw, 0),
+                'transformation': nbtlib.Compound({'translation': floats(0, 0, 0), 'scale': floats(1, 1, 1),
+                                                   'left_rotation': floats(0, 0, -0.38268, 0.92388),
+                                                   'right_rotation': floats(0, 0, 0, 1)})})}))
+
+
 def save(size, out):
     parts = cut(size)
     structlib.OUT = out
@@ -220,8 +240,9 @@ def save(size, out):
         t.save(n)
         path = f'{out}/{n}.nbt'; f = nbtlib.load(path)
         lo = [min(k[i] for k in blocks) for i in range(3)]
+        racks(f, size, piece, lo)
         for e in f['entities']:                     # the workers are dune_domes.js's: the loop of the camps must not eat them
-            tags = [str(v) for v in e['nbt']['Tags']]
+            tags = [str(v) for v in e['nbt'].get('Tags', ())]
             if any(v.startswith('gdm_') for v in tags):
                 e['nbt']['Tags'] = nbtlib.List[nbtlib.String]([nbtlib.String(v) for v in tags if v != 'dune_spawn'])
         joints = [(face, x, z, other, f'dune:giedi_dome_{size}/{other}') for a, other, face, x, z in JOINTS[size] if a == piece]

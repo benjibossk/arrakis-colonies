@@ -125,11 +125,11 @@ function seaSearch(s, st, run) {
 }
 
 // ---------- building and taking back ----------
-// a plant we cover is written down, with what stands on it and would die: [x, y, z, 's' seagrass | 'k' kelp plant | 'K' its top]
+// a plant we cover is written down, with what stands on it and would die: [x, y, z, 's' seagrass | 't' foot of a tall one | 'k' kelp plant | 'K' its top]
 function seaPlant(s, run, x, y, z, id) {
   let keep = (h, code) => { if (run.was.length < 900 && !run.was.some(w => w[0] == x && w[1] == h && w[2] == z)) run.was.push([x, h, z, code]) }
   if (id == 'minecraft:seagrass') keep(y, 's')
-  if (id == 'minecraft:tall_seagrass') keep(opsBlockId(s, SEA_DIM, x, y - 1, z) == id ? y - 1 : y, 's')
+  if (id == 'minecraft:tall_seagrass') keep(opsBlockId(s, SEA_DIM, x, y - 1, z) == id ? y - 1 : y, 't')
   if (id != 'minecraft:kelp' && id != 'minecraft:kelp_plant') return
   for (let h = y; h < SEA.level; h++) {
     let up = opsBlockId(s, SEA_DIM, x, h, z)
@@ -197,10 +197,18 @@ function seaClear(s, st, run) {
     if (!seaTake(s, list[run.cur])) run.left = run.cur
   }
   if (run.cur >= 0 || run.left >= 0) return true
-  run.was.sort((a, b) => a[1] - b[1]).forEach(w => {
+  // the plants, from the bottom up, a few at a time as well
+  run.was.sort((a, b) => a[1] - b[1])
+  run.was.splice(0, SEA.put / 2).forEach(w => {
     if (opsBlockId(s, SEA_DIM, w[0], w[1], w[2]) != 'minecraft:water') return
-    opsCmd(s, SEA_DIM, `setblock ${w[0]} ${w[1]} ${w[2]} ${w[3] == 's' ? 'minecraft:seagrass' : w[3] == 'k' ? 'minecraft:kelp_plant' : 'minecraft:kelp[age=20]'}`)
+    // a tall one has two halves; with no room for the second it comes back short
+    if (w[3] == 't' && opsBlockId(s, SEA_DIM, w[0], w[1] + 1, w[2]) == 'minecraft:water') {
+      ['lower', 'upper'].forEach((half, up) => opsCmd(s, SEA_DIM, `setblock ${w[0]} ${w[1] + up} ${w[2]} minecraft:tall_seagrass[half=${half}]`))
+      return
+    }
+    opsCmd(s, SEA_DIM, `setblock ${w[0]} ${w[1]} ${w[2]} ${w[3] == 's' || w[3] == 't' ? 'minecraft:seagrass' : w[3] == 'k' ? 'minecraft:kelp_plant' : 'minecraft:kelp[age=20]'}`)
   })
+  if (run.was.length) return true
   st.runs = st.runs.filter(x => x !== run)
   delete seaMem.geo[run.num]
   return true

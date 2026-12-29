@@ -39,7 +39,7 @@ Once a project exists, files can be sent with `tools/upload_curseforge.py` (offi
 
 For each mod, in this order: `dune-guide`, `dune-world`, `dune-pillards`, `dune-creatures`, `dune-vehicles`, `dune-worms`, `dune-ships`, `dune-ui`.
 
-1. Create a Minecraft mod project with the texts of `mods.md`, licence GNU GPL v3, source and issues links to the GitHub repository.
+1. Create a Minecraft mod project (or open the existing one) with the summary of `mods.md` and the description of `pages/<slug>.md`, licence GNU GPL v3, source and issues links to the GitHub repository.
 2. Upload the jar: Beta, 1.21.1, NeoForge. Set the relations given in `mods.md`.
 3. Wait for approval, then note the project ID and file ID.
 
@@ -85,6 +85,6 @@ To know before the upload: the original repository holds the full GPL-3.0 text, 
 
 1. Page: `summary.txt`, `description.md`, `logo.png`; licence GNU GPL v3; source and issues links. Replace any older Discord link still on the page with the one in `description.md`.
 2. Gallery: `banner.png` and in-game screenshots (`screenshots.md`).
-3. File: the app export, Beta, 1.21.1, NeoForge, changelog `changelog-0.1.0.md`.
+3. File: the app export, Beta, 1.21.1, NeoForge, changelog `changelogs/modpack-0.1.0.md`.
 4. On that file, "Upload Additional File": `arrakis-colonies-0.1.0-server.zip` from step 4. Its installer downloads mods itself; if moderation objects, publish without it and attach it to a GitHub release.
 5. After approval: install from the CurseForge App on a clean machine, then announce.

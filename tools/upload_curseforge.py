@@ -2,7 +2,7 @@
 """Upload one file to an existing CurseForge project with the official Upload API.
 
     python tools/upload_curseforge.py --project 1893445 --file pack.zip --name "Arrakis Colonies 0.1.0" \\
-        --changelog docs/curseforge/changelog-0.1.0.md [--release beta] [--relation curios:requiredDependency] [--send]
+        --changelog docs/curseforge/changelogs/dune-creatures-1.0.1.md [--release beta] [--relation curios:requiredDependency] [--send]
 
 Without --send it only checks the file, the token and the game versions. The project must already exist: the
 API cannot create one. The token (https://authors.curseforge.com/#/settings/api-tokens) is read from the

@@ -158,32 +158,38 @@ function game(defect, opt) {
   w.hill = (x, z) => 63 - depth - fake.GROUND + Math.round(1.2 * Math.sin(x / 9) + 1.1 * Math.cos(z / 11))
   w.sea = new Map(); w.speed = 0; w.sets = 0; w.most = 0
   const floor = (x, z) => w.ground(x, z)
-  // plants of the place: kelp 5 high in one column out of 7, seagrass in one out of 5
+  // plants of the place: kelp 5 high in one column out of 7, seagrass in one out of 5, tall seagrass (two halves) in another
+  const LOW = 'minecraft:tall_seagrass', TOP = LOW + '|upper'
   const wild = (x, y, z) => {
     const f = floor(x, z), n = ((x * 7 + z * 13) % 35 + 35) % 35
     if (n % 7 == 0 && y >= f && y < f + 5) return y == f + 4 ? 'minecraft:kelp' : 'minecraft:kelp_plant'
     if (n % 7 && n % 5 == 0 && y == f) return 'minecraft:seagrass'
+    if (n % 7 && n % 5 == 1 && (y == f || y == f + 1)) return y == f ? LOW : TOP
     return ''
   }
   const at0 = (x, y, z) => y < floor(x, z) ? (opt.bed || 'minecraft:gravel') : y < 63 ? wild(x, y, z) || 'minecraft:water' : 'minecraft:air'
   const get = (x, y, z) => { const v = w.sea.get(key(x, y, z)); return v === undefined ? at0(x, y, z) : v }
   const isKelp = v => v == 'minecraft:kelp' || v == 'minecraft:kelp_plant'
   const set = (x, y, z, id) => {
+    const was = get(x, y, z)
     if (id == at0(x, y, z)) w.sea.delete(key(x, y, z)); else w.sea.set(key(x, y, z), id)
     if (isKelp(id) || id == 'minecraft:seagrass') { const under = get(x, y - 1, z); if (under == 'minecraft:water' || under == 'minecraft:air') { set(x, y, z, 'minecraft:water'); w.lost = (w.lost || 0) + 1 } }
     const over = get(x, y + 1, z)
     if ((isKelp(over) || over == 'minecraft:seagrass') && (id == 'minecraft:water' || id == 'minecraft:air')) set(x, y + 1, z, 'minecraft:water')
+    // one half gone, the other goes too
+    if (was == LOW && id != LOW && over == TOP) set(x, y + 1, z, 'minecraft:water')
+    if (was == TOP && id != TOP && get(x, y - 1, z) == LOW) set(x, y - 1, z, 'minecraft:water')
   }
   t.id = get; t.set = set
   const dim = { toString: () => 'dune:caladan' }
   const cmd = (s, d, c) => {
-    let m = /^setblock (\S+) (\S+) (\S+) ([^\s[]+)/.exec(c)
+    let m = /^setblock (\S+) (\S+) (\S+) ([^\s[]+)(\[half=upper\])?/.exec(c)
     if (m) {
       w.sets++
       if (!w.loaded(+m[1], +m[3])) { w.bad.push('unloaded ' + c); return }
       const old = get(+m[1], +m[2], +m[3])
-      if (/^minecraft:(water|air|kelp|kelp_plant|seagrass)$/.test(m[4]) ? /gravel|foreign/.test(old) : !/^minecraft:(water|air|kelp|kelp_plant|seagrass)$/.test(old)) w.bad.push('over ' + old + ': ' + c)
-      set(+m[1], +m[2], +m[3], m[4]); return
+      if (/^minecraft:(water|air|kelp|kelp_plant|seagrass|tall_seagrass)$/.test(m[4]) ? /gravel|foreign/.test(old) : !/^minecraft:(water|air|kelp|kelp_plant|seagrass|tall_seagrass(\|upper)?)$/.test(old)) w.bad.push('over ' + old + ': ' + c)
+      set(+m[1], +m[2], +m[3], m[4] == LOW && m[5] ? TOP : m[4]); return
     }
     m = /^fill (\S+) (\S+) (\S+) (\S+) (\S+) (\S+) (\S+) replace (\S+)$/.exec(c)
     if (m) { for (let x = +m[1]; x <= +m[4]; x++) for (let y = +m[2]; y <= +m[5]; y++) for (let z = +m[3]; z <= +m[6]; z++) if (get(x, y, z) == m[8]) set(x, y, z, m[7]); return }
@@ -193,7 +199,7 @@ function game(defect, opt) {
   t.tank = tank
   const MORE = {
     Java: { loadClass: () => ({ getAir: () => tank.air, maxAir: () => tank.max, consumeAir: (q, it, n) => { tank.air -= n } }) },
-    crsFree: () => !w.claimed, crsTowns: () => [], opsCmd: cmd, opsBlockId: (s, d, x, y, z) => get(x, y, z),
+    crsFree: () => !w.claimed, crsTowns: () => [], opsCmd: cmd, opsBlockId: (s, d, x, y, z) => get(x, y, z).split('|')[0],
     opsLoaded: (s, a) => w.loaded(a.x, a.z), opsHigh: (s, a, x, z) => { for (let y = 70; y > 0; y--) if (get(x, y - 1, z) != 'minecraft:air') return y; return 0 },
     opsFull: (s, d, x, y, z) => !!(w.full && w.full == key(x, y, z)), opsHandsOff: (p, k) => p.tell({ key: k }),
     FrontPos: function (x, y, z) { this.x = x; this.y = y; this.z = z }, attribut: (id, v) => `{id:"${id}",base:${v}d}`,
@@ -267,7 +273,7 @@ function dive(ground, sea, defect) {
   const run = t.run(), geo = t.g.seaGeo(run), a = run.site
   assert(run.skip.every(k => t.id(...geo.list[k]) == 'minecraft:gravel'), 'skipped without reason'); assert(run.skip.length < 80); assert(t.told(t.friend, 'sea.state.' + sea) && t.told(t.p, 'sea.look'))
   geo.list.slice(0, geo.hull).filter((b, k) => run.skip.indexOf(k) < 0).forEach(b => assert.strictEqual(t.id(b[0], b[1], b[2]), b[3].split('[')[0], 'not built ' + b))
-  geo.list.slice(geo.hull).forEach(b => assert(/^minecraft:(air|water|kelp|kelp_plant|seagrass)$/.test(t.id(b[0], b[1], b[2])), 'the rival is there at once'))
+  geo.list.slice(geo.hull).forEach(b => assert(/^minecraft:(air|water|kelp|kelp_plant|seagrass|tall_seagrass(\|upper)?)$/.test(t.id(b[0], b[1], b[2])), 'the rival is there at once'))
   t.deck(); t.sec(2); assert.strictEqual(t.fishers().length, 1)
   // without a hand on the crank the bell is full of water; turned, it is pushed dry and fills
   assert.strictEqual(t.id(a.x, a.bell, a.z), 'minecraft:water'); assert.strictEqual(t.run().air, 0)
@@ -426,6 +432,7 @@ const missed = []
   ['a dry hole left in the sea', G, 'if (run.dry && !seaFill(s, run, false)) return false', '', TESTS.dive],
   ['holes of air left', G, "b[1] < SEA.level ? 'minecraft:water' : 'minecraft:air'", "'minecraft:air'", TESTS.dive],
   ['weeds not put back', G, "if (id != 'minecraft:water') seaPlant(s, run, b[0], b[1], b[2], id)", '', TESTS.dive],
+  ['tall weeds come back short', G, "if (w[3] == 't' && ", "if (false && ", TESTS.dive],
   ['the bell is never dry', G, 'if (dry != run.dry || run.time % 10 == 0) seaFill(s, run, dry)', '', TESTS.dive],
   ['built in one tick', G, 'n < SEA.put && run.built < to', 'run.built < to', TESTS.dive],
   ['divers drown', G, 'if (s.tickCount % 10 == 0 && seaHaul(s, run)) changed = true', '', trouble],

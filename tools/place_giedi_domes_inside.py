@@ -26,9 +26,9 @@ DIM = 10                                        # level of the unseen lights: di
 
 def slab(base, kind): return f'{M}{base}_slab[type={kind},waterlogged=false]'
 def stair(base, facing): return f'{M}{base}_stairs[facing={facing},half=bottom,waterlogged=false]'
-def button(facing): return f'{M}polished_blackstone_button[face=wall,facing={facing},powered=false]'
+def button(facing): return f'{M}dark_oak_button[face=wall,facing={facing},powered=false]'
 def lever(facing): return f'{M}lever[face=wall,facing={facing},powered=false]'
-def door(facing, half, hinge): return f'{D}industrial_iron_door[facing={facing},half={half},hinge={hinge},open=false,powered=false]'
+def door(facing, half, hinge): return f'{D}locked_industrial_iron_door[facing={facing},half={half},hinge={hinge},open=false,powered=false]'
 def ladder(facing): return f'{M}ladder[facing={facing},waterlogged=false]'
 def chest(facing): return f'{M}chest[facing={facing},type=single,waterlogged=false]'
 
@@ -46,6 +46,7 @@ MARKS = {
              + [(0, 1, -80, 'harkonnen_chef'), (-29, 1, -69, 'gdm_cook')],
     'small': [(6, 1, -22, 'gdm_cook'), (-4, 1, -17, 'gdm_builder'), (-4, 1, -34, 'gdm_smelter'), (5, 1, -35, 'gdm_concretemixer')],
 }
+DISPLAYS = {}                                   # size: [(x, y, z, item, yaw)], filled by furnish()
 BANNERS = {
     'large': [(-11, 1, -24), (11, 1, -24), (-5, 2, -69), (5, 2, -69), (-3, 1, -84), (3, 1, -84)],
     'small': [(-7, 1, -24), (10, 1, -24)],
@@ -63,6 +64,7 @@ class Room:
                     assert k[1] <= dome['h'], f'{size}: the hollow is open at {k}'
                     s.cells.add(k); todo.append(k)
         s.columns = {(x, z) for x, y, z in s.cells if y == 1}
+        s.displays = []
 
     def put(s, x, y, z, st):
         assert (x, y, z) in s.cells, f'outside the hollow: {(x, y, z)} {st}'
@@ -174,6 +176,7 @@ def large(room):
         room.put(22 * side, 7, -31, AIR)
         for y in range(1, 7): room.put(21 * side, y, -31, ladder(facing))
 
+    side_walls(room)
     dormitory(room)
     canteen(room)
     armoury(room)
@@ -184,107 +187,287 @@ def large(room):
     for x in (-24, 24):
         for z in (-68, -66, -54, -52, -46, -44, -32, -30): room.fit([(x, 1, z, CRATE)])
 
+    ceilings(room)
 
-def bunk(room, x, z):
-    """Two berths one over the other, four long, a post at head and foot."""
+
+# The rooms of the side aisles and of the pay office are closed boxes under the shell: straight walls where it comes
+# down, a black ceiling at y = 6, girders and pipes under it, cold white slits. The drill court is left as it is.
+ROOF = 6
+RIB = M + 'polished_basalt[axis=y]'
+WHITE = M + 'sea_lantern'
+DECK = M + 'gray_concrete'
+GIRDER = 'create:metal_girder[x=true]'
+CONDUIT = 'create:metal_girder[z=true]'
+SACKS = M + 'light_gray_wool'
+FRAME = D + 'industrial_iron_trapdoor[facing=north,half=top,open=false,powered=false,waterlogged=false]'
+
+
+def lamp(level): return f'{M}light[level={level},waterlogged=false]'
+
+
+def aisle(x, z):
+    """The columns of the closed rooms: both side aisles (beyond |x| = 25) and the pay office behind the court."""
+    return 26 <= abs(x) and -72 <= z <= -25 or abs(x) <= 24 and z <= -74
+
+
+def tall(room, x, z): return all((x, y, z) in room.cells for y in range(1, ROOF + 1))
+
+
+def inner(room, x, z): return aisle(x, z) and tall(room, x, z)
+
+
+def edge(room, side, z):
+    """The outermost column of a side aisle where one can stand upright (side -1 west, 1 east)."""
+    n = 26
+    while inner(room, side * (n + 1), z): n += 1
+    return side * n
+
+
+def ribbed(x, y, z):
+    if (x + z) % 3 == 0: return RIB
+    return WHITE if (x + z) % 6 == 4 and y <= 3 else TILE
+
+
+def side_walls(room):
+    """Straight walls instead of the curve of the shell, and the two ends of the side aisles."""
+    for x, y, z in room.cells:
+        outside = aisle(x, z) and not tall(room, x, z)
+        ends = abs(x) >= 26 and z in (-24, -73)
+        if (outside or ends) and (x, 1, z) not in CHESTS['large']: room.b[x, y, z] = ribbed(x, y, z)
+    for x, z in room.columns:
+        if inner(room, x, z): room.b[x, 0, z] = DECK
+
+
+def ceilings(room):
+    """Last: ceiling, girders every four blocks, a pipe along the outer wall, white slots and unseen fill light."""
+    cols = sorted(k for k in room.columns if inner(room, *k))
+    for x, z in cols:
+        if (x, ROOF, z) in room.cells and room.b.get((x, ROOF, z), AIR) == AIR:
+            room.b[x, ROOF, z] = WHITE if z % 4 == 2 and x % 4 in (1, 2) else SHEET if x % 4 == 0 else TILE
+        if room.b.get((x, ROOF - 1, z), AIR) != AIR: continue
+        if z % 4 == 0: room.fit([(x, ROOF - 1, z, GIRDER)])
+        elif abs(x) == 26 and z > -74 or z == -83: room.fit([(x, ROOF - 1, z, CONDUIT if z > -74 else M + 'chain[axis=x,waterlogged=false]')])
+    for x, z in cols:                                               # white panels low in the walls, the court's excepted
+        for nx, nz in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)):
+            if inner(room, nx, nz) or abs(nx) == 25 or nz in (-25, -73) or (nx + nz) % 4: continue
+            for y in (2, 3):
+                if room.b.get((nx, y, nz)) in (TILE, RIB) and (nx, y, nz) in room.cells: room.b[nx, y, nz] = WHITE
+    for x, z in cols:
+        if x % 4 == 0 and z % 4 == 1: room.fit([(x, 4, z, lamp(13))])
+
+
+def bunk(room, x, z, dx):
+    """Two berths one over the other, head at x, feet toward dx."""
+    facing = 'west' if dx > 0 else 'east'
+    things = []
+    for part, at in (('head', x), ('foot', x + dx)):
+        bed = f'{M}gray_bed[facing={facing},occupied=false,part={part}]'
+        things += [(at, 1, z, bed), (at, 2, z, FRAME), (at, 3, z, bed)]
+    return room.fit(things)
+
+
+def berth(room, x, z):
+    """Small dome: two berths one over the other, four long, a post at head and foot."""
     things = [(x + i, y, z, slab('dark_oak', 'bottom')) for i in (1, 2) for y in (1, 3)]
     things += [(x + i, y, z, M + 'dark_oak_fence') for i in (0, 3) for y in (1, 2, 3)]
     return room.fit(things)
 
 
+def locker(room, x, z, high=3):
+    return room.fit([(x, y, z, SHEET if y < high else IRON) for y in range(1, high + 1)])
+
+
 def dormitory(room):
-    """West front: bunks in ranks, a locker between two of them, two blocks of aisle between ranks."""
-    for z in (-47, -44, -35, -32, -29, -26):
-        for x in (-33, -40):
-            if bunk(room, x, z): room.stack(x - 1, z, PLATE, PLATE)
-        bunk(room, -46, z)
-    for z in (-41, -38):
-        for x in (-40, -46): bunk(room, x, z)
-    for z in (-46, -34, -25): room.fit([(-27, 1, z, LANTERN)])
+    """West front: four ranks of two-tier bunks, a wall of lockers between the middle ones, a locker at each bed head."""
+    for z in range(-47, -24):
+        cross = -41 <= z <= -36                                     # from the court door to the far wall
+        if cross or z < -46: continue
+        room.fit([(-32, y, z, SHEET if z % 2 else IRON) for y in (1, 2, 3)])
+        far = edge(room, -1, z)
+        if z % 2 == 0:
+            if far <= -37: bunk(room, far, z, 1)
+            bunk(room, -33, z, -1); bunk(room, -31, z, 1); bunk(room, -26, z, -1)
+        else:
+            if far <= -37: locker(room, far, z, 2)
+            locker(room, -26, z, 2)
 
 
 def canteen(room):
-    """West back: two long tables with their benches, the counter, and the kitchen behind it."""
-    for z in (-54, -61):
-        for x in range(-38, -29):
-            room.fit([(x, 1, z, slab('polished_blackstone', 'top'))])
-            room.fit([(x, 1, z - 1, stair('blackstone', 'north'))])
-            room.fit([(x, 1, z + 1, stair('blackstone', 'south'))])
-        for x in (-36, -32): room.fit([(x, 2, z, LANTERN)])
-    room.some(-42, -36, 1, 1, -66, -66, STONE)                      # the counter, open two wide
-    room.some(-33, -27, 1, 1, -66, -66, STONE)
-    for x in (-40, -37, -31, -28): room.fit([(x, 2, -66, LANTERN if x in (-37, -31) else M + 'flower_pot')])
-    for x in (-37, -36, -35, -29, -28, -27):                        # ovens and water against the back
-        room.stack(x, -70, SMOKER if x < -30 else CAULDRON)
-    room.fit([(-39, 1, -69, FIRE), (-39, 4, -69, BARS)] + [(-39, y, -69, HULL) for y in (5, 6, 7)])
-    for x, high in ((-42, 2), (-41, 3), (-26, 2), (-26, 3)):
-        room.stack(x, -69 if x < -30 else -71, *[SACK] * high)
-    for z in (-52, -51):
-        for x in (-41, -40, -39): room.stack(x, z, HULL, HULL, HULL)     # the water tank
+    """West back: refectory (two rows of long tables), the serving counter, the kitchen and its stores."""
+    for x in (-35, -30):
+        for z in range(-61, -51):
+            room.fit([(x, 1, z, slab('deepslate_tile', 'top'))])
+            room.fit([(x - 1, 1, z, stair('polished_blackstone', 'west'))])
+            room.fit([(x + 1, 1, z, stair('polished_blackstone', 'east'))])
+            if z % 4 == 1: room.fit([(x, 2, z, LANTERN)])
+    for x in range(edge(room, -1, -63), -25):                       # the counter, open two wide, and the hatch over it
+        if x not in (-28, -27): room.put(x, 1, -63, SHEET)
+        for y in (4, 5): room.put(x, y, -63, TILE)
+        if x % 4 == 0: room.put(x, 1, -63, IRON); room.put(x, 2, -63, IRON); room.put(x, 3, -63, IRON)
+    for x in range(edge(room, -1, -72), -25):                       # the range along the back, one hood over it all
+        room.stack(x, -72, SMOKER, SMOKER if x % 4 else IRON, IRON)
+        for y in (4, 5): room.fit([(x, y, -72, IRON if x % 4 == 0 else AIR)])
+        room.fit([(x, 3, -71, slab('polished_blackstone', 'bottom'))])
+    for x in (-31, -30, -29, -28):                                  # the work island, pans hung over it
+        room.fit([(x, 1, -67, CAULDRON if x == -31 else STONE)])
+        if x != -31:
+            room.fit([(x, 2, -67, {-30: M + 'flower_pot', -29: LANTERN, -28: M + 'flower_pot'}[x])])
+            room.fit([(x, y, -67, M + 'chain[axis=y,waterlogged=false]') for y in (4, 5)])
+    for z in (-70, -69, -68): room.fit([(-26, 1, z, CAULDRON)])      # sinks, then a worktop
+    for z in (-67, -66, -65):
+        room.fit([(-26, 1, z, slab('polished_blackstone', 'top'))])
+        if z != -66: room.fit([(-26, 2, z, M + 'flower_pot')])
+    for z in range(-70, -64):                                       # the larder: cupboards and open shelves in turn
+        far = edge(room, -1, z)
+        if {(far, 1, z), (far - 1, 1, z)} & set(CHESTS['large']): continue
+        if z % 2: room.stack(far, z, SHEET, SHEET, SHEET)
+        else: room.stack(far, z, IRON, IRON, M + 'flower_pot')
+    for z in (-56, -55, -54):                                       # water against the outer wall
+        room.stack(edge(room, -1, z), z, IRON, IRON, IRON)
 
 
-def rack(room, x1, x2, z):
-    """Arms held upright: a plate base, two rows of bars, a plate rail on the posts."""
-    for x in range(x1, x2 + 1):
-        post = (x - x1) % 4 == 0
-        room.stack(x, z, PLATE, IRON if post else BARS, IRON if post else BARS)
+def show(room, x, y, z, item, yaw):
+    """An arm hung flat on a rack: a display entity, nothing to take."""
+    room.displays.append((x, y, z, 'dune:' + item, yaw))
+
+
+ARMS = ('fusil_harkonnen', 'fusil_harkonnen', 'fusil_lasgun', 'fusil_harkonnen', 'fusil_maula')
+
+
+def rack_face(room, column, z, face, n):
+    """Three arms one over the other on the face x = face of the panel that stands in this column."""
+    for y in (1.65, 2.4, 3.15):
+        show(room, face, y, z + .5, ARMS[n % len(ARMS)], 90); n += 1
+
+
+def twin_door(room, along, line, first):
+    """Two leaves side by side in a wall one block thick (along 'z': the wall x = line; along 'x': the wall z = line),
+    the leaves at `first` and first + 1. A lever on either post, either side: it powers its post, the dust laid inside
+    the wall over the posts and the leaves, and so both leaves at once. A header each side hides the dust."""
+    def at(t, side, y): return (line + side, y, t) if along == 'z' else (t, y, line + side)
+    facing = {'z': ('west', 'east'), 'x': ('north', 'south')}[along]
+    lie = {'z': 'east=none,north=side,power=0,south=side,west=none', 'x': 'east=side,north=none,power=0,south=none,west=side'}
+    for t, hinge in ((first, 'left'), (first + 1, 'right')):
+        way = 'east' if along == 'z' else 'north'
+        room.b[at(t, 0, 1)], room.b[at(t, 0, 2)] = door(way, 'lower', hinge), door(way, 'upper', hinge)
+        room.b[at(t, 0, 3)] = TILE
+    for t in (first - 1, first + 2):
+        for y in (1, 2, 3): room.b[at(t, 0, y)] = IRON
+        for side, face in zip((-1, 1), facing): room.put(*at(t, side, 3), lever(face))
+    for t in range(first - 1, first + 3):
+        room.b[at(t, 0, 4)] = f'{M}redstone_wire[{lie[along]}]'
+        room.b[at(t, 0, 5)] = TILE
+        for side in (-1, 1): room.b[at(t, side, 4)] = TILE
 
 
 def armoury(room):
-    """East front: a grille with two leaves, a lever for each on both sides; racks, benches, crates."""
+    """East front: a grille with two leaves that either lever opens together; full racks on the wall and on two islands."""
     for z in (-44, -43, -42, -37, -36, -35):
         for y in (1, 2, 3): room.b[25, y, z] = BARS
-    for z, hinge in ((-40, 'left'), (-39, 'right')):
-        room.b[25, 1, z], room.b[25, 2, z] = door('east', 'lower', hinge), door('east', 'upper', hinge)
-        room.b[25, 3, z] = TILE
-    for z in (-41, -38):
-        room.put(24, 2, z, lever('west')); room.put(26, 2, z, lever('east'))
-    for z in (-46, -43): rack(room, 28, 40, z)
-    for z in (-28, -25): rack(room, 28, 40, z)
-    for x, st in ((35, ANVIL), (36, M + 'smithing_table'), (37, GRIND), (38, M + 'crafting_table'), (39, ANVIL)):
-        room.stack(x, -36, st)
-        room.stack(x, -33, st if x % 2 else SHEET)
-    for x, z, high in ((42, -40, 3), (43, -40, 2), (42, -39, 2), (43, -37, 1), (42, -34, 2), (43, -34, 3), (42, -33, 1),
-                       (27, -32, 2), (27, -31, 1), (27, -46, 2)):
-        room.stack(x, z, *[CRATE] * high)
-    for z in (-40, -30): room.fit([(40, 1, z, GLOW_WALL)])
+    twin_door(room, 'z', 25, -40)
+    n = 0
+    for z in range(-48, -25, 2):                                    # the wall racks, two blocks a panel
+        for k in (z, z + 1):
+            far = edge(room, 1, k)
+            for y in (1, 2, 3):
+                if (far + 1, y, k) in room.cells: room.put(far + 1, y, k, SHEET)
+        far = min(edge(room, 1, z), edge(room, 1, z + 1))
+        if (far + 1, 3, z) in room.cells: rack_face(room, far + 1, z + .5, far + .94, n); n += 1
+    for x in (29, 34):
+        for z1, z2 in ((-46, -43), (-34, -27)):
+            for z in range(z1, z2 + 1):
+                room.stack(x, z, SHEET, SHEET, SHEET)
+            for z in range(z1, z2, 2):
+                if (x, 3, z + 1) in room.cells and room.b.get((x, 3, z + 1)) == SHEET:
+                    rack_face(room, x, z + .5, x - .06, n); rack_face(room, x, z + .5, x + 1.06, n + 2); n += 1
+    for x, st in ((27, ANVIL), (28, GRIND)): room.fit([(x, 1, -48, st)])
+    for x, z, high in ((31, -48, 2), (32, -48, 1), (31, -25, 1), (32, -25, 2), (33, -48, 2)):
+        room.stack(x, z, *[IRON] * high)
+
+
+def cell(room, x1, front, back, step):
+    """Three wide: a front of bars with its barred door; inside a berth, a bench, a pail and a chain. `step` is
+    toward the back."""
+    for y in (1, 2, 3):
+        room.fit([(x1, y, front, BARS)])
+    facing = 'south' if step > 0 else 'north'
+    room.fit([(x1 + 1, 1, front, door(facing, 'lower', 'left')), (x1 + 1, 2, front, door(facing, 'upper', 'left')),
+              (x1 + 1, 3, front, BARS)])
+    for y in (1, 2, 3): room.fit([(x1 + 2, y, front, RIB)])
+    room.put(x1 + 2, 2, front + 1, button('south')); room.put(x1 + 2, 2, front - 1, button('north'))
+    for y in (4, 5): room.fill(x1, x1 + 2, y, y, front, front, TILE)
+    room.fit([(x1, 1, back, f'{M}gray_bed[facing=west,occupied=false,part=head]'),
+              (x1 + 1, 1, back, f'{M}gray_bed[facing=west,occupied=false,part=foot]')])
+    room.fit([(x1 + 2, 1, back, M + 'cauldron')])
+    room.fit([(x1, 1, back - 2 * step, slab('polished_blackstone', 'bottom'))])
+    room.fit([(x1, y, back - step, M + 'chain[axis=y,waterlogged=false]') for y in (3, 4, 5)])
+    room.fit([(x1 + 1, ROOF - 2, back - step, lamp(12))])
+    room.fit([(x1 + 1, ROOF, back - 2 * step, WHITE)])
 
 
 def cells(room):
-    """East back: two rows of cells off one passage, each shut on three sides, and the guard's post by the door."""
-    for front, back, step in ((-60, -65, -1), (-54, -49, 1)):
-        for x in (28, 32, 36, 40):                                  # the sides
-            room.some(x, x, 1, 3, min(front, back), max(front, back), TILE)
-        room.some(29, 39, 1, 3, back, back, TILE)
-        for x0 in (29, 33, 37):
-            room.some(x0 + 2, x0 + 2, 1, 3, front, front, BARS)     # the front: bars, two blocks of opening
-            for d in (2, 3): room.fit([(x0, 1, front + step * d, slab('dark_oak', 'bottom'))])
-            room.fit([(x0 + 2, 1, front + step * 4, M + 'cauldron')])
-    # the post: a desk, a seat, the register, a rack
+    """East back: a passage three wide between two rows of cells, the guard post behind the north row."""
+    for front, rear, step in ((-56, -50, 1), (-60, -65, -1)):
+        for x in (29, 33, 37):
+            for z in range(min(front, rear), max(front, rear) + 1):
+                for y in range(1, ROOF): room.fit([(x, y, z, TILE)])
+        for x1 in (30, 34):
+            cell(room, x1, front, rear, step)
+        for x in range(29, 38):
+            for y in range(1, ROOF): room.fit([(x, y, rear - 1 if step < 0 else -49, TILE)])
+    for x in range(38, 45):                                         # the blind end of the passage and behind the rows
+        for z in range(-66, -49):
+            if inner(room, x, z):
+                for y in range(1, ROOF): room.fit([(x, y, z, ribbed(x, y, z))])
+    # the guard post: a desk, the ledger, a stool, arms at hand
     for x in (28, 29, 30): room.fit([(x, 1, -69, slab('polished_blackstone', 'top'))])
-    room.fit([(29, 2, -69, LANTERN)])
-    room.stack(29, -70, stair('dark_oak', 'north'))
-    room.stack(31, -69, LECTERN.format('south'))
-    rack(room, 33, 37, -69)
+    room.fit([(29, 2, -69, LECTERN.format('north'))])
+    room.fit([(29, 1, -70, stair('blackstone', 'north'))])
+    for x in (27, 28, 29): room.stack(x, -72, SHEET, SHEET, SHEET)
+    for x in (27, 29): show(room, x + .5, 2.4, -70.94, 'fusil_harkonnen', 0)
+    room.stack(31, -71, IRON, IRON); room.stack(32, -70, IRON)
+
+
+def shelf(room, x, z, facing):
+    """A rank of the archives: a steel base, a shelf full of registers, a steel cap."""
+    full = ','.join(f'slot_{i}_occupied=true' for i in range(6))
+    books = f'{M}chiseled_bookshelf[facing={facing},{full}]'
+    return room.stack(x, z, SHEET, books, SHEET, IRON)
 
 
 def pay_office(room):
-    """Back: the pay counter with its wickets, the clerks behind, archive stacks on both sides."""
-    for side in (-1, 1):
-        for i in range(3, 13):
-            x = i * side
-            room.fit([(x, 1, -77, STONE)])
-            if i not in (5, 6, 9, 10): room.fit([(x, 2, -77, BARS), (x, 3, -77, BARS)])
-            else: room.fit([(x, 3, -77, BARS)])
-        for i in (5, 9):
-            room.stack(i * side, -79, LECTERN.format('south'))
-            room.stack(i * side, -80, stair('dark_oak', 'north'))
-        for i, books in ((15, LEDGERS.format('east' if side < 0 else 'west')), (18, BOOKS), (21, LEDGERS.format('east' if side < 0 else 'west'))):
-            for z in range(-82, -75):
-                room.stack(i * side, z, books, BOOKS, books if z % 3 else SHEET)
-        for i in (8, 9, 10, 11):
-            room.stack(i * side, -83, BOOKS, LEDGERS.format('south'), BOOKS)
-    for x in (-6, 6): room.fit([(x, 1, -84, GLOW_WALL)])
+    """North: the public side, the barred wickets of the counter, the counting room and its strong box, the archives."""
+    for x in (-13, 12):
+        for z in range(-84, -73):
+            for y in range(1, ROOF):
+                if z not in (-76, -75) or y > 3: room.fit([(x, y, z, ribbed(x, y, z))])
+    for x in range(-12, 12):                                        # a wicket every four blocks, a lamp over each
+        window = x % 4 == 1
+        room.fit([(x, 1, -78, SHEET)])
+        room.fit([(x, 2, -78, RIB if x % 4 == 3 else AIR if window else BARS)])
+        room.fit([(x, 3, -78, RIB if x % 4 == 3 else BARS)])
+        room.fit([(x, 4, -78, WHITE if window else TILE)]); room.fit([(x, 5, -78, TILE)])
+        if window: room.fit([(x, 1, -77, slab('polished_blackstone', 'top'))])
+    for x in (6, 7, 8, 9):
+        for y in range(1, 6): room.b.pop((x, y, -78), None); room.b[x, y, -78] = AIR
+        room.b.pop((x, 1, -77), None); room.b[x, 1, -77] = AIR
+    twin_door(room, 'x', -78, 7)
+    for x1, x2 in ((-10, -5), (-1, 4)):                             # the counting tables: ledgers, ink, a lamp
+        for x in range(x1, x2 + 1):
+            room.fit([(x, 1, -81, slab('polished_blackstone', 'top'))])
+            top = LECTERN.format('north') if (x - x1) % 3 == 0 else LANTERN if (x - x1) % 3 == 1 else M + 'flower_pot'
+            room.fit([(x, 2, -81, top)])
+            if (x - x1) % 2 == 0: room.fit([(x, 1, -82, stair('blackstone', 'north'))])
+    for y in (1, 2): room.fit([(-6, y, -84, IRON)])                 # the strong box in its steel niche
+    for x in (-6, -5, -4): room.fit([(x, 3, -84, IRON)])
+    for x in range(-12, 12):                                        # registers against the back wall
+        if x not in range(-6, -1) and x not in (2, 3, 4): shelf(room, x, -84, 'south')
+    for x in (-10, -9, -8, -4, -3, -2, 2, 3):
+        room.fit([(x, 1, -74, stair('polished_blackstone', 'south'))])
+    for side in (-1, 1):                                            # the archives: full shelves in ranks, two wide between
+        for n in (15, 18, 21, 24):
+            x = side * n if side > 0 else side * n - 1
+            for z in range(-83, -76): shelf(room, x, z, 'west' if side > 0 else 'east')
 
 
 def small(room):
@@ -333,13 +516,14 @@ def small(room):
             for z in range(z1, z2 + 1):
                 room.stack(i * side, z, CRATE, SACK if z % 2 else SHEET, slab('dark_oak', 'bottom'))
     for x in range(-8, 9): room.fit([(x, 5, -31, BARS)])
-    for x in (-8, 5): bunk(room, x, -42)
+    for x in (-8, 5): berth(room, x, -42)
     room.fit([(-3, 1, -40, LANTERN)]); room.fit([(3, 1, -40, LANTERN)])
 
 
 def furnish(b, size, dome):
     room = Room(b, size, dome)
     (large if size == 'large' else small)(room)
+    DISPLAYS[size] = room.displays
     for at, (facing, _) in CHESTS[size].items(): room.put(*at, chest(facing))
     for at in BANNERS[size]: banner(room, *at)
     for x, y, z, tag in MARKS[size]:
@@ -348,7 +532,7 @@ def furnish(b, size, dome):
 
 # ---- light: what Giedi needs is block light above 0 wherever something could stand
 CLEAR = (M + 'air', M + 'light[', BARS, M + 'end_rod', M + 'campfire', M + 'soul_lantern', M + 'chain', M + 'ladder', M + 'lever',
-         M + 'polished_blackstone_button', D + 'industrial_iron_door')
+         M + 'polished_blackstone_button', D + 'industrial_iron_door', D + 'locked_industrial_iron_door')
 SHINES = {M + 'sea_lantern': 15, M + 'pearlescent_froglight': 15, M + 'campfire': 15, M + 'end_rod': 14, M + 'soul_lantern': 10}
 
 
