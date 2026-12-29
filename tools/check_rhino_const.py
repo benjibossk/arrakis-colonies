@@ -87,6 +87,9 @@ def main():
         for m in re.finditer(r'\.getStructureWithPieceAt\b', s):
             bad += 1
             print('%s:%d: getStructureWithPieceAt is ambiguous in Rhino, name its full signature' % (os.path.relpath(path, ROOT).replace(os.sep, '/'), s.count('\n', 0, m.start()) + 1))
+        for m in re.finditer(r'Array\.from\([^\[\n]*?\.(getEntities|getTags|getPlayers|getAllLevels|getPassengers|getEntitiesWithin)\(', s):
+            bad += 1
+            print('%s:%d: Array.from throws on a Java list in Rhino, walk it with forEach' % (os.path.relpath(path, ROOT).replace(os.sep, '/'), s.count('\n', 0, m.start()) + 1))
     return 1 if bad else 0
 
 
