@@ -1,0 +1,13 @@
+name = "Dune - Guide Book"
+filename = "dune-guide-1.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "b794381c4b24cda2e54e2694042be33260196590"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10571681
+project-id = 1899758

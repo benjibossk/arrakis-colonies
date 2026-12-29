@@ -21591,8 +21591,48 @@ hash = "aad33740ad909e25fb947cf20a6e7547ff000678061478caa8cc1fa8946d2a68"
 metafile = true
 
 [[files]]
+file = "mods/dune-creatures.pw.toml"
+hash = "804dcf0f9706a92e1413473f19c456715ea699a179c7d3753d3032f3727c6aaf"
+metafile = true
+
+[[files]]
+file = "mods/dune-guide.pw.toml"
+hash = "fd88288de46b825b6ffe95d980eeae726341d415f813d0de84384b4f9b6c43c5"
+metafile = true
+
+[[files]]
 file = "mods/dune-minecraft-mod.pw.toml"
 hash = "ff03cc33bdc172e1181dffc6dbc29ea8512c221f62c7c1534cb59237cc94b045"
+metafile = true
+
+[[files]]
+file = "mods/dune-pillards.pw.toml"
+hash = "0dfc6a2ab15217295a02d650cf6eb98e180b14f8ec73f949b73221f85290dd96"
+metafile = true
+
+[[files]]
+file = "mods/dune-ships.pw.toml"
+hash = "e844d73b136d0e68ebd65d5e4ac04867c4511a70d2f366830dca937594ef3ded"
+metafile = true
+
+[[files]]
+file = "mods/dune-ui.pw.toml"
+hash = "f69b0b34896348fe5a0d47671c06eb0a4fae35f179c13b37f33edf4080bf99bb"
+metafile = true
+
+[[files]]
+file = "mods/dune-vehicles.pw.toml"
+hash = "da35897255ba5487412d4fbb4f2d5c7a4d4ebb7ed7803f8f0335998c98edfbfe"
+metafile = true
+
+[[files]]
+file = "mods/dune-world.pw.toml"
+hash = "eecb13d909447f231ee952b663cc7fc494eca9c56ffd945ef92c6b5a8fb246da"
+metafile = true
+
+[[files]]
+file = "mods/dune-worms.pw.toml"
+hash = "cbcd9d3fa93b9f325e24075c1f7b20b63a948bc406457a6135909ac8309bdd94"
 metafile = true
 
 [[files]]

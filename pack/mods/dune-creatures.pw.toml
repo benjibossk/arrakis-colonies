@@ -1,0 +1,13 @@
+name = "Dune - Creatures"
+filename = "dune-creatures-1.0.3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "099ad411fb42a49d954ffe84ee1938162c2d966c"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10720023
+project-id = 1899755
