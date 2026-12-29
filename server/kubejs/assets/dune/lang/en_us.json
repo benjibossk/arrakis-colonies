@@ -12268,7 +12268,7 @@
   "dune.mpr.no.sign": "There is no sign of a legend here. Stand within 4 blocks of one.",
   "dune.mpr.no.green": "Too soon. Nobody has heard this legend yet.",
   "dune.mpr.no.stranger": "This place does not believe in you.",
-  "dune.mpr.no.cup": "Your team already drank here today. Come back tomorrow.",
+  "dune.mpr.no.cup": "The cup of this place is only shared once a day, starting the day after your call. Come back tomorrow.",
   "dune.why.legend": "Legend called on",
   "dune.why.legend_lost": "Legend betrayed",
   "dune.slh.npc.convict": "Freed convict",
