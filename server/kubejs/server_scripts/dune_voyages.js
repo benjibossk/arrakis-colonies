@@ -104,6 +104,7 @@ function dvBuild(server, key, x, z) {
     let d = server.persistentData
     d.putBoolean(`dune_port_${key}`, true)
     d.putBoolean(`dune_port_${key}_staff`, false)
+    d.putBoolean(`dune_port_${key}_flag`, false)
     d.putBoolean(`dune_port_${key}_garrison`, false)
     d.putBoolean(`dune_port_${key}_smugglers`, false)
     d.putBoolean(`dune_port_${key}_house`, false)
@@ -136,6 +137,7 @@ const DV_SMUGGLERS = {
 }
 function dvStaff(server, key, port) {
   dvPlaceStaff(server, key, port, DV_STAFF, 'staff')
+  if (typeof flgPost == 'function') flgPost(server, key, port, DV_PLANETS[key].dim)   // dune_guild_flag.js
   if (DV_GARRISON[key]) dvPlaceStaff(server, key, port, DV_GARRISON[key], 'garrison')
   if (DV_HOUSE[key]) dvPlaceStaff(server, key, port, DV_HOUSE[key], 'house')
   if (DV_SMUGGLERS[key]) dvPlaceStaff(server, key, port, DV_SMUGGLERS[key], 'smugglers')

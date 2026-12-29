@@ -1,4 +1,4 @@
-"""House flags: textures (cloth + raised emblem), banner patterns, sheet.
+"""Flags of the Houses and of the Spacing Guild: textures (cloth + raised emblem), banner patterns, sheet.
 Usage : python -I -X utf8 drapeaux.py <dune_pillards assets> <kubejs client> <kubejs server> <sheet.png>"""
 import sys, json, math, random
 from pathlib import Path
@@ -309,9 +309,69 @@ def sy():
     return im, e
 
 
+def guilde(cx, cy, r):
+    """Spacing Guild: ring, worm mouth, raised wings, three planets on their rods."""
+    def f(p, c):
+        k = r / 22
+        s = lambda pts, v=255: sym(p, cx, [(x * k, cy + y * k) for x, y in pts], v)
+        c(cx, cy, 22 * k); c(cx, cy, 19.6 * k, 0)
+        s([(0, -15.6), (5.4, -15.6), (6.8, -13.4), (5.6, -9.4), (2.6, -5.2), (1.2, -2), (0, -2)])
+        s([(0, -13.2), (4, -13.2), (3.4, -10.6), (0, -7.2)], 0)      # mouth, hollow
+        for i in range(3):                                          # three feathers a side
+            a = 8.4 + i * 3
+            s([(a, -13.6 + i * 2.6), (a + 1.9, -14.4 + i * 2.8), (a + 1.5, -4.5 + i * 1.9), (a - 3.4 - i, 3 + i * 1.7), (a - 5 - i, 2.2 + i * 1.6), (a - .2, -5 + i * 1.7)])
+        s([(0, 0), (1, 0), (1, 8), (0, 8)]); s([(2.2, .4), (3.4, -.4), (10.5, 8.2), (9.3, 9.2)])  # rods
+        c(cx, cy + 11.6 * k, 4.2 * k); c(cx, cy + 11.6 * k, 1.7 * k, 0)
+        for g in (1, -1): c(cx + g * 11.2 * k, cy + 9.8 * k, 3.6 * k); c(cx + g * 11.2 * k, cy + 9.8 * k, 1.3 * k, 0)
+    return f
+
+
+def gu(w=48, h=120):
+    """Spacing Guild: stone grey brocade, dark tabard edged in gold. Also drawn at 80x160 for the vanilla banner."""
+    kx, ky = w / 48, h / 120
+    X, Y = lambda v: round(v * kx), lambda v: round(v * ky)
+    im = plein(w, h, '8d8574'); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, X(4) - 1, h], fill=hexa('4a4640')); d.rectangle([w - X(4), 0, w, h], fill=hexa('4a4640'))
+    for y in range(-4, h, 8):                           # brocade: rows of broken waves
+        for x in range(X(4) + 1, w - X(4) - 1):
+            if (x + y // 8 * 3) % 7:
+                im.putpixel((x, max(0, min(h - 1, y + round(1.5 * math.sin((x + y) * .9))))), hexa('9c9483') + (255,))
+    a, b, o = X(17), w - 1 - X(17), max(1, int(kx))
+    d.rectangle([a, Y(58), b, h], fill=hexa('5b554b'))
+    d.rectangle([a + 1, Y(58), a + o, h], fill=hexa('c39a4c')); d.rectangle([b - o, Y(58), b - 1, h], fill=hexa('c39a4c'))
+    e = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    poser(e, masque(w, h, guilde(w / 2, 31 * ky, 18.8 * kx)), 'e0b860')
+
+    def anneaux(p, c):
+        for k in range(4): c(w / 2, (68 + k * 11) * ky, (3.6 - .5 * k) * kx); c(w / 2, (68 + k * 11) * ky, (1.7 - .3 * k) * kx, 0)
+    poser(e, masque(w, h, anneaux), 'c39a4c')
+    return im, e
+
+
+def gu_etendard():
+    im, e = gu()
+    pointe(im, 10)
+    return im, e
+
+
+def gu_fanion():
+    """The emblem is too fine for the default crop: ring, mouth and three planets, redrawn for 48x28."""
+    w, h = 48, 28
+    im = plein(w, h, '8d8574')
+    m = Image.new('L', (w * 4, h * 4), 0)
+    ImageDraw.Draw(m).polygon([(0, 0), (64, 0), (191, 56), (64, 111), (0, 111)], fill=255)
+    m = m.resize((w, h)).point(lambda v: 255 if v > 115 else 0)
+    ImageDraw.Draw(im).line([(0, 1), (16, 1), (46, 14), (16, 26), (0, 26)], fill=hexa('4a4640'), width=2)
+    e = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    poser(e, masque(w, h, lambda p, c: (c(15, 14, 11), c(15, 14, 9.2, 0), p([(9, 7), (21, 7), (15, 14)]), p([(12.5, 8.6), (17.5, 8.6), (15, 11.4)], 0),
+                                        c(15, 18.8, 2.1), c(9.9, 16.2, 1.7), c(20.1, 16.2, 1.7))), 'e0b860')
+    im.putalpha(m)
+    return im, e
+
+
 MAISONS = {'harkonnen': (hk, 'v', .35), 'atreides': (at, 'h', .3), 'fremen': (fr, 'h', 1.),
            'corrino': (co, 'v', .15), 'contrebande': (ct, 'h', 1.), 'bene_gesserit': (bg, 'v', .15),
-           'synoche': (sy, 'v', .4)}
+           'synoche': (sy, 'v', .4), 'guild': (gu_etendard, 'v', .25)}
 
 
 def fanion(im, e, sens, hk=False):
@@ -355,7 +415,7 @@ def main():
     infos, vues = {}, []
     for n, (f, sens, usure) in MAISONS.items():
         im, e = f()
-        fa, fe = fanion(im, e, sens, n == 'harkonnen')
+        fa, fe = gu_fanion() if n == 'guild' else fanion(im, e, sens, n == 'harkonnen')
         a = im.split()[3]                               # the emblem never extends past the worn cloth
         e.putalpha(Image.composite(e.split()[3], Image.new('L', e.size, 0), a))
         for nom, t, u in ((n, im, usure), (n + '_embleme', e, usure / 2), ('fanion_' + n, fa, usure), ('fanion_' + n + '_embleme', fe, 0)):
@@ -385,7 +445,8 @@ def main():
 
 # Pole: top-left dark, top-right light, bottom-left accent, bottom-right base stone
 HAMPES = {'harkonnen': ('1b1b20', '3a3a42', 'a01722', '2c2a2c'), 'atreides': ('2b2a24', '8a6a3a', 'd4d6d2', '6d6a5c'), 'fremen': ('5a3b22', 'a07a4c', 'd9c9a0', 'b0824e'),
-          'corrino': ('4a3a6a', 'd8b04a', 'efe6d0', 'c4b490'), 'contrebande': ('33281f', '6f5338', '8d8a80', '6b5a48'), 'bene_gesserit': ('17161c', '4a4656', 'b9b2c6', '55525c')}
+          'corrino': ('4a3a6a', 'd8b04a', 'efe6d0', 'c4b490'), 'contrebande': ('33281f', '6f5338', '8d8a80', '6b5a48'), 'bene_gesserit': ('17161c', '4a4656', 'b9b2c6', '55525c'),
+          'guild': ('3a362f', '6b6455', 'c39a4c', '5b554b')}
 
 
 def hampes(tex):
@@ -489,6 +550,8 @@ def toiles():
     d.rectangle([10, 0, 11, h - 1], fill=hexa('3c3126')); d.rectangle([w - 12, 0, w - 11, h - 1], fill=hexa('3c3126'))
     poser(i, masque(w, h, mante(40, 58, 1.22)), 'd8c9a4'); poser(i, masque(w, h, houle(40, 116, 2, 1.25)), '9fc3cf')
     r['synoche'] = i, .4
+    # Spacing Guild: the standard at the size of the vanilla cloth
+    i, e = gu(w, h); i.paste(e, (0, 0), e); r['guild'] = i, .25
     return {n: tisser(im, n + '_toile', u) for n, (im, u) in r.items() if voulue(n)}
 
 

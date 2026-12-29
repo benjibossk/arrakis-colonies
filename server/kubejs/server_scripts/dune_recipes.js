@@ -105,7 +105,7 @@ ServerEvents.recipes(e => {
   e.shaped('dune:fusil_harkonnen', ['PPP', 'NRP', 'BM '], { P: P, N: 'minecraft:black_dye', R: 'minecraft:redstone', B: B, M: 'create:precision_mechanism' })
   e.shaped('dune:fusil_pistolet_harkonnen', ['PPN', 'BR '], { P: P, N: 'minecraft:black_dye', R: 'minecraft:redstone', B: B })
   e.shaped('2x dune:hunter_seeker', [' P ', 'SRG', ' P '], { P: P, S: 'minecraft:spider_eye', R: 'minecraft:redstone', G: 'minecraft:glass_pane' })
-  const laines = { harkonnen: ['black', 'red'], atreides: ['green', 'white'], fremen: ['orange', 'brown'], corrino: ['purple', 'yellow'], contrebande: ['gray', 'cyan'], bene_gesserit: ['black', 'white'] }
+  const laines = { harkonnen: ['black', 'red'], atreides: ['green', 'white'], fremen: ['orange', 'brown'], corrino: ['purple', 'yellow'], contrebande: ['gray', 'cyan'], bene_gesserit: ['black', 'white'], guild: ['light_gray', 'yellow'] }
   Object.keys(laines).forEach(m => {
     const L = 'minecraft:' + laines[m][0] + '_wool', T = 'minecraft:' + laines[m][1] + '_dye'
     e.shaped('dune:fanion_' + m, ['LT', 'L '], { L: L, T: T })
