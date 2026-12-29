@@ -17782,7 +17782,7 @@ hash = "ceb0675078fce512ae124b4f850e8ff03437d09e6f30ee4cd812fe1e05534ccc"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_boulders.json"
-hash = "75d0861244522b0dfd1243ca1fd892d8e17dc3d9bf04ae741537e8b6fad6b36b"
+hash = "6ca720eebfeebb371b1928a015547447f13138a107c3b055912b53e850187e99"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_logs.json"
@@ -17790,11 +17790,11 @@ hash = "95904857c1bdf17a10cc2f675cf439599a80bc984c99e4c887b466ecd62a3484"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_orchard.json"
-hash = "dea06432c99295b7c970393fc15c3fbcc19a29d2e8ab0540b404df65156581f9"
+hash = "3341c923c79949f1bc66c3348ce0c05608920e605fa3a2f3a493dd563904d3bf"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_rice.json"
-hash = "8ee6b6d3cc0f40931fe77ca8770733e11a424cb80075c5181d535c5c9042839b"
+hash = "035dd5554cf0c4c8a959b7ae9207e02ad23c8fd027b971c3a74690a759c1dc2c"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_stacks.json"
@@ -17802,11 +17802,11 @@ hash = "f1e3b79af0914d972de133a0604cf8f6141899c951a5d6e8c7209cd74b1894c6"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_stones.json"
-hash = "5c91a538fb2e87bfea7ce490171c613ce451e64a120dcd5381fe014de141628f"
+hash = "adc607f31250fd26add572e081933c9b40cf9bbc8989ac16973b741332ef94e0"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/caladan_vines.json"
-hash = "edb8a60195b5ca3ea427534fc3bc6e4c81610792c64e3985898054ae10a2ca82"
+hash = "7011b03912bcab12943ccd658c162abbb0b58b2daee7734bd17309cd0e71066f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/placed_feature/scenery/enfeil_boulders.json"
