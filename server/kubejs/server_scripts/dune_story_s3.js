@@ -1,4 +1,4 @@
-// Free missions of eras 5 and 6 (chapters wx5, wx6, docs/LIVING_STORY.md 6.14). Only data, on the steps of the other
+// Free missions of eras 5 and 6 (chapters wx5, wx6, docs/LIVING_STORY.md 6.15). Only data, on the steps of the other
 // stories. wx_bandalong is told as a memory. The probe on the old Bashar is never shown: only what comes before it.
 const WX_MATRES = 'harkonnen_trooper@matretrooper', WX_SISTER = 'atreides_trooper@benegesserit/noble'
 

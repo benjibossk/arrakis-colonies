@@ -1,4 +1,4 @@
-// wx_bronso (docs/LIVING_STORY.md 6.14): the historian of Ix waits in a death cell and nobody opens it. What he wrote can
+// wx_bronso (docs/LIVING_STORY.md 6.15): the historian of Ix waits in a death cell and nobody opens it. What he wrote can
 // leave, and whoever holds it chooses what becomes of it. One station, a choice of two ends, in the way of the written
 // missions. Kept apart from the dune_story_*.js files, whose test knows only their own kinds of steps.
 WR.wr_pages = {

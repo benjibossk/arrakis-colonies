@@ -1052,6 +1052,21 @@ The card names the doctrine that comes and its side. One fact is missing, told t
 - **Balance (a rough model, not a measure).** The Node test asks only that each doctrine takes at least one of the five reference designs and fails against another. The numbers have not been set from games.
 - **Left for later:** repairs under fire, a supply column to raid, a traitor inside, jammed radios, saved plans.
 
+### 6.15 Twelve written missions, two an era
+
+Twelve free missions in chapters `wx1` to `wx6` (and `wx2b`), two ways each, on the steps of the other stories: `dune_story_s1.js`, `s2.js`, `s3.js`, and Bronso with its one choice in `dune_written_pages.js`. Test: `tools/test_wx.js`.
+
+| Era | Missions | Note |
+| --- | --- | --- |
+| 1 | `wx_kynes`, `wx_cache`, `wx_envoy`, `wx_grumman` | |
+| 2 | `wx_selim`, `wx_bronso` | Selim is told as a memory: the worm is lured away, never ridden. Bronso has its Winds of Dune part told as a memory |
+| 3 | `wx_buer` | the wiki says little of Buer Agarves, so the text stays vague |
+| 4 | `wx_room` | a situation made up from the novel, and said so |
+| 5 | `wx_probe`, `wx_tabr` | the probe itself is never shown |
+| 6 | `wx_embassy`, `wx_bandalong` | Bandalong is told as a memory, on the ground of Giedi Prime |
+
+Written step minutes are 17 to 23 a way. With the guessed rates of the hours recount they come to about 5 minutes (low) to 12 (probable) a way, so about 1.1 to 2.4 hours for one play of the twelve. None of them has run in Minecraft.
+
 ## 7. One long loop per profile
 
 | Profile | Loop | Needs from others |

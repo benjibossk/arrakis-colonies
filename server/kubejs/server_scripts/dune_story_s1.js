@@ -1,4 +1,4 @@
-// Four free missions of era 1 (chapter wx1, docs/LIVING_STORY.md 6.14). Only data, on the steps of the other stories.
+// Four free missions of era 1 (chapter wx1, docs/LIVING_STORY.md 6.15). Only data, on the steps of the other stories.
 // Each mission stands beside a scene of the books and never decides it; wx_grumman is told as a memory.
 Object.assign(OPS_PLACES, {
   wx_basin: { planet: 'arrakis', from: 'sietch', near: 220, far: 300 },

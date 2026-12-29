@@ -1,4 +1,4 @@
-// Free missions of eras 2 to 4 (chapters wx2, wx3, wx4, docs/LIVING_STORY.md 6.14). Only data, on the steps of the other
+// Free missions of eras 2 to 4 (chapters wx2, wx3, wx4, docs/LIVING_STORY.md 6.15). Only data, on the steps of the other
 // stories. wx_selim is told as a memory; wx_room is a situation made up from the novel. wx_bronso is in
 // dune_written_pages.js, with its one choice.
 Object.assign(OPS_PLACES, {
