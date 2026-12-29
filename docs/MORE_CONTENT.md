@@ -1786,3 +1786,13 @@ Closed by default: an operator opens it with `/dune_sea on`. Not seen in the gam
 **Testing.** `/dune_sea test <ground> <sea>` (operator) builds one where you are, alone and without pay; `skip` jumps to the next step; `reset` takes everything back.
 
 **Hours, computed and not measured:** about 1.3 h for one player (five grounds once each, about 15 minutes with travel).
+
+## The great rock arches (built, never seen in game)
+
+Three landmarks of bare rock on the open sand, in the beds of the massifs and in vanilla blocks: `dune:rock_arch_gate` (55 wide, 46 over the sand, way through 31 x 21), `dune:rock_arch_window` (one thick rock pierced by a window, 91 x 46, way through 20 x 15) and, one time in eight, `dune:rock_arch_span` (a thin span, 109 x 46). The harvester (27 x 20) passes the gate and the span, the crawler (17 x 11) passes all three.
+
+**Where.** Set `dune:rock_arches`, spacing 64 and separation 28 chunks, erg and deep desert, **new chunks only**. It stays clear of every set that puts a place on the sands and of the cursed pyramid; nothing avoids the arches. The ground under the whole arch may rise 10 blocks at most; the piers go 12 under the sand; no air is stored, so an arch never digs. How many starts the ground check accepts has not been measured.
+
+**Side effects.** A spice blow only replaces sand, so it does not harm the rock. The sand right under a span reads as rock to the worm and to the spice (they look at the highest block): a blow there starts without its warning time, and a worm turns aside from it. Scenery of the biome may sit on top of an arch.
+
+**Changing them.** `python -X utf8 tools/gen_arches.py`, then `node tools/test_rock_arches.js` (nothing floats, way through, roots, every place avoided). Run the generator again after adding a place on the sands.
