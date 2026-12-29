@@ -67,6 +67,7 @@ function sgeMuster4(s, st, arm) {
     men: [], reserve: reserve, guards: [], walls: arm.walls, here: {}, ms: 0, tagged: [] }
   arm.queue = now.map(a => ({ man: a })).concat(st.posts.map((q, i) => ({ post: q, i: i })))
   arm.total = n
+  if (typeof sgwApply == 'function') sgwApply(st, arm) // dune_siege_wiles.js
 }
 function sgeEnter(s, st, live, list) {
   sgeMem.summoning = true
@@ -87,6 +88,7 @@ function sgeBegun(s, st, arm) {
   st.phase = 'assault'
   st.fought = true
   sgeMem.live = arm.live
+  if (typeof sghBegun == 'function') sghBegun(s, st, arm.live, arm.total)
   sgePut(s)
   sgeClose(s, st, SGE_AT_HAND).forEach(p => p.tell(TR('sge.begins', arm.total, TR('sge.army.' + sgeName(st.doctrine)), sgeDir(st.side)).color('red')))
   console.info(`SIEGE assault ${st.num} ${st.doctrine} from ${SGE_SIDE_NAMES[st.side]}: ${arm.total} men, ${st.posts.length} posts, ${arm.walls.length} blocks, ${arm.live.run.steps} steps; ` +
@@ -203,6 +205,7 @@ function sgeSettle(s, st) {
   let places = frontJson(s, 'dune_siege_places', [])
   places.push({ x: x, y: y, z: z, owner: st.owner })
   frontKeep(s, 'dune_siege_places', places)
+  if (typeof sghSettle == 'function') sghSettle(s, st)
   sgeForce(s, st, false)
   sgeMem.st = null
   sgeMem.blocks = {}

@@ -243,6 +243,7 @@ function sgePost(s, p) {
   if (!sgeStand(sgeMap(sgeMem.ground.low, sgeWalls(st)), sgeAt(at[0], at[2]), at[1])) return sgeNo(p, 'stand')
   if (dvCount(p, 'dune:solari') < SGE_HIRE) return sgeNo(p, 'solari', SGE_HIRE)
   dvTake(p, 'dune:solari', SGE_HIRE)
+  if (typeof sghHired == 'function') sghHired(st, at) // dune_siege_hold.js
   st.posts.push(at)
   sgePut(s)
   p.tell(TR('sge.post', st.posts.length, SGE_POSTS).color('green'))
@@ -255,6 +256,7 @@ function sgeUnpost(s, p) {
   let best = -1, far = 3
   st.posts.forEach((q, i) => { let d = Math.hypot(q[0] + 0.5 - p.x + st.x, q[2] + 0.5 - p.z + st.z); if (d < far && Math.abs(q[1] - p.y) < 3) { far = d; best = i } })
   if (best < 0) return sgeNo(p, 'nopost')
+  if (typeof sghFired == 'function') sghFired(st, st.posts[best])
   st.posts.splice(best, 1)
   sgePut(s)
   if (!st.fought) fieldGive(s, st.owner, 'dune:solari', SGE_HIRE)
@@ -374,6 +376,7 @@ function sgeFight(s, st) {
     // nothing has changed on the ground since the last plan: its way on foot still holds
     live.job = sgePlanner(run, live.m, live.job || !live.plan ? null : { walk: live.plan.walk })
   }
+  if (typeof sghSecond == 'function') sghSecond(s, st, live, bodies, near) // dune_siege_hold.js
   // 'march': to his place whatever he sees behind a wall (Soldier.java). 'hold': the riflemen who stop to shoot.
   // 'push': a rifleman who has shot long enough runs on, whatever he sees
   if (live.plan) sgeOrders(run, live.plan, live.men).forEach(o => { bodies[o.id].frontOrder(o.order, st.x + o.to[0] + 0.5, o.to[1], st.z + o.to[2] + 0.5, '') })
@@ -410,6 +413,7 @@ function sgeOff(s, st, why) {
   sgeHome(s)
   st.phase = st.robot ? 'clear' : 'mend'
   st.end = st.robot ? 'off' : undefined
+  if (typeof sghCalledOff == 'function') sghCalledOff(st)
   sgePut(s)
   console.info(`SIEGE off ${st.num} ${why}`)
   let owner = st.robot ? null : frontOnline(s, st.owner)
@@ -420,6 +424,7 @@ function sgeOver(s, st, end) {
   let report = sgeReport(run, end, live.walls, live.guards.length, live.men.length), pay = []
   report.broken = Object.keys(sgeMem.blocks).filter(k => sgeMem.blocks[k][2]).length
   report.robot = !!st.robot
+  if (typeof sghReport == 'function') sghReport(st, report, live)
   st.end = end
   st.phase = 'clear'
   if (!st.robot) {
@@ -465,6 +470,7 @@ function sgeTell(p, r) {
   if (r.burnt >= 0) p.tell(TR('sge.stores', 2 - r.burnt).color('gray'))
   r.idle.forEach(q => p.tell(TR('sge.idle', q[1], sgeDir(q[0])).color('gray')))
   if (r.posts) p.tell(TR('sge.guards', r.posts - r.lost, r.posts, r.unused.length).color('gray'))
+  if (typeof sghTell == 'function') sghTell(p, r)
 }
 
 // ---------- the ground given back ----------
@@ -517,6 +523,7 @@ function sgeCompare(s, st) {
   return out
 }
 function sgeGiveBack(s, st) {
+  if (typeof sghReturn == 'function') sghReturn(st)
   let owed = st.robot ? {} : sgeOwed(st.count, st.end == 'taken'), coins = 0
   let differ = sgeCompare(s, st)
   console.info(`SIEGE ground ${st.num}: ${differ} columns differ, ${st.odd || 0} blocks not found, ${st.robot ? 'trial' : JSON.stringify(owed)}`)
@@ -708,6 +715,7 @@ function sgeCard(s, p) {
       } else p.tell(TR('sge.whose', st.name).color('gray'))
     }
   }
+  if (st && typeof sghCard == 'function') sghCard(s, p, st, parts)
   if (frontJson(s, 'dune_siege_report', null)) add('report', 'aqua', 'report')
   if (parts.length) dvTellraw(s, p, parts)
 }
@@ -800,5 +808,6 @@ ServerEvents.commandRegistry(e => {
     })
     robot = robot.then(one)
   })
+  if (typeof sghCommands == 'function') root = sghCommands(root, C, e, later)
   e.register(root.then(turn).then(robot))
 })
