@@ -212,7 +212,7 @@ const m3Xyz = spot => spot.split(',').map(Number)
 function m3Guarding(s, run, step, at, players, dt) {
   const st = m3State(run) || m3Guard(run), need = m3Work(run)
   st.dim = at.dim
-  const there = players.some(p => opsFar(p, at) <= opsReach(step))
+  const there = players.some(p => opsFar(p, at) <= opsReach(step, run))
   if (opsLoaded(s, at)) {
     // a block on land that is out is taken as standing, and nobody goes for it
     let read = spot => { let b = m3Xyz(spot); return opsLoaded(s, { dim: at.dim, x: b[0], z: b[2] }) }
@@ -314,7 +314,7 @@ function m3Driving(s, run, step, at, players) {
     st.placed = false
     return
   }
-  if (left <= opsReach(step)) st.home = true
+  if (left <= opsReach(step, run)) st.home = true
   if (step.ambush && !run.ambushed && left < Math.hypot(from.x - at.x, from.z - at.z) / 2) opsAmbush(s, run, step, { dim: st.dim, x: Math.floor(en.x), z: Math.floor(en.z) }, players)
   const line = TR('m3.drive.bar', String(Math.round(st.speed)), String(Math.floor(M3_FAST)), String(st.jars), String(Math.round(left))).color(st.speed > M3_FAST ? M3_RED : 'yellow')
   players.forEach(p => { if (opsFar(p, { dim: st.dim, x: en.x, z: en.z }) <= 24) p.setStatusMessage(line) })

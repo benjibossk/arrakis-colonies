@@ -37,7 +37,8 @@ const opsLoaded = (s, at) => s.getLevel(at.dim).isLoaded(new FrontPos(at.x, 64, 
 const opsHigh = (s, at, x, z) => Number(s.getLevel(at.dim).getHeight(CampHeightmap.MOTION_BLOCKING_NO_LEAVES, x, z))
 // the point of a structure is one of its corners: give it room
 const opsWide = place => place == 'sietch' || place.indexOf('station') == 0 || !!(OPS_PLACES[place] && OPS_PLACES[place].find)
-const opsReach = step => step.radius || (opsWide(step.place) ? 40 : OPS_AT_HAND)
+// run: a place read from the real blocks has its own reach (dune_storyplaces.js)
+const opsReach = (step, run) => step.radius || (run && run.places[step.place] && run.places[step.place].reach) || (opsWide(step.place) ? 40 : OPS_AT_HAND)
 const opsHunt = run => !!OPS[run.id].hunt
 const opsPlanet = dim => Object.keys(DV_PLANETS).filter(k => DV_PLANETS[k].dim == dim)[0]
 const opsName = run => TR('op.' + run.id + '.name')
@@ -107,6 +108,7 @@ function opsPlaces(s, p, run) {
     if (def.within && !def.or && places[name] && Math.hypot(places[name].x - from.x, places[name].z - from.z) > def.within) places[name] = null
     // a rare place that is missing (an older world) or too far to walk gives way to a common one
     if (def.or && !(places[name] && Math.hypot(places[name].x - from.x, places[name].z - from.z) <= def.within)) places[name] = opsFind(s, def.or, from.x, from.z, port.dim)
+    if (typeof stpPlace == 'function') stpPlace(s, places, name, def) // dune_storyplaces.js
     if (places[name]) return
     // an escort or a load may not start where it ends: the other end of the road, when this place is not measured from it, stays away
     let ends = []
@@ -178,6 +180,8 @@ function opsTrash(s, data) {
 }
 // the lowest of a few spots: a street rather than a roof. Never one of `taken`, nor ground that is not loaded (its height is unknown)
 function opsSpot(s, at, spread, taken, pick) {
+  let rocky = typeof stpSpot == 'function' && stpSpot(s, at, spread, taken, pick) // dune_storyplaces.js: never in the sea
+  if (rocky) return rocky
   let best = null, dry = []
   // nor the foot of the lantern (opsLantern)
   const free = (x, z) => !(x == at.x + 2 && z == at.z + 2) && !(taken || []).some(c => c[0] == x && c[2] == z)
@@ -210,7 +214,15 @@ const OPS_SIZE = { facedancer: .92, tleilaxu: .84 }
 function opsSummon(s, run, troop, side, at, order, tags, to) {
   let x = Math.floor(at.x + Math.random() * 9 - 4), z = Math.floor(at.z + Math.random() * 9 - 4)
   let y = opsHigh(s, at, x, z)
-  if (opsHunt(run)) {
+  if (typeof stpBeside == 'function') {
+    let side_ = stpBeside(at, x, z)
+    if (side_) {
+      x = side_[0]
+      z = side_[1]
+      y = opsHigh(s, at, x, z)
+    }
+  }
+  if (opsHunt(run) || (typeof stpOnRock == 'function' && stpOnRock(at))) {
     let spot = opsSpot(s, at, 6)
     x = spot[0]
     y = spot[1]
@@ -437,7 +449,7 @@ function opsAmbush(s, run, step, at, players) {
 // ---------- hold, carry, search ----------
 // Both return false when the operation is lost
 function opsHolding(s, run, step, at, players, dt) {
-  let there = players.some(p => opsFar(p, at) <= opsReach(step))
+  let there = players.some(p => opsFar(p, at) <= opsReach(step, run))
   if (opsLoaded(s, at)) {
     // after a restart the soldiers still to beat come back
     if (there && !opsMem.ready.guards) {
@@ -461,7 +473,7 @@ function opsCarrying(s, run, step, at, players) {
   Object.keys(run.carry).forEach(name => {
     let p = players.filter(q => String(q.username) == name)[0]
     if (!p) { opsDrop(run, name); return } // gone or fallen: opsCaches puts the load back
-    if (opsFar(p, at) <= opsReach(step)) {
+    if (opsFar(p, at) <= opsReach(step, run)) {
       opsBring(run, name)
       s.tell(TR('op.brought', String(run.brought), String(opsLoads(run))).color('green'))
       return
@@ -626,10 +638,14 @@ function opsSecond(s) {
   let run = data.run, players = opsAlive(s)
   if (!players.length) return
   opsClock(run, dt, joueurs(s).map(p => String(p.username)))
+  if (typeof stpTick == 'function') {
+    stpTick(run)
+    stpNotice(s, run, run.places[opsNow(run).place], players)
+  }
   opsPrepare(s, run, players)
   if (typeof lfcSecond == 'function') lfcSecond(s, run, players) // dune_late_faces.js
   let step = opsNow(run), at = run.places[step.place]
-  let facts = { there: players.some(p => opsFar(p, at) <= opsReach(step)), arrived: 0 }
+  let facts = { there: players.some(p => opsFar(p, at) <= opsReach(step, run)), arrived: 0 }
   if (step.kind == 'escort') {
     if (opsEscortLost(run)) { opsLose(s, data, true); return }
     facts.arrived = opsEscort(s, run, players)
@@ -690,6 +706,7 @@ function opsStartCmd(s, p, id, way) {
   if (typeof dryStart == 'function') dryStart(s, run) // dune_dry.js, and for the sixth
   if (typeof d5xStart == 'function') d5xStart(s, run) // dune_d5x.js, what the earlier memories left
   run.places = opsPlaces(s, p, run)
+  if (typeof stpTick == 'function') stpTick(run)
   data.run = run
   data.dims = opsDims(data)
   Object.keys(run.places).forEach(name => { if (data.dims.indexOf(run.places[name].dim) < 0) data.dims.push(run.places[name].dim) })
@@ -705,7 +722,7 @@ function opsGiveCmd(s, p) {
   let data = opsLoad(s)
   if (!opsLive(data) || opsNow(data.run).kind != 'give') { p.tell(TR('op.nothing').color('gray')); return }
   let run = data.run, at = run.places[opsNow(run).place]
-  if (opsFar(p, at) > opsReach(opsNow(run))) { p.tell(TR('op.too_far').color('red')); p.tell(opsWhere(p, at)); return }
+  if (opsFar(p, at) > opsReach(opsNow(run), run)) { p.tell(TR('op.too_far').color('red')); p.tell(opsWhere(p, at)); return }
   let gave = 0
   opsMissing(run).forEach(i => {
     let n = opsGive(run, i[0], dvCount(p, i[0]))

@@ -13076,5 +13076,7 @@
   "dune.errant.usher": "Ujier de peticiones",
   "dune.lfc.usher.1": "Una hoja, una petición. Escribe tu nombre claro.",
   "dune.lfc.usher.2": "El tablón está lleno, pero nada se tira.",
-  "dune.lfc.usher.3": "Llevo las peticiones hasta la puerta. La respuesta no es mía."
+  "dune.lfc.usher.3": "Llevo las peticiones hasta la puerta. La respuesta no es mía.",
+  "dune.stp.sister": "Hermana exiliada",
+  "dune.stp.boat": "Este puesto está en una roca en el mar: id en barca o en ornitóptero."
 }

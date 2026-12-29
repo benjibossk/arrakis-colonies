@@ -13076,5 +13076,7 @@
   "dune.errant.usher": "Huissier des requêtes",
   "dune.lfc.usher.1": "Un feuillet, une requête. Écrivez votre nom lisiblement.",
   "dune.lfc.usher.2": "Le panneau est plein, mais rien n’y est jeté.",
-  "dune.lfc.usher.3": "Je porte les requêtes jusqu’à la porte. La réponse ne m’appartient pas."
+  "dune.lfc.usher.3": "Je porte les requêtes jusqu’à la porte. La réponse ne m’appartient pas.",
+  "dune.stp.sister": "Sœur exilée",
+  "dune.stp.boat": "Ce poste est sur un rocher en mer : allez-y en barque ou en ornithoptère."
 }

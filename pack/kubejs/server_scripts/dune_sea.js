@@ -65,6 +65,7 @@ const seaBiome = (s, x, z) => String(s.getLevel(SEA_DIM).getUncachedNoiseBiome(x
 // open water around a point, told by the biome alone: nothing is loaded. deep: only the deep ocean
 function seaOpen(s, x, z, deep) {
   let want = deep ? /caladan_deep_ocean$/ : /caladan_(deep_)?ocean$/
+  if (typeof stpSeaRoom == 'function' && !stpSeaRoom(s, x, z)) return false // dune_storyplaces.js: the rock of Buzzell
   return [[0, 0], [40, 0], [-40, 0], [0, 40], [0, -40]].every(d => want.test(seaBiome(s, x + d[0], z + d[1])))
 }
 // a target from SEA.near to SEA.far, the nearest ring first; null when there is no sea around
