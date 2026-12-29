@@ -444,8 +444,10 @@ function sprInside(level, block) {
   let b = deepBox(site), x = block.x, y = block.y, z = block.z
   return x >= site.x && x < site.x + b.w && z >= site.z && z < site.z + b.l && y >= site.y && y < site.y + b.h
 }
+// at the level of the ground the box also holds the desert, which stays free; the foot of the stairs does not
+const sprGround = block => block.y <= sprMem.site.g && /sand|stone|mud|terracotta|calcite|spice/.test(String(block.id))
 BlockEvents.broken(e => {
-  if (e.player == null || e.player.isCreative() || !sprInside(e.level, e.block) || e.block.y <= sprMem.site.g) return
+  if (e.player == null || e.player.isCreative() || !sprInside(e.level, e.block) || sprGround(e.block)) return
   e.player.tell(TR('spr.leased').color('yellow'))
   e.cancel()
 })
@@ -455,7 +457,7 @@ BlockEvents.placed(e => {
   e.cancel()
 })
 BlockEvents.rightClicked(e => {
-  if (e.player == null || e.player.isCreative() || !sprInside(e.level, e.block) || e.block.y <= sprMem.site.g) return
+  if (e.player == null || e.player.isCreative() || !sprInside(e.level, e.block)) return
   let id = String(e.block.id)
   if (!SPR_STORES.some(k => id.indexOf(k) >= 0)) return
   e.player.tell(TR('spr.leased').color('yellow'))
