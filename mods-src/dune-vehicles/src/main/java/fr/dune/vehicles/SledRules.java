@@ -23,6 +23,11 @@ public final class SledRules {
         return !inWater && rise > 0.05;
     }
 
+    /** Only what floats climbs a bank straight from the water. */
+    public static boolean stepsFromWater(boolean floats, boolean inWater) {
+        return floats && inWater;
+    }
+
     public static float topSpeed(float max, boolean climbing) {
         return climbing ? Math.min(max, CLIMB_SPEED) : max;
     }

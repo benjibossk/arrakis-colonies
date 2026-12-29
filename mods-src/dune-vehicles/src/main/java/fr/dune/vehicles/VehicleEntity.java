@@ -637,6 +637,10 @@ public class VehicleEntity extends Entity {
         double beforeX = getX();
         double beforeZ = getZ();
         double beforeY = getY();
+        if (SledRules.stepsFromWater(kind.floats(), inWater)) {
+            // The game only climbs a step from the ground: water has to count as ground to reach a bank.
+            setOnGround(true);
+        }
         move(MoverType.SELF, getDeltaMovement());
         if (kind.floats() && SledRules.climbs(getY() - beforeY, inWater)) {
             climbing = SledRules.CLIMB_TICKS;
