@@ -133,9 +133,14 @@ def arrakis_density():
     where = add(noise2('continentalness', .9), mul(.25, CONT))
     sea = flat(gate(where, .1, 3))           # the great dunes, few and far apart
     field = flat(gate(where, -.12, 4))       # the low dunes, all around them; elsewhere the plain
-    crest = lambda n, scale, k: clamp(add(1, mul(-k, dens('abs', argument=noise2(n, scale)))), 0, 1)  # sharp crest, level ground between
-    great = flat(mul(mul(.46, sea), crest('ridge', .5, 1.7)))
-    low = flat(mul(mul(.13, field), crest('ridge', 1.3, 2)))
+    # long crests, the wind blowing to the east (+x): a gentle face towards it, a steep one behind (4 to 1)
+    def crest(scale):
+        at = lambda dx: flat(dens('shifted_noise', noise=MC + 'clay_bands_offset', xz_scale=scale, y_scale=0.0, shift_x=dx, shift_y=0, shift_z=0))
+        n = at(0)   # one smooth octave: its zero lines are long and far apart
+        downwind = clamp(mul(50, add(at(8), mul(-1, n))), -1, 1)    # does n grow to the east?
+        return clamp(add(1, add(mul(-3.75, dens('abs', argument=n)), mul(-2.25, mul(n, downwind)))), 0, 1)
+    great = flat(mul(mul(.46, sea), crest(1.0)))
+    low = flat(mul(mul(.13, field), crest(2.0)))
     swell = mul(.1, RIDGES)
     rough = flat(clamp(add(mul(3, massif), mul(.5, wall)), 0, 1))  # overhangs only in the rock: the sand is a height map
     # the salt flats are an old sea bed, no dune on it. The game gives a place to the nearest biome, so this measures the same distances (ranges: dimension/arrakis.json)
@@ -144,9 +149,14 @@ def arrakis_density():
     others = dens('min', argument1=far((-.15, .35), (-.15, .55)), argument2=far((.35, 1.25), (0, 1.15)))  # erg, deep desert
     salt = flat(gate(add(others, mul(-1, far((-.65, .05), (.45, 1.15)))), -.04, 25))
     dunes = mul(add(1, mul(-1, salt)), add(add(great, low), swell))
-    height = add(add(mul(3, massif), dunes), wall)
+    # a few lone pitons out of the plain: the top of a small noise, away from the salt, the rock and the great dunes
+    apart = add(far((-.65, .05), (.45, 1.15)), mul(-1, others))    # how much farther the salt flats are than the sand
+    bare = mul(mul(gate(apart, .06, 25), add(1, mul(-1, sea))), add(1, mul(-1, rough)))
+    spike = dens('shifted_noise', noise=MC + 'clay_bands_offset', xz_scale=3.5, y_scale=0.0, shift_x=4096, shift_y=0, shift_z=0)
+    piton = flat(mul(bare, clamp(mul(7, add(spike, -.79)), 0, 1)))
+    height = add(add(mul(3, massif), dunes), add(wall, mul(.9, piton)))
     ramp = dens('y_clamped_gradient', from_y=40, to_y=240, from_value=1.32, to_value=-3.48)
-    return dens('interpolated', argument=add(ramp, add(height, mul(rough, MC + 'overworld/base_3d_noise'))))
+    return dens('interpolated', argument=add(ramp, add(height, mul(add(rough, mul(.25, piton)), MC + 'overworld/base_3d_noise'))))
 
 def under(x, at, k): return gate(mul(-1, x), -at, k)
 def ground(level, height, rough):

@@ -36,6 +36,9 @@ S = [  # name, template, biomes, adaptation
     ('giedi_factory', 'giedi_factory', ['giedi_industrial', 'giedi_wastes'], 'beard_thin'),
     ('giedi_arena', 'giedi_arena', ['giedi_industrial', 'giedi_wastes'], 'beard_thin'),
     ('giedi_tram', 'giedi_tram', ['giedi_industrial', 'giedi_wastes'], 'beard_thin'),
+    # the black domes of Barony, in pieces joined by jigsaw blocks (tools/place_giedi_domes.py)
+    ('giedi_dome_large', 'giedi_dome_large_gate', ['giedi_industrial', 'giedi_wastes'], 'none'),
+    ('giedi_dome_small', 'giedi_dome_small_gate', ['giedi_industrial', 'giedi_wastes'], 'none'),
     ('kaitain_pavilion', 'kaitain_pavilion', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 'beard_thin'),
     ('kaitain_theatre', 'kaitain_theatre', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 'beard_thin'),
     ('kaitain_banquet', 'kaitain_banquet', ['kaitain_gardens', 'kaitain_parks', 'kaitain_meadows'], 'beard_thin'),
@@ -48,8 +51,12 @@ S = [  # name, template, biomes, adaptation
 ]
 SOUGHT = ('guild_house', 'terraformer', 'fremen_ruins', 'sietch', 'ecological_station', 'harkonnen_fort', 'harvester_wreck', 'sietch_jacurutu', 'smugglers_hollow')   # looked up by the scripts (the Guild does not tell of Jacurutu)
 JOINED = {'enfeil_battlefield': {'tower': 'enfeil_okimora', 'landing': 'enfeil_landing'}}   # further pools, named by the jigsaw blocks of the pieces
+for k, pieces in (('large', ('mid', 'back', 'west', 'west_back', 'east', 'east_back', 'way', 'way_end')), ('small', ('back',))):
+    JOINED[f'giedi_dome_{k}'] = {p: f'giedi_dome_{k}_{p}' for p in pieces}
+# (depth of the jigsaw chain, max_distance_from_center) where 1 and 80 or 112 are too little; 128 is the limit without adaptation
+REACH = {'giedi_dome_large': (3, 128)}
 PREFERRED = {'enfeil_battlefield': ['dune:enfeil_plain']}   # looked for first; the other biomes of the place are allowed
-GROUND = {'sietch_tabr': -8, 'sietch_jacurutu': -6, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -17, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7, 'wallach_school': -17, 'smugglers_hollow': -11}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
+GROUND = {'giedi_dome_large': -4, 'giedi_dome_small': -4, 'sietch_tabr': -8, 'sietch_jacurutu': -6, 'sietch': 0, 'fremen_ruins': -17, 'veterans_district': -2, 'wallach_domes': -17, 'terraformer': -2, 'guild_house': -2, 'kaitain_banquet': -2, 'enfeil_battlefield': -7, 'wallach_school': -17, 'smugglers_hollow': -11}   # height of the lowest layer over the block above the ground, -1 for one layer of floor
 # All rings draw the same angle from the world seed: the temple, then the Keep of Muad'Dib, further out in one direction
 RING = {'alia_temple': (20, 51019), 'imperial_keep': (36, 51020), 'veterans_district': (6, 51021), 'enfeil_battlefield': (6, 51018)}   # one per world
 SITE = ('alia_temple', 'imperial_keep', 'veterans_district')   # of these, one site on level ground instead of a ring
@@ -80,6 +87,12 @@ SETS = {
     'giedi_sites': ({'giedi_factory': 3, 'giedi_arena': 2}, 24, 11, 51009, {}, (36, 14, -64)),
     'giedi_outpost': ({'giedi_outpost': 1}, 16, 7, 51008, {'giedi_sites': 6}, (10, 7, -64)),
     'giedi_tram': ({'giedi_tram': 1}, 30, 13, 51031, {'giedi_sites': 5, 'giedi_outpost': 3}, (32, 8, -64)),
+    # about one large per 900 blocks and one small per 500, never on a place already there: the boxes keep the long way clear
+    'giedi_dome_large': ({'giedi_dome_large': 1}, 24, 16, 51071,
+                         {'giedi_sites': (1, (0, 0, 92, 92)), 'giedi_outpost': (1, (0, 0, 20, 20)), 'giedi_tram': (1, (0, 0, 62, 62))}, (48, 4, -64)),
+    'giedi_dome_small': ({'giedi_dome_small': 1}, 22, 10, 51072,
+                         {'giedi_sites': (1, (0, 0, 92, 92)), 'giedi_outpost': (1, (0, 0, 20, 20)), 'giedi_tram': (1, (0, 0, 62, 62)),
+                          'giedi_dome_large': (1, (-23, -71, 71, 129))}, (24, 4, -64)),
     'kaitain_sites': ({'kaitain_pavilion': 3, 'kaitain_theatre': 2, 'kaitain_banquet': 2}, 24, 11, 51010, {}, (36, 14, 32)),
     'salusa_sites': ({'salusa_parade': 2, 'salusa_prison': 3}, 24, 11, 51016, {}, (32, 14, 58)),
     'wallach_school': ({'wallach_school': 1}, 26, 12, 51017, {}, (38, 14, 64)),
@@ -89,6 +102,8 @@ SETS = {
 # part that stands on it, as saved). It moves the sites of chunks not generated yet: only for new sets,
 # and for the five seats, which moved anyway with the new relief of Arrakis.
 FOOTPRINT = {
+    'giedi_dome_large': (48, 48, -23, -71, 71, 129),
+    'giedi_dome_small': (47, 33, 0, -23, 46, 32),
     'wallach_school': (91, 96, 6, 6, 84, 79),
     'wallach_domes': (90, 115, 3, 6, 84, 98),
     'smugglers_hollow': (67, 54, 13, 5, 61, 45),
@@ -105,9 +120,13 @@ PYRAMID = {'cataclysm:cursed_pyramid': 10}
 def level(ground, foot):
     r, rise, low = ground
     return {'radius': r, 'max_rise': rise, 'min_y': low, **({'footprint': dict(zip(('width', 'depth', 'x1', 'z1', 'x2', 'z2'), foot))} if foot else {})}
+def zone(k, n):
+    # (chunks, box) for a place far longer than wide: refused only where that box of the other set comes near our footprint
+    n, box = n if isinstance(n, tuple) else (n, None)
+    return {'set': k if ':' in k else f'dune:{k}', 'chunks': n, **({'box': list(box)} if box else {})}
 def spread(sp, sep, salt, clear, ground, foot=None):
     # our own placement (mods-src/dune-creatures): the vanilla one can stay clear of a single set only, and builds on any slope
-    return {'type': 'dune_creatures:clear_of', 'spacing': sp, 'separation': sep, 'salt': salt, **({'clear_of': [{'set': k if ':' in k else f'dune:{k}', 'chunks': n} for k, n in clear.items()]} if clear else {}),
+    return {'type': 'dune_creatures:clear_of', 'spacing': sp, 'separation': sep, 'salt': salt, **({'clear_of': [zone(k, n) for k, n in clear.items()]} if clear else {}),
             'ground': level(ground, foot)}
 for name, tpl, biomes, adapt in S:
     if name in RING or name in SOUGHT: w(f'tags/worldgen/structure/{name}.json', {'values': [f'dune:{name}']})  # looked up by the scripts
@@ -122,9 +141,9 @@ for name, tpl, biomes, adapt in S:
     # The places of a ring are exempt: each is unique, a refused site would leave the world without it.
     low = {'dimension_padding': {'bottom': 0, 'top': 120}} if name not in RING and name not in SEATS else {}
     w(f'worldgen/structure/{name}.json', {'type': 'minecraft:jigsaw', 'biomes': f'#dune:has_structure/{name}', 'step': 'surface_structures',
-        'spawn_overrides': {}, 'terrain_adaptation': adapt, 'start_pool': f'dune:{name}/start', 'size': 1,
+        'spawn_overrides': {}, 'terrain_adaptation': adapt, 'start_pool': f'dune:{name}/start', 'size': REACH.get(name, (1,))[0],
         'start_height': {'absolute': GROUND.get(name, -1)}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG',
-        'max_distance_from_center': 112 if name in JOINED else 80, 'use_expansion_hack': False, **low})
+        'max_distance_from_center': REACH.get(name, (0, 112 if name in JOINED else 80))[1], 'use_expansion_hack': False, **low})
     if name in SITE:
         w(f'worldgen/structure_set/{name}.json', {'structures': [{'structure': f'dune:{name}', 'weight': 1}], 'placement': {'type': 'dune_creatures:one_site',
             'distance': RING[name][0], 'salt': RING[name][1], 'ground': level((46, SEAT_RISE, -64), FOOTPRINT[name])}})

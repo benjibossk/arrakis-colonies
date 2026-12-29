@@ -16485,6 +16485,50 @@ file = "kubejs/data/dune/structure/giedi_arena.nbt"
 hash = "dc083ffa8907f69ffdb91f7f4b570881837c947c402944b9143576177e290933"
 
 [[files]]
+file = "kubejs/data/dune/structure/giedi_dome_large_back.nbt"
+hash = "ca1cd5a7ce4b5affcf2726a1346666f547d425d94900bbeb6c96a5f3a233c8c3"
+
+[[files]]
+file = "kubejs/data/dune/structure/giedi_dome_large_east.nbt"
+hash = "cfb7534188acc8fae0b988da0a97fffc6635af0864da50518aef89cad94053c4"
+
+[[files]]
+file = "kubejs/data/dune/structure/giedi_dome_large_east_back.nbt"
+hash = "16f8e97faa9ab34b21fd881bc39b8b6a033ac3751d239d404f28eea70c147881"
+
+[[files]]
+file = "kubejs/data/dune/structure/giedi_dome_large_gate.nbt"
+hash = "90601fced5b18dc43f0df1069404b9d14a3d10edfb977e0368e545668a12f63e"
+
+[[files]]
+file = "kubejs/data/dune/structure/giedi_dome_large_mid.nbt"
+hash = "c6af5e5244cb148a3b3d3b120a138826ae7ce9ed49f8a61994fc776150922ebf"
+
+[[files]]
+file = "kubejs/data/dune/structure/giedi_dome_large_way.nbt"
+hash = "64a536e460986bc2f4b7d5db7f44662c44f5fde54324dd4e05312fb886eb591f"
+
+[[files]]
+file = "kubejs/data/dune/structure/giedi_dome_large_way_end.nbt"
+hash = "e0b364577169456b95db6465603fbbfd0d24d27ccb99ba93254ab61afe164c60"
+
+[[files]]
+file = "kubejs/data/dune/structure/giedi_dome_large_west.nbt"
+hash = "e87477dca7bbdbcaf8de1e41182c163f953701b363bee82ebbbcef779a50e003"
+
+[[files]]
+file = "kubejs/data/dune/structure/giedi_dome_large_west_back.nbt"
+hash = "cce12f996f87f992488495d3b9cda97a58c407220ace18ee2fcccac6b89242a5"
+
+[[files]]
+file = "kubejs/data/dune/structure/giedi_dome_small_back.nbt"
+hash = "f85fdcb4201d55c08e4b22eae27d11e8c19447da98fe780602e92426c38bd48a"
+
+[[files]]
+file = "kubejs/data/dune/structure/giedi_dome_small_gate.nbt"
+hash = "9f38b7ebf962791e91f4c23b488133bcede2633297e1b4e2a5a1bdeb6ad08186"
+
+[[files]]
 file = "kubejs/data/dune/structure/giedi_factory.nbt"
 hash = "61870bf510b88c2fa3fb30f49cd980be22e6ca1e23b0bb7351a63fdbc3d3358c"
 
@@ -17093,6 +17137,14 @@ file = "kubejs/data/dune/tags/worldgen/biome/has_structure/giedi_arena.json"
 hash = "27441233285100f0b8c0782704cb50c858e2da74aae01113014771f851c212e4"
 
 [[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/giedi_dome_large.json"
+hash = "27441233285100f0b8c0782704cb50c858e2da74aae01113014771f851c212e4"
+
+[[files]]
+file = "kubejs/data/dune/tags/worldgen/biome/has_structure/giedi_dome_small.json"
+hash = "27441233285100f0b8c0782704cb50c858e2da74aae01113014771f851c212e4"
+
+[[files]]
 file = "kubejs/data/dune/tags/worldgen/biome/has_structure/giedi_factory.json"
 hash = "27441233285100f0b8c0782704cb50c858e2da74aae01113014771f851c212e4"
 
@@ -17662,7 +17714,7 @@ hash = "778086479b9327763926149c724d13ca45c4dcbe4764e0c5990ea09327c0286f"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/arrakis.json"
-hash = "e71bff5e22cb9af0b750053dc34df895b123cca9d85f17b85d8246cc5fc96210"
+hash = "5b6533524445caef84b3f84585b111161835b34a35c78ff703debff12760e3fe"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/noise_settings/caladan.json"
@@ -17929,6 +17981,14 @@ file = "kubejs/data/dune/worldgen/structure/giedi_arena.json"
 hash = "60b49605fa3b77da830888835387d90251dd6af145cd7df69e616299424b91be"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/structure/giedi_dome_large.json"
+hash = "5962734e1f0504ef4a5b0d63626b682539071588a729ab9670649ddb8e1ccc15"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure/giedi_dome_small.json"
+hash = "93b6247d8b08b32932f4858acbb838632f3054e44c6a9cc0af861b6fafa7a01b"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/structure/giedi_factory.json"
 hash = "42e35e65d2ab5f33bb57a1d06883490f6bc5cae80b7b7c91042456fdaa4a5b76"
 
@@ -18089,6 +18149,14 @@ file = "kubejs/data/dune/worldgen/structure_set/fremen_village.json"
 hash = "e6a1c8b3ab798292a49d9f751f1c796267c1e4be19fd42c9eb62884af53e4229"
 
 [[files]]
+file = "kubejs/data/dune/worldgen/structure_set/giedi_dome_large.json"
+hash = "c3ec370bef7ac349972971ecb37b80756e2d53c460ad8ad39ea2c9699934b242"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/structure_set/giedi_dome_small.json"
+hash = "89c40012758ff16d3267b1317dfa411856c301a3042f7fca03b25cb753a461b7"
+
+[[files]]
 file = "kubejs/data/dune/worldgen/structure_set/giedi_outpost.json"
 hash = "662cca5827424adb4f9191e18c02d7f037fe074d6e3207e3948b24e427f0dcc8"
 
@@ -18235,6 +18303,50 @@ hash = "611b59e13c043e44b99ff5dcf52f1e3e0c27fb7a52e16b1cca53f190ec435f83"
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/giedi_arena/start.json"
 hash = "40aa360d256e99a4e6b5258fa4443220211226c783b99003f651789965e540a0"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/giedi_dome_large/back.json"
+hash = "3a92780f5669ea4e4b68b52b77e8079e4d397c5bec7d1a86b83577a1c5027fe8"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/giedi_dome_large/east.json"
+hash = "f810c40db0dbcf209861aea9225294f0eef1c5e542299f10fd6d915181224a6d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/giedi_dome_large/east_back.json"
+hash = "6588f7dc4ab31f30bf6c8a8bb35a5a2b12cffdb1df4b4d14d351998e63498bb3"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/giedi_dome_large/mid.json"
+hash = "ecdc6638240357e216a6958b72599fef3a4804a3f3ac8d680fecbd79e815d2f1"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/giedi_dome_large/start.json"
+hash = "f15aae87d4bb3ea232fc446f9b01e9f5663e053ac47f827953987cd9ad11f286"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/giedi_dome_large/way.json"
+hash = "70f0ab84b1bd5585690e9f5dfebf2b6e44afd753c2800451a52c4a9389cca4e3"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/giedi_dome_large/way_end.json"
+hash = "8f832ca3dc3888ab2ca53970fd613e4941a7f2ced4df7f27ab4cfe46d3a1517d"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/giedi_dome_large/west.json"
+hash = "f6aec8c039a3b074015db66e671d5cbe81c50af5d734b18ad3a0f0f8567db292"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/giedi_dome_large/west_back.json"
+hash = "609b2f2e8eec84813eaec8244f04e24c6dc0a36d8e06a2db1878348ece0aeadc"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/giedi_dome_small/back.json"
+hash = "272fa8ff5d4c69f67c1dd4d22be4e3923e2645836cad4fdf9c21a0baa279c36c"
+
+[[files]]
+file = "kubejs/data/dune/worldgen/template_pool/giedi_dome_small/start.json"
+hash = "1faa4466ed5a9cff101180a9a8a83a5e438a47771a5fb37c44da718bcf0cabfe"
 
 [[files]]
 file = "kubejs/data/dune/worldgen/template_pool/giedi_factory/start.json"
