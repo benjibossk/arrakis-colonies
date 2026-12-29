@@ -308,8 +308,8 @@ PLANTS = {  # vegetation added where the vanilla list is poor
 def enfeil_base():
     """Enfeil is written whole: dimension type, ground settings and biomes start from those of Wallach IX."""
     o = load('dimension_type/wallach_ix')
-    # The hour never changes: 23000 is the end of the night, with a golden band low in the east under a dark sky. Beds stay allowed: elsewhere they explode.
-    save('dimension_type/enfeil', {**o, 'fixed_time': 23000, 'ambient_light': .16})
+    # The hour never changes: 0 is the break of day, a golden band low in the east under a pale grey sky (23000 was still night: stars, and black sand nobody could read). Beds stay allowed: elsewhere they explode.
+    save('dimension_type/enfeil', {**o, 'fixed_time': 0, 'ambient_light': .16})
     save('dimension/enfeil', {**load('dimension/wallach_ix'), 'type': 'dune:enfeil'})
     o = load('worldgen/noise_settings/wallach_ix'); o['default_block'] = {'Name': MC + 'blackstone'}; o['noise_router'].update(ENFEIL, final_density=enfeil_density())
     save('worldgen/noise_settings/enfeil', o)
