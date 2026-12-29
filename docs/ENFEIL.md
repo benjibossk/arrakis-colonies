@@ -333,9 +333,9 @@ Written by `tools/gen_planets.py` like the other planets; the look comes from a 
 | `enfeil_sea` | about a tenth | a long shallow beach, basalt bottom, needles of black rock |
 | `enfeil_cape` | rare | a flat top 25 to 35 blocks up under thin grass, sides of basalt columns |
 
-- **The hour never changes**: 23000, the end of the night, dark sky and a golden band low in the
-  east. It is what was filmed. The price: the light cannot change during the battle, and no bed skips a night there.
-- **Ambient light 0.16**: without it the black sand is unreadable under a night sky. Seen in the game on 2026-12-24.
+- **The hour never changes**: 0, the break of day, a pale grey sky and a golden band low in the
+  east. At 23000 (until 2026-12-29) it was still night: stars, and black sand hard to read. The price: the light cannot change during the battle, and no bed skips a night there.
+- **Ambient light 0.16**: without it the black sand is hard to read. Seen in the game on 2026-12-24, at 23000.
 - **Rain**: pale flecks of spray are part of the air of the biomes (the rain particle of the game is a bright blue square). Real rain falls when it rains in the other
   worlds, since the weather is shared; no script touches `/weather`.
 - No animals and no monsters in the biomes. No ore of its own.
@@ -343,5 +343,5 @@ Written by `tools/gen_planets.py` like the other planets; the look comes from a 
 - `python tools/preview_planet.py enfeil out_dir seed` draws the ground of a seed without the game;
   `--stats 90` counts how often the field finds level ground. Run it with the seed of a new server before opening it.
 
-To check in the game: the field in one piece without a step at its edges, the light at 23000 with shaders and
+To check in the game: the field in one piece without a step at its edges, the light at 0 with shaders and
 without, the density of the drops, the tick time of the first visit.
