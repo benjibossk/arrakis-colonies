@@ -6873,7 +6873,7 @@
   "dune.qtr.button.submit": "Presentar",
   "dune.qtr.button.drop": "Abandonar",
   "dune.dig.near": "Este terreno no sirve. El yacimiento está muy cerca, en x %s, z %s.",
-  "dune.sf_rig_far": "La cosechadora está en arena llana a %s bloques del depósito, %s.",
+  "dune.sf_rig_far": "La cosechadora está en arena llana a %s bloques del depósito, al %s.",
   "dune.sf_op_no_lands": "Este objetivo exige %s territorios y la Casa tiene %s. Inténtalo de nuevo cuando haya ganado terreno.",
   "dune.sf_op_no_foe": "Ningún enemigo está en guerra con esta Casa. Inténtalo de nuevo cuando haya una guerra declarada.",
   "dune.sf_op_no_spice": "Ningún territorio de esta Casa tiene especia suficiente para una cosecha. Inténtalo cuando tenga uno más rico.",
