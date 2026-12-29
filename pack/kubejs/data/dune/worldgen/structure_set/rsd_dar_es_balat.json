@@ -1,0 +1,137 @@
+{
+ "structures": [
+  {
+   "structure": "dune:rsd_dar_es_balat",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 32,
+  "separation": 12,
+  "salt": 51130,
+  "clear_of": [
+   {
+    "set": "dune:alia_temple",
+    "chunks": 8
+   },
+   {
+    "set": "dune:arrakis_sites",
+    "chunks": 4
+   },
+   {
+    "set": "dune:bks_citadel",
+    "chunks": 4
+   },
+   {
+    "set": "dune:bks_goygoa",
+    "chunks": 4
+   },
+   {
+    "set": "dune:bks_shuloch",
+    "chunks": 4
+   },
+   {
+    "set": "dune:carryall_drop",
+    "chunks": 4
+   },
+   {
+    "set": "dune:crashed_ornithopter",
+    "chunks": 4
+   },
+   {
+    "set": "dune:fremen_ruins",
+    "chunks": 4
+   },
+   {
+    "set": "dune:fremen_village",
+    "chunks": 4
+   },
+   {
+    "set": "dune:guild_house",
+    "chunks": 4
+   },
+   {
+    "set": "dune:harvester_harkonnen",
+    "chunks": 4
+   },
+   {
+    "set": "dune:harvester_smugglers",
+    "chunks": 4
+   },
+   {
+    "set": "dune:harvester_wreck",
+    "chunks": 4
+   },
+   {
+    "set": "dune:imperial_keep",
+    "chunks": 8
+   },
+   {
+    "set": "dune:no_chamber",
+    "chunks": 4
+   },
+   {
+    "set": "dune:onn_square",
+    "chunks": 4
+   },
+   {
+    "set": "dune:qanat_ring",
+    "chunks": 4
+   },
+   {
+    "set": "dune:sietch_cistern",
+    "chunks": 4
+   },
+   {
+    "set": "dune:sietch_jacurutu",
+    "chunks": 4
+   },
+   {
+    "set": "dune:sietch_tabr",
+    "chunks": 4
+   },
+   {
+    "set": "dune:smugglers_hollow",
+    "chunks": 4
+   },
+   {
+    "set": "dune:terraformer",
+    "chunks": 4
+   },
+   {
+    "set": "dune:thopter_landing",
+    "chunks": 4
+   },
+   {
+    "set": "dune:tleilax_lab",
+    "chunks": 4
+   },
+   {
+    "set": "dune:troop_carrier",
+    "chunks": 4
+   },
+   {
+    "set": "dune:veterans_district",
+    "chunks": 8
+   },
+   {
+    "set": "cataclysm:cursed_pyramid",
+    "chunks": 10
+   }
+  ],
+  "ground": {
+   "radius": 8,
+   "max_rise": 4,
+   "min_y": -64,
+   "footprint": {
+    "width": 1,
+    "depth": 1,
+    "x1": -7,
+    "z1": -7,
+    "x2": 8,
+    "z2": 8
+   }
+  }
+ }
+}

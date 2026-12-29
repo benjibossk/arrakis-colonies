@@ -1,7 +1,7 @@
 // Six free missions of eras 4 to 6 (chapters p4 to p6, docs/LIVING_STORY.md 6.11). Only data; same rules as dune_story_p1.js.
 // Stand-in, said in the texts: Wallach IX for Chapterhouse and for the Keep of Lampadas. In era 4 no worm is left: nobody crosses.
 Object.assign(OPS_PLACES, {
-  p5_balat: { planet: 'arrakis', from: 'e5_dunes', near: 180, far: 260 }
+  p5_balat: { planet: 'arrakis', from: 'e5_dunes', near: 180, far: 260, find: 'rsd_dar_es_balat', within: 900 }
 })
 const P2_FISH = 'atreides_trooper@fishspeaker'
 

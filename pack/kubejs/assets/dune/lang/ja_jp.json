@@ -13278,5 +13278,9 @@
   "dune.era.line.d4_tleilax.records": "彼らの書き残したものが、いつか我々を救うかもしれない。痕跡を残すな。",
   "dune.era.line.d4_tleilax.gate": "その門を開けろ。中の者たちは、この戦争を選んだわけではない。",
   "dune.era.line.d4_tleilax.column": "足の遅い者を前に。荷物のために止まるな。",
-  "dune.era.line.d4_tleilax.lifter": "最後のはしけ船には数分が要る。稼いでくれ。"
+  "dune.era.line.d4_tleilax.lifter": "最後のはしけ船には数分が要る。稼いでくれ。",
+  "dune.rsd.gardener": "公邸の庭師",
+  "dune.rsd.gardener.say": "この水があれば千人が生きられる。けれど、ここの葉を生かしています。足元にお気をつけください。",
+  "dune.rsd.under": "真下の深いところにある。下りる道を見つけて、そこに避雷針を立てよう。",
+  "dune.rsd.below": "地の下から音が返ってくる。砂の中の竪穴を探そう。"
 }

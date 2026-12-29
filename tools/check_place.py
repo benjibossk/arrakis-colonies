@@ -10,6 +10,8 @@ D = 'server/kubejs/data/dune/structure/'
 SOFT = re.compile('air$|:light$|carpet|torch|_door|button|pressure_plate|sign|banner|rail$|grass$|fern|flower|poppy|dandelion|bush|sapling|vine|ladder|structure_void|lever|tripwire|water|coral_fan|wheat|roots|candle$|chain$')
 LOW = re.compile('slab|stairs|snow$|bed$|chest|campfire|daylight|farmland|lectern|trapdoor|cauldron|composter')
 KNOWN = set()
+def floats(n, p, b):   # meant to float: the Navigator's tank (tools/place_rsd_tank.py), inside its own box only
+    return n == 'guild_house' and 44 <= p[0] <= 46 and 4 <= p[1] <= 12 and 11 <= p[2] <= 13
 def known():
     if not KNOWN:
         c = os.environ['DUNE_CLIENT_DIR']
@@ -32,7 +34,7 @@ def check(n):
         for i, j, k in near:
             p = (x + i, y + j, z + k)
             if p in solid and p not in seen: seen.add(p); q.append(p)
-    lost = sorted(solid - seen)
+    lost = sorted(p for p in solid - seen if not floats(n, p, b))
     if lost: bad.append(f'{len(lost)} blocks float, first {lost[:3]}')
     open_ = lambda p: p not in b or bool(SOFT.search(b[p]))
     def stand(p):      # feet in p
@@ -64,5 +66,5 @@ def check(n):
     print(('BAD ' if bad else 'ok  ') + n, size, len(solid), 'blocks,', len(ms), 'markers,', len(chests), 'chests'); [print('    ' + v) for v in bad[:14]]
     return not bad
 if __name__ == '__main__':
-    r = [check(n) for n in sys.argv[1:] or ['arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district@2', 'sietch_tabr@8', 'fremen_ruins@17', 'sietch', 'ecological_station', 'harkonnen_fort', 'harkonnen_bunker', 'harkonnen_watchtower', 'giedi_factory', 'giedi_arena', 'caladan_keep', 'caladan_hamlet', 'kaitain_pavilion', 'kaitain_theatre', 'salusa_parade', 'salusa_prison', 'wallach_school', 'wallach_domes@2', 'terraformer@2', 'guild_house@2', 'kaitain_banquet@2']]
+    r = [check(n) for n in sys.argv[1:] or ['arrakeen', 'carthag', 'alia_temple', 'imperial_keep', 'veterans_district@2', 'sietch_tabr@8', 'fremen_ruins@17', 'sietch', 'ecological_station', 'harkonnen_fort', 'harkonnen_bunker', 'harkonnen_watchtower', 'giedi_factory', 'giedi_arena', 'caladan_keep', 'caladan_hamlet', 'kaitain_pavilion', 'kaitain_theatre', 'salusa_parade', 'salusa_prison', 'wallach_school', 'wallach_domes@2', 'terraformer@2', 'guild_house@2', 'kaitain_banquet@2', 'rsd_dar_es_balat@13']]
     sys.exit(not all(r))
