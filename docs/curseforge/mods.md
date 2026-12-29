@@ -6,17 +6,17 @@ The full description of each project, ready to paste, is in `pages/<slug>.md`. T
 
 ## State on CurseForge
 
-| Project | Id | State | First file | Next file |
+| Project | Id | State | Approved files | Sent, awaiting review |
 |---|---|---|---|---|
-| Arrakis Colonies (modpack) | 1893445 | New, no file | - | 0.1.0 |
-| Arrakis Colonies - World Data | 1899760 | Approved | 10571682 (0.1.0) | none needed |
-| Dune - Creatures | 1899755 | Approved | 10704704 (1.0.1) | none needed |
-| Dune - Guide Book | 1899758 | Approved | 10571681 (1.0.0) | none needed |
-| Dune - Vehicles | 1899753 | Under review | 10704705 (1.0.0) | - |
-| Dune - House Outfits and Shields | 1899756 | Under review | 10704695 (1.0.0) | 1.0.1 |
-| Dune - Sandworms | 1899762 | Under review | 10704700 (1.0.0) | - |
-| Dune - Ships | 1915589 | Under review | 10704706 (1.0.0) | - |
-| Dune - Interface | 1915594 | Under review | 10704686 (1.0.0) | - |
+| Arrakis Colonies (modpack) | 1893445 | New, no file | - | - |
+| Arrakis Colonies - World Data | 1899760 | Approved | 10571682 (0.1.0) | - |
+| Dune - Guide Book | 1899758 | Approved | 10571681 (1.0.0) | - |
+| Dune - Creatures | 1899755 | Approved | 10704704 (1.0.1) | 10720023 (1.0.3) |
+| Dune - Vehicles | 1899753 | Approved | 10704705 (1.0.0) | 10720028 (1.2.0) |
+| Dune - House Outfits and Shields | 1899756 | Approved | 10704695 (1.0.0) | - |
+| Dune - Sandworms | 1899762 | Approved | 10704700 (1.0.0) | - |
+| Dune - Ships | 1915589 | Approved | 10704706 (1.0.0) | 10720031 (1.1.0) |
+| Dune - Interface | 1915594 | Approved | 10704686 (1.0.0) | 10720035 (1.0.2) |
 
 ## Summaries and relations
 
