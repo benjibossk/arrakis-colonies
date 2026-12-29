@@ -574,7 +574,7 @@ Ours: the districts, the machines, the valves, the choice to keep a machine, the
 
 **Risks:** soldiers must hold a quiet state without attacking at sight: check first in one tower with six guards. Better Combat must not break a silent strike.
 
-**First slice, as built** (`/dune_raid`). One aim (copy the orders), one own copy of `harkonnen_bunker`, six guards for one player and up to eleven. The commander plays one answer, chosen from the way in (drain, gate, roof, breach), not two of eight: barred drain, lamps on the gate, a second man on the roof, a wall watch. Time of day and weapons are recorded but not used; the temper is only a word. Not built: password, dogs, false prisoner, plan at the command table, tools, the other aims, rewards on the map. No jar change: the guards are calm because soldiers of that side only go for front fighters, and the script decides what they see. The deed `raid` is reported to the eras.
+**First slice, as built** (`/dune_raid`). One aim (copy the orders), one own copy of `harkonnen_bunker`, six guards for one player and up to eleven. The commander plays one answer, chosen from the way in (drain, gate, roof, breach), not two of eight: barred drain, lamps on the gate, a second man on the roof, a wall watch. Time of day and weapons are recorded but not used; the temper is only a word. Not built at this stage: password, dogs, false prisoner, plan at the command table, tools, the other aims, rewards on the map (see the later slices below). No jar change: the guards are calm because soldiers of that side only go for front fighters, and the script decides what they see. The deed `raid` is reported to the eras.
 
 **Second slice built** (`dune_raid_more.js`, `dune_raid_aims.js`): three forts, five aims, eight pairs.
 
@@ -588,7 +588,15 @@ Ours: the districts, the machines, the valves, the choice to keep a machine, the
 - **Memory.** One commander meets you three times, with three aims (two in the tower). He keeps his answer to your way in. He also plays one answer to your habit: a listener if you came by night, a count of his men if you killed three, horns if you were heard, checks of every noise if nobody saw you. Each answer empties a post. A way used twice running is shut, and nobody watches it any more.
 - **Pay.** Only those who took part are paid. Before, any player within 200 blocks during the approach was paid.
 - **Nothing stays stuck.** If the bearer dies or leaves for 60 seconds, the raid goes back to the step that won the load. If no ground suits a fort, another kind is tried.
-- Not built: dogs (a listener does that work), false prisoner, the plan at the command table, the tools, the sixth aim, the outpost as a reward.
+- Not built: dogs (a listener does that work).
+
+**Third slice built** (`dune_raid_plan.js`, `dune_raid_six.js`), not yet played in game.
+
+- **Sixth aim** (`gun`, fort only): two charges by hand on the breech blocks of a gun in the court, then get out. The Harkonnen are one gun short in the next great battle.
+- **Plan and tool**, made near a vanilla cartography table (the pack has no command table). One plan card a raid, each with a price. One tool a raid, one use, paid in materials: climbing line, muffled charge, false seal, wind mask, thumper lure.
+- **False prisoner.** Against a commander beaten before, a prisoner raid has a second man. Told to wait, the true one looks at his guide, the false one at the guards; crouching by his hatch sends him back. Otherwise he gives the alarm.
+- **Password.** A commander who was passed by the gate, or fooled by a seal, asks the word of the day of whoever wears the false seal. It is overheard from the guards.
+- **Outpost as a reward.** When a commander is beaten for the last time, those who took part have 30 minutes to found an outpost on the taken fort without metal sheets (the muster order is still needed). The fort stands as long as the post.
 
 ---
 

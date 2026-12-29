@@ -71,7 +71,7 @@ function drdLearn(com, run, seed) {
   if (run.state != 'won') return com
   const out = { name: com.name, temper: com.temper, seed: com.seed, won: com.won + 1,
     place: drdPlaceId(com), first: com.first || 0, ways: (com.ways || []).concat([run.way || 'breach']),
-    last: { way: run.way || 'breach', night: !!run.night, kills: run.kills, alarmed: !!run.alarmed } }
+    last: { way: run.way || 'breach', night: !!run.night, kills: run.kills, alarmed: !!run.alarmed, seal: !!(run.tool && run.tool.id == 'seal' && run.tool.used) } }
   return out.won >= DRD_RETURNS ? drdCommander(seed, DRD_ROUND[(DRD_ROUND.indexOf(out.place) + 1) % DRD_ROUND.length], seed % 3) : out
 }
 function drdGuards(n, answer, place) {
@@ -188,7 +188,7 @@ function drdSecond(run, seen) {
   if (run.alert == 'alarm') {
     run.loud++
     run.since = seen ? 0 : run.since + 1
-    if (!run.helped && run.loud >= (run.habit == 'horn' ? A.help / 2 : A.help)) { run.helped = true; out.push('help') }
+    if (!run.helped && run.loud >= (run.habit == 'horn' || run.card == 'exit' ? A.help / 2 : A.help)) { run.helped = true; out.push('help') }
     if (!run.copied && run.loud >= A.burn) { drdLose(run, DRD_RAIDS[run.id].lost); out.push('burnt'); return out }
     if (run.since >= A.fade) { run.alert = 'search'; run.since = 0; out.push('search') }
     return out
@@ -234,7 +234,8 @@ function drdClue(run, guard) {
   return wrong
 }
 // a larger fort is left from further
-const drdOutNeed = run => (run.alert == 'alarm' ? 64 : 40) + Math.max(0, Math.round(drdPlaceOf(run).size[0] / 2 - 11))
+// a second way out planned (dune_raid_plan.js): half as far
+const drdOutNeed = run => Math.round(((run.alert == 'alarm' ? 64 : 40) + Math.max(0, Math.round(drdPlaceOf(run).size[0] / 2 - 11))) * (run.card == 'exit' ? 0.5 : 1))
 const drdClean = run => !run.alarmed && !run.kills && !run.trace
 // solari for each raider: more for the first success against a commander, half as much again for a clean one
 const drdPay = (run, first) => Math.round((first ? 150 : 60) * (drdClean(run) ? 1.5 : 1) * (DRD_RAIDS[run.id].prize == 'gold' ? 1.5 : 1))

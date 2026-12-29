@@ -816,6 +816,7 @@ function battleBegin(s) {
     if (kin) { warPut(s, st); s.tell(TR('lead.kin', TR('house.' + d.house), kin).color('aqua')) }
   }
   battleMem.run = { b: b, ids: ids, fuses: [], blocks: {}, downed: [], raids: 0, boss: false, bossHp: null, shown: false }
+  if (typeof drdGunOwed == 'function') drdGunOwed(s, battleMem.run)   // a gun broken in a quiet raid, dune_raid_six.js
   battleMem.gov = battleGovernNew(battleCap(s.persistentData.getInt('dune_front_soldiers')))
   battleMem.seen = {}
   battleMem.guns = {}

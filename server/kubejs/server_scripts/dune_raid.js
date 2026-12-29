@@ -45,7 +45,7 @@ const drdFree = (s, site) => drdSteps(drdPlaceOf(site).size[0]).every(dx => drdS
     drdPlaceOf(site).size[1] + drdUnder(site) + 1, drdPlaceOf(site).size[2] + 2)
 function drdFits(s, id, x, z) {
   const lvl = s.getLevel(DRD_DIM), at = { place: id, x: x, y: 0, z: z }, place = DRD_PLACES[id]
-  if (!drdFortLoaded(s, at)) return null
+  if (!drdFortLoaded(s, at) || drdOverHeld(s, at)) return null
   let heights = []
   for (let dx = -4; dx <= place.size[0] + 3; dx += 4) for (let dz = -4; dz <= place.size[2] + 4; dz += 4) {
     let y = drdGround(s, x + dx, z + dz) - 1
@@ -187,7 +187,7 @@ function drdHelpers(s, data) {
 // ---------- one look ----------
 function drdLook(s, data) {
   const run = data.run, site = data.site
-  const all = drdSoldiers(s, drdTag(data)), men = all.filter(en => drdIdOf(en) != 'escort')
+  const all = drdSoldiers(s, drdTag(data)), men = all.filter(en => drdIdOf(en) != 'escort' && drdIdOf(en) != 'decoy')
   if (!men.length) { drdMem.seen = false; return }
   const guide = all.filter(en => drdIdOf(en) == 'escort')[0], lampZ = drdPlaceOf(run).lampZ
   const near = drdRaiders(s).filter(p => drdDist(p, site) <= 64)
@@ -199,6 +199,7 @@ function drdLook(s, data) {
   let searchers = {}
   if (run.alert == 'search' && run.last) men.slice().sort((a, b) => Math.hypot(a.x - run.last.x, a.z - run.last.z) - Math.hypot(b.x - run.last.x, b.z - run.last.z))
     .slice(0, 2).forEach(en => { searchers[String(en.uuid)] = true })
+  const lured = drdLured(run, men)   // dune_raid_six.js
   men.forEach(en => {
     const id = String(en.uuid), g = drdMem.eyes[id] || (drdMem.eyes[id] = drdEye())
     const eye = { x: en.x, y: en.y, z: en.z, yaw: Number(en.getYHeadRot()) }
@@ -206,7 +207,8 @@ function drdLook(s, data) {
     const fiche = fiches[drdIdOf(en)]
     near.forEach(p => {
       if (Math.abs(p.x - en.x) > 30 || Math.abs(p.z - en.z) > 30) return
-      const env = { night: night, lamps: run.answer == 'lamps' && p.z - site.z > lampZ, los: en.hasLineOfSight(p), factor: factor }
+      if (drdPasses(run, p, en)) return   // the false seal, dune_raid_six.js
+      const env = { night: night, lamps: run.answer == 'lamps' && p.z - site.z > lampZ, los: en.hasLineOfSight(p), factor: factor * drdShade(run, String(p.username)) }
       let gain = drdSense(eye, { x: p.x, y: p.y, z: p.z, crouch: p.isCrouching(), sprint: p.isSprinting() }, env)
       if (fiche && fiche.nose) gain = Math.max(gain, drdNose({ crouch: p.isCrouching() }, Math.hypot(p.x - en.x, p.y - en.y, p.z - en.z), factor))
       // the man he leads out does not crouch, but he keeps in the shadow
@@ -230,6 +232,7 @@ function drdLook(s, data) {
       drdGo(en, { x: Math.floor(en.x), y: Math.floor(en.y), z: Math.floor(en.z) }, 'doubt')
       if (g.at) drdFace(en, drdToward(en, g.at))
     } else if (searchers[id]) drdGo(en, run.last, 'search' + run.last.x + ',' + run.last.z)
+    else if (lured[id]) drdGo(en, run.lure, 'lure' + run.lure.x + ',' + run.lure.z)
     else if (fiche) drdRound(s, site, en, fiche)
   })
   // what each raider knows of himself
@@ -286,18 +289,20 @@ function drdCard(s, p) {
   if (!drdLive(data)) {
     p.tell(TR('tr_raid.about').color('gray'))
     if (data.com && data.com.last) p.tell(TR('raid.commander', TR('raid.name.' + DRD_NAMES[data.com.name]), TR('raid.temper.' + DRD_TEMPERS[data.com.temper])).color('red'))
+    drdSixCard(s, p, data)   // dune_raid_six.js
     dvTellraw(s, p, [dvButton('raid.button.start', 'aqua', '/dune_raid start')])
     return
   }
   const step = drdNow(run).id
   p.tell(TR('raid.commander', TR('raid.name.' + DRD_NAMES[data.com.name]), TR('raid.temper.' + DRD_TEMPERS[data.com.temper])).color('red'))
   p.tell(TR('tr_raid.place.' + drdPlaceId(run)).color('gray'))
-  p.tell(TR('tr_raid.aim.' + run.id).color('gray'))
+  p.tell(TR(drdAimName(run.id)).color('gray'))
   p.tell(TR('raid.now', String(run.step + 1), String(DRD_RAIDS[run.id].steps.length), drdStepName(step)).color('white'))
   p.tell(TR(drdText('how', step)).color('gray'))
   p.tell(opsWhere(p, drdCenter(data.site)))   // dune_ops.js
   Object.keys(run.clues).forEach(id => p.tell(TR('raid.clue.' + drdPlaceOf(run).caches[run.clues[id]].name).color('yellow')))
   if (run.id == 'steal') drdHeard(run).forEach(k => p.tell(TR('tr_raid.lock.known', String(k + 1), TR('tr_raid.word.' + DRD_WORDS[drdWords(run)[k]])).color('aqua')))
+  drdSixCard(s, p, data)
   dvTellraw(s, p, [dvButton('raid.button.stop', 'red', '/dune_raid stop')])
 }
 function drdBarOff(s) {
@@ -334,7 +339,7 @@ function drdEnd(s, data) {
     data.com = drdLearn(before, run, Math.floor(Math.random() * 1e6))
     if (data.com.won == 0) {
       // a new commander has his own fort: the ground of this one is given back
-      if (site.saved) data.old.push(site)
+      if (site.saved) drdTaken(s, data, site, names)   // held a while for an outpost, dune_raid_six.js
       data.site = null
     }
   }
@@ -377,6 +382,7 @@ function drdAdvance(s, data, skipped) {
 function drdSecondTick(s) {
   const data = drdLoad(s)
   if (data.old.length) drdRestore(s, data)
+  drdHeldSecond(s, data)   // dune_raid_six.js
   // the men of a former session, or of a finished raid, leave
   // (without a raid, one look every ten seconds is enough)
   // and one man is there once: he who slept in an unloaded chunk while another took his place leaves too
@@ -428,6 +434,8 @@ function drdSecondTick(s) {
     if (ev == 'search' || ev == 'calm') drdSoldiers(s, drdTag(data)).forEach(en => { en.setTarget(null); drdPace(s, en, true) })
   })
   if (run.state == 'lost') { drdEnd(s, data); return }
+  drdSixSecond(s, data, raiders, near)   // dune_raid_six.js
+  if (run.state != 'run') { drdEnd(s, data); return }
   const out = drdAimSecond(s, data, raiders, near), step = drdNow(run).id
   // the way in: the first zone of the fort a raider sets foot in
   near.forEach(p => {
@@ -435,6 +443,7 @@ function drdSecondTick(s) {
     if (zone) drdPart(run, p.username)
     if (!zone || run.way) return
     run.way = zone
+    drdSixWay(s, data)   // the way planned, dune_raid_six.js
     const t = Number(s.overworld().dayTime()) % 24000
     run.night = t >= 13000 && t < 23000
   })
@@ -486,6 +495,7 @@ function drdStartCmd(s, p) {
   data.com.place = drdPlaceId(data.site)
   data.num++
   data.run = drdStart(drdAim(data.com), data.num, frontPlayerCount(s), difficultyName(s), Math.floor(Math.random() * 1e6), drdAnswer(data.com), drdPlan(data))
+  drdSixStart(s, data, p)   // dune_raid_six.js
   drdForget()
   drdMem.last = Date.now()
   drdSave(s)
@@ -511,12 +521,14 @@ BlockEvents.rightClicked(e => {
   const s = e.server, data = drdLoad(s)
   if (String(e.hand) != 'MAIN_HAND' || !drdLive(data) || String(e.block.level.dimension) != DRD_DIM) return
   const run = data.run, site = data.site, b = e.block
+  if (drdSixTouch(s, data, p, b)) { e.cancel(); return }   // dune_raid_six.js
   if (drdTouch(s, data, p, b)) { e.cancel(); return }   // dune_raid_aims.js
   if (run.id != 'orders') return
   const caches = drdPlaceOf(run).caches
   let cache = -1
   caches.forEach((c, i) => { if (b.x == site.x + c.at[0] && b.y == site.y + c.at[1] && b.z == site.z + c.at[2]) cache = i })
   if (cache < 0) return
+  drdUncover(run, p)
   if (String(e.hand) == 'MAIN_HAND') {
     let out = drdUse(run, cache, String(p.mainHandItem.id), p.isCrouching())
     if (out == 'ok') {
@@ -537,7 +549,7 @@ BlockEvents.broken(e => {
   const b = e.block, site = data.site
   if (drdKept(data, b)) { e.cancel(); return }   // dune_raid_aims.js
   if (drdDist(e.player, site) > 20 + drdPlaceOf(site).size[0] / 2) return
-  drdSoldiers(s, drdTag(data)).filter(en => Math.hypot(en.x - b.x, en.y - b.y, en.z - b.z) <= 12 && drdIdOf(en) != 'escort').forEach(en => {
+  drdSoldiers(s, drdTag(data)).filter(en => Math.hypot(en.x - b.x, en.y - b.y, en.z - b.z) <= 12 && drdIdOf(en) != 'escort' && drdIdOf(en) != 'decoy').forEach(en => {
     const g = drdMem.eyes[String(en.uuid)] || (drdMem.eyes[String(en.uuid)] = drdEye())
     g.who = String(e.player.username)
     drdWatch(g, DRD_SIGHT.doubt + 5, { x: b.x, y: b.y, z: b.z })
@@ -551,8 +563,9 @@ EntityEvents.beforeHurt(e => {
   if (!p || !p.isPlayer()) return
   const data = drdLoad(s)
   if (!drdLive(data) || !en.getTags().contains(drdTag(data))) return
-  if (drdIdOf(en) == 'escort') { e.cancel(); return }
+  if (drdIdOf(en) == 'escort' || drdIdOf(en) == 'decoy') { e.cancel(); return }
   drdPart(data.run, p.username)
+  drdUncover(data.run, p)
   const g = drdMem.eyes[String(en.uuid)] || (drdMem.eyes[String(en.uuid)] = drdEye())
   const at = { x: Math.floor(p.x), y: Math.floor(p.y), z: Math.floor(p.z) }
   const direct = e.source.immediate && e.source.immediate.isPlayer()
@@ -572,7 +585,7 @@ EntityEvents.death(e => {
   if (!drdLive(data) || !tags.contains(drdTag(data))) return
   const by = e.source ? e.source.actual : null, id = drdIdOf(en), byPlayer = tags.contains('drd_blow') || (!!by && by.isPlayer())
   // a man lost to the desert comes back; only the raiders empty the fort
-  if (id == 'escort') return
+  if (id == 'escort' || id == 'decoy') return
   if (byPlayer || data.run.id != 'capture' || id != 'officer') drdKill(data.run, id, { x: Math.floor(en.x), y: Math.floor(en.y), z: Math.floor(en.z) })
   if (drdFallen(s, data, id, byPlayer)) { drdEnd(s, data); return }
   drdSave(s)
@@ -629,6 +642,7 @@ function drdOperator(s, p, what) {
     drdBarOff(s)
     drdSoldiers(s, 'drd').forEach(en => en.discard())
     if (data.site && data.site.saved) data.old.push(data.site)
+    drdSixReset(data)   // dune_raid_six.js
     Object.assign(data, { com: null, run: null, site: null, boon: null })
     drdForget()
     drdSave(s)
@@ -657,7 +671,7 @@ function drdSetAim(s, p, place, aim) {
   data.site = null
   data.com = drdCommander(Math.floor(Math.random() * 1e6), place, DRD_PLACES[place].aims.indexOf(aim))
   drdSave(s)
-  p.tell(TR('tr_raid.aim.' + aim).color('gray'))
+  p.tell(TR(drdAimName(aim)).color('gray'))
 }
 
 ServerEvents.commandRegistry(e => {
@@ -676,7 +690,7 @@ ServerEvents.commandRegistry(e => {
     DRD_PLACES[id].aims.forEach(a => one.then(C.literal(a).executes(later((s, p) => drdSetAim(s, p, id, a)))))
     aim.then(one)
   })
-  e.register(C.literal('dune_raid').executes(later(drdCard))
+  e.register(drdSixCommands(C.literal('dune_raid'), C, later, op).executes(later(drdCard))   // dune_raid_six.js
     .then(say)
     .then(aim)
     .then(C.literal('start').executes(later(drdStartCmd)))
