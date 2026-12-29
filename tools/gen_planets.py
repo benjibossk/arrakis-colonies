@@ -171,6 +171,25 @@ def enfeil_density():
     pools = mul(-.06, gate(noise2('patch', .6), .4, 7))                                 # sheets of rain water, one or two blocks deep
     return ground(64.35, add(add(top, sea), add(add(inland, pools), add(mul(.021, noise2('ridge', 1.6)), mul(.012, noise2('gravel', 2))))), 0)
 
+def giedi_density():
+    """The industrial plain at 66, a level black floor; only the crags (vanilla erosion < -.38, as in the biome map) rise,
+    with steep sides. The seas stay where the vanilla continents put them. Takes the place of the vanilla ground inside
+    the vanilla cave switch, so the caves stay: hence the factor 6, about the slope of the vanilla density."""
+    crag = flat(under(EROSION, -.38, 24))
+    peaks = mul(crag, add(.5, mul(1.4, clamp(add(.1, noise2('ridge', 1.3)), 0, 1))))
+    basin = mul(-.42, mul(under(CONT, -.16, 10), add(1, mul(-1, crag))))  # sea floor near 49
+    ripple = mul(.03, noise2('gravel', 1.5))
+    ramp = dens('y_clamped_gradient', from_y=66 - 80, to_y=66 + 200, from_value=2.0, to_value=-5.0)
+    return mul(6, add(ramp, add(flat(add(add(peaks, basin), ripple)), mul(flat(mul(.3, crag)), MC + 'overworld/base_3d_noise'))))
+
+def cave_switch(o, ground_density):
+    """The vanilla final density chooses caves or ground on the value of the ground: give it ours."""
+    if isinstance(o, dict):
+        if o.get('type') == MC + 'range_choice' and o.get('max_exclusive') == 1.5625: o['input'] = o['when_in_range'] = ground_density
+        else:
+            for v in o.values(): cave_switch(v, ground_density)
+    return o
+
 def close_caves(o):
     """Kaitain and Giedi: no cave mouth in the open. The part of the density near the surface forgets the cave entrances."""
     if isinstance(o, dict):
@@ -288,6 +307,7 @@ def main():
         if planet in ('salusa_secundus', 'wallach_ix'):
             o['noise_router'].update(SMALL, final_density=salusa_density() if planet == 'salusa_secundus' else wallach_density())
         if planet in ('giedi_prime', 'kaitain'): close_caves(o['noise_router']['final_density'])
+        if planet == 'giedi_prime': cave_switch(o['noise_router']['final_density'], giedi_density())
         save(f'worldgen/noise_settings/{planet}', o)
         if planet in MAPS:
             o = load(f'dimension/{planet}'); o['generator']['biome_source'] = {'type': MC + 'multi_noise', 'biomes': MAPS[planet]}

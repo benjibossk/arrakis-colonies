@@ -19,3 +19,6 @@ Terrain, biomes and air are written by `tools/gen_planets.py`. Small scenery (74
 - Cacti stay on Arrakis, rare, because quests use them.
 - Structures by biome: `tools/gen_structures.py`. The hamlet stands on the coast only, the keep on the coast or in the highlands.
 - A world created before 2026-12-24 keeps its old chunks: expect visible seams. Use a new world.
+
+## Ground shape (measured in a height simulator, not yet seen in game)
+- Giedi Prime: industrial ground and wastes are nearly level around height 66; steep rounded crags rise from it; seas where the continent noise is low.
