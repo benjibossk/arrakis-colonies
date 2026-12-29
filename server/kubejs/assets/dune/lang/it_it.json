@@ -13285,5 +13285,9 @@
   "dune.osc.who.pupil": "Allievo",
   "dune.osc.who.friend": "Fuggiasco della foresta",
   "dune.osc.open": "La Foresta Proibita e la scuola di Ginaz sono aperte.",
-  "dune.osc.closed": "La Foresta Proibita e la scuola di Ginaz sono chiuse: non c'è nessuno, e le missioni si giocano altrove."
+  "dune.osc.closed": "La Foresta Proibita e la scuola di Ginaz sono chiuse: non c'è nessuno, e le missioni si giocano altrove.",
+  "dune.rsd.gardener": "Giardiniere della Residenza",
+  "dune.rsd.gardener.say": "Quest'acqua potrebbe tenere in vita mille persone. Tiene in vita queste foglie. Attento a dove mette i piedi.",
+  "dune.rsd.under": "È proprio sotto di Lei, in profondità. Trovi la discesa e pianti l'asta là sotto.",
+  "dune.rsd.below": "Il suolo risponde dal basso. Cerchi un pozzo nella sabbia."
 }

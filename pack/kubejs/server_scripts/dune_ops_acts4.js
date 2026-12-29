@@ -76,7 +76,7 @@ function m7Second(s, run, step, at, players, dt) {
     if (step.kind == 'relay') st = m7Relay(run)
     if (step.kind == 'share') st = m7Share(run, Math.random)
     if (step.kind == 'tail') st = m7Tail(run, first, at, Math.random)
-    if (step.kind == 'sound') st = m7Bury(run, at, Math.random)
+    if (step.kind == 'sound') st = typeof rsdBury == 'function' && rsdBury(s, run, at) || m7Bury(run, at, Math.random)
     if (step.kind == 'lure') st = m7Lure(run, opsAround(s, at.dim, at.x, at.z, 36, 44, false))
     if (step.kind == 'terms') st = m7Terms(run, Math.random)
     if (step.kind == 'power') st = m7Power(run)
@@ -384,10 +384,11 @@ BlockEvents.placed(e => {
     if (out == 'ok') opsSave(s, data)
   }
   if (step.kind == 'sound' && id == 'minecraft:lightning_rod') {
-    let out = m7Rod(run, b.x, b.z)
+    let out = typeof rsdRod == 'function' ? rsdRod(s, run, st, b) : m7Rod(run, b.x, b.z)
     if (out == 'no') return
     soundAt(b.level, b.x, b.y, b.z, 'minecraft:block.note_block.bass', 'block', 2, 1)
-    if (out == 'found' || out == 'deaf') s.tell(TR('m7.sound.' + out).color(out == 'found' ? 'green' : 'gray'))
+    if (out == 'under') s.tell(TR('rsd.under').color('aqua'))
+    else if (out == 'found' || out == 'deaf') s.tell(TR('m7.sound.' + out).color(out == 'found' ? 'green' : 'gray'))
     else s.tell(TR('m7.sound.heard', String(st.last), String(st.left)).color('aqua'))
     if (out == 'late') s.tell(TR('m7.sound.late').color('red'))
     opsSave(s, data)

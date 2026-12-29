@@ -216,6 +216,7 @@ def build():
                     near = abs(z - 4) < 3 and y > D
                     if v.get(x, y, z) in (None, AIR): v.set(x, y, z, M + f'light[level={15 if near else lv},waterlogged=false]'); n += 1
     print('lights', n)
+    import place_rsd_tank; place_rsd_tank.tank(v)      # the Navigator's floating tank, lower hall
     v.mark(0, 1, 8, 'guild_house')
     v.mark(-11, 1, -12, 'guild_agent')
     v.mark(11, 1, -13, 'guild_factor')

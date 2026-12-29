@@ -13285,5 +13285,9 @@
   "dune.osc.who.pupil": "Pupil",
   "dune.osc.who.friend": "Runaway of the wood",
   "dune.osc.open": "The Forbidden Forest and the school of Ginaz are open.",
-  "dune.osc.closed": "The Forbidden Forest and the school of Ginaz are closed: no people, and missions play elsewhere."
+  "dune.osc.closed": "The Forbidden Forest and the school of Ginaz are closed: no people, and missions play elsewhere.",
+  "dune.rsd.gardener": "Gardener of the Residency",
+  "dune.rsd.gardener.say": "This water could keep a thousand people. It keeps these leaves instead. Take care where you step.",
+  "dune.rsd.under": "It lies right beneath you, deep down. Find the way down and plant the rod there.",
+  "dune.rsd.below": "The ground answers from below. Look for a shaft in the sand."
 }

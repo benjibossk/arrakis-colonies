@@ -13285,5 +13285,9 @@
   "dune.osc.who.pupil": "Alumno",
   "dune.osc.who.friend": "Fugitivo del bosque",
   "dune.osc.open": "El Bosque Prohibido y la escuela de Ginaz están abiertos.",
-  "dune.osc.closed": "El Bosque Prohibido y la escuela de Ginaz están cerrados: no hay nadie, y las misiones se juegan en otro lugar."
+  "dune.osc.closed": "El Bosque Prohibido y la escuela de Ginaz están cerrados: no hay nadie, y las misiones se juegan en otro lugar.",
+  "dune.rsd.gardener": "Jardinero de la Residencia",
+  "dune.rsd.gardener.say": "Esta agua podría mantener a mil personas. En cambio, mantiene estas hojas. Mire dónde pisa.",
+  "dune.rsd.under": "Está justo debajo de usted, muy abajo. Encuentre la bajada y clave la varilla allí.",
+  "dune.rsd.below": "El suelo responde desde abajo. Busque un pozo en la arena."
 }

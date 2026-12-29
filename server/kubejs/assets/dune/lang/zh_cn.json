@@ -13285,5 +13285,9 @@
   "dune.osc.who.pupil": "学生",
   "dune.osc.who.friend": "林中逃亡者",
   "dune.osc.open": "禁林和吉奈兹学校已开放。",
-  "dune.osc.closed": "禁林和吉奈兹学校已关闭：那里没有人，任务会在别处进行。"
+  "dune.osc.closed": "禁林和吉奈兹学校已关闭：那里没有人，任务会在别处进行。",
+  "dune.rsd.gardener": "官邸园丁",
+  "dune.rsd.gardener.say": "这些水本可养活一千人，如今只养着这些叶子。请小心脚下。",
+  "dune.rsd.under": "它就在你脚下深处。找到下去的路，把避雷针立在那里。",
+  "dune.rsd.below": "回声从地下传来。在沙中寻找一口竖井。"
 }

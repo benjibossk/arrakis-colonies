@@ -31,7 +31,7 @@ def sets_in(biomes, mine):
     out = []
     for f in sorted(glob.glob(f'{D}/worldgen/structure_set/*.json')):
         key = os.path.basename(f)[:-5]
-        if key in mine or key == 'rock_arches': continue
+        if key in mine or key in ('rock_arches', 'rsd_dar_es_balat'): continue   # rsd avoids them (tools/gen_rsd.py)
         for s in json.load(open(f, encoding='utf8'))['structures']:
             tag = read(f"worldgen/structure/{s['structure'].split(':')[1]}.json")['biomes']
             name = tag.split(':')[1]   # has_structure/x

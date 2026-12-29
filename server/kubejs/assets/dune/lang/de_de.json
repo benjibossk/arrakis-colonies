@@ -13285,5 +13285,9 @@
   "dune.osc.who.pupil": "Schüler",
   "dune.osc.who.friend": "Flüchtling aus dem Wald",
   "dune.osc.open": "Der Verbotene Wald und die Schule von Ginaz sind offen.",
-  "dune.osc.closed": "Der Verbotene Wald und die Schule von Ginaz sind geschlossen: niemand ist dort, und Missionen spielen anderswo."
+  "dune.osc.closed": "Der Verbotene Wald und die Schule von Ginaz sind geschlossen: niemand ist dort, und Missionen spielen anderswo.",
+  "dune.rsd.gardener": "Gärtner der Residenz",
+  "dune.rsd.gardener.say": "Dieses Wasser könnte tausend Menschen am Leben halten. Stattdessen erhält es diese Blätter. Achten Sie auf Ihre Schritte.",
+  "dune.rsd.under": "Es liegt genau unter Ihnen, tief unten. Suchen Sie den Weg hinab und setzen Sie den Stab dort.",
+  "dune.rsd.below": "Der Boden antwortet von unten. Suchen Sie einen Schacht im Sand."
 }
