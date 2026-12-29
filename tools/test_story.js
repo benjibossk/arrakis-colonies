@@ -1179,6 +1179,23 @@ assert(/!ent\.tags\.contains\('dop_foe'\)\) killReps/.test(src('dune_factions.js
     assert.strictEqual(g.run().step, q.n + 1)
     assert.notStrictEqual(steps(), old, `${q.id}/${q.way}: ${what} changes nothing`)
   }))
+  // each of the three choices has a step of its own, or two of them would be worth the same
+  list('spy').forEach(q => {
+    const turns = X.OPS[q.id].turns[q.way]
+    const hit = X.M8_SPOILS.map(what => turns.filter(t => t.when == 'spy.' + what).map(t => t.at || t.before).join())
+    assert.strictEqual(new Set(hit).size, hit.length, `${q.id}/${q.way}: two choices change the same step (${hit.join(' / ')})`)
+  })
+  // a man watched beforehand asks for fewer touches
+  {
+    const q = list('spy').find(o => o.id == 'wx_grumman')
+    if (q) {
+      const [g] = start(q), run = g.run()
+      run.step = g.X.opsSteps(run).findIndex(o => o.id == 'master')
+      const plain = g.X.m8Need(run)
+      run.flags = ['spy.guards']
+      assert(g.X.m8Need(run) < plain, 'watching the master changes nothing to the bout')
+    }
+  }
   // bout: an arrow, a friend and a blow against his guard do nothing; he cannot be killed
   {
     const q = list('bout')[0], [g, p] = start(q), bo = g.w.players.find(o => o != p)

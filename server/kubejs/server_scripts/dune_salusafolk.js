@@ -267,7 +267,9 @@ function slhStatus(s, p) {
   p.tell(TR(st.open ? 'slh.on' : 'slh.off').color('gray'))
   let at = slhPlace(s, st)
   slhSave(s, st)
-  if (at) p.tell(TR('slh.near', slhWhere(p, at)).color('gold'))
+  // from another world the place says it all: « on this planet » would be false
+  if (at && String(p.level.dimension) != SLH_DIM) p.tell(slhWhere(p, at))
+  else if (at) p.tell(TR('slh.near', slhWhere(p, at)).color('gold'))
   else p.tell(TR('slh.no.place').color('red'))
 }
 ServerEvents.commandRegistry(e => {

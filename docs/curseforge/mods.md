@@ -10,13 +10,13 @@ The full description of each project, ready to paste, is in `pages/<slug>.md`. T
 |---|---|---|---|---|
 | Arrakis Colonies (modpack) | 1893445 | New, no file | - | 0.1.0 |
 | Arrakis Colonies - World Data | 1899760 | Approved | 10571682 (0.1.0) | none needed |
-| Dune - Creatures | 1899755 | Approved | 10571679 (1.0.0) | 1.0.1 |
+| Dune - Creatures | 1899755 | Approved | 10704704 (1.0.1), approved | none needed |
 | Dune - Guide Book | 1899758 | Approved | 10571681 (1.0.0) | none needed |
-| Dune - Vehicles | 1899753 | New, no file | - | 1.0.0 |
-| Dune - House Outfits and Shields | 1899756 | New, no file | - | 1.0.0 |
-| Dune - Sandworms | 1899762 | New, no file | - | 1.0.0 |
-| Dune - Ships | no project yet | - | - | 1.0.0 |
-| Dune - Interface | no project yet | - | - | 1.0.0 |
+| Dune - Vehicles | 1899753 | New | 10704705 (1.0.0), in review | none needed |
+| Dune - House Outfits and Shields | 1899756 | New | 10704695 (1.0.0), in review | 1.0.1 |
+| Dune - Sandworms | 1899762 | New | 10704700 (1.0.0), in review | none needed |
+| Dune - Ships | 1915589 | New | 10704706 (1.0.0), in review | none needed |
+| Dune - Interface | 1915594 | New | 10704686 (1.0.0), in review | none needed |
 
 ## Summaries and relations
 
@@ -26,7 +26,7 @@ The full description of each project, ready to paste, is in `pages/<slug>.md`. T
 | dune-creatures | Desert, ocean and city wildlife and fighters for the worlds of Dune. | - | Dune - House Outfits and Shields | - |
 | dune-pillards | House outfits, weapons, banners, colony building styles and personal shields. | Curios API | MineColonies, DuneCraft | - |
 | dune-guide | Registers the Arrakis Colonies guide book (pages ship with the modpack). | Patchouli | - | - |
-| dune-world | Ad Astra planet entries and team names of Arrakis Colonies. | Ad Astra | - | - |
+| dune-world (online: arrakis-colonies-world-data) | Ad Astra planet entries and team names of Arrakis Colonies. | Ad Astra | - | - |
 | dune-worms | Giant sandworms that hunt by vibration. A modified fork of Desert Behemoths. | GeckoLib | Sable | Desert Behemoths: Sandworms! |
 | dune-ships | Walkable ornithopters, carryall, harvester, crawler and frigates. | Sable | Dune - Vehicles, MineColonies, KubeJS | - |
 | dune-ui | House choice, messages and journal for the Arrakis Colonies pack. | - | - | - |
