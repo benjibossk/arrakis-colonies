@@ -3,7 +3,7 @@
  "placement": [
   {
    "type": "minecraft:rarity_filter",
-   "chance": 45
+   "chance": 6
   },
   {
    "type": "minecraft:in_square"
@@ -14,6 +14,219 @@
   },
   {
    "type": "minecraft:biome"
+  },
+  {
+   "type": "minecraft:block_predicate_filter",
+   "predicate": {
+    "type": "minecraft:all_of",
+    "predicates": [
+     {
+      "type": "minecraft:any_of",
+      "predicates": [
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         0,
+         -3,
+         0
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         0,
+         -2,
+         0
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         0,
+         -1,
+         0
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "type": "minecraft:any_of",
+      "predicates": [
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         -6,
+         -3,
+         -6
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         -6,
+         -2,
+         -6
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         -6,
+         -1,
+         -6
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         -6,
+         0,
+         -6
+        ]
+       }
+      ]
+     },
+     {
+      "type": "minecraft:any_of",
+      "predicates": [
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         -6,
+         -3,
+         6
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         -6,
+         -2,
+         6
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         -6,
+         -1,
+         6
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         -6,
+         0,
+         6
+        ]
+       }
+      ]
+     },
+     {
+      "type": "minecraft:any_of",
+      "predicates": [
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         6,
+         -3,
+         -6
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         6,
+         -2,
+         -6
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         6,
+         -1,
+         -6
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         6,
+         0,
+         -6
+        ]
+       }
+      ]
+     },
+     {
+      "type": "minecraft:any_of",
+      "predicates": [
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         6,
+         -3,
+         6
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         6,
+         -2,
+         6
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         6,
+         -1,
+         6
+        ]
+       },
+       {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:dirt",
+        "offset": [
+         6,
+         0,
+         6
+        ]
+       }
+      ]
+     }
+    ]
+   }
   }
  ]
 }

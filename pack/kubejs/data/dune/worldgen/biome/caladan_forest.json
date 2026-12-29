@@ -66,9 +66,6 @@
   [],
   [],
   [
-   "dune:scenery/caladan_rice",
-   "dune:scenery/caladan_orchard",
-   "dune:scenery/caladan_vines",
    "dune:scenery/caladan_boulders",
    "dune:scenery/caladan_logs"
   ],
