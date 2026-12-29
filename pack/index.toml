@@ -20706,7 +20706,7 @@ hash = "cd34c0842e7905747f307b7d32c356df21d286e3bd26bf696d2da8bced03d8a1"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_items.js"
-hash = "df615c644fc2cd22523dce7649607cf2c3e4dd0e24aa0fa24e513b59610ba1d2"
+hash = "28a3aa24627167522d469ad23a4c34299277d4af94403f75083c5899c4306473"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_lure_items.js"
