@@ -1212,6 +1212,7 @@
   "dune.jihad.none": "No hay ninguna Yihad en marcha.",
   "dune.jihad.status": "Yihad (%s): días restantes: %s, guarniciones quemadas: %s, comandos rechazados: %s.",
   "dune.jihad.not_yours": "Este no es tu estandarte.",
+  "dune.jihad.cut": "El combate se interrumpió. No cuenta: hoy puedes volver a luchar.",
   "dune.jihad.tomorrow": "Las legiones ya han luchado bastante por hoy. Vuelve mañana.",
   "dune.jihad.reset": "La Yihad queda suspendida.",
   "dune.act.bar.jihad_harkonnen": "Destrozar la guarnición: oleada %s de %s",

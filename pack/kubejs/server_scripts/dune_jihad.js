@@ -87,13 +87,26 @@ function jihadFight(s, p) {
   const march = JIHAD_SIDE.indexOf(h) >= 0, x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z)
   if (actSiege(s, p, march ? 'jihad_' + garrison : 'jihad_hold', x, y, z, (sv, q) => jihadWon(sv, q, march))) {
     p.persistentData.putInt('jihad_day', warGet(s).day)
+    p.persistentData.putString('jihad_fight', ACT_SESSION)
     soundAt(p.level, p.x, p.y, p.z, 'minecraft:event.raid.horn', 'hostile', 4, 0.6)
   }
+}
+
+// A siege only lives in memory: the one a restart cut short is given back, the day was not fought
+function jihadCut(s, p) {
+  const d = p.persistentData, session = String(d.getString('jihad_fight'))
+  if (!session || actSieges[String(p.uuid)]) return
+  d.putString('jihad_fight', '')
+  if (session == ACT_SESSION || d.getInt('jihad_day') != warGet(s).day || !jihadGet(s)) return
+  d.putInt('jihad_day', -1)
+  d.putInt('jihad_offer', -1)
+  p.tell(TR('jihad.cut').color('yellow'))
 }
 
 ServerEvents.tick(e => {
   const s = e.server
   if (s.tickCount % 100 != 61 || s.players.size() == 0) return
+  s.players.forEach(p => jihadCut(s, p))
   const j = jihadGet(s)
   if (!j) return
   const day = warGet(s).day

@@ -1212,6 +1212,7 @@
   "dune.jihad.none": "No Jihad is under way.",
   "dune.jihad.status": "The Jihad of %s: days left: %s, garrisons burned: %s, commandos thrown back: %s.",
   "dune.jihad.not_yours": "This is not your banner.",
+  "dune.jihad.cut": "The fight was cut short. It does not count: you can fight again today.",
   "dune.jihad.tomorrow": "The legions have fought enough for today. Come back tomorrow.",
   "dune.jihad.reset": "The Jihad is called off.",
   "dune.act.bar.jihad_harkonnen": "Break the garrison: wave %s of %s",

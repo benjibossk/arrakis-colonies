@@ -1212,6 +1212,7 @@
   "dune.jihad.none": "진행 중인 지하드가 없습니다.",
   "dune.jihad.status": "%s 가문의 지하드: %s일 남음, 불탄 수비대 %s, 격퇴한 특공대 %s.",
   "dune.jihad.not_yours": "당신의 깃발이 아닙니다.",
+  "dune.jihad.cut": "전투가 중단되었습니다. 이 전투는 세지 않으니 오늘 다시 싸울 수 있습니다.",
   "dune.jihad.tomorrow": "군단은 오늘 충분히 싸웠습니다. 내일 다시 오세요.",
   "dune.jihad.reset": "지하드가 취소되었습니다.",
   "dune.act.bar.jihad_harkonnen": "수비대 격파: %s/%s 파",

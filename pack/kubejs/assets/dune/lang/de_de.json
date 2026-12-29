@@ -1212,6 +1212,7 @@
   "dune.jihad.none": "Es tobt kein Dschihad.",
   "dune.jihad.status": "Der Dschihad von %s: Tage übrig: %s, verbrannte Garnisonen: %s, abgewehrte Kommandos: %s.",
   "dune.jihad.not_yours": "Das ist nicht dein Banner.",
+  "dune.jihad.cut": "Der Kampf wurde unterbrochen. Er zählt nicht: Du kannst heute noch einmal kämpfen.",
   "dune.jihad.tomorrow": "Die Legionen haben für heute genug gekämpft. Komm morgen wieder.",
   "dune.jihad.reset": "Der Dschihad ist abgeblasen.",
   "dune.act.bar.jihad_harkonnen": "Die Garnison zerschlagen: Welle %s von %s",
