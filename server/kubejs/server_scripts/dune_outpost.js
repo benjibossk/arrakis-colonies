@@ -126,10 +126,12 @@ function outpostPlace(s, p) {
   if (!frontClear(points, x, z)) return no('close', 250)
   // the ground of an operation just won is already fortified
   const won = !!site && !!st.front && st.front.state == 'won' && st.front.house == house && frontFar(p, site.x, site.z) <= 80
+    || typeof drdFortified == 'function' && drdFortified(s, p, x, z)   // a fort taken in a raid, dune_raid_six.js
   const price = won ? 0 : OUTPOST_SHEETS, kind = outpostKind(p, house)
   if (dvCount(p, FRONT_NEEDS.sheet.item) < price) return no('sheets', price)
   if (!kind) return no('no_order')
   const o = outpostAdd(d, house, { x: x + 2, z: z + 2 }, frontId(p), st.day)
+  if (typeof drdHeld == 'function') drdHeld(s, o, p)
   if (price) dvTake(p, FRONT_NEEDS.sheet.item, price)
   dvTake(p, 'dune:muster_' + kind, 1)
   outpostEnlist(o, FRONT_SQUADS[kind].slice())

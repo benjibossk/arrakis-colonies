@@ -5,9 +5,12 @@ const DRD_NEW = {   // the texts of this file; the others are the older ones of 
   step: ['words', 'chest', 'key', 'cell', 'seize', 'fire'], how: ['words', 'chest', 'key', 'cell', 'seize', 'fire'],
   lost: ['emptied', 'moved', 'shut', 'doused', 'killed']
 }
-const drdText = (what, id) => ((DRD_NEW[what] || []).indexOf(id) >= 0 ? 'tr_raid.' : 'raid.') + what + '.' + id
+// the gun's texts are rs6.* (dune_raid_plan.js)
+const DRD_SIX = { step: ['charge'], how: ['charge'], lost: ['spiked'] }
+const drdText = (what, id) => ((DRD_SIX[what] || []).indexOf(id) >= 0 ? 'rs6.' : (DRD_NEW[what] || []).indexOf(id) >= 0 ? 'tr_raid.' : 'raid.') + what + '.' + id
+const drdAimName = id => (id == 'gun' ? 'rs6.aim.' : 'tr_raid.aim.') + id
 // What an aim says when it is won, lost or in hand: the older texts speak of the orders
-const drdAimText = (run, what, old) => run.id == 'orders' ? 'raid.' + old : 'tr_raid.' + what + '.' + run.id
+const drdAimText = (run, what, old) => run.id == 'orders' ? 'raid.' + old : (run.id == 'gun' ? 'rs6.' : 'tr_raid.') + what + '.' + run.id
 const drdNoteText = (run, fiche) => fiche.note ? 'tr_raid.note.' + fiche.note
   : run.id != 'orders' && (fiche.id == 'back' || fiche.id == 'officer') || fiche.id == 'court' || fiche.id == 'feeder' || fiche.id == 'listener'
     ? 'tr_raid.note.' + fiche.id : 'raid.note.' + fiche.id
@@ -26,6 +29,7 @@ function drdPrepare(s, data) {
   if (run.sealed) place.seal[run.sealed].forEach(c => drdPut(s, drdSpot(site, c), 'minecraft:iron_bars[east=true,west=true]'))
   if (run.id == 'free') place.cells.forEach(c => drdPut(s, drdSpot(site, c.at), 'minecraft:iron_trapdoor'))
   if (run.id == 'store') place.piles.forEach((c, i) => drdPile(s, data, i))
+  if (run.id == 'gun') drdGunBuild(s, data)   // dune_raid_six.js
 }
 function drdPile(s, data, i) {
   const at = drdSpot(data.site, drdPlaceOf(data.run).piles[i]), look = DRD_PILE[data.run.store.piles[i]] || ['minecraft:air', 'minecraft:air']
@@ -37,6 +41,7 @@ function drdKept(data, b) {
   if (place.caches.some(c => drdSame(b, drdSpot(site, c.at)))) return true
   if (run.id == 'steal') return drdSame(b, drdSpot(site, place.vault))
   if (run.id == 'free') return place.cells.some(c => drdSame(b, drdSpot(site, c.at)))
+  if (run.id == 'gun') return place.gun.parts.concat(place.gun.body).some(c => drdSame(b, drdSpot(site, c)))
   return run.id == 'store' && drdPileAt(data, b) >= 0
 }
 function drdPileAt(data, b) {
@@ -80,12 +85,14 @@ function drdTouch(s, data, p, b) {
     place.cells.forEach((c, i) => { if (drdSame(b, drdSpot(site, c.at))) cell = i })
     if (cell < 0) return false
     drdPart(run, p.username)
+    if (drdDecoyHatch(s, data, p, b, cell)) return true   // dune_raid_six.js
     let out = drdHatch(run, cell)
     soundAt(b.level, b.x, b.y, b.z, out == 'ok' ? 'minecraft:block.iron_trapdoor.open' : 'minecraft:block.iron_trapdoor.close', 'block', 1, 0.8)
     if (out == 'ok') {
       drdPut(s, drdSpot(site, place.cells[cell].at), 'minecraft:iron_trapdoor[open=true]')
       run.at = drdSpot(site, place.cells[cell].front)
       drdGot(s, data, p)
+      if (run.decoy != null) run.wait = true   // he waits to be taken, like the other one
     } else p.tell(TR('tr_raid.hatch.' + out).color(out == 'empty' ? 'red' : 'yellow'))
     if (out == 'empty' || out == 'ok' && run.habit == 'wary') drdDisturb(s, data, b)
     drdSave(s)
@@ -301,6 +308,7 @@ function drdPlan(data) {
 function drdPrize(s, data, run, names) {
   const prize = DRD_RAIDS[run.id].prize
   const here = names.map(name => playerNamed(s, name)).filter(p => !!p)
+  if (prize == 'nogun') drdGunPrize(s, data, here)   // dune_raid_six.js
   if (prize == 'known' || prize == 'short') {
     data.boon = {}
     data.boon[prize] = true
