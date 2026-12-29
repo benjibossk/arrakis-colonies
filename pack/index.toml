@@ -20242,7 +20242,7 @@ hash = "b2a4c641483888bc5c543c978ed2ad534e81a9037b5f851ab358cf0e56e65633"
 
 [[files]]
 file = "kubejs/server_scripts/dune_chk.js"
-hash = "b6891583ba4d0cb8907bee27b40928e69bed98012be162029c7c9add1852a6e1"
+hash = "84b5d000ba7e0e348e2595a0852565a26719013221e86eadeee55d6db8b506c7"
 
 [[files]]
 file = "kubejs/server_scripts/dune_choam.js"
@@ -20834,7 +20834,7 @@ hash = "b766cc3cdf3f71f5c16a13788205a47a2857c0ec5cfdaa53a3494d46912b64b9"
 
 [[files]]
 file = "kubejs/server_scripts/dune_oldschools.js"
-hash = "084362d451c27e4a24c1b758ada047222384040c9d1727ef6d465cdbf71a2a2b"
+hash = "1975025cb6f8248b41b3656c46009cf9f8f33d130d4e014b327eb3bf6818e820"
 
 [[files]]
 file = "kubejs/server_scripts/dune_ops.js"
@@ -21011,6 +21011,10 @@ hash = "b78bf8b77ff5d70723626ffc273b54164a62142a82c8006324b942b78f86d0e1"
 [[files]]
 file = "kubejs/server_scripts/dune_recipes.js"
 hash = "28234393f01948b0048125ee36937227cff2a3cb4db6e24c1fde1abcbb981af5"
+
+[[files]]
+file = "kubejs/server_scripts/dune_residents.js"
+hash = "141b9a7a52923d73984d68a2b00f89cb567e4d8c574c0ba6e4ac7084a419c07a"
 
 [[files]]
 file = "kubejs/server_scripts/dune_roster.js"

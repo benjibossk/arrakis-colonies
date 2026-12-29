@@ -72,9 +72,7 @@ function chkWake(s, p) {
   }
   if (held) return
   CHK_WHO.forEach(who => {
-    s.runCommandSilent(`${at}chk_${who}] at @s run summon dune_creatures:atreides_trooper ~ ~ ~ {Tags:["chk_npc","chk_who_${who}"],PersistenceRequired:1b,` +
-      `CustomName:'{"translate":"dune.chk.who.${who}","insertion":"dune:pnj/chk${who}"}'}`)
-    s.runCommandSilent(`${at}chk_${who}] at @s run kill @s`)
+    resWake(s, `${at}chk_${who}`, 'atreides_trooper', `"chk_npc","chk_who_${who}"`, `{"translate":"dune.chk.who.${who}","insertion":"dune:pnj/chk${who}"}`)
   })
 }
 
