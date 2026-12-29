@@ -103,6 +103,7 @@ function opsPlaces(s, p, run) {
     let def = OPS_PLACES[name], port = DV_PLANETS[def.planet]
     if (def.from) set(def.from)
     let from = places[def.from] || (def.planet == 'arrakis' ? post : port)
+    if (typeof wplPlace == 'function' && wplPlace(s, places, name, from, run, port.dim)) return // dune_wikiplaces.js
     if (def.find) places[name] = opsFind(s, def.find, from.x, from.z, port.dim)
     // without a stand-in, a building too far for the roads of its missions gives way to a point drawn near
     if (def.within && !def.or && places[name] && Math.hypot(places[name].x - from.x, places[name].z - from.z) > def.within) places[name] = null
@@ -284,7 +285,7 @@ function opsLantern(s, run, at) {
 function opsScene(s, run, at, name) {
   if (at.scene == name) return
   at.scene = name
-  const x = at.x - 6, z = at.z - 2
+  const x = at.cart ? at.cart[0] : at.x - 6, z = at.cart ? at.cart[1] : at.z - 2
   let y = -999
   for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j += 2) y = Math.max(y, opsHigh(s, at, x + i, z + j))
   OPS_SCENES[name].forEach(b => opsPut(s, run, at.dim, x + b[0], y + b[1], z + b[2], b[3].split('[')[0], b[3].indexOf('[') < 0 ? '' : b[3].slice(b[3].indexOf('['))))
@@ -335,10 +336,10 @@ function opsCaches(s, run, step, at) {
   opsClearMarks(s, run)
   run.caches = { step: step.id, dim: at.dim, at: [] }
   for (let i = 0; i < opsMarkCount(run, step); i++) {
-    let spot = null
-    if (step.spread) {
+    let spot = typeof wplSpot == 'function' ? wplSpot(at, run.caches.at) : null // dune_wikiplaces.js
+    if (!spot && step.spread) {
       spot = opsSpot(s, at, step.spread, run.caches.at)
-    } else {
+    } else if (!spot) {
       let o = step.kind == 'carry' ? [(i % 4) * 2, Math.floor(i / 4) * -2] : [[0, 0], [5, 2], [-3, 5]][i % 3]
       spot = [at.x + o[0], opsHigh(s, at, at.x + o[0], at.z + o[1]), at.z + o[1]]
     }

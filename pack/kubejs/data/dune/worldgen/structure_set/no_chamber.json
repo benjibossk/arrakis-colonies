@@ -1,0 +1,141 @@
+{
+ "structures": [
+  {
+   "structure": "dune:no_chamber",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "dune_creatures:clear_of",
+  "spacing": 48,
+  "separation": 22,
+  "salt": 51098,
+  "clear_of": [
+   {
+    "set": "dune:alia_temple",
+    "chunks": 8
+   },
+   {
+    "set": "dune:arrakeen",
+    "chunks": 8
+   },
+   {
+    "set": "dune:arrakis_sites",
+    "chunks": 7
+   },
+   {
+    "set": "dune:bks_citadel",
+    "chunks": 7
+   },
+   {
+    "set": "dune:bks_goygoa",
+    "chunks": 7
+   },
+   {
+    "set": "dune:bks_shuloch",
+    "chunks": 7
+   },
+   {
+    "set": "dune:carryall_drop",
+    "chunks": 7
+   },
+   {
+    "set": "dune:carthag",
+    "chunks": 8
+   },
+   {
+    "set": "dune:crashed_ornithopter",
+    "chunks": 7
+   },
+   {
+    "set": "dune:fremen_ruins",
+    "chunks": 7
+   },
+   {
+    "set": "dune:fremen_village",
+    "chunks": 7
+   },
+   {
+    "set": "dune:guild_house",
+    "chunks": 7
+   },
+   {
+    "set": "dune:harvester_harkonnen",
+    "chunks": 7
+   },
+   {
+    "set": "dune:harvester_smugglers",
+    "chunks": 7
+   },
+   {
+    "set": "dune:harvester_wreck",
+    "chunks": 7
+   },
+   {
+    "set": "dune:imperial_keep",
+    "chunks": 8
+   },
+   {
+    "set": "dune:onn_square",
+    "chunks": 7
+   },
+   {
+    "set": "dune:qanat_ring",
+    "chunks": 7
+   },
+   {
+    "set": "dune:sietch_cistern",
+    "chunks": 7
+   },
+   {
+    "set": "dune:sietch_jacurutu",
+    "chunks": 7
+   },
+   {
+    "set": "dune:sietch_tabr",
+    "chunks": 7
+   },
+   {
+    "set": "dune:skull_tomb",
+    "chunks": 7
+   },
+   {
+    "set": "dune:smugglers_hollow",
+    "chunks": 7
+   },
+   {
+    "set": "dune:terraformer",
+    "chunks": 7
+   },
+   {
+    "set": "dune:thopter_landing",
+    "chunks": 7
+   },
+   {
+    "set": "dune:tleilax_lab",
+    "chunks": 7
+   },
+   {
+    "set": "dune:veterans_district",
+    "chunks": 8
+   },
+   {
+    "set": "cataclysm:cursed_pyramid",
+    "chunks": 10
+   }
+  ],
+  "ground": {
+   "radius": 10,
+   "max_rise": 2,
+   "min_y": -64,
+   "footprint": {
+    "width": 20,
+    "depth": 20,
+    "x1": 0,
+    "z1": 0,
+    "x2": 19,
+    "z2": 19
+   }
+  }
+ }
+}

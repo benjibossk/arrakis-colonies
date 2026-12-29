@@ -180,6 +180,46 @@
     ]
    },
    {
+    "set": "dune:no_chamber",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     19,
+     19
+    ]
+   },
+   {
+    "set": "dune:onn_square",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     46,
+     79
+    ]
+   },
+   {
+    "set": "dune:qanat_ring",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     25,
+     25
+    ]
+   },
+   {
+    "set": "dune:sietch_cistern",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     30,
+     33
+    ]
+   },
+   {
     "set": "dune:sietch_jacurutu",
     "chunks": 2,
     "box": [
@@ -197,6 +237,16 @@
      0,
      67,
      82
+    ]
+   },
+   {
+    "set": "dune:skull_tomb",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     18,
+     18
     ]
    },
    {
@@ -237,6 +287,16 @@
      0,
      32,
      27
+    ]
+   },
+   {
+    "set": "dune:troop_carrier",
+    "chunks": 2,
+    "box": [
+     0,
+     0,
+     26,
+     28
     ]
    },
    {
