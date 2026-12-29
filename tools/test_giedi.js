@@ -4,12 +4,12 @@ const assert = require('assert'), vm = require('vm')
 const { makeWorld, boot, player, seconds, restart, read, GROUND } = require('./fake_game.js')
 const FILES = ['dune_giedi.js', 'dune_giedi_engine.js']   // the game loads them in this order (file names)
 const NAMES = ['GDI', 'GDI_ORDER', 'GDI_DISTRICTS', 'GDI_GROUPS', 'GDI_TARGETS', 'GDI_DEALS', 'GDI_SAPLINGS', 'GDI_GROUND_BLOCK', 'gdiSurvey', 'gdiSolve', 'gdiMachine', 'gdiShortest',
-  'gdiTurn', 'gdiControls', 'gdiPlanting', 'gdiPermutations', 'gdiHolds', 'gdiLayout', 'gdiForest', 'gdiCut', 'gdiNeeds', 'gdiGuards', 'gdiForests', 'gdiLoad', 'gdiVeterans', 'gdiPlantLeft', 'gdiShelter']
+  'gdiTurn', 'gdiControls', 'gdiPlanting', 'gdiPermutations', 'gdiHolds', 'gdiLayout', 'gdiForest', 'gdiCut', 'gdiNeeds', 'gdiGuards', 'gdiForests', 'gdiLoad', 'gdiRefuse', 'gdiVeterans', 'gdiPlantLeft', 'gdiShelter']
 
 // ---------- the rules ----------
 function rules() {
   const box = vm.createContext({})
-  vm.runInContext(read('dune_giedi_engine.js') + `;this.g = { ${NAMES.slice(0, -4).concat(['gdiForests']).join(', ')} }`, box)
+  vm.runInContext(read('dune_giedi_engine.js') + `;this.g = { ${NAMES.slice(0, -5).concat(['gdiForests']).join(', ')} }`, box)
   const g = box.g
   let slow = 0
   g.GDI_ORDER.forEach(key => {
@@ -161,6 +161,9 @@ function play(defect, districts) {
       w.claimed = true; cmd(a, 'survey ' + key); assert.ok(a.told.indexOf('gdi.no.claimed') >= 0 && !D(key)); w.claimed = false
       put(cx, GROUND - 1, cz, 'minecraft:oak_planks')
       cmd(a, 'survey ' + key); assert.ok(a.told.indexOf('gdi.no.built') >= 0 && !D(key), 'not on what somebody built')
+      // the plains of Giedi Prime are concrete powder: natural ground
+      put(cx, GROUND - 1, cz, 'minecraft:gray_concrete_powder')
+      assert.strictEqual(g.gdiRefuse(s, g.gdiLoad(s), key, GIEDI, cx, cz), null, 'on the powder of the plains')
       delete w.blocks[k3(cx, GROUND - 1, cz)]
     }
     cmd(a, 'survey ' + key)

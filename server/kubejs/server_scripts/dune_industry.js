@@ -5,7 +5,7 @@
 
 const IColonyManagerInd = Java.loadClass('com.minecolonies.api.colony.IColonyManager')
 const IND_KINDS = ['stravidium', 'creosote', 'vine']
-const IND_GROUND = /sand|stone|gravel|dirt|grass_block|terracotta|basalt|tuff|andesite|granite|diorite|podzol|deepslate/
+const IND_GROUND = /sand|stone|gravel|dirt|grass_block|terracotta|basalt|tuff|andesite|granite|diorite|podzol|deepslate|concrete_powder/
 // where the six blocks of a place may stand, from its middle: the first six that fit are taken
 const IND_SPOTS = [[0, 0], [4, 2], [-3, 4], [2, -4], [-4, -2], [6, -1], [-1, 7], [-7, 1], [3, 6], [1, -7], [7, 4], [-6, 5], [-5, -6], [5, -6], [8, 0], [0, 9]]
 // keys: our blocks, rebuilt after each save; work: a place to build or a block to take back (null: not known yet)

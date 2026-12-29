@@ -6,11 +6,12 @@
 const GDI_SESSION = 'gdi' + Math.floor(Math.random() * 1e9)
 const GDI_DIM = 'dune:giedi_prime'
 const GDI_FREE = ['minecraft:air', 'minecraft:cave_air', 'minecraft:short_grass', 'minecraft:dead_bush', 'minecraft:fern']
-const GDI_NATURAL = /(sand|stone|dirt|grass_block|gravel|netherrack|basalt|blackstone|deepslate|terracotta|tuff|andesite|diorite|granite|calcite|mud|clay|ash|regolith|rock|soil|snow|ice)$/
+// the plains of Giedi Prime are grey and black concrete powder (tools/gen_planets.py)
+const GDI_NATURAL = /(sand|stone|dirt|grass_block|gravel|netherrack|basalt|blackstone|deepslate|terracotta|tuff|andesite|diorite|granite|calcite|mud|clay|ash|regolith|rock|soil|snow|ice|concrete_powder)$/
 // ground that was there before: not counted as the walls of a shelter
 const GDI_EARTH = /(:|_)(sand|stone|dirt|grass_block|gravel|deepslate)$/
 const GDI_SOIL = ['minecraft:dirt', 'minecraft:grass_block', 'minecraft:coarse_dirt', 'minecraft:rooted_dirt']
-const gdiMem = { keys: null, warned: 0 }
+const gdiMem = { keys: null, live: null, warned: 0 }
 
 // ---------- the save ----------
 function gdiLoad(s) {
@@ -21,6 +22,7 @@ function gdiLoad(s) {
 function gdiSave(s, st) {
   longSave(s.persistentData, 'dune_giedi', JSON.stringify(st))
   gdiMem.keys = null
+  gdiMem.live = null
 }
 const gdiKey = (x, y, z) => x + ',' + y + ',' + z
 // which of our blocks stands where: key -> { d: district, what, i }
@@ -571,7 +573,8 @@ function gdiVeterans(s) { return gdiEra(s) >= 5 && gdiForests(gdiLoad(s).d).leng
 // ---------- the clock ----------
 function gdiSecond(s) {
   if (!String(s.persistentData.getString('dune_giedi') || '')) return
-  let st = gdiLoad(s), moved = false, tick = s.tickCount, cleaned = 0
+  // the state can pass 300 KB: the clock keeps the one it read until somebody saves another
+  let st = gdiMem.live || gdiLoad(s), moved = false, tick = s.tickCount, cleaned = 0
   if (st.trash.length) { cleaned = gdiClean(s, st); moved = true }
   let five = Math.floor(tick / 20) % 5 == 0
   Object.keys(st.d).forEach(key => {
@@ -616,11 +619,13 @@ function gdiSecond(s) {
     }
   })
   if (moved) gdiSave(s, st)
+  gdiMem.live = st
 }
 
 ServerEvents.tick(e => {
   if (e.server.tickCount % 20 != 11) return
   try { gdiSecond(e.server) } catch (err) {
+    gdiMem.live = null
     if (gdiMem.warned++ < 3) console.error('[dune] giedi: ' + err)
   }
 })
