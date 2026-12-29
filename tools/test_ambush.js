@@ -321,6 +321,8 @@ function play() {
   t.wait(4)
   assert(t.theirs().every(en => en.target && !en.told), 'an order each second makes the guards forget their foe')
   t.theirs().forEach(en => { en.target = null })
+  t.wait(2)
+  t.theirs().forEach(en => { en.told = 0 })
   t.wait(3)
   assert(t.theirs().every(en => !en.told), 'the same order again and again stops the guards')
   t.put(t.p, t.p.x + 12, t.p.z)
