@@ -15621,12 +15621,48 @@ file = "kubejs/assets/minecraft/blockstates/dead_bush.json"
 hash = "7e0a7c4783c5840800f511c933b18dbd49c459039a20139656d3dc677663a065"
 
 [[files]]
+file = "kubejs/assets/minecraft/lang/de_de.json"
+hash = "776eddb9ca92b7d4cb6c9a46dd1f22966e719182a1fca0325ca784a99e6fd33a"
+
+[[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"
-hash = "d0a7b012646bca7f777d3441da22c26a58f8dd1b1253b575a48ba42a8b4831d5"
+hash = "dc9c5bb3a6eccdc2cc584a18915a95210e141586476bd2fa52d3b50eca7fcada"
+
+[[files]]
+file = "kubejs/assets/minecraft/lang/es_es.json"
+hash = "260ae3bd2a42602e1d5ef412ddb0b80428de4bb8ce0fe0ca207b0edf90156015"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/fr_fr.json"
-hash = "2ef7cf1797902c538ddb15d5c720a31b9218f67957e00eaaf68eb993caa6dcf1"
+hash = "7cbb8888f8879cb98a8f55d3df54eec6f855106bd3381c20be8f2e86e2d059d5"
+
+[[files]]
+file = "kubejs/assets/minecraft/lang/it_it.json"
+hash = "18bc56487e94e64fdcd781ba83826ac0b02659bc8484405f79ee3f299bf63711"
+
+[[files]]
+file = "kubejs/assets/minecraft/lang/ja_jp.json"
+hash = "80062854e08b9fb24483a9209933c12914fd1136626c21fb1da5217af464b3e4"
+
+[[files]]
+file = "kubejs/assets/minecraft/lang/ko_kr.json"
+hash = "148e41911ae8729ddf833552ecc5e67ddcae060353fda908694bfbc9e74b70e8"
+
+[[files]]
+file = "kubejs/assets/minecraft/lang/pl_pl.json"
+hash = "ddf43a7f3cee3d5712e2eaaa96a6067b19a7e8e16855e92eb5f7d0088a7697bf"
+
+[[files]]
+file = "kubejs/assets/minecraft/lang/pt_br.json"
+hash = "925caff2bda818332f1724842ef5e2e2e711c6acf90bf359d4c452f2d7260176"
+
+[[files]]
+file = "kubejs/assets/minecraft/lang/ru_ru.json"
+hash = "920b8b9dda67abc2f7773af175524c32bf7e10d9ac0d0688cb9bce5841320481"
+
+[[files]]
+file = "kubejs/assets/minecraft/lang/zh_cn.json"
+hash = "af9e86c25928da11d7ececa2035cc5d2ed29c3af9ae051425e0f5349c2a7a784"
 
 [[files]]
 file = "kubejs/assets/minecraft/models/item/crossbow.json"
@@ -16722,7 +16758,7 @@ hash = "c95d56e7c799832e5ed7bc9e66edaca1cc3bb1b56f9fde029803703e446d9cc0"
 
 [[files]]
 file = "kubejs/data/dune/structure/arrakeen.nbt"
-hash = "8bed5a143aa60f81ad2448b076a0642aa073041da566a385724294b3f4a4959b"
+hash = "04ac6191b5f81207714a8957a4cba5f0f340c0a3b43f18d4312f94cda98d4fe2"
 
 [[files]]
 file = "kubejs/data/dune/structure/bks_citadel.nbt"
