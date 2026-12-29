@@ -149,9 +149,14 @@ def arrakis_density():
     others = dens('min', argument1=far((-.15, .35), (-.15, .55)), argument2=far((.35, 1.25), (0, 1.15)))  # erg, deep desert
     salt = flat(gate(add(others, mul(-1, far((-.65, .05), (.45, 1.15)))), -.04, 25))
     dunes = mul(add(1, mul(-1, salt)), add(add(great, low), swell))
-    height = add(add(mul(3, massif), dunes), wall)
+    # a few lone pitons out of the plain: the top of a small noise, away from the salt, the rock and the great dunes
+    apart = add(far((-.65, .05), (.45, 1.15)), mul(-1, others))    # how much farther the salt flats are than the sand
+    bare = mul(mul(gate(apart, .06, 25), add(1, mul(-1, sea))), add(1, mul(-1, rough)))
+    spike = dens('shifted_noise', noise=MC + 'clay_bands_offset', xz_scale=3.5, y_scale=0.0, shift_x=4096, shift_y=0, shift_z=0)
+    piton = flat(mul(bare, clamp(mul(7, add(spike, -.79)), 0, 1)))
+    height = add(add(mul(3, massif), dunes), add(wall, mul(.9, piton)))
     ramp = dens('y_clamped_gradient', from_y=40, to_y=240, from_value=1.32, to_value=-3.48)
-    return dens('interpolated', argument=add(ramp, add(height, mul(rough, MC + 'overworld/base_3d_noise'))))
+    return dens('interpolated', argument=add(ramp, add(height, mul(add(rough, mul(.25, piton)), MC + 'overworld/base_3d_noise'))))
 
 def under(x, at, k): return gate(mul(-1, x), -at, k)
 def ground(level, height, rough):
