@@ -8926,7 +8926,7 @@
   "dune.arb.option.blame": "l'incendie vient de : %s",
   "dune.arb.named": "%s est nommé arbitre entre la %s et la %s.",
   "dune.arb.joined": "%s rejoint l'enquête.",
-  "dune.arb.no.sand": "Placez-vous sur du sable libre d'Arrakis, loin de toute base.",
+  "dune.arb.no.sand": "Pas de place ici : il faut environ 20 blocs sur 20 de sable nu à ciel ouvert, sans roche ni construction, loin de toute base.",
   "dune.arb.no.steep": "Les dunes sont trop raides ici. Gagnez un sable plus plat.",
   "dune.arb.no.town": "Ce terrain est à quelqu'un. Éloignez-vous des colonies et des terres réclamées.",
   "dune.arb.no.taken": "Une autre enquête se tient ici. Allez plus loin.",

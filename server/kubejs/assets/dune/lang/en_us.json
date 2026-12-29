@@ -8926,7 +8926,7 @@
   "dune.arb.option.blame": "the fire was set by: %s",
   "dune.arb.named": "%s is named arbiter between %s and %s.",
   "dune.arb.joined": "%s joins the inquiry.",
-  "dune.arb.no.sand": "Stand on open, free sand on Arrakis, away from any base.",
+  "dune.arb.no.sand": "No room here: this needs some 20 by 20 blocks of bare sand under the open sky, with no rock or building, away from any base.",
   "dune.arb.no.steep": "The dunes are too steep here. Walk to flatter sand.",
   "dune.arb.no.town": "This ground belongs to someone. Go farther from colonies and claims.",
   "dune.arb.no.taken": "Another inquiry is held here. Walk farther.",

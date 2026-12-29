@@ -8926,7 +8926,7 @@
   "dune.arb.option.blame": "纵火者：%s",
   "dune.arb.named": "%s被任命为%s与%s之间的仲裁者。",
   "dune.arb.joined": "%s加入了调查。",
-  "dune.arb.no.sand": "请站在远离任何基地的厄拉科斯开阔沙地上。",
+  "dune.arb.no.sand": "这里地方不够：需要一块约20×20格的露天裸沙地，没有岩石和建筑，并远离任何基地。",
   "dune.arb.no.steep": "此处沙丘太陡，请到平坦些的沙地。",
   "dune.arb.no.town": "此地有主。请远离殖民地和已圈占的土地。",
   "dune.arb.no.taken": "这里另有一桩调查，请走远些。",

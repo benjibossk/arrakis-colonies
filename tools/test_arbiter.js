@@ -356,6 +356,12 @@ test('an affair left for a week is given up, and taken back when its chunk is th
   assert.deepEqual([data(game).trash, field(game), npcs(game)], [[], [], []])
   clean(game)
 })
+test('the refusal of the ground says how much sand is needed, in the 11 languages', () => {
+  const dir = require('path').join(__dirname, '../server/kubejs/assets/dune/lang')
+  const files = require('fs').readdirSync(dir).filter(f => /\.json$/.test(f))
+  assert.equal(files.length, 11)
+  files.forEach(f => assert(/20\D+20/.test(JSON.parse(require('fs').readFileSync(require('path').join(dir, f), 'utf8'))['dune.arb.no.sand']), f))
+})
 test('the ground: sand only, not claimed, not over another affair', () => {
   const game = start(62, ['ann', 'bob']), [a, b] = game.P
   a.team = b.team = undefined
