@@ -254,6 +254,12 @@ const scenarios = {
     assert.strictEqual(t.state().run.b.companies.find(c => c.id == id).owner, 'id-ana')
     t.run(10)
     assert.ok(G.tagged(t.w, 'dfl_follow').length > 0, 'the company walks with its player')
+    t.api.g.fallCommand(t.api.s, p, id, 'hold', 0)
+    t.run(3)
+    assert.strictEqual(G.tagged(t.w, 'dfl_follow').length, 0, 'told to hold, nobody still follows')
+    t.api.g.fallCommand(t.api.s, p, id, 'follow', 1)
+    t.run(10)
+    assert.ok(G.tagged(t.w, 'dfl_follow').length > 0, 'and again')
     p.items = { 'dune:crysknife': 1 }
     p.x = 40
     p.hp = 0
@@ -265,6 +271,7 @@ const scenarios = {
     assert.ok(!inBattle(p) && p.x == 1000)
     assert.strictEqual(t.state().run.b.companies.find(c => c.id == id).order, 'hold', 'its orders are dropped')
     t.run(30)
+    assert.strictEqual(G.tagged(t.w, 'dfl_follow').length, 0, 'nobody follows who left')
     assert.ok(!inBattle(p) && inBattle(q))
     t.end()
     clean(t, 'two')
@@ -370,6 +377,7 @@ const DEFECTS = [
   ['soldiers of before the restart kept', "if (tags.contains(FALL_SESSION) != true) { en.discard(); return }", ""],
   ['no limit of soldiers', "share = total > limit - taken ? (limit - taken) / total : 1", "share = 1"],
   ['the followers are not seen', "followers.forEach(w => w.need = Math.min(w.n, mine))", "followers.forEach(w => w.need = 0)"],
+  ['former followers left in no group', "all = fallRejoin(b, fallScan(s))", "all = fallScan(s)"],
   ['a skip that shows nothing', "fallEvents(s, x, fallSecond(x.run.b))", "fallSecond(x.run.b)"],
   ['the battle runs with nobody', "  if (!here.length) {\n    fallLeft(b)", "  if (false) {\n    fallLeft(b)"],
   ['nobody sent back after a restart or an end', "      else fallBack(s, p, x)\n    } else", "    } else"],

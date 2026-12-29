@@ -12,6 +12,7 @@ const SGE_SLOPE = 8                  // the most the ground may rise from one en
 const SGE_BLOCKS = 1200, SGE_TALL = 16
 const SGE_FOES = 24, SGE_POSTS = 12, SGE_BASE = 10
 const SGE_PACE = 4                   // changes of a block in one second, at most, whatever the script is doing
+const SGE_GUARD = { health: 24, armor: 2 } // a hired guard: the health of a trooper, half his armour (Troop.java)
 const SGE_LEASE = 60, SGE_HIRE = 8   // solari
 const SGE_PAY = 100, SGE_PAY_AGAIN = 20
 const SGE_TIME = 300                 // seconds of one assault

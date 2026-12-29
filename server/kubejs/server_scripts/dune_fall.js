@@ -326,9 +326,26 @@ function fallScan(s) {
   })
   return out
 }
+// a company told to hold, or whose player left: its men go back to the line of their sector, or away with it
+function fallRejoin(b, all) {
+  return all.filter(r => {
+    if (!r.follow) return true
+    const id = battleTagged(r.en, 'ffol'), c = b.companies.filter(q => q.id == id)[0]
+    if (c && c.n > 0 && c.order == 'follow') return true
+    if (!c || c.n <= 0) { r.en.discard(); return false }
+    r.en.removeTag('dfl_follow')
+    r.en.removeTag('ffol' + id)
+    r.en.removeTag('fsec' + r.sec)
+    r.en.addTag('fsec' + c.sector)
+    r.follow = false
+    r.sec = c.sector
+    delete fallMem.posts['ours' + c.sector] // the line gets its order again, and they hear it
+    return true
+  })
+}
 // the real ones: a share of each sector, never above the limit; those who follow walk with their player
 function fallShow(s, x, limit) {
-  const b = x.run.b, here = fallHere(s), all = fallScan(s), mute = fallStorm(b)
+  const b = x.run.b, here = fallHere(s), all = fallRejoin(b, fallScan(s)), mute = fallStorm(b)
   const want = []
   Array.from([0, 1, 2]).forEach(i => {
     want.push({ key: 'ours' + i, ours: true, i: i, follow: false, n: b.sectors[i].lost ? 0 : b.companies.reduce((m, c) => m + (c.sector == i && c.order != 'follow' ? c.n : 0), 0) })

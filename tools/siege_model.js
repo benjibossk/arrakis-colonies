@@ -14,7 +14,7 @@ function play(E, low, opts) {
   const d = typeof opts.design == 'string' ? E.sgeDesign(opts.design, side) : opts.design
   const blocks = []
   d.cells.forEach(c => { for (let h = 0; h < c[2]; h++) blocks.push([c[0], low[E.sgeAt(c[0], c[1])] + h, c[1], 1]) })
-  const guards = d.posts.slice(0, opts.posts === undefined ? 12 : opts.posts).map((p, i) => ({ i: i, x: p[0] + 0.5, z: p[1] + 0.5, y: low[E.sgeAt(p[0], p[1])] + p[2], hp: 18, armor: 0, wait: rnd() * SHOT }))
+  const guards = d.posts.slice(0, opts.posts === undefined ? 12 : opts.posts).map((p, i) => ({ i: i, x: p[0] + 0.5, z: p[1] + 0.5, y: low[E.sgeAt(p[0], p[1])] + p[2], hp: E.SGE_GUARD.health, armor: E.SGE_GUARD.armor, wait: rnd() * SHOT }))
   let m = E.sgeMap(low, blocks), heart = E.sgeHeartOf(low)
   const walk0 = E.sgeField(m, heart, false), shut = !E.sgeMuster(walk0, side)
   const muster = shut ? null : E.sgeMuster(E.sgeHas(opts.doctrine, 'sappers') ? E.sgeField(m, heart, true) : walk0, side)
@@ -80,7 +80,7 @@ function play(E, low, opts) {
     // the troopers strike whoever stands on their level, close by
     men.filter(a => !a.gun && a.hp > 0).forEach(a => {
       let g = guards.find(q => q.hp > 0 && Math.abs(q.y - a.y) < 1.5 && Math.hypot(q.x - a.x, q.z - a.z) < (a.in ? 8 : 2.5))
-      if (g) g.hp -= BLADE
+      if (g) g.hp -= BLADE * (1 - g.armor * 0.04)
     })
     run.dead += men.filter(a => a.hp <= 0).length
     men = men.filter(a => a.hp > 0)
