@@ -8316,6 +8316,7 @@
   "dune.sge.heart": "Protégez le milieu, marqué en vert. Il tombe s'ils y sont plus nombreux que vous pendant %s secondes au total. Laissez une entrée haute de deux blocs.",
   "dune.sge.state": "Blocs : %1$s sur %2$s. Gardes : %3$s sur %4$s.",
   "dune.sge.whose": "Ce terrain est tenu par %s. Vous pouvez y bâtir et y combattre.",
+  "dune.sge.guard": "Garde engagé",
   "dune.sge.post": "Un garde se tiendra ici pendant l'assaut : %1$s sur %2$s.",
   "dune.sge.unpost": "Le garde est renvoyé : %1$s sur %2$s.",
   "dune.sge.begins": "L'assaut commence : %1$s ennemis, %2$s, de ce côté : %3$s.",

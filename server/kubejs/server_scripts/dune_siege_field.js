@@ -77,7 +77,7 @@ function sgeEnter(s, st, live, list) {
         sgeSummon(s, st, q.man.type, { x: Math.floor(q.man.x), y: q.man.y, z: Math.floor(q.man.z) }, 'theirs', q.man.id, '')
         live.men.push(q.man)
       } else {
-        sgeSummon(s, st, 'brigand_rifleman', { x: q.post[0], y: q.post[1], z: q.post[2] }, 'ours', 'g' + q.i, ',attributes:[{id:"minecraft:generic.movement_speed",base:0.0d}]')
+        sgeSummon(s, st, 'brigand_rifleman', { x: q.post[0], y: q.post[1], z: q.post[2] }, 'ours', 'g' + q.i, `,CustomName:'${TJ('sge.guard', 'gold')}',attributes:[{id:"minecraft:generic.movement_speed",base:0.0d}]`)
         live.guards.push({ k: 'g' + q.i, i: q.i })
       }
     })

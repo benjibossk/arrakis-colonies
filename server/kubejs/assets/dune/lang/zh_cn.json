@@ -8316,6 +8316,7 @@
   "dune.sge.heart": "守住绿色标记的中央。敌人在那里的人数多于你们的时间累计达到%s秒就会失守。留出一个两格高的入口。",
   "dune.sge.state": "方块：%1$s / %2$s。守卫：%3$s / %4$s。",
   "dune.sge.whose": "这块地由%s租下。你可以在那里建造和战斗。",
+  "dune.sge.guard": "雇佣的守卫",
   "dune.sge.post": "进攻期间会有守卫站在这里：%1$s / %2$s。",
   "dune.sge.unpost": "守卫已遣散：%1$s / %2$s。",
   "dune.sge.begins": "进攻开始：敌人%1$s名，%2$s，来自：%3$s。",

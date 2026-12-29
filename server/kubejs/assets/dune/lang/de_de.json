@@ -8316,6 +8316,7 @@
   "dune.sge.heart": "Schützt die grün markierte Mitte. Sie fällt, sobald sie dort insgesamt %s Sekunden lang in der Überzahl waren. Lasst einen Eingang, zwei Blöcke hoch.",
   "dune.sge.state": "Blöcke: %1$s von %2$s. Wachen: %3$s von %4$s.",
   "dune.sge.whose": "Dieses Feld hält %s. Ihr dürft dort bauen und kämpfen.",
+  "dune.sge.guard": "Angeheuerte Wache",
   "dune.sge.post": "Hier steht beim Angriff eine Wache: %1$s von %2$s.",
   "dune.sge.unpost": "Die Wache ist entlassen: %1$s von %2$s.",
   "dune.sge.begins": "Der Angriff beginnt: %1$s Feinde, %2$s, aus dieser Richtung: %3$s.",

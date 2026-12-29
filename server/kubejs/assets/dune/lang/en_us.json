@@ -8316,6 +8316,7 @@
   "dune.sge.heart": "Protect the middle, marked in green. It falls once they have outnumbered you there for %s seconds in all. Leave a way in, two blocks high.",
   "dune.sge.state": "Blocks: %1$s of %2$s. Guards: %3$s of %4$s.",
   "dune.sge.whose": "This plot is held by %s. You may build and fight there.",
+  "dune.sge.guard": "Hired guard",
   "dune.sge.post": "A guard will stand here during the assault: %1$s of %2$s.",
   "dune.sge.unpost": "The guard is dismissed: %1$s of %2$s.",
   "dune.sge.begins": "The assault begins: %1$s enemies, %2$s, from this side: %3$s.",

@@ -8316,6 +8316,7 @@
   "dune.sge.heart": "Proteja o centro, marcado em verde. Ele cai quando eles estiverem em maior número ali por %s segundos no total. Deixe uma entrada de dois blocos de altura.",
   "dune.sge.state": "Blocos: %1$s de %2$s. Guardas: %3$s de %4$s.",
   "dune.sge.whose": "Este terreno é de %s. Você pode construir e lutar nele.",
+  "dune.sge.guard": "Guarda contratado",
   "dune.sge.post": "Um guarda ficará aqui durante o ataque: %1$s de %2$s.",
   "dune.sge.unpost": "O guarda foi dispensado: %1$s de %2$s.",
   "dune.sge.begins": "O ataque começa: %1$s inimigos, %2$s, por este lado: %3$s.",
