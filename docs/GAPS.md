@@ -66,7 +66,7 @@ Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colo
 | Quests | 2 | Chapter `cf_harkonnen`; faction reputation `rep_harkonnen` in `dune_factions.js` |
 | World | 2 | `giedi_prime` generates its own biomes, port, night patrols with a density cap; foundries (overseer, guards, loot) and outposts generate |
 | Vehicles, ships | 2 | Sandbike, buggy, ornithopter in House colours |
-| Voices, names | 2 | Names in `habitants_dune.py`; no voice lines |
+| Voices, names | 2 | Names in `habitants_dune.py`; spoken officer lines (`dune_npc_voice.js`), not yet heard in game |
 
 ### Missing according to the lore
 
@@ -78,7 +78,7 @@ Reference: L01 (seat Giedi Prime, Carthag, griffin / ram / abstract emblem, colo
 | 4 | Done: Slip-tip item (`dune_fence.js`) | L04 weapons table | Medium | 3D, DEV |
 | 5 | Done: 20 heads per outfit and sex, raiders included (`tools/tetes_dune.py`); Synoche guard, archer and officer included | ROADMAP Phase 6; user request | High | 2D |
 | 7 | Partly: the harvester structure can be assembled, still to be tested (`docs/SHIPS.md`) | L10 vehicles | Medium | 3D |
-| 8 | Voice lines | not in lore notes | Low | WRI |
+| 8 | Partly: spoken lines for a few named roles, the Harkonnen officer among them (`dune_npc_voice.js`), not yet heard in game | not in lore notes | Low | WRI |
 | 9 | Harkonnen colours settled (see contradictions) | L12 | High | WRI |
 
 ---
@@ -110,7 +110,7 @@ Reference: L01 (Caladan, hawk, green/black, bull's head), L02, L03 plates 08-10 
 | 2 | Partly: welcome on Caladan after the oath (`dune_homeworld.js`); players do not spawn there | VISION start worlds; L07 Caladan | High | MAP |
 | 4 | Done: guard mapping in `_regles.json` | L02 deduced scale | Medium | DEV, 3D |
 | 5 | Done: swordmaster school (`dune_schools.js`) and Swordmaster Rapier (`dune_fence.js`) | L02, L04 | Medium | 3D |
-| 7 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
+| 7 | Done: 20 heads per outfit and sex (`tools/tetes_dune.py`); not all seen in game | ROADMAP Phase 6 | High | 2D |
 | 8 | Standard bearers for the other Houses | ROADMAP Phase 6 | Medium | DEV |
 | 9 | Hawk / bull's head emblem consistency | L12 | Low | 2D |
 
@@ -142,11 +142,11 @@ Reference: L05 (stillsuit, Fremkit), L06 (sietch, Naib, water rings, deathstill)
 | 1 | Done: deathstill and water rings (`dune_deathstill.js`) | L06 | High | MAP |
 | 2 | Done: warrior, Fedaykin and naib ranks (`dune_ranks.js`) | L02 | High | DEV, WRI |
 | 3 | Done: name "Bashar" replaced by "Bachir" | L11 name check | - | - |
-| 4 | Stillsuit parts consistent with game mechanic | L05, L12 | Medium | 3D, DEV |
-| 5 | Partly: paracompass done; no jubba or sandwalk item found | L05 | Medium | 3D, DEV |
+| 4 | Done: stillsuit fit and filters (`dune_wikidesert.js`), not yet seen in game | L05, L12 | Medium | 3D, DEV |
+| 5 | Partly: paracompass done (its model seen in game with one player); a sandwalk skill in the Fremen tree; no jubba item | L05 | Medium | 3D, DEV |
 | 6 | Done: worm master (trial) and water seller in every sietch | ROADMAP Phase 3 | - | - |
 | 7 | Fremen vocabulary and religion in dialogue and Patchouli | L06 | Medium | WRI |
-| 8 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
+| 8 | Done: 20 heads per outfit and sex (`tools/tetes_dune.py`); not all seen in game | ROADMAP Phase 6 | High | 2D |
 | 9 | Spitting (greeting) marked as from memory | L12 | Low | WRI |
 
 ---
@@ -179,7 +179,7 @@ Reference: L01 (golden lion, Sardaukar from Salusa Secundus), L02 (soldier, Leve
 | 3 | Done: Levenbrech, Bator, Bashar, Burseg ranks (`dune_ranks.js`) | L02 | Medium | DEV, 3D |
 | 4 | Three armour versions (book / film / game) selectable | L03 plates 14-16; L12 | Medium | 3D |
 | 5 | Imperial emblem (golden lion) check | L01 | Low | 2D |
-| 6 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
+| 6 | Done: 20 heads per outfit and sex (`tools/tetes_dune.py`); not all seen in game | ROADMAP Phase 6 | High | 2D |
 
 ---
 
@@ -207,11 +207,11 @@ Reference: L01 (Esmar and Staban Tuek, Kirab), L02 (labourer, raider, henchman, 
 | # | Missing item | Lore source | Priority | Skill |
 |---|---|---|---|---|
 | 1 | Partly: `cf_smugglers` chapter; the start stays on Arrakis | VISION open questions | High | WRI |
-| 2 | Free port / hidden base structure | L01 Esmar Tuek; architecture not in lore notes | Medium | MAP |
+| 2 | Done (seen in game with two players): smugglers' hidden base (`dune_smugbase.js`) | L01 Esmar Tuek; architecture not in lore notes | Medium | MAP |
 | 3 | Done: smuggler camps (`dune_camps.js`) | code | Medium | DEV |
 | 4 | Done: Guild passage (`dune_guild.js`, `dune_voyages.js`) | L12 | Medium | WRI, DEV |
-| 5 | Heads: 20+ per family | ROADMAP Phase 6 | High | 2D |
-| 6 | Smuggler vehicles / freighters | not in lore notes | Low | 3D |
+| 5 | Done: 20 heads per outfit and sex (`tools/tetes_dune.py`); not all seen in game | ROADMAP Phase 6 | High | 2D |
+| 6 | Done (seen in game with one player): the Smugglers' Freighter (`mods-src/dune-ships`) | not in lore notes | Low | 3D |
 
 ---
 
@@ -242,7 +242,7 @@ Reference: L08 (acolyte, sister, Reverend Mother, Voice, Missionaria Protectiva)
 | 2 | Done: Bene Gesserit armour layers | L03 | Medium | 3D |
 | 3 | Done: gom jabbar (`dune_armes.js`, `dune_agony.js`) | L04 | Medium | DEV, 3D |
 | 4 | Done: Wallach IX and `cf_bene_gesserit` | VISION proposal | Medium | MAP, WRI |
-| 5 | Missionaria Protectiva (legend seeding) as quest hook | L08 | Low | WRI |
+| 5 | Missionaria Protectiva (legend seeding) as quest hook; only a skill of that name exists | L08 | Low | WRI |
 | 6 | Done: banner | not in lore notes | Medium | 2D |
 
 ---
@@ -255,7 +255,7 @@ Reference: L08 (Navigators, Heighliners; Mentats with sapho lips; CHOAM), L10 (h
 
 | Group | NPCs | Other | Evidence |
 |---|---|---|---|
-| Guild | 1 | Paid passages between planets; a Guild agent at each spaceport opens the travel menu (checked in game on Giedi Prime, 2026-12-22) | No flag, no heighliner model |
+| Guild | 1 | Paid passages between planets; a Guild agent at each spaceport opens the travel menu (checked in game on Giedi Prime, 2026-12-22) | No Guild flag |
 | Mentats | 2 | Skill tree `mentat` (10 skills); a Mentat Master by the CHOAM factor takes pupils into the school (2026-12-25); no armour | Puffish category; tested with one client |
 | CHOAM | 1 | A CHOAM factor at each spaceport buys spice and crops for solaris and sells materials (purchase checked in game, 2026-12-22) | Spice prices follow the war of the Houses (2026-12-25). Prices not balanced over a long game; restock not observed |
 
@@ -268,7 +268,7 @@ Reference: L08 (Navigators, Heighliners; Mentats with sapho lips; CHOAM), L10 (h
 | 3 | Done: Mentat Master (`dune_schools.js`) | L08 | Medium | 3D, DEV |
 | 4 | First version done 2026-12-22: CHOAM trader NPC and solari economy (balance to follow) | L08; ROADMAP Phase 3 | Medium | DEV |
 | 5 | Guild / CHOAM flags | not in lore notes | Low | 2D |
-| 6 | Suk doctor (medic type exists generically) | L08 | Low | 3D |
+| 6 | Done: Suk doctor (`dune_wikipeople_suk.js`), not yet seen in game | L08 | Low | 3D |
 
 ---
 
@@ -292,8 +292,8 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 |---|---|---|---|---|
 | 1 | Higher ranks (Colonel Bashar, Burseg) in the camps and at court | L02; ROADMAP Phase 3 | Low | DEV, 3D |
 | 2 | Other two outfit versions | L03 plates 14-16; L12 | Medium | 3D |
-| 3 | Sardaukar disguised as Harkonnen event | L02 | Low | DEV, WRI |
-| 4 | Salusa Secundus world and Saluskan inhabitants | L07 | Low | MAP, 3D |
+| 3 | Done: Sardaukar in Harkonnen livery (`dune_livery.js`), not yet seen in game | L02 | Low | DEV, WRI |
+| 4 | Partly: Salusa Secundus world done; no Saluskan inhabitants | L07 | Low | MAP, 3D |
 | 5 | Decide legion count and uniform | L12 | Medium | WRI |
 
 ---
@@ -302,14 +302,14 @@ Reference: L01, L02 (Sardaukar events: disguised as Harkonnen), L03 plates 14-16
 
 | Topic | State | Missing | Skill |
 |---|---|---|---|
-| Heads and variety | 20 head variants per House, outfit and sex, chosen by UUID, raiders and soldiers included, within the style of the House banners (`tools/tetes_dune.py`, `tools/tetes_traits.py`); checked on Python renders only | Check in game; most differences are face details and haircuts, subtle at a distance (Fremen, veiled acolytes, Harkonnen children, same-rank Sardaukar); the Synoche guard, archer and officer outfits are included and still want an in game look | 2D |
+| Heads and variety | 20 head variants per House, outfit and sex, chosen by UUID, raiders and soldiers included, within the style of the House banners (`tools/tetes_dune.py`, `tools/tetes_traits.py`); Synoche heads seen in game, the others checked on renders only | Check the others in game; most differences are face details and haircuts, subtle at a distance (Fremen, veiled acolytes, Harkonnen children, same-rank Sardaukar); the Synoche guard, archer and officer outfits are included | 2D |
 | Dimensions | `arrakis`, `caladan`, `giedi_prime`, `kaitain`, `salusa_secundus`, `wallach_ix` with their own biomes and ports; Guild travel paid in Solari or spice. Create ships stay inside one planet (`docs/SHIPS.md`) | Quests and larger landmarks beyond the ports and the first generated structures; Wallach IX, Salusa (proposals) | MAP, DEV |
-| Ships | VISION: travel by ship, Guild sells portals and safe routes; `ornithopter`, `spice_harvester`, `carryall` NBT and voxel designs exist | Aeronautics craft for quests, heighliner, per-House vehicle skins, crusher (L10) | 3D, DEV |
+| Ships | VISION: travel by ship, Guild sells portals and safe routes; `ornithopter`, `spice_harvester`, `carryall` NBT and voxel designs exist | Aeronautics craft for quests, per-House vehicle skins, crusher (L10) | 3D, DEV |
 | Skills per player | 5 class trees (bene_gesserit, ginaz, mentat, planetologue, troupier); skills are per player in VISION | Not tied to Houses; four great schools by choice, with a teacher, a fee and an ability (2026-12-25); per-House trees not designed. Whether class trees map to the Houses is not in lore notes | DEV, WRI |
 | Quests per House | 6 House chapters plus the faction choice "The Oath" | Per story version (book / 1984 / 2021 / 2024) is unchecked in ROADMAP |
 | Translation | Quests, messages, items and guide book in 11 languages | Proofreading by native speakers | WRI |
 | Items out of universe | Audit done (`docs/MOD_AUDIT.md`), TaCZ removed, illagers redrawn, Nether and End closed | Norse raiders (#27) | DEV |
-| Sandworm | `mods-src/dune-worms` 1.0.0 (GeckoLib) | Tested in game: regular walk (6 s to reach rock at the time, 40 s with a wake in sight since 2026-12-25, not tested in game; the worm loses you there), running zigzag, drum sand, thumper. Tested with our fork (2026-12-24): four sizes, own model, hook thrown and missed, standing ride with reins, sail, ride ended between rocks, charges and tooth. Not tested: shield on sand, frame rate with several giants | DEV |
+| Sandworm | `mods-src/dune-worms` 1.0.0 (GeckoLib) | Tested in game: regular walk (6 s to reach rock at the time, 40 s with a wake in sight since 2026-12-25, seen in game with one player; the worm loses you there), running zigzag, drum sand, thumper. Tested with our fork (2026-12-24): four sizes, own model, hook thrown and missed, standing ride with reins, sail, ride ended between rocks, charges and tooth. A shield planted on sand as a decoy (`dune_lure.js`) was seen to draw a worm, which swallowed it (one player). Not tested: frame rate with several giants | DEV |
 | Multiplayer | Two players online at the same time (2026-12-22): camps that call for reinforcements and pay every attacker, own oath and reputation, colony rights through the FTB team, shared house quests, claims, and a safe arrival (no husks within 64 blocks, 20 s of protection on respawn) | Groups of three or more players | DEV |
 
 ---

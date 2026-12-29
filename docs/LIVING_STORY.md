@@ -96,7 +96,7 @@ Per squad of 3 and per wave: 1 water, 2 bread, 1 gunpowder. Each shortage has on
 
 **Convoys (batch 4).** A player may declare a convoy. It pays 50 % more and the enemy knows its road: one ambush, made with the camp guards of `dune_camps.js`. An undeclared delivery is safe and pays the normal price. The risk is a choice.
 
-**As built (batch 4, `dune_convoy_engine.js`, `dune_convoy.js`, `dune_field.js`; not tried in game).** Where this differs, the code is right:
+**As built (batch 4, `dune_convoy_engine.js`, `dune_convoy.js`, `dune_field.js`; a convoy and a restart tried in game by one tester).** Where this differs, the code is right:
 
 - One convoy at a time for each House (a player with no House has their own), for the front depot or an outpost. There is no other limit: with seven Houses there are few carts, one walk over the entities serves them all, and the soldiers share the limit of 120. Players load real goods (400 at most); they are taken from them at that moment.
 - The cart is a buggy moved by script at 2.5 blocks a second, because an NPC cannot drive. It waits when no friend is near: an enemy player alone can neither move it nor lose it.
@@ -284,7 +284,7 @@ A **group** is 3 to 12 soldiers of the same army. A player commands up to three 
 | Gain | A garrison that is fed gives its House a little spice each war day, collected at the outpost | 4 |
 | Lose | No food for 10 war days, or a lost defence announced one war day before, with a player online | 4 |
 
-**As built (batch 4, `dune_outpost_engine.js` and `dune_outpost.js`; not tried in game).**
+**As built (batch 4, `dune_outpost_engine.js` and `dune_outpost.js`; tried in game by one tester, restart included).**
 
 - `/dune_outpost build` costs one muster order and 32 iron sheets. The sheets are free within 80 blocks of an operation just won. Three posts per House; the garrison is 9 men at most.
 - A man eats 2 bread and 1 water per war day. The store holds 6 days. A warning comes after 7 days without food, the post is lost after 10.
@@ -554,9 +554,9 @@ The last line was worked out before the three columns existed. It comes from sta
 - **Not in this slice:** the lands not written yet, the final peace, and the choice of who governs a land that was won.
 - **Gate.** If two players who have done both lands say that the second felt like the first, stop there.
 
-#### The three wild lands (never played)
+#### The three wild lands (played by testers only)
 
-Nobody has seen them in the game. Code: `dune_lands_wild.js` (what they share) and one `dune_lands_land_*.js` each; tests: `tools/test_lands_wild.js`. Closed by default like the others. These rules are ours, not facts of the books: the wiki export has no page for the ground of the Funeral Plain or of the polar regions.
+One tester has tried all three in game, and two players the Polar Cap; not every plan has been played. Code: `dune_lands_wild.js` (what they share) and one `dune_lands_land_*.js` each; tests: `tools/test_lands_wild.js`. Closed by default like the others. These rules are ours, not facts of the books: the wiki export has no page for the ground of the Funeral Plain or of the polar regions.
 
 | | Funeral Plain | Southern Ergs | Polar Cap |
 | --- | --- | --- | --- |
@@ -727,7 +727,7 @@ Data in `dune_story_c6.js`; the quota in `dune_quota_engine.js` (rules) and `dun
 - **The desert.** Green land keeps the spice one stage further away. A desert kept in era 3 makes up for it.
 - **When the era ends** every effect reads the era and becomes neutral; the tribute of the present game stood still and goes on from the same day. A new cycle forgets the watch, but never the spice of the reserve, which can be taken back in any era.
 - **Leto on the stage.** No model was made. A closed cart of about fifty plain blocks floats near the lantern in the steps where he is present; he speaks as "a voice from the cart", and Moneo, Hwi Noree and Nayla carry his word. The cart is placed only in the air and taken away with the mission.
-- **Not done from the plan:** no worms left but Leto; no shields and no private atomics; Houses without power and one ruler who sets the orders of the war; the walled Sareer and the Citadel as places. They would take things from players or change the war for everybody.
+- **Not done from the plan:** no worms left but Leto; no shields and no private atomics; Houses without power and one ruler who sets the orders of the war; the walled Sareer. They would take things from players or change the war for everybody. The Citadel now stands as a place, with a stretch of the wall of the Sareer (`tools/place_booksites.py`, `dune_booksites.js`; not yet seen in game).
 
 **Hours (calculated, not measured).** Same method as 6.5.
 
@@ -1075,7 +1075,7 @@ Plan fragments always have two paths, work or people. A plan is unlocked for the
 
 ### 7.1 Checked against the code (batch 5)
 
-**As built, not tried in game.** `dune_plans*.js`, `dune_champions*.js`, `dune_trade*.js`, `dune_orders*.js`. Where this differs from the tables above, the code is right. Nothing of it runs while nobody uses it, except a champion's fight.
+**As built.** `dune_plans*.js`, `dune_champions*.js`, `dune_trade*.js`, `dune_orders*.js`. One tester has tried in game: plan fragments and a copy, a purchase and a refused sale, a beaten Fremen champion and an order kept over a restart; the rest has not been tried. Where this differs from the tables above, the code is right. Nothing of it runs while nobody uses it, except a champion's fight.
 
 | Content | As built | Why |
 | --- | --- | --- |
