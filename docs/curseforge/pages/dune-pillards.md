@@ -12,7 +12,7 @@
 
 ![Armour sets of the Houses](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/dune-pillards_2.jpg)
 
-![Named characters in their outfits](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/dune-pillards_3.jpg)
+![The people of the Houses in their outfits](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/dune-pillards_3.jpg)
 
 ![A colony building style](https://raw.githubusercontent.com/benjibossk/arrakis-colonies/main/docs/curseforge/img/dune-pillards_4.jpg)
 

@@ -174,7 +174,7 @@ def house(code, name, colour, flag, world, difficulty, line, key):
     y = c.para(62, 40, line, 134) + 6
     c.text(62, y, 'Start: ' + world, ui.SANDST)
     c.text(62, y + 11, 'Difficulty: ' + difficulty, ui.SANDST)
-    c.text(62, y + 26, 'Colony style', ui.DIM)
+    c.text(62, y + 26, 'Right: its colony style', ui.DIM)
     # the buildings stand in the middle of the capture
     photo = ui.cover(crop(show(key), (0.04, 0.08, 0.96, 0.80)), 188 * S, 112 * S)
     c.d.rectangle((200, 9, 389, 122), outline=colour + (255,))
@@ -292,7 +292,7 @@ def pillards():
            'House armour, weapons, banners and Holtzman shields', 0.6)
     one('dune-pillards_1', show('holtzman-shields-2'), 'A Holtzman shield, before and at the moment of a hit')
     one('dune-pillards_2', Image.open(ROOT / 'docs/img/tour_armour.jpg').convert('RGB'), 'Armour sets of the Houses, each with its weapon')
-    one('dune-pillards_3', show('named-characters-1'), 'Named characters, each with its own outfit')
+    one('dune-pillards_3', Image.open(ROOT / 'docs/img/tour_people.jpg').convert('RGB'), 'Outfits of the people of the Houses')
     one('dune-pillards_4', show('style-atreides-2'), 'One of the colony styles (Atreides of Arrakis), on a test platform')
 
 
