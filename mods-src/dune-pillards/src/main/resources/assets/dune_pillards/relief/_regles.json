@@ -328,7 +328,10 @@
    "armsmaster": "pn_armsmaster",
    "armsmasterhk": "pn_armsmasterhk",
    "sukdoctor": "pn_sukdoctor",
-   "sandwatcher": "pn_sandwatcher"
+   "sandwatcher": "pn_sandwatcher",
+   "chkarchivist": "pn_chkarchivist",
+   "chkgardener": "pn_chkgardener",
+   "chkguard": "pn_chkguard"
   },
   "fremenwar": {
    "defaut": "fw_garde",
