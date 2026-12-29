@@ -42,6 +42,25 @@ for (const [id, set] of Object.entries(sets)) {
     if (!avoids[id].includes(PYRAMID) && !avoids[PYRAMID].includes(id)) bad.push(`${id} can stand in the Cursed Pyramid`);
 }
 if (places < 15) bad.push(`only ${places} sets found on Arrakis: the test does not read them any more`);
+// The sets of the other worlds whose places are bigger than the square checked: one footprint, which holds every place of the
+// set as it is built, and the same numbers as in tools/gen_structures.py (which writes these files)
+const gen = fs.readFileSync(path.join(__dirname, 'gen_structures.py'), 'utf8'), KEYS = ['width', 'depth', 'x1', 'z1', 'x2', 'z2'];
+// [x, y, z] of a saved template: the list of three integers named "size"
+function sizeOf(name) {
+    const nbt = require('zlib').gunzipSync(fs.readFileSync(path.join(DATA, 'dune', 'structure', `${name}.nbt`)));
+    const tag = Buffer.from([9, 0, 4, 115, 105, 122, 101, 3, 0, 0, 0, 3]), at = nbt.indexOf(tag) + tag.length;
+    return [0, 4, 8].map((o) => nbt.readInt32BE(at + o));
+}
+for (const name of ['giedi_sites', 'kaitain_sites', 'salusa_sites']) {
+    const set = sets[`dune:${name}`], foot = set.placement.ground.footprint;
+    if (!foot) { bad.push(`${name} has no footprint: its places are only checked round the middle of their chunk`); continue; }
+    for (const s of set.structures) {
+        const [x, , z] = sizeOf(s.structure.split(':')[1]);
+        if (foot.x1 > 0 || foot.z1 > 0 || foot.x2 < x - 1 || foot.z2 < z - 1 || foot.width < x || foot.depth < z) bad.push(`${name}: ${s.structure} (${x} x ${z}) hangs past the footprint`);
+    }
+    const line = new RegExp(`^    '${name}': \\((\\d+), (\\d+), (-?\\d+), (-?\\d+), (\\d+), (\\d+)\\),`, 'm').exec(gen);
+    if (!line || KEYS.some((k, i) => Number(line[i + 1]) !== foot[k])) bad.push(`${name}: tools/gen_structures.py and the JSON do not give the same footprint`);
+}
 bad.forEach((b) => console.log('FAIL', b));
 console.log(`${Object.keys(sets).length} sets, ${places} on Arrakis: ${bad.length} problem(s)`);
 process.exit(bad.length ? 1 : 0);

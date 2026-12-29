@@ -110,15 +110,17 @@ function ixnDealer(s, p) {
     let c = ixnCost(k, ixnKnown(o))
     p.tell(TR('ixn.dealer.line', ixnName(k), c['dune:solari'], c['dunemm:plasteel_ingot'], c['dune:cargo_shigawire'], k).color('gray'))
   })
+  if (IXN_OWN_PLATES.concat([IXN_OWN_REEL]).some(id => dvCount(p, id) > 0)) p.tell(TR('lse.ixn.own').color('aqua'))
   return true
 }
-function ixnBuy(s, p, k) {
+function ixnBuy(s, p, k, own) {
   let st = ixnLoad(s), d = ixnMem.dealers[ixnId(p)]
   if (!st.open) return ixnNo(p, 'closed')
   if (!d || ixnMem.clock >= d.until || ixnAway(p, d.at) > 8) return ixnNo(p, 'dealer')
   let o = ixnMine(st, p)
   if (o.machines[k] || o.parts[k]) return ixnNo(p, 'have')
-  let c = ixnCost(k, ixnKnown(o))
+  let c = own ? ixnOwnCost(k, ixnKnown(o), id => dvCount(p, id)) : ixnCost(k, ixnKnown(o))
+  if (!c) { p.tell(TR('lse.ixn.none').color('red')); return false }
   if (Object.keys(c).some(id => dvCount(p, id) < c[id])) return ixnNo(p, 'price')
   Object.keys(c).forEach(id => s.runCommandSilent(`clear ${p.username} ${id} ${c[id]}`))
   o.parts[k] = 1
@@ -504,6 +506,12 @@ ServerEvents.commandRegistry(e => {
     return 1
   }
   const op = x => x.hasPermission(2)
+  // /dune_ixian buy <machine> [own]: "own" pays part of the price with goods of one's own line
+  let buy = C.literal('buy')
+  IXN_MACHINES.forEach(k => {
+    buy = buy.then(C.literal(k).executes(later((s, p) => ixnBuy(s, p, k)))
+      .then(C.literal('own').executes(later((s, p) => ixnBuy(s, p, k, true)))))
+  })
   const each = (word, fn, list) => {
     let node = C.literal(word)
     ;(list || IXN_MACHINES).forEach(k => { node = node.then(C.literal(k).executes(later((s, p) => fn(s, p, k)))) })
@@ -511,7 +519,7 @@ ServerEvents.commandRegistry(e => {
   }
   e.register(C.literal('dune_ixian').executes(later(ixnCard))
     .then(C.literal('dealer').executes(later(ixnDealer)))
-    .then(each('buy', ixnBuy))
+    .then(buy)
     .then(each('mount', ixnMount))
     .then(each('declare', ixnDeclareCmd))
     .then(C.literal('pay').executes(later(ixnPayCmd)))

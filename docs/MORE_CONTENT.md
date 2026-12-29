@@ -1558,8 +1558,21 @@ member is near, removed when stripped, given up or closed. 20 solari once for ea
 
 Differences from the plan: the belt speed is not judged (Create does not show it to a script); the buyers and the
 town workshops are commands, no new NPC; citizens do not wear the cloth (their outfits are one whole drawn texture
-per job, chosen by the colony style, with no clothing layer: it would need new drawings); additions 3 and 4 do not use
-the products yet. Guards led more than 48 blocks away are removed.
+per job, chosen by the colony style, with no clothing layer: it would need new drawings). Guards led more than 48 blocks
+away are removed.
+
+**Used by additions 3 and 4** (built, not yet played in game). Always a choice, never needed. The Ixian dealer, or
+`/dune_ixian buy <machine> own`, takes your own grown plasteel plates (good or fine) in place of the plasteel ingots,
+and your own reels in place of the shigawire cargo; each kind given this way takes 25 % off the solari. The assassins'
+alarm wire can also be strung from 4 reels (`/dune_case work wire reel`).
+
+**Enfeil, for members who were away** (built, not yet played in game). A member who fought at least 60 seconds from the
+second step on and is disconnected at the victory receives their share once, when they come back. A member of the party
+who returns to Arrakis, or stands away from the field on Enfeil, during the battle is offered the way back.
+
+**Big places on the other worlds.** The sets of Giedi Prime, Kaitain and Salusa Secundus now carry a footprint: the
+ground is checked over the whole place, so fewer spots qualify (how many fewer was not measured). Ground already
+generated does not change.
 
 **Between two storms** (built, not yet played in game). Salusa has no storms of its own: it shares the server weather,
 so a thunderstorm there is the server's thunder, natural or raised by a Coriolis storm on Arrakis. While it thunders

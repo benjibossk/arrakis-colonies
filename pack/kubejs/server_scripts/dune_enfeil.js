@@ -12,6 +12,7 @@ const ENF_KEEP = 14400000        // ms during which the steps already taken stay
 const ENF_DOWN = 200             // ticks out of the fight after a death
 const ENF_TRUST = 20             // Fremen reputation asked of a friend from another House
 const ENF_RANGE = 96
+const ENF_SHARE = 60          // seconds fought which give a share of the victory to somebody gone before it
 const ENF_PIERCERS = [[20, 63], [36, 67], [52, 63]]
 const ENF_BEACH = [[11, 43], [27, 45], [45, 45], [61, 43]]          // markers of the beach turrets (trenches file)
 const ENF_GUARDS = [[8, 37], [20, 33], [36, 37], [52, 33], [64, 37], [27, 11], [36, 18], [13, 37], [40, 37], [32, 37], [59, 37], [45, 18], [18, 18], [54, 18]]
@@ -645,27 +646,45 @@ function enfMelee(s, run) {
 }
 
 // ---------- the end ----------
+// the spoils of one victory, won on war day `day`
+function enfReward(s, p, day) {
+  const d = p.persistentData, give = item => s.runCommandSilent(`give ${p.username} ${item}`)
+  if (!d.getBoolean('enf_won')) {
+    d.putBoolean('enf_won', true)
+    give('dune:solari 64')
+    give('dunemm:spice 32')
+    give('dune:lame_synoche')
+    give('white_banner[banner_patterns=[{pattern:"dune:maison_synoche_toile",color:"white"}]]')
+    p.tell(TR('enfeil.reward').color('gold'))
+  } else if (d.getInt('enf_day') != day) {
+    give('dune:solari 16')
+    s.runCommandSilent(`loot give ${p.username} loot dune:chests/enfeil`)
+    p.tell(TR('enfeil.reward.again').color('gold'))
+  } else p.tell(TR('enfeil.reward.day').color('gray'))
+  d.putInt('enf_day', day)
+}
+// Somebody who fought but had left the server at the victory is paid at their return, once: the note is kept with
+// the field (it outlives a restart) and struck out before anything is given
+function enfOwed(s, id) {
+  const owed = enfLoad(s).owed || {}, day = owed[id], p = dvPlayer(s, id)
+  if (!day || !p) return
+  delete owed[id]
+  enfSave(s, { owed: owed })
+  p.tell(TR('lse.enfeil.owed').color('gold'))
+  enfReward(s, p, day)
+  if (String(p.level.dimension) == ENF_DIM && day == banquetDay(p)) dvTellraw(s, p, [dvButton('enfeil.home.button', 'aqua', '/dune_enfeil home')])
+}
 function enfWin(s, run) {
   if (typeof eraDeed == 'function') eraDeed(s, 'enfeil_won') // dune_eras.js
   enfHere(s, run).forEach(p => {
     enfUp(s, p)
     musicMoment(p, 'victory')
-    const d = p.persistentData, give = item => s.runCommandSilent(`give ${p.username} ${item}`)
-    if (!d.getBoolean('enf_won')) {
-      d.putBoolean('enf_won', true)
-      give('dune:solari 64')
-      give('dunemm:spice 32')
-      give('dune:lame_synoche')
-      give('white_banner[banner_patterns=[{pattern:"dune:maison_synoche_toile",color:"white"}]]')
-      p.tell(TR('enfeil.reward').color('gold'))
-    } else if (d.getInt('enf_day') != banquetDay(p)) {
-      give('dune:solari 16')
-      s.runCommandSilent(`loot give ${p.username} loot dune:chests/enfeil`)
-      p.tell(TR('enfeil.reward.again').color('gold'))
-    } else p.tell(TR('enfeil.reward.day').color('gray'))
-    d.putInt('enf_day', banquetDay(p))
+    enfReward(s, p, banquetDay(p))
     dvTellraw(s, p, [dvButton('enfeil.home.button', 'aqua', '/dune_enfeil home')])
   })
+  const owed = enfLoad(s).owed || {}
+  Object.keys(run.members).forEach(id => { if (!dvPlayer(s, id) && ((run.fought || {})[id] || 0) >= ENF_SHARE) owed[id] = banquetDay({ server: s }) })
+  enfSave(s, { owed: owed })
   enfTitle(s, run, 'enfeil.won', 'gold', 'enfeil.won.sub')
   s.tell(TR('enfeil.won.all', Object.keys(run.members).map(id => run.members[id]).join(', ')).color('gold'))
   enfSave(s, { step: 0, chests: false })
@@ -699,6 +718,20 @@ ServerEvents.tick(e => {
     if (run.errors >= 5) enfFail(s, run, 'enfeil.failed')
   }
 })
+// A member back on Arrakis (or at the port of Enfeil) while the battle goes on is offered the way in, once per absence
+function enfRecall(s, run) {
+  run.asked = run.asked || {}
+  enfMembers(s, run).forEach(q => {
+    const id = dvId(q), dim = String(q.level.dimension)
+    if (dim == ENF_DIM ? enfZone(run.f, q.x, q.z, 40) : dim != 'dune:arrakis') { delete run.asked[id]; return }
+    if (run.asked[id] || !q.isAlive() || q.isCreative() || q.isSpectator()) return
+    run.asked[id] = true
+    q.tell(TR('lse.enfeil.back').color('gold'))
+    dvTellraw(s, q, [dvButton('enfeil.join.button', 'green', '/dune_enfeil join')])
+    const pad = enfPad(s)
+    if (pad) q.tell(TR('enfeil.call.pad', pad.x, pad.y, pad.z).color('yellow'))
+  })
+}
 function enfJob(run) {
   const wait = run.jobs.shift()()
   if (typeof wait == 'number') run.wait = wait
@@ -735,6 +768,7 @@ function enfTick(s, run) {
     dvSend(s, q, 'enfeil')
     q.tell(TR('enfeil.out').color('red'))
   })
+  if (run.t % 100 == 0) enfRecall(s, run)
 
   if (run.step == 1) {
     let long = run.first > 2 ? 400 : 1200
@@ -746,6 +780,11 @@ function enfTick(s, run) {
     soundAt(level, enfAt(run.f, 35, 10, 138)[0], run.f.y + 10, enfAt(run.f, 35, 10, 138)[2], 'minecraft:block.piston.extend', 'block', 4, 0.5)
     enfStep(s, run, run.first)
     return
+  }
+  // who takes part, second by second: only a fighter on the field counts
+  if (run.step >= 2 && run.t % 20 == 0) {
+    run.fought = run.fought || {}
+    fighters.forEach(q => { run.fought[dvId(q)] = (run.fought[dvId(q)] || 0) + 1 })
   }
   if (run.fight % 20 == 0) enfDrive(s, run, fighters)
   if (run.step <= 5) enfFire(s, run, level)
@@ -850,8 +889,10 @@ ServerEvents.loaded(e => {
 })
 PlayerEvents.loggedIn(e => {
   const p = e.player, s = e.server
+  if (enfRun && enfRun.asked) delete enfRun.asked[dvId(p)]   // the button shown before they left is gone with them
   s.scheduleInTicks(40, () => {
     const id = dvId(p), run = enfRun
+    enfOwed(s, id)
     if (run && run.step > 0 && run.members[id] && String(p.level.dimension) == ENF_DIM && !p.isCreative()) {
       // back into a battle that still goes on, without a button that another message could hide.
       // Whoever fell waits for the end of the count: enfTick puts them back on their feet

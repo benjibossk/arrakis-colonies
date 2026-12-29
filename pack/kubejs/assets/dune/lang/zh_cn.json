@@ -12885,5 +12885,11 @@
   "dune.ltw.name.sisters": "姐妹会卫兵",
   "dune.ltw.name.border": "边境巡逻兵",
   "dune.ltw.name.settler": "获救的移民",
-  "dune.stc.storm": "萨卢萨上空正有风暴：风暴中不割藤蔓。约%s分钟后再来。"
+  "dune.stc.storm": "萨卢萨上空正有风暴：风暴中不割藤蔓。约%s分钟后再来。",
+  "dune.lse.ixn.own": "可用自家产品支付一部分：在指令后加 own。优质板材或线轴按每箱一件抵扣铸锭或货箱，每种再减免四分之一的索拉里。",
+  "dune.lse.ixn.none": "你持有的培养板和线轴都不够换这台机器。",
+  "dune.lse.case.reel": "[架设4个线轴]",
+  "dune.lse.case.noreel": "需要%s个志贺丝线轴。",
+  "dune.lse.enfeil.owed": "你离开前参加了战斗：这是你的那一份。",
+  "dune.lse.enfeil.back": "恩费尔之战仍在继续。"
 }

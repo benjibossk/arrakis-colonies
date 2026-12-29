@@ -12885,5 +12885,11 @@
   "dune.ltw.name.sisters": "교단 경비병",
   "dune.ltw.name.border": "변경 순찰대",
   "dune.ltw.name.settler": "구출된 정착민",
-  "dune.stc.storm": "살루사에 폭풍이 몰아칩니다. 폭풍 속에서는 덩굴을 자르지 않습니다. 약 %s분 뒤에 돌아오세요."
+  "dune.stc.storm": "살루사에 폭풍이 몰아칩니다. 폭풍 속에서는 덩굴을 자르지 않습니다. 약 %s분 뒤에 돌아오세요.",
+  "dune.lse.ixn.own": "자기 생산품으로 일부를 낼 수 있습니다. 명령에 own을 붙이세요. 좋은 판이나 릴을 상자 하나당 하나씩 내면 주괴나 상자를 대신하며, 각각 솔라리를 4분의 1 깎아 줍니다.",
+  "dune.lse.ixn.none": "이 기계에 필요한 만큼의 배양 판도 릴도 없습니다.",
+  "dune.lse.case.reel": "[릴 4개 설치]",
+  "dune.lse.case.noreel": "시가와이어 릴 %s개가 필요합니다.",
+  "dune.lse.enfeil.owed": "떠나기 전에 싸웠습니다. 당신의 몫입니다.",
+  "dune.lse.enfeil.back": "엔페일 전투가 아직 벌어지고 있습니다."
 }

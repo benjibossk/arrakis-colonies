@@ -17,6 +17,32 @@ const ixnCost = (k, known) => {
   const v = IXN_VALUE[k], off = known ? 0.8 : 1
   return { 'dune:solari': Math.round(40 * v * off), 'dunemm:plasteel_ingot': 2 * v, 'dune:cargo_shigawire': v }
 }
+// The dealer also takes goods of the buyer's own line (addition 3, the three industries), never asks for them:
+// grown good plates for the ingots, shigawire reels for the crates, one per unit of value, and each kind he takes
+// is a quarter off the solari. null: the buyer holds enough of neither.
+const IXN_OWN_PLATES = ['dune:ind_plate_b', 'dune:ind_plate_a'], IXN_OWN_REEL = 'dune:ind_reel'
+function ixnOwnCost(k, known, held) {
+  let v = IXN_VALUE[k], cost = ixnCost(k, known), used = 0
+  let plates = IXN_OWN_PLATES.reduce((n, id) => n + held(id), 0)
+  if (plates >= v) {
+    let left = v
+    delete cost['dunemm:plasteel_ingot']
+    IXN_OWN_PLATES.forEach(id => {
+      let n = Math.min(left, held(id))
+      if (n > 0) cost[id] = n
+      left -= n
+    })
+    used++
+  }
+  if (held(IXN_OWN_REEL) >= v) {
+    delete cost['dune:cargo_shigawire']
+    cost[IXN_OWN_REEL] = v
+    used++
+  }
+  if (!used) return null
+  cost['dune:solari'] = Math.round(cost['dune:solari'] * (1 - 0.25 * used))
+  return cost
+}
 
 function ixnMix(text) {
   let h = 2166136261

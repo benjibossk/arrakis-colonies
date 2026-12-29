@@ -101,8 +101,8 @@ SETS = {
     'wallach_domes': ({'wallach_domes': 1}, 30, 13, 51022, {'wallach_school': 14}, (44, 12, 64)),
 }
 # The places seated by their real ground (ClearOfPlacement.Footprint): (width, depth of the template, then x1, z1, x2, z2 of the
-# part that stands on it, as saved). It moves the sites of chunks not generated yet: only for new sets,
-# and for the five seats, which moved anyway with the new relief of Arrakis.
+# part that stands on it, as saved). It moves the sites of chunks not generated yet: for new sets, for the five seats,
+# which moved anyway with the new relief of Arrakis, and for places seen to hang past the square checked (giedi, kaitain, salusa).
 FOOTPRINT = {
     'giedi_dome_large': (48, 48, -23, -71, 71, 129),
     'giedi_dome_small': (47, 33, 0, -23, 46, 32),
@@ -110,6 +110,10 @@ FOOTPRINT = {
     'wallach_domes': (90, 115, 3, 6, 84, 98),
     'smugglers_hollow': (67, 54, 13, 5, 61, 45),
     'fremen_ruins': (86, 90, 0, 0, 85, 88),
+    # one footprint per set, the largest of its places in each direction: whichever is drawn then stands on checked ground
+    'giedi_sites': (93, 90, 0, 0, 92, 89),       # the arena (the factory is 63 x 51)
+    'kaitain_sites': (89, 90, 0, 0, 88, 89),     # the pavilion (the banquet is 41 x 55, the theatre 49 x 49)
+    'salusa_sites': (65, 57, 0, 0, 64, 56),      # the parade ground (the prison is 49 x 52)
     # the five seats: measured round the corner of their chunk before, so half of a city could hang over a cliff on its pad
     'arrakeen': (91, 91, 0, 0, 90, 90),
     'carthag': (90, 87, 0, 0, 89, 86),
