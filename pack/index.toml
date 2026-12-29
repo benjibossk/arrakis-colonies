@@ -394,7 +394,7 @@ hash = "13489f25af0c4d7b9cdd21360f4aae274ae734065973cd053815da0d17d82cd3"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/glowglobe.json"
-hash = "0d45b84654ba21062b6e11d7a74f5d3f119c44c2af8e36b8a84f1c31b2f1f69c"
+hash = "719e226aa5b4ddd0e64d6fd4f24599fc3843c21f95b5eef6312c472a8bfa13e1"
 
 [[files]]
 file = "kubejs/assets/dune/models/block/house_shield.json"
@@ -1666,7 +1666,7 @@ hash = "0b467e61616e1fac2db60036375aa03284d0aba730eebffcb424289e5ba3ff5e"
 
 [[files]]
 file = "kubejs/assets/dune/textures/block/glowglobe.png"
-hash = "3c0834245eab3f2c15f3ef03d2bb86e46bcdf269eeacc29e5aec3502b5c333c0"
+hash = "54f213bfcd2b12604d22a0833f3c0d9e2363cfa6ac78f6670722b6440d5194ed"
 
 [[files]]
 file = "kubejs/assets/dune/textures/block/obj/house_shield.png"
@@ -16794,6 +16794,10 @@ hash = "4cf3340ddcfdd67ecf881cfe90c80df10bfa3087071a034019d1b16a61101007"
 
 [[files]]
 file = "kubejs/data/dune/structure/block_harkonnen_transport.nbt"
+hash = "fd046a19c39ecc2625b4fad7f1b2cc1ea51f2a3ccf93d4ee10ceab902a0b80e8"
+
+[[files]]
+file = "kubejs/data/dune/structure/block_harkonnen_transport_v1.nbt"
 hash = "a7ba7c9b8ec93500caea88b28784636beb426b82b31212ee6a44c7cd56d0f39a"
 
 [[files]]
@@ -20322,7 +20326,7 @@ hash = "b76a92e3f70e8882a901fbd3a0fff386d065712f21bc41aeb8a6d7f545484da0"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fall.js"
-hash = "ea00c885fa9362b0474451142ed47f03d80ee083ad32cb579830302c35e05dd8"
+hash = "2f87235bd85a79ea5647418e28e1652fce1030e874db57f1663e07f4764491fc"
 
 [[files]]
 file = "kubejs/server_scripts/dune_fall_engine.js"
@@ -20402,7 +20406,7 @@ hash = "ed4f7f2817ab36385017d59ec0f7dd7dce399702c897410fc4684ccef5cfc8c6"
 
 [[files]]
 file = "kubejs/server_scripts/dune_glowglobe.js"
-hash = "e7a3df8aa596a0add00ba6ec48d3a3fdaa82b52bd16b0edef040974d1d0e7e50"
+hash = "795822cca886ec788c3ddd7b0274ee1957e081d370624a08e0b4e79df82ca7b5"
 
 [[files]]
 file = "kubejs/server_scripts/dune_green.js"
@@ -21406,7 +21410,7 @@ hash = "cd34c0842e7905747f307b7d32c356df21d286e3bd26bf696d2da8bced03d8a1"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_items.js"
-hash = "28a3aa24627167522d469ad23a4c34299277d4af94403f75083c5899c4306473"
+hash = "473a958c795999dc6db7bdb790ad65efafcb9bfa1a759c9753052527aa2ff26a"
 
 [[files]]
 file = "kubejs/startup_scripts/dune_lure_items.js"
