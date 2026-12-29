@@ -34,6 +34,10 @@ StartupEvents.registry('item', e => {
     e.create('dune:fanion_' + m).displayName(maisons[m] + ' Pennant').maxStackSize(16)
   })
 
+  // Fremen cloak over the stillsuit (dune_pillards mod, server_scripts/dune_jubba.js)
+  e.create('dune:jubba').displayName('Jubba').maxStackSize(1)
+  e.create('dune:jubba_linen').displayName('Linen Jubba').maxStackSize(1)
+
   // Blades: [name, tier, damage, speed, durability]
   const lames = {
     lame_harkonnen: ['Harkonnen Dirk', 'iron', 3, -2.1, 700],

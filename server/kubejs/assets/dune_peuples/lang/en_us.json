@@ -122,5 +122,6 @@
   "item.dune.suk_doctor_helmet": "Suk Doctor Collar",
   "item.dune.suk_doctor_chestplate": "Suk Doctor Coat",
   "item.dune.suk_doctor_leggings": "Suk Doctor Belt",
-  "item.dune.suk_doctor_boots": "Suk Doctor Boots"
+  "item.dune.suk_doctor_boots": "Suk Doctor Boots",
+  "entity.dune.npc_sand_watcher": "Sand Watcher"
 }

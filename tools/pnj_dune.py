@@ -299,11 +299,18 @@ GENS = dict(choam_factor=(choam_factor, 'cf', 'civil', 0, 0), guild_agent=(guild
   feyd=(feyd, 'hk', 'garde', 0, 0), fenring=(fenring, 'fe', 'noble', 0, 0), mentat_master=(mentat_master, 'me', 'civil', 0, 0),
   armsmaster=(armsmaster, 'sm', 'garde', 0, 0), armsmaster_hk=(armsmaster_hk, 'smh', 'garde', 0, 0),
   suk_doctor=(suk_doctor, 'sk', 'civil', 0, 0))
+def sand_watcher(r):   # stillsuit under a jubba: the very boxes of the player (tenue_jubba.py)
+    import tenue_jubba
+    H.nez(r, P['fr']); tenue_jubba.porteur(r)
+GENS['sand_watcher'] = (sand_watcher, 'fr', 'garde', 1, 0)
+
 def job(nom): return nom.replace('_', '')  # the marker only accepts [a-z]+
 
 def peau(nom):
     _, h, cl, bleu, fem = GENS[nom]
-    im = H.base('hk' if h == 'hk' else h, cl, 'a', bool(fem))
+    if nom == 'sand_watcher':
+        import tenue_distille; im = tenue_distille.peau()
+    else: im = H.base('hk' if h == 'hk' else h, cl, 'a', bool(fem))
     if bleu:
         for x, c in ((10, (30, 88, 200)), (13, (30, 88, 200)), (9, (74, 130, 220)), (14, (74, 130, 220))): im.putpixel((x, 12), c+(255,))
     return im

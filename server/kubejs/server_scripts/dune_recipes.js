@@ -112,4 +112,6 @@ ServerEvents.recipes(e => {
     e.shaped('dune:etendard_' + m, ['BLL', 'BTL', 'B  '], { B: B, L: L, T: T })
     e.shaped('dune:mat_' + m, ['FLL', 'FTL', 'F  '], { F: F, L: L, T: T })
   })
+  e.shaped('dune:jubba', ['LSL', 'LLL', 'L L'], { L: 'minecraft:orange_wool', S: 'minecraft:string' })
+  e.shaped('dune:jubba_linen', ['LSL', 'LLL', 'L L'], { L: 'minecraft:white_wool', S: 'minecraft:string' })
 })

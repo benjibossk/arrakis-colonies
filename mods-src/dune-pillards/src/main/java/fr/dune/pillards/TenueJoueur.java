@@ -190,7 +190,7 @@ final class TenueJoueur<T extends LivingEntity, M extends HumanoidModel<T>> exte
     private static boolean sansCape;
 
     /** PlayerModel.cloak is private. */
-    private static ModelPart cape(PlayerModel<?> m) {
+    static ModelPart cape(PlayerModel<?> m) {
         if (sansCape) return null;
         try {
             if (cape == null) {

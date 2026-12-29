@@ -122,5 +122,6 @@
   "item.dune.suk_doctor_helmet": "Kołnierz lekarza Suk",
   "item.dune.suk_doctor_chestplate": "Płaszcz lekarza Suk",
   "item.dune.suk_doctor_leggings": "Pas lekarza Suk",
-  "item.dune.suk_doctor_boots": "Buty lekarza Suk"
+  "item.dune.suk_doctor_boots": "Buty lekarza Suk",
+  "entity.dune.npc_sand_watcher": "Strażnik piasków"
 }

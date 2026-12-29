@@ -12072,5 +12072,12 @@
   "dune.gdm.cook": "Cozinheiro das rações",
   "dune.gdm.builder": "Capataz das rações",
   "dune.gdm.smelter": "Fundidor",
-  "dune.gdm.concretemixer": "Operário de concreto"
+  "dune.gdm.concretemixer": "Operário de concreto",
+  "item.dune.jubba": "Jubba",
+  "item.dune.jubba_linen": "Jubba de linho",
+  "curios.identifier.manteau": "Manto",
+  "curios.modifiers.manteau": "Equipado como manto:",
+  "key.dune_pillards.hood": "Levantar / abaixar o capuz da jubba",
+  "dune.jub.tip_wear": "Usa-se sobre a armadura. O capuz levantado suaviza a tempestade de areia.",
+  "dune.jub.tip_hood": "Capuz: %s"
 }

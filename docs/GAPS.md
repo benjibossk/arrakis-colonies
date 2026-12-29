@@ -143,7 +143,7 @@ Reference: L05 (stillsuit, Fremkit), L06 (sietch, Naib, water rings, deathstill)
 | 2 | Done: warrior, Fedaykin and naib ranks (`dune_ranks.js`) | L02 | High | DEV, WRI |
 | 3 | Done: name "Bashar" replaced by "Bachir" | L11 name check | - | - |
 | 4 | Done: stillsuit fit and filters (`dune_wikidesert.js`), not yet seen in game | L05, L12 | Medium | 3D, DEV |
-| 5 | Partly: paracompass done (its model seen in game with one player); a sandwalk skill in the Fremen tree; no jubba item | L05 | Medium | 3D, DEV |
+| 5 | Partly: paracompass done (its model seen in game with one player); a sandwalk skill in the Fremen tree; jubba item done (cloak slot over the stillsuit, hood up or down), not tried in game yet | L05 | Medium | 3D, DEV |
 | 6 | Done: worm master (trial) and water seller in every sietch | ROADMAP Phase 3 | - | - |
 | 7 | Fremen vocabulary and religion in dialogue and Patchouli | L06 | Medium | WRI |
 | 8 | Done: 20 heads per outfit and sex (`tools/tetes_dune.py`); not all seen in game | ROADMAP Phase 6 | High | 2D |

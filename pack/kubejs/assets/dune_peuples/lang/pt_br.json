@@ -122,5 +122,6 @@
   "item.dune.suk_doctor_helmet": "Gola de médico Suk",
   "item.dune.suk_doctor_chestplate": "Casaco de médico Suk",
   "item.dune.suk_doctor_leggings": "Cinto de médico Suk",
-  "item.dune.suk_doctor_boots": "Botas de médico Suk"
+  "item.dune.suk_doctor_boots": "Botas de médico Suk",
+  "entity.dune.npc_sand_watcher": "Vigia das areias"
 }

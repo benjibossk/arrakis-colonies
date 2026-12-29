@@ -12072,5 +12072,12 @@
   "dune.gdm.cook": "Rationskoch",
   "dune.gdm.builder": "Rationsaufseher",
   "dune.gdm.smelter": "Schmelzer",
-  "dune.gdm.concretemixer": "Betonmischer"
+  "dune.gdm.concretemixer": "Betonmischer",
+  "item.dune.jubba": "Jubba",
+  "item.dune.jubba_linen": "Leinen-Jubba",
+  "curios.identifier.manteau": "Umhang",
+  "curios.modifiers.manteau": "Als Umhang getragen:",
+  "key.dune_pillards.hood": "Kapuze der Jubba auf / ab",
+  "dune.jub.tip_wear": "Wird über der Rüstung getragen. Die aufgesetzte Kapuze mildert den Sandsturm.",
+  "dune.jub.tip_hood": "Kapuze: %s"
 }

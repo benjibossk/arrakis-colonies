@@ -122,5 +122,6 @@
   "item.dune.suk_doctor_helmet": "Воротник врача Сук",
   "item.dune.suk_doctor_chestplate": "Пальто врача Сук",
   "item.dune.suk_doctor_leggings": "Пояс врача Сук",
-  "item.dune.suk_doctor_boots": "Сапоги врача Сук"
+  "item.dune.suk_doctor_boots": "Сапоги врача Сук",
+  "entity.dune.npc_sand_watcher": "Страж песков"
 }

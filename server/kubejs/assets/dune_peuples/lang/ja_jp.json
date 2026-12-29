@@ -122,5 +122,6 @@
   "item.dune.suk_doctor_helmet": "スク医師の襟",
   "item.dune.suk_doctor_chestplate": "スク医師の外套",
   "item.dune.suk_doctor_leggings": "スク医師の帯",
-  "item.dune.suk_doctor_boots": "スク医師のブーツ"
+  "item.dune.suk_doctor_boots": "スク医師のブーツ",
+  "entity.dune.npc_sand_watcher": "砂の見張り"
 }

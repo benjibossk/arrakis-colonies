@@ -12072,5 +12072,12 @@
   "dune.gdm.cook": "配給の料理人",
   "dune.gdm.builder": "配給の監督",
   "dune.gdm.smelter": "精錬工",
-  "dune.gdm.concretemixer": "コンクリート工"
+  "dune.gdm.concretemixer": "コンクリート工",
+  "item.dune.jubba": "ジュッバ",
+  "item.dune.jubba_linen": "麻のジュッバ",
+  "curios.identifier.manteau": "外套",
+  "curios.modifiers.manteau": "外套として装着時:",
+  "key.dune_pillards.hood": "ジュッバのフードを上げる / 下ろす",
+  "dune.jub.tip_wear": "防具の上に着る。フードを上げると砂嵐が和らぐ。",
+  "dune.jub.tip_hood": "フード: %s"
 }

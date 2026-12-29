@@ -12072,5 +12072,12 @@
   "dune.gdm.cook": "Ration cook",
   "dune.gdm.builder": "Ration overseer",
   "dune.gdm.smelter": "Smelter",
-  "dune.gdm.concretemixer": "Mixer hand"
+  "dune.gdm.concretemixer": "Mixer hand",
+  "item.dune.jubba": "Jubba",
+  "item.dune.jubba_linen": "Linen Jubba",
+  "curios.identifier.manteau": "Cloak",
+  "curios.modifiers.manteau": "When worn as a cloak:",
+  "key.dune_pillards.hood": "Raise / lower the hood of the jubba",
+  "dune.jub.tip_wear": "Worn over the armor. A raised hood softens the sandstorm.",
+  "dune.jub.tip_hood": "Hood: %s"
 }

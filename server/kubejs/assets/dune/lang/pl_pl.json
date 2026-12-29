@@ -12072,5 +12072,12 @@
   "dune.gdm.cook": "Kucharz racji",
   "dune.gdm.builder": "Nadzorca racji",
   "dune.gdm.smelter": "Hutnik",
-  "dune.gdm.concretemixer": "Betoniarz"
+  "dune.gdm.concretemixer": "Betoniarz",
+  "item.dune.jubba": "Dżubba",
+  "item.dune.jubba_linen": "Lniana dżubba",
+  "curios.identifier.manteau": "Płaszcz",
+  "curios.modifiers.manteau": "Noszona jako płaszcz:",
+  "key.dune_pillards.hood": "Podnieś / opuść kaptur dżubby",
+  "dune.jub.tip_wear": "Noszona na zbroi. Podniesiony kaptur łagodzi burzę piaskową.",
+  "dune.jub.tip_hood": "Kaptur: %s"
 }

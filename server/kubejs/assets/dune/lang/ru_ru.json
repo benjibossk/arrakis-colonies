@@ -12072,5 +12072,12 @@
   "dune.gdm.cook": "Повар пайков",
   "dune.gdm.builder": "Смотритель пайков",
   "dune.gdm.smelter": "Плавильщик",
-  "dune.gdm.concretemixer": "Бетонщик"
+  "dune.gdm.concretemixer": "Бетонщик",
+  "item.dune.jubba": "Джубба",
+  "item.dune.jubba_linen": "Льняная джубба",
+  "curios.identifier.manteau": "Плащ",
+  "curios.modifiers.manteau": "Когда надета как плащ:",
+  "key.dune_pillards.hood": "Поднять / опустить капюшон джуббы",
+  "dune.jub.tip_wear": "Носится поверх брони. Поднятый капюшон смягчает песчаную бурю.",
+  "dune.jub.tip_hood": "Капюшон: %s"
 }
