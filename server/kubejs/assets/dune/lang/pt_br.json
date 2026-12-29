@@ -13173,5 +13173,8 @@
   "dune.fall.on": "As grandes batalhas estão abertas.",
   "dune.fall.off": "As grandes batalhas estão fechadas.",
   "dune.fall.test": "Batalha de teste iniciada.",
-  "dune.fall.down": "Você cai e acorda no depósito."
+  "dune.fall.down": "Você cai e acorda no depósito.",
+  "item.dune.schematic_groundcar": "Esquema: carro terrestre",
+  "dune.groundcar.on": "Carro terrestre: os contrabandistas agora vendem o esquema.",
+  "dune.groundcar.off": "Carro terrestre: o esquema não está mais à venda."
 }

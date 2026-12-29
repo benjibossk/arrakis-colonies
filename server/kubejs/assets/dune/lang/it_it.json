@@ -13173,5 +13173,8 @@
   "dune.fall.on": "Le grandi battaglie sono aperte.",
   "dune.fall.off": "Le grandi battaglie sono chiuse.",
   "dune.fall.test": "Battaglia di prova avviata.",
-  "dune.fall.down": "Cadi e ti risvegli al deposito."
+  "dune.fall.down": "Cadi e ti risvegli al deposito.",
+  "item.dune.schematic_groundcar": "Schema: auto di superficie",
+  "dune.groundcar.on": "Auto di superficie: ora i contrabbandieri ne vendono lo schema.",
+  "dune.groundcar.off": "Auto di superficie: lo schema non è più in vendita."
 }

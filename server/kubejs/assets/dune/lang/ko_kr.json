@@ -13173,5 +13173,8 @@
   "dune.fall.on": "대전을 열었다.",
   "dune.fall.off": "대전을 닫았다.",
   "dune.fall.test": "시험 전투를 시작했다.",
-  "dune.fall.down": "쓰러진 뒤 보급소에서 깨어났다."
+  "dune.fall.down": "쓰러진 뒤 보급소에서 깨어났다.",
+  "item.dune.schematic_groundcar": "설계도: 지상차",
+  "dune.groundcar.on": "지상차: 이제 밀수업자가 설계도를 판매합니다.",
+  "dune.groundcar.off": "지상차: 설계도 판매가 중단되었습니다."
 }

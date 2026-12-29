@@ -13173,5 +13173,8 @@
   "dune.fall.on": "大会戦を開放した。",
   "dune.fall.off": "大会戦を閉鎖した。",
   "dune.fall.test": "テスト戦闘を開始した。",
-  "dune.fall.down": "倒れ、物資集積所で目を覚ました。"
+  "dune.fall.down": "倒れ、物資集積所で目を覚ました。",
+  "item.dune.schematic_groundcar": "設計図:地上車",
+  "dune.groundcar.on": "地上車：密輸業者が設計図を売り始めた。",
+  "dune.groundcar.off": "地上車：設計図は販売終了となった。"
 }

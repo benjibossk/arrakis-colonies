@@ -13173,5 +13173,8 @@
   "dune.fall.on": "Les grandes batailles sont ouvertes.",
   "dune.fall.off": "Les grandes batailles sont fermées.",
   "dune.fall.test": "Bataille d'essai lancée.",
-  "dune.fall.down": "Tu tombes et reviens à toi au dépôt."
+  "dune.fall.down": "Tu tombes et reviens à toi au dépôt.",
+  "item.dune.schematic_groundcar": "Schéma : voiture de sol",
+  "dune.groundcar.on": "Voiture de sol : les contrebandiers vendent désormais son plan.",
+  "dune.groundcar.off": "Voiture de sol : son plan n'est plus vendu."
 }

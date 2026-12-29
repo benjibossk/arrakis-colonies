@@ -13173,5 +13173,8 @@
   "dune.fall.on": "Die großen Schlachten sind freigeschaltet.",
   "dune.fall.off": "Die großen Schlachten sind gesperrt.",
   "dune.fall.test": "Testschlacht gestartet.",
-  "dune.fall.down": "Du fällst und erwachst am Depot."
+  "dune.fall.down": "Du fällst und erwachst am Depot.",
+  "item.dune.schematic_groundcar": "Bauplan: Bodenwagen",
+  "dune.groundcar.on": "Bodenwagen: Die Schmuggler verkaufen nun seinen Bauplan.",
+  "dune.groundcar.off": "Bodenwagen: Sein Bauplan wird nicht mehr verkauft."
 }
