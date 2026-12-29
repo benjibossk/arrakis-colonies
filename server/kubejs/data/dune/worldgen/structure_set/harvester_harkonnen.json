@@ -44,6 +44,10 @@
     "chunks": 5
    },
    {
+    "set": "dune:fremen_ruins",
+    "chunks": 7
+   },
+   {
     "set": "dune:fremen_village",
     "chunks": 6
    },

@@ -15,10 +15,6 @@
   {
    "structure": "dune:harkonnen_outpost",
    "weight": 6
-  },
-  {
-   "structure": "dune:fremen_ruins",
-   "weight": 4
   }
  ],
  "placement": {

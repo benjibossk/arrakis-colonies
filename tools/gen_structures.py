@@ -67,17 +67,19 @@ SEAT_RISE = 14
 SEATS = {k: (d, salt, {'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8, **more}, (46, SEAT_RISE, -64))
          for k, d, salt, more in (('arrakeen', 12, 51004, {}), ('carthag', 28, 51011, {'arrakeen': 16}))}
 CITIES = {'arrakeen': 8, 'carthag': 8, 'alia_temple': 8, 'imperial_keep': 8, 'veterans_district': 8}
-SMALL = {**CITIES, 'terraformer': 5, 'guild_house': 5, 'arrakis_sites': 5, 'fremen_village': 6}
+SMALL = {**CITIES, 'terraformer': 5, 'guild_house': 5, 'arrakis_sites': 5, 'fremen_ruins': 7, 'fremen_village': 6}
 # Big places of a planet share one set: a set never puts two of its structures closer than its separation.
 # name: ({structure: weight}, spacing, separation, salt, {set to stay clear of: chunks}, (radius, max_rise, min_y) of flat dry ground). Never let two sets avoid each other.
 SETS = {
-    'arrakis_sites': ({'sietch': 5, 'ecological_station': 5, 'harkonnen_fort': 3, 'harkonnen_outpost': 6, 'fremen_ruins': 4}, 17, 9, 51001, {**CITIES, 'fremen_village': 7}, (28, 14, -64)),
-    'terraformer': ({'terraformer': 1}, 40, 18, 51023, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7}, (30, 12, -64)),
-    'sietch_tabr': ({'sietch_tabr': 1}, 48, 22, 51025, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7}, (40, 14, -64)),
-    'sietch_jacurutu': ({'sietch_jacurutu': 1}, 40, 18, 51026, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7, 'sietch_tabr': 7}, (24, 14, -64)),
-    'tleilax_lab': ({'tleilax_lab': 1}, 48, 22, 51027, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7, 'sietch_tabr': 7, 'sietch_jacurutu': 7}, (20, 8, -64)),
-    'smugglers_hollow': ({'smugglers_hollow': 1}, 56, 24, 51063, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7, 'sietch_tabr': 7, 'sietch_jacurutu': 7, 'tleilax_lab': 7}, (28, 8, -64)),
-    'guild_house': ({'guild_house': 1}, 44, 20, 51024, {**CITIES, 'arrakis_sites': 7, 'fremen_village': 7, 'terraformer': 7}, (40, 12, -64)),
+    'arrakis_sites': ({'sietch': 5, 'ecological_station': 5, 'harkonnen_fort': 3, 'harkonnen_outpost': 6}, 17, 9, 51001, {**CITIES, 'fremen_village': 7}, (28, 14, -64)),
+    # 86 x 90 blocks, 17 deep: a rise of 14 under the whole of it keeps every wall in the sand
+    'fremen_ruins': ({'fremen_ruins': 1}, 22, 10, 51076, {**CITIES, 'fremen_village': 7, 'arrakis_sites': 7}, (44, 14, -64)),
+    'terraformer': ({'terraformer': 1}, 40, 18, 51023, {**CITIES, 'arrakis_sites': 7, 'fremen_ruins': 7, 'fremen_village': 7}, (30, 12, -64)),
+    'sietch_tabr': ({'sietch_tabr': 1}, 48, 22, 51025, {**CITIES, 'arrakis_sites': 7, 'fremen_ruins': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7}, (40, 14, -64)),
+    'sietch_jacurutu': ({'sietch_jacurutu': 1}, 40, 18, 51026, {**CITIES, 'arrakis_sites': 7, 'fremen_ruins': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7, 'sietch_tabr': 7}, (24, 14, -64)),
+    'tleilax_lab': ({'tleilax_lab': 1}, 48, 22, 51027, {**CITIES, 'arrakis_sites': 7, 'fremen_ruins': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7, 'sietch_tabr': 7, 'sietch_jacurutu': 7}, (20, 8, -64)),
+    'smugglers_hollow': ({'smugglers_hollow': 1}, 56, 24, 51063, {**CITIES, 'arrakis_sites': 7, 'fremen_ruins': 7, 'fremen_village': 7, 'terraformer': 7, 'guild_house': 7, 'sietch_tabr': 7, 'sietch_jacurutu': 7, 'tleilax_lab': 7}, (28, 8, -64)),
+    'guild_house': ({'guild_house': 1}, 44, 20, 51024, {**CITIES, 'arrakis_sites': 7, 'fremen_ruins': 7, 'fremen_village': 7, 'terraformer': 7}, (40, 12, -64)),
     'harvester_wreck': ({'harvester_wreck': 1}, 30, 13, 51003, SMALL, (16, 10, -64)),
     'harvester_harkonnen': ({'harvester_harkonnen': 1}, 32, 15, 51013, SMALL, (24, 10, -64)),
     'harvester_smugglers': ({'harvester_smugglers': 1}, 38, 17, 51014, SMALL, (20, 10, -64)),
@@ -107,6 +109,7 @@ FOOTPRINT = {
     'wallach_school': (91, 96, 6, 6, 84, 79),
     'wallach_domes': (90, 115, 3, 6, 84, 98),
     'smugglers_hollow': (67, 54, 13, 5, 61, 45),
+    'fremen_ruins': (86, 90, 0, 0, 85, 88),
     # the five seats: measured round the corner of their chunk before, so half of a city could hang over a cliff on its pad
     'arrakeen': (91, 91, 0, 0, 90, 90),
     'carthag': (90, 87, 0, 0, 89, 86),

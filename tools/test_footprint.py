@@ -39,6 +39,11 @@ def geometry():
         want = {'width': size[0], 'depth': size[2], 'x1': x1 - low[0], 'z1': z1 - low[2], 'x2': x2 - low[0], 'z2': z2 - low[2]}
         got = placement(name)['ground'].get('footprint')
         if got != want: bad.append(f'{name}: footprint {got}, the generator says {want}')
+    ruins, ground = T.read('fremen_ruins'), placement('fremen_ruins')['ground']
+    size, foot = [max(k[i] for k in ruins) + 1 for i in range(3)], ground.get('footprint') or {}
+    if (foot.get('width'), foot.get('depth')) != (size[0], size[2]): bad.append(f'fremen_ruins: footprint {foot}, the template is {size}')
+    buried = -json.loads((SETS.parent / 'structure/fremen_ruins.json').read_text(encoding='utf8'))['start_height']['absolute']
+    if ground['max_rise'] >= buried: bad.append(f"fremen_ruins: {buried} blocks deep on ground that may fall {ground['max_rise']}: it stands bare")
     for name in SHARED:
         if 'footprint' in placement(name)['ground']: bad.append(f'{name}: a set with published places got a footprint')
     return bad
