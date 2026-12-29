@@ -123,17 +123,24 @@ def flat(x): return dens('flat_cache', argument=x)
 EROSION, CONT, RIDGES = MC + 'overworld/erosion', MC + 'overworld/continents', MC + 'overworld/ridges'
 def noise2(n, scale): return dens('noise', noise=MC + n, xz_scale=scale, y_scale=0.0)
 
+def gate(x, at, k): return clamp(mul(k, add(-at, x)), 0, 1)  # 0 below `at`, 1 above, k = how abrupt
 def arrakis_density():
-    calm = flat(clamp(mul(add(.56, mul(-1, EROSION)), 5), .1, 1))            # the bled: level sand where the erosion is high
-    massif = flat(mul(calm, dens('max', argument1=0, argument2=add(-.35, noise2('ridge', .7)))))
-    dunes = flat(mul(calm, add(.14, mul(-.55, dens('abs', argument=noise2('ridge', 2.6))))))  # sharp crests, round hollows
+    """Level sand, seas of dunes and rock islands. 1 = 42 blocks."""
+    rocky = clamp(mul(add(.56, mul(-1, EROSION)), 5), .1, 1)
+    massif = flat(mul(rocky, dens('max', argument1=0, argument2=add(-.42, noise2('ridge', .7)))))
     wall = flat(mul(1.25, mul(clamp(mul(add(-.42, mul(-1, EROSION)), 14), 0, 1), clamp(mul(add(-.42, CONT), 14), 0, 1))))
-    rough = flat(clamp(add(.22, add(mul(3, massif), mul(.5, wall))), .22, 1))  # overhangs only in the rock
-    height = add(add(mul(3, massif), dunes), add(wall, mul(calm, mul(.45, RIDGES))))
-    ramp = dens('y_clamped_gradient', from_y=40, to_y=240, from_value=1.2, to_value=-3.6)
+    where = add(noise2('continentalness', .9), mul(.25, CONT))
+    sea = flat(gate(where, .1, 3))           # the great dunes, few and far apart
+    field = flat(gate(where, -.12, 4))       # the low dunes, all around them; elsewhere the plain
+    crest = lambda n, scale, k: clamp(add(1, mul(-k, dens('abs', argument=noise2(n, scale)))), 0, 1)  # sharp crest, level ground between
+    great = flat(mul(mul(.46, sea), crest('ridge', .5, 1.7)))
+    low = flat(mul(mul(.13, field), crest('ridge', 1.3, 2)))
+    swell = mul(.1, RIDGES)
+    rough = flat(clamp(add(mul(3, massif), mul(.5, wall)), 0, 1))  # overhangs only in the rock: the sand is a height map
+    height = add(add(mul(3, massif), add(great, low)), add(wall, swell))
+    ramp = dens('y_clamped_gradient', from_y=40, to_y=240, from_value=1.32, to_value=-3.48)
     return dens('interpolated', argument=add(ramp, add(height, mul(rough, MC + 'overworld/base_3d_noise'))))
 
-def gate(x, at, k): return clamp(mul(k, add(-at, x)), 0, 1)  # 0 below `at`, 1 above, k = how abrupt
 def under(x, at, k): return gate(mul(-1, x), -at, k)
 def ground(level, height, rough):
     """Solid up to `level`, `height` 1 = 40 blocks more; rough = overhangs."""

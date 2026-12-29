@@ -4,7 +4,7 @@ Terrain, biomes and air are written by `tools/gen_planets.py`. Small scenery (74
 
 | Planet | Look wanted (films) | Biomes |
 |---|---|---|
-| Arrakis | long dunes, banded rock, white salt, blue polar ice | `erg`, `deep_desert`, `shield_wall`, `salt_flats`, `polar_cap` |
+| Arrakis | open plains of sand, low dunes, a few seas of great dunes, banded rock, white salt, blue polar ice | `erg`, `deep_desert`, `shield_wall`, `salt_flats`, `polar_cap` |
 | Caladan | wet green hills, grey cliffs, sea stacks, dark pines | `caladan_coast`, `caladan_highlands`, `caladan_forest`, `caladan_ocean`, `caladan_deep_ocean` |
 | Giedi Prime | black ground, pale ash, basalt, pylons and vents, no colour | `giedi_industrial`, `giedi_wastes`, `giedi_crags` |
 | Kaitain | trimmed parks, cypresses, white gardens, still water | `kaitain_gardens`, `kaitain_parks`, `kaitain_meadows`, `kaitain_waters` |
