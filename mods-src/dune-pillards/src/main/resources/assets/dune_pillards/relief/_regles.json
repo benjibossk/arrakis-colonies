@@ -356,7 +356,12 @@
    "nursery": "er_nursery",
    "signaller": "er_signaller",
    "skywatcher": "er_skywatcher",
-   "weigher": "er_weigher"
+   "weigher": "er_weigher",
+   "ringer": "er_ringer",
+   "copyist": "er_copyist",
+   "drummer": "er_drummer",
+   "cistern": "er_cistern",
+   "usher": "er_usher"
   },
   "salusa": {
    "defaut": "sl_convict",

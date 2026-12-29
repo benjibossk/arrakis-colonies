@@ -60,6 +60,7 @@ An outfit modelled in volume for an NPC is also the armour of the player, with n
 | `bene_gesserit` | Reverend Mother | `bg_noble` |
 | `fishspeaker`, `fishcommander`, `facedancer`, `tleilaxu`, `matre`, `matretrooper`, `rakispriest`, `tegveteran` | Troop of the late eras with the same name | `er_<name>`, `tools/errants_dune.py` |
 | `nursery`, `signaller`, `skywatcher`, `weigher` | Person of our own with the same name (seedling keeper, flag signaller, sky watcher, load weigher) | `er_<name>`, `tools/late_faces_dune.py` |
+| `ringer`, `copyist`, `drummer`, `cistern`, `usher` | Person of our own with the same name (bell caller, scroll copyist, step drummer, cistern warden, petition usher) | `er_<name>`, `tools/envoys_dune.py` |
 | `dunemm:stillsuit` | none yet | `tools/tenue_distille.py` |
 | `dune:jubba`, `dune:jubba_linen` | `sand_watcher` (wears it over the stillsuit, hood up) | `tools/tenue_jubba.py`, called by `tools/pnj_dune.py` |
 
