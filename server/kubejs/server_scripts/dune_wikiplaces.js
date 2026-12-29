@@ -43,7 +43,7 @@ function wplPlace(s, places, name, from, run, dim) {
   let away = Math.hypot(at.x - from.x, at.z - from.z)
   if (away < w.min || away > w.max) return false
   // the cart of opsScene stands on the spot: beside it, it would be in the river
-  if (w.cart) { at.cart = [at.x - 1, at.z - 2]; at.yaw = start.rot * 90 } // the deck turns with its structure
+  if (w.cart) { at.cart = [at.x - 1, at.z - 2]; at.turned = start.rot * 90 } // the deck turns with its structure
   places[name] = at
   // the report of the station is run back to the orchards: they stay a road away from it
   if (name == 'e6_edge' && (away < 120 || away > 500)) places.e6_grove = opsAround(s, dim, at.x, at.z, 140, 220)

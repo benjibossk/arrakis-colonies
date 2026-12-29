@@ -251,10 +251,10 @@ test('the life check catches the defects it is there for', () => {
 })
 test('on the bridge and the square of Onn the cart is in the middle of the spot, along the deck', () => {
   const wpl = src('dune_wikiplaces.js')
-  assert.ok(wpl.includes('at.cart = [at.x - 1, at.z - 2]; at.yaw = start.rot * 90'))
+  assert.ok(wpl.includes('at.cart = [at.x - 1, at.z - 2]; at.turned = start.rot * 90'))
   ;[0, 1, 2, 3].forEach(rot => {
     const w = world(CART), data = mission(w, missions(w)[0]); toScene(w, data)
-    const at = placeOf(w, data); at.cart = [at.x - 1, at.z - 2]; at.yaw = rot * 90
+    const at = placeOf(w, data); at.cart = [at.x - 1, at.z - 2]; at.turned = rot * 90
     w.run(data, 10)
     const c = w.alive()[0]
     assert.ok(c.x == at.x + 0.5 && c.z == at.z + 0.5 && c.y == 70 && c.yaw == rot * 90)
