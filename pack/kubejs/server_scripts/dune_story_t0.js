@@ -50,7 +50,7 @@ Object.assign(OPS, {
     ways: {
       fault: [
         opsStep('manifest', 'search', 'wx_field', ['explorer', 'colony'], 4, { caches: 6, need: 3, spread: 28 }),
-        opsStep('coupling', 'use', 'wx_field', ['builder', 'explorer', 'fighter'], 4, { caches: 4, item: OPS_WIRE, label: true, sneak: true, spread: 24 }),
+        opsStep('coupling', 'use', 'wx_field', ['builder', 'explorer', 'fighter'], 4, { caches: 4, item: OPS_WIRE, label: true, sneak: true, spread: 24, limit: 15 }),
         opsStep('parts', 'carry', 'wx_field', ['colony', 'builder'], 4, { from: 'wx_sheds', loads: 3 }),
         opsStep('mounting', 'build', 'wx_field', ['builder'], 3, { block: '_slab', count: 10 }),
         opsStep('crew', 'give', 'wx_field', ['colony'], 2, { items: [[OPS_WATER, 12], [OPS_BREAD, 8]] })
@@ -60,7 +60,7 @@ Object.assign(OPS, {
         opsStep('forger', 'judge', 'wx_sheds', ['explorer', 'colony'], 4, { spread: 24, ambush: 2, troops: LTW_MEN }),
         opsStep('fees', 'give', 'wx_field', ['colony', 'builder'], 3, { items: [[OPS_SOLARI, 40]] }),
         opsStep('captain', 'terms', 'wx_field', ['colony'], 5, { people: 'smuggler_trooper@weigher' }),
-        opsStep('gate', 'go', 'wx_field', ['explorer'], 2, {})
+        opsStep('gate', 'go', 'wx_sheds', ['explorer'], 2, {})
       ]
     }
   },
