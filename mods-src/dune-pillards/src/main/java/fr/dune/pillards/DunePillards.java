@@ -25,7 +25,8 @@ import java.util.Map;
 public class DunePillards {
     static final Logger LOG = LogUtils.getLogger();
 
-    public DunePillards(IEventBus bus) {
+    public DunePillards(IEventBus bus, net.neoforged.fml.ModContainer conteneur) {
+        Virevoltants.brancher(bus, conteneur);
         bus.addListener(DunePillards::couches);
         bus.addListener(DunePillards::objets);
         bus.addListener(PoussiereEpice::particules);

@@ -1,0 +1,7 @@
+{
+  "dune_pillards.configuration.title": "Dune - Réglages",
+  "dune_pillards.configuration.section.dune.pillards.client.toml": "Réglages",
+  "dune_pillards.configuration.section.dune.pillards.client.toml.title": "Réglages",
+  "dune_pillards.configuration.tumbleweeds": "Buissons virevoltants",
+  "dune_pillards.configuration.tumbleweeds.tooltip": "Buissons secs roulant au vent sur Arrakis. Affichés seulement chez vous ; aucun avec les particules au minimum."
+}

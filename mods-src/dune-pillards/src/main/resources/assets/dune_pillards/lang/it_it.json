@@ -1,0 +1,7 @@
+{
+  "dune_pillards.configuration.title": "Dune - Impostazioni",
+  "dune_pillards.configuration.section.dune.pillards.client.toml": "Impostazioni",
+  "dune_pillards.configuration.section.dune.pillards.client.toml.title": "Impostazioni",
+  "dune_pillards.configuration.tumbleweeds": "Cespugli rotolanti",
+  "dune_pillards.configuration.tumbleweeds.tooltip": "Cespugli secchi che rotolano col vento su Arrakis. Solo sul tuo schermo; nessuno con particelle al minimo."
+}

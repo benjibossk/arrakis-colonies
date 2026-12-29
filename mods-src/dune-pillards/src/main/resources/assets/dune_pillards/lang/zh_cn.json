@@ -1,0 +1,7 @@
+{
+  "dune_pillards.configuration.title": "Dune - 设置",
+  "dune_pillards.configuration.section.dune.pillards.client.toml": "设置",
+  "dune_pillards.configuration.section.dune.pillards.client.toml.title": "设置",
+  "dune_pillards.configuration.tumbleweeds": "风滚草",
+  "dune_pillards.configuration.tumbleweeds.tooltip": "厄拉科斯上随风滚动的干枯灌木。仅在你的屏幕上显示；粒子最少时不出现。"
+}

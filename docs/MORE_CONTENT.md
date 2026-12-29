@@ -1786,3 +1786,14 @@ Closed by default: an operator opens it with `/dune_sea on`. Not seen in the gam
 **Testing.** `/dune_sea test <ground> <sea>` (operator) builds one where you are, alone and without pay; `skip` jumps to the next step; `reset` takes everything back.
 
 **Hours, computed and not measured:** about 1.3 h for one player (five grounds once each, about 15 minutes with travel).
+
+## Tumbleweeds and dry bushes (built, never seen in game)
+
+**Tumbleweeds** (`mods-src/dune-pillards`, `Virevoltants` and `VirevoltantPhysique`). Balls of dry twigs, 0.6 to 1.1 block across, rolling with the wind over the erg and the salt flats, rarely in the deep desert. They turn exactly as far as they travel, bounce, hop a one-block step, follow the ground down, and fade out against anything taller, in water, under a roof or far from the player. Drawn on each client only: no entity, no packet, no sound, nothing on the server, and the worm does not hear them.
+
+- The wind direction comes from the world day time, so all players see the same wind; it turns slowly from day to day. Where each bush is differs from one player to the next.
+- At most 3 in calm weather, 12 in a storm (thunder level above 0.5 on Arrakis). Half with decreased particles, none with minimal particles.
+- Off switch: Mods > Dune Pillards > Config > Tumbleweeds (`dune_pillards-client.toml`).
+- Art: `tools/gen_tumbleweed.py`. Test: `tools/test_tumbleweed.js` (physics run by Java).
+
+**Dry bushes.** `minecraft:dead_bush` has four shapes in relief, picked and turned by position (resource files only: the block, its drops and its uses are unchanged, and existing worlds show them too). The potted bush and the item are vanilla. About 60 faces each, against 4 for vanilla.
