@@ -20,5 +20,7 @@
  "variant.dune_vehicles.smugglers": "Przemytnicy",
  "item.dune_vehicles.groundcar": "Wóz naziemny",
  "entity.dune_vehicles.groundcar": "Wóz naziemny",
- "entity.dune_vehicles.royal_cart": "Królewski wóz"
+ "entity.dune_vehicles.royal_cart": "Królewski wóz",
+ "item.dune_vehicles.suspensor_sled": "Sanie na dryfach",
+ "entity.dune_vehicles.suspensor_sled": "Sanie na dryfach"
 }

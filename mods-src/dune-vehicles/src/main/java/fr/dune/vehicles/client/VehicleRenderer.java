@@ -20,6 +20,8 @@ final class VehicleRenderer extends EntityRenderer<VehicleEntity> {
 
     private final VehicleModel model;
     private final ResourceLocation[] textures;
+    /** Lit texels drawn again at full brightness, or null. */
+    private final ResourceLocation glow;
 
     VehicleRenderer(EntityRendererProvider.Context context, VehicleKind kind) {
         super(context);
@@ -29,6 +31,7 @@ final class VehicleRenderer extends EntityRenderer<VehicleEntity> {
             String suffix = kind.flies() && i > 0 ? "_" + VehicleEntity.VARIANTS[i] : "";
             textures[i] = DuneVehicles.id("textures/entity/" + kind.id + suffix + ".png");
         }
+        glow = kind.floats() ? DuneVehicles.id("textures/entity/" + kind.id + "_glow.png") : null;
         shadowRadius = kind.width * 0.45F;
     }
 
@@ -46,6 +49,9 @@ final class VehicleRenderer extends EntityRenderer<VehicleEntity> {
         poseStack.scale(-1.0F, -1.0F, 1.0F);
         VertexConsumer consumer = buffers.getBuffer(RenderType.entityTranslucent(getTextureLocation(entity)));
         model.root.render(poseStack, consumer, light, OverlayTexture.NO_OVERLAY);
+        if (glow != null) {
+            model.root.render(poseStack, buffers.getBuffer(RenderType.eyes(glow)), light, OverlayTexture.NO_OVERLAY);
+        }
         poseStack.popPose();
         super.render(entity, yaw, partialTick, poseStack, buffers, light);
     }

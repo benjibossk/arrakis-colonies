@@ -20,5 +20,7 @@
  "variant.dune_vehicles.smugglers": "Contrabandistas",
  "item.dune_vehicles.groundcar": "Carro terrestre",
  "entity.dune_vehicles.groundcar": "Carro terrestre",
- "entity.dune_vehicles.royal_cart": "Carro real"
+ "entity.dune_vehicles.royal_cart": "Carro real",
+ "item.dune_vehicles.suspensor_sled": "Trenó de suspensores",
+ "entity.dune_vehicles.suspensor_sled": "Trenó de suspensores"
 }

@@ -2,6 +2,7 @@ package fr.dune.vehicles;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
@@ -27,6 +28,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
@@ -82,6 +84,10 @@ public class VehicleEntity extends Entity {
     /** The driving client sends the position: a tick without news of it is not a halt. */
     private static final int STILL_AFTER = 10;
     private int rolling;
+    /** Sled: ticks left at climbing pace (driving client). */
+    private int climbing;
+    /** Sled: ticks left during which followers of a new pilot step aboard (server). */
+    private int boarding;
 
     private int lerpSteps;
     private double lerpX;
@@ -278,7 +284,13 @@ public class VehicleEntity extends Entity {
 
     @Override
     protected void positionRider(Entity passenger, Entity.MoveFunction move) {
-        super.positionRider(passenger, move);
+        if (kind.floats() && hasPassenger(passenger)) {
+            // Feet on the deck, whatever the riding height of the entity.
+            Vec3 spot = position().add(getPassengerAttachmentPoint(passenger, getDimensions(getPose()), 1.0F));
+            move.accept(passenger, spot.x, spot.y, spot.z);
+        } else {
+            super.positionRider(passenger, move);
+        }
         if (hasPassenger(passenger) && level().isClientSide) {
             float turn = Mth.wrapDegrees(getYRot() - yRotO);
             passenger.setYRot(passenger.getYRot() + turn);
@@ -314,8 +326,59 @@ public class VehicleEntity extends Entity {
     }
 
     @Override
+    public boolean shouldRiderSit() {
+        return !kind.floats();
+    }
+
+    @Override
+    protected void addPassenger(Entity passenger) {
+        super.addPassenger(passenger);
+        if (kind.floats() && !level().isClientSide && passenger instanceof Player
+                && getFirstPassenger() == passenger) {
+            boarding = SledRules.BOARDING_TICKS;
+        }
+    }
+
+    /** A sled with soldiers aboard stays in its world: a portal would carry them away from the field. */
+    @Override
+    public boolean canUsePortal(boolean allowPassengers) {
+        return !(kind.floats() && isVehicle()) && super.canUsePortal(allowPassengers);
+    }
+
+    /** Sets every passenger that is not a player back on the ground. Side, order and leader are untouched. */
+    public void unloadCrew() {
+        boarding = 0;
+        for (Entity passenger : java.util.List.copyOf(getPassengers())) {
+            if (!(passenger instanceof Player)) {
+                passenger.stopRiding();
+            }
+        }
+    }
+
+    /** The soldiers who follow the pilot and stand close by step aboard. Looks only around the sled. */
+    private void boardFollowers(ServerPlayer pilot) {
+        for (Mob mob : level().getEntitiesOfClass(Mob.class, getBoundingBox().inflate(SledRules.REACH),
+                m -> !m.isPassenger() && m.isAlive()
+                        && "dune_creatures".equals(BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getNamespace()))) {
+            if (getPassengers().size() >= kind.seats.length) {
+                return;
+            }
+            CompoundTag tag = mob.saveWithoutId(new CompoundTag());
+            String leader = tag.hasUUID("DuneLeader") ? tag.getUUID("DuneLeader").toString() : "";
+            if (SledRules.follows(tag.getString("DuneSide"), tag.getString("DuneOrder"), leader,
+                    pilot.getUUID().toString())) {
+                mob.startRiding(this);
+            }
+        }
+    }
+
+    @Override
     protected void removePassenger(Entity passenger) {
+        boolean pilotLeaves = kind.floats() && passenger instanceof Player && getFirstPassenger() == passenger;
         super.removePassenger(passenger);
+        if (pilotLeaves && !level().isClientSide) {
+            unloadCrew();
+        }
         passenger.resetFallDistance();
         if (!level().isClientSide && passenger instanceof LivingEntity living && living.isAlive()
                 && level().noCollision(this, getBoundingBox().expandTowards(0, -4, 0))) {
@@ -530,8 +593,13 @@ public class VehicleEntity extends Entity {
         }
 
         float max = topSpeed(airborne);
-        if (inWater) {
+        if (inWater && !kind.floats()) {
             max *= 0.25F;
+        }
+        if (climbing > 0) {
+            climbing--;
+            max = SledRules.topSpeed(max, true);
+            speed = Math.min(speed, max);
         }
         float target = 0;
         if (powered && inputForward) {
@@ -568,7 +636,11 @@ public class VehicleEntity extends Entity {
         setDeltaMovement(forward.x * speed, vy, forward.z * speed);
         double beforeX = getX();
         double beforeZ = getZ();
+        double beforeY = getY();
         move(MoverType.SELF, getDeltaMovement());
+        if (kind.floats() && SledRules.climbs(getY() - beforeY, inWater)) {
+            climbing = SledRules.CLIMB_TICKS;
+        }
         if (horizontalCollision) {
             double moved = Math.sqrt(Mth.square(getX() - beforeX) + Mth.square(getZ() - beforeZ));
             speed = (float) Math.min(Math.abs(speed), moved + 0.05) * Math.signum(speed);
@@ -604,7 +676,18 @@ public class VehicleEntity extends Entity {
         }
         if (!(getControllingPassenger() instanceof ServerPlayer driver)) {
             rolling = 0;
+            // Safety net: no soldier stays on a sled that has no pilot (a saved or half loaded one).
+            if (kind.floats() && isVehicle()) {
+                unloadCrew();
+            }
             return;
+        }
+        if (kind.floats() && (!driver.isAlive() || driver.level() != level())) {
+            unloadCrew();
+            return;
+        }
+        if (boarding > 0 && --boarding % SledRules.BOARDING_EVERY == 0) {
+            boardFollowers(driver);
         }
         double dx = getX() - last.x;
         double dz = getZ() - last.z;

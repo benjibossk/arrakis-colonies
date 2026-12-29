@@ -15,6 +15,12 @@ public enum VehicleKind {
     GROUNDCAR("groundcar", 2.5F, 2.15F, 45F, 0.25F, 0.55F, 4.0F, 5F, 4,
             new Vec3(-0.34, 0.56, 0.25), new Vec3(0.34, 0.56, 0.25),
             new Vec3(-0.34, 0.56, -0.62), new Vec3(0.34, 0.56, -0.62)),
+    /** Open troop sled held just over the ground: a pilot and six soldiers, all standing on a deck 1.25 up. */
+    SUSPENSOR_SLED("suspensor_sled", 2.4F, 1.9F, 50F, SledRules.SPEED, SledRules.SPEED, 3.0F, 0F, 2,
+            new Vec3(0, 1.25, 1.375),
+            new Vec3(-0.5, 1.25, 0.75), new Vec3(0.5, 1.25, 0.75),
+            new Vec3(-0.5, 1.25, -0.375), new Vec3(0.5, 1.25, -0.375),
+            new Vec3(-0.5, 1.25, -1.5), new Vec3(0.5, 1.25, -1.5)),
     /** Prop of the story: empty, not an item, never driven. The quest script places and removes it. */
     ROYAL_CART("royal_cart", 2.6F, 2.5F, 20F, 0F, 0F, 0F, 0F, 0);
 
@@ -49,6 +55,11 @@ public enum VehicleKind {
 
     public boolean flies() {
         return this == ORNITHOPTER;
+    }
+
+    /** Held up by suspensors: riders stand, it crosses water and labours uphill. */
+    public boolean floats() {
+        return this == SUSPENSOR_SLED;
     }
 
     /** Scenery of a mission: no item, no rider, no damage, no physics. */

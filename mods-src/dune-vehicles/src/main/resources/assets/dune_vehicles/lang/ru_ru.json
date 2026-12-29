@@ -20,5 +20,7 @@
  "variant.dune_vehicles.smugglers": "Контрабандисты",
  "item.dune_vehicles.groundcar": "Наземный автомобиль",
  "entity.dune_vehicles.groundcar": "Наземный автомобиль",
- "entity.dune_vehicles.royal_cart": "Королевская повозка"
+ "entity.dune_vehicles.royal_cart": "Королевская повозка",
+ "item.dune_vehicles.suspensor_sled": "Суспензорные сани",
+ "entity.dune_vehicles.suspensor_sled": "Суспензорные сани"
 }

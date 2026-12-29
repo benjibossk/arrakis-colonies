@@ -20,5 +20,7 @@
  "variant.dune_vehicles.smugglers": "Schmuggler",
  "item.dune_vehicles.groundcar": "Bodenwagen",
  "entity.dune_vehicles.groundcar": "Bodenwagen",
- "entity.dune_vehicles.royal_cart": "Königlicher Wagen"
+ "entity.dune_vehicles.royal_cart": "Königlicher Wagen",
+ "item.dune_vehicles.suspensor_sled": "Suspensorschlitten",
+ "entity.dune_vehicles.suspensor_sled": "Suspensorschlitten"
 }

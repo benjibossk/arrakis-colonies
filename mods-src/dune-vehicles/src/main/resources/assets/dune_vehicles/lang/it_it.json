@@ -20,5 +20,7 @@
  "variant.dune_vehicles.smugglers": "Contrabbandieri",
  "item.dune_vehicles.groundcar": "Auto di superficie",
  "entity.dune_vehicles.groundcar": "Auto di superficie",
- "entity.dune_vehicles.royal_cart": "Carro reale"
+ "entity.dune_vehicles.royal_cart": "Carro reale",
+ "item.dune_vehicles.suspensor_sled": "Slitta a sospensori",
+ "entity.dune_vehicles.suspensor_sled": "Slitta a sospensori"
 }

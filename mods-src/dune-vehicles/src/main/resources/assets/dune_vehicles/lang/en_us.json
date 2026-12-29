@@ -20,5 +20,7 @@
  "variant.dune_vehicles.smugglers": "Smugglers",
  "item.dune_vehicles.groundcar": "Groundcar",
  "entity.dune_vehicles.groundcar": "Groundcar",
- "entity.dune_vehicles.royal_cart": "Royal Cart"
+ "entity.dune_vehicles.royal_cart": "Royal Cart",
+ "item.dune_vehicles.suspensor_sled": "Suspensor Sled",
+ "entity.dune_vehicles.suspensor_sled": "Suspensor Sled"
 }
