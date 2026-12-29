@@ -12884,5 +12884,6 @@
   "dune.ltw.item.plasteel_ingot": "lingotto di plastacciaio",
   "dune.ltw.name.sisters": "Guardia della Sorellanza",
   "dune.ltw.name.border": "Pattuglia di frontiera",
-  "dune.ltw.name.settler": "Colono salvato"
+  "dune.ltw.name.settler": "Colono salvato",
+  "dune.stc.storm": "Una tempesta è su Salusa: la liana non si taglia sotto di essa. Tornate tra circa %s min."
 }

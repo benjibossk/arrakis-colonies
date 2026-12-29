@@ -12884,5 +12884,6 @@
   "dune.ltw.item.plasteel_ingot": "塑钢锭",
   "dune.ltw.name.sisters": "姐妹会卫兵",
   "dune.ltw.name.border": "边境巡逻兵",
-  "dune.ltw.name.settler": "获救的移民"
+  "dune.ltw.name.settler": "获救的移民",
+  "dune.stc.storm": "萨卢萨上空正有风暴：风暴中不割藤蔓。约%s分钟后再来。"
 }

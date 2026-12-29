@@ -12884,5 +12884,6 @@
   "dune.ltw.item.plasteel_ingot": "lingote de plastiaço",
   "dune.ltw.name.sisters": "Guarda da Irmandade",
   "dune.ltw.name.border": "Patrulha da fronteira",
-  "dune.ltw.name.settler": "Colono salvo"
+  "dune.ltw.name.settler": "Colono salvo",
+  "dune.stc.storm": "Há uma tempestade sobre Salusa: a liana não é cortada sob ela. Volte em cerca de %s min."
 }

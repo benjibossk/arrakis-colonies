@@ -12884,5 +12884,6 @@
   "dune.ltw.item.plasteel_ingot": "플래스틸 주괴",
   "dune.ltw.name.sisters": "교단 경비병",
   "dune.ltw.name.border": "변경 순찰대",
-  "dune.ltw.name.settler": "구출된 정착민"
+  "dune.ltw.name.settler": "구출된 정착민",
+  "dune.stc.storm": "살루사에 폭풍이 몰아칩니다. 폭풍 속에서는 덩굴을 자르지 않습니다. 약 %s분 뒤에 돌아오세요."
 }

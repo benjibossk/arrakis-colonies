@@ -1557,8 +1557,15 @@ member is near, removed when stripped, given up or closed. 20 solari once for ea
 `prove plasteel|weave|wire` once for 30 solari and a mark for the era. Three cloths and a stick make the House standard.
 
 Differences from the plan: the belt speed is not judged (Create does not show it to a script); the buyers and the
-town workshops are commands, no new NPC; the rule "between two storms" is not built; citizens do not wear the cloth;
-additions 3 and 4 do not use the products yet. Guards led more than 48 blocks away are removed.
+town workshops are commands, no new NPC; citizens do not wear the cloth (their outfits are one whole drawn texture
+per job, chosen by the colony style, with no clothing layer: it would need new drawings); additions 3 and 4 do not use
+the products yet. Guards led more than 48 blocks away are removed.
+
+**Between two storms** (built, not yet played in game). Salusa has no storms of its own: it shares the server weather,
+so a thunderstorm there is the server's thunder, natural or raised by a Coriolis storm on Arrakis. While it thunders
+the vine cannot be cut; arriving at the place, the order card and each attempt say so, with about how many minutes are
+left. The other two places are not held. With the weather cycle turned off the rule is ignored, so nobody waits for a
+storm that never ends.
 
 | Profile | Calculation | Hours, low / probable |
 | --- | --- | --- |

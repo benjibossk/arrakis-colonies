@@ -12,7 +12,7 @@ function world() {
     getString: k => d[k] || '', putString: (k, v) => { d[k] = v }
   })
   const text = key => ({ key, color() { return this } })
-  w.server = { tickCount: 0, persistentData: store(w.store), players: [], getLevel: () => ({}),
+  w.server = { tickCount: 0, persistentData: store(w.store), players: [], getLevel: () => ({ getEntities: () => [] }),
     runCommandSilent: c => { w.cmds.push(c); return 1 }, scheduleInTicks: (n, fn) => w.later.push(fn) }
   class Any { constructor() {} }
   const c = {
@@ -20,7 +20,7 @@ function world() {
     console: { log() {}, info() {}, warn() {}, error() {} }, Java: { loadClass: () => Any }, Text: { of: text }, TR: text,
     ServerEvents: { tick: fn => w.ticks.push(fn), commandRegistry() {}, loaded() {}, unloaded() {} }, PlayerEvents: { loggedIn: fn => w.logins.push(fn), loggedOut() {}, tick() {}, respawned() {} },
     dvId: p => p.id, getFaction: p => p.faction, getRep: p => p.rep, dvButton: (k, col, cmd) => cmd,
-    dvTellraw: (s, p, l) => w.buttons.push([p.id, l[0]]), dvSend: (s, p, to) => w.sent.push([p.id, to]), graceful() {}, dvCount: () => 0,
+    dvTellraw: (s, p, l) => w.buttons.push([p.id, l[0]]), dvSend: (s, p, to) => w.sent.push([p.id, to]), graceful() {}, dvCount: p => p.burner || 0, TJ: k => k,
     smugNear: () => false, dvKeyOfDim: () => null, soundAt() {}
   }
   ;['EntityEvents', 'BlockEvents', 'ItemEvents', 'LevelEvents', 'NativeEvents'].forEach(k => { c[k] = new Proxy({}, { get: () => () => {} }) })
@@ -29,7 +29,7 @@ function world() {
   w.run = code => vm.runInContext(code, c)
   w.player = (id, dim, x, y, z, o) => {
     const p = Object.assign({ id, username: id, x, y, z, faction: 'fremen', rep: 50, data: {}, said: [], level: { dimension: dim, getEntities: () => [] },
-      isCreative: () => false, isSpectator: () => false, isAlive: () => true, tell(t) { this.said.push(t.key) }, server: w.server }, o || {})
+      isCreative: () => false, isSpectator: () => false, isAlive: () => true, isPassenger: () => false, addTag() {}, removeTag() {}, setStatusMessage() {}, tell(t) { this.said.push(t.key) }, server: w.server }, o || {})
     p.persistentData = store(p.data)
     w.server.players.push(p)
     return p
@@ -43,7 +43,7 @@ const FIELD = '{ x: 5000, y: 60, z: 5000, r: 0 }'
 function battle(step) {
   const w = world()
   w.load('dune_enfeil.js')
-  w.run(`enfRun = { step: ${step}, first: 2, t: 0, fight: 500, members: { A: 'A', B: 'B' }, down: {}, seat: 0, f: ${FIELD} }`)
+  w.run(`enfRun = { step: ${step}, first: 2, t: 0, fight: 500, members: { A: 'A', B: 'B' }, down: {}, data: {}, forced: [], jobs: [], guns: [], troops: {}, slow: {}, seat: 0, f: ${FIELD} }`)
   w.store.enfeil = `{"f":{"x":5000,"y":60,"z":5000,"r":0}}`
   return w
 }
@@ -73,6 +73,73 @@ check('a member already in the battle is not moved', w.tp('B') == 0)
 w = battle(2); const c = w.player('C', 'dune:enfeil', centre[0], centre[1], centre[2])
 w.login(c)
 check('a stranger who reconnects on the field is still sent to the port', w.sent.length == 1 && w.tp('C') == 0)
+
+// ---------- gone while the battle goes on ----------
+const cleared = id => w.cmds.filter(k => k == `clear ${id} dune:stone_burner`).length
+
+w = battle(5); b = w.player('B', 'dune:enfeil', centre[0], centre[1], centre[2], { burner: 1 })
+w.run('enfRun.data = { box: [5036, 68, 5090] }')
+w.login(b)
+check('the case was put back while its bearer was away: the one they held is taken', cleared('B') == 1)
+
+w = battle(5); b = w.player('B', 'dune:enfeil', centre[0], centre[1], centre[2], { burner: 1 })
+w.player('A', 'dune:enfeil', centre[0], centre[1], centre[2], { burner: 1 })
+w.run('enfRun.data = { box: null }')
+w.login(b)
+check('a comrade carries the case put back: no second one', cleared('B') == 1 && cleared('A') == 0)
+
+w = battle(7); b = w.player('B', 'dune:enfeil', centre[0], centre[1], centre[2], { burner: 1 })
+w.run('enfRun.data = {}')
+w.login(b)
+check('the case was set off while they were away: nothing left in their pockets', cleared('B') == 1)
+
+w = battle(5); b = w.player('B', 'dune:enfeil', centre[0], centre[1], centre[2], { burner: 1 })
+w.run('enfRun.data = { box: null }')
+w.login(b)
+check('a bearer back before the case is put back keeps it', cleared('B') == 0 && w.tp('B') == 1)
+
+// a member fallen, then gone: the battle is not held open for them
+const empty = (w, n) => { for (let i = 0; i < n; i++) w.tickAt(1); return w.run('enfRun === null') }
+const alone = () => {
+  const w = battle(2)
+  w.run(`Object.assign(enfRun, { step: 1, t: -1e9, members: { B: 'B' }, down: { B: 640 }, empty: 0 })`)
+  return w
+}
+w = alone()
+check('a fallen member who left the server does not hold the battle: called off after a minute', empty(w, 1202))
+w = alone(); w.player('B', 'dune:enfeil', centre[0], centre[1], centre[2], { isSpectator: () => true })
+w.run('enfRun.down.B = 1e9')
+check('a fallen member still there is waited for', !empty(w, 1202))
+w = alone(); b = w.player('B', 'dune:enfeil', centre[0], centre[1], centre[2], { isSpectator: () => true })
+w.run('enfLeave')(w.server, b)
+check('a fallen member who withdraws is off the count of the fallen', w.run('Object.keys(enfRun.down).length') == 0)
+
+// ---------- back after the battle is over ----------
+const after = () => { const w = world(); w.load('dune_enfeil.js'); w.store.enfeil = `{"f":{"x":5000,"y":60,"z":5000,"r":0}}`; return w }
+w = battle(2); b = w.player('B', 'dune:enfeil', 0, 66, 0)
+w.run('enfJoin')(w.server, b)
+Object.assign(b, { x: centre[0], y: centre[1], z: centre[2] })
+w.server.players.splice(0)
+w.run('enfFail')(w.server, w.run('enfRun'), 'enfeil.failed')
+w.sent.splice(0); w.server.players.push(b); w.login(b)
+check('gone when the battle was lost: taken off the field at their return', w.sent.length == 1 && b.data.enf_in === false)
+w.login(b)
+check('once only', w.sent.length == 1)
+
+w = after(); b = w.player('B', 'dune:enfeil', centre[0], centre[1], centre[2]); b.data.enf_in = true
+w.login(b)
+check('the server stopped in the middle of the battle: taken off the field', w.sent.length == 1)
+
+w = battle(2); b = w.player('B', 'dune:enfeil', 0, 66, 0)
+w.run('enfJoin')(w.server, b)
+Object.assign(b, { x: centre[0], y: centre[1], z: centre[2] })
+w.run('enfFail')(w.server, w.run('enfRun'), 'enfeil.failed')
+w.sent.splice(0); w.login(b)
+check('here when it ended: not moved at a later connection', w.sent.length == 0)
+
+w = after(); b = w.player('B', 'dune:enfeil', 0, 66, 0); b.data.enf_in = true
+w.login(b)
+check('far from the field, the note alone moves nobody', w.sent.length == 0 && b.data.enf_in === false)
 
 const pad = (step, o) => {
   const g = battle(step)

@@ -12884,5 +12884,6 @@
   "dune.ltw.item.plasteel_ingot": "lingot de plastacier",
   "dune.ltw.name.sisters": "Garde de la Sororité",
   "dune.ltw.name.border": "Patrouille de la frontière",
-  "dune.ltw.name.settler": "Colon sauvé"
+  "dune.ltw.name.settler": "Colon sauvé",
+  "dune.stc.storm": "Une tempête passe sur Salusa : on ne coupe pas la liane sous l'orage. Revenez dans environ %s min."
 }
