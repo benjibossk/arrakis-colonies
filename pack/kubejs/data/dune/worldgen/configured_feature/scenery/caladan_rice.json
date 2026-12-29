@@ -6,6 +6,10 @@
    "dune:scenery/rice_terrace_2"
   ],
   "sink": 2,
-  "max_rise": 2
+  "max_rise": 2,
+  "open": 8,
+  "apart": [
+   "dune:caladan_forest"
+  ]
  }
 }
