@@ -14,7 +14,7 @@ let count = 0
 const test = (name, fn) => { try { fn() } catch (err) { err.message = name + ': ' + err.message; throw err } count++ }
 const plain = x => JSON.parse(JSON.stringify(x))
 const T0 = 1e12, ERA = 5
-const MAIN = ['e5_keep', 'e5_ghola', 'e5_sheeana', 'e5_captive', 'e5_council'], FREE = ['e5_village', 'e5_drill', 'e5_soldiers', 'e5_priest', 'm5_manifesto', 'm5_waff', 'm5_schwangyu', 'n5_hoard', 'n5_keen', 'n5_alive', 'p5_famine', 'p5_balat', 'q5_charts', 'q5_hunters', 'r5_globe', 'r5_burzmali', 'wx_probe', 'wx_tabr', 'wx_ysai', 'wx_field', 'wx_citadel']
+const MAIN = ['e5_keep', 'e5_ghola', 'e5_sheeana', 'e5_captive', 'e5_council'], FREE = ['d4_tleilax', 'e5_village', 'e5_drill', 'e5_soldiers', 'e5_priest', 'm5_manifesto', 'm5_waff', 'm5_schwangyu', 'n5_hoard', 'n5_keen', 'n5_alive', 'p5_famine', 'p5_balat', 'q5_charts', 'q5_hunters', 'r5_globe', 'r5_burzmali', 'wx_probe', 'wx_tabr', 'wx_ysai', 'wx_field', 'wx_citadel']
 const OWN = { course: 'clean', chase: 'quick', ambush: 'clean', press: 'clean', dome: 'quick', gale: 'clean', survey: 'clean' }
 const ENDS = { leave: 'e5_last', stand: 'e5_saved' }
 const mine = Object.keys(X.OPS).filter(id => X.OPS[id].era == ERA)
