@@ -208,7 +208,7 @@ function boot(w, files, names, extra) {
     "\nfunction warPut(s, st) { s.persistentData.putString('war', JSON.stringify(st)) }\n"
   vm.runInContext(/function dvSafe\([\s\S]*?\n}\n/.exec(read('dune_voyages.js').replace(/\r/g, ''))[0], ctx)
   // as the game loads them: each file sees the names of the others when it runs
-  files.forEach(f => {
+  ;(files.indexOf('dune_long.js') < 0 ? ['dune_long.js'] : []).concat(files).forEach(f => {
     vm.runInContext(read(f), ctx, { filename: f })
     if (f == 'dune_war_engine.js') vm.runInContext(war, ctx)
     // the front never goes without its depot, its baton and those who follow

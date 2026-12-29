@@ -522,7 +522,7 @@ const G = 'dune_lostsietch.js'
   ['no pay outside', 'lsiInSite(run.site, q.x, q.z, 40)', 'lsiInSite(run.site, q.x, q.z, 8)', restarted],
   ['said from anywhere', "if (!lsiAtCouncil(run, p)) { lsiNo(p, 'council'); return }", '', d => wayOf('dry', d)],
   ['the store always open', "if (draw.fate == 'raid') lsiOpen", 'lsiOpen', d => wayOf('dry', d)],
-  ['a long state in one text', "if (n > 1) for", 'n = 1; if (n > 1) for', faraway],
+  ['a long state in one text', "longSave(s.persistentData, 'dune_lsi', ", "s.persistentData.putString('dune_lsi', ", faraway],
   ['never gone through again', "if (s.tickCount % 20 != 0 || !opsLoaded(", 'if (true || !opsLoaded(', faraway],
   ['blocks away forgotten', 'geo.list[run.cur])) run.left = run.cur', 'geo.list[run.cur])) run.left = -1', faraway],
   ['nothing taken back', 'if (run.cur < 0 && run.left < 0) {', 'if (true) {', lostWay]

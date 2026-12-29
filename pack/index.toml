@@ -19398,7 +19398,7 @@ hash = "2892ee453d68d6a33beb4f64b1382882a6fc2d65d4def4633f1ff2583545c6e9"
 
 [[files]]
 file = "kubejs/server_scripts/dune_giedi.js"
-hash = "81ccc82b8e1cbbaa9dcd7a338024d7402111e18cb40d1a12ff8f513f5d60fc13"
+hash = "5d854c28211dd38567428a738969fc2dfcec4733e7c301b54c3e0ffb0a480953"
 
 [[files]]
 file = "kubejs/server_scripts/dune_giedi_engine.js"
@@ -19617,8 +19617,12 @@ file = "kubejs/server_scripts/dune_livery.js"
 hash = "13cf5be236678e048fd9ce160fb276f646741d89b9ad36c129335406f0a6c0f2"
 
 [[files]]
+file = "kubejs/server_scripts/dune_long.js"
+hash = "551006ee5f8d6aae5d4e3360e28c20da9bf7e3b2e561f5123e27844e2d9c39bb"
+
+[[files]]
 file = "kubejs/server_scripts/dune_lostsietch.js"
-hash = "a4119ef4e87315839f68964a68e855f5f74580026b0147929268238ec24f9800"
+hash = "587300bc774b19849cd8f8803588c5b271d719c890f61866fd83144031591624"
 
 [[files]]
 file = "kubejs/server_scripts/dune_lostsietch_engine.js"

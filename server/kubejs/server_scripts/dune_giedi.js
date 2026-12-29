@@ -14,12 +14,12 @@ const gdiMem = { keys: null, warned: 0 }
 
 // ---------- the save ----------
 function gdiLoad(s) {
-  let raw = String(s.persistentData.getString('dune_giedi') || '')
+  let raw = longLoad(s.persistentData, 'dune_giedi')
   let st = raw ? JSON.parse(raw) : { open: false, active: '', d: {}, paid: {}, trash: [], num: 0 }
   return st
 }
 function gdiSave(s, st) {
-  s.persistentData.putString('dune_giedi', JSON.stringify(st))
+  longSave(s.persistentData, 'dune_giedi', JSON.stringify(st))
   gdiMem.keys = null
 }
 const gdiKey = (x, y, z) => x + ',' + y + ',' + z
@@ -570,8 +570,7 @@ function gdiVeterans(s) { return gdiEra(s) >= 5 && gdiForests(gdiLoad(s).d).leng
 
 // ---------- the clock ----------
 function gdiSecond(s) {
-  let raw = String(s.persistentData.getString('dune_giedi') || '')
-  if (!raw) return
+  if (!String(s.persistentData.getString('dune_giedi') || '')) return
   let st = gdiLoad(s), moved = false, tick = s.tickCount, cleaned = 0
   if (st.trash.length) { cleaned = gdiClean(s, st); moved = true }
   let five = Math.floor(tick / 20) % 5 == 0
